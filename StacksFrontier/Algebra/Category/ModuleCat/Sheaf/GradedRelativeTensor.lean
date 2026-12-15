@@ -72,13 +72,15 @@ structure sheaf of a ringed site in the sense of the source.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 open scoped TensorProduct
 
 universe v u w z t m
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 section Lift₃
 
@@ -159,6 +161,7 @@ end Lift₃
 end ModuleCat
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 section TensorMk₃
 
@@ -199,7 +202,7 @@ to `app X x y z`. -/
 theorem tensorMk₃_tmul
     (app : ∀ (X : Cᵒᵖ), F.obj X → G.obj X → H.obj X → Q.obj X) (add₁) (smul₁) (add₂) (smul₂)
     (add₃) (smul₃) (naturality) (X : Cᵒᵖ) (x : F.obj X) (y : G.obj X) (z : H.obj X) :
-    Hom.app (tensorMk₃ app add₁ smul₁ add₂ smul₂ add₃ smul₃ naturality) X (x ⊗ₜ (y ⊗ₜ z)) =
+    _root_.PresheafOfModules.Hom.app (tensorMk₃ app add₁ smul₁ add₂ smul₂ add₃ smul₃ naturality) X (x ⊗ₜ (y ⊗ₜ z)) =
       app X x y z :=
   ModuleCat.tensorLift₃_tmul (app X) (add₁ X) (smul₁ X) (add₂ X) (smul₂ X) (add₃ X) (smul₃ X)
     x y z
@@ -208,8 +211,8 @@ theorem tensorMk₃_tmul
 tensors of sections are equal. -/
 theorem tensorObj₃_hom_ext {φ ψ : tensorObj F (tensorObj G H) ⟶ Q}
     (h : ∀ (X : Cᵒᵖ) (x : F.obj X) (y : G.obj X) (z : H.obj X),
-      Hom.app φ X (x ⊗ₜ (y ⊗ₜ z)) = Hom.app ψ X (x ⊗ₜ (y ⊗ₜ z))) : φ = ψ :=
-  hom_ext fun X ↦ ModuleCat.tensor_ext₃ (h X)
+      _root_.PresheafOfModules.Hom.app φ X (x ⊗ₜ (y ⊗ₜ z)) = _root_.PresheafOfModules.Hom.app ψ X (x ⊗ₜ (y ⊗ₜ z))) : φ = ψ :=
+  _root_.PresheafOfModules.hom_ext fun X ↦ ModuleCat.tensor_ext₃ (h X)
 
 end TensorMk₃
 
@@ -224,78 +227,78 @@ variable {C : Type u} [Category.{v} C] {O : Cᵒᵖ ⥤ CommRingCat.{w}}
 /-- A morphism out of an objectwise tensor product is additive in the first factor of a pure
 tensor of sections. -/
 theorem app_tmul_add_left (X : Cᵒᵖ) (x x' : F.obj X) (y : G.obj X) :
-    Hom.app φ X ((x + x') ⊗ₜ y) = Hom.app φ X (x ⊗ₜ y) + Hom.app φ X (x' ⊗ₜ y) := by
+    _root_.PresheafOfModules.Hom.app φ X ((x + x') ⊗ₜ y) = _root_.PresheafOfModules.Hom.app φ X (x ⊗ₜ y) + _root_.PresheafOfModules.Hom.app φ X (x' ⊗ₜ y) := by
   have h : ((x + x') ⊗ₜ y : (tensorObj F G).obj X) = x ⊗ₜ y + x' ⊗ₜ y :=
     TensorProduct.add_tmul x x' y
   rw [h]
-  exact map_add (ConcreteCategory.hom (Hom.app φ X)) _ _
+  exact map_add (ConcreteCategory.hom (_root_.PresheafOfModules.Hom.app φ X)) _ _
 
 /-- A morphism out of an objectwise tensor product is additive in the second factor of a pure
 tensor of sections. -/
 theorem app_tmul_add_right (X : Cᵒᵖ) (x : F.obj X) (y y' : G.obj X) :
-    Hom.app φ X (x ⊗ₜ (y + y')) = Hom.app φ X (x ⊗ₜ y) + Hom.app φ X (x ⊗ₜ y') := by
+    _root_.PresheafOfModules.Hom.app φ X (x ⊗ₜ (y + y')) = _root_.PresheafOfModules.Hom.app φ X (x ⊗ₜ y) + _root_.PresheafOfModules.Hom.app φ X (x ⊗ₜ y') := by
   have h : (x ⊗ₜ (y + y') : (tensorObj F G).obj X) = x ⊗ₜ y + x ⊗ₜ y' :=
     TensorProduct.tmul_add x y y'
   rw [h]
-  exact map_add (ConcreteCategory.hom (Hom.app φ X)) _ _
+  exact map_add (ConcreteCategory.hom (_root_.PresheafOfModules.Hom.app φ X)) _ _
 
 /-- A morphism out of an objectwise tensor product is linear in the first factor of a pure
 tensor of sections. -/
 theorem app_tmul_smul_left (X : Cᵒᵖ) (r : (O ⋙ forget₂ CommRingCat RingCat).obj X)
     (x : F.obj X) (y : G.obj X) :
-    Hom.app φ X ((r • x) ⊗ₜ y) = r • Hom.app φ X (x ⊗ₜ y) := by
+    _root_.PresheafOfModules.Hom.app φ X ((r • x) ⊗ₜ y) = r • _root_.PresheafOfModules.Hom.app φ X (x ⊗ₜ y) := by
   have h : ((r • x) ⊗ₜ y : (tensorObj F G).obj X) = r • (x ⊗ₜ y) :=
     TensorProduct.smul_tmul' r x y
   rw [h]
-  exact map_smul (ConcreteCategory.hom (Hom.app φ X)) r _
+  exact map_smul (ConcreteCategory.hom (_root_.PresheafOfModules.Hom.app φ X)) r _
 
 /-- A morphism out of an objectwise tensor product is linear in the second factor of a pure
 tensor of sections. -/
 theorem app_tmul_smul_right (X : Cᵒᵖ) (r : (O ⋙ forget₂ CommRingCat RingCat).obj X)
     (x : F.obj X) (y : G.obj X) :
-    Hom.app φ X (x ⊗ₜ (r • y)) = r • Hom.app φ X (x ⊗ₜ y) := by
+    _root_.PresheafOfModules.Hom.app φ X (x ⊗ₜ (r • y)) = r • _root_.PresheafOfModules.Hom.app φ X (x ⊗ₜ y) := by
   have h : (x ⊗ₜ (r • y) : (tensorObj F G).obj X) = r • (x ⊗ₜ y) :=
     TensorProduct.tmul_smul r x y
   rw [h]
-  exact map_smul (ConcreteCategory.hom (Hom.app φ X)) r _
+  exact map_smul (ConcreteCategory.hom (_root_.PresheafOfModules.Hom.app φ X)) r _
 
 /-- A morphism out of an objectwise tensor product vanishes on a pure tensor whose first factor
 is zero. -/
 theorem app_tmul_zero_left (X : Cᵒᵖ) (y : G.obj X) :
-    Hom.app φ X ((0 : F.obj X) ⊗ₜ y) = 0 := by
+    _root_.PresheafOfModules.Hom.app φ X ((0 : F.obj X) ⊗ₜ y) = 0 := by
   have h : ((0 : F.obj X) ⊗ₜ y : (tensorObj F G).obj X) = 0 := TensorProduct.zero_tmul _ y
   rw [h]
-  exact map_zero (ConcreteCategory.hom (Hom.app φ X))
+  exact map_zero (ConcreteCategory.hom (_root_.PresheafOfModules.Hom.app φ X))
 
 /-- A morphism out of an objectwise tensor product vanishes on a pure tensor whose second factor
 is zero. -/
 theorem app_tmul_zero_right (X : Cᵒᵖ) (x : F.obj X) :
-    Hom.app φ X (x ⊗ₜ (0 : G.obj X)) = 0 := by
+    _root_.PresheafOfModules.Hom.app φ X (x ⊗ₜ (0 : G.obj X)) = 0 := by
   have h : (x ⊗ₜ (0 : G.obj X) : (tensorObj F G).obj X) = 0 := TensorProduct.tmul_zero _ x
   rw [h]
-  exact map_zero (ConcreteCategory.hom (Hom.app φ X))
+  exact map_zero (ConcreteCategory.hom (_root_.PresheafOfModules.Hom.app φ X))
 
 /-- A morphism out of an objectwise tensor product commutes with an integer multiple in the
 first factor of a pure tensor of sections. -/
 theorem app_tmul_zsmul_left (X : Cᵒᵖ) (k : ℤ) (x : F.obj X) (y : G.obj X) :
-    Hom.app φ X ((k • x) ⊗ₜ y) = k • Hom.app φ X (x ⊗ₜ y) :=
-  map_zsmul (AddMonoidHom.mk' (fun u : F.obj X ↦ Hom.app φ X (u ⊗ₜ y))
+    _root_.PresheafOfModules.Hom.app φ X ((k • x) ⊗ₜ y) = k • _root_.PresheafOfModules.Hom.app φ X (x ⊗ₜ y) :=
+  map_zsmul (AddMonoidHom.mk' (fun u : F.obj X ↦ _root_.PresheafOfModules.Hom.app φ X (u ⊗ₜ y))
     (fun u u' ↦ app_tmul_add_left φ X u u' y)) k x
 
 /-- A morphism out of an objectwise tensor product commutes with an integer multiple in the
 second factor of a pure tensor of sections. -/
 theorem app_tmul_zsmul_right (X : Cᵒᵖ) (k : ℤ) (x : F.obj X) (y : G.obj X) :
-    Hom.app φ X (x ⊗ₜ (k • y)) = k • Hom.app φ X (x ⊗ₜ y) :=
-  map_zsmul (AddMonoidHom.mk' (fun w : G.obj X ↦ Hom.app φ X (x ⊗ₜ w))
+    _root_.PresheafOfModules.Hom.app φ X (x ⊗ₜ (k • y)) = k • _root_.PresheafOfModules.Hom.app φ X (x ⊗ₜ y) :=
+  map_zsmul (AddMonoidHom.mk' (fun w : G.obj X ↦ _root_.PresheafOfModules.Hom.app φ X (x ⊗ₜ w))
     (fun w w' ↦ app_tmul_add_right φ X x w w')) k y
 
 /-- The value of a morphism out of an objectwise tensor product on a pure tensor of sections
 commutes with restriction. -/
 theorem app_tmul_restrictₛₗ {X Y : Cᵒᵖ} (f : X ⟶ Y) (x : F.obj X) (y : G.obj X) :
-    T.restrictₛₗ f (Hom.app φ X (x ⊗ₜ y)) =
-      Hom.app φ Y (F.restrictₛₗ f x ⊗ₜ G.restrictₛₗ f y) := by
+    T.restrictₛₗ f (_root_.PresheafOfModules.Hom.app φ X (x ⊗ₜ y)) =
+      _root_.PresheafOfModules.Hom.app φ Y (F.restrictₛₗ f x ⊗ₜ G.restrictₛₗ f y) := by
   refine (restrictₛₗ_naturality_apply φ f (x ⊗ₜ y)).symm.trans ?_
-  exact congrArg (fun w ↦ Hom.app φ Y w) (tensorObj_restrictₛₗ_tmul f x y)
+  exact congrArg (fun w ↦ _root_.PresheafOfModules.Hom.app φ Y w) (tensorObj_restrictₛₗ_tmul f x y)
 
 end TmulApp
 
@@ -311,22 +314,22 @@ variable {C : Type u} [Category.{v} C] {O : Cᵒᵖ ⥤ CommRingCat.{w}}
 /-- A morphism out of a triple objectwise tensor product is additive in the first factor of a
 pure tensor of sections. -/
 theorem app_tmul₃_add_left (X : Cᵒᵖ) (x x' : F.obj X) (y : G.obj X) (z : H.obj X) :
-    Hom.app φ X ((x + x') ⊗ₜ (y ⊗ₜ z)) =
-      Hom.app φ X (x ⊗ₜ (y ⊗ₜ z)) + Hom.app φ X (x' ⊗ₜ (y ⊗ₜ z)) :=
+    _root_.PresheafOfModules.Hom.app φ X ((x + x') ⊗ₜ (y ⊗ₜ z)) =
+      _root_.PresheafOfModules.Hom.app φ X (x ⊗ₜ (y ⊗ₜ z)) + _root_.PresheafOfModules.Hom.app φ X (x' ⊗ₜ (y ⊗ₜ z)) :=
   app_tmul_add_left φ X x x' (y ⊗ₜ z)
 
 /-- A morphism out of a triple objectwise tensor product is linear in the first factor of a pure
 tensor of sections. -/
 theorem app_tmul₃_smul_left (X : Cᵒᵖ) (r : (O ⋙ forget₂ CommRingCat RingCat).obj X)
     (x : F.obj X) (y : G.obj X) (z : H.obj X) :
-    Hom.app φ X ((r • x) ⊗ₜ (y ⊗ₜ z)) = r • Hom.app φ X (x ⊗ₜ (y ⊗ₜ z)) :=
+    _root_.PresheafOfModules.Hom.app φ X ((r • x) ⊗ₜ (y ⊗ₜ z)) = r • _root_.PresheafOfModules.Hom.app φ X (x ⊗ₜ (y ⊗ₜ z)) :=
   app_tmul_smul_left φ X r x (y ⊗ₜ z)
 
 /-- A morphism out of a triple objectwise tensor product is additive in the middle factor of a
 pure tensor of sections. -/
 theorem app_tmul₃_add_mid (X : Cᵒᵖ) (x : F.obj X) (y y' : G.obj X) (z : H.obj X) :
-    Hom.app φ X (x ⊗ₜ ((y + y') ⊗ₜ z)) =
-      Hom.app φ X (x ⊗ₜ (y ⊗ₜ z)) + Hom.app φ X (x ⊗ₜ (y' ⊗ₜ z)) := by
+    _root_.PresheafOfModules.Hom.app φ X (x ⊗ₜ ((y + y') ⊗ₜ z)) =
+      _root_.PresheafOfModules.Hom.app φ X (x ⊗ₜ (y ⊗ₜ z)) + _root_.PresheafOfModules.Hom.app φ X (x ⊗ₜ (y' ⊗ₜ z)) := by
   have e : ((y + y') ⊗ₜ z : (tensorObj G H).obj X) = y ⊗ₜ z + y' ⊗ₜ z :=
     TensorProduct.add_tmul y y' z
   rw [e]
@@ -336,7 +339,7 @@ theorem app_tmul₃_add_mid (X : Cᵒᵖ) (x : F.obj X) (y y' : G.obj X) (z : H.
 pure tensor of sections. -/
 theorem app_tmul₃_smul_mid (X : Cᵒᵖ) (r : (O ⋙ forget₂ CommRingCat RingCat).obj X)
     (x : F.obj X) (y : G.obj X) (z : H.obj X) :
-    Hom.app φ X (x ⊗ₜ ((r • y) ⊗ₜ z)) = r • Hom.app φ X (x ⊗ₜ (y ⊗ₜ z)) := by
+    _root_.PresheafOfModules.Hom.app φ X (x ⊗ₜ ((r • y) ⊗ₜ z)) = r • _root_.PresheafOfModules.Hom.app φ X (x ⊗ₜ (y ⊗ₜ z)) := by
   have e : ((r • y) ⊗ₜ z : (tensorObj G H).obj X) = r • (y ⊗ₜ z) :=
     TensorProduct.smul_tmul' r y z
   rw [e]
@@ -345,8 +348,8 @@ theorem app_tmul₃_smul_mid (X : Cᵒᵖ) (r : (O ⋙ forget₂ CommRingCat Rin
 /-- A morphism out of a triple objectwise tensor product is additive in the last factor of a
 pure tensor of sections. -/
 theorem app_tmul₃_add_right (X : Cᵒᵖ) (x : F.obj X) (y : G.obj X) (z z' : H.obj X) :
-    Hom.app φ X (x ⊗ₜ (y ⊗ₜ (z + z'))) =
-      Hom.app φ X (x ⊗ₜ (y ⊗ₜ z)) + Hom.app φ X (x ⊗ₜ (y ⊗ₜ z')) := by
+    _root_.PresheafOfModules.Hom.app φ X (x ⊗ₜ (y ⊗ₜ (z + z'))) =
+      _root_.PresheafOfModules.Hom.app φ X (x ⊗ₜ (y ⊗ₜ z)) + _root_.PresheafOfModules.Hom.app φ X (x ⊗ₜ (y ⊗ₜ z')) := by
   have e : (y ⊗ₜ (z + z') : (tensorObj G H).obj X) = y ⊗ₜ z + y ⊗ₜ z' :=
     TensorProduct.tmul_add y z z'
   rw [e]
@@ -356,7 +359,7 @@ theorem app_tmul₃_add_right (X : Cᵒᵖ) (x : F.obj X) (y : G.obj X) (z z' : 
 tensor of sections. -/
 theorem app_tmul₃_smul_right (X : Cᵒᵖ) (r : (O ⋙ forget₂ CommRingCat RingCat).obj X)
     (x : F.obj X) (y : G.obj X) (z : H.obj X) :
-    Hom.app φ X (x ⊗ₜ (y ⊗ₜ (r • z))) = r • Hom.app φ X (x ⊗ₜ (y ⊗ₜ z)) := by
+    _root_.PresheafOfModules.Hom.app φ X (x ⊗ₜ (y ⊗ₜ (r • z))) = r • _root_.PresheafOfModules.Hom.app φ X (x ⊗ₜ (y ⊗ₜ z)) := by
   have e : (y ⊗ₜ (r • z) : (tensorObj G H).obj X) = r • (y ⊗ₜ z) :=
     TensorProduct.tmul_smul r y z
   rw [e]
@@ -366,8 +369,8 @@ theorem app_tmul₃_smul_right (X : Cᵒᵖ) (r : (O ⋙ forget₂ CommRingCat R
 sections commutes with restriction. -/
 theorem app_tmul₃_restrictₛₗ {X Y : Cᵒᵖ} (f : X ⟶ Y) (x : F.obj X) (y : G.obj X)
     (z : H.obj X) :
-    T.restrictₛₗ f (Hom.app φ X (x ⊗ₜ (y ⊗ₜ z))) =
-      Hom.app φ Y (F.restrictₛₗ f x ⊗ₜ (G.restrictₛₗ f y ⊗ₜ H.restrictₛₗ f z)) := by
+    T.restrictₛₗ f (_root_.PresheafOfModules.Hom.app φ X (x ⊗ₜ (y ⊗ₜ z))) =
+      _root_.PresheafOfModules.Hom.app φ Y (F.restrictₛₗ f x ⊗ₜ (G.restrictₛₗ f y ⊗ₜ H.restrictₛₗ f z)) := by
   refine (app_tmul_restrictₛₗ φ f x (y ⊗ₜ z)).trans ?_
   rw [tensorObj_restrictₛₗ_tmul]
 
@@ -383,43 +386,43 @@ product. -/
 noncomputable def tensorSignedDiff (c : ℤ) (dF : F ⟶ F') (dG : G ⟶ G')
     (ι₁ : tensorObj F' G ⟶ T) (ι₂ : tensorObj F G' ⟶ T) : tensorObj F G ⟶ T :=
   tensorMk
-    (fun X u w ↦ Hom.app ι₁ X (Hom.app dF X u ⊗ₜ w) +
-      c • Hom.app ι₂ X (u ⊗ₜ Hom.app dG X w))
+    (fun X u w ↦ _root_.PresheafOfModules.Hom.app ι₁ X (_root_.PresheafOfModules.Hom.app dF X u ⊗ₜ w) +
+      c • _root_.PresheafOfModules.Hom.app ι₂ X (u ⊗ₜ _root_.PresheafOfModules.Hom.app dG X w))
     (fun X u u' w ↦ by
-      have h : Hom.app ι₁ X (Hom.app dF X (u + u') ⊗ₜ w) =
-          Hom.app ι₁ X (Hom.app dF X u ⊗ₜ w) + Hom.app ι₁ X (Hom.app dF X u' ⊗ₜ w) :=
-        (congrArg (fun v ↦ Hom.app ι₁ X (v ⊗ₜ w))
-          (map_add (ConcreteCategory.hom (Hom.app dF X)) u u')).trans
+      have h : _root_.PresheafOfModules.Hom.app ι₁ X (_root_.PresheafOfModules.Hom.app dF X (u + u') ⊗ₜ w) =
+          _root_.PresheafOfModules.Hom.app ι₁ X (_root_.PresheafOfModules.Hom.app dF X u ⊗ₜ w) + _root_.PresheafOfModules.Hom.app ι₁ X (_root_.PresheafOfModules.Hom.app dF X u' ⊗ₜ w) :=
+        (congrArg (fun v ↦ _root_.PresheafOfModules.Hom.app ι₁ X (v ⊗ₜ w))
+          (map_add (ConcreteCategory.hom (_root_.PresheafOfModules.Hom.app dF X)) u u')).trans
           (app_tmul_add_left ι₁ X _ _ w)
       rw [h, app_tmul_add_left, smul_add]
       abel)
     (fun X r u w ↦ by
-      have h : Hom.app ι₁ X (Hom.app dF X (r • u) ⊗ₜ w) =
-          r • Hom.app ι₁ X (Hom.app dF X u ⊗ₜ w) :=
-        (congrArg (fun v ↦ Hom.app ι₁ X (v ⊗ₜ w))
-          (map_smul (ConcreteCategory.hom (Hom.app dF X)) r u)).trans
+      have h : _root_.PresheafOfModules.Hom.app ι₁ X (_root_.PresheafOfModules.Hom.app dF X (r • u) ⊗ₜ w) =
+          r • _root_.PresheafOfModules.Hom.app ι₁ X (_root_.PresheafOfModules.Hom.app dF X u ⊗ₜ w) :=
+        (congrArg (fun v ↦ _root_.PresheafOfModules.Hom.app ι₁ X (v ⊗ₜ w))
+          (map_smul (ConcreteCategory.hom (_root_.PresheafOfModules.Hom.app dF X)) r u)).trans
           (app_tmul_smul_left ι₁ X r _ w)
       rw [h, app_tmul_smul_left, smul_add, smul_comm])
     (fun X u w w' ↦ by
-      have h : Hom.app ι₂ X (u ⊗ₜ Hom.app dG X (w + w')) =
-          Hom.app ι₂ X (u ⊗ₜ Hom.app dG X w) + Hom.app ι₂ X (u ⊗ₜ Hom.app dG X w') :=
-        (congrArg (fun v ↦ Hom.app ι₂ X (u ⊗ₜ v))
-          (map_add (ConcreteCategory.hom (Hom.app dG X)) w w')).trans
+      have h : _root_.PresheafOfModules.Hom.app ι₂ X (u ⊗ₜ _root_.PresheafOfModules.Hom.app dG X (w + w')) =
+          _root_.PresheafOfModules.Hom.app ι₂ X (u ⊗ₜ _root_.PresheafOfModules.Hom.app dG X w) + _root_.PresheafOfModules.Hom.app ι₂ X (u ⊗ₜ _root_.PresheafOfModules.Hom.app dG X w') :=
+        (congrArg (fun v ↦ _root_.PresheafOfModules.Hom.app ι₂ X (u ⊗ₜ v))
+          (map_add (ConcreteCategory.hom (_root_.PresheafOfModules.Hom.app dG X)) w w')).trans
           (app_tmul_add_right ι₂ X u _ _)
       rw [h, app_tmul_add_right, smul_add]
       abel)
     (fun X r u w ↦ by
-      have h : Hom.app ι₂ X (u ⊗ₜ Hom.app dG X (r • w)) =
-          r • Hom.app ι₂ X (u ⊗ₜ Hom.app dG X w) :=
-        (congrArg (fun v ↦ Hom.app ι₂ X (u ⊗ₜ v))
-          (map_smul (ConcreteCategory.hom (Hom.app dG X)) r w)).trans
+      have h : _root_.PresheafOfModules.Hom.app ι₂ X (u ⊗ₜ _root_.PresheafOfModules.Hom.app dG X (r • w)) =
+          r • _root_.PresheafOfModules.Hom.app ι₂ X (u ⊗ₜ _root_.PresheafOfModules.Hom.app dG X w) :=
+        (congrArg (fun v ↦ _root_.PresheafOfModules.Hom.app ι₂ X (u ⊗ₜ v))
+          (map_smul (ConcreteCategory.hom (_root_.PresheafOfModules.Hom.app dG X)) r w)).trans
           (app_tmul_smul_right ι₂ X r u _)
       rw [h, app_tmul_smul_right, smul_add, smul_comm])
     (fun X Y f u w ↦ by
-      have h : T.restrictₛₗ f (Hom.app ι₁ X (Hom.app dF X u ⊗ₜ w) +
-            c • Hom.app ι₂ X (u ⊗ₜ Hom.app dG X w)) =
-          T.restrictₛₗ f (Hom.app ι₁ X (Hom.app dF X u ⊗ₜ w)) +
-            c • T.restrictₛₗ f (Hom.app ι₂ X (u ⊗ₜ Hom.app dG X w)) := by
+      have h : T.restrictₛₗ f (_root_.PresheafOfModules.Hom.app ι₁ X (_root_.PresheafOfModules.Hom.app dF X u ⊗ₜ w) +
+            c • _root_.PresheafOfModules.Hom.app ι₂ X (u ⊗ₜ _root_.PresheafOfModules.Hom.app dG X w)) =
+          T.restrictₛₗ f (_root_.PresheafOfModules.Hom.app ι₁ X (_root_.PresheafOfModules.Hom.app dF X u ⊗ₜ w)) +
+            c • T.restrictₛₗ f (_root_.PresheafOfModules.Hom.app ι₂ X (u ⊗ₜ _root_.PresheafOfModules.Hom.app dG X w)) := by
         rw [map_add (T.restrictₛₗ f),
           map_zsmul (T.restrictₛₗ f)]
       rw [h, app_tmul_restrictₛₗ, app_tmul_restrictₛₗ, restrictₛₗ_naturality_apply,
@@ -430,8 +433,8 @@ noncomputable def tensorSignedDiff (c : ℤ) (dF : F ⟶ F') (dG : G ⟶ G')
 @[simp]
 theorem tensorSignedDiff_tmul (c : ℤ) (dF : F ⟶ F') (dG : G ⟶ G') (ι₁ : tensorObj F' G ⟶ T)
     (ι₂ : tensorObj F G' ⟶ T) (X : Cᵒᵖ) (u : F.obj X) (w : G.obj X) :
-    Hom.app (tensorSignedDiff c dF dG ι₁ ι₂) X (u ⊗ₜ w) =
-      Hom.app ι₁ X (Hom.app dF X u ⊗ₜ w) + c • Hom.app ι₂ X (u ⊗ₜ Hom.app dG X w) :=
+    _root_.PresheafOfModules.Hom.app (tensorSignedDiff c dF dG ι₁ ι₂) X (u ⊗ₜ w) =
+      _root_.PresheafOfModules.Hom.app ι₁ X (_root_.PresheafOfModules.Hom.app dF X u ⊗ₜ w) + c • _root_.PresheafOfModules.Hom.app ι₂ X (u ⊗ₜ _root_.PresheafOfModules.Hom.app dG X w) :=
   tensorMk_tmul _ _ _ _ _ _ X u w
 
 /-- The signed differential
@@ -441,67 +444,67 @@ noncomputable def tensorSignedDiff₃ (c₂ c₃ : ℤ) (dF : F ⟶ F') (dG : G 
     (ι₁ : tensorObj F' (tensorObj G H) ⟶ T) (ι₂ : tensorObj F (tensorObj G' H) ⟶ T)
     (ι₃ : tensorObj F (tensorObj G H') ⟶ T) : tensorObj F (tensorObj G H) ⟶ T :=
   tensorMk₃
-    (fun X x y z ↦ Hom.app ι₁ X (Hom.app dF X x ⊗ₜ (y ⊗ₜ z)) +
-      (c₂ • Hom.app ι₂ X (x ⊗ₜ (Hom.app dG X y ⊗ₜ z)) +
-        c₃ • Hom.app ι₃ X (x ⊗ₜ (y ⊗ₜ Hom.app dH X z))))
+    (fun X x y z ↦ _root_.PresheafOfModules.Hom.app ι₁ X (_root_.PresheafOfModules.Hom.app dF X x ⊗ₜ (y ⊗ₜ z)) +
+      (c₂ • _root_.PresheafOfModules.Hom.app ι₂ X (x ⊗ₜ (_root_.PresheafOfModules.Hom.app dG X y ⊗ₜ z)) +
+        c₃ • _root_.PresheafOfModules.Hom.app ι₃ X (x ⊗ₜ (y ⊗ₜ _root_.PresheafOfModules.Hom.app dH X z))))
     (fun X x x' y z ↦ by
-      have h : Hom.app ι₁ X (Hom.app dF X (x + x') ⊗ₜ (y ⊗ₜ z)) =
-          Hom.app ι₁ X (Hom.app dF X x ⊗ₜ (y ⊗ₜ z)) +
-            Hom.app ι₁ X (Hom.app dF X x' ⊗ₜ (y ⊗ₜ z)) :=
-        (congrArg (fun v ↦ Hom.app ι₁ X (v ⊗ₜ (y ⊗ₜ z)))
-          (map_add (ConcreteCategory.hom (Hom.app dF X)) x x')).trans
+      have h : _root_.PresheafOfModules.Hom.app ι₁ X (_root_.PresheafOfModules.Hom.app dF X (x + x') ⊗ₜ (y ⊗ₜ z)) =
+          _root_.PresheafOfModules.Hom.app ι₁ X (_root_.PresheafOfModules.Hom.app dF X x ⊗ₜ (y ⊗ₜ z)) +
+            _root_.PresheafOfModules.Hom.app ι₁ X (_root_.PresheafOfModules.Hom.app dF X x' ⊗ₜ (y ⊗ₜ z)) :=
+        (congrArg (fun v ↦ _root_.PresheafOfModules.Hom.app ι₁ X (v ⊗ₜ (y ⊗ₜ z)))
+          (map_add (ConcreteCategory.hom (_root_.PresheafOfModules.Hom.app dF X)) x x')).trans
           (app_tmul₃_add_left ι₁ X _ _ y z)
       rw [h, app_tmul₃_add_left, app_tmul₃_add_left, smul_add, smul_add]
       abel)
     (fun X r x y z ↦ by
-      have h : Hom.app ι₁ X (Hom.app dF X (r • x) ⊗ₜ (y ⊗ₜ z)) =
-          r • Hom.app ι₁ X (Hom.app dF X x ⊗ₜ (y ⊗ₜ z)) :=
-        (congrArg (fun v ↦ Hom.app ι₁ X (v ⊗ₜ (y ⊗ₜ z)))
-          (map_smul (ConcreteCategory.hom (Hom.app dF X)) r x)).trans
+      have h : _root_.PresheafOfModules.Hom.app ι₁ X (_root_.PresheafOfModules.Hom.app dF X (r • x) ⊗ₜ (y ⊗ₜ z)) =
+          r • _root_.PresheafOfModules.Hom.app ι₁ X (_root_.PresheafOfModules.Hom.app dF X x ⊗ₜ (y ⊗ₜ z)) :=
+        (congrArg (fun v ↦ _root_.PresheafOfModules.Hom.app ι₁ X (v ⊗ₜ (y ⊗ₜ z)))
+          (map_smul (ConcreteCategory.hom (_root_.PresheafOfModules.Hom.app dF X)) r x)).trans
           (app_tmul₃_smul_left ι₁ X r _ y z)
       rw [h, app_tmul₃_smul_left, app_tmul₃_smul_left, smul_add, smul_add, smul_comm c₂ r,
         smul_comm c₃ r])
     (fun X x y y' z ↦ by
-      have h : Hom.app ι₂ X (x ⊗ₜ (Hom.app dG X (y + y') ⊗ₜ z)) =
-          Hom.app ι₂ X (x ⊗ₜ (Hom.app dG X y ⊗ₜ z)) +
-            Hom.app ι₂ X (x ⊗ₜ (Hom.app dG X y' ⊗ₜ z)) :=
-        (congrArg (fun v ↦ Hom.app ι₂ X (x ⊗ₜ (v ⊗ₜ z)))
-          (map_add (ConcreteCategory.hom (Hom.app dG X)) y y')).trans
+      have h : _root_.PresheafOfModules.Hom.app ι₂ X (x ⊗ₜ (_root_.PresheafOfModules.Hom.app dG X (y + y') ⊗ₜ z)) =
+          _root_.PresheafOfModules.Hom.app ι₂ X (x ⊗ₜ (_root_.PresheafOfModules.Hom.app dG X y ⊗ₜ z)) +
+            _root_.PresheafOfModules.Hom.app ι₂ X (x ⊗ₜ (_root_.PresheafOfModules.Hom.app dG X y' ⊗ₜ z)) :=
+        (congrArg (fun v ↦ _root_.PresheafOfModules.Hom.app ι₂ X (x ⊗ₜ (v ⊗ₜ z)))
+          (map_add (ConcreteCategory.hom (_root_.PresheafOfModules.Hom.app dG X)) y y')).trans
           (app_tmul₃_add_mid ι₂ X x _ _ z)
       rw [h, app_tmul₃_add_mid, app_tmul₃_add_mid, smul_add, smul_add]
       abel)
     (fun X r x y z ↦ by
-      have h : Hom.app ι₂ X (x ⊗ₜ (Hom.app dG X (r • y) ⊗ₜ z)) =
-          r • Hom.app ι₂ X (x ⊗ₜ (Hom.app dG X y ⊗ₜ z)) :=
-        (congrArg (fun v ↦ Hom.app ι₂ X (x ⊗ₜ (v ⊗ₜ z)))
-          (map_smul (ConcreteCategory.hom (Hom.app dG X)) r y)).trans
+      have h : _root_.PresheafOfModules.Hom.app ι₂ X (x ⊗ₜ (_root_.PresheafOfModules.Hom.app dG X (r • y) ⊗ₜ z)) =
+          r • _root_.PresheafOfModules.Hom.app ι₂ X (x ⊗ₜ (_root_.PresheafOfModules.Hom.app dG X y ⊗ₜ z)) :=
+        (congrArg (fun v ↦ _root_.PresheafOfModules.Hom.app ι₂ X (x ⊗ₜ (v ⊗ₜ z)))
+          (map_smul (ConcreteCategory.hom (_root_.PresheafOfModules.Hom.app dG X)) r y)).trans
           (app_tmul₃_smul_mid ι₂ X r x _ z)
       rw [h, app_tmul₃_smul_mid, app_tmul₃_smul_mid, smul_add, smul_add, smul_comm c₂ r,
         smul_comm c₃ r])
     (fun X x y z z' ↦ by
-      have h : Hom.app ι₃ X (x ⊗ₜ (y ⊗ₜ Hom.app dH X (z + z'))) =
-          Hom.app ι₃ X (x ⊗ₜ (y ⊗ₜ Hom.app dH X z)) +
-            Hom.app ι₃ X (x ⊗ₜ (y ⊗ₜ Hom.app dH X z')) :=
-        (congrArg (fun v ↦ Hom.app ι₃ X (x ⊗ₜ (y ⊗ₜ v)))
-          (map_add (ConcreteCategory.hom (Hom.app dH X)) z z')).trans
+      have h : _root_.PresheafOfModules.Hom.app ι₃ X (x ⊗ₜ (y ⊗ₜ _root_.PresheafOfModules.Hom.app dH X (z + z'))) =
+          _root_.PresheafOfModules.Hom.app ι₃ X (x ⊗ₜ (y ⊗ₜ _root_.PresheafOfModules.Hom.app dH X z)) +
+            _root_.PresheafOfModules.Hom.app ι₃ X (x ⊗ₜ (y ⊗ₜ _root_.PresheafOfModules.Hom.app dH X z')) :=
+        (congrArg (fun v ↦ _root_.PresheafOfModules.Hom.app ι₃ X (x ⊗ₜ (y ⊗ₜ v)))
+          (map_add (ConcreteCategory.hom (_root_.PresheafOfModules.Hom.app dH X)) z z')).trans
           (app_tmul₃_add_right ι₃ X x y _ _)
       rw [h, app_tmul₃_add_right, app_tmul₃_add_right, smul_add, smul_add]
       abel)
     (fun X r x y z ↦ by
-      have h : Hom.app ι₃ X (x ⊗ₜ (y ⊗ₜ Hom.app dH X (r • z))) =
-          r • Hom.app ι₃ X (x ⊗ₜ (y ⊗ₜ Hom.app dH X z)) :=
-        (congrArg (fun v ↦ Hom.app ι₃ X (x ⊗ₜ (y ⊗ₜ v)))
-          (map_smul (ConcreteCategory.hom (Hom.app dH X)) r z)).trans
+      have h : _root_.PresheafOfModules.Hom.app ι₃ X (x ⊗ₜ (y ⊗ₜ _root_.PresheafOfModules.Hom.app dH X (r • z))) =
+          r • _root_.PresheafOfModules.Hom.app ι₃ X (x ⊗ₜ (y ⊗ₜ _root_.PresheafOfModules.Hom.app dH X z)) :=
+        (congrArg (fun v ↦ _root_.PresheafOfModules.Hom.app ι₃ X (x ⊗ₜ (y ⊗ₜ v)))
+          (map_smul (ConcreteCategory.hom (_root_.PresheafOfModules.Hom.app dH X)) r z)).trans
           (app_tmul₃_smul_right ι₃ X r x y _)
       rw [h, app_tmul₃_smul_right, app_tmul₃_smul_right, smul_add, smul_add, smul_comm c₂ r,
         smul_comm c₃ r])
     (fun X Y f x y z ↦ by
-      have h : T.restrictₛₗ f (Hom.app ι₁ X (Hom.app dF X x ⊗ₜ (y ⊗ₜ z)) +
-            (c₂ • Hom.app ι₂ X (x ⊗ₜ (Hom.app dG X y ⊗ₜ z)) +
-              c₃ • Hom.app ι₃ X (x ⊗ₜ (y ⊗ₜ Hom.app dH X z)))) =
-          T.restrictₛₗ f (Hom.app ι₁ X (Hom.app dF X x ⊗ₜ (y ⊗ₜ z))) +
-            (c₂ • T.restrictₛₗ f (Hom.app ι₂ X (x ⊗ₜ (Hom.app dG X y ⊗ₜ z))) +
-              c₃ • T.restrictₛₗ f (Hom.app ι₃ X (x ⊗ₜ (y ⊗ₜ Hom.app dH X z)))) := by
+      have h : T.restrictₛₗ f (_root_.PresheafOfModules.Hom.app ι₁ X (_root_.PresheafOfModules.Hom.app dF X x ⊗ₜ (y ⊗ₜ z)) +
+            (c₂ • _root_.PresheafOfModules.Hom.app ι₂ X (x ⊗ₜ (_root_.PresheafOfModules.Hom.app dG X y ⊗ₜ z)) +
+              c₃ • _root_.PresheafOfModules.Hom.app ι₃ X (x ⊗ₜ (y ⊗ₜ _root_.PresheafOfModules.Hom.app dH X z)))) =
+          T.restrictₛₗ f (_root_.PresheafOfModules.Hom.app ι₁ X (_root_.PresheafOfModules.Hom.app dF X x ⊗ₜ (y ⊗ₜ z))) +
+            (c₂ • T.restrictₛₗ f (_root_.PresheafOfModules.Hom.app ι₂ X (x ⊗ₜ (_root_.PresheafOfModules.Hom.app dG X y ⊗ₜ z))) +
+              c₃ • T.restrictₛₗ f (_root_.PresheafOfModules.Hom.app ι₃ X (x ⊗ₜ (y ⊗ₜ _root_.PresheafOfModules.Hom.app dH X z)))) := by
         rw [map_add (T.restrictₛₗ f),
           map_add (T.restrictₛₗ f),
           map_zsmul (T.restrictₛₗ f),
@@ -517,10 +520,10 @@ theorem tensorSignedDiff₃_tmul (c₂ c₃ : ℤ) (dF : F ⟶ F') (dG : G ⟶ G
     (ι₁ : tensorObj F' (tensorObj G H) ⟶ T) (ι₂ : tensorObj F (tensorObj G' H) ⟶ T)
     (ι₃ : tensorObj F (tensorObj G H') ⟶ T) (X : Cᵒᵖ) (x : F.obj X) (y : G.obj X)
     (z : H.obj X) :
-    Hom.app (tensorSignedDiff₃ c₂ c₃ dF dG dH ι₁ ι₂ ι₃) X (x ⊗ₜ (y ⊗ₜ z)) =
-      Hom.app ι₁ X (Hom.app dF X x ⊗ₜ (y ⊗ₜ z)) +
-        (c₂ • Hom.app ι₂ X (x ⊗ₜ (Hom.app dG X y ⊗ₜ z)) +
-          c₃ • Hom.app ι₃ X (x ⊗ₜ (y ⊗ₜ Hom.app dH X z))) :=
+    _root_.PresheafOfModules.Hom.app (tensorSignedDiff₃ c₂ c₃ dF dG dH ι₁ ι₂ ι₃) X (x ⊗ₜ (y ⊗ₜ z)) =
+      _root_.PresheafOfModules.Hom.app ι₁ X (_root_.PresheafOfModules.Hom.app dF X x ⊗ₜ (y ⊗ₜ z)) +
+        (c₂ • _root_.PresheafOfModules.Hom.app ι₂ X (x ⊗ₜ (_root_.PresheafOfModules.Hom.app dG X y ⊗ₜ z)) +
+          c₃ • _root_.PresheafOfModules.Hom.app ι₃ X (x ⊗ₜ (y ⊗ₜ _root_.PresheafOfModules.Hom.app dH X z))) :=
   tensorMk₃_tmul _ _ _ _ _ _ _ _ X x y z
 
 end SignedDiff
@@ -540,9 +543,9 @@ theorem tensorHom_comp_tensorHom (u : F ⟶ F') (u' : F' ⟶ F'') (v : G ⟶ G')
     tensorHom u v ≫ tensorHom u' v' = tensorHom (u ≫ u') (v ≫ v') :=
   tensorObj_hom_ext fun X x y ↦
     ((comp_app_apply (tensorHom u v) (tensorHom u' v') X (x ⊗ₜ y)).trans
-        ((congrArg (fun w ↦ Hom.app (tensorHom u' v') X w)
+        ((congrArg (fun w ↦ _root_.PresheafOfModules.Hom.app (tensorHom u' v') X w)
             (tensorHom_tmul u v X x y)).trans
-          (tensorHom_tmul u' v' X (Hom.app u X x) (Hom.app v X y)))).trans
+          (tensorHom_tmul u' v' X (_root_.PresheafOfModules.Hom.app u X x) (_root_.PresheafOfModules.Hom.app v X y)))).trans
       (tensorHom_tmul (u ≫ u') (v ≫ v') X x y).symm
 
 end TensorHomFunctorial
@@ -550,8 +553,9 @@ end TensorHomFunctorial
 end PresheafOfModules
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
-open CategoryTheory.Sheaf
+open _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] {Osharp : Sheaf J CommRingCat.{t}}
@@ -564,7 +568,7 @@ abbrev TensorIndex (n : ℤ) : Type := {p : ℤ × ℤ // p.1 + p.2 = n}
 `n` of the relative tensor product. -/
 abbrev RelationIndex (n : ℤ) : Type := {i : ℤ × ℤ × ℤ // i.1 + i.2.1 + i.2.2 = n}
 
-variable {A : GradedAlgebra.{t, m} (toRingCat J Osharp)}
+variable {A : GradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- The right action of a graded module commutes with restriction. -/
 theorem GradedModule.smul_restrictₛₗ (P : GradedModule.{t, m, m} A) (n i : ℤ) {U V : Cᵒᵖ}
@@ -758,9 +762,9 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasWeakSheafify J AddCom
 /-- Degree `n` of the relative tensor product `P ⊗_A N` of a right graded `A`-module with a left
 graded `A`-module: the associated sheaf of the cokernel of the balance map. -/
 @[stacks 0FR2 "degree `n` of the graded tensor product, as the cokernel of the balance map"]
-noncomputable def gradedTensor (n : ℤ) : SheafOfModules.{m} (toRingCat J Osharp) :=
-  (PresheafOfModules.sheafification (R := toRingCat J Osharp)
-    (𝟙 (toRingCat J Osharp).obj)).obj (gradedTensorPre P N n)
+noncomputable def gradedTensor (n : ℤ) : SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp) :=
+  (PresheafOfModules.sheafification (R := CategoryTheory.Sheaf.toRingCat J Osharp)
+    (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).obj (gradedTensorPre P N n)
 
 end Sheafify
 
@@ -857,8 +861,8 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasWeakSheafify J AddCom
 /-- Degree `n` of the map `P ⊗_A N ⟶ P ⊗_A N'` induced by a homomorphism of left graded
 modules. -/
 noncomputable def gradedTensorMap (n : ℤ) : gradedTensor P N n ⟶ gradedTensor P N' n :=
-  (PresheafOfModules.sheafification (R := toRingCat J Osharp)
-    (𝟙 (toRingCat J Osharp).obj)).map (gradedTensorMapPre P f n)
+  (PresheafOfModules.sheafification (R := CategoryTheory.Sheaf.toRingCat J Osharp)
+    (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).map (gradedTensorMapPre P f n)
 
 end Sheafify
 
@@ -1008,29 +1012,29 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasWeakSheafify J AddCom
 /-- Degree `n` of the map `P ⊗_A N ⟶ P' ⊗_A N` induced by a homomorphism of right graded
 modules. -/
 noncomputable def gradedTensorMapRight (n : ℤ) : gradedTensor P N n ⟶ gradedTensor P' N n :=
-  (PresheafOfModules.sheafification (R := toRingCat J Osharp)
-    (𝟙 (toRingCat J Osharp).obj)).map (gradedTensorMapPreRight h N n)
+  (PresheafOfModules.sheafification (R := CategoryTheory.Sheaf.toRingCat J Osharp)
+    (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).map (gradedTensorMapPreRight h N n)
 
 /-- `SheafOfModules.RelativeTensor.gradedTensorMapRight` preserves identities. -/
 theorem gradedTensorMapRight_id (n : ℤ) :
     gradedTensorMapRight (𝟙 P) N n = 𝟙 (gradedTensor P N n) := by
   rw [gradedTensorMapRight, gradedTensorMapPreRight_id]
-  exact (PresheafOfModules.sheafification (R := toRingCat J Osharp)
-    (𝟙 (toRingCat J Osharp).obj)).map_id _
+  exact (PresheafOfModules.sheafification (R := CategoryTheory.Sheaf.toRingCat J Osharp)
+    (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).map_id _
 
 /-- `SheafOfModules.RelativeTensor.gradedTensorMapRight` preserves composition. -/
 theorem gradedTensorMapRight_comp (h : P ⟶ P') (h' : P' ⟶ P'') (n : ℤ) :
     gradedTensorMapRight (h ≫ h') N n =
       gradedTensorMapRight h N n ≫ gradedTensorMapRight h' N n := by
   rw [gradedTensorMapRight, gradedTensorMapPreRight_comp]
-  exact (PresheafOfModules.sheafification (R := toRingCat J Osharp)
-    (𝟙 (toRingCat J Osharp).obj)).map_comp _ _
+  exact (PresheafOfModules.sheafification (R := CategoryTheory.Sheaf.toRingCat J Osharp)
+    (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).map_comp _ _
 
 /-- The functor `- ⊗_A N` from right graded `A`-modules to graded `O`-modules, for a fixed left
 graded `A`-module `N`. -/
 @[stacks 0FR2 "the functor `- ⊗_A N` on right graded modules"]
 noncomputable def gradedTensorFunctor :
-    GradedModule.{t, m, m} A ⥤ GradedObject ℤ (SheafOfModules.{m} (toRingCat J Osharp)) where
+    GradedModule.{t, m, m} A ⥤ GradedObject ℤ (SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp)) where
   obj Q n := gradedTensor Q N n
   map k n := gradedTensorMapRight k N n
   map_id _ := funext fun n ↦ gradedTensorMapRight_id N n
@@ -1152,7 +1156,7 @@ cokernel of the balance map. -/
 noncomputable abbrev gradedTensorUnit (n : ℤ) :
     gradedTensorPre P N n ⟶ (gradedTensor P N n).val :=
   (PresheafOfModules.sheafificationAdjunction
-    (𝟙 (toRingCat J Osharp).obj)).unit.app (gradedTensorPre P N n)
+    (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).unit.app (gradedTensorPre P N n)
 
 /-- The local section `x ⊗ y` of degree `n` of `P ⊗_A N`, for `x` of degree `p` and `y` of
 degree `q` with `p + q = n`. -/
@@ -1165,22 +1169,22 @@ noncomputable def tmul (n : ℤ) (p : TensorIndex n) (X : Cᵒᵖ)
 
 /-- **The universal property of `P ⊗_A N`, descent.** A balanced bilinear family of total
 degree `n` into a sheaf of modules `K` descends to a morphism `P ⊗_A N → K` in degree `n`. -/
-noncomputable def Balanced.desc {K : SheafOfModules.{m} (toRingCat J Osharp)} {n : ℤ}
+noncomputable def Balanced.desc {K : SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp)} {n : ℤ}
     (β : Balanced P N K.val n) : gradedTensor P N n ⟶ K :=
-  ((PresheafOfModules.sheafificationAdjunction (𝟙 (toRingCat J Osharp).obj)).homEquiv
+  ((PresheafOfModules.sheafificationAdjunction (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).homEquiv
     (gradedTensorPre P N n) K).symm β.descPre
 
 /-- **The universal property of `P ⊗_A N`, computation.** The descent
 `SheafOfModules.RelativeTensor.Balanced.desc` of a balanced bilinear family sends the local
 section `x ⊗ y` to the value of the family at `(x, y)`. -/
-theorem Balanced.desc_tmul {K : SheafOfModules.{m} (toRingCat J Osharp)} {n : ℤ}
+theorem Balanced.desc_tmul {K : SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp)} {n : ℤ}
     (β : Balanced P N K.val n) (p : TensorIndex n) (X : Cᵒᵖ)
     (x : (P.piece p.val.1).val.obj X) (y : (N.piece p.val.2).val.obj X) :
     PresheafOfModules.Hom.app (β.desc P N).val X (tmul P N n p X x y) =
       (β.app p).app X x y := by
   refine (PresheafOfModules.hom_congr_apply
     (PresheafOfModules.sheafificationAdjunction_unit_comp_homEquiv_symm
-      (𝟙 (toRingCat J Osharp).obj) (N := K) β.descPre) X
+      (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) (N := K) β.descPre) X
     (PresheafOfModules.Hom.app (gradedTensorπ P N n) X
       (PresheafOfModules.Hom.app (tensorSumι P N p) X (x ⊗ₜ y)))).trans ?_
   refine (PresheafOfModules.hom_congr_apply β.gradedTensorπ_descPre X
@@ -1189,7 +1193,7 @@ theorem Balanced.desc_tmul {K : SheafOfModules.{m} (toRingCat J Osharp)} {n : �
 
 /-- **The universal property of `P ⊗_A N`, uniqueness.** Two morphisms out of degree `n` of
 `P ⊗_A N` which agree on all local sections `x ⊗ y` are equal. -/
-theorem gradedTensor_hom_ext {K : SheafOfModules.{m} (toRingCat J Osharp)} {n : ℤ}
+theorem gradedTensor_hom_ext {K : SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp)} {n : ℤ}
     {φ ψ : gradedTensor P N n ⟶ K}
     (h : ∀ (p : TensorIndex n) (X : Cᵒᵖ) (x : (P.piece p.val.1).val.obj X)
         (y : (N.piece p.val.2).val.obj X),
@@ -1248,10 +1252,10 @@ private theorem sheafification_map_tmul {P P' : GradedModule.{t, m, m} A}
     (x' : (P'.piece p.val.1).val.obj X) (y' : (N'.piece p.val.2).val.obj X)
     (hxy : PresheafOfModules.Hom.app ψ X (PresheafOfModules.Hom.app (tensorSumι P N p) X (x ⊗ₜ y)) =
       PresheafOfModules.Hom.app (tensorSumι P' N' p) X (x' ⊗ₜ y')) :
-    PresheafOfModules.Hom.app ((PresheafOfModules.sheafification (R := toRingCat J Osharp)
-        (𝟙 (toRingCat J Osharp).obj)).map φ).val X (tmul P N n p X x y) =
+    PresheafOfModules.Hom.app ((PresheafOfModules.sheafification (R := CategoryTheory.Sheaf.toRingCat J Osharp)
+        (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).map φ).val X (tmul P N n p X x y) =
       tmul P' N' n p X x' y' := by
-  refine (PresheafOfModules.unit_naturality_apply (α := 𝟙 (toRingCat J Osharp).obj)
+  refine (PresheafOfModules.unit_naturality_apply (α := 𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
     (φ := φ) X _).trans ?_
   refine congrArg (PresheafOfModules.Hom.app (gradedTensorUnit P' N' n) X) ?_
   refine (PresheafOfModules.hom_congr_apply' hψ X _).trans ?_
@@ -1283,3 +1287,4 @@ end Functoriality
 end RelativeTensor
 
 end SheafOfModules
+end Stacks

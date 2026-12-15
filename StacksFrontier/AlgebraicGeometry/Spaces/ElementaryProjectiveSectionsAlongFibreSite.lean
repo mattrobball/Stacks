@@ -28,13 +28,15 @@ point with trivial residue field extension are determined by their image in the 
 * [Stacks Project, Tag 0CWC](https://stacks.math.columbia.edu/tag/0CWC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 05KW, pointed and elementary, inside the big fppf site.** Let `h : D ⟶ E` be a
 morphism of the site whose morphism of schemes is of finite presentation, `G` a quasi-coherent
@@ -44,7 +46,7 @@ objects `D'`, `E'` of the site, étale morphisms `p : D' ⟶ D`, `q : E' ⟶ E`,
 residue fields, such that every point of the fibre over `ε` is `p(d)` for a point `d` with
 `k(d) = ε'`, and the sections of `p^* G` are projective over `Γ(E', 𝒪)`. -/
 theorem exists_isAffine_elementary_etale_hom_projective_sections_along_fibre
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (D E : BigFppfOver B S hS) (h : D ⟶ E)
     (G : ((BigFppfOver.toScheme B S hS).obj D).Modules)
     (ε : (BigFppfOver.toScheme B S hS).obj E)
@@ -53,23 +55,23 @@ theorem exists_isAffine_elementary_etale_hom_projective_sections_along_fibre
     (hflat : ∀ δ : (BigFppfOver.toScheme B S hS).obj D,
       (BigFppfOver.toScheme B S hS).map h δ = ε →
       AlgebraicGeometry.IsFlatOverAt
-        (LocallyRingedSpace.forgetToSheafedSpace.map
+        (AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace.map
           ((BigFppfOver.toScheme B S hS).map h).toLRSHom) G δ) :
     ∃ (D' E' : BigFppfOver B S hS) (p : D' ⟶ D) (q : E' ⟶ E) (k : D' ⟶ E')
       (ε' : (BigFppfOver.toScheme B S hS).obj E'),
-      Etale ((BigFppfOver.toScheme B S hS).map p) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map q) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) ∧
       k ≫ q = p ≫ h ∧
       (BigFppfOver.toScheme B S hS).map q ε' = ε ∧
       IsIso (((BigFppfOver.toScheme B S hS).map q).residueFieldMap ε') ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj D') ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj E') ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj D') ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj E') ∧
       (∀ δ : (BigFppfOver.toScheme B S hS).obj D,
         (BigFppfOver.toScheme B S hS).map h δ = ε →
         ∃ d : (BigFppfOver.toScheme B S hS).obj D',
           (BigFppfOver.toScheme B S hS).map p d = δ ∧
           (BigFppfOver.toScheme B S hS).map k d = ε') ∧
-      (let M := (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map p)).obj G
+      (let M := (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map p)).obj G
        letI : Module Γ((BigFppfOver.toScheme B S hS).obj E', ⊤) Γ(M, ⊤) :=
          Module.compHom Γ(M, ⊤) ((BigFppfOver.toScheme B S hS).map k).appTop.hom
        Module.Projective Γ((BigFppfOver.toScheme B S hS).obj E', ⊤) Γ(M, ⊤)) := by
@@ -84,7 +86,7 @@ theorem exists_isAffine_elementary_etale_hom_projective_sections_along_fibre
         hflat _ (by
           have hx : ((BigFppfOver.toScheme B S hS).map h).fiberι ε x ∈
               (BigFppfOver.toScheme B S hS).map h ⁻¹' {ε} := by
-            rw [← Scheme.Hom.range_fiberι]
+            rw [← AlgebraicGeometry.Scheme.Hom.range_fiberι]
             exact Set.mem_range_self x
           exact hx)
   have := hNaff
@@ -120,8 +122,9 @@ theorem exists_isAffine_elementary_etale_hom_projective_sections_along_fibre
       ⟨δ, hδ⟩)
     refine ⟨d, ?_, hdk⟩
     change g d = δ
-    rw [hd, Scheme.Hom.fiberι_fiberHomeo_symm]
+    rw [hd, AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm]
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

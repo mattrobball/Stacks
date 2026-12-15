@@ -55,43 +55,45 @@ of sections on affine opens.
 * [Stacks Project, Tag 02KB](https://stacks.math.columbia.edu/tag/02KB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The dictionary between points of an affine open and primes of its ring of sections -/
 
 /-- Every prime of the ring of sections of an affine open is the prime of a point of it. -/
-theorem IsAffineOpen.primeIdealOf_fromSpec {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
+theorem IsAffineOpen.primeIdealOf_fromSpec {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     (q : PrimeSpectrum Γ(X, U)) (hq : hU.fromSpec q ∈ U) :
     hU.primeIdealOf ⟨hU.fromSpec q, hq⟩ = q :=
   hU.fromSpec.isOpenEmbedding.injective (by rw [hU.fromSpec_primeIdealOf])
 
 /-- The point of a prime of the ring of sections of an affine open lies in that open. -/
-theorem IsAffineOpen.fromSpec_mem {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
+theorem IsAffineOpen.fromSpec_mem {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     (q : PrimeSpectrum Γ(X, U)) : hU.fromSpec q ∈ U := by
   have h : hU.fromSpec q ∈ Set.range (fun z ↦ hU.fromSpec.base z) := ⟨q, rfl⟩
   rwa [hU.range_fromSpec] at h
 
 /-- The prime of a point of the preimage of an affine open contracts along the morphism to the
 prime of its image. -/
-theorem comap_primeIdealOf_app {R X : Scheme.{u}} (π : R ⟶ X) {U : X.Opens}
-    (hU : IsAffineOpen U) (hP : IsAffineOpen (π ⁻¹ᵁ U)) {p : R} (hp : p ∈ π ⁻¹ᵁ U) :
+theorem comap_primeIdealOf_app {R X : AlgebraicGeometry.Scheme.{u}} (π : R ⟶ X) {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hP : AlgebraicGeometry.IsAffineOpen (π ⁻¹ᵁ U)) {p : R} (hp : p ∈ π ⁻¹ᵁ U) :
     PrimeSpectrum.comap (π.app U).hom (hP.primeIdealOf ⟨p, hp⟩) =
       hU.primeIdealOf ⟨π.base p, hp⟩ := by
-  have h := IsAffineOpen.comap_primeIdealOf_appLE (f := π) U hU (π ⁻¹ᵁ U) hP le_rfl hp
-  rwa [Scheme.Hom.appLE_eq_app] at h
+  have h := AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE (f := π) U hU (π ⁻¹ᵁ U) hP le_rfl hp
+  rwa [AlgebraicGeometry.Scheme.Hom.appLE_eq_app] at h
 
 /-! ### The nonvanishing locus of a norm -/
 
 /-- The nonvanishing locus of a function on `U` whose vanishing in a prime of `Γ(X, U)` is
 detected by the primes of `Γ(R, π⁻¹U)` over it. -/
-private theorem mem_basicOpen_iff_forall_of_comap {R X : Scheme.{u}} (π : R ⟶ X) {U : X.Opens}
-    (hU : IsAffineOpen U) (hP : IsAffineOpen (π ⁻¹ᵁ U)) (a : Γ(R, π ⁻¹ᵁ U)) (N : Γ(X, U))
+private theorem mem_basicOpen_iff_forall_of_comap {R X : AlgebraicGeometry.Scheme.{u}} (π : R ⟶ X) {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hP : AlgebraicGeometry.IsAffineOpen (π ⁻¹ᵁ U)) (a : Γ(R, π ⁻¹ᵁ U)) (N : Γ(X, U))
     (hN : ∀ p : PrimeSpectrum Γ(X, U), N ∈ p.asIdeal ↔ ∃ q : PrimeSpectrum Γ(R, π ⁻¹ᵁ U),
       PrimeSpectrum.comap (π.app U).hom q = p ∧ a ∈ q.asIdeal)
     {v : X} (hv : v ∈ U) :
@@ -99,27 +101,27 @@ private theorem mem_basicOpen_iff_forall_of_comap {R X : Scheme.{u}} (π : R ⟶
   rw [hU.mem_basicOpen_iff_notMem_primeIdealOf ⟨v, hv⟩ N, hN (hU.primeIdealOf ⟨v, hv⟩)]
   constructor
   · intro hno p hp
-    have hpU : p ∈ π ⁻¹ᵁ U := by rwa [Scheme.Hom.mem_preimage, hp]
+    have hpU : p ∈ π ⁻¹ᵁ U := by rwa [AlgebraicGeometry.Scheme.Hom.mem_preimage, hp]
     rw [hP.mem_basicOpen_iff_notMem_primeIdealOf ⟨p, hpU⟩ a]
     intro hmem
     refine hno ⟨hP.primeIdealOf ⟨p, hpU⟩, ?_, hmem⟩
     rw [comap_primeIdealOf_app π hU hP hpU]
     exact congrArg hU.primeIdealOf (Subtype.ext hp)
   · rintro hall ⟨q, hq, hmem⟩
-    have hqm := hP.fromSpec_mem q
-    have hqeq := hP.primeIdealOf_fromSpec q hqm
+    have hqm := (AlgebraicGeometry.IsAffineOpen.fromSpec_mem hP q)
+    have hqeq := (AlgebraicGeometry.IsAffineOpen.primeIdealOf_fromSpec hP q hqm)
     have hvq : π.base (hP.fromSpec q) = v := by
       have h := comap_primeIdealOf_app π hU hP hqm
       rw [hqeq] at h
-      exact congrArg Subtype.val (hU.primeIdealOf_injective (h.symm.trans hq))
+      exact congrArg Subtype.val ((AlgebraicGeometry.IsAffineOpen.primeIdealOf_injective hU (h.symm.trans hq)))
     exact (hP.mem_basicOpen_iff_notMem_primeIdealOf ⟨_, hqm⟩ a).mp (hall _ hvq) (by rwa [hqeq])
 
 /-- **The nonvanishing locus of a norm.** Let `π : R ⟶ X` be a morphism of schemes and let `U` be
 an affine open of `X` with affine preimage, making `Γ(R, π⁻¹U)` a finite projective
 `Γ(X, U)`-module, and let `a` be a function on `π⁻¹U`. A point of `U` lies in the basic open of
 the norm of `a` exactly when `a` is nonvanishing at every point of `R` above it. -/
-theorem mem_basicOpen_projectiveNorm_iff {R X : Scheme.{u}} (π : R ⟶ X) {U : X.Opens}
-    (hU : IsAffineOpen U) (hP : IsAffineOpen (π ⁻¹ᵁ U))
+theorem mem_basicOpen_projectiveNorm_iff {R X : AlgebraicGeometry.Scheme.{u}} (π : R ⟶ X) {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hP : AlgebraicGeometry.IsAffineOpen (π ⁻¹ᵁ U))
     (hfin : letI : Algebra Γ(X, U) Γ(R, π ⁻¹ᵁ U) := (π.app U).hom.toAlgebra;
       Module.Finite Γ(X, U) Γ(R, π ⁻¹ᵁ U))
     (hproj : letI : Algebra Γ(X, U) Γ(R, π ⁻¹ᵁ U) := (π.app U).hom.toAlgebra;
@@ -141,17 +143,17 @@ theorem mem_basicOpen_projectiveNorm_iff {R X : Scheme.{u}} (π : R ⟶ X) {U : 
 /-- **The sections of a finite locally free morphism over an affine open.** For a finite locally
 free `f : X ⟶ Y` and an affine open `U` of `Y`, the ring `Γ(X, f⁻¹U)` is a finite projective
 module over `Γ(Y, U)`. -/
-theorem finite_projective_app_of_isFiniteLocallyFree {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [Stacks.Morphisms.IsFiniteLocallyFree f] {U : Y.Opens} (hU : IsAffineOpen U) :
+theorem finite_projective_app_of_isFiniteLocallyFree {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [Stacks.Morphisms.IsFiniteLocallyFree f] {U : Y.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
     letI : Algebra Γ(Y, U) Γ(X, f ⁻¹ᵁ U) := (f.app U).hom.toAlgebra
     Module.Finite Γ(Y, U) Γ(X, f ⁻¹ᵁ U) ∧ Module.Projective Γ(Y, U) Γ(X, f ⁻¹ᵁ U) := by
   obtain ⟨_, _, _⟩ :=
     (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation f).mp
       inferInstance
-  have hPaff : IsAffineOpen (f ⁻¹ᵁ U) := IsAffineHom.isAffine_preimage U hU
+  have hPaff : AlgebraicGeometry.IsAffineOpen (f ⁻¹ᵁ U) := AlgebraicGeometry.IsAffineHom.isAffine_preimage U hU
   have hflatLE := f.flat_appLE hU hPaff (le_refl (f ⁻¹ᵁ U))
   have hpresLE := f.finitePresentation_appLE hU hPaff (le_refl (f ⁻¹ᵁ U))
-  rw [Scheme.Hom.appLE_eq_app] at hflatLE hpresLE
+  rw [AlgebraicGeometry.Scheme.Hom.appLE_eq_app] at hflatLE hpresLE
   let : Algebra Γ(Y, U) Γ(X, f ⁻¹ᵁ U) := (f.app U).hom.toAlgebra
   let : Module.Finite Γ(Y, U) Γ(X, f ⁻¹ᵁ U) := f.finite_app U hU
   let : Module.Flat Γ(Y, U) Γ(X, f ⁻¹ᵁ U) := hflatLE
@@ -163,3 +165,4 @@ theorem finite_projective_app_of_isFiniteLocallyFree {X Y : Scheme.{u}} (f : X �
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -133,7 +133,7 @@ theorem isZero_rightDerived_etaleModuleDirectImage_of_isIntegralHom (Λ : Type r
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] (F : EtaleModules.{u, r} Λ X) (q : ℕ)
     (hq : 2 * 0 < q) :
     IsZero (((etaleModuleDirectImage.{u, r} Λ f).rightDerived q).obj F) :=
-  Functor.isZero_rightDerived_of_exactFunctor _
+  CategoryTheory.Functor.isZero_rightDerived_of_exactFunctor _
     (etaleModuleDirectImage_exact_of_isIntegralHom Λ f) F q (by omega)
 
 /-- For an integral morphism of schemes `f : X ⟶ Y` there is a degree `d` such that

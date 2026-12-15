@@ -39,17 +39,19 @@ type of `ℒ` is automatic over a Noetherian ring of sections.
 * [Stacks Project, Tag 07UK](https://stacks.math.columbia.edu/tag/07UK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- If an ideal `K` of `R` generates the unit ideal of the localization `R_f`, then some power
 of `f` lies in `K`. -/
@@ -71,9 +73,9 @@ private theorem pow_mem_of_map_eq_top {R R' : Type*} [CommRing R] [CommRing R'] 
 with `V(𝒦) ⊆ V(ℒ)`, `𝒦` quasi-coherent. Over an étale chart `U` with affine underlying scheme,
 `ℒ(U)` lies in the radical of `𝒦(U)`. -/
 theorem chartSectionIdeal_le_radical_of_idealZeroLocus_subset (X : AlgebraicSpaces B S hS)
-    (K L : IdealSheaves B S hS X.obj X.property) (hK : K.toSheafOfModules.IsQuasicoherentOnSite)
+    (K L : IdealSheaves B S hS X.obj X.property) (hK : (SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules))
     (h : idealZeroLocus B S hS X K ⊆ idealZeroLocus B S hS X L)
-    (U : SmallEtale B S hS X.obj) (hU : IsAffine (chartScheme U)) :
+    (U : SmallEtale B S hS X.obj) (hU : AlgebraicGeometry.IsAffine (chartScheme U)) :
     chartSectionIdeal B S hS X.obj X.property L U ≤ (chartSectionIdeal B S hS X.obj X.property K
         U).radical := by
   intro f hf
@@ -81,7 +83,7 @@ theorem chartSectionIdeal_le_radical_of_idealZeroLocus_subset (X : AlgebraicSpac
   let g := openChartInclusion B S hS X.obj U ((chartScheme U).basicOpen f)
   let _ := chartAlgebra (hF := X.property) g
   have hloc := isLocalization_away_chartRing_basicOpen (hF := X.property) hU f
-  have hVaff : IsAffine (chartScheme V) := (isAffineOpen_top (chartScheme U)).basicOpen f
+  have hVaff : AlgebraicGeometry.IsAffine (chartScheme V) := (AlgebraicGeometry.isAffineOpen_top (chartScheme U)).basicOpen f
   -- `ℒ` is the unit ideal on the nonvanishing locus of `f`
   have hLV : L.obj (op V) = ⊤ := by
     have hunit : IsUnit (chartRestrict (hF := X.property) g f) :=
@@ -107,7 +109,7 @@ theorem chartSectionIdeal_le_radical_of_idealZeroLocus_subset (X : AlgebraicSpac
 `AlgebraicGeometry.Space.chartSectionIdeal_le_radical_of_idealZeroLocus_subset`, over an étale
 chart which is affine with Noetherian ring of sections, `ℒ(U)ⁿ ⊆ 𝒦(U)` for some `n`. -/
 theorem exists_chartSectionIdeal_pow_le_of_idealZeroLocus_subset (X : AlgebraicSpaces B S hS)
-    (K L : IdealSheaves B S hS X.obj X.property) (hK : K.toSheafOfModules.IsQuasicoherentOnSite)
+    (K L : IdealSheaves B S hS X.obj X.property) (hK : (SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules))
     (h : idealZeroLocus B S hS X K ⊆ idealZeroLocus B S hS X L)
     (U : SmallEtale B S hS X.obj) (hU : IsNoetherianAffineChart B S hS X.obj U) :
     ∃ n : ℕ, chartSectionIdeal B S hS X.obj X.property L U ^ n ≤
@@ -120,10 +122,10 @@ theorem exists_chartSectionIdeal_pow_le_of_idealZeroLocus_subset (X : AlgebraicS
 /-- **The Nullstellensatz for sheaves of ideals on a Noetherian algebraic space.** Let `X` be a
 Noetherian algebraic space and let `𝒦, ℒ ⊆ 𝒪_X` be quasi-coherent sheaves of ideals with
 `V(𝒦) ⊆ V(ℒ)`. Then `ℒⁿ ⊆ 𝒦` for some `n`. -/
-theorem exists_idealPow_le_of_idealZeroLocus_subset (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_idealPow_le_of_idealZeroLocus_subset (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hN : IsNoetherian B S hS hZ X.obj)
-    (K L : IdealSheaves B S hS X.obj X.property) (hK : K.toSheafOfModules.IsQuasicoherentOnSite)
-    (hL : L.toSheafOfModules.IsQuasicoherentOnSite)
+    (K L : IdealSheaves B S hS X.obj X.property) (hK : (SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules))
+    (hL : (SheafOfModules.IsQuasicoherentOnSite L.toSheafOfModules))
     (h : idealZeroLocus B S hS X K ⊆ idealZeroLocus B S hS X L) :
     ∃ n : ℕ, Stacks.Sites.idealPow L n ≤ K := by
   obtain ⟨U, hU, hUsurj, -⟩ := exists_surjective_isNoetherianAffineChart B S hS hZ X hN
@@ -131,7 +133,7 @@ theorem exists_idealPow_le_of_idealZeroLocus_subset (hZ : B.Contains (⊤_ Schem
   have hLcart := isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS X.obj X.property
     L.toSheafOfModules hL
   -- the inclusion over affine charts mapping to `U`
-  have haff : ∀ {A : SmallEtale B S hS X.obj}, IsAffine (chartScheme A) → (A ⟶ U) →
+  have haff : ∀ {A : SmallEtale B S hS X.obj}, AlgebraicGeometry.IsAffine (chartScheme A) → (A ⟶ U) →
       chartSectionIdeal B S hS X.obj X.property L A ^ n ≤
         chartSectionIdeal B S hS X.obj X.property K A := by
     intro A hA e
@@ -169,3 +171,4 @@ theorem exists_idealPow_le_of_idealZeroLocus_subset (hZ : B.Contains (⊤_ Schem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

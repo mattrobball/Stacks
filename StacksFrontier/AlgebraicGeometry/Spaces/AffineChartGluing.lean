@@ -36,15 +36,17 @@ Stacks 03FT.
 * [Stacks Project, Tag 03FT](https://stacks.math.columbia.edu/tag/03FT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {F W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   (hW : Presheaf.IsSheaf (BigFppfOver.topology B S hS) W)
   (k : ∀ T : BigFppfOver B S hS, IsAffineOver B S hS T →
@@ -143,7 +145,7 @@ theorem exists_hom_of_chartHoms
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     (U : BigFppfOver B S hS) (b : yoneda.obj U ⟶ F) (hb : IsEtale B S hS b)
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b) :
     ∃ l : F ⟶ W, ∀ (T : BigFppfOver B S hS) (hT : IsAffineOver B S hS T) (r : T ⟶ U)
       (hrb : IsEtale B S hS (yoneda.map r ≫ b)),
@@ -178,3 +180,4 @@ theorem exists_hom_of_chartHoms
 end AlgebraicGeometry.Space
 
 end
+end Stacks

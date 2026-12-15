@@ -64,6 +64,7 @@ rather than the ring-level terminal object.
 * [Stacks Project, Tag 0EUR](https://stacks.math.columbia.edu/tag/0EUR)
 -/
 
+namespace Stacks
 public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -71,6 +72,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Adjoining a common square and cube root of a pair `x ^ 3 = y ^ 2` to a subintegral
 `A`-algebra gives another subintegral `A`-algebra. -/
@@ -81,9 +83,9 @@ public theorem isSeminormalizationCandidateAlgebra_squareCubeAlgebra
     IsSeminormalizationCandidateAlgebra A
       (CommAlgCat.of A (SquareCubeAlgebra R x y)) := by
   change UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A R)).op) ∧
-    (∀ z : Spec (.of R), IsIso
-      ((Scheme.Spec.map (CommRingCat.ofHom (algebraMap A R)).op).residueFieldMap z)) at hR
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A R)).op) ∧
+    (∀ z : AlgebraicGeometry.Spec (.of R), IsIso
+      ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A R)).op).residueFieldMap z)) at hR
   exact ⟨universalHomeomorphism_composite A R _ hR.1
       (squareCubeSpecMap_universalHomeomorphism R x y hxy),
     residueFieldIsomorphisms_composite A R _ hR.2
@@ -104,9 +106,9 @@ its underlying ring is seminormal. -/
 public theorem isIso_lift_to_seminormalization_iff_isSeminormalRing
     (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
     (huniv : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
     (hres : Scheme.Hom.InducesResidueFieldIsomorphisms
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
     IsIso ((seminormalizationAlgebraObject_isTerminal A).from
       (⟨CommAlgCat.of A B, huniv, hres⟩ : SeminormalizationAlgebraCategory A)) ↔
       IsSeminormalRing B := by
@@ -122,17 +124,17 @@ public theorem isIso_lift_to_seminormalization_iff_isSeminormalRing
     exact Stacks.RingTheory.Seminormal.IsSeminormalRing.of_ringEquiv e.symm.toRingEquiv hS
   · let phi : B →ₐ[A] S.obj := f.hom.hom
     let F : B →+* S.obj := phi.toRingHom
-    let uAB := Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
-    let uAS := Scheme.Spec.map (CommRingCat.ofHom (algebraMap A S.obj)).op
-    let uF := Scheme.Spec.map (CommRingCat.ofHom F).op
+    let uAB := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
+    let uAS := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A S.obj)).op
+    let uF := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom F).op
     have hring : CommRingCat.ofHom (algebraMap A B) ≫ CommRingCat.ofHom F =
         CommRingCat.ofHom (algebraMap A S.obj) := by
       rw [← CommRingCat.ofHom_comp]
       ext a
       exact phi.commutes a
     have hspec : uF ≫ uAB = uAS := by
-      simpa only [CategoryTheory.op_comp, Scheme.Spec.map_comp] using
-        congrArg (fun q => Scheme.Spec.map q.op) hring
+      simpa only [CategoryTheory.op_comp, AlgebraicGeometry.Scheme.Spec.map_comp] using
+        congrArg (fun q => AlgebraicGeometry.Scheme.Spec.map q.op) hring
     have hpost : MorphismProperty.HasOfPostcompProperty
         (@UniversalHomeomorphism.{u}) (@UniversalHomeomorphism.{u}) :=
       universalHomeomorphism_hasTwoOutOfThreeProperty.toHasOfPostcompProperty
@@ -140,11 +142,11 @@ public theorem isIso_lift_to_seminormalization_iff_isSeminormalRing
       apply MorphismProperty.of_postcomp _ uF uAB huniv
       rw [hspec]
       exact seminormalization_universalHomeomorphism A
-    have hresF : ∀ z : Spec (CommRingCat.of S.obj), IsIso (uF.residueFieldMap z) := fun z => by
+    have hresF : ∀ z : AlgebraicGeometry.Spec (CommRingCat.of S.obj), IsIso (uF.residueFieldMap z) := fun z => by
       have hc : IsIso ((uF ≫ uAB).residueFieldMap z) := by
         rw [hspec]
         exact seminormalization_inducesResidueFieldIsomorphisms A z
-      rw [Scheme.residueFieldMap_comp] at hc
+      rw [AlgebraicGeometry.Scheme.residueFieldMap_comp] at hc
       have : IsIso (uAB.residueFieldMap (uF z) ≫ uF.residueFieldMap z) := hc
       exact IsIso.of_isIso_comp_left (uAB.residueFieldMap (uF z)) (uF.residueFieldMap z)
     have : _root_.IsReduced S.obj := seminormalRing_isReduced hS
@@ -160,3 +162,4 @@ public theorem isIso_lift_to_seminormalization_iff_isSeminormalRing
 end AlgebraicGeometry
 
 end
+end Stacks

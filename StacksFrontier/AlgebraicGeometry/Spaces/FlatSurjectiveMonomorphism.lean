@@ -51,15 +51,17 @@ which is surjective is an isomorphism (Stacks 03MD).
 * [Stacks Project, Tag 041X](https://stacks.math.columbia.edu/tag/041X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A quasi-compact, flat and surjective morphism of algebraic spaces over `S` is an fpqc
 covering of its target in the sense of Stacks 03MQ, as a family with any nonempty index
@@ -73,7 +75,7 @@ theorem isFpqcCovering_of_isQuasiCompact_of_isFlat_of_isSurjective
   refine ⟨fun _ ↦ hflat, fun T h ↦ ?_⟩
   let G := BigFppfOver.toScheme B S hS
   let V : BigFppfOver B S hS := (BigAffineFppf.inclusion B S hS).obj T
-  have hVaff : IsAffine (G.obj V) := T.property
+  have hVaff : AlgebraicGeometry.IsAffine (G.obj V) := T.property
   have hVsp := isAlgebraicSpace_yoneda B S hS V
   let TY : AlgebraicSpaces B S hS := ⟨yoneda.obj V, hVsp⟩
   let g : TY ⟶ Y := ObjectProperty.homMk h
@@ -93,20 +95,20 @@ theorem isFpqcCovering_of_isQuasiCompact_of_isFlat_of_isSurjective
   have hpSurj : IsSurjective B S hS (pullback.fst h f.hom) :=
     isSurjective_of_isPullback B S hS sq.flip hsurj
   have haEt' : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) G).presheaf a :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) G).presheaf a :=
     (isEtale_iff_presheaf_of_yoneda B S hS a).1 haEt
   let b : U ⟶ V := yoneda.preimage (a ≫ pullback.fst h f.hom)
   have hb : yoneda.map b = a ≫ pullback.fst h f.hom := yoneda.map_preimage _
   have hid : ∀ W : BigFppfOver B S hS, (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       G).presheaf (𝟙 (yoneda.obj W)) := fun W ↦
     (isEtale_iff_presheaf_of_yoneda B S hS (𝟙 (yoneda.obj W))).1 fun _ _ hφ ↦ by simpa using hφ
-  have hbFlat : Flat (G.map b) := by
+  have hbFlat : AlgebraicGeometry.Flat (G.map b) := by
     have hfl : IsFlat B S hS (yoneda.map b) := hb ▸ isFlat_comp_of_etale_chart B S hS hZ
       hVsp a haEt' (pullback.fst h f.hom) hpFlat
     exact hfl U V (𝟙 _) (𝟙 _) b (hid U) (hid V) (by simp)
   have hbSurjP : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u}) G).presheaf
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) G).presheaf
       (yoneda.map b) := by
     refine (presheafSurjective_iff_isSurjective_yoneda B S hS (yoneda.obj V)
       hVsp U (yoneda.map b)).2 ?_
@@ -117,17 +119,17 @@ theorem isFpqcCovering_of_isQuasiCompact_of_isFlat_of_isSurjective
     refine ⟨x, ?_⟩
     rw [pointsMap_comp]
     simp only [Function.comp_apply, hx, hy]
-  have hbSurj : Surjective (G.map b) :=
+  have hbSurj : AlgebraicGeometry.Surjective (G.map b) :=
     MorphismProperty.of_relative_map
       (P := MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u}) G)
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) G)
       (F := yoneda) (f := b) hbSurjP
-  have _ : IsAffine (G.obj U) := hUaff
+  have _ : AlgebraicGeometry.IsAffine (G.obj U) := hUaff
   let W : BigAffineFppf B S hS := ⟨U, hUaff⟩
   let bb : W ⟶ T := ObjectProperty.homMk b
   refine ⟨PreZeroHypercover.singleton bb, inferInstance, ?_, fun _ ↦ ?_⟩
   · rw [PreZeroHypercover.presieve₀_singleton, Presieve.map_singleton]
-    exact Scheme.Hom.singleton_mem_fpqcPrecoverage (G.map b)
+    exact AlgebraicGeometry.Scheme.Hom.singleton_mem_fpqcPrecoverage (G.map b)
   · refine ⟨Classical.arbitrary I, a ≫ pullback.snd h f.hom, ?_⟩
     change (a ≫ pullback.snd h f.hom) ≫ f.hom = yoneda.map b ≫ h
     rw [hb, Category.assoc, Category.assoc, pullback.condition]
@@ -152,7 +154,7 @@ theorem isIso_of_mono_of_isQuasiCompact_of_isFlat_of_isSurjective
     obtain ⟨-⟩ := hk
     have hiso : IsIso (pullback.snd f f) := (IsPullback.of_hasPullback f f).flip.isIso_fst_of_mono
     have _ : IsIso (pullback.snd f f).hom := (ObjectProperty.isIso_hom_iff _).2 hiso
-    exact MorphismProperty.presheaf_of_isIso _ _
+    exact CategoryTheory.MorphismProperty.presheaf_of_isIso _ _
   exact (ObjectProperty.isIso_hom_iff f).mp
     (isIso_of_presheaf_isOpenImmersion_of_presheafSurjective B S hS f.hom hoi
       (presheafSurjective_of_isSurjective B S hS f.hom hoi.rep hsurj))
@@ -160,3 +162,4 @@ theorem isIso_of_mono_of_isQuasiCompact_of_isFlat_of_isSurjective
 end AlgebraicGeometry.Space
 
 end
+end Stacks

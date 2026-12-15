@@ -38,13 +38,15 @@ property of a left derived functor.
   relation is stable under composition and passes to the inverse of an equivalence.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace CategoryTheory.CatCenter
+open scoped _root_.CategoryTheory.CatCenter
 
 variable {C D E : Type*} [Category C] [Category D] [Category E]
 
@@ -81,7 +83,7 @@ variable {R : Type u} [CommRing R] {A : DifferentialGradedAlgebra.{u, u} R}
 element of the centre of the derived category `D(A, d)` induced by right multiplication by `c` on
 every differential graded `A`-module. -/
 def derivedCentralSMul {c : A.A} (hc : IsCentralCocycle c) : CatCenter (derivedCategory' A) :=
-  ((centralSMulCenter.{u, u, u} hc).quotient (homotopyRel A)).localization
+  ((CategoryTheory.CatCenter.quotient (z := (centralSMulCenter.{u, u, u} hc)) (homotopyRel A))).localization
     (quasiIsomorphisms' A).Q (quasiIsomorphisms' A)
 
 /-- The value of `derivedCentralSMul hc` at the class of a module is the class of right
@@ -102,8 +104,8 @@ theorem derivedCentralSMul_add {c c' : A.A} (hc : IsCentralCocycle c)
       change MulOpposite.op (c + c') • x = MulOpposite.op c • x + MulOpposite.op c' • x
       rw [MulOpposite.op_add, add_smul])
   unfold derivedCentralSMul
-  rw [h, ← CatCenter.quotientRingHom_apply, map_add, CatCenter.quotientRingHom_apply,
-    CatCenter.quotientRingHom_apply]
+  rw [h, ← CategoryTheory.CatCenter.quotientRingHom_apply, map_add, CategoryTheory.CatCenter.quotientRingHom_apply,
+    CategoryTheory.CatCenter.quotientRingHom_apply]
   exact CatCenter.localization_add _ _ _ _
 
 /-- Right multiplication by zero is zero. -/
@@ -114,7 +116,7 @@ theorem derivedCentralSMul_zero (hc : IsCentralCocycle (0 : A.A)) :
       change MulOpposite.op (0 : A.A) • x = 0
       rw [MulOpposite.op_zero, zero_smul])
   unfold derivedCentralSMul
-  rw [h, ← CatCenter.quotientRingHom_apply, map_zero]
+  rw [h, ← CategoryTheory.CatCenter.quotientRingHom_apply, map_zero]
   exact CatCenter.localization_zero _ _
 
 end DifferentialGradedModule
@@ -189,9 +191,9 @@ theorem carries_derivedTensorFunctor (N : Bimodule A B) {c : A.A} {e : B.A}
     (hc : IsCentralCocycle c) (he : IsCentralCocycle e)
     (hN : ∀ y : N.rightModule.M,
       (N.leftMultiplication 0 ⟨c, hc.mem⟩).val y = MulOpposite.op e • y) :
-    CatCenter.Carries (derivedTensorFunctor N) (derivedCentralSMul hc) (derivedCentralSMul he) := by
+    CategoryTheory.CatCenter.Carries (derivedTensorFunctor N) (derivedCentralSMul hc) (derivedCentralSMul he) := by
   intro Y
-  refine CatCenter.map_localization_app_of_isLeftDerivedFunctor (derivedTensorFunctor N)
+  refine CategoryTheory.CatCenter.map_localization_app_of_isLeftDerivedFunctor (derivedTensorFunctor N)
     (derivedTensorFunctorCounit N) (quasiIsomorphisms' A) _ (derivedCentralSMul he) ?_ Y
   rintro ⟨M⟩
   let ι := (tensorCompFunctor_quotient N).app M
@@ -199,16 +201,16 @@ theorem carries_derivedTensorFunctor (N : Bimodule A B) {c : A.A} {e : B.A}
       ι.hom ≫ (tensorHomotopyFunctor N).map ((toHomotopyCategory A).map (centralSMul hc M)) :=
     (tensorCompFunctor_quotient N).hom.naturality (centralSMul hc M)
   rw [tensorCompFunctor_map_centralSMul N hc he hN M] at hnat
-  have hz : ι.hom ≫ ((centralSMulCenter.{u, u, u} he).quotient (homotopyRel B)).app
+  have hz : ι.hom ≫ ((CategoryTheory.CatCenter.quotient (z := (centralSMulCenter.{u, u, u} he)) (homotopyRel B))).app
         ((tensorHomotopyFunctor N).obj ((toHomotopyCategory A).obj M)) =
       (toHomotopyCategory B).map (centralSMul he ((tensorCompFunctor N).obj M)) ≫ ι.hom :=
-    ((centralSMulCenter.{u, u, u} he).quotient (homotopyRel B)).naturality ι.hom
+    ((CategoryTheory.CatCenter.quotient (z := (centralSMulCenter.{u, u, u} he)) (homotopyRel B))).naturality ι.hom
   change (quasiIsomorphisms' B).Q.map ((tensorHomotopyFunctor N).map
       ((toHomotopyCategory A).map (centralSMul hc M))) =
     (derivedCentralSMul he).app ((quasiIsomorphisms' B).Q.obj
       ((tensorHomotopyFunctor N).obj ((toHomotopyCategory A).obj M)))
   have h1 : (tensorHomotopyFunctor N).map ((toHomotopyCategory A).map (centralSMul hc M)) =
-      ((centralSMulCenter.{u, u, u} he).quotient (homotopyRel B)).app
+      ((CategoryTheory.CatCenter.quotient (z := (centralSMulCenter.{u, u, u} he)) (homotopyRel B))).app
         ((tensorHomotopyFunctor N).obj ((toHomotopyCategory A).obj M)) := by
     rw [← cancel_epi ι.hom]
     exact hnat.symm.trans hz.symm
@@ -218,3 +220,4 @@ theorem carries_derivedTensorFunctor (N : Bimodule A B) {c : A.A} {e : B.A}
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

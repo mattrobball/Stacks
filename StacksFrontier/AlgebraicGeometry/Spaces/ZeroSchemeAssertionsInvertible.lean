@@ -36,15 +36,17 @@ Part (3) is `AlgebraicGeometry.Space.isLocallyPrincipal_zeroScheme` in
 * [Stacks Project, Tag 0846](https://stacks.math.columbia.edu/tag/0846)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0846 (1).**  Let `L` be an invertible `𝒪_X`-module and `s` a global section of `L`.
 Among the closed subspaces of `X` on which `s` vanishes — read chartwise: those whose defining
@@ -63,7 +65,7 @@ theorem isGreatest_zeroScheme_of_isInvertible (X : AlgebraicSpaces B S hS)
     (s : L.sections) :
     IsGreatest {W : ClosedSubspaces B S hS X.obj |
       ∀ U : SmallEtale B S hS X.obj,
-        IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj →
         sectionEvaluationIdealAt B S hS X L s U ≤ definingIdealAt B S hS X W (op U)}
       (zeroScheme B S hS X L s) :=
   isGreatest_zeroScheme_of_exists_definingIdealAt_eq B S hS X L s
@@ -89,11 +91,11 @@ theorem exists_comp_eq_zeroScheme_iff_of_isInvertible (X Y : AlgebraicSpaces B S
         (zeroScheme B S hS X L s).property.1⟩ : AlgebraicSpaces B S hS),
       g ≫ ObjectProperty.homMk (zeroScheme B S hS X L s).val.ι = f) ↔
       ∀ U : SmallEtale B S hS X.obj,
-        IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) →
         ∀ (a : BigFppfOver B S hS) (k : a ⟶ U.obj.left) (y : yoneda.obj a ⟶ Y.obj),
           yoneda.map k ≫ U.obj.hom = y ≫ f.hom →
             sectionEvaluationIdealAt B S hS X L s U ≤
-              RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom :=
+              RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom :=
   exists_comp_eq_zeroScheme_iff_of_exists_definingIdealAt_eq B S hS X Y L s
     (exists_definingIdealAt_eq_sectionEvaluationIdealAt_of_isInvertible B S hS X L s hinv) f
 
@@ -120,7 +122,7 @@ theorem definingIdealAt_zeroScheme_eq_span_generator_of_isInvertible (X : Algebr
       (structureRingSheaf B S hS X).property L)
     (s : L.sections)
     (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj)
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj)
     (t : ToType (L.val.obj (op U)))
     (l₀ : Module.Dual
       ((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -137,3 +139,4 @@ theorem definingIdealAt_zeroScheme_eq_span_generator_of_isInvertible (X : Algebr
 end AlgebraicGeometry.Space
 
 end
+end Stacks

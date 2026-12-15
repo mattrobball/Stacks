@@ -74,11 +74,13 @@ abelian groups has a type not mentioning `ModuleCat.restrictScalars`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite TopologicalSpace
 
 universe u
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {X : TopCat.{u}} {𝒪 : (Opens X)ᵒᵖ ⥤ RingCat.{u}}
 
@@ -91,26 +93,27 @@ noncomputable def resLE (M : PresheafOfModules.{u} 𝒪) {V W : Opens X} (h : W 
 /-- `M.resLE h` sends a section `s` over `V` to its restriction `M.map (homOfLE h).op s`. -/
 @[simp]
 theorem resLE_apply (M : PresheafOfModules.{u} 𝒪) {V W : Opens X} (h : W ≤ V)
-    (s : M.obj (op V)) : M.resLE h s = M.map (homOfLE h).op s :=
+    (s : M.obj (op V)) : (Stacks.PresheafOfModules.resLE M h s) = M.map (homOfLE h).op s :=
   rfl
 
 /-- Restricting twice is restricting once. The containment proof on the right is the composite
 one; any other proof of the same containment gives the same term, by proof irrelevance. -/
 theorem resLE_resLE (M : PresheafOfModules.{u} 𝒪) {V W Z : Opens X} (hWV : W ≤ V) (hZW : Z ≤ W)
     (s : M.obj (op V)) :
-    M.resLE hZW (M.resLE hWV s) = M.resLE (hZW.trans hWV) s := by
+    (Stacks.PresheafOfModules.resLE M hZW ((Stacks.PresheafOfModules.resLE M hWV s))) = (Stacks.PresheafOfModules.resLE M (hZW.trans hWV) s) := by
   rw [resLE_apply, resLE_apply, resLE_apply, ← M.map_comp_apply]
   exact M.congr_map_apply (Subsingleton.elim _ _) s
 
 /-- A morphism of presheaves of `𝒪`-modules commutes with restriction along inclusions of
 opens. -/
 theorem app_resLE {M N : PresheafOfModules.{u} 𝒪} (ψ : M ⟶ N) {V W : Opens X} (h : W ≤ V)
-    (s : M.obj (op V)) : ψ.app (op W) (M.resLE h s) = N.resLE h (ψ.app (op V) s) :=
-  naturality_apply ψ (homOfLE h).op s
+    (s : M.obj (op V)) : ψ.app (op W) ((Stacks.PresheafOfModules.resLE M h s)) = (Stacks.PresheafOfModules.resLE N h (ψ.app (op V) s)) :=
+  _root_.PresheafOfModules.naturality_apply ψ (homOfLE h).op s
 
 end PresheafOfModules
 
 namespace TopCat.Sheaf
+open scoped _root_.TopCat _root_.TopCat.Sheaf
 
 variable {X : TopCat.{u}} {𝒪 : (Opens X)ᵒᵖ ⥤ RingCat.{u}}
 
@@ -133,9 +136,9 @@ theorem existsUnique_gluing_of_isSheafPresheaf {N : PresheafOfModules.{u} 𝒪}
     (hN : CategoryTheory.Presheaf.IsSheaf (Opens.grothendieckTopology X) N.presheaf)
     {ι : Type u} {V : Opens X} (W : ι → Opens X) (hWV : ∀ k, W k ≤ V) (hcov : V ≤ ⨆ k, W k)
     (s : ∀ k, N.obj (op (W k)))
-    (hs : ∀ k l, N.resLE (inf_le_left : W k ⊓ W l ≤ W k) (s k)
-      = N.resLE (inf_le_right : W k ⊓ W l ≤ W l) (s l)) :
-    ∃! t : N.obj (op V), ∀ k, N.resLE (hWV k) t = s k :=
+    (hs : ∀ k l, (Stacks.PresheafOfModules.resLE N (inf_le_left : W k ⊓ W l ≤ W k) (s k))
+      = (Stacks.PresheafOfModules.resLE N (inf_le_right : W k ⊓ W l ≤ W l) (s l))) :
+    ∃! t : N.obj (op V), ∀ k, (Stacks.PresheafOfModules.resLE N (hWV k) t) = s k :=
   isSheaf_toLocalPresheaf_presheaf hN le_top W hWV hcov s hs
 
 /-- The separation half of the sheaf axiom for a sheaf of `𝒪`-modules: a section is determined by
@@ -143,7 +146,7 @@ its restrictions to a covering. -/
 theorem eq_of_locally_eq_of_isSheafPresheaf {N : PresheafOfModules.{u} 𝒪}
     (hN : CategoryTheory.Presheaf.IsSheaf (Opens.grothendieckTopology X) N.presheaf)
     {ι : Type u} {V : Opens X} (W : ι → Opens X) (hWV : ∀ k, W k ≤ V) (hcov : V ≤ ⨆ k, W k)
-    {a b : N.obj (op V)} (h : ∀ k, N.resLE (hWV k) a = N.resLE (hWV k) b) : a = b :=
+    {a b : N.obj (op V)} (h : ∀ k, (Stacks.PresheafOfModules.resLE N (hWV k) a) = (Stacks.PresheafOfModules.resLE N (hWV k) b)) : a = b :=
   (isSheaf_toLocalPresheaf_presheaf hN).eq_of_locally_eq (hV := le_top) W hWV hcov h
 
 /-! ### Local maps of presheaves of `𝒪`-modules -/
@@ -161,7 +164,7 @@ structure LocalModuleHom (M N : PresheafOfModules.{u} 𝒪) (U : Opens X) where
   app : ∀ (V : Opens X), V ≤ U → (M.obj (op V) ⟶ N.obj (op V))
   /-- Compatibility with the restriction maps of `M` and `N`. -/
   naturality : ∀ {V W : Opens X} (hV : V ≤ U) (hWV : W ≤ V) (s : M.obj (op V)),
-    app W (hWV.trans hV) (M.resLE hWV s) = N.resLE hWV (app V hV s)
+    app W (hWV.trans hV) ((Stacks.PresheafOfModules.resLE M hWV s)) = (Stacks.PresheafOfModules.resLE N hWV (app V hV s))
 
 /-- Every open `V` is covered by the opens `V ⊓ U i`, since the `U i` cover `X`. -/
 theorem le_iSup_inf {ι : Type u} {U : ι → Opens X} (hU : ⨆ i, U i = ⊤) (V : Opens X) :
@@ -179,7 +182,7 @@ restriction of `s` to `V ⊓ U i`. -/
 noncomputable def localValue (f : ∀ i, LocalModuleHom M N (U i)) {V : Opens X}
     (s : M.obj (op V)) (i : ι) :
     N.obj (op (V ⊓ U i)) :=
-  (f i).app (V ⊓ U i) inf_le_right (M.resLE (inf_le_left : V ⊓ U i ≤ V) s)
+  (f i).app (V ⊓ U i) inf_le_right ((Stacks.PresheafOfModules.resLE M (inf_le_left : V ⊓ U i ≤ V) s))
 
 /-- The local values of a section are compatible on the overlaps: on an open contained in both
 `V ⊓ U i` and `V ⊓ U j` both are computed from `s` by a single restriction followed by the common
@@ -189,9 +192,9 @@ theorem resLE_localValue_eq (f : ∀ i, LocalModuleHom M N (U i))
       (f i).app V hVi = (f j).app V hVj)
     {V : Opens X} (s : M.obj (op V)) (i j : ι) {Z : Opens X} (hi : Z ≤ V ⊓ U i)
     (hj : Z ≤ V ⊓ U j) :
-    N.resLE hi (localValue f s i) = N.resLE hj (localValue f s j) := by
+    (Stacks.PresheafOfModules.resLE N hi (localValue f s i)) = (Stacks.PresheafOfModules.resLE N hj (localValue f s j)) := by
   rw [localValue, localValue, ← (f i).naturality inf_le_right hi,
-    ← (f j).naturality inf_le_right hj, M.resLE_resLE, M.resLE_resLE,
+    ← (f j).naturality inf_le_right hj, (Stacks.PresheafOfModules.resLE_resLE M), (Stacks.PresheafOfModules.resLE_resLE M),
     hf i j Z (hi.trans inf_le_right) (hj.trans inf_le_right)]
 
 variable (hU : ⨆ i, U i = ⊤)
@@ -209,14 +212,14 @@ noncomputable def gluedValue (V : Opens X) (s : M.obj (op V)) : N.obj (op V) :=
 
 /-- The defining property of `gluedValue`: it restricts to the local values. -/
 theorem resLE_gluedValue (V : Opens X) (s : M.obj (op V)) (i : ι) :
-    N.resLE (inf_le_left : V ⊓ U i ≤ V) (gluedValue hU hN f hf V s) = localValue f s i := by
+    (Stacks.PresheafOfModules.resLE N (inf_le_left : V ⊓ U i ≤ V) (gluedValue hU hN f hf V s)) = localValue f s i := by
   unfold gluedValue
   generalize_proofs _ _ h
   exact h.choose_spec.1 i
 
 /-- `gluedValue` is characterised by its defining property. -/
 theorem eq_gluedValue {V : Opens X} {s : M.obj (op V)} (y : N.obj (op V))
-    (hy : ∀ i, N.resLE (inf_le_left : V ⊓ U i ≤ V) y = localValue f s i) :
+    (hy : ∀ i, (Stacks.PresheafOfModules.resLE N (inf_le_left : V ⊓ U i ≤ V) y) = localValue f s i) :
     y = gluedValue hU hN f hf V s :=
   eq_of_locally_eq_of_isSheafPresheaf hN (fun i => V ⊓ U i) (fun _ => inf_le_left)
     (le_iSup_inf hU V) fun i => (hy i).trans (resLE_gluedValue hU hN f hf V s i).symm
@@ -238,15 +241,15 @@ theorem gluedValue_smul {V : Opens X} (r : 𝒪.obj (op V)) (s : M.obj (op V)) :
 
 /-- The glued section map commutes with the restriction maps. -/
 theorem gluedValue_resLE {V W : Opens X} (hWV : W ≤ V) (s : M.obj (op V)) :
-    gluedValue hU hN f hf W (M.resLE hWV s)
-      = N.resLE hWV (gluedValue hU hN f hf V s) := by
+    gluedValue hU hN f hf W ((Stacks.PresheafOfModules.resLE M hWV s))
+      = (Stacks.PresheafOfModules.resLE N hWV (gluedValue hU hN f hf V s)) := by
   refine (eq_gluedValue hU hN f hf _ fun i => ?_).symm
   have hk : W ⊓ U i ≤ V ⊓ U i := inf_le_inf_right (U i) hWV
-  have h1 : N.resLE (inf_le_left : W ⊓ U i ≤ W) (N.resLE hWV (gluedValue hU hN f hf V s))
-      = N.resLE hk (N.resLE (inf_le_left : V ⊓ U i ≤ V) (gluedValue hU hN f hf V s)) := by
-    rw [N.resLE_resLE, N.resLE_resLE]
+  have h1 : (Stacks.PresheafOfModules.resLE N (inf_le_left : W ⊓ U i ≤ W) ((Stacks.PresheafOfModules.resLE N hWV (gluedValue hU hN f hf V s))))
+      = (Stacks.PresheafOfModules.resLE N hk ((Stacks.PresheafOfModules.resLE N (inf_le_left : V ⊓ U i ≤ V) (gluedValue hU hN f hf V s)))) := by
+    rw [(Stacks.PresheafOfModules.resLE_resLE N), (Stacks.PresheafOfModules.resLE_resLE N)]
   rw [h1, resLE_gluedValue hU hN f hf V s i, localValue, localValue,
-    ← (f i).naturality inf_le_right hk, M.resLE_resLE, M.resLE_resLE]
+    ← (f i).naturality inf_le_right hk, (Stacks.PresheafOfModules.resLE_resLE M), (Stacks.PresheafOfModules.resLE_resLE M)]
 
 /-- On an open contained in a member of the covering, the glued section map is the corresponding
 local map. -/
@@ -315,3 +318,4 @@ theorem existsUnique_hom_of_localModuleHom {ι : Type u} (U : ι → Opens X) (h
       (LocalModuleHom.gluedHom_app hU hN f hf)⟩
 
 end TopCat.Sheaf
+end Stacks

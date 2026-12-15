@@ -32,11 +32,12 @@ category denoted `Coh` in the source is represented by the corresponding full su
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory TopologicalSpace
 
 universe u
 
-add_to_stacks 01BV "the coherence predicate" SheafOfModules.IsCoherent
+add_to_stacks 01BV "the coherence predicate" Root.SheafOfModules.IsCoherent
 
 namespace AlgebraicGeometry.SheafOfModules
 
@@ -44,12 +45,13 @@ namespace AlgebraicGeometry.SheafOfModules
 @[stacks 01BV "the category Coh"]
 abbrev CoherentModules {X : Type u} [TopologicalSpace X]
     (R : Sheaf (Opens.grothendieckTopology X) RingCat.{u}) :=
-  ObjectProperty.FullSubcategory (C := _root_.SheafOfModules.{u} R) (fun M => M.IsCoherent)
+  ObjectProperty.FullSubcategory (C := _root_.SheafOfModules.{u} R) (fun M => (Root.SheafOfModules.IsCoherent M))
 
 /-- An object of `CoherentModules R` is coherent. -/
 instance {X : Type u} [TopologicalSpace X]
     {R : Sheaf (Opens.grothendieckTopology X) RingCat.{u}} (M : CoherentModules R) :
-    M.obj.IsCoherent :=
+    (Root.SheafOfModules.IsCoherent M.obj) :=
   M.property
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

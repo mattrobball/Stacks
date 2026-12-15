@@ -29,7 +29,7 @@ derived sections over the base.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.GlobalKunneth (baseRing baseSections sectionsOverBase)
 open Stacks.Cohomology.DerivedGlobalCupProduct (cohomologyModule)
 open Stacks.Cohomology.LerayCupPairing (restrictGlobal preimageSectionsIso)
@@ -50,7 +50,7 @@ def sectionsOverBaseHomologyIso (K : DerivedCategory (SheafOfModules.{u} (struct
         ((sectionsOverBase c).obj K) ≅
       (restrictGlobal c).obj (cohomologyModule K m) :=
   (DerivedCategory.homologyFunctor _ m).mapIso ((preimageSectionsIso c).symm.app K) ≪≫
-    ((restrictGlobal c).mapDerivedCategoryHomologyFunctorIso m).app ((baseSections V).obj K)
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (restrictGlobal c) m)).app ((baseSections V).obj K)
 
 /-- The identification `sectionsOverBaseHomologyIso` is natural in the complex. -/
 theorem sectionsOverBaseHomologyIso_hom_naturality
@@ -61,7 +61,7 @@ theorem sectionsOverBaseHomologyIso_hom_naturality
         (restrictGlobal c).map
           ((DerivedCategory.homologyFunctor _ m).map ((baseSections V).map φ)) := by
   have h₁ := (preimageSectionsIso c).inv.naturality φ
-  have h₂ := ((restrictGlobal c).mapDerivedCategoryHomologyFunctorIso m).hom.naturality
+  have h₂ := ((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (restrictGlobal c) m)).hom.naturality
     ((baseSections V).map φ)
   dsimp only [Functor.comp_map, Functor.comp_obj] at h₁ h₂
   simp only [sectionsOverBaseHomologyIso, Iso.trans_hom, Functor.mapIso_hom, Iso.app_hom,

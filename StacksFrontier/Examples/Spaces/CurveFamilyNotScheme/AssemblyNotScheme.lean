@@ -39,22 +39,22 @@ infinite) come from `StacksFrontier/Examples/Spaces/CurveFamilyNotScheme/Assembl
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Space
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.Space
 
 universe u
 
 namespace Stacks.Examples.CurveFamilyNotScheme
 
-attribute [local instance] Space.pointTopology
+attribute [local instance] pointTopology
 
 variable {k : Type u} [Field k] [IsAlgClosed k] [Uncountable k] {h3 : ringChar k ≠ 3}
-  {X : (BigFppfOver (cubicSite k h3) (affineLine k) (cubicSite_contains_affineLine k h3))ᵒᵖ ⥤
+  {X : (AlgebraicGeometry.BigFppfOver (cubicSite k h3) (affineLine k) (cubicSite_contains_affineLine k h3))ᵒᵖ ⥤
     Type u}
-  (s : Artin.ContractionSituation.Solution (cubicContraction k h3) X)
+  (s : AlgebraicGeometry.Artin.ContractionSituation.Solution (cubicContraction k h3) X)
 
 /-- The points of `X' = h_Z` are the points of `Z`. -/
 abbrev cubicPointsEquiv :
-    Space.points _ _ _ (cubicContraction k h3).X' ≃ cubicBlowup k h3 :=
+    AlgebraicGeometry.Space.points _ _ _ (cubicContraction k h3).X' ≃ cubicBlowup k h3 :=
   pointsEquivScheme _ _ _ (cubicBlowupObject k h3)
 
 /-- A point of `Z` lies in `T'` exactly when it lies in `C`. -/
@@ -123,9 +123,9 @@ a solution of Artin's contraction problem for `C ⊆ Z`. If `X` is proper over `
 surjective on points and `T` is a single point, then `X` is not representable by a scheme. -/
 theorem not_exists_iso_yoneda_solution_cubicContraction
     (hXproper : ∀ g : X ⟶ yoneda.obj (baseObj (B := cubicSite k h3)
-      (hS := cubicSite_contains_affineLine k h3)), Space.IsProper _ _ _ g)
+      (hS := cubicSite_contains_affineLine k h3)), AlgebraicGeometry.Space.IsProper _ _ _ g)
     (hF : Function.Surjective (pointsMap _ _ _ _ s.f)) (hT : ∃ x, s.T = {x}) :
-    ¬ ∃ U : BigFppfOver (cubicSite k h3) (affineLine k) (cubicSite_contains_affineLine k h3),
+    ¬ ∃ U : AlgebraicGeometry.BigFppfOver (cubicSite k h3) (affineLine k) (cubicSite_contains_affineLine k h3),
       Nonempty (X ≅ yoneda.obj U) := by
   obtain ⟨x, hx⟩ := hT
   obtain ⟨y', hy', hy'y⟩ := exists_ne_chosenPoint_cubicSurfaceToLine_eq_originPoint k h3

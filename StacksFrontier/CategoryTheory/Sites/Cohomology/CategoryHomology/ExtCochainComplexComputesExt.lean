@@ -679,7 +679,7 @@ lemma extCochainFixedSourceFunctor_exact (G : PresheafOfModules.{m} O)
 /-- The δ-functor of the cohomology of `K^•(G, -)`, for `G` projective at every object. -/
 def extCochainFixedSourceDeltaFunctor (G : PresheafOfModules.{m} O)
     (hG : ∀ U : C, Projective (G.obj (op U))) :
-    DeltaFunctor (PresheafOfModules.{m} O) AddCommGrpCat.{max u m} := by
+    CategoryTheory.DeltaFunctor (PresheafOfModules.{m} O) AddCommGrpCat.{max u m} := by
   let K := extCochainFixedSourceFunctor G
   have hK := extCochainFixedSourceFunctor_exact G hG
   letI : PreservesFiniteLimits K := ((exactFunctor_iff K).mp hK).1
@@ -726,7 +726,7 @@ object. -/
 lemma extCochainFixedSourceDeltaFunctor_isUniversal (G : PresheafOfModules.{max u m} O)
     (hG : ∀ U : C, Projective (G.obj (op U))) :
     (extCochainFixedSourceDeltaFunctor G hG).IsUniversal := by
-  exact DeltaFunctor.isUniversal_of_forall_exists_mono _ fun n F ↦ ⟨coinducedModule F,
+  exact CategoryTheory.DeltaFunctor.isUniversal_of_forall_exists_mono _ fun n F ↦ ⟨coinducedModule F,
     toCoinducedModule F, inferInstance, (isZero_coinducedModule_homology G F n).eq_of_tgt _ _⟩
 
 end SourceDeltaFunctor
@@ -753,7 +753,7 @@ lemma hasExt_presheafOfModules :
 /-- The δ-functor `Ext^•(G, -)` out of a fixed source module. -/
 @[sga "4 V 6.2" "special case"]
 abbrev extSourceDeltaFunctor (G : PresheafOfModules.{max u v m} O) :
-    DeltaFunctor (PresheafOfModules.{max u v m} O) AddCommGrpCat.{max u v m} :=
+    CategoryTheory.DeltaFunctor (PresheafOfModules.{max u v m} O) AddCommGrpCat.{max u v m} :=
   letI : HasExt.{max u v m} (PresheafOfModules.{max u v m} O) :=
     hasExt_presheafOfModules.{u, v, m}
   ModuleSheafCohomology.extDeltaFunctor (𝟭 _) G
@@ -771,7 +771,7 @@ lemma extSourceDeltaFunctor_isUniversal (G : PresheafOfModules.{max u v m} O) :
 
 /-- The components of an isomorphism of δ-functors. -/
 def deltaComponentIso {A B : Type*} [Category A] [Preadditive A] [Category B] [Preadditive B]
-    {D E : DeltaFunctor A B} (e : D ≅ E) (n : ℕ) (X : A) :
+    {D E : CategoryTheory.DeltaFunctor A B} (e : D ≅ E) (n : ℕ) (X : A) :
     (D.functor n).obj X ≅ (E.functor n).obj X where
   hom := (e.hom.app n).app X
   inv := (e.inv.app n).app X
@@ -847,14 +847,14 @@ def extSourceComparison (G : PresheafOfModules.{max u v m} O)
     extSourceDeltaFunctor.{u, v, m} G ≅ extCochainFixedSourceDeltaFunctor G hG := by
   letI := extSourceDeltaFunctor_isUniversal.{u, v, m} G
   letI := extCochainFixedSourceDeltaFunctor_isUniversal.{u, v, max v m} G hG
-  exact DeltaFunctor.IsUniversal.isoOfIso (extSourceComparisonZero.{u, v, m} G hG)
+  exact CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso (extSourceComparisonZero.{u, v, m} G hG)
 
 /-- Case (1): if the first module is projective at every object, the cochain
 complex computes all its `Ext` groups: `Ext^n_O(G, F) ≅ H^n(K^•(G, F))` for every `n`. -/
 @[stacks 08S0 "objectwise-projective case, every degree"]
 def extAddEquivCohomology_of_objectwiseProjective (G F : PresheafOfModules.{max u v m} O)
     (hG : ∀ U : C, Projective (G.obj (op U))) (n : ℕ) :
-    Abelian.zExt G F (n : ℤ) ≃+ (extCochainComplex G F).homology n := by
+    CategoryTheory.Abelian.zExt G F (n : ℤ) ≃+ (extCochainComplex G F).homology n := by
   letI : HasExt.{max u v m} (PresheafOfModules.{max u v m} O) :=
     hasExt_presheafOfModules.{u, v, m}
   exact (Abelian.Ext.homAddEquiv.{_, max u v m}).symm.trans
@@ -892,7 +892,7 @@ lemma isZero_homology_genCoproduct (G F : PresheafOfModules.{max u v m} O) (n : 
     hasExt_presheafOfModules.{u, v, m}
   have e := extAddEquivCohomology_of_objectwiseProjective.{u, v, m}
     (genCoproduct.{v, m, u, u} O G) F (fun V ↦ projective_genCoproduct_obj.{u, v, m} G V) (n + 1)
-  have hzero : ∀ z : Abelian.zExt (genCoproduct.{v, m, u, u} O G) F ((n + 1 : ℕ) : ℤ), z = 0 :=
+  have hzero : ∀ z : CategoryTheory.Abelian.zExt (genCoproduct.{v, m, u, u} O G) F ((n + 1 : ℕ) : ℤ), z = 0 :=
     fun z ↦ Abelian.Ext.homAddEquiv.{_, max u v m}.symm.map_eq_zero_iff.1
       (Abelian.Ext.eq_zero_of_projective _)
   have : Subsingleton ((extCochainComplex (genCoproduct.{v, m, u, u} O G) F).homology (n + 1)) := by
@@ -952,7 +952,7 @@ restriction of scalars along every arrow. -/
 def extCochainFixedTargetDeltaFunctor (F : PresheafOfModules.{m} O)
     (hF : ∀ {U V : C} (f : U ⟶ V),
       Injective ((ModuleCat.restrictScalars (O.map f.op).hom).obj (F.obj (op U)))) :
-    DeltaFunctor (PresheafOfModules.{m} O)ᵒᵖ AddCommGrpCat.{max u m} := by
+    CategoryTheory.DeltaFunctor (PresheafOfModules.{m} O)ᵒᵖ AddCommGrpCat.{max u m} := by
   let K := extCochainFixedTargetFunctor F
   have hK := extCochainFixedTargetFunctor_exact F hF
   letI : PreservesFiniteLimits K := ((exactFunctor_iff K).mp hK).1
@@ -1001,7 +1001,7 @@ lemma extCochainFixedTargetDeltaFunctor_isUniversal (F : PresheafOfModules.{max 
     (hF : ∀ {U V : C} (f : U ⟶ V),
       Injective ((ModuleCat.restrictScalars (O.map f.op).hom).obj (F.obj (op U)))) :
     (extCochainFixedTargetDeltaFunctor F hF).IsUniversal := by
-  apply DeltaFunctor.isUniversal_of_forall_exists_mono
+  apply CategoryTheory.DeltaFunctor.isUniversal_of_forall_exists_mono
   intro n G
   have := epi_fromGenCoproduct.{v, m, u, u} O G.unop
   exact ⟨op (genCoproduct.{v, m, u, u} O G.unop), (fromGenCoproduct.{v, m, u, u} O G.unop).op,
@@ -1011,7 +1011,7 @@ lemma extCochainFixedTargetDeltaFunctor_isUniversal (F : PresheafOfModules.{max 
 
 /-- The δ-functor `Ext^•(-, F)` into a fixed target module. -/
 def extTargetDeltaFunctor (F : PresheafOfModules.{max u v m} O) :
-    DeltaFunctor (PresheafOfModules.{max u v m} O)ᵒᵖ AddCommGrpCat.{max u v m} := by
+    CategoryTheory.DeltaFunctor (PresheafOfModules.{max u v m} O)ᵒᵖ AddCommGrpCat.{max u v m} := by
   letI : HasExt.{max u v m} (PresheafOfModules.{max u v m} O) :=
     hasExt_presheafOfModules.{u, v, m}
   exact
@@ -1066,7 +1066,7 @@ lemma extTargetDeltaFunctor_isUniversal (F : PresheafOfModules.{max u v m} O) :
     (extTargetDeltaFunctor.{u, v, m} F).IsUniversal := by
   let : HasExt.{max u v m} (PresheafOfModules.{max u v m} O) :=
     hasExt_presheafOfModules.{u, v, m}
-  apply DeltaFunctor.isUniversal_of_forall_exists_mono
+  apply CategoryTheory.DeltaFunctor.isUniversal_of_forall_exists_mono
   intro n G
   have := epi_fromGenCoproduct.{v, m, u, u} O G.unop
   refine ⟨op (genCoproduct.{v, m, u, u} O G.unop), (fromGenCoproduct.{v, m, u, u} O G.unop).op,
@@ -1108,7 +1108,7 @@ def extTargetComparison (F : PresheafOfModules.{max u v m} O)
     extTargetDeltaFunctor.{u, v, m} F ≅ extCochainFixedTargetDeltaFunctor F hF := by
   letI := extTargetDeltaFunctor_isUniversal.{u, v, m} F
   letI := extCochainFixedTargetDeltaFunctor_isUniversal.{u, v, m} F hF
-  exact DeltaFunctor.IsUniversal.isoOfIso (extTargetComparisonZero.{u, v, m} F hF)
+  exact CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso (extTargetComparisonZero.{u, v, m} F hF)
 
 /-- Case (2): if each section of the second module remains injective after
 restriction of scalars along every arrow, the cochain complex computes all `Ext` groups into it:
@@ -1124,7 +1124,7 @@ def extAddEquivCohomology_of_arrowwiseInjective (G F : PresheafOfModules.{max u 
     (hF : ∀ {U V : C} (f : U ⟶ V),
       Injective ((ModuleCat.restrictScalars (O.map f.op).hom).obj (F.obj (op U))))
     (n : ℕ) :
-    Abelian.zExt G F (n : ℤ) ≃+ (extCochainComplex G F).homology n := by
+    CategoryTheory.Abelian.zExt G F (n : ℤ) ≃+ (extCochainComplex G F).homology n := by
   letI : HasExt.{max u v m} (PresheafOfModules.{max u v m} O) :=
     hasExt_presheafOfModules.{u, v, m}
   exact (Abelian.Ext.homAddEquiv.{_, max u v m}).symm.trans
@@ -1143,7 +1143,7 @@ private lemma homAddEquivExtCochainHomologyZero_addEquiv₀_homAddEquiv_symm_mk�
       homAddEquivExtCochainHomologyZero G F α := by
   have hh : ShiftedHom.mk₀ (0 : ℤ) rfl
       ((DerivedCategory.singleFunctor (PresheafOfModules.{max u v m} O) 0).map α) =
-      (Abelian.Ext.homAddEquiv (Abelian.Ext.mk₀ α) : Abelian.zExt G F 0) :=
+      (Abelian.Ext.homAddEquiv (Abelian.Ext.mk₀ α) : CategoryTheory.Abelian.zExt G F 0) :=
     (Abelian.Ext.mk₀_hom α).symm
   change homAddEquivExtCochainHomologyZero G F (Abelian.Ext.addEquiv₀
     (Abelian.Ext.homAddEquiv.{_, max u v m}.symm (ShiftedHom.mk₀ (0 : ℤ) rfl
@@ -1166,7 +1166,7 @@ theorem extAddEquivCohomology_of_objectwiseProjective_zero
   change ((extSourceComparison.{u, v, m} G hG).hom.app 0).app F
     (Abelian.Ext.homAddEquiv.{_, max u v m}.symm (ShiftedHom.mk₀ (0 : ℤ) rfl
       ((DerivedCategory.singleFunctor _ 0).map α))) = _
-  simp only [extSourceComparison, DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero]
+  simp only [extSourceComparison, CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero]
   exact homAddEquivExtCochainHomologyZero_addEquiv₀_homAddEquiv_symm_mk₀.{u, v, m} G F α
 
 /-- The injective comparison has the same normalization in degree zero. -/
@@ -1184,7 +1184,7 @@ theorem extAddEquivCohomology_of_arrowwiseInjective_zero
   change ((extTargetComparison.{u, v, m} F hF).hom.app 0).app (op G)
     (Abelian.Ext.homAddEquiv.{_, max u v m}.symm (ShiftedHom.mk₀ (0 : ℤ) rfl
       ((DerivedCategory.singleFunctor _ 0).map α))) = _
-  simp only [extTargetComparison, DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero]
+  simp only [extTargetComparison, CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso_hom_app_zero]
   exact homAddEquivExtCochainHomologyZero_addEquiv₀_homAddEquiv_symm_mk₀.{u, v, m} G F α
 
 /-! ### Compatibility of the comparisons with the connecting maps -/
@@ -1195,7 +1195,7 @@ theorem extAddEquivCohomology_of_objectwiseProjective_delta
     (G : PresheafOfModules.{max u v m} O)
     (hG : ∀ U : C, Projective (G.obj (op U)))
     (S : ShortComplex (PresheafOfModules.{max u v m} O)) (hS : S.ShortExact)
-    (n : ℕ) (e : Abelian.zExt G S.X₃ (n : ℤ)) :
+    (n : ℕ) (e : CategoryTheory.Abelian.zExt G S.X₃ (n : ℤ)) :
     extAddEquivCohomology_of_objectwiseProjective.{u, v, m} G S.X₁ hG (n + 1)
         (e.comp hS.singleδ (by omega)) =
       (shortExact_extCochainComplexShortComplexRight G S hG hS).δ n (n + 1) rfl
@@ -1209,10 +1209,10 @@ theorem extAddEquivCohomology_of_objectwiseProjective_delta
       ((extSourceComparison.{u, v, m} G hG).hom.app (n + 1)).app S.X₁
         ((extSourceDeltaFunctor.{u, v, m} G).δ hS n ξ) :=
     ConcreteCategory.congr_hom ((extSourceComparison.{u, v, m} G hG).hom.comm hS n) ξ
-  have hc : (Abelian.Ext.homAddEquiv ξ : Abelian.zExt G S.X₃ (n : ℤ)).comp
+  have hc : (Abelian.Ext.homAddEquiv ξ : CategoryTheory.Abelian.zExt G S.X₃ (n : ℤ)).comp
       hS.singleδ (by omega) =
       (Abelian.Ext.homAddEquiv (ξ.comp hS.extClass rfl) :
-        Abelian.zExt G S.X₁ ((n + 1 : ℕ) : ℤ)) := by
+        CategoryTheory.Abelian.zExt G S.X₁ ((n + 1 : ℕ) : ℤ)) := by
     simp only [Abelian.Ext.homAddEquiv_apply, Abelian.Ext.comp_hom, hS.extClass_hom]
   rw [hc]
   change ((extSourceComparison.{u, v, m} G hG).hom.app (n + 1)).app S.X₁
@@ -1231,7 +1231,7 @@ theorem extAddEquivCohomology_of_arrowwiseInjective_delta
     (hF : ∀ {U V : C} (f : U ⟶ V),
       Injective ((ModuleCat.restrictScalars (O.map f.op).hom).obj (F.obj (op U))))
     (S : ShortComplex (PresheafOfModules.{max u v m} O)) (hS : S.ShortExact)
-    (n : ℕ) (e : Abelian.zExt S.X₁ F (n : ℤ)) :
+    (n : ℕ) (e : CategoryTheory.Abelian.zExt S.X₁ F (n : ℤ)) :
     extAddEquivCohomology_of_arrowwiseInjective.{u, v, m} S.X₃ F hF (n + 1)
         (ShiftedHom.comp hS.singleδ e (by omega)) =
       (shortExact_extCochainComplexShortComplexLeft F S hF hS).δ n (n + 1) rfl
@@ -1246,9 +1246,9 @@ theorem extAddEquivCohomology_of_arrowwiseInjective_delta
         ((extTargetDeltaFunctor.{u, v, m} F).δ hS.op n ξ) :=
     ConcreteCategory.congr_hom ((extTargetComparison.{u, v, m} F hF).hom.comm hS.op n) ξ
   have hc : ShiftedHom.comp hS.singleδ
-      (Abelian.Ext.homAddEquiv ξ : Abelian.zExt S.X₁ F (n : ℤ)) (by omega) =
+      (Abelian.Ext.homAddEquiv ξ : CategoryTheory.Abelian.zExt S.X₁ F (n : ℤ)) (by omega) =
       (Abelian.Ext.homAddEquiv (hS.extClass.comp ξ (by omega)) :
-        Abelian.zExt S.X₃ F ((n + 1 : ℕ) : ℤ)) := by
+        CategoryTheory.Abelian.zExt S.X₃ F ((n + 1 : ℕ) : ℤ)) := by
     simp only [Abelian.Ext.homAddEquiv_apply, Abelian.Ext.comp_hom, hS.extClass_hom]
   rw [hc]
   change ((extTargetComparison.{u, v, m} F hF).hom.app (n + 1)).app (op S.X₃)

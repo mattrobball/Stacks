@@ -50,9 +50,10 @@ The conclusion concerns the images of exactly the points of that family.
 * [Stacks Project, Tag 09NI](https://stacks.math.columbia.edu/tag/09NI)
 -/
 
+namespace Stacks
 public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u v
 
@@ -91,8 +92,8 @@ private lemma fromSpecStalk_mem_genericPoints_iff {X : Scheme.{u}} (x : X)
     (y : Spec (X.presheaf.stalk x)) :
     y ∈ genericPoints (Spec (X.presheaf.stalk x)) ↔
       X.fromSpecStalk x y ∈ genericPoints X := by
-  rw [mem_genericPoints_iff_forall_specializes_eq,
-    mem_genericPoints_iff_forall_specializes_eq]
+  rw [Stacks.TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq,
+    Stacks.TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq]
   have hf := (X.fromSpecStalk x).isEmbedding
   refine ⟨fun hy z hzy => ?_, fun hy z hzy => hf.injective (hy _ (hzy.map hf.continuous))⟩
   obtain ⟨w, rfl⟩ : z ∈ Set.range (X.fromSpecStalk x) := by
@@ -142,7 +143,7 @@ theorem ker_stalkMap_le_nilradical_of_genericPoints {Y Z : Scheme.{u}} (φ : Y �
   intro P hP
   let pz : Spec (Z.presheaf.stalk (φ y)) := ⟨P, hP.1.1⟩
   have hpGen : pz ∈ genericPoints (Spec (Z.presheaf.stalk (φ y))) := by
-    refine (mem_genericPoints_iff_forall_specializes_eq pz).2 fun w hw => ?_
+    refine (Stacks.TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq pz).2 fun w hw => ?_
     have hpmin : pz.asIdeal ∈ minimalPrimes (Z.presheaf.stalk (φ y)) := hP
     exact (PrimeSpectrum.isMin_iff.mpr hpmin).eq_of_le
       ((PrimeSpectrum.le_iff_specializes w pz).2 hw)
@@ -159,11 +160,11 @@ theorem ker_stalkMap_le_nilradical_of_genericPoints {Y Z : Scheme.{u}} (φ : Y �
 /-- The kernel of the map of local rings induced by the inclusion of the reduction consists of
 nilpotents: the induced map of spectra is dominant, because every generization of a point of the
 reduction comes from a generization in the scheme. -/
-private lemma ker_stalkMap_reductionι_le_nilradical {X : Scheme.{u}} (x : X.reduction) :
-    RingHom.ker (X.reductionι.stalkMap x).hom ≤
-      nilradical (X.presheaf.stalk (X.reductionι x)) := by
-  let e : X.reduction ≃ₜ X := Scheme.reductionHomeo X
-  have hsx : e.symm (X.reductionι x) = x := e.symm_apply_apply x
+private lemma ker_stalkMap_reductionι_le_nilradical {X : Scheme.{u}} (x : (AlgebraicGeometry.Scheme.reduction X)) :
+    RingHom.ker ((AlgebraicGeometry.Scheme.reductionι X).stalkMap x).hom ≤
+      nilradical (X.presheaf.stalk ((AlgebraicGeometry.Scheme.reductionι X x))) := by
+  let e : (AlgebraicGeometry.Scheme.reduction X) ≃ₜ X := Scheme.reductionHomeo X
+  have hsx : e.symm ((AlgebraicGeometry.Scheme.reductionι X x)) = x := e.symm_apply_apply x
   exact ker_stalkMap_le_nilradical_of_genericPoints _ x fun θ _ hθx =>
     ⟨e.symm θ, by simpa only [hsx] using hθx.map e.symm.continuous, e.apply_symm_apply θ⟩
 
@@ -210,15 +211,15 @@ point. -/
 private theorem isIso_stalkMap_reductionMap {T X : Scheme.{u}} (f : T ⟶ X)
     (x : T) (h : IsIso (f.stalkMap x)) :
     IsIso ((Scheme.reductionMap f).stalkMap ((Scheme.reductionHomeo T).symm x)) := by
-  let rT : T.reduction ⟶ T := T.reductionι
-  let rX : X.reduction ⟶ X := X.reductionι
-  let eT : T.reduction ≃ₜ T := Scheme.reductionHomeo T
-  let x₀ : T.reduction := eT.symm x
-  let f₀ : T.reduction ⟶ X.reduction := Scheme.reductionMap f
+  let rT : (AlgebraicGeometry.Scheme.reduction T) ⟶ T := (AlgebraicGeometry.Scheme.reductionι T)
+  let rX : (AlgebraicGeometry.Scheme.reduction X) ⟶ X := (AlgebraicGeometry.Scheme.reductionι X)
+  let eT : (AlgebraicGeometry.Scheme.reduction T) ≃ₜ T := Scheme.reductionHomeo T
+  let x₀ : (AlgebraicGeometry.Scheme.reduction T) := eT.symm x
+  let f₀ : (AlgebraicGeometry.Scheme.reduction T) ⟶ (AlgebraicGeometry.Scheme.reduction X) := Scheme.reductionMap f
   have hfac : f₀ ≫ rX = rT ≫ f := Scheme.reductionMap_comp_reductionι f
   have hx₀ : rT x₀ = x := eT.apply_symm_apply x
   have hpoint : rX (f₀ x₀) = f (rT x₀) :=
-    congrArg (fun k : T.reduction ⟶ X => k x₀) hfac
+    congrArg (fun k : (AlgebraicGeometry.Scheme.reduction T) ⟶ X => k x₀) hfac
   let α := f.stalkMap (rT x₀)
   let β := rX.stalkMap (f₀ x₀)
   let γ := rT.stalkMap x₀
@@ -261,7 +262,7 @@ theorem exists_mem_genericPoints_eq_of_isDominant {T Z : Scheme.{u}} (q : T ⟶ 
   obtain ⟨η, hη, hηx⟩ := exists_mem_genericPoints_specializes x
   refine ⟨η, hη, ?_⟩
   have hηz : q η ⤳ z := by simpa [hx] using hηx.map q.continuous
-  exact (mem_genericPoints_iff_forall_specializes_eq z).1 hz _ hηz
+  exact (Stacks.TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq z).1 hz _ hηz
 
 /-- A morphism from an affine scheme which is injective on generic points, and which is an open
 immersion on each member of a family of opens, is an open immersion on their union. -/
@@ -276,13 +277,13 @@ theorem isOpenImmersion_iSup_ι_comp_of_genericPoints_injOn {Z X : Scheme.{u}} [
     exact hU k
   have hVgeneric : Set.MapsTo V.ι (genericPoints V.toScheme) (genericPoints Z) := by
     intro z hz
-    apply (mem_genericPoints_iff_forall_specializes_eq (V.ι z)).2
+    apply (Stacks.TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq (V.ι z)).2
     intro y hy
     have hyV : y ∈ V := hy.mem_open V.is_open' z.property
     have hyz : (⟨y, hyV⟩ : V.toScheme) ⤳ z :=
       V.ι.isOpenEmbedding.isInducing.specializes_iff.1 hy
     exact congrArg Subtype.val
-      ((mem_genericPoints_iff_forall_specializes_eq z).1 hz _ hyz)
+      ((Stacks.TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq z).1 hz _ hyz)
   have : Scheme.IsSeparated V.toScheme :=
     ⟨by simpa [gV, V, Category.assoc] using
       (inferInstance : IsSeparated (V.ι ≫ Limits.terminal.from Z))⟩
@@ -294,8 +295,8 @@ theorem isOpenImmersion_iSup_ι_comp_of_genericPoints_injOn {Z X : Scheme.{u}} [
 quasi-compact dominant morphism onto an affine reduced scheme followed by a morphism locally of
 finite type. -/
 private lemma exists_isAffine_isReduced_isDominant_factorization {T X : Scheme.{u}} (f : T ⟶ X)
-    [IsAffine T] [QuasiSeparatedSpace X] [IsReduced T] :
-    ∃ (Z : Scheme.{u}) (q : T ⟶ Z) (g : Z ⟶ X), IsAffine Z ∧ IsReduced Z ∧ QuasiCompact q ∧
+    [IsAffine T] [QuasiSeparatedSpace X] [AlgebraicGeometry.IsReduced T] :
+    ∃ (Z : Scheme.{u}) (q : T ⟶ Z) (g : Z ⟶ X), IsAffine Z ∧ AlgebraicGeometry.IsReduced Z ∧ QuasiCompact q ∧
       IsDominant q ∧ LocallyOfFiniteType g ∧ q ≫ g = f := by
   obtain ⟨I, hIpre, hInonempty, hIdir, D, tD, p, hp, hcompat, hfp, hDqcqs,
     htransition⟩ := AlgebraicGeometry.exists_isLimit_finitePresentation f
@@ -325,7 +326,7 @@ private lemma exists_isAffine_isReduced_isDominant_factorization {T X : Scheme.{
 points injectively to generic points and induces an isomorphism of local rings at `t`, then `g`
 induces an isomorphism of local rings at `q t`. -/
 private lemma isIso_stalkMap_of_isIso_stalkMap_comp {T Z X : Scheme.{u}} (q : T ⟶ Z)
-    (g : Z ⟶ X) [QuasiCompact q] [IsDominant q] [IsReduced Z]
+    (g : Z ⟶ X) [QuasiCompact q] [IsDominant q] [AlgebraicGeometry.IsReduced Z]
     (hgeneric : Set.MapsTo (q ≫ g) (genericPoints T) (genericPoints X))
     (hinj : Set.InjOn (q ≫ g) (genericPoints T)) (t : T)
     (hstalk : IsIso ((q ≫ g).stalkMap t)) : IsIso (g.stalkMap (q t)) := by
@@ -346,7 +347,7 @@ private lemma isIso_stalkMap_of_isIso_stalkMap_comp {T Z X : Scheme.{u}} (q : T 
 /-- The reduced case after factoring through a dominant morphism onto an affine scheme: the
 images of the points lie in an affine open of the target. -/
 private theorem exists_isAffineOpen_containing_image_of_isDominant_comp {T Z X : Scheme.{u}}
-    (q : T ⟶ Z) (g : Z ⟶ X) [IsAffine Z] [IsReduced Z] [IsReduced X] [QuasiCompact q]
+    (q : T ⟶ Z) (g : Z ⟶ X) [IsAffine Z] [AlgebraicGeometry.IsReduced Z] [AlgebraicGeometry.IsReduced X] [QuasiCompact q]
     [IsDominant q] [LocallyOfFiniteType g] (hX : (irreducibleComponents X).Finite)
     (hgeneric : Set.MapsTo (q ≫ g) (genericPoints T) (genericPoints X))
     (hinj : Set.InjOn (q ≫ g) (genericPoints T))
@@ -377,7 +378,7 @@ generic points has its image contained in an affine open of the target, provided
 points map injectively to generic points. -/
 private theorem exists_isAffineOpen_containing_image_of_isReduced
     {T X : Scheme.{u}} (f : T ⟶ X) [IsAffine T] [QuasiSeparatedSpace X]
-    [IsReduced T] [IsReduced X]
+    [AlgebraicGeometry.IsReduced T] [AlgebraicGeometry.IsReduced X]
     (hX : (genericPoints X).Finite)
     (hgeneric : Set.MapsTo f (genericPoints T) (genericPoints X))
     (hinj : Set.InjOn f (genericPoints T))
@@ -389,16 +390,16 @@ private theorem exists_isAffineOpen_containing_image_of_isReduced
     (finite_irreducibleComponents_of_finite_genericPoints hX) hgeneric hinj t hstalk
 
 /-- The image in a scheme of an affine open of its reduction is an affine open. -/
-theorem isAffineOpen_image_reductionHomeo {X : Scheme.{u}} {U₀ : X.reduction.Opens}
+theorem isAffineOpen_image_reductionHomeo {X : Scheme.{u}} {U₀ : (AlgebraicGeometry.Scheme.reduction X).Opens}
     (hU₀ : IsAffineOpen U₀) :
-    IsAffineOpen (⟨Scheme.reductionHomeo X '' (U₀ : Set X.reduction),
+    IsAffineOpen (⟨Scheme.reductionHomeo X '' (U₀ : Set (AlgebraicGeometry.Scheme.reduction X)),
       (Scheme.reductionHomeo X).isOpenMap _ U₀.is_open'⟩ : X.Opens) := by
-  let rX : X.reduction ⟶ X := X.reductionι
-  let eX : X.reduction ≃ₜ X := Scheme.reductionHomeo X
-  let U : X.Opens := ⟨eX '' (U₀ : Set X.reduction), eX.isOpenMap _ U₀.is_open'⟩
+  let rX : (AlgebraicGeometry.Scheme.reduction X) ⟶ X := (AlgebraicGeometry.Scheme.reductionι X)
+  let eX : (AlgebraicGeometry.Scheme.reduction X) ≃ₜ X := Scheme.reductionHomeo X
+  let U : X.Opens := ⟨eX '' (U₀ : Set (AlgebraicGeometry.Scheme.reduction X)), eX.isOpenMap _ U₀.is_open'⟩
   have hpre : rX ⁻¹ᵁ U = U₀ := by
     ext z
-    change rX z ∈ eX '' (U₀ : Set X.reduction) ↔ z ∈ U₀
+    change rX z ∈ eX '' (U₀ : Set (AlgebraicGeometry.Scheme.reduction X)) ↔ z ∈ U₀
     refine ⟨?_, fun hz => ⟨z, hz, rfl⟩⟩
     rintro ⟨w, hw, hzw⟩
     simpa [eX.injective (show eX z = eX w from hzw.symm)] using hw
@@ -425,27 +426,27 @@ public theorem exists_isAffineOpen_containing_image_of_genericPoints_injOn
     {ι : Type v} [Finite ι] (t : ι → T)
     (hstalk : ∀ i, IsIso (f.stalkMap (t i))) :
     ∃ U : X.Opens, IsAffineOpen U ∧ ∀ i, f (t i) ∈ U := by
-  let rT : T.reduction ⟶ T := T.reductionι
-  let rX : X.reduction ⟶ X := X.reductionι
-  let eT : T.reduction ≃ₜ T := Scheme.reductionHomeo T
-  let eX : X.reduction ≃ₜ X := Scheme.reductionHomeo X
-  let f₀ : T.reduction ⟶ X.reduction := Scheme.reductionMap f
-  let t₀ : ι → T.reduction := fun i => eT.symm (t i)
-  have : IsAffine T.reduction := isAffine_of_isAffineHom rT
-  have : QuasiSeparatedSpace X.reduction :=
+  let rT : (AlgebraicGeometry.Scheme.reduction T) ⟶ T := (AlgebraicGeometry.Scheme.reductionι T)
+  let rX : (AlgebraicGeometry.Scheme.reduction X) ⟶ X := (AlgebraicGeometry.Scheme.reductionι X)
+  let eT : (AlgebraicGeometry.Scheme.reduction T) ≃ₜ T := Scheme.reductionHomeo T
+  let eX : (AlgebraicGeometry.Scheme.reduction X) ≃ₜ X := Scheme.reductionHomeo X
+  let f₀ : (AlgebraicGeometry.Scheme.reduction T) ⟶ (AlgebraicGeometry.Scheme.reduction X) := Scheme.reductionMap f
+  let t₀ : ι → (AlgebraicGeometry.Scheme.reduction T) := fun i => eT.symm (t i)
+  have : IsAffine (AlgebraicGeometry.Scheme.reduction T) := isAffine_of_isAffineHom rT
+  have : QuasiSeparatedSpace (AlgebraicGeometry.Scheme.reduction X) :=
     (quasiSeparatedSpace_congr eX).mpr inferInstance
-  have hX₀ : (genericPoints X.reduction).Finite :=
-    (hX.preimage eX.injective.injOn).subset fun y hy => (eX.mem_genericPoints_iff y).mpr hy
-  have hpoint : ∀ z : T.reduction, rX (f₀ z) = f (rT z) := Scheme.reductionMap_apply f
-  have hgeneric₀ : Set.MapsTo f₀ (genericPoints T.reduction) (genericPoints X.reduction) := by
+  have hX₀ : (genericPoints (AlgebraicGeometry.Scheme.reduction X)).Finite :=
+    (hX.preimage eX.injective.injOn).subset fun y hy => ((Homeomorph.mem_genericPoints_iff eX y)).mpr hy
+  have hpoint : ∀ z : (AlgebraicGeometry.Scheme.reduction T), rX (f₀ z) = f (rT z) := Scheme.reductionMap_apply f
+  have hgeneric₀ : Set.MapsTo f₀ (genericPoints (AlgebraicGeometry.Scheme.reduction T)) (genericPoints (AlgebraicGeometry.Scheme.reduction X)) := by
     intro z hz
-    refine (eX.mem_genericPoints_iff (f₀ z)).mp ?_
+    refine ((Homeomorph.mem_genericPoints_iff eX (f₀ z))).mp ?_
     rw [show eX (f₀ z) = rX (f₀ z) from rfl, hpoint]
-    exact hgeneric ((eT.mem_genericPoints_iff z).mpr hz)
-  have hinj₀ : Set.InjOn f₀ (genericPoints T.reduction) := by
+    exact hgeneric (((Homeomorph.mem_genericPoints_iff eT z)).mpr hz)
+  have hinj₀ : Set.InjOn f₀ (genericPoints (AlgebraicGeometry.Scheme.reduction T)) := by
     intro z hz w hw hzw
-    exact eT.injective (hinj ((eT.mem_genericPoints_iff z).mpr hz)
-      ((eT.mem_genericPoints_iff w).mpr hw)
+    exact eT.injective (hinj (((Homeomorph.mem_genericPoints_iff eT z)).mpr hz)
+      (((Homeomorph.mem_genericPoints_iff eT w)).mpr hw)
       ((hpoint z).symm.trans ((congrArg rX hzw).trans (hpoint w))))
   obtain ⟨U₀, hU₀, hpoints₀⟩ := exists_isAffineOpen_containing_image_of_isReduced f₀ hX₀
     hgeneric₀ hinj₀ t₀ fun i => isIso_stalkMap_reductionMap f (t i) (hstalk i)
@@ -458,3 +459,4 @@ public theorem exists_isAffineOpen_containing_image_of_genericPoints_injOn
 end AlgebraicGeometry
 
 end
+end Stacks

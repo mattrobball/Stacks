@@ -45,6 +45,7 @@ homogeneous maps from it requires knowing that those values determine the map.
 * [Stacks Project, Tag 0FQR](https://stacks.math.columbia.edu/tag/0FQR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -254,3 +255,4 @@ end HomModuleData
 end DifferentialGradedModule
 
 end
+end Stacks

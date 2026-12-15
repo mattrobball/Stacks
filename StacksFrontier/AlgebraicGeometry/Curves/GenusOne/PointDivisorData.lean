@@ -34,9 +34,10 @@ Consequently `H⁰(X, 𝒪_X(d · p)^{⊗ m})` has dimension `d m` and the highe
   coefficient in `y²`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.GradedSections (powSections sectionRing)
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.Divisors (modulesInvertibleSheaf IsEffectiveCartierDivisor)
@@ -47,6 +48,7 @@ open Stacks.AlgebraicGeometry.ProjChartFromRatios (mulSections secOf globalSecti
 universe u
 
 namespace AlgebraicGeometry.GenusOne
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModules
   Stacks.SheafOfModules.symmetricCategoryPresheafOfModules
@@ -62,41 +64,41 @@ attribute [local implicit_reducible] Stacks.TensorPowers.natTensorPow
 
 attribute [local instance] Stacks.AlgebraicGeometry.ProjectiveSpaceGeneratingSections.sectionAlgebra
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
-  [IsProper (X ↘ Spec (.of k))] [SmoothOfRelativeDimension 1 (X ↘ Spec (.of k))]
-  (h0 : Module.finrank k (structureSheafCohomology (X ↘ Spec (.of k)) 0) = 1)
-  (hg : genus (X ↘ Spec (.of k)) = 1) (p : Spec (.of k) ⟶ X) (hp : p ≫ (X ↘ Spec (.of k)) = 𝟙 _)
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} [X.Over (AlgebraicGeometry.Spec (.of k))]
+  [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.SmoothOfRelativeDimension 1 (X ↘ AlgebraicGeometry.Spec (.of k))]
+  (h0 : Module.finrank k (structureSheafCohomology (X ↘ AlgebraicGeometry.Spec (.of k)) 0) = 1)
+  (hg : genus (X ↘ AlgebraicGeometry.Spec (.of k)) = 1) (p : AlgebraicGeometry.Spec (.of k) ⟶ X) (hp : p ≫ (X ↘ AlgebraicGeometry.Spec (.of k)) = 𝟙 _)
   (d : ℕ)
-  [IsEffectiveCartierDivisor (Scheme.IdealSheafData.vanishingIdeal
-    (⟨{point p}, isClosed_point (X ↘ Spec (.of k)) p hp⟩ : Closeds X) ^ d)]
+  [IsEffectiveCartierDivisor (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+    (⟨{point p}, isClosed_point (X ↘ AlgebraicGeometry.Spec (.of k)) p hp⟩ : Closeds X) ^ d)]
 
 /-- The invertible module `𝒪_X(d · p)`. -/
 abbrev pointDivisorSheaf : X.Modules :=
-  modulesInvertibleSheaf (Scheme.IdealSheafData.vanishingIdeal
-    (⟨{point p}, isClosed_point (X ↘ Spec (.of k)) p hp⟩ : Closeds X) ^ d)
+  modulesInvertibleSheaf (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+    (⟨{point p}, isClosed_point (X ↘ AlgebraicGeometry.Spec (.of k)) p hp⟩ : Closeds X) ^ d)
 
 include h0 hg in
 /-- **The section ring of `𝒪_X(d · p)` as an abstract genus-one section ring.** -/
 def pointDivisorData (hd : 0 < d) :
-    letI := isIntegral (X ↘ Spec (.of k)) h0
-    letI := isDiscreteValuationRing_stalk (X ↘ Spec (.of k)) h0 p hp
+    letI := isIntegral (X ↘ AlgebraicGeometry.Spec (.of k)) h0
+    letI := isDiscreteValuationRing_stalk (X ↘ AlgebraicGeometry.Spec (.of k)) h0 p hp
     Stacks.GenusOneSectionRing.Data (gradingK (pointDivisorSheaf p hp d) k) d :=
-  letI := isIntegral (X ↘ Spec (.of k)) h0
-  letI := isCurve (X ↘ Spec (.of k)) h0
-  letI := isDiscreteValuationRing_stalk (X ↘ Spec (.of k)) h0 p hp
+  letI := isIntegral (X ↘ AlgebraicGeometry.Spec (.of k)) h0
+  letI := isCurve (X ↘ AlgebraicGeometry.Spec (.of k)) h0
+  letI := isDiscreteValuationRing_stalk (X ↘ AlgebraicGeometry.Spec (.of k)) h0 p hp
   have hdim : topologicalKrullDim X ≤ 1 :=
-    (IsCurve.topologicalKrullDim_eq_one (k := k) (f := X ↘ Spec (.of k))).le
-  have hdeg : invertibleCurveDegree k (X ↘ Spec (.of k)) hdim (pointDivisorSheaf p hp d) = d :=
-    invertibleCurveDegree_vanishingIdeal_point_pow (X ↘ Spec (.of k)) h0 hdim p hp d
+    (IsCurve.topologicalKrullDim_eq_one (k := k) (f := X ↘ AlgebraicGeometry.Spec (.of k))).le
+  have hdeg : invertibleCurveDegree k (X ↘ AlgebraicGeometry.Spec (.of k)) hdim (pointDivisorSheaf p hp d) = d :=
+    invertibleCurveDegree_vanishingIdeal_point_pow (X ↘ AlgebraicGeometry.Spec (.of k)) h0 hdim p hp d
   sectionRingData (pointDivisorSheaf p hp d) (point p) k
-    (exists_sub_Γgerm_mem_maximalIdeal (X ↘ Spec (.of k)) p hp)
-    (bijective_globalSectionsHom (X ↘ Spec (.of k)) h0).2
-    (pointSection (isClosed_point (X ↘ Spec (.of k)) p hp) d)
+    (exists_sub_Γgerm_mem_maximalIdeal (X ↘ AlgebraicGeometry.Spec (.of k)) p hp)
+    (bijective_globalSectionsHom (X ↘ AlgebraicGeometry.Spec (.of k)) h0).2
+    (pointSection (isClosed_point (X ↘ AlgebraicGeometry.Spec (.of k)) p hp) d)
     (mem_nonvanishingOpen_pointSection _ d hd) (sectionOrd_pointSection _ d)
     (fun m =>
-      have : FiniteDimensional k (cohomologyOverField k (X ↘ Spec (.of k))
+      have : FiniteDimensional k (cohomologyOverField k (X ↘ AlgebraicGeometry.Spec (.of k))
           (natTensorPow (pointDivisorSheaf p hp d) m) 0) :=
-        finiteDimensional_cohomologyOverField_natTensorPow (X ↘ Spec (.of k))
+        finiteDimensional_cohomologyOverField_natTensorPow (X ↘ AlgebraicGeometry.Spec (.of k))
           (pointDivisorSheaf p hp d) m 0
       finiteDimensional_gradingK _ k m)
     (fun m _ => by
@@ -107,13 +109,13 @@ def pointDivisorData (hd : 0 < d) :
         hdim _ hdeg hd
       exact ⟨m₀, fun m hm => by rw [finrank_gradingK]; exact hm₀ m hm⟩)
 
-omit [IsProper (X ↘ Spec (.of k))] [SmoothOfRelativeDimension 1 (X ↘ Spec (.of k))] in
+omit [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.SmoothOfRelativeDimension 1 (X ↘ AlgebraicGeometry.Spec (.of k))] in
 include h0 in
 /-- The section ring of an invertible module on `X` is nontrivial, since its degree-zero part is
 `Γ(X, 𝒪_X) = k`. -/
 theorem nontrivial_sectionRing (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L] :
     Nontrivial (sectionRing L) := by
-  have := nontrivial_globalSections (X ↘ Spec (.of k)) h0
+  have := nontrivial_globalSections (X ↘ AlgebraicGeometry.Spec (.of k)) h0
   refine ⟨⟨1, 0, fun h => ?_⟩⟩
   have h1 : (1 : Stacks.AmpleFiniteAvoidance.grading L 0) = 0 := Subtype.ext h
   have h2 := congrArg (Stacks.SectionRingProjMorphism.ToSpecZero.degZeroRingHom L) h1
@@ -123,10 +125,10 @@ theorem nontrivial_sectionRing (L : X.Modules) [Stacks.Ample.IsInvertibleModule 
 include h0 hg in
 /-- **`dim_k H⁰(X, 𝒪_X(d · p)^{⊗ m}) = d m`** for `d, m ≥ 1`. -/
 theorem finrank_cohomologyOverField_zero_pointDivisor (hd : 0 < d) {m : ℕ} (hm : 1 ≤ m) :
-    Module.finrank k (cohomologyOverField k (X ↘ Spec (.of k))
+    Module.finrank k (cohomologyOverField k (X ↘ AlgebraicGeometry.Spec (.of k))
       (natTensorPow (pointDivisorSheaf p hp d) m) 0) = d * m := by
-  have := isIntegral (X ↘ Spec (.of k)) h0
-  have := isDiscreteValuationRing_stalk (X ↘ Spec (.of k)) h0 p hp
+  have := isIntegral (X ↘ AlgebraicGeometry.Spec (.of k)) h0
+  have := isDiscreteValuationRing_stalk (X ↘ AlgebraicGeometry.Spec (.of k)) h0 p hp
   have := nontrivial_sectionRing h0 (pointDivisorSheaf p hp d)
   rw [← finrank_gradingK]
   exact Stacks.GenusOneSectionRing.finrank_eq (pointDivisorData h0 hg p hp d hd) hd hm
@@ -136,11 +138,11 @@ include h0 hg in
 Riemann–Roch and the dimension of `H⁰`, and above degree one because `X` is a curve. -/
 theorem isZero_cohomologyOverField_pointDivisor (hd : 0 < d) {m : ℕ} (hm : 1 ≤ m) {i : ℕ}
     (hi : 0 < i) :
-    IsZero (cohomologyOverField k (X ↘ Spec (.of k))
+    IsZero (cohomologyOverField k (X ↘ AlgebraicGeometry.Spec (.of k))
       (natTensorPow (pointDivisorSheaf p hp d) m) i) := by
-  have := isCurve (X ↘ Spec (.of k)) h0
+  have := isCurve (X ↘ AlgebraicGeometry.Spec (.of k)) h0
   have hdim : topologicalKrullDim X ≤ 1 :=
-    (IsCurve.topologicalKrullDim_eq_one (k := k) (f := X ↘ Spec (.of k))).le
+    (IsCurve.topologicalKrullDim_eq_one (k := k) (f := X ↘ AlgebraicGeometry.Spec (.of k))).le
   rcases Nat.lt_or_ge 1 i with h | h
   · exact isZero_cohomologyOverField_of_topologicalKrullDim_le k _ _ (d := 1)
       (by exact_mod_cast hdim) h
@@ -149,18 +151,18 @@ theorem isZero_cohomologyOverField_pointDivisor (hd : 0 < d) {m : ℕ} (hm : 1 �
       (pointDivisorSheaf p hp d) m
     rw [invertibleCurveDegree_vanishingIdeal_point_pow _ h0 hdim p hp d,
       finrank_cohomologyOverField_zero_pointDivisor h0 hg p hp d hd hm] at hrr
-    have h1 : Module.finrank k (cohomologyOverField k (X ↘ Spec (.of k))
+    have h1 : Module.finrank k (cohomologyOverField k (X ↘ AlgebraicGeometry.Spec (.of k))
         (natTensorPow (pointDivisorSheaf p hp d) m) 1) = 0 := by
       push_cast at hrr
       have : ((d * m : ℕ) : ℤ) = (m : ℤ) * d := by push_cast; ring
       omega
-    have := finiteDimensional_cohomologyOverField_natTensorPow (X ↘ Spec (.of k))
+    have := finiteDimensional_cohomologyOverField_natTensorPow (X ↘ AlgebraicGeometry.Spec (.of k))
       (pointDivisorSheaf p hp d) m 1
     exact (ModuleCat.isZero_iff_subsingleton).mpr (Module.finrank_zero_iff.mp h1)
 
 section Basis
 
-variable {Y : Scheme.{u}} (M : Y.Modules) [Stacks.Ample.IsInvertibleModule Y M]
+variable {Y : AlgebraicGeometry.Scheme.{u}} (M : Y.Modules) [Stacks.Ample.IsInvertibleModule Y M]
 
 /-- A global section of a tensor power, as a homogeneous element of the section ring. -/
 abbrev ringElt {n : ℕ} (a : Γ(natTensorPow M n, ⊤)) : sectionRing M :=
@@ -191,18 +193,18 @@ theorem ringElt_injective {n : ℕ} : Function.Injective (ringElt M (n := n)) :=
 end Basis
 
 /-- Homogeneous elements of the section ring lie in the corresponding graded piece. -/
-private theorem ringElt_mem_gradingK {Y : Scheme.{u}} {K : Type u} [Field K]
-    [Y.Over (Spec (.of K))] (M : Y.Modules) [Stacks.Ample.IsInvertibleModule Y M] {n : ℕ}
+private theorem ringElt_mem_gradingK {Y : AlgebraicGeometry.Scheme.{u}} {K : Type u} [Field K]
+    [Y.Over (AlgebraicGeometry.Spec (.of K))] (M : Y.Modules) [Stacks.Ample.IsInvertibleModule Y M] {n : ℕ}
     (a : Γ(natTensorPow M n, ⊤)) : ringElt M a ∈ gradingK M K n :=
   ⟨_, rfl⟩
 
 /-- The canonical section of `𝒪_X(p)` is the degree-one generator `Z` of the section ring. -/
-private theorem pointDivisorData_Z [IsEffectiveCartierDivisor (Scheme.IdealSheafData.vanishingIdeal
-      (⟨{point p}, isClosed_point (X ↘ Spec (.of k)) p hp⟩ : Closeds X) ^ 1)] :
-    letI := isIntegral (X ↘ Spec (.of k)) h0
-    letI := isDiscreteValuationRing_stalk (X ↘ Spec (.of k)) h0 p hp
+private theorem pointDivisorData_Z [IsEffectiveCartierDivisor (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+      (⟨{point p}, isClosed_point (X ↘ AlgebraicGeometry.Spec (.of k)) p hp⟩ : Closeds X) ^ 1)] :
+    letI := isIntegral (X ↘ AlgebraicGeometry.Spec (.of k)) h0
+    letI := isDiscreteValuationRing_stalk (X ↘ AlgebraicGeometry.Spec (.of k)) h0 p hp
     (pointDivisorData h0 hg p hp 1 one_pos).Z = ringElt (pointDivisorSheaf p hp 1)
-      (globalSection X _ (pointSection (isClosed_point (X ↘ Spec (.of k)) p hp) 1)) := by
+      (globalSection X _ (pointSection (isClosed_point (X ↘ AlgebraicGeometry.Spec (.of k)) p hp) 1)) := by
   rw [ringElt, secOf_globalSection]
   rfl
 
@@ -210,15 +212,15 @@ include h0 hg in
 /-- **A section of `𝒪_X(p)^{⊗ (1 + n)}` not divisible by the canonical section `s` has order zero
 at `p`**: an element of positive order is `s` times an element of degree `n`. -/
 theorem ord_ringElt_eq_zero
-    [IsEffectiveCartierDivisor (Scheme.IdealSheafData.vanishingIdeal
-      (⟨{point p}, isClosed_point (X ↘ Spec (.of k)) p hp⟩ : Closeds X) ^ 1)]
+    [IsEffectiveCartierDivisor (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+      (⟨{point p}, isClosed_point (X ↘ AlgebraicGeometry.Spec (.of k)) p hp⟩ : Closeds X) ^ 1)]
     {n : ℕ} (a : Γ(natTensorPow (pointDivisorSheaf p hp 1) (1 + n), ⊤))
     (ha : ∀ t : Γ(natTensorPow (pointDivisorSheaf p hp 1) n, ⊤), mulSections _
-      (globalSection X _ (pointSection (isClosed_point (X ↘ Spec (.of k)) p hp) 1)) t ≠ a) :
+      (globalSection X _ (pointSection (isClosed_point (X ↘ AlgebraicGeometry.Spec (.of k)) p hp) 1)) t ≠ a) :
     (pointDivisorData h0 hg p hp 1 one_pos).ord (ringElt (pointDivisorSheaf p hp 1) a) = 0 := by
-  set σ := globalSection X _ (pointSection (isClosed_point (X ↘ Spec (.of k)) p hp) 1) with hσ
-  have := isIntegral (X ↘ Spec (.of k)) h0
-  have := isDiscreteValuationRing_stalk (X ↘ Spec (.of k)) h0 p hp
+  set σ := globalSection X _ (pointSection (isClosed_point (X ↘ AlgebraicGeometry.Spec (.of k)) p hp) 1) with hσ
+  have := isIntegral (X ↘ AlgebraicGeometry.Spec (.of k)) h0
+  have := isDiscreteValuationRing_stalk (X ↘ AlgebraicGeometry.Spec (.of k)) h0 p hp
   have := nontrivial_sectionRing h0 (pointDivisorSheaf p hp 1)
   set D := pointDivisorData h0 hg p hp 1 one_pos with hD
   have hZ : D.Z = ringElt (pointDivisorSheaf p hp 1) σ := pointDivisorData_Z h0 hg p hp
@@ -251,23 +253,23 @@ include h0 hg in
 divisible by the canonical section `s` of `𝒪_X(p)`, the six products `s⁶, s⁴x, s³y, s²x², sxy,
 x³` are a basis of `Γ(𝒪_X(6p))`, and the coefficient of `x³` in `y²` is nonzero. -/
 theorem exists_basis_weierstrassMonomials
-    [IsEffectiveCartierDivisor (Scheme.IdealSheafData.vanishingIdeal
-      (⟨{point p}, isClosed_point (X ↘ Spec (.of k)) p hp⟩ : Closeds X) ^ 1)]
+    [IsEffectiveCartierDivisor (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+      (⟨{point p}, isClosed_point (X ↘ AlgebraicGeometry.Spec (.of k)) p hp⟩ : Closeds X) ^ 1)]
     (x : Γ(natTensorPow (pointDivisorSheaf p hp 1) 2, ⊤))
     (hx : ∀ t : Γ(natTensorPow (pointDivisorSheaf p hp 1) 1, ⊤), mulSections _
-      (globalSection X _ (pointSection (isClosed_point (X ↘ Spec (.of k)) p hp) 1)) t ≠ x)
+      (globalSection X _ (pointSection (isClosed_point (X ↘ AlgebraicGeometry.Spec (.of k)) p hp) 1)) t ≠ x)
     (y : Γ(natTensorPow (pointDivisorSheaf p hp 1) 3, ⊤))
     (hy : ∀ t : Γ(natTensorPow (pointDivisorSheaf p hp 1) 2, ⊤), mulSections _
-      (globalSection X _ (pointSection (isClosed_point (X ↘ Spec (.of k)) p hp) 1)) t ≠ y) :
+      (globalSection X _ (pointSection (isClosed_point (X ↘ AlgebraicGeometry.Spec (.of k)) p hp) 1)) t ≠ y) :
     letI := Stacks.AlgebraicGeometry.ProjectiveSpaceGeneratingSections.globalSectionsModule k X
       (natTensorPow (pointDivisorSheaf p hp 1) 6)
     ∃ b : Module.Basis (Fin 6) k Γ(natTensorPow (pointDivisorSheaf p hp 1) 6, ⊤),
       (∀ i, b i = ModuliEllipticCurves.PointedFamily.weierstrassMonomials (pointDivisorSheaf p hp 1)
-        (globalSection X _ (pointSection (isClosed_point (X ↘ Spec (.of k)) p hp) 1)) x y i) ∧
+        (globalSection X _ (pointSection (isClosed_point (X ↘ AlgebraicGeometry.Spec (.of k)) p hp) 1)) x y i) ∧
       b.repr (mulSections (pointDivisorSheaf p hp 1) y y) 5 ≠ 0 := by
-  set σ := globalSection X _ (pointSection (isClosed_point (X ↘ Spec (.of k)) p hp) 1) with hσ
-  have := isIntegral (X ↘ Spec (.of k)) h0
-  have := isDiscreteValuationRing_stalk (X ↘ Spec (.of k)) h0 p hp
+  set σ := globalSection X _ (pointSection (isClosed_point (X ↘ AlgebraicGeometry.Spec (.of k)) p hp) 1) with hσ
+  have := isIntegral (X ↘ AlgebraicGeometry.Spec (.of k)) h0
+  have := isDiscreteValuationRing_stalk (X ↘ AlgebraicGeometry.Spec (.of k)) h0 p hp
   have := nontrivial_sectionRing h0 (pointDivisorSheaf p hp 1)
   set D := pointDivisorData h0 hg p hp 1 one_pos with hD
   have hZ : D.Z = ringElt (pointDivisorSheaf p hp 1) σ := pointDivisorData_Z h0 hg p hp
@@ -353,3 +355,4 @@ theorem exists_basis_weierstrassMonomials
 end AlgebraicGeometry.GenusOne
 
 end
+end Stacks

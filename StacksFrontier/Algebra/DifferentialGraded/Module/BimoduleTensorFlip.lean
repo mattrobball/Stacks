@@ -56,9 +56,10 @@ of each of the three graded modules involved by
   modules with right modules over the graded opposite.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -568,3 +569,4 @@ theorem tensorFlipIso_naturality {M₁ M₂ : DifferentialGradedModule.{u, u, u}
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

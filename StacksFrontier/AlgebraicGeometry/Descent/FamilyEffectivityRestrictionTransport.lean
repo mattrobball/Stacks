@@ -46,6 +46,7 @@ projections of the charts.
 * [Stacks Project, Tag 0245](https://stacks.math.columbia.edu/tag/0245)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -53,17 +54,18 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The inverse of the collapse of an iterated fibre product -/
 
 /-- The inverse of `pullbackCompObjIso W a g b hw`, followed by the projection of
 `(W ×_S Y) ×_Y X` to `W`, is the first projection of `W ×_S X`. -/
 @[reassoc]
-lemma pullbackCompObjIso_inv_left_fst_fst (W : Over S) {X Y : Scheme.{u}}
+lemma pullbackCompObjIso_inv_left_fst_fst (W : Over S) {X Y : AlgebraicGeometry.Scheme.{u}}
     (a : X ⟶ Y) (g : Y ⟶ S) (b : X ⟶ S) (hw : a ≫ g = b) :
     (pullbackCompObjIso W a g b hw).inv.left ≫
         pullback.fst (pullback.snd W.hom g) a ≫ pullback.fst W.hom g =
@@ -75,7 +77,7 @@ lemma pullbackCompObjIso_inv_left_fst_fst (W : Over S) {X Y : Scheme.{u}}
 `(W ×_S Y) ×_Y X` to `Y` through `W ×_S Y`, is the second projection of `W ×_S X` followed
 by `a`. -/
 @[reassoc]
-lemma pullbackCompObjIso_inv_left_fst_snd (W : Over S) {X Y : Scheme.{u}}
+lemma pullbackCompObjIso_inv_left_fst_snd (W : Over S) {X Y : AlgebraicGeometry.Scheme.{u}}
     (a : X ⟶ Y) (g : Y ⟶ S) (b : X ⟶ S) (hw : a ≫ g = b) :
     (pullbackCompObjIso W a g b hw).inv.left ≫
         pullback.fst (pullback.snd W.hom g) a ≫ pullback.snd W.hom g =
@@ -90,11 +92,11 @@ lemma pullbackCompObjIso_inv_left_fst_snd (W : Over S) {X Y : Scheme.{u}}
 its comparison morphism at `i` is the inclusion of `(f i)⁻¹(V)` into `(f i)⁻¹(U)`. -/
 abbrev PreZeroHypercover.restrictBaseHomOver (𝒰 : PreZeroHypercover.{u} S) {V U : S.Opens}
     (h : V ≤ U) :
-    (PreZeroHypercover.restrictBase 𝒰 V).HomOver (PreZeroHypercover.restrictBase 𝒰 U)
-      (S.homOfLE h) where
+    (CategoryTheory.PreZeroHypercover.HomOver (PreZeroHypercover.restrictBase 𝒰 V) (PreZeroHypercover.restrictBase 𝒰 U)
+      (S.homOfLE h)) where
   s₀ i := i
   h₀ i := (𝒰.X i).homOfLE ((𝒰.f i).preimage_mono h)
-  w₀ i := (morphismRestrict_homOfLE (𝒰.f i) V U h).symm
+  w₀ i := (AlgebraicGeometry.morphismRestrict_homOfLE (𝒰.f i) V U h).symm
 
 /-- Restricting a family to a smaller open of the base, as a morphism of families. -/
 abbrev MorphismOfSchemeFamilies.ofRestrictBaseLE (𝒰 : PreZeroHypercover.{u} S) {V U : S.Opens}
@@ -125,9 +127,9 @@ abbrev MorphismOfSchemeFamilies.ofRestrictBaseAux (𝒰 : PreZeroHypercover.{u} 
 /-- If one chart of a datum relative to a covering family for the fpqc topology is the base
 change of a scheme along a morphism out of the base, then so is every other chart, compatibly with
 the projections. -/
-lemma DescentData.Chart.exists_isPullback_comp {B : Scheme.{u}} {𝒱 : PreZeroHypercover.{u} B}
-    (h𝒱 : Presieve.ofArrows 𝒱.X 𝒱.f ∈ Scheme.fpqcPrecoverage B) {D' : DescentData 𝒱.f}
-    (CV C' : D'.Chart) {Y W : Scheme.{u}} (p : C'.base.left ⟶ Y) (g : B ⟶ W) (q : Y ⟶ W)
+lemma DescentData.Chart.exists_isPullback_comp {B : AlgebraicGeometry.Scheme.{u}} {𝒱 : PreZeroHypercover.{u} B}
+    (h𝒱 : Presieve.ofArrows 𝒱.X 𝒱.f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage B) {D' : DescentData 𝒱.f}
+    (CV C' : D'.Chart) {Y W : AlgebraicGeometry.Scheme.{u}} (p : C'.base.left ⟶ Y) (g : B ⟶ W) (q : Y ⟶ W)
     (hsq : IsPullback p C'.base.hom q g) :
     ∃ r : CV.base.left ⟶ Y, IsPullback r CV.base.hom q g ∧
       ∀ i, CV.proj i ≫ r = C'.proj i ≫ p := by
@@ -163,7 +165,7 @@ lemma DescentData.exists_isPullback_restrictBase_comp (𝒰 : PreZeroHypercover.
     (D : DescentData 𝒰.f) {V U : S.Opens} (h : V ≤ U)
     (CU : (pulledBackDatum (ofRestrictBase 𝒰 U) D).Chart)
     (hV : Presieve.ofArrows (PreZeroHypercover.restrictBase 𝒰 V).X
-      (PreZeroHypercover.restrictBase 𝒰 V).f ∈ Scheme.fpqcPrecoverage V.toScheme)
+      (PreZeroHypercover.restrictBase 𝒰 V).f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage V.toScheme)
     (CV : (pulledBackDatum (ofHomOver (PreZeroHypercover.restrictBase 𝒰 V) 𝒰 V.ι
       ((PreZeroHypercover.restrictBaseHomOver 𝒰 h).comp
         (ofRestrictBase 𝒰 U).familyHom (S.homOfLE_ι h))) D).Chart) :
@@ -186,7 +188,7 @@ lemma DescentData.exists_isPullback_restrictBase_comp (𝒰 : PreZeroHypercover.
     (pullback.fst CU.base.hom (S.homOfLE h)) (S.homOfLE h) CU.base.hom
     (IsPullback.of_hasPullback CU.base.hom (S.homOfLE h))
   refine ⟨r, hr, fun i k hk₁ hk₂ ↦ ?_⟩
-  have hid : ∀ {Z : Scheme.{u}}
+  have hid : ∀ {Z : AlgebraicGeometry.Scheme.{u}}
       (p : ((pulledBackDatum (ofRestrictBaseLE 𝒰 h)
         (pulledBackDatum (ofRestrictBase 𝒰 U) D)).obj i).left ⟶ Z),
       (pulledBackDatumObjIso (ofRestrictBaseLE 𝒰 h)
@@ -234,7 +236,7 @@ lemma DescentData.exists_isPullback_restrictBase (𝒰 : PreZeroHypercover.{u} S
     (wa : ∀ i, a i ≫ 𝒰.f i = ((𝒰.f i) ∣_ V) ≫ V.ι)
     (ha : a = fun i ↦ (𝒰.X i).homOfLE ((𝒰.f i).preimage_mono h) ≫ ((𝒰.f i) ⁻¹ᵁ U).ι)
     (hV : Presieve.ofArrows (PreZeroHypercover.restrictBase 𝒰 V).X
-      (PreZeroHypercover.restrictBase 𝒰 V).f ∈ Scheme.fpqcPrecoverage V.toScheme)
+      (PreZeroHypercover.restrictBase 𝒰 V).f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage V.toScheme)
     (CV : (pulledBackDatum (ofRestrictBaseAux 𝒰 V a wa) D).Chart) :
     ∃ r : CV.base.left ⟶ CU.base.left,
       IsPullback r CV.base.hom CU.base.hom (S.homOfLE h) ∧
@@ -256,3 +258,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

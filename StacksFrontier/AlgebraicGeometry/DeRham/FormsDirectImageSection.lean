@@ -55,22 +55,22 @@ variable {X Y W S : Scheme.{u}}
 /-- **The comparison map on direct images of forms is compatible with composition.** For
 `g : W ⟶ Y` and `f : Y ⟶ X` over `π : X ⟶ S`, the map `Ω^d_{X/S} ⟶ (g ≫ f)_*Ω^d_{W/S}` is the map
 of `f` followed by `f_*` of the map of `g`, read through `f_* ∘ g_* = (g ≫ f)_*`. -/
-theorem formsDirectImageComparison_comp (f : Y ⟶ X) (g : W ⟶ Y) (π : X ⟶ S) (d : ℤ) :
-    formsDirectImageComparison (g ≫ f) π d =
-      formsDirectImageComparison f π d ≫
-        (Scheme.Modules.pushforward f).map (formsDirectImageComparison g (f ≫ π) d) ≫
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison_comp (f : Y ⟶ X) (g : W ⟶ Y) (π : X ⟶ S) (d : ℤ) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison (g ≫ f) π d =
+      Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison f π d ≫
+        (Scheme.Modules.pushforward f).map (Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison g (f ≫ π) d) ≫
         (Scheme.Modules.pushforwardComp g f).hom.app _ := by
-  have hφ := relativeDifferentialFormsMap_comp f g π (f ≫ π) ((g ≫ f) ≫ π) (𝟙 S) (𝟙 S) (𝟙 S)
+  have hφ := Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap_comp f g π (f ≫ π) ((g ≫ f) ≫ π) (𝟙 S) (𝟙 S) (𝟙 S)
     (by simp) (by simp) (by simp) d
   have hu := unit_conjugateEquiv ((Scheme.Modules.pullbackPushforwardAdjunction f).comp
       (Scheme.Modules.pullbackPushforwardAdjunction g))
     (Scheme.Modules.pullbackPushforwardAdjunction (g ≫ f)) (Scheme.Modules.pullbackComp g f).inv
-    (relativeDifferentialForms π d)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π d)
   rw [Scheme.Modules.conjugateEquiv_pullbackComp_inv, Adjunction.comp_unit_app] at hu
-  simp only [formsDirectImageComparison]
+  simp only [Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison]
   rw [hφ, Functor.map_comp, Functor.map_comp, ← Category.assoc, ← Category.assoc, ← hu]
   have hn := (Scheme.Modules.pullbackPushforwardAdjunction g).unit.naturality
-    (relativeDifferentialFormsMap f π (f ≫ π) (𝟙 S) (by simp) d)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap f π (f ≫ π) (𝟙 S) (by simp) d)
   simp only [Functor.id_map, Functor.comp_map] at hn
   simp only [Category.assoc]
   rw [← (Scheme.Modules.pushforwardComp g f).hom.naturality_assoc,
@@ -82,15 +82,15 @@ theorem formsDirectImageComparison_comp (f : Y ⟶ X) (g : W ⟶ Y) (π : X ⟶ 
 /-- **If `f` has a section, the comparison map of `f` is a split monomorphism.** By the
 composition law, the map of `σ ≫ f = 𝟙` factors through the map of `f`, and the map of an
 isomorphism is an isomorphism. -/
-theorem isSplitMono_formsDirectImageComparison_of_section (f : Y ⟶ X) (σ : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isSplitMono_formsDirectImageComparison_of_section (f : Y ⟶ X) (σ : X ⟶ Y)
     (hσ : σ ≫ f = 𝟙 X) (π : X ⟶ S) (d : ℤ) :
-    IsSplitMono (formsDirectImageComparison f π d) := by
+    IsSplitMono (Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison f π d) := by
   have : IsIso (σ ≫ f) := hσ ▸ inferInstance
-  have h := isIso_formsDirectImageComparison_of_isIso (σ ≫ f) π d
-  rw [formsDirectImageComparison_comp] at h
+  have h := Stacks.AlgebraicGeometry.Scheme.Hom.isIso_formsDirectImageComparison_of_isIso (σ ≫ f) π d
+  rw [Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison_comp] at h
   obtain ⟨g, hg, -⟩ := h.out
   exact IsSplitMono.mk' ⟨((Scheme.Modules.pushforward f).map
-      (formsDirectImageComparison σ (f ≫ π) d) ≫
+      (Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison σ (f ≫ π) d) ≫
         (Scheme.Modules.pushforwardComp σ f).hom.app _) ≫ g,
     (Category.assoc _ _ _).symm.trans hg⟩
 
@@ -134,26 +134,26 @@ namespace AlgebraicGeometry.Scheme.Hom
 /-- **Direct images of forms transport along an isomorphism of schemes over the target.** If
 `e : W ≅ P` carries `f : W ⟶ Z` to `q : P ⟶ Z`, then `q_*Ω^d_{P/S} ≅ f_*Ω^d_{W/S}`: the
 comparison map of `e` is an isomorphism, followed by `q_* ∘ e_* = f_*`. -/
-def pushforwardFormsIsoOfIso {W P Z S : Scheme.{u}} (e : W ≅ P) {q : P ⟶ Z} {f : W ⟶ Z}
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.pushforwardFormsIsoOfIso {W P Z S : Scheme.{u}} (e : W ≅ P) {q : P ⟶ Z} {f : W ⟶ Z}
     (h : e.hom ≫ q = f) (π : Z ⟶ S) (d : ℤ) :
-    (Scheme.Modules.pushforward q).obj (relativeDifferentialForms (q ≫ π) d) ≅
-      (Scheme.Modules.pushforward f).obj (relativeDifferentialForms (f ≫ π) d) := by
+    (Scheme.Modules.pushforward q).obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (q ≫ π) d) ≅
+      (Scheme.Modules.pushforward f).obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ π) d) := by
   subst h
-  haveI := isIso_formsDirectImageComparison_of_isIso e.hom (q ≫ π) d
+  haveI := Stacks.AlgebraicGeometry.Scheme.Hom.isIso_formsDirectImageComparison_of_isIso e.hom (q ≫ π) d
   exact (Scheme.Modules.pushforward q).mapIso
-      (asIso (formsDirectImageComparison e.hom (q ≫ π) d)) ≪≫
+      (asIso (Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison e.hom (q ≫ π) d)) ≪≫
     (Scheme.Modules.pushforwardComp e.hom q).app _
 
 /-- **Vanishing of global forms transports along an isomorphism of schemes over the base**: if
 `e : W ≅ P` carries `f` to `q` and `Ω^d_{P/B}` has no nonzero global sections, neither does
 `Ω^d_{W/B}`. -/
-theorem subsingleton_sections_relativeDifferentialForms_of_iso {W P B : Scheme.{u}} (e : W ≅ P)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.subsingleton_sections_relativeDifferentialForms_of_iso {W P B : Scheme.{u}} (e : W ≅ P)
     {q : P ⟶ B} {f : W ⟶ B} (h : e.hom ≫ q = f) (d : ℤ)
-    (hP : Subsingleton Γ(relativeDifferentialForms q d, ⊤)) :
-    Subsingleton Γ(relativeDifferentialForms f d, ⊤) := by
+    (hP : Subsingleton Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q d, ⊤)) :
+    Subsingleton Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f d, ⊤) := by
   subst h
-  have := isIso_formsDirectImageComparison_of_isIso e.hom q d
+  have := Stacks.AlgebraicGeometry.Scheme.Hom.isIso_formsDirectImageComparison_of_isIso e.hom q d
   exact ((ConcreteCategory.isIso_iff_bijective _).mp
-    (inferInstance : IsIso ((formsDirectImageComparison e.hom q d).app ⊤))).2.subsingleton
+    (inferInstance : IsIso ((Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison e.hom q d).app ⊤))).2.subsingleton
 
 end AlgebraicGeometry.Scheme.Hom

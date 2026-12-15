@@ -78,13 +78,15 @@ inputs of that argument are absent from the library.
 * [Stacks Project, Tag 03AD](https://stacks.math.columbia.edu/tag/03AD)
 * [Stacks Project, Tag 00X5](https://stacks.math.columbia.edu/tag/00X5)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Conjugate
 
@@ -119,7 +121,7 @@ variable {S T : B.Scheme} (f : T ⟶ S)
 universe of the structure rings. -/
 private abbrev smallModelEtaleTopology (Z : B.Scheme) :
     GrothendieckTopology (SmallModel.{u} (SmallEtale B Z.obj Z.property)) :=
-  GrothendieckTopology.smallModelTopology (SmallEtale.topology B Z.obj Z.property)
+  CategoryTheory.GrothendieckTopology.smallModelTopology (SmallEtale.topology B Z.obj Z.property)
 
 /-- Small étale base change, transported to the small models of the two sites. -/
 private abbrev smallModelEtaleBaseChange :
@@ -207,7 +209,7 @@ public instance smallEtaleBaseChange_isMorphismOfSites_ringUniverse :
       (SmallEtale.topology B S.obj S.property)
       (SmallEtale.topology B T.obj T.property) := by
   have hP₀ : PreservesFiniteLimits (smallModelEtalePullback B f) :=
-    Functor.preservesFiniteLimits_sheafPullback _ _ _
+    CategoryTheory.Functor.preservesFiniteLimits_sheafPullback _ _ _
   have : PreservesFiniteLimits
       (smallModelEtaleRestrictSource B S ⋙ smallModelEtalePullback B f) :=
     comp_preservesFiniteLimits _ _
@@ -254,3 +256,4 @@ public theorem smallEtaleRingedSiteHom_fsharp {X Y : B.Scheme} (a : X ⟶ Y) :
 end AlgebraicGeometry
 
 end
+end Stacks

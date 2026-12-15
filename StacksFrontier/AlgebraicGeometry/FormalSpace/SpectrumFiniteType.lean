@@ -64,9 +64,10 @@ in `StacksFrontier.AlgebraicGeometry.FormalSpace.SpectrumFiniteTypeRepresentable
 * [Stacks Project, Tag 07RD](https://stacks.math.columbia.edu/tag/07RD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace TopologicalRing
 
@@ -123,7 +124,7 @@ theorem isTopologicallyOfFiniteType_of_finiteTypeModuloEveryWeakIdeal
     have hftR : Algebra.FiniteType (A ⧸ I') (B ⧸ Ideal.closure (I'.map φ)) :=
       RingHom.finiteType_algebraMap.mp (hft I' hI')
     let N : Ideal (A ⧸ I') := I.map (Ideal.Quotient.mk I')
-    have hN : N.IsLocallyNilpotent := by
+    have hN : (Stacks.Ideal.IsLocallyNilpotent N) := by
       intro x hx
       have himg : (N : Set (A ⧸ I')) = Ideal.Quotient.mk I' '' (I : Set A) := by
         change (Ideal.map (Ideal.Quotient.mk I') I : Set (A ⧸ I')) = _
@@ -159,14 +160,14 @@ theorem isTopologicallyOfFiniteType_of_finiteTypeModuloEveryWeakIdeal
       exact closure_minimal (SetLike.coe_subset_coe.mpr le_sup_right)
         ((Ideal.closure (I'.map φ) ⊔ I.map φ : Ideal B).toAddSubgroup.isClosed_of_isOpen hopen)
     -- surjectivity of `(A ⧸ I')[x] → B ⧸ J(I')` modulo the extended ideal
-    have hext : _root_.extendedIdeal N (B ⧸ Ideal.closure (I'.map φ)) =
+    have hext : Stacks.extendedIdeal N (B ⧸ Ideal.closure (I'.map φ)) =
         (I.map φ).map (Ideal.Quotient.mk (Ideal.closure (I'.map φ))) := by
       change Ideal.map (algebraMap (A ⧸ I') (B ⧸ Ideal.closure (I'.map φ)))
         (I.map (Ideal.Quotient.mk I')) = _
       rw [Ideal.map_map, Ideal.map_map]
       congr 1
     have hmod : Function.Surjective
-        ((Ideal.Quotient.mk (_root_.extendedIdeal N (B ⧸ Ideal.closure (I'.map φ)))).comp
+        ((Ideal.Quotient.mk (Stacks.extendedIdeal N (B ⧸ Ideal.closure (I'.map φ)))).comp
           fAlg.toRingHom) := by
       intro z
       obtain ⟨w, rfl⟩ := Ideal.Quotient.mk_surjective z
@@ -227,19 +228,20 @@ end Algebra
 end TopologicalRing
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 section Geometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The identity of a universe-lifted Yoneda presheaf is an étale chart of itself: every
 represented base change of it is an isomorphism of the site, hence an étale morphism of
 schemes. -/
 theorem relative_etale_id (T : BigFppfOver B S hS) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1})
         (𝟙 ((uliftYoneda.{u + 1}).obj T)) := by
   refine ⟨Functor.relativelyRepresentable.of_isIso (uliftYoneda.{u + 1}) _, ?_⟩
@@ -253,7 +255,7 @@ theorem relative_etale_id (T : BigFppfOver B S hS) :
 /-- Reading the every-étale-chart condition of a morphism of the site on the identity charts
 of its source and target returns the property for the underlying morphism of schemes. This is
 the converse of `AlgebraicGeometry.Space.holdsOnEveryEtaleChartULift_uliftYoneda_map`. -/
-theorem prop_of_holdsOnEveryEtaleChartULift {P : MorphismProperty Scheme.{u}}
+theorem prop_of_holdsOnEveryEtaleChartULift {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     {V U : BigFppfOver B S hS} (k : V ⟶ U)
     (h : Space.HoldsOnEveryEtaleChartULift.{u + 1} B S hS P ((uliftYoneda.{u + 1}).map k)) :
     P ((BigFppfOver.toScheme B S hS).map k) :=
@@ -264,10 +266,10 @@ is already a sheaf, so it agrees with the underlying presheaf of its sheafificat
 noncomputable def sheafifiedYonedaObjIso (X : BigFppfOver B S hS) :
     (uliftYoneda.{u + 1}).obj X ≅
       (sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))).obj
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj X) :=
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj X) :=
   letI : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
   (sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))).mapIso
-    ((Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)).app X)
+    ((CategoryTheory.Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)).app X)
 
 /-- The comparison isomorphism between a represented presheaf and the underlying presheaf of
 its sheafification is natural. -/
@@ -275,10 +277,10 @@ theorem sheafifiedYonedaObjIso_naturality {X Y : BigFppfOver B S hS} (k : X ⟶ 
     (uliftYoneda.{u + 1}).map k ≫ (sheafifiedYonedaObjIso B S hS Y).hom =
       (sheafifiedYonedaObjIso B S hS X).hom ≫
         (sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))).map
-          ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k) := by
+          ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k) := by
   let _ : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
   exact (sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))).congr_map
-    ((Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)).hom.naturality k)
+    ((CategoryTheory.Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)).hom.naturality k)
 
 variable {B S hS}
 variable {A C : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
@@ -342,7 +344,7 @@ theorem finiteType_quotientMap_of_isFiniteType_formalSpectrumMap
   have hk' := prop_of_holdsOnEveryEtaleChartULift B S hS k hchart'
   rw [hk] at hk'
   exact AlgebraicGeometry.HasRingHomProperty.Spec_iff.mp
-    (show AlgebraicGeometry.LocallyOfFiniteType (Spec.map (CommRingCat.ofHom
+    (show AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Ideal.quotientMap (Ideal.closure (I.map f.toRingHom)) f.toRingHom hIK))) from hk')
 
 /-- Let `φ : A ⟶ C` be a taut continuous homomorphism of weakly admissible topological rings
@@ -399,12 +401,12 @@ theorem exists_isPullback_isFiniteTypeULift_formalSpectrumMap_stage
     (f.stageMap ⟨I, hI⟩ ⟨Ideal.closure (I.map f.toRingHom), hKw⟩ hIK) with hk
   have hlft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map k) := by
     rw [hk]
-    exact (show AlgebraicGeometry.LocallyOfFiniteType (Spec.map (CommRingCat.ofHom
+    exact (show AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Ideal.quotientMap (Ideal.closure (I.map f.toRingHom)) f.toRingHom hIK))) from
       AlgebraicGeometry.HasRingHomProperty.Spec_iff.mpr (h.2 I hI))
   have hqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map k) := by
     rw [hk]
-    exact (show AlgebraicGeometry.QuasiCompact (Spec.map (CommRingCat.ofHom
+    exact (show AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Ideal.quotientMap (Ideal.closure (I.map f.toRingHom)) f.toRingHom hIK))) from
       inferInstance)
   exact ⟨_, k, _, hpaste, Space.isFiniteTypeULift_uliftYoneda_map B S hS k hlft hqc⟩
@@ -414,3 +416,4 @@ end Geometry
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

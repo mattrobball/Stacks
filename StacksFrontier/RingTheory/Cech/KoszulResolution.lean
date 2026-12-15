@@ -36,6 +36,7 @@ after the shift built into `Cech.cechComplex`, the augmented complex
 * [Stacks Project, Tag 0G6L](https://stacks.math.columbia.edu/tag/0G6L)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Cech
@@ -184,7 +185,7 @@ every degree other than the length of the sequence. -/
 public theorem cechComplex_homology_isZero_of_isKoszulRegular
     {R : Type u} [CommRing R] {r : ℕ} (f : Fin r → R) (hf : Koszul.IsKoszulRegular f)
     (p : ℕ) (hp : p ≠ r) :
-    CategoryTheory.Limits.IsZero ((Cech.cechComplex f R).homology p) := by
+    CategoryTheory.Limits.IsZero ((Root.Cech.cechComplex f R).homology p) := by
   obtain ⟨σ, _, ι, hι, _, ⟨hc⟩⟩ := cechComplex_isColimit_koszulPowerComplexes f
   let H := HomologicalComplex.homologyFunctor (ModuleCat.{u} R) (ComplexShape.up ℕ) p
   have : HasExactColimitsOfShape ℕ (ModuleCat.{u} R) :=
@@ -198,3 +199,4 @@ public theorem cechComplex_homology_isZero_of_isKoszulRegular
 end Cech
 
 end
+end Stacks

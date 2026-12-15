@@ -63,27 +63,29 @@ holds only up to a homotopy not available here; so the product is stated directl
 * [Stacks Project, Tag 0FU6](https://stacks.math.columbia.edu/tag/0FU6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape Opposite _root_.TopologicalSpace
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cech.Hypercohomology
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.SheafOfModules
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
   (D : DeRhamDifferential B)
 
 /-- The relative de Rham differential graded algebra is concentrated in nonnegative degrees. -/
 instance isStrictlyGE_deRhamDifferentialGradedAlgebra :
-    (_root_.SheafOfModules.DifferentialGradedAlgebra.complex (R := ringSheaf A)
+    (SheafOfModules.DifferentialGradedAlgebra.complex (R := ringSheaf A)
       (deRhamDifferentialGradedAlgebra B D)).IsStrictlyGE 0 :=
   isStrictlyGE_deRhamComplexInt B D
 
@@ -127,15 +129,16 @@ theorem hypercohomologyIsoDeRhamCohomology_inv_deRhamCechCup
 end AlgebraicGeometry.SheafOfModules
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}} (p : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ S)
 
 /-- **Čech cohomology computes the cohomology of each term of the relative de Rham complex** of a
 morphism of schemes whose source has affine diagonal, read over `p⁻¹𝒪_S`: the term `Ωⁿ_{X/S}` is a
 quasi-coherent `𝒪_X`-module read over `p⁻¹𝒪_S`, and the terms in negative degrees vanish. -/
-theorem cechComputesSheaf_deRhamComplexInt_X [IsAffineHom (pullback.diagonal (terminal.from X))]
+theorem cechComputesSheaf_deRhamComplexInt_X [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X))]
     (q : ℤ) :
     CechComputesSheaf ((TopCat.Sheaf.pullback CommRingCat.{u} p.base).obj S.sheaf)
       ((SheafOfModules.deRhamComplexInt (deRhamAlgebras p)
@@ -165,13 +168,13 @@ theorem cechComputesSheaf_deRhamComplexInt_X [IsAffineHom (pullback.diagonal (te
 
 /-- **Čech cohomology computes the hypercohomology of the relative de Rham complex** of a morphism
 of schemes whose source has affine diagonal. -/
-theorem cechComputes_deRhamComplexPlus [IsAffineHom (pullback.diagonal (terminal.from X))] :
+theorem cechComputes_deRhamComplexPlus [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X))] :
     CechComputes ((TopCat.Sheaf.pullback CommRingCat.{u} p.base).obj S.sheaf)
       (SheafOfModules.deRhamComplexPlus (deRhamAlgebras p)
         (SheafOfModules.deRhamDifferential (deRhamAlgebras p))) :=
   cechComputes_of_terms _ _ (cechComputesSheaf_deRhamComplexInt_X p)
 
-variable [IsAffineHom (pullback.diagonal (terminal.from X))]
+variable [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X))]
 
 /-- **The cup product on relative de Rham cohomology** `H^*_{dR}(X/S)` of a morphism of schemes
 whose source has affine diagonal (Stacks Section 0FM3): the cup product of Cohomology,
@@ -188,7 +191,7 @@ def deRhamUnit : deRhamCohomologyBaseModule p 0 :=
   SheafOfModules.deRhamUnitClass (deRhamAlgebras p)
     (SheafOfModules.deRhamDifferential (deRhamAlgebras p))
 
-omit [IsAffineHom (pullback.diagonal (terminal.from X))] in
+omit [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X))] in
 /-- **The coefficients of relative de Rham cohomology act on `𝒪_X` through `p`**: the ring map
 `H⁰(S, 𝒪_S) ⟶ Γ(X, p⁻¹𝒪_S)` along which `H^*_{dR}(X/S)` is an `H⁰(S, 𝒪_S)`-module, followed by
 the structure map `p⁻¹𝒪_S ⟶ 𝒪_X` on global sections, is `p^♯` on global sections. -/
@@ -203,3 +206,4 @@ theorem inverseImageGlobalSections_comp_inverseImageStructureMap_app :
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

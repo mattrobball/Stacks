@@ -150,23 +150,26 @@ centre of `D(A)` with Hochschild cohomology.
 * J. Rickard, *Derived equivalences as derived functors*, Proposition 9.2.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Category Limits Pretriangulated
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe t s w v₁ v₂ u₁ u₂ u
 
 namespace CatCenter
+open scoped _root_.CategoryTheory.CatCenter
 
 section Naturality
 
-variable {C : Type u₁} [Category.{v₁} C] {z w : CatCenter C}
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {z w : CategoryTheory.CatCenter C}
 
 /-- Two central elements that agree at an object agree at every isomorphic object. -/
 lemma app_eq_of_iso {X Y : C} (e : X ≅ Y) (h : z.app X = w.app X) : z.app Y = w.app Y := by
-  rw [← cancel_epi e.hom, naturality z e.hom, h, ← naturality w e.hom]
+  rw [← CategoryTheory.cancel_epi e.hom, CategoryTheory.CatCenter.naturality z e.hom, h, ← CategoryTheory.CatCenter.naturality w e.hom]
 
 /-- Two central elements that agree at `X` agree after composition with any morphism out of
 `X`: both composites are the common component at `X` followed by that morphism. This is the
@@ -174,21 +177,21 @@ sense in which the difference of two central elements agreeing on a class of obj
 *phantom*: it is killed by every morphism out of that class. -/
 lemma comp_app_eq_of_app_eq {X Y : C} (h : z.app X = w.app X) (f : X ⟶ Y) :
     f ≫ z.app Y = f ≫ w.app Y := by
-  rw [naturality z f, h, ← naturality w f]
+  rw [CategoryTheory.CatCenter.naturality z f, h, ← CategoryTheory.CatCenter.naturality w f]
 
 /-- Two central elements that agree at `Y` agree after composition with any morphism into
 `Y`. -/
 lemma app_comp_eq_of_app_eq {X Y : C} (h : z.app Y = w.app Y) (f : X ⟶ Y) :
     z.app X ≫ f = w.app X ≫ f := by
-  rw [← naturality z f, h, naturality w f]
+  rw [← CategoryTheory.CatCenter.naturality z f, h, CategoryTheory.CatCenter.naturality w f]
 
 /-- The agreement locus is closed under retracts: writing `𝟙 X` as `h.i ≫ h.r` and moving the
 common component at `Y` across `h.r` by naturality expresses the component at `X` through the
 component at `Y`. This is the closure property the comparison of
 [Stacks, Tag 09SB] also stops at; see the discussion at the top of this file. -/
-lemma app_eq_of_retract {X Y : C} (h : Retract X Y) (hY : z.app Y = w.app Y) :
+lemma app_eq_of_retract {X Y : C} (h : CategoryTheory.Retract X Y) (hY : z.app Y = w.app Y) :
     z.app X = w.app X := by
-  rw [← id_comp (z.app X), ← h.retract, assoc, naturality z h.r, hY, ← naturality w h.r,
+  rw [← id_comp (z.app X), ← h.retract, assoc, CategoryTheory.CatCenter.naturality z h.r, hY, ← CategoryTheory.CatCenter.naturality w h.r,
     ← assoc, h.retract, id_comp]
 
 /-- The agreement locus is closed under coproducts: the inclusions of a coproduct are jointly
@@ -201,29 +204,29 @@ end Naturality
 
 section Shift
 
-variable {C : Type u₁} [Category.{v₁} C] {z w : CatCenter C}
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {z w : CategoryTheory.CatCenter C}
 
 /-- The agreement locus of two shift-compatible central elements is closed under shifting. -/
-lemma app_shift_eq_of_app_eq {A : Type s} [AddMonoid A] [HasShift C A]
-    (hz : NatTrans.CommShift z.asHom A) (hw : NatTrans.CommShift w.asHom A) {X : C}
+lemma app_shift_eq_of_app_eq {A : Type s} [AddMonoid A] [CategoryTheory.HasShift C A]
+    (hz : CategoryTheory.NatTrans.CommShift z.asHom A) (hw : CategoryTheory.NatTrans.CommShift w.asHom A) {X : C}
     (h : z.app X = w.app X) (a : A) : z.app (X⟦a⟧) = w.app (X⟦a⟧) := by
   rw [← (commShift_iff_app z).1 hz a X, ← (commShift_iff_app w).1 hw a X, h]
 
 /-- The agreement locus of two shift-compatible central elements is closed under unshifting: for
 a shift by an additive group the shift functors are equivalences, hence faithful. -/
-lemma app_eq_of_app_shift_eq {A : Type s} [AddGroup A] [HasShift C A]
-    (hz : NatTrans.CommShift z.asHom A) (hw : NatTrans.CommShift w.asHom A) {X : C} (a : A)
+lemma app_eq_of_app_shift_eq {A : Type s} [AddGroup A] [CategoryTheory.HasShift C A]
+    (hz : CategoryTheory.NatTrans.CommShift z.asHom A) (hw : CategoryTheory.NatTrans.CommShift w.asHom A) {X : C} (a : A)
     (h : z.app (X⟦a⟧) = w.app (X⟦a⟧)) : z.app X = w.app X :=
-  (shiftFunctor C a).map_injective <| by
+  (CategoryTheory.shiftFunctor C a).map_injective <| by
     rw [(commShift_iff_app z).1 hz a X, (commShift_iff_app w).1 hw a X, h]
 
 end Shift
 
 section Triangulated
 
-variable {C : Type u₁} [Category.{v₁} C] [Preadditive C] [HasZeroObject C] [HasShift C ℤ]
-  [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C] {δ : CatCenter C}
-  (hδ : NatTrans.CommShift δ.asHom ℤ) (T : Triangle C) (hT : T ∈ distTriang C)
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] [CategoryTheory.Preadditive C] [HasZeroObject C] [CategoryTheory.HasShift C ℤ]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive] [CategoryTheory.Pretriangulated C] {δ : CategoryTheory.CatCenter C}
+  (hδ : CategoryTheory.NatTrans.CommShift δ.asHom ℤ) (T : Triangle C) (hT : T ∈ distTriang C)
 
 include hδ hT
 
@@ -243,9 +246,9 @@ where the same step is the five lemma. See the discussion at the top of this fil
 lemma app_comp_app_eq_zero_obj₃ (h₁ : δ.app T.obj₁ = 0) (h₂ : δ.app T.obj₂ = 0) :
     δ.app T.obj₃ ≫ δ.app T.obj₃ = 0 := by
   obtain ⟨v, hv⟩ := T.yoneda_exact₃ hT (δ.app T.obj₃)
-    (by rw [naturality δ T.mor₂, h₂, zero_comp])
+    (by rw [CategoryTheory.CatCenter.naturality δ T.mor₂, h₂, zero_comp])
   have hv' : v ≫ δ.app T.obj₃ = 0 := by
-    rw [naturality δ v, ← (commShift_iff_app δ).1 hδ 1 T.obj₁, h₁, Functor.map_zero, zero_comp]
+    rw [CategoryTheory.CatCenter.naturality δ v, ← (commShift_iff_app δ).1 hδ 1 T.obj₁, h₁, CategoryTheory.Functor.map_zero, zero_comp]
   nth_rewrite 1 [hv]
   rw [assoc, hv', comp_zero]
 
@@ -258,8 +261,8 @@ component at the middle vertex. Here the shift is not needed; the factorisation 
 lemma app_comp_app_eq_zero_obj₂ (h₁ : δ.app T.obj₁ = 0) (h₃ : δ.app T.obj₃ = 0) :
     δ.app T.obj₂ ≫ δ.app T.obj₂ = 0 := by
   obtain ⟨v, hv⟩ := T.yoneda_exact₂ hT (δ.app T.obj₂)
-    (by rw [naturality δ T.mor₁, h₁, zero_comp])
-  have hv' : v ≫ δ.app T.obj₂ = 0 := by rw [naturality δ v, h₃, zero_comp]
+    (by rw [CategoryTheory.CatCenter.naturality δ T.mor₁, h₁, zero_comp])
+  have hv' : v ≫ δ.app T.obj₂ = 0 := by rw [CategoryTheory.CatCenter.naturality δ v, h₃, zero_comp]
   nth_rewrite 1 [hv]
   rw [assoc, hv', comp_zero]
 
@@ -267,29 +270,29 @@ end Triangulated
 
 section OfFull
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
 
 /-- **A central element pulled back along a fully faithful functor.** If `F : C ⥤ D` is fully
 faithful, the components at the objects of the image of `F` of a central element of `D` are the
 images of a unique family of endomorphisms in `C`, and that family is natural because `F` is
 faithful. -/
-noncomputable def ofFull (F : C ⥤ D) [F.Full] [F.Faithful] (w : CatCenter D) : CatCenter C :=
-  End.of
+noncomputable def ofFull (F : C ⥤ D) [F.Full] [F.Faithful] (w : CategoryTheory.CatCenter D) : CategoryTheory.CatCenter C :=
+  CategoryTheory.End.of
     { app X := F.preimage (w.app (F.obj X))
       naturality _ _ f := F.map_injective <| by
-        simp only [Functor.id_obj, Functor.id_map, Functor.map_comp, Functor.map_preimage]
+        simp only [CategoryTheory.Functor.id_obj, CategoryTheory.Functor.id_map, CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_preimage]
         exact w.naturality (F.map f) }
 
 /-- Applying `F` to a component of `CategoryTheory.CatCenter.ofFull F w` recovers the component
 of `w` at the image object. -/
 @[simp]
-lemma map_app_ofFull (F : C ⥤ D) [F.Full] [F.Faithful] (w : CatCenter D) (X : C) :
+lemma map_app_ofFull (F : C ⥤ D) [F.Full] [F.Faithful] (w : CategoryTheory.CatCenter D) (X : C) :
     F.map ((ofFull F w).app X) = w.app (F.obj X) :=
   F.map_preimage _
 
 section Algebra
 
-variable (R : Type t) [CommRing R] [Preadditive C] [Preadditive D] [Linear R C] [Linear R D]
+variable (R : Type t) [CommRing R] [CategoryTheory.Preadditive C] [CategoryTheory.Preadditive D] [CategoryTheory.Linear R C] [CategoryTheory.Linear R D]
 
 /-- **Pullback of central elements along a fully faithful functor, as a morphism of algebras.**
 For `F : C ⥤ D` fully faithful, additive and `R`-linear, `CategoryTheory.CatCenter.ofFull F` is a
@@ -297,21 +300,21 @@ morphism of `R`-algebras: each identity is checked after applying `F`, where
 `CategoryTheory.CatCenter.map_app_ofFull` turns it into the corresponding identity in
 `CatCenter D`. -/
 noncomputable def ofFullAlgHom (F : C ⥤ D) [F.Full] [F.Faithful] [F.Additive] [F.Linear R] :
-    CatCenter D →ₐ[R] CatCenter C where
+    CategoryTheory.CatCenter D →ₐ[R] CategoryTheory.CatCenter C where
   toFun := ofFull F
-  map_one' := CatCenter.ext _ _ fun X => F.map_injective (by simp)
-  map_mul' _ _ := CatCenter.ext _ _ fun X => F.map_injective (by
-    simp [mul_app, Functor.map_comp])
-  map_zero' := CatCenter.ext _ _ fun X => F.map_injective (by simp)
-  map_add' _ _ := CatCenter.ext _ _ fun X => F.map_injective (by simp [app_add])
-  commutes' r := CatCenter.ext _ _ fun X => F.map_injective (by
-    rw [map_app_ofFull, algebraMap_app, algebraMap_app, Functor.map_smul, Functor.map_id])
+  map_one' := CategoryTheory.CatCenter.ext _ _ fun X => F.map_injective (by simp)
+  map_mul' _ _ := CategoryTheory.CatCenter.ext _ _ fun X => F.map_injective (by
+    simp [CategoryTheory.CatCenter.mul_app, CategoryTheory.Functor.map_comp])
+  map_zero' := CategoryTheory.CatCenter.ext _ _ fun X => F.map_injective (by simp)
+  map_add' _ _ := CategoryTheory.CatCenter.ext _ _ fun X => F.map_injective (by simp [CategoryTheory.CatCenter.app_add])
+  commutes' r := CategoryTheory.CatCenter.ext _ _ fun X => F.map_injective (by
+    rw [map_app_ofFull, algebraMap_app, algebraMap_app, CategoryTheory.Functor.map_smul, CategoryTheory.Functor.map_id])
 
 /-- The underlying function of `CategoryTheory.CatCenter.ofFullAlgHom R F` is
 `CategoryTheory.CatCenter.ofFull F`. -/
 @[simp]
 lemma ofFullAlgHom_apply (F : C ⥤ D) [F.Full] [F.Faithful] [F.Additive] [F.Linear R]
-    (w : CatCenter D) : ofFullAlgHom R F w = ofFull F w := rfl
+    (w : CategoryTheory.CatCenter D) : ofFullAlgHom R F w = ofFull F w := rfl
 
 end Algebra
 
@@ -322,8 +325,9 @@ end CatCenter
 end CategoryTheory
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
-open CategoryTheory Limits DerivedCategory
+open CategoryTheory _root_.CategoryTheory Limits DerivedCategory
 
 open scoped ModuleCat.Algebra
 
@@ -566,3 +570,4 @@ theorem centerToShiftCenterDerived_surjective_of_isoCoproductSingle
 end ModuleCat
 
 end
+end Stacks

@@ -67,13 +67,15 @@ equivalence between sheaves of modules on `X` and on the basis is
 * [Stacks Project, Tag 009U](https://stacks.math.columbia.edu/tag/009U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry TopologicalSpace Opposite
 
 universe v u
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type*} [Category C] {R : Cᵒᵖ ⥤ RingCat.{u}}
 
@@ -94,34 +96,35 @@ noncomputable def copyObj (M : PresheafOfModules.{v} R) (obj : ∀ X, ModuleCat.
 /-- The modules of sections of `M.copyObj obj e` are the given modules `obj X`. -/
 @[simp]
 lemma copyObj_obj (M : PresheafOfModules.{v} R) (obj : ∀ X, ModuleCat.{v} (R.obj X))
-    (e : ∀ X, M.obj X ≅ obj X) (X : Cᵒᵖ) : (M.copyObj obj e).obj X = obj X := rfl
+    (e : ∀ X, M.obj X ≅ obj X) (X : Cᵒᵖ) : ((Stacks.PresheafOfModules.copyObj M obj e)).obj X = obj X := rfl
 
 /-- The restriction maps of `M.copyObj obj e` are those of `M` conjugated by the
 isomorphisms `e`. -/
 lemma copyObj_map_apply (M : PresheafOfModules.{v} R) (obj : ∀ X, ModuleCat.{v} (R.obj X))
     (e : ∀ X, M.obj X ≅ obj X) {X Y : Cᵒᵖ} (f : X ⟶ Y) (x : obj X) :
-    (M.copyObj obj e).map f x = (e Y).hom (M.map f ((e X).inv x)) := rfl
+    ((Stacks.PresheafOfModules.copyObj M obj e)).map f x = (e Y).hom (M.map f ((e X).inv x)) := rfl
 
 /-- A presheaf of modules is isomorphic to its copy along isomorphisms of sections. -/
 noncomputable def isoCopyObj (M : PresheafOfModules.{v} R) (obj : ∀ X, ModuleCat.{v} (R.obj X))
-    (e : ∀ X, M.obj X ≅ obj X) : M ≅ M.copyObj obj e :=
-  isoMk e fun X Y f => by
+    (e : ∀ X, M.obj X ≅ obj X) : M ≅ (Stacks.PresheafOfModules.copyObj M obj e) :=
+  _root_.PresheafOfModules.isoMk e fun X Y f => by
     ext x
     exact congrArg (fun y => (e Y).hom (M.map f y)) ((e X).hom_inv_id_apply x).symm
 
 /-- The components of the forward map of `M.isoCopyObj obj e` are the isomorphisms `e X`. -/
 @[simp]
 lemma isoCopyObj_hom_app (M : PresheafOfModules.{v} R) (obj : ∀ X, ModuleCat.{v} (R.obj X))
-    (e : ∀ X, M.obj X ≅ obj X) (X : Cᵒᵖ) : (M.isoCopyObj obj e).hom.app X = (e X).hom := rfl
+    (e : ∀ X, M.obj X ≅ obj X) (X : Cᵒᵖ) : ((Stacks.PresheafOfModules.isoCopyObj M obj e)).hom.app X = (e X).hom := rfl
 
 /-- The components of the inverse map of `M.isoCopyObj obj e` are the inverses of `e X`. -/
 @[simp]
 lemma isoCopyObj_inv_app (M : PresheafOfModules.{v} R) (obj : ∀ X, ModuleCat.{v} (R.obj X))
-    (e : ∀ X, M.obj X ≅ obj X) (X : Cᵒᵖ) : (M.isoCopyObj obj e).inv.app X = (e X).inv := rfl
+    (e : ∀ X, M.obj X ≅ obj X) (X : Cᵒᵖ) : ((Stacks.PresheafOfModules.isoCopyObj M obj e)).inv.app X = (e X).inv := rfl
 
 end PresheafOfModules
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 open Stacks.BasisRestriction
 
@@ -134,13 +137,13 @@ def affineOpensOver : Set X.Opens :=
 /-- An open `U` of `X` lies in `f.affineOpensOver` if and only if it is affine and contained in
 the preimage of an affine open of `S`. -/
 theorem mem_affineOpensOver {U : X.Opens} :
-    U ∈ f.affineOpensOver ↔ IsAffineOpen U ∧ ∃ V : S.Opens, IsAffineOpen V ∧ U ≤ f ⁻¹ᵁ V :=
+    U ∈ (Hom.affineOpensOver f) ↔ IsAffineOpen U ∧ ∃ V : S.Opens, IsAffineOpen V ∧ U ≤ f ⁻¹ᵁ V :=
   Iff.rfl
 
 /-- **The affine opens over affine opens form a basis.** The affine opens of `X` mapping into
 an affine open of `S` form a basis of the topology of `X`. -/
 @[stacks 01UU "the affine opens mapping into an affine open of the base form a basis"]
-theorem isBasis_affineOpensOver : Opens.IsBasis f.affineOpensOver := by
+theorem isBasis_affineOpensOver : Opens.IsBasis (Hom.affineOpensOver f) := by
   rw [Opens.isBasis_iff_nbhd]
   intro W x hx
   obtain ⟨V, hV, hfx, -⟩ := (Opens.isBasis_iff_nbhd.mp S.isBasis_affineOpens)
@@ -151,55 +154,55 @@ theorem isBasis_affineOpensOver : Opens.IsBasis f.affineOpensOver := by
 
 /-- An affine open of `S` over which a member of `f.affineOpensOver` lies, chosen once and for
 all. -/
-noncomputable def affineOpensOverBase (U : BasisCat f.affineOpensOver) : S.Opens :=
+noncomputable def affineOpensOverBase (U : BasisCat (Hom.affineOpensOver f)) : S.Opens :=
   U.property.2.choose
 
 /-- The chosen affine open of the base is affine. -/
-theorem isAffineOpen_affineOpensOverBase (U : BasisCat f.affineOpensOver) :
-    IsAffineOpen (f.affineOpensOverBase U) := U.property.2.choose_spec.1
+theorem isAffineOpen_affineOpensOverBase (U : BasisCat (Hom.affineOpensOver f)) :
+    IsAffineOpen ((Hom.affineOpensOverBase f U)) := U.property.2.choose_spec.1
 
 /-- A member of the basis lies over its chosen affine open of the base. -/
-theorem le_preimage_affineOpensOverBase (U : BasisCat f.affineOpensOver) :
-    U.obj ≤ f ⁻¹ᵁ f.affineOpensOverBase U := U.property.2.choose_spec.2
+theorem le_preimage_affineOpensOverBase (U : BasisCat (Hom.affineOpensOver f)) :
+    U.obj ≤ f ⁻¹ᵁ (Hom.affineOpensOverBase f) U := U.property.2.choose_spec.2
 
 /-- The Kähler differentials `Ω_{A/R}` of `R = Γ(S, V) ⟶ A = Γ(X, U)` for a member `U` of
 `f.affineOpensOver` lying over the affine open `V = f.affineOpensOverBase U`. -/
 noncomputable abbrev affineOpensOverKaehler
-    (U : BasisCat f.affineOpensOver) : ModuleCat.{u} Γ(X, U.obj) :=
+    (U : BasisCat (Hom.affineOpensOver f)) : ModuleCat.{u} Γ(X, U.obj) :=
   CommRingCat.KaehlerDifferential
-    (f.appLE (f.affineOpensOverBase U) U.obj (f.le_preimage_affineOpensOverBase U))
+    (f.appLE ((Hom.affineOpensOverBase f U)) U.obj ((Hom.le_preimage_affineOpensOverBase f U)))
 
 /-- The comparison map of Stacks 01UT is an isomorphism on the members of the basis. -/
-instance (U : BasisCat f.affineOpensOver) :
+instance (U : BasisCat (Hom.affineOpensOver f)) :
     IsIso (Stacks.AlgebraicGeometry.AffineDifferentials.kaehlerToSections f
-      (f.affineOpensOverBase U) U.obj (f.le_preimage_affineOpensOverBase U)) :=
+      ((Hom.affineOpensOverBase f U)) U.obj ((Hom.le_preimage_affineOpensOverBase f U))) :=
   Stacks.AlgebraicGeometry.AffineDifferentialsIso.isIso_kaehlerToSections f U.property.1
-    (f.le_preimage_affineOpensOverBase U) (f.isAffineOpen_affineOpensOverBase U)
+    ((Hom.le_preimage_affineOpensOverBase f U)) ((Hom.isAffineOpen_affineOpensOverBase f U))
 
 /-- The identification of Stacks 01UT of the sections of `Ω_{X/S}` over a member of the basis
 with the Kähler differentials `Ω_{A/R}`. -/
 noncomputable def relativeDifferentialsIsoAffineOpensOverKaehler
-    (U : BasisCat f.affineOpensOver) :
-    (relativeDifferentials f).val.obj (op U.obj) ≅ f.affineOpensOverKaehler U :=
+    (U : BasisCat (Hom.affineOpensOver f)) :
+    (relativeDifferentials f).val.obj (op U.obj) ≅ (affineOpensOverKaehler f U) :=
   (asIso (Stacks.AlgebraicGeometry.AffineDifferentials.kaehlerToSections f
-    (f.affineOpensOverBase U) U.obj (f.le_preimage_affineOpensOverBase U))).symm
+    ((Hom.affineOpensOverBase f U)) U.obj ((Hom.le_preimage_affineOpensOverBase f U)))).symm
 
 /-- The identification of Stacks 01UT sends `d_{X/S} a` to `d a`. -/
 theorem relativeDifferentialsIsoAffineOpensOverKaehler_hom_d
-    (U : BasisCat f.affineOpensOver) (a : Γ(X, U.obj)) :
-    (f.relativeDifferentialsIsoAffineOpensOverKaehler U).hom.hom
+    (U : BasisCat (Hom.affineOpensOver f)) (a : Γ(X, U.obj)) :
+    ((relativeDifferentialsIsoAffineOpensOverKaehler f U)).hom.hom
         ((universalRelativeDerivation f).d a) = CommRingCat.KaehlerDifferential.d a := by
   rw [← Stacks.AlgebraicGeometry.AffineDifferentials.kaehlerToSections_d f
-    (f.affineOpensOverBase U) U.obj (f.le_preimage_affineOpensOverBase U) a]
-  exact (f.relativeDifferentialsIsoAffineOpensOverKaehler U).inv_hom_id_apply _
+    ((Hom.affineOpensOverBase f U)) U.obj ((Hom.le_preimage_affineOpensOverBase f U)) a]
+  exact ((relativeDifferentialsIsoAffineOpensOverKaehler f U)).inv_hom_id_apply _
 
 /-- The inverse of the identification of Stacks 01UT sends `d a` to `d_{X/S} a`. -/
 theorem relativeDifferentialsIsoAffineOpensOverKaehler_inv_d
-    (U : BasisCat f.affineOpensOver) (a : Γ(X, U.obj)) :
-    (f.relativeDifferentialsIsoAffineOpensOverKaehler U).inv.hom
+    (U : BasisCat (Hom.affineOpensOver f)) (a : Γ(X, U.obj)) :
+    ((relativeDifferentialsIsoAffineOpensOverKaehler f U)).inv.hom
         (CommRingCat.KaehlerDifferential.d a) = (universalRelativeDerivation f).d a :=
   Stacks.AlgebraicGeometry.AffineDifferentials.kaehlerToSections_d f
-    (f.affineOpensOverBase U) U.obj (f.le_preimage_affineOpensOverBase U) a
+    ((Hom.affineOpensOverBase f U)) U.obj ((Hom.le_preimage_affineOpensOverBase f U)) a
 
 /-- **The ansatz `Γ(U, Ω_{X/S}) = Ω_{A/R}`.** The presheaf of modules on the basis
 `f.affineOpensOver`, over the restriction of `𝒪_X`, with sections the Kähler differentials
@@ -208,42 +211,42 @@ theorem relativeDifferentialsIsoAffineOpensOverKaehler_inv_d
 @[stacks 01UU "the presheaf on the basis with sections the Kähler differentials"]
 noncomputable def kaehlerOnAffineOpensOver :
     _root_.PresheafOfModules.{u} (restrictRingSheafToBasis
-      f.isBasis_affineOpensOver X.ringCatSheaf).obj :=
-  ((restrictModuleSheaf.{u, u} f.isBasis_affineOpensOver
-    X.ringCatSheaf).obj (relativeDifferentials f)).val.copyObj
-    (fun U => f.affineOpensOverKaehler U.unop)
-    (fun U => f.relativeDifferentialsIsoAffineOpensOverKaehler U.unop)
+      (Hom.isBasis_affineOpensOver f) X.ringCatSheaf).obj :=
+  (Stacks.PresheafOfModules.copyObj ((restrictModuleSheaf.{u, u} (Hom.isBasis_affineOpensOver f)
+    X.ringCatSheaf).obj (relativeDifferentials f)).val)
+    (fun U => (affineOpensOverKaehler f U.unop))
+    (fun U => (relativeDifferentialsIsoAffineOpensOverKaehler f U.unop))
 
 /-- **The restriction maps.** For `U' ⊆ U` in the basis, the restriction map
 `Ω_{A/R} ⟶ Ω_{A'/R'}` sends `d a` to `d (a|_{U'})`. -/
 @[stacks 01UU "the restriction maps"]
 theorem kaehlerOnAffineOpensOver_map_d
-    {U U' : BasisCat f.affineOpensOver} (i : U' ⟶ U)
+    {U U' : BasisCat (Hom.affineOpensOver f)} (i : U' ⟶ U)
     (a : Γ(X, U.obj)) :
-    (f.kaehlerOnAffineOpensOver.map i.op).hom (CommRingCat.KaehlerDifferential.d a) =
+    ((Hom.kaehlerOnAffineOpensOver f).map i.op).hom (CommRingCat.KaehlerDifferential.d a) =
       CommRingCat.KaehlerDifferential.d
         (X.presheaf.map ((basisInclusion _).map i).op a) :=
-  (congrArg (fun y => (f.relativeDifferentialsIsoAffineOpensOverKaehler U').hom.hom
+  (congrArg (fun y => ((relativeDifferentialsIsoAffineOpensOverKaehler f U')).hom.hom
     ((relativeDifferentials f).val.map ((basisInclusion _).map i).op y))
-      (f.relativeDifferentialsIsoAffineOpensOverKaehler_inv_d U a)).trans
-    ((congrArg (f.relativeDifferentialsIsoAffineOpensOverKaehler U').hom.hom
+      ((relativeDifferentialsIsoAffineOpensOverKaehler_inv_d f U a))).trans
+    ((congrArg ((relativeDifferentialsIsoAffineOpensOverKaehler f U')).hom.hom
       ((universalRelativeDerivation f).d_map ((basisInclusion _).map i).op a).symm).trans
-      (f.relativeDifferentialsIsoAffineOpensOverKaehler_hom_d U' _))
+      ((relativeDifferentialsIsoAffineOpensOverKaehler_hom_d f U' _)))
 
 /-- **The sheaf condition.** The presheaf with sections `Ω_{A/R}` is a sheaf on the basis. -/
 @[stacks 01UU "the sheaf condition"]
 theorem isSheaf_kaehlerOnAffineOpensOver :
-    Presheaf.IsSheaf (basisGrothendieckTopology f.isBasis_affineOpensOver)
-      f.kaehlerOnAffineOpensOver.presheaf :=
+    Presheaf.IsSheaf (basisGrothendieckTopology (Hom.isBasis_affineOpensOver f))
+      (Hom.kaehlerOnAffineOpensOver f).presheaf :=
   (Presheaf.isSheaf_of_iso_iff ((_root_.PresheafOfModules.toPresheaf _).mapIso
-    (_root_.PresheafOfModules.isoCopyObj _ _ _))).mp
-    ((restrictModuleSheaf.{u, u} f.isBasis_affineOpensOver
+    (Stacks.PresheafOfModules.isoCopyObj _ _ _))).mp
+    ((restrictModuleSheaf.{u, u} (Hom.isBasis_affineOpensOver f)
       X.ringCatSheaf).obj (relativeDifferentials f)).isSheaf
 
 /-- The sheaf of modules on the basis `f.affineOpensOver` with sections `Ω_{A/R}`. -/
 noncomputable def kaehlerSheafOnAffineOpensOver :
-    ModuleSheafOnBasis.{u, u} f.isBasis_affineOpensOver X.ringCatSheaf :=
-  ⟨f.kaehlerOnAffineOpensOver, f.isSheaf_kaehlerOnAffineOpensOver⟩
+    ModuleSheafOnBasis.{u, u} (Hom.isBasis_affineOpensOver f) X.ringCatSheaf :=
+  ⟨(Hom.kaehlerOnAffineOpensOver f), (Hom.isSheaf_kaehlerOnAffineOpensOver f)⟩
 
 /-- **The construction gives `Ω_{X/S}`.** The restriction of the sheaf of relative
 differentials to the basis `f.affineOpensOver` is the sheaf with sections `Ω_{A/R}`; on
@@ -251,17 +254,17 @@ sections it is the identification of Stacks 01UT
 (`restrictRelativeDifferentialsIso_hom_app_d`). -/
 @[stacks 01UU "the sheaf on the basis is the restriction of the sheaf of differentials"]
 noncomputable def restrictRelativeDifferentialsIso :
-    (restrictModuleSheaf.{u, u} f.isBasis_affineOpensOver
-      X.ringCatSheaf).obj (relativeDifferentials f) ≅ f.kaehlerSheafOnAffineOpensOver :=
+    (restrictModuleSheaf.{u, u} (Hom.isBasis_affineOpensOver f)
+      X.ringCatSheaf).obj (relativeDifferentials f) ≅ (Hom.kaehlerSheafOnAffineOpensOver f) :=
   (SheafOfModules.fullyFaithfulForget _).preimageIso
-    (_root_.PresheafOfModules.isoCopyObj _ _ _)
+    (Stacks.PresheafOfModules.isoCopyObj _ _ _)
 
 /-- The comparison of `Ω_{X/S}` with the sheaf on the basis sends `d_{X/S} a` to `d a`. -/
 theorem restrictRelativeDifferentialsIso_hom_app_d
-    (U : BasisCat f.affineOpensOver) (a : Γ(X, U.obj)) :
-    (f.restrictRelativeDifferentialsIso.hom.val.app (op U)).hom
+    (U : BasisCat (Hom.affineOpensOver f)) (a : Γ(X, U.obj)) :
+    ((Hom.restrictRelativeDifferentialsIso f).hom.val.app (op U)).hom
         ((universalRelativeDerivation f).d a) = CommRingCat.KaehlerDifferential.d a :=
-  f.relativeDifferentialsIsoAffineOpensOverKaehler_hom_d U a
+  (relativeDifferentialsIsoAffineOpensOverKaehler_hom_d f U a)
 
 /-- **The sheaf on the basis determines `Ω_{X/S}`.** A sheaf of `𝒪_X`-modules is isomorphic to
 the sheaf of relative differentials if and only if its restriction to the basis
@@ -269,15 +272,16 @@ the sheaf of relative differentials if and only if its restriction to the basis
 @[stacks 01UU "the sheaf on the basis determines the sheaf of differentials"]
 theorem nonempty_iso_relativeDifferentials_iff (M : X.Modules) :
     Nonempty (M ≅ relativeDifferentials f) ↔
-      Nonempty ((restrictModuleSheaf.{u, u} f.isBasis_affineOpensOver
-        X.ringCatSheaf).obj M ≅ f.kaehlerSheafOnAffineOpensOver) := by
-  have := isEquivalence_restrictModuleSheaf.{u, u} f.isBasis_affineOpensOver X.ringCatSheaf
-  exact ⟨fun ⟨e⟩ => ⟨(restrictModuleSheaf.{u, u} f.isBasis_affineOpensOver
-      X.ringCatSheaf).mapIso e ≪≫ f.restrictRelativeDifferentialsIso⟩,
+      Nonempty ((restrictModuleSheaf.{u, u} (Hom.isBasis_affineOpensOver f)
+        X.ringCatSheaf).obj M ≅ (Hom.kaehlerSheafOnAffineOpensOver f)) := by
+  have := isEquivalence_restrictModuleSheaf.{u, u} (Hom.isBasis_affineOpensOver f) X.ringCatSheaf
+  exact ⟨fun ⟨e⟩ => ⟨(restrictModuleSheaf.{u, u} (Hom.isBasis_affineOpensOver f)
+      X.ringCatSheaf).mapIso e ≪≫ (Hom.restrictRelativeDifferentialsIso f)⟩,
     fun ⟨e⟩ => ⟨(Functor.asEquivalence (restrictModuleSheaf.{u, u}
-      f.isBasis_affineOpensOver X.ringCatSheaf)).fullyFaithfulFunctor.preimageIso
-      (e ≪≫ f.restrictRelativeDifferentialsIso.symm)⟩⟩
+      (Hom.isBasis_affineOpensOver f) X.ringCatSheaf)).fullyFaithfulFunctor.preimageIso
+      (e ≪≫ (Hom.restrictRelativeDifferentialsIso f).symm)⟩⟩
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

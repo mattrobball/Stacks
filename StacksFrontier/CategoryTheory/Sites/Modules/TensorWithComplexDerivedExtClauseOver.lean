@@ -128,16 +128,18 @@ independent of them.
 * [Stacks Project, Tag 09LX](https://stacks.math.columbia.edu/tag/09LX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGradedModule AlgebraicGeometry Opposite
+open _root_.CategoryTheory DifferentialGradedModule _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.SiteModules
 open scoped IsMulCommutative
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -335,3 +337,4 @@ theorem tensorWithComplexDerivedHomMapDerivedModulesOver_homology
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

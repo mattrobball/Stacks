@@ -51,9 +51,10 @@ The exactness of `i_*` needed to form the map on `Ext` is a theorem
 * [Stacks Project, Tag 08KS](https://stacks.math.columbia.edu/tag/08KS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
@@ -128,9 +129,9 @@ theorem extensionClassesWithAction_principalHomogeneous
         (hE.trans hE₀.symm)
     obtain ⟨ξ, hξ, -⟩ := CategoryTheory.Abelian.existsUnique_mapExactFunctor_eq_of_essImage
       (modulePushforward i) ζ ⟨D, hDcl, hDess⟩
-    have hsum : (Abelian.YonedaExtension.shortExact E₀).extClass +
-        ξ.mapExactFunctor (modulePushforward i) = (Abelian.YonedaExtension.shortExact E).extClass :=
-      (congrArg (fun z => (Abelian.YonedaExtension.shortExact E₀).extClass + z) hξ).trans hζ.symm
+    have hsum : (CategoryTheory.Abelian.YonedaExtension.shortExact E₀).extClass +
+        ξ.mapExactFunctor (modulePushforward i) = (CategoryTheory.Abelian.YonedaExtension.shortExact E).extClass :=
+      (congrArg (fun z => (CategoryTheory.Abelian.YonedaExtension.shortExact E₀).extClass + z) hξ).trans hζ.symm
     refine ⟨ξ, hsum, fun ξ' hξ' => ?_⟩
     exact CategoryTheory.Abelian.mapExactFunctor_injective_one (modulePushforward i) K F
       (add_left_cancel (hξ'.trans hsum.symm))
@@ -138,3 +139,4 @@ theorem extensionClassesWithAction_principalHomogeneous
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

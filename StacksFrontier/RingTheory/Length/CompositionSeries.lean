@@ -42,6 +42,7 @@ subquotient `M_{i+1} / M_i` is a simple `R`-module, isomorphic to `R ⧸ 𝔪` f
 
 @[expose] public section
 
+namespace Stacks
 /-- The `i`-th successive subquotient `M_{i+1} / M_i` of a chain `M'` of
 submodules of `M`. -/
 abbrev subQuot {R : Type*} [Ring R] {M : Type*} [AddCommGroup M] [Module R M]
@@ -147,3 +148,4 @@ theorem length_eq_and_subQuot_isSimpleModule_and_exists_quot_maximal
     exact ⟨𝔪, hmax, he⟩
 
 
+end Stacks

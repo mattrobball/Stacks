@@ -33,14 +33,16 @@ Every statement takes `[HasDerivedCategory.{w} (ModuleCat.{u} ·)]` for each of 
 a binder, as in `RingTheory.TorIndependence.baseChangeCohomology`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped TensorProduct
 
 universe u w
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 /-! ### Linearity over a tensor product of rings -/
 
@@ -157,3 +159,4 @@ theorem baseChangeCohomologyFunctor_map (n : ℤ) {K L : DerivedCategory (Module
 end RingTheory.TorIndependence
 
 end
+end Stacks

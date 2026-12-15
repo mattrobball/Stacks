@@ -24,19 +24,21 @@ fppf site over `S` the spectra of the rings of
 
 @[expose] public section
 
-open CategoryTheory Opposite Cardinal
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space.SmoothLift
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SmoothLift
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The spectrum of a ring of size below the cutoff is contained in the site. -/
-theorem contains_spec {Rc : CommRingCat.{u}} (h : #Rc < B.cutoff) : B.Contains (Spec Rc) := by
-  change (Spec Rc).size < B.cutoff
+theorem contains_spec {Rc : CommRingCat.{u}} (h : #Rc < B.cutoff) : B.Contains (AlgebraicGeometry.Spec Rc) := by
+  change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec Rc)) < B.cutoff
   rw [Scheme.size_Spec]
   exact max_lt B.aleph0_lt_cutoff h
 
@@ -44,7 +46,7 @@ variable (B S hS)
 
 /-- The data of an affine first-order thickening over `S`: a ring `A'` of size below the cutoff,
 a square-zero ideal `C` of it, and a structure morphism `Spec A' ⟶ S`. -/
-structure Base (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) where
+structure Base (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) where
   /-- The ring of the ambient affine scheme. -/
   A : Type u
   [commRing : CommRing A]
@@ -52,7 +54,7 @@ structure Base (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) where
   C : Ideal A
   [sq : Fact (C * C = ⊥)]
   /-- The structure morphism. -/
-  pS : Spec (CommRingCat.of A) ⟶ S
+  pS : AlgebraicGeometry.Spec (CommRingCat.of A) ⟶ S
   /-- The size bound. -/
   size : #A < B.cutoff
 
@@ -76,21 +78,21 @@ variable {D}
 /-- The object of the site attached to a ring with a map from `A'`. -/
 noncomputable def objOf (Rc : CommRingCat.{u}) (φ : CommRingCat.of D.A ⟶ Rc)
     (h : #Rc < B.cutoff) : BigFppfOver B S hS :=
-  BigFppfOver.mk B S hS (contains_spec h) (Spec.map φ ≫ D.pS)
+  BigFppfOver.mk B S hS (contains_spec h) (AlgebraicGeometry.Spec.map φ ≫ D.pS)
 
 /-- The morphism of the site attached to a ring map compatible with the maps from `A'`. -/
 noncomputable def homOf {Rc Rc' : CommRingCat.{u}} {φ : CommRingCat.of D.A ⟶ Rc}
     {φ' : CommRingCat.of D.A ⟶ Rc'} {h : #Rc < B.cutoff} {h' : #Rc' < B.cutoff}
     (ψ : Rc ⟶ Rc') (hψ : φ ≫ ψ = φ') : objOf Rc' φ' h' ⟶ objOf Rc φ h :=
-  BigFppfOver.homMk B S hS (contains_spec h) (Spec.map φ ≫ D.pS) (Spec.map ψ) (by
-    change Spec.map ψ ≫ Spec.map φ ≫ D.pS = Spec.map φ' ≫ D.pS
-    rw [← Category.assoc, ← Spec.map_comp, hψ])
+  BigFppfOver.homMk B S hS (contains_spec h) (AlgebraicGeometry.Spec.map φ ≫ D.pS) (AlgebraicGeometry.Spec.map ψ) (by
+    change AlgebraicGeometry.Spec.map ψ ≫ AlgebraicGeometry.Spec.map φ ≫ D.pS = AlgebraicGeometry.Spec.map φ' ≫ D.pS
+    rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, hψ])
 
 /-- The morphism of schemes underlying `homOf ψ hψ` is `Spec.map ψ`. -/
 @[simp] theorem toScheme_map_homOf {Rc Rc' : CommRingCat.{u}} {φ : CommRingCat.of D.A ⟶ Rc}
     {φ' : CommRingCat.of D.A ⟶ Rc'} {h : #Rc < B.cutoff} {h' : #Rc' < B.cutoff}
     (ψ : Rc ⟶ Rc') (hψ : φ ≫ ψ = φ') :
-    (BigFppfOver.toScheme B S hS).map (homOf (h := h) (h' := h') ψ hψ) = Spec.map ψ := rfl
+    (BigFppfOver.toScheme B S hS).map (homOf (h := h) (h' := h') ψ hψ) = AlgebraicGeometry.Spec.map ψ := rfl
 
 /-- `homOf` sends a composite of ring maps to the composite of the morphisms. -/
 theorem homOf_comp {Rc Rc' Rc'' : CommRingCat.{u}} {φ : CommRingCat.of D.A ⟶ Rc}
@@ -101,7 +103,7 @@ theorem homOf_comp {Rc Rc' Rc'' : CommRingCat.{u}} {φ : CommRingCat.of D.A ⟶ 
       homOf (h := h) (h' := h'') (ψ ≫ ψ') (by rw [← Category.assoc, hψ, hψ']) :=
   (BigFppfOver.toScheme B S hS).map_injective (by
     rw [Functor.map_comp, toScheme_map_homOf, toScheme_map_homOf, toScheme_map_homOf,
-      Spec.map_comp]; rfl)
+      AlgebraicGeometry.Spec.map_comp]; rfl)
 
 /-- `homOf` depends only on the ring map. -/
 theorem homOf_ext {Rc Rc' : CommRingCat.{u}} {φ : CommRingCat.of D.A ⟶ Rc}
@@ -114,7 +116,7 @@ theorem homOf_ext {Rc Rc' : CommRingCat.{u}} {φ : CommRingCat.of D.A ⟶ Rc}
 theorem homOf_id {Rc : CommRingCat.{u}} {φ : CommRingCat.of D.A ⟶ Rc} {h : #Rc < B.cutoff} :
     homOf (h := h) (h' := h) (𝟙 Rc) (Category.comp_id φ) = 𝟙 (objOf Rc φ h) :=
   (BigFppfOver.toScheme B S hS).map_injective (by
-    rw [toScheme_map_homOf, Spec.map_id]
+    rw [toScheme_map_homOf, AlgebraicGeometry.Spec.map_id]
     exact ((BigFppfOver.toScheme B S hS).map_id (objOf Rc φ h)).symm)
 
 /-! ### Cardinal bounds -/
@@ -311,27 +313,27 @@ theorem ext_toScheme {U V : BigFppfOver B S hS} {f g : U ⟶ V}
 /-- `Spec` sends a commutative square of rings to a commutative square of schemes. -/
 theorem specMap_comp_eq {A₁ A₂ A₃ A₄ : CommRingCat.{u}} (a : A₁ ⟶ A₂) (b : A₂ ⟶ A₄)
     (c : A₁ ⟶ A₃) (d : A₃ ⟶ A₄) (e : a ≫ b = c ≫ d) :
-    Spec.map b ≫ Spec.map a = Spec.map d ≫ Spec.map c := by
-  rw [← Spec.map_comp, ← Spec.map_comp, e]
+    AlgebraicGeometry.Spec.map b ≫ AlgebraicGeometry.Spec.map a = AlgebraicGeometry.Spec.map d ≫ AlgebraicGeometry.Spec.map c := by
+  rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, e]
 
 /-- If `a ≫ b = 𝟙` then `Spec.map b ≫ Spec.map a = 𝟙`. -/
 theorem specMap_comp_eq_id {A₁ A₂ : CommRingCat.{u}} (a : A₁ ⟶ A₂) (b : A₂ ⟶ A₁)
-    (e : a ≫ b = 𝟙 _) : Spec.map b ≫ Spec.map a = 𝟙 _ := by
-  rw [← Spec.map_comp, e, Spec.map_id]
+    (e : a ≫ b = 𝟙 _) : AlgebraicGeometry.Spec.map b ≫ AlgebraicGeometry.Spec.map a = 𝟙 _ := by
+  rw [← AlgebraicGeometry.Spec.map_comp, e, AlgebraicGeometry.Spec.map_id]
 
 /-- `Spec` of a composite of ring homomorphisms is the composite of the `Spec`s. -/
 private theorem specMap_ofHom_comp {A₁ A₂ A₃ : Type u} [CommRing A₁] [CommRing A₂] [CommRing A₃]
     {a : A₁ →+* A₂} {b : A₂ →+* A₃} {c : A₁ →+* A₃} (e : b.comp a = c) :
-    Spec.map (CommRingCat.ofHom b) ≫ Spec.map (CommRingCat.ofHom a) =
-      Spec.map (CommRingCat.ofHom c) := by
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, e]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom b) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom a) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom c) := by
+  rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, e]
 
 /-- `Spec` sends a commutative square of ring homomorphisms to a commutative square. -/
 private theorem specMap_ofHom_comp_eq {A₁ A₂ A₃ A₄ : Type u} [CommRing A₁] [CommRing A₂]
     [CommRing A₃] [CommRing A₄] {a : A₁ →+* A₂} {b : A₂ →+* A₄} {c : A₁ →+* A₃} {d : A₃ →+* A₄}
     (e : b.comp a = d.comp c) :
-    Spec.map (CommRingCat.ofHom b) ≫ Spec.map (CommRingCat.ofHom a) =
-      Spec.map (CommRingCat.ofHom d) ≫ Spec.map (CommRingCat.ofHom c) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom b) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom a) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom d) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom c) :=
   specMap_comp_eq _ _ _ _ (by rw [← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp, e])
 
 /-- The closed immersion `O₀ ⟶ O` is natural in the algebra. -/
@@ -425,3 +427,4 @@ theorem smul_retr (a : Q D.C R.R) : smulHom R a ≫ retr R = retr R :=
   ext_toScheme (specMap_ofHom_comp (smulE_comp_inlE _ _ a))
 
 end AlgebraicGeometry.Space.SmoothLift
+end Stacks

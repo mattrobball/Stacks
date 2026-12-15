@@ -65,11 +65,12 @@ everything the source's proof uses about them.
 * [Stacks Project, Tag 0GHX](https://stacks.math.columbia.edu/tag/0GHX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-open scoped Cardinal
+open scoped _root_.Cardinal
 
 universe u
 
@@ -286,8 +287,9 @@ theorem leKerAtDvrPoints_iff_leKerAtDvrPointsBelow {A : Type u} [CommRing A]
 end Rig
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A ring with an adic topology carrying a quotient system over `S` is smaller than the size
 cutoff of the site.** An adic ring is complete for one of its ideals of definition
@@ -801,7 +803,7 @@ theorem isRigSurjective_pullback_snd_of_hasRigSurjectiveOnPullbackCharts
   have sq : IsPullback (pullback.fst f b) (pullback.snd f b) f b := IsPullback.of_hasPullback f b
   have ht : IsClosedImmersion B S hS (pullback.snd f b) :=
     isClosedImmersion_of_isPullback B S hS sq hf
-  have hUci : IsCountablyIndexedAffine B S hS (pullback f b) :=
+  have hUci : IsCountablyIndexedAffine B S hS (Limits.pullback f b) :=
     isCountablyIndexedAffine_of_isClosedImmersion B S hS hVci (pullback.snd f b) ht
   obtain ⟨Q, hC, -⟩ := hasCountableWeakPresentation_of_isCountablyIndexedAffine B S hS _ hUci
   obtain ⟨eU⟩ := Q.iso
@@ -840,3 +842,4 @@ theorem isRigSurjective_pullback_snd_of_hasRigSurjectiveOnPullbackCharts
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

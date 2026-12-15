@@ -44,7 +44,8 @@ using the stalkwise predicates `AlgebraicGeometry.IsFlatOverAt` and
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -215,3 +216,4 @@ public lemma modulePullback_isFlatOver
   exact modulePullback_isFlatOverAt h F x' (hF (g' x'))
 
 end AlgebraicGeometry
+end Stacks

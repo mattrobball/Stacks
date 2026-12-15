@@ -37,8 +37,9 @@ of the proof of [Stacks, Tag 03UG].
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.EtaleCohomology
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme Stacks.EtaleCohomology
 
 universe u
 
@@ -90,3 +91,4 @@ theorem epi_etaleModuleHomPrecomp_regularDescentSheaf
   exact Sheaf.epi_of_isLocallySurjective φ
 
 end AlgebraicGeometry.EtaleGaloisCovering
+end Stacks

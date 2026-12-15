@@ -34,21 +34,23 @@ are isomorphisms, granted the scheme case of Stacks 0DDS (1)
 * [Stacks Project, Tag 0DGG](https://stacks.math.columbia.edu/tag/0DGG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 2000]
   HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
 attribute [local instance] BigEtaleSpaceSite.bigToSmallAbelianInverseImage_additive
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
   (h : T.schemeSite = E.fppfSite) (X : T.Spaces)
 
 /-- The inverse image `ε_X⁻¹` on abelian sheaves is additive. -/
@@ -77,7 +79,7 @@ def fppfToBigEtaleAbelianAdjunction :
   have _ := ε.preservesFiniteLimits
   have _ : PreservesFiniteLimits ε.pushforward :=
     @PreservesLimits.preservesFiniteLimits _ _ _ _ _
-      (Functor.preservesLimits_sheafPushforwardContinuous _ _ _ _)
+      (CategoryTheory.Functor.preservesLimits_sheafPushforwardContinuous _ _ _ _)
   exact (ProEtale.mapAbelianSheafAdjunction ε.adj).ofNatIsoRight
     (ProEtale.mapAbelianSheafRestrictionIso.{u + 1, u + 1, u + 1, u + 1, u + 1}
       (Over.postEquiv (canonicalSpaceEquivalence T E h).val (X := X)).inverse)
@@ -148,8 +150,8 @@ theorem rightAcyclic_fppfToBigEtaleAbelianPushforward_of
     (hsch : SchemeFppfEtaleHigherVanishing E.fppfSite)
     (F : Sheaf (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem (etaleSpace T E h X))
       AddCommGrpCat.{u + 1}) :
-    (fppfToBigEtaleAbelianPushforward T E h X).rightAcyclic
-      ((CategoryTheory.Sites.abelianInverseImage (fppfToSmallEtaleMorphism T E h X)).obj F) :=
+    (CategoryTheory.Functor.rightAcyclic (fppfToBigEtaleAbelianPushforward T E h X)
+      ((CategoryTheory.Sites.abelianInverseImage (fppfToSmallEtaleMorphism T E h X)).obj F)) :=
   (CategoryTheory.rightAcyclic_iff_isZero_rightDerived _ _).2 fun p hp ↦
     isZero_rightDerived_fppfToBigEtale_abelianInverseImage_of T E h X hsch F p hp
 
@@ -159,12 +161,12 @@ theorem rightAcyclic_fppfToSmallEtaleAbelianPushforward_of
     (hsch : SchemeFppfEtaleHigherVanishing E.fppfSite)
     (F : Sheaf (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem (etaleSpace T E h X))
       AddCommGrpCat.{u + 1}) :
-    (fppfToSmallEtaleAbelianPushforward T E h X).rightAcyclic
-      ((CategoryTheory.Sites.abelianInverseImage (fppfToSmallEtaleMorphism T E h X)).obj F) :=
+    (CategoryTheory.Functor.rightAcyclic (fppfToSmallEtaleAbelianPushforward T E h X)
+      ((CategoryTheory.Sites.abelianInverseImage (fppfToSmallEtaleMorphism T E h X)).obj F)) :=
   (CategoryTheory.rightAcyclic_iff_isZero_rightDerived _ _).2 fun p hp ↦
     ((E.bigToSmallEtaleRestriction (etaleSpace T E h X)).map_isZero
       (isZero_rightDerived_fppfToBigEtale_abelianInverseImage_of T E h X hsch F p hp)).of_iso
-      ((Functor.rightDerivedCompIso (fppfToBigEtaleAbelianPushforward T E h X)
+      ((CategoryTheory.Functor.rightDerivedCompIso (fppfToBigEtaleAbelianPushforward T E h X)
         (E.bigToSmallEtaleRestriction (etaleSpace T E h X)) p).app _)
 
 /-- Granted the scheme case, for `K` in `D⁺(X_étale)` the maps `π_X⁻¹K ⟶ Rε_{X,*}a_X⁻¹K` and
@@ -176,8 +178,8 @@ theorem isIso_fppfToSmallEtale_derivedUnits_of
       (etaleSpace T E h X)) AddCommGrpCat.{u + 1})) :
     IsIso ((Stacks.ComparingTopologies.derivedPlusAdjunction
         (fppfToBigEtaleAbelianAdjunction T E h X)).unit.app
-          ((CategoryTheory.Sites.abelianInverseImage
-            (E.bigToSmallEtaleMorphism (etaleSpace T E h X))).mapDerivedCategoryPlus.obj K)) ∧
+          ((CategoryTheory.Functor.mapDerivedCategoryPlus (CategoryTheory.Sites.abelianInverseImage
+            (E.bigToSmallEtaleMorphism (etaleSpace T E h X)))).obj K)) ∧
       IsIso ((Stacks.ComparingTopologies.derivedPlusAdjunction
         (fppfToSmallEtaleAbelianAdjunction T E h X)).unit.app K) := by
   refine ⟨Stacks.ComparingTopologies.isIso_derivedPlusAdjunction_unit_app_mapDerivedCategoryPlus
@@ -186,7 +188,7 @@ theorem isIso_fppfToSmallEtale_derivedUnits_of
       (fun F ↦ ?_) (rightAcyclic_fppfToSmallEtaleAbelianPushforward_of T E h X hsch) K⟩
   · exact ((fppfToBigEtaleAbelianAdjunction T E h X).isIso_unit_app_iff_mem_essImage).2
       ⟨_, ⟨(fppfToSmallEtale_abelianInverseImage_comp_pushforwardIso T E h X).app F⟩⟩
-  · exact (fppfToBigEtaleAbelianPushforward T E h X).rightAcyclic.prop_of_iso
+  · exact (CategoryTheory.Functor.rightAcyclic (fppfToBigEtaleAbelianPushforward T E h X)).prop_of_iso
       ((fppfToSmallEtale_abelianInverseImageCompIso T E h X).app F).symm
       (rightAcyclic_fppfToBigEtaleAbelianPushforward_of T E h X hsch F)
   · have := CategoryTheory.Adjunction.isIso_unit_of_iso (fppfToSmallEtaleAbelianAdjunction T E h X)
@@ -196,3 +198,4 @@ theorem isIso_fppfToSmallEtale_derivedUnits_of
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

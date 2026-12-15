@@ -40,7 +40,7 @@ carried by the exact functor `res`, and `f⁻¹ Q_o` is `res ℱ_{(W/W')|φ}`
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.LAdicTower MonoidAlgebra
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.LAdicTower MonoidAlgebra
   Stacks.GroupCohomology AlgebraicGeometry
 
 universe u v w
@@ -137,7 +137,7 @@ end Model
 
 section Sheaf
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   {ℓ : ℕ} [Fact ℓ.Prime] {r : ℕ}
 
 /-- `ℓ ^ (0 + 1)` is nonzero. -/
@@ -146,7 +146,7 @@ instance instNeZeroPowLatticeModelSheaf : NeZero (ℓ ^ (0 + 1)) :=
 
 /-- **The sheaf `Q_o`**: the restriction of scalars to `ℤ_ℓ` of the lisse sheaf of `ℤ/ℓ`-modules
 of the subquotient `W / W'` of the reduction of the lattice of `ρ`. -/
-def latticeModelSheaf (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ)
+def latticeModelSheaf (ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ)
     (o : LatticeModelIndex ρ) : EtaleModules.{u, 0} ℤ_[ℓ] X.obj :=
   letI := latticeModelZModModule.{u + 1, u + 1} ρ o
   (etaleModuleRestrictScalars (PadicInt.toZModPow (p := ℓ) (0 + 1)) X.obj).obj
@@ -156,14 +156,14 @@ def latticeModelSheaf (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[�
 
 /-- **`Q_o` is constructible.** -/
 theorem isBigSiteConstructibleEtaleModule_latticeModelSheaf
-    (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ)
+    (ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ)
     (o : LatticeModelIndex ρ) :
     IsBigSiteConstructibleEtaleModule B X ℤ_[ℓ] (latticeModelSheaf B X x ρ hρ o) :=
   isBigSiteConstructibleEtaleModule_restrictScalars_lisseEtaleSheaf B X x (ℓ ^ (0 + 1))
     (PadicInt.toZModPow (0 + 1)) (ZMod.ringHom_surjective _) _
 
 /-- **`Q_o` is killed by `ℓ`.** -/
-theorem nsmul_id_latticeModelSheaf_eq_zero (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ])
+theorem nsmul_id_latticeModelSheaf_eq_zero (ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ])
     (hρ : Continuous ρ) (o : LatticeModelIndex ρ) : ℓ • 𝟙 (latticeModelSheaf B X x ρ hρ o) = 0 := by
   have h : ℓ ^ (0 + 1) • 𝟙 (latticeModelSheaf B X x ρ hρ o) = 0 :=
     nsmul_id_restrictScalars_lisseEtaleSheaf_eq_zero B X x _ _ _
@@ -173,67 +173,67 @@ end Sheaf
 
 section Closure
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} [ConnectedSpace X.obj] [ConnectedSpace Y.obj]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} [ConnectedSpace X.obj] [ConnectedSpace Y.obj]
   {ℓ : ℕ} [Fact ℓ.Prime] {r : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian Y.obj]
+  [AlgebraicGeometry.IsNoetherian Y.obj]
 
 /-- **The level zero of the flat model of `ℱ_{ρ_f}` lies in the closure of the `f⁻¹ Q_o`**, when
 `ℤ_ℓ^r / ℓ` with `π₁(Y, ȳ)` acting through `ρ_f` has its constituents in the restrictions along
 `φ = φ_t ∘ f_*` of the simple subquotients of the reduction of the lattice of `ρₘ`. -/
 theorem isExtensionSummandClosure_representationLAdicSheaf_levelZero (f : Y ⟶ X)
-    (y : GeometricPoint Y.obj) {x : GeometricPoint X.obj}
-    (t : finiteEtaleFiberFunctor x ≅ finiteEtaleFiberFunctor (y.map f.hom))
-    (ρm : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρm : Continuous ρm)
-    (ρf : EtaleFundamentalGroup Y.obj y →* GL (Fin r) ℤ_[ℓ]) (hρf : Continuous ρf)
-    (hcon : HasConstituentsIn (MonoidAlgebra ℤ (EtaleFundamentalGroup Y.obj y))
-      (fun j : SimpleSubquotientIndex (MonoidAlgebra ℤ (EtaleFundamentalGroup X.obj x))
+    (y : AlgebraicGeometry.GeometricPoint Y.obj) {x : AlgebraicGeometry.GeometricPoint X.obj}
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor x ≅ AlgebraicGeometry.finiteEtaleFiberFunctor (y.map f.hom))
+    (ρm : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρm : Continuous ρm)
+    (ρf : AlgebraicGeometry.EtaleFundamentalGroup Y.obj y →* GL (Fin r) ℤ_[ℓ]) (hρf : Continuous ρf)
+    (hcon : HasConstituentsIn (MonoidAlgebra ℤ (AlgebraicGeometry.EtaleFundamentalGroup Y.obj y))
+      (fun j : SimpleSubquotientIndex (MonoidAlgebra ℤ (AlgebraicGeometry.EtaleFundamentalGroup X.obj x))
           (latticeReduction ρm) =>
-        GroupRingRestrict ((etaleFundamentalGroupBasePointHom t).comp
-          (etaleFundamentalGroupMap f.hom y)).toMonoidHom (simpleSubquotient _ _ j))
-      (LatticeModule ρf ⧸ powSMulRange (MonoidAlgebra ℤ (EtaleFundamentalGroup Y.obj y)) ℓ
+        GroupRingRestrict ((AlgebraicGeometry.etaleFundamentalGroupBasePointHom t).comp
+          (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y)).toMonoidHom (simpleSubquotient _ _ j))
+      (LatticeModule ρf ⧸ powSMulRange (MonoidAlgebra ℤ (AlgebraicGeometry.EtaleFundamentalGroup Y.obj y)) ℓ
         (LatticeModule ρf) (0 + 1))) :
     IsExtensionSummandClosure (fun A => ∃ o, Nonempty (A ≅
         (etaleModuleInverseImage.{u, 0} ℤ_[ℓ] f.hom).obj (latticeModelSheaf B X x ρm hρm o)))
-      (towerObj (LAdicSheaf.padicTower B Y ℓ (LAdicSheaf.flatModel B ℓ
+      (CategoryTheory.towerObj (LAdicSheaf.padicTower B Y ℓ (LAdicSheaf.flatModel B ℓ
         (representationLAdicSheaf B Y y
           (canonicalFiniteLocallyConstantAbelianSheafEquivalence B Y y) ρf hρf))) 0) := by
-  let φ := (etaleFundamentalGroupBasePointHom t).comp (etaleFundamentalGroupMap f.hom y)
+  let φ := (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t).comp (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y)
   let := latticeLevelZModModule.{u + 1, u + 1} ρf (0 + 1)
   have := finite_latticeLevel.{u + 1, u + 1} ρf (0 + 1)
   let : ∀ o, Module (ZMod (ℓ ^ (0 + 1))) (ULift.{u + 1} (latticeModelModule ρm o)) :=
     fun o => latticeModelZModModule ρm o
   let 𝓜 : LatticeModelIndex ρm → Type (u + 1) := fun o =>
     GroupRingRestrict φ.toMonoidHom (ULift.{u + 1} (latticeModelModule ρm o))
-  have h𝓜 : ∀ o, GroupRingIsContinuous (EtaleFundamentalGroup Y.obj y) (𝓜 o) := fun o =>
+  have h𝓜 : ∀ o, GroupRingIsContinuous (AlgebraicGeometry.EtaleFundamentalGroup Y.obj y) (𝓜 o) := fun o =>
     groupRingIsContinuous_groupRingRestrict φ (groupRingIsContinuous_latticeModelModule ρm hρm o)
   let Fm :=
-    (SmallEtale.sheafEquiv B Y.obj Y.property (ModuleCat.{u + 1} (ZMod (ℓ ^ (0 + 1))))).functor ⋙
+    (AlgebraicGeometry.SmallEtale.sheafEquiv B Y.obj Y.property (ModuleCat.{u + 1} (ZMod (ℓ ^ (0 + 1))))).functor ⋙
       etaleModuleRestrictScalars (PadicInt.toZModPow (p := ℓ) (0 + 1)) Y.obj
   let S : ObjectProperty
-      (Sheaf (SmallEtale.topology B Y.obj Y.property) (ModuleCat.{u + 1} (ZMod (ℓ ^ (0 + 1))))) :=
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) (ModuleCat.{u + 1} (ZMod (ℓ ^ (0 + 1))))) :=
     fun A => ∃ o, Nonempty (Fm.obj A ≅
       (etaleModuleInverseImage.{u, 0} ℤ_[ℓ] f.hom).obj (latticeModelSheaf B X x ρm hρm o))
   have hS : ∀ o, S (groupRingSheaf B Y y (ℓ ^ (0 + 1)) (𝓜 o) (h𝓜 o)) := fun o =>
     ⟨o, ⟨(nonempty_inverseImage_restrictScalars_lisseEtaleSheaf_iso B f y t (ℓ ^ (0 + 1))
       (PadicInt.toZModPow (0 + 1)) _
       (groupRingIsContinuous_latticeModelModule ρm hρm o)).some.symm⟩⟩
-  have hcon₁ : HasConstituentsIn (MonoidAlgebra ℤ (EtaleFundamentalGroup Y.obj y))
-      (fun j : SimpleSubquotientIndex (MonoidAlgebra ℤ (EtaleFundamentalGroup X.obj x))
+  have hcon₁ : HasConstituentsIn (MonoidAlgebra ℤ (AlgebraicGeometry.EtaleFundamentalGroup Y.obj y))
+      (fun j : SimpleSubquotientIndex (MonoidAlgebra ℤ (AlgebraicGeometry.EtaleFundamentalGroup X.obj x))
           (latticeReduction ρm) =>
         ULift.{u + 1} (GroupRingRestrict φ.toMonoidHom (simpleSubquotient _ _ j)))
       (ULift.{u + 1} (LatticeModule ρf ⧸ latticeLevelSubmodule ρf (0 + 1))) :=
     hcon.ulift
-  have hcon' : HasConstituentsIn (MonoidAlgebra ℤ (EtaleFundamentalGroup Y.obj y)) 𝓜
+  have hcon' : HasConstituentsIn (MonoidAlgebra ℤ (AlgebraicGeometry.EtaleFundamentalGroup Y.obj y)) 𝓜
       (ULift.{u + 1} (LatticeModule ρf ⧸ latticeLevelSubmodule ρf (0 + 1))) :=
     hcon₁.reindex some fun _ =>
       ULift.moduleEquiv.trans (groupRingRestrictEquiv φ.toMonoidHom ULift.moduleEquiv.symm)

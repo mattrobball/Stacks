@@ -125,7 +125,7 @@ def awayCoord (n : ℕ) (i k : Fin (n + 1)) :
 Mathlib's identification `AlgebraicGeometry.Proj.basicOpenIsoAway` of the degree-zero localization
 with the sections over the standard open. -/
 def chartCoord (n : ℕ) (i k : Fin (n + 1)) :
-    Γ(projectiveSpaceAtUniverse.{u} n,
+    Γ(AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n,
       Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i)) :=
   (Proj.basicOpenIsoAway (coordGrading.{u} n) (MvPolynomial.X i)
     (X_mem_coordGrading_one i) Nat.one_pos).hom (awayCoord.{u} n i k)
@@ -242,10 +242,10 @@ variable {X : Scheme.{u}} {L : X.Modules} [Stacks.Ample.IsInvertibleModule X L]
 /-- **The chart coordinate `Tₖ/Tᵢ` as a section over the `i`-th standard chart of `ℙⁿ_S`**, pulled
 back along the projection to the integral model. -/
 def chartCoordOver (n : ℕ) (S : Scheme.{u}) (i k : Fin (n + 1)) :
-    Γ(projectiveSpaceOver n S, projectiveSpaceOver.standardChart n S i) :=
-  ((projectiveSpaceOver.toIntegralAtUniverse n S).appLE
+    Γ(AlgebraicGeometry.projectiveSpaceOver n S, AlgebraicGeometry.projectiveSpaceOver.standardChart n S i) :=
+  ((AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S).appLE
     (Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i))
-    (projectiveSpaceOver.standardChart n S i) le_rfl).hom (chartCoord.{u} n i k)
+    (AlgebraicGeometry.projectiveSpaceOver.standardChart n S i) le_rfl).hom (chartCoord.{u} n i k)
 
 /-- The inclusion of an open subscheme, on sections over that open, is
 `AlgebraicGeometry.Scheme.Opens.topIso`. -/
@@ -263,36 +263,36 @@ theorem appLE_congr {Y Z : Scheme.{u}} {g g' : Y ⟶ Z} (h : g = g') (W : Z.Open
 family of a family `s` of global sections of an invertible `L`, the ring map of the `i`-th standard
 chart sends the chart coordinate `Tₖ/Tᵢ` to the coordinate ratio `sₖ/sᵢ`. -/
 theorem appLE_chartCoordOver (s : Fin (n + 1) → Γ(L, ⊤)) {S : Scheme.{u}}
-    (p : X ⟶ projectiveSpaceOver n S) (i : Fin (n + 1))
-    (hchart : (nvCover s i).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse n S =
+    (p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S) (i : Fin (n + 1))
+    (hchart : (nvCover s i).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S =
       toProjectiveSpaceAtUniverse (chartRatio s i) (span_range_chartRatio s i))
-    (e : nvCover s i ≤ p ⁻¹ᵁ projectiveSpaceOver.standardChart n S i) (k : Fin (n + 1)) :
-    (p.appLE (projectiveSpaceOver.standardChart n S i) (nvCover s i) e).hom
+    (e : nvCover s i ≤ p ⁻¹ᵁ AlgebraicGeometry.projectiveSpaceOver.standardChart n S i) (k : Fin (n + 1)) :
+    (p.appLE (AlgebraicGeometry.projectiveSpaceOver.standardChart n S i) (nvCover s i) e).hom
       (chartCoordOver.{u} n S i k) = ratio s i k := by
   have etop : (⊤ : (nvCover s i).toScheme.Opens) ≤ (nvCover s i).ι ⁻¹ᵁ nvCover s i := by
     intro x _; exact x.property
-  have epq : nvCover s i ≤ (p ≫ projectiveSpaceOver.toIntegralAtUniverse n S) ⁻¹ᵁ
+  have epq : nvCover s i ≤ (p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S) ⁻¹ᵁ
       Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i) := e
   have etop' : (⊤ : (nvCover s i).toScheme.Opens) ≤
-      ((nvCover s i).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse n S) ⁻¹ᵁ
+      ((nvCover s i).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S) ⁻¹ᵁ
         Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i) := by
     intro x _; exact epq x.property
   have hpre : toProjectiveSpaceAtUniverse (chartRatio s i) (span_range_chartRatio s i) ⁻¹ᵁ
       Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i) = ⊤ := by
     rw [preimage_basicOpen, chartRatio_self, Scheme.basicOpen_one]
-  have h1 := Scheme.Hom.appLE_comp_appLE p (projectiveSpaceOver.toIntegralAtUniverse n S)
+  have h1 := Scheme.Hom.appLE_comp_appLE p (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S)
     (Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i))
-    (projectiveSpaceOver.standardChart n S i) (nvCover s i) le_rfl e
+    (AlgebraicGeometry.projectiveSpaceOver.standardChart n S i) (nvCover s i) le_rfl e
   have h2 := Scheme.Hom.appLE_comp_appLE (nvCover s i).ι
-    (p ≫ projectiveSpaceOver.toIntegralAtUniverse n S)
+    (p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S)
     (Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i)) (nvCover s i) ⊤ epq etop
-  have h3 : ((nvCover s i).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse n S).appLE
+  have h3 : ((nvCover s i).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S).appLE
       (Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i)) ⊤ etop' =
       (toProjectiveSpaceAtUniverse (chartRatio s i) (span_range_chartRatio s i)).appLE
         (Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i)) ⊤ hpre.ge :=
     appLE_congr hchart _ _ etop' hpre.ge
   have key : ((nvCover s i).topIso.inv).hom
-      ((p.appLE (projectiveSpaceOver.standardChart n S i) (nvCover s i) e).hom
+      ((p.appLE (AlgebraicGeometry.projectiveSpaceOver.standardChart n S i) (nvCover s i) e).hom
         (chartCoordOver.{u} n S i k)) = chartRatio s i k := by
     have ha := CategoryTheory.ConcreteCategory.congr_hom h1 (chartCoord.{u} n i k)
     have hb := CategoryTheory.ConcreteCategory.congr_hom h2 (chartCoord.{u} n i k)
@@ -312,26 +312,26 @@ theorem appLE_chartCoordOver (s : Fin (n + 1) → Γ(L, ⊤)) {S : Scheme.{u}}
 /-- The chart cut down over an open of the base lies in the chart. -/
 theorem chartOpenOver_le_standardChart (n : ℕ) (S : Scheme.{u}) (i : Fin (n + 1)) (V : S.Opens) :
     Stacks.ChartImmersionAssembly.chartOpenOver n S i V ≤
-      projectiveSpaceOver.standardChart n S i := inf_le_left
+      AlgebraicGeometry.projectiveSpaceOver.standardChart n S i := inf_le_left
 
 /-- The chart cut down over an open `V` of the base lies over `V`. -/
 theorem chartOpenOver_le_preimage (n : ℕ) (S : Scheme.{u}) (i : Fin (n + 1)) (V : S.Opens) :
     Stacks.ChartImmersionAssembly.chartOpenOver n S i V ≤
       pullback.fst (terminal.from S)
-        (terminal.from (projectiveSpaceAtUniverse.{u} n)) ⁻¹ᵁ V := inf_le_right
+        (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) ⁻¹ᵁ V := inf_le_right
 
 /-- **The chart coordinate `Tₖ/Tᵢ` as a section over `D₊(Tᵢ) ⊓ pr⁻¹(V)`**, by restriction from
 the whole chart. -/
 def chartCoordChart (n : ℕ) (S : Scheme.{u}) (i : Fin (n + 1)) (V : S.Opens) (k : Fin (n + 1)) :
-    Γ(projectiveSpaceOver n S, Stacks.ChartImmersionAssembly.chartOpenOver n S i V) :=
-  ((projectiveSpaceOver n S).presheaf.map
+    Γ(AlgebraicGeometry.projectiveSpaceOver n S, Stacks.ChartImmersionAssembly.chartOpenOver n S i V) :=
+  ((AlgebraicGeometry.projectiveSpaceOver n S).presheaf.map
     (homOfLE (chartOpenOver_le_standardChart n S i V)).op).hom (chartCoordOver.{u} n S i k)
 
 /-- **The dictionary on the chart cut down over the base**: the `k`-th chart coordinate goes to
 the `k`-th ratio. -/
 theorem appLE_chartCoordChart (s : Fin (n + 1) → Γ(L, ⊤)) {S : Scheme.{u}}
-    (p : X ⟶ projectiveSpaceOver n S) (i : Fin (n + 1))
-    (hchart : (nvCover s i).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse n S =
+    (p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S) (i : Fin (n + 1))
+    (hchart : (nvCover s i).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S =
       toProjectiveSpaceAtUniverse (chartRatio s i) (span_range_chartRatio s i))
     (V : S.Opens)
     (e : nvCover s i ≤ p ⁻¹ᵁ Stacks.ChartImmersionAssembly.chartOpenOver n S i V)
@@ -344,20 +344,20 @@ theorem appLE_chartCoordChart (s : Fin (n + 1) → Γ(L, ⊤)) {S : Scheme.{u}}
 
 /-- **The dictionary on the base**: the ring map is the structure map of the chart over `Vᵢ`. -/
 theorem appLE_baseSection (s : Fin (n + 1) → Γ(L, ⊤)) {S : Scheme.{u}} {f : X ⟶ S}
-    (p : X ⟶ projectiveSpaceOver n S)
+    (p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S)
     (hpf : p ≫ pullback.fst (terminal.from S)
-      (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f)
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f)
     (i : Fin (n + 1)) (V : S.Opens) (hle : nvCover s i ≤ f ⁻¹ᵁ V)
     (e : nvCover s i ≤ p ⁻¹ᵁ Stacks.ChartImmersionAssembly.chartOpenOver n S i V)
     (r : Γ(S, V)) :
     (p.appLE (Stacks.ChartImmersionAssembly.chartOpenOver n S i V) (nvCover s i) e).hom
       (((pullback.fst (terminal.from S)
-        (terminal.from (projectiveSpaceAtUniverse.{u} n))).appLE V
+        (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n))).appLE V
           (Stacks.ChartImmersionAssembly.chartOpenOver n S i V)
           (chartOpenOver_le_preimage n S i V)).hom r) =
       (f.appLE V (nvCover s i) hle).hom r := by
   have h := Scheme.Hom.appLE_comp_appLE p
-    (pullback.fst (terminal.from S) (terminal.from (projectiveSpaceAtUniverse.{u} n)))
+    (pullback.fst (terminal.from S) (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)))
     V (Stacks.ChartImmersionAssembly.chartOpenOver n S i V) (nvCover s i)
     (chartOpenOver_le_preimage n S i V) e
   exact (CategoryTheory.ConcreteCategory.congr_hom h r).trans
@@ -366,11 +366,11 @@ theorem appLE_baseSection (s : Fin (n + 1) → Γ(L, ⊤)) {S : Scheme.{u}} {f :
 /-- **The ring map of the chart is surjective** as soon as the ratios together with the base
 sections generate the sections of the chart. -/
 theorem surjective_appLE_chartOpenOver (s : Fin (n + 1) → Γ(L, ⊤)) {S : Scheme.{u}} {f : X ⟶ S}
-    (p : X ⟶ projectiveSpaceOver n S)
+    (p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S)
     (hpf : p ≫ pullback.fst (terminal.from S)
-      (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f)
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f)
     (i : Fin (n + 1))
-    (hchart : (nvCover s i).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse n S =
+    (hchart : (nvCover s i).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S =
       toProjectiveSpaceAtUniverse (chartRatio s i) (span_range_chartRatio s i))
     (V : S.Opens) (hle : nvCover s i ≤ f ⁻¹ᵁ V)
     (e : nvCover s i ≤ p ⁻¹ᵁ Stacks.ChartImmersionAssembly.chartOpenOver n S i V)
@@ -394,29 +394,29 @@ theorem surjective_appLE_chartOpenOver (s : Fin (n + 1) → Γ(L, ⊤)) {S : Sch
 the affine `D₊(Tᵢ) ⟶ Spec ℤ` along `S ⟶ Spec ℤ`, and affine morphisms are stable under base
 change. -/
 instance isAffineHom_standardChart_over (n : ℕ) (S : Scheme.{u}) (i : Fin (n + 1)) :
-    IsAffineHom ((projectiveSpaceOver.standardChart n S i).ι ≫
-      pullback.fst (terminal.from S) (terminal.from (projectiveSpaceAtUniverse.{u} n))) := by
-  have sqA := isPullback_morphismRestrict (projectiveSpaceOver.toIntegralAtUniverse n S)
+    IsAffineHom ((AlgebraicGeometry.projectiveSpaceOver.standardChart n S i).ι ≫
+      pullback.fst (terminal.from S) (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n))) := by
+  have sqA := isPullback_morphismRestrict (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S)
     (Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i))
-  have sqB : IsPullback (projectiveSpaceOver.toIntegralAtUniverse n S)
+  have sqB : IsPullback (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S)
       (pullback.fst (terminal.from S)
-        (terminal.from (projectiveSpaceAtUniverse.{u} n)))
-      (terminal.from (projectiveSpaceAtUniverse.{u} n)) (terminal.from S) :=
+        (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)))
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) (terminal.from S) :=
     (IsPullback.of_hasPullback (terminal.from S)
-      (terminal.from (projectiveSpaceAtUniverse.{u} n))).flip
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n))).flip
   have hD : IsAffine ((Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i) :
-      (projectiveSpaceAtUniverse.{u} n).Opens)).toScheme :=
+      (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n).Opens)).toScheme :=
     Proj.isAffineOpen_basicOpen (coordGrading.{u} n) (MvPolynomial.X i)
       (X_mem_coordGrading_one i) Nat.one_pos
   have hterm : (Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i) :
-        (projectiveSpaceAtUniverse.{u} n).Opens).ι ≫
-      terminal.from (projectiveSpaceAtUniverse.{u} n) =
+        (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n).Opens).ι ≫
+      terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) =
       terminal.from (Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i) :
-        (projectiveSpaceAtUniverse.{u} n).Opens).toScheme :=
+        (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n).Opens).toScheme :=
     terminal.hom_ext _ _
   have hg : IsAffineHom ((Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i) :
-      (projectiveSpaceAtUniverse.{u} n).Opens).ι ≫
-      terminal.from (projectiveSpaceAtUniverse.{u} n)) :=
+      (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n).Opens).ι ≫
+      terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) :=
     hterm ▸ inferInstance
   exact MorphismProperty.IsStableUnderBaseChange.of_isPullback (sqA.paste_vert sqB) hg
 
@@ -424,13 +424,13 @@ instance isAffineHom_standardChart_over (n : ℕ) (S : Scheme.{u}) (i : Fin (n +
 theorem isAffineOpen_chartOpenOver (n : ℕ) (S : Scheme.{u}) (i : Fin (n + 1)) {V : S.Opens}
     (hV : IsAffineOpen V) :
     IsAffineOpen (Stacks.ChartImmersionAssembly.chartOpenOver n S i V) := by
-  have hpre := hV.preimage ((projectiveSpaceOver.standardChart n S i).ι ≫
-    pullback.fst (terminal.from S) (terminal.from (projectiveSpaceAtUniverse.{u} n)))
-  have himg := hpre.image_of_isOpenImmersion (projectiveSpaceOver.standardChart n S i).ι
-  have heq : (projectiveSpaceOver.standardChart n S i).ι ''ᵁ
-      (((projectiveSpaceOver.standardChart n S i).ι ≫
+  have hpre := hV.preimage ((AlgebraicGeometry.projectiveSpaceOver.standardChart n S i).ι ≫
+    pullback.fst (terminal.from S) (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)))
+  have himg := hpre.image_of_isOpenImmersion (AlgebraicGeometry.projectiveSpaceOver.standardChart n S i).ι
+  have heq : (AlgebraicGeometry.projectiveSpaceOver.standardChart n S i).ι ''ᵁ
+      (((AlgebraicGeometry.projectiveSpaceOver.standardChart n S i).ι ≫
         pullback.fst (terminal.from S)
-          (terminal.from (projectiveSpaceAtUniverse.{u} n))) ⁻¹ᵁ V) =
+          (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n))) ⁻¹ᵁ V) =
       Stacks.ChartImmersionAssembly.chartOpenOver n S i V := by
     rw [Scheme.Hom.comp_preimage, Scheme.Hom.image_preimage_eq_opensRange_inf,
       Scheme.Opens.opensRange_ι]
@@ -454,11 +454,11 @@ theorem surjective_appTop_resLE_of_surjective {Y Z : Scheme.{u}} (g : Y ⟶ Z) {
 
 /-- **`X_{sᵢ}` lies in the preimage of `D₊(Tᵢ) ⊓ pr⁻¹(Vᵢ)`.** -/
 theorem nvCover_le_preimage_chartOpenOver (s : Fin (n + 1) → Γ(L, ⊤)) {S : Scheme.{u}}
-    {f : X ⟶ S} (p : X ⟶ projectiveSpaceOver n S)
+    {f : X ⟶ S} (p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S)
     (hpf : p ≫ pullback.fst (terminal.from S)
-      (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f)
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f)
     (i : Fin (n + 1))
-    (hchart : (nvCover s i).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse n S =
+    (hchart : (nvCover s i).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S =
       toProjectiveSpaceAtUniverse (chartRatio s i) (span_range_chartRatio s i))
     (V : S.Opens) (hle : nvCover s i ≤ f ⁻¹ᵁ V) :
     nvCover s i ≤ p ⁻¹ᵁ Stacks.ChartImmersionAssembly.chartOpenOver n S i V := by
@@ -473,11 +473,11 @@ affine — the source by hypothesis, the target by
 `Stacks.ChartDictionary.isAffineOpen_chartOpenOver` — and the ring map is surjective by the
 dictionary. -/
 theorem isClosedImmersion_resLE_chartOpenOver (s : Fin (n + 1) → Γ(L, ⊤)) {S : Scheme.{u}}
-    {f : X ⟶ S} (p : X ⟶ projectiveSpaceOver n S)
+    {f : X ⟶ S} (p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S)
     (hpf : p ≫ pullback.fst (terminal.from S)
-      (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f)
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f)
     (i : Fin (n + 1))
-    (hchart : (nvCover s i).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse n S =
+    (hchart : (nvCover s i).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S =
       toProjectiveSpaceAtUniverse (chartRatio s i) (span_range_chartRatio s i))
     {V : S.Opens} (hV : IsAffineOpen V) (hle : nvCover s i ≤ f ⁻¹ᵁ V)
     (haff : IsAffineOpen (nvCover s i))
@@ -495,19 +495,19 @@ theorem isClosedImmersion_resLE_chartOpenOver (s : Fin (n + 1) → Γ(L, ⊤)) {
 /-- **The chartwise immersion condition of step 4 of [Stacks, Tag 01VS], from the generation
 hypothesis.** -/
 theorem exists_isImmersion_standardChart (s : Fin (n + 1) → Γ(L, ⊤)) {S : Scheme.{u}}
-    {f : X ⟶ S} (p : X ⟶ projectiveSpaceOver n S)
+    {f : X ⟶ S} (p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S)
     (hpf : p ≫ pullback.fst (terminal.from S)
-      (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f)
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f)
     (i : Fin (n + 1))
-    (hchart : (nvCover s i).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse n S =
+    (hchart : (nvCover s i).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S =
       toProjectiveSpaceAtUniverse (chartRatio s i) (span_range_chartRatio s i))
     {V : S.Opens} (hV : IsAffineOpen V) (hle : nvCover s i ≤ f ⁻¹ᵁ V)
     (haff : IsAffineOpen (nvCover s i))
     (hgen : ∀ y : Γ(X, nvCover s i), y ∈ Subring.closure
       (Set.range (fun r => (f.appLE V (nvCover s i) hle).hom r) ∪ Set.range (ratio s i))) :
-    ∃ g : (nvCover s i).toScheme ⟶ (projectiveSpaceOver.standardChart n S i).toScheme,
+    ∃ g : (nvCover s i).toScheme ⟶ (AlgebraicGeometry.projectiveSpaceOver.standardChart n S i).toScheme,
       IsImmersion g ∧
-        g ≫ (projectiveSpaceOver.standardChart n S i).ι = (nvCover s i).ι ≫ p := by
+        g ≫ (AlgebraicGeometry.projectiveSpaceOver.standardChart n S i).ι = (nvCover s i).ι ≫ p := by
   have := isClosedImmersion_resLE_chartOpenOver s p hpf i hchart hV hle haff hgen
   exact Stacks.AmpleImmersionReduction.exists_isImmersion_standardChart_of_isClosedImmersion_le
     s p i (Stacks.ChartImmersionAssembly.chartOpenOver n S i V)
@@ -531,10 +531,10 @@ left.** A morphism to `ℙⁿ_S` pinned on the charts of a generating family who
 and map into affine opens of `S` is an immersion, as soon as on each chart the ratios together with
 the base sections generate the sections. -/
 theorem isImmersion_of_closure (s : Fin (n + 1) → Γ(L, ⊤)) (hs : GeneratesStalks s)
-    {S : Scheme.{u}} {f : X ⟶ S} (p : X ⟶ projectiveSpaceOver n S)
+    {S : Scheme.{u}} {f : X ⟶ S} (p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S)
     (hpf : p ≫ pullback.fst (terminal.from S)
-      (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f)
-    (hchart : ∀ i, (nvCover s i).ι ≫ p ≫ projectiveSpaceOver.toIntegralAtUniverse n S =
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f)
+    (hchart : ∀ i, (nvCover s i).ι ≫ p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S =
       toProjectiveSpaceAtUniverse (chartRatio s i) (span_range_chartRatio s i))
     (haff : ∀ i, IsAffineOpen (nvCover s i))
     (V : Fin (n + 1) → S.Opens) (hV : ∀ i, IsAffineOpen (V i))

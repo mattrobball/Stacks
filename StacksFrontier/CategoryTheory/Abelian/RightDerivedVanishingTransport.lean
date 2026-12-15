@@ -38,11 +38,13 @@ Mathlib's `CategoryTheory.Functor.rightDerivedNatIso` is **not** applicable: it 
 `CategoryTheory.Functor.rightDerived` built from chosen injective resolutions.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
@@ -70,3 +72,4 @@ theorem isZero_rightDerived_natIso_iff {F G : A ⥤ B} [hF : F.Additive] [hG : G
 end CategoryTheory.Functor
 
 end
+end Stacks

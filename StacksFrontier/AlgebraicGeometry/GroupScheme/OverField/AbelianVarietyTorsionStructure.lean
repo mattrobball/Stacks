@@ -65,11 +65,13 @@ No tag is registered here: Tag 03RP's attribute is carried elsewhere in the libr
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 open scoped CategoryTheory.MonObj
 
 namespace AlgebraicGeometry.IsAbelianVariety
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -86,17 +88,18 @@ would take — the `n`-torsion of the group of `k`-points of `A` is isomorphic t
 Nothing else is assumed: the passage from the point count to the torsion subgroup and the
 structure theory that pins the group down are both proved outright. -/
 theorem nonempty_torsionBy_points_addEquiv_pi_zmod {k : Type u} [Field k] [IsAlgClosed k]
-    (A : Over (Spec (.of k))) [GrpObj A] [IsAbelianVariety k A]
+    (A : Over (AlgebraicGeometry.Spec (.of k))) [GrpObj A] [IsAbelianVariety k A]
     (n : ℕ) (hn : 1 ≤ n) (_hnk : IsUnit (n : k))
     (hdeg : ∀ d : ℕ, d ∣ n →
-      Nat.card {p : 𝟙_ (Over (Spec (.of k))) ⟶ A // p ≫ (𝟙 A : A ⟶ A) ^ (d : ℤ) = η[A]}
+      Nat.card {p : 𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ A // p ≫ (𝟙 A : A ⟶ A) ^ (d : ℤ) = η[A]}
         = d ^ (2 * Stacks.Groupoids.abelianVarietyDimension A)) :
-    letI : IsCommMonObj A := isCommMonObj_of_isProper_of_geometricallyIntegral A
-    Nonempty (Submodule.torsionBy ℤ (Additive (𝟙_ (Over (Spec (.of k))) ⟶ A)) (n : ℤ) ≃+
+    letI : IsCommMonObj A := AlgebraicGeometry.isCommMonObj_of_isProper_of_geometricallyIntegral A
+    Nonempty (Submodule.torsionBy ℤ (Additive (𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ A)) (n : ℤ) ≃+
       (Fin (2 * Stacks.Groupoids.abelianVarietyDimension A) → ZMod n)) := by
-  let _inst : IsCommMonObj A := isCommMonObj_of_isProper_of_geometricallyIntegral A
+  let _inst : IsCommMonObj A := AlgebraicGeometry.isCommMonObj_of_isProper_of_geometricallyIntegral A
   refine AddCommGroup.nonempty_torsionBy_addEquiv_pi_zmod (by omega) fun d hd => ?_
   rw [CategoryTheory.GrpObj.card_torsionBy_additive_points A d]
   exact hdeg d hd
 
 end AlgebraicGeometry.IsAbelianVariety
+end Stacks

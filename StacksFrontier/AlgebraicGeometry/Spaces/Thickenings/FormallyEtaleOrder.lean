@@ -147,13 +147,13 @@ namespace AlgebraicGeometry.Space
 
 open Stacks.Thickenings
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of the big fppf category over `S` commutes with the structure morphisms of its
 source and target, read as morphisms of schemes. -/
-theorem comp_inclusion_map_hom {P Q : BigFppfOver B S hS} (i : P ⟶ Q) :
-    (BigFppfOver.toScheme B S hS).map i ≫ B.inclusion.map Q.hom = B.inclusion.map P.hom := by
-  rw [show (BigFppfOver.toScheme B S hS).map i = B.inclusion.map i.left from rfl,
+theorem _root_.Stacks.AlgebraicGeometry.Space.comp_inclusion_map_hom {P Q : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (i : P ⟶ Q) :
+    (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i ≫ B.inclusion.map Q.hom = B.inclusion.map P.hom := by
+  rw [show (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i = B.inclusion.map i.left from rfl,
     ← Functor.map_comp, Over.w]
 
 /-- **A closed immersion of objects of the big fppf site over `S` whose defining ideal sheaf has
@@ -163,31 +163,31 @@ vanishing `(n + 1)`st power followed by a square-zero closed immersion.**
 The intermediate scheme of `Stacks.Thickenings.exists_factorization_of_ker_pow_eq_bot` is a
 closed subscheme of an object of the site, hence an object of the site by Stacks 000R part (4),
 and both legs of the factorization are morphisms over `S`. -/
-theorem exists_factorization_of_ker_pow_eq_bot {P Q : BigFppfOver B S hS} {i : P ⟶ Q}
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_factorization_of_ker_pow_eq_bot {P Q : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {i : P ⟶ Q}
     (hci : _root_.AlgebraicGeometry.IsClosedImmersion
-      ((BigFppfOver.toScheme B S hS).map i))
-    {n : ℕ} (hker : ((BigFppfOver.toScheme B S hS).map i).ker ^ (n + 2) = ⊥) :
-    ∃ (W : BigFppfOver B S hS) (u : P ⟶ W) (v : W ⟶ Q), u ≫ v = i ∧
-      IsSquareZeroClosedImmersion B S hS v ∧
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i))
+    {n : ℕ} (hker : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i).ker ^ (n + 2) = ⊥) :
+    ∃ (W : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (u : P ⟶ W) (v : W ⟶ Q), u ≫ v = i ∧
+      Stacks.AlgebraicGeometry.Space.IsSquareZeroClosedImmersion B S hS v ∧
       _root_.AlgebraicGeometry.IsClosedImmersion
-        ((BigFppfOver.toScheme B S hS).map u) ∧
-      ((BigFppfOver.toScheme B S hS).map u).ker ^ (n + 1) = ⊥ := by
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map u) ∧
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map u).ker ^ (n + 1) = ⊥ := by
   have := hci
   obtain ⟨M, u', v', hfac, hciv, hsqv, hciu, hkeru⟩ :=
     Stacks.Thickenings.exists_factorization_of_ker_pow_eq_bot
-      ((BigFppfOver.toScheme B S hS).map i) hker
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i) hker
   have := hciv
-  have hWsize : B.Contains M := Scheme.size_lt_of_isClosedImmersion v' Q.left.property
-  obtain ⟨v, hv⟩ := BigFppfOver.exists_hom_of_comp_eq B S hS
-    (X := BigFppfOver.mk B S hS hWsize (v' ≫ B.inclusion.map Q.hom)) (Y := Q) v' rfl
+  have hWsize : B.Contains M := Stacks.AlgebraicGeometry.Scheme.size_lt_of_isClosedImmersion v' Q.left.property
+  obtain ⟨v, hv⟩ := Stacks.AlgebraicGeometry.BigFppfOver.exists_hom_of_comp_eq B S hS
+    (X := Stacks.AlgebraicGeometry.BigFppfOver.mk B S hS hWsize (v' ≫ B.inclusion.map Q.hom)) (Y := Q) v' rfl
   have htri : u' ≫ (v' ≫ B.inclusion.map Q.hom) = B.inclusion.map P.hom := by
     rw [← Category.assoc, hfac]
-    exact comp_inclusion_map_hom B S hS i
-  obtain ⟨u, hu⟩ := BigFppfOver.exists_hom_of_comp_eq B S hS
-    (X := P) (Y := BigFppfOver.mk B S hS hWsize (v' ≫ B.inclusion.map Q.hom)) u' htri
+    exact Stacks.AlgebraicGeometry.Space.comp_inclusion_map_hom B S hS i
+  obtain ⟨u, hu⟩ := Stacks.AlgebraicGeometry.BigFppfOver.exists_hom_of_comp_eq B S hS
+    (X := P) (Y := Stacks.AlgebraicGeometry.BigFppfOver.mk B S hS hWsize (v' ≫ B.inclusion.map Q.hom)) u' htri
   refine ⟨_, u, v, ?_, ⟨?_, ?_⟩, ?_, ?_⟩
-  · apply BigFppfOver.map_toScheme_injective B S hS
-    change (BigFppfOver.toScheme B S hS).map (u ≫ v) = (BigFppfOver.toScheme B S hS).map i
+  · apply Stacks.AlgebraicGeometry.BigFppfOver.map_toScheme_injective B S hS
+    change (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (u ≫ v) = (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i
     rw [Functor.map_comp, hu, hv]
     exact hfac
   · rwa [hv]
@@ -197,11 +197,11 @@ theorem exists_factorization_of_ker_pow_eq_bot {P Q : BigFppfOver B S hS} {i : P
 
 /-- A closed immersion of objects of the site whose defining ideal sheaf itself vanishes is in
 particular square-zero. This is the base case `n = 0` of the induction on the order. -/
-theorem isSquareZeroClosedImmersion_of_ker_eq_bot {P Q : BigFppfOver B S hS} {i : P ⟶ Q}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSquareZeroClosedImmersion_of_ker_eq_bot {P Q : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {i : P ⟶ Q}
     (hci : _root_.AlgebraicGeometry.IsClosedImmersion
-      ((BigFppfOver.toScheme B S hS).map i))
-    (hker : ((BigFppfOver.toScheme B S hS).map i).ker ^ 1 = ⊥) :
-    IsSquareZeroClosedImmersion B S hS i :=
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i))
+    (hker : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i).ker ^ 1 = ⊥) :
+    Stacks.AlgebraicGeometry.Space.IsSquareZeroClosedImmersion B S hS i :=
   ⟨hci, le_bot_iff.1 (hker ▸ idealSheaf_pow_le_pow_right (by omega))⟩
 
 /-- **The square-zero hypothesis of Stacks 049S, part (3), may be relaxed to a nilpotent
@@ -214,12 +214,12 @@ Induction on `n`. For `n = 0` the immersion is square-zero and this is
 `n + 1`, factor `i = u ≫ v` with `v` square-zero and `u` of one order less: the two restrictions
 `v ≫ z₁` and `v ≫ z₂` solve the same lifting problem over `u`, hence agree by induction, and
 `z₁`, `z₂` then solve the same lifting problem over the square-zero `v`. -/
-theorem FormallyUnramified.lift_unique_of_ker_pow_eq_bot
-    {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {a : F ⟶ G}
-    (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F) (ha : FormallyUnramified a) :
-    ∀ (n : ℕ) {P Q : BigFppfOver B S hS} (i : P ⟶ Q),
-      _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map i) →
-      ((BigFppfOver.toScheme B S hS).map i).ker ^ (n + 1) = ⊥ →
+theorem _root_.Stacks.AlgebraicGeometry.Space.FormallyUnramified.lift_unique_of_ker_pow_eq_bot
+    {F G : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {a : F ⟶ G}
+    (hF : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) F) (ha : Stacks.AlgebraicGeometry.Space.FormallyUnramified a) :
+    ∀ (n : ℕ) {P Q : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (i : P ⟶ Q),
+      _root_.AlgebraicGeometry.IsClosedImmersion ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i) →
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i).ker ^ (n + 1) = ⊥ →
       ∀ (x : yoneda.obj P ⟶ F) (y : yoneda.obj Q ⟶ G) (z₁ z₂ : yoneda.obj Q ⟶ F),
         yoneda.map i ≫ z₁ = x → z₁ ≫ a = y →
         yoneda.map i ≫ z₂ = x → z₂ ≫ a = y → z₁ = z₂ := by
@@ -227,19 +227,19 @@ theorem FormallyUnramified.lift_unique_of_ker_pow_eq_bot
   induction n with
   | zero =>
     intro P Q i hci hker x y z₁ z₂ hz₁ hz₁' hz₂ hz₂'
-    exact FormallyUnramified.lift_unique_of_isSquareZeroClosedImmersion B S hS hF ha
-      (isSquareZeroClosedImmersion_of_ker_eq_bot B S hS hci hker) x y z₁ z₂ hz₁ hz₁' hz₂ hz₂'
+    exact Stacks.AlgebraicGeometry.Space.FormallyUnramified.lift_unique_of_isSquareZeroClosedImmersion B S hS hF ha
+      (Stacks.AlgebraicGeometry.Space.isSquareZeroClosedImmersion_of_ker_eq_bot B S hS hci hker) x y z₁ z₂ hz₁ hz₁' hz₂ hz₂'
   | succ n ih =>
     intro P Q i hci hker x y z₁ z₂ hz₁ hz₁' hz₂ hz₂'
     obtain ⟨W, u, v, huv, hsqv, hciu, hkeru⟩ :=
-      exists_factorization_of_ker_pow_eq_bot B S hS hci hker
+      Stacks.AlgebraicGeometry.Space.exists_factorization_of_ker_pow_eq_bot B S hS hci hker
     have hrest (z : yoneda.obj Q ⟶ F) (hz : yoneda.map i ≫ z = x) :
         yoneda.map u ≫ yoneda.map v ≫ z = x := by
       rw [← Category.assoc, ← Functor.map_comp, huv, hz]
     have hw : yoneda.map v ≫ z₁ = yoneda.map v ≫ z₂ :=
       ih u hciu hkeru x (yoneda.map v ≫ y) _ _ (hrest z₁ hz₁)
         (by rw [Category.assoc, hz₁']) (hrest z₂ hz₂) (by rw [Category.assoc, hz₂'])
-    exact FormallyUnramified.lift_unique_of_isSquareZeroClosedImmersion B S hS hF ha hsqv
+    exact Stacks.AlgebraicGeometry.Space.FormallyUnramified.lift_unique_of_isSquareZeroClosedImmersion B S hS hF ha hsqv
       (yoneda.map v ≫ z₁) y z₁ z₂ rfl hz₁' hw.symm hz₂'
 
 /-- **The square-zero hypothesis of Stacks 049S, part (1), may be relaxed to a nilpotent
@@ -251,29 +251,29 @@ vanishing `(n + 1)`st power.
 Induction on `n`, as for
 `AlgebraicGeometry.Space.FormallyUnramified.lift_unique_of_ker_pow_eq_bot`: lift first across
 the leg `u` of one order less, then across the square-zero leg `v`. -/
-theorem FormallySmooth.exists_lift_of_ker_pow_eq_bot
-    {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {a : F ⟶ G}
-    (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
-    (hG : Presheaf.IsSheaf (BigFppfOver.topology B S hS) G)
-    (ha : FormallySmooth a) (hau : FormallyUnramified a) :
-    ∀ (n : ℕ) {P Q : BigFppfOver B S hS} (i : P ⟶ Q),
-      _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map i) →
-      ((BigFppfOver.toScheme B S hS).map i).ker ^ (n + 1) = ⊥ →
+theorem _root_.Stacks.AlgebraicGeometry.Space.FormallySmooth.exists_lift_of_ker_pow_eq_bot
+    {F G : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {a : F ⟶ G}
+    (hF : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) F)
+    (hG : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) G)
+    (ha : Stacks.AlgebraicGeometry.Space.FormallySmooth a) (hau : Stacks.AlgebraicGeometry.Space.FormallyUnramified a) :
+    ∀ (n : ℕ) {P Q : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (i : P ⟶ Q),
+      _root_.AlgebraicGeometry.IsClosedImmersion ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i) →
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i).ker ^ (n + 1) = ⊥ →
       ∀ (x : yoneda.obj P ⟶ F) (y : yoneda.obj Q ⟶ G), x ≫ a = yoneda.map i ≫ y →
         ∃ z : yoneda.obj Q ⟶ F, yoneda.map i ≫ z = x ∧ z ≫ a = y := by
   intro n
   induction n with
   | zero =>
     intro P Q i hci hker x y hsq
-    exact FormallySmooth.exists_lift_of_isSquareZeroClosedImmersion B S hS hF hG ha hau
-      (isSquareZeroClosedImmersion_of_ker_eq_bot B S hS hci hker) x y hsq
+    exact Stacks.AlgebraicGeometry.Space.FormallySmooth.exists_lift_of_isSquareZeroClosedImmersion B S hS hF hG ha hau
+      (Stacks.AlgebraicGeometry.Space.isSquareZeroClosedImmersion_of_ker_eq_bot B S hS hci hker) x y hsq
   | succ n ih =>
     intro P Q i hci hker x y hsq
     obtain ⟨W, u, v, huv, hsqv, hciu, hkeru⟩ :=
-      exists_factorization_of_ker_pow_eq_bot B S hS hci hker
+      Stacks.AlgebraicGeometry.Space.exists_factorization_of_ker_pow_eq_bot B S hS hci hker
     obtain ⟨zW, hzW, hzW'⟩ := ih u hciu hkeru x (yoneda.map v ≫ y) (by
       rw [hsq, ← huv, Functor.map_comp, Category.assoc])
-    obtain ⟨z, hz, hz'⟩ := FormallySmooth.exists_lift_of_isSquareZeroClosedImmersion B S hS
+    obtain ⟨z, hz, hz'⟩ := Stacks.AlgebraicGeometry.Space.FormallySmooth.exists_lift_of_isSquareZeroClosedImmersion B S hS
       hF hG ha hau hsqv zW y hzW'
     refine ⟨z, ?_, hz'⟩
     rw [← huv, Functor.map_comp, Category.assoc, hz, hzW]
@@ -282,8 +282,8 @@ theorem FormallySmooth.exists_lift_of_ker_pow_eq_bot
 
 /-- Two arrows out of the target of an epimorphism of sheaves agree if they agree after
 precomposition. -/
-private theorem eq_of_comp_eq_of_epi_sheaf
-    {A A' C : Sheaf (BigFppfOver.topology B S hS) (Type u)} (φ : A ⟶ A') [Epi φ]
+private theorem _root_.Stacks.AlgebraicGeometry.Space.eq_of_comp_eq_of_epi_sheaf
+    {A A' C : Sheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)} (φ : A ⟶ A') [Epi φ]
     {g₁ g₂ : A'.obj ⟶ C.obj} (h : φ.hom ≫ g₁ = φ.hom ≫ g₂) : g₁ = g₂ :=
   Sheaf.hom_ext_iff.1 ((cancel_epi φ).1
     (Sheaf.hom_ext h : φ ≫ ObjectProperty.homMk g₁ = φ ≫ ObjectProperty.homMk g₂))
@@ -297,9 +297,9 @@ objects of the site with nilpotent defining ideal sheaf
 (`AlgebraicGeometry.Space.exists_nthOrderThickening_chart_pullback`), where
 `AlgebraicGeometry.Space.FormallyUnramified.lift_unique_of_ker_pow_eq_bot` applies; the atlas is
 an epimorphism of fppf sheaves, so the two arrows agree. -/
-theorem FormallyUnramified.lifts_unique_of_isNthOrderThickening {n : ℕ}
-    {X Y T' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : FormallyUnramified f.hom)
-    (T : Subfunctor T'.obj) (hT : IsNthOrderThickening B S hS n T' T)
+theorem _root_.Stacks.AlgebraicGeometry.Space.FormallyUnramified.lifts_unique_of_isNthOrderThickening {n : ℕ}
+    {X Y T' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : Stacks.AlgebraicGeometry.Space.FormallyUnramified f.hom)
+    (T : Subfunctor T'.obj) (hT : Stacks.AlgebraicGeometry.Space.IsNthOrderThickening B S hS n T' T)
     (a : T.toFunctor ⟶ X.obj) (b : T'.obj ⟶ Y.obj) (_hsq : a ≫ f.hom = T.ι ≫ b)
     (z₁ z₂ : T'.obj ⟶ X.obj)
     (hz₁a : T.ι ≫ z₁ = a) (hz₁b : z₁ ≫ f.hom = b)
@@ -307,25 +307,25 @@ theorem FormallyUnramified.lifts_unique_of_isNthOrderThickening {n : ℕ}
     z₁ = z₂ := by
   obtain ⟨U, q, hqS, hqE⟩ := T'.property.exists_atlas
   obtain ⟨U₀, i, p, hpb, hci, hker⟩ :=
-    exists_nthOrderThickening_chart_pullback B S hS hT U q hqE
+    Stacks.AlgebraicGeometry.Space.exists_nthOrderThickening_chart_pullback B S hS hT U q hqE
   have hrest (z : T'.obj ⟶ X.obj) (hz : T.ι ≫ z = a) :
       yoneda.map i ≫ q ≫ z = p ≫ a := by
     rw [← Category.assoc, ← hpb.w, Category.assoc, hz]
   have hU : q ≫ z₁ = q ≫ z₂ :=
-    FormallyUnramified.lift_unique_of_ker_pow_eq_bot B S hS X.property.isSheaf hf n i hci hker
+    Stacks.AlgebraicGeometry.Space.FormallyUnramified.lift_unique_of_ker_pow_eq_bot B S hS X.property.isSheaf hf n i hci hker
       (p ≫ a) (q ≫ b) _ _ (hrest z₁ hz₁a) (by rw [Category.assoc, hz₁b])
       (hrest z₂ hz₂a) (by rw [Category.assoc, hz₂b])
   -- The atlas is an epimorphism of fppf sheaves.
-  have hls : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) q :=
-    isLocallySurjective_of_surjective_etale B S hS q hqS hqE
-  let Usheaf : Sheaf (BigFppfOver.topology B S hS) (Type u) :=
-    ⟨yoneda.obj U, BigFppfOver.isSheaf_yoneda_obj B S hS U⟩
-  let T'sheaf : Sheaf (BigFppfOver.topology B S hS) (Type u) := ⟨T'.obj, T'.property.isSheaf⟩
-  let Xsheaf : Sheaf (BigFppfOver.topology B S hS) (Type u) := ⟨X.obj, X.property.isSheaf⟩
+  have hls : Presheaf.IsLocallySurjective (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) q :=
+    Stacks.AlgebraicGeometry.Space.isLocallySurjective_of_surjective_etale B S hS q hqS hqE
+  let Usheaf : Sheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u) :=
+    ⟨yoneda.obj U, Stacks.AlgebraicGeometry.BigFppfOver.isSheaf_yoneda_obj B S hS U⟩
+  let T'sheaf : Sheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u) := ⟨T'.obj, T'.property.isSheaf⟩
+  let Xsheaf : Sheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u) := ⟨X.obj, X.property.isSheaf⟩
   let φ : Usheaf ⟶ T'sheaf := ObjectProperty.homMk q
   have hφls : Sheaf.IsLocallySurjective φ := hls
   have : Epi φ := inferInstance
-  exact eq_of_comp_eq_of_epi_sheaf B S hS (C := Xsheaf) φ hU
+  exact Stacks.AlgebraicGeometry.Space.eq_of_comp_eq_of_epi_sheaf B S hS (C := Xsheaf) φ hU
 
 /-- **Stacks 0611 for a thickening of order `n`.** A formally étale morphism `f : X ⟶ Y` of
 algebraic spaces over `S` admits exactly one dotted arrow in a solid square over an `n`th-order
@@ -344,21 +344,21 @@ Every other input was already order-free: the chart pullback
 so is the presentation of an algebraic space as the coequalizer of the kernel pair of an atlas,
 Stacks 0262 part (3). -/
 @[ega "IV 17.1.2" "(ii), partial"]
-theorem FormallyEtale.existsUnique_lift_of_isNthOrderThickening {n : ℕ}
-    {X Y T' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : FormallyEtale f.hom)
-    (T : Subfunctor T'.obj) (hT : IsNthOrderThickening B S hS n T' T)
+theorem _root_.Stacks.AlgebraicGeometry.Space.FormallyEtale.existsUnique_lift_of_isNthOrderThickening {n : ℕ}
+    {X Y T' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : Stacks.AlgebraicGeometry.Space.FormallyEtale f.hom)
+    (T : Subfunctor T'.obj) (hT : Stacks.AlgebraicGeometry.Space.IsNthOrderThickening B S hS n T' T)
     (a : T.toFunctor ⟶ X.obj) (b : T'.obj ⟶ Y.obj) (hsq : a ≫ f.hom = T.ι ≫ b) :
     ∃! c : T'.obj ⟶ X.obj, T.ι ≫ c = a ∧ c ≫ f.hom = b := by
-  have hsm : FormallySmooth f.hom := fun P Q hP hQ i hi v y hvy ↦
+  have hsm : Stacks.AlgebraicGeometry.Space.FormallySmooth f.hom := fun P Q hP hQ i hi v y hvy ↦
     (hf P Q hP hQ i hi v y hvy).exists
-  have hur : FormallyUnramified f.hom := fun P Q hP hQ i hi v y hvy z₁ z₂ h₁ h₂ ↦
+  have hur : Stacks.AlgebraicGeometry.Space.FormallyUnramified f.hom := fun P Q hP hQ i hi v y hvy z₁ z₂ h₁ h₂ ↦
     (hf P Q hP hQ i hi v y hvy).unique h₁ h₂
   -- A surjective étale atlas of the ambient space, and the thickening of site objects that the
   -- given thickening pulls back to over it.
   obtain ⟨U, q, hqS, hqE⟩ := T'.property.exists_atlas
   obtain ⟨U₀, i, p, hpb, hci, hker⟩ :=
-    exists_nthOrderThickening_chart_pullback B S hS hT U q hqE
-  obtain ⟨c, hc₁, hc₂⟩ := FormallySmooth.exists_lift_of_ker_pow_eq_bot B S hS
+    Stacks.AlgebraicGeometry.Space.exists_nthOrderThickening_chart_pullback B S hS hT U q hqE
+  obtain ⟨c, hc₁, hc₂⟩ := Stacks.AlgebraicGeometry.Space.FormallySmooth.exists_lift_of_ker_pow_eq_bot B S hS
     X.property.isSheaf Y.property.isSheaf hsm hur n i hci hker (p ≫ a) (q ≫ b)
     (by rw [Category.assoc, hsq, ← Category.assoc, hpb.w, Category.assoc])
   -- The kernel pair of the atlas, and the invariance of the lift under it.
@@ -367,17 +367,17 @@ theorem FormallyEtale.existsUnique_lift_of_isNthOrderThickening {n : ℕ}
   let s : R ⟶ U := rep.fst' q
   let t : R ⟶ U := rep.snd q
   have hR : IsPullback (yoneda.map s) (yoneda.map t) q q := rep.isPullback' q
-  have hEs : Etale ((BigFppfOver.toScheme B S hS).map s) :=
+  have hEs : Etale ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map s) :=
     hqE.property q (yoneda.map t) s hR.flip
   have hinv : yoneda.map s ≫ c = yoneda.map t ≫ c := by
-    have hmul := (isMultiplicative_presheaf_etale B S hS).toIsStableUnderComposition
+    have hmul := (Stacks.AlgebraicGeometry.Space.isMultiplicative_presheaf_etale B S hS).toIsStableUnderComposition
     have hρE : (MorphismProperty.inverseImage
         (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map s ≫ q) :=
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf (yoneda.map s ≫ q) :=
       MorphismProperty.comp_mem _ _ _
-        ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ s).2 hEs) hqE
+        ((Stacks.AlgebraicGeometry.BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ s).2 hEs) hqE
     obtain ⟨R₀, j, pR, hpbR, hciR, hkerR⟩ :=
-      exists_nthOrderThickening_chart_pullback B S hS hT R (yoneda.map s ≫ q) hρE
+      Stacks.AlgebraicGeometry.Space.exists_nthOrderThickening_chart_pullback B S hS hT R (yoneda.map s ≫ q) hρE
     have key (v : R ⟶ U) (hv : yoneda.map v ≫ q = yoneda.map s ≫ q) :
         yoneda.map j ≫ yoneda.map v ≫ c = pR ≫ a ∧
           (yoneda.map v ≫ c) ≫ f.hom = (yoneda.map s ≫ q) ≫ b := by
@@ -394,12 +394,12 @@ theorem FormallyEtale.existsUnique_lift_of_isNthOrderThickening {n : ℕ}
               rw [Category.assoc, hc₂]
           _ = (yoneda.map v ≫ q) ≫ b := by rw [Category.assoc]
           _ = (yoneda.map s ≫ q) ≫ b := by rw [hv]
-    exact FormallyUnramified.lift_unique_of_ker_pow_eq_bot B S hS
+    exact Stacks.AlgebraicGeometry.Space.FormallyUnramified.lift_unique_of_ker_pow_eq_bot B S hS
       X.property.isSheaf hur n j hciR hkerR (pR ≫ a) ((yoneda.map s ≫ q) ≫ b) _ _
       (key s rfl).1 (key s rfl).2 (key t hR.w.symm).1 (key t hR.w.symm).2
   -- The atlas presents `T'` as the coequalizer of its kernel pair, so the lift descends.
-  let J := BigFppfOver.topology B S hS
-  let hcolimit := isCoequalizer_of_surjectiveEtale B S hS q s t hR T'.property hqS hqE
+  let J := Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS
+  let hcolimit := Stacks.AlgebraicGeometry.Space.isCoequalizer_of_surjectiveEtale B S hS q s t hR T'.property hqS hqE
   let hRsh := Classical.choose hcolimit
   have hcolimitU := Classical.choose_spec hcolimit
   let hUsh := Classical.choose hcolimitU
@@ -422,32 +422,32 @@ theorem FormallyEtale.existsUnique_lift_of_isNthOrderThickening {n : ℕ}
   -- The descended arrow solves the original lifting problem.
   have hd₂ : dsh.hom ≫ f.hom = b := by
     have _ : Epi qf := Cofork.IsColimit.epi hc
-    refine eq_of_comp_eq_of_epi_sheaf B S hS (C := YF) qf ?_
+    refine Stacks.AlgebraicGeometry.Space.eq_of_comp_eq_of_epi_sheaf B S hS (C := YF) qf ?_
     rw [← Category.assoc, hqd, hc₂]
   have hd₁ : T.ι ≫ dsh.hom = a := by
     have hstabS : (MorphismProperty.presheaf (MorphismProperty.inverseImage
         (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
       MorphismProperty.relative_isStableUnderBaseChange _
     have hstabE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
         (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
       MorphismProperty.relative_isStableUnderBaseChange _
     have hpS := MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb.flip hqS
     have hpE := MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb.flip hqE
-    let U₀F : Sheaf J (Type u) := ⟨yoneda.obj U₀, BigFppfOver.isSheaf_yoneda_obj B S hS U₀⟩
+    let U₀F : Sheaf J (Type u) := ⟨yoneda.obj U₀, Stacks.AlgebraicGeometry.BigFppfOver.isSheaf_yoneda_obj B S hS U₀⟩
     let TF : Sheaf J (Type u) := ⟨T.toFunctor, hT.choose.1.1.isSheaf⟩
     let pf : U₀F ⟶ TF := ⟨p⟩
     have _ : Sheaf.IsLocallySurjective pf :=
-      isLocallySurjective_of_surjective_etale B S hS p hpS hpE
+      Stacks.AlgebraicGeometry.Space.isLocallySurjective_of_surjective_etale B S hS p hpS hpE
     have _ : Epi pf := inferInstance
-    refine eq_of_comp_eq_of_epi_sheaf B S hS (C := XF) pf ?_
+    refine Stacks.AlgebraicGeometry.Space.eq_of_comp_eq_of_epi_sheaf B S hS (C := XF) pf ?_
     calc p ≫ T.ι ≫ dsh.hom = (p ≫ T.ι) ≫ dsh.hom := by rw [Category.assoc]
       _ = (yoneda.map i ≫ q) ≫ dsh.hom := by rw [hpb.w]
       _ = yoneda.map i ≫ c := by rw [Category.assoc, hqd]
       _ = p ≫ a := hc₁
   exact ⟨dsh.hom, ⟨hd₁, hd₂⟩, fun c' hc' ↦
-    FormallyUnramified.lifts_unique_of_isNthOrderThickening B S hS f hur T hT a b hsq
+    Stacks.AlgebraicGeometry.Space.FormallyUnramified.lifts_unique_of_isNthOrderThickening B S hS f hur T hT a b hsq
       c' dsh.hom hc'.1 hc'.2 hd₁ hd₂⟩
 
 end AlgebraicGeometry.Space

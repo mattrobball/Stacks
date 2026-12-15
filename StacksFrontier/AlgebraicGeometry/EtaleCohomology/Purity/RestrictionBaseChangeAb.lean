@@ -69,13 +69,13 @@ theorem isIso_smallEtaleAdjunctionAb_counit_of_etale_of_mono {U X : Scheme.{u}} 
   have := isIso_smallEtaleRestrictionAdjunctionAb_counit j
   have : ∀ P, IsIso ((smallEtaleAdjunctionAb j).counit.app P) := fun P => by
     rw [← Adjunction.leftAdjointUniq_hom_app_counit (smallEtaleAdjunctionAb j)
-      ((smallEtaleComposeBaseChangeAdj j).sheafPushforwardContinuous (E := Ab.{u + 1})
+      ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj j).sheafPushforwardContinuous (E := Ab.{u + 1})
         (smallEtaleTopology U) (smallEtaleTopology X)) P]
-    have : IsIso (((smallEtaleComposeBaseChangeAdj j).sheafPushforwardContinuous
+    have : IsIso (((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj j).sheafPushforwardContinuous
         (E := Ab.{u + 1}) (smallEtaleTopology U) (smallEtaleTopology X)).counit.app P) :=
       NatIso.isIso_app_of_isIso _ _
     exact IsIso.comp_isIso' (Iso.isIso_hom (((smallEtaleAdjunctionAb j).leftAdjointUniq
-      ((smallEtaleComposeBaseChangeAdj j).sheafPushforwardContinuous (E := Ab.{u + 1})
+      ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj j).sheafPushforwardContinuous (E := Ab.{u + 1})
         (smallEtaleTopology U) (smallEtaleTopology X))).app _)) this
   exact NatIso.isIso_of_isIso_app _
 

@@ -55,7 +55,7 @@ and the inclusion `(𝒞')^∨ ⟶ g^*(𝒞^∨)` is produced from its dual: a m
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ReflexiveModules Stacks.AlgebraicGeometry.RegularIdealSheaf
 
 universe u
@@ -76,16 +76,16 @@ class of the normal bundle `𝒞_{Z/X}^∨` of `i`, carried to `Z'` along `Z ×_
 `A^*(Z' ⟶ X')^∧`. -/
 theorem completedBivariantTransport_completedBivariantRestriction_ofIsRegularImmersion
     (hr : IsRegularImmersion i) (hr₂ : IsRegularImmersion i₂) (𝒦 : Z'.Modules)
-    [SheafOfModules.IsFiniteLocallyFree.{u, u, u} 𝒦]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} 𝒦]
     (e : 𝒦 ≅ kernel (Stacks.Immersion.immersionConormalSheafMap i₂ i g' f
       (Stacks.Immersion.toShHom_square sq.w))) :
     haveI : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian sZ
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
     haveI : IsLocallyNoetherian Z' := LocallyOfFiniteType.isLocallyNoetherian sZ'
     haveI : IsLocallyNoetherian X' := LocallyOfFiniteType.isLocallyNoetherian (f ≫ sX)
-    haveI : IsLocallyNoetherian (pullback i f) :=
+    haveI : IsLocallyNoetherian (Limits.pullback i f) :=
       LocallyOfFiniteType.isLocallyNoetherian (pullback.fst i f ≫ sZ)
-    haveI : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (dualSheaf 𝒦) :=
+    haveI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (dualSheaf 𝒦) :=
       isFiniteLocallyFree_dualSheaf_of_schemeOpens 𝒦 inferInstance
     completedBivariantTransport C (pullback.fst i f ≫ sZ) sZ' (f ≫ sX) (pullback.snd i f)
         (pullbackSnd_comp_structureMorphism_eq C sZ sX i hi f) i₂ hi₂ sq.flip.isoPullback.symm
@@ -102,17 +102,17 @@ theorem completedBivariantTransport_completedBivariantRestriction_ofIsRegularImm
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   have : IsLocallyNoetherian Z' := LocallyOfFiniteType.isLocallyNoetherian sZ'
   have : IsLocallyNoetherian X' := LocallyOfFiniteType.isLocallyNoetherian (f ≫ sX)
-  have : IsLocallyNoetherian (pullback i f) :=
+  have : IsLocallyNoetherian (Limits.pullback i f) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst i f ≫ sZ)
-  have hdual (F : Z'.Modules) [SheafOfModules.IsFiniteLocallyFree.{u, u, u} F] :
-      SheafOfModules.IsFiniteLocallyFree.{u, u, u} (dualSheaf F) :=
+  have hdual (F : Z'.Modules) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} F] :
+      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (dualSheaf F) :=
     isFiniteLocallyFree_dualSheaf_of_schemeOpens F inferInstance
-  have hiso (F : Z'.Modules) [SheafOfModules.IsFiniteLocallyFree.{u, u, u} F] :
+  have hiso (F : Z'.Modules) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} F] :
       IsIso (toDoubleDual F) :=
     toDoubleDual_isIso_of_isFiniteLocallyFree F inferInstance
   let N := VirtualNormalBundle.ofIsRegularImmersion i hr
   let N' := VirtualNormalBundle.ofIsRegularImmersion i₂ hr₂
-  have : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (dualSheaf (conormalModule i₂)) :=
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (dualSheaf (conormalModule i₂)) :=
     N'.isFiniteLocallyFree
   let Nb := N.baseChange i i₂ g' f sq
   let c := Stacks.Immersion.immersionConormalSheafMap i₂ i g' f

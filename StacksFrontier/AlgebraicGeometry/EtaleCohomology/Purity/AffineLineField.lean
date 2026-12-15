@@ -70,16 +70,16 @@ theorem torsionSheafProperty_of_nsmul_id {Y : Scheme.{u}}
 
 /-- A base change of a universal homeomorphism is a universal homeomorphism. -/
 theorem universalHomeomorphism_pullback_snd {X Y S : Scheme.{u}} (s : X ⟶ S) (π : Y ⟶ S)
-    [hs : UniversalHomeomorphism s] : UniversalHomeomorphism (pullback.snd s π) :=
+    [hs : AlgebraicGeometry.UniversalHomeomorphism s] : AlgebraicGeometry.UniversalHomeomorphism (pullback.snd s π) :=
   ⟨MorphismProperty.universally_isStableUnderBaseChange _ |>.of_isPullback
     (IsPullback.of_hasPullback s π) hs.universally_isHomeomorph⟩
 
 /-- `Spec L ⟶ Spec K` is a universal homeomorphism for the algebraic closure `L` of a separably
 closed field `K`. -/
 theorem universalHomeomorphism_spec_algebraicClosure (K : Type u) [Field K] [IsSepClosed K] :
-    UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap K (AlgebraicClosure K)))) := by
+    AlgebraicGeometry.UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap K (AlgebraicClosure K)))) := by
   have : ExpChar K (ringExpChar K) := inferInstance
-  refine universalHomeomorphism_specMap_of_pow_mem_range (k := K)
+  refine AlgebraicGeometry.universalHomeomorphism_specMap_of_pow_mem_range (k := K)
     (algebraMap K (AlgebraicClosure K)) (ringExpChar K) ?_
     fun s => IsPurelyInseparable.pow_mem K (ringExpChar K) s
   rw [(RingHom.injective_iff_ker_eq_bot _).1 (algebraMap K (AlgebraicClosure K)).injective]
@@ -100,8 +100,8 @@ theorem isZero_rightDerived_pushforward_of_isSepClosed (K : Type u) [Field K] [I
   let f' := pullback.snd s πX
   let e' := pullback.snd s (h ≫ πX)
   let h' := SeparableBaseChange.baseChangeMap πX h s
-  have : UniversalHomeomorphism f' := universalHomeomorphism_pullback_snd s πX
-  have : UniversalHomeomorphism e' := universalHomeomorphism_pullback_snd s (h ≫ πX)
+  have : AlgebraicGeometry.UniversalHomeomorphism f' := universalHomeomorphism_pullback_snd s πX
+  have : AlgebraicGeometry.UniversalHomeomorphism e' := universalHomeomorphism_pullback_snd s (h ≫ πX)
   have sq := SeparableBaseChange.isPullback_baseChangeMap πX h s
   have : IsAffineHom h' := MorphismProperty.of_isPullback sq.flip inferInstance
   have hdim' : topologicalKrullDim (Limits.pullback s (h ≫ πX) : Scheme.{u}) ≤ 1 :=
@@ -118,8 +118,8 @@ theorem isZero_rightDerived_pushforward_of_isSepClosed (K : Type u) [Field K] [I
   refine IsZero.of_iso ?_ (@asIso _ _ _ _ _ hb)
   rw [show e' ≫ h = h' ≫ f' from sq.w.symm]
   exact (Functor.map_isZero (smallEtalePushforwardAb f') hz).of_iso
-    ((Functor.rightDerivedIsoOfNatIso (smallEtalePushforwardAbCompIso h' f').symm r).app _ ≪≫
-      ((smallEtalePushforwardAb h').rightDerivedCompIso (smallEtalePushforwardAb f') r).app _)
+    ((CategoryTheory.Functor.rightDerivedIsoOfNatIso (smallEtalePushforwardAbCompIso h' f').symm r).app _ ≪≫
+      ((CategoryTheory.Functor.rightDerivedCompIso (smallEtalePushforwardAb h') (smallEtalePushforwardAb f') r)).app _)
 
 /-- **`R^q j_* G = 0` for `q ≥ 2` along `j : 𝐆_m ⟶ 𝐀¹_k`, over any field `k`**, for every abelian
 sheaf `G` on `𝐆_m` killed by an integer invertible in `k`. Over the separable closure `K` of `k`

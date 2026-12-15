@@ -27,7 +27,8 @@ two legs `AlgebraicGeometry.SmallEtale.smallEtaleStageLeg_restriction`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry AlgebraicGeometry.Scheme
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
@@ -317,3 +318,4 @@ theorem exists_smallEtaleStageLeg_eq_abelian (hc : IsLimit c)
 end Limit
 
 end AlgebraicGeometry
+end Stacks

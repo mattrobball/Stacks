@@ -135,7 +135,7 @@ theorem finite_notMem_coheight_eq_one {X : Scheme.{u}} [IrreducibleSpace X] [Noe
 
 /-- Around every point `x` of a locally Noetherian integral scheme there is a neighbourhood `V`
 containing only finitely many codimension-one points outside a given nonempty open set `U`. -/
-private theorem exists_mem_nhds_finite_notMem_coheight_eq_one (X : Scheme.{u}) [IsIntegral X]
+private theorem exists_mem_nhds_finite_notMem_coheight_eq_one (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X] (x : X) (U : X.Opens) [Nonempty U] :
     ∃ V ∈ nhds x, {z : X | z ∈ V ∧ z ∉ U ∧ coheight z = 1}.Finite := by
   obtain ⟨V, hV, hxV, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x) (by simp)
@@ -162,7 +162,7 @@ point `ξ` a rational function `f` does not lie in the local ring `O_{X,ξ}` for
 collection of closed subsets of `X`. A prime divisor is indexed by its generic point, so the
 collection is the family of closures of the codimension-one points `z` with `f ∉ O_{X,z}`. -/
 @[stacks 02RL "the prime divisors with f ∉ O_{X,ξ}; no hypothesis f ≠ 0 needed"]
-theorem locallyFinite_closure_notMem_range_algebraMap (X : Scheme.{u}) [IsIntegral X]
+theorem locallyFinite_closure_notMem_range_algebraMap (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X] (f : X.functionField) :
     LocallyFinite fun z : {z : X // coheight z = 1 ∧
         f ∉ Set.range (algebraMap (X.presheaf.stalk z) X.functionField)} ↦
@@ -183,7 +183,7 @@ theorem locallyFinite_closure_notMem_range_algebraMap (X : Scheme.{u}) [IsIntegr
 rational function `f` has nonzero order form a locally finite collection: the support of
 `z ↦ ord_z(f)` meets a neighbourhood of every point in a finite set. -/
 @[stacks 02RL "the prime divisors with ord_Z(f) ≠ 0"]
-theorem locallyFiniteSupport_ord (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X]
+theorem locallyFiniteSupport_ord (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
     (f : X.functionField) : LocallyFiniteSupport (X.ord f) := by
   intro x
   rcases eq_or_ne f 0 with rfl | hf
@@ -206,7 +206,7 @@ a locally Noetherian integral scheme, as an algebraic cycle: the integral closed
 `closure {z}` is indexed by its generic point `z`, and carries the coefficient `ord_z(f)`. Local
 finiteness of the family of prime divisors involved is Stacks 02RL. -/
 @[stacks 0BE3, ega "IV 21.6.7" "partial"]
-def principalCycle (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X]
+def principalCycle (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
     (f : X.functionField) : AlgebraicCycle X ℤ where
   toFun := X.ord f
   supportWithinDomain' := by simp
@@ -215,14 +215,14 @@ def principalCycle (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X]
 /-- The coefficient of the principal divisor of `f` at a point is the order of vanishing of `f`
 there. -/
 @[simp]
-theorem principalCycle_apply (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X]
+theorem principalCycle_apply (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
     (f : X.functionField) (z : X) : principalCycle X f z = X.ord f z :=
   rfl
 
 /-- The principal divisor of `0` — a junk value, since `0` is not a rational function in the
 sense of Stacks 0BE3 — is the zero cycle. -/
 @[simp]
-theorem principalCycle_zero (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X] :
+theorem principalCycle_zero (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] :
     principalCycle X 0 = 0 := by
   apply Function.locallyFinsuppWithin.ext
   simp
@@ -230,7 +230,7 @@ theorem principalCycle_zero (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian
 /-- **Stacks 02RP.** The principal divisor of a product of nonzero rational functions is the sum
 of the principal divisors. -/
 @[stacks 02RP, ega "IV 21.1.3" "(21.1.3.1)"]
-theorem principalCycle_mul (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X]
+theorem principalCycle_mul (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
     {f g : X.functionField} (hf : f ≠ 0) (hg : g ≠ 0) :
     principalCycle X (f * g) = principalCycle X f + principalCycle X g := by
   apply Function.locallyFinsuppWithin.ext

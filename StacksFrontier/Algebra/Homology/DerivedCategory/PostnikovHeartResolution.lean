@@ -40,11 +40,13 @@ it applies to every Postnikov system of the complex.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory Limits Pretriangulated
 
 universe w v u
 
 namespace CategoryTheory.Triangulated.SequentialPostnikovSystem
+open scoped _root_.CategoryTheory.Triangulated
 
 section Step
 
@@ -86,7 +88,7 @@ theorem exists_distTriang_sequenceStep (n : ℕ) :
   · change (e.inv ≫ T'.mor₂) ≫ 𝟙 _ = e.inv ≫ T'.mor₂
     rw [Category.comp_id]
   · change T'.mor₃ ≫ (𝟙 _)⟦(1 : ℤ)⟧' = 𝟙 _ ≫ T'.mor₃
-    rw [Functor.map_id, Category.comp_id, Category.id_comp]
+    rw [CategoryTheory.Functor.map_id, Category.comp_id, Category.id_comp]
 
 end Step
 
@@ -116,7 +118,7 @@ private theorem epi_of_factor {Z Y Xn Xm : C} (a : Y ⟶ Xn) (b : Xn ⟶ Xm) (ha
 
 omit [HasDerivedCategory.{w} C] in
 /-- `H⁰` of a complex is a complex. -/
-theorem _root_.CategoryTheory.Triangulated.homologyMap_comp_eq_zero [HasDerivedCategory.{w} C]
+theorem _root_.Stacks.CategoryTheory.Triangulated.homologyMap_comp_eq_zero [HasDerivedCategory.{w} C]
     {X : ℕ → DerivedCategory C} {d : ∀ n, X (n + 1) ⟶ X n} (hd : ∀ n, d (n + 1) ≫ d n = 0)
     (n : ℕ) :
     (DerivedCategory.homologyFunctor C 0).map (d (n + 1)) ≫
@@ -440,3 +442,4 @@ theorem exists_distTriang_shift_obj (n : ℕ) (hn : 1 ≤ n) :
 end Triangle
 
 end CategoryTheory.Triangulated.SequentialPostnikovSystem
+end Stacks

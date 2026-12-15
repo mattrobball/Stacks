@@ -55,17 +55,19 @@ in the existence part of the valuative criterion for `Coh_{X/Y} → Y` and `Quot
 * [Stacks Project, Tag 0DM4](https://stacks.math.columbia.edu/tag/0DM4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace CoherentSituation
 
@@ -92,7 +94,7 @@ theorem exists_isProperOver_support_of_isProper (hf : IsProper B S hS D.f.hom)
 `X_T` is proper over `T`.** -/
 theorem isProper_schemeTheoreticSupport_of_isProper (hf : IsProper B S hS D.f.hom)
     (T : SchemesOver D.Y) (F : Modules.{u, u} B S hS (D.space T).obj (D.space T).property)
-    (hF : F.IsQuasicoherentOnSite) (hFft : SheafOfModules.IsFiniteTypeOnSite F) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (hFft : SheafOfModules.IsFiniteTypeOnSite F) :
     IsProper B S hS ((schemeTheoreticSupport B S hS (D.space T) F).ι ≫ (D.projection T).hom) :=
   Space.isProper_schemeTheoreticSupport_of_isProper B S hS (D.space T)
     ((schemeSpaceFunctor B S hS).obj T.left) (D.projection T).hom
@@ -102,8 +104,8 @@ theorem isProper_schemeTheoreticSupport_of_isProper (hf : IsProper B S hS D.f.ho
 `X_T` flat over `T`**: the proper-support condition of Stacks 08KB holds automatically. -/
 @[simps T F]
 def objectOfIsProper (hf : IsProper B S hS D.f.hom) (T : SchemesOver D.Y)
-    (F : Modules.{u, u} B S hS (D.space T).obj (D.space T).property) (hqc : F.IsQuasicoherentOnSite)
-    (hfp : F.IsFinitePresentationOnSite)
+    (F : Modules.{u, u} B S hS (D.space T).obj (D.space T).property) (hqc : (SheafOfModules.IsQuasicoherentOnSite F))
+    (hfp : (SheafOfModules.IsFinitePresentationOnSite F))
     (hflat : IsFlatOver B S hS (D.space T).property (D.projection T).hom F) : CoherentObject D where
   T := T
   F := F
@@ -151,3 +153,4 @@ end QuotSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

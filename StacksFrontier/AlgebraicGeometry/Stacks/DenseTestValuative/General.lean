@@ -31,15 +31,17 @@ separated and of finite type because the identity is.
 * [Stacks Project, Tag 0CQ8](https://stacks.math.columbia.edu/tag/0CQ8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace AlgebraicStacks
 
@@ -48,26 +50,26 @@ The 1-morphism `V ⟶ h_V` whose representing morphism is the identity of `h_V` 
 of finite type. -/
 theorem exists_schemeStack_hom_algebraicSpaceStack_yoneda (V : BigFppfOver B S hS) :
     ∃ c : schemeStack.{u, w} B S hS V ⟶
-        algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) (isAlgebraicSpace_yoneda B S hS V),
+        algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) (isAlgebraicSpace_yoneda B S hS V),
       IsSeparated B S hS c ∧ IsFiniteType B S hS c := by
   have hyV := isAlgebraicSpace_yoneda B S hS V
-  let eV := PresheafOfCategories.sliceElementsEquivalenceOver V
+  let eV := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V
   let eY : StacksRepresentableCFG.EquivalenceOver
-      (algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hyV).val.val.p
-      (presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p :=
+      (algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hyV).val.val.p
+      (CategoryTheory.presheafOfCategories (CategoryTheory.yoneda.obj V ⋙ typeToCat)).p :=
     StacksRepresentableCFG.EquivalenceOver.refl _
   obtain ⟨c, hc⟩ := exists_oneMorphism_representingMap_eq B S hS
     (𝒳 := schemeStack.{u, w} B S hS V)
-    (𝒴 := algebraicSpaceStack.{u, w} B S hS (yoneda.obj V) hyV) (yoneda.obj V) (yoneda.obj V)
+    (𝒴 := algebraicSpaceStack.{u, w} B S hS (CategoryTheory.yoneda.obj V) hyV) (CategoryTheory.yoneda.obj V) (CategoryTheory.yoneda.obj V)
     eV eY (𝟙 _)
-  have hid : Space.IsProper B S hS (𝟙 (yoneda.obj V)) :=
-    Space.isProper_of_isIso B S hS (𝟙 (yoneda.obj V))
+  have hid : Space.IsProper B S hS (𝟙 (CategoryTheory.yoneda.obj V)) :=
+    Space.isProper_of_isIso B S hS (𝟙 (CategoryTheory.yoneda.obj V))
   exact ⟨c,
-    (isSeparated_iff_representingMap B S hS (yoneda.obj V) (yoneda.obj V) hyV hyV eV eY c).2
+    (isSeparated_iff_representingMap B S hS (CategoryTheory.yoneda.obj V) (CategoryTheory.yoneda.obj V) hyV hyV eV eY c).2
       (hc ▸ hid.1),
-    (isLocallyOfFiniteType_iff_representingMap B S hS (yoneda.obj V) (yoneda.obj V)
+    (isLocallyOfFiniteType_iff_representingMap B S hS (CategoryTheory.yoneda.obj V) (CategoryTheory.yoneda.obj V)
       hyV hyV eV eY c).2 (hc ▸ hid.2.1.1),
-    (isQuasiCompactMorphism_iff_representingMap B S hS (yoneda.obj V) (yoneda.obj V)
+    (isQuasiCompactMorphism_iff_representingMap B S hS (CategoryTheory.yoneda.obj V) (CategoryTheory.yoneda.obj V)
       hyV hyV eV eY c).2 (hc ▸ hid.2.1.2)⟩
 
 /-- **Stacks 0CQM, from Chow's lemma for algebraic stacks.** Let `f : 𝒳 ⟶ 𝒴` and
@@ -81,13 +83,13 @@ The statement of Stacks 0CQ8 is the explicit input `hchow`. -/
 theorem isProper_of_denseTestExistence_of_chowLemma
     {𝒰 𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (h : 𝒰 ⟶ 𝒳)
     (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴)
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴)
     (hf : IsFiniteType B S hS f) (hh : IsFiniteType B S hS h) (hsep : IsSeparated B S hS f)
     (hdense : letI := Stack.pointTopology B S hS 𝒳.val
       Dense (Set.range (Stack.pointsMap B S hS 𝒰.val.val 𝒰.val.property 𝒳.val.property
         h.hom.hom)))
     (hlift : ValuativeCriterion.DenseTestExistence B S hS h f)
-    (hchow : ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {𝒳' : AlgebraicStacks.{u, w} B S hS}
+    (hchow : ∀ (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {𝒳' : AlgebraicStacks.{u, w} B S hS}
       {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y),
       Space.IsQuasiCompactSpace B S hS Y → Space.IsAbsolutelyQuasiSeparated B S hS hZ Y →
       ∀ (f' : 𝒳' ⟶ algebraicSpaceStack.{u, w} B S hS Y hY),
@@ -104,16 +106,16 @@ theorem isProper_of_denseTestExistence_of_chowLemma
   have hf' : IsFiniteType B S hS P.fst := isFiniteType_baseChange B S hS f g P hP hf
   have hsep' : IsSeparated B S hS P.fst :=
     isSeparated_baseChange_of_isTwoFibreProduct B S hS f g P.swap
-      (Bicategory.isTwoFibreProduct_swap hP) hsep
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) hsep
   let V := siteObject B S hS hA a₀
   obtain ⟨c, hcsep, hcft⟩ := exists_schemeStack_hom_algebraicSpaceStack_yoneda.{u, w} B S hS V
-  have hZ : B.Contains (⊤_ Scheme.{u}) := B.contains_terminal
-  have hYqc : Space.IsQuasiCompactSpace B S hS (yoneda.obj V) :=
+  have hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}) := B.contains_terminal
+  have hYqc : Space.IsQuasiCompactSpace B S hS (CategoryTheory.yoneda.obj V) :=
     Space.isQuasiCompactSpace_yoneda_of_isAffine B S hS V
-      (inferInstanceAs (IsAffine (Spec A)))
-  have hYqs : Space.IsAbsolutelyQuasiSeparated B S hS hZ (yoneda.obj V) :=
+      (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec A)))
+  have hYqs : Space.IsAbsolutelyQuasiSeparated B S hS hZ (CategoryTheory.yoneda.obj V) :=
     Space.isAbsolutelyQuasiSeparated_yoneda_obj B S hS hZ V
-      (inferInstanceAs (QuasiSeparatedSpace (Spec A)))
+      (inferInstanceAs (QuasiSeparatedSpace (AlgebraicGeometry.Spec A)))
   obtain ⟨X, -, hX, -, a, -, -, ha, has, -, -, -⟩ :=
     hchow hZ (isAlgebraicSpace_yoneda B S hS V) hYqc hYqs (P.fst ≫ c)
       (isSeparated_comp B S hS P.fst c hsep' hcsep) (isFiniteType_comp B S hS P.fst c hf' hcft)
@@ -124,3 +126,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -27,15 +27,17 @@ is separated.
   spaces over a separated base is a formal algebraic space.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The set-theoretic condition on a fibre product of formal algebraic spaces -/
 
@@ -46,7 +48,7 @@ theorem satisfiesSetTheoreticCondition_pullback_of_isFormalAlgebraicSpace
     (hZrep : HasRepresentableRelativeProducts B S hS Z)
     (hX : IsFormalAlgebraicSpace B S hS X)
     (hY : IsFormalAlgebraicSpace B S hS Y) :
-    SatisfiesSetTheoreticCondition B S hS (pullback p q) :=
+    SatisfiesSetTheoreticCondition B S hS (Limits.pullback p q) :=
   satisfiesSetTheoreticCondition_pullback' B S hS p q hZrep hX.1
     (hasRepresentableRelativeProducts_of_isFormalAlgebraicSpace B S hS hX) hY.1
     (hasRepresentableRelativeProducts_of_isFormalAlgebraicSpace B S hS hY)
@@ -61,8 +63,8 @@ theorem isFormalAlgebraicSpace_pullback_of_affineStages_of_representableProducts
     (hY : IsFormalAlgebraicSpace B S hS Y)
     (hstage : ∀ (X' Y' : FppfSheaf B S hS) (p' : X' ⟶ Z) (q' : Y' ⟶ Z),
       IsAffineFormalAlgebraicSpace B S hS X' → IsAffineFormalAlgebraicSpace B S hS Y' →
-      IsFormalAlgebraicSpace B S hS (pullback p' q')) :
-    IsFormalAlgebraicSpace B S hS (pullback p q) := by
+      IsFormalAlgebraicSpace B S hS (Limits.pullback p' q')) :
+    IsFormalAlgebraicSpace B S hS (Limits.pullback p q) := by
   have hXrep := hasRepresentableRelativeProducts_of_isFormalAlgebraicSpace B S hS hX
   have hYrep := hasRepresentableRelativeProducts_of_isFormalAlgebraicSpace B S hS hY
   have hset := satisfiesSetTheoreticCondition_pullback_of_isFormalAlgebraicSpace B S hS p q
@@ -83,3 +85,4 @@ public alias isFormalAlgebraicSpace_pullback_of_isSeparated' :=
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

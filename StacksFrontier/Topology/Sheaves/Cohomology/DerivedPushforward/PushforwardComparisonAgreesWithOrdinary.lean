@@ -54,7 +54,7 @@ Transposed along the bottom of the square, this becomes an identity between the 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory
-open RingedSpaceModuleAdjunction Stacks.DerivedPullback.Composition
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.DerivedPullback.Composition
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 namespace Stacks.Cohomology.DerivedBaseChange

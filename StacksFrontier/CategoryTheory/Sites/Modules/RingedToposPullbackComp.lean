@@ -64,9 +64,10 @@ one notion is introduced.
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w
 
@@ -124,3 +125,4 @@ end Pullback
 end AlgebraicGeometry.RingedToposSiteHom
 
 end
+end Stacks

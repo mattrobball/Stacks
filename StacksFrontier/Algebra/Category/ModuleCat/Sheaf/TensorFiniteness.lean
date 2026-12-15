@@ -344,9 +344,9 @@ theorem tensorSheaf_isLocallyGeneratedBySectionsOnSite
     [∀ U : X.C, HasWeakSheafify (X.J.over U) AddCommGrpCat.{w}]
     [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
     (F G : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (hF : _root_.SheafOfModules.IsLocallyGeneratedBySectionsOnSite F)
-    (hG : _root_.SheafOfModules.IsLocallyGeneratedBySectionsOnSite G) :
-    _root_.SheafOfModules.IsLocallyGeneratedBySectionsOnSite
+    (hF : IsLocallyGeneratedBySectionsOnSite F)
+    (hG : IsLocallyGeneratedBySectionsOnSite G) :
+    IsLocallyGeneratedBySectionsOnSite
       (((Stacks.SheafOfModules.Tensor.sheafTensor X.O).obj F).obj G) := by
   intro U
   obtain ⟨I, V, hV, hFV⟩ := hF U

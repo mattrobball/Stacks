@@ -50,13 +50,15 @@ pinned by the hypotheses that mention them, so the arguments naming them are lef
 * [Stacks Project, Tag 0GDX](https://stacks.math.columbia.edu/tag/0GDX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing StacksDraft.ArtinApproximation
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing StacksDraft.ArtinApproximation
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Tag 0GDX, clauses (1)–(4), with the two morphisms `Spec κ(s) ⟶ T` identified.**
 Let `fX : X ⟶ S` be locally of finite type with `S`
@@ -90,61 +92,61 @@ hypotheses are WEAKENED, so what is proved is stronger there: `T` of finite type
 `Spec ℤ` is only required to be LOCALLY of finite type, and `φ` is only required to be a map of \
 `𝒪_{S, s}`-algebras rather than of `𝒪^∧_{S, s}`-algebras"]
 public theorem exists_elementaryEtaleNeighborhood_absoluteApproximation_full_section
-    {S T X Y : Scheme.{u}} [IsLocallyNoetherian S]
-    (fX : X ⟶ S) (gY : Y ⟶ T) [LocallyOfFiniteType fX] [LocallyOfFiniteType gY]
-    (hT : LocallyOfFiniteType (specULiftZIsTerminal.{u}.from T))
+    {S T X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S]
+    (fX : X ⟶ S) (gY : Y ⟶ T) [AlgebraicGeometry.LocallyOfFiniteType fX] [AlgebraicGeometry.LocallyOfFiniteType gY]
+    (hT : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.specULiftZIsTerminal.{u}.from T))
     (x : X) (s : S) (hfx : fX x = s) (t : T) (y : Y)
     (hG : IsGRing (S.presheaf.stalk s))
     (σ : T.presheaf.stalk t →+* AdicCompletion (maximalIdeal (S.presheaf.stalk s))
       (S.presheaf.stalk s))
     (hσ : IsLocalHom σ)
-    (yσ : ↥(pullback gY (Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t)))
-    (hyσ₁ : pullback.fst gY (Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t) yσ = y)
-    (hyσ₂ : pullback.snd gY (Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t) yσ =
+    (yσ : ↥(Limits.pullback gY (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t)))
+    (hyσ₁ : pullback.fst gY (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t) yσ = y)
+    (hyσ₂ : pullback.snd gY (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t) yσ =
       closedPoint _)
     (φ : AdicCompletion (maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x) ≃+*
-      AdicCompletion (maximalIdeal ((pullback gY (Spec.map (CommRingCat.ofHom σ) ≫
+      AdicCompletion (maximalIdeal ((Limits.pullback gY (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) ≫
           T.fromSpecStalk t)).presheaf.stalk yσ))
-        ((pullback gY (Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t)).presheaf.stalk yσ))
-    (hbase : (pullback.snd gY (Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk s)
+        ((Limits.pullback gY (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t)).presheaf.stalk yσ))
+    (hbase : (pullback.snd gY (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk s)
         (AdicCompletion (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s)))) ≫
       S.fromSpecStalk s) yσ = s)
     (hφ : φ.toRingHom.comp ((algebraMap (X.presheaf.stalk x)
         (AdicCompletion (maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x))).comp
-          (fX.stalkHomAt hfx)) =
-      (algebraMap ((pullback gY (Spec.map (CommRingCat.ofHom σ) ≫
+          ((Scheme.Hom.stalkHomAt fX hfx))) =
+      (algebraMap ((Limits.pullback gY (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) ≫
             T.fromSpecStalk t)).presheaf.stalk yσ)
-          (AdicCompletion (maximalIdeal ((pullback gY (Spec.map (CommRingCat.ofHom σ) ≫
+          (AdicCompletion (maximalIdeal ((Limits.pullback gY (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) ≫
               T.fromSpecStalk t)).presheaf.stalk yσ))
-            ((pullback gY (Spec.map (CommRingCat.ofHom σ) ≫
+            ((Limits.pullback gY (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) ≫
               T.fromSpecStalk t)).presheaf.stalk yσ))).comp
-        ((pullback.snd gY (Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk s)
+        ((Scheme.Hom.stalkHomAt (pullback.snd gY (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk s)
             (AdicCompletion (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s)))) ≫
-          S.fromSpecStalk s).stalkHomAt hbase)) :
+          S.fromSpecStalk s) hbase))) :
     ∃ V : EtaleNeighborhood S s, ∃ hVel : V.IsElementary,
       ∃ (τ : V.scheme ⟶ T) (_ : τ V.point = t),
-        specResidueFieldSection (Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk s)
+        specResidueFieldSection (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk s)
               (AdicCompletion (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s)))) ≫
             S.fromSpecStalk s) (specCompletedStalkToBase_closedPoint s)
             (isIso_residueFieldMap_specCompletedStalkToBase s) ≫
-            (Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t) =
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t) =
           specResidueFieldSection V.toBase V.map_point
             ((EtaleNeighborhood.isElementary_iff V).mp hVel) ≫ τ ∧
-        ∃ yτ : ↥(pullback gY τ),
+        ∃ yτ : ↥(Limits.pullback gY τ),
           pullback.fst gY τ yτ = y ∧ pullback.snd gY τ yτ = V.point ∧
-          ∃ W : EtaleNeighborhood (pullback gY τ) yτ, W.IsElementary ∧
+          ∃ W : EtaleNeighborhood (Limits.pullback gY τ) yτ, W.IsElementary ∧
             ∃ (F : W.scheme ⟶ X) (_ : F W.point = x),
-              Etale F ∧ IsIso (F.residueFieldMap W.point) ∧
+              AlgebraicGeometry.Etale F ∧ IsIso (F.residueFieldMap W.point) ∧
                 F ≫ fX = W.toBase ≫ pullback.snd gY τ ≫ V.toBase := by
   have := hT
   have : IsLocalHom (CommRingCat.ofHom σ).hom := hσ
-  have : IsLocallyNoetherian T :=
-    LocallyOfFiniteType.isLocallyNoetherian (specULiftZIsTerminal.{u}.from T)
-  have : IsNoetherian (Spec (CommRingCat.of (AdicCompletion
+  have : AlgebraicGeometry.IsLocallyNoetherian T :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (AlgebraicGeometry.specULiftZIsTerminal.{u}.from T)
+  have : AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.Spec (CommRingCat.of (AdicCompletion
       (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s)))) :=
-    isNoetherian_Spec.mpr inferInstance
+    AlgebraicGeometry.isNoetherian_Spec.mpr inferInstance
   -- (a) the smooth limit presentation, normalized so that its vertex is `Spec 𝒪^∧_{S, s}`
   obtain ⟨I, hI, hIcof, D, p, c₀, hc₀, e, haff, hsm, hcomp⟩ :=
     exists_cofiltered_smooth_limit_presentation_specCompletedStalk_of_isLocallyNoetherian s hG
@@ -191,9 +193,9 @@ public theorem exists_elementaryEtaleNeighborhood_absoluteApproximation_full_sec
   have := hpVe
   have := hFXe
   have := hFYe
-  have : IsOpenImmersion (pullbackMapOver fX (jX ≫ fX) jX rfl pV) :=
+  have : AlgebraicGeometry.IsOpenImmersion (pullbackMapOver fX (jX ≫ fX) jX rfl pV) :=
     isOpenImmersion_pullbackMapOver fX (jX ≫ fX) jX rfl pV
-  have : IsOpenImmersion (pullbackMapOver gY (jY ≫ gY) jY rfl tau) :=
+  have : AlgebraicGeometry.IsOpenImmersion (pullbackMapOver gY (jY ≫ gY) jY rfl tau) :=
     isOpenImmersion_pullbackMapOver gY (jY ≫ gY) jY rfl tau
   refine ⟨{ scheme := V, point := v, toBase := pV, etale_toBase := hpVe, map_point := hpVs },
     (EtaleNeighborhood.isElementary_iff _).mpr hpVres, tau, htau, hsec,
@@ -206,18 +208,18 @@ public theorem exists_elementaryEtaleNeighborhood_absoluteApproximation_full_sec
     ?_, ?_⟩
   · -- the point of `Y ×_{T, τ} V` lies over `y`
     have hpt : pullbackMapOver gY (jY ≫ gY) jY rfl
-        (Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t) (be' u') = yσ := by
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t) (be' u') = yσ := by
       change (be' ≫ pullbackMapOver gY (jY ≫ gY) jY rfl _) u' = yσ
-      rw [hbe'fac, Scheme.Hom.comp_apply, hjUu]
+      rw [hbe'fac, AlgebraicGeometry.Scheme.Hom.comp_apply, hjUu]
       exact U.map_point
     have hy : jY (pullback.fst (jY ≫ gY)
-        (Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t) (be' u')) = y := by
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t) (be' u')) = y := by
       have e1 : pullbackMapOver gY (jY ≫ gY) jY rfl
-            (Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t) ≫
-          pullback.fst gY (Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t) =
-          pullback.fst (jY ≫ gY) (Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t) ≫ jY :=
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t) ≫
+          pullback.fst gY (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t) =
+          pullback.fst (jY ≫ gY) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t) ≫ jY :=
         pullbackMapOver_fst ..
-      refine (congrArg (fun g : pullback (jY ≫ gY) _ ⟶ Y => g (be' u')) e1).symm.trans ?_
+      refine (congrArg (fun g : Limits.pullback (jY ≫ gY) _ ⟶ Y => g (be' u')) e1).symm.trans ?_
       change pullback.fst gY _ (pullbackMapOver gY (jY ≫ gY) jY rfl _ (be' u')) = y
       rw [hpt]
       exact hyσ₁
@@ -252,12 +254,12 @@ public theorem exists_elementaryEtaleNeighborhood_absoluteApproximation_full_sec
     have hpt : pullback.snd fX pV (pullbackMapOver fX (jX ≫ fX) jX rfl pV (FX' w)) = v := by
       have e4 : pullbackMapOver fX (jX ≫ fX) jX rfl pV ≫ pullback.snd fX pV =
           pullback.snd (jX ≫ fX) pV := pullbackMapOver_snd ..
-      exact (congrArg (fun g : pullback (jX ≫ fX) pV ⟶ V => g (FX' w)) e4).trans hFXsndv
+      exact (congrArg (fun g : Limits.pullback (jX ≫ fX) pV ⟶ V => g (FX' w)) e4).trans hFXsndv
     have hfstres : IsIso ((pullback.fst fX pV).residueFieldMap
         (pullbackMapOver fX (jX ≫ fX) jX rfl pV (FX' w))) :=
       Scheme.Pullback.isIso_residueFieldMap_fst_of_isIso_residueFieldMap fX pV _ v hpVres _
         rfl hpt
-    rw [Scheme.residueFieldMap_comp, Scheme.residueFieldMap_comp]
+    rw [AlgebraicGeometry.Scheme.residueFieldMap_comp, AlgebraicGeometry.Scheme.residueFieldMap_comp]
     exact IsIso.comp_isIso' (IsIso.comp_isIso' hfstres inferInstance) hFXres
   · -- the two structure morphisms to `S` agree
     have hlhs : (FX' ≫ pullbackMapOver fX (jX ≫ fX) jX rfl pV ≫ pullback.fst fX pV) ≫ fX =
@@ -286,46 +288,46 @@ This is
 `AlgebraicGeometry.exists_elementaryEtaleNeighborhood_absoluteApproximation_full_section` with
 the identity of the two morphisms `Spec κ(s) ⟶ T` dropped. -/
 public theorem exists_elementaryEtaleNeighborhood_absoluteApproximation_full
-    {S T X Y : Scheme.{u}} [IsLocallyNoetherian S]
-    (fX : X ⟶ S) (gY : Y ⟶ T) [LocallyOfFiniteType fX] [LocallyOfFiniteType gY]
-    (hT : LocallyOfFiniteType (specULiftZIsTerminal.{u}.from T))
+    {S T X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S]
+    (fX : X ⟶ S) (gY : Y ⟶ T) [AlgebraicGeometry.LocallyOfFiniteType fX] [AlgebraicGeometry.LocallyOfFiniteType gY]
+    (hT : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.specULiftZIsTerminal.{u}.from T))
     (x : X) (s : S) (hfx : fX x = s) (t : T) (y : Y)
     (hG : IsGRing (S.presheaf.stalk s))
     (σ : T.presheaf.stalk t →+* AdicCompletion (maximalIdeal (S.presheaf.stalk s))
       (S.presheaf.stalk s))
     (hσ : IsLocalHom σ)
-    (yσ : ↥(pullback gY (Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t)))
-    (hyσ₁ : pullback.fst gY (Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t) yσ = y)
-    (hyσ₂ : pullback.snd gY (Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t) yσ =
+    (yσ : ↥(Limits.pullback gY (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t)))
+    (hyσ₁ : pullback.fst gY (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t) yσ = y)
+    (hyσ₂ : pullback.snd gY (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t) yσ =
       closedPoint _)
     (φ : AdicCompletion (maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x) ≃+*
-      AdicCompletion (maximalIdeal ((pullback gY (Spec.map (CommRingCat.ofHom σ) ≫
+      AdicCompletion (maximalIdeal ((Limits.pullback gY (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) ≫
           T.fromSpecStalk t)).presheaf.stalk yσ))
-        ((pullback gY (Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t)).presheaf.stalk yσ))
-    (hbase : (pullback.snd gY (Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk s)
+        ((Limits.pullback gY (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t)).presheaf.stalk yσ))
+    (hbase : (pullback.snd gY (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk s)
         (AdicCompletion (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s)))) ≫
       S.fromSpecStalk s) yσ = s)
     (hφ : φ.toRingHom.comp ((algebraMap (X.presheaf.stalk x)
         (AdicCompletion (maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x))).comp
-          (fX.stalkHomAt hfx)) =
-      (algebraMap ((pullback gY (Spec.map (CommRingCat.ofHom σ) ≫
+          ((Scheme.Hom.stalkHomAt fX hfx))) =
+      (algebraMap ((Limits.pullback gY (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) ≫
             T.fromSpecStalk t)).presheaf.stalk yσ)
-          (AdicCompletion (maximalIdeal ((pullback gY (Spec.map (CommRingCat.ofHom σ) ≫
+          (AdicCompletion (maximalIdeal ((Limits.pullback gY (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) ≫
               T.fromSpecStalk t)).presheaf.stalk yσ))
-            ((pullback gY (Spec.map (CommRingCat.ofHom σ) ≫
+            ((Limits.pullback gY (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) ≫
               T.fromSpecStalk t)).presheaf.stalk yσ))).comp
-        ((pullback.snd gY (Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk s)
+        ((Scheme.Hom.stalkHomAt (pullback.snd gY (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) ≫ T.fromSpecStalk t) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk s)
             (AdicCompletion (maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s)))) ≫
-          S.fromSpecStalk s).stalkHomAt hbase)) :
+          S.fromSpecStalk s) hbase))) :
     ∃ V : EtaleNeighborhood S s, V.IsElementary ∧
       ∃ (τ : V.scheme ⟶ T) (_ : τ V.point = t),
-        ∃ yτ : ↥(pullback gY τ),
+        ∃ yτ : ↥(Limits.pullback gY τ),
           pullback.fst gY τ yτ = y ∧ pullback.snd gY τ yτ = V.point ∧
-          ∃ W : EtaleNeighborhood (pullback gY τ) yτ, W.IsElementary ∧
+          ∃ W : EtaleNeighborhood (Limits.pullback gY τ) yτ, W.IsElementary ∧
             ∃ (F : W.scheme ⟶ X) (_ : F W.point = x),
-              Etale F ∧ IsIso (F.residueFieldMap W.point) ∧
+              AlgebraicGeometry.Etale F ∧ IsIso (F.residueFieldMap W.point) ∧
                 F ≫ fX = W.toBase ≫ pullback.snd gY τ ≫ V.toBase := by
   obtain ⟨V, hVel, τ, hτ, -, yτ, hy₁, hy₂, W, hWel, F, hF, hFet, hFres, hFcomp⟩ :=
     exists_elementaryEtaleNeighborhood_absoluteApproximation_full_section fX gY hT x s hfx t y
@@ -336,3 +338,4 @@ public theorem exists_elementaryEtaleNeighborhood_absoluteApproximation_full
 end AlgebraicGeometry
 
 end
+end Stacks

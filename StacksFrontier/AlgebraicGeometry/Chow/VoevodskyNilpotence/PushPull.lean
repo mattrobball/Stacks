@@ -60,10 +60,10 @@ theorem isOfFinAddOrder_evalChowGraded_listProd_of_isOfFinAddOrder_pow (f : T �
     (L : Fin n → T.Modules)
     [hL : ∀ i, AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property
       (L i)] (m : ℕ) (hm : m ≠ 0)
-    (hpic : T.picardClass ((Scheme.Modules.pullback f).obj N)
+    (hpic : (AlgebraicGeometry.Scheme.picardClass T ((Scheme.Modules.pullback f).obj N)
       (inferInstance : AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj
-        T.ringCatSheaf.property _) =
-      m • ∑ i, T.picardClass (L i) (hL i))
+        T.ringCatSheaf.property _)) =
+      m • ∑ i, (AlgebraicGeometry.Scheme.picardClass T (L i) (hL i)))
     (hsq : ∀ i, firstChernShift C sT (e + r) (L i) (invertibleChernCapDescends C sT (L i)) *
       firstChernShift C sT (e + r) (L i) (invertibleChernCapDescends C sT (L i)) = 0)
     (htors : IsOfFinAddOrder
@@ -98,7 +98,7 @@ theorem isOfFinAddOrder_iteratedChernCapOnChow_fundamental_of_isOfFinAddOrder (�
     [LocallyOfFiniteType π] [Flat π] (hπ : π ≫ sH = sT) (r : ℕ)
     (hrel : AlgebraicGeometry.RelativeDimension π r) (n : ℕ)
     (hdimH : schemeDeltaDimension C sH ≤ ((n : ℤ) : EInt))
-    {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [IsNoetherian X] (A : X.Modules)
+    {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [AlgebraicGeometry.IsNoetherian X] (A : X.Modules)
     [Stacks.Ample.IsInvertibleModule X A] (hA : Stacks.Ample.IsAmple X A)
     (hdim : topologicalKrullDim X ≤ 1) (Lx : X.Modules)
     [hLx : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property Lx]
@@ -129,12 +129,12 @@ theorem isOfFinAddOrder_iteratedChernCapOnChow_fundamental_of_isOfFinAddOrder (�
     refine isOfFinAddOrder_of_heq C sH (by simp) ?_ htors
     exact iteratedChernCapOnChow_heq C sH _ (by simp)
       (hfundH.symm.trans (chowGroupCast_heq C sH hlenH _).symm)
-  have hpic' : T.picardClass ((Scheme.Modules.pullback π).obj N)
+  have hpic' : (AlgebraicGeometry.Scheme.picardClass T ((Scheme.Modules.pullback π).obj N)
       (inferInstance : AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj
-        T.ringCatSheaf.property _) =
-      m • ∑ i, T.picardClass ((Scheme.Modules.pullback (u i)).obj Lx)
+        T.ringCatSheaf.property _)) =
+      m • ∑ i, (AlgebraicGeometry.Scheme.picardClass T ((Scheme.Modules.pullback (u i)).obj Lx)
         (inferInstance : AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj
-          T.ringCatSheaf.property _) := hpic
+          T.ringCatSheaf.property _)) := hpic
   have hmain := isOfFinAddOrder_evalChowGraded_listProd_of_isOfFinAddOrder_pow C sT sH π hπ r
     hrel n (fundamentalChowClass C sH n) N (fun i => (Scheme.Modules.pullback (u i)).obj Lx) m hm
     hpic' (fun i => firstChernShift_mul_self_eq_zero_of_topologicalKrullDim_le_one C sX A hA hdim

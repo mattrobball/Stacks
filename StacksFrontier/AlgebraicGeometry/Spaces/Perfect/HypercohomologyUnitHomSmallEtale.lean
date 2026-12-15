@@ -76,6 +76,7 @@ None, beyond `X` being an algebraic space over `S`.  Every statement below is un
 * [Stacks Project, Tag 0B6E](https://stacks.math.columbia.edu/tag/0B6E)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -87,18 +88,19 @@ attribute [local instance] ModuleCat.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance 20000] ModuleCat.hasDerivedCategory
 attribute [local instance] isGrothendieckAbelian_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-! ### Exactness of the forgetful functor on `Γ(X, 𝒪_X)`-modules
 
@@ -221,3 +223,4 @@ theorem derivedGlobalSectionsAbDegreeEquiv_naturality (n : ℤ)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

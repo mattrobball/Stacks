@@ -108,12 +108,12 @@ theorem isQuasicoherent_homology_relativeDerivedPushforward [QuasiCompact f] [Qu
   have hSS := I.exists_homologyIso_rightDerivedPlus F ⟨n, inferInstance⟩
   let P : ObjectProperty (Modules S.toRingedSpace) :=
     _root_.SheafOfModules.isQuasicoherent S.ringCatSheaf
-  have : P.IsWeakSerreClass :=
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass P) :=
     Stacks.AlgebraicGeometry.QuasicoherentWeakSerre.isQuasicoherent_isWeakSerreClass S
   have hcol (p q : ℤ) : P ((L.X p).homology q) := by
     obtain ⟨e, -⟩ := hSS.1 q
     refine P.prop_of_iso (e p).symm ?_
-    refine P.prop_of_iso ((F.rightDerivedPlus q).mapIso (hK p)).symm ?_
+    refine P.prop_of_iso (((CategoryTheory.Functor.rightDerivedPlus F q)).mapIso (hK p)).symm ?_
     exact isQuasicoherent_relativePushforward_higher f (M p) (hM p) q
   obtain ⟨e⟩ := hSS.2.2 i
   exact P.prop_of_iso e (weakSerre_homology_total L hfinite P hcol i)

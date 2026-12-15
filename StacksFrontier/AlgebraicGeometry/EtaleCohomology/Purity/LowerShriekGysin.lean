@@ -57,7 +57,7 @@ attribute [local instance] HasDerivedCategory.standard
 attribute [-instance] AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
 
 variable (Λ : Type) [Ring Λ] {U U₀ V : Scheme.{u}} (j : U₀ ⟶ U) [IsOpenImmersion j] (g : U ⟶ V)
-  (jg : CompactificationOf (Over.mk g))
+  (jg : AlgebraicGeometry.CompactificationOf (Over.mk g))
 
 /-- **The complex `R j_*(j⁻¹ H)`** of the higher direct images along `j` of the restriction of
 `H`, functorially in `H`. -/
@@ -98,7 +98,7 @@ def lowerShriekGysinTargetIso :
         lowerShriekHomology Λ g jg 2 :=
   Functor.isoWhiskerLeft (etaleModuleRestriction.{u, 0} Λ j)
     (Functor.isoWhiskerRight
-        ((etaleModuleDirectImage.{u, 0} Λ j).isoRightDerivedPlusSingle 0).symm _ ≪≫
+        ((CategoryTheory.Functor.isoRightDerivedPlusSingle (etaleModuleDirectImage.{u, 0} Λ j) 0)).symm _ ≪≫
       Functor.isoWhiskerLeft _ (lowerShriekHomologyIsoSingle Λ g jg 2).symm)
 
 /-- **The Gysin map** `R⁰ g_!(R¹ j_*(j⁻¹ H)) ⟶ R² g_!(j_* j⁻¹ H)`, natural in `H`: the connecting
@@ -122,7 +122,7 @@ theorem epi_lowerShriekGysin_app (H : EtaleModules.{u, 0} Λ U)
       ((derivedLowerShriek.{u, 0} g jg Λ).obj ((purityComplex Λ j).obj H)))) :
     Epi ((lowerShriekGysin Λ j g jg).app H) := by
   let X := (purityComplex Λ j).obj H
-  have : X.IsGE 0 := Functor.isGE_rightDerivedFunctorPlus_obj _ _ 0
+  have : X.IsGE 0 := CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj _ _ 0
   have : X.IsLE 1 := by
     have h := Stacks.BoundedCohomologicalDimension.isLE_rightDerivedFunctorPlus_single
       (etaleModuleDirectImage.{u, 0} Λ j)

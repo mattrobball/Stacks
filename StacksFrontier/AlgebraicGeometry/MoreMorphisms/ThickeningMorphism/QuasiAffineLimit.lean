@@ -192,7 +192,7 @@ thickening, and the limit is affine over the stage. -/
 theorem isQuasiAffine_of_isThickening_of_descentSituation
     {J : Type u} [Preorder J] [IsDirected J (· ≤ ·)]
     (d : AlgebraicGeometry.DescentSituation.{u, u} J)
-    (hN : ∀ j : Jᵒᵖ, IsNoetherian (d.system.obj j))
+    (hN : ∀ j : Jᵒᵖ, AlgebraicGeometry.IsNoetherian (d.system.obj j))
     {Z : Scheme.{u}} (i : Z ⟶ d.limitCone.pt) (hi : IsThickening i)
     [Scheme.IsQuasiAffine Z] : Scheme.IsQuasiAffine d.limitCone.pt := by
   classical
@@ -207,7 +207,7 @@ theorem isQuasiAffine_of_isThickening_of_descentSituation
   let c := imageSubschemeCone d.system d.limitCone i
   have hacl : ∀ j : Jᵒᵖ, IsClosedImmersion (a.app j) := fun j ↦
     inferInstanceAs (IsClosedImmersion (i.ker.map (d.limitCone.π.app j)).subschemeι)
-  have (j : Jᵒᵖ) : IsNoetherian (E.obj j) := by
+  have (j : Jᵒᵖ) : AlgebraicGeometry.IsNoetherian (E.obj j) := by
     have : IsLocallyNoetherian (E.obj j) := LocallyOfFiniteType.isLocallyNoetherian (a.app j)
     have : CompactSpace (E.obj j) := QuasiCompact.compactSpace_of_compactSpace (a.app j)
     exact {}
@@ -249,7 +249,7 @@ theorem isQuasiAffine_of_isThickening_of_descentSituation
   have : IsAffineHom (pullback.snd g (a.app (op j.unop))) :=
     AlgebraicGeometry.isAffineHom_isStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback g (a.app (op j.unop))) inferInstance
-  have : Scheme.IsQuasiAffine (pullback g (a.app (op j.unop))) :=
+  have : Scheme.IsQuasiAffine (Limits.pullback g (a.app (op j.unop))) :=
     Scheme.IsQuasiAffine.of_isAffineHom (pullback.snd g (a.app (op j.unop)))
   have : Scheme.IsQuasiAffine (d.system.obj (op l)) :=
     isQuasiAffine_of_isThickening_of_isLocallyNoetherian
@@ -277,9 +277,9 @@ theorem isQuasiAffine_of_isThickening {Y Y' : Scheme.{u}} {k : Y ⟶ Y'} (hk : I
   have : CompactSpace Y' := hk.homeomorph.compactSpace
   have : QuasiSeparatedSpace Y' := (quasiSeparatedSpace_congr hk.homeomorph).mp inferInstance
   obtain ⟨I, hpre, hne, hdir, F, cc, hAff, hFT, hQC, ⟨hcc⟩⟩ :=
-    Scheme.exists_isLimit_affine_locallyOfFiniteType Y'
+    AlgebraicGeometry.Scheme.exists_isLimit_affine_locallyOfFiniteType Y'
   let e : Iᵒᵖ ≌ Iᵒᵈ := (orderDualEquivalence I).symm
-  have (j : Iᵒᵖ) : IsNoetherian (F.obj (e.functor.obj j)) :=
+  have (j : Iᵒᵖ) : AlgebraicGeometry.IsNoetherian (F.obj (e.functor.obj j)) :=
     have := hFT (e.functor.obj j)
     have := hQC (e.functor.obj j)
     AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType_terminal_from _
@@ -293,7 +293,7 @@ theorem isQuasiAffine_of_isThickening {Y Y' : Scheme.{u}} {k : Y ⟶ Y'} (hk : I
       isLimit := hcc.whiskerEquivalence e
       base := Classical.arbitrary I }
   exact isQuasiAffine_of_isThickening_of_descentSituation d
-    (fun j => inferInstanceAs (IsNoetherian (F.obj (e.functor.obj j)))) k hk
+    (fun j => inferInstanceAs (AlgebraicGeometry.IsNoetherian (F.obj (e.functor.obj j)))) k hk
 
 /-- **The ascent of quasi-affineness along a thickening, discharged.** This is
 `Stacks.Thickenings.QuasiAffineAscendsAlongThickening`, the statement part (9) of
@@ -329,7 +329,7 @@ The `mpr` half is `Stacks.Thickenings.isQuasiAffineHom_left_of_right`, which nee
 @[stacks 09ZV "quasi_affine"]
 theorem isQuasiAffineHom_left_iff_right {X X' S S' : Scheme.{u}} {i : X ⟶ X'} {j : S ⟶ S'}
     (hi : IsThickening i) (hj : IsThickening j) (φ : Arrow.mk i ⟶ Arrow.mk j) :
-    IsQuasiAffineHom φ.left ↔ IsQuasiAffineHom φ.right :=
+    AlgebraicGeometry.IsQuasiAffineHom φ.left ↔ AlgebraicGeometry.IsQuasiAffineHom φ.right :=
   isQuasiAffineHom_left_iff_right_of_ascends quasiAffineAscendsAlongThickening hi hj φ
 
 end Stacks.Thickenings

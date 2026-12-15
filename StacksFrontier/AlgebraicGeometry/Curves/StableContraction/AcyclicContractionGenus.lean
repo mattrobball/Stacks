@@ -50,7 +50,7 @@ def acyclicCohomologyObjIso (c : X ⟶ Y)
         (SheafOfModules.unit Y.ringCatSheaf) :=
   letI : HasDerivedCategory.{u + 1} Y.Modules := HasDerivedCategory.standard _
   letI : HasDerivedCategory.{u + 1} (ModuleCat.{u} Γ(Y, ⊤)) := HasDerivedCategory.standard _
-  haveI : IsIso (structureSheafToPushforward c) := hO
+  haveI : IsIso (AlgebraicGeometry.structureSheafToPushforward c) := hO
   let R := ModuleCat.restrictScalars.{u} c.appTop.hom
   have _ : R.Additive := ⟨by intros; rfl⟩
   have _ : PreservesFiniteLimits R := ⟨fun _ _ _ => ⟨fun {_} => inferInstance⟩⟩
@@ -66,7 +66,7 @@ def acyclicCohomologyObjIso (c : X ⟶ Y)
       (Stacks.Cohomology.ClosedImmersion.rightAcyclic_moduleGlobalSections_pushforward_injective c)
       hR n ≪≫
     (((Cohomology.AffineBase.moduleGlobalSections Y).rightDerived n).mapIso
-      (asIso (structureSheafToPushforward c))).symm
+      (asIso (AlgebraicGeometry.structureSheafToPushforward c))).symm
 
 /-- Precomposing `Γ(Spec k) ⟶ Γ(Y, ⊤)` with `c.appTop` gives the corresponding map for `f`. -/
 private theorem appTop_comp_eq {k : Type u} [Field k] {f : X ⟶ Spec (.of k)}
@@ -83,16 +83,16 @@ theorem genus_eq_of_isIso_unitToPushforwardObjUnit {k : Type u} [Field k]
     (hO : IsIso (SheafOfModules.unitToPushforwardObjUnit c.toRingCatSheafHom))
     (hR : ∀ m : ℕ, 0 < m → IsZero (((Scheme.Modules.pushforward c).rightDerived m).obj
       (SheafOfModules.unit X.ringCatSheaf))) :
-    genus g = genus f := by
+    AlgebraicGeometry.genus g = AlgebraicGeometry.genus f := by
   have hgf := congrArg CommRingCat.Hom.hom (appTop_comp_eq c hcg).symm
   rw [CommRingCat.hom_comp] at hgf
-  have e : structureSheafCohomology f 1 ≅ structureSheafCohomology g 1 :=
+  have e : AlgebraicGeometry.structureSheafCohomology f 1 ≅ AlgebraicGeometry.structureSheafCohomology g 1 :=
     structureSheafCohomologyIsoRestrict k f 1 ≪≫
       ModuleCat.restrictScalarsComp'App _ _ _ hgf _ ≪≫
       (ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom).mapIso
         (acyclicCohomologyObjIso c hO hR 1) ≪≫
       (structureSheafCohomologyIsoRestrict k g 1).symm
-  rw [genus_eq_finrank_structureSheafCohomology, genus_eq_finrank_structureSheafCohomology]
+  rw [AlgebraicGeometry.genus_eq_finrank_structureSheafCohomology, AlgebraicGeometry.genus_eq_finrank_structureSheafCohomology]
   exact e.toLinearEquiv.finrank_eq.symm
 
 /-- **Global functions along a morphism with `𝒪_Y = c_*𝒪_X`**: if `H⁰(X, 𝒪_X) = k` and

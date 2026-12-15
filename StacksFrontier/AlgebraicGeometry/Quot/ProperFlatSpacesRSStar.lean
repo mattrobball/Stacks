@@ -74,15 +74,17 @@ have unconditionally.
 * [Stacks Project, Tag 0BPJ](https://stacks.math.columbia.edu/tag/0BPJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace CartesianProperFlatSpaces
 
@@ -162,7 +164,7 @@ private theorem hom_ext_of_isHomLift {x y : CartesianProperFlatSpaces B S hS}
 /-- The base change of a family along a morphism to its base. -/
 private def baseChange (x : CartesianProperFlatSpaces B S hS) {R : BigFppfOver B S hS}
     (g : R ⟶ x.obj.obj.right) : CartesianProperFlatSpaces B S hS :=
-  ⟨⟨⟨pullback (commaHomAsSpaceMap x.obj.obj) (schemeSpaceMap g), R,
+  ⟨⟨⟨Limits.pullback (commaHomAsSpaceMap x.obj.obj) (schemeSpaceMap g), R,
       (pullback.snd (commaHomAsSpaceMap x.obj.obj) (schemeSpaceMap g)).hom⟩,
     ⟨(Space.isFinitePresentation_isStableUnderBaseChange B S hS).of_isPullback
         (IsPullback.of_hasPullback _ _) x.obj.property.1,
@@ -221,7 +223,7 @@ open CartesianProperFlatSpaces
 theorem isThickeningHom_schemeSpaceMap_of_isThickening {T T' : BigFppfOver B S hS}
     (i : T ⟶ T') (hi : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map i)) :
     Space.IsThickeningHom B S hS (schemeSpaceMap i) := by
-  have : Surjective ((BigFppfOver.toScheme B S hS).map i) := ⟨hi.2⟩
+  have : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map i) := ⟨hi.2⟩
   refine (Space.isThickeningHom_iff_isClosedImmersion_and_isSurjective B S hS _).2 ⟨?_, ?_⟩
   · exact (Space.presheaf_yoneda_map_iff B S hS
       (P := @AlgebraicGeometry.IsClosedImmersion.{u}) inferInstance _).2 hi.1
@@ -229,7 +231,7 @@ theorem isThickeningHom_schemeSpaceMap_of_isThickening {T T' : BigFppfOver B S h
 
 /-- An affine morphism of schemes of the site gives an affine morphism of algebraic spaces. -/
 theorem isAffineHom_schemeSpaceMap_hom_of_isAffineHom {T T' : BigFppfOver B S hS} (f : T ⟶ T')
-    (hf : IsAffineHom ((BigFppfOver.toScheme B S hS).map f)) :
+    (hf : AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map f)) :
     Space.IsAffineHom B S hS (schemeSpaceMap f).hom :=
   Space.isAffineHom_of_presheaf ((Space.presheaf_yoneda_map_iff B S hS
     (P := @AlgebraicGeometry.IsAffineHom.{u}) inferInstance f).mpr hf)
@@ -259,7 +261,7 @@ affine morphism: the thickening, its finite order, the affine morphism and the p
 07SY), and the second thickening `Y ⟶ Y'` (Stacks 07RT). -/
 theorem spaces_of_isPushout_of_isFiniteOrderThickening
     (hfin : Stacks.Thickenings.IsFiniteOrderThickening ((BigFppfOver.toScheme B S hS).map i))
-    (hf : IsAffineHom ((BigFppfOver.toScheme B S hS).map f))
+    (hf : AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map f))
     (hpush : IsPushout ((BigFppfOver.toScheme B S hS).map i)
       ((BigFppfOver.toScheme B S hS).map f) ((BigFppfOver.toScheme B S hS).map a)
       ((BigFppfOver.toScheme B S hS).map b)) :
@@ -287,7 +289,7 @@ theorem exists_glue_cartesianProperFlatSpaces_of_isHomLift
     (f : xU.obj.obj.right ⟶ xV.obj.obj.right) (i : xU.obj.obj.right ⟶ xW.obj.obj.right)
     (a : xW.obj.obj.right ⟶ Y') (b : xV.obj.obj.right ⟶ Y')
     (hfin : Stacks.Thickenings.IsFiniteOrderThickening ((BigFppfOver.toScheme B S hS).map i))
-    (hf : IsAffineHom ((BigFppfOver.toScheme B S hS).map f)) (w : i ≫ a = f ≫ b)
+    (hf : AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map f)) (w : i ≫ a = f ≫ b)
     (hpush : IsPushout ((BigFppfOver.toScheme B S hS).map i)
       ((BigFppfOver.toScheme B S hS).map f) ((BigFppfOver.toScheme B S hS).map a)
       ((BigFppfOver.toScheme B S hS).map b))
@@ -350,7 +352,7 @@ theorem exists_glue_cartesianProperFlatSpaces_of_isHomLift
 which is flat, of finite presentation and proper over `Y'`. -/
 theorem exists_glue_cartesianProperFlatSpaces
     (hfin : Stacks.Thickenings.IsFiniteOrderThickening ((BigFppfOver.toScheme B S hS).map i))
-    (hf : IsAffineHom ((BigFppfOver.toScheme B S hS).map f)) (w : i ≫ a = f ≫ b)
+    (hf : AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map f)) (w : i ≫ a = f ≫ b)
     (hpush : IsPushout ((BigFppfOver.toScheme B S hS).map i)
       ((BigFppfOver.toScheme B S hS).map f) ((BigFppfOver.toScheme B S hS).map a)
       ((BigFppfOver.toScheme B S hS).map b))
@@ -438,7 +440,7 @@ theorem exists_glue_hom_cartesianProperFlatSpaces_of_base
     (a₀ : CartesianProperFlatSpaces B S hS) {X X' Y : BigFppfOver B S hS}
     (i : X ⟶ X') (f : X ⟶ Y) (a : X' ⟶ a₀.obj.obj.right) (b : Y ⟶ a₀.obj.obj.right)
     (hfin : Stacks.Thickenings.IsFiniteOrderThickening ((BigFppfOver.toScheme B S hS).map i))
-    (hf : IsAffineHom ((BigFppfOver.toScheme B S hS).map f)) (w : i ≫ a = f ≫ b)
+    (hf : AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map f)) (w : i ≫ a = f ≫ b)
     (hpush : IsPushout ((BigFppfOver.toScheme B S hS).map i)
       ((BigFppfOver.toScheme B S hS).map f) ((BigFppfOver.toScheme B S hS).map a)
       ((BigFppfOver.toScheme B S hS).map b)) :
@@ -464,14 +466,14 @@ theorem exists_glue_hom_cartesianProperFlatSpaces_of_base
   let sV := pullback.snd s₀ sb
   let sf := schemeSpaceMap f
   have hUsq := IsPullback.of_hasPullback sV sf
-  let aV := baseChange a₀ b
-  let aU := baseChange aV f
+  let aV := AlgebraicGeometry.CartesianProperFlatSpaces.baseChange a₀ b
+  let aU := AlgebraicGeometry.CartesianProperFlatSpaces.baseChange aV f
   let u : aU ⟶ aV := baseChangeHom aV f
   have hℓ : (pullback.fst sV sf ≫ pullback.fst s₀ sb) ≫ s₀ =
       (pullback.snd sV sf ≫ schemeSpaceMap i) ≫ sa := by
     rw [Category.assoc, pullback.condition, ← Category.assoc, pullback.condition,
       Category.assoc, Category.assoc, ← hE.w]
-  let ℓ : pullback sV sf ⟶ pullback s₀ sa :=
+  let ℓ : Limits.pullback sV sf ⟶ Limits.pullback s₀ sa :=
     pullback.lift (pullback.fst sV sf ≫ pullback.fst s₀ sb) (pullback.snd sV sf ≫ schemeSpaceMap i)
       hℓ
   have hℓfst : ℓ ≫ pullback.fst s₀ sa = pullback.fst sV sf ≫ pullback.fst s₀ sb :=
@@ -482,14 +484,14 @@ theorem exists_glue_hom_cartesianProperFlatSpaces_of_base
     have h := hUsq.paste_horiz hVsq
     rw [← hℓfst, ← hE.w] at h
     exact IsPullback.of_right h hℓsnd hWsq
-  let v : aU ⟶ baseChange a₀ a := homOfCommaHomIsPullback ⟨ℓ, i, congrArg (fun k => k.hom) hℓsnd⟩
+  let v : aU ⟶ AlgebraicGeometry.CartesianProperFlatSpaces.baseChange a₀ a := homOfCommaHomIsPullback ⟨ℓ, i, congrArg (fun k => k.hom) hℓsnd⟩
     (AlgebraicSpaces.isPullback_hom B S hS hvsq)
-  have hc := IsHomLift.map (cartesianProperFlatProjection B S hS) (baseChangeHom a₀ b)
-  have hd := IsHomLift.map (cartesianProperFlatProjection B S hS) (baseChangeHom a₀ a)
-  have hu := IsHomLift.map (cartesianProperFlatProjection B S hS) u
-  have hv := IsHomLift.map (cartesianProperFlatProjection B S hS) v
+  have hc := CategoryTheory.IsHomLift.map (cartesianProperFlatProjection B S hS) (baseChangeHom a₀ b)
+  have hd := CategoryTheory.IsHomLift.map (cartesianProperFlatProjection B S hS) (baseChangeHom a₀ a)
+  have hu := CategoryTheory.IsHomLift.map (cartesianProperFlatProjection B S hS) u
+  have hv := CategoryTheory.IsHomLift.map (cartesianProperFlatProjection B S hS) v
   have huvcd : u ≫ baseChangeHom a₀ b = v ≫ baseChangeHom a₀ a := hom_ext hℓfst.symm w.symm
-  exact ⟨aV, baseChange a₀ a, aU, baseChangeHom a₀ b, baseChangeHom a₀ a, u, v, hc, hd, hu, hv,
+  exact ⟨aV, AlgebraicGeometry.CartesianProperFlatSpaces.baseChange a₀ a, aU, baseChangeHom a₀ b, baseChangeHom a₀ a, u, v, hc, hd, hu, hv,
     huvcd, fun b₀ hb₀ α β hα hβ hαβ => existsUnique_hom_of_isHomLift_of_isPushout hiS hnS hfS hE
       _ _ u v hc hd hu hv huvcd hb₀ α β hα hβ hαβ⟩
 
@@ -501,7 +503,7 @@ a unique morphism `a₀ ⟶ b₀` over `Y'`: `a₀` is the pushout of its base c
 assertion of Stacks 07W3), and so is `b₀`. -/
 theorem exists_glue_hom_cartesianProperFlatSpaces
     (hfin : Stacks.Thickenings.IsFiniteOrderThickening ((BigFppfOver.toScheme B S hS).map i))
-    (hf : IsAffineHom ((BigFppfOver.toScheme B S hS).map f)) (w : i ≫ a = f ≫ b)
+    (hf : AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map f)) (w : i ≫ a = f ≫ b)
     (hpush : IsPushout ((BigFppfOver.toScheme B S hS).map i)
       ((BigFppfOver.toScheme B S hS).map f) ((BigFppfOver.toScheme B S hS).map a)
       ((BigFppfOver.toScheme B S hS).map b))
@@ -536,17 +538,17 @@ morphism `f : X ⟶ Y`.  Then the comparison functor from the fibre of
 above its fibre over `X` is an equivalence. -/
 theorem isEquivalence_fiberSquareComparison_cartesianProperFlatProjection
     (hfin : Stacks.Thickenings.IsFiniteOrderThickening ((BigFppfOver.toScheme B S hS).map i))
-    (hf : IsAffineHom ((BigFppfOver.toScheme B S hS).map f)) (w : i ≫ a = f ≫ b)
+    (hf : AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map f)) (w : i ≫ a = f ≫ b)
     (hpush : IsPushout ((BigFppfOver.toScheme B S hS).map i)
       ((BigFppfOver.toScheme B S hS).map f) ((BigFppfOver.toScheme B S hS).map a)
       ((BigFppfOver.toScheme B S hS).map b)) :
     letI : (cartesianProperFlatProjection B S hS).IsFibered :=
       (cartesianProperFlatProjection_isFiberedInGroupoids B S hS).isFibered
     (Deformation.Artin.fiberSquareComparison (cartesianProperFlatProjection B S hS)
-      (chosenPullbacks (cartesianProperFlatProjection B S hS)) f i b a w.symm).IsEquivalence :=
+      (CategoryTheory.Functor.chosenPullbacks (cartesianProperFlatProjection B S hS)) f i b a w.symm).IsEquivalence :=
   let : (cartesianProperFlatProjection B S hS).IsFibered :=
     (cartesianProperFlatProjection_isFiberedInGroupoids B S hS).isFibered
-  isEquivalence_fiberSquareComparison_of_glue _ f i b a w.symm
+  CategoryTheory.Functor.isEquivalence_fiberSquareComparison_of_glue _ f i b a w.symm
     (exists_glue_hom_cartesianProperFlatSpaces i f a b hfin hf w hpush)
     (exists_glue_cartesianProperFlatSpaces i f a b hfin hf w hpush)
 
@@ -577,3 +579,4 @@ theorem Space.satisfiesRSStar_properFlatSpacesStack :
 end AlgebraicGeometry
 
 end
+end Stacks

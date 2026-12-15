@@ -45,9 +45,10 @@ computation of that functor is [Stacks, Tag 07KW], which is
 * [Stacks Project, Tag 02N1](https://stacks.math.columbia.edu/tag/02N1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits DerivedCategory Opposite
+open _root_.CategoryTheory Limits _root_.DerivedCategory Opposite
 
 namespace Rlim
 
@@ -82,8 +83,8 @@ theorem rightAcyclic_lim_of_isMittagLeffler
         DerivedCategory.Plus.Qh).HasRightDerivedFunctor
       (HomotopyCategory.Plus.quasiIso Rlim.InvSystemAb.{u})]
     (A : Rlim.InvSystemAb.{u}) (hA : (A ⋙ forget Ab.{u}).IsMittagLeffler) :
-    (lim : Rlim.InvSystemAb.{u} ⥤ Ab.{u}).rightAcyclic A :=
-  Functor.le_rightAcyclic (lim : Rlim.InvSystemAb.{u} ⥤ Ab.{u})
+    (CategoryTheory.Functor.rightAcyclic (lim : Rlim.InvSystemAb.{u} ⥤ Ab.{u}) A) :=
+  CategoryTheory.Functor.le_rightAcyclic (lim : Rlim.InvSystemAb.{u} ⥤ Ab.{u})
     (fun B => (B ⋙ forget Ab.{u}).IsMittagLeffler)
     (fun X => by
       obtain ⟨B, i, hi, hB⟩ := exists_mono_mittagLeffler X
@@ -93,3 +94,4 @@ theorem rightAcyclic_lim_of_isMittagLeffler
 end Rlim
 
 end
+end Stacks

@@ -44,7 +44,7 @@ graded `R`-module; this is the action of `A ⊂ center(R)` on `D(R)`
 * [Stacks Project, Tag 0BQU](https://stacks.math.columbia.edu/tag/0BQU)
 -/
 
-attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.AlgebraicGeometry.Beilinson.additive_modelEquivalence
 attribute [local instance] Stacks.AlgebraicGeometry.Beilinson.commShift_tensorWithGenerator
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
@@ -52,7 +52,7 @@ attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -64,7 +64,7 @@ universe u
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
-attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHomotopyCategory
+attribute [local instance 10000] Stacks.DifferentialGradedModule.instPretriangulatedHomotopyCategory
 
 namespace Stacks.AlgebraicGeometry.Beilinson
 
@@ -271,7 +271,7 @@ theorem tensorWithComplexDerived_map_center (a : A) (Y : derivedCategoryR A n) :
       ((DifferentialGradedModule.derivedCenterRingHom (scalarRingHom A n)
         (isCentralCocycle_scalarRingHom A n) a).app Y) = a • 𝟙 _ := by
   let := HasDerivedCategory.standard (RingedSite.TensorModO.{u, u, u, u, u} (site A n))
-  exact CatCenter.map_localization_app_of_isLeftDerivedFunctor _
+  exact CategoryTheory.CatCenter.map_localization_app_of_isLeftDerivedFunctor _
     (RingedSite.tensorWithComplexDerivedCounit.{u, u, u, u, u, 0} (site A n) ℤ (generator A n))
     (DifferentialGradedModule.quasiIsomorphisms _) _ (Linear.toCatCenter A _ a)
     (tensorWithComplexToDerivedCategory_map_center A n a) Y

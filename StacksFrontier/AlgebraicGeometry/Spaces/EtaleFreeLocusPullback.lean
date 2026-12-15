@@ -74,19 +74,21 @@ uses it in: nothing in the argument is about test schemes, and the relative map 
 * [Stacks Project, Tag 02X2](https://stacks.math.columbia.edu/tag/02X2)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Fibre products of presheaves on the big fppf site, supplied directly: under Lean v4.35.0
 instance search for `HasLimit (cospan f.hom g.hom)` times out. -/
@@ -248,3 +250,4 @@ theorem preimage_etaleFreeLocus_subset {X X' : AlgebraicSpaces B S hS} (p : X' â
 end AlgebraicGeometry.Space
 
 end
+end Stacks

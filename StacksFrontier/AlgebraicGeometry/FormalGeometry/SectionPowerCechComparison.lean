@@ -57,7 +57,7 @@ open Stacks.CochainHomologyElements
 
 universe u
 
-attribute [local instance] instVAddNatIntGradedLocalizedModule
+attribute [local instance] Stacks.instVAddNatIntGradedLocalizedModule
 
 namespace Stacks.SectionPowerCechComparison
 
@@ -156,9 +156,9 @@ theorem unit_app_inter_eq_zero_iff (s : Γ(L, ⊤)) {p : ℕ}
     (hW : IsAffineOpen (nvOpen L (prodSec L α _ (nonempty_of_card (ordIndexEquiv p σ)))))
     {N k : ℕ} (hN : N = prodDeg L α _ (nonempty_of_card (ordIndexEquiv p σ)) * k)
     (y : Γ(F, CechCochains.inter (X := TopCat.of X) (chartOpen L α) σ.val)) :
-    ((Scheme.Modules.pullbackPushforwardAdjunction (zeroScheme X L s ^ N).subschemeι).unit.app
+    ((Scheme.Modules.pullbackPushforwardAdjunction (AlgebraicGeometry.zeroScheme X L s ^ N).subschemeι).unit.app
         F).app (CechCochains.inter (X := TopCat.of X) (chartOpen L α) σ.val) y = 0 ↔
-      ∃ w ∈ Stacks.GradedLocalization.gradedPiece (grading L)
+      ∃ w ∈ Stacks.GradedLocalization.gradedPiece (AmpleFiniteAvoidance.grading L)
           (Stacks.TwistedSections.moduleGrading F L)
           (∏ i ∈ (ordIndexEquiv p σ).val, gen L α i) (-(N : ℕ)),
         tupleLift L hL F hd α σ y = sectionElt L s ^ N • w := by
@@ -166,10 +166,10 @@ theorem unit_app_inter_eq_zero_iff (s : Γ(L, ⊤)) {p : ℕ}
   have ht := nonempty_of_card (ordIndexEquiv p σ)
   have heq := inter_eq_nvOpen_prodSec L α σ
   let u := (Scheme.Modules.pullbackPushforwardAdjunction
-    (zeroScheme X L s ^ (prodDeg L α (ordIndexEquiv p σ).val ht * k)).subschemeι).unit.app F
-  let Q := (Scheme.Modules.pushforward (zeroScheme X L s ^
+    (AlgebraicGeometry.zeroScheme X L s ^ (prodDeg L α (ordIndexEquiv p σ).val ht * k)).subschemeι).unit.app F
+  let Q := (Scheme.Modules.pushforward (AlgebraicGeometry.zeroScheme X L s ^
     (prodDeg L α (ordIndexEquiv p σ).val ht * k)).subschemeι).obj
-      ((Scheme.Modules.pullback (zeroScheme X L s ^
+      ((Scheme.Modules.pullback (AlgebraicGeometry.zeroScheme X L s ^
         (prodDeg L α (ordIndexEquiv p σ).val ht * k)).subschemeι).obj F)
   have hnat : u.app (nvOpen L (prodSec L α (ordIndexEquiv p σ).val ht))
       (F.presheaf.map (eqToHom heq.symm).op y) = Q.presheaf.map (eqToHom heq.symm).op
@@ -189,7 +189,7 @@ theorem unit_app_inter_eq_zero_iff (s : Γ(L, ⊤)) {p : ℕ}
     exact (map_eq_zero_iff _ hiso).symm
   exact h1.trans <| (Stacks.SectionRingChartTower.unit_app_eq_zero_iff L hL F s
     (prodDeg_pos L hd α (ordIndexEquiv p σ).val ht) (prodSec L α (ordIndexEquiv p σ).val ht) hW k
-    _).trans <| exists_localizedEquivOfEq_iff (grading L) (Stacks.TwistedSections.moduleGrading F L)
+    _).trans <| exists_localizedEquivOfEq_iff (AmpleFiniteAvoidance.grading L) (Stacks.TwistedSections.moduleGrading F L)
     (of_prodSec L α (ordIndexEquiv p σ).val ht) _ _ _
 
 end Restriction
@@ -217,7 +217,7 @@ theorem isAffineOpen_inter {p : ℕ} (σ : CechCochains.OrdIndex (I := ULift.{u}
 /-- The component of a Čech cochain at a set of indices, as a function of a scalar multiple. -/
 theorem cechComponent_smul {R : Type*} [CommRing R] {q : ℕ} (g : Fin q → R)
     (M : ModuleCat R) (p : ℕ) (t : {t : Finset (Fin q) // t.card = p}) (a : R)
-    (z : Cech.cechTerm g (M : Type _) p) :
+    (z : Root.Cech.cechTerm g (M : Type _) p) :
     cechComponent g M p t (a • z) = a • cechComponent g M p t z :=
   map_smul _ a z
 
@@ -230,15 +230,15 @@ theorem ordCochain_unit_eq_zero_iff (s : Γ(L, ⊤)) {N : ℕ}
     (x : CechCochains.OrdCochain (X := TopCat.of X) (chartOpen L α)
       (Stacks.Cohomology.CechSheaf.abSections F) p) :
     (∀ σ, ((Scheme.Modules.pullbackPushforwardAdjunction
-        (zeroScheme X L s ^ N).subschemeι).unit.app F).app _ (x σ) = 0) ↔
-      ∃ w ∈ Cech.gradedCechTerm (grading L) (Stacks.TwistedSections.moduleGrading F L)
+        (AlgebraicGeometry.zeroScheme X L s ^ N).subschemeι).unit.app F).app _ (x σ) = 0) ↔
+      ∃ w ∈ Cech.gradedCechTerm (AmpleFiniteAvoidance.grading L) (Stacks.TwistedSections.moduleGrading F L)
           (gen L α) (-(N : ℕ)) (p + 1),
         ordCochainLift L hL F hd α p x = sectionElt L s ^ N • w := by
   classical
   have hkey : ∀ σ : CechCochains.OrdIndex (I := ULift.{u} (Fin r)) p,
       ((Scheme.Modules.pullbackPushforwardAdjunction
-        (zeroScheme X L s ^ N).subschemeι).unit.app F).app _ (x σ) = 0 ↔
-      ∃ w ∈ Stacks.GradedLocalization.gradedPiece (grading L)
+        (AlgebraicGeometry.zeroScheme X L s ^ N).subschemeι).unit.app F).app _ (x σ) = 0 ↔
+      ∃ w ∈ Stacks.GradedLocalization.gradedPiece (AmpleFiniteAvoidance.grading L)
           (Stacks.TwistedSections.moduleGrading F L)
           (∏ i ∈ (ordIndexEquiv p σ).val, gen L α i) (-(N : ℕ)),
         tupleLift L hL F hd α σ (x σ) = sectionElt L s ^ N • w := fun σ => by
@@ -263,14 +263,14 @@ include hd haff in
 theorem ordCochain_unit_surjective (s : Γ(L, ⊤)) (N p : ℕ)
     (y : CechCochains.OrdCochain (X := TopCat.of X) (chartOpen L α)
       (Stacks.Cohomology.CechSheaf.abSections
-        ((Scheme.Modules.pushforward (zeroScheme X L s ^ N).subschemeι).obj
-          ((Scheme.Modules.pullback (zeroScheme X L s ^ N).subschemeι).obj F))) p) :
+        ((Scheme.Modules.pushforward (AlgebraicGeometry.zeroScheme X L s ^ N).subschemeι).obj
+          ((Scheme.Modules.pullback (AlgebraicGeometry.zeroScheme X L s ^ N).subschemeι).obj F))) p) :
     ∃ x : CechCochains.OrdCochain (X := TopCat.of X) (chartOpen L α)
         (Stacks.Cohomology.CechSheaf.abSections F) p,
       ∀ σ, ((Scheme.Modules.pullbackPushforwardAdjunction
-        (zeroScheme X L s ^ N).subschemeι).unit.app F).app _ (x σ) = y σ := by
+        (AlgebraicGeometry.zeroScheme X L s ^ N).subschemeι).unit.app F).app _ (x σ) = y σ := by
   choose x hx using fun σ : CechCochains.OrdIndex (I := ULift.{u} (Fin r)) p =>
-    Stacks.SectionRingChartTower.unit_app_surjective (zeroScheme X L s) N F
+    Stacks.SectionRingChartTower.unit_app_surjective (AlgebraicGeometry.zeroScheme X L s) N F
       (isAffineOpen_inter L hd α haff σ) (y σ)
   exact ⟨x, hx⟩
 
@@ -350,9 +350,9 @@ include hL hd hcov haff in
 /-- **The comparison of [Stacks, Tag 0EL1], from an annihilation of the Čech cohomology of
 `Γ_*(X, L, ℱ)`.** -/
 theorem isIso_zeroSchemeComparison_of_cech (s : Γ(L, ⊤))
-    [IsNoetherian (sectionRing L) (twistModule F L)] {c σ : ℕ}
+    [_root_.IsNoetherian (sectionRing L) (twistModule F L)] {c σ : ℕ}
     (hH : ∀ j : ℕ, j ≤ σ + 1 →
-      ∀ x : (_root_.Cech.cechComplex (gen L α) (twistModule F L)).homology j,
+      ∀ x : (Root.Cech.cechComplex (gen L α) (twistModule F L)).homology j,
         sectionElt L s ^ c • x = 0)
     (p : ℕ) (hp : p < σ) :
     IsIso (Stacks.Algebraization.zeroSchemeComparison X L s F p) := by
@@ -374,16 +374,16 @@ theorem isIso_zeroSchemeComparison_of_cech (s : Γ(L, ⊤))
     intro j hj x hx
     obtain ⟨k, rfl⟩ : ∃ k : ℕ, j = Int.negSucc k := ⟨(-j - 1).toNat, by omega⟩
     exact AddSubgroup.mem_bot.1 hx
-  have hc (i) : gen L α i ∈ grading L (d i) := Stacks.ExternalGrading.of_mem_summand (d i) (α i)
-  obtain ⟨N₀, hinjA⟩ := Stacks.GradedDegreeZeroTower.mem_bd_of_sub_pow_smul_mem_bd (grading L)
+  have hc (i) : gen L α i ∈ AmpleFiniteAvoidance.grading L (d i) := Stacks.ExternalGrading.of_mem_summand (d i) (α i)
+  obtain ⟨N₀, hinjA⟩ := Stacks.GradedDegreeZeroTower.mem_bd_of_sub_pow_smul_mem_bd (AmpleFiniteAvoidance.grading L)
     (Stacks.TwistedSections.moduleGrading F L) (gen L α) hc (sectionElt_mem L s) hneg hH
-  obtain ⟨e, hsurjA⟩ := Stacks.GradedDegreeZeroTower.exists_cocycle_sub_eq_pow_smul (grading L)
+  obtain ⟨e, hsurjA⟩ := Stacks.GradedDegreeZeroTower.exists_cocycle_sub_eq_pow_smul (AmpleFiniteAvoidance.grading L)
     (Stacks.TwistedSections.moduleGrading F L) (gen L α) hc (sectionElt_mem L s) hneg hH
   let Jt := Stacks.Algebraization.zeroSchemeTowerIdeal X L s
   let hJ := Stacks.Algebraization.zeroSchemeTowerIdeal_succ_le X L s
   let Q : ℕ → X.Modules := fun n => (system Jt hJ F).obj (op n)
   have hQ : ∀ n, (Q n).IsQuasicoherent := fun n =>
-    Stacks.SectionRingChartTower.isQuasicoherent_restriction (zeroScheme X L s) n F
+    Stacks.SectionRingChartTower.isQuasicoherent_restriction (AlgebraicGeometry.zeroScheme X L s) n F
   let unit : ∀ n, F ⟶ Q n := fun n =>
     (Scheme.Modules.pullbackPushforwardAdjunction
       (Stacks.Algebraization.IdealTower.ι Jt n)).unit.app F
@@ -396,12 +396,12 @@ theorem isIso_zeroSchemeComparison_of_cech (s : Γ(L, ⊤))
   have hπτ : ∀ k, π (k + 1) ≫ τ k = π k := fun k => (orderedModuleMap_comp _ hW _ _).symm.trans
     (congrArg (orderedModuleMap ⊤ (chartOpen L α) hW) ((cone Jt hJ F).w _))
   obtain ⟨hinjE, hsurjE⟩ := Stacks.DegreeZeroTower.homology_tower_bijective
-    (C := fun p => _root_.Cech.cechTerm (gen L α) (twistModule F L) (p + 1))
+    (C := fun p => Root.Cech.cechTerm (gen L α) (twistModule F L) (p + 1))
     (d := Stacks.GradedDegreeZeroTower.cechDiff (gen L α))
-    (D := Stacks.GradedDegreeZeroTower.degreePart (grading L)
+    (D := Stacks.GradedDegreeZeroTower.degreePart (AmpleFiniteAvoidance.grading L)
       (Stacks.TwistedSections.moduleGrading F L) (gen L α))
     (f := sectionElt L s) (K := K) (Kt := Kt) (π := π) (τ := τ) hπτ
-    (fun p m x hx => Stacks.GradedDegreeZeroTower.smul_mem_gradedCechTerm (grading L)
+    (fun p m x hx => Stacks.GradedDegreeZeroTower.smul_mem_gradedCechTerm (AmpleFiniteAvoidance.grading L)
       (Stacks.TwistedSections.moduleGrading F L) (gen L α) hc (sectionElt_mem L s) hx)
     (fun p => ordCochainLift L hL F hd α p) (fun p => ordCochainLift_injective L hL F hd α p)
     (fun p z => (mem_range_ordCochainLift L hL F hd α p z).symm)

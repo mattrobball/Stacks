@@ -47,13 +47,15 @@ subset, in the same form as `AlgebraicGeometry.CohomologySupportedOn`.
 * [Stacks Project, Tag 08EN](https://stacks.math.columbia.edu/tag/08EN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -62,7 +64,7 @@ category of `𝒪_X`-modules, cohomologically supported on `T`, mapping to `E` b
 isomorphism on cohomology in every degree above `m` and an epimorphism on cohomology in
 degree `m`. -/
 @[stacks 08EM]
-abbrev HasPerfectApproximation (X : Scheme.{u}) (T : Set X)
+abbrev HasPerfectApproximation (X : AlgebraicGeometry.Scheme.{u}) (T : Set X)
     (E : DerivedCategory.{u + 1} X.Modules) (m : ℤ) : Prop :=
   ∃ P : DerivedCategory.{u + 1} X.Modules,
     RingedSpace.IsPerfect (X := X.toRingedSpace) P ∧
@@ -76,7 +78,7 @@ with retrocompact complement there is an integer `r` such that every sufficientl
 pseudo-coherent derived object with quasi-coherent cohomology supported on `T` in high degrees
 admits a perfect approximation. -/
 @[stacks 08EN]
-abbrev HasApproximationByPerfectComplexes (X : Scheme.{u}) : Prop :=
+abbrev HasApproximationByPerfectComplexes (X : AlgebraicGeometry.Scheme.{u}) : Prop :=
   ∀ T : Set X, IsClosed T → IsRetrocompact Tᶜ → ∃ r : ℤ,
     ∀ (E : DerivedCategory.{u + 1} X.Modules) (m : ℤ),
       (∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent) →
@@ -89,3 +91,4 @@ abbrev HasApproximationByPerfectComplexes (X : Scheme.{u}) : Prop :=
 end AlgebraicGeometry
 
 end
+end Stacks

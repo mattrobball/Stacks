@@ -96,9 +96,10 @@ monoidal structure down to the sheafification of its tensor product, and times o
 * [Stacks Project, Tag 0FNV](https://stacks.math.columbia.edu/tag/0FNV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open Stacks.FiniteLocallyFree Stacks.SheafOfModules.TensorStalkRingedSpace
 
 universe u v
@@ -127,22 +128,23 @@ theorem rightAdjointMate_comp_rightDualIso {C : Type u} [Category.{v} C] [Monoid
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.ReflexiveModules AlgebraicGeometry.VectorBundleKZero
 
 attribute [local instance] onSpaceModulesMonoidal
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- **`pr₁^*(ℰ^∨)` is a left dual of `pr₁^*ℰ`**, for a finite locally free `𝒪_X`-module `ℰ`. -/
 @[instance_reducible]
 noncomputable def externalTensorProductFirstPairing (E : X.Modules)
     (hE : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E) :
-    ExactPairing ((Scheme.Modules.pullback (pullback.fst f g)).obj E)
-      ((Scheme.Modules.pullback (pullback.fst f g)).obj (dualSheaf E)) :=
+    ExactPairing ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj E)
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj (dualSheaf E)) :=
   @exactPairingCongrRight _ _ _ _ _ _
-    (dualSheafExactPairing (pullback f g)
-      ((Scheme.Modules.pullback (pullback.fst f g)).obj E)
+    (dualSheafExactPairing (Limits.pullback f g)
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj E)
       (isFiniteLocallyFree_pullback (pullback.fst f g) E hE))
     (pullbackDualSheafIso (pullback.fst f g) E hE)
 
@@ -150,11 +152,11 @@ noncomputable def externalTensorProductFirstPairing (E : X.Modules)
 @[instance_reducible]
 noncomputable def externalTensorProductSecondPairing (G : Y.Modules)
     (hG : IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) G) :
-    ExactPairing ((Scheme.Modules.pullback (pullback.snd f g)).obj G)
-      ((Scheme.Modules.pullback (pullback.snd f g)).obj (dualSheaf G)) :=
+    ExactPairing ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd f g)).obj G)
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd f g)).obj (dualSheaf G)) :=
   @exactPairingCongrRight _ _ _ _ _ _
-    (dualSheafExactPairing (pullback f g)
-      ((Scheme.Modules.pullback (pullback.snd f g)).obj G)
+    (dualSheafExactPairing (Limits.pullback f g)
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd f g)).obj G)
       (isFiniteLocallyFree_pullback (pullback.snd f g) G hG))
     (pullbackDualSheafIso (pullback.snd f g) G hG)
 
@@ -172,19 +174,19 @@ noncomputable def externalTensorProductExactPairing (E : X.Modules) (G : Y.Modul
     (@ExactPairing.tensor _ _ _ _ _ _ _
       (externalTensorProductFirstPairing f g E hE)
       (externalTensorProductSecondPairing f g G hG))
-    (Stacks.SheafOfModules.tensorSheafBraiding (pullback f g).toRingedSpace.presheaf
-      (structureSheafRing (pullback f g).toRingedSpace).property
-      ((Scheme.Modules.pullback (pullback.fst f g)).obj (dualSheaf E))
-      ((Scheme.Modules.pullback (pullback.snd f g)).obj (dualSheaf G)))
+    (Stacks.SheafOfModules.tensorSheafBraiding (Limits.pullback f g).toRingedSpace.presheaf
+      (structureSheafRing (Limits.pullback f g).toRingedSpace).property
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj (dualSheaf E))
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd f g)).obj (dualSheaf G)))
 
 /-- **The external tensor product of two finite locally free modules is finite locally
 free.** -/
 theorem isFiniteLocallyFree_externalTensorProduct (E : X.Modules) (G : Y.Modules)
     (hE : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E)
     (hG : IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) G) :
-    IsFiniteLocallyFree.{u, u, u} (R := (pullback f g).ringCatSheaf)
+    IsFiniteLocallyFree.{u, u, u} (R := (Limits.pullback f g).ringCatSheaf)
       (externalTensorProduct f g E G) :=
-  @isFiniteLocallyFree_tensorObj (pullback f g) _ _
+  @isFiniteLocallyFree_tensorObj (Limits.pullback f g) _ _
     (isFiniteLocallyFree_pullback (pullback.fst f g) E hE)
     (isFiniteLocallyFree_pullback (pullback.snd f g) G hG)
 
@@ -196,15 +198,15 @@ noncomputable def externalTensorProductDualIso (E : X.Modules) (G : Y.Modules)
     (hG : IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) G) :
     dualSheaf (externalTensorProduct f g E G) ≅
       externalTensorProduct f g (dualSheaf E) (dualSheaf G) :=
-  @rightDualIso _ _ (onSpaceModulesMonoidal (pullback f g)) _
+  @rightDualIso _ _ (onSpaceModulesMonoidal (Limits.pullback f g)) _
     (dualSheaf (externalTensorProduct f g E G)) _
-    (dualSheafExactPairing (pullback f g) (externalTensorProduct f g E G)
+    (dualSheafExactPairing (Limits.pullback f g) (externalTensorProduct f g E G)
       (isFiniteLocallyFree_externalTensorProduct f g E G hE hG))
     (externalTensorProductExactPairing f g E G hE hG)
 
 /-- **The dual `φ^∨ : 𝒩^∨ ⟶ ℳ^∨` of a morphism of finite locally free modules**: its right
 adjoint mate for the canonical left-dual pairings of `ℳ` and of `𝒩`. -/
-noncomputable def dualSheafMate {W : Scheme.{u}} {M N : W.Modules}
+noncomputable def dualSheafMate {W : AlgebraicGeometry.Scheme.{u}} {M N : W.Modules}
     (hM : IsFiniteLocallyFree.{u, u, u} (R := W.ringCatSheaf) M)
     (hN : IsFiniteLocallyFree.{u, u, u} (R := W.ringCatSheaf) N) (φ : M ⟶ N) :
     dualSheaf N ⟶ dualSheaf M :=
@@ -224,10 +226,10 @@ noncomputable def externalTensorProductMate {E₁ E₂ : X.Modules} {G₁ G₂ :
     (φ : E₁ ⟶ E₂) (ψ : G₁ ⟶ G₂) :
     externalTensorProduct f g (dualSheaf E₂) (dualSheaf G₂) ⟶
       externalTensorProduct f g (dualSheaf E₁) (dualSheaf G₁) :=
-  @rightAdjointMate (pullback f g).Modules _ (onSpaceModulesMonoidal (pullback f g)) _ _
-    (@HasRightDual.mk _ _ (onSpaceModulesMonoidal (pullback f g)) _ _
+  @rightAdjointMate (Limits.pullback f g).Modules _ (onSpaceModulesMonoidal (Limits.pullback f g)) _ _
+    (@HasRightDual.mk _ _ (onSpaceModulesMonoidal (Limits.pullback f g)) _ _
       (externalTensorProductExactPairing f g E₁ G₁ hE₁ hG₁))
-    (@HasRightDual.mk _ _ (onSpaceModulesMonoidal (pullback f g)) _ _
+    (@HasRightDual.mk _ _ (onSpaceModulesMonoidal (Limits.pullback f g)) _ _
       (externalTensorProductExactPairing f g E₂ G₂ hE₂ hG₂))
     (externalTensorProductMap f g φ ψ)
 
@@ -247,12 +249,12 @@ theorem externalTensorProductDualIso_naturality {E₁ E₂ : X.Modules} {G₁ G�
         (externalTensorProductDualIso f g E₁ G₁ hE₁ hG₁).hom =
       (externalTensorProductDualIso f g E₂ G₂ hE₂ hG₂).hom ≫
         externalTensorProductMate f g hE₁ hE₂ hG₁ hG₂ φ ψ :=
-  @rightAdjointMate_comp_rightDualIso _ _ (onSpaceModulesMonoidal (pullback f g)) _ _
+  @CategoryTheory.rightAdjointMate_comp_rightDualIso _ _ (onSpaceModulesMonoidal (Limits.pullback f g)) _ _
     (dualSheaf (externalTensorProduct f g E₁ G₁)) _ (dualSheaf (externalTensorProduct f g E₂ G₂)) _
-    (dualSheafExactPairing (pullback f g) (externalTensorProduct f g E₁ G₁)
+    (dualSheafExactPairing (Limits.pullback f g) (externalTensorProduct f g E₁ G₁)
       (isFiniteLocallyFree_externalTensorProduct f g E₁ G₁ hE₁ hG₁))
     (externalTensorProductExactPairing f g E₁ G₁ hE₁ hG₁)
-    (dualSheafExactPairing (pullback f g) (externalTensorProduct f g E₂ G₂)
+    (dualSheafExactPairing (Limits.pullback f g) (externalTensorProduct f g E₂ G₂)
       (isFiniteLocallyFree_externalTensorProduct f g E₂ G₂ hE₂ hG₂))
     (externalTensorProductExactPairing f g E₂ G₂ hE₂ hG₂)
     (externalTensorProductMap f g φ ψ)
@@ -260,3 +262,4 @@ theorem externalTensorProductDualIso_naturality {E₁ E₂ : X.Modules} {G₁ G�
 end AlgebraicGeometry
 
 end
+end Stacks

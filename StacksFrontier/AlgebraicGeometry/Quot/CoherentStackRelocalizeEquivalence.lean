@@ -50,15 +50,17 @@ scheme in the proof of Stacks 09DS.
 * [Stacks Project, Tag 04X5](https://stacks.math.columbia.edu/tag/04X5)
 * [Stacks Project, Tag 03I5](https://stacks.math.columbia.edu/tag/03I5)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {W S : Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {W S : AlgebraicGeometry.Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
   (h : B.obj hW ⟶ B.obj hS)
 
 /-- **The comparison of inverse images with relocalization, along a triangle.** The composition
@@ -102,10 +104,11 @@ theorem relocalizeModulePullbackIso_symm_triangle {X Y Z : AlgebraicSpaces B W h
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {W S : Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {W S : AlgebraicGeometry.Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
   (h : B.obj hW ⟶ B.obj hS) (D : CoherentSituation B W hW)
 
 /-! ### The squares of inverse images -/
@@ -135,7 +138,7 @@ def relocalizeModuleSquare {T T' : SchemesOver D.Y} (b : T ⟶ T') :
     D.relocalizeModuleFunctor h T' ⋙
         modulePullback B S hS ((D.relocalize h).relativeMap (D.relocalizeTestMap h b)) ≅
       modulePullback B W hW (D.relativeMap b) ⋙ D.relocalizeModuleFunctor h T :=
-  Functor.pasteSquare (D.relocalizeTopSquare h b) (D.relocalizeBottomSquare h b)
+  CategoryTheory.Functor.pasteSquare (D.relocalizeTopSquare h b) (D.relocalizeBottomSquare h b)
 
 /-- The square at a composite is the pasting of the squares of the two factors. -/
 theorem relocalizeModuleSquare_comp {T T' T'' : SchemesOver D.Y} (b : T ⟶ T')
@@ -154,7 +157,7 @@ theorem relocalizeModuleSquare_comp {T T' T'' : SchemesOver D.Y} (b : T ⟶ T')
         relocalizeHomSE B W S hW hS h (D.relativeMap (b ≫ b')) :=
     (relocalizeHom_comp h _ _).symm.trans
       (congrArg (relocalizeHomSE B W S hW hS h) (baseChangeMap_comp D.f b b').symm)
-  exact Functor.pasteSquare_comp (D.compComparison b b') (modulePullbackTriangle B S hS hk')
+  exact CategoryTheory.Functor.pasteSquare_comp (D.compComparison b b') (modulePullbackTriangle B S hS hk')
     ((D.relocalize h).compComparison (D.relocalizeTestMap h b) (D.relocalizeTestMap h b'))
     (D.relocalizeTopSquare h b) (D.relocalizeTopSquare h b') (D.relocalizeTopSquare h (b ≫ b'))
     (D.relocalizeBottomSquare h b) (D.relocalizeBottomSquare h b')
@@ -188,7 +191,7 @@ theorem relocalizeModuleSquare_id (T : SchemesOver D.Y) :
           ((D.relocalize h).idComparison (modulePushforwardCoherence B S hS)
             (D.relocalizeTest h T)) ≪≫
         Functor.rightUnitor (D.relocalizeModuleFunctor h T) :=
-  Functor.unitLaw_of_compLaw (D.relocalizeModuleSquare h (𝟙 T))
+  CategoryTheory.Functor.unitLaw_of_compLaw (D.relocalizeModuleSquare h (𝟙 T))
     (D.relocalizeModuleSquare h (𝟙 T ≫ 𝟙 T)) (D.compComparison (𝟙 T) (𝟙 T))
     ((D.relocalize h).compComparison (D.relocalizeTestMap h (𝟙 T))
       (D.relocalizeTestMap h (𝟙 T)))
@@ -212,16 +215,16 @@ morphism of test schemes, with the comparison of modules conjugated by the squar
 def relocalizeCoherentHom {A A' : CoherentObject D} (m : CoherentHom A A') :
     CoherentHom (D.relocalizeObject h A) (D.relocalizeObject h A') where
   base := D.relocalizeTestMap h m.base
-  fibre := Functor.conjFibre (D.relocalizeModuleSquare h m.base) m.fibre
+  fibre := CategoryTheory.Functor.conjFibre (D.relocalizeModuleSquare h m.base) m.fibre
   isIso_fibre := by
     have := m.isIso_fibre
-    exact Functor.isIso_conjFibre (D.relocalizeModuleSquare h m.base) m.fibre
+    exact CategoryTheory.Functor.isIso_conjFibre (D.relocalizeModuleSquare h m.base) m.fibre
 
 /-- The comparison of modules of the transported morphism is the comparison of `m` conjugated by
 the square of `AlgebraicGeometry.Space.CoherentSituation.relocalizeModuleSquare`. -/
 theorem relocalizeCoherentHom_fibre {A A' : CoherentObject D} (m : CoherentHom A A') :
     (D.relocalizeCoherentHom h m).fibre =
-      Functor.conjFibre (D.relocalizeModuleSquare h m.base) m.fibre :=
+      CategoryTheory.Functor.conjFibre (D.relocalizeModuleSquare h m.base) m.fibre :=
   rfl
 
 /-- The test scheme of the transport of `A` is the extension of the test scheme of `A`. -/
@@ -236,7 +239,7 @@ theorem relocalizeObject_F (A : CoherentObject D) :
 
 omit h D in
 /-- The components of the unit law of Stacks 03LU at equal test schemes and equal modules. -/
-theorem idComparison_app_heq {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+theorem idComparison_app_heq {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {D' : CoherentSituation B S hS} (hc : ModulePushforwardCoherence B S hS)
     {T T' : SchemesOver D'.Y} (e : T = T')
     {M : Modules.{u, u} B S hS (D'.space T).obj (D'.space T).property}
@@ -259,9 +262,9 @@ theorem relocalizeCoherentHom_id (A : CoherentObject D) :
   refine coherentHom_eq_of_heq rfl ?_
   refine HEq.trans (heq_of_eq ((D.relocalizeCoherentHom_fibre h
       (CoherentHom.id (modulePushforwardCoherence B W hW) A)).trans
-    ((congrArg (Functor.conjFibre (D.relocalizeModuleSquare h (𝟙 A.T)))
+    ((congrArg (CategoryTheory.Functor.conjFibre (D.relocalizeModuleSquare h (𝟙 A.T)))
         (CoherentHom.id_fibre (modulePushforwardCoherence B W hW) A)).trans
-      (Functor.conjFibre_id (D.relocalizeModuleSquare h (𝟙 A.T))
+      (CategoryTheory.Functor.conjFibre_id (D.relocalizeModuleSquare h (𝟙 A.T))
         (D.idComparison (modulePushforwardCoherence B W hW) A.T)
         ((D.relocalize h).idComparison (modulePushforwardCoherence B S hS)
           (D.relocalizeTest h A.T))
@@ -276,9 +279,9 @@ theorem relocalizeCoherentHom_comp {A A' A'' : CoherentObject D} (m : CoherentHo
       (D.relocalizeCoherentHom h m).comp (D.relocalizeCoherentHom h n) := by
   refine coherentHom_eq_of_heq rfl (heq_of_eq ?_)
   refine (D.relocalizeCoherentHom_fibre h (m.comp n)).trans ?_
-  refine (congrArg (Functor.conjFibre (D.relocalizeModuleSquare h (m.base ≫ n.base)))
+  refine (congrArg (CategoryTheory.Functor.conjFibre (D.relocalizeModuleSquare h (m.base ≫ n.base)))
     (CoherentHom.comp_fibre m n)).trans ?_
-  refine (Functor.conjFibre_fibreComp (D.compComparison m.base n.base)
+  refine (CategoryTheory.Functor.conjFibre_fibreComp (D.compComparison m.base n.base)
     ((D.relocalize h).compComparison (D.relocalizeTestMap h m.base)
       (D.relocalizeTestMap h n.base))
     (D.relocalizeModuleSquare h m.base) (D.relocalizeModuleSquare h n.base) _
@@ -327,7 +330,7 @@ theorem relocalizeCoherentHom_injective {A A' : CoherentObject D} :
   change mb = nb at hb
   subst hb
   refine coherentHom_eq_of_heq rfl (heq_of_eq ?_)
-  refine Functor.conjFibre_injective (D.relocalizeModuleSquare h mb)
+  refine CategoryTheory.Functor.conjFibre_injective (D.relocalizeModuleSquare h mb)
     (D.fullyFaithful_relocalizeModuleFunctor h A.T) ?_
   have hmid : (D.relocalizeCoherentHom h (⟨mb, mf, mi⟩ : CoherentHom A A')).fibre =
       (D.relocalizeCoherentHom h (⟨mb, nf, ni⟩ : CoherentHom A A')).fibre :=
@@ -343,17 +346,17 @@ theorem exists_relocalizeCoherentHom {A A' : CoherentObject D}
   obtain ⟨b, hb⟩ := D.exists_relocalizeTestMap_eq h mb
   subst hb
   have hE := D.fullyFaithful_relocalizeModuleFunctor h A.T
-  let k : CoherentHom A A' := ⟨b, Functor.conjFibreInv (D.relocalizeModuleSquare h b) hE mf,
-    Functor.isIso_conjFibreInv (D.relocalizeModuleSquare h b) hE mf mi⟩
+  let k : CoherentHom A A' := ⟨b, CategoryTheory.Functor.conjFibreInv (D.relocalizeModuleSquare h b) hE mf,
+    CategoryTheory.Functor.isIso_conjFibreInv (D.relocalizeModuleSquare h b) hE mf mi⟩
   refine ⟨k, coherentHom_eq_of_heq rfl (heq_of_eq ?_)⟩
   exact (D.relocalizeCoherentHom_fibre h k).trans
-    (Functor.conjFibre_conjFibreInv (D.relocalizeModuleSquare h b) hE mf)
+    (CategoryTheory.Functor.conjFibre_conjFibreInv (D.relocalizeModuleSquare h b) hE mf)
 
 /-! ### The functor -/
 
 /-- **The functor `Coh_{X/Y} ⥤ Coh_{Λ_h X/Λ_h Y}`**, lying over `Over.map h`. -/
 def relocalizeCoherentFunctor :
-    @Functor (CoherentObject D) D.categoryData.category (CoherentObject (D.relocalize h))
+    @CategoryTheory.Functor (CoherentObject D) D.categoryData.category (CoherentObject (D.relocalize h))
       (D.relocalize h).categoryData.category :=
   letI : Category.{u + 1} (CoherentObject D) := D.categoryData.category
   letI : Category.{u + 1} (CoherentObject (D.relocalize h)) :=
@@ -403,7 +406,7 @@ theorem relocalizeCoherentFunctor_full :
 omit h D in
 /-- The isomorphism of base changes induced by an isomorphism of test schemes. -/
 @[simps]
-def relativeMapIso {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+def relativeMapIso {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (D' : CoherentSituation B S hS) {T T' : SchemesOver D'.Y} (e : T ≅ T') :
     D'.space T ≅ D'.space T' where
   hom := D'.relativeMap e.hom
@@ -413,7 +416,7 @@ def relativeMapIso {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- The chart of `Λ_h Y` underlying a test scheme over `Λ_h Y`. -/
 abbrev relocalizedChart (T' : SchemesOver (D.relocalize h).Y) :
-    CostructuredArrow yoneda ((OverShriek.relocalizePresheafFunctor h).obj D.Y.obj) :=
+    CostructuredArrow yoneda ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj D.Y.obj) :=
   CostructuredArrow.mk T'.hom.hom
 
 /-- **The test scheme over `Y` whose extension is a given test scheme over `Λ_h Y`.** -/
@@ -500,13 +503,13 @@ theorem isPullback_relocalizeSpaceIso_hom (T : SchemesOver D.Y) :
 /-- The module `AlgebraicGeometry.Space.CoherentSituation.descendModule₁` is of finite
 presentation. -/
 theorem isFinitePresentationOnSite_descendModule₁ :
-    (D.descendModule₁ h y).IsFinitePresentationOnSite :=
+    (SheafOfModules.IsFinitePresentationOnSite (D.descendModule₁ h y)) :=
   (modulePullbackStabilityOfFinitePresentation B S hS).finitePresentation _ _ y.finitePresentation
 
 /-- The module `AlgebraicGeometry.Space.CoherentSituation.descendModule₂` is of finite
 presentation. -/
 theorem isFinitePresentationOnSite_descendModule₂ :
-    (D.descendModule₂ h y).IsFinitePresentationOnSite :=
+    (SheafOfModules.IsFinitePresentationOnSite (D.descendModule₂ h y)) :=
   (modulePullbackStabilityOfFinitePresentation B S hS).finitePresentation _ _
     (D.isFinitePresentationOnSite_descendModule₁ h y)
 
@@ -598,10 +601,10 @@ end Descend
 omit h D in
 /-- A morphism of a category fibred in groupoids lying over an isomorphism is an isomorphism. -/
 theorem isIso_of_isFiberedInGroupoids_of_isIso_map {𝒮 : Type*} {𝒞 : Type*} [Category* 𝒮]
-    [Category* 𝒞] (p : 𝒮 ⥤ 𝒞) (hp : p.IsFiberedInGroupoids) {a b : 𝒮} (φ : a ⟶ b)
+    [Category* 𝒞] (p : 𝒮 ⥤ 𝒞) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {a b : 𝒮} (φ : a ⟶ b)
     [IsIso (p.map φ)] : IsIso φ := by
   have : p.IsStronglyCartesian (p.map φ) φ :=
-    Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift hp (p.map φ) φ
+    CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift hp (p.map φ) φ
   exact Functor.IsStronglyCartesian.isIso_of_base_isIso p (p.map φ) φ
 
 /-- **The transport functor is an equivalence over the site of `S`**: it is fully faithful, lies
@@ -611,14 +614,14 @@ theorem nonempty_isEquivalenceOver_relocalizeCoherentFunctor :
     letI : Category.{u + 1} (CoherentObject D) := D.categoryData.category
     letI : Category.{u + 1} (CoherentObject (D.relocalize h)) :=
       (D.relocalize h).categoryData.category
-    Nonempty (IsEquivalenceOver (coherentSiteProjection D.categoryData ⋙ Over.map h)
+    Nonempty (CategoryTheory.IsEquivalenceOver (coherentSiteProjection D.categoryData ⋙ Over.map h)
       (coherentSiteProjection (D.relocalize h).categoryData) (D.relocalizeCoherentFunctor h)) := by
   let : Category.{u + 1} (CoherentObject D) := D.categoryData.category
   let : Category.{u + 1} (CoherentObject (D.relocalize h)) :=
     (D.relocalize h).categoryData.category
   have : (D.relocalizeCoherentFunctor h).Full := D.relocalizeCoherentFunctor_full h
   have : (D.relocalizeCoherentFunctor h).Faithful := D.relocalizeCoherentFunctor_faithful h
-  refine nonempty_isEquivalenceOver_of_forall_verticalObjPreimage _ _ _
+  refine CategoryTheory.nonempty_isEquivalenceOver_of_forall_verticalObjPreimage _ _ _
     (D.relocalizeCoherentFunctor_comp_projection h) fun y => ?_
   let φ : y ⟶ (D.relocalizeCoherentFunctor h).obj (D.descendObject h y) := D.descendHom h y
   have hφ : (coherentSiteProjection (D.relocalize h).categoryData).map φ =
@@ -688,13 +691,13 @@ The reduction is the lower-shriek extension along `S ⟶ Spec ℤ`
 reduction over `Spec ℤ` of
 `AlgebraicGeometry.Space.isAlgebraicStack_overIntegers_of_artinInputs`, whose size condition [-1]
 is `AlgebraicGeometry.Space.CoherentSituation.isSizeBounded_coherentCFG_overIntegers`. -/
-theorem isAlgebraicStack_of_artinInputs_overIntegers.{w} {B : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem isAlgebraicStack_of_artinInputs_overIntegers.{w} {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} (D : CoherentSituation B S hS) (hsep : IsSeparated B S hS D.f.hom)
-    (hdiag : ∀ D : CoherentSituation B (⊤_ Scheme.{u}) B.contains_terminal,
+    (hdiag : ∀ D : CoherentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal,
       Stack.HasRepresentableDiagonal B _ B.contains_terminal D.coherentCFG)
-    (hinputs : ∀ (V₀ : BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal),
-      LocallyOfFinitePresentation (B.inclusion.map V₀.hom) → IsCoproductOfAffines V₀ →
-      ∀ (D₀ : CoherentSituation B (⊤_ Scheme.{u}) B.contains_terminal),
+    (hinputs : ∀ (V₀ : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal),
+      AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map V₀.hom) → IsCoproductOfAffines V₀ →
+      ∀ (D₀ : CoherentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal),
         D₀.Y = (schemeSpaceFunctor B _ B.contains_terminal).obj V₀ →
         IsSeparated B _ B.contains_terminal D₀.f.hom →
         Stack.HasFiniteDimensionalTangentSpaces B _ B.contains_terminal D₀.coherentCFG ∧
@@ -714,3 +717,4 @@ theorem isAlgebraicStack_of_artinInputs_overIntegers.{w} {B : BigFppfSite.{u}} {
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

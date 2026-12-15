@@ -66,7 +66,7 @@ section InverseImageIdealChain
 
 universe w w' v u v' u'
 
-open CategoryTheory AlgebraicGeometry.SheafOfModules
+open _root_.CategoryTheory AlgebraicGeometry.SheafOfModules
 open Stacks.Sites.Conormal
 
 
@@ -94,11 +94,11 @@ lemma moduleSheafFunctor_map_inverseImageIdealChain
     (DD : PresheafOfModulesOfCommRing.Derivation' ((SheafOfModules.restrictScalars
           (presentationRingHom.{max u' v' w', v', u'} K φ)).obj
         ((directImageCommModules.{w, w', v, u, v', u'} f B).obj M)).val b.hom)
-    (hp : (Sheaf.moduleSheafFunctor
+    (hp : (CategoryTheory.Sheaf.moduleSheafFunctor
             (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map p ≫
-          (Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map
+          (CategoryTheory.Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map
             (directImageRestrictScalarsIso f φ M).hom =
-      (Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map
           (SheafOfModules.kerIota (presentationModuleHom.{max u' v' w', v', u'} K
             (presentationRingHom.{max u' v' w', v', u'} K φ))) ≫
         derivationSheafHom b
@@ -106,11 +106,11 @@ lemma moduleSheafFunctor_map_inverseImageIdealChain
             ((SheafOfModules.restrictScalars
               (inverseImagePresentationRingHom.{w, w', v, u, v', u'} f φ)).obj M))
           (DD.postcomp (directImageRestrictScalarsIso f φ M).hom.val)) :
-    (Sheaf.moduleSheafFunctor
+    (CategoryTheory.Sheaf.moduleSheafFunctor
           (SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} (f.inverseImageRing.obj A))).map
         (inverseImageIdealTransportEquiv f φ M (inverseImageIdealAdjunctionEquiv f φ M
           (conormalIdealDirectImageRestrictEquiv f φ M p))) =
-      (Sheaf.moduleSheafFunctor
+      (CategoryTheory.Sheaf.moduleSheafFunctor
             (SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} (f.inverseImageRing.obj A))).map
           (SheafOfModules.kerIota (presentationModuleHom.{max u v w, v, u} J
             (inverseImagePresentationRingHom.{w, w', v, u, v', u'} f φ))) ≫
@@ -145,7 +145,7 @@ section NaiveCotangentZeroSections
 
 universe uu vv ww
 
-open CategoryTheory AlgebraicGeometry.SheafOfModules Stacks.Sites.FreeAlgebra
+open _root_.CategoryTheory AlgebraicGeometry.SheafOfModules Stacks.Sites.FreeAlgebra
 open Stacks.Sites.Conormal
 
 variable {C : Type uu} [Category.{vv} C] (J : GrothendieckTopology C)
@@ -351,7 +351,7 @@ section ComplexPlumbing
 
 universe uu vv ww zz
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry.SheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits AlgebraicGeometry.SheafOfModules
 
 variable {C : Type uu} [Category.{vv} C] (J : GrothendieckTopology C)
   [HasWeakSheafify J CommRingCat.{ww}]
@@ -415,11 +415,11 @@ section InverseImageNaiveCotangentComplex
 
 universe u v w u' v' w'
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry.SheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits AlgebraicGeometry.SheafOfModules
 open Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
 open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.ToposPullback
 open Stacks.Sheaves.ToposPushforward
-open CategoryTheory.Sheaf (inverseImageTargetModules)
+open _root_.Stacks.CategoryTheory.Sheaf (inverseImageTargetModules)
 
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]

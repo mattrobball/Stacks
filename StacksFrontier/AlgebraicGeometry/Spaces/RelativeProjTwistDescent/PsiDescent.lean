@@ -63,11 +63,12 @@ free morphisms take the composite of `representedSpaceMap_comp` in the full subc
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u m
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
 
@@ -203,9 +204,9 @@ private theorem comp_eq_of_chart_contractions {C : Type*} [Category C]
     (hcoh : m1 ≫ c1 ≫ t ≫ c2 ≫ c3 = d1 ≫ t'' ≫ d3)
     (hn1 : x2 ≫ d1 = e1 ≫ t1) (ha1 : x1 ≫ e1 = g1 ≫ g2 ≫ as)
     (hn2 : d3 ≫ x3 = t2 ≫ d4) (htt : as ≫ t1 ≫ t'' ≫ t2 = tt) :
-    comp₂ x1 (comp₂ x2 (comp₂ m1 (comp₂ c1 (comp₂ t (comp₂ c2 (comp₂ c3 x3)))))) =
-      comp₂ g1 (comp₂ g2 (comp₂ tt d4)) := by
-  simp only [comp₂_eq]
+    CategoryTheory.comp₂ x1 (CategoryTheory.comp₂ x2 (CategoryTheory.comp₂ m1 (CategoryTheory.comp₂ c1 (CategoryTheory.comp₂ t (CategoryTheory.comp₂ c2 (CategoryTheory.comp₂ c3 x3)))))) =
+      CategoryTheory.comp₂ g1 (CategoryTheory.comp₂ g2 (CategoryTheory.comp₂ tt d4)) := by
+  simp only [CategoryTheory.comp₂_eq]
   subst htt
   rw [reassoc_of% hcoh, reassoc_of% hn1, reassoc_of% ha1, hn2]
   simp only [Category.assoc]
@@ -218,19 +219,19 @@ theorem modulePullback_map_comp_modulePullbackCompIso_eq_of_squares
     (pu : U ⟶ X) (fR : W ⟶ R) (k : R ⟶ U) (pr : R ⟶ X) (hc : c ≫ π = fU ≫ pu)
     (e : y ≫ fU = fR ≫ k) (hk : k ≫ pu = pr) (ht : (y ≫ c) ≫ π = fR ≫ pr)
     (M : Modules.{u, u} B S hS X.obj X.property) :
-    comp₂ ((modulePullback B S hS y).map ((modulePullbackCompIso B S hS c π).hom.app M))
-      (comp₂ ((modulePullback B S hS y).map (pullbackTransport M hc))
-        (comp₂ ((modulePullback B S hS y).map ((modulePullbackCompIso B S hS fU pu).inv.app M))
-          (comp₂ ((modulePullbackCompIso B S hS y fU).hom.app ((modulePullback B S hS pu).obj M))
-            (comp₂ (pullbackTransport ((modulePullback B S hS pu).obj M) e)
-              (comp₂ ((modulePullbackCompIso B S hS fR k).inv.app
+    CategoryTheory.comp₂ ((modulePullback B S hS y).map ((modulePullbackCompIso B S hS c π).hom.app M))
+      (CategoryTheory.comp₂ ((modulePullback B S hS y).map (pullbackTransport M hc))
+        (CategoryTheory.comp₂ ((modulePullback B S hS y).map ((modulePullbackCompIso B S hS fU pu).inv.app M))
+          (CategoryTheory.comp₂ ((modulePullbackCompIso B S hS y fU).hom.app ((modulePullback B S hS pu).obj M))
+            (CategoryTheory.comp₂ (pullbackTransport ((modulePullback B S hS pu).obj M) e)
+              (CategoryTheory.comp₂ ((modulePullbackCompIso B S hS fR k).inv.app
                   ((modulePullback B S hS pu).obj M))
-                (comp₂ ((modulePullback B S hS fR).map
+                (CategoryTheory.comp₂ ((modulePullback B S hS fR).map
                     ((modulePullbackCompIso B S hS k pu).hom.app M))
                   ((modulePullback B S hS fR).map (pullbackTransport M hk)))))))) =
-    comp₂ ((modulePullbackCompIso B S hS y c).hom.app ((modulePullback B S hS π).obj M))
-      (comp₂ ((modulePullbackCompIso B S hS (y ≫ c) π).hom.app M)
-        (comp₂ (pullbackTransport M ht) ((modulePullbackCompIso B S hS fR pr).inv.app M))) := by
+    CategoryTheory.comp₂ ((modulePullbackCompIso B S hS y c).hom.app ((modulePullback B S hS π).obj M))
+      (CategoryTheory.comp₂ ((modulePullbackCompIso B S hS (y ≫ c) π).hom.app M)
+        (CategoryTheory.comp₂ (pullbackTransport M ht) ((modulePullbackCompIso B S hS fR pr).inv.app M))) := by
   have e' : y ≫ fU ≫ pu = fR ≫ k ≫ pu := by rw [← Category.assoc, e, Category.assoc]
   have htt : pullbackTransport M (Category.assoc y c π) ≫
       pullbackTransport M (congrArg (y ≫ ·) hc : y ≫ c ≫ π = y ≫ fU ≫ pu) ≫
@@ -415,9 +416,9 @@ private theorem comp_eq_of_represented_readings {D : Type*} [Category D]
     (h1 : r1 ≫ c2 = a ≫ b ≫ φ1) (h2 : c2 ≫ φ2 = t ≫ c3) (h3 : r2 ≫ c3 = α ≫ b2 ≫ ψ)
     (h3' : ψ ≫ φ3 = 𝟙 _) (h3'' : r2i ≫ r2 = 𝟙 _) (h4 : β ≫ γ = b2 ≫ φ4)
     (hrep : r1 ≫ t ≫ r2i = c ≫ p ≫ ci) :
-    comp₂ a (comp₂ b (comp₂ φ1 (comp₂ φ2 (comp₂ φ3 φ4)))) =
-      comp₂ c (comp₂ p (comp₂ ci (comp₂ α (comp₂ β γ)))) := by
-  simp only [comp₂_eq]
+    CategoryTheory.comp₂ a (CategoryTheory.comp₂ b (CategoryTheory.comp₂ φ1 (CategoryTheory.comp₂ φ2 (CategoryTheory.comp₂ φ3 φ4)))) =
+      CategoryTheory.comp₂ c (CategoryTheory.comp₂ p (CategoryTheory.comp₂ ci (CategoryTheory.comp₂ α (CategoryTheory.comp₂ β γ)))) := by
+  simp only [CategoryTheory.comp₂_eq]
   have k1 : c3 ≫ φ3 = r2i ≫ α ≫ b2 := by
     calc c3 ≫ φ3 = (r2i ≫ r2) ≫ c3 ≫ φ3 := by rw [h3'', Category.id_comp]
       _ = r2i ≫ α ≫ b2 := by
@@ -442,32 +443,32 @@ theorem modulePullback_map_modulePullbackRepresentedQuasicoherentIso_comp_chain
     (NR : (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B S hS).obj R).ringCatSheaf).FullSubcategory)
     (pc : quasicoherentPullbackObj B S hS k NU ⟶ NR) :
-    comp₂ ((modulePullback B S hS (representedSpaceMap B S hS y)).map
+    CategoryTheory.comp₂ ((modulePullback B S hS (representedSpaceMap B S hS y)).map
         (modulePullbackRepresentedQuasicoherentIso B S hS fU NU).hom)
-      (comp₂ (modulePullbackRepresentedQuasicoherentIso B S hS y
+      (CategoryTheory.comp₂ (modulePullbackRepresentedQuasicoherentIso B S hS y
           (quasicoherentPullbackObj B S hS fU NU)).hom
-        (comp₂ ((representedQuasicoherentSchemeEquivalence B S hS W).functor.map
+        (CategoryTheory.comp₂ ((representedQuasicoherentSchemeEquivalence B S hS W).functor.map
           (quasicoherentPullbackCompIso B S hS y fU NU).hom).hom
-          (comp₂ ((representedQuasicoherentSchemeEquivalence B S hS W).functor.map
+          (CategoryTheory.comp₂ ((representedQuasicoherentSchemeEquivalence B S hS W).functor.map
             (eqToHom (congrArg (fun g => quasicoherentPullbackObj B S hS g NU) e :
               quasicoherentPullbackObj B S hS (y ≫ fU) NU =
                 quasicoherentPullbackObj B S hS (fR ≫ k) NU))).hom
-            (comp₂ ((representedQuasicoherentSchemeEquivalence B S hS W).functor.map
+            (CategoryTheory.comp₂ ((representedQuasicoherentSchemeEquivalence B S hS W).functor.map
               (quasicoherentPullbackCompIso B S hS fR k NU).inv).hom
               ((representedQuasicoherentSchemeEquivalence B S hS W).functor.map
                 (quasicoherentPullbackMap B S hS fR pc)).hom)))) =
-    comp₂ ((modulePullbackCompIso B S hS (representedSpaceMap B S hS y)
+    CategoryTheory.comp₂ ((modulePullbackCompIso B S hS (representedSpaceMap B S hS y)
           (representedSpaceMap B S hS fU)).hom.app
           ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj NU).obj)
-      (comp₂ (pullbackTransport (T := ⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩)
+      (CategoryTheory.comp₂ (pullbackTransport (T := ⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩)
           (X := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
           ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj NU).obj e')
-        (comp₂ ((modulePullbackCompIso B S hS (representedSpaceMap B S hS fR)
+        (CategoryTheory.comp₂ ((modulePullbackCompIso B S hS (representedSpaceMap B S hS fR)
           (representedSpaceMap B S hS k)).inv.app
           ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj NU).obj)
-          (comp₂ ((modulePullback B S hS (representedSpaceMap B S hS fR)).map
+          (CategoryTheory.comp₂ ((modulePullback B S hS (representedSpaceMap B S hS fR)).map
             (modulePullbackRepresentedQuasicoherentIso B S hS k NU).hom)
-            (comp₂ ((modulePullback B S hS (representedSpaceMap B S hS fR)).map
+            (CategoryTheory.comp₂ ((modulePullback B S hS (representedSpaceMap B S hS fR)).map
               ((representedQuasicoherentSchemeEquivalence B S hS R).functor.map pc).hom)
               (modulePullbackRepresentedQuasicoherentIso B S hS fR NR).hom)))) :=
   comp_eq_of_represented_readings _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
@@ -485,3 +486,4 @@ end RepresentedChart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

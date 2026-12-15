@@ -75,11 +75,13 @@ what lets its naturality lemma be applied to it.
 * [Stacks Project, Tag 099B](https://stacks.math.columbia.edu/tag/099B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -88,7 +90,7 @@ attribute [local instance] HasDerivedCategory.standard
 variable (X : RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  {r : ℕ} (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  {r : ℕ} (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-! ### The two towers -/
 
@@ -244,7 +246,7 @@ with its input `hdual`, clause 3 of [Stacks, Tag 08JJ] at the Koszul complexes, 
 `AlgebraicGeometry.RingedSite.isIso_derivedTensorDualToSheafHom_koszulPowerSystem`. -/
 theorem isDerivedLimit_tensorDerivedDualSystem_koszulPowerSystem_completionFunctor
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
-    IsDerivedLimit (tensorDerivedDualSystem X T (koszulPowerSystem X f ⋙ DerivedCategory.Q) K)
+    CategoryTheory.Pretriangulated.IsDerivedLimit (tensorDerivedDualSystem X T (koszulPowerSystem X f ⋙ DerivedCategory.Q) K)
       ((completionFunctor X f).obj K) :=
   isDerivedLimit_tensorDerivedDualSystem_koszulPowerSystem X T f K
     (isIso_derivedTensorDualToSheafHom_koszulPowerSystem X T K f)
@@ -260,9 +262,9 @@ along `AlgebraicGeometry.RingedSite.koszulNaiveDualSystemIso`, whiskered with th
 product by `K`. -/
 theorem isDerivedLimit_tensorKoszulNaiveDualSystem_koszulPowerSystem
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
-    IsDerivedLimit (koszulNaiveDualSystem X f ⋙ DerivedCategory.Q ⋙ T.tensor.obj K)
+    CategoryTheory.Pretriangulated.IsDerivedLimit (koszulNaiveDualSystem X f ⋙ DerivedCategory.Q ⋙ T.tensor.obj K)
       ((completionFunctor X f).obj K) :=
-  IsDerivedLimit.of_iso
+  CategoryTheory.Pretriangulated.IsDerivedLimit.of_iso
     (Functor.isoWhiskerRight (koszulNaiveDualSystemIso X f) (T.tensor.obj K))
     (isDerivedLimit_tensorDerivedDualSystem_koszulPowerSystem_completionFunctor X f T K)
 
@@ -271,3 +273,4 @@ end Formula
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

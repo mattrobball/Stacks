@@ -62,9 +62,10 @@ below the cutoff, which bounds every `ν γ`: a contradiction with their cofinal
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 open TopologicalRing.TautUnboundedStages
 
 namespace AlgebraicGeometry.FormalSpace
@@ -103,7 +104,7 @@ theorem mk_pi_lt_of_isStrongPrelimit {κ : Cardinal.{u}} (hκ : Cardinal.IsStron
         (hβ.trans_le (Ordinal.cof_ord_le κ))) hℵ)
 
 /-- The spectrum of `ℤ`, placed in universe `u`, has size at most `ℵ₀`. -/
-theorem size_Spec_uliftInt_le : (Spec (CommRingCat.of (ULift.{u} ℤ))).size ≤ ℵ₀ := by
+theorem size_Spec_uliftInt_le : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of (ULift.{u} ℤ)))) ≤ ℵ₀ := by
   rw [Scheme.size_Spec]
   exact max_le le_rfl Cardinal.mk_le_aleph0
 
@@ -124,19 +125,19 @@ theorem exists_sheafifiedYoneda_comp_eq_formalSpectrumInclusion {S : Scheme.{u}}
     (D : QuotientSystem B S hS A) {ι : Type u}
     (I : ι → { J : Ideal A // TopologicalRing.IsWeakIdealOfDefinition J }) {μ : Cardinal.{u}}
     (hμ : μ < B.cutoff) (hι : #ι ≤ μ)
-    (hI : ∀ γ, (Spec (CommRingCat.of (A ⧸ (I γ).val))).size ≤ μ) :
+    (hI : ∀ γ, (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of (A ⧸ (I γ).val)))) ≤ μ) :
     ∃ (T : BigFppfOver B S hS)
       (j : ∀ γ, (BigAffineFppf.inclusion B S hS).obj (D.stage (I γ)) ⟶ T)
-      (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ formalSpectrum D),
-      ∀ γ, (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (j γ) ≫ g =
+      (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ formalSpectrum D),
+      ∀ γ, (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (j γ) ≫ g =
         formalSpectrumInclusion D (OrderDual.toDual (I γ)) := by
   let X : ι → BigFppfOver B S hS := fun γ => (BigAffineFppf.inclusion B S hS).obj (D.stage (I γ))
   obtain ⟨T, j, -, -, -, -, ⟨hcol⟩⟩ :=
     BigFppfOver.exists_isColimitUliftYoneda_of_size_le B S hS X hμ hι hI
-  let Ψ := Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)
+  let Ψ := CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)
   let g' := Cofan.IsColimit.desc hcol fun γ =>
     Ψ.inv.app (X γ) ≫ formalSpectrumInclusion D (OrderDual.toDual (I γ))
-  let G := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let G := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let g : G.obj T ⟶ formalSpectrum D := Ψ.hom.app T ≫ g'
   refine ⟨T, j, g, fun γ => ?_⟩
   have hn : G.map (j γ) ≫ Ψ.hom.app T =
@@ -158,20 +159,20 @@ theorem card_quotient_closure_le_of_isPullback {S : Scheme.{u}} {hS : B.Contains
     {hA : TopologicalRing.IsWeaklyAdmissible A} (hC : TopologicalRing.IsWeaklyAdmissible C)
     {D : QuotientSystem B S hS A} {E : QuotientSystem B S hS C} {f : ContinuousHom D E}
     (htaut : RingHom.IsTaut f.toRingHom) {T a : BigFppfOver B S hS}
-    {g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ formalSpectrum D}
+    {g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ formalSpectrum D}
     {snd : a ⟶ T}
-    {fst : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj a ⟶ formalSpectrum E}
-    (hpb : IsPullback fst ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map snd)
+    {fst : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj a ⟶ formalSpectrum E}
+    (hpb : IsPullback fst ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map snd)
       (formalSpectrumMap hA f) g)
     (J : { J : Ideal A // TopologicalRing.IsWeakIdealOfDefinition J })
     {j : (BigAffineFppf.inclusion B S hS).obj (D.stage J) ⟶ T}
-    (hj : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map j ≫ g =
+    (hj : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map j ≫ g =
       formalSpectrumInclusion D (OrderDual.toDual J)) :
     #(C ⧸ (J.val.map f.toRingHom).closure) ≤
       max (2 ^ #((BigFppfOver.toScheme B S hS).obj a))
-        ((BigFppfOver.toScheme B S hS).obj a).size := by
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj a)) := by
   obtain ⟨K, hK, hIK, -⟩ := isPullback_formalSpectrumMap_stage_of_isTaut B S hS hA hC D E f htaut J
-  let G := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let G := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let u := formalSpectrumInclusion E (OrderDual.toDual K)
   have w : u ≫ formalSpectrumMap hA f =
       G.map ((BigAffineFppf.inclusion B S hS).map (f.stageMap J K hIK) ≫ j) ≫ g := by
@@ -189,7 +190,7 @@ theorem card_quotient_closure_le_of_isPullback {S : Scheme.{u}} {hS : B.Contains
     dsimp only [BigFppfOver.toScheme]
     infer_instance
   refine le_trans ?_ (Scheme.size_le_of_mono ((BigFppfOver.toScheme B S hS).map m))
-  change #(C ⧸ (J.val.map f.toRingHom).closure) ≤ (Spec (CommRingCat.of (C ⧸ K.val))).size
+  change #(C ⧸ (J.val.map f.toRingHom).closure) ≤ (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of (C ⧸ K.val))))
   rw [Scheme.size_Spec, hK]
   exact le_max_right _ _
 
@@ -207,7 +208,7 @@ theorem exists_isTaut_not_relativelyRepresentable_of_cof_lt
       (_ : TopologicalRing.IsWeaklyAdmissible C) (D : QuotientSystem B S hS A)
       (E : QuotientSystem B S hS C) (f : ContinuousHom D E),
       RingHom.IsTaut f.toRingHom ∧
-        ¬ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
+        ¬ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
           (formalSpectrumMap hA f) := by
   classical
   set c := B.cutoff.ord.cof
@@ -223,7 +224,7 @@ theorem exists_isTaut_not_relativelyRepresentable_of_cof_lt
   obtain ⟨A, _, _, _, _, C, _, _, _, _, φ, Iγ, hA, hC, hφc, htaut, hI, hIopen, hAle, hKopen,
     hVle, hCle⟩ := exists_isTaut_card_stage ι V
   have hμ : max #ι ℵ₀ < B.cutoff := max_lt (hι.trans_lt hsing) B.aleph0_lt_cutoff
-  have hstage : ∀ γ, #(Stage ι γ) < B.cutoff := fun γ => (card_stage_le ι γ).trans_lt hμ
+  have hstage : ∀ γ, #(TopologicalRing.TautUnboundedStages.Stage ι γ) < B.cutoff := fun γ => (card_stage_le ι γ).trans_lt hμ
   have hCγ : ∀ γ, #(C ⧸ ((Iγ γ).map φ).closure) < B.cutoff := fun γ =>
     (hCle γ).trans_lt (Cardinal.mul_lt_of_lt B.aleph0_lt_cutoff.le (hstage γ)
       (mk_pi_lt_of_isStrongPrelimit B.cutoff_isStrongPrelimit B.aleph0_lt_cutoff
@@ -267,11 +268,11 @@ private theorem not_tfae_of_isTaut_of_not_relativelyRepresentable {S : Scheme.{u
     [IsLinearTopology C C] {hA : TopologicalRing.IsWeaklyAdmissible A}
     {D : QuotientSystem B S hS A} {E : QuotientSystem B S hS C} {f : ContinuousHom D E}
     (htaut : RingHom.IsTaut f.toRingHom)
-    (hnot : ¬ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
+    (hnot : ¬ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
       (formalSpectrumMap hA f)) :
     ¬ List.TFAE
       [Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (formalSpectrumMap hA f).hom,
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
           (formalSpectrumMap hA f),
         RingHom.IsTaut f.toRingHom] :=
   fun h => hnot ((h.out 3 2).mp htaut)
@@ -296,7 +297,7 @@ theorem exists_not_tfae_formalSpectrumMap_of_cof_lt (hsing : B.cutoff.ord.cof < 
       (E : QuotientSystem B S hS C) (f : ContinuousHom D E),
       ¬ List.TFAE
         [Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (formalSpectrumMap hA f).hom,
-          (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
+          (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
             (formalSpectrumMap hA f),
           RingHom.IsTaut f.toRingHom] := by
   obtain ⟨S, hS, A, _, _, _, _, C, _, _, _, _, hA, hC, D, E, f, htaut, hnot⟩ :=
@@ -325,7 +326,7 @@ theorem forall_formalSpectrumMap_tfae_iff_cutoff_isRegular :
       (D : QuotientSystem B S hS A) (E : QuotientSystem B S hS C) (f : ContinuousHom D E),
       List.TFAE
         [Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (formalSpectrumMap hA f).hom,
-          (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
+          (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
             (formalSpectrumMap hA f),
           RingHom.IsTaut f.toRingHom]) ↔ B.cutoff.IsRegular := by
   refine ⟨fun h => ⟨B.aleph0_lt_cutoff.le, ?_⟩, fun hreg S hS A _ _ _ _ C _ _ _ _ hA hC D E f =>
@@ -356,12 +357,12 @@ theorem exists_bigFppfSite_isTaut_not_relativelyRepresentable :
       (_ : TopologicalRing.IsWeaklyAdmissible C) (D : QuotientSystem B S hS A)
       (E : QuotientSystem B S hS C) (f : ContinuousHom D E),
       RingHom.IsTaut f.toRingHom ∧
-        ¬ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
+        ¬ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
           (formalSpectrumMap hA f) ∧
         ¬ List.TFAE
           [Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS
               (formalSpectrumMap hA f).hom,
-            (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
+            (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable
               (formalSpectrumMap hA f),
             RingHom.IsTaut f.toRingHom] := by
   obtain ⟨B, hcut, -⟩ := BigFppfSite.exists_cutoff_eq singularCutoff.{u}
@@ -381,3 +382,4 @@ theorem exists_bigFppfSite_isTaut_not_relativelyRepresentable :
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

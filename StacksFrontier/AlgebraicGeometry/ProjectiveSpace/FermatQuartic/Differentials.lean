@@ -21,13 +21,15 @@ over `k` (which holds when `2` is invertible in `k`), then `H⁰(X, Ω_{X/k}) = 
 * [Stacks Project, Tag 0D1R](https://stacks.math.columbia.edu/tag/0D1R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.FermatQuartic
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k]
 
@@ -42,3 +44,4 @@ theorem subsingleton_unit_hom_relativeDifferentials_of_smooth
 end AlgebraicGeometry.FermatQuartic
 
 end
+end Stacks

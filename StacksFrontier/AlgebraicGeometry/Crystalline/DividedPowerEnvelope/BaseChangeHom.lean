@@ -33,13 +33,14 @@ The `A`-algebra structure of an envelope is the one given by its structure map.
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 universe u
 
 namespace Crystalline
 
-open DividedPowers
+open _root_.DividedPowers
 
 section Def
 
@@ -421,9 +422,9 @@ noncomputable abbrev polynomialModelEnvelopeTensorX :=
 theorem envelopeBaseChangePairMap_model_variable (w : W) :
     (envelopeBaseChangePairMap φ hφ (map_polynomialModelIdeal_X_le φ hφ W)
       (polynomialModelEnvelopeX W) (polynomialModelEnvelopeTensorX (A₁ := A₁) W)).toRingHom
-        (dividedPowerPolynomialVariable A w) = dividedPowerPolynomialVariable A₁ w := by
+        (DividedPowers.dividedPowerPolynomialVariable A w) = DividedPowers.dividedPowerPolynomialVariable A₁ w := by
   have h1 : (polynomialModelEnvelopeX (A := A) W).algebraMap.toRingHom (MvPolynomial.X w) =
-      dividedPowerPolynomialVariable A w :=
+      DividedPowers.dividedPowerPolynomialVariable A w :=
     polynomialModelMap_apply_x A _ _ w
   rw [← h1, envelopeBaseChangePairMap_algebraMap]
   exact polynomialModelMap_apply_x A₁ _ _ w
@@ -433,22 +434,22 @@ power monomials. -/
 theorem envelopeBaseChangePairMap_model_monomial (n : W →₀ ℕ) :
     (envelopeBaseChangePairMap φ hφ (map_polynomialModelIdeal_X_le φ hφ W)
       (polynomialModelEnvelopeX W) (polynomialModelEnvelopeTensorX (A₁ := A₁) W)).toRingHom
-        (dividedPowerPolynomialMonomial A n) = dividedPowerPolynomialMonomial A₁ n := by
+        (DividedPowers.dividedPowerPolynomialMonomial A n) = DividedPowers.dividedPowerPolynomialMonomial A₁ n := by
   set ψ := envelopeBaseChangePairMap φ hφ (map_polynomialModelIdeal_X_le φ hφ W)
       (polynomialModelEnvelopeX W) (polynomialModelEnvelopeTensorX (A₁ := A₁) W)
-  simp only [dividedPowerPolynomialMonomial, Finsupp.prod]
+  simp only [DividedPowers.dividedPowerPolynomialMonomial, Finsupp.prod]
   refine (map_prod ψ.toRingHom (fun w => (DividedPowerAlgebra.dp A (n w) (Finsupp.single w 1) :
     (polynomialModelEnvelopeX (A := A) W).object)) n.support).trans
     (Finset.prod_congr rfl fun w _ => ?_)
-  have hv := variable_mem_polynomialIdeal A w
+  have hv := DividedPowers.variable_mem_polynomialIdeal A w
   have h := ψ.dpow_comp (n := n w) _ hv
   rw [envelopeBaseChangePairMap_model_variable] at h
-  change (setIndexedDividedPowerPolynomialDividedPowers A₁ W).dpow (n w)
-        (dividedPowerPolynomialVariable A₁ w) = ψ.toRingHom
-      ((setIndexedDividedPowerPolynomialDividedPowers A W).dpow (n w)
-        (dividedPowerPolynomialVariable A w)) at h
-  rw [setIndexedDividedPowerPolynomialDividedPowers_dpow_variable,
-    setIndexedDividedPowerPolynomialDividedPowers_dpow_variable] at h
+  change (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers A₁ W).dpow (n w)
+        (DividedPowers.dividedPowerPolynomialVariable A₁ w) = ψ.toRingHom
+      ((DividedPowers.setIndexedDividedPowerPolynomialDividedPowers A W).dpow (n w)
+        (DividedPowers.dividedPowerPolynomialVariable A w)) at h
+  rw [DividedPowers.setIndexedDividedPowerPolynomialDividedPowers_dpow_variable,
+    DividedPowers.setIndexedDividedPowerPolynomialDividedPowers_dpow_variable] at h
   exact h.symm
 
 /-- **The divided power polynomial algebra commutes with base change**: the base change map
@@ -492,7 +493,7 @@ theorem bijective_envelopeBaseChangeHom_model :
     rw [LinearEquiv.coe_toLinearMap, Module.Basis.equiv_apply, Module.Basis.baseChange_apply,
       Equiv.refl_apply, DividedPowers.dividedPowerPolynomialMonomialBasis_apply]
     refine (envelopeBaseChangeHom_tmul φ hφ _ E E₁ 1 (b n)).trans ?_
-    rw [map_one, one_mul, show b n = dividedPowerPolynomialMonomial A n from
+    rw [map_one, one_mul, show b n = DividedPowers.dividedPowerPolynomialMonomial A n from
       DividedPowers.dividedPowerPolynomialMonomialBasis_apply A n]
     exact envelopeBaseChangePairMap_model_monomial φ hφ W n
   change Function.Bijective Φl
@@ -502,3 +503,4 @@ theorem bijective_envelopeBaseChangeHom_model :
 end Model
 
 end Crystalline
+end Stacks

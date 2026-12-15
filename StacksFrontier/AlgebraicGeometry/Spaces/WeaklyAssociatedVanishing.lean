@@ -32,17 +32,19 @@ so two germs are compared on a common refinement.
 * [Stacks Project, Tag 0CU0](https://stacks.math.columbia.edu/tag/0CU0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The sections of a zero `𝒪_X`-module over any étale chart form a subsingleton. -/
 theorem subsingleton_sections_of_isZero
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) {F : Modules.{u, m} B S hS X.obj X.property} (hF : IsZero F)
     (U : (SmallEtale B S hS X.obj)ᵒᵖ) : Subsingleton (F.val.obj U) :=
   AddCommGrpCat.subsingleton_of_isZero
@@ -52,7 +54,7 @@ theorem subsingleton_sections_of_isZero
 
 /-- The support of the abelian sheaf underlying a zero `𝒪_X`-module is empty. -/
 private theorem supportOfSheaf_eq_empty_of_isZero
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) {F : Modules.{u, m} B S hS X.obj X.property} (hF : IsZero F) :
     supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj F) = ∅ := by
   apply Set.eq_empty_of_forall_notMem
@@ -72,7 +74,7 @@ private theorem supportOfSheaf_eq_empty_of_isZero
 zero `𝒪_X`-module on an algebraic space has empty set of weakly associated points. -/
 @[stacks 0CU0 "a zero module has no weakly associated points"]
 theorem weaklyAssociatedPoints_eq_empty_of_isZero
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (F : Modules.{u, m} B S hS X.obj X.property) (hF : IsZero F) :
     weaklyAssociatedPoints B S hS X F = ∅ :=
   Set.eq_empty_of_subset_empty (supportOfSheaf_eq_empty_of_isZero B S hS X hF ▸
@@ -81,3 +83,4 @@ theorem weaklyAssociatedPoints_eq_empty_of_isZero
 end AlgebraicGeometry.Space
 
 end
+end Stacks

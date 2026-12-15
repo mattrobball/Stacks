@@ -121,13 +121,14 @@ spelling and the instances are passed by name where the two meet.
 * [Stacks Project, Tag 01SB](https://stacks.math.columbia.edu/tag/01SB)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.SheafOfModules (ringedSite)
 open Stacks.AlgebraicGeometry.DerivedAffinePushforward (derivedPushforwardOverRing
   derivedPushforwardOverRingCompRestrictScalarsIso derivedQuasicoherentPushforwardOverRing
@@ -143,8 +144,9 @@ attribute [local instance 10000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} (f : Y ⟶ X)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
 
 /-- `f₊ 𝒪_Y`, as a sheaf of commutative rings on the ringed site of the opens of `X`. -/
 abbrev pushforwardStructureSheafCommRing :
@@ -178,7 +180,7 @@ def derivedHomSheafObjIsoOfIsKInjective
   let := homSheaf_additive f
   have : IsIso ((derivedHomSheafUnit f).app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I)) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u,
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u,
       u + 1, u + 1, u + 1, u + 1, u + 1}
       ((RingedSpaceModuleAdjunction.homSheaf f.toRingCatSheafHom).mapHomotopyCategory
         (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh) (exists_isKInjective_quasiIso X)).2
@@ -256,7 +258,7 @@ def derivedSheafHomObjIsoDerivedInternalHomPushforward
 
 /-- **[Stacks, Tag 0AVX] for `f₊ 𝒪_Y[0]`**: for a finite pseudo-coherent morphism, `f₊ 𝒪_Y` in
 degree zero is a pseudo-coherent object of `D(𝒪_X)`. -/
-theorem isPseudoCoherent_pushforwardStructureComplex [IsFinite f] (hf : PseudoCoherent f) :
+theorem isPseudoCoherent_pushforwardStructureComplex [AlgebraicGeometry.IsFinite f] (hf : PseudoCoherent f) :
     RingedSpace.IsPseudoCoherent (X := X.toRingedSpace)
       (DerivedCategory.Q.obj (pushforwardStructureComplex f)) :=
   RingedSpace.IsPseudoCoherent.of_iso (X := X.toRingedSpace)
@@ -276,7 +278,7 @@ After restriction of scalars, `R ℰom(f₊ 𝒪_Y, K)` is `R ℰom_{𝒪_X}(f�
 `f₊ 𝒪_Y[0]` by `AlgebraicGeometry.derivedSheafHomObjIsoDerivedInternalHomPushforward`; its
 cohomology sheaves are quasi-coherent by part (1) of [Stacks, Tag 0A6H], and quasi-coherence
 descends along restriction of scalars for an affine morphism by [Stacks, Tag 01SB]. -/
-theorem isQuasicoherent_homology_derivedHomSheaf [IsFinite f] (hf : PseudoCoherent f)
+theorem isQuasicoherent_homology_derivedHomSheaf [AlgebraicGeometry.IsFinite f] (hf : PseudoCoherent f)
     (K : DerivedCategory (SheafOfModules.{u} X.ringCatSheaf))
     (hK : DerivedCategoryB.derivedCategoryBPlus
       (SheafOfModules.isQuasicoherent X.ringCatSheaf) K) (i : ℤ) :
@@ -307,12 +309,12 @@ theorem isQuasicoherent_homology_derivedHomSheaf [IsFinite f] (hf : PseudoCohere
         derivedSheafHomObjIsoDerivedInternalHomPushforward f I ≪≫
         ((derivedHomSheafRestrictionIso f).app _).symm ≪≫
         (derivedRestrictionOfScalars f).mapIso ((derivedHomSheaf f).mapIso eK.symm)) ≪≫
-    ((Stacks.AlgebraicGeometry.DerivedAffinePushforward.scalarRestriction
-      f).mapDerivedCategoryCompHomologyFunctorIso i).app _
+    ((CategoryTheory.Functor.mapDerivedCategoryCompHomologyFunctorIso (Stacks.AlgebraicGeometry.DerivedAffinePushforward.scalarRestriction
+      f) i)).app _
 
 section Yoneda
 
-variable [IsAffineHom f]
+variable [AlgebraicGeometry.IsAffineHom f]
   {a : quasiCoherentDerivedCategory X ⥤ quasiCoherentDerivedCategory Y}
   (adj : affineHomQuasiCoherentDerivedPushforward f ⊣ a)
 
@@ -382,7 +384,7 @@ end Yoneda
 
 section Finite
 
-variable [IsFinite f] {a : quasiCoherentDerivedCategory X ⥤ quasiCoherentDerivedCategory Y}
+variable [AlgebraicGeometry.IsFinite f] {a : quasiCoherentDerivedCategory X ⥤ quasiCoherentDerivedCategory Y}
   (adj : affineHomQuasiCoherentDerivedPushforward f ⊣ a)
 
 /-- **The transpose of the trace is an isomorphism** on `D_QCoh^+(𝒪_X)`, for `f` finite and
@@ -437,7 +439,7 @@ theorem isIso_pushforwardRightAdjointToDerivedInternalHom_of_pseudoCoherent
 /-- **The comparison map of [Stacks, Tag 0AX2] is an isomorphism** for `f` finite, `X` locally
 Noetherian and `K` in `D_QCoh^+(𝒪_X)`: a finite morphism is of finite type, hence
 pseudo-coherent over a locally Noetherian base by [Stacks, Tag 0684]. -/
-theorem isIso_pushforwardRightAdjointToDerivedInternalHom [IsLocallyNoetherian X]
+theorem isIso_pushforwardRightAdjointToDerivedInternalHom [AlgebraicGeometry.IsLocallyNoetherian X]
     (K : quasiCoherentDerivedCategory X) (hK : DerivedCategoryB.IsBoundedBelow K.obj) :
     IsIso (pushforwardRightAdjointToDerivedInternalHom f adj K) :=
   isIso_pushforwardRightAdjointToDerivedInternalHom_of_pseudoCoherent f adj
@@ -457,7 +459,7 @@ lower arrow stated as the derived evaluation at `1` is
 `AlgebraicGeometry.isIso_pushforwardRightAdjointToDerivedInternalHom_and_comp_evaluationOne`, which
 carries the tag. -/
 theorem isIso_pushforwardRightAdjointToDerivedInternalHom_and_comp_evaluation
-    [IsLocallyNoetherian X] (K : quasiCoherentDerivedCategory X)
+    [AlgebraicGeometry.IsLocallyNoetherian X] (K : quasiCoherentDerivedCategory X)
     (hK : DerivedCategoryB.IsBoundedBelow K.obj) :
     IsIso (pushforwardRightAdjointToDerivedInternalHom f adj K) ∧
       pushforwardRightAdjointToDerivedInternalHom f adj K ≫
@@ -492,7 +494,7 @@ R Eom_{O_X}(f_* O_Y, K) ⟶ K induced by O_X ⟶ f_* O_Y (the right derived func
 at 1), it is the trace Tr_{f, K}. Stated for f finite and X locally Noetherian, which contains \
 the source's finite morphism of Noetherian schemes, and K in D_QCoh^+(O_X)"]
 theorem isIso_pushforwardRightAdjointToDerivedInternalHom_and_comp_evaluationOne
-    [IsLocallyNoetherian X] (K : quasiCoherentDerivedCategory X)
+    [AlgebraicGeometry.IsLocallyNoetherian X] (K : quasiCoherentDerivedCategory X)
     (hK : DerivedCategoryB.IsBoundedBelow K.obj) :
     IsIso (pushforwardRightAdjointToDerivedInternalHom f adj K) ∧
       pushforwardRightAdjointToDerivedInternalHom f adj K ≫
@@ -504,3 +506,5 @@ theorem isIso_pushforwardRightAdjointToDerivedInternalHom_and_comp_evaluationOne
 end Finite
 
 end AlgebraicGeometry
+end
+end Stacks

@@ -151,9 +151,9 @@ theorem hasAtWorstNodalSingularities_of_isLocalCompleteIntersectionOverField_of_
     (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u})
     [X.Over (AlgebraicGeometry.Spec (.of k))]
     [LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))]
-    (hequi : Equidimensional X) (hdim : topologicalKrullDim X = 1)
-    (hlci : IsLocalCompleteIntersectionOverField (X ↘ AlgebraicGeometry.Spec (.of k)))
-    (hZ : Unramified ((relativeSingularIdeal (X ↘ AlgebraicGeometry.Spec (.of k))).subschemeι ≫
+    (hequi : TopologicalSpace.Equidimensional X) (hdim : topologicalKrullDim X = 1)
+    (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionOverField (X ↘ AlgebraicGeometry.Spec (.of k)))
+    (hZ : AlgebraicGeometry.Unramified ((AlgebraicGeometry.relativeSingularIdeal (X ↘ AlgebraicGeometry.Spec (.of k))).subschemeι ≫
       (X ↘ AlgebraicGeometry.Spec (.of k)))) :
     HasAtWorstNodalSingularities k X := by
   intro x hx
@@ -189,7 +189,7 @@ theorem isCompleteIntersection_stalk_of_smoothAt (k : Type u) [Field k] {X : Sch
   have : IsRegularLocalRing (X.presheaf.stalk x) :=
     isRegularLocalRing_stalk_of_smoothAt k f hsm
   have : Algebra.EssFiniteType k (X.presheaf.stalk x) :=
-    (smoothAt_field_stalk_properties f x hsm).1
+    (AlgebraicGeometry.smoothAt_field_stalk_properties f x hsm).1
   exact isCompleteIntersection_of_isRegularLocalRing k (X.presheaf.stalk x)
 
 /-! ### The singular points of an at-worst-nodal curve are closed -/
@@ -248,12 +248,12 @@ over that field (Tag 056V); every point of such an open is a smooth point of the
 theorem dense_setOf_smoothAt_of_hasAtWorstNodalSingularities (k : Type u) [Field k]
     (X : Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
     [LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))]
-    (hequi : Equidimensional X) (hdim : topologicalKrullDim X = 1)
+    (hequi : TopologicalSpace.Equidimensional X) (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X) :
     Dense {x : X | InfinitesimalLifting.SmoothAt (X ↘ AlgebraicGeometry.Spec (.of k)) x} := by
   set f := X ↘ AlgebraicGeometry.Spec (.of k)
   have : AlgebraicGeometry.IsReduced X := isReduced_of_hasAtWorstNodalSingularities k X hnodal
-  obtain ⟨U, hUdense, hUsmooth⟩ := (geometricallyReduced_iff_exists_dense_open_smooth f).mp
+  obtain ⟨U, hUdense, hUsmooth⟩ := (AlgebraicGeometry.geometricallyReduced_iff_exists_dense_open_smooth f).mp
     (geometricallyReduced_of_hasAtWorstNodalSingularities k X hequi hdim hnodal)
   refine hUdense.mono fun u hu => ?_
   have htop : (U.ι ≫ f).smoothLocus = ⊤ := Scheme.Hom.smoothLocus_eq_top _
@@ -274,15 +274,15 @@ subscheme consists of closed points. -/
 theorem isClosed_singleton_of_not_smoothAt (k : Type u) [Field k] (X : Scheme.{u})
     [X.Over (AlgebraicGeometry.Spec (.of k))]
     [LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))]
-    (hequi : Equidimensional X) (hdim : topologicalKrullDim X = 1)
+    (hequi : TopologicalSpace.Equidimensional X) (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X) (x : X)
     (hx : ¬ InfinitesimalLifting.SmoothAt (X ↘ AlgebraicGeometry.Spec (.of k)) x) :
     IsClosed ({x} : Set X) := by
   have : IsLocallyNoetherian X :=
     LocallyOfFiniteType.isLocallyNoetherian (X ↘ AlgebraicGeometry.Spec (.of k))
   refine isClosed_singleton_of_notMem_genericPoints hdim x fun hgen => hx ?_
-  exact scheme_genericPoints_mem_dense_open X
-    (isOpen_smoothAt_locus (X ↘ AlgebraicGeometry.Spec (.of k)))
+  exact AlgebraicGeometry.scheme_genericPoints_mem_dense_open X
+    (AlgebraicGeometry.isOpen_smoothAt_locus (X ↘ AlgebraicGeometry.Spec (.of k)))
     (dense_setOf_smoothAt_of_hasAtWorstNodalSingularities k X hequi hdim hnodal) hgen
 
 end Stacks.Curves
@@ -294,12 +294,12 @@ namespace AlgebraicGeometry
 /-- **The stalk of an ideal sheaf at a point of the closed subscheme it cuts out is a proper
 ideal.**  That stalk is the kernel of the stalk map of the closed immersion, which is a ring
 map onto the local ring of the subscheme at the point, and that ring is nontrivial. -/
-theorem IdealSheafData.stalk_le_maximalIdeal_subschemeι {X : Scheme.{u}} (I : X.IdealSheafData)
+theorem _root_.Stacks.AlgebraicGeometry.IdealSheafData.stalk_le_maximalIdeal_subschemeι {X : Scheme.{u}} (I : X.IdealSheafData)
     (z : I.subscheme) :
-    IdealSheafData.stalk I (I.subschemeι.base z) ≤
+    Stacks.AlgebraicGeometry.IdealSheafData.stalk I (I.subschemeι.base z) ≤
       maximalIdeal (X.presheaf.stalk (I.subschemeι.base z)) := by
   refine IsLocalRing.le_maximalIdeal fun htop => ?_
-  rw [← IdealSheafData.ker_stalkMap_subschemeι_eq_stalk I z] at htop
+  rw [← Stacks.AlgebraicGeometry.IdealSheafData.ker_stalkMap_subschemeι_eq_stalk I z] at htop
   have : (1 : X.presheaf.stalk (I.subschemeι.base z)) ∈
       RingHom.ker (I.subschemeι.stalkMap z).hom := htop ▸ Submodule.mem_top
   exact one_ne_zero (by simp at this : (1 : I.subscheme.presheaf.stalk z) = 0)
@@ -330,7 +330,7 @@ theorem stalk_fittingIdeal_eq_maximalIdeal_of_isNode_of_isAlgClosed
     [X.Over (AlgebraicGeometry.Spec (.of k))]
     [LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))]
     (x : X) (hx : IsClosed ({x} : Set X)) (hnode : IsNode k X x) :
-    IdealSheafData.stalk (fittingIdeal (Scheme.Hom.relativeDifferentials
+    AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.fittingIdeal (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
         (X ↘ AlgebraicGeometry.Spec (.of k))) (1 : ℤ)) x =
       maximalIdeal (X.presheaf.stalk x) := by
   set f := X ↘ AlgebraicGeometry.Spec (.of k)

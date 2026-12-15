@@ -46,6 +46,7 @@ The assignments are total on all of `ℕ`, taking junk values outside the range 
 functoriality lemmas carry that range as a hypothesis.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite
@@ -54,6 +55,7 @@ open scoped Simplicial
 universe v u
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 /-- A reflexive graph in `C`: two objects, the two restrictions of an edge to its vertices, and
 a common section of those restrictions. This is exactly the data of a one-truncated simplicial
@@ -305,3 +307,4 @@ end OneTruncatedData
 end CategoryTheory.SimplicialObject
 
 end
+end Stacks

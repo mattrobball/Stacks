@@ -108,13 +108,15 @@ share a sheaf of rings and a component universe because the bimodule relates the
 * [Stacks Project, Tag 0FT5](https://stacks.math.columbia.edu/tag/0FT5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a m n z v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -155,7 +157,7 @@ end HomotopyTensorHom
 
 section DerivedAdjunction
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   {A B : DifferentialGradedAlgebra.{u, a} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
@@ -188,9 +190,9 @@ theorem exists_adjunction_derivedTensor_derivedSheafHom
     (hRSheafHom : ∀ K : HomotopyCategory.{u, a, n} B,
       ∃ (c : Cocone (MorphismProperty.Under.forget (quasiIsomorphisms.{u, a, n} B) ⊤ K ⋙
             Under.forget K ⋙ homotopySheafHomFunctor ES ⋙ toDerivedCategory.{u, a, m} A))
-          (_ : (homotopySheafHomFunctor ES ⋙
-            toDerivedCategory.{u, a, m} A).IsRightDerivedValueAt
-              (quasiIsomorphisms.{u, a, n} B) K c)
+          (_ : (CategoryTheory.Functor.IsRightDerivedValueAt (homotopySheafHomFunctor ES ⋙
+            toDerivedCategory.{u, a, m} A)
+              (quasiIsomorphisms.{u, a, n} B) K c))
           (e : c.pt ≅ RSheafHom.obj ((toDerivedCategory.{u, a, n} B).obj K)),
         ∀ q : (quasiIsomorphisms.{u, a, n} B).Under ⊤ K,
           c.ι.app q ≫ e.hom ≫ RSheafHom.map ((toDerivedCategory.{u, a, n} B).map q.hom) =
@@ -198,9 +200,9 @@ theorem exists_adjunction_derivedTensor_derivedSheafHom
     (hLtensor : ∀ M : HomotopyCategory.{u, a, m} A,
       ∃ (d : Cone (MorphismProperty.Over.forget (quasiIsomorphisms.{u, a, m} A) ⊤ M ⋙
             Over.forget M ⋙ homotopyTensorFunctor T ⋙ toDerivedCategory.{u, a, n} B))
-          (_ : (homotopyTensorFunctor T ⋙
-            toDerivedCategory.{u, a, n} B).IsLeftDerivedValueAt
-              (quasiIsomorphisms.{u, a, m} A) M d)
+          (_ : (CategoryTheory.Functor.IsLeftDerivedValueAt (homotopyTensorFunctor T ⋙
+            toDerivedCategory.{u, a, n} B)
+              (quasiIsomorphisms.{u, a, m} A) M d))
           (e : Ltensor.obj ((toDerivedCategory.{u, a, m} A).obj M) ≅ d.pt),
         ∀ j : (quasiIsomorphisms.{u, a, m} A).Over ⊤ M,
           Ltensor.map ((toDerivedCategory.{u, a, m} A).map j.hom) ≫ e.hom ≫ d.π.app j =
@@ -216,7 +218,7 @@ theorem exists_adjunction_derivedTensor_derivedSheafHom
             α.app ((homotopySheafHomFunctor ES).obj K) ≫
               (toDerivedCategory.{u, a, n} B).map
                 ((homotopyTensorSheafHomAdjunction T ES).counit.app K)) :=
-  Adjunction.exists_derived_of_isRightDerivedValueAt_of_isLeftDerivedValueAt
+  CategoryTheory.Adjunction.exists_derived_of_isRightDerivedValueAt_of_isLeftDerivedValueAt
     (homotopyTensorSheafHomAdjunction T ES) (quasiIsomorphisms.{u, a, n} B)
     (quasiIsomorphisms.{u, a, m} A) (toDerivedCategory.{u, a, n} B)
     (toDerivedCategory.{u, a, m} A) RSheafHom β Ltensor α hRSheafHom hLtensor
@@ -228,3 +230,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

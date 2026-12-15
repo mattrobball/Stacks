@@ -160,13 +160,14 @@ is to be paid.
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.SmallEtale.hasDerivedCategory_smallEtaleRingedSite
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.AlgebraicGeometry
 
 universe u d dZ dV dE
 
@@ -582,7 +583,7 @@ along an open immersion with pullback along it
 introduced: the slice identification used is Mathlib's. -/
 def associatedModuleOpensRestrictIso :
     SheafOfModules.overFunctor.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O) V ⋙
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O) V ⋙
         (Scheme.Modules.overEquiv V).functor ⋙
           associatedModule B V.toScheme (BigEtaleOver.contains_opens B hX V) ≅
       associatedModuleOfSheaf B X hX ⋙ opensRestrict B X hX V :=
@@ -592,13 +593,13 @@ def associatedModuleOpensRestrictIso :
     associatedModuleObjRestrictIso B X hX ((opensToSmallEtale B X hX).obj V)
 
 variable [HasDerivedCategory.{d}
-  (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O))]
+  (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O))]
   [∀ W : X.Opens,
     HasDerivedCategory.{dZ}
-      (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O).over W))]
+      (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O).over W))]
   [∀ W : X.Opens,
     HasDerivedCategory.{dV}
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf W.toScheme.zariskiRingedSite.O))]
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite W.toScheme).O))]
   [HasDerivedCategory.{dE} (SheafOfModules.{u} (structureSheaf B X hX))]
   [∀ W : SmallEtale B X hX,
     HasDerivedCategory.{dE} (SheafOfModules.{u} ((structureSheaf B X hX).over W))]
@@ -616,14 +617,14 @@ local instance hasDerivedCategory_objSchemeOpens :
   hVDer
 
 omit [HasDerivedCategory.{d}
-  (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O))]
+  (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O))]
   [∀ W : X.Opens,
     HasDerivedCategory.{dZ}
-      (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O).over W))]
+      (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O).over W))]
   [∀ W : X.Opens,
     HasDerivedCategory.{dV}
       (SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf W.toScheme.zariskiRingedSite.O))] in
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite W.toScheme).O))] in
 /-- **Pseudo-coherence restricts across the crossover at an open subscheme**, stated at the
 `V.toScheme` spelling of the target ringed site.  This is
 `AlgebraicGeometry.SmallEtale.isPseudoCoherentFrom_mapDerivedCategory_objRestrict` at the object
@@ -667,12 +668,12 @@ asked for at the other spelling of a composite's middle category is not found.  
 found at the spelling it was registered at and crosses the definitional equality once. -/
 theorem isPseudoCoherentFromSmallEtale_modulesOverEquiv_overFunctor
     (E : DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O))) (m : ℤ)
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O))) (m : ℤ)
     (hE : IsPseudoCoherentFromSmallEtale B X hX E m) :
     IsPseudoCoherentFromSmallEtale B V.toScheme (BigEtaleOver.contains_opens B hX V)
       ((Scheme.Modules.overEquiv V).functor.mapDerivedCategory.obj
         ((SheafOfModules.overFunctor.{u}
-          (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O)
+          (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O)
           V).mapDerivedCategory.obj E)) m :=
   AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_of_iso
     (smallEtaleRingedSite B V.toScheme (BigEtaleOver.contains_opens B hX V)) m
@@ -682,11 +683,11 @@ theorem isPseudoCoherentFromSmallEtale_modulesOverEquiv_overFunctor
           (associatedModule B V.toScheme
             (BigEtaleOver.contains_opens B hX V))).symm.app
         ((SheafOfModules.overFunctor.{u}
-          (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O)
+          (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O)
           V).mapDerivedCategory.obj E) ≪≫
       (@Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso _ _ _ _ _ _ _ _ _ _ _ _
         (SheafOfModules.overFunctor.{u}
-          (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O) V)
+          (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O) V)
         ((Scheme.Modules.overEquiv V).functor ⋙
           associatedModule B V.toScheme
             (BigEtaleOver.contains_opens B hX V))
@@ -700,13 +701,13 @@ theorem isPseudoCoherentFromSmallEtale_modulesOverEquiv_overFunctor
             (BigEtaleOver.contains_opens B hX V)))).symm.app E ≪≫
       (@Stacks.DerivedCategoryComparisons.mapDerivedCategoryIsoOfNatIso _ _ _ _ _ _ _ _
         (SheafOfModules.overFunctor.{u}
-          (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O) V ⋙
+          (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O) V ⋙
           (Scheme.Modules.overEquiv V).functor ⋙
             associatedModule B V.toScheme (BigEtaleOver.contains_opens B hX V))
         (associatedModuleOfSheaf B X hX ⋙ opensRestrict B X hX V)
         (@Functor.instAdditiveComp _ _ _ _ _ _
           (SheafOfModules.overFunctor.{u}
-            (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O) V)
+            (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O) V)
           inferInstance _ _ _
           ((Scheme.Modules.overEquiv V).functor ⋙
             associatedModule B V.toScheme (BigEtaleOver.contains_opens B hX V))
@@ -714,7 +715,7 @@ theorem isPseudoCoherentFromSmallEtale_modulesOverEquiv_overFunctor
             associatedModule B V.toScheme (BigEtaleOver.contains_opens B hX V)).Additive))
         (@Limits.comp_preservesFiniteLimits _ _ _ _ _ _
           (SheafOfModules.overFunctor.{u}
-            (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O) V)
+            (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O) V)
           ((Scheme.Modules.overEquiv V).functor ⋙
             associatedModule B V.toScheme (BigEtaleOver.contains_opens B hX V))
           inferInstance
@@ -722,7 +723,7 @@ theorem isPseudoCoherentFromSmallEtale_modulesOverEquiv_overFunctor
             associatedModule B V.toScheme (BigEtaleOver.contains_opens B hX V))))
         (@Limits.comp_preservesFiniteColimits _ _ _ _ _ _
           (SheafOfModules.overFunctor.{u}
-            (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O) V)
+            (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O) V)
           ((Scheme.Modules.overEquiv V).functor ⋙
             associatedModule B V.toScheme (BigEtaleOver.contains_opens B hX V))
           inferInstance
@@ -736,7 +737,7 @@ theorem isPseudoCoherentFromSmallEtale_modulesOverEquiv_overFunctor
         (associatedModuleOpensRestrictIso B X hX V)).app E ≪≫
       (@Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso _ _ _
         (inferInstance : HasDerivedCategory.{d}
-          (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O)))
+          (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O)))
         _ _ _ _ _ _ _ _ (associatedModuleOfSheaf B X hX) (opensRestrict B X hX V)
         (inferInstance : (associatedModuleOfSheaf B X hX).Additive)
         (inferInstance : PreservesFiniteLimits (associatedModuleOfSheaf B X hX))
@@ -754,22 +755,22 @@ The second conjunct is
 -/
 theorem isPseudoCoherentFromSmallEtale_and_isQuasicoherent_homology_modulesOverEquiv
     (E : DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O))) (m : ℤ)
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O))) (m : ℤ)
     (hE : IsPseudoCoherentFromSmallEtale B X hX E m)
     (hQ : ∀ j : ℤ, ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O)) j).obj
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O)) j).obj
         E).IsQuasicoherent) :
     IsPseudoCoherentFromSmallEtale B V.toScheme (BigEtaleOver.contains_opens B hX V)
         ((Scheme.Modules.overEquiv V).functor.mapDerivedCategory.obj
           ((SheafOfModules.overFunctor.{u}
-            (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O)
+            (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O)
             V).mapDerivedCategory.obj E)) m ∧
       ∀ j : ℤ, ((DerivedCategory.homologyFunctor
           (SheafOfModules.{u}
-            (Stacks.SheafOfModules.Tensor.ringSheaf V.toScheme.zariskiRingedSite.O)) j).obj
+            (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite V.toScheme).O)) j).obj
         ((Scheme.Modules.overEquiv V).functor.mapDerivedCategory.obj
           ((SheafOfModules.overFunctor.{u}
-            (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O)
+            (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O)
             V).mapDerivedCategory.obj E))).IsQuasicoherent :=
   ⟨isPseudoCoherentFromSmallEtale_modulesOverEquiv_overFunctor B X hX V E m hE,
     fun j => Scheme.isQuasicoherent_homology_modulesOverEquiv_overFunctor X V E hQ j⟩
@@ -782,13 +783,13 @@ section Locality
 
 variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
   [HasDerivedCategory.{d}
-    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O))]
+    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O))]
   [∀ W : X.Opens,
     HasDerivedCategory.{dZ}
-      (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O).over W))]
+      (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O).over W))]
   [∀ W : X.Opens,
     HasDerivedCategory.{dV}
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf W.toScheme.zariskiRingedSite.O))]
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite W.toScheme).O))]
   [HasDerivedCategory.{dE} (SheafOfModules.{u} (structureSheaf B X hX))]
   [∀ W : SmallEtale B X hX,
     HasDerivedCategory.{dE} (SheafOfModules.{u} ((structureSheaf B X hX).over W))]
@@ -813,31 +814,31 @@ capstone
 -/
 theorem isPseudoCoherentFrom_of_locally_toScheme_smallEtale_quasicoherent
     (E : DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O))) (m : ℤ)
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O))) (m : ℤ)
     (hE : IsPseudoCoherentFromSmallEtale B X hX E m)
     (hQ : ∀ j : ℤ, ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O)) j).obj
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O)) j).obj
         E).IsQuasicoherent)
-    (h : ∀ U : X.Opens, ∃ S : Presieve U, Sieve.generate S ∈ X.zariskiRingedSite.J U ∧
+    (h : ∀ U : X.Opens, ∃ S : Presieve U, Sieve.generate S ∈ (AlgebraicGeometry.Scheme.zariskiRingedSite X).J U ∧
       ∀ ⦃V : X.Opens⦄ (f : V ⟶ U), S f →
         IsPseudoCoherentFromSmallEtale B V.toScheme (BigEtaleOver.contains_opens B hX V)
             ((Scheme.Modules.overEquiv V).functor.mapDerivedCategory.obj
               ((SheafOfModules.overFunctor.{u}
-                (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O)
+                (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O)
                 V).mapDerivedCategory.obj E)) m →
           (∀ j : ℤ, ((DerivedCategory.homologyFunctor
               (SheafOfModules.{u}
-                (Stacks.SheafOfModules.Tensor.ringSheaf V.toScheme.zariskiRingedSite.O)) j).obj
+                (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite V.toScheme).O)) j).obj
             ((Scheme.Modules.overEquiv V).functor.mapDerivedCategory.obj
               ((SheafOfModules.overFunctor.{u}
-                (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O)
+                (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O)
                 V).mapDerivedCategory.obj E))).IsQuasicoherent) →
-          V.toScheme.zariskiRingedSite.IsPseudoCoherentFrom
+          (AlgebraicGeometry.Scheme.zariskiRingedSite V.toScheme).IsPseudoCoherentFrom
             ((Scheme.Modules.overEquiv V).functor.mapDerivedCategory.obj
               ((SheafOfModules.overFunctor.{u}
-                (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O)
+                (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).O)
                 V).mapDerivedCategory.obj E)) m) :
-    X.zariskiRingedSite.IsPseudoCoherentFrom E m := by
+    (AlgebraicGeometry.Scheme.zariskiRingedSite X).IsPseudoCoherentFrom E m := by
   refine Scheme.isPseudoCoherentFrom_zariskiRingedSite_of_locally_toScheme_quasicoherent
     X E m hQ fun U => ?_
   obtain ⟨S, hS, hdata⟩ := h U
@@ -850,3 +851,4 @@ end Locality
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

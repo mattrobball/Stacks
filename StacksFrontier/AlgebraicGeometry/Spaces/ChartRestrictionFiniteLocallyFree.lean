@@ -27,20 +27,22 @@ Stacks 05B2).
   of a quasi-coherent finite locally free module is finite locally free.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The chart restriction of a quasi-coherent finite locally free `𝒪_X`-module is a finite
 locally free module on the scheme of the chart.** -/
 theorem isFiniteLocallyFree_restrictToChartScheme (X : AlgebraicSpaces B S hS)
-    (M : SheafOfModules.{u} (structureRingSheaf B S hS X)) (hM : M.IsQuasicoherentOnSite)
+    (M : SheafOfModules.{u} (structureRingSheaf B S hS X)) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
     (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite M) (A : SmallEtale B S hS X.obj) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (restrictToChartScheme B S hS X.obj X.property M A) := by
@@ -58,3 +60,4 @@ theorem isFiniteLocallyFree_restrictToChartScheme (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

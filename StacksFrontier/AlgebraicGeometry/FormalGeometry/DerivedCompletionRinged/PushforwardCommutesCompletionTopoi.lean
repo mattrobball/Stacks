@@ -54,13 +54,15 @@ natural in `K`.
 * [Stacks Project, Tag 0A0G](https://stacks.math.columbia.edu/tag/0A0G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Cohomology
+open _root_.CategoryTheory Stacks.Cohomology
 
 universe u
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -156,9 +158,9 @@ theorem derivedCompletionUnit_comp_derivedCompletionPushforwardComparison
         (derivedCompletionPushforwardComparison f I I' hI).app K =
       (DerivedPushforward.derivedPushforward (X := X) (Y := Y) f).map
         ((RingedSite.derivedCompletionUnit X I').app K) :=
-  (RingedSite.derivedCompletionAdjunction Y I).unit_comp_map_comp_counit
+  (CategoryTheory.Adjunction.unit_comp_map_comp_counit (RingedSite.derivedCompletionAdjunction Y I)
     (B := (completedPushforwardOfDerivedCompletion f I I' hI).obj K)
-    ((pushforwardDerivedCompletionUnit f I').app K)
+    ((pushforwardDerivedCompletionUnit f I').app K))
 
 include hI in
 /-- **A criterion for `Rf_*` to commute with derived completion at `K`**, for a morphism of ringed
@@ -209,3 +211,4 @@ end Commutation
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

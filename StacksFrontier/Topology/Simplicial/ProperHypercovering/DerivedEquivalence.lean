@@ -59,7 +59,7 @@ variable [HasDerivedCategory (Sheaf (Opens.grothendieckTopology
   [HasDerivedCategory (Sheaf (SimplicialOpen.grothendieckTopology (U Y)) AddCommGrpCat.{u})]
 
 /-- The equivalence `a⁻¹ : D⁺(X) ≌ D⁺_𝒜(U_Zar)` of Stacks 0DAH, with quasi-inverse `R a_*`. -/
-def derivedEquivalence (hyp : MorphismProperty.IsHypercovering properSurjective ⟨Y, X, a⟩) :
+def derivedEquivalence (hyp : CategoryTheory.MorphismProperty.IsHypercovering properSurjective ⟨Y, X, a⟩) :
     DerivedCategory.Plus (Sheaf (Opens.grothendieckTopology
         (locallyQuasiCompactHausdorffToTop.obj X)) AddCommGrpCat.{u}) ≌
       (cartesianPlus Y).FullSubcategory :=
@@ -83,12 +83,12 @@ weak Serre subcategory (the first conjunct); `D⁺_𝒜(U_Zar)` is `cartesianPlu
 of `a_*`. The derived categories are arbitrary models. -/
 @[stacks 0DAH]
 theorem derivedInverseImage_equivalence
-    (hyp : MorphismProperty.IsHypercovering properSurjective ⟨Y, X, a⟩) :
-    ObjectProperty.IsWeakSerreClass (IsCartesianAb (U Y)) ∧
+    (hyp : CategoryTheory.MorphismProperty.IsHypercovering properSurjective ⟨Y, X, a⟩) :
+    CategoryTheory.ObjectProperty.IsWeakSerreClass (IsCartesianAb (U Y)) ∧
       ∃ e : DerivedCategory.Plus (Sheaf (Opens.grothendieckTopology
           (locallyQuasiCompactHausdorffToTop.obj X)) AddCommGrpCat.{u}) ≌
             (cartesianPlus Y).FullSubcategory,
-        e.functor = (cartesianPlus Y).lift (abelianInverseImage Y X a).mapDerivedCategoryPlus
+        e.functor = (cartesianPlus Y).lift (CategoryTheory.Functor.mapDerivedCategoryPlus (abelianInverseImage Y X a))
           (cartesianPlus_mapDerivedCategoryPlus_obj Y X a) ∧
         e.inverse = (cartesianPlus Y).ι ⋙ (abelianDirectImage Y X a).rightDerivedFunctorPlus :=
   ⟨inferInstance, derivedEquivalence hyp, rfl, rfl⟩

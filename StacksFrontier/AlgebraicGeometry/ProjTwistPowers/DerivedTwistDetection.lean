@@ -43,7 +43,7 @@ restates the detection in terms of the twists themselves — the vocabulary in w
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -62,7 +62,7 @@ attribute [local instance] Stacks.SheafInternalHom.schemeMonoidalCategory
 
 variable {S : Type u} [CommRing S] {σ : Type w} [SetLike σ S] [AddSubgroupClass σ S]
 variable (𝒜 : ℕ → σ) [GradedRing 𝒜]
-variable [Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 1)]
+variable [Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1)]
 
 /-- Vanishing of all maps out of `Y` to `K` transfers along an isomorphism `X ≅ Y`. -/
 private theorem eq_zero_of_iso_of_forall_eq_zero {C : Type*} [Category C] [Preadditive C]
@@ -80,15 +80,15 @@ Here `𝒜` is generated in degree one (`hgen`) and `𝒪_X(1)` is ample (`hL`).
 `𝒪_X(1) ^⊗ (-p)` with `𝒪_X(-p)`. -/
 theorem isZero_of_isGE_of_forall_hom_twistingSheaf_neg_eq_zero
     (hgen : Algebra.adjoin (𝒜 0) ((𝒜 1 : Set S)) = ⊤)
-    (hL : IsAmple (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 1))
+    (hL : IsAmple (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1))
     (K : DerivedCategory (AlgebraicGeometry.Proj 𝒜).Modules) (j₀ : ℤ) (hKge : K.IsGE j₀)
     (hKQ : ∀ m : ℤ, ((DerivedCategory.homologyFunctor
       (AlgebraicGeometry.Proj 𝒜).Modules m).obj K).IsQuasicoherent)
     (hvan : ∀ (p : ℕ) (j : ℤ) (φ : (DerivedCategory.singleFunctor
-      (AlgebraicGeometry.Proj 𝒜).Modules j).obj (twistingSheaf 𝒜 (-(p : ℤ))) ⟶ K), φ = 0) :
+      (AlgebraicGeometry.Proj 𝒜).Modules j).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (-(p : ℤ))) ⟶ K), φ = 0) :
     IsZero K := by
   refine Stacks.AmpleNonvanishingChart.isZero_of_isGE_of_forall_hom_tensorPowModule_neg_eq_zero
-    (X := AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 1) hL K j₀ hKge hKQ (fun p j φ => ?_)
+    (X := AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1) hL K j₀ hKge hKQ (fun p j φ => ?_)
   exact eq_zero_of_iso_of_forall_eq_zero ((DerivedCategory.singleFunctor
     (AlgebraicGeometry.Proj 𝒜).Modules j).mapIso
       (tensorPowModuleIsoTwistingSheaf 𝒜 hgen (-(p : ℤ)))) (hvan p j) φ
@@ -101,15 +101,15 @@ Here `𝒜` is generated in degree one (`hgen`) and `𝒪_X(1)` is ample (`hL`).
 transported along `Stacks.AlgebraicGeometry.ProjTwistPowers.tensorPowModuleIsoTwistingSheaf`. -/
 theorem isZero_of_forall_hom_twistingSheaf_neg_eq_zero
     (hgen : Algebra.adjoin (𝒜 0) ((𝒜 1 : Set S)) = ⊤)
-    (hL : IsAmple (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 1))
+    (hL : IsAmple (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1))
     (K : DerivedCategory (AlgebraicGeometry.Proj 𝒜).Modules)
     (hKQ : ∀ m : ℤ, ((DerivedCategory.homologyFunctor
       (AlgebraicGeometry.Proj 𝒜).Modules m).obj K).IsQuasicoherent)
     (hvan : ∀ (p : ℕ) (j : ℤ) (φ : (DerivedCategory.singleFunctor
-      (AlgebraicGeometry.Proj 𝒜).Modules j).obj (twistingSheaf 𝒜 (-(p : ℤ))) ⟶ K), φ = 0) :
+      (AlgebraicGeometry.Proj 𝒜).Modules j).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (-(p : ℤ))) ⟶ K), φ = 0) :
     IsZero K := by
   refine Stacks.AmpleNonvanishingChart.isZero_of_forall_hom_tensorPowModule_neg_eq_zero
-    (X := AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 1) hL K hKQ (fun p j φ => ?_)
+    (X := AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 1) hL K hKQ (fun p j φ => ?_)
   exact eq_zero_of_iso_of_forall_eq_zero ((DerivedCategory.singleFunctor
     (AlgebraicGeometry.Proj 𝒜).Modules j).mapIso
       (tensorPowModuleIsoTwistingSheaf 𝒜 hgen (-(p : ℤ)))) (hvan p j) φ
@@ -120,7 +120,7 @@ namespace Stacks.ProjectiveSpace
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 /-- The degree-one part of `A[T₀, …, Tₙ]` generates it over the degree-zero part. -/
 private theorem adjoin_degree_one_homogeneousSubmodule' (A : Type u) [CommRing A] (n : ℕ) :
@@ -147,7 +147,7 @@ theorem isZero_of_isGE_of_forall_hom_twistingSheaf_neg_eq_zero (A : Type u) [Com
         K).IsQuasicoherent)
     (hvan : ∀ (p : ℕ) (j : ℤ) (φ : (DerivedCategory.singleFunctor
       (AlgebraicGeometry.Proj (homogeneousSubmodule (Fin (n + 1)) A)).Modules j).obj
-        (twistingSheaf (homogeneousSubmodule (Fin (n + 1)) A) (-(p : ℤ))) ⟶ K), φ = 0) :
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (homogeneousSubmodule (Fin (n + 1)) A) (-(p : ℤ))) ⟶ K), φ = 0) :
     IsZero K :=
   Stacks.AlgebraicGeometry.ProjTwistPowers.isZero_of_isGE_of_forall_hom_twistingSheaf_neg_eq_zero
     (homogeneousSubmodule (Fin (n + 1)) A)
@@ -167,7 +167,7 @@ theorem isZero_of_forall_hom_twistingSheaf_neg_eq_zero (A : Type u) [CommRing A]
         K).IsQuasicoherent)
     (hvan : ∀ (p : ℕ) (j : ℤ) (φ : (DerivedCategory.singleFunctor
       (AlgebraicGeometry.Proj (homogeneousSubmodule (Fin (n + 1)) A)).Modules j).obj
-        (twistingSheaf (homogeneousSubmodule (Fin (n + 1)) A) (-(p : ℤ))) ⟶ K), φ = 0) :
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (homogeneousSubmodule (Fin (n + 1)) A) (-(p : ℤ))) ⟶ K), φ = 0) :
     IsZero K :=
   Stacks.AlgebraicGeometry.ProjTwistPowers.isZero_of_forall_hom_twistingSheaf_neg_eq_zero
     (homogeneousSubmodule (Fin (n + 1)) A)

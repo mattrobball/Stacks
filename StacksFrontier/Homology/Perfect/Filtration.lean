@@ -2,6 +2,7 @@ module
 
 public import StacksFrontier.Homology.Perfect.Basic
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -44,7 +45,7 @@ projective modules.
 * [Stacks Project, Tag 066R](https://stacks.math.columbia.edu/tag/066R)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u v
 
@@ -112,3 +113,4 @@ theorem isPerfect_of_filtration_desc {R : Type u} [CommRing R]
 end StacksDraft.Perfect
 
 end
+end Stacks

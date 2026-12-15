@@ -69,7 +69,7 @@ universe u
 
 namespace Stacks.Topology.Simplicial
 
-attribute [local instance] opens_subcanonical
+attribute [local instance] CategoryTheory.opens_subcanonical
 
 variable (X : SimplicialObject TopCat.{u}) (Y : TopCat.{u})
   (a : X ⟶ (SimplicialObject.const TopCat).obj Y) (V : Opens Y)
@@ -144,7 +144,7 @@ noncomputable def augmentationOpenEquiv (W : SimplicialOpen X) :
     ((augmentationMorphism_inverseImage_component X Y a W.degree).app
       ((Opens.grothendieckTopology Y).yoneda.obj V))).app (op W.toOpens)
   let e₄ := ((TopCat.Sheaf.forget (Type u) (X.obj W.degree)).mapIso
-    (topPullbackYoneda (a.app W.degree) V)).app (op W.toOpens)
+    (CategoryTheory.topPullbackYoneda (a.app W.degree) V)).app (op W.toOpens)
   exact (e₁ ≪≫ e₂ ≪≫ e₃ ≪≫ e₄).toEquiv
 
 /-- The support presheaf `fibreSupport` has at most one section over each object. -/
@@ -239,7 +239,7 @@ noncomputable def chain₂ (F : Sheaf (SimplicialOpen.grothendieckTopology X) Ab
       ((Functor.const (SimplicialOpen (fibreSpace X Y a V))ᵒᵖ).obj PUnit ⟶
         ((fibreRestrictionAb X Y a V).obj F).obj ⋙ forget Ab.{u}) :=
   Sheaf.homEquiv.trans
-    (supportedSectionsEquiv (fibreImage X Y a V) (fibreMeet X Y a V)
+    (CategoryTheory.supportedSectionsEquiv (fibreImage X Y a V) (fibreMeet X Y a V)
       (fibreImageAdjunction X Y a V) (fibreSupport X Y a V).obj _
       (subsingleton_fibreSupport X Y a V) (fibreSupportSection X Y a V)
       (fun _ p => isIso_fibreImageAdjunction_counit X Y a V
@@ -254,7 +254,7 @@ theorem chain₂_naturality
         (t ≫ (sheafCompose (SimplicialOpen.grothendieckTopology X) (forget Ab.{u})).map f) =
       chain₂ (V := V) F t ≫ Functor.whiskerLeft (fibreImage X Y a V).op
         ((sheafCompose (SimplicialOpen.grothendieckTopology X) (forget Ab.{u})).map f).hom :=
-  supportedSectionsEquiv_naturality (fibreImage X Y a V) (fibreMeet X Y a V)
+  CategoryTheory.supportedSectionsEquiv_naturality (fibreImage X Y a V) (fibreMeet X Y a V)
     (fibreImageAdjunction X Y a V) (fibreSupport X Y a V).obj
     (subsingleton_fibreSupport X Y a V) (fibreSupportSection X Y a V)
     (fun _ p => isIso_fibreImageAdjunction_counit X Y a V
@@ -268,7 +268,7 @@ noncomputable def chain₃ (F : Sheaf (SimplicialOpen.grothendieckTopology X) Ab
         ((fibreRestrictionAb X Y a V).obj F).obj ⋙ forget Ab.{u}) ≃
       (Sheaf.Γ (SimplicialOpen.grothendieckTopology (fibreSpace X Y a V)) Ab.{u}).obj
         ((fibreRestrictionAb X Y a V).obj F) :=
-  (constantZHomEquiv (((fibreRestrictionAb X Y a V).obj F).obj)).symm.trans
+  (CategoryTheory.constantZHomEquiv (((fibreRestrictionAb X Y a V).obj F).obj)).symm.trans
     ((Sheaf.ΓHomEquiv (J := SimplicialOpen.grothendieckTopology (fibreSpace X Y a V))
         (A := Ab.{u}) (X := AddCommGrpCat.of (ULift ℤ))
         (F := (fibreRestrictionAb X Y a V).obj F)).trans
@@ -295,7 +295,7 @@ theorem chain₃_naturality
         ((fibreRestrictionAb X Y a V).map f)) (chain₃ (V := V) F t) := by
   rw [fibreRestriction_whisker_eq]
   dsimp only [chain₃, Equiv.trans_apply]
-  rw [constantZHomEquiv_symm_naturality t ((fibreRestrictionAb X Y a V).map f).hom,
+  rw [CategoryTheory.constantZHomEquiv_symm_naturality t ((fibreRestrictionAb X Y a V).map f).hom,
     Sheaf.ΓHomEquiv_naturality_right]
   rfl
 
@@ -342,7 +342,7 @@ the fibre `X ×_Y V` of the restriction of `F`, naturally in `F`. -/
 @[stacks 0D84 "part (2) of the proof: the direct image over V is the sections over the fibre"]
 noncomputable def augmentationFibreSections_iso_fibreRestrictedSections :
     augmentationFibreSections X Y a V ≅ fibreRestrictedSections X Y a V :=
-  liftNatIsoAb (fibreSectionsForgetNatIso X Y a V)
+  CategoryTheory.liftNatIsoAb (fibreSectionsForgetNatIso X Y a V)
 
 end Stacks.Topology.Simplicial
 

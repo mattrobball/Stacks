@@ -124,17 +124,19 @@ standalone `Additive` goal fail.
   first arrow of the conormal sequence of a split closed immersion is a monomorphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.obj)
 
 /-- The inverse image of sheaves of modules along the inclusion of a closed subspace preserves
@@ -241,7 +243,7 @@ modules over `U`; this is
 `SheafOfModules.injective_val_app_of_isLimit_kernelFork`. -/
 theorem injective_directImageDefiningIdeal_f_val_app (U : (SmallEtale B S hS X.obj)ᵒᵖ) :
     Function.Injective ((directImageDefiningIdealComplex B S hS X Z).f.val.app U) :=
-  _root_.SheafOfModules.injective_val_app_of_isLimit_kernelFork
+  SheafOfModules.injective_val_app_of_isLimit_kernelFork
     (isLimit_kernelFork_directImageDefiningIdeal B S hS X Z) U
 
 /-- **A section of `i_*i⁻¹𝒪_X` killed by `i_*i⁻¹(i♯)` comes from `i_*i⁻¹𝓘`.**  Together with
@@ -252,7 +254,7 @@ theorem mem_range_directImageDefiningIdeal_f_val_app (U : (SmallEtale B S hS X.o
     (hx : (directImageDefiningIdealComplex B S hS X Z).g.val.app U x = 0) :
     x ∈ LinearMap.range
       ((directImageDefiningIdealComplex B S hS X Z).f.val.app U).hom :=
-  _root_.SheafOfModules.mem_range_val_app_of_isLimit_kernelFork
+  SheafOfModules.mem_range_val_app_of_isLimit_kernelFork
     (isLimit_kernelFork_directImageDefiningIdeal B S hS X Z) U hx
 
 /-! ### The canonical map `i⁻¹𝓘 ⟶ 𝒞_{Z/X}` and the unit of Stacks 03LU -/
@@ -428,12 +430,13 @@ This is the first step of the identification of the third map of
 `AlgebraicGeometry.Space.directImageDefiningIdealComplex` with the inverse-image form of the
 structure map; see the implementation notes. -/
 theorem moduleSheafFunctor_map_structureProjection :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
         (structureProjection B S hS X Z) =
       (sheafCompose (SmallEtale.topology B S hS X.obj) (forget RingCat.{u})).map
         (structureSharp B S hS (subspaceInclusion B S hS X Z)) :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

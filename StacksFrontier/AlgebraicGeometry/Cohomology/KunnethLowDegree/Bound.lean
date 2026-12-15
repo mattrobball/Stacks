@@ -62,42 +62,42 @@ variable {k : Type u} [Field k]
 /-- The `k`-module `cohomologyOverField k p F n` is `Hⁿ(T, F)` with scalars restricted along
 `kOf p`. -/
 def cohomologyOverFieldIso {T : Scheme.{u}} (p : T ⟶ Spec (.of k)) (F : T.Modules) (n : ℕ) :
-    cohomologyOverField k p F n ≅
-      (ModuleCat.restrictScalars (kOf p)).obj (((moduleGlobalSections T).rightDerived n).obj F) :=
+    AlgebraicGeometry.cohomologyOverField k p F n ≅
+      (ModuleCat.restrictScalars (kOf p)).obj (((AlgebraicGeometry.moduleGlobalSections T).rightDerived n).obj F) :=
   eqToIso (congrArg (fun φ => (ModuleCat.restrictScalars φ).obj
-      (((moduleGlobalSections T).rightDerived n).obj F)) (kOf_eq p))
+      (((AlgebraicGeometry.moduleGlobalSections T).rightDerived n).obj F)) (kOf_eq p))
 
 /-- **`h¹(X ×_k Y, 𝒪) ≤ h¹(X, 𝒪) + h¹(Y, 𝒪)`** for `X`, `Y` proper and geometrically integral
 over an algebraically closed field. -/
 theorem finrank_H1_pullback_le [IsAlgClosed k] {X Y : Scheme.{u}} (fX : X ⟶ Spec (.of k))
     (fY : Y ⟶ Spec (.of k)) [IsProper fX] [IsProper fY] [GeometricallyIntegral fX]
     [GeometricallyIntegral fY] :
-    FiniteDimensional k (cohomologyOverField k (pullback.snd fX fY ≫ fY)
-      (SheafOfModules.unit (pullback fX fY).ringCatSheaf) 1) ∧
-    Module.finrank k (cohomologyOverField k (pullback.snd fX fY ≫ fY)
-      (SheafOfModules.unit (pullback fX fY).ringCatSheaf) 1) ≤
-      Module.finrank k (cohomologyOverField k fX (SheafOfModules.unit X.ringCatSheaf) 1) +
-        Module.finrank k (cohomologyOverField k fY (SheafOfModules.unit Y.ringCatSheaf) 1) := by
+    FiniteDimensional k (AlgebraicGeometry.cohomologyOverField k (pullback.snd fX fY ≫ fY)
+      (SheafOfModules.unit (Limits.pullback fX fY).ringCatSheaf) 1) ∧
+    Module.finrank k (AlgebraicGeometry.cohomologyOverField k (pullback.snd fX fY ≫ fY)
+      (SheafOfModules.unit (Limits.pullback fX fY).ringCatSheaf) 1) ≤
+      Module.finrank k (AlgebraicGeometry.cohomologyOverField k fX (SheafOfModules.unit X.ringCatSheaf) 1) +
+        Module.finrank k (AlgebraicGeometry.cohomologyOverField k fY (SheafOfModules.unit Y.ringCatSheaf) 1) := by
   have := flat_of_spec_field fX
   let π := pullback.snd fX fY
-  let O := SheafOfModules.unit (pullback fX fY).ringCatSheaf
+  let O := SheafOfModules.unit (Limits.pullback fX fY).ringCatSheaf
   let R := ModuleCat.restrictScalars (kOf fY)
   have : R.PreservesHomology := Functor.preservesHomologyOfExact _
   have hS := (exact_leray₁_leray₂ π O).map R
   rw [ShortComplex.moduleCat_exact_iff_range_eq_ker] at hS
-  let eA : R.obj (((moduleGlobalSections Y).rightDerived 1).obj
+  let eA : R.obj (((AlgebraicGeometry.moduleGlobalSections Y).rightDerived 1).obj
       ((Scheme.Modules.pushforward π).obj O)) ≃ₗ[k]
-      cohomologyOverField k fY (SheafOfModules.unit Y.ringCatSheaf) 1 :=
-    (R.mapIso (((moduleGlobalSections Y).rightDerived 1).mapIso (pushforwardSndUnitIso fX fY)) ≪≫
+      AlgebraicGeometry.cohomologyOverField k fY (SheafOfModules.unit Y.ringCatSheaf) 1 :=
+    (R.mapIso (((AlgebraicGeometry.moduleGlobalSections Y).rightDerived 1).mapIso (pushforwardSndUnitIso fX fY)) ≪≫
       (cohomologyOverFieldIso fY _ 1).symm).toLinearEquiv
   let eB : R.obj ((ModuleCat.restrictScalars π.appTop.hom).obj
-      (((moduleGlobalSections (pullback fX fY)).rightDerived 1).obj O)) ≃ₗ[k]
-      cohomologyOverField k (π ≫ fY) O 1 :=
+      (((AlgebraicGeometry.moduleGlobalSections (Limits.pullback fX fY)).rightDerived 1).obj O)) ≃ₗ[k]
+      AlgebraicGeometry.cohomologyOverField k (π ≫ fY) O 1 :=
     ((ModuleCat.restrictScalarsComp'App _ _ (kOf (π ≫ fY)) rfl _).symm ≪≫
       (cohomologyOverFieldIso (π ≫ fY) O 1).symm).toLinearEquiv
   obtain ⟨hCfin, hC⟩ := finrank_globalSections_rightDerived_snd fX fY
-  have := forall_finiteDimensional_cohomologyOverField_unit k fY 1
-  have : FiniteDimensional k (R.obj (((moduleGlobalSections Y).rightDerived 1).obj
+  have := AlgebraicGeometry.forall_finiteDimensional_cohomologyOverField_unit k fY 1
+  have : FiniteDimensional k (R.obj (((AlgebraicGeometry.moduleGlobalSections Y).rightDerived 1).obj
       ((Scheme.Modules.pushforward π).obj O))) := Module.Finite.equiv eA.symm
   obtain ⟨hBfin, hB⟩ := finiteDimensional_and_finrank_le_of_exact
     (R.map (leray₁ π O)).hom (R.map (leray₂ π O)).hom hS

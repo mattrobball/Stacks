@@ -62,7 +62,8 @@ isomorphism `A/I ≅ B/IB` enter, through Stacks 05E9.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TensorProduct
 open scoped ChangeOfRings
 
 universe w u₁ u₂ v u
@@ -393,7 +394,7 @@ constant rather than two; the remaining ones are used here under their canonical
 A second copy of each here would be content-identical but a distinct constant, and the results
 proved here would then not compose with the other consumers of the coreflection. -/
 
-export Dualizing.Coreflection (complexUnit derivedUnit derivedUnit_app_Q isIso_app_of_iso)
+export _root_.Stacks.Dualizing.Coreflection (complexUnit derivedUnit derivedUnit_app_Q isIso_app_of_iso)
 
 section Derived
 
@@ -475,7 +476,7 @@ end Derived
 
 section Coreflection
 
-open CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Pretriangulated
 
 /-- A morphism from an object killed by an idempotent localization into an object on which the
 localization unit is invertible vanishes. -/
@@ -627,7 +628,7 @@ lemma homologyMap_unit_isIso (adj : P ⊣ Q) (K : CochainComplex C ℤ) (i : ℤ
     (hi : IsIso (adj.unit.app
       ((HomologicalComplex.homologyFunctor C (ComplexShape.up ℤ) i).obj K))) :
     IsIso ((HomologicalComplex.homologyFunctor C (ComplexShape.up ℤ) i).map
-      ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app K)) := by
+      (((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app K)) := by
   let S := K.sc i
   have : PreservesFiniteLimits (P ⋙ Q) := comp_preservesFiniteLimits P Q
   have : PreservesFiniteColimits (P ⋙ Q) := comp_preservesFiniteColimits P Q
@@ -643,8 +644,8 @@ cohomology the unit already inverts. -/
 lemma mapDerivedAdjunction_unit_app_isIso (adj : P ⊣ Q) (K : CochainComplex C ℤ)
     (hη : ∀ i, IsIso (adj.unit.app
       ((HomologicalComplex.homologyFunctor C (ComplexShape.up ℤ) i).obj K))) :
-    IsIso (adj.mapDerivedCategory.unit.app (DerivedCategory.Q.obj K)) := by
-  let η := (adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app K
+    IsIso ((CategoryTheory.Adjunction.mapDerivedCategory adj).unit.app (DerivedCategory.Q.obj K)) := by
+  let η := ((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app K
   have hq : HomologicalComplex.quasiIso C (ComplexShape.up ℤ) η := by
     rw [HomologicalComplex.mem_quasiIso_iff, quasiIso_iff]
     intro i
@@ -653,14 +654,14 @@ lemma mapDerivedAdjunction_unit_app_isIso (adj : P ⊣ Q) (K : CochainComplex C 
   have hηQ : IsIso (DerivedCategory.Q.map η) :=
     (Localization.inverts DerivedCategory.Q
       (HomologicalComplex.quasiIso C (ComplexShape.up ℤ))) η hq
-  rw [Adjunction.mapDerivedCategory, Adjunction.localization_unit_app]
+  rw [CategoryTheory.Adjunction.mapDerivedCategory, Adjunction.localization_unit_app]
   infer_instance
 
 /-- The unit of the derived adjunction is invertible at an object whose cohomology the unit
 already inverts. -/
 lemma mapDerivedAdjunction_unit_isIso (adj : P ⊣ Q) (X : DerivedCategory C)
     (hη : ∀ i, IsIso (adj.unit.app ((DerivedCategory.homologyFunctor C i).obj X))) :
-    IsIso (adj.mapDerivedCategory.unit.app X) := by
+    IsIso ((CategoryTheory.Adjunction.mapDerivedCategory adj).unit.app X) := by
   let K := DerivedCategory.Q.objPreimage X
   let e := DerivedCategory.Q.objObjPreimageIso X
   have hηK : ∀ i, IsIso (adj.unit.app
@@ -671,7 +672,7 @@ lemma mapDerivedAdjunction_unit_isIso (adj : P ⊣ Q) (X : DerivedCategory C)
       adjunction_unit_isIso_of_iso adj ((DerivedCategory.homologyFunctor C i).mapIso e) (hη i)
     exact adjunction_unit_isIso_of_iso adj
       ((DerivedCategory.homologyFunctorFactors C i).app K).symm h1
-  exact adjunction_unit_isIso_of_iso adj.mapDerivedCategory e.symm
+  exact adjunction_unit_isIso_of_iso (CategoryTheory.Adjunction.mapDerivedCategory adj) e.symm
     (mapDerivedAdjunction_unit_app_isIso adj K hηK)
 
 end FlatBaseChange
@@ -852,7 +853,7 @@ theorem bijective_mapDerivedCategory_map_of_powerTorsion
   let G := ModuleCat.restrictScalars.{max uR (max uA uM), uR, uA} (algebraMap A B)
   let adj : F ⊣ G :=
     ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} (algebraMap A B)
-  let adjD := adj.mapDerivedCategory
+  let adjD := (CategoryTheory.Adjunction.mapDerivedCategory adj)
   let Φ := F.mapDerivedCategory ⋙ G.mapDerivedCategory
   have hΦ : ∀ (f : A) (Z : DerivedCategory (ModuleCat.{max uR (max uA uM)} A)),
       IsIso ((locDerivedUnit.{max uA uM} f).app
@@ -964,3 +965,4 @@ theorem bijective_extBaseChange_of_powerTorsion
 end Main
 
 end Dualizing.PowerTorsionBaseChange
+end Stacks

@@ -81,8 +81,8 @@ namespace Stacks.WeilCohomology
 `Corrʳ(X, Y) ≃ CH_{e-r}(X × Y) ⊗ ℚ`. -/
 theorem corrEquivCorrespondence_corrCongr {k : Type u} [Field k] {X Y : Scheme.{u}}
     (sX : X ⟶ (fieldChowSituation k).S) (sY : Y ⟶ (fieldChowSituation k).S) [Smooth sX]
-    [IsSeparated sX] [Smooth sY] [IsSeparated sY] {d e : ℕ} (hX : RelativeDimension sX d)
-    (hY : RelativeDimension sY e) {r r' : ℤ} (h : r = r') (c : Corr k sX sY r) :
+    [IsSeparated sX] [Smooth sY] [IsSeparated sY] {d e : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hY : AlgebraicGeometry.RelativeDimension sY e) {r r' : ℤ} (h : r = r') (c : Corr k sX sY r) :
     corrEquivCorrespondence k sX sY hX hY r' (corrCongr k sX sY h c) =
       correspondenceCongr k sX sY h (corrEquivCorrespondence k sX sY hX hY r c) := by
   subst h
@@ -111,7 +111,7 @@ theorem of_eq_of_corrCongr {X Y : (SmoothProjectiveScheme k).FullSubcategory} {r
 agree as soon as their classes on the product agree, read in a common degree. -/
 theorem of_eq_of_corrEquivCorrespondence {X Y : (SmoothProjectiveScheme k).FullSubcategory}
     {d e : ℕ}
-    (hX : RelativeDimension X.obj.hom d) (hY : RelativeDimension Y.obj.hom e) {r r' : ℤ}
+    (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e) {r r' : ℤ}
     (h : r = r') (c : SmoothProjectiveCorr X Y r) (c' : SmoothProjectiveCorr X Y r')
     (H : correspondenceCongr k X.obj.hom Y.obj.hom h
         (corrEquivCorrespondence k X.obj.hom Y.obj.hom hX hY r
@@ -131,7 +131,7 @@ end CorrespondenceCategory
 open CorrespondenceCategory
 
 variable {k} (X : (SmoothProjectiveScheme k).FullSubcategory) {d : ℕ}
-    (hX : RelativeDimension X.obj.hom d)
+    (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d)
 
 /-! ### The unit and the counit -/
 
@@ -204,12 +204,12 @@ attribute [local instance] isClosedImmersion_unitDiagonal isClosedImmersion_coun
 
 /-- `Spec k` has dimension `0`. -/
 theorem relativeDimension_tensorUnit :
-    RelativeDimension (𝟙_ ((SmoothProjectiveScheme k).FullSubcategory)).obj.hom 0 :=
+    AlgebraicGeometry.RelativeDimension (𝟙_ ((SmoothProjectiveScheme k).FullSubcategory)).obj.hom 0 :=
   relativeDimension_identity _
 
 /-- `X × X` has dimension `d + d`. -/
-theorem relativeDimension_tensorSelf (hX : RelativeDimension X.obj.hom d) :
-    RelativeDimension (X ⊗ X).obj.hom (d + d) :=
+theorem relativeDimension_tensorSelf (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) :
+    AlgebraicGeometry.RelativeDimension (X ⊗ X).obj.hom (d + d) :=
   relativeDimension_prodBase k X.obj.hom X.obj.hom hX hX
 
 /-- **The unit of the duality**, `η = [Δ] ∈ Corr^d(Spec k, X × X)`, the class of the diagonal
@@ -246,12 +246,12 @@ def dualityCounit :
 
 /-- The unit of the duality has degree `d`. -/
 theorem dualityUnit_mem_grade :
-    dualityUnit X hX ∈ GradedCategory.grade (R := ℚ) _ _ (d : ℤ) :=
+    dualityUnit X hX ∈ CategoryTheory.GradedCategory.grade (R := ℚ) _ _ (d : ℤ) :=
   (GradedCompositionData.mem_grade_iff _).2 ⟨_, rfl⟩
 
 /-- The counit of the duality has degree `-d`. -/
 theorem dualityCounit_mem_grade :
-    dualityCounit X hX ∈ GradedCategory.grade (R := ℚ) _ _ (-(d : ℤ)) :=
+    dualityCounit X hX ∈ CategoryTheory.GradedCategory.grade (R := ℚ) _ _ (-(d : ℤ)) :=
   (GradedCompositionData.mem_grade_iff _).2 ⟨_, rfl⟩
 
 /-! ### The classes of the pieces of the triangle identities -/
@@ -311,26 +311,26 @@ theorem graphMorphism_id_prodBase :
   rw [prodBase, ← Category.assoc, graphMorphism_fst, Category.id_comp]
 
 /-- `Spec k × X` has dimension `0 + d`. -/
-theorem relativeDimension_unitTensor (hX : RelativeDimension X.obj.hom d) :
-    RelativeDimension (𝟙_ ((SmoothProjectiveScheme k).FullSubcategory) ⊗ X).obj.hom (0 + d) :=
+theorem relativeDimension_unitTensor (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) :
+    AlgebraicGeometry.RelativeDimension (𝟙_ ((SmoothProjectiveScheme k).FullSubcategory) ⊗ X).obj.hom (0 + d) :=
   relativeDimension_of_eq rfl ((Nat.add_comm d 0) ▸
     relativeDimension_prodBase k _ X.obj.hom (relativeDimension_tensorUnit (k := k)) hX)
 
 /-- `(X × X) × X` has dimension `(d + d) + d`. -/
-theorem relativeDimension_tensorSelfTensor (hX : RelativeDimension X.obj.hom d) :
-    RelativeDimension ((X ⊗ X) ⊗ X).obj.hom ((d + d) + d) :=
+theorem relativeDimension_tensorSelfTensor (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) :
+    AlgebraicGeometry.RelativeDimension ((X ⊗ X) ⊗ X).obj.hom ((d + d) + d) :=
   relativeDimension_of_eq rfl ((Nat.add_comm d (d + d)) ▸
     relativeDimension_prodBase k _ X.obj.hom (relativeDimension_tensorSelf X hX) hX)
 
 /-- `X × (X × X)` has dimension `d + (d + d)`. -/
-theorem relativeDimension_tensorTensorSelf (hX : RelativeDimension X.obj.hom d) :
-    RelativeDimension (X ⊗ (X ⊗ X)).obj.hom (d + (d + d)) :=
+theorem relativeDimension_tensorTensorSelf (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) :
+    AlgebraicGeometry.RelativeDimension (X ⊗ (X ⊗ X)).obj.hom (d + (d + d)) :=
   relativeDimension_of_eq rfl ((Nat.add_comm (d + d) d) ▸
     relativeDimension_prodBase k X.obj.hom _ hX (relativeDimension_tensorSelf X hX))
 
 /-- `X × Spec k` has dimension `d + 0`. -/
-theorem relativeDimension_tensorUnitRight (hX : RelativeDimension X.obj.hom d) :
-    RelativeDimension (X ⊗ 𝟙_ ((SmoothProjectiveScheme k).FullSubcategory)).obj.hom (d + 0) :=
+theorem relativeDimension_tensorUnitRight (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) :
+    AlgebraicGeometry.RelativeDimension (X ⊗ 𝟙_ ((SmoothProjectiveScheme k).FullSubcategory)).obj.hom (d + 0) :=
   relativeDimension_of_eq rfl ((Nat.add_comm 0 d) ▸
     relativeDimension_prodBase k X.obj.hom _ hX (relativeDimension_tensorUnit (k := k)))
 
@@ -355,14 +355,14 @@ private theorem corrEquivCorrespondence_tensor_closedSubscheme {X X' Y Y' : Sche
     {sY : Y ⟶ (fieldChowSituation k).S} {sY' : Y' ⟶ (fieldChowSituation k).S}
     [Smooth sX] [Smooth sX'] [Smooth sY] [Smooth sY']
     [IsProper sX] [IsProper sX'] [IsProper sY] [IsProper sY'] {d d' e e' : ℕ}
-    (hX : RelativeDimension sX d) (hX' : RelativeDimension sX' d') (hY : RelativeDimension sY e)
-    (hY' : RelativeDimension sY' e') (hXX : RelativeDimension (prodBase sX sX') (d + d'))
-    (hYY : RelativeDimension (prodBase sY sY') (e + e')) {r r' : ℤ} (c : Corr k sX sY r)
+    (hX : AlgebraicGeometry.RelativeDimension sX d) (hX' : AlgebraicGeometry.RelativeDimension sX' d') (hY : AlgebraicGeometry.RelativeDimension sY e)
+    (hY' : AlgebraicGeometry.RelativeDimension sY' e') (hXX : AlgebraicGeometry.RelativeDimension (prodBase sX sX') (d + d'))
+    (hYY : AlgebraicGeometry.RelativeDimension (prodBase sY sY') (e + e')) {r r' : ℤ} (c : Corr k sX sY r)
     (c' : Corr k sX' sY' r') {A A' : Scheme.{u}} (a : A ⟶ Limits.pullback sX sY)
     [IsClosedImmersion a] (a' : A' ⟶ Limits.pullback sX' sY') [IsClosedImmersion a']
     {qA : A ⟶ (fieldChowSituation k).S} {qA' : A' ⟶ (fieldChowSituation k).S} [Smooth qA]
     [Smooth qA'] (hqA : a ≫ prodBase sX sY = qA) (hqA' : a' ≫ prodBase sX' sY' = qA')
-    {nA nA' : ℕ} (hA : RelativeDimension qA nA) (hA' : RelativeDimension qA' nA')
+    {nA nA' : ℕ} (hA : AlgebraicGeometry.RelativeDimension qA nA) (hA' : AlgebraicGeometry.RelativeDimension qA' nA')
     (hnA : (nA : ℤ) = e - r) (hnA' : (nA' : ℤ) = e' - r')
     (hc : corrEquivCorrespondence k sX sY hX hY r c =
       (1 : ℚ) ⊗ₜ[ℤ] QuotientAddGroup.mk (cycleAssociatedToClosedSubscheme (fieldChowSituation k)

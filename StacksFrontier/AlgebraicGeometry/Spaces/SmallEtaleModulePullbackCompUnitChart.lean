@@ -45,16 +45,18 @@ together with the reindexing identity that assembles the four.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A composite of morphisms of `𝒪`-modules on the small étale site acts on sections by
 composition.  Stated for `AlgebraicGeometry.Space.Modules` so that peeling a composite off a
@@ -261,3 +263,4 @@ end Comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

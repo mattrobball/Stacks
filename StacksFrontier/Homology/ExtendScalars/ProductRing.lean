@@ -49,6 +49,7 @@ The `B × C`-algebra structures on `B` and on `C` are the local instances
 `ModuleCat.extendScalars` and so do not depend on them.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TensorProduct
@@ -56,6 +57,7 @@ open CategoryTheory CategoryTheory.Limits TensorProduct
 universe u
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- `B` as a `B × C`-algebra along the first projection. -/
 @[instance_reducible]
@@ -113,8 +115,9 @@ end ModuleCat
 /-! ### Flatness and surjectivity of the two projections -/
 
 namespace RingHom
+open scoped _root_.RingHom
 
-open ModuleCat
+open ModuleCat _root_.ModuleCat
 
 attribute [local instance] algebraProdFst algebraProdSnd
 
@@ -143,6 +146,7 @@ end RingHom
 /-! ### Base change along an algebra carrying a linear section -/
 
 namespace Module
+open scoped _root_.Module
 
 variable {D : Type u} [CommRing D] {R : Type u} [CommRing R] [Algebra D R]
 
@@ -214,6 +218,7 @@ private theorem isIso_of_isIso_of_commSq {A : Type*} [Category A] {X₁ X₂ Y�
   infer_instance
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {A₁ A₂ : Type*} [Category A₁] [Category A₂] [Abelian A₁] [Abelian A₂]
   (F : A₁ ⥤ A₂) [F.Additive] [F.PreservesHomology]
@@ -242,6 +247,7 @@ end CategoryTheory
 /-! ### Vanishing of a base change killed by an element with image `1` -/
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 open scoped ChangeOfRings
 
@@ -271,6 +277,7 @@ end ModuleCat
 /-! ### The two base changes along the projections of a product ring -/
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 attribute [local instance] algebraProdFst algebraProdSnd
 
@@ -322,11 +329,12 @@ theorem quasiIso_of_quasiIso_extendScalars_prod
     extendScalars_preservesHomology_of_flat.{u, u} _ (RingHom.flat_snd B C)
   exact ⟨fun i => (quasiIsoAt_iff_isIso_homologyMap f i).2
     (isIso_of_isIso_extendScalars_prod _
-      ((ModuleCat.extendScalars (RingHom.fst B C)).isIso_map_homologyMap f i
-        ((quasiIsoAt_iff_isIso_homologyMap _ i).1 (hB.quasiIsoAt i)))
-      ((ModuleCat.extendScalars (RingHom.snd B C)).isIso_map_homologyMap f i
-        ((quasiIsoAt_iff_isIso_homologyMap _ i).1 (hC.quasiIsoAt i))))⟩
+      ((CategoryTheory.Functor.isIso_map_homologyMap (ModuleCat.extendScalars (RingHom.fst B C)) f i
+        ((quasiIsoAt_iff_isIso_homologyMap _ i).1 (hB.quasiIsoAt i))))
+      ((CategoryTheory.Functor.isIso_map_homologyMap (ModuleCat.extendScalars (RingHom.snd B C)) f i
+        ((quasiIsoAt_iff_isIso_homologyMap _ i).1 (hC.quasiIsoAt i)))))⟩
 
 end ModuleCat
 
 end
+end Stacks

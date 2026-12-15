@@ -53,9 +53,10 @@ are sheaves of not necessarily commutative rings, all at the universe of the tot
 * [Stacks Project, Tag 09WE](https://stacks.math.columbia.edu/tag/09WE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
@@ -249,3 +250,4 @@ end SimplicialSite
 end CategoryTheory
 
 end
+end Stacks

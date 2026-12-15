@@ -30,13 +30,15 @@ identification `ε⁻¹𝒪_{X₋₁} = 𝒪_{const(X₋₁)}`.
 
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 variable (Z : AlgebraicSpaces B S hS)
 
@@ -72,7 +74,7 @@ instance constForget_isContinuous :
   op_comp_isSheaf_of_types G := by
     rw [Presieve.isSheaf_coverage]
     rintro U R ⟨E, hE, rfl⟩
-    refine Presieve.isSheafFor_ofArrows_map_of_isSheafFor_simplicialSmallEtaleSite
+    refine CategoryTheory.Presieve.isSheafFor_ofArrows_map_of_isSheafFor_simplicialSmallEtaleSite
       (degreeInclusion ((Functor.const _).obj Z) U.degree) _ E.X E.f ?_
     exact (Presieve.isSheafFor_iff_generate _).2 ((isSheaf_iff_isSheaf_of_type _ _).1 G.property _
       (Precoverage.generate_mem_toGrothendieck
@@ -83,7 +85,7 @@ functor forgetting the simplicial degree: its inverse image is restriction. -/
 noncomputable def constToposHom :
     MorphismOfTopoi (Sheaf (topology ((Functor.const _).obj Z)) (Type (u + 1)))
       (Sheaf (SpacesEtale.topology B S hS Z) (Type (u + 1))) :=
-  Functor.morphismOfTopoiOfCocontinuous.{u + 1, u + 1, u + 1, u + 1, u + 1} (constForget Z) _ _
+  CategoryTheory.Functor.morphismOfTopoiOfCocontinuous.{u + 1, u + 1, u + 1, u + 1, u + 1} (constForget Z) _ _
 
 /-- The structure sheaf of `const(Z)` is the restriction of that of `Z`. -/
 theorem structureSheaf_const :
@@ -114,3 +116,4 @@ noncomputable def augmentationRingedToposHom (a : X ⟶ (Functor.const _).obj Z)
     (Z := spacesEtaleRingedTopos B S hS Z) (constRingedToposHom Z) (ringedToposHom a)
 
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+end Stacks

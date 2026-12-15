@@ -103,7 +103,7 @@ restriction on `ℤ/ℓ_{Zᵢ}`, `gᵢ` being finite. -/
 theorem surjective_etaleCohomologyRestrictionMap_constant_zmod_of_normal
     {Y : Scheme.{u}} (π : Y ⟶ Spec (.of k)) [IsProper π] (hdim : topologicalKrullDim Y ≤ 1)
     (ℓ : ℕ) (q : ℕ)
-    (hbase : ∀ (C : Scheme.{u}) (πC : C ⟶ Spec (.of k)), IsProper πC → IsNormal C →
+    (hbase : ∀ (C : Scheme.{u}) (πC : C ⟶ Spec (.of k)), IsProper πC → AlgebraicGeometry.IsNormal C →
       IrreducibleSpace C → topologicalKrullDim C ≤ 1 →
       Function.Surjective (etaleCohomologyRestrictionMap.{u, 0, u + 1}
         (scalarExtensionFst k k' πC) ((constantSheaf C.smallEtaleTopology
@@ -118,15 +118,15 @@ theorem surjective_etaleCohomologyRestrictionMap_constant_zmod_of_normal
       ((constantSheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1}).obj
         (AddCommGrpCat.of (ULift.{u + 1} (ZMod ℓ)))) q) := by
   have : LocallyOfFiniteType π := inferInstance
-  let ν := normalizationOverField k π
-  have : IsFinite ν := isFinite_normalizationOverField k π
-  have : IsDominant ν := isDominant_normalizationOverField k π
+  let ν := AlgebraicGeometry.normalizationOverField k π
+  have : IsFinite ν := AlgebraicGeometry.isFinite_normalizationOverField k π
+  have : IsDominant ν := AlgebraicGeometry.isDominant_normalizationOverField k π
   obtain ⟨I, Z, hirr, hnorm, e, -⟩ :=
-    exists_iso_normalizationSchemeOverField_coproduct_normal_irreducible k π
+    AlgebraicGeometry.exists_iso_normalizationSchemeOverField_coproduct_normal_irreducible k π
   have : ∀ i, Nonempty (Z i) := fun i => (hirr i).toNonempty
   have : CompactSpace (∐ Z : Scheme.{u}) := by
     have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace π
-    have : CompactSpace (normalizationSchemeOverField k π) :=
+    have : CompactSpace (AlgebraicGeometry.normalizationSchemeOverField k π) :=
       QuasiCompact.compactSpace_of_compactSpace ν
     exact (QuasiCompact.compactSpace_of_compactSpace e.inv :)
   have : Finite I := finite_of_compactSpace_sigma Z
@@ -178,7 +178,7 @@ theorem surjective_etaleCohomologyRestrictionMap_constant_zmod_of_normal
   exact surjective_etaleCohomologyRestrictionMap_of_iso_objectUniverse.{u, u + 1} _
     ((etaleAbelianInverseImageConstantIso.{u, 0} (g a)).app _).symm q
     (hbase (Z (σ a)) (g a ≫ π) inferInstance inferInstance inferInstance
-      ((topologicalKrullDim_le_of_locallyQuasiFinite (g a)).trans hdim))
+      ((AlgebraicGeometry.topologicalKrullDim_le_of_locallyQuasiFinite (g a)).trans hdim))
 
 omit [IsSepClosed k] [IsSepClosed k'] in
 /-- **The constant sheaf of a finite group killed by `ℓ` on a curve, through the components of its
@@ -190,7 +190,7 @@ theorem surjective_etaleCohomologyRestrictionMap_constant_of_normal
     {Y : Scheme.{u}} (π : Y ⟶ Spec (.of k)) [IsProper π] (hdim : topologicalKrullDim Y ≤ 1)
     (ℓ : ℕ) [Fact ℓ.Prime] (M : AddCommGrpCat.{u + 1}) [Finite M] (hM : (ℓ : ℤ) • 𝟙 M = 0)
     (q : ℕ)
-    (hbase : ∀ (C : Scheme.{u}) (πC : C ⟶ Spec (.of k)), IsProper πC → IsNormal C →
+    (hbase : ∀ (C : Scheme.{u}) (πC : C ⟶ Spec (.of k)), IsProper πC → AlgebraicGeometry.IsNormal C →
       IrreducibleSpace C → topologicalKrullDim C ≤ 1 →
       Function.Surjective (etaleCohomologyRestrictionMap.{u, 0, u + 1}
         (scalarExtensionFst k k' πC) ((constantSheaf C.smallEtaleTopology

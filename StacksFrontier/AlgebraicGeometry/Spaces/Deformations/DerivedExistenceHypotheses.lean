@@ -57,18 +57,20 @@ proved elsewhere (see above).
 * [Stacks Project, Tag 04XY](https://stacks.math.columbia.edu/tag/04XY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open AlgebraicGeometry.GrothendieckExistence (limitBase)
+open _root_.CategoryTheory
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A closed subset of the points of an algebraic space proper over `Y` is proper over `Y`:
@@ -113,3 +115,4 @@ end DerivedExistenceSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

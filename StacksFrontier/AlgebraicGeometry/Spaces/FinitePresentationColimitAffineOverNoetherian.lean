@@ -91,6 +91,7 @@ conclusion's index is claimed, and the tag claims none.
 * [Stacks Project, Tag 03LX](https://stacks.math.columbia.edu/tag/03LX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -101,16 +102,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.CategoryTheory.FilteredColimitCokernelPresentation (IsCompactDiagram
   exists_isColimit_cokernel)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **The intermediate claim of the proof of Stacks 07UW**: with `f : X ⟶ Y` an affine morphism
 of algebraic spaces and `Y` Noetherian, every quasi-coherent `𝒪_X`-module `M` is a quotient of a
@@ -124,32 +126,32 @@ Stacks 05VR for an arbitrary morphism, and `hepi` is step 3 of the source's proo
 arbitrary affine morphism.  None of them mentions `f`, `X`, `Y` or `M`. -/
 theorem exists_epi_isColimit_isFinitePresentation_of_isAffineHom
     (hNoeth : ∀ Z : AlgebraicSpaces B S hS, IsNoetherian B S hS hZ Z.obj →
-      ∀ N : Modules.{u, u} B S hS Z.obj Z.property, N.IsQuasicoherentOnSite →
+      ∀ N : Modules.{u, u} B S hS Z.obj Z.property, (SheafOfModules.IsQuasicoherentOnSite N) →
         ∃ (I : Type u) (inst : SmallCategory I),
           let _ := inst
           ∃ (_ : IsFiltered I) (D : I ⥤ Modules.{u, u} B S hS Z.obj Z.property)
             (φ : D ⟶ (Functor.const I).obj N),
             (∀ i, (D.obj i).IsFinitePresentation) ∧ Nonempty (IsColimit (Cocone.mk N φ)))
     (hpush : ∀ (Z W : AlgebraicSpaces B S hS) (g : Z ⟶ W), IsAffineHom B S hS g.hom →
-      ∀ N : Modules.{u, u} B S hS Z.obj Z.property, N.IsQuasicoherentOnSite →
-        ((modulePushforward B S hS g).obj N).IsQuasicoherentOnSite)
+      ∀ N : Modules.{u, u} B S hS Z.obj Z.property, (SheafOfModules.IsQuasicoherentOnSite N) →
+        (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS g).obj N)))
     (hpull : ∀ (Z W : AlgebraicSpaces B S hS) (g : Z ⟶ W)
         (N : Modules.{u, u} B S hS W.obj W.property),
-      (N.IsQuasicoherentOnSite → ((modulePullback B S hS g).obj N).IsQuasicoherentOnSite) ∧
+      ((SheafOfModules.IsQuasicoherentOnSite N) → (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj N))) ∧
         (N.IsFinitePresentation → ((modulePullback B S hS g).obj N).IsFinitePresentation))
     (hepi : ∀ (Z W : AlgebraicSpaces B S hS) (g : Z ⟶ W), IsAffineHom B S hS g.hom →
-      ∀ N : Modules.{u, u} B S hS Z.obj Z.property, N.IsQuasicoherentOnSite →
+      ∀ N : Modules.{u, u} B S hS Z.obj Z.property, (SheafOfModules.IsQuasicoherentOnSite N) →
         Epi ((modulePullbackAdjunction B S hS g).counit.app N))
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsAffineHom B S hS f.hom)
     (hY : IsNoetherian B S hS hZ Y.obj)
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite) :
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     ∃ (I : Type u) (inst : SmallCategory I),
       let _ := inst
       ∃ (_ : IsFiltered I) (H : I ⥤ Modules.{u, u} B S hS X.obj X.property) (c : Cocone H)
         (e : c.pt ⟶ M),
         (∀ i, (H.obj i).IsFinitePresentation) ∧ Nonempty (IsColimit c) ∧ Epi e ∧
-          c.pt.IsQuasicoherentOnSite := by
-  have hfM : ((modulePushforward B S hS f).obj M).IsQuasicoherentOnSite := hpush X Y f hf M hM
+          (SheafOfModules.IsQuasicoherentOnSite c.pt) := by
+  have hfM : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS f).obj M)) := hpush X Y f hf M hM
   obtain ⟨I, inst, hfil, D, φ, hDfp, ⟨hcol⟩⟩ :=
     hNoeth Y hY ((modulePushforward B S hS f).obj M) hfM
   let _ := inst
@@ -177,28 +179,28 @@ such colimits; Stacks 07U7 on `X` and the formal passage from that cokernel to t
 colimit of the cokernels of the representing maps conclude. -/
 theorem isFilteredColimit_isFinitePresentation_of_isAffineHom
     (hNoeth : ∀ Z : AlgebraicSpaces B S hS, IsNoetherian B S hS hZ Z.obj →
-      ∀ N : Modules.{u, u} B S hS Z.obj Z.property, N.IsQuasicoherentOnSite →
+      ∀ N : Modules.{u, u} B S hS Z.obj Z.property, (SheafOfModules.IsQuasicoherentOnSite N) →
         ∃ (I : Type u) (inst : SmallCategory I),
           let _ := inst
           ∃ (_ : IsFiltered I) (D : I ⥤ Modules.{u, u} B S hS Z.obj Z.property)
             (φ : D ⟶ (Functor.const I).obj N),
             (∀ i, (D.obj i).IsFinitePresentation) ∧ Nonempty (IsColimit (Cocone.mk N φ)))
     (hpush : ∀ (Z W : AlgebraicSpaces B S hS) (g : Z ⟶ W), IsAffineHom B S hS g.hom →
-      ∀ N : Modules.{u, u} B S hS Z.obj Z.property, N.IsQuasicoherentOnSite →
-        ((modulePushforward B S hS g).obj N).IsQuasicoherentOnSite)
+      ∀ N : Modules.{u, u} B S hS Z.obj Z.property, (SheafOfModules.IsQuasicoherentOnSite N) →
+        (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS g).obj N)))
     (hpull : ∀ (Z W : AlgebraicSpaces B S hS) (g : Z ⟶ W)
         (N : Modules.{u, u} B S hS W.obj W.property),
-      (N.IsQuasicoherentOnSite → ((modulePullback B S hS g).obj N).IsQuasicoherentOnSite) ∧
+      ((SheafOfModules.IsQuasicoherentOnSite N) → (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj N))) ∧
         (N.IsFinitePresentation → ((modulePullback B S hS g).obj N).IsFinitePresentation))
     (hepi : ∀ (Z W : AlgebraicSpaces B S hS) (g : Z ⟶ W), IsAffineHom B S hS g.hom →
-      ∀ N : Modules.{u, u} B S hS Z.obj Z.property, N.IsQuasicoherentOnSite →
+      ∀ N : Modules.{u, u} B S hS Z.obj Z.property, (SheafOfModules.IsQuasicoherentOnSite N) →
         Epi ((modulePullbackAdjunction B S hS g).counit.app N))
     (hqcqs : ∀ (Z W : AlgebraicSpaces B S hS) (g : Z ⟶ W), IsAffineHom B S hS g.hom →
       IsNoetherian B S hS hZ W.obj →
         IsQuasiCompactSpace B S hS Z.obj ∧ IsAbsolutelyQuasiSeparated B S hS hZ Z.obj)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsAffineHom B S hS f.hom)
     (hY : IsNoetherian B S hS hZ Y.obj)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     ∃ (K : Type (u + 1)) (inst : Category.{u} K),
       let _ := inst
       ∃ (_ : IsFiltered K) (D : K ⥤ Modules.{u, u} B S hS X.obj X.property)
@@ -213,7 +215,7 @@ theorem isFilteredColimit_isFinitePresentation_of_isAffineHom
   have := hepie
   have := hqcH
   have := hF
-  have hkerqc : (kernel e).IsQuasicoherentOnSite :=
+  have hkerqc : (SheafOfModules.IsQuasicoherentOnSite (kernel e)) :=
     isQuasicoherentOnSite_kernel_of_isCartesian B S hS X.obj X.property e
       (isQuasicoherentOnSite_iff_isCartesianOnAffineCharts B S hS X.obj X.property)
   obtain ⟨J, instJ, hfilJ, G, cG, e', hGfp, ⟨hcolG⟩, hepie', -⟩ :=
@@ -248,3 +250,4 @@ theorem isFilteredColimit_isFinitePresentation_of_isAffineHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

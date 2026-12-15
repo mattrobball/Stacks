@@ -36,12 +36,14 @@ change over `A` and transported to a `B ⊗[A] A'`-linear equivalence.
 
 @[expose] public section
 
-open CategoryTheory IsLocalRing
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u v w x y z
 
 namespace Module.FlatAtPointSituation
+open scoped _root_.Module
 
 /-- Along an integral local homomorphism of local rings the maximal ideal of the target is the
 radical of the extension of the maximal ideal of the source. -/
@@ -318,3 +320,4 @@ public theorem flatAtPointFunctor_eq_of_finite (S : FlatAtPointSituation.{u, v, 
       h q hq ((hJ q).mpr (hqp ▸ hpcond)))
 
 end Module.FlatAtPointSituation
+end Stacks

@@ -70,9 +70,10 @@ unfold, and instantiated in a single application.
 * [Stacks Project, Lemma 60.19.2, Tag 07LD](https://stacks.math.columbia.edu/tag/07LD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open DividedPowers
+open _root_.DividedPowers
 open scoped TensorProduct
 
 universe uA uB uW
@@ -191,7 +192,7 @@ theorem dividedPowerPolynomialFormsEquiv_decompositionGenerator (i j n : ℕ) (h
     (omega : dividedPowerDifferentialForms (A := A) B.dividedPowers i) :
     dividedPowerPolynomialFormsEquiv A B W n
         (decompositionGenerator A B W i j n hij L J omega) =
-      DirectSum.lof (setIndexedDividedPowerPolynomialAlgebra B W)
+      DirectSum.lof (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
         {ij : ℕ × ℕ // ij.1 + ij.2 = n}
         (fun ij ↦ polynomialBidegreeForms A B W ij.val.1 ij.val.2) ⟨(i, j), hij⟩
         ((polynomialBidegreeFormsMonomialEquiv A B W i j).symm
@@ -285,9 +286,9 @@ is the one slot of the decomposition the retraction sees, and so the one the pro
 theorem sectorGenerator_zero_zero (n : ℕ) (v : Fin 0 → W)
     (omega : dividedPowerDifferentialForms (A := A) B.dividedPowers n) :
     sectorGenerator A B W (0 : W →₀ ℕ) n omega 0 v = coefficientFormsMap A B W n omega := by
-  have hmono : dividedPowerPolynomialMonomial (B : Type uB) (0 : W →₀ ℕ) = 1 := by
-    simp [dividedPowerPolynomialMonomial]
-  change dividedPowerPolynomialMonomial (B : Type uB) (0 : W →₀ ℕ) •
+  have hmono : DividedPowers.dividedPowerPolynomialMonomial (B : Type uB) (0 : W →₀ ℕ) = 1 := by
+    simp [DividedPowers.dividedPowerPolynomialMonomial]
+  change DividedPowers.dividedPowerPolynomialMonomial (B : Type uB) (0 : W →₀ ℕ) •
       exteriorPower.wedgeMul n 0 (coefficientFormsMap A B W n omega)
         (variableWedge A B W 0 v) = _
   rw [hmono, one_smul, wedgeMul_variableWedge_zero]
@@ -304,7 +305,7 @@ is again a generator with no variable differential, and there the homotopy is ze
 theorem relativeFormsHomotopy_dividedPowerDeRham_coefficientFormsMap (n : ℕ)
     (omega : dividedPowerDifferentialForms (A := A) B.dividedPowers n) :
     relativeFormsHomotopy A B W n
-        (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n
+        (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
           (coefficientFormsMap A B W n omega)) = 0 := by
   rw [← coefficientFormsMap_dividedPowerDeRham,
     ← sectorGenerator_zero_zero A B W (n + 1)
@@ -353,11 +354,11 @@ Through the sector map the de Rham differential is the total differential `D_hor
 bidegree `(i, j + 1)`.  The first bracket is zero and the second is the identity. -/
 theorem relativeFormsHomotopy_identity_relativeSectorMapDeg (K : W →₀ ℕ) (hK : K ≠ 0)
     (i j : ℕ) (y : sectorModule A B W K i (j + 1)) :
-    dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) (i + j)
+    dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (i + j)
           (relativeFormsHomotopy A B W (i + j)
             (relativeSectorMapDeg A B W K i (j + 1) (i + j + 1) rfl y)) +
         relativeFormsHomotopy A B W (i + j + 1)
-          (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) (i + j + 1)
+          (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (i + j + 1)
             (relativeSectorMapDeg A B W K i (j + 1) (i + j + 1) rfl y)) =
       relativeSectorMapDeg A B W K i (j + 1) (i + j + 1) rfl y := by
   have hhor : (i + 1) + j = i + j + 1 := by omega
@@ -371,7 +372,7 @@ theorem relativeFormsHomotopy_identity_relativeSectorMapDeg (K : W →₀ ℕ) (
     (relativeSectorKoszulDifferential A B W K i (j + 1) y)
   refine Eq.trans (congrArg₂ (· + ·)
     (congrArg (fun z : dividedPowerPolynomialForms A B W (i + j) ↦
-      dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) (i + j) z) e1)
+      dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (i + j) z) e1)
     (congrArg (fun z : dividedPowerPolynomialForms A B W (i + j + 1 + 1) ↦
       relativeFormsHomotopy A B W (i + j + 1) z) e3)) ?_
   refine Eq.trans (congrArg₂ (· + ·) e2
@@ -394,7 +395,7 @@ is no outgoing homotopy, and the whole of the identity is the degree-zero Koszul
 theorem relativeFormsHomotopy_identity_relativeSectorMapDeg_zero (K : W →₀ ℕ) (hK : K ≠ 0)
     (n : ℕ) (y : sectorModule A B W K n 0) :
     relativeFormsHomotopy A B W n
-        (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n
+        (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
           (relativeSectorMapDeg A B W K n 0 n rfl y)) =
       relativeSectorMapDeg A B W K n 0 n rfl y := by
   rw [relativeSectorMapDeg_dividedPowerDeRham A B W K n 0 n rfl y, map_add,
@@ -413,7 +414,7 @@ theorem relativeFormsHomotopy_identity_decompositionGenerator_zero (n : ℕ) (hn
     (L : W →₀ ℕ) (J : Set.powersetCard W 0)
     (omega : dividedPowerDifferentialForms (A := A) B.dividedPowers n) :
     relativeFormsHomotopy A B W n
-        (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n
+        (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
           (decompositionGenerator A B W n 0 n hn L J omega)) =
       decompositionGenerator A B W n 0 n hn L J omega -
         relativeFormsProjection A B W n (decompositionGenerator A B W n 0 n hn L J omega) := by
@@ -452,11 +453,11 @@ is the previous statement. -/
 theorem relativeFormsHomotopy_identity_decompositionGenerator_const (n : ℕ)
     (hn : n + 1 + 0 = n + 1) (L : W →₀ ℕ) (J : Set.powersetCard W 0)
     (omega : dividedPowerDifferentialForms (A := A) B.dividedPowers (n + 1)) :
-    dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n
+    dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
           (relativeFormsHomotopy A B W n
             (decompositionGenerator A B W (n + 1) 0 (n + 1) hn L J omega)) +
         relativeFormsHomotopy A B W (n + 1)
-          (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) (n + 1)
+          (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (n + 1)
             (decompositionGenerator A B W (n + 1) 0 (n + 1) hn L J omega)) =
       decompositionGenerator A B W (n + 1) 0 (n + 1) hn L J omega -
         relativeFormsProjection A B W (n + 1)
@@ -472,11 +473,11 @@ bidegree the retraction does not read. -/
 theorem relativeFormsHomotopy_identity_decompositionGenerator_succ (i j : ℕ)
     (hij : i + (j + 1) = i + j + 1) (L : W →₀ ℕ) (J : Set.powersetCard W (j + 1))
     (omega : dividedPowerDifferentialForms (A := A) B.dividedPowers i) :
-    dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) (i + j)
+    dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (i + j)
           (relativeFormsHomotopy A B W (i + j)
             (decompositionGenerator A B W i (j + 1) (i + j + 1) hij L J omega)) +
         relativeFormsHomotopy A B W (i + j + 1)
-          (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) (i + j + 1)
+          (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (i + j + 1)
             (decompositionGenerator A B W i (j + 1) (i + j + 1) hij L J omega)) =
       decompositionGenerator A B W i (j + 1) (i + j + 1) hij L J omega -
         relativeFormsProjection A B W (i + j + 1)
@@ -496,11 +497,11 @@ theorem relativeFormsHomotopy_identity_decompositionGenerator_succ (i j : ℕ)
 /-- **The degree-zero half of the contraction identity**: `h₀ (d₀ x) = x - ψ (ε x)`. -/
 theorem relativeFormsHomotopy_identity_zero (x : dividedPowerPolynomialForms A B W 0) :
     relativeFormsHomotopy A B W 0
-        (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) 0 x) =
+        (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) 0 x) =
       x - relativeFormsProjection A B W 0 x := by
   have key : (relativeFormsHomotopy A B W 0).comp
         (dividedPowerDeRhamLinearMap (A := A)
-          (setIndexedDividedPowerPolynomialDividedPowers B W) 0) =
+          (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) 0) =
       (LinearMap.id : dividedPowerPolynomialForms A B W 0 →ₗ[A]
           dividedPowerPolynomialForms A B W 0) -
         relativeFormsProjection A B W 0 := by
@@ -523,17 +524,17 @@ the coefficient retraction `ε`.  The divided power ideal `I` of the base is arb
 contractibility of `Crystalline.augmentedDividedPowerDeRhamComplex_contractible`. -/
 theorem relativeFormsHomotopy_identity (n : ℕ)
     (x : dividedPowerPolynomialForms A B W (n + 1)) :
-    dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n
+    dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
           (relativeFormsHomotopy A B W n x) +
         relativeFormsHomotopy A B W (n + 1)
-          (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) (n + 1) x) =
+          (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (n + 1) x) =
       x - relativeFormsProjection A B W (n + 1) x := by
   have key : (dividedPowerDeRhamLinearMap (A := A)
-          (setIndexedDividedPowerPolynomialDividedPowers B W) n).comp
+          (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n).comp
           (relativeFormsHomotopy A B W n) +
         (relativeFormsHomotopy A B W (n + 1)).comp
           (dividedPowerDeRhamLinearMap (A := A)
-            (setIndexedDividedPowerPolynomialDividedPowers B W) (n + 1)) =
+            (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (n + 1)) =
       (LinearMap.id : dividedPowerPolynomialForms A B W (n + 1) →ₗ[A]
           dividedPowerPolynomialForms A B W (n + 1)) -
         relativeFormsProjection A B W (n + 1) := by
@@ -558,3 +559,4 @@ end DividedPowerPolynomial
 end Crystalline
 
 end
+end Stacks

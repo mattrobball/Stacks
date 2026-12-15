@@ -21,6 +21,7 @@ to an object that is again zero.
 * `DerivedCategory.isZero_iff_forall_isZero_homology`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits ZeroObject
@@ -35,21 +36,23 @@ theorem CategoryTheory.Limits.isZero_iff_isIso_zero {D : Type u'} [Category.{v'}
     fun _ => IsZero.of_iso (isZero_zero D) (asIso (0 : Y ⟶ 0))⟩
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory C]
 
 /-- An object of the unbounded derived category of an abelian category is a zero object
 precisely when all of its homology objects are zero. -/
 theorem isZero_iff_forall_isZero_homology (X : DerivedCategory C) :
-    IsZero X ↔ ∀ n : ℤ, IsZero ((homologyFunctor C n).obj X) := by
-  rw [isZero_iff_isIso_zero, isIso_iff]
+    IsZero X ↔ ∀ n : ℤ, IsZero ((_root_.DerivedCategory.homologyFunctor C n).obj X) := by
+  rw [CategoryTheory.Limits.isZero_iff_isIso_zero, _root_.DerivedCategory.isIso_iff]
   refine forall_congr' fun n => ?_
-  rw [(homologyFunctor C n).map_zero]
-  have hZ : IsZero ((homologyFunctor C n).obj (0 : DerivedCategory C)) :=
-    (homologyFunctor C n).map_isZero (isZero_zero _)
-  exact ⟨fun _ => IsZero.of_iso hZ (asIso (0 : (homologyFunctor C n).obj X ⟶ _)),
+  rw [(_root_.DerivedCategory.homologyFunctor C n).map_zero]
+  have hZ : IsZero ((_root_.DerivedCategory.homologyFunctor C n).obj (0 : DerivedCategory C)) :=
+    (_root_.DerivedCategory.homologyFunctor C n).map_isZero (isZero_zero _)
+  exact ⟨fun _ => IsZero.of_iso hZ (asIso (0 : (_root_.DerivedCategory.homologyFunctor C n).obj X ⟶ _)),
     fun h => h.isIso hZ 0⟩
 
 end DerivedCategory
 
 end
+end Stacks

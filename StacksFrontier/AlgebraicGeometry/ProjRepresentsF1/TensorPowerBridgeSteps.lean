@@ -195,9 +195,9 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  {F : SheafOfModules.{w} (Sheaf.toRingCat J Osharp)}
+  {F : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   (B : SheafOfModules.TensorExteriorSymmetricAlgebras J F)
-  {Lam : SheafOfModules.GradedAlgebra.{w, w} (Sheaf.toRingCat J Osharp)}
+  {Lam : SheafOfModules.GradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   (phi : SheafOfModules.GradedAlgebra.UnitalHom B.tensor Lam)
   {gamma : F ⟶ Lam.piece 1} (hgamma : B.tensorGenerator ≫ phi.app 1 = gamma)
 

@@ -55,17 +55,20 @@ proof, where the pseudofunctor is abstract and the transport costs nothing.
 Nothing here carries a Stacks attribute: this is category-theoretic substrate.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 universe v v' u u'
 
 namespace Pseudofunctor
+open scoped _root_.CategoryTheory.Pseudofunctor
 
-variable {C : Type u} [Category.{v} C] (F : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{v', u'})
+variable {C : Type u} [CategoryTheory.Category.{v} C] (F : CategoryTheory.Pseudofunctor (CategoryTheory.LocallyDiscrete Cᵒᵖ) CategoryTheory.Cat.{v', u'})
   {X Y : C} (f : X ⟶ Y) (XX : ChosenPullback f f) (ZZ : ChosenPullback XX.p f)
   {R : F.obj (.mk (.op X)) ⥤ F.obj (.mk (.op Y))}
   (af : (F.map f.op.toLoc).toFunctor ⊣ R)
@@ -96,20 +99,20 @@ variable [HasEqualizers (F.obj (.mk (.op Y)))] [HasEqualizers (F.obj (.mk (.op X
 /-- **The counit of singleton descent along `f` is invertible** once the base-change `2`-cells of
 the square of `f` against itself and of the square of `XX.p` against `f` are. -/
 theorem isIso_singletonDescentAdjunction_counit_of_isIso_mateEquiv
-    (hβ : ∀ M, IsIso ((mateEquiv af aq (commSqTwoSquare F XX.condition)).app M))
-    (hγ : ∀ N, IsIso ((mateEquiv af₁ aq₁ (commSqTwoSquare F ZZ.condition)).app N))
+    (hβ : ∀ M, CategoryTheory.IsIso ((CategoryTheory.mateEquiv af aq (commSqTwoSquare F XX.condition)).app M))
+    (hγ : ∀ N, CategoryTheory.IsIso ((CategoryTheory.mateEquiv af₁ aq₁ (commSqTwoSquare F ZZ.condition)).app N))
     (D : F.DescentData (fun _ : Unit ↦ f)) :
-    IsIso ((singletonDescentAdjunction F f XX af af₁).counit.app D) := by
+    CategoryTheory.IsIso ((singletonDescentAdjunction F f XX af af₁).counit.app D) := by
   have := isEquivalence_toDescentData_chosenPullback_p₂ F f XX
   -- The self fibre product of `XX.p₂` is presented by `ZZ`, with structure morphism `ZZ.p₂`
   -- only up to an equation; transport the adjunction and the hypothesis along it.
   have key : ∀ (k : ZZ.pullback ⟶ X) (hk : k = ZZ.p₂) (w : ZZ.p₁ ≫ XX.p = k ≫ f) (N),
-      IsIso ((mateEquiv af₁ (hk ▸ aq₁ : (F.map k.op.toLoc).toFunctor ⊣ Tq)
+      CategoryTheory.IsIso ((CategoryTheory.mateEquiv af₁ (hk ▸ aq₁ : (F.map k.op.toLoc).toFunctor ⊣ Tq)
         (commSqTwoSquare F w)).app N) := by
     rintro k rfl w N
     exact hγ N
-  have hp := ChosenPullback.baseChangedSelf_p f f XX XX ZZ
-  have hj : ZZ.p₁ ≫ XX.p = (ChosenPullback.baseChangedSelf f f XX XX ZZ).p ≫ f :=
+  have hp := Limits.ChosenPullback.baseChangedSelf_p f f XX XX ZZ
+  have hj : ZZ.p₁ ≫ XX.p = (Limits.ChosenPullback.baseChangedSelf f f XX XX ZZ).p ≫ f :=
     hp ▸ ZZ.condition
   apply descentData_isIso_of_components
   intro ⟨⟩
@@ -117,9 +120,9 @@ theorem isIso_singletonDescentAdjunction_counit_of_isIso_mateEquiv
     (isEquivalence_toDescentData_chosenPullback_p₁ F f XX) _ ?_
   intro ⟨⟩
   have := isIso_singletonPullFunctor_map_counit F f f XX XX
-    (ChosenPullback.baseChangedSelf f f XX XX ZZ) XX.condition ZZ.p₁ hj
-    (ChosenPullback.baseChangedSelf_p₁_fst f f XX XX ZZ)
-    (ChosenPullback.baseChangedSelf_p₂_fst f f XX XX ZZ) af af₁ aq (hp ▸ aq₁) hβ
+    (Limits.ChosenPullback.baseChangedSelf f f XX XX ZZ) XX.condition ZZ.p₁ hj
+    (Limits.ChosenPullback.baseChangedSelf_p₁_fst f f XX XX ZZ)
+    (Limits.ChosenPullback.baseChangedSelf_p₂_fst f f XX XX ZZ) af af₁ aq (hp ▸ aq₁) hβ
     (key _ hp hj) D
   exact (DescentData.component F (fun _ : Unit ↦ XX.p₂) ()).map_isIso
     ((singletonPullFunctor F f f XX XX.condition).map
@@ -132,24 +135,24 @@ invertible, then the canonical functor from the fibre over `Y` to descent data f
 equivalence. -/
 theorem isEquivalence_toDescentData_of_isIso_mateEquiv
     [(F.map f.op.toLoc).toFunctor.ReflectsIsomorphisms]
-    (hβ : ∀ M, IsIso ((mateEquiv af aq (commSqTwoSquare F XX.condition)).app M))
-    (hγ : ∀ N, IsIso ((mateEquiv af₁ aq₁ (commSqTwoSquare F ZZ.condition)).app N)) :
+    (hβ : ∀ M, CategoryTheory.IsIso ((CategoryTheory.mateEquiv af aq (commSqTwoSquare F XX.condition)).app M))
+    (hγ : ∀ N, CategoryTheory.IsIso ((CategoryTheory.mateEquiv af₁ aq₁ (commSqTwoSquare F ZZ.condition)).app N)) :
     (F.toDescentData (fun _ : Unit ↦ f)).IsEquivalence := by
   let adj := singletonDescentAdjunction F f XX af af₁
-  have hε : ∀ D, IsIso (adj.counit.app D) :=
+  have hε : ∀ D, CategoryTheory.IsIso (adj.counit.app D) :=
     isIso_singletonDescentAdjunction_counit_of_isIso_mateEquiv F f XX ZZ af af₁ aq aq₁ hβ hγ
-  have hη : ∀ G, IsIso (adj.unit.app G) := by
+  have hη : ∀ G, CategoryTheory.IsIso (adj.unit.app G) := by
     intro G
-    have h₁ : IsIso ((F.toDescentData (fun _ : Unit ↦ f)).map (adj.unit.app G) ≫
+    have h₁ : CategoryTheory.IsIso ((F.toDescentData (fun _ : Unit ↦ f)).map (adj.unit.app G) ≫
         adj.counit.app ((F.toDescentData (fun _ : Unit ↦ f)).obj G)) := by
       rw [adj.left_triangle_components G]
-      exact IsIso.id _
-    have h₂ : IsIso ((F.toDescentData (fun _ : Unit ↦ f)).map (adj.unit.app G)) :=
-      IsIso.of_isIso_comp_right _ (adj.counit.app ((F.toDescentData (fun _ : Unit ↦ f)).obj G))
-    have h₃ : IsIso ((F.map f.op.toLoc).toFunctor.map (adj.unit.app G)) :=
+      exact CategoryTheory.IsIso.id _
+    have h₂ : CategoryTheory.IsIso ((F.toDescentData (fun _ : Unit ↦ f)).map (adj.unit.app G)) :=
+      CategoryTheory.IsIso.of_isIso_comp_right _ (adj.counit.app ((F.toDescentData (fun _ : Unit ↦ f)).obj G))
+    have h₃ : CategoryTheory.IsIso ((F.map f.op.toLoc).toFunctor.map (adj.unit.app G)) :=
       (DescentData.component F (fun _ : Unit ↦ f) ()).map_isIso
         ((F.toDescentData (fun _ : Unit ↦ f)).map (adj.unit.app G))
-    exact isIso_of_reflects_iso _ (F.map f.op.toLoc).toFunctor
+    exact CategoryTheory.isIso_of_reflects_iso _ (F.map f.op.toLoc).toFunctor
   exact adj.toEquivalence.isEquivalence_functor
 
 end Pseudofunctor
@@ -157,3 +160,4 @@ end Pseudofunctor
 end CategoryTheory
 
 end
+end Stacks

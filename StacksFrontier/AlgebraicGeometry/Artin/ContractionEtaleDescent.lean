@@ -55,25 +55,27 @@ see that the descended subset is closed.
 * [Stacks Project, Tag 0GHG](https://stacks.math.columbia.edu/tag/0GHG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An étale morphism of schemes is an open map: it is flat and locally of finite
 presentation, hence universally open by Stacks 01UA. -/
 @[sga "3 X 4.7" "étale morphisms are open"]
-theorem isOpenMap_of_etale {X Y : Scheme.{u}} (f : X ⟶ Y) (hf : Etale f) : IsOpenMap ⇑f := by
-  obtain ⟨_, -, _⟩ := Etale.iff_flat_and_formallyUnramified.mp hf
-  have : UniversallyOpen f := UniversallyOpen.of_flat f
+theorem isOpenMap_of_etale {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (hf : AlgebraicGeometry.Etale f) : IsOpenMap ⇑f := by
+  obtain ⟨_, -, _⟩ := AlgebraicGeometry.Etale.iff_flat_and_formallyUnramified.mp hf
+  have : AlgebraicGeometry.UniversallyOpen f := AlgebraicGeometry.UniversallyOpen.of_flat f
   exact f.isOpenMap
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -95,7 +97,7 @@ theorem exists_fieldSpec_pointsMap_eq {V V₁ V₂ : BigFppfOver B S hS} (f₁ :
       pointsMap B S hS (yoneda.obj V₂) (yoneda.map f₂) x₂) :
     ∃ (Y : BigFppfOver B S hS) (g₁ : Y ⟶ V₁) (g₂ : Y ⟶ V₂)
         (z : points B S hS (yoneda.obj Y)),
-      IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj Y) ∧ g₁ ≫ f₁ = g₂ ≫ f₂ ∧
+      AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj Y) ∧ g₁ ≫ f₁ = g₂ ≫ f₂ ∧
         pointsMap B S hS (yoneda.obj Y) (yoneda.map g₁) z = x₁ ∧
         pointsMap B S hS (yoneda.obj Y) (yoneda.map g₂) z = x₂ := by
   obtain ⟨p, rfl⟩ := Quot.exists_rep x₁
@@ -108,7 +110,7 @@ theorem exists_fieldSpec_pointsMap_eq {V V₁ V₂ : BigFppfOver B S hS} (f₁ :
     FieldValuedPoint.class B S hS (yoneda.obj r.siteObject)
       { carrier := r.carrier, field := r.field, contained := r.contained, toBase := r.toBase
         value := 𝟙 r.siteObject },
-    inferInstanceAs (IsLocallyNoetherian (Spec (CommRingCat.of r.carrier))), ?_, ?_, ?_⟩
+    inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (CommRingCat.of r.carrier))), ?_, ?_, ?_⟩
   · exact (Category.assoc _ _ _).trans (hσ'.trans (hτ'.symm.trans (Category.assoc _ _ _).symm))
   · exact FieldValuedPoint.class_eq_class_of_hasCommonExtension B S hS (yoneda.obj V₁)
       ⟨_, FieldValuedPoint.dominates_refl B S hS (yoneda.obj V₁) _, σ,
@@ -121,15 +123,15 @@ end Space
 
 namespace LocallyNoetherianOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Every member of an étale covering family of the locally Noetherian site over `S` is an
 étale morphism of the big fppf site over `S`. -/
 theorem etale_of_isEtaleCovering {E : Covering (LocallyNoetherianOver B S hS)}
     (hE : IsEtaleCovering B S hS E) (i : E.2.I₀) :
-    Etale ((BigFppfOver.toScheme B S hS).map (E.2.f i).hom) :=
-  ((Scheme.ofArrows_mem_precoverage_iff
-    (P := (@Etale.{u} : MorphismProperty Scheme.{u}))).mp
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (E.2.f i).hom) :=
+  ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+    (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))).mp
       (ofArrows_mem_etalePrecoverage_of_isEtaleCovering B S hS hE)).2 i
 
 end LocallyNoetherianOver
@@ -140,7 +142,7 @@ attribute [local instance] Space.pointTopology
 
 namespace ContractionSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (c : ContractionSituation B S hS)
 
 /-- **The closed subset descended from a family of triples.** Given a covering family
@@ -207,3 +209,4 @@ end Artin
 end AlgebraicGeometry
 
 end
+end Stacks

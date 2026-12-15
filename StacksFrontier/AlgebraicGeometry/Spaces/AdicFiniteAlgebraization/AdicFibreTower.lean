@@ -32,18 +32,20 @@ every `X_n` is locally Noetherian, and the ideal of `ι_n` is `(I 𝒪_X) ^ (n +
 * [Stacks Project, Tag 08BF](https://stacks.math.columbia.edu/tag/08BF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (A : Type u) [CommRing A] (I : Ideal A) (B : BigFppfSite.{u})
-  (hA : B.Contains (Spec (.of A)))
-  {X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
-  (hX : IsAlgebraicSpace B (Spec (.of A)) hA X) (f : X ⟶ yoneda.obj (baseObject A B hA))
+  (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+  {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
+  (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X) (f : X ⟶ yoneda.obj (baseObject A B hA))
 
 /-- The transitions between the adic fibres lie over `X`. -/
 @[reassoc (attr := simp)]
@@ -56,11 +58,11 @@ theorem adicFibreSuccHom_comp_adicFibreFstHom (n : ℕ) :
 /-- **`ι_n : X_n ⟶ X` is a closed immersion**, being the base change of the closed immersion of
 `Spec (A / I ^ (n + 1))` into `Spec A`. -/
 theorem isClosedImmersion_adicFibreFstHom (n : ℕ) :
-    IsClosedImmersion B (Spec (.of A)) hA (adicFibreFstHom A I B hA hX f n).hom :=
+    IsClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hA (adicFibreFstHom A I B hA hX f n).hom :=
   (MorphismProperty.relative_isStableUnderBaseChange
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (Spec (.of A)) hA))).of_isPullback
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA))).of_isPullback
     (IsPullback.of_hasPullback f
       (yoneda.map (adicThickeningMap A I B hA (contains_adicThickening A I B hA) n))).flip
     (isClosedImmersion_yoneda_map_adicThickeningMap A I B hA n)
@@ -68,26 +70,27 @@ theorem isClosedImmersion_adicFibreFstHom (n : ℕ) :
 /-- **Every adic fibre of an algebraic space locally of finite type over a Noetherian ring is
 locally Noetherian.** -/
 theorem hasEtaleLocalProperty_isLocallyNoetherian_adicFibre [IsNoetherianRing A]
-    (hft : IsLocallyOfFiniteType B (Spec (.of A)) hA f) (n : ℕ) :
-    HasEtaleLocalProperty B (Spec (.of A)) hA (adicFibreSpace A I B hA hX f n).obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V) :=
-  hasEtaleLocalProperty_isLocallyNoetherian_of_isLocallyOfFiniteType B (Spec (.of A)) hA
+    (hft : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of A)) hA f) (n : ℕ) :
+    HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of A)) hA (adicFibreSpace A I B hA hX f n).obj
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V) :=
+  hasEtaleLocalProperty_isLocallyNoetherian_of_isLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of A)) hA
     (adicFibreSpace A I B hA hX f n).property hX _
-    (isLocallyOfFiniteType_of_isClosedImmersion B (Spec (.of A)) hA _
+    (isLocallyOfFiniteType_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hA _
       (isClosedImmersion_adicFibreFstHom A I B hA hX f n))
     (hasEtaleLocalProperty_isLocallyNoetherian_of_isFiniteType_baseObject A B hA hX f hft)
 
 /-- **Restriction to the adic fibres**, `F ↦ (ι_n ^* F)_n`, from coherent `𝒪_X`-modules to
 coherent systems `(F_n, φ_n)` on the tower of adic fibres. -/
 abbrev adicFibreRestriction [IsNoetherianRing A]
-    (hft : IsLocallyOfFiniteType B (Spec (.of A)) hA f) :
-    CoherentModules.{u, u} B (Spec (.of A)) hA X hX ⥤
-      ThickeningCoherentSystem B (Spec (.of A)) hA (adicFibreSpace A I B hA hX f)
+    (hft : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of A)) hA f) :
+    CoherentModules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX ⥤
+      ThickeningCoherentSystem B (AlgebraicGeometry.Spec (.of A)) hA (adicFibreSpace A I B hA hX f)
         (adicFibreSuccHom A I B hA hX f) :=
-  thickeningRestriction B (Spec (.of A)) hA (X := ⟨X, hX⟩) (adicFibreFstHom A I B hA hX f)
+  thickeningRestriction B (AlgebraicGeometry.Spec (.of A)) hA (X := ⟨X, hX⟩) (adicFibreFstHom A I B hA hX f)
     (adicFibreSuccHom A I B hA hX f) (adicFibreSuccHom_comp_adicFibreFstHom A I B hA hX f)
     (hasEtaleLocalProperty_isLocallyNoetherian_adicFibre A I B hA hX f hft)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

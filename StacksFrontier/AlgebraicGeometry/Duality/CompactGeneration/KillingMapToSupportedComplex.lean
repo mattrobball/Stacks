@@ -77,9 +77,10 @@ above, and [Stacks, Tags 09SN], [Stacks, Tag 094A] and [Stacks, Tag 09SP] are co
 * [Stacks Project, Tag 09M1](https://stacks.math.columbia.edu/tag/09M1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.SheafOfModules (ringedSite)
 open Stacks.Cohomology.PerfectComplexes
 open Stacks.Duality.Supported (complementOpenOfIsClosed)
@@ -89,8 +90,9 @@ attribute [local instance 10000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-- The canonical derived tensor product of [Stacks, Tag 06YU] on `D(𝒪_X)`, read as a datum over
 the sheaf of rings rather than over the ringed site, which is the form the unit constraints of
@@ -117,7 +119,7 @@ theorem exists_isPerfect_isIso_comp_eq_zero_ringedSite [CompactSpace X] [QuasiSe
     ∃ (I : (ringedSite X.sheaf).DerivedModules)
       (f : I ⟶ Stacks.DerivedTensor.RingedSite.unitObject (ringedSite X.sheaf)),
       IsPerfect (X := X.toRingedSpace) I ∧
-        IsIso ((Scheme.Modules.restrictFunctor
+        IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor
           (complementOpenOfIsClosed hT).ι).mapDerivedCategory.map f) ∧ f ≫ ζ = 0 := by
   obtain ⟨I, f, hIp, hIiso, hf⟩ :=
     Stacks.Duality.Supported.exists_isPerfect_isIso_derivedRestrict_comp_eq_zero hT hTc K hKqc hKT ζ
@@ -143,7 +145,7 @@ theorem exists_isPerfect_derivedTensor_comp_eq_zero [CompactSpace X] [QuasiSepar
     ∃ (I : (ringedSite X.sheaf).DerivedModules)
       (f : I ⟶ Stacks.DerivedTensor.RingedSite.unitObject (ringedSite X.sheaf)),
       IsPerfect (X := X.toRingedSpace) I ∧
-        IsIso ((Scheme.Modules.restrictFunctor
+        IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor
           (complementOpenOfIsClosed hT).ι).mapDerivedCategory.map f) ∧
         ((Stacks.SheafOfModules.derivedTensorProductFunctor (ringedSite X.sheaf)).map f).app P ≫
           (Stacks.DerivedTensor.RingedSite.DerivedTensorProduct.leftUnitIso (ringedSite X.sheaf)
@@ -173,3 +175,4 @@ theorem exists_isPerfect_derivedTensor_comp_eq_zero [CompactSpace X] [QuasiSepar
 end AlgebraicGeometry
 
 end
+end Stacks

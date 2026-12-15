@@ -18,16 +18,18 @@ unbounded right derived functor of direct image.
   model of the two derived categories.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Functor Opposite
 open Stacks.Cohomology.Localization (derivedUnit_isIsoOnKInjective natTrans_isIso_of_kInjectives)
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens)
 
 /-- The canonical comparison `f_* ⟶ Rf_*` exhibiting `Stacks.Duality.derivedPushforward` as the
 unbounded right derived functor of direct image, at an arbitrary chosen model of the two derived
@@ -42,3 +44,4 @@ abbrev derivedPushforwardUnitAtModel [HasDerivedCategory.{w} X.Modules]
 end AlgebraicGeometry
 
 end
+end Stacks

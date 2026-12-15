@@ -46,11 +46,13 @@ for `t : F ⟶ F'`, `t' : F' ⟶ F''` in `A ⥤ B` and `s : G ⟶ G'`, `s' : G' 
 
 @[expose] public section
 
+namespace Stacks
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
 open CategoryTheory
 
 namespace CategoryTheory.NatTrans
+open scoped _root_.CategoryTheory.NatTrans
 
 /-- Part (4) of Stacks Lemma 003F (interchange law). The horizontal (`◫`) and vertical (`≫`)
 compositions of natural transformations satisfy
@@ -66,3 +68,4 @@ theorem horiz_vert_interchange
   NatTrans.exchange t t' s s'
 
 end CategoryTheory.NatTrans
+end Stacks

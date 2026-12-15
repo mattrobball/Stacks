@@ -26,7 +26,7 @@ Restriction of sheaves of modules from the slice site `C/V` to the slice site `C
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry
 
 universe u v r m
 
@@ -92,8 +92,8 @@ of rings on a site `C`, let `f : U ⟶ V` be an arrow of `C` and let `F` be a qu
 `R.over V`-modules on the slice site `C/V`.  Then the restriction of `F` to the slice site `C/U`
 along `f` is a quasi-coherent sheaf of `R.over U`-modules. -/
 theorem isQuasicoherentOnSite_overMap (R : Sheaf J RingCat.{r}) {U V : C} (f : U ⟶ V)
-    (F : SheafOfModules.{m} (R.over V)) (hF : F.IsQuasicoherentOnSite) :
-    ((SheafOfModules.overMap.{m} R f).obj F).IsQuasicoherentOnSite := by
+    (F : SheafOfModules.{m} (R.over V)) (hF : (IsQuasicoherentOnSite F)) :
+    (IsQuasicoherentOnSite ((SheafOfModules.overMap.{m} R f).obj F)) := by
   have hpost : ∀ W : Over U, (Over.post (X := W) (Over.map f)).IsContinuous
       ((J.over U).over W) ((J.over V).over ((Over.map f).obj W)) :=
     post_overMap_isContinuous f
@@ -101,12 +101,12 @@ theorem isQuasicoherentOnSite_overMap (R : Sheaf J RingCat.{r}) {U V : C} (f : U
     (Over.map f) (Sheaf.pushforwardOverMapIso R f).inv (fun X Y g ↦ by
       let G' := Over.post (X := X) (Over.map f) ⋙ Over.map g
       have h1 : HasSheafify ((J.over U).over X) AddCommGrpCat.{max u v r m} :=
-        GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r m, v, max u v} _
+        CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r m, v, max u v} _
       have h2 : ((J.over U).over X).WEqualsLocallyBijective AddCommGrpCat.{max u v r m} :=
         AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v r m,
           max u v, v} _
       have h3 : HasSheafify ((J.over V).over Y) AddCommGrpCat.{max u v r m} :=
-        GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r m, v, max u v} _
+        CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r m, v, max u v} _
       have h4 : ((J.over V).over Y).WEqualsLocallyBijective AddCommGrpCat.{max u v r m} :=
         AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v r m,
           max u v, v} _

@@ -113,7 +113,7 @@ theorem smooth_divisorOnX_of_smooth_divisor [PerfectField k] [Smooth f]
     (openComplement I).ι
     (Stacks.Divisors.zeroScheme_pullback (openComplement I).ι (tensorPowModule X L n)
       ((familyDivisorsOnX k f I (L := L) n).sectionOf w)) hsm
-    (AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth_over_field f) ?_
+    (Root.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth_over_field f) ?_
   intro y _ hy
   refine hgerm y ?_
   by_contra hcon

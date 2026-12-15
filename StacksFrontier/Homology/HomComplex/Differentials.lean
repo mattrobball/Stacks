@@ -84,11 +84,11 @@ open CochainComplex CochainComplex.HomComplex
 evaluated on `f ∈ Hom^{-s-1}(K, L)`, is the sum of the target, middle and source differential
 terms, with respective signs `1`, `-(-1)^n` and `(-1)^(p+1)`. -/
 @[stacks 0FNE]
-theorem iteratedHomComplex_differential_apply
+theorem _root_.Stacks.CochainComplex.HomComplex.iteratedHomComplex_differential_apply
     {R : Type u} [CommRing R]
     (K L M : CochainComplex (ModuleCat.{v} R) ℤ)
     (n p s : ℤ) (hps : p + s = n)
-    (β : Cochain (HomComplexR R K L) M n)
+    (β : Cochain (Stacks.CochainComplex.HomComplexR R K L) M n)
     (f : Cochain K L (-s - 1)) :
     ((δ n (n + 1) β).v (-s - 1) p (by omega)).hom f =
       (M.d (p - 1) p).hom ((β.v (-s - 1) (p - 1) (by omega)).hom f) -
@@ -139,8 +139,8 @@ variable (R : Type u) [CommRing R]
 
 /-- The inclusion of the component `Hom_R(L^{-q}, M^p)` into degree `p + q` of the `R`-linear
 Hom complex `Hom^•(L, M)`. -/
-def homComponent (L M : CochainComplex (ModuleCat R) ℤ) (p q : ℤ) :
-    ModuleCat.of R (L.X (-q) ⟶ M.X p) ⟶ (HomComplexR R L M).X (p + q) :=
+def _root_.Stacks.CochainComplex.HomComplex.homComponent (L M : CochainComplex (ModuleCat R) ℤ) (p q : ℤ) :
+    ModuleCat.of R (L.X (-q) ⟶ M.X p) ⟶ (Stacks.CochainComplex.HomComplexR R L M).X (p + q) :=
   ModuleCat.ofHom
     { toFun := fun f ↦ Cochain.single f (p + q)
       map_add' := by
@@ -162,7 +162,7 @@ def homComponent (L M : CochainComplex (ModuleCat R) ℤ) (p q : ℤ) :
 
 /-- Postcomposition by the differential of the target complex, on a homogeneous Hom
 component. -/
-def postcomposeDifferential (L M : CochainComplex (ModuleCat R) ℤ) (p q : ℤ) :
+def _root_.Stacks.CochainComplex.HomComplex.postcomposeDifferential (L M : CochainComplex (ModuleCat R) ℤ) (p q : ℤ) :
     ModuleCat.of R (L.X (-q) ⟶ M.X p) ⟶ ModuleCat.of R (L.X (-q) ⟶ M.X (p + 1)) :=
   ModuleCat.ofHom
     { toFun := fun f ↦ f ≫ M.d p (p + 1)
@@ -171,7 +171,7 @@ def postcomposeDifferential (L M : CochainComplex (ModuleCat R) ℤ) (p q : ℤ)
 
 /-- Precomposition by the differential of the source complex, on a homogeneous Hom
 component. -/
-def precomposeDifferential (L M : CochainComplex (ModuleCat R) ℤ) (p q : ℤ) :
+def _root_.Stacks.CochainComplex.HomComplex.precomposeDifferential (L M : CochainComplex (ModuleCat R) ℤ) (p q : ℤ) :
     ModuleCat.of R (L.X (-q) ⟶ M.X p) ⟶ ModuleCat.of R (L.X (-(q + 1)) ⟶ M.X p) :=
   ModuleCat.ofHom
     { toFun := fun f ↦ L.d (-(q + 1)) (-q) ≫ f
@@ -179,12 +179,12 @@ def precomposeDifferential (L M : CochainComplex (ModuleCat R) ℤ) (p q : ℤ) 
       map_smul' := by simp }
 
 /-- Two summand inclusions of the total complex agree once their degrees are identified. -/
-private theorem single_tensor_ι_congr (L M K : CochainComplex (ModuleCat R) ℤ)
+private theorem _root_.Stacks.CochainComplex.HomComplex.single_tensor_ι_congr (L M K : CochainComplex (ModuleCat R) ℤ)
     {a b n n' r j : ℤ} (f : L.X a ⟶ M.X b) (k : K.X r)
     (h : n = n') (hn : n + r = j) (hn' : n' + r = j) :
-    (HomologicalComplex.ιTensorObj (HomComplexR R L M) K n r j hn).hom
+    (HomologicalComplex.ιTensorObj (Stacks.CochainComplex.HomComplexR R L M) K n r j hn).hom
         (Cochain.single f n ⊗ₜ[R] k) =
-      (HomologicalComplex.ιTensorObj (HomComplexR R L M) K n' r j hn').hom
+      (HomologicalComplex.ιTensorObj (Stacks.CochainComplex.HomComplexR R L M) K n' r j hn').hom
         (Cochain.single f n' ⊗ₜ[R] k) := by
   subst n'
   rfl
@@ -192,7 +192,7 @@ private theorem single_tensor_ι_congr (L M K : CochainComplex (ModuleCat R) ℤ
 /-- The Hom-complex differential of a cochain concentrated in a single degree is
 postcomposition by `d_M` minus `(-1)^(p+q)` times precomposition by `d_L`, again concentrated in
 a single degree. -/
-private theorem differential_single (L M : CochainComplex (ModuleCat R) ℤ) (p q : ℤ)
+private theorem _root_.Stacks.CochainComplex.HomComplex.differential_single (L M : CochainComplex (ModuleCat R) ℤ) (p q : ℤ)
     (f : L.X (-q) ⟶ M.X p) :
     δ (p + q) (p + q + 1) (Cochain.single f (p + q)) =
       Cochain.single (f ≫ M.d p (p + 1)) (p + q + 1) +
@@ -218,32 +218,32 @@ the Hom-complex differential itself is postcomposition by `d_M` minus `(-1)^(p+q
 precomposition by `d_L`. Thus the total differential is the three-term expression
 `d_M - (-1)^(p+q) d_L + (-1)^(p+q) d_K`. -/
 @[stacks 0FNF]
-theorem tensorHomComplex_differential_component
+theorem _root_.Stacks.CochainComplex.HomComplex.tensorHomComplex_differential_component
     (L M K : CochainComplex (ModuleCat R) ℤ) (p q r : ℤ) :
-    let H := HomComplexR R L M
+    let H := Stacks.CochainComplex.HomComplexR R L M
     let T := HomologicalComplex.tensorObj H K
-    ((homComponent R L M p q ▷ K.X r) ≫
+    ((Stacks.CochainComplex.HomComplex.homComponent R L M p q ▷ K.X r) ≫
           HomologicalComplex.ιTensorObj H K (p + q) r (p + q + r) rfl ≫
           T.d (p + q + r) (p + q + r + 1) =
-        (postcomposeDifferential R L M p q ▷ K.X r) ≫
-            (homComponent R L M (p + 1) q ▷ K.X r) ≫
+        (Stacks.CochainComplex.HomComplex.postcomposeDifferential R L M p q ▷ K.X r) ≫
+            (Stacks.CochainComplex.HomComplex.homComponent R L M (p + 1) q ▷ K.X r) ≫
             HomologicalComplex.ιTensorObj H K (p + 1 + q) r
               (p + q + r + 1) (by omega) +
           -(p + q).negOnePow •
-            ((precomposeDifferential R L M p q ▷ K.X r) ≫
-              (homComponent R L M p (q + 1) ▷ K.X r) ≫
+            ((Stacks.CochainComplex.HomComplex.precomposeDifferential R L M p q ▷ K.X r) ≫
+              (Stacks.CochainComplex.HomComplex.homComponent R L M p (q + 1) ▷ K.X r) ≫
               HomologicalComplex.ιTensorObj H K (p + (q + 1)) r
                 (p + q + r + 1) (by omega)) +
           (p + q).negOnePow •
-            ((homComponent R L M p q ⊗ₘ K.d r (r + 1)) ≫
+            ((Stacks.CochainComplex.HomComplex.homComponent R L M p q ⊗ₘ K.d r (r + 1)) ≫
               HomologicalComplex.ιTensorObj H K (p + q) (r + 1)
                 (p + q + r + 1) (by omega))) := by
   dsimp only
-  change (homComponent R L M p q ▷ K.X r) ≫
-      HomologicalComplex.ιTensorObj (HomComplexR R L M) K
+  change (Stacks.CochainComplex.HomComplex.homComponent R L M p q ▷ K.X r) ≫
+      HomologicalComplex.ιTensorObj (Stacks.CochainComplex.HomComplexR R L M) K
         (p + q) r (p + q + r) (by omega) ≫
-      ((HomComplexR R L M) ⊗ K).d (p + q + r) (p + q + r + 1) = _
-  rw [CochainComplex.ιTensorObj_d R (HomComplexR R L M) K
+      ((Stacks.CochainComplex.HomComplexR R L M) ⊗ K).d (p + q + r) (p + q + r + 1) = _
+  rw [Stacks.CochainComplex.ιTensorObj_d R (Stacks.CochainComplex.HomComplexR R L M) K
     (p + q) r (p + q + r) (p + q + r + 1) (by omega) (by omega)]
   simp only [Preadditive.comp_add]
   apply ModuleCat.hom_ext
@@ -251,30 +251,30 @@ theorem tensorHomComplex_differential_component
   intro x
   induction x using TensorProduct.inductionOn with
   | tmul f k =>
-      change (HomologicalComplex.ιTensorObj (HomComplexR R L M) K
+      change (HomologicalComplex.ιTensorObj (Stacks.CochainComplex.HomComplexR R L M) K
             (p + q + 1) r (p + q + r + 1) (by omega)).hom
           (δ (p + q) (p + q + 1) (Cochain.single f (p + q)) ⊗ₜ[R] k) +
         (p + q).negOnePow •
-          (HomologicalComplex.ιTensorObj (HomComplexR R L M) K
+          (HomologicalComplex.ιTensorObj (Stacks.CochainComplex.HomComplexR R L M) K
             (p + q) (r + 1) (p + q + r + 1) (by omega)).hom
               (Cochain.single f (p + q) ⊗ₜ[R] (K.d r (r + 1)).hom k) =
-        (HomologicalComplex.ιTensorObj (HomComplexR R L M) K
+        (HomologicalComplex.ιTensorObj (Stacks.CochainComplex.HomComplexR R L M) K
             (p + 1 + q) r (p + q + r + 1) (by omega)).hom
               (Cochain.single (f ≫ M.d p (p + 1)) (p + 1 + q) ⊗ₜ[R] k) +
           -(p + q).negOnePow •
-            (HomologicalComplex.ιTensorObj (HomComplexR R L M) K
+            (HomologicalComplex.ιTensorObj (Stacks.CochainComplex.HomComplexR R L M) K
               (p + (q + 1)) r (p + q + r + 1) (by omega)).hom
                 (Cochain.single (L.d (-(q + 1)) (-q) ≫ f) (p + (q + 1)) ⊗ₜ[R] k) +
         (p + q).negOnePow •
-          (HomologicalComplex.ιTensorObj (HomComplexR R L M) K
+          (HomologicalComplex.ιTensorObj (Stacks.CochainComplex.HomComplexR R L M) K
             (p + q) (r + 1) (p + q + r + 1) (by omega)).hom
               (Cochain.single f (p + q) ⊗ₜ[R] (K.d r (r + 1)).hom k)
-      rw [differential_single]
+      rw [Stacks.CochainComplex.HomComplex.differential_single]
       erw [TensorProduct.add_tmul, map_add]
       apply congrArg₂ (· + ·)
       · apply congrArg₂ (· + ·)
-        · exact single_tensor_ι_congr R L M K _ _ (by omega) _ _
-        · rw [← single_tensor_ι_congr R L M K
+        · exact Stacks.CochainComplex.HomComplex.single_tensor_ι_congr R L M K _ _ (by omega) _ _
+        · rw [← Stacks.CochainComplex.HomComplex.single_tensor_ι_congr R L M K
             (L.d (-(q + 1)) (-q) ≫ f) k
             (show p + q + 1 = p + (q + 1) by omega)
             (by omega) (by omega)]
@@ -298,29 +298,29 @@ variable {R : Type u} [CommRing R]
 /-- **Stacks 0FNM.** The canonical evaluation morphism `K ⟶ Hom^•(Hom^•(K, M), M)`, obtained
 from the evaluation morphism of Stacks 0A60 by inserting the identity cochain of `M` through the
 tensor unit. -/
-noncomputable def evaluationToDoubleHom
+noncomputable def _root_.Stacks.CochainComplex.HomComplex.evaluationToDoubleHom
     (K M : CochainComplex (ModuleCat.{u} R) ℤ) :
-    K ⟶ HomComplexR R (HomComplexR R K M) M :=
+    K ⟶ Stacks.CochainComplex.HomComplexR R (Stacks.CochainComplex.HomComplexR R K M) M :=
   (λ_ K).inv ≫
     ((Stacks.HomComplex.TensorHomMap.Phi R (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ)) M ≫
       Stacks.HomComplex.TensorHomMap.postcomp R M
         ((𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ)) ⊗ M) M (λ_ M).hom) ▷ K) ≫
-    ChainEvaluation.chainEvaluation K M M
+    Stacks.ChainEvaluation.chainEvaluation K M M
 
 section
 
 /-- On a summand `K^{i₁} ⊗ L^{i₂}` of a total complex, the morphism `f ▷ L` restricts to
 `f^{i₁} ▷ L^{i₂}`. -/
-private theorem ιTensorObj_whiskerRight (K K' L : CochainComplex (ModuleCat.{u} R) ℤ)
+private theorem _root_.Stacks.CochainComplex.HomComplex.ιTensorObj_whiskerRight (K K' L : CochainComplex (ModuleCat.{u} R) ℤ)
     (f : K ⟶ K') (i₁ i₂ j : ℤ) (h : i₁ + i₂ = j) :
     ιTensorObj K L i₁ i₂ j h ≫ (f ▷ L).f j =
       (f.f i₁ ▷ L.X i₂) ≫ ιTensorObj K' L i₁ i₂ j h := by
-  rw [← tensorHom_id f L, CochainComplex.ιTensorObj_tensorHom, HomologicalComplex.id_f,
+  rw [← tensorHom_id f L, Stacks.CochainComplex.ιTensorObj_tensorHom, HomologicalComplex.id_f,
     tensorHom_id]
 
 /-- The tensor–Hom map of Stacks 0A62 out of the tensor unit is the inverse left unitor followed
 by the unit identification. -/
-private lemma unitTensorMap (M : CochainComplex (ModuleCat.{u} R) ℤ) (p : ℤ) :
+private lemma _root_.Stacks.CochainComplex.HomComplex.unitTensorMap (M : CochainComplex (ModuleCat.{u} R) ℤ) (p : ℤ) :
     Stacks.HomComplex.TensorHomMap.tmulLeft R
         ((ConcreteCategory.hom
           (singleObjXSelf (ComplexShape.up ℤ) 0 (𝟙_ (ModuleCat.{u} R))).inv) 1) =
@@ -334,7 +334,7 @@ private lemma unitTensorMap (M : CochainComplex (ModuleCat.{u} R) ℤ) (p : ℤ)
 
 /-- The unit of the monoidal structure, applied to an element of `K^n`, is the pure tensor of
 the generator with that element. -/
-private lemma unitTensorElement (K : CochainComplex (ModuleCat.{u} R) ℤ)
+private lemma _root_.Stacks.CochainComplex.HomComplex.unitTensorElement (K : CochainComplex (ModuleCat.{u} R) ℤ)
     (n : ℤ) (x : K.X n) :
     ((singleObjXSelf (ComplexShape.up ℤ) 0 (𝟙_ (ModuleCat.{u} R))).inv ▷ K.X n).hom
         ((λ_ (K.X n)).inv.hom x) =
@@ -344,7 +344,7 @@ private lemma unitTensorElement (K : CochainComplex (ModuleCat.{u} R) ℤ)
 
 /-- The composite of the tensor–Hom map of Stacks 0A62 with the left unitor sends the generator
 of the tensor unit to the identity cochain of `M`. -/
-private lemma identityCochain (M : CochainComplex (ModuleCat.{u} R) ℤ) :
+private lemma _root_.Stacks.CochainComplex.HomComplex.identityCochain (M : CochainComplex (ModuleCat.{u} R) ℤ) :
     ((Stacks.HomComplex.TensorHomMap.postcomp R M
         ((𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ)) ⊗ M) M (λ_ M).hom).f 0).hom
       (((Stacks.HomComplex.TensorHomMap.Phi R (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ)) M).f 0).hom
@@ -361,7 +361,7 @@ private lemma identityCochain (M : CochainComplex (ModuleCat.{u} R) ℤ) :
       (((Stacks.HomComplex.TensorHomMap.Phiv R (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ)) M 0 _).comp
         (Cochain.ofHom (λ_ M).hom) (add_zero 0)).v p p _)) y = _
   rw [Cochain.comp_v _ _ (add_zero 0) p p p (by omega) (by omega),
-    Cochain.ofHom_v, Stacks.HomComplex.TensorHomMap.Phiv_v, unitTensorMap M p]
+    Cochain.ofHom_v, Stacks.HomComplex.TensorHomMap.Phiv_v, Stacks.CochainComplex.HomComplex.unitTensorMap M p]
   have hu : (λ_ M).inv.f p =
       (λ_ (M.X p)).inv ≫
         ((singleObjXSelf (ComplexShape.up ℤ) 0 (𝟙_ (ModuleCat.{u} R))).inv ▷ M.X p) ≫
@@ -375,35 +375,35 @@ private lemma identityCochain (M : CochainComplex (ModuleCat.{u} R) ℤ) :
 
 /-- The first two factors of `evaluationToDoubleHom` insert `x ∈ K^n` as the pure tensor of the
 identity cochain of `M` with `x`. -/
-private lemma identityCochainTensor_apply
+private lemma _root_.Stacks.CochainComplex.HomComplex.identityCochainTensor_apply
     (K M : CochainComplex (ModuleCat.{u} R) ℤ) (n : ℤ) (x : K.X n) :
     ModuleCat.Hom.hom (((λ_ K).inv ≫
       ((Stacks.HomComplex.TensorHomMap.Phi R (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ)) M ≫
         Stacks.HomComplex.TensorHomMap.postcomp R M
           ((𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ)) ⊗ M) M (λ_ M).hom) ▷ K)).f n) x =
-      (GradedObject.Monoidal.ιTensorObj (HomComplexR R M M).X K.X
+      (GradedObject.Monoidal.ιTensorObj (Stacks.CochainComplex.HomComplexR R M M).X K.X
         0 n n (zero_add n)).hom (Cochain.ofHom (𝟙 M) ⊗ₜ[R] x) := by
   rw [HomologicalComplex.comp_f,
     show (λ_ K).inv.f n = (HomologicalComplex.leftUnitor' K).inv n from rfl,
     HomologicalComplex.leftUnitor'_inv]
   simp only [Category.assoc]
-  rw [ιTensorObj_whiskerRight]
+  rw [Stacks.CochainComplex.HomComplex.ιTensorObj_whiskerRight]
   change (ModuleCat.Hom.hom
-      (ιTensorObj (HomComplexR R M M) K 0 n n (zero_add n))) _ =
+      (ιTensorObj (Stacks.CochainComplex.HomComplexR R M M) K 0 n n (zero_add n))) _ =
     (ModuleCat.Hom.hom
-      (ιTensorObj (HomComplexR R M M) K 0 n n (zero_add n))) _
+      (ιTensorObj (Stacks.CochainComplex.HomComplexR R M M) K 0 n n (zero_add n))) _
   apply congrArg (ModuleCat.Hom.hom
-    (ιTensorObj (HomComplexR R M M) K 0 n n (zero_add n)))
+    (ιTensorObj (Stacks.CochainComplex.HomComplexR R M M) K 0 n n (zero_add n)))
   change ((ModuleCat.Hom.hom
       ((Stacks.HomComplex.TensorHomMap.Phi R (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ)) M ≫
         Stacks.HomComplex.TensorHomMap.postcomp R M
           ((𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ)) ⊗ M) M (λ_ M).hom).f 0)
       ((ConcreteCategory.hom
         (singleObjXSelf (ComplexShape.up ℤ) 0 (𝟙_ (ModuleCat.{u} R))).inv) 1)) ⊗ₜ[R] x) = _
-  exact congrArg (fun z : Cochain M M 0 => z ⊗ₜ[R] x) (identityCochain M)
+  exact congrArg (fun z : Cochain M M 0 => z ⊗ₜ[R] x) (Stacks.CochainComplex.HomComplex.identityCochain M)
 
 /-- Precomposition and postcomposition in the Hom complex commute. -/
-private lemma precomp_postcomp' (A B C D : CochainComplex (ModuleCat.{u} R) ℤ)
+private lemma _root_.Stacks.CochainComplex.HomComplex.precomp_postcomp' (A B C D : CochainComplex (ModuleCat.{u} R) ℤ)
     (f : A ⟶ B) (g : C ⟶ D) :
     Stacks.HomComplex.TensorHomMap.precomp R A B C f ≫ Stacks.HomComplex.TensorHomMap.postcomp R A C
       D g =
@@ -420,7 +420,7 @@ private lemma precomp_postcomp' (A B C D : CochainComplex (ModuleCat.{u} R) ℤ)
   simp [Cochain.comp_zero_cochain_v, Cochain.zero_cochain_comp_v]
 
 /-- The identity cochain is dinatural in the coefficient complex. -/
-private lemma identityCochain_dinatural (M M' : CochainComplex (ModuleCat.{u} R) ℤ)
+private lemma _root_.Stacks.CochainComplex.HomComplex.identityCochain_dinatural (M M' : CochainComplex (ModuleCat.{u} R) ℤ)
     (g : M ⟶ M') :
     (Stacks.HomComplex.TensorHomMap.Phi R (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ)) M ≫
       Stacks.HomComplex.TensorHomMap.postcomp R M ((𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ)) ⊗ M) M
@@ -433,38 +433,38 @@ private lemma identityCochain_dinatural (M M' : CochainComplex (ModuleCat.{u} R)
   rw [Category.assoc, ← Stacks.HomComplex.TensorHomMap.postcomp_comp,
     ← MonoidalCategory.leftUnitor_naturality, Stacks.HomComplex.TensorHomMap.postcomp_comp,
     ← Category.assoc, Stacks.HomComplex.TensorHomMap.Phi_dinatural_L, Category.assoc,
-    precomp_postcomp', Category.assoc]
+    Stacks.CochainComplex.HomComplex.precomp_postcomp', Category.assoc]
 
 /-- The homogeneous formula of Stacks 0A60, in the indexing used below. -/
-private lemma chainEvaluation_tmul'
+private lemma _root_.Stacks.CochainComplex.HomComplex.chainEvaluation_tmul'
     (K L M : CochainComplex (ModuleCat.{u} R) ℤ)
     (t r a : ℤ) (φ : Cochain L M t) (k : K.X r) (ψ : Cochain K L (a - r)) :
-    ((((ιTensorObj (HomComplexR R L M) K t r (t + r) rfl ≫
-        (ChainEvaluation.chainEvaluation K L M).f (t + r)).hom) (φ ⊗ₜ[R] k)).v
+    ((((ιTensorObj (Stacks.CochainComplex.HomComplexR R L M) K t r (t + r) rfl ≫
+        (Stacks.ChainEvaluation.chainEvaluation K L M).f (t + r)).hom) (φ ⊗ₜ[R] k)).v
           (a - r) (a + t) (by omega)).hom ψ =
       (r + (-a) * r).negOnePow •
         ((φ.v a (a + t) rfl).hom ((ψ.v r a (by omega)).hom k)) := by
   simpa only [ModuleCat.comp_apply] using
-    ChainEvaluation.chainEvaluation_tmul K L M t r (t + r) (a - r) (a + t) a
+    Stacks.ChainEvaluation.chainEvaluation_tmul K L M t r (t + r) (a - r) (a + t) a
       rfl (by omega) (by omega) (by omega) φ k ψ
 
 /-- Evaluating the morphism of Stacks 0A60 at the identity cochain gives evaluation with the
 Koszul sign `(-1)^(nm)`. -/
-private lemma evaluation_identityCochain_apply
+private lemma _root_.Stacks.CochainComplex.HomComplex.evaluation_identityCochain_apply
     (e : ∀ (K L M : CochainComplex (ModuleCat.{u} R) ℤ),
-      (HomComplexR R L M ⊗ K) ⟶ HomComplexR R (HomComplexR R K L) M)
+      (Stacks.CochainComplex.HomComplexR R L M ⊗ K) ⟶ Stacks.CochainComplex.HomComplexR R (Stacks.CochainComplex.HomComplexR R K L) M)
     (he : ∀ (K L M : CochainComplex (ModuleCat.{u} R) ℤ)
         (t r a : ℤ) (φ : Cochain L M t) (k : K.X r) (ψ : Cochain K L (a - r)),
-      ((((ιTensorObj (HomComplexR R L M) K t r (t + r) rfl ≫
+      ((((ιTensorObj (Stacks.CochainComplex.HomComplexR R L M) K t r (t + r) rfl ≫
             (e K L M).f (t + r)).hom) (φ ⊗ₜ[R] k)).v (a - r) (a + t) (by omega)).hom ψ =
         (r + (-a) * r).negOnePow • ((φ.v a (a + t) rfl).hom ((ψ.v r a (by omega)).hom k)))
     (K M : CochainComplex (ModuleCat.{u} R) ℤ) (n m : ℤ) (x : K.X n) (f : Cochain K M m) :
-    ((((ιTensorObj (HomComplexR R M M) K 0 n n (zero_add n) ≫
+    ((((ιTensorObj (Stacks.CochainComplex.HomComplexR R M M) K 0 n n (zero_add n) ≫
         (e K M M).f n).hom) (Cochain.ofHom (𝟙 M) ⊗ₜ[R] x)).v m (m + n) (by omega)).hom f =
       (n * m).negOnePow • (f.v n (m + n) (by omega)).hom x := by
   have key : ∀ (a d : ℤ) (hd : 0 + n = d) (s : ℤ) (hs : a - n = s) (q : ℤ) (hq : a + 0 = q)
       (g : Cochain K M s),
-      ((((ιTensorObj (HomComplexR R M M) K 0 n d hd ≫
+      ((((ιTensorObj (Stacks.CochainComplex.HomComplexR R M M) K 0 n d hd ≫
           (e K M M).f d).hom) (Cochain.ofHom (𝟙 M) ⊗ₜ[R] x)).v s q (by omega)).hom g =
         (n + (-a) * n).negOnePow • (g.v n q (by omega)).hom x := by
     intro a d hd s hs q hq g
@@ -489,41 +489,41 @@ private lemma evaluation_identityCochain_apply
 `x ∈ K^n` and `f ∈ Hom^m(K, M)` to `(-1)^(nm) f(x)`. It is natural in `K` and dinatural in the
 coefficient complex `M`. -/
 @[stacks 0FNM]
-theorem evaluationToDoubleHom_apply :
+theorem _root_.Stacks.CochainComplex.HomComplex.evaluationToDoubleHom_apply :
     (∀ (K M : CochainComplex (ModuleCat.{u} R) ℤ) (n m : ℤ)
         (x : K.X n) (f : Cochain K M m),
-      ((((evaluationToDoubleHom K M).f n).hom x).v m (m + n) (by omega)).hom f =
+      ((((Stacks.CochainComplex.HomComplex.evaluationToDoubleHom K M).f n).hom x).v m (m + n) (by omega)).hom f =
         (n * m).negOnePow • (f.v n (m + n) (by omega)).hom x) ∧
     (∀ (K K' M : CochainComplex (ModuleCat.{u} R) ℤ) (g : K ⟶ K'),
-      evaluationToDoubleHom K M ≫
-          Stacks.HomComplex.TensorHomMap.precomp R (HomComplexR R K' M) (HomComplexR R K M) M
+      Stacks.CochainComplex.HomComplex.evaluationToDoubleHom K M ≫
+          Stacks.HomComplex.TensorHomMap.precomp R (Stacks.CochainComplex.HomComplexR R K' M) (Stacks.CochainComplex.HomComplexR R K M) M
             (Stacks.HomComplex.TensorHomMap.precomp R K K' M g) =
-        g ≫ evaluationToDoubleHom K' M) ∧
+        g ≫ Stacks.CochainComplex.HomComplex.evaluationToDoubleHom K' M) ∧
     (∀ (K M M' : CochainComplex (ModuleCat.{u} R) ℤ) (g : M ⟶ M'),
-      evaluationToDoubleHom K M ≫
-          Stacks.HomComplex.TensorHomMap.postcomp R (HomComplexR R K M) M M' g =
-        evaluationToDoubleHom K M' ≫
-          Stacks.HomComplex.TensorHomMap.precomp R (HomComplexR R K M) (HomComplexR R K M') M'
+      Stacks.CochainComplex.HomComplex.evaluationToDoubleHom K M ≫
+          Stacks.HomComplex.TensorHomMap.postcomp R (Stacks.CochainComplex.HomComplexR R K M) M M' g =
+        Stacks.CochainComplex.HomComplex.evaluationToDoubleHom K M' ≫
+          Stacks.HomComplex.TensorHomMap.precomp R (Stacks.CochainComplex.HomComplexR R K M) (Stacks.CochainComplex.HomComplexR R K M') M'
             (Stacks.HomComplex.TensorHomMap.postcomp R K M M' g)) := by
   refine ⟨?_, ?_, ?_⟩
   · intro K M n m x f
-    have h := evaluation_identityCochain_apply _ chainEvaluation_tmul' K M n m x f
-    rw [evaluationToDoubleHom]
-    have hid := identityCochainTensor_apply K M n x
+    have h := Stacks.CochainComplex.HomComplex.evaluation_identityCochain_apply _ Stacks.CochainComplex.HomComplex.chainEvaluation_tmul' K M n m x f
+    rw [Stacks.CochainComplex.HomComplex.evaluationToDoubleHom]
+    have hid := Stacks.CochainComplex.HomComplex.identityCochainTensor_apply K M n x
     simp only [HomologicalComplex.comp_f, ModuleCat.hom_comp, LinearMap.comp_apply] at h hid ⊢
     rw [hid]
     exact h
   · intro K K' M g
-    dsimp only [evaluationToDoubleHom]
-    rw [Category.assoc, Category.assoc, ← ChainEvaluation.chainEvaluation_natural_K K K' M M g,
+    dsimp only [Stacks.CochainComplex.HomComplex.evaluationToDoubleHom]
+    rw [Category.assoc, Category.assoc, ← Stacks.ChainEvaluation.chainEvaluation_natural_K K K' M M g,
       ← MonoidalCategory.whisker_exchange_assoc, ← MonoidalCategory.leftUnitor_inv_naturality_assoc]
   · intro K M M' g
-    have hL := ChainEvaluation.chainEvaluation_natural_J K M M' M' g
-    have hM := ChainEvaluation.chainEvaluation_natural_I K M M M' g
-    dsimp only [evaluationToDoubleHom]
+    have hL := Stacks.ChainEvaluation.chainEvaluation_natural_J K M M' M' g
+    have hM := Stacks.ChainEvaluation.chainEvaluation_natural_I K M M M' g
+    dsimp only [Stacks.CochainComplex.HomComplex.evaluationToDoubleHom]
     simp only [Category.assoc]
     rw [← hM, ← hL, ← MonoidalCategory.comp_whiskerRight_assoc,
-      ← MonoidalCategory.comp_whiskerRight_assoc, identityCochain_dinatural]
+      ← MonoidalCategory.comp_whiskerRight_assoc, Stacks.CochainComplex.HomComplex.identityCochain_dinatural]
 
 end
 

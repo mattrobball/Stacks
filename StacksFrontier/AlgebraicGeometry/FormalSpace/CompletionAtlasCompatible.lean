@@ -53,9 +53,10 @@ universe lift.
 * [Stacks Project, Tag 0GCZ](https://stacks.math.columbia.edu/tag/0GCZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -199,14 +200,14 @@ theorem isLocallySurjective_sigmaDesc_sheafifiedULiftMap_of_cover
     (hcov : IsJointlySurjectiveBySieves B S hS a) :
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
     Sheaf.IsLocallySurjective
-      (Sigma.desc fun i : ULift.{u + 1} I ↦ Space.sheafifiedULiftMap B S hS (a i.down)) := by
+      (Limits.Sigma.desc fun i : ULift.{u + 1} I ↦ Space.sheafifiedULiftMap B S hS (a i.down)) := by
   let _ : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   let J := BigFppfOver.topology B S hS
   have hsheafX : Presheaf.IsSheaf J (X ⋙ uliftFunctor.{u + 1}) := by
     rw [isSheaf_iff_isSheaf_of_type, Presieve.isSheaf_comp_uliftFunctor_iff]
     exact (isSheaf_iff_isSheaf_of_type J X).mp hX
   have hisoX : IsIso (J.toSheafify (X ⋙ uliftFunctor.{u + 1})) := J.isIso_toSheafify hsheafX
-  refine (Sheaf.isLocallySurjective_sigmaDesc_iff _).2 fun U s ↦ ?_
+  refine (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_iff _).2 fun U s ↦ ?_
   obtain ⟨s₀, rfl⟩ := (ConcreteCategory.bijective_of_isIso
     ((J.toSheafify (X ⋙ uliftFunctor.{u + 1})).app (op U))).surjective s
   obtain ⟨R, hR, hfac⟩ := hcov U s₀.down
@@ -243,7 +244,7 @@ theorem toScheme_map_eqToHom_affineOver {A : Type u} [CommRing A]
 private theorem exists_pullback_fst_app_eq {X' X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X' ⟶ X)
     {V W : BigFppfOver B S hS} (a : yoneda.obj V ⟶ X) (t : W ⟶ V) (s : X'.obj (op W))
     (ht : a.app (op W) t = f.app (op W) s) :
-    ∃ σ : (pullback f a).obj (op W), (pullback.fst f a).app (op W) σ = s := by
+    ∃ σ : (Limits.pullback f a).obj (op W), (pullback.fst f a).app (op W) σ = s := by
   have hc : yonedaEquiv.symm s ≫ f = yoneda.map t ≫ a := by
     apply yonedaEquiv.injective
     rw [yonedaEquiv_comp, yonedaEquiv_comp, Equiv.apply_symm_apply, yonedaEquiv_yoneda_map, ht]
@@ -256,14 +257,14 @@ private theorem IsJointlySurjectiveBySieves.sigma_pullback_fst
     {X' X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X' ⟶ X) {I : Type*}
     {V : I → BigFppfOver B S hS} {a : ∀ i, yoneda.obj (V i) ⟶ X}
     (ha : IsJointlySurjectiveBySieves B S hS a) {J : I → Type*}
-    {V' : ∀ i, J i → BigFppfOver B S hS} {b : ∀ i j, yoneda.obj (V' i j) ⟶ pullback f (a i)}
+    {V' : ∀ i, J i → BigFppfOver B S hS} {b : ∀ i j, yoneda.obj (V' i j) ⟶ Limits.pullback f (a i)}
     (hb : ∀ i, IsJointlySurjectiveBySieves B S hS (b i)) :
     IsJointlySurjectiveBySieves B S hS
       (fun k : Σ i, J i ↦ b k.1 k.2 ≫ pullback.fst f (a k.1)) := by
   intro U s
   obtain ⟨R, hR, hfac⟩ := ha U (f.app (op U) s)
   have hsec : ∀ ⦃W : BigFppfOver B S hS⦄ (q : W ⟶ U), R q →
-      ∃ (i : I) (σ : (pullback f (a i)).obj (op W)),
+      ∃ (i : I) (σ : (Limits.pullback f (a i)).obj (op W)),
         (pullback.fst f (a i)).app (op W) σ = X'.map q.op s := fun W q hq ↦ by
     obtain ⟨i, t, ht⟩ := hfac q hq
     obtain ⟨σ, hσ⟩ := exists_pullback_fst_app_eq f (a i) t (X'.map q.op s)
@@ -408,3 +409,4 @@ theorem isRigEtale_completionSheafMap_of_isLocallyNoetherian
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

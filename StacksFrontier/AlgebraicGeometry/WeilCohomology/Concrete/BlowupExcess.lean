@@ -185,7 +185,7 @@ theorem isInvertible_exceptionalConormal :
 
 section Rank
 
-variable {n e : ℕ} (hX : RelativeDimension X.obj.hom n) (hZ : RelativeDimension Z.obj.hom e)
+variable {n e : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom n) (hZ : AlgebraicGeometry.RelativeDimension Z.obj.hom e)
 
 include hX hZ in
 /-- **`𝒞_{Z/X}` is finite locally free of rank `n - e`** for `X` and `Z` equidimensional of
@@ -196,9 +196,9 @@ theorem isFiniteLocallyFreeOfRank_centreConormal :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (centreConormal i)
       (n - e) := by
   have : Smooth (i.hom.left ≫ X.obj.hom) := by rw [Over.w i.hom]; infer_instance
-  have hZ' : RelativeDimension (i.hom.left ≫ X.obj.hom) e := by
+  have hZ' : AlgebraicGeometry.RelativeDimension (i.hom.left ≫ X.obj.hom) e := by
     have key : ∀ (q : Z.obj.left ⟶ Spec (.of k)) [LocallyOfFiniteType q], q = Z.obj.hom →
-        RelativeDimension q e := by
+        AlgebraicGeometry.RelativeDimension q e := by
       rintro q _ rfl; exact hZ
     exact key _ (Over.w i.hom)
   exact Stacks.ConormalSequenceRight.isFiniteLocallyFreeOfRank_conormalSheaf i.hom.left

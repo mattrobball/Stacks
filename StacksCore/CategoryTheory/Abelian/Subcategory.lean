@@ -20,14 +20,16 @@ The short complex is taken with the binder `⦃S⦄`, so that `P.shortExact_map_
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory _root_.CategoryTheory.ObjectProperty
 
-open Limits
+open _root_.CategoryTheory.Limits
 
-variable {A : Type u} [Category.{v} A] [Preadditive A] [HasKernels A] [HasCokernels A]
-  (P : ObjectProperty A)
+variable {A : Type u} [CategoryTheory.Category.{v} A] [CategoryTheory.Preadditive A] [HasKernels A] [HasCokernels A]
+  (P : CategoryTheory.ObjectProperty A)
 
 /-- The inclusion of a full subcategory containing `0` and closed under kernels and cokernels
 preserves short exact sequences; no closure under finite products is needed. For Serre and weak
@@ -36,7 +38,7 @@ Serre classes, where the inclusion is exact, compare `preservesFiniteLimits_ι`
 `preservesFiniteLimits_ι_of_isWeakSerreClass` / `preservesFiniteColimits_ι_of_isWeakSerreClass`
 (Stacks 0754, in `StacksCore.CategoryTheory.Abelian.SerreClass.Weak`). -/
 lemma shortExact_map_ι [P.ContainsZero] [P.IsClosedUnderKernels] [P.IsClosedUnderCokernels]
-    ⦃S : ShortComplex P.FullSubcategory⦄ (hS : S.ShortExact) : (S.map P.ι).ShortExact := by
+    ⦃S : CategoryTheory.ShortComplex P.FullSubcategory⦄ (hS : S.ShortExact) : (S.map P.ι).ShortExact := by
   have : HasZeroObject A := ⟨P.exists_prop_of_containsZero.imp fun _ h ↦ h.1⟩
   have : P.ι.PreservesHomology := ⟨P.preservesKernels_ι, P.preservesCokernels_ι⟩
   have := hS.mono_f
@@ -44,3 +46,4 @@ lemma shortExact_map_ι [P.ContainsZero] [P.IsClosedUnderKernels] [P.IsClosedUnd
   exact hS.map P.ι
 
 end CategoryTheory.ObjectProperty
+end Stacks

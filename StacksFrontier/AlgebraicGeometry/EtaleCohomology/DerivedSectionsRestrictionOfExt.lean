@@ -180,7 +180,7 @@ theorem bijective_of_isIso_smallEtaleDerivedGlobalSections_map {M N : smallEtale
       (fun x : (DerivedCategory.singleFunctor _ q).obj (smallEtaleConstantInt Y) ⟶ M => x ≫ φ) :=
   (bijective_comp_iff_bijective_comp_derivedGlobalSections_map φ q).2
     ⟨fun a b hab => (cancel_mono _).1 hab,
-      fun z => ⟨z ≫ inv ((smallEtaleDerivedGlobalSections Y).map φ), by simp⟩⟩
+      fun z => ⟨z ≫ CategoryTheory.inv ((smallEtaleDerivedGlobalSections Y).map φ), by simp⟩⟩
 
 end Etale
 

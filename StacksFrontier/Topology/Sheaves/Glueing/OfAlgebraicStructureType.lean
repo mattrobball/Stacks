@@ -47,11 +47,13 @@ The two other cases of Stacks 00AM, sheaves of abelian groups and sheaves of `�
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits Opposite TopologicalSpace
 
 universe w u
 
 namespace TopCat.Sheaf
+open scoped _root_.TopCat _root_.TopCat.Sheaf
 
 variable {X : TopCat.{u}} (S : AlgebraicStructureType.{u, w})
 
@@ -259,8 +261,8 @@ from a glueing data of sheaves with values in `S.C` is a sheaf: its underlying p
 the sheaf of Stacks 00AL, and `S.F` reflects the sheaf condition. -/
 @[stacks 00AM "sheaves of algebraic structures"]
 theorem gluedPresheaf_isSheaf : D.gluedPresheaf.IsSheaf :=
-  (Presheaf.isSheaf_iff_isSheaf_comp S.F _).2
-    (Presheaf.isSheaf_of_iso D.forgetIso.symm D.toGlueData.gluedPresheaf_isSheaf)
+  (_root_.TopCat.Presheaf.isSheaf_iff_isSheaf_comp S.F _).2
+    (_root_.TopCat.Presheaf.isSheaf_of_iso D.forgetIso.symm D.toGlueData.gluedPresheaf_isSheaf)
 
 /-- The sheaf with values in `S.C` on `X` glued from a glueing data of sheaves with values in
 `S.C`. -/
@@ -317,3 +319,4 @@ theorem sectionsIso_hom_trans (i j : ι) {V : Opens X} (hi : V ≤ U i) (hj : V 
 end AlgGlueData
 
 end TopCat.Sheaf
+end Stacks

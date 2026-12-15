@@ -27,9 +27,10 @@ point.
 * [Stacks Project, Tag 0488](https://stacks.math.columbia.edu/tag/0488)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite
 
 universe u
 
@@ -46,9 +47,9 @@ theorem exists_geometricRepresentative
   obtain ⟨p₀, hp₀⟩ := Quot.exists_rep y
   let K := AlgebraicClosure p₀.carrier
   have hKsite : B.Contains (Spec (.of K)) := by
-    have hk : (Spec (.of p₀.carrier)).size < B.cutoff := p₀.contained
+    have hk : (AlgebraicGeometry.Scheme.size (Spec (.of p₀.carrier))) < B.cutoff := p₀.contained
     rw [Scheme.size_Spec] at hk
-    change (Spec (.of K)).size < B.cutoff
+    change (AlgebraicGeometry.Scheme.size (Spec (.of K))) < B.cutoff
     rw [Scheme.size_Spec]
     exact max_lt B.aleph0_lt_cutoff ((Algebra.IsAlgebraic.cardinalMk_le_max p₀.carrier K).trans_lt
       (max_lt ((le_max_right _ _).trans_lt hk) B.aleph0_lt_cutoff))
@@ -92,3 +93,4 @@ theorem canonicalGeometricPoint_image
 end AlgebraicGeometry.Space
 
 end
+end Stacks

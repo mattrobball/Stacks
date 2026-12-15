@@ -33,11 +33,13 @@ records it.
 * [Stacks Project, Tag 06YY](https://stacks.math.columbia.edu/tag/06YY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Iso
+open scoped _root_.CategoryTheory.Iso
 
 /-- Postcomposing with the inverse and then the morphism of an isomorphism does nothing. -/
 theorem comp_inv_comp_hom_eq {C : Type*} [Category C] {X Y Z : C} (f : X ⟶ Y) (c : Z ≅ Y) :
@@ -47,6 +49,7 @@ theorem comp_inv_comp_hom_eq {C : Type*} [Category C] {X Y Z : C} (f : X ⟶ Y) 
 end CategoryTheory.Iso
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {C D : Type*} [Category C] [Abelian C] [Category D] [Abelian D]
 
@@ -70,14 +73,14 @@ def homToHomologyEquiv (K : CochainComplex C ℤ) (i j : ℤ) (hij : i + 1 = j) 
 @[simp]
 theorem homToHomologyEquiv_symm_apply_coe (K : CochainComplex C ℤ) (i j : ℤ) (hij : i + 1 = j)
     (U : C) (t : U ⟶ K.homology i) :
-    ((K.homToHomologyEquiv i j hij U).symm t).val = t ≫ K.homologyι i :=
+    (((HomologicalComplex.homToHomologyEquiv K i j hij U)).symm t).val = t ≫ K.homologyι i :=
   rfl
 
 /-- The composite of a morphism into the cohomology with the inclusion into the opcycles. -/
 @[reassoc (attr := simp)]
 theorem homToHomologyEquiv_apply_comp (K : CochainComplex C ℤ) (i j : ℤ) (hij : i + 1 = j)
     (U : C) (s : {s : U ⟶ K.opcycles i // s ≫ K.fromOpcycles i j = 0}) :
-    K.homToHomologyEquiv i j hij U s ≫ K.homologyι i = s.val :=
+    (HomologicalComplex.homToHomologyEquiv K i j hij U s) ≫ K.homologyι i = s.val :=
   (K.homologyIsKernel i j ((ComplexShape.up ℤ).next_eq' hij)).fac (KernelFork.ofι s.val s.property)
     WalkingParallelPair.zero
 
@@ -96,13 +99,13 @@ def mapOpcyclesIsCokernel :
 
 /-- The image under `F` of the projection `K^j ⟶ K^j/dK^i` onto the opcycles is an epimorphism. -/
 theorem epi_map_pOpcycles : Epi (F.map (K.pOpcycles j)) :=
-  epi_of_isColimit_cofork (K.mapOpcyclesIsCokernel F i j hij)
+  epi_of_isColimit_cofork ((HomologicalComplex.mapOpcyclesIsCokernel (K := K) F i j hij))
 
 /-- **A functor preserving the cokernel of `d : K^i ⟶ K^j` carries the degree-`j` opcycles of
 `K` to those of the image complex.** -/
 def mapOpcyclesIsoOfPreservesCokernel :
     F.obj (K.opcycles j) ≅ ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K).opcycles j where
-  hom := (K.mapOpcyclesIsCokernel F i j hij).desc
+  hom := ((HomologicalComplex.mapOpcyclesIsCokernel (K := K) F i j hij)).desc
     (CokernelCofork.ofπ (((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K).pOpcycles j)
       (((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K).d_pOpcycles i j))
   inv := ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K).descOpcycles
@@ -111,9 +114,9 @@ def mapOpcyclesIsoOfPreservesCokernel :
       change F.map (K.d i j) ≫ F.map (K.pOpcycles j) = 0
       rw [← F.map_comp, K.d_pOpcycles, F.map_zero])
   hom_inv_id := by
-    have := K.epi_map_pOpcycles F i j hij
+    have := (HomologicalComplex.epi_map_pOpcycles (K := K) F i j hij)
     rw [← cancel_epi (F.map (K.pOpcycles j)), Category.comp_id]
-    have h := (K.mapOpcyclesIsCokernel F i j hij).fac
+    have h := ((HomologicalComplex.mapOpcyclesIsCokernel (K := K) F i j hij)).fac
       (CokernelCofork.ofπ (((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K).pOpcycles j)
         (((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K).d_pOpcycles i j))
       WalkingParallelPair.one
@@ -123,15 +126,15 @@ def mapOpcyclesIsoOfPreservesCokernel :
   inv_hom_id := by
     rw [← cancel_epi (((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K).pOpcycles j),
       Category.comp_id, ← Category.assoc, HomologicalComplex.p_descOpcycles]
-    exact (K.mapOpcyclesIsCokernel F i j hij).fac _ WalkingParallelPair.one
+    exact ((HomologicalComplex.mapOpcyclesIsCokernel (K := K) F i j hij)).fac _ WalkingParallelPair.one
 
 /-- The identification of the opcycles carries the image of the projection of `K` onto its
 opcycles to the projection of the image complex onto its opcycles. -/
 @[reassoc (attr := simp)]
 theorem map_pOpcycles_mapOpcyclesIso_hom :
-    F.map (K.pOpcycles j) ≫ (K.mapOpcyclesIsoOfPreservesCokernel F i j hij).hom =
+    F.map (K.pOpcycles j) ≫ ((HomologicalComplex.mapOpcyclesIsoOfPreservesCokernel (K := K) F i j hij)).hom =
       ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K).pOpcycles j :=
-  (K.mapOpcyclesIsCokernel F i j hij).fac _ WalkingParallelPair.one
+  ((HomologicalComplex.mapOpcyclesIsCokernel (K := K) F i j hij)).fac _ WalkingParallelPair.one
 
 /-- A morphism out of the image of the opcycles of `K` is determined by its composite with the
 image of the projection `K^j ⟶ K^j/dK^i`, also after composing with the identification of the
@@ -140,24 +143,24 @@ private theorem mapOpcyclesIso_hom_comp_eq {Z : D} (a : F.obj (K.opcycles j) ⟶
     (b : ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K).opcycles j ⟶ Z)
     (h : F.map (K.pOpcycles j) ≫ a =
       ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K).pOpcycles j ≫ b) :
-    (K.mapOpcyclesIsoOfPreservesCokernel F i j hij).hom ≫ b = a := by
-  have := K.epi_map_pOpcycles F i j hij
+    ((HomologicalComplex.mapOpcyclesIsoOfPreservesCokernel (K := K) F i j hij)).hom ≫ b = a := by
+  have := (HomologicalComplex.epi_map_pOpcycles (K := K) F i j hij)
   rw [← cancel_epi (F.map (K.pOpcycles j)), map_pOpcycles_mapOpcyclesIso_hom_assoc, h]
 
 /-- The identification of the opcycles is compatible with the maps to the next term. -/
 @[reassoc (attr := simp)]
 theorem mapOpcyclesIso_hom_fromOpcycles (k : ℤ) :
-    (K.mapOpcyclesIsoOfPreservesCokernel F i j hij).hom ≫
+    ((HomologicalComplex.mapOpcyclesIsoOfPreservesCokernel (K := K) F i j hij)).hom ≫
         ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K).fromOpcycles j k =
       F.map (K.fromOpcycles j k) :=
-  K.mapOpcyclesIso_hom_comp_eq F i j hij _ _ (by simp [← F.map_comp])
+  (HomologicalComplex.mapOpcyclesIso_hom_comp_eq (K := K) F i j hij _ _ (by simp [← F.map_comp]))
 
 /-- The inverse identification of the opcycles is compatible with the maps to the next term. -/
 @[reassoc (attr := simp)]
 theorem mapOpcyclesIso_inv_map_fromOpcycles (k : ℤ) :
-    (K.mapOpcyclesIsoOfPreservesCokernel F i j hij).inv ≫ F.map (K.fromOpcycles j k) =
+    ((HomologicalComplex.mapOpcyclesIsoOfPreservesCokernel (K := K) F i j hij)).inv ≫ F.map (K.fromOpcycles j k) =
       ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K).fromOpcycles j k := by
-  rw [← K.mapOpcyclesIso_hom_fromOpcycles F i j hij k, Iso.inv_hom_id_assoc]
+  rw [← (HomologicalComplex.mapOpcyclesIso_hom_fromOpcycles (K := K) F i j hij k), Iso.inv_hom_id_assoc]
 
 /-- **Morphisms into the cohomology of the image complex, read before applying `F`.**  For an
 isomorphism `e : F U ≅ V`, the morphisms `V ⟶ Hⁱ(F K)` are the morphisms
@@ -165,38 +168,38 @@ isomorphism `e : F U ≅ V`, the morphisms `V ⟶ Hⁱ(F K)` are the morphisms
 def mapHomToHomologyEquiv (k : ℤ) (hjk : j + 1 = k) {U : C} {V : D} (e : F.obj U ≅ V) :
     {α : F.obj U ⟶ F.obj (K.opcycles j) // α ≫ F.map (K.fromOpcycles j k) = 0} ≃
       (V ⟶ ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K).homology j) where
-  toFun α := ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K).homToHomologyEquiv j k hjk _
-    ⟨e.inv ≫ α.val ≫ (K.mapOpcyclesIsoOfPreservesCokernel F i j hij).hom, by
-      rw [Category.assoc, Category.assoc, mapOpcyclesIso_hom_fromOpcycles, α.property, comp_zero]⟩
+  toFun α := (HomologicalComplex.homToHomologyEquiv ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) j k hjk _
+    ⟨e.inv ≫ α.val ≫ ((HomologicalComplex.mapOpcyclesIsoOfPreservesCokernel (K := K) F i j hij)).hom, by
+      rw [Category.assoc, Category.assoc, mapOpcyclesIso_hom_fromOpcycles, α.property, comp_zero]⟩)
   invFun t := ⟨e.hom ≫ t ≫ ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K).homologyι j ≫
-      (K.mapOpcyclesIsoOfPreservesCokernel F i j hij).inv, by
-    simp only [Category.assoc, mapOpcyclesIso_inv_map_fromOpcycles, homologyι_comp_fromOpcycles,
+      ((HomologicalComplex.mapOpcyclesIsoOfPreservesCokernel (K := K) F i j hij)).inv, by
+    simp only [Category.assoc, mapOpcyclesIso_inv_map_fromOpcycles, HomologicalComplex.homologyι_comp_fromOpcycles,
       comp_zero]⟩
   left_inv α := Subtype.ext (by
     change e.hom ≫ _ ≫ ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K).homologyι j ≫ _ = _
     rw [homToHomologyEquiv_apply_comp_assoc]
     simp)
   right_inv t := by
-    refine ((((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K).homToHomologyEquiv j k hjk
-      _).eq_symm_apply).1 (Subtype.ext ?_)
+    refine (((HomologicalComplex.homToHomologyEquiv ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) j k hjk
+      _)).eq_symm_apply).1 (Subtype.ext ?_)
     simp
 
 /-- The underlying morphism of the inverse of `HomologicalComplex.mapHomToHomologyEquiv`. -/
 theorem mapHomToHomologyEquiv_symm_apply_coe (k : ℤ) (hjk : j + 1 = k) {U : C} {V : D}
     (e : F.obj U ≅ V) (t : V ⟶ ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K).homology j) :
-    ((K.mapHomToHomologyEquiv F i j hij k hjk e).symm t).val =
+    (((HomologicalComplex.mapHomToHomologyEquiv (K := K) F i j hij k hjk e)).symm t).val =
       e.hom ≫ t ≫ ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K).homologyι j ≫
-        (K.mapOpcyclesIsoOfPreservesCokernel F i j hij).inv :=
+        ((HomologicalComplex.mapOpcyclesIsoOfPreservesCokernel (K := K) F i j hij)).inv :=
   rfl
 
 /-- `HomologicalComplex.mapOpcyclesIsoOfPreservesCokernel` is natural in the complex. -/
 @[reassoc]
 theorem map_opcyclesMap_mapOpcyclesIso_hom {K' : CochainComplex C ℤ}
     [PreservesColimit (parallelPair (K'.d i j) 0) F] (φ : K ⟶ K') :
-    F.map (opcyclesMap φ j) ≫ (K'.mapOpcyclesIsoOfPreservesCokernel F i j hij).hom =
-      (K.mapOpcyclesIsoOfPreservesCokernel F i j hij).hom ≫
-        opcyclesMap ((F.mapHomologicalComplex (ComplexShape.up ℤ)).map φ) j :=
-  (K.mapOpcyclesIso_hom_comp_eq F i j hij _ _ (by simp [← F.map_comp_assoc])).symm
+    F.map (HomologicalComplex.opcyclesMap φ j) ≫ ((HomologicalComplex.mapOpcyclesIsoOfPreservesCokernel (K := K') F i j hij)).hom =
+      ((HomologicalComplex.mapOpcyclesIsoOfPreservesCokernel (K := K) F i j hij)).hom ≫
+        HomologicalComplex.opcyclesMap ((F.mapHomologicalComplex (ComplexShape.up ℤ)).map φ) j :=
+  ((HomologicalComplex.mapOpcyclesIso_hom_comp_eq (K := K) F i j hij _ _ (by simp [← F.map_comp_assoc]))).symm
 
 /-- **`HomologicalComplex.mapHomToHomologyEquiv` is natural in the complex**: postcomposition
 with the image of the induced map of opcycles corresponds to postcomposition with the map
@@ -205,13 +208,13 @@ theorem mapHomToHomologyEquiv_naturality (k : ℤ) (hjk : j + 1 = k) {U : C} {V 
     (e : F.obj U ≅ V) {K' : CochainComplex C ℤ} [PreservesColimit (parallelPair (K'.d i j) 0) F]
     (φ : K ⟶ K')
     (α : {α : F.obj U ⟶ F.obj (K.opcycles j) // α ≫ F.map (K.fromOpcycles j k) = 0})
-    (hα : (α.val ≫ F.map (opcyclesMap φ j)) ≫ F.map (K'.fromOpcycles j k) = 0) :
-    K'.mapHomToHomologyEquiv F i j hij k hjk e ⟨α.val ≫ F.map (opcyclesMap φ j), hα⟩ =
-      K.mapHomToHomologyEquiv F i j hij k hjk e α ≫
-        homologyMap ((F.mapHomologicalComplex (ComplexShape.up ℤ)).map φ) j := by
+    (hα : (α.val ≫ F.map (HomologicalComplex.opcyclesMap φ j)) ≫ F.map (K'.fromOpcycles j k) = 0) :
+    (HomologicalComplex.mapHomToHomologyEquiv (K := K') F i j hij k hjk e ⟨α.val ≫ F.map (HomologicalComplex.opcyclesMap φ j), hα⟩) =
+      (HomologicalComplex.mapHomToHomologyEquiv (K := K) F i j hij k hjk e α) ≫
+        HomologicalComplex.homologyMap ((F.mapHomologicalComplex (ComplexShape.up ℤ)).map φ) j := by
   refine (cancel_mono (((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K').homologyι j)).1 ?_
   simp only [mapHomToHomologyEquiv, Equiv.coe_fn_mk, homToHomologyEquiv_apply_comp,
-    Category.assoc, homologyι_naturality, homToHomologyEquiv_apply_comp_assoc]
+    Category.assoc, HomologicalComplex.homologyι_naturality, homToHomologyEquiv_apply_comp_assoc]
   rw [map_opcyclesMap_mapOpcyclesIso_hom]
 
 end MapOpcycles
@@ -219,6 +222,7 @@ end MapOpcycles
 end HomologicalComplex
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -228,7 +232,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 -- unfolding it when two inverse images along equal morphisms are compared.
 attribute [local irreducible] modulePullback
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-- The inverse image of `𝒪`-modules preserves colimits: it is a left adjoint. -/
 instance preservesColimitsOfSize_toposModulePullbackData {X Y : AlgebraicSpaces B S hS}
@@ -247,7 +251,7 @@ def modulePullbackUnitIsoTopos {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) :
 
 section Family
 
-variable {I : Type*} [Category* I] {π : I ⥤ AlgebraicSpaces B S hS} (κ : PullbackData.ConeTo π X)
+variable {I : Type*} [Category* I] {π : I ⥤ AlgebraicSpaces B S hS} (κ : CategoryTheory.PullbackData.ConeTo π X)
 
 /-- **The value of the degree-zero sections functor is the set of homomorphisms out of the
 structure sheaf into `H⁰(g^*K)`.** -/
@@ -259,7 +263,7 @@ def degreeZeroSectionsEquivHom (K : CochainComplex (toposModules B S hS X) ℤ) 
   ((toposModulePullbackData B S hS).relKerFunctorObjEquiv
     (toposModulePullbackData_isCoherent B S hS) κ
     (SheafOfModules.unit _) (K.fromOpcycles 0 1) i).trans <|
-    K.mapHomToHomologyEquiv ((toposModulePullbackData B S hS).pull (κ.leg i)) (-1) 0
+    (HomologicalComplex.mapHomToHomologyEquiv (K := K) ((toposModulePullbackData B S hS).pull (κ.leg i)) (-1) 0)
     (by norm_num) 1 (by norm_num) (modulePullbackUnitIsoTopos (κ.leg i))
 
 /-- The map of opcycles induced by a morphism of complexes commutes with the maps to the next
@@ -291,17 +295,17 @@ theorem isIso_degreeZeroSectionsMap {K K' : CochainComplex (toposModules B S hS 
   let c := @asIso _ _ _ _ (HomologicalComplex.homologyMap
     ((F.mapHomologicalComplex (ComplexShape.up ℤ)).map φ) 0)
     ((quasiIsoAt_iff_isIso_homologyMap _ _).1 (hφ i))
-  let E := K.mapHomToHomologyEquiv F (-1) 0 (by norm_num) 1 (by norm_num) e
-  let E' := K'.mapHomToHomologyEquiv F (-1) 0 (by norm_num) 1 (by norm_num) e
+  let E := (HomologicalComplex.mapHomToHomologyEquiv (K := K) F (-1) 0 (by norm_num) 1 (by norm_num) e)
+  let E' := (HomologicalComplex.mapHomToHomologyEquiv (K := K') F (-1) 0 (by norm_num) 1 (by norm_num) e)
   let g := (toposModulePullbackData B S hS).relKerMapFun κ
     (𝟙 (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS X))) (K.fromOpcycles 0 1)
     (K'.fromOpcycles 0 1) (HomologicalComplex.opcyclesMap φ 0) (φ.f 1) (fromOpcycles_comp_f φ) i
   have key : ∀ α, E' (g α) = E α ≫ c.hom := by
     intro α
-    refine Eq.trans ?_ (K.mapHomToHomologyEquiv_naturality F (-1) 0 (by norm_num) 1
+    refine Eq.trans ?_ ((HomologicalComplex.mapHomToHomologyEquiv_naturality (K := K) F (-1) 0 (by norm_num) 1
       (by norm_num) e φ α
       (by rw [Category.assoc, ← Functor.map_comp, ← fromOpcycles_comp_f, Functor.map_comp,
-        ← Category.assoc, α.property, zero_comp]))
+        ← Category.assoc, α.property, zero_comp])))
     congr 1
     exact Subtype.ext ((toposModulePullbackData B S hS).relKerMapFun_id_coe κ _ _ _ _ _ _ i α)
   refine ⟨fun a b hab => E.injective ((Iso.cancel_iso_hom_right _ _ c).1 ?_), fun β => ?_⟩
@@ -309,10 +313,11 @@ theorem isIso_degreeZeroSectionsMap {K K' : CochainComplex (toposModules B S hS 
     exact congrArg E' hab
   · refine ⟨E.symm (E' β ≫ c.inv), E'.injective ?_⟩
     rw [key, Equiv.apply_symm_apply]
-    exact Iso.comp_inv_comp_hom_eq _ _
+    exact CategoryTheory.Iso.comp_inv_comp_hom_eq _ _
 
 end Family
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

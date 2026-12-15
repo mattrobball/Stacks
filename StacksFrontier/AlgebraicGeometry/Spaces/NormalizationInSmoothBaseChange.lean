@@ -69,17 +69,19 @@ The comparison isomorphism is compatible with the factorizations of `f₂` and t
 * [Stacks Project, Tag 03ZE](https://stacks.math.columbia.edu/tag/03ZE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Closed
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- If `T` is the normalization of itself in `Y` along a quasi-compact quasi-separated
 `q : Y ⟶ T`, then `𝒪_T` is integrally closed in `q_* 𝒪_Y`: the normalization of `T` in `Y` of
@@ -101,7 +103,7 @@ end Closed
 
 namespace IsRelativeNormalization
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X₁ X₂ Y₁ Y₂ X₁' X₂' P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {f : Y₁ ⟶ X₁} {φ : X₂ ⟶ X₁} {g : Y₂ ⟶ Y₁} {f₂ : Y₂ ⟶ X₂}
     {ν₁ : X₁' ⟶ X₁} {f₁' : Y₁ ⟶ X₁'} {ν₂ : X₂' ⟶ X₂} {f₂' : Y₂ ⟶ X₂'}
@@ -190,7 +192,7 @@ end IsRelativeNormalization
 
 section Qcqs
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X₁ X₂ Y₁ Y₂ P : AlgebraicSpaces B S hS}
 
 /-- **Stacks 082F, for the normalizations of Stacks 0822.**  Let `Y₂ = X₂ ×_{X₁} Y₁` be a fibre
@@ -233,3 +235,4 @@ end Qcqs
 end AlgebraicGeometry.Space
 
 end
+end Stacks

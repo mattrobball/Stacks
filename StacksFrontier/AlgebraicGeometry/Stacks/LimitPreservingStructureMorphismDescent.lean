@@ -37,15 +37,17 @@ type.
 * [Stacks Project, Tag 0CMX](https://stacks.math.columbia.edu/tag/0CMX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Above every morphism of the site there is a morphism of the category fibred in groupoids
 represented by `S`.** Its total category is the slice of the big fppf site of `S` over the terminal
@@ -87,16 +89,16 @@ theorem isLimitPreserving_artin_of_structureMorphism (𝒳 : Stack.AlgebraicStac
   let : 𝒳.val.val.p.IsFibered := 𝒳.val.property.isFibered
   let inc := BigAffineFppf.inclusion B S hS
   let 𝒮 := schemeStack.{u, w} B S hS (Over.mk (𝟙 (B.obj hS)))
-  let F := CatFiberedInGroupoids.homFunctor (structureMorphism B S hS 𝒳).hom
+  let F := CategoryTheory.CatFiberedInGroupoids.homFunctor (structureMorphism B S hS 𝒳).hom
   have hF : F ⋙ 𝒮.val.val.p = 𝒳.val.val.p :=
-    CatFiberedInGroupoids.homFunctor_comp_p (structureMorphism B S hS 𝒳).hom
+    CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (structureMorphism B S hS 𝒳).hom
   have hFobj : ∀ x : 𝒳.val.val.obj, 𝒮.val.val.p.obj (F.obj x) = 𝒳.val.val.p.obj x :=
     fun x => Functor.congr_obj hF x
   have hFmap : ∀ {x y : 𝒳.val.val.obj} {R T : BigFppfOver B S hS} (g : R ⟶ T) (φ : x ⟶ y),
       𝒳.val.val.p.IsHomLift g φ → 𝒮.val.val.p.IsHomLift g (F.map φ) := by
     intro x y R T g φ _
-    exact Functor.isHomLift_map_of_comp_eq hF g φ
-  have hp : 𝒳.val.val.p.IsFiberedInGroupoids := 𝒳.val.property
+    exact CategoryTheory.Functor.isHomLift_map_of_comp_eq hF g φ
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.val.val.p) := 𝒳.val.property
   have hHom := relativeDescentHom_of_isLocallyOfFiniteType B S hS
     (structureMorphism B S hS 𝒳) hf D c hc
   have hEq := relativeDescentEq_of_isLocallyOfFiniteType B S hS
@@ -143,3 +145,4 @@ theorem isLimitPreserving_artin_of_structureMorphism (𝒳 : Stack.AlgebraicStac
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

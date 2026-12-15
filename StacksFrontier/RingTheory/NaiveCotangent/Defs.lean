@@ -142,6 +142,7 @@ commutativity `φ ∘ α = α' ∘ varphi`. The commutative square is encoded by
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 /-- **The naive cotangent complex** (Stacks 07BN): for a ring map `R → S`, the two-term chain
@@ -278,7 +279,7 @@ def IsQuasiIso {A B : TwoTerm S} (f : ChainMap A B) : Prop :=
 
 /-! ## The naive cotangent complex via `Algebra.Generators` -/
 
-open Algebra
+open _root_.Algebra
 
 /-- The naive cotangent complex `NL(P) : I/I² ⟶ Ω[P/R] ⊗[P] S` of an extension `P → S` of an
 `R`-algebra `S` with kernel `I`, as a two-term complex of `S`-modules: Mathlib's
@@ -571,3 +572,4 @@ add_to_sga "1 II 5.9" "more general" Algebra.Extension.cotangentComplex
 add_to_sga "6 0 4.4" "special case" Algebra.Extension.cotangentComplex
 add_to_ega "IV 17.15.9" Algebra.Extension.cotangentComplex
 add_to_sga "6 VIII 2.1" "affine case" Algebra.Extension.cotangentComplex
+end Stacks

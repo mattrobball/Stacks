@@ -53,9 +53,9 @@ along `O` is the identity — the step that cancels the extension by zero that
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open ExtensionByZeroModules RingedSpaceModuleAdjunction
-open AlgebraicGeometry.RingedSpace (restrictModules)
-open AlgebraicGeometry.RingedSpace.CorrespondingOpens (ofBase)
+open _root_.Stacks.ExtensionByZeroModules _root_.Stacks.RingedSpaceModuleAdjunction
+open _root_.Stacks.AlgebraicGeometry.RingedSpace (restrictModules)
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.CorrespondingOpens (ofBase)
 
 namespace Stacks.DerivedGlueing
 

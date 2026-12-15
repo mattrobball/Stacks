@@ -79,18 +79,20 @@ not elaborate.  The two spellings agree definitionally, which is why each restat
 * [Stacks Project, Tag 03G3](https://stacks.math.columbia.edu/tag/03G3)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 open Stacks.PresheafOfModules.ChangeOfRings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The sheaf `𝒦_F` of meromorphic functions, at the spelling of the sheafified localization of
 Stacks 0EMC through which `AlgebraicGeometry.Space.toMeromorphicFunctionSheaf` reaches it.  Only
@@ -276,3 +278,4 @@ end FractionRule
 end AlgebraicGeometry.Space
 
 end
+end Stacks

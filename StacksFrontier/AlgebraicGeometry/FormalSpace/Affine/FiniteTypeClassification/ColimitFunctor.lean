@@ -14,9 +14,10 @@ that its values are finite type morphisms. It is part of
 `StacksFrontier.AlgebraicGeometry.FormalSpace.Affine.FiniteTypeClassification`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -26,8 +27,8 @@ universe u v w
 
 namespace FiniteTypeAlgebraSystem
 
-attribute [local instance] bigFppfOver_subcanonical Sheaf.sheafifiedYoneda_full
-  Sheaf.sheafifiedYoneda_faithful
+attribute [local instance] bigFppfOver_subcanonical CategoryTheory.Sheaf.sheafifiedYoneda_full
+  CategoryTheory.Sheaf.sheafifiedYoneda_faithful
 
 /-- Composing a morphism of systems with the structure maps gives the structure maps, on spectra. -/
 private theorem spec_map_comp_algebraMap
@@ -242,7 +243,7 @@ noncomputable def systemColimitFunctor
   systemOverDiagramFunctor B S hS A J Q ⋙
     Over.post ((Functor.whiskeringRight I _ _).obj
       (AlgebraicGeometry.BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS))) ⋙
+        CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS))) ⋙
     Over.post colim ⋙ Over.map (basisColimitIso B S hS A J Q).hom
 
 /-- The stagewise squares of the colimit of spectra are pullbacks. -/
@@ -257,18 +258,18 @@ private theorem systemColimit_isPullback
     IsPullback (colimit.ι ((systemOverDiagramFunctor B S hS A J Q ⋙
       Over.post ((Functor.whiskeringRight I _ _).obj
         (AlgebraicGeometry.BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)))).obj R).left i)
+          CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)))).obj R).left i)
       (((systemOverDiagramFunctor B S hS A J Q ⋙
         Over.post ((Functor.whiskeringRight I _ _).obj
           (AlgebraicGeometry.BigAffineFppf.inclusion B S hS ⋙
-            Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)))).obj R).hom.app
+            CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)))).obj R).hom.app
         i)
       (colim.map ((systemOverDiagramFunctor B S hS A J Q ⋙
       Over.post ((Functor.whiskeringRight I _ _).obj
         (AlgebraicGeometry.BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)))).obj R).hom)
+          CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)))).obj R).hom)
       (colimit.ι _ i) := by
-  have : IsConnected (Under i) := IsFiltered.isConnected _
+  have : CategoryTheory.IsConnected (Under i) := IsFiltered.isConnected _
   exact equifibered_colimit_isPullback (systemSheafMap B S hS A R.unop Q)
     (systemSheafMap_equifibered B S hS A R.unop Q) i
 
@@ -281,7 +282,7 @@ theorem systemColimitFunctor_full
     (Q : WeakIdealColimitPresentation B S hS A X) :
     (systemColimitFunctor B S hS A J Q).Full := by
   let K := AlgebraicGeometry.BigAffineFppf.inclusion B S hS ⋙
-    Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)
+    CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)
   let T := systemOverDiagramFunctor B S hS A J Q ⋙
     Over.post ((Functor.whiskeringRight I _ _).obj K)
   have : (systemOverDiagramFunctor B S hS A J Q).Full :=
@@ -305,7 +306,7 @@ theorem systemColimitFunctor_faithful
     (Q : WeakIdealColimitPresentation B S hS A X) :
     (systemColimitFunctor B S hS A J Q).Faithful := by
   let K := AlgebraicGeometry.BigAffineFppf.inclusion B S hS ⋙
-    Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)
+    CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)
   let T := systemOverDiagramFunctor B S hS A J Q ⋙
     Over.post ((Functor.whiskeringRight I _ _).obj K)
   have : (systemOverDiagramFunctor B S hS A J Q).Faithful :=
@@ -348,10 +349,10 @@ private theorem locallyFiniteType_of_formal_pullback
     {X Y : Sheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) (Type (u + 1))} (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f)
     {U V : AlgebraicGeometry.BigFppfOver B S hS} (q : U ⟶ V)
-    (p : (Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)).obj U ⟶ X)
-    (g : (Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)).obj V ⟶ Y)
+    (p : (CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)).obj U ⟶ X)
+    (g : (CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)).obj V ⟶ Y)
     (hp : IsPullback p
-      ((Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)).map q) f g) :
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)).map q) f g) :
     LocallyOfFiniteType ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q) := by
   obtain ⟨hrep, hprop⟩ := hf
   let K := sheafToPresheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) (Type (u + 1))
@@ -452,15 +453,15 @@ theorem systemColimitFunctor_essImage
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (A : Type u) [CommRing A] [TopologicalSpace A]
     {X Y : Sheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) (Type (u + 1))} (f : Y ⟶ X)
-    (hX : _root_.AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS X)
-    (hY : _root_.AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS Y)
+    (hX : AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS X)
+    (hY : AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS Y)
     (hf : IsLocallyOfFiniteType B S hS f)
     {I : Type (u + 1)} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (J : IdealBasis A I)
     (Q : WeakIdealColimitPresentation B S hS A X) :
     (systemColimitFunctor B S hS A J Q).essImage (Over.mk f) := by
   classical
-  let G := Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)
+  let G := CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)
   let V := AlgebraicGeometry.BigAffineFppf.inclusion B S hS
   let T := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   let K := V ⋙ G
@@ -475,7 +476,7 @@ theorem systemColimitFunctor_essImage
     functorCategoryHasLimitsOfShape
   have hpb : HasPullback (c.ι : H ⋙ K ⟶ (Functor.const I).obj X)
       ((Functor.const I).map f) := HasLimitsOfShape.has_limit _
-  let F := pullback c.ι ((Functor.const I).map f)
+  let F := Limits.pullback c.ι ((Functor.const I).map f)
   let α : F ⟶ H ⋙ K := pullback.fst _ _
   let β : F ⟶ (Functor.const I).obj Y := pullback.snd _ _
   have hα : α.Equifibered := pullbackCocone_equifibered c f
@@ -511,7 +512,7 @@ theorem systemColimitFunctor_essImage
       (p i) (c.ι.app i) (hpi i)
   obtain ⟨P, ⟨eP⟩⟩ := exists_algebraSystem_of_affineDiagram B S hS A J Q D ψ
     hψscheme hft
-  have : IsConnected I := IsFiltered.isConnected I
+  have : CategoryTheory.IsConnected I := IsFiltered.isConnected I
   let ec : colimit F ≅ Y := (colimit.isColimit F).coconePointUniqueUpToIso
     (hc.pullbackOfHasExactColimitsOfShape f)
   have hec (i : I) : colimit.ι F i ≫ ec.hom = β.app i :=
@@ -544,19 +545,19 @@ theorem systemColimitMap_affineBaseChange
     (Q : WeakIdealColimitPresentation B S hS A X)
     (U : AlgebraicGeometry.BigFppfOver B S hS)
     (hU : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U))
-    (ξ : (Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)).obj U ⟶ X) :
+    (ξ : (CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)).obj U ⟶ X) :
     ∃ (V : AlgebraicGeometry.BigFppfOver B S hS)
-      (p : (Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)).obj V ⟶
+      (p : (CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)).obj V ⟶
         colimit (systemDiagram B S hS A P Q ⋙
           AlgebraicGeometry.BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)))
+          CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)))
       (q : V ⟶ U),
       IsPullback p
-        ((Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)).map q)
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)).map q)
         (systemColimitMap B S hS A P Q) ξ ∧
       IsAffineHom ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q) ∧
       LocallyOfFiniteType ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q) := by
-  let G := Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)
+  let G := CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)
   let D := idealBasisFunctor J ⋙ Q.diagram
   have hD : ∀ ⦃i j : I⦄ (g : i ⟶ j), Stacks.Thickenings.IsThickening
       ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map (D.map g)) :=
@@ -569,12 +570,12 @@ theorem systemColimitMap_affineBaseChange
   obtain ⟨V, p, q, hp, hqa, hqt⟩ :=
     systemColimitMap_baseChange_stage B S hS A P Q i U (G.preimage g)
   refine ⟨V, p, q, ?_, hqa, hqt⟩
-  have hg' : (Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)).map
+  have hg' : (CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)).map
       (G.preimage g) = g := G.map_preimage g
-  have hξ : ξ = (Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)).map
+  have hξ : ξ = (CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)).map
       (G.preimage g) ≫ colimit.ι (idealBasisFunctor J ⋙ Q.diagram ⋙
         AlgebraicGeometry.BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)) i ≫
+        CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)) i ≫
           (basisColimitIso B S hS A J Q).hom :=
     hg.symm.trans (congrArg (fun k => k ≫ _) hg'.symm)
   rw [hξ]
@@ -584,25 +585,25 @@ lemma systemColimit_small
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (A : Type u) [CommRing A] [TopologicalSpace A]
     {X : Sheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) (Type (u + 1))}
-    (hX : _root_.AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS X)
+    (hX : AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS X)
     {I : Type (u + 1)} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     {J : IdealBasis A I} (P : FiniteTypeAlgebraSystem A I J)
     (Q : WeakIdealColimitPresentation B S hS A X) :
     FunctorToTypes.Small.{u}
       (colimit (systemDiagram B S hS A P Q ⋙ AlgebraicGeometry.BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS))).obj := by
-  let G := Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)
+        CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS))).obj := by
+  let G := CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)
   let T := AlgebraicGeometry.BigFppfOver.topology B S hS
   let := small_of_setTheoreticCondition B S hS X hX.1
   apply small_sections_of_affine B S hS
   intro U hU
   have : Small.{u} (G.obj U ⟶ X) :=
-    small_of_injective (Sheaf.sectionEquiv T (X := U) (F := X)).injective
+    small_of_injective (CategoryTheory.Sheaf.sectionEquiv T (X := U) (F := X)).injective
   have : Small.{u} (G.obj U ⟶ _) := small_hom_of_represented_fibers.{u} G
     (systemColimitMap B S hS A P Q) U (fun ξ => by
       obtain ⟨V, p, q, hp, _⟩ := systemColimitMap_affineBaseChange B S hS A P Q U hU ξ
       exact ⟨V, p, q, hp⟩)
-  exact small_of_surjective (Sheaf.sectionEquiv T (X := U)).surjective
+  exact small_of_surjective (CategoryTheory.Sheaf.sectionEquiv T (X := U)).surjective
 
 theorem affineFiniteType_relative_of_affineBaseChanges
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
@@ -610,17 +611,17 @@ theorem affineFiniteType_relative_of_affineBaseChanges
     (f : Y ⟶ X) [FunctorToTypes.Small.{u} Y.obj]
     (hf : ∀ U : AlgebraicGeometry.BigFppfOver B S hS,
       IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) →
-      ∀ ξ : (Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)).obj U ⟶ X,
+      ∀ ξ : (CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)).obj U ⟶ X,
       ∃ (V : AlgebraicGeometry.BigFppfOver B S hS)
-        (p : (Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)).obj V ⟶ Y)
+        (p : (CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)).obj V ⟶ Y)
         (q : V ⟶ U), IsPullback p
-          ((Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)).map q) f ξ ∧
+          ((CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)).map q) f ξ ∧
         IsAffineHom ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q) ∧
         LocallyOfFiniteType ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q)) :
     (MorphismProperty.inverseImage
       ((@IsAffineHom.{u} : MorphismProperty Scheme.{u}) ⊓ @LocallyOfFiniteType.{u})
       (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).relative
-      (Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)) f := by
+      (CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)) f := by
   have hisoA : MorphismProperty.RespectsIso (@IsAffineHom.{u} : MorphismProperty Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have hisoT : MorphismProperty.RespectsIso
@@ -650,10 +651,10 @@ private theorem relative_ulift_of_relative_sheaf
     (P : MorphismProperty (AlgebraicGeometry.BigFppfOver B S hS)) [P.RespectsIso]
     {X Y : Sheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) (Type (u + 1))}
     (f : Y ⟶ X)
-    (hf : P.relative (Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)) f) :
+    (hf : P.relative (CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)) f) :
     P.relative (uliftYoneda.{u + 1}) f.hom := by
   let K := sheafToPresheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) (Type (u + 1))
-  let G := Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)
+  let G := CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)
   let e := sheafifiedYonedaToUliftPresheafIso B S hS
   apply MorphismProperty.relative.of_exists
   intro U ξ
@@ -707,7 +708,7 @@ private theorem formalLocallyFiniteType_of_relative
     {X Y : Sheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) (Type (u + 1))} (f : Y ⟶ X)
     (hf : (MorphismProperty.inverseImage (@LocallyOfFiniteType.{u})
       (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).relative
-      (Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)) f) :
+      (CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)) f) :
     IsLocallyOfFiniteType B S hS f := by
   let L := uliftYoneda.{u + 1} (C := AlgebraicGeometry.BigFppfOver B S hS)
   let P := MorphismProperty.inverseImage (@LocallyOfFiniteType.{u})
@@ -755,9 +756,9 @@ theorem formalFiniteType_of_relative
     (hf : (MorphismProperty.inverseImage
       ((@IsAffineHom.{u} : MorphismProperty Scheme.{u}) ⊓ @LocallyOfFiniteType.{u})
       (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).relative
-      (Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)) f) :
+      (CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)) f) :
     IsFiniteType B S hS f := by
-  let G := Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)
+  let G := CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.BigFppfOver.topology B S hS)
   let T := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   let L := uliftYoneda.{u + 1} (C := AlgebraicGeometry.BigFppfOver B S hS)
   have ha : (MorphismProperty.inverseImage
@@ -785,3 +786,4 @@ end FiniteTypeAlgebraSystem
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

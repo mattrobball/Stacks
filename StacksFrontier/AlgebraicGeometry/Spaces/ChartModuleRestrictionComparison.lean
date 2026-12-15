@@ -108,29 +108,31 @@ classes are propositions, so which term is used is immaterial.
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Restricting a morphism of schemes to an open `O` of its target and the preimage of that
 open is, on global sections, the map on sections over `O` read through the identification of
 `Γ(Y, O)` with the global functions on the open subscheme `O`. -/
 theorem Scheme.restrictFunctorΓ_inv_app_comp_Γ_map_morphismRestrict
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (O : Y.Opens) :
-    (Scheme.restrictFunctorΓ (X := Y)).inv.app (Opposite.op O) ≫ Scheme.Γ.map (f ∣_ O).op =
-      f.app O ≫ (Scheme.restrictFunctorΓ (X := X)).inv.app (Opposite.op (f ⁻¹ᵁ O)) := by
-  simp only [Scheme.restrictFunctorΓ_inv_app, Scheme.Γ_map_op, morphismRestrict_appTop]
-  simp only [Scheme.Hom.app_eq_appLE]
-  exact ((Scheme.Hom.map_appLE_assoc f _ _ _).trans (Scheme.Hom.appLE_map f _ _)).trans
-    (Scheme.Hom.appLE_map f _ _).symm
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (O : Y.Opens) :
+    (AlgebraicGeometry.Scheme.restrictFunctorΓ (X := Y)).inv.app (Opposite.op O) ≫ AlgebraicGeometry.Scheme.Γ.map (f ∣_ O).op =
+      f.app O ≫ (AlgebraicGeometry.Scheme.restrictFunctorΓ (X := X)).inv.app (Opposite.op (f ⁻¹ᵁ O)) := by
+  simp only [AlgebraicGeometry.Scheme.restrictFunctorΓ_inv_app, AlgebraicGeometry.Scheme.Γ_map_op, AlgebraicGeometry.morphismRestrict_appTop]
+  simp only [AlgebraicGeometry.Scheme.Hom.app_eq_appLE]
+  exact ((AlgebraicGeometry.Scheme.Hom.map_appLE_assoc f _ _ _).trans (AlgebraicGeometry.Scheme.Hom.appLE_map f _ _)).trans
+    (AlgebraicGeometry.Scheme.Hom.appLE_map f _ _).symm
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-! ### The change of scalars of the comparison -/
@@ -208,7 +210,7 @@ direct image along `chartSchemeMap g` of its restriction to the smaller one. -/
 noncomputable def restrictToChartSchemePushforwardComparison (M : Modules.{u, u} B S hS F hF)
     {U V : SmallEtale B S hS F} (g : V ⟶ U) :
     restrictToChartScheme B S hS F hF M U ⟶
-      (Scheme.Modules.pushforward (chartSchemeMap g)).obj
+      (AlgebraicGeometry.Scheme.Modules.pushforward (chartSchemeMap g)).obj
         (restrictToChartScheme B S hS F hF M V) := by
   letI : HasSheafify (Opens.grothendieckTopology (chartScheme U)) AddCommGrpCat.{u} :=
     hasSheafifyEssentiallySmallSite _ _
@@ -223,7 +225,7 @@ noncomputable def restrictToChartSchemePushforwardComparison (M : Modules.{u, u}
   exact (PresheafOfModules.sheafificationHomEquiv
       (P := (PresheafOfModules.pushforward (chartSchemeRestrictionRingHom B S hS F U)).obj
         (SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u} M).val)
-      (F := (Scheme.Modules.pushforward (chartSchemeMap g)).obj
+      (F := (AlgebraicGeometry.Scheme.Modules.pushforward (chartSchemeMap g)).obj
         (restrictToChartScheme B S hS F hF M V))
       (𝟙 (chartScheme U).ringCatSheaf.obj)).symm
     (chartRestrictionPresheafComparison B S hS F g _ ≫
@@ -241,12 +243,13 @@ This is the transpose of
 `AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction`. -/
 noncomputable def restrictToChartSchemePullbackComparison (M : Modules.{u, u} B S hS F hF)
     {U V : SmallEtale B S hS F} (g : V ⟶ U) :
-    (Scheme.Modules.pullback (chartSchemeMap g)).obj
+    (AlgebraicGeometry.Scheme.Modules.pullback (chartSchemeMap g)).obj
         (restrictToChartScheme B S hS F hF M U) ⟶
       restrictToChartScheme B S hS F hF M V :=
-  ((Scheme.Modules.pullbackPushforwardAdjunction (chartSchemeMap g)).homEquiv _ _).symm
+  ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (chartSchemeMap g)).homEquiv _ _).symm
     (restrictToChartSchemePushforwardComparison B S hS F hF M g)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

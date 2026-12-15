@@ -84,12 +84,12 @@ on the spelling `DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules Z)` o
 which the derived pullback and the derived internal hom are stated. -/
 @[instance_reducible]
 def kflatMonoidal :
-    MonoidalCategory (DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules Z)) :=
+    MonoidalCategory (DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z)) :=
   canonicalDerivedMonoidal Z.sheaf
 
 /-- An exact pairing for `canonicalDerivedMonoidal`, read for `kflatMonoidal`. -/
 @[instance_reducible]
-def kflatExactPairing {E E' : DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules Z)}
+def kflatExactPairing {E E' : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z)}
     (p : @ExactPairing _ _ (canonicalDerivedMonoidal Z.sheaf) E E') :
     @ExactPairing _ _ (kflatMonoidal Z) E E' := p
 
@@ -97,7 +97,7 @@ def kflatExactPairing {E E' : DerivedCategory (RingedSpace.KFlatDerivedPullback.
 which is the derived tensor product at which Stacks 079U is stated, with the derived tensor
 product at which the derived internal hom of Stacks 08DI is stated: the component of
 `Stacks.Cohomology.DerivedInternalHomPullback.tensorBridge`. -/
-def tensorBridgeApp (A B : DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules Z)) :
+def tensorBridgeApp (A B : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z)) :
     (@MonoidalCategoryStruct.tensorObj _ _
       (kflatMonoidal Z).toMonoidalCategoryStruct A B) ≅
       (internalHomTensorUncurried Z).obj (A, B) :=
@@ -105,8 +105,8 @@ def tensorBridgeApp (A B : DerivedCategory (RingedSpace.KFlatDerivedPullback.Mod
 
 /-- `tensorBridgeApp` is natural in the first factor. -/
 theorem tensorBridgeApp_naturality_left
-    {A A' : DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules Z)} (f : A ⟶ A')
-    (B : DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules Z)) :
+    {A A' : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z)} (f : A ⟶ A')
+    (B : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z)) :
     (@MonoidalCategoryStruct.whiskerRight _ _
       (kflatMonoidal Z).toMonoidalCategoryStruct _ _ f B) ≫
         (tensorBridgeApp Z A' B).hom =
@@ -124,7 +124,7 @@ def kflatPullbackMonoidal {X Y : RingedSpace.{u, u}} (h : X ⟶ Y) :
 
 /-- The oplax structure of `kflatPullbackMonoidal` is the comparison of Stacks 079U. -/
 theorem kflatPullbackMonoidal_δ {X Y : RingedSpace.{u, u}} (h : X ⟶ Y)
-    (A B : DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules Y)) :
+    (A B : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Y)) :
     @Functor.OplaxMonoidal.δ _ _ (kflatMonoidal Y) _ _ (kflatMonoidal X)
         (derivedPullbackFunctor h) (kflatPullbackMonoidal h).toOplaxMonoidal A B =
       (Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackTensorIso h).hom.app (A, B) :=
@@ -134,18 +134,18 @@ theorem kflatPullbackMonoidal_δ {X Y : RingedSpace.{u, u}} (h : X ⟶ Y)
 along `kflatPullbackMonoidal`. -/
 @[instance_reducible]
 def kflatPullbackExactPairing {X Y : RingedSpace.{u, u}} (h : X ⟶ Y)
-    (E E' : DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules Y))
+    (E E' : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Y))
     (pE : @ExactPairing _ _ (kflatMonoidal Y) E E') :
     @ExactPairing _ _ (kflatMonoidal X) ((derivedPullbackFunctor h).obj E)
       ((derivedPullbackFunctor h).obj E') :=
-  @ExactPairing.map _ _ _ _ (kflatMonoidal Y) (kflatMonoidal X)
+  @CategoryTheory.ExactPairing.map _ _ _ _ (kflatMonoidal Y) (kflatMonoidal X)
     (derivedPullbackFunctor h) (kflatPullbackMonoidal h) E E' pE
 
 /-- The comparison `pullbackTensorIso` of Stacks 079U at the internal-hom spelling of the
 derived tensor product matches the oplax structure of the monoidal functor `Lh^*` under
 `tensorBridgeApp`. -/
 theorem map_tensorBridgeApp_comp_pullbackTensorIso {X Y : RingedSpace.{u, u}} (h : X ⟶ Y)
-    (A B : DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules Y)) :
+    (A B : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Y)) :
     (derivedPullbackFunctor h).map (tensorBridgeApp Y A B).hom ≫
         (pullbackTensorIso h).hom.app (A, B) =
       @Functor.OplaxMonoidal.δ _ _ (kflatMonoidal Y) _ _ (kflatMonoidal X)
@@ -164,15 +164,15 @@ theorem map_tensorBridgeApp_comp_pullbackTensorIso {X Y : RingedSpace.{u, u}} (h
 (`Stacks.SheafOfModules.DerivedMonoidal.canonicalBraidingHom`), read on the spelling
 `DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules Z)` of `D(𝒪_Z)`. -/
 def kflatBraiding (Z : RingedSpace.{u, u})
-    (A B : DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules Z)) :
+    (A B : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z)) :
     ((((derivedTensorProductFunctor Z.sheaf).obj A).obj B :
-        DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules Z)) ⟶
+        DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z)) ⟶
       ((derivedTensorProductFunctor Z.sheaf).obj B).obj A) :=
   canonicalBraidingHom Z.sheaf A B
 
 /-- `kflatBraiding` is invertible. -/
 theorem isIso_kflatBraiding (Z : RingedSpace.{u, u})
-    (A B : DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules Z)) :
+    (A B : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z)) :
     IsIso (kflatBraiding Z A B) :=
   let := canonicalDerivedMonoidal Z.sheaf
   let := canonicalDerivedSymmetric Z.sheaf
@@ -180,11 +180,11 @@ theorem isIso_kflatBraiding (Z : RingedSpace.{u, u})
 
 /-- `kflatBraiding` is natural in its second variable. -/
 theorem kflatBraiding_naturality_right (Z : RingedSpace.{u, u})
-    (A : DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules Z))
-    {K K' : DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules Z)} (φ : K ⟶ K') :
-    @CategoryStruct.comp (DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules Z)) _ _ _ _
+    (A : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z))
+    {K K' : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z)} (φ : K ⟶ K') :
+    @CategoryStruct.comp (DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z)) _ _ _ _
       (((derivedTensorProductFunctor Z.sheaf).obj A).map φ) (kflatBraiding Z A K') =
-      @CategoryStruct.comp (DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules Z)) _ _ _ _
+      @CategoryStruct.comp (DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z)) _ _ _ _
         (kflatBraiding Z A K) (((derivedTensorProductFunctor Z.sheaf).map φ).app A) := by
   have hβ := Stacks.Cohomology.DerivedPullbackTensor.canonicalBraidingHom_naturality Z (𝟙 A) φ
   rw [EquivalenceTranspose.uncurryObj_map_id_mkHom,
@@ -193,11 +193,11 @@ theorem kflatBraiding_naturality_right (Z : RingedSpace.{u, u})
 
 /-- The comparison of Stacks 079U carries `kflatBraiding` to `kflatBraiding`. -/
 theorem map_kflatBraiding_comp_derivedPullbackTensorIso {X Y : RingedSpace.{u, u}} (h : X ⟶ Y)
-    (A B : DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules Y)) :
-    @CategoryStruct.comp (DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules X)) _ _ _ _
+    (A B : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Y)) :
+    @CategoryStruct.comp (DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules X)) _ _ _ _
       ((derivedPullbackFunctor h).map (kflatBraiding Y A B))
       ((Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackTensorIso h).hom.app (B, A)) =
-      @CategoryStruct.comp (DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules X)) _ _ _ _
+      @CategoryStruct.comp (DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules X)) _ _ _ _
         ((Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackTensorIso h).hom.app (A, B))
         (kflatBraiding X ((derivedPullbackFunctor h).obj A) ((derivedPullbackFunctor h).obj B)) :=
   Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackTensorIso_braiding h A B
@@ -212,26 +212,26 @@ variable (Z : RingedSpace.{u, u})
 monoidal structure of Stacks 0FPT re-seated on the derived tensor product, the canonical map
 `M ⊗^L E' ⟶ R𝓗om(E, M)`: the transpose under Stacks 08DI of the contraction against the
 evaluation of the pairing. -/
-abbrev dualTensorToSheafHom (E E' : DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules Z))
+abbrev dualTensorToSheafHom (E E' : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z))
     [pE : @ExactPairing _ _ (kflatMonoidal Z) E E']
-    (M : DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules Z)) :
+    (M : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z)) :
     ((((derivedTensorProductFunctor Z.sheaf).obj M).obj E' :
-        DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules Z)) ⟶
+        DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z)) ⟶
       ((Stacks.SheafOfModules.derivedSheafHom Z.sheaf).obj (op E)).obj M) :=
   Transpose.pairingToInternalHom
-    (C := DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules Z))
+    (C := DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z))
     (mC := kflatMonoidal Z)
     (Stacks.SheafOfModules.derivedSheafHom Z.sheaf) (internalHomTensorUncurried Z)
     (tensorHomEquiv Z) (tensorBridgeApp Z) E E' M
 
 /-- `dualTensorToSheafHom` is an isomorphism. -/
 theorem isIso_dualTensorToSheafHom
-    (E E' : DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules Z))
+    (E E' : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z))
     [pE : @ExactPairing _ _ (kflatMonoidal Z) E E']
-    (M : DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules Z)) :
+    (M : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z)) :
     IsIso (dualTensorToSheafHom Z E E' M) :=
   Transpose.isIso_pairingToInternalHom
-    (C := DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules Z))
+    (C := DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z))
     (mC := kflatMonoidal Z)
     (H := Stacks.SheafOfModules.derivedSheafHom Z.sheaf) (T := internalHomTensorUncurried Z)
     (e := tensorHomEquiv Z) (b := tensorBridgeApp Z)
@@ -240,14 +240,14 @@ theorem isIso_dualTensorToSheafHom
 
 /-- `dualTensorToSheafHom` is natural in `M`. -/
 theorem dualTensorToSheafHom_naturality
-    (E E' : DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules Z))
+    (E E' : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z))
     [pE : @ExactPairing _ _ (kflatMonoidal Z) E E']
-    {M M' : DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules Z)} (f : M ⟶ M') :
+    {M M' : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z)} (f : M ⟶ M') :
     dualTensorToSheafHom Z E E' M ≫
         ((Stacks.SheafOfModules.derivedSheafHom Z.sheaf).obj (op E)).map f =
       ((derivedTensorProductFunctor Z.sheaf).map f).app E' ≫ dualTensorToSheafHom Z E E' M' :=
   Transpose.pairingToInternalHom_naturality
-    (C := DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules Z))
+    (C := DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z))
     (mC := kflatMonoidal Z)
     (H := Stacks.SheafOfModules.derivedSheafHom Z.sheaf) (T := internalHomTensorUncurried Z)
     (e := tensorHomEquiv Z) (b := tensorBridgeApp Z)
@@ -268,9 +268,9 @@ Stacks 079U:
 
 `Lh^*(θ_M) ≫ c = (Lh^*(M ⊗^L E') ≅ Lh^*M ⊗^L Lh^*E') ≫ θ_{Lh^*M}`. -/
 theorem map_dualTensorToSheafHom_comp_derivedPullbackSheafHomMap
-    (E E' : DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules Y))
+    (E E' : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Y))
     [pE : @ExactPairing _ _ (kflatMonoidal Y) E E']
-    (M : DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules Y)) :
+    (M : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Y)) :
     letI := kflatPullbackExactPairing h E E' pE
     (derivedPullbackFunctor h).map (dualTensorToSheafHom Y E E' M) ≫
         derivedPullbackSheafHomMap h E M =
@@ -305,10 +305,10 @@ base-change comparison for a derived tensor product.** For a left dual `E'` of `
 comparison `Lh^*(K ⊗^L E') ⟶ K' ⊗^L Lh^*E'` — the comparison of Stacks 079U followed by
 `φ ⊗^L Lh^*E'` — to the comparison `Lh^*R𝓗om(E, K) ⟶ R𝓗om(Lh^*E, K')`. -/
 theorem map_dualTensorToSheafHom_comp_baseChangeSheafHomComparison
-    (E E' : DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules X))
+    (E E' : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules X))
     [pE : @ExactPairing _ _ (kflatMonoidal X) E E']
-    (K : DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules X))
-    (K' : DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules X'))
+    (K : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules X))
+    (K' : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules X'))
     (φ : (derivedPullbackFunctor h).obj K ⟶ K') :
     letI := kflatPullbackExactPairing h E E' pE
     (derivedPullbackFunctor h).map (dualTensorToSheafHom X E E' K) ≫
@@ -329,8 +329,8 @@ constraint.** For `φ : Lh^*K ⟶ K'`, the commutativity constraints `E' ⊗^L K
 `Lh^*E' ⊗^L K' ≅ K' ⊗^L Lh^*E'` carry the comparison `Lh^*(E' ⊗^L K) ⟶ Lh^*E' ⊗^L K'` to the
 comparison `Lh^*(K ⊗^L E') ⟶ K' ⊗^L Lh^*E'`. -/
 theorem map_kflatBraiding_comp_baseChangeComparison
-    (E' K : DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules X))
-    (K' : DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules X'))
+    (E' K : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules X))
+    (K' : DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules X'))
     (φ : (derivedPullbackFunctor h).obj K ⟶ K') :
     (derivedPullbackFunctor h).map (kflatBraiding X E' K) ≫
         ((Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackTensorIso h).hom.app (K, E') ≫

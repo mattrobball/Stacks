@@ -70,7 +70,8 @@ is the finite biproduct over the corresponding interval.
 * [Stacks Project, Tag 0EX0](https://stacks.math.columbia.edu/tag/0EX0)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace StacksDraft.InjectiveDimension
 
@@ -474,7 +475,7 @@ public theorem dedekindDomain_ideal_projective_and_bounded_complex_splitting
             ((DerivedCategory.homologyFunctor (ModuleCat.{v} R) i.val).obj K)) := by
   have hIdeal : ∀ I : Ideal R, Module.Finite R I ∧ Module.Projective R I := fun I => by
     have : Module.Finite R I := inferInstance
-    exact ⟨inferInstance, _root_.projective_of_finite_isTorsionFree R I⟩
+    exact ⟨inferInstance, projective_of_finite_isTorsionFree R I⟩
   have hpd : ∀ I : Ideal R,
       HasProjectiveDimensionLE (ModuleCat.of R (Shrink.{v} (R ⧸ I))) 1 := fun I => by
     have hexact : Function.Exact I.subtype I.mkQ := LinearMap.exact_subtype_mkQ I
@@ -522,3 +523,4 @@ public theorem dedekindDomain_ideal_projective_and_bounded_complex_splitting
 end DedekindDomain
 
 end StacksDraft.InjectiveDimension
+end Stacks

@@ -62,7 +62,7 @@ quasi-compact objects. -/
 theorem exists_le_of_isFiniteType_of_finiteRefinement
     (href : ∀ {I : Type u} (W : I → C), J.CoversTop W →
       ∃ (κ : Type u) (_ : Finite κ) (V : κ → C) (b : κ → I),
-        (∀ t, Nonempty (V t ⟶ W (b t))) ∧ (∀ t, J.IsQuasiCompactObject (V t)) ∧ J.CoversTop V)
+        (∀ t, Nonempty (V t ⟶ W (b t))) ∧ (∀ t, (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J (V t))) ∧ J.CoversTop V)
     {M : _root_.SheafOfModules.{u} R}
     {ι : Type*} [Nonempty ι] (N : ι → M.Submodule) (hN : Directed (· ≤ ·) N)
     (G : M.Submodule) (hG : G.toSheafOfModules.IsFiniteType)
@@ -125,7 +125,7 @@ theorem exists_finite_compact_refinement [CompactSpace X]
     (hW : (Opens.grothendieckTopology X).CoversTop W) :
     ∃ (κ : Type u) (_ : Finite κ) (V : κ → TopologicalSpace.Opens X) (b : κ → I),
       (∀ t, Nonempty (V t ⟶ W (b t))) ∧
-        (∀ t, (Opens.grothendieckTopology X).IsQuasiCompactObject (V t)) ∧
+        (∀ t, (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (Opens.grothendieckTopology X) (V t))) ∧
           (Opens.grothendieckTopology X).CoversTop V := by
   classical
   have hW' := (Opens.coversTop_iff X W).1 hW

@@ -27,9 +27,10 @@ composition in the groupoid.
 * [Stacks Project, Tag 0237](https://stacks.math.columbia.edu/tag/0237)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open CartesianMonoidalCategory MonoidalCategory MonObj
 open Stacks.Groupoids
 
@@ -413,3 +414,4 @@ lemma stabilizer_smul_arrow {S : Scheme.{u}} (G : GroupoidScheme S)
 end AlgebraicGeometry
 
 end
+end Stacks

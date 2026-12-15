@@ -24,6 +24,7 @@ openness of subsets. These facts give both parts of Stacks tag 03HR.
 
 @[expose] public section
 
+namespace Stacks
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 /-- **Stacks 03HR** (part 1). If `f : X → Y` is a continuous open map and `T ⊆ Y` is closed
@@ -52,3 +53,4 @@ theorem isClosedNowhereDense_preimage_iff_of_surjective_isOpenMap
   simp only [← Set.preimage_compl] at hT
   refine ⟨(hfo.isQuotientMap hfc hfs).isCoinducing.isOpen_preimage.mp hT.1, ?_⟩
   simpa only [hfs.image_preimage] using hfs.denseRange.dense_image hfc hT.2
+end Stacks

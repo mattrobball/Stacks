@@ -252,7 +252,7 @@ end LocallyBijective
 
 section Connected
 
-variable {I : Type t} [Category.{t'} I] [IsConnected I] {D : Type u₂} [Category.{v₂} D]
+variable {I : Type t} [Category.{t'} I] [CategoryTheory.IsConnected I] {D : Type u₂} [Category.{v₂} D]
   [HasColimitsOfShape I (Type w)] {Q : I ⥤ Dᵒᵖ ⥤ Type w} [HasColimit Q]
 
 /-- **A connected colimit of singletons is a singleton.** The sections over `V` of the colimit of a
@@ -424,11 +424,11 @@ and inverts exactly the locally bijective morphisms
 @[stacks 04B8 "For `u` continuous and almost cocontinuous and `G` a presheaf of sets on `D` with
   `G(V)` a singleton for every sheaf theoretically empty `V`, the canonical morphism
   `(u^p G)^# ⟶ u^p(G^#)` is an isomorphism."]
-public theorem isIso_homEquiv_symm_whiskerLeft_toSheafify_of_isAlmostCocontinuous
+public theorem _root_.Stacks.CategoryTheory.Functor.isIso_homEquiv_symm_whiskerLeft_toSheafify_of_isAlmostCocontinuous
     {C : Type u₁} [Category.{v₁} C] {D : Type u₁} [Category.{v₁} D] (u : C ⥤ D)
     (J : GrothendieckTopology C) (K : GrothendieckTopology D) [u.IsContinuous J K]
-    (hu : IsAlmostCocontinuous u J K) (G : Dᵒᵖ ⥤ Type (max u₁ v₁))
-    (hG : ∀ V : D, SheafTheoreticallyEmptySite K V → Nonempty (Unique (G.obj (op V)))) :
+    (hu : Stacks.IsAlmostCocontinuous u J K) (G : Dᵒᵖ ⥤ Type (max u₁ v₁))
+    (hG : ∀ V : D, Stacks.SheafTheoreticallyEmptySite K V → Nonempty (Unique (G.obj (op V)))) :
     IsIso (((sheafificationAdjunction J (Type (max u₁ v₁))).homEquiv (u.op ⋙ G)
       ((u.sheafPushforwardContinuous (Type (max u₁ v₁)) J K).obj
         ((presheafToSheaf K (Type (max u₁ v₁))).obj G))).symm
@@ -454,10 +454,10 @@ of sets exist — in particular pushouts (`WalkingSpan`) and coequalizers (`Walk
 and more generally every finite connected shape. -/
 @[stacks 04B9 "For `u` continuous and almost cocontinuous, `u^s = u^p : Sh(D) → Sh(C)` commutes
   with pushouts and coequalizers, and more generally with finite connected colimits."]
-public theorem preservesColimitsOfShape_sheafPushforwardContinuous_of_isAlmostCocontinuous
+public theorem _root_.Stacks.CategoryTheory.Functor.preservesColimitsOfShape_sheafPushforwardContinuous_of_isAlmostCocontinuous
     {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] (u : C ⥤ D)
     (J : GrothendieckTopology C) (K : GrothendieckTopology D) [u.IsContinuous J K]
-    (hu : IsAlmostCocontinuous u J K) [HasWeakSheafify J (Type w)] [HasWeakSheafify K (Type w)]
+    (hu : Stacks.IsAlmostCocontinuous u J K) [HasWeakSheafify J (Type w)] [HasWeakSheafify K (Type w)]
     [K.WEqualsLocallyBijective (Type w)] (I : Type t) [Category.{t'} I] [IsConnected I]
     [HasColimitsOfShape I (Type w)] :
     PreservesColimitsOfShape I (u.sheafPushforwardContinuous (Type w) J K) := by
@@ -469,7 +469,7 @@ public theorem preservesColimitsOfShape_sheafPushforwardContinuous_of_isAlmostCo
   -- over every sheaf theoretically empty object
   have h :
     ∀ V : D,
-      SheafTheoreticallyEmptySite K V →
+      Stacks.SheafTheoreticallyEmptySite K V →
         ∀ i, Unique (((G ⋙ sheafToPresheaf K (Type w)).obj i).obj (op V)) :=
     fun V hV i => Types.isTerminalEquivUnique _ ((G.obj i).isTerminalOfBotCover V hV)
   exact W_whiskerLeft_toSheafify u hu _ fun V hV => uniqueColimitObj (op V) (h V hV)
@@ -551,7 +551,7 @@ of sites `f : D → C` given by `u : C ⥤ D` is `u^s = u.sheafPushforwardContin
 restriction of sheaves of sets along `u.op`. This is the defining equation of the `pushforward`
 field of `CategoryTheory.Functor.IsMorphismOfSites.morphismOfTopoi`, so it holds by `rfl`; it is
 stated here because that definition is not tagged `@[simps]` and hence has no projection lemma. -/
-private theorem morphismOfTopoi_pushforward (hf : u.IsMorphismOfSites J K) :
+private theorem morphismOfTopoi_pushforward (hf : (CategoryTheory.Functor.IsMorphismOfSites u J K)) :
     haveI := hf.isContinuous
     hf.morphismOfTopoi.pushforward = u.sheafPushforwardContinuous (Type w) J K :=
   rfl
@@ -571,15 +571,15 @@ colimits exist — in particular pushouts and coequalizers, which are connected 
 @[stacks 04BA "For a morphism of sites `f : D → C` whose continuous functor `u : C → D` is almost
   cocontinuous, `f_*` commutes with pushouts and coequalizers, and more generally with finite
   connected colimits."]
-public theorem preservesColimitsOfShape_pushforward_morphismOfTopoi_of_isAlmostCocontinuous
+public theorem _root_.Stacks.CategoryTheory.Functor.IsMorphismOfSites.preservesColimitsOfShape_pushforward_morphismOfTopoi_of_isAlmostCocontinuous
     {C : Type w} [SmallCategory C] {D : Type w} [SmallCategory D] {J : GrothendieckTopology C}
-    {K : GrothendieckTopology D} {u : C ⥤ D} (hf : u.IsMorphismOfSites J K)
-    (hu : IsAlmostCocontinuous u J K) (I : Type t) [Category.{t'} I] [IsConnected I]
+    {K : GrothendieckTopology D} {u : C ⥤ D} (hf : (Stacks.CategoryTheory.Functor.IsMorphismOfSites u J K))
+    (hu : Stacks.IsAlmostCocontinuous u J K) (I : Type t) [Category.{t'} I] [IsConnected I]
     [HasColimitsOfShape I (Type w)] :
     PreservesColimitsOfShape I hf.morphismOfTopoi.pushforward := by
   have := hf.isContinuous
   rw [morphismOfTopoi_pushforward hf]
-  exact u.preservesColimitsOfShape_sheafPushforwardContinuous_of_isAlmostCocontinuous J K hu I
+  exact (Stacks.CategoryTheory.Functor.preservesColimitsOfShape_sheafPushforwardContinuous_of_isAlmostCocontinuous u J K hu I)
 
 end
 

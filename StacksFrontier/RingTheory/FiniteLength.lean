@@ -14,6 +14,7 @@ Noetherian and Artinian, hence of finite length (`isFiniteLength_iff_isNoetheria
 * `IsSimpleModule.isFiniteLength`: a simple module has finite length.
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- A simple module has finite length. -/
@@ -22,3 +23,4 @@ theorem IsSimpleModule.isFiniteLength (R M : Type*) [Ring R] [AddCommGroup M] [M
   isFiniteLength_iff_isNoetherian_isArtinian.mpr ⟨inferInstance, inferInstance⟩
 
 end
+end Stacks

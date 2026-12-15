@@ -56,22 +56,22 @@ private theorem levelCoinvariantsModule_ρ_eq_one_of_mem {G : Type (u + 1)} [Gro
 
 section Trivial
 
-variable (B : BigEtaleSite.{u}) (U : B.Scheme) [ConnectedSpace U.obj] {k : Type u} [Field k]
-  [Fintype k] (f : U.obj ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (U : B.Scheme) [ConnectedSpace U.obj] {k : Type u} [Field k]
+  [Fintype k] (f : U.obj ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [Smooth f]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u)
   [Field kbar] [Algebra k kbar] [IsAlgClosed kbar] (m : ℕ) [NeZero m] (p q : ℕ) [Fact p.Prime]
-  [CharP k p] (hcard : Fintype.card k = p ^ q) (x : GeometricPoint U.obj)
-  (hs : Function.Surjective (etaleFundamentalGroupMap f x))
-  (Q : FiniteTypeContinuousModule.{0, u + 1, u + 1} (ZMod m) (EtaleFundamentalGroup U.obj x))
-  (hQ : ∀ g, etaleFundamentalGroupMap f x g = 1 → Q.obj.obj.obj.ρ g = 1)
+  [CharP k p] (hcard : Fintype.card k = p ^ q) (x : AlgebraicGeometry.GeometricPoint U.obj)
+  (hs : Function.Surjective (AlgebraicGeometry.etaleFundamentalGroupMap f x))
+  (Q : FiniteTypeContinuousModule.{0, u + 1, u + 1} (ZMod m) (AlgebraicGeometry.EtaleFundamentalGroup U.obj x))
+  (hQ : ∀ g, AlgebraicGeometry.etaleFundamentalGroupMap f x g = 1 → Q.obj.obj.obj.ρ g = 1)
 
 include hs hQ in
 /-- **`H²_c(U_k̄, ℱ_Q) ≅ Q` with `π_U^* = q · φ`, naturally in `Q`**, for a finite `ℤ/m`-module
 `Q` with a continuous action of `π₁(U, x̄)` on which the geometric fundamental group acts
 trivially, `m` invertible in `k̄` and `φ` lying over the inverse of the Frobenius of `k`. -/
 theorem exists_addEquiv_compactSupportSheafCohomology_two_lisseEtaleSheaf_of_trivial_natural
-    (hm : IsUnit (m : kbar)) (hgi : GeometricallyIrreducible f) (φ : EtaleFundamentalGroup U.obj x)
-    (hφ : etaleFundamentalGroupMap f x φ = (finiteFieldFrobenius p q hcard (x.map f))⁻¹) :
+    (hm : IsUnit (m : kbar)) (hgi : AlgebraicGeometry.GeometricallyIrreducible f) (φ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x)
+    (hφ : AlgebraicGeometry.etaleFundamentalGroupMap f x φ = (AlgebraicGeometry.finiteFieldFrobenius p q hcard (x.map f))⁻¹) :
     ∃ θ : (compactSupportSheafCohomology (ZMod m) f j kbar 2).obj
         ((lisseEtaleSheaf B U x (ZMod m)).obj Q) ≃+ Q.obj.obj.obj.V,
       (∀ t, θ (((compactSupportSheafFrobenius (ZMod m) f j kbar p q hcard 2).app
@@ -90,63 +90,63 @@ end Trivial
 
 section Levels
 
-variable (B : BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ) [Fact ℓ.Prime] [ConnectedSpace U.obj]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ) [Fact ℓ.Prime] [ConnectedSpace U.obj]
   {k : Type u} [Field k] [Fintype k] (f : U.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [SmoothOfRelativeDimension 1 f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   [IsAlgClosure k kbar]
   [ConnectedSpace ↥(Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))]
-  (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q) (x : GeometricPoint U.obj)
-  {r : ℕ} (τ : EtaleFundamentalGroup U.obj x →* GL (Fin r) ℚ_[ℓ]) (hτ : Continuous τ)
+  (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q) (x : AlgebraicGeometry.GeometricPoint U.obj)
+  {r : ℕ} (τ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin r) ℚ_[ℓ]) (hτ : Continuous τ)
 
 /-- **`H²_c(U_k̄, ℱ_{ρ,n+1}) ≅ ((ℤ/ℓ^{n+1})^r)_{π₁(U_k̄)}` with `π_U^* = q · ρ(φ)`, naturally**
 in the endomorphisms of the level module which descend to the coinvariants, for a smooth
 geometrically connected curve `U` over a finite field, `ρ` the integral model of `τ` and `φ` over
 the inverse of the Frobenius of `k`. -/
 theorem LAdicSheaf.exists_linearEquiv_compactSupportSheafCohomology_two_levelModule_natural
-    (hℓ : ℓ ≠ p) (φ : EtaleFundamentalGroup U.obj x)
-    (hφ : etaleFundamentalGroupMap f x φ = (finiteFieldFrobenius p q hcard (x.map f))⁻¹) (n : ℕ) :
+    (hℓ : ℓ ≠ p) (φ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x)
+    (hφ : AlgebraicGeometry.etaleFundamentalGroupMap f x φ = (AlgebraicGeometry.finiteFieldFrobenius p q hcard (x.map f))⁻¹) (n : ℕ) :
     ∃ e : (compactSupportSheafCohomology (ZMod (ℓ ^ (n + 1))) f j kbar 2).obj
         ((lisseEtaleSheaf B U x (ZMod (ℓ ^ (n + 1)))).obj
           (levelModule.{u + 1, u + 1} (integralModel τ hτ) (continuous_integralModel τ hτ)
             (n + 1))) ≃ₗ[ZMod (ℓ ^ (n + 1))]
-        levelCoinvariants (etaleFundamentalGroupMap f x).toMonoidHom.ker (integralModel τ hτ)
+        levelCoinvariants (AlgebraicGeometry.etaleFundamentalGroupMap f x).toMonoidHom.ker (integralModel τ hτ)
           (n + 1),
       (∀ t, e (((compactSupportSheafFrobenius (ZMod (ℓ ^ (n + 1))) f j kbar p q hcard 2).app
           ((lisseEtaleSheaf B U x (ZMod (ℓ ^ (n + 1)))).obj
             (levelModule.{u + 1, u + 1} (integralModel τ hτ) (continuous_integralModel τ hτ)
               (n + 1)))).hom t) =
         ((p ^ q : ℕ) : ZMod (ℓ ^ (n + 1))) •
-          levelCoinvariantsFrobenius (etaleFundamentalGroupMap f x).toMonoidHom.ker
+          levelCoinvariantsFrobenius (AlgebraicGeometry.etaleFundamentalGroupMap f x).toMonoidHom.ker
             (integralModel τ hτ) φ (n + 1) (e t)) ∧
       ∀ (g : levelModule.{u + 1, u + 1} (integralModel τ hτ) (continuous_integralModel τ hτ)
             (n + 1) ⟶
           levelModule.{u + 1, u + 1} (integralModel τ hτ) (continuous_integralModel τ hτ) (n + 1))
-        (g' : levelCoinvariantsModule (etaleFundamentalGroupMap f x).toMonoidHom.ker
+        (g' : levelCoinvariantsModule (AlgebraicGeometry.etaleFundamentalGroupMap f x).toMonoidHom.ker
             (integralModel τ hτ) (continuous_integralModel τ hτ) (n + 1) ⟶
-          levelCoinvariantsModule (etaleFundamentalGroupMap f x).toMonoidHom.ker
+          levelCoinvariantsModule (AlgebraicGeometry.etaleFundamentalGroupMap f x).toMonoidHom.ker
             (integralModel τ hτ) (continuous_integralModel τ hτ) (n + 1)),
-        g ≫ levelCoinvariantsQuotient (etaleFundamentalGroupMap f x).toMonoidHom.ker
+        g ≫ levelCoinvariantsQuotient (AlgebraicGeometry.etaleFundamentalGroupMap f x).toMonoidHom.ker
             (integralModel τ hτ) (continuous_integralModel τ hτ) (n + 1) =
-          levelCoinvariantsQuotient (etaleFundamentalGroupMap f x).toMonoidHom.ker
+          levelCoinvariantsQuotient (AlgebraicGeometry.etaleFundamentalGroupMap f x).toMonoidHom.ker
             (integralModel τ hτ) (continuous_integralModel τ hτ) (n + 1) ≫ g' →
         ∀ t, e (((compactSupportSheafCohomology (ZMod (ℓ ^ (n + 1))) f j kbar 2).map
             ((lisseEtaleSheaf B U x (ZMod (ℓ ^ (n + 1)))).map g)).hom t) =
           (g'.hom.hom.hom.hom.hom (ULift.up (e t))).down := by
   have : Smooth f := SmoothOfRelativeDimension.smooth 1 f
-  have : IsCurve k f := isCurve_of_smoothOfRelativeDimension_one_of_connectedSpace f
+  have : AlgebraicGeometry.IsCurve k f := AlgebraicGeometry.isCurve_of_smoothOfRelativeDimension_one_of_connectedSpace f
   have : IsAlgClosed kbar := IsAlgClosure.isAlgClosed k
   have : CharP kbar p := (Algebra.charP_iff k kbar p).1 inferInstance
-  have := compactSpace_etaleFundamentalGroup U.obj x
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup U.obj x
   have : NeZero (ℓ ^ (n + 1)) := ⟨pow_ne_zero _ (Fact.out : ℓ.Prime).ne_zero⟩
-  have hgi : GeometricallyIrreducible f :=
-    geometricallyIrreducible_of_connectedSpace_pullback_isAlgClosure kbar f ‹_›
-  have hs : Function.Surjective (etaleFundamentalGroupMap f x) :=
-    surjective_etaleFundamentalGroupMap_isAlgClosed k kbar f x
+  have hgi : AlgebraicGeometry.GeometricallyIrreducible f :=
+    AlgebraicGeometry.geometricallyIrreducible_of_connectedSpace_pullback_isAlgClosure kbar f ‹_›
+  have hs : Function.Surjective (AlgebraicGeometry.etaleFundamentalGroupMap f x) :=
+    AlgebraicGeometry.surjective_etaleFundamentalGroupMap_isAlgClosed k kbar f x
   obtain ⟨θ, hθ, hθn⟩ :=
     exists_addEquiv_compactSupportSheafCohomology_two_lisseEtaleSheaf_of_trivial_natural B U f j
       kbar (ℓ ^ (n + 1)) p q hcard x hs
-      (levelCoinvariantsModule (etaleFundamentalGroupMap f x).toMonoidHom.ker
+      (levelCoinvariantsModule (AlgebraicGeometry.etaleFundamentalGroupMap f x).toMonoidHom.ker
         (integralModel τ hτ) (continuous_integralModel τ hτ) (n + 1))
       (fun _ hg => levelCoinvariantsModule_ρ_eq_one_of_mem _ _ _ _ (MonoidHom.mem_ker.2 hg))
       (isUnit_natCast_pow_of_ne_charP hℓ _) hgi φ hφ
@@ -154,7 +154,7 @@ theorem LAdicSheaf.exists_linearEquiv_compactSupportSheafCohomology_two_levelMod
     B U ℓ f j kbar p x τ hτ hℓ n
   let T := compactSupportSheafCohomology (ZMod (ℓ ^ (n + 1))) f j kbar 2
   let L := lisseEtaleSheaf B U x (ZMod (ℓ ^ (n + 1)))
-  let c := levelCoinvariantsQuotient (etaleFundamentalGroupMap f x).toMonoidHom.ker
+  let c := levelCoinvariantsQuotient (AlgebraicGeometry.etaleFundamentalGroupMap f x).toMonoidHom.ker
     (integralModel τ hτ) (continuous_integralModel τ hτ) (n + 1)
   have hadd : ∀ a b, (θ ((T.map (L.map c)).hom (a + b))).down =
       (θ ((T.map (L.map c)).hom a)).down + (θ ((T.map (L.map c)).hom b)).down :=
@@ -163,8 +163,8 @@ theorem LAdicSheaf.exists_linearEquiv_compactSupportSheafCohomology_two_levelMod
   have hFs : Function.Surjective F := fun y => by
     obtain ⟨z, hz⟩ := θ.surjective (ULift.up y)
     obtain ⟨t, rfl⟩ := surjective_compactSupportSheafCohomology_two_lisseEtaleSheaf_map B U x f j
-      kbar (ℓ ^ (n + 1)) (IsCurve.topologicalKrullDim_eq_one (f := f)).le c
-      (surjective_levelCoinvariantsQuotient (etaleFundamentalGroupMap f x).toMonoidHom.ker
+      kbar (ℓ ^ (n + 1)) (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)).le c
+      (surjective_levelCoinvariantsQuotient (AlgebraicGeometry.etaleFundamentalGroupMap f x).toMonoidHom.ker
         (integralModel τ hτ) (continuous_integralModel τ hτ) (n + 1)) z
     exact ⟨t, congrArg ULift.down hz⟩
   refine ⟨LinearEquiv.ofBijective (F.toZModLinearMap (ℓ ^ (n + 1))) (hFs.bijective_of_nat_card_le

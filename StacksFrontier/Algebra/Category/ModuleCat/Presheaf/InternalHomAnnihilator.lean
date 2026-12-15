@@ -35,6 +35,7 @@ over `U` and the component over `V` is scaled by the restriction of `f` to `V`. 
 sections that hypothesis is automatic, since an ideal is stable under restriction.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -67,3 +68,4 @@ theorem smulHom_eq_zero (U : C) (f : (Oforget O).obj (op U))
   rw [smulHom, multEndoHom_eq_zero O G U f h, comp_zero]
 
 end
+end Stacks

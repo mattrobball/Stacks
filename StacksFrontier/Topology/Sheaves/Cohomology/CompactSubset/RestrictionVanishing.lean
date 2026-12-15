@@ -65,14 +65,14 @@ noncomputable section
 
 variable {X : TopCat.{u}}
 variable (F : X.Sheaf AddCommGrpCat.{u}) {Z : Set X}
-variable [HasDerivedCategory.{w} (Sheaf (Opens.grothendieckTopology (TopCat.of Z))
+variable [HasDerivedCategory.{w} (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z))
   AddCommGrpCat.{u})]
 variable [HasDerivedCategory.{w'} AddCommGrpCat.{u}]
 variable [EnoughInjectives (TopCat.Sheaf AddCommGrpCat.{u} (TopCat.of Z))]
 variable [((sectionsFunctor (TopCat.of Z)).mapHomotopyCategoryPlus ⋙
   DerivedCategory.Plus.Qh).HasRightDerivedFunctor
   (HomotopyCategory.Plus.quasiIso
-    (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{u}))]
+    (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{u}))]
 
 /-- The higher cohomology of the restriction of a flasque abelian sheaf to a quasi-compact
 subset with separated points vanishes. -/
@@ -84,7 +84,7 @@ theorem isZero_cohomologyPresheaf_pullback_of_isFlasque [TopCat.Sheaf.IsFlasque 
     IsZero ((((TopCat.Sheaf.pullback AddCommGrpCat.{u}
       (Stacks.subsetInclusion X Z)).obj F).cohomologyPresheaf p).obj (op ⊤)) := by
   have hacyc := rightAcyclic_sections_pullback_of_isFlasque F hZ hSep
-  have hiff := (Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
+  have hiff := (CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
     (sectionsFunctor (TopCat.of Z))
     ((TopCat.Sheaf.pullback AddCommGrpCat.{u} (Stacks.subsetInclusion X Z)).obj F)).2
     inferInstance

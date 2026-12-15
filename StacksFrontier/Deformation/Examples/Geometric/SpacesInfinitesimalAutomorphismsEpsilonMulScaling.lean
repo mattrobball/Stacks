@@ -34,11 +34,12 @@ the left-hand side to the pullback of `t·s`, the right-hand side to `t·c·s|_U
   equation.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.structureRingSheaf_isMulCommutative
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open AlgebraicGeometry.Space Stacks.Cohomology.SiteModules
 open scoped IsMulCommutative
 
@@ -47,7 +48,7 @@ universe u
 namespace Deformation.Examples
 
 variable {Λ : Type u} {k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-variable (B : BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
 variable (hSpec : ∀ A : ArtinianLocalAlgCat.{u, u, u} Λ k, B.Contains (Spec (.of A)))
 variable (P : FlatAlgebraicSpaceFamily B hΛ hSpec)
 
@@ -67,7 +68,7 @@ theorem familyBaseFunction_apply (a : P.base) (U : SmallEtale B (Spec (.of Λ)) 
 variable {σ : P.base ⟶ P.base}
   {J : spaceTotalSpace B hΛ hSpec P ⟶ spaceTotalSpace B hΛ hSpec P}
   (hJ : J ≫ spaceTotalToBase B hΛ hSpec P =
-    spaceTotalToBase B hΛ hSpec P ≫ schemeSpaceMap (spaceBaseOverMap B hΛ hSpec σ))
+    spaceTotalToBase B hΛ hSpec P ≫ AlgebraicGeometry.schemeSpaceMap (spaceBaseOverMap B hΛ hSpec σ))
 
 include hJ in
 /-- **The pullback of an element of the base along a chart diagram over `J` is the pullback of
@@ -96,7 +97,7 @@ theorem chartDiagramPullback_familyChartScalar
 of the function along the chart diagram: the chart section of `s = s · 1` is the pullback of `s`
 times the chart section of `1`, which the identification carries to `1`. -/
 theorem modulePullbackUnitIso_hom_val_app_modulePullbackChartSection_eq
-    {Y Z : AlgebraicSpaces B (Spec (.of Λ)) hΛ} (h : Y ⟶ Z)
+    {Y Z : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of Λ)) hΛ} (h : Y ⟶ Z)
     (d : ChartDiagram B (Spec (.of Λ)) hΛ Y.obj Z.obj h.hom)
     (s : (structureRingSheaf B (Spec (.of Λ)) hΛ Z).obj.obj (op d.V)) :
     (modulePullbackUnitIso B (Spec (.of Λ)) hΛ h).hom.val.app (op d.U)
@@ -136,7 +137,7 @@ by `ε`.**  `J^*(ε·) ≫ (J^*𝓘_G ⟶ 𝓘_G) = (J^*𝒪_{X'} ≅ 𝒪_{X'})
 theorem modulePullback_map_specialEpsilonMul_comp_idealSheafMap (c : P.base)
     (hσ : σ.hom εA = c * εA)
     (f₀ : (⟨(spaceSpecialSubspace B hΛ hSpec P f).val.toFunctor,
-        (spaceSpecialSubspace B hΛ hSpec P f).property.1⟩ : AlgebraicSpaces B (Spec (.of Λ)) hΛ) ⟶
+        (spaceSpecialSubspace B hΛ hSpec P f).property.1⟩ : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of Λ)) hΛ) ⟶
       ⟨(spaceSpecialSubspace B hΛ hSpec P f).val.toFunctor,
         (spaceSpecialSubspace B hΛ hSpec P f).property.1⟩)
     (hsq : subspaceInclusion B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec P)
@@ -218,3 +219,4 @@ theorem modulePullback_map_specialEpsilonMul_comp_idealSheafMap (c : P.base)
 end Deformation.Examples
 
 end
+end Stacks

@@ -122,7 +122,7 @@ variable [J.HasSheafCompose (forget AddCommGrpCat.{max u v t})]
 /-- On underlying sheaves of sets, a morphism of sheaves of rings read as a morphism of sheaves
 of modules is that morphism. -/
 lemma moduleSheafFunctor_map_presentationModuleHom :
-    (Sheaf.moduleSheafFunctor
+    (CategoryTheory.Sheaf.moduleSheafFunctor
           ((Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v t} (J := J)) A)).map
         (presentationModuleHom.{t, v, u} J α) =
       (sheafCompose J (forget RingCat.{max u v t})).map α :=
@@ -139,7 +139,7 @@ section Canonical
 /-- A local section of `𝒜` lies in the kernel sheaf of the presentation exactly when it lies in
 the kernel ideal. -/
 lemma mem_idealSheaf_iff (U : Cᵒᵖ) (a : A.obj.obj U) :
-    a ∈ (SheafOfModules.kerSubmodule
+    a ∈ (Root.SheafOfModules.kerSubmodule
         (presentationModuleHom.{t, v, u} J (presentationRingHom.{t, v, u} J φ))).obj U ↔
       a ∈ kernelIdeal φ.hom U :=
   Iff.rfl
@@ -415,7 +415,7 @@ lemma moduleSheafFunctor_map_pullbackModuleObjRestrictScalarsIso_inv
     [J.HasSheafCompose (forget AddCommGrpCat.{ww})]
     (Φ : Sheaf K (Type ww') ⥤ Sheaf J (Type ww)) [PreservesFiniteProducts Φ]
     {S S' : Sheaf K RingCat.{ww'}} (α : S' ⟶ S) (G : SheafOfModules.{ww'} S) :
-    (Sheaf.moduleSheafFunctor (pullbackRingSheaf J Φ S')).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (pullbackRingSheaf J Φ S')).map
         (pullbackModuleObjRestrictScalarsIso J Φ α G).inv = 𝟙 _ :=
   moduleSheafFunctor_map_pullbackModuleObjRestrictScalarsInv J Φ α G
 
@@ -533,7 +533,7 @@ lemma inverseImageCommModules_map_presentationModuleHom :
       (inverseImageUnitIso.{w, w', v, u, v', u'} f A).hom ≫
         presentationModuleHom.{w, v, u} J
           (inverseImagePresentationRingHom.{w, w', v, u, v', u'} f φ) := by
-  refine hom_ext_moduleSheafFunctor (Sheaf.hom_ext_sections fun _ _ ↦ ?_)
+  refine hom_ext_moduleSheafFunctor (CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ ?_)
   rfl
 
 /-- The inverse image of the presentation, read through the two comparisons. -/
@@ -1033,7 +1033,7 @@ section InverseImageUnderlying
 
 universe w w' v u v' u'
 
-open CategoryTheory.Functor CategoryTheory.Sheaf
+open _root_.CategoryTheory.Functor _root_.CategoryTheory.Sheaf
 open Stacks.Sites.Conormal
 
 
@@ -1050,11 +1050,11 @@ lemma moduleSheafFunctor_map_inverseImageCommModules_map
     {G G' : SheafOfModules.{max u' v' w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)}
     (k : G ⟶ G') :
-    (Sheaf.moduleSheafFunctor
+    (CategoryTheory.Sheaf.moduleSheafFunctor
           (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} (f.inverseImageRing.obj A))).map
         ((inverseImageCommModules.{w, w', v, u, v', u'} f A).map k) =
       f.inverseImage.map
-        ((Sheaf.moduleSheafFunctor
+        ((CategoryTheory.Sheaf.moduleSheafFunctor
           (Stacks.SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map k) :=
   moduleSheafFunctor_map_inverseImageModules_map f _ k
 
@@ -1066,16 +1066,16 @@ lemma moduleSheafFunctor_map_commModulesAdjunction_homEquiv_symm
     (F : SheafOfModules.{max u v w}
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} (f.inverseImageRing.obj A)))
     (q : G ⟶ (directImageCommModules.{w, w', v, u, v', u'} f A).obj F) :
-    (Sheaf.moduleSheafFunctor
+    (CategoryTheory.Sheaf.moduleSheafFunctor
           (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} (f.inverseImageRing.obj A))).map
         (((commModulesAdjunction.{w, w', v, u, v', u'} f A).homEquiv G F).symm q) =
       (f.adj.homEquiv
-          ((Sheaf.moduleSheafFunctor
+          ((CategoryTheory.Sheaf.moduleSheafFunctor
             (Stacks.SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).obj G)
-          ((Sheaf.moduleSheafFunctor
+          ((CategoryTheory.Sheaf.moduleSheafFunctor
             (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w}
               (f.inverseImageRing.obj A))).obj F)).symm
-        ((Sheaf.moduleSheafFunctor
+        ((CategoryTheory.Sheaf.moduleSheafFunctor
           (Stacks.SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map q) := by
   rw [show (commModulesAdjunction.{w, w', v, u, v', u'} f A).homEquiv =
       toposModulesHomEquiv f (Stacks.SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A) from
@@ -1085,11 +1085,11 @@ lemma moduleSheafFunctor_map_commModulesAdjunction_homEquiv_symm
 /-- The comparison of the inverse image of the unit module with the unit module of the
 inverse-image sheaf of rings is the identity on underlying sheaves of sets. -/
 lemma moduleSheafFunctor_map_inverseImageUnitIso_inv :
-    (Sheaf.moduleSheafFunctor
+    (CategoryTheory.Sheaf.moduleSheafFunctor
           (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} (f.inverseImageRing.obj A))).map
         (inverseImageUnitIso.{w, w', v, u, v', u'} f A).inv =
       𝟙 _ :=
-  (Sheaf.moduleSheafFunctor
+  (CategoryTheory.Sheaf.moduleSheafFunctor
     (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} (f.inverseImageRing.obj A))).map_id _
 
 variable {B : Sheaf K CommRingCat.{max u' v' w'}} (φ : A ⟶ B)
@@ -1105,20 +1105,20 @@ lemma moduleSheafFunctor_map_inverseImageIdealAdjunctionEquiv
       (directImageCommModules.{w, w', v, u, v', u'} f A).obj
         ((SheafOfModules.restrictScalars
           (inverseImagePresentationRingHom.{w, w', v, u, v', u'} f φ)).obj M)) :
-    (Sheaf.moduleSheafFunctor
+    (CategoryTheory.Sheaf.moduleSheafFunctor
           (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} (f.inverseImageRing.obj A))).map
         (inverseImageIdealAdjunctionEquiv f φ M q) =
       (f.adj.homEquiv
-          ((Sheaf.moduleSheafFunctor
+          ((CategoryTheory.Sheaf.moduleSheafFunctor
               (Stacks.SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).obj
             (idealSheaf.{max u' v' w', v', u'} K
               (presentationRingHom.{max u' v' w', v', u'} K φ)))
-          ((Sheaf.moduleSheafFunctor
+          ((CategoryTheory.Sheaf.moduleSheafFunctor
               (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w}
                 (f.inverseImageRing.obj A))).obj
             ((SheafOfModules.restrictScalars
               (inverseImagePresentationRingHom.{w, w', v, u, v', u'} f φ)).obj M))).symm
-        ((Sheaf.moduleSheafFunctor
+        ((CategoryTheory.Sheaf.moduleSheafFunctor
           (Stacks.SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map q) :=
   moduleSheafFunctor_map_commModulesAdjunction_homEquiv_symm f A _ _ q
 
@@ -1126,25 +1126,25 @@ omit [Presheaf.IsLocallySurjective K φ.hom] in
 /-- The identification `f⁻¹ℐ ≅ ℐ'` carries the kernel inclusion of the inverse image to the
 inverse image of the kernel inclusion, on underlying sheaves of sets. -/
 lemma moduleSheafFunctor_map_inverseImageIdealIso_inv_comp :
-    (Sheaf.moduleSheafFunctor
+    (CategoryTheory.Sheaf.moduleSheafFunctor
             (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w}
               (f.inverseImageRing.obj A))).map
           (inverseImageIdealIso.{w, w', v, u, v', u'} f φ).inv ≫
-        f.inverseImage.map ((Sheaf.moduleSheafFunctor
+        f.inverseImage.map ((CategoryTheory.Sheaf.moduleSheafFunctor
           (Stacks.SheafOfModules.Tensor.ringSheaf.{u', v', max u' v' w'} A)).map
             (SheafOfModules.kerIota (presentationModuleHom.{max u' v' w', v', u'} K
               (presentationRingHom.{max u' v' w', v', u'} K φ)))) =
-      (Sheaf.moduleSheafFunctor
+      (CategoryTheory.Sheaf.moduleSheafFunctor
             (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w}
               (f.inverseImageRing.obj A))).map
         (SheafOfModules.kerIota (presentationModuleHom.{max u v w, v, u} J
           (inverseImagePresentationRingHom.{w, w', v, u, v', u'} f φ))) := by
-  have key := congrArg (Sheaf.moduleSheafFunctor
+  have key := congrArg (CategoryTheory.Sheaf.moduleSheafFunctor
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} (f.inverseImageRing.obj A))).map
     (inverseImageIdealInv_comp.{w, w', v, u, v', u'} f φ)
   rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp,
     moduleSheafFunctor_map_inverseImageUnitIso_inv] at key
-  exact Eq.trans (congrArg (fun m ↦ (Sheaf.moduleSheafFunctor
+  exact Eq.trans (congrArg (fun m ↦ (CategoryTheory.Sheaf.moduleSheafFunctor
         (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} (f.inverseImageRing.obj A))).map
           (inverseImageIdealIso.{w, w', v, u, v', u'} f φ).inv ≫ m)
       (moduleSheafFunctor_map_inverseImageCommModules_map f A

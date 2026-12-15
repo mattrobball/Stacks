@@ -57,15 +57,17 @@ not an assertion of the source on its own.
 * [Stacks Project, Tag 0CIY](https://stacks.math.columbia.edu/tag/0CIY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The base change of a top horizontal morphism with `P`, for a base-change-stable `P`.** Let
 `P` be étale-smooth local on the source-and-target and stable under base change, let
@@ -87,22 +89,22 @@ theorem prop_representingMap_twoFibreProductFst_comp_etale_of_baseChange
     (hU : IsAlgebraicSpace B S hS U) (hV : IsAlgebraicSpace B S hS V)
     (hTop : U ⟶ V)
     (hPtop : P (ObjectProperty.homMk hTop : (⟨U, hU⟩ : AlgebraicSpaces B S hS) ⟶ ⟨V, hV⟩))
-    {𝒮 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒮 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (s : 𝒮 ⟶ fibredCategory B S hS V)
     (W₃ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hW₃ : IsAlgebraicSpace B S hS W₃)
     (eW₃ : StacksRepresentableCFG.EquivalenceOver 𝒮.val.p
-      (presheafOfCategories (W₃ ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (W₃ ⋙ typeToCat)).p)
     (W₂ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_hW₂ : IsAlgebraicSpace B S hS W₂)
     (eW₂ : StacksRepresentableCFG.EquivalenceOver
       (twoFibreProductStructureFunctor B S hS 𝒮 (fibredCategory B S hS U)
         (fibredCategory B S hS V) s (associatedMap B S hS hTop).val)
-      (presheafOfCategories (W₂ ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (W₂ ⋙ typeToCat)).p)
     {WE : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hWE : IsAlgebraicSpace B S hS WE)
     (q : WE ⟶ W₂) (hq : Space.IsEtale B S hS q) :
     P (ObjectProperty.homMk (q ≫ representingMap B S hS
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} s
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} s
         (associatedMap B S hS hTop).val).pt 𝒮 W₂ W₃ eW₂ eW₃
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} s
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} s
         (associatedMap B S hS hTop).val).fst) :
       (⟨WE, hWE⟩ : AlgebraicSpaces B S hS) ⟶ ⟨W₃, hW₃⟩) := by
   classical
@@ -118,34 +120,34 @@ theorem prop_representingMap_twoFibreProductFst_comp_etale_of_baseChange
   -- Stacks 04SD: the representing presheaf of the 2-fibre product is the fibre product
   let _hfibered : (twoFibreProductStructureFunctor B S hS 𝒮 (fibredCategory B S hS U)
       (fibredCategory B S hS V) s (associatedMap B S hS hTop).val).IsFibered :=
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} s
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} s
       (associatedMap B S hS hTop).val).pt.property.isFibered
-  let hfib : Presheaf.fibreProduct β hTopR ≅ W₂ :=
+  let hfib : CategoryTheory.Presheaf.fibreProduct β hTopR ≅ W₂ :=
     fibreProductIsoRepresenting B S hS 𝒮 (fibredCategory B S hS U) (fibredCategory B S hS V)
       W₃ U V eW₃ (StacksRepresentableCFG.EquivalenceOver.refl _)
       (StacksRepresentableCFG.EquivalenceOver.refl _) s (associatedMap B S hS hTop).val W₂ eW₂
   have hfst : hfib.hom ≫ representingMap B S hS
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} s
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} s
           (associatedMap B S hS hTop).val).pt 𝒮 W₂ W₃ eW₂ eW₃
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} s
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} s
           (associatedMap B S hS hTop).val).fst =
-      Presheaf.fibreProductFst β hTopR :=
+      CategoryTheory.Presheaf.fibreProductFst β hTopR :=
     fibreProductIsoRepresenting_hom_comp_representingMap_fst B S hS 𝒮
       (fibredCategory B S hS U) (fibredCategory B S hS V) W₃ U V eW₃
       (StacksRepresentableCFG.EquivalenceOver.refl _)
       (StacksRepresentableCFG.EquivalenceOver.refl _) s (associatedMap B S hS hTop).val W₂ eW₂
   -- and therefore the pullback of `hTop` along the smooth morphism induced by `s`
-  let ι := hfib.symm ≪≫ (Presheaf.isPullback_fibreProduct β hTopR).flip.isoPullback
+  let ι := hfib.symm ≪≫ (CategoryTheory.Presheaf.isPullback_fibreProduct β hTopR).flip.isoPullback
   have hιsnd : ι.hom ≫ pullback.snd hTopR β =
       representingMap B S hS
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} s
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} s
           (associatedMap B S hS hTop).val).pt 𝒮 W₂ W₃ eW₂ eW₃
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} s
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} s
           (associatedMap B S hS hTop).val).fst := by
     have hιhom : ι.hom =
-        hfib.inv ≫ (Presheaf.isPullback_fibreProduct β hTopR).flip.isoPullback.hom := rfl
+        hfib.inv ≫ (CategoryTheory.Presheaf.isPullback_fibreProduct β hTopR).flip.isoPullback.hom := rfl
     rw [hιhom, Category.assoc,
-      (Presheaf.isPullback_fibreProduct β hTopR).flip.isoPullback_hom_snd, ← hfst,
+      (CategoryTheory.Presheaf.isPullback_fibreProduct β hTopR).flip.isoPullback_hom_snd, ← hfst,
       Iso.inv_hom_id_assoc]
   have hqιet : Space.IsEtale B S hS (q ≫ ι.hom) :=
     Space.isEtale_comp B S hS hq (Space.isEtale_of_isIso B S hS ι.hom)
@@ -160,9 +162,9 @@ theorem prop_representingMap_twoFibreProductFst_comp_etale_of_baseChange
       AlgebraicSpaces.fiberProduct B S hS fU fV ⟶ ⟨W₃, hW₃⟩) hqιet hbase
   have hgoal : (q ≫ ι.hom) ≫ pullback.snd hTopR β =
       q ≫ representingMap B S hS
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} s
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} s
           (associatedMap B S hS hTop).val).pt 𝒮 W₂ W₃ eW₂ eW₃
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} s
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} s
           (associatedMap B S hS hTop).val).fst :=
     (Category.assoc q ι.hom (pullback.snd hTopR β)).trans (congrArg (fun t => q ≫ t) hιsnd)
   exact hgoal ▸ hpre
@@ -170,12 +172,12 @@ theorem prop_representingMap_twoFibreProductFst_comp_etale_of_baseChange
 /-- The representing morphism of a triple composite is the triple composite of the representing
 morphisms. -/
 private theorem representingMap_comp_comp
-    {𝒜 ℬ 𝒞 𝒟 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒜 ℬ 𝒞 𝒟 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (F G H K : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (eF : StacksRepresentableCFG.EquivalenceOver 𝒜.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
-    (eG : StacksRepresentableCFG.EquivalenceOver ℬ.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
-    (eH : StacksRepresentableCFG.EquivalenceOver 𝒞.val.p (presheafOfCategories (H ⋙ typeToCat)).p)
-    (eK : StacksRepresentableCFG.EquivalenceOver 𝒟.val.p (presheafOfCategories (K ⋙ typeToCat)).p)
+    (eF : StacksRepresentableCFG.EquivalenceOver 𝒜.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
+    (eG : StacksRepresentableCFG.EquivalenceOver ℬ.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
+    (eH : StacksRepresentableCFG.EquivalenceOver 𝒞.val.p (CategoryTheory.presheafOfCategories (H ⋙ typeToCat)).p)
+    (eK : StacksRepresentableCFG.EquivalenceOver 𝒟.val.p (CategoryTheory.presheafOfCategories (K ⋙ typeToCat)).p)
     (a : 𝒜 ⟶ ℬ) (b : ℬ ⟶ 𝒞) (c : 𝒞 ⟶ 𝒟) :
     representingMap B S hS 𝒜 𝒟 F K eF eK (a ≫ b ≫ c) =
       representingMap B S hS 𝒜 ℬ F G eF eG a ≫ (representingMap B S hS ℬ 𝒞 G H eG eH b ≫
@@ -185,13 +187,13 @@ private theorem representingMap_comp_comp
 /-- Two factorisations of a 1-morphism through different middle objects, which agree up to a
 2-isomorphism, give equal composites of representing morphisms. -/
 private theorem representingMap_comp_eq_of_twoIso_comp
-    {𝒜 ℬ ℬ' 𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒜 ℬ ℬ' 𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (F G G' H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (eF : StacksRepresentableCFG.EquivalenceOver 𝒜.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
-    (eG : StacksRepresentableCFG.EquivalenceOver ℬ.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+    (eF : StacksRepresentableCFG.EquivalenceOver 𝒜.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
+    (eG : StacksRepresentableCFG.EquivalenceOver ℬ.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (eG' : StacksRepresentableCFG.EquivalenceOver ℬ'.val.p
-      (presheafOfCategories (G' ⋙ typeToCat)).p)
-    (eH : StacksRepresentableCFG.EquivalenceOver 𝒞.val.p (presheafOfCategories (H ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (G' ⋙ typeToCat)).p)
+    (eH : StacksRepresentableCFG.EquivalenceOver 𝒞.val.p (CategoryTheory.presheafOfCategories (H ⋙ typeToCat)).p)
     {a : 𝒜 ⟶ ℬ} {c : ℬ ⟶ 𝒞} {a' : 𝒜 ⟶ ℬ'} {c' : ℬ' ⟶ 𝒞} (ι : a ≫ c ≅ a' ≫ c') :
     representingMap B S hS 𝒜 ℬ F G eF eG a ≫ representingMap B S hS ℬ 𝒞 G H eG eH c =
       representingMap B S hS 𝒜 ℬ' F G' eF eG' a' ≫ representingMap B S hS ℬ' 𝒞 G' H eG' eH c' := by
@@ -201,11 +203,11 @@ private theorem representingMap_comp_eq_of_twoIso_comp
 /-- A 2-isomorphism from a 1-morphism to a composite of two 1-morphisms identifies its representing
 morphism with the composite of the representing morphisms. -/
 private theorem representingMap_eq_comp_of_twoIso
-    {𝒜 ℬ 𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒜 ℬ 𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (eF : StacksRepresentableCFG.EquivalenceOver 𝒜.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
-    (eG : StacksRepresentableCFG.EquivalenceOver ℬ.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
-    (eH : StacksRepresentableCFG.EquivalenceOver 𝒞.val.p (presheafOfCategories (H ⋙ typeToCat)).p)
+    (eF : StacksRepresentableCFG.EquivalenceOver 𝒜.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
+    (eG : StacksRepresentableCFG.EquivalenceOver ℬ.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
+    (eH : StacksRepresentableCFG.EquivalenceOver 𝒞.val.p (CategoryTheory.presheafOfCategories (H ⋙ typeToCat)).p)
     {a : 𝒜 ⟶ 𝒞} {b : 𝒜 ⟶ ℬ} {c : ℬ ⟶ 𝒞} (ι : a ≅ b ≫ c) :
     representingMap B S hS 𝒜 𝒞 F H eF eH a =
       representingMap B S hS 𝒜 ℬ F G eF eG b ≫ representingMap B S hS ℬ 𝒞 G H eG eH c :=
@@ -240,53 +242,53 @@ theorem hasPropertyOnEveryEtaleDiagram_of_hasPropertyOnSomeEtaleSmoothDiagram
   let hM' := (associatedMap B S hS h').val
   let DC := diagramCone B S hS f.hom a.hom b.hom hTop η
   let DC' := diagramCone B S hS f.hom a'.hom b'.hom h' η'
-  let J := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom f.hom
-  let KK := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b'.hom f.hom
-  have hJ : Bicategory.IsTwoFibreProduct J :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom f.hom
-  have hKK : Bicategory.IsTwoFibreProduct KK :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} b'.hom f.hom
-  let m := CatFiberedInGroupoids.canonicalPreHom.{u, u, u + 1, u + 1} b.hom f.hom DC
-  let k := CatFiberedInGroupoids.canonicalPreHom.{u, u, u + 1, u + 1} b'.hom f.hom DC'
+  let J := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom f.hom
+  let KK := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b'.hom f.hom
+  have hJ : CategoryTheory.Bicategory.IsTwoFibreProduct J :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom f.hom
+  have hKK : CategoryTheory.Bicategory.IsTwoFibreProduct KK :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} b'.hom f.hom
+  let m := CategoryTheory.CatFiberedInGroupoids.canonicalPreHom.{u, u, u + 1, u + 1} b.hom f.hom DC
+  let k := CategoryTheory.CatFiberedInGroupoids.canonicalPreHom.{u, u, u + 1, u + 1} b'.hom f.hom DC'
   have hmet : IsRelativelyEtale B S hS m.hom := hcompar J hJ m
   have hket : IsRelativelyEtale B S hS k.hom := hcompar' KK hKK k
-  let T₁ := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} KK.snd a.hom
-  let GG := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} J.snd a'.hom
-  let Sq₃ := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b'.hom b.hom
-  let T₂ := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} Sq₃.snd hM
-  let F' := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} Sq₃.fst hM'
-  let E := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} T₁.fst k.hom
-  let E₂ := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} GG.fst m.hom
-  have hSq₃ : Bicategory.IsTwoFibreProduct Sq₃ :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} b'.hom b.hom
+  let T₁ := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} KK.snd a.hom
+  let GG := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} J.snd a'.hom
+  let Sq₃ := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b'.hom b.hom
+  let T₂ := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} Sq₃.snd hM
+  let F' := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} Sq₃.fst hM'
+  let E := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} T₁.fst k.hom
+  let E₂ := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} GG.fst m.hom
+  have hSq₃ : CategoryTheory.Bicategory.IsTwoFibreProduct Sq₃ :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} b'.hom b.hom
   -- the cancellations
-  let A := CatFiberedInGroupoids.cancelSndSquare.{u, u, u + 1, u + 1} b'.hom f.hom a.hom
+  let A := CategoryTheory.CatFiberedInGroupoids.cancelSndSquare.{u, u, u + 1, u + 1} b'.hom f.hom a.hom
     (a.hom ≫ f.hom) (Iso.refl _)
-  let D := CatFiberedInGroupoids.cancelSndSquare.{u, u, u + 1, u + 1} b'.hom b.hom hM
+  let D := CategoryTheory.CatFiberedInGroupoids.cancelSndSquare.{u, u, u + 1, u + 1} b'.hom b.hom hM
     (a.hom ≫ f.hom) η
-  let A₂ := CatFiberedInGroupoids.cancelSndSquare.{u, u, u + 1, u + 1} b.hom f.hom a'.hom
+  let A₂ := CategoryTheory.CatFiberedInGroupoids.cancelSndSquare.{u, u, u + 1, u + 1} b.hom f.hom a'.hom
     (a'.hom ≫ f.hom) (Iso.refl _)
-  let D₂ := CatFiberedInGroupoids.cancelFstSquare.{u, u, u + 1, u + 1} b'.hom b.hom hM'
+  let D₂ := CategoryTheory.CatFiberedInGroupoids.cancelFstSquare.{u, u, u + 1, u + 1} b'.hom b.hom hM'
     (a'.hom ≫ f.hom) η'
-  let Ecan := CatFiberedInGroupoids.cancelFstSquare.{u, u, u + 1, u + 1} KK.snd a.hom k.hom
+  let Ecan := CategoryTheory.CatFiberedInGroupoids.cancelFstSquare.{u, u, u + 1, u + 1} KK.snd a.hom k.hom
     a'.hom k.isoSnd.symm
-  let E₂can := CatFiberedInGroupoids.cancelFstSquare.{u, u, u + 1, u + 1} J.snd a'.hom m.hom
+  let E₂can := CategoryTheory.CatFiberedInGroupoids.cancelFstSquare.{u, u, u + 1, u + 1} J.snd a'.hom m.hom
     a.hom m.isoSnd.symm
-  have hD : Bicategory.IsTwoFibreProduct D :=
-    CatFiberedInGroupoids.isTwoFibreProduct_cancelSndSquare.{u, u, u + 1, u + 1} b'.hom b.hom hM
+  have hD : CategoryTheory.Bicategory.IsTwoFibreProduct D :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_cancelSndSquare.{u, u, u + 1, u + 1} b'.hom b.hom hM
       (a.hom ≫ f.hom) η
-  have hA₂ : Bicategory.IsTwoFibreProduct A₂ :=
-    CatFiberedInGroupoids.isTwoFibreProduct_cancelSndSquare.{u, u, u + 1, u + 1} b.hom f.hom
+  have hA₂ : CategoryTheory.Bicategory.IsTwoFibreProduct A₂ :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_cancelSndSquare.{u, u, u + 1, u + 1} b.hom f.hom
       a'.hom (a'.hom ≫ f.hom) (Iso.refl _)
-  have hD₂ : Bicategory.IsTwoFibreProduct D₂ :=
-    CatFiberedInGroupoids.isTwoFibreProduct_cancelFstSquare.{u, u, u + 1, u + 1} b'.hom b.hom hM'
+  have hD₂ : CategoryTheory.Bicategory.IsTwoFibreProduct D₂ :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_cancelFstSquare.{u, u, u + 1, u + 1} b'.hom b.hom hM'
       (a'.hom ≫ f.hom) η'
-  have hE₂can : Bicategory.IsTwoFibreProduct E₂can :=
-    CatFiberedInGroupoids.isTwoFibreProduct_cancelFstSquare.{u, u, u + 1, u + 1} J.snd a'.hom
+  have hE₂can : CategoryTheory.Bicategory.IsTwoFibreProduct E₂can :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_cancelFstSquare.{u, u, u + 1, u + 1} J.snd a'.hom
       m.hom a.hom m.isoSnd.symm
-  have hEcanSwap : Bicategory.IsTwoFibreProduct Ecan.swap :=
-    Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_cancelFstSquare.{u, u, u + 1, u + 1} KK.snd a.hom
+  have hEcanSwap : CategoryTheory.Bicategory.IsTwoFibreProduct Ecan.swap :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_cancelFstSquare.{u, u, u + 1, u + 1} KK.snd a.hom
         k.hom a'.hom k.isoSnd.symm)
   let cmp := Quotient.out (hD.from A)
   let cmp₂ := Quotient.out (hD₂.from A₂)
@@ -294,31 +296,31 @@ theorem hasPropertyOnEveryEtaleDiagram_of_hasPropertyOnSomeEtaleSmoothDiagram
   -- route A
   let X := (Ecan.postcompose f.hom hM hM' η η').swap
   let Y := E₂can.postcompose f.hom hM' hM η' η
-  let uA2 := (CatFiberedInGroupoids.cancelFstPostcomposePreHom.{u, u, u + 1, u + 1} b'.hom b.hom
+  let uA2 := (CategoryTheory.CatFiberedInGroupoids.cancelFstPostcomposePreHom.{u, u, u + 1, u + 1} b'.hom b.hom
     f.hom a.hom hM η DC' k).swap
   let uA1 := cmp.postcomposeSnd hM η
-  let uA0 := CatFiberedInGroupoids.cancelSndPostcomposeSndPreHom.{u, u, u + 1, u + 1} b'.hom
+  let uA0 := CategoryTheory.CatFiberedInGroupoids.cancelSndPostcomposeSndPreHom.{u, u, u + 1, u + 1} b'.hom
     b.hom hM (a.hom ≫ f.hom) η
-  let uA : Bicategory.TwoCommSq.PreHom X Sq₃ := uA2.comp (uA1.comp uA0)
+  let uA : CategoryTheory.Bicategory.TwoCommSq.PreHom X Sq₃ := uA2.comp (uA1.comp uA0)
   have huAhom : uA.hom = E.fst ≫ (cmp.hom ≫ T₂.fst) := rfl
   have huAfst : X.fst = E.snd ≫ hM' := rfl
   -- route B
   let uB3₀ := wcmp.postcompose f.hom hM' hM η' η
-  let uB2 := CatFiberedInGroupoids.cancelFstPostcomposePreHom.{u, u, u + 1, u + 1} b.hom b'.hom
+  let uB2 := CategoryTheory.CatFiberedInGroupoids.cancelFstPostcomposePreHom.{u, u, u + 1, u + 1} b.hom b'.hom
     f.hom a'.hom hM' η' DC m
   let uB1 := (cmp₂.postcomposeSnd hM' η').swap
-  let uB0 := CatFiberedInGroupoids.cancelFstPostcomposeSndPreHom.{u, u, u + 1, u + 1} b'.hom
+  let uB0 := CategoryTheory.CatFiberedInGroupoids.cancelFstPostcomposeSndPreHom.{u, u, u + 1, u + 1} b'.hom
     b.hom hM' (a'.hom ≫ f.hom) η'
-  let uB3 : Bicategory.TwoCommSq.PreHom X Y :=
+  let uB3 : CategoryTheory.Bicategory.TwoCommSq.PreHom X Y :=
     { hom := uB3₀.hom
       isoFst := uB3₀.isoFst
       isoSnd := uB3₀.isoSnd
       compat := by
         rw [show X.iso.hom = (Ecan.swap.postcompose f.hom hM' hM η' η).iso.hom from
-          CatFiberedInGroupoids.swap_postcompose_iso_hom.{u, u, u + 1, u + 1} Ecan f.hom hM hM'
+          CategoryTheory.CatFiberedInGroupoids.swap_postcompose_iso_hom.{u, u, u + 1, u + 1} Ecan f.hom hM hM'
             η η']
         exact uB3₀.compat }
-  let uB : Bicategory.TwoCommSq.PreHom X Sq₃ := uB3.comp (uB2.comp (uB1.comp uB0))
+  let uB : CategoryTheory.Bicategory.TwoCommSq.PreHom X Sq₃ := uB3.comp (uB2.comp (uB1.comp uB0))
   have huBhom : uB.hom = wcmp.hom ≫ (E₂.fst ≫ (cmp₂.hom ≫ F'.fst)) := rfl
   -- ### Representability of the pieces
   have hUrep : IsRepresentableByAlgebraicSpace B S hS (fibredCategory B S hS U) :=
@@ -343,22 +345,22 @@ theorem hasPropertyOnEveryEtaleDiagram_of_hasPropertyOnSomeEtaleSmoothDiagram
         b'.hom)
   have hJsndrep : IsRepresentableByAlgebraicSpaces B S hS J.snd.hom :=
     isRepresentableByAlgebraicSpaces_twoFibreProductSnd B S hS b.hom f.hom hbsm.1
-  have hT₁ : Bicategory.IsTwoFibreProduct T₁ :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} KK.snd
+  have hT₁ : CategoryTheory.Bicategory.IsTwoFibreProduct T₁ :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} KK.snd
       a.hom
-  have hGGsq : Bicategory.IsTwoFibreProduct GG :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} J.snd
+  have hGGsq : CategoryTheory.Bicategory.IsTwoFibreProduct GG :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} J.snd
       a'.hom
-  have hE : Bicategory.IsTwoFibreProduct E :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} T₁.fst
+  have hE : CategoryTheory.Bicategory.IsTwoFibreProduct E :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} T₁.fst
       k.hom
-  have hE₂ : Bicategory.IsTwoFibreProduct E₂ :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} GG.fst
+  have hE₂ : CategoryTheory.Bicategory.IsTwoFibreProduct E₂ :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} GG.fst
       m.hom
-  have hT₂ : Bicategory.IsTwoFibreProduct T₂ :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} Sq₃.snd hM
-  have hF'sq : Bicategory.IsTwoFibreProduct F' :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} Sq₃.fst hM'
+  have hT₂ : CategoryTheory.Bicategory.IsTwoFibreProduct T₂ :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} Sq₃.snd hM
+  have hF'sq : CategoryTheory.Bicategory.IsTwoFibreProduct F' :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} Sq₃.fst hM'
   have hT₁fstrep : IsRepresentableByAlgebraicSpaces B S hS T₁.fst.hom :=
     isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS
       (fibredCategory B S hS U) 𝒳.val KK.pt a.hom KK.snd T₁ hT₁ harep
@@ -411,14 +413,14 @@ theorem hasPropertyOnEveryEtaleDiagram_of_hasPropertyOnSomeEtaleSmoothDiagram
       (Space.surjectiveMorphismProperty B S hS) a.hom harep :=
     (pointsMap_surjective_iff_isRelativelySurjective.{u, w, u + 1} B S hS a harep).1 hasu
   have hT₁fstsu : IsSurjectiveOnObjects B S hS T₁.pt.val.p KK.pt.val.p
-      (CatFiberedInGroupoids.homFunctor T₁.fst) :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor T₁.fst) :=
     (isSurjectiveOnObjects_iff_isRelativelySurjective.{u, u, u + 1, u} B S hS T₁.fst
       hT₁fstrep).2
       (hasRelativeProperty_baseChange.{u, u, u + 1, u} B S hS
         (Space.surjectiveMorphismProperty B S hS) (fibredCategory B S hS U) 𝒳.val KK.pt a.hom
         KK.snd T₁ hT₁ harep haSu)
   have hEsndsu : IsSurjectiveOnObjects B S hS E.pt.val.p (fibredCategory B S hS U').val.p
-      (CatFiberedInGroupoids.homFunctor E.snd) :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor E.snd) :=
     isSurjectiveOnObjects_twoFibreProductSnd.{u, u, u} B S hS T₁.pt KK.pt
       (fibredCategory B S hS U') T₁.fst k.hom hT₁fstsu
   -- ### The representing presheaves
@@ -430,9 +432,9 @@ theorem hasPropertyOnEveryEtaleDiagram_of_hasPropertyOnSomeEtaleSmoothDiagram
   obtain ⟨WE, hWE, ⟨eWE⟩⟩ := hErep
   obtain ⟨WE₂, hWE₂, ⟨eWE₂⟩⟩ := hE₂rep
   let eU' : StacksRepresentableCFG.EquivalenceOver (fibredCategory B S hS U').val.p
-    (presheafOfCategories (U' ⋙ typeToCat)).p := StacksRepresentableCFG.EquivalenceOver.refl _
+    (CategoryTheory.presheafOfCategories (U' ⋙ typeToCat)).p := StacksRepresentableCFG.EquivalenceOver.refl _
   let eV' : StacksRepresentableCFG.EquivalenceOver (fibredCategory B S hS V').val.p
-    (presheafOfCategories (V' ⋙ typeToCat)).p := StacksRepresentableCFG.EquivalenceOver.refl _
+    (CategoryTheory.presheafOfCategories (V' ⋙ typeToCat)).p := StacksRepresentableCFG.EquivalenceOver.refl _
   -- ### The four morphisms of algebraic spaces of the final diagram
   let φ := representingMap B S hS (fibredCategory B S hS U') (fibredCategory B S hS V') U' V'
     eU' eV' hM'
@@ -452,7 +454,7 @@ theorem hasPropertyOnEveryEtaleDiagram_of_hasPropertyOnSomeEtaleSmoothDiagram
       hEfstet
   have hcmpiso : IsIso (representingMap B S hS T₁.pt T₂.pt W₁ W₂ eW₁ eW₂ cmp.hom) :=
     isIso_representingMap_preHom_of_isTwoFibreProduct B S hS
-      (CatFiberedInGroupoids.isTwoFibreProduct_cancelSndSquare.{u, u, u + 1, u + 1} b'.hom f.hom
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_cancelSndSquare.{u, u, u + 1, u + 1} b'.hom f.hom
         a.hom (a.hom ≫ f.hom) (Iso.refl _)) hD cmp W₁ W₂ eW₁ eW₂
   have hcmpEt : Space.IsEtale B S hS
       (representingMap B S hS T₁.pt T₂.pt W₁ W₂ eW₁ eW₂ cmp.hom) :=
@@ -510,7 +512,7 @@ theorem hasPropertyOnEveryEtaleDiagram_of_hasPropertyOnSomeEtaleSmoothDiagram
           exact fibreProductIsoRepresenting_hom_comp_representingMap_fst B S hS Sq₃.pt
             (fibredCategory B S hS U') (fibredCategory B S hS V') W₃ U' V' eW₃ eU' eV' Sq₃.fst
             hM' WF eWF)
-  obtain ⟨θ, -, -⟩ := Bicategory.twoFibreProduct_twoIso_of_preHom hSq₃ uA uB
+  obtain ⟨θ, -, -⟩ := CategoryTheory.Bicategory.twoFibreProduct_twoIso_of_preHom hSq₃ uA uB
   let ιB : E.snd ≅ δ ≫ F'.snd :=
     wcmp.isoFst ≪≫ Bicategory.whiskerLeftIso wcmp.hom
       (Bicategory.whiskerLeftIso E₂.fst cmp₂.isoSnd)
@@ -535,3 +537,4 @@ theorem hasPropertyOnEveryEtaleDiagram_of_hasPropertyOnSomeEtaleSmoothDiagram
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

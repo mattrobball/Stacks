@@ -67,13 +67,15 @@ mentions the image of that map.
 * [Stacks Project, Tag 05PG](https://stacks.math.columbia.edu/tag/05PG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u v w x y z
 
 namespace LinearMap
+open scoped _root_.LinearMap
 
 variable {A : Type u} [CommRing A] {P : Type y} {N : Type z} [AddCommGroup P] [Module A P]
   [AddCommGroup N] [Module A N]
@@ -167,6 +169,7 @@ instance Submodule.projective_quotient_range_mkQ {A : Type u} [CommRing A] {M : 
   exact Module.Projective.of_free
 
 namespace Module.FlatAtPointSituation
+open scoped _root_.Module
 
 /-- **The endgame of the source's proof of Stacks Tag 05PG, in the shape Stacks Tag 05I3
 produces.** Suppose the flatness condition of Stacks Tag 05ML over a local `A`-algebra `R` is
@@ -232,7 +235,7 @@ the characterization of the flattening ideals forces to be the ideal itself.
 Nothing here proves Stacks Tag 05PG, so the result is untagged. -/
 theorem exists_fg_ideal_conditionOn_iff_map_eq_bot_of_injective
     (S : FlatAtPointSituation.{u, v, w}) [HenselianLocalRing S.A]
-    (hB : (algebraMap S.A S.B).EssentiallyOfFinitePresentation)
+    (hB : (RingHom.EssentiallyOfFinitePresentation (algebraMap S.A S.B)))
     [Module.FinitePresentation S.B S.M]
     {P : Type y} [AddCommGroup P] [Module S.A P] [Module.Projective S.A P]
     {N : Type z} [AddCommGroup N] [Module S.A N] (α : P →ₗ[S.A] N)
@@ -267,3 +270,4 @@ theorem conditionOn_iff_injective_rTensor_mkQ (S : FlatAtPointSituation.{u, v, w
 end Module.FlatAtPointSituation
 
 end
+end Stacks

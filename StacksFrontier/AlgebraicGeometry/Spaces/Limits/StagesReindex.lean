@@ -62,16 +62,18 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 084R](https://stacks.math.columbia.edu/tag/084R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.LimitSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (A : LimitSituation B S hS hZ X)
 
 /-- **The stages of a limit situation index the slice of its index category over the chosen
@@ -79,7 +81,7 @@ index.**  This is `CategoryTheory.iciOpEquivalenceOverOp` at the chosen index of
 `A.Stages` is the upper set of that index, and the slice is the index category of a chart system
 at it. -/
 abbrev stagesOverEquivalence : (A.Stages)ᵒᵖ ≌ Over (op A.base) :=
-  iciOpEquivalenceOverOp A.base
+  CategoryTheory.iciOpEquivalenceOverOp A.base
 
 variable {U₀ : BigAffineFppf B S hS}
     {f₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj U₀) ⟶ A.system.obj (op A.base)}
@@ -90,13 +92,13 @@ shape in which
 `AlgebraicGeometry.Space.LimitSituation.isSectionsColimit_of_equalizerPresentation_of_isAffine`
 consumes a system of schemes, and it is the chart system's own diagram composed with
 `AlgebraicGeometry.Space.LimitSituation.stagesOverEquivalence`. -/
-noncomputable abbrev stagesSchemeDiagram : (A.Stages)ᵒᵖ ⥤ Scheme.{u} :=
+noncomputable abbrev stagesSchemeDiagram : (A.Stages)ᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} :=
   (stagesOverEquivalence A).functor ⋙ C.schemeDiagram
 
 /-- **Every chart of a reindexed chart system is affine**, reindexing not changing the values of
 the diagram. -/
 theorem isAffine_stagesSchemeDiagram_obj (a : (A.Stages)ᵒᵖ) :
-    IsAffine ((stagesSchemeDiagram A C).obj a) :=
+    AlgebraicGeometry.IsAffine ((stagesSchemeDiagram A C).obj a) :=
   C.isAffine_obj _
 
 /-- **The limit of a chart system, as a cone over the reindexed diagram of schemes.** -/
@@ -113,3 +115,4 @@ noncomputable def isLimit_stagesSchemeCone (L : AffineChartSystem.LimitBridge C)
 end AlgebraicGeometry.Space.LimitSituation
 
 end
+end Stacks

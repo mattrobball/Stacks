@@ -77,8 +77,8 @@ theorem exists_isSheafPullbackColimitPresentation (F : EtaleSheafSystem D (Type 
     fun i => (smallEtaleSheafPullback (Type (u + 1)) (X := c.pt) (c.π.app i)).obj (F.obj i)
   let T : ∀ {i j : Iᵒᵖ}, (i ⟶ j) → (A j ⟶ A i) := fun {i j} a =>
     F.sheafPullbackDiagramMap c (i := i) (j := j) a
-  exact ⟨systemColimit A T, systemColimitι A T, fun a => systemColimitι_compatible A T a,
-    isSystemColimit_systemColimit A T⟩
+  exact ⟨CategoryTheory.Limits.systemColimit A T, CategoryTheory.Limits.systemColimitι A T, fun a => CategoryTheory.Limits.systemColimitι_compatible A T a,
+    CategoryTheory.Limits.isSystemColimit_systemColimit A T⟩
 
 /-- The pushed-forward legs of a family followed by a map are the pushed-forward legs followed by
 the direct image of the map. -/

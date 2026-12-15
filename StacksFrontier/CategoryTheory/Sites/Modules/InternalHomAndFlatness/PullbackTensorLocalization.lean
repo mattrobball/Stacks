@@ -79,7 +79,7 @@ the transformation itself, which is where the cost of the computation went.
 -/
 
 attribute [local instance]
-  AlgebraicGeometry.RingedSite.isIso_fSharpInverseImage_localizationMorphism
+  Stacks.AlgebraicGeometry.RingedSite.isIso_fSharpInverseImage_localizationMorphism
 
 @[expose] public noncomputable section
 
@@ -98,7 +98,7 @@ section TensorTranspose
 
 universe w w' v₁ u₁ v₂ u₂
 
-variable {X' : RingedSite.{u₁, v₁, w}} {Y' : RingedSite.{u₂, v₂, w'}}
+variable {X' : AlgebraicGeometry.RingedSite.{u₁, v₁, w}} {Y' : AlgebraicGeometry.RingedSite.{u₂, v₂, w'}}
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y'.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X'.J.HasSheafCompose (forget RingCat.{w})] [Y'.J.HasSheafCompose (forget RingCat.{w'})]
@@ -142,16 +142,16 @@ private theorem eq_pullbackTensorIso_hom_app_comp_iff [IsIso f.fSharpInverseImag
             (((Tensor.sheafificationAdjunction X'.O).unit.app
                   ((f.pullbackModules.obj F).val ⊗ (f.pullbackModules.obj G).val)).app W
               (a ⊗ₜ[(X'.O.obj ⋙ forget₂ CommRingCat.{w} RingCat.{w}).obj W] b)) =
-          (sectionsFunctor X'.J W).map
+          (CategoryTheory.Sheaf.sectionsFunctor X'.J W).map
             (f.toToposHom.inverseImage.map
                 (pairingOfTensorHom (hO := (Tensor.ringSheaf Y'.O).property)
                   (N := (Functor.uncurry.obj (sheafTensor Y'.O)).obj (F, G))
                   ((Tensor.sheafificationForgetAdjunction Y'.O).unit.app (F.val ⊗ G.val))) ≫
               (scalarUnitMap f ((Functor.uncurry.obj (sheafTensor Y'.O)).obj (F, G)) ≫
-                (moduleSheafFunctor (Tensor.ringSheaf X'.O)).map h))
-            (Functor.prodObjMk (P := f.toToposHom.inverseImage ⋙ sectionsFunctor X'.J W)
-              ((sectionsFunctor X'.J W).map (inv (scalarUnitMap f F)) a)
-              ((sectionsFunctor X'.J W).map (inv (scalarUnitMap f G)) b)) := by
+                (CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf X'.O)).map h))
+            (CategoryTheory.Functor.prodObjMk (P := f.toToposHom.inverseImage ⋙ CategoryTheory.Sheaf.sectionsFunctor X'.J W)
+              ((CategoryTheory.Sheaf.sectionsFunctor X'.J W).map (inv (scalarUnitMap f F)) a)
+              ((CategoryTheory.Sheaf.sectionsFunctor X'.J W).map (inv (scalarUnitMap f G)) b)) := by
   rw [pullbackTensorIso_hom_app_comp_eq_homEquiv_symm, Equiv.eq_symm_apply,
     pullbackTensorHomEquiv_eq_iff_pairingApp_unit]
   exact forall_congr' fun W ↦ forall_congr' fun a ↦ forall_congr' fun b ↦
@@ -163,7 +163,7 @@ end TensorTranspose
 
 section SliceSections
 
-variable (X : RingedSite.{u, u, u}) (U : X.C)
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
   [HasWeakSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- On a section over `V.unop.left`, the unit of `Tensor.sheafificationAdjunction` is that of
@@ -181,7 +181,7 @@ end SliceSections
 
 section Localization
 
-variable (X : RingedSite.{u, u, u}) (U : X.C)
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
   [(X.J.over U).HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [X.J.HasSheafCompose (forget RingCat.{u})]
   [(X.J.over U).HasSheafCompose (forget RingCat.{u})]
@@ -224,31 +224,31 @@ theorem localization_tensorTranspose_sections
     (t : A.val ⊗ F.val ⟶ T.val) (W : (X.over U).Cᵒᵖ)
     (a : ((X.localizationMorphism U).pullbackModules.obj A).val.obj W)
     (b : ((X.localizationMorphism U).pullbackModules.obj F).val.obj W) :
-    (sectionsFunctor (X.over U).J W).map
+    (CategoryTheory.Sheaf.sectionsFunctor (X.over U).J W).map
       ((X.localizationMorphism U).toToposHom.inverseImage.map
           (pairingOfTensorHom (hO := (Tensor.ringSheaf X.O).property) t) ≫
         (scalarUnitMap (X.localizationMorphism U) T ≫
           (X.localizationModuleForgetTarget U).map
             ((X.localizationPullbackIsoRestriction U).hom.app T)))
-      (Functor.prodObjMk
+      (CategoryTheory.Functor.prodObjMk
         (P := (X.localizationMorphism U).toToposHom.inverseImage ⋙
-          sectionsFunctor (X.over U).J W)
-        ((sectionsFunctor (X.over U).J W).map
+          CategoryTheory.Sheaf.sectionsFunctor (X.over U).J W)
+        ((CategoryTheory.Sheaf.sectionsFunctor (X.over U).J W).map
           (inv (scalarUnitMap (X.localizationMorphism U) A)) a)
-        ((sectionsFunctor (X.over U).J W).map
+        ((CategoryTheory.Sheaf.sectionsFunctor (X.over U).J W).map
           (inv (scalarUnitMap (X.localizationMorphism U) F)) b)) =
       t.app (Opposite.op (Opposite.unop W).left)
         ((((X.localizationPullbackIsoRestriction U).hom.app A).val.app W) a
           ⊗ₜ[((X.O.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u}).obj
             (Opposite.op (Opposite.unop W).left))]
           (((X.localizationPullbackIsoRestriction U).hom.app F).val.app W) b) := by
-  let S := sectionsFunctor (X.over U).J W
+  let S := CategoryTheory.Sheaf.sectionsFunctor (X.over U).J W
   let L := (X.localizationMorphism U).toToposHom.inverseImage
   let p := L.map (pairingOfTensorHom (A := A) (B := F) (N := T)
     (hO := (Tensor.ringSheaf X.O).property) t)
-  let v := Functor.prodObjMk (P := L ⋙ S)
-    (A := moduleSheaf (Tensor.ringSheaf X.O) A)
-    (B := moduleSheaf (Tensor.ringSheaf X.O) F)
+  let v := CategoryTheory.Functor.prodObjMk (P := L ⋙ S)
+    (A := CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf X.O) A)
+    (B := CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf X.O) F)
     (S.map (inv (scalarUnitMap (X.localizationMorphism U) A)) a)
     (S.map (inv (scalarUnitMap (X.localizationMorphism U) F)) b)
   refine (S.map_comp_apply p _ v).trans ?_
@@ -257,9 +257,9 @@ theorem localization_tensorTranspose_sections
   refine (S.map_id_apply _ (S.map p v)).trans ?_
   have ha := congrArg (fun m ↦ S.map m a) (inv_scalarUnitMap_localization X U A)
   have hb := congrArg (fun m ↦ S.map m b) (inv_scalarUnitMap_localization X U F)
-  refine (congrArg₂ (fun x y ↦ S.map p (Functor.prodObjMk (P := L ⋙ S)
-    (A := moduleSheaf (Tensor.ringSheaf X.O) A)
-    (B := moduleSheaf (Tensor.ringSheaf X.O) F) x y)) ha hb).trans ?_
+  refine (congrArg₂ (fun x y ↦ S.map p (CategoryTheory.Functor.prodObjMk (P := L ⋙ S)
+    (A := CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf X.O) A)
+    (B := CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf X.O) F) x y)) ha hb).trans ?_
   exact pairingApp_pairingOfTensorHom (hO := (Tensor.ringSheaf X.O).property) t
     (Opposite.op (Opposite.unop W).left) _ _
 

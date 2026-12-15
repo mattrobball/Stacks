@@ -61,6 +61,7 @@ homomorphisms of degree zero; nothing below needs the homogeneous maps of other 
 * [Stacks Project, Tag 0FRJ](https://stacks.math.columbia.edu/tag/0FRJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -68,6 +69,7 @@ open CategoryTheory CategoryTheory.Limits
 universe t a a' m m' v u v' u'
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
   {C' : Type u'} [Category.{v'} C'] {J' : GrothendieckTopology C'} {R' : Sheaf J' RingCat.{t}}
@@ -143,16 +145,16 @@ theorem SemilinearHom.gradedApp_castHom {k k' : ℤ} (h : k = k') (V : C'ᵒᵖ)
 /-- The graded components of `θ` commute with the differentials. -/
 theorem SemilinearHom.gradedApp_comm_d (n : ℤ) (V : C'ᵒᵖ)
     (x : (((forgetToGradedModule A').obj Z).piece n).val.obj V) :
-    θ.gradedApp (n + 1) V (homSections (Z.complex.d n (n + 1)) V x) =
-      homSections (Y.complex.d n (n + 1)) (u.op.obj V) (θ.gradedApp n V x) :=
+    θ.gradedApp (n + 1) V (Root.SheafOfModules.homSections (Z.complex.d n (n + 1)) V x) =
+      Root.SheafOfModules.homSections (Y.complex.d n (n + 1)) (u.op.obj V) (θ.gradedApp n V x) :=
   θ.comm_d n V x
 
 /-- The differential of `Y` applied after `θ` equals `θ` applied after the differential of
 `Z`. -/
 theorem SemilinearHom.homSections_comm_d (n : ℤ) (V : C'ᵒᵖ)
     (x : (((forgetToGradedModule A').obj Z).piece n).val.obj V) :
-    homSections (Y.complex.d n (n + 1)) (u.op.obj V) (θ.app n V x) =
-      θ.app (n + 1) V (homSections (Z.complex.d n (n + 1)) V x) :=
+    Root.SheafOfModules.homSections (Y.complex.d n (n + 1)) (u.op.obj V) (θ.app n V x) =
+      θ.app (n + 1) V (Root.SheafOfModules.homSections (Z.complex.d n (n + 1)) V x) :=
   (θ.comm_d n V x).symm
 
 end GradedComponents
@@ -201,7 +203,7 @@ variable {Cc : Type uc} [Category.{vc} Cc] {Jc : GrothendieckTopology Cc}
 /-- The differential of a cofree differential graded module on local sections, in the vocabulary
 of the homogeneous pieces. -/
 theorem homSections_cofree_complex_d (k : ℤ) (U : Ccᵒᵖ) (x : (piece N k).val.obj U) :
-    homSections ((Cofree.cofree N).complex.d k (k + 1)) U x = homSections (d N k) U x :=
+    Root.SheafOfModules.homSections ((Cofree.cofree N).complex.d k (k + 1)) U x = Root.SheafOfModules.homSections (d N k) U x :=
   homSections_congr (CochainComplex.of_d _ _ k) U x
 
 end Coordinates
@@ -218,22 +220,22 @@ variable {Ch : Type uh} [Category.{vh} Ch] {Jh : GrothendieckTopology Ch}
 /-- The first coordinate of the cofree lift of a graded homomorphism is the homomorphism. -/
 theorem coordFst_liftHom (α : (forgetToGradedModule Ah).obj M ⟶ N) (n : ℤ) (U : Chᵒᵖ)
     (z : (((forgetToGradedModule Ah).obj M).piece n).val.obj U) :
-    coordFst N n U (homSections (liftHom N α n) U z) = homSections (α.app n) U z :=
+    coordFst N n U (Root.SheafOfModules.homSections (liftHom N α n) U z) = Root.SheafOfModules.homSections (α.app n) U z :=
   coordFst_lift N n _ _ U z
 
 /-- The second coordinate of the cofree lift of a graded homomorphism is the homomorphism
 applied after the differential. -/
 theorem coordSnd_liftHom (α : (forgetToGradedModule Ah).obj M ⟶ N) (n : ℤ) (U : Chᵒᵖ)
     (z : (((forgetToGradedModule Ah).obj M).piece n).val.obj U) :
-    coordSnd N n U (homSections (liftHom N α n) U z) =
-      homSections (α.app (n + 1)) U (homSections (M.complex.d n (n + 1)) U z) :=
+    coordSnd N n U (Root.SheafOfModules.homSections (liftHom N α n) U z) =
+      Root.SheafOfModules.homSections (α.app (n + 1)) U (Root.SheafOfModules.homSections (M.complex.d n (n + 1)) U z) :=
   coordSnd_lift N n _ _ U z
 
 /-- The graded homomorphism attached to a morphism into a cofree module, on local sections. -/
 theorem homSections_lowerHom_app (ψ : M ⟶ Cofree.cofree N) (n : ℤ) (U : Chᵒᵖ)
     (z : (((forgetToGradedModule Ah).obj M).piece n).val.obj U) :
-    homSections ((lowerHom N ψ).app n) U z =
-      coordFst N n U (homSections (ψ.toHomologicalComplex.f n) U z) :=
+    Root.SheafOfModules.homSections ((lowerHom N ψ).app n) U z =
+      coordFst N n U (Root.SheafOfModules.homSections (ψ.toHomologicalComplex.f n) U z) :=
   rfl
 
 end CofreeHom
@@ -317,16 +319,16 @@ noncomputable def gradedSemilinearMap
     revert x
     change ∀ x : (piece G n).val.obj V,
       gradedSemilinearApp τ (n + 1) V
-          (homSections ((Cofree.cofree G).complex.d n (n + 1)) V x) =
-        homSections ((Cofree.cofree G').complex.d n (n + 1)) (u.op.obj V)
+          (Root.SheafOfModules.homSections ((Cofree.cofree G).complex.d n (n + 1)) V x) =
+        Root.SheafOfModules.homSections ((Cofree.cofree G').complex.d n (n + 1)) (u.op.obj V)
           (gradedSemilinearApp τ n V x)
     intro x
     rw [homSections_cofree_complex_d G n V x,
       homSections_cofree_complex_d G' n (u.op.obj V) (gradedSemilinearApp τ n V x)]
     refine sections_ext G' (u.op.obj V) ?_ ?_
-    · rw [coordFst_gradedSemilinearApp τ (n + 1) V (homSections (Cofree.d G n) V x),
+    · rw [coordFst_gradedSemilinearApp τ (n + 1) V (Root.SheafOfModules.homSections (Cofree.d G n) V x),
         coordFst_d, coordFst_d, coordSnd_gradedSemilinearApp]
-    · rw [coordSnd_gradedSemilinearApp τ (n + 1) V (homSections (Cofree.d G n) V x),
+    · rw [coordSnd_gradedSemilinearApp τ (n + 1) V (Root.SheafOfModules.homSections (Cofree.d G n) V x),
         coordSnd_d, coordSnd_d, map_zero]
   map_mul n i V x b := by
     revert x
@@ -416,8 +418,8 @@ private theorem app_congr_hom {W : DifferentialGradedModule.{t, a', m'} A'}
 theorem gradedMap_unit
     (r : (forgetToGradedModule A').obj W ⟶ (forgetToGradedModule A').obj Z) (i : ℤ)
     (V : C'ᵒᵖ) (x : (((forgetToGradedModule A').obj W).piece i).val.obj V) :
-    homSections ((PD.gradedMap r).app i) (u.op.obj V) ((PD.unit W).app i V x) =
-      (PD.unit Z).app i V (homSections (r.app i) V x) := by
+    Root.SheafOfModules.homSections ((PD.gradedMap r).app i) (u.op.obj V) ((PD.unit W).app i V x) =
+      (PD.unit Z).app i V (Root.SheafOfModules.homSections (r.app i) V x) := by
   have hfac := app_congr_hom ((PD.isPullback W).fac ((Cofree.semilinearMap (PD.unit Z)).precomp
     (Cofree.liftDgHom ((forgetToGradedModule A').obj Z) r))) i V x
   refine (Cofree.homSections_lowerHom_app _ _ i _ _).trans ?_
@@ -429,14 +431,14 @@ underlying the pullbacks.** -/
 theorem graded_hom_ext {G : GradedModule.{t, a, m} A.toGradedAlgebra}
     {α β : (forgetToGradedModule A).obj (PD.obj W) ⟶ G}
     (h : ∀ (i : ℤ) (V : C'ᵒᵖ) (x : (((forgetToGradedModule A').obj W).piece i).val.obj V),
-      homSections (α.app i) (u.op.obj V) ((PD.unit W).app i V x) =
-        homSections (β.app i) (u.op.obj V) ((PD.unit W).app i V x)) :
+      Root.SheafOfModules.homSections (α.app i) (u.op.obj V) ((PD.unit W).app i V x) =
+        Root.SheafOfModules.homSections (β.app i) (u.op.obj V) ((PD.unit W).app i V x)) :
     α = β := by
   have key : Cofree.liftDgHom G α = Cofree.liftDgHom G β := by
     refine (PD.isPullback W).hom_ext (SemilinearHom.ext fun i V x => ?_)
-    change homSections (Cofree.liftHom G α i)
+    change Root.SheafOfModules.homSections (Cofree.liftHom G α i)
         (u.op.obj V) ((PD.unit W).app i V x) =
-      homSections (Cofree.liftHom G β i)
+      Root.SheafOfModules.homSections (Cofree.liftHom G β i)
         (u.op.obj V) ((PD.unit W).app i V x)
     refine Cofree.sections_ext G (u.op.obj V) ?_ ?_
     · rw [Cofree.coordFst_liftHom _ α i (u.op.obj V) ((PD.unit W).app i V x),
@@ -471,9 +473,9 @@ theorem gradedMap_comp {X : DifferentialGradedModule.{t, a', m'} A'}
     (r' : (forgetToGradedModule A').obj Z ⟶ (forgetToGradedModule A').obj X) :
     PD.gradedMap (r ≫ r') = PD.gradedMap r ≫ PD.gradedMap r' := by
   refine PD.graded_hom_ext fun i V x => ?_
-  change homSections ((PD.gradedMap (r ≫ r')).app i) (u.op.obj V) ((PD.unit W).app i V x) =
-    homSections ((PD.gradedMap r').app i) (u.op.obj V)
-      (homSections ((PD.gradedMap r).app i) (u.op.obj V) ((PD.unit W).app i V x))
+  change Root.SheafOfModules.homSections ((PD.gradedMap (r ≫ r')).app i) (u.op.obj V) ((PD.unit W).app i V x) =
+    Root.SheafOfModules.homSections ((PD.gradedMap r').app i) (u.op.obj V)
+      (Root.SheafOfModules.homSections ((PD.gradedMap r).app i) (u.op.obj V) ((PD.unit W).app i V x))
   rw [PD.gradedMap_unit, PD.gradedMap_unit, PD.gradedMap_unit]
   rfl
 
@@ -482,9 +484,9 @@ theorem gradedMap_add
     (r r' : (forgetToGradedModule A').obj W ⟶ (forgetToGradedModule A').obj Z) :
     PD.gradedMap (r + r') = PD.gradedMap r + PD.gradedMap r' := by
   refine PD.graded_hom_ext fun i V x => ?_
-  change homSections ((PD.gradedMap (r + r')).app i) (u.op.obj V) ((PD.unit W).app i V x) =
-    homSections ((PD.gradedMap r).app i) (u.op.obj V) ((PD.unit W).app i V x) +
-      homSections ((PD.gradedMap r').app i) (u.op.obj V) ((PD.unit W).app i V x)
+  change Root.SheafOfModules.homSections ((PD.gradedMap (r + r')).app i) (u.op.obj V) ((PD.unit W).app i V x) =
+    Root.SheafOfModules.homSections ((PD.gradedMap r).app i) (u.op.obj V) ((PD.unit W).app i V x) +
+      Root.SheafOfModules.homSections ((PD.gradedMap r').app i) (u.op.obj V) ((PD.unit W).app i V x)
   rw [PD.gradedMap_unit, PD.gradedMap_unit, PD.gradedMap_unit]
   exact map_add ((PD.unit Z).app i V) _ _
 
@@ -495,3 +497,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

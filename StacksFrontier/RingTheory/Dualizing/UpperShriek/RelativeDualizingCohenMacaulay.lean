@@ -59,9 +59,10 @@ by `n - r`.  Below the depth the `Ext` vanishes by Rees' theorem [Stacks, Tag 0A
 * [Stacks Project, Tag 0E9P](https://stacks.math.columbia.edu/tag/0E9P)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -175,7 +176,7 @@ theorem propertySkModule_localizedModule_of_forall {A : Type u} [CommRing A] [Is
 
 /-! ### The residue field of a point of a fibre -/
 
-open scoped TensorProduct in
+open scoped _root_.TensorProduct in
 /-- The structure map `κ(𝔭) → κ(Q)` at a prime `Q` of the fibre `κ(𝔭) ⊗_R S`, read on `R`, is the
 structure map of the fibre followed by its residue map. -/
 theorem algebraMap_residueField_fiber_apply {R S : Type u} [CommRing R] [CommRing S]
@@ -192,7 +193,7 @@ theorem algebraMap_residueField_fiber_apply {R S : Type u} [CommRing R] [CommRin
       (algebraMap R (𝔭.Fiber S) x))
   rw [← IsScalarTower.algebraMap_apply, ← IsScalarTower.algebraMap_apply]
 
-open scoped TensorProduct in
+open scoped _root_.TensorProduct in
 /-- **The residue field of a point of a fibre is the residue field of its image.**  Let `Q` be a
 prime of the fibre `κ(𝔭) ⊗_R S` and `q ⊂ S` its contraction.  Then `κ(q) → κ(Q)` is an
 isomorphism of `κ(𝔭)`-algebras, so the two have the same transcendence degree over `κ(𝔭)`. -/
@@ -327,7 +328,7 @@ theorem isMaximalCohenMacaulay_and_le_depth_ker_localRingHom
   let eFiberP := Ideal.Fiber.localizationAlgEquivQuotient pBase Qp
   have hCMQ : Module.IsMaximalCohenMacaulay (Localization.AtPrime Qp)
       (Localization.AtPrime Qp) :=
-    pBase.isMaximalCohenMacaulay_localization_fiber_mvPolynomial (Fin p.variableCount) Qp
+    (Stacks.Ideal.isMaximalCohenMacaulay_localization_fiber_mvPolynomial pBase (Fin p.variableCount) Qp)
   let : Nontrivial (S₀ ⧸ J₀') :=
     eFiberP.toRingEquiv.toEquiv.nontrivial_congr.mp inferInstance
   let : IsLocalRing (S₀ ⧸ J₀') := IsLocalRing.of_surjective' _ Ideal.Quotient.mk_surjective
@@ -437,10 +438,10 @@ noncomputable def localizedExtLinearEquiv
     (T : Submonoid A) (M : Type u) [AddCommGroup M] [Module A M] [Module.Finite A M]
     (K : DerivedCategory (ModuleCat.{u} A))
     (hKge : ∃ b : ℤ, K.IsGE b) (i : ℤ) :
-    LocalizedModule T (DerivedCategory.Ext
+    LocalizedModule T (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A M)) K i) ≃ₗ[
         Localization T]
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} (Localization T)) 0).obj
         ((ModuleCat.localizedModuleFunctor.{u} T).obj (ModuleCat.of A M)))
       ((ModuleCat.localizedModuleFunctor.{u} T).mapDerivedCategory.obj K) i :=
@@ -458,7 +459,7 @@ noncomputable def restrictScalarsHomologyUpperShriekLinearEquiv {R A : Type u} [
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj
         (p.upperShriekFunctor.{u, 0}.obj
           ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R R))))) ≃ₗ[p.Poly]
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} p.Poly) 0).obj
         ((ModuleCat.restrictScalars p.toRingHom).obj (ModuleCat.of A (ULift.{u} A))))
       ((DerivedCategory.singleFunctor (ModuleCat.{u} p.Poly) 0).obj (ModuleCat.of p.Poly p.Poly))
@@ -491,7 +492,7 @@ noncomputable def localizedHomologyUpperShriekLinearEquiv {R A : Type u} [CommRi
         (p.upperShriekFunctor.{u, 0}.obj
           ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R R))))) ≃ₗ[
         Localization.AtPrime rP]
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} (Localization.AtPrime rP)) 0).obj
         (ModuleCat.of (Localization.AtPrime rP) (LocalizedModule rP.primeCompl
           ((ModuleCat.restrictScalars p.toRingHom).obj (ModuleCat.of A (ULift.{u} A))))))
@@ -872,3 +873,4 @@ theorem propertySkModule_localizedModule_homology_relativeDualizingComplex
 end Dualizing
 
 end
+end Stacks

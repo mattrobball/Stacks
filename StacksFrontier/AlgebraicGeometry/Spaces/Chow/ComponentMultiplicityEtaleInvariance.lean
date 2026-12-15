@@ -46,14 +46,16 @@ either in the henselian local rings `𝒪^h_{Y, ξ'} ⟶ 𝒪^h_{X, ξ}` or in t
 * [Stacks Project, Tag 0EQA](https://stacks.math.columbia.edu/tag/0EQA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace Ring
+open scoped _root_.Ring
 
 /-- If `ψ : B ⟶ B'` is flat and local and extends the maximal ideal of `B` to the maximal ideal
 of `B'`, then for every ideal `J` of `B` the colength of `J B'` in `B'` is the colength of `J` in
@@ -135,8 +137,9 @@ theorem length_localizationAtPrime_eq_of_isHenselization
 end Ring
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
   (hdec : IsDecentSpace B S hS X) (Z : PrimeDivisor B S hS X)
   {xbar : GeometricPoint B S hS X} (hxbar : xbar.LiesOver (Z.genericPoint B S hS X))
@@ -202,3 +205,4 @@ theorem PrimeDivisor.length_quotient_map_eq_primeDivisorFlatMultiplicity
 end AlgebraicGeometry.Space
 
 end
+end Stacks

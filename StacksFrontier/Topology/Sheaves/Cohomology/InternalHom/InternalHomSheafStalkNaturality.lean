@@ -244,9 +244,9 @@ presentation and `β : F₁ ⟶ F`, the identification
 `Hom_{O_X}(F, G)_x ≃ (F_x →ₗ[O_{X,x}] G_x)` of `internalHomSheafStalkEquiv` carries the stalk of
 the precomposition map along `β` to precomposition with the stalk of `β`. -/
 theorem internalHomSheafStalkEquiv_naturality (β : F₁ ⟶ F) (x : X)
-    (σ : modStalk (RingedSite.internalHomSheaf (ringedSite Rc) F G) x) :
+    (σ : modStalk (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) F G) x) :
     internalHomSheafStalkEquiv Rc F₁ G x
-        (modStalkMap (RingedSite.internalHomPre (ringedSite Rc) β) x σ)
+        (modStalkMap (AlgebraicGeometry.RingedSite.internalHomPre (ringedSite Rc) β) x σ)
       = (internalHomSheafStalkEquiv Rc F G x σ).comp (modStalkMap β x) := by
   have h := sheafHomStalkLinearMap_naturality_isPrecomp β (internalHomSheafHom Rc F G)
     (internalHomSheafHom Rc F₁ G) (isPrecomp_internalHomPre Rc β G) x σ

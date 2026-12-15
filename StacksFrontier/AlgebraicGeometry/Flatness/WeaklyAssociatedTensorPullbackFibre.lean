@@ -154,7 +154,7 @@ over the stalk of the base. -/
 private theorem mem_relativeAssassin_of_isWeaklyAssociatedPrime_tensor_stalk
     {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (x : X)
-    (hF : IsFlatOverAt f.toLRSHom.toShHom F x)
+    (hF : AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x)
     (M : Type u) [AddCommGroup M] [Module (S.presheaf.stalk (f x)) M]
     (hT : letI : Algebra (S.presheaf.stalk (f x)) (X.presheaf.stalk x) :=
         (f.stalkMap x).hom.toAlgebra
@@ -196,7 +196,7 @@ private theorem mem_relativeAssassin_of_isWeaklyAssociatedPrime_tensor_stalk
         infer_instance
       exact LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField (f x))
     rw [RingHom.algebraMap_toAlgebra]
-    exact isNoetherianRing_of_ringEquiv _ (quotientStalkEquivFiberStalk f x).symm
+    exact isNoetherianRing_of_ringEquiv _ (AlgebraicGeometry.quotientStalkEquivFiberStalk f x).symm
   have key :=
     isAssociatedPrimeStacks_closedFibre_of_isWeaklyAssociatedPrime_tensorProduct_of_finite
       (R := R) (B := B) (N := N) (M := M) hess hT
@@ -223,7 +223,7 @@ This is one clause of one direction. The full tag, both directions and all three
 theorem mem_relativeAssassin_of_isWeaklyAssociatedPoint_tensorPullback_of_finiteType
     {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
     (F : X.Modules) (G : S.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (x : X)
-    (hF : IsFlatOverAt f.toLRSHom.toShHom F x)
+    (hF : AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x)
     (hx : IsWeaklyAssociatedPoint
       ((((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨((X.toLocallyRingedSpace.toRingedSpace)).presheaf,
@@ -273,7 +273,7 @@ generation to hand. -/
 theorem isWeaklyAssociatedPoint_and_mem_relativeAssassin_of_tensorPullback_of_finiteType
     {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
     (F : X.Modules) (G : S.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (x : X)
-    (hF : IsFlatOverAt f.toLRSHom.toShHom F x)
+    (hF : AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x)
     (hfg : (IsLocalRing.maximalIdeal (S.presheaf.stalk (f x))).FG)
     (hx : IsWeaklyAssociatedPoint
       ((((Stacks.SheafOfModules.Tensor.sheafTensor
@@ -291,7 +291,7 @@ type which is flat over `S` at `x`. If `x` is weakly associated to `F` then `x` 
 theorem mem_relativeAssassin_of_isWeaklyAssociatedPoint_of_finiteType
     {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (x : X)
-    (hF : IsFlatOverAt f.toLRSHom.toShHom F x)
+    (hF : AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x)
     (hx : IsWeaklyAssociatedPoint F x) :
     x ∈ relativeAssassin f F := by
   let R := S.presheaf.stalk (f x)

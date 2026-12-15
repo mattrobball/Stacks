@@ -13,6 +13,7 @@ exact functors of triangulated categories on `K(C)`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.MonoidalCategory CategoryTheory.Limits
   CategoryTheory.Pretriangulated
 
@@ -53,3 +54,4 @@ theorem main_right (G : CochainComplex C ℤ) :
   refine ⟨TrightCommShift G, ?_⟩
   let := TrightCommShift G
   exact ⟨fun T hT => Tright_mapTriangle_distinguished G T hT⟩
+end Stacks

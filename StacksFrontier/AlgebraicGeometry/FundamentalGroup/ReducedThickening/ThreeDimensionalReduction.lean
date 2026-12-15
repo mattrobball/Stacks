@@ -101,7 +101,7 @@ open Stacks.Algebraization
 /-- **The quotient by the nilradical is reduced.**  The nilradical is the radical of the zero
 ideal, and a quotient by a radical ideal is reduced. -/
 @[ega "0 1.1.1"]
-theorem isReduced_quotient_nilradical (A : Type u) [CommRing A] : IsReduced (A ⧸ nilradical A) :=
+theorem isReduced_quotient_nilradical (A : Type u) [CommRing A] : _root_.IsReduced (A ⧸ nilradical A) :=
   (Ideal.isRadical_iff_quotient_reduced _).mp (Ideal.radical_isRadical 0)
 
 /-- **The nilradical of a local ring is a proper ideal.**  It is contained in every prime, in
@@ -185,7 +185,7 @@ above is the closed point, where the local dimension of the closure is `dim(A/�
 `cd(A, (f)) ≤ 1`, a principal ideal needing one Koszul step.  So the required inequality is
 `dim(A/𝔭) ≥ 3`. -/
 theorem associatedPointsClosureDimensionBound_unit_of_three_le_ringKrullDim (A : Type u)
-    [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [IsReduced A] (f : A)
+    [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [_root_.IsReduced A] (f : A)
     (hdim : ∀ p : PrimeSpectrum A, IsMinimalPrime p.asIdeal → f ∉ p.asIdeal →
       (3 : WithBot ℕ∞) ≤ ringKrullDim (A ⧸ p.asIdeal)) :
     AssociatedPointsClosureDimensionBound A (Ideal.span {f}) (maximalIdeal A)
@@ -193,7 +193,7 @@ theorem associatedPointsClosureDimensionBound_unit_of_three_le_ringKrullDim (A :
   rintro x hx hxI - z hxz haz
   have hpass : IsAssociatedPrimeStacks A A x.val.asIdeal :=
     Stacks.Divisors.isAssociatedPrimeStacks_of_mem_associatedPoints_complementZeroLocus
-      A (maximalIdeal A) _ ((Scheme.Modules.isFiniteLocallyFree_iff _).2
+      A (maximalIdeal A) _ ((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff _).2
         (Stacks.Algebraization.isFiniteLocallyFree_unit
           (complementZeroLocus A (maximalIdeal A) : Scheme))) hx
   have hf : f ∉ x.val.asIdeal := fun h => hxI ((Ideal.span_singleton_le_iff_mem _).2 h)
@@ -226,14 +226,14 @@ that tag.  Condition (1) has two clauses: that `U` is quasi-affine, and that
 infinitesimal neighbourhoods of `U₀`.  The second is [Stacks, Tag 0EG2], whose hypothesis is
 `Stacks.FundamentalGroup.associatedPointsClosureDimensionBound_unit_of_three_le_ringKrullDim`. -/
 theorem completionFullyFaithfulComplete_puncturedSpectrum_of_three_le_ringKrullDim (A : Type u)
-    [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [IsReduced A] (f : A)
+    [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [_root_.IsReduced A] (f : A)
     (hdual : ∃ K : DerivedCategory (ModuleCat.{u} A), Dualizing.IsDualizingComplex K)
     (hcomplete : IsAdicComplete (Ideal.span {f}) A)
     (hdim : ∀ p : PrimeSpectrum A, IsMinimalPrime p.asIdeal → f ∉ p.asIdeal →
       (3 : WithBot ℕ∞) ≤ ringKrullDim (A ⧸ p.asIdeal)) :
     NeighbourhoodCompletion.CompletionFullyFaithfulComplete
       (idealSheafNearVanishing A (Ideal.span {f}) (maximalIdeal A)).subschemeι := by
-  have : IsNoetherian (complementZeroLocus A (maximalIdeal A) : Scheme) := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian (complementZeroLocus A (maximalIdeal A) : Scheme) := ⟨⟩
   have h1 : NeighbourhoodCompletion.IsQuasiAffineComplete
       (idealSheafNearVanishing A (Ideal.span {f}) (maximalIdeal A)).subschemeι := by
     refine ⟨isQuasiAffine_complementZeroLocus A (maximalIdeal A), ?_⟩
@@ -256,14 +256,14 @@ over a reduced ring.**  The reduced case of
 `finiteEtaleColimitFullyFaithful_puncturedSpectrum_of_three_le_ringKrullDim`, obtained from full
 faithfulness of the completion functor near `U₀`. -/
 theorem finiteEtaleColimitFullyFaithful_puncturedSpectrum_of_isReduced (A : Type u) [CommRing A]
-    [IsLocalRing A] [IsNoetherianRing A] [IsReduced A] (f : A)
+    [IsLocalRing A] [IsNoetherianRing A] [_root_.IsReduced A] (f : A)
     (hdual : ∃ K : DerivedCategory (ModuleCat.{u} A), Dualizing.IsDualizingComplex K)
     (hcomplete : IsAdicComplete (Ideal.span {f}) A)
     (hdim : ∀ p : PrimeSpectrum A, IsMinimalPrime p.asIdeal → f ∉ p.asIdeal →
       (3 : WithBot ℕ∞) ≤ ringKrullDim (A ⧸ p.asIdeal)) :
     FiniteEtaleColimitFullyFaithful (complementZeroLocus A (maximalIdeal A) : Scheme.{u})
       (idealSheafNearVanishing A (Ideal.span {f}) (maximalIdeal A)) :=
-  have : IsNoetherian (complementZeroLocus A (maximalIdeal A) : Scheme) := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian (complementZeroLocus A (maximalIdeal A) : Scheme) := ⟨⟩
   finiteEtaleColimitFullyFaithful_of_completionFullyFaithfulComplete _ _
     (completionFullyFaithfulComplete_puncturedSpectrum_of_three_le_ringKrullDim A f hdual
       hcomplete hdim)

@@ -42,8 +42,8 @@ noncomputable section
 
 section Comparison
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
-  {Z : RingedSite.{u'', v'', w''}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
+  {Z : AlgebraicGeometry.RingedSite.{u'', v'', w''}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [Z.J.HasSheafCompose (forget RingCat.{w''})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -55,13 +55,13 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [HasSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasSheafify Y.J AddCommGrpCat.{w'}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w'}]
   [HasSheafify Z.J AddCommGrpCat.{w''}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{w''}]
-  (f : RingedToposHom X Y) (g : RingedToposHom Y Z)
+  (f : AlgebraicGeometry.RingedToposHom X Y) (g : AlgebraicGeometry.RingedToposHom Y Z)
 
 /-- **Isomorphic degreewise pullbacks have isomorphic derived pullbacks.**  An isomorphism
 `φ^* ≅ ψ^*` between the pullbacks of modules along two morphisms of ringed topoi `X ⟶ Y` induces
 `Lφ^* ≅ Lψ^*`, by the universal property of the two left derived functors.  This is how a
 2-isomorphism of morphisms of ringed topoi acts on derived pullbacks. -/
-def derivedPullbackIsoOfPullbackModulesIso {φ ψ : RingedToposHom X Y}
+def derivedPullbackIsoOfPullbackModulesIso {φ ψ : AlgebraicGeometry.RingedToposHom X Y}
     [(pullbackOnHomotopy φ).HasLeftDerivedFunctor (quasiIsoTarget (Y := Y))]
     [(pullbackOnHomotopy ψ).HasLeftDerivedFunctor (quasiIsoTarget (Y := Y))]
     (e : φ.toModulesHom.pullbackModules ≅ ψ.toModulesHom.pullbackModules) :
@@ -73,7 +73,7 @@ def derivedPullbackIsoOfPullbackModulesIso {φ ψ : RingedToposHom X Y}
 
 /-- The isomorphism `derivedPullbackIsoOfPullbackModulesIso` is compatible with the two
 comparisons of Stacks 06YY and with `e`, which characterizes it. -/
-theorem derivedPullbackIsoOfPullbackModulesIso_hom_app {φ ψ : RingedToposHom X Y}
+theorem derivedPullbackIsoOfPullbackModulesIso_hom_app {φ ψ : AlgebraicGeometry.RingedToposHom X Y}
     [(pullbackOnHomotopy φ).HasLeftDerivedFunctor (quasiIsoTarget (Y := Y))]
     [(pullbackOnHomotopy ψ).HasLeftDerivedFunctor (quasiIsoTarget (Y := Y))]
     (e : φ.toModulesHom.pullbackModules ≅ ψ.toModulesHom.pullbackModules)
@@ -103,7 +103,7 @@ compositor.**  For a morphism of ringed topoi `h : X ⟶ Z` and an isomorphism
 followed by the action of `e` and by the comparison `Lh^* ⟶ h^*` is the comparison for `Lg^*`,
 then the one for `Lf^*`, then `Q` of the underived compositor followed by `e`. -/
 theorem derivedPullbackCompComparison_app_comp_isoOfPullbackModulesIso_comparison_app
-    {h : RingedToposHom X Z}
+    {h : AlgebraicGeometry.RingedToposHom X Z}
     [(pullbackOnHomotopy h).HasLeftDerivedFunctor (quasiIsoTarget (Y := Z))]
     (e : (g.comp f).toModulesHom.pullbackModules ≅ h.toModulesHom.pullbackModules)
     (K : HomotopyCategory

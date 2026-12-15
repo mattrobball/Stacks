@@ -44,18 +44,18 @@ variable {k : Type u} [Field k]
 /-- The degree of the sheaf of differentials of a smooth proper curve over `k` is `2g - 2`
 ([Stacks, Tag 0C1A]). -/
 private theorem invertibleCurveDegree_relativeDifferentials_eq {k : Type u} [Field k]
-    [IsAlgClosed k] {Y : Scheme.{u}} (q : Y ⟶ Spec (.of k)) [IsCurve k q] [Smooth q]
+    [IsAlgClosed k] {Y : Scheme.{u}} (q : Y ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k q] [Smooth q]
     [IsProper q] :
-    invertibleCurveDegree k q (topologicalKrullDim_le_one_of_isCurve q)
-      (Scheme.Hom.relativeDifferentials q) = 2 * (genus q : ℤ) - 2 := by
-  have : IsProperVariety k q := ⟨⟩
+    AlgebraicGeometry.invertibleCurveDegree k q (topologicalKrullDim_le_one_of_isCurve q)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) = 2 * (AlgebraicGeometry.genus q : ℤ) - 2 := by
+  have : AlgebraicGeometry.IsProperVariety k q := ⟨⟩
   have : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop) :=
     (ConcreteCategory.isIso_iff_bijective _).mpr
       (Stacks.AlgebraicGeometry.UnitsNormalProper.bijective_structMap k q)
   let := AlgebraicGeometry.smoothOfRelativeDimension_one_of_isCurve k q
-  let := Scheme.Hom.isFiniteLocallyFreeOfRank_one_relativeDifferentials q
-  rw [invertibleCurveDegree_eq_curveDegree]
-  exact curveDegree_relativeDifferentials_eq_two_mul_genus_sub_two q
+  let := AlgebraicGeometry.Scheme.Hom.isFiniteLocallyFreeOfRank_one_relativeDifferentials q
+  rw [AlgebraicGeometry.invertibleCurveDegree_eq_curveDegree]
+  exact AlgebraicGeometry.curveDegree_relativeDifferentials_eq_two_mul_genus_sub_two q
 
 /-- **[Stacks, Tag 0E67]**: let `X` be a smooth proper curve of genus `g` over an algebraically
 closed field `k` (a curve is integral, so connected). If `g ≥ 2` then `Der_k(𝒪_X, 𝒪_X) = 0`; if
@@ -63,12 +63,12 @@ closed field `k` (a curve is integral, so connected). If `g ≥ 2` then `Der_k(�
 most two closed points. -/
 @[stacks 0E67]
 theorem SheafDerivation.smoothCurve_genus_cases [IsAlgClosed k] (X : Scheme.{u})
-    [X.Over (Spec (.of k))] [IsCurve k (X ↘ Spec (.of k))] [Smooth (X ↘ Spec (.of k))]
+    [X.Over (Spec (.of k))] [AlgebraicGeometry.IsCurve k (X ↘ Spec (.of k))] [Smooth (X ↘ Spec (.of k))]
     [IsProper (X ↘ Spec (.of k))] :
-    (2 ≤ genus (X ↘ Spec (.of k)) → ∀ D : SheafDerivation k X, D = 0) ∧
-    (genus (X ↘ Spec (.of k)) = 1 → ∀ D : SheafDerivation k X, D ≠ 0 →
+    (2 ≤ AlgebraicGeometry.genus (X ↘ Spec (.of k)) → ∀ D : SheafDerivation k X, D = 0) ∧
+    (AlgebraicGeometry.genus (X ↘ Spec (.of k)) = 1 → ∀ D : SheafDerivation k X, D ≠ 0 →
       ∀ (x : X) (hx : IsClosed ({x} : Set X)), ¬ D.Fixes x hx) ∧
-    (genus (X ↘ Spec (.of k)) = 0 → ∀ D : SheafDerivation k X, D ≠ 0 →
+    (AlgebraicGeometry.genus (X ↘ Spec (.of k)) = 0 → ∀ D : SheafDerivation k X, D ≠ 0 →
       {x : X | ∃ hx : IsClosed ({x} : Set X), D.Fixes x hx}.encard ≤ 2) := by
   have hdeg := invertibleCurveDegree_relativeDifferentials_eq (k := k) (X ↘ Spec (.of k))
   refine ⟨fun hg D => ?_, fun hg D hD x hx hfix => ?_, fun hg D hD => ?_⟩
@@ -94,51 +94,51 @@ no rational bridges. Then `Der_k(𝒪_X, 𝒪_X) = 0`. -/
 theorem SheafDerivation.eq_zero_of_hasAtWorstNodalSingularities (k : Type u) [Field k]
     [IsAlgClosed k] (X : Scheme.{u}) [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))]
     [ConnectedSpace X] (hdim : topologicalKrullDim X = 1)
-    (hnodal : HasAtWorstNodalSingularities k X) (hg : 2 ≤ genus (X ↘ Spec (.of k)))
-    (htail : ∀ C : X.IdealSheafData, ¬ IsRationalTail k X C)
-    (hbridge : ∀ C : X.IdealSheafData, ¬ IsRationalBridge k X C) (D : SheafDerivation k X) :
+    (hnodal : HasAtWorstNodalSingularities k X) (hg : 2 ≤ AlgebraicGeometry.genus (X ↘ Spec (.of k)))
+    (htail : ∀ C : X.IdealSheafData, ¬ AlgebraicGeometry.IsRationalTail k X C)
+    (hbridge : ∀ C : X.IdealSheafData, ¬ AlgebraicGeometry.IsRationalBridge k X C) (D : SheafDerivation k X) :
     D = 0 := by
-  have : IsReduced X := isReduced_of_hasAtWorstNodalSingularities k X hnodal
+  have : AlgebraicGeometry.IsReduced X := isReduced_of_hasAtWorstNodalSingularities k X hnodal
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian (X ↘ Spec (.of k))
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace (X ↘ Spec (.of k))
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   have hequi : TopologicalSpace.Equidimensional X :=
-    equidimensional_of_connectedSpace_of_topologicalKrullDim_eq_one hdim
+    AlgebraicGeometry.equidimensional_of_connectedSpace_of_topologicalKrullDim_eq_one hdim
   obtain ⟨e, he, h⟩ := exists_restrictOpens_fixes_and_eq_zero (k := k) hdim hnodal
   obtain ⟨D', hfix, hzero⟩ := h D
   refine hzero fun Z => ?_
   by_contra hE
   set fC := componentStructure (k := k) Z
-  have : IsCurve k fC := isCurve_componentStructure hequi hdim Z
-  have hstr : (Limits.Sigma.ι _ Z ≫ e.hom) ≫ normalizationOverField k (X ↘ Spec (.of k)) ≫
-      (X ↘ Spec (.of k)) = normalizationOverField k fC ≫ fC := by
-    rw [show (Limits.Sigma.ι _ Z ≫ e.hom) ≫ normalizationOverField k (X ↘ Spec (.of k)) ≫
-        (X ↘ Spec (.of k)) = (Limits.Sigma.ι _ Z ≫ (e.hom ≫ normalizationOverField k
+  have : AlgebraicGeometry.IsCurve k fC := isCurve_componentStructure hequi hdim Z
+  have hstr : (Limits.Sigma.ι _ Z ≫ e.hom) ≫ AlgebraicGeometry.normalizationOverField k (X ↘ Spec (.of k)) ≫
+      (X ↘ Spec (.of k)) = AlgebraicGeometry.normalizationOverField k fC ≫ fC := by
+    rw [show (Limits.Sigma.ι _ Z ≫ e.hom) ≫ AlgebraicGeometry.normalizationOverField k (X ↘ Spec (.of k)) ≫
+        (X ↘ Spec (.of k)) = (Limits.Sigma.ι _ Z ≫ (e.hom ≫ AlgebraicGeometry.normalizationOverField k
           (X ↘ Spec (.of k)))) ≫ (X ↘ Spec (.of k)) by simp only [Category.assoc], he,
       Limits.Sigma.ι_comp_desc, Category.assoc]
-  have hC : IsCurve k (normalizationOverField k fC ≫ fC) :=
-    isCurve_normalizationOverField_comp k fC
-  have hS : Smooth (normalizationOverField k fC ≫ fC) :=
+  have hC : AlgebraicGeometry.IsCurve k (AlgebraicGeometry.normalizationOverField k fC ≫ fC) :=
+    AlgebraicGeometry.isCurve_normalizationOverField_comp k fC
+  have hS : Smooth (AlgebraicGeometry.normalizationOverField k fC ≫ fC) :=
     smooth_normalizationOverField_of_isCurve fC
-  have hP : IsProper (normalizationOverField k fC ≫ fC) :=
-    isProper_normalizationOverField_comp k fC
+  have hP : IsProper (AlgebraicGeometry.normalizationOverField k fC ≫ fC) :=
+    AlgebraicGeometry.isProper_normalizationOverField_comp k fC
   have hK := three_le_two_mul_genus_add_encard_nodePoints hdim hnodal hg htail hbridge Z
-  have : IsCurve k ((Limits.Sigma.ι _ Z ≫ e.hom) ≫ normalizationOverField k (X ↘ Spec (.of k)) ≫
+  have : AlgebraicGeometry.IsCurve k ((Limits.Sigma.ι _ Z ≫ e.hom) ≫ AlgebraicGeometry.normalizationOverField k (X ↘ Spec (.of k)) ≫
       (X ↘ Spec (.of k))) := hstr ▸ hC
-  have : Smooth ((Limits.Sigma.ι _ Z ≫ e.hom) ≫ normalizationOverField k (X ↘ Spec (.of k)) ≫
+  have : Smooth ((Limits.Sigma.ι _ Z ≫ e.hom) ≫ AlgebraicGeometry.normalizationOverField k (X ↘ Spec (.of k)) ≫
       (X ↘ Spec (.of k))) := hstr ▸ hS
-  have : IsProper ((Limits.Sigma.ι _ Z ≫ e.hom) ≫ normalizationOverField k (X ↘ Spec (.of k)) ≫
+  have : IsProper ((Limits.Sigma.ι _ Z ≫ e.hom) ≫ AlgebraicGeometry.normalizationOverField k (X ↘ Spec (.of k)) ≫
       (X ↘ Spec (.of k))) := hstr ▸ hP
   have hdeg := invertibleCurveDegree_relativeDifferentials_eq (k := k)
-    ((Limits.Sigma.ι _ Z ≫ e.hom) ≫ normalizationOverField k (X ↘ Spec (.of k)) ≫
+    ((Limits.Sigma.ι _ Z ≫ e.hom) ≫ AlgebraicGeometry.normalizationOverField k (X ↘ Spec (.of k)) ≫
       (X ↘ Spec (.of k)))
-  rw [congrArg genus hstr] at hdeg
+  rw [congrArg AlgebraicGeometry.genus hstr] at hdeg
   obtain ⟨h0, h1⟩ := SheafDerivationOf.encard_setOf_fixes_le _ hE
   rw [hdeg] at h0 h1
   have hT : (nodePoints (k := k) Z).encard ≤
-      ((-(2 * (genus (normalizationOverField k fC ≫ fC) : ℤ) - 2)).toNat : ℕ∞) :=
+      ((-(2 * (AlgebraicGeometry.genus (AlgebraicGeometry.normalizationOverField k fC ≫ fC) : ℤ) - 2)).toNat : ℕ∞) :=
     le_trans (Set.encard_le_encard fun z hz => hfix Z z hz) h1
-  generalize genus (normalizationOverField k fC ≫ fC) = gN at hK hT h0
+  generalize AlgebraicGeometry.genus (AlgebraicGeometry.normalizationOverField k fC ≫ fC) = gN at hK hT h0
   have hg1 : gN ≤ 1 := by omega
   interval_cases gN
   · have : (nodePoints (k := k) Z).encard ≤ 2 := by simpa using hT

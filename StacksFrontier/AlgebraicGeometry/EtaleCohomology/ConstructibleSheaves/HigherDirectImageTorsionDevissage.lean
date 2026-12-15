@@ -30,10 +30,10 @@ universe u r
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
-variable (B : BigEtaleSite.{u}) {X S : B.Scheme} (f : X.obj ⟶ S.obj) (Λ : Type r) [CommRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X S : B.Scheme} (f : X.obj ⟶ S.obj) (Λ : Type r) [CommRing Λ]
   [IsNoetherianRing Λ]
 
 omit [IsNoetherianRing Λ] in
@@ -75,7 +75,7 @@ theorem isConstructibleEtaleModule_rightDerived_constantSheaf_of_nsmul_eq_zero
   obtain ⟨ℓ, hℓ, n', rfl⟩ : ∃ ℓ, ℓ.Prime ∧ ∃ n', n = ℓ * n' :=
     ⟨n.minFac, Nat.minFac_prime h1, n / n.minFac, (Nat.mul_div_cancel' (Nat.minFac_dvd n)).symm⟩
   let φ : M ⟶ M := ModuleCat.ofHom (ℓ • LinearMap.id)
-  have : IsNoetherian Λ M := isNoetherian_of_isNoetherianRing_of_finite Λ M
+  have : _root_.IsNoetherian Λ M := isNoetherian_of_isNoetherianRing_of_finite Λ M
   let T : ShortComplex (ModuleCat.{max (u + 1) r} Λ) := ShortComplex.mk (kernel.ι φ)
     (cokernel.π (kernel.ι φ)) (cokernel.condition _)
   have hT : T.ShortExact := ShortComplex.ShortExact.mk' (ShortComplex.exact_of_g_is_cokernel _

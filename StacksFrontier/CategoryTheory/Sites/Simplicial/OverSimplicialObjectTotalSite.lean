@@ -96,15 +96,17 @@ site `(C/U)_total` on the nose.
 * [Stacks Project, Section 09X8](https://stacks.math.columbia.edu/tag/09X8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v₁ v₂ u₁ u₂ u
 
 namespace CategoryTheory
 
 namespace Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- Transposing a morphism precomposed with a natural transformation of left adjoints is
 transposing it and postcomposing with the conjugate transformation of right adjoints. -/
@@ -120,6 +122,7 @@ theorem homEquiv_conjugateEquiv {A : Type u₁} [Category.{v₁} A] {B : Type u�
 end Adjunction
 
 namespace Over
+open scoped _root_.CategoryTheory.Over
 
 variable {C : Type u} [SmallCategory C] [HasPullbacks C]
 
@@ -545,8 +548,8 @@ theorem augmentationApp_naturality {m n : SimplexCategoryᵒᵖ} (α : m ⟶ n) 
 morphism of sites `a_0 : C/U_0 → C/X`. This is Stacks 09W9 applied to `a_0`. -/
 @[stacks 09WL "part (3), a_0 is a morphism of sites"]
 theorem isMorphismOfSites_augmentationPullback :
-    (Over.pullback (augmentationApp U a (op (SimplexCategory.mk 0)))).IsMorphismOfSites
-      (J.over X) (J.over (U.obj (op (SimplexCategory.mk 0)))) :=
+    (Functor.IsMorphismOfSites (Over.pullback (augmentationApp U a (op (SimplexCategory.mk 0))))
+      (J.over X) (J.over (U.obj (op (SimplexCategory.mk 0))))) :=
   StacksRelocalization.isMorphismOfSites_overPullback J _
 
 /-- Base change along `a_n` followed by base change along `f_φ` is base change along `a_m`, by
@@ -735,3 +738,4 @@ end SimplicialOver
 end CategoryTheory
 
 end
+end Stacks

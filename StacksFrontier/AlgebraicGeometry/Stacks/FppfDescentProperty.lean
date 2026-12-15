@@ -77,24 +77,26 @@ more general than pinning it to the site's universe.
 * [Stacks Project, Tag 0DN6](https://stacks.math.columbia.edu/tag/0DN6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Bicategory
 open CategoryTheory.CatFiberedInGroupoids
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Two 2-fibre products of the same cospan are related by a comparison that is an equivalence. -/
 private theorem exists_preHom_isEquivalence
-    {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    {f : 𝒳 ⟶ 𝒵} {g : 𝒴 ⟶ 𝒵} {P Q : Bicategory.TwoCommSq f g}
-    (hP : Bicategory.IsTwoFibreProduct P) (hQ : Bicategory.IsTwoFibreProduct Q) :
-    ∃ c : Bicategory.TwoCommSq.PreHom P Q, (CatFiberedInGroupoids.homFunctor c.hom).IsEquivalence :=
-  ⟨Quotient.out (hQ.from P), Bicategory.isEquivalence_of_isTwoFibreProduct hP hQ _⟩
+    {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {f : 𝒳 ⟶ 𝒵} {g : 𝒴 ⟶ 𝒵} {P Q : CategoryTheory.Bicategory.TwoCommSq f g}
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q) :
+    ∃ c : CategoryTheory.Bicategory.TwoCommSq.PreHom P Q, (homFunctor c.hom).IsEquivalence :=
+  ⟨Quotient.out (hQ.from P), CategoryTheory.Bicategory.isEquivalence_of_isTwoFibreProduct hP hQ _⟩
 
 /-- Let `q : 𝒳₀ ⟶ 𝒴₀` satisfy the universal smooth-diagram condition for `P`, let `Q` be a
 2-fibre product of a smooth `bb : Vv ⟶ 𝒴₀` from an algebraic space with `q`, and let
@@ -102,14 +104,14 @@ private theorem exists_preHom_isEquivalence
 spaces representing `cc ≫ Q.fst` has `P`. -/
 theorem prop_representingMap_fst_of_smooth_comparison
     (P : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u))
-    {𝒳₀ 𝒴₀ : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳₀ 𝒴₀ : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (q : 𝒳₀ ⟶ 𝒴₀)
     (hevery : HasPropertyOnEverySmoothDiagram B S hS P q)
     (Vv Ww : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hVv : IsAlgebraicSpace B S hS Vv) (hWw : IsAlgebraicSpace B S hS Ww)
     (bb : fibredCategory B S hS Vv ⟶ 𝒴₀)
     (hbb : IsRelativelySmooth.{u, u, u + 1} B S hS bb)
-    (Q : Bicategory.TwoCommSq bb q) (hQ : Bicategory.IsTwoFibreProduct Q)
+    (Q : CategoryTheory.Bicategory.TwoCommSq bb q) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (cc : fibredCategory B S hS Ww ⟶ Q.pt)
     (hcc : IsRelativelySmooth.{u, u, u + 1} B S hS cc) :
     P (representingMap B S hS (fibredCategory B S hS Ww) (fibredCategory B S hS Vv) Ww Vv
@@ -120,7 +122,7 @@ theorem prop_representingMap_fst_of_smooth_comparison
     (StacksRepresentableCFG.EquivalenceOver.refl _) (cc ≫ Q.fst)
   have hQsnd : IsRelativelySmooth.{u, u, u + 1} B S hS Q.snd :=
     isRelativelySmooth_baseChange.{u, u, u + 1} B S hS (fibredCategory B S hS Vv) 𝒴₀ 𝒳₀ bb q
-      Q.swap (Bicategory.isTwoFibreProduct_swap hQ) hbb
+      Q.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ) hbb
   obtain ⟨e, hee, -⟩ := existsUnique_twoIso_of_representingMap_eq B S hS
     (fibredCategory B S hS Ww) (fibredCategory B S hS Vv) Ww Vv
     (StacksRepresentableCFG.EquivalenceOver.refl _)
@@ -131,7 +133,7 @@ theorem prop_representingMap_fst_of_smooth_comparison
   let η : (associatedMap B S hS hTop).val ≫ bb ≅ (cc ≫ Q.snd) ≫ q :=
     Bicategory.whiskerRightIso eIso bb ≪≫ Bicategory.associator cc Q.fst bb ≪≫
       Bicategory.whiskerLeftIso cc Q.iso ≪≫ (Bicategory.associator cc Q.snd q).symm
-  let k₁ : Bicategory.TwoCommSq.PreHom
+  let k₁ : CategoryTheory.Bicategory.TwoCommSq.PreHom
       (diagramCone B S hS q (cc ≫ Q.snd) bb hTop η) Q :=
     { hom := cc
       isoFst := eIso
@@ -151,7 +153,7 @@ smooth-diagram condition for `P`, and let `(U, V, a, b, h, η)` be a smooth diag
 `W₀ ⟶ V'` representing the first projection of that 2-fibre product has `P`. -/
 theorem prop_representingMap_fst_of_hasPropertyOnEverySmoothDiagram
     (P : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u))
-    {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴)
     (hevery : HasPropertyOnEverySmoothDiagram B S hS P (twoFibreProductSquare.{u, u, u + 1, u + 1} f
         g).snd)
@@ -159,8 +161,8 @@ theorem prop_representingMap_fst_of_hasPropertyOnEverySmoothDiagram
     (a : fibredCategory B S hS U ⟶ 𝒳) (b : fibredCategory B S hS V ⟶ 𝒴)
     (h : U ⟶ V)
     (η : (associatedMap B S hS h).val ≫ b ≅ a ≫ f)
-    (hcomp : ∀ (Q : Bicategory.TwoCommSq b f) (_hQ : Bicategory.IsTwoFibreProduct Q)
-      (k : Bicategory.TwoCommSq.PreHom (diagramCone B S hS f a b h η) Q),
+    (hcomp : ∀ (Q : CategoryTheory.Bicategory.TwoCommSq b f) (_hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
+      (k : CategoryTheory.Bicategory.TwoCommSq.PreHom (diagramCone B S hS f a b h η) Q),
         IsRelativelySmooth.{u, u, u + 1} B S hS k.hom)
     (V' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hV' : IsAlgebraicSpace B S hS V')
     (bV' : fibredCategory B S hS V' ⟶ 𝒵)
@@ -170,7 +172,7 @@ theorem prop_representingMap_fst_of_hasPropertyOnEverySmoothDiagram
     (W₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hW₀ : IsAlgebraicSpace B S hS W₀)
     (eW₀ : StacksRepresentableCFG.EquivalenceOver (twoFibreProductSquare.{u, u, u + 1, u + 1} pm
         (associatedMap B S hS h).val).pt.val.p
-      (presheafOfCategories (W₀ ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (W₀ ⋙ typeToCat)).p) :
     P (representingMap B S hS (twoFibreProductSquare.{u, u, u + 1, u + 1} pm (associatedMap B S hS
         h).val).pt (fibredCategory B S hS V') W₀ V' eW₀
         (StacksRepresentableCFG.EquivalenceOver.refl _) (twoFibreProductSquare.{u, u, u + 1, u + 1}
@@ -180,10 +182,10 @@ theorem prop_representingMap_fst_of_hasPropertyOnEverySmoothDiagram
   let X := twoFibreProductSquare.{u, u, u + 1, u + 1} pm (associatedMap B S hS h).val
   set G := twoFibreProductSquare.{u, u, u + 1, u + 1}
     (twoFibreProductSquare.{u, u, u + 1, u + 1} f g).snd bV'
-  have hTBsw : Bicategory.IsTwoFibreProduct T.swap :=
-    Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  have hTBsw : CategoryTheory.Bicategory.IsTwoFibreProduct T.swap :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       f b)
-  have k₀ : Bicategory.TwoCommSq.PreHom (diagramCone B S hS f a b h η) T.swap :=
+  have k₀ : CategoryTheory.Bicategory.TwoCommSq.PreHom (diagramCone B S hS f a b h η) T.swap :=
     Quotient.out (hTBsw.from (diagramCone B S hS f a b h η))
   set R := twoFibreProductSquare.{u, u, u + 1, u + 1} T'.snd k₀.hom
   set L := cancelSndSquare.{u, u, u + 1, u + 1} pm T.snd k₀.hom (associatedMap B S hS h).val
@@ -192,17 +194,17 @@ theorem prop_representingMap_fst_of_hasPropertyOnEverySmoothDiagram
     isRelativelySmooth_baseChange.{u, u, u + 1} B S hS (fibredCategory B S hS U) T.pt T'.pt
       k₀.hom T'.snd R (isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} T'.snd k₀.hom)
       (hcomp T.swap hTBsw k₀)
-  have hLL : Bicategory.IsTwoFibreProduct L :=
+  have hLL : CategoryTheory.Bicategory.IsTwoFibreProduct L :=
     isTwoFibreProduct_cancelSndSquare.{u, u, u + 1, u + 1} pm T.snd k₀.hom
       (associatedMap B S hS h).val k₀.isoFst.symm
   obtain ⟨c1, hc1⟩ := exists_preHom_isEquivalence B S hS
     (isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} pm (associatedMap B S hS h).val)
     hLL
   obtain ⟨c2, hc2⟩ := exists_preHom_isEquivalence B S hS
-    (Bicategory.isTwoFibreProduct_swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
       (isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} pm T.snd))
     (isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} T.snd pm)
-  have hC1 : Bicategory.IsTwoFibreProduct
+  have hC1 : CategoryTheory.Bicategory.IsTwoFibreProduct
       (cancelSndSquare.{u, u, u + 1, u + 1} f g bV' (bV' ≫ g) (Iso.refl _)) :=
     isTwoFibreProduct_cancelSndSquare.{u, u, u + 1, u + 1} f g bV' (bV' ≫ g) (Iso.refl _)
   obtain ⟨e12, he12⟩ := exists_preHom_isEquivalence B S hS
@@ -238,7 +240,7 @@ theorem prop_representingMap_fst_of_hasPropertyOnEverySmoothDiagram
   rw [← hfin]
   exact prop_representingMap_fst_of_smooth_comparison B S hS P
     (twoFibreProductSquare.{u, u, u + 1, u + 1} f g).snd hevery V' W₀ hV' hW₀ bV' hbV' G.swap
-    (Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       (twoFibreProductSquare.{u, u, u + 1, u + 1} f g).snd bV')) cU hcU
 
 /-- Let `P` be smooth local on the source-and-target, with fppf local restriction to algebraic
@@ -267,7 +269,7 @@ theorem hasProperty_of_baseChange
         (twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom f.hom)
             (twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom g.hom).swap
             (isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom f.hom)
-        (Bicategory.isTwoFibreProduct_swap
+        (CategoryTheory.Bicategory.isTwoFibreProduct_swap
             (isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom g.hom)) hbase)
   refine (hasPropertyOnEverySmoothDiagram_iff_some.{u, w} B S hS P hP 𝒳.property 𝒴.property
     f.hom).1 ?_
@@ -361,3 +363,4 @@ theorem hasProperty_of_baseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

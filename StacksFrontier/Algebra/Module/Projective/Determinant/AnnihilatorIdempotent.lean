@@ -35,6 +35,7 @@ the exterior algebra with the rank-stratum summand of the determinant line, on w
 * [Stacks Project, Tag 0FJA](https://stacks.math.columbia.edu/tag/0FJA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -59,3 +60,4 @@ theorem rankIdempotent_smul_eq_self_of_mem_annihilatorPart [Module.Finite R M]
 end ProjectiveDeterminant
 
 end
+end Stacks

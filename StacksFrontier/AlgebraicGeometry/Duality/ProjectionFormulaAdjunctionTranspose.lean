@@ -63,10 +63,10 @@ theorem eq_adjunctionTensorMap_of_map_comp_counit (G : D) (H : C)
     (φ : A.obj (R.obj G, H) ⟶ R.obj (B.obj (G, L.obj H)))
     (hφ : L.map φ ≫ adj.counit.app (B.obj (G, L.obj H)) =
       α.app (R.obj G, H) ≫ B.map (adj.counit.app G ×ₘ 𝟙 (L.obj H))) :
-    adjunctionTensorMap adj A B α G H = φ := by
+    CategoryTheory.adjunctionTensorMap adj A B α G H = φ := by
   apply (adj.homEquiv (A.obj (R.obj G, H)) (B.obj (G, L.obj H))).symm.injective
   rw [Adjunction.homEquiv_counit, Adjunction.homEquiv_counit, hφ,
-    map_adjunctionTensorMap_comp_counit]
+    CategoryTheory.map_adjunctionTensorMap_comp_counit]
 
 end Stacks.AlgebraicGeometry.ProjectionFormula
 

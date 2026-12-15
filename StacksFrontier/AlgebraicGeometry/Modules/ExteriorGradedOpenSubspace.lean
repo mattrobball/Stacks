@@ -81,14 +81,14 @@ end Stacks.CategoryTheory
 namespace SheafOfModules
 
 /-- Reassociation of a threefold composite under postcomposition. -/
-private theorem compAssocThree {C : Type*} [Category C] {A₀ A₁ A₂ A₃ A₄ : C} (a : A₀ ⟶ A₁)
+private theorem _root_.Stacks.SheafOfModules.compAssocThree {C : Type*} [Category C] {A₀ A₁ A₂ A₃ A₄ : C} (a : A₀ ⟶ A₁)
     (b : A₁ ⟶ A₂) (c : A₂ ⟶ A₃) (i : A₃ ⟶ A₄) :
     (a ≫ b ≫ c) ≫ i = a ≫ b ≫ c ≫ i :=
   Eq.trans (Category.assoc a (b ≫ c) i)
     (congrArg (fun z => a ≫ z) (Category.assoc b c i))
 
 /-- Reassociation of a fourfold composite under postcomposition. -/
-private theorem compAssocFour {C : Type*} [Category C] {A₀ A₁ A₂ A₃ A₄ A₅ : C} (a : A₀ ⟶ A₁)
+private theorem _root_.Stacks.SheafOfModules.compAssocFour {C : Type*} [Category C] {A₀ A₁ A₂ A₃ A₄ A₅ : C} (a : A₀ ⟶ A₁)
     (b : A₁ ⟶ A₂) (c : A₂ ⟶ A₃) (d : A₃ ⟶ A₄) (i : A₄ ⟶ A₅) :
     (a ≫ b ≫ c ≫ d) ≫ i = a ≫ b ≫ c ≫ d ≫ i :=
   Eq.trans (Category.assoc a (b ≫ c ≫ d) i)
@@ -99,19 +99,19 @@ private theorem compAssocFour {C : Type*} [Category C] {A₀ A₁ A₂ A₃ A₄
 section GradedHom
 
 variable {X : RingedSpace.{u, u}} (U : Opens X.carrier)
-  {F H : SheafOfModules.{u} (structureSheafRing X)}
-  (AF : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology X.carrier) F)
-  (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology X.carrier) H)
+  {F H : SheafOfModules.{u} (Stacks.structureSheafRing X)}
+  (AF : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology X.carrier) F)
+  (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology X.carrier) H)
   (iF : F ⟶ H) (k m : ℕ)
 
 /-- `SheafOfModules.exteriorGradedHom` unfolded: the wedge-product morphism onto `⋀ⁿH`, the
 transport of the total degree from `k + (1 + m)` to `k + 1 + m`, and the projection onto the
 quotient by the `(k+1)`-st step of the wedge filtration. -/
-private theorem exteriorGradedHomUnfold :
-    exteriorGradedHom AF A iF k m =
-      prodWedgeHom AF A A iF (𝟙 H) k (1 + m) ≫
+private theorem _root_.Stacks.SheafOfModules.exteriorGradedHomUnfold :
+    Stacks.SheafOfModules.exteriorGradedHom AF A iF k m =
+      Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) k (1 + m) ≫
         (eqToHom (congrArg A.exterior.piece (add_assoc (k : ℤ) (1 : ℤ) (m : ℤ)).symm) ≫
-          cokernel.π (prodWedgeHom AF A A iF (𝟙 H) (k + 1) m)) :=
+          cokernel.π (Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) (k + 1) m)) :=
   rfl
 
 /-- **The canonical morphism `⋀^kF ⊗ ⋀^{1+m}H ⟶ ⋀ⁿH/F^{k+1}⋀ⁿH` crosses restriction to an open
@@ -120,49 +120,49 @@ restriction of `SheafOfModules.exteriorGradedHom` is the tensor product of the r
 the two functorial maps on exterior powers, the multiplication of the restricted exterior algebra
 of `H`, and then the restrictions of the transport of the total degree and of the cokernel
 projection. -/
-theorem openSubspaceTensorBifunctorIso_inv_comp_map_exteriorGradedHom :
-    (openSubspaceTensorBifunctorIso U (AF.exteriorPower k) (A.exteriorPower (1 + m))).inv ≫
-        (openSubspaceRestriction U).map (exteriorGradedHom AF A iF k m) =
+theorem _root_.Stacks.SheafOfModules.openSubspaceTensorBifunctorIso_inv_comp_map_exteriorGradedHom :
+    (Stacks.SheafOfModules.openSubspaceTensorBifunctorIso U (AF.exteriorPower k) (A.exteriorPower (1 + m))).inv ≫
+        (Stacks.SheafOfModules.openSubspaceRestriction U).map (Stacks.SheafOfModules.exteriorGradedHom AF A iF k m) =
       (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
           (restrictToOpen X U).sheaf)).map
-          (((openSubspaceRestriction U).map
+          (((Stacks.SheafOfModules.openSubspaceRestriction U).map
               (AF.exterior_isExteriorAlgebra.pieceMap A.exterior_isExteriorAlgebra iF (k : ℤ)),
-            (openSubspaceRestriction U).map
+            (Stacks.SheafOfModules.openSubspaceRestriction U).map
               (A.exterior_isExteriorAlgebra.pieceMap A.exterior_isExteriorAlgebra (𝟙 H)
                 ((1 + m : ℕ) : ℤ))) :
-            ((openSubspaceRestriction U).obj (AF.exteriorPower k),
-                (openSubspaceRestriction U).obj (A.exteriorPower (1 + m))) ⟶
-              ((openSubspaceRestriction U).obj (A.exteriorPower k),
-                (openSubspaceRestriction U).obj (A.exteriorPower (1 + m)))) ≫
-        GradedAlgebra.mulSheaf (Osharp := (restrictToOpen X U).sheaf)
-            (openSubspaceAlg A.exterior U) (k : ℤ) ((1 + m : ℕ) : ℤ) ≫
-          (openSubspaceRestriction U).map
+            ((Stacks.SheafOfModules.openSubspaceRestriction U).obj (AF.exteriorPower k),
+                (Stacks.SheafOfModules.openSubspaceRestriction U).obj (A.exteriorPower (1 + m))) ⟶
+              ((Stacks.SheafOfModules.openSubspaceRestriction U).obj (A.exteriorPower k),
+                (Stacks.SheafOfModules.openSubspaceRestriction U).obj (A.exteriorPower (1 + m)))) ≫
+        Stacks.SheafOfModules.GradedAlgebra.mulSheaf (Osharp := (restrictToOpen X U).sheaf)
+            (Stacks.SheafOfModules.openSubspaceAlg A.exterior U) (k : ℤ) ((1 + m : ℕ) : ℤ) ≫
+          (Stacks.SheafOfModules.openSubspaceRestriction U).map
               (eqToHom (congrArg A.exterior.piece (add_assoc (k : ℤ) (1 : ℤ) (m : ℤ)).symm)) ≫
-            (openSubspaceRestriction U).map
-              (cokernel.π (prodWedgeHom AF A A iF (𝟙 H) (k + 1) m)) :=
+            (Stacks.SheafOfModules.openSubspaceRestriction U).map
+              (cokernel.π (Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) (k + 1) m)) :=
   Eq.trans
-    (congrArg (fun z => (openSubspaceTensorBifunctorIso U (AF.exteriorPower k)
-        (A.exteriorPower (1 + m))).inv ≫ (openSubspaceRestriction U).map z)
-      (exteriorGradedHomUnfold AF A iF k m))
+    (congrArg (fun z => (Stacks.SheafOfModules.openSubspaceTensorBifunctorIso U (AF.exteriorPower k)
+        (A.exteriorPower (1 + m))).inv ≫ (Stacks.SheafOfModules.openSubspaceRestriction U).map z)
+      (Stacks.SheafOfModules.exteriorGradedHomUnfold AF A iF k m))
     (Eq.trans
-      (congrArg (fun z => (openSubspaceTensorBifunctorIso U (AF.exteriorPower k)
+      (congrArg (fun z => (Stacks.SheafOfModules.openSubspaceTensorBifunctorIso U (AF.exteriorPower k)
           (A.exteriorPower (1 + m))).inv ≫ z)
         (Eq.trans
-          ((openSubspaceRestriction U).map_comp (prodWedgeHom AF A A iF (𝟙 H) k (1 + m))
+          ((Stacks.SheafOfModules.openSubspaceRestriction U).map_comp (Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) k (1 + m))
             (eqToHom (congrArg A.exterior.piece (add_assoc (k : ℤ) (1 : ℤ) (m : ℤ)).symm) ≫
-              cokernel.π (prodWedgeHom AF A A iF (𝟙 H) (k + 1) m)))
-          (congrArg (fun z => (openSubspaceRestriction U).map
-              (prodWedgeHom AF A A iF (𝟙 H) k (1 + m)) ≫ z)
-            ((openSubspaceRestriction U).map_comp
+              cokernel.π (Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) (k + 1) m)))
+          (congrArg (fun z => (Stacks.SheafOfModules.openSubspaceRestriction U).map
+              (Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) k (1 + m)) ≫ z)
+            ((Stacks.SheafOfModules.openSubspaceRestriction U).map_comp
               (eqToHom (congrArg A.exterior.piece (add_assoc (k : ℤ) (1 : ℤ) (m : ℤ)).symm))
-              (cokernel.π (prodWedgeHom AF A A iF (𝟙 H) (k + 1) m))))))
+              (cokernel.π (Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) (k + 1) m))))))
       (Eq.trans (Category.assoc _ _ _).symm
         (Eq.trans
-          (congrArg (fun z => z ≫ (openSubspaceRestriction U).map
+          (congrArg (fun z => z ≫ (Stacks.SheafOfModules.openSubspaceRestriction U).map
                 (eqToHom (congrArg A.exterior.piece (add_assoc (k : ℤ) (1 : ℤ) (m : ℤ)).symm)) ≫
-              (openSubspaceRestriction U).map
-                (cokernel.π (prodWedgeHom AF A A iF (𝟙 H) (k + 1) m)))
-            (openSubspaceTensorBifunctorIso_inv_comp_map_prodWedgeHom U AF A A iF (𝟙 H) k
+              (Stacks.SheafOfModules.openSubspaceRestriction U).map
+                (cokernel.π (Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) (k + 1) m)))
+            (Stacks.SheafOfModules.openSubspaceTensorBifunctorIso_inv_comp_map_prodWedgeHom U AF A A iF (𝟙 H) k
               (1 + m)))
           (Category.assoc _ _ _))))
 
@@ -172,107 +172,107 @@ target read on `U` too.** Postcomposed with the comparison
 `CategoryTheory.Limits.PreservesCokernel.iso` of the restricted cokernel with the cokernel formed
 on `U`, the restriction of `SheafOfModules.exteriorGradedHom` ends with the projection of the
 cokernel formed on `U`, and nothing but the restricted exterior algebra of `H` is left over `X`. -/
-theorem openSubspaceTensorBifunctorIso_inv_comp_map_exteriorGradedHom_comp_cokernelIso :
-    (openSubspaceTensorBifunctorIso U (AF.exteriorPower k) (A.exteriorPower (1 + m))).inv ≫
-        (openSubspaceRestriction U).map (exteriorGradedHom AF A iF k m) ≫
-          (PreservesCokernel.iso (openSubspaceRestriction U)
-            (prodWedgeHom AF A A iF (𝟙 H) (k + 1) m)).hom =
+theorem _root_.Stacks.SheafOfModules.openSubspaceTensorBifunctorIso_inv_comp_map_exteriorGradedHom_comp_cokernelIso :
+    (Stacks.SheafOfModules.openSubspaceTensorBifunctorIso U (AF.exteriorPower k) (A.exteriorPower (1 + m))).inv ≫
+        (Stacks.SheafOfModules.openSubspaceRestriction U).map (Stacks.SheafOfModules.exteriorGradedHom AF A iF k m) ≫
+          (PreservesCokernel.iso (Stacks.SheafOfModules.openSubspaceRestriction U)
+            (Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) (k + 1) m)).hom =
       (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
           (restrictToOpen X U).sheaf)).map
-          (((openSubspaceRestriction U).map
+          (((Stacks.SheafOfModules.openSubspaceRestriction U).map
               (AF.exterior_isExteriorAlgebra.pieceMap A.exterior_isExteriorAlgebra iF (k : ℤ)),
-            (openSubspaceRestriction U).map
+            (Stacks.SheafOfModules.openSubspaceRestriction U).map
               (A.exterior_isExteriorAlgebra.pieceMap A.exterior_isExteriorAlgebra (𝟙 H)
                 ((1 + m : ℕ) : ℤ))) :
-            ((openSubspaceRestriction U).obj (AF.exteriorPower k),
-                (openSubspaceRestriction U).obj (A.exteriorPower (1 + m))) ⟶
-              ((openSubspaceRestriction U).obj (A.exteriorPower k),
-                (openSubspaceRestriction U).obj (A.exteriorPower (1 + m)))) ≫
-        GradedAlgebra.mulSheaf (Osharp := (restrictToOpen X U).sheaf)
-            (openSubspaceAlg A.exterior U) (k : ℤ) ((1 + m : ℕ) : ℤ) ≫
-          (openSubspaceRestriction U).map
+            ((Stacks.SheafOfModules.openSubspaceRestriction U).obj (AF.exteriorPower k),
+                (Stacks.SheafOfModules.openSubspaceRestriction U).obj (A.exteriorPower (1 + m))) ⟶
+              ((Stacks.SheafOfModules.openSubspaceRestriction U).obj (A.exteriorPower k),
+                (Stacks.SheafOfModules.openSubspaceRestriction U).obj (A.exteriorPower (1 + m)))) ≫
+        Stacks.SheafOfModules.GradedAlgebra.mulSheaf (Osharp := (restrictToOpen X U).sheaf)
+            (Stacks.SheafOfModules.openSubspaceAlg A.exterior U) (k : ℤ) ((1 + m : ℕ) : ℤ) ≫
+          (Stacks.SheafOfModules.openSubspaceRestriction U).map
               (eqToHom (congrArg A.exterior.piece (add_assoc (k : ℤ) (1 : ℤ) (m : ℤ)).symm)) ≫
-            cokernel.π ((openSubspaceRestriction U).map
-              (prodWedgeHom AF A A iF (𝟙 H) (k + 1) m)) :=
+            cokernel.π ((Stacks.SheafOfModules.openSubspaceRestriction U).map
+              (Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) (k + 1) m)) :=
   Eq.trans
     (Category.assoc
-      (openSubspaceTensorBifunctorIso U (AF.exteriorPower k) (A.exteriorPower (1 + m))).inv
-      ((openSubspaceRestriction U).map (exteriorGradedHom AF A iF k m))
-      (PreservesCokernel.iso (openSubspaceRestriction U)
-        (prodWedgeHom AF A A iF (𝟙 H) (k + 1) m)).hom).symm
+      (Stacks.SheafOfModules.openSubspaceTensorBifunctorIso U (AF.exteriorPower k) (A.exteriorPower (1 + m))).inv
+      ((Stacks.SheafOfModules.openSubspaceRestriction U).map (Stacks.SheafOfModules.exteriorGradedHom AF A iF k m))
+      (PreservesCokernel.iso (Stacks.SheafOfModules.openSubspaceRestriction U)
+        (Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) (k + 1) m)).hom).symm
     (Eq.trans
       (congrArg
-        (fun z => z ≫ (PreservesCokernel.iso (openSubspaceRestriction U)
-          (prodWedgeHom AF A A iF (𝟙 H) (k + 1) m)).hom)
-        (openSubspaceTensorBifunctorIso_inv_comp_map_exteriorGradedHom U AF A iF k m))
+        (fun z => z ≫ (PreservesCokernel.iso (Stacks.SheafOfModules.openSubspaceRestriction U)
+          (Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) (k + 1) m)).hom)
+        (Stacks.SheafOfModules.openSubspaceTensorBifunctorIso_inv_comp_map_exteriorGradedHom U AF A iF k m))
       (Eq.trans
-        (compAssocFour _ _ _ _ _)
+        (Stacks.SheafOfModules.compAssocFour _ _ _ _ _)
         (congrArg
           (fun z => (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
               (restrictToOpen X U).sheaf)).map
-              (((openSubspaceRestriction U).map
+              (((Stacks.SheafOfModules.openSubspaceRestriction U).map
                   (AF.exterior_isExteriorAlgebra.pieceMap A.exterior_isExteriorAlgebra iF
                     (k : ℤ)),
-                (openSubspaceRestriction U).map
+                (Stacks.SheafOfModules.openSubspaceRestriction U).map
                   (A.exterior_isExteriorAlgebra.pieceMap A.exterior_isExteriorAlgebra (𝟙 H)
                     ((1 + m : ℕ) : ℤ))) :
-                ((openSubspaceRestriction U).obj (AF.exteriorPower k),
-                    (openSubspaceRestriction U).obj (A.exteriorPower (1 + m))) ⟶
-                  ((openSubspaceRestriction U).obj (A.exteriorPower k),
-                    (openSubspaceRestriction U).obj (A.exteriorPower (1 + m)))) ≫
-            GradedAlgebra.mulSheaf (Osharp := (restrictToOpen X U).sheaf)
-                (openSubspaceAlg A.exterior U) (k : ℤ) ((1 + m : ℕ) : ℤ) ≫
-              (openSubspaceRestriction U).map
+                ((Stacks.SheafOfModules.openSubspaceRestriction U).obj (AF.exteriorPower k),
+                    (Stacks.SheafOfModules.openSubspaceRestriction U).obj (A.exteriorPower (1 + m))) ⟶
+                  ((Stacks.SheafOfModules.openSubspaceRestriction U).obj (A.exteriorPower k),
+                    (Stacks.SheafOfModules.openSubspaceRestriction U).obj (A.exteriorPower (1 + m)))) ≫
+            Stacks.SheafOfModules.GradedAlgebra.mulSheaf (Osharp := (restrictToOpen X U).sheaf)
+                (Stacks.SheafOfModules.openSubspaceAlg A.exterior U) (k : ℤ) ((1 + m : ℕ) : ℤ) ≫
+              (Stacks.SheafOfModules.openSubspaceRestriction U).map
                   (eqToHom (congrArg A.exterior.piece
                     (add_assoc (k : ℤ) (1 : ℤ) (m : ℤ)).symm)) ≫ z)
-          (PreservesCokernel.π_iso_hom (openSubspaceRestriction U)
-            (prodWedgeHom AF A A iF (𝟙 H) (k + 1) m)))))
+          (PreservesCokernel.π_iso_hom (Stacks.SheafOfModules.openSubspaceRestriction U)
+            (Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) (k + 1) m)))))
 
 /-- **The restricted graded piece `gr^k⋀ⁿH` is the graded piece of the restricted morphism**:
 the restriction of the image of `SheafOfModules.exteriorGradedHom` is the image of the
 restriction of `SheafOfModules.exteriorGradedHom`. -/
-def openSubspaceExteriorGradedIso :
-    (openSubspaceRestriction U).obj (exteriorGraded AF A iF k m) ≅
-      (imageSubobject ((openSubspaceRestriction U).map (exteriorGradedHom AF A iF k m)) :
+def _root_.Stacks.SheafOfModules.openSubspaceExteriorGradedIso :
+    (Stacks.SheafOfModules.openSubspaceRestriction U).obj (Stacks.SheafOfModules.exteriorGraded AF A iF k m) ≅
+      (imageSubobject ((Stacks.SheafOfModules.openSubspaceRestriction U).map (Stacks.SheafOfModules.exteriorGradedHom AF A iF k m)) :
         SheafOfModules.{u} _) :=
-  mapImageSubobjectIso (openSubspaceRestriction U) (exteriorGradedHom AF A iF k m)
+  Stacks.CategoryTheory.Limits.mapImageSubobjectIso (Stacks.SheafOfModules.openSubspaceRestriction U) (Stacks.SheafOfModules.exteriorGradedHom AF A iF k m)
 
 /-- **The identification of the graded pieces is compatible with their inclusions into the
 ambient quotient**: followed by the inclusion of the image of the restricted morphism, it is the
 restriction of the inclusion of the graded piece. -/
-theorem openSubspaceExteriorGradedIso_hom_arrow :
-    (openSubspaceExteriorGradedIso U AF A iF k m).hom ≫
-        (imageSubobject ((openSubspaceRestriction U).map
-          (exteriorGradedHom AF A iF k m))).arrow =
-      (openSubspaceRestriction U).map (imageSubobject (exteriorGradedHom AF A iF k m)).arrow :=
-  mapImageSubobjectIso_hom_arrow (openSubspaceRestriction U) (exteriorGradedHom AF A iF k m)
+theorem _root_.Stacks.SheafOfModules.openSubspaceExteriorGradedIso_hom_arrow :
+    (Stacks.SheafOfModules.openSubspaceExteriorGradedIso U AF A iF k m).hom ≫
+        (imageSubobject ((Stacks.SheafOfModules.openSubspaceRestriction U).map
+          (Stacks.SheafOfModules.exteriorGradedHom AF A iF k m))).arrow =
+      (Stacks.SheafOfModules.openSubspaceRestriction U).map (imageSubobject (Stacks.SheafOfModules.exteriorGradedHom AF A iF k m)).arrow :=
+  Stacks.CategoryTheory.Limits.mapImageSubobjectIso_hom_arrow (Stacks.SheafOfModules.openSubspaceRestriction U) (Stacks.SheafOfModules.exteriorGradedHom AF A iF k m)
 
 /-- **The identification of the graded pieces is compatible with the canonical morphisms onto
 them**: the restriction of `SheafOfModules.toExteriorGraded`, followed by the identification, is
 the factorization of the restricted morphism through its image. -/
-theorem map_toExteriorGraded_comp_openSubspaceExteriorGradedIso_hom :
-    (openSubspaceRestriction U).map (toExteriorGraded AF A iF k m) ≫
-        (openSubspaceExteriorGradedIso U AF A iF k m).hom =
-      factorThruImageSubobject ((openSubspaceRestriction U).map
-        (exteriorGradedHom AF A iF k m)) :=
-  map_factorThruImageSubobject_comp_mapImageSubobjectIso_hom (openSubspaceRestriction U)
-    (exteriorGradedHom AF A iF k m)
+theorem _root_.Stacks.SheafOfModules.map_toExteriorGraded_comp_openSubspaceExteriorGradedIso_hom :
+    (Stacks.SheafOfModules.openSubspaceRestriction U).map (Stacks.SheafOfModules.toExteriorGraded AF A iF k m) ≫
+        (Stacks.SheafOfModules.openSubspaceExteriorGradedIso U AF A iF k m).hom =
+      factorThruImageSubobject ((Stacks.SheafOfModules.openSubspaceRestriction U).map
+        (Stacks.SheafOfModules.exteriorGradedHom AF A iF k m)) :=
+  Stacks.CategoryTheory.Limits.map_factorThruImageSubobject_comp_mapImageSubobjectIso_hom (Stacks.SheafOfModules.openSubspaceRestriction U)
+    (Stacks.SheafOfModules.exteriorGradedHom AF A iF k m)
 
 end GradedHom
 
 section GradedQuotientHom
 
 variable {X : RingedSpace.{u, u}} (U : Opens X.carrier)
-  {T : ShortComplex (SheafOfModules.{u} (structureSheafRing X))}
-  (AF₁ : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology X.carrier) T.X₁)
-  (AG₃ : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology X.carrier) T.X₃)
-  (A₂ : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology X.carrier) T.X₂)
+  {T : ShortComplex (SheafOfModules.{u} (Stacks.structureSheafRing X))}
+  (AF₁ : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology X.carrier) T.X₁)
+  (AG₃ : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology X.carrier) T.X₃)
+  (A₂ : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology X.carrier) T.X₂)
 
 /-- Tensoring on the left with `⋀^rT.X₁`, as it acts on a morphism: the tensor product of the
 identity of `⋀^rT.X₁` with that morphism, in the bifunctor spelling
 `SheafOfModules.openSubspaceTensorBifunctorIso_naturality` is stated at. -/
-private theorem tensorLeftFunctorMapUnfold (r : ℕ)
-    {P Q : SheafOfModules.{u} (structureSheafRing X)} (h : P ⟶ Q) :
+private theorem _root_.Stacks.SheafOfModules.tensorLeftFunctorMapUnfold (r : ℕ)
+    {P Q : SheafOfModules.{u} (Stacks.structureSheafRing X)} (h : P ⟶ Q) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf).obj (AF₁.exteriorPower r)).map h =
       (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf)).map
         ((𝟙 (AF₁.exteriorPower r), h) :
@@ -286,79 +286,79 @@ identification `(M ⊗ L)|_U ≅ M|_U ⊗ L|_U` at their source, so that each is
 the restriction of the surjection `⋀^{m+1}T.X₂ ⟶ ⋀^{m+1}T.X₃` of [Stacks, Tag 01CJ], the
 restriction of `SheafOfModules.exteriorGradedQuotientHom` is the restriction of
 `SheafOfModules.exteriorGradedHom`, read through the transport of the total degree. -/
-theorem openSubspaceTensorBifunctorIso_inv_comp_map_exteriorGradedQuotientHom (hS : T.Exact)
+theorem _root_.Stacks.SheafOfModules.openSubspaceTensorBifunctorIso_inv_comp_map_exteriorGradedQuotientHom (hS : T.Exact)
     (hepi : Epi T.g) (k m : ℕ) :
     (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor (restrictToOpen X U).sheaf)).map
-          (((openSubspaceRestriction U).map (𝟙 (AF₁.exteriorPower k)),
-            (openSubspaceRestriction U).map
+          (((Stacks.SheafOfModules.openSubspaceRestriction U).map (𝟙 (AF₁.exteriorPower k)),
+            (Stacks.SheafOfModules.openSubspaceRestriction U).map
               (Stacks.SheafOfModules.TopWedge.relComplex A₂ AG₃ T.f T.g T.zero m).g) :
-            ((openSubspaceRestriction U).obj (AF₁.exteriorPower k),
-                (openSubspaceRestriction U).obj (A₂.exterior.piece ((m + 1 : ℕ) : ℤ))) ⟶
-              ((openSubspaceRestriction U).obj (AF₁.exteriorPower k),
-                (openSubspaceRestriction U).obj (AG₃.exterior.piece ((m + 1 : ℕ) : ℤ)))) ≫
-        (openSubspaceTensorBifunctorIso U (AF₁.exteriorPower k)
+            ((Stacks.SheafOfModules.openSubspaceRestriction U).obj (AF₁.exteriorPower k),
+                (Stacks.SheafOfModules.openSubspaceRestriction U).obj (A₂.exterior.piece ((m + 1 : ℕ) : ℤ))) ⟶
+              ((Stacks.SheafOfModules.openSubspaceRestriction U).obj (AF₁.exteriorPower k),
+                (Stacks.SheafOfModules.openSubspaceRestriction U).obj (AG₃.exterior.piece ((m + 1 : ℕ) : ℤ)))) ≫
+        (Stacks.SheafOfModules.openSubspaceTensorBifunctorIso U (AF₁.exteriorPower k)
               (AG₃.exterior.piece ((m + 1 : ℕ) : ℤ))).inv ≫
-          (openSubspaceRestriction U).map
-            (exteriorGradedQuotientHom AF₁ AG₃ A₂ hS hepi k m) =
+          (Stacks.SheafOfModules.openSubspaceRestriction U).map
+            (Stacks.SheafOfModules.exteriorGradedQuotientHom AF₁ AG₃ A₂ hS hepi k m) =
       (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
           (restrictToOpen X U).sheaf)).map
-          (((openSubspaceRestriction U).map (𝟙 (AF₁.exteriorPower k)),
-            (openSubspaceRestriction U).map
-              (eqToHom (exteriorPiece_one_add_eq A₂ m).symm)) :
-            ((openSubspaceRestriction U).obj (AF₁.exteriorPower k),
-                (openSubspaceRestriction U).obj (A₂.exterior.piece ((m + 1 : ℕ) : ℤ))) ⟶
-              ((openSubspaceRestriction U).obj (AF₁.exteriorPower k),
-                (openSubspaceRestriction U).obj (A₂.exteriorPower (1 + m)))) ≫
-        (openSubspaceTensorBifunctorIso U (AF₁.exteriorPower k)
+          (((Stacks.SheafOfModules.openSubspaceRestriction U).map (𝟙 (AF₁.exteriorPower k)),
+            (Stacks.SheafOfModules.openSubspaceRestriction U).map
+              (eqToHom (Stacks.SheafOfModules.exteriorPiece_one_add_eq A₂ m).symm)) :
+            ((Stacks.SheafOfModules.openSubspaceRestriction U).obj (AF₁.exteriorPower k),
+                (Stacks.SheafOfModules.openSubspaceRestriction U).obj (A₂.exterior.piece ((m + 1 : ℕ) : ℤ))) ⟶
+              ((Stacks.SheafOfModules.openSubspaceRestriction U).obj (AF₁.exteriorPower k),
+                (Stacks.SheafOfModules.openSubspaceRestriction U).obj (A₂.exteriorPower (1 + m)))) ≫
+        (Stacks.SheafOfModules.openSubspaceTensorBifunctorIso U (AF₁.exteriorPower k)
               (A₂.exteriorPower (1 + m))).inv ≫
-          (openSubspaceRestriction U).map (exteriorGradedHom AF₁ A₂ T.f k m) :=
+          (Stacks.SheafOfModules.openSubspaceRestriction U).map (Stacks.SheafOfModules.exteriorGradedHom AF₁ A₂ T.f k m) :=
   Eq.trans (Category.assoc _ _ _).symm
     (Eq.trans
       (congrArg
-        (fun z => z ≫ (openSubspaceRestriction U).map
-          (exteriorGradedQuotientHom AF₁ AG₃ A₂ hS hepi k m))
-        (invCompOfCompHom
-            (openSubspaceTensorBifunctorIso U (AF₁.exteriorPower k)
+        (fun z => z ≫ (Stacks.SheafOfModules.openSubspaceRestriction U).map
+          (Stacks.SheafOfModules.exteriorGradedQuotientHom AF₁ AG₃ A₂ hS hepi k m))
+        (Stacks.SheafOfModules.invCompOfCompHom
+            (Stacks.SheafOfModules.openSubspaceTensorBifunctorIso U (AF₁.exteriorPower k)
               (A₂.exterior.piece ((m + 1 : ℕ) : ℤ)))
-            (openSubspaceTensorBifunctorIso U (AF₁.exteriorPower k)
+            (Stacks.SheafOfModules.openSubspaceTensorBifunctorIso U (AF₁.exteriorPower k)
               (AG₃.exterior.piece ((m + 1 : ℕ) : ℤ)))
             _ _
-            (openSubspaceTensorBifunctorIso_naturality U (𝟙 (AF₁.exteriorPower k))
+            (Stacks.SheafOfModules.openSubspaceTensorBifunctorIso_naturality U (𝟙 (AF₁.exteriorPower k))
               (Stacks.SheafOfModules.TopWedge.relComplex A₂ AG₃ T.f T.g T.zero m).g)).symm)
       (Eq.trans (Category.assoc _ _ _)
         (Eq.trans
           (congrArg
-            (fun z => (openSubspaceTensorBifunctorIso U (AF₁.exteriorPower k)
+            (fun z => (Stacks.SheafOfModules.openSubspaceTensorBifunctorIso U (AF₁.exteriorPower k)
               (A₂.exterior.piece ((m + 1 : ℕ) : ℤ))).inv ≫ z)
-            (Eq.trans ((openSubspaceRestriction U).map_comp _ _).symm
+            (Eq.trans ((Stacks.SheafOfModules.openSubspaceRestriction U).map_comp _ _).symm
               (Eq.trans
-                (congrArg (openSubspaceRestriction U).map
+                (congrArg (Stacks.SheafOfModules.openSubspaceRestriction U).map
                   (Eq.trans
                     (congrArg
-                      (fun z => z ≫ exteriorGradedQuotientHom AF₁ AG₃ A₂ hS hepi k m)
-                      (tensorLeftFunctorMapUnfold AF₁ k
+                      (fun z => z ≫ Stacks.SheafOfModules.exteriorGradedQuotientHom AF₁ AG₃ A₂ hS hepi k m)
+                      (Stacks.SheafOfModules.tensorLeftFunctorMapUnfold AF₁ k
                         (Stacks.SheafOfModules.TopWedge.relComplex A₂ AG₃ T.f T.g
                           T.zero m).g).symm)
                     (Eq.trans
-                      (tensorLeftFunctor_map_extHom_comp_exteriorGradedQuotientHom AF₁ AG₃ A₂ hS
+                      (Stacks.SheafOfModules.tensorLeftFunctor_map_extHom_comp_exteriorGradedQuotientHom AF₁ AG₃ A₂ hS
                         hepi k m)
-                      (congrArg (fun z => z ≫ exteriorGradedHom AF₁ A₂ T.f k m)
-                        (tensorLeftFunctorMapUnfold AF₁ k
-                          (eqToHom (exteriorPiece_one_add_eq A₂ m).symm))))))
-                ((openSubspaceRestriction U).map_comp _ _))))
+                      (congrArg (fun z => z ≫ Stacks.SheafOfModules.exteriorGradedHom AF₁ A₂ T.f k m)
+                        (Stacks.SheafOfModules.tensorLeftFunctorMapUnfold AF₁ k
+                          (eqToHom (Stacks.SheafOfModules.exteriorPiece_one_add_eq A₂ m).symm))))))
+                ((Stacks.SheafOfModules.openSubspaceRestriction U).map_comp _ _))))
           (Eq.trans (Category.assoc _ _ _).symm
             (Eq.trans
               (congrArg
-                (fun z => z ≫ (openSubspaceRestriction U).map
-                  (exteriorGradedHom AF₁ A₂ T.f k m))
-                (invCompOfCompHom
-                  (openSubspaceTensorBifunctorIso U (AF₁.exteriorPower k)
+                (fun z => z ≫ (Stacks.SheafOfModules.openSubspaceRestriction U).map
+                  (Stacks.SheafOfModules.exteriorGradedHom AF₁ A₂ T.f k m))
+                (Stacks.SheafOfModules.invCompOfCompHom
+                  (Stacks.SheafOfModules.openSubspaceTensorBifunctorIso U (AF₁.exteriorPower k)
                     (A₂.exterior.piece ((m + 1 : ℕ) : ℤ)))
-                  (openSubspaceTensorBifunctorIso U (AF₁.exteriorPower k)
+                  (Stacks.SheafOfModules.openSubspaceTensorBifunctorIso U (AF₁.exteriorPower k)
                     (A₂.exteriorPower (1 + m)))
                   _ _
-                  (openSubspaceTensorBifunctorIso_naturality U (𝟙 (AF₁.exteriorPower k))
-                    (eqToHom (exteriorPiece_one_add_eq A₂ m).symm))))
+                  (Stacks.SheafOfModules.openSubspaceTensorBifunctorIso_naturality U (𝟙 (AF₁.exteriorPower k))
+                    (eqToHom (Stacks.SheafOfModules.exteriorPiece_one_add_eq A₂ m).symm))))
               (Category.assoc _ _ _))))))
 
 
@@ -367,119 +367,119 @@ theorem openSubspaceTensorBifunctorIso_inv_comp_map_exteriorGradedQuotientHom (h
 postcomposed with the comparison that restriction's preservation of finite colimits provides, so
 that both legs land in the cokernel formed on `U`. This is the whole equation over `U`, the
 restricted exterior algebra of `T.X₂` excepted. -/
-theorem openSubspaceTensorBifunctorIso_inv_comp_map_exteriorGradedQuotientHom_comp_cokernelIso
+theorem _root_.Stacks.SheafOfModules.openSubspaceTensorBifunctorIso_inv_comp_map_exteriorGradedQuotientHom_comp_cokernelIso
     (hS : T.Exact) (hepi : Epi T.g) (k m : ℕ) :
     (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor (restrictToOpen X U).sheaf)).map
-          (((openSubspaceRestriction U).map (𝟙 (AF₁.exteriorPower k)),
-            (openSubspaceRestriction U).map
+          (((Stacks.SheafOfModules.openSubspaceRestriction U).map (𝟙 (AF₁.exteriorPower k)),
+            (Stacks.SheafOfModules.openSubspaceRestriction U).map
               (Stacks.SheafOfModules.TopWedge.relComplex A₂ AG₃ T.f T.g T.zero m).g) :
-            ((openSubspaceRestriction U).obj (AF₁.exteriorPower k),
-                (openSubspaceRestriction U).obj (A₂.exterior.piece ((m + 1 : ℕ) : ℤ))) ⟶
-              ((openSubspaceRestriction U).obj (AF₁.exteriorPower k),
-                (openSubspaceRestriction U).obj (AG₃.exterior.piece ((m + 1 : ℕ) : ℤ)))) ≫
-        (openSubspaceTensorBifunctorIso U (AF₁.exteriorPower k)
+            ((Stacks.SheafOfModules.openSubspaceRestriction U).obj (AF₁.exteriorPower k),
+                (Stacks.SheafOfModules.openSubspaceRestriction U).obj (A₂.exterior.piece ((m + 1 : ℕ) : ℤ))) ⟶
+              ((Stacks.SheafOfModules.openSubspaceRestriction U).obj (AF₁.exteriorPower k),
+                (Stacks.SheafOfModules.openSubspaceRestriction U).obj (AG₃.exterior.piece ((m + 1 : ℕ) : ℤ)))) ≫
+        (Stacks.SheafOfModules.openSubspaceTensorBifunctorIso U (AF₁.exteriorPower k)
               (AG₃.exterior.piece ((m + 1 : ℕ) : ℤ))).inv ≫
-          (openSubspaceRestriction U).map
-              (exteriorGradedQuotientHom AF₁ AG₃ A₂ hS hepi k m) ≫
-            (PreservesCokernel.iso (openSubspaceRestriction U)
-              (prodWedgeHom AF₁ A₂ A₂ T.f (𝟙 T.X₂) (k + 1) m)).hom =
+          (Stacks.SheafOfModules.openSubspaceRestriction U).map
+              (Stacks.SheafOfModules.exteriorGradedQuotientHom AF₁ AG₃ A₂ hS hepi k m) ≫
+            (PreservesCokernel.iso (Stacks.SheafOfModules.openSubspaceRestriction U)
+              (Stacks.SheafOfModules.prodWedgeHom AF₁ A₂ A₂ T.f (𝟙 T.X₂) (k + 1) m)).hom =
       (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
           (restrictToOpen X U).sheaf)).map
-          (((openSubspaceRestriction U).map (𝟙 (AF₁.exteriorPower k)),
-            (openSubspaceRestriction U).map
-              (eqToHom (exteriorPiece_one_add_eq A₂ m).symm)) :
-            ((openSubspaceRestriction U).obj (AF₁.exteriorPower k),
-                (openSubspaceRestriction U).obj (A₂.exterior.piece ((m + 1 : ℕ) : ℤ))) ⟶
-              ((openSubspaceRestriction U).obj (AF₁.exteriorPower k),
-                (openSubspaceRestriction U).obj (A₂.exteriorPower (1 + m)))) ≫
-        (openSubspaceTensorBifunctorIso U (AF₁.exteriorPower k)
+          (((Stacks.SheafOfModules.openSubspaceRestriction U).map (𝟙 (AF₁.exteriorPower k)),
+            (Stacks.SheafOfModules.openSubspaceRestriction U).map
+              (eqToHom (Stacks.SheafOfModules.exteriorPiece_one_add_eq A₂ m).symm)) :
+            ((Stacks.SheafOfModules.openSubspaceRestriction U).obj (AF₁.exteriorPower k),
+                (Stacks.SheafOfModules.openSubspaceRestriction U).obj (A₂.exterior.piece ((m + 1 : ℕ) : ℤ))) ⟶
+              ((Stacks.SheafOfModules.openSubspaceRestriction U).obj (AF₁.exteriorPower k),
+                (Stacks.SheafOfModules.openSubspaceRestriction U).obj (A₂.exteriorPower (1 + m)))) ≫
+        (Stacks.SheafOfModules.openSubspaceTensorBifunctorIso U (AF₁.exteriorPower k)
               (A₂.exteriorPower (1 + m))).inv ≫
-          (openSubspaceRestriction U).map (exteriorGradedHom AF₁ A₂ T.f k m) ≫
-            (PreservesCokernel.iso (openSubspaceRestriction U)
-              (prodWedgeHom AF₁ A₂ A₂ T.f (𝟙 T.X₂) (k + 1) m)).hom :=
-  Eq.trans (compAssocThree _ _ _ _).symm
+          (Stacks.SheafOfModules.openSubspaceRestriction U).map (Stacks.SheafOfModules.exteriorGradedHom AF₁ A₂ T.f k m) ≫
+            (PreservesCokernel.iso (Stacks.SheafOfModules.openSubspaceRestriction U)
+              (Stacks.SheafOfModules.prodWedgeHom AF₁ A₂ A₂ T.f (𝟙 T.X₂) (k + 1) m)).hom :=
+  Eq.trans (Stacks.SheafOfModules.compAssocThree _ _ _ _).symm
     (Eq.trans
       (congrArg
-        (fun z => z ≫ (PreservesCokernel.iso (openSubspaceRestriction U)
-          (prodWedgeHom AF₁ A₂ A₂ T.f (𝟙 T.X₂) (k + 1) m)).hom)
-        (openSubspaceTensorBifunctorIso_inv_comp_map_exteriorGradedQuotientHom U AF₁ AG₃ A₂ hS
+        (fun z => z ≫ (PreservesCokernel.iso (Stacks.SheafOfModules.openSubspaceRestriction U)
+          (Stacks.SheafOfModules.prodWedgeHom AF₁ A₂ A₂ T.f (𝟙 T.X₂) (k + 1) m)).hom)
+        (Stacks.SheafOfModules.openSubspaceTensorBifunctorIso_inv_comp_map_exteriorGradedQuotientHom U AF₁ AG₃ A₂ hS
           hepi k m))
-      (compAssocThree _ _ _ _))
+      (Stacks.SheafOfModules.compAssocThree _ _ _ _))
 
 /-! ### The epimorphism the restricted defining equation is cancelled against -/
 
 /-- **The surjection `⋀^{m+1}T.X₂ ⟶ ⋀^{m+1}T.X₃` of the presentation of [Stacks, Tag 01CJ] is an
 epimorphism.** -/
-theorem epi_relComplex_g (hS : T.Exact) (hepi : Epi T.g) (m : ℕ) :
+theorem _root_.Stacks.SheafOfModules.epi_relComplex_g (hS : T.Exact) (hepi : Epi T.g) (m : ℕ) :
     Epi (Stacks.SheafOfModules.TopWedge.relComplex A₂ AG₃ T.f T.g T.zero m).g :=
   have := hepi
-  (ExtPresentation.exteriorPresentation_exact A₂.exteriorGenerator AG₃.exteriorGenerator
+  (Stacks.SheafOfModules.ExtPresentation.exteriorPresentation_exact A₂.exteriorGenerator AG₃.exteriorGenerator
     A₂.exterior_isExteriorAlgebra AG₃.exterior_isExteriorAlgebra T.g T.f T.zero hS m).2
 
 /-- The restriction of an identity is an epimorphism. -/
-theorem epi_openSubspaceRestriction_map_id (k : ℕ) :
-    Epi ((openSubspaceRestriction U).map (𝟙 (AF₁.exteriorPower k))) :=
-  Eq.mpr (congrArg Epi ((openSubspaceRestriction U).map_id (AF₁.exteriorPower k)))
-    (inferInstance : Epi (𝟙 ((openSubspaceRestriction U).obj (AF₁.exteriorPower k))))
+theorem _root_.Stacks.SheafOfModules.epi_openSubspaceRestriction_map_id (k : ℕ) :
+    Epi ((Stacks.SheafOfModules.openSubspaceRestriction U).map (𝟙 (AF₁.exteriorPower k))) :=
+  Eq.mpr (congrArg Epi ((Stacks.SheafOfModules.openSubspaceRestriction U).map_id (AF₁.exteriorPower k)))
+    (inferInstance : Epi (𝟙 ((Stacks.SheafOfModules.openSubspaceRestriction U).obj (AF₁.exteriorPower k))))
 
 /-- **The morphism the restricted defining equation of the splitting-free comparison is
 precomposed with is an epimorphism**: `⋀^kT.X₁|_U` tensored with the restriction of the surjection
 of [Stacks, Tag 01CJ]. -/
-theorem epi_tensorSheafBifunctorMap_openSubspaceRestriction_relComplex (hS : T.Exact)
+theorem _root_.Stacks.SheafOfModules.epi_tensorSheafBifunctorMap_openSubspaceRestriction_relComplex (hS : T.Exact)
     (hepi : Epi T.g) (k m : ℕ) :
     Epi ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
         (restrictToOpen X U).sheaf)).map
-          (((openSubspaceRestriction U).map (𝟙 (AF₁.exteriorPower k)),
-            (openSubspaceRestriction U).map
+          (((Stacks.SheafOfModules.openSubspaceRestriction U).map (𝟙 (AF₁.exteriorPower k)),
+            (Stacks.SheafOfModules.openSubspaceRestriction U).map
               (Stacks.SheafOfModules.TopWedge.relComplex A₂ AG₃ T.f T.g T.zero m).g) :
-            ((openSubspaceRestriction U).obj (AF₁.exteriorPower k),
-                (openSubspaceRestriction U).obj (A₂.exterior.piece ((m + 1 : ℕ) : ℤ))) ⟶
-              ((openSubspaceRestriction U).obj (AF₁.exteriorPower k),
-                (openSubspaceRestriction U).obj
+            ((Stacks.SheafOfModules.openSubspaceRestriction U).obj (AF₁.exteriorPower k),
+                (Stacks.SheafOfModules.openSubspaceRestriction U).obj (A₂.exterior.piece ((m + 1 : ℕ) : ℤ))) ⟶
+              ((Stacks.SheafOfModules.openSubspaceRestriction U).obj (AF₁.exteriorPower k),
+                (Stacks.SheafOfModules.openSubspaceRestriction U).obj
                   (AG₃.exterior.piece ((m + 1 : ℕ) : ℤ))))) :=
   have : Epi (Stacks.SheafOfModules.TopWedge.relComplex A₂ AG₃ T.f T.g T.zero m).g :=
-    epi_relComplex_g AG₃ A₂ hS hepi m
+    Stacks.SheafOfModules.epi_relComplex_g AG₃ A₂ hS hepi m
   @Stacks.SheafOfModules.TensorEncodings.epi_tensorSheafBifunctor_map _ _
     (Opens.grothendieckTopology (restrictToOpen X U).carrier) _ _ _
     (restrictToOpen X U).sheaf _ _ _ _
-    ((openSubspaceRestriction U).map (𝟙 (AF₁.exteriorPower k)))
-    ((openSubspaceRestriction U).map
+    ((Stacks.SheafOfModules.openSubspaceRestriction U).map (𝟙 (AF₁.exteriorPower k)))
+    ((Stacks.SheafOfModules.openSubspaceRestriction U).map
       (Stacks.SheafOfModules.TopWedge.relComplex A₂ AG₃ T.f T.g T.zero m).g)
-    (epi_openSubspaceRestriction_map_id U AF₁ k) ((openSubspaceRestriction U).map_epi _)
+    (Stacks.SheafOfModules.epi_openSubspaceRestriction_map_id U AF₁ k) ((Stacks.SheafOfModules.openSubspaceRestriction U).map_epi _)
 
 /-- **The restricted defining equation determines the restricted comparison**: two morphisms out
 of `(⋀^kT.X₁)|_U ⊗ (⋀^{m+1}T.X₃)|_U` that agree after precomposition with `⋀^kT.X₁|_U` tensored
 with the restricted surjection of [Stacks, Tag 01CJ] are equal. -/
-theorem eq_of_tensorSheafBifunctorMap_openSubspaceRestriction_relComplex_comp (hS : T.Exact)
+theorem _root_.Stacks.SheafOfModules.eq_of_tensorSheafBifunctorMap_openSubspaceRestriction_relComplex_comp (hS : T.Exact)
     (hepi : Epi T.g) (k m : ℕ)
-    {Z : SheafOfModules.{u} (Sheaf.toRingCat
+    {Z : SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.toRingCat
       (Opens.grothendieckTopology (restrictToOpen X U).carrier) (restrictToOpen X U).sheaf)}
     (ψ₁ ψ₂ : (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
         (restrictToOpen X U).sheaf)).obj
-        ((openSubspaceRestriction U).obj (AF₁.exteriorPower k),
-          (openSubspaceRestriction U).obj (AG₃.exterior.piece ((m + 1 : ℕ) : ℤ))) ⟶ Z)
+        ((Stacks.SheafOfModules.openSubspaceRestriction U).obj (AF₁.exteriorPower k),
+          (Stacks.SheafOfModules.openSubspaceRestriction U).obj (AG₃.exterior.piece ((m + 1 : ℕ) : ℤ))) ⟶ Z)
     (h : (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
         (restrictToOpen X U).sheaf)).map
-          (((openSubspaceRestriction U).map (𝟙 (AF₁.exteriorPower k)),
-            (openSubspaceRestriction U).map
+          (((Stacks.SheafOfModules.openSubspaceRestriction U).map (𝟙 (AF₁.exteriorPower k)),
+            (Stacks.SheafOfModules.openSubspaceRestriction U).map
               (Stacks.SheafOfModules.TopWedge.relComplex A₂ AG₃ T.f T.g T.zero m).g) :
-            ((openSubspaceRestriction U).obj (AF₁.exteriorPower k),
-                (openSubspaceRestriction U).obj (A₂.exterior.piece ((m + 1 : ℕ) : ℤ))) ⟶
-              ((openSubspaceRestriction U).obj (AF₁.exteriorPower k),
-                (openSubspaceRestriction U).obj
+            ((Stacks.SheafOfModules.openSubspaceRestriction U).obj (AF₁.exteriorPower k),
+                (Stacks.SheafOfModules.openSubspaceRestriction U).obj (A₂.exterior.piece ((m + 1 : ℕ) : ℤ))) ⟶
+              ((Stacks.SheafOfModules.openSubspaceRestriction U).obj (AF₁.exteriorPower k),
+                (Stacks.SheafOfModules.openSubspaceRestriction U).obj
                   (AG₃.exterior.piece ((m + 1 : ℕ) : ℤ)))) ≫ ψ₁ =
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
             (restrictToOpen X U).sheaf)).map
-          (((openSubspaceRestriction U).map (𝟙 (AF₁.exteriorPower k)),
-            (openSubspaceRestriction U).map
+          (((Stacks.SheafOfModules.openSubspaceRestriction U).map (𝟙 (AF₁.exteriorPower k)),
+            (Stacks.SheafOfModules.openSubspaceRestriction U).map
               (Stacks.SheafOfModules.TopWedge.relComplex A₂ AG₃ T.f T.g T.zero m).g) :
-            ((openSubspaceRestriction U).obj (AF₁.exteriorPower k),
-                (openSubspaceRestriction U).obj (A₂.exterior.piece ((m + 1 : ℕ) : ℤ))) ⟶
-              ((openSubspaceRestriction U).obj (AF₁.exteriorPower k),
-                (openSubspaceRestriction U).obj
+            ((Stacks.SheafOfModules.openSubspaceRestriction U).obj (AF₁.exteriorPower k),
+                (Stacks.SheafOfModules.openSubspaceRestriction U).obj (A₂.exterior.piece ((m + 1 : ℕ) : ℤ))) ⟶
+              ((Stacks.SheafOfModules.openSubspaceRestriction U).obj (AF₁.exteriorPower k),
+                (Stacks.SheafOfModules.openSubspaceRestriction U).obj
                   (AG₃.exterior.piece ((m + 1 : ℕ) : ℤ)))) ≫ ψ₂) :
     ψ₁ = ψ₂ :=
-  (epi_tensorSheafBifunctorMap_openSubspaceRestriction_relComplex U AF₁ AG₃ A₂ hS hepi k
+  (Stacks.SheafOfModules.epi_tensorSheafBifunctorMap_openSubspaceRestriction_relComplex U AF₁ AG₃ A₂ hS hepi k
     m).left_cancellation ψ₁ ψ₂ h
 
 end GradedQuotientHom

@@ -33,9 +33,10 @@ equivalence, so conjugation is a bijection, and the associativity of the datum m
 * `CategoryTheory.PullbackData.relIsoFunctorSymmIso`: `Isom(M, N) ≅ Isom(N, M)`, `φ ↦ φ⁻¹`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.PullbackData
 
@@ -47,7 +48,7 @@ variable {A : Type u₁} [Category.{v₁} A] {D : A → Type u₂} [∀ a, Categ
 /-- **The inverse image along an isomorphism is fully faithful**: it is an equivalence, with the
 inverse image along the inverse isomorphism as quasi-inverse. -/
 def pullFullyFaithfulOfIso {a b : A} (e : a ≅ b) : (P.pull e.hom).FullyFaithful :=
-  (Equivalence.mk (P.pull e.hom) (P.pull e.inv)
+  (CategoryTheory.Equivalence.mk (P.pull e.hom) (P.pull e.inv)
     ((P.idIso b).symm ≪≫ eqToIso (congrArg (fun m : b ⟶ b => P.pull m) e.inv_hom_id.symm) ≪≫
       P.compIso e.inv e.hom)
     ((P.compIso e.hom e.inv).symm ≪≫
@@ -196,3 +197,4 @@ def relIsoFunctorSymmIso (M N : D a₀) :
 end CategoryTheory.PullbackData
 
 end
+end Stacks

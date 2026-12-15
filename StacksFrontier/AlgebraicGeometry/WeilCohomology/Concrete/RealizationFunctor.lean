@@ -45,7 +45,7 @@ extension by zero (`WeilData.extendByZero`).
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Stacks.Chow
-  CategoryTheory.GradedCategory
+  _root_.Stacks.CategoryTheory.GradedCategory
 
 universe u w
 
@@ -139,7 +139,7 @@ theorem coe_extendDeg {V X : (SmoothProjectiveScheme k).FullSubcategory} (j : V 
 /-- The action `z ↦ blockAct z` in degree `n`, as an additive map. -/
 def blockActHom {X Y : (SmoothProjectiveScheme k).FullSubcategory} {d e : ℕ}
     (hX : IsNonemptyEquidimensional X d) (hY : IsNonemptyEquidimensional Y e) (n : ℤ) :
-    W.H (prod X Y) →+ (W.grade X n →ₗ[F] W.grade Y n) where
+    W.H (WeilCohomology.SmoothProjectiveScheme.prod X Y) →+ (W.grade X n →ₗ[F] W.grade Y n) where
   toFun z := W.blockAct hA.perfectPairing hX hY z n
   map_zero' := blockAct_zero _ _ _ _
   map_add' _ _ := blockAct_add _ _ _ _ _ _
@@ -409,12 +409,12 @@ include hA hB hC in
 /-- **The class of the diagonal correspondence in trace form** (Stacks 0FHG for the diagonal):
 `∫_{X × X} γ([Δ]) ∪ v = ∫_X Δ^*v` for `X` nonempty and equidimensional. -/
 theorem traceProj_corrClass_graphCorrespondence_id {X : (SmoothProjectiveScheme k).FullSubcategory}
-    {d : ℕ} (hX : IsNonemptyEquidimensional X d) (v : W.H (prod X X)) :
-    W.traceProj (prod X X) (d + d) (isNonemptyEquidimensional_prod hX hX)
+    {d : ℕ} (hX : IsNonemptyEquidimensional X d) (v : W.H (WeilCohomology.SmoothProjectiveScheme.prod X X)) :
+    W.traceProj (WeilCohomology.SmoothProjectiveScheme.prod X X) (d + d) (isNonemptyEquidimensional_prod hX hX)
         (W.corrClass X X d 0 d (graphCorrespondence X.obj.hom X.obj.hom (𝟙 _)
           (Category.id_comp _) d) * v) =
-      W.traceProj X d hX (W.pull (diag X) v) :=
-  traceProj_corrClass_closedSubscheme hA hB hC hX hX hX (diag X) v
+      W.traceProj X d hX (W.pull (WeilCohomology.SmoothProjectiveScheme.diag X) v) :=
+  traceProj_corrClass_closedSubscheme hA hB hC hX hX hX (WeilCohomology.SmoothProjectiveScheme.diag X) v
 
 /-- The diagonal block of `[Δ_X]`, read on the part `X_d`. -/
 theorem blockEquiv_graphCorrespondence_id (X : (SmoothProjectiveScheme k).FullSubcategory) (d : ℕ) :

@@ -64,11 +64,13 @@ exactly the data of an `AlgebraicGeometry.FormalSpace.DirectedQuotients` for `A^
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 variable {A : Type u} [CommRing A]
 
@@ -288,46 +290,46 @@ theorem le_radical_of_directed_of_le {ι : Type*} [Preorder ι] [IsDirected ι (
 
 section Stages
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (A : Type u) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
   {X : FppfSheaf B S hS} (P : WeakIdealColimitPresentation B S hS A X)
 
 /-- The ring map `A ⟶ Γ(T, 𝒪)` attached to a `T`-point of `X`, for `T` an object of the site:
 the global morphism `X ⟶ Spec A` of condition (2) of Stacks 0AIC, read on global sections. -/
 def pointRingMap (T : BigFppfOver B S hS)
-    (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X) :
+    (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X) :
     A →+* Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) :=
-  ((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫
+  ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫
     ((mapToSchemeOfWeakIdealColimitPresentation B S hS A P).app T g).appTop).hom
 
 /-- The ideal of `A` cut out by a `T`-point of `X`: the kernel of the ring map it induces. For a
 closed immersion of an affine scheme of the site into `X` this is the ideal of that closed
 subscheme of `Spec A`. -/
 def stageIdeal (T : BigFppfOver B S hS)
-    (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X) : Ideal A :=
+    (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X) : Ideal A :=
   RingHom.ker (pointRingMap B S hS A P T g)
 
 omit [IsTopologicalRing A] [IsLinearTopology A A] in
 /-- The ring map attached to a point is natural in the object of the site. -/
 theorem pointRingMap_comp {T' T : BigFppfOver B S hS} (b : T' ⟶ T)
-    (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X) (a : A) :
+    (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X) (a : A) :
     pointRingMap B S hS A P T'
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map b ≫ g) a =
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map b ≫ g) a =
       (((BigFppfOver.toScheme B S hS).map b).appTop).hom
         (pointRingMap B S hS A P T g a) := by
   have h := (mapToSchemeOfWeakIdealColimitPresentation B S hS A P).app_naturality T T' b g
-  change (((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫
+  change (((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫
     ((mapToSchemeOfWeakIdealColimitPresentation B S hS A P).app T'
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map b ≫ g)).appTop).hom) a = _
-  rw [h, Scheme.Hom.comp_appTop]
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map b ≫ g)).appTop).hom) a = _
+  rw [h, AlgebraicGeometry.Scheme.Hom.comp_appTop]
   rfl
 
 omit [IsTopologicalRing A] [IsLinearTopology A A] in
 /-- A point factoring through another cuts out a larger ideal. -/
 theorem stageIdeal_le_comp {T' T : BigFppfOver B S hS} (b : T' ⟶ T)
-    (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X) :
+    (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X) :
     stageIdeal B S hS A P T g ≤ stageIdeal B S hS A P T'
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map b ≫ g) := by
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map b ≫ g) := by
   intro x hx
   rw [stageIdeal, RingHom.mem_ker] at hx ⊢
   rw [pointRingMap_comp B S hS A P b g x, hx, map_zero]
@@ -338,9 +340,9 @@ the other's: the kernel of a thickening on global sections is locally nilpotent.
 theorem stageIdeal_comp_le_radical {T' T : BigFppfOver B S hS} (b : T' ⟶ T)
     [CompactSpace ((BigFppfOver.toScheme B S hS).obj T)]
     (hb : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map b))
-    (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X) :
+    (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X) :
     stageIdeal B S hS A P T'
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map b ≫ g) ≤
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map b ≫ g) ≤
       (stageIdeal B S hS A P T g).radical := by
   intro x hx
   rw [stageIdeal, RingHom.mem_ker, pointRingMap_comp B S hS A P b g x] at hx
@@ -352,27 +354,27 @@ is surjective, so that `T` is the closed subscheme of `Spec A` cut out by
 `AlgebraicGeometry.FormalSpace.stageIdeal`. -/
 theorem surjective_pointRingMap (hA : TopologicalRing.IsWeaklyAdmissible A)
     (hset : SatisfiesSetTheoreticCondition B S hS X) (T : BigAffineFppf B S hS)
-    (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
         ((BigAffineFppf.inclusion B S hS).obj T) ⟶ X)
     (hg : IsClosedImmersionInto B S hS g) :
     Function.Surjective
       (pointRingMap B S hS A P ((BigAffineFppf.inclusion B S hS).obj T) g) := by
-  have hci : IsClosedImmersion ((mapToSchemeOfWeakIdealColimitPresentation B S hS A P).app
+  have hci : AlgebraicGeometry.IsClosedImmersion ((mapToSchemeOfWeakIdealColimitPresentation B S hS A P).app
       ((BigAffineFppf.inclusion B S hS).obj T) g) :=
     isClosedImmersion_app_mapToSchemeOfWeakIdealColimitPresentation B S hS A hA hset P T g hg
-  have hsurj := (IsClosedImmersion.isAffine_surjective_of_isAffine
+  have hsurj := (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine
     ((mapToSchemeOfWeakIdealColimitPresentation B S hS A P).app
       ((BigAffineFppf.inclusion B S hS).obj T) g)).2
   intro y
   obtain ⟨z, hz⟩ := hsurj y
-  refine ⟨(Scheme.ΓSpecIso (CommRingCat.of A)).hom z, ?_⟩
-  change (((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ _).hom)
-    ((Scheme.ΓSpecIso (CommRingCat.of A)).hom z) = y
+  refine ⟨(AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom z, ?_⟩
+  change (((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ _).hom)
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom z) = y
   rw [CommRingCat.comp_apply]
-  rw [show (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
-      ((Scheme.ΓSpecIso (CommRingCat.of A)).hom z) = z from by
-    change ((Scheme.ΓSpecIso (CommRingCat.of A)).hom ≫
-      (Scheme.ΓSpecIso (CommRingCat.of A)).inv).hom z = z
+  rw [show (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom z) = z from by
+    change ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom ≫
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv).hom z = z
     rw [Iso.hom_inv_id]
     rfl]
   exact hz
@@ -405,23 +407,23 @@ radical exactly `√J` and are cofinal among the powers of `J`; by
 an `AlgebraicGeometry.FormalSpace.DirectedQuotients` for `A^∧`, and Stacks 0AIC (4) ⇒ (1) turns
 it into the formal spectrum. -/
 theorem exists_quotientSystem_formalSpectrum_iso_of_stageIdeal
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (A : Type u) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
     (hA : TopologicalRing.IsWeaklyAdmissible A) {X : FppfSheaf B S hS}
     (hset : SatisfiesSetTheoreticCondition B S hS X)
     (P : WeakIdealColimitPresentation B S hS A X)
     {Z : FppfSheaf B S hS} (hZ : IsAffineFormalAlgebraicSpace B S hS Z) (w : Z ⟶ X)
     (hw : ∀ (T : BigFppfOver B S hS)
-      (c : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ Z),
+      (c : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ Z),
       IsClosedImmersionInto B S hS c → IsClosedImmersionInto B S hS (c ≫ w))
     (J : Ideal A) (hJ : J.FG)
     (hbig : ∀ (T : BigAffineFppf B S hS)
-      (c : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+      (c : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
           ((BigAffineFppf.inclusion B S hS).obj T) ⟶ Z),
       IsClosedImmersionInto B S hS c →
       J ≤ (stageIdeal B S hS A P ((BigAffineFppf.inclusion B S hS).obj T) (c ≫ w)).radical)
     (hsmall : ∀ t : ℕ, ∃ (T : BigAffineFppf B S hS)
-      (c : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+      (c : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
           ((BigAffineFppf.inclusion B S hS).obj T) ⟶ Z),
       IsClosedImmersionInto B S hS c ∧
         stageIdeal B S hS A P ((BigAffineFppf.inclusion B S hS).obj T) (c ≫ w) ≤ J ^ t) :
@@ -437,7 +439,7 @@ theorem exists_quotientSystem_formalSpectrum_iso_of_stageIdeal
   let : Nonempty K := hne
   let : IsDirected K (· ≤ ·) := hdir
   set G := F ⋙ BigAffineFppf.inclusion B S hS ⋙
-    Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+    CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   -- the stage morphisms into `Z`, closed immersions into `Z` and hence into `X`
   let cZ : ∀ k : K, G.obj k ⟶ Z := fun k ↦ colimit.ι G k ≫ eZ.inv
   have hcZ : ∀ k : K, IsClosedImmersionInto B S hS (cZ k) := fun k ↦
@@ -452,7 +454,7 @@ theorem exists_quotientSystem_formalSpectrum_iso_of_stageIdeal
     surjective_pointRingMap B S hS A P hA hset (F.obj k) _ (hcX k)
   -- the stage morphisms factor one through the other along the transitions
   have hfac : ∀ {i j : K} (f : i ⟶ j),
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map (F.map f)) ≫ cZ j = cZ i := fun f ↦
     colimit.w_assoc G f eZ.inv
   have hρcomp : ∀ {i j : K} (f : i ⟶ j),
@@ -470,7 +472,7 @@ theorem exists_quotientSystem_formalSpectrum_iso_of_stageIdeal
     rwa [← Category.assoc, hfac (homOfLE hij)] at h
   have hLrad : ∀ {i j : K}, i ≤ j → RingHom.ker (ρ i) ≤ (RingHom.ker (ρ j)).radical := by
     intro i j hij
-    let : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    let : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((BigAffineFppf.inclusion B S hS).obj (F.obj j))) := (F.obj j).property
     have h := stageIdeal_comp_le_radical B S hS A P ((BigAffineFppf.inclusion B S hS).map
       (F.map (homOfLE hij))) (hFth (homOfLE hij)) (cZ j ≫ w)
@@ -482,7 +484,7 @@ theorem exists_quotientSystem_formalSpectrum_iso_of_stageIdeal
     obtain ⟨k, h, -, hkfac⟩ :=
       exists_stage_isClosedImmersion_of_isClosedImmersionInto B S hS F hFth eZ c hc
     have h2 := stageIdeal_le_comp B S hS A P h (cZ k ≫ w)
-    rw [← Category.assoc, show (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map h ≫
+    rw [← Category.assoc, show (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map h ≫
       cZ k = c from hkfac] at h2
     exact ⟨k, h2.trans hle⟩
   -- and every one of them has `J` inside its radical
@@ -529,3 +531,4 @@ theorem exists_quotientSystem_formalSpectrum_iso_of_stageIdeal
 end Assembly
 
 end AlgebraicGeometry.FormalSpace
+end Stacks

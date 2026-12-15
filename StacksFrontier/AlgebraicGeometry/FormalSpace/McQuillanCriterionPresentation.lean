@@ -67,20 +67,22 @@ naturality of that family, applied to the colimit identity `X_λ ⟶ X_μ ⟶ X`
 * [Stacks Project, Tag 0AI9](https://stacks.math.columbia.edu/tag/0AI9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A thickening of schemes is a closed immersion, as an inequality of morphism properties. -/
 private theorem isThickening_le_isClosedImmersion :
-    (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u}) ≤
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) :=
+    (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u}) ≤
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   fun _ _ _ h ↦ h.1
 
 /-- **A stage of a presentation by affine thickenings is a closed immersion into the presented
@@ -92,10 +94,10 @@ theorem isClosedImmersionInto_colimitι {I : Type (u + 1)} [Preorder I] [Nonempt
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D.map f)))
     (X : FppfSheaf B S hS)
     (e : colimit (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) ≅ X) (i : I) :
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) ≅ X) (i : I) :
     IsClosedImmersionInto B S hS
       (colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e.hom) :=
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e.hom) :=
   MorphismProperty.relative_monotone
     (MorphismProperty.monotone_inverseImage (BigFppfOver.toScheme B S hS)
       isThickening_le_isClosedImmersion) _
@@ -109,23 +111,23 @@ a closed immersion into `X`, hence a closed subscheme of `Spec A`, so `A` surjec
 stage rings, compatibly because the comparison morphisms are the values of one natural family. -/
 theorem hasSurjectiveSectionProjections_of_closedImmersionCriterion
     {X : FppfSheaf B S hS} (A : CommRingCat.{u})
-    (f : MapToScheme B S hS (Spec A) X)
+    (f : MapToScheme B S hS (AlgebraicGeometry.Spec A) X)
     (hf : ∀ (T : BigAffineFppf B S hS)
-      (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+      (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
           ((BigAffineFppf.inclusion B S hS).obj T) ⟶ X),
       IsClosedImmersionInto B S hS g →
-      IsClosedImmersion (f.app ((BigAffineFppf.inclusion B S hS).obj T) g))
+      AlgebraicGeometry.IsClosedImmersion (f.app ((BigAffineFppf.inclusion B S hS).obj T) g))
     {I : Type (u + 1)} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (D : I ⥤ BigAffineFppf B S hS)
     (hD : ∀ ⦃i j : I⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D.map f)))
     (e : X ≅ colimit (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :
     HasSurjectiveSectionProjections B S hS D := by
-  let Fs := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let Fs := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let T := BigAffineFppf.inclusion B S hS
   let G := D ⋙ T ⋙ Fs
-  let q : ∀ i : I, (BigAffineFppf.toScheme B S hS).obj (D.obj i) ⟶ Spec A :=
+  let q : ∀ i : I, (BigAffineFppf.toScheme B S hS).obj (D.obj i) ⟶ AlgebraicGeometry.Spec A :=
     fun i ↦ f.app (T.obj (D.obj i)) (colimit.ι G i ≫ e.inv)
   -- They are compatible with the transition morphisms, by naturality of the family.
   have hcomp ⦃i j : I⦄ (φ : i ⟶ j) :
@@ -136,22 +138,22 @@ theorem hasSurjectiveSectionProjections_of_closedImmersionCriterion
     rwa [reassoc_of% hw] at hnat
   -- So the one ring `Γ(Spec A, 𝒪)` surjects compatibly onto every stage ring.
   refine hasSurjectiveSectionProjections_of_surjective_family B S hS
-    (Λ := Scheme.Γ.obj (op (Spec A)))
-    (fun j x ↦ Scheme.Γ.map (q (unop j)).op x) (fun {j k} g x ↦ ?_) (fun j ↦ ?_)
-  · have key : Scheme.Γ.map (q (unop j)).op ≫
-        Scheme.Γ.map ((BigAffineFppf.toScheme B S hS).map (D.map g.unop)).op =
-        Scheme.Γ.map (q (unop k)).op := by
-      rw [← Scheme.Γ.map_comp, ← op_comp, ← hcomp g.unop]
+    (Λ := AlgebraicGeometry.Scheme.Γ.obj (op (AlgebraicGeometry.Spec A)))
+    (fun j x ↦ AlgebraicGeometry.Scheme.Γ.map (q (unop j)).op x) (fun {j k} g x ↦ ?_) (fun j ↦ ?_)
+  · have key : AlgebraicGeometry.Scheme.Γ.map (q (unop j)).op ≫
+        AlgebraicGeometry.Scheme.Γ.map ((BigAffineFppf.toScheme B S hS).map (D.map g.unop)).op =
+        AlgebraicGeometry.Scheme.Γ.map (q (unop k)).op := by
+      rw [← AlgebraicGeometry.Scheme.Γ.map_comp, ← op_comp, ← hcomp g.unop]
     calc (sectionDiagram B S hS D ⋙ forget CommRingCat.{u}).map g
-            (Scheme.Γ.map (q (unop j)).op x)
-        = (Scheme.Γ.map (q (unop j)).op ≫
-            Scheme.Γ.map ((BigAffineFppf.toScheme B S hS).map (D.map g.unop)).op) x :=
+            (AlgebraicGeometry.Scheme.Γ.map (q (unop j)).op x)
+        = (AlgebraicGeometry.Scheme.Γ.map (q (unop j)).op ≫
+            AlgebraicGeometry.Scheme.Γ.map ((BigAffineFppf.toScheme B S hS).map (D.map g.unop)).op) x :=
           (CommRingCat.comp_apply _ _ _).symm
-      _ = Scheme.Γ.map (q (unop k)).op x := by rw [key]
+      _ = AlgebraicGeometry.Scheme.Γ.map (q (unop k)).op x := by rw [key]
   · -- Each stage is a closed immersion into `X`, hence a closed subscheme of `Spec A`.
-    have : IsClosedImmersion (q (unop j)) :=
+    have : AlgebraicGeometry.IsClosedImmersion (q (unop j)) :=
       hf (D.obj (unop j)) _ (isClosedImmersionInto_colimitι B S hS D hD X e.symm (unop j))
-    exact (IsClosedImmersion.isAffine_surjective_of_isAffine (q (unop j))).2
+    exact (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine (q (unop j))).2
 
 /-- **Stacks 0AIC, condition (2) implies condition (5).** If some morphism from `X` to an affine
 scheme turns every closed immersion of an affine scheme into `X` into a closed immersion, then
@@ -185,3 +187,4 @@ theorem HasSchemeClosedImmersionCriterionMapToSpec.hasSomeSurjectivePresentation
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

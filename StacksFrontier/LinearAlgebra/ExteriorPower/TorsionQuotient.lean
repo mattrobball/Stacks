@@ -27,9 +27,11 @@ ideal domain hence free; expanding a wedge of `r` vectors along `m = s (m mod to
 projection is injective on that range.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace exteriorPower
+open scoped _root_.exteriorPower
 
 variable {A : Type*} [CommRing A] [IsDomain A] [IsPrincipalIdealRing A] {r : ℕ}
   {M : Type*} [AddCommGroup M] [Module A M] [Module.Finite A M]
@@ -142,3 +144,4 @@ public theorem torsionQuotientEquiv_mk (x : ⋀[A]^r M) :
 end exteriorPower
 
 end
+end Stacks

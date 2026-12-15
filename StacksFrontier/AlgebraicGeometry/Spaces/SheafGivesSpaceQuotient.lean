@@ -47,15 +47,17 @@ subcanonical, `AlgebraicGeometry.Space.SpacesEtale.subcanonical`.
 * [Stacks Project, Tag 02WW](https://stacks.math.columbia.edu/tag/02WW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {Y : AlgebraicSpaces B S hS}
 
 namespace SheafGivesSpace
 
@@ -66,7 +68,7 @@ variable (V) in
 /-- The fibre product `V ×_Y V` of an object of the spaces-étale site of `Y` with itself, the
 product in that site. -/
 noncomputable abbrev pairObj : SpacesEtale B S hS Y :=
-  pullback ((SpacesEtale.final_isTerminal B S hS Y).from V)
+  Limits.pullback ((SpacesEtale.final_isTerminal B S hS Y).from V)
     ((SpacesEtale.final_isTerminal B S hS Y).from V)
 
 variable (V) in
@@ -274,7 +276,7 @@ theorem isEquivalenceRelation_relObj :
   have e := IsKernelPair.equivalenceRelation (J.yonedaEquiv.symm s)
     (J.yoneda.map (relι s ≫ pullback.fst _ _)) (J.yoneda.map (relι s ≫ pullback.snd _ _))
     (pullbackIsPullback _ _) (isPullback_relObj s)
-  exact isEquivalenceRelation_of_map J.yoneda _ _ e.isEquivalenceRelation
+  exact CategoryTheory.isEquivalenceRelation_of_map J.yoneda _ _ e.isEquivalenceRelation
 
 /-- The underlying morphism of the map from an object of the spaces-étale site to its final
 object is the structure morphism. -/
@@ -380,7 +382,7 @@ theorem isEtaleEquivalenceRelation_rel :
     Stacks.Groupoids.IsEtaleEquivalenceRelation
       (relation B S hS (relSource s) (relTarget s)) := by
   have hetale : ∀ c : relObj s ⟶ (comparisonFunctor B S hS Y).obj V₀,
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) (yoneda.preimage ((relIso s).inv ≫
           ((SpacesEtale.toSpaces B S hS Y).map c).hom)) := fun c => by
     refine (presheaf_yoneda_map_etale_iff B S hS _).1 ?_
@@ -546,3 +548,4 @@ theorem exists_iso_yoneda_of_epi (G : Sheaf (SpacesEtale.topology B S hS Y) (Typ
 end AlgebraicGeometry.Space
 
 end
+end Stacks

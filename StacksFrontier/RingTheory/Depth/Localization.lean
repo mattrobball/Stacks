@@ -80,7 +80,7 @@ statements Stacks 0FCC and 0BK4. They are: a weakly regular sequence in `I` has 
 
 namespace Stacks.Depth.LocalizedInfimum
 
-open Ideal IsLocalRing Module Pointwise RingTheory.Sequence
+open _root_.Ideal IsLocalRing _root_.Module Pointwise RingTheory.Sequence
 
 universe u v w x y
 
@@ -92,8 +92,8 @@ variable {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M] [Mod
 /-- Dividing by a nonzerodivisor in `I` drops the `I`-depth by exactly one (Stacks 090R), so
 `n + 1 ≤ depth_I(M)` gives `n ≤ depth_I(M/xM)`. -/
 private theorem le_depth_quotSMulTop [IsNoetherianRing R] {x : R} (hx : x ∈ I)
-    (hreg : IsSMulRegular M x) {n : ℕ} (h : ((n + 1 : ℕ) : ℕ∞) ≤ depth R I M) :
-    (n : ℕ∞) ≤ depth R I (QuotSMulTop x M) := by
+    (hreg : IsSMulRegular M x) {n : ℕ} (h : ((n + 1 : ℕ) : ℕ∞) ≤ Stacks.Module.depth R I M) :
+    (n : ℕ∞) ≤ Stacks.Module.depth R I (QuotSMulTop x M) := by
   rw [← (Module.depth_quotSMulTop_succ_eq_depth_and_exists_isRegular_append I M).1 x hx hreg] at h
   push_cast at h
   exact (WithTop.add_le_add_iff_right (z := (1 : ℕ∞)) ENat.one_ne_top).mp h
@@ -153,7 +153,7 @@ variable {Nₘ : Type*} [AddCommGroup Nₘ] [Module Sₘ Nₘ] [Module.Finite S�
 /-- A nonzerodivisor on `N_𝔮` lying in the maximal ideal of `S_𝔮` may be taken to be the image of
 an element of `𝔮`: clearing the denominator of `a/s` multiplies it by the unit `s/1`. -/
 private theorem exists_mem_isSMulRegular_algebraMap_of_depth_ne_zero
-    (h : depth Sₘ (maximalIdeal Sₘ) Nₘ ≠ 0) : ∃ a ∈ q, IsSMulRegular Nₘ (algebraMap S Sₘ a) := by
+    (h : Stacks.Module.depth Sₘ (maximalIdeal Sₘ) Nₘ ≠ 0) : ∃ a ∈ q, IsSMulRegular Nₘ (algebraMap S Sₘ a) := by
   obtain ⟨y, hymem, hyreg⟩ :=
     Stacks.Depth.ModNonzerodivisor.exists_mem_isSMulRegular_of_depth_ne_zero (maximalIdeal Sₘ) h
   obtain ⟨a, s, rfl⟩ : ∃ (a : S) (s : q.primeCompl), y = IsLocalization.mk' Sₘ a s :=
@@ -175,7 +175,7 @@ include g in
 nonzerodivisor on `N_𝔮` coming from `𝔮` kills a power of the element `m` with `𝔮 = √(0 : m)`,
 hence kills the image of `m`, which is nonzero in `N_𝔮`. -/
 private theorem depth_eq_zero_of_isAssociatedPrime (hq : IsAssociatedPrime q N) :
-    depth Sₘ (maximalIdeal Sₘ) Nₘ = 0 := by
+    Stacks.Module.depth Sₘ (maximalIdeal Sₘ) Nₘ = 0 := by
   by_contra hne
   obtain ⟨a, haq, hareg⟩ := exists_mem_isSMulRegular_algebraMap_of_depth_ne_zero q Sₘ hne
   obtain ⟨m, hm⟩ := hq.eq_radical_colon
@@ -200,7 +200,7 @@ private theorem length_le_depth_localized_of_isWeaklyRegular {R : Type*} [CommRi
     {Mₚ : Type*} [AddCommGroup Mₚ] [Module R Mₚ] [Module Rₚ Mₚ] [IsScalarTower R Rₚ Mₚ]
     (f : M →ₗ[R] Mₚ) [IsLocalizedModule p.primeCompl f] {rs : List R}
     (hmem : ∀ r ∈ rs, r ∈ p) (hreg : IsWeaklyRegular M rs) :
-    (rs.length : ℕ∞) ≤ depth Rₚ (maximalIdeal Rₚ) Mₚ := by
+    (rs.length : ℕ∞) ≤ Stacks.Module.depth Rₚ (maximalIdeal Rₚ) Mₚ := by
   have : Module.Finite Rₚ Mₚ := Module.Finite.of_isLocalizedModule p.primeCompl f
   have hmemₚ : ∀ r ∈ rs.map (algebraMap R Rₚ), r ∈ maximalIdeal Rₚ := by
     rintro r hr
@@ -239,7 +239,7 @@ private theorem length_le_depth_localized (q : Ideal S) [q.IsMaximal] (Sₘ : Ty
     [Algebra S Sₘ] [IsLocalization.AtPrime Sₘ q] [IsLocalRing Sₘ] {Nₘ : Type*} [AddCommGroup Nₘ]
     [Module S Nₘ] [Module Sₘ Nₘ] [IsScalarTower S Sₘ Nₘ] (g : N →ₗ[S] Nₘ)
     [IsLocalizedModule q.primeCompl g] {rs : List R} (hmem : ∀ r ∈ rs, r ∈ maximalIdeal R)
-    (hreg : IsWeaklyRegular N rs) : (rs.length : ℕ∞) ≤ depth Sₘ (maximalIdeal Sₘ) Nₘ := by
+    (hreg : IsWeaklyRegular N rs) : (rs.length : ℕ∞) ≤ Stacks.Module.depth Sₘ (maximalIdeal Sₘ) Nₘ := by
   simpa using length_le_depth_localized_of_isWeaklyRegular q Sₘ g (rs := rs.map (algebraMap R S))
     (fun r hr => by
       obtain ⟨b, hb, rfl⟩ := List.mem_map.mp hr
@@ -257,7 +257,7 @@ private theorem exists_mem_maximalIdeal_isSMulRegular [IsNoetherianRing R]
     (Nₘ : MaximalSpectrum S → Type y) [∀ P, AddCommGroup (Nₘ P)] [∀ P, Module S (Nₘ P)]
     [∀ P, Module (Sₘ P) (Nₘ P)] [∀ P, IsScalarTower S (Sₘ P) (Nₘ P)] (g : ∀ P, N →ₗ[S] Nₘ P)
     [∀ P, IsLocalizedModule P.asIdeal.primeCompl (g P)]
-    (hdepth : ∀ P : MaximalSpectrum S, depth (Sₘ P) (maximalIdeal (Sₘ P)) (Nₘ P) ≠ 0) :
+    (hdepth : ∀ P : MaximalSpectrum S, Stacks.Module.depth (Sₘ P) (maximalIdeal (Sₘ P)) (Nₘ P) ≠ 0) :
     ∃ y ∈ maximalIdeal R, IsSMulRegular N y := by
   have : IsNoetherianRing S := IsNoetherianRing.of_finite R S
   have : Module.Finite R N := Module.Finite.trans S N
@@ -288,7 +288,7 @@ private theorem exists_isWeaklyRegular_length_eq [IsNoetherianRing R] (n : ℕ) 
       (Nₘ : MaximalSpectrum S → Type y) [∀ P, AddCommGroup (Nₘ P)] [∀ P, Module S (Nₘ P)]
       [∀ P, Module (Sₘ P) (Nₘ P)] [∀ P, IsScalarTower S (Sₘ P) (Nₘ P)]
       (g : ∀ P, N →ₗ[S] Nₘ P) [∀ P, IsLocalizedModule P.asIdeal.primeCompl (g P)],
-      (∀ P : MaximalSpectrum S, (n : ℕ∞) ≤ depth (Sₘ P) (maximalIdeal (Sₘ P)) (Nₘ P)) →
+      (∀ P : MaximalSpectrum S, (n : ℕ∞) ≤ Stacks.Module.depth (Sₘ P) (maximalIdeal (Sₘ P)) (Nₘ P)) →
       ∃ rs : List R, rs.length = n ∧ (∀ r ∈ rs, r ∈ maximalIdeal R) ∧
         IsWeaklyRegular N (rs.map (algebraMap R S)) := by
   have : IsNoetherianRing S := IsNoetherianRing.of_finite R S
@@ -328,14 +328,14 @@ public theorem solution
     (Nₘ : MaximalSpectrum S → Type*) [∀ P, AddCommGroup (Nₘ P)] [∀ P, Module S (Nₘ P)]
     [∀ P, Module (Sₘ P) (Nₘ P)] [∀ P, IsScalarTower S (Sₘ P) (Nₘ P)]
     (f : ∀ P, N →ₗ[S] Nₘ P) [∀ P, IsLocalizedModule P.asIdeal.primeCompl (f P)] :
-    depth R (IsLocalRing.maximalIdeal R) N =
+    Stacks.Module.depth R (IsLocalRing.maximalIdeal R) N =
       ⨅ P : MaximalSpectrum S,
         haveI : IsLocalRing (Sₘ P) := IsLocalization.AtPrime.isLocalRing (Sₘ P) P.asIdeal
-        depth (Sₘ P) (IsLocalRing.maximalIdeal (Sₘ P)) (Nₘ P) := by
+        Stacks.Module.depth (Sₘ P) (IsLocalRing.maximalIdeal (Sₘ P)) (Nₘ P) := by
   have inst : ∀ P : MaximalSpectrum S, IsLocalRing (Sₘ P) := fun P =>
     IsLocalization.AtPrime.isLocalRing (Sₘ P) P.asIdeal
-  change depth R (maximalIdeal R) N
-      = ⨅ P : MaximalSpectrum S, depth (Sₘ P) (maximalIdeal (Sₘ P)) (Nₘ P)
+  change Stacks.Module.depth R (maximalIdeal R) N
+      = ⨅ P : MaximalSpectrum S, Stacks.Module.depth (Sₘ P) (maximalIdeal (Sₘ P)) (Nₘ P)
   have : Module.Finite R N := Module.Finite.trans S N
   refine le_antisymm (le_iInf fun P => ?_) (ENat.forall_natCast_le_iff_le.mp fun n hn => ?_)
   · -- `≤`: every weakly regular sequence in `𝔪` localizes.
@@ -435,7 +435,7 @@ ideals `𝔪ᵢ` of `S`, of the depths of the localizations `N_{𝔪ᵢ}` over t
 `S_{𝔪ᵢ}`. Since `S` is semilocal the infimum is a minimum over a finite nonempty set, unless
 `S` is the zero ring, in which case both sides are `⊤`. -/
 @[stacks 0AUK, ega "0 16.4.8" "B finite over A", sga "2 III 2.10" "S finite over local R"]
-public theorem depth_eq_iInf_depth_isLocalized_maximal
+public theorem _root_.Stacks.Module.depth_eq_iInf_depth_isLocalized_maximal
     {R S : Type*} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] [CommRing S] [Algebra R S]
     [Module.Finite R S] {N : Type*} [AddCommGroup N] [Module S N] [Module.Finite S N]
     [Module R N] [IsScalarTower R S N]
@@ -444,10 +444,10 @@ public theorem depth_eq_iInf_depth_isLocalized_maximal
     (Nₘ : MaximalSpectrum S → Type*) [∀ P, AddCommGroup (Nₘ P)] [∀ P, Module S (Nₘ P)]
     [∀ P, Module (Sₘ P) (Nₘ P)] [∀ P, IsScalarTower S (Sₘ P) (Nₘ P)]
     (f : ∀ P, N →ₗ[S] Nₘ P) [∀ P, IsLocalizedModule P.asIdeal.primeCompl (f P)] :
-    depth R (IsLocalRing.maximalIdeal R) N =
+    Stacks.Module.depth R (IsLocalRing.maximalIdeal R) N =
       ⨅ P : MaximalSpectrum S,
         haveI : IsLocalRing (Sₘ P) := IsLocalization.AtPrime.isLocalRing (Sₘ P) P.asIdeal
-        depth (Sₘ P) (IsLocalRing.maximalIdeal (Sₘ P)) (Nₘ P) :=
+        Stacks.Module.depth (Sₘ P) (IsLocalRing.maximalIdeal (Sₘ P)) (Nₘ P) :=
     by exact Stacks.Depth.LocalizedInfimum.solution Sₘ Nₘ f
 
 end Module
@@ -517,7 +517,7 @@ namespace Stacks.Depth.LocalizedCoheightBound
 -- The `universe` command above is scoped to a section that has already been closed.
 universe u v
 
-open Ideal IsLocalRing Module Order RingTheory.Sequence
+open _root_.Ideal IsLocalRing _root_.Module Order RingTheory.Sequence
 
 
 
@@ -528,7 +528,7 @@ variable {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
 /-- **Prime avoidance for the associated primes.** An ideal contained in no associated prime of a
 finite module over a Noetherian ring contains a nonzerodivisor on that module. -/
 private theorem exists_mem_isSMulRegular_of_forall_not_le [IsNoetherianRing R] [Module.Finite R M]
-    {I : Ideal R} (h : ∀ q ∈ associatedPrimes R M, ¬ I ≤ q) : ∃ x ∈ I, IsSMulRegular M x := by
+    {I : _root_.Ideal R} (h : ∀ q ∈ associatedPrimes R M, ¬ I ≤ q) : ∃ x ∈ I, IsSMulRegular M x := by
   have hns : ¬ ((I : Set R) ⊆ ⋃ q ∈ associatedPrimes R M, (q : Set R)) := fun hsub => by
     obtain ⟨q, hq, hle⟩ := (I.subset_union_prime_finite (associatedPrimes.finite R M) (f := id)
       0 0 fun _ hq _ _ ↦ hq.isPrime).1 (by simpa only [id] using hsub)
@@ -541,11 +541,11 @@ private theorem exists_mem_isSMulRegular_of_forall_not_le [IsNoetherianRing R] [
 prime `𝔭`, then `depth_𝔪(M) ≤ coheight 𝔭`: the associated prime bounds the depth by the
 dimension of its own quotient, and a larger prime has a smaller coheight. -/
 private theorem depth_le_coheight_of_le_of_mem_associatedPrimes [IsNoetherianRing R]
-    [IsLocalRing R] [Module.Finite R M] (p : Ideal R) [hp : p.IsPrime] {q : Ideal R}
+    [IsLocalRing R] [Module.Finite R M] (p : _root_.Ideal R) [hp : p.IsPrime] {q : _root_.Ideal R}
     (hq : q ∈ associatedPrimes R M) (hpq : p ≤ q) :
-    depth R (maximalIdeal R) M ≤ coheight (⟨p, hp⟩ : PrimeSpectrum R) := by
+    Stacks.Module.depth R (maximalIdeal R) M ≤ coheight (⟨p, hp⟩ : PrimeSpectrum R) := by
   have hqp : q.IsPrime := hq.isPrime
-  have h : (depth R (maximalIdeal R) M : WithBot ℕ∞) ≤
+  have h : (Stacks.Module.depth R (maximalIdeal R) M : WithBot ℕ∞) ≤
       (coheight (⟨q, hqp⟩ : PrimeSpectrum R) : WithBot ℕ∞) := by
     rw [coheight_eq_ringKrullDim_quotient ⟨q, hqp⟩]
     exact Module.depth_le_ringKrullDim_quotient_of_mem_associatedPrimes hq
@@ -559,9 +559,9 @@ weakly `M`-regular sequence with all terms in `𝔭` whose length `r` satisfies
 `n ≤ r + coheight 𝔭`. The module varies along the induction, `M` being replaced by `M/xM`, so it
 is quantified over inside, while the ring stays fixed. -/
 private theorem exists_isWeaklyRegular_length_add_coheight {R : Type u} [CommRing R]
-    [IsNoetherianRing R] [IsLocalRing R] (p : Ideal R) [hp : p.IsPrime] (n : ℕ) :
+    [IsNoetherianRing R] [IsLocalRing R] (p : _root_.Ideal R) [hp : p.IsPrime] (n : ℕ) :
     ∀ (M : Type v) [AddCommGroup M] [Module R M] [Module.Finite R M],
-      (n : ℕ∞) ≤ depth R (maximalIdeal R) M →
+      (n : ℕ∞) ≤ Stacks.Module.depth R (maximalIdeal R) M →
       ∃ rs : List R, (∀ r ∈ rs, r ∈ p) ∧ IsWeaklyRegular M rs ∧
         (n : ℕ∞) ≤ (rs.length : ℕ∞) + coheight (⟨p, hp⟩ : PrimeSpectrum R) := by
   induction n with
@@ -588,12 +588,12 @@ private theorem exists_isWeaklyRegular_length_add_coheight {R : Type u} [CommRin
 /-- For `(R, 𝔪)` a Noetherian local ring, `M` a finite `R`-module and `𝔭` a prime ideal of `R`,
 `depth_𝔪(M) ≤ depth_{𝔭R_𝔭}(M_𝔭) + dim(R/𝔭)`, both sides read in `WithBot ℕ∞`. -/
 public theorem solution {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
-    (M : Type*) [AddCommGroup M] [Module R M] [Module.Finite R M] (p : Ideal R) [p.IsPrime]
+    (M : Type*) [AddCommGroup M] [Module R M] [Module.Finite R M] (p : _root_.Ideal R) [p.IsPrime]
     (Rₚ : Type*) [CommRing Rₚ] [Algebra R Rₚ] [IsLocalization.AtPrime Rₚ p] [IsLocalRing Rₚ]
     (Mₚ : Type*) [AddCommGroup Mₚ] [Module R Mₚ] [Module Rₚ Mₚ] [IsScalarTower R Rₚ Mₚ]
     (f : M →ₗ[R] Mₚ) [IsLocalizedModule p.primeCompl f] :
-    (depth R (IsLocalRing.maximalIdeal R) M : WithBot ℕ∞) ≤
-      (depth Rₚ (IsLocalRing.maximalIdeal Rₚ) Mₚ : WithBot ℕ∞) + ringKrullDim (R ⧸ p) := by
+    (Stacks.Module.depth R (IsLocalRing.maximalIdeal R) M : WithBot ℕ∞) ≤
+      (Stacks.Module.depth Rₚ (IsLocalRing.maximalIdeal Rₚ) Mₚ : WithBot ℕ∞) + ringKrullDim (R ⧸ p) := by
   rw [← coheight_eq_ringKrullDim_quotient ⟨p, inferInstance⟩, ← WithBot.coe_add, WithBot.coe_le_coe,
     ← ENat.forall_natCast_le_iff_le]
   intro n hn
@@ -699,14 +699,14 @@ inequality is read in `WithBot ℕ∞`, where `ringKrullDim` lives. -/
 @[stacks 0FCC "Stated in `WithBot ℕ∞` with the smaller side on the left, for `Module.depth`
 (Tag 00LI) along the maximal ideals of `R` and of `Rₚ`, and with the localizations presented by
 `IsLocalization.AtPrime` and `IsLocalizedModule`. See the module docstring."]
-public theorem depth_le_depth_localized_add_ringKrullDim_quotient {R : Type*} [CommRing R]
+public theorem _root_.Stacks.Module.depth_le_depth_localized_add_ringKrullDim_quotient {R : Type*} [CommRing R]
     [IsNoetherianRing R] [IsLocalRing R] (M : Type*) [AddCommGroup M] [Module R M]
     [Module.Finite R M] (p : Ideal R) [p.IsPrime] (Rₚ : Type*) [CommRing Rₚ] [Algebra R Rₚ]
     [IsLocalization.AtPrime Rₚ p] [IsLocalRing Rₚ] (Mₚ : Type*) [AddCommGroup Mₚ]
     [Module R Mₚ] [Module Rₚ Mₚ] [IsScalarTower R Rₚ Mₚ] (f : M →ₗ[R] Mₚ)
     [IsLocalizedModule p.primeCompl f] :
-    (depth R (IsLocalRing.maximalIdeal R) M : WithBot ℕ∞) ≤
-      (depth Rₚ (IsLocalRing.maximalIdeal Rₚ) Mₚ : WithBot ℕ∞) + ringKrullDim (R ⧸ p) :=
+    (Stacks.Module.depth R (IsLocalRing.maximalIdeal R) M : WithBot ℕ∞) ≤
+      (Stacks.Module.depth Rₚ (IsLocalRing.maximalIdeal Rₚ) Mₚ : WithBot ℕ∞) + ringKrullDim (R ⧸ p) :=
     by exact Stacks.Depth.LocalizedCoheightBound.solution M p Rₚ Mₚ f
 
 end Module

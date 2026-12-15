@@ -64,9 +64,10 @@ four squares making up the restricted identification are naturality squares of
 * [Stacks Project, Tag 0CS5](https://stacks.math.columbia.edu/tag/0CS5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -79,11 +80,11 @@ variable {R : Type u} [CommRing R] {A B : DifferentialGradedAlgebra R} {M N : Bi
 /-- Precomposition with a homomorphism of differential graded `(A, B)`-bimodules, on the
 `R`-linear co-Yoneda functors of the homotopy category `K(B, d)`. -/
 def coyonedaPrecompHomotopyCategory (f : M ⟶ N) :
-    (linearCoyoneda R (HomotopyCategory B)).obj
+    (linearCoyoneda R (Stacks.DifferentialGradedModule.HomotopyCategory B)).obj
         (Opposite.op ((toHomotopyCategory B).obj N.rightModule)) ⟶
-      (linearCoyoneda R (HomotopyCategory B)).obj
+      (linearCoyoneda R (Stacks.DifferentialGradedModule.HomotopyCategory B)).obj
         (Opposite.op ((toHomotopyCategory B).obj M.rightModule)) :=
-  (linearCoyoneda R (HomotopyCategory B)).map ((toHomotopyCategory B).map f.rightHom).op
+  (linearCoyoneda R (Stacks.DifferentialGradedModule.HomotopyCategory B)).map ((toHomotopyCategory B).map f.rightHom).op
 
 /-- **Tag 09LC is natural in the bimodule, on a representative.** The homomorphism `M ⟶ P`
 attached to the image of a degree-zero cocycle of `Hom^•_B(N, P)` under precomposition with `f` is
@@ -180,3 +181,4 @@ theorem homCohomologyZeroNatIso_precompHomotopyNatTrans (f : M ⟶ N) :
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

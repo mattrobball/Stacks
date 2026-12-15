@@ -43,10 +43,11 @@ of the total complex.
 * [Stacks Project, Tag 0FPQ](https://stacks.math.columbia.edu/tag/0FPQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory ComplexShape
-open TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape
+open _root_.TopologicalSpace
 open scoped Stacks.Topology.SheafTensorAdditiveOnOpens
 
 universe u
@@ -54,19 +55,20 @@ universe u
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] abelianModules hasSheafifyOpens wEqualsLocallyBijectiveOpens
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
   (D : DeRhamDifferential B)
 
 section Monoidal
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategorySheafTensor
-  _root_.SheafOfModules.symmetricCategorySheafTensor
-  _root_.SheafOfModules.monoidalPreadditiveSheafTensor
+attribute [local instance] SheafOfModules.monoidalCategorySheafTensor
+  SheafOfModules.symmetricCategorySheafTensor
+  SheafOfModules.monoidalPreadditiveSheafTensor
   Stacks.Cohomology.MonoidalComplexesOfModules.cochainComplexMonoidalCategory
 
 /-- **The extended wedge product is associative**: `(m ⊗ 𝟙) ≫ m = α ≫ (𝟙 ⊗ m) ≫ m` for
@@ -86,11 +88,11 @@ end Monoidal
 
 section Symmetric
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategorySheafTensor
-  _root_.SheafOfModules.symmetricCategorySheafTensor
-  _root_.SheafOfModules.monoidalPreadditiveSheafTensor
-  _root_.SheafOfModules.monoidalClosedSheafTensor
-  _root_.SheafOfModules.preservesColimit_tensorRight_sheafTensor
+attribute [local instance] SheafOfModules.monoidalCategorySheafTensor
+  SheafOfModules.symmetricCategorySheafTensor
+  SheafOfModules.monoidalPreadditiveSheafTensor
+  SheafOfModules.monoidalClosedSheafTensor
+  SheafOfModules.preservesColimit_tensorRight_sheafTensor
   Stacks.Cohomology.MonoidalComplexesOfModules.cochainComplexMonoidalCategory
   Stacks.Cohomology.MonoidalComplexesOfModules.cochainComplexSymmetricCategory
 
@@ -110,3 +112,4 @@ end Symmetric
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

@@ -60,13 +60,15 @@ of the small étale sites, using that both legs commute with those inclusions on
 * [Stacks Project, Tag 03S3](https://stacks.math.columbia.edu/tag/03S3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v₁ u₁ u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : AlgebraicGeometry.BigEtaleSite.{u})
 
@@ -128,14 +130,14 @@ public theorem smallPushforward_map_hom_app {S T : B.Scheme} (f : T ⟶ S)
 /-- An étale morphism of a big étale site, viewed as an object of the small étale site of its
 target. -/
 public abbrev SmallEtale.ofEtaleHom {T' T : B.Scheme} (f : T' ⟶ T)
-    [Etale (B.inclusion.map f)] : SmallEtale B T.obj T.property :=
-  ⟨Over.mk f, inferInstanceAs (Etale (B.inclusion.map f))⟩
+    [AlgebraicGeometry.Etale (B.inclusion.map f)] : SmallEtale B T.obj T.property :=
+  ⟨Over.mk f, inferInstanceAs (AlgebraicGeometry.Etale (B.inclusion.map f))⟩
 
 /-- **Stacks 03S3.** Composition with an étale morphism of a big étale site is a continuous
 functor between the corresponding small étale sites. This is the continuity of composition with
 a small étale object, indexed by the morphism instead of by the object. -/
 public instance isContinuous_smallEtalePostcompose_ofEtaleHom {T' T : B.Scheme} (f : T' ⟶ T)
-    [Etale (B.inclusion.map f)] :
+    [AlgebraicGeometry.Etale (B.inclusion.map f)] :
     (smallEtalePostcompose B T.obj T.property (SmallEtale.ofEtaleHom B f)).IsContinuous
       (SmallEtale.topology B T'.obj T'.property) (SmallEtale.topology B T.obj T.property) :=
   smallEtalePostcompose_isContinuous B T.obj T.property (SmallEtale.ofEtaleHom B f)
@@ -143,7 +145,7 @@ public instance isContinuous_smallEtalePostcompose_ofEtaleHom {T' T : B.Scheme} 
 /-- **Stacks 03S3.** Composition with an étale morphism `f : T' ⟶ T` of a big étale site is left
 adjoint to base change along `f`, as functors between the corresponding small étale sites. -/
 public def smallEtalePostcomposeBaseChangeAdjunction {T' T : B.Scheme} (f : T' ⟶ T)
-    [Etale (B.inclusion.map f)] :
+    [AlgebraicGeometry.Etale (B.inclusion.map f)] :
     smallEtalePostcompose B T.obj T.property (SmallEtale.ofEtaleHom B f) ⊣
       smallEtaleBaseChange B f :=
   (Over.mapPullbackAdj f).restrictFullyFaithful
@@ -164,7 +166,7 @@ public def smallEtaleBaseChangeLift {S T : B.Scheme} (f : T ⟶ S)
 /-- The unit of the adjunction between composition with an étale morphism and base change along
 it is the canonical lift with identity first component. -/
 public theorem smallEtalePostcomposeBaseChangeAdjunction_unit_app {T' T : B.Scheme} (f : T' ⟶ T)
-    [Etale (B.inclusion.map f)] (U : SmallEtale B T'.obj T'.property) :
+    [AlgebraicGeometry.Etale (B.inclusion.map f)] (U : SmallEtale B T'.obj T'.property) :
     (smallEtalePostcomposeBaseChangeAdjunction B f).unit.app U =
       smallEtaleBaseChangeLift B f
         ((smallEtalePostcompose B T.obj T.property (SmallEtale.ofEtaleHom B f)).obj U) U (𝟙 _)
@@ -196,7 +198,7 @@ public theorem smallEtalePostcomposeBaseChangeAdjunction_unit_app {T' T : B.Sche
 /-- The adjunction of direct images on sheaves induced by the adjunction between composition
 with an étale morphism and base change along it. -/
 public def smallEtalePostcomposePushforwardAdjunction {T' T : B.Scheme} (f : T' ⟶ T)
-    [Etale (B.inclusion.map f)] (A : Type u₁) [Category.{v₁} A] :
+    [AlgebraicGeometry.Etale (B.inclusion.map f)] (A : Type u₁) [Category.{v₁} A] :
     (smallEtalePostcompose B T.obj T.property
         (SmallEtale.ofEtaleHom B f)).sheafPushforwardContinuous A
           (SmallEtale.topology B T'.obj T'.property) (SmallEtale.topology B T.obj T.property) ⊣
@@ -210,7 +212,7 @@ public def smallEtalePostcomposePushforwardAdjunction {T' T : B.Scheme} (f : T' 
 /-- **Stacks 03S3.** For an étale morphism `f`, inverse image of small étale sheaves along `f`
 is the direct image of composition with `f`: the two are left adjoints of the same functor. -/
 public def smallInverseImageIsoPostcomposePushforward {T' T : B.Scheme} (f : T' ⟶ T)
-    [Etale (B.inclusion.map f)] (A : Type u₁) [Category.{v₁} A]
+    [AlgebraicGeometry.Etale (B.inclusion.map f)] (A : Type u₁) [Category.{v₁} A]
     [((smallEtaleBaseChange B f).sheafPushforwardContinuous A
       (SmallEtale.topology B T.obj T.property)
       (SmallEtale.topology B T'.obj T'.property)).IsRightAdjoint] :
@@ -224,7 +226,7 @@ public def smallInverseImageIsoPostcomposePushforward {T' T : B.Scheme} (f : T' 
 /-- The counit of the adjunction of direct images acts on sections by restriction along the unit
 of the adjunction between composition with an étale morphism and base change along it. -/
 public theorem smallEtalePostcomposePushforwardAdjunction_counit_app {T' T : B.Scheme}
-    (f : T' ⟶ T) [Etale (B.inclusion.map f)]
+    (f : T' ⟶ T) [AlgebraicGeometry.Etale (B.inclusion.map f)]
     (F : Sheaf (SmallEtale.topology B T'.obj T'.property) (Type u₁))
     (U : SmallEtale B T'.obj T'.property) :
     ((smallEtalePostcomposePushforwardAdjunction B f (Type u₁)).counit.app F).hom.app (op U) =
@@ -234,7 +236,7 @@ public theorem smallEtalePostcomposePushforwardAdjunction_counit_app {T' T : B.S
 morphism `f`, a morphism out of the inverse image of a sheaf is computed, on sections over `U`,
 from its adjoint by restricting along the unit of the postcomposition adjunction at `U`. -/
 public theorem smallInverseImageIsoPostcomposePushforward_inv_app_comp {T' T : B.Scheme}
-    (f : T' ⟶ T) [Etale (B.inclusion.map f)]
+    (f : T' ⟶ T) [AlgebraicGeometry.Etale (B.inclusion.map f)]
     [((smallEtaleBaseChange B f).sheafPushforwardContinuous (Type u₁)
       (SmallEtale.topology B T.obj T.property)
       (SmallEtale.topology B T'.obj T'.property)).IsRightAdjoint]
@@ -256,7 +258,7 @@ public theorem smallInverseImageIsoPostcomposePushforward_inv_app_comp {T' T : B
     change adj.homEquiv _ _
       ((Adjunction.leftAdjointUniq (B.smallPullbackAdjunction f (Type u₁)) adj).inv.app _ ≫ _) = _
     rw [Adjunction.leftAdjointUniq_inv_app]
-    exact Adjunction.homEquiv_leftAdjointUniq_hom_app_comp adj
+    exact CategoryTheory.Adjunction.homEquiv_leftAdjointUniq_hom_app_comp adj
       (B.smallPullbackAdjunction f (Type u₁)) _
   rw [Adjunction.homEquiv_symm_apply] at he
   exact congrArg (fun a => a.hom.app (op U)) he
@@ -274,3 +276,4 @@ theorem smallEtaleSheafPushforwardCompIso_inv_app_hom_app
 end AlgebraicGeometry
 
 end
+end Stacks

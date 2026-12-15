@@ -38,14 +38,16 @@ type to a quasi-coherent module, which is of finite type on a locally Noetherian
 * [Stacks Project, Tag 0DYA](https://stacks.math.columbia.edu/tag/0DYA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.NaiveCotangentAffineIso
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- **`H^{-1}(NL_{X/Y})` is of finite type** when `f` is locally of finite presentation and `X`
 is locally Noetherian. Finite type is local; on an affine open `V` as in
@@ -96,7 +98,7 @@ finite type on the locally Noetherian `X`, and in all other degrees it is zero. 
 reading of [Stacks Project, Tag 0D0K] used in the proof of [Stacks Project, Tag 0DYA]. -/
 theorem isCoherent_homology_naiveCotangentComplex {X Y : Scheme.{u}} (f : X ⟶ Y)
     [IsLocallyNoetherian Y] [LocallyOfFiniteType f] (i : ℤ) :
-    ((naiveCotangentComplex f).homology i).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((naiveCotangentComplex f).homology i)) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   by_cases hneg : i = -1
   · subst hneg
@@ -107,7 +109,7 @@ theorem isCoherent_homology_naiveCotangentComplex {X Y : Scheme.{u}} (f : X ⟶ 
   by_cases hzero : i = 0
   · subst hzero
     exact ObjectProperty.prop_of_iso
-      (P := fun N : SheafOfModules.{u} X.ringCatSheaf => N.IsCoherent)
+      (P := fun N : SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent N))
       (naiveCotangentComplexHomologyZeroIso f).symm (Hom.isCoherent_relativeDifferentials f)
   exact ProperCoherentFiniteType.isCoherent_of_isZero
     (isZero_homology_naiveCotangentComplex f i hneg hzero)
@@ -115,3 +117,4 @@ theorem isCoherent_homology_naiveCotangentComplex {X Y : Scheme.{u}} (f : X ⟶ 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

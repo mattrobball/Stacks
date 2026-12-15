@@ -44,13 +44,15 @@ sheaves involved are compared argument by argument instead of by unfolding sheaf
 * [Stacks Project, Tag 084D](https://stacks.math.columbia.edu/tag/084D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
@@ -73,7 +75,7 @@ private theorem mapIso_trans_trans_symm_naturality {𝒞 𝒟 : Type*} [Category
   simp only [Iso.trans_hom, Functor.mapIso_hom, Iso.symm_hom, Category.assoc]
   rw [reassoc_of% h₁, reassoc_of% h₂, h₃']
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- The tensor product of two morphisms of quasi-coherent modules on the scheme underlying `U`,
 as a morphism of the quasi-coherent tensor products
@@ -85,10 +87,10 @@ abbrev quasicoherentTensorHom
     quasicoherentTensorObj B S hS U M N ⟶ quasicoherentTensorObj B S hS U M' N' :=
   ObjectProperty.homMk
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedSite.toRingedTopos.O).map a.hom).app
+        (AlgebraicGeometry.Scheme.zariskiRingedSite ((BigFppfOver.toScheme B S hS).obj U)).toRingedTopos.O).map a.hom).app
         N.obj ≫
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedSite.toRingedTopos.O).obj M'.obj).map
+        (AlgebraicGeometry.Scheme.zariskiRingedSite ((BigFppfOver.toScheme B S hS).obj U)).toRingedTopos.O).obj M'.obj).map
         b.hom)
 
 /-- The morphism of attached modules of a morphism of quasi-coherent modules on the scheme
@@ -98,7 +100,7 @@ theorem representedQuasicoherentSchemeEquivalence_functor_map_hom
       ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory} (x : M ⟶ M') :
     ((representedQuasicoherentSchemeEquivalence B S hS U).functor.map x).hom =
       (representedSmallEtaleModuleEquivalence B S hS U).functor.map
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).map x.hom) :=
   rfl
 
@@ -113,9 +115,9 @@ theorem representedQuasicoherentSchemeTensorIso_eq
     representedQuasicoherentSchemeTensorIso B S hS U M N =
       (representedSmallEtaleModuleEquivalence B S hS U).functor.mapIso
           (Stacks.SheafOfModules.pullbackTensorIsoTransport
-            (_root_.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom
+            (SmallEtale.toZariskiRingedToposModulesHom
               (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
-            (_root_.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso
+            (SmallEtale.pullbackModulesToZariskiIso
               (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
             M.obj N.obj) ≪≫
         Stacks.SheafOfModules.pullbackTensorIsoTransport
@@ -125,9 +127,9 @@ theorem representedQuasicoherentSchemeTensorIso_eq
           (Stacks.SheafOfModules.pullbackModulesReindexIso
             (SmallEtale.topology B S hS (yoneda.obj U)) (representedSmallEtaleEquivalence B S hS U)
             (representedSchemeCommRingStructureSheaf B S hS U))
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj M.obj)
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj N.obj) ≪≫
         (modulesTensorObjIso B S hS (yoneda.obj U)
           (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U)
@@ -150,9 +152,9 @@ theorem representedQuasicoherentSchemeTensorIso_hom_naturality
           ((representedQuasicoherentSchemeEquivalence B S hS U).functor.map a).hom
           ((representedQuasicoherentSchemeEquivalence B S hS U).functor.map b).hom := by
   have n₁ := Stacks.SheafOfModules.pullbackTensorIsoTransport_hom_naturality
-    (_root_.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom
+    (SmallEtale.toZariskiRingedToposModulesHom
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
-    (_root_.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso
+    (SmallEtale.pullbackModulesToZariskiIso
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
     a.hom b.hom
   have h₁ := ((representedSmallEtaleModuleEquivalence B S hS U).functor.map_comp _ _).symm.trans
@@ -165,18 +167,18 @@ theorem representedQuasicoherentSchemeTensorIso_hom_naturality
     (Stacks.SheafOfModules.pullbackModulesReindexIso
       (SmallEtale.topology B S hS (yoneda.obj U)) (representedSmallEtaleEquivalence B S hS U)
       (representedSchemeCommRingStructureSheaf B S hS U))
-    ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+    ((SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property).map a.hom)
-    ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+    ((SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property).map b.hom)
   have h₃ := modulesTensorObjIso_hom_naturality B S hS
     ((representedQuasicoherentSchemeEquivalence B S hS U).functor.map a).hom
     ((representedQuasicoherentSchemeEquivalence B S hS U).functor.map b).hom
   exact mapIso_trans_trans_symm_naturality (representedSmallEtaleModuleEquivalence B S hS U).functor
-    (x := (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+    (x := (SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj
         (quasicoherentTensorObj B S hS U M N).obj)
-    (x' := (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+    (x' := (SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj
         (quasicoherentTensorObj B S hS U M' N').obj)
     _ _ _ _ _ _ _ _ (representedQuasicoherentSchemeEquivalence_functor_map_hom B S hS U _) _ _ rfl
@@ -186,3 +188,4 @@ theorem representedQuasicoherentSchemeTensorIso_hom_naturality
 end AlgebraicGeometry.Space
 
 end
+end Stacks

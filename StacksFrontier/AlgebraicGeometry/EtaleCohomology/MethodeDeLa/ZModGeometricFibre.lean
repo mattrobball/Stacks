@@ -91,20 +91,20 @@ theorem zmodFiniteTypeLocallyConstant_constantZMod :
       ⟨(Stacks.ConstantSheaf.overPullbackConstantSheafIso X.smallEtaleTopology
         (ModuleCat.{u + 1} (ZMod ℓ)) U).app _⟩⟩⟩
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
 
 /-- Restriction of sheaves from Mathlib's small étale site to the size-bounded small étale site
 of Stacks 021B, the functor of the equivalence `AlgebraicGeometry.SmallEtale.sheafEquiv`. -/
 abbrev toBoundedSite (A : Type*) [Category A] :
-    Sheaf X.obj.smallEtaleTopology A ⥤ Sheaf (SmallEtale.topology B X.obj X.property) A :=
-  (SmallEtale.toEtaleSite B X.obj X.property).sheafPushforwardContinuous A
-    (SmallEtale.topology B X.obj X.property) X.obj.smallEtaleTopology
+    Sheaf X.obj.smallEtaleTopology A ⥤ Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) A :=
+  (AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property).sheafPushforwardContinuous A
+    (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) X.obj.smallEtaleTopology
 
 /-- Restriction to the size-bounded small étale site is an equivalence for abelian sheaves. -/
 instance isEquivalence_toBoundedSite_addCommGrp :
     (toBoundedSite B X AddCommGrpCat.{u + 1}).IsEquivalence :=
   haveI : ∀ Y : (X.obj.Etale)ᵒᵖ,
-      HasLimitsOfShape (StructuredArrow Y (SmallEtale.toEtaleSite B X.obj X.property).op)
+      HasLimitsOfShape (StructuredArrow Y (AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property).op)
         AddCommGrpCat.{u + 1} :=
     fun _ ↦ hasLimitsOfShape_of_essentiallySmall.{u} _ _
   inferInstance
@@ -120,54 +120,54 @@ variable {ℓ B X} in
 theorem isFiniteLocallyConstant_toBoundedSite_forgetZMod [NeZero ℓ]
     {G : Sheaf X.obj.smallEtaleTopology (ModuleCat.{u + 1} (ZMod ℓ))}
     (hG : zmodFiniteTypeLocallyConstant ℓ X.obj G) :
-    isFiniteLocallyConstantAbelianSheaf.{u, u + 1, u + 1} (SmallEtale.topology B X.obj X.property)
+    isFiniteLocallyConstantAbelianSheaf.{u, u + 1, u + 1} (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       ((toBoundedSite B X AddCommGrpCat.{u + 1}).obj ((forgetZMod ℓ X.obj).obj G)) := by
   have h₁ := isFiniteLocallyConstant_forgetModule.{u, u + 1} X.obj.smallEtaleTopology (ZMod ℓ) G
     (isFiniteLocallyConstant_of_zmodFiniteTypeLocallyConstant hG)
   rw [← sheafCompose_forget₂_forget] at h₁
   exact isFiniteLocallyConstant_of_forget _ _
-    ((SmallEtale.isFiniteLocallyConstant_iff_toEtaleSite B X.obj X.property _).mp h₁)
+    ((AlgebraicGeometry.SmallEtale.isFiniteLocallyConstant_iff_toEtaleSite B X.obj X.property _).mp h₁)
 
 /-- The underlying abelian sheaf of a finite type locally constant sheaf of `F_ℓ`-vector spaces,
 transported to the size-bounded small étale site, as a finite locally constant abelian sheaf. -/
 def zmodToFiniteLocallyConstantAbelian [NeZero ℓ] :
     (zmodFiniteTypeLocallyConstant ℓ X.obj).FullSubcategory ⥤
       (isFiniteLocallyConstantAbelianSheaf.{u, u + 1, u + 1}
-        (SmallEtale.topology B X.obj X.property)).FullSubcategory :=
+        (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)).FullSubcategory :=
   ObjectProperty.lift _
     ((zmodFiniteTypeLocallyConstant ℓ X.obj).ι ⋙ forgetZMod ℓ X.obj ⋙
       toBoundedSite B X AddCommGrpCat.{u + 1})
     fun G ↦ isFiniteLocallyConstant_toBoundedSite_forgetZMod G.property
 
-variable [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
 
 /-- **The geometric fibre at `x` of a finite type locally constant sheaf of `F_ℓ`-vector
 spaces**, with its action of `π₁(X, x)`: the finite discrete module of Tag 0DV5 (2) attached to
 its underlying abelian sheaf. -/
 def zmodGeometricFibre [NeZero ℓ] :
     (zmodFiniteTypeLocallyConstant ℓ X.obj).FullSubcategory ⥤
-      Action AddCommGrpCat.{u + 1} (EtaleFundamentalGroup X.obj x) :=
-  zmodToFiniteLocallyConstantAbelian ℓ B X ⋙ (geometricFibreAbelianEquivalence B X x).functor ⋙
-    (ContinuousGAddCommGrp.isFinite.{u + 1, u + 1} (EtaleFundamentalGroup X.obj x)).ι ⋙
-      ContinuousGAddCommGrp.toAction _
+      Action AddCommGrpCat.{u + 1} (AlgebraicGeometry.EtaleFundamentalGroup X.obj x) :=
+  zmodToFiniteLocallyConstantAbelian ℓ B X ⋙ (AlgebraicGeometry.geometricFibreAbelianEquivalence B X x).functor ⋙
+    (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u + 1, u + 1} (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).ι ⋙
+      CategoryTheory.ContinuousGAddCommGrp.toAction _
 
 /-- The geometric fibre functor `zmodGeometricFibre ℓ B X x` is additive. -/
 instance [NeZero ℓ] : (zmodGeometricFibre ℓ B X x).Additive := by
-  have : (ContinuousGAddCommGrp.toAction.{u + 1, u + 1} (EtaleFundamentalGroup X.obj x)).Additive :=
+  have : (CategoryTheory.ContinuousGAddCommGrp.toAction.{u + 1, u + 1} (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).Additive :=
     { map_add := rfl }
   unfold zmodGeometricFibre zmodToFiniteLocallyConstantAbelian
   infer_instance
 
 /-- The geometric fibre functor `zmodGeometricFibre ℓ B X x` is faithful. -/
 instance [NeZero ℓ] : (zmodGeometricFibre ℓ B X x).Faithful := by
-  have : (ContinuousGAddCommGrp.toAction.{u + 1, u + 1} (EtaleFundamentalGroup X.obj x)).Faithful :=
+  have : (CategoryTheory.ContinuousGAddCommGrp.toAction.{u + 1, u + 1} (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).Faithful :=
     ((ObjectProperty.fullyFaithfulι _).comp (ObjectProperty.fullyFaithfulι _)).faithful
   unfold zmodGeometricFibre zmodToFiniteLocallyConstantAbelian
   infer_instance
 
 /-- The geometric fibre functor `zmodGeometricFibre ℓ B X x` is full. -/
 instance [NeZero ℓ] : (zmodGeometricFibre ℓ B X x).Full := by
-  have : (ContinuousGAddCommGrp.toAction.{u + 1, u + 1} (EtaleFundamentalGroup X.obj x)).Full :=
+  have : (CategoryTheory.ContinuousGAddCommGrp.toAction.{u + 1, u + 1} (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).Full :=
     ((ObjectProperty.fullyFaithfulι _).comp (ObjectProperty.fullyFaithfulι _)).full
   unfold zmodGeometricFibre zmodToFiniteLocallyConstantAbelian
   infer_instance
@@ -175,7 +175,7 @@ instance [NeZero ℓ] : (zmodGeometricFibre ℓ B X x).Full := by
 /-- The finite locally constant sheaf of sets underlying the transported abelian sheaf of `G`. -/
 abbrev zmodFibreSetSheaf [NeZero ℓ] (G : (zmodFiniteTypeLocallyConstant ℓ X.obj).FullSubcategory) :
     (isFiniteLocallyConstantSetSheaf.{u, u + 1, u + 1}
-      (SmallEtale.topology B X.obj X.property)).FullSubcategory :=
+      (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)).FullSubcategory :=
   (forgetFiniteLocallyConstantAbelianSheaf _).obj ((zmodToFiniteLocallyConstantAbelian ℓ B X).obj G)
 
 /-- **The geometric fibre of `G` is the geometric fibre of the cover representing its underlying
@@ -183,36 +183,36 @@ sheaf of sets.** -/
 def zmodGeometricFibreEquiv [NeZero
     ℓ] (G : (zmodFiniteTypeLocallyConstant ℓ X.obj).FullSubcategory) :
     ((zmodGeometricFibre ℓ B X x).obj G).V ≃
-      (finiteEtaleFiberFunctor x).obj ((representingCover B X).obj (zmodFibreSetSheaf ℓ B X G)) :=
-  geometricFibreSetEquiv B X x _
+      (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj ((AlgebraicGeometry.representingCover B X).obj (zmodFibreSetSheaf ℓ B X G)) :=
+  AlgebraicGeometry.geometricFibreSetEquiv B X x _
 
 /-- The equivalence `zmodGeometricFibreEquiv` intertwines the action of `π₁(X, x)` with
 evaluation of natural automorphisms of the fibre functor on the representing cover. -/
 theorem zmodGeometricFibreEquiv_smul [NeZero ℓ]
     (G : (zmodFiniteTypeLocallyConstant ℓ
-        X.obj).FullSubcategory) (σ : EtaleFundamentalGroup X.obj x)
+        X.obj).FullSubcategory) (σ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x)
     (a : ((zmodGeometricFibre ℓ B X x).obj G).V) :
     zmodGeometricFibreEquiv ℓ B X x G ((((zmodGeometricFibre ℓ B X x).obj G).ρ σ).asHom a) =
-      (σ.asIso.app ((representingCover B X).obj (zmodFibreSetSheaf ℓ B X G))).hom
+      (σ.asIso.app ((AlgebraicGeometry.representingCover B X).obj (zmodFibreSetSheaf ℓ B X G))).hom
         (zmodGeometricFibreEquiv ℓ B X x G a) :=
-  geometricFibreSetEquiv_smul B X x _ σ a
+  AlgebraicGeometry.geometricFibreSetEquiv_smul B X x _ σ a
 
 /-- The equivalence `zmodGeometricFibreEquiv` is natural. -/
 theorem zmodGeometricFibreEquiv_naturality [NeZero ℓ]
     {G H : (zmodFiniteTypeLocallyConstant ℓ X.obj).FullSubcategory} (f : G ⟶ H)
     (a : ((zmodGeometricFibre ℓ B X x).obj G).V) :
     zmodGeometricFibreEquiv ℓ B X x H (((zmodGeometricFibre ℓ B X x).map f).hom a) =
-      (finiteEtaleFiberFunctor x).map ((representingCover B X).map
+      (AlgebraicGeometry.finiteEtaleFiberFunctor x).map ((AlgebraicGeometry.representingCover B X).map
         ((forgetFiniteLocallyConstantAbelianSheaf _).map
           ((zmodToFiniteLocallyConstantAbelian ℓ B X).map f)))
         (zmodGeometricFibreEquiv ℓ B X x G a) :=
-  geometricFibreSetEquiv_naturality B X x _ a
+  AlgebraicGeometry.geometricFibreSetEquiv_naturality B X x _ a
 
 /-- The image of a finite type locally constant sheaf of `F_ℓ`-vector spaces is finite. -/
 instance finite_zmodGeometricFibre_obj [NeZero ℓ]
     (G : (zmodFiniteTypeLocallyConstant ℓ X.obj).FullSubcategory) :
     Finite ((zmodGeometricFibre ℓ B X x).obj G).V :=
-  ((geometricFibreAbelianEquivalence B X x).functor.obj
+  ((AlgebraicGeometry.geometricFibreAbelianEquivalence B X x).functor.obj
     ((zmodToFiniteLocallyConstantAbelian ℓ B X).obj G)).property
 
 omit [ConnectedSpace X.obj] in
@@ -230,11 +230,11 @@ because it preserves finite colimits. -/
 theorem surjective_zmodGeometricFibre_map_of_epi [NeZero ℓ]
     {G H : (zmodFiniteTypeLocallyConstant ℓ X.obj).FullSubcategory} (f : G ⟶ H) (hf : Epi f.hom) :
     Function.Surjective ((zmodGeometricFibre ℓ B X x).map f).hom := by
-  have h2 : Epi ((sheafCompose (SmallEtale.topology B X.obj X.property)
+  have h2 : Epi ((sheafCompose (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (forget AddCommGrpCat.{u + 1})).map
         ((toBoundedSite B X AddCommGrpCat.{u + 1}).map ((forgetZMod ℓ X.obj).map f.hom))) := by
     rw [← Sheaf.isLocallySurjective_iff_epi]
-    have : Presheaf.IsLocallySurjective (SmallEtale.topology B X.obj X.property)
+    have : Presheaf.IsLocallySurjective (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
         ((sheafToPresheaf _ _).map ((toBoundedSite B X AddCommGrpCat.{u + 1}).map
           ((forgetZMod ℓ X.obj).map f.hom))) :=
       (Sheaf.isLocallySurjective_iff_epi' (φ := (toBoundedSite B X AddCommGrpCat.{u + 1}).map
@@ -243,11 +243,11 @@ theorem surjective_zmodGeometricFibre_map_of_epi [NeZero ℓ]
     infer_instance
   let g := (forgetFiniteLocallyConstantAbelianSheaf _).map
     ((zmodToFiniteLocallyConstantAbelian ℓ B X).map f)
-  have h3 : Epi (C := FiniteLocallyConstantSheaf B X) g := (ObjectProperty.ι _).epi_of_epi_map h2
-  have h4 : Epi ((representingCover B X).map g) :=
-    (finiteLocallyConstantFiniteEtaleEquivalence B X).functor.map_epi g
+  have h3 : Epi (C := AlgebraicGeometry.FiniteLocallyConstantSheaf B X) g := (ObjectProperty.ι _).epi_of_epi_map h2
+  have h4 : Epi ((AlgebraicGeometry.representingCover B X).map g) :=
+    (AlgebraicGeometry.finiteLocallyConstantFiniteEtaleEquivalence B X).functor.map_epi g
   have := Stacks.FundamentalGroup.preservesFiniteColimits_finiteEtaleFiberFunctor x
-  have h5 : Function.Surjective ((finiteEtaleFiberFunctor x).map ((representingCover B X).map g)) :=
+  have h5 : Function.Surjective ((AlgebraicGeometry.finiteEtaleFiberFunctor x).map ((AlgebraicGeometry.representingCover B X).map g)) :=
     (epi_iff_surjective _).mp (Functor.map_epi _ _)
   intro b
   obtain ⟨a, ha⟩ := h5 (zmodGeometricFibreEquiv ℓ B X x H b)
@@ -260,20 +260,20 @@ variable {ℓ B X} in
 trivial cover with `ℓ` sheets.** -/
 def representingCoverConstantIso [NeZero ℓ]
     (hK : zmodFiniteTypeLocallyConstant ℓ X.obj (constantZMod.{0} ℓ X.obj)) :
-    (representingCover B X).obj (zmodFibreSetSheaf ℓ B X ⟨constantZMod.{0} ℓ X.obj, hK⟩) ≅
-      trivialCover (ULift.{u} (ZMod ℓ)) := by
-  let J := SmallEtale.topology B X.obj X.property
+    (AlgebraicGeometry.representingCover B X).obj (zmodFibreSetSheaf ℓ B X ⟨constantZMod.{0} ℓ X.obj, hK⟩) ≅
+      AlgebraicGeometry.trivialCover (ULift.{u} (ZMod ℓ)) := by
+  let J := AlgebraicGeometry.SmallEtale.topology B X.obj X.property
   let ι := ULift.{u} (ZMod ℓ)
   have := preservesSheafification_forget_moduleCat.{u, u + 1, u} X.obj.smallEtaleTopology (ZMod ℓ)
-  have : ∀ P : (SmallEtale B X.obj X.property)ᵒᵖ ⥤ Type (u + 1),
-      (SmallEtale.toEtaleSite B X.obj X.property).op.HasPointwiseRightKanExtension P :=
+  have : ∀ P : (AlgebraicGeometry.SmallEtale B X.obj X.property)ᵒᵖ ⥤ Type (u + 1),
+      (AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property).op.HasPointwiseRightKanExtension P :=
     fun P Y ↦ by
       have := hasLimitsOfShape_of_essentiallySmall.{u}
-        (StructuredArrow Y (SmallEtale.toEtaleSite B X.obj X.property).op) (Type (u + 1))
+        (StructuredArrow Y (AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property).op) (Type (u + 1))
       infer_instance
   let M := ModuleCat.of (ZMod ℓ) (ULift.{u + 1} (ZMod ℓ))
   let e₁ : (zmodFibreSetSheaf ℓ B X ⟨constantZMod.{0} ℓ X.obj, hK⟩).obj ≅
-      (Sheaf.sheafifiedYoneda J).obj (splitObj B X.property ι) :=
+      (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (splitObj B X.property ι) :=
     eqToIso (congrArg (toBoundedSite B X (Type (u + 1))).obj
         (sheafCompose_forget₂_forget.{u, u + 1} X.obj.smallEtaleTopology (ZMod ℓ)
           (constantZMod.{0} ℓ X.obj))) ≪≫
@@ -281,19 +281,19 @@ def representingCoverConstantIso [NeZero ℓ]
         ((constantCommuteCompose X.obj.smallEtaleTopology (forget (ModuleCat.{u + 1} (ZMod ℓ)))).app
           M) ≪≫
       (Stacks.Cohomology.DenseSubsiteConstant.constantSheafPushforwardContinuousIso J
-        X.obj.smallEtaleTopology (SmallEtale.toEtaleSite B X.obj X.property)
+        X.obj.smallEtaleTopology (AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property)
             (Type (u + 1))).app _ ≪≫
       (constantSheaf J (Type (u + 1))).mapIso
         (Equiv.toIso (Equiv.ulift.trans (Equiv.ulift.symm.trans Equiv.ulift.symm))) ≪≫
       constantSheafIsoSheafifiedYonedaSplitObj B X.property ι
-  let U : (finiteSmallEtaleObjects B X).FullSubcategory :=
+  let U : (AlgebraicGeometry.finiteSmallEtaleObjects B X).FullSubcategory :=
     ⟨splitObj B X.property ι, isFinite_hom_splitObj B X.property ι⟩
   let e₂ : zmodFibreSetSheaf ℓ B X ⟨constantZMod.{0} ℓ X.obj, hK⟩ ≅
-      (finiteSmallEtaleToFiniteLocallyConstant B X).obj U :=
+      (AlgebraicGeometry.finiteSmallEtaleToFiniteLocallyConstant B X).obj U :=
     ObjectProperty.isoMk _ e₁
-  exact (representingCover B X).mapIso e₂ ≪≫
-    (finiteEtaleSiteEquivalence B X).functor.mapIso
-      ((finiteSmallEtaleToFiniteLocallyConstant B X).asEquivalence.unitIso.app U).symm ≪≫
+  exact (AlgebraicGeometry.representingCover B X).mapIso e₂ ≪≫
+    (AlgebraicGeometry.finiteEtaleSiteEquivalence B X).functor.mapIso
+      ((AlgebraicGeometry.finiteSmallEtaleToFiniteLocallyConstant B X).asEquivalence.unitIso.app U).symm ≪≫
     MorphismProperty.Over.isoMk (Iso.refl _)
 
 variable {ℓ B X} in
@@ -301,24 +301,24 @@ variable {ℓ B X} in
 theorem card_zmodGeometricFibre_constant_and_smul [NeZero ℓ]
     (hK : zmodFiniteTypeLocallyConstant ℓ X.obj (constantZMod.{0} ℓ X.obj)) :
     Nat.card ((zmodGeometricFibre ℓ B X x).obj ⟨constantZMod.{0} ℓ X.obj, hK⟩).V = ℓ ∧
-      ∀ (σ : EtaleFundamentalGroup X.obj x)
+      ∀ (σ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x)
         (a : ((zmodGeometricFibre ℓ B X x).obj ⟨constantZMod.{0} ℓ X.obj, hK⟩).V),
         (((zmodGeometricFibre ℓ B X x).obj ⟨constantZMod.{0} ℓ X.obj, hK⟩).ρ σ).asHom a = a := by
   set K : (zmodFiniteTypeLocallyConstant ℓ X.obj).FullSubcategory := ⟨constantZMod.{0} ℓ X.obj, hK⟩
   let φ := representingCoverConstantIso (B := B) hK
   let e : ((zmodGeometricFibre ℓ B X x).obj K).V ≃
-      (finiteEtaleFiberFunctor x).obj (trivialCover (ULift.{u} (ZMod ℓ))) :=
-    (zmodGeometricFibreEquiv ℓ B X x K).trans ((finiteEtaleFiberFunctor x).mapIso φ).toEquiv
-  obtain ⟨hcard, htriv⟩ := card_finiteEtaleFiber_trivialCover_and_smul x (ULift.{u} (ZMod ℓ))
+      (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (AlgebraicGeometry.trivialCover (ULift.{u} (ZMod ℓ))) :=
+    (zmodGeometricFibreEquiv ℓ B X x K).trans ((AlgebraicGeometry.finiteEtaleFiberFunctor x).mapIso φ).toEquiv
+  obtain ⟨hcard, htriv⟩ := AlgebraicGeometry.card_finiteEtaleFiber_trivialCover_and_smul x (ULift.{u} (ZMod ℓ))
   refine ⟨by rw [Nat.card_congr e, hcard, Nat.card_ulift, Nat.card_zmod], fun σ a ↦ ?_⟩
   apply e.injective
   have hn := congrArg (fun f ↦ f (zmodGeometricFibreEquiv ℓ B X x K a))
     (σ.asIso.hom.naturality φ.hom)
   simp only [types_comp_apply] at hn
-  change (finiteEtaleFiberFunctor x).map φ.hom (zmodGeometricFibreEquiv ℓ B X x K _) =
-    (finiteEtaleFiberFunctor x).map φ.hom (zmodGeometricFibreEquiv ℓ B X x K a)
+  change (AlgebraicGeometry.finiteEtaleFiberFunctor x).map φ.hom (zmodGeometricFibreEquiv ℓ B X x K _) =
+    (AlgebraicGeometry.finiteEtaleFiberFunctor x).map φ.hom (zmodGeometricFibreEquiv ℓ B X x K a)
   rw [zmodGeometricFibreEquiv_smul]
-  change (finiteEtaleFiberFunctor x).map φ.hom (σ.asIso.hom.app _ _) = _
+  change (AlgebraicGeometry.finiteEtaleFiberFunctor x).map φ.hom (σ.asIso.hom.app _ _) = _
   rw [← hn]
   exact htriv σ _
 
@@ -330,11 +330,11 @@ representing the underlying sheaf of sets of `G`, then `G` has a finite filtrati
 subobject to the whole sheaf whose successive quotients are the constant sheaf `Z/ℓZ`. -/
 theorem exists_relSeries_constantRankOneStep_of_monodromy (hℓ : ℓ.Prime)
     (G : Sheaf X.obj.smallEtaleTopology (ModuleCat.{u + 1} (ZMod ℓ)))
-    (hG : zmodFiniteTypeLocallyConstant ℓ X.obj G) (Y : FiniteEtaleOver X.obj)
+    (hG : zmodFiniteTypeLocallyConstant ℓ X.obj G) (Y : AlgebraicGeometry.FiniteEtaleOver X.obj)
     (eY : (have : NeZero ℓ := ⟨hℓ.ne_zero⟩
-      (representingCover B X).obj (zmodFibreSetSheaf ℓ B X ⟨G, hG⟩)) ≅ Y)
-    (hmon : ∀ σ : EtaleFundamentalGroup X.obj x, ∃ k : ℕ,
-      ∀ p : (finiteEtaleFiberFunctor x).obj Y, ((σ ^ (ℓ ^ k)).asIso.app Y).hom p = p) :
+      (AlgebraicGeometry.representingCover B X).obj (zmodFibreSetSheaf ℓ B X ⟨G, hG⟩)) ≅ Y)
+    (hmon : ∀ σ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x, ∃ k : ℕ,
+      ∀ p : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj Y, ((σ ^ (ℓ ^ k)).asIso.app Y).hom p = p) :
     ∃ F : RelSeries (ConstantRankOneStep.{0} ℓ G),
       IsZero (Subobject.underlying.obj F.head) ∧ IsIso F.last.arrow := by
   have : NeZero ℓ := ⟨hℓ.ne_zero⟩
@@ -348,11 +348,11 @@ theorem exists_relSeries_constantRankOneStep_of_monodromy (hℓ : ℓ.Prime)
   obtain ⟨k, hk⟩ := hmon σ
   refine ⟨k, fun a ↦ (zmodGeometricFibreEquiv ℓ B X x ⟨G, hG⟩).injective ?_⟩
   rw [zmodGeometricFibreEquiv_smul]
-  apply ((finiteEtaleFiberFunctor x).mapIso eY).toEquiv.injective
+  apply ((AlgebraicGeometry.finiteEtaleFiberFunctor x).mapIso eY).toEquiv.injective
   have hn := congrArg (fun f ↦ f (zmodGeometricFibreEquiv ℓ B X x ⟨G, hG⟩ a))
     ((σ ^ (ℓ ^ k)).asIso.hom.naturality eY.hom)
   simp only [types_comp_apply] at hn
-  change (finiteEtaleFiberFunctor x).map eY.hom ((σ ^ (ℓ ^ k)).asIso.hom.app _ _) = _
+  change (AlgebraicGeometry.finiteEtaleFiberFunctor x).map eY.hom ((σ ^ (ℓ ^ k)).asIso.hom.app _ _) = _
   rw [← hn]
   exact hk _
 

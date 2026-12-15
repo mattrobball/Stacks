@@ -40,26 +40,28 @@ representable; so Stacks 06CX applies to it.
 * [Stacks Project, Tag 0DNP](https://stacks.math.columbia.edu/tag/0DNP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An atlas of `𝒳` lifting objects along single fppf morphisms, whose composite with a locally
 finitely presented `f` is limit preserving on objects.** See the module documentation. -/
 theorem exists_atlas_isLimitPreservingOnObjects_comp
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
     (hf : IsLocallyOfFinitePresentation B S hS f) :
-    ∃ (𝒲 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (a : 𝒲 ⟶ 𝒳.val),
+    ∃ (𝒲 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (a : 𝒲 ⟶ 𝒳.val),
       (∀ (U : BigFppfOver B S hS) (y : 𝒳.val.val.p.Fiber U),
-        ∃ (T : B.Schemes) (m : T ⟶ U.left), Flat (B.inclusion.map m) ∧
-          LocallyOfFinitePresentation (B.inclusion.map m) ∧ Surjective (B.inclusion.map m) ∧
-          ∃ (z : 𝒲.val.obj) (φ : (CatFiberedInGroupoids.homFunctor a).obj z ⟶ y.val),
+        ∃ (T : B.Schemes) (m : T ⟶ U.left), AlgebraicGeometry.Flat (B.inclusion.map m) ∧
+          AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map m) ∧ AlgebraicGeometry.Surjective (B.inclusion.map m) ∧
+          ∃ (z : 𝒲.val.obj) (φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor a).obj z ⟶ y.val),
             𝒳.val.val.p.IsHomLift
               (Over.homMk m rfl : (Over.mk (m ≫ U.hom) : BigFppfOver B S hS) ⟶ U) φ) ∧
       BigFppfOver.IsLimitPreservingOnObjects.{u, u, u} B S hS 𝒲 𝒴.val (a ≫ f.hom) := by
@@ -87,3 +89,4 @@ theorem exists_atlas_isLimitPreservingOnObjects_comp
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

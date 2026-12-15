@@ -93,7 +93,7 @@ not unify with the ringed space's single `u` by instance search.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Stacks.StrictlyPerfect AlgebraicGeometry
 
 universe d u
 
@@ -115,7 +115,7 @@ variable {A B D : Type*} [Category A] [Category B] [Category D]
 
 It is a morphism of complexes because the second factor has no differential, so the component of
 the total differential in the second variable vanishes. -/
-def totalSingleInclusion (K : CochainComplex A ℤ) :
+def _root_.Stacks.CochainComplex.KFlatBifunctor.totalSingleInclusion (K : CochainComplex A ℤ) :
     ((F.flip.obj M).mapHomologicalComplex (ComplexShape.up ℤ)).obj K ⟶
       HomologicalComplex.mapBifunctor K ((CochainComplex.singleFunctor B 0).obj M) F
         (ComplexShape.up ℤ) where
@@ -137,7 +137,7 @@ def totalSingleInclusion (K : CochainComplex A ℤ) :
 
 /-- **The summand at `(i, 0)` is the whole biproduct.** All the other summands of degree `i` of
 `Tot(F(K, M[0]))` vanish, because `F(K^a, -)` kills the zero object. -/
-lemma isIso_ιMapBifunctor_single_right (K : CochainComplex A ℤ) (i : ℤ) :
+lemma _root_.Stacks.CochainComplex.KFlatBifunctor.isIso_ιMapBifunctor_single_right (K : CochainComplex A ℤ) (i : ℤ) :
     IsIso (HomologicalComplex.ιMapBifunctor K ((CochainComplex.singleFunctor B 0).obj M) F
       (ComplexShape.up ℤ) i 0 i (by simp)) := by
   refine ⟨HomologicalComplex.mapBifunctorDesc (fun a b hab =>
@@ -156,24 +156,24 @@ lemma isIso_ιMapBifunctor_single_right (K : CochainComplex A ℤ) (i : ℤ) :
         (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0 M b hb)).eq_of_src _ _
 
 /-- The inclusion of the degree-zero summand is an isomorphism of complexes. -/
-lemma isIso_totalSingleInclusion (K : CochainComplex A ℤ) :
-    IsIso (totalSingleInclusion F M K) := by
-  have (i : ℤ) : IsIso ((totalSingleInclusion F M K).f i) := by
-    have := isIso_ιMapBifunctor_single_right F M K i
-    dsimp [totalSingleInclusion]
+lemma _root_.Stacks.CochainComplex.KFlatBifunctor.isIso_totalSingleInclusion (K : CochainComplex A ℤ) :
+    IsIso (Stacks.CochainComplex.KFlatBifunctor.totalSingleInclusion F M K) := by
+  have (i : ℤ) : IsIso ((Stacks.CochainComplex.KFlatBifunctor.totalSingleInclusion F M K).f i) := by
+    have := Stacks.CochainComplex.KFlatBifunctor.isIso_ιMapBifunctor_single_right F M K i
+    dsimp [Stacks.CochainComplex.KFlatBifunctor.totalSingleInclusion]
     infer_instance
   exact HomologicalComplex.Hom.isIso_of_components _
 
 /-- The inclusion of the degree-zero summand is natural in the complex. -/
-lemma totalSingleInclusion_naturality {K K' : CochainComplex A ℤ} (f : K ⟶ K') :
+lemma _root_.Stacks.CochainComplex.KFlatBifunctor.totalSingleInclusion_naturality {K K' : CochainComplex A ℤ} (f : K ⟶ K') :
     ((F.flip.obj M).mapHomologicalComplex (ComplexShape.up ℤ)).map f ≫
-        totalSingleInclusion F M K' =
-      totalSingleInclusion F M K ≫
+        Stacks.CochainComplex.KFlatBifunctor.totalSingleInclusion F M K' =
+      Stacks.CochainComplex.KFlatBifunctor.totalSingleInclusion F M K ≫
         HomologicalComplex.mapBifunctorMap f (𝟙 ((CochainComplex.singleFunctor B 0).obj M)) F
           (ComplexShape.up ℤ) := by
   refine HomologicalComplex.hom_ext _ _ fun i => ?_
   simp only [HomologicalComplex.comp_f]
-  dsimp [totalSingleInclusion]
+  dsimp [Stacks.CochainComplex.KFlatBifunctor.totalSingleInclusion]
   simp only [Category.assoc, HomologicalComplex.ι_mapBifunctorMap, HomologicalComplex.id_f,
     CategoryTheory.Functor.map_id, Category.id_comp]
   exact ((F.map (f.f i)).naturality_assoc _ _).symm
@@ -181,22 +181,22 @@ lemma totalSingleInclusion_naturality {K K' : CochainComplex A ℤ} (f : K ⟶ K
 /-- **A second factor concentrated in degree zero makes the total complex the termwise one,
 naturally in the first factor.** This is `CochainComplex.KFlatBifunctor.totalSingleIso` upgraded
 to an isomorphism of functors of the first factor, and in the opposite direction. -/
-def totalSingleNatIso :
+def _root_.Stacks.CochainComplex.KFlatBifunctor.totalSingleNatIso :
     (F.flip.obj M).mapHomologicalComplex (ComplexShape.up ℤ) ≅
       (F.map₂HomologicalComplex (ComplexShape.up ℤ) (ComplexShape.up ℤ)
         (ComplexShape.up ℤ)).flip.obj ((CochainComplex.singleFunctor B 0).obj M) :=
   NatIso.ofComponents
-    (fun K => @asIso _ _ _ _ (totalSingleInclusion F M K) (isIso_totalSingleInclusion F M K))
-    (fun {_ _} f => totalSingleInclusion_naturality F M f)
+    (fun K => @asIso _ _ _ _ (Stacks.CochainComplex.KFlatBifunctor.totalSingleInclusion F M K) (Stacks.CochainComplex.KFlatBifunctor.isIso_totalSingleInclusion F M K))
+    (fun {_ _} f => Stacks.CochainComplex.KFlatBifunctor.totalSingleInclusion_naturality F M f)
 
 /-- Naturality of the inverse of `totalSingleNatIso`, with the induced map on total complexes
 written as `HomologicalComplex.mapBifunctorMap`. -/
-lemma totalSingleNatIso_inv_naturality {K K' : CochainComplex A ℤ} (f : K ⟶ K') :
+lemma _root_.Stacks.CochainComplex.KFlatBifunctor.totalSingleNatIso_inv_naturality {K K' : CochainComplex A ℤ} (f : K ⟶ K') :
     HomologicalComplex.mapBifunctorMap f (𝟙 ((CochainComplex.singleFunctor B 0).obj M)) F
-        (ComplexShape.up ℤ) ≫ (totalSingleNatIso F M).inv.app K' =
-      (totalSingleNatIso F M).inv.app K ≫
+        (ComplexShape.up ℤ) ≫ (Stacks.CochainComplex.KFlatBifunctor.totalSingleNatIso F M).inv.app K' =
+      (Stacks.CochainComplex.KFlatBifunctor.totalSingleNatIso F M).inv.app K ≫
         ((F.flip.obj M).mapHomologicalComplex (ComplexShape.up ℤ)).map f :=
-  (totalSingleNatIso F M).inv.naturality f
+  (Stacks.CochainComplex.KFlatBifunctor.totalSingleNatIso F M).inv.naturality f
 
 end CochainComplex.KFlatBifunctor
 
@@ -206,7 +206,7 @@ namespace Stacks.DerivedTensor.RingedSite
 
 section Transfer
 
-open CategoryTheory.Functor CategoryTheory.LeftDerivedByResolutions
+open _root_.CategoryTheory.Functor CategoryTheory.LeftDerivedByResolutions
 
 universe w
 
@@ -305,7 +305,7 @@ end Transfer
 
 section RingedSite
 
-open Stacks.SheafOfModules.Tensor CochainComplex.KFlatBifunctor
+open Stacks.SheafOfModules.Tensor _root_.CochainComplex.KFlatBifunctor
 
 universe uc
 
@@ -347,13 +347,13 @@ lemma sheafTensorComparison_naturality (F : Modules R)
     (T.tensor.map (DerivedCategory.Q.map f)).app
           (DerivedCategory.Q.obj ((CochainComplex.singleFunctor (Modules R) 0).obj F)) ≫
         T.toTensor K' ((CochainComplex.singleFunctor (Modules R) 0).obj F) ≫
-          DerivedCategory.Q.map ((totalSingleNatIso (sheafTensor R) F).inv.app K') =
+          DerivedCategory.Q.map ((Stacks.CochainComplex.KFlatBifunctor.totalSingleNatIso (sheafTensor R) F).inv.app K') =
       (T.toTensor K ((CochainComplex.singleFunctor (Modules R) 0).obj F) ≫
-          DerivedCategory.Q.map ((totalSingleNatIso (sheafTensor R) F).inv.app K)) ≫
+          DerivedCategory.Q.map ((Stacks.CochainComplex.KFlatBifunctor.totalSingleNatIso (sheafTensor R) F).inv.app K)) ≫
         DerivedCategory.Q.map
           ((((sheafTensor R).flip.obj F).mapHomologicalComplex (ComplexShape.up ℤ)).map f) := by
   have h := T.toTensor_naturality f (𝟙 ((CochainComplex.singleFunctor (Modules R) 0).obj F))
-  have hν := totalSingleNatIso_inv_naturality (sheafTensor R) F f
+  have hν := Stacks.CochainComplex.KFlatBifunctor.totalSingleNatIso_inv_naturality (sheafTensor R) F f
   rw [CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_id, Category.id_comp] at h
   refine Eq.trans (Category.assoc _ _ _).symm ?_
   refine Eq.trans ?_ (Category.assoc _ _ _).symm
@@ -379,7 +379,7 @@ def sheafTensorComparison (F : Modules R) :
       ((sheafTensor R).flip.obj F).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
         DerivedCategory.Q where
   app K := T.toTensor K ((CochainComplex.singleFunctor (Modules R) 0).obj F) ≫
-    DerivedCategory.Q.map ((totalSingleNatIso (sheafTensor R) F).inv.app K)
+    DerivedCategory.Q.map ((Stacks.CochainComplex.KFlatBifunctor.totalSingleNatIso (sheafTensor R) F).inv.app K)
   naturality _ _ f := sheafTensorComparison_naturality R T F f
 
 /-- **The universal property of Stacks 06YU.** Tensoring with `ℱ[0]` in a derived tensor product
@@ -407,7 +407,7 @@ theorem isLeftDerivedFunctor_sheafTensorComparison (F : Modules R) :
         rw [T.toTensor_eq_comparisonLeft K _ hK]
         infer_instance
       have h2 : IsIso (DerivedCategory.Q.map
-        ((totalSingleNatIso (sheafTensor R) F).inv.app K)) := inferInstance
+        ((Stacks.CochainComplex.KFlatBifunctor.totalSingleNatIso (sheafTensor R) F).inv.app K)) := inferInstance
       exact IsIso.comp_isIso' h1 h2)
 
 end RingedSite
@@ -425,14 +425,14 @@ variable (X : RingedSpace.{u, u}) [HasDerivedCategory.{d} (OXMod.{u, u} X)]
 
 /-- `HasDerivedCategory` at the spelling the Tag 06YU development is stated at. The type is
 `OXMod X` by `rfl`, but an instance proved at one spelling does not fire at the other. -/
-local instance hasDerivedCategoryModules : HasDerivedCategory.{d} (Modules X.sheaf) :=
+local instance _root_.Stacks.AlgebraicGeometry.RingedSpace.hasDerivedCategoryModules : HasDerivedCategory.{d} (Modules X.sheaf) :=
   inferInstanceAs (HasDerivedCategory.{d} (OXMod.{u, u} X))
 
 attribute [local instance] Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTensorAdditive
   Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTensorObjAdditive
 
 /-- The total complexes `Tot(K₁ ⊗_{𝒪_X} K₂)` exist. -/
-local instance hasMapBifunctorSheafTensor :
+local instance _root_.Stacks.AlgebraicGeometry.RingedSpace.hasMapBifunctorSheafTensor :
     ∀ K₁ K₂ : CochainComplex (Modules X.sheaf) ℤ,
       HomologicalComplex.HasMapBifunctor K₁ K₂ (sheafTensor X.sheaf) (ComplexShape.up ℤ) :=
   Stacks.SheafOfModules.Tensor.hasMapBifunctor_sheafTensor
@@ -447,35 +447,35 @@ total left derived functor of the first by
 So the hypothesis bundle of `AlgebraicGeometry.RingedSpace.LocallyHasFiniteTorDimension` has the
 genuine derived tensor product as an inhabitant, and not only the degenerate
 `AlgebraicGeometry.RingedSpace.certifiedDerivedSheafTensoringOfFirstProjection`. -/
-def canonicalCertifiedDerivedSheafTensoring :
-    CertifiedDerivedSheafTensoring.{d, u} X where
+def _root_.Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoring :
+    Stacks.AlgebraicGeometry.RingedSpace.CertifiedDerivedSheafTensoring.{d, u} X where
   tensor := sheafTensor X.sheaf
-  additive F := Functor.flip_obj_additive (sheafTensor X.sheaf) F
+  additive F := Stacks.CategoryTheory.Functor.flip_obj_additive (sheafTensor X.sheaf) F
   derivedTensor := (derTensor X).tensor
   comparison F := sheafTensorComparison X.sheaf (derTensor X) F
   isLeftDerived F := isLeftDerivedFunctor_sheafTensorComparison X.sheaf (derTensor X) F
 
 /-- **At the canonical certificate, Tor amplitude is the pinned Tor amplitude.** The two
 predicates are the same vanishing condition on the same derived tensor product. -/
-theorem hasTorAmplitudeIn_canonicalCertificate_iff
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.hasTorAmplitudeIn_canonicalCertificate_iff
     (E : DerivedCategory (OXMod.{u, u} X)) (a b : ℤ) :
-    (canonicalCertifiedDerivedSheafTensoring X).HasTorAmplitudeIn E a b ↔
+    (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoring X).HasTorAmplitudeIn E a b ↔
       HasTorAmplitude X E a b :=
   Iff.rfl
 
 /-- **At the canonical certificate, finite Tor dimension is the pinned finite Tor dimension.** -/
-theorem hasFiniteTorDimension_canonicalCertificate_iff
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.hasFiniteTorDimension_canonicalCertificate_iff
     (E : DerivedCategory (OXMod.{u, u} X)) :
-    (canonicalCertifiedDerivedSheafTensoring X).HasFiniteTorDimension E ↔
+    (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoring X).HasFiniteTorDimension E ↔
       HasFiniteTorDimension X E :=
   Iff.rfl
 
 /-- **At the canonical certificate, the Tor dimension of a module is the pinned one.** This is
 the last sentence of Stacks 08CG: both sides ask Tor amplitude in `[-n, 0]` of `ℱ[0]`, against
 the same derived tensor product. -/
-theorem hasTorDimensionLE_canonicalCertificate_iff
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.hasTorDimensionLE_canonicalCertificate_iff
     (F : OXMod.{u, u} X) (n : ℤ) :
-    (canonicalCertifiedDerivedSheafTensoring X).HasTorDimensionLE F n ↔
+    (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoring X).HasTorDimensionLE F n ↔
       HasTorDimensionLE X F n :=
   Iff.rfl
 
@@ -483,12 +483,12 @@ theorem hasTorDimensionLE_canonicalCertificate_iff
 tensor products that part (3) of Stacks 08CG asks for, so
 `AlgebraicGeometry.RingedSpace.LocallyHasFiniteTorDimension` can be read at the genuine derived
 tensor product of each open subspace. -/
-def canonicalCertifiedDerivedSheafTensoringFamily (Y : RingedSpace.{u, u})
+def _root_.Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily (Y : RingedSpace.{u, u})
     [∀ U : Opens Y.carrier,
       HasDerivedCategory.{d} (OXMod.{u, u} (Y.restrict U.isOpenEmbedding))] :
     ∀ U : Opens Y.carrier,
-      CertifiedDerivedSheafTensoring.{d, u} (Y.restrict U.isOpenEmbedding) :=
-  fun U => canonicalCertifiedDerivedSheafTensoring (Y.restrict U.isOpenEmbedding)
+      Stacks.AlgebraicGeometry.RingedSpace.CertifiedDerivedSheafTensoring.{d, u} (Y.restrict U.isOpenEmbedding) :=
+  fun U => Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoring (Y.restrict U.isOpenEmbedding)
 
 end AlgebraicGeometry.RingedSpace
 

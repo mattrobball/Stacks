@@ -56,7 +56,7 @@ Every morphism `α : E ⟶ F` of the derived category between bounded complexes 
 free modules is `inv p ≫ q` for a quasi-isomorphism `p : G ⟶ E` and a morphism `q : G ⟶ F` from a
 bounded complex `G` of finite locally free modules. -/
 theorem exists_boundedFiniteLocallyFree_roof_of_isSeparated (X : Scheme.{u})
-    [CompactSpace X] [X.IsSeparated] [HasResolutionProperty X]
+    [CompactSpace X] [X.IsSeparated] [AlgebraicGeometry.HasResolutionProperty X]
     (E F : CochainComplex X.Modules ℤ)
     (hE : boundedFiniteLocallyFreeComplex X E) (hF : boundedFiniteLocallyFreeComplex X F)
     (α : DerivedCategory.Q.obj E ⟶ DerivedCategory.Q.obj F) :
@@ -70,7 +70,7 @@ theorem exists_boundedFiniteLocallyFree_roof_of_isSeparated (X : Scheme.{u})
 `inv p ≫ q` for a quasi-isomorphism `p : G ⟶ E` and a morphism `q : G ⟶ F` from a bounded complex
 `G` of finite locally free modules. -/
 theorem exists_boundedFiniteLocallyFree_roof_of_isNoetherian (X : Scheme.{u})
-    [IsNoetherian X] [HasResolutionProperty X]
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.HasResolutionProperty X]
     (E F : CochainComplex X.Modules ℤ)
     (hE : boundedFiniteLocallyFreeComplex X E) (hF : boundedFiniteLocallyFreeComplex X F)
     (α : DerivedCategory.Q.obj E ⟶ DerivedCategory.Q.obj F) :
@@ -78,7 +78,7 @@ theorem exists_boundedFiniteLocallyFree_roof_of_isNoetherian (X : Scheme.{u})
       boundedFiniteLocallyFreeComplex X G ∧
         inv (DerivedCategory.Q.map p) ≫ DerivedCategory.Q.map q = α :=
   have _ : QuasiSeparatedSpace X := IsLocallyNoetherian.quasiSeparatedSpace
-  have _ := isAffineHom_diagonal_of_hasResolutionProperty_of_isNoetherian X
+  have _ := AlgebraicGeometry.isAffineHom_diagonal_of_hasResolutionProperty_of_isNoetherian X
   exists_boundedFiniteLocallyFree_roof_of_affineDiagonal X E F hE hF α
 
 /-- **[Stacks, Tag 0F8G] on a scheme carrying an ample invertible module.** Every morphism
@@ -94,7 +94,7 @@ theorem exists_boundedFiniteLocallyFree_roof_of_isAmple (X : Scheme.{u}) (L : X.
       boundedFiniteLocallyFreeComplex X G ∧
         inv (DerivedCategory.Q.map p) ≫ DerivedCategory.Q.map q = α :=
   have _ : CompactSpace X := hL.1
-  have _ : HasResolutionProperty X := hasResolutionProperty_of_isAmple L hL
+  have _ : AlgebraicGeometry.HasResolutionProperty X := AlgebraicGeometry.hasResolutionProperty_of_isAmple L hL
   have _ : X.IsSeparated :=
     (Stacks.PowerFamilyBridge.modulesIsAmple_of_isAmple X L hL).isSeparated
   exists_boundedFiniteLocallyFree_roof_of_isSeparated X E F hE hF α
@@ -125,8 +125,8 @@ theorem exists_boundedFiniteLocallyFree_roof_unit_spec (R : CommRingCat.{u}) :
       boundedFiniteLocallyFreeComplex (Spec R) G ∧
         inv (DerivedCategory.Q.map p) ≫ DerivedCategory.Q.map q = 𝟙 _ :=
   exists_boundedFiniteLocallyFree_roof_of_isAffine (Spec R) _ _
-    (boundedFiniteLocallyFreeComplex_single (Spec R) _ (isFiniteLocallyFree_unit (Spec R)))
-    (boundedFiniteLocallyFreeComplex_single (Spec R) _ (isFiniteLocallyFree_unit (Spec R)))
+    (boundedFiniteLocallyFreeComplex_single (Spec R) _ (AlgebraicGeometry.isFiniteLocallyFree_unit (Spec R)))
+    (boundedFiniteLocallyFreeComplex_single (Spec R) _ (AlgebraicGeometry.isFiniteLocallyFree_unit (Spec R)))
     (𝟙 _)
 
 /-- **The roof of [Stacks, Tag 0F8G] for the identity of `𝒪(1)` on `ℙⁿ_S`, `S` affine.** The
@@ -134,20 +134,20 @@ identity of `𝒪(1)` in degree zero is `inv p ≫ q` for a quasi-isomorphism `p
 from a bounded complex of finite locally free modules. -/
 theorem exists_boundedFiniteLocallyFree_roof_twistingSheaf_projectiveSpace
     (n : ℕ) (S : Scheme.{u}) [IsAffine S] :
-    ∃ (G : CochainComplex (projectiveSpaceOver n S).Modules ℤ)
-      (p : G ⟶ (CochainComplex.singleFunctor (projectiveSpaceOver n S).Modules 0).obj
+    ∃ (G : CochainComplex (AlgebraicGeometry.projectiveSpaceOver n S).Modules ℤ)
+      (p : G ⟶ (CochainComplex.singleFunctor (AlgebraicGeometry.projectiveSpaceOver n S).Modules 0).obj
         (projectiveSpaceTwistingSheaf n S)) (_ : QuasiIso p)
-      (q : G ⟶ (CochainComplex.singleFunctor (projectiveSpaceOver n S).Modules 0).obj
+      (q : G ⟶ (CochainComplex.singleFunctor (AlgebraicGeometry.projectiveSpaceOver n S).Modules 0).obj
         (projectiveSpaceTwistingSheaf n S)),
-      boundedFiniteLocallyFreeComplex (projectiveSpaceOver n S) G ∧
+      boundedFiniteLocallyFreeComplex (AlgebraicGeometry.projectiveSpaceOver n S) G ∧
         inv (DerivedCategory.Q.map p) ≫ DerivedCategory.Q.map q = 𝟙 _ := by
   have hrk := Stacks.InvertibleRankOneScheme.isFiniteLocallyFreeOfRank_one_of_isInvertibleModule
-    (projectiveSpaceOver n S) (projectiveSpaceTwistingSheaf n S)
+    (AlgebraicGeometry.projectiveSpaceOver n S) (projectiveSpaceTwistingSheaf n S)
   have hflf : IsFiniteLocallyFree.{u, u, u}
-      (R := (projectiveSpaceOver n S).ringCatSheaf) (projectiveSpaceTwistingSheaf n S) :=
-    SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree.{u, u, u}
+      (R := (AlgebraicGeometry.projectiveSpaceOver n S).ringCatSheaf) (projectiveSpaceTwistingSheaf n S) :=
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree.{u, u, u}
       (M := projectiveSpaceTwistingSheaf n S) (r := 1) (hM := hrk)
-  exact exists_boundedFiniteLocallyFree_roof_of_isAmple (projectiveSpaceOver n S)
+  exact exists_boundedFiniteLocallyFree_roof_of_isAmple (AlgebraicGeometry.projectiveSpaceOver n S)
     (projectiveSpaceTwistingSheaf n S) (isAmple_projectiveSpaceTwistingSheaf n S) _ _
     (boundedFiniteLocallyFreeComplex_single _ _ hflf)
     (boundedFiniteLocallyFreeComplex_single _ _ hflf) (𝟙 _)

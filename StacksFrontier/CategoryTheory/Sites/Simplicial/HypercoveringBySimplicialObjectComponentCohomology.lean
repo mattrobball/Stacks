@@ -32,9 +32,10 @@ total site computes, written on the slices `C/U_p` of the source.
   term of Stacks 09WJ for `a⁻¹E` is the cohomology of `E|_{U_p}`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial SemiRepresentable
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial _root_.Stacks.CategoryTheory.SemiRepresentable
 open Stacks.CategoryTheory.Hypercovering
 
 universe w u
@@ -60,7 +61,7 @@ def componentOverUnitIso (n : SimplexCategoryᵒᵖ) :
 `(C/X)/(U_n/X)`, which is `C/U_n` by the iterated slice equivalence. -/
 def componentOverEquivalence (n : SimplexCategoryᵒᵖ) :
     ComponentOver ((associatedSimplicialObject.{u} U a).obj n) ≌ Over (U.obj n) :=
-  Equivalence.mk (fromComponentOver U a n) (toComponentOver U a n)
+  CategoryTheory.Equivalence.mk (fromComponentOver U a n) (toComponentOver U a n)
     (componentOverUnitIso U a n) (eqToIso (toComponentOver_comp_fromComponentOver U a n))
 
 section Site
@@ -234,3 +235,4 @@ def componentCohomologyInverseImageIso (p q : ℕ) :
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

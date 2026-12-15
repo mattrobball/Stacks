@@ -152,12 +152,12 @@ theorem mapSquarePlus_idLaw_app
     (hτ : ∀ X, τ.app X = cU.hom.app (P.obj X) ≫ P.map (cV.inv.app X))
     (K : HomotopyCategory.Plus A) :
     (mapSquarePlus P P U V τ).app K =
-      (Functor.mapHomotopyCategoryPlusIdIsoOf U cU).hom.app
+      (CategoryTheory.Functor.mapHomotopyCategoryPlusIdIsoOf U cU).hom.app
           (P.mapHomotopyCategoryPlus.obj K) ≫
         P.mapHomotopyCategoryPlus.map
-          ((Functor.mapHomotopyCategoryPlusIdIsoOf V cV).inv.app K) := by
-  rw [Functor.mapHomotopyCategoryPlusIdIsoOf_hom_app,
-    Functor.mapHomotopyCategoryPlusIdIsoOf_inv_app]
+          ((CategoryTheory.Functor.mapHomotopyCategoryPlusIdIsoOf V cV).inv.app K) := by
+  rw [CategoryTheory.Functor.mapHomotopyCategoryPlusIdIsoOf_hom_app,
+    CategoryTheory.Functor.mapHomotopyCategoryPlusIdIsoOf_inv_app]
   exact (mapSquarePlus_app P P U V τ K).trans
     (mapPlus_idLaw_app P U V cU cV τ hτ K)
 
@@ -180,18 +180,18 @@ def derivedId :
     P.rightDerivedFunctorPlus ⋙ U.rightDerivedFunctorPlus ⟶
       V.rightDerivedFunctorPlus ⋙ P.rightDerivedFunctorPlus :=
   Functor.whiskerLeft P.rightDerivedFunctorPlus
-      (Functor.rightDerivedFunctorPlusIdIsoOf U cU).hom ≫
-    Functor.whiskerRight (Functor.rightDerivedFunctorPlusIdIsoOf V cV).inv
+      (CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf U cU).hom ≫
+    Functor.whiskerRight (CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf V cV).inv
       P.rightDerivedFunctorPlus
 
 omit [PreservesFiniteLimits U] [PreservesFiniteColimits U] in
 /-- The components of `Stacks.Cohomology.BaseChange.derivedId`. -/
 theorem derivedId_app (M : DerivedCategory.Plus A) :
     (derivedId P U V cU cV).app M =
-      (Functor.rightDerivedFunctorPlusIdIsoOf U cU).hom.app
+      (CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf U cU).hom.app
           (P.rightDerivedFunctorPlus.obj M) ≫
         P.rightDerivedFunctorPlus.map
-          ((Functor.rightDerivedFunctorPlusIdIsoOf V cV).inv.app M) :=
+          ((CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf V cV).inv.app M) :=
   rfl
 
 /-- After the derived-functor unit of `RP`, the forced derived comparison is the `onHomotopy` of
@@ -202,25 +202,25 @@ theorem onHomotopy_eq_unit_comp_derivedId_app
     (onHomotopy P P U V τ (asIso U.rightDerivedFunctorPlusUnith)).app K =
       U.rightDerivedFunctorPlus.map (P.rightDerivedFunctorPlusUnith.app K) ≫
         (derivedId P U V cU cV).app (DerivedCategory.Plus.Qh.obj K) := by
-  have hnat0 := (Functor.rightDerivedFunctorPlusIdIsoOf U cU).hom.naturality
+  have hnat0 := (CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf U cU).hom.naturality
     (P.rightDerivedFunctorPlusUnith.app K)
   have hfacU : (asIso U.rightDerivedFunctorPlusUnith).hom.app
         (P.mapHomotopyCategoryPlus.obj K) ≫
-      (Functor.rightDerivedFunctorPlusIdIsoOf U cU).hom.app
+      (CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf U cU).hom.app
         (DerivedCategory.Plus.Qh.obj (P.mapHomotopyCategoryPlus.obj K)) =
-    DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusIdIsoOf U cU).hom.app
+    DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusIdIsoOf U cU).hom.app
       (P.mapHomotopyCategoryPlus.obj K)) :=
-    Functor.rightDerivedFunctorPlusIdIsoOf_fac U cU (P.mapHomotopyCategoryPlus.obj K)
+    CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf_fac U cU (P.mapHomotopyCategoryPlus.obj K)
   have hfacU' : (asIso U.rightDerivedFunctorPlusUnith).inv.app
         (P.mapHomotopyCategoryPlus.obj K) ≫
-      DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusIdIsoOf U cU).hom.app
+      DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusIdIsoOf U cU).hom.app
         (P.mapHomotopyCategoryPlus.obj K)) =
-    (Functor.rightDerivedFunctorPlusIdIsoOf U cU).hom.app
+    (CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf U cU).hom.app
       (DerivedCategory.Plus.Qh.obj (P.mapHomotopyCategoryPlus.obj K)) := by
     rw [← hfacU, ← Category.assoc, Iso.inv_hom_id_app, Category.id_comp]
-  have hfacV := Functor.rightDerivedFunctorPlusIdIsoOf_inv_app V cV K
+  have hfacV := CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf_inv_app V cV K
   have hnatP := P.rightDerivedFunctorPlusUnith.naturality
-    ((Functor.mapHomotopyCategoryPlusIdIsoOf V cV).inv.app K)
+    ((CategoryTheory.Functor.mapHomotopyCategoryPlusIdIsoOf V cV).inv.app K)
   dsimp only [Functor.comp_map, Functor.id_obj] at hnatP
   rw [onHomotopy_app_mapSquarePlus, mapSquarePlus_idLaw_app P U V cU cV τ hτ K, derivedId_app,
     reassoc_of% hnat0, ← hfacU', hfacV]
@@ -251,10 +251,10 @@ theorem derived_id_app
     (hτ : ∀ X, τ.app X = cU.hom.app (P.obj X) ≫ P.map (cV.inv.app X))
     (M : DerivedCategory.Plus A) :
     (derived P P U V τ (asIso U.rightDerivedFunctorPlusUnith)).app M =
-      (Functor.rightDerivedFunctorPlusIdIsoOf U cU).hom.app
+      (CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf U cU).hom.app
           (P.rightDerivedFunctorPlus.obj M) ≫
         P.rightDerivedFunctorPlus.map
-          ((Functor.rightDerivedFunctorPlusIdIsoOf V cV).inv.app M) := by
+          ((CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf V cV).inv.app M) := by
   rw [derived_id P U V cU cV τ hτ, derivedId_app]
 
 end Identity

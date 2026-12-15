@@ -25,17 +25,19 @@ derived direct images in the proof of Stacks 0DPJ.
 * `AlgebraicGeometry.Space.subsingleton_sheafH_of_isZero_rightDerived_globalSections`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] enoughInjectives_sheaf_smallEtale hasExt_sheaf_smallEtale
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Vanishing of the derived global sections of an `𝒪_X`-module forces vanishing of the
 cohomology of its underlying abelian sheaf**, in every positive degree, on the small étale site
@@ -60,3 +62,4 @@ theorem subsingleton_sheafH_of_isZero_rightDerived_globalSections (X : Algebraic
 end AlgebraicGeometry.Space
 
 end
+end Stacks

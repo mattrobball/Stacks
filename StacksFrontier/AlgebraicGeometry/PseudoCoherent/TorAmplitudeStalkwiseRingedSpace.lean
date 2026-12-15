@@ -32,15 +32,17 @@ The restatement holds definitionally: `OXMod X` is
 * [Stacks Project, Definition 20.48.1 (Tag 08CG)](https://stacks.math.columbia.edu/tag/08CG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 universe d d' u
 
 namespace AlgebraicGeometry.RingedSpace.CertifiedDerivedSheafTensoring
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
-variable {X : RingedSpace.{u, u}} [HasDerivedCategory.{d} (OXMod.{u, u} X)]
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} [HasDerivedCategory.{d} (OXMod.{u, u} X)]
   [∀ x : X.carrier, HasDerivedCategory.{d'} (ModuleCat.{u}
     (TopCat.Presheaf.stalk (C := RingCat.{u}) (structureSheafOfRings X).obj x))]
 
@@ -76,3 +78,4 @@ public theorem hasTorAmplitudeIn_iff_forall_stalk
 end AlgebraicGeometry.RingedSpace.CertifiedDerivedSheafTensoring
 
 end
+end Stacks

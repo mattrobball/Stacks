@@ -28,9 +28,10 @@ across with heterogeneously equal leaves, compared one at a time.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 universe u m
@@ -39,6 +40,7 @@ attribute [local instance 5000] AlgebraicGeometry.Space.SmallEtale.instHasSheafi
   AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
+open scoped _root_.AlgebraicGeometry
 
 section Generic
 
@@ -46,7 +48,7 @@ section Generic
 `yoneda.map g` as a morphism of algebraic spaces over `B₁` and over `B₂ = B₁` are heterogeneously
 equal for heterogeneously equal `g`. -/
 theorem representedSpaceMap_heq_of_site {B₁ B₂ : BigFppfSite.{u}} (hB : B₁ = B₂)
-    {S₁ S₂ : Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁} {hS₂ : B₂.Contains S₂}
+    {S₁ S₂ : AlgebraicGeometry.Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁} {hS₂ : B₂.Contains S₂}
     {T₁ T₁' : BigFppfOver B₁ S₁ hS₁} {g₁ : T₁' ⟶ T₁}
     {T₂ T₂' : BigFppfOver B₂ S₂ hS₂} {g₂ : T₂' ⟶ T₂}
     (hT : HEq T₁ T₂) (hT' : HEq T₁' T₂') (hg : HEq g₁ g₂) :
@@ -60,7 +62,7 @@ theorem representedSpaceMap_heq_of_site {B₁ B₂ : BigFppfSite.{u}} (hB : B₁
 underlying morphisms over `B₁` and over `B₂ = B₁` are heterogeneously equal for heterogeneously
 equal leaves. -/
 theorem modulePullbackRepresentedQuasicoherentIso_hom_heq_of_site {B₁ B₂ : BigFppfSite.{u}}
-    (hB : B₁ = B₂) {S₁ S₂ : Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁}
+    (hB : B₁ = B₂) {S₁ S₂ : AlgebraicGeometry.Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁}
     {hS₂ : B₂.Contains S₂} {T₁ T₁' : BigFppfOver B₁ S₁ hS₁} {τ₁ : T₁' ⟶ T₁}
     {M₁ : (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B₁ S₁ hS₁).obj T₁).ringCatSheaf).FullSubcategory}
@@ -224,7 +226,7 @@ theorem htgt_of_site_square
             (toScheme_map_chartSection_comp_fibreToBase s f L ψ (locusPoint w)
               (locusOpen_locusPoint w))
             (s.pointPieceQcoh W (locusPoint w ≫ f.hom) (d : ℤ)).obj ≫
-          (Scheme.Modules.pullbackId _).hom.app
+          (AlgebraicGeometry.Scheme.Modules.pullbackId _).hom.app
             (s.pointPieceQcoh W (locusPoint w ≫ f.hom) (d : ℤ)).obj) :
         quasicoherentPullbackObj s.site s.base s.containsBase
             ((ofUnitalHom s f L ψ).chartSection (locusPoint w) (locusOpen_locusPoint w))
@@ -274,7 +276,7 @@ theorem htgt_of_site_square
             (toScheme_map_chartSection_comp_fibreToBase s f L ψ (locusPoint w)
               (locusOpen_locusPoint w))
             (s.pointPieceQcoh W (locusPoint w ≫ f.hom) (d : ℤ)).obj ≫
-          (Scheme.Modules.pullbackId _).hom.app
+          (AlgebraicGeometry.Scheme.Modules.pullbackId _).hom.app
             (s.pointPieceQcoh W (locusPoint w ≫ f.hom) (d : ℤ)).obj) :
         quasicoherentPullbackObj s.site s.base s.containsBase
             ((ofUnitalHom s f L ψ).chartSection (locusPoint w) (locusOpen_locusPoint w))
@@ -336,7 +338,7 @@ theorem clauseOnePoint_of_siteSquare
             (toScheme_map_chartSection_comp_fibreToBase s f L ψ (locusPoint w)
               (locusOpen_locusPoint w))
             (s.pointPieceQcoh W (locusPoint w ≫ f.hom) (d : ℤ)).obj ≫
-          (Scheme.Modules.pullbackId _).hom.app
+          (AlgebraicGeometry.Scheme.Modules.pullbackId _).hom.app
             (s.pointPieceQcoh W (locusPoint w ≫ f.hom) (d : ℤ)).obj) :
         quasicoherentPullbackObj s.site s.base s.containsBase
             ((ofUnitalHom s f L ψ).chartSection (locusPoint w) (locusOpen_locusPoint w))
@@ -361,3 +363,4 @@ theorem clauseOnePoint_of_siteSquare
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
 
 end
+end Stacks

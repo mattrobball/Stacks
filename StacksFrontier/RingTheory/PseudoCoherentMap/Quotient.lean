@@ -6,6 +6,7 @@ public import StacksFrontier.Homology.PseudoCoherent.Relative.Finite
 public import StacksFrontier.RingTheory.PseudoCoherentMap.Absolute
 public import StacksFrontier.RingTheory.PseudoCoherentMap.Flat
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -50,7 +51,7 @@ needed at that step.
 * [The Stacks Project, Lemma 15.83.5 (067J)](https://stacks.math.columbia.edu/tag/067J)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open StacksDraft.PseudoCoherence PseudoCoherence
 
 universe u
@@ -109,6 +110,7 @@ theorem isModulePseudoCoherent_ideal_iff_quotient {B : Type u} [CommRing B] (I :
 end StacksDraft.PseudoCoherence
 
 namespace Algebra
+open scoped _root_.Algebra
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -148,3 +150,4 @@ theorem pseudoCoherent_quotient_iff_isModulePseudoCoherent
 end Algebra
 
 end
+end Stacks

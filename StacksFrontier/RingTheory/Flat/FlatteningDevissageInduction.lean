@@ -37,15 +37,17 @@ induction.
 * [Stacks Project, Tag 05PG](https://stacks.math.columbia.edu/tag/05PG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing AlgebraicGeometry
+open _root_.IsLocalRing _root_.AlgebraicGeometry
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v w x
 
 namespace Module
+open scoped _root_.Module
 
 /-- The condition `Module.IsFlatAtPrimesAbove` holds for a zero module. -/
 theorem isFlatAtPrimesAbove_of_subsingleton {A : Type u} [CommRing A] {C : Type v} [CommRing C]
@@ -109,11 +111,11 @@ theorem exists_ideal_isFlatAtPrimesAbove_iff_of_cokernel_stage
     Module.isScalarTower_compHom A (D.B i) (D.A i) (D.M i) (D.toLeft i)
   have : (pts.p i).IsPrime := pts.isPrime_p i
   have : Module.Projective A (D.B i) := projective_lowerAlgebra D i
-  have : GeometricallyIntegral (Spec.map (CommRingCat.ofHom (algebraMap A (D.B i)))) := by
+  have : AlgebraicGeometry.GeometricallyIntegral (Spec.map (CommRingCat.ofHom (algebraMap A (D.B i)))) := by
     have hsmooth : Smooth (Spec.map (CommRingCat.ofHom (algebraMap A (D.B i)))) :=
       (HasRingHomProperty.Spec_iff (P := @Smooth)).2 (RingHom.smooth_algebraMap.2 inferInstance)
-    have : GeometricallyReduced (Spec.map (CommRingCat.ofHom (algebraMap A (D.B i)))) :=
-      geometricallyReduced_of_smooth _
+    have : AlgebraicGeometry.GeometricallyReduced (Spec.map (CommRingCat.ofHom (algebraMap A (D.B i)))) :=
+      AlgebraicGeometry.geometricallyReduced_of_smooth _
     exact GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible _
   have : (Algebra.closedFiberIdeal A (D.B i)).IsPrime := D.map_isPrime i
   exact exists_ideal_isFlatAtPrimesAbove_iff_of_cokernel (D.alpha i) (D.fiber_bijective i)
@@ -175,3 +177,4 @@ end CompleteDevissage
 end Module
 
 end
+end Stacks

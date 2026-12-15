@@ -33,15 +33,17 @@ algebraic spaces, are disjoint.
 * [Stacks Project, Tag 0F15](https://stacks.math.columbia.edu/tag/0F15)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- An object of the big fppf site with two morphisms to the terminal object whose composites
 with the two injections into `⊤ ⊔ ⊤` agree has no points. -/
@@ -53,7 +55,7 @@ private lemma isEmpty_toScheme_of_comp_inl_eq_comp_inr {V : BigFppfOver B S hS}
   have h' := congrArg
     (fun m : (BigFppfOver.toScheme B S hS).obj V ⟶
       (BigFppfOver.toScheme B S hS).obj _ => m z) (congrArg (BigFppfOver.toScheme B S hS).map h)
-  simp only [Functor.map_comp, Scheme.Hom.comp_apply] at h'
+  simp only [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply] at h'
   exact ne_of_isColimit_binaryCofan
     (isColimitBinaryCofanToSchemeMap (B := B) (hS := hS) (⊤_ _) (⊤_ _)) _ _ h'
 
@@ -98,3 +100,4 @@ theorem Sheaf.isEmpty_toScheme_of_eq_of_ne {I : Type w}
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -129,11 +129,11 @@ theorem coevaluation_exactPairingIhomUnitComplexOfLocallyBounded (K : CochainCom
         (HomologicalComplex.tensorUnitIso (Mod R) (ComplexShape.up ℤ)).inv 0 ≫
           GradedObject.Monoidal.tensorUnit₀.hom ≫ coevIhomUnitOfLocallyBounded R K hY t ht hK ∧
       (∀ n : ℤ, coevIhomUnitOfLocallyBounded R K hY t ht hK ≫
-          GradedObject.Monoidal.πTensorObj K.X ((ihom K).obj (𝟙_ (CochainComplex (Mod R) ℤ))).X
+          CategoryTheory.GradedObject.Monoidal.πTensorObj K.X ((ihom K).obj (𝟙_ (CochainComplex (Mod R) ℤ))).X
             n (-n) 0 (add_neg_cancel n) =
         (exactPairingIhomComplexX R K n (hK n)).coevaluation') ∧
       ∀ i, (restr R (Y i)).map (coevIhomUnitOfLocallyBounded R K hY t ht hK) =
-        (restr R (Y i)).map (GradedObject.Monoidal.totalCoev K.X
+        (restr R (Y i)).map (CategoryTheory.GradedObject.Monoidal.totalCoev K.X
           ((ihom K).obj (𝟙_ (CochainComplex (Mod R) ℤ))).X (t i)
           (fun n => exactPairingIhomComplexX R K n (hK n))) := by
   let : MonoidalCategory (_root_.SheafOfModules.{max u v}
@@ -169,7 +169,7 @@ theorem coevaluation_exactPairingIhomUnitComplexOfLocallyBounded (K : CochainCom
     (coevIhomUnitOfLocallyBounded R K hY t ht hK)
     (fun i => restr_map_locallyFiniteTotalCoev R K.X _ _ t hY ht i)
     (isSignedMateDual_ihomUnit R K hK),
-    fun n => GradedObject.Monoidal.comp_πTensorObj_of_locallyFinite K.X _
+    fun n => CategoryTheory.GradedObject.Monoidal.comp_πTensorObj_of_locallyFinite K.X _
       (fun n => exactPairingIhomComplexX R K n (hK n)) F
       ⟨fun h => SliceRestriction.overFunctor_map_injective hY _ _ h⟩ t ht
       (coevIhomUnitOfLocallyBounded R K hY t ht hK)

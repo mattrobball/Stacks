@@ -111,9 +111,10 @@ quasi-separated and flat appear in the statements but are not used in the proofs
 * [Stacks Project, Tag 04T2](https://stacks.math.columbia.edu/tag/04T2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DegreeZeroCupProduct
 open scoped CategoryTheory.Prod
 
@@ -156,7 +157,7 @@ variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (hE : E.cutoff = B.cutoff)
       𝒲.val.val.p 𝒲.val.property,
     IsLocallyQuasicoherentWithFlatBaseChange B E hE S hS 𝒬.val.val.p 𝒬.val.property
       ((modulePullback.{u, u + 1, u, u, u + 1, u} B S hS 𝒬.val.val.p 𝒲.val.val.p
-        𝒬.val.property 𝒲.val.property (CatFiberedInGroupoids.homFunctor pr.hom)
+        𝒬.val.property 𝒲.val.property (CategoryTheory.CatFiberedInGroupoids.homFunctor pr.hom)
         pr.hom.hom.w (etaleTopology B) (etaleTopology_le_topology B)).obj M.obj).val)
   (prStar : locallyQuasicoherentFlatBaseChangeModules.{u, u + 1, u} B E hE S hS
       𝒬.val.val.p 𝒬.val.property ⥤
@@ -164,7 +165,7 @@ variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (hE : E.cutoff = B.cutoff)
       𝒲.val.val.p 𝒲.val.property)
   (adjPr : locallyQuasicoherentFlatBaseChangePullback B E hE S hS
       𝒬.val.val.p 𝒬.val.property 𝒲.val.val.p 𝒲.val.property
-      (CatFiberedInGroupoids.homFunctor pr.hom) pr.hom.hom.w hlq ⊣ prStar)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor pr.hom) pr.hom.hom.w hlq ⊣ prStar)
   (cmp : prStar ⋙ wStar ≅ fStar)
 
 /-- **The relative pullback map on `LQCoh^fbc` at the structure sheaf.**  For a factorization
@@ -185,13 +186,13 @@ def locallyQuasicoherentStructurePullbackMap :
         (FibredSite.quasicoherentTensorUnit B S hS 𝒬.val.val.p 𝒬.val.property)) :=
   (locallyQuasicoherentFlatBaseChangeRelativePullback B E hE S hS
         𝒳.val.val.p 𝒳.val.property 𝒲.val.val.p 𝒲.val.property 𝒬.val.val.p 𝒬.val.property
-        (CatFiberedInGroupoids.homFunctor pr.hom) pr.hom.hom.w hlq prStar adjPr
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor pr.hom) pr.hom.hom.w hlq prStar adjPr
         wStar fStar cmp).app
       ((quasicoherentToFlatBaseChange B E hE S hS 𝒲.val.val.p 𝒲.val.property hincW).obj
         (FibredSite.quasicoherentTensorUnit B S hS 𝒲.val.val.p 𝒲.val.property)) ≫
     fStar.map (locallyQuasicoherentStructureSheafPullbackIso B E hE S hS
       𝒲.val.val.p 𝒲.val.property 𝒬.val.val.p 𝒬.val.property
-      (CatFiberedInGroupoids.homFunctor pr.hom) pr.hom.hom.w hincW hincP hlq).hom
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor pr.hom) pr.hom.hom.w hincW hincP hlq).hom
 
 variable (hclosed : SheafOfModules.ClosedUnderColimitsOfSize.{u, u + 1, u, u, u}
     (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p 𝒳.val.property .fppf))
@@ -240,7 +241,7 @@ variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (hE : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 𝒵 : AlgebraicStacks.{u, w} B S hS}
   [EssentiallySmall.{u} 𝒳.val.val.obj]
-  (a : 𝒴 ⟶ 𝒳) (b : 𝒵 ⟶ 𝒳) (sq : Bicategory.TwoCommSq a b)
+  (a : 𝒴 ⟶ 𝒳) (b : 𝒵 ⟶ 𝒳) (sq : CategoryTheory.Bicategory.TwoCommSq a b)
   (hincX : ∀ F : FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS
       𝒳.val.val.p 𝒳.val.property,
     IsLocallyQuasicoherentWithFlatBaseChange B E hE S hS 𝒳.val.val.p 𝒳.val.property
@@ -290,7 +291,7 @@ variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (hE : E.cutoff = B.cutoff)
     IsLocallyQuasicoherentWithFlatBaseChange B E hE S hS sq.pt.val.val.p sq.pt.val.property
       ((modulePullback.{u, u + 1, u, u, u + 1, u} B S hS sq.pt.val.val.p
         𝒴.val.val.p sq.pt.val.property 𝒴.val.property
-        (CatFiberedInGroupoids.homFunctor sq.fst.hom) sq.fst.hom.hom.w
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor sq.fst.hom) sq.fst.hom.hom.w
         (etaleTopology B) (etaleTopology_le_topology B)).obj M.obj).val)
   (prStarY : locallyQuasicoherentFlatBaseChangeModules.{u, u + 1, u} B E hE S hS
       sq.pt.val.val.p sq.pt.val.property ⥤
@@ -298,14 +299,14 @@ variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (hE : E.cutoff = B.cutoff)
       𝒴.val.val.p 𝒴.val.property)
   (adjPrY : (locallyQuasicoherentFlatBaseChangePullback B E hE S hS
       sq.pt.val.val.p sq.pt.val.property 𝒴.val.val.p 𝒴.val.property
-      (CatFiberedInGroupoids.homFunctor sq.fst.hom) sq.fst.hom.hom.w hlqY) ⊣ prStarY)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor sq.fst.hom) sq.fst.hom.hom.w hlqY) ⊣ prStarY)
   (cmpY : prStarY ⋙ aStar ≅ fStar)
   (hlqZ : ∀ M : locallyQuasicoherentFlatBaseChangeModules.{u, u + 1, u} B E hE S hS
       𝒵.val.val.p 𝒵.val.property,
     IsLocallyQuasicoherentWithFlatBaseChange B E hE S hS sq.pt.val.val.p sq.pt.val.property
       ((modulePullback.{u, u + 1, u, u, u + 1, u} B S hS sq.pt.val.val.p
         𝒵.val.val.p sq.pt.val.property 𝒵.val.property
-        (CatFiberedInGroupoids.homFunctor sq.snd.hom) sq.snd.hom.hom.w
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor sq.snd.hom) sq.snd.hom.hom.w
         (etaleTopology B) (etaleTopology_le_topology B)).obj M.obj).val)
   (prStarZ : locallyQuasicoherentFlatBaseChangeModules.{u, u + 1, u} B E hE S hS
       sq.pt.val.val.p sq.pt.val.property ⥤
@@ -313,7 +314,7 @@ variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (hE : E.cutoff = B.cutoff)
       𝒵.val.val.p 𝒵.val.property)
   (adjPrZ : (locallyQuasicoherentFlatBaseChangePullback B E hE S hS
       sq.pt.val.val.p sq.pt.val.property 𝒵.val.val.p 𝒵.val.property
-      (CatFiberedInGroupoids.homFunctor sq.snd.hom) sq.snd.hom.hom.w hlqZ) ⊣ prStarZ)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor sq.snd.hom) sq.snd.hom.hom.w hlqZ) ⊣ prStarZ)
   (cmpZ : prStarZ ⋙ bStar ≅ fStar)
   (TLQ : locallyQuasicoherentFlatBaseChangeModules.{u, u + 1, u} B E hE S hS
       𝒳.val.val.p 𝒳.val.property ×
@@ -479,16 +480,16 @@ theorem isIso_quasicoherentTensorPushforwardMap {𝒟 : Type u₂} [Category.{v�
         aStar bStar fStar hlqY prStarY adjPrY cmpY hlqZ prStarZ adjPrZ cmpZ
         TLQ tcmp cup)))
     (_hrepA : Stacks.RepresentableMorphism.IsRepresentableMorphism
-      𝒴.val.val.p 𝒳.val.val.p (CatFiberedInGroupoids.homFunctor a.hom))
+      𝒴.val.val.p 𝒳.val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom))
     (_hqcA : IsQuasiCompactMorphism B S hS a)
     (_hqsA : IsQuasiSeparated B S hS a.hom)
     (_hflatA : AlgebraicStacks.IsFlat B S hS a)
     (_hrepB : Stacks.RepresentableMorphism.IsRepresentableMorphism
-      𝒵.val.val.p 𝒳.val.val.p (CatFiberedInGroupoids.homFunctor b.hom))
+      𝒵.val.val.p 𝒳.val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor b.hom))
     (_hqcB : IsQuasiCompactMorphism B S hS b)
     (_hqsB : IsQuasiSeparated B S hS b.hom)
     (_hflatB : AlgebraicStacks.IsFlat B S hS b)
-    (_hsq : Bicategory.IsTwoFibreProduct sq) :
+    (_hsq : CategoryTheory.Bicategory.IsTwoFibreProduct sq) :
     IsIso (quasicoherentTensorPushforwardMap B E hE S hS a b sq hincX hincY hincZ hincP hclosed
         hpres hls hlsD hwp hsep
         aStar bStar fStar hlqY prStarY adjPrY cmpY hlqZ prStarZ adjPrZ cmpZ
@@ -512,16 +513,16 @@ def quasicoherentTensorPushforwardIso {𝒟 : Type u₂} [Category.{v₂} 𝒟]
         aStar bStar fStar hlqY prStarY adjPrY cmpY hlqZ prStarZ adjPrZ cmpZ
         TLQ tcmp cup)))
     (_hrepA : Stacks.RepresentableMorphism.IsRepresentableMorphism
-      𝒴.val.val.p 𝒳.val.val.p (CatFiberedInGroupoids.homFunctor a.hom))
+      𝒴.val.val.p 𝒳.val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom))
     (_hqcA : IsQuasiCompactMorphism B S hS a)
     (_hqsA : IsQuasiSeparated B S hS a.hom)
     (_hflatA : AlgebraicStacks.IsFlat B S hS a)
     (_hrepB : Stacks.RepresentableMorphism.IsRepresentableMorphism
-      𝒵.val.val.p 𝒳.val.val.p (CatFiberedInGroupoids.homFunctor b.hom))
+      𝒵.val.val.p 𝒳.val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor b.hom))
     (_hqcB : IsQuasiCompactMorphism B S hS b)
     (_hqsB : IsQuasiSeparated B S hS b.hom)
     (_hflatB : AlgebraicStacks.IsFlat B S hS b)
-    (_hsq : Bicategory.IsTwoFibreProduct sq) :
+    (_hsq : CategoryTheory.Bicategory.IsTwoFibreProduct sq) :
     FibredSite.quasicoherentTensorObj B S hS 𝒳.val.val.p 𝒳.val.property
         ((flatBaseChangeQuasicoherator B E hE S hS 𝒳.val.val.p 𝒳.val.property hincX hclosed
             hpres hls hlsD hwp hsep).obj
@@ -558,16 +559,16 @@ theorem isIso_quasicoherentTensorPushforwardMap_of_isIso_sheafMap
         aStar bStar fStar hlqY prStarY adjPrY cmpY hlqZ prStarZ adjPrZ cmpZ
         TLQ tcmp cup)))
     (_hrepA : Stacks.RepresentableMorphism.IsRepresentableMorphism
-      𝒴.val.val.p 𝒳.val.val.p (CatFiberedInGroupoids.homFunctor a.hom))
+      𝒴.val.val.p 𝒳.val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom))
     (_hqcA : IsQuasiCompactMorphism B S hS a)
     (_hqsA : IsQuasiSeparated B S hS a.hom)
     (_hflatA : AlgebraicStacks.IsFlat B S hS a)
     (_hrepB : Stacks.RepresentableMorphism.IsRepresentableMorphism
-      𝒵.val.val.p 𝒳.val.val.p (CatFiberedInGroupoids.homFunctor b.hom))
+      𝒵.val.val.p 𝒳.val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor b.hom))
     (_hqcB : IsQuasiCompactMorphism B S hS b)
     (_hqsB : IsQuasiSeparated B S hS b.hom)
     (_hflatB : AlgebraicStacks.IsFlat B S hS b)
-    (_hsq : Bicategory.IsTwoFibreProduct sq) :
+    (_hsq : CategoryTheory.Bicategory.IsTwoFibreProduct sq) :
     IsIso (quasicoherentTensorPushforwardMap B E hE S hS a b sq hincX hincY hincZ hincP hclosed
         hpres hls hlsD hwp hsep
         aStar bStar fStar hlqY prStarY adjPrY cmpY hlqZ prStarZ adjPrZ cmpZ
@@ -592,7 +593,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 `𝒴 ×_𝒳 𝒵`, is a 2-fibre product (**Stacks 04T2**), so it satisfies the hypothesis `_hsq` of
 `AlgebraicGeometry.Stack.isIso_quasicoherentTensorPushforwardMap`. -/
 example (a : 𝒴 ⟶ 𝒳) (b : 𝒵 ⟶ 𝒳) :
-    Bicategory.IsTwoFibreProduct (twoFibreProductSquareAlgebraicStacks B S hS a b) :=
+    CategoryTheory.Bicategory.IsTwoFibreProduct (twoFibreProductSquareAlgebraicStacks B S hS a b) :=
   isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS a b
 
 end CanonicalFibreProduct
@@ -600,3 +601,4 @@ end CanonicalFibreProduct
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

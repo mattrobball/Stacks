@@ -71,9 +71,9 @@ namespace Stacks.Chow
 /-- The comparison morphism from an integral closed subscheme of an open subscheme to its closure
 in the ambient scheme is dominant. -/
 theorem isDominant_closureSubschemeOpenMap {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j]
-    (I : U.IdealSheafData) [IsIntegral I.subscheme] :
+    (I : U.IdealSheafData) [AlgebraicGeometry.IsIntegral I.subscheme] :
     IsDominant (IdealSheaf.closureSubschemeOpenMap j I) := by
-  have _ : IsIntegral (IdealSheaf.closureIdeal j I).subscheme :=
+  have _ : AlgebraicGeometry.IsIntegral (IdealSheaf.closureIdeal j I).subscheme :=
     IdealSheaf.closureIdeal_integral j I
   rw [isDominant_iff]
   exact (IsOpenImmersion.isOpen_range (IdealSheaf.closureSubschemeOpenMap j I)).dense
@@ -86,7 +86,7 @@ of the principal divisor of a nonzero rational function on `W` is the coefficien
 principal divisor at the point itself. -/
 theorem principalDivisorPushforward_apply_image (C : ChowSituation.{u}) {X : Scheme.{u}}
     (p : X ⟶ C.S) [LocallyOfFiniteType p] (W : X.IdealSheafData)
-    [hW : IsIntegral W.subscheme] [IsLocallyNoetherian W.subscheme]
+    [hW : AlgebraicGeometry.IsIntegral W.subscheme] [IsLocallyNoetherian W.subscheme]
     (g : (rationalFunctions W.subscheme)ˣ) (w : W.subscheme) :
     principalDivisorPushforward C p W hW g (W.subschemeι.base w) =
       principalCycle W.subscheme ((rationalFunctionsEquivFunctionField W.subscheme).val
@@ -101,7 +101,7 @@ principal divisor of the restriction of `g` to `I`. -/
 theorem principalDivisorPushforward_apply_of_isOpenImmersion (C : ChowSituation.{u})
     {U X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sU : U ⟶ C.S)
     [LocallyOfFiniteType sU] (j : U ⟶ X) [IsOpenImmersion j] (I : U.IdealSheafData)
-    (W : X.IdealSheafData) [hI : IsIntegral I.subscheme] [hW : IsIntegral W.subscheme]
+    (W : X.IdealSheafData) [hI : AlgebraicGeometry.IsIntegral I.subscheme] [hW : AlgebraicGeometry.IsIntegral W.subscheme]
     (m : I.subscheme ⟶ W.subscheme) [IsOpenImmersion m] [IsDominant m]
     (hm : m ≫ W.subschemeι = I.subschemeι ≫ j) (hcomap : W.comap j = I)
     (g : (rationalFunctions W.subscheme)ˣ) (x : U) :
@@ -152,8 +152,8 @@ theorem exists_rationallyEquivalent_properPushforward_of_cycleGroupRestrict
   have _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   obtain ⟨J, I, hI, hDimI, hLocalI, g, hg⟩ :=
     (mem_rationalEquivalences C (V.ι ≫ sX) k _).mp h
-  have _ : ∀ a, IsIntegral (I a).subscheme := hI
-  have hW : ∀ a, IsIntegral (IdealSheaf.closureIdeal V.ι (I a)).subscheme := fun a ↦
+  have _ : ∀ a, AlgebraicGeometry.IsIntegral (I a).subscheme := hI
+  have hW : ∀ a, AlgebraicGeometry.IsIntegral (IdealSheaf.closureIdeal V.ι (I a)).subscheme := fun a ↦
     IdealSheaf.closureIdeal_integral V.ι (I a)
   have _ : ∀ a, IsDominant (IdealSheaf.closureSubschemeOpenMap V.ι (I a)) := fun a ↦
     isDominant_closureSubschemeOpenMap V.ι (I a)

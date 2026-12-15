@@ -56,6 +56,7 @@ at that model too.
 * [Stacks Project, Tag 09SR](https://stacks.math.columbia.edu/tag/09SR)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isTriangulated_quasicoherentDerivedCategory
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -66,15 +67,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0GFC.** Let `X` be a quasi-compact and quasi-separated algebraic space over `S`, and
 let `G` be a perfect object of `D(𝒪_X)` which is a generator of `D_QCoh(𝒪_X)`. Then `G` is a
@@ -92,14 +94,14 @@ theorem triangEnvelope_eq_isPerfect_of_isWeakTriangulatedGenerator (X : Algebrai
     (hqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X.obj)
     (G : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property)
     (hG : (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect G.obj)
-    (hgen : (ObjectProperty.singleton G).IsWeakTriangulatedGenerator) :
+    (hgen : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton G))) :
     (ObjectProperty.singleton G).triangEnvelope =
       fun E => (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect E.obj := by
   have := isGrothendieckAbelian_modules_ringUniverse B S hS X.obj X.property
   have := enoughInjectives_modules_ringUniverse B S hS X.obj X.property
   have := hasCoproducts_quasicoherentDerivedCategory_ringUniverse B S hS X.obj X.property
-  have : IsCompactObject.{u} G := (isCompactObject_iff_isPerfect X hqc hqs G).2 hG
-  exact ObjectProperty.triangEnvelope_singleton_eq_of_isCompactObject_iff_of_locallySmall G hgen _
+  have : CategoryTheory.IsCompactObject.{u} G := (isCompactObject_iff_isPerfect X hqc hqs G).2 hG
+  exact CategoryTheory.ObjectProperty.triangEnvelope_singleton_eq_of_isCompactObject_iff_of_locallySmall G hgen _
     (isCompactObject_iff_isPerfect X hqc hqs)
 
 /-- **Stacks 0GFC, the existence clause.** On a quasi-compact and quasi-separated algebraic space
@@ -114,7 +116,7 @@ theorem exists_isPerfect_isWeakTriangulatedGenerator_triangEnvelope_eq
     (hqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X.obj) :
     ∃ G : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property,
       (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect G.obj ∧
-        (ObjectProperty.singleton G).IsWeakTriangulatedGenerator ∧
+        (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton G)) ∧
           (ObjectProperty.singleton G).triangEnvelope =
             fun E => (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect E.obj := by
   obtain ⟨G, hGc, hgen⟩ := exists_isCompactObject_isWeakTriangulatedGenerator_of_qcqs B S hS
@@ -126,3 +128,4 @@ theorem exists_isPerfect_isWeakTriangulatedGenerator_triangEnvelope_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

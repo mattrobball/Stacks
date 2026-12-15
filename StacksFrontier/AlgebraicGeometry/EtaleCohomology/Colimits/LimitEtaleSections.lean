@@ -310,7 +310,7 @@ private theorem exists_stage_forall_mem_of_isOpen [IsCofiltered I] (hc : IsLimit
       IsAffineHom ((D ⋙ Scheme.Etale.forget X ⋙ Over.forget X).map e) :=
     fun e => inferInstanceAs (IsAffineHom (D.map e).left)
   have : InitiallySmall.{u} I := initiallySmall_of_essentiallySmall I
-  obtain ⟨j, g, hg⟩ := exists_isEmpty_pullback_map_of_isEmpty_pullback_π_app
+  obtain ⟨j, g, hg⟩ := AlgebraicGeometry.exists_isEmpty_pullback_map_of_isEmpty_pullback_π_app
     (D ⋙ Scheme.Etale.forget X ⋙ Over.forget X) c hc i (Ii.subschemeι ≫ ρ) hT
   refine ⟨j, g, fun y q hq => ?_⟩
   by_contra hqE
@@ -521,7 +521,7 @@ theorem exists_stage_chart [IsCofiltered I] (hc : IsLimit c)
     fun i => inferInstanceAs (QuasiSeparatedSpace (D.obj i).left)
   have : Etale (V.hom : V.left ⟶ c.pt) := V.prop
   obtain ⟨i₀, U', u', θ₀, hu', hcU, hqU, hpb⟩ :=
-    @exists_isPullback_etale_of_etale I _ _ D' _ _ _ c hc V.left (V.hom : V.left ⟶ c.pt) _
+    @AlgebraicGeometry.exists_isPullback_etale_of_etale I _ _ D' _ _ _ c hc V.left (V.hom : V.left ⟶ c.pt) _
       ‹CompactSpace V.left› ‹QuasiSeparatedSpace V.left›
   have := hu'
   have := hcU
@@ -540,7 +540,7 @@ theorem exists_stage_chart [IsCofiltered I] (hc : IsLimit c)
   have : LocallyOfFinitePresentation (W.hom : W.left ⟶ X) := by
     have : Etale (W.hom : W.left ⟶ X) := W.prop
     infer_instance
-  obtain ⟨j, g, ψ, hψw, hψc⟩ := exists_stage_hom_of_hom D' c hc i₀ u' (D.obj i₀).hom W.hom
+  obtain ⟨j, g, ψ, hψw, hψc⟩ := AlgebraicGeometry.exists_stage_hom_of_hom D' c hc i₀ u' (D.obj i₀).hom W.hom
     (e.inv ≫ φ) hφ
   have hfst : Etale (pullback.fst (D.map g).left u') := @Etale.instFstScheme _ _ _ _ _ hu'
   have : Etale ((D.obj j).hom : (D.obj j).left ⟶ X) := (D.obj j).prop
@@ -579,8 +579,8 @@ theorem exists_stage_chart [IsCofiltered I] (hc : IsLimit c)
         (inferInstanceAs (QuasiSeparated u'))
     exact (quasiSeparated_iff_quasiSeparatedSpace (pullback.fst (D.map g).left u')).mp this
   · refine smallEtaleBaseChange_hom_ext π ?_
-    have hc' : stageBaseChangeComparison D' c g u' ≫ ψ = e.inv ≫ φ := hψc
-    have hθ₁ : e.hom ≫ stageBaseChangeComparison D' c g u' = θ₁ := by
+    have hc' : AlgebraicGeometry.stageBaseChangeComparison D' c g u' ≫ ψ = e.inv ≫ φ := hψc
+    have hθ₁ : e.hom ≫ AlgebraicGeometry.stageBaseChangeComparison D' c g u' = θ₁ := by
       apply pullback.hom_ext
       · rw [Category.assoc, pullback.lift_fst, ← Category.assoc, hpb.flip.isoPullback_hom_fst]
         exact (pullback.lift_fst _ _ _).symm
@@ -593,7 +593,7 @@ theorem exists_stage_chart [IsCofiltered I] (hc : IsLimit c)
         (smallEtaleBaseChange_map_left_fst π ψQ)).trans ((Category.assoc _ _ _).symm.trans
           (congrArg (· ≫ ψ) (limitBaseChangeLift_left_fst D c π hπ j ρ)))
     exact (congrArg (θ.left ≫ ·) hl).trans (chart_chain₄ θ.left _ θ₁ ψ e.hom e.inv
-      (stageBaseChangeComparison D' c g u') φ hθfst hθ₁ hc' e.hom_inv_id)
+      (AlgebraicGeometry.stageBaseChangeComparison D' c g u') φ hθfst hθ₁ hc' e.hom_inv_id)
 
 /-- Points of a fibre product in the small étale site: a point of the second factor whose image
 agrees with that of a point of the first is hit. -/
@@ -729,7 +729,7 @@ theorem exists_limitStagePullback_eq [IsCofiltered I] (hc : IsLimit c)
   have : ∀ i, CompactSpace (D'.obj i) := fun i => inferInstanceAs (CompactSpace (D.obj i).left)
   have : ∀ i, QuasiSeparatedSpace (D'.obj i) :=
     fun i => inferInstanceAs (QuasiSeparatedSpace (D.obj i).left)
-  have : CompactSpace c.pt := (compactSpace_and_quasiSeparatedSpace_pt D' c hc).1
+  have : CompactSpace c.pt := (AlgebraicGeometry.compactSpace_and_quasiSeparatedSpace_pt D' c hc).1
   choose j Q ρ b hQ hrep hz using exists_isLimitChartRep D c π hπ F hc t
   have hopen : ∀ z, IsOpen (Set.range (limitBaseChangeObj D c (j z) (ρ z)).hom.base) := by
     intro z
@@ -761,7 +761,7 @@ theorem exists_limitStagePullback_eq [IsCofiltered I] (hc : IsLimit c)
     obtain ⟨i, hi, hzi⟩ := hz'
     exact ⟨⟨i, hi⟩, mem_range_limitBaseChangeObj_stage D c (g ⟨i, hi⟩) (ρ i) hzi⟩
   -- a stage covered by the charts
-  obtain ⟨b₁, e₁, hcov₁'⟩ := exists_stage_jointlySurjective D' c hc b₀
+  obtain ⟨b₁, e₁, hcov₁'⟩ := AlgebraicGeometry.exists_stage_jointlySurjective D' c hc b₀
     (fun m : M => (pullback (ρ m.val) (D.map (g m))).left) (fun m => (ρ₀ m).left)
     (fun m => (ρ₀ m).left.isOpenMap) (fun z => by
       obtain ⟨m, y, hy⟩ := hcov₀ z

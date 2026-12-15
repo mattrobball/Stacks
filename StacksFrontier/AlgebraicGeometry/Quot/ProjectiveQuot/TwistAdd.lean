@@ -29,21 +29,23 @@ This is the construction of `Stacks.ProjectiveSpace.projectiveTwistAddIso`, carr
 arbitrary base. No `@[stacks]` attribute: these are bookkeeping isomorphisms.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 open Stacks.AlgebraicGeometry.ProjTwistTensorPow
 
 universe u
 
 namespace AlgebraicGeometry.ProjectiveQuot
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.SheafInternalHom.schemeMonoidalCategory
 
 variable {n : ℕ}
 
 /-- **`(ℱ(a))(b) ≅ ℱ(a + b)` on `ℙⁿ_T`**, for every base scheme `T` and all integers `a, b`. -/
-def twistTwistIso (T : Scheme.{u}) (a b : ℤ) (F : (projectiveSpaceOver n T).Modules) :
+def twistTwistIso (T : AlgebraicGeometry.Scheme.{u}) (a b : ℤ) (F : (projectiveSpaceOver n T).Modules) :
     twist b (twist a F) ≅ twist (a + b) F :=
   (Stacks.AmplePullbackPart1.tensorIsoTensorModules (projectiveSpaceOver n T)
         (twist a F) (twistOver n T b)).symm ≪≫
@@ -60,7 +62,7 @@ def twistTwistIso (T : Scheme.{u}) (a b : ℤ) (F : (projectiveSpaceOver n T).Mo
 /-- **`ℱ(0) ≅ ℱ` on `ℙⁿ_T`**, for every base scheme `T`: `𝒪(0)` is the structure sheaf
 (`Stacks.AlgebraicGeometry.ProjTwistTensorPow.twistZeroIsoUnit`) and the structure sheaf is the
 tensor unit (`Stacks.Ample.unitModuleIsoTensorUnit`). -/
-def twistZeroIso (T : Scheme.{u}) (F : (projectiveSpaceOver n T).Modules) :
+def twistZeroIso (T : AlgebraicGeometry.Scheme.{u}) (F : (projectiveSpaceOver n T).Modules) :
     twist 0 F ≅ F :=
   (Stacks.AmplePullbackPart1.tensorIsoTensorModules (projectiveSpaceOver n T) F
         (twistOver n T 0)).symm ≪≫
@@ -69,13 +71,13 @@ def twistZeroIso (T : Scheme.{u}) (F : (projectiveSpaceOver n T).Modules) :
         _ ≅ 𝟙_ (projectiveSpaceOver n T).Modules)) ≪≫ ρ_ F
 
 /-- **`(ℱ(m))(-m) ≅ ℱ` on `ℙⁿ_T`**: twisting by `-m` undoes twisting by `m`. -/
-def twistNegTwistIso (T : Scheme.{u}) (m : ℤ) (F : (projectiveSpaceOver n T).Modules) :
+def twistNegTwistIso (T : AlgebraicGeometry.Scheme.{u}) (m : ℤ) (F : (projectiveSpaceOver n T).Modules) :
     twist (-m) (twist m F) ≅ F :=
   twistTwistIso T m (-m) F ≪≫ eqToIso (congrArg (fun d => twist d F) (add_neg_cancel m)) ≪≫
     twistZeroIso T F
 
 /-- **`(ℱ(-m))(m) ≅ ℱ` on `ℙⁿ_T`**: twisting by `m` undoes twisting by `-m`. -/
-def twistTwistNegIso (T : Scheme.{u}) (m : ℤ) (F : (projectiveSpaceOver n T).Modules) :
+def twistTwistNegIso (T : AlgebraicGeometry.Scheme.{u}) (m : ℤ) (F : (projectiveSpaceOver n T).Modules) :
     twist m (twist (-m) F) ≅ F :=
   twistTwistIso T (-m) m F ≪≫ eqToIso (congrArg (fun d => twist d F) (neg_add_cancel m)) ≪≫
     twistZeroIso T F
@@ -83,3 +85,4 @@ def twistTwistNegIso (T : Scheme.{u}) (m : ℤ) (F : (projectiveSpaceOver n T).M
 end AlgebraicGeometry.ProjectiveQuot
 
 end
+end Stacks

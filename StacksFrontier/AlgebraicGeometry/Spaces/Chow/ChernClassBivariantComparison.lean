@@ -42,15 +42,17 @@ proves that identification.
 * [Stacks Project, Tag 0ERU](https://stacks.math.columbia.edu/tag/0ERU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePullback_obj_instance
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace PrivateChern
 
@@ -360,7 +362,7 @@ def chernTestDatum (n : ℕ) (hE : RingedSite.IsFiniteLocallyFreeOfRank
       (smallEtaleRingedSite D.site D.base D.base_mem X hX.1) E (n + 1))
     {Y : D.Ambient} (g : Y ⟶ X) (hY : D.IsGood (g ≫ sX)) :
     ProjectiveBundleDatum D (g ≫ sX) hY n where
-  space := pullback (chernProj D sX hX E (n + 1) hE) g
+  space := Limits.pullback (chernProj D sX hX E (n + 1) hE) g
   toBase := pullback.snd (chernProj D sX hX E (n + 1) hE) g ≫ g ≫ sX
   isGood := isGood_chernTestBundle D sX hX E (n + 1) hE g hY
   proj := pullback.snd (chernProj D sX hX E (n + 1) hE) g
@@ -476,3 +478,4 @@ end Bridge
 end AlgebraicGeometry.Space
 
 end
+end Stacks

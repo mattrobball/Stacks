@@ -101,8 +101,8 @@ already carries the attribute, on
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -204,17 +204,17 @@ invertibility of the unit of the derived Spec–Γ adjunction — is available h
 which mentions no derived category at all. -/
 def derivedTildeFullyFaithfulAnyModel (R : CommRingCat.{u})
     [HasDerivedCategory.{w} (ModuleCat.{u} R)] [HasDerivedCategory.{w'} (Spec R).Modules] :
-    (derivedTilde R).FullyFaithful :=
+    (AlgebraicGeometry.derivedTilde R).FullyFaithful :=
   have : ∀ M : DerivedCategory (ModuleCat.{u} R),
-      IsIso ((derivedTildeGlobalSectionsAdjunction R).val.unit.app M) := fun M =>
-    isIso_derivedTildeGlobalSectionsAdjunction_unit_app_of_quasiIso R
-      (fun M' _ s hI hs => quasiIso_globalSectionsOver_map_tilde R M' s hI hs) M
-  have : IsIso (derivedTildeGlobalSectionsAdjunction R).val.unit :=
+      IsIso ((AlgebraicGeometry.derivedTildeGlobalSectionsAdjunction R).val.unit.app M) := fun M =>
+    AlgebraicGeometry.isIso_derivedTildeGlobalSectionsAdjunction_unit_app_of_quasiIso R
+      (fun M' _ s hI hs => AlgebraicGeometry.quasiIso_globalSectionsOver_map_tilde R M' s hI hs) M
+  have : IsIso (AlgebraicGeometry.derivedTildeGlobalSectionsAdjunction R).val.unit :=
     NatIso.isIso_of_isIso_app _
   Functor.FullyFaithful.ofCompFaithful
     (G := (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
       (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι)
-    (derivedTildeGlobalSectionsAdjunction R).val.fullyFaithfulLOfIsIsoUnit
+    (AlgebraicGeometry.derivedTildeGlobalSectionsAdjunction R).val.fullyFaithfulLOfIsIsoUnit
 
 /-- **Derived sheafification, read as a functor to the whole of `D(𝒪_{Spec R})`, is fully
 faithful.** `Stacks.AffineTilde.derivedTildeFullyFaithfulAnyModel` composed with the fully
@@ -227,7 +227,7 @@ def mapDerivedCategoryTildeFullyFaithful (R : CommRingCat.{u})
   ((derivedTildeFullyFaithfulAnyModel.{w, w'} R).comp
       (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
         (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).fullyFaithfulι).ofIso
-    (derivedTildeCompι R)
+    (AlgebraicGeometry.derivedTildeCompι R)
 
 /-! ### The lift -/
 
@@ -292,11 +292,11 @@ theorem exists_iso_mapDerivedCategory_tilde_of_isQuasicoherent
     (hF : ∀ n : ℤ, ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj F).IsQuasicoherent) :
     ∃ E : DerivedCategory (ModuleCat.{u} R),
       Nonempty ((tilde.functor R).mapDerivedCategory.obj E ≅ F) := by
-  obtain ⟨E, ⟨e⟩⟩ : (derivedTilde R).essImage
+  obtain ⟨E, ⟨e⟩⟩ : (AlgebraicGeometry.derivedTilde R).essImage
       (⟨F, hF⟩ : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
         (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory) :=
-    Functor.EssSurj.mem_essImage (F := derivedTilde R) _
-  exact ⟨E, ⟨(derivedTildeCompι R).symm.app E ≪≫
+    Functor.EssSurj.mem_essImage (F := AlgebraicGeometry.derivedTilde R) _
+  exact ⟨E, ⟨(AlgebraicGeometry.derivedTildeCompι R).symm.app E ≪≫
     (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
       (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι.mapIso e⟩⟩
 
@@ -336,7 +336,7 @@ theorem exists_isAdmissible_koszulPowerTilde_lift [HasDerivedCategory.{w} (Modul
           ∃ k : ℕ, f i ^ k • x = 0) →
       ∀ s : DerivedCategory.Q.obj (structureSheafSingleComplex R) ⟶ F,
       ∃ e : ℕ, ∃ t : DerivedCategory.Q.obj (koszulPowerTildeComplex f e) ⟶ F,
-        PerfectApproximation.IsAdmissible (Spec R) (PrimeSpectrum.zeroLocus (Set.range f))
+        AlgebraicGeometry.PerfectApproximation.IsAdmissible (Spec R) (PrimeSpectrum.zeroLocus (Set.range f))
             (DerivedCategory.Q.obj (koszulPowerTildeComplex f e)) ∧
           s = DerivedCategory.Q.map (koszulPowerUnitTilde f e) ≫ t := by
   intro _inst F E hEF hE s

@@ -54,6 +54,7 @@ columns zero, compatibly with every leg of the zigzag.
 * [Stacks Project, Tag 0133](https://stacks.math.columbia.edu/tag/0133)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -63,7 +64,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicTopology Simplicial
 
 universe u v w
 
@@ -223,20 +224,20 @@ variable (R : CochainComplex AddCommGrpCat.{u} ℕ)
 /-- **The row zero of the double complex of `Const(R)` is the extension of `R`**: this is
 `Crystalline.cosimplicialDoubleComplexRowIso` at the row `0`, read at the integer `0`. -/
 def cosimplicialConstRowZeroIso :
-    (cosimplicialDoubleComplexFunctor.obj (constantCosimplicialCochainComplex.obj R)).flip.X 0 ≅
+    (cosimplicialDoubleComplexFunctor.obj (AlgebraicTopology.constantCosimplicialCochainComplex.obj R)).flip.X 0 ≅
       R.extend ComplexShape.embeddingUpNat :=
-  cosimplicialDoubleComplexRowIso (constantCosimplicialCochainComplex.obj R) 0
+  cosimplicialDoubleComplexRowIso (AlgebraicTopology.constantCosimplicialCochainComplex.obj R) 0
 
 variable {R} in
 /-- `Crystalline.cosimplicialConstRowZeroIso` is natural in `R`. -/
 theorem cosimplicialConstRowZeroIso_naturality {R' : CochainComplex AddCommGrpCat.{u} ℕ}
     (g : R ⟶ R') :
     (StacksDraft.TotalRowComparison.flipMap
-        (cosimplicialDoubleComplexFunctor.map (constantCosimplicialCochainComplex.map g))).f 0 ≫
+        (cosimplicialDoubleComplexFunctor.map (AlgebraicTopology.constantCosimplicialCochainComplex.map g))).f 0 ≫
         (cosimplicialConstRowZeroIso R').hom =
       (cosimplicialConstRowZeroIso R).hom ≫
         HomologicalComplex.extendMap g ComplexShape.embeddingUpNat :=
-  cosimplicialDoubleComplexRowIso_naturality (constantCosimplicialCochainComplex.map g) 0
+  cosimplicialDoubleComplexRowIso_naturality (AlgebraicTopology.constantCosimplicialCochainComplex.map g) 0
 
 /-- **The inclusion of the row zero into the total complex of the double complex of `Const(R)`**,
 in total degree `n` the inclusion of the summand indexed by `(n, 0)`, read through the
@@ -244,7 +245,7 @@ identification of that row with `R`. -/
 def cosimplicialRowZeroToTotal :
     R.extend ComplexShape.embeddingUpNat ⟶
       (cosimplicialDoubleComplexFunctor.obj
-        (constantCosimplicialCochainComplex.obj R)).total (ComplexShape.up ℤ) :=
+        (AlgebraicTopology.constantCosimplicialCochainComplex.obj R)).total (ComplexShape.up ℤ) :=
   (cosimplicialConstRowZeroIso R).inv ≫
     StacksDraft.TotalRowComparison.rowZeroTotalMap _
       (diagonalFinite_constCosimplicialDoubleComplex R)
@@ -255,7 +256,7 @@ def cosimplicialRowZeroToTotal :
 /-- `Crystalline.cosimplicialRowZeroToTotal` is a quasi-isomorphism. -/
 instance quasiIso_cosimplicialRowZeroToTotal : QuasiIso (cosimplicialRowZeroToTotal R) := by
   have := StacksDraft.TotalRowComparison.quasiIso_rowZeroTotalMap
-    (cosimplicialDoubleComplexFunctor.obj (constantCosimplicialCochainComplex.obj R))
+    (cosimplicialDoubleComplexFunctor.obj (AlgebraicTopology.constantCosimplicialCochainComplex.obj R))
     (diagonalFinite_constCosimplicialDoubleComplex R)
     (fun p _q hq => isZero_cosimplicialDoubleComplex_X_X_of_neg _ p hq)
     (fun a _q hq => exactAt_constCosimplicialDoubleComplex_X R a hq)
@@ -267,7 +268,7 @@ variable {R} in
 /-- `Crystalline.cosimplicialRowZeroToTotal` is natural in `R`. -/
 theorem cosimplicialRowZeroToTotal_naturality {R' : CochainComplex AddCommGrpCat.{u} ℕ}
     (g : R ⟶ R') :
-    cosimplicialRowZeroToTotal R ≫ cosimplicialTotalMap (constantCosimplicialCochainComplex.map g) =
+    cosimplicialRowZeroToTotal R ≫ cosimplicialTotalMap (AlgebraicTopology.constantCosimplicialCochainComplex.map g) =
       HomologicalComplex.extendMap g ComplexShape.embeddingUpNat ≫
         cosimplicialRowZeroToTotal R' := by
   have hrow' : HomologicalComplex.extendMap g ComplexShape.embeddingUpNat ≫
@@ -275,7 +276,7 @@ theorem cosimplicialRowZeroToTotal_naturality {R' : CochainComplex AddCommGrpCat
       (cosimplicialConstRowZeroIso R).inv ≫
         (StacksDraft.TotalRowComparison.flipMap
           (cosimplicialDoubleComplexFunctor.map
-            (constantCosimplicialCochainComplex.map g))).f 0 := by
+            (AlgebraicTopology.constantCosimplicialCochainComplex.map g))).f 0 := by
     rw [Iso.eq_inv_comp, ← Category.assoc, ← cosimplicialConstRowZeroIso_naturality,
       Category.assoc, Iso.hom_inv_id, Category.comp_id]
   rw [cosimplicialRowZeroToTotal, cosimplicialRowZeroToTotal, Category.assoc,
@@ -286,7 +287,7 @@ theorem cosimplicialRowZeroToTotal_naturality {R' : CochainComplex AddCommGrpCat
     StacksDraft.TotalRowComparison.rowZeroTotalMap_f,
     StacksDraft.TotalRowComparison.rowZeroTotalMap_f, cosimplicialTotalMap]
   exact HomologicalComplex₂.ιTotal_map
-    (φ := cosimplicialDoubleComplexFunctor.map (constantCosimplicialCochainComplex.map g))
+    (φ := cosimplicialDoubleComplexFunctor.map (AlgebraicTopology.constantCosimplicialCochainComplex.map g))
     (c₁₂ := ComplexShape.up ℤ) (i₁ := n) (i₂ := 0) (i₁₂ := n) (h := add_zero n)
 
 end Constant
@@ -309,7 +310,7 @@ abbrev totalComplex : CochainComplex AddCommGrpCat.{max v w} ℤ :=
 /-- **The total complex of the constant double complex on the row zero.** -/
 abbrev rowZeroTotalComplex : CochainComplex AddCommGrpCat.{max v w} ℤ :=
   (cosimplicialDoubleComplexFunctor.obj
-    (constantCosimplicialCochainComplex.obj (W.degreeDeRhamComplex 0))).total (ComplexShape.up ℤ)
+    (AlgebraicTopology.constantCosimplicialCochainComplex.obj (W.degreeDeRhamComplex 0))).total (ComplexShape.up ℤ)
 
 /-- **The first leg of the zigzag**: the projection `Tot(K) ⟶ M(•)` onto the column zero. -/
 def zigzagColumnZero :
@@ -538,7 +539,7 @@ def columnZeroMooreMap : W.columnZeroMooreComplex ⟶ W'.columnZeroMooreComplex 
 /-- **The induced morphism commutes with the comparisons with the row zero.** -/
 theorem doubleComplexMap_rowZeroComparison :
     F.doubleComplexMap ≫ W'.rowZeroComparison =
-      W.rowZeroComparison ≫ constantCosimplicialCochainComplex.map (F.degreeDeRhamMap 0) :=
+      W.rowZeroComparison ≫ AlgebraicTopology.constantCosimplicialCochainComplex.map (F.degreeDeRhamMap 0) :=
   HomologicalComplex.hom_ext _ _ fun a => NatTrans.ext (funext fun m =>
     AddCommGrpCat.ext fun x => (F.tensorApp_tensorMap (SimplexCategory.const m ⦋0⦌ 0) a x).symm)
 
@@ -554,7 +555,7 @@ theorem zigzagColumnZero_naturality :
 /-- **The comparison of total complexes is natural.** -/
 theorem zigzagTotal_naturality :
     W.zigzagTotal ≫ cosimplicialTotalMap
-        (constantCosimplicialCochainComplex.map (F.degreeDeRhamMap 0)) =
+        (AlgebraicTopology.constantCosimplicialCochainComplex.map (F.degreeDeRhamMap 0)) =
       cosimplicialTotalMap F.doubleComplexMap ≫ W'.zigzagTotal := by
   rw [zigzagTotal, zigzagTotal, ← cosimplicialTotalMap_comp, ← cosimplicialTotalMap_comp,
     doubleComplexMap_rowZeroComparison]
@@ -562,7 +563,7 @@ theorem zigzagTotal_naturality :
 /-- **The inclusion of the row zero is natural.** -/
 theorem zigzagRowZero_naturality :
     W.zigzagRowZero ≫ cosimplicialTotalMap
-        (constantCosimplicialCochainComplex.map (F.degreeDeRhamMap 0)) =
+        (AlgebraicTopology.constantCosimplicialCochainComplex.map (F.degreeDeRhamMap 0)) =
       HomologicalComplex.extendMap (F.degreeDeRhamMap 0) ComplexShape.embeddingUpNat ≫
         W'.zigzagRowZero :=
   cosimplicialRowZeroToTotal_naturality (F.degreeDeRhamMap 0)
@@ -587,7 +588,7 @@ theorem zigzagHomologyIso_naturality
   have hT : (isoOfQuasiIsoAt W.zigzagTotal n).inv ≫
       HomologicalComplex.homologyMap (cosimplicialTotalMap F.doubleComplexMap) n =
       HomologicalComplex.homologyMap (cosimplicialTotalMap
-          (constantCosimplicialCochainComplex.map (F.degreeDeRhamMap 0))) n ≫
+          (AlgebraicTopology.constantCosimplicialCochainComplex.map (F.degreeDeRhamMap 0))) n ≫
         (isoOfQuasiIsoAt W'.zigzagTotal n).inv := by
     rw [Iso.inv_comp_eq, ← Category.assoc, Iso.eq_comp_inv, isoOfQuasiIsoAt_hom,
       isoOfQuasiIsoAt_hom, ← HomologicalComplex.homologyMap_comp,
@@ -604,3 +605,5 @@ end Hom
 end CosimplicialCompletedPair
 
 end Crystalline
+end
+end Stacks

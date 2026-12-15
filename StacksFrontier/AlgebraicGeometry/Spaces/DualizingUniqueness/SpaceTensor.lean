@@ -32,19 +32,21 @@ statements on an algebraic space (Stacks 0E4Q).
 * [Stacks Project, Tag 0FFN](https://stacks.math.columbia.edu/tag/0FFN)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **The derived tensor product `⊗^L_{𝒪_X}` of `D(𝒪_X)`**: the symmetric monoidal structure of
@@ -76,7 +78,7 @@ theorem exists_isInvertible_tensor_iso_of_model
         Nonempty ((modelDerivedEquivalence B S hS F hF).functor.obj K' ≅
           (modelDerivedEquivalence B S hS F hF).functor.obj K ⊗ L)) :
     letI := derivedMonoidalOfModel B S hS F hF
-    ∃ L, IsInvertible L ∧ Nonempty (K' ≅ K ⊗ L) := by
+    ∃ L, CategoryTheory.MonoidalCategory.IsInvertible L ∧ Nonempty (K' ≅ K ⊗ L) := by
   let := HasDerivedCategory.standard (Modules.{u, u} B S hS F hF)
   let := HasDerivedCategory.standard (ModelModules B S hS F hF)
   let DM := Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal
@@ -102,3 +104,5 @@ theorem exists_isInvertible_tensor_iso_of_model
       (tI (Iso.refl (E.functor.obj K)) (E.counitIso.app L)).symm
 
 end AlgebraicGeometry.Space
+end
+end Stacks

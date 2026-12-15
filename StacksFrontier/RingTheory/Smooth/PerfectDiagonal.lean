@@ -97,14 +97,15 @@ localization (`exists_hasProjectiveDimensionLT_diagonal_of_isLocalization`).
 * [Stacks Project, Tag 0FCX](https://stacks.math.columbia.edu/tag/0FCX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
 
 namespace StacksDraft.Smooth
 
-open scoped TensorProduct
-open CategoryTheory CategoryTheory.Limits
+open scoped _root_.TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-! ### The local statement, Stacks 0FCW -/
 
@@ -364,7 +365,7 @@ modules joined to `B[0]` by a roof of quasi-isomorphisms
 private theorem exists_hasProjectiveDimensionLT_diagonal
     (A : Type u) (B : Type v) [CommRing A] [CommRing B] [IsNoetherianRing B] [Algebra A B]
     [Algebra.EssFiniteType A B]
-    (hperfect : (Algebra.TensorProduct.lmul' (R := A) (S := B)).toRingHom.Perfect) :
+    (hperfect : (RingHom.Perfect (Algebra.TensorProduct.lmul' (R := A) (S := B)).toRingHom)) :
     letI := (Algebra.TensorProduct.lmul' (R := A) (S := B)).toRingHom.toAlgebra
     ∃ n : ℕ, HasProjectiveDimensionLT (ModuleCat.of (TensorProduct A B B) B) n := by
   let T := TensorProduct A B B
@@ -1167,7 +1168,7 @@ public theorem formallySmooth_of_isPerfect_diagonal
     [IsLocalRing B] [IsNoetherianRing A]
     [Algebra A B] [Module.Flat A B]
     [Algebra.EssFiniteType A B]
-    (hperfect : (Algebra.TensorProduct.lmul' (R := A) (S := B)).toRingHom.Perfect) :
+    (hperfect : (RingHom.Perfect (Algebra.TensorProduct.lmul' (R := A) (S := B)).toRingHom)) :
     Algebra.FormallySmooth A B :=
   have : IsNoetherianRing B := Algebra.EssFiniteType.isNoetherianRing A B
   formallySmooth_of_hasProjectiveDimensionLT_diagonal A B
@@ -1208,7 +1209,7 @@ public theorem exists_smooth_isLocalization_of_isPerfect_diagonal
     [IsLocalRing B] [IsNoetherianRing A]
     [Algebra A B] [Module.Flat A B]
     [Algebra.EssFiniteType A B]
-    (hperfect : (Algebra.TensorProduct.lmul' (R := A) (S := B)).toRingHom.Perfect) :
+    (hperfect : (RingHom.Perfect (Algebra.TensorProduct.lmul' (R := A) (S := B)).toRingHom)) :
     ∃ (C : Type u) (_ : CommRing C) (_ : Algebra A C) (_ : Algebra.Smooth A C)
       (M : Submonoid C) (_ : Algebra C B), IsScalarTower A C B ∧ IsLocalization M B :=
   exists_smooth_isLocalization_of_formallySmooth A B
@@ -1403,7 +1404,7 @@ rings. If the multiplication map `B ⊗[A] B → B` is a perfect ring map, then 
 public theorem smooth_of_flat_of_isPerfect_diagonal
     (A : Type u) (B : Type v) [CommRing A] [CommRing B] [Algebra A B]
     [IsNoetherianRing A] [Module.Flat A B] [Algebra.FiniteType A B]
-    (hperfect : (Algebra.TensorProduct.lmul' (R := A) (S := B)).toRingHom.Perfect) :
+    (hperfect : (RingHom.Perfect (Algebra.TensorProduct.lmul' (R := A) (S := B)).toRingHom)) :
     Algebra.Smooth A B := by
   have : Algebra.EssFiniteType A B := Algebra.EssFiniteType.of_finiteType A B
   have : IsNoetherianRing B := Algebra.EssFiniteType.isNoetherianRing A B
@@ -1413,3 +1414,4 @@ public theorem smooth_of_flat_of_isPerfect_diagonal
 end StacksDraft.Smooth
 
 end
+end Stacks

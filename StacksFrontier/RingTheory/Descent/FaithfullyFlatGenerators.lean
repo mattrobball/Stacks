@@ -29,11 +29,13 @@ containing `Spec R` and `Spec R'`.
 
 @[expose] public section
 
-open TensorProduct Cardinal
+namespace Stacks
+open TensorProduct _root_.Cardinal
 
 universe u v w
 
 namespace Module
+open scoped _root_.Module
 
 variable {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M]
   (T : Type w) [CommRing T] [Algebra R T] [Module.FaithfullyFlat R T]
@@ -65,6 +67,7 @@ theorem exists_finsupp_surjective_of_span_tensorProduct_eq_top {s : Set (T ⊗[R
 end Module
 
 namespace Module
+open scoped _root_.Module
 
 variable {R M : Type u} [CommRing R] [AddCommGroup M] [Module R M]
   (T : Type u) [CommRing T] [Algebra R T] [Module.FaithfullyFlat R T]
@@ -87,6 +90,7 @@ theorem mk_le_of_span_tensorProduct_eq_top {s : Set (T ⊗[R] M)}
 end Module
 
 namespace AlgebraicGeometry.BigFppfSite
+open scoped _root_.AlgebraicGeometry
 
 /-- **The spectrum of a faithfully flat algebra with a small square lies in the site.**  Let
 `R → C` be faithfully flat with `Spec R` an object of the big fppf site `B`, and suppose
@@ -94,10 +98,10 @@ namespace AlgebraicGeometry.BigFppfSite
 an object of `B`.  Then `Spec C` is an object of `B`. -/
 theorem contains_spec_of_span_tensorProduct (B : BigFppfSite.{u}) {R C R' : Type u}
     [CommRing R] [CommRing C] [CommRing R'] [Algebra R C] [Module.FaithfullyFlat R C]
-    (hR : B.Contains (Spec (CommRingCat.of R))) (hR' : B.Contains (Spec (CommRingCat.of R')))
+    (hR : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of R))) (hR' : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of R')))
     (v : R' → C ⊗[R] C) (hv : Submodule.span C (Set.range v) = ⊤) :
-    B.Contains (Spec (CommRingCat.of C)) := by
-  have hmk : ∀ A : Type u, [CommRing A] → B.Contains (Spec (CommRingCat.of A)) → #A < B.cutoff :=
+    B.Contains (AlgebraicGeometry.Spec (CommRingCat.of C)) := by
+  have hmk : ∀ A : Type u, [CommRing A] → B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)) → #A < B.cutoff :=
     fun A _ hA ↦ (le_sup_right.trans (Scheme.size_Spec (CommRingCat.of A)).ge).trans_lt hA
   rw [BigFppfSite.Contains, Scheme.size_Spec]
   refine max_lt B.aleph0_lt_cutoff
@@ -107,3 +111,4 @@ theorem contains_spec_of_span_tensorProduct (B : BigFppfSite.{u}) {R C R' : Type
 
 end AlgebraicGeometry.BigFppfSite
 
+end Stacks

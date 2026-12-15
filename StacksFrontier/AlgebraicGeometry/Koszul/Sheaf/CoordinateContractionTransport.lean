@@ -171,40 +171,40 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  {F : SheafOfModules.{w} (toRingCat J Osharp)}
-  {A : GradedAlgebra.{w, w} (toRingCat J Osharp)} {gen : F ⟶ A.piece 1}
+  {F : SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)}
+  {A : Stacks.SheafOfModules.GradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)} {gen : F ⟶ A.piece 1}
 
 /-- **The canonical degreewise isomorphism** from the homogeneous pieces of the realized exterior
 algebra `⋀(F)` — the degreewise sheafification of the sectionwise exterior algebra — to the
 homogeneous pieces of an arbitrary exterior algebra `A` of `F`. It is the comparison the universal
 property produces from the two degree-one generators. -/
-def sheafifiedPieceIso (hA : IsExteriorAlgebra A gen) (n : ℤ) :
-    (sheafifiedExteriorAlgebra J F).piece n ≅ A.piece n :=
-  (isExteriorAlgebra_sheafifiedExteriorAlgebra J F).pieceIso hA n
+def _root_.Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.sheafifiedPieceIso (hA : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A gen) (n : ℤ) :
+    (Stacks.SheafOfModules.sheafifiedExteriorAlgebra J F).piece n ≅ A.piece n :=
+  (Stacks.SheafOfModules.isExteriorAlgebra_sheafifiedExteriorAlgebra J F).pieceIso hA n
 
 /-- The comparison isomorphism carries the degree-one generator of the realized exterior algebra
 to the degree-one generator of `A`. -/
-theorem sheafifiedPieceIso_generator (hA : IsExteriorAlgebra A gen) :
-    sheafifiedExteriorGenerator J F ≫ (hA.sheafifiedPieceIso 1).hom = gen :=
-  pieceIso_generator (isExteriorAlgebra_sheafifiedExteriorAlgebra J F) hA
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.sheafifiedPieceIso_generator (hA : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A gen) :
+    Stacks.SheafOfModules.sheafifiedExteriorGenerator J F ≫ (hA.sheafifiedPieceIso 1).hom = gen :=
+  Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.pieceIso_generator (Stacks.SheafOfModules.isExteriorAlgebra_sheafifiedExteriorAlgebra J F) hA
 
 /-- The comparison isomorphism is multiplicative on homogeneous local sections. -/
-theorem sheafifiedPieceIso_mul (hA : IsExteriorAlgebra A gen) (i j : ℤ) (U : Cᵒᵖ)
-    (x : ((sheafifiedExteriorAlgebra J F).piece i).val.obj U)
-    (y : ((sheafifiedExteriorAlgebra J F).piece j).val.obj U) :
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.sheafifiedPieceIso_mul (hA : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A gen) (i j : ℤ) (U : Cᵒᵖ)
+    (x : ((Stacks.SheafOfModules.sheafifiedExteriorAlgebra J F).piece i).val.obj U)
+    (y : ((Stacks.SheafOfModules.sheafifiedExteriorAlgebra J F).piece j).val.obj U) :
     ((hA.sheafifiedPieceIso (i + j)).hom).val.app U
-        (((sheafifiedExteriorAlgebra J F).mul i j).app U x y) =
+        (((Stacks.SheafOfModules.sheafifiedExteriorAlgebra J F).mul i j).app U x y) =
       (A.mul i j).app U (((hA.sheafifiedPieceIso i).hom).val.app U x)
         (((hA.sheafifiedPieceIso j).hom).val.app U y) :=
-  IsUniversal.pieceIso_mul (isExteriorAlgebra_sheafifiedExteriorAlgebra J F).isUniversal
+  Stacks.SheafOfModules.GradedAlgebra.IsUniversal.pieceIso_mul (Stacks.SheafOfModules.isExteriorAlgebra_sheafifiedExteriorAlgebra J F).isUniversal
     hA.isUniversal i j U x y
 
 /-- The comparison isomorphism carries the unit of the realized exterior algebra to the unit
 of `A`. -/
-theorem sheafifiedPieceIso_one (hA : IsExteriorAlgebra A gen) (U : Cᵒᵖ) :
-    ((hA.sheafifiedPieceIso 0).hom).val.app U ((sheafifiedExteriorAlgebra J F).one.eval U) =
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.sheafifiedPieceIso_one (hA : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A gen) (U : Cᵒᵖ) :
+    ((hA.sheafifiedPieceIso 0).hom).val.app U ((Stacks.SheafOfModules.sheafifiedExteriorAlgebra J F).one.eval U) =
       A.one.eval U :=
-  IsUniversal.pieceIso_one (isExteriorAlgebra_sheafifiedExteriorAlgebra J F).isUniversal
+  Stacks.SheafOfModules.GradedAlgebra.IsUniversal.pieceIso_one (Stacks.SheafOfModules.isExteriorAlgebra_sheafifiedExteriorAlgebra J F).isUniversal
     hA.isUniversal U
 
 /-! ### The Koszul differential of a functional, transported -/
@@ -213,35 +213,35 @@ theorem sheafifiedPieceIso_one (hA : IsExteriorAlgebra A gen) (U : Cᵒᵖ) :
 the homogeneous piece of degree `p` to the one of degree `q`, for degrees with `q + 1 = p`. It is
 the Koszul differential of Stacks tag 062K on the realized exterior algebra, conjugated by the
 canonical degreewise comparison. -/
-def koszulD (hA : IsExteriorAlgebra A gen)
-    (φ : PresheafOfModules.ExteriorFunctional.{v, u, w, w} F.val) {p q : ℤ} (h : q + 1 = p) :
+def _root_.Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.koszulD (hA : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A gen)
+    (φ : Stacks.PresheafOfModules.ExteriorFunctional.{v, u, w, w} F.val) {p q : ℤ} (h : q + 1 = p) :
     A.piece p ⟶ A.piece q :=
-  (hA.sheafifiedPieceIso p).inv ≫ _root_.SheafOfModules.koszulD J F φ h ≫
+  (hA.sheafifiedPieceIso p).inv ≫ Stacks.SheafOfModules.koszulD J F φ h ≫
     (hA.sheafifiedPieceIso q).hom
 
 /-- **The comparison isomorphism intertwines the two Koszul differentials.** Since it is an
 isomorphism, this identity characterizes the transported differential. -/
-theorem sheafifiedPieceIso_hom_comp_koszulD (hA : IsExteriorAlgebra A gen)
-    (φ : PresheafOfModules.ExteriorFunctional.{v, u, w, w} F.val) {p q : ℤ} (h : q + 1 = p) :
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.sheafifiedPieceIso_hom_comp_koszulD (hA : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A gen)
+    (φ : Stacks.PresheafOfModules.ExteriorFunctional.{v, u, w, w} F.val) {p q : ℤ} (h : q + 1 = p) :
     (hA.sheafifiedPieceIso p).hom ≫ hA.koszulD φ h =
-      _root_.SheafOfModules.koszulD J F φ h ≫ (hA.sheafifiedPieceIso q).hom := by
-  simp only [koszulD, Iso.hom_inv_id_assoc]
+      Stacks.SheafOfModules.koszulD J F φ h ≫ (hA.sheafifiedPieceIso q).hom := by
+  simp only [Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.koszulD, Iso.hom_inv_id_assoc]
 
 /-- **The transported Koszul differential of a functional squares to zero.** -/
-theorem koszulD_comp_koszulD (hA : IsExteriorAlgebra A gen)
-    (φ : PresheafOfModules.ExteriorFunctional.{v, u, w, w} F.val) {p q r : ℤ} (h : q + 1 = p)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.koszulD_comp_koszulD (hA : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A gen)
+    (φ : Stacks.PresheafOfModules.ExteriorFunctional.{v, u, w, w} F.val) {p q r : ℤ} (h : q + 1 = p)
     (h' : r + 1 = q) : hA.koszulD φ h ≫ hA.koszulD φ h' = 0 := by
-  exact Stacks.iso_conj_comp_eq_zero _ _ _ (_root_.SheafOfModules.koszulD_comp_koszulD J F φ h h')
+  exact Stacks.iso_conj_comp_eq_zero _ _ _ (Stacks.SheafOfModules.koszulD_comp_koszulD J F φ h h')
 
 /-- **The transported Koszul differentials of two functionals anticommute**,
 `d_ψ d_φ = - d_φ d_ψ`. The sign is the one of
 `SheafOfModules.koszulD_comp_koszulD_comm`: conjugation by an isomorphism is additive. -/
-theorem koszulD_comp_koszulD_comm (hA : IsExteriorAlgebra A gen)
-    (φ ψ : PresheafOfModules.ExteriorFunctional.{v, u, w, w} F.val) {p q r : ℤ} (h : q + 1 = p)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.koszulD_comp_koszulD_comm (hA : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A gen)
+    (φ ψ : Stacks.PresheafOfModules.ExteriorFunctional.{v, u, w, w} F.val) {p q r : ℤ} (h : q + 1 = p)
     (h' : r + 1 = q) :
     hA.koszulD ψ h ≫ hA.koszulD φ h' = -(hA.koszulD φ h ≫ hA.koszulD ψ h') := by
   exact Stacks.iso_conj_comp_comm _ _ _
-    (_root_.SheafOfModules.koszulD_comp_koszulD_comm J F φ ψ h h')
+    (Stacks.SheafOfModules.koszulD_comp_koszulD_comm J F φ ψ h h')
 
 end Comparison
 
@@ -254,21 +254,21 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
   {ι : Type w} [DecidableEq ι] [Finite ι]
-  {A : GradedAlgebra.{w, w} (toRingCat J Osharp)}
-  {gen : SheafOfModules.free (R := toRingCat J Osharp) ι ⟶ A.piece 1}
+  {A : Stacks.SheafOfModules.GradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)}
+  {gen : SheafOfModules.free (R := Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) ι ⟶ A.piece 1}
 
 /-- **Contraction `δⱼ` by the `j`-th coordinate functional of the free sheaf of modules on a
 finite index type, on an arbitrary exterior algebra of it**, from the homogeneous piece of degree
 `p` to the one of degree `q`, for degrees with `q + 1 = p`. It is the transported Koszul
 differential of Stacks tag 062K at the `j`-th coordinate functional, so it satisfies every law
 proved there. -/
-def coordKoszulD (hA : IsExteriorAlgebra A gen) (j : ι) {p q : ℤ} (h : q + 1 = p) :
+def _root_.Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.coordKoszulD (hA : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A gen) (j : ι) {p q : ℤ} (h : q + 1 = p) :
     A.piece p ⟶ A.piece q :=
   hA.koszulD (Stacks.SheafOfModules.coordExteriorFunctional j) h
 
 /-- The coordinate contraction is the transported Koszul differential at the `j`-th coordinate
 functional. -/
-theorem coordKoszulD_eq_koszulD (hA : IsExteriorAlgebra A gen) (j : ι) {p q : ℤ}
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.coordKoszulD_eq_koszulD (hA : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A gen) (j : ι) {p q : ℤ}
     (h : q + 1 = p) :
     hA.coordKoszulD j h = hA.koszulD (Stacks.SheafOfModules.coordExteriorFunctional j) h :=
   rfl
@@ -276,7 +276,7 @@ theorem coordKoszulD_eq_koszulD (hA : IsExteriorAlgebra A gen) (j : ι) {p q : �
 /-- **Contraction by two coordinate functionals anticommutes:** `δⱼ δₖ = - δₖ δⱼ`. For `k = j` the
 two sides are equal to each other and the identity is vacuous; the vanishing of `δⱼ δⱼ` is
 `SheafOfModules.GradedAlgebra.IsExteriorAlgebra.coordKoszulD_comp_coordKoszulD_self`. -/
-theorem coordKoszulD_comp_coordKoszulD_comm (hA : IsExteriorAlgebra A gen) (j k : ι) {p q r : ℤ}
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.coordKoszulD_comp_coordKoszulD_comm (hA : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A gen) (j k : ι) {p q r : ℤ}
     (h : q + 1 = p) (h' : r + 1 = q) :
     hA.coordKoszulD k h ≫ hA.coordKoszulD j h' =
       -(hA.coordKoszulD j h ≫ hA.coordKoszulD k h') :=
@@ -284,7 +284,7 @@ theorem coordKoszulD_comp_coordKoszulD_comm (hA : IsExteriorAlgebra A gen) (j k 
 
 /-- **The square of a single coordinate contraction is zero.** This is the squaring law of the
 transported Koszul differential, not a consequence of the anticommutation identity. -/
-theorem coordKoszulD_comp_coordKoszulD_self (hA : IsExteriorAlgebra A gen) (j : ι) {p q r : ℤ}
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.coordKoszulD_comp_coordKoszulD_self (hA : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A gen) (j : ι) {p q r : ℤ}
     (h : q + 1 = p) (h' : r + 1 = q) :
     hA.coordKoszulD j h ≫ hA.coordKoszulD j h' = 0 :=
   hA.koszulD_comp_koszulD _ h h'
@@ -292,18 +292,18 @@ theorem coordKoszulD_comp_coordKoszulD_self (hA : IsExteriorAlgebra A gen) (j : 
 /-- **The coordinate contraction `δⱼ` anticommutes with the transported Koszul differential of an
 arbitrary functional `φ`**, applied first. Taking `φ` to be the functional whose Koszul complex is
 under study, this is one half of the identity `δⱼ d + d δⱼ = 0`. -/
-theorem coordKoszulD_comp_koszulD_comm (hA : IsExteriorAlgebra A gen) (j : ι)
-    (φ : PresheafOfModules.ExteriorFunctional.{v, u, w, w}
-      (SheafOfModules.free (R := toRingCat J Osharp) ι).val)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.coordKoszulD_comp_koszulD_comm (hA : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A gen) (j : ι)
+    (φ : Stacks.PresheafOfModules.ExteriorFunctional.{v, u, w, w}
+      (SheafOfModules.free (R := Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) ι).val)
     {p q r : ℤ} (h : q + 1 = p) (h' : r + 1 = q) :
     hA.koszulD φ h ≫ hA.coordKoszulD j h' = -(hA.coordKoszulD j h ≫ hA.koszulD φ h') :=
   hA.koszulD_comp_koszulD_comm _ _ h h'
 
 /-- **The coordinate contraction `δⱼ` anticommutes with the transported Koszul differential of an
 arbitrary functional `φ`**, applied second. This is the other half of `δⱼ d + d δⱼ = 0`. -/
-theorem koszulD_comp_coordKoszulD_comm (hA : IsExteriorAlgebra A gen) (j : ι)
-    (φ : PresheafOfModules.ExteriorFunctional.{v, u, w, w}
-      (SheafOfModules.free (R := toRingCat J Osharp) ι).val)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra.koszulD_comp_coordKoszulD_comm (hA : Stacks.SheafOfModules.GradedAlgebra.IsExteriorAlgebra A gen) (j : ι)
+    (φ : Stacks.PresheafOfModules.ExteriorFunctional.{v, u, w, w}
+      (SheafOfModules.free (R := Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) ι).val)
     {p q r : ℤ} (h : q + 1 = p) (h' : r + 1 = q) :
     hA.coordKoszulD j h ≫ hA.koszulD φ h' = -(hA.koszulD φ h ≫ hA.coordKoszulD j h') :=
   hA.koszulD_comp_koszulD_comm _ _ h h'
@@ -322,26 +322,26 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  {F : SheafOfModules.{w} (toRingCat J Osharp)} (A : TensorExteriorSymmetricAlgebras J F)
+  {F : SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)} (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras J F)
 
 /-- **The Koszul differential of a functional `φ` on the exterior powers of a bundle of tensor,
 exterior and symmetric algebras of `F`.** The bundle's exterior algebra has the universal
 property by its field `exterior_isExteriorAlgebra`, so this is the transported Koszul differential
 at that field. -/
-def koszulD (φ : PresheafOfModules.ExteriorFunctional.{v, u, w, w} F.val) {p q : ℤ}
+def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.koszulD (φ : Stacks.PresheafOfModules.ExteriorFunctional.{v, u, w, w} F.val) {p q : ℤ}
     (h : q + 1 = p) : A.exterior.piece p ⟶ A.exterior.piece q :=
   A.exterior_isExteriorAlgebra.koszulD φ h
 
 /-- **The Koszul differential of a functional on the exterior powers of a bundle squares to
 zero.** -/
-theorem koszulD_comp_koszulD (φ : PresheafOfModules.ExteriorFunctional.{v, u, w, w} F.val)
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.koszulD_comp_koszulD (φ : Stacks.PresheafOfModules.ExteriorFunctional.{v, u, w, w} F.val)
     {p q r : ℤ} (h : q + 1 = p) (h' : r + 1 = q) : A.koszulD φ h ≫ A.koszulD φ h' = 0 :=
   A.exterior_isExteriorAlgebra.koszulD_comp_koszulD φ h h'
 
 /-- **The Koszul differentials of two functionals on the exterior powers of a bundle
 anticommute.** -/
-theorem koszulD_comp_koszulD_comm
-    (φ ψ : PresheafOfModules.ExteriorFunctional.{v, u, w, w} F.val) {p q r : ℤ} (h : q + 1 = p)
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.koszulD_comp_koszulD_comm
+    (φ ψ : Stacks.PresheafOfModules.ExteriorFunctional.{v, u, w, w} F.val) {p q r : ℤ} (h : q + 1 = p)
     (h' : r + 1 = q) : A.koszulD ψ h ≫ A.koszulD φ h' = -(A.koszulD φ h ≫ A.koszulD ψ h') :=
   A.exterior_isExteriorAlgebra.koszulD_comp_koszulD_comm φ ψ h h'
 
@@ -354,47 +354,47 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
   {ι : Type w} [DecidableEq ι] [Finite ι]
-  (A : TensorExteriorSymmetricAlgebras J (SheafOfModules.free (R := toRingCat J Osharp) ι))
+  (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras J (SheafOfModules.free (R := Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) ι))
 
 /-- **Contraction `δⱼ` by the `j`-th coordinate functional, on the exterior powers of a bundle of
 algebras of the free sheaf of modules on a finite index type.** -/
-def coordKoszulD (j : ι) {p q : ℤ} (h : q + 1 = p) :
+def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.coordKoszulD (j : ι) {p q : ℤ} (h : q + 1 = p) :
     A.exterior.piece p ⟶ A.exterior.piece q :=
   A.exterior_isExteriorAlgebra.coordKoszulD j h
 
 /-- The coordinate contraction on the exterior powers of a bundle is its Koszul differential at
 the `j`-th coordinate functional. -/
-theorem coordKoszulD_eq_koszulD (j : ι) {p q : ℤ} (h : q + 1 = p) :
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.coordKoszulD_eq_koszulD (j : ι) {p q : ℤ} (h : q + 1 = p) :
     A.coordKoszulD j h = A.koszulD (Stacks.SheafOfModules.coordExteriorFunctional j) h :=
   rfl
 
 /-- **Contraction by two coordinate functionals anticommutes** on the exterior powers of a
 bundle: `δⱼ δₖ = - δₖ δⱼ`. -/
-theorem coordKoszulD_comp_coordKoszulD_comm (j k : ι) {p q r : ℤ} (h : q + 1 = p)
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.coordKoszulD_comp_coordKoszulD_comm (j k : ι) {p q r : ℤ} (h : q + 1 = p)
     (h' : r + 1 = q) :
     A.coordKoszulD k h ≫ A.coordKoszulD j h' = -(A.coordKoszulD j h ≫ A.coordKoszulD k h') :=
   A.exterior_isExteriorAlgebra.coordKoszulD_comp_coordKoszulD_comm j k h h'
 
 /-- **The square of a single coordinate contraction is zero** on the exterior powers of a
 bundle. -/
-theorem coordKoszulD_comp_coordKoszulD_self (j : ι) {p q r : ℤ} (h : q + 1 = p)
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.coordKoszulD_comp_coordKoszulD_self (j : ι) {p q r : ℤ} (h : q + 1 = p)
     (h' : r + 1 = q) : A.coordKoszulD j h ≫ A.coordKoszulD j h' = 0 :=
   A.exterior_isExteriorAlgebra.coordKoszulD_comp_coordKoszulD_self j h h'
 
 /-- **`δⱼ` anticommutes with the Koszul differential of an arbitrary functional `φ`** on the
 exterior powers of a bundle, applied first. -/
-theorem coordKoszulD_comp_koszulD_comm (j : ι)
-    (φ : PresheafOfModules.ExteriorFunctional.{v, u, w, w}
-      (SheafOfModules.free (R := toRingCat J Osharp) ι).val)
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.coordKoszulD_comp_koszulD_comm (j : ι)
+    (φ : Stacks.PresheafOfModules.ExteriorFunctional.{v, u, w, w}
+      (SheafOfModules.free (R := Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) ι).val)
     {p q r : ℤ} (h : q + 1 = p) (h' : r + 1 = q) :
     A.koszulD φ h ≫ A.coordKoszulD j h' = -(A.coordKoszulD j h ≫ A.koszulD φ h') :=
   A.exterior_isExteriorAlgebra.coordKoszulD_comp_koszulD_comm j φ h h'
 
 /-- **`δⱼ` anticommutes with the Koszul differential of an arbitrary functional `φ`** on the
 exterior powers of a bundle, applied second. -/
-theorem koszulD_comp_coordKoszulD_comm (j : ι)
-    (φ : PresheafOfModules.ExteriorFunctional.{v, u, w, w}
-      (SheafOfModules.free (R := toRingCat J Osharp) ι).val)
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.koszulD_comp_coordKoszulD_comm (j : ι)
+    (φ : Stacks.PresheafOfModules.ExteriorFunctional.{v, u, w, w}
+      (SheafOfModules.free (R := Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) ι).val)
     {p q r : ℤ} (h : q + 1 = p) (h' : r + 1 = q) :
     A.coordKoszulD j h ≫ A.koszulD φ h' = -(A.koszulD φ h ≫ A.coordKoszulD j h') :=
   A.exterior_isExteriorAlgebra.koszulD_comp_coordKoszulD_comm j φ h h'
@@ -413,9 +413,9 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  {F : SheafOfModules.{w} (toRingCat J Osharp)}
+  {F : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   {A : SheafOfModules.TensorExteriorSymmetricAlgebras J F}
-  {g : F ⟶ SheafOfModules.unit (toRingCat J Osharp)} (K : KoszulChainData A g)
+  {g : F ⟶ SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp)} (K : KoszulChainData A g)
 
 /-- **The degree-`n` term of the Koszul chain complex is the degree-`n` exterior power**, read as
 an isomorphism rather than as the equality of objects `chain_X`. -/
@@ -452,9 +452,9 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
   {ι : Type w} [DecidableEq ι] [Finite ι]
   {A : SheafOfModules.TensorExteriorSymmetricAlgebras J
-    (SheafOfModules.free (R := toRingCat J Osharp) ι)}
-  {g : SheafOfModules.free (R := toRingCat J Osharp) ι ⟶
-    SheafOfModules.unit (toRingCat J Osharp)} (K : KoszulChainData A g)
+    (SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι)}
+  {g : SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι ⟶
+    SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp)} (K : KoszulChainData A g)
 
 /-- **Contraction `δⱼ` by the `j`-th coordinate functional, on the terms of the Koszul chain
 complex of a functional on the free sheaf of modules on a finite index type.** A consumer of this
@@ -486,7 +486,7 @@ theorem coordKoszulD_comp_coordKoszulD_self (j : ι) {p q r : ℤ} (h : q + 1 = 
 of the Koszul chain complex, applied first. This is one half of `δⱼ d_φ + d_φ δⱼ = 0`. -/
 theorem coordKoszulD_comp_koszulD_comm (j : ι)
     (φ : PresheafOfModules.ExteriorFunctional.{v, u, w, w}
-      (SheafOfModules.free (R := toRingCat J Osharp) ι).val)
+      (SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι).val)
     {p q r : ℤ} (h : q + 1 = p) (h' : r + 1 = q) :
     K.koszulD φ h ≫ K.coordKoszulD j h' = -(K.coordKoszulD j h ≫ K.koszulD φ h') :=
   K.koszulD_comp_koszulD_comm _ _ h h'
@@ -496,7 +496,7 @@ of the Koszul chain complex, applied second. This is the other half of
 `δⱼ d_φ + d_φ δⱼ = 0`. -/
 theorem koszulD_comp_coordKoszulD_comm (j : ι)
     (φ : PresheafOfModules.ExteriorFunctional.{v, u, w, w}
-      (SheafOfModules.free (R := toRingCat J Osharp) ι).val)
+      (SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι).val)
     {p q r : ℤ} (h : q + 1 = p) (h' : r + 1 = q) :
     K.coordKoszulD j h ≫ K.koszulD φ h' = -(K.koszulD φ h ≫ K.coordKoszulD j h') :=
   K.koszulD_comp_koszulD_comm _ _ h h'

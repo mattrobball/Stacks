@@ -41,7 +41,7 @@ are natural isomorphisms of functors on `D(𝒪_X)`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward)
 open Stacks.Cohomology.DerivedSectionsLeray
   (derivedSectionsOverOpen derivedPreimageSections derivedSectionsPushforwardIso)

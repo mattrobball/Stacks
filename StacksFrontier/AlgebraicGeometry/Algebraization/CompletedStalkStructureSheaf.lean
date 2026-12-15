@@ -165,13 +165,13 @@ def structureAdicSystem : Stacks.Coherent.CoherentAdicSystems J :=
 `𝒪_{X,x} / ℐ_x^{n+1}`. -/
 def stalkStructureAdicSystemLinearEquiv (x : X) (n : ℕ) :
     (modulesStalkFunctor X x).obj ((structureAdicSystem X J).obj.obj (op n)) ≃ₗ[X.presheaf.stalk x]
-      (X.presheaf.stalk x ⧸ IdealSheafData.stalk J x ^ (n + 1)) :=
+      (X.presheaf.stalk x ⧸ AlgebraicGeometry.IdealSheafData.stalk J x ^ (n + 1)) :=
   (((modulesStalkFunctor X x).mapIso (eqToIso (completionFunctor_obj X J
       ⟨SheafOfModules.unit X.ringCatSheaf,
         Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit⟩ n))).toLinearEquiv.trans
     (idealPowerQuotientStalkLinearEquiv J (n + 1)
       (SheafOfModules.unit X.ringCatSheaf) x).symm).trans
-    ((Submodule.Quotient.equiv _ _ (structureSheafStalkLinearEquiv X x)
+    ((Submodule.Quotient.equiv _ _ (AlgebraicGeometry.structureSheafStalkLinearEquiv X x)
         (map_smul_top_linearEquiv _ _)).trans
       (Submodule.quotEquivOfEq _ _ (by rw [smul_eq_mul, Ideal.mul_top])))
 
@@ -188,7 +188,7 @@ theorem nonempty_completedStalk_structureAdicSystem_linearEquiv (x : X) :
     Nonempty (completedStalk J (structureAdicSystem X J) x ≃ₗ[completedLocalRing J x]
       completedLocalRing J x) :=
   have := finite_completedStalk J (structureAdicSystem X J) x
-  nonempty_linearEquiv_adicCompletion_of_quotient (IdealSheafData.stalk J x)
+  nonempty_linearEquiv_adicCompletion_of_quotient (AlgebraicGeometry.IdealSheafData.stalk J x)
     (Ideal.fg_of_isNoetherianRing _) _ fun n =>
       (completedStalkQuotientEquivStalk (structureAdicSystem X J) x n).trans
         (stalkStructureAdicSystemLinearEquiv X J x n)

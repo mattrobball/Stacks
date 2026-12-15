@@ -41,7 +41,9 @@ system of the first Chern class rule of an invertible module.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry hiding zeroScheme
+open _root_.AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry hiding zeroScheme
+open _root_.Stacks.Root.AlgebraicGeometry
 open CategoryTheory
 
 universe u

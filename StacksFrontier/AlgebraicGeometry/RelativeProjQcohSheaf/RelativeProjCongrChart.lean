@@ -38,7 +38,7 @@ All names below are in the namespace `Stacks.AlgebraicGeometry.RelativeProjQcohS
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace Opposite
-open AlgebraicGeometry Stacks.RingedSpace RingedSpaceModuleAdjunction
+open AlgebraicGeometry Stacks.RingedSpace _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.CoherentMulSections (powCompare)
 open Stacks.AlgebraicGeometry.MorphismsIntoProj
 open Stacks.AlgebraicGeometry.MorphismToProjUniversal

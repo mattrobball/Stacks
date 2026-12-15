@@ -38,7 +38,9 @@ conclusions), so it is registered directly rather than restated.
 
 @[expose] public section
 
+namespace Stacks
 namespace IsIntegralClosure
+open scoped _root_.IsIntegralClosure
 
 private lemma support_quotient_range_subset_jacobson
     (B K A : Type*) [CommRing B] [IsDomain B] [Ring.DimensionLEOne B]
@@ -217,3 +219,4 @@ public lemma exists_pow_mul_mem_range (B : Type u) (K : Type v) (C : Type w)
   simpa [xA, yA] using congrArg (fun z : A => (z : C)) hb
 
 end IsIntegralClosure
+end Stacks

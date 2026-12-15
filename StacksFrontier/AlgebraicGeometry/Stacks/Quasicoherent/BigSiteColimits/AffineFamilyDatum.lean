@@ -79,13 +79,15 @@ than an unfolding.
 * [Stacks Project, Tag 0238](https://stacks.math.columbia.edu/tag/0238)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 
 universe y z v u
 
 namespace Module.Descent
+open scoped _root_.Module
 
 /-- **The two comparisons of a family descent datum at once, the second characterised through the
 first.**  Let `{Y i}` be a finite family with coefficient rings `B i`, let `D i j` be the
@@ -165,6 +167,7 @@ theorem exists_cancelBaseChange_pi_pair
 end Module.Descent
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{v} C] {R : Cᵒᵖ ⥤ RingCat.{z}}
 
@@ -277,7 +280,7 @@ theorem exists_family_datum_of_baseChange {N : PresheafOfModules.{y} R}
   have hrp : ∀ (uu : ∀ i, N.obj (op (Y i))) (i : ι),
       N.restrictₛₗ (δ i).op (P uu i i) = uu i := by
     intro uu i
-    rw [hPapp, N.restrictₛₗ_restrictₛₗ_op, hδ₁]
+    rw [hPapp, (restrictₛₗ_restrictₛₗ_op N), hδ₁]
     simp
   have hrec : ∀ (x : (∀ i, Bi i) ⊗[A] (∀ i, N.obj (op (Y i)))) (i : ι),
       N.restrictₛₗ (δ i).op (e x i i) =
@@ -286,7 +289,7 @@ theorem exists_family_datum_of_baseChange {N : PresheafOfModules.{y} R}
     induction x with
     | tmul s uu =>
       intro i
-      rw [he, hsmδ, hwδ, N.restrictₛₗ_restrictₛₗ_op, hδ₂, Module.Descent.counit_tmul]
+      rw [he, hsmδ, hwδ, (restrictₛₗ_restrictₛₗ_op N), hδ₂, Module.Descent.counit_tmul]
       simp
     | add x x' hx hx' =>
       intro i
@@ -297,18 +300,18 @@ theorem exists_family_datum_of_baseChange {N : PresheafOfModules.{y} R}
       e₃ (s ⊗ₜ[A] y) = U (e (s ⊗ₜ[A] uu)) := by
     intro s uu y hy
     funext i j k
-    rw [hUapp, he₃tmul, hyc uu y hy, N.restrictₛₗ_restrictₛₗ_op, he, hsm₁₂, h₁₂,
-      N.restrictₛₗ_restrictₛₗ_op, hc₂]
+    rw [hUapp, he₃tmul, hyc uu y hy, (restrictₛₗ_restrictₛₗ_op N), he, hsm₁₂, h₁₂,
+      (restrictₛₗ_restrictₛₗ_op N), hc₂]
   have hv : ∀ (s : ∀ i, Bi i) (uu : ∀ i, N.obj (op (Y i))),
       e₃ (s ⊗ₜ[A] ((1 : ∀ i, Bi i) ⊗ₜ[A] uu)) = V (e (s ⊗ₜ[A] uu)) := by
     intro s uu
     funext i j k
-    rw [hVapp, he₃tmul, he, Pi.one_apply, map_one, one_smul, N.restrictₛₗ_restrictₛₗ_op, he,
-      hsm₁₃, h₁₃, N.restrictₛₗ_restrictₛₗ_op, hc₃]
+    rw [hVapp, he₃tmul, he, Pi.one_apply, map_one, one_smul, (restrictₛₗ_restrictₛₗ_op N), he,
+      hsm₁₃, h₁₃, (restrictₛₗ_restrictₛₗ_op N), hc₃]
   have huv : ∀ uu : ∀ i, N.obj (op (Y i)), U (P uu) = V (P uu) := by
     intro uu
     funext i j k
-    rw [hUapp, hVapp, hPapp, hPapp, N.restrictₛₗ_restrictₛₗ_op, N.restrictₛₗ_restrictₛₗ_op, hc₁]
+    rw [hUapp, hVapp, hPapp, hPapp, (restrictₛₗ_restrictₛₗ_op N), (restrictₛₗ_restrictₛₗ_op N), hc₁]
   obtain ⟨d, hd⟩ := Module.Descent.exists_datum_of_comparison A (∀ i, Bi i) e P hesm
     (fun w i => N.restrictₛₗ (δ i).op (w i i)) (fun uu => funext (hrp uu))
     (fun x => funext (hrec x)) e₃ he₃ U V hu hv huv
@@ -317,6 +320,7 @@ theorem exists_family_datum_of_baseChange {N : PresheafOfModules.{y} R}
 end PresheafOfModules
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 universe w uC vC r m
 
@@ -350,14 +354,14 @@ theorem exists_restrictₛₗ_eq_of_pairwise_eq (N : SheafOfModules.{m} R) {T : 
     have h₁ : N.val.restrictₛₗ gi.op (uu i) =
         N.val.restrictₛₗ ((hpb i j).lift gi gj hcomm).op
           (N.val.restrictₛₗ (pr₁ i j).op (uu i)) := by
-      rw [N.val.restrictₛₗ_restrictₛₗ_op, (hpb i j).lift_fst]
+      rw [(PresheafOfModules.restrictₛₗ_restrictₛₗ_op N.val), (hpb i j).lift_fst]
     have h₂ : N.val.restrictₛₗ gj.op (uu j) =
         N.val.restrictₛₗ ((hpb i j).lift gi gj hcomm).op
           (N.val.restrictₛₗ (pr₂ i j).op (uu j)) := by
-      rw [N.val.restrictₛₗ_restrictₛₗ_op, (hpb i j).lift_snd]
+      rw [(PresheafOfModules.restrictₛₗ_restrictₛₗ_op N.val), (hpb i j).lift_snd]
     exact h₁.trans ((congrArg _ (hagree i j)).trans h₂.symm)
   obtain ⟨n, hn, -⟩ := (Presieve.isSheafFor_arrows_iff _ g).1
-    (N.isSheafFor_ofArrows g hcov) uu hcompat
+    ((isSheafFor_ofArrows N g hcov)) uu hcompat
   exact ⟨n, hn⟩
 
 /-- **The sections over each member of a covering family are spanned by the restrictions of the
@@ -425,7 +429,7 @@ theorem sectionSpan_eq_top_of_family_baseChange (N : SheafOfModules.{m} R)
     (hρ : ∀ (n : N.val.obj (op T)) (i : ι), ρ n i = N.val.restrictₛₗ (g i).op n)
     (ψ : ∀ i, Bi i →+* R.obj.obj (op (Y i)))
     (hψ : ∀ (i : ι) (b : Bi i) (n : N.val.obj (op (Y i))), b • n = ψ i b • n) (i : ι) :
-    N.sectionSpan (g i) = ⊤ := by
+    (Root.SheafOfModules.sectionSpan N (g i)) = ⊤ := by
   obtain ⟨d, hd⟩ := PresheafOfModules.exists_family_datum_of_baseChange pr₁ pr₂ δ t₁₂ t₁₃ t₂₃
     hδ₁ hδ₂ hc₁ hc₂ hc₃ A Bi D D₃ v₁ u₁ w₁₂ w₁₃ wδ hwδ h₁₂ h₁₃ hsmq₁ hsmδ hsm₁₂ hsm₁₃
     e he e₃ he₃ he₃tmul
@@ -440,7 +444,7 @@ theorem sectionSpan_eq_top_of_family_baseChange (N : SheafOfModules.{m} R)
     have hab : N.val.restrictₛₗ (pr₁ a b).op (uu a) =
         e ((1 : ∀ i, Bi i) ⊗ₜ[A] uu) a b := congrFun (congrFun hpq a) b
     rwa [he, Pi.one_apply, map_one, one_smul] at hab
-  obtain ⟨n, hn⟩ := N.exists_restrictₛₗ_eq_of_pairwise_eq g pr₁ pr₂ hpb hcov uu hagree
+  obtain ⟨n, hn⟩ := (Stacks.SheafOfModules.exists_restrictₛₗ_eq_of_pairwise_eq N g pr₁ pr₂ hpb hcov uu hagree)
   exact ⟨n, funext fun a => (hρ n a).trans (hn a)⟩
 
 /-- **The sections over each member of a covering family are spanned by the restrictions of the
@@ -525,7 +529,7 @@ theorem sectionSpan_eq_top_of_family_cancelBaseChange (N : SheafOfModules.{m} R)
     (hρ : ∀ (n : N.val.obj (op T)) (i : ι), ρ n i = N.val.restrictₛₗ (g i).op n)
     (ψc : ∀ i, Bi i →+* R.obj.obj (op (Y i)))
     (hψc : ∀ (i : ι) (b : Bi i) (n : N.val.obj (op (Y i))), b • n = ψc i b • n) (i : ι) :
-    N.sectionSpan (g i) = ⊤ := by
+    (Root.SheafOfModules.sectionSpan N (g i)) = ⊤ := by
   obtain ⟨e, e₃, he, he₃, he₃tmul⟩ := Module.Descent.exists_cancelBaseChange_pi_pair A Bi D D₃
     v₁ ψ hv hw u₁ ψ₃ hu hw₃ ρ₂ hbij₂ ρ₃ hbij₃
   refine sectionSpan_eq_top_of_family_baseChange N g pr₁ pr₂ δ t₁₂ t₁₃ t₂₃ hδ₁ hδ₂ hc₁ hc₂ hc₃
@@ -536,3 +540,4 @@ theorem sectionSpan_eq_top_of_family_cancelBaseChange (N : SheafOfModules.{m} R)
 end SheafOfModules
 
 end
+end Stacks

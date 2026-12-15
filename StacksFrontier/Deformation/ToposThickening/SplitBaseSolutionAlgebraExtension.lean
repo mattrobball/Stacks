@@ -49,10 +49,11 @@ from the linearity of its inclusion over `f⁻¹𝒪_{B'}`.
 * [Stacks Project, Remark 0D1P](https://stacks.math.columbia.edu/tag/0D1P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
 universe v u w v' u'
@@ -468,7 +469,7 @@ of solutions of the problem with the isomorphism classes of extensions
 `0 → 𝒢 → 𝒪' → 𝒪_X → 0` of `f⁻¹𝒪_B`-algebras. -/
 def solutionClassesEquivSplitAlgebraExtensionClasses :
     CompatibleFirstOrderThickening.IsomorphismClasses S ≃
-      Quotient (isIsomorphicSetoid
+      _root_.Quotient (isIsomorphicSetoid
         (Deformation.AlgebraExtension (J := X.J) S.f.fSharpInverseImage S.G)) :=
   Equiv.ofBijective
     (Quotient.map (toSplitAlgebraExtension S s hs)
@@ -492,3 +493,4 @@ theorem solutionClassesEquivSplitAlgebraExtensionClasses_mk (P : S.CompatibleFir
 end Deformation.ToposThickening.RingedToposExtensionProblem
 
 end
+end Stacks

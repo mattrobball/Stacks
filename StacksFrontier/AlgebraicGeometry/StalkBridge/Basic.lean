@@ -85,7 +85,7 @@ exactly the needed statement, and
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite SheafOfModules
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite SheafOfModules _root_.Stacks.AlgebraicGeometry.SheafOfModules
 open TopologicalSpace
 open scoped AlgebraicGeometry
 
@@ -115,7 +115,7 @@ def IsMaximalIdealAnnihilated {X : Scheme.{u}} (F : X.Modules) (x : X) : Prop :=
 variable {X W : Scheme.{u}}
 
 /-- At a generic point of an integral scheme the stalk is the function field, hence a field. -/
-theorem isField_stalk_of_genericPoint [IsIntegral W] (ξ : W)
+theorem isField_stalk_of_genericPoint [AlgebraicGeometry.IsIntegral W] (ξ : W)
     (hξ : IsGenericPoint ξ (Set.univ : Set W)) :
     IsField (W.presheaf.stalk ξ) := by
   have hξ' : ξ = genericPoint W := hξ.eq (genericPoint_spec W)
@@ -123,7 +123,7 @@ theorem isField_stalk_of_genericPoint [IsIntegral W] (ξ : W)
   exact Field.toIsField W.functionField
 
 /-- The maximal ideal of the stalk at a generic point of an integral scheme is zero. -/
-theorem maximalIdeal_eq_bot_at_genericPoint [IsIntegral W] (ξ : W)
+theorem maximalIdeal_eq_bot_at_genericPoint [AlgebraicGeometry.IsIntegral W] (ξ : W)
     (hξ : IsGenericPoint ξ (Set.univ : Set W)) :
     IsLocalRing.maximalIdeal (W.presheaf.stalk ξ) = ⊥ :=
   IsLocalRing.isField_iff_maximalIdeal_eq.mp (isField_stalk_of_genericPoint ξ hξ)
@@ -131,7 +131,7 @@ theorem maximalIdeal_eq_bot_at_genericPoint [IsIntegral W] (ξ : W)
 /-- **The kernel of the stalk map of a closed immersion at a generic point of an integral source
 is the whole maximal ideal.** The stalk map is surjective, the stalk upstairs is a field, so the
 kernel is maximal — and a local ring has only one maximal ideal. -/
-theorem ker_stalkMap_eq_maximalIdeal [IsIntegral W] (i : W ⟶ X) [IsClosedImmersion i]
+theorem ker_stalkMap_eq_maximalIdeal [AlgebraicGeometry.IsIntegral W] (i : W ⟶ X) [IsClosedImmersion i]
     (ξ : W) (hξ : IsGenericPoint ξ (Set.univ : Set W)) :
     RingHom.ker (i.stalkMap ξ).hom =
       IsLocalRing.maximalIdeal (X.presheaf.stalk (i ξ)) := by
@@ -152,7 +152,7 @@ annihilation hypothesis of `ConfinedDevissage.HasKilledIdealGenericIsoSubIn` can
 consume. The vanishing coming out of `ker_stalkMap_eq_maximalIdeal` lives on an open of `W`; it is
 transported to an open of `X` by the subspace topology of the closed embedding `i`, and then
 shrunk to an affine open. -/
-theorem exists_affineOpen_mem_ker_germ_eq [IsIntegral W] (i : W ⟶ X) [IsClosedImmersion i]
+theorem exists_affineOpen_mem_ker_germ_eq [AlgebraicGeometry.IsIntegral W] (i : W ⟶ X) [IsClosedImmersion i]
     (ξ : W) (hξ : IsGenericPoint ξ (Set.univ : Set W))
     (U₀ : X.Opens) (hU₀ : i ξ ∈ U₀)
     (a : X.presheaf.stalk (i ξ))
@@ -221,7 +221,7 @@ This is the residual between the hypothesis of Tag 01YE and the hypothesis of
 `Stacks.AlgebraicGeometry.Tag01YGOnTag01YE.HasKilledIdealGenericIsoSub`, which that
 declaration's implementation notes name. Neither coherence nor
 quasi-coherence of `F` is used, and `X` need not be Noetherian. -/
-theorem isMaximalIdealAnnihilated_of_app_killed [IsIntegral W] (i : W ⟶ X)
+theorem isMaximalIdealAnnihilated_of_app_killed [AlgebraicGeometry.IsIntegral W] (i : W ⟶ X)
     [IsClosedImmersion i] (ξ : W) (hξ : IsGenericPoint ξ (Set.univ : Set W))
     (F : X.Modules)
     (hkill : ∀ (V : X.affineOpens) (b : Γ(X, V.val)), i.app V.val b = 0 →
@@ -254,13 +254,13 @@ neighbourhood of `i ξ`.
 This is the conclusion of the tagged statement with its instance arguments
 spelled out and its `let` inlined; nothing is added, removed or weakened. -/
 def HasGenericStalkIdealCoproductSub (X : Scheme.{u}) : Prop :=
-  ∀ (W : Scheme.{u}) (i : W ⟶ X), IsClosedImmersion i → IsIntegral W →
+  ∀ (W : Scheme.{u}) (i : W ⟶ X), IsClosedImmersion i → AlgebraicGeometry.IsIntegral W →
     ∀ ξ : W, IsGenericPoint ξ (Set.univ : Set W) →
-      ∀ F : X.Modules, F.IsCoherent → IsMaximalIdealAnnihilated F (i ξ) →
+      ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → IsMaximalIdealAnnihilated F (i ξ) →
         ∃ (r : ℕ) (I : (SheafOfModules.unit W.ringCatSheaf).Submodule),
-          I.toSheafOfModules.IsCoherent ∧
-          ((Scheme.Modules.pushforward i).obj
-            (∐ fun _ : Fin r => I.toSheafOfModules)).IsCoherent ∧
+          (Root.SheafOfModules.IsCoherent I.toSheafOfModules) ∧
+          (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj
+            (∐ fun _ : Fin r => I.toSheafOfModules))) ∧
           ∃ φ : (Scheme.Modules.pushforward i).obj
               (∐ fun _ : Fin r => I.toSheafOfModules) ⟶ F,
             Mono φ ∧ ∃ U : X.Opens, i ξ ∈ U ∧
@@ -277,7 +277,7 @@ theorem hasKilledIdealGenericIsoSubIn_of_hasGenericStalkIdealCoproductSub
     (X : Scheme.{u}) (h : HasGenericStalkIdealCoproductSub X) :
     ConfinedDevissage.HasKilledIdealGenericIsoSubIn X := by
   intro Z hZirr Q hQq hQc hkill
-  have hWint : IsIntegral (IdealPowerSmul.closedIdeal Z).subscheme :=
+  have hWint : AlgebraicGeometry.IsIntegral (IdealPowerSmul.closedIdeal Z).subscheme :=
     IrreducibleDevissage.isIntegral_subscheme_vanishingIdeal_of_isIrreducible Z hZirr
   have hrange : Set.range (IdealPowerSmul.closedIdeal Z).subschemeι.base = (Z : Set X) :=
     Scheme.IdealSheafData.range_subschemeι_vanishingIdeal Z
@@ -296,7 +296,7 @@ theorem hasKilledIdealGenericIsoSubIn_of_hasGenericStalkIdealCoproductSub
         RingHom.mem_ker]
       exact hb
     have hmem : b • m ∈ (IdealPowerSmul.closedIdeal Z).ideal V •
-        (⊤ : Submodule Γ(X, V.val) Γ(Q, V.val)) :=
+        (⊤ : _root_.Submodule Γ(X, V.val) Γ(Q, V.val)) :=
       Submodule.smul_mem_smul hbD Submodule.mem_top
     rw [hkill V, Submodule.mem_bot] at hmem
     exact hmem
@@ -330,17 +330,17 @@ modules annihilated *affine-locally* — a hypothesis strictly stronger than 01Y
 reduction was not yet a reduction to 01YE. Composing it with
 `hasKilledIdealGenericIsoSub_of_hasGenericStalkIdealCoproductSub` closes the difference: the only
 hypothesis left is Tag 01YE. -/
-theorem property_of_hasGenericStalkIdealCoproductSub (X : Scheme.{u}) [IsNoetherian X]
+theorem property_of_hasGenericStalkIdealCoproductSub (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (h : HasGenericStalkIdealCoproductSub X)
     (P : X.Modules → Prop)
     (hzero : P (⊤_ X.Modules))
     (hext : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent → P S.X₁ → P S.X₃ → P S.X₂)
-    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) → P S.X₁ → P S.X₃ → P S.X₂)
+    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
       (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
       I.toSheafOfModules.IsQuasicoherent →
       P ((Scheme.Modules.pushforward i).obj I.toSheafOfModules)) :
-    ∀ F : X.Modules, F.IsCoherent → P F :=
+    ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → P F :=
   Tag01YGOnTag01YE.property_of_hasKilledIdealGenericIsoSub X
     (hasKilledIdealGenericIsoSub_of_hasGenericStalkIdealCoproductSub X h) P hzero hext hideal
 

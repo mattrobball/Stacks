@@ -88,8 +88,8 @@ public theorem isFiniteLocallyFree_pushforward_and_isIso_baseChange_of_isZero_hi
     (hsupp : letI : LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
       ∃ Z : Closeds X, IsProperOver f Z ∧ SheafOfModules.supp F ⊆ (Z : Set X))
     (hvanish : ∀ i : ℤ, 0 < i →
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F)) :
-    _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F)) :
+    SheafOfModules.IsFiniteLocallyFree.{u, u, u}
         (R := S.ringCatSheaf) ((Scheme.Modules.pushforward f).obj F) ∧
       ∀ {X' S' : Scheme.{u}} (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
         (hsq : IsPullback g' f' f g),

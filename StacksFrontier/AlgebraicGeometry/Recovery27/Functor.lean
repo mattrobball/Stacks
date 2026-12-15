@@ -21,13 +21,15 @@ rank `n`. A morphism of schemes acts by pullback.
 * [Stacks Project, Tag 089S](https://stacks.math.columbia.edu/tag/089S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Grassmannian
+open scoped _root_.AlgebraicGeometry
 
 open Limits TopologicalSpace
 
@@ -35,12 +37,12 @@ open Limits TopologicalSpace
 and its action by pullback. -/
 public structure FunctorData (k n : ℕ) where
   /-- The underlying contravariant functor on schemes. -/
-  toFunctor : Scheme.{u}ᵒᵖ ⥤ Type u
+  toFunctor : AlgebraicGeometry.Scheme.{u}ᵒᵖ ⥤ Type u
   /-- Its value on a scheme is the set of quotient presentations up to isomorphism. -/
-  objEquiv : ∀ X : Scheme.{u},
+  objEquiv : ∀ X : AlgebraicGeometry.Scheme.{u},
     toFunctor.obj (op X) ≃ Points X k n
   /-- Under this identification, the map associated to a scheme morphism is pullback. -/
-  map_isPullback : ∀ {S T : Scheme.{u}} (f : T ⟶ S)
+  map_isPullback : ∀ {S T : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ S)
       (q : QuotientPresentation S k n),
     ∃ q' : QuotientPresentation T k n,
       objEquiv T (toFunctor.map f.op ((objEquiv S).symm ⟦q⟧)) = ⟦q'⟧ ∧
@@ -48,7 +50,7 @@ public structure FunctorData (k n : ℕ) where
 
 /-- A shrunken copy of the isomorphism classes of quotient presentations, contravariantly
 functorial in the scheme by pullback. -/
-public noncomputable def pointsFunctor (k n : ℕ) : Scheme.{u}ᵒᵖ ⥤ Type u where
+public noncomputable def pointsFunctor (k n : ℕ) : AlgebraicGeometry.Scheme.{u}ᵒᵖ ⥤ Type u where
   obj X := by
     letI : Small.{u} (Points X.unop k n) := small_points X.unop k n
     exact Shrink.{u} (Points X.unop k n)
@@ -94,7 +96,7 @@ quotients of the free module of rank `n`: the functor `pointsFunctor`, its modul
 and its action by pullback. -/
 public noncomputable def functorData (k n : ℕ) :
     FunctorData.{u} k n := by
-  have small (X : Scheme.{u}) : Small.{u} (Points X k n) :=
+  have small (X : AlgebraicGeometry.Scheme.{u}) : Small.{u} (Points X k n) :=
     small_points X k n
   exact
     { toFunctor := pointsFunctor k n
@@ -119,9 +121,10 @@ public noncomputable def functorData (k n : ℕ) :
 pullback. -/
 @[stacks 089S]
 public noncomputable def functor (k n : ℕ) :
-    Scheme.{u}ᵒᵖ ⥤ Type u :=
+    AlgebraicGeometry.Scheme.{u}ᵒᵖ ⥤ Type u :=
   (functorData k n).toFunctor
 
 end AlgebraicGeometry.Grassmannian
 
 end
+end Stacks

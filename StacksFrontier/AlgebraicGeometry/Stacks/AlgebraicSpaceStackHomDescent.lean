@@ -24,15 +24,17 @@ through `AlgebraicGeometry.Stack.algebraicSpaceStackFunctor`. This file proves t
   of `T` which agree after whiskering by every `e k` are equal.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Bicategory
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -50,25 +52,25 @@ The family is the one of the charts of the fibre products `U ×_Z Y i`, whose co
 are étale and jointly surjective. -/
 theorem exists_ofArrows_mem_topology_lift {I : Type v} {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {Yi : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {qi : ∀ i, Yi i ⟶ Z}
-    (hcov : IsEtaleCovering B S hS Yi qi) (U : BigFppfOver B S hS) (z : yoneda.obj U ⟶ Z) :
-    ∃ (V : I → BigFppfOver B S hS) (h : ∀ i, V i ⟶ U) (y : ∀ i, yoneda.obj (V i) ⟶ Yi i),
+    (hcov : IsEtaleCovering B S hS Yi qi) (U : BigFppfOver B S hS) (z : CategoryTheory.yoneda.obj U ⟶ Z) :
+    ∃ (V : I → BigFppfOver B S hS) (h : ∀ i, V i ⟶ U) (y : ∀ i, CategoryTheory.yoneda.obj (V i) ⟶ Yi i),
       Sieve.ofArrows V h ∈ BigFppfOver.topology B S hS U ∧
-        ∀ i, y i ≫ qi i = yoneda.map (h i) ≫ z := by
+        ∀ i, y i ≫ qi i = CategoryTheory.yoneda.map (h i) ≫ z := by
   classical
   let Zs : AlgebraicSpaces B S hS := ⟨Z, hcov.target_isAlgebraicSpace⟩
-  let Ts : AlgebraicSpaces B S hS := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS _⟩
+  let Ts : AlgebraicSpaces B S hS := ⟨CategoryTheory.yoneda.obj U, isAlgebraicSpace_yoneda B S hS _⟩
   let Ys : I → AlgebraicSpaces B S hS := fun i => ⟨Yi i, hcov.source_isAlgebraicSpace i⟩
-  have hpb : IsEtaleCovering B S hS (fun i => pullback (qi i) z)
+  have hpb : IsEtaleCovering B S hS (fun i => Limits.pullback (qi i) z)
       (fun i => pullback.snd (qi i) z) :=
     isEtaleCovering_pullback_snd B S hS Ys (fun i => (ObjectProperty.homMk (qi i) : Ys i ⟶ Zs))
       (ObjectProperty.homMk z : Ts ⟶ Zs) hcov
   choose W a hsurj het using fun i => (hpb.source_isAlgebraicSpace i).exists_atlas
-  let h : ∀ i, W i ⟶ U := fun i => yoneda.preimage (a i ≫ pullback.snd (qi i) z)
-  have hh : ∀ i, yoneda.map (h i) = a i ≫ pullback.snd (qi i) z := fun i =>
+  let h : ∀ i, W i ⟶ U := fun i => CategoryTheory.yoneda.preimage (a i ≫ pullback.snd (qi i) z)
+  have hh : ∀ i, CategoryTheory.yoneda.map (h i) = a i ≫ pullback.snd (qi i) z := fun i =>
     Functor.map_preimage _ _
-  have hEt : ∀ i, Etale ((BigFppfOver.toScheme B S hS).map (h i)) := by
+  have hEt : ∀ i, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (h i)) := by
     intro i
-    have : IsEtale B S hS (yoneda.map (h i)) := by
+    have : IsEtale B S hS (CategoryTheory.yoneda.map (h i)) := by
       rw [hh]
       exact isEtale_comp B S hS (isEtale_of_presheaf_etale B S hS (het i)) (hpb.etale i)
     exact (presheaf_yoneda_map_etale_iff B S hS (h i)).1 (presheaf_etale_of_isEtale B S hS this)
@@ -76,7 +78,7 @@ theorem exists_ofArrows_mem_topology_lift {I : Type v} {Z : (BigFppfOver B S hS)
       ∃ i, x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (h i)) :=
     scheme_family_jointly_surjective_of_points B S hS W U h (by
       refine Set.eq_univ_of_forall fun p => ?_
-      have hp : p ∈ ⋃ i, Set.range (pointsMap B S hS (pullback (qi i) z)
+      have hp : p ∈ ⋃ i, Set.range (pointsMap B S hS (Limits.pullback (qi i) z)
           (pullback.snd (qi i) z)) := by
         rw [hpb.jointly_surjective]
         trivial
@@ -92,15 +94,16 @@ theorem exists_ofArrows_mem_topology_lift {I : Type v} {Z : (BigFppfOver B S hS)
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **An algebraic stack is a stack in groupoids at every index universe.** The stack clause of
 `AlgebraicGeometry.Stack.IsAlgebraicStack` contains the sieve-indexed condition of Stacks 026F,
 which gives the family-indexed condition of Stacks 02ZI for covering families indexed by any
 universe through `CategoryTheory.Functor.IsStack.isStackInGroupoids`. -/
 theorem AlgebraicStacks.isStackInGroupoids (𝒴 : AlgebraicStacks.{u, w} B S hS) :
-    𝒴.val.val.p.IsStackInGroupoids.{v} (BigFppfOver.topology B S hS) := by
+    (CategoryTheory.Functor.IsStackInGroupoids.{v} 𝒴.val.val.p (BigFppfOver.topology B S hS)) := by
   obtain ⟨h𝒴, ⟨hst, -⟩, -⟩ := 𝒴.property
   exact hst.isStackInGroupoids h𝒴
 
@@ -109,8 +112,8 @@ theorem AlgebraicStacks.isStackInGroupoids (𝒴 : AlgebraicStacks.{u, w} B S hS
 the category of elements of `T'` is sent by the 1-morphism attached to `e` to an object with a
 morphism to `(U, t)` lying over `h`. -/
 def liftHom {T T' : AlgebraicSpaces B S hS} (e : T' ⟶ T) {U V : BigFppfOver B S hS}
-    (h : V ⟶ U) (t : T.obj.obj (Opposite.op U)) (y : yoneda.obj V ⟶ T'.obj)
-    (hy : y ≫ e.hom = yoneda.map h ≫ yonedaEquiv.symm t) :
+    (h : V ⟶ U) (t : T.obj.obj (Opposite.op U)) (y : CategoryTheory.yoneda.obj V ⟶ T'.obj)
+    (hy : y ≫ e.hom = CategoryTheory.yoneda.map h ≫ yonedaEquiv.symm t) :
     ((algebraicSpaceStackFunctor.{u, w} B S hS).map e).hom.hom.obj
         (⟨V, Discrete.mk (yonedaEquiv y)⟩ :
           ((algebraicSpaceStackFunctor.{u, w} B S hS).obj T').val.val.obj) ⟶
@@ -122,8 +125,8 @@ def liftHom {T T' : AlgebraicSpaces B S hS} (e : T' ⟶ T) {U V : BigFppfOver B 
 
 /-- `AlgebraicGeometry.Stack.liftHom` lies over `h`. -/
 instance isHomLift_liftHom {T T' : AlgebraicSpaces B S hS} (e : T' ⟶ T) {U V : BigFppfOver B S hS}
-    (h : V ⟶ U) (t : T.obj.obj (Opposite.op U)) (y : yoneda.obj V ⟶ T'.obj)
-    (hy : y ≫ e.hom = yoneda.map h ≫ yonedaEquiv.symm t) :
+    (h : V ⟶ U) (t : T.obj.obj (Opposite.op U)) (y : CategoryTheory.yoneda.obj V ⟶ T'.obj)
+    (hy : y ≫ e.hom = CategoryTheory.yoneda.map h ≫ yonedaEquiv.symm t) :
     ((algebraicSpaceStackFunctor.{u, w} B S hS).obj T).val.val.p.IsHomLift h
       (liftHom.{u, w} e h t y hy) := by
   refine IsHomLift.of_fac' _ _ _ (BasedFunctor.w_obj _ _) rfl ?_
@@ -406,7 +409,7 @@ theorem exists_hom₂_of_isEtaleCovering {K : Type v} {T' : K → AlgebraicSpace
       localComp (e k) (β k) V a _ hab = localComp (e l) (β l) V b _ rfl) :
     ∃ γ : F ⟶ G, ∀ k, (algebraicSpaceStackFunctor.{u, w} B S hS).map (e k) ◁ γ = β k := by
   classical
-  have hp : 𝒴.val.val.p.IsStackInGroupoids.{v} (BigFppfOver.topology B S hS) :=
+  have hp : (CategoryTheory.Functor.IsStackInGroupoids.{v} 𝒴.val.val.p (BigFppfOver.topology B S hS)) :=
     AlgebraicStacks.isStackInGroupoids 𝒴
   have hg := hp.isFiberedInGroupoids
   have hβ' : ∀ k l (V : BigFppfOver B S hS) (a : (T' k).obj.obj (Opposite.op V))
@@ -443,7 +446,7 @@ theorem exists_hom₂_of_isEtaleCovering {K : Type v} {T' : K → AlgebraicSpace
       (fun k l => IsPullback.of_hasPullback _ _) (𝟙 U) (BasedFunctor.w_obj F.hom.hom _) r
       (BasedFunctor.w_obj G.hom.hom _) ζ₁ (by
         intro k l x₂ r₁ r₂ h₁ h₂ hrr
-        let W := pullback (hV k) (hV l)
+        let W := Limits.pullback (hV k) (hV l)
         let tW : T.obj.obj (Opposite.op W) := T.obj.map (pullback.fst (hV k) (hV l) ≫ hV k).op t
         have hρ₁ : tW = T.obj.map (pullback.fst (hV k) (hV l)).op ((e k).hom.app _ (y k)) := by
           simp only [tW]
@@ -479,7 +482,7 @@ theorem exists_hom₂_of_isEtaleCovering {K : Type v} {T' : K → AlgebraicSpace
             hσ).trans ((congrArg (fun c => (c ≫ F.hom.hom.map ρ₂) ≫ ζ₁ l) hcc).trans
               (congrArg (· ≫ ζ₁ l) hc₂))))
     refine ⟨φ, hφl, fun W k' a s ha κ => ?_⟩
-    have hcovW := Functor.ofArrows_pullback_fst_mem κ.base hV hcovU
+    have hcovW := CategoryTheory.Functor.ofArrows_pullback_fst_mem κ.base hV hcovU
     have hsj : ∀ j, T.obj.map (pullback.fst κ.base (hV j)).op s =
         T.obj.map (pullback.snd κ.base (hV j)).op ((e j).hom.app _ (y j)) := fun j =>
       (congrArg (T.obj.map (pullback.fst κ.base (hV j)).op) (point_eq_of_hom κ)).trans (by
@@ -632,3 +635,4 @@ end Glue
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

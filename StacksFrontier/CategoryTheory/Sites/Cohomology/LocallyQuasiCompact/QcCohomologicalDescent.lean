@@ -83,7 +83,7 @@ attribute [local instance] CategoryTheory.Limits.comp_preservesFiniteLimits
 /-- The unit of `RG` (Mathlib's `rightDerivedFunctorPlusUnith`, whose definition is not exposed)
 is invertible at `K` exactly when the unit of `Functor.totalRightDerived` is: both are units of
 right derived functors of the same functor. -/
-private lemma isIso_rightDerivedFunctorPlusUnith_app_iff {D : Type*} {E : Type*}
+private lemma _root_.Stacks.isIso_rightDerivedFunctorPlusUnith_app_iff {D : Type*} {E : Type*}
     [Category* D] [Category* E] [Abelian D] [Abelian E] [HasDerivedCategory D]
     [HasDerivedCategory E] (G : D ⥤ E) [G.Additive]
     [EnoughInjectives D] (K : HomotopyCategory.Plus D) :
@@ -106,18 +106,18 @@ namespace CategoryTheory.Functor
 /-- **Right acyclicity passes to a composite whose second factor is exact.** If `M` is right
 acyclic for `F`, the functor `F` carries injective objects to injective objects and `G`
 preserves homology, then `M` is right acyclic for `F ⋙ G`. -/
-lemma rightAcyclic_comp_of_preservesHomology {A B C : Type*}
+lemma _root_.Stacks.CategoryTheory.Functor.rightAcyclic_comp_of_preservesHomology {A B C : Type*}
     [Category* A] [Category* B] [Category* C] [Abelian A] [Abelian B] [Abelian C]
     [HasDerivedCategory A] [HasDerivedCategory B] [HasDerivedCategory C]
     (F : A ⥤ B) (G : B ⥤ C) [F.Additive] [G.Additive]
     [EnoughInjectives A] [EnoughInjectives B]
     [F.PreservesInjectiveObjects] [G.PreservesHomology]
-    (M : A) (hF : F.rightAcyclic M) : (F ⋙ G).rightAcyclic M := by
+    (M : A) (hF : (Stacks.CategoryTheory.Functor.rightAcyclic F M)) : (Stacks.CategoryTheory.Functor.rightAcyclic (F ⋙ G) M) := by
   have hG : IsIso G.rightDerivedFunctorPlusUnith :=
-    isIso_rightDerivedFunctorPlusUnit_of_preservesHomology G
+    Stacks.CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology G
   set K : HomotopyCategory.Plus A := (HomotopyCategory.Plus.singleFunctor A 0).obj M with hK
   have hFK : IsIso (F.rightDerivedFunctorPlusUnith.app K) :=
-    (isIso_rightDerivedFunctorPlusUnith_app_iff F K).2 hF
+    (Stacks.isIso_rightDerivedFunctorPlusUnith_app_iff F K).2 hF
   have hrhs : IsIso (DerivedCategory.Plus.Qh.map
         ((mapHomotopyCategoryPlusCompIso (Iso.refl (F ⋙ G))).inv.app K) ≫
       G.rightDerivedFunctorPlusUnith.app (F.mapHomotopyCategoryPlus.obj K) ≫
@@ -127,12 +127,12 @@ lemma rightAcyclic_comp_of_preservesHomology {A B C : Type*}
     have h₃ : IsIso (G.rightDerivedFunctorPlus.map (F.rightDerivedFunctorPlusUnith.app K)) :=
       inferInstance
     infer_instance
-  rw [← rightDerivedFunctorPlusComp_fac_app F G K] at hrhs
-  have ht : IsIso ((rightDerivedFunctorPlusComp F G).app (DerivedCategory.Plus.Qh.obj K)) :=
+  rw [← Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusComp_fac_app F G K] at hrhs
+  have ht : IsIso ((Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusComp F G).app (DerivedCategory.Plus.Qh.obj K)) :=
     NatIso.isIso_app_of_isIso _ _
-  exact (isIso_rightDerivedFunctorPlusUnith_app_iff (F ⋙ G) K).1
+  exact (Stacks.isIso_rightDerivedFunctorPlusUnith_app_iff (F ⋙ G) K).1
     (IsIso.of_isIso_comp_right ((F ⋙ G).rightDerivedFunctorPlusUnith.app K)
-      ((rightDerivedFunctorPlusComp F G).app (DerivedCategory.Plus.Qh.obj K)))
+      ((Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusComp F G).app (DerivedCategory.Plus.Qh.obj K)))
 
 end CategoryTheory.Functor
 
@@ -141,17 +141,17 @@ namespace CategoryTheory.Adjunction
 /-- If the unit of an adjunction `L ⊣ R` between abelian categories is invertible, then the
 unit of the induced adjunction on bounded below homotopy categories is invertible at every
 object. -/
-lemma isIso_mapHomotopyCategoryPlus_unit_app {A B : Type*} [Category* A] [Category* B]
+lemma _root_.Stacks.CategoryTheory.Adjunction.isIso_mapHomotopyCategoryPlus_unit_app {A B : Type*} [Category* A] [Category* B]
     [Abelian A] [Abelian B] {L : A ⥤ B} {R : B ⥤ A} [L.Additive] [R.Additive]
     (adj : L ⊣ R) [IsIso adj.unit] (K : HomotopyCategory.Plus A) :
-    IsIso (adj.mapHomotopyCategoryPlus.unit.app K) := by
+    IsIso ((Stacks.CategoryTheory.Adjunction.mapHomotopyCategoryPlus adj).unit.app K) := by
   have t1a := Adjunction.map_restrictFullyFaithful_unit_app
-    (adj := adj.mapHomotopyCategory (ComplexShape.up ℤ))
+    (adj := (Stacks.CategoryTheory.Adjunction.mapHomotopyCategory adj (ComplexShape.up ℤ)))
     (hiC := HomotopyCategory.Plus.fullyFaithfulι A)
     (hiD := HomotopyCategory.Plus.fullyFaithfulι B)
     (L := L.mapHomotopyCategoryPlus) (R := R.mapHomotopyCategoryPlus)
     (comm1 := Iso.refl _) (comm2 := Iso.refl _) K
-  have t1 : (HomotopyCategory.Plus.ι A).map (adj.mapHomotopyCategoryPlus.unit.app K) =
+  have t1 : (HomotopyCategory.Plus.ι A).map ((Stacks.CategoryTheory.Adjunction.mapHomotopyCategoryPlus adj).unit.app K) =
       (HomotopyCategory.quotient A (ComplexShape.up ℤ)).map
         ((NatTrans.mapHomologicalComplex adj.unit (ComplexShape.up ℤ)).app K.obj.as) := by
     have hcancel : ∀ (Y : HomotopyCategory B (ComplexShape.up ℤ))
@@ -170,7 +170,7 @@ lemma isIso_mapHomotopyCategoryPlus_unit_app {A B : Type*} [Category* A] [Catego
   have hα : IsIso ((NatTrans.mapHomologicalComplex adj.unit (ComplexShape.up ℤ)).app K.obj.as) :=
     NatIso.isIso_app_of_isIso _ _
   have hiso : IsIso ((HomotopyCategory.Plus.ι A).map
-      (adj.mapHomotopyCategoryPlus.unit.app K)) := by
+      ((Stacks.CategoryTheory.Adjunction.mapHomotopyCategoryPlus adj).unit.app K)) := by
     rw [t1]
     exact ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).mapIso
       (asIso ((NatTrans.mapHomologicalComplex adj.unit
@@ -252,9 +252,9 @@ variable (S : LocallyQuasiCompactZariskiSituation.{u, w} S₀ Bound) (X : S.cate
 [Stacks, Tag 0DCY]. -/
 theorem rightAcyclic_qcAbelianDirectImage_qcTopologicalInverseImage
     (F : Sheaf (Opens.grothendieckTopology X.obj) AddCommGrpCat.{max (u + 1) v}) :
-    (qcAbelianDirectImage.{u, w, v} S X).rightAcyclic
-      ((qcTopologicalAbelianInverseImage.{u, w, v} S X).obj F) :=
-  (rightAcyclic_iff_isZero_rightDerived (qcAbelianDirectImage.{u, w, v} S X) _).2
+    (CategoryTheory.Functor.rightAcyclic (qcAbelianDirectImage.{u, w, v} S X)
+      ((qcTopologicalAbelianInverseImage.{u, w, v} S X).obj F)) :=
+  (CategoryTheory.rightAcyclic_iff_isZero_rightDerived (qcAbelianDirectImage.{u, w, v} S X) _).2
     fun i hi ↦ isZero_rightDerived_qcAbelianDirectImage_of_vanishingCondition.{u, w, v} S
       (comparisonSituation.{u, w, v} S).vanishingCondition_all X _
       (zariskiPullbackClass_abelianComparisonInverseImage.{u, w, v} S X F) i hi
@@ -263,11 +263,11 @@ theorem rightAcyclic_qcAbelianDirectImage_qcTopologicalInverseImage
 `R^q a_{X,*}a_X^{-1}F = 0` for `q > 0`. -/
 theorem rightAcyclic_qcTopologicalAbelianDirectImage
     (F : Sheaf (Opens.grothendieckTopology X.obj) AddCommGrpCat.{max (u + 1) v}) :
-    (qcTopologicalAbelianDirectImage.{u, w, v} S X).rightAcyclic
-      ((qcTopologicalAbelianInverseImage.{u, w, v} S X).obj F) :=
+    (CategoryTheory.Functor.rightAcyclic (qcTopologicalAbelianDirectImage.{u, w, v} S X)
+      ((qcTopologicalAbelianInverseImage.{u, w, v} S X).obj F)) :=
   have : (S.comparisonDirectImage X AddCommGrpCat.{max (u + 1) v}).PreservesHomology :=
     Functor.preservesHomologyOfExact _
-  Functor.rightAcyclic_comp_of_preservesHomology (qcAbelianDirectImage.{u, w, v} S X)
+  CategoryTheory.Functor.rightAcyclic_comp_of_preservesHomology (qcAbelianDirectImage.{u, w, v} S X)
     (S.comparisonDirectImage X AddCommGrpCat.{max (u + 1) v}) _
     (rightAcyclic_qcAbelianDirectImage_qcTopologicalInverseImage.{u, w, v} S X F)
 
@@ -285,7 +285,7 @@ the functor it induces degreewise because it is exact. -/
 def qcTopologicalDerivedUnit :
     𝟭 (DerivedCategory.Plus
         (Sheaf (Opens.grothendieckTopology X.obj) AddCommGrpCat.{max (u + 1) v})) ⟶
-      (qcTopologicalAbelianInverseImage.{u, w, v} S X).mapDerivedCategoryPlus ⋙
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (qcTopologicalAbelianInverseImage.{u, w, v} S X)) ⋙
         (qcTopologicalAbelianDirectImage.{u, w, v} S X).rightDerivedFunctorPlus :=
   Stacks.LerayPullbackComparison.derivedUnit
     (qcTopologicalAbelianComparisonAdjunction.{u, w, v} S X)
@@ -297,7 +297,7 @@ theorem isIso_rightDerivedFunctorPlusUnit_app_qcTopologicalInverseImage
       (Sheaf (Opens.grothendieckTopology X.obj) AddCommGrpCat.{max (u + 1) v})) :
     IsIso ((qcTopologicalAbelianDirectImage.{u, w, v} S X).rightDerivedFunctorPlusUnith.app
       ((qcTopologicalAbelianInverseImage.{u, w, v} S X).mapHomotopyCategoryPlus.obj K)) :=
-  Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _ fun n ↦
+  CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _ fun n ↦
     rightAcyclic_qcTopologicalAbelianDirectImage.{u, w, v} S X (K.obj.as.X n)
 
 /-- **Stacks 0D91**: cohomological descent for the quasi-compact site. For `X` an object of
@@ -315,18 +315,18 @@ theorem isIso_qcTopologicalDerivedUnit_app
     intro L
     rw [qcTopologicalDerivedUnit, Stacks.LerayPullbackComparison.derivedUnit_app_Qh]
     have h₁ : IsIso (DerivedCategory.Plus.Qh.map
-        ((qcTopologicalAbelianComparisonAdjunction.{u, w, v} S X).mapHomotopyCategoryPlus.unit.app
+        ((CategoryTheory.Adjunction.mapHomotopyCategoryPlus (qcTopologicalAbelianComparisonAdjunction.{u, w, v} S X)).unit.app
           L)) := by
       have hunit : IsIso (qcTopologicalAbelianComparisonAdjunction.{u, w, v} S X).unit :=
         isIso_qcTopologicalAbelianComparisonAdjunction_unit.{u, w, v} S X
-      have : IsIso ((qcTopologicalAbelianComparisonAdjunction.{u, w,
-          v} S X).mapHomotopyCategoryPlus.unit.app L) :=
-        Adjunction.isIso_mapHomotopyCategoryPlus_unit_app _ L
+      have : IsIso ((CategoryTheory.Adjunction.mapHomotopyCategoryPlus (qcTopologicalAbelianComparisonAdjunction.{u, w,
+          v} S X)).unit.app L) :=
+        CategoryTheory.Adjunction.isIso_mapHomotopyCategoryPlus_unit_app _ L
       infer_instance
     have h₂ := isIso_rightDerivedFunctorPlusUnit_app_qcTopologicalInverseImage.{u, w, v} S X L
     have h₃ : IsIso ((qcTopologicalAbelianDirectImage.{u, w, v} S X).rightDerivedFunctorPlus.map
-        ((qcTopologicalAbelianInverseImage.{u, w,
-          v} S X).mapDerivedCategoryPlusFactorsh.inv.app L)) := inferInstance
+        ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (qcTopologicalAbelianInverseImage.{u, w,
+          v} S X)).inv.app L)) := inferInstance
     exact IsIso.comp_isIso' h₁ (IsIso.comp_isIso' h₂ h₃)
   exact (NatTrans.isIso_app_iff_of_iso (qcTopologicalDerivedUnit.{u, w, v} S X)
     (DerivedCategory.Plus.Qh.objObjPreimageIso K)).1 (hQh _)

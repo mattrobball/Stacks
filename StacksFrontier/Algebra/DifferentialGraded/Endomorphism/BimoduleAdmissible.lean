@@ -42,6 +42,7 @@ strengthen the condition, and consumers need each of them explicitly.
   sequence of differential graded bimodules is asserted
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -98,3 +99,4 @@ end Bimodule
 end DifferentialGraded
 
 end
+end Stacks

@@ -75,7 +75,7 @@ universe u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
 
 /-- **The associated-module functor `M ↦ M^a` is fully faithful**, for `U = Spec A` affine and
 any chosen big `τ`-site over it, with no hypothesis.
@@ -90,7 +90,7 @@ public def fullyFaithfulAssociatedTilde : (associatedTilde B).FullyFaithful :=
   Functor.FullyFaithful.ofCompFaithful
     (Functor.FullyFaithful.ofIso
       (AdequateFunctor.fullyFaithfulModuleExtensionFunctorOn.{u}
-        (AdequateFunctor.BaseAlgebraObject.siteOfSpecMem (schemeSizeBelow B.cutoff) B.base_mem))
+        (AdequateFunctor.BaseAlgebraObject.siteOfSpecMem (AlgebraicGeometry.schemeSizeBelow B.cutoff) B.base_mem))
       (affineSectionsAssociatedTildeIso B))
 
 /-- `M ↦ M^a` is additive: its composite with the faithful affine-section functor is the
@@ -124,7 +124,7 @@ induces, viewed as a degree-`0` extension class. It is bijective because `M ↦ 
 faithful and `CategoryTheory.Abelian.Ext.addEquiv₀` identifies degree-`0` extension classes with
 morphisms. -/
 public def homAddEquivExtZero (M N : ModuleCat.{u} A) :
-    (M ⟶ N) ≃+ Ext ((associatedTilde B).obj M) ((associatedTilde B).obj N) 0 :=
+    (M ⟶ N) ≃+ Abelian.Ext ((associatedTilde B).obj M) ((associatedTilde B).obj N) 0 :=
   (homAddEquivAssociatedTilde B M N).trans Ext.addEquiv₀.symm
 
 /-- The canonical degree-`0` arrow sends `c` to the degree-`0` class of `c^a`. -/
@@ -185,7 +185,7 @@ public def pureExtZeroAddEquivExtZero (M N : ModuleCat.{u} A) :
     letI : HasExt.{u + 1} (SheafOfModules.{u} B.structureSheaf) :=
       hasExt_of_hasDerivedCategory _
     Module.pureExt (A := A) M N 0 ≃+
-      Ext ((associatedTilde B).obj M) ((associatedTilde B).obj N) 0 := by
+      Abelian.Ext ((associatedTilde B).obj M) ((associatedTilde B).obj N) 0 := by
   letI : HasDerivedCategory.{u + 1} (SheafOfModules.{u} B.structureSheaf) :=
     HasDerivedCategory.standard _
   letI : HasExt.{u + 1} (SheafOfModules.{u} B.structureSheaf) :=

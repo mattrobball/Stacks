@@ -92,8 +92,8 @@ The existence of a derived category with hom sets in a fixed universe is an inst
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -148,7 +148,7 @@ theorem epi_etaleAbelianInverseImageDirectImageAdj_unit_app
 transformation from the identity functor with epimorphic components. -/
 theorem etaleAbelianDirectImageOfInverseImage_preservesEpimorphisms_of_range_eq_compl :
     (etaleAbelianDirectImageOfInverseImage.{u, v} i).PreservesEpimorphisms :=
-  Functor.preservesEpimorphisms_of_epi_natTrans_app_from_id
+  CategoryTheory.Functor.preservesEpimorphisms_of_epi_natTrans_app_from_id
     (etaleAbelianInverseImageDirectImageAdj.{u, v} i).unit
     (epi_etaleAbelianInverseImageDirectImageAdj_unit_app.{u, v} i j hij)
 
@@ -197,17 +197,17 @@ case `Λ = ℤ`, the general case being
 theorem exists_distTriang_extensionByZero_etaleAbelianDirectImage {Z U X : Scheme.{u}}
     (i : Z ⟶ X) [IsClosedImmersion i] (j : U ⟶ X) [IsOpenImmersion j]
     (hij : Set.range j.base = (Set.range i.base)ᶜ)
-    [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
+    [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
       HasDerivedCategory.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
-    (K : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (K : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       DerivedCategory (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})) :
     ∃ δ : (etaleAbelianDirectImageOfInverseImage.{u, v} i).mapDerivedCategory.obj K ⟶
         ((extensionByZeroOfRestriction.{u, v} j).mapDerivedCategory.obj K)⟦(1 : ℤ)⟧,
       Triangle.mk
-        (((extensionByZeroOfRestriction.{u, v} j).mapDerivedCategoryTransToId
-          (extensionByZeroAdj.{u, v} j).counit).app K)
-        (((etaleAbelianDirectImageOfInverseImage.{u, v} i).mapDerivedCategoryTransFromId
-          (etaleAbelianInverseImageDirectImageAdj.{u, v} i).unit).app K) δ ∈
+        (((CategoryTheory.Functor.mapDerivedCategoryTransToId (extensionByZeroOfRestriction.{u, v} j)
+          (extensionByZeroAdj.{u, v} j).counit)).app K)
+        (((CategoryTheory.Functor.mapDerivedCategoryTransFromId (etaleAbelianDirectImageOfInverseImage.{u, v} i)
+          (etaleAbelianInverseImageDirectImageAdj.{u, v} i).unit)).app K) δ ∈
         distTriang (DerivedCategory
           (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})) :=
   by

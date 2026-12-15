@@ -48,6 +48,7 @@ single monic polynomial over `∀ i, R i` coefficientwise.
 
 @[expose] public section
 
+namespace Stacks
 /-- The structure map `φ = algebraMap (∏ R_i) (∏ S_i)` of the
 product `R`-algebra acts componentwise as `φ_i = algebraMap (R i) (S i)`. -/
 theorem algebraMap_pi_apply (ι : Type*) (R : ι → Type*) (S : ι → Type*)
@@ -197,3 +198,4 @@ theorem IsIdempotentElem.isIntegral {R A : Type*} [CommRing R] [Ring A] [Algebra
   ⟨Polynomial.X ^ 2 - Polynomial.X,
     Polynomial.monic_X_pow_sub (Polynomial.degree_X_le.trans_lt (by norm_num)),
     by simp [sq, he.eq]⟩
+end Stacks

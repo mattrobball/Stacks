@@ -81,15 +81,17 @@ the glued sheaf are equal to the members on the nose.
 * [Stacks Project, Tag 03Y8](https://stacks.math.columbia.edu/tag/03Y8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space.Descent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {ι : Type v} {X : ι → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 variable (f : ∀ i, X i ⟶ T)
@@ -156,7 +158,7 @@ public lemma gluing_fibreComponentIsoOfIsPullback
       (D.gluing i j).hom.left ≫ prod.map (𝟙 (Over.mk (f i)))
         ((Over.map (f j)).map (fibreComponentIsoOfIsPullback f hT hX D F q hq j).hom) := by
   rw [← DescentData.transport_gluing D i j]
-  exact FamilyTransport.gluing_comm D.transport (fibreTransport f F.obj)
+  exact CategoryTheory.FamilyTransport.gluing_comm D.transport (fibreTransport f F.obj)
     (fun k ↦ (Over.map (f k)).map (fibreComponentIsoOfIsPullback f hT hX D F q hq k).hom)
     (fun k ↦ structureMap_naturality (f k)
       (fibreComponentIsoOfIsPullback f hT hX D F q hq k).hom)
@@ -191,7 +193,7 @@ public theorem fibreDescentFunctor_essSurj : (fibreDescentFunctor f hT hX).EssSu
     fun i ↦ (D.transport.toOrbitOver i).left ≫ toSheafify J D.transport.orbitOver.left
   have hq : ∀ i, IsPullback (q i) (D.obj i).hom
       (sheafifyLift J D.transport.orbitOver.hom hT.isSheaf) (f i) := fun i ↦
-    isPullback_sheafify J
+    CategoryTheory.isPullback_sheafify J
       (Over.isPullback_of_binaryFan_isLimit _ (D.transport.orbitOverProductIsLimit i))
       (D.obj_isAlgebraicSpace i).isSheaf (hX i).isSheaf hT.isSheaf
   refine ⟨⟨Over.mk (sheafifyLift J D.transport.orbitOver.hom hT.isSheaf),
@@ -301,3 +303,4 @@ end Equivalence
 end AlgebraicGeometry.Space.Descent
 
 end
+end Stacks

@@ -46,52 +46,54 @@ of module-valued sections by
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.CechSite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.CechSite
   Stacks.Cohomology.ModuleDirectImageOnACover
 
 universe v u
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 include hp in
 /-- **An iterated fibre product over `x` of a family of objects lying over affine schemes `P`
 over the affine scheme below `x` lies over an affine scheme `P` over it.** -/
-theorem isAffine_prop_piObj (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
+theorem isAffine_prop_piObj (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
     [P.IsStableUnderComposition] [P.ContainsIdentities] {x : 𝒳}
-    (hx : IsAffine (schemeOf B S hS p x))
-    (E : PreZeroHypercover.{u} x) (haff : ∀ i, IsAffine (schemeOf B S hS p (E.X i)))
+    (hx : AlgebraicGeometry.IsAffine (schemeOf B S hS p x))
+    (E : PreZeroHypercover.{u} x) (haff : ∀ i, AlgebraicGeometry.IsAffine (schemeOf B S hS p (E.X i)))
     (hflat : ∀ i, P ((p ⋙ BigFppfOver.toScheme B S hS).map (E.f i)))
     (n : ℕ) (i : Fin (n + 1) → E.I₀) :
     letI : HasPullbacks 𝒳 := BigFppfOver.hasPullbacks_of_isFiberedInGroupoids B S hS p hp
     letI : HasFiniteLimits (Over x) := hasFiniteLimits_of_hasTerminal_and_pullbacks
-    IsAffine (schemeOf B S hS p (∏ᶜ (fun a ↦ Over.mk (E.f (i a)))).left) ∧
+    AlgebraicGeometry.IsAffine (schemeOf B S hS p (∏ᶜ (fun a ↦ Over.mk (E.f (i a)))).left) ∧
       P ((sliceToSchemes B S hS p x).obj (∏ᶜ (fun a ↦ Over.mk (E.f (i a))))).hom := by
   let : HasPullbacks 𝒳 := BigFppfOver.hasPullbacks_of_isFiberedInGroupoids B S hS p hp
   let : HasFiniteLimits (Over x) := hasFiniteLimits_of_hasTerminal_and_pullbacks
   let := preservesPullbacks_of_isFiberedInGroupoids B S hS p hp
-  let v : 𝒳 ⥤ Scheme.{u} := p ⋙ BigFppfOver.toScheme B S hS
+  let v : 𝒳 ⥤ AlgebraicGeometry.Scheme.{u} := p ⋙ BigFppfOver.toScheme B S hS
   let A : Fin (n + 1) → Over x := fun a ↦ Over.mk (E.f (i a))
-  have : IsAffine (v.obj x) := hx
+  have : AlgebraicGeometry.IsAffine (v.obj x) := hx
   let _ : PreservesLimit (Discrete.functor A) (Over.post (X := x) v) :=
     Stacks.Sites.preservesLimit_fibreProducts_overPost v E
       (fun _ _ _ ↦ inferInstance) (fun _ _ _ ↦ inferInstance) n i
-  have haffhom : ∀ a, IsAffineHom ((Over.post (X := x) v).obj (A a)).hom := fun a ↦ by
-    have : IsAffine ((Over.post (X := x) v).obj (A a)).left := haff (i a)
-    exact isAffineHom_of_isAffine _
-  have : IsAffineHom (∏ᶜ (fun a ↦ (Over.post (X := x) v).obj (A a))).hom :=
+  have haffhom : ∀ a, AlgebraicGeometry.IsAffineHom ((Over.post (X := x) v).obj (A a)).hom := fun a ↦ by
+    have : AlgebraicGeometry.IsAffine ((Over.post (X := x) v).obj (A a)).left := haff (i a)
+    exact AlgebraicGeometry.isAffineHom_of_isAffine _
+  have : AlgebraicGeometry.IsAffineHom (∏ᶜ (fun a ↦ (Over.post (X := x) v).obj (A a))).hom :=
     isAffineHom_over_finiteProduct _ haffhom
-  have haffprod : IsAffine (∏ᶜ (fun a ↦ (Over.post (X := x) v).obj (A a))).left :=
-    isAffine_of_isAffineHom (∏ᶜ (fun a ↦ (Over.post (X := x) v).obj (A a))).hom
+  have haffprod : AlgebraicGeometry.IsAffine (∏ᶜ (fun a ↦ (Over.post (X := x) v).obj (A a))).left :=
+    AlgebraicGeometry.isAffine_of_isAffineHom (∏ᶜ (fun a ↦ (Over.post (X := x) v).obj (A a))).hom
   let e : (Over.post (X := x) v).obj (∏ᶜ A) ≅ ∏ᶜ (fun a ↦ (Over.post (X := x) v).obj (A a)) :=
     PreservesProduct.iso (Over.post (X := x) v) A
   refine ⟨?_, ?_⟩
   · have e' : schemeOf B S hS p (∏ᶜ A).left ≅
         (∏ᶜ (fun a ↦ (Over.post (X := x) v).obj (A a))).left :=
       (Over.forget (v.obj x)).mapIso e
-    exact IsAffine.of_isIso e'.hom
+    exact AlgebraicGeometry.IsAffine.of_isIso e'.hom
   · have : IsIso e.hom.left := (Over.forget _).map_isIso e.hom
     have h1 : P (e.hom.left ≫ (∏ᶜ (fun a ↦ (Over.post (X := x) v).obj (A a))).hom) :=
       P.comp_mem _ _ (P.of_isIso _)
@@ -108,8 +110,8 @@ variable [HasSheafify (BigFppfOver.associatedTopology B S hS p .fppf) AddCommGrp
 object `x` lying over an affine scheme, with `z` lying over an affine scheme flat over it. -/
 def IsCartesianAlongFlatAffines
     (F : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf)) : Prop :=
-  ∀ (x : 𝒳), IsAffine (schemeOf B S hS p x) → ∀ Z : Over x, IsAffine (schemeOf B S hS p Z.left) →
-    Flat ((sliceToSchemes B S hS p x).obj Z).hom →
+  ∀ (x : 𝒳), AlgebraicGeometry.IsAffine (schemeOf B S hS p x) → ∀ Z : Over x, AlgebraicGeometry.IsAffine (schemeOf B S hS p Z.left) →
+    AlgebraicGeometry.Flat ((sliceToSchemes B S hS p x).obj Z).hom →
       IsIso (tensorToSectionsApp B S hS p hp .fppf x F (op Z))
 
 /-- The finite fppf coverings by objects lying over affine schemes, of objects lying over affine
@@ -117,11 +119,11 @@ schemes. -/
 def affineFppfCoverings (x : 𝒳) :
     Set { E : PreZeroHypercover.{u} x //
       E.sieve₀ ∈ BigFppfOver.associatedTopology B S hS p .fppf x } :=
-  { E | IsAffine (schemeOf B S hS p x) ∧ Finite E.val.I₀ ∧
-      (∀ i, IsAffine (schemeOf B S hS p (E.val.X i))) ∧
+  { E | AlgebraicGeometry.IsAffine (schemeOf B S hS p x) ∧ Finite E.val.I₀ ∧
+      (∀ i, AlgebraicGeometry.IsAffine (schemeOf B S hS p (E.val.X i))) ∧
       Presieve.ofArrows (fun i => schemeOf B S hS p (E.val.X i))
         (fun i => (p ⋙ BigFppfOver.toScheme B S hS).map (E.val.f i)) ∈
-      Scheme.fppfPrecoverage (schemeOf B S hS p x) }
+      AlgebraicGeometry.Scheme.fppfPrecoverage (schemeOf B S hS p x) }
 
 omit [HasSheafify (BigFppfOver.associatedTopology B S hS p .fppf) AddCommGrpCat.{u}]
   [HasExt.{u} (Sheaf (BigFppfOver.associatedTopology B S hS p .fppf) AddCommGrpCat.{u})]
@@ -132,10 +134,10 @@ private theorem flat_map_of_mem_affineFppfCoverings {x : 𝒳}
     {E : { E : PreZeroHypercover.{u} x //
       E.sieve₀ ∈ BigFppfOver.associatedTopology B S hS p .fppf x }}
     (hE : E ∈ affineFppfCoverings B S hS p x) (i : E.val.I₀) :
-    Flat ((p ⋙ BigFppfOver.toScheme B S hS).map (E.val.f i)) := by
+    AlgebraicGeometry.Flat ((p ⋙ BigFppfOver.toScheme B S hS).map (E.val.f i)) := by
   obtain ⟨-, -, -, hfppf⟩ := hE
-  unfold Scheme.fppfPrecoverage at hfppf
-  exact (((Scheme.ofArrows_mem_precoverage_iff _).1 hfppf).2 i).1
+  unfold AlgebraicGeometry.Scheme.fppfPrecoverage at hfppf
+  exact (((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).1 hfppf).2 i).1
 
 omit [HasSheafify (BigFppfOver.associatedTopology B S hS p .fppf) AddCommGrpCat.{u}]
   [HasExt.{u} (Sheaf (BigFppfOver.associatedTopology B S hS p .fppf) AddCommGrpCat.{u})]
@@ -144,7 +146,7 @@ omit [HasSheafify (BigFppfOver.associatedTopology B S hS p .fppf) AddCommGrpCat.
 include hp in
 /-- The finite fppf coverings by affine objects are cofinal among the coverings of an object
 lying over an affine scheme. -/
-theorem exists_affineFppfCoverings_le {x : 𝒳} (hx : IsAffine (schemeOf B S hS p x))
+theorem exists_affineFppfCoverings_le {x : 𝒳} (hx : AlgebraicGeometry.IsAffine (schemeOf B S hS p x))
     (R : Sieve x) (hR : R ∈ BigFppfOver.associatedTopology B S hS p .fppf x) :
     ∃ E : { E : PreZeroHypercover.{u} x //
         E.sieve₀ ∈ BigFppfOver.associatedTopology B S hS p .fppf x },
@@ -169,22 +171,22 @@ of affines vanishes in positive degrees over every object lying over an affine s
 theorem isZero_sheafCohomology_of_isAffine
     (F : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))
     (hF : IsCartesianAlongFlatAffines B S hS p hp F) {x : 𝒳}
-    (hx : IsAffine (schemeOf B S hS p x)) (n : ℕ) (hn : 0 < n) :
+    (hx : AlgebraicGeometry.IsAffine (schemeOf B S hS p x)) (n : ℕ) (hn : 0 < n) :
     IsZero (Sheaf.H'.{u} ((SheafOfModules.toSheaf (ringStructureSheafCore B S hS p hp .fppf)).obj F)
       n x) := by
   let : HasPullbacks 𝒳 := BigFppfOver.hasPullbacks_of_isFiberedInGroupoids B S hS p hp
   let : ∀ y : 𝒳, HasFiniteLimits (Over y) :=
     fun y => hasFiniteLimits_of_hasTerminal_and_pullbacks
-  have : MorphismProperty.ContainsIdentities @Flat := ⟨fun X => inferInstanceAs (Flat (𝟙 X))⟩
+  have : MorphismProperty.ContainsIdentities @AlgebraicGeometry.Flat := ⟨fun X => inferInstanceAs (AlgebraicGeometry.Flat (𝟙 X))⟩
   refine sheafCohomology_isZero_of_cechCohomology_isZero_of_enoughInjectives.{u, u, u, v}
-    (BigFppfOver.associatedTopology B S hS p .fppf) {y | IsAffine (schemeOf B S hS p y)}
+    (BigFppfOver.associatedTopology B S hS p .fppf) {y | AlgebraicGeometry.IsAffine (schemeOf B S hS p y)}
     (affineFppfCoverings B S hS p) (fun E _ q i => inferInstance) ?_
     (fun y hy R hR => exists_affineFppfCoverings_le B S hS p hp hy R hR) _ ?_ x hx n hn
   · intro y E hE
-    exact ⟨hE.1, hE.2.2.1, fun q i => (isAffine_prop_piObj B S hS p hp @Flat hE.1 E.val hE.2.2.1
+    exact ⟨hE.1, hE.2.2.1, fun q i => (isAffine_prop_piObj B S hS p hp @AlgebraicGeometry.Flat hE.1 E.val hE.2.2.1
       (flat_map_of_mem_affineFppfCoverings B S hS p hE) q i).1⟩
   · intro y E hE q hq
-    exact isZero_cechCohomology_succ_of_tensorToSections B S hS p hp @Flat hE.1 E.val hE.2.1
+    exact isZero_cechCohomology_succ_of_tensorToSections B S hS p hp @AlgebraicGeometry.Flat hE.1 E.val hE.2.1
       hE.2.2.1 hE.2.2.2 (flat_map_of_mem_affineFppfCoverings B S hS p hE) _
       (abelianPresheaf B S hS p hp .fppf F) (tensorToSections B S hS p hp .fppf y F)
       (hF y hE.1) q hq
@@ -199,8 +201,8 @@ in positive degrees on a module cartesian along flat morphisms of affines.** -/
 theorem isZero_rightDerived_evaluation_of_isAffine
     (F : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))
     (hF : IsCartesianAlongFlatAffines B S hS p hp F) {x : 𝒳}
-    (hx : IsAffine (schemeOf B S hS p x)) (n : ℕ) (hn : 0 < n) :
-    IsZero (((SheafOfModules.evaluation (ringStructureSheafCore B S hS p hp .fppf)
+    (hx : AlgebraicGeometry.IsAffine (schemeOf B S hS p x)) (n : ℕ) (hn : 0 < n) :
+    IsZero (((_root_.SheafOfModules.evaluation (ringStructureSheafCore B S hS p hp .fppf)
       (op x)).rightDerived n).obj F) := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
   exact isZero_rightDerived_evaluation_of_isZero_H'_chgUniv.{v, u, u}
@@ -208,3 +210,4 @@ theorem isZero_rightDerived_evaluation_of_isAffine
     x m F (isZero_sheafCohomology_of_isAffine B S hS p hp F hF hx (m + 1) hn)
 
 end AlgebraicGeometry.FibredSite
+end Stacks

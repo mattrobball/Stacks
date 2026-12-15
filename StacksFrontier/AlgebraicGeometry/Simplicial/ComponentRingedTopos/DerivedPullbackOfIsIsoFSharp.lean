@@ -17,9 +17,10 @@ is the functor `f^*` induces degreewise on derived categories.
   `Lf^* ≅ f^*.mapDerivedCategory`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -54,3 +55,4 @@ def derivedPullbackNatIsoOfIsIsoFSharp :
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

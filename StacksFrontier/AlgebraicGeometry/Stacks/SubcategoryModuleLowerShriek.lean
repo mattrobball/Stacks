@@ -127,17 +127,19 @@ the site are independent here, and unification does not determine them.
 * [Stacks Project, Tag 07AK](https://stacks.math.columbia.edu/tag/07AK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.RingedToposModules
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology) (P : ObjectProperty X)
 
 section
@@ -243,7 +245,7 @@ theorem isIso_subsiteToposMorphism_adj_counit :
     fun F Y => by
       have := hasLimitsOfShape_of_essentiallySmall.{u} (StructuredArrow Y P.ι.op) (Type u)
       infer_instance
-  exact Functor.isIso_sheafAdjunctionCocontinuous_counit P.ι (Type u)
+  exact CategoryTheory.Functor.isIso_sheafAdjunctionCocontinuous_counit P.ι (Type u)
     (subsiteTopology B S hS p τ P) (associatedTopology B S hS p τ)
 
 /-- **`g^*g_! = id` on sheaves of modules for a full subsite**: the unit of the adjunction
@@ -412,3 +414,4 @@ end FlatFppf
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

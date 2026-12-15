@@ -55,19 +55,21 @@ field is the residue field of the corresponding point of that scheme.
 * [Stacks Project, Tag 0EMW](https://stacks.math.columbia.edu/tag/0EMW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 section General
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The field of a monomorphic field-valued representative of a point of a decent algebraic
@@ -79,7 +81,7 @@ theorem exists_ringEquiv_residueField_of_mono (hX : IsAlgebraicSpace B S hS X)
     ∃ (φ : residueField B S hS X hdec x ≃+* q.carrier)
       (g : q.siteObject B S hS X ⟶
         (residueFieldRepresentative B S hS X hdec x).val.siteObject B S hS X),
-      B.inclusion.map g.left = Spec.map (CommRingCat.ofHom φ.toRingHom) ∧
+      B.inclusion.map g.left = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.toRingHom) ∧
         yoneda.map g ≫ residueFieldMorphism B S hS X hdec x = fieldMorphism B S hS X q := by
   classical
   obtain ⟨e, he, -⟩ := residueFieldRepresentative_unique B S hS X hX hdec x q hq hmono
@@ -87,14 +89,14 @@ theorem exists_ringEquiv_residueField_of_mono (hX : IsAlgebraicSpace B S hS X)
   have hg : yoneda.map g = e.inv := yoneda.map_preimage _
   have hgIsoMap : IsIso (yoneda.map g) := by rw [hg]; infer_instance
   have hgIso : IsIso g := isIso_of_reflects_iso g yoneda
-  set φ₀ := ((Spec.fullyFaithful.preimage (B.inclusion.map g.left)).unop).hom with hφDef
-  have hspec : B.inclusion.map g.left = Spec.map (CommRingCat.ofHom φ₀) := by simp [hφDef]
+  set φ₀ := ((AlgebraicGeometry.Spec.fullyFaithful.preimage (B.inclusion.map g.left)).unop).hom with hφDef
+  have hspec : B.inclusion.map g.left = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ₀) := by simp [hφDef]
   have hleftIso : IsIso (B.inclusion.map g.left) := by
     change IsIso ((BigFppfOver.toScheme B S hS).map g)
     infer_instance
-  have hφiso : IsIso (Spec.map (CommRingCat.ofHom φ₀)) := by rw [← hspec]; infer_instance
-  have hSpecIso : IsIso (Scheme.Spec.map (CommRingCat.ofHom φ₀).op) := hφiso
-  have hopIso : IsIso (CommRingCat.ofHom φ₀).op := Spec.fullyFaithful.isIso_of_isIso_map _
+  have hφiso : IsIso (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ₀)) := by rw [← hspec]; infer_instance
+  have hSpecIso : IsIso (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom φ₀).op) := hφiso
+  have hopIso : IsIso (CommRingCat.ofHom φ₀).op := AlgebraicGeometry.Spec.fullyFaithful.isIso_of_isIso_map _
   have hofIso : IsIso (CommRingCat.ofHom φ₀) := isIso_of_op _
   refine ⟨RingEquiv.ofBijective φ₀ (ConcreteCategory.bijective_of_isIso (CommRingCat.ofHom φ₀)),
     g, hspec, ?_⟩
@@ -113,7 +115,7 @@ theorem exists_ringEquiv_residueField_schemeResidueField_of_mono
         ((BigFppfOver.toScheme B S hS).obj T).residueField u)
       (g : (schemePointRepresentative B S hS T u).siteObject B S hS (yoneda.obj T) ⟶
         (residueFieldRepresentative B S hS X hdec x).val.siteObject B S hS X),
-      B.inclusion.map g.left = Spec.map (CommRingCat.ofHom φ.toRingHom) ∧
+      B.inclusion.map g.left = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.toRingHom) ∧
         yoneda.map g ≫ residueFieldMorphism B S hS X hdec x =
           yoneda.map (schemePointRepresentative B S hS T u).siteHom ≫ j := by
   classical
@@ -149,7 +151,7 @@ noncomputable abbrev BaseSpaceDimensionSituation.residueFieldRepresentative (f :
     {p : FieldValuedPoint D.site D.base D.base_mem X //
       p.class D.site D.base D.base_mem X = x ∧
         Mono (fieldMorphism D.site D.base D.base_mem X p)} :=
-  _root_.AlgebraicGeometry.Space.residueFieldRepresentative D.site D.base D.base_mem X
+  Space.residueFieldRepresentative D.site D.base D.base_mem X
     (D.isDecentSpace_of_isGood f hf) x
 
 /-- The residue field `κ(x)` of a good algebraic space over the base of a
@@ -193,7 +195,7 @@ theorem BaseSpaceDimensionSituation.residueFieldRepresentative_unique (f : X ⟶
         D.site D.base D.base_mem X) ≅
         yoneda.obj (q.siteObject D.site D.base D.base_mem X),
       e.hom ≫ fieldMorphism D.site D.base D.base_mem X q = D.residueFieldMorphism f hf x :=
-  _root_.AlgebraicGeometry.Space.residueFieldRepresentative_unique D.site D.base D.base_mem X
+  Space.residueFieldRepresentative_unique D.site D.base D.base_mem X
     hf.1 (D.isDecentSpace_of_isGood f hf) x q hq hmq
 
 /-- A good algebraic space over the base of a `BaseSpaceDimensionSituation` has a dense open
@@ -227,7 +229,7 @@ theorem BaseSpaceDimensionSituation.exists_ringEquiv_residueField_schemeResidueF
       (g : (schemePointRepresentative D.site D.base D.base_mem T u).siteObject
           D.site D.base D.base_mem (yoneda.obj T) ⟶
         (D.residueFieldRepresentative f hf x).val.siteObject D.site D.base D.base_mem X),
-      D.site.inclusion.map g.left = Spec.map (CommRingCat.ofHom φ.toRingHom) ∧
+      D.site.inclusion.map g.left = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.toRingHom) ∧
         yoneda.map g ≫ D.residueFieldMorphism f hf x =
           yoneda.map (schemePointRepresentative D.site D.base D.base_mem T u).siteHom ≫ j :=
   exists_ringEquiv_residueField_schemeResidueField_of_mono D.site D.base D.base_mem hf.1
@@ -241,3 +243,4 @@ end Situation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

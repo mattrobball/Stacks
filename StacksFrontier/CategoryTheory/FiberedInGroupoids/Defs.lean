@@ -25,4 +25,4 @@ tag. The equivalent characterization "fibred category with groupoid fibres" is S
 
 add_to_stacks 003T "Both conditions: `exists_lift` is (1), the existence of a lift with \
 prescribed target of every base morphism; `unique_lift` is (2), the unique fill-in `χ` with \
-`p.map χ = f` and `χ ≫ φ = ψ`." CategoryTheory.Functor.IsFiberedInGroupoids
+`p.map χ = f` and `χ ≫ φ = ψ`." Stacks.CategoryTheory.Functor.IsFiberedInGroupoids

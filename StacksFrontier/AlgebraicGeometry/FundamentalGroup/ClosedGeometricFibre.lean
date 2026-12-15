@@ -54,66 +54,69 @@ that hypothesis rather than deriving it.
 * [Stacks Project, Tag 0GS2](https://stacks.math.columbia.edu/tag/0GS2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory CategoryTheory.Limits IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {A : Type u} [CommRing A] [IsLocalRing A] {κ : Type u} [Field κ] (ψ : A →+* κ)
-  [IsLocalHom ψ] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+  [IsLocalHom ψ] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-- Every point of a proper scheme over a local ring `A` specializes into the fibre over a point
 `Spec κ ⟶ Spec A` of the closed point: the fibre over the residue field receives every point as
 a specialization, and both fibres have the same image, namely the preimage of the closed point.
 -/
-theorem exists_specializes_mem_range_pullback_fst_of_isLocalHom [IsProper f] (z : X) :
-    ∃ z' ∈ Set.range (pullback.fst f (Spec.map (CommRingCat.ofHom ψ))).base, z ⤳ z' := by
+theorem exists_specializes_mem_range_pullback_fst_of_isLocalHom [AlgebraicGeometry.IsProper f] (z : X) :
+    ∃ z' ∈ Set.range (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ))).base, z ⤳ z' := by
   obtain ⟨z', hz'mem, hz'⟩ := exists_specializes_mem_range_pullback_fst_of_isProper A
     (I := maximalIdeal A) (jacobson_eq_maximalIdeal ⊥ bot_ne_top).ge f z
   refine ⟨z', ?_, hz'⟩
-  have hr : Set.range (Spec.map (CommRingCat.ofHom
+  have hr : Set.range (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Ideal.Quotient.mk (maximalIdeal A)))).base
       = PrimeSpectrum.zeroLocus (maximalIdeal A : Set A) := by
     change Set.range (PrimeSpectrum.comap (Ideal.Quotient.mk (maximalIdeal A))) = _
     rw [range_comap_of_surjective _ _ Ideal.Quotient.mk_surjective, Ideal.mk_ker]
-  rw [Scheme.Pullback.range_fst, Set.mem_preimage, hr] at hz'mem
+  rw [AlgebraicGeometry.Scheme.Pullback.range_fst, Set.mem_preimage, hr] at hz'mem
   -- the image of `z'` contains the maximal ideal, hence is the closed point
   have hle : maximalIdeal A ≤ (f.base z').asIdeal := fun a ha ↦
     (PrimeSpectrum.mem_zeroLocus _ _).mp hz'mem ha
   have hfz : f.base z' = closedPoint A :=
     PrimeSpectrum.ext (le_antisymm (le_maximalIdeal (f.base z').isPrime.ne_top) hle)
-  rw [Scheme.Pullback.range_fst, Set.mem_preimage, hfz]
+  rw [AlgebraicGeometry.Scheme.Pullback.range_fst, Set.mem_preimage, hfz]
   exact ⟨closedPoint κ, comap_closedPoint ψ⟩
 
 /-- Granted essential surjectivity of base change over every finite étale cover, base change to
 the closed geometric fibre of a proper scheme over a local ring is an equivalence on finite étale
 covers. -/
-theorem isEquivalence_finiteEtaleBaseChange_closedGeometricFibre [IsProper f]
+theorem isEquivalence_finiteEtaleBaseChange_closedGeometricFibre [AlgebraicGeometry.IsProper f]
     (hes : ∀ P : FiniteEtaleOver X,
       finiteEtaleBaseChangeEssSurjOver
-        (pullback.fst f (Spec.map (CommRingCat.ofHom ψ))) P) :
-    (finiteEtaleBaseChange (pullback.fst f (Spec.map (CommRingCat.ofHom ψ)))).IsEquivalence :=
+        (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ))) P) :
+    (finiteEtaleBaseChange (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ)))).IsEquivalence :=
   isEquivalence_finiteEtaleBaseChange_of_essSurjOver _
     (fun z ↦ exists_specializes_mem_range_pullback_fst_of_isLocalHom ψ f z) hes
 
 /-- Granted the same hypothesis, the closed geometric fibre of a proper scheme over a local ring
 has the same étale fundamental group as the whole scheme, as a topological group. This is the
 identification that the construction of a specialization map inverts. -/
-def etaleFundamentalGroupContinuousMulEquivClosedGeometricFibre [IsProper f]
-    [ConnectedSpace ↥X] [ConnectedSpace ↥(pullback f (Spec.map (CommRingCat.ofHom ψ)))]
-    (y : GeometricPoint (pullback f (Spec.map (CommRingCat.ofHom ψ))))
+def etaleFundamentalGroupContinuousMulEquivClosedGeometricFibre [AlgebraicGeometry.IsProper f]
+    [ConnectedSpace ↥X] [ConnectedSpace ↥(pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ)))]
+    (y : GeometricPoint (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ))))
     (hes : ∀ P : FiniteEtaleOver X,
       finiteEtaleBaseChangeEssSurjOver
-        (pullback.fst f (Spec.map (CommRingCat.ofHom ψ))) P) :
-    EtaleFundamentalGroup (pullback f (Spec.map (CommRingCat.ofHom ψ))) y ≃ₜ*
+        (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ))) P) :
+    EtaleFundamentalGroup (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ))) y ≃ₜ*
       EtaleFundamentalGroup X
-        (y.map (pullback.fst f (Spec.map (CommRingCat.ofHom ψ)))) :=
+        (y.map (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ)))) :=
   have := isEquivalence_finiteEtaleBaseChange_closedGeometricFibre ψ f hes
   etaleFundamentalGroupContinuousMulEquivOfIsEquivalence _ y
 
 end AlgebraicGeometry
 
 end
+end Stacks

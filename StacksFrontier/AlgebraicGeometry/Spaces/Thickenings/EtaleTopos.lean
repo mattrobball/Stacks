@@ -56,15 +56,17 @@ thickening `G` are canonically equivalent.
 * [Stacks Project, Tag 04E5](https://stacks.math.columbia.edu/tag/04E5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A pointwise criterion for the covering sieves of the small étale site -/
 
@@ -88,7 +90,7 @@ theorem SmallEtale.mem_topology_iff_exists_mem_range
         (fun i ↦ (BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj (E.X i)))
         (fun i ↦ (BigFppfOver.toScheme B S hS).map
           ((SmallEtale.toOver B S hS F).map (E.f i))) ∈
-        Scheme.etalePrecoverage
+        AlgebraicGeometry.Scheme.etalePrecoverage
           ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj A)) := by
       have h := hE.2
       rwa [IsEtaleCovering, PreZeroHypercover.presieve₀_map, PreZeroHypercover.presieve₀,
@@ -129,7 +131,7 @@ noncomputable abbrev thickeningChartBaseChange (hG : IsThickening B S hS X G) :
 chart. -/
 theorem presheafSurjective_inclusion_of_isThickening (hG : IsThickening B S hS X G) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
         (IsThickening.inclusion B S hS hG).hom :=
   (surjective_iff_pointsMap_surjective B S hS hG.1.1 X.property G.ι
@@ -236,13 +238,13 @@ theorem functorPushforward_mem_smallEtaleTopology_iff_of_isThickening
       exact (Category.assoc _ _ _).trans
         ((congrArg (k.hom.left ≫ ·) (thickeningChartBaseChange_map_snd B S hS hG g).symm).trans
           (Category.assoc _ _ _).symm)
-    rw [← Scheme.Hom.comp_apply, ← Functor.map_comp]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp]
     refine (congrArg (fun t ↦ (BigFppfOver.toScheme B S hS).map t w) hmor).trans ?_
-    erw [Functor.map_comp, Scheme.Hom.comp_apply, hw, hz]
+    erw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hw, hz]
   · intro h z
     obtain ⟨V, g, hgR, v, hvz⟩ := h ((BigFppfOver.toScheme B S hS).map
       ((isClosedImmersion_inclusion_of_isThickening B S hS hG).rep.snd U.obj.hom) z)
-    obtain ⟨w, hw, -⟩ := Scheme.exists_preimage_of_isPullback
+    obtain ⟨w, hw, -⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback
       (representablePullbackMap_isPullback_scheme B S hS (IsThickening.inclusion B S hS hG)
         (isClosedImmersion_inclusion_of_isThickening B S hS hG).rep g) z v hvz.symm
     exact ⟨(thickeningChartBaseChange B S hS hG).obj V,
@@ -315,3 +317,4 @@ noncomputable def spacesEtaleSheafEquiv_of_isThickening (hG : IsThickening B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

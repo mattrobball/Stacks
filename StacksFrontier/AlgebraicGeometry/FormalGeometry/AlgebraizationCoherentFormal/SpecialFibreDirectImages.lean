@@ -91,12 +91,12 @@ def rightDerivedPushforwardSpecialFibreIso (G : (I.comap U.ι).subscheme.Modules
 
 /-- A module on `U` annihilated by `ℐ|_U` is the direct image of a module on `U₁`. -/
 theorem exists_pushforward_specialFibre_iso [IsLocallyNoetherian X] (M : U.toScheme.Modules)
-    [M.IsCoherent] (hM : idealPowerMultiple (I.comap U.ι) 1 M = ⊥) :
-    ∃ G : (I.comap U.ι).subscheme.Modules, G.IsCoherent ∧
+    [(Root.SheafOfModules.IsCoherent M)] (hM : idealPowerMultiple (I.comap U.ι) 1 M = ⊥) :
+    ∃ G : (I.comap U.ι).subscheme.Modules, (Root.SheafOfModules.IsCoherent G) ∧
       Nonempty ((Scheme.Modules.pushforward (I.comap U.ι).subschemeι).obj G ≅ M) := by
   have : IsLocallyNoetherian U.toScheme := isLocallyNoetherian_of_isOpenImmersion U.ι
   have : IsLocallyNoetherian (I.comap U.ι).subscheme :=
-    isLocallyNoetherian_of_isClosedImmersion (I.comap U.ι).subschemeι
+    AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion (I.comap U.ι).subschemeι
   have hker : (I.comap U.ι).subschemeι.ker = I.comap U.ι := Scheme.IdealSheafData.ker_subschemeι _
   have hunit := Stacks.Coherent.isIso_unit_app_of_idealPowerMultiple_ker_eq_bot
     (I.comap U.ι).subschemeι M (by rw [hker]; exact hM)
@@ -119,7 +119,7 @@ theorem exists_specialFibre_directImage_iso
     (F : Stacks.Coherent.CoherentAdicSystems
       ((baseIdealSheaf R (IsLocalRing.maximalIdeal R) p).comap U.ι)) :
     ∃ G : ((baseIdealSheaf R (IsLocalRing.maximalIdeal R) p).comap U.ι).subscheme.Modules,
-      G.IsCoherent ∧
+      (Root.SheafOfModules.IsCoherent G) ∧
       Nonempty ((Scheme.Modules.pushforward
         ((baseIdealSheaf R (IsLocalRing.maximalIdeal R) p).comap U.ι).subschemeι).obj G ≅
           F.obj.obj (op 0)) ∧
@@ -135,7 +135,7 @@ theorem exists_specialFibre_directImage_iso
             (specialFibreMap (baseIdealSheaf R (IsLocalRing.maximalIdeal R) p) U)).rightDerived
               1).obj G)) := by
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian p
-  have : (F.obj.obj (op 0)).IsCoherent := F.property.isCoherent 0
+  have : (Root.SheafOfModules.IsCoherent (F.obj.obj (op 0))) := F.property.isCoherent 0
   obtain ⟨G, hG, ⟨e⟩⟩ := exists_pushforward_specialFibre_iso
     (baseIdealSheaf R (IsLocalRing.maximalIdeal R) p) U (F.obj.obj (op 0))
     (F.property.idealPowerMultiple_eq_bot 0)

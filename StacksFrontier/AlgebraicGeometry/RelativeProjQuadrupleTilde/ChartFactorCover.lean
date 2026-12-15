@@ -91,7 +91,7 @@ theorem exists_chart_factor {T : Scheme.{u}} (f : T ⟶ s.base) {d : ℕ} (hd : 
   obtain ⟨z, hz⟩ := hht
   have hdeg : h t ∈ (relativeProjData s).degreeOpen d := by
     have key : ∀ (n : ℕ) (_ : n = d) (x : ((relativeProjData s).degreeOpen n : Scheme.{u})),
-        (x.val : relativeProj s) ∈ (relativeProjData s).degreeOpen d := by
+        (x.val : RelativeProj.Situation.relativeProj s) ∈ (relativeProjData s).degreeOpen d := by
       rintro n rfl x
       exact x.property
     exact key _ (Int.toNat_natCast d) (Fd.degreeOpenEquiv' (sheafGradedAlgebra s)

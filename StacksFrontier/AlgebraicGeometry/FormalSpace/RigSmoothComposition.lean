@@ -39,18 +39,20 @@ for the base-change variant Stacks 0GCR in
 * [Stacks Project, Tag 0GCM](https://stacks.math.columbia.edu/tag/0GCM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- The transfer to formal algebraic spaces drawn in **Stacks 0GBK**: whenever a local property
 `P` of arrows of `WAdm^{Noeth}` is stable under composition, condition (1) of Stacks 0ANG passes
 from two composable morphisms with `P` to their composite. -/
-abbrev TransfersCompositionOnAffineEtaleDiagrams (B : BigFppfSite.{u}) (S : Scheme.{u})
+abbrev TransfersCompositionOnAffineEtaleDiagrams (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : Prop :=
   ∀ (P : ∀ {R₁ R₂ : Type u} [CommRing R₁] [TopologicalSpace R₁] [IsTopologicalRing R₁]
       [CommRing R₂] [TopologicalSpace R₂] [IsTopologicalRing R₂], (R₁ →+* R₂) → Prop),
@@ -66,3 +68,4 @@ abbrev TransfersCompositionOnAffineEtaleDiagrams (B : BigFppfSite.{u}) (S : Sche
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

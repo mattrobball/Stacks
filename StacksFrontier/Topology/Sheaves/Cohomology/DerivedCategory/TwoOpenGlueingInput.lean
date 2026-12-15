@@ -126,7 +126,7 @@ and
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 
 namespace Stacks.DerivedGlueing
 

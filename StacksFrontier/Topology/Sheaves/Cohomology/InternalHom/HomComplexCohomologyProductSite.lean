@@ -64,10 +64,10 @@ attribute [local instance] SheafOfModules.monoidalCategorySheafTensor
   monoidalPreadditiveSpace' monoidalClosedSpace' preservesColimitTensorRightSpace'
   preservesFiniteColimitsTensorRight' preservesFiniteColimitsTensorLeft'
 
-attribute [local instance] RingedSite.ringSheafSectionsCommRing
-  RingedSite.presheafOfModulesMonoidalCategory
-  RingedSite.curriedTensorPreservesZeroMorphisms
-  RingedSite.curriedTensorObjPreservesZeroMorphisms
+attribute [local instance] AlgebraicGeometry.RingedSite.ringSheafSectionsCommRing
+  AlgebraicGeometry.RingedSite.presheafOfModulesMonoidalCategory
+  AlgebraicGeometry.RingedSite.curriedTensorPreservesZeroMorphisms
+  AlgebraicGeometry.RingedSite.curriedTensorObjPreservesZeroMorphisms
 
 variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
   [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{u}]
@@ -77,7 +77,7 @@ variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
 ringed site. -/
 theorem compositionTotalMap_eq_ringedSite
     (K L M : CochainComplex (StructureSheafModules Rc) ℤ) :
-    compositionTotalMap Rc K L M = RingedSite.compositionTotalMap (ringedSite Rc) K L M :=
+    compositionTotalMap Rc K L M = AlgebraicGeometry.RingedSite.compositionTotalMap (ringedSite Rc) K L M :=
   rfl
 
 /-- **The composition pairing on cohomology sheaves of a ringed space is the one of its ringed
@@ -85,24 +85,24 @@ site.** -/
 theorem homologyComposition_eq_ringedSite
     (K L M : CochainComplex (StructureSheafModules Rc) ℤ) (i j : ℤ) :
     homologyComposition Rc K L M i j =
-      RingedSite.homologyComposition (ringedSite Rc) K L M i j :=
+      AlgebraicGeometry.RingedSite.homologyComposition (ringedSite Rc) K L M i j :=
   rfl
 
 /-- **The composition pairing as a bilinear map on local sections is the ringed-site one.** -/
 theorem homologyMul_eq_ringedSite (K L M : CochainComplex (StructureSheafModules Rc) ℤ)
     (i j : ℤ) :
-    homologyMul Rc K L M i j = RingedSite.homologyMul (ringedSite Rc) K L M i j :=
+    homologyMul Rc K L M i j = AlgebraicGeometry.RingedSite.homologyMul (ringedSite Rc) K L M i j :=
   rfl
 
 /-- The cycle-level composition pairing is the ringed-site one. -/
 theorem cycleComposition_eq_ringedSite (K L M : CochainComplex (StructureSheafModules Rc) ℤ)
     (i j : ℤ) :
-    cycleComposition Rc K L M i j = RingedSite.cycleComposition (ringedSite Rc) K L M i j :=
+    cycleComposition Rc K L M i j = AlgebraicGeometry.RingedSite.cycleComposition (ringedSite Rc) K L M i j :=
   rfl
 
 /-- **The unit of the composition product is the ringed-site one.** -/
 theorem homologyOne_eq_ringedSite (P : CochainComplex (StructureSheafModules Rc) ℤ) :
-    homologyOne Rc P = RingedSite.homologyOne (ringedSite Rc) P :=
+    homologyOne Rc P = AlgebraicGeometry.RingedSite.homologyOne (ringedSite Rc) P :=
   rfl
 
 /-- **The graded algebra on the cohomology sheaves of `SheafHom(P, P)` over a ringed space is the
@@ -111,7 +111,7 @@ Stacks 0BQY needs: the gluing primitive speaks of the restriction of a sheaf of 
 to a slice site, and a slice site is a ringed site. -/
 theorem homologyGradedAlgebra_eq_ringedSite
     (P : CochainComplex (StructureSheafModules Rc) ℤ) :
-    homologyGradedAlgebra Rc P = RingedSite.homologyGradedAlgebra (ringedSite Rc) P :=
+    homologyGradedAlgebra Rc P = AlgebraicGeometry.RingedSite.homologyGradedAlgebra (ringedSite Rc) P :=
   rfl
 
 end Stacks.SheafOfModules

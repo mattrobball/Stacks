@@ -17,9 +17,10 @@ usable before the full universality of `G` is known.
 * `CategoryTheory.DeltaFunctor.bijective_app_succ` — the induction step.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v u u'
 
@@ -63,3 +64,4 @@ theorem bijective_app_succ (γ : F ⟶ G) (n : ℕ)
 end CategoryTheory.DeltaFunctor
 
 end
+end Stacks

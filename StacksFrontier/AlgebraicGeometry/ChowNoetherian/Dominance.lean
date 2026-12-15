@@ -47,25 +47,27 @@ preimages of the affine opens of the target, which cover the image.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {X Y Z S : Scheme.{u}}
+variable {X Y Z S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The canonical map to the scheme-theoretic image of a quasi-compact morphism is
 scheme-theoretically dominant.** -/
-theorem isSchemeTheoreticallyDominant_toImage (f : X ⟶ Y) [QuasiCompact f] :
-    IsSchemeTheoreticallyDominant f.toImage := by
-  rw [isSchemeTheoreticallyDominant_iff]
+theorem isSchemeTheoreticallyDominant_toImage (f : X ⟶ Y) [AlgebraicGeometry.QuasiCompact f] :
+    AlgebraicGeometry.IsSchemeTheoreticallyDominant f.toImage := by
+  rw [AlgebraicGeometry.isSchemeTheoreticallyDominant_iff]
   let W : Y.affineOpens → f.image.affineOpens := fun U =>
       ⟨f.imageι ⁻¹ᵁ U.val, U.property.preimage f.imageι⟩
   have hW : ⨆ U, (W U).val = ⊤ :=
-    f.imageι.iSup_preimage_eq_top (iSup_affineOpens_eq_top Y)
-  refine Scheme.IdealSheafData.ext_of_iSup_eq_top W hW fun U => ?_
-  simp only [Scheme.Hom.ker_apply, Scheme.IdealSheafData.ideal_bot, Pi.bot_apply]
+    f.imageι.iSup_preimage_eq_top (AlgebraicGeometry.iSup_affineOpens_eq_top Y)
+  refine AlgebraicGeometry.Scheme.IdealSheafData.ext_of_iSup_eq_top W hW fun U => ?_
+  simp only [AlgebraicGeometry.Scheme.Hom.ker_apply, AlgebraicGeometry.Scheme.IdealSheafData.ideal_bot, Pi.bot_apply]
   apply (RingHom.injective_iff_ker_eq_bot (f.toImage.app (W U)).hom).mp
   simpa [W] using f.toImage_app_injective U
 
@@ -73,19 +75,19 @@ theorem isSchemeTheoreticallyDominant_toImage (f : X ⟶ Y) [QuasiCompact f] :
 and `a ≫ b` is quasi-compact and scheme-theoretically dominant, then so is `a`: the square
 expressing `a` as the pullback of `a ≫ b` along `b` is cartesian, and `b` is flat. -/
 theorem IsSchemeTheoreticallyDominant.of_comp_isOpenImmersion (a : X ⟶ Y) (b : Y ⟶ Z)
-    [IsOpenImmersion b] [QuasiCompact (a ≫ b)] [IsSchemeTheoreticallyDominant (a ≫ b)] :
-    IsSchemeTheoreticallyDominant a := by
+    [AlgebraicGeometry.IsOpenImmersion b] [AlgebraicGeometry.QuasiCompact (a ≫ b)] [AlgebraicGeometry.IsSchemeTheoreticallyDominant (a ≫ b)] :
+    AlgebraicGeometry.IsSchemeTheoreticallyDominant a := by
   have H : Set.range (a ≫ b) ⊆ Set.range b := by
     rintro _ ⟨x, rfl⟩
     exact ⟨a x, rfl⟩
-  have ht : IsOpenImmersion.lift b (a ≫ b) H = a := (cancel_mono b).mp (by simp)
-  exact .of_isPullback (ht ▸ (IsOpenImmersion.isPullback_lift_id (a ≫ b) b H).flip)
+  have ht : AlgebraicGeometry.IsOpenImmersion.lift b (a ≫ b) H = a := (cancel_mono b).mp (by simp)
+  exact .of_isPullback (ht ▸ (AlgebraicGeometry.IsOpenImmersion.isPullback_lift_id (a ≫ b) b H).flip)
 
 /-- **A scheme-theoretically dominant map is an epimorphism against a separated target.** If
 `a : T ⟶ V` is scheme-theoretically dominant, `q : X ⟶ S` is separated, and `f g : V ⟶ X` agree
 over `S` and after composition with `a`, then `f = g`. -/
-theorem eq_of_comp_isSchemeTheoreticallyDominant {T V : Scheme.{u}} (a : T ⟶ V)
-    [IsSchemeTheoreticallyDominant a] (f g : V ⟶ X) (q : X ⟶ S) [IsSeparated q]
+theorem eq_of_comp_isSchemeTheoreticallyDominant {T V : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ V)
+    [AlgebraicGeometry.IsSchemeTheoreticallyDominant a] (f g : V ⟶ X) (q : X ⟶ S) [AlgebraicGeometry.IsSeparated q]
     (hbase : f ≫ q = g ≫ q) (heq : a ≫ f = a ≫ g) : f = g := by
   let F : Over.mk (f ≫ q) ⟶ Over.mk q := Over.homMk f
   let G : Over.mk (f ≫ q) ⟶ Over.mk q := Over.homMk g hbase.symm
@@ -96,11 +98,11 @@ theorem eq_of_comp_isSchemeTheoreticallyDominant {T V : Scheme.{u}} (a : T ⟶ V
     rw [← Over.comp_left, equalizer.lift_ι]
     rfl
   have hk : e.left.ker = ⊥ := le_bot_iff.mp <| calc
-    e.left.ker ≤ (t.left ≫ e.left).ker := Scheme.Hom.le_ker_comp _ _
+    e.left.ker ≤ (t.left ≫ e.left).ker := AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _
     _ = ⊥ := by rw [ht, a.ker_eq_bot]
-  have : IsSeparated (Over.mk q).hom := inferInstanceAs (IsSeparated q)
-  have : IsClosedImmersion e.left := isClosedImmersion_equalizer_ι_left F G
-  have : IsIso e.left := IsClosedImmersion.isIso_iff_ker_eq_bot.mpr hk
+  have : AlgebraicGeometry.IsSeparated (Over.mk q).hom := inferInstanceAs (AlgebraicGeometry.IsSeparated q)
+  have : AlgebraicGeometry.IsClosedImmersion e.left := AlgebraicGeometry.isClosedImmersion_equalizer_ι_left F G
+  have : IsIso e.left := AlgebraicGeometry.IsClosedImmersion.isIso_iff_ker_eq_bot.mpr hk
   have : IsIso ((Over.forget S).map e) := this
   have : IsIso e := isIso_of_reflects_iso e (Over.forget S)
   exact congrArg Over.Hom.left ((cancel_epi e).mp (equalizer.condition F G))
@@ -109,19 +111,19 @@ theorem eq_of_comp_isSchemeTheoreticallyDominant {T V : Scheme.{u}} (a : T ⟶ V
 product.** If `a : V ⟶ Y` is a dominant open immersion, `b : V ⟶ U` is proper, `i : U ⟶ X` is an
 open immersion, `p : Y ⟶ X` is separated and `a ≫ p = b ≫ i`, then the induced map
 `V ⟶ Y ×_X U` is an isomorphism. -/
-theorem isIso_pullbackLift_of_isProper_of_isDominant {V U : Scheme.{u}} (a : V ⟶ Y) (b : V ⟶ U)
-    (i : U ⟶ X) (p : Y ⟶ X) [IsOpenImmersion a] [IsDominant a] [IsOpenImmersion i] [IsProper b]
-    [IsSeparated p] (h : a ≫ p = b ≫ i) : IsIso (pullback.lift a b h) := by
+theorem isIso_pullbackLift_of_isProper_of_isDominant {V U : AlgebraicGeometry.Scheme.{u}} (a : V ⟶ Y) (b : V ⟶ U)
+    (i : U ⟶ X) (p : Y ⟶ X) [AlgebraicGeometry.IsOpenImmersion a] [AlgebraicGeometry.IsDominant a] [AlgebraicGeometry.IsOpenImmersion i] [AlgebraicGeometry.IsProper b]
+    [AlgebraicGeometry.IsSeparated p] (h : a ≫ p = b ≫ i) : IsIso (pullback.lift a b h) := by
   let t := pullback.lift a b h
   have ht : t ≫ pullback.fst p i = a := pullback.lift_fst _ _ _
-  have : IsOpenImmersion (t ≫ pullback.fst p i) := ht ▸ inferInstance
-  have : IsOpenImmersion t := IsOpenImmersion.of_comp t (pullback.fst p i)
-  have : IsProper (t ≫ pullback.snd p i) := by
-    change IsProper (pullback.lift a b h ≫ pullback.snd p i)
+  have : AlgebraicGeometry.IsOpenImmersion (t ≫ pullback.fst p i) := ht ▸ inferInstance
+  have : AlgebraicGeometry.IsOpenImmersion t := AlgebraicGeometry.IsOpenImmersion.of_comp t (pullback.fst p i)
+  have : AlgebraicGeometry.IsProper (t ≫ pullback.snd p i) := by
+    change AlgebraicGeometry.IsProper (pullback.lift a b h ≫ pullback.snd p i)
     rw [pullback.lift_snd]
     infer_instance
-  have : IsProper t := IsProper.of_comp t (pullback.snd p i)
-  have : IsDominant t := by
+  have : AlgebraicGeometry.IsProper t := AlgebraicGeometry.IsProper.of_comp t (pullback.snd p i)
+  have : AlgebraicGeometry.IsDominant t := by
     constructor
     rw [denseRange_iff_closure_range,
       (pullback.fst p i).isEmbedding.closure_eq_preimage_closure_image]
@@ -129,17 +131,18 @@ theorem isIso_pullbackLift_of_isProper_of_isDominant {V U : Scheme.{u}} (a : V �
       rw [← Set.range_comp, ← ht]
       rfl
     rw [he, a.denseRange.closure_range, Set.preimage_univ]
-  have : Surjective t := inferInstance
-  apply isIso_of_isOpenImmersion_of_opensRange_eq_top
+  have : AlgebraicGeometry.Surjective t := inferInstance
+  apply AlgebraicGeometry.isIso_of_isOpenImmersion_of_opensRange_eq_top
   ext x
   simp
 
 /-- **A proper morphism admitting a section over a dense open is surjective.** If
 `s : U ⟶ Y` satisfies `s ≫ π = U.ι` for a dense open `U` of `X`, then `π` is surjective. -/
-theorem surjective_of_isProper_of_dense_section (π : Y ⟶ X) [IsProper π] (U : X.Opens)
-    (s : U.toScheme ⟶ Y) (hπ : s ≫ π = U.ι) (hU : Dense (U : Set X)) : Surjective π := by
-  have : IsDominant (s ≫ π) := hπ ▸ Opens.isDominant_ι hU
-  have : IsDominant π := .of_comp s π
+theorem surjective_of_isProper_of_dense_section (π : Y ⟶ X) [AlgebraicGeometry.IsProper π] (U : X.Opens)
+    (s : U.toScheme ⟶ Y) (hπ : s ≫ π = U.ι) (hU : Dense (U : Set X)) : AlgebraicGeometry.Surjective π := by
+  have : AlgebraicGeometry.IsDominant (s ≫ π) := hπ ▸ AlgebraicGeometry.Opens.isDominant_ι hU
+  have : AlgebraicGeometry.IsDominant π := .of_comp s π
   infer_instance
 
 end AlgebraicGeometry
+end Stacks

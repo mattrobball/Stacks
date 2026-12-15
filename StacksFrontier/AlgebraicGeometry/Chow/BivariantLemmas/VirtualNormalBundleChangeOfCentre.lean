@@ -75,7 +75,7 @@ These are prerequisites of Stacks 0FEC and carry no `@[stacks]` attribute.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
 open Stacks.AlgebraicGeometry.ReflexiveModules AlgebraicGeometry.Scheme.Modules
-open Stacks.Immersion RingedSpaceModuleAdjunction Stacks.AlgebraicGeometry.RegularIdealSheaf
+open Stacks.Immersion _root_.Stacks.RingedSpaceModuleAdjunction Stacks.AlgebraicGeometry.RegularIdealSheaf
 open Stacks.AffineAlgebraEquivalence Stacks.SymAlgSheaf Stacks.RelativeSpec.AlgebraSheaf
 
 universe u
@@ -291,7 +291,7 @@ theorem normalConeChart_appLE_pushforwardAlgebraMap_normalConeChangeOfCentreOver
         ((((modulePullbackPushforwardAdjunction iZY.toLRSHom.toShHom).homEquiv _ _
           (Stacks.Immersion.immersionConormalSheafMap (iZY ≫ iY) iY iZY (𝟙 X)
             (Stacks.Immersion.toShHom_square (Category.comp_id _))) ≫
-        (pushforward iZY).map (Stacks.Conormal.conormalDegreeOneHom (iZY ≫ iY) ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforward iZY).map (Stacks.Conormal.conormalDegreeOneHom (iZY ≫ iY) ≫
           conormalDegreeOneIncl (iZY ≫ iY) ≫ underlyingModuleMap (pushforwardAlgebraIso
             (Stacks.Conormal.conormalAlgebraSheaf (iZY ≫ iY))).inv)).val.app
               (op (iY ⁻¹ᵁ U.val))).hom c) :=
@@ -309,7 +309,7 @@ theorem conormalDegreeOneIncl_comp_pushforwardAlgebraMap_normalConeChangeOfCentr
       (((modulePullbackPushforwardAdjunction iZY.toLRSHom.toShHom).homEquiv _ _
           (Stacks.Immersion.immersionConormalSheafMap (iZY ≫ iY) iY iZY (𝟙 X)
             (Stacks.Immersion.toShHom_square (Category.comp_id _))) ≫
-        (pushforward iZY).map (Stacks.Conormal.conormalDegreeOneHom (iZY ≫ iY) ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforward iZY).map (Stacks.Conormal.conormalDegreeOneHom (iZY ≫ iY) ≫
           conormalDegreeOneIncl (iZY ≫ iY) ≫ underlyingModuleMap (pushforwardAlgebraIso
             (Stacks.Conormal.conormalAlgebraSheaf (iZY ≫ iY))).inv)).val.app
               (op (iY ⁻¹ᵁ U.val))).hom c :=
@@ -339,7 +339,7 @@ theorem conormalDegreeOneIncl_comp_pushforwardAlgebraMap_normalConeChangeOfCentr
       (modulePullbackPushforwardAdjunction iZY.toLRSHom.toShHom).homEquiv _ _
           (Stacks.Immersion.immersionConormalSheafMap (iZY ≫ iY) iY iZY (𝟙 X)
             (Stacks.Immersion.toShHom_square (Category.comp_id _))) ≫
-        (pushforward iZY).map (Stacks.Conormal.conormalDegreeOneHom (iZY ≫ iY) ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforward iZY).map (Stacks.Conormal.conormalDegreeOneHom (iZY ≫ iY) ≫
           conormalDegreeOneIncl (iZY ≫ iY) ≫ underlyingModuleMap (pushforwardAlgebraIso
             (Stacks.Conormal.conormalAlgebraSheaf (iZY ≫ iY))).inv) := by
   refine sheafOfModules_hom_ext_of_isBasis _ _ (isBasis_preimage_affineOpens iY) fun U c => ?_
@@ -367,18 +367,18 @@ private theorem conormalDegreeOneSurjection_comp_incl_comp_inv {X Z : Scheme.{u}
 `Z`. -/
 theorem vectorBundleClassifyingMap_normalConeChangeOfCentreOver_comp
     (𝒩 : VirtualNormalBundle iY) :
-    vectorBundleClassifyingMap (dualSheaf 𝒩.bundle)
+    AlgebraicGeometry.Scheme.Modules.vectorBundleClassifyingMap (dualSheaf 𝒩.bundle)
         (normalConeChangeOfCentreOver iY iZY h ≫ (normalConeToNormalBundleOver iY ≫
-          vectorBundleMap Y 𝒩.conormalDegreeOneSurjection)) =
+          AlgebraicGeometry.Scheme.Modules.vectorBundleMap Y 𝒩.conormalDegreeOneSurjection)) =
       𝒩.surjection ≫ (modulePullbackPushforwardAdjunction iZY.toLRSHom.toShHom).homEquiv _ _
           (Stacks.Immersion.immersionConormalSheafMap (iZY ≫ iY) iY iZY (𝟙 X)
             (Stacks.Immersion.toShHom_square (Category.comp_id _))) ≫
-        (pushforward iZY).map (Stacks.Conormal.conormalDegreeOneHom (iZY ≫ iY) ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforward iZY).map (Stacks.Conormal.conormalDegreeOneHom (iZY ≫ iY) ≫
           conormalDegreeOneIncl (iZY ≫ iY) ≫ underlyingModuleMap (pushforwardAlgebraIso
             (Stacks.Conormal.conormalAlgebraSheaf (iZY ≫ iY))).inv) := by
-  have R0 := vectorBundleClassifyingMap_comp (dualSheaf 𝒩.bundle)
+  have R0 := AlgebraicGeometry.Scheme.Modules.vectorBundleClassifyingMap_comp (dualSheaf 𝒩.bundle)
     (normalConeChangeOfCentreOver iY iZY h)
-    (normalConeToNormalBundleOver iY ≫ vectorBundleMap Y 𝒩.conormalDegreeOneSurjection)
+    (normalConeToNormalBundleOver iY ≫ AlgebraicGeometry.Scheme.Modules.vectorBundleMap Y 𝒩.conormalDegreeOneSurjection)
   have R1 := vectorBundleClassifyingMap_normalConeEmbedding 𝒩
   refine R0.trans ((congrArg (· ≫ underlyingModuleMap
     (pushforwardAlgebraMap (normalConeChangeOfCentreOver iY iZY h))) R1).trans ?_)
@@ -394,22 +394,22 @@ section Classifying
 /-- The classifying map of `k ≫ 𝐕(f)`, from that of `k`. -/
 private theorem vectorBundleClassifyingMap_comp_vectorBundleMap_of_eq {S : Scheme.{u}}
     {F G : SheafOfModules.{u} S.ringCatSheaf} [F.IsQuasicoherent] [G.IsQuasicoherent]
-    (f : F ⟶ G) {T : Over S} (k : T ⟶ vectorBundleOver S (F := G))
+    (f : F ⟶ G) {T : Over S} (k : T ⟶ AlgebraicGeometry.Scheme.Modules.vectorBundleOver S (F := G))
     {c : G ⟶ underlyingModule (pushforwardAlgebra T.hom)}
-    (hk : vectorBundleClassifyingMap G k = c) :
-    vectorBundleClassifyingMap F (k ≫ vectorBundleMap S f) = f ≫ c :=
-  (vectorBundleClassifyingMap_comp_vectorBundleMap F f k).trans (congrArg (f ≫ ·) hk)
+    (hk : AlgebraicGeometry.Scheme.Modules.vectorBundleClassifyingMap G k = c) :
+    AlgebraicGeometry.Scheme.Modules.vectorBundleClassifyingMap F (k ≫ AlgebraicGeometry.Scheme.Modules.vectorBundleMap S f) = f ≫ c :=
+  (AlgebraicGeometry.Scheme.Modules.vectorBundleClassifyingMap_comp_vectorBundleMap F f k).trans (congrArg (f ≫ ·) hk)
 
 /-- The classifying map of `(Over.map g).map m ≫ (𝐕(g^*M) ⟶ 𝐕(M))`, from that of `m`. -/
 private theorem vectorBundleClassifyingMap_map_comp_vectorBundlePullbackProjection_of_eq
     {T S : Scheme.{u}} (g : T ⟶ S) (M : S.Modules) [M.IsQuasicoherent] {W : Over T}
-    (m : W ⟶ vectorBundleOver T (F := (Scheme.Modules.pullback g).obj M))
+    (m : W ⟶ AlgebraicGeometry.Scheme.Modules.vectorBundleOver T (F := (Scheme.Modules.pullback g).obj M))
     {c : (Scheme.Modules.pullback g).obj M ⟶ underlyingModule (pushforwardAlgebra W.hom)}
-    (hm : vectorBundleClassifyingMap ((Scheme.Modules.pullback g).obj M) m = c) :
-    vectorBundleClassifyingMap M ((Over.map g).map m ≫ vectorBundlePullbackProjection g M) =
-      (pullbackPushforwardAdjunction g).unit.app M ≫ (pushforward g).map c :=
-  (vectorBundleClassifyingMap_map_comp_vectorBundlePullbackProjection g M m).trans
-    (congrArg (fun t => (pullbackPushforwardAdjunction g).unit.app M ≫ (pushforward g).map t) hm)
+    (hm : AlgebraicGeometry.Scheme.Modules.vectorBundleClassifyingMap ((Scheme.Modules.pullback g).obj M) m = c) :
+    AlgebraicGeometry.Scheme.Modules.vectorBundleClassifyingMap M ((Over.map g).map m ≫ AlgebraicGeometry.Scheme.Modules.vectorBundlePullbackProjection g M) =
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).unit.app M ≫ (AlgebraicGeometry.Scheme.Modules.pushforward g).map c :=
+  (AlgebraicGeometry.Scheme.Modules.vectorBundleClassifyingMap_map_comp_vectorBundlePullbackProjection g M m).trans
+    (congrArg (fun t => (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).unit.app M ≫ (AlgebraicGeometry.Scheme.Modules.pushforward g).map t) hm)
 
 
 variable {X Y Z : Scheme.{u}} (iY : Y ⟶ X) [IsClosedImmersion iY] (iZY : Z ⟶ Y)
@@ -425,14 +425,14 @@ theorem vectorBundleClassifyingMap_map_comp_vectorBundlePullbackProjection_of_co
     (a : (Scheme.Modules.pullback iZY).obj E ⟶ dualSheaf N₁.bundle)
     (ha : a ≫ N₁.surjection = (Scheme.Modules.pullback iZY).map σY ≫
       immersionConormalSheafMap (iZY ≫ iY) iY iZY (𝟙 X) (toShHom_square (Category.comp_id _))) :
-    vectorBundleClassifyingMap E
+    AlgebraicGeometry.Scheme.Modules.vectorBundleClassifyingMap E
         ((Over.map iZY).map ((normalConeToNormalBundleOver (iZY ≫ iY) ≫
-          vectorBundleMap Z N₁.conormalDegreeOneSurjection) ≫ vectorBundleMap Z a) ≫
-          vectorBundlePullbackProjection iZY E) =
+          AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z N₁.conormalDegreeOneSurjection) ≫ AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z a) ≫
+          AlgebraicGeometry.Scheme.Modules.vectorBundlePullbackProjection iZY E) =
       σY ≫ (modulePullbackPushforwardAdjunction iZY.toLRSHom.toShHom).homEquiv _ _
           (immersionConormalSheafMap (iZY ≫ iY) iY iZY (𝟙 X)
             (toShHom_square (Category.comp_id _))) ≫
-        (pushforward iZY).map (Stacks.Conormal.conormalDegreeOneHom (iZY ≫ iY) ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforward iZY).map (Stacks.Conormal.conormalDegreeOneHom (iZY ≫ iY) ≫
           conormalDegreeOneIncl (iZY ≫ iY) ≫ underlyingModuleMap (pushforwardAlgebraIso
             (Stacks.Conormal.conormalAlgebraSheaf (iZY ≫ iY))).inv) := by
   have e0 := conormalDegreeOneSurjection_comp_incl_comp_inv N₁
@@ -450,11 +450,11 @@ theorem vectorBundleClassifyingMap_map_comp_vectorBundlePullbackProjection_of_co
             (Stacks.Conormal.conormalAlgebraSheaf (iZY ≫ iY))).inv)) ha).trans
         (Category.assoc _ _ _)))
   have s0 := vectorBundleClassifyingMap_comp_vectorBundleMap_of_eq a
-    (normalConeToNormalBundleOver (iZY ≫ iY) ≫ vectorBundleMap Z N₁.conormalDegreeOneSurjection)
+    (normalConeToNormalBundleOver (iZY ≫ iY) ≫ AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z N₁.conormalDegreeOneSurjection)
     (vectorBundleClassifyingMap_normalConeEmbedding N₁)
   have s1 := vectorBundleClassifyingMap_map_comp_vectorBundlePullbackProjection_of_eq iZY E
     ((normalConeToNormalBundleOver (iZY ≫ iY) ≫
-      vectorBundleMap Z N₁.conormalDegreeOneSurjection) ≫ vectorBundleMap Z a) s0
+      AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z N₁.conormalDegreeOneSurjection) ≫ AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z a) s0
   refine s1.trans ?_
   refine (pullbackPushforwardAdjunction_unit_comp_pushforward_map iZY _ _ _).trans ?_
   refine (congrArg ((modulePullbackPushforwardAdjunction iZY.toLRSHom.toShHom).homEquiv _ _)
@@ -536,7 +536,7 @@ theorem normalConeZeroSection_appLE_eq_zero (U : X.affineOpens)
         normalConeChart iY U := H.w.symm
   have hrange : q ''ᵁ ⊤ =
       (normalConeZeroSectionIdeal iY).subschemeι ⁻¹ᵁ (normalConeToX iY ⁻¹ᵁ U.val) := by
-    rw [Scheme.Hom.image_top_eq_opensRange, Proj.opensRange_eq_preimage_of_isPullback H,
+    rw [Scheme.Hom.image_top_eq_opensRange, AlgebraicGeometry.Proj.opensRange_eq_preimage_of_isPullback H,
       opensRange_normalConeChart]
   have e₁ : q ''ᵁ ⊤ ≤
       (normalConeZeroSectionIdeal iY).subschemeι ⁻¹ᵁ (normalConeToX iY ⁻¹ᵁ U.val) := hrange.le
@@ -637,13 +637,13 @@ closed immersion `ι : C_YX ⟶ N` is the zero section of `N = 𝐕(𝒩^∨)`: 
 `𝒩^∨ ⟶ 𝒞_{Y/X} ⟶ 𝒞_{Y/X,*} ⟶ o_* 𝒪_Y` kills the degree-one classes. -/
 theorem normalConeZeroSectionOver_comp_normalConeEmbedding (𝒩 : VirtualNormalBundle iY) :
     normalConeZeroSectionOver iY ≫ (normalConeToNormalBundleOver iY ≫
-        vectorBundleMap Y 𝒩.conormalDegreeOneSurjection) =
-      vectorBundleLiftZeroOver (dualSheaf 𝒩.bundle) := by
-  apply vectorBundle_hom_ext
-  refine (vectorBundleClassifyingMap_comp _ _ _).trans ?_
+        AlgebraicGeometry.Scheme.Modules.vectorBundleMap Y 𝒩.conormalDegreeOneSurjection) =
+      AlgebraicGeometry.Scheme.Modules.vectorBundleLiftZeroOver (dualSheaf 𝒩.bundle) := by
+  apply AlgebraicGeometry.Scheme.Modules.vectorBundle_hom_ext
+  refine (AlgebraicGeometry.Scheme.Modules.vectorBundleClassifyingMap_comp _ _ _).trans ?_
   refine (congrArg (· ≫ underlyingModuleMap (pushforwardAlgebraMap
     (normalConeZeroSectionOver iY))) (vectorBundleClassifyingMap_normalConeEmbedding 𝒩)).trans ?_
-  refine Eq.trans ?_ (vectorBundleClassifyingMap_vectorBundleLiftZeroOver _).symm
+  refine Eq.trans ?_ (AlgebraicGeometry.Scheme.Modules.vectorBundleClassifyingMap_vectorBundleLiftZeroOver _).symm
   rw [conormalDegreeOneSurjection_comp_incl_comp_inv]
   refine sheafOfModules_hom_ext_of_isBasis _ _ (isBasis_preimage_affineOpens iY) fun U s => ?_
   have key := conormalDegreeOneIncl_comp_pushforwardAlgebraMap_normalConeZeroSectionOver_app iY U
@@ -689,8 +689,8 @@ theorem regularNormalConeIso_hom :
 `C_YX ≅ 𝐕(𝒞_{Y/X}^∨∨)`. -/
 def normalConeCompMap : N₁.totalSpace ⟶ Stacks.Conormal.normalCone iY :=
   haveI := isQuasicoherent_dualSheaf_dualSheaf_conormalModule iY hreg
-  (vectorBundleMap Z a).left ≫
-    (vectorBundlePullbackProjection iZY (dualSheaf (dualSheaf (conormalModule iY)))).left ≫
+  (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z a).left ≫
+    (AlgebraicGeometry.Scheme.Modules.vectorBundlePullbackProjection iZY (dualSheaf (dualSheaf (conormalModule iY)))).left ≫
       (regularNormalConeIso iY hreg).inv
 
 include hreg in
@@ -704,13 +704,13 @@ theorem normalConeCompMap_toBase :
       (VirtualNormalBundle.ofIsRegularImmersion iY hreg).projection := by
     rw [Iso.inv_comp_eq, regularNormalConeIso_hom,
       VirtualNormalBundle.normalConeEmbedding_projection]
-  have h2 := Over.w (vectorBundlePullbackProjection iZY (dualSheaf (dualSheaf (conormalModule iY))))
-  have h3 := vectorBundleMap_left_comp Z a
+  have h2 := Over.w (AlgebraicGeometry.Scheme.Modules.vectorBundlePullbackProjection iZY (dualSheaf (dualSheaf (conormalModule iY))))
+  have h3 := AlgebraicGeometry.Scheme.Modules.vectorBundleMap_left_comp Z a
   refine (Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) ((Category.assoc _ _ _).trans
     (congrArg (_ ≫ ·) h1))).trans ?_)
-  change _ ≫ _ ≫ vectorBundleToBase Y _ = vectorBundleToBase Z _ ≫ iZY
+  change _ ≫ _ ≫ AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Y _ = AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Z _ ≫ iZY
   refine (congrArg (_ ≫ ·) h2).trans ?_
-  change _ ≫ vectorBundleToBase Z _ ≫ iZY = _
+  change _ ≫ AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Z _ ≫ iZY = _
   exact (Category.assoc _ _ _).symm.trans (congrArg (· ≫ iZY) h3)
 
 include hreg in
@@ -730,21 +730,21 @@ theorem normalConeEmbedding_comp_normalConeCompMap
     (VirtualNormalBundle.ofIsRegularImmersion iY hreg).surjection a ha
   have R := vectorBundleClassifyingMap_normalConeChangeOfCentreOver_comp iY iZY h
     (VirtualNormalBundle.ofIsRegularImmersion iY hreg)
-  have H := congrArg Over.Hom.left (vectorBundle_hom_ext _ (L.trans R.symm))
+  have H := congrArg Over.Hom.left (AlgebraicGeometry.Scheme.Modules.vectorBundle_hom_ext _ (L.trans R.symm))
   have H' : (Stacks.Conormal.normalConeToNormalBundle (iZY ≫ iY) ≫
-      (vectorBundleMap Z N₁.conormalDegreeOneSurjection).left) ≫ (vectorBundleMap Z a).left ≫
-        (vectorBundlePullbackProjection iZY
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z N₁.conormalDegreeOneSurjection).left) ≫ (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z a).left ≫
+        (AlgebraicGeometry.Scheme.Modules.vectorBundlePullbackProjection iZY
           (dualSheaf (VirtualNormalBundle.ofIsRegularImmersion iY hreg).bundle)).left =
       normalConeChangeOfCentreMap (iZY ≫ iY) iY h ≫
-        Stacks.Conormal.normalConeToNormalBundle iY ≫ (vectorBundleMap Y
+        Stacks.Conormal.normalConeToNormalBundle iY ≫ (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Y
           (VirtualNormalBundle.ofIsRegularImmersion iY hreg).conormalDegreeOneSurjection).left :=
     (Category.assoc _ _ _).symm.trans H
-  have e : ((vectorBundleMap Z a).left ≫ (vectorBundlePullbackProjection iZY
+  have e : ((AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z a).left ≫ (AlgebraicGeometry.Scheme.Modules.vectorBundlePullbackProjection iZY
       (dualSheaf (dualSheaf (conormalModule iY)))).left ≫ (regularNormalConeIso iY hreg).inv) ≫
         (regularNormalConeIso iY hreg).hom =
-      (vectorBundleMap Z a).left ≫ (vectorBundlePullbackProjection iZY
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z a).left ≫ (AlgebraicGeometry.Scheme.Modules.vectorBundlePullbackProjection iZY
         (dualSheaf (dualSheaf (conormalModule iY)))).left :=
-    (Category.assoc _ _ _).trans (congrArg ((vectorBundleMap Z a).left ≫ ·)
+    (Category.assoc _ _ _).trans (congrArg ((AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z a).left ≫ ·)
       ((Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) (Iso.inv_hom_id _)).trans
         (Category.comp_id _))))
   rw [← cancel_mono (regularNormalConeIso iY hreg).hom, normalConeCompMap]
@@ -757,12 +757,12 @@ include hreg in
 `C_YX ≅ 𝐕(𝒞_{Y/X}^∨∨)`. -/
 theorem normalConeZeroSection_comp_regularNormalConeIso_hom :
     normalConeZeroSection iY ≫ (regularNormalConeIso iY hreg).hom =
-      vectorBundleLiftZero
+      AlgebraicGeometry.Scheme.Modules.vectorBundleLiftZero
         (dualSheaf (VirtualNormalBundle.ofIsRegularImmersion iY hreg).bundle) := by
   have H : normalConeZeroSection iY ≫ Stacks.Conormal.normalConeToNormalBundle iY ≫
-      (vectorBundleMap Y
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Y
         (VirtualNormalBundle.ofIsRegularImmersion iY hreg).conormalDegreeOneSurjection).left =
-      vectorBundleLiftZero
+      AlgebraicGeometry.Scheme.Modules.vectorBundleLiftZero
         (dualSheaf (VirtualNormalBundle.ofIsRegularImmersion iY hreg).bundle) :=
     congrArg Over.Hom.left (normalConeZeroSectionOver_comp_normalConeEmbedding iY
       (VirtualNormalBundle.ofIsRegularImmersion iY hreg))
@@ -776,21 +776,21 @@ exact, the closed immersion `N' ⟶ N₁` of `b` is the base change of the zero 
 `o : Y ⟶ C_YX` along `Ψ : N₁ ⟶ C_YX`: `N' = N₁ ×_{Ψ, C_YX, o} Y`. -/
 theorem isPullback_normalConeCompMap_normalConeZeroSection {N' : VirtualNormalBundle iZY}
     (b : dualSheaf N₁.bundle ⟶ dualSheaf N'.bundle) (hab : IsShortExactSequenceOfModules a b) :
-    IsPullback (vectorBundleMap Z b).left (N'.projection ≫ iZY)
+    IsPullback (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z b).left (N'.projection ≫ iZY)
       (normalConeCompMap iY hreg iZY N₁ a) (normalConeZeroSection iY) := by
   have := isQuasicoherent_dualSheaf_dualSheaf_conormalModule iY hreg
   obtain ⟨w, hS⟩ := hab
-  have sq1 := isPullback_vectorBundleMap_of_shortExact a b w hS
-  have sq2 := isPullback_vectorBundleLiftZero_vectorBundlePullbackProjection iZY
+  have sq1 := AlgebraicGeometry.Scheme.Modules.isPullback_vectorBundleMap_of_shortExact a b w hS
+  have sq2 := AlgebraicGeometry.Scheme.Modules.isPullback_vectorBundleLiftZero_vectorBundlePullbackProjection iZY
     (dualSheaf (dualSheaf (conormalModule iY)))
   have h0 := normalConeZeroSection_comp_regularNormalConeIso_hom iY hreg
-  have hg : vectorBundleLiftZero (dualSheaf (dualSheaf (conormalModule iY))) ≫
+  have hg : AlgebraicGeometry.Scheme.Modules.vectorBundleLiftZero (dualSheaf (dualSheaf (conormalModule iY))) ≫
       (regularNormalConeIso iY hreg).inv = 𝟙 Y ≫ normalConeZeroSection iY :=
     (congrArg (· ≫ (regularNormalConeIso iY hreg).inv) h0).symm.trans
       ((Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) (Iso.hom_inv_id _)).trans
         ((Category.comp_id _).trans (Category.id_comp _).symm)))
   have sq := (sq1.paste_vert sq2).of_iso (Iso.refl _) (Iso.refl _) (Iso.refl _)
-    (regularNormalConeIso iY hreg).symm (fst' := (vectorBundleMap Z b).left)
+    (regularNormalConeIso iY hreg).symm (fst' := (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z b).left)
     (snd' := N'.projection ≫ iZY) (f' := normalConeCompMap iY hreg iZY N₁ a)
     (g' := normalConeZeroSection iY) (by simp) (by simp; rfl)
     ((Category.assoc _ _ _).trans (Category.id_comp _).symm) hg
@@ -800,7 +800,7 @@ include hreg in
 `N' ⟶ N₁ ⟶ C_YX` factors through the zero section. -/
 theorem vectorBundleMap_left_comp_normalConeCompMap {N' : VirtualNormalBundle iZY}
     (b : dualSheaf N₁.bundle ⟶ dualSheaf N'.bundle) (hab : IsShortExactSequenceOfModules a b) :
-    (vectorBundleMap Z b).left ≫ normalConeCompMap iY hreg iZY N₁ a =
+    (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z b).left ≫ normalConeCompMap iY hreg iZY N₁ a =
       N'.projection ≫ iZY ≫ normalConeZeroSection iY :=
   ((isPullback_normalConeCompMap_normalConeZeroSection iY hreg iZY N₁ a b hab).w).trans
     (Category.assoc _ _ _)
@@ -811,8 +811,8 @@ the zero section of `C_YX` is the ideal of the closed immersion `N' ⟶ N₁` of
 theorem comap_normalConeZeroSectionIdeal_normalConeCompMap {N' : VirtualNormalBundle iZY}
     (b : dualSheaf N₁.bundle ⟶ dualSheaf N'.bundle) (hab : IsShortExactSequenceOfModules a b) :
     (normalConeZeroSectionIdeal iY).comap (normalConeCompMap iY hreg iZY N₁ a) =
-      (vectorBundleMap Z b).left.ker := by
-  rw [ker_eq_comap_ker_of_isPullback
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z b).left.ker := by
+  rw [AlgebraicGeometry.ker_eq_comap_ker_of_isPullback
     (isPullback_normalConeCompMap_normalConeZeroSection iY hreg iZY N₁ a b hab),
     ker_normalConeZeroSection]
   rfl

@@ -46,11 +46,13 @@ statement below names both monoidal structures positionally; left to instance se
 elaborator would pick the ambient one on both sides and the statements would say nothing.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.MonoidalCategory
+open scoped _root_.CategoryTheory.MonoidalCategory
 
 universe v u
 
@@ -61,19 +63,19 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] {T T' : C ⥤ C ⥤ 
 identity functor is an equivalence: `CategoryTheory.Equivalence.inverseMonoidal` inverts a
 monoidal structure on the functor of an equivalence. -/
 @[instance_reducible]
-def reseatMonoidalSymm (e : curriedTensor C ≅ T) (ε : 𝟙_ C ≅ U) :
+def reseatMonoidalSymm (e : CategoryTheory.MonoidalCategory.curriedTensor C ≅ T) (ε : 𝟙_ C ≅ U) :
     @Functor.Monoidal C _ _ C _ (reseat e ε) (𝟭 C) :=
-  @Equivalence.inverseMonoidal C _ (reseat e ε) C _ _ (Equivalence.refl) (reseatMonoidal e ε)
+  @Equivalence.inverseMonoidal C _ (reseat e ε) C _ _ (CategoryTheory.Equivalence.refl) (reseatMonoidal e ε)
 
 /-- **An exact pairing for the base structure is an exact pairing for a re-seated one.** -/
 @[instance_reducible]
-def exactPairingReseat (e : curriedTensor C ≅ T) (ε : 𝟙_ C ≅ U) (X Y : C) [ExactPairing X Y] :
+def exactPairingReseat (e : CategoryTheory.MonoidalCategory.curriedTensor C ≅ T) (ε : 𝟙_ C ≅ U) (X Y : C) [ExactPairing X Y] :
     @ExactPairing C _ (reseat e ε) X Y :=
   @ExactPairing.map C C _ _ _ (reseat e ε) (𝟭 C) (reseatMonoidalSymm e ε) X Y inferInstance
 
 /-- **An exact pairing for a re-seated structure is an exact pairing for the base.** -/
 @[instance_reducible]
-def exactPairingOfReseat (e : curriedTensor C ≅ T) (ε : 𝟙_ C ≅ U) (X Y : C)
+def exactPairingOfReseat (e : CategoryTheory.MonoidalCategory.curriedTensor C ≅ T) (ε : 𝟙_ C ≅ U) (X Y : C)
     (p : @ExactPairing C _ (reseat e ε) X Y) : ExactPairing X Y :=
   @ExactPairing.map C C _ _ (reseat e ε) _ (𝟭 C) (reseatMonoidal e ε) X Y p
 
@@ -81,7 +83,7 @@ def exactPairingOfReseat (e : curriedTensor C ≅ T) (ε : 𝟙_ C ≅ U) (X Y :
 share the unit isomorphism `ε`, since an exact pairing is a statement about the unit object; they
 may re-seat onto any two tensor bifunctors. -/
 @[instance_reducible]
-def exactPairingReseatOfReseat (e : curriedTensor C ≅ T) (e' : curriedTensor C ≅ T')
+def exactPairingReseatOfReseat (e : CategoryTheory.MonoidalCategory.curriedTensor C ≅ T) (e' : CategoryTheory.MonoidalCategory.curriedTensor C ≅ T')
     (ε : 𝟙_ C ≅ U) (X Y : C) (p : @ExactPairing C _ (reseat e ε) X Y) :
     @ExactPairing C _ (reseat e' ε) X Y :=
   @exactPairingReseat C _ _ T' U e' ε X Y (exactPairingOfReseat e ε X Y p)
@@ -89,3 +91,4 @@ def exactPairingReseatOfReseat (e : curriedTensor C ≅ T) (e' : curriedTensor C
 end CategoryTheory.MonoidalCategory
 
 end
+end Stacks

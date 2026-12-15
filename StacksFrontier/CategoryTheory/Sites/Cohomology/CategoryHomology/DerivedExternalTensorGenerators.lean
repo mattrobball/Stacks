@@ -72,7 +72,7 @@ under `CategoryHomology`), which proves Stacks 08QB.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
-open CochainComplex.KFlatMonoidal CochainComplex.KFlatBifunctor
+open _root_.Stacks.CochainComplex.KFlatMonoidal _root_.Stacks.CochainComplex.KFlatBifunctor
 
 namespace Stacks.CategoryHomology
 

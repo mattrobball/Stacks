@@ -43,9 +43,10 @@ identity on sections: a section of `𝒪_𝒲` above `pr x` is a section of `�
 * [Stacks Project, Tag 06UM](https://stacks.math.columbia.edu/tag/06UM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w v' w'
 
@@ -83,7 +84,7 @@ restriction along `f` of the one of the target
 structure sheaf of the target, as a module over itself, to the structure sheaf of the source. -/
 theorem modulePullback_obj_unit {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
     (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p)
     (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology) :
     (modulePullback.{u, v, w, u, v', w'} B S hS p q hp hq f hf τ hτ).obj
@@ -100,8 +101,8 @@ section LocallyQuasicoherent
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (hE : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
   {𝒲 : Type (u + 1)} [Category.{u} 𝒲] {𝒬 : Type (u + 1)} [Category.{u} 𝒬]
-  (w : 𝒲 ⥤ BigFppfOver B S hS) (hw : w.IsFiberedInGroupoids)
-  (z : 𝒬 ⥤ BigFppfOver B S hS) (hz : z.IsFiberedInGroupoids)
+  (w : 𝒲 ⥤ BigFppfOver B S hS) (hw : (CategoryTheory.Functor.IsFiberedInGroupoids w))
+  (z : 𝒬 ⥤ BigFppfOver B S hS) (hz : (CategoryTheory.Functor.IsFiberedInGroupoids z))
   (pr : 𝒬 ⥤ 𝒲) (hpr : pr ⋙ w = z)
   (hincW : ∀ F : FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS w hw,
     IsLocallyQuasicoherentWithFlatBaseChange B E hE S hS w hw
@@ -144,3 +145,4 @@ end LocallyQuasicoherent
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

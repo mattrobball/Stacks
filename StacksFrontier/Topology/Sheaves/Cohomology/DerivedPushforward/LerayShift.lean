@@ -37,7 +37,7 @@ sections over `f⁻¹ ⊤` with derived global sections on `X` with restricted s
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.GlobalKunneth Stacks.Cohomology.DerivedGlobalCupProduct
 open Stacks.Cohomology.DerivedSectionsLeray
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
@@ -195,7 +195,7 @@ theorem lerayCohomologyIso_shift (K : DerivedCategory (SheafOfModules.{u} (struc
     e₁.symm
   dsimp only [lerayCohomologyIso, Iso.trans_hom, Functor.mapIso_hom, Iso.app_hom]
   refine (Category.assoc _ _ _).symm.trans ?_
-  refine (congrArg (· ≫ ((restrictGlobal f).mapDerivedCategoryHomologyFunctorIso n').hom.app
+  refine (congrArg (· ≫ ((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (restrictGlobal f) n')).hom.app
     ((baseSections X).obj K)) ((Category.assoc _ _ _).symm.trans
       ((congrArg (· ≫ (DerivedCategory.homologyFunctor _ n').map ((lerayRestrictIso f).hom.app K))
         e₁').trans e₂.symm))).trans ?_

@@ -75,13 +75,15 @@ immersion, and the sequence of the statement is isomorphic to it.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Independence of the ambient open -/
 
@@ -286,3 +288,4 @@ theorem conormalSequenceImmersion_exact :
 end Sequence
 
 end AlgebraicGeometry.Space
+end Stacks

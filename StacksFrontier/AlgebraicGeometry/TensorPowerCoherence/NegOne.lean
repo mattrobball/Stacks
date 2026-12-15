@@ -57,7 +57,7 @@ the negative exponent into the first slot, and the normalization in degree `(n, 
 what is left with one step of the integer iteration. -/
 theorem tensorPowerCoherence_mulIso_one_negOne
     (L : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO))
-    [_root_.AlgebraicGeometry.SheafOfModules.IsInvertible O hO L] :
+    [AlgebraicGeometry.SheafOfModules.IsInvertible O hO L] :
     (tensorPowerCoherence O hO L).mulIso 1 (-1) = tensorPowerMulIsoNegOne O hO L := by
   rw [(tensorPowerCoherence O hO L).mul_comm 1 (-1),
     (tensorPowerCoherence O hO L).mul_one_right (-1), tensorPowerMulIsoNegOne]
@@ -69,7 +69,7 @@ theorem tensorPowerCoherence_mulIso_one_negOne
 coherent multiplication of Tag 01CU. -/
 theorem sectionMulNegOne_eq_coherent
     (L : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf O hO))
-    [_root_.AlgebraicGeometry.SheafOfModules.IsInvertible O hO L] (U : Cᵒᵖ)
+    [AlgebraicGeometry.SheafOfModules.IsInvertible O hO L] (U : Cᵒᵖ)
     (s : L.val.obj U) (t : (tensorPower O hO L (-1)).val.obj U) :
     sectionMulNegOne O hO L U s t =
       (((tensorPowerCoherence O hO L).mulIso 1 (-1)).hom.val.app U).hom
@@ -83,7 +83,7 @@ theorem sectionMulNegOne_eq_coherent
 /-- The same at the global sections of an invertible sheaf of modules on a scheme, which is the
 shape Tag 0CDX's multiplication clause is stated in. -/
 theorem globalSectionsMulNegOne_eq_coherent {X : AlgebraicGeometry.Scheme.{w}} (L : X.Modules)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
+    [AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (s : Γ(L, ⊤))
     (t : (tensorPower X.presheaf X.ringCatSheaf.property L (-1)).val.obj (.op ⊤)) :
     globalSectionsMulNegOne L s t =

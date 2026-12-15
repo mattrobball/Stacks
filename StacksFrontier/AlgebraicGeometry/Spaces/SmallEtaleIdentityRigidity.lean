@@ -24,13 +24,15 @@ acts on `𝒪_X(Spec ℂ) = ℂ` by conjugation.
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A natural endomorphism of the identity of `Sh(X_étale)` which fixes `𝒪_X` is the
 identity.** -/
@@ -40,17 +42,18 @@ theorem smallEtale_identityEnd_eq_id (X : AlgebraicSpaces B S hS)
       (smallEtaleRingedTopos B S hS X).O) = 𝟙 _) :
     τ = 𝟙 _ := by
   have := smallEtaleTopology_subcanonical B S hS X
-  refine GrothendieckTopology.identityEnd_eq_id_of_generate _ τ
+  refine CategoryTheory.GrothendieckTopology.identityEnd_eq_id_of_generate _ τ
     (SmallEtale.affineChartPresieve B S hS X.obj)
     (SmallEtale.generate_affineChartPresieve_mem B S hS X.obj) fun U V g hV => ?_
-  have : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V) := hV
+  have : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V) := hV
   apply (SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).map_injective
   rw [CategoryTheory.Functor.map_id]
-  apply ext_of_isAffine
+  apply AlgebraicGeometry.ext_of_isAffine
   ext s
-  have h := GrothendieckTopology.identityEnd_app_apply _ τ
+  have h := CategoryTheory.GrothendieckTopology.identityEnd_app_apply _ τ
     ((smallEtaleRingedTopos B S hS X).forgetRing.obj (smallEtaleRingedTopos B S hS X).O) V s
   rw [hτ] at h
   exact h.symm
 
 end AlgebraicGeometry.Space
+end Stacks

@@ -41,7 +41,7 @@ open scoped TensorProduct
 
 namespace Stacks.EppTheorem
 
-open IsDiscreteValuationRing
+open _root_.IsDiscreteValuationRing
 
 -- `Algebra K₁ (L ⊗[K] K₁)` is not a global instance in Mathlib, since it would make the action of
 -- `L` on `L ⊗[K] L` ambiguous.
@@ -75,7 +75,7 @@ variable (A : Type uA) (B : Type uB) (K : Type uK) (L : Type uL) (K₁ : Type uK
     [IsDomain A] [IsDomain B] [IsDiscreteValuationRing A] [IsDiscreteValuationRing B]
     [Algebra A B] [Algebra A K] [Algebra A L] [Algebra B L] [Algebra K L]
     [Algebra K K₁] [Algebra A K₁]
-    [IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
+    [IsDiscreteValuationRing.IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
     [IsScalarTower A B L] [IsScalarTower A K L] [IsScalarTower A K K₁]
     [Module.Finite K K₁]
 
@@ -83,8 +83,8 @@ variable (A : Type uA) (B : Type uB) (K : Type uK) (L : Type uL) (K₁ : Type uK
 equivalence, respects the action of `B`: it sends `algebraMap B D.L₁ b` to
 `algebraMap B (reducedCompositum K L K₁) b`. -/
 theorem algebraMap_eL₁_base
-    (D : IntegralClosureBaseChange.{uA, uB, uK, uL, uK₁, w₁, w₂, w₃} A B K L K₁) (b : B) :
-    D.eL₁ (algebraMap B D.L₁ b) = algebraMap B (reducedCompositum K L K₁) b := by
+    (D : IsDiscreteValuationRing.IntegralClosureBaseChange.{uA, uB, uK, uL, uK₁, w₁, w₂, w₃} A B K L K₁) (b : B) :
+    D.eL₁ (algebraMap B D.L₁ b) = algebraMap B (IsDiscreteValuationRing.reducedCompositum K L K₁) b := by
   rw [IsScalarTower.algebraMap_apply B L D.L₁, D.eL₁_left]
   exact congrArg (Ideal.Quotient.mk (nilradical (L ⊗[K] K₁)))
     (IsScalarTower.algebraMap_apply B L (L ⊗[K] K₁) b).symm
@@ -92,35 +92,35 @@ theorem algebraMap_eL₁_base
 /-- If the base-change package `D` over `K₁` is a weak solution, then so is the canonical
 package `IsDiscreteValuationRing.canonicalBaseChange A B K L K₁`. -/
 theorem isWeakSolution_canonicalBaseChange_of_isWeakSolution
-    (D : IntegralClosureBaseChange.{uA, uB, uK, uL, uK₁, w₁, w₂, w₃} A B K L K₁)
+    (D : IsDiscreteValuationRing.IntegralClosureBaseChange.{uA, uB, uK, uL, uK₁, w₁, w₂, w₃} A B K L K₁)
     (hD : D.IsWeakSolution) :
-    (canonicalBaseChange A B K L K₁).IsWeakSolution := by
+    (IsDiscreteValuationRing.canonicalBaseChange A B K L K₁).IsWeakSolution := by
   classical
-  let : Algebra (integralClosure A K₁) (integralClosure B (reducedCompositum K L K₁)) :=
-    (integralClosureCompositumMap A B K L K₁).toAlgebra
+  let : Algebra (integralClosure A K₁) (integralClosure B (IsDiscreteValuationRing.reducedCompositum K L K₁)) :=
+    (IsDiscreteValuationRing.integralClosureCompositumMap A B K L K₁).toAlgebra
   have hsqB : ∀ b : B, D.eL₁.toRingEquiv (algebraMap B D.L₁ b)
-      = algebraMap B (reducedCompositum K L K₁) (RingEquiv.refl B b) :=
+      = algebraMap B (IsDiscreteValuationRing.reducedCompositum K L K₁) (RingEquiv.refl B b) :=
     algebraMap_eL₁_base A B K L K₁ D
   let eA : D.A₁ ≃+* integralClosure A K₁ :=
     (IsIntegralClosure.equiv A D.A₁ K₁ (integralClosure A K₁)).toRingEquiv
-  let eB : D.B₁ ≃+* integralClosure B (reducedCompositum K L K₁) :=
+  let eB : D.B₁ ≃+* integralClosure B (IsDiscreteValuationRing.reducedCompositum K L K₁) :=
     (IsIntegralClosure.equiv B D.B₁ D.L₁ (integralClosure B D.L₁)).toRingEquiv.trans
       (integralClosureRingEquivOfSquare (RingEquiv.refl B) D.eL₁.toRingEquiv hsqB)
   refine Stacks.DiscreteValuationRing.EppLevelInduction.isWeakSolution_of_ringEquiv_square D
-    (canonicalBaseChange A B K L K₁) eA eB ?_ hD
+    (IsDiscreteValuationRing.canonicalBaseChange A B K L K₁) eA eB ?_ hD
   intro x
-  change algebraMap (integralClosure A K₁) (integralClosure B (reducedCompositum K L K₁)) (eA x)
+  change algebraMap (integralClosure A K₁) (integralClosure B (IsDiscreteValuationRing.reducedCompositum K L K₁)) (eA x)
       = eB (algebraMap D.A₁ D.B₁ x)
   apply Subtype.ext
   have hleft : ∀ y : integralClosure A K₁,
-      ((algebraMap (integralClosure A K₁) (integralClosure B (reducedCompositum K L K₁)) y :
-          integralClosure B (reducedCompositum K L K₁)) : reducedCompositum K L K₁)
-        = algebraMap K₁ (reducedCompositum K L K₁) (y : K₁) := fun _ => rfl
+      ((algebraMap (integralClosure A K₁) (integralClosure B (IsDiscreteValuationRing.reducedCompositum K L K₁)) y :
+          integralClosure B (IsDiscreteValuationRing.reducedCompositum K L K₁)) : IsDiscreteValuationRing.reducedCompositum K L K₁)
+        = algebraMap K₁ (IsDiscreteValuationRing.reducedCompositum K L K₁) (y : K₁) := fun _ => rfl
   have hcoeA : ((eA x : integralClosure A K₁) : K₁) = algebraMap D.A₁ K₁ x :=
     IsIntegralClosure.algebraMap_equiv A D.A₁ K₁ (integralClosure A K₁) x
   rw [hleft, hcoeA]
   have hright : ((eB (algebraMap D.A₁ D.B₁ x) :
-        integralClosure B (reducedCompositum K L K₁)) : reducedCompositum K L K₁)
+        integralClosure B (IsDiscreteValuationRing.reducedCompositum K L K₁)) : IsDiscreteValuationRing.reducedCompositum K L K₁)
       = D.eL₁ (algebraMap D.B₁ D.L₁ (algebraMap D.A₁ D.B₁ x)) := by
     simp only [eB, RingEquiv.coe_trans, Function.comp_apply,
       integralClosureRingEquivOfSquare_coe]

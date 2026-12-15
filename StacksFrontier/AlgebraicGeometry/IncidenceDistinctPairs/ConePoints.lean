@@ -50,9 +50,10 @@ collinear triple and the point of the base.
 * [Stacks Project, Tag 0B1R](https://stacks.math.columbia.edu/tag/0B1R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -319,3 +320,4 @@ public theorem exists_mem_incidenceVariety [IsAlgClosed k] [Module.Finite k V] [
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

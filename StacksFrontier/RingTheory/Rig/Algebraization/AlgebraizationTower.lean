@@ -36,6 +36,7 @@ and algebraizes `B`.
   `I`-adic completion is `B`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
@@ -477,3 +478,4 @@ public theorem AlgebraizationTower.exists_algebraization
 end Rig
 
 end
+end Stacks

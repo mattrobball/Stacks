@@ -150,8 +150,8 @@ theorem homologyMap_map_eq_of_aug (Q : B ⥤ D) [Q.Additive] {Z : B} (J : Inject
     HomologicalComplex.homologyMap ((Q.mapHomologicalComplex (ComplexShape.up ℕ)).map g) n =
       HomologicalComplex.homologyMap ((Q.mapHomologicalComplex (ComplexShape.up ℕ)).map h) n :=
   have := hK
-  InjectiveResolution.homologyMap_mapHomologicalComplex_map_eq Q g h
-    (InjectiveResolution.ι_comp_ext g h w) n
+  CategoryTheory.InjectiveResolution.homologyMap_mapHomologicalComplex_map_eq Q g h
+    (CategoryTheory.InjectiveResolution.ι_comp_ext g h w) n
 
 section
 

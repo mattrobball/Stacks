@@ -67,9 +67,10 @@ every rewrite on it fails.  The wrappers state the localized spelling once.
 * [Stacks Project, Tag 06YS](https://stacks.math.columbia.edu/tag/06YS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open CochainComplex.DerivedExtensionScalars
 open StacksDraft.DerivedExtensionScalarsComp
 
@@ -441,3 +442,4 @@ end StacksDraft.DerivedRingIso
 end
 
 end
+end Stacks

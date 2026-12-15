@@ -148,13 +148,15 @@ are `AlgebraicGeometry.BigFppfOver.associatedModuleBasePullbackIso` and
 * [Stacks Project, Tag 00X2](https://stacks.math.columbia.edu/tag/00X2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### `f_small,Zar` in the opens presentation -/
 
@@ -173,8 +175,8 @@ No `stacks` attribute is attached: 070R part (2) for the small Zariski sites, wh
 `AlgebraicGeometry.smallZariskiRingedSiteHom`, over the presentation of the small Zariski site
 by the Zariski-local schemes over the base.  This is the same morphism of ringed sites in the
 presentation by the opens of the space, which is where the `𝒪_Y`-modules of Remark 03FH live. -/
-public def Scheme.Hom.zariskiRingedSiteHom {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    RingedSite.HomGeneral X.zariskiRingedSite Y.zariskiRingedSite where
+public def Scheme.Hom.zariskiRingedSiteHom {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
+    RingedSite.HomGeneral (zariskiRingedSite X) (zariskiRingedSite Y) where
   u := Opens.map f.base
   isMorphismOfSites := (StacksZariskiSite.isMorphismOfSites_opensMap f.base).toIsMorphismOfSites
   fsharp := ObjectProperty.homMk f.c
@@ -182,8 +184,8 @@ public def Scheme.Hom.zariskiRingedSiteHom {X Y : Scheme.{u}} (f : X ⟶ Y) :
 /-- The functor of sites underlying `f.zariskiRingedSiteHom` is the inverse image of opens
 `Opens.map f.base`. -/
 @[simp]
-public theorem Scheme.Hom.zariskiRingedSiteHom_u {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    f.zariskiRingedSiteHom.u = Opens.map f.base := rfl
+public theorem Scheme.Hom.zariskiRingedSiteHom_u {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
+    (zariskiRingedSiteHom f).u = Opens.map f.base := rfl
 
 /-- **`f_small,Zar^* = f^*`.**  The pullback of sheaves of modules along the morphism of ringed
 sites of the small Zariski sites in the opens presentation is pullback of `𝒪_Y`-modules along
@@ -192,14 +194,14 @@ the morphism of schemes.  It holds by `rfl`: the structure map of
 commutative rings, is `AlgebraicGeometry.Scheme.Hom.toRingCatSheafHom`, and both functors are
 `SheafOfModules.pullback` of it. -/
 public theorem Scheme.Hom.pullbackModulesGeneral_zariskiRingedSiteHom
-    {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    f.zariskiRingedSiteHom.pullbackModulesGeneral = Scheme.Modules.pullback f := rfl
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
+    (zariskiRingedSiteHom f).pullbackModulesGeneral = AlgebraicGeometry.Scheme.Modules.pullback f := rfl
 
 /-! ### Entries (20)–(24): `(Sch/X)_τ ⟶ Y_Zar` -/
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) {X Y : Scheme.{u}} (hX : B.Contains X) (f : X ⟶ Y)
+variable (B : BigFppfSite.{u}) {X Y : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (f : X ⟶ Y)
   (τ : SiteKind)
 
 /-- **Entries (20) to (24) of the Topologies, Section 03FE list as one morphism of ringed
@@ -224,8 +226,8 @@ No `stacks` attribute is attached: 070R for these five entries is registered on
 `AlgebraicGeometry.BigFppfSite.bigToSmallZariskiRingedSiteHom`, which is the same composite in
 the other presentation of the two small Zariski sites; see the module's implementation notes. -/
 public def bigToSmallZariskiOpensRingedSiteHom :
-    RingedSite.HomGeneral (baseRingedSite B X hX τ) Y.zariskiRingedSite :=
-  (baseToZariskiRingedSiteHom B X hX τ).comp f.zariskiRingedSiteHom
+    RingedSite.HomGeneral (baseRingedSite B X hX τ) (AlgebraicGeometry.Scheme.zariskiRingedSite Y) :=
+  (baseToZariskiRingedSiteHom B X hX τ).comp (AlgebraicGeometry.Scheme.Hom.zariskiRingedSiteHom f)
 
 /-- **Stacks 03FH, part (2), for the morphisms of ringed sites
 `f_sites : ((Sch/X)_τ, 𝒪_X) ⟶ (Y_Zar, 𝒪_Y)` of Remark 070R** — entries (20) to (24) of the list
@@ -261,10 +263,10 @@ carried by the chosen big fppf site, is
 `AlgebraicGeometry.BigFppfSite.associatedModuleBigToSmallZariskiRingedSiteHomPullbackIso`; this
 declaration states it for the pullback written out above and carries no `stacks` attribute. -/
 public def associatedModuleBigToSmallZariskiPullbackIso :
-    Scheme.Modules.pullback f ⋙ baseAssociatedModule B X hX τ ≅
+    AlgebraicGeometry.Scheme.Modules.pullback f ⋙ baseAssociatedModule B X hX τ ≅
       (bigToSmallZariskiOpensRingedSiteHom B hX f τ).pullbackModulesGeneral :=
   ((baseToZariskiRingedSiteHom B X hX τ).pullbackModulesGeneralCompIso
-    f.zariskiRingedSiteHom).symm
+    (AlgebraicGeometry.Scheme.Hom.zariskiRingedSiteHom f)).symm
 
 /-- **Stacks 03FH, part (2), at one module**, for the morphisms of ringed sites
 `f_sites : ((Sch/X)_τ, 𝒪_X) ⟶ (Y_Zar, 𝒪_Y)` of Remark 070R — entries (20) to (24) of the
@@ -276,7 +278,7 @@ carried by the chosen big fppf site, is
 `AlgebraicGeometry.BigFppfSite.associatedModuleBigToSmallZariskiRingedSiteHomPullbackIso`; this
 declaration states it for the pullback written out above and carries no `stacks` attribute. -/
 public def associatedModuleBigToSmallZariskiObjPullbackIso (𝓕 : Y.Modules) :
-    (baseAssociatedModule B X hX τ).obj ((Scheme.Modules.pullback f).obj 𝓕) ≅
+    (baseAssociatedModule B X hX τ).obj ((AlgebraicGeometry.Scheme.Modules.pullback f).obj 𝓕) ≅
       (bigToSmallZariskiOpensRingedSiteHom B hX f τ).pullbackModulesGeneral.obj 𝓕 :=
   (associatedModuleBigToSmallZariskiPullbackIso B hX f τ).app 𝓕
 
@@ -318,7 +320,7 @@ clause for `f_small` on the small étale sites — entry (25) —
 (Y_Zar, 𝒪_Y) of Stacks 070R — entry (26) of the Stacks 03FE list: (f^*𝓕)^a ≅ f_sites^*𝓕, \
 naturally in 𝓕, the 𝓕^a of the target being 𝓕 because the target is (Y_Zar, 𝒪_Y) itself"]
 public def associatedModuleSmallEtaleToSmallZariskiPullbackIso :
-    Scheme.Modules.pullback (SmallEtale.schemeHom B a) ⋙
+    AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom B a) ⋙
         SmallEtale.associatedModule B X.obj X.property ≅
       (smallEtaleToSmallZariskiRingedSiteHom B a).pullbackModulesGeneral :=
   SmallEtale.associatedModuleBaseChangeIso B a ≪≫
@@ -333,7 +335,7 @@ public def associatedModuleSmallEtaleToSmallZariskiPullbackIso :
 (X_étale, 𝒪_X) → (Y_Zar, 𝒪_Y) of Stacks 070R — entry (26) of the Stacks 03FE list"]
 public def associatedModuleSmallEtaleToSmallZariskiObjPullbackIso (𝓕 : Y.obj.Modules) :
     (SmallEtale.associatedModule B X.obj X.property).obj
-        ((Scheme.Modules.pullback (SmallEtale.schemeHom B a)).obj 𝓕) ≅
+        ((AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom B a)).obj 𝓕) ≅
       (smallEtaleToSmallZariskiRingedSiteHom B a).pullbackModulesGeneral.obj 𝓕 :=
   (associatedModuleSmallEtaleToSmallZariskiPullbackIso B a).app 𝓕
 
@@ -342,3 +344,4 @@ end SmallEtale
 end AlgebraicGeometry
 
 end
+end Stacks

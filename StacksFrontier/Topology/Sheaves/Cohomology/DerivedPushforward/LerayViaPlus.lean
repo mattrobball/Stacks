@@ -68,7 +68,7 @@ category, then the unit of `RΓ(V, -)`, then derived sections of the unit of `Rf
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 namespace Stacks.Cohomology.DerivedSectionsLeray
@@ -149,18 +149,18 @@ bounded below model on one side — where [Stacks, Tag 01XK] and [Stacks, Tag 08
 through the Leray comparison on the other. -/
 theorem boundedDerivedSectionsIso_comp_lerayComparison :
     Functor.whiskerRight
-          (Functor.rightDerivedFunctorPlusComp (modulePushforward f) (sectionsOverOpen Y V))
+          (CategoryTheory.Functor.rightDerivedFunctorPlusComp (modulePushforward f) (sectionsOverOpen Y V))
           DerivedCategory.Plus.ι ≫
         Functor.whiskerLeft (modulePushforward f).rightDerivedFunctorPlus
-            (Functor.boundedDerivedIso (sectionsOverOpen Y V) (derivedSectionsOverOpen Y V)
+            (CategoryTheory.Functor.boundedDerivedIso (sectionsOverOpen Y V) (derivedSectionsOverOpen Y V)
               (derivedSectionsOverOpenUnit Y V) (exists_quasiIso_isKInjective Y)).hom ≫
           Functor.whiskerRight (boundedDerivedPushforwardIso f).hom
             (derivedSectionsOverOpen Y V) =
-      (Functor.boundedDerivedIso (modulePushforward f ⋙ sectionsOverOpen Y V)
+      (CategoryTheory.Functor.boundedDerivedIso (modulePushforward f ⋙ sectionsOverOpen Y V)
             (derivedPreimageSections f V) (derivedPreimageSectionsUnit f V)
             (exists_quasiIso_isKInjective X)).hom ≫
         Functor.whiskerLeft DerivedCategory.Plus.ι (lerayComparison f V) :=
-  Functor.boundedDerivedIso_hom_comp_rightDerivedFunctorPlusComp (modulePushforward f)
+  CategoryTheory.Functor.boundedDerivedIso_hom_comp_rightDerivedFunctorPlusComp (modulePushforward f)
     (sectionsOverOpen Y V) (derivedPushforward f) (derivedPushforwardUnit f)
     (derivedSectionsOverOpen Y V) (derivedSectionsOverOpenUnit Y V)
     (derivedPreimageSections f V) (derivedPreimageSectionsUnit f V)
@@ -173,13 +173,13 @@ is the form a consumer rewrites with. -/
 theorem boundedDerivedSectionsIso_app_comp_lerayComparison
     (K : DerivedCategory.Plus (SheafOfModules.{u} (structureSheafRing X))) :
     DerivedCategory.Plus.ι.map
-          ((Functor.rightDerivedFunctorPlusComp (modulePushforward f)
+          ((CategoryTheory.Functor.rightDerivedFunctorPlusComp (modulePushforward f)
             (sectionsOverOpen Y V)).app K) ≫
-        (Functor.boundedDerivedIso (sectionsOverOpen Y V) (derivedSectionsOverOpen Y V)
+        (CategoryTheory.Functor.boundedDerivedIso (sectionsOverOpen Y V) (derivedSectionsOverOpen Y V)
               (derivedSectionsOverOpenUnit Y V) (exists_quasiIso_isKInjective Y)).hom.app
             ((modulePushforward f).rightDerivedFunctorPlus.obj K) ≫
           (derivedSectionsOverOpen Y V).map ((boundedDerivedPushforwardIso f).hom.app K) =
-      (Functor.boundedDerivedIso (modulePushforward f ⋙ sectionsOverOpen Y V)
+      (CategoryTheory.Functor.boundedDerivedIso (modulePushforward f ⋙ sectionsOverOpen Y V)
               (derivedPreimageSections f V) (derivedPreimageSectionsUnit f V)
               (exists_quasiIso_isKInjective X)).hom.app K ≫
         (lerayComparison f V).app (DerivedCategory.Plus.ι.obj K) := by

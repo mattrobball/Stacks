@@ -206,148 +206,148 @@ namespace AlgebraicGeometry.Space
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- A model of the small étale site of `F` whose objects lie in the universe `u` of the
 schemes, where the small étale site itself has objects in `Type (u + 1)`. -/
-abbrev SmallEtaleModel : Type u := SmallModel.{u} (SmallEtale B S hS F)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.SmallEtaleModel : Type u := SmallModel.{u} (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)
 
 /-- The equivalence between the model and the small étale site of `F`. -/
-noncomputable def smallEtaleModelEquivalence :
-    SmallEtaleModel B S hS F ≌ SmallEtale B S hS F where
-  functor := (equivSmallModel.{u} (SmallEtale B S hS F)).inverse
-  inverse := (equivSmallModel.{u} (SmallEtale B S hS F)).functor
-  unitIso := (equivSmallModel.{u} (SmallEtale B S hS F)).counitIso.symm
-  counitIso := (equivSmallModel.{u} (SmallEtale B S hS F)).unitIso.symm
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence :
+    Stacks.AlgebraicGeometry.Space.SmallEtaleModel B S hS F ≌ Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F where
+  functor := (equivSmallModel.{u} (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)).inverse
+  inverse := (equivSmallModel.{u} (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)).functor
+  unitIso := (equivSmallModel.{u} (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)).counitIso.symm
+  counitIso := (equivSmallModel.{u} (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)).unitIso.symm
   functor_unitIso_comp _ := by simp
 
 /-- The topology on the model induced from the small étale topology of `F`. -/
-noncomputable abbrev smallEtaleModelTopology : GrothendieckTopology (SmallEtaleModel B S hS F) :=
-  GrothendieckTopology.smallModelTopology (SmallEtale.topology B S hS F)
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology : GrothendieckTopology (Stacks.AlgebraicGeometry.Space.SmallEtaleModel B S hS F) :=
+  Stacks.CategoryTheory.GrothendieckTopology.smallModelTopology (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F)
 
 /-- The functor of the model equivalence is continuous for the model topology and the small
 étale topology. -/
-instance smallEtaleModelEquivalence_functor_isContinuous :
-    (smallEtaleModelEquivalence B S hS F).functor.IsContinuous
-      (smallEtaleModelTopology B S hS F) (SmallEtale.topology B S hS F) :=
-  inferInstanceAs ((equivSmallModel.{u} (SmallEtale B S hS F)).inverse.IsContinuous _ _)
+instance _root_.Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence_functor_isContinuous :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS F).functor.IsContinuous
+      (Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS F) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F) :=
+  inferInstanceAs ((equivSmallModel.{u} (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)).inverse.IsContinuous _ _)
 
 /-- The inverse of the model equivalence is continuous for the small étale topology and the
 model topology. -/
-instance smallEtaleModelEquivalence_inverse_isContinuous :
-    (smallEtaleModelEquivalence B S hS F).inverse.IsContinuous
-      (SmallEtale.topology B S hS F) (smallEtaleModelTopology B S hS F) :=
-  inferInstanceAs ((equivSmallModel.{u} (SmallEtale B S hS F)).functor.IsContinuous _ _)
+instance _root_.Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence_inverse_isContinuous :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS F).inverse.IsContinuous
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F) (Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS F) :=
+  inferInstanceAs ((equivSmallModel.{u} (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)).functor.IsContinuous _ _)
 
 /-- The continuity of the model equivalence, restated for the topology of
 `AlgebraicGeometry.Space.smallEtaleRingedSite`. -/
-theorem smallEtaleRingedSite_functor_isContinuous (hF : IsAlgebraicSpace B S hS F) :
-    (smallEtaleModelEquivalence B S hS F).functor.IsContinuous
-      (smallEtaleModelTopology B S hS F) (smallEtaleRingedSite B S hS F hF).J := by
-  change (smallEtaleModelEquivalence B S hS F).functor.IsContinuous
-    (smallEtaleModelTopology B S hS F) (SmallEtale.topology B S hS F)
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_functor_isContinuous (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F) :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS F).functor.IsContinuous
+      (Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS F) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J := by
+  change (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS F).functor.IsContinuous
+    (Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS F) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F)
   infer_instance
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_functor_isContinuous
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_functor_isContinuous
 
 /-- The continuity of the inverse of the model equivalence, restated for the topology of
 `AlgebraicGeometry.Space.smallEtaleRingedSite`. -/
-theorem smallEtaleRingedSite_inverse_isContinuous (hF : IsAlgebraicSpace B S hS F) :
-    (smallEtaleModelEquivalence B S hS F).inverse.IsContinuous
-      (smallEtaleRingedSite B S hS F hF).J (smallEtaleModelTopology B S hS F) := by
-  change (smallEtaleModelEquivalence B S hS F).inverse.IsContinuous
-    (SmallEtale.topology B S hS F) (smallEtaleModelTopology B S hS F)
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_inverse_isContinuous (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F) :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS F).inverse.IsContinuous
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J (Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS F) := by
+  change (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS F).inverse.IsContinuous
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F) (Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS F)
   infer_instance
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_inverse_isContinuous
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_inverse_isContinuous
 
 /-- The inverse of the model equivalence exhibits the small étale site as a dense subsite of
 its model. -/
-instance smallEtaleModelEquivalence_inverse_isDenseSubsite :
-    (smallEtaleModelEquivalence B S hS F).inverse.IsDenseSubsite
-      (SmallEtale.topology B S hS F) (smallEtaleModelTopology B S hS F) :=
-  inferInstanceAs ((equivSmallModel.{u} (SmallEtale B S hS F)).functor.IsDenseSubsite _ _)
+instance _root_.Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence_inverse_isDenseSubsite :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS F).inverse.IsDenseSubsite
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F) (Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS F) :=
+  inferInstanceAs ((equivSmallModel.{u} (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)).functor.IsDenseSubsite _ _)
 
 /-- The equi-universe model of the small étale ringed site of the algebraic space `F`: the
 model site with the direct image of the structure sheaf, an `AlgebraicGeometry.RingedSite` whose
 objects, morphisms and sections all lie in `Type u`. -/
-noncomputable def smallEtaleModelRingedSite (hF : IsAlgebraicSpace B S hS F) :
-    RingedSite.{u, u, u} where
-  C := SmallEtaleModel B S hS F
-  J := smallEtaleModelTopology B S hS F
-  O := GrothendieckTopology.smallModelStructureSheaf (SmallEtale.topology B S hS F)
-    (structureSheaf B S hS F hF)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F) :
+    Stacks.AlgebraicGeometry.RingedSite.{u, u, u} where
+  C := Stacks.AlgebraicGeometry.Space.SmallEtaleModel B S hS F
+  J := Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS F
+  O := Stacks.CategoryTheory.GrothendieckTopology.smallModelStructureSheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F)
+    (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS F hF)
 
 /-- The continuity of the model equivalence, restated for the topology of
 `AlgebraicGeometry.Space.smallEtaleModelRingedSite`. -/
-theorem smallEtaleModelRingedSite_functor_isContinuous (hF : IsAlgebraicSpace B S hS F) :
-    (smallEtaleModelEquivalence B S hS F).functor.IsContinuous
-      (smallEtaleModelRingedSite B S hS F hF).J (smallEtaleRingedSite B S hS F hF).J := by
-  change (smallEtaleModelEquivalence B S hS F).functor.IsContinuous
-    (smallEtaleModelTopology B S hS F) (SmallEtale.topology B S hS F)
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite_functor_isContinuous (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F) :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS F).functor.IsContinuous
+      (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS F hF).J (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J := by
+  change (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS F).functor.IsContinuous
+    (Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS F) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F)
   infer_instance
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleModelRingedSite_functor_isContinuous
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite_functor_isContinuous
 
 /-- The continuity of the inverse of the model equivalence, restated for the topology of
 `AlgebraicGeometry.Space.smallEtaleModelRingedSite`. -/
-theorem smallEtaleModelRingedSite_inverse_isContinuous (hF : IsAlgebraicSpace B S hS F) :
-    (smallEtaleModelEquivalence B S hS F).inverse.IsContinuous
-      (smallEtaleRingedSite B S hS F hF).J (smallEtaleModelRingedSite B S hS F hF).J := by
-  change (smallEtaleModelEquivalence B S hS F).inverse.IsContinuous
-    (SmallEtale.topology B S hS F) (smallEtaleModelTopology B S hS F)
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite_inverse_isContinuous (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F) :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS F).inverse.IsContinuous
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS F hF).J := by
+  change (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS F).inverse.IsContinuous
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F) (Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS F)
   infer_instance
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleModelRingedSite_inverse_isContinuous
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite_inverse_isContinuous
 
 /-- The sheaf of rings of the model is, on the nose, the transport of the sheaf of rings of the
 small étale ringed site. -/
-theorem ringSheaf_smallEtaleModelRingedSite (hF : IsAlgebraicSpace B S hS F) :
-    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleModelRingedSite B S hS F hF).O) =
+theorem _root_.Stacks.AlgebraicGeometry.Space.ringSheaf_smallEtaleModelRingedSite (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F) :
+    (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS F hF).O) =
       Stacks.SheafOfModules.reindexRing
-        (smallEtaleModelTopology B S hS F) (smallEtaleModelEquivalence B S hS F)
-        (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O) :=
+        (Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS F) (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS F)
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O) :=
   rfl
 
 /-- The `𝒪_F`-modules of an algebraic space are equivalent to the sheaves of modules on the
 equi-universe model of its small étale ringed site. -/
-noncomputable def modulesEquivModelModules (hF : IsAlgebraicSpace B S hS F) :
-    Modules.{u, u} B S hS F hF ≌
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.modulesEquivModelModules (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F) :
+    Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF ≌
       SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleModelRingedSite B S hS F hF).O) :=
-  Stacks.SheafOfModules.reindexEquivalence (smallEtaleModelEquivalence B S hS F)
-    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS F hF).O) :=
+  Stacks.SheafOfModules.reindexEquivalence (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS F)
+    (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)
 
 /-- `Hom_F(G, -)` commutes with colimits of a given shape as soon as its transport to the
 equi-universe model does. -/
-theorem preservesColimitsOfShape_coyoneda_of_model (hF : IsAlgebraicSpace B S hS F)
-    (G : Modules.{u, u} B S hS F hF) (K : Type u) [Category.{u} K]
+theorem _root_.Stacks.AlgebraicGeometry.Space.preservesColimitsOfShape_coyoneda_of_model (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
+    (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) (K : Type u) [Category.{u} K]
     [PreservesColimitsOfShape K
-      (coyoneda.obj (Opposite.op ((modulesEquivModelModules B S hS F hF).functor.obj G)))] :
+      (coyoneda.obj (Opposite.op ((Stacks.AlgebraicGeometry.Space.modulesEquivModelModules B S hS F hF).functor.obj G)))] :
     PreservesColimitsOfShape K (coyoneda.obj (Opposite.op G)) :=
   Stacks.SheafOfModules.SiteTransport.preservesColimitsOfShape_coyoneda_of_equivalence.{u + 1, u,
-    u + 1, u + 1, u} (modulesEquivModelModules B S hS F hF) G K
+    u + 1, u + 1, u} (Stacks.AlgebraicGeometry.Space.modulesEquivModelModules B S hS F hF) G K
 
 /-- If the transport of `G` to the equi-universe model is of finite presentation, and the model
 site carries a set of sheaves as in Stacks 0GMR part (4), then `Hom_F(G, -)` commutes with
 filtered colimits of `𝒪_F`-modules. -/
-theorem preservesColimitsOfShape_coyoneda_of_isFinitePresentation_model
-    (hF : IsAlgebraicSpace B S hS F) (G : Modules.{u, u} B S hS F hF)
-    (hG : ((modulesEquivModelModules B S hS F hF).functor.obj G).IsFinitePresentation)
+theorem _root_.Stacks.AlgebraicGeometry.Space.preservesColimitsOfShape_coyoneda_of_isFinitePresentation_model
+    (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F) (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)
+    (hG : ((Stacks.AlgebraicGeometry.Space.modulesEquivModelModules B S hS F hF).functor.obj G).IsFinitePresentation)
     (K : Type u) [Category.{u} K] [IsFiltered K]
-    (hX : ∃ T : Set (Sheaf (smallEtaleModelRingedSite B S hS F hF).J (Type u)),
-      (∀ H : Sheaf (smallEtaleModelRingedSite B S hS F hF).J (Type u),
+    (hX : ∃ T : Set (Sheaf (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS F hF).J (Type u)),
+      (∀ H : Sheaf (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS F hF).J (Type u),
           Sheaf.IsLocallySurjective (terminal.from H) →
             ∃ L ∈ T, Nonempty (L ⟶ H) ∧ Sheaf.IsLocallySurjective (terminal.from L)) ∧
-        ∀ L ∈ T, Sheaf.IsQuasiCompact (L ⨯ L)) :
+        ∀ L ∈ T, Stacks.CategoryTheory.Sheaf.IsQuasiCompact (L ⨯ L)) :
     PreservesColimitsOfShape K (coyoneda.obj (Opposite.op G)) :=
   have _ := hG
   have _ : PreservesColimitsOfShape K (coyoneda.obj
-      (Opposite.op ((modulesEquivModelModules B S hS F hF).functor.obj G))) :=
+      (Opposite.op ((Stacks.AlgebraicGeometry.Space.modulesEquivModelModules B S hS F hF).functor.obj G))) :=
     Stacks.SheafOfModules.InternalHom.coyoneda_preservesColimitsOfShape_of_isFinitePresentation
-      (smallEtaleModelRingedSite B S hS F hF) _ K hX
-  preservesColimitsOfShape_coyoneda_of_model B S hS F hF G K
+      (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS F hF) _ K hX
+  Stacks.AlgebraicGeometry.Space.preservesColimitsOfShape_coyoneda_of_model B S hS F hF G K
 
 end AlgebraicGeometry.Space
 

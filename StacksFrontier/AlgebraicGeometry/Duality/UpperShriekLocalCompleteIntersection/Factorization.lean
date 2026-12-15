@@ -15,7 +15,7 @@ every compactification `j` of `f` and `K ∈ D⁺_QCoh(𝒪_Y)`, `f^!K ≅ a_i(L
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -25,19 +25,19 @@ universe u
 
 namespace Stacks.Duality
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
   {W P : Scheme.{u}} (i : X.left ⟶ W) (u : W ⟶ P) (g : P ⟶ Y.left) [IsClosedImmersion i]
   [IsOpenImmersion u] [IsProper g] (hf : i ≫ u ≫ g = f.left)
 
 namespace ClosedOpenProperFactorization
 
 /-- `P` as an object of `FTS S`. -/
-abbrev properFTS : FTS S := FTS.mk (g ≫ Y.hom)
+abbrev properFTS : AlgebraicGeometry.FTS S := AlgebraicGeometry.FTS.mk (g ≫ Y.hom)
 
 /-- `W` as an object of `FTS S`. -/
-abbrev openFTS : FTS S :=
-  haveI : IsNoetherian P := isNoetherian_of_isProper g
-  FTS.mk (u ≫ g ≫ Y.hom)
+abbrev openFTS : AlgebraicGeometry.FTS S :=
+  haveI : AlgebraicGeometry.IsNoetherian P := isNoetherian_of_isProper g
+  AlgebraicGeometry.FTS.mk (u ≫ g ≫ Y.hom)
 
 /-- `g` as a morphism of `FTS S`. -/
 abbrev properHom : properFTS g ⟶ Y := MorphismProperty.Over.homMk g rfl
@@ -59,11 +59,11 @@ theorem closedHom_comp_openHom : closedHom f i u g hf ≫ openHom u g = f := by
   exact hf
 
 /-- The compactification `W ⊆ P` of `u ≫ g`. -/
-def openCompactification : CompactificationOf (Over.mk (openHom u g).left) :=
+def openCompactification : AlgebraicGeometry.CompactificationOf (Over.mk (openHom u g).left) :=
   ⟨StructuredArrow.mk (Y := Over.mk g) (Over.homMk u rfl),
     ⟨inferInstanceAs (IsOpenImmersion u), inferInstanceAs (IsProper g)⟩⟩
 
-variable (j : CompactificationOf (Over.mk f.left))
+variable (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
 
 /-- **`f^! ≅ i^! ∘ (u ≫ g)^!` on `D⁺_QCoh`**, for any compactification `j` of `f`, with `i` and
 `u ≫ g` compactified by `X` itself and by `W ⊆ P`. -/
@@ -79,7 +79,7 @@ def upperShriekPlusIso :
 /-- **`f^!K ≅ a_i(Lu^*(a_g(K)))`** for `K ∈ D⁺_QCoh(𝒪_Y)` and any compactification `j` of `f`. -/
 def upperShriekObjIso (K : quasiCoherentDerivedCategory Y.left)
     (hK : DerivedCategoryB.IsBoundedBelow K.obj) :
-    haveI : IsNoetherian P := isNoetherian_of_isProper g
+    haveI : AlgebraicGeometry.IsNoetherian P := isNoetherian_of_isProper g
     haveI : CompactSpace W := QuasiCompact.compactSpace_of_compactSpace u
     haveI : QuasiSeparatedSpace W := u.isOpenEmbedding.quasiSeparatedSpace
     (upperShriek f j).obj K ≅
@@ -87,7 +87,7 @@ def upperShriekObjIso (K : quasiCoherentDerivedCategory Y.left)
         ((quasiCoherentDerivedPullback' u).obj
           ((twistedInverseImage g
             (isQuasicoherent_homology_derivedPushforward_of_qcqs g)).obj K)) :=
-  haveI : IsNoetherian P := isNoetherian_of_isProper g
+  haveI : AlgebraicGeometry.IsNoetherian P := isNoetherian_of_isProper g
   haveI : CompactSpace W := QuasiCompact.compactSpace_of_compactSpace u
   haveI : QuasiSeparatedSpace W := u.isOpenEmbedding.quasiSeparatedSpace
   haveI : IsProper (closedHom f i u g hf).left := inferInstanceAs (IsProper i)

@@ -68,15 +68,15 @@ namespace AlgebraicGeometry.CompactificationOf
 /-- **The compactification given by a factorization through a proper morphism**: an open
 immersion `ι : X ⟶ P` followed by a proper morphism `π : P ⟶ B` whose composite is `h`. -/
 @[sga "4 XVII 3.2.5"]
-def ofFactorization {X B : Scheme.{u}} {h : X ⟶ B} (P : Scheme.{u}) (ι : X ⟶ P) (π : P ⟶ B)
-    [IsOpenImmersion ι] [IsProper π] (w : ι ≫ π = h) : CompactificationOf (Over.mk h) :=
+def _root_.Stacks.AlgebraicGeometry.CompactificationOf.ofFactorization {X B : Scheme.{u}} {h : X ⟶ B} (P : Scheme.{u}) (ι : X ⟶ P) (π : P ⟶ B)
+    [IsOpenImmersion ι] [IsProper π] (w : ι ≫ π = h) : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk h) :=
   ⟨StructuredArrow.mk (Y := Over.mk π) (Over.homMk ι w), ⟨inferInstanceAs (IsOpenImmersion ι),
     inferInstanceAs (IsProper π)⟩⟩
 
 /-- A compactification factors its structure morphism. -/
-theorem immersion_comp_toBase' {S : Scheme.{u}} {X : Over S} (j : CompactificationOf X) :
+theorem _root_.Stacks.AlgebraicGeometry.CompactificationOf.immersion_comp_toBase' {S : Scheme.{u}} {X : Over S} (j : Stacks.AlgebraicGeometry.CompactificationOf X) :
     j.immersion ≫ j.toBase = X.hom := by
-  simp [CompactificationOf.immersion, CompactificationOf.toBase]
+  simp [Stacks.AlgebraicGeometry.CompactificationOf.immersion, Stacks.AlgebraicGeometry.CompactificationOf.toBase]
 
 end AlgebraicGeometry.CompactificationOf
 
@@ -87,16 +87,16 @@ theorem apply_eq {A B C : Scheme.{u}} {a : A ⟶ B} {b : B ⟶ C} {c : A ⟶ C} 
     (x : A) : b (a x) = c x := by
   rw [← Scheme.Hom.comp_apply, e]
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y Z : FTS S} (f : X ⟶ Y) (g : Y ⟶ Z)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y Z : AlgebraicGeometry.FTS S} (f : X ⟶ Y) (g : Y ⟶ Z)
 
 /-- **The choices made in the proof of [Stacks, Tag 0ATX]**: a compactification `i : Y ⟶ Ȳ` of
 `Y` over `Z`, and a compactification `X ⟶ X̄` of `X` over `Ȳ`, where `X` lies over `Ȳ` through
 `f` followed by `i`. -/
 structure CompositionData where
   /-- The compactification `Y ⟶ Ȳ ⟶ Z` of `g`. -/
-  base : CompactificationOf (Over.mk g.left)
+  base : AlgebraicGeometry.CompactificationOf (Over.mk g.left)
   /-- The compactification `X ⟶ X̄ ⟶ Ȳ` of `f ≫ i`. -/
-  top : CompactificationOf (Over.mk (f.left ≫ base.immersion))
+  top : AlgebraicGeometry.CompactificationOf (Over.mk (f.left ≫ base.immersion))
 
 namespace CompositionData
 
@@ -114,8 +114,8 @@ theorem base_immersion_comp_toBase : D.base.immersion ≫ D.base.toBase = g.left
   D.base.immersion_comp_toBase'
 
 /-- **The compactification `X ⟶ X̄ ⟶ Ȳ ⟶ Z` of `f ≫ g`** determined by a choice. -/
-def outer : CompactificationOf (Over.mk (f ≫ g).left) :=
-  CompactificationOf.ofFactorization D.top.space D.top.immersion
+def outer : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g).left) :=
+  AlgebraicGeometry.CompactificationOf.ofFactorization D.top.space D.top.immersion
     (D.top.toBase ≫ D.base.toBase) (by
       rw [← Category.assoc, top_immersion_comp_toBase, Category.assoc,
         base_immersion_comp_toBase]
@@ -151,7 +151,7 @@ theorem topImm_comp_toBase : D.topImm ≫ D.top.toBase = f.left ≫ D.baseImm :=
   D.top_immersion_comp_toBase
 
 /-- The inverse image `U = X̄ ×_Ȳ Y` of `Y` in `X̄`. -/
-abbrev innerSpace : Scheme.{u} := pullback D.top.toBase D.baseImm
+abbrev innerSpace : Scheme.{u} := Limits.pullback D.top.toBase D.baseImm
 
 /-- The open immersion `U ⟶ X̄`. -/
 abbrev innerFst : D.innerSpace ⟶ D.top.space := pullback.fst _ _
@@ -188,8 +188,8 @@ theorem isPullback_innerFst :
   IsPullback.of_hasPullback _ _
 
 /-- **The compactification `X ⟶ U ⟶ Y` of `f`** determined by a choice. -/
-def inner : CompactificationOf (Over.mk f.left) :=
-  CompactificationOf.ofFactorization D.innerSpace D.innerImmersion D.innerSnd
+def inner : AlgebraicGeometry.CompactificationOf (Over.mk f.left) :=
+  AlgebraicGeometry.CompactificationOf.ofFactorization D.innerSpace D.innerImmersion D.innerSnd
     D.innerImmersion_snd
 
 omit [AlgebraicGeometry.IsNoetherian S] in
@@ -215,7 +215,7 @@ structure Hom (D₁ D₂ : CompositionData f g) where
   /-- The morphism `X̄₁ ⟶ X̄₂`. -/
   top : D₁.top.space ⟶ D₂.top.space
   immersion_comp_top : D₁.top.immersion ≫ top = D₂.top.immersion
-  top_comp_toBase : top ≫ D₂.top.toBase = D₁.top.toBase ≫ CompactificationOf.Hom.map base
+  top_comp_toBase : top ≫ D₂.top.toBase = D₁.top.toBase ≫ AlgebraicGeometry.CompactificationOf.Hom.map base
 
 namespace Hom
 
@@ -228,18 +228,18 @@ def outerHom : D₁.outer ⟶ D₂.outer :=
   ObjectProperty.homMk (StructuredArrow.homMk
     (Over.homMk φ.top (by
       change φ.top ≫ D₂.top.toBase ≫ D₂.base.toBase = D₁.top.toBase ≫ D₁.base.toBase
-      rw [φ.top_comp_toBase_assoc, CompactificationOf.homMap_comp_toBase]))
+      rw [φ.top_comp_toBase_assoc, AlgebraicGeometry.CompactificationOf.homMap_comp_toBase]))
     (Over.OverMorphism.ext φ.immersion_comp_top))
 
 omit [AlgebraicGeometry.IsNoetherian S] in
 /-- The underlying morphism of `φ.outerHom` is `X̄₁ ⟶ X̄₂`. -/
-@[simp] theorem outerHom_map : CompactificationOf.Hom.map φ.outerHom = φ.top := rfl
+@[simp] theorem outerHom_map : AlgebraicGeometry.CompactificationOf.Hom.map φ.outerHom = φ.top := rfl
 
 /-- The morphism `U₁ ⟶ U₂` induced on the inverse images of `Y`. -/
 def innerMap : D₁.innerSpace ⟶ D₂.innerSpace :=
-  pullback.map _ _ _ _ φ.top (𝟙 Y.left) (CompactificationOf.Hom.map φ.base)
+  pullback.map _ _ _ _ φ.top (𝟙 Y.left) (AlgebraicGeometry.CompactificationOf.Hom.map φ.base)
     φ.top_comp_toBase.symm
-    (by simp [baseImm, CompactificationOf.immersion_comp_homMap])
+    (by simp [baseImm, AlgebraicGeometry.CompactificationOf.immersion_comp_homMap])
 
 omit [AlgebraicGeometry.IsNoetherian S] in
 /-- `U₁ ⟶ U₂` lies over `X̄₁ ⟶ X̄₂`. -/
@@ -268,13 +268,13 @@ def innerHom : D₁.inner ⟶ D₂.inner :=
 
 omit [AlgebraicGeometry.IsNoetherian S] in
 /-- The underlying morphism of `φ.innerHom` is `U₁ ⟶ U₂`. -/
-@[simp] theorem innerHom_map : CompactificationOf.Hom.map φ.innerHom = φ.innerMap := rfl
+@[simp] theorem innerHom_map : AlgebraicGeometry.CompactificationOf.Hom.map φ.innerHom = φ.innerMap := rfl
 
 omit [AlgebraicGeometry.IsNoetherian S] in
 /-- **The square of the morphisms `U₁ ⟶ U₂` and `X̄₁ ⟶ X̄₂` is cartesian** when the morphism of
 compactifications of `Y` preserves the interior: `U₁` is the inverse image of `Y` in `X̄₁`, and
 the inverse image of `Y` under `Ȳ₁ ⟶ Ȳ₂` is `Y`. -/
-theorem isPullback_innerMap (hb : CompactificationOf.PreservesInterior φ.base) :
+theorem isPullback_innerMap (hb : AlgebraicGeometry.CompactificationOf.PreservesInterior φ.base) :
     IsPullback φ.innerMap D₁.innerFst D₂.innerFst φ.top := by
   refine IsOpenImmersion.isPullback φ.innerMap D₁.innerFst D₂.innerFst φ.top
     φ.innerMap_fst.symm ?_
@@ -282,7 +282,7 @@ theorem isPullback_innerMap (hb : CompactificationOf.PreservesInterior φ.base) 
   simp only [Scheme.Hom.coe_opensRange, Scheme.Hom.coe_preimage]
   rw [Scheme.Pullback.range_fst, Scheme.Pullback.range_fst, ← Set.preimage_comp]
   have h : (D₂.top.toBase ∘ φ.top : D₁.top.space → _) =
-      CompactificationOf.Hom.map φ.base ∘ D₁.top.toBase := by
+      AlgebraicGeometry.CompactificationOf.Hom.map φ.base ∘ D₁.top.toBase := by
     funext x
     exact (apply_eq φ.top_comp_toBase x).trans (apply_eq rfl x).symm
   rw [h, Set.preimage_comp]
@@ -292,9 +292,9 @@ omit [AlgebraicGeometry.IsNoetherian S] in
 /-- **A morphism of choices whose morphism of ambient schemes of `X` preserves the interior
 induces an interior-preserving morphism on the inverse images of `Y`.** -/
 theorem preservesInterior_innerHom
-    (ho : CompactificationOf.PreservesInterior φ.outerHom) :
-    CompactificationOf.PreservesInterior φ.innerHom := by
-  unfold CompactificationOf.PreservesInterior at ho ⊢
+    (ho : AlgebraicGeometry.CompactificationOf.PreservesInterior φ.outerHom) :
+    AlgebraicGeometry.CompactificationOf.PreservesInterior φ.innerHom := by
+  unfold AlgebraicGeometry.CompactificationOf.PreservesInterior at ho ⊢
   simp only [outerHom_map, outer_immersion] at ho
   change (φ.innerMap : D₁.innerSpace → D₂.innerSpace) ⁻¹' Set.range D₂.innerImmersion =
     Set.range D₁.innerImmersion
@@ -315,7 +315,7 @@ does and the morphism of ambient schemes of `X`, as a morphism of compactificati
 does. The morphism on the inverse images of `Y` then preserves the interior too,
 `Stacks.Duality.CompositionData.Hom.preservesInterior_innerHom`. -/
 def PreservesInterior : Prop :=
-  CompactificationOf.PreservesInterior φ.base ∧ CompactificationOf.PreservesInterior φ.outerHom
+  AlgebraicGeometry.CompactificationOf.PreservesInterior φ.base ∧ AlgebraicGeometry.CompactificationOf.PreservesInterior φ.outerHom
 
 end Hom
 
@@ -326,32 +326,32 @@ section Dominate
 variable (D₁ D₂ : CompositionData f g)
 
 /-- The common refinement with dense interior of the two compactifications of `Y`. -/
-abbrev domBase : CompactificationOf (Over.mk g.left) :=
-  CategoryOfCompactifications.commonRefinement (compactificationSituation g D₁.base) D₁.base
+abbrev domBase : AlgebraicGeometry.CompactificationOf (Over.mk g.left) :=
+  AlgebraicGeometry.CategoryOfCompactifications.commonRefinement (compactificationSituation g D₁.base) D₁.base
     D₂.base
 
 /-- Its projection to the first compactification of `Y`. -/
 abbrev domBaseFst : domBase D₁ D₂ ⟶ D₁.base :=
-  CategoryOfCompactifications.commonRefinementFst (compactificationSituation g D₁.base) D₁.base
+  AlgebraicGeometry.CategoryOfCompactifications.commonRefinementFst (compactificationSituation g D₁.base) D₁.base
     D₂.base
 
 /-- Its projection to the second compactification of `Y`. -/
 abbrev domBaseSnd : domBase D₁ D₂ ⟶ D₂.base :=
-  CategoryOfCompactifications.commonRefinementSnd (compactificationSituation g D₁.base) D₁.base
+  AlgebraicGeometry.CategoryOfCompactifications.commonRefinementSnd (compactificationSituation g D₁.base) D₁.base
     D₂.base
 
 /-- The base change of the first compactification of `X` to the common refinement. -/
 abbrev domP₁ : Scheme.{u} :=
-  pullback D₁.top.toBase (CompactificationOf.Hom.map (domBaseFst D₁ D₂))
+  Limits.pullback D₁.top.toBase (AlgebraicGeometry.CompactificationOf.Hom.map (domBaseFst D₁ D₂))
 
 /-- The base change of the second compactification of `X` to the common refinement. -/
 abbrev domP₂ : Scheme.{u} :=
-  pullback D₂.top.toBase (CompactificationOf.Hom.map (domBaseSnd D₁ D₂))
+  Limits.pullback D₂.top.toBase (AlgebraicGeometry.CompactificationOf.Hom.map (domBaseSnd D₁ D₂))
 
 /-- The fibre product of the two base changes over the common refinement; it is proper over it. -/
 abbrev domP : Scheme.{u} :=
-  pullback (pullback.snd D₁.top.toBase (CompactificationOf.Hom.map (domBaseFst D₁ D₂)))
-    (pullback.snd D₂.top.toBase (CompactificationOf.Hom.map (domBaseSnd D₁ D₂)))
+  Limits.pullback (pullback.snd D₁.top.toBase (AlgebraicGeometry.CompactificationOf.Hom.map (domBaseFst D₁ D₂)))
+    (pullback.snd D₂.top.toBase (AlgebraicGeometry.CompactificationOf.Hom.map (domBaseSnd D₁ D₂)))
 
 /-- The structure morphism of `domP` to the common refinement. -/
 abbrev domProj : domP D₁ D₂ ⟶ (domBase D₁ D₂).space :=
@@ -361,9 +361,9 @@ abbrev domProj : domP D₁ D₂ ⟶ (domBase D₁ D₂).space :=
 def domMap : X.left ⟶ domP D₁ D₂ :=
   pullback.lift
     (pullback.lift D₁.top.immersion (f.left ≫ (domBase D₁ D₂).immersion) (by
-      rw [top_immersion_comp_toBase, Category.assoc, CompactificationOf.immersion_comp_homMap]))
+      rw [top_immersion_comp_toBase, Category.assoc, AlgebraicGeometry.CompactificationOf.immersion_comp_homMap]))
     (pullback.lift D₂.top.immersion (f.left ≫ (domBase D₁ D₂).immersion) (by
-      rw [top_immersion_comp_toBase, Category.assoc, CompactificationOf.immersion_comp_homMap]))
+      rw [top_immersion_comp_toBase, Category.assoc, AlgebraicGeometry.CompactificationOf.immersion_comp_homMap]))
     ((pullback.lift_snd _ _ _).trans (pullback.lift_snd _ _ _).symm)
 
 /-- The first component of `X ⟶ domP` is the first compactification of `X`. -/
@@ -396,12 +396,12 @@ instance : QuasiCompact (domMap D₁ D₂) := quasiCompact_of_compactSpace _
 
 /-- `X` is open in its scheme-theoretic closure in `domP`. -/
 instance : IsOpenImmersion (domMap D₁ D₂).toImage :=
-  isOpenImmersion_toImage _ (Or.inl inferInstance)
+  AlgebraicGeometry.isOpenImmersion_toImage _ (Or.inl inferInstance)
 
 /-- **The dominating compactification of `X` over the common refinement**: the scheme-theoretic
 closure of `X` in `domP`. -/
-def domTop : CompactificationOf (Over.mk (f.left ≫ (domBase D₁ D₂).immersion)) :=
-  CompactificationOf.ofFactorization (domMap D₁ D₂).image (domMap D₁ D₂).toImage
+def domTop : AlgebraicGeometry.CompactificationOf (Over.mk (f.left ≫ (domBase D₁ D₂).immersion)) :=
+  AlgebraicGeometry.CompactificationOf.ofFactorization (domMap D₁ D₂).image (domMap D₁ D₂).toImage
     ((domMap D₁ D₂).imageι ≫ domProj D₁ D₂) (by
       rw [← Category.assoc, Scheme.Hom.toImage_imageι, domMap_proj])
 
@@ -420,7 +420,7 @@ def domFst : Hom (dom D₁ D₂) D₁ where
   top_comp_toBase := by
     have h : ((domMap D₁ D₂).imageι ≫ pullback.fst _ _ ≫ pullback.fst _ _) ≫ D₁.top.toBase =
         ((domMap D₁ D₂).imageι ≫ domProj D₁ D₂) ≫
-          CompactificationOf.Hom.map (domBaseFst D₁ D₂) := by
+          AlgebraicGeometry.CompactificationOf.Hom.map (domBaseFst D₁ D₂) := by
       simp only [domProj, Category.assoc]
       rw [pullback.condition (f := D₁.top.toBase)]
     exact h
@@ -437,23 +437,23 @@ def domSnd : Hom (dom D₁ D₂) D₂ where
   top_comp_toBase := by
     have h : ((domMap D₁ D₂).imageι ≫ pullback.snd _ _ ≫ pullback.fst _ _) ≫ D₂.top.toBase =
         ((domMap D₁ D₂).imageι ≫ domProj D₁ D₂) ≫
-          CompactificationOf.Hom.map (domBaseSnd D₁ D₂) := by
+          AlgebraicGeometry.CompactificationOf.Hom.map (domBaseSnd D₁ D₂) := by
       simp only [domProj, Category.assoc, pullback.condition]
     exact h
 
 /-- The compactification of `X` in the dominating choice has dense interior. -/
 theorem denseRange_dom : DenseRange (dom D₁ D₂).top.immersion.base :=
-  (isDominant_toImage (domMap D₁ D₂) (Or.inl inferInstance)).denseRange
+  (AlgebraicGeometry.isDominant_toImage (domMap D₁ D₂) (Or.inl inferInstance)).denseRange
 
 /-- The compactification of `Y` in the dominating choice has dense interior. -/
-theorem hasDenseInterior_dom : HasDenseInterior (Over.mk g.left) (dom D₁ D₂).base :=
-  CategoryOfCompactifications.hasDenseInterior_commonRefinement _ _ _
+theorem hasDenseInterior_dom : AlgebraicGeometry.HasDenseInterior (Over.mk g.left) (dom D₁ D₂).base :=
+  AlgebraicGeometry.CategoryOfCompactifications.hasDenseInterior_commonRefinement _ _ _
 
 /-- A morphism out of the dominating choice preserves the interiors. -/
 theorem Hom.preservesInterior_of_dom {D : CompositionData f g} (φ : Hom (dom D₁ D₂) D) :
     φ.PreservesInterior :=
   ⟨preservesInterior_of_dense g (hasDenseInterior_dom D₁ D₂) _,
-    CompactificationOf.preservesInterior_of_denseRange _ (denseRange_dom D₁ D₂)⟩
+    AlgebraicGeometry.CompactificationOf.preservesInterior_of_denseRange _ (denseRange_dom D₁ D₂)⟩
 
 /-- **Two choices are dominated by a third**, through interior-preserving morphisms of choices
 out of a choice whose compactifications have dense interior. This is the reduction step of the
@@ -471,16 +471,16 @@ end Dominate
 
 section OfCompactifications
 
-variable (jfg : CompactificationOf (Over.mk (f ≫ g).left))
-  (jg : CompactificationOf (Over.mk g.left))
+variable (jfg : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g).left))
+  (jg : AlgebraicGeometry.CompactificationOf (Over.mk g.left))
 
 include jfg in
 /-- **A compactification of `X` over the compactification `Ȳ` of `Y`**, given compactifications of
 `f ≫ g` and of `g`: [Stacks, Tag 0A9Z], applied to `X ⟶ Ȳ ⟶ Z` with `X` compactifiable over `Z`
 through the given compactification of `f ≫ g`. -/
-theorem exists_top : Nonempty (CompactificationOf (Over.mk (f.left ≫ jg.immersion))) := by
-  obtain ⟨j, -⟩ := exists_quasiCompact_compactification_over (f.left ≫ jg.immersion) jg.toBase
-    ⟨CompactificationOf.ofFactorization jfg.space jfg.immersion jfg.toBase (by
+theorem exists_top : Nonempty (AlgebraicGeometry.CompactificationOf (Over.mk (f.left ≫ jg.immersion))) := by
+  obtain ⟨j, -⟩ := AlgebraicGeometry.exists_quasiCompact_compactification_over (f.left ≫ jg.immersion) jg.toBase
+    ⟨AlgebraicGeometry.CompactificationOf.ofFactorization jfg.space jfg.immersion jfg.toBase (by
         rw [jfg.immersion_comp_toBase', Category.assoc, jg.immersion_comp_toBase']
         rfl),
       inferInstance⟩

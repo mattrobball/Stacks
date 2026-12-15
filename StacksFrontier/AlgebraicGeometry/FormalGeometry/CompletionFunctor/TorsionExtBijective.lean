@@ -140,7 +140,7 @@ end Splitting
 
 section Instances
 
-variable (X : Scheme.{u}) [IsNoetherian X] (I : X.IdealSheafData)
+variable (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
 
 /-- The completion functor preserves finite limits, being exact (Stacks 0881). -/
 public instance completionFunctor_preservesFiniteLimits :
@@ -162,7 +162,7 @@ end Instances
 
 section Torsion
 
-variable {X : Scheme.{u}} [IsNoetherian X] {I : X.IdealSheafData}
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {I : X.IdealSheafData}
 
 omit [AlgebraicGeometry.IsNoetherian X] in
 /-- Uniform annihilation of a coherent adic system transports along an isomorphism. -/
@@ -216,7 +216,7 @@ public theorem isPowerAnnihilated_coherentKernel (a : F ⟶ G)
   exact ⟨n, idealPowerMultiple_eq_bot_of_iso I
     (PreservesKernel.iso (ObjectProperty.ι
       (fun M : _root_.SheafOfModules.{u} X.ringCatSheaf =>
-        _root_.SheafOfModules.IsCoherent M)) a) n hn⟩
+        Root.SheafOfModules.IsCoherent M)) a) n hn⟩
 
 omit [AlgebraicGeometry.IsNoetherian X] in
 /-- The cokernel of a morphism of coherent modules, taken in the category of coherent modules, is
@@ -228,7 +228,7 @@ public theorem isPowerAnnihilated_coherentCokernel (a : F ⟶ G)
   exact ⟨n, idealPowerMultiple_eq_bot_of_iso I
     (PreservesCokernel.iso (ObjectProperty.ι
       (fun M : _root_.SheafOfModules.{u} X.ringCatSheaf =>
-        _root_.SheafOfModules.IsCoherent M)) a) n hn⟩
+        Root.SheafOfModules.IsCoherent M)) a) n hn⟩
 
 /-- **Completion reflects vanishing of power-annihilated coherent modules.** -/
 public theorem isZero_of_isZero_completionFunctor_obj
@@ -298,7 +298,7 @@ end Torsion
 
 section Ext
 
-variable {X : Scheme.{u}} [IsNoetherian X] {I : X.IdealSheafData}
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {I : X.IdealSheafData}
   (F G : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
 
 /-- The comparison map sends the class of a short exact sequence to the class of its completion. -/
@@ -320,7 +320,7 @@ public theorem completionFunctor_mapExt_injective_of_isPowerAnnihilated
       (completionFunctor X I).mapExtAddHom F G 1 x = 0 → x = 0 := by
     intro x hx
     obtain ⟨E, i, p, w, hS, hxS⟩ :=
-      (Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
+      (CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
         (AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf) F G).1 x
     have hT := hS.map_of_exact (completionFunctor X I)
     have hTzero : hT.extClass = 0 :=
@@ -359,7 +359,7 @@ public theorem completionFunctor_mapExt_surjective_of_isPowerAnnihilated
     Function.Surjective ((completionFunctor X I).mapExtAddHom F G 1) := by
   intro ξ
   obtain ⟨E, i, p, w, hS, hξ⟩ :=
-    (Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
+    (CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
       (Stacks.Coherent.CoherentAdicSystems I)
       ((completionFunctor X I).obj F) ((completionFunctor X I).obj G)).1 ξ
   have : Mono i := hS.mono_f
@@ -427,7 +427,7 @@ public theorem completionFunctor_mapExt_surjective_of_isPowerAnnihilated
     have hM := hT.map_of_exact (completionFunctor X I)
     refine (mapExtAddHom_extClass_eq I hT).trans (Eq.trans ?_ hξ)
     exact
-      ((Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
+      ((CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
         (Stacks.Coherent.CoherentAdicSystems I) ((completionFunctor X I).obj F)
         ((completionFunctor X I).obj G)).2.1 _ _ ((completionFunctor X I).map a)
         ((completionFunctor X I).map p') _ i p w hM hS).2 ⟨β, hia, hmap_p.symm⟩
@@ -495,7 +495,7 @@ public theorem completionFunctor_mapExt_surjective_of_isPowerAnnihilated
       rw [hpa, ← Category.assoc, β.inv_hom_id, Category.id_comp]
     refine (mapExtAddHom_extClass_eq I hT).trans (Eq.trans ?_ hξ)
     exact
-      ((Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
+      ((CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
         (Stacks.Coherent.CoherentAdicSystems I) ((completionFunctor X I).obj F)
         ((completionFunctor X I).obj G)).2.1 _ _ ((completionFunctor X I).map i')
         ((completionFunctor X I).map a) _ i p w hM hS).2
@@ -529,7 +529,7 @@ Both comparison maps are the ones induced by the completion functor, and both ar
 of abelian groups for formal reasons — the functor is additive — so their bijectivity is the
 whole of the source's assertion that they are isomorphisms. -/
 @[stacks 0EHP]
-public theorem essImage_and_bijective_of_isPowerAnnihilated (X : Scheme.{u}) [IsNoetherian X]
+public theorem essImage_and_bijective_of_isPowerAnnihilated (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) :
     (∀ S : Stacks.Coherent.CoherentAdicSystems I, IsSystemPowerAnnihilated I S.obj →
         (completionFunctor X I).essImage S) ∧

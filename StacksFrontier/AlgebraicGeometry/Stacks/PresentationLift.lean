@@ -80,9 +80,10 @@ point is exactly an isomorphism between them.
 * [Stacks Project, Tag 045G](https://stacks.math.columbia.edu/tag/045G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace CategoryTheory
 
@@ -92,7 +93,7 @@ universe u
 an isomorphism of their values in the fibre of the target over `U`: the 2-Yoneda evaluation functor
 of **Stacks 004B** is full and faithful. -/
 noncomputable def Functor.TwoYoneda.basedIsoOfEvaluationIso {C : Type (u + 1)} [Category.{u} C]
-    {D : Type (u + 1)} [Category.{u} D] (p : D ⥤ C) (hp : p.IsFiberedInGroupoids) (U : C)
+    {D : Type (u + 1)} [Category.{u} D] (p : D ⥤ C) (hp : (IsFiberedInGroupoids p)) (U : C)
     {F G : BasedCategory.ofFunctor (Over.forget U) ⥤ᵇ BasedCategory.ofFunctor p}
     (e : (Functor.twoYonedaEvaluation p U).obj F ≅
       (Functor.twoYonedaEvaluation p U).obj G) : F ≅ G :=
@@ -104,10 +105,11 @@ noncomputable def Functor.TwoYoneda.basedIsoOfEvaluationIso {C : Type (u + 1)} [
 end CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The 1-morphism of represented categories fibred in groupoids induced by a morphism of schemes
 over `S` is representable by algebraic spaces: its target is representable by an algebraic space,
@@ -124,14 +126,14 @@ half of `CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver`, henc
 over the site. -/
 def sliceElementsComparison (U : BigFppfOver B S hS) :
     (schemeFibredCategory B S hS U).val ⥤ᵇ (fibredCategory B S hS (yoneda.obj U)).val :=
-  ⟨(PresheafOfCategories.sliceElementsEquivalenceOver U).hom.functor,
-    (PresheafOfCategories.sliceElementsEquivalenceOver U).hom.w⟩
+  ⟨(CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U).hom.functor,
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U).hom.w⟩
 
 /-- The comparison functor `sliceElementsComparison` from the category represented by `U` to the
 category of elements of `h_U` is an equivalence of categories. -/
 instance isEquivalence_sliceElementsComparison (U : BigFppfOver B S hS) :
     Functor.IsEquivalence (sliceElementsComparison B S hS U).toFunctor :=
-  (PresheafOfCategories.sliceElementsEquivalenceOver U).isEquivalence_hom_functor
+  (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U).isEquivalence_hom_functor
 
 /-- A morphism `q : U ⟶ V` of schemes over `S` is representable by algebraic spaces as a morphism
 `h_U ⟶ h_V` of presheaves: the fibre product of two representable algebraic spaces over a
@@ -152,7 +154,7 @@ noncomputable def associatedMapSliceComparisonIso {U V : BigFppfOver B S hS} (q 
     BasedFunctor.comp (sliceElementsComparison B S hS U)
         (associatedMap B S hS (yoneda.map q)).val.hom ≅
       BasedFunctor.comp (overMapBased B S hS q) (sliceElementsComparison B S hS V) :=
-  Functor.TwoYoneda.basedIsoOfEvaluationIso (fibredCategory B S hS (yoneda.obj V)).val.p
+  CategoryTheory.Functor.TwoYoneda.basedIsoOfEvaluationIso (fibredCategory B S hS (yoneda.obj V)).val.p
     (fibredCategory B S hS (yoneda.obj V)).isFiberedInGroupoids U
     (eqToIso (Subtype.ext (associatedMap_obj B S hS (yoneda.map q) ⟨U, Discrete.mk (𝟙 U)⟩)))
 
@@ -164,7 +166,7 @@ private theorem hasRelativeProperty_schemeFibredCategoryMap_comp
     (P : MorphismProperty (AlgebraicSpaces B S hS)) [P.IsStableUnderBaseChange]
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage.{u, u} B S hS)]
     [P.IsStableUnderComposition]
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     {U W : BigFppfOver B S hS} (q : U ⟶ W) (z : schemeFibredCategory B S hS W ⟶ 𝒳)
     (hz : IsRepresentableByAlgebraicSpaces B S hS z.hom)
     (hq : P (ObjectProperty.homMk (yoneda.map q) :
@@ -188,7 +190,7 @@ Surjectivity and smoothness are the relative properties of Stacks 03YK for
 `AlgebraicGeometry.Space.smoothMorphismProperty`. -/
 @[stacks 04T1]
 theorem exists_smoothSurjectivePresentation_lift
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (_h𝒴 : IsAlgebraicStack.{u, w} B S hS 𝒴.val)
     (f : 𝒳 ⟶ 𝒴) (V : BigFppfOver B S hS) (y : schemeFibredCategory B S hS V ⟶ 𝒴)
@@ -232,9 +234,9 @@ theorem exists_smoothSurjectivePresentation_lift
   -- the section of `F` named by the atlas point, and the factorization of `T ⟶ W` it carries
   let W₁ : BigFppfOver B W.left.obj W.left.property := Over.mk r.val.1
   let s : F.obj.obj (op W₁) := r.val.2
-  let C := presheafOfCategories (F.obj ⋙ typeToCat)
-  let w : C.obj := (PresheafOfCategories.objEquiv (F.obj ⋙ typeToCat)).symm ⟨W₁, Discrete.mk s⟩
-  let z₀ : TwoFibreProductOver (Over.map W.hom) (schemeFibredCategory B S hS V).val.p 𝒴.val.p
+  let C := CategoryTheory.presheafOfCategories (F.obj ⋙ typeToCat)
+  let w : C.obj := (CategoryTheory.PresheafOfCategories.objEquiv (F.obj ⋙ typeToCat)).symm ⟨W₁, Discrete.mk s⟩
+  let z₀ : CategoryTheory.TwoFibreProductOver (Over.map W.hom) (schemeFibredCategory B S hS V).val.p 𝒴.val.p
       G y.hom.toFunctor := e.inv.functor.obj w
   have hxbase : z₀.x = W₁ := congrArg (fun H => H.obj w) e.inv.w
   -- the scheme `U` over `S`: the object `W₁` of the slice over `W`, read over `S`
@@ -265,9 +267,9 @@ theorem exists_smoothSurjectivePresentation_lift
   -- the second projection of the 2-fibre product point, as an object of the fibre of `(Sch/V)`
   let ypt : (schemeFibredCategory B S hS V).val.p.Fiber U :=
     Functor.Fiber.mk (z₀.hy.trans hWbase.symm)
-  let evV := Functor.twoYonedaEvaluation (schemeFibredCategory B S hS V).val.p U
+  let evV := CategoryTheory.Functor.twoYonedaEvaluation (schemeFibredCategory B S hS V).val.p U
   have : evV.IsEquivalence :=
-    Functor.twoYonedaEvaluation_isEquivalence (schemeFibredCategory B S hS V).val.p
+    CategoryTheory.Functor.twoYonedaEvaluation_isEquivalence (schemeFibredCategory B S hS V).val.p
       (schemeFibredCategory B S hS V).isFiberedInGroupoids U
   obtain ⟨aBase, ⟨ηa⟩⟩ := Functor.EssSurj.mem_essImage (F := evV) ypt
   let qBase : (schemeFibredCategory B S hS U).val ⥤ᵇ (schemeFibredCategory B S hS W).val :=
@@ -307,7 +309,7 @@ theorem exists_smoothSurjectivePresentation_lift
   · -- 2-commutativity, produced in the fibre of `𝒴` over `U`
     let H := BasedFunctor.comp xBase f.hom
     let K := BasedFunctor.comp aBase y.hom
-    let evY := Functor.twoYonedaEvaluation 𝒴.val.p U
+    let evY := CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.p U
     let VF := (schemeFibredCategory B S hS V).val.p
     let yFun := y.hom.toFunctor
     have hYcomp : (Functor.Fiber.fiberInclusion (p := VF) (S := U) ⋙ yFun) ⋙ 𝒴.val.p =
@@ -344,7 +346,8 @@ theorem exists_smoothSurjectivePresentation_lift
       eqToIso hHval ≪≫ zIso ≪≫ eqToIso hyFiberVal.symm ≪≫
         (Functor.mapIso yFiberMap ηa).symm ≪≫ eqToIso hKval.symm
     exact ⟨Bicategory.InducedBicategory.isoMk
-      (Functor.TwoYoneda.basedIsoOfEvaluationIso 𝒴.val.p 𝒴.isFiberedInGroupoids U eEval)⟩
+      (CategoryTheory.Functor.TwoYoneda.basedIsoOfEvaluationIso 𝒴.val.p 𝒴.isFiberedInGroupoids U eEval)⟩
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

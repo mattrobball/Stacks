@@ -30,9 +30,10 @@ sieve-invariance of descent data applies.
 * [Stacks Project, Tag 0GF1](https://stacks.math.columbia.edu/tag/0GF1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry CategoryTheory.Limits
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.CategoryTheory.Limits
 
 universe u v' u'
 
@@ -130,3 +131,4 @@ public theorem smallEtaleSheafDescentFunctor_isEquivalence_of_baseChange_id
 end AlgebraicGeometry
 
 end
+end Stacks

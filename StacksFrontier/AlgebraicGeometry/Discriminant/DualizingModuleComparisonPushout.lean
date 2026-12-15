@@ -16,7 +16,7 @@ universe u v w x y
 
 namespace Stacks.Discriminant
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- **The canonical comparison along a morphism of factorizations.** Let `r : G' → F'` be a map
 between the intermediate algebras of two finite-open factorizations of `A → B`, compatible with

@@ -53,6 +53,7 @@ The `Ext`-modules appear here as `ShiftedHom`, that is as morphisms into a shift
 taken by the codomain of `CategoryTheory.Abelian.Ext.homLinearEquiv`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated DerivedCategory
@@ -246,3 +247,4 @@ theorem finite_ext_of_isGE (M : ModuleCat.{v} R) [Module.Finite R M]
 end StacksDraft.DerivedHomFiniteness
 
 end
+end Stacks

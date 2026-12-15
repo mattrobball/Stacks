@@ -56,9 +56,9 @@ which is where the `StacksCore.Tactic.StacksAttribute` import lives.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry
 
-attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
+attribute [local instance] RingedSite.hasSheafCompose_forget₂_ringCat
 
 namespace Stacks.SheafOfModules.InternalHom
 

@@ -171,9 +171,9 @@ two forgetful functors involved. -/
 theorem moduleSheafFunctor_map_comp_restrictScalars {R R' : Sheaf J RingCat.{w}} (β : R ⟶ R')
     {N : SheafOfModules.{w} R} {N' N'' : SheafOfModules.{w} R'}
     (u : N ⟶ (SheafOfModules.restrictScalars β).obj N') (φ : N' ⟶ N'') :
-    (Sheaf.moduleSheafFunctor R).map (u ≫ (SheafOfModules.restrictScalars β).map φ) =
-      (Sheaf.moduleSheafFunctor R).map u ≫ (Sheaf.moduleSheafFunctor R').map φ :=
-  (Sheaf.moduleSheafFunctor R).map_comp u ((SheafOfModules.restrictScalars β).map φ)
+    (CategoryTheory.Sheaf.moduleSheafFunctor R).map (u ≫ (SheafOfModules.restrictScalars β).map φ) =
+      (CategoryTheory.Sheaf.moduleSheafFunctor R).map u ≫ (CategoryTheory.Sheaf.moduleSheafFunctor R').map φ :=
+  (CategoryTheory.Sheaf.moduleSheafFunctor R).map_comp u ((SheafOfModules.restrictScalars β).map φ)
 
 omit [J.HasSheafCompose (CategoryTheory.forget RingCat.{w})] in
 /-- A morphism of sheaves of modules has a prescribed underlying morphism of sheaves of sets as
@@ -181,10 +181,10 @@ soon as the two agree on sections.  Stated at a variable sheaf of rings, so that
 concrete one pays no definitional unfolding beyond matching its own two morphisms. -/
 theorem moduleSheafFunctor_map_eq_of_val_app {R : Sheaf J RingCat.{w}}
     {N N' : SheafOfModules.{w} R} (a : N ⟶ N')
-    (b : Sheaf.moduleSheaf R N ⟶ Sheaf.moduleSheaf R N')
+    (b : CategoryTheory.Sheaf.moduleSheaf R N ⟶ CategoryTheory.Sheaf.moduleSheaf R N')
     (hb : ∀ (W : Cᵒᵖ) (x : N.val.obj W), a.val.app W x = b.hom.app W x) :
-    (Sheaf.moduleSheafFunctor R).map a = b :=
-  Sheaf.hom_ext_sections fun W x ↦ hb W x
+    (CategoryTheory.Sheaf.moduleSheafFunctor R).map a = b :=
+  CategoryTheory.Sheaf.hom_ext_sections fun W x ↦ hb W x
 
 end Stacks.Sheaves.RingedToposModules
 
@@ -200,27 +200,27 @@ of functors: the transports contribute nothing, so the image is the image of the
 comparison.  This is `CategoryTheory.Functor.map_compIsoCongr_hom_app` for the inverse, proved
 the same way — by substituting the three equalities, after which the transport is the identity
 and the two `HEq`s retype the answer. -/
-theorem map_compIsoCongr_inv_app {p p' : A₀ ⥤ A₁} {q q' : A₁ ⥤ A₂} {pq pq' : A₀ ⥤ A₂}
+theorem _root_.Stacks.CategoryTheory.Functor.map_compIsoCongr_inv_app {p p' : A₀ ⥤ A₁} {q q' : A₁ ⥤ A₂} {pq pq' : A₀ ⥤ A₂}
     (hp : p = p') (hq : q = q') (hpq : pq = pq') (P : p ⋙ q ≅ pq) (F : A₂ ⥤ E) (M : A₀)
     {T₁ T₂ : E} {t : T₁ ⟶ T₂} (ht : HEq (F.map (P.inv.app M)) t)
     (u : F.obj (pq'.obj M) ⟶ F.obj ((p' ⋙ q').obj M)) (hu : HEq u t) :
-    F.map ((compIsoCongr hp hq hpq P).inv.app M) = u := by
+    F.map ((Stacks.CategoryTheory.Functor.compIsoCongr hp hq hpq P).inv.app M) = u := by
   subst hp
   subst hq
   subst hpq
-  have h1 : F.map ((compIsoCongr (rfl : p = p) (rfl : q = q) (rfl : pq = pq) P).inv.app M) =
-      F.map (P.inv.app M) := by simp [compIsoCongr]
+  have h1 : F.map ((Stacks.CategoryTheory.Functor.compIsoCongr (rfl : p = p) (rfl : q = q) (rfl : pq = pq) P).inv.app M) =
+      F.map (P.inv.app M) := by simp [Stacks.CategoryTheory.Functor.compIsoCongr]
   exact h1.trans (eq_of_heq (ht.trans hu.symm))
 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 section Single
 
-variable {U V : AlgebraicSpaces B S hS} (h : U ⟶ V) (hh : IsEtale B S hS h.hom)
+variable {U V : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (h : U ⟶ V) (hh : Stacks.AlgebraicGeometry.Space.IsEtale B S hS h.hom)
 
 /-! ### The unit of the Stacks 03LU adjunction on underlying sheaves of sets -/
 
@@ -228,73 +228,73 @@ variable {U V : AlgebraicSpaces B S hS} (h : U ⟶ V) (hh : IsEtale B S hS h.hom
 small étale ringed topoi to the transpose of its change-of-rings half.**  This is
 `Stacks.Sheaves.GradedAlgebraEssentiallySmall.moduleSheafFunctor_map_modulesPullbackUnit`, with
 the transpose written out by the triangle description of a hom-set bijection. -/
-theorem moduleSheafFunctor_map_pullbackAdjPushforwardModules_unit_app
-    (M : Modules.{u, u} B S hS V.obj V.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V)).map
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_pullbackAdjPushforwardModules_unit_app
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS V.obj V.property) :
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS V)).map
         ((pullbackAdjPushforwardModules
-          (smallEtaleRingedToposModulesHom B S hS h)).unit.app M) =
-      (smallToposMorphismTypeU B S hS h).adj.unit.app (moduleSetSheaf B S hS V M) ≫
-        (smallEtaleDirectImage B S hS h).map
-          (pullbackScalarUnit (smallEtaleRingedToposHom B S hS h) M) :=
-  (moduleSheafFunctor_map_modulesPullbackUnit (smallEtaleRingedToposHom B S hS h) M).trans
-    ((smallToposMorphismTypeU B S hS h).adj.homEquiv_unit _ _ _)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS h)).unit.app M) =
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS h).adj.unit.app (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS V M) ≫
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS h).map
+          (pullbackScalarUnit (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS h) M) :=
+  (moduleSheafFunctor_map_modulesPullbackUnit (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS h) M).trans
+    ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS h).adj.homEquiv_unit _ _ _)
 
 /-! ### The change-of-rings half against the comparison of Stacks 03LW -/
 
 /-- The comparison of the inverse image of modules with its transport along small étale
 restriction has the comparison of Stacks 03LQ as its underlying morphism of sheaves of sets: the
 transport is induced by that comparison and by nothing else. -/
-theorem etaleModuleInverseImageIsoRestrictionTransport_hom_app_val_app
-    (M : Modules.{u, u} B S hS V.obj V.property) (W : (SmallEtale B S hS U.obj)ᵒᵖ)
+theorem _root_.Stacks.AlgebraicGeometry.Space.etaleModuleInverseImageIsoRestrictionTransport_hom_app_val_app
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS V.obj V.property) (W : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS U.obj)ᵒᵖ)
     (x : ((inverseImageModules.{u, u, u, u + 1, u, u + 1}
-      (smallEtaleRingedToposHom B S hS h).toToposHom
-      (structureRingSheaf B S hS V)).obj M).val.obj W) :
-    ((etaleModuleInverseImageIsoRestrictionTransport B S hS h hh).hom.app M).val.app W x =
-      ((smallToposMorphismTypeU_inverseImageIso B S hS h hh).hom.app
-        (moduleSetSheaf B S hS V M)).hom.app W x :=
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS h).toToposHom
+      (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS V)).obj M).val.obj W) :
+    ((Stacks.AlgebraicGeometry.Space.etaleModuleInverseImageIsoRestrictionTransport B S hS h hh).hom.app M).val.app W x =
+      ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_inverseImageIso B S hS h hh).hom.app
+        (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS V M)).hom.app W x :=
   rfl
 
 /-- The change-of-rings half of the unit, followed by the comparison of Stacks 03LW, is the
 comparison of Stacks 03LQ — on sections.  This is
 `AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback_unit_app` read through the previous
 lemma. -/
-theorem extendScalarsFSharpAdjunction_unit_comp_val_app
-    (M : Modules.{u, u} B S hS V.obj V.property) (W : (SmallEtale B S hS U.obj)ᵒᵖ)
+theorem _root_.Stacks.AlgebraicGeometry.Space.extendScalarsFSharpAdjunction_unit_comp_val_app
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS V.obj V.property) (W : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS U.obj)ᵒᵖ)
     (x : ((inverseImageModules.{u, u, u, u + 1, u, u + 1}
-      (smallEtaleRingedToposHom B S hS h).toToposHom
-      (structureRingSheaf B S hS V)).obj M).val.obj W) :
-    ((extendScalarsFSharpAdjunction B S hS h).unit.app
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS h).toToposHom
+      (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS V)).obj M).val.obj W) :
+    ((Stacks.AlgebraicGeometry.Space.extendScalarsFSharpAdjunction B S hS h).unit.app
           ((inverseImageModules.{u, u, u, u + 1, u, u + 1}
-            (smallEtaleRingedToposHom B S hS h).toToposHom
-            (structureRingSheaf B S hS V)).obj M) ≫
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS h).toToposHom
+            (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS V)).obj M) ≫
         (SheafOfModules.restrictScalars
-          (smallEtaleRingedToposModulesHom B S hS h).fSharpInverseImage).map
-            ((modulePullbackIsoEtaleModulePullback B S hS h hh).hom.app M)).val.app W x =
-      ((smallToposMorphismTypeU_inverseImageIso B S hS h hh).hom.app
-        (moduleSetSheaf B S hS V M)).hom.app W x :=
-  (modulePullbackIsoEtaleModulePullback_unit_app B S hS h hh M W x).trans
-    (etaleModuleInverseImageIsoRestrictionTransport_hom_app_val_app B S hS h hh M W x)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS h).fSharpInverseImage).map
+            ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS h hh).hom.app M)).val.app W x =
+      ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_inverseImageIso B S hS h hh).hom.app
+        (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS V M)).hom.app W x :=
+  (Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback_unit_app B S hS h hh M W x).trans
+    (Stacks.AlgebraicGeometry.Space.etaleModuleInverseImageIsoRestrictionTransport_hom_app_val_app B S hS h hh M W x)
 
 /-- **The change-of-rings half of the unit of Stacks 03LU, followed by the comparison of
 Stacks 03LW on underlying sheaves of sets, is the comparison of Stacks 03LQ.**  Both are
 morphisms `h⁻¹F ⟶ F|_{U_étale}` of sheaves of sets on the small étale site of `U`, and the
 composite is the one `AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback_unit_app`
 computes. -/
-theorem pullbackScalarUnit_comp_moduleSheafFunctor_map_modulePullbackIso
-    (M : Modules.{u, u} B S hS V.obj V.property) :
-    pullbackScalarUnit (smallEtaleRingedToposHom B S hS h) M ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).map
-          ((modulePullbackIsoEtaleModulePullback B S hS h hh).hom.app M) =
-      (smallToposMorphismTypeU_inverseImageIso B S hS h hh).hom.app
-        (moduleSetSheaf B S hS V M) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.pullbackScalarUnit_comp_moduleSheafFunctor_map_modulePullbackIso
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS V.obj V.property) :
+    pullbackScalarUnit (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS h) M ≫
+        (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS U)).map
+          ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS h hh).hom.app M) =
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_inverseImageIso B S hS h hh).hom.app
+        (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS V M) :=
   (moduleSheafFunctor_map_comp_restrictScalars
-      (smallEtaleRingedToposModulesHom B S hS h).fSharpInverseImage
-      ((extendScalarsFSharpAdjunction B S hS h).unit.app
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS h).fSharpInverseImage
+      ((Stacks.AlgebraicGeometry.Space.extendScalarsFSharpAdjunction B S hS h).unit.app
         ((inverseImageModules.{u, u, u, u + 1, u, u + 1}
-          (smallEtaleRingedToposHom B S hS h).toToposHom (structureRingSheaf B S hS V)).obj M))
-      ((modulePullbackIsoEtaleModulePullback B S hS h hh).hom.app M)).symm.trans
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS h).toToposHom (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS V)).obj M))
+      ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS h hh).hom.app M)).symm.trans
     (moduleSheafFunctor_map_eq_of_val_app.{u, u, u + 1} _ _
-      (extendScalarsFSharpAdjunction_unit_comp_val_app B S hS h hh M))
+      (Stacks.AlgebraicGeometry.Space.extendScalarsFSharpAdjunction_unit_comp_val_app B S hS h hh M))
 
 /-! ### The mate of the comparison of the two inverse images -/
 
@@ -302,54 +302,54 @@ theorem pullbackScalarUnit_comp_moduleSheafFunctor_map_modulePullbackIso
 Stacks 03LW, is the unit of the small étale set-restriction adjunction — with the composite read
 at the direct image of sheaves of sets rather than at the direct image of modules.  The type
 ascription is what keeps the two spellings apart; see this file's implementation notes. -/
-private theorem moduleSheafFunctor_map_etaleUnit_tailSet
-    (M : Modules.{u, u} B S hS V.obj V.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V)).map
-          ((modulePullbackAdjunction B S hS h).unit.app M) ≫
-        (smallEtaleDirectImage B S hS h).map
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).map
-            ((modulePullbackIsoEtaleModulePullback B S hS h hh).hom.app M)) =
-      (smallEtaleSetRestrictionAdjunction B S hS h hh).unit.app
-        (moduleSetSheaf B S hS V M) :=
+private theorem _root_.Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_etaleUnit_tailSet
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS V.obj V.property) :
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS V)).map
+          ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS h).unit.app M) ≫
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS h).map
+          ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS U)).map
+            ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS h hh).hom.app M)) =
+      (Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction B S hS h hh).unit.app
+        (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS V M) :=
   (congrArg
-        (fun p ↦ p ≫ (smallEtaleDirectImage B S hS h).map
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).map
-            ((modulePullbackIsoEtaleModulePullback B S hS h hh).hom.app M)))
-        ((moduleSheafFunctor_map_modulePullbackAdjunction_unit_app B S hS h M).trans
-          ((smallToposMorphismTypeU B S hS h).adj.homEquiv_unit _ _ _))).trans
+        (fun p ↦ p ≫ (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS h).map
+          ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS U)).map
+            ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS h hh).hom.app M)))
+        ((Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_modulePullbackAdjunction_unit_app B S hS h M).trans
+          ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS h).adj.homEquiv_unit _ _ _))).trans
     ((Category.assoc _ _ _).trans
       ((congrArg
-            (fun q ↦ (smallToposMorphismTypeU B S hS h).adj.unit.app
-              (moduleSetSheaf B S hS V M) ≫ q)
-            ((((smallEtaleDirectImage B S hS h).map_comp _ _).symm).trans
-              (congrArg (smallEtaleDirectImage B S hS h).map
-                (pullbackScalarUnit_comp_moduleSheafFunctor_map_modulePullbackIso
+            (fun q ↦ (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS h).adj.unit.app
+              (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS V M) ≫ q)
+            ((((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS h).map_comp _ _).symm).trans
+              (congrArg (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS h).map
+                (Stacks.AlgebraicGeometry.Space.pullbackScalarUnit_comp_moduleSheafFunctor_map_modulePullbackIso
                   B S hS h hh M)))).trans
-        (Adjunction.unit_leftAdjointUniq_hom_app (smallToposMorphismTypeU B S hS h).adj
-          (smallEtaleSetRestrictionAdjunction B S hS h hh) (moduleSetSheaf B S hS V M))))
+        (Adjunction.unit_leftAdjointUniq_hom_app (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS h).adj
+          (Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction B S hS h hh) (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS V M))))
 
 /-- The comparison of Stacks 03LW and its inverse, taken through the forgetful functor and then
 the direct image of sheaves of sets, cancel. -/
-private theorem smallEtaleDirectImage_map_moduleSheafFunctor_map_hom_inv_id
-    (M : Modules.{u, u} B S hS V.obj V.property) :
-    (smallEtaleDirectImage B S hS h).map
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).map
-            ((modulePullbackIsoEtaleModulePullback B S hS h hh).hom.app M)) ≫
-        (smallEtaleDirectImage B S hS h).map
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).map
-            ((modulePullbackIsoEtaleModulePullback B S hS h hh).inv.app M)) =
-      CategoryStruct.id ((smallEtaleDirectImage B S hS h).obj
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).obj
-          ((modulePullback B S hS h).obj M))) :=
-  (((smallEtaleDirectImage B S hS h).map_comp _ _).symm.trans
-        (congrArg (smallEtaleDirectImage B S hS h).map
-          (((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).map_comp _ _).symm.trans
-            (congrArg (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).map
-              ((modulePullbackIsoEtaleModulePullback B S hS h hh).hom_inv_id_app M))))).trans
-    ((congrArg (smallEtaleDirectImage B S hS h).map
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).map_id
-            ((modulePullback B S hS h).obj M))).trans
-      ((smallEtaleDirectImage B S hS h).map_id _))
+private theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage_map_moduleSheafFunctor_map_hom_inv_id
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS V.obj V.property) :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS h).map
+          ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS U)).map
+            ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS h hh).hom.app M)) ≫
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS h).map
+          ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS U)).map
+            ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS h hh).inv.app M)) =
+      CategoryStruct.id ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS h).obj
+        ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS U)).obj
+          ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS h).obj M))) :=
+  (((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS h).map_comp _ _).symm.trans
+        (congrArg (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS h).map
+          (((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS U)).map_comp _ _).symm.trans
+            (congrArg (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS U)).map
+              ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS h hh).hom_inv_id_app M))))).trans
+    ((congrArg (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS h).map
+          ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS U)).map_id
+            ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS h).obj M))).trans
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS h).map_id _))
 
 /-- **The unit square of the forgetful functor.**  The unit of the small étale restriction
 adjunction of Stacks 03LP, followed by the direct image of the forgetful image of the *inverse*
@@ -357,24 +357,24 @@ of the comparison of Stacks 03LW, is the forgetful image of the unit of Stacks 0
 
 This is `AlgebraicGeometry.Space.moduleSheafFunctor_map_etaleUnit_tailSet` with the comparison
 moved to the other side. -/
-theorem moduleSheafFunctor_unitSquare (M : Modules.{u, u} B S hS V.obj V.property) :
-    (smallEtaleSetRestrictionAdjunction B S hS h hh).unit.app
-          (moduleSetSheaf B S hS V M) ≫
-        (smallEtaleDirectImage B S hS h).map
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).map
-            ((modulePullbackIsoEtaleModulePullback B S hS h hh).inv.app M)) =
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V)).map
-        ((modulePullbackAdjunction B S hS h).unit.app M) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_unitSquare (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS V.obj V.property) :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction B S hS h hh).unit.app
+          (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS V M) ≫
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS h).map
+          ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS U)).map
+            ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS h hh).inv.app M)) =
+      (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS V)).map
+        ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS h).unit.app M) :=
   (congrArg
-        (fun p ↦ p ≫ (smallEtaleDirectImage B S hS h).map
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).map
-            ((modulePullbackIsoEtaleModulePullback B S hS h hh).inv.app M)))
-        (moduleSheafFunctor_map_etaleUnit_tailSet B S hS h hh M).symm).trans
+        (fun p ↦ p ≫ (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS h).map
+          ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS U)).map
+            ((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS h hh).inv.app M)))
+        (Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_etaleUnit_tailSet B S hS h hh M).symm).trans
     ((Category.assoc _ _ _).trans
       ((congrArg
-            (fun q ↦ (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V)).map
-              ((modulePullbackAdjunction B S hS h).unit.app M) ≫ q)
-            (smallEtaleDirectImage_map_moduleSheafFunctor_map_hom_inv_id
+            (fun q ↦ (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS V)).map
+              ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS h).unit.app M) ≫ q)
+            (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage_map_moduleSheafFunctor_map_hom_inv_id
               B S hS h hh M)).trans
         (Category.comp_id _)))
 
@@ -387,23 +387,23 @@ carries the direct image of modules to the direct image of sheaves of sets on th
 
 `CategoryTheory.mateEquiv_eq_of_unit` reads that off the unit square
 `AlgebraicGeometry.Space.moduleSheafFunctor_unitSquare`. -/
-theorem mateEquiv_moduleSheafFunctor_modulePullbackIso :
-    mateEquiv (modulePullbackAdjunction B S hS h)
-        (smallEtaleSetRestrictionAdjunction B S hS h hh)
-        (TwoSquare.mk (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V))
-          (modulePullback B S hS h) (smallEtaleSetRestriction B S hS h hh)
-          (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U))
-          (Functor.whiskerRight (modulePullbackIsoEtaleModulePullback B S hS h hh).inv
-            (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)))) =
-      TwoSquare.mk (modulePushforward B S hS h)
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U))
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V))
-        (smallEtaleDirectImage B S hS h)
-        (CategoryStruct.id (modulePushforward B S hS h ⋙
-          Sheaf.moduleSheafFunctor (structureRingSheaf B S hS V))) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.mateEquiv_moduleSheafFunctor_modulePullbackIso :
+    mateEquiv (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS h)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction B S hS h hh)
+        (TwoSquare.mk (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS V))
+          (Stacks.AlgebraicGeometry.Space.modulePullback B S hS h) (Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS h hh)
+          (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS U))
+          (Functor.whiskerRight (Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS h hh).inv
+            (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS U)))) =
+      TwoSquare.mk (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS h)
+        (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS U))
+        (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS V))
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS h)
+        (CategoryStruct.id (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS h ⋙
+          Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS V))) :=
  by
-  refine mateEquiv_eq_of_unit _ _ _ _ fun M ↦ ?_
-  exact (moduleSheafFunctor_unitSquare B S hS h hh M).trans (Category.comp_id _).symm
+  refine Stacks.CategoryTheory.mateEquiv_eq_of_unit _ _ _ _ fun M ↦ ?_
+  exact (Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_unitSquare B S hS h hh M).trans (Category.comp_id _).symm
 
 end Single
 
@@ -412,32 +412,32 @@ end Single
 
 section Comp
 
-variable {X Y Z : AlgebraicSpaces B S hS}
+variable {X Y Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- The transport of `AlgebraicGeometry.Space.pushforwardModulesCompTransport`, backwards, is the
 geometric comparison of Stacks 03G2, part (3), backwards, on underlying sheaves of sets.  This is
 `AlgebraicGeometry.Space.moduleSheafFunctor_map_pushforwardModulesCompTransport_hom_app` for the
 inverse. -/
-theorem moduleSheafFunctor_map_pushforwardModulesCompTransport_inv_app (a : X ⟶ Y) (b : Y ⟶ Z)
-    (F : Modules.{u, u} B S hS X.obj X.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
-        ((pushforwardModulesCompTransport B S hS a b).inv.app F) =
-      (smallToposMorphismTypeU_comp B S hS a b).inv.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_pushforwardModulesCompTransport_inv_app (a : X ⟶ Y) (b : Y ⟶ Z)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Z)).map
+        ((Stacks.AlgebraicGeometry.Space.pushforwardModulesCompTransport B S hS a b).inv.app F) =
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS a b).inv.app
+        ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).obj F) :=
   rfl
 
 /-- The comparison `f_* ⋙ g_* ≅ (f ≫ g)_*` of direct images of modules for the honest composite
 of the morphisms of ringed topoi is the identity on underlying sheaves of sets.  This is
 `AlgebraicGeometry.Space.moduleSheafFunctor_map_pushforwardModulesCompIso_inv_app` for the
 forward direction. -/
-theorem moduleSheafFunctor_map_smallEtaleCompIso_hom_app (a : X ⟶ Y) (b : Y ⟶ Z)
-    (F : Modules.{u, u} B S hS X.obj X.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
-        ((RingedToposHom.pushforwardModulesCompIso (smallEtaleRingedToposHom B S hS a)
-          (smallEtaleRingedToposHom B S hS b)).hom.app F) =
-      CategoryStruct.id ((smallToposMorphismTypeU B S hS b).pushforward.obj
-        ((smallToposMorphismTypeU B S hS a).pushforward.obj
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F))) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_smallEtaleCompIso_hom_app (a : X ⟶ Y) (b : Y ⟶ Z)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Z)).map
+        ((Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesCompIso (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS a)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS b)).hom.app F) =
+      CategoryStruct.id ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS b).pushforward.obj
+        ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS a).pushforward.obj
+          ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).obj F))) :=
   rfl
 
 /-- **The comparison of direct images of modules at the level of the morphisms of ringed topoi,
@@ -447,132 +447,132 @@ sheaves of sets.  This is
 inverse: `AlgebraicGeometry.Space.pushforwardModulesCompAt` is a two-fold composite, the factor
 coming from the honest composite of morphisms of ringed topoi is the identity on underlying
 sheaves of sets, and the transport is the geometric comparison. -/
-theorem moduleSheafFunctor_map_pushforwardModulesCompAt_inv_app (a : X ⟶ Y) (b : Y ⟶ Z)
-    (F : Modules.{u, u} B S hS X.obj X.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
-        ((pushforwardModulesCompAt B S hS a b).inv.app F) =
-      (smallToposMorphismTypeU_comp B S hS a b).inv.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) :=
-  ((congrArg (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
-        (show (pushforwardModulesCompAt B S hS a b).inv.app F =
-            (pushforwardModulesCompTransport B S hS a b).inv.app F ≫
-              (RingedToposHom.pushforwardModulesCompIso (smallEtaleRingedToposHom B S hS a)
-                (smallEtaleRingedToposHom B S hS b)).hom.app F from rfl)).trans
-      (((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map_comp _ _).trans
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_pushforwardModulesCompAt_inv_app (a : X ⟶ Y) (b : Y ⟶ Z)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Z)).map
+        ((Stacks.AlgebraicGeometry.Space.pushforwardModulesCompAt B S hS a b).inv.app F) =
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS a b).inv.app
+        ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).obj F) :=
+  ((congrArg (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Z)).map
+        (show (Stacks.AlgebraicGeometry.Space.pushforwardModulesCompAt B S hS a b).inv.app F =
+            (Stacks.AlgebraicGeometry.Space.pushforwardModulesCompTransport B S hS a b).inv.app F ≫
+              (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesCompIso (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS a)
+                (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS b)).hom.app F from rfl)).trans
+      (((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Z)).map_comp _ _).trans
         (congrArg₂ (fun x y ↦ x ≫ y)
-          (moduleSheafFunctor_map_pushforwardModulesCompTransport_inv_app B S hS a b F)
-          (moduleSheafFunctor_map_smallEtaleCompIso_hom_app B S hS a b F)))).trans
+          (Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_pushforwardModulesCompTransport_inv_app B S hS a b F)
+          (Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_smallEtaleCompIso_hom_app B S hS a b F)))).trans
     (Category.comp_id _)
 
 /-- The geometric comparison of Stacks 03G2, part (3), backwards, read on the iterated direct
 image of modules taken through the morphisms of ringed topoi of Stacks 03G8: the underlying sheaf
 of sets is the iterated direct image, so this is reflexivity. -/
-theorem heq_smallToposMorphismTypeU_comp_inv_app_pushforwardModules (a : X ⟶ Y) (b : Y ⟶ Z)
-    (F : Modules.{u, u} B S hS X.obj X.property) :
-    HEq (show (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).obj
-            ((smallEtaleRingedToposHom B S hS (a ≫ b)).pushforwardModules.obj F) ⟶
-          (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).obj
-            (((smallEtaleRingedToposHom B S hS a).pushforwardModules ⋙
-              (smallEtaleRingedToposHom B S hS b).pushforwardModules).obj F) from
-        (smallToposMorphismTypeU_comp B S hS a b).inv.app
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F))
-      (show (smallToposMorphismTypeU B S hS (a ≫ b)).pushforward.obj
-            ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) ⟶
-          (smallToposMorphismTypeU B S hS b).pushforward.obj
-            ((smallToposMorphismTypeU B S hS a).pushforward.obj
-              ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)) from
-        (smallToposMorphismTypeU_comp B S hS a b).inv.app
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.heq_smallToposMorphismTypeU_comp_inv_app_pushforwardModules (a : X ⟶ Y) (b : Y ⟶ Z)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :
+    HEq (show (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Z)).obj
+            ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (a ≫ b)).pushforwardModules.obj F) ⟶
+          (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Z)).obj
+            (((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS a).pushforwardModules ⋙
+              (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS b).pushforwardModules).obj F) from
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS a b).inv.app
+          ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).obj F))
+      (show (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS (a ≫ b)).pushforward.obj
+            ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).obj F) ⟶
+          (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS b).pushforward.obj
+            ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS a).pushforward.obj
+              ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).obj F)) from
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS a b).inv.app
+          ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).obj F)) :=
   HEq.refl _
 
 /-- The geometric comparison of Stacks 03G2, part (3), backwards, read on the iterated direct
 image of `𝒪`-modules: the underlying sheaf of sets is the iterated direct image, so this is
 reflexivity. -/
-theorem heq_smallToposMorphismTypeU_comp_inv_app_modulePushforward (a : X ⟶ Y) (b : Y ⟶ Z)
-    (F : Modules.{u, u} B S hS X.obj X.property) :
-    HEq (show (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).obj
-            ((modulePushforward B S hS (a ≫ b)).obj F) ⟶
-          (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).obj
-            ((modulePushforward B S hS a ⋙ modulePushforward B S hS b).obj F) from
-        (smallToposMorphismTypeU_comp B S hS a b).inv.app
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F))
-      (show (smallToposMorphismTypeU B S hS (a ≫ b)).pushforward.obj
-            ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) ⟶
-          (smallToposMorphismTypeU B S hS b).pushforward.obj
-            ((smallToposMorphismTypeU B S hS a).pushforward.obj
-              ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)) from
-        (smallToposMorphismTypeU_comp B S hS a b).inv.app
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.heq_smallToposMorphismTypeU_comp_inv_app_modulePushforward (a : X ⟶ Y) (b : Y ⟶ Z)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :
+    HEq (show (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Z)).obj
+            ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (a ≫ b)).obj F) ⟶
+          (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Z)).obj
+            ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS a ⋙ Stacks.AlgebraicGeometry.Space.modulePushforward B S hS b).obj F) from
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS a b).inv.app
+          ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).obj F))
+      (show (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS (a ≫ b)).pushforward.obj
+            ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).obj F) ⟶
+          (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS b).pushforward.obj
+            ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS a).pushforward.obj
+              ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).obj F)) from
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS a b).inv.app
+          ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).obj F)) :=
   HEq.refl _
 
 /-- **Stacks 03LU, the composition comparison for direct images, backwards.**  The forgetful
 functor carries the inverse of the transported comparison of direct images of modules to the
 inverse of the geometric comparison of Stacks 03G2, part (3).  This is
 `AlgebraicGeometry.Space.moduleSheafFunctor_map_compIsoCongr_hom_app` for the inverse. -/
-theorem moduleSheafFunctor_map_compIsoCongr_inv_app (a : X ⟶ Y) (b : Y ⟶ Z)
-    (F : Modules.{u, u} B S hS X.obj X.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
-        ((CategoryTheory.Functor.compIsoCongr
-          (pushforwardModules_eq_modulePushforward B S hS a)
-          (pushforwardModules_eq_modulePushforward B S hS b)
-          (pushforwardModules_eq_modulePushforward B S hS (a ≫ b))
-          (pushforwardModulesCompAt B S hS a b)).inv.app F) =
-      (smallToposMorphismTypeU_comp B S hS a b).inv.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) :=
-  CategoryTheory.Functor.map_compIsoCongr_inv_app
-    (pushforwardModules_eq_modulePushforward B S hS a)
-    (pushforwardModules_eq_modulePushforward B S hS b)
-    (pushforwardModules_eq_modulePushforward B S hS (a ≫ b))
-    (pushforwardModulesCompAt B S hS a b)
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)) F
-    (heq_of_eq (moduleSheafFunctor_map_pushforwardModulesCompAt_inv_app B S hS a b F))
-    ((smallToposMorphismTypeU_comp B S hS a b).inv.app
-      ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F))
-    ((heq_smallToposMorphismTypeU_comp_inv_app_modulePushforward B S hS a b F).trans
-      (heq_smallToposMorphismTypeU_comp_inv_app_pushforwardModules B S hS a b F).symm)
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_compIsoCongr_inv_app (a : X ⟶ Y) (b : Y ⟶ Z)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Z)).map
+        ((Stacks.CategoryTheory.Functor.compIsoCongr
+          (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS a)
+          (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS b)
+          (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS (a ≫ b))
+          (Stacks.AlgebraicGeometry.Space.pushforwardModulesCompAt B S hS a b)).inv.app F) =
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS a b).inv.app
+        ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).obj F) :=
+  Stacks.CategoryTheory.Functor.map_compIsoCongr_inv_app
+    (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS a)
+    (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS b)
+    (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS (a ≫ b))
+    (Stacks.AlgebraicGeometry.Space.pushforwardModulesCompAt B S hS a b)
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Z)) F
+    (heq_of_eq (Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_pushforwardModulesCompAt_inv_app B S hS a b F))
+    ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS a b).inv.app
+      ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).obj F))
+    ((Stacks.AlgebraicGeometry.Space.heq_smallToposMorphismTypeU_comp_inv_app_modulePushforward B S hS a b F).trans
+      (Stacks.AlgebraicGeometry.Space.heq_smallToposMorphismTypeU_comp_inv_app_pushforwardModules B S hS a b F).symm)
 
 /-- The same, with the geometric comparison written in the
 `AlgebraicGeometry.Space.smallEtaleDirectImage` spelling of
 `AlgebraicGeometry.Space.smallEtaleDirectImageCompIso`.  The retyping is
 `AlgebraicGeometry.Space.smallEtaleDirectImageCompIso_def`, applied at the level of the
 isomorphism. -/
-theorem moduleSheafFunctor_map_compIsoCongr_hom_app_smallEtale (a : X ⟶ Y) (b : Y ⟶ Z)
-    (F : Modules.{u, u} B S hS X.obj X.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
-        ((CategoryTheory.Functor.compIsoCongr
-          (pushforwardModules_eq_modulePushforward B S hS a)
-          (pushforwardModules_eq_modulePushforward B S hS b)
-          (pushforwardModules_eq_modulePushforward B S hS (a ≫ b))
-          (pushforwardModulesCompAt B S hS a b)).hom.app F) =
-      (smallEtaleDirectImageCompIso B S hS a b).hom.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) :=
-  moduleSheafFunctor_map_compIsoCongr_hom_app B S hS a b F
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_compIsoCongr_hom_app_smallEtale (a : X ⟶ Y) (b : Y ⟶ Z)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Z)).map
+        ((Stacks.CategoryTheory.Functor.compIsoCongr
+          (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS a)
+          (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS b)
+          (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS (a ≫ b))
+          (Stacks.AlgebraicGeometry.Space.pushforwardModulesCompAt B S hS a b)).hom.app F) =
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageCompIso B S hS a b).hom.app
+        ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).obj F) :=
+  Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_compIsoCongr_hom_app B S hS a b F
 
 /-- `AlgebraicGeometry.Space.moduleSheafFunctor_map_compIsoCongr_inv_app` in the
 `AlgebraicGeometry.Space.smallEtaleDirectImageCompIso` spelling. -/
-theorem moduleSheafFunctor_map_compIsoCongr_inv_app_smallEtale (a : X ⟶ Y) (b : Y ⟶ Z)
-    (F : Modules.{u, u} B S hS X.obj X.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
-        ((CategoryTheory.Functor.compIsoCongr
-          (pushforwardModules_eq_modulePushforward B S hS a)
-          (pushforwardModules_eq_modulePushforward B S hS b)
-          (pushforwardModules_eq_modulePushforward B S hS (a ≫ b))
-          (pushforwardModulesCompAt B S hS a b)).inv.app F) =
-      (smallEtaleDirectImageCompIso B S hS a b).inv.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) :=
-  moduleSheafFunctor_map_compIsoCongr_inv_app B S hS a b F
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_compIsoCongr_inv_app_smallEtale (a : X ⟶ Y) (b : Y ⟶ Z)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Z)).map
+        ((Stacks.CategoryTheory.Functor.compIsoCongr
+          (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS a)
+          (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS b)
+          (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS (a ≫ b))
+          (Stacks.AlgebraicGeometry.Space.pushforwardModulesCompAt B S hS a b)).inv.app F) =
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageCompIso B S hS a b).inv.app
+        ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).obj F) :=
+  Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_compIsoCongr_inv_app B S hS a b F
 
 /-- **The forgetful functor carries the transport of the direct image of modules along an
 equality of morphisms to the transport of the direct image of sheaves of sets.**  Stated at a
 variable equality of morphisms, so that `subst` makes both transports identities. -/
-theorem moduleSheafFunctor_map_eqToHom_modulePushforward_app {k k' : X ⟶ Z} (w : k = k')
-    (F : Modules.{u, u} B S hS X.obj X.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
-        ((eqToHom (congrArg (fun m : X ⟶ Z ↦ modulePushforward B S hS m) w)).app F) =
-      (eqToHom (congrArg (fun m : X ⟶ Z ↦ smallEtaleDirectImage B S hS m) w)).app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_eqToHom_modulePushforward_app {k k' : X ⟶ Z} (w : k = k')
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Z)).map
+        ((eqToHom (congrArg (fun m : X ⟶ Z ↦ Stacks.AlgebraicGeometry.Space.modulePushforward B S hS m) w)).app F) =
+      (eqToHom (congrArg (fun m : X ⟶ Z ↦ Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS m) w)).app
+        ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).obj F) := by
   subst w
-  exact (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map_id _
+  exact (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Z)).map_id _
 
 end Comp
 

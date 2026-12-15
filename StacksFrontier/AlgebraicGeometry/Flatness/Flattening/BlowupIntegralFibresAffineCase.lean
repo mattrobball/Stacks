@@ -43,21 +43,23 @@ closed immersion by `AlgebraicGeometry.finitePresentation_subschemeι_iff_isFini
 * [Stacks Project, Tag 01TV](https://stacks.math.columbia.edu/tag/01TV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **On an affine scheme a quasi-coherent sheaf of ideals finitely generated on global sections
 is of finite type.** The affine open `⊤` covers the scheme by itself, so finite generation there
 propagates to every affine open. -/
-theorem isFiniteType_of_fg_ideal_top {S : Scheme.{u}} [IsAffine S] (ℐ : S.IdealSheafData)
-    (h : (ℐ.ideal ⟨⊤, isAffineOpen_top S⟩).FG) : ℐ.IsFiniteType :=
+theorem isFiniteType_of_fg_ideal_top {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] (ℐ : S.IdealSheafData)
+    (h : (ℐ.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩).FG) : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType ℐ) :=
   Stacks.IdealSheafFiniteType.fg_ideal_of_fg_cover ℐ
-    (fun _ : Unit ↦ (⟨⊤, isAffineOpen_top S⟩ : S.affineOpens)) (by simp) fun _ ↦ h
+    (fun _ : Unit ↦ (⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩ : S.affineOpens)) (by simp) fun _ ↦ h
 
 namespace FlatteningSituation
 
@@ -67,7 +69,7 @@ rank.** With `S` affine, the distinguished open the basic open of `s : Γ(S, ⊤
 centre produced by [Stacks, Tag 0810] is of finite presentation, is supported exactly on `V(s)`,
 and over every point of its blowup the strict transform of `F` is free of rank `r` on an open of
 the base change. -/
-theorem isSolvable_of_affine_of_basicOpen (D : FlatteningSituation.{u}) [IsAffine D.S]
+theorem isSolvable_of_affine_of_basicOpen (D : FlatteningSituation.{u}) [AlgebraicGeometry.IsAffine D.S]
     (s : Γ(D.S, ⊤)) (hU : D.U = D.S.basicOpen s) (r : ℕ)
     (hrank : ∀ x : D.X, D.f.base x ∈ D.S.basicOpen s →
       D.f.base ⁻¹' {D.f.base x} ⊆ closure {x} →
@@ -107,12 +109,12 @@ theorem isSolvable_of_affine_of_basicOpen (D : FlatteningSituation.{u}) [IsAffin
       rw [← Iso.inv_hom_id_assoc (Stacks.Blowup.blowUpPullbackIso D.f ℐ)
         (pullback.snd D.f (Stacks.Blowup.blowUpToBase ℐ)), hb, Category.assoc, Category.assoc,
         Iso.hom_inv_id, Category.comp_id]
-    · exact ((Scheme.Modules.pullbackId _).app _).symm ≪≫
-        (Scheme.Modules.pullbackCongr
+    · exact ((AlgebraicGeometry.Scheme.Modules.pullbackId _).app _).symm ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr
           (Stacks.Blowup.blowUpPullbackIso D.f ℐ).inv_hom_id.symm).app _ ≪≫
-        ((Scheme.Modules.pullbackComp (Stacks.Blowup.blowUpPullbackIso D.f ℐ).inv
+        ((AlgebraicGeometry.Scheme.Modules.pullbackComp (Stacks.Blowup.blowUpPullbackIso D.f ℐ).inv
           (Stacks.Blowup.blowUpPullbackIso D.f ℐ).hom).app _).symm ≪≫
-        (Scheme.Modules.pullback (Stacks.Blowup.blowUpPullbackIso D.f ℐ).inv).mapIso
+        (AlgebraicGeometry.Scheme.Modules.pullback (Stacks.Blowup.blowUpPullbackIso D.f ℐ).inv).mapIso
           (Stacks.Blowup.strictTransformSheafIso D.f ℐ D.F)
   exact ⟨ℐ, hfp, hdisj,
     (freeOnSurjectiveOpen_strictTransform_iff_sheaf D.f D.F ℐ).mpr hAG⟩
@@ -122,3 +124,4 @@ end FlatteningSituation
 end AlgebraicGeometry
 
 end
+end Stacks

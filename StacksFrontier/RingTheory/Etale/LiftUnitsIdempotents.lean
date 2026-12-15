@@ -35,6 +35,7 @@ is an isomorphism.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 /-- Two idempotents `a`, `b` of a commutative ring with `a - 1 + b` a unit are equal. -/
@@ -94,8 +95,8 @@ theorem Algebra.exists_etale_bijective_quotientMap_isIdempotentElem {A : Type u}
   set J := I.map (algebraMap A P.Ring)
   set Q := Ideal.quotientMap J (algebraMap A P.Ring) Ideal.le_comap_map
   have hQe : Q (Ideal.Quotient.mk I x) = Ideal.Quotient.mk J P.X :=
-    (hX.map _).eq_of_isUnit_sub_one_add (he.map Q) (by
-      simpa [Q, P] using P.hasMap_X.2.map (Ideal.Quotient.mk J)) |>.symm
+    (Stacks.IsIdempotentElem.eq_of_isUnit_sub_one_add (hX.map _) (he.map Q) (by
+      simpa [Q, P] using P.hasMap_X.2.map (Ideal.Quotient.mk J))) |>.symm
   have hFG : (Ideal.quotientMapₐ J (Algebra.ofId A P.Ring) Ideal.le_comap_map).comp
       (P.lift _ hmap) = Ideal.Quotient.mkₐ A J :=
     P.hom_ext (by rw [AlgHom.comp_apply, P.lift_X]; exact hQe)
@@ -417,3 +418,4 @@ theorem exists_etale_lift_of_finite_disjoint_open_cover
       rw [hUe j, preimage_basicOpen_comap, preimage_basicOpen_comap]
       simp only [Function.comp_apply] at he'lift
       rw [he'lift j]
+end Stacks

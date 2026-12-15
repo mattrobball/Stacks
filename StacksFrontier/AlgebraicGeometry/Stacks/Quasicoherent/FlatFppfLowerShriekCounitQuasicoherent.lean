@@ -41,11 +41,13 @@ that `g_! g^* 𝓕` is quasi-coherent for such `𝓕`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] isContinuous_inclusion_topology isCocontinuous_inclusion_topology
 
@@ -53,11 +55,11 @@ attribute [local instance] isContinuous_inclusion_topology isCocontinuous_inclus
 morphism of ringed topoi `g` of **Stacks 0788** (2)): restriction along the continuous and
 cocontinuous inclusion of the flat objects, whose slice functors are continuous, carries
 quasi-coherent modules to quasi-coherent modules. -/
-theorem isQuasicoherentOnSite_moduleInverseImage (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isQuasicoherentOnSite_moduleInverseImage (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (M : SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳))
-    (hM : M.IsQuasicoherentOnSite) :
-    ((moduleInverseImage B S hS 𝒳).obj M).IsQuasicoherentOnSite :=
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((moduleInverseImage B S hS 𝒳).obj M)) :=
   have : ∀ X : FlatFppf B S hS 𝒳, (Over.post (X := X) (objectProperty B S hS 𝒳).ι).IsContinuous
       ((topology B S hS 𝒳).over X)
       ((associatedTopology B S hS 𝒳.val.val.p B.topology).over
@@ -66,21 +68,21 @@ theorem isQuasicoherentOnSite_moduleInverseImage (B : BigFppfSite.{u}) (S : Sche
   Stacks.SheafOfModules.isQuasicoherentOnSite_restriction (objectProperty B S hS 𝒳).ι
     (ambientRingStructureSheaf B S hS 𝒳) M hM
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : AlgebraicStacks.{u, w} B S hS}
   (hshriek : ∀ H : SheafOfModules.{u + 1} (subsiteRingStructureSheaf B S hS 𝒳),
-    H.IsQuasicoherentOnSite → ((moduleLowerShriekSucc B S hS 𝒳).obj H).IsQuasicoherentOnSite)
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite H) → (Stacks.SheafOfModules.IsQuasicoherentOnSite ((moduleLowerShriekSucc B S hS 𝒳).obj H)))
 
 include hshriek in
 /-- **Stacks 07B1 (2)(a)**, over its input `hshriek` (**Stacks 07B0** (2)): `g_! g^* 𝓜 ⟶ 𝓜` is
 an isomorphism for every quasi-coherent `𝓜`. -/
 theorem isIso_moduleLowerShriekSuccAdjunction_counit_app
     (M : SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳))
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
     IsIso ((moduleLowerShriekSuccAdjunction B S hS 𝒳).counit.app M) :=
   isIso_of_isIso_moduleInverseImage_map B S hS 𝒳
     (hshriek _ (isQuasicoherentOnSite_moduleInverseImage B S hS 𝒳 M hM)) hM _
-    (ObjectProperty.isIso_map_counit_of_isIso_unit (moduleLowerShriekSuccAdjunction B S hS 𝒳) M)
+    (CategoryTheory.ObjectProperty.isIso_map_counit_of_isIso_unit (moduleLowerShriekSuccAdjunction B S hS 𝒳) M)
 
 include hshriek in
 /-- `g_! g^* 𝓕` is quasi-coherent for every `𝓕` satisfying `L` whose pullback `g^* 𝓕` is
@@ -88,10 +90,11 @@ quasi-coherent (`hflat`; **Stacks 07B1** (2)(b) for `L = LQCoh^fbc(𝒪_𝒳)`),
 (**Stacks 07B0** (2)). -/
 theorem isQuasicoherentOnSite_moduleLowerShriekSucc_moduleInverseImage
     {L : ObjectProperty (SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳))}
-    (hflat : ∀ F, L F → ((moduleInverseImage B S hS 𝒳).obj F).IsQuasicoherentOnSite)
+    (hflat : ∀ F, L F → (Stacks.SheafOfModules.IsQuasicoherentOnSite ((moduleInverseImage B S hS 𝒳).obj F)))
     (F : SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳)) (hF : L F) :
-    ((moduleLowerShriekSucc B S hS 𝒳).obj
-      ((moduleInverseImage B S hS 𝒳).obj F)).IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((moduleLowerShriekSucc B S hS 𝒳).obj
+      ((moduleInverseImage B S hS 𝒳).obj F))) :=
   hshriek _ (hflat F hF)
 
 end AlgebraicGeometry.Stack.FlatFppf
+end Stacks

@@ -285,15 +285,15 @@ localization `f : M →ₗ[R] Mₚ` of `M` at `𝔭`. Then `M_𝔭` is Cohen–M
   for the source's own conventions. See the module docstring.",
   ega "0 16.5.10",
   ega "0 16.5.13" "forward direction"]
-public theorem depth_eq_supportDim_of_isLocalizedModule {R : Type*} [CommRing R]
+public theorem _root_.Stacks.Module.depth_eq_supportDim_of_isLocalizedModule {R : Type*} [CommRing R]
     [IsNoetherianRing R] [IsLocalRing R] (M : Type*) [AddCommGroup M] [Module R M]
     [Module.Finite R M]
-    (hM : (depth R (IsLocalRing.maximalIdeal R) M : WithBot ℕ∞) = supportDim R M)
+    (hM : (Stacks.Module.depth R (IsLocalRing.maximalIdeal R) M : WithBot ℕ∞) = supportDim R M)
     (p : Ideal R) [p.IsPrime] (Rₚ : Type*) [CommRing Rₚ] [Algebra R Rₚ]
     [IsLocalization.AtPrime Rₚ p] [IsLocalRing Rₚ] (Mₚ : Type*) [AddCommGroup Mₚ] [Nontrivial Mₚ]
     [Module R Mₚ] [Module Rₚ Mₚ] [IsScalarTower R Rₚ Mₚ] (f : M →ₗ[R] Mₚ)
     [IsLocalizedModule p.primeCompl f] :
-    (depth Rₚ (IsLocalRing.maximalIdeal Rₚ) Mₚ : WithBot ℕ∞) = supportDim Rₚ Mₚ :=
+    (Stacks.Module.depth Rₚ (IsLocalRing.maximalIdeal Rₚ) Mₚ : WithBot ℕ∞) = supportDim Rₚ Mₚ :=
     by exact Stacks.CohenMacaulay.ModuleLocalization.solution (R := R) M hM p Rₚ Mₚ f
 
 end Module
@@ -436,10 +436,10 @@ localization is an abstract `IsLocalization.AtPrime`. See the module docstring."
   ega "0 16.5.10" "(i) for M = A",
   ega "0 16.5.13" "partial",
   ega "IV 6.11.5" "special case"]
-public theorem Module.IsMaximalCohenMacaulay.of_isLocalization_atPrime {R : Type*} [CommRing R]
-    [IsNoetherianRing R] [IsLocalRing R] (hR : Module.IsMaximalCohenMacaulay R R) (p : Ideal R)
+public theorem _root_.Stacks.Module.IsMaximalCohenMacaulay.of_isLocalization_atPrime {R : Type*} [CommRing R]
+    [IsNoetherianRing R] [IsLocalRing R] (hR : Stacks.Module.IsMaximalCohenMacaulay R R) (p : Ideal R)
     [p.IsPrime] (Rₚ : Type*) [CommRing Rₚ] [Algebra R Rₚ] [IsLocalization.AtPrime Rₚ p]
-    [IsLocalRing Rₚ] : Module.IsMaximalCohenMacaulay Rₚ Rₚ :=
+    [IsLocalRing Rₚ] : Stacks.Module.IsMaximalCohenMacaulay Rₚ Rₚ :=
     by exact Stacks.CohenMacaulay.LocalizationAtPrime.solution (R := R) hR p Rₚ
 
 end

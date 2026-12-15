@@ -45,16 +45,18 @@ applies directly.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A standard covering of an affine scheme can be reindexed, inside the universe of any
 family it refines, so that it still refines that family. -/
 public theorem IsStandardCovering.exists_reindex (τ : CoveringTopology)
-    {T : Scheme.{u}} [IsAffine T] (U : PreZeroHypercover.{v} T)
+    {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (U : PreZeroHypercover.{v} T)
     (W : PreZeroHypercover.{u} T) (r : W.Hom U)
     (h : IsStandardCovering τ W.X W.f) :
     ∃ (V : PreZeroHypercover.{v} T) (_ : V.Hom U), IsStandardCovering τ V.X V.f := by
@@ -75,78 +77,79 @@ public theorem IsStandardCovering.exists_reindex (τ : CoveringTopology)
   rwa [show ix (ULift.up (e i)) = i from e.symm_apply_apply i]
 
 /-- The members of a family whose presieve is a covering family jointly surject onto the target. -/
-private theorem iUnion_range_eq_univ_of_mem_precoverage {P : MorphismProperty Scheme.{u}}
-    {T : Scheme.{u}} {V : PreZeroHypercover.{v} T} (h : V.presieve₀ ∈ Scheme.precoverage P T) :
+private theorem iUnion_range_eq_univ_of_mem_precoverage {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    {T : AlgebraicGeometry.Scheme.{u}} {V : PreZeroHypercover.{v} T} (h : V.presieve₀ ∈ AlgebraicGeometry.Scheme.precoverage P T) :
     (⋃ i, Set.range (V.f i)) = Set.univ :=
-  Set.iUnion_eq_univ_iff.mpr ((Scheme.presieve₀_mem_precoverage_iff V).mp h).1
+  Set.iUnion_eq_univ_iff.mpr ((AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff V).mp h).1
 
 /-- **Stacks Project, Tag 03XA.** A covering of an affine scheme in one of the five standard
 topologies can be refined by a standard covering in that topology. -/
 @[stacks 03XA]
 public theorem exists_standardCovering_refinement (τ : CoveringTopology)
-    {T : Scheme.{u}} [IsAffine T] (U : PreZeroHypercover.{v} T)
-    (hU : U.presieve₀ ∈ Scheme.precoverage (coveringMorphismProperty τ) T) :
+    {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (U : PreZeroHypercover.{v} T)
+    (hU : U.presieve₀ ∈ AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty τ) T) :
     ∃ (V : PreZeroHypercover.{v} T) (_ : V.Hom U), IsStandardCovering τ V.X V.f := by
   classical
   cases τ with
   | fppf =>
-      let Uc : T.Cover (Scheme.precoverage (@Flat ⊓ @LocallyOfFinitePresentation)) :=
+      let Uc : T.Cover (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)) :=
         { __ := U, mem₀ := by simpa [coveringMorphismProperty] using hU }
       have : MorphismProperty.RespectsLeft
-          (@Flat ⊓ @LocallyOfFinitePresentation) @IsOpenImmersion :=
-        ⟨fun i _ f hf => ⟨MorphismProperty.comp_mem @Flat i f inferInstance hf.1,
-          MorphismProperty.comp_mem @LocallyOfFinitePresentation i f inferInstance hf.2⟩⟩
-      have : QuasiCompactCover Uc.toPreZeroHypercover := by
-        refine QuasiCompactCover.of_isOpenMap fun i => ?_
-        have : Flat (Uc.f i) := (Uc.map_prop i).1
-        have : LocallyOfFinitePresentation (Uc.f i) := (Uc.map_prop i).2
-        exact isOpenMap_of_generalizingMap _ (Flat.generalizingMap _)
-      obtain ⟨W, r, hfin, _⟩ := QuasiCompactCover.exists_hom Uc
+          (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) @AlgebraicGeometry.IsOpenImmersion :=
+        ⟨fun i _ f hf => ⟨MorphismProperty.comp_mem @AlgebraicGeometry.Flat i f inferInstance hf.1,
+          MorphismProperty.comp_mem @AlgebraicGeometry.LocallyOfFinitePresentation i f inferInstance hf.2⟩⟩
+      have : AlgebraicGeometry.QuasiCompactCover Uc.toPreZeroHypercover := by
+        refine AlgebraicGeometry.QuasiCompactCover.of_isOpenMap fun i => ?_
+        have : AlgebraicGeometry.Flat (Uc.f i) := (Uc.map_prop i).1
+        have : AlgebraicGeometry.LocallyOfFinitePresentation (Uc.f i) := (Uc.map_prop i).2
+        exact AlgebraicGeometry.isOpenMap_of_generalizingMap _ (AlgebraicGeometry.Flat.generalizingMap _)
+      obtain ⟨W, r, hfin, _⟩ := AlgebraicGeometry.QuasiCompactCover.exists_hom Uc
       refine ⟨W.cover.toPreZeroHypercover, r, hfin,
-        fun i => inferInstanceAs (IsAffine (Spec (W.X i))),
+        fun i => inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (W.X i))),
         iUnion_range_eq_univ_of_mem_precoverage W.cover.mem₀, fun i => ?_⟩
-      have : IsAffine (W.cover.X i) := inferInstanceAs (IsAffine (Spec (W.X i)))
+      have : AlgebraicGeometry.IsAffine (W.cover.X i) := inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (W.X i)))
       exact ⟨(W.cover.map_prop i).1,
         FinitePresentation.mk (W.cover.map_prop i).2 inferInstance inferInstance⟩
   | syntomic =>
-      have hm := (Scheme.presieve₀_mem_precoverage_iff U).mp hU
+      have hm := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff U).mp hU
       obtain ⟨W, r, hfin, hstandard, _⟩ :=
         exists_finite_affine_standardSyntomic_refinement U
           ⟨hm.2, iUnion_range_eq_univ_of_mem_precoverage hU⟩
       exact IsStandardCovering.exists_reindex .syntomic U W.cover.toPreZeroHypercover r
-        ⟨hfin, fun i => inferInstanceAs (IsAffine (Spec (W.X i))),
+        ⟨hfin, fun i => inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (W.X i))),
           iUnion_range_eq_univ_of_mem_precoverage W.cover.mem₀, hstandard⟩
   | smooth =>
-      let Uc : T.Cover (Scheme.precoverage (@Smooth)) :=
+      let Uc : T.Cover (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth)) :=
         { __ := U, mem₀ := by simpa [coveringMorphismProperty] using hU }
       obtain ⟨W, r, hfin, hstandard, _⟩ := exists_finite_affine_standardSmooth_refinement Uc
       exact IsStandardCovering.exists_reindex .smooth U W.cover.toPreZeroHypercover r
-        ⟨hfin, fun i => inferInstanceAs (IsAffine (Spec (W.X i))),
+        ⟨hfin, fun i => inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (W.X i))),
           iUnion_range_eq_univ_of_mem_precoverage W.cover.mem₀, hstandard⟩
   | etale =>
-      let Uc : T.Cover (Scheme.precoverage (@Etale)) :=
+      let Uc : T.Cover (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Etale)) :=
         { __ := U, mem₀ := by simpa [coveringMorphismProperty] using hU }
-      have : Scheme.JointlySurjective (Scheme.precoverage (@Etale.{u})) :=
-        Scheme.instJointlySurjectivePrecoverage
-      have : MorphismProperty.RespectsLeft @Etale @IsOpenImmersion :=
-        ⟨fun i _ f _ => Etale.etale_comp (f := i) (g := f)⟩
-      have : QuasiCompactCover Uc.toPreZeroHypercover := by
-        refine QuasiCompactCover.of_isOpenMap fun i => ?_
-        have : Etale (Uc.f i) := Uc.map_prop i
+      have : AlgebraicGeometry.Scheme.JointlySurjective (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Etale.{u})) :=
+        AlgebraicGeometry.Scheme.instJointlySurjectivePrecoverage
+      have : MorphismProperty.RespectsLeft @AlgebraicGeometry.Etale @AlgebraicGeometry.IsOpenImmersion :=
+        ⟨fun i _ f _ => AlgebraicGeometry.Etale.etale_comp (f := i) (g := f)⟩
+      have : AlgebraicGeometry.QuasiCompactCover Uc.toPreZeroHypercover := by
+        refine AlgebraicGeometry.QuasiCompactCover.of_isOpenMap fun i => ?_
+        have : AlgebraicGeometry.Etale (Uc.f i) := Uc.map_prop i
         exact (Uc.f i).isOpenMap
-      obtain ⟨W, r, hfin, _⟩ := QuasiCompactCover.exists_hom Uc
+      obtain ⟨W, r, hfin, _⟩ := AlgebraicGeometry.QuasiCompactCover.exists_hom Uc
       exact ⟨W.cover.toPreZeroHypercover, r, hfin,
-        fun i => inferInstanceAs (IsAffine (Spec (W.X i))),
+        fun i => inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (W.X i))),
         iUnion_range_eq_univ_of_mem_precoverage W.cover.mem₀, W.cover.map_prop⟩
   | zariski =>
       let O : T.OpenCover.{v} :=
         { __ := U
           mem₀ := by
-            simpa [coveringMorphismProperty, Scheme.zariskiPrecoverage] using hU }
-      obtain ⟨W, r, hfin, hbasic⟩ := O.exists_isStandardZariski_refinement
+            simpa [coveringMorphismProperty, AlgebraicGeometry.Scheme.zariskiPrecoverage] using hU }
+      obtain ⟨W, r, hfin, hbasic⟩ := (AlgebraicGeometry.Scheme.OpenCover.exists_isStandardZariski_refinement O)
       refine ⟨W.toPreZeroHypercover, r, hfin, fun i => ?_,
         iUnion_range_eq_univ_of_mem_precoverage W.mem₀, hbasic⟩
       obtain ⟨a, e, -⟩ := hbasic i
-      exact isAffine_of_isAffineHom e.hom
+      exact AlgebraicGeometry.isAffine_of_isAffineHom e.hom
 
 end AlgebraicGeometry
+end Stacks

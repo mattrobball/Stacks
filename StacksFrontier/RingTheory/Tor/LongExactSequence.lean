@@ -222,7 +222,7 @@ noncomputable def Tor'δSecondIso (hS : S.ShortExact) (M : ModuleCat.{u} R) (n :
 noncomputable def Tor'δFirst (hS : S.ShortExact) (N : ModuleCat.{u} R) (n : ℕ) :
     ((Tor' (ModuleCat.{u} R) (n + 1)).obj S.X₃).obj N ⟶
       ((Tor' (ModuleCat.{u} R) n).obj S.X₁).obj N :=
-  ((tensoringRight (ModuleCat.{u} R)).obj N).leftDerivedδ hS n
+  (CategoryTheory.Functor.leftDerivedδ ((tensoringRight (ModuleCat.{u} R)).obj N) hS n)
 
 open ComposableArrows in
 /-- The long exact sequence of `Tor_•(-, N)` in the derived variable: for a short exact sequence
@@ -235,16 +235,16 @@ theorem Tor'_composableArrows_exact_first (hS : S.ShortExact) (N : ModuleCat.{u}
       (((Tor' (ModuleCat.{u} R) n).map S.f).app N)
       (((Tor' (ModuleCat.{u} R) n).map S.g).app N)).Exact :=
   exact_of_δ₀
-    ((((tensoringRight (ModuleCat.{u} R)).obj N).leftDerived_exact hS
-      (n + 1)).exact_toComposableArrows)
+    (((CategoryTheory.Functor.leftDerived_exact ((tensoringRight (ModuleCat.{u} R)).obj N) hS
+      (n + 1))).exact_toComposableArrows)
     (exact_of_δ₀
-      ((((tensoringRight (ModuleCat.{u} R)).obj N).leftDerived_exact_δ₁ hS
-        n).exact_toComposableArrows)
+      (((CategoryTheory.Functor.leftDerived_exact_δ₁ ((tensoringRight (ModuleCat.{u} R)).obj N) hS
+        n)).exact_toComposableArrows)
       (exact_of_δ₀
-        ((((tensoringRight (ModuleCat.{u} R)).obj N).leftDerived_exact_δ₂ hS
-          n).exact_toComposableArrows)
-        ((((tensoringRight (ModuleCat.{u} R)).obj N).leftDerived_exact hS
-          n).exact_toComposableArrows)))
+        (((CategoryTheory.Functor.leftDerived_exact_δ₂ ((tensoringRight (ModuleCat.{u} R)).obj N) hS
+          n)).exact_toComposableArrows)
+        (((CategoryTheory.Functor.leftDerived_exact ((tensoringRight (ModuleCat.{u} R)).obj N) hS
+          n)).exact_toComposableArrows)))
 
 /-- The connecting morphism `Tor₁(X₃, N) ⟶ X₁ ⊗ N` at the bottom of the long exact sequence of
 `Tor_•(-, N)`, with the zeroth derived functor identified with the tensor product. -/

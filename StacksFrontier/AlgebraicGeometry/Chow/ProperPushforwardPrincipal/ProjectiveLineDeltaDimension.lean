@@ -97,7 +97,7 @@ universe u
 
 /-- The field of rational functions in one variable has transcendence degree one: the polynomial
 ring has transcendence degree one, and its fraction field is algebraic over it. -/
-theorem Algebra.trdeg_ratFunc (k : Type u) [Field k] : Algebra.trdeg k (RatFunc k) = 1 := by
+theorem _root_.Stacks.Algebra.trdeg_ratFunc (k : Type u) [Field k] : Algebra.trdeg k (RatFunc k) = 1 := by
   rw [← trdeg_add_eq k (Polynomial k) (A := RatFunc k), Polynomial.trdeg_of_isDomain,
     trdeg_eq_zero_iff.2 (IsLocalization.isAlgebraic _ (nonZeroDivisors (Polynomial k))), add_zero]
 
@@ -119,10 +119,10 @@ theorem ofHom_algebraMap_residueFieldSpec (A : CommRingCat.{u}) (x : Spec A) :
 
 /-- On an integral scheme the residue map at the generic point is bijective: the stalk there is
 already a field, so its maximal ideal is zero. -/
-theorem bijective_residue_genericPoint (X : Scheme.{u}) [IsIntegral X] :
+theorem bijective_residue_genericPoint (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] :
     Function.Bijective (X.residue (genericPoint X)).hom := by
   have hiso : IsIso (X.residue (genericPoint X)) := by
-    rw [← genericStalkResidueFieldIso_hom]
+    rw [← AlgebraicGeometry.genericStalkResidueFieldIso_hom]
     infer_instance
   exact ConcreteCategory.bijective_of_isIso (C := CommRingCat) _
 
@@ -235,7 +235,7 @@ fields.** This is `Stacks.Chow.relativeDimension_eq_of_residueFieldMap_isIso` an
 base rather than for a Chow situation or for the inclusion of an open subscheme; the case needed
 here is the affine chart of the projective line, which is neither. -/
 theorem relativeDimension_comp_of_isIso_residueFieldMap {X Y S : Scheme.{u}}
-    (δ : DimensionFunction S) (f : Y ⟶ X) (p : X ⟶ S) (y : Y)
+    (δ : TopologicalSpace.DimensionFunction S) (f : Y ⟶ X) (p : X ⟶ S) (y : Y)
     (hy : IsIso (f.residueFieldMap y)) :
     relativeDimension δ (f ≫ p) y = relativeDimension δ p (f.base y) := by
   unfold relativeDimension
@@ -251,7 +251,7 @@ theorem relativeDimension_comp_of_isIso_residueFieldMap {X Y S : Scheme.{u}}
 `R ⟶ A` of domains: the transcendence degree of `A` over `R`. -/
 theorem relativeDimension_specMap_genericPoint {R A : CommRingCat.{u}} [IsDomain R] [IsDomain A]
     [Algebra R A] (psi : R ⟶ A) (hpsi : psi.hom = algebraMap ↑R ↑A)
-    (hinj : Function.Injective (algebraMap ↑R ↑A)) (δ : DimensionFunction (Spec R)) :
+    (hinj : Function.Injective (algebraMap ↑R ↑A)) (δ : TopologicalSpace.DimensionFunction (Spec R)) :
     relativeDimension δ (Spec.map psi) (genericPoint (Spec A))
       = δ (genericPoint (Spec R)) + (Cardinal.toNat (Algebra.trdeg ↑R ↑A) : ℤ) := by
   unfold relativeDimension
@@ -263,7 +263,7 @@ point. It is Mathlib's affine space on a one-element index type, which over an a
 spectrum of a polynomial ring in one variable, and the relative dimension at a generic point of
 an affine scheme is the transcendence degree of the ring extension. -/
 theorem relativeDimension_affineLineOver_genericPoint (R : CommRingCat.{u}) [IsDomain R]
-    (δ : DimensionFunction (Spec R)) :
+    (δ : TopologicalSpace.DimensionFunction (Spec R)) :
     relativeDimension δ (pullback.fst (terminal.from (Spec R))
           (terminal.from (Spec (CommRingCat.of (Polynomial (ULift.{u} ℤ))))))
         (genericPoint (affineLineOver (Spec R)))
@@ -295,7 +295,7 @@ theorem relativeDimension_affineLineOver_genericPoint (R : CommRingCat.{u}) [IsD
 its generic point: that point lies on the affine chart, which is an open immersion, so the
 transcendence degree there is the one computed on the affine line. -/
 theorem relativeDimension_relativeProjectiveLine_genericPoint (R : CommRingCat.{u}) [IsDomain R]
-    (δ : DimensionFunction (Spec R)) :
+    (δ : TopologicalSpace.DimensionFunction (Spec R)) :
     relativeDimension δ (relativeProjectiveLine (Spec R) ↘ Spec R)
         (genericPoint (relativeProjectiveLine (Spec R)))
       = δ (genericPoint (Spec R)) + 1 := by
@@ -329,10 +329,10 @@ dominance of the second projection out of the graph closure of every unit sectio
 `f`. So this is still a reduction and not the tag, and bears no attribute; see the implementation
 notes of `StacksFrontier.AlgebraicGeometry.Chow.ProperPushforwardPrincipal.Graph`. -/
 theorem properPushforward_principalDivisorCycle_eq_zero_of_relativeProjectiveLine''
-    (k : Type u) [Field k] (C : ChowSituation.{u}) [IsIntegral C.S]
+    (k : Type u) [Field k] (C : ChowSituation.{u}) [AlgebraicGeometry.IsIntegral C.S]
     (hS : C.S = AlgebraicGeometry.Spec (.of k))
     (hδ : ∀ p : C.S, C.dimensionFunction p = 0)
-    {X : Scheme.{u}} (c : X ⟶ C.S) [IsProper c] [IsIntegral X]
+    {X : Scheme.{u}} (c : X ⟶ C.S) [IsProper c] [AlgebraicGeometry.IsIntegral X]
     (hdim : schemeDeltaDimension C c = (1 : EInt))
     (hP : ∀ h : (relativeProjectiveLine C.S).functionField, h ≠ 0 →
       principalDivisorDegree (relativeProjectiveLine C.S ↘ C.S) h = 0)

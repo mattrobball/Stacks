@@ -30,11 +30,13 @@ triangle by `(-1)^n`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Category Limits Pretriangulated Preadditive CochainComplex.HomComplex
 
 universe w v u
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
   {S : ShortComplex (CochainComplex C ℤ)}
@@ -70,11 +72,11 @@ lemma shiftIso_hom_triangle_shift_mor₃ (n : ℤ) :
 /-- `Q` of a translated morphism `t⟦n⟧ : K⟦n⟧ ⟶ X⟦1⟧⟦n⟧`, followed by the commutation of the two
 shifts and of `Q` with the shift by `1`, is the translate of `Q t`. -/
 lemma map_shift_shiftFunctorComm {K X : CochainComplex C ℤ} (t : K ⟶ X⟦(1 : ℤ)⟧) (n : ℤ) :
-    Q.map (t⟦n⟧' ≫ (shiftFunctorComm (CochainComplex C ℤ) 1 n).hom.app X) ≫
-        (Q.commShiftIso (1 : ℤ)).hom.app (X⟦n⟧) =
-      (Q.commShiftIso n).hom.app K ≫ (Q.map t ≫ (Q.commShiftIso (1 : ℤ)).hom.app X)⟦n⟧' ≫
-        (shiftFunctorComm (DerivedCategory C) 1 n).hom.app (Q.obj X) ≫
-          ((Q.commShiftIso n).inv.app X)⟦(1 : ℤ)⟧' := by
+    DerivedCategory.Q.map (t⟦n⟧' ≫ (shiftFunctorComm (CochainComplex C ℤ) 1 n).hom.app X) ≫
+        (DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app (X⟦n⟧) =
+      (DerivedCategory.Q.commShiftIso n).hom.app K ≫ (DerivedCategory.Q.map t ≫ (DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app X)⟦n⟧' ≫
+        (shiftFunctorComm (DerivedCategory C) 1 n).hom.app (DerivedCategory.Q.obj X) ≫
+          ((DerivedCategory.Q.commShiftIso n).inv.app X)⟦(1 : ℤ)⟧' := by
   rw [Functor.map_comp, Functor.map_shiftFunctorComm_hom_app, Functor.map_comp]
   simp [Functor.commShiftIso_hom_naturality_assoc]
 
@@ -84,15 +86,15 @@ of a morphism `δ` determined in the same way by `d` and `t`, as soon as `d'` an
 translates of `d` and `t` up to an isomorphism `e` and the sign `ε`. -/
 lemma eq_units_smul_shift_of_comp {K₁ K₃ M M' : CochainComplex C ℤ} (n : ℤ) (ε : ℤˣ)
     (e : M' ≅ M⟦n⟧) (d : M ⟶ K₃) (d' : M' ⟶ K₃⟦n⟧) (t : M ⟶ K₁⟦(1 : ℤ)⟧)
-    (t' : M' ⟶ K₁⟦n⟧⟦(1 : ℤ)⟧) [IsIso (Q.map d')] (hd : e.hom ≫ d⟦n⟧' = d')
+    (t' : M' ⟶ K₁⟦n⟧⟦(1 : ℤ)⟧) [IsIso (DerivedCategory.Q.map d')] (hd : e.hom ≫ d⟦n⟧' = d')
     (ht : t' = e.hom ≫ (ε • (t⟦n⟧' ≫ (shiftFunctorComm (CochainComplex C ℤ) 1 n).hom.app K₁)))
-    (δ : Q.obj K₃ ⟶ (Q.obj K₁)⟦(1 : ℤ)⟧) (δ' : Q.obj (K₃⟦n⟧) ⟶ (Q.obj (K₁⟦n⟧))⟦(1 : ℤ)⟧)
-    (hδ : Q.map d ≫ δ = Q.map t ≫ (Q.commShiftIso (1 : ℤ)).hom.app K₁)
-    (hδ' : Q.map d' ≫ δ' = Q.map t' ≫ (Q.commShiftIso (1 : ℤ)).hom.app (K₁⟦n⟧)) :
-    δ' = ε • ((Q.commShiftIso n).hom.app K₃ ≫ δ⟦n⟧' ≫
-        (shiftFunctorComm (DerivedCategory C) 1 n).hom.app (Q.obj K₁) ≫
-          ((Q.commShiftIso n).inv.app K₁)⟦(1 : ℤ)⟧') := by
-  rw [← cancel_epi (Q.map d'), hδ', ht, ← hd, Functor.map_comp, Functor.map_comp, assoc,
+    (δ : DerivedCategory.Q.obj K₃ ⟶ (DerivedCategory.Q.obj K₁)⟦(1 : ℤ)⟧) (δ' : DerivedCategory.Q.obj (K₃⟦n⟧) ⟶ (DerivedCategory.Q.obj (K₁⟦n⟧))⟦(1 : ℤ)⟧)
+    (hδ : DerivedCategory.Q.map d ≫ δ = DerivedCategory.Q.map t ≫ (DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app K₁)
+    (hδ' : DerivedCategory.Q.map d' ≫ δ' = DerivedCategory.Q.map t' ≫ (DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app (K₁⟦n⟧)) :
+    δ' = ε • ((DerivedCategory.Q.commShiftIso n).hom.app K₃ ≫ δ⟦n⟧' ≫
+        (shiftFunctorComm (DerivedCategory C) 1 n).hom.app (DerivedCategory.Q.obj K₁) ≫
+          ((DerivedCategory.Q.commShiftIso n).inv.app K₁)⟦(1 : ℤ)⟧') := by
+  rw [← cancel_epi (DerivedCategory.Q.map d'), hδ', ht, ← hd, Functor.map_comp, Functor.map_comp, assoc,
     Functor.map_units_smul, Linear.units_smul_comp, map_shift_shiftFunctorComm, ← hδ]
   simp only [Linear.comp_units_smul, Functor.map_comp, assoc,
     Functor.commShiftIso_hom_naturality_assoc]
@@ -102,10 +104,10 @@ lemma eq_units_smul_shift_of_comp {K₁ K₃ M M' : CochainComplex C ℤ} (n : �
 through the commutation isomorphisms of `Q` with the shifts and the commutation of the shifts by
 `1` and by `n`. -/
 theorem triangleOfSESδ_shift (hS : S.ShortExact) (n : ℤ) :
-    triangleOfSESδ (hS.map_of_exact (shiftFunctor (CochainComplex C ℤ) n)) =
-      n.negOnePow • ((Q.commShiftIso n).hom.app S.X₃ ≫ (triangleOfSESδ hS)⟦n⟧' ≫
-        (shiftFunctorComm (DerivedCategory C) 1 n).hom.app (Q.obj S.X₁) ≫
-          ((Q.commShiftIso n).inv.app S.X₁)⟦(1 : ℤ)⟧') := by
+    DerivedCategory.triangleOfSESδ (hS.map_of_exact (shiftFunctor (CochainComplex C ℤ) n)) =
+      n.negOnePow • ((DerivedCategory.Q.commShiftIso n).hom.app S.X₃ ≫ (DerivedCategory.triangleOfSESδ hS)⟦n⟧' ≫
+        (shiftFunctorComm (DerivedCategory C) 1 n).hom.app (DerivedCategory.Q.obj S.X₁) ≫
+          ((DerivedCategory.Q.commShiftIso n).inv.app S.X₁)⟦(1 : ℤ)⟧') := by
   have := CochainComplex.mappingCone.quasiIso_descShortComplex
     (hS.map_of_exact (shiftFunctor (CochainComplex C ℤ) n))
   exact eq_units_smul_shift_of_comp n n.negOnePow (CochainComplex.mappingCone.shiftIso S.f n).symm
@@ -115,8 +117,8 @@ theorem triangleOfSESδ_shift (hS : S.ShortExact) (n : ℤ) :
     (CochainComplex.mappingCone.triangle ((shiftFunctor (CochainComplex C ℤ) n).map S.f)).mor₃
     (shiftIso_inv_descShortComplex_shift n)
     ((Iso.eq_inv_comp _).2 (shiftIso_hom_triangle_shift_mor₃ n)) _ _
-    (descShortComplex_triangleOfSESδ hS)
-    (descShortComplex_triangleOfSESδ (hS.map_of_exact (shiftFunctor (CochainComplex C ℤ) n)))
+    (DerivedCategory.descShortComplex_triangleOfSESδ hS)
+    (DerivedCategory.descShortComplex_triangleOfSESδ (hS.map_of_exact (shiftFunctor (CochainComplex C ℤ) n)))
 
 /-- **The connecting morphism of a translated short exact sequence, after a functor commuting
 with the shifts.** For `G : D(𝒞) ⥤ 𝒯` commuting with the shifts and `H = Q ⋙ G`, the connecting
@@ -125,19 +127,20 @@ the commutation of `H` with the shift by `n`. -/
 theorem map_triangleOfSESδ_shift {T : Type*} [Category* T] [Preadditive T] [HasShift T ℤ]
     [∀ a : ℤ, (shiftFunctor T a).Additive] (G : DerivedCategory C ⥤ T) [G.CommShift ℤ]
     [G.Additive] (hS : S.ShortExact) (n : ℤ) :
-    G.map (triangleOfSESδ (hS.map_of_exact (shiftFunctor (CochainComplex C ℤ) n))) ≫
-        (G.commShiftIso (1 : ℤ)).hom.app (Q.obj (S.X₁⟦n⟧)) =
-      n.negOnePow • (((Q ⋙ G).commShiftIso n).hom.app S.X₃ ≫
-        (G.map (triangleOfSESδ hS) ≫ (G.commShiftIso (1 : ℤ)).hom.app (Q.obj S.X₁))⟦n⟧' ≫
-          (shiftFunctorComm T 1 n).hom.app (G.obj (Q.obj S.X₁)) ≫
-            (((Q ⋙ G).commShiftIso n).inv.app S.X₁)⟦(1 : ℤ)⟧') := by
+    G.map (DerivedCategory.triangleOfSESδ (hS.map_of_exact (shiftFunctor (CochainComplex C ℤ) n))) ≫
+        (G.commShiftIso (1 : ℤ)).hom.app (DerivedCategory.Q.obj (S.X₁⟦n⟧)) =
+      n.negOnePow • (((DerivedCategory.Q ⋙ G).commShiftIso n).hom.app S.X₃ ≫
+        (G.map (DerivedCategory.triangleOfSESδ hS) ≫ (G.commShiftIso (1 : ℤ)).hom.app (DerivedCategory.Q.obj S.X₁))⟦n⟧' ≫
+          (shiftFunctorComm T 1 n).hom.app (G.obj (DerivedCategory.Q.obj S.X₁)) ≫
+            (((DerivedCategory.Q ⋙ G).commShiftIso n).inv.app S.X₁)⟦(1 : ℤ)⟧') := by
   rw [triangleOfSESδ_shift hS n, Functor.map_units_smul, Linear.units_smul_comp]
   congr 1
-  have h₁ := (G.commShiftIso (1 : ℤ)).hom.naturality ((Q.commShiftIso n).inv.app S.X₁)
-  have h₂ := (G.commShiftIso n).hom.naturality (triangleOfSESδ hS)
+  have h₁ := (G.commShiftIso (1 : ℤ)).hom.naturality ((DerivedCategory.Q.commShiftIso n).inv.app S.X₁)
+  have h₂ := (G.commShiftIso n).hom.naturality (DerivedCategory.triangleOfSESδ hS)
   dsimp at h₁ h₂
   simp only [Functor.commShiftIso_comp_hom_app, Functor.commShiftIso_comp_inv_app,
     Functor.map_comp, assoc, Functor.map_shiftFunctorComm_hom_app, h₁, Iso.inv_hom_id_app_assoc,
     reassoc_of% h₂]
 
 end DerivedCategory
+end Stacks

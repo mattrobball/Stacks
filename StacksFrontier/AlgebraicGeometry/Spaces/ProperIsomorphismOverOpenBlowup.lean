@@ -88,17 +88,19 @@ no stacks attribute. The tag 0GUW is attached to the form that assumes neither,
 Stacks 0868 is `exists_strictTransformSpace_comp_iso_unconditional`. All three names live in the
 namespace `AlgebraicGeometry.Space`. -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0GUW, over Stacks 07VR and 0873 (`h07VR`, `h0873`).** Let
 `f : X ⟶ A` be a morphism of algebraic spaces over `S` and let `U ⊆ A` be an open subspace.
@@ -113,7 +115,7 @@ comparison of the strict transform along a composite of two blowups with the ite
 transform is part (2) of Stacks 0868 (`exists_strictTransformSpace_comp_iso_unconditional`). See
 the module documentation for the argument. -/
 theorem exists_isBlowupAlong_isIso_strictTransformSpaceToBlowUp_of_isProper
-    (hZ : B.Contains (⊤_ Scheme.{u})) {A X : AlgebraicSpaces B S hS} (f : X ⟶ A)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {A X : AlgebraicSpaces B S hS} (f : X ⟶ A)
     (U : OpenSubspaces B S hS A.obj)
     (hAqc : IsQuasiCompactSpace B S hS A.obj) (hAqs : IsAbsolutelyQuasiSeparated B S hS hZ A.obj)
     (hUqc : IsQuasiCompactSpace B S hS U.val.toFunctor)
@@ -176,7 +178,7 @@ theorem exists_isBlowupAlong_isIso_strictTransformSpaceToBlowUp_of_isProper
     ⟨U.val.preimage b₁.hom,
         isOpenSubspace_preimage B S hS b₁.hom U.val A.property A₁.property U.property⟩
   have hU₁ι : IsQuasiCompact B S hS U₁.val.ι :=
-    isQuasiCompact_of_isPullback B S hS (Subfunctor.isPullback_preimage b₁.hom U.val) hUι
+    isQuasiCompact_of_isPullback B S hS (CategoryTheory.Subfunctor.isPullback_preimage b₁.hom U.val) hUι
   have hU₁dense : IsSchemeTheoreticallyDense B S hS U₁.val :=
     isSchemeTheoreticallyDense_preimage_of_isBlowupAlong U Z₀ hb₁ hZ₀pts
   have hU₁qc : IsQuasiCompactSpace B S hS U₁.val.toFunctor :=
@@ -274,3 +276,4 @@ theorem exists_isBlowupAlong_isIso_strictTransformSpaceToBlowUp_of_isProper
 end AlgebraicGeometry.Space
 
 end
+end Stacks

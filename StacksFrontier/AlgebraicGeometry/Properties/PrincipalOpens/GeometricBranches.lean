@@ -56,19 +56,21 @@ over finite sets of components.
 
 @[expose] public noncomputable section
 
-open TopologicalSpace CategoryTheory CategoryTheory.Limits
-open IsLocalRing
+namespace Stacks
+open _root_.TopologicalSpace _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.IsLocalRing
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private lemma encard_eq_iSup_finset_sum_fibres {α β : Type u} (s : Set α)
     (f : α → β) :
     s.encard = ⨆ t : Finset β, ∑ b ∈ t, (s ∩ f ⁻¹' ({b} : Set β)).encard := by
   classical
   let fibre : β → Set α := fun b => s ∩ f ⁻¹' ({b} : Set β)
-  have hdisj : Pairwise (Function.onFun Disjoint fibre) := by
+  have hdisj : _root_.Pairwise (Function.onFun Disjoint fibre) := by
     intro a b hab
     change Disjoint (fibre a) (fibre b)
     rw [Set.disjoint_left]
@@ -434,7 +436,7 @@ private theorem encard_minimalPrimes_strictHenselization_quotient
   let : Algebra A D := (strictHenselizationData A).algebra
   let : Field K := inferInstance
   let : Algebra (ResidueField A) K := inferInstance
-  let : IsHenselization A K D := (strictHenselizationData A).isHenselization
+  let : Stacks.IsLocalRing.IsHenselization A K D := (strictHenselizationData A).isHenselization
   let : IsLocalHom (algebraMap A D) := IsLocalRing.IsHenselization.isLocalHom (L := K)
   let : HenselianLocalRing D := IsLocalRing.IsHenselization.henselian A K
   let hmax : (maximalIdeal A).map (algebraMap A D) = maximalIdeal D :=
@@ -468,7 +470,7 @@ private theorem encard_minimalPrimes_strictHenselization_quotient
   let : Field L0 := inferInstance
   let : Algebra (ResidueField A0) L0 := inferInstance
   let : IsSepClosure (ResidueField A0) L0 := inferInstance
-  let : IsHenselization A0 L0 Q := Qdata.isHenselization
+  let : Stacks.IsLocalRing.IsHenselization A0 L0 Q := Qdata.isHenselization
   let : HenselianLocalRing Q := IsLocalRing.IsHenselization.henselian A0 L0
   let : IsLocalRing D0 := hLocD0
   let : CommRing D0 := inferInstance
@@ -590,8 +592,8 @@ private theorem encard_minimalPrimes_strictHenselization_ringEquiv
   let : Algebra (ResidueField B) KB := inferInstance
   let : IsSepClosure (ResidueField A) K := inferInstance
   let : IsSepClosure (ResidueField B) KB := inferInstance
-  let : IsHenselization A K DA := (strictHenselizationData A).isHenselization
-  let : IsHenselization B KB DB := (strictHenselizationData B).isHenselization
+  let : Stacks.IsLocalRing.IsHenselization A K DA := (strictHenselizationData A).isHenselization
+  let : Stacks.IsLocalRing.IsHenselization B KB DB := (strictHenselizationData B).isHenselization
   let eκ : ResidueField A ≃+* ResidueField B := ResidueField.mapEquiv e
   let : Algebra (ResidueField B) K :=
     ((algebraMap (ResidueField A) K).comp eκ.symm.toRingHom).toAlgebra
@@ -604,13 +606,13 @@ private theorem encard_minimalPrimes_strictHenselization_ringEquiv
     exact isSepClosure_of_equiv_equiv eκ (RingEquiv.refl K) hcompat
   let eK : KB ≃ₐ[ResidueField B] K := IsSepClosure.equiv (ResidueField B) KB K
   let : Algebra B DA := ((algebraMap A DA).comp e.symm.toRingHom).toAlgebra
-  let : HenselianLocalRing DA := IsHenselization.henselian A K
-  let : HenselianLocalRing DB := IsHenselization.henselian B KB
-  have hbaseDA : IsHenselization B K DA := by
-    obtain ⟨a, ha⟩ := IsHenselization.exists_residueFieldEquiv (R := A) (L := K) (Rh := DA)
-    apply IsHenselization.of_ind_etale.{u, u} (IsHenselization.henselian A K)
+  let : HenselianLocalRing DA := Stacks.IsLocalRing.IsHenselization.henselian A K
+  let : HenselianLocalRing DB := Stacks.IsLocalRing.IsHenselization.henselian B KB
+  have hbaseDA : Stacks.IsLocalRing.IsHenselization B K DA := by
+    obtain ⟨a, ha⟩ := Stacks.IsLocalRing.IsHenselization.exists_residueFieldEquiv (R := A) (L := K) (Rh := DA)
+    apply Stacks.IsLocalRing.IsHenselization.of_ind_etale.{u, u} (Stacks.IsLocalRing.IsHenselization.henselian A K)
       (ind_etale_of_base_equiv e.symm (fun b => rfl)
-        (IsHenselization.ind_etale_of_universe_le (R := A) (L := K)))
+        (Stacks.IsLocalRing.IsHenselization.ind_etale_of_universe_le (R := A) (L := K)))
     refine ⟨a, fun b => ?_⟩
     have hres : eκ.symm (residue B b) = residue A (e.symm b) := by
       simp [eκ, ResidueField.mapEquiv, ResidueField.map_residue]
@@ -621,21 +623,21 @@ private theorem encard_minimalPrimes_strictHenselization_ringEquiv
     have hDA : algebraMap B DA b = algebraMap A DA (e.symm b) := by
       simp [RingHom.algebraMap_toAlgebra]
     rw [hK, hDA, ha]
-  have hbaseDB : IsHenselization B K DB := by
-    obtain ⟨a, ha⟩ := IsHenselization.exists_residueFieldEquiv (R := B) (L := KB) (Rh := DB)
-    apply IsHenselization.of_ind_etale.{u, u} (IsHenselization.henselian B KB)
-      (IsHenselization.ind_etale_of_universe_le (R := B) (L := KB))
+  have hbaseDB : Stacks.IsLocalRing.IsHenselization B K DB := by
+    obtain ⟨a, ha⟩ := Stacks.IsLocalRing.IsHenselization.exists_residueFieldEquiv (R := B) (L := KB) (Rh := DB)
+    apply Stacks.IsLocalRing.IsHenselization.of_ind_etale.{u, u} (Stacks.IsLocalRing.IsHenselization.henselian B KB)
+      (Stacks.IsLocalRing.IsHenselization.ind_etale_of_universe_le (R := B) (L := KB))
     refine ⟨eK.toRingEquiv.symm.trans a, fun b => ?_⟩
     change a (eK.symm (algebraMap (ResidueField B) K (residue B b))) = _
     rw [← eK.commutes (residue B b), eK.symm_apply_apply]
     exact ha b
-  let : IsHenselization B K DA := hbaseDA
-  let : IsHenselization B K DB := hbaseDB
+  let : Stacks.IsLocalRing.IsHenselization B K DA := hbaseDA
+  let : Stacks.IsLocalRing.IsHenselization B K DB := hbaseDB
   let : Algebra B K :=
     ((algebraMap (ResidueField B) K).comp (residue B)).toAlgebra
-  obtain ⟨aDA, haDA⟩ := IsHenselization.exists_residueFieldEquiv
+  obtain ⟨aDA, haDA⟩ := Stacks.IsLocalRing.IsHenselization.exists_residueFieldEquiv
     (R := B) (L := K) (Rh := DA)
-  obtain ⟨aDB, haDB⟩ := IsHenselization.exists_residueFieldEquiv
+  obtain ⟨aDB, haDB⟩ := Stacks.IsLocalRing.IsHenselization.exists_residueFieldEquiv
     (R := B) (L := K) (Rh := DB)
   let pDA : DA →ₐ[B] K :=
     { toRingHom := aDA.symm.toRingHom.comp (residue DA)
@@ -662,8 +664,8 @@ private theorem encard_minimalPrimes_strictHenselization_ringEquiv
     change aDB.symm (residue DB y) = z
     rw [hy, aDB.symm_apply_apply]
   obtain ⟨eD, -⟩ := HenselianLocalRing.existsUnique_algEquiv_of_ind_etale
-    (IsHenselization.ind_etale_of_universe_le (R := B) (L := K))
-    (IsHenselization.ind_etale_of_universe_le (R := B) (L := K))
+    (Stacks.IsLocalRing.IsHenselization.ind_etale_of_universe_le (R := B) (L := K))
+    (Stacks.IsLocalRing.IsHenselization.ind_etale_of_universe_le (R := B) (L := K))
     pDA pDB hpDAsurj hpDBsurj
   exact Set.encard_congr (minimalPrimes_equiv_of_ringEquiv eD.toRingEquiv)
 
@@ -703,7 +705,7 @@ private theorem encard_minimalPrimes_henselization_quotient
   let : CommRing D := (henselizationData A).commRing
   let : IsLocalRing D := (henselizationData A).isLocalRing
   let : Algebra A D := (henselizationData A).algebra
-  let : IsHenselization A (ResidueField A) D := (henselizationData A).isHenselization
+  let : Stacks.IsLocalRing.IsHenselization A (ResidueField A) D := (henselizationData A).isHenselization
   let : IsLocalHom (algebraMap A D) := (henselizationData A).isLocalHom
   let : HenselianLocalRing D := IsLocalRing.IsHenselization.henselian A (ResidueField A)
   let hmax : (maximalIdeal A).map (algebraMap A D) = maximalIdeal D :=
@@ -728,7 +730,7 @@ private theorem encard_minimalPrimes_henselization_quotient
   let : IsLocalRing Q := Qdata.isLocalRing
   let : Algebra A0 Q := Qdata.algebra
   let : IsLocalHom (algebraMap A0 Q) := Qdata.isLocalHom
-  let : IsHenselization A0 (ResidueField A0) Q := Qdata.isHenselization
+  let : Stacks.IsLocalRing.IsHenselization A0 (ResidueField A0) Q := Qdata.isHenselization
   let : HenselianLocalRing Q := IsLocalRing.IsHenselization.henselian A0 (ResidueField A0)
   obtain ⟨eDQ, -⟩ := HenselianLocalRing.existsUnique_algEquiv_of_ind_etale
     hIndD0 (IsLocalRing.IsHenselization.ind_etale_of_universe_le (R := A0) (ResidueField A0))
@@ -754,18 +756,18 @@ private theorem encard_minimalPrimes_henselization_ringEquiv
   let : IsLocalRing DB := (henselizationData B).isLocalRing
   let : Algebra A DA := (henselizationData A).algebra
   let : Algebra B DB := (henselizationData B).algebra
-  let : IsHenselization A (ResidueField A) DA := (henselizationData A).isHenselization
-  let : IsHenselization B (ResidueField B) DB := (henselizationData B).isHenselization
-  let : HenselianLocalRing DA := IsHenselization.henselian A (ResidueField A)
-  let : HenselianLocalRing DB := IsHenselization.henselian B (ResidueField B)
+  let : Stacks.IsLocalRing.IsHenselization A (ResidueField A) DA := (henselizationData A).isHenselization
+  let : Stacks.IsLocalRing.IsHenselization B (ResidueField B) DB := (henselizationData B).isHenselization
+  let : HenselianLocalRing DA := Stacks.IsLocalRing.IsHenselization.henselian A (ResidueField A)
+  let : HenselianLocalRing DB := Stacks.IsLocalRing.IsHenselization.henselian B (ResidueField B)
   let : Algebra B DA := ((algebraMap A DA).comp e.symm.toRingHom).toAlgebra
   let eκ : ResidueField A ≃+* ResidueField B := ResidueField.mapEquiv e
-  have hbaseDA : IsHenselization B (ResidueField B) DA := by
-    obtain ⟨a, ha⟩ := IsHenselization.exists_residueFieldEquiv
+  have hbaseDA : Stacks.IsLocalRing.IsHenselization B (ResidueField B) DA := by
+    obtain ⟨a, ha⟩ := Stacks.IsLocalRing.IsHenselization.exists_residueFieldEquiv
       (R := A) (L := ResidueField A) (Rh := DA)
-    apply IsHenselization.of_ind_etale.{u, u} (IsHenselization.henselian A (ResidueField A))
+    apply Stacks.IsLocalRing.IsHenselization.of_ind_etale.{u, u} (Stacks.IsLocalRing.IsHenselization.henselian A (ResidueField A))
       (ind_etale_of_base_equiv e.symm (fun _ => rfl)
-        (IsHenselization.ind_etale_of_universe_le (R := A) (ResidueField A)))
+        (Stacks.IsLocalRing.IsHenselization.ind_etale_of_universe_le (R := A) (ResidueField A)))
     refine ⟨eκ.symm.trans a, fun b => ?_⟩
     have hres : eκ.symm (residue B b) = residue A (e.symm b) := by
       simp [eκ, ResidueField.mapEquiv, ResidueField.map_residue]
@@ -775,10 +777,10 @@ private theorem encard_minimalPrimes_henselization_ringEquiv
     rw [show algebraMap (ResidueField B) (ResidueField B) (residue B b) = residue B b from rfl,
       hres, hDA, ← ha (e.symm b)]
     rfl
-  let : IsHenselization B (ResidueField B) DA := hbaseDA
-  let : IsLocalHom (algebraMap B DA) := IsHenselization.isLocalHom (L := ResidueField B)
+  let : Stacks.IsLocalRing.IsHenselization B (ResidueField B) DA := hbaseDA
+  let : IsLocalHom (algebraMap B DA) := Stacks.IsLocalRing.IsHenselization.isLocalHom (L := ResidueField B)
   have hbijDA : Function.Bijective (ResidueField.map (algebraMap B DA)) := by
-    obtain ⟨a, ha⟩ := IsHenselization.exists_residueFieldEquiv
+    obtain ⟨a, ha⟩ := Stacks.IsLocalRing.IsHenselization.exists_residueFieldEquiv
       (R := B) (L := ResidueField B) (Rh := DA)
     have hmap : (ResidueField.map (algebraMap B DA)) = a.toRingHom := by
       apply RingHom.ext
@@ -789,8 +791,8 @@ private theorem encard_minimalPrimes_henselization_ringEquiv
     rw [hmap]
     exact a.bijective
   obtain ⟨eD, -⟩ := HenselianLocalRing.existsUnique_algEquiv_of_ind_etale
-    (IsHenselization.ind_etale_of_universe_le (R := B) (ResidueField B) (Rh := DA))
-    (IsHenselization.ind_etale_of_universe_le (R := B) (ResidueField B) (Rh := DB))
+    (Stacks.IsLocalRing.IsHenselization.ind_etale_of_universe_le (R := B) (ResidueField B) (Rh := DA))
+    (Stacks.IsLocalRing.IsHenselization.ind_etale_of_universe_le (R := B) (ResidueField B) (Rh := DB))
     (residueAlgHomOfBijective hbijDA)
     (residueAlgHomOfBijective (henselizationData B).residueFieldMap_bijective)
     (residueAlgHomOfBijective_surjective hbijDA)
@@ -811,6 +813,7 @@ public theorem isGeometricallyUnibranchRing_of_ringEquiv
   exact h
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private noncomputable def localizationQuotientAtPrimeEquiv
     {A : Type u} [CommRing A] (J p : Ideal A) [p.IsPrime] (hJp : J ≤ p) :
@@ -862,21 +865,21 @@ private noncomputable def localizationQuotientAtPrimeEquiv
     (RingHom.quotientKerEquivOfSurjective hsurj)
 
 private theorem vanishingComponentStalk_quotientEquiv
-    {X : Scheme.{u}} (C : Closeds X) (hC : (C : Set X) ∈ irreducibleComponents X)
+    {X : AlgebraicGeometry.Scheme.{u}} (C : Closeds X) (hC : (C : Set X) ∈ irreducibleComponents X)
     (x : X) (hx : x ∈ (C : Set X)) (V : X.affineOpens)
     (hxV : x ∈ (V : X.Opens))
-    (y : (Scheme.IdealSheafData.vanishingIdeal C).subscheme)
-    (hy : (Scheme.IdealSheafData.vanishingIdeal C).subschemeι y = x) :
+    (y : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C).subscheme)
+    (hy : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C).subschemeι y = x) :
     ∃ q : minimalPrimes (X.presheaf.stalk x),
-      ∃ _ : ((Scheme.IdealSheafData.vanishingIdeal C).subscheme.presheaf.stalk y) ≃+*
+      ∃ _ : ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C).subscheme.presheaf.stalk y) ≃+*
         (X.presheaf.stalk x ⧸ q.val),
-        q.val = ((Scheme.IdealSheafData.vanishingIdeal C).ideal V).map
+        q.val = ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C).ideal V).map
           (X.presheaf.germ (V : X.Opens) x hxV).hom := by
   classical
-  let I : X.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal C
+  let I : X.IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C
   let U : X.Opens := V
   have hxU : x ∈ U := hxV
-  let : IsOpenImmersion V.property.fromSpec := V.property.isOpenImmersion_fromSpec
+  let : AlgebraicGeometry.IsOpenImmersion V.property.fromSpec := V.property.isOpenImmersion_fromSpec
   let A := Γ(X, U)
   let fromSpec := V.property.fromSpec
   let p : PrimeSpectrum A := V.property.primeIdealOf ⟨x, hxU⟩
@@ -889,7 +892,7 @@ private theorem vanishingComponentStalk_quotientEquiv
   let J : Ideal A := I.ideal V
   have hJ : J = PrimeSpectrum.vanishingIdeal Z := by
     dsimp [J, I, Z]
-    exact Scheme.IdealSheafData.vanishingIdeal_ideal C ⟨U, V.property⟩
+    exact AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_ideal C ⟨U, V.property⟩
   have hJmin : J ∈ minimalPrimes A := by
     rw [hJ, PrimeSpectrum.vanishingIdeal_mem_minimalPrimes,
       (isClosed_of_mem_irreducibleComponents Z hZ).closure_eq]
@@ -931,24 +934,24 @@ private theorem vanishingComponentStalk_quotientEquiv
   let z := quotientPrime J p.asIdeal hJp
   let chart := I.subschemeCover.f V
   have hchart : chart ≫ I.subschemeι =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) ≫ fromSpec := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) ≫ fromSpec := by
     rw [I.subschemeCover_map_subschemeι, I.glueDataObjι_ι]
   have hz : I.subschemeι (chart z) = x := by
-    have hz' : (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))).base z = p :=
+    have hz' : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))).base z = p :=
       quotientPrime_comap J p.asIdeal hJp
     change (chart ≫ I.subschemeι).base z = x
     rw [hchart]
     exact (congrArg fromSpec hz').trans hp
   have hychart : chart z = y := Subtype.ext (hz.trans hy.symm)
   subst y
-  have hopen : IsOpenImmersion chart := by
+  have hopen : AlgebraicGeometry.IsOpenImmersion chart := by
     dsimp [chart]
     exact I.subschemeCover.map_prop V
   have : IsIso (chart.stalkMap z) :=
-    (IsOpenImmersion.iff_isIso_stalkMap.mp hopen).2 z
+    (AlgebraicGeometry.IsOpenImmersion.iff_isIso_stalkMap.mp hopen).2 z
   let eChart : (Localization.AtPrime z.asIdeal) ≃+*
     I.subscheme.presheaf.stalk (chart z) :=
-    (Spec.stalkIso (CommRingCat.of (A ⧸ J)) z).commRingCatIsoToRingEquiv.symm.trans
+    (AlgebraicGeometry.Spec.stalkIso (CommRingCat.of (A ⧸ J)) z).commRingCatIsoToRingEquiv.symm.trans
       ((asIso (chart.stalkMap z)).commRingCatIsoToRingEquiv.symm)
   have hqAmbient : q.val = J.map (algebraMap A (X.presheaf.stalk x)) := by
     calc
@@ -969,18 +972,18 @@ private theorem vanishingComponentStalk_quotientEquiv
 /-- The irreducible components of `X` through `x` correspond to the minimal primes of the stalk at
 `x`, and the stalk of a reduced component at `x` is the quotient of that stalk by the matching
 prime. -/
-private theorem exists_components_equiv_minimalPrimes_stalk (X : Scheme.{u}) (x : X) :
+private theorem exists_components_equiv_minimalPrimes_stalk (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     ∃ e : {Z : Set X // Z ∈ irreducibleComponents X ∧ x ∈ Z} ≃
         minimalPrimes (X.presheaf.stalk x),
       ∀ (C : Closeds X) (hC : (C : Set X) ∈ irreducibleComponents X) (hxC : x ∈ (C : Set X))
-        (y : (Scheme.IdealSheafData.vanishingIdeal C).subscheme),
-        (Scheme.IdealSheafData.vanishingIdeal C).subschemeι y = x →
-        Nonempty ((Scheme.IdealSheafData.vanishingIdeal C).subscheme.presheaf.stalk y ≃+*
+        (y : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C).subscheme),
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C).subschemeι y = x →
+        Nonempty ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C).subscheme.presheaf.stalk y ≃+*
           X.presheaf.stalk x ⧸ (e ⟨C, hC, hxC⟩).val) := by
   classical
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, _⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (a := x) (by trivial) isOpen_univ
-  let : IsOpenImmersion hV.fromSpec := hV.isOpenImmersion_fromSpec
+  let : AlgebraicGeometry.IsOpenImmersion hV.fromSpec := hV.isOpenImmersion_fromSpec
   let p : PrimeSpectrum Γ(X, V) := hV.primeIdealOf ⟨x, hxV⟩
   have hp : hV.fromSpec p = x := hV.fromSpec_primeIdealOf ⟨x, hxV⟩
   let ePoint : {Z : irreducibleComponents X // x ∈ (Z : Set X)} ≃
@@ -1018,10 +1021,10 @@ private theorem exists_components_equiv_minimalPrimes_stalk (X : Scheme.{u}) (x 
   let A := Γ(X, V)
   let Vaff : X.affineOpens := ⟨V, hV⟩
   let W : Set (PrimeSpectrum A) := hV.fromSpec ⁻¹' (C : Set X)
-  have hJ : (Scheme.IdealSheafData.vanishingIdeal C).ideal Vaff =
+  have hJ : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C).ideal Vaff =
       PrimeSpectrum.vanishingIdeal W := by
     dsimp [W, A, Vaff]
-    exact Scheme.IdealSheafData.vanishingIdeal_ideal C ⟨V, hV⟩
+    exact AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_ideal C ⟨V, hV⟩
   have hmap : eStalk.toRingHom.comp (algebraMap A (Localization.AtPrime p.asIdeal)) =
       (X.presheaf.germ V x hxV).hom := by
     ext a
@@ -1040,17 +1043,17 @@ private theorem exists_components_equiv_minimalPrimes_stalk (X : Scheme.{u}) (x 
 components through that point, counted with multiplicity one per component. -/
 @[stacks 0E20 "geometric_branches_sum"]
 public theorem numberOfGeometricBranches_eq_iSup_sum_components
-    (X : Scheme.{u}) (x : X) :
+    (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     numberOfGeometricBranches X x =
       ⨆ s : Finset {Z : Set X // Z ∈ irreducibleComponents X ∧ x ∈ Z},
         ∑ Z ∈ s,
         let C : Closeds X :=
           ⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property.1⟩
-        let I := Scheme.IdealSheafData.vanishingIdeal C
+        let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C
         numberOfGeometricBranches I.subscheme
           (⟨x, by
-            change x ∈ ((Scheme.IdealSheafData.vanishingIdeal C).support : Set X)
-            have h := Scheme.IdealSheafData.coe_support_vanishingIdeal C
+            change x ∈ ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C).support : Set X)
+            have h := AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal C
             exact h.symm ▸ (show x ∈ (C : Set X) from Z.property.2)⟩ : I.subscheme) := by
   classical
   obtain ⟨e, he⟩ := exists_components_equiv_minimalPrimes_stalk X x
@@ -1061,7 +1064,7 @@ public theorem numberOfGeometricBranches_eq_iSup_sum_components
   let : CommRing D := Ddata.commRing
   let : IsLocalRing D := Ddata.isLocalRing
   let : Algebra A D := Ddata.algebra
-  let : IsHenselization A (SeparableClosure (ResidueField A)) D := Ddata.isHenselization
+  let : Stacks.IsLocalRing.IsHenselization A (SeparableClosure (ResidueField A)) D := Ddata.isHenselization
   let : Module.FaithfullyFlat A D :=
     IsLocalRing.IsHenselization.faithfullyFlat (R := A) (L := SeparableClosure (ResidueField A))
       (Rh := D)
@@ -1071,15 +1074,15 @@ public theorem numberOfGeometricBranches_eq_iSup_sum_components
   rw [Equiv.finsetCongr_apply, Finset.sum_map]
   refine Finset.sum_congr rfl fun Z _ => ?_
   let C : Closeds X := ⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property.1⟩
-  let y : (Scheme.IdealSheafData.vanishingIdeal C).subscheme := ⟨x, by
-    change x ∈ ((Scheme.IdealSheafData.vanishingIdeal C).support : Set X)
-    have h := Scheme.IdealSheafData.coe_support_vanishingIdeal C
+  let y : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C).subscheme := ⟨x, by
+    change x ∈ ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C).support : Set X)
+    have h := AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal C
     exact h.symm ▸ (show x ∈ (C : Set X) from Z.property.2)⟩
   obtain ⟨eC⟩ := he C Z.property.1 Z.property.2 y rfl
   have : (e Z).val.IsPrime := (e Z).property.isPrime
   have : IsLocalRing (A ⧸ (e Z).val) := isLocalRing_quotient_of_proper_ideal this.ne_top
   change Set.encard (minimalPrimes (D ⧸ (e Z).val.map (algebraMap A D))) =
-    numberOfGeometricBranches (Scheme.IdealSheafData.vanishingIdeal C).subscheme y
+    numberOfGeometricBranches (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C).subscheme y
   rw [encard_minimalPrimes_strictHenselization_quotient A (e Z).val (e Z).property,
     numberOfGeometricBranches_eq_numberOfGeometricBranchesOfLocalRing,
     numberOfGeometricBranchesOfLocalRing_eq_encard_minimalPrimes,
@@ -1091,17 +1094,17 @@ public theorem numberOfGeometricBranches_eq_iSup_sum_components
 point, counted with multiplicity one per component. -/
 @[stacks 0E20 "branches_sum"]
 public theorem numberOfBranches_eq_iSup_sum_components
-    (X : Scheme.{u}) (x : X) :
+    (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     numberOfBranches X x =
       ⨆ s : Finset {Z : Set X // Z ∈ irreducibleComponents X ∧ x ∈ Z},
         ∑ Z ∈ s,
         let C : Closeds X :=
           ⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property.1⟩
-        let I := Scheme.IdealSheafData.vanishingIdeal C
+        let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C
         numberOfBranches I.subscheme
           (⟨x, by
-            change x ∈ ((Scheme.IdealSheafData.vanishingIdeal C).support : Set X)
-            have h := Scheme.IdealSheafData.coe_support_vanishingIdeal C
+            change x ∈ ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C).support : Set X)
+            have h := AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal C
             exact h.symm ▸ (show x ∈ (C : Set X) from Z.property.2)⟩ : I.subscheme) := by
   classical
   obtain ⟨e, he⟩ := exists_components_equiv_minimalPrimes_stalk X x
@@ -1112,7 +1115,7 @@ public theorem numberOfBranches_eq_iSup_sum_components
   let : CommRing D := Ddata.commRing
   let : IsLocalRing D := Ddata.isLocalRing
   let : Algebra A D := Ddata.algebra
-  let : IsHenselization A (ResidueField A) D := Ddata.isHenselization
+  let : Stacks.IsLocalRing.IsHenselization A (ResidueField A) D := Ddata.isHenselization
   let : Module.FaithfullyFlat A D :=
     IsLocalRing.IsHenselization.faithfullyFlat (R := A) (L := ResidueField A)
       (Rh := D)
@@ -1122,15 +1125,15 @@ public theorem numberOfBranches_eq_iSup_sum_components
   rw [Equiv.finsetCongr_apply, Finset.sum_map]
   refine Finset.sum_congr rfl fun Z _ => ?_
   let C : Closeds X := ⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property.1⟩
-  let y : (Scheme.IdealSheafData.vanishingIdeal C).subscheme := ⟨x, by
-    change x ∈ ((Scheme.IdealSheafData.vanishingIdeal C).support : Set X)
-    have h := Scheme.IdealSheafData.coe_support_vanishingIdeal C
+  let y : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C).subscheme := ⟨x, by
+    change x ∈ ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C).support : Set X)
+    have h := AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal C
     exact h.symm ▸ (show x ∈ (C : Set X) from Z.property.2)⟩
   obtain ⟨eC⟩ := he C Z.property.1 Z.property.2 y rfl
   have : (e Z).val.IsPrime := (e Z).property.isPrime
   have : IsLocalRing (A ⧸ (e Z).val) := isLocalRing_quotient_of_proper_ideal this.ne_top
   change Set.encard (minimalPrimes (D ⧸ (e Z).val.map (algebraMap A D))) =
-    numberOfBranches (Scheme.IdealSheafData.vanishingIdeal C).subscheme y
+    numberOfBranches (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C).subscheme y
   rw [encard_minimalPrimes_henselization_quotient A (e Z).val (e Z).property,
     numberOfBranches_eq_numberOfBranchesOfLocalRing,
     numberOfBranchesOfLocalRing_eq_encard_minimalPrimes,
@@ -1139,3 +1142,4 @@ public theorem numberOfBranches_eq_iSup_sum_components
 
 
 end AlgebraicGeometry
+end Stacks

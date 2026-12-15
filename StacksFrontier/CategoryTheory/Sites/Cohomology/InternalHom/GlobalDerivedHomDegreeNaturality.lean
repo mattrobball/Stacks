@@ -54,9 +54,10 @@ statement of 0B6E's result, and it is registered against no tag.
 * [Stacks Project, Tag 08JA](https://stacks.math.columbia.edu/tag/08JA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.ModuleSections
 open Stacks.Cohomology.SiteModules
 
@@ -231,3 +232,4 @@ theorem globalDerivedHomDegreeEquiv_naturality
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

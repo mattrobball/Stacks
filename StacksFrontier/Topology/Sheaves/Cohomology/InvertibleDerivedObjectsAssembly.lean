@@ -186,7 +186,7 @@ public theorem nonempty_retract_tensor_toOXMod (D : ProductDecomposition X) (n :
   Stacks.SheafOfModules.RingSheafProductFactor.nonempty_retract_tensorObj_restrictScalars
     (Stacks.SheafOfModules.RingSheafProductFactor.ProductPresentation.ofIso D.iso) n L
 
-variable [HasDerivedCategory.{d} (Mod X.sheaf)]
+variable [HasDerivedCategory.{d} (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf)]
 
 /-- **The derived orthogonality of the factors, for arbitrary modules over them, one of which is
 flat.** For `n ≠ m`, an `𝒪_n`-module `L` which is flat over `𝒪_X` and an *arbitrary* `𝒪_m`-module
@@ -213,8 +213,8 @@ public theorem isZero_derivedTensor_toOXMod (D : ProductDecomposition X) {n m : 
       ((D.toOXMod n).obj L)) :
     letI := Stacks.Cohomology.MonoidalDerived.derivedCategoryMonoidalCategory.{u, d} X
     IsZero (MonoidalCategory.tensorObj
-      ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj ((D.toOXMod n).obj L))
-      ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj ((D.toOXMod m).obj L'))) :=
+      ((DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj ((D.toOXMod n).obj L))
+      ((DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj ((D.toOXMod m).obj L'))) :=
   Stacks.Cohomology.MonoidalDerived.isZero_derivedTensor_of_isZero_tensor_of_isFlat_left X _ _ hL
     (D.isZero_tensor_toOXMod hmn L L')
 
@@ -230,8 +230,8 @@ public theorem isZero_derivedTensor_toOXMod_right (D : ProductDecomposition X) {
       ((D.toOXMod m).obj L')) :
     letI := Stacks.Cohomology.MonoidalDerived.derivedCategoryMonoidalCategory.{u, d} X
     IsZero (MonoidalCategory.tensorObj
-      ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj ((D.toOXMod n).obj L))
-      ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj ((D.toOXMod m).obj L'))) :=
+      ((DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj ((D.toOXMod n).obj L))
+      ((DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj ((D.toOXMod m).obj L'))) :=
   Stacks.Cohomology.MonoidalDerived.isZero_derivedTensor_of_isZero_tensor_of_isFlat_right X _ _
     hL' (D.isZero_tensor_toOXMod hmn L L')
 
@@ -253,10 +253,10 @@ public theorem isZero_derivedTensor_toOXMod_factor (D : ProductDecomposition X) 
     (L' : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor m))) :
     letI := Stacks.Cohomology.MonoidalDerived.derivedCategoryMonoidalCategory.{u, d} X
     IsZero (MonoidalCategory.tensorObj
-      ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj
+      ((DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj
         ((D.toOXMod n).obj
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n)))))
-      ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj ((D.toOXMod m).obj L'))) :=
+      ((DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj ((D.toOXMod m).obj L'))) :=
   D.isZero_derivedTensor_toOXMod hmn _ L' (D.isFlat_toOXMod_unit n)
 
 /-- **The same with the factor on the right, again with no flatness hypothesis.** For `n ≠ m` and
@@ -266,8 +266,8 @@ public theorem isZero_derivedTensor_toOXMod_factor_right (D : ProductDecompositi
     (L : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n))) :
     letI := Stacks.Cohomology.MonoidalDerived.derivedCategoryMonoidalCategory.{u, d} X
     IsZero (MonoidalCategory.tensorObj
-      ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj ((D.toOXMod n).obj L))
-      ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj
+      ((DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj ((D.toOXMod n).obj L))
+      ((DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj
         ((D.toOXMod m).obj
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor m)))))) :=
   D.isZero_derivedTensor_toOXMod_right hmn L _ (D.isFlat_toOXMod_unit m)
@@ -301,19 +301,19 @@ public theorem isZero_derivedTensor_toOXMod_of_retract (D : ProductDecomposition
     (L : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor n)))
     (L' : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor m)))
     (ret : letI := Stacks.Cohomology.MonoidalDerived.derivedCategoryMonoidalCategory.{u, d} X
-      Retract ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj ((D.toOXMod m).obj L'))
+      Retract ((DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj ((D.toOXMod m).obj L'))
         (MonoidalCategory.tensorObj
-          ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj
+          ((DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj
             ((D.toOXMod m).obj
               (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor m)))))
-          ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj ((D.toOXMod m).obj L')))) :
+          ((DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj ((D.toOXMod m).obj L')))) :
     letI := Stacks.Cohomology.MonoidalDerived.derivedCategoryMonoidalCategory.{u, d} X
     IsZero (MonoidalCategory.tensorObj
-      ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj ((D.toOXMod n).obj L))
-      ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj ((D.toOXMod m).obj L'))) := by
+      ((DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj ((D.toOXMod n).obj L))
+      ((DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj ((D.toOXMod m).obj L'))) := by
   let := Stacks.Cohomology.MonoidalDerived.derivedCategoryMonoidalCategory.{u, d} X
-  refine isZero_of_retract (ret.map (MonoidalCategory.tensorLeft
-    ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj ((D.toOXMod n).obj L)))) ?_
+  refine CategoryTheory.Limits.isZero_of_retract (ret.map (MonoidalCategory.tensorLeft
+    ((DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj ((D.toOXMod n).obj L)))) ?_
   exact (Stacks.Cohomology.MonoidalDerived.isZero_tensorObj_of_isZero_left X _
       (D.isZero_derivedTensor_toOXMod_factor_right hmn L)).of_iso
     (MonoidalCategory.associator _ _ _).symm
@@ -331,15 +331,15 @@ A step of the proof of an implication of Stacks 0FPG, not a clause of it, so it 
 public theorem nonempty_retract_derivedTensor_toOXMod (D : ProductDecomposition X) (m : ℤ)
     (L' : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor m))) :
     letI := Stacks.Cohomology.MonoidalDerived.derivedCategoryMonoidalCategory.{u, d} X
-    Nonempty (Retract ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj ((D.toOXMod m).obj L'))
+    Nonempty (Retract ((DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj ((D.toOXMod m).obj L'))
       (MonoidalCategory.tensorObj
-        ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj
+        ((DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj
           ((D.toOXMod m).obj
             (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor m)))))
-        ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj ((D.toOXMod m).obj L')))) := by
+        ((DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj ((D.toOXMod m).obj L')))) := by
   let := Stacks.Cohomology.MonoidalDerived.derivedCategoryMonoidalCategory.{u, d} X
   obtain ⟨ret⟩ := D.nonempty_retract_tensor_toOXMod m L'
-  exact ⟨(ret.map (DerivedCategory.singleFunctor (Mod X.sheaf) 0)).trans
+  exact ⟨(ret.map (DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0)).trans
     (Retract.ofIso (Stacks.Cohomology.MonoidalDerived.derivedTensorSingleIso.{u, d} X
       ((D.toOXMod m).obj
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor m))))
@@ -366,8 +366,8 @@ public theorem isZero_derivedTensor_toOXMod_of_ne (D : ProductDecomposition X) {
     (L' : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (D.factor m))) :
     letI := Stacks.Cohomology.MonoidalDerived.derivedCategoryMonoidalCategory.{u, d} X
     IsZero (MonoidalCategory.tensorObj
-      ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj ((D.toOXMod n).obj L))
-      ((DerivedCategory.singleFunctor (Mod X.sheaf) 0).obj ((D.toOXMod m).obj L'))) := by
+      ((DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj ((D.toOXMod n).obj L))
+      ((DerivedCategory.singleFunctor (Stacks.SheafOfModules.DerivedMonoidal.Mod X.sheaf) 0).obj ((D.toOXMod m).obj L'))) := by
   obtain ⟨ret⟩ := D.nonempty_retract_derivedTensor_toOXMod.{u, d} m L'
   exact D.isZero_derivedTensor_toOXMod_of_retract hmn L L' ret
 

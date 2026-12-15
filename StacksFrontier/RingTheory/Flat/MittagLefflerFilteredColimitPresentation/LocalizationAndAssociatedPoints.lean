@@ -58,11 +58,12 @@ associated points of the closed fibre.
 * [Stacks Project, Tag 05U7](https://stacks.math.columbia.edu/tag/05U7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing AlgebraicGeometry
-open scoped AlgebraicGeometry
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing _root_.AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
+open scoped _root_.TensorProduct
 
 universe u v uM uP uQ uN w
 
@@ -405,7 +406,7 @@ private theorem associatedPoints_fiber_finite
     @AlgebraicGeometry.SheafOfModules.pullback_isFiniteType
       (f.fiber s).toRingedSpace X.toRingedSpace (f.fiberι s).toLRSHom.toShHom F
       (inferInstanceAs F.IsFiniteType)
-  let : G.IsCoherent :=
+  let : (Root.SheafOfModules.IsCoherent G) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isQuasicoherent_of_isFiniteType G
   have h := AlgebraicGeometry.associatedPoints_inter_finite G ⊤ isCompact_univ
   simpa using h
@@ -441,13 +442,13 @@ private alias associatedPoints_eq_of_iso := AlgebraicGeometry.associatedPoints_e
 
 private noncomputable def fiberModuleIso {A B S : Scheme.{u}}
     (i : A ⟶ B) (f : B ⟶ S) (F : B.Modules) (s : S) :
-    ((Scheme.Modules.pullback (fiberMapOfSourceHom i f s)).obj
+    ((Scheme.Modules.pullback (AlgebraicGeometry.fiberMapOfSourceHom i f s)).obj
         ((Scheme.Modules.pullback (f.fiberι s)).obj F)) ≅
       ((Scheme.Modules.pullback ((i ≫ f).fiberι s)).obj
         ((Scheme.Modules.pullback i).obj F)) := by
-  have hmap : fiberMapOfSourceHom i f s ≫ f.fiberι s =
-      (i ≫ f).fiberι s ≫ i := fiberMapOfSourceHom_fiberι i f s
-  exact (Scheme.Modules.pullbackComp (fiberMapOfSourceHom i f s) (f.fiberι s)).app F ≪≫
+  have hmap : AlgebraicGeometry.fiberMapOfSourceHom i f s ≫ f.fiberι s =
+      (i ≫ f).fiberι s ≫ i := AlgebraicGeometry.fiberMapOfSourceHom_fiberι i f s
+  exact (Scheme.Modules.pullbackComp (AlgebraicGeometry.fiberMapOfSourceHom i f s) (f.fiberι s)).app F ≪≫
     (Scheme.Modules.pullbackCongr hmap).app F ≪≫
       ((Scheme.Modules.pullbackComp ((i ≫ f).fiberι s) i).app F).symm
 
@@ -460,13 +461,13 @@ private lemma associatedPoints_fiber_specialize_of_openImmersion
     ∀ z ∈ Stacks.Divisors.associatedPoints
       ((Scheme.Modules.pullback ((j ≫ f).fiberι s)).obj
         ((Scheme.Modules.pullback j).obj F)), ((j ≫ f).fiberι s z) ⤳ x := by
-  let m := fiberMapOfSourceHom j f s
+  let m := AlgebraicGeometry.fiberMapOfSourceHom j f s
   let G := (Scheme.Modules.pullback (f.fiberι s)).obj F
   have : G.IsQuasicoherent := AlgebraicGeometry.pullback_isQuasicoherent' (f.fiberι s) F
   have := isLocallyNoetherian_fiber f s
   have := isLocallyNoetherian_fiber (j ≫ f) s
   have : Etale m := MorphismProperty.of_isPullback
-    (fiberMapOfSourceHom_isPullback j f s).flip inferInstance
+    (AlgebraicGeometry.fiberMapOfSourceHom_isPullback j f s).flip inferInstance
   intro z hz
   have hz' : z ∈ Stacks.Divisors.associatedPoints ((Scheme.Modules.pullback m).obj G) :=
     (associatedPoints_eq_of_iso (fiberModuleIso j f F s)).symm ▸ hz
@@ -474,7 +475,7 @@ private lemma associatedPoints_fiber_specialize_of_openImmersion
   apply j.isOpenEmbedding.isInducing.specializes_iff.mp
   have he : f.fiberι s (m z) = j ((j ≫ f).fiberι s z) :=
     congrArg (fun k : (j ≫ f).fiber s ⟶ X => k z)
-      (fiberMapOfSourceHom_fiberι j f s)
+      (AlgebraicGeometry.fiberMapOfSourceHom_fiberι j f s)
   rwa [← he]
 
 private lemma germ_injective_of_associatedPoints_specialize
@@ -522,3 +523,4 @@ lemma fiber_sections_smul_injective
     (hh.trans (G.val.germ_smul y ⊤ (by simp) ((f.fiberι s).appTop r) b))
 
 end
+end Stacks

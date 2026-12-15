@@ -79,7 +79,7 @@ theorem rightAdjointObjIsDefined_of_isGrothendieckAbelian
   have : ∀ U : (DerivedCategory A)ᵒᵖ, Small.{v} (P.obj U) := fun U ↦ hsmall U.unop Y
   have : ∀ α : Type v, PreservesLimitsOfShape (Discrete α) P := fun α ↦
     have := preservesLimitsOfShape_op (Discrete α) F
-    have := preservesLimitsOfShape_preadditiveYoneda_obj (J := Discrete α) Y
+    have := CategoryTheory.preservesLimitsOfShape_preadditiveYoneda_obj (J := Discrete α) Y
     inferInstance
   have : P.IsHomological :=
     main_statement_comp_triangulated_homological F.op (preadditiveYoneda.obj Y)
@@ -88,14 +88,14 @@ theorem rightAdjointObjIsDefined_of_isGrothendieckAbelian
   have : (CategoryTheory.Equivalence.refl : A ≌ A).inverse.Additive :=
     inferInstanceAs (𝟭 A).Additive
   obtain ⟨X, ⟨r⟩⟩ := (isRepresentable_of_equivalence_isGrothendieckAbelian
-    (CategoryTheory.Equivalence.refl : A ≌ A) (ObjectProperty.shrinkAb.{v} P)).has_representation
+    (CategoryTheory.Equivalence.refl : A ≌ A) (CategoryTheory.ObjectProperty.shrinkAb.{v} P)).has_representation
   refine (F.rightAdjointObjIsDefined_iff Y).2 (Functor.RepresentableBy.isRepresentable
     (Y := X) { homEquiv := fun {W} ↦ r.homEquiv.trans Shrink.addEquiv.toEquiv,
                homEquiv_comp := ?_ })
   intro W W' f g
   change Shrink.addEquiv (r.homEquiv (f ≫ g)) = F.map f ≫ Shrink.addEquiv (r.homEquiv g)
   rw [r.homEquiv_comp]
-  exact ObjectProperty.shrinkAb_map_addEquiv P f.op _
+  exact CategoryTheory.ObjectProperty.shrinkAb_map_addEquiv P f.op _
 
 /-- The adjoint-existence part of [Stacks, Tag 0F5Y]. Let `A` be a Grothendieck abelian category
 and `D` a pretriangulated category. An exact functor `F : D(A) ⥤ D` which transforms direct sums

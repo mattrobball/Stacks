@@ -72,7 +72,7 @@ commutative square is not a separate assertion of the source.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -133,22 +133,22 @@ end Stacks.Duality
 
 namespace AlgebraicGeometry.BlowUpDualizing
 
-variable (S : RationalSingularitySituation.{u})
+variable (S : Stacks.AlgebraicGeometry.RationalSingularitySituation.{u})
 
 /-- **The blowup square is commutative**, `g ≫ j = i ≫ f`: the structure morphism of the
 exceptional divisor over the closed point followed by the closed point is the exceptional
 immersion followed by the blowup morphism. This is
 `AlgebraicGeometry.exceptionalDivisorToCentre_comp` at the closed point of `Spec(A)`. -/
-theorem exceptionalSquare_comm :
-    exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A) ≫
+theorem _root_.Stacks.AlgebraicGeometry.BlowUpDualizing.exceptionalSquare_comm :
+    Stacks.AlgebraicGeometry.exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A) ≫
         Stacks.Blowup.residuePoint S.A =
-      exceptionalImmersion S.A ≫ blowUpToBase (centre S.A) :=
-  exceptionalDivisorToCentre_comp (Stacks.Blowup.residuePoint S.A)
+      Stacks.AlgebraicGeometry.BlowUpDualizing.exceptionalImmersion S.A ≫ Stacks.AlgebraicGeometry.blowUpToBase (Stacks.AlgebraicGeometry.BlowUpDualizing.centre S.A) :=
+  Stacks.AlgebraicGeometry.exceptionalDivisorToCentre_comp (Stacks.Blowup.residuePoint S.A)
 
 /-- `X`, the blowup of `Spec(A)` in the maximal ideal, is quasi-compact: it is proper, hence
 quasi-compact, over the quasi-compact `Spec(A)`. -/
-theorem compactSpace_blowUpScheme : CompactSpace (blowUpScheme S.A) :=
-  QuasiCompact.compactSpace_of_compactSpace (blowUpToBase (centre S.A))
+theorem _root_.Stacks.AlgebraicGeometry.BlowUpDualizing.compactSpace_blowUpScheme : CompactSpace (Stacks.AlgebraicGeometry.BlowUpDualizing.blowUpScheme S.A) :=
+  QuasiCompact.compactSpace_of_compactSpace (Stacks.AlgebraicGeometry.blowUpToBase (Stacks.AlgebraicGeometry.BlowUpDualizing.centre S.A))
 
 /-- **The twisted inverse image around the blowup square**, `i^!(f^!(-)) ≅ g^!(j^!(-))`.
 
@@ -167,34 +167,34 @@ It is the geometric half of the source's propagation of the normalization of
 `.nonempty_twistedInverseImage_residuePoint_iso_single`, which evaluates `j^!(ω_A[-2])` as
 `𝒪_{Spec κ}`, it identifies `i^!(ω_X)` with a shift of `g^!(𝒪_{Spec κ})`, the dualizing complex
 of `E` over `κ`. -/
-def twistedInverseImageExceptionalSquareIso :
-    letI : IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)) :=
-      (cohenMacaulayCurveSituationExceptionalDivisor S).proper
-    letI := compactSpace_blowUpScheme S
-    letI := AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward
-      (exceptionalImmersion S.A)
-    letI := AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward
-      (blowUpToBase (centre S.A))
-    letI := AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward
-      (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))
-    letI := AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward
+def _root_.Stacks.AlgebraicGeometry.BlowUpDualizing.twistedInverseImageExceptionalSquareIso :
+    letI : IsProper (Stacks.AlgebraicGeometry.exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)) :=
+      (Stacks.AlgebraicGeometry.cohenMacaulayCurveSituationExceptionalDivisor S).proper
+    letI := Stacks.AlgebraicGeometry.BlowUpDualizing.compactSpace_blowUpScheme S
+    letI := Stacks.AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward
+      (Stacks.AlgebraicGeometry.BlowUpDualizing.exceptionalImmersion S.A)
+    letI := Stacks.AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward
+      (Stacks.AlgebraicGeometry.blowUpToBase (Stacks.AlgebraicGeometry.BlowUpDualizing.centre S.A))
+    letI := Stacks.AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward
+      (Stacks.AlgebraicGeometry.exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))
+    letI := Stacks.AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward
       (Stacks.Blowup.residuePoint S.A)
-    Stacks.Duality.twistedInverseImage (blowUpToBase (centre S.A))
+    Stacks.Duality.twistedInverseImage (Stacks.AlgebraicGeometry.blowUpToBase (Stacks.AlgebraicGeometry.BlowUpDualizing.centre S.A))
           (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs _) ⋙
-        Stacks.Duality.twistedInverseImage (exceptionalImmersion S.A)
+        Stacks.Duality.twistedInverseImage (Stacks.AlgebraicGeometry.BlowUpDualizing.exceptionalImmersion S.A)
           (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs _) ≅
       Stacks.Duality.twistedInverseImage (Stacks.Blowup.residuePoint S.A)
           (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs _) ⋙
         Stacks.Duality.twistedInverseImage
-          (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))
+          (Stacks.AlgebraicGeometry.exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))
           (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs _) :=
-  letI : IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)) :=
-    (cohenMacaulayCurveSituationExceptionalDivisor S).proper
-  letI := compactSpace_blowUpScheme S
-  Stacks.Duality.twistedInverseImageSquareIso (exceptionalImmersion S.A)
-    (blowUpToBase (centre S.A))
-    (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))
-    (Stacks.Blowup.residuePoint S.A) (exceptionalSquare_comm S)
+  letI : IsProper (Stacks.AlgebraicGeometry.exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)) :=
+    (Stacks.AlgebraicGeometry.cohenMacaulayCurveSituationExceptionalDivisor S).proper
+  letI := Stacks.AlgebraicGeometry.BlowUpDualizing.compactSpace_blowUpScheme S
+  Stacks.Duality.twistedInverseImageSquareIso (Stacks.AlgebraicGeometry.BlowUpDualizing.exceptionalImmersion S.A)
+    (Stacks.AlgebraicGeometry.blowUpToBase (Stacks.AlgebraicGeometry.BlowUpDualizing.centre S.A))
+    (Stacks.AlgebraicGeometry.exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))
+    (Stacks.Blowup.residuePoint S.A) (Stacks.AlgebraicGeometry.BlowUpDualizing.exceptionalSquare_comm S)
 
 end AlgebraicGeometry.BlowUpDualizing
 

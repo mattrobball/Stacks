@@ -42,6 +42,7 @@ abbreviation, so the graded-piece acyclicity condition is available directly.
 * [Stacks Project, Tag 028E](https://stacks.math.columbia.edu/tag/028E)
 -/
 
+namespace Stacks
 @[expose] public section
 
 add_to_stacks 028A CategoryTheory.FilteredObject.IsFilteredInjective
@@ -49,16 +50,18 @@ add_to_stacks 028B CategoryTheory.FiniteFilteredObject
 add_to_stacks 028D CochainComplex.filteredQuasiIso
 
 namespace CategoryTheory.FiniteFilteredObject
+open scoped _root_.CategoryTheory
 
 universe v u
 
 /-- A complex of finite filtered objects is filtered acyclic when every graded-piece complex
 is acyclic. -/
 @[stacks 028E]
-abbrev filteredAcyclic (A : Type u) [Category.{v} A] [Abelian A]
+abbrev filteredAcyclic (A : Type u) [CategoryTheory.Category.{v} A] [CategoryTheory.Abelian A]
     (K : CochainComplex (FiniteFilteredObject A) ℤ) : Prop :=
   ∀ p : ℤ, (((FiniteFilteredObject.grP p).mapHomologicalComplex (.up ℤ)).obj K).Acyclic
 
 end CategoryTheory.FiniteFilteredObject
 
 end
+end Stacks

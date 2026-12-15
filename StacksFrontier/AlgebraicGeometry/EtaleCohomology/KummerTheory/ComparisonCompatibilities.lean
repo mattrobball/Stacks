@@ -101,9 +101,10 @@ here.
 * [Stacks Project, Tag 040Q](https://stacks.math.columbia.edu/tag/040Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.Torsors (torsorSetoid torsorIsoClassesEquivH1)
 open Stacks.Cohomology.Torsors.Generators (LocalRoots)
 open Stacks.SheafOfModules.Picard (PicardGroup)
@@ -115,6 +116,7 @@ open Stacks.SheafOfModules.TensorPowerTransport (powerTransportIso)
 universe v₁ v₂ v₃ u u₃
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Two reassociations of composites of isomorphisms
 
@@ -239,7 +241,7 @@ public theorem scalarEndOfTerminal_naturality
 
 end RingedSite
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (τ : SiteKind) (n : ℕ)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (τ : SiteKind) (n : ℕ)
 
 -- The two sheafification retypings that `AlgebraicGeometry.trivializationTorsor` needs at the
 -- `(schemeFunctionsRingedSite _ _ _).J` spelling are `local` where they are declared, so the
@@ -328,7 +330,7 @@ comparison map with the left-hand end of the two extensions, and neither that co
 nor any other part of the tag is proved here"]
 public theorem baseAssociatedModule_map_scalarEnd
     (hT : IsTerminal (C := BigFppfOver B S hS) (Over.mk (𝟙 (B.obj hS))))
-    (s : Scheme.Γ.obj (op S)) (M : SheafOfModules.{u} (ringSheaf S)) :
+    (s : AlgebraicGeometry.Scheme.Γ.obj (op S)) (M : SheafOfModules.{u} (ringSheaf S)) :
     (BigFppfOver.baseAssociatedModule B S hS τ).map (scalarEnd S s M) =
       Stacks.Cohomology.Torsors.Generators.scalarEndOfTerminal
         (BigFppfOver.baseRingedSite B S hS τ) hT s
@@ -366,7 +368,7 @@ public theorem baseAssociatedModule_map_scalarEnd
       rw [Over.mkIdTerminal_from_left]
       rfl
     change (forget₂ CommRingCat RingCat).map ((⊤ : S.Opens).topIso.inv) =
-      (forget₂ CommRingCat RingCat).map (Scheme.Γ.map
+      (forget₂ CommRingCat RingCat).map (AlgebraicGeometry.Scheme.Γ.map
         ((BigFppfOver.toScheme B S hS).map
           (Over.mkIdTerminal.from ((BigFppfOver.opensToBig B S hS).obj ⊤))).op)
     rw [h0]
@@ -439,7 +441,7 @@ omit [∀ σ : SiteKind, HasSheafify (BigFppfOver.baseOverTopology B S hS σ) Ad
 /-- The transported trivialization of the unit pair at `f`, with the two fields of the pair read
 off: the trivialization of the unit pair is the canonical trivialization of the tensor powers of
 the structure sheaf of `S` followed by multiplication by `f`. -/
-private theorem basePairTriv_unitPair (f : (Scheme.Γ.obj (op S))ˣ) :
+private theorem basePairTriv_unitPair (f : (AlgebraicGeometry.Scheme.Γ.obj (op S))ˣ) :
     basePairTriv B S hS τ n (unitPair S n f) =
       ((powerTransportIso S.presheaf (ringSheafCond S)
             (BigFppfOver.baseRingedSite B S hS τ).O.obj
@@ -481,7 +483,7 @@ omit [∀ σ : SiteKind, HasSheafify (BigFppfOver.baseOverTopology B S hS σ) Ad
 /-- The functor carries the canonical trivialization followed by multiplication by `f` to the
 image of the canonical trivialization followed by the image of multiplication by `f`. -/
 private theorem mapIso_structureSheafTensorPowerIso_trans_scalarIso
-    (f : (Scheme.Γ.obj (op S))ˣ) :
+    (f : (AlgebraicGeometry.Scheme.Γ.obj (op S))ˣ) :
     (BigFppfOver.baseAssociatedModule B S hS τ).mapIso
         (structureSheafTensorPowerIso S n ≪≫
           scalarIso S f (SheafOfModules.unit (ringSheaf S))) =
@@ -499,7 +501,7 @@ by a global unit of `S` to multiplication by that unit over the terminal object 
 `AlgebraicGeometry.scalarEndOfTerminal_naturality`. -/
 private theorem mapIso_scalarIso_trans_baseAssociatedModuleUnitIso
     (hT : IsTerminal (C := BigFppfOver B S hS) (Over.mk (𝟙 (B.obj hS))))
-    (f : (Scheme.Γ.obj (op S))ˣ) :
+    (f : (AlgebraicGeometry.Scheme.Γ.obj (op S))ˣ) :
     (BigFppfOver.baseAssociatedModule B S hS τ).mapIso
           (scalarIso S f (SheafOfModules.unit (ringSheaf S))) ≪≫
         BigFppfOver.baseAssociatedModulePicardUnitIso B S hS τ =
@@ -520,7 +522,7 @@ omit [∀ σ : SiteKind, HasSheafify (BigFppfOver.baseOverTopology B S hS σ) Ad
 the unit pair at `1`, twisted by `f`** over the terminal object of the big `τ`-site. -/
 private theorem basePairTriv_unitPair_eq
     (hT : IsTerminal (C := BigFppfOver B S hS) (Over.mk (𝟙 (B.obj hS))))
-    (f : (Scheme.Γ.obj (op S))ˣ) :
+    (f : (AlgebraicGeometry.Scheme.Γ.obj (op S))ˣ) :
     basePairTriv B S hS τ n (unitPair S n f) =
       basePairTriv B S hS τ n (unitPair S n 1) ≪≫
         scalarIsoOfTerminal (BigFppfOver.baseRingedSite B S hS τ) hT f
@@ -538,7 +540,7 @@ omit [∀ σ : SiteKind, HasSheafify (BigFppfOver.baseOverTopology B S hS σ) Ad
 off, by `AlgebraicGeometry.scalarIsoOfTerminal_trans`. -/
 private theorem powerMap_trans_unitPairTrivialization_mul
     (hT : IsTerminal (C := BigFppfOver B S hS) (Over.mk (𝟙 (B.obj hS))))
-    (c f : (Scheme.Γ.obj (op S))ˣ) :
+    (c f : (AlgebraicGeometry.Scheme.Γ.obj (op S))ˣ) :
     powerMap (BigFppfOver.baseRingedSite B S hS τ)
           (BigFppfOver.baseAssociatedModulePicardUnitIso B S hS τ) n ≪≫
         unitPairTrivialization (BigFppfOver.baseRingedSite B S hS τ) hT n (c * f) =
@@ -576,7 +578,7 @@ this is the identification the compatibility of the comparison map with the left
 two extensions needs, and that compatibility is proved below, not here"]
 public theorem exists_unitPairTrivialization_eq_basePairTriv
     (hT : IsTerminal (C := BigFppfOver B S hS) (Over.mk (𝟙 (B.obj hS)))) :
-    ∃ c : (Scheme.Γ.obj (op S))ˣ, ∀ f : (Scheme.Γ.obj (op S))ˣ,
+    ∃ c : (AlgebraicGeometry.Scheme.Γ.obj (op S))ˣ, ∀ f : (AlgebraicGeometry.Scheme.Γ.obj (op S))ˣ,
       powerMap (BigFppfOver.baseRingedSite B S hS τ)
             (BigFppfOver.baseAssociatedModulePicardUnitIso B S hS τ) n ≪≫
           unitPairTrivialization (BigFppfOver.baseRingedSite B S hS τ) hT n (c * f) =
@@ -604,13 +606,13 @@ private theorem basePairCohomologyClass_unitPair_mul
     (hSE : (kummerSequence (BigFppfOver.baseOverTopology B S hS τ)
       (BigFppfOver.toScheme B S hS) (unitsPresheaf_isSheaf_base B S hS τ) n).ShortExact)
     (hT : IsTerminal (C := BigFppfOver B S hS) (Over.mk (𝟙 (B.obj hS))))
-    (c : (Scheme.Γ.obj (op S))ˣ)
-    (hc : ∀ f : (Scheme.Γ.obj (op S))ˣ,
+    (c : (AlgebraicGeometry.Scheme.Γ.obj (op S))ˣ)
+    (hc : ∀ f : (AlgebraicGeometry.Scheme.Γ.obj (op S))ˣ,
       powerMap (BigFppfOver.baseRingedSite B S hS τ)
             (BigFppfOver.baseAssociatedModulePicardUnitIso B S hS τ) n ≪≫
           unitPairTrivialization (BigFppfOver.baseRingedSite B S hS τ) hT n (c * f) =
         basePairTriv B S hS τ n (unitPair S n f))
-    (f : (Scheme.Γ.obj (op S))ˣ) :
+    (f : (AlgebraicGeometry.Scheme.Γ.obj (op S))ˣ) :
     basePairCohomologyClassHom B S hS τ n hroot (pairClass (unitPair S n f)) =
       -kummerBoundary (BigFppfOver.baseOverTopology B S hS τ) (BigFppfOver.toScheme B S hS)
         (unitsPresheaf_isSheaf_base B S hS τ) n hSE hT (c * f) := by
@@ -644,7 +646,7 @@ public theorem basePairCohomologyClass_unitPair
     (hSE : (kummerSequence (BigFppfOver.baseOverTopology B S hS τ)
       (BigFppfOver.toScheme B S hS) (unitsPresheaf_isSheaf_base B S hS τ) n).ShortExact)
     (hT : IsTerminal (C := BigFppfOver B S hS) (Over.mk (𝟙 (B.obj hS))))
-    (f : (Scheme.Γ.obj (op S))ˣ) :
+    (f : (AlgebraicGeometry.Scheme.Γ.obj (op S))ˣ) :
     basePairCohomologyClassHom B S hS τ n hroot (pairClass (unitPair S n f)) =
       -kummerBoundary (BigFppfOver.baseOverTopology B S hS τ) (BigFppfOver.toScheme B S hS)
         (unitsPresheaf_isSheaf_base B S hS τ) n hSE hT f := by
@@ -663,3 +665,4 @@ public theorem basePairCohomologyClass_unitPair
 end AlgebraicGeometry
 
 end
+end Stacks

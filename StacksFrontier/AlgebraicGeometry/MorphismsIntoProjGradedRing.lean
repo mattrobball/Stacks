@@ -76,8 +76,8 @@ hypothesis `Stacks.AlgebraicGeometry.ProjDegreeOpenSections.psi` takes.
 @[expose] public noncomputable section
 
 open CategoryTheory MonoidalCategory TopologicalSpace Opposite
-open AlgebraicGeometry RingedSpaceModuleAdjunction
-open AlgebraicGeometry.Proj (degreeOpen)
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
 open Stacks.AlgebraicGeometry.ProjTwistSections
 open Stacks.AlgebraicGeometry.TwistTensor
@@ -109,10 +109,10 @@ private theorem psiPullbackVeroneseHom_eq_pullbackUnit (φ : Y ⟶ (degreeOpen �
     (n : ℕ) (a : veroneseGrading 𝒜 d n) :
     psiPullbackVeroneseHom 𝒜 φ n a =
       pullbackUnit (toProjRS 𝒜 φ) (twist 𝒜 ((n * d : ℕ) : ℤ)) (op ⊤)
-        (degreeSection 𝒜 (n * d) (veroneseToGrade 𝒜 d n a)) :=
+        (ProjectiveSpectrum.Proj.degreeSection 𝒜 (n * d) (veroneseToGrade 𝒜 d n a)) :=
   Stacks.PullbackUnitSection.pullbackSectionHom_top_eq (toProj 𝒜 φ)
-    (twistingSheaf 𝒜 ((n * d : ℕ) : ℤ)) (by simp)
-    (degreeSection 𝒜 (n * d) (veroneseToGrade 𝒜 d n a))
+    (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((n * d : ℕ) : ℤ)) (by simp)
+    (ProjectiveSpectrum.Proj.degreeSection 𝒜 (n * d) (veroneseToGrade 𝒜 d n a))
 
 /-- Two global sections of the twists agree after transport along an equality of degrees as soon as
 their values agree at every point. -/
@@ -130,15 +130,15 @@ private theorem eqToHom_mulSection_degreeSection (n m : ℕ) (a : veroneseGradin
           (show ((n * d : ℕ) : ℤ) + ((m * d : ℕ) : ℤ) = (((n + m) * d : ℕ) : ℤ) from by
             push_cast; ring))).val.app (op (⊤ : Opens (ProjectiveSpectrum.top 𝒜)))
         (mulSection 𝒜 ((n * d : ℕ) : ℤ) ((m * d : ℕ) : ℤ) (op ⊤)
-          (degreeSection 𝒜 (n * d) (veroneseToGrade 𝒜 d n a))
-          (degreeSection 𝒜 (m * d) (veroneseToGrade 𝒜 d m b))) =
-      degreeSection 𝒜 ((n + m) * d)
+          (ProjectiveSpectrum.Proj.degreeSection 𝒜 (n * d) (veroneseToGrade 𝒜 d n a))
+          (ProjectiveSpectrum.Proj.degreeSection 𝒜 (m * d) (veroneseToGrade 𝒜 d m b))) =
+      ProjectiveSpectrum.Proj.degreeSection 𝒜 ((n + m) * d)
         (veroneseToGrade 𝒜 d (n + m)
           (GradedMonoid.GMul.mul (A := fun i => (veroneseGrading 𝒜 d i : Type u)) a b)) := by
   refine eqToHom_twist_val_app_top_eq 𝒜 (by push_cast; ring) _ _ fun z => ?_
   refine Eq.trans (mulSection_apply 𝒜 ((n * d : ℕ) : ℤ) ((m * d : ℕ) : ℤ) (op ⊤)
-    (degreeSection 𝒜 (n * d) (veroneseToGrade 𝒜 d n a))
-    (degreeSection 𝒜 (m * d) (veroneseToGrade 𝒜 d m b)) z) ?_
+    (ProjectiveSpectrum.Proj.degreeSection 𝒜 (n * d) (veroneseToGrade 𝒜 d n a))
+    (ProjectiveSpectrum.Proj.degreeSection 𝒜 (m * d) (veroneseToGrade 𝒜 d m b)) z) ?_
   rw [degreeSection_apply, degreeSection_apply, degreeSection_apply]
   exact Eq.trans LocalizedModule.mk_mul_mk
     (congrArg (LocalizedModule.mk
@@ -152,7 +152,7 @@ private theorem eqToHom_twistUnit_eq_degreeSection :
         (op (⊤ : Opens (ProjectiveSpectrum.top 𝒜)))
         ((twistUnit 𝒜).val.app (op ⊤)
           (oneSec (AlgebraicGeometry.Proj 𝒜).toRingedSpace (op ⊤))) =
-      degreeSection 𝒜 (0 * d) (veroneseToGrade 𝒜 d 0 1) := by
+      ProjectiveSpectrum.Proj.degreeSection 𝒜 (0 * d) (veroneseToGrade 𝒜 d 0 1) := by
   refine eqToHom_twist_val_app_top_eq 𝒜 (by push_cast; ring) _ _ fun z => ?_
   refine Eq.trans (twistUnit_val_app_apply 𝒜 (op ⊤)
     (oneSec (AlgebraicGeometry.Proj 𝒜).toRingedSpace (op ⊤)) z) ?_
@@ -173,8 +173,8 @@ theorem psiPullbackVeroneseHom_mul (φ : Y ⟶ (degreeOpen 𝒜 d).toScheme) (n 
     (psiPullbackVeroneseHom_eq_pullbackUnit 𝒜 φ n a).symm
     (psiPullbackVeroneseHom_eq_pullbackUnit 𝒜 φ m b).symm)
   refine Eq.trans ?_ (veroneseSectionMul_pullbackUnit 𝒜 (toProjRS 𝒜 φ) d n m (op ⊤)
-    (degreeSection 𝒜 (n * d) (veroneseToGrade 𝒜 d n a))
-    (degreeSection 𝒜 (m * d) (veroneseToGrade 𝒜 d m b))).symm
+    (ProjectiveSpectrum.Proj.degreeSection 𝒜 (n * d) (veroneseToGrade 𝒜 d n a))
+    (ProjectiveSpectrum.Proj.degreeSection 𝒜 (m * d) (veroneseToGrade 𝒜 d m b))).symm
   exact congrArg
     (pullbackUnit (toProjRS 𝒜 φ) (twist 𝒜 (((n + m) * d : ℕ) : ℤ)) (op ⊤))
     (eqToHom_mulSection_degreeSection 𝒜 n m a b).symm

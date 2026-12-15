@@ -112,7 +112,7 @@ any proof here.
 
 open CategoryTheory MonoidalCategory AlgebraicGeometry TopologicalSpace
 open Stacks.RingedSpace Stacks.PullbackTensorCoherence
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 attribute [local instance] Stacks.PullbackGradedAlgebra.monoidalCategory
 

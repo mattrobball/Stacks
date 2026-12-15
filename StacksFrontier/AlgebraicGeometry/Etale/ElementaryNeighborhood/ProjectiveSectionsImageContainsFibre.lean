@@ -40,18 +40,20 @@ image of `X' ⟶ X ×_S S'`.
 * [Stacks Project, Tag 05KW](https://stacks.math.columbia.edu/tag/05KW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Over the distinguished point of an elementary étale neighbourhood `(S', s')` of `(S, s)`, the
 projection `X ×_S S' ⟶ X` is injective: the fibre `(X ×_S S')_{s'}` is identified with `X_s`
 compatibly with the inclusions into `X ×_S S'` and `X`. -/
-theorem injOn_pullback_fst_of_isElementary {X S : Scheme.{u}} (f : X ⟶ S) {s : S}
+theorem injOn_pullback_fst_of_isElementary {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {s : S}
     (U : EtaleNeighborhood S s) (hU : U.IsElementary) :
     Set.InjOn (pullback.fst f U.toBase) (pullback.snd f U.toBase ⁻¹' {U.point}) := by
   intro w hw w' hw' hww'
@@ -65,12 +67,12 @@ theorem injOn_pullback_fst_of_isElementary {X S : Scheme.{u}} (f : X ⟶ S) {s :
   have hcomp (b : (pullback.snd f U.toBase).fiber U.point) :
       f.fiberι s (e.hom b) =
         pullback.fst f U.toBase ((pullback.snd f U.toBase).fiberι U.point b) := by
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, fiberIsoOfIsElementary_hom_fiberι]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, fiberIsoOfIsElementary_hom_fiberι]
   have hinj : Function.Injective (f.fiberι s) := (f.fiberι s).isEmbedding.injective
   have heq : e.hom a = e.hom a' := hinj (by rw [hcomp, hcomp, ha, ha', hww'])
   have haa' : a = a' := by
     have := congrArg e.inv heq
-    rwa [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, e.hom_inv_id] at this
+    rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, e.hom_inv_id] at this
   rw [← ha, ← ha', haa']
 
 /-- **Stacks Project, Tag 05KW.** Let `f : X ⟶ S` be of finite presentation, let `F` be a
@@ -92,17 +94,17 @@ of `X'` lying over `s'`. The `Γ(S', 𝒪_{S'})`-module structure on `Γ(X', g^*
 scalars along the map on global sections induced by `h`. -/
 @[stacks 05KW]
 theorem exists_elementaryEtaleNeighborhood_projective_sections_image_contains_fibre
-    {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (s : S)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (s : S)
     (hf : FinitePresentation f)
     [F.IsQuasicoherent] [F.IsFinitePresentation]
     (hflat : ∀ x : f.fiber s,
       IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι s x)) :
-    ∃ (U : EtaleNeighborhood S s) (X' : Scheme.{u})
+    ∃ (U : EtaleNeighborhood S s) (X' : AlgebraicGeometry.Scheme.{u})
       (h : X' ⟶ U.scheme) (g : X' ⟶ X) (hc : g ≫ f = h ≫ U.toBase),
-      U.IsElementary ∧ IsAffine U.scheme ∧ IsAffine X' ∧ Etale g ∧
+      U.IsElementary ∧ AlgebraicGeometry.IsAffine U.scheme ∧ AlgebraicGeometry.IsAffine X' ∧ AlgebraicGeometry.Etale g ∧
       pullback.snd f U.toBase ⁻¹' {U.point} ⊆ Set.range (pullback.lift g h hc) ∧
       (∀ x ∈ f ⁻¹' {s}, ∃ y : X', g y = x ∧ h y = U.point) ∧
-      (let N := Γ((Scheme.Modules.pullback g).obj F, ⊤)
+      (let N := Γ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F, ⊤)
        letI : Module Γ(U.scheme, ⊤) N := Module.compHom N h.appTop.hom
        Module.Projective Γ(U.scheme, ⊤) N) := by
   have hID : ExistsElementaryEtaleNeighborhoodProjectiveSections.{u} := by
@@ -115,7 +117,7 @@ theorem exists_elementaryEtaleNeighborhood_projective_sections_image_contains_fi
     exact ⟨y, by rw [hy, f.fiberι_fiberHomeo_symm], hyU⟩
   refine ⟨U, X', h, g, hcomm.symm, hU, hUa, hX'a, hg, fun w hw => ?_, hpt, hproj⟩
   have hfw : f (pullback.fst f U.toBase w) = s := by
-    rw [← Scheme.Hom.comp_apply, pullback.condition, Scheme.Hom.comp_apply,
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.condition, AlgebraicGeometry.Scheme.Hom.comp_apply,
       Set.mem_singleton_iff.mp hw, U.map_point]
   obtain ⟨y, hy, hyU⟩ := hpt _ hfw
   refine ⟨y, injOn_pullback_fst_of_isElementary f U hU ?_ hw ?_⟩
@@ -129,3 +131,4 @@ theorem exists_elementaryEtaleNeighborhood_projective_sections_image_contains_fi
 end AlgebraicGeometry
 
 end
+end Stacks

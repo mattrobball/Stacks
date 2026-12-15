@@ -112,9 +112,10 @@ proved.
 * [Stacks Project, Tag 08KS](https://stacks.math.columbia.edu/tag/08KS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 open Stacks.Thickenings
@@ -759,3 +760,4 @@ end Boundary
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

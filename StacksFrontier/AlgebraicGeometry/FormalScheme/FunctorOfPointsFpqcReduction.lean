@@ -33,6 +33,7 @@ amalgamation, uniqueness being supplied by the separatedness already proved.
 * [Stacks Project, Tag 022H](https://stacks.math.columbia.edu/tag/022H)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -40,22 +41,23 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For a faithfully flat morphism of affine schemes, the fpqc sheaf condition for the functor of
 points of a formal scheme on the one-element presieve it generates reduces to the existence of
 amalgamations. -/
 theorem isSheafFor_singleton_of_exists_amalgamation (X : FormalScheme.{u})
-    {R S : CommRingCat.{u}} (φ : R ⟶ S) (hflat : Flat (Spec.map φ))
-    (hsurj : Surjective (Spec.map φ))
+    {R S : CommRingCat.{u}} (φ : R ⟶ S) (hflat : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map φ))
+    (hsurj : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map φ))
     (hex : ∀ x : Presieve.FamilyOfElements (formalSchemePoints X)
-        (Presieve.singleton (Spec.map φ)), x.Compatible → ∃ t, x.IsAmalgamation t) :
-    Presieve.IsSheafFor (formalSchemePoints X) (Presieve.singleton (Spec.map φ)) := by
+        (Presieve.singleton (AlgebraicGeometry.Spec.map φ)), x.Compatible → ∃ t, x.IsAmalgamation t) :
+    Presieve.IsSheafFor (formalSchemePoints X) (Presieve.singleton (AlgebraicGeometry.Spec.map φ)) := by
   have := hsurj
   refine Presieve.IsSeparatedFor.isSheafFor ?_ hex
   rw [Presieve.isSeparatedFor_iff_generate]
   intro x t₁ t₂ h₁ h₂
   exact isSeparated_fpqcTopology_formalSchemePoints X _
-    (Scheme.Hom.generate_singleton_mem_propQCTopology (P := @Flat) (Spec.map φ) hflat)
+    (AlgebraicGeometry.Scheme.Hom.generate_singleton_mem_propQCTopology (P := @AlgebraicGeometry.Flat) (AlgebraicGeometry.Spec.map φ) hflat)
     x t₁ t₂ h₁ h₂
 
 /-- **The fpqc sheaf condition for the functor of points, reduced to one affine descent.** If a
@@ -63,13 +65,13 @@ point of the formal scheme `𝔛` over `Spec S` whose two pullbacks agree descen
 faithfully flat `Spec S ⟶ Spec R`, then the functor of points of `𝔛` is a sheaf for the fpqc
 topology. -/
 theorem isSheaf_fpqcTopology_formalSchemePoints_of_affine (X : FormalScheme.{u})
-    (haff : ∀ {R S : CommRingCat.{u}} (φ : R ⟶ S), Flat (Spec.map φ) →
-      Surjective (Spec.map φ) →
-      Presieve.IsSheafFor (formalSchemePoints X) (Presieve.singleton (Spec.map φ))) :
-    Presieve.IsSheaf Scheme.fpqcTopology.{u} (formalSchemePoints X) :=
-  have : IsZariskiLocalAtSource (@Flat : MorphismProperty Scheme.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource
-  (isSheaf_type_propQCTopology_iff (P := (@Flat : MorphismProperty Scheme.{u}))
+    (haff : ∀ {R S : CommRingCat.{u}} (φ : R ⟶ S), AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map φ) →
+      AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map φ) →
+      Presieve.IsSheafFor (formalSchemePoints X) (Presieve.singleton (AlgebraicGeometry.Spec.map φ))) :
+    Presieve.IsSheaf AlgebraicGeometry.Scheme.fpqcTopology.{u} (formalSchemePoints X) :=
+  have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource
+  (AlgebraicGeometry.isSheaf_type_propQCTopology_iff (P := (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     (formalSchemePoints X)).mpr
       ⟨isSheaf_zariskiTopology_formalSchemePoints X, fun φ hf hs => haff φ hf hs⟩
 
@@ -78,14 +80,15 @@ existence only.** The functor of points of a formal scheme is an fpqc sheaf as s
 faithfully flat morphism `Spec S ⟶ Spec R` of affine schemes, a compatible family of points over
 `Spec S` admits *some* amalgamation over `Spec R`. -/
 theorem isSheaf_fpqcTopology_formalSchemePoints_of_exists_affine (X : FormalScheme.{u})
-    (hex : ∀ {R S : CommRingCat.{u}} (φ : R ⟶ S), Flat (Spec.map φ) →
-      Surjective (Spec.map φ) →
+    (hex : ∀ {R S : CommRingCat.{u}} (φ : R ⟶ S), AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map φ) →
+      AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map φ) →
       ∀ x : Presieve.FamilyOfElements (formalSchemePoints X)
-        (Presieve.singleton (Spec.map φ)), x.Compatible → ∃ t, x.IsAmalgamation t) :
-    Presieve.IsSheaf Scheme.fpqcTopology.{u} (formalSchemePoints X) :=
+        (Presieve.singleton (AlgebraicGeometry.Spec.map φ)), x.Compatible → ∃ t, x.IsAmalgamation t) :
+    Presieve.IsSheaf AlgebraicGeometry.Scheme.fpqcTopology.{u} (formalSchemePoints X) :=
   isSheaf_fpqcTopology_formalSchemePoints_of_affine X fun φ hf hs =>
     isSheafFor_singleton_of_exists_amalgamation X φ hf hs (hex φ hf hs)
 
 end AlgebraicGeometry
 
 end
+end Stacks

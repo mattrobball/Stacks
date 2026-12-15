@@ -43,14 +43,16 @@ throughout, joined by an equation.
 * [Stacks Project, Lemma 36.10.12 (Tag 08JJ)](https://stacks.math.columbia.edu/tag/08JJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
-open Stacks.SheafOfModules.Tensor CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite
+open Stacks.SheafOfModules.Tensor _root_.CochainComplex.HomComplex
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] ringSheafSectionsCommRing presheafOfModulesMonoidalCategory
   curriedTensorPreservesZeroMorphisms curriedTensorObjPreservesZeroMorphisms
@@ -235,3 +237,4 @@ theorem isIso_evaluationMap_of_unitSource : IsIso (evaluationMap X E I I') := by
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

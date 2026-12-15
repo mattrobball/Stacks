@@ -13,19 +13,21 @@ elementary distinguished square, and its propagation over the quasi-compact open
 étale object which is a scheme, by induction on those opens.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
-local instance (priority := high) hasPullback_presheaf_schemeCase {B : BigFppfSite} {S : Scheme.{u}}
+local instance (priority := high) hasPullback_presheaf_schemeCase {B : BigFppfSite} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -33,7 +35,7 @@ local instance (priority := high) hasPullback_presheaf_schemeCase {B : BigFppfSi
 /-- Products of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasLimitsOfShape_discrete_presheaf_schemeCase
-    {B : BigFppfSite} {S : Scheme.{u}} {hS : B.Contains S} (J : Type) :
+    {B : BigFppfSite} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (J : Type) :
     HasLimitsOfShape (Discrete J) ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   functorCategoryHasLimitsOfShape
 
@@ -42,13 +44,13 @@ intersection. -/
 private noncomputable def pullbackInfIso
     {C : Type v} [Category C] {F : Cᵒᵖ ⥤ Type u}
     (A D : Subfunctor F) :
-    pullback A.ι D.ι ≅ (A ⊓ D).toFunctor := by
+    Limits.pullback A.ι D.ι ≅ (A ⊓ D).toFunctor := by
   let I : Subfunctor F := A ⊓ D
-  let i : I.toFunctor ⟶ pullback A.ι D.ι :=
+  let i : I.toFunctor ⟶ Limits.pullback A.ι D.ι :=
     pullback.lift (Subfunctor.homOfLe inf_le_left)
       (Subfunctor.homOfLe inf_le_right) (by
         simp)
-  let j : pullback A.ι D.ι ⟶ I.toFunctor :=
+  let j : Limits.pullback A.ι D.ι ⟶ I.toFunctor :=
     I.lift (pullback.fst A.ι D.ι ≫ A.ι) (by
       intro T x hx
       rcases hx with ⟨y, rfl⟩
@@ -106,7 +108,7 @@ private noncomputable def pullbackInfIso
 /-- The property obtained from `P` by demanding it of every presheaf isomorphic to the given
 one, with the isomorphism folded into the structure morphism. -/
 def propertyUpToIso
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
     (P : (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) →
       (Y ⟶ X.obj) → Prop) :
@@ -117,7 +119,7 @@ def propertyUpToIso
 /-- On an affine object of the spaces-étale site the isomorphism-invariant form of `P` follows
 from `P` on affine objects. -/
 theorem propertyUpToIso_of_affine
-    (B : BigFppfSite.{u}) (S : Scheme.{u})
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
     (P : (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) →
       (Y ⟶ X.obj) → Prop)
@@ -169,8 +171,8 @@ theorem fromPreimage_isIso_of_isIso
 /-- The inductive step across an elementary distinguished square, in its
 isomorphism-invariant form. -/
 private theorem propertyUpToIso_step
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS)
     (P : (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) →
       (Y ⟶ X.obj) → Prop)
@@ -185,7 +187,7 @@ private theorem propertyUpToIso_step
       IsAffineSpace B S hS V.obj.left.obj →
       P U.toFunctor (U.ι ≫ W.obj.hom.hom) →
       P V.obj.left.obj V.obj.hom.hom →
-      P (pullback U.ι f)
+      P (Limits.pullback U.ι f)
         (pullback.fst U.ι f ≫ U.ι ≫ W.obj.hom.hom) →
       P W.obj.left.obj W.obj.hom.hom)
     (W V : SpacesEtale B S hS X)
@@ -200,14 +202,14 @@ private theorem propertyUpToIso_step
     (hQU : propertyUpToIso B S hS X P U.toFunctor
       (U.ι ≫ W.obj.hom.hom))
     (hQV : propertyUpToIso B S hS X P V.obj.left.obj V.obj.hom.hom)
-    (hQpb : propertyUpToIso B S hS X P (pullback U.ι f)
+    (hQpb : propertyUpToIso B S hS X P (Limits.pullback U.ι f)
       (pullback.fst U.ι f ≫ U.ι ≫ W.obj.hom.hom)) :
     propertyUpToIso B S hS X P W.obj.left.obj W.obj.hom.hom := by
   intro Z e
   let U' := U.preimage e.hom
   let k := U.fromPreimage e.hom
   have hk : IsIso k := fromPreimage_isIso_of_isIso U e
-  let V' := pullback f e.hom
+  let V' := Limits.pullback f e.hom
   let f' := pullback.snd f e.hom
   have hsq' := isElementaryDistinguishedSquare_preimage
     B S hS W.obj.left.property (IsAlgebraicSpace.of_iso W.obj.left.property e.symm)
@@ -216,11 +218,11 @@ private theorem propertyUpToIso_step
     IsQuasiCompactSpace.of_iso B S hS hWqc e.symm
   have hZqs : IsAbsolutelyQuasiSeparated B S hS hZ Z := by
     let q : B.obj hS ⟶ B.obj hZ := ⟨terminal.from S⟩
-    let R := OverShriek.relocalizePresheafFunctor q
-    change IsQuasiSeparatedOver B (⊤_ Scheme.{u}) hZ
+    let R := CategoryTheory.OverShriek.relocalizePresheafFunctor q
+    change IsQuasiSeparatedOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (viewOverIntegers B S hS hZ Z)
-    apply qs_preserved_by_iso B (⊤_ Scheme.{u}) hZ (R.mapIso e.symm)
-    change IsQuasiSeparatedOver B (⊤_ Scheme.{u}) hZ
+    apply qs_preserved_by_iso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (R.mapIso e.symm)
+    change IsQuasiSeparatedOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (viewOverIntegers B S hS hZ W.obj.left.obj) at hWqs
     exact hWqs
   have hU'qc : IsQuasiCompactSpace B S hS U'.toFunctor :=
@@ -270,7 +272,7 @@ private theorem propertyUpToIso_step
       dsimp [f']
       rw [pullback.condition])
   have hpbIsoMap : IsIso pbIsoMap := by infer_instance
-  have hPpb' : P (pullback U'.ι f')
+  have hPpb' : P (Limits.pullback U'.ι f')
       (pullback.fst U'.ι f' ≫ U'.ι ≫ (e.hom ≫ W.obj.hom.hom)) := by
     let e' := asIso pbIsoMap
     have hmap : pbIsoMap ≫ pullback.fst U.ι f ≫ U.ι ≫ W.obj.hom.hom =
@@ -287,7 +289,7 @@ private theorem propertyUpToIso_step
         _ = pullback.fst U'.ι f' ≫ U'.ι ≫ (e.hom ≫ W.obj.hom.hom) := by
           simp [Category.assoc]
     rw [← hmap]
-    exact hQpb (pullback U'.ι f') e'
+    exact hQpb (Limits.pullback U'.ι f') e'
   let W' := siteObjectOfEtaleMap B S hS X Z Walg.property
       (e.hom ≫ W.obj.hom.hom)
       (isEtale_comp B S hS
@@ -301,8 +303,8 @@ private theorem propertyUpToIso_step
 /-- The isomorphism-invariant form of `P` holds on the subfunctor cut out by any quasi-compact
 open of an étale object of the site which is a scheme. -/
 private theorem propertyUpToIso_on_compact_open_of_scheme
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS)
     (P : (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) →
       (Y ⟶ X.obj) → Prop)
@@ -319,7 +321,7 @@ private theorem propertyUpToIso_on_compact_open_of_scheme
       IsAffineSpace B S hS V.obj.left.obj →
       P U.toFunctor (U.ι ≫ W.obj.hom.hom) →
       P V.obj.left.obj V.obj.hom.hom →
-      P (pullback U.ι f)
+      P (Limits.pullback U.ι f)
         (pullback.fst U.ι f ≫ U.ι ≫ W.obj.hom.hom) →
       P W.obj.left.obj W.obj.hom.hom)
     (T : BigFppfOver B S hS)
@@ -446,8 +448,8 @@ private theorem propertyUpToIso_on_compact_open_of_scheme
     have hinc' : eU.symm.hom ≫ RU.ι = U'.ι ≫ W.ι := by
       rw [← hinc, ← hrange]
       simp [Category.assoc]
-    let pb := pullback U'.ι f
-    let pb' := pullback RU.ι RV.ι
+    let pb := Limits.pullback U'.ι f
+    let pb' := Limits.pullback RU.ι RV.ι
     have hcond₁ : (pullback.fst U'.ι f ≫ eU.symm.hom) ≫ RU.ι =
         pullback.snd U'.ι f ≫ RV.ι := by
       change pullback.fst U'.ι f ≫ (eU.symm.hom ≫ RU.ι) = _
@@ -539,7 +541,7 @@ private theorem propertyUpToIso_on_compact_open_of_scheme
           _ = b ≫ pullback.snd U'.ι f := by rw [haSnd]
           _ = pullback.snd RU.ι RV.ι := hbSnd
     let eInf : pb' ≅ (RU ⊓ RV).toFunctor := by
-      change pullback RU.ι RV.ι ≅ (RU ⊓ RV).toFunctor
+      change Limits.pullback RU.ι RV.ι ≅ (RU ⊓ RV).toFunctor
       exact pullbackInfIso (C := BigFppfOver B S hS)
         (F := yoneda.obj T) RU RV
     let ePB : pb ≅ (RU ⊓ RV).toFunctor :=
@@ -586,7 +588,7 @@ private theorem propertyUpToIso_on_compact_open_of_scheme
           simp only [Category.assoc]
         _ = pullback.fst U'.ι f ≫ U'.ι ≫ W.ι := by
           rw [hinc']
-    have hQpb : propertyUpToIso B S hS X P (pullback U'.ι f)
+    have hQpb : propertyUpToIso B S hS X P (Limits.pullback U'.ι f)
         (pullback.fst U'.ι f ≫ U'.ι ≫ Wobj.obj.hom.hom) := by
       intro Z eZ
       have h := hQUV Z (eZ ≪≫ e)
@@ -623,19 +625,19 @@ private theorem propertyUpToIso_on_compact_open_of_scheme
 
 /-- Absolute quasi-separatedness transfers along an isomorphism of presheaves. -/
 private theorem isQuasiSeparated_of_iso
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F ≅ G)
     (hF : IsAbsolutelyQuasiSeparated B S hS hZ F) :
     IsAbsolutelyQuasiSeparated B S hS hZ G := by
   let b : B.obj hS ⟶ B.obj hZ := ⟨terminal.from S⟩
-  let R := OverShriek.relocalizePresheafFunctor b
-  change IsQuasiSeparatedOver B (⊤_ Scheme.{u}) hZ (R.obj G)
-  exact qs_preserved_by_iso B (⊤_ Scheme.{u}) hZ (R.mapIso e) hF
+  let R := CategoryTheory.OverShriek.relocalizePresheafFunctor b
+  change IsQuasiSeparatedOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (R.obj G)
+  exact qs_preserved_by_iso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (R.mapIso e) hF
 
 /-- The subfunctor cut out by the whole representing scheme is the top subfunctor. -/
 private theorem representableOpenSubobject_top
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (T : BigFppfOver B S hS) :
     representableOpenSubobject B S hS T ⊤ = ⊤ := by
   apply top_unique
@@ -646,8 +648,8 @@ private theorem representableOpenSubobject_top
 /-- The isomorphism-invariant form of `P` holds on a quasi-compact quasi-separated étale
 object which is isomorphic to a represented presheaf. -/
 private theorem propertyUpToIso_of_representable
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS)
     (P : (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) →
       (Y ⟶ X.obj) → Prop)
@@ -664,7 +666,7 @@ private theorem propertyUpToIso_of_representable
       IsAffineSpace B S hS V.obj.left.obj →
       P U.toFunctor (U.ι ≫ W.obj.hom.hom) →
       P V.obj.left.obj V.obj.hom.hom →
-      P (pullback U.ι f)
+      P (Limits.pullback U.ι f)
         (pullback.fst U.ι f ≫ U.ι ≫ W.obj.hom.hom) →
       P W.obj.left.obj W.obj.hom.hom)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -688,8 +690,8 @@ private theorem propertyUpToIso_of_representable
 /-- An open subspace carrying the isomorphism-invariant form of `P` can be enlarged by the
 image of an affine open of an étale scheme neighbourhood of the complement. -/
 theorem propertyUpToIso_extend_affine
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS)
     (P : (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) →
       (Y ⟶ X.obj) → Prop)
@@ -706,7 +708,7 @@ theorem propertyUpToIso_extend_affine
       IsAffineSpace B S hS V.obj.left.obj →
       P U.toFunctor (U.ι ≫ W.obj.hom.hom) →
       P V.obj.left.obj V.obj.hom.hom →
-      P (pullback U.ι f)
+      P (Limits.pullback U.ι f)
         (pullback.fst U.ι f ≫ U.ι ≫ W.obj.hom.hom) →
       P W.obj.left.obj W.obj.hom.hom)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -771,7 +773,7 @@ theorem propertyUpToIso_extend_affine
   have hpbqs := isAbsolutelyQuasiSeparated_pullback
     B S hS hZ C'.ι f' hsq'.isOpenSubspace.1 hR.1 hD.1 hC'qs hRqs
   let Q := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   let : Q.presheaf.IsStableUnderBaseChange := MorphismProperty.relative_isStableUnderBaseChange Q
   have hpbopen : IsOpenImmersion B S hS (pullback.snd C'.ι f') :=
@@ -798,3 +800,4 @@ theorem propertyUpToIso_extend_affine
 end AlgebraicGeometry.Space
 
 end
+end Stacks

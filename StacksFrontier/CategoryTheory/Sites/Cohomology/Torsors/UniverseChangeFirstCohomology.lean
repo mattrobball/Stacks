@@ -66,11 +66,11 @@ namespace PseudoTorsor
 isomorphisms `e U : 𝒢(U) ≃* 𝒢'(U)` natural in the object, a pseudo-torsor under `𝒢'` becomes a
 pseudo-torsor under `𝒢` with the same underlying presheaf, a section `g` of `𝒢` acting as
 `e U g` does. -/
-public def ofGroupEquiv {𝒢 : SheafOfGroups.{r} (C := C) J} {𝒢' : SheafOfGroups.{t} (C := C) J}
+public def _root_.Stacks.PseudoTorsor.ofGroupEquiv {𝒢 : Stacks.SheafOfGroups.{r} (C := C) J} {𝒢' : Stacks.SheafOfGroups.{t} (C := C) J}
     (e : ∀ U, 𝒢.presheaf.obj U ≃* 𝒢'.presheaf.obj U)
     (he : ∀ {U V : Cᵒᵖ} (f : U ⟶ V) (g : 𝒢.presheaf.obj U),
       e V (𝒢.presheaf.map f g) = 𝒢'.presheaf.map f (e U g))
-    (F : PseudoTorsor.{w} 𝒢') : PseudoTorsor.{w} 𝒢 where
+    (F : Stacks.PseudoTorsor.{w} 𝒢') : Stacks.PseudoTorsor.{w} 𝒢 where
   presheaf := F.presheaf
   isSheaf := F.isSheaf
   act U g x := F.act U (e U g) x
@@ -87,12 +87,12 @@ public def ofGroupEquiv {𝒢 : SheafOfGroups.{r} (C := C) J} {𝒢' : SheafOfGr
 
 /-- Reading a pseudo-torsor under another sheaf of groups leaves its underlying presheaf
 untouched, so it is locally nonempty exactly when the original one is. -/
-public theorem isTorsor_ofGroupEquiv
-    {𝒢 : SheafOfGroups.{r} (C := C) J} {𝒢' : SheafOfGroups.{t} (C := C) J}
+public theorem _root_.Stacks.PseudoTorsor.isTorsor_ofGroupEquiv
+    {𝒢 : Stacks.SheafOfGroups.{r} (C := C) J} {𝒢' : Stacks.SheafOfGroups.{t} (C := C) J}
     (e : ∀ U, 𝒢.presheaf.obj U ≃* 𝒢'.presheaf.obj U)
     (he : ∀ {U V : Cᵒᵖ} (f : U ⟶ V) (g : 𝒢.presheaf.obj U),
       e V (𝒢.presheaf.map f g) = 𝒢'.presheaf.map f (e U g))
-    (F : PseudoTorsor.{w} 𝒢') :
+    (F : Stacks.PseudoTorsor.{w} 𝒢') :
     (F.ofGroupEquiv e he).IsTorsor ↔ F.IsTorsor := Iff.rfl
 
 end PseudoTorsor

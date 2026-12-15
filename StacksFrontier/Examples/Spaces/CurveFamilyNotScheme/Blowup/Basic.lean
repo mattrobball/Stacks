@@ -47,15 +47,15 @@ abbrev pointIdeal : Y.IdealSheafData :=
   Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y)
 
 /-- The blowup of `Y` at the closed point `y`. -/
-abbrev pointBlowup : Scheme.{u} := blowUp (pointIdeal y hy)
+abbrev pointBlowup : Scheme.{u} := AlgebraicGeometry.blowUp (pointIdeal y hy)
 
 /-- The blowup morphism `π : Z ⟶ Y` at the closed point `y`. -/
-abbrev pointBlowupToBase : pointBlowup y hy ⟶ Y := blowUpToBase (pointIdeal y hy)
+abbrev pointBlowupToBase : pointBlowup y hy ⟶ Y := AlgebraicGeometry.blowUpToBase (pointIdeal y hy)
 
 /-- **The blowup at a closed point of a locally Noetherian scheme is proper.** -/
 instance isProper_pointBlowupToBase [IsLocallyNoetherian Y] :
     IsProper (pointBlowupToBase y hy) :=
-  isProper_blowUpToBase_of_fg _ fun U => by
+  AlgebraicGeometry.isProper_blowUpToBase_of_fg _ fun U => by
     have := IsLocallyNoetherian.component_noetherian U
     exact IsNoetherian.noetherian _
 

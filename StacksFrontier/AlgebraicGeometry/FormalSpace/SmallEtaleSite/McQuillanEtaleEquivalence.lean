@@ -66,15 +66,17 @@ hypothesis that `X` is one. Neither is a hypothesis on `A` beyond the source's.
 * [Stacks Project, Tag 0AN8](https://stacks.math.columbia.edu/tag/0AN8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
 
 /-- **Stacks 0DEF.** Let `S` be a scheme contained in a big fppf site `B` and let
@@ -119,3 +121,4 @@ def mcQuillanAffineEtaleEquivalence (hA : TopologicalRing.IsWeaklyAdmissible A)
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

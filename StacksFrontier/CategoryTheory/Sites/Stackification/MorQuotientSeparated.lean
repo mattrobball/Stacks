@@ -41,11 +41,13 @@ The reduction closing the first stage of the proof of Stacks 02ZN.
 
 @[expose] public section
 
+namespace Stacks
 universe v₁ u₁ v₂ u₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open CategoryTheory Category
+open CategoryTheory _root_.CategoryTheory Category
 
 variable {𝒮 : Type u₁} {𝒳 : Type u₂} [Category.{v₁} 𝒮] [Category.{v₂} 𝒳]
 
@@ -91,22 +93,22 @@ sieve `T` depending on `h`. To assemble these into a single covering sieve, note
 such `T` is contained in the pullback along `h` of the agreement sieve of `f` and `g`; so
 that pullback is covering for every `h ∈ S`, and the local character of the topology makes
 the agreement sieve itself covering. -/
-theorem locallyEqual_morQuotientProj_iff [p.IsFibered] {A B : p.MorQuotient J} (F G : A ⟶ B) :
-    (p.morQuotientProj J).LocallyEqual J F G ↔ F = G := by
+theorem locallyEqual_morQuotientProj_iff [p.IsFibered] {A B : (MorQuotient p J)} (F G : A ⟶ B) :
+    (LocallyEqual ((morQuotientProj p J)) J F G) ↔ F = G := by
   refine ⟨fun h ↦ ?_, locallyEqual_of_eq⟩
   obtain ⟨f, hf⟩ := exists_eq_toMorQuotient_map F
   obtain ⟨g, hg⟩ := exists_eq_toMorQuotient_map G
   subst hf
   subst hg
   obtain ⟨hbase, S, hS, hagree⟩ := h
-  refine (CategoryTheory.Quotient.functor_map_eq_iff (p.locallyEqualRel J) _ _).mpr ?_
+  refine (CategoryTheory.Quotient.functor_map_eq_iff ((locallyEqualRel p J)) _ _).mpr ?_
   -- The agreement sieve of `f` and `g` is covering, by the local character of `J`.
   have hRag : agreementSieve p f g ∈ J (p.obj A.as) := by
     refine J.transitive hS _ fun V h hh ↦ ?_
     -- The chosen strongly cartesian lift of `h`.
     have ha : p.obj A.as = p.obj A.as := rfl
-    have hprj : p.obj (IsPreFibered.pullbackObj ha h) = V := IsPreFibered.pullbackObj_proj ha h
-    set ψ := IsPreFibered.pullbackMap ha h with hψdef
+    have hprj : p.obj (Functor.IsPreFibered.pullbackObj ha h) = V := Functor.IsPreFibered.pullbackObj_proj ha h
+    set ψ := Functor.IsPreFibered.pullbackMap ha h with hψdef
     have hcart : p.IsStronglyCartesian h ψ := inferInstance
     have hmapψ : p.map ψ = eqToHom hprj ≫ h := by
       have := IsHomLift.fac' p h ψ
@@ -115,11 +117,11 @@ theorem locallyEqual_morQuotientProj_iff [p.IsFibered] {A B : p.MorQuotient J} (
     -- quotient, hence are locally equal in `𝒳` over some covering sieve `T`.
     have hmemS : S.arrows (p.map ψ) := by
       rw [hmapψ]; exact S.downward_closed hh _
-    have hquot : (p.toMorQuotient J).map (ψ ≫ f) = (p.toMorQuotient J).map (ψ ≫ g) := by
+    have hquot : ((toMorQuotient p J)).map (ψ ≫ f) = ((toMorQuotient p J)).map (ψ ≫ g) := by
       rw [Functor.map_comp, Functor.map_comp]
-      exact hagree ((p.toMorQuotient J).map ψ) hmemS
+      exact hagree (((toMorQuotient p J)).map ψ) hmemS
     obtain ⟨-, T, hT, hagree'⟩ :=
-      (CategoryTheory.Quotient.functor_map_eq_iff (p.locallyEqualRel J) (ψ ≫ f) (ψ ≫ g)).mp hquot
+      (CategoryTheory.Quotient.functor_map_eq_iff ((locallyEqualRel p J)) (ψ ≫ f) (ψ ≫ g)).mp hquot
     -- Transport `T` to a covering sieve of `V` and compare it with the agreement sieve.
     refine J.superset_covering (S := T.pullback (eqToHom hprj.symm)) ?_
       (J.pullback_stable _ hT)
@@ -129,8 +131,8 @@ theorem locallyEqual_morQuotientProj_iff [p.IsFibered] {A B : p.MorQuotient J} (
     intro w ρ k₁ hk₁
     -- Factor `ρ` through `ψ`.
     have hfac : p.map ρ = (k₁ ≫ k) ≫ h := by rw [hk₁, assoc]
-    set σ := IsStronglyCartesian.map p h ψ hfac ρ with hσdef
-    have hσfac : σ ≫ ψ = ρ := IsStronglyCartesian.fac ..
+    set σ := Functor.IsStronglyCartesian.map p h ψ hfac ρ with hσdef
+    have hσfac : σ ≫ ψ = ρ := Functor.IsStronglyCartesian.fac ..
     have hσlift : p.IsHomLift (k₁ ≫ k) σ := inferInstance
     have hmapσ : p.map σ = (k₁ ≫ k) ≫ eqToHom hprj.symm := by
       simpa using IsHomLift.fac' p (k₁ ≫ k) σ
@@ -146,10 +148,11 @@ quotient are locally equal, then `f` and `g` were already locally equal. So loca
 is idempotent as a construction, which is the precise sense in which the first stage of the
 stackification is a reduction. -/
 theorem locallyEqual_of_locallyEqual_toMorQuotient_map [p.IsFibered] {x y : 𝒳} {f g : x ⟶ y}
-    (h : (p.morQuotientProj J).LocallyEqual J ((p.toMorQuotient J).map f)
-      ((p.toMorQuotient J).map g)) :
-    p.LocallyEqual J f g :=
-  (CategoryTheory.Quotient.functor_map_eq_iff (p.locallyEqualRel J) f g).mp
+    (h : (LocallyEqual ((morQuotientProj p J)) J (((toMorQuotient p J)).map f)
+      (((toMorQuotient p J)).map g))) :
+    (LocallyEqual p J f g) :=
+  (CategoryTheory.Quotient.functor_map_eq_iff ((locallyEqualRel p J)) f g).mp
     ((locallyEqual_morQuotientProj_iff _ _).mp h)
 
 end CategoryTheory.Functor
+end Stacks

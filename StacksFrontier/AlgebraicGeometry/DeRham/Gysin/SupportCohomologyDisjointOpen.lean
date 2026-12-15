@@ -62,23 +62,23 @@ namespace RingedSpaceModuleAdjunction
 /-- **A sheaf of modules on a ringed space has a single section over the empty open.**  Its
 ring of scalars over the empty open is the zero ring, by the sheaf condition of the structure
 sheaf against the empty cover, so `1 = 0` acts on every section. -/
-theorem subsingleton_sections_bot (Y : RingedSpace.{u, u})
-    (M : _root_.SheafOfModules.{u} (structureSheafRing Y)) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.subsingleton_sections_bot (Y : RingedSpace.{u, u})
+    (M : _root_.SheafOfModules.{u} (Stacks.structureSheafRing Y)) :
     Subsingleton (ToType (M.val.obj (op (⊥ : Opens Y.carrier)))) := by
-  have : Subsingleton (ToType ((structureSheafRing Y).obj.obj (op (⊥ : Opens Y.carrier)))) :=
+  have : Subsingleton (ToType ((Stacks.structureSheafRing Y).obj.obj (op (⊥ : Opens Y.carrier)))) :=
     CommRingCat.subsingleton_of_isTerminal (TopCat.Sheaf.isTerminalOfEmpty Y.sheaf)
-  exact Module.subsingleton (ToType ((structureSheafRing Y).obj.obj (op (⊥ : Opens Y.carrier)))) _
+  exact Module.subsingleton (ToType ((Stacks.structureSheafRing Y).obj.obj (op (⊥ : Opens Y.carrier)))) _
 
 /-- **A direct image of sheaves of modules has a single section over an open whose preimage is
 empty.**  Its sections over the open are by definition the sections of the module over the
 preimage. -/
-theorem subsingleton_modulePushforward_sections_of_opensMap_eq_bot {Y Y' : RingedSpace.{u, u}}
-    (f : Y ⟶ Y') (M : _root_.SheafOfModules.{u} (structureSheafRing Y))
-    (V : Opens Y'.carrier) (hV : (opensMap f).obj V = ⊥) :
-    Subsingleton (ToType (((modulePushforward f).obj M).val.obj (op V))) := by
-  have h : Subsingleton (ToType (M.val.obj (op ((opensMap f).obj V)))) := by
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.subsingleton_modulePushforward_sections_of_opensMap_eq_bot {Y Y' : RingedSpace.{u, u}}
+    (f : Y ⟶ Y') (M : _root_.SheafOfModules.{u} (Stacks.structureSheafRing Y))
+    (V : Opens Y'.carrier) (hV : (Stacks.RingedSpaceModuleAdjunction.opensMap f).obj V = ⊥) :
+    Subsingleton (ToType (((Stacks.RingedSpaceModuleAdjunction.modulePushforward f).obj M).val.obj (op V))) := by
+  have h : Subsingleton (ToType (M.val.obj (op ((Stacks.RingedSpaceModuleAdjunction.opensMap f).obj V)))) := by
     rw [hV]
-    exact subsingleton_sections_bot Y M
+    exact Stacks.RingedSpaceModuleAdjunction.subsingleton_sections_bot Y M
   exact h
 
 end RingedSpaceModuleAdjunction
@@ -90,7 +90,7 @@ namespace Stacks.Cohomology.SupportedComplexes
 /-- **The preimage in a closed subset of an open disjoint from it is the empty open.** -/
 theorem opensMap_closedSubsetInclusion_eq_bot {X : Scheme.{u}} (T : Set X) (V : X.Opens)
     (hV : (V : Set X) ∩ T = ∅) :
-    (opensMap (closedSubsetInclusion X.toRingedSpace T)).obj V = ⊥ := by
+    (RingedSpaceModuleAdjunction.opensMap (closedSubsetInclusion X.toRingedSpace T)).obj V = ⊥ := by
   ext x
   refine ⟨fun hx => ?_, fun hx => hx.elim⟩
   exact (hV.subset ⟨hx, x.property⟩).elim
@@ -114,7 +114,7 @@ theorem subsingleton_supportCohomologySheaf_sections_of_disjoint {T : Set X} (hT
     (n : ℤ) (F : X.Modules) (V : X.Opens) (hV : (V : Set X) ∩ T = ∅) :
     Subsingleton Γ(supportCohomologySheaf hT F n, V) := by
   have htarget : Subsingleton Γ((localCohomologyPushforwardFunctor hT n).obj F, V) :=
-    subsingleton_modulePushforward_sections_of_opensMap_eq_bot _ _ V
+    RingedSpaceModuleAdjunction.subsingleton_modulePushforward_sections_of_opensMap_eq_bot _ _ V
       (opensMap_closedSubsetInclusion_eq_bot T V hV)
   refine ⟨fun a b => ?_⟩
   have e := (supportCohomologySheafFunctorIso hT n).app F
@@ -140,7 +140,7 @@ theorem subsingleton_gysinTarget_sections_of_disjoint {Z X S : Scheme.{u}} (i : 
     (hV : (V : Set X) ∩ Set.range i.base = ∅) :
     Subsingleton Γ(gysinTarget i π c p, V) :=
   Stacks.Perfect.GysinLocalCohomology.subsingleton_supportCohomologySheaf_sections_of_disjoint
-    (isClosed_range_base i) (c : ℤ) (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) V hV
+    (isClosed_range_base i) (c : ℤ) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) V hV
 
 end Stacks.Gysin
 

@@ -55,16 +55,18 @@ of Stacks 0F5N, which is stated and proved in
 * [Stacks Project, Tag 0F5N](https://stacks.math.columbia.edu/tag/0F5N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u v r
 
 variable (B : BigEtaleSite.{u}) (Λ : Type r) [Ring Λ] {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- **The direct image with compact support with coefficients in a ring `Λ`.** The `Λ`-linear
 lift of the `f_!` of Stacks 0F6R: a functor on sheaves of `Λ`-modules on the small étale sites
@@ -99,3 +101,4 @@ public instance fShriekMod_additive : (fShriekMod.{u, v, r} B Λ f).Additive :=
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

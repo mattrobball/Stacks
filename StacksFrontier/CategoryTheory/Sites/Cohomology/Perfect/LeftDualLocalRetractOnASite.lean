@@ -69,13 +69,15 @@ so the summands are introduced through an ascribed function.
 * [Stacks Project, Tag 08FR](https://stacks.math.columbia.edu/tag/08FR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Opposite
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
 
@@ -120,12 +122,12 @@ the morphism attached to the image of the section. -/
 theorem cocycleHomOver_comp {A B : CochainComplex (SheafOfModules.{u} O) ℤ} (U : C)
     (s : (A.X 0).val.obj (op U)) (hs : (A.d 0 1).val.app (op U) s = 0) (g : A ⟶ B) :
     cocycleHomOver O A U s hs ≫
-        ((overFunctor O U).mapHomologicalComplex (ComplexShape.up ℤ)).map g =
+        ((_root_.SheafOfModules.overFunctor O U).mapHomologicalComplex (ComplexShape.up ℤ)).map g =
       cocycleHomOver O B U ((g.f 0).val.app (op U) s)
         (d_zero_val_app_of_d_zero O s hs g) := by
   refine (eq_cocycleHomOver O _).trans ?_
   have h : cocycleOfOver O (cocycleHomOver O A U s hs ≫
-      ((overFunctor O U).mapHomologicalComplex (ComplexShape.up ℤ)).map g) =
+      ((_root_.SheafOfModules.overFunctor O U).mapHomologicalComplex (ComplexShape.up ℤ)).map g) =
       (g.f 0).val.app (op U) s :=
     (cocycleOfOver_comp O (cocycleHomOver O A U s hs) g).trans
       (congrArg ((g.f 0).val.app (op U)) (cocycleOfOver_cocycleHomOver O A U s hs))
@@ -136,6 +138,7 @@ end Cocycle
 end SheafOfModules
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules.DerivedMonoidal
 open Stacks.DerivedTensor.ExtensionByZero (restriction)
@@ -259,7 +262,7 @@ theorem nonempty_retract_restrictOver (W : X.C)
   subst hst
   let := derivedMonoidal (X.O.over W)
   let := Stacks.Cohomology.DerivedRestriction.mapDerivedCategoryMonoidal X W
-  refine nonempty_retract_map_of_factorization (restriction X W).mapDerivedCategory M N
+  refine CategoryTheory.nonempty_retract_map_of_factorization (restriction X W).mapDerivedCategory M N
     (symmetricMonoidalDerived X.O).unitIso eM eN
     ((symmetricMonoidalDerived X.O).comparison Mc Nc hM hN) (DerivedCategory.Q.map j)
     (DerivedCategory.Q.map s) Θ hΘ
@@ -365,3 +368,4 @@ theorem exists_presieve_localRetract (V : X.C)
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

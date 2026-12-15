@@ -22,4 +22,4 @@ associated sheaf on the spectrum be locally isomorphic to the structure sheaf.
 -/
 
 add_to_stacks 02AG "invertible modules" Module.Invertible
-add_to_stacks 02AG "trivial modules" Module.IsTrivialInvertibleModule
+add_to_stacks 02AG "trivial modules" Stacks.Module.IsTrivialInvertibleModule

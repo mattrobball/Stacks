@@ -24,13 +24,15 @@ All declarations are in the namespace `AlgebraicGeometry.RingedSite`.
 * [Stacks Project, Tag 0FNG](https://stacks.math.columbia.edu/tag/0FNG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] ringSheafSectionsCommRing
 
@@ -76,3 +78,4 @@ theorem structureSheafComplexTensorLeftIso_hom_f_val_app_tensorComplexSection
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

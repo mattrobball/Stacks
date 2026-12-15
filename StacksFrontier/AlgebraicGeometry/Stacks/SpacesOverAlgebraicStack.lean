@@ -45,11 +45,13 @@ case of interest.
 * [Stacks Project, Tag 04ZQ](https://stacks.math.columbia.edu/tag/04ZQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -57,7 +59,7 @@ universe u w
 1-morphism to `𝒴` which is representable by algebraic spaces. -/
 @[stacks 04ZQ "the objects"]
 structure SpacesOverStack
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (𝒴 : AlgebraicStacks.{u, w} B S hS) where
   /-- The algebraic stack lying over `𝒴`. -/
   source : AlgebraicStacks.{u, w} B S hS
@@ -68,7 +70,7 @@ structure SpacesOverStack
 
 namespace SpacesOverStack
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {𝒴 : AlgebraicStacks.{u, w} B S hS}
 
 /-- A 1-morphism of `Spaces/𝒴`: a 1-morphism of the source stacks together with a 2-morphism
@@ -254,3 +256,4 @@ end SpacesOverStack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

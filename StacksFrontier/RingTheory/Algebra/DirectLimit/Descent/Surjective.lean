@@ -28,6 +28,7 @@ playing the role of the base stage and the index set restricted to the stages ab
 * [Stacks Project, Tag 07RH](https://stacks.math.columbia.edu/tag/07RH)
 -/
 
+namespace Stacks
 @[expose] public section
 
 
@@ -315,3 +316,4 @@ theorem surjective_baseChange_of_colimit
 end Statement
 
 end
+end Stacks

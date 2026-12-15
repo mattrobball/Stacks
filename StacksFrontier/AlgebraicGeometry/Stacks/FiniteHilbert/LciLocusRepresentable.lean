@@ -47,16 +47,18 @@ The stack-in-groupoids clause of Stacks 06CL is
 * [Stacks Project, Tag 06CL](https://stacks.math.columbia.edu/tag/06CL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w v₂ u₂
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 𝒴 : StackInGroupoids.{w, u, v₂, u + 1, u₂} (BigFppfOver B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w, u, v₂, u + 1, u₂} (BigFppfOver B S hS)
     (BigFppfOver.topology B S hS)}
   {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory} {d : ℕ}
 
@@ -73,8 +75,8 @@ private theorem exists_isOpenImmersion_forall_lciLocus_hom
       ∀ (P : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hP : IsAlgebraicSpace B U.left.obj U.left.property P),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
-            F.toFunctor) (presheafOfCategories (P ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
+            F.toFunctor) (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p) →
         Space.IsFlat B S hS (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨P, hP⟩)).hom)
     (hFlfp : ∀ (U : BigFppfOver B S hS)
@@ -83,12 +85,12 @@ private theorem exists_isOpenImmersion_forall_lciLocus_hom
       ∀ (P : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hP : IsAlgebraicSpace B U.left.obj U.left.property P),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
-            F.toFunctor) (presheafOfCategories (P ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
+            F.toFunctor) (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p) →
         Space.IsLocallyOfFinitePresentation B S hS (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨P, hP⟩)).hom)
     (Q : Object B S hS 𝒳 𝒴 F d) (D : RelativeMapData Q) :
-    ∃ V : BigFppfOver B Q.U.left.obj Q.U.left.property, IsOpenImmersion V.hom.hom ∧
+    ∃ V : BigFppfOver B Q.U.left.obj Q.U.left.property, AlgebraicGeometry.IsOpenImmersion V.hom.hom ∧
       ∀ (P : Object B S hS 𝒳 𝒴 F d) (φ : P ⟶ Q),
         Nonempty ((Over.mk φ.f.left : BigFppfOver B Q.U.left.obj Q.U.left.property) ⟶ V) ↔
           lciLocus (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d) P := by
@@ -116,7 +118,7 @@ private theorem exists_isOpenImmersion_forall_lciLocus_hom
   have hw : s.left = V.hom := (Category.comp_id s.left).symm.trans (Over.w s)
   refine ⟨V, by rwa [← hw], fun P φ => ?_⟩
   have hiso := RelativeMapData.isIso_restrictYonedaHom_coverComparison φ
-  have hR (R : MorphismProperty Scheme.{u}) :
+  have hR (R : MorphismProperty AlgebraicGeometry.Scheme.{u}) :
       Space.HoldsOnEveryEtaleChart B P.U.left.obj P.U.left.property R
           (RelativeMapData.ofHom φ D).map.hom ↔
         Space.HoldsOnEveryEtaleChart B Q.U.left.obj Q.U.left.property R
@@ -130,7 +132,7 @@ private theorem exists_isOpenImmersion_forall_lciLocus_hom
     exact (Space.holdsOnEveryEtaleChart_iso_comp_iff B P.U.left.obj P.U.left.property _ _ _).trans
       (Space.holdsOnEveryEtaleChart_relocalizeRestrict_iff_baseChangeOverBase
         B Q.U.left.obj P.U.left.obj Q.U.left.property P.U.left.property φ.f.left R D.map.hom
-        (fun Z => OverShriek.subsingleton_yoneda_obj_mkId Z) _ _
+        (fun Z => CategoryTheory.OverShriek.subsingleton_yoneda_obj_mkId Z) _ _
         (eq_toYonedaId B Q.U.left.obj Q.U.left.property _)
         (yoneda.map (Space.toTerminalHom B Q.U.left.obj Q.U.left.property (Over.mk φ.f.left))))
   refine Iff.trans ⟨fun ⟨t⟩ => ⟨t, (Over.mkIdTerminal (X := Q.U.left)).hom_ext _ _⟩,
@@ -149,8 +151,8 @@ theorem hasOpenLciLocus (hFrep : IsRepresentableByAlgebraicSpaces B S hS F)
       ∀ (P : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hP : IsAlgebraicSpace B U.left.obj U.left.property P),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
-            F.toFunctor) (presheafOfCategories (P ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
+            F.toFunctor) (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p) →
         Space.IsFlat B S hS (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨P, hP⟩)).hom)
     (hFlfp : ∀ (U : BigFppfOver B S hS)
@@ -159,8 +161,8 @@ theorem hasOpenLciLocus (hFrep : IsRepresentableByAlgebraicSpaces B S hS F)
       ∀ (P : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hP : IsAlgebraicSpace B U.left.obj U.left.property P),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
-            F.toFunctor) (presheafOfCategories (P ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
+            F.toFunctor) (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p) →
         Space.IsLocallyOfFinitePresentation B S hS (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
               ⟨P, hP⟩)).hom) :
@@ -170,7 +172,7 @@ theorem hasOpenLciLocus (hFrep : IsRepresentableByAlgebraicSpaces B S hS F)
   have hbase : Q.U = U := by
     rw [hQ]
     exact (Functor.congr_obj hy (Over.mk (𝟙 U.left))).trans
-      (PresheafOfCategories.over_mk_eq U (Category.id_comp U.hom))
+      (CategoryTheory.PresheafOfCategories.over_mk_eq U (Category.id_comp U.hom))
   subst hbase
   obtain ⟨D⟩ := nonempty_relativeMapData Q hFrep
   obtain ⟨V, hV, hVprop⟩ := exists_isOpenImmersion_forall_lciLocus_hom hFflat hFlfp Q D
@@ -198,7 +200,7 @@ theorem hasOpenLciLocus (hFrep : IsRepresentableByAlgebraicSpaces B S hS F)
   have hm : eqToHom hTl ≫ T.hom =
       (y.map (Space.toTerminalHom B Q.U.left.obj Q.U.left.property T) ≫ eqToHom hQ.symm).f.left :=
     (((congrArg (fun ψ : (y.obj T).U ⟶ Q.U => ψ.left) hfull).trans
-        (Over.left_eqToHom_conj (Functor.congr_obj hy T)
+        (CategoryTheory.Over.left_eqToHom_conj (Functor.congr_obj hy T)
           ((Over.map Q.U.hom).map (Space.toTerminalHom B Q.U.left.obj Q.U.left.property T))
           (Functor.congr_obj hy (Over.mk (𝟙 Q.U.left))).symm
           (congrArg Object.U hQ.symm))).trans
@@ -229,8 +231,8 @@ theorem exists_isOpenImmersion_representing_lciFiniteHilbertInclusion_of_flat
       ∀ (P : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hP : IsAlgebraicSpace B U.left.obj U.left.property P),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
-            F.toFunctor) (presheafOfCategories (P ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
+            F.toFunctor) (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p) →
         Space.IsFlat B S hS (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨P, hP⟩)).hom)
     (hFlfp : ∀ (U : BigFppfOver B S hS)
@@ -239,8 +241,8 @@ theorem exists_isOpenImmersion_representing_lciFiniteHilbertInclusion_of_flat
       ∀ (P : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hP : IsAlgebraicSpace B U.left.obj U.left.property P),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
-            F.toFunctor) (presheafOfCategories (P ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
+            F.toFunctor) (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p) →
         Space.IsLocallyOfFinitePresentation B S hS (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
               ⟨P, hP⟩)).hom) :
@@ -250,16 +252,16 @@ theorem exists_isOpenImmersion_representing_lciFiniteHilbertInclusion_of_flat
           (d := d)).obj),
       y ⋙ (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
         (d := d)).p = Over.map U.hom →
-      ∃ V : BigFppfOver B U.left.obj U.left.property, IsOpenImmersion V.hom.hom ∧
+      ∃ V : BigFppfOver B U.left.obj U.left.property, AlgebraicGeometry.IsOpenImmersion V.hom.hom ∧
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom)
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
             (lciFiniteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
               (d := d)).p
             (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
               (d := d)).p y
             (lciFiniteHilbertInclusion (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
               (d := d)).toFunctor)
-          (presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p) :=
+          (CategoryTheory.presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p) :=
   exists_isOpenImmersion_representing_lciFiniteHilbertInclusion hFrep hFflat hFlfp
     FiniteHilbert.isClosedUnderIsomorphisms_lciLocus
     (FiniteHilbert.hasOpenLciLocus hFrep hFflat hFlfp)
@@ -276,8 +278,8 @@ theorem isRepresentableByAlgebraicSpaces_lciFiniteHilbertInclusion_of_flat
       ∀ (P : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hP : IsAlgebraicSpace B U.left.obj U.left.property P),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
-            F.toFunctor) (presheafOfCategories (P ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
+            F.toFunctor) (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p) →
         Space.IsFlat B S hS (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨P, hP⟩)).hom)
     (hFlfp : ∀ (U : BigFppfOver B S hS)
@@ -286,8 +288,8 @@ theorem isRepresentableByAlgebraicSpaces_lciFiniteHilbertInclusion_of_flat
       ∀ (P : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hP : IsAlgebraicSpace B U.left.obj U.left.property P),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
-            F.toFunctor) (presheafOfCategories (P ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
+            F.toFunctor) (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p) →
         Space.IsLocallyOfFinitePresentation B S hS (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
               ⟨P, hP⟩)).hom) :
@@ -312,8 +314,8 @@ theorem isOpenImmersion_lciFiniteHilbertInclusion_of_flat
       ∀ (P : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hP : IsAlgebraicSpace B U.left.obj U.left.property P),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
-            F.toFunctor) (presheafOfCategories (P ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
+            F.toFunctor) (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p) →
         Space.IsFlat B S hS (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨P, hP⟩)).hom)
     (hFlfp : ∀ (U : BigFppfOver B S hS)
@@ -322,8 +324,8 @@ theorem isOpenImmersion_lciFiniteHilbertInclusion_of_flat
       ∀ (P : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hP : IsAlgebraicSpace B U.left.obj U.left.property P),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
-            F.toFunctor) (presheafOfCategories (P ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
+            F.toFunctor) (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p) →
         Space.IsLocallyOfFinitePresentation B S hS (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
               ⟨P, hP⟩)).hom) :
@@ -336,14 +338,14 @@ theorem isOpenImmersion_lciFiniteHilbertInclusion_of_flat
       ∀ (P : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hP : IsAlgebraicSpace B U.left.obj U.left.property P),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom)
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
             (lciFiniteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
               (d := d)).p
             (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
               (d := d)).p y
             (lciFiniteHilbertInclusion (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
               (d := d)).toFunctor)
-          (presheafOfCategories (P ⋙ typeToCat)).p) →
+          (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p) →
         Space.IsOpenImmersion B S hS (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
               ⟨P, hP⟩)).hom :=
@@ -354,3 +356,4 @@ theorem isOpenImmersion_lciFiniteHilbertInclusion_of_flat
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

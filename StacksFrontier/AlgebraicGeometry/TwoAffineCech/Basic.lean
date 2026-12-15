@@ -122,7 +122,7 @@ affine and `F` is quasi-coherent. -/
 theorem isZero_rightDerived_biprod (hU : IsAffineOpen U) (hV : IsAffineOpen V)
     (F : X.Modules) [F.IsQuasicoherent] (n : ℕ)
     (hn : 0 < n) : IsZero (((sectionsOver X U ⊞ sectionsOver X V).rightDerived n).obj F) := by
-  refine IsZero.of_iso ?_ ((Functor.rightDerivedBiprodIso (sectionsOver X U)
+  refine IsZero.of_iso ?_ ((CategoryTheory.Functor.rightDerivedBiprodIso (sectionsOver X U)
     (sectionsOver X V) n).app F ≪≫ evalBiprodIso _ _ F)
   exact (biprod_isZero_iff _ _).mpr ⟨isZero_rightDerived_sectionsOver X U hU F n hn,
     isZero_rightDerived_sectionsOver X V hV F n hn⟩
@@ -194,7 +194,7 @@ theorem toRightDerivedZero_comm (F : SheafOfModules.{u} X.ringCatSheaf) :
         (asIso ((sectionsOver X (U ⊓ V)).toRightDerivedZero.app F)).hom =
       (asIso ((sectionsOver X U ⊞ sectionsOver X V).toRightDerivedZero.app F)).hom ≫
         (NatTrans.rightDerived (cechDifferential X U V) 0).app F :=
-  (Functor.toRightDerivedZero_naturality_app (cechDifferential X U V) F).symm
+  (CategoryTheory.Functor.toRightDerivedZero_naturality_app (cechDifferential X U V) F).symm
 
 include hUV in
 /-- **`H¹(X, F)` is the cokernel of the Čech differential**, for `X = U ∪ V` with `U`, `V`

@@ -84,7 +84,7 @@ cotangent module `I/I²` generate `I`.
 This is the shape in which a conormal sheaf delivers a generator count: its stalk is `I/I²`,
 whereas `Stacks.AlgebraicGeometry.RegularIdealSheaf.stalkIdeal_eq_span_of_span_idealCotangentFiber`
 asks for a spanning family of `I/𝔪I`. -/
-theorem Ideal.eq_span_of_span_range_toCotangent_eq_top {R : Type u} [CommRing R] [IsLocalRing R]
+theorem _root_.Stacks.Ideal.eq_span_of_span_range_toCotangent_eq_top {R : Type u} [CommRing R] [IsLocalRing R]
     {I : Ideal R} (hIm : I ≤ IsLocalRing.maximalIdeal R) (hfg : I.FG) {n : ℕ} (f : Fin n → I)
     (hspan : Submodule.span R (Set.range fun a => I.toCotangent (f a)) = ⊤) :
     I = Ideal.span (Set.range fun a => (f a : R)) := by
@@ -340,7 +340,7 @@ open Stacks.Conormal Stacks.AlgebraicGeometry.RegularIdealSheaf Stacks.RingedSpa
 /-- **Finitely many elements of the stalk of an ideal subsheaf are germs of sections of that
 subsheaf over one neighbourhood.** -/
 theorem exists_sections_germ_eq {W : LocallyRingedSpace.{u}}
-    (J : (structureSheafModule W.toRingedSpace).Submodule) {w : W} {n : ℕ}
+    (J : (RingedSpace.structureSheafModule W.toRingedSpace).Submodule) {w : W} {n : ℕ}
     (a : Fin n → W.presheaf.stalk w) (ha : ∀ b, a b ∈ stalkIdeal J w) :
     ∃ (U : Opens W) (hw : w ∈ U) (s : Fin n → W.presheaf.obj (op U)),
       (∀ b, s b ∈ J.obj (op U)) ∧ ∀ b, W.presheaf.germ U w hw (s b) = a b := by

@@ -80,13 +80,15 @@ The number of variables is written `d + 1` with `d` the Krull dimension, so that
 * [Stacks Project, Tag 0AWX](https://stacks.math.columbia.edu/tag/0AWX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] [IsDomain R]
   [IsAdicComplete (maximalIdeal R) R] {d : ℕ} (K : Type v) [Field K] (f : K →+* R)
@@ -228,3 +230,4 @@ public theorem isGorensteinLocalRing_of_span_eq_maximalIdeal_of_ringKrullDim
 end AlgebraicGeometry
 
 end
+end Stacks

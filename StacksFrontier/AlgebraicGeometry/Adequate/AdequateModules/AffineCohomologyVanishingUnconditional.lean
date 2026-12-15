@@ -66,7 +66,7 @@ universe u m
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}}
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
 
 /-! ### Sheafification and injectives on a chosen big site -/
 
@@ -115,7 +115,7 @@ essentially small. -/
 public theorem BigSite.enoughInjectives_sheaf_addCommGrpCat (B : BigSite τ S) :
     EnoughInjectives (Sheaf B.topology AddCommGrpCat.{max u m}) :=
   have := B.essentiallySmall_category_max.{u, m}
-  Sheaf.enoughInjectives_addCommGrpCat B.topology
+  CategoryTheory.Sheaf.enoughInjectives_addCommGrpCat B.topology
 
 /-- `BigSite.enoughInjectives_sheaf_addCommGrpCat` at `m := u`: the monomorphic statement, the
 local instance where the coefficients live in the universe of the schemes. -/

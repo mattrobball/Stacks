@@ -82,13 +82,15 @@ placed in a second section whose derived-category instance is re-seated by the r
 * [Stacks Project, Tag 06YM](https://stacks.math.columbia.edu/tag/06YM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe d d₀ v' u u' w w₀ t t₀ s s₀
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {A : Type t} [Category.{s} A] [Abelian A] [HasDerivedCategory.{w} A]
   {B : Type t₀} [Category.{s₀} B] [Abelian B] [HasDerivedCategory.{w₀} B]
@@ -534,3 +536,4 @@ theorem singleTensorIso_comp_quotientMap
 end Deformation.ComplexLift
 
 end
+end Stacks

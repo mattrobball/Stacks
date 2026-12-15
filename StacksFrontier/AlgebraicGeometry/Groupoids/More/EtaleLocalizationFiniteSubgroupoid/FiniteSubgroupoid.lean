@@ -62,7 +62,8 @@ not only on arrows of the finite subgroupoid.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -733,3 +734,4 @@ public theorem exists_finite_openClosed_subgroupoid
     exact hkc
 
 end AlgebraicGeometry.GroupoidScheme
+end Stacks

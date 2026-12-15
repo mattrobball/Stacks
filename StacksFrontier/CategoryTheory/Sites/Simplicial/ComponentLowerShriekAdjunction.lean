@@ -21,9 +21,10 @@ adjoint to restriction `g_n^{-1}`.
 * [Stacks Project, Tag 09WG](https://stacks.math.columbia.edu/tag/09WG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 
 universe u
 
@@ -50,3 +51,4 @@ noncomputable def componentLowerShriekAbAdjunction' :
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

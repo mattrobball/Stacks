@@ -33,9 +33,10 @@ properties over every `A`-algebra `B` in which `g` is a unit:
 * [Stacks Project, Tag 0BCD](https://stacks.math.columbia.edu/tag/0BCD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped ChangeOfRings TensorProduct
 
 universe u
@@ -713,3 +714,4 @@ theorem exists_vanishing_family_of_mono_homologyMap_one {K₀ : Type u} [Field K
 end StacksDraft.Perfect
 
 end
+end Stacks

@@ -15,7 +15,7 @@ public import StacksFrontier.AlgebraicGeometry.ConormalAlgebra.Sheaf
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry Opposite
 open Stacks.Sheaves.RingedSpaceDifferentials (sheafAdjunction inverseImageStructureMap
   structureSheafMap)
-open Deformation.ToposThickening.RingedToposExtensionProblem
+open _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem
 
 universe u
 

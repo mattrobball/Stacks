@@ -34,11 +34,13 @@ on which Stacks 0DSQ and 0DSS are stated.
 * [Stacks Project, Tag 0D5A](https://stacks.math.columbia.edu/tag/0D5A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace curvesSmall
 
@@ -78,7 +80,7 @@ theorem exists_deligneMumfordLocus_unconditional :
                 (Stack.contains_spectrum_fieldValuedPoint B integerBase hZ x)
                 (Stack.automorphismGroupSpaceOverField B integerBase hZ _ x)
                 (Stack.isAlgebraicSpace_automorphismGroupSpaceOverField B integerBase hZ _ x) ∧
-              Space.dimension B (Spec (.of x.carrier))
+              Space.dimension B (AlgebraicGeometry.Spec (.of x.carrier))
                 (Stack.contains_spectrum_fieldValuedPoint B integerBase hZ x)
                 (Stack.automorphismGroupSpaceOverField B integerBase hZ _ x)
                 (Stack.isAlgebraicSpace_automorphismGroupSpaceOverField B integerBase hZ _ x) = 0,
@@ -92,3 +94,4 @@ end curvesSmall
 end AlgebraicGeometry
 
 end
+end Stacks

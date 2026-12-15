@@ -22,7 +22,8 @@ have general forms, suffixed `_of_datum`, for arbitrary total derived extension-
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
 
 open scoped TensorProduct ChangeOfRings
 
@@ -776,3 +777,4 @@ theorem exists_away_bounded_free_complex_representing_of_fibre_vanishing_below
     (algebraMap R (Localization.Away f)))⟩
 
 end StacksDraft.Perfect
+end Stacks

@@ -63,6 +63,7 @@ bound `a` is used. The condition is stated with both `a` and `b` to match the so
 * [Stacks Project, Tag 0653](https://stacks.math.columbia.edu/tag/0653)
 -/
 
+namespace Stacks
 open CategoryTheory MonoidalCategory Limits
 
 namespace StacksDraft.TorAmplitude.Termwise
@@ -262,3 +263,4 @@ theorem cokernel_flat_of_termwise_torAmplitude
     (ModuleCat.cokernelIsoRangeQuotient (K.d (a - 1) a)).toLinearEquiv
 
 end StacksDraft.TorAmplitude.Termwise
+end Stacks

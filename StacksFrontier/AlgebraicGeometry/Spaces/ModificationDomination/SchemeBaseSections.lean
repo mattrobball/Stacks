@@ -49,17 +49,19 @@ agree over `U`.
 * [Stacks Project, Tag 087G](https://stacks.math.columbia.edu/tag/087G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- An algebraic space `Y` **dominates sections** when, for every quasi-compact open subspace
 `U ⊆ Y`, every proper morphism `f : X ⟶ Y` and every section `s : U ⟶ X` of `f` over `U`, there
@@ -92,14 +94,14 @@ theorem IsAdmissibleBlowup.comp_inv {Y₁ Y₂ Y' : AlgebraicSpaces B S hS} (e :
     isBlowupAlong_preimage_of_isPullback_of_isFlat hflat hZb hsq⟩
   · exact isFinitePresentation_of_isPullback B S hS
       (preimageClosedSubspace e.hom Z).property.1 Z.property.1 Y₁.property Y₂.property
-      (Subfunctor.isPullback_preimage e.hom.hom Z.val) hZfp
+      (CategoryTheory.Subfunctor.isPullback_preimage e.hom.hom Z.val) hZfp
   · change Disjoint (subspacePointSet B S hS Y₁.obj (U₂.val.preimage e.hom.hom))
       (subspacePointSet B S hS Y₁.obj (Z.val.preimage e.hom.hom))
     rw [subspacePointSet_preimage B S hS, subspacePointSet_preimage B S hS]
     exact hZdisj.preimage _
 
 /-- **A scheme dominates sections over an open cut out by a quasi-compact open of the scheme.** -/
-theorem dominatesSections_schemeSpace_aux (hZ : B.Contains (⊤_ Scheme.{u})) (R : BigFppfOver B S hS)
+theorem dominatesSections_schemeSpace_aux (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (R : BigFppfOver B S hS)
     [CompactSpace ((BigFppfOver.toScheme B S hS).obj R)]
     [QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj R)]
     (U₀ : ((BigFppfOver.toScheme B S hS).obj R).Opens)
@@ -161,7 +163,7 @@ theorem dominatesSections_schemeSpace_aux (hZ : B.Contains (⊤_ Scheme.{u})) (R
     rw [← Category.assoc, h, Category.assoc, hst]
 
 /-- **A quasi-compact quasi-separated scheme of the site dominates sections.** -/
-theorem dominatesSections_schemeSpace (hZ : B.Contains (⊤_ Scheme.{u})) (R : BigFppfOver B S hS)
+theorem dominatesSections_schemeSpace (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (R : BigFppfOver B S hS)
     [CompactSpace ((BigFppfOver.toScheme B S hS).obj R)]
     [QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj R)] :
     DominatesSections (schemeSpace R) := by
@@ -195,7 +197,7 @@ theorem DominatesSections.of_iso {Y₁ Y₂ : AlgebraicSpaces B S hS} (e : Y₁ 
     ⟨U.val.preimage e.inv.hom,
         isOpenSubspace_preimage B S hS e.inv.hom U.val Y₁.property Y₂.property U.property⟩
   have : IsIso (U.val.fromPreimage e.inv.hom) :=
-    (Subfunctor.isPullback_preimage e.inv.hom U.val).isIso_fst_of_isIso
+    (CategoryTheory.Subfunctor.isPullback_preimage e.inv.hom U.val).isIso_fst_of_isIso
   have hU'qc : IsQuasiCompactSpace B S hS U'.val.toFunctor :=
     IsQuasiCompactSpace.of_iso B S hS hUqc (asIso (U.val.fromPreimage e.inv.hom)).symm
   have hf' : IsProper B S hS (f ≫ e.hom).hom :=
@@ -219,3 +221,4 @@ theorem DominatesSections.of_iso {Y₁ Y₂ : AlgebraicSpaces B S hS} (e : Y₁ 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

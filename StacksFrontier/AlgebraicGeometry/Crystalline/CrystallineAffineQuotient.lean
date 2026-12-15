@@ -77,10 +77,11 @@ No tag attribute is placed in this file: it is infrastructure for the proof of
 * [Stacks Project, Tag 07J1](https://stacks.math.columbia.edu/tag/07J1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -618,3 +619,4 @@ end GlobalCrystallineSituation
 end Crystalline
 
 end
+end Stacks

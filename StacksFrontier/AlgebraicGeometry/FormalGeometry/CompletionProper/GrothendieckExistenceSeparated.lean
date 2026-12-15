@@ -134,21 +134,21 @@ open Stacks.Cohomology.FormalFunctions
 the base. -/
 private theorem isProper_subschemeι_comp_of_isProperOver_support
     {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] [IsLocallyNoetherian X]
-    {J : X.IdealSheafData} (hp : IsProperOver f J.support) : IsProper (J.subschemeι ≫ f) :=
-  (exists_isProper_iff_forall_isProper f _).1
-    ((isProperOver_iff_exists_isProper f _).1 hp) _ rfl
+    {J : X.IdealSheafData} (hp : AlgebraicGeometry.IsProperOver f J.support) : IsProper (J.subschemeι ≫ f) :=
+  (AlgebraicGeometry.exists_isProper_iff_forall_isProper f _).1
+    ((AlgebraicGeometry.isProperOver_iff_exists_isProper f _).1 hp) _ rfl
 
 /-- **A coherent module with support proper over the base is annihilated by the ideal sheaf of a
 closed subscheme proper over the base.** -/
 public theorem exists_isProper_annihilatedByKer_of_hasProperSupport
     {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] [IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsCoherent] (hF : HasProperSupport f F) :
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (hF : HasProperSupport f F) :
     ∃ J : X.IdealSheafData, IsProper (J.subschemeι ≫ f) ∧
       Stacks.ClosedImmersion.AnnihilatedByKer J.subschemeι F := by
   obtain ⟨Z, hZ, hZproper⟩ := hF
-  refine ⟨annihilatorIdeal F, ?_, fun U a ha m => annihilatorIdeal_smul_eq_zero F U a ha m⟩
-  have hsupp : (annihilatorIdeal F).support = Z :=
-    Closeds.ext ((supp_eq_support_annihilatorIdeal F).symm.trans hZ.symm)
+  refine ⟨AlgebraicGeometry.annihilatorIdeal F, ?_, fun U a ha m => AlgebraicGeometry.annihilatorIdeal_smul_eq_zero F U a ha m⟩
+  have hsupp : (AlgebraicGeometry.annihilatorIdeal F).support = Z :=
+    Closeds.ext ((AlgebraicGeometry.supp_eq_support_annihilatorIdeal F).symm.trans hZ.symm)
   exact isProper_subschemeι_comp_of_isProperOver_support f (hsupp ▸ hZproper)
 
 /-- **Annihilation by the ideal sheaf of a closed subscheme passes to larger subschemes.** If
@@ -171,7 +171,7 @@ scheme-theoretic supports, whose ideal sheaf is the product of the two, and a fi
 closed subsets proper over the base is proper over the base. -/
 public theorem exists_isProper_annihilatedByKer_pair
     {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] [IsLocallyNoetherian X]
-    (F G : X.Modules) [F.IsCoherent] [G.IsCoherent]
+    (F G : X.Modules) [(Root.SheafOfModules.IsCoherent F)] [(Root.SheafOfModules.IsCoherent G)]
     (hF : HasProperSupport f F) (hG : HasProperSupport f G) :
     ∃ J : X.IdealSheafData, IsProper (J.subschemeι ≫ f) ∧
       Stacks.ClosedImmersion.AnnihilatedByKer J.subschemeι F ∧
@@ -184,8 +184,8 @@ public theorem exists_isProper_annihilatedByKer_pair
     annihilatedByKer_subschemeι_of_le hle₂ G hG₂⟩
   refine isProper_subschemeι_comp_of_isProperOver_support f ?_
   rw [Scheme.IdealSheafData.support_mul]
-  exact isProperOver_sup f _ _ ((isProperOver_iff_exists_isProper f _).2 ⟨J₁, rfl, hJ₁⟩)
-    ((isProperOver_iff_exists_isProper f _).2 ⟨J₂, rfl, hJ₂⟩)
+  exact AlgebraicGeometry.isProperOver_sup f _ _ ((AlgebraicGeometry.isProperOver_iff_exists_isProper f _).2 ⟨J₁, rfl, hJ₁⟩)
+    ((AlgebraicGeometry.isProperOver_iff_exists_isProper f _).2 ⟨J₂, rfl, hJ₂⟩)
 
 /-! ### Full faithfulness over a separated base, through a proper closed subscheme -/
 
@@ -212,12 +212,12 @@ public theorem bijective_completionFunctor_map_of_annihilatedByKer
   let : IsProper (J.subschemeι ≫ f) := hJ
   let : IsLocallyNoetherian J.subscheme :=
     AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion J.subschemeι
-  have : F.obj.IsCoherent := F.property
-  have : G.obj.IsCoherent := G.property
+  have : (Root.SheafOfModules.IsCoherent F.obj) := F.property
+  have : (Root.SheafOfModules.IsCoherent G.obj) := G.property
   obtain ⟨FZ, hFZ, ⟨eF⟩⟩ :=
-    exists_isCoherent_pushforward_iso_of_smul_eq_zero J.subschemeι F.obj hF
+    AlgebraicGeometry.exists_isCoherent_pushforward_iso_of_smul_eq_zero J.subschemeι F.obj hF
   obtain ⟨GZ, hGZ, ⟨eG⟩⟩ :=
-    exists_isCoherent_pushforward_iso_of_smul_eq_zero J.subschemeι G.obj hG
+    AlgebraicGeometry.exists_isCoherent_pushforward_iso_of_smul_eq_zero J.subschemeι G.obj hG
   let FZ' : AlgebraicGeometry.SheafOfModules.CoherentModules J.subscheme.ringCatSheaf :=
     ⟨FZ, hFZ⟩
   let GZ' : AlgebraicGeometry.SheafOfModules.CoherentModules J.subscheme.ringCatSheaf :=
@@ -301,20 +301,20 @@ that proper closed subscheme, so its scheme-theoretic support is contained in it
 public theorem hasProperSupport_of_annihilatedByKer
     {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] [IsLocallyNoetherian X]
     (J : X.IdealSheafData) (hJ : IsProper (J.subschemeι ≫ f))
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hF : Stacks.ClosedImmersion.AnnihilatedByKer J.subschemeι F) :
     HasProperSupport f F := by
   have : IsLocallyNoetherian J.subscheme :=
     AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion J.subschemeι
-  obtain ⟨G, hG, ⟨e⟩⟩ := exists_isCoherent_pushforward_iso_of_smul_eq_zero J.subschemeι F hF
-  have : F.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent F
-  have : F.IsFiniteType := _root_.SheafOfModules.IsCoherent.isFiniteType (M := F)
-  have : G.IsCoherent := hG
-  have : G.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent G
-  have : G.IsFiniteType := _root_.SheafOfModules.IsCoherent.isFiniteType (M := G)
-  refine ⟨⟨_root_.SheafOfModules.supp F, _root_.SheafOfModules.isClosed_supp F⟩, rfl, ?_⟩
-  refine (Scheme.Modules.isProperOver_supp_iff_isProper_schemeTheoreticSupport f F).2 ?_
-  exact (Scheme.Modules.isProper_schemeTheoreticSupport_iff_exists_pushforward f F).2
+  obtain ⟨G, hG, ⟨e⟩⟩ := AlgebraicGeometry.exists_isCoherent_pushforward_iso_of_smul_eq_zero J.subschemeι F hF
+  have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
+  have : F.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType (M := F)
+  have : (Root.SheafOfModules.IsCoherent G) := hG
+  have : G.IsQuasicoherent := isQuasicoherent_of_isCoherent G
+  have : G.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType (M := G)
+  refine ⟨⟨SheafOfModules.supp F, SheafOfModules.isClosed_supp F⟩, rfl, ?_⟩
+  refine (AlgebraicGeometry.Scheme.Modules.isProperOver_supp_iff_isProper_schemeTheoreticSupport f F).2 ?_
+  exact (AlgebraicGeometry.Scheme.Modules.isProper_schemeTheoreticSupport_iff_exists_pushforward f F).2
     ⟨J, G, inferInstance, inferInstance, hJ, ⟨e⟩⟩
 
 /-! ### Grothendieck existence with proper support at the source's hypotheses -/
@@ -356,8 +356,8 @@ public theorem isEquivalence_completionFunctorProperOver_of_properSubschemes
   have hbij : ∀ F G : CoherentModulesProperOver f,
       Function.Bijective ((completionFunctorProperOver A I f).map : (F ⟶ G) → _) := by
     intro F G
-    have : F.obj.obj.IsCoherent := F.obj.property
-    have : G.obj.obj.IsCoherent := G.obj.property
+    have : (Root.SheafOfModules.IsCoherent F.obj.obj) := F.obj.property
+    have : (Root.SheafOfModules.IsCoherent G.obj.obj) := G.obj.property
     obtain ⟨J, hJ, hFa, hGa⟩ :=
       exists_isProper_annihilatedByKer_pair f F.obj.obj G.obj.obj F.property G.property
     have h := bijective_completionFunctor_map_of_annihilatedByKer A I f J hJ F.obj G.obj hFa hGa
@@ -383,7 +383,7 @@ public theorem isEquivalence_completionFunctorProperOver_of_properSubschemes
       AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion (J ^ 1).subschemeι
     obtain ⟨M, hM, ⟨eM⟩⟩ := Stacks.Coherent.exists_coherent_completion_iso_of_annihilated
       (baseIdealSheaf A I f) J 1 (h088C (J ^ 1) hKproper) 𝓖.obj.obj 𝓖.obj.property hann
-    have : M.obj.IsCoherent := M.property
+    have : (Root.SheafOfModules.IsCoherent M.obj) := M.property
     have hMp : HasProperSupport f M.obj :=
       hasProperSupport_of_annihilatedByKer f J hJ M.obj
         ((annihilatedByKer_subschemeι_iff_idealPowerMultiple_one J M.obj).2 hM)

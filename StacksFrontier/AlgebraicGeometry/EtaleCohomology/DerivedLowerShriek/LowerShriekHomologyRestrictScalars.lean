@@ -46,12 +46,12 @@ universe u
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 section RightDerived
 
-variable (Λ : Type) [Ring Λ] {X Y : Scheme.{u}} (f : X ⟶ Y) (j : CompactificationOf (Over.mk f))
+variable (Λ : Type) [Ring Λ] {X Y : Scheme.{u}} (f : X ⟶ Y) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **`R^q f_! = R^q f̄_* ∘ j_!` on sheaves, naturally**: `Rf_! = Rf̄_* ∘ Rj_!` and
 `Rj_!(G[0]) = (j_! G)[0]`, extension by zero being exact. -/
@@ -62,8 +62,8 @@ def lowerShriekHomologyIsoRightDerived (q : ℕ) :
   lowerShriekHomologyIsoSingle Λ f j q ≪≫
     Functor.isoWhiskerRight
       (Functor.isoWhiskerLeft (DerivedCategory.Plus.singleFunctor _ 0)
-          (etaleModuleExtensionByZero.{u, 0} Λ
-            j.immersion).rightDerivedFunctorPlusIsoMapDerivedCategoryPlus ≪≫
+          (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus (etaleModuleExtensionByZero.{u, 0} Λ
+            j.immersion)) ≪≫
         Stacks.DerivedFunctor.exactMapDerivedCategoryPlusSingle
           (etaleModuleExtensionByZero.{u, 0} Λ j.immersion) 0)
       (etaleModuleDerivedDirectImage.{u, 0} Λ j.toBase ⋙
@@ -76,7 +76,7 @@ end RightDerived
 section RestrictScalars
 
 variable {Λ Λ' : Type} [CommRing Λ] [CommRing Λ'] (ρ : Λ →+* Λ') {X Y : Scheme.{u}} (f : X ⟶ Y)
-  (j : CompactificationOf (Over.mk f))
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **`R^q f_!` commutes with restriction of scalars, naturally**: for a homomorphism of
 commutative rings `ρ : Λ ⟶ Λ'`, `R^q f_!(res_ρ G) ≅ res_ρ(R^q f_! G)` naturally in the sheaf `G`
@@ -127,7 +127,7 @@ attribute [-instance] CategoryTheory.catToReflQuiver in
 by `a` on `R^q f_! G`. Through `R^q f_! = R^q f̄_* ∘ j_!`, both extension by zero and the higher
 direct images do. -/
 theorem lowerShriekHomology_map_etaleModuleSMul {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (j : CompactificationOf (Over.mk f)) (q : ℕ) (a : A) (G : EtaleModules.{u, 0} A X) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (q : ℕ) (a : A) (G : EtaleModules.{u, 0} A X) :
     (lowerShriekHomology A f j q).map ((etaleModuleSMul X a).app G) =
       (etaleModuleSMul Y a).app ((lowerShriekHomology A f j q).obj G) := by
   let e := lowerShriekHomologyIsoRightDerived A f j q

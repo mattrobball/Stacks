@@ -179,15 +179,15 @@ theorem isAmple_of_isImmersive [IsProper D.toBase] (hgen : D.Generates) {n : ℕ
     (D.isImmersive_iff_isImmersion_toProjectiveSpaceOver b
       (D.generatesBy_basis hgen b)).mp himm
   set φ := Stacks.ProjectiveFromSections.toProjectiveSpaceOver s hgs D.toBase
-  have : IsProper (projectiveSpaceOver n (Spec (.of D.k)) ↘ Spec (.of D.k)) :=
-    isProper_projectiveSpaceOver n (Spec (.of D.k))
-  have hover : φ ≫ (projectiveSpaceOver n (Spec (.of D.k)) ↘ Spec (.of D.k)) = D.toBase :=
+  have : IsProper (AlgebraicGeometry.projectiveSpaceOver n (Spec (.of D.k)) ↘ Spec (.of D.k)) :=
+    AlgebraicGeometry.isProper_projectiveSpaceOver n (Spec (.of D.k))
+  have hover : φ ≫ (AlgebraicGeometry.projectiveSpaceOver n (Spec (.of D.k)) ↘ Spec (.of D.k)) = D.toBase :=
     Stacks.ProjectiveFromSections.toProjectiveSpaceOver_fst s hgs D.toBase
   have hclosed : IsClosed (Set.range (φ.base)) :=
     AlgebraicGeometry.isClosed_range_of_universallyClosed_of_isSeparated φ
-      (projectiveSpaceOver n (Spec (.of D.k)) ↘ Spec (.of D.k)) D.toBase hover
+      (AlgebraicGeometry.projectiveSpaceOver n (Spec (.of D.k)) ↘ Spec (.of D.k)) D.toBase hover
   have : IsClosedImmersion φ := IsClosedImmersion.of_isPreimmersion φ hclosed
-  have hPample : AlgebraicGeometry.Scheme.Modules.IsAmple (projectiveSpaceOver n (Spec (.of D.k)))
+  have hPample : AlgebraicGeometry.Scheme.Modules.IsAmple (AlgebraicGeometry.projectiveSpaceOver n (Spec (.of D.k)))
       (Stacks.AmpleProjectiveImmersion.projectiveSpaceTwistingSheaf n (Spec (.of D.k))) :=
     (Stacks.AmpleBridge.isAmple_iff_isAmple _ _).1
       (Stacks.ProjectiveSpace.isAmple_projectiveSpaceTwistingSheaf n (Spec (.of D.k)))
@@ -304,9 +304,9 @@ theorem connectedSpace_divisor [Smooth D.toBase] [IsProper D.toBase] [ConnectedS
     ConnectedSpace (D.divisor v).subscheme := by
   have : AlgebraicGeometry.IsIntegral D.X :=
     Stacks.Chow.isIntegral_of_connectedSpace_of_smooth D.toBase
-  have hreg : IsRegular D.X := isRegular_of_smooth_over_field D.toBase
-  let : IsLocallyNoetherian D.X := isLocallyNoetherian_of_isRegular hreg
-  let : IsNormal D.X := isNormal_of_isRegular D.X hreg
+  have hreg : AlgebraicGeometry.IsRegular D.X := AlgebraicGeometry.isRegular_of_smooth_over_field D.toBase
+  let : IsLocallyNoetherian D.X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hreg
+  let : AlgebraicGeometry.IsNormal D.X := AlgebraicGeometry.isNormal_of_isRegular D.X hreg
   have hdepth : ∀ x : D.X, IsClosed ({x} : Set D.X) → (2 : ℕ∞) ≤
       Module.depth (D.X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (D.X.presheaf.stalk x)) (D.X.presheaf.stalk x) :=
@@ -314,12 +314,12 @@ theorem connectedSpace_divisor [Smooth D.toBase] [IsProper D.toBase] [ConnectedS
   have heq : (Stacks.SheafOfModules.sectionsOfTop D.L (D.sectionOf v)).eval (op ⊤) =
       D.sectionOf v :=
     Stacks.SheafOfModules.sectionsOfTop_eval_top D.L (D.sectionOf v)
-  have hreg' : IsRegularSection D.X.sheaf.obj D.X.ringCatSheaf.property
+  have hreg' : AlgebraicGeometry.IsRegularSection D.X.sheaf.obj D.X.ringCatSheaf.property
       (Stacks.SheafOfModules.sectionsOfTop D.L (D.sectionOf v)) :=
     AlgebraicGeometry.isRegularSection_of_eval_top_ne_zero D.L _ fun hz => hv (heq ▸ hz)
   have hcon := Stacks.AmpleSectionConnected.connectedSpace_zeroScheme_of_isAmple D.k D.toBase
     D.L hample (Stacks.SheafOfModules.sectionsOfTop D.L (D.sectionOf v)) hreg' hdepth
-  change ConnectedSpace (zeroScheme D.X D.L (D.sectionOf v)).subscheme
+  change ConnectedSpace (AlgebraicGeometry.zeroScheme D.X D.L (D.sectionOf v)).subscheme
   exact heq ▸ hcon
 
 /-- The projection of `X_k ×_X I` to `I` is an isomorphism, as `X_k → X` is. -/
@@ -354,8 +354,8 @@ of `x` ([Stacks, Tag 02IZ]). -/
 theorem two_le_coheight_of_two_le_topologicalKrullDim [Smooth D.toBase] [IrreducibleSpace D.X]
     (hdim : (2 : WithBot ℕ∞) ≤ topologicalKrullDim D.X) (x : D.X)
     (hx : IsClosed ({x} : Set D.X)) : (2 : ℕ∞) ≤ Order.coheight x := by
-  rw [topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible D.k D.X D.toBase x,
-    topologicalKrullDimAt_eq_krullDimOfRing_stalk D.k D.X D.toBase x hx,
+  rw [AlgebraicGeometry.topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible D.k D.X D.toBase x,
+    AlgebraicGeometry.topologicalKrullDimAt_eq_krullDimOfRing_stalk D.k D.X D.toBase x hx,
     ringKrullDim_stalk_eq_coheight] at hdim
   exact WithBot.coe_le_coe.mp hdim
 
@@ -488,7 +488,7 @@ namespace Stacks.Bertini.ProjectiveSubscheme
 open Stacks.ProjectiveFromSections Stacks.AmpleProjectiveImmersion
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} {n : ℕ}
-  (i : X ⟶ projectiveSpaceOver n (Spec (.of k)))
+  (i : X ⟶ AlgebraicGeometry.projectiveSpaceOver n (Spec (.of k)))
 
 /-- **The standing situation of [Stacks, Tag 0G47] attached to `X ⊂ ℙⁿ_k`**, as in the remark:
 `V = k T_0 ⊕ … ⊕ k T_n` is `kⁿ⁺¹`, `L = 𝒪_X(1)` is the pullback of the hyperplane sheaf along
@@ -499,31 +499,31 @@ abbrev family : FamilyDivisors.{u, u} where
   V := Fin (n + 1) → k
   X := X
   toBase := i ≫ pullback.fst (terminal.from (Spec (.of k)))
-    (terminal.from (projectiveSpaceAtUniverse.{u} n))
+    (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n))
   L := (Scheme.Modules.pullback
-    (i ≫ projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of k)))).obj
+    (i ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of k)))).obj
       (twistingSheafAtUniverse.{u} n)
   isInvertible := Stacks.TwistPullbackPinned.isInvertibleModule_pullback_twistingSheafAtUniverse _
   ψ := Fintype.linearCombination k (M := globalSections k
       (i ≫ pullback.fst (terminal.from (Spec (.of k)))
-        (terminal.from (projectiveSpaceAtUniverse.{u} n)))
+        (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)))
       ((Scheme.Modules.pullback
-        (i ≫ projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of k)))).obj
+        (i ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of k)))).obj
         (twistingSheafAtUniverse.{u} n)))
     (Stacks.TwistPullbackPinned.pullbackCoordSection
-      (i ≫ projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of k))))
+      (i ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of k))))
   basis := (Pi.basisFun k (Fin (n + 1))).reindex (finCongr (Module.finrank_fin_fun k).symm)
 
 /-- `ψ` sends the `j`-th standard vector to `T_j|_X`. -/
 theorem family_sectionOf_single (j : Fin (n + 1)) :
     (family i).sectionOf (Pi.single j 1) =
       Stacks.TwistPullbackPinned.pullbackCoordSection
-        (i ≫ projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of k))) j := by
+        (i ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of k))) j := by
   classical
   have h := Fintype.linearCombination_apply_single (R := k)
     (M := globalSections k (family i).toBase (family i).L)
     (Stacks.TwistPullbackPinned.pullbackCoordSection
-      (i ≫ projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of k)))) j (1 : k)
+      (i ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of k)))) j (1 : k)
   exact h.trans (one_smul k _)
 
 /-- **Hypothesis (2) of [Stacks, Tag 0FD6] for `X ⊂ ℙⁿ_k`**: the restrictions of the
@@ -533,7 +533,7 @@ theorem family_generates : (family i).Generates := by
   refine Stacks.AmpleImmersionReduction.generatesStalks_of_forall_exists_mem _ fun x => ?_
   obtain ⟨j, hj⟩ := exists_mem_nvCover_of_generatesStalks _
     (Stacks.ProjectiveSpaceModuli.taut_generates
-      (i ≫ projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of k)))) x
+      (i ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of k)))) x
   refine ⟨Pi.single j 1, ?_⟩
   change x ∈ nvOpen _ ((family i).sectionOf (Pi.single j 1))
   rw [family_sectionOf_single]
@@ -545,7 +545,7 @@ morphism is unique (`Stacks.VeryAmpleGlue.eq_of_pin_pullbackCoordSection`). -/
 theorem toProjectiveSpaceOver_eq_of_eq
     (s : Fin (n + 1) → Γ((family i).L, ⊤)) (hs : GeneratesStalks s)
     (h : s = Stacks.TwistPullbackPinned.pullbackCoordSection
-      (i ≫ projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of k)))) :
+      (i ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of k)))) :
     toProjectiveSpaceOver s hs (family i).toBase = i := by
   subst h
   exact Stacks.VeryAmpleGlue.eq_of_pin_pullbackCoordSection _ i _ rfl
@@ -559,7 +559,7 @@ theorem family_isImmersive [IsImmersion i] (m : ℕ)
     (family i).IsImmersive b ((family i).generatesBy_basis (family_generates i) b) := by
   have key : ∀ (s : Fin (n + 1) → Γ((family i).L, ⊤)) (hs : GeneratesStalks s),
       s = Stacks.TwistPullbackPinned.pullbackCoordSection
-        (i ≫ projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of k))) →
+        (i ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of k))) →
       IsImmersion (toProjectiveSpaceOver s hs (family i).toBase) := by
     intro s hs hseq
     rw [toProjectiveSpaceOver_eq_of_eq i s hs hseq]
@@ -579,22 +579,22 @@ theorem comap_hyperplane (c : Fin (n + 1) → k) :
     (Stacks.AlgebraicGeometry.ProjectiveSpaceSectionMultiplication.hyperplane n (Spec (.of k))
       (Stacks.Divisors.sectionsOfTop (projectiveSpaceTwistingSheaf n (Spec (.of k)))
         (∑ j, (pullback.fst (terminal.from (Spec (.of k)))
-            (terminal.from (projectiveSpaceAtUniverse.{u} n))).appTop
+            (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n))).appTop
               ((Scheme.ΓSpecIso (.of k)).inv (c j)) •
-          pullbackGlobalSections (projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of k)))
+          AlgebraicGeometry.pullbackGlobalSections (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of k)))
             (twistingSheafAtUniverse.{u} n)
             (Stacks.TwistPullbackPinned.coordGlobalSection.{u} n j)))).comap i =
       (family i).divisor c := by
   rw [show ∀ s, Stacks.AlgebraicGeometry.ProjectiveSpaceSectionMultiplication.hyperplane n
-      (Spec (.of k)) s = zeroScheme _ (projectiveSpaceTwistingSheaf n (Spec (.of k)))
+      (Spec (.of k)) s = AlgebraicGeometry.zeroScheme _ (projectiveSpaceTwistingSheaf n (Spec (.of k)))
         (s.eval (op ⊤)) from fun _ => rfl,
     Stacks.Divisors.sectionsOfTop_eval_top]
   have : AlgebraicGeometry.SheafOfModules.IsInvertible
-      (projectiveSpaceAtUniverse.{u} n).sheaf.obj
-      (projectiveSpaceAtUniverse.{u} n).ringCatSheaf.property (twistingSheafAtUniverse.{u} n) :=
+      (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n).sheaf.obj
+      (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n).ringCatSheaf.property (twistingSheafAtUniverse.{u} n) :=
     Stacks.TwistInvertibleOverBase.isInvertibleModule_twistingSheafAtUniverse n
   exact (zeroScheme_sum_smul_comap (twistingSheafAtUniverse.{u} n)
-    (projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of k))) i _ rfl _
+    (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of k))) i _ rfl _
     (fun j => (family i).baseScalar (c j)) (fun j => rfl)
     (Stacks.TwistPullbackPinned.coordGlobalSection.{u} n)).symm
 
@@ -616,25 +616,25 @@ situation `Stacks.Bertini.ProjectiveSubscheme.family` of the remark). -/
 @[stacks 0G4G]
 theorem exists_hyperplane_smooth_irreducibleSpace [IsAlgClosed k] [IsClosedImmersion i]
     [Smooth (i ≫ pullback.fst (terminal.from (Spec (.of k)))
-      (terminal.from (projectiveSpaceAtUniverse.{u} n)))]
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)))]
     [IrreducibleSpace X] (hdim : (2 : WithBot ℕ∞) ≤ topologicalKrullDim X) :
     ∃ c : Fin (n + 1) → k, c ≠ 0 ∧
       let H := Stacks.AlgebraicGeometry.ProjectiveSpaceSectionMultiplication.hyperplane n
         (Spec (.of k))
         (Stacks.Divisors.sectionsOfTop (projectiveSpaceTwistingSheaf n (Spec (.of k)))
           (∑ j, (pullback.fst (terminal.from (Spec (.of k)))
-              (terminal.from (projectiveSpaceAtUniverse.{u} n))).appTop
+              (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n))).appTop
                 ((Scheme.ΓSpecIso (.of k)).inv (c j)) •
-            pullbackGlobalSections (projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of k)))
+            AlgebraicGeometry.pullbackGlobalSections (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of k)))
               (twistingSheafAtUniverse.{u} n)
               (Stacks.TwistPullbackPinned.coordGlobalSection.{u} n j)))
       Smooth ((H.comap i).subschemeι ≫ i ≫ pullback.fst (terminal.from (Spec (.of k)))
-          (terminal.from (projectiveSpaceAtUniverse.{u} n))) ∧
+          (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n))) ∧
         IrreducibleSpace (H.comap i).subscheme := by
   have : IsProper (family i).toBase := by
     have : IsProper (pullback.fst (terminal.from (Spec (.of k)))
-        (terminal.from (projectiveSpaceAtUniverse.{u} n))) :=
-      isProper_projectiveSpaceOver n (Spec (.of k))
+        (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n))) :=
+      AlgebraicGeometry.isProper_projectiveSpaceOver n (Spec (.of k))
     change IsProper (i ≫ _)
     infer_instance
   obtain ⟨c, hc, hsm, hirr⟩ := (family i).exists_smooth_irreducibleSpace_divisor

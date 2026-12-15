@@ -55,9 +55,10 @@ fibred site, and the derived subcategories `D_{LQCoh^fbc}(𝒪_𝒳)` and
 * [Stacks Project, Tag 07B6](https://stacks.math.columbia.edu/tag/07B6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w m t d
 
@@ -69,7 +70,7 @@ variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
 section Predicate
 
 variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
 
 /-- **The comparison `c_φ` of Stacks 06WC is an isomorphism of sheaves.** The presheaf comparison
 `f^*_{psh}(F|_{V_ét}) ⟶ F|_{U_ét}` is locally injective and locally surjective for the small étale
@@ -233,3 +234,4 @@ end DerivedU
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

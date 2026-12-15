@@ -26,13 +26,14 @@ pulled-back extension `𝒪_{X'} ×_{𝒪_X} f⁻¹𝒪_Y` and the criterion of
 * [Stacks Project, Tag 0GQ2](https://stacks.math.columbia.edu/tag/0GQ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace RingedSpaceModuleAdjunction
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace RingedSpaceModuleAdjunction
 open Stacks.Sites.Conormal (presentationScalar)
 open Stacks.SheafOfModules (ringedSpaceStructureMap)
 open Stacks.Sites.SqZeroPullback
-open AlgebraicGeometry.RingedSpace (inverseImage inverseImageSourceInclusion)
+open _root_.Stacks.AlgebraicGeometry.RingedSpace (inverseImage inverseImageSourceInclusion)
 
 universe u
 
@@ -90,3 +91,4 @@ def fibreExtensionData :
 end AlgebraicGeometry.RingedSpaceThickening.AlgebraSquareZeroExtension
 
 end
+end Stacks

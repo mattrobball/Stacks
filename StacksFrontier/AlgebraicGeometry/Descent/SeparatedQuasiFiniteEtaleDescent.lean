@@ -128,13 +128,15 @@ The refining morphism `p` itself is not required to be surjective or étale — 
 * [Stacks Project, Tag 0AP4](https://stacks.math.columbia.edu/tag/0AP4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### fppf descent of the property of Stacks 02W8 -/
 
@@ -144,40 +146,40 @@ quasi-compact morphisms descends along the surjective flat morphisms of finite p
 
 The corresponding instance does not fire by synthesis when the property is concrete, so every
 use has to go through a statement whose property is a variable. -/
-theorem descendsAlong_fppf_of_descendsAlong_fpqc (P : MorphismProperty Scheme.{u})
-    [P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @QuasiCompact)] [IsZariskiLocalAtTarget P] :
-    P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) :=
+theorem descendsAlong_fppf_of_descendsAlong_fpqc (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact)] [AlgebraicGeometry.IsZariskiLocalAtTarget P] :
+    P.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) :=
   inferInstance
 
 /-- Separatedness together with local quasi-finiteness is Zariski local on the target. -/
 theorem isSeparated_inf_locallyQuasiFinite_isZariskiLocalAtTarget :
-    IsZariskiLocalAtTarget
-      (@IsSeparated.{u} ⊓ @LocallyQuasiFinite : MorphismProperty Scheme.{u}) :=
-  have : IsZariskiLocalAtTarget (@LocallyQuasiFinite : MorphismProperty Scheme.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.QuasiFinite)
+    AlgebraicGeometry.IsZariskiLocalAtTarget
+      (@AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+  have : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.LocallyQuasiFinite : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.QuasiFinite)
   MorphismProperty.IsLocalAtTarget.inf _ _
 
 /-- Separatedness together with local quasi-finiteness and with being locally of finite type —
 the property of Stacks 02W8 — is Zariski local on the target. -/
 theorem isSeparated_inf_locallyQuasiFinite_inf_locallyOfFiniteType_isZariskiLocalAtTarget :
-    IsZariskiLocalAtTarget (@IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓ @LocallyOfFiniteType :
-      MorphismProperty Scheme.{u}) :=
+    AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite ⊓ @AlgebraicGeometry.LocallyOfFiniteType :
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   have := isSeparated_inf_locallyQuasiFinite_isZariskiLocalAtTarget.{u}
-  have : IsZariskiLocalAtTarget (@LocallyOfFiniteType : MorphismProperty Scheme.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.FiniteType)
+  have : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.LocallyOfFiniteType : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.FiniteType)
   MorphismProperty.IsLocalAtTarget.inf _ _
 
 /-- Separatedness together with local quasi-finiteness is stable under base change. -/
 theorem isSeparated_inf_locallyQuasiFinite_isStableUnderBaseChange :
     MorphismProperty.IsStableUnderBaseChange
-      (@IsSeparated.{u} ⊓ @LocallyQuasiFinite : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   .inf
 
 /-- The property of Stacks 02W8 is stable under base change. -/
 theorem isSeparated_inf_locallyQuasiFinite_inf_locallyOfFiniteType_isStableUnderBaseChange :
     MorphismProperty.IsStableUnderBaseChange
-      (@IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓ @LocallyOfFiniteType :
-        MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite ⊓ @AlgebraicGeometry.LocallyOfFiniteType :
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   have := isSeparated_inf_locallyQuasiFinite_isStableUnderBaseChange.{u}
   .inf
 
@@ -190,27 +192,27 @@ of Stacks 02VI, both of which this library proves for the fpqc coverings, upgrad
 coverings. -/
 theorem isSeparated_inf_locallyQuasiFinite_descendsAlong_fppf :
     MorphismProperty.DescendsAlong
-      (@IsSeparated.{u} ⊓ @LocallyQuasiFinite : MorphismProperty Scheme.{u})
-      (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) :=
+      (@AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) :=
   have := isSeparated_descendsAlong_surjective_inf_flat_inf_quasiCompact.{u}
   have := isSeparated_inf_locallyQuasiFinite_isZariskiLocalAtTarget.{u}
   have : MorphismProperty.DescendsAlong
-      (@IsSeparated.{u} ⊓ @LocallyQuasiFinite : MorphismProperty Scheme.{u})
-      (@Surjective ⊓ @Flat ⊓ @QuasiCompact) := MorphismProperty.DescendsAlong.inf
+      (@AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact) := MorphismProperty.DescendsAlong.inf
   descendsAlong_fppf_of_descendsAlong_fpqc _
 
 /-- The property of Stacks 02W8 — separated, locally quasi-finite and locally of finite type —
 satisfies fppf descent. -/
 theorem isSeparated_inf_locallyQuasiFinite_inf_locallyOfFiniteType_descendsAlong_fppf :
     MorphismProperty.DescendsAlong
-      (@IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓ @LocallyOfFiniteType :
-        MorphismProperty Scheme.{u})
-      (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) :=
+      (@AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite ⊓ @AlgebraicGeometry.LocallyOfFiniteType :
+        MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) :=
   have := isSeparated_inf_locallyQuasiFinite_descendsAlong_fppf.{u}
-  have : IsZariskiLocalAtTarget (@LocallyOfFiniteType : MorphismProperty Scheme.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.FiniteType)
-  have : MorphismProperty.DescendsAlong (@LocallyOfFiniteType : MorphismProperty Scheme.{u})
-      (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) :=
+  have : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.LocallyOfFiniteType : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.FiniteType)
+  have : MorphismProperty.DescendsAlong (@AlgebraicGeometry.LocallyOfFiniteType : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) :=
     descendsAlong_fppf_of_descendsAlong_fpqc _
   MorphismProperty.DescendsAlong.inf
 
@@ -218,21 +220,21 @@ theorem isSeparated_inf_locallyQuasiFinite_inf_locallyOfFiniteType_descendsAlong
 satisfies fppf descent. -/
 theorem isSeparated_inf_quasiFinite_descendsAlong_fppf :
     MorphismProperty.DescendsAlong
-      (@IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓ @LocallyOfFiniteType ⊓ @QuasiCompact :
-        MorphismProperty Scheme.{u})
-      (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) :=
+      (@AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite ⊓ @AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.QuasiCompact :
+        MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) :=
   have := isSeparated_inf_locallyQuasiFinite_inf_locallyOfFiniteType_descendsAlong_fppf.{u}
-  have : IsZariskiLocalAtTarget (@QuasiCompact : MorphismProperty Scheme.{u}) :=
-    @HasAffineProperty.instIsZariskiLocalAtTarget _ _
-      instHasAffinePropertyQuasiCompactCompactSpaceCarrierCarrierCommRingCat
-  have : MorphismProperty.DescendsAlong (@QuasiCompact : MorphismProperty Scheme.{u})
-      (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) :=
+  have : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.QuasiCompact : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    @AlgebraicGeometry.HasAffineProperty.instIsZariskiLocalAtTarget _ _
+      AlgebraicGeometry.instHasAffinePropertyQuasiCompactCompactSpaceCarrierCarrierCommRingCat
+  have : MorphismProperty.DescendsAlong (@AlgebraicGeometry.QuasiCompact : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) :=
     descendsAlong_fppf_of_descendsAlong_fpqc _
   MorphismProperty.DescendsAlong.inf
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The atlas clause at the property of Stacks 02W8 -/
 
@@ -251,41 +253,41 @@ of the chart of Stacks 0265 along a chart of its target is the relation of an é
 relation, which is étale and hence locally of finite type. -/
 theorem presheaf_surjective_and_etale_of_locallyOfFiniteType_chart
     (hdesc : IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓ @LocallyOfFiniteType :
-        MorphismProperty Scheme.{u}))
+      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite ⊓ @AlgebraicGeometry.LocallyOfFiniteType :
+        MorphismProperty AlgebraicGeometry.Scheme.{u}))
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : Presheaf.IsSheaf (BigFppfOver.topology B S hS) X)
     (hYs : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y) {f : X ⟶ Y}
     {U : BigFppfOver B S hS} {g : yoneda.obj U ⟶ Y}
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) g)
     (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) g)
     (hV : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓ @LocallyOfFiniteType :
-        MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite ⊓ @AlgebraicGeometry.LocallyOfFiniteType :
+        MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f g))
     (hVs : (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f g))
     (hVe : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f g)) :
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f :=
   have _hsurj := surjective_descendsAlong_surjective_inf_flat_inf_locallyOfFinitePresentation.{u}
   have _hetale := etale_descendsAlong_surjective_inf_flat_inf_locallyOfFinitePresentation.{u}
   have _hbc :=
     isSeparated_inf_locallyQuasiFinite_inf_locallyOfFiniteType_isStableUnderBaseChange.{u}
   have _hri : MorphismProperty.RespectsIso
-      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓ @LocallyOfFiniteType :
-        MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite ⊓ @AlgebraicGeometry.LocallyOfFiniteType :
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have _hrie : MorphismProperty.RespectsIso (@Etale.{u}) :=
+  have _hrie : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   ⟨presheaf_of_surjectiveEtaleChart_of_descent hdesc hX hYs hs he hV hVs,
     presheaf_of_surjectiveEtaleChart_of_descent hdesc hX hYs hs he hV hVe⟩
@@ -310,20 +312,20 @@ hypothesis on `P` is needed.
 In the source this is used to replace an arbitrary fppf covering by a single faithfully flat
 morphism of affine schemes. -/
 theorem isEffectiveDescentAlongSurjectiveEtale_of_refinement
-    {P : MorphismProperty Scheme.{u}}
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (T : ∀ {a c : BigFppfOver B S hS}, (c ⟶ a) → Prop)
     (hT : ∀ ⦃a c : BigFppfOver B S hS⦄ (q : c ⟶ a),
-      Surjective ((BigFppfOver.toScheme B S hS).map q) →
-      Etale ((BigFppfOver.toScheme B S hS).map q) →
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) →
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) →
       ∃ (c' : BigFppfOver B S hS) (p : c' ⟶ c),
-        Surjective ((BigFppfOver.toScheme B S hS).map (p ≫ q)) ∧
-          Etale ((BigFppfOver.toScheme B S hS).map (p ≫ q)) ∧ T (p ≫ q))
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (p ≫ q)) ∧
+          AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (p ≫ q)) ∧ T (p ≫ q))
     (hdesc : ∀ ⦃X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (f : X ⟶ Y),
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) X →
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y →
       ∀ ⦃a c : BigFppfOver B S hS⦄ (h : yoneda.obj a ⟶ Y) (q : c ⟶ a), T q →
-        Surjective ((BigFppfOver.toScheme B S hS).map q) →
-        Etale ((BigFppfOver.toScheme B S hS).map q) →
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) →
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) →
         ∀ ⦃A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (m : A ⟶ X) (r : A ⟶ yoneda.obj c),
           IsPullback m r f (yoneda.map q ≫ h) →
           (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf r →
@@ -365,14 +367,14 @@ Stacks 02W8 is a covering of the *source*, and separatedness is not Zariski loca
 This reduces Stacks 02W8 to its second step: attaching to a quasi-compact open of the chart an
 open subfunctor of the descended sheaf. -/
 theorem isEffectiveDescentAlongSurjectiveEtale_of_zariskiCover
-    {P : MorphismProperty Scheme.{u}}
-    [P.RespectsIso] [P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)]
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [P.RespectsIso] [P.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)]
     (H : ∀ ⦃X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (f : X ⟶ Y),
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) X →
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y →
       ∀ ⦃a c : BigFppfOver B S hS⦄ (h : yoneda.obj a ⟶ Y) (q : c ⟶ a),
-        Surjective ((BigFppfOver.toScheme B S hS).map q) →
-        Etale ((BigFppfOver.toScheme B S hS).map q) →
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) →
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) →
         ∀ ⦃A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (m : A ⟶ X) (r : A ⟶ yoneda.obj c),
           IsPullback m r f (yoneda.map q ≫ h) →
           (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf r →
@@ -397,11 +399,11 @@ theorem isEffectiveDescentAlongSurjectiveEtale_of_zariskiCover
     exact MorphismProperty.comp_mem _ _ _ (Functor.relativelyRepresentable.of_isIso _ _)
       (Functor.relativelyRepresentable.map yoneda p)
   have hqs' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (yoneda.map q) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ q).2 hqs
   have hqe' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (yoneda.map q) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ q).2 hqe
   exact presheaf_of_surjectiveEtaleChart_of_descendsAlong hrep' hqs' hqe'
@@ -425,23 +427,23 @@ openness of Stacks 01UA, and glues the pieces descended here. The glueing is ava
 `AlgebraicGeometry.Space.isEffectiveDescentAlongSurjectiveEtale_of_zariskiCover`; the covering
 by stable quasi-compact opens is not. See the implementation notes. -/
 theorem isEffectiveDescentAlongSurjectiveEtale_isSeparated_inf_quasiFinite
-    (h02LR : (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓
-        @LocallyOfFiniteType ⊓ @QuasiCompact : MorphismProperty Scheme.{u}) ≤
-      @_root_.AlgebraicGeometry.IsQuasiAffineHom)
+    (h02LR : (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite ⊓
+        @AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.QuasiCompact : MorphismProperty AlgebraicGeometry.Scheme.{u}) ≤
+      @AlgebraicGeometry.IsQuasiAffineHom)
     (h0247 : IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty Scheme.{u})) :
+      (@AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) :
     IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓
-        @LocallyOfFiniteType ⊓ @QuasiCompact : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite ⊓
+        @AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.QuasiCompact : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   have := isSeparated_inf_quasiFinite_descendsAlong_fppf.{u}
   have _hbc : MorphismProperty.IsStableUnderBaseChange
-      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓
-        @LocallyOfFiniteType ⊓ @QuasiCompact : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite ⊓
+        @AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.QuasiCompact : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     have := isSeparated_inf_locallyQuasiFinite_inf_locallyOfFiniteType_isStableUnderBaseChange.{u}
     .inf
   have : MorphismProperty.RespectsIso
-      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓
-        @LocallyOfFiniteType ⊓ @QuasiCompact : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite ⊓
+        @AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.QuasiCompact : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   isEffectiveDescentAlongSurjectiveEtale_of_le h0247 h02LR
 
@@ -450,3 +452,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

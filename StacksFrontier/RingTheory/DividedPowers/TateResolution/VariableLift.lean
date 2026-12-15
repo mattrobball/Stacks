@@ -46,9 +46,11 @@ checked against the target's own divided powers.
 * [Stacks Project, Tag 09PN](https://stacks.math.columbia.edu/tag/09PN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w z
 
@@ -497,3 +499,4 @@ end DividedPowers.TateResolution
 
 
 end
+end Stacks

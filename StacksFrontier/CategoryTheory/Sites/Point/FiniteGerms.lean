@@ -24,6 +24,7 @@ one common smaller neighbourhood.
   vanishing germs vanish on one smaller neighbourhood.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -31,8 +32,9 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe w v u
 
 namespace CategoryTheory.GrothendieckTopology.Point
+open scoped _root_.CategoryTheory.GrothendieckTopology _root_.CategoryTheory.GrothendieckTopology.Point
 
-variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} (Φ : Point.{w} J)
+variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} (Φ : CategoryTheory.GrothendieckTopology.Point.{w} J)
 
 /-- Two neighbourhoods of a point have a common refinement. -/
 theorem exists_le_le {X₁ X₂ : C} (x₁ : Φ.fiber.obj X₁) (x₂ : Φ.fiber.obj X₂) :
@@ -57,15 +59,15 @@ theorem exists_toPresheafFiber_eq_fin {X : C} (x : Φ.fiber.obj X) :
   | n + 1, t => by
     obtain ⟨Y, f, y, hy, s, hs⟩ := exists_toPresheafFiber_eq_fin x n (fun k => t k.castSucc)
     obtain ⟨Z, z, r, hr⟩ := Φ.toPresheafFiber_jointly_surjective (t (Fin.last n))
-    obtain ⟨W, w, g₁, g₂, hg₁, hg₂⟩ := Φ.exists_le_le y z
+    obtain ⟨W, w, g₁, g₂, hg₁, hg₂⟩ := (Point.exists_le_le Φ y z)
     refine ⟨W, g₁ ≫ f, w, ?_, Fin.lastCases (P.map g₂.op r)
       (fun k => P.map g₁.op (s k)), fun k => ?_⟩
     · rw [Functor.map_comp_apply, hg₁, hy]
     · refine Fin.lastCases ?_ (fun k => ?_) k
       · simp only [Fin.lastCases_last]
-        rw [Point.toPresheafFiber_w_apply, hg₂, hr]
+        rw [CategoryTheory.GrothendieckTopology.Point.toPresheafFiber_w_apply, hg₂, hr]
       · simp only [Fin.lastCases_castSucc]
-        rw [Point.toPresheafFiber_w_apply, hg₁, hs k]
+        rw [CategoryTheory.GrothendieckTopology.Point.toPresheafFiber_w_apply, hg₁, hs k]
 
 /-- **Finitely many vanishings on one neighbourhood.**  Finitely many sections of a presheaf of
 commutative rings over a neighbourhood of a point whose germs vanish all vanish after
@@ -80,7 +82,7 @@ theorem exists_map_eq_zero_fin {X : C} (x : Φ.fiber.obj X) :
       (fun k => hs k.castSucc)
     have h0 : Φ.toPresheafFiber Y y P (P.map f.op (s (Fin.last n))) =
         Φ.toPresheafFiber Y y P 0 := by
-      rw [Point.toPresheafFiber_w_apply, hy, hs, map_zero]
+      rw [CategoryTheory.GrothendieckTopology.Point.toPresheafFiber_w_apply, hy, hs, map_zero]
     obtain ⟨Z, g, z, hz, hzero⟩ := (Φ.toPresheafFiber_eq_iff' Y y _ _).mp h0
     refine ⟨Z, g ≫ f, z, ?_, fun k => ?_⟩
     · rw [Functor.map_comp_apply, hz, hy]
@@ -92,3 +94,4 @@ theorem exists_map_eq_zero_fin {X : C} (x : Φ.fiber.obj X) :
 end CategoryTheory.GrothendieckTopology.Point
 
 end
+end Stacks

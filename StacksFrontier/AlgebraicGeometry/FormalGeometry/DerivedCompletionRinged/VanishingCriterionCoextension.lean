@@ -28,23 +28,25 @@ This file proves the implication (1) ⇒ (2).
 * [Stacks Project, Tag 0997](https://stacks.math.columbia.edu/tag/0997)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.preservesFiniteColimits_awayRestrictScalars
 attribute [local instance] AlgebraicGeometry.RingedSite.preservesFiniteLimits_awayRestrictScalars
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 section Derived
 
 attribute [local instance] HasDerivedCategory.standard
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
-  (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- Restriction of scalars along `𝒪 ⟶ 𝒪_f`, applied degreewise to complexes. -/
 abbrev awayRestrictComplex :
@@ -174,3 +176,4 @@ end Derived
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -103,7 +103,7 @@ isomorphism of functors. -/
 theorem linear_rightDerivedPlus_pushforward (n : ℕ) :
     letI := AlgebraicGeometry.modulesLinear R X
     letI := AlgebraicGeometry.modulesLinear R Y
-    ((Scheme.Modules.pushforward f.left).rightDerivedPlus (n : ℤ)).Linear R := by
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f.left) (n : ℤ))).Linear R := by
   let := AlgebraicGeometry.modulesLinear R X
   let := AlgebraicGeometry.modulesLinear R Y
   let := linear_rightDerived_pushforward R f n
@@ -119,21 +119,21 @@ No linear structure appears in the statement: `AlgebraicGeometry.baseScalar` is 
 multiplication operator itself, so this is readable and usable without the `R`-linear structure
 on either category being in scope. -/
 theorem rightDerivedPlus_pushforward_map_baseScalar (n : ℕ) (r : R) (M : X.left.Modules) :
-    ((Scheme.Modules.pushforward f.left).rightDerivedPlus (n : ℤ)).map
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f.left) (n : ℤ))).map
         ((AlgebraicGeometry.baseScalar R X r).app M) =
       (AlgebraicGeometry.baseScalar R Y r).app
-        (((Scheme.Modules.pushforward f.left).rightDerivedPlus (n : ℤ)).obj M) := by
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f.left) (n : ℤ))).obj M) := by
   let := AlgebraicGeometry.modulesLinear R X
   let := AlgebraicGeometry.modulesLinear R Y
   let := linear_rightDerivedPlus_pushforward R f n
   have hX : (AlgebraicGeometry.baseScalar R X r).app M = r • 𝟙 M := (Category.comp_id _).symm
   have hY : (AlgebraicGeometry.baseScalar R Y r).app
-      (((Scheme.Modules.pushforward f.left).rightDerivedPlus (n : ℤ)).obj M) =
-      r • 𝟙 (((Scheme.Modules.pushforward f.left).rightDerivedPlus (n : ℤ)).obj M) :=
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f.left) (n : ℤ))).obj M) =
+      r • 𝟙 (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f.left) (n : ℤ))).obj M) :=
     (Category.comp_id _).symm
   rw [hX, hY]
   exact (Functor.linear_iff R
-    ((Scheme.Modules.pushforward f.left).rightDerivedPlus (n : ℤ))).mp inferInstance M r
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f.left) (n : ℤ)))).mp inferInstance M r
 
 end Over
 
@@ -183,12 +183,12 @@ This is the `𝒪`-linearity of a right derived functor: it is what makes a fami
 `x ↦ R^n f_*(- ⊗ f^* s)` linear in the section `s`, hence a bilinear family on sections. -/
 theorem rightDerivedPlus_pushforward_map_baseScalar_toSpecΓ {X Y : Scheme.{u}} (f : X ⟶ Y)
     (n : ℕ) (r : Γ(Y, ⊤)) (M : X.Modules) :
-    ((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).map
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).map
         ((AlgebraicGeometry.baseScalar ↑Γ(Y, ⊤)
           (Over.mk (f ≫ Y.toSpecΓ) : Over (Spec (CommRingCat.of ↑Γ(Y, ⊤)))) r).app M) =
       (AlgebraicGeometry.baseScalar ↑Γ(Y, ⊤)
           (Over.mk Y.toSpecΓ : Over (Spec (CommRingCat.of ↑Γ(Y, ⊤)))) r).app
-        (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj M) :=
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj M) :=
   rightDerivedPlus_pushforward_map_baseScalar ↑Γ(Y, ⊤)
     (Over.homMk f : (Over.mk (f ≫ Y.toSpecΓ) : Over (Spec (CommRingCat.of ↑Γ(Y, ⊤)))) ⟶
       Over.mk Y.toSpecΓ) n r M

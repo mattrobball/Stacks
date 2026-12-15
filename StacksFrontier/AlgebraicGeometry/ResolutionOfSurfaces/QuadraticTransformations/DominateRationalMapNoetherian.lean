@@ -86,7 +86,7 @@ space satisfy the ascending chain condition, and apply [Stacks, Tag 0BX7] at any
 outside it. -/
 @[ega "II 7.3.3" "partial, special case"]
 theorem exists_extension_of_valuationRing_stalks {S X Y : Scheme.{u}} (pX : X ⟶ S) (pY : Y ⟶ S)
-    [IsNoetherian X] [IsProper pY] (U : X.Opens) (hU : Dense (U : Set X))
+    [AlgebraicGeometry.IsNoetherian X] [IsProper pY] (U : X.Opens) (hU : Dense (U : Set X))
     (f : (U : Scheme.{u}) ⟶ Y) (hf : f ≫ pY = U.ι ≫ pX) :
     ∃ (V : X.Opens) (hUV : U ≤ V) (g : (V : Scheme.{u}) ⟶ Y),
       g ≫ pY = V.ι ≫ pX ∧ X.homOfLE hUV ≫ g = f ∧
@@ -104,7 +104,7 @@ theorem exists_extension_of_valuationRing_stalks {S X Y : Scheme.{u}} (pX : X �
     rw [(hU.mono hUV).closure_eq]
     trivial
   obtain ⟨V', hVV', hxV', g', hg', hgg'⟩ :=
-    exists_open_extension_of_valuationRing_stalk pX pY x V g hg hxV (Or.inr inferInstance)
+    AlgebraicGeometry.exists_open_extension_of_valuationRing_stalk pX pY x V g hg hxV (Or.inr inferInstance)
   refine hmax V' ⟨hUV.trans hVV', g', hg', ?_⟩ (lt_of_le_of_ne hVV' ?_)
   · rw [← hgf, ← hgg', ← Category.assoc, Scheme.homOfLE_homOfLE]
   · rintro rfl
@@ -113,7 +113,7 @@ theorem exists_extension_of_valuationRing_stalks {S X Y : Scheme.{u}} (pX : X �
 /-- **A closed subset of a Noetherian space all of whose points are closed is finite.** It is a
 finite union of irreducible closed subsets, and each of these is the closure of its generic
 point, a closed point. -/
-theorem Set.Finite.of_isClosed_of_forall_isClosed_singleton {X : Scheme.{u}} [IsNoetherian X]
+theorem Set.Finite.of_isClosed_of_forall_isClosed_singleton {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     {T : Set X} (hT : IsClosed T) (hpt : ∀ x ∈ T, IsClosed ({x} : Set X)) : T.Finite := by
   obtain ⟨S, hSf, hSc, hSi, rfl⟩ := NoetherianSpace.exists_finite_set_isClosed_irreducible hT
   refine Set.Finite.sUnion hSf fun t ht => ?_
@@ -138,7 +138,7 @@ valuation ring; the remaining points have two-dimensional local rings, hence are
 form a closed set, hence a finite one. -/
 @[ega "I 3.7.3" "partial", ega "II 7.3.5" "special case", ega "II 7.3.6" "special case"]
 theorem exists_cofinite_extension_of_isNoetherian {S X Y : Scheme.{u}} (pX : X ⟶ S) (pY : Y ⟶ S)
-    [IsNoetherian X] [IsProper pY]
+    [AlgebraicGeometry.IsNoetherian X] [IsProper pY]
     (hreg : ∀ x : X, IsRegularLocalRing (X.presheaf.stalk x))
     (hdim : ∀ x : X, ringKrullDim (X.presheaf.stalk x) ≤ 2)
     (U : X.Opens) (hU : Dense (U : Set X)) (f : (U : Scheme.{u}) ⟶ Y)
@@ -182,7 +182,7 @@ a finite set `T` of closed points of `X` outside `f.domain` with two-dimensional
 sequence of blowups at closed points lying over `T`, with composite `p : Z ⟶ X`, and an
 `S`-morphism `h : Z ⟶ Y` agreeing with the rational map over `f.domain`. -/
 theorem exists_pointBlowupChain_resolving_partialMap_of_isNoetherian
-    {S X Y : Scheme.{u}} [X.Over S] [Y.Over S] [IsNoetherian X] [IsProper (Y ↘ S)]
+    {S X Y : Scheme.{u}} [X.Over S] [Y.Over S] [AlgebraicGeometry.IsNoetherian X] [IsProper (Y ↘ S)]
     (hreg : ∀ x : X, IsRegularLocalRing (X.presheaf.stalk x))
     (hdim : ∀ x : X, ringKrullDim (X.presheaf.stalk x) ≤ 2)
     (f : X.PartialMap Y) [f.IsOver (X ↘ S) (Y ↘ S)] :
@@ -215,7 +215,7 @@ theorem exists_pointBlowupChain_resolving_partialMap_of_isNoetherian
     have hcond : pullback.fst p f.domain.ι ≫ p =
         (pullback.snd p f.domain.ι ≫ X.homOfLE hUV) ≫ V.ι := by
       rw [pullback.condition, Category.assoc, Scheme.homOfLE_ι]
-    let m : pullback p f.domain.ι ⟶ pullback p V.ι :=
+    let m : Limits.pullback p f.domain.ι ⟶ Limits.pullback p V.ι :=
       pullback.lift (pullback.fst p f.domain.ι) (pullback.snd p f.domain.ι ≫ X.homOfLE hUV) hcond
     have hagree' : pullback.fst p V.ι ≫ h = pullback.snd p V.ι ≫ g := hagree
     calc pullback.fst p f.domain.ι ≫ h

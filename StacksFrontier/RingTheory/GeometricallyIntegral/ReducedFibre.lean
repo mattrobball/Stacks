@@ -96,18 +96,20 @@ definition rather than a lemma, nor 030V, whose other items are not proved here.
 * [Stacks Project, Tag 05FT](https://stacks.math.columbia.edu/tag/05FT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- Reducedness of a tensor product does not depend on the order of the factors. -/
 private theorem isReduced_tensorProduct_comm {R S T : Type u} [CommRing R] [CommRing S]
     [CommRing T] [Algebra R S] [Algebra R T] (h : IsReduced (S ⊗[R] T)) : IsReduced (T ⊗[R] S) :=
-  isReduced_of_injective (TensorProduct.comm R T S).toRingEquiv (RingEquiv.injective _)
+  isReduced_of_injective (_root_.Algebra.TensorProduct.comm R T S).toRingEquiv (RingEquiv.injective _)
 
 /-- **Definition 030S is Mathlib's `Algebra.IsGeometricallyReduced`.** A `k`-algebra `S` over a
 field `k` is geometrically reduced in Mathlib's sense — `AlgebraicClosure k ⊗[k] S` is reduced — if
@@ -115,11 +117,11 @@ and only if `S ⊗[k] K` is reduced for *every* field extension `K/k`, which is 
 definition. -/
 theorem isGeometricallyReduced_iff_forall_isReduced_tensorProduct (k S : Type u) [Field k]
     [CommRing S] [Algebra k S] :
-    IsGeometricallyReduced k S ↔
+    _root_.Algebra.IsGeometricallyReduced k S ↔
       ∀ (K : Type u) [Field K] [Algebra k K], IsReduced (S ⊗[k] K) := by
   refine ⟨fun _ K _ _ => ?_, fun h => ?_⟩
   · exact isReduced_tensorProduct_comm (inferInstance : IsReduced (K ⊗[k] S))
-  · rw [isGeometricallyReduced_field_iff]
+  · rw [_root_.Algebra.isGeometricallyReduced_field_iff]
     exact isReduced_tensorProduct_comm (h _)
 
 variable {A C : Type u} [CommRing A] [CommRing C] [Algebra A C]
@@ -171,9 +173,9 @@ noncomputable def fibreResidueFieldEquiv (A C : Type u) [CommRing A] [CommRing C
     (p : Ideal A) [p.IsPrime] (K : Type u) [Field K] [Algebra A K] [Algebra p.ResidueField K]
     [IsScalarTower A p.ResidueField K] :
     C ⊗[A] K ≃+* (p.ResidueField ⊗[A] C) ⊗[p.ResidueField] K :=
-  ((TensorProduct.comm A C K).toRingEquiv.trans
-      (TensorProduct.cancelBaseChange A p.ResidueField p.ResidueField K C).symm.toRingEquiv).trans
-    (TensorProduct.comm p.ResidueField K (p.ResidueField ⊗[A] C)).toRingEquiv
+  ((_root_.Algebra.TensorProduct.comm A C K).toRingEquiv.trans
+      (_root_.Algebra.TensorProduct.cancelBaseChange A p.ResidueField p.ResidueField K C).symm.toRingEquiv).trans
+    (_root_.Algebra.TensorProduct.comm p.ResidueField K (p.ResidueField ⊗[A] C)).toRingEquiv
 
 end ResidueField
 
@@ -205,7 +207,7 @@ fibre locus of `C` — that is, `C ⊗[A] K` is reduced for every field `K` over
 `κ(p)` in Mathlib's sense. -/
 theorem mem_geometricallyReducedFibreLocus_iff (p : PrimeSpectrum A) :
     p ∈ geometricallyReducedFibreLocus A C ↔
-      IsGeometricallyReduced p.asIdeal.ResidueField (p.asIdeal.ResidueField ⊗[A] C) := by
+      _root_.Algebra.IsGeometricallyReduced p.asIdeal.ResidueField (p.asIdeal.ResidueField ⊗[A] C) := by
   have := p.isPrime
   rw [geometricallyReducedFibreLocus_eq_fibreLocus,
     isGeometricallyReduced_iff_forall_isReduced_tensorProduct]
@@ -219,7 +221,7 @@ theorem mem_geometricallyReducedFibreLocus_iff_isReduced_algebraicClosure (p : P
       IsReduced (C ⊗[A] AlgebraicClosure p.asIdeal.ResidueField) := by
   have := p.isPrime
   refine ⟨fun h => h _ ker_algebraMap_algebraicClosure_residueField, fun h => ?_⟩
-  rw [mem_geometricallyReducedFibreLocus_iff, isGeometricallyReduced_field_iff]
+  rw [mem_geometricallyReducedFibreLocus_iff, _root_.Algebra.isGeometricallyReduced_field_iff]
   exact isReduced_tensorProduct_comm
     ((isReduced_congr (fibreResidueFieldEquiv A C p.asIdeal _)).mp h)
 
@@ -258,3 +260,4 @@ theorem geometricallyIrreducibleFibreLocus_eq_setOf (A C : Type u) [CommRing A] 
 end Algebra
 
 end
+end Stacks

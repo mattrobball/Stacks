@@ -27,10 +27,10 @@ to the global functions `Γ(X, 𝒪_X)`.
 * [Stacks Project, Tag 0E41](https://stacks.math.columbia.edu/tag/0E41)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.derivationAddCommGroupModules
-attribute [local instance] AlgebraicGeometry.Space.derivationGlobalSectionModule
-attribute [local instance] AlgebraicGeometry.Space.modulesGlobalSectionLinear
-attribute [local instance] AlgebraicGeometry.Space.structureRingSheaf_isMulCommutative
+attribute [local instance] Stacks.AlgebraicGeometry.Space.derivationAddCommGroupModules
+attribute [local instance] Stacks.AlgebraicGeometry.Space.derivationGlobalSectionModule
+attribute [local instance] Stacks.AlgebraicGeometry.Space.modulesGlobalSectionLinear
+attribute [local instance] Stacks.AlgebraicGeometry.Space.structureRingSheaf_isMulCommutative
 
 @[expose] public noncomputable section
 
@@ -45,9 +45,9 @@ variable {R : Type*} [Ring R] {C : Type u} [Category.{v} C] [Abelian C] [Linear 
   [HasDerivedCategory.{t} C] {X₀ X₁ : C} (f : X₀ ⟶ X₁) (G : C)
 
 /-- **Taking `H⁰` on `Ext⁰` out of a two-term complex is `R`-linear.** -/
-theorem twoTermExtZeroHom_smul (r : R) (ξ : twoTermExt.{v, u, t} f G 0) :
-    twoTermExtZeroHom.{v, u, t} f G (r • ξ) = r • twoTermExtZeroHom.{v, u, t} f G ξ := by
-  rw [twoTermExtZeroHom_apply, twoTermExtZeroHom_apply]
+theorem _root_.Stacks.StacksDraft.TwoTermExt.twoTermExtZeroHom_smul (r : R) (ξ : Stacks.StacksDraft.TwoTermExt.twoTermExt.{v, u, t} f G 0) :
+    Stacks.StacksDraft.TwoTermExt.twoTermExtZeroHom.{v, u, t} f G (r • ξ) = r • Stacks.StacksDraft.TwoTermExt.twoTermExtZeroHom.{v, u, t} f G ξ := by
+  rw [Stacks.StacksDraft.TwoTermExt.twoTermExtZeroHom_apply, Stacks.StacksDraft.TwoTermExt.twoTermExtZeroHom_apply]
   have h : (DerivedCategory.homologyFunctor C 0).shiftMap (r • ξ) 0 0 (by lia) =
       r • (DerivedCategory.homologyFunctor C 0).shiftMap ξ 0 0 (by lia) := by
     simp only [Functor.shiftMap]
@@ -56,7 +56,7 @@ theorem twoTermExtZeroHom_smul (r : R) (ξ : twoTermExt.{v, u, t} f G 0) :
       (DerivedCategory.homologyFunctor C 0).map_smul r ξ
     rw [h0, Linear.smul_comp]
   rw [h]
-  exact (congrArg ((homologyZeroTwoTermIso.{v, u, t} f).inv ≫ ·)
+  exact (congrArg ((Stacks.StacksDraft.TwoTermExt.homologyZeroTwoTermIso.{v, u, t} f).inv ≫ ·)
     (Linear.smul_comp _ _ _ r _ _)).trans (Linear.comp_smul _ _ _ _ r _)
 
 end StacksDraft.TwoTermExt
@@ -95,97 +95,97 @@ namespace AlgebraicGeometry.Space
 
 universe w u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-variable {X Y : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
-variable [HasDerivedCategory.{w} (NaiveCotangentModules B S hS X)]
-  {R : Type*} [CommRing R] (ψ : R →+* GlobalSectionRing (structureRingSheaf B S hS X))
+variable [HasDerivedCategory.{w} (Stacks.AlgebraicGeometry.Space.NaiveCotangentModules B S hS X)]
+  {R : Type*} [CommRing R] (ψ : R →+* GlobalSectionRing (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X))
 
 /-- The `R`-linear structure on the `𝒪_X`-modules in which `NL_{X/Y}` lives, induced by
 `ψ : R →+* Γ(X, 𝒪_X)`. -/
 @[instance_reducible]
-def naiveCotangentModulesLinear : Linear R (NaiveCotangentModules B S hS X) :=
+def _root_.Stacks.AlgebraicGeometry.Space.naiveCotangentModulesLinear : Linear R (Stacks.AlgebraicGeometry.Space.NaiveCotangentModules B S hS X) :=
   letI := linearSheafOfModules
-    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O)
-  Linear.ofRingHom (D := NaiveCotangentModules B S hS X)
+    (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O)
+  Stacks.CategoryTheory.Linear.ofRingHom (D := Stacks.AlgebraicGeometry.Space.NaiveCotangentModules B S hS X)
     (S := GlobalSectionRing
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O)) ψ
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O)) ψ
 
-omit [HasDerivedCategory.{w} (NaiveCotangentModules B S hS X)] in
+omit [HasDerivedCategory.{w} (Stacks.AlgebraicGeometry.Space.NaiveCotangentModules B S hS X)] in
 /-- Reading a map out of the module of differentials of Stacks 04BN at the universe of `NL_{X/Y}`
 as a derivation into `F` is linear over the global functions. -/
-theorem derivationULiftAddEquiv_siteDifferentialsHomAddEquiv_smul (f : X ⟶ Y)
-    (F : Modules.{u, u} B S hS X.obj X.property) (r : R)
-    (g : AlgebraicGeometry.SheafOfModules.moduleOfDifferentialsOfSite.{u, u + 1, u, u}
-        (inverseImageStructureSheaf B S hS f) (smallEtaleRingedTopos B S hS X).O
-        (structureSharpInverseImage B S hS f) ⟶ naiveCotangentCoefficient B S hS F) :
-    letI := naiveCotangentModulesLinear B S hS ψ
-    derivationULiftAddEquiv B S hS f F (siteDifferentialsHomAddEquiv B S hS f _ (r • g)) =
-      ψ r • derivationULiftAddEquiv B S hS f F (siteDifferentialsHomAddEquiv B S hS f _ g) := by
-  let := naiveCotangentModulesLinear B S hS ψ
+theorem _root_.Stacks.AlgebraicGeometry.Space.derivationULiftAddEquiv_siteDifferentialsHomAddEquiv_smul (f : X ⟶ Y)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (r : R)
+    (g : Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentialsOfSite.{u, u + 1, u, u}
+        (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS f) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O
+        (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f) ⟶ Stacks.AlgebraicGeometry.Space.naiveCotangentCoefficient B S hS F) :
+    letI := Stacks.AlgebraicGeometry.Space.naiveCotangentModulesLinear B S hS ψ
+    Stacks.AlgebraicGeometry.Space.derivationULiftAddEquiv B S hS f F (Stacks.AlgebraicGeometry.Space.siteDifferentialsHomAddEquiv B S hS f _ (r • g)) =
+      ψ r • Stacks.AlgebraicGeometry.Space.derivationULiftAddEquiv B S hS f F (Stacks.AlgebraicGeometry.Space.siteDifferentialsHomAddEquiv B S hS f _ g) := by
+  let := Stacks.AlgebraicGeometry.Space.naiveCotangentModulesLinear B S hS ψ
   ext U x
-  let dX := (AlgebraicGeometry.SheafOfModules.universalDerivationOfSite.{u, u + 1, u, u}
-    (inverseImageStructureSheaf B S hS f) (smallEtaleRingedTopos B S hS X).O
-    (structureSharpInverseImage B S hS f)).d x
-  let c : (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O).obj.obj U :=
+  let dX := (Stacks.AlgebraicGeometry.SheafOfModules.universalDerivationOfSite.{u, u + 1, u, u}
+    (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS f) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O
+    (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f)).d x
+  let c : (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O).obj.obj U :=
     (ψ r).val U
   exact (congrArg ULift.down ((g.val.app U).hom.map_smul c dX) :)
 
 /-- **The degree `0` identification of Stacks 0D0Y is `R`-linear**, for a ring `R` acting on
 `𝒪_X`-modules through `ψ : R →+* Γ(X, 𝒪_X)`. -/
-theorem naiveCotangentExtZeroAddEquivDifferentialsHom_smul (f : X ⟶ Y)
-    (F : Modules.{u, u} B S hS X.obj X.property) (r : R)
-    (ξ : DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
-        ((DerivedCategory.singleFunctor _ 0).obj (naiveCotangentCoefficient B S hS F)) 0) :
-    letI := naiveCotangentModulesLinear B S hS ψ
-    letI := modulesLinearOfRingHom B S hS ψ
-    naiveCotangentExtZeroAddEquivDifferentialsHom B S hS f F (r • ξ) =
-      r • naiveCotangentExtZeroAddEquivDifferentialsHom B S hS f F ξ := by
-  let := naiveCotangentModulesLinear B S hS ψ
-  let := modulesLinearOfRingHom B S hS ψ
-  have key : naiveCotangentExtZeroAddEquivDerivations B S hS f F (r • ξ) =
-      ψ r • naiveCotangentExtZeroAddEquivDerivations B S hS f F ξ := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.naiveCotangentExtZeroAddEquivDifferentialsHom_smul (f : X ⟶ Y)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (r : R)
+    (ξ : Stacks.CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.Space.naiveCotangentComplex B S hS f))
+        ((DerivedCategory.singleFunctor _ 0).obj (Stacks.AlgebraicGeometry.Space.naiveCotangentCoefficient B S hS F)) 0) :
+    letI := Stacks.AlgebraicGeometry.Space.naiveCotangentModulesLinear B S hS ψ
+    letI := Stacks.AlgebraicGeometry.Space.modulesLinearOfRingHom B S hS ψ
+    Stacks.AlgebraicGeometry.Space.naiveCotangentExtZeroAddEquivDifferentialsHom B S hS f F (r • ξ) =
+      r • Stacks.AlgebraicGeometry.Space.naiveCotangentExtZeroAddEquivDifferentialsHom B S hS f F ξ := by
+  let := Stacks.AlgebraicGeometry.Space.naiveCotangentModulesLinear B S hS ψ
+  let := Stacks.AlgebraicGeometry.Space.modulesLinearOfRingHom B S hS ψ
+  have key : Stacks.AlgebraicGeometry.Space.naiveCotangentExtZeroAddEquivDerivations B S hS f F (r • ξ) =
+      ψ r • Stacks.AlgebraicGeometry.Space.naiveCotangentExtZeroAddEquivDerivations B S hS f F ξ := by
     let E := Stacks.SheafOfModules.naiveCotangentExtZeroAddEquiv.{u, u + 1, u, u, w}
-      (SmallEtale.topology B S hS X.obj) (inverseImageStructureSheaf B S hS f)
-      (smallEtaleRingedTopos B S hS X).O (structureSharpInverseImage B S hS f)
-      (naiveCotangentCoefficient B S hS F)
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS f)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f)
+      (Stacks.AlgebraicGeometry.Space.naiveCotangentCoefficient B S hS F)
     have h : E (r • ξ) = r • E ξ :=
       Stacks.SheafOfModules.naiveCotangentExtZeroAddEquiv_smul.{w, u, u, u, u + 1}
-        (SmallEtale.topology B S hS X.obj) (inverseImageStructureSheaf B S hS f)
-        (smallEtaleRingedTopos B S hS X).O (structureSharpInverseImage B S hS f)
-        (naiveCotangentCoefficient B S hS F) r ξ
-    exact ((congrArg (fun g => derivationULiftAddEquiv B S hS f F
-      (siteDifferentialsHomAddEquiv B S hS f _ g)) h).trans
-        (derivationULiftAddEquiv_siteDifferentialsHomAddEquiv_smul B S hS ψ f F r (E ξ)) :)
-  apply (differentialsHomAddEquiv B S hS f F).injective
-  refine Eq.trans ?_ ((differentialsHomGlobalSectionLinearEquiv B S hS f F).map_smul (ψ r) _).symm
-  simp only [naiveCotangentExtZeroAddEquivDifferentialsHom, AddEquiv.trans_apply,
+        (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS f)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f)
+        (Stacks.AlgebraicGeometry.Space.naiveCotangentCoefficient B S hS F) r ξ
+    exact ((congrArg (fun g => Stacks.AlgebraicGeometry.Space.derivationULiftAddEquiv B S hS f F
+      (Stacks.AlgebraicGeometry.Space.siteDifferentialsHomAddEquiv B S hS f _ g)) h).trans
+        (Stacks.AlgebraicGeometry.Space.derivationULiftAddEquiv_siteDifferentialsHomAddEquiv_smul B S hS ψ f F r (E ξ)) :)
+  apply (Stacks.AlgebraicGeometry.Space.differentialsHomAddEquiv B S hS f F).injective
+  refine Eq.trans ?_ ((Stacks.AlgebraicGeometry.Space.differentialsHomGlobalSectionLinearEquiv B S hS f F).map_smul (ψ r) _).symm
+  simp only [Stacks.AlgebraicGeometry.Space.naiveCotangentExtZeroAddEquivDifferentialsHom, AddEquiv.trans_apply,
     AddEquiv.apply_symm_apply]
   exact key.trans (congrArg (ψ r • ·)
-    (AddEquiv.apply_symm_apply (differentialsHomAddEquiv B S hS f F) _).symm)
+    (AddEquiv.apply_symm_apply (Stacks.AlgebraicGeometry.Space.differentialsHomAddEquiv B S hS f F) _).symm)
 
 /-- **`Ext⁰_{𝒪_X}(NL_{X/Y}, F) = Hom_{𝒪_X}(Ω_{X/Y}, F)` as `R`-modules**, for a ring `R` acting on
 `𝒪_X`-modules through `ψ : R →+* Γ(X, 𝒪_X)`: the degree `0` identification of Stacks 0D0Y. -/
-def naiveCotangentExtZeroLinearEquivDifferentialsHom (f : X ⟶ Y)
-    (F : Modules.{u, u} B S hS X.obj X.property) :
-    letI := naiveCotangentModulesLinear B S hS ψ
-    letI := modulesLinearOfRingHom B S hS ψ
-    DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
-        ((DerivedCategory.singleFunctor _ 0).obj (naiveCotangentCoefficient B S hS F)) 0 ≃ₗ[R]
-      (sheafOfDifferentials B S hS f ⟶ F) :=
-  letI := naiveCotangentModulesLinear B S hS ψ
-  letI := modulesLinearOfRingHom B S hS ψ
-  { naiveCotangentExtZeroAddEquivDifferentialsHom B S hS f F with
-    map_smul' := naiveCotangentExtZeroAddEquivDifferentialsHom_smul B S hS ψ f F }
+def _root_.Stacks.AlgebraicGeometry.Space.naiveCotangentExtZeroLinearEquivDifferentialsHom (f : X ⟶ Y)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :
+    letI := Stacks.AlgebraicGeometry.Space.naiveCotangentModulesLinear B S hS ψ
+    letI := Stacks.AlgebraicGeometry.Space.modulesLinearOfRingHom B S hS ψ
+    Stacks.CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.Space.naiveCotangentComplex B S hS f))
+        ((DerivedCategory.singleFunctor _ 0).obj (Stacks.AlgebraicGeometry.Space.naiveCotangentCoefficient B S hS F)) 0 ≃ₗ[R]
+      (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f ⟶ F) :=
+  letI := Stacks.AlgebraicGeometry.Space.naiveCotangentModulesLinear B S hS ψ
+  letI := Stacks.AlgebraicGeometry.Space.modulesLinearOfRingHom B S hS ψ
+  { Stacks.AlgebraicGeometry.Space.naiveCotangentExtZeroAddEquivDifferentialsHom B S hS f F with
+    map_smul' := Stacks.AlgebraicGeometry.Space.naiveCotangentExtZeroAddEquivDifferentialsHom_smul B S hS ψ f F }
 
 /-- The `R`-linear identification of Stacks 0D0Y has the underlying map
 `AlgebraicGeometry.Space.naiveCotangentExtZeroAddEquivDifferentialsHom`. -/
-theorem naiveCotangentExtZeroLinearEquivDifferentialsHom_apply (f : X ⟶ Y)
-    (F : Modules.{u, u} B S hS X.obj X.property)
-    (ξ : DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
-        ((DerivedCategory.singleFunctor _ 0).obj (naiveCotangentCoefficient B S hS F)) 0) :
-    naiveCotangentExtZeroLinearEquivDifferentialsHom B S hS ψ f F ξ =
-      naiveCotangentExtZeroAddEquivDifferentialsHom B S hS f F ξ :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.naiveCotangentExtZeroLinearEquivDifferentialsHom_apply (f : X ⟶ Y)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (ξ : Stacks.CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.Space.naiveCotangentComplex B S hS f))
+        ((DerivedCategory.singleFunctor _ 0).obj (Stacks.AlgebraicGeometry.Space.naiveCotangentCoefficient B S hS F)) 0) :
+    Stacks.AlgebraicGeometry.Space.naiveCotangentExtZeroLinearEquivDifferentialsHom B S hS ψ f F ξ =
+      Stacks.AlgebraicGeometry.Space.naiveCotangentExtZeroAddEquivDifferentialsHom B S hS f F ξ :=
   rfl
 
 end AlgebraicGeometry.Space

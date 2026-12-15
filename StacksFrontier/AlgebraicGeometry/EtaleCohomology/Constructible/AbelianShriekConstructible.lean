@@ -76,13 +76,15 @@ Part (1) of Stacks 03S8 is applied in the form
 * [Stacks Project, Tag 03RW](https://stacks.math.columbia.edu/tag/03RW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
 namespace AddCommGrpCat
+open scoped _root_.AddCommGrpCat
 
 open Opposite
 
@@ -93,8 +95,8 @@ functor of morphisms out of `M`, and it carries a finite type to a finite group 
 finite. -/
 @[sga "4 V 7.2.0" "partial"]
 public def copower (M : AddCommGrpCat.{w}) : Type w ⥤ AddCommGrpCat.{w} where
-  obj E := of (E →₀ M)
-  map f := ofHom (Finsupp.mapDomain.addMonoidHom f)
+  obj E := _root_.AddCommGrpCat.of (E →₀ M)
+  map f := _root_.AddCommGrpCat.ofHom (Finsupp.mapDomain.addMonoidHom f)
   map_id E := by
     ext x
     simp [Finsupp.mapDomain.addMonoidHom]
@@ -104,13 +106,13 @@ public def copower (M : AddCommGrpCat.{w}) : Type w ⥤ AddCommGrpCat.{w} where
 
 /-- The inclusion of the summand of `AddCommGrpCat.copower M` at an index `e`. -/
 public def copowerMk {M : AddCommGrpCat.{w}} {E : Type w} (e : E) : M ⟶ (copower M).obj E :=
-  ofHom (Finsupp.singleAddHom e)
+  _root_.AddCommGrpCat.ofHom (Finsupp.singleAddHom e)
 
 /-- The morphism out of `AddCommGrpCat.copower M` at `E` determined by a family, indexed by `E`,
 of morphisms out of `M`. -/
 public def copowerDesc {M : AddCommGrpCat.{w}} {E : Type w} {A : AddCommGrpCat.{w}}
     (f : E → (M ⟶ A)) : (copower M).obj E ⟶ A :=
-  ofHom (Finsupp.liftAddHom (α := E) (M := (M : Type w)) (N := (A : Type w)) fun e => (f e).hom)
+  _root_.AddCommGrpCat.ofHom (Finsupp.liftAddHom (α := E) (M := (M : Type w)) (N := (A : Type w)) fun e => (f e).hom)
 
 /-- The morphism `AddCommGrpCat.copowerDesc f` restricts to `f e` on the summand at `e`. -/
 @[simp]
@@ -132,7 +134,7 @@ public theorem copowerMk_comp_map {M : AddCommGrpCat.{w}} {E E' : Type w} (f : E
 /-- Two morphisms out of `AddCommGrpCat.copower M` at `E` agreeing on every summand agree. -/
 public theorem copower_hom_ext {M : AddCommGrpCat.{w}} {E : Type w} {A : AddCommGrpCat.{w}}
     {f g : (copower M).obj E ⟶ A} (h : ∀ e : E, copowerMk e ≫ f = copowerMk e ≫ g) : f = g :=
-  hom_ext <| Finsupp.addHom_ext' fun e => congrArg Hom.hom (h e)
+  _root_.AddCommGrpCat.hom_ext <| Finsupp.addHom_ext' fun e => congrArg _root_.AddCommGrpCat.Hom.hom (h e)
 
 /-- **Morphisms out of the copower of `M` by `E` are families of morphisms out of `M` indexed by
 `E`.** -/
@@ -179,8 +181,9 @@ end AddCommGrpCat
 attribute [local instance] AddCommGrpCat.coyonedaObj_isRightAdjoint
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
-open Opposite AddCommGrpCat
+open Opposite AddCommGrpCat _root_.AddCommGrpCat
 
 universe u' v'
 
@@ -198,11 +201,11 @@ public def composeAndSheafifyCopowerSheafPullbackIso
     [π.IsContinuous J K] [HasWeakSheafify K AddCommGrpCat.{w}] [HasWeakSheafify K (Type w)]
     [(π.sheafPushforwardContinuous AddCommGrpCat.{w} J K).IsRightAdjoint]
     [(π.sheafPushforwardContinuous (Type w) J K).IsRightAdjoint] :
-    composeAndSheafify J (copower M) ⋙ π.sheafPullback AddCommGrpCat.{w} J K ≅
-      π.sheafPullback (Type w) J K ⋙ composeAndSheafify K (copower M) :=
+    CategoryTheory.Sheaf.composeAndSheafify J (copower M) ⋙ π.sheafPullback AddCommGrpCat.{w} J K ≅
+      π.sheafPullback (Type w) J K ⋙ CategoryTheory.Sheaf.composeAndSheafify K (copower M) :=
   Adjunction.leftAdjointUniq
-    ((adjunction J (copowerAdj M)).comp (π.sheafAdjunctionContinuous AddCommGrpCat.{w} J K))
-    ((π.sheafAdjunctionContinuous (Type w) J K).comp (adjunction K (copowerAdj M)))
+    ((CategoryTheory.Sheaf.adjunction J (copowerAdj M)).comp (π.sheafAdjunctionContinuous AddCommGrpCat.{w} J K))
+    ((π.sheafAdjunctionContinuous (Type w) J K).comp (CategoryTheory.Sheaf.adjunction K (copowerAdj M)))
 
 /-- **The copower sheaf functor commutes with restriction to a localized site.** For an object
 `V` of `C`, `M_{G|_V} ≅ (M_G)|_V`, naturally in the sheaf of sets `G`.
@@ -214,8 +217,8 @@ public def composeAndSheafifyCopowerOverPullbackIso
     [HasWeakSheafify J AddCommGrpCat.{w}] [HasWeakSheafify J (Type w)] (V : C)
     [HasWeakSheafify (J.over V) AddCommGrpCat.{w}] [HasWeakSheafify (J.over V) (Type w)]
     [∀ F : (Over V)ᵒᵖ ⥤ AddCommGrpCat.{w}, (Over.forget V).op.HasPointwiseRightKanExtension F] :
-    composeAndSheafify J (copower M) ⋙ J.overPullback AddCommGrpCat.{w} V ≅
-      J.overPullback (Type w) V ⋙ composeAndSheafify (J.over V) (copower M) :=
+    CategoryTheory.Sheaf.composeAndSheafify J (copower M) ⋙ J.overPullback AddCommGrpCat.{w} V ≅
+      J.overPullback (Type w) V ⋙ CategoryTheory.Sheaf.composeAndSheafify (J.over V) (copower M) :=
   (Functor.isoWhiskerLeft
     (sheafToPresheaf J (Type w) ⋙
       (Functor.whiskeringRight Cᵒᵖ (Type w) AddCommGrpCat.{w}).obj (copower M))
@@ -230,10 +233,10 @@ Both composites are left adjoint to the morphisms from `M` into the sections ove
 public def constantSheafComposeAndSheafifyCopowerIso
     [HasWeakSheafify J AddCommGrpCat.{w}] [HasWeakSheafify J (Type w)]
     {T : C} (hT : IsTerminal T) :
-    constantSheaf J (Type w) ⋙ composeAndSheafify J (copower M) ≅
+    constantSheaf J (Type w) ⋙ CategoryTheory.Sheaf.composeAndSheafify J (copower M) ≅
       copower M ⋙ constantSheaf J AddCommGrpCat.{w} :=
   Adjunction.leftAdjointUniq
-    ((constantSheafAdj J (Type w) hT).comp (adjunction J (copowerAdj M)))
+    ((constantSheafAdj J (Type w) hT).comp (CategoryTheory.Sheaf.adjunction J (copowerAdj M)))
     ((copowerAdj M).comp (constantSheafAdj J AddCommGrpCat.{w} hT))
 
 /-- **The copower sheaf by a finite abelian group on a finite locally constant sheaf of sets is
@@ -247,7 +250,7 @@ public theorem isFiniteLocallyConstant_composeAndSheafify_copower [Finite M]
       (Over.forget V).op.HasPointwiseRightKanExtension G]
     (F : Sheaf J (Type w)) (hF : Stacks.ConstantSheaf.IsFiniteLocallyConstant J F) :
     Stacks.ConstantSheaf.IsFiniteLocallyConstant J
-      ((composeAndSheafify J (copower M)).obj F) := by
+      ((CategoryTheory.Sheaf.composeAndSheafify J (copower M)).obj F) := by
   constructor
   intro U
   obtain ⟨I, V, f, hf, h⟩ := hF.exists_finite_cover U
@@ -257,14 +260,15 @@ public theorem isFiniteLocallyConstant_composeAndSheafify_copower [Finite M]
   exact ⟨(copower M).obj E, finite_copower_obj M E,
     ⟨((constantSheafComposeAndSheafifyCopowerIso (J.over (V i)) M
         Over.mkIdTerminal).app E).symm ≪≫
-      (composeAndSheafify (J.over (V i)) (copower M)).mapIso e ≪≫
+      (CategoryTheory.Sheaf.composeAndSheafify (J.over (V i)) (copower M)).mapIso e ≪≫
       ((composeAndSheafifyCopowerOverPullbackIso J M (V i)).app F).symm⟩⟩
 
 end CategoryTheory.Sheaf
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
-open Opposite AddCommGrpCat
+open Opposite AddCommGrpCat _root_.AddCommGrpCat
 
 universe v' u'
 
@@ -277,22 +281,22 @@ lemma for sheaves of sets. -/
 public def copowerSectionEquiv (J : GrothendieckTopology C) (M : AddCommGrpCat.{max u v})
     [HasWeakSheafify J AddCommGrpCat.{max u v}] (U : C)
     (F : Sheaf J AddCommGrpCat.{max u v}) :
-    ((composeAndSheafify J (copower M)).obj ((sheafifiedYoneda J).obj U) ⟶ F) ≃
-      (coyoneda.obj (op M)).obj (F.obj.obj (op U)) :=
-  ((adjunction J (copowerAdj M)).homEquiv _ F).trans (sectionEquiv J)
+    ((CategoryTheory.Sheaf.composeAndSheafify J (copower M)).obj ((sheafifiedYoneda J).obj U) ⟶ F) ≃
+      (CategoryTheory.coyoneda.obj (op M)).obj (F.obj.obj (op U)) :=
+  ((CategoryTheory.Sheaf.adjunction J (copowerAdj M)).homEquiv _ F).trans (sectionEquiv J)
 
 /-- **The copower sheaf on `h_U^#` corepresents morphisms out of `M` into the sections over `U`.**
 The isomorphism of corepresented functors underlying
 `CategoryTheory.Sheaf.copowerSectionEquiv`. -/
 public def coyonedaComposeAndSheafifyCopowerIso (J : GrothendieckTopology C)
     (M : AddCommGrpCat.{max u v}) [HasWeakSheafify J AddCommGrpCat.{max u v}] (U : C) :
-    coyoneda.obj (op ((composeAndSheafify J (copower M)).obj ((sheafifiedYoneda J).obj U))) ≅
-      (sheafSections J AddCommGrpCat.{max u v}).obj (op U) ⋙ coyoneda.obj (op M) :=
+    CategoryTheory.coyoneda.obj (op ((CategoryTheory.Sheaf.composeAndSheafify J (copower M)).obj ((sheafifiedYoneda J).obj U))) ≅
+      (sheafSections J AddCommGrpCat.{max u v}).obj (op U) ⋙ CategoryTheory.coyoneda.obj (op M) :=
   NatIso.ofComponents (fun F => Equiv.toIso (copowerSectionEquiv J M U F)) (by
     intro F G φ
     ext α
-    change sectionEquiv J ((adjunction J (copowerAdj M)).homEquiv _ _ (α ≫ φ)) = _
-    rw [(adjunction J (copowerAdj M)).homEquiv_naturality_right, sectionEquiv_comp]
+    change sectionEquiv J ((CategoryTheory.Sheaf.adjunction J (copowerAdj M)).homEquiv _ _ (α ≫ φ)) = _
+    rw [(CategoryTheory.Sheaf.adjunction J (copowerAdj M)).homEquiv_naturality_right, sectionEquiv_comp]
     rfl)
 
 /-- **The sheaf pullback of a constant abelian sheaf corepresents morphisms out of its value.**
@@ -305,10 +309,10 @@ public def coyonedaSheafPullbackConstantSheafAbelianIso (π : C' ⥤ C)
     [HasWeakSheafify JC' AddCommGrpCat.{max u v}] [HasWeakSheafify JC AddCommGrpCat.{max u v}]
     [∀ F : C'ᵒᵖ ⥤ AddCommGrpCat.{max u v}, π.op.HasLeftKanExtension F]
     {T : C'} (hT : IsTerminal T) (M : AddCommGrpCat.{max u v}) :
-    coyoneda.obj (op ((Functor.sheafPullbackConstruction.sheafPullback π
+    CategoryTheory.coyoneda.obj (op ((Functor.sheafPullbackConstruction.sheafPullback π
         AddCommGrpCat.{max u v} JC' JC).obj
         ((constantSheaf JC' AddCommGrpCat.{max u v}).obj M))) ≅
-      (sheafSections JC AddCommGrpCat.{max u v}).obj (op (π.obj T)) ⋙ coyoneda.obj (op M) :=
+      (sheafSections JC AddCommGrpCat.{max u v}).obj (op (π.obj T)) ⋙ CategoryTheory.coyoneda.obj (op M) :=
   have adj := (constantSheafAdj JC' AddCommGrpCat.{max u v} hT).comp
     (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous π
       AddCommGrpCat.{max u v} JC' JC)
@@ -335,7 +339,7 @@ public def sheafPullbackConstantSheafIsoComposeAndSheafifyCopower (π : C' ⥤ C
     {T : C'} (hT : IsTerminal T) :
     (Functor.sheafPullbackConstruction.sheafPullback π AddCommGrpCat.{max u v} JC' JC).obj
         ((constantSheaf JC' AddCommGrpCat.{max u v}).obj M) ≅
-      (composeAndSheafify JC (copower M)).obj ((sheafifiedYoneda JC).obj (π.obj T)) :=
+      (CategoryTheory.Sheaf.composeAndSheafify JC (copower M)).obj ((sheafifiedYoneda JC).obj (π.obj T)) :=
   (Coyoneda.fullyFaithful.preimageIso
     ((coyonedaComposeAndSheafifyCopowerIso JC M (π.obj T)).trans
       (coyonedaSheafPullbackConstantSheafAbelianIso π JC' JC hT M).symm)).unop
@@ -343,8 +347,9 @@ public def sheafPullbackConstantSheafIsoComposeAndSheafifyCopower (π : C' ⥤ C
 end CategoryTheory.Sheaf
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open AddCommGrpCat
+open AddCommGrpCat _root_.AddCommGrpCat
 
 attribute [local instance 2000] Sheaf.instHasColimitsOfShape Sheaf.instHasFiniteCoproducts
 
@@ -361,12 +366,12 @@ public def abelianShriekConstantIsoCopower (U : SmallEtale B X.obj X.property) :
         ((constantSheaf (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
           AddCommGrpCat.{u + 1}).obj M) ≅
       (Sheaf.composeAndSheafify (SmallEtale.topology B X.obj X.property) (copower M)).obj
-        ((Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj U) :=
-  (Sheaf.sheafPullbackConstantSheafIsoComposeAndSheafifyCopower
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj U) :=
+  (CategoryTheory.Sheaf.sheafPullbackConstantSheafIsoComposeAndSheafifyCopower
       (smallEtalePostcompose B X.obj X.property U) _ _ M
       (SmallEtale.finalIsTerminal B U.obj.left.obj U.obj.left.property)).trans
     ((Sheaf.composeAndSheafify (SmallEtale.topology B X.obj X.property) (copower M)).mapIso
-      ((Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).mapIso
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).mapIso
         (smallEtalePostcomposeFinalIso B X U)))
 
 variable
@@ -392,11 +397,11 @@ public theorem isConstructibleAbelianSheaf_composeAndSheafify_copower [Finite M]
   intro U
   obtain ⟨s, hs⟩ := hF U
   exact ⟨s, fun i ↦ Stacks.ConstantSheaf.isFiniteLocallyConstant_congr _
-    ((Sheaf.composeAndSheafifyCopowerSheafPullbackIso
+    ((CategoryTheory.Sheaf.composeAndSheafifyCopowerSheafPullbackIso
       (SmallEtale.topology B X.obj X.property) M
       (SmallEtale.topology B (s.piece i).obj (s.piece i).property)
       (smallEtaleBaseChange B (s.inclusion i))).app F).symm
-    (hF := Sheaf.isFiniteLocallyConstant_composeAndSheafify_copower _ M _ (hs i))⟩
+    (hF := CategoryTheory.Sheaf.isFiniteLocallyConstant_composeAndSheafify_copower _ M _ (hs i))⟩
 
 /-- **Stacks 03S8, part (2).** For an étale morphism `j : U ⟶ X` of quasi-compact and
 quasi-separated schemes, presented as an object `U` of the small étale site of `X`, and `M` a
@@ -449,3 +454,4 @@ public theorem abelianShriekZModIsConstructible : AbelianShriekZModIsConstructib
 end AlgebraicGeometry
 
 end
+end Stacks

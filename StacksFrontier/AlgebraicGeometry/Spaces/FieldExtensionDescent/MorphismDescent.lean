@@ -69,13 +69,15 @@ lemma, and it is what turns a pointwise coincidence into the global identity
 * [Stacks Project, Tag 084N](https://stacks.math.columbia.edu/tag/084N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The section a morphism out of a representable presheaf is named by lies in the range of
 that morphism: it is its value at the identity. -/
@@ -87,7 +89,7 @@ private theorem mem_range_yonedaEquiv_symm {C : Type*} [Category C] {F : Cᵒᵖ
 attribute [local instance] pointTopology
 
 variable (B : BigFppfSite.{u}) (k K : Type u) [Field k] [Field K]
-  (hk : B.Contains (Spec (.of k))) (hK : B.Contains (Spec (.of K)))
+  (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
   (g : B.obj hK ⟶ B.obj hk)
 
 /-- **A subfunctor detected after a field extension carries every point.** Let `X` be a presheaf
@@ -98,10 +100,10 @@ point of `X` is the image of a point of `W`.
 A point of `X` is represented by a section over the spectrum of a field, and the representative
 can be enlarged to one whose field contains `K`; the enlarged section then lies in `W`. -/
 theorem range_pointsMap_ι_eq_univ_of_forall_mem
-    (X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u) (W : Subfunctor X)
-    (hW : ∀ (V : BigFppfOver B (Spec (.of K)) hK) (x : X.obj (op ((Over.map g).obj V))),
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u) (W : Subfunctor X)
+    (hW : ∀ (V : BigFppfOver B (AlgebraicGeometry.Spec (.of K)) hK) (x : X.obj (op ((Over.map g).obj V))),
       x ∈ W.obj (op ((Over.map g).obj V))) :
-    Set.range (pointsMap B (Spec (.of k)) hk W.toFunctor W.ι) = Set.univ := by
+    Set.range (pointsMap B (AlgebraicGeometry.Spec (.of k)) hk W.toFunctor W.ι) = Set.univ := by
   rw [Set.eq_univ_iff_forall]
   intro y
   obtain ⟨z, hz⟩ := surjective_pointsOfRelocalizeRestrict_fieldExtension B k K hk hK g X y
@@ -111,7 +113,7 @@ theorem range_pointsMap_ι_eq_univ_of_forall_mem
              contained := q.contained
              toBase := q.toBase ≫ B.inclusion.map g
              value := ⟨q.value, hW q.siteObject q.value⟩ } :
-      FieldValuedPoint B (Spec (.of k)) hk W.toFunctor).class B (Spec (.of k)) hk W.toFunctor, ?_⟩
+      FieldValuedPoint B (AlgebraicGeometry.Spec (.of k)) hk W.toFunctor).class B (AlgebraicGeometry.Spec (.of k)) hk W.toFunctor, ?_⟩
   exact hz
 
 /-- **Two morphisms agreeing after a field extension are equal.** Let `a, b : X ⟶ Y` be morphisms
@@ -124,25 +126,25 @@ The hypothesis says that `a` and `b` agree on every object of the site factoring
 agreement locus carries every point of `X`; being a dense part on which the two agree, it makes
 them equal by `AlgebraicGeometry.Space.eq_of_eq_on_dense`. -/
 theorem eq_of_relocalizeRestrict_map_eq
-    {T X Y : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
-    (hT : IsAlgebraicSpace B (Spec (.of k)) hk T)
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X)
-    (hY : IsAlgebraicSpace B (Spec (.of k)) hk Y)
-    (hXred : HasEtaleLocalProperty B (Spec (.of k)) hk X
-      (fun W : Scheme.{u} => IsReduced W))
-    (q : Y ⟶ T) (hq : IsSeparated B (Spec (.of k)) hk q)
+    {T X Y : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
+    (hT : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk T)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X)
+    (hY : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk Y)
+    (hXred : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of k)) hk X
+      (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W))
+    (q : Y ⟶ T) (hq : IsSeparated B (AlgebraicGeometry.Spec (.of k)) hk q)
     (a b : X ⟶ Y) (hab : a ≫ q = b ≫ q)
-    (h : (OverShriek.relocalizeRestrict g).map a = (OverShriek.relocalizeRestrict g).map b) :
+    (h : (CategoryTheory.OverShriek.relocalizeRestrict g).map a = (CategoryTheory.OverShriek.relocalizeRestrict g).map b) :
     a = b := by
-  set E := eqSubfunctor B (Spec (.of k)) hk q a b hab with hE
+  set E := eqSubfunctor B (AlgebraicGeometry.Spec (.of k)) hk q a b hab with hE
   -- the two morphisms agree on every object of the site factoring through `Spec K`
-  have hmem : ∀ (V : BigFppfOver B (Spec (.of K)) hK)
+  have hmem : ∀ (V : BigFppfOver B (AlgebraicGeometry.Spec (.of K)) hK)
       (x : X.obj (op ((Over.map g).obj V))), x ∈ E.obj (op ((Over.map g).obj V)) := by
     intro V x
     -- the section `x`, read as a morphism out of the presheaf it represents
     have happ : a.app (op ((Over.map g).obj V)) = b.app (op ((Over.map g).obj V)) :=
-      congrArg (fun t : (OverShriek.relocalizeRestrict g).obj X ⟶
-        (OverShriek.relocalizeRestrict g).obj Y => t.app (op V)) h
+      congrArg (fun t : (CategoryTheory.OverShriek.relocalizeRestrict g).obj X ⟶
+        (CategoryTheory.OverShriek.relocalizeRestrict g).obj Y => t.app (op V)) h
     set s := (yonedaEquiv (X := (Over.map g).obj V) (F := X)).symm x with hs
     have hcomp : s ≫ a = s ≫ b := by
       refine (yonedaEquiv (X := (Over.map g).obj V) (F := Y)).injective ?_
@@ -156,24 +158,24 @@ theorem eq_of_relocalizeRestrict_map_eq
     exact hle (op ((Over.map g).obj V)) (mem_range_yonedaEquiv_symm x)
   -- so the agreement locus carries every point of `X`, in particular a dense set of them
   have hrange := range_pointsMap_ι_eq_univ_of_forall_mem B k K hk hK g X E hmem
-  exact eq_of_eq_on_dense B (Spec (.of k)) hk hT hX hY hXred q hq a b hab E
+  exact eq_of_eq_on_dense B (AlgebraicGeometry.Spec (.of k)) hk hT hX hY hXred q hq a b hab E
     (by rw [hrange]; exact dense_univ)
-    ((le_eqSubfunctor_iff B (Spec (.of k)) hk q a b hab E).1 le_rfl)
+    ((le_eqSubfunctor_iff B (AlgebraicGeometry.Spec (.of k)) hk q a b hab E).1 le_rfl)
 
 /-- `AlgebraicGeometry.Space.eq_of_relocalizeRestrict_map_eq` for a target separated over a
 terminal object of presheaves, which is how an algebraic space separated over the ground field
 presents itself. The compatibility of the two morphisms over the base is automatic there. -/
 theorem eq_of_relocalizeRestrict_map_eq_of_isTerminal
-    {T X Y : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
+    {T X Y : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
     (hTterm : IsTerminal T)
-    (hT : IsAlgebraicSpace B (Spec (.of k)) hk T)
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X)
-    (hY : IsAlgebraicSpace B (Spec (.of k)) hk Y)
-    (hXred : HasEtaleLocalProperty B (Spec (.of k)) hk X
-      (fun W : Scheme.{u} => IsReduced W))
-    (q : Y ⟶ T) (hq : IsSeparated B (Spec (.of k)) hk q)
+    (hT : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk T)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X)
+    (hY : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk Y)
+    (hXred : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of k)) hk X
+      (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W))
+    (q : Y ⟶ T) (hq : IsSeparated B (AlgebraicGeometry.Spec (.of k)) hk q)
     (a b : X ⟶ Y)
-    (h : (OverShriek.relocalizeRestrict g).map a = (OverShriek.relocalizeRestrict g).map b) :
+    (h : (CategoryTheory.OverShriek.relocalizeRestrict g).map a = (CategoryTheory.OverShriek.relocalizeRestrict g).map b) :
     a = b :=
   eq_of_relocalizeRestrict_map_eq B k K hk hK g hT hX hY hXred q hq a b
     (hTterm.hom_ext _ _) h
@@ -182,16 +184,16 @@ theorem eq_of_relocalizeRestrict_map_eq_of_isTerminal
 attached to a field extension `K/k`: two morphisms of algebraic spaces over `k` out of a reduced
 space into one separated over the base whose base changes to `K` agree are equal. -/
 theorem eq_of_relocalizeRestrict_fieldExtensionMap_eq [Algebra k K]
-    {T X Y : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
-    (hT : IsAlgebraicSpace B (Spec (.of k)) hk T)
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X)
-    (hY : IsAlgebraicSpace B (Spec (.of k)) hk Y)
-    (hXred : HasEtaleLocalProperty B (Spec (.of k)) hk X
-      (fun W : Scheme.{u} => IsReduced W))
-    (q : Y ⟶ T) (hq : IsSeparated B (Spec (.of k)) hk q)
+    {T X Y : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
+    (hT : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk T)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X)
+    (hY : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk Y)
+    (hXred : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of k)) hk X
+      (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W))
+    (q : Y ⟶ T) (hq : IsSeparated B (AlgebraicGeometry.Spec (.of k)) hk q)
     (a b : X ⟶ Y) (hab : a ≫ q = b ≫ q)
-    (h : (OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).map a =
-      (OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).map b) :
+    (h : (CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).map a =
+      (CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k K hk hK)).map b) :
     a = b :=
   eq_of_relocalizeRestrict_map_eq B k K hk hK (fieldExtensionMap B k K hk hK)
     hT hX hY hXred q hq a b hab h
@@ -199,3 +201,4 @@ theorem eq_of_relocalizeRestrict_fieldExtensionMap_eq [Algebra k K]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -33,9 +33,11 @@ applied to the limit preservation of `Curves`, Stacks 0D55
 * [Stacks Project, Tag 0CMY](https://stacks.math.columbia.edu/tag/0CMY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -65,3 +67,4 @@ theorem isQuasiSeparated_and_isLocallyOfFinitePresentation_curvesAlgebraicStack 
 end AlgebraicGeometry
 
 end
+end Stacks

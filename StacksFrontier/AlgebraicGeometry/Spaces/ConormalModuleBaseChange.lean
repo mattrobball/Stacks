@@ -136,15 +136,17 @@ downstairs.  Everything else in this file is chart-independent.
 * [Stacks Project, Tag 0473](https://stacks.math.columbia.edu/tag/0473)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X' : AlgebraicSpaces B S hS}
 
 /-! ### Sections hit by the map of defining ideal sheaves -/
@@ -230,8 +232,8 @@ ideal of a base change is the extension of the ideal. -/
 @[ega "IV 11.3.4" "more general"]
 theorem definingIdealAt_preimage_eq_map_chartDiagram (g : X ⟶ X')
     (Z' : ClosedSubspaces B S hS X'.obj) (d : ChartDiagram B S hS X.obj X'.obj g.hom)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left)] :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left)] :
     definingIdealAt B S hS X (preimageSubspace B S hS g Z') (op d.U) =
       Ideal.map (chartDiagramPullback B S hS g d).hom
         (definingIdealAt B S hS X' Z' (op d.V)) :=
@@ -256,8 +258,8 @@ clause itself is `AlgebraicGeometry.Space.epi_conormalMap` of
 `@[stacks 04CQ]` attribute is claimed here. -/
 theorem surjective_idealSheafMap_val_app (g : X ⟶ X')
     (Z' : ClosedSubspaces B S hS X'.obj) (d : ChartDiagram B S hS X.obj X'.obj g.hom)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left)] :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left)] :
     Function.Surjective
       ((idealSheafMap B S hS (preimageSubspace B S hS g Z') Z' g
         (preimageProjection B S hS g Z')
@@ -298,3 +300,4 @@ theorem surjective_idealSheafMap_val_app (g : X ⟶ X')
 end AlgebraicGeometry.Space
 
 end
+end Stacks

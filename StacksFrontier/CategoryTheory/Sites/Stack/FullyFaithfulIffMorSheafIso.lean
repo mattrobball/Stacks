@@ -33,23 +33,25 @@ only if every such map of sheaves is an isomorphism.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Functor.IsFibredOneMorphism
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 open Opposite
 
 universe v v' u₁ u₂ u₃
 
-variable {𝒞 : Type u₁} [Category.{v} 𝒞] {J : GrothendieckTopology 𝒞}
-  {𝒳 : Type u₂} [Category.{v'} 𝒳] {𝒴 : Type u₃} [Category.{v'} 𝒴]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v} 𝒞] {J : CategoryTheory.GrothendieckTopology 𝒞}
+  {𝒳 : Type u₂} [CategoryTheory.Category.{v'} 𝒳] {𝒴 : Type u₃} [CategoryTheory.Category.{v'} 𝒴]
   {p : 𝒳 ⥤ 𝒞} {r : 𝒴 ⥤ 𝒞} [p.IsFibered] [r.IsFibered] {F : 𝒳 ⥤ 𝒴}
 
 /-- The morphism of sheaves `Mor(x, y) ⟶ Mor(F x, F y)` on `𝒞/U` induced by a 1-morphism `F` of
 stacks over `(𝒞, J)`, for `x y` in the fibre over `U`. Its underlying map of presheaves is
 `CategoryTheory.Functor.IsFibredOneMorphism.morPresheafMap`; its source and target are sheaves by
 condition (2) of Stacks 026F for `p` and for `r`. -/
-noncomputable def morSheafMap (hF : p.IsFibredOneMorphism r F) (hp : p.IsStack J)
-    (hr : r.IsStack J) {U : 𝒞} (x y : p.Fiber U) :
-    (⟨morPresheaf p x y, hp.isMorSheaf U x y⟩ : Sheaf (J.over U) (Type v')) ⟶
+noncomputable def morSheafMap (hF : (IsFibredOneMorphism p r F)) (hp : (IsStack p J))
+    (hr : (IsStack r J)) {U : 𝒞} (x y : p.Fiber U) :
+    (⟨morPresheaf p x y, hp.isMorSheaf U x y⟩ : CategoryTheory.Sheaf (J.over U) (Type v')) ⟶
       ⟨morPresheaf r ((fiberFunctorOfCompEq hF.comp_eq U).obj x)
           ((fiberFunctorOfCompEq hF.comp_eq U).obj y),
         hr.isMorSheaf U _ _⟩ :=
@@ -57,9 +59,9 @@ noncomputable def morSheafMap (hF : p.IsFibredOneMorphism r F) (hp : p.IsStack J
 
 /-- The map of presheaves underlying `CategoryTheory.Functor.IsFibredOneMorphism.morSheafMap` is
 `CategoryTheory.Functor.IsFibredOneMorphism.morPresheafMap`. -/
-lemma sheafToPresheaf_map_morSheafMap (hF : p.IsFibredOneMorphism r F) (hp : p.IsStack J)
-    (hr : r.IsStack J) {U : 𝒞} (x y : p.Fiber U) :
-    (sheafToPresheaf (J.over U) (Type v')).map (hF.morSheafMap hp hr x y) =
+lemma sheafToPresheaf_map_morSheafMap (hF : (IsFibredOneMorphism p r F)) (hp : (IsStack p J))
+    (hr : (IsStack r J)) {U : 𝒞} (x y : p.Fiber U) :
+    (CategoryTheory.sheafToPresheaf (J.over U) (Type v')).map (hF.morSheafMap hp hr x y) =
       hF.morPresheafMap x y :=
   rfl
 
@@ -76,25 +78,26 @@ strongly cartesian lift of `f`, which `F` preserves, so `F` is full and faithful
 categories (`CategoryTheory.Comma.full_of_fiber_full`,
 `CategoryTheory.Comma.faithful_of_fiber_faithful`). -/
 @[stacks 04WQ]
-theorem full_and_faithful_iff_isIso_morSheafMap (hF : p.IsFibredOneMorphism r F)
-    (hp : p.IsStack J) (hr : r.IsStack J) :
+theorem full_and_faithful_iff_isIso_morSheafMap (hF : (IsFibredOneMorphism p r F))
+    (hp : (IsStack p J)) (hr : (IsStack r J)) :
     (F.Full ∧ F.Faithful) ↔
-      ∀ (U : 𝒞) (x y : p.Fiber U), IsIso (hF.morSheafMap hp hr x y) := by
+      ∀ (U : 𝒞) (x y : p.Fiber U), CategoryTheory.IsIso (hF.morSheafMap hp hr x y) := by
   constructor
   · rintro ⟨_, _⟩ U x y
-    have : IsIso ((sheafToPresheaf (J.over U) (Type v')).map (hF.morSheafMap hp hr x y)) :=
+    have : CategoryTheory.IsIso ((CategoryTheory.sheafToPresheaf (J.over U) (Type v')).map (hF.morSheafMap hp hr x y)) :=
       Comma.isIso_morPresheafMap_of_fullyFaithful hF x y
-    exact isIso_of_reflects_iso _ (sheafToPresheaf (J.over U) (Type v'))
+    exact CategoryTheory.isIso_of_reflects_iso _ (CategoryTheory.sheafToPresheaf (J.over U) (Type v'))
   · intro h
     have hb : ∀ (U : 𝒞) (x y : p.Fiber U),
         Function.Bijective (fun m : x ⟶ y => (fiberFunctorOfCompEq hF.comp_eq U).map m) := by
       intro U x y
-      have : IsIso (hF.morPresheafMap x y) := by
+      have : CategoryTheory.IsIso (hF.morPresheafMap x y) := by
         rw [← sheafToPresheaf_map_morSheafMap hF hp hr]
-        exact (sheafToPresheaf (J.over U) (Type v')).map_isIso _
+        exact (CategoryTheory.sheafToPresheaf (J.over U) (Type v')).map_isIso _
       exact Comma.bijective_fiberFunctor_map_of_bijective_app hF x y
-        ((isIso_iff_bijective _).mp (NatIso.isIso_app_of_isIso _ _))
+        ((CategoryTheory.isIso_iff_bijective _).mp (CategoryTheory.NatIso.isIso_app_of_isIso _ _))
     exact ⟨Comma.full_of_fiber_full hF fun U => ⟨fun {x y} g => (hb U x y).2 g⟩,
       Comma.faithful_of_fiber_faithful hF fun U => ⟨fun {x y} _ _ e => (hb U x y).1 e⟩⟩
 
 end CategoryTheory.Functor.IsFibredOneMorphism
+end Stacks

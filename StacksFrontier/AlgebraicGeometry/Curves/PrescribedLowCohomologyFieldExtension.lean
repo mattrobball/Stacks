@@ -58,7 +58,8 @@ the pullback of a fixed class of degree `g` on `X`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open Stacks.RingedSpace (structureIsSheaf)
 open RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ComponentDegrees
@@ -71,32 +72,33 @@ attribute [local instance] AlgebraicGeometry.schemeModulesMonoidal
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k K : Type u) [Field k] [Field K] [Algebra k K] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k))
+variable (k K : Type u) [Field k] [Field K] [Algebra k K] {X : AlgebraicGeometry.Scheme.{u}}
+  (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
-local notation3 "𝔞" => Spec.map (CommRingCat.ofHom (algebraMap k K))
-local notation3 "𝔛" => Limits.pullback (C := Scheme) f 𝔞
+local notation3 "𝔞" => AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
+local notation3 "𝔛" => Limits.pullback (C := AlgebraicGeometry.Scheme) f 𝔞
 local notation3 "𝔣" => pullback.snd f 𝔞
 local notation3 "𝔭" => pullback.fst f 𝔞
 
 /-- The base change `X_K` of a curve over `k` has dimension at most one
 ([Stacks, Tag 0BY9], dimension clause). -/
 theorem topologicalKrullDim_pullback_le_one [IsCurve k f] :
-    topologicalKrullDim (pullback (C := Scheme.{u}) f 𝔞) ≤ 1 := by
+    topologicalKrullDim (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) f 𝔞) ≤ 1 := by
   rw [topologicalKrullDim_baseChange k K _ _ f (IsPullback.of_hasPullback f 𝔞)]
   exact (IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le
 
 /-- **The base change of a smooth geometrically irreducible scheme over a field is integral.** -/
-theorem isIntegral_pullback_of_smooth [Smooth f] [GeometricallyIrreducible f] :
-    IsIntegral (pullback (C := Scheme.{u}) f 𝔞) := by
-  have : UniversallyOpen f := universallyOpen_of_field k f
-  have : IsReduced (pullback (C := Scheme.{u}) f 𝔞) :=
+theorem isIntegral_pullback_of_smooth [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f] :
+    AlgebraicGeometry.IsIntegral (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) f 𝔞) := by
+  have : AlgebraicGeometry.UniversallyOpen f := universallyOpen_of_field k f
+  have : AlgebraicGeometry.IsReduced (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) f 𝔞) :=
     isReduced_of_smooth_of_isAffine (pullback.snd f _)
-  exact isIntegral_of_irreducibleSpace_of_isReduced _
+  exact AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced _
 
 /-- **The base change of a smooth geometrically irreducible curve is a curve.** -/
-theorem isCurve_pullback_snd [IsCurve k f] [Smooth f] [GeometricallyIrreducible f] :
+theorem isCurve_pullback_snd [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f] :
     IsCurve K (pullback.snd f 𝔞) := by
   have := isIntegral_pullback_of_smooth k K f
   refine (isCurve_iff K _).2 ⟨{}, ?_⟩
@@ -104,14 +106,14 @@ theorem isCurve_pullback_snd [IsCurve k f] [Smooth f] [GeometricallyIrreducible 
   exact IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)
 
 /-- **A smooth proper geometrically irreducible scheme over a field has `dim_k H⁰(X, 𝒪) = 1`.** -/
-theorem finrank_cohomologyOverField_zero_unit_eq_one [IsProper f] [Smooth f]
-    [GeometricallyIrreducible f] :
+theorem finrank_cohomologyOverField_zero_unit_eq_one [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f]
+    [AlgebraicGeometry.GeometricallyIrreducible f] :
     Module.finrank k (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 0) = 1 := by
   have := isIntegral_pullback_of_smooth k (AlgebraicClosure k) f
-  have hunit : (Scheme.Modules.pullback (pullback.fst f
-      (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))).obj
-      (SheafOfModules.unit X.ringCatSheaf) ≅ SheafOfModules.unit (pullback (C := Scheme.{u}) f
-        (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))).ringCatSheaf :=
+  have hunit : (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))).obj
+      (SheafOfModules.unit X.ringCatSheaf) ≅ SheafOfModules.unit (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) f
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))).ringCatSheaf :=
     Scheme.Modules.pullbackUnitIso _
   refine (finrank_cohomologyOverField_baseChange_field k (AlgebraicClosure k) _ _ f
     (IsPullback.of_hasPullback f _) _ 0).symm.trans ?_
@@ -121,38 +123,38 @@ theorem finrank_cohomologyOverField_zero_unit_eq_one [IsProper f] [Smooth f]
 
 /-- On the base change `X_K` of a smooth proper geometrically irreducible scheme,
 `dim_K H⁰(X_K, 𝒪) = 1`. -/
-theorem finrank_cohomologyOverField_zero_unit_pullback_eq_one [IsProper f] [Smooth f]
-    [GeometricallyIrreducible f] :
+theorem finrank_cohomologyOverField_zero_unit_pullback_eq_one [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f]
+    [AlgebraicGeometry.GeometricallyIrreducible f] :
     Module.finrank K (cohomologyOverField K (pullback.snd f 𝔞)
-      (SheafOfModules.unit (pullback (C := Scheme.{u}) f 𝔞).ringCatSheaf) 0) = 1 :=
+      (SheafOfModules.unit (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) f 𝔞).ringCatSheaf) 0) = 1 :=
   finrank_cohomologyOverField_zero_unit_eq_one K (pullback.snd f 𝔞)
 
 /-- **Riemann–Roch on the base change, on Picard classes.** For a smooth proper geometrically
 irreducible curve `X` over a field `k` and a field extension `K/k`, every Picard class `m` on
 `X_K` satisfies `dim_K H⁰(X_K, m) - dim_K H¹(X_K, m) = deg(m) + 1 - g`, with `g` the genus of
 `X`. -/
-theorem finrank_zero_sub_finrank_one_picardRepresentative_pullback [IsProper f]
-    [IsCurve k f] [Smooth f] [GeometricallyIrreducible f]
-    (m : Stacks.Picard.ofScheme (pullback (C := Scheme.{u}) f 𝔞)) :
+theorem finrank_zero_sub_finrank_one_picardRepresentative_pullback [AlgebraicGeometry.IsProper f]
+    [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f]
+    (m : Stacks.Picard.ofScheme (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) f 𝔞)) :
     (Module.finrank K (cohomologyOverField K (pullback.snd f 𝔞)
         (Stacks.Picard.picardRepresentative
-          (pullback (C := Scheme.{u}) f 𝔞).toRingedSpace m).obj 0) : ℤ)
+          (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) f 𝔞).toRingedSpace m).obj 0) : ℤ)
       - (Module.finrank K (cohomologyOverField K (pullback.snd f 𝔞)
         (Stacks.Picard.picardRepresentative
-          (pullback (C := Scheme.{u}) f 𝔞).toRingedSpace m).obj 1) : ℤ) =
+          (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) f 𝔞).toRingedSpace m).obj 1) : ℤ) =
       invertibleCurveDegreeHom K (pullback.snd f 𝔞) (topologicalKrullDim_pullback_le_one k K f) m
         + 1 - (genus f : ℤ) := by
   have h := finrank_cohomologyOverField_zero_sub_one_eq K (pullback.snd f 𝔞)
     (topologicalKrullDim_pullback_le_one k K f)
-    (Stacks.Picard.picardRepresentative (pullback (C := Scheme.{u}) f 𝔞).toRingedSpace m).obj
-    (Stacks.Picard.picardRepresentative (pullback (C := Scheme.{u}) f 𝔞).toRingedSpace m).property
+    (Stacks.Picard.picardRepresentative (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) f 𝔞).toRingedSpace m).obj
+    (Stacks.Picard.picardRepresentative (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) f 𝔞).toRingedSpace m).property
   rw [finrank_cohomologyOverField_zero_unit_pullback_eq_one k K f,
     genus_baseChange k K _ _ f (IsPullback.of_hasPullback f 𝔞)] at h
   exact h
 
 /-- `AlgebraicGeometry.HasPrescribedLowCohomology` is invariant under isomorphism. -/
-theorem HasPrescribedLowCohomology.of_iso {K : Type u} [Field K] {X' : Scheme.{u}}
-    {f' : X' ⟶ Spec (.of K)} {M N : X'.Modules} (e : M ≅ N) {t : ℕ}
+theorem HasPrescribedLowCohomology.of_iso {K : Type u} [Field K] {X' : AlgebraicGeometry.Scheme.{u}}
+    {f' : X' ⟶ AlgebraicGeometry.Spec (.of K)} {M N : X'.Modules} (e : M ≅ N) {t : ℕ}
     (h : HasPrescribedLowCohomology K f' M t) : HasPrescribedLowCohomology K f' N t where
   isZero_one := h.isZero_one.of_iso (cohomologyOverFieldIso K f' e 1).symm
   finiteDimensional_zero :=
@@ -168,7 +170,7 @@ private theorem finrank_eq_zero_of_isZero {R : Type u} [Field R] {M : ModuleCat.
 
 /-- An invertible module on a scheme whose class is `c` is isomorphic to the chosen
 representative of `c`. -/
-private theorem nonempty_iso_picardRepresentative_of_picardClass_eq {Y : Scheme.{u}}
+private theorem nonempty_iso_picardRepresentative_of_picardClass_eq {Y : AlgebraicGeometry.Scheme.{u}}
     {N : Y.Modules} (hN : Stacks.SheafOfModules.IsInvertible Y.presheaf
       (structureIsSheaf Y.toRingedSpace) N) {c : Stacks.Picard.ofScheme Y}
     (h : Stacks.SheafOfModules.picardClass Y.presheaf (structureIsSheaf Y.toRingedSpace) N hN =
@@ -182,17 +184,17 @@ private theorem nonempty_iso_picardRepresentative_of_picardClass_eq {Y : Scheme.
 change `X_K` of a smooth proper geometrically irreducible curve over a field, some twist
 `c + p^*c₀` by a class from `X` has vanishing `H¹` and nonzero `H⁰`. -/
 theorem exists_hasPrescribedLowCohomology_picardRepresentative_pullback
-    [IsProper f] [IsCurve k f] [Smooth f] [GeometricallyIrreducible f]
-    (c : Stacks.Picard.ofScheme (pullback (C := Scheme.{u}) f 𝔞)) :
+    [AlgebraicGeometry.IsProper f] [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f]
+    (c : Stacks.Picard.ofScheme (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) f 𝔞)) :
     ∃ (c₀ : Stacks.Picard.ofScheme X) (t : ℕ), HasPrescribedLowCohomology K (pullback.snd f 𝔞)
-      (Stacks.Picard.picardRepresentative (pullback (C := Scheme.{u}) f 𝔞).toRingedSpace
+      (Stacks.Picard.picardRepresentative (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) f 𝔞).toRingedSpace
         (c + Stacks.Picard.schemePullbackClass (pullback.fst f 𝔞) c₀)).obj (t + 1) := by
   have := isCurve_pullback_snd k K f
   have hdimK : topologicalKrullDim 𝔛 ≤ 1 := topologicalKrullDim_pullback_le_one k K f
   have hdim : topologicalKrullDim X ≤ 1 :=
     (IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le
   obtain ⟨N, hN, hN1⟩ := exists_invertible_isZero_cohomologyOverField_one K 𝔣
-  have _ : IsNoetherian X :=
+  have _ : AlgebraicGeometry.IsNoetherian X :=
     Stacks.HQuasiProjectiveDimensionOne.isNoetherian_of_finiteType_over_field f
   have _ : X.IsSeparated :=
     Stacks.HQuasiProjectiveDimensionOne.isSeparated_of_isSeparated_over_field f
@@ -249,15 +251,15 @@ theorem exists_hasPrescribedLowCohomology_picardRepresentative_pullback
 `k`-rational, read on global sections.** For a closed point `x` of a proper scheme over a
 separably closed field `k` whose residue field is separable over `k`, the reduced closed
 subscheme on `x` has `k` as its ring of global functions. -/
-theorem isIso_globalSections_vanishingIdeal_of_isSeparable [IsSepClosed k] [IsProper f]
+theorem isIso_globalSections_vanishingIdeal_of_isSeparable [IsSepClosed k] [AlgebraicGeometry.IsProper f]
     {x : X} (hx : IsClosed ({x} : Set X))
-    (hsep : letI := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+    (hsep : letI := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
       Algebra.IsSeparable k (X.residueField x)) :
-    IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ ((Scheme.IdealSheafData.vanishingIdeal
+    IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨{x}, hx⟩ : TopologicalSpace.Closeds X)).subschemeι ≫ f).appTop) := by
-  set D := Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : TopologicalSpace.Closeds X)
+  set D := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : TopologicalSpace.Closeds X)
     with hD
-  have _ : IsIntegral D.subscheme := isIntegral_subscheme_vanishingIdeal hx
+  have _ : AlgebraicGeometry.IsIntegral D.subscheme := isIntegral_subscheme_vanishingIdeal hx
   obtain ⟨z, hzx⟩ : ∃ z : D.subscheme, D.subschemeι z = x := by
     have hmem : x ∈ Set.range D.subschemeι := by
       rw [hD, Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]
@@ -265,12 +267,12 @@ theorem isIso_globalSections_vanishingIdeal_of_isSeparable [IsSepClosed k] [IsPr
     exact hmem
   rw [← hzx] at hsep
   let φ : k →+* Γ(D.subscheme, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom
-  let : Field Γ(D.subscheme, ⊤) := (isField_of_universallyClosed k (D.subschemeι ≫ f)).toField
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ f).appTop).hom
+  let : Field Γ(D.subscheme, ⊤) := (AlgebraicGeometry.isField_of_universallyClosed k (D.subschemeι ≫ f)).toField
   let ev : Γ(D.subscheme, ⊤) →+* D.subscheme.residueField z := (D.subscheme.Γevaluation z).hom
   let : Algebra k (D.subscheme.residueField z) := (ev.comp φ).toAlgebra
   let : Algebra k (X.residueField (D.subschemeι z)) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (D.subschemeι z)).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (D.subschemeι z)).hom.toAlgebra
   have _ : IsIso (D.subschemeι.residueFieldMap z) :=
     residueFieldMap_isIso_of_isClosedImmersion D.subschemeι z
   let e : X.residueField (D.subschemeι z) ≃ₐ[k] D.subscheme.residueField z :=
@@ -278,10 +280,10 @@ theorem isIso_globalSections_vanishingIdeal_of_isSeparable [IsSepClosed k] [IsPr
       fun c => by
         change (D.subschemeι.residueFieldMap z).hom
             ((X.Γevaluation (D.subschemeι z)).hom (f.appTop.hom
-              ((Scheme.ΓSpecIso (.of k)).inv.hom c))) =
+              ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom c))) =
           (D.subscheme.Γevaluation z).hom (((D.subschemeι ≫ f).appTop).hom
-            ((Scheme.ΓSpecIso (.of k)).inv.hom c))
-        rw [Scheme.Γevaluation_naturality_apply, Scheme.Hom.comp_appTop]
+            ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom c))
+        rw [AlgebraicGeometry.Scheme.Γevaluation_naturality_apply, AlgebraicGeometry.Scheme.Hom.comp_appTop]
         rfl
   have _ : Algebra.IsSeparable k (D.subscheme.residueField z) :=
     AlgEquiv.Algebra.isSeparable e
@@ -297,12 +299,12 @@ theorem isIso_globalSections_vanishingIdeal_of_isSeparable [IsSepClosed k] [IsPr
 a closed point `x` with separable residue field of a proper scheme over a separably closed field
 `k`, the inverse image in `X_K` of the reduced closed subscheme on `x` has `K` as its ring of
 global functions. -/
-theorem isIso_globalSections_comap_vanishingIdeal [IsSepClosed k] [IsProper f]
+theorem isIso_globalSections_comap_vanishingIdeal [IsSepClosed k] [AlgebraicGeometry.IsProper f]
     {x : X} (hx : IsClosed ({x} : Set X))
-    (hsep : letI := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+    (hsep : letI := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
       Algebra.IsSeparable k (X.residueField x)) :
-    IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫
-      (((Scheme.IdealSheafData.vanishingIdeal
+    IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫
+      (((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (⟨{x}, hx⟩ : TopologicalSpace.Closeds X)).comap 𝔭).subschemeι ≫ 𝔣).appTop) := by
   have _ := isIso_globalSections_vanishingIdeal_of_isSeparable k f hx hsep
   exact isIso_globalSections_baseChange k K _ _ _
@@ -314,38 +316,38 @@ separable residue field of a proper curve over a separably closed field `k` whos
 subscheme pulls back to an effective Cartier divisor of `X_K`, the restriction of an invertible
 module on `X_K` to that divisor has one-dimensional `H⁰` over `K`. -/
 theorem finrank_cohomologyOverField_zero_pullback_comap_vanishingIdeal_eq_one [IsSepClosed k]
-    [IsProper f] [IsCurve k f] {x : X} (hx : IsClosed ({x} : Set X))
-    (hsep : letI := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+    [AlgebraicGeometry.IsProper f] [IsCurve k f] {x : X} (hx : IsClosed ({x} : Set X))
+    (hsep : letI := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
       Algebra.IsSeparable k (X.residueField x))
-    [Stacks.Divisors.IsEffectiveCartierDivisor ((Scheme.IdealSheafData.vanishingIdeal
+    [Stacks.Divisors.IsEffectiveCartierDivisor ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨{x}, hx⟩ : TopologicalSpace.Closeds X)).comap 𝔭)]
     (M : (𝔛).Modules)
     [hM : SheafOfModules.IsInvertible (𝔛).sheaf.obj (𝔛).ringCatSheaf.property M] :
     Module.finrank K (cohomologyOverField K
-      (((Scheme.IdealSheafData.vanishingIdeal
+      (((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (⟨{x}, hx⟩ : TopologicalSpace.Closeds X)).comap 𝔭).subschemeι ≫ 𝔣)
-      ((Scheme.Modules.pullback ((Scheme.IdealSheafData.vanishingIdeal
+      ((AlgebraicGeometry.Scheme.Modules.pullback ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (⟨{x}, hx⟩ : TopologicalSpace.Closeds X)).comap 𝔭).subschemeι).obj M) 0) = 1 := by
-  set C := (Scheme.IdealSheafData.vanishingIdeal
+  set C := (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
     (⟨{x}, hx⟩ : TopologicalSpace.Closeds X)).comap 𝔭 with hC
   have hdisc : DiscreteTopology (C.subscheme : Type u) :=
     discreteTopology_of_isProper_of_topologicalKrullDim_le_zero K (C.subschemeι ≫ 𝔣)
       (topologicalKrullDim_divisorSubscheme_le_zero (topologicalKrullDim_pullback_le_one k K f) C)
   have hMpre : SheafOfModules.IsInvertible (𝔛).presheaf (𝔛).ringCatSheaf.property M := hM
   have hpull : SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
-      ((Scheme.Modules.pullback C.subschemeι).obj M) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj M) :=
     Stacks.AlgebraicGeometry.Tag09NY.isInvertible_modulePullback C.subschemeι M hMpre
   have _ : Stacks.SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
-      ((Scheme.Modules.pullback C.subschemeι).obj M) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj M) :=
     Stacks.InvertibleBridge.stacksIsInvertible_of_algebraicGeometryIsInvertible
-  obtain ⟨e⟩ : Nonempty ((Scheme.Modules.pullback C.subschemeι).obj M ≅
+  obtain ⟨e⟩ : Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj M ≅
       SheafOfModules.unit C.subscheme.ringCatSheaf) :=
     Stacks.SheafOfModules.nonempty_iso_unit_of_discreteTopology C.subscheme
-      ((Scheme.Modules.pullback C.subschemeι).obj M)
+      ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj M)
   rw [finrank_cohomologyOverField_eq_of_iso K (C.subschemeι ≫ 𝔣) e 0,
     finrank_cohomologyOverField_zero_unit_eq_finrank_globalSections K (C.subschemeι ≫ 𝔣)]
   let : Algebra K Γ(C.subscheme, ⊤) :=
-    ((Scheme.ΓSpecIso (.of K)).inv ≫ (C.subschemeι ≫ 𝔣).appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ (C.subschemeι ≫ 𝔣).appTop).hom.toAlgebra
   have hiso := isIso_globalSections_comap_vanishingIdeal k K f hx hsep
   have hbij : Function.Bijective (algebraMap K Γ(C.subscheme, ⊤)) :=
     (ConcreteCategory.isIso_iff_bijective _).1 hiso
@@ -356,8 +358,8 @@ theorem finrank_cohomologyOverField_zero_pullback_comap_vanishingIdeal_eq_one [I
 base change `X_K` with vanishing `H¹` and `dim_K H⁰ = t + 2`. Then twisting by the pullback of
 the ideal sheaf of a suitable `k`-rational point of `X` gives a class with vanishing `H¹` and
 `dim_K H⁰ = t + 1`. -/
-theorem exists_hasPrescribedLowCohomology_add_schemePullbackClass [IsSepClosed k] [IsProper f]
-    [IsCurve k f] [Smooth f] [GeometricallyIrreducible f]
+theorem exists_hasPrescribedLowCohomology_add_schemePullbackClass [IsSepClosed k] [AlgebraicGeometry.IsProper f]
+    [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f]
     (m : Stacks.Picard.ofScheme 𝔛) (t : ℕ)
     (h : HasPrescribedLowCohomology K 𝔣
       (Stacks.Picard.picardRepresentative (𝔛).toRingedSpace m).obj (t + 2)) :
@@ -392,7 +394,7 @@ theorem exists_hasPrescribedLowCohomology_add_schemePullbackClass [IsSepClosed k
     (dense_closedPoints_with_finite_separable_residueField_of_smooth f).inter_open_nonempty _
       hUo (hVne.image _)
   have hyc : IsClosed ({y} : Set X) := mem_closedPoints_iff.mp hycl
-  set D := Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hyc⟩ : TopologicalSpace.Closeds X)
+  set D := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hyc⟩ : TopologicalSpace.Closeds X)
     with hD
   have hDeff : Stacks.Divisors.IsEffectiveCartierDivisor D :=
     ((isEffectiveCartierDivisor_closedPoint_tfae_of_isCurve k f hyc).out 1 4).mp
@@ -404,16 +406,16 @@ theorem exists_hasPrescribedLowCohomology_add_schemePullbackClass [IsSepClosed k
   obtain ⟨w, hSE⟩ := Stacks.Divisors.exists_shortExact_invertibleTwist C M hM
   obtain ⟨z, hzv⟩ : ∃ z : C.subscheme, C.subschemeι z = v := by
     have hv : v ∈ Set.range C.subschemeι := by
-      rw [Scheme.IdealSheafData.range_subschemeι, hC, Scheme.IdealSheafData.support_comap]
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, hC, AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
       change 𝔭 v ∈ (D.support : Set X)
-      rw [hD, Scheme.IdealSheafData.coe_support_vanishingIdeal, hvy]
+      rw [hD, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal, hvy]
       exact Set.mem_singleton y
     exact hv
   have hright : Module.finrank K (cohomologyOverField K 𝔣
-      ((Scheme.Modules.pushforward C.subschemeι).obj
-        ((Scheme.Modules.pullback C.subschemeι).obj M)) 0) = 1 := by
+      ((AlgebraicGeometry.Scheme.Modules.pushforward C.subschemeι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj M)) 0) = 1 := by
     rw [← (cohomologyOverFieldPushforwardIsoOfIsClosedImmersion K C.subschemeι 𝔣
-      ((Scheme.Modules.pullback C.subschemeι).obj M) 0).toLinearEquiv.finrank_eq]
+      ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj M) 0).toLinearEquiv.finrank_eq]
     exact @finrank_cohomologyOverField_zero_pullback_comap_vanishingIdeal_eq_one k K _ _ _ X f _ _
       _ y hyc hysep hCeff M hM
   have ha : cohomologyOverFieldMap K 𝔣
@@ -424,13 +426,13 @@ theorem exists_hasPrescribedLowCohomology_add_schemePullbackClass [IsSepClosed k
     have key := cohomologyOverFieldZeroEquivSections_cohomologyOverFieldMap K 𝔣
       ((modulePullbackPushforwardAdjunction C.subschemeι.toLRSHom.toShHom).unit.app M)
       ((cohomologyOverFieldZeroEquivSections K 𝔣 M).symm s)
-    exact ((congrArg (fun t => (Scheme.Modules.Hom.app
+    exact ((congrArg (fun t => (AlgebraicGeometry.Scheme.Modules.Hom.app
             ((modulePullbackPushforwardAdjunction C.subschemeι.toLRSHom.toShHom).unit.app M) ⊤) t)
           (Equiv.apply_symm_apply (cohomologyOverFieldZeroEquivSections K 𝔣 M) s).symm).trans
         (key.symm.trans
           ((congrArg (cohomologyOverFieldZeroEquivSections K 𝔣
-              ((Scheme.Modules.pushforward C.subschemeι).obj
-                ((Scheme.Modules.pullback C.subschemeι).obj M))) hc).trans
+              ((AlgebraicGeometry.Scheme.Modules.pushforward C.subschemeι).obj
+                ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj M))) hc).trans
             (cohomologyOverFieldZeroEquivSections_zero K 𝔣 _))))
   have hstep := hasPrescribedLowCohomology_of_shortExact K 𝔣 hSE (t + 1) h hright ha
   have hDr : Stacks.SheafOfModules.IsInvertible X.presheaf
@@ -471,7 +473,7 @@ theorem exists_hasPrescribedLowCohomology_add_schemePullbackClass [IsSepClosed k
 of a Picard class `c` on `X_K` by a class from `X` has vanishing `H¹` and `dim_K H⁰ = t + 1`,
 then some twist `c + p^*c₁` has vanishing `H¹` and `dim_K H⁰ = 1`. -/
 theorem exists_hasPrescribedLowCohomology_one_of_add_schemePullbackClass [IsSepClosed k]
-    [IsProper f] [IsCurve k f] [Smooth f] [GeometricallyIrreducible f]
+    [AlgebraicGeometry.IsProper f] [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f]
     (c : Stacks.Picard.ofScheme 𝔛) (t : ℕ) (c₀ : Stacks.Picard.ofScheme X)
     (h : HasPrescribedLowCohomology K 𝔣 (Stacks.Picard.picardRepresentative (𝔛).toRingedSpace
       (c + Stacks.Picard.schemePullbackClass 𝔭 c₀)).obj (t + 1)) :
@@ -499,7 +501,7 @@ invertible `𝓛₀`) such that the class `c + p^*c₀` (that of `𝓛 ⊗ 𝓛�
 c₀ of L₀ on X, with c + p^*c₀ the class of L ⊗ L₀|_{X_K}; H¹ = 0 is stated as vanishing, which \
 gives dim_K H¹ = 0. Properness of X is used in place of projectivity"]
 theorem exists_finrank_cohomologyOverField_add_schemePullbackClass_eq_one
-    [IsSepClosed k] [IsProper f] [IsCurve k f] [Smooth f] (c : Stacks.Picard.ofScheme 𝔛) :
+    [IsSepClosed k] [AlgebraicGeometry.IsProper f] [IsCurve k f] [AlgebraicGeometry.Smooth f] (c : Stacks.Picard.ofScheme 𝔛) :
     ∃ c₀ : Stacks.Picard.ofScheme X,
       Module.finrank K (cohomologyOverField K 𝔣
         (Stacks.Picard.picardRepresentative (𝔛).toRingedSpace
@@ -520,7 +522,7 @@ extension and `p : X_K ⟶ X` the projection of the base change. For every inver
 @[stacks 0B9Y "the source's statement on sheaves, with L ⊗ L₀|_{X_K} the twist \
 baseChangeTwist p L L₀ = L ⊗ p^*L₀; properness of X is used in place of projectivity"]
 theorem exists_invertible_baseChangeTwist_finrank_cohomologyOverField_eq_one_of_isSepClosed
-    [IsSepClosed k] [IsProper f] [IsCurve k f] [Smooth f]
+    [IsSepClosed k] [AlgebraicGeometry.IsProper f] [IsCurve k f] [AlgebraicGeometry.Smooth f]
     (L : (𝔛).Modules) [hL : Stacks.Ample.IsInvertibleModule 𝔛 L] :
     ∃ L₀ : X.Modules, Stacks.Ample.IsInvertibleModule X L₀ ∧
       Module.finrank K (cohomologyOverField K 𝔣 (baseChangeTwist 𝔭 L L₀) 0) = 1 ∧
@@ -555,7 +557,7 @@ degree `0` on `X` such that `ℳ = c + p^*c₀ + p^*θ` satisfies
 
 `dim_K H⁰(X_K, ℳ) = 1` and `H¹(X_K, ℳ) = 0`. -/
 theorem exists_invertibleCurveDegreeHom_eq_zero_finrank_cohomologyOverField_eq_one
-    [IsSepClosed k] [IsProper f] [IsCurve k f] [Smooth f]
+    [IsSepClosed k] [AlgebraicGeometry.IsProper f] [IsCurve k f] [AlgebraicGeometry.Smooth f]
     (c : Stacks.Picard.ofScheme 𝔛)
     (hc : invertibleCurveDegreeHom K 𝔣 (topologicalKrullDim_pullback_le_one k K f) c = 0)
     (θ : Stacks.Picard.ofScheme X)
@@ -590,3 +592,4 @@ theorem exists_invertibleCurveDegreeHom_eq_zero_finrank_cohomologyOverField_eq_o
   omega
 
 end AlgebraicGeometry
+end Stacks

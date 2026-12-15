@@ -75,9 +75,10 @@ are forced into the universe of the sheaves of sets.
 * [Stacks Project, Tag 0409](https://stacks.math.columbia.edu/tag/0409)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -115,40 +116,40 @@ noncomputable abbrev forgetRingMap (φ : O₁ ⟶ O₂) :
 `U`.  The two types are the same; naming the identification keeps the statements below typeable
 without unfolding the units subsheaf by hand. -/
 def toUnitsSection (O : Sheaf J CommRingCat.{w}) (U : Cᵒᵖ)
-    (x : (Sheaf.sectionsFunctor J U).obj (unitsOf O)) : (O.obj.obj U)ˣ := x
+    (x : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (unitsOf O)) : (O.obj.obj U)ˣ := x
 
 /-- A section of the underlying sheaf of sets of `O` over `U`, read as a section of `O` over
 `U`.  Again the two types are the same. -/
 def toRingSection (O : Sheaf J CommRingCat.{w}) (U : Cᵒᵖ)
-    (a : (Sheaf.sectionsFunctor J U).obj ((sheafCompose J (forget CommRingCat.{w})).obj O)) :
+    (a : (CategoryTheory.Sheaf.sectionsFunctor J U).obj ((sheafCompose J (forget CommRingCat.{w})).obj O)) :
     O.obj.obj U := a
 
 /-- The inclusion of the units subsheaf takes a section to the value of the corresponding
 unit. -/
 theorem toRingSection_map_unitsιOf (O : Sheaf J CommRingCat.{w}) (U : Cᵒᵖ)
-    (x : (Sheaf.sectionsFunctor J U).obj (unitsOf O)) :
-    toRingSection O U ((Sheaf.sectionsFunctor J U).map (unitsιOf O) x) =
+    (x : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (unitsOf O)) :
+    toRingSection O U ((CategoryTheory.Sheaf.sectionsFunctor J U).map (unitsιOf O) x) =
       ((toUnitsSection O U x : (O.obj.obj U)ˣ) : O.obj.obj U) :=
   rfl
 
 /-- Restriction of sections of the units subsheaf is restriction of the corresponding units. -/
 theorem toUnitsSection_map {O : Sheaf J CommRingCat.{w}} {U V : Cᵒᵖ} (g : U ⟶ V)
-    (x : (Sheaf.sectionsFunctor J U).obj (unitsOf O)) :
+    (x : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (unitsOf O)) :
     (toUnitsSection O V ((unitsOf O).obj.map g x) : O.obj.obj V) =
       (O.obj.map g).hom ((toUnitsSection O U x : (O.obj.obj U)ˣ) : O.obj.obj U) :=
   rfl
 
 /-- A morphism of sheaves of commutative rings acts on sections by its component. -/
 theorem toRingSection_map_forgetRingMap (φ : O₁ ⟶ O₂) (U : Cᵒᵖ)
-    (a : (Sheaf.sectionsFunctor J U).obj ((sheafCompose J (forget CommRingCat.{w})).obj O₁)) :
-    toRingSection O₂ U ((Sheaf.sectionsFunctor J U).map (forgetRingMap φ) a) =
+    (a : (CategoryTheory.Sheaf.sectionsFunctor J U).obj ((sheafCompose J (forget CommRingCat.{w})).obj O₁)) :
+    toRingSection O₂ U ((CategoryTheory.Sheaf.sectionsFunctor J U).map (forgetRingMap φ) a) =
       (φ.hom.app U).hom (toRingSection O₁ U a) :=
   rfl
 
 /-- The map of units subsheaves induced by a morphism of sheaves of commutative rings: a ring
 homomorphism carries an invertible section to an invertible section. -/
 noncomputable def unitsMapOf (φ : O₁ ⟶ O₂) : unitsOf O₁ ⟶ unitsOf O₂ :=
-  Sheaf.unaryOpHom (A := unitsOf O₁) (E := unitsOf O₂)
+  CategoryTheory.Sheaf.unaryOpHom (A := unitsOf O₁) (E := unitsOf O₂)
     (fun U x ↦ Units.map (φ.hom.app U).hom.toMonoidHom (toUnitsSection O₁ U x))
     (fun {U _V} g x ↦ Units.ext
       (NatTrans.naturality_apply φ.hom g
@@ -156,8 +157,8 @@ noncomputable def unitsMapOf (φ : O₁ ⟶ O₂) : unitsOf O₁ ⟶ unitsOf O�
 
 /-- The value of the map of units subsheaves is the image of the value. -/
 theorem toRingSection_map_unitsMapOf (φ : O₁ ⟶ O₂) (U : Cᵒᵖ)
-    (x : (Sheaf.sectionsFunctor J U).obj (unitsOf O₁)) :
-    ((toUnitsSection O₂ U ((Sheaf.sectionsFunctor J U).map (unitsMapOf φ) x) :
+    (x : (CategoryTheory.Sheaf.sectionsFunctor J U).obj (unitsOf O₁)) :
+    ((toUnitsSection O₂ U ((CategoryTheory.Sheaf.sectionsFunctor J U).map (unitsMapOf φ) x) :
         (O₂.obj.obj U)ˣ) : O₂.obj.obj U) =
       (φ.hom.app U).hom ((toUnitsSection O₁ U x : (O₁.obj.obj U)ˣ) : O₁.obj.obj U) :=
   rfl
@@ -165,7 +166,7 @@ theorem toRingSection_map_unitsMapOf (φ : O₁ ⟶ O₂) (U : Cᵒᵖ)
 /-- **The units square commutes.** -/
 theorem unitsMapOf_comp_unitsιOf (φ : O₁ ⟶ O₂) :
     unitsMapOf φ ≫ unitsιOf O₂ = unitsιOf O₁ ≫ forgetRingMap φ :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 /-! ### The criterion at a family of left exact functors to sets -/
 
@@ -214,7 +215,7 @@ and the uniqueness come from injectivity of the two inclusions of units. -/
 theorem isPullback_map_unitsSquare (h : ReflectsUnitsObj P φ) :
     IsPullback (P.map (unitsMapOf φ)) (P.map (unitsιOf O₁)) (P.map (unitsιOf O₂))
       (P.map (forgetRingMap φ)) := by
-  refine Types.isPullback_of_existsUnique _ _ _ _ (map_unitsMapOf_comp_map_unitsιOf P φ)
+  refine CategoryTheory.Limits.Types.isPullback_of_existsUnique _ _ _ _ (map_unitsMapOf_comp_map_unitsιOf P φ)
     fun v a hva ↦ ?_
   obtain ⟨u, hu⟩ := h a ⟨v, hva⟩
   refine ⟨u, ⟨injective_map_unitsιOf P O₂ ?_, hu⟩,
@@ -228,7 +229,7 @@ theorem reflectsUnitsObj_of_isPullback
     (hsq : IsPullback (unitsMapOf φ) (unitsιOf O₁) (unitsιOf O₂) (forgetRingMap φ)) :
     ReflectsUnitsObj P φ := by
   intro a ⟨v, hv⟩
-  obtain ⟨u, hu, -⟩ := Types.existsUnique_of_isPullback (hsq.map P) hv
+  obtain ⟨u, hu, -⟩ := CategoryTheory.Limits.Types.existsUnique_of_isPullback (hsq.map P) hv
   exact ⟨u, hu.2⟩
 
 omit [PreservesFiniteLimits P] in
@@ -287,3 +288,4 @@ theorem isPullback_unitsSquare_of_family (φ : O₁ ⟶ O₂) {ι : Type*}
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

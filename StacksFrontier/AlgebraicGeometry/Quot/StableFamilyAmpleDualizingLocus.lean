@@ -33,13 +33,15 @@ the proof is the one given there, with the fibrewise step read off
 * [Stacks Project, Tag 0D3D](https://stacks.math.columbia.edu/tag/0D3D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CurveFamily
 
@@ -94,19 +96,19 @@ theorem hasNoRationalTailNoRationalBridge_iff_exists_isRelativelyAmple_of_openAm
         ∃ l : (schemeSpace K).obj ⟶ W.toFunctor, l ≫ W.ι = (schemeSpaceMap r).hom) := by
     intro V v q h
     let : ((BigFppfOver.toScheme B integerBase hZ).obj V).Over
-        (Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField s))) :=
+        (AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField s))) :=
       ⟨X.fibreMap B hZ s v⟩
-    have : IsProper (((BigFppfOver.toScheme B integerBase hZ).obj V) ↘
-        Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField s))) :=
+    have : AlgebraicGeometry.IsProper (((BigFppfOver.toScheme B integerBase hZ).obj V) ↘
+        AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField s))) :=
       h.isProper
     obtain ⟨hnod, hdim, hbij⟩ := hpre X hX s V v q h
     have : IsIso (X.fibreMap B hZ s v).appTop :=
       (ConcreteCategory.isIso_iff_bijective _).2 hbij
-    have : IsIso ((Scheme.ΓSpecIso (.of (((BigFppfOver.toScheme B integerBase hZ).obj
+    have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (((BigFppfOver.toScheme B integerBase hZ).obj
         X.base).residueField s))).inv ≫ (((BigFppfOver.toScheme B integerBase hZ).obj V) ↘
-          Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj
+          AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj
             X.base).residueField s))).appTop) :=
-      inferInstanceAs (IsIso ((Scheme.ΓSpecIso _).inv ≫ (X.fibreMap B hZ s v).appTop))
+      inferInstanceAs (IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso _).inv ≫ (X.fibreMap B hZ s v).appTop))
     have hgV : 2 ≤ genus (X.fibreMap B hZ s v) := hgen s V v q h ▸ hg
     have hsq : IsPullback (ObjectProperty.homMk q : schemeSpace V ⟶ X.total) (schemeSpaceMap v)
         X.toBase (schemeSpaceMap r) :=
@@ -128,17 +130,17 @@ theorem hasNoRationalTailNoRationalBridge_iff_exists_isRelativelyAmple_of_openAm
     rw [yonedaEquiv_yoneda_map]
     exact Space.mem_iff_of_isOpenSubspace B integerBase hZ X.base W hW x
   have hr : ∀ y, ((BigFppfOver.toScheme B integerBase hZ).map r) y = s := fun y =>
-    Scheme.fromSpecResidueField_apply _ _
+    AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _
   have hι : ∀ (U : ((BigFppfOver.toScheme B integerBase hZ).obj X.base).Opens) y,
       ((BigFppfOver.toScheme B integerBase hZ).map (Space.openSubHom X.base U)) y ∈ U := by
     intro U y
     rw [Space.toScheme_map_openSubHom]
     have hy := Set.mem_range_self (f := U.ι) y
-    rwa [Scheme.Opens.range_ι] at hy
+    rwa [AlgebraicGeometry.Scheme.Opens.range_ι] at hy
   constructor
   · rintro ⟨V, v, q, h, hno⟩
     obtain ⟨y⟩ : Nonempty ((BigFppfOver.toScheme B integerBase hZ).obj K) :=
-      inferInstanceAs (Nonempty (Spec _))
+      inferInstanceAs (Nonempty (AlgebraicGeometry.Spec _))
     have hs := (hmem r).1 ((hfib v q h).1 hno) y
     rw [hr] at hs
     exact ⟨Space.opensOfOpenSubspace B integerBase hZ X.base W hW, hs, fun X₁ p₁ f₁ hsq =>
@@ -169,3 +171,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

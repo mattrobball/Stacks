@@ -169,7 +169,7 @@ Three spellings have to be kept apart, and each one is forced on a different inp
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.IdealSheafRestrict
 
 universe u

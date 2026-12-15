@@ -95,7 +95,7 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.RingedSite
 
-variable (X : RingedSite.{u, v, w})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w})
   [∀ V : X.C, HasSheafify (X.J.over V) AddCommGrpCat.{w}]
   [∀ V : X.C, (X.J.over V).WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasSheafify X.J AddCommGrpCat.{w}]
@@ -106,40 +106,40 @@ omit [∀ V : X.C, HasSheafify (X.J.over V) AddCommGrpCat.{w}]
 /-- **The structure sheaf in degree zero is a strictly perfect complex.** Its term in degree zero
 is the structure sheaf, free of rank one; every other term is a zero object, free of rank
 zero. -/
-theorem isStrictlyPerfect_structureSheafComplex :
-    IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (structureSheafComplex X) where
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isStrictlyPerfect_structureSheafComplex :
+    Stacks.IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X) where
   bounded := (Set.finite_singleton (0 : ℤ)).subset (fun i hi => by
     by_contra hne
     exact hi (HomologicalComplex.isZero_single_obj_X _ 0 _ i (by simpa using hne)))
   termDirectSummand i := by
     by_cases h : i = 0
     · subst h
-      exact IsDirectSummandOfFiniteFree.of_iso _
+      exact Stacks.IsDirectSummandOfFiniteFree.of_iso _
         (HomologicalComplex.singleObjXIsoOfEq (ComplexShape.up ℤ) 0 _ 0 rfl)
         (Stacks.SheafOfModules.isDirectSummandOfFiniteFree_unit _)
-    · exact (isDirectSummandOfFiniteFree_iff_free _ _).mpr
+    · exact (Stacks.isDirectSummandOfFiniteFree_iff_free _ _).mpr
         ⟨0, 0, 0, (HomologicalComplex.isZero_single_obj_X _ 0 _ i h).eq_of_src _ _⟩
 
 /-- **The restriction of the structure sheaf complex to a slice is strictly perfect**: restriction
 is exact and carries the structure sheaf to the structure sheaf of the slice. -/
-theorem isStrictlyPerfect_restrictComplex_structureSheafComplex (V : X.C) :
-    IsStrictlyPerfect ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over V)
-      (X.restrictComplex (structureSheafComplex X) V) :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isStrictlyPerfect_restrictComplex_structureSheafComplex (V : X.C) :
+    Stacks.IsStrictlyPerfect ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over V)
+      (X.restrictComplex (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X) V) :=
   have : PreservesFiniteColimits
       (SheafOfModules.overFunctor.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) V) :=
     Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteColimits V
   Stacks.SheafOfModules.isStrictlyPerfect_mapHomologicalComplex _
     (Stacks.SheafOfModules.overFunctorUnitIso (Stacks.SheafOfModules.Tensor.ringSheaf X.O) V)
-    (isStrictlyPerfect_structureSheafComplex X)
+    (Stacks.AlgebraicGeometry.RingedSite.isStrictlyPerfect_structureSheafComplex X)
 
 /-- **Stacks 08G5 is satisfied by the structure sheaf in degree zero.** The complex `O[0]` is a
 perfect complex: its restriction to every object of the site is strictly perfect, so the maximal
 sieve of each object carries the local models the definition asks for. -/
-theorem isPerfectComplex_structureSheafComplex :
-    X.IsPerfectComplex (structureSheafComplex X) :=
-  InvertibleDerived.isPerfectComplex_of_strictlyPerfectSieve (structureSheafComplex X)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isPerfectComplex_structureSheafComplex :
+    X.IsPerfectComplex (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X) :=
+  Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.isPerfectComplex_of_strictlyPerfectSieve (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X)
     (fun U => X.J.superset_covering
-      (fun W _ _ => isStrictlyPerfect_restrictComplex_structureSheafComplex X W)
+      (fun W _ _ => Stacks.AlgebraicGeometry.RingedSite.isStrictlyPerfect_restrictComplex_structureSheafComplex X W)
       (X.J.top_mem U))
 
 section Derived
@@ -150,24 +150,24 @@ variable [HasDerivedCategory.{d} (SheafOfModules.{w} (Stacks.SheafOfModules.Tens
 
 /-- **The structure sheaf in degree zero is a perfect object of `D(O)`.** It is represented by the
 perfect complex `O[0]`, on the nose. -/
-theorem isPerfect_derivedStructureSheaf : X.IsPerfect (derivedStructureSheaf X) :=
-  ⟨structureSheafComplex X, isPerfectComplex_structureSheafComplex X, ⟨Iso.refl _⟩⟩
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isPerfect_derivedStructureSheaf : X.IsPerfect (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheaf X) :=
+  ⟨Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X, Stacks.AlgebraicGeometry.RingedSite.isPerfectComplex_structureSheafComplex X, ⟨Iso.refl _⟩⟩
 
 omit [∀ V : X.C, HasSheafify (X.J.over V) AddCommGrpCat.{w}]
   [∀ V : X.C, (X.J.over V).WEqualsLocallyBijective AddCommGrpCat.{w}] in
 /-- **The structure sheaf in degree zero is not a zero object of `D(O)`**, as soon as the
 structure sheaf is not a zero module. Its degree-zero cohomology is the structure sheaf, and a
 cohomology functor carries a zero object to a zero object. -/
-theorem not_isZero_derivedStructureSheaf
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.not_isZero_derivedStructureSheaf
     (h : ¬ IsZero (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
-    ¬ IsZero (derivedStructureSheaf X) := by
+    ¬ IsZero (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheaf X) := by
   intro hz
   refine h (IsZero.of_iso (Functor.map_isZero
     (DerivedCategory.homologyFunctor
       (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) 0) hz) ?_)
   exact ((DerivedCategory.homologyFunctorFactors
       (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) 0).app
-    (structureSheafComplex X) ≪≫
+    (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X) ≪≫
       HomologicalComplex.singleObjHomologySelfIso (ComplexShape.up ℤ) 0 _).symm
 
 end Derived

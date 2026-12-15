@@ -43,6 +43,7 @@ identification is checked to be an `R`-algebra map by testing it against both pr
 * [Stacks Project, Tag 00IT](https://stacks.math.columbia.edu/tag/00IT)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -50,30 +51,31 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private lemma appLE_comp_eqToHom
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens)
     {V W : X.Opens} (hV : V ≤ f ⁻¹ᵁ U) (hW : W ≤ f ⁻¹ᵁ U)
     (e : V = W) :
     f.appLE U V hV ≫ eqToHom (congrArg (fun V ↦ Γ(X, V)) e) = f.appLE U W hW := by
   subst W
   simp
 
-private lemma preimage_le_preimage_of_comp {X Y S : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ S}
+private lemma preimage_le_preimage_of_comp {X Y S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ S}
     {h : X ⟶ S} (e : f ≫ g = h) {U : S.Opens} {V : Y.Opens} (hV : V ≤ g ⁻¹ᵁ U) :
     f ⁻¹ᵁ V ≤ h ⁻¹ᵁ U := by
   subst e
   exact fun _ hx ↦ hV hx
 
-private lemma appLE_hom_comp_appLE_hom {X Y S : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ S}
+private lemma appLE_hom_comp_appLE_hom {X Y S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ S}
     {h : X ⟶ S} (e : f ≫ g = h) {U : S.Opens} {V : Y.Opens} {W : X.Opens}
     (hV : V ≤ g ⁻¹ᵁ U) (hW : W ≤ f ⁻¹ᵁ V) (hW' : W ≤ h ⁻¹ᵁ U) :
     (f.appLE V W hW).hom.comp (g.appLE U V hV).hom = (h.appLE U W hW').hom := by
   subst e
   change (g.appLE U V hV ≫ f.appLE V W hW).hom = _
-  rw [Scheme.Hom.appLE_comp_appLE]
+  rw [AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE]
 
-private lemma appLE_hom_comp_appLE_eqToHom_hom {X Y S : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ S}
+private lemma appLE_hom_comp_appLE_eqToHom_hom {X Y S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ S}
     {h : X ⟶ S} (e : f ≫ g = h) {U : S.Opens} {V : Y.Opens} {W : X.Opens}
     (hW : f ⁻¹ᵁ V = W) (hV : V ≤ g ⁻¹ᵁ U) (hW' : W ≤ h ⁻¹ᵁ U) :
     (f.appLE V (f ⁻¹ᵁ V) le_rfl ≫ eqToHom (congrArg (fun W : X.Opens ↦ Γ(X, W)) hW)).hom.comp
@@ -152,18 +154,18 @@ pushout `Y ⨿_Z X` of [Stacks Project, Tag 0E25] is locally of finite type over
 @[stacks 0E27]
 instance pushoutToBase_locallyOfFiniteType
     (s : PushoutAlongClosedImmersionAndIntegralSituation.{u})
-    [IsLocallyNoetherian s.S]
-    [LocallyOfFiniteType s.pX]
-    [LocallyOfFiniteType s.pY]
-    [LocallyOfFiniteType s.pZ] :
-    LocallyOfFiniteType (pushoutToBase s) := by
+    [AlgebraicGeometry.IsLocallyNoetherian s.S]
+    [AlgebraicGeometry.LocallyOfFiniteType s.pX]
+    [AlgebraicGeometry.LocallyOfFiniteType s.pY]
+    [AlgebraicGeometry.LocallyOfFiniteType s.pZ] :
+    AlgebraicGeometry.LocallyOfFiniteType (pushoutToBase s) := by
   refine ⟨?_⟩
   intro U hU V hV hVU
   let Vx := pushoutInl s ⁻¹ᵁ V
   let Vy := pushoutInr s ⁻¹ᵁ V
   let Vz := s.j ⁻¹ᵁ Vy
-  have hVx : IsAffineOpen Vx := hV.preimage (pushoutInl s)
-  have hVy : IsAffineOpen Vy := hV.preimage (pushoutInr s)
+  have hVx : AlgebraicGeometry.IsAffineOpen Vx := hV.preimage (pushoutInl s)
+  have hVy : AlgebraicGeometry.IsAffineOpen Vy := hV.preimage (pushoutInr s)
   have he : s.i ⁻¹ᵁ Vx = Vz := by
     dsimp [Vz, Vx, Vy]
     exact congrArg (fun f : s.Z ⟶ pushoutScheme s ↦ f ⁻¹ᵁ V)
@@ -173,30 +175,31 @@ instance pushoutToBase_locallyOfFiniteType
   have hXbase : Vx ≤ s.pX ⁻¹ᵁ U := preimage_le_preimage_of_comp hcompX hVU
   have hYbase : Vy ≤ s.pY ⁻¹ᵁ U := preimage_le_preimage_of_comp hcompY hVU
   have hZbase : Vz ≤ s.pZ ⁻¹ᵁ U := preimage_le_preimage_of_comp s.j_over hYbase
-  have : IsNoetherianRing Γ(s.S, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+  have : IsNoetherianRing Γ(s.S, U) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   have hsurj : Function.Surjective (s.i.appLE Vx (s.i ⁻¹ᵁ Vx) le_rfl ≫
       eqToHom (congrArg (fun W : s.Z.Opens ↦ Γ(s.Z, W)) he)).hom := by
     rw [CommRingCat.hom_comp, RingHom.coe_comp]
     apply Function.Surjective.comp
     · exact (ConcreteCategory.bijective_of_isIso
         (eqToHom (congrArg (fun W : s.Z.Opens ↦ Γ(s.Z, W)) he))).2
-    · simpa [Scheme.Hom.app_eq_appLE] using s.i.app_surjective Vx hVx
+    · simpa [AlgebraicGeometry.Scheme.Hom.app_eq_appLE] using s.i.app_surjective Vx hVx
   have hPB : IsPullback (CommRingCat.ofHom ((pushoutInl s).appLE V Vx le_rfl).hom)
       (CommRingCat.ofHom ((pushoutInr s).appLE V Vy le_rfl).hom)
       (CommRingCat.ofHom (s.i.appLE Vx (s.i ⁻¹ᵁ Vx) le_rfl ≫
         eqToHom (congrArg (fun W : s.Z.Opens ↦ Γ(s.Z, W)) he)).hom)
       (CommRingCat.ofHom (s.j.appLE Vy Vz le_rfl).hom) := by
-    simpa [Vx, Vy, Vz, Scheme.Hom.app_eq_appLE] using (pushoutStructureSheaf_isPullback s V).flip
+    simpa [Vx, Vy, Vz, AlgebraicGeometry.Scheme.Hom.app_eq_appLE] using (pushoutStructureSheaf_isPullback s V).flip
   exact finiteType_of_isPullback_of_comp hPB
     (appLE_hom_comp_appLE_eqToHom_hom s.i_over he hXbase hZbase)
     (appLE_hom_comp_appLE_hom s.j_over hYbase le_rfl hZbase)
     (appLE_hom_comp_appLE_hom hcompX hVU le_rfl hXbase)
     (appLE_hom_comp_appLE_hom hcompY hVU le_rfl hYbase)
-    (LocallyOfFiniteType.finiteType_appLE s.pX hU hVx hXbase)
-    (LocallyOfFiniteType.finiteType_appLE s.pY hU hVy hYbase)
-    (LocallyOfFiniteType.finiteType_appLE s.pZ hU (hVy.preimage s.j) hZbase) hsurj
-    (by simpa [Scheme.Hom.app_eq_appLE] using IsIntegralHom.isIntegral_app s.j Vy hVy)
+    (AlgebraicGeometry.LocallyOfFiniteType.finiteType_appLE s.pX hU hVx hXbase)
+    (AlgebraicGeometry.LocallyOfFiniteType.finiteType_appLE s.pY hU hVy hYbase)
+    (AlgebraicGeometry.LocallyOfFiniteType.finiteType_appLE s.pZ hU (hVy.preimage s.j) hZbase) hsurj
+    (by simpa [AlgebraicGeometry.Scheme.Hom.app_eq_appLE] using AlgebraicGeometry.IsIntegralHom.isIntegral_app s.j Vy hVy)
 
 end AlgebraicGeometry
 
 end
+end Stacks

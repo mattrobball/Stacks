@@ -114,8 +114,8 @@ theorem isFiniteLocallyFreeOfRank_X₂_of_shortExact {P : Scheme.{u}} (Z : Short
   have := h3
   choose U hxU m hm using fun x : P =>
     Stacks.ProjectiveBundleSplitting.exists_isFiniteLocallyFreeOfRank_restrict Z.X₂ h2 x
-  refine (Scheme.Modules.isFiniteLocallyFreeOfRank_iff Z.X₂ (r₁ + r₃)).mp ?_
-  refine Scheme.Modules.isFiniteLocallyFreeOfRank_of_iSup_eq_top U ?_ fun x => ?_
+  refine (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff Z.X₂ (r₁ + r₃)).mp ?_
+  refine AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_of_iSup_eq_top U ?_ fun x => ?_
   · exact eq_top_iff.mpr fun y _ => TopologicalSpace.Opens.mem_iSup.mpr ⟨y, hxU y⟩
   · have hmx : m x = r₁ + r₃ := by
       have hZU : (Z.map (Scheme.Modules.pullback (U x).ι)).ShortExact :=
@@ -132,7 +132,7 @@ theorem isFiniteLocallyFreeOfRank_X₂_of_shortExact {P : Scheme.{u}} (Z : Short
           ((Scheme.Modules.restrictFunctorIsoPullback (U x).ι).app Z.X₂) (hm x)
       exact AlgebraicGeometry.SheafOfModules.rank_add_of_shortExact
         (Z.map (Scheme.Modules.pullback (U x).ι)) hZU r₁ (m x) r₃ ⟨x, hxU x⟩
-    exact (Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ _).mpr (hmx ▸ hm x)
+    exact (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ _).mpr (hmx ▸ hm x)
 
 /-! ### Duality on a pullback, and the dual of a short exact sequence -/
 
@@ -148,7 +148,7 @@ def pullbackDualDualIso {Y P : Scheme.{u}} (q : P ⟶ Y) (M : Y.Modules)
       dualSheaf ((Scheme.Modules.pullback q).obj (dualSheaf M)) :=
   haveI : IsIso (toDoubleDual ((Scheme.Modules.pullback q).obj M)) :=
     Stacks.FundamentalGroup.ExtendedEtale.isReflexive_of_isFiniteLocallyFree' _
-      ((Scheme.Modules.isFiniteLocallyFree_iff _).mpr hMP)
+      ((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff _).mpr hMP)
   asIso (toDoubleDual _) ≪≫
     dualSheafIsoOfIso (Stacks.FundamentalGroup.pullbackDualSheafIso q M hM)
 
@@ -262,7 +262,7 @@ theorem exists_splitInvertibleSub_of_bundleDatum {C : Type w} [Category.{v₁} C
   have hEd := isFiniteLocallyFreeOfRank_dualSheaf T.X₁ (r + 1 + 1) hE
   have hFd := isFiniteLocallyFreeOfRank_dualSheaf T.X₂ b hF
   have hGd := isFiniteLocallyFreeOfRank_dualSheaf T.X₃ c hG
-  have hA3 := isFiniteLocallyFreeOfRank_pullback (S.map D.proj) (dualSheaf T.X₃) c
+  have hA3 := AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback (S.map D.proj) (dualSheaf T.X₃) c
   have hA1fl := (AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback (S.map D.proj)
     (dualSheaf T.X₁) (r + 1 + 1)).isFiniteLocallyFree
   have hA2fl := (AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback (S.map D.proj)
@@ -279,7 +279,7 @@ theorem exists_splitInvertibleSub_of_bundleDatum {C : Type w} [Category.{v₁} C
   obtain ⟨hzz, hTdp⟩ := exists_shortExact_pullback_dualSheaf (S.map D.proj) T hT
     hE.isFiniteLocallyFree hF.isFiniteLocallyFree hG.isFiniteLocallyFree
   have : Epi ((Scheme.Modules.pullback (S.map D.proj)).map (dualMap T.f)) := hTdp.epi_g
-  have hker := shortExact_kernelComp hzz hTdp D.quot
+  have hker := CategoryTheory.shortExact_kernelComp hzz hTdp D.quot
   have hKfl := Stacks.ProjectiveBundleSplitting.isFiniteLocallyFree_kernel_of_epi_isInvertible
     ((Scheme.Modules.pullback (S.map D.proj)).map (dualMap T.f) ≫ D.quot) inferInstance hA2fl
     D.twist_isInvertible
@@ -297,9 +297,9 @@ theorem exists_splitInvertibleSub_of_bundleDatum {C : Type w} [Category.{v₁} C
     ((Scheme.Modules.pullback (S.map D.proj)).map (dualMap T.f) ≫ D.quot)
     (kernel.condition _) inferInstance inferInstance (ShortComplex.exact_kernel _) hKfl hA2fl
     htwfl κ₂
-  obtain ⟨wQ, hseqQ⟩ := exists_shortExact_dualSheaf_outer (kernelCompSub hzz D.quot)
-    (kernelCompQuot ((Scheme.Modules.pullback (S.map D.proj)).map (dualMap T.f)) D.quot)
-    (kernelCompSub_comp_kernelCompQuot hzz D.quot) hker.mono_f hker.epi_g hker.exact
+  obtain ⟨wQ, hseqQ⟩ := exists_shortExact_dualSheaf_outer (CategoryTheory.kernelCompSub hzz D.quot)
+    (CategoryTheory.kernelCompQuot ((Scheme.Modules.pullback (S.map D.proj)).map (dualMap T.f)) D.quot)
+    (CategoryTheory.kernelCompSub_comp_kernelCompQuot hzz D.quot) hker.mono_f hker.epi_g hker.exact
     hA3.isFiniteLocallyFree hKfl hKQ.isFiniteLocallyFree (dualSheafIsoOfIso eSub) κ₃.symm
   exact ⟨dualSheaf D.twist, dualSheaf D.sub,
     dualSheaf (kernel ((Scheme.Modules.pullback (S.map D.proj)).map (dualMap T.f) ≫ D.quot)),

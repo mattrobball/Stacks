@@ -46,9 +46,10 @@ presheaf of rings `Z`, whose sheafification is the constant sheaf of rings `Z`: 
 * [Stacks Project, Tag 0D9E](https://stacks.math.columbia.edu/tag/0D9E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Simplicial
 
 universe u
@@ -88,3 +89,4 @@ def moduleEquivalenceInverseComponentIntegerSheafIso :
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

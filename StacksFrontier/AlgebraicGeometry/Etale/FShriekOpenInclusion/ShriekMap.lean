@@ -35,13 +35,15 @@ extended section is the image of the support of the original one.
 * [Stacks Project, Tag 0F53](https://stacks.math.columbia.edu/tag/0F53)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- A monomorphism of abelian sheaves is injective on sections. -/
 private theorem sheaf_hom_app_injective_of_mono {C : Type*} [Category C]
@@ -54,7 +56,7 @@ private theorem sheaf_hom_app_injective_of_mono {C : Type*} [Category C]
 of the base-change adjunction. -/
 private theorem openRestrictionIso_restrict_eq_unit
     (B : BigEtaleSite.{u}) {X' X : B.Scheme} (j : X' ⟶ X)
-    [IsOpenImmersion (B.inclusion.map j)]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v})
     (W : SmallEtale B X.obj X.property) (s : F.obj.obj (op W)) :
     (((openRestrictionIso B j).app F).hom.hom.app (op ((smallEtaleBaseChange B j).obj W)))
@@ -67,18 +69,18 @@ private theorem openRestrictionIso_restrict_eq_unit
 private noncomputable def openInclusionShriekSection
     (B : BigEtaleSite.{u}) {X' X Y : B.Scheme}
     (j : X' ⟶ X) (f : X ⟶ Y)
-    [IsOpenImmersion (B.inclusion.map j)]
-    [IsSeparated (B.inclusion.map f)]
-    [LocallyOfFiniteType (B.inclusion.map f)]
-    [LocallyOfFiniteType (B.inclusion.map (j ≫ f))]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (j ≫ f))]
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v})
     (V : SmallEtale B Y.obj Y.property)
     (a : ((SmallEtale.fShriekSubsheaf B (j ≫ f)
       (((smallEtaleBaseChange B j).sheafPullback AddCommGrpCat.{v}
         (SmallEtale.topology B X.obj X.property)
         (SmallEtale.topology B X'.obj X'.property)).obj F)).val.obj.left.obj.obj (op V))) :
-    letI : LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
-      change LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
+    letI : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
+      change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
       infer_instance
     let F' := ((smallEtaleBaseChange B j).sheafPullback AddCommGrpCat.{v}
       (SmallEtale.topology B X.obj X.property)
@@ -105,8 +107,8 @@ private noncomputable def openInclusionShriekSection
         (B.inclusion.map (pullback.fst W.obj.hom j)).base ''
           SmallEtale.supportSection B X'.obj X'.property F' W' s'W} := by
   classical
-  letI : LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
-    change LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
+  letI : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
     infer_instance
   let F' := ((smallEtaleBaseChange B j).sheafPullback AddCommGrpCat.{v}
     (SmallEtale.topology B X.obj X.property)
@@ -129,10 +131,10 @@ private noncomputable def openInclusionShriekSection
 private theorem openInclusionShriekSection_zero
     (B : BigEtaleSite.{u}) {X' X Y : B.Scheme}
     (j : X' ⟶ X) (f : X ⟶ Y)
-    [IsOpenImmersion (B.inclusion.map j)]
-    [IsSeparated (B.inclusion.map f)]
-    [LocallyOfFiniteType (B.inclusion.map f)]
-    [LocallyOfFiniteType (B.inclusion.map (j ≫ f))]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (j ≫ f))]
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v})
     (V : SmallEtale B Y.obj Y.property) :
     let F' := ((smallEtaleBaseChange B j).sheafPullback AddCommGrpCat.{v}
@@ -172,7 +174,7 @@ private theorem openInclusionShriekSection_zero
         (SmallEtale.topology B X'.obj X'.property)).unit.app F).hom.app (op W) s = 0 := by
     rw [← hunit, hmap0]
     rfl
-  let : IsOpenImmersion ((SmallEtale.toScheme B X.obj X.property).map φ) :=
+  let : AlgebraicGeometry.IsOpenImmersion ((SmallEtale.toScheme B X.obj X.property).map φ) :=
     openBaseChangeMap_isOpenImmersion B j W
   have hrestr0 : F.obj.map φ.op s = 0 := by
     have hinj : Function.Injective
@@ -194,18 +196,18 @@ private theorem openInclusionShriekSection_zero
 private theorem openInclusionShriekSection_add
     (B : BigEtaleSite.{u}) {X' X Y : B.Scheme}
     (j : X' ⟶ X) (f : X ⟶ Y)
-    [IsOpenImmersion (B.inclusion.map j)]
-    [IsSeparated (B.inclusion.map f)]
-    [LocallyOfFiniteType (B.inclusion.map f)]
-    [LocallyOfFiniteType (B.inclusion.map (j ≫ f))]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (j ≫ f))]
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v})
     (V : SmallEtale B Y.obj Y.property)
     (a b : (SmallEtale.fShriekSubsheaf B (j ≫ f)
       (((smallEtaleBaseChange B j).sheafPullback AddCommGrpCat.{v}
         (SmallEtale.topology B X.obj X.property)
         (SmallEtale.topology B X'.obj X'.property)).obj F)).val.obj.left.obj.obj (op V)) :
-    letI : LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
-      change LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
+    letI : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
+      change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
       infer_instance
     let F' := ((smallEtaleBaseChange B j).sheafPullback AddCommGrpCat.{v}
       (SmallEtale.topology B X.obj X.property)
@@ -216,8 +218,8 @@ private theorem openInclusionShriekSection_add
       (openInclusionShriekSection B j f F V a).val +
         (openInclusionShriekSection B j f F V b).val := by
   classical
-  let : LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
-    change LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
+  let : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
     infer_instance
   let F' := ((smallEtaleBaseChange B j).sheafPullback AddCommGrpCat.{v}
     (SmallEtale.topology B X.obj X.property)
@@ -236,7 +238,7 @@ private theorem openInclusionShriekSection_add
   let sa := (G.arrow.hom.app (op V)).hom ea.val
   let sb := (G.arrow.hom.app (op V)).hom eb.val
   let sab := (G.arrow.hom.app (op V)).hom eab.val
-  have : IsOpenImmersion ((SmallEtale.toScheme B X.obj X.property).map φ) :=
+  have : AlgebraicGeometry.IsOpenImmersion ((SmallEtale.toScheme B X.obj X.property).map φ) :=
     openBaseChangeMap_isOpenImmersion B j W
   have hsupport (c : G'.obj.left.obj.obj (op V)) :
       SmallEtale.supportSection B X.obj X.property F W
@@ -291,12 +293,12 @@ private theorem openInclusionShriekSection_add
 private noncomputable def openInclusionShriekMapConstruction
     (B : BigEtaleSite.{u}) {X' X Y : B.Scheme}
     (j : X' ⟶ X) (f : X ⟶ Y)
-    [IsOpenImmersion (B.inclusion.map j)]
-    [IsSeparated (B.inclusion.map f)]
-    [LocallyOfFiniteType (B.inclusion.map f)]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v}) :
-    letI : LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
-      change LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
+    letI : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
+      change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
       infer_instance
     let F' := ((smallEtaleBaseChange B j).sheafPullback AddCommGrpCat.{v}
       (SmallEtale.topology B X.obj X.property)
@@ -320,8 +322,8 @@ private noncomputable def openInclusionShriekMapConstruction
             SmallEtale.supportSection B X'.obj X'.property F'
               ((smallEtaleBaseChange B j).obj W) s'W)} := by
   classical
-  letI : LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
-    change LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
+  letI : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
     infer_instance
   let F' := ((smallEtaleBaseChange B j).sheafPullback AddCommGrpCat.{v}
     (SmallEtale.topology B X.obj X.property)
@@ -373,8 +375,8 @@ private noncomputable def openInclusionShriekMapConstruction
       have hpoint (x : T.obj Wsmall) :
           (B.inclusion.map Wlarge.obj.hom).base ((T.map gW).base x) =
             (B.inclusion.map Wsmall.obj.hom).base x := by
-        have h := congrArg (fun q : Scheme.Hom _ _ => q.base x) hcomm
-        rw [Scheme.Hom.comp_base, TopCat.coe_comp] at h
+        have h := congrArg (fun q : AlgebraicGeometry.Scheme.Hom _ _ => q.base x) hcomm
+        rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp] at h
         exact h
       have hSupportRestr :
           SmallEtale.supportSection B X.obj X.property F Wsmall sRestr ⊆
@@ -477,7 +479,7 @@ private noncomputable def openInclusionShriekMapConstruction
           (AddCommGrpCat.mono_iff_injective _).mp inferInstance
         exact hinj ((openRestrictionIso_restrict_eq_unit B j F Wsmall sSmall).trans
           (hUnits.trans (openRestrictionIso_restrict_eq_unit B j F Wsmall sRestr).symm))
-      let : IsOpenImmersion (T.map φSmall) :=
+      let : AlgebraicGeometry.IsOpenImmersion (T.map φSmall) :=
         openBaseChangeMap_isOpenImmersion B j Wsmall
       let Usmall' := (postcompose B j).obj ((smallEtaleBaseChange B j).obj Wsmall)
       exact section_eq_of_restrict_eq B X.obj X.property F Wsmall
@@ -524,12 +526,12 @@ subscheme, with its sectionwise extension-by-zero characterization. -/
 public noncomputable def openInclusionShriekMap
     (B : BigEtaleSite.{u}) {X' X Y : B.Scheme}
     (j : X' ⟶ X) (f : X ⟶ Y)
-    [IsOpenImmersion (B.inclusion.map j)]
-    [IsSeparated (B.inclusion.map f)]
-    [LocallyOfFiniteType (B.inclusion.map f)]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v}) :
-    letI : LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
-      change LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
+    letI : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (j ≫ f)) := by
+      change AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map j ≫ B.inclusion.map f)
       infer_instance
     let F' := ((smallEtaleBaseChange B j).sheafPullback AddCommGrpCat.{v}
       (SmallEtale.topology B X.obj X.property)
@@ -559,14 +561,15 @@ end AlgebraicGeometry.SmallEtale
 end
 
 @[expose] public noncomputable section
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 universe u v
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- Post-composition with an open immersion `j : X' ⟶ X`, as a functor from the small étale
 site of `X'` to the small étale site of `X`. -/
 private noncomputable def postcomposeOpen (B : BigEtaleSite.{u}) {X' X : B.Scheme} (j : X' ⟶ X)
-    [IsOpenImmersion (B.inclusion.map j)] :
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] :
     SmallEtale B X'.obj X'.property ⥤ SmallEtale B X.obj X.property :=
   smallEtalePostcompose B X.obj X.property (openSiteObject B j)
 
@@ -574,14 +577,16 @@ end AlgebraicGeometry.SmallEtale
 end
 
 @[expose] public noncomputable section
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 universe u v
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 private theorem postcomposeOpen_incl (B : BigEtaleSite.{u}) {X' X : B.Scheme} (j : X' ⟶ X)
-    [IsOpenImmersion (B.inclusion.map j)] :
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] :
     postcomposeOpen B j ⋙ SmallEtale.inclusion B X.obj X.property =
       SmallEtale.inclusion B X'.obj X'.property ⋙ Over.map j := rfl
 
 end AlgebraicGeometry.SmallEtale
 end
+end Stacks

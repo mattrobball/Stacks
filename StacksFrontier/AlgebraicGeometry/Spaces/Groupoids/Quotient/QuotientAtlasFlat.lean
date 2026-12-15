@@ -95,17 +95,19 @@ stability of local finite presentation is already an instance where it is proved
 * [Stacks Project, Tag 06FH](https://stacks.math.columbia.edu/tag/06FH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack.QuotientAtlas
+open scoped _root_.AlgebraicGeometry
 
 universe u t
 
 section Properties
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
 
 /-- **Stacks 041W** at the fppf precoverage: flatness of morphisms of algebraic spaces over `S`
 is local at the target for the fppf topology, the form in which the relative properties of
@@ -125,7 +127,7 @@ end Properties
 
 section Surjectivity
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-- A morphism of presheaves on the big fppf site of `S` is surjective on points as soon as every
 field-valued point of the target is the image of a section of the source over the same test
@@ -185,7 +187,7 @@ end Surjectivity
 
 section Presentation
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- **The data of Stacks 04M9 for the canonical projection `π : S_U ⟶ [U/R]` of Stacks 044R**,
@@ -200,15 +202,15 @@ structure Presentation (G : GroupoidInAlgebraicSpaces C S hS B) where
   /-- The projection `π` is representable by algebraic spaces. -/
   representable : IsRepresentableByAlgebraicSpaces C S hS (quotientStackProjectionHom G).hom
   /-- A 2-commutative square of `π` with itself. -/
-  square : Bicategory.TwoCommSq (quotientStackProjectionHom G) (quotientStackProjectionHom G)
+  square : CategoryTheory.Bicategory.TwoCommSq (quotientStackProjectionHom G) (quotientStackProjectionHom G)
   /-- It is a 2-fibre product. -/
-  isTwoFibreProduct : Bicategory.IsTwoFibreProduct square
+  isTwoFibreProduct : CategoryTheory.Bicategory.IsTwoFibreProduct square
   /-- Its first leg is representable by algebraic spaces. -/
   fstRepresentable : IsRepresentableByAlgebraicSpaces C S hS square.fst.hom
   /-- A category fibred in groupoids representable by the arrow space. -/
-  arrowStack : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver C S hS)
+  arrowStack : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver C S hS)
   /-- A category fibred in groupoids representable by the object space. -/
-  objectStack : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver C S hS)
+  objectStack : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver C S hS)
   /-- The 1-morphism between them that the first leg is carried onto. -/
   leg : arrowStack ⟶ objectStack
   /-- It is representable by algebraic spaces. -/
@@ -225,10 +227,10 @@ structure Presentation (G : GroupoidInAlgebraicSpaces C S hS B) where
   comm : BasedFunctor.comp toArrowStack leg.hom ≅ BasedFunctor.comp square.fst.hom toObjectStack
   /-- `arrowStack` is represented by the arrow space of the groupoid. -/
   arrowsEquivalence : StacksRepresentableCFG.EquivalenceOver
-    arrowStack.val.p (presheafOfCategories (G.arrows.obj ⋙ typeToCat)).p
+    arrowStack.val.p (CategoryTheory.presheafOfCategories (G.arrows.obj ⋙ typeToCat)).p
   /-- `objectStack` is represented by the object space of the groupoid. -/
   objectsEquivalence : StacksRepresentableCFG.EquivalenceOver
-    objectStack.val.p (presheafOfCategories (G.objects.obj ⋙ typeToCat)).p
+    objectStack.val.p (CategoryTheory.presheafOfCategories (G.objects.obj ⋙ typeToCat)).p
   /-- The morphism of representing presheaves induced by `leg` is the source map. -/
   leg_eq : (ObjectProperty.homMk (representingMap C S hS arrowStack objectStack
       G.arrows.obj G.objects.obj arrowsEquivalence objectsEquivalence leg) :
@@ -295,3 +297,4 @@ end Presentation
 end AlgebraicGeometry.Stack.QuotientAtlas
 
 end
+end Stacks

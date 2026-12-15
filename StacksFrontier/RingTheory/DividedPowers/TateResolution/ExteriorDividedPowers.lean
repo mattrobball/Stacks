@@ -51,11 +51,12 @@ than obtained from `TrivSqZeroExt.lift`.
 * [Stacks Project, Tag 0GZ4](https://stacks.math.columbia.edu/tag/0GZ4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
 
-open scoped ExteriorAlgebra
+open scoped _root_.ExteriorAlgebra
 
 universe u v
 
@@ -423,3 +424,4 @@ end Fin
 end DividedPowers.TateResolution
 
 end
+end Stacks

@@ -26,20 +26,22 @@ the comparison isomorphism of `T`. Only the first factor needs to be K-flat.
 * [Stacks Project, Tag 06Y4](https://stacks.math.columbia.edu/tag/06Y4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace CochainComplex.DerivedTensor.DerivedTensorProduct
+open scoped _root_.CochainComplex
 
 attribute [local instance] HasDerivedCategory.standard
 
 variable {R : Type u} [CommRing R] (T : DerivedTensorProduct R)
 
 /-- Tensoring on the left with a K-flat complex inverts quasi-isomorphisms. -/
-theorem tensorLeft_inverts_of_kFlat (E : CochainComplex (ModuleCat.{u} R) ℤ) (hE : E.KFlat) :
+theorem tensorLeft_inverts_of_kFlat (E : CochainComplex (ModuleCat.{u} R) ℤ) (hE : (KFlat E)) :
     (HomologicalComplex.quasiIso (ModuleCat.{u} R) (ComplexShape.up ℤ)).IsInvertedBy
       (tensorLeft E ⋙ DerivedCategory.Q) := by
   intro X Y f hf
@@ -48,14 +50,14 @@ theorem tensorLeft_inverts_of_kFlat (E : CochainComplex (ModuleCat.{u} R) ℤ) (
   exact inferInstanceAs (IsIso (DerivedCategory.Q.map ((tensorLeft E).map f)))
 
 /-- The descent of `E ⊗ -` to `D(R)`, for `E` K-flat. -/
-abbrev kFlatLeftLift (E : CochainComplex (ModuleCat.{u} R) ℤ) (hE : E.KFlat) :
+abbrev kFlatLeftLift (E : CochainComplex (ModuleCat.{u} R) ℤ) (hE : (KFlat E)) :
     DerivedCategory (ModuleCat.{u} R) ⥤ DerivedCategory (ModuleCat.{u} R) :=
   Localization.lift (tensorLeft E ⋙ DerivedCategory.Q) (tensorLeft_inverts_of_kFlat E hE)
     DerivedCategory.Q
 
 /-- The comparison of `T` at `(E, X)`, read into the descent of `E ⊗ -`. -/
-abbrev kFlatLeftLiftComponent (E : CochainComplex (ModuleCat.{u} R) ℤ) (hE : E.KFlat)
-    (X : CochainComplex (ModuleCat.{u} R) ℤ) (hX : X.KFlat) :
+abbrev kFlatLeftLiftComponent (E : CochainComplex (ModuleCat.{u} R) ℤ) (hE : (KFlat E))
+    (X : CochainComplex (ModuleCat.{u} R) ℤ) (hX : (KFlat X)) :
     (T.tensor.obj (DerivedCategory.Q.obj E)).obj (DerivedCategory.Q.obj X) ≅
       (kFlatLeftLift E hE).obj (DerivedCategory.Q.obj X) :=
   T.comparison E X hE hX ≪≫
@@ -65,7 +67,7 @@ abbrev kFlatLeftLiftComponent (E : CochainComplex (ModuleCat.{u} R) ℤ) (hE : E
 /-- The components `kFlatLeftLiftComponent` are natural in morphisms `g : X ⟶ Y` of K-flat
 complexes. -/
 theorem kFlatLeftLiftComponent_naturality (E : CochainComplex (ModuleCat.{u} R) ℤ)
-    (hE : E.KFlat) (X Y : CochainComplex (ModuleCat.{u} R) ℤ) (hX : X.KFlat) (hY : Y.KFlat)
+    (hE : (KFlat E)) (X Y : CochainComplex (ModuleCat.{u} R) ℤ) (hX : (KFlat X)) (hY : (KFlat Y))
     (g : X ⟶ Y) :
     (T.tensor.obj (DerivedCategory.Q.obj E)).map (DerivedCategory.Q.map g) ≫
         (T.kFlatLeftLiftComponent E hE Y hY).hom =
@@ -81,9 +83,9 @@ theorem kFlatLeftLiftComponent_naturality (E : CochainComplex (ModuleCat.{u} R) 
   exact congrArg ((T.comparison E X hE hX).hom ≫ ·) hf
 
 /-- The derived tensor product with `Q(E)` agrees with the descent of `E ⊗ -`. -/
-def kFlatLeftLiftIso (E : CochainComplex (ModuleCat.{u} R) ℤ) (hE : E.KFlat) :
+def kFlatLeftLiftIso (E : CochainComplex (ModuleCat.{u} R) ℤ) (hE : (KFlat E)) :
     T.tensor.obj (DerivedCategory.Q.obj E) ≅ kFlatLeftLift E hE :=
-  ModuleSystemRlimTensor.natIsoOfResolutions (fun X => X.KFlat)
+  ModuleSystemRlimTensor.natIsoOfResolutions (fun X => (KFlat X))
     (fun X => by
       obtain ⟨P, s, hP, -, hs, -⟩ := CochainComplex.KFlat.exists_kFlat_resolution.{u, u} X
       exact ⟨P, s, hP, hs⟩)
@@ -93,7 +95,7 @@ def kFlatLeftLiftIso (E : CochainComplex (ModuleCat.{u} R) ℤ) (hE : E.KFlat) :
 
 /-- **The derived tensor product with a K-flat complex**: `Q(E) ⊗ᴸ Q(X) ≅ Q(E ⊗ X)`, naturally
 in the complex `X`. -/
-def kFlatLeftComparison (E : CochainComplex (ModuleCat.{u} R) ℤ) (hE : E.KFlat) :
+def kFlatLeftComparison (E : CochainComplex (ModuleCat.{u} R) ℤ) (hE : (KFlat E)) :
     DerivedCategory.Q ⋙ T.tensor.obj (DerivedCategory.Q.obj E) ≅
       tensorLeft E ⋙ DerivedCategory.Q :=
   Functor.isoWhiskerLeft DerivedCategory.Q (T.kFlatLeftLiftIso E hE) ≪≫
@@ -102,11 +104,11 @@ def kFlatLeftComparison (E : CochainComplex (ModuleCat.{u} R) ℤ) (hE : E.KFlat
 
 /-- On a K-flat complex the comparison is that of `T`. -/
 theorem kFlatLeftComparison_app_of_kFlat (E : CochainComplex (ModuleCat.{u} R) ℤ)
-    (hE : E.KFlat) (X : CochainComplex (ModuleCat.{u} R) ℤ)
-    (hX : X.KFlat) :
+    (hE : (KFlat E)) (X : CochainComplex (ModuleCat.{u} R) ℤ)
+    (hX : (KFlat X)) :
     (T.kFlatLeftComparison E hE).app X = T.comparison E X hE hX := by
   ext
-  have h := ModuleSystemRlimTensor.natIsoOfResolutions_hom_app_of_prop (fun X => X.KFlat)
+  have h := ModuleSystemRlimTensor.natIsoOfResolutions_hom_app_of_prop (fun X => (KFlat X))
     (fun X => by
       obtain ⟨P, s, hP, -, hs, -⟩ := CochainComplex.KFlat.exists_kFlat_resolution.{u, u} X
       exact ⟨P, s, hP, hs⟩)
@@ -120,3 +122,4 @@ theorem kFlatLeftComparison_app_of_kFlat (E : CochainComplex (ModuleCat.{u} R) �
 end CochainComplex.DerivedTensor.DerivedTensorProduct
 
 end
+end Stacks

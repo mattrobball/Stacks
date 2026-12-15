@@ -103,7 +103,7 @@ theorem pullbackFrameSections_apply (t : Γ((Scheme.Modules.pullback f).obj M, �
 /-- **The pullback of a section is represented by the pullback of its function.** Under
 `Stacks.Divisors.pullbackFrameSections`, the pullback `f^* s` corresponds to `f^# (e s)`. -/
 theorem pullbackFrameSections_pullbackGlobalSections (s : Γ(M, ⊤)) :
-    pullbackFrameSections f M e (pullbackGlobalSections f M s) =
+    pullbackFrameSections f M e (AlgebraicGeometry.pullbackGlobalSections f M s) =
       f.appTop (e.hom.app ⊤ s) :=
   pullbackGlobalSections_frame_appTop f M e s
 
@@ -115,7 +115,7 @@ variable {ι : Type*} [Fintype ι]
 
 /-- **The function representing a linear combination of pulled-back sections.** -/
 theorem pullbackFrameSections_sum_smul (c : ι → Γ(X, ⊤)) (s : ι → Γ(M, ⊤)) :
-    pullbackFrameSections f M e (∑ i, c i • pullbackGlobalSections f M (s i)) =
+    pullbackFrameSections f M e (∑ i, c i • AlgebraicGeometry.pullbackGlobalSections f M (s i)) =
       ∑ i, c i * f.appTop (e.hom.app ⊤ (s i)) := by
   rw [map_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
@@ -128,10 +128,10 @@ theorem zeroScheme_ideal_top_sum_smul [IsAffine X]
     [SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property M]
     (c : ι → Γ(X, ⊤)) (s : ι → Γ(M, ⊤)) :
     (zeroScheme X ((Scheme.Modules.pullback f).obj M)
-        (∑ i, c i • pullbackGlobalSections f M (s i))).ideal ⟨⊤, isAffineOpen_top X⟩ =
+        (∑ i, c i • AlgebraicGeometry.pullbackGlobalSections f M (s i))).ideal ⟨⊤, isAffineOpen_top X⟩ =
       Ideal.span {∑ i, c i * f.appTop (e.hom.app ⊤ (s i))} := by
   refine AlgebraicGeometry.zeroScheme_ideal_of_trivialization X
-    ((Scheme.Modules.pullback f).obj M) (∑ i, c i • pullbackGlobalSections f M (s i))
+    ((Scheme.Modules.pullback f).obj M) (∑ i, c i • AlgebraicGeometry.pullbackGlobalSections f M (s i))
     ⟨⊤, isAffineOpen_top X⟩ (pullbackFrameSections f M e)
     (∑ i, c i * f.appTop (e.hom.app ⊤ (s i))) ?_
   have hid : ∀ t : Γ((Scheme.Modules.pullback f).obj M, ⊤),

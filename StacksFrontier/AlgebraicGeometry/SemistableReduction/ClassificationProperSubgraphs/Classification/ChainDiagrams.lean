@@ -42,11 +42,13 @@ exactly `I`.
 
 @[expose] public section
 
+namespace Stacks
 open scoped BigOperators
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
-open Matrix
+open _root_.Matrix
 
 private lemma dynkin_of_two_vertex_configuration (T : NumericalType)
     (i j : Fin T.componentCount) (h : IsTwoVertexConfiguration T i j) :
@@ -653,3 +655,4 @@ lemma dynkin_of_d5_ordering (T : NumericalType)
   exact ⟨d, w, isDynkinConfiguration_of_entries T v hinj d w hw hallows hweight hentry⟩
 
 end AlgebraicGeometry.NumericalType
+end Stacks

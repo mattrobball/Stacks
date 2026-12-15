@@ -48,28 +48,30 @@ the square.
 * [Stacks Project, Tag 0EXE](https://stacks.math.columbia.edu/tag/0EXE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (p : ℕ) [Fact p.Prime]
 
 /-- The comparison functor of Stacks Tag 0EXB on a morphism presented at a stage is the stage
 functor on that morphism. -/
-lemma frobeniusColimitVectComparison_map_stageHomOf (X : Scheme.{u}) (hX : IsInCharacteristic X p)
-    (n : ℕ) {E G : X.Vect} (g : E ⟶ G) :
-    (frobeniusColimitVectComparison X p hX).map (EndoColim.stageHomOf _ n g) =
+lemma frobeniusColimitVectComparison_map_stageHomOf (X : AlgebraicGeometry.Scheme.{u}) (hX : IsInCharacteristic X p)
+    (n : ℕ) {E G : (AlgebraicGeometry.Scheme.Vect X)} (g : E ⟶ G) :
+    (frobeniusColimitVectComparison X p hX).map (CategoryTheory.EndoColim.stageHomOf _ n g) =
       (frobeniusStageFunctor X p hX n).map g :=
   (frobeniusColimitVectPseudococone X p hX).homMap_stageFunctor_map n g
 
 /-- The inverse of the commutation of the comparison functor of Stacks Tag 0EXB with restriction,
 at an object `(ℰ, n)`, is the inverse of the stage bridge. -/
-lemma frobeniusColimitVectComparisonPullbackIso_inv_app {X Y : Scheme.{u}} (f : X ⟶ Y)
+lemma frobeniusColimitVectComparisonPullbackIso_inv_app {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p)
     (A : frobeniusColimitVectModel Y p hY) :
     (frobeniusColimitVectComparisonPullbackIso p f hX hY).inv.app A =
@@ -80,9 +82,9 @@ lemma frobeniusColimitVectComparisonPullbackIso_inv_app {X Y : Scheme.{u}} (f : 
 
 /-- **The inverse stage bridges compose**: the inverse form of
 `AlgebraicGeometry.frobeniusStageFunctorPullbackIso_comp`. -/
-lemma frobeniusStageFunctorPullbackIso_inv_comp {X Y W : Scheme.{u}} (g : X ⟶ Y) (h : Y ⟶ W)
+lemma frobeniusStageFunctorPullbackIso_inv_comp {X Y W : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (h : Y ⟶ W)
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p) (hW : IsInCharacteristic W p)
-    (n : ℕ) (E : W.Vect) :
+    (n : ℕ) (E : (AlgebraicGeometry.Scheme.Vect W)) :
     (frobeniusStageFunctorPullbackIso p g hX hY n).inv.app ((Scheme.Vect.pullback h).obj E) ≫
         (frobeniusColimitVectorBundlesPullback p g hX hY).map
           ((frobeniusStageFunctorPullbackIso p h hY hW n).inv.app E) =
@@ -112,7 +114,7 @@ lemma frobeniusStageFunctorPullbackIso_inv_comp {X Y W : Scheme.{u}} (g : X ⟶ 
 
 /-- **The commutation of the comparison functor of Stacks Tag 0EXB with restriction is compatible
 with composition.** -/
-lemma frobeniusColimitVectComparisonPullbackIso_inv_comp {X Y W : Scheme.{u}} (g : X ⟶ Y)
+lemma frobeniusColimitVectComparisonPullbackIso_inv_comp {X Y W : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
     (h : Y ⟶ W) (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p)
     (hW : IsInCharacteristic W p) (x : frobeniusColimitVectModel W p hW) :
     (frobeniusColimitVectComparisonPullbackIso p g hX hY).inv.app
@@ -138,7 +140,7 @@ lemma frobeniusColimitVectComparisonPullbackIso_inv_comp {X Y W : Scheme.{u}} (g
 
 /-- The commutation of the comparison functor of Stacks Tag 0EXB with restriction along two equal
 morphisms differs by the two transports along the equality. -/
-lemma frobeniusColimitVectComparisonPullbackIso_inv_congr {X Y : Scheme.{u}} {m m' : X ⟶ Y}
+lemma frobeniusColimitVectComparisonPullbackIso_inv_congr {X Y : AlgebraicGeometry.Scheme.{u}} {m m' : X ⟶ Y}
     (h : m = m') (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p)
     (h₁ : OneGeneratorSquare.colimVectPullback p hX hY m =
       OneGeneratorSquare.colimVectPullback p hX hY m')
@@ -153,7 +155,7 @@ lemma frobeniusColimitVectComparisonPullbackIso_inv_congr {X Y : Scheme.{u}} {m 
   simp
 
 /-- The components of `AlgebraicGeometry.frobeniusColimitVectorBundlesSquareIso`, written out. -/
-lemma frobeniusColimitVectorBundlesSquareIso_hom_app_eq {X X' Z E : Scheme.{u}}
+lemma frobeniusColimitVectorBundlesSquareIso_hom_app_eq {X X' Z E : AlgebraicGeometry.Scheme.{u}}
     (b : X' ⟶ X) (z : Z ⟶ X) (q : E ⟶ X') (e : E ⟶ Z)
     (hX : IsInCharacteristic X p) (hX' : IsInCharacteristic X' p)
     (hZ : IsInCharacteristic Z p) (hE : IsInCharacteristic E p) (hw : q ≫ b = e ≫ z)
@@ -192,7 +194,7 @@ lemma oneGeneratorSquare_cube_aux {D : Type*} [Category D]
 
 section Square
 
-variable {X X' Z E : Scheme.{u}} (b : X' ⟶ X) (z : Z ⟶ X) (q : E ⟶ X') (e : E ⟶ Z)
+variable {X X' Z E : AlgebraicGeometry.Scheme.{u}} (b : X' ⟶ X) (z : Z ⟶ X) (q : E ⟶ X') (e : E ⟶ Z)
   (hX : IsInCharacteristic X p) (hX' : IsInCharacteristic X' p)
   (hZ : IsInCharacteristic Z p) (hE : IsInCharacteristic E p)
 
@@ -269,7 +271,7 @@ theorem isEquivalence_frobeniusColimitVectorBundlesComparison_of_colimVect
   have := isEquivalence_frobeniusColimitVectComparison X' p hX'
   have := isEquivalence_frobeniusColimitVectComparison Z p hZ
   have := isEquivalence_frobeniusColimitVectComparison E p hE
-  exact CategoricalPullback.CatCommSqOver.isEquivalence_of_cube
+  exact CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.isEquivalence_of_cube
     (colimVectSquareCatCommSqOver p b z q e hX hX' hZ hE hw)
     (frobeniusColimitVectorBundlesCatCommSqOver p b z q e hX hX' hZ hE hw)
     (frobeniusColimitVectComparison X p hX) (frobeniusColimitVectComparison Z p hZ)
@@ -293,16 +295,16 @@ free `colim_F 𝒪`-modules, is an equivalence. -/
 theorem isEquivalence_frobeniusColimitVectorBundlesComparison_oneGeneratorSquare (A : Type u)
     [CommRing A] (f : A) (J : Ideal A) (n : ℕ) (hann : ∀ x ∈ J, f ^ n * x = 0)
     (hp : (p : A) = 0) :
-    (frobeniusColimitVectorBundlesComparison p (Spec.map (OneGeneratorSquare.toMod A J))
-      (Spec.map (OneGeneratorSquare.toCtr A f)) (Spec.map (OneGeneratorSquare.modToExc A f J))
-      (Spec.map (OneGeneratorSquare.ctrToExc A f J)) (OneGeneratorSquare.charBase A p hp)
+    (frobeniusColimitVectorBundlesComparison p (AlgebraicGeometry.Spec.map (OneGeneratorSquare.toMod A J))
+      (AlgebraicGeometry.Spec.map (OneGeneratorSquare.toCtr A f)) (AlgebraicGeometry.Spec.map (OneGeneratorSquare.modToExc A f J))
+      (AlgebraicGeometry.Spec.map (OneGeneratorSquare.ctrToExc A f J)) (OneGeneratorSquare.charBase A p hp)
       (OneGeneratorSquare.charMod A J p hp) (OneGeneratorSquare.charCtr A f p hp)
       (OneGeneratorSquare.charExc A f J p hp)
       (OneGeneratorSquare.specMap_square A f J)).IsEquivalence := by
   have hS : colimVectCatCommSqOver A f J p hp =
-      colimVectSquareCatCommSqOver p (Spec.map (OneGeneratorSquare.toMod A J))
-        (Spec.map (OneGeneratorSquare.toCtr A f)) (Spec.map (OneGeneratorSquare.modToExc A f J))
-        (Spec.map (OneGeneratorSquare.ctrToExc A f J)) (OneGeneratorSquare.charBase A p hp)
+      colimVectSquareCatCommSqOver p (AlgebraicGeometry.Spec.map (OneGeneratorSquare.toMod A J))
+        (AlgebraicGeometry.Spec.map (OneGeneratorSquare.toCtr A f)) (AlgebraicGeometry.Spec.map (OneGeneratorSquare.modToExc A f J))
+        (AlgebraicGeometry.Spec.map (OneGeneratorSquare.ctrToExc A f J)) (OneGeneratorSquare.charBase A p hp)
         (OneGeneratorSquare.charMod A J p hp) (OneGeneratorSquare.charCtr A f p hp)
         (OneGeneratorSquare.charExc A f J p hp) (OneGeneratorSquare.specMap_square A f J) := rfl
   refine isEquivalence_frobeniusColimitVectorBundlesComparison_of_colimVect p _ _ _ _ _ _ _ _ _ ?_
@@ -312,3 +314,4 @@ theorem isEquivalence_frobeniusColimitVectorBundlesComparison_oneGeneratorSquare
 end AlgebraicGeometry
 
 end
+end Stacks

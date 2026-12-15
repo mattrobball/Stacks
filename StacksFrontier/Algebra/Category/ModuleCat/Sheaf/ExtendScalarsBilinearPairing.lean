@@ -166,13 +166,13 @@ equality `Bilin_{f⁻¹O_D}(f⁻¹F × f⁻¹G, N|_{f⁻¹O_D}) = Bilin_{O_C}(f^
 proof of Tag 03EL calls base change. -/
 def extendScalarsBilinearEquiv (F G : SheafOfModules.{w} (commRingSheaf J A₁ h₁))
     (N : SheafOfModules.{w} (commRingSheaf J A₂ h₂)) :
-    { q : moduleSheaf (commRingSheaf J A₁ h₁) F ⨯ moduleSheaf (commRingSheaf J A₁ h₁) G ⟶
-        moduleSheaf (commRingSheaf J A₁ h₁)
+    { q : CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A₁ h₁) F ⨯ CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A₁ h₁) G ⟶
+        CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A₁ h₁)
           ((SheafOfModules.restrictScalars (commRingSheafMap J θ h₁ h₂)).obj N) //
       IsBilinearPairing (commRingSheaf J A₁ h₁) q } ≃
-      { p : moduleSheaf (commRingSheaf J A₂ h₂) ((extendScalars J θ h₁ h₂).obj F) ⨯
-          moduleSheaf (commRingSheaf J A₂ h₂) ((extendScalars J θ h₁ h₂).obj G) ⟶
-            moduleSheaf (commRingSheaf J A₂ h₂) N //
+      { p : CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A₂ h₂) ((extendScalars J θ h₁ h₂).obj F) ⨯
+          CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A₂ h₂) ((extendScalars J θ h₁ h₂).obj G) ⟶
+            CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A₂ h₂) N //
         IsBilinearPairing (commRingSheaf J A₂ h₂) p } :=
   bilinearEquivTensorSheafHom.trans
     (((extendRestrictScalarsAdjunction J θ h₁ h₂).homEquiv
@@ -193,15 +193,15 @@ since the two bracketings of a triple tensor product are compared through the pa
 modules at once. -/
 def extendScalarsTrilinearEquiv (F G H : SheafOfModules.{w} (commRingSheaf J A₁ h₁))
     (N : SheafOfModules.{w} (commRingSheaf J A₂ h₂)) :
-    { q : (moduleSheaf (commRingSheaf J A₁ h₁) F ⨯ moduleSheaf (commRingSheaf J A₁ h₁) G) ⨯
-        moduleSheaf (commRingSheaf J A₁ h₁) H ⟶
-          moduleSheaf (commRingSheaf J A₁ h₁)
+    { q : (CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A₁ h₁) F ⨯ CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A₁ h₁) G) ⨯
+        CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A₁ h₁) H ⟶
+          CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A₁ h₁)
             ((SheafOfModules.restrictScalars (commRingSheafMap J θ h₁ h₂)).obj N) //
       IsTrilinearPairing (commRingSheaf J A₁ h₁) q } ≃
-      { p : (moduleSheaf (commRingSheaf J A₂ h₂) ((extendScalars J θ h₁ h₂).obj F) ⨯
-            moduleSheaf (commRingSheaf J A₂ h₂) ((extendScalars J θ h₁ h₂).obj G)) ⨯
-          moduleSheaf (commRingSheaf J A₂ h₂) ((extendScalars J θ h₁ h₂).obj H) ⟶
-            moduleSheaf (commRingSheaf J A₂ h₂) N //
+      { p : (CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A₂ h₂) ((extendScalars J θ h₁ h₂).obj F) ⨯
+            CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A₂ h₂) ((extendScalars J θ h₁ h₂).obj G)) ⨯
+          CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A₂ h₂) ((extendScalars J θ h₁ h₂).obj H) ⟶
+            CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A₂ h₂) N //
         IsTrilinearPairing (commRingSheaf J A₂ h₂) p } :=
   trilinearEquivTensorSheafHom.trans
     (((extendRestrictScalarsAdjunction J θ h₁ h₂).homEquiv
@@ -234,16 +234,16 @@ and the two are definitionally but not syntactically equal, so a `rw` or a `simp
 the first step while a `congrArg` at default transparency takes it. -/
 lemma extendScalarsBilinearEquiv_naturality (F G : SheafOfModules.{w} (commRingSheaf J A₁ h₁))
     {N N' : SheafOfModules.{w} (commRingSheaf J A₂ h₂)} (k : N ⟶ N')
-    (q : { q : moduleSheaf (commRingSheaf J A₁ h₁) F ⨯ moduleSheaf (commRingSheaf J A₁ h₁) G ⟶
-        moduleSheaf (commRingSheaf J A₁ h₁)
+    (q : { q : CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A₁ h₁) F ⨯ CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A₁ h₁) G ⟶
+        CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A₁ h₁)
           ((SheafOfModules.restrictScalars (commRingSheafMap J θ h₁ h₂)).obj N) //
       IsBilinearPairing (commRingSheaf J A₁ h₁) q }) :
     extendScalarsBilinearEquiv θ h₁ h₂ F G N'
-        ⟨q.val ≫ (moduleSheafFunctor (commRingSheaf J A₁ h₁)).map
+        ⟨q.val ≫ (CategoryTheory.Sheaf.moduleSheafFunctor (commRingSheaf J A₁ h₁)).map
             ((SheafOfModules.restrictScalars (commRingSheafMap J θ h₁ h₂)).map k),
           q.property.comp _⟩ =
       ⟨(extendScalarsBilinearEquiv θ h₁ h₂ F G N q).val ≫
-          (moduleSheafFunctor (commRingSheaf J A₂ h₂)).map k,
+          (CategoryTheory.Sheaf.moduleSheafFunctor (commRingSheaf J A₂ h₂)).map k,
         (extendScalarsBilinearEquiv θ h₁ h₂ F G N q).property.comp k⟩ :=
   (congrArg (fun t ↦ (bilinearEquivTensorSheafHom (A := A₂) (hA := h₂)
         (F := (extendScalars J θ h₁ h₂).obj F) (G := (extendScalars J θ h₁ h₂).obj G)

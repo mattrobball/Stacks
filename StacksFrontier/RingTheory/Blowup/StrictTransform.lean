@@ -33,6 +33,7 @@ its `a`-power torsion removed.
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 section  -- tag 053H
@@ -405,3 +406,4 @@ instance strictTransform.instIsScalarTowerStrictTransformAlg :
 end ModuleAction
 
 end StrictTransformAlgebra
+end Stacks

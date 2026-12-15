@@ -573,16 +573,16 @@ descriptions of those sections — `Γ(j_*F, ⊤)` over `Γ(Spec A, ⊤) ≃ A` 
 `Γ(j_*F, ⊤)` is the one Mathlib's instance provides. -/
 theorem isCoherent_pushforward_iff_finite_complementGlobalSections (R : CommRingCat.{u})
     [IsNoetherianRing R] (I : Ideal (ToType R))
-    (F : (complementZeroLocus (ToType R) I : Scheme).Modules) [F.IsCoherent] :
-    ((Scheme.Modules.pushforward (complementZeroLocus (ToType R) I).ι).obj F).IsCoherent ↔
+    (F : (complementZeroLocus (ToType R) I : Scheme).Modules) [(Root.SheafOfModules.IsCoherent F)] :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (complementZeroLocus (ToType R) I).ι).obj F)) ↔
       Module.Finite (ToType R) (complementGlobalSections (ToType R) I F) :=
   isCoherent_pushforward_iff_module_finite_sections R _ F
 
 /-- The sheaf `M̃|_U` on `U = Spec A \ V(I)` is coherent when `M` is a finite module over a
 Noetherian ring. -/
 theorem isCoherent_complementTilde (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A)
-    (M : ModuleCat.{u} A) [Module.Finite A M] : (complementTilde A I M).IsCoherent :=
-  have : ((tilde.functor (CommRingCat.of A)).obj M).IsCoherent :=
+    (M : ModuleCat.{u} A) [Module.Finite A M] : (Root.SheafOfModules.IsCoherent (complementTilde A I M)) :=
+  have : (Root.SheafOfModules.IsCoherent ((tilde.functor (CommRingCat.of A)).obj M)) :=
     AlgebraicGeometry.tilde_isCoherent_of_finite (R := CommRingCat.of A) M
   Stacks.Algebraization.isCoherent_restrict_of_isOpenImmersion
     (complementZeroLocus A I).ι ((tilde.functor (CommRingCat.of A)).obj M)
@@ -598,9 +598,9 @@ the direct image (`isCoherent_pushforward_iff_finite_complementGlobalSections`).
 theorem finite_localCohomologyModule_one_iff_isCoherent_pushforward (A : Type u) [CommRing A]
     [IsNoetherianRing A] (I : Ideal A) (M : ModuleCat.{u} A) [Module.Finite A M] :
     Module.Finite A (localCohomologyModule A I I.fg_of_isNoetherianRing M 1) ↔
-      ((Scheme.Modules.pushforward (complementZeroLocus A I).ι).obj
-        (complementTilde A I M)).IsCoherent := by
-  have : (complementTilde A I M).IsCoherent := isCoherent_complementTilde A I M
+      (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (complementZeroLocus A I).ι).obj
+        (complementTilde A I M))) := by
+  have : (Root.SheafOfModules.IsCoherent (complementTilde A I M)) := isCoherent_complementTilde A I M
   exact (finite_complementGlobalSections_iff_finite_localCohomologyModule A I
     I.fg_of_isNoetherianRing M (complementTilde A I M) (Iso.refl _)).symm.trans
     (isCoherent_pushforward_iff_finite_complementGlobalSections
@@ -620,18 +620,18 @@ The two hypotheses are [Stacks, Tag 0BJZ] at this open immersion and this module
 [Stacks, Tag 0BK1] in full generality. -/
 theorem isCoherent_pushforward_complementTilde_iff_forall_two_le_ringKrullDim (A : Type u)
     [CommRing A] [IsNoetherianRing A] (I : Ideal A) (M : ModuleCat.{u} A) [Module.Finite A M]
-    (hBJZ : ((Scheme.Modules.pushforward (complementZeroLocus A I).ι).obj
-          (complementTilde A I M)).IsCoherent ↔
+    (hBJZ : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (complementZeroLocus A I).ι).obj
+          (complementTilde A I M))) ↔
       ∀ x : (complementZeroLocus A I : Scheme),
         x ∈ Stacks.Divisors.associatedPoints (complementTilde A I M) →
-        ((Scheme.Modules.pushforward ((Scheme.IdealSheafData.vanishingIdeal
+        (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward ((Scheme.IdealSheafData.vanishingIdeal
               (Closeds.closure
                 ({x} : Set (complementZeroLocus A I : Scheme)))).subschemeι ≫
             (complementZeroLocus A I).ι)).obj
           (SheafOfModules.unit.{u} (Scheme.IdealSheafData.vanishingIdeal
             (Closeds.closure
-              ({x} : Set (complementZeroLocus A I : Scheme)))).subscheme.ringCatSheaf)).IsCoherent)
-    (hBK1 : ∀ (W Z : Scheme.{u}) (j' : W ⟶ Z), IsOpenImmersion j' → IsIntegral Z →
+              ({x} : Set (complementZeroLocus A I : Scheme)))).subscheme.ringCatSheaf))))
+    (hBK1 : ∀ (W Z : Scheme.{u}) (j' : W ⟶ Z), IsOpenImmersion j' → AlgebraicGeometry.IsIntegral Z →
       IsLocallyNoetherian Z → Nonempty W →
       (∀ z : Z, z ∉ Set.range j'.base →
         ∀ q : Ideal (AdicCompletion (maximalIdeal (Z.presheaf.stalk z)) (Z.presheaf.stalk z)),
@@ -640,10 +640,10 @@ theorem isCoherent_pushforward_complementTilde_iff_forall_two_le_ringKrullDim (A
             (AdicCompletion (maximalIdeal (Z.presheaf.stalk z)) (Z.presheaf.stalk z)) q →
           (2 : WithBot ℕ∞) ≤ ringKrullDim
             (AdicCompletion (maximalIdeal (Z.presheaf.stalk z)) (Z.presheaf.stalk z) ⧸ q)) →
-      ((Scheme.Modules.pushforward j').obj
-        (SheafOfModules.unit.{u} W.ringCatSheaf)).IsCoherent) :
-    ((Scheme.Modules.pushforward (complementZeroLocus A I).ι).obj
-        (complementTilde A I M)).IsCoherent ↔
+      (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j').obj
+        (SheafOfModules.unit.{u} W.ringCatSheaf)))) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (complementZeroLocus A I).ι).obj
+        (complementTilde A I M))) ↔
     ∀ x : (complementZeroLocus A I : Scheme),
       x ∈ Stacks.Divisors.associatedPoints (complementTilde A I M) →
       ∀ w : (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure
@@ -672,7 +672,7 @@ theorem isCoherent_pushforward_complementTilde_iff_forall_two_le_ringKrullDim (A
               ((Scheme.IdealSheafData.vanishingIdeal (Closeds.closure
                 ({(complementZeroLocus A I).ι.base x}
                   : Set (Spec (CommRingCat.of A))))).subscheme.presheaf.stalk w) ⧸ r) := by
-  have : (complementTilde A I M).IsCoherent := isCoherent_complementTilde A I M
+  have : (Root.SheafOfModules.IsCoherent (complementTilde A I M)) := isCoherent_complementTilde A I M
   have : IsLocallyNoetherian (complementZeroLocus A I : Scheme) :=
     AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion (complementZeroLocus A I).ι
   exact isCoherent_pushforward_iff_forall_two_le_ringKrullDim_of_pointClosure

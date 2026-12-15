@@ -42,6 +42,7 @@ fields of the two primes, joined by `Ideal.ResidueField.map`.
 * [Stacks Project, Tag 0BD2](https://stacks.math.columbia.edu/tag/0BD2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -49,6 +50,7 @@ open scoped TensorProduct
 universe u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 variable {R A : Type u} [CommRing R] [CommRing A] [Algebra R A]
 
@@ -124,3 +126,4 @@ theorem projectiveNorm_notMem_iff_forall [Module.Finite R A] [Module.Projective 
 end Algebra
 
 end
+end Stacks

@@ -51,6 +51,7 @@ inverse, being a right adjoint, carries derived limits to derived limits
 * [Stacks Project, Tag 0DKY](https://stacks.math.columbia.edu/tag/0DKY)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.derivedModulePushforward_commShift
 attribute [local instance] AlgebraicGeometry.Space.derivedModulePushforward_isTriangulated
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -59,13 +60,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- `D(𝒪_X)` has countable products: it is the derived category of a Grothendieck abelian
 category ([Stacks, Tag 07D9]). -/
@@ -111,8 +113,8 @@ theorem isDerivedLimit_smallEtaleDerivedSheafHom_of_isHomotopyColimit
     (F : ℕ ⥤ derivedModules B S hS X)
     (E : derivedModules B S hS X)
     {K : derivedModules B S hS X}
-    (hK : IsHomotopyColimit F K) :
-    IsDerivedLimit (smallEtaleDerivedSheafHomSystem B S hS F E)
+    (hK : CategoryTheory.Pretriangulated.IsHomotopyColimit F K) :
+    CategoryTheory.Pretriangulated.IsDerivedLimit (smallEtaleDerivedSheafHomSystem B S hS F E)
       (((smallEtaleDerivedSheafHom B S hS X).obj (op K)).obj E) := by
   let := HasDerivedCategory.standard (Modules.{u, u} B S hS X.obj X.property)
   let := HasDerivedCategory.standard (SheafOfModules.{u}
@@ -141,8 +143,8 @@ variable {X Y : AlgebraicSpaces B S hS}
 ([Stacks, Tag 0A07]): it is a right adjoint, of `Lf^*`, and triangulated. -/
 theorem isDerivedLimit_derivedModulePushforward (f : X ⟶ Y)
     (F : ℕᵒᵖ ⥤ derivedModules B S hS X)
-    {K : derivedModules B S hS X} (hK : IsDerivedLimit F K) :
-    IsDerivedLimit (F ⋙ derivedModulePushforward B S hS f)
+    {K : derivedModules B S hS X} (hK : CategoryTheory.Pretriangulated.IsDerivedLimit F K) :
+    CategoryTheory.Pretriangulated.IsDerivedLimit (F ⋙ derivedModulePushforward B S hS f)
       ((derivedModulePushforward B S hS f).obj K) := by
   have : (derivedModulePushforward B S hS f).IsRightAdjoint :=
     (smallEtaleDerivedModuleAdjunction B S hS f).isRightAdjoint
@@ -160,7 +162,7 @@ theorem nonempty_derivedModulePushforward_sheafHom_iso_dual (f : X ⟶ Y)
     (E : derivedModules B S hS X)
     {K : derivedModules B S hS X}
     {L : derivedModules B S hS Y}
-    (hK : IsHomotopyColimit F K) (hL : IsHomotopyColimit G L)
+    (hK : CategoryTheory.Pretriangulated.IsHomotopyColimit F K) (hL : CategoryTheory.Pretriangulated.IsHomotopyColimit G L)
     (e : smallEtaleDerivedSheafHomSystem B S hS F E ⋙ derivedModulePushforward B S hS f ≅
       G.op ⋙ (smallEtaleDerivedSheafHom B S hS Y).flip.obj
         (structureObject B S hS Y)) :
@@ -168,7 +170,7 @@ theorem nonempty_derivedModulePushforward_sheafHom_iso_dual (f : X ⟶ Y)
         (((smallEtaleDerivedSheafHom B S hS X).obj (op K)).obj E) ≅
       smallEtaleDerivedDual B S hS Y L) :=
   Stacks.DerivedCategory.AdjunctionUnitTruncations.nonempty_iso_of_isDerivedLimit _ _ _
-    (IsDerivedLimit.of_natIso e (isDerivedLimit_derivedModulePushforward B S hS f _
+    (CategoryTheory.Pretriangulated.IsDerivedLimit.of_natIso e (isDerivedLimit_derivedModulePushforward B S hS f _
       (isDerivedLimit_smallEtaleDerivedSheafHom_of_isHomotopyColimit B S hS F E hK)))
     (isDerivedLimit_smallEtaleDerivedSheafHom_of_isHomotopyColimit B S hS G _ hL)
 
@@ -177,3 +179,4 @@ end Pushforward
 end AlgebraicGeometry.Space
 
 end
+end Stacks

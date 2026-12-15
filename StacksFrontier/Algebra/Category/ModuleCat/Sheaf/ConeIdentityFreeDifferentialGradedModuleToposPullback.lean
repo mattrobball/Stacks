@@ -93,14 +93,16 @@ The hypotheses are those of `FreeDifferentialGradedModuleToposPullback.lean`, wi
 * [Stacks Project, Tag 0FS5](https://stacks.math.columbia.edu/tag/0FS5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 open Stacks Stacks.SheafOfGradedSets Stacks.Sheaves.RingedToposModules
 
 universe w v₁ u₁ v₂ u₂
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open DifferentialGradedModule
 
@@ -166,13 +168,13 @@ theorem inverseImageDegreeStep_comp {Z Z' : Sheaf J (Type w)} (i : ℤ)
 
 end DegreeStep
 
-variable (G : SheafOfModules.{w} (toRingCat J Osharp) ⥤ SheafOfModules.{w} (toRingCat K Psharp))
+variable (G : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) ⥤ SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat K Psharp))
   [G.LaxMonoidal] [G.Additive]
-  {B : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)}
-  {A : DifferentialGradedAlgebra.{w, w} (toRingCat K Psharp)}
+  {B : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+  {A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat K Psharp)}
   (f : MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w)))
-  (ν : toSetSheaf (toRingCat J Osharp) ⋙ f.pushforward ≅
-    G ⋙ toSetSheaf (toRingCat K Psharp))
+  (ν : toSetSheaf (CategoryTheory.Sheaf.toRingCat J Osharp) ⋙ f.pushforward ≅
+    G ⋙ toSetSheaf (CategoryTheory.Sheaf.toRingCat K Psharp))
   (ψ : A ⟶ toposPushforwardAlgebra G B) (hψ : ψ.IsUnital)
   (S : SheafOfGradedSets.{w} K)
 
@@ -182,10 +184,10 @@ degree-`(i-1)` sections of the direct image: transpose across `f⁻¹ ⊣ f_*` a
 comparison `ν` in degree `i - 1`. -/
 noncomputable def toposDegreeStepSections (Q : DifferentialGradedModule.{w, w, w} B) (i : ℤ) :
     (degreeFiberSheaf (SheafOfGradedSets.inverseImage f S) i ⟶
-        (toSetSheaf (toRingCat J Osharp)).obj (Q.complex.X (i - 1))) ≃
-      (degreeFiberSheaf S i ⟶ (toSetSheaf (toRingCat K Psharp)).obj
+        (toSetSheaf (CategoryTheory.Sheaf.toRingCat J Osharp)).obj (Q.complex.X (i - 1))) ≃
+      (degreeFiberSheaf S i ⟶ (toSetSheaf (CategoryTheory.Sheaf.toRingCat K Psharp)).obj
         (((toposPushforward G ψ hψ).obj Q).complex.X (i - 1))) :=
-  (inverseImageDegreeStep f S ((toSetSheaf (toRingCat J Osharp)).obj
+  (inverseImageDegreeStep f S ((toSetSheaf (CategoryTheory.Sheaf.toRingCat J Osharp)).obj
       (Q.complex.X (i - 1))) i).trans
     (Iso.homCongr (Iso.refl (degreeFiberSheaf S i))
       (toposPushforwardPieceIso G f ν ψ hψ Q (i - 1)))
@@ -195,9 +197,9 @@ the comparison `toposPushforwardPieceIso G f ν ψ hψ Q (i - 1)`. -/
 @[simp]
 theorem toposDegreeStepSections_apply (Q : DifferentialGradedModule.{w, w, w} B) (i : ℤ)
     (F : degreeFiberSheaf (SheafOfGradedSets.inverseImage f S) i ⟶
-      (toSetSheaf (toRingCat J Osharp)).obj (Q.complex.X (i - 1))) :
+      (toSetSheaf (CategoryTheory.Sheaf.toRingCat J Osharp)).obj (Q.complex.X (i - 1))) :
     toposDegreeStepSections G f ν ψ hψ S Q i F =
-      inverseImageDegreeStep f S ((toSetSheaf (toRingCat J Osharp)).obj
+      inverseImageDegreeStep f S ((toSetSheaf (CategoryTheory.Sheaf.toRingCat J Osharp)).obj
           (Q.complex.X (i - 1))) i F ≫
         (toposPushforwardPieceIso G f ν ψ hψ Q (i - 1)).hom := by
   change (Iso.refl (degreeFiberSheaf S i)).inv ≫
@@ -208,11 +210,11 @@ theorem toposDegreeStepSections_apply (Q : DifferentialGradedModule.{w, w, w} B)
 /-- **The per-degree step is natural in `Q`.** -/
 theorem toposDegreeStepSections_comp {Q Q' : DifferentialGradedModule.{w, w, w} B} (g : Q ⟶ Q')
     (i : ℤ) (F : degreeFiberSheaf (SheafOfGradedSets.inverseImage f S) i ⟶
-      (toSetSheaf (toRingCat J Osharp)).obj (Q.complex.X (i - 1))) :
+      (toSetSheaf (CategoryTheory.Sheaf.toRingCat J Osharp)).obj (Q.complex.X (i - 1))) :
     toposDegreeStepSections G f ν ψ hψ S Q' i
-        (F ≫ (toSetSheaf (toRingCat J Osharp)).map (g.toHomologicalComplex.f (i - 1))) =
+        (F ≫ (toSetSheaf (CategoryTheory.Sheaf.toRingCat J Osharp)).map (g.toHomologicalComplex.f (i - 1))) =
       toposDegreeStepSections G f ν ψ hψ S Q i F ≫
-        (toSetSheaf (toRingCat K Psharp)).map
+        (toSetSheaf (CategoryTheory.Sheaf.toRingCat K Psharp)).map
           (((toposPushforward G ψ hψ).map g).toHomologicalComplex.f (i - 1)) := by
   rw [toposDegreeStepSections_apply, toposDegreeStepSections_apply,
     inverseImageDegreeStep_comp, Category.assoc,
@@ -292,10 +294,10 @@ theorem freeDGModuleToposHomEquiv_inclusion (Q : DifferentialGradedModule.{w, w,
       (conePackage (𝟙 (freeDGModule S A))).inclusion ≫
         coneIdentityToposHomEquiv G f ν ψ hψ S Q h := by
   refine dgHom_ext_generator S A ((toposPushforward G ψ hψ).obj Q) fun i V s hs => ?_
-  have hν : f.pushforward.map ((toSetSheaf (toRingCat J Osharp)).map
+  have hν : f.pushforward.map ((toSetSheaf (CategoryTheory.Sheaf.toRingCat J Osharp)).map
         (Q.complex.d (i - 1) i)) ≫ (toposPushforwardPieceIso G f ν ψ hψ Q i).hom =
       (toposPushforwardPieceIso G f ν ψ hψ Q (i - 1)).hom ≫
-        (toSetSheaf (toRingCat K Psharp)).map
+        (toSetSheaf (CategoryTheory.Sheaf.toRingCat K Psharp)).map
           (((toposPushforward G ψ hψ).obj Q).complex.d (i - 1) i) :=
     ν.hom.naturality (Q.complex.d (i - 1) i)
   have hsquare : toposDegreeStep G f ν ψ hψ S Q i
@@ -305,7 +307,7 @@ theorem freeDGModuleToposHomEquiv_inclusion (Q : DifferentialGradedModule.{w, w,
       closedSectionι ((toposPushforward G ψ hψ).obj Q) i =
     toposDegreeStepSections G f ν ψ hψ S Q i
         (coneIdentityHomEquiv (SheafOfGradedSets.inverseImage f S) B Q h i) ≫
-      (toSetSheaf (toRingCat K Psharp)).map
+      (toSetSheaf (CategoryTheory.Sheaf.toRingCat K Psharp)).map
         (((toposPushforward G ψ hψ).obj Q).complex.d (i - 1) i) :=
     calc toposDegreeStep G f ν ψ hψ S Q i
             (freeDGModuleHomToClosed (SheafOfGradedSets.inverseImage f S) B Q
@@ -322,26 +324,26 @@ theorem freeDGModuleToposHomEquiv_inclusion (Q : DifferentialGradedModule.{w, w,
           rw [toposDegreeStep_apply, Category.assoc,
             closedSectionToposPushforwardIso_hom_comp_ι]
       _ = f.adj.homEquiv (degreeFiberSheaf S i)
-              ((toSetSheaf (toRingCat J Osharp)).obj (Q.complex.X i))
+              ((toSetSheaf (CategoryTheory.Sheaf.toRingCat J Osharp)).obj (Q.complex.X i))
               ((inverseImageDegreeFiberIso f S i).hom ≫
                 coneIdentityHomEquiv (SheafOfGradedSets.inverseImage f S) B Q h i ≫
-                  (toSetSheaf (toRingCat J Osharp)).map (Q.complex.d (i - 1) i)) ≫
+                  (toSetSheaf (CategoryTheory.Sheaf.toRingCat J Osharp)).map (Q.complex.d (i - 1) i)) ≫
             (toposPushforwardPieceIso G f ν ψ hψ Q i).hom := by
           rw [← Category.assoc, ← f.adj.homEquiv_naturality_right, Category.assoc,
             freeDGModuleHomToClosed_comp_ι_inclusion]
       _ = f.adj.homEquiv (degreeFiberSheaf S i)
-              ((toSetSheaf (toRingCat J Osharp)).obj (Q.complex.X i))
+              ((toSetSheaf (CategoryTheory.Sheaf.toRingCat J Osharp)).obj (Q.complex.X i))
               (((inverseImageDegreeFiberIso f S i).hom ≫
                   coneIdentityHomEquiv (SheafOfGradedSets.inverseImage f S) B Q h i) ≫
-                (toSetSheaf (toRingCat J Osharp)).map (Q.complex.d (i - 1) i)) ≫
+                (toSetSheaf (CategoryTheory.Sheaf.toRingCat J Osharp)).map (Q.complex.d (i - 1) i)) ≫
             (toposPushforwardPieceIso G f ν ψ hψ Q i).hom := by
           rw [Category.assoc]
       _ = (f.adj.homEquiv (degreeFiberSheaf S i)
-              ((toSetSheaf (toRingCat J Osharp)).obj (Q.complex.X (i - 1)))
+              ((toSetSheaf (CategoryTheory.Sheaf.toRingCat J Osharp)).obj (Q.complex.X (i - 1)))
               ((inverseImageDegreeFiberIso f S i).hom ≫
                 coneIdentityHomEquiv (SheafOfGradedSets.inverseImage f S) B Q h i) ≫
             (toposPushforwardPieceIso G f ν ψ hψ Q (i - 1)).hom) ≫
-            (toSetSheaf (toRingCat K Psharp)).map
+            (toSetSheaf (CategoryTheory.Sheaf.toRingCat K Psharp)).map
               (((toposPushforward G ψ hψ).obj Q).complex.d (i - 1) i) := by
           rw [f.adj.homEquiv_naturality_right, Category.assoc, hν, ← Category.assoc]
       _ = _ := by
@@ -358,7 +360,7 @@ theorem freeDGModuleToposHomEquiv_inclusion (Q : DifferentialGradedModule.{w, w,
         (freeGeneratorSection A.toGradedAlgebra S i V s hs) =
       (toposDegreeStepSections G f ν ψ hψ S Q i
           (coneIdentityHomEquiv (SheafOfGradedSets.inverseImage f S) B Q h i) ≫
-        (toSetSheaf (toRingCat K Psharp)).map
+        (toSetSheaf (CategoryTheory.Sheaf.toRingCat K Psharp)).map
           (((toposPushforward G ψ hψ).obj Q).complex.d (i - 1) i)).hom.app V ⟨s, hs⟩ := by
     refine Eq.trans (congrArg (fun φ : freeDGModule S A ⟶ (toposPushforward G ψ hψ).obj Q =>
         ((Hom.toHomologicalComplex φ).f i).val.app V
@@ -366,12 +368,12 @@ theorem freeDGModuleToposHomEquiv_inclusion (Q : DifferentialGradedModule.{w, w,
       (inclusion_comp_eq_dgLiftHom S A ((toposPushforward G ψ hψ).obj Q)
         (coneIdentityToposHomEquiv G f ν ψ hψ S Q h))) ?_
     refine Eq.trans (dgLiftHom_generator S A ((toposPushforward G ψ hψ).obj Q) _ _ i V s hs) ?_
-    refine congrArg (fun z => homSections
+    refine congrArg (fun z => Root.SheafOfModules.homSections
         (((toposPushforward G ψ hψ).obj Q).complex.d (i - 1) i) V z) ?_
     exact congrArg (fun F => (F i).hom.app V (⟨s, hs⟩ : (degreeFiber S i).obj V))
       ((coneIdentityHomEquiv S A ((toposPushforward G ψ hψ).obj Q)).apply_symm_apply _)
   exact hLHS.trans ((congrArg (fun φ : degreeFiberSheaf S i ⟶
-      (toSetSheaf (toRingCat K Psharp)).obj
+      (toSetSheaf (CategoryTheory.Sheaf.toRingCat K Psharp)).obj
         (((toposPushforward G ψ hψ).obj Q).complex.X i) =>
     φ.hom.app V (⟨s, hs⟩ : (degreeFiber S i).obj V)) hsquare).trans hRHS.symm)
 
@@ -444,7 +446,7 @@ variable {Y : AlgebraicGeometry.RingedSite.{u₂, v₂, w}}
   [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify Y.J AddCommGrpCat.{w}]
   [HasSheafify Y.J (Type w)]
-  {A : DifferentialGradedAlgebra.{w, w} (toRingCat Y.J Y.O)}
+  {A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
@@ -488,3 +490,4 @@ end Predicate
 end SheafOfModules
 
 end
+end Stacks

@@ -47,45 +47,47 @@ than as a subtraction, so that no truncated subtraction appears.
 * [Stacks Project, Tag 03XW](https://stacks.math.columbia.edu/tag/03XW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {T' T : Scheme.{u}} (t : T' ⟶ T)
+variable {T' T : AlgebraicGeometry.Scheme.{u}} (t : T' ⟶ T)
 
 /-- The image of the diagonal of an étale separated morphism of schemes is open and closed. -/
-public theorem isClopen_range_diagonal [Etale t] [IsSeparated t] :
+public theorem isClopen_range_diagonal [AlgebraicGeometry.Etale t] [AlgebraicGeometry.IsSeparated t] :
     IsClopen (Set.range (pullback.diagonal t).base) :=
-  ⟨(inferInstance : IsClosedImmersion (pullback.diagonal t)).isClosedEmbedding.isClosed_range,
-    (inferInstance : IsOpenImmersion (pullback.diagonal t)).isOpen_range⟩
+  ⟨(inferInstance : AlgebraicGeometry.IsClosedImmersion (pullback.diagonal t)).isClosedEmbedding.isClosed_range,
+    (inferInstance : AlgebraicGeometry.IsOpenImmersion (pullback.diagonal t)).isOpen_range⟩
 
 /-- The open subscheme of `T' ×_T T'` complementary to the image of the diagonal of a separated
 morphism `t : T' ⟶ T`. -/
-public noncomputable def diagonalComplement [IsSeparated t] : (pullback t t).Opens :=
+public noncomputable def diagonalComplement [AlgebraicGeometry.IsSeparated t] : (pullback t t).Opens :=
   ⟨(Set.range (pullback.diagonal t).base)ᶜ, isOpen_compl_iff.mpr
-    (inferInstance : IsClosedImmersion (pullback.diagonal t)).isClosedEmbedding.isClosed_range⟩
+    (inferInstance : AlgebraicGeometry.IsClosedImmersion (pullback.diagonal t)).isClosedEmbedding.isClosed_range⟩
 
 /-- The underlying set of `AlgebraicGeometry.diagonalComplement` is the complement of the image of
 the diagonal. -/
-public theorem coe_diagonalComplement [IsSeparated t] :
+public theorem coe_diagonalComplement [AlgebraicGeometry.IsSeparated t] :
     ((diagonalComplement t : (pullback t t).Opens) : Set ↥(pullback t t))
       = (Set.range (pullback.diagonal t).base)ᶜ :=
   rfl
 
 /-- The complement of the diagonal of an étale separated morphism is a closed subset of
 `T' ×_T T'`. -/
-public theorem isClosed_diagonalComplement [Etale t] [IsSeparated t] :
+public theorem isClosed_diagonalComplement [AlgebraicGeometry.Etale t] [AlgebraicGeometry.IsSeparated t] :
     IsClosed ((diagonalComplement t : (pullback t t).Opens) : Set ↥(pullback t t)) :=
   (isClopen_range_diagonal t).2.isClosed_compl
 
 /-- An étale morphism with quasi-compact source has its fibre degrees bounded by a natural
 number. -/
-public theorem exists_nat_boundsFiberDegrees_of_etale_of_compactSpace {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [Etale f] [CompactSpace X] : ∃ n : ℕ, BoundsFiberDegrees f (n : ℤ) := by
+public theorem exists_nat_boundsFiberDegrees_of_etale_of_compactSpace {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.Etale f] [CompactSpace X] : ∃ n : ℕ, BoundsFiberDegrees f (n : ℤ) := by
   obtain ⟨_, _⟩ := locallyQuasiFinite_of_etale f
   obtain ⟨m, hm⟩ := hasUniversallyBoundedFibers_of_locallyQuasiFinite_of_compactSpace f
   refine ⟨m.toNat, fun y => ?_⟩
@@ -95,7 +97,7 @@ public theorem exists_nat_boundsFiberDegrees_of_etale_of_compactSpace {X Y : Sch
 /-- Let `t : T' ⟶ T` be an étale separated morphism of schemes whose fibre degrees are bounded
 by `n + 1`. Then the fibre degrees of the second projection `T' ×_T T' ⟶ T'`, restricted to the
 complement of the diagonal, are bounded by `n`. -/
-public theorem boundsFiberDegrees_diagonalComplement [Etale t] [IsSeparated t] (n : ℕ)
+public theorem boundsFiberDegrees_diagonalComplement [AlgebraicGeometry.Etale t] [AlgebraicGeometry.IsSeparated t] (n : ℕ)
     (h : BoundsFiberDegrees t ((n + 1 : ℕ) : ℤ)) :
     BoundsFiberDegrees ((diagonalComplement t).ι ≫ pullback.snd t t) ((n : ℕ) : ℤ) := by
   have hp : BoundsFiberDegrees (pullback.snd t t) ((n + 1 : ℕ) : ℤ) :=
@@ -113,7 +115,7 @@ public theorem boundsFiberDegrees_diagonalComplement [Etale t] [IsSeparated t] (
     exact (pullbackSymmetry (pullback.snd t t) g).hom.homeomorph.toEquiv
   have hinj : Function.Injective (pullback.snd (diagonalComplement t).ι h₁).base :=
     (inferInstance :
-      IsOpenImmersion (pullback.snd (diagonalComplement t).ι h₁)).base_open.injective
+      AlgebraicGeometry.IsOpenImmersion (pullback.snd (diagonalComplement t).ι h₁)).base_open.injective
   have hgoal : Cardinal.mk ↥(pullback g ((diagonalComplement t).ι ≫ pullback.snd t t))
       = Cardinal.mk ↥((h₁.base ⁻¹' R)ᶜ) := by
     have e1 : pullback g ((diagonalComplement t).ι ≫ pullback.snd t t)
@@ -126,21 +128,21 @@ public theorem boundsFiberDegrees_diagonalComplement [Etale t] [IsSeparated t] (
       (Cardinal.mk_range_eq _ hinj).symm
     have e4 : Set.range (pullback.snd (diagonalComplement t).ι h₁).base
         = (h₁.base ⁻¹' R)ᶜ := by
-      rw [IsOpenImmersion.range_pullbackSnd]
-      simp only [diagonalComplement, Scheme.Opens.opensRange_ι]
+      rw [AlgebraicGeometry.IsOpenImmersion.range_pullbackSnd]
+      simp only [diagonalComplement, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
       rw [← Set.preimage_compl]
       rfl
     rw [Cardinal.mk_congr e1.hom.homeomorph.toEquiv,
       Cardinal.mk_congr e2.hom.homeomorph.toEquiv, e3, e4]
   rw [hgoal]
   have hne : Nonempty ↥(h₁.base ⁻¹' R) := by
-    obtain ⟨x⟩ : Nonempty (Spec (.of k) : Scheme.{u}) := inferInstance
-    let a : (Spec (.of k) : Scheme.{u}) ⟶ pullback (pullback.snd t t) g :=
+    obtain ⟨x⟩ : Nonempty (AlgebraicGeometry.Spec (.of k) : AlgebraicGeometry.Scheme.{u}) := inferInstance
+    let a : (AlgebraicGeometry.Spec (.of k) : AlgebraicGeometry.Scheme.{u}) ⟶ pullback (pullback.snd t t) g :=
       pullback.lift (g ≫ pullback.diagonal t) (𝟙 _) (by simp)
     have hafst : a ≫ h₁ = g ≫ pullback.diagonal t := pullback.lift_fst _ _ _
     refine ⟨⟨a.base x, ?_⟩⟩
     have hx : h₁.base (a.base x) = (pullback.diagonal t).base (g.base x) := by
-      simpa using congrArg (fun m : (Spec (.of k) : Scheme.{u}) ⟶ pullback t t => m.base x) hafst
+      simpa using congrArg (fun m : (AlgebraicGeometry.Spec (.of k) : AlgebraicGeometry.Scheme.{u}) ⟶ pullback t t => m.base x) hafst
     exact ⟨g.base x, hx.symm⟩
   have hone : (1 : Cardinal) ≤ Cardinal.mk ↥(h₁.base ⁻¹' R) :=
     Cardinal.one_le_iff_ne_zero.mpr (Cardinal.mk_ne_zero_iff.mpr hne)
@@ -158,3 +160,4 @@ public theorem boundsFiberDegrees_diagonalComplement [Etale t] [IsSeparated t] (
 end AlgebraicGeometry
 
 end
+end Stacks

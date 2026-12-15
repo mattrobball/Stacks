@@ -22,15 +22,17 @@ representative of a generic point on the schematic locus, the local ring
 See `StacksFrontier.AlgebraicGeometry.Spaces.BirationalMorphism` for the overview.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The conclusion of Stacks 086U.** An algebraic space over `S` has a representable open
 subspace whose set of points is dense in its space of points.
@@ -249,3 +251,4 @@ noncomputable abbrev GenericChart.localRing
 end AlgebraicGeometry.Space
 
 end
+end Stacks

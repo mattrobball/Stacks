@@ -85,7 +85,7 @@ theorem isAffine_of_forall_isZero_hgroup_one_ideal (Y : Scheme.{u}) [CompactSpac
 /-- A Noetherian scheme receiving a finite surjective morphism from an affine scheme is affine as
 soon as `H¹(X, 𝓘) = 0` for every quasi-coherent sheaf of ideals `𝓘 ⊆ 𝒪_X`. -/
 theorem isAffine_of_isFinite_surjective_of_isNoetherian_of_isZero_hgroup
-    {Z W : Scheme.{u}} (f : Z ⟶ W) [IsFinite f] [Surjective f] [IsAffine Z] [IsNoetherian W]
+    {Z W : Scheme.{u}} (f : Z ⟶ W) [IsFinite f] [Surjective f] [IsAffine Z] [AlgebraicGeometry.IsNoetherian W]
     (hH₁ : ∀ I : Subobject (SheafOfModules.unit W.ringCatSheaf),
       (Subobject.underlying.obj I).IsQuasicoherent →
         IsZero (Hgroup W.ringCatSheaf ⊤ 1 (Subobject.underlying.obj I))) :

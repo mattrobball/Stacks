@@ -88,7 +88,7 @@ variable {X Y : Scheme.{u}}
 quasi-coherent. The statement of the tag below assumes only coherence, so the quasi-coherence
 its ingredients ask for has to be available to instance search. -/
 public instance isQuasicoherent_of_isCoherent_modules {Z : Scheme.{u}} (M : Z.Modules)
-    [M.IsCoherent] : M.IsQuasicoherent :=
+    [(Root.SheafOfModules.IsCoherent M)] : M.IsQuasicoherent :=
   isQuasicoherent_of_isCoherent M
 
 /-- A scalar of `𝒪 ^∧_{Y, y}` acts on `H ᵖ (X_n, ℱ_n)` as any scalar of `𝒪_{Y, y}` with the same
@@ -117,14 +117,14 @@ locally Noetherian, let `ℱ` be a coherent `𝒪_X`-module and let `y` be a poi
 as `𝒪 ^∧_{Y, y}`-modules. -/
 @[stacks 02OD, ega "III 4.2.4" "Degree p = 0 case"]
 public theorem nonempty_adicCompletionHigherDirectImageStalkEquiv (f : X ⟶ Y)
-    [IsLocallyNoetherian Y] [IsProper f] (F : X.Modules) [F.IsCoherent] (y : Y) (p : ℕ) :
+    [IsLocallyNoetherian Y] [IsProper f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (y : Y) (p : ℕ) :
     Nonempty
       (AdicCompletion (stalkMaximalIdeal y) (higherDirectImageStalk f F y p) ≃ₗ[
           AdicCompletion (stalkMaximalIdeal y) (Y.presheaf.stalk y)]
         towerLimit (infinitesimalCohomology f F y p) (infinitesimalCohomologyMap f F y p)) := by
   have hA : IsNoetherianRing ↥(Y.presheaf.stalk y) := inferInstance
   have : IsLocallyNoetherian (stalkBaseChange f y) := inferInstance
-  have : (stalkBaseChangeModule f F y).IsCoherent := isCoherent_pullback _ F
+  have : (Root.SheafOfModules.IsCoherent (stalkBaseChangeModule f F y)) := AlgebraicGeometry.isCoherent_pullback _ F
   have hcoh : Stacks.SheafOfModules.IsCoherent (stalkBaseChangeModule f F y) :=
     Stacks.AlgebraicGeometry.ProperMapping.stacksIsCoherent inferInstance
   -- Flat base change: the stalk of the higher direct image is the cohomology of `X'`.

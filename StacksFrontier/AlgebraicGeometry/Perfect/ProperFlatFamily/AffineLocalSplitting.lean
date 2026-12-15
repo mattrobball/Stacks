@@ -95,9 +95,10 @@ in addition need the identification of `H⁰(E ⊗^L κ(s))` with `H⁰(X_s, �
 * [Stacks Project, Tag 00O0](https://stacks.math.columbia.edu/tag/00O0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -230,3 +231,4 @@ theorem exists_localization_iso_single_homology_biprod_truncGE
 end StacksDraft.Perfect.UnitSplitting
 
 end
+end Stacks

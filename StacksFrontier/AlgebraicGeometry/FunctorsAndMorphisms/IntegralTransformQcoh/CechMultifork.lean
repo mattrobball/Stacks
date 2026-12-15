@@ -50,10 +50,11 @@ Direct image along the second projection preserves limits, being a right adjoint
 * [Stacks Project, Tag 01XL](https://stacks.math.columbia.edu/tag/01XL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -376,19 +377,19 @@ end CechQcoh
 section CechLeftExact
 
 variable (R : Type u) [CommRing R] (X Y : Over (Spec (.of R)))
-  (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom))
+  (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom))
 
 /-- `M ↦ pr_1^* M ⊗ K`, on quasi-coherent modules on `X` with values in all modules on
 `X ×_R Y`. -/
 abbrev pullbackTensorKernel :
-    Scheme.QuasicoherentModules X.left ⥤ (pullback X.hom Y.hom).Modules :=
+    Scheme.QuasicoherentModules X.left ⥤ (Limits.pullback X.hom Y.hom).Modules :=
   (SheafOfModules.isQuasicoherent X.left.ringCatSheaf).ι ⋙
     Scheme.Modules.pullback (pullback.fst X.hom Y.hom) ⋙
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
-      ⟨(pullback X.hom Y.hom).presheaf,
-        Presheaf.isSheaf_of_isSheaf_comp _ ((pullback X.hom Y.hom).presheaf)
+      ⟨(Limits.pullback X.hom Y.hom).presheaf,
+        Presheaf.isSheaf_of_isSheaf_comp _ ((Limits.pullback X.hom Y.hom).presheaf)
           (forget₂ CommRingCat RingCat)
-              ((pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj (K.obj))
+              ((Limits.pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj (K.obj))
 
 /-- **`pr_1^*(−) ⊗ K` restricted to `pr_1^{-1}(U)` only sees the restriction to `U`.** -/
 def pullbackTensorKernelRestrictIso (U : X.left.Opens) :
@@ -462,7 +463,7 @@ def isLimitIntegralTransformCechMultifork (hU : IsOpenCover U)
     IsLimit ((quasicoherentIntegralTransform R X Y K).mapCone (cechMultifork U G)) := by
   let c := cechMultifork U G
   let ιY := (SheafOfModules.isQuasicoherent Y.left.ringCatSheaf).ι
-  let V : ι → (pullback X.hom Y.hom).Opens := fun k => pullback.fst X.hom Y.hom ⁻¹ᵁ U k
+  let V : ι → (Limits.pullback X.hom Y.hom).Opens := fun k => pullback.fst X.hom Y.hom ⁻¹ᵁ U k
   have hV : IsOpenCover V := by
     simpa [IsOpenCover, V, Scheme.Hom.preimage_iSup] using
       congrArg (fun W : X.left.Opens => pullback.fst X.hom Y.hom ⁻¹ᵁ W) hU
@@ -484,3 +485,4 @@ end CechLeftExact
 end AlgebraicGeometry
 
 end
+end Stacks

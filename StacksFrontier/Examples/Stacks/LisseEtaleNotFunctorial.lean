@@ -71,39 +71,41 @@ scheme is the standard-smooth criterion at a vacuous family of points.
 * [Stacks Project, Tag 07BG](https://stacks.math.columbia.edu/tag/07BG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.LisseEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 /-- The constant section `T ↦ c` of the affine line over `Spec R` is a section of its structure
 morphism. -/
 private theorem Spec_map_evalRingHom_comp_Spec_map_C {R : Type u} [CommRing R] (c : R) :
-    Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom c)) ≫
-      Spec.map (CommRingCat.ofHom (Polynomial.C : R →+* Polynomial R)) =
-        𝟙 (Spec (CommRingCat.of R)) := by
-  rw [← Spec.map_comp]
-  convert Spec.map_id (CommRingCat.of R) using 2
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom c)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.C : R →+* Polynomial R)) =
+        𝟙 (AlgebraicGeometry.Spec (CommRingCat.of R)) := by
+  rw [← AlgebraicGeometry.Spec.map_comp]
+  convert AlgebraicGeometry.Spec.map_id (CommRingCat.of R) using 2
   ext r
   simp
 
 /-- The affine line `Spec R[T] ⟶ Spec R` is smooth. -/
 private theorem smooth_Spec_map_C (R : Type u) [CommRing R] :
-    Smooth (Spec.map (CommRingCat.ofHom (Polynomial.C : R →+* Polynomial R))) := by
-  rw [HasRingHomProperty.Spec_iff (P := @Smooth)]
+    AlgebraicGeometry.Smooth (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.C : R →+* Polynomial R))) := by
+  rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Smooth)]
   exact RingHom.smooth_algebraMap.mpr ⟨inferInstance, inferInstance⟩
 
 /-- Two constant sections `T ↦ c` and `T ↦ d` of the affine line over `Spec R` agree after
 base change along `Spec Q ⟶ Spec R` whenever `c` and `d` have the same image in `Q`. -/
 private theorem Spec_map_comp_evalRingHom_eq {R Q : Type u} [CommRing R] [CommRing Q]
     (φ : R →+* Q) {c d : R} (h : φ c = φ d) :
-    Spec.map (CommRingCat.ofHom φ) ≫ Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom c)) =
-      Spec.map (CommRingCat.ofHom φ) ≫
-        Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom d)) := by
-  rw [← Spec.map_comp, ← Spec.map_comp]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom c)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom d)) := by
+  rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
   congr 1
   apply CommRingCat.hom_ext
   apply Polynomial.ringHom_ext'
@@ -112,8 +114,8 @@ private theorem Spec_map_comp_evalRingHom_eq {R Q : Type u} [CommRing R] [CommRi
   · simpa using h
 
 /-- The morphism from the empty scheme is smooth. -/
-private theorem smooth_emptyTo (X : Scheme.{u}) : Smooth (Scheme.emptyTo X) :=
-  (Smooth.iff_forall_exists_isStandardSmooth _).mpr isEmptyElim
+private theorem smooth_emptyTo (X : AlgebraicGeometry.Scheme.{u}) : AlgebraicGeometry.Smooth (AlgebraicGeometry.Scheme.emptyTo X) :=
+  (AlgebraicGeometry.Smooth.iff_forall_exists_isStandardSmooth _).mpr isEmptyElim
 
 /-- **Stacks 07BG.** *The lisse-étale site is not functorial, even for morphisms of schemes.*
 
@@ -126,7 +128,7 @@ exact left adjoint.
 See the module documentation for the counterexample. -/
 @[stacks 07BG]
 theorem exists_not_isMorphismOfSites_pullback :
-    ∃ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    ∃ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
       (X Y : BigFppfOver B S hS) (f : X ⟶ Y)
       (F : LisseEtale.{u, w} B S hS (schemeStack.{u, w} B S hS Y) ⥤
         LisseEtale.{u, w} B S hS (schemeStack.{u, w} B S hS X)),
@@ -144,12 +146,12 @@ theorem exists_not_isMorphismOfSites_pullback :
   let eQ : Q ≃+* ZMod 2 := ULift.ringEquiv
   have : IsDomain R := Function.Injective.isDomain eR eR.injective
   let φ : R →+* Q := eQ.symm.toRingHom.comp ((Int.castRingHom (ZMod 2)).comp eR.toRingHom)
-  let S : Scheme.{u} := Spec (.of R)
-  let X₀ : Scheme.{u} := Spec (.of Q)
-  let A : Scheme.{u} := Spec (.of (Polynomial R))
-  let p : X₀ ⟶ S := Spec.map (CommRingCat.ofHom φ)
-  let AtoS : A ⟶ S := Spec.map (CommRingCat.ofHom (Polynomial.C : R →+* Polynomial R))
-  let S₀ : Set Scheme.{u} := {S, X₀, A, ∅}
+  let S : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of R)
+  let X₀ : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of Q)
+  let A : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of (Polynomial R))
+  let p : X₀ ⟶ S := AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)
+  let AtoS : A ⟶ S := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.C : R →+* Polynomial R))
+  let S₀ : Set AlgebraicGeometry.Scheme.{u} := {S, X₀, A, ∅}
   have : Small.{u} S₀ := by
     dsimp [S₀]
     infer_instance
@@ -157,7 +159,7 @@ theorem exists_not_isMorphismOfSites_pullback :
   have hSite : B.Contains S := hB S (by simp [S₀])
   have hX : B.Contains X₀ := hB X₀ (by simp [S₀])
   have hA : B.Contains A := hB A (by simp [S₀])
-  have hE₀ : B.Contains (∅ : Scheme.{u}) := hB _ (by simp [S₀])
+  have hE₀ : B.Contains (∅ : AlgebraicGeometry.Scheme.{u}) := hB _ (by simp [S₀])
   let T := BigFppfOver.toScheme B S hSite
   let Y : BigFppfOver B S hSite := Over.mk (𝟙 (B.obj hSite))
   let pB : B.obj hX ⟶ B.obj hSite :=
@@ -168,8 +170,8 @@ theorem exists_not_isMorphismOfSites_pullback :
     isContinuous_pullback.{u, w} B S hSite f, ?_⟩
   intro hmor
   -- the two constant sections of the affine line over `S`
-  let a₀ : S ⟶ A := Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : R)))
-  let a₂ : S ⟶ A := Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (2 : R)))
+  let a₀ : S ⟶ A := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : R)))
+  let a₂ : S ⟶ A := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (2 : R)))
   have hpa : p ≫ a₀ = p ≫ a₂ := Spec_map_comp_evalRingHom_eq φ (by
     norm_num [φ, eQ, eR, ULift.ringEquiv]
     rfl)
@@ -177,21 +179,21 @@ theorem exists_not_isMorphismOfSites_pullback :
   let AtoSB := B.inclusion.preimage (X := B.obj hA) (Y := B.obj hSite) AtoS
   let AO : BigFppfOver B S hSite := Over.mk AtoSB
   let q : AO ⟶ Y := Over.homMk AtoSB (by simp [AO, Y])
-  have hq : Smooth (T.map q) := by
-    change Smooth (B.inclusion.map AtoSB)
+  have hq : AlgebraicGeometry.Smooth (T.map q) := by
+    change AlgebraicGeometry.Smooth (B.inclusion.map AtoSB)
     rw [Functor.map_preimage]
     exact smooth_Spec_map_C R
   let V : LisseEtale.{u, w} B S hSite (schemeStack.{u, w} B S hSite Y) :=
     ⟨Over.mk q, (smoothObject_schemeStack_iff.{u, w} B S hSite Y _).mpr hq⟩
   let T₀ : LisseEtale.{u, w} B S hSite (schemeStack.{u, w} B S hSite Y) :=
     ⟨Over.mk (𝟙 Y), (smoothObject_schemeStack_iff.{u, w} B S hSite Y _).mpr (by
-      change Smooth (T.map (𝟙 Y))
+      change AlgebraicGeometry.Smooth (T.map (𝟙 Y))
       rw [T.map_id]
       infer_instance)⟩
   let aB := B.inclusion.preimage (X := B.obj hSite) (Y := B.obj hA) a₀
   let bB := B.inclusion.preimage (X := B.obj hSite) (Y := B.obj hA) a₂
   have hsec (c : R) : B.inclusion.preimage (X := B.obj hSite) (Y := B.obj hA)
-      (Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom c))) ≫ AtoSB = 𝟙 (B.obj hSite) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom c))) ≫ AtoSB = 𝟙 (B.obj hSite) := by
     apply B.inclusion.map_injective
     rw [B.inclusion.map_id, B.inclusion.map_comp, B.inclusion.map_preimage,
       B.inclusion.map_preimage]
@@ -203,18 +205,18 @@ theorem exists_not_isMorphismOfSites_pullback :
   let a : T₀ ⟶ V := ObjectProperty.homMk (Over.homMk aO (Over.OverMorphism.ext haB))
   let b : T₀ ⟶ V := ObjectProperty.homMk (Over.homMk bO (Over.OverMorphism.ext hbB))
   -- the empty smooth object, and the collapsed equaliser of `a` and `b`
-  let zB := B.inclusion.preimage (X := B.obj hE₀) (Y := B.obj hSite) (Scheme.emptyTo S)
+  let zB := B.inclusion.preimage (X := B.obj hE₀) (Y := B.obj hSite) (AlgebraicGeometry.Scheme.emptyTo S)
   let ZO : BigFppfOver B S hSite := Over.mk zB
   let z : ZO ⟶ Y := Over.homMk zB (by simp [ZO, Y])
-  have hZOempty : IsEmpty (T.obj ZO) := inferInstanceAs (IsEmpty (∅ : Scheme.{u}))
+  have hZOempty : IsEmpty (T.obj ZO) := inferInstanceAs (IsEmpty (∅ : AlgebraicGeometry.Scheme.{u}))
   let Ez : LisseEtale.{u, w} B S hSite (schemeStack.{u, w} B S hSite Y) :=
     ⟨Over.mk z, (smoothObject_schemeStack_iff.{u, w} B S hSite Y _).mpr (by
-      change Smooth (B.inclusion.map zB)
+      change AlgebraicGeometry.Smooth (B.inclusion.map zB)
       rw [Functor.map_preimage]
       exact smooth_emptyTo S)⟩
   have hEzempty : IsEmpty (B.inclusion.obj
       ((toSchemes.{u, w} B S hSite (schemeStack.{u, w} B S hSite Y)).obj Ez)) :=
-    inferInstanceAs (IsEmpty (∅ : Scheme.{u}))
+    inferInstanceAs (IsEmpty (∅ : AlgebraicGeometry.Scheme.{u}))
   let e : Ez ⟶ T₀ := homOfIsEmpty.{u, w} B S hSite Ez T₀
   have he : e ≫ a = e ≫ b := hom_ext_of_isEmpty.{u, w} B S hSite _ _
   have hempty : ∀ c : Fork a b, IsEmpty (B.inclusion.obj
@@ -224,12 +226,12 @@ theorem exists_not_isMorphismOfSites_pullback :
     let k := c.ι
     have hk : k ≫ a = k ≫ b := c.condition
     have hkbase : k.hom.left = W.obj.hom := by simpa [T₀] using Over.w k.hom
-    let g : T.obj W.obj.left ⟶ Spec (CommRingCat.of R) := T.map k.hom.left
-    have hgs : Smooth g := by
-      change Smooth (T.map k.hom.left)
+    let g : T.obj W.obj.left ⟶ AlgebraicGeometry.Spec (CommRingCat.of R) := T.map k.hom.left
+    have hgs : AlgebraicGeometry.Smooth g := by
+      change AlgebraicGeometry.Smooth (T.map k.hom.left)
       rw [hkbase]
       exact (smoothObject_schemeStack_iff.{u, w} B S hSite Y W.obj).mp W.property
-    have hgf : Flat g := inferInstance
+    have hgf : AlgebraicGeometry.Flat g := inferInstance
     have hr2 : (2 : R) ≠ 0 := fun h => absurd (congrArg ULift.down h : (2 : ℤ) = 0) (by norm_num)
     refine @isEmpty_of_flat_of_eval_sections_eq R _ _ (2 : R) hr2 _ g hgf ?_
     have h := congrArg (fun m : W ⟶ V => T.map m.hom.left) hk
@@ -270,7 +272,7 @@ theorem exists_not_isMorphismOfSites_pullback :
         Limits.pullback.fst T₀.obj.hom f ≫ bO
       rw [hfst, Category.assoc, Category.assoc, hfa]
     · rw [h2 a.hom, h2 b.hom]
-  have hcov := IsMorphismOfSites.bot_mem_of_equalizer_collapsed
+  have hcov := CategoryTheory.IsMorphismOfSites.bot_mem_of_equalizer_collapsed
     (pullback.{u, w} B S hSite f)
     (topology.{u, w} B S hSite (schemeStack.{u, w} B S hSite Y))
     (topology.{u, w} B S hSite (schemeStack.{u, w} B S hSite X))
@@ -293,8 +295,9 @@ theorem exists_not_isMorphismOfSites_pullback :
       (pullback.{u, w} B S hSite f).obj Ez) :=
     ⟨fun m => isEmptyElim ((B.inclusion.map
       ((toSchemes.{u, w} B S hSite (schemeStack.{u, w} B S hSite X)).map m)) x₀)⟩
-  exact GrothendieckTopology.bot_notMem_of_isEmpty_hom _ _ _ hno hcov
+  exact CategoryTheory.GrothendieckTopology.bot_notMem_of_isEmpty_hom _ _ _ hno hcov
 
 end AlgebraicGeometry.Stack.LisseEtale
 
 end
+end Stacks

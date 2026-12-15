@@ -233,7 +233,7 @@ end Stacks.ConstantSheaf
 
 namespace AlgebraicGeometry.SmallEtale
 
-variable (B : BigEtaleSite.{u}) (W : Scheme.{u}) (hW : B.Contains W)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (W : Scheme.{u}) (hW : B.Contains W)
 
 /-- The final object of the small étale site of a scheme with a point is not sheaf theoretically
 empty: the underlying scheme of that final object is `W` itself, so a point of it is exactly a
@@ -242,10 +242,10 @@ point of `W`.
 The point is taken as an explicit argument rather than as a `Nonempty` instance: the hypothesis
 is genuinely necessary — over an empty `W` the empty sieve *does* cover — and naming the witness
 keeps that visible at every use site. -/
-theorem not_bot_mem_topology_final
-    (w : (SmallEtale.toScheme B W hW).obj (SmallEtale.final B W hW)) :
-    (⊥ : Sieve (SmallEtale.final B W hW)) ∉
-      SmallEtale.topology B W hW (SmallEtale.final B W hW) :=
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.not_bot_mem_topology_final
+    (w : (Stacks.AlgebraicGeometry.SmallEtale.toScheme B W hW).obj (Stacks.AlgebraicGeometry.SmallEtale.final B W hW)) :
+    (⊥ : Sieve (Stacks.AlgebraicGeometry.SmallEtale.final B W hW)) ∉
+      Stacks.AlgebraicGeometry.SmallEtale.topology B W hW (Stacks.AlgebraicGeometry.SmallEtale.final B W hW) :=
   Stacks.EtaleCohomology.not_bot_mem_smallEtaleTopology B W hW w
 
 /-- **On the small étale site of an irreducible scheme any two objects which are not sheaf
@@ -254,20 +254,20 @@ either**, namely their fibre product over the final object. Its underlying schem
 product of the underlying schemes, which has a point because the two structure morphisms are
 étale, hence open, so their images are nonempty opens of the irreducible `W` and therefore
 meet. -/
-theorem exists_refinement_not_bot_mem_of_irreducibleSpace [IrreducibleSpace W]
-    (Y Z : SmallEtale B W hW) (hY : (⊥ : Sieve Y) ∉ SmallEtale.topology B W hW Y)
-    (hZ : (⊥ : Sieve Z) ∉ SmallEtale.topology B W hW Z) :
-    ∃ (Q : SmallEtale B W hW) (_ : Q ⟶ Y) (_ : Q ⟶ Z),
-      (⊥ : Sieve Q) ∉ SmallEtale.topology B W hW Q := by
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.exists_refinement_not_bot_mem_of_irreducibleSpace [IrreducibleSpace W]
+    (Y Z : Stacks.AlgebraicGeometry.SmallEtale B W hW) (hY : (⊥ : Sieve Y) ∉ Stacks.AlgebraicGeometry.SmallEtale.topology B W hW Y)
+    (hZ : (⊥ : Sieve Z) ∉ Stacks.AlgebraicGeometry.SmallEtale.topology B W hW Z) :
+    ∃ (Q : Stacks.AlgebraicGeometry.SmallEtale B W hW) (_ : Q ⟶ Y) (_ : Q ⟶ Z),
+      (⊥ : Sieve Q) ∉ Stacks.AlgebraicGeometry.SmallEtale.topology B W hW Q := by
   obtain ⟨y⟩ := Stacks.EtaleCohomology.nonempty_of_not_bot_mem_smallEtaleTopology B W hW hY
   obtain ⟨z⟩ := Stacks.EtaleCohomology.nonempty_of_not_bot_mem_smallEtaleTopology B W hW hZ
-  let F := SmallEtale.toScheme B W hW
-  let cY := (SmallEtale.finalIsTerminal B W hW).from Y
-  let cZ := (SmallEtale.finalIsTerminal B W hW).from Z
-  have hopen : ∀ X : SmallEtale B W hW,
-      IsOpen (Set.range (F.map ((SmallEtale.finalIsTerminal B W hW).from X)).base) := fun X =>
+  let F := Stacks.AlgebraicGeometry.SmallEtale.toScheme B W hW
+  let cY := (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B W hW).from Y
+  let cZ := (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B W hW).from Z
+  have hopen : ∀ X : Stacks.AlgebraicGeometry.SmallEtale B W hW,
+      IsOpen (Set.range (F.map ((Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B W hW).from X)).base) := fun X =>
     (B.inclusion.map X.obj.hom).isOpenMap.isOpen_range
-  have hirr : PreirreducibleSpace (F.obj (SmallEtale.final B W hW)) :=
+  have hirr : PreirreducibleSpace (F.obj (Stacks.AlgebraicGeometry.SmallEtale.final B W hW)) :=
     inferInstanceAs (PreirreducibleSpace W)
   obtain ⟨t, ht⟩ := nonempty_preirreducible_inter (hopen Y) (hopen Z)
     ⟨(F.map cY).base y, y, rfl⟩ ⟨(F.map cZ).base z, z, rfl⟩
@@ -288,24 +288,24 @@ family is nonempty because `W` has a point.
 Injectivity alone needs no more than `Nonempty W`; irreducibility is what makes the unit
 *surjective* as well, in
 `AlgebraicGeometry.SmallEtale.bijective_constantModuleSheafUnit_final`. -/
-theorem injective_constantModuleSheafUnit_final [IrreducibleSpace W]
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.injective_constantModuleSheafUnit_final [IrreducibleSpace W]
     (M : ModuleCat.{u + 1} Λ) :
     Function.Injective
-      ((constantSheafAdj (SmallEtale.topology B W hW) (ModuleCat.{u + 1} Λ)
-        (SmallEtale.finalIsTerminal B W hW)).unit.app M) :=
+      ((constantSheafAdj (Stacks.AlgebraicGeometry.SmallEtale.topology B W hW) (ModuleCat.{u + 1} Λ)
+        (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B W hW)).unit.app M) :=
   Stacks.ConstantSheaf.injective_constantSheafAdj_unit_app_of_not_bot_mem.{u, u + 1, u + 1}
-    (SmallEtale.topology B W hW) (SmallEtale.finalIsTerminal B W hW)
-    (not_bot_mem_topology_final B W hW
-      (show (SmallEtale.toScheme B W hW).obj (SmallEtale.final B W hW) from
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B W hW) (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B W hW)
+    (Stacks.AlgebraicGeometry.SmallEtale.not_bot_mem_topology_final B W hW
+      (show (Stacks.AlgebraicGeometry.SmallEtale.toScheme B W hW).obj (Stacks.AlgebraicGeometry.SmallEtale.final B W hW) from
         Nonempty.some (inferInstanceAs (Nonempty W)))) M
 
 /-- **The unit of the constant sheaf of `Λ`-modules on the small étale site of an irreducible
 scheme is a monomorphism of `Λ`-modules**, which is
 `AlgebraicGeometry.SmallEtale.injective_constantModuleSheafUnit_final` read categorically. -/
-theorem mono_constantModuleSheafUnit_final [IrreducibleSpace W] (M : ModuleCat.{u + 1} Λ) :
-    Mono ((constantSheafAdj (SmallEtale.topology B W hW) (ModuleCat.{u + 1} Λ)
-      (SmallEtale.finalIsTerminal B W hW)).unit.app M) :=
-  (ModuleCat.mono_iff_injective _).2 (injective_constantModuleSheafUnit_final B W hW Λ M)
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.mono_constantModuleSheafUnit_final [IrreducibleSpace W] (M : ModuleCat.{u + 1} Λ) :
+    Mono ((constantSheafAdj (Stacks.AlgebraicGeometry.SmallEtale.topology B W hW) (ModuleCat.{u + 1} Λ)
+      (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B W hW)).unit.app M) :=
+  (ModuleCat.mono_iff_injective _).2 (Stacks.AlgebraicGeometry.SmallEtale.injective_constantModuleSheafUnit_final B W hW Λ M)
 
 /-- **The global sections of the constant sheaf of `Λ`-modules on the small étale site of an
 irreducible scheme are exactly the constants.** Sheafification is locally surjective, so a global
@@ -313,37 +313,37 @@ section is a constant on a covering family of the final object; two members of t
 are not sheaf theoretically empty are compared on their fibre product, which is not sheaf
 theoretically empty because `W` is irreducible, so they carry the same constant; and on a member
 which is sheaf theoretically empty there is only one section. -/
-theorem bijective_constantModuleSheafUnit_final [IrreducibleSpace W]
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.bijective_constantModuleSheafUnit_final [IrreducibleSpace W]
     (M : ModuleCat.{u + 1} Λ) :
     Function.Bijective
-      ((constantSheafAdj (SmallEtale.topology B W hW) (ModuleCat.{u + 1} Λ)
-        (SmallEtale.finalIsTerminal B W hW)).unit.app M) := by
-  rw [Stacks.ConstantSheaf.constantSheafAdj_unit_app (SmallEtale.topology B W hW)
-    (ModuleCat.{u + 1} Λ) (SmallEtale.finalIsTerminal B W hW) M]
+      ((constantSheafAdj (Stacks.AlgebraicGeometry.SmallEtale.topology B W hW) (ModuleCat.{u + 1} Λ)
+        (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B W hW)).unit.app M) := by
+  rw [Stacks.ConstantSheaf.constantSheafAdj_unit_app (Stacks.AlgebraicGeometry.SmallEtale.topology B W hW)
+    (ModuleCat.{u + 1} Λ) (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B W hW) M]
   exact Stacks.ConstantSheaf.bijective_toSheafify_const_app_of_forall_exists_refinement.{u, u + 1,
-    u + 1} (SmallEtale.topology B W hW) M (SmallEtale.finalIsTerminal B W hW)
-    (not_bot_mem_topology_final B W hW
-      (show (SmallEtale.toScheme B W hW).obj (SmallEtale.final B W hW) from
+    u + 1} (Stacks.AlgebraicGeometry.SmallEtale.topology B W hW) M (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B W hW)
+    (Stacks.AlgebraicGeometry.SmallEtale.not_bot_mem_topology_final B W hW
+      (show (Stacks.AlgebraicGeometry.SmallEtale.toScheme B W hW).obj (Stacks.AlgebraicGeometry.SmallEtale.final B W hW) from
         Nonempty.some (inferInstanceAs (Nonempty W))))
-    (exists_refinement_not_bot_mem_of_irreducibleSpace B W hW)
+    (Stacks.AlgebraicGeometry.SmallEtale.exists_refinement_not_bot_mem_of_irreducibleSpace B W hW)
 
 /-- **The unit of the constant sheaf of `Λ`-modules on the small étale site of an irreducible
 scheme is an isomorphism**, which is
 `AlgebraicGeometry.SmallEtale.bijective_constantModuleSheafUnit_final` read categorically. -/
-theorem isIso_constantModuleSheafUnit_final [IrreducibleSpace W] (M : ModuleCat.{u + 1} Λ) :
-    IsIso ((constantSheafAdj (SmallEtale.topology B W hW) (ModuleCat.{u + 1} Λ)
-      (SmallEtale.finalIsTerminal B W hW)).unit.app M) :=
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isIso_constantModuleSheafUnit_final [IrreducibleSpace W] (M : ModuleCat.{u + 1} Λ) :
+    IsIso ((constantSheafAdj (Stacks.AlgebraicGeometry.SmallEtale.topology B W hW) (ModuleCat.{u + 1} Λ)
+      (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B W hW)).unit.app M) :=
   (ConcreteCategory.isIso_iff_bijective _).2
-    (bijective_constantModuleSheafUnit_final B W hW Λ M)
+    (Stacks.AlgebraicGeometry.SmallEtale.bijective_constantModuleSheafUnit_final B W hW Λ M)
 
 /-- **The constant sheaf of `Λ`-modules on the small étale site of an irreducible scheme has the
 module itself as its global sections**, by the unit of the constant sheaf adjunction. -/
-def constantModuleSheafSectionsIsoFinal [IrreducibleSpace W] (M : ModuleCat.{u + 1} Λ) :
-    M ≅ ((constantSheaf (SmallEtale.topology B W hW) (ModuleCat.{u + 1} Λ)).obj M).obj.obj
-      (op (SmallEtale.final B W hW)) :=
-  have := isIso_constantModuleSheafUnit_final B W hW Λ M
-  asIso ((constantSheafAdj (SmallEtale.topology B W hW) (ModuleCat.{u + 1} Λ)
-    (SmallEtale.finalIsTerminal B W hW)).unit.app M)
+def _root_.Stacks.AlgebraicGeometry.SmallEtale.constantModuleSheafSectionsIsoFinal [IrreducibleSpace W] (M : ModuleCat.{u + 1} Λ) :
+    M ≅ ((constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B W hW) (ModuleCat.{u + 1} Λ)).obj M).obj.obj
+      (op (Stacks.AlgebraicGeometry.SmallEtale.final B W hW)) :=
+  have := Stacks.AlgebraicGeometry.SmallEtale.isIso_constantModuleSheafUnit_final B W hW Λ M
+  asIso ((constantSheafAdj (Stacks.AlgebraicGeometry.SmallEtale.topology B W hW) (ModuleCat.{u + 1} Λ)
+    (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B W hW)).unit.app M)
 
 end AlgebraicGeometry.SmallEtale
 

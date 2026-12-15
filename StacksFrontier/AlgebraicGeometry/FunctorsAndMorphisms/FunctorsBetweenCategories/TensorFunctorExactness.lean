@@ -28,7 +28,9 @@ file records when that functor is exact: exactly when `K` is flat as an `A`-modu
 
 @[expose] public section
 
+namespace Stacks
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 universe u
 
@@ -69,12 +71,12 @@ underlying `K`. -/
 private noncomputable def extendScalarsTensorForgetIso
     {A B C : Type u} [CommRing A] [CommRing B] [CommRing C] (f : A →+* C) (g : B →+* C)
     (K : ModuleCat.{u} C) :
-    (extendScalars f ⋙ (MonoidalCategory.tensoringRight (ModuleCat.{u} C)).obj K ⋙
-        restrictScalars g) ⋙ forget₂ (ModuleCat.{u} B) AddCommGrpCat.{u} ≅
-      MonoidalCategory.tensorRight ((restrictScalars f).obj K) ⋙
+    (_root_.ModuleCat.extendScalars f ⋙ (MonoidalCategory.tensoringRight (ModuleCat.{u} C)).obj K ⋙
+        _root_.ModuleCat.restrictScalars g) ⋙ forget₂ (ModuleCat.{u} B) AddCommGrpCat.{u} ≅
+      MonoidalCategory.tensorRight ((_root_.ModuleCat.restrictScalars f).obj K) ⋙
         forget₂ (ModuleCat.{u} A) AddCommGrpCat.{u} := by
   letI : Algebra A C := f.toAlgebra
-  letI : Module A (K : Type u) := ((restrictScalars f).obj K).isModule
+  letI : Module A (K : Type u) := ((_root_.ModuleCat.restrictScalars f).obj K).isModule
   letI : IsScalarTower A C (K : Type u) := IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   refine NatIso.ofComponents
     (fun M => (rawBaseChangeAddEquiv A C (K : Type u) (M : Type u)).toAddCommGrpIso) ?_
@@ -87,7 +89,7 @@ private noncomputable def extendScalarsTensorForgetIso
 private noncomputable abbrev tensorFunctorLeftRestrict
     (R A B : Type u) [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
     (K : ModuleCat.{u} (A ⊗[R] B)) : ModuleCat.{u} A :=
-  (restrictScalars
+  (_root_.ModuleCat.restrictScalars
     (Algebra.TensorProduct.includeLeftRingHom (R := R) (A := A) (B := B))).obj K
 
 /-- Tensoring with an `A ⊗[R] B`-module `K`, read in additive groups, is tensoring over `A` with
@@ -122,7 +124,7 @@ public theorem tensorFunctor_preservesFiniteLimits_iff_flat
     (R A B : Type u) [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
     (K : ModuleCat.{u} (A ⊗[R] B)) :
     PreservesFiniteLimits (tensorFunctor R A B K) ↔
-      Module.Flat A ((restrictScalars
+      Module.Flat A ((_root_.ModuleCat.restrictScalars
         (Algebra.TensorProduct.includeLeftRingHom (R := R) (A := A) (B := B))).obj K) := by
   rw [Module.Flat.iff_preservesFiniteLimits_tensorRight]
   constructor
@@ -138,7 +140,7 @@ public theorem tensorFunctor_exact_iff_flat
     (R A B : Type u) [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
     (K : ModuleCat.{u} (A ⊗[R] B)) :
     exactFunctor (ModuleCat.{u} A) (ModuleCat.{u} B) (tensorFunctor R A B K) ↔
-      Module.Flat A ((restrictScalars
+      Module.Flat A ((_root_.ModuleCat.restrictScalars
         (Algebra.TensorProduct.includeLeftRingHom (R := R) (A := A) (B := B))).obj K) := by
   rw [exactFunctor_iff]
   exact ⟨fun h => (tensorFunctor_preservesFiniteLimits_iff_flat R A B K).mp h.1, fun h =>
@@ -146,3 +148,4 @@ public theorem tensorFunctor_exact_iff_flat
       tensorFunctor_preservesFiniteColimits R A B K⟩⟩
 
 end ModuleCat
+end Stacks

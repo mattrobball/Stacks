@@ -42,48 +42,50 @@ applied to the spectrum of the ring of global functions.
 * [Stacks Project, Tag 03G6](https://stacks.math.columbia.edu/tag/03G6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The functor of points of a scheme on the site -/
 
 /-- The functor of points of a scheme, restricted to the big fppf site of `S`. -/
-abbrev schemePoints (T : Scheme.{u}) : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
+abbrev schemePoints (T : AlgebraicGeometry.Scheme.{u}) : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
   (BigFppfOver.toScheme B S hS).op ⋙ yoneda.obj T
 
 /-- **The functor of points of a scheme is a sheaf on the big fppf site of `S`.** -/
-theorem isSheaf_schemePoints (T : Scheme.{u}) :
+theorem isSheaf_schemePoints (T : AlgebraicGeometry.Scheme.{u}) :
     Presheaf.IsSheaf (BigFppfOver.topology B S hS) (schemePoints B S hS T) := by
   have _ := BigFppfOver.toScheme_isContinuous B S hS
-  have hT : Presheaf.IsSheaf Scheme.fppfTopology (yoneda.obj T) :=
+  have hT : Presheaf.IsSheaf AlgebraicGeometry.Scheme.fppfTopology (yoneda.obj T) :=
     (isSheaf_iff_isSheaf_of_type _ _).2
       (GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable
-        (J := Scheme.fppfTopology) (yoneda.obj T))
+        (J := AlgebraicGeometry.Scheme.fppfTopology) (yoneda.obj T))
   exact (BigFppfOver.toScheme B S hS).op_comp_isSheaf_of_isSheaf
-    (BigFppfOver.topology B S hS) Scheme.fppfTopology _ hT
+    (BigFppfOver.topology B S hS) AlgebraicGeometry.Scheme.fppfTopology _ hT
 
 /-! ### The morphism of schemes attached to a homomorphism into global functions -/
 
 /-- The morphism of schemes `Y ⟶ Spec A` attached to a ring homomorphism
 `A →+* Γ(Y, ⊤)` by the `Γ`–`Spec` adjunction. -/
-def specMapOfGlobalHom {Y : Scheme.{u}} (A : Type u) [CommRing A] (ψ : A →+* Γ(Y, ⊤)) :
-    Y ⟶ Spec (CommRingCat.of A) :=
-  Y.toSpecΓ ≫ Spec.map (CommRingCat.ofHom ψ)
+def specMapOfGlobalHom {Y : AlgebraicGeometry.Scheme.{u}} (A : Type u) [CommRing A] (ψ : A →+* Γ(Y, ⊤)) :
+    Y ⟶ AlgebraicGeometry.Spec (CommRingCat.of A) :=
+  Y.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ)
 
 /-- Attaching a morphism to `Spec A` to a homomorphism into global functions is natural: the
 composite with a morphism of schemes is attached to the pullback of functions. -/
-theorem comp_specMapOfGlobalHom {Y Y' : Scheme.{u}} (A : Type u) [CommRing A]
+theorem comp_specMapOfGlobalHom {Y Y' : AlgebraicGeometry.Scheme.{u}} (A : Type u) [CommRing A]
     (g : Y' ⟶ Y) (ψ : A →+* Γ(Y, ⊤)) :
     g ≫ specMapOfGlobalHom A ψ = specMapOfGlobalHom A (g.appTop.hom.comp ψ) := by
-  rw [specMapOfGlobalHom, ← Category.assoc, Scheme.toSpecΓ_naturality, Category.assoc,
-    specMapOfGlobalHom, ← Spec.map_comp]
+  rw [specMapOfGlobalHom, ← Category.assoc, AlgebraicGeometry.Scheme.toSpecΓ_naturality, Category.assoc,
+    specMapOfGlobalHom, ← AlgebraicGeometry.Spec.map_comp]
   rfl
 
 /-! ### The canonical morphism to the spectrum -/
@@ -95,13 +97,13 @@ restriction to every étale scheme chart `V` of `X` is the morphism of schemes a
 followed by restriction of functions to `V`. -/
 theorem exists_specMap_of_globalHom (X : AlgebraicSpaces B S hS) (A : Type u) [CommRing A]
     (φ : A →+* globalFunctions B S hS X.obj) :
-    ∃ p : X.obj ⟶ schemePoints B S hS (Spec (CommRingCat.of A)),
+    ∃ p : X.obj ⟶ schemePoints B S hS (AlgebraicGeometry.Spec (CommRingCat.of A)),
       ∀ V : SmallEtale B S hS X.obj,
         yonedaEquiv (V.obj.hom ≫ p) =
           specMapOfGlobalHom A ((globalFunctionsChartRestriction B S hS X V).comp φ) := by
   classical
   let J := BigFppfOver.topology B S hS
-  let Q := schemePoints B S hS (Spec (CommRingCat.of A))
+  let Q := schemePoints B S hS (AlgebraicGeometry.Spec (CommRingCat.of A))
   have hQ : Presheaf.IsSheaf J Q := isSheaf_schemePoints B S hS _
   let r (V : SmallEtale B S hS X.obj) : Q.obj (op V.obj.left) :=
     specMapOfGlobalHom A ((globalFunctionsChartRestriction B S hS X V).comp φ)
@@ -156,9 +158,9 @@ theorem exists_specMap_of_globalHom (X : AlgebraicSpaces B S hS) (A : Type u) [C
     exact (hk iC).trans (hk jC).symm
   have he := congrArg yonedaEquiv hlocal
   rw [← yonedaEquiv_naturality, ← yonedaEquiv_naturality] at he
-  have _ : Surjective ((BigFppfOver.toScheme B S hS).map j) :=
+  have _ : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map j) :=
     D.surjective.property V.obj.hom (yoneda.map i) j hpull
-  have _ : Etale ((BigFppfOver.toScheme B S hS).map j) := hjEtale
+  have _ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map j) := hjEtale
   have _ : Epi ((BigFppfOver.toScheme B S hS).map j) :=
     AlgebraicGeometry.Flat.epi_of_flat_of_surjective _
   have hinj : Function.Injective (Q.map j.op) := fun a b hab =>
@@ -168,3 +170,4 @@ theorem exists_specMap_of_globalHom (X : AlgebraicSpaces B S hS) (A : Type u) [C
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -45,9 +45,10 @@ that takes these compatibilities as hypotheses is
 structure maps is `AlgebraicGeometry.RingedSite.Hom.relocalized_fSharpInverseImage_forget`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open AlgebraicGeometry.RingedToposHom
 
 universe u
@@ -154,3 +155,4 @@ noncomputable def Hom.relocalizedCompInverseImageIso :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

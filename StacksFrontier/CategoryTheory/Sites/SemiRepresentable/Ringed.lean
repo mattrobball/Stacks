@@ -37,11 +37,12 @@ construction `localization`.
 * [Stacks Project, Tag 0D85](https://stacks.math.columbia.edu/tag/0D85)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u r
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.SemiRepresentable
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.SemiRepresentable
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -80,3 +81,4 @@ noncomputable def localization' (X : RingedSite.{u, v, r})
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

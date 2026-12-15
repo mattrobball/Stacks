@@ -23,19 +23,21 @@ These are additions to
 `StacksFrontier.AlgebraicGeometry.Spaces.SurjectiveOnPoints`, kept as a separate file.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A scheme morphism property stable under base change holds for `f` once it holds for the
 Yoneda image of `f` relative to the represented morphisms. -/
-private theorem map_of_relative_yoneda_map (P : MorphismProperty Scheme.{u})
+private theorem map_of_relative_yoneda_map (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.IsStableUnderBaseChange] {U V : BigFppfOver B S hS} (f : U ⟶ V)
     (h : (P.inverseImage (BigFppfOver.toScheme B S hS)).relative yoneda (yoneda.map f)) :
     P ((BigFppfOver.toScheme B S hS).map f) := by
@@ -68,3 +70,4 @@ theorem surjective_toScheme_map_of_isSurjective_yoneda_map {U V : BigFppfOver B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -42,7 +42,8 @@ sections, which are the elements of `k[M]` with vanishing first coordinate, i.e.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open RingedSpaceModuleAdjunction AlgebraicGeometry.RingedSpaceThickening
 
 universe u
@@ -181,9 +182,9 @@ theorem smul_tildeTopSection (r : k) (m : M) :
 vanishing at the closed point is `(0, m)`, and goes to the global section of `M^~` given by
 `m`. -/
 def squareZeroIdealTop :
-    (SheafOfModules.evaluation _ (op ⊤)).obj (AlgebraicGeometry.SheafOfModules.idealSheaf
+    (_root_.SheafOfModules.evaluation _ (op ⊤)).obj (AlgebraicGeometry.SheafOfModules.idealSheaf
       (residueSpecMap ((squareZeroExtensionArtinian.{u, u, u} Λ k).obj M)).toLRSHom.toShHom) ⟶
-      (SheafOfModules.evaluation _ (op ⊤)).obj ((modulePushforward (residueSpecMap
+      (_root_.SheafOfModules.evaluation _ (op ⊤)).obj ((modulePushforward (residueSpecMap
         ((squareZeroExtensionArtinian.{u, u, u} Λ k).obj M)).toLRSHom.toShHom).obj
           (tilde M.obj)) :=
   letI : Module kᵐᵒᵖ M :=
@@ -193,9 +194,9 @@ def squareZeroIdealTop :
       map_mul' := by simp [mul_comm]
       map_zero' := rfl
       map_add' := by intros; rfl }
-  let L : (SheafOfModules.evaluation _ (op ⊤)).obj (AlgebraicGeometry.SheafOfModules.idealSheaf
+  let L : (_root_.SheafOfModules.evaluation _ (op ⊤)).obj (AlgebraicGeometry.SheafOfModules.idealSheaf
       (residueSpecMap ((squareZeroExtensionArtinian.{u, u, u} Λ k).obj M)).toLRSHom.toShHom) →ₗ[_]
-      (SheafOfModules.evaluation _ (op ⊤)).obj ((modulePushforward (residueSpecMap
+      (_root_.SheafOfModules.evaluation _ (op ⊤)).obj ((modulePushforward (residueSpecMap
         ((squareZeroExtensionArtinian.{u, u, u} Λ k).obj M)).toLRSHom.toShHom).obj
           (tildeSheaf M)) :=
     { toFun := fun y => tildeTopSection M (squareZeroCoordinate M (squareZeroIdealFunction M y))
@@ -229,10 +230,10 @@ def squareZeroIdealTop :
         refine (smul_tildeTopSection M _ _).trans ?_
         exact congrArg (fun z => z • tildeTopSection M (squareZeroCoordinate M
           (squareZeroIdealFunction M y))) (residueSpecMap_app_top_eq M c).symm }
-  ModuleCat.ofHom (X := ↑((SheafOfModules.evaluation _ (op ⊤)).obj
+  ModuleCat.ofHom (X := ↑((_root_.SheafOfModules.evaluation _ (op ⊤)).obj
       (AlgebraicGeometry.SheafOfModules.idealSheaf
         (residueSpecMap ((squareZeroExtensionArtinian.{u, u, u} Λ k).obj M)).toLRSHom.toShHom)))
-    (Y := ↑((SheafOfModules.evaluation _ (op ⊤)).obj ((modulePushforward (residueSpecMap
+    (Y := ↑((_root_.SheafOfModules.evaluation _ (op ⊤)).obj ((modulePushforward (residueSpecMap
         ((squareZeroExtensionArtinian.{u, u, u} Λ k).obj M)).toLRSHom.toShHom).obj
           (tildeSheaf M)))) L
 
@@ -287,9 +288,9 @@ theorem squareZeroIdealTop_bijective : Function.Bijective (squareZeroIdealTop (�
 
 /-- The global sections of the ideal of the closed point of `Spec k[M]` are `M`. -/
 def squareZeroIdealTopIso :
-    (SheafOfModules.evaluation _ (op ⊤)).obj (AlgebraicGeometry.SheafOfModules.idealSheaf
+    (_root_.SheafOfModules.evaluation _ (op ⊤)).obj (AlgebraicGeometry.SheafOfModules.idealSheaf
       (residueSpecMap ((squareZeroExtensionArtinian.{u, u, u} Λ k).obj M)).toLRSHom.toShHom) ≅
-      (SheafOfModules.evaluation _ (op ⊤)).obj ((modulePushforward (residueSpecMap
+      (_root_.SheafOfModules.evaluation _ (op ⊤)).obj ((modulePushforward (residueSpecMap
         ((squareZeroExtensionArtinian.{u, u, u} Λ k).obj M)).toLRSHom.toShHom).obj
           (tildeSheaf M)) :=
   (LinearEquiv.ofBijective (squareZeroIdealTop (Λ := Λ) M).hom
@@ -439,3 +440,4 @@ end Pulled
 
 
 end Deformation.Examples
+end Stacks

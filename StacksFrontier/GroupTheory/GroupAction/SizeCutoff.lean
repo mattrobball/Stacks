@@ -117,9 +117,10 @@ type.
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
-open Cardinal
+open _root_.Cardinal
 
 /-- The size of a `G`-set `S` in the sense of Stacks 000T: `size S = max {ℵ₀, #G, #S}`. It
 depends on `S` only through its underlying type. -/
@@ -464,3 +465,4 @@ theorem exists_gsetsBelowCutoff (G : Type u) [Group G] {ι : Type u}
   obtain ⟨κ, hsl, hκ, hG, hS₀, h2⟩ := exists_admissibleBound G fun i => (S₀ i).V
   exact ⟨κ, hsl, hκ, hS₀, hG, fun S T hS hT => h2 S.V T.V hS hT,
     fun J _ _ => gsetsBelowCutoff_countable_limits_colimits hκ J⟩
+end Stacks

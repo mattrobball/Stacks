@@ -34,9 +34,10 @@ which `F` has a section.
 * [Stacks Project, Tag 0AHL](https://stacks.math.columbia.edu/tag/0AHL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -60,8 +61,8 @@ public lemma exists_coproduct_of_contains
   let Vobj := B.obj hU
   let vmap : Vobj ⟶ B.obj hS := B.inclusion.preimage
     (show B.inclusion.obj Vobj ⟶ B.inclusion.obj (B.obj hS) from
-      Sigma.desc (fun i => B.inclusion.map (U i).hom))
-  have hv : B.inclusion.map vmap = Sigma.desc (fun i => B.inclusion.map (U i).hom) :=
+      Limits.Sigma.desc (fun i => B.inclusion.map (U i).hom))
+  have hv : B.inclusion.map vmap = Limits.Sigma.desc (fun i => B.inclusion.map (U i).hom) :=
     B.inclusion.map_preimage _
   let V : AlgebraicGeometry.BigFppfOver B S hS := Over.mk vmap
   let ιp (i : I) : (U i).left ⟶ Vobj := B.inclusion.preimage
@@ -72,7 +73,7 @@ public lemma exists_coproduct_of_contains
     rw [Functor.map_comp, hι, hv, Sigma.ι_comp_desc]
   let j : ∀ i, U i ⟶ V := fun i => Over.homMk (ιp i) (hw i)
   let m (c : Cofan U) : Vobj ⟶ c.pt.left :=
-    B.inclusion.preimage (Sigma.desc (fun i => B.inclusion.map (c.inj i).left))
+    B.inclusion.preimage (Limits.Sigma.desc (fun i => B.inclusion.map (c.inj i).left))
   have hm (c : Cofan U) (i : I) : Sigma.ι X i ≫ B.inclusion.map (m c) =
       B.inclusion.map (c.inj i).left := by
     simp only [m, Functor.map_preimage, Sigma.ι_comp_desc]
@@ -245,7 +246,7 @@ public theorem exists_fppf_section
     rw [yonedaEquiv_naturality, yonedaEquiv_naturality, ← Category.assoc, hs, ← Functor.map_comp,
       hjf, yonedaEquiv_comp, Equiv.apply_symm_apply, yonedaEquiv_yoneda_map]
     simpa using hsi i
-  have hef : e.hom ≫ Ts.map f = Sigma.desc W.f := Sigma.hom_ext _ _ fun i => by
+  have hef : e.hom ≫ Ts.map f = Limits.Sigma.desc W.f := Sigma.hom_ext _ _ fun i => by
     rw [← Category.assoc, he, ← Functor.map_comp, hjf, hwi, Sigma.ι_comp_desc]
   have : ∀ i, Flat (W.f i) := W.flat
   have : ∀ i, LocallyOfFinitePresentation (W.f i) := W.lfp
@@ -273,3 +274,4 @@ public theorem exists_fppf_section
 end AlgebraicGeometry.Space
 
 end
+end Stacks

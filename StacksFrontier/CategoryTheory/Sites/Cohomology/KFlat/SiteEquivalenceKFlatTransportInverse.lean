@@ -66,7 +66,7 @@ include hε₁ in
 /-- **An equivalence carrying `F` to `F'` reflects flatness**, flatness of `M` being exactness of
 `F(-, M)`.  Up to `ε` and the unit of `e`, `F(-, M)` is `e⁻¹ ∘ F'(-, e M) ∘ e`, a composite of
 exact functors. -/
-theorem exactFunctor_flip_obj_of_exactFunctor_flip_obj_map (M : A)
+theorem _root_.Stacks.CochainComplex.KFlatBifunctor.exactFunctor_flip_obj_of_exactFunctor_flip_obj_map (M : A)
     (hM : exactFunctor A' A' (F'.flip.obj (e.functor.obj M))) :
     exactFunctor A A (F.flip.obj M) := by
   let σ : F.flip.obj M ⋙ e.functor ≅ e.functor ⋙ F'.flip.obj (e.functor.obj M) :=
@@ -84,10 +84,10 @@ include hε₁ in
 /-- **The inverse of an equivalence carrying `F` to `F'` carries flat objects to flat objects.**
 `F'(-, M')` is `F'(-, e(e⁻¹ M'))` through the counit, and flatness of `e⁻¹ M'` is reflected from
 it by `CochainComplex.KFlatBifunctor.exactFunctor_flip_obj_of_exactFunctor_flip_obj_map`. -/
-theorem exactFunctor_flip_obj_inverse_of_equivalence (M' : A')
+theorem _root_.Stacks.CochainComplex.KFlatBifunctor.exactFunctor_flip_obj_inverse_of_equivalence (M' : A')
     (hM : exactFunctor A' A' (F'.flip.obj M')) :
     exactFunctor A A (F.flip.obj (e.inverse.obj M')) :=
-  exactFunctor_flip_obj_of_exactFunctor_flip_obj_map F F' e ε hε₁ (e.inverse.obj M')
+  Stacks.CochainComplex.KFlatBifunctor.exactFunctor_flip_obj_of_exactFunctor_flip_obj_map F F' e ε hε₁ (e.inverse.obj M')
     ((exactFunctor _ _).prop_of_iso (F'.flip.mapIso (e.counitIso.app M')).symm hM)
 
 end Flat
@@ -114,7 +114,7 @@ variable {A A' : Type*} [Category A] [Category A'] [Abelian A] [Abelian A']
 /-- **The unit of `e`, read on cochain complexes**: applying `e⁻¹` to the image of a complex
 under `e` gives the complex back.  This is the companion of
 `CochainComplex.KFlatBifunctor.equivalenceCounitComplexIso`. -/
-def equivalenceUnitComplexIso (G : CochainComplex A ℤ) :
+def _root_.Stacks.CochainComplex.KFlatBifunctor.equivalenceUnitComplexIso (G : CochainComplex A ℤ) :
     (e.inverse.mapHomologicalComplex (ComplexShape.up ℤ)).obj
         ((e.functor.mapHomologicalComplex (ComplexShape.up ℤ)).obj G) ≅ G :=
   HomologicalComplex.Hom.isoOfComponents (fun i => e.unitIso.symm.app (G.X i))
@@ -126,25 +126,25 @@ include ε hε₁ hε₂
 complex `e G` is acyclic, so `Tot(F'(e G, e L))` is acyclic by hypothesis; it is
 `e(Tot(F(G, L)))` by the comparison, and a complex whose image under `e` is acyclic is acyclic,
 `e⁻¹` being exact and the unit of `e` an isomorphism. -/
-theorem kFlat_of_kFlat_map_of_equivalence (L : CochainComplex A ℤ)
-    (hL : KFlat F' ((e.functor.mapHomologicalComplex (ComplexShape.up ℤ)).obj L)) :
-    KFlat F L := by
-  let := fun K L => hasTotal_mapBicomplex_of_equivalence F F' e ε hε₁ hε₂ K L
+theorem _root_.Stacks.CochainComplex.KFlatBifunctor.kFlat_of_kFlat_map_of_equivalence (L : CochainComplex A ℤ)
+    (hL : Stacks.CochainComplex.KFlatBifunctor.KFlat F' ((e.functor.mapHomologicalComplex (ComplexShape.up ℤ)).obj L)) :
+    Stacks.CochainComplex.KFlatBifunctor.KFlat F L := by
+  let := fun K L => Stacks.CochainComplex.KFlatBifunctor.hasTotal_mapBicomplex_of_equivalence F F' e ε hε₁ hε₂ K L
   intro G hG
   have h : ((e.functor.mapHomologicalComplex (ComplexShape.up ℤ)).obj
-      (totalComplex F G L)).Acyclic := fun i =>
-    HomologicalComplex.ExactAt.of_iso (hL _ (hG.map e.functor) i)
-      (transportComplexIso F F' e.functor e.functor e.functor ε hε₁ hε₂ G L).symm
-  exact fun i => HomologicalComplex.ExactAt.of_iso ((h.map e.inverse) i)
-    (equivalenceUnitComplexIso e (totalComplex F G L))
+      (Stacks.CochainComplex.KFlatBifunctor.totalComplex F G L)).Acyclic := fun i =>
+    HomologicalComplex.ExactAt.of_iso (hL _ ((Stacks.HomologicalComplex.Acyclic.map (hM := hG) e.functor)) i)
+      (Stacks.CochainComplex.KFlatBifunctor.transportComplexIso F F' e.functor e.functor e.functor ε hε₁ hε₂ G L).symm
+  exact fun i => HomologicalComplex.ExactAt.of_iso (((Stacks.HomologicalComplex.Acyclic.map (hM := h) e.inverse)) i)
+    (Stacks.CochainComplex.KFlatBifunctor.equivalenceUnitComplexIso e (Stacks.CochainComplex.KFlatBifunctor.totalComplex F G L))
 
 /-- **The inverse of an equivalence carrying `F` to `F'` carries K-flat complexes to K-flat
 complexes.**  `L'` is `e(e⁻¹ L')` through the counit, and K-flatness of `e⁻¹ L'` is reflected
 from it by `CochainComplex.KFlatBifunctor.kFlat_of_kFlat_map_of_equivalence`. -/
-theorem kFlat_map_inverse_of_equivalence (L' : CochainComplex A' ℤ) (hL : KFlat F' L') :
-    KFlat F ((e.inverse.mapHomologicalComplex (ComplexShape.up ℤ)).obj L') :=
-  kFlat_of_kFlat_map_of_equivalence F F' e ε hε₁ hε₂ _
-    (KFlat.of_iso F' hL (equivalenceCounitComplexIso e L').symm)
+theorem _root_.Stacks.CochainComplex.KFlatBifunctor.kFlat_map_inverse_of_equivalence (L' : CochainComplex A' ℤ) (hL : Stacks.CochainComplex.KFlatBifunctor.KFlat F' L') :
+    Stacks.CochainComplex.KFlatBifunctor.KFlat F ((e.inverse.mapHomologicalComplex (ComplexShape.up ℤ)).obj L') :=
+  Stacks.CochainComplex.KFlatBifunctor.kFlat_of_kFlat_map_of_equivalence F F' e ε hε₁ hε₂ _
+    (Stacks.CochainComplex.KFlatBifunctor.KFlat.of_iso F' hL (Stacks.CochainComplex.KFlatBifunctor.equivalenceCounitComplexIso e L').symm)
 
 end KFlat
 

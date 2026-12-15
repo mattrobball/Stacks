@@ -205,7 +205,7 @@ universe w
 /-- Every complex of modules over the structure sheaf of a ringed topos admits a
 quasi-isomorphism into a K-injective complex: the category of such modules is Grothendieck
 abelian, so Tag 079P applies. -/
-theorem exists_quasiIso_isKInjective (Z : RingedSite.{w, w, w})
+theorem exists_quasiIso_isKInjective (Z : AlgebraicGeometry.RingedSite.{w, w, w})
     [Z.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     [HasSheafify Z.J AddCommGrpCat.{w}]
     [Z.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
@@ -223,7 +223,7 @@ section Resolving
 
 universe v₁ u₁ w₁
 
-variable {Y : RingedSite.{u₁, v₁, w₁}}
+variable {Y : AlgebraicGeometry.RingedSite.{u₁, v₁, w₁}}
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w₁} RingCat.{w₁})]
   [HasSheafify Y.J AddCommGrpCat.{w₁}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w₁}]
@@ -277,14 +277,14 @@ theorem hasResolutions_isKFlat : HasResolutions (IsKFlat (Y := Y)) := by
 
 end Resolving
 
-variable {X Y : RingedSite.{w, w, w}}
+variable {X Y : AlgebraicGeometry.RingedSite.{w, w, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [HasSheafify X.J AddCommGrpCat.{w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasSheafify Y.J AddCommGrpCat.{w}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
 
 /-- The adjunction `K(f^*) ⊣ K(f_*)` on the unbounded homotopy categories, induced
 degreewise by the adjunction `f^* ⊣ f_*` of Stacks 03D7. -/
@@ -311,7 +311,7 @@ noncomputable instance pushforward_hasPointwiseRightDerivedFunctor :
     (pushforwardOnHomotopy f).HasPointwiseRightDerivedFunctor
       (HomotopyCategory.quasiIso (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
         (.up ℤ)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       w, _, w + 1, w + 1, w + 1, w + 1}
       (pushforwardOnHomotopy f) (exists_quasiIso_isKInjective X)).1
 
@@ -351,7 +351,7 @@ theorem isIso_derivedPushforwardUnit_app_of_isKInjective
     IsIso ((derivedPushforwardUnit f).app
       ((HomotopyCategory.quotient (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
         (.up ℤ)).obj I)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       w, _, _, w + 1, w + 1, w + 1}
       (pushforwardOnHomotopy f) (exists_quasiIso_isKInjective X)).2
     DerivedCategory.Qh (derivedPushforward f) (derivedPushforwardUnit f) I hI
@@ -391,7 +391,7 @@ theorem pullbackOnHomotopy_hasPointwiseLeftDerivedFunctor :
     (pullbackOnHomotopy f).HasPointwiseLeftDerivedFunctor
       (HomotopyCategory.quasiIso (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
         (.up ℤ)) :=
-  LeftDerivedByResolutions.hasPointwiseLeftDerivedFunctor_of_resolutions
+  CategoryTheory.LeftDerivedByResolutions.hasPointwiseLeftDerivedFunctor_of_resolutions
     (HomotopyCategory.quasiIso (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (.up ℤ)) P hP
     (pullbackOnHomotopy f) hinv
@@ -561,7 +561,7 @@ theorem comp_isLeftDerivedFunctor :
         Functor.whiskerRight (derivedPullbackComparison f) (derivedPushforward f))
       (HomotopyCategory.quasiIso (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
         (.up ℤ)) := by
-  refine LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions
+  refine CategoryTheory.LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions
     (HomotopyCategory.quasiIso (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (.up ℤ)) P hP
     (pullbackOnHomotopy f ⋙ derivedPushforward f)
@@ -570,7 +570,7 @@ theorem comp_isLeftDerivedFunctor :
       change IsIso ((derivedPushforward f).map ((pullbackOnHomotopy f).map s))
       infer_instance)
     DerivedCategory.Qh _ _ (fun K hK => ?_)
-  have := LeftDerivedByResolutions.isIso_app_of_resolutions
+  have := CategoryTheory.LeftDerivedByResolutions.isIso_app_of_resolutions
     (HomotopyCategory.quasiIso (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (.up ℤ)) P hP
     (pullbackOnHomotopy f) hinv DerivedCategory.Qh (derivedPullback f)
@@ -634,8 +634,8 @@ quasi-isomorphisms between K-flat complexes with flat terms, the derived pullbac
 the content of Tag 06YY, deferred in the spelling that file uses for it — which that file
 assumes rather than proves: see the implementation notes. -/
 theorem pullbackOnHomotopy_hasLeftDerivedFunctor_of_kFlat
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
-    (hinv : f.u.IsMorphismOfSites Y.J X.J → PullbackInvertsQuasiIso f (IsKFlat (Y := Y))) :
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
+    (hinv : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J) → PullbackInvertsQuasiIso f (IsKFlat (Y := Y))) :
     (pullbackOnHomotopy f).HasLeftDerivedFunctor
       (HomotopyCategory.quasiIso (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
         (.up ℤ)) :=
@@ -655,8 +655,8 @@ datum is Tag 06YS, so `hinv` is the only input left.
 the content of Tag 06YY, deferred in the spelling that file uses for it — which that file
 assumes rather than proves: see the implementation notes. -/
 noncomputable def derivedPullbackPushforwardAdjunctionOfKFlat
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
-    (hinv : f.u.IsMorphismOfSites Y.J X.J → PullbackInvertsQuasiIso f (IsKFlat (Y := Y))) :
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
+    (hinv : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J) → PullbackInvertsQuasiIso f (IsKFlat (Y := Y))) :
     derivedPullback f ⊣ derivedPushforward f :=
   derivedPullbackPushforwardAdjunction f _ hasResolutions_isKFlat (hinv hmos)
 
@@ -664,8 +664,8 @@ omit [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- The unit of `derivedPullbackPushforwardAdjunctionOfKFlat` agrees with the ordinary
 pullback--pushforward unit after applying the canonical comparison maps. -/
 theorem derivedPullbackPushforwardAdjunctionOfKFlat_unit_fac
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
-    (hinv : f.u.IsMorphismOfSites Y.J X.J → PullbackInvertsQuasiIso f (IsKFlat (Y := Y)))
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
+    (hinv : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J) → PullbackInvertsQuasiIso f (IsKFlat (Y := Y)))
     (M : HomotopyCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (.up ℤ)) :
     (derivedPullbackPushforwardAdjunctionOfKFlat f hmos hinv).unit.app
@@ -680,8 +680,8 @@ omit [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- The counit of `derivedPullbackPushforwardAdjunctionOfKFlat` agrees with the ordinary
 pullback--pushforward counit after applying the canonical comparison maps. -/
 theorem derivedPullbackPushforwardAdjunctionOfKFlat_counit_fac
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
-    (hinv : f.u.IsMorphismOfSites Y.J X.J → PullbackInvertsQuasiIso f (IsKFlat (Y := Y)))
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
+    (hinv : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J) → PullbackInvertsQuasiIso f (IsKFlat (Y := Y)))
     (K : HomotopyCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
       (.up ℤ)) :
     (derivedPullback f).map ((derivedPushforwardUnit f).app K) ≫
@@ -698,7 +698,7 @@ end KFlatDatum
 section Exact
 
 /-- The class of all objects resolves every complex, by the identity. -/
-theorem hasResolutions_top (Z : RingedSite.{w, w, w})
+theorem hasResolutions_top (Z : AlgebraicGeometry.RingedSite.{w, w, w})
     [Z.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     [HasSheafify Z.J AddCommGrpCat.{w}]
     [Z.J.WEqualsLocallyBijective AddCommGrpCat.{w}] :
@@ -721,7 +721,7 @@ omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
 objects is a resolving datum for it.  This exhibits the datum as satisfiable. -/
 theorem pullbackInvertsQuasiIso_top : PullbackInvertsQuasiIso f ⊤ :=
   fun s hs _ _ => Localization.inverts DerivedCategory.Qh (HomotopyCategory.quasiIso _ _) _
-    (f.pullbackTopos.quasiIso_mapHomotopyCategory_map (.up ℤ) s hs)
+    ((CategoryTheory.Functor.quasiIso_mapHomotopyCategory_map (F := f.pullbackTopos) (.up ℤ) s hs))
 
 omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- For a morphism of ringed topoi along which pullback is exact, the derived pullback

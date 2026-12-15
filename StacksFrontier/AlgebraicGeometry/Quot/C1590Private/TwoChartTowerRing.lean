@@ -31,19 +31,21 @@ sections, and `S` is the external direct sum of these groups.
   the rings of sections of `(Xₙ)_s`, `(Xₙ)_t` and `(Xₙ)_{st}`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Deformation.Artin.SquareZeroTower HomogeneousLocalization
+open _root_.CategoryTheory Opposite Deformation.Artin.SquareZeroTower _root_.HomogeneousLocalization
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private.TwoChartTower
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Formulas for the Čech differential -/
 
 section Cech
 
-variable {X : Scheme.{u}} (D : TwoChartDatum X)
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : TwoChartDatum X)
 
 /-- A pair `(f, g)` is killed by the Čech differential in degree `k` if and only if `f = b^k g`
 on `U ∩ V`. -/
@@ -95,7 +97,7 @@ end LiftAway
 
 section Setup
 
-variable {X : ℕ → Scheme.{u}} (ι : ∀ n, X n ⟶ X (n + 1))
+variable {X : ℕ → AlgebraicGeometry.Scheme.{u}} (ι : ∀ n, X n ⟶ X (n + 1))
 
 /-- **Two-chart data along a tower of schemes**, each restricting to the previous one along the
 maps `ιₙ : Xₙ ⟶ Xₙ₊₁`: same opens, and the functions `b = t/s`, `a = s/t` restrict. -/
@@ -136,14 +138,14 @@ def ρUV (n : ℕ) :
 /-- Restricting from `Uₙ₊₁` to `Uₙ₊₁ ∩ Vₙ₊₁` commutes with restriction along `ιₙ`. -/
 theorem ρUV_resU (n : ℕ) (x : Γ(X (n + 1), (C.D (n + 1)).U)) :
     C.ρUV n ((C.D (n + 1)).resU x) = (C.D n).resU (C.ρU n x) := by
-  simp only [ρUV, ρU, TwoChartDatum.resU, ← CommRingCat.comp_apply, Scheme.Hom.appLE_map,
-    Scheme.Hom.map_appLE]
+  simp only [ρUV, ρU, TwoChartDatum.resU, ← CommRingCat.comp_apply, AlgebraicGeometry.Scheme.Hom.appLE_map,
+    AlgebraicGeometry.Scheme.Hom.map_appLE]
 
 /-- Restricting from `Vₙ₊₁` to `Uₙ₊₁ ∩ Vₙ₊₁` commutes with restriction along `ιₙ`. -/
 theorem ρUV_resV (n : ℕ) (y : Γ(X (n + 1), (C.D (n + 1)).V)) :
     C.ρUV n ((C.D (n + 1)).resV y) = (C.D n).resV (C.ρV n y) := by
-  simp only [ρUV, ρV, TwoChartDatum.resV, ← CommRingCat.comp_apply, Scheme.Hom.appLE_map,
-    Scheme.Hom.map_appLE]
+  simp only [ρUV, ρV, TwoChartDatum.resV, ← CommRingCat.comp_apply, AlgebraicGeometry.Scheme.Hom.appLE_map,
+    AlgebraicGeometry.Scheme.Hom.map_appLE]
 
 /-- `ρU` maps `bₙ₊₁` to `bₙ`. -/
 theorem ρU_b (n : ℕ) : C.ρU n (C.D (n + 1)).b = (C.D n).b := C.b_eq n
@@ -371,7 +373,7 @@ end LimitSurjective
 section Base
 
 variable {R : ℕ → Type u} [∀ n, CommRing (R n)] {f : ∀ n, R (n + 1) →+* R n}
-  {X : ℕ → Scheme.{u}} (π : ∀ n, X n ⟶ Spec (.of (R n))) {ι : ∀ n, X n ⟶ X (n + 1)}
+  {X : ℕ → AlgebraicGeometry.Scheme.{u}} (π : ∀ n, X n ⟶ AlgebraicGeometry.Spec (.of (R n))) {ι : ∀ n, X n ⟶ X (n + 1)}
 
 namespace CompatibleCharts
 
@@ -400,7 +402,7 @@ variable {π}
 /-- When the squares of the tower are pullbacks, restricting the image of `r ∈ Rₙ₊₁` in
 `Γ(Xₙ₊₁, Uₙ₊₁)` gives the image of `fₙ r` in `Γ(Xₙ, Uₙ)`. -/
 theorem ρU_baseOfSpecOn
-    (hpb : ∀ n, IsPullback (ι n) (π n) (π (n + 1)) (Spec.map (CommRingCat.ofHom (f n))))
+    (hpb : ∀ n, IsPullback (ι n) (π n) (π (n + 1)) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (f n))))
     (n : ℕ) (r : R (n + 1)) :
     C.ρU n (TwoChartDatum.baseOfSpecOn (π (n + 1)) (C.D (n + 1)).U r) =
       TwoChartDatum.baseOfSpecOn (π n) (C.D n).U (f n r) :=
@@ -410,7 +412,7 @@ theorem ρU_baseOfSpecOn
 /-- When the squares of the tower are pullbacks, restricting the image of `r ∈ Rₙ₊₁` in
 `Γ(Xₙ₊₁, Vₙ₊₁)` gives the image of `fₙ r` in `Γ(Xₙ, Vₙ)`. -/
 theorem ρV_baseOfSpecOn
-    (hpb : ∀ n, IsPullback (ι n) (π n) (π (n + 1)) (Spec.map (CommRingCat.ofHom (f n))))
+    (hpb : ∀ n, IsPullback (ι n) (π n) (π (n + 1)) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (f n))))
     (n : ℕ) (r : R (n + 1)) :
     C.ρV n (TwoChartDatum.baseOfSpecOn (π (n + 1)) (C.D (n + 1)).V r) =
       TwoChartDatum.baseOfSpecOn (π n) (C.D n).V (f n r) :=
@@ -425,7 +427,7 @@ theorem resU_baseOfSpecOn (n : ℕ) (r : R n) :
 
 /-- When the squares of the tower are pullbacks, `C.κ π` takes values in degree zero. -/
 theorem κ_mem
-    (hpb : ∀ n, IsPullback (ι n) (π n) (π (n + 1)) (Spec.map (CommRingCat.ofHom (f n))))
+    (hpb : ∀ n, IsPullback (ι n) (π n) (π (n + 1)) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (f n))))
     (r : limit f) : C.κ π r ∈ C.grade 0 := by
   refine ⟨fun n => ⟨?_, ?_⟩, fun n => ?_⟩
   · simp only [κ_apply, C.ρU_baseOfSpecOn hpb, (mem_limit f).mp r.property n]
@@ -462,7 +464,7 @@ end Base
 section Splitting
 
 variable {R : ℕ → Type u} [∀ n, CommRing (R n)] {f : ∀ n, R (n + 1) →+* R n}
-  {X : ℕ → Scheme.{u}} (π : ∀ n, X n ⟶ Spec (.of (R n))) {ι : ∀ n, X n ⟶ X (n + 1)}
+  {X : ℕ → AlgebraicGeometry.Scheme.{u}} (π : ∀ n, X n ⟶ AlgebraicGeometry.Spec (.of (R n))) {ι : ∀ n, X n ⟶ X (n + 1)}
 
 namespace CompatibleCharts
 
@@ -488,21 +490,21 @@ variable {π} {C}
 
 /-- Each piece `C.grade k` is stable under multiplication by the image of `C.κ π`. -/
 theorem κ_mul_mem
-    (hpb : ∀ n, IsPullback (ι n) (π n) (π (n + 1)) (Spec.map (CommRingCat.ofHom (f n))))
+    (hpb : ∀ n, IsPullback (ι n) (π n) (π (n + 1)) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (f n))))
     {k : ℕ} (r : limit f) {c : C.Amb} (hc : c ∈ C.grade k) : C.κ π r * c ∈ C.grade k := by
   simpa using SetLike.mul_mem_graded (C.κ_mem hpb r) hc
 
 /-- Each piece `C.grade k` contains every combination of its elements with coefficients in the
 image of `C.κ π`. -/
 theorem sum_κ_mul_mem
-    (hpb : ∀ n, IsPullback (ι n) (π n) (π (n + 1)) (Spec.map (CommRingCat.ofHom (f n))))
+    (hpb : ∀ n, IsPullback (ι n) (π n) (π (n + 1)) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (f n))))
     {k m : ℕ} (r : Fin m → limit f) {c : Fin m → C.Amb} (hc : ∀ i, c i ∈ C.grade k) :
     ∑ i, C.κ π (r i) * c i ∈ C.grade k :=
   AddSubgroup.sum_mem _ fun i _ => κ_mul_mem hpb (r i) (hc i)
 
 /-- **The graded pieces of positive degree split.** -/
 theorem pieceSplit (hf : ∀ n, Function.Surjective (f n)) (hsq : ∀ n, RingHom.ker (f n) ^ 2 = ⊥)
-    (hpb : ∀ n, IsPullback (ι n) (π n) (π (n + 1)) (Spec.map (CommRingCat.ofHom (f n))))
+    (hpb : ∀ n, IsPullback (ι n) (π n) (π (n + 1)) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (f n))))
     (hG : C.IsGoodTower f π) (k : ℕ) (hk : 1 ≤ k) : C.PieceSplit (f := f) π k := by
   classical
   let : ∀ n, Algebra (R n) Γ(X n, (C.D n).U) := fun n =>
@@ -595,3 +597,4 @@ end Splitting
 end AlgebraicGeometry.C1590Private.TwoChartTower
 
 end
+end Stacks

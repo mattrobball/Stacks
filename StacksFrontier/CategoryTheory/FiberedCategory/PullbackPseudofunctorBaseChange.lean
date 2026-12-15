@@ -58,15 +58,17 @@ dictionary between the `cmpIso` language and the chosen-pullback language.
 * [Stacks Project, Tag 02XO](https://stacks.math.columbia.edu/tag/02XO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory.Functor.IsFibered
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.IsFibered
 
 universe v₁ u₁ v₂ u₂
 
-variable {𝒮 : Type u₁} {𝒳 : Type u₂} [Category.{v₁} 𝒮] [Category.{v₂} 𝒳]
+variable {𝒮 : Type u₁} {𝒳 : Type u₂} [CategoryTheory.Category.{v₁} 𝒮] [CategoryTheory.Category.{v₂} 𝒳]
 
-attribute [local implicit_reducible] Fiber Fiber.fiberInclusion
+attribute [local implicit_reducible] CategoryTheory.Functor.Fiber CategoryTheory.Functor.Fiber.fiberInclusion
 
 namespace CartStruct
 
@@ -77,7 +79,7 @@ variable {p : 𝒳 ⥤ 𝒮} [p.IsFibered] {U W W' : 𝒮} {f : W ⟶ U} {γ : W
 is the projection of the first. -/
 private theorem cmpMor_incl_comp_proj (cF : CartStruct p f F) (cG : CartStruct p f G)
     (a : p.Fiber U) :
-    Fiber.fiberInclusion.map (cmpMor cF cG a) ≫ cG.proj a = cF.proj a := by
+    CategoryTheory.Functor.Fiber.fiberInclusion.map (cmpMor cF cG a) ≫ cG.proj a = cF.proj a := by
   rw [cmpMor_incl]
   exact cmpUnderlying_fac cF cG a
 
@@ -86,8 +88,8 @@ is comparing `cF` with `cH`.  This is `cmpUnderlying_comp` read in the fibre. -/
 public theorem cmpMor_trans (cF : CartStruct p f F) (cG : CartStruct p f G)
     (cH : CartStruct p f H) (a : p.Fiber U) :
     cmpMor cF cG a ≫ cmpMor cG cH a = cmpMor cF cH a :=
-  Fiber.fiberInclusion.map_injective <| by
-    rw [Functor.map_comp, cmpMor_incl, cmpMor_incl, cmpMor_incl, cmpUnderlying_comp]
+  CategoryTheory.Functor.Fiber.fiberInclusion.map_injective <| by
+    rw [CategoryTheory.Functor.map_comp, cmpMor_incl, cmpMor_incl, cmpMor_incl, cmpUnderlying_comp]
 
 /-- **Base change of the underlying comparison morphism.** Composing two cartesian structures over
 `f : W ⟶ U` with one over `γ : W' ⟶ W` multiplies their comparison by `K`: the comparison of the
@@ -98,23 +100,23 @@ projection of `CartStruct.comp cF cK`, so they agree by `cmpUnderlying_uniq`. -/
 public theorem cmpUnderlying_comp_right (cF : CartStruct p f F) (cG : CartStruct p f G)
     (cK : CartStruct p γ K) (x : p.Fiber U) :
     cmpUnderlying (CartStruct.comp cF cK) (CartStruct.comp cG cK) x =
-      Fiber.fiberInclusion.map (K.map (cmpMor cF cG x)) := by
-  have hv : p.IsHomLift (𝟙 W') (Fiber.fiberInclusion.map (K.map (cmpMor cF cG x))) :=
+      CategoryTheory.Functor.Fiber.fiberInclusion.map (K.map (cmpMor cF cG x)) := by
+  have hv : p.IsHomLift (𝟙 W') (CategoryTheory.Functor.Fiber.fiberInclusion.map (K.map (cmpMor cF cG x))) :=
     (K.map (cmpMor cF cG x)).property
   have hFx : (CartStruct.comp cF cK).proj x = cK.proj (F.obj x) ≫ cF.proj x := rfl
   have hGx : (CartStruct.comp cG cK).proj x = cK.proj (G.obj x) ≫ cG.proj x := rfl
-  have hnat : Fiber.fiberInclusion.map (K.map (cmpMor cF cG x)) ≫ cK.proj (G.obj x) =
-      cK.proj (F.obj x) ≫ Fiber.fiberInclusion.map (cmpMor cF cG x) :=
+  have hnat : CategoryTheory.Functor.Fiber.fiberInclusion.map (K.map (cmpMor cF cG x)) ≫ cK.proj (G.obj x) =
+      cK.proj (F.obj x) ≫ CategoryTheory.Functor.Fiber.fiberInclusion.map (cmpMor cF cG x) :=
     cK.naturality (cmpMor cF cG x)
   refine (cmpUnderlying_uniq (CartStruct.comp cF cK) (CartStruct.comp cG cK) x _ ?_).symm
-  rw [hGx, hFx, ← Category.assoc, hnat, Category.assoc, cmpMor_incl_comp_proj]
+  rw [hGx, hFx, ← CategoryTheory.Category.assoc, hnat, CategoryTheory.Category.assoc, cmpMor_incl_comp_proj]
 
 /-- **Base change of the comparison morphism of two cartesian structures**, in the fibre. This is
 `cmpUnderlying_comp_right` read through `Fiber.fiberInclusion`. -/
 public theorem cmpMor_comp_right (cF : CartStruct p f F) (cG : CartStruct p f G)
     (cK : CartStruct p γ K) (x : p.Fiber U) :
     cmpMor (CartStruct.comp cF cK) (CartStruct.comp cG cK) x = K.map (cmpMor cF cG x) :=
-  Fiber.fiberInclusion.map_injective <| by
+  CategoryTheory.Functor.Fiber.fiberInclusion.map_injective <| by
     rw [cmpMor_incl, cmpUnderlying_comp_right]
 
 /-- **Base change of `cmpIso`.** The component at `x` of the comparison isomorphism of the two
@@ -124,10 +126,10 @@ public theorem cmpIso_hom_app_comp_right (cF : CartStruct p f F) (cG : CartStruc
     (cK : CartStruct p γ K) (x : p.Fiber U) :
     (cmpIso (CartStruct.comp cF cK) (CartStruct.comp cG cK)).hom.app x =
       K.map ((cmpIso cF cG).hom.app x) :=
-  Fiber.fiberInclusion.map_injective <| by
+  CategoryTheory.Functor.Fiber.fiberInclusion.map_injective <| by
     rw [cmpIso_hom_app_incl, cmpUnderlying_comp_right]
-    exact congrArg (fun m ↦ Fiber.fiberInclusion.map (K.map m))
-      (Fiber.fiberInclusion.map_injective (cmpIso_hom_app_incl cF cG x).symm)
+    exact congrArg (fun m ↦ CategoryTheory.Functor.Fiber.fiberInclusion.map (K.map m))
+      (CategoryTheory.Functor.Fiber.fiberInclusion.map_injective (cmpIso_hom_app_incl cF cG x).symm)
 
 /-- **The comparison morphism of two cartesian structures is compatible with base change.** The
 base change along `γ` of the comparison of `cF` and `cG` is the comparison of the two structures
@@ -170,18 +172,18 @@ Naturality of `cmpIso` is the special case `α = F.map ψ`, `δ = G.map ψ`; the
 pairs that are only locally of that form. -/
 public theorem cmpIso_hom_app_comm (cF : CartStruct p f F) (cG : CartStruct p f G)
     {a b : p.Fiber U} (α : F.obj a ⟶ F.obj b) (δ : G.obj a ⟶ G.obj b)
-    (h : Fiber.fiberInclusion.map α ≫ cF.proj b =
-      cmpUnderlying cF cG a ≫ Fiber.fiberInclusion.map δ ≫ cG.proj b) :
+    (h : CategoryTheory.Functor.Fiber.fiberInclusion.map α ≫ cF.proj b =
+      cmpUnderlying cF cG a ≫ CategoryTheory.Functor.Fiber.fiberInclusion.map δ ≫ cG.proj b) :
     α ≫ (cmpIso cF cG).hom.app b = (cmpIso cF cG).hom.app a ≫ δ := by
   have hcart := cG.isCart b
-  have hl : p.IsHomLift (𝟙 W) (Fiber.fiberInclusion.map α ≫ cmpUnderlying cF cG b) :=
-    IsHomLift.comp_of_lift_id p W (Fiber.fiberInclusion.map α) (cmpUnderlying cF cG b)
-  have hr : p.IsHomLift (𝟙 W) (cmpUnderlying cF cG a ≫ Fiber.fiberInclusion.map δ) :=
-    IsHomLift.comp_of_lift_id p W (cmpUnderlying cF cG a) (Fiber.fiberInclusion.map δ)
-  apply Fiber.fiberInclusion.map_injective
-  rw [Functor.map_comp, Functor.map_comp, cmpIso_hom_app_incl, cmpIso_hom_app_incl]
-  refine IsStronglyCartesian.ext p f (cG.proj b) (g := 𝟙 W) ?_
-  rw [Category.assoc, cmpUnderlying_fac, h, Category.assoc]
+  have hl : p.IsHomLift (𝟙 W) (CategoryTheory.Functor.Fiber.fiberInclusion.map α ≫ cmpUnderlying cF cG b) :=
+    CategoryTheory.IsHomLift.comp_of_lift_id p W (CategoryTheory.Functor.Fiber.fiberInclusion.map α) (cmpUnderlying cF cG b)
+  have hr : p.IsHomLift (𝟙 W) (cmpUnderlying cF cG a ≫ CategoryTheory.Functor.Fiber.fiberInclusion.map δ) :=
+    CategoryTheory.IsHomLift.comp_of_lift_id p W (cmpUnderlying cF cG a) (CategoryTheory.Functor.Fiber.fiberInclusion.map δ)
+  apply CategoryTheory.Functor.Fiber.fiberInclusion.map_injective
+  rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, cmpIso_hom_app_incl, cmpIso_hom_app_incl]
+  refine CategoryTheory.Functor.IsStronglyCartesian.ext p f (cG.proj b) (g := 𝟙 W) ?_
+  rw [CategoryTheory.Category.assoc, cmpUnderlying_fac, h, CategoryTheory.Category.assoc]
 
 /-! ### The comparison of the chosen structures is the contraction of an iterated pullback -/
 
@@ -192,7 +194,7 @@ variable {p : 𝒳 ⥤ 𝒮} [p.IsFibered] {T V Z : 𝒮}
 /-- The chosen cartesian structure of `b`, read over a composite `ε ≫ f` that `b` is equal to. -/
 public def cartPullbackOfEq {f : V ⟶ T} {ε : Z ⟶ V} {b : Z ⟶ T} (h : ε ≫ f = b) :
     CartStruct p (ε ≫ f) (fiberPullback (p := p) b) where
-  proj w := IsPreFibered.pullbackMap w.property b
+  proj w := CategoryTheory.Functor.IsPreFibered.pullbackMap w.property b
   isCart w := by subst h; exact (cartPullback (p := p) (ε ≫ f)).isCart w
   naturality ψ := fiberPullbackMap_comm b ψ
 
@@ -235,16 +237,16 @@ change is reduced by this to the two operations the chosen-pullback language has
 public theorem cmpMor_comp_cartPullback_cartPullbackOfEq {f : V ⟶ T}
     {F : p.Fiber T ⥤ p.Fiber V} (cA : CartStruct p f F) {γ : Z ⟶ V} {q : Z ⟶ T}
     (hq : γ ≫ f = q) (w : p.Fiber T) (m : F.obj w ⟶ Functor.pullbackFiber p w f)
-    (hm : Fiber.fiberInclusion.map m ≫ IsPreFibered.pullbackMap w.property f = cA.proj w) :
+    (hm : CategoryTheory.Functor.Fiber.fiberInclusion.map m ≫ CategoryTheory.Functor.IsPreFibered.pullbackMap w.property f = cA.proj w) :
     cmpMor (CartStruct.comp cA (cartPullback γ)) (cartPullbackOfEq hq) w =
       Functor.pullbackFiberHom m γ ≫ (Functor.pullbackFiberCompIso' w f γ q hq).hom := by
   have hL := cmpMor_incl_comp_proj (CartStruct.comp cA (cartPullback γ))
     (cartPullbackOfEq hq) w
-  have hR : Fiber.fiberInclusion.map
+  have hR : CategoryTheory.Functor.Fiber.fiberInclusion.map
         (Functor.pullbackFiberHom m γ ≫ (Functor.pullbackFiberCompIso' w f γ q hq).hom) ≫
-        IsPreFibered.pullbackMap w.property q =
+        CategoryTheory.Functor.IsPreFibered.pullbackMap w.property q =
       (CartStruct.comp cA (cartPullback γ)).proj w := by
-    simp only [Functor.map_comp, Category.assoc]
+    simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc]
     rw [Functor.pullbackFiberCompIso'_hom_fac, Functor.pullbackFiberHom_fac_assoc, hm]
     rfl
   refine fiberHom_ext_pullback q _ _ ?_
@@ -257,3 +259,4 @@ end CartStruct
 end CategoryTheory.Functor.IsFibered
 
 end
+end Stacks

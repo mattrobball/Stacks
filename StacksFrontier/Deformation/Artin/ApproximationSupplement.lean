@@ -24,11 +24,12 @@ use the private steps of that module, reached by `import all`.
 -/
 
 
+namespace Stacks
 universe u v w
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing AssociatedGraded
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing AssociatedGraded
 
 namespace Deformation.Artin.Approximation
 
@@ -40,39 +41,39 @@ existential of the conclusion directly against the `let`-bound definitions of th
 construction forces all of them to be unfolded. -/
 private theorem exists_approximation_of_data_univ
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w} (Site B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w} (Site B S hS))
     (R : Type u) [CommRing R] [IsLocalRing R]
     (hR : B.Contains (Spec (.of R)))
     (fR : Spec (.of R) ⟶ S)
-    (x : 𝒳.val.p.Fiber (siteObject B S hS hR fR))
+    (x : 𝒳.val.p.Fiber (AlgebraicGeometry.siteObject B S hS hR fR))
     (N : ℕ)
     (A : Type u) [instA : CommRing A] (mA : Ideal A) (hmA : mA.IsMaximal)
     (fA : Spec (.of A) ⟶ S)
     (hA : B.Contains (Spec (.of A)))
     (hRN : B.Contains (Spec (.of (R ⧸ maximalIdeal R ^ N))))
     (hAN : B.Contains (Spec (.of (A ⧸ mA ^ N))))
-    (xA : 𝒳.val.p.Fiber (siteObject B S hS hA fA))
+    (xA : 𝒳.val.p.Fiber (AlgebraicGeometry.siteObject B S hS hA fA))
     (hfinA : LocallyOfFiniteType fA) (hqcA : QuasiCompact fA)
     (φ : (R ⧸ maximalIdeal R ^ N) ≃+* (A ⧸ mA ^ N))
     (hφ : Spec.map (CommRingCat.ofHom φ.symm.toRingHom) ≫
         Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (mA ^ N))) ≫ fA =
       Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((maximalIdeal R) ^ N))) ≫ fR)
-    (iR : siteObject B S hS hRN
+    (iR : AlgebraicGeometry.siteObject B S hS hRN
         (Spec.map (CommRingCat.ofHom
           (Ideal.Quotient.mk ((maximalIdeal R) ^ N))) ≫ fR) ⟶
-        siteObject B S hS hR fR)
-    (iA : siteObject B S hS hAN
+        AlgebraicGeometry.siteObject B S hS hR fR)
+    (iA : AlgebraicGeometry.siteObject B S hS hAN
         (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (mA ^ N))) ≫ fA) ⟶
-        siteObject B S hS hA fA)
-    (eBase : siteObject B S hS hRN
+        AlgebraicGeometry.siteObject B S hS hA fA)
+    (eBase : AlgebraicGeometry.siteObject B S hS hRN
         (Spec.map (CommRingCat.ofHom
           (Ideal.Quotient.mk ((maximalIdeal R) ^ N))) ≫ fR) ⟶
-        siteObject B S hS hAN
+        AlgebraicGeometry.siteObject B S hS hAN
           (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (mA ^ N))) ≫ fA))
-    (xRN : 𝒳.val.p.Fiber (siteObject B S hS hRN
+    (xRN : 𝒳.val.p.Fiber (AlgebraicGeometry.siteObject B S hS hRN
         (Spec.map (CommRingCat.ofHom
           (Ideal.Quotient.mk ((maximalIdeal R) ^ N))) ≫ fR)))
-    (xAN : 𝒳.val.p.Fiber (siteObject B S hS hAN
+    (xAN : 𝒳.val.p.Fiber (AlgebraicGeometry.siteObject B S hS hAN
         (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (mA ^ N))) ≫ fA)))
     (r : xRN.val ⟶ x.val) (a : xAN.val ⟶ xA.val) (e : xRN.val ⟶ xAN.val)
     (hiR : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map iR =
@@ -103,28 +104,28 @@ private theorem exists_approximation_of_data_univ
       (hA : B.Contains (Spec (.of A)))
       (hRN : B.Contains (Spec (.of (R ⧸ maximalIdeal R ^ N))))
       (hAN : B.Contains (Spec (.of (A ⧸ mA ^ N))))
-      (xA : 𝒳.val.p.Fiber (siteObject B S hS hA fA)),
+      (xA : 𝒳.val.p.Fiber (AlgebraicGeometry.siteObject B S hS hA fA)),
       LocallyOfFiniteType fA ∧ QuasiCompact fA ∧
       ∃ (φ : (R ⧸ maximalIdeal R ^ N) ≃+* (A ⧸ mA ^ N)),
         Spec.map (CommRingCat.ofHom φ.symm.toRingHom) ≫
             Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (mA ^ N))) ≫ fA =
           Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((maximalIdeal R) ^ N))) ≫ fR ∧
-        ∃ (iR : siteObject B S hS hRN
+        ∃ (iR : AlgebraicGeometry.siteObject B S hS hRN
               (Spec.map (CommRingCat.ofHom
                 (Ideal.Quotient.mk ((maximalIdeal R) ^ N))) ≫ fR) ⟶
-              siteObject B S hS hR fR)
-          (iA : siteObject B S hS hAN
+              AlgebraicGeometry.siteObject B S hS hR fR)
+          (iA : AlgebraicGeometry.siteObject B S hS hAN
               (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (mA ^ N))) ≫ fA) ⟶
-              siteObject B S hS hA fA)
-          (eBase : siteObject B S hS hRN
+              AlgebraicGeometry.siteObject B S hS hA fA)
+          (eBase : AlgebraicGeometry.siteObject B S hS hRN
               (Spec.map (CommRingCat.ofHom
                 (Ideal.Quotient.mk ((maximalIdeal R) ^ N))) ≫ fR) ⟶
-              siteObject B S hS hAN
+              AlgebraicGeometry.siteObject B S hS hAN
                 (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (mA ^ N))) ≫ fA))
-          (xRN : 𝒳.val.p.Fiber (siteObject B S hS hRN
+          (xRN : 𝒳.val.p.Fiber (AlgebraicGeometry.siteObject B S hS hRN
               (Spec.map (CommRingCat.ofHom
                 (Ideal.Quotient.mk ((maximalIdeal R) ^ N))) ≫ fR)))
-          (xAN : 𝒳.val.p.Fiber (siteObject B S hS hAN
+          (xAN : 𝒳.val.p.Fiber (AlgebraicGeometry.siteObject B S hS hAN
               (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (mA ^ N))) ≫ fA)))
           (r : xRN.val ⟶ x.val) (a : xAN.val ⟶ xA.val)
           (e : xRN.val ⟶ xAN.val),
@@ -178,28 +179,28 @@ Isolating this step is what keeps the main theorem affordable: the direct system
 and the colimit computation are elaborated once here instead of inside the main proof. -/
 private theorem exists_descent_of_limitPreserving_univ
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w} (Site B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w} (Site B S hS))
     (hp : AlgebraicGeometry.Stack.IsLimitPreservingOverTerminal.{u, u, u} B S hS 𝒳)
     (Λ : Type u) [CommRing Λ] (uΛ : Spec (.of Λ) ⟶ S)
     (hΛsite : B.Contains (Spec (.of Λ)))
     (R : Type u) [CommRing R] [Algebra Λ R] (hR : B.Contains (Spec (.of R)))
     (fR : Spec (.of R) ⟶ S)
     (hfΛR : Spec.map (CommRingCat.ofHom (algebraMap Λ R)) ≫ uΛ = fR)
-    (x : 𝒳.val.p.Fiber (siteObject B S hS hR fR)) :
+    (x : 𝒳.val.p.Fiber (AlgebraicGeometry.siteObject B S hS hR fR)) :
     ∃ (C : Type u) (_ : CommRing C) (_ : Algebra Λ C)
       (_ : Algebra.FinitePresentation Λ C) (toRC : C →ₐ[Λ] R)
       (hCsite : B.Contains (Spec (.of C)))
       (hfC : Spec.map (CommRingCat.ofHom toRC.toRingHom) ≫
         (Spec.map (CommRingCat.ofHom (algebraMap Λ C)) ≫ uΛ) = fR)
-      (x' : 𝒳.val.p.Fiber (siteObject B S hS hCsite
+      (x' : 𝒳.val.p.Fiber (AlgebraicGeometry.siteObject B S hS hCsite
         (Spec.map (CommRingCat.ofHom (algebraMap Λ C)) ≫ uΛ)))
-      (xU : 𝒳.val.p.Fiber (siteObject B S hS hR fR))
+      (xU : 𝒳.val.p.Fiber (AlgebraicGeometry.siteObject B S hS hR fR))
       (δ : xU.val ⟶ x'.val) (β : xU.val ⟶ x.val),
       𝒳.val.p.IsStronglyCartesian
         (siteObjectHom B S hS hR hCsite fR
           (Spec.map (CommRingCat.ofHom (algebraMap Λ C)) ≫ uΛ)
           (Spec.map (CommRingCat.ofHom toRC.toRingHom)) hfC) δ ∧
-      𝒳.val.p.IsHomLift (𝟙 (siteObject B S hS hR fR)) β ∧ IsIso β := by
+      𝒳.val.p.IsHomLift (𝟙 (AlgebraicGeometry.siteObject B S hS hR fR)) β ∧ IsIso β := by
   classical
   obtain ⟨J, orderJ, nonemptyJ, directedJ, G, ringG, algebraG,
     transition, systemG, toR, compatibleG, finitePresentationG, _, colimitG⟩ :=
@@ -212,7 +213,7 @@ private theorem exists_descent_of_limitPreserving_univ
   let : DirectedSystem G (fun i j h ↦ ⇑(transition i j h)) := systemG
   have hGsite (j : J) : B.Contains (Spec (.of (G j))) := by
     let : Algebra.FinitePresentation Λ (G j) := finitePresentationG j
-    exact Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff
+    exact AlgebraicGeometry.Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff
       B.cutoff_isStrongPrelimit Λ (G j) hΛsite
   let fG (j : J) : Spec (.of (G j)) ⟶ S :=
     Spec.map (CommRingCat.ofHom (algebraMap Λ (G j))) ≫ uΛ
@@ -224,7 +225,7 @@ private theorem exists_descent_of_limitPreserving_univ
         fG j := by
     exact specMap_comp_comp_eq_of_comp_eq _ _ _ (transition i j hij).comp_algebraMap uΛ
   let stage (j : J) : AlgebraicGeometry.BigAffineFppf B S hS :=
-    ⟨siteObject B S hS (hGsite j) (fG j), by
+    ⟨AlgebraicGeometry.siteObject B S hS (hGsite j) (fG j), by
       change IsAffine (Spec (.of (G j)))
       infer_instance⟩
   let stageMap {i j : Jᵒᵖ} (a : i ⟶ j) : stage i.unop ⟶ stage j.unop :=
@@ -267,7 +268,7 @@ private theorem exists_descent_of_limitPreserving_univ
     map_id := hstageMap_id
     map_comp := hstageMap_comp }
   let limitStage : AlgebraicGeometry.BigAffineFppf B S hS :=
-    ⟨siteObject B S hS hR fR, by
+    ⟨AlgebraicGeometry.siteObject B S hS hR fR, by
       change IsAffine (Spec (.of R))
       infer_instance⟩
   let limitMap (j : Jᵒᵖ) : limitStage ⟶ D.obj j :=
@@ -385,7 +386,7 @@ hypothesis beyond the source's own. -/
 public theorem exists_finiteType_approximation_univ
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     [IsLocallyNoetherian S]
-    (𝒳 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w} (Site B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w} (Site B S hS))
     (R : Type u) [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
     [IsAdicComplete (maximalIdeal R) R]
     (hR : B.Contains (Spec (.of R)))
@@ -398,35 +399,35 @@ public theorem exists_finiteType_approximation_univ
     (hs : fR (closedPoint R) = s)
     (hG : IsGRing (S.presheaf.stalk s))
     (hp : AlgebraicGeometry.Stack.IsLimitPreservingOverTerminal.{u, u, u} B S hS 𝒳)
-    (x : 𝒳.val.p.Fiber (siteObject B S hS hR fR))
+    (x : 𝒳.val.p.Fiber (AlgebraicGeometry.siteObject B S hS hR fR))
     (N : ℕ) (hN : 1 ≤ N) :
     ∃ (A : Type u) (_ : CommRing A) (mA : Ideal A) (_ : mA.IsMaximal)
       (fA : Spec (.of A) ⟶ S)
       (hA : B.Contains (Spec (.of A)))
       (hRN : B.Contains (Spec (.of (R ⧸ maximalIdeal R ^ N))))
       (hAN : B.Contains (Spec (.of (A ⧸ mA ^ N))))
-      (xA : 𝒳.val.p.Fiber (siteObject B S hS hA fA)),
+      (xA : 𝒳.val.p.Fiber (AlgebraicGeometry.siteObject B S hS hA fA)),
       LocallyOfFiniteType fA ∧ QuasiCompact fA ∧
       ∃ (φ : (R ⧸ maximalIdeal R ^ N) ≃+* (A ⧸ mA ^ N)),
         Spec.map (CommRingCat.ofHom φ.symm.toRingHom) ≫
             Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (mA ^ N))) ≫ fA =
           Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((maximalIdeal R) ^ N))) ≫ fR ∧
-        ∃ (iR : siteObject B S hS hRN
+        ∃ (iR : AlgebraicGeometry.siteObject B S hS hRN
               (Spec.map (CommRingCat.ofHom
                 (Ideal.Quotient.mk ((maximalIdeal R) ^ N))) ≫ fR) ⟶
-              siteObject B S hS hR fR)
-          (iA : siteObject B S hS hAN
+              AlgebraicGeometry.siteObject B S hS hR fR)
+          (iA : AlgebraicGeometry.siteObject B S hS hAN
               (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (mA ^ N))) ≫ fA) ⟶
-              siteObject B S hS hA fA)
-          (eBase : siteObject B S hS hRN
+              AlgebraicGeometry.siteObject B S hS hA fA)
+          (eBase : AlgebraicGeometry.siteObject B S hS hRN
               (Spec.map (CommRingCat.ofHom
                 (Ideal.Quotient.mk ((maximalIdeal R) ^ N))) ≫ fR) ⟶
-              siteObject B S hS hAN
+              AlgebraicGeometry.siteObject B S hS hAN
                 (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (mA ^ N))) ≫ fA))
-          (xRN : 𝒳.val.p.Fiber (siteObject B S hS hRN
+          (xRN : 𝒳.val.p.Fiber (AlgebraicGeometry.siteObject B S hS hRN
               (Spec.map (CommRingCat.ofHom
                 (Ideal.Quotient.mk ((maximalIdeal R) ^ N))) ≫ fR)))
-          (xAN : 𝒳.val.p.Fiber (siteObject B S hS hAN
+          (xAN : 𝒳.val.p.Fiber (AlgebraicGeometry.siteObject B S hS hAN
               (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (mA ^ N))) ≫ fA)))
           (r : xRN.val ⟶ x.val) (a : xAN.val ⟶ xA.val)
           (e : xRN.val ⟶ xAN.val),
@@ -600,20 +601,20 @@ public theorem exists_finiteType_approximation_univ
     hφPsurj, hφPlocal, hφPunique⟩ :=
     AdicCompletion.exists_surjective_adicCompletionMap Λ R s₂ p₂ f₂ rfl hmod₂
   have hUsite : B.Contains U.val :=
-    Scheme.size_lt_of_isOpenImmersion U.val.ι hS
+    AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion U.val.ι hS
   have hΛsite : B.Contains (Spec (.of Λ)) := by
-    change (Spec Γ(S, U.val)).size < B.cutoff
-    rw [← Scheme.size_congr U.property.isoSpec]
+    change (AlgebraicGeometry.Scheme.size (Spec Γ(S, U.val))) < B.cutoff
+    rw [← AlgebraicGeometry.Scheme.size_congr U.property.isoSpec]
     exact hUsite
   have hRN : B.Contains (Spec (.of (R ⧸ maximalIdeal R ^ N))) :=
     contains_spec_quotient B hR (maximalIdeal R ^ N)
-  let iR : siteObject B S hS hRN
+  let iR : AlgebraicGeometry.siteObject B S hS hRN
       (Spec.map (CommRingCat.ofHom
         (Ideal.Quotient.mk ((maximalIdeal R) ^ N))) ≫ fR) ⟶
-      siteObject B S hS hR fR :=
+      AlgebraicGeometry.siteObject B S hS hR fR :=
     siteObjectHom B S hS hRN hR _ _ _ rfl
   let : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
-  let xRN := 𝒳.val.p.pullbackFiber x iR
+  let xRN := (CategoryTheory.Functor.pullbackFiber 𝒳.val.p x iR)
   let r : xRN.val ⟶ x.val := Functor.IsPreFibered.pullbackMap x.property iR
   have hr : 𝒳.val.p.IsStronglyCartesian iR r :=
     𝒳.isFiberedInGroupoids.isStronglyCartesian_homLift iR r
@@ -1001,20 +1002,20 @@ public theorem exists_finiteType_approximation_univ
       Ideal.Quotient.mk _ (toRC c₀)
     rw [← h, eRtruncA₀.symm_apply_apply]
   let : IsIso β := hβiso
-  let : 𝒳.val.p.IsHomLift (𝟙 (siteObject B S hS hR fR)) β := hβ
+  let : 𝒳.val.p.IsHomLift (𝟙 (AlgebraicGeometry.siteObject B S hS hR fR)) β := hβ
   have hβinv : 𝒳.val.p.IsHomLift
-      (𝟙 (siteObject B S hS hR fR)) (inv β) := by
+      (𝟙 (AlgebraicGeometry.siteObject B S hS hR fR)) (inv β) := by
     simpa using (inferInstance : 𝒳.val.p.IsHomLift
-      (inv (𝟙 (siteObject B S hS hR fR))) (inv β))
+      (inv (𝟙 (AlgebraicGeometry.siteObject B S hS hR fR))) (inv β))
   let : 𝒳.val.p.IsStronglyCartesian
-      (𝟙 (siteObject B S hS hR fR)) (inv β) := by
+      (𝟙 (AlgebraicGeometry.siteObject B S hS hR fR)) (inv β) := by
     let := hβinv
     infer_instance
   let rU : xRN.val ⟶ xU.val := r ≫ inv β
   have hrU : 𝒳.val.p.IsStronglyCartesian iR rU := by
     let : 𝒳.val.p.IsStronglyCartesian iR r := hr
     have h : 𝒳.val.p.IsStronglyCartesian
-        (iR ≫ 𝟙 (siteObject B S hS hR fR)) (r ≫ inv β) := inferInstance
+        (iR ≫ 𝟙 (AlgebraicGeometry.siteObject B S hS hR fR)) (r ≫ inv β) := inferInstance
     simpa only [Category.comp_id, rU] using h
   have hrUδ : 𝒳.val.p.IsStronglyCartesian (iR ≫ lC) (rU ≫ δ) := by
     let : 𝒳.val.p.IsStronglyCartesian iR rU := hrU
@@ -1058,7 +1059,7 @@ public theorem exists_finiteType_approximation_univ
     let : mA₀.IsMaximal := hmA₀
     exact isMaximal_comap_of_finite_residueField (Λ := Λ) mA₀
   have hAfinSite : B.Contains (Spec (.of Afin)) :=
-    Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff
+    AlgebraicGeometry.Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff
       B.cutoff_isStrongPrelimit Λ Afin hΛsite
   let fAfin : Spec (.of Afin) ⟶ S :=
     Spec.map (CommRingCat.ofHom (algebraMap Λ Afin)) ≫ U.property.fromSpec
@@ -1074,11 +1075,11 @@ public theorem exists_finiteType_approximation_univ
   have hqCAfinGeom :
       Spec.map (CommRingCat.ofHom qCAfin.toRingHom) ≫ fC = fAfin := by
     exact specMap_comp_comp_eq_of_comp_eq _ _ _ qCAfin.comp_algebraMap _
-  let uFin : siteObject B S hS hAfinSite fAfin ⟶
-      siteObject B S hS hCsite fC :=
+  let uFin : AlgebraicGeometry.siteObject B S hS hAfinSite fAfin ⟶
+      AlgebraicGeometry.siteObject B S hS hCsite fC :=
     siteObjectHom B S hS hAfinSite hCsite fAfin fC
       (Spec.map (CommRingCat.ofHom qCAfin.toRingHom)) hqCAfinGeom
-  let xAfin := 𝒳.val.p.pullbackFiber x' uFin
+  let xAfin := (CategoryTheory.Functor.pullbackFiber 𝒳.val.p x' uFin)
   let aAfin : xAfin.val ⟶ x'.val := Functor.IsPreFibered.pullbackMap x'.property uFin
   have haAfin : 𝒳.val.p.IsStronglyCartesian uFin aAfin :=
     𝒳.isFiberedInGroupoids.isStronglyCartesian_homLift uFin aAfin
@@ -1121,13 +1122,13 @@ public theorem exists_finiteType_approximation_univ
       φ.symm.toRingHom fAfin fR rfl hφΛR htruncFinΛ
   have hFinNsite : B.Contains (Spec (.of (Afin ⧸ mAfin ^ N))) :=
     contains_spec_quotient B hAfinSite (mAfin ^ N)
-  let iFin : siteObject B S hS hFinNsite
+  let iFin : AlgebraicGeometry.siteObject B S hS hFinNsite
       (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (mAfin ^ N))) ≫ fAfin) ⟶
-      siteObject B S hS hAfinSite fAfin :=
+      AlgebraicGeometry.siteObject B S hS hAfinSite fAfin :=
     siteObjectHom B S hS hFinNsite hAfinSite _ _ _ rfl
-  let eBase : siteObject B S hS hRN
+  let eBase : AlgebraicGeometry.siteObject B S hS hRN
       (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((maximalIdeal R) ^ N))) ≫ fR) ⟶
-      siteObject B S hS hFinNsite
+      AlgebraicGeometry.siteObject B S hS hFinNsite
         (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (mAfin ^ N))) ≫ fAfin) :=
     siteObjectHom B S hS hRN hFinNsite _ _
       (Spec.map (CommRingCat.ofHom φ.symm.toRingHom)) htruncFinGeom
@@ -1138,7 +1139,7 @@ public theorem exists_finiteType_approximation_univ
     let : IsIso (CommRingCat.ofHom φ.symm.toRingHom) :=
       Iso.isIso_hom φ.symm.toCommRingCatIso
     infer_instance
-  let xFinN := 𝒳.val.p.pullbackFiber xAfin iFin
+  let xFinN := (CategoryTheory.Functor.pullbackFiber 𝒳.val.p xAfin iFin)
   let aFinN : xFinN.val ⟶ xAfin.val := Functor.IsPreFibered.pullbackMap xAfin.property iFin
   have haFinN : 𝒳.val.p.IsStronglyCartesian iFin aFinN :=
     𝒳.isFiberedInGroupoids.isStronglyCartesian_homLift iFin aFinN
@@ -1178,3 +1179,5 @@ public theorem exists_finiteType_approximation_univ
     iR iFin eBase xRN xFinN r aFinN eFinObj rfl rfl rfl hr haFinN heFinObjLift
     inferInstance gr hgrGrade hgrZero
 end Deformation.Artin.Approximation
+end
+end Stacks

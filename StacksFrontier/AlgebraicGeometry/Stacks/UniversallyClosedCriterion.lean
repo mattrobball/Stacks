@@ -88,15 +88,17 @@ definition of `AlgebraicGeometry.Stack.UniversallyClosed` directly and uses
 * [Stacks Project, Tag 0512](https://stacks.math.columbia.edu/tag/0512)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A chart of an algebraic stack, read on the slice of the site.** The presentation clause of
 `AlgebraicGeometry.Stack.IsAlgebraicStack` gives a chart out of
@@ -106,19 +108,19 @@ this is the given chart read through the two representing equivalences as a char
 latter. The bridge of Tag 04SW for a base change along a scheme-valued point is stated for the
 latter model, which is why a consumer needs this. -/
 noncomputable def sliceChart (U : BigFppfOver B S hS)
-    (𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (fU : (schemeFibredCategory B S hS U).val ⥤ᵇ 𝒵.val) :
     (schemeSlice B S hS U).val ⥤ᵇ 𝒵.val :=
   (representingEquivalence B S hS (yoneda.obj U) (schemeSlice B S hS U)
       (schemeSliceEquivalenceOver B S hS U)).inverse.comp
     ((representingEquivalence B S hS (yoneda.obj U) (schemeFibredCategory B S hS U)
-      (PresheafOfCategories.sliceElementsEquivalenceOver U)).functor.comp fU)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)).functor.comp fU)
 
 /-- `AlgebraicGeometry.Stack.sliceChart` and the given chart induce the same map on the points of
 the representing presheaf: the two representing equivalences cancel, and 2-isomorphic 1-morphisms
 induce the same map on points. -/
 theorem pointsMap_sliceChart (U : BigFppfOver B S hS)
-    (𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (fU : (schemeFibredCategory B S hS U).val ⥤ᵇ 𝒵.val) :
     pointsMap B S hS (fibredCategory B S hS (yoneda.obj U)).val
         (fibredCategory B S hS (yoneda.obj U)).property 𝒵.property
@@ -128,7 +130,7 @@ theorem pointsMap_sliceChart (U : BigFppfOver B S hS)
       pointsMap B S hS (fibredCategory B S hS (yoneda.obj U)).val
         (fibredCategory B S hS (yoneda.obj U)).property 𝒵.property
         ((representingEquivalence B S hS (yoneda.obj U) (schemeFibredCategory B S hS U)
-          (PresheafOfCategories.sliceElementsEquivalenceOver U)).functor.comp fU) := by
+          (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)).functor.comp fU) := by
   funext x
   have hu : pointsMap B S hS (fibredCategory B S hS (yoneda.obj U)).val
       (fibredCategory B S hS (yoneda.obj U)).property
@@ -151,11 +153,11 @@ theorem pointsMap_sliceChart (U : BigFppfOver B S hS)
        (representingEquivalence B S hS (yoneda.obj U) (schemeSlice B S hS U)
         (schemeSliceEquivalenceOver B S hS U)).inverse)
       ((representingEquivalence B S hS (yoneda.obj U) (schemeFibredCategory B S hS U)
-        (PresheafOfCategories.sliceElementsEquivalenceOver U)).functor.comp fU) x).symm.trans
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)).functor.comp fU) x).symm.trans
     (congrArg (pointsMap B S hS (fibredCategory B S hS (yoneda.obj U)).val
       (fibredCategory B S hS (yoneda.obj U)).property 𝒵.property
       ((representingEquivalence B S hS (yoneda.obj U) (schemeFibredCategory B S hS U)
-        (PresheafOfCategories.sliceElementsEquivalenceOver U)).functor.comp fU)) hu)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)).functor.comp fU)) hu)
 
 
 /-- A homeomorphism can be cancelled from an open map. -/
@@ -180,12 +182,12 @@ represents. Named so that the statements below mention it rather than its expans
 noncomputable abbrev schemeRepChart (U : BigFppfOver B S hS) :
     (fibredCategory B S hS (yoneda.obj U)).val ⥤ᵇ (schemeFibredCategory B S hS U).val :=
   (representingEquivalence B S hS (yoneda.obj U) (schemeFibredCategory B S hS U)
-    (PresheafOfCategories.sliceElementsEquivalenceOver U)).functor
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)).functor
 
 /-- `AlgebraicGeometry.Stack.pointsMap_sliceChart` read on the canonical map from the points of
 the representing presheaf: the two charts of the algebraic stack induce the same map there. -/
 theorem spacePointMap_sliceChart (U : BigFppfOver B S hS)
-    (𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (fU : (schemeFibredCategory B S hS U).val ⥤ᵇ 𝒵.val) :
     spacePointMap B S hS (yoneda.obj U) 𝒵
         ((sliceRepChart B S hS U).comp (sliceChart B S hS U 𝒵 fU)) =
@@ -232,11 +234,11 @@ theorem exists_sliceChart_isOpenMap_surjective (𝒵 : AlgebraicStacks.{u, w} B 
       (schemeRepChart B S hS U) fU]
     exact hsurjPts.comp (bijective_spacePointMap_representing B S hS (yoneda.obj U)
       (schemeFibredCategory B S hS U)
-      (PresheafOfCategories.sliceElementsEquivalenceOver U)).surjective
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)).surjective
   have haeq : Functor.IsEquivalence (schemeRepChart B S hS U).toFunctor :=
     ((StacksRepresentableCFG.EquivalenceOver.refl
       (fibredCategory B S hS (yoneda.obj U)).val.p).trans
-      (PresheafOfCategories.sliceElementsEquivalenceOver U).symm).isEquivalence_hom_functor
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U).symm).isEquivalence_hom_functor
   have hbeq : Functor.IsEquivalence (BasedFunctor.id 𝒵.val.val).toFunctor :=
     inferInstanceAs (Functor.IsEquivalence (𝟭 𝒵.val.val.obj))
   have hopenChart : @IsOpenMap _ _ (Space.pointTopology B S hS (yoneda.obj U))
@@ -303,21 +305,21 @@ theorem isClosedMap_pointsMap_fst_of_universallyClosed
   classical
   obtain ⟨U, c, hcsurj, hcopen⟩ := exists_sliceChart_isOpenMap_surjective B S hS 𝒵
   let cMor : schemeSlice B S hS U ⟶ 𝒵.val := Bicategory.InducedBicategory.mkHom c
-  let y := CatFiberedInGroupoids.homFunctor (cMor ≫ g.hom)
+  let y := CategoryTheory.CatFiberedInGroupoids.homFunctor (cMor ≫ g.hom)
   have hy : y ⋙ 𝒴.val.val.p = Over.map U.hom :=
-    CatFiberedInGroupoids.homFunctor_comp_p (cMor ≫ g.hom)
-  let Q := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (cMor ≫ g.hom)
+  let Q := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
     (schemeSliceMap B S hS U y hy) f.hom
-  let Pb := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom f.hom
-  let V := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} Pb.fst cMor
+  let Pb := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom f.hom
+  let V := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} Pb.fst cMor
   obtain ⟨T, hT, heT⟩ := hf U y hy
   obtain ⟨eT⟩ := heT
   have hUC := (universallyClosed_iff_forall_relocalize B S hS f.hom).mp H U y hy T hT ⟨eT⟩
-  have hCM : Space.IsClosedMorphism B S hS (OverShriek.relocalizeToYoneda U.hom T) :=
+  have hCM : Space.IsClosedMorphism B S hS (CategoryTheory.OverShriek.relocalizeToYoneda U.hom T) :=
     MorphismProperty.universally_le (Space.isClosedMorphismProperty B S hS) _
       ((Space.universallyClosed_iff_universally_isClosedMorphism B S hS
-        (ObjectProperty.homMk (OverShriek.relocalizeToYoneda U.hom T) :
-          (⟨(OverShriek.relocalizePresheafFunctor U.hom).obj T,
+        (ObjectProperty.homMk (CategoryTheory.OverShriek.relocalizeToYoneda U.hom T) :
+          (⟨(CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj T,
               isAlgebraicSpace_viewOver B U.left.obj S U.left.property hS U.hom T hT⟩ :
             AlgebraicSpaces B S hS) ⟶
           (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ :
@@ -334,7 +336,7 @@ theorem isClosedMap_pointsMap_fst_of_universallyClosed
     refine (isClosedMap_pointsMap_iff_isClosedMorphism_representingMap B S hS
       Q.pt
       (schemeSlice B S hS U)
-      ((OverShriek.relocalizePresheafFunctor U.hom).obj T) (yoneda.obj U)
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj T) (yoneda.obj U)
       (isAlgebraicSpace_viewOver B U.left.obj S U.left.property hS U.hom T hT)
       (isAlgebraicSpace_yoneda B S hS U)
       (relocalizeFibreEquivalence B S hS U f.hom y T eT)
@@ -344,12 +346,12 @@ theorem isClosedMap_pointsMap_fst_of_universallyClosed
     exact hCM
   have hRclosed := isClosedMap_pointsMap_fst_congr B S hS
     Q
-    (CatFiberedInGroupoids.cancelFstSquare.{u, u, u + 1, u + 1} g.hom f.hom cMor
+    (CategoryTheory.CatFiberedInGroupoids.cancelFstSquare.{u, u, u + 1, u + 1} g.hom f.hom cMor
       (schemeSliceMap B S hS U y hy) (Iso.refl _)).swap
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       (schemeSliceMap B S hS U y hy) f.hom)
-    (Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_cancelFstSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_cancelFstSquare.{u, u, u + 1, u + 1}
         g.hom f.hom cMor (schemeSliceMap B S hS U y hy) (Iso.refl _))) hQc
   refine @isClosedMap_of_isClosedMap_comm_of_isOpenMap_surjective
     (points B S hS
@@ -392,7 +394,7 @@ theorem isClosedMap_pointsMap_fst_of_universallyClosed
         x).symm
   · obtain ⟨r, hr1, hr2⟩ := exists_point_of_isTwoFibreProduct B S hS
       V
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         Pb.fst cMor)
       cc v h.symm
     exact ⟨r, hr2, hr1⟩
@@ -436,15 +438,15 @@ theorem universallyClosed_of_isClosedMap_pointsMap_fst
   obtain ⟨hZU, hk⟩ := exists_oneMorphism_representingMap_eq B S hS
     (𝒳 := Zalg) (𝒴 := Ualg) Z (yoneda.obj U)
     (spaceEquivalenceOver B S hS Z) (schemeSliceEquivalenceOver B S hS U) k
-  let Q := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+  let Q := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
     (schemeSliceMap B S hS U y hy) f.hom
   let gZ := hZU ≫ Bicategory.InducedBicategory.mkHom (schemeSliceMap B S hS U y hy)
-  let R := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} hZU.hom Q.fst
+  let R := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} hZU.hom Q.fst
   -- the canonical square over the scheme-valued point, and its representing data
   have hQrep := isRepresentableByAlgebraicSpaces_baseChange.{u, u, u} B S hS 𝒳.val 𝒴.val
     (schemeSlice B S hS U) f.hom (schemeSliceMap B S hS U y hy)
     Q
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       (schemeSliceMap B S hS U y hy) f.hom) hf
   have hQfst_rep := representingMap_relocalizeFibre B S hS U f.hom y T eT hy
   -- the hypothesis at the represented stack `Z`
@@ -452,32 +454,32 @@ theorem universallyClosed_of_isClosedMap_pointsMap_fst
     gZ
   -- cancel the middle factor, twice, to read it on `Z ×_U (U ×_𝒴 𝒳)`
   have h1 := isClosedMap_pointsMap_fst_congr B S hS
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
       gZ.hom f.hom)
-    (CatFiberedInGroupoids.cancelFstSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.cancelFstSquare.{u, u, u + 1, u + 1}
       (schemeSliceMap B S hS U y hy) f.hom hZU.hom
       gZ.hom
       (Iso.refl _)).swap
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       gZ.hom f.hom)
-    (Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_cancelFstSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_cancelFstSquare.{u, u, u + 1, u + 1}
         (schemeSliceMap B S hS U y hy) f.hom hZU.hom
         gZ.hom
         (Iso.refl _))) hHyp
   have h2 := isClosedMap_pointsMap_fst_congr B S hS
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
       Q.fst hZU.hom).swap
     R
-    (Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         Q.fst hZU.hom))
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} hZU.hom
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} hZU.hom
       Q.fst) h1
   obtain ⟨W, hW, ⟨eW⟩⟩ := isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u} B S hS
     Q.pt (schemeSlice B S hS U) (fibredCategory B S hS Z) Q.fst hZU.hom
     R
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       hZU.hom Q.fst) hQrep (isRepresentableByAlgebraicSpace_fibredCategory B S hS Z hZ)
   have h3 := (isClosedMap_pointsMap_iff_isClosedMorphism_representingMap B S hS
     R.pt
@@ -489,7 +491,7 @@ theorem universallyClosed_of_isClosedMap_pointsMap_fst
     R.pt.property.isFibered
   have hA := fibreProductIsoRepresenting_hom_comp_representingMap_fst B S hS
     (fibredCategory B S hS Z) Q.pt (schemeSlice B S hS U) Z
-    ((OverShriek.relocalizePresheafFunctor U.hom).obj T) (yoneda.obj U)
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj T) (yoneda.obj U)
     (spaceEquivalenceOver B S hS Z) (relocalizeFibreEquivalence B S hS U f.hom y T eT)
     (schemeSliceEquivalenceOver B S hS U) hZU.hom Q.fst W eW
   have hiso : Arrow.mk (ObjectProperty.homMk (pullback.fst
@@ -497,14 +499,14 @@ theorem universallyClosed_of_isClosedMap_pointsMap_fst
           (yoneda.obj U) (spaceEquivalenceOver B S hS Z)
           (schemeSliceEquivalenceOver B S hS U) hZU.hom)
         (representingMap B S hS Q.pt (schemeSlice B S hS U)
-          ((OverShriek.relocalizePresheafFunctor U.hom).obj T) (yoneda.obj U)
+          ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj T) (yoneda.obj U)
           (relocalizeFibreEquivalence B S hS U f.hom y T eT)
           (schemeSliceEquivalenceOver B S hS U) Q.fst)) :
-      (⟨pullback (representingMap B S hS (fibredCategory B S hS Z) (schemeSlice B S hS U) Z
+      (⟨Limits.pullback (representingMap B S hS (fibredCategory B S hS Z) (schemeSlice B S hS U) Z
           (yoneda.obj U) (spaceEquivalenceOver B S hS Z)
           (schemeSliceEquivalenceOver B S hS U) hZU.hom)
           (representingMap B S hS Q.pt (schemeSlice B S hS U)
-          ((OverShriek.relocalizePresheafFunctor U.hom).obj T) (yoneda.obj U)
+          ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj T) (yoneda.obj U)
           (relocalizeFibreEquivalence B S hS U f.hom y T eT)
           (schemeSliceEquivalenceOver B S hS U) Q.fst),
         isAlgebraicSpace_pullback B S hS _ _ hZ
@@ -515,16 +517,16 @@ theorem universallyClosed_of_isClosedMap_pointsMap_fst
           (spaceEquivalenceOver B S hS Z) R.fst) :
         (⟨W, hW⟩ : AlgebraicSpaces B S hS) ⟶ (⟨Z, hZ⟩ : AlgebraicSpaces B S hS)) := by
     refine Arrow.isoMk (ObjectProperty.isoMk _
-      ((Presheaf.fibreProductIsoPullback _ _).symm ≪≫
+      ((CategoryTheory.Presheaf.fibreProductIsoPullback _ _).symm ≪≫
         fibreProductIsoRepresenting B S hS (fibredCategory B S hS Z) Q.pt
-          (schemeSlice B S hS U) Z ((OverShriek.relocalizePresheafFunctor U.hom).obj T)
+          (schemeSlice B S hS U) Z ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj T)
           (yoneda.obj U) (spaceEquivalenceOver B S hS Z)
           (relocalizeFibreEquivalence B S hS U f.hom y T eT)
           (schemeSliceEquivalenceOver B S hS U) hZU.hom Q.fst W eW)) (Iso.refl _) ?_
     apply ObjectProperty.hom_ext
-    change ((Presheaf.fibreProductIsoPullback _ _).symm ≪≫
+    change ((CategoryTheory.Presheaf.fibreProductIsoPullback _ _).symm ≪≫
         fibreProductIsoRepresenting B S hS (fibredCategory B S hS Z) Q.pt
-          (schemeSlice B S hS U) Z ((OverShriek.relocalizePresheafFunctor U.hom).obj T)
+          (schemeSlice B S hS U) Z ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj T)
           (yoneda.obj U) (spaceEquivalenceOver B S hS Z)
           (relocalizeFibreEquivalence B S hS U f.hom y T eT)
           (schemeSliceEquivalenceOver B S hS U) hZU.hom Q.fst W eW).hom ≫
@@ -534,11 +536,11 @@ theorem universallyClosed_of_isClosedMap_pointsMap_fst
           (yoneda.obj U) (spaceEquivalenceOver B S hS Z)
           (schemeSliceEquivalenceOver B S hS U) hZU.hom)
         (representingMap B S hS Q.pt (schemeSlice B S hS U)
-          ((OverShriek.relocalizePresheafFunctor U.hom).obj T) (yoneda.obj U)
+          ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj T) (yoneda.obj U)
           (relocalizeFibreEquivalence B S hS U f.hom y T eT)
           (schemeSliceEquivalenceOver B S hS U) Q.fst) ≫ 𝟙 _
     rw [Category.comp_id, Iso.trans_hom, Category.assoc, hA, Iso.symm_hom]
-    exact (Presheaf.isPullback_fibreProduct _ _).isoPullback_inv_fst
+    exact (CategoryTheory.Presheaf.isPullback_fibreProduct _ _).isoPullback_inv_fst
   exact ((Space.isClosedMorphismProperty B S hS).arrow_mk_iso_iff hiso).mpr h3
 
 
@@ -573,3 +575,4 @@ end AlgebraicGeometry.Stack
 
 
 end
+end Stacks

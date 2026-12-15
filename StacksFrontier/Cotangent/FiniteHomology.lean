@@ -233,21 +233,21 @@ namespace CommAlgCat
 section Sheaf
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A) (κ : Cardinal.{u})
-  (ℱ : (smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} B)
+  (ℱ : (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} B)
 
 /-- Multiplication by `b` as an endomorphism of the abelian sheaf underlying a presheaf of
 `B`-modules. It is a morphism of abelian sheaves because the transition maps of `ℱ` are
 `B`-linear; this is the family of endomorphisms through which the `B`-module structure survives
 the passage to abelian coefficients. -/
-def smallPolynomialModuleSheafSMul (b : B) :
-    smallPolynomialModuleSheaf A B κ ℱ ⟶ smallPolynomialModuleSheaf A B κ ℱ :=
+def _root_.Stacks.CommAlgCat.smallPolynomialModuleSheafSMul (b : B) :
+    Stacks.CommAlgCat.smallPolynomialModuleSheaf A B κ ℱ ⟶ Stacks.CommAlgCat.smallPolynomialModuleSheaf A B κ ℱ :=
   ⟨Functor.whiskerRight (Stacks.functorSMul ℱ b) (forget₂ (ModuleCat.{u} B) AddCommGrpCat.{u})⟩
 
 /-- The underlying morphism of presheaves of `CommAlgCat.smallPolynomialModuleSheafSMul` is
 multiplication by `b` on `ℱ`, with the module structures forgotten. -/
-lemma sheafToPresheaf_map_smallPolynomialModuleSheafSMul (b : B) :
-    (sheafToPresheaf (GrothendieckTopology.trivial (smallBoundedPolynomialSite A B κ))
-          AddCommGrpCat.{u}).map (smallPolynomialModuleSheafSMul A B κ ℱ b) =
+lemma _root_.Stacks.CommAlgCat.sheafToPresheaf_map_smallPolynomialModuleSheafSMul (b : B) :
+    (sheafToPresheaf (GrothendieckTopology.trivial (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ))
+          AddCommGrpCat.{u}).map (Stacks.CommAlgCat.smallPolynomialModuleSheafSMul A B κ ℱ b) =
       Functor.whiskerRight (Stacks.functorSMul ℱ b)
         (forget₂ (ModuleCat.{u} B) AddCommGrpCat.{u}) :=
   rfl
@@ -261,17 +261,17 @@ section Resolution
 variable {A : Type u} [CommRing A] {B : CommAlgCat.{u} A}
   {P : SimplicialObject (CommAlgCat.{u} A)}
   (ε : P ⟶ (SimplicialObject.const (CommAlgCat.{u} A)).obj B) (κ : Cardinal.{u})
-  (hPκ : ∀ n, IsPolynomialAlgebraBelow A κ (P.obj n))
-  (ℱ : (smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} B)
+  (hPκ : ∀ n, Stacks.CommAlgCat.IsPolynomialAlgebraBelow A κ (P.obj n))
+  (ℱ : (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} B)
 
 /-- **The Moore complex of `ℱ(P_•, ε)`, formed in `B`-modules.** Here `ε : P_• ⟶ B` is a
 resolution of `B` over `A` whose terms are polynomial algebras on at most `κ` variables and `ℱ`
 is a presheaf of `B`-modules on the small model of the restricted site. -/
-def smallResolutionMooreComplex : ChainComplex (ModuleCat.{u} B) ℕ :=
+def _root_.Stacks.CommAlgCat.smallResolutionMooreComplex : ChainComplex (ModuleCat.{u} B) ℕ :=
   (alternatingFaceMapComplex (ModuleCat.{u} B)).obj
-    ((smallResolutionCosimplicialObject ε κ hPκ).op ⋙ ℱ)
+    ((Stacks.CommAlgCat.smallResolutionCosimplicialObject ε κ hPκ).op ⋙ ℱ)
 
-variable (hε : SSet.trivialKanFibrations (Functor.whiskerRight ε (forget (CommAlgCat.{u} A))))
+variable (hε : Stacks.SSet.trivialKanFibrations (Functor.whiskerRight ε (forget (CommAlgCat.{u} A))))
 
 /-- **`Lπ_!(ℱ) = ℱ(P_•, ε)` for a presheaf of `B`-modules, with the module structure forgotten.**
 The sections at the point of `L_nπ_!(ℱ)` are the degree `n` homology of the `B`-module Moore
@@ -286,21 +286,21 @@ presheaf is the image of the `B`-module Moore complex, and `forget₂` preserves
   site, read degreewise at abelian coefficients, is the homology of the B-module Moore complex \
   of ℱ(P_•, ε). The finiteness of those modules is \
   `CommAlgCat.finite_homology_smallResolutionMooreComplex`"]
-def smallResolutionLeftDerivedMooreHomologyIso (n : ℕ) :
+def _root_.Stacks.CommAlgCat.smallResolutionLeftDerivedMooreHomologyIso (n : ℕ) :
     (Stacks.ChaoticSite.pointSections.{u, u + 1, u} AddCommGrpCat.{u}).obj
         (((Stacks.ChaoticSite.abelianPointLowerShriek
-              (smallBoundedPolynomialSite A B κ)).leftDerived n).obj
-          (smallPolynomialModuleSheaf A B κ ℱ)) ≅
+              (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)).leftDerived n).obj
+          (Stacks.CommAlgCat.smallPolynomialModuleSheaf A B κ ℱ)) ≅
       (forget₂ (ModuleCat.{u} B) AddCommGrpCat.{u}).obj
-        ((smallResolutionMooreComplex ε κ hPκ ℱ).homology n) :=
-  (smallResolutionLeftDerivedLowerShriekNatIso ε κ hPκ hε n).app
-      (smallPolynomialModuleSheaf A B κ ℱ) ≪≫
+        ((Stacks.CommAlgCat.smallResolutionMooreComplex ε κ hPκ ℱ).homology n) :=
+  (Stacks.CommAlgCat.smallResolutionLeftDerivedLowerShriekNatIso ε κ hPκ hε n).app
+      (Stacks.CommAlgCat.smallPolynomialModuleSheaf A B κ ℱ) ≪≫
     (HomologicalComplex.homologyFunctor AddCommGrpCat.{u} (ComplexShape.down ℕ) n).mapIso
       ((alternatingFaceMapComplexCompMapHomologicalComplexIso
           (forget₂ (ModuleCat.{u} B) AddCommGrpCat.{u})).app
-        ((smallResolutionCosimplicialObject ε κ hPκ).op ⋙ ℱ)).symm ≪≫
+        ((Stacks.CommAlgCat.smallResolutionCosimplicialObject ε κ hPκ).op ⋙ ℱ)).symm ≪≫
     Stacks.mapHomologicalComplexHomologyIso (forget₂ (ModuleCat.{u} B) AddCommGrpCat.{u})
-      (smallResolutionMooreComplex ε κ hPκ ℱ) n
+      (Stacks.CommAlgCat.smallResolutionMooreComplex ε κ hPκ ℱ) n
 
 /-- **The computation of `Lπ_!` is compatible with multiplication by a scalar.** The endomorphism
 of `L_nπ_!(ℱ)` induced by multiplication by `b` on `ℱ` corresponds, under
@@ -308,38 +308,38 @@ of `L_nπ_!(ℱ)` induced by multiplication by `b` on `ℱ` corresponds, under
 homology. Every step of that isomorphism is natural — in the sheaf for the first, in the
 simplicial object for the second, in the complex for the third — and multiplication by `b` is a
 morphism at each of those three places. -/
-lemma smallResolutionLeftDerivedMooreHomologyIso_smul (n : ℕ) (b : B) :
+lemma _root_.Stacks.CommAlgCat.smallResolutionLeftDerivedMooreHomologyIso_smul (n : ℕ) (b : B) :
     (Stacks.ChaoticSite.pointSections.{u, u + 1, u} AddCommGrpCat.{u}).map
           (((Stacks.ChaoticSite.abelianPointLowerShriek
-                (smallBoundedPolynomialSite A B κ)).leftDerived n).map
-            (smallPolynomialModuleSheafSMul A B κ ℱ b)) ≫
-        (smallResolutionLeftDerivedMooreHomologyIso ε κ hPκ ℱ hε n).hom =
-      (smallResolutionLeftDerivedMooreHomologyIso ε κ hPκ ℱ hε n).hom ≫
+                (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)).leftDerived n).map
+            (Stacks.CommAlgCat.smallPolynomialModuleSheafSMul A B κ ℱ b)) ≫
+        (Stacks.CommAlgCat.smallResolutionLeftDerivedMooreHomologyIso ε κ hPκ ℱ hε n).hom =
+      (Stacks.CommAlgCat.smallResolutionLeftDerivedMooreHomologyIso ε κ hPκ ℱ hε n).hom ≫
         (forget₂ (ModuleCat.{u} B) AddCommGrpCat.{u}).map
-          (Stacks.moduleCatSMul ((smallResolutionMooreComplex ε κ hPκ ℱ).homology n) b) := by
+          (Stacks.moduleCatSMul ((Stacks.CommAlgCat.smallResolutionMooreComplex ε κ hPκ ℱ).homology n) b) := by
   have hcoh := (alternatingFaceMapComplexCompMapHomologicalComplexIso
       (forget₂ (ModuleCat.{u} B) AddCommGrpCat.{u})).inv.naturality
-    (Stacks.functorSMul ((smallResolutionCosimplicialObject ε κ hPκ).op ⋙ ℱ) b)
-  have h₁ := (smallResolutionLeftDerivedLowerShriekNatIso ε κ hPκ hε n).hom.naturality
-    (smallPolynomialModuleSheafSMul A B κ ℱ b)
+    (Stacks.functorSMul ((Stacks.CommAlgCat.smallResolutionCosimplicialObject ε κ hPκ).op ⋙ ℱ) b)
+  have h₁ := (Stacks.CommAlgCat.smallResolutionLeftDerivedLowerShriekNatIso ε κ hPκ hε n).hom.naturality
+    (Stacks.CommAlgCat.smallPolynomialModuleSheafSMul A B κ ℱ b)
   have h₂ := congrArg (HomologicalComplex.homologyFunctor AddCommGrpCat.{u}
     (ComplexShape.down ℕ) n).map hcoh
   simp only [Functor.map_comp] at h₂
   have h₃ : (HomologicalComplex.homologyFunctor AddCommGrpCat.{u} (ComplexShape.down ℕ) n).map
           (((forget₂ (ModuleCat.{u} B) AddCommGrpCat.{u}).mapHomologicalComplex
               (ComplexShape.down ℕ)).map
-            (Stacks.complexSMul (smallResolutionMooreComplex ε κ hPκ ℱ) b)) ≫
+            (Stacks.complexSMul (Stacks.CommAlgCat.smallResolutionMooreComplex ε κ hPκ ℱ) b)) ≫
         (Stacks.mapHomologicalComplexHomologyIso
           (forget₂ (ModuleCat.{u} B) AddCommGrpCat.{u})
-          (smallResolutionMooreComplex ε κ hPκ ℱ) n).hom =
+          (Stacks.CommAlgCat.smallResolutionMooreComplex ε κ hPκ ℱ) n).hom =
       (Stacks.mapHomologicalComplexHomologyIso (forget₂ (ModuleCat.{u} B) AddCommGrpCat.{u})
-          (smallResolutionMooreComplex ε κ hPκ ℱ) n).hom ≫
+          (Stacks.CommAlgCat.smallResolutionMooreComplex ε κ hPκ ℱ) n).hom ≫
         (forget₂ (ModuleCat.{u} B) AddCommGrpCat.{u}).map
-          (Stacks.moduleCatSMul ((smallResolutionMooreComplex ε κ hPκ ℱ).homology n) b) := by
+          (Stacks.moduleCatSMul ((Stacks.CommAlgCat.smallResolutionMooreComplex ε κ hPκ ℱ).homology n) b) := by
     rw [← Stacks.homologyMap_complexSMul]
     exact Stacks.mapHomologicalComplexHomologyIso_hom_naturality
       (forget₂ (ModuleCat.{u} B) AddCommGrpCat.{u})
-      (Stacks.complexSMul (smallResolutionMooreComplex ε κ hPκ ℱ) b) n
+      (Stacks.complexSMul (Stacks.CommAlgCat.smallResolutionMooreComplex ε κ hPκ ℱ) b) n
   exact Stacks.comp_square h₁ h₂ h₃
 
 /-- **Tag 08PY for a bounded resolution.** Let `B` be Noetherian, let `ε : P_• ⟶ B` be a
@@ -354,10 +354,10 @@ terms of the resolution are finite `B`-modules. Then the Moore homology of `ℱ(
   (`CommAlgCat.smallResolutionLeftDerivedMooreHomologyIso`): the module-level Lπ_! is absent \
   from this library. The finiteness hypothesis is carried for the terms of the resolution, not \
   for every object of the site"]
-theorem finite_homology_smallResolutionMooreComplex [IsNoetherianRing (B : Type u)]
+theorem _root_.Stacks.CommAlgCat.finite_homology_smallResolutionMooreComplex [IsNoetherianRing (B : Type u)]
     (hfin : ∀ p : SimplexCategory,
-      Module.Finite B (ℱ.obj (op ((smallResolutionCosimplicialObject ε κ hPκ).obj p))))
-    (n : ℕ) : Module.Finite B ((smallResolutionMooreComplex ε κ hPκ ℱ).homology n) :=
+      Module.Finite B (ℱ.obj (op ((Stacks.CommAlgCat.smallResolutionCosimplicialObject ε κ hPκ).obj p))))
+    (n : ℕ) : Module.Finite B ((Stacks.CommAlgCat.smallResolutionMooreComplex ε κ hPκ ℱ).homology n) :=
   Stacks.finite_homology _ n (hfin ⦋n⦌)
 
 end Resolution
@@ -367,14 +367,14 @@ end Resolution
 section Comparison
 
 variable {A : Type u} [CommRing A] {B : CommAlgCat.{u} A} (κ : Cardinal.{u})
-  (ℱ : (smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} B)
+  (ℱ : (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} B)
   {P Q : SimplicialObject (CommAlgCat.{u} A)}
   (εP : P ⟶ (SimplicialObject.const (CommAlgCat.{u} A)).obj B)
-  (hPκ : ∀ n, IsPolynomialAlgebraBelow A κ (P.obj n))
-  (hεP : SSet.trivialKanFibrations (Functor.whiskerRight εP (forget (CommAlgCat.{u} A))))
+  (hPκ : ∀ n, Stacks.CommAlgCat.IsPolynomialAlgebraBelow A κ (P.obj n))
+  (hεP : Stacks.SSet.trivialKanFibrations (Functor.whiskerRight εP (forget (CommAlgCat.{u} A))))
   (εQ : Q ⟶ (SimplicialObject.const (CommAlgCat.{u} A)).obj B)
-  (hQκ : ∀ n, IsPolynomialAlgebraBelow A κ (Q.obj n))
-  (hεQ : SSet.trivialKanFibrations (Functor.whiskerRight εQ (forget (CommAlgCat.{u} A))))
+  (hQκ : ∀ n, Stacks.CommAlgCat.IsPolynomialAlgebraBelow A κ (Q.obj n))
+  (hεQ : Stacks.SSet.trivialKanFibrations (Functor.whiskerRight εQ (forget (CommAlgCat.{u} A))))
 
 /-- **The Moore homology of a presheaf of `B`-modules does not depend on the resolution, as a
 `B`-module.** Two resolutions of `B` over `A` whose terms are polynomial algebras on at most `κ`
@@ -384,22 +384,22 @@ No comparison of the two resolutions is involved. Each computes the same functor
 same sheaf, by Tag 08PT at the small model of the restricted site; that identification is only
 additive, and `B`-linearity comes from
 `CommAlgCat.smallResolutionLeftDerivedMooreHomologyIso_smul`. -/
-def mooreHomologyLinearEquiv (n : ℕ) :
-    (smallResolutionMooreComplex εP κ hPκ ℱ).homology n ≃ₗ[(B : Type u)]
-      (smallResolutionMooreComplex εQ κ hQκ ℱ).homology n := by
+def _root_.Stacks.CommAlgCat.mooreHomologyLinearEquiv (n : ℕ) :
+    (Stacks.CommAlgCat.smallResolutionMooreComplex εP κ hPκ ℱ).homology n ≃ₗ[(B : Type u)]
+      (Stacks.CommAlgCat.smallResolutionMooreComplex εQ κ hQκ ℱ).homology n := by
   refine Stacks.linearEquivOfSMulEquivariant
-    ((smallResolutionLeftDerivedMooreHomologyIso εP κ hPκ ℱ hεP n).symm ≪≫
-      smallResolutionLeftDerivedMooreHomologyIso εQ κ hQκ ℱ hεQ n) fun b => ?_
-  have hP := smallResolutionLeftDerivedMooreHomologyIso_smul εP κ hPκ ℱ hεP n b
-  have hQ := smallResolutionLeftDerivedMooreHomologyIso_smul εQ κ hQκ ℱ hεQ n b
+    ((Stacks.CommAlgCat.smallResolutionLeftDerivedMooreHomologyIso εP κ hPκ ℱ hεP n).symm ≪≫
+      Stacks.CommAlgCat.smallResolutionLeftDerivedMooreHomologyIso εQ κ hQκ ℱ hεQ n) fun b => ?_
+  have hP := Stacks.CommAlgCat.smallResolutionLeftDerivedMooreHomologyIso_smul εP κ hPκ ℱ hεP n b
+  have hQ := Stacks.CommAlgCat.smallResolutionLeftDerivedMooreHomologyIso_smul εQ κ hQκ ℱ hεQ n b
   have hP' : (forget₂ (ModuleCat.{u} B) AddCommGrpCat.{u}).map
-        (Stacks.moduleCatSMul ((smallResolutionMooreComplex εP κ hPκ ℱ).homology n) b) ≫
-      (smallResolutionLeftDerivedMooreHomologyIso εP κ hPκ ℱ hεP n).inv =
-      (smallResolutionLeftDerivedMooreHomologyIso εP κ hPκ ℱ hεP n).inv ≫
+        (Stacks.moduleCatSMul ((Stacks.CommAlgCat.smallResolutionMooreComplex εP κ hPκ ℱ).homology n) b) ≫
+      (Stacks.CommAlgCat.smallResolutionLeftDerivedMooreHomologyIso εP κ hPκ ℱ hεP n).inv =
+      (Stacks.CommAlgCat.smallResolutionLeftDerivedMooreHomologyIso εP κ hPκ ℱ hεP n).inv ≫
       (Stacks.ChaoticSite.pointSections.{u, u + 1, u} AddCommGrpCat.{u}).map
         (((Stacks.ChaoticSite.abelianPointLowerShriek
-              (smallBoundedPolynomialSite A B κ)).leftDerived n).map
-          (smallPolynomialModuleSheafSMul A B κ ℱ b)) := by
+              (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)).leftDerived n).map
+          (Stacks.CommAlgCat.smallPolynomialModuleSheafSMul A B κ ℱ b)) := by
     rw [Iso.comp_inv_eq, Category.assoc, hP, Iso.inv_hom_id_assoc]
   dsimp only [Iso.trans_hom, Iso.symm_hom]
   rw [← Category.assoc, hP', Category.assoc, hQ, Category.assoc]
@@ -413,18 +413,18 @@ section Finite
 /-- The sections of `i^*Ω_{𝒪/A}` on an augmented algebra of essentially finite type over `A` are
 a finite `B`-module: the differentials are finite over the algebra, and finiteness is preserved
 by base change along the augmentation. -/
-theorem finite_overDifferentials {A : Type u} [CommRing A] {B : CommAlgCat.{u} A} (X : Over B)
-    [Algebra.EssFiniteType A (X.left : Type u)] : Module.Finite B (overDifferentials X) := by
-  let _ : Algebra (X.left : Type u) (B : Type u) := (augmentationRingHom X).toAlgebra
+theorem _root_.Stacks.CommAlgCat.finite_overDifferentials {A : Type u} [CommRing A] {B : CommAlgCat.{u} A} (X : Over B)
+    [Algebra.EssFiniteType A (X.left : Type u)] : Module.Finite B (Stacks.CommAlgCat.overDifferentials X) := by
+  let _ : Algebra (X.left : Type u) (B : Type u) := (Stacks.CommAlgCat.augmentationRingHom X).toAlgebra
   exact Module.Finite.base_change (X.left : Type u) (B : Type u)
     (KaehlerDifferential A (X.left : Type u))
 
 /-- The cardinal bounding the variables of the standard resolution is infinite: the index types of
 all the terms sit in its disjoint union, one copy for each degree. -/
-theorem aleph0_le_standardResolutionVarCardinal (A : Type u) [CommRing A]
-    (B : CommAlgCat.{u} A) : Cardinal.aleph0.{u} ≤ standardResolutionVarCardinal A B := by
+theorem _root_.Stacks.CommAlgCat.aleph0_le_standardResolutionVarCardinal (A : Type u) [CommRing A]
+    (B : CommAlgCat.{u} A) : Cardinal.aleph0.{u} ≤ Stacks.CommAlgCat.standardResolutionVarCardinal A B := by
   have : Infinite
-      (Σ m : ℕ, (((polynomialComonad.{u, u} A).toFunctor.iterate m).obj B : Type u)) :=
+      (Σ m : ℕ, (((Stacks.CategoryTheory.Functor.iterate (Stacks.CommAlgCat.polynomialComonad.{u, u} A).toFunctor m)).obj B : Type u)) :=
     Infinite.of_injective (fun m => ⟨m, 0⟩) fun _ _ h => by
       simpa using congrArg Sigma.fst h
   exact Cardinal.infinite_iff.mp this
@@ -432,10 +432,10 @@ theorem aleph0_le_standardResolutionVarCardinal (A : Type u) [CommRing A]
 /-- A simplicial `A`-algebra whose terms are polynomial algebras on finitely many variables has
 all its terms polynomial algebras on at most `κ` variables, for any infinite `κ`. This is what
 puts the resolution of Tag 08PX and the standard resolution on the same site. -/
-theorem isPolynomialAlgebraBelow_of_finiteType_terms {A : Type u} [CommRing A]
+theorem _root_.Stacks.CommAlgCat.isPolynomialAlgebraBelow_of_finiteType_terms {A : Type u} [CommRing A]
     {P : SimplicialObject (CommAlgCat.{u} A)} (κ : Cardinal.{u}) (hκ : Cardinal.aleph0.{u} ≤ κ)
     (hP : ∀ n : ℕ, ∃ k : ℕ, Nonempty ((P.obj (op ⦋n⦌) : Type u) ≃ₐ[A] MvPolynomial (Fin k) A))
-    (p : SimplexCategoryᵒᵖ) : IsPolynomialAlgebraBelow A κ (P.obj p) := by
+    (p : SimplexCategoryᵒᵖ) : Stacks.CommAlgCat.IsPolynomialAlgebraBelow A κ (P.obj p) := by
   obtain ⟨m, rfl⟩ : ∃ m, p = op ⦋m⦌ := ⟨p.unop.len, by rw [SimplexCategory.mk_len]⟩
   obtain ⟨k, ⟨e⟩⟩ := hP m
   exact ⟨ULift.{u} (Fin k), le_of_lt (lt_of_lt_of_le Cardinal.mk_lt_aleph0 hκ),
@@ -443,7 +443,7 @@ theorem isPolynomialAlgebraBelow_of_finiteType_terms {A : Type u} [CommRing A]
 
 /-- The terms of a simplicial `A`-algebra that are polynomial algebras on finitely many variables
 are of essentially finite type over `A`. -/
-theorem essFiniteType_of_finiteType_terms {A : Type u} [CommRing A]
+theorem _root_.Stacks.CommAlgCat.essFiniteType_of_finiteType_terms {A : Type u} [CommRing A]
     {P : SimplicialObject (CommAlgCat.{u} A)}
     (hP : ∀ n : ℕ, ∃ k : ℕ, Nonempty ((P.obj (op ⦋n⦌) : Type u) ≃ₐ[A] MvPolynomial (Fin k) A))
     (p : SimplexCategoryᵒᵖ) : Algebra.EssFiniteType A (P.obj p : Type u) := by
@@ -461,48 +461,48 @@ finitely many variables.
 `CommAlgCat.mooreHomologyLinearEquiv` identifies the Moore homology of `i^*Ω_{𝒪/A}` on `εQ` and
 on the standard resolution, `B`-linearly. On `εQ` the Moore complex has finite terms, so
 Tag 08PY applies; on the standard resolution the Moore complex is the complex of `L_{B/A}`. -/
-theorem finite_homology_cotangentComplex_of_resolution {A : Type u} [CommRing A]
+theorem _root_.Stacks.CommAlgCat.finite_homology_cotangentComplex_of_resolution {A : Type u} [CommRing A]
     (B : CommAlgCat.{u} A) [IsNoetherianRing (B : Type u)]
     {Q : SimplicialObject (CommAlgCat.{u} A)}
     (εQ : Q ⟶ (SimplicialObject.const (CommAlgCat.{u} A)).obj B)
-    (hQκ : ∀ p, IsPolynomialAlgebraBelow A (standardResolutionVarCardinal A B) (Q.obj p))
-    (hQfib : SSet.trivialKanFibrations (Functor.whiskerRight εQ (forget (CommAlgCat.{u} A))))
+    (hQκ : ∀ p, Stacks.CommAlgCat.IsPolynomialAlgebraBelow A (Stacks.CommAlgCat.standardResolutionVarCardinal A B) (Q.obj p))
+    (hQfib : Stacks.SSet.trivialKanFibrations (Functor.whiskerRight εQ (forget (CommAlgCat.{u} A))))
     (hQef : ∀ p : SimplexCategoryᵒᵖ, Algebra.EssFiniteType A (Q.obj p : Type u)) (n : ℕ) :
-    Module.Finite B ((cotangentComplex.{u, u} A B).homology (-(n : ℤ))) := by
+    Module.Finite B ((Stacks.CommAlgCat.cotangentComplex.{u, u} A B).homology (-(n : ℤ))) := by
   have hfinQ : ∀ p : SimplexCategory, Module.Finite B
-      ((smallPolynomialCotangentModulePresheaf A B (standardResolutionVarCardinal A B)).obj
-        (op ((smallResolutionCosimplicialObject εQ (standardResolutionVarCardinal A B)
+      ((Stacks.CommAlgCat.smallPolynomialCotangentModulePresheaf A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)).obj
+        (op ((Stacks.CommAlgCat.smallResolutionCosimplicialObject εQ (Stacks.CommAlgCat.standardResolutionVarCardinal A B)
           hQκ).obj p))) := by
     intro p
-    have hef : Algebra.EssFiniteType A (((resolutionOver εQ).obj (op p)).left : Type u) :=
+    have hef : Algebra.EssFiniteType A (((Stacks.CommAlgCat.resolutionOver εQ).obj (op p)).left : Type u) :=
       hQef (op p)
     have h1 : Module.Finite B
-        ((resolutionOver εQ ⋙ overDifferentialsFunctor).obj (op p)) :=
-      finite_overDifferentials _
-    exact Module.Finite.equiv (((smallResolutionCotangentModuleIso εQ
-      (standardResolutionVarCardinal A B) hQκ).app (op p)).symm.toLinearEquiv
+        ((Stacks.CommAlgCat.resolutionOver εQ ⋙ Stacks.CommAlgCat.overDifferentialsFunctor).obj (op p)) :=
+      Stacks.CommAlgCat.finite_overDifferentials _
+    exact Module.Finite.equiv (((Stacks.CommAlgCat.smallResolutionCotangentModuleIso εQ
+      (Stacks.CommAlgCat.standardResolutionVarCardinal A B) hQκ).app (op p)).symm.toLinearEquiv
         (R := (B : Type u)))
-  have hQ := finite_homology_smallResolutionMooreComplex εQ
-    (standardResolutionVarCardinal A B) hQκ
-    (smallPolynomialCotangentModulePresheaf A B (standardResolutionVarCardinal A B)) hfinQ n
+  have hQ := Stacks.CommAlgCat.finite_homology_smallResolutionMooreComplex εQ
+    (Stacks.CommAlgCat.standardResolutionVarCardinal A B) hQκ
+    (Stacks.CommAlgCat.smallPolynomialCotangentModulePresheaf A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)) hfinQ n
   have hstd : Module.Finite (B : Type u)
-      ((smallResolutionMooreComplex (B := B) (standardResolution.{u, u} A B).hom
-        (standardResolutionVarCardinal A B) (standardResolution_isPolynomialAlgebraBelow A B)
-        (smallPolynomialCotangentModulePresheaf A B
-          (standardResolutionVarCardinal A B))).homology n) := Module.Finite.equiv
-    (mooreHomologyLinearEquiv (B := B) (standardResolutionVarCardinal A B)
-      (smallPolynomialCotangentModulePresheaf A B (standardResolutionVarCardinal A B))
-      (standardResolution.{u, u} A B).hom (standardResolution_isPolynomialAlgebraBelow A B)
-      (standardResolution_isResolution.{u, u} A B).trivialKanFibration εQ hQκ hQfib n).symm
+      ((Stacks.CommAlgCat.smallResolutionMooreComplex (B := B) (Stacks.CommAlgCat.standardResolution.{u, u} A B).hom
+        (Stacks.CommAlgCat.standardResolutionVarCardinal A B) (Stacks.CommAlgCat.standardResolution_isPolynomialAlgebraBelow A B)
+        (Stacks.CommAlgCat.smallPolynomialCotangentModulePresheaf A B
+          (Stacks.CommAlgCat.standardResolutionVarCardinal A B))).homology n) := Module.Finite.equiv
+    (Stacks.CommAlgCat.mooreHomologyLinearEquiv (B := B) (Stacks.CommAlgCat.standardResolutionVarCardinal A B)
+      (Stacks.CommAlgCat.smallPolynomialCotangentModulePresheaf A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))
+      (Stacks.CommAlgCat.standardResolution.{u, u} A B).hom (Stacks.CommAlgCat.standardResolution_isPolynomialAlgebraBelow A B)
+      (Stacks.CommAlgCat.standardResolution_isResolution.{u, u} A B).trivialKanFibration εQ hQκ hQfib n).symm
   exact hstd.equiv
     (((HomologicalComplex.homologyFunctor (ModuleCat.{u} B) (ComplexShape.down ℕ) n).mapIso
         ((alternatingFaceMapComplex (ModuleCat.{u} B)).mapIso
-          (smallResolutionCotangentModuleIso (B := B) (standardResolution.{u, u} A B).hom
-              (standardResolutionVarCardinal A B)
-              (standardResolution_isPolynomialAlgebraBelow A B) ≪≫
-            standardResolutionOverDifferentialsIso A B)) ≪≫
+          (Stacks.CommAlgCat.smallResolutionCotangentModuleIso (B := B) (Stacks.CommAlgCat.standardResolution.{u, u} A B).hom
+              (Stacks.CommAlgCat.standardResolutionVarCardinal A B)
+              (Stacks.CommAlgCat.standardResolution_isPolynomialAlgebraBelow A B) ≪≫
+            Stacks.CommAlgCat.standardResolutionOverDifferentialsIso A B)) ≪≫
       (((alternatingFaceMapComplex (ModuleCat.{u} B)).obj
-            (cotangentSimplicialModule.{u, u} A B).object).extendHomologyIso
+            (Stacks.CommAlgCat.cotangentSimplicialModule.{u, u} A B).object).extendHomologyIso
           (ComplexShape.embeddingUpIntLE 0) (j := n) (j' := -(n : ℤ))
           (by simp)).symm).toLinearEquiv (R := (B : Type u)))
 
@@ -513,20 +513,20 @@ In positive degrees the cotangent complex vanishes, so there is nothing to prove
 `CommAlgCat.finite_homology_cotangentComplex_of_resolution` fed with the finite type resolution
 of Tag 08PX. -/
 @[stacks 08PZ]
-theorem finite_homology_cotangentComplex (A : Type u) [CommRing A] [IsNoetherianRing A]
+theorem _root_.Stacks.CommAlgCat.finite_homology_cotangentComplex (A : Type u) [CommRing A] [IsNoetherianRing A]
     (B : Type u) [CommRing B] [Algebra A B] [Algebra.FiniteType A B] (m : ℤ) :
-    Module.Finite B ((cotangentComplex.{u, u} A (CommAlgCat.of A B)).homology m) := by
+    Module.Finite B ((Stacks.CommAlgCat.cotangentComplex.{u, u} A (CommAlgCat.of A B)).homology m) := by
   have _ : IsNoetherianRing B := Algebra.FiniteType.isNoetherianRing A B
   rcases le_or_gt m 0 with hm | hm
   · obtain ⟨n, rfl⟩ : ∃ n : ℕ, m = -(n : ℤ) := ⟨(-m).toNat, by omega⟩
     obtain ⟨Q, εQ, hQterms, hQfib⟩ :=
-      exists_trivialKanFibration_from_finiteType_polynomial_simplicialAlgebra (A := A) (B := B)
-    exact finite_homology_cotangentComplex_of_resolution (CommAlgCat.of A B) εQ
-      (isPolynomialAlgebraBelow_of_finiteType_terms _
-        (aleph0_le_standardResolutionVarCardinal A (CommAlgCat.of A B)) hQterms)
-      hQfib (essFiniteType_of_finiteType_terms hQterms) n
+      Stacks.CommAlgCat.exists_trivialKanFibration_from_finiteType_polynomial_simplicialAlgebra (A := A) (B := B)
+    exact Stacks.CommAlgCat.finite_homology_cotangentComplex_of_resolution (CommAlgCat.of A B) εQ
+      (Stacks.CommAlgCat.isPolynomialAlgebraBelow_of_finiteType_terms _
+        (Stacks.CommAlgCat.aleph0_le_standardResolutionVarCardinal A (CommAlgCat.of A B)) hQterms)
+      hQfib (Stacks.CommAlgCat.essFiniteType_of_finiteType_terms hQterms) n
   · exact Stacks.finite_homology _ m
-      (Stacks.finite_of_isZero _ (cotangentComplex_isZero_pos.{u, u} A _ m hm))
+      (Stacks.finite_of_isZero _ (Stacks.CommAlgCat.cotangentComplex_isZero_pos.{u, u} A _ m hm))
 
 end Finite
 

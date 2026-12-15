@@ -111,11 +111,11 @@ along the chart morphism `(c.specIso hl hr).inv ≫ c.ι` and read over `⊤`. -
 def boxSectionLocal (U' : X.Opens) (V' : Y.Opens) (hU : c.fromSpecLeft ⁻¹ᵁ U' = ⊤)
     (hV : c.fromSpecRight ⁻¹ᵁ V' = ⊤) (s : Γ(F, U')) (t : Γ(G, V')) :
     Γ((Scheme.Modules.pullback ((c.specIso hl hr).inv ≫ c.ι)).obj
-        (externalTensorProduct a b F G), ⊤) :=
+        (AlgebraicGeometry.externalTensorProduct a b F G), ⊤) :=
   ((Scheme.Modules.pullback ((c.specIso hl hr).inv ≫ c.ι)).obj
-      (externalTensorProduct a b F G)).presheaf.map
+      (AlgebraicGeometry.externalTensorProduct a b F G)).presheaf.map
     (homOfLE (c.preimage_specIso_inv_ι_inf_eq_top hl hr U' V' hU hV).ge).op
-    (modulesPullbackUnit ((c.specIso hl hr).inv ≫ c.ι) (externalTensorProduct a b F G)
+    (modulesPullbackUnit ((c.specIso hl hr).inv ≫ c.ι) (AlgebraicGeometry.externalTensorProduct a b F G)
       (pullback.fst a b ⁻¹ᵁ U' ⊓ pullback.snd a b ⁻¹ᵁ V')
       (externalTensorSection a b F G s t
         (pullback.fst a b ⁻¹ᵁ U' ⊓ pullback.snd a b ⁻¹ᵁ V') inf_le_left inf_le_right))
@@ -125,9 +125,9 @@ theorem boxSectionLocal_eq (U' : X.Opens) (V' : Y.Opens) (hU : c.fromSpecLeft �
     (hV : c.fromSpecRight ⁻¹ᵁ V' = ⊤) (s : Γ(F, U')) (t : Γ(G, V')) :
     c.boxSectionLocal hl hr F G U' V' hU hV s t =
       ((Scheme.Modules.pullback ((c.specIso hl hr).inv ≫ c.ι)).obj
-          (externalTensorProduct a b F G)).presheaf.map
+          (AlgebraicGeometry.externalTensorProduct a b F G)).presheaf.map
         (homOfLE (c.preimage_specIso_inv_ι_inf_eq_top hl hr U' V' hU hV).ge).op
-        (modulesPullbackUnit ((c.specIso hl hr).inv ≫ c.ι) (externalTensorProduct a b F G)
+        (modulesPullbackUnit ((c.specIso hl hr).inv ≫ c.ι) (AlgebraicGeometry.externalTensorProduct a b F G)
           (pullback.fst a b ⁻¹ᵁ U' ⊓ pullback.snd a b ⁻¹ᵁ V')
           (externalTensorSection a b F G s t
             (pullback.fst a b ⁻¹ᵁ U' ⊓ pullback.snd a b ⁻¹ᵁ V') inf_le_left inf_le_right)) := rfl
@@ -141,14 +141,14 @@ theorem pullbackCongr_hom_boxSectionLocal (U' : X.Opens) (V' : Y.Opens)
     (s : Γ(F, U')) (t : Γ(G, V')) :
     Scheme.Modules.Hom.app
         ((Scheme.Modules.pullbackCongr (c.specIso_inv_ι_eq hl hr)).hom.app
-          (externalTensorProduct a b F G)) ⊤
+          (AlgebraicGeometry.externalTensorProduct a b F G)) ⊤
         (c.boxSectionLocal hl hr F G U' V' hU hV s t)
       = chartBoxSectionLocal a b Γ(S, c.base) Γ(X, c.left) Γ(Y, c.right)
           c.fromSpecLeft c.fromSpecRight c.fromSpecBase (c.fromSpecLeft_comp_eq hl).symm
           (c.fromSpecRight_comp_eq hr).symm F G U' V' hU hV s t := by
   rw [c.boxSectionLocal_eq hl hr F G U' V' hU hV s t, chartBoxSectionLocal_eq]
   exact modulesPullbackUnit_pullbackCongr_hom_map_top (c.specIso_inv_ι_eq hl hr)
-    (externalTensorProduct a b F G)
+    (AlgebraicGeometry.externalTensorProduct a b F G)
     (pullback.fst a b ⁻¹ᵁ U' ⊓ pullback.snd a b ⁻¹ᵁ V')
     (externalTensorSection a b F G s t
       (pullback.fst a b ⁻¹ᵁ U' ⊓ pullback.snd a b ⁻¹ᵁ V') inf_le_left inf_le_right)
@@ -174,7 +174,7 @@ theorem boxSectionsEquiv_boxSectionLocal (U' : X.Opens) (V' : Y.Opens)
           Γ((Scheme.Modules.pullback c.fromSpecRight).obj G, ⊤)) := by
   have a1 := moduleSpecΓFunctor_mapIso_app_hom_apply
     (Scheme.Modules.pullbackCongr (c.specIso_inv_ι_eq hl hr))
-    (externalTensorProduct a b F G) (c.boxSectionLocal hl hr F G U' V' hU hV s t)
+    (AlgebraicGeometry.externalTensorProduct a b F G) (c.boxSectionLocal hl hr F G U' V' hU hV s t)
   have a2 := c.pullbackCongr_hom_boxSectionLocal hl hr F G U' V' hU hV s t
   have k2 := moduleIsoTrans_apply _ _ (a1.trans a2)
     (chartExternalTensorSectionsIso_hom_chartBoxSectionLocal a b Γ(S, c.base) Γ(X, c.left)
@@ -183,7 +183,7 @@ theorem boxSectionsEquiv_boxSectionLocal (U' : X.Opens) (V' : Y.Opens)
   have hx : c.boxSectionsIso hl hr F G =
       moduleSpecΓFunctor.mapIso
         ((Scheme.Modules.pullbackCongr (c.specIso_inv_ι_eq hl hr)).app
-          (externalTensorProduct a b F G)) ≪≫
+          (AlgebraicGeometry.externalTensorProduct a b F G)) ≪≫
       chartExternalTensorSectionsIso a b Γ(S, c.base) Γ(X, c.left)
         Γ(Y, c.right) c.fromSpecLeft c.fromSpecRight c.fromSpecBase
         (c.fromSpecLeft_comp_eq hl).symm (c.fromSpecRight_comp_eq hr).symm F G := rfl
@@ -201,7 +201,7 @@ theorem boxSectionsEquiv_boxSectionLocal (U' : X.Opens) (V' : Y.Opens)
       (Stacks.TensorProductPushout.extendScalarsObjIso_hom_tmul _ _ _)
       (Stacks.TensorProductPushout.extendScalarsObjIso_hom_tmul _ _ _))
   have hb : ∀ (z : Γ((Scheme.Modules.pullback ((c.specIso hl hr).inv ≫ c.ι)).obj
-        (externalTensorProduct a b F G), ⊤)),
+        (AlgebraicGeometry.externalTensorProduct a b F G), ⊤)),
       c.boxSectionsEquiv hl hr F G z =
         Stacks.TensorProductPushout.cancelBaseChangePushout Γ(S, c.base) Γ(X, c.left)
           Γ(Y, c.right) Γ((Scheme.Modules.pullback c.fromSpecLeft).obj F, ⊤)

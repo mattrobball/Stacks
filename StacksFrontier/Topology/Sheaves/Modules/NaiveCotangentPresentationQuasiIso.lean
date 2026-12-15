@@ -80,30 +80,30 @@ namespace AlgebraicGeometry.SheafOfModules
 variable {X : TopCat.{u}} (O : Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (x : X)
 
 /-- Equal sheaves of modules have additively identified stalks. -/
-def stalkObjAddEquivOfEq {M N : _root_.SheafOfModules.{u} O} (e : M = N) :
-    ToType ((stalkFunctor O x).obj M) ≃+ ToType ((stalkFunctor O x).obj N) :=
-  ((stalkFunctor O x).mapIso (eqToIso e)).toLinearEquiv.toAddEquiv
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.stalkObjAddEquivOfEq {M N : _root_.SheafOfModules.{u} O} (e : M = N) :
+    ToType ((Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor O x).obj M) ≃+ ToType ((Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor O x).obj N) :=
+  ((Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor O x).mapIso (eqToIso e)).toLinearEquiv.toAddEquiv
 
 /-- The identification of the stalks of equal sheaves of modules is the stalk of the
 corresponding `eqToHom`. -/
-theorem stalkObjAddEquivOfEq_apply {M N : _root_.SheafOfModules.{u} O} (e : M = N)
-    (z : ToType ((stalkFunctor O x).obj M)) :
-    stalkObjAddEquivOfEq O x e z = (stalkFunctor O x).map (eqToHom e) z := rfl
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.stalkObjAddEquivOfEq_apply {M N : _root_.SheafOfModules.{u} O} (e : M = N)
+    (z : ToType ((Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor O x).obj M)) :
+    Stacks.AlgebraicGeometry.SheafOfModules.stalkObjAddEquivOfEq O x e z = (Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor O x).map (eqToHom e) z := rfl
 
 /-- The inverse of the identification of the stalks of equal sheaves of modules is the stalk of
 the `eqToHom` of the symmetric equality. -/
-theorem stalkObjAddEquivOfEq_symm_apply {M N : _root_.SheafOfModules.{u} O} (e : M = N)
-    (z : ToType ((stalkFunctor O x).obj N)) :
-    (stalkObjAddEquivOfEq O x e).symm z = (stalkFunctor O x).map (eqToHom e.symm) z := by
-  refine (stalkObjAddEquivOfEq O x e).injective ?_
-  rw [AddEquiv.apply_symm_apply, stalkObjAddEquivOfEq_apply, ← ConcreteCategory.comp_apply,
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.stalkObjAddEquivOfEq_symm_apply {M N : _root_.SheafOfModules.{u} O} (e : M = N)
+    (z : ToType ((Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor O x).obj N)) :
+    (Stacks.AlgebraicGeometry.SheafOfModules.stalkObjAddEquivOfEq O x e).symm z = (Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor O x).map (eqToHom e.symm) z := by
+  refine (Stacks.AlgebraicGeometry.SheafOfModules.stalkObjAddEquivOfEq O x e).injective ?_
+  rw [AddEquiv.apply_symm_apply, Stacks.AlgebraicGeometry.SheafOfModules.stalkObjAddEquivOfEq_apply, ← ConcreteCategory.comp_apply,
     ← Functor.map_comp, eqToHom_trans, eqToHom_refl, CategoryTheory.Functor.map_id,
     ConcreteCategory.id_apply]
 
 /-- The stalk functor preserves zero objects, being additive. -/
-theorem isZero_stalkFunctor_obj (M : _root_.SheafOfModules.{u} O) (hM : IsZero M) :
-    IsZero ((stalkFunctor O x).obj M) := by
-  rw [IsZero.iff_id_eq_zero, ← CategoryTheory.Functor.map_id (stalkFunctor O x) M,
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.isZero_stalkFunctor_obj (M : _root_.SheafOfModules.{u} O) (hM : IsZero M) :
+    IsZero ((Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor O x).obj M) := by
+  rw [IsZero.iff_id_eq_zero, ← CategoryTheory.Functor.map_id (Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor O x) M,
     (IsZero.iff_id_eq_zero M).mp hM, CategoryTheory.Functor.map_zero]
 
 end AlgebraicGeometry.SheafOfModules
@@ -112,30 +112,30 @@ end AlgebraicGeometry.SheafOfModules
 
 namespace NaiveCotangent
 
-variable {S : Type*} [CommRing S] {T₁ T₂ : TwoTerm S} {f : ChainMap T₁ T₂}
+variable {S : Type*} [CommRing S] {T₁ T₂ : Stacks.NaiveCotangent.TwoTerm S} {f : Stacks.NaiveCotangent.ChainMap T₁ T₂}
 
 /-- A quasi-isomorphism is injective on the kernel of the differential. -/
-theorem IsQuasiIso.eq_zero_of_d_eq_zero (hf : IsQuasiIso f) (m : T₁.X₁) (h1 : T₁.d m = 0)
+theorem _root_.Stacks.NaiveCotangent.IsQuasiIso.eq_zero_of_d_eq_zero (hf : Stacks.NaiveCotangent.IsQuasiIso f) (m : T₁.X₁) (h1 : T₁.d m = 0)
     (h2 : f.f₁ m = 0) : m = 0 :=
   congrArg Subtype.val (hf.1.1 (a₁ := ⟨m, h1⟩) (a₂ := 0)
     (Subtype.ext ((LinearMap.coe_restrict_apply _ _).trans
       (h2.trans (congrArg Subtype.val (map_zero f.onH₁)).symm))))
 
 /-- A quasi-isomorphism is surjective on the kernel of the differential. -/
-theorem IsQuasiIso.exists_of_d_eq_zero (hf : IsQuasiIso f) (m : T₂.X₁) (h1 : T₂.d m = 0) :
+theorem _root_.Stacks.NaiveCotangent.IsQuasiIso.exists_of_d_eq_zero (hf : Stacks.NaiveCotangent.IsQuasiIso f) (m : T₂.X₁) (h1 : T₂.d m = 0) :
     ∃ n : T₁.X₁, T₁.d n = 0 ∧ f.f₁ n = m := by
   obtain ⟨n, hn⟩ := hf.1.2 ⟨m, h1⟩
   exact ⟨n.val, n.property, (LinearMap.coe_restrict_apply _ _).symm.trans (congrArg Subtype.val hn)⟩
 
 /-- A quasi-isomorphism is injective on the cokernel of the differential. -/
-theorem IsQuasiIso.exists_d_eq (hf : IsQuasiIso f) (n : T₁.X₀)
+theorem _root_.Stacks.NaiveCotangent.IsQuasiIso.exists_d_eq (hf : Stacks.NaiveCotangent.IsQuasiIso f) (n : T₁.X₀)
     (h : ∃ m : T₂.X₁, T₂.d m = f.f₀ n) : ∃ z : T₁.X₁, T₁.d z = n := by
   have h0 : f.onH₀ (Submodule.Quotient.mk n) = 0 :=
     (Submodule.mapQ_apply _ _ _ n).trans ((Submodule.Quotient.mk_eq_zero _).mpr h)
   exact (Submodule.Quotient.mk_eq_zero _).mp (hf.2.1 (h0.trans (map_zero f.onH₀).symm))
 
 /-- A quasi-isomorphism is surjective on the cokernel of the differential. -/
-theorem IsQuasiIso.exists_add_d_eq (hf : IsQuasiIso f) (n : T₂.X₀) :
+theorem _root_.Stacks.NaiveCotangent.IsQuasiIso.exists_add_d_eq (hf : Stacks.NaiveCotangent.IsQuasiIso f) (n : T₂.X₀) :
     ∃ (m : T₁.X₀) (z : T₂.X₁), f.f₀ m + T₂.d z = n := by
   obtain ⟨t, ht⟩ := hf.2.2 (Submodule.Quotient.mk n)
   obtain ⟨m, rfl⟩ := Submodule.Quotient.mk_surjective _ t
@@ -152,7 +152,7 @@ variable {R : Type u} [Ring R] {K L : CochainComplex (ModuleCat.{u} R) ℤ}
 identifications.**  A morphism of cochain complexes of modules which vanish outside degrees `-1`
 and `0` is a quasi-isomorphism as soon as its differentials and its two nonzero components are,
 after additive identifications of all four terms, bijective on the kernel and on the cokernel. -/
-theorem quasiIso_of_isZero_X_of_addEquiv (φ : K ⟶ L)
+theorem _root_.Stacks.CochainComplex.quasiIso_of_isZero_X_of_addEquiv (φ : K ⟶ L)
     (hK : ∀ i : ℤ, i ≠ -1 → i ≠ 0 → IsZero (K.X i))
     (hL : ∀ i : ℤ, i ≠ -1 → i ≠ 0 → IsZero (L.X i))
     {M₁ N₁ M₂ N₂ : Type*} [AddCommGroup M₁] [AddCommGroup N₁] [AddCommGroup M₂]
@@ -169,7 +169,7 @@ theorem quasiIso_of_isZero_X_of_addEquiv (φ : K ⟶ L)
     (hinjCoker : ∀ n : N₁, (∃ m : M₂, d₂ m = q n) → ∃ z : M₁, d₁ z = n)
     (hsurjCoker : ∀ n : N₂, ∃ (m : N₁) (z : M₂), q m + d₂ z = n) :
     QuasiIso φ := by
-  refine quasiIso_of_isZero_X_of_bijective φ hK hL ?_ ?_ ?_ ?_
+  refine Stacks.CochainComplex.quasiIso_of_isZero_X_of_bijective φ hK hL ?_ ?_ ?_ ?_
   · intro z hz hpz
     refine u₁.injective ((hinjKer (u₁ z) ?_ ?_).trans (map_zero u₁).symm)
     · exact u₀.symm.injective (((hdK z).symm.trans hz).trans (map_zero u₀.symm).symm)
@@ -200,7 +200,7 @@ end CochainComplex
 
 namespace Stacks.SheafOfModules
 
-open TopCat.Presheaf Stacks.Sites.FreeAlgebra
+open _root_.TopCat.Presheaf Stacks.Sites.FreeAlgebra
 
 variable {X : TopCat.{u}} (A B : Sheaf (Opens.grothendieckTopology X) CommRingCat.{u})
   (a : A ⟶ B) (E : X.Presheaf (Type u))
@@ -713,7 +713,7 @@ end Stacks.Sites.Conormal
 
 namespace Stacks.SheafOfModules
 
-open TopCat.Presheaf Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
+open _root_.TopCat.Presheaf Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
 
 variable {X : TopCat.{u}} (A B : Sheaf (Opens.grothendieckTopology X) CommRingCat.{u})
   (a : A ⟶ B) (E : X.Presheaf (Type u))
@@ -843,7 +843,7 @@ end Stacks.SheafOfModules
 namespace Stacks.SheafOfModules
 
 open Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
-open AlgebraicGeometry.SheafOfModules (stalkFunctor)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (stalkFunctor)
 
 variable {X : TopCat.{u}} (A B : Sheaf (Opens.grothendieckTopology X) CommRingCat.{u})
   (a : A ⟶ B) (E : X.Presheaf (Type u))
@@ -973,14 +973,14 @@ theorem quasiIso_naiveCotangentComplexComparison :
   · refine (Functor.mapHomologicalComplex_obj_d _ _ _ _ _).trans
       ((congrArg (stalkFunctor _ x).map
         (presentationNaiveCotangentComplex_d_negOne_zero (Opens.grothendieckTopology X)
-          A B a E α)).trans (Functor.map_eqToHom_comp_comp_eqToHom _
+          A B a E α)).trans (CategoryTheory.Functor.map_eqToHom_comp_comp_eqToHom _
         (presentationNaiveCotangentComplex_X_negOne (Opens.grothendieckTopology X) A B a E α) _
         (presentationNaiveCotangentComplex_X_zero (Opens.grothendieckTopology X) A B a E α)))
   · refine (Functor.mapHomologicalComplex_obj_d _ _ _ _ _).trans
       ((congrArg (stalkFunctor _ x).map
         (presentationNaiveCotangentComplex_d_negOne_zero (Opens.grothendieckTopology X)
           A B a (underlyingPresheaf (Opens.grothendieckTopology X) B)
-          (𝟙 _))).trans (Functor.map_eqToHom_comp_comp_eqToHom _
+          (𝟙 _))).trans (CategoryTheory.Functor.map_eqToHom_comp_comp_eqToHom _
         (presentationNaiveCotangentComplex_X_negOne (Opens.grothendieckTopology X) A B a
           (underlyingPresheaf (Opens.grothendieckTopology X) B) (𝟙 _)) _
         (presentationNaiveCotangentComplex_X_zero (Opens.grothendieckTopology X) A B a
@@ -989,7 +989,7 @@ theorem quasiIso_naiveCotangentComplexComparison :
       ((congrArg (stalkFunctor _ x).map
         (presentationNaiveCotangentComplexMap_f_negOne (Opens.grothendieckTopology X) A E
           (underlyingPresheaf (Opens.grothendieckTopology X) B) α B a α (𝟙 _)
-          (Category.comp_id α))).trans (Functor.map_eqToHom_comp_comp_eqToHom _
+          (Category.comp_id α))).trans (CategoryTheory.Functor.map_eqToHom_comp_comp_eqToHom _
         (presentationNaiveCotangentComplex_X_negOne (Opens.grothendieckTopology X) A B a E α) _
         (presentationNaiveCotangentComplex_X_negOne (Opens.grothendieckTopology X) A B a
           (underlyingPresheaf (Opens.grothendieckTopology X) B) (𝟙 _))))
@@ -997,7 +997,7 @@ theorem quasiIso_naiveCotangentComplexComparison :
       ((congrArg (stalkFunctor _ x).map
         (presentationNaiveCotangentComplexMap_f_zero (Opens.grothendieckTopology X) A E
           (underlyingPresheaf (Opens.grothendieckTopology X) B) α B a α (𝟙 _)
-          (Category.comp_id α))).trans (Functor.map_eqToHom_comp_comp_eqToHom _
+          (Category.comp_id α))).trans (CategoryTheory.Functor.map_eqToHom_comp_comp_eqToHom _
         (presentationNaiveCotangentComplex_X_zero (Opens.grothendieckTopology X) A B a E α) _
         (presentationNaiveCotangentComplex_X_zero (Opens.grothendieckTopology X) A B a
           (underlyingPresheaf (Opens.grothendieckTopology X) B) (𝟙 _))))

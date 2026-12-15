@@ -37,13 +37,15 @@ and for `𝒩`, at every member and every affine chart with a free generator.
 * [Stacks Project, Tag 0EQV](https://stacks.math.columbia.edu/tag/0EQV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace Stacks.Chow
+open _root_.CategoryTheory _root_.Opposite _root_.TopologicalSpace Stacks.Chow
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology chartMeromorphicFunctionAlgebra
 
@@ -65,7 +67,7 @@ variable (D : BaseSpaceDimensionSituation.{u})
 
 section Chart
 
-variable (V : SmallEtale D.site D.base D.base_mem X) (hV : IsAffine (chartScheme V))
+variable (V : SmallEtale D.site D.base D.base_mem X) (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (eL : (W' : SmallEtale D.site D.base D.base_mem X) → (W' ⟶ V) → L.val.obj (op W'))
     (hcL : ∀ (W₁ W₂ : SmallEtale D.site D.base D.base_mem X) (k : W₁ ⟶ V) (g : W₂ ⟶ W₁),
       (L.val.map g.op).hom (eL W₁ k) = eL W₂ (g ≫ k))
@@ -401,7 +403,7 @@ theorem keyFormulaDivisorSum_eq_keyFormulaTameSum_of_unitRestrictionReading
     (hinj : Function.Injective Zf)
     (hcov : ∀ W : PrimeDivisor D.site D.base D.base_mem X, (∀ i, Zf i ≠ W) →
       W.SectionGenerates D sX hX hint L hL s ∧ W.SectionGenerates D sX hX hint N hN t)
-    (hG2L : ∀ (i : I) (V : SmallEtale D.site D.base D.base_mem X) (hV : IsAffine (chartScheme V))
+    (hG2L : ∀ (i : I) (V : SmallEtale D.site D.base D.base_mem X) (hV : AlgebraicGeometry.IsAffine (chartScheme V))
       (eL : (W' : SmallEtale D.site D.base D.base_mem X) → (W' ⟶ V) → L.val.obj (op W'))
       (hcL : ∀ (W₁ W₂ : SmallEtale D.site D.base D.base_mem X) (k : W₁ ⟶ V) (g : W₂ ⟶ W₁),
         (L.val.map g.op).hom (eL W₁ k) = eL W₂ (g ≫ k))
@@ -414,7 +416,7 @@ theorem keyFormulaDivisorSum_eq_keyFormulaTameSum_of_unitRestrictionReading
           (isGood_integralClosedSubspace D sX hX ((Zf i).toIntegralClosedSubspace D.site D.base
             D.base_mem)))
         ((Zf i).isAffine_chartScheme_baseChangeChart D.site D.base D.base_mem hX.1 V hV) (v i))
-    (hG2N : ∀ (i : I) (V : SmallEtale D.site D.base D.base_mem X) (hV : IsAffine (chartScheme V))
+    (hG2N : ∀ (i : I) (V : SmallEtale D.site D.base D.base_mem X) (hV : AlgebraicGeometry.IsAffine (chartScheme V))
       (eN : (W' : SmallEtale D.site D.base D.base_mem X) → (W' ⟶ V) → N.val.obj (op W'))
       (hcN : ∀ (W₁ W₂ : SmallEtale D.site D.base D.base_mem X) (k : W₁ ⟶ V) (g : W₂ ⟶ W₁),
         (N.val.map g.op).hom (eN W₁ k) = eN W₂ (g ≫ k))
@@ -448,3 +450,4 @@ theorem keyFormulaDivisorSum_eq_keyFormulaTameSum_of_unitRestrictionReading
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -168,7 +168,7 @@ private theorem baseChangeComponent_coface
 /-- The induced `1`-morphism of relative Čech nerves is an equivalence when both horizontal
 functors are. -/
 private lemma nerveMap_isEquivalence [h.IsEquivalence] [e.IsEquivalence]
-    (hpV : (g ⋙ e ⋙ pX).IsFiberedInGroupoids) (n : ℕ) :
+    (hpV : (CategoryTheory.Functor.IsFiberedInGroupoids (g ⋙ e ⋙ pX))) (n : ℕ) :
     (Cech.nerveMap pX (e ⋙ pX) f g h e α rfl hα n).IsEquivalence where
   faithful := Cech.nerveMap_faithful pX (e ⋙ pX) f g h e α rfl hα n
   full := Cech.nerveMap_full pX (e ⋙ pX) f g h e α rfl hα n
@@ -178,7 +178,7 @@ private lemma nerveMap_isEquivalence [h.IsEquivalence] [e.IsEquivalence]
 equivalences: the source is then also a right Kan extension along the target projection. -/
 private theorem baseChangeComponent_isIso
     [h.IsEquivalence] [e.IsEquivalence]
-    (hpV : (g ⋙ e ⋙ pX).IsFiberedInGroupoids)
+    (hpV : (CategoryTheory.Functor.IsFiberedInGroupoids (g ⋙ e ⋙ pX)))
     (F : Xᵒᵖ ⥤ AddCommGrpCat.{max uU uX vX uV uY vY w}) (n : ℕ) :
     IsIso (baseChangeComponent pX f e g h α hα F n) := by
   let qX := Tuple.projection pX f n
@@ -263,7 +263,7 @@ isomorphism of complexes of abelian presheaves. -/
 @[stacks 06X9 "part (2)"]
 public theorem isIso_baseChangeMap
     [h.IsEquivalence] [e.IsEquivalence]
-    (hpV : (g ⋙ e ⋙ pX).IsFiberedInGroupoids)
+    (hpV : (CategoryTheory.Functor.IsFiberedInGroupoids (g ⋙ e ⋙ pX)))
     (F : Xᵒᵖ ⥤ AddCommGrpCat.{max uU uX vX uV uY vY w}) :
     IsIso (baseChangeMap pX f e g h α hα F) := by
   have (n : ℕ) : IsIso ((baseChangeMap pX f e g h α hα F).f n) :=
@@ -279,7 +279,7 @@ public theorem nonempty_complexIso_of_natIso
     {C : Type uC} {X : Type uX} {U : Type uU} [Category.{vC} C] [Category.{vX} X]
     [Category.{vU} U] (pX : X ⥤ C) (f f' : U ⥤ X) (β : f ≅ f')
     (hβ : ∀ u : U, pX.IsHomLift (𝟙 (pX.obj (f.obj u))) (β.hom.app u))
-    (hpU' : (f' ⋙ pX).IsFiberedInGroupoids)
+    (hpU' : (CategoryTheory.Functor.IsFiberedInGroupoids (f' ⋙ pX)))
     (F : Xᵒᵖ ⥤ AddCommGrpCat.{max uU uX vX w}) :
     Nonempty (complex pX f F ≅ complex pX f' F) := by
   let α₀ : (𝟭 U) ⋙ f ≅ f' ⋙ (𝟭 X) :=
@@ -287,7 +287,7 @@ public theorem nonempty_complexIso_of_natIso
   have hα₀ : ∀ u : U,
       pX.IsHomLift (𝟙 (pX.obj (f.obj ((𝟭 U).obj u)))) (α₀.hom.app u) :=
     fun u => by simpa [α₀] using hβ u
-  have hpV₀ : (f' ⋙ (𝟭 X) ⋙ pX).IsFiberedInGroupoids := by
+  have hpV₀ : (CategoryTheory.Functor.IsFiberedInGroupoids (f' ⋙ (𝟭 X) ⋙ pX)) := by
     simpa only [Functor.comp_id, Functor.id_comp] using hpU'
   let m := baseChangeMap pX f (𝟭 X) f' (𝟭 U) α₀ hα₀ F
   have : IsIso m := isIso_baseChangeMap pX f (𝟭 X) f' (𝟭 U) α₀ hα₀ hpV₀ F

@@ -38,7 +38,7 @@ the universal pairing of `f^*F` and `f^*G`. The condition involves no section of
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MonoidalCategory CategoryTheory.Sheaf
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
 
 namespace Stacks.SheafOfModules
 
@@ -111,7 +111,7 @@ end TensorSectionPairing
 
 universe v u w v' u' w'
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -142,14 +142,14 @@ theorem eq_pullbackTensorIso_hom_app_iff
                   (F, G)) ≫
               (pushforwardModules f).map h).val) =
         prod.map
-            ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+            ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
               ((pullbackAdjPushforwardModules f).unit.app F))
-            ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+            ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
               ((pullbackAdjPushforwardModules f).unit.app G)) ≫
           ((PreservesLimitPair.iso f.toToposHom.pushforward
-                (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+                (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
                   ((f.pullbackModules).obj F))
-                (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+                (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
                   ((f.pullbackModules).obj G))).inv ≫
             f.toToposHom.pushforward.map
               (tensorSectionPairing ((f.pullbackModules).obj F) ((f.pullbackModules).obj G))) := by

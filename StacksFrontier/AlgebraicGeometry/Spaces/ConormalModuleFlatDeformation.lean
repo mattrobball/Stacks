@@ -108,18 +108,20 @@ development; the proofs below therefore supply the abelian structure and the `Ep
 * [Stacks Project, Tag 05ZK](https://stacks.math.columbia.edu/tag/05ZK)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X' Y' : AlgebraicSpaces B S hS} (g : X' ⟶ Y') (X : ClosedSubspaces B S hS X'.obj)
     (Y : ClosedSubspaces B S hS Y'.obj)
     (f : (⟨X.val.toFunctor, X.property.1⟩ : AlgebraicSpaces B S hS) ⟶
@@ -226,7 +228,7 @@ theorem eq_preimageSubspace_of_isPullback
     (h : IsPullback (subspaceInclusion B S hS X' X) f g (subspaceInclusion B S hS Y' Y)) :
     X = preimageSubspace B S hS g Y := by
   have hp := AlgebraicSpaces.isPullback_hom B S hS h
-  have hr := Subfunctor.range_eq_preimage_of_isPullback hp
+  have hr := CategoryTheory.Subfunctor.range_eq_preimage_of_isPullback hp
   refine Subtype.ext ?_
   change X.val = Y.val.preimage g.hom
   have e1 : Subfunctor.range (subspaceInclusion B S hS X' X).hom = X.val := Subfunctor.range_ι X.val
@@ -348,7 +350,7 @@ theorem isFlat_and_isPullback_iff_isIso_conormalMap
   · obtain rfl := eq_preimageSubspace_of_isPullback B S hS g X Y f hpb
     obtain rfl := eq_preimageProjection_of_comm B S hS g Y f hsq
     refine isIso_conormalMap_of_isIso_idealSheafMap B S hS _ Y g _ hsq ?_
-    have hbal : Balanced (Modules.{u, u} B S hS X'.obj X'.property) := by
+    have hbal : CategoryTheory.Balanced (Modules.{u, u} B S hS X'.obj X'.property) := by
       let habelian : Abelian (Modules.{u, u} B S hS X'.obj X'.property) :=
         @SheafOfModules.instAbelian _ _ _ _ (smallEtaleRingedSite_hasSheafify B S hS X'.obj
             X'.property)
@@ -372,3 +374,4 @@ theorem isFlat_and_isPullback_iff_isIso_conormalMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

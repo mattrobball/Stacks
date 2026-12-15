@@ -31,7 +31,8 @@ group by Stacks 061C. This file proves the identification on global sections:
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Bicategory Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory Opposite
 
 /-- **A torsor argument for additivity.** In the situation of `AddAction.eq_of_translation`, the
 translation parameters are additive: `θ (m * n) = θ m + θ n`. -/
@@ -120,10 +121,11 @@ theorem whiskerLeft_eqToHom_comp_comp_eqToHom {T A C : 𝔅} {i : T ⟶ A} {g₁
 end CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack.EtaleSmoothLift
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} {ι : 𝒳 ⟶ 𝒳'} {hι : IsThickening ι}
   {W : AlgebraicSpaces B S hS}
   {x : (algebraicSpaceStackFunctor B S hS).obj W ⟶ 𝒳}
@@ -148,11 +150,11 @@ theorem autLift_eq_of_isAutLift (ξ : EtaleSmoothLift B S hS ι hι W x hx) {σ 
     (autLift_snd ξ σ).trans h.2.1.symm
   refine hom_ext_of_isTwoFibreProduct_algebraicSpaceStackFunctor
     ξ.selfIntersection.isTwoFibreProduct.some hp hq
-    (F.map_comp_map_comp_eq_of_comp_eq hp ξ.ambientMap)
-    (F.map_comp_map_comp_eq_of_comp_eq hq ξ.ambientMap).symm ?_
+    ((CategoryTheory.Functor.map_comp_map_comp_eq_of_comp_eq F hp ξ.ambientMap))
+    ((CategoryTheory.Functor.map_comp_map_comp_eq_of_comp_eq F hq ξ.ambientMap)).symm ?_
   have e₁ := fun {c} (hc : c ≫ ξ.selfIntersection.fst = 𝟙 _) =>
     (map_comp_map_comp_ambientMap_eq ξ hc).symm
-  exact eq_eqToHom_comp_comp_eqToHom_of_sandwich _ _ _ _
+  exact CategoryTheory.eq_eqToHom_comp_comp_eqToHom_of_sandwich _ _ _ _
     ((autLift_spec ξ σ (map_id_comp_ambientMap ξ) (e₁ (autLift_fst ξ σ))
       (map_comp_map_comp_ambientMap_eq ξ (autLift_snd ξ σ))).symm.trans
       (h.2.2 (map_id_comp_ambientMap ξ) (e₁ h.1)
@@ -243,7 +245,7 @@ theorem map_diagonal_whiskerLeft_iso_hom (h : (algebraicSpaceStackFunctor B S hS
   let F := algebraicSpaceStackFunctor.{u, w} B S hS
   have e₁ := (map_comp_map_comp_ambientMap_eq ξ (diagonal_fst ξ)).symm
   have e₂ := map_comp_map_comp_ambientMap_eq ξ (autLift_snd ξ (Hom.id ξ))
-  refine eq_eqToHom_of_eqToHom_comp_comp_eqToHom e₁ e₂ (e₁.trans (h.trans e₂)) ?_ h
+  refine CategoryTheory.eq_eqToHom_of_eqToHom_comp_comp_eqToHom e₁ e₂ (e₁.trans (h.trans e₂)) ?_ h
   exact (autLift_spec ξ (Hom.id ξ) (map_id_comp_ambientMap ξ) e₁ e₂).symm.trans
     ((congrArg (eqToHom _ ≫ ·)
       (rfl : (Hom.id ξ).comm = eqToHom (ambientMap_eq_map_id_comp ξ))).trans
@@ -267,8 +269,8 @@ theorem map_inclusion_whiskerLeft_liftComm (s : Lifts hι₁ ξ)
   have hb' : F.map ξ.inclusion ≫ F.map s.val ≫ F.map ξ.selfIntersection.fst ≫ ξ.ambientMap =
       F.map ξ.inclusion ≫ F.map s.val ≫ F.map ξ.selfIntersection.snd ≫ ξ.ambientMap := by
     rw [reassoc_of% hsd, h₀, reassoc_of% hsd]
-  exact whiskerLeft_eqToHom_comp_comp_eqToHom _ _ _ hb'
-    (whiskerLeft_whiskerLeft_eq_eqToHom ξ.selfIntersection.iso.hom hsd h₀
+  exact CategoryTheory.Bicategory.whiskerLeft_eqToHom_comp_comp_eqToHom _ _ _ hb'
+    (CategoryTheory.Bicategory.whiskerLeft_whiskerLeft_eq_eqToHom ξ.selfIntersection.iso.hom hsd h₀
       (map_diagonal_whiskerLeft_iso_hom ξ h₀) hb') h
 
 /-- The ambient component `q' ∘ δ` composed after `i` is `i`, on stacks. -/
@@ -298,7 +300,7 @@ def homOfLift (s : Lifts hι₁ ξ) : Hom ξ ξ where
         eqToHom (congrArg (F.map ξ.inclusion ≫ ·) (ambientMap_eq_map_id_comp ξ)) :=
       whiskerLeft_eqToHom (F.map ξ.inclusion) (ambientMap_eq_map_id_comp ξ)
     exact (congrArg (ξ.comm.hom ≫ ·) (map_inclusion_whiskerLeft_liftComm hι₁ ξ s H)).trans
-      (comp_eqToHom_eq_of_comp_eqToHom_eq _ _ _ _ _
+      (CategoryTheory.comp_eqToHom_eq_of_comp_eqToHom_eq _ _ _ _ _
         ((congrArg (ξ.comm.hom ≫ ·) hid).symm.trans (Hom.id ξ).coherence) _ _)
 
 /-- **The section of the endomorphism attached to a lift is that lift**:
@@ -307,7 +309,7 @@ theorem autLift_homOfLift (s : Lifts hι₁ ξ) : ξ.autLift (homOfLift hι₁ �
   refine autLift_eq_of_isAutLift ξ ⟨lifts_fst hι₁ ξ s, rfl, fun e₀ e₁ e₂ => ?_⟩
   change eqToHom e₀ ≫ (eqToHom (ambientMap_eq_map_comp_fst hι₁ ξ s) ≫ _ ≫
     eqToHom (map_comp_snd_eq hι₁ ξ s)) = _
-  exact eqToHom_comp_eqToHom_comp_eq _ _ _ _
+  exact CategoryTheory.eqToHom_comp_eqToHom_comp_eq _ _ _ _
 
 /-- The lift of the diagonal attached to the endomorphism `homOfLift s` is `s`. -/
 theorem autLiftLift_homOfLift (s : Lifts hι₁ ξ) :
@@ -389,3 +391,4 @@ theorem autParam_id : autParam hι₁ ξ (Hom.id ξ) rfl = 0 := by
 end Setup
 
 end AlgebraicGeometry.Stack.EtaleSmoothLift
+end Stacks

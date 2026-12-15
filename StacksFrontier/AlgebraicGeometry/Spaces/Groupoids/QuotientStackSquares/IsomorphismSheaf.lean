@@ -84,15 +84,17 @@ the quotient stack uses it here, but nothing in it is about algebraic spaces.
 * [Stacks Project, Tag 044V](https://stacks.math.columbia.edu/tag/044V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Pseudofunctor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Pseudofunctor Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
   {hS : C.Contains S} {B : AlgebraicSpaces C S hS}
 
 /-- The fibre product of the arrow space with a presented pair of points. -/
@@ -113,7 +115,7 @@ noncomputable abbrev arrowFiberOver
     (T : BigFppfOver C S hS)
     (x y : G.objects.obj.obj (Opposite.op T)) :
     (Over T)ᵒᵖ ⥤ Type u :=
-  OverShriek.fiber (𝟙 (yoneda.obj T))
+  CategoryTheory.OverShriek.fiber (𝟙 (yoneda.obj T))
     (pullback.fst
       (prod.lift (yonedaEquiv.symm y) (yonedaEquiv.symm x))
       (prod.lift G.target.hom G.source.hom))
@@ -121,7 +123,7 @@ noncomputable abbrev arrowFiberOver
 attribute [local implicit_reducible] Bicategory.InducedBicategory fibredCategory
   CategoryTheory.Functor.toPseudofunctor'
   CategoryTheory.pseudofunctorOfIsLocallyDiscrete Quiver.Hom.toLoc
-  BasedCategory.ofFunctor Grpd.forgetToCat Grpd.of typeToGrpd
+  BasedCategory.ofFunctor Grpd.forgetToCat Grpd.of CategoryTheory.typeToGrpd
   Pseudofunctor.CoGrothendieck.forget Pseudofunctor.CoGrothendieck.ι
   AlgebraicSpaces.fiberProduct GroupoidInAlgebraicSpaces.toGroupoidInFunctors
   CategoryTheory.Functor.Fiber CategoryTheory.Functor.Fiber.fiberInclusion
@@ -133,20 +135,20 @@ variable {D : Type baseObj} [Category.{baseHom} D]
   (F : Dᵒᵖ ⥤ Cat.{fiberHom, fiberObj})
   {E : Type targetObj} [Category.{max fiberHom targetHom} E] (p : E ⥤ D) [p.IsFibered]
   (H : CoGrothendieck F.toPseudofunctor' ⥤ E)
-  (hH : (CoGrothendieck.forget F.toPseudofunctor').IsFibredOneMorphism p H)
+  (hH : (CategoryTheory.Functor.IsFibredOneMorphism (CoGrothendieck.forget F.toPseudofunctor') p H))
 
 private noncomputable abbrev imageFiber (T : D) : F.obj (op T) ⥤ p.Fiber T :=
   Functor.Fiber.inducedFunctor (F := CoGrothendieck.ι F.toPseudofunctor' T ⋙ H)
     (by rw [Functor.assoc, hH.comp_eq]; exact CoGrothendieck.comp_const _ T)
 
 private noncomputable def liftIso (T : D) (point : F.obj (op T)) (V : Over T) :
-    Functor.pullbackFiber p ((imageFiber F p H hH T).obj point) V.hom ≅
+    CategoryTheory.Functor.pullbackFiber p ((imageFiber F p H hH T).obj point) V.hom ≅
       (imageFiber F p H hH V.left).obj ((F.map V.hom.op).toFunctor.obj point) := by
   have hc := CoGrothendieck.isStronglyCartesian_homCartesianLift
     (F := F.toPseudofunctor') (a := point) V.hom
   have hcart := hH.map_isStronglyCartesian V.hom
     (CoGrothendieck.cartesianLift (F := F.toPseudofunctor') point V.hom) hc
-  exact Functor.fiberIsoOfCartesian V.hom
+  exact CategoryTheory.Functor.fiberIsoOfCartesian V.hom
     (Functor.IsPreFibered.pullbackMap ((imageFiber F p H hH T).obj point).property V.hom)
     (H.map (CoGrothendieck.cartesianLift (F := F.toPseudofunctor') point V.hom))
     inferInstance inferInstance
@@ -157,7 +159,7 @@ private lemma liftIso_hom_fac (T : D) (point : F.obj (op T)) (V : Over T) :
     Functor.Fiber.fiberInclusion.map (liftIso F p H hH T point V).hom ≫
       H.map (CoGrothendieck.cartesianLift (F := F.toPseudofunctor') point V.hom) =
       Functor.IsPreFibered.pullbackMap ((imageFiber F p H hH T).obj point).property V.hom :=
-  Functor.fiberIsoOfCartesian_hom_fac (p := p) _ _ _ _ _
+  CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac (p := p) _ _ _ _ _
 
 /-- The inverse of `liftIso` composed with the chosen pullback map is the image of the cartesian
 lift. -/
@@ -165,7 +167,7 @@ private lemma liftIso_inv_fac (T : D) (point : F.obj (op T)) (V : Over T) :
     Functor.Fiber.fiberInclusion.map (liftIso F p H hH T point V).inv ≫
       Functor.IsPreFibered.pullbackMap ((imageFiber F p H hH T).obj point).property V.hom =
       H.map (CoGrothendieck.cartesianLift (F := F.toPseudofunctor') point V.hom) :=
-  Functor.fiberIsoOfCartesian_inv_fac (p := p) _ _ _ _ _
+  CategoryTheory.Functor.fiberIsoOfCartesian_inv_fac (p := p) _ _ _ _ _
 
 /- Reading an arrow of the fibre over `T` as an arrow of `E` undoes the passage to the fibre: it
 is the image under `H` of the corresponding arrow of the Grothendieck construction. The two sides
@@ -219,12 +221,12 @@ private lemma rawRestriction_naturality (T : D) (first second : F.obj (op T))
 
 private lemma liftIso_naturality (T : D) (point : F.obj (op T))
     {V W : Over T} (morphism : V ⟶ W) :
-    Functor.pullbackFiberMap p ((imageFiber F p H hH T).obj point) morphism ≫
+    CategoryTheory.Functor.pullbackFiberMap p ((imageFiber F p H hH T).obj point) morphism ≫
       Functor.Fiber.fiberInclusion.map (liftIso F p H hH T point W).hom =
     Functor.Fiber.fiberInclusion.map (liftIso F p H hH T point V).hom ≫
       H.map (rawRestriction F T point morphism) := by
   have hl : p.IsHomLift morphism.left
-      (Functor.pullbackFiberMap p ((imageFiber F p H hH T).obj point) morphism ≫
+      (CategoryTheory.Functor.pullbackFiberMap p ((imageFiber F p H hH T).obj point) morphism ≫
         Functor.Fiber.fiberInclusion.map (liftIso F p H hH T point W).hom) := by
     simpa using (inferInstance : p.IsHomLift (morphism.left ≫ 𝟙 W.left) _)
   have hm : (CoGrothendieck.forget F.toPseudofunctor').IsHomLift morphism.left
@@ -244,11 +246,11 @@ private lemma liftIso_naturality (T : D) (point : F.obj (op T))
     (H.map (CoGrothendieck.cartesianLift (F := F.toPseudofunctor') point W.hom))
     morphism.left
   simp only [Category.assoc, liftIso_hom_fac]
-  rw [Functor.pullbackFiberMap_fac, ← H.map_comp, rawRestriction_fac, liftIso_hom_fac]
+  rw [CategoryTheory.Functor.pullbackFiberMap_fac, ← H.map_comp, rawRestriction_fac, liftIso_hom_fac]
 
 private noncomputable def homToMor (T : D) (first second : F.obj (op T)) :
     (F.toPseudofunctor'.presheafHom first second ⋙ uliftFunctor.{targetHom}) ⟶
-      Functor.morPresheaf p ((imageFiber F p H hH T).obj first)
+      CategoryTheory.Functor.morPresheaf p ((imageFiber F p H hH T).obj first)
         ((imageFiber F p H hH T).obj second) where
   app V := ↾fun arrow => (liftIso F p H hH T first V.unop).hom ≫
     (imageFiber F p H hH V.unop.left).map arrow.down ≫
@@ -257,20 +259,20 @@ private noncomputable def homToMor (T : D) (first second : F.obj (op T)) :
     intro V W morphism
     ext arrow
     dsimp only [TypeCat.Fun.toFun_apply, types_comp_apply]
-    apply Functor.morRestrict_uniq
+    apply CategoryTheory.Functor.morRestrict_uniq
     change Functor.Fiber.fiberInclusion.map
         ((liftIso F p H hH T first W.unop).hom ≫
           (imageFiber F p H hH W.unop.left).map
             ((F.toPseudofunctor'.presheafHom first second).map morphism arrow.down) ≫
           (liftIso F p H hH T second W.unop).inv) ≫ _ =
-        Functor.pullbackFiberMap p ((imageFiber F p H hH T).obj first) morphism.unop ≫
+        CategoryTheory.Functor.pullbackFiberMap p ((imageFiber F p H hH T).obj first) morphism.unop ≫
           Functor.Fiber.fiberInclusion.map
             ((liftIso F p H hH T first V.unop).hom ≫
               (imageFiber F p H hH V.unop.left).map arrow.down ≫
               (liftIso F p H hH T second V.unop).inv) ≫ _
     simp only [Functor.Fiber.fiberInclusion.map_comp, Category.assoc]
     rw [liftIso_inv_fac, liftIso_inv_fac]
-    change _ = Functor.pullbackFiberMap p ((imageFiber F p H hH T).obj first)
+    change _ = CategoryTheory.Functor.pullbackFiberMap p ((imageFiber F p H hH T).obj first)
       morphism.unop ≫ Functor.Fiber.fiberInclusion.map (liftIso F p H hH T first V.unop).hom ≫
         H.map ((CoGrothendieck.ι F.toPseudofunctor' V.unop.left).map arrow.down) ≫ _
     rw [← Category.assoc, ← Category.assoc, liftIso_naturality]
@@ -298,7 +300,7 @@ private noncomputable def imageFiberFullyFaithful (full : H.FullyFaithful) (T : 
       obtain ⟨raw, hraw⟩ := full.map_surjective (Functor.Fiber.fiberInclusion.map arrow)
       have hl : (CoGrothendieck.forget F.toPseudofunctor').IsHomLift (𝟙 T) raw := by
         rw [← hH.comp_eq]
-        apply (Functor.isHomLift_comp_iff H p _ raw).2
+        apply (CategoryTheory.Functor.isHomLift_comp_iff H p _ raw).2
         rw [hraw]
         exact arrow.property
       let lifted : inclusion.obj first ⟶ inclusion.obj second := ⟨raw, hl⟩
@@ -321,12 +323,12 @@ private lemma homToMor_isIso (full : H.FullyFaithful) (T : D)
         (liftIso F p H hH T second V.unop).symm))).bijective
 
 variable {E' : Type targetObj} [Category.{max fiberHom targetHom} E']
-  (q : E' ⥤ D) [q.IsFibered] (K : E ⥤ E') (hK : p.IsFibredOneMorphism q K)
+  (q : E' ⥤ D) [q.IsFibered] (K : E ⥤ E') (hK : (CategoryTheory.Functor.IsFibredOneMorphism p q K))
 
 private lemma liftIso_comp (T : D) (point : F.obj (op T)) (V : Over T) :
     liftIso F q (H ⋙ K) (hH.comp hK) T point V =
       hK.mapPullbackFiberIso ((imageFiber F p H hH T).obj point) V.hom ≪≫
-        (Functor.fiberFunctorOfCompEq hK.comp_eq V.left).mapIso
+        (CategoryTheory.Functor.fiberFunctorOfCompEq hK.comp_eq V.left).mapIso
           (liftIso F p H hH T point V) := by
   apply Iso.ext
   apply Functor.Fiber.hom_ext
@@ -339,13 +341,13 @@ private lemma liftIso_comp (T : D) (point : F.obj (op T)) (V : Over T) :
   have hright : q.IsHomLift (𝟙 V.left)
       (Functor.Fiber.fiberInclusion.map
         (hK.mapPullbackFiberIso ((imageFiber F p H hH T).obj point) V.hom ≪≫
-          (Functor.fiberFunctorOfCompEq hK.comp_eq V.left).mapIso
+          (CategoryTheory.Functor.fiberFunctorOfCompEq hK.comp_eq V.left).mapIso
             (liftIso F p H hH T point V)).hom) := inferInstance
   apply Functor.IsStronglyCartesian.ext q V.hom
     ((H ⋙ K).map (CoGrothendieck.cartesianLift (F := F.toPseudofunctor') point V.hom))
     (𝟙 V.left)
   simp only [Iso.trans_hom, Functor.Fiber.fiberInclusion.map_comp,
-    Functor.mapIso_hom, Functor.fiberInclusion_map_fiberFunctorOfCompEq_map, Functor.comp_map,
+    Functor.mapIso_hom, CategoryTheory.Functor.fiberInclusion_map_fiberFunctorOfCompEq_map, Functor.comp_map,
     Category.assoc]
   have hfac := liftIso_hom_fac F q (H ⋙ K) (hH.comp hK) T point V
   rw [Functor.comp_map] at hfac
@@ -368,7 +370,7 @@ private lemma homToMor_comp (T : D) (first second : F.obj (op T)) :
       ((liftIso F p H hH T first V.unop).hom ≫
         (imageFiber F p H hH V.unop.left).map arrow.down ≫
         (liftIso F p H hH T second V.unop).inv)
-  rw [Functor.IsFibredOneMorphism.morPresheafMap_app]
+  rw [CategoryTheory.Functor.IsFibredOneMorphism.morPresheafMap_app]
   simp only [Iso.trans_hom, Iso.trans_inv, Functor.mapIso_hom, Functor.mapIso_inv,
     Functor.map_comp, Category.assoc]
   rfl
@@ -395,7 +397,7 @@ private noncomputable abbrev arrowSections
     app := fun X => ↾fun f =>
       ((yonedaEquiv.symm y).app X f, (yonedaEquiv.symm x).app X f)
     naturality := by intro X Y f; ext g <;> dsimp [A] <;> simp }
-  OverShriek.fiber ρ φ
+  CategoryTheory.OverShriek.fiber ρ φ
 
 section
 open MonoidalCategory
@@ -419,7 +421,7 @@ private lemma arrowSections_isSheaf
   have hA : Presieve.IsSeparated (J.over T) ((Over.forget T).op ⋙ A) :=
     (Functor.op_comp_isSheaf_of_isSheaf_type (Over.forget T) (J.over T) hO).isSeparated
   unfold arrowSections
-  exact OverShriek.isSheaf_fiber _ _ hF hA
+  exact CategoryTheory.OverShriek.isSheaf_fiber _ _ hF hA
 end
 
 /-- A locally bijective map on morphism presheaves is an isomorphism when both
@@ -428,19 +430,19 @@ private lemma isIso_morPresheafMap_of_isMorSheaf
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (T : BigFppfOver C S hS)
     (x y : (quotientPrestack G).p.Fiber T)
-    (hsrc : Functor.IsMorSheaf (quotientPrestack G).p
+    (hsrc : CategoryTheory.Functor.IsMorSheaf (quotientPrestack G).p
       (BigFppfOver.topology C S hS) T x y) :
     IsIso ((isFibredOneMorphism_toQuotientStack G).morPresheafMap x y) := by
   let J := BigFppfOver.topology C S hS
   let hG := isFibredOneMorphism_toQuotientStack G
-  let x' := (Functor.fiberFunctorOfCompEq hG.comp_eq T).obj x
-  let y' := (Functor.fiberFunctorOfCompEq hG.comp_eq T).obj y
-  have htgt : Functor.IsMorSheaf (quotientStack G).p J T x' y' :=
+  let x' := (CategoryTheory.Functor.fiberFunctorOfCompEq hG.comp_eq T).obj x
+  let y' := (CategoryTheory.Functor.fiberFunctorOfCompEq hG.comp_eq T).obj y
+  have htgt : CategoryTheory.Functor.IsMorSheaf (quotientStack G).p J T x' y' :=
     (isStack_quotientStack G).isMorSheaf T x' y'
   let src : Sheaf (J.over T) (Type (u + 1)) :=
-    ⟨Functor.morPresheaf (quotientPrestack G).p x y, hsrc⟩
+    ⟨CategoryTheory.Functor.morPresheaf (quotientPrestack G).p x y, hsrc⟩
   let tgt : Sheaf (J.over T) (Type (u + 1)) :=
-    ⟨Functor.morPresheaf (quotientStack G).p x' y', htgt⟩
+    ⟨CategoryTheory.Functor.morPresheaf (quotientStack G).p x' y', htgt⟩
   let θ : src ⟶ tgt := ⟨hG.morPresheafMap x y⟩
   have : IsIso θ :=
     (Sheaf.isLocallyBijective_iff_isIso θ).1 (isLocallyBijective_toQuotientStack G T x y)
@@ -498,20 +500,20 @@ private noncomputable def pointwiseHomArrowIso
 
 private lemma isFibredOneMorphism_presentationEquivalence
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    (CoGrothendieck.forget (pointwiseCategoryFunctor G).toPseudofunctor').IsFibredOneMorphism
-      (quotientPrestack G).p (quotientPrestackEquivalence G).functor where
+    (CategoryTheory.Functor.IsFibredOneMorphism (CoGrothendieck.forget (pointwiseCategoryFunctor G).toPseudofunctor')
+      (quotientPrestack G).p (quotientPrestackEquivalence G).functor) where
   comp_eq := quotientPrestackEquivalence_comp G
   map_isStronglyCartesian := by
     intro R T morphism first second arrow hcart
-    exact (quotientPrestackEquivalence G).isStronglyCartesian_map_functor
+    exact (CategoryTheory.Equivalence.isStronglyCartesian_map_functor (quotientPrestackEquivalence G)
       (quotientPrestack G).p
-      (quotientPrestackEquivalence_comp G) morphism arrow hcart
+      (quotientPrestackEquivalence_comp G) morphism arrow hcart)
 
 private lemma quotientPrestack_mor_isSheaf
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (T : BigFppfOver C S hS)
     (first second : (quotientPrestack G).p.Fiber T) :
-    Functor.IsMorSheaf (quotientPrestack G).p
+    CategoryTheory.Functor.IsMorSheaf (quotientPrestack G).p
       (BigFppfOver.topology C S hS) T first second := by
   let equivalence := quotientPrestackEquivalence G
   let hEquiv := isFibredOneMorphism_presentationEquivalence G
@@ -546,7 +548,7 @@ fppf slice site. The pointwise-groupoid morphism presheaf is the fibre of
 the arrow space over the chosen pair of object-space points. -/
 @[stacks 044V]
 theorem isomPresheaf_equiv_arrowFiber
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (T : BigFppfOver C S hS)
@@ -583,7 +585,7 @@ noncomputable def presentedPullbackIso
     (x : (quotientStack G).p.Fiber T)
     (hx : x.val = (pointwiseToQuotientStack G).obj ⟨T, x'⟩)
     (V : Over T) :
-    Functor.pullbackFiber (quotientStack G).p x V.hom ≅
+    CategoryTheory.Functor.pullbackFiber (quotientStack G).p x V.hom ≅
       (pointwiseToQuotientStackFiber G V.left).obj (G.objects.obj.map V.hom.op x') := by
   let F := pointwiseToQuotientStack G
   let c := CoGrothendieck.cartesianLift
@@ -594,9 +596,9 @@ noncomputable def presentedPullbackIso
       Grpd.forgetToCat).toPseudofunctor') (a := x') V.hom
   have hFc := (isFibredOneMorphism_pointwiseToQuotientStack G).map_isStronglyCartesian
     V.hom c hc
-  refine Functor.pullbackFiberIso (eqToIso (show x =
+  refine CategoryTheory.Functor.pullbackFiberIso (eqToIso (show x =
     (pointwiseToQuotientStackFiber G T).obj x' from Subtype.ext hx)) V.hom ≪≫ ?_
-  exact Functor.fiberIsoOfCartesian V.hom
+  exact CategoryTheory.Functor.fiberIsoOfCartesian V.hom
     (Functor.IsPreFibered.pullbackMap ((pointwiseToQuotientStackFiber G T).obj x').property V.hom)
     (F.map c) inferInstance inferInstance
 
@@ -612,7 +614,7 @@ noncomputable def pointwiseArrowSection
     (V : Over T)
     (r : (show G.toGroupoidInFunctors.Evaluation (op V.left) from
         G.objects.obj.map V.hom.op x') ⟶ G.objects.obj.map V.hom.op y') :
-    ((quotientStack G).p.isomPresheaf x y).obj (op V) := by
+    ((CategoryTheory.Functor.isomPresheaf (quotientStack G).p x y)).obj (op V) := by
   let e : (show G.toGroupoidInFunctors.Evaluation (op V.left) from
       G.objects.obj.map V.hom.op x') ≅ G.objects.obj.map V.hom.op y' := asIso r
   exact ⟨((presentedPullbackIso G T x' x hx V) ≪≫
@@ -657,7 +659,7 @@ lemma pointwiseArrowSection_id
     (hx : x.val = (pointwiseToQuotientStack G).obj ⟨T, x'⟩)
     (V : Over T) :
     pointwiseArrowSection G T x' x' x x hx hx V (𝟙 _) =
-      ⟨𝟙 (Functor.pullbackFiber (quotientStack G).p x V.hom),
+      ⟨𝟙 (CategoryTheory.Functor.pullbackFiber (quotientStack G).p x V.hom),
         (by change IsIso (𝟙 _); infer_instance)⟩ := by
   apply Subtype.ext
   simp [pointwiseArrowSection]
@@ -781,25 +783,25 @@ private noncomputable def stackMorIsomIso
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (T : BigFppfOver C S hS)
     (first second : (quotientStack G).p.Fiber T) :
-    Functor.morPresheaf (quotientStack G).p first second ≅
-      Functor.isomPresheaf (quotientStack G).p first second := by
-  have htop : ((quotientStack G).p.isomSubpresheaf first second) = ⊤ := by
+    CategoryTheory.Functor.morPresheaf (quotientStack G).p first second ≅
+      CategoryTheory.Functor.isomPresheaf (quotientStack G).p first second := by
+  have htop : ((CategoryTheory.Functor.isomSubpresheaf (quotientStack G).p first second)) = ⊤ := by
     apply le_antisymm le_top
     intro V arrow _
     have := (isFiberedInGroupoids_quotientStack G).fiber_isGroupoid V.unop.left
     change IsIso arrow
     infer_instance
-  haveI := ((quotientStack G).p.isomSubpresheaf first second).eq_top_iff_isIso.1 htop
-  exact (asIso ((quotientStack G).p.isomSubpresheaf first second).ι).symm
+  haveI := ((CategoryTheory.Functor.isomSubpresheaf (quotientStack G).p first second)).eq_top_iff_isIso.1 htop
+  exact (asIso ((CategoryTheory.Functor.isomSubpresheaf (quotientStack G).p first second)).ι).symm
 
 private noncomputable def presentedArrowFiberIso
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (T : BigFppfOver C S hS)
     (first second : G.objects.obj.obj (op T)) :
     (arrowFiberOver G T first second ⋙ uliftFunctor.{u + 1, u}) ≅
-      (quotientStack G).p.isomPresheaf
+      (CategoryTheory.Functor.isomPresheaf (quotientStack G).p
         ((pointwiseToQuotientStackFiber G T).obj first)
-        ((pointwiseToQuotientStackFiber G T).obj second) := by
+        ((pointwiseToQuotientStackFiber G T).obj second)) := by
   haveI := pointwiseHomToStackMor_isIso G T first second
   exact Functor.isoWhiskerRight
     (arrowFiberSectionsIso G T first second ≪≫ (pointwiseHomArrowIso G T first second).symm)
@@ -871,7 +873,7 @@ def IsCanonicalArrowFiberIso
     (hx : x.val = (pointwiseToQuotientStack G).obj ⟨T, x'⟩)
     (hy : y.val = (pointwiseToQuotientStack G).obj ⟨T, y'⟩)
     (e : (arrowFiberOver G T x' y' ⋙ uliftFunctor.{u + 1, u}) ≅
-      (quotientStack G).p.isomPresheaf x y) : Prop :=
+      (CategoryTheory.Functor.isomPresheaf (quotientStack G).p x y)) : Prop :=
   ∀ (V : Over T)
     (r : (show G.toGroupoidInFunctors.Evaluation (op V.left) from
         G.objects.obj.map V.hom.op x') ⟶ G.objects.obj.map V.hom.op y'),
@@ -884,7 +886,7 @@ pullback of the arrow space along their two points. The identification sends
 pointwise prestack arrows to their images under `pointwiseToQuotientStack`. -/
 @[stacks 044V "pullback description of the isomorphism sheaf"]
 theorem isomPresheaf_iso_pullback
-    (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+    (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (T : BigFppfOver C S hS)
@@ -893,7 +895,7 @@ theorem isomPresheaf_iso_pullback
     (hx : x.val = (pointwiseToQuotientStack G).obj ⟨T, x'⟩)
     (hy : y.val = (pointwiseToQuotientStack G).obj ⟨T, y'⟩) :
     ∃ e : (arrowFiberOver G T x' y' ⋙ uliftFunctor.{u + 1, u}) ≅
-        (quotientStack G).p.isomPresheaf x y,
+        (CategoryTheory.Functor.isomPresheaf (quotientStack G).p x y),
       IsCanonicalArrowFiberIso G T x' y' x y hx hy e := by
   obtain rfl : x = (pointwiseToQuotientStackFiber G T).obj x' := Subtype.ext hx
   obtain rfl : y = (pointwiseToQuotientStackFiber G T).obj y' := Subtype.ext hy
@@ -923,7 +925,7 @@ variable (G : GroupoidInAlgebraicSpaces C S hS B)
 isomorphism presheaf of the presented quotient-stack objects. -/
 noncomputable def isomPresheafPullbackIso :
     (arrowFiberOver G T x' y' ⋙ uliftFunctor.{u + 1, u}) ≅
-      (quotientStack G).p.isomPresheaf x y :=
+      (CategoryTheory.Functor.isomPresheaf (quotientStack G).p x y) :=
   (isomPresheaf_iso_pullback C S hS G T x' y' x y hx hy).choose
 
 /-- The inverse comparison recovers the arrow-space section of each pointwise
@@ -963,3 +965,4 @@ theorem isomPresheafPullbackIso_hom_app (V : Over T)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

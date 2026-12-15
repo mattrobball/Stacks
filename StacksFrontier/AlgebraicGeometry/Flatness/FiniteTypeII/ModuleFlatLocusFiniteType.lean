@@ -82,11 +82,13 @@ base with relative flatness over the base itself.
 
 @[expose] public section
 
-open CategoryTheory Stacks.Divisors
+namespace Stacks
+open _root_.CategoryTheory Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 noncomputable section
 
@@ -112,8 +114,8 @@ private theorem flat_iff_of_ringEquiv {R S M : Type u} [CommRing R] [CommRing S]
 
 /-- Relative flatness at a point is unchanged by composing the morphism with an open immersion
 of the target. -/
-private theorem flatOverAt_comp_open_iff {X Y S : Scheme.{u}} (f : X ⟶ Y) (j : Y ⟶ S)
-    [IsOpenImmersion j] (F : X.Modules) (x : X) :
+private theorem flatOverAt_comp_open_iff {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (j : Y ⟶ S)
+    [AlgebraicGeometry.IsOpenImmersion j] (F : X.Modules) (x : X) :
     IsFlatOverAt (f ≫ j).toLRSHom.toShHom F x ↔ IsFlatOverAt f.toLRSHom.toShHom F x := by
   let R := S.presheaf.stalk (j (f x))
   let A := Y.presheaf.stalk (f x)
@@ -124,39 +126,39 @@ private theorem flatOverAt_comp_open_iff {X Y S : Scheme.{u}} (f : X ⟶ Y) (j :
   let _ : Module R M := Module.compHom _ ((f ≫ j).stalkMap x).hom
   have hsmul (r : R) (m : M) : e r • m = r • m := by
     change (f.stalkMap x).hom ((j.stalkMap (f x)).hom r) • m = ((f ≫ j).stalkMap x).hom r • m
-    rw [Scheme.Hom.stalkMap_comp]
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
     rfl
   change Module.Flat R M ↔ Module.Flat A M
   exact flat_iff_of_ringEquiv e hsmul
 
 /-- Restricting a quasi-coherent module of finite type along an open immersion keeps both
 properties. -/
-private theorem restrict_isQuasicoherent_and_isFiniteType {X U : Scheme.{u}} (j : U ⟶ X)
-    [IsOpenImmersion j] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] :
+private theorem restrict_isQuasicoherent_and_isFiniteType {X U : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion j] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] :
     (F.restrict j).IsQuasicoherent ∧ (F.restrict j).IsFiniteType :=
-  ⟨Scheme.Modules.isQuasicoherent_restrictFunctor j F,
+  ⟨AlgebraicGeometry.Scheme.Modules.isQuasicoherent_restrictFunctor j F,
     Stacks.AlgebraicGeometry.CoherentTFAE.isFiniteType_restrict j F⟩
 
 /-- Relative flatness at a point is unchanged by passing to the pushforward along a closed
 immersion `i` over which `f` factors as `i ≫ p`. -/
-private theorem isFlatOverAt_pushforward_iff_of_isClosedImmersion {X Y S : Scheme.{u}}
-    (i : X ⟶ Y) (p : Y ⟶ S) (f : X ⟶ S) (hcomp : i ≫ p = f) [IsClosedImmersion i]
+private theorem isFlatOverAt_pushforward_iff_of_isClosedImmersion {X Y S : AlgebraicGeometry.Scheme.{u}}
+    (i : X ⟶ Y) (p : Y ⟶ S) (f : X ⟶ S) (hcomp : i ≫ p = f) [AlgebraicGeometry.IsClosedImmersion i]
     (F : X.Modules) [F.IsQuasicoherent] (x : X) :
     IsFlatOverAt f.toLRSHom.toShHom F x ↔
-      IsFlatOverAt p.toLRSHom.toShHom ((Scheme.Modules.pushforward i).obj F) (i x) :=
+      IsFlatOverAt p.toLRSHom.toShHom ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj F) (i x) :=
   isFlatOverAt_pushforward_iff i p f hcomp F x (by
     rw [← Set.image_singleton, Set.preimage_image_eq _ i.isClosedEmbedding.injective])
 
 /-- **The affine case of the openness assertion.** -/
 private theorem isOpen_flatLocus_of_isAffine
-    {X S : Scheme.{u}} [IsAffine X] [IsAffine S] (f : X ⟶ S) [LocallyOfFiniteType f]
+    {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     (hS : ∀ s : S, ∃ W : S.Opens, s ∈ W ∧
       (schemeWeaklyAssociatedPoints S ∩ (W : Set S)).Finite) :
     IsOpen (flatLocus f F) := by
   obtain ⟨X', p, i, hp, hi, hcomp⟩ := exists_finitePresentation_closedImmersion f
-  have _ : LocallyOfFinitePresentation p := hp.1
-  let F' := (Scheme.Modules.pushforward i).obj F
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation p := hp.1
+  let F' := (AlgebraicGeometry.Scheme.Modules.pushforward i).obj F
   have _ : F'.IsFiniteType := (isFiniteType_iff_pushforward_isFiniteType i F).mp inferInstance
   convert (isOpen_flatLocus p F' hS).preimage i.continuous using 1
   ext x
@@ -167,7 +169,7 @@ type is flat over the target of a morphism locally of finite type is open, provi
 associated points of the target are locally finite. -/
 @[stacks 05IQ "openness of the relative flat locus", sga "3 VIB 13.1" "(i) U open"]
 theorem isOpen_flatLocus_of_locallyOfFiniteType
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     (hS : ∀ s : S, ∃ W : S.Opens, s ∈ W ∧
       (schemeWeaklyAssociatedPoints S ∩ (W : Set S)).Finite) :
@@ -177,22 +179,22 @@ theorem isOpen_flatLocus_of_locallyOfFiniteType
     S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (f x)) isOpen_univ
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVW⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open hxW (W.is_open'.preimage f.continuous)
-  let jX : Spec Γ(X, V) ⟶ X := hV.fromSpec
-  let jS : Spec Γ(S, W) ⟶ S := hW.fromSpec
+  let jX : AlgebraicGeometry.Spec Γ(X, V) ⟶ X := hV.fromSpec
+  let jS : AlgebraicGeometry.Spec Γ(S, W) ⟶ S := hW.fromSpec
   let φ : Γ(S, W) ⟶ Γ(X, V) := f.appLE W V hVW
-  let g : Spec Γ(X, V) ⟶ Spec Γ(S, W) := Spec.map φ
-  have _ : IsOpenImmersion jX := hV.isOpenImmersion_fromSpec
-  have _ : IsOpenImmersion jS := hW.isOpenImmersion_fromSpec
+  let g : AlgebraicGeometry.Spec Γ(X, V) ⟶ AlgebraicGeometry.Spec Γ(S, W) := AlgebraicGeometry.Spec.map φ
+  have _ : AlgebraicGeometry.IsOpenImmersion jX := hV.isOpenImmersion_fromSpec
+  have _ : AlgebraicGeometry.IsOpenImmersion jS := hW.isOpenImmersion_fromSpec
   let G := F.restrict jX
-  have _ : LocallyOfFiniteType g :=
-    (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).2 (f.finiteType_appLE hW hV hVW)
+  have _ : AlgebraicGeometry.LocallyOfFiniteType g :=
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)).2 (f.finiteType_appLE hW hV hVW)
   obtain ⟨_, _⟩ := restrict_isQuasicoherent_and_isFiniteType jX F
   have heq : flatLocus g G = jX ⁻¹' flatLocus f F := by
     ext y
     calc IsFlatOverAt g.toLRSHom.toShHom G y ↔
         IsFlatOverAt (g ≫ jS).toLRSHom.toShHom G y := (flatOverAt_comp_open_iff g jS G y).symm
       _ ↔ IsFlatOverAt (jX ≫ f).toLRSHom.toShHom G y := by
-        rw [IsAffineOpen.SpecMap_appLE_fromSpec f hW hV hVW]
+        rw [AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f hW hV hVW]
       _ ↔ IsFlatOverAt f.toLRSHom.toShHom F (jX y) := isFlatOverAt_restrict_iff jX f F y
   refine ⟨jX '' (flatLocus g G), Set.image_subset_iff.mpr heq.subset, ?_, ?_⟩
   · exact jX.isOpenEmbedding.isOpenMap _ (heq ▸ isOpen_flatLocus_of_isAffine g G
@@ -202,7 +204,7 @@ theorem isOpen_flatLocus_of_locallyOfFiniteType
 
 /-- The sections of a sheaf of modules over an empty open subset are trivial, the structure
 sheaf being the zero ring there. -/
-private theorem subsingleton_sections_of_eq_bot {X : Scheme.{u}} (M : X.Modules) {V : X.Opens}
+private theorem subsingleton_sections_of_eq_bot {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) {V : X.Opens}
     (hV : V = ⊥) : Subsingleton Γ(M, V) := by
   subst hV
   exact Module.subsingleton Γ(X, ⊥) _
@@ -210,10 +212,10 @@ private theorem subsingleton_sections_of_eq_bot {X : Scheme.{u}} (M : X.Modules)
 /-- The stalk of a direct image at a point outside the closed image of the morphism is
 trivial: every germ is the germ of a section over an open disjoint from the image, whose
 inverse image is empty. -/
-private theorem subsingleton_stalk_pushforward {X Y : Scheme.{u}} (i : X ⟶ Y)
+private theorem subsingleton_stalk_pushforward {X Y : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ Y)
     (hi : IsClosed (Set.range i.base)) (F : X.Modules) {y : Y} (hy : y ∉ Set.range i.base) :
-    Subsingleton (((Scheme.Modules.pushforward i).obj F).presheaf.stalk y) := by
-  let F' := (Scheme.Modules.pushforward i).obj F
+    Subsingleton (((AlgebraicGeometry.Scheme.Modules.pushforward i).obj F).presheaf.stalk y) := by
+  let F' := (AlgebraicGeometry.Scheme.Modules.pushforward i).obj F
   let Z : Y.Opens := ⟨(Set.range i.base)ᶜ, hi.isOpen_compl⟩
   refine subsingleton_of_forall_eq (0 : F'.presheaf.stalk y) fun t => ?_
   obtain ⟨U, hyU, s, rfl⟩ := F'.presheaf.exists_germ_eq t
@@ -228,31 +230,31 @@ private theorem subsingleton_stalk_pushforward {X Y : Scheme.{u}} (i : X ⟶ Y)
 
 /-- A quasi-coherent module of finite presentation on the open subscheme `⊤` comes from one on
 the whole scheme: the inclusion of `⊤` is a one-element Zariski, hence fpqc, covering. -/
-theorem isFinitePresentation_of_restrict_top {X : Scheme.{u}} (F : X.Modules)
+theorem isFinitePresentation_of_restrict_top {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     [F.IsQuasicoherent] (hF : (F.restrict (⊤ : X.Opens).ι).IsFinitePresentation) :
     F.IsFinitePresentation := by
-  let 𝒰open : X.Cover.{u} (Scheme.precoverage @IsOpenImmersion) :=
-    Scheme.Cover.mkOfCovers PUnit.{u + 1} (fun _ => (⊤ : X.Opens).toScheme)
+  let 𝒰open : X.Cover.{u} (AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.IsOpenImmersion) :=
+    AlgebraicGeometry.Scheme.Cover.mkOfCovers PUnit.{u + 1} (fun _ => (⊤ : X.Opens).toScheme)
       (fun _ => (⊤ : X.Opens).ι)
       (fun x => ⟨PUnit.unit, ⟨x, trivial⟩, rfl⟩) (fun _ => inferInstance)
-  let 𝒰 : X.Cover.{u} Scheme.fpqcPrecoverage :=
+  let 𝒰 : X.Cover.{u} AlgebraicGeometry.Scheme.fpqcPrecoverage :=
     { __ := 𝒰open.toPreZeroHypercover
-      mem₀ := Scheme.zariskiPrecoverage_le_fpqcPrecoverage X 𝒰open.mem₀ }
+      mem₀ := AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fpqcPrecoverage X 𝒰open.mem₀ }
   exact isFinitePresentation_of_pullback_fpqcCover F 𝒰 fun _ =>
     (SheafOfModules.isFinitePresentation (⊤ : X.Opens).toScheme.ringCatSheaf).prop_of_iso
-      ((Scheme.Modules.restrictFunctorIsoPullback (⊤ : X.Opens).ι).app F) hF
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (⊤ : X.Opens).ι).app F) hF
 
 /-- **The affine case of the relative finite presentation assertion.** -/
 private theorem isFinitelyPresentedRelative_of_isAffine
-    {X S : Scheme.{u}} [IsAffine X] [IsAffine S] (f : X ⟶ S) [LocallyOfFiniteType f]
+    {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     (hS : ∀ s : S, ∃ W : S.Opens, s ∈ W ∧
       (schemeWeaklyAssociatedPoints S ∩ (W : Set S)).Finite)
     (hflat : ∀ x : X, IsFlatOverAt f.toLRSHom.toShHom F x) :
     IsFinitelyPresentedRelative f F := by
   obtain ⟨X', p, i, hp, hi, hcomp⟩ := exists_finitePresentation_closedImmersion f
-  have _ : LocallyOfFinitePresentation p := hp.1
-  let F' := (Scheme.Modules.pushforward i).obj F
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation p := hp.1
+  let F' := (AlgebraicGeometry.Scheme.Modules.pushforward i).obj F
   have _ : F'.IsFiniteType := (isFiniteType_iff_pushforward_isFiniteType i F).mp inferInstance
   have hflat' : ∀ x' : X', IsFlatOverAt p.toLRSHom.toShHom F' x' := by
     intro x'
@@ -271,27 +273,27 @@ source of a morphism locally of finite type is finitely presented relative to th
 provided the weakly associated points of the target are locally finite. This is the content of
 Stacks 05IQ: the flat locus is the open subscheme on which the hypothesis holds. -/
 theorem isFinitelyPresentedRelative_of_isFlatOver
-    {Y S : Scheme.{u}} (g : Y ⟶ S) [LocallyOfFiniteType g]
+    {Y S : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType g]
     (G : Y.Modules) [G.IsQuasicoherent] [G.IsFiniteType]
     (hS : ∀ s : S, ∃ W : S.Opens, s ∈ W ∧
       (schemeWeaklyAssociatedPoints S ∩ (W : Set S)).Finite)
     (hflat : ∀ y : Y, IsFlatOverAt g.toLRSHom.toShHom G y) :
     IsFinitelyPresentedRelative g G := by
   refine isFinitelyPresentedRelative_of_resLE g G fun V hV W hW hWV => ?_
-  have _ : IsAffine W.toScheme := hW
-  have _ : IsAffine V.toScheme := hV
+  have _ : AlgebraicGeometry.IsAffine W.toScheme := hW
+  have _ : AlgebraicGeometry.IsAffine V.toScheme := hV
   obtain ⟨_, _⟩ := restrict_isQuasicoherent_and_isFiniteType W.ι G
   refine isFinitelyPresentedRelative_of_isAffine (g.resLE V W hWV) (G.restrict W.ι)
     (exists_finite_schemeWeaklyAssociatedPoints_inter_of_isOpenImmersion V.ι hS) fun w => ?_
   rw [← flatOverAt_comp_open_iff (g.resLE V W hWV) V.ι (G.restrict W.ι) w,
-    Scheme.Hom.resLE_comp_ι]
+    AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
   exact (isFlatOverAt_restrict_iff W.ι g G w).mpr (hflat (W.ι w))
 
 /-- **Stacks Project, Tag 05IQ (flatness on the flat locus).** The restriction of the module to
 its relative flat locus is flat over the base. -/
 @[stacks 05IQ "flatness over the base on the flat locus"]
 theorem isFlatOver_flatLocus_of_locallyOfFiniteType
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     (hS : ∀ s : S, ∃ W : S.Opens, s ∈ W ∧
       (schemeWeaklyAssociatedPoints S ∩ (W : Set S)).Finite) :
@@ -304,7 +306,7 @@ restriction of the module to its relative flat locus is finitely presented relat
 base. -/
 @[stacks 05IQ "relative finite presentation on the flat locus"]
 theorem isFinitelyPresentedRelative_flatLocus
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     (hS : ∀ s : S, ∃ W : S.Opens, s ∈ W ∧
       (schemeWeaklyAssociatedPoints S ∩ (W : Set S)).Finite) :
@@ -318,3 +320,4 @@ theorem isFinitelyPresentedRelative_flatLocus
 end
 
 end AlgebraicGeometry
+end Stacks

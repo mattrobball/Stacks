@@ -27,19 +27,21 @@ the locally Noetherian schemes over `S` comes from exactly one morphism `X' ⟶ 
 * [Stacks Project, Tag 0GHC](https://stacks.math.columbia.edu/tag/0GHC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Over a locally Noetherian base an algebraic space locally of finite type is limit
 preserving. -/
-theorem limitPreserving_of_isLocallyOfFiniteType [IsLocallyNoetherian S]
+theorem limitPreserving_of_isLocallyOfFiniteType [AlgebraicGeometry.IsLocallyNoetherian S]
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hft : IsLocallyOfFiniteType B S hS (terminal.from X)) :
     LimitPreserving.{u, u, u, u, u + 1, u} (BigFppfOver.toScheme B S hS) X := by
@@ -47,19 +49,19 @@ theorem limitPreserving_of_isLocallyOfFiniteType [IsLocallyNoetherian S]
     ((Over.mkIdTerminal (X := B.obj hS)).isTerminalObj yoneda _).uniqueUpToIso terminalIsTerminal
   have hT : IsAlgebraicSpace B S hS (⊤_ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u)) :=
     isAlgebraicSpace_of_iso B S hS e (isAlgebraicSpace_yoneda B S hS _)
-  have hid : ∀ (P : MorphismProperty Scheme.{u}), P.RespectsIso → P.ContainsIdentities →
+  have hid : ∀ (P : MorphismProperty AlgebraicGeometry.Scheme.{u}), P.RespectsIso → P.ContainsIdentities →
       (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf e.hom := fun P hP _ =>
     presheaf_of_isIso B S hS (MorphismProperty.RespectsIso.inverseImage _ _)
       (fun U => by simpa using MorphismProperty.id_mem P ((BigFppfOver.toScheme B S hS).obj U))
       e.hom
   have hN : HasEtaleLocalProperty B S hS (⊤_ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u))
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
     ⟨Over.mk (𝟙 (B.obj hS)), e.hom,
       hid _ MorphismProperty.IsStableUnderBaseChange.respectsIso
         MorphismProperty.IsMultiplicative.toContainsIdentities,
       hid _ MorphismProperty.IsStableUnderBaseChange.respectsIso
         MorphismProperty.IsMultiplicative.toContainsIdentities,
-      (inferInstance : IsLocallyNoetherian S)⟩
+      (inferInstance : AlgebraicGeometry.IsLocallyNoetherian S)⟩
   exact (isLocallyOfFinitePresentation_terminal_iff_limitPreserving B S hS hX).1
     (isLocallyOfFinitePresentation_of_isLocallyOfFiniteType B S hS hX hT _ hN hft)
 
@@ -67,22 +69,22 @@ theorem limitPreserving_of_isLocallyOfFiniteType [IsLocallyNoetherian S]
 over `S`. Every transformation between the functors `V ↦ Mor_S(V, X')` and `V ↦ Mor_S(V, X)` on
 the locally Noetherian schemes `V` over `S` (with values lifted to `Type (u + 1)`) is induced by
 exactly one morphism `X' ⟶ X`. -/
-theorem existsUnique_hom_whiskerRight_whiskerLeft_eq [IsLocallyNoetherian S]
+theorem existsUnique_hom_whiskerRight_whiskerLeft_eq [AlgebraicGeometry.IsLocallyNoetherian S]
     {X' X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX' : IsAlgebraicSpace B S hS X') (hX'ft : IsLocallyOfFiniteType B S hS (terminal.from X'))
     (hX : IsAlgebraicSpace B S hS X) (hXft : IsLocallyOfFiniteType B S hS (terminal.from X))
     (σ : (ObjectProperty.ι (fun T : BigFppfOver B S hS =>
-        IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op ⋙ X' ⋙
+        AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op ⋙ X' ⋙
           uliftFunctor.{u + 1} ⟶
       (ObjectProperty.ι (fun T : BigFppfOver B S hS =>
-        IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op ⋙ X ⋙
+        AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op ⋙ X ⋙
           uliftFunctor.{u + 1}) :
     ∃! f : X' ⟶ X, Functor.whiskerRight (Functor.whiskerLeft
       (ObjectProperty.ι (fun T : BigFppfOver B S hS =>
-        IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op f)
+        AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op f)
         uliftFunctor.{u + 1} = σ := by
   let ιN := ObjectProperty.ι (fun T : BigFppfOver B S hS =>
-    IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))
+    AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))
   let hU := fullyFaithfulULiftFunctor.{u + 1, u}.whiskeringRight
     (LocallyNoetherianOver B S hS)ᵒᵖ
   have hσ := hU.map_preimage (X := ιN.op ⋙ X') (Y := ιN.op ⋙ X) σ
@@ -97,3 +99,4 @@ theorem existsUnique_hom_whiskerRight_whiskerLeft_eq [IsLocallyNoetherian S]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

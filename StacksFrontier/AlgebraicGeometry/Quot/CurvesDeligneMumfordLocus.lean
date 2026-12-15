@@ -43,20 +43,22 @@ every field-valued point.
 * [Stacks Project, Tag 0DSN](https://stacks.math.columbia.edu/tag/0DSN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Stack
 
 /-- **The automorphism group algebraic space of an object of an algebraic stack is locally of
 finite type over its base.** For an object `y` of an algebraic stack `𝒳` over a scheme `U` of the
 site, `G_y = Isom_𝒳(y, y) ⟶ U` is locally of finite type. -/
-theorem isLocallyOfFiniteType_automorphismGroupSpace (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isLocallyOfFiniteType_automorphismGroupSpace (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS) (U : BigFppfOver B S hS)
     (y : 𝒳.val.val.p.Fiber U) :
     Space.IsLocallyOfFiniteType B U.left.obj U.left.property
@@ -85,7 +87,7 @@ theorem tfae_dmLocus_fieldValuedPoint_of_isAlgebraicStack
             (Stack.contains_spectrum_fieldValuedPoint B integerBase hZ x)
             (Stack.automorphismGroupSpaceOverField B integerBase hZ _ x)
             (Stack.isAlgebraicSpace_automorphismGroupSpaceOverField B integerBase hZ _ x) ∧
-          Space.dimension B (Spec (.of x.carrier))
+          Space.dimension B (AlgebraicGeometry.Spec (.of x.carrier))
             (Stack.contains_spectrum_fieldValuedPoint B integerBase hZ x)
             (Stack.automorphismGroupSpaceOverField B integerBase hZ _ x)
             (Stack.isAlgebraicSpace_automorphismGroupSpaceOverField B integerBase hZ _ x) = 0,
@@ -125,7 +127,7 @@ theorem exists_deligneMumfordLocus :
                 (Stack.contains_spectrum_fieldValuedPoint B integerBase hZ x)
                 (Stack.automorphismGroupSpaceOverField B integerBase hZ _ x)
                 (Stack.isAlgebraicSpace_automorphismGroupSpaceOverField B integerBase hZ _ x) ∧
-              Space.dimension B (Spec (.of x.carrier))
+              Space.dimension B (AlgebraicGeometry.Spec (.of x.carrier))
                 (Stack.contains_spectrum_fieldValuedPoint B integerBase hZ x)
                 (Stack.automorphismGroupSpaceOverField B integerBase hZ _ x)
                 (Stack.isAlgebraicSpace_automorphismGroupSpaceOverField B integerBase hZ _ x) = 0,
@@ -143,3 +145,4 @@ end curvesSmall
 end AlgebraicGeometry
 
 end
+end Stacks

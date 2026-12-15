@@ -25,7 +25,7 @@ isomorphism of [Stacks, Tag 0B6X].
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -53,8 +53,8 @@ def sheafHomDualizingIsoNagata
     (𝒦X : NormalizedOnOpens UpperShriek.nagata hp ωS)
     (𝒦Y : NormalizedOnOpens UpperShriek.nagata hq ωS)
     (L : Std X) (hL : qcoh X L) :
-    (push f).obj (((sheafHom X).obj (op L)).obj (stdComplex nagataCompactification 𝒦X)) ≅
-      ((sheafHom Y).obj (op ((push f).obj L))).obj (stdComplex nagataCompactification 𝒦Y) :=
+    (push f).obj (((TwistedInverseImageDuality.sheafHom X).obj (op L)).obj (stdComplex nagataCompactification 𝒦X)) ≅
+      ((TwistedInverseImageDuality.sheafHom Y).obj (op ((push f).obj L))).obj (stdComplex nagataCompactification 𝒦Y) :=
   sheafHomDualizingIsoOfQCoh nagataCompactification hpe hωS 𝒦X 𝒦Y L hL
 
 end NormalizedOnOpens

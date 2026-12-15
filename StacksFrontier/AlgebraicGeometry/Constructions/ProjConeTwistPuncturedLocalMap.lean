@@ -165,7 +165,7 @@ theorem puncturedToLocalization_degreeZeroRingMap_map_psi (d : ℕ) (hf : f ∈ 
 the standard-open description of the section it starts from. -/
 theorem puncturedToLocalization_puncturedGradingEquivSectionsTwist_symm (d : ℕ) (hf : f ∈ 𝒜 d)
     (hd : 0 < d) (m : ℤ)
-    (s : (twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
+    (s : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
     puncturedToLocalization 𝒜
         (((puncturedGradingEquivSectionsTwist 𝒜 d hf hd m).symm s :
           HomogeneousLocalization.Away (grading 𝒜) (sigmaMulPsi 𝒜 f))) =
@@ -182,7 +182,7 @@ degree-zero localization of the truncation algebra at sigma f * psi f is semilin
 chart description of the punctured cone projection, for every integer m"]
 theorem puncturedGradingEquivSectionsTwist_symm_smul (d : ℕ) (hf : f ∈ 𝒜 d) (hd : 0 < d) (m : ℤ)
     (r : HomogeneousLocalization.Away 𝒜 f)
-    (s : (twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
+    (s : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
     (((puncturedGradingEquivSectionsTwist 𝒜 d hf hd m).symm
           ((ProjectiveSpectrum.Proj.awayToSection 𝒜 f).hom r • s) :
         HomogeneousLocalization.Away (grading 𝒜) (sigmaMulPsi 𝒜 f))) =
@@ -204,7 +204,7 @@ in which `f` is homogeneous. -/
 open, not on the degree of the element cutting it out"]
 theorem puncturedGradingEquivSectionsTwist_symm_degree_indep {d d' : ℕ} (hf : f ∈ 𝒜 d)
     (hd : 0 < d) (hf' : f ∈ 𝒜 d') (hd' : 0 < d') (m : ℤ)
-    (s : (twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
+    (s : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
     (((puncturedGradingEquivSectionsTwist 𝒜 d hf hd m).symm s :
         HomogeneousLocalization.Away (grading 𝒜) (sigmaMulPsi 𝒜 f))) =
       (((puncturedGradingEquivSectionsTwist 𝒜 d' hf' hd' m).symm s :
@@ -214,7 +214,7 @@ theorem puncturedGradingEquivSectionsTwist_symm_degree_indep {d d' : ℕ} (hf : 
     puncturedToLocalization_puncturedGradingEquivSectionsTwist_symm,
     Stacks.ProjectiveCohomology.coe_sectionsTwistEquivAwayGrading,
     Stacks.ProjectiveCohomology.coe_sectionsTwistEquivAwayGrading,
-    associatedModuleSheafStandardOpenEquiv_degree_indep 𝒜 (twistGrading 𝒜 m) hf hd hf' hd' s]
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv_degree_indep 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading 𝒜 m) hf hd hf' hd' s]
 
 end Stacks.Truncation
 
@@ -240,8 +240,8 @@ element `σ f · ψ f` named by `Stacks.Truncation.sigmaMulPsi`. -/
 theorem puncturedAwayMap_eq_degreeZeroRingMap (d : ℕ) (hf : f ∈ 𝒜 d) (hd : 0 < d)
     (r : HomogeneousLocalization.Away 𝒜 f) :
     (puncturedAwayMap (truncationConeData 𝒜) hd hf r :
-        HomogeneousLocalization.Away (grading 𝒜) (sigmaMulPsi 𝒜 f)) =
-      ProjectiveSpectrum.degreeZeroRingMap (grading 𝒜) (psi 𝒜 f) (sigmaMulPsi 𝒜 f)
+        HomogeneousLocalization.Away (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f)) =
+      ProjectiveSpectrum.degreeZeroRingMap (Truncation.grading 𝒜) (psi 𝒜 f) (sigmaMulPsi 𝒜 f)
         ⟨d, hd, GradedRingHom.map_mem (psi 𝒜) hf⟩ ⟨d, hd, sigmaMulPsi_mem_grading 𝒜 d hf⟩
         (basicOpen_sigmaMulPsi_le_psi 𝒜) (HomogeneousLocalization.Away.map (psi 𝒜) f r) := rfl
 
@@ -255,8 +255,8 @@ private theorem ι_preimage_ι_image {X : Scheme.{u}} (U : X.Opens) (W : U.toSch
 @[stacks 0EKG "the image in L of the chart of U over a standard open D+(f) is the standard \
 open D+(sigma f * psi f), for the truncation cone"]
 theorem openUInL_image_puncturedPi_preimage_basicOpen (d : ℕ) (hf : f ∈ 𝒜 d) (hd : 0 < d) :
-    (openUInL 𝒜).ι ''ᵁ (((openUInL 𝒜).ι ≫ pi 𝒜) ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f) =
-      AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (sigmaMulPsi 𝒜 f) := by
+    (openUInL 𝒜).ι ''ᵁ (((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜) ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f) =
+      AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f) := by
   rw [Scheme.Hom.comp_preimage, pi_preimage_basicOpen 𝒜 f d hf hd,
     Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι,
     openUInL_inf_basicOpen 𝒜 f d hf hd, sigmaMulPsi]
@@ -265,8 +265,8 @@ theorem openUInL_image_puncturedPi_preimage_basicOpen (d : ℕ) (hf : f ∈ 𝒜
 @[stacks 0EKG "the chart of U over a standard open D+(f) is the inverse image of D+(sigma f * \
 psi f) under the open immersion of U, for the truncation cone"]
 theorem puncturedPi_preimage_basicOpen (d : ℕ) (hf : f ∈ 𝒜 d) (hd : 0 < d) :
-    ((openUInL 𝒜).ι ≫ pi 𝒜) ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f =
-      (openUInL 𝒜).ι ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (sigmaMulPsi 𝒜 f) := by
+    ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜) ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f =
+      (openUInL 𝒜).ι ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f) := by
   rw [← openUInL_image_puncturedPi_preimage_basicOpen 𝒜 d hf hd,
     ι_preimage_ι_image (openUInL 𝒜)]
 
@@ -274,12 +274,12 @@ theorem puncturedPi_preimage_basicOpen (d : ℕ) (hf : f ∈ 𝒜 d) (hd : 0 < d
 `(π|_U)⁻¹(D₊(f)) = U ∩ D₊(σ f · ψ f)` undoes the inequality of opens that
 `AlgebraicGeometry.Scheme.Hom.appLE` carries. -/
 theorem puncturedPi_app_eq (d : ℕ) (hf : f ∈ 𝒜 d) (hd : 0 < d) :
-    ((openUInL 𝒜).ι ≫ pi 𝒜).appLE (AlgebraicGeometry.Proj.basicOpen 𝒜 f)
-        ((openUInL 𝒜).ι ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (sigmaMulPsi 𝒜 f))
+    ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜).appLE (AlgebraicGeometry.Proj.basicOpen 𝒜 f)
+        ((openUInL 𝒜).ι ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f))
         (puncturedPi_preimage_basicOpen 𝒜 d hf hd).ge ≫
       (openUInL 𝒜).toScheme.presheaf.map
         (eqToHom (puncturedPi_preimage_basicOpen 𝒜 d hf hd)).op =
-      ((openUInL 𝒜).ι ≫ pi 𝒜).app (AlgebraicGeometry.Proj.basicOpen 𝒜 f) := by
+      ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜).app (AlgebraicGeometry.Proj.basicOpen 𝒜 f) := by
   rw [Scheme.Hom.appLE, Category.assoc, ← Functor.map_comp,
     show ((homOfLE (puncturedPi_preimage_basicOpen 𝒜 d hf hd).ge).op ≫
         (eqToHom (puncturedPi_preimage_basicOpen 𝒜 d hf hd)).op) =
@@ -291,13 +291,13 @@ along the open immersion of the punctured cone. The source is the whole standard
 `D₊(σ f · ψ f)` already lies inside `U`, and the target is the sections of `(π|_U)_* 𝒪_U` over
 `D₊(f)`. -/
 def puncturedChartRestrict (d : ℕ) (hf : f ∈ 𝒜 d) (hd : 0 < d) :
-    Γ(AlgebraicGeometry.Proj (grading 𝒜),
-        AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (sigmaMulPsi 𝒜 f)) ⟶
+    Γ(AlgebraicGeometry.Proj (Truncation.grading 𝒜),
+        AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f)) ⟶
       Γ((openUInL 𝒜).toScheme,
-        ((openUInL 𝒜).ι ≫ pi 𝒜) ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f) :=
+        ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜) ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f) :=
   (openUInL 𝒜).ι.appLE
-    (AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (sigmaMulPsi 𝒜 f))
-    (((openUInL 𝒜).ι ≫ pi 𝒜) ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f)
+    (AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f))
+    (((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜) ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f)
     (puncturedPi_preimage_basicOpen 𝒜 d hf hd).le
 
 /-- **The restriction along the open immersion of `U` from `D₊(σ f · ψ f)` to the chart of `U`
@@ -310,7 +310,7 @@ theorem openUInL_ι_appLE_eq_eqToHom (d : ℕ) (hf : f ∈ 𝒜 d) (hd : 0 < d) 
     puncturedChartRestrict 𝒜 d hf hd =
       eqToHom (puncturedConeAlgebra_sections_basicOpen 𝒜 d hf hd).symm := by
   rw [puncturedChartRestrict, Scheme.Opens.ι_appLE]
-  refine Eq.trans (congrArg (AlgebraicGeometry.Proj (grading 𝒜)).presheaf.map
+  refine Eq.trans (congrArg (AlgebraicGeometry.Proj (Truncation.grading 𝒜)).presheaf.map
     (Subsingleton.elim _
       (eqToHom (openUInL_image_puncturedPi_preimage_basicOpen 𝒜 d hf hd)).op)) ?_
   rw [CategoryTheory.eqToHom_op, CategoryTheory.eqToHom_map]
@@ -325,12 +325,12 @@ sections over D+(sigma f * psi f) restricted to the chart of U over D+(f)"]
 theorem awayToSection_puncturedPi_app (d : ℕ) (hf : f ∈ 𝒜 d) (hd : 0 < d)
     (r : HomogeneousLocalization.Away 𝒜 f) :
     (puncturedChartRestrict 𝒜 d hf hd).hom
-        ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (sigmaMulPsi 𝒜 f)).hom
-          (ProjectiveSpectrum.degreeZeroRingMap (grading 𝒜) (psi 𝒜 f) (sigmaMulPsi 𝒜 f)
+        ((AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f)).hom
+          (ProjectiveSpectrum.degreeZeroRingMap (Truncation.grading 𝒜) (psi 𝒜 f) (sigmaMulPsi 𝒜 f)
             ⟨d, hd, GradedRingHom.map_mem (psi 𝒜) hf⟩
             ⟨d, hd, sigmaMulPsi_mem_grading 𝒜 d hf⟩ (basicOpen_sigmaMulPsi_le_psi 𝒜)
             (HomogeneousLocalization.Away.map (psi 𝒜) f r))) =
-      (((openUInL 𝒜).ι ≫ pi 𝒜).app (AlgebraicGeometry.Proj.basicOpen 𝒜 f)).hom
+      (((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜).app (AlgebraicGeometry.Proj.basicOpen 𝒜 f)).hom
         ((AlgebraicGeometry.Proj.awayToSection 𝒜 f).hom r) := by
   rw [puncturedChartRestrict]
   have h2 := ConcreteCategory.congr_hom
@@ -342,9 +342,9 @@ theorem awayToSection_puncturedPi_app (d : ℕ) (hf : f ∈ 𝒜 d) (hd : 0 < d)
   simp only [CommRingCat.comp_apply] at h3
   have h4 := fun x => ConcreteCategory.congr_hom
     (Scheme.Hom.appLE_map (openUInL 𝒜).ι
-      (U := AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (sigmaMulPsi 𝒜 f))
+      (U := AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f))
       (V := (openUInL 𝒜).ι ⁻¹ᵁ
-        AlgebraicGeometry.Proj.basicOpen (grading 𝒜) (sigmaMulPsi 𝒜 f))
+        AlgebraicGeometry.Proj.basicOpen (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f))
       le_rfl (eqToHom (puncturedPi_preimage_basicOpen 𝒜 d hf hd)).op) x
   simp only [CommRingCat.comp_apply] at h4
   exact (h4 _).symm.trans ((congrArg ((openUInL 𝒜).toScheme.presheaf.map
@@ -358,17 +358,17 @@ degree-`m` summand. -/
 degree-zero localization of the truncation algebra at sigma f * psi f, as an additive map, for \
 every integer m"]
 def puncturedConeTwistAwayHom (m : ℤ) (d : ℕ) (hf : f ∈ 𝒜 d) (hd : 0 < d) :
-    ((twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) →+
-      HomogeneousLocalization.Away (grading 𝒜) (sigmaMulPsi 𝒜 f) :=
+    ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) →+
+      HomogeneousLocalization.Away (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f) :=
   (AddSubgroup.subtype (puncturedGrading 𝒜 d hf m)).comp
     (puncturedGradingEquivSectionsTwist 𝒜 d hf hd m).symm.toAddMonoidHom
 
 /-- The degreewise inclusion sends a section to its preimage in the degree-`m` summand. -/
 @[simp] theorem puncturedConeTwistAwayHom_apply (m : ℤ) (d : ℕ) (hf : f ∈ 𝒜 d) (hd : 0 < d)
-    (s : (twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
     puncturedConeTwistAwayHom 𝒜 m d hf hd s =
       (((puncturedGradingEquivSectionsTwist 𝒜 d hf hd m).symm s :
-        HomogeneousLocalization.Away (grading 𝒜) (sigmaMulPsi 𝒜 f))) :=
+        HomogeneousLocalization.Away (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f))) :=
   rfl
 
 /-- **The local degreewise inclusion `Γ(D₊(f), 𝒪_P(m)) ⟶ Γ(D₊(f), (π|_U)_* 𝒪_U)`, as a morphism
@@ -377,32 +377,32 @@ datum from which the global morphism `𝒪_P(m) ⟶ (π|_U)_* 𝒪_U` is glued. 
 @[stacks 0EKG "the degreewise inclusion O_P(m) to (pi|_U)_* O_U over one standard open D+(f), \
 as a map of modules over the sections of O_P there, for every integer m"]
 def puncturedConeTwistApp (m : ℤ) (d : ℕ) (hf : f ∈ 𝒜 d) (hd : 0 < d) :
-    (twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f)) ⟶
-      (Stacks.Morphisms.pushforwardStructureSheaf ((openUInL 𝒜).ι ≫ pi 𝒜)).val.obj
+    (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f)) ⟶
+      (Stacks.Morphisms.pushforwardStructureSheaf ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜)).val.obj
         (op (AlgebraicGeometry.Proj.basicOpen 𝒜 f)) := by
   letI iN : Module (((ProjectiveSpectrum.Proj.structureSheaf 𝒜).obj ⋙
         forget₂ CommRingCat.{u} RingCat.{u}).obj
         (op (ProjectiveSpectrum.basicOpen 𝒜 f)))
-      ((Stacks.Morphisms.pushforwardStructureSheaf ((openUInL 𝒜).ι ≫ pi 𝒜)).val.obj
+      ((Stacks.Morphisms.pushforwardStructureSheaf ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜)).val.obj
         (op (AlgebraicGeometry.Proj.basicOpen 𝒜 f))) :=
-    ((Stacks.Morphisms.pushforwardStructureSheaf ((openUInL 𝒜).ι ≫ pi 𝒜)).val.obj
+    ((Stacks.Morphisms.pushforwardStructureSheaf ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜)).val.obj
       (op (AlgebraicGeometry.Proj.basicOpen 𝒜 f))).isModule
-  let L : ((twistingSheaf 𝒜 m).val.obj
+  let L : ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj
         (op (ProjectiveSpectrum.basicOpen 𝒜 f))) →ₗ[
       (((ProjectiveSpectrum.Proj.structureSheaf 𝒜).obj ⋙
         forget₂ CommRingCat.{u} RingCat.{u}).obj
         (op (ProjectiveSpectrum.basicOpen 𝒜 f)))]
-      ((Stacks.Morphisms.pushforwardStructureSheaf ((openUInL 𝒜).ι ≫ pi 𝒜)).val.obj
+      ((Stacks.Morphisms.pushforwardStructureSheaf ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜)).val.obj
         (op (AlgebraicGeometry.Proj.basicOpen 𝒜 f))) :=
     { toFun := fun s =>
         (puncturedChartRestrict 𝒜 d hf hd).hom
-          ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (sigmaMulPsi 𝒜 f)).hom
+          ((AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f)).hom
             (puncturedConeTwistAwayHom 𝒜 m d hf hd s))
       map_add' := by
         intro s t
         refine Eq.trans (congrArg (fun z =>
         (puncturedChartRestrict 𝒜 d hf hd).hom
-            ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (sigmaMulPsi 𝒜 f)).hom z))
+            ((AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f)).hom z))
           (map_add (puncturedConeTwistAwayHom 𝒜 m d hf hd) s t)) ?_
         rw [map_add, map_add]
         rfl
@@ -411,7 +411,7 @@ def puncturedConeTwistApp (m : ℤ) (d : ℕ) (hf : f ∈ 𝒜 d) (hd : 0 < d) :
         obtain ⟨a, rfl⟩ := awayToSection_surjective 𝒜 hf hd r
         refine Eq.trans (congrArg (fun z =>
             (puncturedChartRestrict 𝒜 d hf hd).hom
-            ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (sigmaMulPsi 𝒜 f)).hom z))
+            ((AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f)).hom z))
           (puncturedGradingEquivSectionsTwist_symm_smul 𝒜 d hf hd m a s)) ?_
         rw [map_mul, map_mul, awayToSection_puncturedPi_app 𝒜 d hf hd]
         rfl }
@@ -419,10 +419,10 @@ def puncturedConeTwistApp (m : ℤ) (d : ℕ) (hf : f ∈ 𝒜 d) (hd : 0 < d) :
 
 /-- The components of the local punctured map. -/
 theorem puncturedConeTwistApp_apply (m : ℤ) (d : ℕ) (hf : f ∈ 𝒜 d) (hd : 0 < d)
-    (s : (twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
     (puncturedConeTwistApp 𝒜 m d hf hd).hom s =
         (puncturedChartRestrict 𝒜 d hf hd).hom
-        ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (sigmaMulPsi 𝒜 f)).hom
+        ((AlgebraicGeometry.Proj.awayToSection (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f)).hom
           (puncturedConeTwistAwayHom 𝒜 m d hf hd s)) :=
   rfl
 

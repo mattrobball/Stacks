@@ -467,7 +467,7 @@ end MiddleExtension
 
 section Classification
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 

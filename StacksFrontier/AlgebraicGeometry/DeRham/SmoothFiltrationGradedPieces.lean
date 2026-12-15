@@ -39,7 +39,7 @@ the graded pieces of the filtered complex. This file states those computations.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.DeRhamDirectImage
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
@@ -59,12 +59,12 @@ and every point of `X` has an open neighbourhood over which it splits. -/
 @[stacks 0FMK "the locally split short exact sequence 0 → f^*Ω_{Y/S} → Ω_{X/S} → Ω_{X/Y} → 0 \
 of a smooth f (Tag 02K4)"]
 theorem relativeDifferentialsShortComplex_shortExact_and_locally_split [Smooth f] :
-    (Scheme.Hom.relativeDifferentialsShortComplex f g).ShortExact ∧
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).ShortExact ∧
       ∀ x : X, ∃ U : X.Opens, x ∈ U ∧
-        Nonempty (Scheme.Hom.relativeDifferentialsShortComplexRestrict f g U).Splitting :=
-  ⟨Scheme.Hom.shortExact_relativeDifferentialsShortComplex f g
+        Nonempty (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplexRestrict f g U).Splitting :=
+  ⟨AlgebraicGeometry.Scheme.Hom.shortExact_relativeDifferentialsShortComplex f g
       (Stacks.Smooth.formallySmoothScheme_of_smooth f),
-    Scheme.Hom.exists_nonempty_splitting_relativeDifferentialsRestrict f g⟩
+    AlgebraicGeometry.Scheme.Hom.exists_nonempty_splitting_relativeDifferentialsRestrict f g⟩
 
 /-- **Stacks Project, Section 0FMK: the filtration of `Ω^p_{X/S}` and its successive
 quotients.** For `f : X ⟶ Y` smooth over a base `S` and every `p`, the filtration of
@@ -80,34 +80,34 @@ quotients.** For `f : X ⟶ Y` smooth over a base `S` and every `p`, the filtrat
 f^*Ω_{Y/S} ⊆ Ω_{X/S}, with gr^kΩ^p_{X/S} ≅ f^*Ω^k_{Y/S} ⊗_{O_X} Ω^{p-k}_{X/Y} for k = 0, …, p \
 (for k < p the canonical comparison is an isomorphism; for k = p, gr^p = F^p since F^{p+1} = 0)"]
 theorem relativeDifferentialsExteriorFiltration_smooth_spec [Smooth f] (p : ℕ) :
-    Scheme.Hom.relativeDifferentialsExteriorFiltration f g p 0 = ⊤ ∧
-      Antitone (Scheme.Hom.relativeDifferentialsExteriorFiltration f g p) ∧
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialsExteriorFiltration f g p 0 = ⊤ ∧
+      Antitone (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsExteriorFiltration f g p) ∧
       IsZero (Subobject.underlying.obj
-        (Scheme.Hom.relativeDifferentialsExteriorFiltration f g p (p + 1))) ∧
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsExteriorFiltration f g p (p + 1))) ∧
       (∀ k m : ℕ, k + 1 + m = p →
-        IsIso (Scheme.Hom.relativeDifferentialsPullbackGradedComparison f g k m)) ∧
+        IsIso (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPullbackGradedComparison f g k m)) ∧
       Nonempty (Subobject.underlying.obj
-          (Scheme.Hom.relativeDifferentialsExteriorFiltration f g p p) ≅
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsExteriorFiltration f g p p) ≅
         (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor X.toRingedSpace.sheaf)).obj
           ((Scheme.Modules.pullback f).obj
               (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (p : ℤ)),
             AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((0 : ℕ) : ℤ))) := by
-  refine ⟨(Scheme.Hom.relativeDifferentialsExteriorFiltration_spec f g p).1,
-    (Scheme.Hom.relativeDifferentialsExteriorFiltration_spec f g p).2, ?_,
-    fun k m _ => Scheme.Hom.isIso_relativeDifferentialsPullbackGradedComparison f g k m, ?_⟩
-  · have h := _root_.SheafOfModules.exteriorImageFiltration_eq_bot
-      (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-        (Scheme.Hom.relativeDifferentialsShortComplex f g).X₁)
-      (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-        (Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
-      (Scheme.Hom.relativeDifferentialsShortComplex f g).f p (p + 1) (Nat.lt_succ_self p)
+  refine ⟨(AlgebraicGeometry.Scheme.Hom.relativeDifferentialsExteriorFiltration_spec f g p).1,
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsExteriorFiltration_spec f g p).2, ?_,
+    fun k m _ => AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialsPullbackGradedComparison f g k m, ?_⟩
+  · have h := SheafOfModules.exteriorImageFiltration_eq_bot
+      (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₁)
+      (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f p (p + 1) (Nat.lt_succ_self p)
     exact (congrArg (fun P => IsZero (Subobject.underlying.obj P)) h).mpr
       (IsZero.of_iso (isZero_zero _) Subobject.botCoeIsoZero)
   · exact ⟨Subobject.isoOfEq _ _
-        (_root_.SheafOfModules.exteriorImageFiltration_eq_imageSubobject _ _ _ p 0 p
+        (SheafOfModules.exteriorImageFiltration_eq_imageSubobject _ _ _ p 0 p
           (Nat.add_zero p)) ≪≫
       Stacks.GradedPieceImage.imageSubobjectIsoSource _
-        (Scheme.Hom.mono_relativeDifferentialsProdWedgeHomOfEq_of_eq_zero f g p 0 p rfl
+        (AlgebraicGeometry.Scheme.Hom.mono_relativeDifferentialsProdWedgeHomOfEq_of_eq_zero f g p 0 p rfl
           (Nat.add_zero p)) ≪≫
       cutWedgeSourceIsoPullbackTensor f g p⟩
 

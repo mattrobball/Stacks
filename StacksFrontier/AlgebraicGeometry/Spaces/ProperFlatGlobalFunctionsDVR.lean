@@ -21,36 +21,38 @@ its base changes to extensions of the fraction field.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) {V : Type u} [CommRing V] [IsDomain V] [IsDiscreteValuationRing V]
-  {hV : B.Contains (Spec (.of V))} {X : (BigFppfOver B (Spec (.of V)) hV)ᵒᵖ ⥤ Type u}
+  {hV : B.Contains (AlgebraicGeometry.Spec (.of V))} {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of V)) hV)ᵒᵖ ⥤ Type u}
 
 omit [IsDomain V] [IsDiscreteValuationRing V] in
 /-- The equalizer of the two pullbacks of functions from an affine étale atlas to its kernel pair
 is a finitely generated `V`-module when the global functions are. -/
-private theorem fg_ker_siteObjectAlgHom (hX : IsAlgebraicSpace B (Spec (.of V)) hV X)
-    {U R : BigFppfOver B (Spec (.of V)) hV} (p : yoneda.obj U ⟶ X)
-    (hps : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (Spec (.of V)) hV)).presheaf p)
-    (hpe : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (Spec (.of V)) hV)).presheaf p)
+private theorem fg_ker_siteObjectAlgHom (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of V)) hV X)
+    {U R : BigFppfOver B (AlgebraicGeometry.Spec (.of V)) hV} (p : yoneda.obj U ⟶ X)
+    (hps : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of V)) hV)).presheaf p)
+    (hpe : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of V)) hV)).presheaf p)
     (r₁ r₂ : R ⟶ U) (hR : IsPullback (yoneda.map r₁) (yoneda.map r₂) p p)
-    (hfin : Module.Finite V (globalFunctions B (Spec (.of V)) hV X)) :
+    (hfin : Module.Finite V (globalFunctions B (AlgebraicGeometry.Spec (.of V)) hV X)) :
     letI := siteObjectAlgebra B V U
     letI := siteObjectAlgebra B V R
     (LinearMap.ker ((siteObjectAlgHom B r₁).toLinearMap -
       (siteObjectAlgHom B r₂).toLinearMap)).FG := by
   let := siteObjectAlgebra B V U
   let := siteObjectAlgebra B V R
-  let ψ := globalFunctionsToChart B (Spec (.of V)) hV ⟨X, hX⟩ p
-  let ψl : globalFunctions B (Spec (.of V)) hV X →ₗ[V]
-      Γ((BigFppfOver.toScheme B (Spec (.of V)) hV).obj U, ⊤) :=
+  let ψ := globalFunctionsToChart B (AlgebraicGeometry.Spec (.of V)) hV ⟨X, hX⟩ p
+  let ψl : globalFunctions B (AlgebraicGeometry.Spec (.of V)) hV X →ₗ[V]
+      Γ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of V)) hV).obj U, ⊤) :=
     { toFun := ψ
       map_add' := map_add ψ
       map_smul' := fun a s => by
@@ -71,36 +73,36 @@ morphism is proper, flat and of finite presentation. If the closed fibre `X_k` s
 `k = H⁰(X_k, 𝒪)`, then `A' = H⁰(X_{A'}, 𝒪)` for every flat `V`-algebra `A'` whose spectrum lies
 in the site. -/
 theorem bijective_algebraMap_globalFunctions_relocalizeRestrict_of_dvr
-    (hX : IsAlgebraicSpace B (Spec (.of V)) hV X)
-    (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hV)))) (hf : IsProper B (Spec (.of V)) hV f)
-    (hflat : IsFlat B (Spec (.of V)) hV f) (hfp : IsFinitePresentation B (Spec (.of V)) hV f)
-    (hs : ∀ (hP : B.Contains (Spec (.of (maximalIdeal V).ResidueField)))
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of V)) hV X)
+    (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hV)))) (hf : IsProper B (AlgebraicGeometry.Spec (.of V)) hV f)
+    (hflat : IsFlat B (AlgebraicGeometry.Spec (.of V)) hV f) (hfp : IsFinitePresentation B (AlgebraicGeometry.Spec (.of V)) hV f)
+    (hs : ∀ (hP : B.Contains (AlgebraicGeometry.Spec (.of (maximalIdeal V).ResidueField)))
       (gP : B.obj hP ⟶ B.obj hV),
       B.inclusion.map gP =
-        Spec.map (CommRingCat.ofHom (algebraMap V (maximalIdeal V).ResidueField)) →
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap V (maximalIdeal V).ResidueField)) →
       Function.Bijective (algebraMap (maximalIdeal V).ResidueField (globalFunctions B
-        (Spec (.of (maximalIdeal V).ResidueField)) hP ((OverShriek.relocalizeRestrict gP).obj X))))
+        (AlgebraicGeometry.Spec (.of (maximalIdeal V).ResidueField)) hP ((CategoryTheory.OverShriek.relocalizeRestrict gP).obj X))))
     (A' : Type u) [CommRing A'] [Algebra V A'] [Module.Flat V A']
-    (hA' : B.Contains (Spec (.of A'))) (g : B.obj hA' ⟶ B.obj hV)
-    (hg : B.inclusion.map g = Spec.map (CommRingCat.ofHom (algebraMap V A'))) :
+    (hA' : B.Contains (AlgebraicGeometry.Spec (.of A'))) (g : B.obj hA' ⟶ B.obj hV)
+    (hg : B.inclusion.map g = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap V A'))) :
     Function.Bijective (algebraMap A'
-      (globalFunctions B (Spec (.of A')) hA' ((OverShriek.relocalizeRestrict g).obj X))) := by
+      (globalFunctions B (AlgebraicGeometry.Spec (.of A')) hA' ((CategoryTheory.OverShriek.relocalizeRestrict g).obj X))) := by
   obtain ⟨W, R, p, r₁, r₂, hps, hpe, hR, hW, hRa, hWf, hWp, hRf, hRp⟩ :=
     exists_affine_atlas_flat_finitePresentation B hX f hf.1 hflat hfp
   let := siteObjectAlgebra B V W
   let := siteObjectAlgebra B V R
   have := flat_siteObjectAlgebra B hW hWf
   have := flat_siteObjectAlgebra B hRa hRf
-  have hfin : Module.Finite V (globalFunctions B (Spec (.of V)) hV X) := by
+  have hfin : Module.Finite V (globalFunctions B (AlgebraicGeometry.Spec (.of V)) hV X) := by
     have hf' : f = (isTerminal_yoneda_obj_base B _ hV).from X :=
       (isTerminal_yoneda_obj_base B _ hV).hom_ext _ _
     exact moduleFinite_globalFunctions_of_isProper V ⟨X, hX⟩ (hf' ▸ hf)
   have hker := fg_ker_siteObjectAlgHom B hX p hps hpe r₁ r₂ hR hfin
   let P := maximalIdeal V
-  have hP : B.Contains (Spec (.of P.ResidueField)) :=
+  have hP : B.Contains (AlgebraicGeometry.Spec (.of P.ResidueField)) :=
     BigFppfSite.contains_spec_residueField_atPrime B hV P
   have hk := (bijective_algebraMap_globalFunctions_relocalizeRestrict_iff B X hX p hps hpe r₁ r₂
-    hR hW hRa (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap V P.ResidueField))))
+    hR hW hRa (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap V P.ResidueField))))
     rfl).mp (hs hP _ rfl)
   let : Field (V ⧸ maximalIdeal V) := Ideal.Quotient.field _
   have : Module.Free (V ⧸ maximalIdeal V) P.ResidueField := Module.Free.of_divisionRing _ _
@@ -112,3 +114,4 @@ theorem bijective_algebraMap_globalFunctions_relocalizeRestrict_of_dvr
     hW hRa g hg).mpr (hV'.of_flat (N := A'))
 
 end AlgebraicGeometry.Space
+end Stacks

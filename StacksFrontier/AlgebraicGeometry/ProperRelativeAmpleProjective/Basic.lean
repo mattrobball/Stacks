@@ -99,7 +99,7 @@ finite-type instance are both stated for.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample
 open Stacks.AmpleProjectiveImmersion
 
@@ -122,15 +122,15 @@ The separatedness of `ℙⁿ_B ⟶ B` is read off its properness,
 `Stacks.AmpleProjectiveImmersion.HasImmersionTwistOver` plays no part: only the immersion and
 the clause that it lies over `B` are used. -/
 theorem isProjectiveMorphism_of_isProper_of_hasImmersionTwistOver {A B : Scheme.{u}} (g : A ⟶ B)
-    [IsProper g] {M : A.Modules} (h : HasImmersionTwistOver g M) : IsProjectiveMorphism g := by
+    [IsProper g] {M : A.Modules} (h : HasImmersionTwistOver g M) : AlgebraicGeometry.IsProjectiveMorphism g := by
   obtain ⟨n, i, hi, hover, -⟩ := h
   have := hi
-  have hover' : i ≫ (projectiveSpaceOver n B ↘ B) = g := hover
-  have : IsProper (projectiveSpaceOver n B ↘ B) := isProper_projectiveSpaceOver n B
-  have : UniversallyClosed (i ≫ (projectiveSpaceOver n B ↘ B)) := by
+  have hover' : i ≫ (AlgebraicGeometry.projectiveSpaceOver n B ↘ B) = g := hover
+  have : IsProper (AlgebraicGeometry.projectiveSpaceOver n B ↘ B) := AlgebraicGeometry.isProper_projectiveSpaceOver n B
+  have : UniversallyClosed (i ≫ (AlgebraicGeometry.projectiveSpaceOver n B ↘ B)) := by
     rw [hover']; infer_instance
   have : UniversallyClosed i :=
-    UniversallyClosed.of_comp_of_isSeparated i (projectiveSpaceOver n B ↘ B)
+    UniversallyClosed.of_comp_of_isSeparated i (AlgebraicGeometry.projectiveSpaceOver n B ↘ B)
   have : IsClosedImmersion i :=
     IsClosedImmersion.of_isPreimmersion i i.isClosedMap.isClosed_range
   exact ⟨n, i, inferInstance, hover'⟩
@@ -138,7 +138,7 @@ theorem isProjectiveMorphism_of_isProper_of_hasImmersionTwistOver {A B : Scheme.
 /-- **H-projectivity is invariant under replacing the source by an isomorphic one**: compose the
 closed immersion into `ℙⁿ_B` with the isomorphism. -/
 theorem isProjectiveMorphism_iso_hom_comp {A A' B : Scheme.{u}} (e : A' ≅ A) {g : A ⟶ B}
-    (hg : IsProjectiveMorphism g) : IsProjectiveMorphism (e.hom ≫ g) := by
+    (hg : AlgebraicGeometry.IsProjectiveMorphism g) : AlgebraicGeometry.IsProjectiveMorphism (e.hom ≫ g) := by
   obtain ⟨n, i, hi, hcomp⟩ := hg
   have := hi
   exact ⟨n, e.hom ≫ i, inferInstance, by rw [Category.assoc, hcomp]⟩
@@ -157,13 +157,13 @@ produces an immersion `f⁻¹(V) ⟶ ℙⁿ_V` over `V` and
 makes it a closed immersion. -/
 theorem isLocallyProjectiveMorphism_of_isProper_of_isRelativelyAmple {X S : Scheme.{u}}
     (f : X ⟶ S) [IsProper f] (L : X.Modules) [IsInvertibleModule X L]
-    (hL : Stacks.RelativeAmple.IsRelativelyAmple f L) : IsLocallyProjectiveMorphism f := by
+    (hL : Stacks.RelativeAmple.IsRelativelyAmple f L) : AlgebraicGeometry.IsLocallyProjectiveMorphism f := by
   refine ⟨Scheme.Cover.mkOfCovers S.affineOpens (fun V : S.affineOpens => V.val.toScheme)
     (fun V => V.val.ι) (fun x => ?_), fun V => ?_⟩
   · obtain ⟨W, hW, hxW, -⟩ :=
       exists_isAffineOpen_mem_and_subset (X := S) (x := x) (U := ⊤) (by trivial)
     exact ⟨⟨W, hW⟩, ⟨x, hxW⟩, by simp⟩
-  · change IsProjectiveMorphism (pullback.snd f (V : S.affineOpens).val.ι)
+  · change AlgebraicGeometry.IsProjectiveMorphism (pullback.snd f (V : S.affineOpens).val.ι)
     obtain ⟨d₀, hd₀, hd⟩ :=
       Stacks.VeryAmplePowersUniformDegree.eventually_hasImmersionTwistOver_restrict
         Stacks.VeryAmplePowersUniformDegree.immersionTwistGapUniform f L hL
@@ -181,8 +181,8 @@ This is
 followed by the implication (2) ⟹ (1) of [Stacks, Tag 01WB]. -/
 theorem isLocallyProjective_of_isProper_of_isRelativelyAmple {X S : Scheme.{u}} (f : X ⟶ S)
     [IsProper f] (L : X.Modules) [IsInvertibleModule X L]
-    (hL : Stacks.RelativeAmple.IsRelativelyAmple f L) : IsLocallyProjective f :=
-  isLocallyProjective_of_isLocallyProjectiveMorphism
+    (hL : Stacks.RelativeAmple.IsRelativelyAmple f L) : AlgebraicGeometry.IsLocallyProjective f :=
+  AlgebraicGeometry.isLocallyProjective_of_isLocallyProjectiveMorphism
     (isLocallyProjectiveMorphism_of_isProper_of_isRelativelyAmple f L hL)
 
 /-- **[Stacks, Tag 0B5N].** Let `f : X ⟶ S` be a proper morphism of schemes. If there exists an
@@ -192,7 +192,7 @@ theorem isLocallyProjective_of_isProper_of_exists_isRelativelyAmple {X S : Schem
     (f : X ⟶ S) [IsProper f]
     (hL : ∃ (L : X.Modules) (h : IsInvertibleModule X L),
       letI := h; Stacks.RelativeAmple.IsRelativelyAmple f L) :
-    IsLocallyProjective f := by
+    AlgebraicGeometry.IsLocallyProjective f := by
   obtain ⟨L, h, hample⟩ := hL
   have := h
   exact isLocallyProjective_of_isProper_of_isRelativelyAmple f L hample

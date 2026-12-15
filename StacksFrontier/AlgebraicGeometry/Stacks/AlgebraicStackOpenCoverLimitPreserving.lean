@@ -62,15 +62,17 @@ here). Limit preservation in the sense of Stacks 0CMR, and Stacks 0CMY, are not 
 * [Stacks Project, Tag 0DLN](https://stacks.math.columbia.edu/tag/0DLN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A scheme whose structure 1-morphism is limit preserving on objects is locally of finite
 presentation.** If `(Sch/W)_fppf ⟶ (Sch/S)_fppf` satisfies the condition of Stacks 06CU, then
@@ -87,7 +89,7 @@ theorem locallyOfFinitePresentation_of_isLimitPreservingOnObjects_toTerminalCFG
     (h : BigFppfOver.IsLimitPreservingOnObjects.{u, u, u} B S hS
       (schemeFibredCategory B S hS W) (terminalCFG B S hS)
       (Bicategory.InducedBicategory.mkHom (toTerminalCFG B S hS (schemeFibredCategory B S hS W)))) :
-    LocallyOfFinitePresentation (B.inclusion.map W.hom) := by
+    AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map W.hom) := by
   have hrep := isRepresentableByAlgebraicSpaces_toTerminalCFG B S hS _
     (isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS W)
   have h' := (isLimitPreservingOnObjects_iff_isLocallyOfFinitePresentation B S hS _ _ _ hrep).1 h
@@ -130,8 +132,8 @@ theorem locallyOfFinitePresentation_of_isLimitPreservingOnObjects_toTerminalCFG
     (isRepresentableByAlgebraicSpaces_schemeFibredCategoryMap B S hS g)
     (yoneda.obj W) (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS W)
     (isAlgebraicSpace_yoneda B S hS T)
-    (PresheafOfCategories.sliceElementsEquivalenceOver W)
-    (PresheafOfCategories.sliceElementsEquivalenceOver T)).1 hg
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver T)).1 hg
   change Space.IsLocallyOfFinitePresentation B S hS _ at hy
   rw [representingMap_schemeFibredCategoryMap] at hy
   exact (Space.holdsOnEveryEtaleChart_yoneda_map_iff B S hS
@@ -139,7 +141,7 @@ theorem locallyOfFinitePresentation_of_isLimitPreservingOnObjects_toTerminalCFG
 
 /-- **Two 1-morphisms to `(Sch/S)_fppf` are equal**: a 1-morphism to the final category fibred in
 groupoids is its source's structure functor. -/
-theorem eq_of_terminalCFG {𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+theorem eq_of_terminalCFG {𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (f g : 𝒵 ⟶ terminalCFG B S hS) : f = g := by
   rcases f with ⟨⟨F, hF⟩⟩
   rcases g with ⟨⟨G, hG⟩⟩
@@ -153,14 +155,14 @@ preserving on objects, let `U ⟶ S` be locally of finite presentation, and let
 `c : (Sch/W)_fppf ⟶ 𝒳 ×_{(Sch/S)} (Sch/U)` be smooth. Then `W ⟶ S` is locally of finite
 presentation. -/
 theorem locallyOfFinitePresentation_of_isRelativelySmooth_restrictSquare
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : BigFppfOver.IsLimitPreservingOnObjects.{u, u, u} B S hS 𝒳 (terminalCFG B S hS)
       (Bicategory.InducedBicategory.mkHom (toTerminalCFG B S hS 𝒳)))
-    (U : BigFppfOver B S hS) (hU : LocallyOfFinitePresentation (B.inclusion.map U.hom))
+    (U : BigFppfOver B S hS) (hU : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map U.hom))
     (W : BigFppfOver B S hS)
     (c : schemeFibredCategory B S hS W ⟶ (restrictSquare B S hS 𝒳 U).pt)
     (hc : IsRelativelySmooth B S hS c) :
-    LocallyOfFinitePresentation (B.inclusion.map W.hom) := by
+    AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map W.hom) := by
   let j := schemeFibredCategoryMap B S hS (homTopOver B S hS U)
   have hj : BigFppfOver.IsLimitPreservingOnObjects.{u, u, u} B S hS _ _ j :=
     (isLimitPreservingOnObjects_iff_isLocallyOfFinitePresentation B S hS _ _ j
@@ -196,8 +198,8 @@ An atlas of each restriction is locally of finite presentation over `S`
 hence of finite type, and `AlgebraicGeometry.Stack.isAlgebraicStack_of_restrictSquare_openCover`
 applies. -/
 theorem isAlgebraicStack_of_isAlgebraicStack_restrictSquare_openCover
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    (hstack : 𝒳.val.p.IsStack (BigFppfOver.topology B S hS))
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    (hstack : (CategoryTheory.Functor.IsStack 𝒳.val.p (BigFppfOver.topology B S hS)))
     (hdiag : HasRepresentableDiagonal B S hS 𝒳)
     (hlim : BigFppfOver.IsLimitPreservingOnObjects.{u, u, u} B S hS 𝒳 (terminalCFG B S hS)
       (Bicategory.InducedBicategory.mkHom (toTerminalCFG B S hS 𝒳)))
@@ -206,9 +208,9 @@ theorem isAlgebraicStack_of_isAlgebraicStack_restrictSquare_openCover
     (hcover : ∀ s : S, ∃ i, s ∈ Set.range (B.inclusion.map (U i).hom))
     (halg : ∀ i, IsAlgebraicStack.{u, t} B S hS (restrictSquare B S hS 𝒳 (U i)).pt.val)
     (hsize : ∃ κ : Cardinal.{u}, κ < B.cutoff ∧
-      ∀ (V : BigFppfOver B S hS) (k : Type u) [Field k], V.left.obj = Spec (.of k) →
-        Cardinal.mk k ≤ S.size →
-        Cardinal.lift.{u, u + 1} (Cardinal.mk (Quotient (isIsomorphicSetoid (𝒳.val.p.Fiber V)))) ≤
+      ∀ (V : BigFppfOver B S hS) (k : Type u) [Field k], V.left.obj = AlgebraicGeometry.Spec (.of k) →
+        Cardinal.mk k ≤ (AlgebraicGeometry.Scheme.size S) →
+        Cardinal.lift.{u, u + 1} (Cardinal.mk (_root_.Quotient (isIsomorphicSetoid (𝒳.val.p.Fiber V)))) ≤
           Cardinal.lift.{u + 1, u} κ) :
     IsAlgebraicStack.{u, w} B S hS 𝒳.val := by
   refine isAlgebraicStack_of_restrictSquare_openCover B S hS hstack hdiag U hopen hcover
@@ -241,39 +243,39 @@ transport from `𝒳` to `𝒴` along the equivalence, and algebraicity transpor
 in independent universes. -/
 theorem isAlgebraicStack_of_isAlgebraicStack_restrictSquare_openCover_largeHoms
     {𝒳 : BasedCategory.{v, u + 1} (BigFppfOver B S hS)}
-    (hfib : 𝒳.p.IsFiberedInGroupoids)
-    (hstack : 𝒳.p.IsStack (BigFppfOver.topology B S hS))
-    (hdiag : HasRepresentableDiagonal B S hS (CatFiberedInGroupoids.mk 𝒳 hfib))
+    (hfib : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p))
+    (hstack : (CategoryTheory.Functor.IsStack 𝒳.p (BigFppfOver.topology B S hS)))
+    (hdiag : HasRepresentableDiagonal B S hS (CategoryTheory.CatFiberedInGroupoids.mk 𝒳 hfib))
     (hlim : Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, v} B S hS
-      (CatFiberedInGroupoids.mk 𝒳 hfib))
-    (𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+      (CategoryTheory.CatFiberedInGroupoids.mk 𝒳 hfib))
+    (𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (e : StacksRepresentableCFG.EquivalenceOver 𝒴.val.p 𝒳.p)
     {ι : Type u} (U : ι → BigFppfOver B S hS)
     (hopen : ∀ i, AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (U i).hom))
     (hcover : ∀ s : S, ∃ i, s ∈ Set.range (B.inclusion.map (U i).hom))
     (halg : ∀ i, IsAlgebraicStack.{u, t} B S hS (restrictSquare B S hS 𝒴 (U i)).pt.val)
     (hsize : ∃ κ : Cardinal.{u}, κ < B.cutoff ∧
-      ∀ (V : BigFppfOver B S hS) (k : Type u) [Field k], V.left.obj = Spec (.of k) →
-        Cardinal.mk k ≤ S.size →
-        Cardinal.lift.{u, u + 1} (Cardinal.mk (Quotient (isIsomorphicSetoid (𝒳.p.Fiber V)))) ≤
+      ∀ (V : BigFppfOver B S hS) (k : Type u) [Field k], V.left.obj = AlgebraicGeometry.Spec (.of k) →
+        Cardinal.mk k ≤ (AlgebraicGeometry.Scheme.size S) →
+        Cardinal.lift.{u, u + 1} (Cardinal.mk (_root_.Quotient (isIsomorphicSetoid (𝒳.p.Fiber V)))) ≤
           Cardinal.lift.{u + 1, u} κ) :
     IsAlgebraicStack.{u, w} B S hS 𝒳 := by
   classical
-  let E : BasedCategory.Equivalence 𝒳 𝒴.val := e.symm.toBasedEquivalence
-  have hfibs : 𝒴.val.p.IsFiberedInGroupoids := 𝒴.property
-  have hstack' : 𝒴.val.p.IsStack (BigFppfOver.topology B S hS) :=
-    (BasedCategory.isStack_iff_of_equivalence E (BigFppfOver.topology B S hS)).mp hstack
-  have h₃ : IsRepresentableFromSchemes B S hS (CatFiberedInGroupoids.mk 𝒳 hfib) :=
+  let E : CategoryTheory.BasedCategory.Equivalence 𝒳 𝒴.val := (CategoryTheory.StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence e.symm)
+  have hfibs : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.val.p) := 𝒴.property
+  have hstack' : (CategoryTheory.Functor.IsStack 𝒴.val.p (BigFppfOver.topology B S hS)) :=
+    (CategoryTheory.BasedCategory.isStack_iff_of_equivalence E (BigFppfOver.topology B S hS)).mp hstack
+  have h₃ : IsRepresentableFromSchemes B S hS (CategoryTheory.CatFiberedInGroupoids.mk 𝒳 hfib) :=
     (isAlgebraicSpaceIsomPresheaf_iff_isRepresentableFromSchemes B S hS _).mp
       ((hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS _).mp hdiag)
   have h₃' : IsRepresentableFromSchemes B S hS 𝒴 :=
     isRepresentableFromSchemes_of_equivalenceOver B S hS
-      (𝒳 := CatFiberedInGroupoids.mk 𝒳 hfib) (𝒴 := 𝒴) E h₃
+      (𝒳 := CategoryTheory.CatFiberedInGroupoids.mk 𝒳 hfib) (𝒴 := 𝒴) E h₃
   have hdiag' : HasRepresentableDiagonal B S hS 𝒴 :=
     (hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS 𝒴).mpr
       ((isAlgebraicSpaceIsomPresheaf_iff_isRepresentableFromSchemes B S hS 𝒴).mpr h₃')
   have hlim' : Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u} B S hS 𝒴 :=
-    isLimitPreserving_of_equivalenceOver B S hS 𝒴 (CatFiberedInGroupoids.mk 𝒳 hfib) e hlim
+    isLimitPreserving_of_equivalenceOver B S hS 𝒴 (CategoryTheory.CatFiberedInGroupoids.mk 𝒳 hfib) e hlim
   refine isAlgebraicStack_of_equivalenceOver B S hS e
     (isAlgebraicStack_of_isAlgebraicStack_restrictSquare_openCover B S hS hstack' hdiag'
       (isLimitPreservingOnObjects_toTerminalCFG_of_isLimitPreserving B S hS 𝒴 hlim')
@@ -281,10 +283,10 @@ theorem isAlgebraicStack_of_isAlgebraicStack_restrictSquare_openCover_largeHoms
   obtain ⟨κ, hκ, hbound⟩ := hsize
   refine ⟨κ, hκ, fun V k _ hV hk => (le_trans ?_ (hbound V k hV hk))⟩
   -- the isomorphism classes over `V` of `𝒴` inject into those of `𝒳`
-  let G := Functor.fiberFunctorOfCompEq E.inverse.w V
-  let H := Functor.fiberFunctorOfCompEq E.functor.w V
-  let m : Quotient (isIsomorphicSetoid (𝒴.val.p.Fiber V)) →
-      Quotient (isIsomorphicSetoid (𝒳.p.Fiber V)) :=
+  let G := CategoryTheory.Functor.fiberFunctorOfCompEq E.inverse.w V
+  let H := CategoryTheory.Functor.fiberFunctorOfCompEq E.functor.w V
+  let m : _root_.Quotient (isIsomorphicSetoid (𝒴.val.p.Fiber V)) →
+      _root_.Quotient (isIsomorphicSetoid (𝒳.p.Fiber V)) :=
     Quotient.lift (fun z => Quotient.mk _ (G.obj z)) (fun z₁ z₂ ⟨φ⟩ =>
       Quotient.sound ⟨G.mapIso φ⟩)
   have hm : Function.Injective m := by
@@ -311,3 +313,4 @@ end LargeHoms
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

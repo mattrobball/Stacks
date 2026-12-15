@@ -47,65 +47,68 @@ sub-2-category of Mathlib's `BasedCategory 𝒞` spanned by the categories fibre
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ u₁ u₂
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒮 : Type u₂} [Category.{v₂} 𝒮]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒮 : Type u₂} [CategoryTheory.Category.{v₂} 𝒮]
 
 namespace Functor.IsFiberedInSets
+open scoped _root_.CategoryTheory.Functor
 
 /-- The data of a lift `φ` of `f` in the form used by the unique lifting property. -/
 private theorem domain_eq_and_map_eq (p : 𝒮 ⥤ 𝒞) {V U : 𝒞} (f : V ⟶ U) {x y : 𝒮} (φ : y ⟶ x)
     [p.IsHomLift f φ] (hx : p.obj x = U) :
     ∃ hy : p.obj (⟨y, φ⟩ : Σ y : 𝒮, y ⟶ x).1 = V,
-      p.map (⟨y, φ⟩ : Σ y : 𝒮, y ⟶ x).2 = eqToHom hy ≫ f ≫ eqToHom hx.symm :=
-  ⟨IsHomLift.domain_eq p f φ, IsHomLift.fac' p f φ⟩
+      p.map (⟨y, φ⟩ : Σ y : 𝒮, y ⟶ x).2 = CategoryTheory.eqToHom hy ≫ f ≫ CategoryTheory.eqToHom hx.symm :=
+  ⟨CategoryTheory.IsHomLift.domain_eq p f φ, CategoryTheory.IsHomLift.fac' p f φ⟩
 
 /-- In a category fibred in sets a lift of a morphism of the base is unique together with its
 domain: two morphisms into a fixed object of `𝒮` lying over the same morphism of `𝒞` have equal
 domains, and are equal modulo that equality. -/
-lemma eq_of_isHomLift (p : 𝒮 ⥤ 𝒞) [p.IsFiberedInSets] {V U : 𝒞} (f : V ⟶ U) {x y₁ y₂ : 𝒮}
+lemma eq_of_isHomLift (p : 𝒮 ⥤ 𝒞) [(IsFiberedInSets p)] {V U : 𝒞} (f : V ⟶ U) {x y₁ y₂ : 𝒮}
     (φ₁ : y₁ ⟶ x) (φ₂ : y₂ ⟶ x) [p.IsHomLift f φ₁] [p.IsHomLift f φ₂] :
-    ∃ h : y₁ = y₂, φ₁ = eqToHom h ≫ φ₂ := by
-  have hx : p.obj x = U := IsHomLift.codomain_eq p f φ₁
+    ∃ h : y₁ = y₂, φ₁ = CategoryTheory.eqToHom h ≫ φ₂ := by
+  have hx : p.obj x = U := CategoryTheory.IsHomLift.codomain_eq p f φ₁
   have h₁ := domain_eq_and_map_eq p f φ₁ hx
   have h₂ := domain_eq_and_map_eq p f φ₂ hx
   obtain ⟨rfl, hheq⟩ :=
     Sigma.mk.inj_iff.mp ((IsFiberedInSets.existsUnique_lift f x hx).unique h₁ h₂)
-  exact ⟨rfl, (eq_of_heq hheq).trans (Category.id_comp φ₂).symm⟩
+  exact ⟨rfl, (eq_of_heq hheq).trans (CategoryTheory.Category.id_comp φ₂).symm⟩
 
 /-- The fibre categories of a category fibred in sets are discrete. -/
-instance fiber_isDiscrete (p : 𝒮 ⥤ 𝒞) [p.IsFiberedInSets] (U : 𝒞) : IsDiscrete (p.Fiber U) where
+instance fiber_isDiscrete (p : 𝒮 ⥤ 𝒞) [(IsFiberedInSets p)] (U : 𝒞) : CategoryTheory.IsDiscrete (p.Fiber U) where
   subsingleton a b :=
     ⟨fun φ ψ ↦ by
       obtain ⟨_, hc⟩ :=
-        eq_of_isHomLift p (𝟙 U) (Fiber.fiberInclusion.map φ) (Fiber.fiberInclusion.map ψ)
-      exact Fiber.hom_ext (hc.trans (Category.id_comp _))⟩
+        eq_of_isHomLift p (𝟙 U) (CategoryTheory.Functor.Fiber.fiberInclusion.map φ) (CategoryTheory.Functor.Fiber.fiberInclusion.map ψ)
+      exact CategoryTheory.Functor.Fiber.hom_ext (hc.trans (CategoryTheory.Category.id_comp _))⟩
   eq_of_hom {a b} φ := by
-    obtain ⟨h, _⟩ := eq_of_isHomLift p (𝟙 U) (Fiber.fiberInclusion.map φ)
-      (Fiber.fiberInclusion.map (𝟙 b))
+    obtain ⟨h, _⟩ := eq_of_isHomLift p (𝟙 U) (CategoryTheory.Functor.Fiber.fiberInclusion.map φ)
+      (CategoryTheory.Functor.Fiber.fiberInclusion.map (𝟙 b))
     exact Subtype.ext h
 
 /-- A category fibred in sets is a category fibred in groupoids. -/
-lemma isFiberedInGroupoids (p : 𝒮 ⥤ 𝒞) [p.IsFiberedInSets] : p.IsFiberedInGroupoids where
+lemma isFiberedInGroupoids (p : 𝒮 ⥤ 𝒞) [(IsFiberedInSets p)] : (IsFiberedInGroupoids p) where
   exists_lift {V U} f x hx := by
     obtain ⟨⟨y, φ⟩, ⟨hy, hφ⟩, -⟩ := IsFiberedInSets.existsUnique_lift f x hx
-    exact ⟨y, φ, IsHomLift.of_fac' p f φ hy hx hφ⟩
+    exact ⟨y, φ, CategoryTheory.IsHomLift.of_fac' p f φ hy hx hφ⟩
   unique_lift {x y z} φ ψ f hf := by
     obtain ⟨⟨w, χ⟩, ⟨hw, hχ⟩, -⟩ := IsFiberedInSets.existsUnique_lift f y rfl
-    have hχlift : p.IsHomLift f χ := IsHomLift.of_fac' p f χ hw rfl hχ
+    have hχlift : p.IsHomLift f χ := CategoryTheory.IsHomLift.of_fac' p f χ hw rfl hχ
     have hcomp : p.IsHomLift (p.map ψ) (χ ≫ φ) := by
       rw [← hf]; infer_instance
     obtain ⟨hwz, hc⟩ := eq_of_isHomLift p (p.map ψ) (χ ≫ φ) ψ
-    refine ⟨eqToHom hwz.symm ≫ χ, ⟨?_, ?_⟩, ?_⟩
-    · simp [hχ, eqToHom_map]
-    · rw [Category.assoc, hc]
+    refine ⟨CategoryTheory.eqToHom hwz.symm ≫ χ, ⟨?_, ?_⟩, ?_⟩
+    · simp [hχ, CategoryTheory.eqToHom_map]
+    · rw [CategoryTheory.Category.assoc, hc]
       simp
     · rintro χ' ⟨hχ'map, hχ'comp⟩
-      have h₁ : p.IsHomLift f χ' := IsHomLift.of_fac' p f χ' rfl rfl (by simpa using hχ'map)
-      obtain ⟨_, hc'⟩ := eq_of_isHomLift p f χ' (eqToHom hwz.symm ≫ χ)
-      exact hc'.trans (Category.id_comp _)
+      have h₁ : p.IsHomLift f χ' := CategoryTheory.IsHomLift.of_fac' p f χ' rfl rfl (by simpa using hχ'map)
+      obtain ⟨_, hc'⟩ := eq_of_isHomLift p f χ' (CategoryTheory.eqToHom hwz.symm ≫ χ)
+      exact hc'.trans (CategoryTheory.Category.id_comp _)
 
 end Functor.IsFiberedInSets
 
@@ -117,28 +120,28 @@ when its only morphisms are identities. -/
 @[stacks 0043 "The defining property: `p` is fibred in sets iff it is fibred in groupoids (003T) \
 and every fibre category `p.Fiber U` is discrete."]
 lemma Functor.isFiberedInSets_iff (p : 𝒮 ⥤ 𝒞) :
-    p.IsFiberedInSets ↔ p.IsFiberedInGroupoids ∧ ∀ U : 𝒞, IsDiscrete (p.Fiber U) := by
+    (IsFiberedInSets p) ↔ (IsFiberedInGroupoids p) ∧ ∀ U : 𝒞, CategoryTheory.IsDiscrete (p.Fiber U) := by
   refine ⟨fun h ↦ ⟨IsFiberedInSets.isFiberedInGroupoids p, fun U ↦ inferInstance⟩, ?_⟩
   rintro ⟨hg, hd⟩
   refine ⟨fun {U V} f x hx ↦ ?_⟩
   obtain ⟨y, φ, hφ⟩ := hg.exists_lift f x hx
   refine ⟨⟨y, φ⟩, Functor.IsFiberedInSets.domain_eq_and_map_eq p f φ hx, ?_⟩
   rintro ⟨y', φ'⟩ ⟨hy', hφ'⟩
-  have h₁ : p.IsHomLift f φ' := IsHomLift.of_fac' p f φ' hy' hx hφ'
+  have h₁ : p.IsHomLift f φ' := CategoryTheory.IsHomLift.of_fac' p f φ' hy' hx hφ'
   obtain ⟨χ, ⟨hχmap, hχcomp⟩, -⟩ :=
-    hg.unique_lift φ φ' (eqToHom (hy'.trans (IsHomLift.domain_eq p f φ).symm)) (by
-      rw [IsHomLift.fac' p f φ, IsHomLift.fac' p f φ']
+    hg.unique_lift φ φ' (CategoryTheory.eqToHom (hy'.trans (CategoryTheory.IsHomLift.domain_eq p f φ).symm)) (by
+      rw [CategoryTheory.IsHomLift.fac' p f φ, CategoryTheory.IsHomLift.fac' p f φ']
       simp)
-  have hχlift : p.IsHomLift (𝟙 V) χ := IsHomLift.of_fac' p (𝟙 V) χ hy'
-    (IsHomLift.domain_eq p f φ) (by rw [hχmap]; simp)
+  have hχlift : p.IsHomLift (𝟙 V) χ := CategoryTheory.IsHomLift.of_fac' p (𝟙 V) χ hy'
+    (CategoryTheory.IsHomLift.domain_eq p f φ) (by rw [hχmap]; simp)
   have := hd V
   have h : y' = y :=
-    congrArg (fun z : p.Fiber V ↦ z.val) (IsDiscrete.eq_of_hom (Fiber.homMk p V χ))
+    congrArg (fun z : p.Fiber V ↦ z.val) (CategoryTheory.IsDiscrete.eq_of_hom (CategoryTheory.Functor.Fiber.homMk p V χ))
   subst h
   have hχid : χ = 𝟙 y' :=
-    congrArg Fiber.fiberInclusion.map
-      (Subsingleton.elim (Fiber.homMk p V χ) (𝟙 (Fiber.mk (p := p) (S := V) hy')))
-  rw [← hχcomp, hχid, Category.id_comp]
+    congrArg CategoryTheory.Functor.Fiber.fiberInclusion.map
+      (Subsingleton.elim (CategoryTheory.Functor.Fiber.homMk p V χ) (𝟙 (CategoryTheory.Functor.Fiber.mk (p := p) (S := V) hy')))
+  rw [← hχcomp, hχid, CategoryTheory.Category.id_comp]
 
 -- `checkUnivs` reads only the type: the value uses `v₂` and `u₂` separately (its objects
 -- are categories `BasedCategory.{v₂, u₂} 𝒞`), as for Mathlib's `Cat`.
@@ -152,24 +155,24 @@ Explicitly:
 3. its 2-morphisms `t : G ⟶ H` are the morphisms of functors with `p'(t_x) = 𝟙 (p x)` for every
    object `x` of `𝒮`. -/
 @[stacks 04S8]
-abbrev CatFiberedInSets (𝒞 : Type u₁) [Category.{v₁} 𝒞] :=
-  Bicategory.InducedBicategory (BasedCategory.{v₂, u₂} 𝒞)
-    (Subtype.val (p := fun 𝒳 : BasedCategory.{v₂, u₂} 𝒞 ↦ 𝒳.p.IsFiberedInSets))
+abbrev CatFiberedInSets (𝒞 : Type u₁) [CategoryTheory.Category.{v₁} 𝒞] :=
+  CategoryTheory.Bicategory.InducedBicategory (CategoryTheory.BasedCategory.{v₂, u₂} 𝒞)
+    (Subtype.val (p := fun 𝒳 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒞 ↦ (Functor.IsFiberedInSets 𝒳.p)))
 
 namespace CatFiberedInSets
 
-open CatFiberedInGroupoids
+open _root_.Stacks.CategoryTheory.CatFiberedInGroupoids
   (homEquivBasedFunctor homFunctor homFunctor_comp_p homEquivBasedNatTrans map_app)
 
 /-- A category over `𝒞` whose structure functor is fibred in sets, viewed as an object of the
 2-category of categories fibred in sets over `𝒞`. -/
-abbrev mk (𝒳 : BasedCategory.{v₂, u₂} 𝒞) (h : 𝒳.p.IsFiberedInSets) :
+abbrev mk (𝒳 : CategoryTheory.BasedCategory.{v₂, u₂} 𝒞) (h : (Functor.IsFiberedInSets 𝒳.p)) :
     CatFiberedInSets.{v₁, v₂, u₁, u₂} 𝒞 :=
   ⟨𝒳, h⟩
 
 /-- The structure functor of an object of the 2-category of categories fibred in sets over `𝒞` is
 fibred in sets. -/
-instance isFiberedInSets (𝒳 : CatFiberedInSets.{v₁, v₂, u₁, u₂} 𝒞) : 𝒳.val.p.IsFiberedInSets :=
+instance isFiberedInSets (𝒳 : CatFiberedInSets.{v₁, v₂, u₁, u₂} 𝒞) : (Functor.IsFiberedInSets 𝒳.val.p) :=
   𝒳.property
 
 
@@ -192,11 +195,12 @@ def inclusion : CatFiberedInSets.{v₁, v₂, u₁, u₂} 𝒞 ⥤ CatFiberedInG
 fibred in groupoids is bijective on 2-morphisms. -/
 def inclusionTwoHomEquiv {𝒳 𝒴 : CatFiberedInSets.{v₁, v₂, u₁, u₂} 𝒞} (G H : 𝒳 ⟶ 𝒴) :
     (G ⟶ H) ≃ (inclusion.map G ⟶ inclusion.map H) where
-  toFun t := Bicategory.InducedBicategory.Hom₂.mk t.hom
-  invFun t := Bicategory.InducedBicategory.Hom₂.mk t.hom
+  toFun t := CategoryTheory.Bicategory.InducedBicategory.Hom₂.mk t.hom
+  invFun t := CategoryTheory.Bicategory.InducedBicategory.Hom₂.mk t.hom
   left_inv _ := rfl
   right_inv _ := rfl
 
 end CatFiberedInSets
 
 end CategoryTheory
+end Stacks

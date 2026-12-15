@@ -91,9 +91,11 @@ scheme, so reducedness cannot be asked of it.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Polynomial
+namespace Stacks
+open _root_.CategoryTheory Limits _root_.Polynomial
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -103,7 +105,7 @@ variable {R : Type u} [CommRing R]
 
 /-- The ideal `((t - a)²)` of `R[t]`, cutting out the double point at `a` on the affine
 line. -/
-def doublePointIdeal (a : R) : Ideal R[X] := Ideal.span {(X - C a) ^ 2}
+def doublePointIdeal (a : R) : Ideal R[X] := Ideal.span {(Polynomial.X - C a) ^ 2}
 
 /-- The ring `R[t]/(t - a)²` of functions on the double point at `a`. -/
 abbrev DoublePoint (a : R) : Type u := R[X] ⧸ doublePointIdeal a
@@ -141,7 +143,7 @@ theorem mem_gluingSubring_iff {fg : R[X] × R[X]} :
     fg ∈ gluingSubring pts ↔ ∀ i, doublePointMk (pts i) fg.1 = doublePointMk (pts i) fg.2 := by
   constructor
   · intro h i; exact congrFun h i
-  · intro h; exact funext h
+  · intro h; exact _root_.funext h
 
 theorem diag_mem_gluingSubring (f : R[X]) : (f, f) ∈ gluingSubring pts :=
   (mem_gluingSubring_iff pts).2 fun _ ↦ rfl
@@ -168,13 +170,13 @@ variable (k : Type u) [Field k] (pts : Fin 3 → k)
 /-- The ideals `((t - aᵢ)²)` of distinct points are pairwise coprime: `(t - aᵢ)` and
 `(t - aⱼ)` differ by the unit `aⱼ - aᵢ`. -/
 theorem pairwise_isCoprime_doublePointIdeal (hpts : Function.Injective pts) :
-    Pairwise (Function.onFun IsCoprime fun i ↦ doublePointIdeal (pts i)) := by
+    _root_.Pairwise (Function.onFun IsCoprime fun i ↦ doublePointIdeal (pts i)) := by
   intro i j hij
   have hne : pts j - pts i ≠ 0 := sub_ne_zero.2 fun h ↦ hij (hpts h).symm
   refine Ideal.isCoprime_span_singleton_iff _ _ |>.2 (IsCoprime.pow ?_)
   refine ⟨C (pts j - pts i)⁻¹, -C (pts j - pts i)⁻¹, ?_⟩
-  have : (C (pts j - pts i)⁻¹ : k[X]) * (X - C (pts i)) +
-      -C (pts j - pts i)⁻¹ * (X - C (pts j)) = C ((pts j - pts i)⁻¹ * (pts j - pts i)) := by
+  have : (C (pts j - pts i)⁻¹ : k[X]) * (Polynomial.X - C (pts i)) +
+      -C (pts j - pts i)⁻¹ * (Polynomial.X - C (pts j)) = C ((pts j - pts i)⁻¹ * (pts j - pts i)) := by
     rw [map_mul, map_sub]; ring
   rw [this, inv_mul_cancel₀ hne, map_one]
 
@@ -197,11 +199,11 @@ instance module_finite_doublePoints : Module.Finite k (DoublePoints pts) := by
 
 /-- The scheme `T` of the three double points `a₀, a₁, a₂`, the disjoint union of the three
 spectra `Spec(k[t]/(t - aᵢ)²)`. -/
-abbrev doublePointsScheme : Scheme.{u} := Spec (.of (DoublePoints pts))
+abbrev doublePointsScheme : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of (DoublePoints pts))
 
 /-- The map `T ⟶ A¹_k` of the three double points into the affine line. -/
-def doublePointsToAffineLine : doublePointsScheme k pts ⟶ Spec (.of k[X]) :=
-  Spec.map (CommRingCat.ofHom (doublePointsMk pts))
+def doublePointsToAffineLine : doublePointsScheme k pts ⟶ AlgebraicGeometry.Spec (.of k[X]) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (doublePointsMk pts))
 
 /-- The map `T ⟶ P¹_k` of the three double points into the projective line, through the
 affine chart. -/
@@ -209,24 +211,24 @@ def doublePointsToProjectiveLine : doublePointsScheme k pts ⟶ projectiveLine k
   doublePointsToAffineLine k pts ≫ projectiveLineXChart k
 
 theorem isClosedImmersion_doublePointsToAffineLine (hpts : Function.Injective pts) :
-    IsClosedImmersion (doublePointsToAffineLine k pts) :=
-  IsClosedImmersion.spec_of_surjective _ (doublePointsMk_surjective k pts hpts)
+    AlgebraicGeometry.IsClosedImmersion (doublePointsToAffineLine k pts) :=
+  AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ (doublePointsMk_surjective k pts hpts)
 
 theorem isPreimmersion_doublePointsToProjectiveLine (hpts : Function.Injective pts) :
-    IsPreimmersion (doublePointsToProjectiveLine k pts) := by
+    AlgebraicGeometry.IsPreimmersion (doublePointsToProjectiveLine k pts) := by
   have := isClosedImmersion_doublePointsToAffineLine k pts hpts
-  exact IsPreimmersion.comp _ _
+  exact AlgebraicGeometry.IsPreimmersion.comp _ _
 
 /-- The three double points are finite over `k` through the projective line. -/
 theorem isFinite_doublePointsToProjectiveLine_comp :
-    IsFinite (doublePointsToProjectiveLine k pts ≫ (projectiveLine k ↘ Spec (.of k))) := by
-  have hcomp : doublePointsToProjectiveLine k pts ≫ (projectiveLine k ↘ Spec (.of k)) =
-      Spec.map (CommRingCat.ofHom ((doublePointsMk pts).comp (C : k →+* k[X]))) := by
+    AlgebraicGeometry.IsFinite (doublePointsToProjectiveLine k pts ≫ (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k))) := by
+  have hcomp : doublePointsToProjectiveLine k pts ≫ (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((doublePointsMk pts).comp (C : k →+* k[X]))) := by
     rw [doublePointsToProjectiveLine, Category.assoc,
       projectiveLineXChart_comp_structureMorphism, doublePointsToAffineLine,
-      ← Spec.map_comp]
+      ← AlgebraicGeometry.Spec.map_comp]
     rfl
-  rw [hcomp, IsFinite.SpecMap_iff]
+  rw [hcomp, AlgebraicGeometry.IsFinite.SpecMap_iff]
   change RingHom.Finite ((doublePointsMk pts).comp (C : k →+* k[X]))
   rw [show (doublePointsMk pts).comp (C : k →+* k[X]) = algebraMap k (DoublePoints pts) from rfl,
     RingHom.finite_algebraMap]
@@ -236,17 +238,17 @@ theorem isFinite_doublePointsToProjectiveLine_comp :
 points `Spec(k[t]/(t - aᵢ)²)` form a closed subscheme of `P¹_k`. -/
 @[stacks 0DSU "the three double points form a closed subscheme of the projective line"]
 theorem isClosedImmersion_doublePointsToProjectiveLine (hpts : Function.Injective pts) :
-    IsClosedImmersion (doublePointsToProjectiveLine k pts) := by
+    AlgebraicGeometry.IsClosedImmersion (doublePointsToProjectiveLine k pts) := by
   have := isPreimmersion_doublePointsToProjectiveLine k pts hpts
-  have : IsFinite (doublePointsToProjectiveLine k pts) :=
+  have : AlgebraicGeometry.IsFinite (doublePointsToProjectiveLine k pts) :=
     have := isFinite_doublePointsToProjectiveLine_comp k pts
-    IsFinite.of_comp _ (projectiveLine k ↘ Spec (.of k))
-  rw [IsClosedImmersion.iff_isFinite_and_mono]
+    AlgebraicGeometry.IsFinite.of_comp _ (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k))
+  rw [AlgebraicGeometry.IsClosedImmersion.iff_isFinite_and_mono]
   exact ⟨inferInstance, inferInstance⟩
 
 /-- The affine scheme `Spec(O)` of the equalizer `O` of the two reduction maps
 `k[t] × k[t] ⇉ ∏ᵢ k[t]/(t - aᵢ)²`. -/
-abbrev gluingScheme : Scheme.{u} := Spec (.of (gluingSubring pts))
+abbrev gluingScheme : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of (gluingSubring pts))
 
 /-- **Stacks 0DSU.** Gluing two copies of `A¹_k` along the three double points gives the
 spectrum of the equalizer of the two reduction maps `k[t] × k[t] ⇉ ∏ᵢ k[t]/(t - aᵢ)²`: the
@@ -255,8 +257,8 @@ order at the three points. -/
 @[stacks 0DSU "the two affine lines glue to the spectrum of the equalizer of the two reductions"]
 theorem isPushout_gluingScheme (hpts : Function.Injective pts) :
     IsPushout (doublePointsToAffineLine k pts) (doublePointsToAffineLine k pts)
-      (Spec.map (CommRingCat.ofHom (gluingSubringSnd pts)))
-      (Spec.map (CommRingCat.ofHom (gluingSubringFst pts))) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (gluingSubringSnd pts)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (gluingSubringFst pts))) :=
   Stacks.Pushout.isPushout_spec_map_of_isPullback_of_surjective _ _ _ _
     (Stacks.Pushout.isPullback_ofHom_pullback (doublePointsMk pts) (doublePointsMk pts))
     (doublePointsMk_surjective k pts hpts)
@@ -267,7 +269,7 @@ variable (hpts : Function.Injective pts)
 subscheme of the three double points `Spec(k[t]/(t - aᵢ)²)`, that is, the pushout of
 `T ⟶ P¹_k` with itself. -/
 @[stacks 0DSU "the curve obtained by gluing two projective lines along three double points"]
-def gluedCurve : Scheme.{u} :=
+def gluedCurve : AlgebraicGeometry.Scheme.{u} :=
   haveI := isClosedImmersion_doublePointsToProjectiveLine k pts hpts
   pushout (doublePointsToProjectiveLine k pts) (doublePointsToProjectiveLine k pts)
 
@@ -292,32 +294,32 @@ theorem isPushout_gluedCurve :
 
 /-- Both copies of `P¹_k` are closed subschemes of the glued curve. -/
 theorem isClosedImmersion_gluedCurveInl :
-    IsClosedImmersion (gluedCurveInl k pts hpts) :=
+    AlgebraicGeometry.IsClosedImmersion (gluedCurveInl k pts hpts) :=
   haveI := isClosedImmersion_doublePointsToProjectiveLine k pts hpts
   pushout_inl_isClosedImmersion _ _
 
 theorem isClosedImmersion_gluedCurveInr :
-    IsClosedImmersion (gluedCurveInr k pts hpts) :=
+    AlgebraicGeometry.IsClosedImmersion (gluedCurveInr k pts hpts) :=
   haveI := isClosedImmersion_doublePointsToProjectiveLine k pts hpts
   pushout_inr_isClosedImmersion _ _
 
 /-- The structure morphism of the glued curve over `k`, obtained from the structure morphisms
 of the two copies of `P¹_k`. -/
-def gluedCurveToBase : gluedCurve k pts hpts ⟶ Spec (.of k) :=
+def gluedCurveToBase : gluedCurve k pts hpts ⟶ AlgebraicGeometry.Spec (.of k) :=
   haveI := isClosedImmersion_doublePointsToProjectiveLine k pts hpts
-  pushout.desc (projectiveLine k ↘ Spec (.of k)) (projectiveLine k ↘ Spec (.of k)) rfl
+  pushout.desc (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) rfl
 
 @[simp]
 theorem gluedCurveInl_comp_toBase :
     gluedCurveInl k pts hpts ≫ gluedCurveToBase k pts hpts =
-      projectiveLine k ↘ Spec (.of k) :=
+      projectiveLine k ↘ AlgebraicGeometry.Spec (.of k) :=
   haveI := isClosedImmersion_doublePointsToProjectiveLine k pts hpts
   pushout.inl_desc _ _ _
 
 @[simp]
 theorem gluedCurveInr_comp_toBase :
     gluedCurveInr k pts hpts ≫ gluedCurveToBase k pts hpts =
-      projectiveLine k ↘ Spec (.of k) :=
+      projectiveLine k ↘ AlgebraicGeometry.Spec (.of k) :=
   haveI := isClosedImmersion_doublePointsToProjectiveLine k pts hpts
   pushout.inr_desc _ _ _
 
@@ -328,10 +330,10 @@ section Translate
 variable {R : Type u} [CommRing R]
 
 /-- The substitution `t ↦ t + c` on `R[t]`. -/
-def translate (c : R) : R[X] →ₐ[R] R[X] := aeval (X + C c)
+def translate (c : R) : R[X] →ₐ[R] R[X] := aeval (Polynomial.X + C c)
 
 @[simp]
-theorem translate_X (c : R) : translate c X = X + C c := by simp [translate]
+theorem translate_X (c : R) : translate c Polynomial.X = Polynomial.X + C c := by simp [translate]
 
 @[simp]
 theorem translate_C (c a : R) : translate c (C a) = C a := by simp [translate]
@@ -354,10 +356,10 @@ theorem translate_translate {c : R} (hc : c + c = 0) (f : R[X]) :
 /-- Over a ring in which `2 = 0`, a translation by a square-zero element fixes the square
 `(t - a)²`: expanding gives `(t - a)² + 2c(t - a) + c²`, and the last two terms vanish. -/
 theorem translate_sq_X_sub_C {c : R} (h2 : (2 : R) = 0) (hc : c * c = 0) (a : R) :
-    translate c ((X - C a) ^ 2) = (X - C a) ^ 2 := by
+    translate c ((Polynomial.X - C a) ^ 2) = (Polynomial.X - C a) ^ 2 := by
   have h2' : (2 : R[X]) = 0 := by
     rw [show (2 : R[X]) = C (2 : R) from (map_ofNat C 2).symm, h2, map_zero]
-  have hu : translate c (X - C a) = (X - C a) + C c := by
+  have hu : translate c (Polynomial.X - C a) = (Polynomial.X - C a) + C c := by
     rw [map_sub, translate_X, translate_C]; ring
   have hcc : (C c : R[X]) ^ 2 = 0 := by rw [← C_pow, sq, hc, map_zero]
   rw [map_pow, hu, add_sq, hcc, h2']
@@ -412,7 +414,7 @@ theorem gluingSubringTranslate_ne_one {c : R} (h2 : (2 : R) = 0) (hc : c * c = 0
     (hc0 : c ≠ 0) : gluingSubringTranslate pts h2 hc ≠ RingEquiv.refl _ := by
   intro h
   have hx := congrArg (fun e : gluingSubring pts ≃+* gluingSubring pts ↦
-    ((e ⟨(X, X), diag_mem_gluingSubring pts X⟩ : gluingSubring pts) : R[X] × R[X])) h
+    ((e ⟨(Polynomial.X, Polynomial.X), diag_mem_gluingSubring pts Polynomial.X⟩ : gluingSubring pts) : R[X] × R[X])) h
   rw [gluingSubringTranslate_apply_coe] at hx
   exact hc0 (by simpa using hx)
 
@@ -475,3 +477,4 @@ theorem map_fst_epsTranslate (x : gluingSubring pts) :
 end DualNumbers
 
 end AlgebraicGeometry
+end Stacks

@@ -71,6 +71,7 @@ affine case, as the module documentation of
 * [Stacks Project, Tag 08GP](https://stacks.math.columbia.edu/tag/08GP)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePullback
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -78,9 +79,10 @@ attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_etaleMo
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe v u
 
@@ -93,8 +95,8 @@ attribute [local instance] etaleModulePullback_additive preservesFiniteLimits_et
 
 namespace DescentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
   {D : DescentSituation B S hS hZ I} {U : AlgebraicSpaces B S hS}
 
 /-- **The predicate of the dévissage of Stacks 09RI at an étale `u : U ⟶ X₀`, from the colimit
@@ -112,7 +114,7 @@ theorem extendRestrictIsColim_of_baseChangeSystem (E₀ K₀ : derivedModules B 
       ((smallEtaleDerivedModulePullback B S hS u).obj K₀)) :
     D.ExtendRestrictIsColim E₀ K₀ u hu := by
   intro n
-  refine PullbackData.LimitSystem.IsColim.of_iso_fst
+  refine CategoryTheory.PullbackData.LimitSystem.IsColim.of_iso_fst
     (smallEtaleDerivedPullbackData_isCoherent B S hS)
     ((((etaleModuleLowerShriek B S hS u hu).mapDerivedCategory.commShiftIso n).app
         ((etaleModulePullback.{u, u} B S hS u hu).mapDerivedCategory.obj E₀)) ≪≫
@@ -162,3 +164,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

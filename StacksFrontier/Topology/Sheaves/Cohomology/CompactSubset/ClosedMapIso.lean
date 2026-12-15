@@ -52,8 +52,8 @@ abbrev freeNhdsMap {U V : (OpenNhdsSet Z)ᵒᵖ} (a : U ⟶ V) :
 
 section Diagram
 
-variable [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
-  (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})
+variable [HasExt.{u} (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
+  (F : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})
 
 /-- The restriction maps of the neighbourhood-cohomology diagram are precomposition with the
 induced map of free abelian sheaves. -/
@@ -125,15 +125,15 @@ private theorem mk₀_comp_comp_assoc {C : Type*} [Category C] [Abelian C] {A B 
 
 section DimensionShift
 
-variable [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
-  [HasExt.{u} (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{u})]
+variable [HasExt.{u} (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
+  [HasExt.{u} (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{u})]
   (hZ : IsCompact Z)
   (hSep : ∀ x ∈ Z, ∀ y ∈ Z, x ≠ y →
     ∃ A B : Set X, IsOpen A ∧ IsOpen B ∧ x ∈ A ∧ y ∈ B ∧ Disjoint A B)
   (p : ℕ)
-  (ih : ∀ G : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u},
+  (ih : ∀ G : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u},
     Function.Bijective (cohomologyOfClosedMap Z G p))
-  (S : ShortComplex (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}))
+  (S : ShortComplex (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}))
   (hS : S.ShortExact) (hinj : Injective S.X₂)
 
 include hZ hSep ih hS hinj in
@@ -207,8 +207,8 @@ end DimensionShift
 
 section Induction
 
-variable [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
-  [HasExt.{u} (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{u})]
+variable [HasExt.{u} (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
+  [HasExt.{u} (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{u})]
   (hZ : IsCompact Z)
   (hSep : ∀ x ∈ Z, ∀ y ∈ Z, x ≠ y →
     ∃ A B : Set X, IsOpen A ∧ IsOpen B ∧ x ∈ A ∧ y ∈ B ∧ Disjoint A B)
@@ -219,7 +219,7 @@ neighbourhoods in `X`, the comparison map from the colimit of the cohomology of 
 `F` over the open neighbourhoods of `Z` to the cohomology of `F|_Z` is bijective in every
 degree. -/
 theorem bijective_cohomologyOfClosedMap (p : ℕ) :
-    ∀ F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u},
+    ∀ F : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u},
       Function.Bijective (cohomologyOfClosedMap Z F p) := by
   induction p with
   | zero =>
@@ -229,7 +229,7 @@ theorem bijective_cohomologyOfClosedMap (p : ℕ) :
   | succ p ih =>
     intro F
     obtain ⟨S, hS, hinjF, rfl⟩ :
-        ∃ (S : ShortComplex (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}))
+        ∃ (S : ShortComplex (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}))
           (_ : S.ShortExact) (_ : Injective S.X₂), S.X₁ = F :=
       ⟨ShortComplex.mk (Injective.ι F) (cokernel.π (Injective.ι F))
           (cokernel.condition (Injective.ι F)),
@@ -245,7 +245,7 @@ colimit of the cohomology of an abelian sheaf `F` over the open neighbourhoods o
 cohomology of the restriction of `F` to `Z` is an isomorphism in every degree. -/
 @[stacks 09V3, sga "4 Vbis 4.1.3"]
 theorem isIso_cohomologyOfClosedMap
-    (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) (p : ℕ) :
+    (F : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) (p : ℕ) :
     IsIso (cohomologyOfClosedMap Z F p) := by
   suffices IsIso ((CategoryTheory.forget AddCommGrpCat.{u}).map
       (cohomologyOfClosedMap Z F p)) from

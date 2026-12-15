@@ -28,17 +28,19 @@ Results about the objects of
 imports beyond those of that module.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveEquivalence
 open Stacks.AlgebraicGeometry.ReflexiveModules
 open Stacks.RelativeDifferentialStalkMap
-open scoped KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A linear map from the generic stalk of `f_*Ω^{t+1}_{Y/S}` to the generic stalk of
 `Ω^{t+1}_{X/S}` which, at every point of codimension one, carries the image of the source stalk
@@ -46,12 +48,12 @@ into the image of the target stalk extends to a map of `𝒪_X`-modules
 `f_*Ω^{t+1}_{Y/S} ⟶ (Ω^{t+1}_{X/S})^∨∨` in exactly one way.  Existence is the criterion of
 [Stacks, Tag 0AY7]; uniqueness holds because the reflexive hull is torsion free. -/
 theorem existsUnique_lift_toReflexiveHull_relativeDifferentialForms_unconditional
-    {S X Y : Scheme.{u}} (p : X ⟶ S) (f : Y ⟶ X) (t : ℕ)
-    [IsIntegral X] [IsLocallyNoetherian X]
-    [IsNormal X] [IsFinite f]
-    [(Scheme.Hom.relativeDifferentialForms p ((t + 1 : ℕ) : ℤ)).IsCoherent]
-    [(Scheme.Hom.relativeDifferentialForms (f ≫ p) ((t + 1 : ℕ) : ℤ)).IsCoherent]
-    (T : (((Scheme.Modules.pushforward f).obj
+    {S X Y : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ S) (f : Y ⟶ X) (t : ℕ)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
+    [IsNormal X] [AlgebraicGeometry.IsFinite f]
+    [(Root.SheafOfModules.IsCoherent (Scheme.Hom.relativeDifferentialForms p ((t + 1 : ℕ) : ℤ)))]
+    [(Root.SheafOfModules.IsCoherent (Scheme.Hom.relativeDifferentialForms (f ≫ p) ((t + 1 : ℕ) : ℤ)))]
+    (T : (((AlgebraicGeometry.Scheme.Modules.pushforward f).obj
           (Scheme.Hom.relativeDifferentialForms (f ≫ p) ((t + 1 : ℕ) : ℤ))).presheaf.stalk
             (genericPoint X)) →ₗ[X.functionField]
         ((Scheme.Hom.relativeDifferentialForms p ((t + 1 : ℕ) : ℤ)).presheaf.stalk
@@ -59,18 +61,18 @@ theorem existsUnique_lift_toReflexiveHull_relativeDifferentialForms_unconditiona
     (hT : ∀ x : X, ringKrullDim (X.presheaf.stalk x) = 1 →
       let h : genericPoint X ⤳ x := (genericPoint_spec X).specializes trivial
       Set.MapsTo T
-        (Set.range (((Scheme.Modules.pushforward f).obj
+        (Set.range (((AlgebraicGeometry.Scheme.Modules.pushforward f).obj
           (Scheme.Hom.relativeDifferentialForms (f ≫ p)
             ((t + 1 : ℕ) : ℤ))).presheaf.stalkSpecializes h))
         (Set.range ((Scheme.Hom.relativeDifferentialForms p
           ((t + 1 : ℕ) : ℤ)).presheaf.stalkSpecializes h))) :
-    ∃! Tr : (Scheme.Modules.pushforward f).obj
+    ∃! Tr : (AlgebraicGeometry.Scheme.Modules.pushforward f).obj
           (Scheme.Hom.relativeDifferentialForms (f ≫ p) ((t + 1 : ℕ) : ℤ)) ⟶
         reflexiveHull (Scheme.Hom.relativeDifferentialForms p ((t + 1 : ℕ) : ℤ)),
       ∀ m, ((TopCat.Presheaf.stalkFunctor Ab (genericPoint X)).map
-          (Scheme.Modules.Hom.mapPresheaf (X := X) Tr)) m =
+          (AlgebraicGeometry.Scheme.Modules.Hom.mapPresheaf (X := X) Tr)) m =
         ((TopCat.Presheaf.stalkFunctor Ab (genericPoint X)).map
-          (Scheme.Modules.Hom.mapPresheaf (X := X)
+          (AlgebraicGeometry.Scheme.Modules.Hom.mapPresheaf (X := X)
             (toReflexiveHull (Scheme.Hom.relativeDifferentialForms p
               ((t + 1 : ℕ) : ℤ))).val)) (T m) :=
   existsUnique_lift_toReflexiveHull_of_codimension_one X _ _ T hT
@@ -81,7 +83,7 @@ section FormsStalkSpecialization
 
 open Stacks.ModuleStalkSpecialization
 
-variable {S X : Scheme.{u}}
+variable {S X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **`AlgebraicGeometry.formsStalkEquiv` restated in the spelling the comparison maps along a
 specialization are stated in.**  This is `AlgebraicGeometry.formsStalkEquiv`, as a linear
@@ -112,13 +114,13 @@ theorem formsStalkEquivₗ_apply (q : X ⟶ S) (n : ℕ) (x : X)
 /-- **`AlgebraicGeometry.genericFormsStalkEquiv` is inverse to
 `AlgebraicGeometry.formsStalkEquivₗ` at the generic point.**  Both are
 `AlgebraicGeometry.formsStalkEquiv` there, read over the two spellings of the scalar ring. -/
-theorem formsStalkEquivₗ_genericFormsStalkEquiv (q : X ⟶ S) [IsIntegral X] (n : ℕ) :
+theorem formsStalkEquivₗ_genericFormsStalkEquiv (q : X ⟶ S) [AlgebraicGeometry.IsIntegral X] (n : ℕ) :
     letI := Classical.decEq (OrderDual (TopologicalSpace.OpenNhds (genericPoint X)))
     ∀ ξ, formsStalkEquivₗ q n (genericPoint X) (genericFormsStalkEquiv q n ξ) = ξ :=
   fun ξ => (formsStalkEquiv q n (genericPoint X)).apply_symm_apply ξ
 
 /-- `AlgebraicGeometry.formsStalkEquivₗ_genericFormsStalkEquiv` the other way round. -/
-theorem genericFormsStalkEquiv_formsStalkEquivₗ (q : X ⟶ S) [IsIntegral X] (n : ℕ) :
+theorem genericFormsStalkEquiv_formsStalkEquivₗ (q : X ⟶ S) [AlgebraicGeometry.IsIntegral X] (n : ℕ) :
     letI := Classical.decEq (OrderDual (TopologicalSpace.OpenNhds (genericPoint X)))
     ∀ v, genericFormsStalkEquiv q n (formsStalkEquivₗ q n (genericPoint X) v) = v :=
   fun v => (formsStalkEquiv q n (genericPoint X)).symm_apply_apply v
@@ -326,8 +328,8 @@ end FormsStalkSpecialization
 generic point of the source.**  The fibre of a finite morphism is a discrete subspace, and the
 generic point of the source specializes to every point of the source, so a second point of the
 fibre would be a proper specialization inside a discrete space. -/
-theorem preimage_genericPoint_of_isFinite {X Y : Scheme.{u}} (f : Y ⟶ X)
-    [IrreducibleSpace X] [IrreducibleSpace Y] [IsFinite f] [IsDominant f] :
+theorem preimage_genericPoint_of_isFinite {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    [IrreducibleSpace X] [IrreducibleSpace Y] [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.IsDominant f] :
     f ⁻¹' {genericPoint X} = {genericPoint Y} := by
   have hmem : genericPoint Y ∈ f ⁻¹' {genericPoint X} := map_genericPoint_of_isDominant f
   refine Set.eq_singleton_iff_unique_mem.mpr ⟨hmem, fun y hy => ?_⟩
@@ -340,8 +342,8 @@ theorem preimage_genericPoint_of_isFinite {X Y : Scheme.{u}} (f : Y ⟶ X)
 /-- The image of the generic point of the source of a dominant morphism of irreducible schemes,
 read as a generalization of the generic point of the target: the equality
 `AlgebraicGeometry.map_genericPoint_of_isDominant` as a specialization. -/
-theorem specializes_genericPoint_map {X Y : Scheme.{u}} (f : Y ⟶ X)
-    [IrreducibleSpace X] [IrreducibleSpace Y] [IsDominant f] :
+theorem specializes_genericPoint_map {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    [IrreducibleSpace X] [IrreducibleSpace Y] [AlgebraicGeometry.IsDominant f] :
     f.base (genericPoint Y) ⤳ genericPoint X :=
   (Inseparable.of_eq (map_genericPoint_of_isDominant f)).le
 
@@ -351,11 +353,11 @@ linear equivalence.**  Invertibility is
 `AlgebraicGeometry.exists_open_preimage_le`; additivity and semilinearity over the stalk map of
 `f` are `Stacks.Chow.stalkPushforwardComparison_add` and
 `Stacks.Chow.stalkPushforwardComparison_smul`. -/
-noncomputable def pushforwardStalkEquivOfPreimageSingleton {X Y : Scheme.{u}} (f : Y ⟶ X)
-    [IsFinite f] (G : Y.Modules) (y : Y) (hfiber : f ⁻¹' {f.base y} = {y}) :
+noncomputable def pushforwardStalkEquivOfPreimageSingleton {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    [AlgebraicGeometry.IsFinite f] (G : Y.Modules) (y : Y) (hfiber : f ⁻¹' {f.base y} = {y}) :
     letI : Module (X.presheaf.stalk (f.base y)) (G.presheaf.stalk y) :=
       Module.compHom _ (f.stalkMap y).hom
-    ((Scheme.Modules.pushforward f).obj G).presheaf.stalk (f.base y)
+    ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj G).presheaf.stalk (f.base y)
       ≃ₗ[X.presheaf.stalk (f.base y)] G.presheaf.stalk y :=
   letI : Module (X.presheaf.stalk (f.base y)) (G.presheaf.stalk y) :=
     Module.compHom _ (f.stalkMap y).hom
@@ -377,8 +379,8 @@ noncomputable def pushforwardStalkEquivOfPreimageSingleton {X Y : Scheme.{u}} (f
 bijective.**  This is the content of
 `AlgebraicGeometry.pushforwardStalkEquivOfPreimageSingleton` before the module structures are
 put on it. -/
-theorem bijective_stalkPushforwardComparison_of_preimage_singleton {X Y : Scheme.{u}} (f : Y ⟶ X)
-    [IsFinite f] (G : Y.Modules) (y : Y) (hfiber : f ⁻¹' {f.base y} = {y}) :
+theorem bijective_stalkPushforwardComparison_of_preimage_singleton {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    [AlgebraicGeometry.IsFinite f] (G : Y.Modules) (y : Y) (hfiber : f ⁻¹' {f.base y} = {y}) :
     Function.Bijective (Stacks.Chow.stalkPushforwardComparison f G y) :=
   (pushforwardStalkEquivOfPreimageSingleton f G y hfiber).bijective
 
@@ -392,14 +394,14 @@ section `t` of `f_*G` over `U` to the germ of `t` at `y'`, read as a section of 
 
 This is the square for a direct image that
 `AlgebraicGeometry.stalkSpecializesₗ_comp_formsStalkEquivₗ_symm` is for a module on `X`. -/
-theorem stalkPushforwardComparison_stalkSpecializes {X Y : Scheme.{u}} (f : Y ⟶ X)
+theorem stalkPushforwardComparison_stalkSpecializes {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     (G : Y.Modules) {y y' : Y} (h : y' ⤳ y)
-    (s : ((Scheme.Modules.pushforward f).obj G).presheaf.stalk (f.base y)) :
+    (s : ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj G).presheaf.stalk (f.base y)) :
     Stacks.Chow.stalkPushforwardComparison f G y'
-        (((Scheme.Modules.pushforward f).obj G).presheaf.stalkSpecializes
+        (((AlgebraicGeometry.Scheme.Modules.pushforward f).obj G).presheaf.stalkSpecializes
           (f.base.hom.map_specializes h) s) =
       G.presheaf.stalkSpecializes h (Stacks.Chow.stalkPushforwardComparison f G y s) := by
-  obtain ⟨U, hU, t, rfl⟩ := ((Scheme.Modules.pushforward f).obj G).presheaf.exists_germ_eq s
+  obtain ⟨U, hU, t, rfl⟩ := ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj G).presheaf.exists_germ_eq s
   rw [TopCat.Presheaf.germ_stalkSpecializes_apply,
     Stacks.Chow.stalkPushforwardComparison_germ, Stacks.Chow.stalkPushforwardComparison_germ]
   exact (TopCat.Presheaf.germ_stalkSpecializes_apply G.presheaf hU h t).symm
@@ -407,11 +409,11 @@ theorem stalkPushforwardComparison_stalkSpecializes {X Y : Scheme.{u}} (f : Y �
 /-- **The image of the stalk of `f_*G` at `f y` inside the stalk at `f y'`, read on `Y`.**  For
 `y' ⤳ y` and a one-point fibre over `f y`, the comparison map at `y'` carries the image of
 `(f_*G)_{f y}` in `(f_*G)_{f y'}` onto the image of `G_y` in `G_{y'}`. -/
-theorem stalkPushforwardComparison_image_range_stalkSpecializes {X Y : Scheme.{u}} (f : Y ⟶ X)
-    [IsFinite f] (G : Y.Modules) {y y' : Y} (h : y' ⤳ y)
+theorem stalkPushforwardComparison_image_range_stalkSpecializes {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    [AlgebraicGeometry.IsFinite f] (G : Y.Modules) {y y' : Y} (h : y' ⤳ y)
     (hfiber : f ⁻¹' {f.base y} = {y}) :
     Stacks.Chow.stalkPushforwardComparison f G y' ''
-          Set.range (((Scheme.Modules.pushforward f).obj G).presheaf.stalkSpecializes
+          Set.range (((AlgebraicGeometry.Scheme.Modules.pushforward f).obj G).presheaf.stalkSpecializes
             (f.base.hom.map_specializes h)) =
       Set.range (G.presheaf.stalkSpecializes h) := by
   refine Set.eq_of_subset_of_subset ?_ ?_
@@ -426,8 +428,8 @@ theorem stalkPushforwardComparison_image_range_stalkSpecializes {X Y : Scheme.{u
 /-- The point `(f ≫ q) η_Y` of `S` is a generalization of `q η_X`: for `f` dominant the two
 points are equal, and this is that equality in the form the comparison maps on stalks of `S`
 are indexed by. -/
-theorem specializes_genericPoint_comp {S X Y : Scheme.{u}} (q : X ⟶ S) (f : Y ⟶ X)
-    [IrreducibleSpace X] [IrreducibleSpace Y] [IsDominant f] :
+theorem specializes_genericPoint_comp {S X Y : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ S) (f : Y ⟶ X)
+    [IrreducibleSpace X] [IrreducibleSpace Y] [AlgebraicGeometry.IsDominant f] :
     (f ≫ q).base (genericPoint Y) ⤳ q.base (genericPoint X) :=
   q.base.hom.map_specializes (specializes_genericPoint_map f)
 
@@ -438,11 +440,11 @@ generic stalk of the module**, linearly over the function field of the target ac
 `AlgebraicGeometry.pushforwardStalkEquivOfPreimageSingleton` applies there; the generic stalk on
 `X` is carried to that point by the specialization comparison, invertible because the two points
 are equal. -/
-noncomputable def genericPushforwardStalkEquiv {X Y : Scheme.{u}} (f : Y ⟶ X)
-    [IsIntegral X] [IsIntegral Y] [IsFinite f] [IsDominant f] (G : Y.Modules) :
+noncomputable def genericPushforwardStalkEquiv {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.IsDominant f] (G : Y.Modules) :
     letI : Module ↑X.functionField (G.presheaf.stalk (genericPoint Y)) :=
       Module.compHom _ (functionFieldMap f)
-    ((Scheme.Modules.pushforward f).obj G).presheaf.stalk (genericPoint X)
+    ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj G).presheaf.stalk (genericPoint X)
       ≃ₗ[↑X.functionField] G.presheaf.stalk (genericPoint Y) :=
   letI : Module ↑X.functionField (G.presheaf.stalk (genericPoint Y)) :=
     Module.compHom _ (functionFieldMap f)
@@ -450,10 +452,10 @@ noncomputable def genericPushforwardStalkEquiv {X Y : Scheme.{u}} (f : Y ⟶ X)
     rw [show f.base (genericPoint Y) = genericPoint X from map_genericPoint_of_isDominant f]
     exact preimage_genericPoint_of_isFinite f
   let E := pushforwardStalkEquivOfPreimageSingleton f G (genericPoint Y) hfib
-  let σ := ((Scheme.Modules.pushforward f).obj G).presheaf.stalkSpecializes
+  let σ := ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj G).presheaf.stalkSpecializes
     (specializes_genericPoint_map f)
   have hσ : IsIso σ := by
-    have hcongr : σ = (((Scheme.Modules.pushforward f).obj G).presheaf.stalkCongr
+    have hcongr : σ = (((AlgebraicGeometry.Scheme.Modules.pushforward f).obj G).presheaf.stalkCongr
         (Inseparable.of_eq (map_genericPoint_of_isDominant f).symm)).hom := rfl
     rw [hcongr]
     infer_instance
@@ -470,33 +472,33 @@ noncomputable def genericPushforwardStalkEquiv {X Y : Scheme.{u}} (f : Y ⟶ X)
 /-- **The image of the stalk of `f_*G` at `f y` inside the generic stalk, read on `Y`.**  The
 identification `AlgebraicGeometry.genericPushforwardStalkEquiv` of the generic stalk of `f_*G`
 with the generic stalk of `G` carries the image of `(f_*G)_{f y}` into the image of `G_y`. -/
-theorem genericPushforwardStalkEquiv_image_range_stalkSpecializes {X Y : Scheme.{u}} (f : Y ⟶ X)
-    [IsIntegral X] [IsIntegral Y] [IsFinite f] [IsDominant f] (G : Y.Modules) (y : Y)
+theorem genericPushforwardStalkEquiv_image_range_stalkSpecializes {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.IsDominant f] (G : Y.Modules) (y : Y)
     (h : genericPoint X ⤳ f.base y) :
     genericPushforwardStalkEquiv f G ''
-        Set.range (((Scheme.Modules.pushforward f).obj G).presheaf.stalkSpecializes h) ⊆
+        Set.range (((AlgebraicGeometry.Scheme.Modules.pushforward f).obj G).presheaf.stalkSpecializes h) ⊆
       Set.range (G.presheaf.stalkSpecializes (genericPoint_specializes y)) := by
   rintro - ⟨-, ⟨s, rfl⟩, rfl⟩
   refine ⟨Stacks.Chow.stalkPushforwardComparison f G y s, ?_⟩
   have hkey : genericPushforwardStalkEquiv f G
-        (((Scheme.Modules.pushforward f).obj G).presheaf.stalkSpecializes h s) =
+        (((AlgebraicGeometry.Scheme.Modules.pushforward f).obj G).presheaf.stalkSpecializes h s) =
       Stacks.Chow.stalkPushforwardComparison f G (genericPoint Y)
-        (((Scheme.Modules.pushforward f).obj G).presheaf.stalkSpecializes
+        (((AlgebraicGeometry.Scheme.Modules.pushforward f).obj G).presheaf.stalkSpecializes
           (f.base.hom.map_specializes (genericPoint_specializes y)) s) := by
     change Stacks.Chow.stalkPushforwardComparison f G (genericPoint Y)
-        (((Scheme.Modules.pushforward f).obj G).presheaf.stalkSpecializes
+        (((AlgebraicGeometry.Scheme.Modules.pushforward f).obj G).presheaf.stalkSpecializes
           (specializes_genericPoint_map f)
-            (((Scheme.Modules.pushforward f).obj G).presheaf.stalkSpecializes h s)) = _
+            (((AlgebraicGeometry.Scheme.Modules.pushforward f).obj G).presheaf.stalkSpecializes h s)) = _
     congr 1
-    obtain ⟨U, hU, t, rfl⟩ := ((Scheme.Modules.pushforward f).obj G).presheaf.exists_germ_eq s
+    obtain ⟨U, hU, t, rfl⟩ := ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj G).presheaf.exists_germ_eq s
     rw [TopCat.Presheaf.germ_stalkSpecializes_apply,
       TopCat.Presheaf.germ_stalkSpecializes_apply, TopCat.Presheaf.germ_stalkSpecializes_apply]
   rw [hkey, stalkPushforwardComparison_stalkSpecializes f G (genericPoint_specializes y) s]
 
 /-- `𝒪_{S,(f ≫ q) η_Y}` as an algebra over `𝒪_{S,q η_X}`, through the comparison of stalks of
 `S` along `AlgebraicGeometry.specializes_genericPoint_comp`. -/
-noncomputable abbrev genericBaseStalkAlgebra {S X Y : Scheme.{u}} (q : X ⟶ S) (f : Y ⟶ X)
-    [IsIntegral X] [IsIntegral Y] [IsDominant f] :
+noncomputable abbrev genericBaseStalkAlgebra {S X Y : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ S) (f : Y ⟶ X)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsDominant f] :
     Algebra (ToType (S.presheaf.stalk (q.base (genericPoint X))))
       (ToType (S.presheaf.stalk ((f ≫ q).base (genericPoint Y)))) :=
   (S.presheaf.stalkSpecializes (specializes_genericPoint_comp q f)).hom.toAlgebra
@@ -504,8 +506,8 @@ noncomputable abbrev genericBaseStalkAlgebra {S X Y : Scheme.{u}} (q : X ⟶ S) 
 /-- The function field of `Y` as an algebra over `𝒪_{S,q η_X}`, through the stalk map of `f ≫ q`
 at the generic point of `Y`.  This is the base ring `Λ` of the source's `Ω^i_{L/Λ}`: the local
 ring of `S` below the generic point of `X`. -/
-noncomputable abbrev genericBaseFunctionFieldAlgebra {S X Y : Scheme.{u}} (q : X ⟶ S)
-    (f : Y ⟶ X) [IsIntegral X] [IsIntegral Y] [IsDominant f] :
+noncomputable abbrev genericBaseFunctionFieldAlgebra {S X Y : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ S)
+    (f : Y ⟶ X) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsDominant f] :
     Algebra (ToType (S.presheaf.stalk (q.base (genericPoint X)))) ↑Y.functionField :=
   (S.presheaf.stalkSpecializes (specializes_genericPoint_comp q f) ≫
     (f ≫ q).stalkMap (genericPoint Y)).hom.toAlgebra
@@ -514,8 +516,8 @@ noncomputable abbrev genericBaseFunctionFieldAlgebra {S X Y : Scheme.{u}} (q : X
 stalk at.**  The comparison `𝒪_{S,q η_X} ⟶ 𝒪_{S,(f ≫ q) η_Y}` is an isomorphism, the two points
 being equal, so the change-of-base map of Kähler differentials is a linear equivalence by
 `Stacks.RelativeDifferentialStalkMap.kaehlerMapEquivOfSurjective`. -/
-noncomputable def genericKaehlerBaseEquiv {S X Y : Scheme.{u}} (q : X ⟶ S) (f : Y ⟶ X)
-    [IsIntegral X] [IsIntegral Y] [IsDominant f] :
+noncomputable def genericKaehlerBaseEquiv {S X Y : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ S) (f : Y ⟶ X)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsDominant f] :
     letI := genericBaseFunctionFieldAlgebra q f
     letI : Algebra (ToType (S.presheaf.stalk ((f ≫ q).base (genericPoint Y))))
       ↑Y.functionField := algebraStalkMap (f ≫ q) (genericPoint Y)
@@ -548,8 +550,8 @@ noncomputable def genericKaehlerBaseEquiv {S X Y : Scheme.{u}} (q : X ⟶ S) (f 
 Together with `KaehlerDifferential.map_base_comp_map` this is what identifies a form on `Y`
 pulled back from a local ring, read over the stalk of `S` below the point of `Y`, with the same
 form read over the stalk of `S` below its image in `X`. -/
-theorem genericKaehlerBaseEquiv_apply {S X Y : Scheme.{u}} (q : X ⟶ S) (f : Y ⟶ X)
-    [IsIntegral X] [IsIntegral Y] [IsDominant f] :
+theorem genericKaehlerBaseEquiv_apply {S X Y : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ S) (f : Y ⟶ X)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsDominant f] :
     letI := genericBaseStalkAlgebra q f
     letI := genericBaseFunctionFieldAlgebra q f
     letI : Algebra (ToType (S.presheaf.stalk ((f ≫ q).base (genericPoint Y))))
@@ -571,8 +573,8 @@ generic stalk of the direct image is the generic stalk of `Ω^n_{Y/S}` by
 `AlgebraicGeometry.genericPushforwardStalkEquiv`, that stalk is `⋀ⁿ Ω_{L/Λ'}` for `Λ'` the stalk
 of `S` at `(f ≫ q) η_Y` by `AlgebraicGeometry.genericFormsStalkEquiv`, and `Λ' = Λ` by
 `AlgebraicGeometry.genericKaehlerBaseEquiv`. -/
-noncomputable def genericPushforwardFormsEquiv {S X Y : Scheme.{u}} (q : X ⟶ S) (f : Y ⟶ X)
-    (n : ℕ) [IsIntegral X] [IsIntegral Y] [IsFinite f] [IsDominant f] :
+noncomputable def genericPushforwardFormsEquiv {S X Y : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ S) (f : Y ⟶ X)
+    (n : ℕ) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.IsDominant f] :
     letI : Algebra (ToType (S.presheaf.stalk (q.base (genericPoint X)))) ↑X.functionField :=
       algebraStalkMap q (genericPoint X)
     letI : Algebra ↑X.functionField ↑Y.functionField := (functionFieldMap f).toAlgebra
@@ -580,7 +582,7 @@ noncomputable def genericPushforwardFormsEquiv {S X Y : Scheme.{u}} (q : X ⟶ S
     (⋀[↑Y.functionField]^n
         (Ω[↑Y.functionField⁄ToType (S.presheaf.stalk (q.base (genericPoint X)))]))
       ≃ₗ[↑X.functionField]
-      ↑(((Scheme.Modules.pushforward f).obj
+      ↑(((AlgebraicGeometry.Scheme.Modules.pushforward f).obj
         (Scheme.Hom.relativeDifferentialForms (f ≫ q) ((n : ℕ) : ℤ))).presheaf.stalk
           (genericPoint X)) :=
   letI : Algebra (ToType (S.presheaf.stalk (q.base (genericPoint X)))) ↑X.functionField :=
@@ -606,8 +608,8 @@ noncomputable def genericPushforwardFormsEquiv {S X Y : Scheme.{u}} (q : X ⟶ S
 transport `AlgebraicGeometry.genericKaehlerBaseEquiv` of the base ring and followed by the
 identification `AlgebraicGeometry.genericPushforwardStalkEquiv` of the generic stalk of the
 direct image. -/
-theorem genericPushforwardFormsEquiv_apply {S X Y : Scheme.{u}} (q : X ⟶ S) (f : Y ⟶ X) (n : ℕ)
-    [IsIntegral X] [IsIntegral Y] [IsFinite f] [IsDominant f] :
+theorem genericPushforwardFormsEquiv_apply {S X Y : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ S) (f : Y ⟶ X) (n : ℕ)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.IsDominant f] :
     letI : Algebra (ToType (S.presheaf.stalk (q.base (genericPoint X)))) ↑X.functionField :=
       algebraStalkMap q (genericPoint X)
     letI : Algebra ↑X.functionField ↑Y.functionField := (functionFieldMap f).toAlgebra
@@ -624,8 +626,8 @@ theorem genericPushforwardFormsEquiv_apply {S X Y : Scheme.{u}} (q : X ⟶ S) (f
 /-- The scalar tower `𝒪_{S,q η_X} → K → L` at the generic point: the stalk map of `f ≫ q` at the
 generic point of `Y` is the stalk map of `q` at the generic point of `X` followed by that of `f`,
 once the stalks of `S` at the two equal points `(f ≫ q) η_Y` and `q η_X` are compared. -/
-theorem isScalarTower_genericBaseFunctionField {S X Y : Scheme.{u}} (q : X ⟶ S) (f : Y ⟶ X)
-    [IsIntegral X] [IsIntegral Y] [IsDominant f] :
+theorem isScalarTower_genericBaseFunctionField {S X Y : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ S) (f : Y ⟶ X)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsDominant f] :
     letI : Algebra (ToType (S.presheaf.stalk (q.base (genericPoint X)))) ↑X.functionField :=
       algebraStalkMap q (genericPoint X)
     letI : Algebra ↑X.functionField ↑Y.functionField := (functionFieldMap f).toAlgebra
@@ -640,7 +642,7 @@ theorem isScalarTower_genericBaseFunctionField {S X Y : Scheme.{u}} (q : X ⟶ S
     (specializes_genericPoint_map f)
   have hc : (f ≫ q).stalkMap (genericPoint Y) =
       q.stalkMap (f.base (genericPoint Y)) ≫ f.stalkMap (genericPoint Y) :=
-    Scheme.Hom.stalkMap_comp f q (genericPoint Y)
+    AlgebraicGeometry.Scheme.Hom.stalkMap_comp f q (genericPoint Y)
   have key : S.presheaf.stalkSpecializes (specializes_genericPoint_comp q f) ≫
       (f ≫ q).stalkMap (genericPoint Y) =
       q.stalkMap (genericPoint X) ≫ X.presheaf.stalkSpecializes
@@ -662,13 +664,13 @@ theorem isScalarTower_genericBaseFunctionField {S X Y : Scheme.{u}} (q : X ⟶ S
 
 /-- The stalk map of `F` at a point, compared along `y' ⤳ y`, is the stalk map at `y'` after the
 comparison along `F y' ⤳ x ⤳ F y` through any intermediate point `x`. -/
-private theorem stalkSpecializes_stalkMap_apply_of_specializes_trans {X Y : Scheme.{u}}
+private theorem stalkSpecializes_stalkMap_apply_of_specializes_trans {X Y : AlgebraicGeometry.Scheme.{u}}
     (F : Y ⟶ X) {y' y : Y} (hy : y' ⤳ y) {x : X} (h₁ : x ⤳ F.base y) (h₂ : F.base y' ⤳ x)
     (z : X.presheaf.stalk (F.base y)) :
     (Y.presheaf.stalkSpecializes hy).hom ((F.stalkMap y).hom z) =
       (F.stalkMap y').hom ((X.presheaf.stalkSpecializes h₂).hom
         ((X.presheaf.stalkSpecializes h₁).hom z)) := by
-  exact (Scheme.Hom.stalkSpecializes_stalkMap_apply F y' y hy z).symm.trans
+  exact (AlgebraicGeometry.Scheme.Hom.stalkSpecializes_stalkMap_apply F y' y hy z).symm.trans
     (congrArg (F.stalkMap y').hom
       (congrArg (fun g => g.hom z) (TopCat.Presheaf.stalkSpecializes_comp X.presheaf h₂ h₁)).symm)
 
@@ -680,10 +682,10 @@ proof of [Stacks, Tag 0AX6]).  At a point `x` of `X` of codimension one the trac
 `AlgebraicGeometry.genericPushforwardFormsEquiv` and
 `AlgebraicGeometry.genericFormsStalkEquiv` of the two generic stalks, carries the image of the
 stalk of `f_*Ω^{t+1}_{Y/S}` at `x` into the image of the stalk of `Ω^{t+1}_{X/S}` at `x`. -/
-theorem higherTrace_mapsTo_range_stalkSpecializes {S X Y : Scheme.{u}} (q : X ⟶ S) (f : Y ⟶ X)
+theorem higherTrace_mapsTo_range_stalkSpecializes {S X Y : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ S) (f : Y ⟶ X)
     {p t : ℕ} (hp : p.Prime)
-    [IsIntegral X] [IsIntegral Y] [IsLocallyNoetherian X]
-    [IsNormal X] [IsFinite f] [IsDominant f]
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsLocallyNoetherian X]
+    [IsNormal X] [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.IsDominant f]
     [CharP (ToType (S.presheaf.stalk (q.base (genericPoint X)))) p] :
     letI : Algebra (ToType (S.presheaf.stalk (q.base (genericPoint X)))) ↑X.functionField :=
       algebraStalkMap q (genericPoint X)
@@ -698,7 +700,7 @@ theorem higherTrace_mapsTo_range_stalkSpecializes {S X Y : Scheme.{u}} (q : X �
       Set.MapsTo ((genericFormsStalkEquiv q (t + 1)).toLinearMap ∘ₗ
           (KaehlerDifferential.higherTrace hp a e).comp
             (genericPushforwardFormsEquiv q f (t + 1)).symm.toLinearMap)
-        (Set.range (((Scheme.Modules.pushforward f).obj
+        (Set.range (((AlgebraicGeometry.Scheme.Modules.pushforward f).obj
           (Scheme.Hom.relativeDifferentialForms (f ≫ q)
             ((t + 1 : ℕ) : ℤ))).presheaf.stalkSpecializes h))
         (Set.range ((Scheme.Hom.relativeDifferentialForms q
@@ -728,7 +730,7 @@ theorem higherTrace_mapsTo_range_stalkSpecializes {S X Y : Scheme.{u}} (q : X �
   let := Classical.decEq (OrderDual (TopologicalSpace.OpenNhds y))
   -- the local ring at the codimension-one point is a discrete valuation ring
   have hco : Order.coheight (f.base y) = 1 := by
-    have h0 := (ringKrullDim_stalk_eq_coheight (f.base y)).symm.trans hdim
+    have h0 := (AlgebraicGeometry.ringKrullDim_stalk_eq_coheight (f.base y)).symm.trans hdim
     exact_mod_cast h0
   have : IsDiscreteValuationRing (ToType (X.presheaf.stalk (f.base y))) :=
     isDiscreteValuationRing_stalk_of_coheight_eq_one hco
@@ -799,11 +801,11 @@ theorem higherTrace_mapsTo_range_stalkSpecializes {S X Y : Scheme.{u}} (q : X �
       (Y.presheaf.stalkSpecializes hy).hom
         ((f.stalkMap y).hom ((q.stalkMap (f.base y)).hom w))
     exact congrArg (fun z => (Y.presheaf.stalkSpecializes hy).hom z)
-      (congrArg (fun g => CommRingCat.Hom.hom g w) (Scheme.Hom.stalkMap_comp f q y))
+      (congrArg (fun g => CommRingCat.Hom.hom g w) (AlgebraicGeometry.Scheme.Hom.stalkMap_comp f q y))
   have : IsScalarTower (ToType (S.presheaf.stalk (q.base (f.base y))))
       (ToType (X.presheaf.stalk (f.base y))) (ToType (Y.presheaf.stalk y)) :=
     IsScalarTower.of_algebraMap_eq fun w =>
-      congrArg (fun g => CommRingCat.Hom.hom g w) (Scheme.Hom.stalkMap_comp f q y)
+      congrArg (fun g => CommRingCat.Hom.hom g w) (AlgebraicGeometry.Scheme.Hom.stalkMap_comp f q y)
   -- module-finiteness above, and the function fields purely inseparable of degree `p`
   have : Module.Finite (ToType (X.presheaf.stalk (f.base y))) (ToType (Y.presheaf.stalk y)) :=
     RingHom.finite_algebraMap.mp (finite_stalkMap_of_preimage_singleton f y hfib)
@@ -944,12 +946,12 @@ presentation (`KaehlerDifferential.higherTrace_eq_of_presentations`), so quantif
 @[stacks 0AX6 "the existence and uniqueness of the canonical trace map \
 `f_*Ω^i_{Y/S} ⟶ (Ω^i_{X/S})^∨∨` whose stalk at the generic point is the trace map of \
 [Stacks, Tag 0AX5], through the constructed identifications of both generic stalks"]
-theorem existsUnique_higherTraceExtension_relativeDifferentials {S X Y : Scheme.{u}} (q : X ⟶ S)
+theorem existsUnique_higherTraceExtension_relativeDifferentials {S X Y : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ S)
     (f : Y ⟶ X)
     {p t : ℕ} (hp : p.Prime)
-    [IsIntegral X] [IsIntegral Y] [IsLocallyNoetherian X]
-    [IsNormal X] [IsFinite f] [IsDominant f]
-    [(Scheme.Hom.relativeDifferentials q).IsCoherent]
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsLocallyNoetherian X]
+    [IsNormal X] [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.IsDominant f]
+    [(Root.SheafOfModules.IsCoherent (Scheme.Hom.relativeDifferentials q))]
     [CharP (ToType (S.presheaf.stalk (q.base (genericPoint X)))) p] :
     letI : Algebra (ToType (S.presheaf.stalk (q.base (genericPoint X)))) ↑X.functionField :=
       algebraStalkMap q (genericPoint X)
@@ -959,22 +961,22 @@ theorem existsUnique_higherTraceExtension_relativeDifferentials {S X Y : Scheme.
     ∀ (a : ↑X.functionField)
       (e : AdjoinRoot (Polynomial.X ^ p - Polynomial.C a) ≃ₐ[↑X.functionField]
         ↑Y.functionField),
-      ∃! Tr : (Scheme.Modules.pushforward f).obj
+      ∃! Tr : (AlgebraicGeometry.Scheme.Modules.pushforward f).obj
             (Scheme.Hom.relativeDifferentialForms (f ≫ q) ((t + 1 : ℕ) : ℤ)) ⟶
           reflexiveHull (Scheme.Hom.relativeDifferentialForms q ((t + 1 : ℕ) : ℤ)),
         ∀ ω, ((TopCat.Presheaf.stalkFunctor Ab (genericPoint X)).map
-              (Scheme.Modules.Hom.mapPresheaf (X := X) Tr))
+              (AlgebraicGeometry.Scheme.Modules.Hom.mapPresheaf (X := X) Tr))
                 (genericPushforwardFormsEquiv q f (t + 1) ω) =
             ((TopCat.Presheaf.stalkFunctor Ab (genericPoint X)).map
-              (Scheme.Modules.Hom.mapPresheaf (X := X)
+              (AlgebraicGeometry.Scheme.Modules.Hom.mapPresheaf (X := X)
                 (toReflexiveHull (Scheme.Hom.relativeDifferentialForms q
                   ((t + 1 : ℕ) : ℤ))).val))
               (genericFormsStalkEquiv q (t + 1)
                 (KaehlerDifferential.higherTrace hp a e ω)) := by
-  have : IsLocallyNoetherian Y := isLocallyNoetherian_of_isFinite f
-  have : (Scheme.Hom.relativeDifferentialForms q ((t + 1 : ℕ) : ℤ)).IsCoherent :=
+  have : AlgebraicGeometry.IsLocallyNoetherian Y := isLocallyNoetherian_of_isFinite f
+  have : (Root.SheafOfModules.IsCoherent (Scheme.Hom.relativeDifferentialForms q ((t + 1 : ℕ) : ℤ))) :=
     Scheme.Modules.isCoherent_exteriorPower (Scheme.Hom.relativeDifferentials q) (t + 1)
-  have : (Scheme.Hom.relativeDifferentialForms (f ≫ q) ((t + 1 : ℕ) : ℤ)).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (Scheme.Hom.relativeDifferentialForms (f ≫ q) ((t + 1 : ℕ) : ℤ))) :=
     Scheme.Hom.isCoherent_relativeDifferentialForms_comp_of_isFinite q f (t + 1)
   let : Algebra (ToType (S.presheaf.stalk (q.base (genericPoint X)))) ↑X.functionField :=
     algebraStalkMap q (genericPoint X)
@@ -996,3 +998,4 @@ theorem existsUnique_higherTraceExtension_relativeDifferentials {S X Y : Scheme.
 end AlgebraicGeometry
 
 end
+end Stacks

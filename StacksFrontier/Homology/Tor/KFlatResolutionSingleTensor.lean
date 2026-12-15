@@ -34,13 +34,15 @@ concentrated in degree zero, so its total complex is the degreewise tensor produ
 * [Stacks Project, Tag 0BYI](https://stacks.math.columbia.edu/tag/0BYI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace CochainComplex.DerivedTensor
+open scoped _root_.CochainComplex
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -103,3 +105,4 @@ theorem nonempty_derivedTensor_iso_tensorLeft_kFlat_resolution (M N : ModuleCat.
 end CochainComplex.DerivedTensor
 
 end
+end Stacks

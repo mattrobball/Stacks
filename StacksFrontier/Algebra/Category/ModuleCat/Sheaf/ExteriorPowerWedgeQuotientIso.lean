@@ -185,10 +185,10 @@ section Sheaf
 open Stacks.SheafOfModules.TopWedge
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {E' E E'' : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (A' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  {E' E E'' : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (A' : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E')
-  (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (A : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E)
   (f : E' ⟶ E) (g : E ⟶ E'') (hfg : f ≫ g = 0) (hS : (ShortComplex.mk f g hfg).Exact)
   [Mono f] [Epi g]
@@ -216,7 +216,7 @@ theorem exists_stalkProdEquiv (x : ↥X) :
 include hS hb in
 /-- **`⋀ʳ E' ⟶ ⋀ʳ E` is a monomorphism**, the stalk of `f` being split injective. -/
 theorem mono_extPowMap (r : ℕ) : Mono (extPowMap A' A f r) := by
-  refine _root_.SheafOfModules.mono_pieceMap_of_stalkMapL_retraction A'.exteriorGenerator
+  refine mono_pieceMap_of_stalkMapL_retraction A'.exteriorGenerator
     A.exteriorGenerator A'.exterior_isExteriorAlgebra A.exterior_isExteriorAlgebra f r
     fun x => ?_
   obtain ⟨_, e, he1, _⟩ := exists_stalkProdEquiv f g hfg hS hb x
@@ -227,7 +227,7 @@ omit [Mono f] [Epi g] in
 /-- Two linear maps out of the stalk of `⋀ʳ E' ⊗ M` agree as soon as they agree on the germs of
 the pure tensors of a wedge of local sections of `E'` with a local section of `M`. -/
 theorem stalk_tensor_ext (r : ℕ) (x : ↥X)
-    {M : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    {M : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
     {V : Type u} [AddCommGroup V] [Module ↑(TopCat.Presheaf.stalk Osharp.obj x) V]
     (φ ψ : ↑(TopCat.Presheaf.stalk
         (PresheafOfModules.tensorSheafVal Osharp (A'.exteriorPower r) M).presheaf x)
@@ -243,11 +243,11 @@ theorem stalk_tensor_ext (r : ℕ) (x : ↥X)
   set eT := PresheafOfModules.tensorSheafStalkEquiv Osharp (A'.exteriorPower r) M x
   have key : φ ∘ₗ eT.symm.toLinearMap = ψ ∘ₗ eT.symm.toLinearMap := by
     refine TensorProduct.linearMap_ext_of_span₂
-      (_root_.SheafOfModules.span_germWedgeSet_eq_top A' r x) Submodule.span_univ _ _ ?_
+      (span_germWedgeSet_eq_top A' r x) Submodule.span_univ _ _ ?_
     rintro _ ⟨U, hxU, s, rfl⟩ n -
     obtain ⟨V', hxV, m, rfl⟩ := TopCat.Presheaf.exists_germ_eq M.val.presheaf n
     have hxW : x ∈ U ⊓ V' := ⟨hxU, hxV⟩
-    rw [_root_.SheafOfModules.germ_homogeneousProd_res A' r x (inf_le_left : U ⊓ V' ≤ U) hxU hxW s,
+    rw [germ_homogeneousProd_res A' r x (inf_le_left : U ⊓ V' ≤ U) hxU hxW s,
       ← TopCat.Presheaf.germ_res_apply M.val.presheaf (homOfLE (inf_le_right : U ⊓ V' ≤ V')) x
         hxW m]
     have key2 := PresheafOfModules.tensorSheafStalkEquiv_tensorSheafGerm Osharp
@@ -266,7 +266,7 @@ theorem stalk_tensor_ext (r : ℕ) (x : ↥X)
 omit [Mono f] [Epi g] in
 /-- The stalk of `⋀ʳ E' ⊗ h` on the germ of a pure tensor. -/
 theorem stalkMapL_tensorLeftMap_germ (r : ℕ) (x : ↥X)
-    {M M' : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    {M M' : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
     (h : M ⟶ M') (U : Opens ↥X) (hx : x ∈ U) (ω : (A'.exteriorPower r).val.obj (op U))
     (m : M.val.obj (op U)) :
     PresheafOfModules.stalkMapL x (((Tensor.sheafTensor Osharp).obj (A'.exteriorPower r)).map h).val
@@ -304,7 +304,7 @@ theorem exteriorPowerStalkEquiv_stalkMapL_wedge_germ (r : ℕ) (x : ↥X) (U : O
           (TopCat.Presheaf.germ E.val.presheaf U x hx m)) := by
   set ω := A'.exterior.toPresheafGradedAlgebra.homogeneousProd (op U) r
     fun i => A'.exteriorGenerator.val.app (op U) (s i) with hω
-  have ha := (LinearMap.congr_fun (_root_.SheafOfModules.stalkMapL_comp_of_comp_eq_comp x
+  have ha := (LinearMap.congr_fun (stalkMapL_comp_of_comp_eq_comp x
     (((Tensor.sheafTensor Osharp).obj
         (A'.exteriorPower r)).map A.exteriorGenerator) (wedgeHom A' A f r 1) _ rfl)
     (PresheafOfModules.tensorSheafGerm Osharp (A'.exteriorPower r) E x U hx ω m)).symm
@@ -332,7 +332,7 @@ theorem exteriorPowerStalkEquiv_stalkMapL_wedge_germ (r : ℕ) (x : ↥X) (U : O
         (Fin.snoc (α := fun _ : Fin (r + 1) => ↑(E.val.obj (op U)))
           (fun j => f.val.app (op U) (s j)) m (Fin.last r)))
     simp only [Fin.snoc_castSucc, Fin.snoc_last]
-  have hg := _root_.SheafOfModules.exteriorPowerStalkEquiv_germ_homogeneousProd A.exterior
+  have hg := exteriorPowerStalkEquiv_germ_homogeneousProd A.exterior
     A.exteriorGenerator A.exterior_isExteriorAlgebra (r + 1) x U hx
     (Fin.snoc (α := fun _ : Fin (r + 1) => ↑(E.val.obj (op U))) (fun j => f.val.app (op U) (s j)) m)
   refine (congrArg (A.exteriorPowerStalkEquiv (r + 1) x)
@@ -402,8 +402,8 @@ theorem stalkMapL_wedgeQuotient_tensorLeftMap (r : ℕ) (x : ↥X)
           (A'.exteriorPower r)).map A.exteriorGenerator ≫ wedgeHom A' A f r 1) ≫
         cokernel.π (extPowMap A' A f (r + 1)) :=
     (tensorLeftMap_comp_wedgeQuotient A' A f g hfg hS r).trans (Category.assoc _ _ _).symm
-  exact (LinearMap.congr_fun (_root_.SheafOfModules.stalkMapL_comp_of_comp_eq_comp x _ _ _
-    hcomp) t).trans (LinearMap.congr_fun (_root_.SheafOfModules.stalkMapL_comp_of_comp_eq_comp x
+  exact (LinearMap.congr_fun (stalkMapL_comp_of_comp_eq_comp x _ _ _
+    hcomp) t).trans (LinearMap.congr_fun (stalkMapL_comp_of_comp_eq_comp x
       _ _ _ rfl) t).symm
 
 omit [Mono f] [Epi g] in
@@ -415,7 +415,7 @@ theorem wedgeSnd_stalkMapL_extPowMap (r : ℕ) (x : ↥X)
     (z : ↑(TopCat.Presheaf.stalk (A'.exteriorPower (r + 1)).val.presheaf x)) :
     wedgeSnd e r (A.exteriorPowerStalkEquiv (r + 1) x
       (PresheafOfModules.stalkMapL x (extPowMap A' A f (r + 1)).val z)) = 0 := by
-  have h := _root_.SheafOfModules.exteriorPowerStalkEquiv_stalkMapL_pieceMap A'.exteriorGenerator
+  have h := exteriorPowerStalkEquiv_stalkMapL_pieceMap A'.exteriorGenerator
     A.exteriorGenerator A'.exterior_isExteriorAlgebra A.exterior_isExteriorAlgebra f (r + 1) x z
   exact (congrArg (wedgeSnd e r) h).trans (wedgeSnd_map _ he1 r _)
 
@@ -432,7 +432,7 @@ theorem exists_stalkMapL_extPowMap_of_wedgeSnd (r : ℕ) (x : ↥X)
   obtain ⟨z₀, hz₀⟩ := exists_map_of_wedgeSnd_eq_zero _ he1 r _ hw
   exact ⟨(A'.exteriorPowerStalkEquiv (r + 1) x).symm z₀,
     (A.exteriorPowerStalkEquiv (r + 1) x).injective
-      ((_root_.SheafOfModules.exteriorPowerStalkEquiv_stalkMapL_pieceMap_symm
+      ((exteriorPowerStalkEquiv_stalkMapL_pieceMap_symm
         A'.exteriorGenerator A.exteriorGenerator A'.exterior_isExteriorAlgebra
         A.exterior_isExteriorAlgebra f (r + 1) x z₀).trans hz₀)⟩
 
@@ -473,7 +473,7 @@ theorem wedgeSnd_stalkMapL_wedge (r : ℕ) (x : ↥X)
   have h4 := tensorStalkCoord_germ A' r x b U hx
     (A'.exterior.toPresheafGradedAlgebra.homogeneousProd (op U) r
       fun i => A'.exteriorGenerator.val.app (op U) (s i)) (g.val.app (op U) m)
-  have h5 := _root_.SheafOfModules.exteriorPowerStalkEquiv_germ_homogeneousProd A'.exterior
+  have h5 := exteriorPowerStalkEquiv_germ_homogeneousProd A'.exterior
     A'.exteriorGenerator A'.exterior_isExteriorAlgebra r x U hx s
   have hL2 : (e (TopCat.Presheaf.germ E.val.presheaf U x hx m)).2 =
       b.coord 0 (TopCat.Presheaf.germ E''.val.presheaf U x hx (g.val.app (op U) m)) :=

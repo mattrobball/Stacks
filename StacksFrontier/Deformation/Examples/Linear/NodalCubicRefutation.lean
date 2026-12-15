@@ -108,11 +108,12 @@ the lift's type.
 * [Stacks Project, Tag 0DZ2](https://stacks.math.columbia.edu/tag/0DZ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open Polynomial
+open _root_.Polynomial
 open Deformation.Examples.MaurerCartanWindow
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -264,3 +265,4 @@ theorem not_flatModuleLiftBaseChangeStatement :
 end Deformation.Examples.ArtinSchreier
 
 end
+end Stacks

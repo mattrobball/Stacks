@@ -71,6 +71,7 @@ produces must be identified by transport: `SheafOfModules.LocalGradedHom.app_heq
 * [Stacks Project, Tag 0FRI](https://stacks.math.columbia.edu/tag/0FRI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -78,6 +79,7 @@ open CategoryTheory
 universe t a w z s v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
   {A B : DifferentialGradedAlgebra.{t, a} R}
@@ -335,3 +337,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

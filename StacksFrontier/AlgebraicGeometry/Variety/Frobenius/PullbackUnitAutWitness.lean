@@ -36,26 +36,28 @@ characteristic `3` and `Spec(ℤ/3ℤ)` is a one-point scheme that is neither em
 characteristic `2`, where `-1 = 1` would make the control vacuous.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace RingedSpaceModuleAdjunction
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules (negUnitAut negUnitAut_hom_val_app_one unitAut_autPow_val_app_one
   unitAut_val_app_one_congr)
 open Stacks.Frobenius
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- `Spec(ℤ/3ℤ)` is a scheme in characteristic `3`. -/
 theorem isInCharacteristic_specZModThree :
-    IsInCharacteristic (Spec (CommRingCat.of (ZMod 3))) 3 :=
+    IsInCharacteristic (AlgebraicGeometry.Spec (CommRingCat.of (ZMod 3))) 3 :=
   isInCharacteristic_spec (ZMod 3) 3 (by decide)
 
 /-- In the global sections of `Spec(ℤ/3ℤ)`, `-1` and `1` are different. -/
 theorem neg_one_ne_one_specZModThree :
-    (-1 : (structureSheafRing (Spec (CommRingCat.of (ZMod 3))).toRingedSpace).obj.obj (op ⊤)) ≠
+    (-1 : (structureSheafRing (AlgebraicGeometry.Spec (CommRingCat.of (ZMod 3))).toRingedSpace).obj.obj (op ⊤)) ≠
       1 := by
   intro h
-  have e := (Scheme.ΓSpecIso (CommRingCat.of (ZMod 3))).commRingCatIsoToRingEquiv
+  have e := (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (ZMod 3))).commRingCatIsoToRingEquiv
   have h2 : e (-1) = e 1 := congrArg e h
   rw [map_neg, map_one] at h2
   exact absurd h2 (by decide)
@@ -63,19 +65,19 @@ theorem neg_one_ne_one_specZModThree :
 /-- The value at `1` of the `n`-fold composite of `Stacks.SheafOfModules.negUnitAut` on
 `Spec(ℤ/3ℤ)` is `(-1) ^ n`. -/
 theorem negUnitAut_autPow_val_app_one_specZModThree (n : ℕ) :
-    ((negUnitAut (structureSheafRing (Spec (CommRingCat.of (ZMod 3))).toRingedSpace)).autPow
-        n).hom.val.app (op ⊤)
-        (1 : (structureSheafRing (Spec (CommRingCat.of (ZMod 3))).toRingedSpace).obj.obj (op ⊤)) =
-      (-1 : (structureSheafRing (Spec (CommRingCat.of (ZMod 3))).toRingedSpace).obj.obj
+    ((CategoryTheory.Iso.autPow (negUnitAut (structureSheafRing (AlgebraicGeometry.Spec (CommRingCat.of (ZMod 3))).toRingedSpace))
+        n)).hom.val.app (op ⊤)
+        (1 : (structureSheafRing (AlgebraicGeometry.Spec (CommRingCat.of (ZMod 3))).toRingedSpace).obj.obj (op ⊤)) =
+      (-1 : (structureSheafRing (AlgebraicGeometry.Spec (CommRingCat.of (ZMod 3))).toRingedSpace).obj.obj
         (op ⊤)) ^ n :=
   unitAut_autPow_val_app_one _ (op ⊤) _ (negUnitAut_hom_val_app_one (op ⊤)) n
 
 /-- **The automorphism group of the free sheaf of modules of rank one on `Spec(ℤ/3ℤ)` is not
 trivial**: `-𝟙` is not the identity. -/
 theorem negUnitAut_ringSheaf_specZModThree_ne_refl :
-    negUnitAut (structureSheafRing (Spec (CommRingCat.of (ZMod 3))).toRingedSpace) ≠
+    negUnitAut (structureSheafRing (AlgebraicGeometry.Spec (CommRingCat.of (ZMod 3))).toRingedSpace) ≠
       Iso.refl (SheafOfModules.unit
-        (structureSheafRing (Spec (CommRingCat.of (ZMod 3))).toRingedSpace)) := by
+        (structureSheafRing (AlgebraicGeometry.Spec (CommRingCat.of (ZMod 3))).toRingedSpace)) := by
   intro h
   exact neg_one_ne_one_specZModThree
     ((negUnitAut_hom_val_app_one (op ⊤)).symm.trans (unitAut_val_app_one_congr h (op ⊤)))
@@ -84,10 +86,10 @@ theorem negUnitAut_ringSheaf_specZModThree_ne_refl :
 `-𝟙`: the concrete instance of `AlgebraicGeometry.pullbackUnitAut_absoluteFrobenius`. -/
 theorem pullbackUnitAut_absoluteFrobenius_specZModThree_negUnitAut :
     pullbackUnitAut
-        ((absoluteFrobenius (Spec (CommRingCat.of (ZMod 3))) 3
+        ((absoluteFrobenius (AlgebraicGeometry.Spec (CommRingCat.of (ZMod 3))) 3
           isInCharacteristic_specZModThree).toLRSHom.toShHom)
-        (negUnitAut (structureSheafRing (Spec (CommRingCat.of (ZMod 3))).toRingedSpace)) =
-      (negUnitAut (structureSheafRing (Spec (CommRingCat.of (ZMod 3))).toRingedSpace)).autPow 3 :=
+        (negUnitAut (structureSheafRing (AlgebraicGeometry.Spec (CommRingCat.of (ZMod 3))).toRingedSpace)) =
+      (CategoryTheory.Iso.autPow (negUnitAut (structureSheafRing (AlgebraicGeometry.Spec (CommRingCat.of (ZMod 3))).toRingedSpace)) 3) :=
   pullbackUnitAut_absoluteFrobenius _ 3 _ _
 
 /-- **The exponent in `AlgebraicGeometry.pullbackUnitAut_absoluteFrobenius` is sharp.** At
@@ -95,17 +97,17 @@ theorem pullbackUnitAut_absoluteFrobenius_specZModThree_negUnitAut :
 *not* the `(p + 1)`-fold composite power. -/
 theorem pullbackUnitAut_absoluteFrobenius_ne_autPow_succ :
     pullbackUnitAut
-        ((absoluteFrobenius (Spec (CommRingCat.of (ZMod 3))) 3
+        ((absoluteFrobenius (AlgebraicGeometry.Spec (CommRingCat.of (ZMod 3))) 3
           isInCharacteristic_specZModThree).toLRSHom.toShHom)
-        (negUnitAut (structureSheafRing (Spec (CommRingCat.of (ZMod 3))).toRingedSpace)) ≠
-      (negUnitAut (structureSheafRing (Spec (CommRingCat.of (ZMod 3))).toRingedSpace)).autPow
-        4 := by
+        (negUnitAut (structureSheafRing (AlgebraicGeometry.Spec (CommRingCat.of (ZMod 3))).toRingedSpace)) ≠
+      (CategoryTheory.Iso.autPow (negUnitAut (structureSheafRing (AlgebraicGeometry.Spec (CommRingCat.of (ZMod 3))).toRingedSpace))
+        4) := by
   intro h
   have key := pullbackUnitAut_absoluteFrobenius_specZModThree_negUnitAut.symm.trans h
   have hpow :
-      ((-1 : (structureSheafRing (Spec (CommRingCat.of (ZMod 3))).toRingedSpace).obj.obj
+      ((-1 : (structureSheafRing (AlgebraicGeometry.Spec (CommRingCat.of (ZMod 3))).toRingedSpace).obj.obj
         (op ⊤)) ^ 3) =
-      ((-1 : (structureSheafRing (Spec (CommRingCat.of (ZMod 3))).toRingedSpace).obj.obj
+      ((-1 : (structureSheafRing (AlgebraicGeometry.Spec (CommRingCat.of (ZMod 3))).toRingedSpace).obj.obj
         (op ⊤)) ^ 4) :=
     (negUnitAut_autPow_val_app_one_specZModThree 3).symm.trans
       ((unitAut_val_app_one_congr key (op ⊤)).trans
@@ -116,3 +118,4 @@ theorem pullbackUnitAut_absoluteFrobenius_ne_autPow_succ :
 end AlgebraicGeometry
 
 end
+end Stacks

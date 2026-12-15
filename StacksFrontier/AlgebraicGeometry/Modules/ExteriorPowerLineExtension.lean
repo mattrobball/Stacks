@@ -79,10 +79,10 @@ universe u
 namespace Stacks.SheafOfModules.TopWedge
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {L E Q : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (AL : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) L)
-  (AE : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) E)
-  (AQ : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) Q)
+  {L E Q : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (AL : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) L)
+  (AE : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) E)
+  (AQ : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) Q)
   (f : L ⟶ E) (g : E ⟶ Q) (w : f ≫ g = 0)
 
 /-- The wedge map out of `ℒ` read through the degree-one generator is the multiplication by the
@@ -90,11 +90,11 @@ degree-one image of `ℒ` in `⋀ ℰ`, the first map of the presentation of [St
 theorem wedgeHomFrom_exteriorGenerator (s : ℕ) :
     (wedgeHomFrom AL AE f (n := 1) AL.exteriorGenerator s :
         _ ⟶ AE.exterior.piece (1 + (s : ℤ))) =
-      _root_.SheafOfModules.GradedAlgebra.generatorMul (f ≫ AE.exteriorGenerator) (s : ℤ) := by
+      GradedAlgebra.generatorMul (f ≫ AE.exteriorGenerator) (s : ℤ) := by
   refine PresheafOfModules.tensorSheaf_hom_ext (J := Opens.grothendieckTopology ↥X)
     fun U l y => ?_
   refine (wedgeHomFrom_unit AL AE f (n := 1) AL.exteriorGenerator s U l y).trans ?_
-  refine Eq.trans ?_ (_root_.SheafOfModules.GradedAlgebra.generatorMul_unit _ _ U l y).symm
+  refine Eq.trans ?_ (GradedAlgebra.generatorMul_unit _ _ U l y).symm
   exact congrArg (fun z => (AE.exterior.mul 1 (s : ℤ)).app U z y)
     (extHom_app_one AL AE f U l)
 
@@ -103,7 +103,7 @@ epimorphism. -/
 private theorem relComplex_exact_and_epi (hS : (ShortComplex.mk f g w).Exact) [Epi g]
     (k : ℕ) :
     (relComplex AE AQ f g w (k + 1)).Exact ∧ Epi (relComplex AE AQ f g w (k + 1)).g :=
-  _root_.SheafOfModules.ExtPresentation.exteriorPresentation_exact AE.exteriorGenerator
+  ExtPresentation.exteriorPresentation_exact AE.exteriorGenerator
     AQ.exteriorGenerator AE.exterior_isExteriorAlgebra AQ.exterior_isExteriorAlgebra g f w
     hS (k + 1)
 
@@ -143,7 +143,7 @@ theorem relComplex_f_eq_lineWedge (k : ℕ) :
       (mul_extHom_exteriorGenerator_eq_zero AL AE f) hS k) (eqToHom _))
   refine Eq.trans ?_ (congrArg (· ≫ eqToHom _) (tensorLeftMap_comp_detComparisonFrom AL AE AQ
     f g w (n := 1) AL.exteriorGenerator (mul_extHom_exteriorGenerator_eq_zero AL AE f) hS k).symm)
-  change _root_.SheafOfModules.GradedAlgebra.generatorMul (f ≫ AE.exteriorGenerator)
+  change GradedAlgebra.generatorMul (f ≫ AE.exteriorGenerator)
       ((k + 1 : ℕ) : ℤ) ≫ eqToHom _ = _
   exact congrArg (· ≫ eqToHom _) (wedgeHomFrom_exteriorGenerator AL AE f (k + 1)).symm
 
@@ -169,7 +169,7 @@ theorem lineWedge_comp_extHom (k : ℕ) :
 /-- The sequence `ℒ ⊗ ⋀^{k+1} 𝒬 ⟶ ⋀^{k+2} ℰ ⟶ ⋀^{k+2} 𝒬` attached to an exact sequence
 `ℒ ⟶ ℰ ⟶ 𝒬 ⟶ 0` with `ℒ` of rank one. -/
 abbrev lineWedgeComplex (k : ℕ) :
-    ShortComplex (_root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :=
+    ShortComplex (_root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :=
   ShortComplex.mk (lineWedge AL AE AQ f g w hS k) ((extHom AE AQ g).app ((k + 1 + 1 : ℕ) : ℤ))
     (lineWedge_comp_extHom AL AE AQ f g w hS k)
 
@@ -206,34 +206,34 @@ open Stacks.SheafOfModules.TopWedge
 /-- The identity functor from the sheaves of modules over
 `toRingCat (Opens.grothendieckTopology X) X.sheaf`, the spelling of the structure sheaf of rings in
 which the exterior algebra of a sheaf of modules is developed, to `X.Modules`. -/
-def ofSiteModules (X : Scheme.{u}) :
-    _root_.SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology (X : TopCat)) X.sheaf) ⥤
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.ofSiteModules (X : Scheme.{u}) :
+    _root_.SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : TopCat)) X.sheaf) ⥤
       X.Modules where
   obj M := M
   map f := f
 
 /-- `AlgebraicGeometry.Scheme.Modules.ofSiteModules` is an equivalence of categories, with
 inverse the identity read the other way. -/
-def ofSiteModulesEquivalence (X : Scheme.{u}) :
-    _root_.SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology (X : TopCat)) X.sheaf) ≌
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.ofSiteModulesEquivalence (X : Scheme.{u}) :
+    _root_.SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : TopCat)) X.sheaf) ≌
       X.Modules where
-  functor := ofSiteModules X
+  functor := Stacks.AlgebraicGeometry.Scheme.Modules.ofSiteModules X
   inverse := { obj M := M, map f := f }
   unitIso := Iso.refl _
   counitIso := Iso.refl _
 
 /-- `AlgebraicGeometry.Scheme.Modules.ofSiteModules` is an equivalence of categories. -/
-instance (X : Scheme.{u}) : (ofSiteModules X).IsEquivalence :=
-  (ofSiteModulesEquivalence X).isEquivalence_functor
+instance _root_.Stacks.AlgebraicGeometry.Scheme.Modules.instIsEquivalenceSheafOfModulesOpensCarrierCarrierCommRingCatToRingCatGrothendieckTopologySheafOfSiteModules (X : Scheme.{u}) : (Stacks.AlgebraicGeometry.Scheme.Modules.ofSiteModules X).IsEquivalence :=
+  (Stacks.AlgebraicGeometry.Scheme.Modules.ofSiteModulesEquivalence X).isEquivalence_functor
 
 /-- `AlgebraicGeometry.Scheme.Modules.ofSiteModules` preserves zero morphisms, being the
 identity on morphisms. -/
-instance (X : Scheme.{u}) : (ofSiteModules X).PreservesZeroMorphisms where
+instance _root_.Stacks.AlgebraicGeometry.Scheme.Modules.instPreservesZeroMorphismsSheafOfModulesOpensCarrierCarrierCommRingCatToRingCatGrothendieckTopologySheafOfSiteModules (X : Scheme.{u}) : (Stacks.AlgebraicGeometry.Scheme.Modules.ofSiteModules X).PreservesZeroMorphisms where
   map_zero _ _ := rfl
 
 variable {X : Scheme.{u}} {L E Q : X.Modules} (f : L ⟶ E) (g : E ⟶ Q) (w : f ≫ g = 0)
   (hS : (ShortComplex.mk f g w).ShortExact)
-  [hL : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1]
+  [hL : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1]
 
 include hS in
 /-- **The exterior powers of an extension by a module of rank one**: for a short exact sequence
@@ -249,32 +249,32 @@ an epimorphism onto the kernel of the second, which is finite locally free of ra
 `binom(m + 1, k + 2) - binom(m, k + 2) = binom(m, k + 1)`, the rank of `ℒ ⊗ ⋀^{k+1} 𝒬`; an
 epimorphism of finite locally free modules of the same rank is an isomorphism
 ([Stacks, Tag 089Q]). -/
-theorem exists_shortExact_exteriorPower_of_rank_one (m : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} Q m] (k : ℕ) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.exists_shortExact_exteriorPower_of_rank_one (m : ℕ)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} Q m] (k : ℕ) :
     ∃ S : ShortComplex X.Modules, S.ShortExact ∧
       Nonempty (S.X₁ ≅ ((Stacks.SheafOfModules.Tensor.sheafTensor X.sheaf).obj L).obj
-          (exteriorPower Q ((k + 1 : ℕ) : ℤ))) ∧
-      Nonempty (S.X₂ ≅ exteriorPower E ((k + 1 + 1 : ℕ) : ℤ)) ∧
-      Nonempty (S.X₃ ≅ exteriorPower Q ((k + 1 + 1 : ℕ) : ℤ)) := by
-  let S' := @lineWedgeComplex _ X.sheaf L E Q (_root_.SheafOfModules.algebras _ L)
-      (_root_.SheafOfModules.algebras _ E) (_root_.SheafOfModules.algebras _ Q) f g w hL
+          (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower Q ((k + 1 : ℕ) : ℤ))) ∧
+      Nonempty (S.X₂ ≅ Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower E ((k + 1 + 1 : ℕ) : ℤ)) ∧
+      Nonempty (S.X₃ ≅ Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower Q ((k + 1 + 1 : ℕ) : ℤ)) := by
+  let S' := @lineWedgeComplex _ X.sheaf L E Q (Stacks.SheafOfModules.algebras _ L)
+      (Stacks.SheafOfModules.algebras _ E) (Stacks.SheafOfModules.algebras _ Q) f g w hL
       hS.exact hS.epi_g k
-  set T := S'.map (ofSiteModules X)
+  set T := S'.map (Stacks.AlgebraicGeometry.Scheme.Modules.ofSiteModules X)
   have hex : T.Exact := (@lineWedgeComplex_exact _ X.sheaf L E Q
-      (_root_.SheafOfModules.algebras _ L) (_root_.SheafOfModules.algebras _ E)
-      (_root_.SheafOfModules.algebras _ Q) f g w hL hS.exact hS.epi_g k).map (ofSiteModules X)
-  have hepi : Epi T.g := @Functor.map_epi _ _ _ _ (ofSiteModules X) _ _
-    _ _ (@epi_extHom_app _ X.sheaf L E Q (_root_.SheafOfModules.algebras _ E)
-      (_root_.SheafOfModules.algebras _ Q) f g w hS.exact hS.epi_g k)
+      (Stacks.SheafOfModules.algebras _ L) (Stacks.SheafOfModules.algebras _ E)
+      (Stacks.SheafOfModules.algebras _ Q) f g w hL hS.exact hS.epi_g k).map (Stacks.AlgebraicGeometry.Scheme.Modules.ofSiteModules X)
+  have hepi : Epi T.g := @Functor.map_epi _ _ _ _ (Stacks.AlgebraicGeometry.Scheme.Modules.ofSiteModules X) _ _
+    _ _ (@epi_extHom_app _ X.sheaf L E Q (Stacks.SheafOfModules.algebras _ E)
+      (Stacks.SheafOfModules.algebras _ Q) f g w hS.exact hS.epi_g k)
   refine ⟨T, ?_, ⟨Iso.refl _⟩, ⟨Iso.refl _⟩, ⟨Iso.refl _⟩⟩
-  have hE : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (1 + m) :=
+  have hE : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (1 + m) :=
     Stacks.Chow.GenuineChern.isFiniteLocallyFreeOfRank_of_shortExact _ hS 1 m ‹_› ‹_›
-  have h₂ : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} T.X₂
+  have h₂ : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} T.X₂
       ((1 + m).choose (k + 1 + 1)) :=
-    isFiniteLocallyFreeOfRank_exteriorPower E (1 + m) (k + 1 + 1)
-  have h₃ : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} T.X₃
+    Stacks.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower E (1 + m) (k + 1 + 1)
+  have h₃ : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} T.X₃
       (m.choose (k + 1 + 1)) :=
-    isFiniteLocallyFreeOfRank_exteriorPower Q m (k + 1 + 1)
+    Stacks.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower Q m (k + 1 + 1)
   have hK := Stacks.ProjectiveBundleSplitting.isFiniteLocallyFreeOfRank_kernel_of_epi
     T.g hepi _ _ h₂ h₃
   have hrk : (1 + m).choose (k + 1 + 1) - m.choose (k + 1 + 1) = 1 * m.choose (k + 1) := by
@@ -282,10 +282,10 @@ theorem exists_shortExact_exteriorPower_of_rank_one (m : ℕ)
     rw [Nat.add_comm 1 m, h]
     omega
   rw [hrk] at hK
-  have h₁ : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} T.X₁
+  have h₁ : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} T.X₁
       (1 * m.choose (k + 1)) :=
     Stacks.Chow.isFiniteLocallyFreeOfRank_tensor ‹_›
-      (isFiniteLocallyFreeOfRank_exteriorPower Q m (k + 1))
+      (Stacks.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower Q m (k + 1))
   have : IsIso (kernel.lift T.g T.f T.zero) :=
     (@Stacks.SheafOfModules.isIso_iff_epi_of_isFiniteLocallyFreeOfRank
       X.toLocallyRingedSpace.toRingedSpace inferInstance inferInstance _ _ _ h₁ hK _).2

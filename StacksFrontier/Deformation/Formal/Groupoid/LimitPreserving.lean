@@ -45,7 +45,8 @@ not go through the completion functor and needs no relation between the universe
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation
 
@@ -157,7 +158,7 @@ public theorem cofiberedCompletionRestrictionIso_inv
 
 section KanExtension
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 /- `adicQuotientDiagram` is a plain `def`, so `(adicQuotientDiagram S).obj j` and
 `artinianToComplete.obj (AdicTruncation.obj S j.unop)` are definitionally equal and not
@@ -300,3 +301,4 @@ public theorem isRightKanExtension_restriction
 end KanExtension
 
 end Deformation
+end Stacks

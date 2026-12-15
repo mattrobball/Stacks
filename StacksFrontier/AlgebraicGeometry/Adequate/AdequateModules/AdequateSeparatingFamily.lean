@@ -47,13 +47,13 @@ universe u m
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
 
 /-- The family of linearly adequate module-valued functors on the `A`-algebras of a chosen big
 site presented by maps of finite free `A`-modules, as a property of the adequate ones. The
 presentations form a type, which is what makes the family small. -/
 public abbrev linearlyAdequateFamilyOn :
-    ObjectProperty (adequateOn.{u, max u m} A (schemeSizeBelow B.cutoff)).FullSubcategory :=
+    ObjectProperty (adequateOn.{u, max u m} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).FullSubcategory :=
   ObjectProperty.ofObj (AdequateFunctor.ofLinearPresentationSite_large.{u, m} (A : Type u) B.cutoff)
 
 /-- **The linearly adequate functors separate the adequate module-valued functors on the
@@ -63,7 +63,7 @@ public theorem isSeparating_linearlyAdequateFamilyOn :
   AdequateFunctor.isSeparating_ofLinearPresentationSite_large.{u, m} B.base_mem
 
 variable (E : (adequate.{u, max u m} B).FullSubcategory ≌
-  (adequateOn.{u, max u m} A (schemeSizeBelow B.cutoff)).FullSubcategory)
+  (adequateOn.{u, max u m} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).FullSubcategory)
 
 /-- The family of linearly adequate functors on the `A`-algebras of the site, carried into
 `Adeq(𝒪)` by the inverse of an identification `E` of the two categories. -/

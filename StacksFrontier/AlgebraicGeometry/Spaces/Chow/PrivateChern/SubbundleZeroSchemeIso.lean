@@ -34,15 +34,17 @@ sheaves which is locally surjective is an isomorphism.
 * [Stacks Project, Tag 0ES8](https://stacks.math.columbia.edu/tag/0ES8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A morphism of presheaves `ι : A' ⟶ A` is a monomorphism** if `A'` is a sheaf and the base
 change of `ι` along a locally surjective `u : h_U ⟶ A` is a monomorphism `h_V ⟶ h_U`: two
@@ -79,7 +81,7 @@ theorem mono_of_isPullback_of_isLocallySurjective {A' A : (BigFppfOver B S hS)�
 attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
 
 variable {X : AlgebraicSpaces B S hS} {E F L : Modules.{u, u} B S hS X.obj X.property}
-  [hE : E.IsQuasicoherentOnSite] [hF : F.IsQuasicoherentOnSite]
+  [hE : (SheafOfModules.IsQuasicoherentOnSite E)] [hF : (SheafOfModules.IsQuasicoherentOnSite F)]
   (hfreeE : SheafOfModules.IsFiniteLocallyFreeOnSite E)
   (hfreeF : SheafOfModules.IsFiniteLocallyFreeOnSite F) (q : E ⟶ F)
   (hq : ∀ V : SmallEtale B S hS X.obj, Epi (chartModuleMap q V)) (i : L ⟶ E)
@@ -154,7 +156,7 @@ include hE hF in
 locally to the presenting chart `𝐏(ℰ_U)`, where `s` vanishes along it, so that it comes from
 the presenting chart `𝐏(ℱ_U)`. -/
 theorem isLocallySurjective_subbundleZeroSchemeLift (hiq : i ≫ q = 0)
-    (hC : (ShortComplex.mk i q hiq).ShortExact) (hLq : L.IsQuasicoherentOnSite)
+    (hC : (ShortComplex.mk i q hiq).ShortExact) (hLq : (SheafOfModules.IsQuasicoherentOnSite L))
     (h : projectiveBundle F hfreeF ⟶ (⟨(subbundleZeroScheme hfreeE i hL).val.toFunctor,
         (subbundleZeroScheme hfreeE i hL).property.1⟩ : AlgebraicSpaces B S hS))
     (hh : h ≫ ObjectProperty.homMk (subbundleZeroScheme hfreeE i hL).val.ι =
@@ -195,7 +197,7 @@ include hE hF in
 /-- **`𝐏(ℱ)` is the zero scheme `Z(σ)`**: the factorization of `ι : 𝐏(ℱ) ⟶ 𝐏(ℰ)` through
 `Z(σ)` is an isomorphism. -/
 theorem exists_iso_subbundleZeroScheme (hiq : i ≫ q = 0)
-    (hC : (ShortComplex.mk i q hiq).ShortExact) (hLq : L.IsQuasicoherentOnSite) :
+    (hC : (ShortComplex.mk i q hiq).ShortExact) (hLq : (SheafOfModules.IsQuasicoherentOnSite L)) :
     ∃ e : projectiveBundle F hfreeF ≅ (⟨(subbundleZeroScheme hfreeE i hL).val.toFunctor,
         (subbundleZeroScheme hfreeE i hL).property.1⟩ : AlgebraicSpaces B S hS),
       e.hom ≫ ObjectProperty.homMk (subbundleZeroScheme hfreeE i hL).val.ι =
@@ -219,3 +221,4 @@ theorem exists_iso_subbundleZeroScheme (hiq : i ≫ q = 0)
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

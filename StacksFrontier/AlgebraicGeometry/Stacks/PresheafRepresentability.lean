@@ -88,16 +88,18 @@ the point names, the backward direction the point
 * [Stacks Project, Tag 045A](https://stacks.math.columbia.edu/tag/045A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.OverShriek Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.OverShriek Opposite
 open CategoryTheory.PresheafOfCategories
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace Space
 
@@ -163,7 +165,7 @@ theorem isRepresentableByAlgebraicSpaces_iff_associatedMap
       (elementsMap_comp_eq a) (pointOfSchemePoint B S hS U ξ)
       (pointOfSchemePoint_comp_eq B S hS U ξ)
     have eH' : StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) (discreteProjection F) (discreteProjection G)
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) (discreteProjection F) (discreteProjection G)
           (pointOfSchemePoint B S hS U ξ) (elementsMap a)) (discreteProjection H) := eH
     have hW :=
       Space.isAlgebraicSpace_of_iso B U.left.obj U.left.property (isoOfEquivalenceOver eH' eW) hH
@@ -210,3 +212,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

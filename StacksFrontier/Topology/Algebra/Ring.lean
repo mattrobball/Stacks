@@ -57,6 +57,7 @@ and a homomorphism of topological rings is a continuous ring homomorphism.
 
 @[expose] public section
 
+namespace Stacks
 /-- **Stacks 0B22**.
 A ring `R` equipped with a topology is a topological ring if addition
 $(x, y) \mapsto x + y$ and multiplication $(x, y) \mapsto x \cdot y$ are continuous as maps
@@ -99,3 +100,4 @@ theorem stacksTopologicalRing_iff_isTopologicalRing
       hmul.comp (show Continuous (fun x : R => ((-1 : R), x)) by continuity)
     simpa using hm⟩
   exact ⟨⟩
+end Stacks

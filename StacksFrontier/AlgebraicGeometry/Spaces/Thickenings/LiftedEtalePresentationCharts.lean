@@ -33,36 +33,38 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.SurjectiveOnPoints
 * [Stacks Project, Tag 03I5](https://stacks.math.columbia.edu/tag/03I5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.OverShriek
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CategoryTheory.OverShriek
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-! ### Morphisms of schemes into a spectrum, read through a ring homomorphism -/
 
 /-- The morphism `X ⟶ Spec P` attached to a ring homomorphism `P →+* Γ(X, ⊤)`. -/
-noncomputable abbrev toSpecOfRingHom {X : Scheme.{u}} {P : Type u} [CommRing P]
-    (γ : P →+* Γ(X, ⊤)) : X ⟶ Spec (.of P) :=
-  X.toSpecΓ ≫ Spec.map (CommRingCat.ofHom γ)
+noncomputable abbrev toSpecOfRingHom {X : AlgebraicGeometry.Scheme.{u}} {P : Type u} [CommRing P]
+    (γ : P →+* Γ(X, ⊤)) : X ⟶ AlgebraicGeometry.Spec (.of P) :=
+  X.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom γ)
 
 /-- Precomposing `toSpecOfRingHom γ` with `k` is `toSpecOfRingHom` of `γ` followed by the map of
 global sections of `k`. -/
-theorem comp_toSpecOfRingHom {X Y : Scheme.{u}} {P : Type u} [CommRing P] (k : X ⟶ Y)
+theorem comp_toSpecOfRingHom {X Y : AlgebraicGeometry.Scheme.{u}} {P : Type u} [CommRing P] (k : X ⟶ Y)
     (γ : P →+* Γ(Y, ⊤)) :
     k ≫ toSpecOfRingHom γ = toSpecOfRingHom (k.appTop.hom.comp γ) := by
-  rw [toSpecOfRingHom, ← Category.assoc, Scheme.toSpecΓ_naturality, Category.assoc,
-    ← Spec.map_comp]
+  rw [toSpecOfRingHom, ← Category.assoc, AlgebraicGeometry.Scheme.toSpecΓ_naturality, Category.assoc,
+    ← AlgebraicGeometry.Spec.map_comp]
   rfl
 
 /-- Two morphisms into a spectrum which agree after a surjective flat morphism agree. -/
-theorem eq_of_comp_eq_of_flat_of_surjective {X Y Z : Scheme.{u}} [IsAffine Z] (p : X ⟶ Y)
-    [Flat p] [Surjective p] {f₁ f₂ : Y ⟶ Z} (h : p ≫ f₁ = p ≫ f₂) : f₁ = f₂ := by
-  refine ext_of_isAffine ?_
-  have h' := congrArg Scheme.Hom.appTop h
-  rw [Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop] at h'
+theorem eq_of_comp_eq_of_flat_of_surjective {X Y Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Z] (p : X ⟶ Y)
+    [AlgebraicGeometry.Flat p] [AlgebraicGeometry.Surjective p] {f₁ f₂ : Y ⟶ Z} (h : p ≫ f₁ = p ≫ f₂) : f₁ = f₂ := by
+  refine AlgebraicGeometry.ext_of_isAffine ?_
+  have h' := congrArg AlgebraicGeometry.Scheme.Hom.appTop h
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.Hom.comp_appTop] at h'
   ext x
   exact Scheme.Hom.appTop_injective_of_flat_of_surjective p (ConcreteCategory.congr_hom h' x)
 
@@ -71,11 +73,11 @@ theorem eq_of_comp_eq_of_flat_of_surjective {X Y Z : Scheme.{u}} [IsAffine Z] (p
 variable (B : BigFppfSite.{u})
 
 /-- The big fppf category over the terminal scheme `Spec ℤ`. -/
-abbrev IntOver := BigFppfOver B (⊤_ Scheme.{u}) (BigFppfSite.contains_terminal B)
+abbrev IntOver := BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) (BigFppfSite.contains_terminal B)
 
 /-- The spectrum of a countable ring is an object of the site. -/
 theorem contains_spec_of_countable (R : Type u) [CommRing R] [Countable R] :
-    B.Contains (Spec (.of R)) :=
+    B.Contains (AlgebraicGeometry.Spec (.of R)) :=
   BigFppfSite.contains_spec_of_mk_lt_cutoff B
     ((Cardinal.mk_le_aleph0 (α := R)).trans_lt B.aleph0_lt_cutoff)
 
@@ -101,7 +103,7 @@ theorem intHom_toScheme_map {W Y : IntOver B} (k : W ⟶ Y) :
 
 /-! ### Elements of a restricted representable presheaf -/
 
-variable (S : Scheme.{u}) (hS : B.Contains S)
+variable (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The structure morphism `S ⟶ Spec ℤ` in the site. -/
 noncomputable abbrev toInt : B.obj hS ⟶ B.obj (BigFppfSite.contains_terminal B) :=
@@ -221,12 +223,12 @@ theorem isPullback_eltInt {U' T' : BigFppfOver B S hS} {E Y : IntOver B} (π : U
 /-- The restriction to the site of `S` of an étale morphism of the site of `Spec ℤ` is étale after
 every representable base change. -/
 theorem presheaf_etale_relocalizeRestrict_map {E Y : IntOver B} (e : E ⟶ Y)
-    (he : Etale ((BigFppfOver.toScheme B _ _).map e)) :
-    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (he : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B _ _).map e)) :
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
         ((relocalizeRestrict (toInt B S hS)).map (yoneda.map e)) := by
   have : MorphismProperty.RespectsIso (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) :=
     MorphismProperty.RespectsIso.inverseImage _ _
   exact relative_relocalizeRestrict_map (toInt B S hS) (fun _ hs => hs)
@@ -263,15 +265,15 @@ theorem exists_iso_of_isPullback_of_isThickening {X : AlgebraicSpaces B S hS}
   exact ⟨⟨α, β, h₁, h₂⟩, hα₂, hα₁⟩
 
 /-- **The kernel of a surjective morphism of affine schemes on global sections is nil.** -/
-theorem ker_appTop_le_nilradical_of_surjective {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y]
-    (f : X ⟶ Y) [Surjective f] : RingHom.ker f.appTop.hom ≤ nilradical Γ(Y, ⊤) := by
-  have hSpec : Spec.map f.appTop = X.isoSpec.inv ≫ f ≫ Y.isoSpec.hom := by
-    rw [← Scheme.isoSpec_hom_naturality, Iso.inv_hom_id_assoc]
-  have _ : Surjective (Spec.map f.appTop) := by
+theorem ker_appTop_le_nilradical_of_surjective {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+    (f : X ⟶ Y) [AlgebraicGeometry.Surjective f] : RingHom.ker f.appTop.hom ≤ nilradical Γ(Y, ⊤) := by
+  have hSpec : AlgebraicGeometry.Spec.map f.appTop = X.isoSpec.inv ≫ f ≫ Y.isoSpec.hom := by
+    rw [← AlgebraicGeometry.Scheme.isoSpec_hom_naturality, Iso.inv_hom_id_assoc]
+  have _ : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map f.appTop) := by
     rw [hSpec]
     infer_instance
   have hc : Function.Surjective (PrimeSpectrum.comap f.appTop.hom) :=
-    (surjective_iff (Spec.map f.appTop)).mp inferInstance
+    (AlgebraicGeometry.surjective_iff (AlgebraicGeometry.Spec.map f.appTop)).mp inferInstance
   intro x hx
   rw [nilradical_eq_sInf, Submodule.mem_sInf]
   intro p hp
@@ -288,7 +290,7 @@ theorem surjective_of_isPullback_of_isThickening {X : AlgebraicSpaces B S hS}
     {G : Subfunctor X.obj} (hG : IsThickening B S hS X G) {V U : BigFppfOver B S hS}
     {φ : yoneda.obj V ⟶ X.obj} (ιU : U ⟶ V) (q : yoneda.obj U ⟶ G.toFunctor)
     (sqU : IsPullback (yoneda.map ιU) q φ G.ι) :
-    Surjective ((BigFppfOver.toScheme B S hS).map ιU) := by
+    AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map ιU) := by
   let W : AlgebraicSpaces B S hS := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩
   let Y : AlgebraicSpaces B S hS := ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
   have sq : IsPullback (ObjectProperty.homMk q : W ⟶ IsThickening.space B S hS hG)
@@ -302,3 +304,4 @@ theorem surjective_of_isPullback_of_isThickening {X : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

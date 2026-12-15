@@ -29,6 +29,7 @@ thickening is compared with the chart of its reduction.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
@@ -79,3 +80,4 @@ theorem RingHom.mem_range_of_isPushout_of_faithfullyFlat {A₀ B₀ C₀ : Type 
     hxx
   rwa [(Algebra.IsEffective.of_faithfullyFlat (R := A₀) (S := B₀)).eqLocus_includeLeft_includeRight]
     at hmem
+end Stacks

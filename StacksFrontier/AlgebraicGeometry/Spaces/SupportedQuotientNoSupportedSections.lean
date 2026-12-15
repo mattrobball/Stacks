@@ -149,6 +149,7 @@ carries none.  What it is for is Stacks 0864.
 * [Stacks Project, Tag 0864](https://stacks.math.columbia.edu/tag/0864)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -156,11 +157,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory.Abelian
 
 /-- **The map out of the cokernel of a kernel is a monomorphism.**  In an abelian category, if
 `i : N ⟶ F` is a kernel of `q : F ⟶ Q`, then the morphism `coker i ⟶ Q` induced by `q` is a
@@ -189,6 +191,7 @@ theorem mono_cokernel_desc_of_isLimit_kernelFork {C : Type*} [Category C] [Abeli
 end CategoryTheory.Abelian
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- An additive functor carries a morphism which is zero to the zero morphism.  Stated as a
 lemma rather than used through `CategoryTheory.Functor.map_zero` so that the substitution of the
@@ -202,6 +205,7 @@ theorem map_eq_zero_of_eq_zero {C : Type*} {D : Type*} [Category C] [Category D]
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -218,7 +222,7 @@ closed, and the hypothesis says exactly that it is contained in the open zero lo
 the maximality of the latter (`AlgebraicGeometry.Space.largestOpenZeroLocus_maximal`, Stacks
 04KA). -/
 theorem sectionSupportedIn_of_restrict_eq_zero_of_imageInOpen
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (T : Set (points B S hS X.obj)) (hT : IsClosed T)
     (F : Modules.{u, u} B S hS X.obj X.property)
     (W : SmallEtale B S hS X.obj) (s : F.val.obj (op W))
@@ -252,7 +256,7 @@ This is the half of the kernel description that
 `StacksFrontier/AlgebraicGeometry/Spaces/SupportedSectionsPushforward.lean` proves and keeps
 private, inside its `sectionSupportedIn_iff_restrict_eq_zero`. -/
 theorem restrict_eq_zero_of_sectionSupportedIn_of_imageInOpen
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (T : Set (points B S hS X.obj))
     (F : Modules.{u, u} B S hS X.obj X.property)
     (W : SmallEtale B S hS X.obj) (s : F.val.obj (op W))
@@ -270,7 +274,7 @@ theorem restrict_eq_zero_of_sectionSupportedIn_of_imageInOpen
 
 section Factorisation
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {V X : AlgebraicSpaces B S hS}
 
 /-- **A chart of `X` whose structure morphism factors through an étale `j : V ⟶ X` comes from a
@@ -327,7 +331,7 @@ comes from a chart of `V` by
 section dying on every such subchart is supported on `T` by
 `AlgebraicGeometry.Space.sectionSupportedIn_of_restrict_eq_zero_of_imageInOpen`. -/
 theorem kernelSectionsSupportedIn_etaleModulePullbackAdjunction_unit
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {V X : AlgebraicSpaces B S hS} (j : V ⟶ X) (hj : IsEtale B S hS j.hom) [Mono j.hom]
     (T : Set (points B S hS X.obj)) (hT : IsClosed T)
     (hfac : ∀ (A : BigFppfOver B S hS) (f : yoneda.obj A ⟶ X.obj),
@@ -357,7 +361,7 @@ theorem kernelSectionsSupportedIn_etaleModulePullbackAdjunction_unit
 
 /-- A module with no sections supported on `A` has zero supported-sections inclusion. -/
 private theorem supportedSectionsSubmodule_ι_eq_zero_aux
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (Y : AlgebraicSpaces B S hS) (A : Set (points B S hS Y.obj))
     (G : Modules.{u, u} B S hS Y.obj Y.property) (hG : HasNoSectionsSupportedIn B S hS Y A G) :
     (supportedSectionsSubmodule B S hS Y.obj Y.property A G).ι = 0 := by
@@ -370,7 +374,7 @@ Stacks 0859 at the empty set is the zero morphism: a section whose support is co
 empty preimage of a set has empty support, hence is zero by
 `AlgebraicGeometry.Space.eq_zero_of_supportOfSection_eq_empty`. -/
 theorem supportedSectionsSubmodule_ι_eq_zero
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (Y : AlgebraicSpaces B S hS) (A : Set (points B S hS Y.obj)) (hA : A = ∅)
     (G : Modules.{u, u} B S hS Y.obj Y.property) :
     (supportedSectionsSubmodule B S hS Y.obj Y.property A G).ι = 0 :=
@@ -382,7 +386,7 @@ theorem supportedSectionsSubmodule_ι_eq_zero
 no sections supported on `T`: a supported section is a section of that submodule, by Stacks
 0859. -/
 theorem hasNoSectionsSupportedIn_of_range_subset_zero
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : AlgebraicSpaces B S hS} (T : Set (points B S hS X.obj))
     (M : Modules.{u, u} B S hS X.obj X.property)
     (h : ∀ W : SmallEtale B S hS X.obj,
@@ -393,7 +397,7 @@ theorem hasNoSectionsSupportedIn_of_range_subset_zero
 
 /-- The image of the zero morphism of `𝒪`-modules on the sections over a chart is zero. -/
 theorem range_val_app_zero_subset
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y : AlgebraicSpaces B S hS} (M N : Modules.{u, u} B S hS Y.obj Y.property)
     (W : (SmallEtale B S hS Y.obj)ᵒᵖ) :
     Set.range ((0 : M ⟶ N).val.app W) ⊆ {0} := by
@@ -403,7 +407,7 @@ theorem range_val_app_zero_subset
 /-- A direct image along `j` has no sections supported on a closed `T` as soon as the inclusion
 of the submodule of sections supported over `|j|⁻¹T` is the zero morphism. -/
 theorem hasNoSectionsSupportedIn_pushforwardModules_of_ι_eq_zero
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {V X : AlgebraicSpaces B S hS} (j : V ⟶ X)
     (T : Set (points B S hS X.obj)) (hT : IsClosed T) (G : Modules.{u, u} B S hS V.obj V.property)
     (hι :
@@ -414,7 +418,7 @@ theorem hasNoSectionsSupportedIn_pushforwardModules_of_ι_eq_zero
   have hadd : ((smallEtaleRingedToposHom B S hS j).pushforwardModules).Additive :=
     pushforwardModules_eq_modulePushforward B S hS j ▸
       (inferInstance : (modulePushforward B S hS j).Additive)
-  have hmap := Functor.map_eq_zero_of_eq_zero
+  have hmap := CategoryTheory.Functor.map_eq_zero_of_eq_zero
     ((smallEtaleRingedToposHom B S hS j).pushforwardModules)
     (supportedSectionsSubmodule B S hS V.obj V.property (pointsMap B S hS V.obj j.hom ⁻¹' T) G).ι
     hι
@@ -437,7 +441,7 @@ of `G` has empty support, hence is zero
 downstairs is the zero morphism, its direct image is zero as the direct image is additive, and
 the image in question is `{0}`. -/
 theorem hasNoSectionsSupportedIn_pushforwardModules
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {V X : AlgebraicSpaces B S hS} (j : V ⟶ X)
     (T : Set (points B S hS X.obj)) (hT : IsClosed T)
     (hempty : pointsMap B S hS V.obj j.hom ⁻¹' T = ∅)
@@ -455,7 +459,7 @@ This is `AlgebraicGeometry.Space.hasNoSectionsSupportedIn_pushforwardModules` tr
 `AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward`, which identifies the direct
 image attached to the morphism of ringed topoi of Stacks 03G8 with it. -/
 theorem hasNoSectionsSupportedIn_modulePushforward
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {V X : AlgebraicSpaces B S hS} (j : V ⟶ X)
     (T : Set (points B S hS X.obj)) (hT : IsClosed T)
     (hempty : pointsMap B S hS V.obj j.hom ⁻¹' T = ∅)
@@ -471,7 +475,7 @@ the inclusion of the submodule of Stacks 0859 is the zero morphism.  This is
 `AlgebraicGeometry.Space.HasNoSectionsSupportedIn` unwound through Stacks 0859;
 `AlgebraicGeometry.Space.supportedSectionsSubmodule_ι_eq_zero` is its case of an empty `A`. -/
 theorem supportedSectionsSubmodule_ι_eq_zero_of_hasNoSectionsSupportedIn
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (Y : AlgebraicSpaces B S hS) (A : Set (points B S hS Y.obj))
     (G : Modules.{u, u} B S hS Y.obj Y.property) (hG : HasNoSectionsSupportedIn B S hS Y A G) :
     (supportedSectionsSubmodule B S hS Y.obj Y.property A G).ι = 0 :=
@@ -492,7 +496,7 @@ at an empty inverse image: by Stacks 085B
 sections of `G` supported over `|j|⁻¹T`, and that inclusion is the zero morphism by
 `AlgebraicGeometry.Space.supportedSectionsSubmodule_ι_eq_zero_of_hasNoSectionsSupportedIn`. -/
 theorem hasNoSectionsSupportedIn_pushforwardModules_of_preimage
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {V X : AlgebraicSpaces B S hS} (j : V ⟶ X)
     (T : Set (points B S hS X.obj)) (hT : IsClosed T)
     (G : Modules.{u, u} B S hS V.obj V.property)
@@ -508,7 +512,7 @@ theorem hasNoSectionsSupportedIn_pushforwardModules_of_preimage
 This is `AlgebraicGeometry.Space.hasNoSectionsSupportedIn_pushforwardModules_of_preimage`
 transported along `AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward`. -/
 theorem hasNoSectionsSupportedIn_modulePushforward_of_preimage
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {V X : AlgebraicSpaces B S hS} (j : V ⟶ X)
     (T : Set (points B S hS X.obj)) (hT : IsClosed T)
     (G : Modules.{u, u} B S hS V.obj V.property)
@@ -551,7 +555,7 @@ the identification of this unit at `SheafOfModules.unit (structureRingSheaf …)
 `AlgebraicGeometry.Space.moduleChartProjection_ext` to compare the two chartwise.  Until then
 `hinj` is an input a consumer must supply. -/
 theorem hasNoSectionsSupportedIn_of_injective_etaleModulePullbackAdjunction_unit
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {V X : AlgebraicSpaces B S hS} (j : V ⟶ X) (hjE : IsEtale B S hS j.hom)
     (T : Set (points B S hS X.obj)) (hT : IsClosed T)
     (hempty : pointsMap B S hS V.obj j.hom ⁻¹' T = ∅)
@@ -575,7 +579,7 @@ hypothesis `hQ` of `AlgebraicGeometry.Space.exists_supportedQuotientIso` and of
 `AlgebraicGeometry.Space.exists_strictTransformSheafIso` at the projection onto the quotient.
 See the module documentation for the argument. -/
 theorem hasNoSectionsSupportedIn_cokernel_supportedSectionsSubmodule
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (T : Set (points B S hS X.obj)) (hT : IsClosed T)
     (F : Modules.{u, u} B S hS X.obj X.property) :
     HasNoSectionsSupportedIn B S hS X T
@@ -612,7 +616,7 @@ theorem hasNoSectionsSupportedIn_cokernel_supportedSectionsSubmodule
   set k := cokernel.desc (supportedSectionsSubmodule B S hS X.obj X.property T F).ι
     ((etaleModulePullbackAdjunction B S hS j hjE).unit.app F) hw with hk
   have hmono : Mono k :=
-    Abelian.mono_cokernel_desc_of_isLimit_kernelFork _ _ hw
+    CategoryTheory.Abelian.mono_cokernel_desc_of_isLimit_kernelFork _ _ hw
       (isLimit_kernelFork_supportedSectionsInclusion T _ hq hQ)
   have hfmono : Mono ((SheafOfModules.forget _).map k) := inferInstance
   exact hasNoSectionsSupportedIn_of_injective T k
@@ -621,3 +625,4 @@ theorem hasNoSectionsSupportedIn_cokernel_supportedSectionsSubmodule
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -110,15 +110,17 @@ sheaf case appears here.
 * [Stacks Project, Tag 0CID](https://stacks.math.columbia.edu/tag/0CID)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -208,14 +210,14 @@ private theorem isFlatAt_of_comp {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 is a re-derivation of a `private` lemma of
 `StacksFrontier.AlgebraicGeometry.FibreDimensionBaseChange.Composite`, repeated here rather than
 reached by `import all` so that this module does not acquire that file's import cone. -/
-private theorem schemeIsFlatAt_comp_of_isIso {P Q A : Scheme.{u}} (e : P ⟶ Q) [IsIso e]
+private theorem schemeIsFlatAt_comp_of_isIso {P Q A : AlgebraicGeometry.Scheme.{u}} (e : P ⟶ Q) [IsIso e]
     (q : Q ⟶ A) (t : P) (hflat : AlgebraicGeometry.IsFlatAt q.toLRSHom.toShHom (e t)) :
     AlgebraicGeometry.IsFlatAt (e ≫ q).toLRSHom.toShHom t := by
   have hbij : Function.Bijective (e.stalkMap t).hom := ConcreteCategory.bijective_of_isIso _
   have hcomp : ((q.stalkMap (e t) ≫ e.stalkMap t).hom).Flat := by
     rw [CommRingCat.hom_comp]
     exact (RingHom.Flat.comp_iff_of_bijective_left hbij).mpr hflat
-  have heq := congrArg CommRingCat.Hom.hom (Scheme.Hom.stalkMap_comp e q t)
+  have heq := congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap_comp e q t)
   change ((e ≫ q).stalkMap t).hom.Flat
   exact heq ▸ hcomp
 
@@ -225,12 +227,12 @@ flat at the image point. This is
 `AlgebraicGeometry.isFlatAt_pullback_fst_of_isFlatAt` transported along the comparison with the
 canonical fibre product, and it is a re-derivation of a `private` lemma of
 `StacksFrontier.AlgebraicGeometry.FibreDimensionBaseChange.Composite`. -/
-private theorem schemeIsFlatAt_of_isPullback {P A X' Y' : Scheme.{u}} {p : P ⟶ A} {q : P ⟶ X'}
+private theorem schemeIsFlatAt_of_isPullback {P A X' Y' : AlgebraicGeometry.Scheme.{u}} {p : P ⟶ A} {q : P ⟶ X'}
     {w : A ⟶ Y'} {f : X' ⟶ Y'} (hsq : IsPullback p q w f) (t : P)
     (hflat : AlgebraicGeometry.IsFlatAt f.toLRSHom.toShHom (q t)) :
     AlgebraicGeometry.IsFlatAt p.toLRSHom.toShHom t := by
   have hsnd : (Limits.pullback.snd w f) (hsq.isoPullback.hom t) = q t := by
-    rw [← Scheme.Hom.comp_apply, hsq.isoPullback_hom_snd]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hsq.isoPullback_hom_snd]
   have hbase : AlgebraicGeometry.IsFlatAt (Limits.pullback.fst w f).toLRSHom.toShHom
       (hsq.isoPullback.hom t) :=
     AlgebraicGeometry.isFlatAt_pullback_fst_of_isFlatAt w f _ (by rw [hsnd]; exact hflat)
@@ -261,12 +263,12 @@ private theorem isFlatAt_of_isPullback
     Space.IsFlatAt B S hS f'.hom x' := by
   classical
   have _ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderComposition :=
     Space.inverseImage_isStableUnderComposition B S hS Space.etale_isStableUnderComposition
   have hQbc := MorphismProperty.relative_isStableUnderBaseChange
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) (F := yoneda)
   obtain ⟨U, V, U', V', p, q, pU, pV', v, a, b, c, hcharts, hap, hbq, hcX, hcY,
       hvSurj, hvEtale, haSurj, haEtale, hbSurj, hbEtale, hcSurj, hcEtale⟩ :=
@@ -287,7 +289,7 @@ private theorem isFlatAt_of_isPullback
   have heInvSnd : e.inv ≫ f'.hom = Limits.pullback.snd f.hom g.hom := by
     rw [← heSnd, ← Category.assoc, e.inv_hom_id, Category.id_comp]
   have hcXEtale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (c ≫ e.inv) :=
     have _ : IsIso e.inv := ⟨e.hom, e.inv_hom_id, e.hom_inv_id⟩
     MorphismProperty.RespectsIso.postcomp _ e.inv c hcEtale
@@ -369,7 +371,7 @@ private theorem isFlatAt_of_isPullback
       (BigFppfOver.toScheme B S hS).map pU
         (((BigFppfOver.toScheme B S hS).map r.value) (IsLocalRing.closedPoint r.carrier))
     rw [Functor.map_comp]
-    exact Scheme.Hom.comp_apply _ _ _
+    exact AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _
   refine (Space.holdsOnEveryEtaleChartAtPoint_iff_some B S hS _
     MorphismOfGerms.isEtaleLocalOnSourceAndTarget_isFlat X₁.property Y₁.property
     f'.hom x').mpr ⟨chartF', ?_⟩
@@ -457,9 +459,9 @@ structure PointedFlatDiagram {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (
   flatB : Stack.HasPropertyOnSomeSmoothDiagram B S hS
     (fun _ _ g => Space.IsFlat B S hS g) b
   /-- every comparison 1-morphism to a 2-fibre product of the cospan `(b, f)` is flat -/
-  flatComparison : ∀ (Q : Bicategory.TwoCommSq b f.hom)
-    (_hQ : Bicategory.IsTwoFibreProduct Q)
-    (k : Bicategory.TwoCommSq.PreHom
+  flatComparison : ∀ (Q : CategoryTheory.Bicategory.TwoCommSq b f.hom)
+    (_hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
+    (k : CategoryTheory.Bicategory.TwoCommSq.PreHom
       (Stack.diagramCone B S hS f.hom a b h iso) Q),
     Stack.HasPropertyOnSomeSmoothDiagram B S hS
       (fun _ _ g => Space.IsFlat B S hS g) k.hom
@@ -495,9 +497,9 @@ private theorem PointedFlatDiagram.source_flat
     Bicategory.InducedBicategory.mkHom d.b
   let Qs := Stack.twoFibreProductSquareAlgebraicStacks B S hS bst f
   have hQs := Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS bst f
-  have hQ : Bicategory.IsTwoFibreProduct Qs.underlying :=
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Qs.underlying :=
     Stack.isTwoFibreProduct_underlying_algebraicStacks B S hS Qs hQs
-  let k : Bicategory.TwoCommSq.PreHom (Stack.diagramCone B S hS f.hom d.a d.b d.h d.iso)
+  let k : CategoryTheory.Bicategory.TwoCommSq.PreHom (Stack.diagramCone B S hS f.hom d.a d.b d.h d.iso)
     Qs.underlying := Quotient.out (hQ.from _)
   have hk : IsFlat B S hS
       (Bicategory.InducedBicategory.mkHom k.hom :
@@ -505,7 +507,7 @@ private theorem PointedFlatDiagram.source_flat
     d.flatComparison Qs.underlying hQ k
   exact Stack.hasPropertyOnSomeSmoothDiagram_of_twoIso B S hS _ k.isoSnd.symm
     (isFlat_comp B S hS _ Qs.snd hk
-      (isFlat_baseChange B S hS bst f Qs.swap (Bicategory.isTwoFibreProduct_swap hQs) d.flatB))
+      (isFlat_baseChange B S hS bst f Qs.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQs) d.flatB))
 
 /-- **A morphism of representing presheaves recovers its 1-morphism up to a 2-isomorphism.**
 Let `g : 𝒳 ⟶ W'` be a 1-morphism from a category fibred in groupoids represented by an algebraic
@@ -518,10 +520,10 @@ Both induce the same morphism of representing presheaves — the left by
 `AlgebraicGeometry.Stack.representingMap_equivalenceOverInvMap` — so the uniqueness clause of
 **Stacks 04SW** supplies the 2-isomorphism. -/
 private theorem nonempty_twoIso_associatedMap_representingMap
-    {𝒬 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒬 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     {W U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (e : StacksRepresentableCFG.EquivalenceOver 𝒬.val.p
-      (presheafOfCategories (W ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p)
     (g : 𝒬 ⟶ Stack.fibredCategory B S hS U) :
     Nonempty ((Stack.associatedMap B S hS (Stack.representingMap B S hS 𝒬
           (Stack.fibredCategory B S hS U) W U e
@@ -543,7 +545,7 @@ private theorem flat_representingMap_pointsMap_eq
     {𝒬 : Stack.AlgebraicStacks.{u, w} B S hS} {W Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hW : IsAlgebraicSpace B S hS W) (hY : IsAlgebraicSpace B S hS Y)
     (e : StacksRepresentableCFG.EquivalenceOver 𝒬.val.val.p
-      (presheafOfCategories (W ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p)
     (c : 𝒬 ⟶ Stack.algebraicSpaceStack.{u, w} B S hS Y hY) (zW : Space.points B S hS W)
     {pbar : Stack.points B S hS 𝒬.val.val 𝒬.val.property}
     (hzW : Stack.spacePointMap B S hS W 𝒬.val
@@ -590,7 +592,7 @@ private theorem exists_flat_space_common_refinement_of_square
     (ast : Stack.algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
     (bst : Stack.algebraicSpaceStack.{u, w} B S hS V hV ⟶ 𝒳)
     (ha : IsFlat B S hS ast) (hb : IsFlat B S hS bst)
-    (P : Bicategory.TwoCommSq ast bst) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq ast bst) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hrep : Stack.IsRepresentableByAlgebraicSpace B S hS P.pt.val)
     (u : Space.points B S hS U) (v : Space.points B S hS V)
     (huv : Stack.spacePointMap B S hS U 𝒳.val ast.hom.hom u =
@@ -603,7 +605,7 @@ private theorem exists_flat_space_common_refinement_of_square
         (Stack.associatedMap B S hS q).val ≫ bst.hom) := by
   classical
   have hPfst := isFlat_baseChange B S hS bst ast P hP hb
-  have hPsnd := isFlat_baseChange B S hS ast bst P.swap (Bicategory.isTwoFibreProduct_swap hP) ha
+  have hPsnd := isFlat_baseChange B S hS ast bst P.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) ha
   obtain ⟨W, hW, ⟨e⟩⟩ := hrep
   have e1 := congrFun (Stack.spacePointMap_eq_pointsMap_comp B S hS U 𝒳.val ast.hom.hom) u
   have e2 := congrFun (Stack.spacePointMap_eq_pointsMap_comp B S hS V 𝒳.val bst.hom.hom) v
@@ -619,7 +621,7 @@ private theorem exists_flat_space_common_refinement_of_square
     ⟨Bicategory.whiskerRightIso ep ast.hom ≪≫
       Bicategory.associator (Stack.equivalenceOverInvMap B S hS W e) P.fst.hom ast.hom ≪≫
       Bicategory.whiskerLeftIso (Stack.equivalenceOverInvMap B S hS W e)
-        (Bicategory.InducedBicategory.isoHom P.iso) ≪≫
+        (CategoryTheory.Bicategory.InducedBicategory.isoHom P.iso) ≪≫
       (Bicategory.associator (Stack.equivalenceOverInvMap B S hS W e) P.snd.hom bst.hom).symm ≪≫
       Bicategory.whiskerRightIso eq'.symm bst.hom⟩⟩
 
@@ -635,20 +637,20 @@ postcomposing its right vertical 1-morphism with that equivalence, which keeps i
 morphism of algebraic spaces untouched. -/
 private theorem hasPropertyOnSomeSmoothDiagram_preHom_of_preHom
     (P : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u))
-    {𝒵 𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴} {T Q₁ Q₂ : Bicategory.TwoCommSq g f}
-    (hQ₁ : Bicategory.IsTwoFibreProduct Q₁) (hQ₂ : Bicategory.IsTwoFibreProduct Q₂)
-    (k₁ : Bicategory.TwoCommSq.PreHom T Q₁) (k₂ : Bicategory.TwoCommSq.PreHom T Q₂)
+    {𝒵 𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴} {T Q₁ Q₂ : CategoryTheory.Bicategory.TwoCommSq g f}
+    (hQ₁ : CategoryTheory.Bicategory.IsTwoFibreProduct Q₁) (hQ₂ : CategoryTheory.Bicategory.IsTwoFibreProduct Q₂)
+    (k₁ : CategoryTheory.Bicategory.TwoCommSq.PreHom T Q₁) (k₂ : CategoryTheory.Bicategory.TwoCommSq.PreHom T Q₂)
     (hk : Stack.HasPropertyOnSomeSmoothDiagram B S hS P k₁.hom) :
     Stack.HasPropertyOnSomeSmoothDiagram B S hS P k₂.hom := by
   classical
   obtain ⟨U, V, hU, hV, a, b, h₀, ⟨η⟩, ha, hasurj, hb, hPh⟩ := hk
-  let d : Bicategory.TwoCommSq.PreHom Q₁ Q₂ := Quotient.out (hQ₂.from Q₁)
-  obtain ⟨θ, -, -⟩ : Bicategory.TwoCommSq.PreHom.Rel (k₁.comp d) k₂ :=
+  let d : CategoryTheory.Bicategory.TwoCommSq.PreHom Q₁ Q₂ := Quotient.out (hQ₂.from Q₁)
+  obtain ⟨θ, -, -⟩ : CategoryTheory.Bicategory.TwoCommSq.PreHom.Rel (k₁.comp d) k₂ :=
     Quotient.exact (hQ₂.hom_ext (Quotient.mk _ (k₁.comp d)) (Quotient.mk _ k₂))
   refine ⟨U, V, hU, hV, a, b ≫ d.hom, h₀, ⟨?_⟩, ha, hasurj,
     Stack.isRelativelySmooth_comp_of_isEquivalence B S hS b d.hom
-      (Bicategory.isEquivalence_of_isTwoFibreProduct hQ₁ hQ₂ d) hb, hPh⟩
+      (CategoryTheory.Bicategory.isEquivalence_of_isTwoFibreProduct hQ₁ hQ₂ d) hb, hPh⟩
   exact (Bicategory.associator (Stack.associatedMap B S hS h₀).val b d.hom).symm ≪≫
     Bicategory.whiskerRightIso η d.hom ≪≫ Bicategory.associator a k₁.hom d.hom ≪≫
     Bicategory.whiskerLeftIso a θ
@@ -716,10 +718,10 @@ private theorem nonempty_pointedFlatDiagram
     Bicategory.InducedBicategory.mkHom b
   let Ps := Stack.twoFibreProductSquareAlgebraicStacks B S hS bst f
   have hPs := Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS bst f
-  let R : Bicategory.TwoCommSq b f.hom :=
-    CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b f.hom
-  have hR : Bicategory.IsTwoFibreProduct R :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} b f.hom
+  let R : CategoryTheory.Bicategory.TwoCommSq b f.hom :=
+    CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b f.hom
+  have hR : CategoryTheory.Bicategory.IsTwoFibreProduct R :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} b f.hom
   obtain ⟨v, hv⟩ := hbsurj (Stack.pointsMap B S hS 𝒳.val.val 𝒳.val.property
     𝒴.val.property f.hom.hom x)
   have hvcomp := congrFun (Stack.spacePointMap_eq_pointsMap_comp B S hS V 𝒴.val b.hom) v
@@ -738,7 +740,7 @@ private theorem nonempty_pointedFlatDiagram
     Bicategory.whiskerRightIso eh b ≪≫ Bicategory.associator i R.fst b ≪≫
       Bicategory.whiskerLeftIso i R.iso ≪≫
       (Bicategory.associator i R.snd f.hom).symm
-  let j : Bicategory.TwoCommSq.PreHom
+  let j : CategoryTheory.Bicategory.TwoCommSq.PreHom
       (Stack.diagramCone B S hS f.hom a₀ b h₀ η) R :=
     { hom := i
       isoFst := eh
@@ -762,3 +764,4 @@ private theorem nonempty_pointedFlatDiagram
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

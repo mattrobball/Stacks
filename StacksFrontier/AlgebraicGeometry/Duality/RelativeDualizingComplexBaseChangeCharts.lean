@@ -18,32 +18,34 @@ is again the restriction of `gU × gU`.
 * `AlgebraicGeometry.Scheme.Hom.DiagonalOpen.restrictBaseChangeHom`: `w_U : W'_{U'} ⟶ W_U`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom.DiagonalOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S S' X' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'}
+variable {X S S' X' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'}
   (hpb : IsPullback g' f' f g) (D : DiagonalOpen f) (D' : DiagonalOpen f')
   (w : D'.W ⟶ D.W) (hw : w ≫ D.ι = D'.ι ≫ pullbackMapOfIsPullback hpb)
-  {U U' : Scheme.{u}} (jU : U ⟶ X) [IsOpenImmersion jU] (jU' : U' ⟶ X') [IsOpenImmersion jU']
+  {U U' : AlgebraicGeometry.Scheme.{u}} (jU : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion jU] (jU' : U' ⟶ X') [AlgebraicGeometry.IsOpenImmersion jU']
   (gU : U' ⟶ U) (hgU : gU ≫ jU = jU' ≫ g')
 
-omit [IsOpenImmersion jU] [IsOpenImmersion jU'] in
+omit [AlgebraicGeometry.IsOpenImmersion jU] [AlgebraicGeometry.IsOpenImmersion jU'] in
 include hpb hgU in
 /-- The square `U' ⟶ U ⟶ S` and `U' ⟶ S' ⟶ S` commutes: `gU ≫ jU ≫ f = (jU' ≫ f') ≫ g`. -/
 theorem restrictBaseChange_comm : gU ≫ jU ≫ f = (jU' ≫ f') ≫ g := by
   rw [← Category.assoc, hgU, Category.assoc, Category.assoc, hpb.w]
 
 /-- `gU × gU : U' ×_{S'} U' ⟶ U ×_S U`. -/
-abbrev restrictPullbackMap : pullback (jU' ≫ f') (jU' ≫ f') ⟶ pullback (jU ≫ f) (jU ≫ f) :=
+abbrev restrictPullbackMap : Limits.pullback (jU' ≫ f') (jU' ≫ f') ⟶ Limits.pullback (jU ≫ f) (jU ≫ f) :=
   pullback.map _ _ _ _ gU gU g (restrictBaseChange_comm hpb jU jU' gU hgU).symm
     (restrictBaseChange_comm hpb jU jU' gU hgU).symm
 
-omit [IsOpenImmersion jU] [IsOpenImmersion jU'] in
+omit [AlgebraicGeometry.IsOpenImmersion jU] [AlgebraicGeometry.IsOpenImmersion jU'] in
 include hgU in
 /-- The map `gU × gU` is compatible with `g' × g'` under the open immersions
 `U' ×_{S'} U' ⟶ X' ×_{S'} X'` and `U ×_S U ⟶ X ×_S X` induced by `jU'` and `jU`. -/
@@ -82,3 +84,4 @@ theorem restrictBaseChangeHom_ι :
 end AlgebraicGeometry.Scheme.Hom.DiagonalOpen
 
 end
+end Stacks

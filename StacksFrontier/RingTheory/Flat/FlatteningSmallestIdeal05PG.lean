@@ -89,9 +89,10 @@ the primes of `B₁ ⊗_A A'` lying over `𝔪_{A'}` and over the stage prime.
 * [Stacks Project, Tag 05PG](https://stacks.math.columbia.edu/tag/05PG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u v w x
 
@@ -122,6 +123,7 @@ theorem Set.Nonempty.exists_codirected_sInf_eq {α : Type u} [CompleteLattice α
       exact Finset.le_inf fun J hJ ↦ sInf_le (hT hJ)
 
 namespace Module.FlatAtPointSituation
+open scoped _root_.Module
 
 /-- The intersection of two flattening ideals flattens the situation.
 
@@ -154,7 +156,7 @@ theorem flattensSInf_iff_codirected (S : FlatAtPointSituation.{u, v, w}) :
     S.FlattensSInf ↔ ∀ 𝒟 : Set (Ideal S.A), 𝒟.Nonempty → DirectedOn (· ≥ ·) 𝒟 →
       (∀ J ∈ 𝒟, S.Flattens J) → S.Flattens (sInf 𝒟) := by
   refine ⟨fun h 𝒟 h𝒟 _ h' ↦ h 𝒟 h𝒟 h', fun h 𝒥 h𝒥 h' ↦ ?_⟩
-  obtain ⟨𝒟, h𝒟ne, h𝒟dir, h𝒟fin, h𝒟inf⟩ := h𝒥.exists_codirected_sInf_eq
+  obtain ⟨𝒟, h𝒟ne, h𝒟dir, h𝒟fin, h𝒟inf⟩ := (Set.Nonempty.exists_codirected_sInf_eq h𝒥)
   refine h𝒟inf ▸ h 𝒟 h𝒟ne h𝒟dir fun K hK ↦ ?_
   obtain ⟨T, hT, hTne, rfl⟩ := h𝒟fin K hK
   exact Flattens.finsetInf hTne fun J hJ ↦ h' J (hT hJ)
@@ -168,7 +170,7 @@ flattens by `Module.FlatAtPointSituation.Flattens.inf`, and
 part (2) — puts a finitely generated flattening ideal below it. They are cofinal downwards for
 the same reason, so their infimum is `Module.FlatAtPointSituation.flatteningIdeal`. -/
 theorem exists_codirected_fg_sInf_eq_flatteningIdeal (S : FlatAtPointSituation.{u, v, w})
-    (hS : (algebraMap S.A S.B).EssentiallyOfFinitePresentation)
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap S.A S.B)))
     [Module.FinitePresentation S.B S.M] :
     ∃ 𝒟 : Set (Ideal S.A), 𝒟.Nonempty ∧ DirectedOn (· ≥ ·) 𝒟 ∧
       (∀ J ∈ 𝒟, J.FG ∧ S.Flattens J) ∧ sInf 𝒟 = S.flatteningIdeal := by
@@ -200,7 +202,7 @@ supplies. -/
 @[ega "IV 11.4.4" "partial"]
 theorem flattensSInf_of_isArtinianRing (S : FlatAtPointSituation.{u, v, w})
     [IsArtinianRing S.A] : S.FlattensSInf := by
-  obtain ⟨I, hI, hmin⟩ := _root_.exists_least_flat_quotient_ideal (R := S.A) (M := S.M)
+  obtain ⟨I, hI, hmin⟩ := exists_least_flat_quotient_ideal (R := S.A) (M := S.M)
   intro 𝒥 _ h
   exact ((S.flattens_iff_flat_quotient I).mpr hI).mono
     (le_sInf fun J hJ ↦ hmin J ((S.flattens_iff_flat_quotient J).mp (h J hJ)))
@@ -237,3 +239,4 @@ theorem Flattens.of_conditionOn_of_flat {S : FlatAtPointSituation.{u, v, w}} (J 
 end Module.FlatAtPointSituation
 
 end
+end Stacks

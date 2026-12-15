@@ -18,7 +18,9 @@ after passage to the square-zero quotient.
 
 @[expose] public section
 
+namespace Stacks
 namespace RingHom.FormallySmoothTop
+open scoped _root_.RingHom
 
 /-- Algebraic formal smoothness implies topological formal smoothness for an adic target. -/
 @[stacks 07EC, ega "0 19.3.8" "discrete topologies"]
@@ -68,3 +70,4 @@ theorem of_formallySmooth_of_isAdic.{u, v, w}
   exact ⟨g.toRingHom, hcont, RingHom.ext g.commutes, hgbarEq⟩
 
 end RingHom.FormallySmoothTop
+end Stacks

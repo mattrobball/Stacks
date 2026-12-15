@@ -111,9 +111,9 @@ theorem isFiniteType_rightDerivedPlus_of_forall_isAffineOpen {X S : Scheme.{u}} 
     [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     (F : X.Modules) [F.IsQuasicoherent] (i : ℕ)
     (h : ∀ V : S.affineOpens,
-      (((Scheme.Modules.pushforward (f ∣_ (V : S.Opens))).rightDerivedPlus (i : ℤ)).obj
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ (V : S.Opens))) (i : ℤ))).obj
         ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ (V : S.Opens)).ι).obj F)).IsFiniteType) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus (i : ℤ)).obj F).IsFiniteType := by
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (i : ℤ))).obj F).IsFiniteType := by
   refine FiniteTypeSubmodule.isFiniteType_of_restrict_cover _
     (fun V : S.affineOpens => (V : S.Opens)) (iSup_affineOpens_eq_top S) fun V => ?_
   have := h V
@@ -132,9 +132,9 @@ theorem isCoherent_rightDerivedPlus_of_forall_isAffineOpen {X S : Scheme.{u}} (f
     [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     [IsLocallyNoetherian S] (F : X.Modules) [F.IsQuasicoherent] (i : ℕ)
     (h : ∀ V : S.affineOpens,
-      (((Scheme.Modules.pushforward (f ∣_ (V : S.Opens))).rightDerived i).obj
-        ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ (V : S.Opens)).ι).obj F)).IsCoherent) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus (i : ℤ)).obj F).IsCoherent := by
+      (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward (f ∣_ (V : S.Opens))).rightDerived i).obj
+        ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ (V : S.Opens)).ι).obj F)))) :
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (i : ℤ))).obj F)) := by
   have hft := isFiniteType_rightDerivedPlus_of_forall_isAffineOpen f F i (fun V => by
     have := h V
     obtain ⟨-, _⟩ := isQuasicoherent_isFiniteType_of_isCoherent
@@ -149,8 +149,8 @@ theorem isCoherent_rightDerivedPlus_of_forall_isAffineOpen {X S : Scheme.{u}} (f
 /-- Coherence of the `ℤ`-indexed `R ⁱ f_* F` gives that of the `ℕ`-indexed `rightDerived`. -/
 private theorem isCoherent_rightDerived_of_rightDerivedPlus {X S : Scheme.{u}} (f : X ⟶ S)
     (F : X.Modules) (i : ℕ)
-    [(((Scheme.Modules.pushforward f).rightDerivedPlus (i : ℤ)).obj F).IsCoherent] :
-    (((Scheme.Modules.pushforward f).rightDerived i).obj F).IsCoherent :=
+    [(Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (i : ℤ))).obj F))] :
+    (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward f).rightDerived i).obj F)) :=
   CoherentDevissage.isCoherent_of_iso
     ((Stacks.DerivedIndexing.rightDerivedIso (Scheme.Modules.pushforward f) i).app F)
 
@@ -166,11 +166,11 @@ and the restriction of the coherent `F` to `f⁻¹(V)` is coherent because `X` i
 `AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian`, a proper morphism being locally of
 finite type. -/
 theorem isCoherent_rightDerivedPlus_of_affineBase {X S : Scheme.{u}} (f : X ⟶ S) [IsProper f]
-    [IsLocallyNoetherian S] (F : X.Modules) [F.IsCoherent] (i : ℕ)
+    [IsLocallyNoetherian S] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (i : ℕ)
     (haff : ∀ (X₀ S₀ : Scheme.{u}) (g : X₀ ⟶ S₀), IsProper g → IsAffine S₀ →
-      IsLocallyNoetherian S₀ → ∀ G : X₀.Modules, G.IsCoherent → ∀ n : ℕ,
-        (((Scheme.Modules.pushforward g).rightDerived n).obj G).IsCoherent) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus (i : ℤ)).obj F).IsCoherent := by
+      IsLocallyNoetherian S₀ → ∀ G : X₀.Modules, (Root.SheafOfModules.IsCoherent G) → ∀ n : ℕ,
+        (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward g).rightDerived n).obj G))) :
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (i : ℤ))).obj F)) := by
   have hXN : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have := isQuasicoherent_of_isCoherent F
   refine isCoherent_rightDerivedPlus_of_forall_isAffineOpen f F i fun V => ?_
@@ -188,12 +188,12 @@ only hypothesis: the affine case of [Stacks, Tag 02O5] is [Stacks, Tag 02O6] by
 `isCoherent_of_moduleFinite_cohomology`, and `isCoherent_rightDerivedPlus_of_affineBase` globalises
 it. -/
 theorem isCoherent_rightDerivedPlus_of_moduleFinite_cohomology {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsProper f] [IsLocallyNoetherian S] (F : X.Modules) [F.IsCoherent] (i : ℕ)
+    [IsProper f] [IsLocallyNoetherian S] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (i : ℕ)
     (h02O6 : ∀ (X₀ S₀ : Scheme.{u}) (g : X₀ ⟶ S₀), IsProper g → IsAffine S₀ →
-      IsLocallyNoetherian S₀ → ∀ G : X₀.Modules, G.IsCoherent → ∀ n : ℕ,
+      IsLocallyNoetherian S₀ → ∀ G : X₀.Modules, (Root.SheafOfModules.IsCoherent G) → ∀ n : ℕ,
         Module.Finite Γ(S₀, ⊤) ((ModuleCat.restrictScalars g.appTop.hom).obj
-          (((moduleGlobalSections X₀).rightDerived n).obj G))) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus (i : ℤ)).obj F).IsCoherent :=
+          (((Cohomology.AffineBase.moduleGlobalSections X₀).rightDerived n).obj G))) :
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (i : ℤ))).obj F)) :=
   isCoherent_rightDerivedPlus_of_affineBase f F i
     (fun X₀ S₀ g hg hS₀ hS₀N G hG n => by
       have := isQuasicoherent_of_isCoherent G
@@ -204,12 +204,12 @@ the second of the two statements of Tag 02O5; it is the previous theorem in degr
 transported along `Stacks.AlgebraicGeometry.DerivedPushforward.pushforwardRightDerivedZeroObjIso`,
 the identification `R ⁰ f_* ≅ f_*`. -/
 theorem isCoherent_pushforward_of_moduleFinite_cohomology {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsProper f] [IsLocallyNoetherian S] (F : X.Modules) [F.IsCoherent]
+    [IsProper f] [IsLocallyNoetherian S] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (h02O6 : ∀ (X₀ S₀ : Scheme.{u}) (g : X₀ ⟶ S₀), IsProper g → IsAffine S₀ →
-      IsLocallyNoetherian S₀ → ∀ G : X₀.Modules, G.IsCoherent → ∀ n : ℕ,
+      IsLocallyNoetherian S₀ → ∀ G : X₀.Modules, (Root.SheafOfModules.IsCoherent G) → ∀ n : ℕ,
         Module.Finite Γ(S₀, ⊤) ((ModuleCat.restrictScalars g.appTop.hom).obj
-          (((moduleGlobalSections X₀).rightDerived n).obj G))) :
-    ((Scheme.Modules.pushforward f).obj F).IsCoherent :=
+          (((Cohomology.AffineBase.moduleGlobalSections X₀).rightDerived n).obj G))) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) :=
   have := isCoherent_rightDerivedPlus_of_moduleFinite_cohomology f F 0 h02O6
   have := isCoherent_rightDerived_of_rightDerivedPlus f F 0
   CoherentDevissage.isCoherent_of_iso
@@ -229,12 +229,12 @@ affine base is not merely sufficient for [Stacks, Tag 02O5] but is exactly as st
 general proper morphism contributes nothing beyond it. -/
 theorem forall_isCoherent_rightDerivedPlus_iff_forall_moduleFinite_cohomology :
     (∀ (X S : Scheme.{u}) (f : X ⟶ S), IsProper f → IsLocallyNoetherian S →
-        ∀ F : X.Modules, F.IsCoherent → ∀ i : ℕ,
-          (((Scheme.Modules.pushforward f).rightDerivedPlus (i : ℤ)).obj F).IsCoherent) ↔
+        ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → ∀ i : ℕ,
+          (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (i : ℤ))).obj F))) ↔
       (∀ (X S : Scheme.{u}) (f : X ⟶ S), IsProper f → IsAffine S → IsLocallyNoetherian S →
-        ∀ F : X.Modules, F.IsCoherent → ∀ i : ℕ,
+        ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → ∀ i : ℕ,
           Module.Finite Γ(S, ⊤) ((ModuleCat.restrictScalars f.appTop.hom).obj
-            (((moduleGlobalSections X).rightDerived i).obj F))) := by
+            (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived i).obj F))) := by
   refine ⟨fun h X S f hf _ hSN F hF i => ?_,
     fun h X S f _ _ F _ i => isCoherent_rightDerivedPlus_of_moduleFinite_cohomology f F i h⟩
   have := isQuasicoherent_of_isCoherent F

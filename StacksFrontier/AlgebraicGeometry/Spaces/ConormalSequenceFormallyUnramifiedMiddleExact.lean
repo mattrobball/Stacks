@@ -43,16 +43,18 @@ at `Z ⊂ Z'` as `hzero` and `h05ZA`.  This file supplies those inputs.
   gives the local surjectivity of `ι♯` that exactness at the right term rests on.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z' : AlgebraicSpaces B S hS} {Z : Subfunctor Z'.obj} {h' : Z' ⟶ X}
 
 /-- **Exactness at the middle term of the sequence of Stacks 05ZA at the universal first-order
@@ -114,3 +116,4 @@ theorem thickeningConormalSequence_exact'
 end AlgebraicGeometry.Space
 
 end
+end Stacks

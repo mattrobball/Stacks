@@ -41,15 +41,17 @@ Nothing here is tagged: the pentagon is not among the assertions of Stacks 03G2.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The pentagon for the base-change functors of Stacks 03G2 part (1) on the spaces-étale
 sites: the two ways of comparing base change along `f ≫ g ≫ h` with the threefold iterated
@@ -68,7 +70,7 @@ theorem spacesBaseChange_comp_pentagon {X Y Z W : AlgebraicSpaces B S hS}
         (Category.assoc f g h).symm) := by
   refine NatTrans.ext (funext fun V => ?_)
   apply ObjectProperty.hom_ext
-  have key := NatTrans.congr_app (Over.pullbackComp_assoc h g f) V.obj
+  have key := NatTrans.congr_app (CategoryTheory.Over.pullbackComp_assoc h g f) V.obj
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app,
     Functor.associator_hom_app, eqToHom_app] at key
   dsimp only [spacesBaseChange_comp]
@@ -154,7 +156,7 @@ noncomputable abbrev spacesEtaleInverseImage_comp {X Y Z : AlgebraicSpaces B S h
     (f : X ⟶ Y) (g : Y ⟶ Z) :
     spacesEtaleInverseImage B S hS (f ≫ g) ≅
       spacesEtaleInverseImage B S hS g ⋙ spacesEtaleInverseImage B S hS f :=
-  LocallyDiscrete.lComp (spacesEtaleSheafCat B S hS)
+  CategoryTheory.LocallyDiscrete.lComp (spacesEtaleSheafCat B S hS)
     (fun {_ _} f => spacesEtaleInverseImage B S hS f)
     (fun {_ _} f => spacesEtaleSheafPushforward B S hS f)
     (fun {_ _} f => spacesEtaleAdjunction B S hS f)
@@ -176,7 +178,7 @@ theorem spacesEtaleInverseImage_comp_assoc {X Y Z W : AlgebraicSpaces B S hS}
               (spacesEtaleInverseImage_comp B S hS (f ≫ g) h).inv =
       eqToHom (congrArg (fun k : X ⟶ W => spacesEtaleInverseImage B S hS k)
         (Category.assoc f g h).symm) :=
-  LocallyDiscrete.lComp_assoc (spacesEtaleSheafCat B S hS)
+  CategoryTheory.LocallyDiscrete.lComp_assoc (spacesEtaleSheafCat B S hS)
     (fun {_ _} f => spacesEtaleInverseImage B S hS f)
     (fun {_ _} f => spacesEtaleSheafPushforward B S hS f)
     (fun {_ _} f => spacesEtaleAdjunction B S hS f)
@@ -186,3 +188,4 @@ theorem spacesEtaleInverseImage_comp_assoc {X Y Z W : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -133,10 +133,10 @@ omit [GradedRing 𝒮] in
 /-- The twist of the twist is the twist by the sum: the graded module `S(m)(c)` has degree-`i`
 piece `S_{i + c + m}`, which is the degree-`i` piece of `S(m + c)`. -/
 theorem shiftedGrading_twistGrading (m c : ℤ) :
-    shiftedGrading (twistGrading (S := S) 𝒮 m) c = twistGrading (S := S) 𝒮 (m + c) := by
+    shiftedGrading (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 m) c = ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (m + c) := by
   funext i
-  change integerGrading (S := S) 𝒮 (i + c + m) = integerGrading (S := S) 𝒮 (i + (m + c))
-  exact congrArg (integerGrading (S := S) 𝒮) (by ring)
+  change ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒮 (i + c + m) = ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒮 (i + (m + c))
+  exact congrArg (ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒮) (by ring)
 
 /-- Two equal gradings cut out the same sections. The predicate defining `moduleSections` is the
 local existence of a homogeneous fraction, which mentions the grading only through membership of
@@ -164,9 +164,9 @@ omit [GradedRing 𝒮] in
 /-- The identification of the two spellings of the grading of `𝒪(nd + m)` that the arithmetic
 heart is read through. -/
 private theorem shiftedGrading_twistGrading' (b c : ℤ) :
-    shiftedGrading (twistGrading (S := S) 𝒮 b) c = twistGrading (S := S) 𝒮 (c + b) :=
+    shiftedGrading (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 b) c = ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (c + b) :=
   (shiftedGrading_twistGrading 𝒮 b c).trans
-    (congrArg (twistGrading (S := S) 𝒮) (add_comm b c))
+    (congrArg (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮) (add_comm b c))
 
 /-- Multiplying a section of `𝒪(m)` by the trivializing value `(p/q)^n` gives a section of
 `𝒪(nd + m)`: this is the degree bookkeeping of `ratioSMul_mem` at the graded module `S(m)`,
@@ -174,24 +174,24 @@ read through the identification of `S(m)(nd)` with `S(nd + m)`. -/
 lemma ratioMul_mem (hp : p ∈ 𝒮 (e + d)) (hq : q ∈ 𝒮 e) {n c : ℤ} (hc : (n : ℤ) * d = c)
     (b : ℤ) {W : Opens (ProjectiveSpectrum.top 𝒮)}
     (hW : W ≤ ProjectiveSpectrum.basicOpen 𝒮 (p * q))
-    (ϑ : ProjectiveSpectrum.Proj.moduleSections 𝒮 (twistGrading (S := S) 𝒮 b) W) :
+    (ϑ : ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 b) W) :
     (fun x => ratioFun 𝒮 n hW x • ϑ.val x) ∈
-      ProjectiveSpectrum.Proj.moduleSections 𝒮 (twistGrading (S := S) 𝒮 (c + b)) W :=
-  (mem_moduleSections_congr 𝒮 (shiftedGrading (twistGrading (S := S) 𝒮 b) c)
-      (twistGrading (S := S) 𝒮 (c + b)) (shiftedGrading_twistGrading' 𝒮 b c) _).mp
-    (ratioSMul_mem 𝒮 (twistGrading (S := S) 𝒮 b) hp hq hc hW ϑ)
+      ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (c + b)) W :=
+  (mem_moduleSections_congr 𝒮 (shiftedGrading (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 b) c)
+      (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (c + b)) (shiftedGrading_twistGrading' 𝒮 b c) _).mp
+    (ratioSMul_mem 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 b) hp hq hc hW ϑ)
 
 /-- Multiplying a section of `𝒪(nd + m)` by the inverse value `(q/p)^n` gives a section of
 `𝒪(m)`: the same bookkeeping read backwards. -/
 lemma ratioInvMul_mem (hp : p ∈ 𝒮 (e + d)) (hq : q ∈ 𝒮 e) {n c : ℤ} (hc : (n : ℤ) * d = c)
     (b : ℤ) {W : Opens (ProjectiveSpectrum.top 𝒮)}
     (hW : W ≤ ProjectiveSpectrum.basicOpen 𝒮 (p * q))
-    (ϑ : ProjectiveSpectrum.Proj.moduleSections 𝒮 (twistGrading (S := S) 𝒮 (c + b)) W) :
+    (ϑ : ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (c + b)) W) :
     (fun x => ratioFunInv 𝒮 n hW x • ϑ.val x) ∈
-      ProjectiveSpectrum.Proj.moduleSections 𝒮 (twistGrading (S := S) 𝒮 b) W :=
-  ratioInvSMul_mem 𝒮 (twistGrading (S := S) 𝒮 b) hp hq hc hW
-    ⟨ϑ.val, (mem_moduleSections_congr 𝒮 (twistGrading (S := S) 𝒮 (c + b))
-      (shiftedGrading (twistGrading (S := S) 𝒮 b) c)
+      ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 b) W :=
+  ratioInvSMul_mem 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 b) hp hq hc hW
+    ⟨ϑ.val, (mem_moduleSections_congr 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (c + b))
+      (shiftedGrading (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 b) c)
       (shiftedGrading_twistGrading' 𝒮 b c).symm _).mp ϑ.property⟩
 
 /-- **The arithmetic heart.** On every open `W ⊆ D₊(pq)`, multiplication by the trivializing
@@ -202,10 +202,10 @@ lemma bijective_ratioMulHom (hp : p ∈ 𝒮 (e + d)) (hq : q ∈ 𝒮 e) {n c :
     (hc : (n : ℤ) * d = c) (b : ℤ) {W : Opens (ProjectiveSpectrum.top 𝒮)}
     (hW : W ≤ ProjectiveSpectrum.basicOpen 𝒮 (p * q)) :
     Function.Bijective
-      (fun ϑ : ProjectiveSpectrum.Proj.moduleSections 𝒮 (twistGrading (S := S) 𝒮 b) W =>
+      (fun ϑ : ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 b) W =>
         (⟨fun x => ratioFun 𝒮 n hW x • ϑ.val x, ratioMul_mem 𝒮 hp hq hc b hW ϑ⟩ :
           ProjectiveSpectrum.Proj.moduleSections 𝒮
-            (twistGrading (S := S) 𝒮 (c + b)) W)) := by
+            (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (c + b)) W)) := by
   refine Function.bijective_iff_has_inverse.mpr
     ⟨fun ϑ => ⟨fun x => ratioFunInv 𝒮 n hW x • ϑ.val x, ratioInvMul_mem 𝒮 hp hq hc b hW ϑ⟩,
       fun ς => ?_, fun ϑ => ?_⟩
@@ -229,11 +229,11 @@ lemma bijective_twistMultiplicationMap_toTensorSheafSection_left
     Function.Bijective (fun z => ((twistMultiplicationMap 𝒮 c b).val.app (op W)).hom
       (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection (AlgebraicGeometry.Proj
         𝒮).toRingedSpace
-        (twistingSheaf 𝒮 c) (twistingSheaf 𝒮 b) (op W) z)) := by
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 c) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 b) (op W) z)) := by
   have hgen : (ratioEquiv 𝒮 hp hq hc hW) 1 = ratioSection 𝒮 hp hq hc hW :=
     TwistTensor.ratioEquiv_one 𝒮 hp hq hc hW
   refine bijective_of_tmul_left_generator
-    (B := ProjectiveSpectrum.Proj.moduleSections 𝒮 (twistGrading (S := S) 𝒮 b) W)
+    (B := ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 b) W)
     (ratioEquiv 𝒮 hp hq hc hW) _
     (fun ϑ => ⟨fun x => ratioFun 𝒮 n hW x • ϑ.val x, ratioMul_mem 𝒮 hp hq hc b hW ϑ⟩)
     (fun ϑ => ?_) (bijective_ratioMulHom 𝒮 hp hq hc b hW)

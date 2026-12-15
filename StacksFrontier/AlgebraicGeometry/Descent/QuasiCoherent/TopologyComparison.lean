@@ -65,12 +65,12 @@ namespace AlgebraicGeometry
 
 /-- A family of morphisms is a syntomic covering family in the sense of Tag 0225 exactly when its
 presieve belongs to the precoverage of syntomic morphisms. -/
-public theorem isSyntomicCovering_iff_mem_precoverage {T : Scheme.{u}} {I : Type v}
+public theorem _root_.Stacks.AlgebraicGeometry.isSyntomicCovering_iff_mem_precoverage {T : Scheme.{u}} {I : Type v}
     {X : I → Scheme.{u}} {f : ∀ i, X i ⟶ T} :
-    IsSyntomicCovering X f ↔
-      Presieve.ofArrows X f ∈ Scheme.precoverage (@Syntomic : MorphismProperty Scheme.{u}) T := by
+    Stacks.AlgebraicGeometry.IsSyntomicCovering X f ↔
+      Presieve.ofArrows X f ∈ Scheme.precoverage (@Stacks.AlgebraicGeometry.Syntomic : MorphismProperty Scheme.{u}) T := by
   refine Iff.trans ?_
-    (Scheme.ofArrows_mem_precoverage_iff (P := (@Syntomic : MorphismProperty Scheme.{u}))).symm
+    (Scheme.ofArrows_mem_precoverage_iff (P := (@Stacks.AlgebraicGeometry.Syntomic : MorphismProperty Scheme.{u}))).symm
   constructor
   · exact fun hf ↦ ⟨fun x ↦ by simpa using Set.eq_univ_iff_forall.mp hf.2 x, hf.1⟩
   · exact fun hf ↦ ⟨hf.2, Set.eq_univ_iff_forall.mpr fun x ↦ by simpa using hf.1 x⟩
@@ -78,18 +78,18 @@ public theorem isSyntomicCovering_iff_mem_precoverage {T : Scheme.{u}} {I : Type
 /-- Every syntomic covering family in the sense of Tag 0225 is an fppf covering family.  This is
 `AlgebraicGeometry.Scheme.syntomicPrecoverage_le_fppfPrecoverage` read through
 `AlgebraicGeometry.isSyntomicCovering_iff_mem_precoverage`. -/
-public theorem isSyntomicCovering_mem_fppfPrecoverage {T : Scheme.{u}} {I : Type v}
-    (X : I → Scheme.{u}) (f : ∀ i, X i ⟶ T) (hf : IsSyntomicCovering X f) :
+public theorem _root_.Stacks.AlgebraicGeometry.isSyntomicCovering_mem_fppfPrecoverage {T : Scheme.{u}} {I : Type v}
+    (X : I → Scheme.{u}) (f : ∀ i, X i ⟶ T) (hf : Stacks.AlgebraicGeometry.IsSyntomicCovering X f) :
     Presieve.ofArrows X f ∈ Scheme.fppfPrecoverage T :=
-  Scheme.syntomicPrecoverage_le_fppfPrecoverage _ (isSyntomicCovering_iff_mem_precoverage.mp hf)
+  Stacks.AlgebraicGeometry.Scheme.syntomicPrecoverage_le_fppfPrecoverage _ (Stacks.AlgebraicGeometry.isSyntomicCovering_iff_mem_precoverage.mp hf)
 
 /-- Every syntomic covering family in the sense of Tag 0225 is an fpqc covering family.  This is
 the form in which the syntomic case of Tag 03DT consumes
 `AlgebraicGeometry.Scheme.syntomicPrecoverage_le_fpqcPrecoverage`. -/
-public theorem isSyntomicCovering_mem_fpqcPrecoverage {T : Scheme.{u}} {I : Type v}
-    (X : I → Scheme.{u}) (f : ∀ i, X i ⟶ T) (hf : IsSyntomicCovering X f) :
+public theorem _root_.Stacks.AlgebraicGeometry.isSyntomicCovering_mem_fpqcPrecoverage {T : Scheme.{u}} {I : Type v}
+    (X : I → Scheme.{u}) (f : ∀ i, X i ⟶ T) (hf : Stacks.AlgebraicGeometry.IsSyntomicCovering X f) :
     Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage T :=
-  Scheme.fppfPrecoverage_le_fpqcPrecoverage _ (isSyntomicCovering_mem_fppfPrecoverage X f hf)
+  Scheme.fppfPrecoverage_le_fpqcPrecoverage _ (Stacks.AlgebraicGeometry.isSyntomicCovering_mem_fppfPrecoverage X f hf)
 
 end AlgebraicGeometry
 

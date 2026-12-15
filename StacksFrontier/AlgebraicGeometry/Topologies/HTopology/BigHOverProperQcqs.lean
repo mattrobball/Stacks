@@ -30,100 +30,103 @@ Let `f : X ⟶ Y` be a morphism of `(Sch/S)_h` whose underlying morphism of sche
 * [Stacks Project, Tag 0EXE](https://stacks.math.columbia.edu/tag/0EXE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigHOver
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigHSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigHSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- An object of `(Sch/S)_h` with a proper morphism to a quasi-compact object is quasi-compact. -/
 theorem compactSpace_of_isProper {Z W : BigHOver B S hS} (g : Z ⟶ W)
-    (hg : IsProper ((toScheme B S hS).map g)) [CompactSpace ((toScheme B S hS).obj W)] :
+    (hg : AlgebraicGeometry.IsProper ((toScheme B S hS).map g)) [CompactSpace ((toScheme B S hS).obj W)] :
     CompactSpace ((toScheme B S hS).obj Z) :=
-  QuasiCompact.compactSpace_of_compactSpace ((toScheme B S hS).map g)
+  AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace ((toScheme B S hS).map g)
 
 /-- An object of `(Sch/S)_h` with a proper morphism to a quasi-separated object is
 quasi-separated. -/
 theorem quasiSeparatedSpace_of_isProper {Z W : BigHOver B S hS} (g : Z ⟶ W)
-    (hg : IsProper ((toScheme B S hS).map g)) [QuasiSeparatedSpace ((toScheme B S hS).obj W)] :
+    (hg : AlgebraicGeometry.IsProper ((toScheme B S hS).map g)) [QuasiSeparatedSpace ((toScheme B S hS).obj W)] :
     QuasiSeparatedSpace ((toScheme B S hS).obj Z) :=
-  quasiSeparatedSpace_of_quasiSeparated ((toScheme B S hS).map g)
+  AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated ((toScheme B S hS).map g)
 
 /-- Properness of the underlying morphism of schemes is stable under base change in
 `(Sch/S)_h`. -/
 theorem isProper_toScheme_map_of_isPullback {P X' X Y : BigHOver B S hS} {fst : P ⟶ X'}
     {snd : P ⟶ X} {f' : X' ⟶ Y} {f : X ⟶ Y} (h : IsPullback fst snd f' f)
-    (hf' : IsProper ((toScheme B S hS).map f')) :
-    IsProper ((toScheme B S hS).map snd) :=
-  MorphismProperty.of_isPullback (P := @IsProper) (h.map (toScheme B S hS)) hf'
+    (hf' : AlgebraicGeometry.IsProper ((toScheme B S hS).map f')) :
+    AlgebraicGeometry.IsProper ((toScheme B S hS).map snd) :=
+  MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsProper) (h.map (toScheme B S hS)) hf'
 
 variable {X Y : BigHOver B S hS} (f : X ⟶ Y)
 
 /-- The source of a proper morphism to an affine object of `(Sch/S)_h` is quasi-compact. -/
-theorem compactSpace_source_of_isProper (hY : IsAffine ((toScheme B S hS).obj Y))
-    (hf : IsProper ((toScheme B S hS).map f)) : CompactSpace ((toScheme B S hS).obj X) :=
+theorem compactSpace_source_of_isProper (hY : AlgebraicGeometry.IsAffine ((toScheme B S hS).obj Y))
+    (hf : AlgebraicGeometry.IsProper ((toScheme B S hS).map f)) : CompactSpace ((toScheme B S hS).obj X) :=
   compactSpace_of_isProper f hf
 
 /-- The source of a proper morphism to an affine object of `(Sch/S)_h` is quasi-separated. -/
-theorem quasiSeparatedSpace_source_of_isProper (hY : IsAffine ((toScheme B S hS).obj Y))
-    (hf : IsProper ((toScheme B S hS).map f)) : QuasiSeparatedSpace ((toScheme B S hS).obj X) :=
+theorem quasiSeparatedSpace_source_of_isProper (hY : AlgebraicGeometry.IsAffine ((toScheme B S hS).obj Y))
+    (hf : AlgebraicGeometry.IsProper ((toScheme B S hS).map f)) : QuasiSeparatedSpace ((toScheme B S hS).obj X) :=
   quasiSeparatedSpace_of_isProper f hf
 
 /-- The first projection of the chosen self-fibre product of a proper morphism is proper. -/
-theorem isProper_chosenPullback_p₁ (hf : IsProper ((toScheme B S hS).map f)) :
-    IsProper ((toScheme B S hS).map (ChosenPullback.ofHasPullback f f).p₁) :=
+theorem isProper_chosenPullback_p₁ (hf : AlgebraicGeometry.IsProper ((toScheme B S hS).map f)) :
+    AlgebraicGeometry.IsProper ((toScheme B S hS).map (CategoryTheory.Limits.ChosenPullback.ofHasPullback f f).p₁) :=
   isProper_toScheme_map_of_isPullback (IsPullback.of_hasPullback f f).flip hf
 
 /-- The chosen self-fibre product of a proper morphism to an affine object of `(Sch/S)_h` is
 quasi-compact. -/
-theorem compactSpace_chosenPullback (hY : IsAffine ((toScheme B S hS).obj Y))
-    (hf : IsProper ((toScheme B S hS).map f)) :
-    CompactSpace ((toScheme B S hS).obj (ChosenPullback.ofHasPullback f f).pullback) :=
+theorem compactSpace_chosenPullback (hY : AlgebraicGeometry.IsAffine ((toScheme B S hS).obj Y))
+    (hf : AlgebraicGeometry.IsProper ((toScheme B S hS).map f)) :
+    CompactSpace ((toScheme B S hS).obj (CategoryTheory.Limits.ChosenPullback.ofHasPullback f f).pullback) :=
   have := compactSpace_source_of_isProper f hY hf
   compactSpace_of_isProper _ (isProper_chosenPullback_p₁ f hf)
 
 /-- The chosen self-fibre product of a proper morphism to an affine object of `(Sch/S)_h` is
 quasi-separated. -/
-theorem quasiSeparatedSpace_chosenPullback (hY : IsAffine ((toScheme B S hS).obj Y))
-    (hf : IsProper ((toScheme B S hS).map f)) :
-    QuasiSeparatedSpace ((toScheme B S hS).obj (ChosenPullback.ofHasPullback f f).pullback) :=
+theorem quasiSeparatedSpace_chosenPullback (hY : AlgebraicGeometry.IsAffine ((toScheme B S hS).obj Y))
+    (hf : AlgebraicGeometry.IsProper ((toScheme B S hS).map f)) :
+    QuasiSeparatedSpace ((toScheme B S hS).obj (CategoryTheory.Limits.ChosenPullback.ofHasPullback f f).pullback) :=
   have := quasiSeparatedSpace_source_of_isProper f hY hf
   quasiSeparatedSpace_of_isProper _ (isProper_chosenPullback_p₁ f hf)
 
 /-- The first projection of the chosen triple self-fibre product of a proper morphism, to the
 self-fibre product, is proper. -/
-theorem isProper_chosenPullback₃_p₁₂ (hf : IsProper ((toScheme B S hS).map f)) :
-    IsProper ((toScheme B S hS).map (ChosenPullback₃.ofHasPullbacks
-      (ChosenPullback.ofHasPullback f f) (ChosenPullback.ofHasPullback f f)
-      (ChosenPullback.ofHasPullback f f)).chosenPullback.p₁) :=
+theorem isProper_chosenPullback₃_p₁₂ (hf : AlgebraicGeometry.IsProper ((toScheme B S hS).map f)) :
+    AlgebraicGeometry.IsProper ((toScheme B S hS).map (CategoryTheory.Limits.ChosenPullback₃.ofHasPullbacks
+      (CategoryTheory.Limits.ChosenPullback.ofHasPullback f f) (CategoryTheory.Limits.ChosenPullback.ofHasPullback f f)
+      (CategoryTheory.Limits.ChosenPullback.ofHasPullback f f)).chosenPullback.p₁) :=
   isProper_toScheme_map_of_isPullback (IsPullback.of_hasPullback
-      (ChosenPullback.ofHasPullback f f).p₂ (ChosenPullback.ofHasPullback f f).p₁).flip
+      (CategoryTheory.Limits.ChosenPullback.ofHasPullback f f).p₂ (CategoryTheory.Limits.ChosenPullback.ofHasPullback f f).p₁).flip
     (isProper_chosenPullback_p₁ f hf)
 
 /-- The chosen triple self-fibre product of a proper morphism to an affine object of
 `(Sch/S)_h` is quasi-compact. -/
-theorem compactSpace_chosenPullback₃ (hY : IsAffine ((toScheme B S hS).obj Y))
-    (hf : IsProper ((toScheme B S hS).map f)) :
-    CompactSpace ((toScheme B S hS).obj (ChosenPullback₃.ofHasPullbacks
-      (ChosenPullback.ofHasPullback f f) (ChosenPullback.ofHasPullback f f)
-      (ChosenPullback.ofHasPullback f f)).pullback) :=
+theorem compactSpace_chosenPullback₃ (hY : AlgebraicGeometry.IsAffine ((toScheme B S hS).obj Y))
+    (hf : AlgebraicGeometry.IsProper ((toScheme B S hS).map f)) :
+    CompactSpace ((toScheme B S hS).obj (CategoryTheory.Limits.ChosenPullback₃.ofHasPullbacks
+      (CategoryTheory.Limits.ChosenPullback.ofHasPullback f f) (CategoryTheory.Limits.ChosenPullback.ofHasPullback f f)
+      (CategoryTheory.Limits.ChosenPullback.ofHasPullback f f)).pullback) :=
   have := compactSpace_chosenPullback f hY hf
   compactSpace_of_isProper _ (isProper_chosenPullback₃_p₁₂ f hf)
 
 /-- The chosen triple self-fibre product of a proper morphism to an affine object of
 `(Sch/S)_h` is quasi-separated. -/
-theorem quasiSeparatedSpace_chosenPullback₃ (hY : IsAffine ((toScheme B S hS).obj Y))
-    (hf : IsProper ((toScheme B S hS).map f)) :
-    QuasiSeparatedSpace ((toScheme B S hS).obj (ChosenPullback₃.ofHasPullbacks
-      (ChosenPullback.ofHasPullback f f) (ChosenPullback.ofHasPullback f f)
-      (ChosenPullback.ofHasPullback f f)).pullback) :=
+theorem quasiSeparatedSpace_chosenPullback₃ (hY : AlgebraicGeometry.IsAffine ((toScheme B S hS).obj Y))
+    (hf : AlgebraicGeometry.IsProper ((toScheme B S hS).map f)) :
+    QuasiSeparatedSpace ((toScheme B S hS).obj (CategoryTheory.Limits.ChosenPullback₃.ofHasPullbacks
+      (CategoryTheory.Limits.ChosenPullback.ofHasPullback f f) (CategoryTheory.Limits.ChosenPullback.ofHasPullback f f)
+      (CategoryTheory.Limits.ChosenPullback.ofHasPullback f f)).pullback) :=
   have := quasiSeparatedSpace_chosenPullback f hY hf
   quasiSeparatedSpace_of_isProper _ (isProper_chosenPullback₃_p₁₂ f hf)
 
 end AlgebraicGeometry.BigHOver
 
 end
+end Stacks

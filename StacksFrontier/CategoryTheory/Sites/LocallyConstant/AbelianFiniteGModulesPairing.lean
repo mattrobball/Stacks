@@ -55,9 +55,9 @@ universe v u u' w
 
 /- The cartesian structures of Tag 0DV5 (2), exactly as in
 `Stacks.ConstantSheaf.finiteLocallyConstantAbelianEquivalenceOfSetEquivalence`. -/
-attribute [local instance] cartesianMonoidalSheafType braidedSheafType
-  braidedContinuousGSetIsFinite braidedι_continuousGSetIsFinite
-  cartesianMonoidalContinuousGSet braidedContinuousGSet
+attribute [local instance] Stacks.cartesianMonoidalSheafType Stacks.braidedSheafType
+  Stacks.CategoryTheory.braidedContinuousGSetIsFinite Stacks.CategoryTheory.braidedι_continuousGSetIsFinite
+  Stacks.cartesianMonoidalContinuousGSet Stacks.braidedContinuousGSet
 
 namespace Stacks.ConstantSheaf
 
@@ -74,48 +74,48 @@ attribute [local instance] braidedFiniteLocallyConstantSetSheaf
 
 /-- The commutative group object of continuous `G`-sets attached to a finite discrete `G`-module
 by `CategoryTheory.commGrpContinuousGSetEquivalence`, whose underlying `G`-set is finite. -/
-abbrev finiteGModuleCommGrpProp (A : (ContinuousGAddCommGrp.isFinite.{u', w} G).FullSubcategory) :
-    (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).commGrpProp.FullSubcategory :=
-  ⟨(commGrpContinuousGSetEquivalence.{u', w} (G := G)).inverse.obj A.obj,
-    (ObjectProperty.prop_of_iso (ContinuousGAddCommGrp.isFinite.{u', w} G)
-      ((commGrpContinuousGSetEquivalence.{u', w} (G := G)).counitIso.app A.obj).symm A.property :)⟩
+abbrev finiteGModuleCommGrpProp (A : (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u', w} G).FullSubcategory) :
+    (CategoryTheory.ObjectProperty.commGrpProp (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G)).FullSubcategory :=
+  ⟨(CategoryTheory.commGrpContinuousGSetEquivalence.{u', w} (G := G)).inverse.obj A.obj,
+    (ObjectProperty.prop_of_iso (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u', w} G)
+      ((CategoryTheory.commGrpContinuousGSetEquivalence.{u', w} (G := G)).counitIso.app A.obj).symm A.property :)⟩
 
 /-- The commutative group object of finite continuous `G`-sets attached to a finite discrete
 `G`-module by Tag 0DV5 (2). -/
-def finiteGModuleCommGrp (A : (ContinuousGAddCommGrp.isFinite.{u', w} G).FullSubcategory) :
+def finiteGModuleCommGrp (A : (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u', w} G).FullSubcategory) :
     CommGrp (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).FullSubcategory :=
-  ObjectProperty.pullCommGrpSub _ (finiteGModuleCommGrpProp G A)
+  CategoryTheory.ObjectProperty.pullCommGrpSub _ (finiteGModuleCommGrpProp G A)
 
 /-- **The finite locally constant abelian sheaf attached to `A` by Tag 0DV5 (2)** is the abelian
 sheaf read off from the commutative group object to which `e⁻¹` carries the group object of `A`. -/
 theorem finiteLocallyConstantAbelianEquivalenceOfSetEquivalence_inverse_obj_obj
-    (A : (ContinuousGAddCommGrp.isFinite.{u', max u v} G).FullSubcategory) :
+    (A : (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u', max u v} G).FullSubcategory) :
     letI : e.inverse.Braided := .ofChosenFiniteProducts _
     ((finiteLocallyConstantAbelianEquivalenceOfSetEquivalence J G e).inverse.obj A).obj =
-      (Sites.AbelianSheaf.externalSheaf J).obj
+      (CategoryTheory.Sites.AbelianSheaf.externalSheaf J).obj
         ((isFiniteLocallyConstantSetSheaf.{v, u, u} J).ι.mapCommGrp.obj
           (e.inverse.mapCommGrp.obj (finiteGModuleCommGrp G A))) := by
   simp only [finiteLocallyConstantAbelianEquivalenceOfSetEquivalence, Equivalence.trans_inverse,
     Functor.comp_obj, Equivalence.congrFullSubcategory_inverse, ObjectProperty.lift_obj_obj,
-    Equivalence.symm_inverse, Equivalence.mapCommGrp_inverse, ObjectProperty.commGrpEquivalence,
-    Sites.AbelianSheaf.equivalence, ObjectProperty.ι_obj]
+    Equivalence.symm_inverse, Equivalence.mapCommGrp_inverse, CategoryTheory.ObjectProperty.commGrpEquivalence,
+    CategoryTheory.Sites.AbelianSheaf.equivalence, ObjectProperty.ι_obj]
   rfl
 
 section GSet
 
 variable {G}
 
-attribute [local instance] braidedGsetPresheaf
+attribute [local instance] CategoryTheory.braidedGsetPresheaf
 
 /-- The morphism of presheaves on the one-object category of `G` given by an equivariant map
 `M × N → L` of the underlying sets of three discrete `G`-modules. -/
-def gsetPresheafPairing (M N L : ContinuousGAddCommGrp.{u', w} G)
+def gsetPresheafPairing (M N L : CategoryTheory.ContinuousGAddCommGrp.{u', w} G)
     (P : M.obj.obj.V →+ N.obj.obj.V →+ L.obj.obj.V)
     (hP : ∀ (g : G) (a : M.obj.obj.V) (b : N.obj.obj.V),
       P ((M.obj.obj.ρ g).asHom.hom a) ((N.obj.obj.ρ g).asHom.hom b) =
         (L.obj.obj.ρ g).asHom.hom (P a b)) :
-    gsetPresheaf.obj (internalGModule M).X ⊗ gsetPresheaf.obj (internalGModule N).X ⟶
-      gsetPresheaf.obj (internalGModule L).X where
+    CategoryTheory.gsetPresheaf.obj (CategoryTheory.internalGModule M).X ⊗ CategoryTheory.gsetPresheaf.obj (CategoryTheory.internalGModule N).X ⟶
+      CategoryTheory.gsetPresheaf.obj (CategoryTheory.internalGModule L).X where
   app _ := TypeCat.ofHom fun p => P p.1 p.2
   naturality _ _ g := by
     ext p
@@ -123,23 +123,23 @@ def gsetPresheafPairing (M N L : ContinuousGAddCommGrp.{u', w} G)
 
 open scoped Obj in
 /-- The internal pairing of continuous `G`-sets given by an equivariant biadditive map. -/
-theorem isBimultiplicative_gsetPresheafPairing (M N L : ContinuousGAddCommGrp.{u', w} G)
+theorem isBimultiplicative_gsetPresheafPairing (M N L : CategoryTheory.ContinuousGAddCommGrp.{u', w} G)
     (P : M.obj.obj.V →+ N.obj.obj.V →+ L.obj.obj.V)
     (hP : ∀ (g : G) (a : M.obj.obj.V) (b : N.obj.obj.V),
       P ((M.obj.obj.ρ g).asHom.hom a) ((N.obj.obj.ρ g).asHom.hom b) =
         (L.obj.obj.ρ g).asHom.hom (P a b)) :
-    IsBimultiplicative (gsetPresheafFullyFaithful.preimage
-      (Functor.OplaxMonoidal.δ gsetPresheaf (internalGModule M).X (internalGModule N).X ≫
+    CategoryTheory.IsBimultiplicative (CategoryTheory.gsetPresheafFullyFaithful.preimage
+      (Functor.OplaxMonoidal.δ CategoryTheory.gsetPresheaf (CategoryTheory.internalGModule M).X (CategoryTheory.internalGModule N).X ≫
         gsetPresheafPairing M N L P hP)) :=
-  isBimultiplicative_preimage_internalGModule M N L _ P fun _ _ => rfl
+  CategoryTheory.isBimultiplicative_preimage_internalGModule M N L _ P fun _ _ => rfl
 
 /-- The commutative group object of continuous `G`-sets attached to a discrete `G`-module by
 `CategoryTheory.commGrpContinuousGSetEquivalence` is isomorphic to its internalization. -/
-def commGrpContinuousGSetEquivalenceInverseIso (M : ContinuousGAddCommGrp.{u', w} G) :
-    (commGrpContinuousGSetEquivalence.{u', w} (G := G)).inverse.obj M ≅ internalGModule M :=
-  externalGModuleFullyFaithful.preimageIso
-    ((commGrpContinuousGSetEquivalence.{u', w} (G := G)).counitIso.app M ≪≫
-      (externalInternalGModuleIso M).symm)
+def commGrpContinuousGSetEquivalenceInverseIso (M : CategoryTheory.ContinuousGAddCommGrp.{u', w} G) :
+    (CategoryTheory.commGrpContinuousGSetEquivalence.{u', w} (G := G)).inverse.obj M ≅ CategoryTheory.internalGModule M :=
+  CategoryTheory.externalGModuleFullyFaithful.preimageIso
+    ((CategoryTheory.commGrpContinuousGSetEquivalence.{u', w} (G := G)).counitIso.app M ≪≫
+      (CategoryTheory.externalInternalGModuleIso M).symm)
 
 end GSet
 
@@ -147,38 +147,38 @@ section Finite
 
 variable {G}
 
-attribute [local instance] braidedGsetPresheaf
+attribute [local instance] CategoryTheory.braidedGsetPresheaf
 
 /-- The internal pairing of continuous `G`-sets given by an equivariant biadditive map, between the
 commutative group objects attached to the modules by
 `CategoryTheory.commGrpContinuousGSetEquivalence`. -/
-def commGrpPairing (M N L : ContinuousGAddCommGrp.{u', w} G)
+def commGrpPairing (M N L : CategoryTheory.ContinuousGAddCommGrp.{u', w} G)
     (P : M.obj.obj.V →+ N.obj.obj.V →+ L.obj.obj.V)
     (hP : ∀ (g : G) (a : M.obj.obj.V) (b : N.obj.obj.V),
       P ((M.obj.obj.ρ g).asHom.hom a) ((N.obj.obj.ρ g).asHom.hom b) =
         (L.obj.obj.ρ g).asHom.hom (P a b)) :
-    ((commGrpContinuousGSetEquivalence.{u', w} (G := G)).inverse.obj M).X ⊗
-        ((commGrpContinuousGSetEquivalence.{u', w} (G := G)).inverse.obj N).X ⟶
-      ((commGrpContinuousGSetEquivalence.{u', w} (G := G)).inverse.obj L).X :=
+    ((CategoryTheory.commGrpContinuousGSetEquivalence.{u', w} (G := G)).inverse.obj M).X ⊗
+        ((CategoryTheory.commGrpContinuousGSetEquivalence.{u', w} (G := G)).inverse.obj N).X ⟶
+      ((CategoryTheory.commGrpContinuousGSetEquivalence.{u', w} (G := G)).inverse.obj L).X :=
   ((commGrpContinuousGSetEquivalenceInverseIso M).hom.hom.hom.hom ⊗ₘ
       (commGrpContinuousGSetEquivalenceInverseIso N).hom.hom.hom.hom) ≫
-    gsetPresheafFullyFaithful.preimage
-      (Functor.OplaxMonoidal.δ gsetPresheaf (internalGModule M).X (internalGModule N).X ≫
+    CategoryTheory.gsetPresheafFullyFaithful.preimage
+      (Functor.OplaxMonoidal.δ CategoryTheory.gsetPresheaf (CategoryTheory.internalGModule M).X (CategoryTheory.internalGModule N).X ≫
         gsetPresheafPairing M N L P hP) ≫
       (commGrpContinuousGSetEquivalenceInverseIso L).inv.hom.hom.hom
 
 /-- `Stacks.ConstantSheaf.commGrpPairing` is bimultiplicative. -/
-theorem isBimultiplicative_commGrpPairing (M N L : ContinuousGAddCommGrp.{u', w} G)
+theorem isBimultiplicative_commGrpPairing (M N L : CategoryTheory.ContinuousGAddCommGrp.{u', w} G)
     (P : M.obj.obj.V →+ N.obj.obj.V →+ L.obj.obj.V)
     (hP : ∀ (g : G) (a : M.obj.obj.V) (b : N.obj.obj.V),
       P ((M.obj.obj.ρ g).asHom.hom a) ((N.obj.obj.ρ g).asHom.hom b) =
         (L.obj.obj.ρ g).asHom.hom (P a b)) :
-    IsBimultiplicative (commGrpPairing M N L P hP) :=
+    CategoryTheory.IsBimultiplicative (commGrpPairing M N L P hP) :=
   (isBimultiplicative_gsetPresheafPairing M N L P hP).comp _ _ _
 
 /-- The internal pairing of finite continuous `G`-sets given by an equivariant biadditive map of
 finite discrete `G`-modules, between their group objects `finiteGModuleCommGrp`. -/
-def finiteGModulePairing (M N L : (ContinuousGAddCommGrp.isFinite.{u', w} G).FullSubcategory)
+def finiteGModulePairing (M N L : (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u', w} G).FullSubcategory)
     (P : M.obj.obj.obj.V →+ N.obj.obj.obj.V →+ L.obj.obj.obj.V)
     (hP : ∀ (g : G) (a : M.obj.obj.obj.V) (b : N.obj.obj.obj.V),
       P ((M.obj.obj.obj.ρ g).asHom.hom a) ((N.obj.obj.obj.ρ g).asHom.hom b) =
@@ -186,25 +186,25 @@ def finiteGModulePairing (M N L : (ContinuousGAddCommGrp.isFinite.{u', w} G).Ful
     (finiteGModuleCommGrp G M).X ⊗ (finiteGModuleCommGrp G N).X ⟶ (finiteGModuleCommGrp G L).X :=
   (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).fullyFaithfulι.preimage
     (Functor.OplaxMonoidal.δ (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι _ _ ≫
-      ((ObjectProperty.commGrpιObjIso _ (finiteGModuleCommGrpProp G M)).hom.hom.hom.hom.hom ⊗ₘ
-        (ObjectProperty.commGrpιObjIso _ (finiteGModuleCommGrpProp G N)).hom.hom.hom.hom.hom) ≫
+      ((CategoryTheory.ObjectProperty.commGrpιObjIso _ (finiteGModuleCommGrpProp G M)).hom.hom.hom.hom.hom ⊗ₘ
+        (CategoryTheory.ObjectProperty.commGrpιObjIso _ (finiteGModuleCommGrpProp G N)).hom.hom.hom.hom.hom) ≫
       commGrpPairing M.obj N.obj L.obj P hP ≫
-        (ObjectProperty.commGrpιObjIso _ (finiteGModuleCommGrpProp G L)).inv.hom.hom.hom.hom)
+        (CategoryTheory.ObjectProperty.commGrpιObjIso _ (finiteGModuleCommGrpProp G L)).inv.hom.hom.hom.hom)
 
 /-- `Stacks.ConstantSheaf.finiteGModulePairing` is bimultiplicative. -/
 theorem isBimultiplicative_finiteGModulePairing
-    (M N L : (ContinuousGAddCommGrp.isFinite.{u', w} G).FullSubcategory)
+    (M N L : (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u', w} G).FullSubcategory)
     (P : M.obj.obj.obj.V →+ N.obj.obj.obj.V →+ L.obj.obj.obj.V)
     (hP : ∀ (g : G) (a : M.obj.obj.obj.V) (b : N.obj.obj.obj.V),
       P ((M.obj.obj.obj.ρ g).asHom.hom a) ((N.obj.obj.obj.ρ g).asHom.hom b) =
         (L.obj.obj.obj.ρ g).asHom.hom (P a b)) :
-    IsBimultiplicative (finiteGModulePairing M N L P hP) :=
-  IsBimultiplicative.preimage _ ((isBimultiplicative_commGrpPairing _ _ _ P hP).comp _ _ _
-    (ha := (ObjectProperty.commGrpιObjIso _
+    CategoryTheory.IsBimultiplicative (finiteGModulePairing M N L P hP) :=
+  CategoryTheory.IsBimultiplicative.preimage _ ((isBimultiplicative_commGrpPairing _ _ _ P hP).comp _ _ _
+    (ha := (CategoryTheory.ObjectProperty.commGrpιObjIso _
       (finiteGModuleCommGrpProp G M)).hom.hom.hom.hom.isMonHom_hom)
-    (hb := (ObjectProperty.commGrpιObjIso _
+    (hb := (CategoryTheory.ObjectProperty.commGrpιObjIso _
       (finiteGModuleCommGrpProp G N)).hom.hom.hom.hom.isMonHom_hom)
-    (hc := (ObjectProperty.commGrpιObjIso _
+    (hc := (CategoryTheory.ObjectProperty.commGrpιObjIso _
       (finiteGModuleCommGrpProp G L)).inv.hom.hom.hom.isMonHom_hom))
 
 end Finite
@@ -216,7 +216,7 @@ variable {G}
 /-- The internal pairing of sheaves of sets attached by `e⁻¹` to an equivariant biadditive map of
 finite discrete `G`-modules. -/
 def finiteLocallyConstantInternalPairing
-    (M N L : (ContinuousGAddCommGrp.isFinite.{u', max u v} G).FullSubcategory)
+    (M N L : (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u', max u v} G).FullSubcategory)
     (P : M.obj.obj.obj.V →+ N.obj.obj.obj.V →+ L.obj.obj.obj.V)
     (hP : ∀ (g : G) (a : M.obj.obj.obj.V) (b : N.obj.obj.obj.V),
       P ((M.obj.obj.obj.ρ g).asHom.hom a) ((N.obj.obj.obj.ρ g).asHom.hom b) =
@@ -236,12 +236,12 @@ def finiteLocallyConstantInternalPairing
 omit [∀ (U : C), HasWeakSheafify (J.over U) AddCommGrpCat] in
 /-- `Stacks.ConstantSheaf.finiteLocallyConstantInternalPairing` is bimultiplicative. -/
 theorem isBimultiplicative_finiteLocallyConstantInternalPairing
-    (M N L : (ContinuousGAddCommGrp.isFinite.{u', max u v} G).FullSubcategory)
+    (M N L : (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u', max u v} G).FullSubcategory)
     (P : M.obj.obj.obj.V →+ N.obj.obj.obj.V →+ L.obj.obj.obj.V)
     (hP : ∀ (g : G) (a : M.obj.obj.obj.V) (b : N.obj.obj.obj.V),
       P ((M.obj.obj.obj.ρ g).asHom.hom a) ((N.obj.obj.obj.ρ g).asHom.hom b) =
         (L.obj.obj.obj.ρ g).asHom.hom (P a b)) :
-    IsBimultiplicative (finiteLocallyConstantInternalPairing J e M N L P hP) :=
+    CategoryTheory.IsBimultiplicative (finiteLocallyConstantInternalPairing J e M N L P hP) :=
   let : e.inverse.Braided := .ofChosenFiniteProducts _
   ((isBimultiplicative_finiteGModulePairing M N L P hP).map e.inverse).map _
 
@@ -249,10 +249,10 @@ theorem isBimultiplicative_finiteLocallyConstantInternalPairing
 `Stacks.ConstantSheaf.finiteLocallyConstantAbelianEquivalenceOfSetEquivalence_inverse_obj_obj`, as
 an isomorphism. -/
 abbrev finiteLocallyConstantInverseObjIso
-    (A : (ContinuousGAddCommGrp.isFinite.{u', max u v} G).FullSubcategory) :
+    (A : (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u', max u v} G).FullSubcategory) :
     letI : e.inverse.Braided := .ofChosenFiniteProducts _
     ((finiteLocallyConstantAbelianEquivalenceOfSetEquivalence J G e).inverse.obj A).obj ≅
-      (Sites.AbelianSheaf.externalSheaf J).obj
+      (CategoryTheory.Sites.AbelianSheaf.externalSheaf J).obj
         ((isFiniteLocallyConstantSetSheaf.{v, u, u} J).ι.mapCommGrp.obj
           (e.inverse.mapCommGrp.obj (finiteGModuleCommGrp G A))) :=
   eqToIso (finiteLocallyConstantAbelianEquivalenceOfSetEquivalence_inverse_obj_obj J G e A)
@@ -262,7 +262,7 @@ equivalence of Tag 0DV5 (2) to an equivariant biadditive map `M × N → L` of f
 `G`-modules: on sections over every `U` it is biadditive, and it commutes with restriction
 (`Stacks.ConstantSheaf.finiteLocallyConstantPairing_naturality`). -/
 def finiteLocallyConstantPairing
-    (M N L : (ContinuousGAddCommGrp.isFinite.{u', max u v} G).FullSubcategory)
+    (M N L : (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u', max u v} G).FullSubcategory)
     (P : M.obj.obj.obj.V →+ N.obj.obj.obj.V →+ L.obj.obj.obj.V)
     (hP : ∀ (g : G) (a : M.obj.obj.obj.V) (b : N.obj.obj.obj.V),
       P ((M.obj.obj.obj.ρ g).asHom.hom a) ((N.obj.obj.obj.ρ g).asHom.hom b) =
@@ -272,7 +272,7 @@ def finiteLocallyConstantPairing
           U →+
         ((finiteLocallyConstantAbelianEquivalenceOfSetEquivalence J G e).inverse.obj L).obj.obj.obj
           U :=
-  ((((Sites.AbelianSheaf.sectionsPairing
+  ((((CategoryTheory.Sites.AbelianSheaf.sectionsPairing
       (isBimultiplicative_finiteLocallyConstantInternalPairing J e M N L P hP) U).comp
       ((finiteLocallyConstantInverseObjIso J e M).hom.hom.app U).hom).compl₂
       ((finiteLocallyConstantInverseObjIso J e N).hom.hom.app U).hom).compr₂
@@ -280,7 +280,7 @@ def finiteLocallyConstantPairing
 
 /-- **The pairing of sections commutes with restriction.** -/
 theorem finiteLocallyConstantPairing_naturality
-    (M N L : (ContinuousGAddCommGrp.isFinite.{u', max u v} G).FullSubcategory)
+    (M N L : (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u', max u v} G).FullSubcategory)
     (P : M.obj.obj.obj.V →+ N.obj.obj.obj.V →+ L.obj.obj.obj.V)
     (hP : ∀ (g : G) (a : M.obj.obj.obj.V) (b : N.obj.obj.obj.V),
       P ((M.obj.obj.obj.ρ g).asHom.hom a) ((N.obj.obj.obj.ρ g).asHom.hom b) =
@@ -300,7 +300,7 @@ theorem finiteLocallyConstantPairing_naturality
     AddMonoidHom.comp_apply]
   rw [← ConcreteCategory.comp_apply,
     ← ((finiteLocallyConstantInverseObjIso J e L).inv.hom.naturality f),
-    ConcreteCategory.comp_apply, Sites.AbelianSheaf.sectionsPairing_naturality]
+    ConcreteCategory.comp_apply, CategoryTheory.Sites.AbelianSheaf.sectionsPairing_naturality]
   congr 2
 
 end Sheaf

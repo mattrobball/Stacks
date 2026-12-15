@@ -75,36 +75,36 @@ variable {k' : Type u} [CommRing k'] [Algebra k k'] [Module.Finite k k'] [Algebr
 
 /-- A scheme smooth and projective over `Spec k'`, for `k'` finite étale over `k`, is smooth and
 projective over `k`. -/
-theorem isProjectiveMorphism_comp_specStructure (hπ : IsProjectiveMorphism π) :
-    IsProjectiveMorphism (π ≫ specStructure k k') :=
-  hπ.comp ((isProjective_iff_isProjectiveMorphism_of_isAffine _).1
+theorem isProjectiveMorphism_comp_specStructure (hπ : AlgebraicGeometry.IsProjectiveMorphism π) :
+    AlgebraicGeometry.IsProjectiveMorphism (π ≫ specStructure k k') :=
+  hπ.comp ((AlgebraicGeometry.isProjective_iff_isProjectiveMorphism_of_isAffine _).1
       (SmoothProjectiveScheme.isProjective (spec k k')))
 
 /-- A scheme `X` smooth and projective over `Spec k'`, for `k'` finite étale over `k`, as a
 smooth projective scheme over `k`. -/
-def ofOver [Smooth π] (hπ : IsProjectiveMorphism π) : (SmoothProjectiveScheme k).FullSubcategory :=
+def ofOver [Smooth π] (hπ : AlgebraicGeometry.IsProjectiveMorphism π) : (SmoothProjectiveScheme k).FullSubcategory :=
   haveI := etale_specStructure k k'
   ⟨Over.mk (π ≫ specStructure k k'), (inferInstance : Smooth (π ≫ specStructure k k')),
     (isProjectiveMorphism_comp_specStructure k π hπ).isProjective⟩
 
 /-- The underlying scheme of `ofOver k π hπ` is `X`. -/
 @[simp]
-theorem ofOver_obj_left [Smooth π] (hπ : IsProjectiveMorphism π) : (ofOver k π hπ).obj.left = X :=
+theorem ofOver_obj_left [Smooth π] (hπ : AlgebraicGeometry.IsProjectiveMorphism π) : (ofOver k π hπ).obj.left = X :=
   rfl
 
 /-- The structure morphism of `ofOver k π hπ` is `X ⟶ Spec k' ⟶ Spec k`. -/
 @[simp]
-theorem ofOver_obj_hom [Smooth π] (hπ : IsProjectiveMorphism π) :
+theorem ofOver_obj_hom [Smooth π] (hπ : AlgebraicGeometry.IsProjectiveMorphism π) :
     (ofOver k π hπ).obj.hom = π ≫ specStructure k k' :=
   rfl
 
 /-- The structure morphism `X ⟶ Spec k'`, as a morphism of smooth projective schemes over `k`. -/
-def toSpec [Smooth π] (hπ : IsProjectiveMorphism π) : ofOver k π hπ ⟶ spec k k' :=
+def toSpec [Smooth π] (hπ : AlgebraicGeometry.IsProjectiveMorphism π) : ofOver k π hπ ⟶ spec k k' :=
   ObjectProperty.homMk (Over.homMk π rfl)
 
 /-- The underlying morphism of schemes of `toSpec k π hπ` is `π`. -/
 @[simp]
-theorem toSpec_hom_left [Smooth π] (hπ : IsProjectiveMorphism π) : (toSpec k π hπ).hom.left = π :=
+theorem toSpec_hom_left [Smooth π] (hπ : AlgebraicGeometry.IsProjectiveMorphism π) : (toSpec k π hπ).hom.left = π :=
   rfl
 
 end Objects
@@ -114,7 +114,7 @@ section Morphisms
 variable {k' k'' : Type u} [CommRing k'] [CommRing k''] [Algebra k k'] [Algebra k k'']
   [Algebra k' k''] [IsScalarTower k k' k''] [Module.Finite k k'] [Algebra.Etale k k']
   [Module.Finite k k''] [Algebra.Etale k k'']
-  {X : Scheme.{u}} (π : X ⟶ Spec (.of k')) [Smooth π] (hπ : IsProjectiveMorphism π)
+  {X : Scheme.{u}} (π : X ⟶ Spec (.of k')) [Smooth π] (hπ : AlgebraicGeometry.IsProjectiveMorphism π)
 
 /-- The structure morphism `X ×_{Spec k'} Spec k'' ⟶ Spec k''`. -/
 abbrev baseChangeStructure : Limits.pullback π (Spec.map (CommRingCat.ofHom (algebraMap k' k''))) ⟶
@@ -353,7 +353,7 @@ section Decomposition
 variable {k' k'' : Type u} [CommRing k'] [CommRing k''] [Algebra k k'] [Algebra k k'']
   [Algebra k' k''] [IsScalarTower k k' k''] [Module.Finite k k'] [Algebra.Etale k k']
   [Module.Finite k k''] [Algebra.Etale k k'']
-  {X : Scheme.{u}} (π : X ⟶ Spec (.of k')) [Smooth π] (hπ : IsProjectiveMorphism π)
+  {X : Scheme.{u}} (π : X ⟶ Spec (.of k')) [Smooth π] (hπ : AlgebraicGeometry.IsProjectiveMorphism π)
 
 /-- An étale algebra is formally unramified. -/
 @[sga "3 XI 1.4" "affine over a field"]
@@ -468,7 +468,7 @@ theorem bijective_H0_val_of_grade_eq_bot {X : (SmoothProjectiveScheme k).FullSub
 /-- The Künneth map `H^*(X) ⊗_F H^0(Y) → H^*(X × Y)`, `a ⊗ b ↦ pr₁^*a ∪ pr₂^*b`, as a map of
 `F`-algebras: `pr₂^*b` lies in degree zero, hence is central. -/
 def kunnethH0 (X Y : (SmoothProjectiveScheme k).FullSubcategory) :
-    W.H X ⊗[F] W.H0 Y →ₐ[F] W.H (prod X Y) :=
+    W.H X ⊗[F] W.H0 Y →ₐ[F] W.H (WeilCohomology.SmoothProjectiveScheme.prod X Y) :=
   Algebra.TensorProduct.lift (W.pull (fst X Y)) ((W.pull (snd X Y)).comp (W.H0 Y).val)
     fun _a b => (W.mul_comm_of_mem_grade_zero _ (W.pull_grade (snd X Y) 0 _ b.property) _).symm
 
@@ -517,7 +517,7 @@ section ScalarExtension
 variable {k' k'' : Type u} [CommRing k'] [CommRing k''] [Algebra k k'] [Algebra k k'']
   [Algebra k' k''] [IsScalarTower k k' k''] [Module.Finite k k'] [Algebra.Etale k k']
   [Module.Finite k k''] [Algebra.Etale k k'']
-  {X : Scheme.{u}} (π : X ⟶ Spec (.of k')) [Smooth π] (hπ : IsProjectiveMorphism π)
+  {X : Scheme.{u}} (π : X ⟶ Spec (.of k')) [Smooth π] (hπ : AlgebraicGeometry.IsProjectiveMorphism π)
 
 /-- `H^*(X)` is an `H^0(Spec k')`-algebra by pullback along the structure morphism
 `X ⟶ Spec k'`. -/

@@ -31,17 +31,19 @@ projection; these are the hypotheses under which
   étale, respectively separated.
 -/
 
+namespace Stacks
 universe u
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 noncomputable section
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {G : GroupoidScheme S} (hU : B.Contains G.objects.left) (hR : B.Contains G.arrows.left)
   {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
   (ψ : yoneda.obj (schemeSiteObject B hS hU) ⟶ Y)
@@ -224,8 +226,8 @@ theorem twistedBaseChangeOfSpace_toAux :
 /-- The projection `U ×_Y V ⟶ U` is étale as soon as `v` is. -/
 theorem etale_twistedBaseChangeOfSpace_proj
     (hv : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) v) :
-    Etale (twistedBaseChangeOfSpace hU hR hY ψ hψ v).proj.left :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) v) :
+    AlgebraicGeometry.Etale (twistedBaseChangeOfSpace hU hR hY ψ hψ v).proj.left :=
   MorphismProperty.relative.property_snd hv ψ
 
 /-- The projection `U ×_Y V ⟶ U` is separated as soon as `V` is separated over `S`. -/
@@ -234,7 +236,7 @@ theorem isSeparated_twistedBaseChangeOfSpace_proj
     _root_.AlgebraicGeometry.IsSeparated (twistedBaseChangeOfSpace hU hR hY ψ hψ v).proj.left := by
   have hpb := Over.isPullback_of_binaryFan_isLimit _ (prodIsProd G.objects
     ((siteToOver B hS).obj V))
-  have hfst : IsSeparated (prod.fst : G.objects ⨯ (siteToOver B hS).obj V ⟶ G.objects).left :=
+  have hfst : AlgebraicGeometry.IsSeparated (prod.fst : G.objects ⨯ (siteToOver B hS).obj V ⟶ G.objects).left :=
     MorphismProperty.of_isPullback hpb.flip ‹_›
   have hfac : (twistedBaseChangeOfSpace hU hR hY ψ hψ v).proj.left =
       (twistedToProd hU hY ψ v).left ≫
@@ -243,7 +245,7 @@ theorem isSeparated_twistedBaseChangeOfSpace_proj
     rfl
   rw [hfac]
   have : Mono (twistedToProd hU hY ψ v).left := Over.mono_left_of_mono _
-  exact MorphismProperty.comp_mem (@IsSeparated) (twistedToProd hU hY ψ v).left
+  exact MorphismProperty.comp_mem (@AlgebraicGeometry.IsSeparated) (twistedToProd hU hY ψ v).left
     (prod.fst : G.objects ⨯ (siteToOver B hS).obj V ⟶ G.objects).left
     (AlgebraicGeometry.IsSeparated.isSeparated_of_mono _) hfst
 
@@ -252,3 +254,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

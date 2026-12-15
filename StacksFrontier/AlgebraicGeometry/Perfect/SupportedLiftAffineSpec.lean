@@ -86,7 +86,7 @@ The registrations of [Stacks, Tag 08EK], [Stacks, Tag 08EH], [Stacks, Tag 09J5] 
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
 open Opposite
-open Koszul.DerivedSystem (affineSite derivedCat unionOfBasicOpens koszulDerivedSystem
+open _root_.Stacks.Koszul.DerivedSystem (affineSite derivedCat unionOfBasicOpens koszulDerivedSystem
   HasQuasicoherentCohomology)
 
 universe u

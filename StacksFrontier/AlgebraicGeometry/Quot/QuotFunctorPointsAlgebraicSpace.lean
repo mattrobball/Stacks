@@ -34,21 +34,23 @@ into `Quot_{F/X/B}` are described as
 * [Stacks Project, Tag 0CZJ](https://stacks.math.columbia.edu/tag/0CZJ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotSituation
 
@@ -58,7 +60,7 @@ variable (D : QuotSituation B S hS) {T : AlgebraicSpaces B S hS}
 chart `U ⟶ T` has support proper over `U` has support proper over `T`. -/
 theorem spaceIsProperlySupportedOver_of_spaceChart (C : QuotientSituation.SpaceChart T)
     (h : T ⟶ D.Y) (K : Subobject (D.spaceBaseModule h))
-    (hqc : (cokernel K.arrow).IsQuasicoherentOnSite)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite (cokernel K.arrow)))
     (hft : SheafOfModules.IsFiniteTypeOnSite (cokernel K.arrow))
     (hK : D.IsProperlySupportedOver (D.testAt (C.α ≫ h))
       (D.quotientModule _ (D.spaceQuotientRestrict h C.α K))) :
@@ -81,7 +83,7 @@ theorem spaceQuotientRestrict_mem_properlySupportedQuotients (h : T ⟶ D.Y)
 lies in `Quot_{F/X/B}(U)` lies in `Quot_{F/X/B}` over `T`. -/
 theorem mem_spaceProperlySupportedQuotients_of_spaceChart (C : QuotientSituation.SpaceChart T)
     (h : T ⟶ D.Y) (K : Subobject (D.spaceBaseModule h))
-    (hqc : (cokernel K.arrow).IsQuasicoherentOnSite)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite (cokernel K.arrow)))
     (hK : D.spaceQuotientRestrict h C.α K ∈ D.properlySupportedQuotients (D.testAt (C.α ≫ h))) :
     K ∈ D.spaceProperlySupportedQuotients h := by
   have hfp := D.mem_spaceFinitePresentationQuotients_of_spaceQuotientRestrict C h K hqc hK.1
@@ -128,3 +130,4 @@ end QuotSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -82,19 +82,21 @@ not use that `f` is separated.
 * [Stacks Project, Tag 03EL](https://stacks.math.columbia.edu/tag/03EL)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A coproduct of a single copy of an object is that object. -/
 def isoOfIsColimitCofanFinOne {C : Type*} [Category C] {X Y : C} (ι : Fin 1 → (X ⟶ Y))
@@ -139,7 +141,7 @@ abbrev tensorInvertibleModule : Modules.{u, u} B S hS D.X.obj D.X.property :=
 include hL in
 /-- The twisted module `F ⊗ L` is quasi-coherent, `L` being locally trivial. -/
 theorem isQuasicoherentOnSite_tensorInvertibleModule :
-    (D.tensorInvertibleModule L).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (D.tensorInvertibleModule L)) :=
   open Stacks.SheafOfModules.TensorLocalProperties in
   (isQuasicoherentOnSite_tensor_iff_of_isLocallyTrivialOnSite
     (structureSheaf B S hS D.X.obj D.X.property) D.F L
@@ -207,7 +209,7 @@ theorem preservesEpimorphisms_tensorBaseChange (T : SchemesOver D.Y) :
 quotient `(F ⊗ L)_T ≅ F_T ⊗ L_T ⟶ Q ⊗ L_T`, recorded by its kernel. -/
 def tensorQuotient (T : SchemesOver D.Y) (K : Subobject (D.baseChangeModule T)) :
     Subobject ((D.tensorInvertible L).baseChangeModule T) :=
-  Functor.conjSubobject (D.tensorComparison L T) (M := D.F) K
+  CategoryTheory.Functor.conjSubobject (D.tensorComparison L T) (M := D.F) K
 
 /-- The base change comparison of `F` along `h : T' ⟶ T` is the composition isomorphism of
 pullbacks of modules along `X_{T'} ⟶ X_T ⟶ X`, up to the equality of the composite maps. -/
@@ -243,9 +245,9 @@ theorem tensorQuotient_quotientPullback {T' T : SchemesOver D.Y} (h : T' ⟶ T)
     (fSharpSetComp_smallEtaleCompPushforwardIso B S hS (D.relativeMap h) (D.sourceProjection T))
     D.F L K (D.preservesEpimorphisms_tensorBaseChange L T)
     (modulePullback_preservesEpimorphisms (D.relativeMap h))
-  change Functor.conjSubobject (D.baseChangeComparison h) (D.tensorQuotient L T K) =
-    Functor.conjSubobject (D.tensorComparison L T')
-      (Functor.conjSubobject (D.baseChangeComparison h) K)
+  change CategoryTheory.Functor.conjSubobject (D.baseChangeComparison h) (D.tensorQuotient L T K) =
+    CategoryTheory.Functor.conjSubobject (D.tensorComparison L T')
+      (CategoryTheory.Functor.conjSubobject (D.baseChangeComparison h) K)
   rw [baseChangeComparison_eq_pullbackModulesCompIso]
   exact key
 
@@ -264,10 +266,10 @@ finite presentation and with support proper over `T` exactly when `Q` is. -/
 theorem conditions_tensorBaseChange_iff (T : SchemesOver D.Y)
     (Q Q' : Modules.{u, u} B S hS (D.space T).obj (D.space T).property)
     (e : Q' ≅ (D.tensorBaseChange L T).obj Q) :
-    ((Q'.IsQuasicoherentOnSite ∧ IsFlatOver B S hS (D.space T).property (D.projection T).hom Q') ∧
-        Q'.IsFinitePresentationOnSite) ∧ D.IsProperlySupportedOver T Q' ↔
-      ((Q.IsQuasicoherentOnSite ∧ IsFlatOver B S hS (D.space T).property (D.projection T).hom Q) ∧
-        Q.IsFinitePresentationOnSite) ∧ D.IsProperlySupportedOver T Q := by
+    (((SheafOfModules.IsQuasicoherentOnSite Q') ∧ IsFlatOver B S hS (D.space T).property (D.projection T).hom Q') ∧
+        (SheafOfModules.IsFinitePresentationOnSite Q')) ∧ D.IsProperlySupportedOver T Q' ↔
+      (((SheafOfModules.IsQuasicoherentOnSite Q) ∧ IsFlatOver B S hS (D.space T).property (D.projection T).hom Q) ∧
+        (SheafOfModules.IsFinitePresentationOnSite Q)) ∧ D.IsProperlySupportedOver T Q := by
   have hN := isLocallyTrivialOnSite_of_isInvertible (D.space T) (D.baseChangeInvertible L T)
     (D.isInvertible_baseChangeInvertible' L T)
   open Stacks.SheafOfModules.TensorLocalProperties in
@@ -276,10 +278,10 @@ theorem conditions_tensorBaseChange_iff (T : SchemesOver D.Y)
   open Stacks.SheafOfModules.TensorLocalProperties in
   have hfpT := isFinitePresentationOnSite_tensor_iff_of_isLocallyTrivialOnSite
     (structureSheaf B S hS (D.space T).obj (D.space T).property) Q _ hN
-  have hqc : Q'.IsQuasicoherentOnSite ↔ Q.IsQuasicoherentOnSite :=
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite Q') ↔ (SheafOfModules.IsQuasicoherentOnSite Q) :=
     ⟨fun h ↦ hqcT.1 (SheafOfModules.IsQuasicoherentOnSite.of_iso e h),
       fun h ↦ SheafOfModules.IsQuasicoherentOnSite.of_iso e.symm (hqcT.2 h)⟩
-  have hfp : Q'.IsFinitePresentationOnSite ↔ Q.IsFinitePresentationOnSite :=
+  have hfp : (SheafOfModules.IsFinitePresentationOnSite Q') ↔ (SheafOfModules.IsFinitePresentationOnSite Q) :=
     ⟨fun h ↦ hfpT.1 (SheafOfModules.IsFinitePresentationOnSite.of_iso e h),
       fun h ↦ SheafOfModules.IsFinitePresentationOnSite.of_iso e.symm (hfpT.2 h)⟩
   have hsupp := supportOfSheaf_tensor_invertible B S hS (D.space T) Q (D.baseChangeInvertible L T)
@@ -289,7 +291,7 @@ theorem conditions_tensorBaseChange_iff (T : SchemesOver D.Y)
         (D.isProperlySupportedOver_of_iso e h),
       fun h ↦ D.isProperlySupportedOver_of_iso e.symm
         (hasProperSupport_congr_support (D.space T).property _ _ _ hsupp.symm h)⟩
-  have hflat (h : Q.IsQuasicoherentOnSite) :
+  have hflat (h : (SheafOfModules.IsQuasicoherentOnSite Q)) :
       IsFlatOver B S hS (D.space T).property (D.projection T).hom Q' ↔
         IsFlatOver B S hS (D.space T).property (D.projection T).hom Q :=
     (isFlatOver_iff_of_iso B S hS (D.space T).property (D.projection T).hom e).trans
@@ -311,7 +313,7 @@ theorem tensorQuotient_mem_iff (T : SchemesOver D.Y) (K : Subobject (D.baseChang
   have := D.preservesEpimorphisms_tensorBaseChange L T
   D.conditions_tensorBaseChange_iff L T (D.quotientModule T K)
     ((D.tensorInvertible L).quotientModule T (D.tensorQuotient L T K))
-    (Functor.conjSubobjectCokernelIso (D.tensorComparison L T) K)
+    (CategoryTheory.Functor.conjSubobjectCokernelIso (D.tensorComparison L T) K)
 
 include hL in
 /-- **Twisting is a bijection on quotients.**  Tensoring by `L_T` is an autoequivalence, so
@@ -322,8 +324,8 @@ theorem tensorQuotient_bijective (T : SchemesOver D.Y) :
   have := D.isEquivalence_tensorBaseChange L T
   have := D.preservesEpimorphisms_tensorBaseChange L T
   have hff := Functor.FullyFaithful.ofFullyFaithful (D.tensorBaseChange L T)
-  refine ⟨Functor.conjSubobject_injective (D.tensorComparison L T) hff D.F, fun K' ↦ ?_⟩
-  obtain ⟨K, hK, -⟩ := Functor.exists_conjSubobject_eq (D.tensorComparison L T) hff (M := D.F) K'
+  refine ⟨CategoryTheory.Functor.conjSubobject_injective (D.tensorComparison L T) hff D.F, fun K' ↦ ?_⟩
+  obtain ⟨K, hK, -⟩ := CategoryTheory.Functor.exists_conjSubobject_eq (D.tensorComparison L T) hff (M := D.F) K'
     (@Functor.EssSurj.mem_essImage _ _ _ _ _
       (@Functor.IsEquivalence.essSurj _ _ _ _ _ (D.isEquivalence_tensorBaseChange L T)) _)
   exact ⟨K, hK⟩
@@ -434,7 +436,7 @@ def tensorQuotientModuleIso (T : SchemesOver D.Y) (K : Subobject (D.baseChangeMo
     (D.tensorInvertible L).quotientModule T (D.tensorQuotient L T K) ≅
       moduleTensor B S hS (D.space T) (D.quotientModule T K) (D.baseChangeInvertible L T) :=
   haveI := D.preservesEpimorphisms_tensorBaseChange L T
-  Functor.conjSubobjectCokernelIso (D.tensorComparison L T) K
+  CategoryTheory.Functor.conjSubobjectCokernelIso (D.tensorComparison L T) K
 
 /-- The object of `Coh_{X/B}` attached to the twisted quotient, read as an object over the
 situation of `F`: the two situations have the same morphism `X ⟶ B`. -/
@@ -584,3 +586,4 @@ end QuotSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

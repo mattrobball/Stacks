@@ -60,20 +60,20 @@ theorem Stacks.Blowup.IsAdmissibleBlowup.isIso_morphismRestrict {X X' : Scheme.{
     {U : X.Opens} {f : X' ⟶ X} (h : Stacks.Blowup.IsAdmissibleBlowup U f) :
     IsIso (f ∣_ U) := by
   obtain ⟨I, -, hdisj, e, he⟩ := (Stacks.Blowup.isAdmissibleBlowup_iff U f).1 h
-  have h₁ := isIso_blowUpToBase_morphismRestrict I hdisj
+  have h₁ := AlgebraicGeometry.isIso_blowUpToBase_morphismRestrict I hdisj
   rw [← he, morphismRestrict_comp]
   exact IsIso.comp_isIso'
     (inferInstanceAs (IsIso (e.hom ∣_ AlgebraicGeometry.blowUpToBase I ⁻¹ᵁ U))) h₁
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-attribute [local instance] pointTopology
+attribute [local instance] Stacks.AlgebraicGeometry.Space.pointTopology
 
 /-- If the second projection of a pullback square is an isomorphism, so is that of the
 chosen pullback. -/
-private theorem isIso_pullback_snd_of_isPullback {C : Type*} [Category C] {P X Y Z : C}
+private theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_pullback_snd_of_isPullback {C : Type*} [Category C] {P X Y Z : C}
     {fst : P ⟶ X} {snd : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z} [HasPullback f g]
     (h : IsPullback fst snd f g) [IsIso snd] : IsIso (pullback.snd f g) := by
   rw [← h.isoPullback_inv_snd]
@@ -83,23 +83,23 @@ private theorem isIso_pullback_snd_of_isPullback {C : Type*} [Category C] {P X Y
 morphism of the site whose underlying morphism of schemes is an isomorphism over an open `O` of
 `Q`. Then the base change of `h_q : h_P ⟶ h_Q` along the inclusion `h_O ⟶ h_Q` is an
 isomorphism. -/
-theorem isIso_pullback_snd_yoneda_map_openSubHom {P Q : BigFppfOver B S hS} (q : P ⟶ Q)
-    (O : ((BigFppfOver.toScheme B S hS).obj Q).Opens)
-    (hq : IsIso ((BigFppfOver.toScheme B S hS).map q ∣_ O)) :
-    IsIso (pullback.snd (yoneda.map q) (yoneda.map (openSubHom Q O))) := by
-  have hsq := (isPullback_stage B S hS q (openSubHom Q O)).map yoneda
-  have : IsIso ((BigFppfOver.toScheme B S hS).map (stageSnd B S hS q (openSubHom Q O))) := by
-    have h₁ : IsPullback ((BigFppfOver.toScheme B S hS).map q ⁻¹ᵁ O).ι
-        ((BigFppfOver.toScheme B S hS).map q ∣_ O) ((BigFppfOver.toScheme B S hS).map q)
-        ((BigFppfOver.toScheme B S hS).map (openSubHom Q O)) := by
-      rw [toScheme_map_openSubHom B S hS]
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_pullback_snd_yoneda_map_openSubHom {P Q : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (q : P ⟶ Q)
+    (O : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Q).Opens)
+    (hq : IsIso ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q ∣_ O)) :
+    IsIso (pullback.snd (yoneda.map q) (yoneda.map (Stacks.AlgebraicGeometry.Space.openSubHom Q O))) := by
+  have hsq := (Stacks.AlgebraicGeometry.Space.isPullback_stage B S hS q (Stacks.AlgebraicGeometry.Space.openSubHom Q O)).map yoneda
+  have : IsIso ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.stageSnd B S hS q (Stacks.AlgebraicGeometry.Space.openSubHom Q O))) := by
+    have h₁ : IsPullback ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q ⁻¹ᵁ O).ι
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q ∣_ O) ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q)
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.openSubHom Q O)) := by
+      rw [Stacks.AlgebraicGeometry.Space.toScheme_map_openSubHom B S hS]
       exact (isPullback_morphismRestrict _ O).flip
     have := hq
-    have h₂ := isIso_pullback_snd_of_isPullback h₁
+    have h₂ := Stacks.AlgebraicGeometry.Space.isIso_pullback_snd_of_isPullback h₁
     exact h₂
-  have : IsIso (stageSnd B S hS q (openSubHom Q O)) :=
-    isIso_of_reflects_iso _ (BigFppfOver.toScheme B S hS)
-  exact isIso_pullback_snd_of_isPullback hsq
+  have : IsIso (Stacks.AlgebraicGeometry.Space.stageSnd B S hS q (Stacks.AlgebraicGeometry.Space.openSubHom Q O)) :=
+    isIso_of_reflects_iso _ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)
+  exact Stacks.AlgebraicGeometry.Space.isIso_pullback_snd_of_isPullback hsq
 
 /-- **Over an open subspace `U' ≤ U` whose points in `T` lie in `V`, the blowup of a finite
 scheme cover is finite locally free.** Let `f : h_T ⟶ X` be finite étale over the open subspace
@@ -110,57 +110,57 @@ base change `T' ×_X U' ⟶ U'` of the composite `T' ⟶ T ⟶ X` is finite loca
 Indeed `T' ×_X U' ⟶ T ×_X U'` is an isomorphism, because `T ×_X U' ⟶ T` factors through `V`,
 over which the blowup is an isomorphism; and `T ×_X U' ⟶ U'` is a base change of the finite étale
 `T ×_X U ⟶ U`, so it is finite, flat and locally of finite presentation. -/
-theorem IsFiniteSchemeCoverFiniteEtaleOverDenseOpen.isFiniteLocallyFree_blowUp
-    {X : AlgebraicSpaces B S hS} {Y : BigFppfOver B S hS} {f : yoneda.obj Y ⟶ X.obj}
-    {U : Subfunctor X.obj} (hf : IsFiniteSchemeCoverFiniteEtaleOverDenseOpen B S hS Y f U)
-    {I : ((BigFppfOver.toScheme B S hS).obj Y).IdealSheafData}
-    {V : ((BigFppfOver.toScheme B S hS).obj Y).Opens}
-    (hI : Stacks.Blowup.IsAdmissibleBlowup V (_root_.AlgebraicGeometry.blowUpToBase I))
-    {U' : Subfunctor X.obj} (hU'open : IsOpenSubspace B S hS U') (hU'U : U' ≤ U)
-    (hU'V : ∀ y : (BigFppfOver.toScheme B S hS).obj Y,
-      pointsMap B S hS _ f ((schemePointsHomeomorph B S hS Y).symm y) ∈
-        subspacePointSet B S hS X.obj U' → y ∈ V) :
-    IsFiniteLocallyFree B S hS
+theorem _root_.Stacks.AlgebraicGeometry.Space.IsFiniteSchemeCoverFiniteEtaleOverDenseOpen.isFiniteLocallyFree_blowUp
+    {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {Y : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {f : yoneda.obj Y ⟶ X.obj}
+    {U : Subfunctor X.obj} (hf : Stacks.AlgebraicGeometry.Space.IsFiniteSchemeCoverFiniteEtaleOverDenseOpen B S hS Y f U)
+    {I : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Y).IdealSheafData}
+    {V : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Y).Opens}
+    (hI : Stacks.Blowup.IsAdmissibleBlowup V (Stacks.AlgebraicGeometry.blowUpToBase I))
+    {U' : Subfunctor X.obj} (hU'open : Stacks.AlgebraicGeometry.Space.IsOpenSubspace B S hS U') (hU'U : U' ≤ U)
+    (hU'V : ∀ y : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Y,
+      Stacks.AlgebraicGeometry.Space.pointsMap B S hS _ f ((Stacks.AlgebraicGeometry.Space.schemePointsHomeomorph B S hS Y).symm y) ∈
+        Stacks.AlgebraicGeometry.Space.subspacePointSet B S hS X.obj U' → y ∈ V) :
+    Stacks.AlgebraicGeometry.Space.IsFiniteLocallyFree B S hS
       (ObjectProperty.homMk (pullback.snd
-          (schemeSpaceMap (blowUpObjHom Y I) ≫ ObjectProperty.homMk f :
-            schemeSpace (blowUpObj Y I) ⟶ X).hom U'.ι) :
-        AlgebraicSpaces.fiberProduct B S hS
-            (schemeSpaceMap (blowUpObjHom Y I) ≫ ObjectProperty.homMk f :
-              schemeSpace (blowUpObj Y I) ⟶ X)
-            (ObjectProperty.homMk U'.ι : (⟨U'.toFunctor, hU'open.1⟩ : AlgebraicSpaces B S hS) ⟶ X) ⟶
+          (Stacks.AlgebraicGeometry.schemeSpaceMap (Stacks.AlgebraicGeometry.Space.blowUpObjHom Y I) ≫ ObjectProperty.homMk f :
+            Stacks.AlgebraicGeometry.schemeSpace (Stacks.AlgebraicGeometry.Space.blowUpObj Y I) ⟶ X).hom U'.ι) :
+        Stacks.AlgebraicGeometry.AlgebraicSpaces.fiberProduct B S hS
+            (Stacks.AlgebraicGeometry.schemeSpaceMap (Stacks.AlgebraicGeometry.Space.blowUpObjHom Y I) ≫ ObjectProperty.homMk f :
+              Stacks.AlgebraicGeometry.schemeSpace (Stacks.AlgebraicGeometry.Space.blowUpObj Y I) ⟶ X)
+            (ObjectProperty.homMk U'.ι : (⟨U'.toFunctor, hU'open.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) ⟶ X) ⟶
           ⟨U'.toFunctor, hU'open.1⟩) := by
   obtain ⟨-, -, -, hU, -, -, hUfin, hUet⟩ := hf
-  set β := yoneda.map (blowUpObjHom Y I)
-  set jV := openSubHom Y V
+  set β := yoneda.map (Stacks.AlgebraicGeometry.Space.blowUpObjHom Y I)
+  set jV := Stacks.AlgebraicGeometry.Space.openSubHom Y V
   -- The base change of the blowup along `V ⊆ T` is an isomorphism.
   have hbc : IsIso (pullback.snd β (yoneda.map jV)) :=
-    isIso_pullback_snd_yoneda_map_openSubHom B S hS _ V hI.isIso_morphismRestrict
+    Stacks.AlgebraicGeometry.Space.isIso_pullback_snd_yoneda_map_openSubHom B S hS _ V hI.isIso_morphismRestrict
   -- `T ×_X U' ⟶ T` factors through `V`.
   have hmono : Mono (yoneda.map jV) := by
-    have : Mono jV := (BigFppfOver.toScheme B S hS).mono_of_mono_map (by
-      rw [toScheme_map_openSubHom B S hS]
+    have : Mono jV := (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).mono_of_mono_map (by
+      rw [Stacks.AlgebraicGeometry.Space.toScheme_map_openSubHom B S hS]
       exact inferInstanceAs (Mono V.ι))
     exact Functor.map_mono yoneda _
-  have hpts : ∀ w : points B S hS (pullback f U'.ι),
-      pointsToScheme B S hS Y (pointsMap B S hS _ (pullback.fst f U'.ι) w) ∈ V := by
+  have hpts : ∀ w : Stacks.AlgebraicGeometry.Space.points B S hS (pullback f U'.ι),
+      Stacks.AlgebraicGeometry.Space.pointsToScheme B S hS Y (Stacks.AlgebraicGeometry.Space.pointsMap B S hS _ (pullback.fst f U'.ι) w) ∈ V := by
     intro w
     refine hU'V _ ?_
-    rw [← schemePointsHomeomorph_apply, Homeomorph.symm_apply_apply, ← pointsMap_comp_apply,
-      pullback.condition, pointsMap_comp_apply]
+    rw [← Stacks.AlgebraicGeometry.Space.schemePointsHomeomorph_apply, Homeomorph.symm_apply_apply, ← Stacks.AlgebraicGeometry.Space.pointsMap_comp_apply,
+      pullback.condition, Stacks.AlgebraicGeometry.Space.pointsMap_comp_apply]
     exact ⟨_, rfl⟩
   have hle : Subfunctor.range (pullback.fst f U'.ι) ≤ Subfunctor.range (yoneda.map jV) := by
-    rw [← openSubspaceOfPoints_preimage_pointsToScheme Y V]
+    rw [← Stacks.AlgebraicGeometry.Space.openSubspaceOfPoints_preimage_pointsToScheme Y V]
     rintro Z _ ⟨x, rfl⟩
     rintro _ ⟨p, rfl⟩
     have hy : (yonedaEquiv.symm ((pullback.fst f U'.ι).app Z x) : yoneda.obj Z.unop ⟶ _) =
         yonedaEquiv.symm x ≫ pullback.fst f U'.ι := by
       apply yonedaEquiv.injective
       rw [yonedaEquiv_comp, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
-    change pointsToScheme B S hS Y (pointsMap B S hS _
+    change Stacks.AlgebraicGeometry.Space.pointsToScheme B S hS Y (Stacks.AlgebraicGeometry.Space.pointsMap B S hS _
       (yonedaEquiv.symm ((pullback.fst f U'.ι).app Z x)) p) ∈ V
-    rw [hy, pointsMap_comp_apply]
+    rw [hy, Stacks.AlgebraicGeometry.Space.pointsMap_comp_apply]
     exact hpts _
-  set g : pullback f U'.ι ⟶ yoneda.obj (openSub Y V) :=
+  set g : pullback f U'.ι ⟶ yoneda.obj (Stacks.AlgebraicGeometry.Space.openSub Y V) :=
     Subfunctor.lift (pullback.fst f U'.ι) hle ≫ inv (Subfunctor.toRange (yoneda.map jV))
   have hg : g ≫ yoneda.map jV = pullback.fst f U'.ι := by
     have h : inv (Subfunctor.toRange (yoneda.map jV)) ≫ yoneda.map jV =
@@ -186,13 +186,13 @@ theorem IsFiniteSchemeCoverFiniteEtaleOverDenseOpen.isFiniteLocallyFree_blowUp
   have hφ : IsIso φ :=
     (MorphismProperty.isomorphisms _).of_isPullback hφ₂ hbc
   -- `T ×_X U' ⟶ U'` is the base change of the finite étale `T ×_X U ⟶ U`.
-  have hYalg := AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS Y
-  have hPU := isAlgebraicSpace_pullback B S hS U.ι f hU.1 hYalg X.property
+  have hYalg := Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS Y
+  have hPU := Stacks.AlgebraicGeometry.isAlgebraicSpace_pullback B S hS U.ι f hU.1 hYalg X.property
   have hflf : (MorphismProperty.inverseImage
       (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf (pullback.fst U.ι f) :=
-    (isFiniteLocallyFree_presheaf_iff B S hS hPU hU.1 _).2
-      ⟨hUfin, isFlat_of_isEtale B S hS hUet, isLocallyOfFinitePresentation_of_isEtale B S hS hUet⟩
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf (pullback.fst U.ι f) :=
+    (Stacks.AlgebraicGeometry.Space.isFiniteLocallyFree_presheaf_iff B S hS hPU hU.1 _).2
+      ⟨hUfin, Stacks.AlgebraicGeometry.Space.isFlat_of_isEtale B S hS hUet, Stacks.AlgebraicGeometry.Space.isLocallyOfFinitePresentation_of_isEtale B S hS hUet⟩
   set m : pullback f U'.ι ⟶ pullback U.ι f :=
     pullback.lift (pullback.snd _ _ ≫ Subfunctor.homOfLe hU'U) (pullback.fst _ _)
       (by rw [Category.assoc, Subfunctor.homOfLe_ι, pullback.condition])
@@ -204,7 +204,7 @@ theorem IsFiniteSchemeCoverFiniteEtaleOverDenseOpen.isFiniteLocallyFree_blowUp
   have hflf' := (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback hm hflf
   have hcomp : pullback.snd (β ≫ f) U'.ι = φ ≫ pullback.snd f U'.ι :=
     (pullback.lift_snd _ _ _).symm
-  refine (isFiniteLocallyFree_presheaf_iff_isFiniteLocallyFree B S hS _).1 ?_
+  refine (Stacks.AlgebraicGeometry.Space.isFiniteLocallyFree_presheaf_iff_isFiniteLocallyFree B S hS _).1 ?_
   change (MorphismProperty.inverseImage _ _).presheaf (pullback.snd (β ≫ f) U'.ι)
   rw [hcomp]
   exact MorphismProperty.RespectsIso.precomp _ φ _ hflf'
@@ -215,36 +215,36 @@ Stacks 0GUN, let `T' ⟶ T` be a `V`-admissible blowup of `T` in `I`, and let `U
 such that every point of `T` over `|U'|` lies in `V`. Then `|U'|` lies in the image of
 `|T'| ⟶ |X|`: a point of `|U'|` comes from a point of `T`, which lies in `V`, over which the
 blowup is an isomorphism. -/
-theorem IsFiniteSchemeCoverFiniteEtaleOverDenseOpen.subset_range_blowUp
-    {X : AlgebraicSpaces B S hS} {Y : BigFppfOver B S hS} {f : yoneda.obj Y ⟶ X.obj}
-    {U : Subfunctor X.obj} (hf : IsFiniteSchemeCoverFiniteEtaleOverDenseOpen B S hS Y f U)
-    {I : ((BigFppfOver.toScheme B S hS).obj Y).IdealSheafData}
-    {V : ((BigFppfOver.toScheme B S hS).obj Y).Opens}
-    (hI : Stacks.Blowup.IsAdmissibleBlowup V (_root_.AlgebraicGeometry.blowUpToBase I))
+theorem _root_.Stacks.AlgebraicGeometry.Space.IsFiniteSchemeCoverFiniteEtaleOverDenseOpen.subset_range_blowUp
+    {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {Y : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {f : yoneda.obj Y ⟶ X.obj}
+    {U : Subfunctor X.obj} (hf : Stacks.AlgebraicGeometry.Space.IsFiniteSchemeCoverFiniteEtaleOverDenseOpen B S hS Y f U)
+    {I : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Y).IdealSheafData}
+    {V : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Y).Opens}
+    (hI : Stacks.Blowup.IsAdmissibleBlowup V (Stacks.AlgebraicGeometry.blowUpToBase I))
     {U' : Subfunctor X.obj}
-    (hU'V : ∀ y : (BigFppfOver.toScheme B S hS).obj Y,
-      pointsMap B S hS _ f ((schemePointsHomeomorph B S hS Y).symm y) ∈
-        subspacePointSet B S hS X.obj U' → y ∈ V) :
-    subspacePointSet B S hS X.obj U' ⊆
-      Set.range (pointsMap B S hS _
-        (schemeSpaceMap (blowUpObjHom Y I) ≫ ObjectProperty.homMk f :
-          schemeSpace (blowUpObj Y I) ⟶ X).hom) := by
+    (hU'V : ∀ y : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Y,
+      Stacks.AlgebraicGeometry.Space.pointsMap B S hS _ f ((Stacks.AlgebraicGeometry.Space.schemePointsHomeomorph B S hS Y).symm y) ∈
+        Stacks.AlgebraicGeometry.Space.subspacePointSet B S hS X.obj U' → y ∈ V) :
+    Stacks.AlgebraicGeometry.Space.subspacePointSet B S hS X.obj U' ⊆
+      Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS _
+        (Stacks.AlgebraicGeometry.schemeSpaceMap (Stacks.AlgebraicGeometry.Space.blowUpObjHom Y I) ≫ ObjectProperty.homMk f :
+          Stacks.AlgebraicGeometry.schemeSpace (Stacks.AlgebraicGeometry.Space.blowUpObj Y I) ⟶ X).hom) := by
   intro x hx
   obtain ⟨p, rfl⟩ := hf.1 x
-  set e := schemePointsHomeomorph B S hS Y
+  set e := Stacks.AlgebraicGeometry.Space.schemePointsHomeomorph B S hS Y
   have hpV : e p ∈ V := hU'V (e p) (by rwa [e.symm_apply_apply])
   have := hI.isIso_morphismRestrict
-  obtain ⟨z, hz⟩ := (_root_.AlgebraicGeometry.blowUpToBase I ∣_ V).surjective ⟨e p, hpV⟩
-  have hbz : _root_.AlgebraicGeometry.blowUpToBase I
-      ((_root_.AlgebraicGeometry.blowUpToBase I ⁻¹ᵁ V).ι z) = e p := by
+  obtain ⟨z, hz⟩ := (Stacks.AlgebraicGeometry.blowUpToBase I ∣_ V).surjective ⟨e p, hpV⟩
+  have hbz : Stacks.AlgebraicGeometry.blowUpToBase I
+      ((Stacks.AlgebraicGeometry.blowUpToBase I ⁻¹ᵁ V).ι z) = e p := by
     rw [← Scheme.Hom.comp_apply, ← morphismRestrict_ι, Scheme.Hom.comp_apply, hz]
     rfl
-  let w : (BigFppfOver.toScheme B S hS).obj (blowUpObj Y I) :=
-    (_root_.AlgebraicGeometry.blowUpToBase I ⁻¹ᵁ V).ι z
-  have hw : (BigFppfOver.toScheme B S hS).map (blowUpObjHom Y I) w = e p := hbz
-  refine ⟨(schemePointsHomeomorph B S hS (blowUpObj Y I)).symm w, ?_⟩
-  change pointsMap B S hS _ (yoneda.map (blowUpObjHom Y I) ≫ f) _ = _
-  rw [pointsMap_comp_apply, schemePointsHomeomorph_symm_naturality, hw, e.symm_apply_apply]
+  let w : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (Stacks.AlgebraicGeometry.Space.blowUpObj Y I) :=
+    (Stacks.AlgebraicGeometry.blowUpToBase I ⁻¹ᵁ V).ι z
+  have hw : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.blowUpObjHom Y I) w = e p := hbz
+  refine ⟨(Stacks.AlgebraicGeometry.Space.schemePointsHomeomorph B S hS (Stacks.AlgebraicGeometry.Space.blowUpObj Y I)).symm w, ?_⟩
+  change Stacks.AlgebraicGeometry.Space.pointsMap B S hS _ (yoneda.map (Stacks.AlgebraicGeometry.Space.blowUpObjHom Y I) ≫ f) _ = _
+  rw [Stacks.AlgebraicGeometry.Space.pointsMap_comp_apply, Stacks.AlgebraicGeometry.Space.schemePointsHomeomorph_symm_naturality, hw, e.symm_apply_apply]
 
 end AlgebraicGeometry.Space
 

@@ -64,28 +64,30 @@ acquires one further `mkHom` or `isoMk`.
 * [Stacks Project, Tag 06DC](https://stacks.math.columbia.edu/tag/06DC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The 1-morphism named by an object of a fibre.** An object `y` of the fibre of a category
 `𝒴` fibred in groupoids over the big fppf site of `S`, over an object `U` of that site, is by the
 2-Yoneda lemma (**Stacks 004B**) the same thing as a 1-morphism from the represented category of
 `U` to `𝒴`; this is that 1-morphism. -/
 noncomputable def fibreObjectFibredMap
-    (𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (U : BigFppfOver B S hS) (y : 𝒴.val.p.Fiber U) :
     schemeFibredCategory B S hS U ⟶ 𝒴 :=
   Bicategory.InducedBicategory.mkHom
-    (Functor.TwoYoneda.liftBased 𝒴.val.p 𝒴.isFiberedInGroupoids U y)
+    (CategoryTheory.Functor.TwoYoneda.liftBased 𝒴.val.p 𝒴.isFiberedInGroupoids U y)
 
-variable {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- The object of the fibre of `𝒴` over an object `A` of the big fppf site of `S` that a
 1-morphism out of the represented category of `A` evaluates to under the 2-Yoneda lemma
@@ -93,7 +95,7 @@ variable {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B 
 noncomputable def stackMapFibreObject (A : BigFppfOver B S hS)
     (g : schemeFibredCategory B S hS A ⟶ 𝒴) :
     𝒴.val.p.Fiber A :=
-  (Functor.twoYonedaEvaluation 𝒴.val.p A).obj g.hom
+  (CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.p A).obj g.hom
 
 /-- **A 1-morphism out of the represented category of an object `A` of the site is the 1-morphism
 named by the object of the fibre it evaluates to.** This is essential surjectivity of the
@@ -102,12 +104,12 @@ groupoids. -/
 noncomputable def fibreObjectStackMapEvaluationIso (A : BigFppfOver B S hS)
     (g : schemeFibredCategory B S hS A ⟶ 𝒴) :
     fibreObjectFibredMap B S hS 𝒴 A (stackMapFibreObject B S hS A g) ≅ g := by
-  have hfull := Functor.twoYonedaEvaluation_full 𝒴.val.p 𝒴.isFiberedInGroupoids A
-  have hfaith := Functor.twoYonedaEvaluation_faithful 𝒴.val.p 𝒴.isFiberedInGroupoids A
+  have hfull := CategoryTheory.Functor.twoYonedaEvaluation_full 𝒴.val.p 𝒴.isFiberedInGroupoids A
+  have hfaith := CategoryTheory.Functor.twoYonedaEvaluation_faithful 𝒴.val.p 𝒴.isFiberedInGroupoids A
   exact Bicategory.InducedBicategory.isoMk
     ((Functor.FullyFaithful.ofFullyFaithful
-        (Functor.twoYonedaEvaluation 𝒴.val.p A)).preimageIso
-      (Functor.TwoYoneda.liftBasedEvaluationIso 𝒴.val.p 𝒴.isFiberedInGroupoids A
+        (CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.p A)).preimageIso
+      (CategoryTheory.Functor.TwoYoneda.liftBasedEvaluationIso 𝒴.val.p 𝒴.isFiberedInGroupoids A
         (stackMapFibreObject B S hS A g)))
 
 /-- **A morphism of `𝒴` from the `f`-image of an object of `𝒳` over `V` to an object over `A`,
@@ -115,48 +117,49 @@ lying over `v : V ⟶ A`, factors the 1-morphism named by the first through `v` 
 named by the second.** This is 2-Yoneda over a morphism of the base, across `f`. -/
 noncomputable def fibreObjectStackMapFactorIso (f : 𝒳 ⟶ 𝒴) {A V : BigFppfOver B S hS}
     (v : V ⟶ A) (x : 𝒳.val.p.Fiber V) (y : 𝒴.val.p.Fiber A)
-    (ψ : (CatFiberedInGroupoids.homFunctor f).obj x.val ⟶ y.val)
+    (ψ : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj x.val ⟶ y.val)
     (hψ : 𝒴.val.p.IsHomLift v ψ) :
     fibreObjectFibredMap B S hS 𝒳 V x ≫ f ≅
       schemeFibredCategoryMap B S hS v ≫ fibreObjectFibredMap B S hS 𝒴 A y := by
-  have hw : CatFiberedInGroupoids.homFunctor f ⋙ 𝒴.val.p = 𝒳.val.p := f.hom.w
-  let ex := Functor.TwoYoneda.liftBasedEvaluationIso 𝒳.val.p 𝒳.isFiberedInGroupoids V x
-  let ey := Functor.TwoYoneda.liftBasedEvaluationIso 𝒴.val.p 𝒴.isFiberedInGroupoids A y
+  have hw : CategoryTheory.CatFiberedInGroupoids.homFunctor f ⋙ 𝒴.val.p = 𝒳.val.p := f.hom.w
+  let ex := CategoryTheory.Functor.TwoYoneda.liftBasedEvaluationIso 𝒳.val.p 𝒳.isFiberedInGroupoids V x
+  let ey := CategoryTheory.Functor.TwoYoneda.liftBasedEvaluationIso 𝒴.val.p 𝒴.isFiberedInGroupoids A y
   have i1 : 𝒴.val.p.IsHomLift (𝟙 V)
-      ((CatFiberedInGroupoids.homFunctor f).map
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor f).map
         (Functor.Fiber.fiberInclusion.map ex.hom)) :=
-    PresheafOfCategories.isHomLift_map_of_comp hw (𝟙 V) _ inferInstance
+    CategoryTheory.PresheafOfCategories.isHomLift_map_of_comp hw (𝟙 V) _ inferInstance
   have i2 : 𝒴.val.p.IsHomLift v (ψ ≫ Functor.Fiber.fiberInclusion.map ey.inv) :=
     @IsHomLift.comp_lift_id_right' _ _ _ _ 𝒴.val.p _ _ _ _ _ v ψ hψ A
       (Functor.Fiber.fiberInclusion.map ey.inv) ey.inv.property
   have hm : 𝒴.val.p.IsHomLift v
-      ((CatFiberedInGroupoids.homFunctor f).map
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor f).map
           (Functor.Fiber.fiberInclusion.map ex.hom) ≫
         ψ ≫ Functor.Fiber.fiberInclusion.map ey.inv) :=
     @IsHomLift.comp_lift_id_left' _ _ _ _ 𝒴.val.p _ _ _ V
-      ((CatFiberedInGroupoids.homFunctor f).map
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor f).map
         (Functor.Fiber.fiberInclusion.map ex.hom)) i1 _ _ v
       (ψ ≫ Functor.Fiber.fiberInclusion.map ey.inv) i2
-  have hfull := Functor.twoYonedaEvaluation_full 𝒴.val.p 𝒴.isFiberedInGroupoids V
-  have hfaith := Functor.twoYonedaEvaluation_faithful 𝒴.val.p 𝒴.isFiberedInGroupoids V
-  let mm := Functor.TwoYoneda.unitHomOverBase 𝒴.val.p v 𝒴.isFiberedInGroupoids
+  have hfull := CategoryTheory.Functor.twoYonedaEvaluation_full 𝒴.val.p 𝒴.isFiberedInGroupoids V
+  have hfaith := CategoryTheory.Functor.twoYonedaEvaluation_faithful 𝒴.val.p 𝒴.isFiberedInGroupoids V
+  let mm := CategoryTheory.Functor.TwoYoneda.unitHomOverBase 𝒴.val.p v 𝒴.isFiberedInGroupoids
     (G := (fibreObjectFibredMap B S hS 𝒳 V x ≫ f).hom)
-    (H := Functor.TwoYoneda.liftBased 𝒴.val.p 𝒴.isFiberedInGroupoids A y)
-    ((CatFiberedInGroupoids.homFunctor f).map
+    (H := CategoryTheory.Functor.TwoYoneda.liftBased 𝒴.val.p 𝒴.isFiberedInGroupoids A y)
+    ((CategoryTheory.CatFiberedInGroupoids.homFunctor f).map
         (Functor.Fiber.fiberInclusion.map ex.hom) ≫
       ψ ≫ Functor.Fiber.fiberInclusion.map ey.inv) hm
   have hmm : 𝒴.val.p.IsHomLift (𝟙 V) mm :=
-    Functor.TwoYoneda.isHomLift_unitHomOverBase 𝒴.val.p v 𝒴.isFiberedInGroupoids _ hm
-  let e : (Functor.twoYonedaEvaluation 𝒴.val.p V).obj
+    CategoryTheory.Functor.TwoYoneda.isHomLift_unitHomOverBase 𝒴.val.p v 𝒴.isFiberedInGroupoids _ hm
+  let e : (CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.p V).obj
         (fibreObjectFibredMap B S hS 𝒳 V x ≫ f).hom ≅
-      (Functor.twoYonedaEvaluation 𝒴.val.p V).obj
+      (CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.p V).obj
         (schemeFibredCategoryMap B S hS v ≫
           fibreObjectFibredMap B S hS 𝒴 A y).hom :=
     Stack.fiberIsoOfHomLift B S hS 𝒴.val.p 𝒴.isFiberedInGroupoids V mm hmm
   exact Bicategory.InducedBicategory.isoMk
     ((Functor.FullyFaithful.ofFullyFaithful
-      (Functor.twoYonedaEvaluation 𝒴.val.p V)).preimageIso e)
+      (CategoryTheory.Functor.twoYonedaEvaluation 𝒴.val.p V)).preimageIso e)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

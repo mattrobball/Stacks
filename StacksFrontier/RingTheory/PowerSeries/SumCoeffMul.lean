@@ -15,9 +15,11 @@ to degree `a + b` is the product of the sums of the coefficients of `f` and `g`.
   degree `a + b` is the product of the sums of the coefficients of `f` and `g`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace PowerSeries
+open scoped _root_.PowerSeries
 
 variable {R : Type*} [Semiring R]
 
@@ -25,10 +27,10 @@ variable {R : Type*} [Semiring R]
 the sums of their coefficients: if `f` and `g` have no coefficients in degrees above `a` and `b`,
 then `∑_{n ≤ a + b} [Xⁿ] (f g) = (∑_{i ≤ a} [Xⁱ] f) (∑_{j ≤ b} [Xʲ] g)`. -/
 theorem sum_range_coeff_mul_of_coeff_eq_zero (f g : R⟦X⟧) {a b : ℕ}
-    (hf : ∀ i, a < i → coeff i f = 0) (hg : ∀ j, b < j → coeff j g = 0) :
-    ∑ n ∈ Finset.range (a + b + 1), coeff n (f * g) =
-      (∑ i ∈ Finset.range (a + 1), coeff i f) * ∑ j ∈ Finset.range (b + 1), coeff j g := by
-  simp only [coeff_mul]
+    (hf : ∀ i, a < i → PowerSeries.coeff i f = 0) (hg : ∀ j, b < j → PowerSeries.coeff j g = 0) :
+    ∑ n ∈ Finset.range (a + b + 1), PowerSeries.coeff n (f * g) =
+      (∑ i ∈ Finset.range (a + 1), PowerSeries.coeff i f) * ∑ j ∈ Finset.range (b + 1), PowerSeries.coeff j g := by
+  simp only [PowerSeries.coeff_mul]
   rw [Finset.sum_mul_sum, Finset.sum_sigma', Finset.sum_sigma']
   refine Finset.sum_bij_ne_zero (fun x _ _ => ⟨x.2.1, x.2.2⟩) ?_ ?_ ?_ ?_
   · rintro ⟨n, i, j⟩ - hx
@@ -56,3 +58,4 @@ theorem sum_range_coeff_mul_of_coeff_eq_zero (f g : R⟦X⟧) {a b : ℕ}
 end PowerSeries
 
 end
+end Stacks

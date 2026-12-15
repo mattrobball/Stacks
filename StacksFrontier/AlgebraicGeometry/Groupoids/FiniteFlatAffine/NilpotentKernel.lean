@@ -21,9 +21,10 @@ locally nilpotent kernel.
 * [Stacks Project, Tag 03BK](https://stacks.math.columbia.edu/tag/03BK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
 
 universe u
 
@@ -64,3 +65,4 @@ theorem isNilpotent_of_mem_ker_canonicalMapToInvariantFunctions {S : Scheme.{u}}
 end AlgebraicGeometry.GroupoidScheme
 
 end
+end Stacks

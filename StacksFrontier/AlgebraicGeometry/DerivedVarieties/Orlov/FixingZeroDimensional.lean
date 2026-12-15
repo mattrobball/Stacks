@@ -55,7 +55,7 @@ surjectivity suffices.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open Stacks.Cohomology.PerfectComplexes
 open Stacks.Perfect.BoundedLocallyFreeComplexes (PerfectDerivedCategory)
 
@@ -560,11 +560,11 @@ theorem fullyFaithful_iff_bijective_ext_perfectPointSheaf (hX : IsRegular X.left
     Nonempty F.FullyFaithful ↔
       ∀ (x x' : X.left) (hx : IsClosed ({x} : Set X.left))
         (hx' : IsClosed ({x'} : Set X.left)) (i : ℤ),
-        haveI : IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
+        haveI : AlgebraicGeometry.IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
         Function.Bijective (fun f : perfectPointSheaf X.left hX x hx ⟶
             (perfectPointSheaf X.left hX x' hx')⟦i⟧ =>
           F.map f ≫ (F.commShiftIso i).hom.app (perfectPointSheaf X.left hX x' hx')) := by
-  have : IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
+  have : AlgebraicGeometry.IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
   refine ⟨fun ⟨hF⟩ x x' hx hx' i => bijective_shiftedHomMap_of_fullyFaithful F hF _ _ i,
     fun hbij => ?_⟩
   obtain ⟨hl, hr⟩ := isLeftAdjoint_and_isRightAdjoint X Y hX F
@@ -615,7 +615,7 @@ variable {X}
 
 /-- Every nonzero endomorphism of the closed-point skyscraper `𝒪_x` in `D_perf(𝒪_X)` is an
 isomorphism. -/
-theorem isIso_of_ne_zero_perfectPointSheaf {Y : Scheme.{u}} (hY : IsRegular Y) [IsNoetherian Y]
+theorem isIso_of_ne_zero_perfectPointSheaf {Y : Scheme.{u}} (hY : IsRegular Y) [AlgebraicGeometry.IsNoetherian Y]
     (x : Y) (hx : IsClosed ({x} : Set Y))
     (f : perfectPointSheaf Y hY x hx ⟶ perfectPointSheaf Y hY x hx) (hf : f ≠ 0) : IsIso f := by
   have : IsIso ((ObjectProperty.ι _).map f) := isIso_of_ne_zero_pointSheaf Y x _ fun h =>
@@ -626,15 +626,15 @@ theorem isIso_of_ne_zero_perfectPointSheaf {Y : Scheme.{u}} (hY : IsRegular Y) [
 up to isomorphism. -/
 private theorem nonempty_iso_map_perfectPointSheaf (hX : IsRegular X.left)
     (F : PerfectDerivedCategory X.left ⥤ PerfectDerivedCategory X.left)
-    (hfix : ∀ (𝓕 : X.left.Modules), 𝓕.IsCoherent →
+    (hfix : ∀ (𝓕 : X.left.Modules), (Root.SheafOfModules.IsCoherent 𝓕) →
       topologicalKrullDim (SheafOfModules.supp 𝓕) = 0 →
       ∀ h𝓕 : IsPerfect (X := X.left.toRingedSpace)
           ((DerivedCategory.singleFunctor X.left.Modules 0).obj 𝓕),
         Nonempty ((F.obj ⟨_, h𝓕⟩).obj ≅ (DerivedCategory.singleFunctor X.left.Modules 0).obj 𝓕))
     (x : X.left) (hx : IsClosed ({x} : Set X.left)) :
-    haveI : IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
+    haveI : AlgebraicGeometry.IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
     Nonempty (perfectPointSheaf X.left hX x hx ≅ F.obj (perfectPointSheaf X.left hX x hx)) := by
-  have : IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
+  have : AlgebraicGeometry.IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
   obtain ⟨φ⟩ := hfix _ (isCoherent_residueFieldSkyscraperSheaf X.left x hx)
     (topologicalKrullDim_supp_residueFieldSkyscraperSheaf X.left x hx)
     (perfectPointSheaf X.left hX x hx).property
@@ -646,16 +646,16 @@ complex isomorphic to a coherent sheaf `M` in degree zero with `Supp(M) ⊆ {x}`
 private theorem nonempty_iso_map_of_supp_subset_singleton (hX : IsRegular X.left)
     (F : PerfectDerivedCategory X.left ⥤ PerfectDerivedCategory X.left) [F.CommShift ℤ]
     [F.IsTriangulated]
-    (hfix : ∀ (𝓕 : X.left.Modules), 𝓕.IsCoherent →
+    (hfix : ∀ (𝓕 : X.left.Modules), (Root.SheafOfModules.IsCoherent 𝓕) →
       topologicalKrullDim (SheafOfModules.supp 𝓕) = 0 →
       ∀ h𝓕 : IsPerfect (X := X.left.toRingedSpace)
           ((DerivedCategory.singleFunctor X.left.Modules 0).obj 𝓕),
         Nonempty ((F.obj ⟨_, h𝓕⟩).obj ≅ (DerivedCategory.singleFunctor X.left.Modules 0).obj 𝓕))
-    (x : X.left) (M : X.left.Modules) (hMcoh : M.IsCoherent)
+    (x : X.left) (M : X.left.Modules) (hMcoh : (Root.SheafOfModules.IsCoherent M))
     (hsupp : SheafOfModules.supp M ⊆ {x}) (B : PerfectDerivedCategory X.left)
     (e : B.obj ≅ (DerivedCategory.singleFunctor X.left.Modules 0).obj M) :
     Nonempty (B ≅ F.obj B) := by
-  have : IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
+  have : AlgebraicGeometry.IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
   by_cases hM0 : SheafOfModules.supp M = ∅
   · have hMz : IsZero M := isZero_of_forall_isZero_stalkFunctor X.left M fun y => by
       by_contra h
@@ -683,17 +683,17 @@ theorem eq_zero_of_map_shift_one_eq_zero (hX : IsRegular X.left)
     (F : PerfectDerivedCategory X.left ⥤ PerfectDerivedCategory X.left) [F.CommShift ℤ]
     [F.IsTriangulated]
     (hlin : letI : Linear k X.left.Modules := modulesLinear k X; F.Linear k)
-    (hfix : ∀ (𝓕 : X.left.Modules), 𝓕.IsCoherent →
+    (hfix : ∀ (𝓕 : X.left.Modules), (Root.SheafOfModules.IsCoherent 𝓕) →
       topologicalKrullDim (SheafOfModules.supp 𝓕) = 0 →
       ∀ h𝓕 : IsPerfect (X := X.left.toRingedSpace)
           ((DerivedCategory.singleFunctor X.left.Modules 0).obj 𝓕),
         Nonempty ((F.obj ⟨_, h𝓕⟩).obj ≅ (DerivedCategory.singleFunctor X.left.Modules 0).obj 𝓕))
     (x : X.left) (hx : IsClosed ({x} : Set X.left)) :
-    haveI : IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
+    haveI : AlgebraicGeometry.IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
     ∀ ξ : perfectPointSheaf X.left hX x hx ⟶ (perfectPointSheaf X.left hX x hx)⟦(1 : ℤ)⟧,
       F.map ξ ≫ (F.commShiftIso (1 : ℤ)).hom.app (perfectPointSheaf X.left hX x hx) = 0 →
         ξ = 0 := by
-  have : IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
+  have : AlgebraicGeometry.IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
   let : Linear k X.left.Modules := modulesLinear k X
   have : F.Linear k := hlin
   intro ξ hξ
@@ -714,8 +714,8 @@ theorem eq_zero_of_map_shift_one_eq_zero (hX : IsRegular X.left)
   obtain ⟨M, ⟨e⟩⟩ := DerivedCategory.exists_iso_singleFunctor_obj_of_isGE_of_isLE B.obj 0
   have hbc := Stacks.AlgebraicGeometry.PerfectCohomology.isBoundedCoherent_of_isPerfect X.left
     B.obj B.property
-  have hMcoh : M.IsCoherent := @ObjectProperty.prop_of_iso _ _
-    (fun M : SheafOfModules.{u} X.left.ringCatSheaf => M.IsCoherent)
+  have hMcoh : (Root.SheafOfModules.IsCoherent M) := @ObjectProperty.prop_of_iso _ _
+    (fun M : SheafOfModules.{u} X.left.ringCatSheaf => (Root.SheafOfModules.IsCoherent M))
     AlgebraicGeometry.CoherentAbelian.coherentModules_isClosedUnderIsomorphisms _ _
     ((DerivedCategory.homologyFunctor X.left.Modules 0).mapIso e ≪≫
       (DerivedCategory.singleFunctorCompHomologyFunctorIso X.left.Modules 0).app M) (hbc.2 0)
@@ -734,18 +734,18 @@ theorem bijective_map_shift_perfectPointSheaf_of_fixes_zeroDimensional (hX : IsR
     (F : PerfectDerivedCategory X.left ⥤ PerfectDerivedCategory X.left) [F.CommShift ℤ]
     [F.IsTriangulated]
     (hlin : letI : Linear k X.left.Modules := modulesLinear k X; F.Linear k)
-    (hfix : ∀ (𝓕 : X.left.Modules), 𝓕.IsCoherent →
+    (hfix : ∀ (𝓕 : X.left.Modules), (Root.SheafOfModules.IsCoherent 𝓕) →
       topologicalKrullDim (SheafOfModules.supp 𝓕) = 0 →
       ∀ h𝓕 : IsPerfect (X := X.left.toRingedSpace)
           ((DerivedCategory.singleFunctor X.left.Modules 0).obj 𝓕),
         Nonempty ((F.obj ⟨_, h𝓕⟩).obj ≅ (DerivedCategory.singleFunctor X.left.Modules 0).obj 𝓕))
     (x x' : X.left) (hx : IsClosed ({x} : Set X.left)) (hx' : IsClosed ({x'} : Set X.left))
     (i : ℤ) :
-    haveI : IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
+    haveI : AlgebraicGeometry.IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
     Function.Bijective (fun f : perfectPointSheaf X.left hX x hx ⟶
         (perfectPointSheaf X.left hX x' hx')⟦i⟧ =>
       F.map f ≫ (F.commShiftIso i).hom.app (perfectPointSheaf X.left hX x' hx')) := by
-  have : IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
+  have : AlgebraicGeometry.IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
   let : Linear k X.left.Modules := modulesLinear k X
   have : F.Linear k := hlin
   obtain ⟨eP⟩ := nonempty_iso_map_perfectPointSheaf hX F hfix x hx
@@ -806,7 +806,7 @@ theorem fullyFaithful_of_fixes_zeroDimensional (hX : IsRegular X.left)
     (F : PerfectDerivedCategory X.left ⥤ PerfectDerivedCategory X.left) [F.CommShift ℤ]
     [F.IsTriangulated]
     (hlin : letI : Linear k X.left.Modules := modulesLinear k X; F.Linear k)
-    (hfix : ∀ (𝓕 : X.left.Modules), 𝓕.IsCoherent →
+    (hfix : ∀ (𝓕 : X.left.Modules), (Root.SheafOfModules.IsCoherent 𝓕) →
       topologicalKrullDim (SheafOfModules.supp 𝓕) = 0 →
       ∀ h𝓕 : IsPerfect (X := X.left.toRingedSpace)
           ((DerivedCategory.singleFunctor X.left.Modules 0).obj 𝓕),

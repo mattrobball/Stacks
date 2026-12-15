@@ -140,7 +140,7 @@ namespace Stacks.Chow
 `h : Z'' ⟶ Z'`. This is the counterpart, for the first factor of the fibre product, of
 `Stacks.Chow.bivariantBaseChangeMap`. -/
 abbrev generalizedBivariantBaseChangeMap {Y Z T T' : Scheme.{u}} (g : T ⟶ Z) (y : Y ⟶ Z)
-    (h : T' ⟶ T) : pullback (h ≫ g) y ⟶ pullback g y :=
+    (h : T' ⟶ T) : Limits.pullback (h ≫ g) y ⟶ Limits.pullback g y :=
   pullback.map (h ≫ g) y g y h (𝟙 Y) (𝟙 Z) (by simp) (by simp)
 
 /-! ### Generalized bivariant classes -/
@@ -163,10 +163,10 @@ structure GeneralizedBivariantClass (C : ChowSituation.{u}) (G : GysinSystem C)
     chowGroup C (pullback.snd z' y ≫ sY) k →+ chowGroup C (pullback.fst x z' ≫ sX) (k - p)
   /-- Cap product commutes with proper pushforward. -/
   proper_naturality : ∀ {Z' Z'' : Scheme.{u}} (z' : Z' ⟶ Z) [LocallyOfFiniteType z']
-      (h : Z'' ⟶ Z') [IsProper h] (hX' : pullback x (h ≫ z') ⟶ pullback x z')
+      (h : Z'' ⟶ Z') [IsProper h] (hX' : Limits.pullback x (h ≫ z') ⟶ Limits.pullback x z')
       (sqX : IsPullback (pullback.snd x (h ≫ z')) hX' h (pullback.snd x z'))
       (hfstX : hX' ≫ pullback.fst x z' = pullback.fst x (h ≫ z'))
-      (hY' : pullback (h ≫ z') y ⟶ pullback z' y)
+      (hY' : Limits.pullback (h ≫ z') y ⟶ Limits.pullback z' y)
       (sqY : IsPullback (pullback.fst (h ≫ z') y) hY' h (pullback.fst z' y))
       (hsndY : hY' ≫ pullback.snd z' y = pullback.snd (h ≫ z') y) (k : ℤ),
       letI : IsProper hX' := MorphismProperty.of_isPullback sqX (P := @IsProper) inferInstance
@@ -186,10 +186,10 @@ structure GeneralizedBivariantClass (C : ChowSituation.{u}) (G : GysinSystem C)
   flat_naturality : ∀ {Z' Z'' : Scheme.{u}} (z' : Z' ⟶ Z) [LocallyOfFiniteType z']
       (h : Z'' ⟶ Z') [LocallyOfFiniteType h] [Flat h] (r : ℕ)
       (_hr : AlgebraicGeometry.RelativeDimension h r)
-      (hX' : pullback x (h ≫ z') ⟶ pullback x z')
+      (hX' : Limits.pullback x (h ≫ z') ⟶ Limits.pullback x z')
       (sqX : IsPullback (pullback.snd x (h ≫ z')) hX' h (pullback.snd x z'))
       (hfstX : hX' ≫ pullback.fst x z' = pullback.fst x (h ≫ z'))
-      (hY' : pullback (h ≫ z') y ⟶ pullback z' y)
+      (hY' : Limits.pullback (h ≫ z') y ⟶ Limits.pullback z' y)
       (sqY : IsPullback (pullback.fst (h ≫ z') y) hY' h (pullback.fst z' y))
       (hsndY : hY' ≫ pullback.snd z' y = pullback.snd (h ≫ z') y) (k : ℤ),
       letI : LocallyOfFiniteType hX' :=
@@ -216,28 +216,28 @@ structure GeneralizedBivariantClass (C : ChowSituation.{u}) (G : GysinSystem C)
   /-- Cap product commutes with the Gysin map of every divisor on a test scheme. -/
   gysin_naturality : ∀ {Z' : Scheme.{u}} (z' : Z' ⟶ Z) [LocallyOfFiniteType z'] (L : Z'.Modules)
       [AlgebraicGeometry.SheafOfModules.IsInvertible Z'.sheaf.obj Z'.ringCatSheaf.property L]
-      [AlgebraicGeometry.SheafOfModules.IsInvertible (pullback x z').sheaf.obj
-        (pullback x z').ringCatSheaf.property
+      [AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback x z').sheaf.obj
+        (Limits.pullback x z').ringCatSheaf.property
         ((Scheme.Modules.pullback (pullback.snd x z')).obj L)]
-      [AlgebraicGeometry.SheafOfModules.IsInvertible (pullback z' y).sheaf.obj
-        (pullback z' y).ringCatSheaf.property
+      [AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback z' y).sheaf.obj
+        (Limits.pullback z' y).ringCatSheaf.property
         ((Scheme.Modules.pullback (pullback.fst z' y)).obj L)]
       (s : Γ(L, ⊤)) (k : ℤ),
       let D := Stacks.Divisors.zeroScheme Z' L s
       let LX := (Scheme.Modules.pullback (pullback.snd x z')).obj L
       let tX := AlgebraicGeometry.pullbackGlobalSections (pullback.snd x z') L s
-      let EX := Stacks.Divisors.zeroScheme (pullback x z') LX tX
+      let EX := Stacks.Divisors.zeroScheme (Limits.pullback x z') LX tX
       let LY := (Scheme.Modules.pullback (pullback.fst z' y)).obj L
       let tY := AlgebraicGeometry.pullbackGlobalSections (pullback.fst z' y) L s
-      let EY := Stacks.Divisors.zeroScheme (pullback z' y) LY tY
-      ∀ (eX : pullback x (D.subschemeι ≫ z') ≅ EX.subscheme)
+      let EY := Stacks.Divisors.zeroScheme (Limits.pullback z' y) LY tY
+      ∀ (eX : Limits.pullback x (D.subschemeι ≫ z') ≅ EX.subscheme)
         (_heX : eX.hom ≫ EX.subschemeι = bivariantBaseChangeMap x z' D.subschemeι)
         (hbaseX : eX.hom ≫ (EX.subschemeι ≫ pullback.fst x z' ≫ sX) =
           pullback.fst x (D.subschemeι ≫ z') ≫ sX)
         (hfacX : ProperPushforwardFactorsThroughRationalEquivalence C
           (pullback.fst x (D.subschemeι ≫ z') ≫ sX) (EX.subschemeι ≫ pullback.fst x z' ≫ sX)
           eX.hom hbaseX (k - p))
-        (eY : EY.subscheme ≅ pullback (D.subschemeι ≫ z') y)
+        (eY : EY.subscheme ≅ Limits.pullback (D.subschemeι ≫ z') y)
         (_heY : eY.hom ≫ generalizedBivariantBaseChangeMap z' y D.subschemeι = EY.subschemeι)
         (hbaseY : eY.hom ≫ (pullback.snd (D.subschemeι ≫ z') y ≫ sY) =
           EY.subschemeι ≫ pullback.snd z' y ≫ sY)

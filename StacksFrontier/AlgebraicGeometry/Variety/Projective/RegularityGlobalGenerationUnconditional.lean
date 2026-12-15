@@ -34,22 +34,24 @@ module on that family is an epimorphism.
 * [Stacks Project, Tag 03DE](https://stacks.math.columbia.edu/tag/03DE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- `m`-regularity propagates to every larger integer by [Stacks, Tag 08A6]. -/
 private theorem isMRegular_of_le (k : Type u) [Field k] (n : ℕ)
-    (F : (projectiveSpaceOverRing n (.of k)).Modules) [F.IsCoherent] {m a : ℤ}
+    (F : (projectiveSpaceOverRing n (.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)] {m a : ℤ}
     (hF : IsMRegular k n F m) (hma : m ≤ a) : IsMRegular k n F a :=
   Int.leInduction hF (fun _ _ ih => isMRegular_add_one k n F _ ih) a hma
 
 /-- `m`-regularity propagates upwards by [Stacks, Tag 08A6]: a coherent sheaf on `ℙⁿ_k` which is
 `m`-regular is `(m + j)`-regular for every natural number `j`. -/
 theorem isMRegular_add_nat (k : Type u) [Field k] (n : ℕ)
-    (F : (projectiveSpaceOverRing n (.of k)).Modules) [F.IsCoherent] (m : ℤ)
+    (F : (projectiveSpaceOverRing n (.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)] (m : ℤ)
     (hF : IsMRegular k n F m) (j : ℕ) :
     IsMRegular k n F (m + j) :=
   isMRegular_of_le k n F hF (by omega)
@@ -58,10 +60,10 @@ theorem isMRegular_add_nat (k : Type u) [Field k] (n : ℕ)
 `ℱ(m + 1)` is globally generated then so is `ℱ(m)`. -/
 @[sga "6 XIII 1.3" "Descent step"]
 theorem isGeneratedByGlobalSections_projectiveTwist_of_isMRegular_succ_field (k : Type u)
-    [Field k] (n : ℕ) (F : (projectiveSpaceOverRing n (.of k)).Modules) [F.IsCoherent] (m : ℤ)
-    (hgg : (projectiveTwist n F (m + 1)).IsGeneratedByGlobalSections)
+    [Field k] (n : ℕ) (F : (projectiveSpaceOverRing n (.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)] (m : ℤ)
+    (hgg : (SheafOfModules.IsGeneratedByGlobalSections (projectiveTwist n F (m + 1))))
     (hF : IsMRegular k n F m) :
-    (projectiveTwist n F m).IsGeneratedByGlobalSections :=
+    (SheafOfModules.IsGeneratedByGlobalSections (projectiveTwist n F m)) :=
   isGeneratedByGlobalSections_projectiveTwist_of_span_mulSections k n F inferInstance m hgg
     (span_mulSections_eq_top_of_isMRegular_field k n F m hF)
 
@@ -69,12 +71,12 @@ theorem isGeneratedByGlobalSections_projectiveTwist_of_isMRegular_succ_field (k 
 globally generated then so is `ℱ(m)`. -/
 @[sga "6 XIII 1.3" "special case"]
 private theorem isGeneratedByGlobalSections_of_le (k : Type u) [Field k] (n : ℕ)
-    (F : (projectiveSpaceOverRing n (.of k)).Modules) [F.IsCoherent] {m : ℤ}
+    (F : (projectiveSpaceOverRing n (.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)] {m : ℤ}
     (hF : IsMRegular k n F m) {a : ℤ} (hma : m ≤ a) :
-    (projectiveTwist n F a).IsGeneratedByGlobalSections →
-      (projectiveTwist n F m).IsGeneratedByGlobalSections :=
-  Int.leInduction (motive := fun a _ => (projectiveTwist n F a).IsGeneratedByGlobalSections →
-      (projectiveTwist n F m).IsGeneratedByGlobalSections)
+    (SheafOfModules.IsGeneratedByGlobalSections (projectiveTwist n F a)) →
+      (SheafOfModules.IsGeneratedByGlobalSections (projectiveTwist n F m)) :=
+  Int.leInduction (motive := fun a _ => (SheafOfModules.IsGeneratedByGlobalSections (projectiveTwist n F a)) →
+      (SheafOfModules.IsGeneratedByGlobalSections (projectiveTwist n F m)))
     id (fun a ha ih h => ih
       (isGeneratedByGlobalSections_projectiveTwist_of_isMRegular_succ_field k n F a h
         (isMRegular_of_le k n F hF ha))) a hma
@@ -95,9 +97,9 @@ of degree-`d-m` forms, each step using the degree-one multiplication of Tag 08A7
 Globally generated is `SheafOfModules.IsGeneratedByGlobalSections`, Stacks 03DE (3).",
   sga "6 XIII 1.3" "(iii), special case"]
 theorem isGeneratedByGlobalSections_projectiveTwist_of_isMRegular_field (k : Type u) [Field k]
-    (n : ℕ) (F : (projectiveSpaceOverRing n (.of k)).Modules) [F.IsCoherent] (m : ℤ)
+    (n : ℕ) (F : (projectiveSpaceOverRing n (.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)] (m : ℤ)
     (hF : IsMRegular k n F m) :
-    (projectiveTwist n F m).IsGeneratedByGlobalSections := by
+    (SheafOfModules.IsGeneratedByGlobalSections (projectiveTwist n F m)) := by
   obtain ⟨d₀, hd₀⟩ :=
     Stacks.ProjectiveSpace.exists_isGeneratedByGlobalSections_projectiveTwist_of_isCoherent n F
       inferInstance
@@ -107,3 +109,4 @@ theorem isGeneratedByGlobalSections_projectiveTwist_of_isMRegular_field (k : Typ
 end AlgebraicGeometry
 
 end
+end Stacks

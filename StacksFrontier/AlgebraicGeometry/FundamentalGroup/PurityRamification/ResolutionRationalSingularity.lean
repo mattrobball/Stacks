@@ -26,13 +26,13 @@ rational singularity.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Duality Opposite
-open RingedSpaceModuleAdjunction (modulePullback)
+open _root_.Stacks.RingedSpaceModuleAdjunction (modulePullback)
 
 universe u
 
@@ -41,7 +41,7 @@ namespace Stacks.PurityRamification
 /-- An immersion into a smooth proper scheme for a morphism `b ≫ h` with `b` H-projective and
 the source of `h` quasi-affine. -/
 theorem exists_immersion_smooth_proper_of_isProjectiveMorphism {X' U S : Scheme.{u}}
-    (b : X' ⟶ U) (hb : IsProjectiveMorphism b) (h : U ⟶ S) [U.IsQuasiAffine]
+    (b : X' ⟶ U) (hb : AlgebraicGeometry.IsProjectiveMorphism b) (h : U ⟶ S) [U.IsQuasiAffine]
     [LocallyOfFiniteType h] :
     ∃ (P : Scheme.{u}) (ι : X' ⟶ P) (g : P ⟶ S), IsImmersion ι ∧ Smooth g ∧ IsProper g ∧
       ι ≫ g = b ≫ h := by
@@ -51,18 +51,18 @@ theorem exists_immersion_smooth_proper_of_isProjectiveMorphism {X' U S : Scheme.
   have := hg₀
   have := hgp₀
   have := hi₀
-  have hsq := isPullback_projectiveSpaceOverMap N ι₀
-  have : IsImmersion (projectiveSpaceOverMap N ι₀) :=
+  have hsq := AlgebraicGeometry.isPullback_projectiveSpaceOverMap N ι₀
+  have : IsImmersion (AlgebraicGeometry.projectiveSpaceOverMap N ι₀) :=
     MorphismProperty.of_isPullback hsq.flip inferInstance
-  have : IsProper (projectiveSpaceOver N P₀ ↘ P₀) := isProper_projectiveSpaceOver N P₀
-  refine ⟨projectiveSpaceOver N P₀, i₀ ≫ projectiveSpaceOverMap N ι₀,
-    (projectiveSpaceOver N P₀ ↘ P₀) ≫ g₀, inferInstance, inferInstance, inferInstance, ?_⟩
+  have : IsProper (AlgebraicGeometry.projectiveSpaceOver N P₀ ↘ P₀) := AlgebraicGeometry.isProper_projectiveSpaceOver N P₀
+  refine ⟨AlgebraicGeometry.projectiveSpaceOver N P₀, i₀ ≫ AlgebraicGeometry.projectiveSpaceOverMap N ι₀,
+    (AlgebraicGeometry.projectiveSpaceOver N P₀ ↘ P₀) ≫ g₀, inferInstance, inferInstance, inferInstance, ?_⟩
   rw [← hi₀f, ← hfac₀]
   simp only [Category.assoc]
   congr 1
   rw [← Category.assoc, ← Category.assoc]
   congr 1
-  exact projectiveSpaceOverMap_fst N ι₀
+  exact AlgebraicGeometry.projectiveSpaceOverMap_fst N ι₀
 
 /-- A point of `Spec 𝒪_{X, x}` other than the closed point maps outside `closure {x}`: its image
 is a generization of `x`, and a generization of `x` lying in `closure {x}` is `x` itself, the
@@ -84,19 +84,19 @@ theorem fromSpecStalk_notMem_closure {X : Scheme.{u}} (x : X) (p : Spec (X.presh
 `closure {x}` and `b : Z' ⟶ U` is an isomorphism over `U ∖ closure {x}`, then `b ≫ f|_U` is étale
 at every point of `Z'` mapping outside `closure {x}`. -/
 theorem etaleAt_comp_of_isIso_pullback_snd {X S : Scheme.{u}} (f : X ⟶ S) (x : X)
-    (het : ∀ z : X, z ∉ closure ({x} : Set X) → EtaleAt f z) (Uo : X.Opens) {Z' : Scheme.{u}}
+    (het : ∀ z : X, z ∉ closure ({x} : Set X) → AlgebraicGeometry.EtaleAt f z) (Uo : X.Opens) {Z' : Scheme.{u}}
     (b : Z' ⟶ Uo.toScheme)
     (hiso : IsIso (pullback.snd b (Scheme.Opens.ι (X := X) Uo ⁻¹ᵁ
       ⟨(closure {x})ᶜ, isClosed_closure.isOpen_compl⟩).ι))
-    (z' : Z') (hz' : Uo.ι (b z') ∉ closure ({x} : Set X)) : EtaleAt (b ≫ Uo.ι ≫ f) z' := by
+    (z' : Z') (hz' : Uo.ι (b z') ∉ closure ({x} : Set X)) : AlgebraicGeometry.EtaleAt (b ≫ Uo.ι ≫ f) z' := by
   let Vo : Uo.toScheme.Opens := Uo.ι ⁻¹ᵁ ⟨(closure {x})ᶜ, isClosed_closure.isOpen_compl⟩
   have heq : b ∣_ Vo = (pullbackRestrictIsoRestrict b Vo).inv ≫ pullback.snd b Vo.ι := by
     rw [← pullbackRestrictIsoRestrict_hom_morphismRestrict, Iso.inv_hom_id_assoc]
   have : IsIso (b ∣_ Vo) := by
     rw [heq]
     infer_instance
-  exact etaleAt_comp b (Uo.ι ≫ f) (x := z') (etaleAt_of_isIso_restrict b Vo z' hz')
-    (etaleAt_comp_of_etale Uo.ι f (b z') (het _ hz'))
+  exact AlgebraicGeometry.etaleAt_comp b (Uo.ι ≫ f) (x := z') (AlgebraicGeometry.etaleAt_of_isIso_restrict b Vo z' hz')
+    (AlgebraicGeometry.etaleAt_comp_of_etale Uo.ι f (b z') (het _ hz'))
 
 open Stacks.SheafOfModules.TensorStalkRingedSpace in
 /-- **A map `𝒪_X ⟶ L` bijective on the stalk at `x` gives a section not vanishing at `x`.** If
@@ -129,69 +129,69 @@ theorem definesRationalSingularity_stalk_of_isCohenMacaulay {A : Type u} [CommRi
     [LocallyOfFiniteType f] [IsAffine X] (hCM : AlgebraicGeometry.IsCohenMacaulay X) (x : X)
     [IsNoetherianRing (X.presheaf.stalk x)] [IsNormalDomain (X.presheaf.stalk x)]
     (hdim : ringKrullDim (X.presheaf.stalk x) = 2)
-    (het : ∀ z : X, z ∉ closure ({x} : Set X) → EtaleAt f z) :
-    DefinesRationalSingularity (X.presheaf.stalk x) := by
+    (het : ∀ z : X, z ∉ closure ({x} : Set X) → AlgebraicGeometry.EtaleAt f z) :
+    AlgebraicGeometry.DefinesRationalSingularity (X.presheaf.stalk x) := by
   classical
   have : IsNoetherianRing A := hA.1.1
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have hBloc : IsLocalRing (X.presheaf.stalk x) := inferInstance
   obtain ⟨W, g, hres, hproj, j, Zm, hfp, hprop, hZproj, hreg, hiso, ⟨eW⟩⟩ :=
-    exists_spreadOut_resolution_stalk hA f x hdim
+    AlgebraicGeometry.exists_spreadOut_resolution_stalk hA f x hdim
   have hx2 : (2 : WithBot ℕ∞) ≤ ringKrullDim (X.presheaf.stalk x) := hdim.ge
   have hG := isGorensteinLocalRing_stalk_of_isCohenMacaulay f hCM x hx2 het
   -- the affine neighbourhood `U` of the model
   let Uo : X.Opens := j.obj.val
-  have : IsAffine Uo.toScheme := isAffineOpen_affineOpenNhds X x j
+  have : IsAffine Uo.toScheme := AlgebraicGeometry.isAffineOpen_affineOpenNhds X x j
   let h : Uo.toScheme ⟶ Spec (.of A) := Uo.ι ≫ f
   have hCMU : AlgebraicGeometry.IsCohenMacaulay Uo.toScheme := hCM.restrict Uo
   have hetU : ∀ z : Uo.toScheme, ringKrullDim (Uo.toScheme.presheaf.stalk z) ≤ 1 →
-      EtaleAt h z := by
+      AlgebraicGeometry.EtaleAt h z := by
     intro z hz
     have hz' : ringKrullDim (X.presheaf.stalk z.val) ≤ 1 := by
       rwa [← ringKrullDim_eq_of_ringEquiv (Uo.stalkIso z).commRingCatIsoToRingEquiv]
-    exact etaleAt_comp_of_etale Uo.ι f z (etaleAt_of_ringKrullDim_le_one f x hx2 het z.val hz')
+    exact AlgebraicGeometry.etaleAt_comp_of_etale Uo.ι f z (etaleAt_of_ringKrullDim_le_one f x hx2 het z.val hz')
   -- the model `b : X' ⟶ U` and the cartesian square over `π : Spec 𝒪_{X, x} ⟶ U`
-  let π : Spec (X.presheaf.stalk x) ⟶ Uo.toScheme := (specStalkCone X x).π.app j
+  let π : Spec (X.presheaf.stalk x) ⟶ Uo.toScheme := (AlgebraicGeometry.specStalkCone X x).π.app j
   let b : Zm.left ⟶ Uo.toScheme := Zm.hom
   have : IsProper b := hprop
-  let ε : W ≅ pullback b π := (Over.forget _).mapIso eW
+  let ε : W ≅ Limits.pullback b π := (Over.forget _).mapIso eW
   let π' : W ⟶ Zm.left := ε.hom ≫ pullback.fst b π
   have hw₂ : ε.hom ≫ pullback.snd b π = g := Over.w eW.hom
   have sq : IsPullback π' g b π :=
     IsPullback.of_iso_pullback ⟨by rw [← hw₂, Category.assoc, Category.assoc,
       pullback.condition]⟩ ε rfl hw₂
-  have : IsIntegral W := hres.1.2.2
+  have : AlgebraicGeometry.IsIntegral W := hres.1.2.2
   have : IsProper g := hres.1.2.1
   have hdimW : topologicalKrullDim W = 2 := by
     have : IsLocallyNoetherian (Spec (X.presheaf.stalk x)) :=
       isLocallyNoetherian_Spec.mpr inferInstance
-    rw [IsBirational.topologicalKrullDim_eq_of_isClosedMap hres.1.1 g.isClosedMap]
+    rw [AlgebraicGeometry.IsBirational.topologicalKrullDim_eq_of_isClosedMap hres.1.1 g.isClosedMap]
     change topologicalKrullDim (PrimeSpectrum (X.presheaf.stalk x)) = 2
     rw [PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim, hdim]
   -- an immersion of the model into a smooth proper scheme, and a compactification
   obtain ⟨P, ι, gP, hι, hgP, hgpP, hfac⟩ :=
     exists_immersion_smooth_proper_of_isProjectiveMorphism b hZproj h
-  have : @IsImmersion (FTS.mk (b ≫ h)).left P ι := hι
-  have : @Smooth P (FTS.mk (𝟙 (Spec (.of A)))).left gP := hgP
-  have : @IsProper P (FTS.mk (𝟙 (Spec (.of A)))).left gP := hgpP
-  obtain ⟨c', -⟩ : ∃ c : CompactificationOf (Over.mk (b ≫ h)), True := by
+  have : @IsImmersion (AlgebraicGeometry.FTS.mk (b ≫ h)).left P ι := hι
+  have : @Smooth P (AlgebraicGeometry.FTS.mk (𝟙 (Spec (.of A)))).left gP := hgP
+  have : @IsProper P (AlgebraicGeometry.FTS.mk (𝟙 (Spec (.of A)))).left gP := hgpP
+  obtain ⟨c', -⟩ : ∃ c : AlgebraicGeometry.CompactificationOf (Over.mk (b ≫ h)), True := by
     have := hι
     have := hgpP
     have : QuasiCompact (ι ≫ gP) := by
       rw [hfac]
       infer_instance
     have : QuasiCompact ι := QuasiCompact.of_comp ι gP
-    obtain ⟨c, -⟩ := exists_quasiCompact_compactificationOf_of_isImmersion_isProper ι gP
+    obtain ⟨c, -⟩ := AlgebraicGeometry.exists_quasiCompact_compactificationOf_of_isImmersion_isProper ι gP
     exact ⟨hfac ▸ c, trivial⟩
   -- `X'` regular over the regular `Spec A`: a local complete intersection morphism (0E9K)
-  have hregA : IsRegular (Spec (.of A)) :=
-    (isRegular_spec_iff A).mpr (((IsLocalRing.isRegularRing_tfae (R := A)).out 1 3).mp ‹_›)
-  have hlci : IsLocalCompleteIntersectionMorphism (b ≫ h) :=
-    isLocalCompleteIntersectionMorphism_of_isRegular (b ≫ h) hreg hregA
+  have hregA : AlgebraicGeometry.IsRegular (Spec (.of A)) :=
+    (AlgebraicGeometry.isRegular_spec_iff A).mpr (((IsLocalRing.isRegularRing_tfae (R := A)).out 1 3).mp ‹_›)
+  have hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism (b ≫ h) :=
+    AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_isRegular (b ≫ h) hreg hregA
   let F' := ftsHomToBase (b ≫ h)
   -- a point of `W` over the punctured spectrum
   have hgen : g (genericPoint W) ≠ IsLocalRing.closedPoint (X.presheaf.stalk x) := by
-    rw [IsBirational.genericPoint_eq g hres.1.1]
+    rw [AlgebraicGeometry.IsBirational.genericPoint_eq g hres.1.1]
     intro he
     have he' := congrArg PrimeSpectrum.asIdeal he
     rw [genericPoint_eq_bot_of_affine] at he'
@@ -216,7 +216,7 @@ theorem definesRationalSingularity_stalk_of_isCohenMacaulay {A : Type u} [CommRi
   -- the model is étale at the points over the punctured spectrum
   have hπU : π ≫ Uo.ι = X.fromSpecStalk x := Scheme.Opens.fromSpecStalkOfMem_ι _ _ _
   have hetW : ∀ w : W, g w ≠ IsLocalRing.closedPoint (X.presheaf.stalk x) →
-      EtaleAt (b ≫ h) (π' w) := by
+      AlgebraicGeometry.EtaleAt (b ≫ h) (π' w) := by
     intro w hw
     refine etaleAt_comp_of_isIso_pullback_snd f x het Uo b hiso (π' w) ?_
     have h1 : Uo.ι (b (π' w)) = X.fromSpecStalk x (g w) := by
@@ -225,22 +225,22 @@ theorem definesRationalSingularity_stalk_of_isCohenMacaulay {A : Type u} [CommRi
     rw [h1]
     exact fromSpecStalk_notMem_closure x (g w) hw
   -- the piece as a morphism of `FTS (Spec A)`
-  let pH := ClosedOpenProperFactorization.pieceHom (X := FTS.mk (b ≫ h)) ι O
-  let PF := ClosedOpenProperFactorization.pieceFTS (X := FTS.mk (b ≫ h)) ι O
+  let pH := ClosedOpenProperFactorization.pieceHom (X := AlgebraicGeometry.FTS.mk (b ≫ h)) ι O
+  let PF := ClosedOpenProperFactorization.pieceFTS (X := AlgebraicGeometry.FTS.mk (b ≫ h)) ι O
   let fV := pH ≫ F'
   let ιV : V.toScheme ⟶ (Over.mk (b ≫ h)).left := V.ι
   have : IsOpenImmersion ιV := inferInstanceAs (IsOpenImmersion V.ι)
-  let cV : CompactificationOf (Over.mk fV.left) := c'.precompOpen ιV
+  let cV : AlgebraicGeometry.CompactificationOf (Over.mk fV.left) := c'.precompOpen ιV
   let fVs : V.toScheme ⟶ Spec (.of A) := V.ι ≫ (b ≫ h)
   -- `r = 0`: at the étale point `x₀`, `H⁰(f_V^!𝒪)` has a nonzero stalk
   have hetV : ∀ w : W, g w ≠ IsLocalRing.closedPoint (X.presheaf.stalk x) →
-      EtaleAt fVs (π'' w) := by
+      AlgebraicGeometry.EtaleAt fVs (π'' w) := by
     intro w hw
     have hVw : V.ι (π'' w) = π' w := by rw [← Scheme.Hom.comp_apply, hπ'']
-    exact etaleAt_comp_of_etale V.ι (b ≫ h) (π'' w) (hVw ▸ hetW w hw)
+    exact AlgebraicGeometry.etaleAt_comp_of_etale V.ι (b ≫ h) (π'' w) (hVw ▸ hetW w hw)
   let y₀ : V.toScheme := π'' (genericPoint W)
-  have hy₀ : EtaleAt fVs y₀ := hetV _ hgen
-  obtain ⟨Q, hyQ, hQ⟩ := (etaleAt_iff_exists_open fVs y₀).mp hy₀
+  have hy₀ : AlgebraicGeometry.EtaleAt fVs y₀ := hetV _ hgen
+  obtain ⟨Q, hyQ, hQ⟩ := (AlgebraicGeometry.etaleAt_iff_exists_open fVs y₀).mp hy₀
   obtain ⟨U₁, hU₁, hyU₁, hU₁Q⟩ : ∃ U₁ : V.toScheme.Opens, IsAffineOpen U₁ ∧ y₀ ∈ U₁ ∧ U₁ ≤ Q := by
     obtain ⟨-, ⟨U₁, hU₁, rfl⟩, hyU₁, hle⟩ :=
       V.toScheme.isBasis_affineOpens.exists_subset_of_mem_open hyQ Q.isOpen
@@ -255,13 +255,13 @@ theorem definesRationalSingularity_stalk_of_isCohenMacaulay {A : Type u} [CommRi
   have hCM₁ : AlgebraicGeometry.IsCohenMacaulay U₁.toScheme :=
     AlgebraicGeometry.isCohenMacaulay_of_isRegular ((hreg.restrict V).restrict U₁)
   have het₁ : ∀ z : U₁.toScheme, ringKrullDim (U₁.toScheme.presheaf.stalk z) ≤ 1 →
-      EtaleAt h₁ z := fun z _ => (etale_iff_forall_etaleAt h₁).mp hE₁ z
-  have : IsNoetherian ((Functor.fromPUnit (Spec (.of A))).obj PF.right) :=
-    inferInstanceAs (IsNoetherian (Spec (.of A)))
+      AlgebraicGeometry.EtaleAt h₁ z := fun z _ => (AlgebraicGeometry.etale_iff_forall_etaleAt h₁).mp hE₁ z
+  have : AlgebraicGeometry.IsNoetherian ((Functor.fromPUnit (Spec (.of A))).obj PF.right) :=
+    inferInstanceAs (AlgebraicGeometry.IsNoetherian (Spec (.of A)))
   have : LocallyOfFiniteType (U₁.ι ≫ PF.hom) := inferInstanceAs (LocallyOfFiniteType h₁)
   have : QuasiCompact (U₁.ι ≫ PF.hom) := inferInstanceAs (QuasiCompact h₁)
   have : IsSeparated (U₁.ι ≫ PF.hom) := inferInstanceAs (IsSeparated h₁)
-  let j₁ : FTS.mk (U₁.ι ≫ PF.hom) ⟶ PF := MorphismProperty.Over.homMk U₁.ι rfl
+  let j₁ : AlgebraicGeometry.FTS.mk (U₁.ι ≫ PF.hom) ⟶ PF := MorphismProperty.Over.homMk U₁.ι rfl
   have : IsOpenImmersion j₁.left := inferInstanceAs (IsOpenImmersion U₁.ι)
   obtain ⟨e₁⟩ := nonempty_upperShriek_derivedStructureSheaf_iso h₁ hCM₁ het₁
     (cV.precompOpen j₁.left)
@@ -285,13 +285,13 @@ theorem definesRationalSingularity_stalk_of_isCohenMacaulay {A : Type u} [CommRi
   have : IsLocallyNoetherian V.toScheme := LocallyOfFiniteType.isLocallyNoetherian fVs
   have hKV := isDualizingComplex_upperShriek_obj fV cV _
     (isDualizingComplex_derivedStructureSheaf_spec A)
-  have hcohV : _root_.SheafOfModules.IsCoherent ωV :=
+  have hcohV : Root.SheafOfModules.IsCoherent ωV :=
     isCoherent_homology_of_isDualizingComplex hKV (-0)
   have hinvV : Stacks.Ample.IsInvertibleModule V.toScheme ωV :=
-    Scheme.Modules.isInvertibleModule_of_forall_stalk_linearEquiv ωV hcohV hstalk
+    AlgebraicGeometry.Scheme.Modules.isInvertibleModule_of_forall_stalk_linearEquiv ωV hcohV hstalk
   -- the section `ψ₀(1)` of `ω_V`, nonvanishing where `f_V` is smooth
   let ψ₀ : _root_.SheafOfModules.unit V.toScheme.ringCatSheaf ⟶ ωV :=
-    (VectorBundleKZero.exteriorPowerZeroIsoUnit V.toScheme _).inv ≫ φ
+    (AlgebraicGeometry.VectorBundleKZero.exteriorPowerZeroIsoUnit V.toScheme _).inv ≫ φ
   let sV : ωV.sections := ωV.unitHomEquiv ψ₀
   -- its pullback to `W`
   let πL : W.toLocallyRingedSpace ⟶ V.toScheme.toLocallyRingedSpace := π''.toLRSHom
@@ -306,17 +306,17 @@ theorem definesRationalSingularity_stalk_of_isCohenMacaulay {A : Type u} [CommRi
   have hgenW : ∀ w : W, g w ≠ IsLocalRing.closedPoint (X.presheaf.stalk x) →
       w ∈ Stacks.SheafOfModules.nonvanishingLocus (X := W.toRingedSpace) L s := by
     intro w hw
-    have hsm := ((etaleAt_iff_smoothAt_and_unramifiedAt fVs (π'' w)).mp (hetV w hw)).1
+    have hsm := ((AlgebraicGeometry.etaleAt_iff_smoothAt_and_unramifiedAt fVs (π'' w)).mp (hetV w hw)).1
     have hφw := (hφ (π'' w)).mpr hsm
     have hφz : IsIso ((Stacks.ConormalSequenceRight.stalkAb V.toScheme (π'' w)).map φ) :=
       (ClosedOpenProperFactorization.isIso_stalkMap_iff_isIso_stalkAb (Z := V.toScheme)
         (π'' w) φ).mp hφw
     have hψz : IsIso ((Stacks.ConormalSequenceRight.stalkAb V.toScheme (π'' w)).map ψ₀) := by
       have h3 : IsIso ((Stacks.ConormalSequenceRight.stalkAb V.toScheme (π'' w)).map
-          (VectorBundleKZero.exteriorPowerZeroIsoUnit V.toScheme _).inv ≫
+          (AlgebraicGeometry.VectorBundleKZero.exteriorPowerZeroIsoUnit V.toScheme _).inv ≫
           (Stacks.ConormalSequenceRight.stalkAb V.toScheme (π'' w)).map φ) :=
         (((Stacks.ConormalSequenceRight.stalkAb V.toScheme (π'' w)).mapIso
-          (VectorBundleKZero.exteriorPowerZeroIsoUnit V.toScheme _).symm) ≪≫
+          (AlgebraicGeometry.VectorBundleKZero.exteriorPowerZeroIsoUnit V.toScheme _).symm) ≪≫
             @asIso _ _ _ _ ((Stacks.ConormalSequenceRight.stalkAb V.toScheme (π'' w)).map φ)
               hφz).isIso_hom
       convert h3 using 2
@@ -341,18 +341,18 @@ theorem definesRationalSingularity_stalk_of_isCohenMacaulay {A : Type u} [CommRi
     exact Submodule.zero_mem _
   -- `ω_W ≅ L`
   obtain ⟨e₀⟩ := @nonempty_relativeDualizingModule_iso_pullback_upperShriekHomology A _ _ _ _ h _
-    hCMU hetU (X.presheaf.stalk x) _ hBloc _ π (flat_specStalkCone_π_app X x j) _ b _ _ g π' sq
+    hCMU hetU (X.presheaf.stalk x) _ hBloc _ π (AlgebraicGeometry.flat_specStalkCone_π_app X x j) _ b _ _ g π' sq
     hdimW c'
   have : IsOpenImmersion pH.left :=
-    ClosedOpenProperFactorization.isOpenImmersion_pieceHom_left (X := FTS.mk (b ≫ h)) ι O
+    ClosedOpenProperFactorization.isOpenImmersion_pieceHom_left (X := AlgebraicGeometry.FTS.mk (b ≫ h)) ι O
   let eL := e₀ ≪≫ (Scheme.Modules.pullbackCongr hπ''.symm).app _ ≪≫
       ((Scheme.Modules.pullbackComp π'' V.ι).app _).symm ≪≫
       (Scheme.Modules.pullback π'').mapIso
         (((Scheme.Modules.restrictFunctorIsoPullback V.ι).app _).symm ≪≫
           (ClosedOpenProperFactorization.upperShriekHomologyRestrictIso pH F' c' 0).symm)
-  exact definesRationalSingularity_of_relativeDualizingModule_section (X.presheaf.stalk x) hdim
+  exact AlgebraicGeometry.definesRationalSingularity_of_relativeDualizingModule_section (X.presheaf.stalk x) hdim
     (isNagataRing_of_isQuasiExcellent
-      (isExcellent_stalk_of_isExcellent_of_locallyOfFiniteType hA f x).1)
+      (AlgebraicGeometry.isExcellent_stalk_of_isExcellent_of_locallyOfFiniteType hA f x).1)
     (ModuleCat.of _ (X.presheaf.stalk x))
     ⟨inferInstance, 0, hG⟩ g hres L ⟨eL⟩ s hs hgenW
 

@@ -97,17 +97,19 @@ Two further comparisons of renderings of the same objects remain open.
 * [Stacks Project, Tag 06PP](https://stacks.math.columbia.edu/tag/06PP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 attribute [local implicit_reducible] CategoryTheory.BasedCategory.ofFunctor
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hZ : IsAlgebraicSpace B S hS Z)
 variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
@@ -127,10 +129,10 @@ theorem nonempty_equivalenceOver_isomorphismSpaceOverSpaceProj
     (x₁ x₂ : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
       (isomorphismSpaceOverSpaceProj B S hS Z hZ x₁ x₂).toFunctor
-      (PresheafOfCategories.discreteProjection
-        (TwoFibreProductOver.DiagonalFibre.vertHomPresheaf 𝒳.val.isFiberedInGroupoids
+      (CategoryTheory.PresheafOfCategories.discreteProjection
+        (CategoryTheory.TwoFibreProductOver.DiagonalFibre.vertHomPresheaf 𝒳.val.isFiberedInGroupoids
           (isomorphismPairPoint B S hS Z hZ x₁ x₂).hom.w))) :=
-  ⟨TwoFibreProductOver.DiagonalFibre.equivalenceOver _ _⟩
+  ⟨CategoryTheory.TwoFibreProductOver.DiagonalFibre.equivalenceOver _ _⟩
 
 /-- **Stacks 06PP, part (2): `Isom^α_{𝒳/𝒴}(x₁, x₂)` is the sheaf of isomorphisms lifting `α`.**
 The 2-fibre product `Z ×_{(x₁, x₂, α), 𝒳 ×_𝒴 𝒳, Δ_f} 𝒳` of
@@ -149,12 +151,13 @@ theorem nonempty_equivalenceOver_relativeIsomorphismSpaceOverSpaceProj (f : 𝒳
     (x₁ x₂ : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳) (α : x₁ ≫ f ⟶ x₂ ≫ f) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
       (relativeIsomorphismSpaceOverSpaceProj B S hS Z hZ f x₁ x₂ α).toFunctor
-      (PresheafOfCategories.discreteProjection
-        (TwoFibreProductOver.RelativeDiagonalFibre.relVertHomPresheaf
+      (CategoryTheory.PresheafOfCategories.discreteProjection
+        (CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.relVertHomPresheaf
           𝒴.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
           (relativeIsomorphismTwistedPoint B S hS Z hZ f x₁ x₂ α).w f.hom.hom.w))) :=
-  ⟨TwoFibreProductOver.RelativeDiagonalFibre.equivalenceOver _ _ _ _⟩
+  ⟨CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.equivalenceOver _ _ _ _⟩
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

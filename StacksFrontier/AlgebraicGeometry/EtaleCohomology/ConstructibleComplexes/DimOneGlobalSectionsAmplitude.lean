@@ -37,7 +37,7 @@ universe u r
 namespace StacksDraft.Perfect
 
 attribute [local instance] HasDerivedCategory.standard
-  Functor.commShiftRightDerivedFunctorPlus Functor.isTriangulated_rightDerivedFunctorPlus
+  Stacks.DerivedIndexing.commShiftRightDerivedFunctorPlus Stacks.DerivedIndexing.isTriangulated_rightDerivedFunctorPlus
 
 variable {A B : Type*} [Category* A] [Abelian A] [EnoughInjectives A] [Category* B] [Abelian B]
   (F : A ⥤ B) [F.Additive] (d : ℤ)
@@ -46,7 +46,7 @@ variable {A B : Type*} [Category* A] [Abelian A] [EnoughInjectives A] [Category*
 
 include hgood in
 /-- `RF(G[i])` lies in degrees `≤ i + d`. -/
-lemma isLE_rightDerivedFunctorPlus_singleFunctor (G : A) (i : ℤ) :
+lemma _root_.Stacks.StacksDraft.Perfect.isLE_rightDerivedFunctorPlus_singleFunctor (G : A) (i : ℤ) :
     (DerivedCategory.Plus.ι.obj
       (F.rightDerivedFunctorPlus.obj ((DerivedCategory.Plus.singleFunctor A i).obj G))).IsLE
         (i + d) := by
@@ -66,51 +66,51 @@ lemma isLE_rightDerivedFunctorPlus_singleFunctor (G : A) (i : ℤ) :
 
 include hgood in
 /-- `RF(C)` lies in degrees `≤ a + d` for a complex `C` concentrated in the single degree `a`. -/
-lemma isLE_rightDerivedFunctorPlus_of_single (C : CochainComplex A ℤ)
+lemma _root_.Stacks.StacksDraft.Perfect.isLE_rightDerivedFunctorPlus_of_single (C : CochainComplex A ℤ)
     (hC : CochainComplex.plus A C) (a : ℤ) (hz : ∀ i, i ≠ a → IsZero (C.X i)) :
     (DerivedCategory.Plus.ι.obj
-      (F.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Qh.obj (Functor.plusObj C hC)))).IsLE
+      (F.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Qh.obj (Stacks.CategoryTheory.Functor.plusObj C hC)))).IsLE
         (a + d) :=
-  have := isLE_rightDerivedFunctorPlus_singleFunctor F d hgood (C.X a) a
+  have := Stacks.StacksDraft.Perfect.isLE_rightDerivedFunctorPlus_singleFunctor F d hgood (C.X a) a
   DerivedCategory.TStructure.t.isLE_of_iso (DerivedCategory.Plus.ι.mapIso
     (F.rightDerivedFunctorPlus.mapIso
-      (DerivedCategory.Plus.Qh.mapIso (Functor.isoSingleFunctorObjPlus C hC a hz) ≪≫
-        ((Functor.singleFunctorPlusIsoCompQh a).app (C.X a)).symm))).symm _
+      (DerivedCategory.Plus.Qh.mapIso (Stacks.CategoryTheory.Functor.isoSingleFunctorObjPlus C hC a hz) ≪≫
+        ((Stacks.CategoryTheory.Functor.singleFunctorPlusIsoCompQh a).app (C.X a)).symm))).symm _
 
 include hgood in
 /-- `RF(C)` lies in degrees `≤ a + m + d` for a bounded below complex `C` concentrated in degrees
 `[a, a + m]`. -/
-lemma isLE_rightDerivedFunctorPlus_of_bounded_aux (m : ℕ) :
+lemma _root_.Stacks.StacksDraft.Perfect.isLE_rightDerivedFunctorPlus_of_bounded_aux (m : ℕ) :
     ∀ (C : CochainComplex A ℤ) (a : ℤ) (hC : CochainComplex.plus A C),
       (∀ i, i < a ∨ a + m < i → IsZero (C.X i)) →
       (DerivedCategory.Plus.ι.obj
-        (F.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Qh.obj (Functor.plusObj C hC)))).IsLE
+        (F.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Qh.obj (Stacks.CategoryTheory.Functor.plusObj C hC)))).IsLE
           (a + m + d) := by
   induction m with
   | zero =>
     intro C a hC hz
-    simpa using isLE_rightDerivedFunctorPlus_of_single F d hgood C hC a
+    simpa using Stacks.StacksDraft.Perfect.isLE_rightDerivedFunctorPlus_of_single F d hgood C hC a
       (fun i hi => hz i (by omega))
   | succ m ih =>
     intro C a hC hz
     let T := (DerivedCategory.Plus.ι.mapTriangle.obj (F.rightDerivedFunctorPlus.mapTriangle.obj
-      (DerivedCategory.Plus.Qh.mapTriangle.obj (Functor.stupidTruncTrianglehPlus C a hC))))
+      (DerivedCategory.Plus.Qh.mapTriangle.obj (Stacks.CategoryTheory.Functor.stupidTruncTrianglehPlus C a hC))))
     have hT : T ∈ distTriang _ := DerivedCategory.Plus.ι.map_distinguished _
       (F.rightDerivedFunctorPlus.map_distinguished _
         (DerivedCategory.Plus.Qh.map_distinguished _
-          (Functor.stupidTruncTrianglehPlus_distinguished C a hC)))
+          (Stacks.CategoryTheory.Functor.stupidTruncTrianglehPlus_distinguished C a hC)))
     have h₁ : T.obj₁.IsLE (a + (m + 1 : ℕ) + d) := by
       have : T.obj₁.IsLE (a + 1 + m + d) := ih _ (a + 1) _ (fun i hi => by
         rcases hi with hi | hi
-        · exact C.isZero_X_stupidTrunc_embeddingUpIntGE (a + 1) i hi
-        · exact Functor.isZero_stupidTrunc_X_of_isZero C _ i (hz i (by omega)))
+        · exact (Stacks.HomologicalComplex.isZero_X_stupidTrunc_embeddingUpIntGE C (a + 1) i hi)
+        · exact Stacks.CategoryTheory.Functor.isZero_stupidTrunc_X_of_isZero C _ i (hz i (by omega)))
       exact DerivedCategory.TStructure.t.isLE_of_le _ (a + 1 + m + d) _ (by push_cast; omega)
     have h₃ : T.obj₃.IsLE (a + (m + 1 : ℕ) + d) := by
-      have : T.obj₃.IsLE (a + d) := isLE_rightDerivedFunctorPlus_of_single F d hgood _ _ a
+      have : T.obj₃.IsLE (a + d) := Stacks.StacksDraft.Perfect.isLE_rightDerivedFunctorPlus_of_single F d hgood _ _ a
         (fun i hi => by
           rcases lt_or_gt_of_ne hi with hi | hi
-          · exact Functor.isZero_stupidTrunc_X_of_isZero C _ i (hz i (by omega))
-          · exact Functor.isZero_stupidTruncLE_X_of_lt C a i hi)
+          · exact Stacks.CategoryTheory.Functor.isZero_stupidTrunc_X_of_isZero C _ i (hz i (by omega))
+          · exact Stacks.CategoryTheory.Functor.isZero_stupidTruncLE_X_of_lt C a i hi)
       exact DerivedCategory.TStructure.t.isLE_of_le _ (a + d) _ (by push_cast; omega)
     exact DerivedCategory.TStructure.t.isLE₂ T hT _ h₁ h₃
 
@@ -118,11 +118,11 @@ include hgood in
 /-- **The amplitude of a right derived functor on a bounded complex.** If `RF` carries every
 object placed in degree `0` into degrees `≤ d`, then it carries a complex concentrated in degrees
 `[a, b]` into degrees `≤ b + d`. -/
-theorem isLE_rightDerivedFunctorPlus_of_bounded (C : CochainComplex A ℤ) (a b : ℤ)
+theorem _root_.Stacks.StacksDraft.Perfect.isLE_rightDerivedFunctorPlus_of_bounded (C : CochainComplex A ℤ) (a b : ℤ)
     [C.IsStrictlyGE a] [C.IsStrictlyLE b] :
     (DerivedCategory.Plus.ι.obj (F.rightDerivedFunctorPlus.obj
-      (DerivedCategory.Plus.Qh.obj (Functor.plusObj C ⟨a, inferInstance⟩)))).IsLE (b + d) := by
-  have := isLE_rightDerivedFunctorPlus_of_bounded_aux F d hgood (b - min a b).toNat C (min a b)
+      (DerivedCategory.Plus.Qh.obj (Stacks.CategoryTheory.Functor.plusObj C ⟨a, inferInstance⟩)))).IsLE (b + d) := by
+  have := Stacks.StacksDraft.Perfect.isLE_rightDerivedFunctorPlus_of_bounded_aux F d hgood (b - min a b).toNat C (min a b)
     ⟨a, inferInstance⟩ (fun i hi => hi.elim (fun hi => C.isZero_of_isStrictlyGE a i (by omega))
       (fun hi => C.isZero_of_isStrictlyLE b i (by omega)))
   rwa [show min a b + ((b - min a b).toNat : ℤ) = b by omega] at this
@@ -169,7 +169,7 @@ theorem isLE_etaleModuleDerivedGlobalSections_single_of_dimLEOne
     exact (ModuleCat.isZero_iff_subsingleton.2 this).of_iso
       ((DerivedCategory.homologyFunctorFactors _ _).app M')
   exact DerivedCategory.TStructure.t.isLE_of_iso
-    (Functor.rightDerivedFunctorPlusInjectiveResolutionIso
+    (CategoryTheory.Functor.rightDerivedFunctorPlusInjectiveResolutionIso
       (Stacks.EtaleCohomology.etaleModuleGlobalSections.{u, r} Λ Y) G Ires ≪≫
       DerivedCategory.Q.mapIso ((NatIso.mapHomologicalComplex
         (Sheaf.ΓNatIsoSheafSections Y.smallEtaleTopology _
@@ -205,12 +205,12 @@ attribute [local instance] HasDerivedCategory.standard
 
 /-- **A right derived functor preserves lower bounds**: for a complex `C` concentrated in degrees
 `≥ a`, `RF(C)` lies in degrees `≥ a`. -/
-theorem isGE_rightDerivedFunctorPlus_of_isStrictlyGE {A B : Type*} [Category* A] [Abelian A]
+theorem _root_.Stacks.StacksDraft.Perfect.isGE_rightDerivedFunctorPlus_of_isStrictlyGE {A B : Type*} [Category* A] [Abelian A]
     [EnoughInjectives A] [Category* B] [Abelian B] (F : A ⥤ B) [F.Additive]
     (C : CochainComplex A ℤ) (a : ℤ) [C.IsStrictlyGE a] :
     (DerivedCategory.Plus.ι.obj (F.rightDerivedFunctorPlus.obj
       (DerivedCategory.Plus.Q.obj ⟨C, ⟨a, inferInstance⟩⟩))).IsGE a := by
-  obtain ⟨R, -, hge⟩ := CochainComplex.exists_injectiveResolution_isStrictlyGE a C
+  obtain ⟨R, -, hge⟩ := Stacks.CochainComplex.exists_injectiveResolution_isStrictlyGE a C
   have := R.injective
   have := R.quasiIso
   let φ : (⟨C, ⟨a, inferInstance⟩⟩ : CochainComplex.Plus A) ⟶ ⟨R.cocomplex, R.boundedBelow⟩ :=
@@ -220,8 +220,8 @@ theorem isGE_rightDerivedFunctorPlus_of_isStrictlyGE {A B : Type*} [Category* A]
       change IsIso (DerivedCategory.Q.map ((CochainComplex.Plus.ι _).map φ))
       exact (DerivedCategory.isIso_Q_map_iff_quasiIso _ _).2 R.quasiIso
     exact isIso_of_reflects_iso _ DerivedCategory.Plus.ι
-  have : IsIso (F.mapHomologicalComplexDerivedUnit R.boundedBelow) :=
-    inferInstanceAs (IsIso ((F.mapHomologicalComplexQhIso R.boundedBelow).inv ≫
+  have : IsIso ((Stacks.CategoryTheory.Functor.mapHomologicalComplexDerivedUnit F R.boundedBelow)) :=
+    inferInstanceAs (IsIso (((Stacks.CategoryTheory.Functor.mapHomologicalComplexQhIso F R.boundedBelow)).inv ≫
       DerivedCategory.Plus.ι.map (F.rightDerivedFunctorPlusUnith.app
         ((HomotopyCategory.Plus.quotient _).obj ⟨R.cocomplex, R.boundedBelow⟩))))
   have : CochainComplex.IsStrictlyGE ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj
@@ -230,7 +230,7 @@ theorem isGE_rightDerivedFunctorPlus_of_isStrictlyGE {A B : Type*} [Category* A]
   have : (DerivedCategory.Q.obj ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj
       R.cocomplex)).IsGE a := (DerivedCategory.isGE_Q_obj_iff _ _).2 inferInstance
   exact DerivedCategory.TStructure.t.isGE_of_iso
-    ((asIso (F.mapHomologicalComplexDerivedUnit R.boundedBelow)) ≪≫
+    ((asIso ((Stacks.CategoryTheory.Functor.mapHomologicalComplexDerivedUnit F R.boundedBelow))) ≪≫
       (DerivedCategory.Plus.ι.mapIso (F.rightDerivedFunctorPlus.mapIso
         ((DerivedCategory.Plus.quotientCompQhIso _).app _ ≪≫
           (asIso (DerivedCategory.Plus.Q.map φ)).symm)))) a

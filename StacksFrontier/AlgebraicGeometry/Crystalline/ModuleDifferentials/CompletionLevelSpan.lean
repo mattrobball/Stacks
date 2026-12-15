@@ -56,6 +56,7 @@ naturality itself is not stated here either.
 * [Stacks Project, Tag 07LF](https://stacks.math.columbia.edu/tag/07LF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -248,3 +249,4 @@ end Level
 end Crystalline
 
 end
+end Stacks

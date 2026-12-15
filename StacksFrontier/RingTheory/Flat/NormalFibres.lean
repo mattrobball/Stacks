@@ -81,7 +81,7 @@ ascent, Noetherian ring
 
 namespace Stacks.Flatness.NormalFibreAscent
 
-open Algebra TensorProduct
+open Algebra _root_.TensorProduct _root_.Algebra.TensorProduct
 
 /-! ### Regularity ascent along a flat local homomorphism -/
 
@@ -392,10 +392,10 @@ ring and every fibre ring `κ(𝔭) ⊗_R S` is a normal ring, then `S` is a nor
   write out, and the fibre hypothesis is normality, not geometric normality. Mathlib has neither \
   a normal-ring predicate nor this ascent. See the module docstring.", ega "IV 6.5.4"
     "(ii), affine case"]
-public theorem isNormalRing_of_flat_of_isNormalRing_fiber {R : Type u} {S : Type v} [CommRing R]
+public theorem _root_.Stacks.isNormalRing_of_flat_of_isNormalRing_fiber {R : Type u} {S : Type v} [CommRing R]
     [CommRing S] [Algebra R S] [IsNoetherianRing R] [IsNoetherianRing S] [Module.Flat R S]
-    (hR : IsNormalRing R) (hfibre : ∀ (p : Ideal R) [p.IsPrime], IsNormalRing (p.Fiber S)) :
-    IsNormalRing S :=
+    (hR : Stacks.IsNormalRing R) (hfibre : ∀ (p : Ideal R) [p.IsPrime], Stacks.IsNormalRing (p.Fiber S)) :
+    Stacks.IsNormalRing S :=
   Stacks.Flatness.NormalFibreAscent.solution hR hfibre
 
 end

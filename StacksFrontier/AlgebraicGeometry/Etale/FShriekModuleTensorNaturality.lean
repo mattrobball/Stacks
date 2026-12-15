@@ -78,159 +78,159 @@ universe u v
 
 section OpenMap
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
 
 /-- **The morphism of canonical opens produced by base change of a support is compatible with
 the two open inclusions.** -/
-public theorem finiteSupportBaseChange_openMap_fac
-    (A : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v})
-    {V V' : SmallEtale B Y.obj Y.property} (g : V' ⟶ V) (E : FiniteSupport B f V) :
-    (finiteSupportBaseChange B f A g E).openMap ≫
-        openObjectι B X.obj X.property (baseChange B f V)
-          (supportOpen B X.obj X.property (baseChange B f V) E.val
-            (finiteSupport_isLocallyClosed B f V E)) =
-      openObjectι B X.obj X.property (baseChange B f V')
-          (supportOpen B X.obj X.property (baseChange B f V')
-            (finiteSupportBaseChange B f A g E).support.val
-            (finiteSupport_isLocallyClosed B f V'
-              (finiteSupportBaseChange B f A g E).support)) ≫
-        (smallEtaleBaseChange B f).map g :=
-  openObjectMap_fac B X.obj X.property ((smallEtaleBaseChange B f).map g) _ _
-    (supportOpen_preimage_subset B f g E (finiteSupportBaseChange B f A g E).support
-      (finiteSupportBaseChange B f A g E).support_eq)
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.finiteSupportBaseChange_openMap_fac
+    (A : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v})
+    {V V' : Stacks.AlgebraicGeometry.SmallEtale B Y.obj Y.property} (g : V' ⟶ V) (E : Stacks.AlgebraicGeometry.SmallEtale.FiniteSupport B f V) :
+    (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportBaseChange B f A g E).openMap ≫
+        Stacks.AlgebraicGeometry.SmallEtale.openObjectι B X.obj X.property (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V)
+          (Stacks.AlgebraicGeometry.SmallEtale.supportOpen B X.obj X.property (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V) E.val
+            (Stacks.AlgebraicGeometry.SmallEtale.finiteSupport_isLocallyClosed B f V E)) =
+      Stacks.AlgebraicGeometry.SmallEtale.openObjectι B X.obj X.property (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V')
+          (Stacks.AlgebraicGeometry.SmallEtale.supportOpen B X.obj X.property (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V')
+            (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportBaseChange B f A g E).support.val
+            (Stacks.AlgebraicGeometry.SmallEtale.finiteSupport_isLocallyClosed B f V'
+              (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportBaseChange B f A g E).support)) ≫
+        (Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).map g :=
+  Stacks.AlgebraicGeometry.SmallEtale.openObjectMap_fac B X.obj X.property ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).map g) _ _
+    (Stacks.AlgebraicGeometry.SmallEtale.supportOpen_preimage_subset B f g E (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportBaseChange B f A g E).support
+      (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportBaseChange B f A g E).support_eq)
 
 end OpenMap
 
 section Naturality
 
-variable (B : BigEtaleSite.{u}) (Λ : Type (max (u + 1) v)) [CommRing Λ] {X Y : B.Scheme}
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type (max (u + 1) v)) [CommRing Λ] {X Y : B.Scheme}
   (f : X ⟶ Y)
 
-attribute [local instance] moduleSheafMonoidal
-attribute [local instance] SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.moduleSheafMonoidal
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat
 
 /-- **The inverse image of a section, restricted to a canonical support-open, is compatible with
 base change.** Restricting `f^{-1}(t|_{V'})` to the canonical open of the inverse-image support
 is the same as restricting `f^{-1}t` to the canonical open of the original support and then
 along the induced morphism of canonical opens. -/
-public theorem modPullbackUnitSection_supportOpen
-    (A : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
-    (G : ModuleSheaf.{u, v, max (u + 1) v} B Y Λ)
-    {V V' : SmallEtale B Y.obj Y.property} (g : V' ⟶ V) (t : G.obj.obj (op V))
-    (E : FiniteSupport B f V) :
-    ((modPullback.{u, v, max (u + 1) v} B Λ f).obj G).obj.map
-        (openObjectι B X.obj X.property (baseChange B f V')
-          (supportOpen B X.obj X.property (baseChange B f V')
-            (finiteSupportBaseChange B f A g E).support.val
-            (finiteSupport_isLocallyClosed B f V'
-              (finiteSupportBaseChange B f A g E).support))).op
-        (modPullbackUnitSection B Λ f G V' (G.obj.map g.op t)) =
-      ((modPullback.{u, v, max (u + 1) v} B Λ f).obj G).obj.map
-        (finiteSupportBaseChange B f A g E).openMap.op
-        (((modPullback.{u, v, max (u + 1) v} B Λ f).obj G).obj.map
-          (openObjectι B X.obj X.property (baseChange B f V)
-            (supportOpen B X.obj X.property (baseChange B f V) E.val
-              (finiteSupport_isLocallyClosed B f V E))).op
-          (modPullbackUnitSection B Λ f G V t)) := by
-  have hmor : G.obj.map g.op ≫ modPullbackUnitSection B Λ f G V' =
-      modPullbackUnitSection B Λ f G V ≫
-        ((modPullback.{u, v, max (u + 1) v} B Λ f).obj G).obj.map
-          ((smallEtaleBaseChange B f).map g).op :=
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.modPullbackUnitSection_supportOpen
+    (A : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
+    (G : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B Y Λ)
+    {V V' : Stacks.AlgebraicGeometry.SmallEtale B Y.obj Y.property} (g : V' ⟶ V) (t : G.obj.obj (op V))
+    (E : Stacks.AlgebraicGeometry.SmallEtale.FiniteSupport B f V) :
+    ((Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G).obj.map
+        (Stacks.AlgebraicGeometry.SmallEtale.openObjectι B X.obj X.property (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V')
+          (Stacks.AlgebraicGeometry.SmallEtale.supportOpen B X.obj X.property (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V')
+            (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportBaseChange B f A g E).support.val
+            (Stacks.AlgebraicGeometry.SmallEtale.finiteSupport_isLocallyClosed B f V'
+              (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportBaseChange B f A g E).support))).op
+        (Stacks.AlgebraicGeometry.SmallEtale.modPullbackUnitSection B Λ f G V' (G.obj.map g.op t)) =
+      ((Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G).obj.map
+        (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportBaseChange B f A g E).openMap.op
+        (((Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G).obj.map
+          (Stacks.AlgebraicGeometry.SmallEtale.openObjectι B X.obj X.property (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V)
+            (Stacks.AlgebraicGeometry.SmallEtale.supportOpen B X.obj X.property (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V) E.val
+              (Stacks.AlgebraicGeometry.SmallEtale.finiteSupport_isLocallyClosed B f V E))).op
+          (Stacks.AlgebraicGeometry.SmallEtale.modPullbackUnitSection B Λ f G V t)) := by
+  have hmor : G.obj.map g.op ≫ Stacks.AlgebraicGeometry.SmallEtale.modPullbackUnitSection B Λ f G V' =
+      Stacks.AlgebraicGeometry.SmallEtale.modPullbackUnitSection B Λ f G V ≫
+        ((Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G).obj.map
+          ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).map g).op :=
     ModuleCat.hom_ext (LinearMap.ext fun x =>
-      modPullbackUnitSection_naturality B Λ f G g x)
-  have key : G.obj.map g.op ≫ modPullbackUnitSection B Λ f G V' ≫
-        ((modPullback.{u, v, max (u + 1) v} B Λ f).obj G).obj.map
-          (openObjectι B X.obj X.property (baseChange B f V')
-            (supportOpen B X.obj X.property (baseChange B f V')
-              (finiteSupportBaseChange B f A g E).support.val
-              (finiteSupport_isLocallyClosed B f V'
-                (finiteSupportBaseChange B f A g E).support))).op =
-      modPullbackUnitSection B Λ f G V ≫
-        ((modPullback.{u, v, max (u + 1) v} B Λ f).obj G).obj.map
-          (openObjectι B X.obj X.property (baseChange B f V)
-            (supportOpen B X.obj X.property (baseChange B f V) E.val
-              (finiteSupport_isLocallyClosed B f V E))).op ≫
-        ((modPullback.{u, v, max (u + 1) v} B Λ f).obj G).obj.map
-          (finiteSupportBaseChange B f A g E).openMap.op := by
+      Stacks.AlgebraicGeometry.SmallEtale.modPullbackUnitSection_naturality B Λ f G g x)
+  have key : G.obj.map g.op ≫ Stacks.AlgebraicGeometry.SmallEtale.modPullbackUnitSection B Λ f G V' ≫
+        ((Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G).obj.map
+          (Stacks.AlgebraicGeometry.SmallEtale.openObjectι B X.obj X.property (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V')
+            (Stacks.AlgebraicGeometry.SmallEtale.supportOpen B X.obj X.property (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V')
+              (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportBaseChange B f A g E).support.val
+              (Stacks.AlgebraicGeometry.SmallEtale.finiteSupport_isLocallyClosed B f V'
+                (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportBaseChange B f A g E).support))).op =
+      Stacks.AlgebraicGeometry.SmallEtale.modPullbackUnitSection B Λ f G V ≫
+        ((Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G).obj.map
+          (Stacks.AlgebraicGeometry.SmallEtale.openObjectι B X.obj X.property (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V)
+            (Stacks.AlgebraicGeometry.SmallEtale.supportOpen B X.obj X.property (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V) E.val
+              (Stacks.AlgebraicGeometry.SmallEtale.finiteSupport_isLocallyClosed B f V E))).op ≫
+        ((Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G).obj.map
+          (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportBaseChange B f A g E).openMap.op := by
     rw [← Category.assoc, hmor, Category.assoc, ← CategoryTheory.Functor.map_comp,
       ← CategoryTheory.Functor.map_comp]
     simp only [← op_comp]
-    rw [finiteSupportBaseChange_openMap_fac B f A g E]
+    rw [Stacks.AlgebraicGeometry.SmallEtale.finiteSupportBaseChange_openMap_fac B f A g E]
   exact ConcreteCategory.congr_hom key t
 
 /-- **The projection-formula recipe commutes with base change on supported sections.**
 Restricting `s ⊗ f^{-1}t` along the morphism of canonical opens induced by `V' ⟶ V` gives the
 restriction of `s` tensored with the inverse image of the restriction of `t`; the support is the
 inverse-image support on both sides. -/
-public theorem finiteSupportBaseChange_tensorSupportedSections
-    (F : ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
-    (G : ModuleSheaf.{u, v, max (u + 1) v} B Y Λ)
-    {V V' : SmallEtale B Y.obj Y.property} (g : V' ⟶ V) (t : G.obj.obj (op V))
-    (E : FiniteSupport B f V) :
-    (finiteSupportBaseChange B f
-          ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj
-            (F ⊗ (modPullback.{u, v, max (u + 1) v} B Λ f).obj G)) g E).sectionsMap.comp
-        (tensorSupportedSectionsHom B Λ F
-          ((modPullback.{u, v, max (u + 1) v} B Λ f).obj G) (baseChange B f V)
-          (modPullbackUnitSection B Λ f G V t) E.val
-          (finiteSupport_isLocallyClosed B f V E)) =
-      (tensorSupportedSectionsHom B Λ F
-          ((modPullback.{u, v, max (u + 1) v} B Λ f).obj G) (baseChange B f V')
-          (modPullbackUnitSection B Λ f G V' (G.obj.map g.op t))
-          (finiteSupportBaseChange B f
-            ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) g E).support.val
-          (finiteSupport_isLocallyClosed B f V'
-            (finiteSupportBaseChange B f
-              ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) g E).support)).comp
-        (finiteSupportBaseChange B f
-          ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) g E).sectionsMap := by
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.finiteSupportBaseChange_tensorSupportedSections
+    (F : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
+    (G : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B Y Λ)
+    {V V' : Stacks.AlgebraicGeometry.SmallEtale B Y.obj Y.property} (g : V' ⟶ V) (t : G.obj.obj (op V))
+    (E : Stacks.AlgebraicGeometry.SmallEtale.FiniteSupport B f V) :
+    (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportBaseChange B f
+          ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj
+            (F ⊗ (Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G)) g E).sectionsMap.comp
+        (Stacks.AlgebraicGeometry.SmallEtale.tensorSupportedSectionsHom B Λ F
+          ((Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G) (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V)
+          (Stacks.AlgebraicGeometry.SmallEtale.modPullbackUnitSection B Λ f G V t) E.val
+          (Stacks.AlgebraicGeometry.SmallEtale.finiteSupport_isLocallyClosed B f V E)) =
+      (Stacks.AlgebraicGeometry.SmallEtale.tensorSupportedSectionsHom B Λ F
+          ((Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G) (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V')
+          (Stacks.AlgebraicGeometry.SmallEtale.modPullbackUnitSection B Λ f G V' (G.obj.map g.op t))
+          (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportBaseChange B f
+            ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) g E).support.val
+          (Stacks.AlgebraicGeometry.SmallEtale.finiteSupport_isLocallyClosed B f V'
+            (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportBaseChange B f
+              ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) g E).support)).comp
+        (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportBaseChange B f
+          ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) g E).sectionsMap := by
   refine AddMonoidHom.ext fun s => Subtype.ext ?_
-  change (F ⊗ ((modPullback.{u, v, max (u + 1) v} B Λ f).obj G)).obj.map
-        (finiteSupportBaseChange B f
-          ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) g E).openMap.op
+  change (F ⊗ ((Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G)).obj.map
+        (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportBaseChange B f
+          ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) g E).openMap.op
         ((Stacks.ModuleSheafTensorSection.moduleToTensorSection
-            (SmallEtale.topology B X.obj X.property) Λ F
-            ((modPullback.{u, v, max (u + 1) v} B Λ f).obj G)).app
-          (op (openObject B X.obj X.property (baseChange B f V)
-            (supportOpen B X.obj X.property (baseChange B f V) E.val
-              (finiteSupport_isLocallyClosed B f V E))))
-          (s.val ⊗ₜ[Λ] ((modPullback.{u, v, max (u + 1) v} B Λ f).obj G).obj.map
-            (openObjectι B X.obj X.property (baseChange B f V)
-              (supportOpen B X.obj X.property (baseChange B f V) E.val
-                (finiteSupport_isLocallyClosed B f V E))).op
-            (modPullbackUnitSection B Λ f G V t))) =
+            (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) Λ F
+            ((Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G)).app
+          (op (Stacks.AlgebraicGeometry.SmallEtale.openObject B X.obj X.property (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V)
+            (Stacks.AlgebraicGeometry.SmallEtale.supportOpen B X.obj X.property (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V) E.val
+              (Stacks.AlgebraicGeometry.SmallEtale.finiteSupport_isLocallyClosed B f V E))))
+          (s.val ⊗ₜ[Λ] ((Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G).obj.map
+            (Stacks.AlgebraicGeometry.SmallEtale.openObjectι B X.obj X.property (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V)
+              (Stacks.AlgebraicGeometry.SmallEtale.supportOpen B X.obj X.property (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V) E.val
+                (Stacks.AlgebraicGeometry.SmallEtale.finiteSupport_isLocallyClosed B f V E))).op
+            (Stacks.AlgebraicGeometry.SmallEtale.modPullbackUnitSection B Λ f G V t))) =
       (Stacks.ModuleSheafTensorSection.moduleToTensorSection
-          (SmallEtale.topology B X.obj X.property) Λ F
-          ((modPullback.{u, v, max (u + 1) v} B Λ f).obj G)).app
-        (op (openObject B X.obj X.property (baseChange B f V')
-          (supportOpen B X.obj X.property (baseChange B f V')
-            (finiteSupportBaseChange B f
-              ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) g E).support.val
-            (finiteSupport_isLocallyClosed B f V'
-              (finiteSupportBaseChange B f
-                ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) g E).support))))
-        (F.obj.map (finiteSupportBaseChange B f
-            ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) g E).openMap.op s.val ⊗ₜ[Λ]
-          ((modPullback.{u, v, max (u + 1) v} B Λ f).obj G).obj.map
-            (openObjectι B X.obj X.property (baseChange B f V')
-              (supportOpen B X.obj X.property (baseChange B f V')
-                (finiteSupportBaseChange B f
-                  ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) g E).support.val
-                (finiteSupport_isLocallyClosed B f V'
-                  (finiteSupportBaseChange B f
-                    ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) g E).support))).op
-            (modPullbackUnitSection B Λ f G V' (G.obj.map g.op t)))
-  rw [modPullbackUnitSection_supportOpen B Λ f
-    ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) G g t E]
+          (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) Λ F
+          ((Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G)).app
+        (op (Stacks.AlgebraicGeometry.SmallEtale.openObject B X.obj X.property (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V')
+          (Stacks.AlgebraicGeometry.SmallEtale.supportOpen B X.obj X.property (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V')
+            (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportBaseChange B f
+              ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) g E).support.val
+            (Stacks.AlgebraicGeometry.SmallEtale.finiteSupport_isLocallyClosed B f V'
+              (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportBaseChange B f
+                ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) g E).support))))
+        (F.obj.map (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportBaseChange B f
+            ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) g E).openMap.op s.val ⊗ₜ[Λ]
+          ((Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G).obj.map
+            (Stacks.AlgebraicGeometry.SmallEtale.openObjectι B X.obj X.property (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V')
+              (Stacks.AlgebraicGeometry.SmallEtale.supportOpen B X.obj X.property (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V')
+                (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportBaseChange B f
+                  ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) g E).support.val
+                (Stacks.AlgebraicGeometry.SmallEtale.finiteSupport_isLocallyClosed B f V'
+                  (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportBaseChange B f
+                    ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) g E).support))).op
+            (Stacks.AlgebraicGeometry.SmallEtale.modPullbackUnitSection B Λ f G V' (G.obj.map g.op t)))
+  rw [Stacks.AlgebraicGeometry.SmallEtale.modPullbackUnitSection_supportOpen B Λ f
+    ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) G g t E]
   exact (Stacks.ModuleSheafTensorSection.moduleToTensorSection_naturality_tmul
-    (SmallEtale.topology B X.obj X.property) Λ F ((modPullback.{u, v, max (u + 1) v} B Λ f).obj G)
-    (finiteSupportBaseChange B f
-      ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) g E).openMap.op s.val
-    (((modPullback.{u, v, max (u + 1) v} B Λ f).obj G).obj.map
-      (openObjectι B X.obj X.property (baseChange B f V)
-        (supportOpen B X.obj X.property (baseChange B f V) E.val
-          (finiteSupport_isLocallyClosed B f V E))).op
-      (modPullbackUnitSection B Λ f G V t))).symm
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) Λ F ((Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G)
+    (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportBaseChange B f
+      ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) g E).openMap.op s.val
+    (((Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G).obj.map
+      (Stacks.AlgebraicGeometry.SmallEtale.openObjectι B X.obj X.property (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V)
+        (Stacks.AlgebraicGeometry.SmallEtale.supportOpen B X.obj X.property (Stacks.AlgebraicGeometry.SmallEtale.baseChange B f V) E.val
+          (Stacks.AlgebraicGeometry.SmallEtale.finiteSupport_isLocallyClosed B f V E))).op
+      (Stacks.AlgebraicGeometry.SmallEtale.modPullbackUnitSection B Λ f G V t))).symm
 
 variable [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
 
@@ -238,37 +238,37 @@ omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.
 /-- **The projection-formula recipe is natural in the test object.** For a morphism `V' ⟶ V` of
 the small étale site of `Y`, restricting and then applying the recipe for the restricted section
 is applying the recipe over `V` and then restricting. -/
-public theorem finiteSupportTensorSectionsHom_naturality
-    (F : ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
-    (G : ModuleSheaf.{u, v, max (u + 1) v} B Y Λ)
-    {V V' : SmallEtale B Y.obj Y.property} (g : V' ⟶ V) (t : G.obj.obj (op V)) :
-    finiteSupportTensorSectionsHom B Λ f F G V t ≫
-        finiteSupportBaseChangeHom B f
-          ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj
-            (F ⊗ (modPullback.{u, v, max (u + 1) v} B Λ f).obj G)) g =
-      finiteSupportBaseChangeHom B f
-          ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) g ≫
-        finiteSupportTensorSectionsHom B Λ f F G V' (G.obj.map g.op t) := by
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.finiteSupportTensorSectionsHom_naturality
+    (F : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B X Λ)
+    (G : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, max (u + 1) v} B Y Λ)
+    {V V' : Stacks.AlgebraicGeometry.SmallEtale B Y.obj Y.property} (g : V' ⟶ V) (t : G.obj.obj (op V)) :
+    Stacks.AlgebraicGeometry.SmallEtale.finiteSupportTensorSectionsHom B Λ f F G V t ≫
+        Stacks.AlgebraicGeometry.SmallEtale.finiteSupportBaseChangeHom B f
+          ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj
+            (F ⊗ (Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G)) g =
+      Stacks.AlgebraicGeometry.SmallEtale.finiteSupportBaseChangeHom B f
+          ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) g ≫
+        Stacks.AlgebraicGeometry.SmallEtale.finiteSupportTensorSectionsHom B Λ f F G V' (G.obj.map g.op t) := by
   refine colimit.hom_ext fun E => ?_
   refine Stacks.comp_assoc_square _ _ _
-    (colimit.ι (finiteSupportDiagram B f
-      ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj
-        (F ⊗ (modPullback.{u, v, max (u + 1) v} B Λ f).obj G)) V')
-      (finiteSupportBaseChange B f
-        ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) g E).support)
+    (colimit.ι (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportDiagram B f
+      ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj
+        (F ⊗ (Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G)) V')
+      (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportBaseChange B f
+        ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) g E).support)
     _ _ _ _ _ _ _ _
-    (finiteSupportTensorSectionsHom_ι B Λ f F G V t E)
-    (finiteSupportBaseChangeHom_ι B f
-      ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj
-        (F ⊗ (modPullback.{u, v, max (u + 1) v} B Λ f).obj G)) g E)
-    (finiteSupportBaseChangeHom_ι B f
-      ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) g E)
-    (finiteSupportTensorSectionsHom_ι B Λ f F G V' (G.obj.map g.op t)
-      (finiteSupportBaseChange B f
-        ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) g E).support)
+    (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportTensorSectionsHom_ι B Λ f F G V t E)
+    (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportBaseChangeHom_ι B f
+      ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj
+        (F ⊗ (Stacks.AlgebraicGeometry.SmallEtale.modPullback.{u, v, max (u + 1) v} B Λ f).obj G)) g E)
+    (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportBaseChangeHom_ι B f
+      ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) g E)
+    (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportTensorSectionsHom_ι B Λ f F G V' (G.obj.map g.op t)
+      (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportBaseChange B f
+        ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj F) g E).support)
     ?_
   exact AddCommGrpCat.hom_ext
-    (finiteSupportBaseChange_tensorSupportedSections B Λ f F G g t E)
+    (Stacks.AlgebraicGeometry.SmallEtale.finiteSupportBaseChange_tensorSupportedSections B Λ f F G g t E)
 
 end Naturality
 

@@ -106,7 +106,7 @@ theorem isZero_stalk_higherDirectImage_of_finite_preimage {X Y : Scheme.{u}} (f 
     [IsProper f] (y : Y) (hfin : (f ⁻¹' {y}).Finite) (F : X.Modules) [F.IsQuasicoherent]
     (p : ℤ) (hp : 0 < p) :
     IsZero
-      ((((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F).presheaf.stalk y) := by
+      ((((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F).presheaf.stalk y) := by
   obtain ⟨n, rfl⟩ : ∃ n : ℕ, p = (n : ℤ) := ⟨p.toNat, (Int.toNat_of_nonneg hp.le).symm⟩
   obtain ⟨V, hyV, hVfin⟩ :=
     exists_isFinite_morphismRestrict_of_finite_preimage_singleton f y hfin
@@ -114,11 +114,11 @@ theorem isZero_stalk_higherDirectImage_of_finite_preimage {X Y : Scheme.{u}} (f 
   -- `R ⁿ f_* F` restricted to `V` is `R ⁿ (f ∣_ V)_*` of the restriction of `F`, and that
   -- vanishes because `f ∣_ V` is finite.
   have hres : IsZero ((Scheme.Modules.restrictFunctor V.ι).obj
-      (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F)) :=
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F)) :=
     IsZero.of_iso
       (Stacks.AlgebraicGeometry.FiniteDirectImageCoherent.isZero_higherDirectImage_of_isFinite
         (f ∣_ V) ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F) (n : ℤ) hp)
-      (ProjectiveCoherentImage.higherDirectImageRestrictObjIso f V F n).symm
+      (AlgebraicGeometry.ProjectiveCoherentImage.higherDirectImageRestrictObjIso f V F n).symm
   -- Taking the stalk at `y`, viewed as a point of `V`, kills nothing.
   obtain ⟨x, hx⟩ : ∃ x : V.toScheme, V.ι x = y := ⟨⟨y, hyV⟩, rfl⟩
   rw [← hx]
@@ -127,7 +127,7 @@ theorem isZero_stalk_higherDirectImage_of_finite_preimage {X Y : Scheme.{u}} (f 
       (Scheme.Modules.toPresheaf V.toScheme ⋙
         TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x) hres)
     ((Scheme.Modules.restrictStalkNatIso V.ι x).app
-      (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F)).symm
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F)).symm
 
 /-- **Stacks Project, Tag 02OE.** Let `f : X ⟶ Y` be a morphism of schemes and let `y : Y`.
 Assume `Y` is locally Noetherian, `f` is proper, and the fibre `f ⁻¹' {y}` is finite. Then for
@@ -141,9 +141,9 @@ them. -/
 @[stacks 02OE]
 theorem isZero_stalk_higherDirectImage_of_finite_fibre {X Y : Scheme.{u}} (f : X ⟶ Y)
     [IsLocallyNoetherian Y] [IsProper f] (y : Y) (hfin : (f ⁻¹' {y}).Finite) (F : X.Modules)
-    [F.IsCoherent] (p : ℤ) (hp : 0 < p) :
+    [(Root.SheafOfModules.IsCoherent F)] (p : ℤ) (hp : 0 < p) :
     IsZero
-      ((((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F).presheaf.stalk y) :=
+      ((((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F).presheaf.stalk y) :=
   have := (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F).1
   isZero_stalk_higherDirectImage_of_finite_preimage f y hfin F p hp
 

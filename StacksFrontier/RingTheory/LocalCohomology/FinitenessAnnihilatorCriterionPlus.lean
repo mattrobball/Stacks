@@ -136,7 +136,7 @@ theorem isZero_localCohomologyWithSupportInPlus_of_lt (A : Type u) [CommRing A]
     dsimp only [F]
     infer_instance
   have : ((derivedSectionsWithSupportInPlus.{u, v} A T).obj K).IsGE a :=
-    Functor.isGE_rightDerivedFunctorPlus_obj F K a
+    CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj F K a
   exact DerivedCategory.Plus.isZero_homology_of_isGE _ a i hi
 
 /-- The zero locus of the unit ideal is empty. -/

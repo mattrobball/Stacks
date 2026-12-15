@@ -50,7 +50,7 @@ type to a base carrying an ample invertible module is H-quasi-projective, given
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample Stacks.AmpleTheory
 open Stacks.SectionExtensionNoAmple (hasPointwiseNonvanishing_pullbackModule_of_isAmple)
 
@@ -64,7 +64,7 @@ variable {X S : Scheme.{u}} (f : X ⟶ S) (M : S.Modules) [IsInvertibleModule S 
 
 /-- If `f : X ⟶ S` is quasi-affine and `S` carries an ample invertible module, then `X` is
 quasi-compact and quasi-separated. -/
-theorem compactSpace_and_quasiSeparatedSpace_of_isQuasiAffineHom [IsQuasiAffineHom f]
+theorem compactSpace_and_quasiSeparatedSpace_of_isQuasiAffineHom [AlgebraicGeometry.IsQuasiAffineHom f]
     (hM : IsAmple S M) : CompactSpace X ∧ QuasiSeparatedSpace X := by
   have : CompactSpace S := Stacks.Ample.IsAmple.compactSpace S M hM
   have : QuasiSeparatedSpace S := Stacks.AmplePullbackPart1.quasiSeparatedSpace_of_isAmple M hM
@@ -73,7 +73,7 @@ theorem compactSpace_and_quasiSeparatedSpace_of_isQuasiAffineHom [IsQuasiAffineH
 /-- The surjectivity half of [Stacks, Tag 01PW] for the pullback of an ample invertible module
 along a quasi-affine morphism: every function on a nonvanishing open `X_s` of a power of `f^* M` is
 a ratio of two global sections of a power of `f^* M`. -/
-theorem isSectionRatio_pullbackModule_of_isAmple [IsQuasiAffineHom f] (hM : IsAmple S M) :
+theorem isSectionRatio_pullbackModule_of_isAmple [AlgebraicGeometry.IsQuasiAffineHom f] (hM : IsAmple S M) :
     Stacks.SectionExtension.IsSectionRatio X (Stacks.AmpleLocallyClosed.pullbackModule f M) := by
   obtain ⟨_, _⟩ := compactSpace_and_quasiSeparatedSpace_of_isQuasiAffineHom f M hM
   exact isSectionRatio_of_hasPointwiseNonvanishing _
@@ -82,7 +82,7 @@ theorem isSectionRatio_pullbackModule_of_isAmple [IsQuasiAffineHom f] (hM : IsAm
 /-- For a quasi-affine morphism `f` and an ample invertible module `M`, every basic open of a
 nonvanishing open of a power of `f^* M` is the nonvanishing open of a global section of a power of
 `f^* M`. -/
-theorem basicOpenIsPow_pullbackModule_of_isAmple [IsQuasiAffineHom f] (hM : IsAmple S M) :
+theorem basicOpenIsPow_pullbackModule_of_isAmple [AlgebraicGeometry.IsQuasiAffineHom f] (hM : IsAmple S M) :
     Stacks.AmpleQuasiAffinePullback.BasicOpenIsPow X
       (Stacks.AmpleLocallyClosed.pullbackModule f M) := by
   exact Stacks.SectionExtension.basicOpenIsPow_of_isSectionRatio X _
@@ -90,7 +90,7 @@ theorem basicOpenIsPow_pullbackModule_of_isAmple [IsQuasiAffineHom f] (hM : IsAm
 
 /-- The pullback of an ample invertible module along a quasi-affine morphism is ample. -/
 @[stacks 0892 "part (2)", ega "II 5.1.12" "absolute case"]
-theorem isAmple_modulePullback_of_isQuasiAffineHom [IsQuasiAffineHom f] (hM : IsAmple S M) :
+theorem isAmple_modulePullback_of_isQuasiAffineHom [AlgebraicGeometry.IsQuasiAffineHom f] (hM : IsAmple S M) :
     IsAmple X ((modulePullback f.toLRSHom.toShHom).obj M) :=
   Stacks.AmpleQuasiAffinePullback.isAmple_modulePullback_of_isQuasiAffineHom f M
     (basicOpenIsPow_pullbackModule_of_isAmple f M hM) hM
@@ -107,7 +107,7 @@ is H-quasi-projective, given [Stacks, Tag 01VS] in the form
 theorem isHQuasiProjective_of_isAmple_base_of_isQuasiAffineHom
     (hgap : Stacks.VeryAmplePowersUniformDegree.ImmersionTwistGapUniform.{u})
     {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsQuasiAffineHom f] [LocallyOfFiniteType f] (M : S.Modules)
+    [AlgebraicGeometry.IsQuasiAffineHom f] [LocallyOfFiniteType f] (M : S.Modules)
     [IsInvertibleModule S M] (hM : IsAmple S M) :
     Stacks.HProjective.IsHQuasiProjective f :=
   Stacks.QuasiProjectiveCompactification.isHQuasiProjective_of_isAmple f _
@@ -120,7 +120,7 @@ H-quasi-projective, given [Stacks, Tag 01VS] in the form
 theorem isHQuasiProjective_of_isQuasiProjective_of_isQuasiAffineHom
     (hgap : Stacks.VeryAmplePowersUniformDegree.ImmersionTwistGapUniform.{u})
     {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsQuasiAffineHom f] (M : S.Modules) [IsInvertibleModule S M] (hM : IsAmple S M)
+    [AlgebraicGeometry.IsQuasiAffineHom f] (M : S.Modules) [IsInvertibleModule S M] (hM : IsAmple S M)
     (hf : Stacks.HProjective.IsQuasiProjective f) : Stacks.HProjective.IsHQuasiProjective f := by
   have := hf.locallyOfFiniteType
   exact isHQuasiProjective_of_isAmple_base_of_isQuasiAffineHom hgap f M hM
@@ -131,7 +131,7 @@ is H-quasi-projective, given [Stacks, Tag 01VS] in the form
 theorem isHQuasiProjective_chartRoute_of_isQuasiAffineHom
     (hch : Stacks.QuasiProjectiveChartRoute.ChartImmersionUniform.{u})
     {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsQuasiAffineHom f] [LocallyOfFiniteType f] (M : S.Modules)
+    [AlgebraicGeometry.IsQuasiAffineHom f] [LocallyOfFiniteType f] (M : S.Modules)
     [IsInvertibleModule S M] (hM : IsAmple S M) :
     Stacks.HProjective.IsHQuasiProjective f :=
   Stacks.QuasiProjectiveChartRoute.isHQuasiProjective_of_chartImmersion f _

@@ -37,6 +37,7 @@ three of them glue objects over a limit from a stage.
 * [Stacks Project, Tag 09RJ](https://stacks.math.columbia.edu/tag/09RJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
@@ -286,7 +287,7 @@ theorem exists_iso_of_objectsGlue_of_homsGlue (hglue : ObjectsGlue sU sV sUP sVP
   obtain ⟨φ, hφU, hφV⟩ := hhom (σU.inv.app F ≫ pU.map f.hom ≫ αU.hom)
     (σV.inv.app F ≫ pV.map g.hom ≫ αV.hom) (by
       have hfg' : sUP.map f.hom ≫ c.hom = κs.hom.app F ≫ sVP.map g.hom := by
-        rw [hfg, ← Functor.map_comp_assoc, f.hom_inv_id, Functor.map_id, Category.id_comp]
+        rw [hfg, ← Functor.map_comp_assoc, f.hom_inv_id, CategoryTheory.Functor.map_id, Category.id_comp]
       rw [hcube.inv_eq F]
       simp only [Functor.map_comp, Category.assoc, map_hom_inv_app_assoc]
       rw [map_eU_eq σVP g.hom, map_eU_eq σUP f.hom]
@@ -335,3 +336,4 @@ end Stage
 end CategoryTheory.RestrictionSquare
 
 end
+end Stacks

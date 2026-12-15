@@ -50,18 +50,20 @@ change of a covering be computed in schemes and then read back inside the site.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSite
+open scoped _root_.AlgebraicGeometry
 
 /-- A standard étale covering in a big étale site is a finite chosen étale covering
 all of whose source schemes are affine. -/
 public abbrev IsStandardEtaleCovering (B : AlgebraicGeometry.BigEtaleSite.{u})
     (𝒰 : Covering B.Scheme) : Prop :=
-  B.IsCovering 𝒰 ∧ IsAffine (B.inclusion.obj 𝒰.1) ∧
-    Finite 𝒰.2.I₀ ∧ ∀ i, IsAffine (B.inclusion.obj (𝒰.2.X i))
+  B.IsCovering 𝒰 ∧ AlgebraicGeometry.IsAffine (B.inclusion.obj 𝒰.1) ∧
+    Finite 𝒰.2.I₀ ∧ ∀ i, AlgebraicGeometry.IsAffine (B.inclusion.obj (𝒰.2.X i))
 
 /-- A pullback square in the cutoff category of a big étale site remains a pullback square
 after applying the canonical inclusion into all schemes. -/
@@ -108,11 +110,11 @@ public lemma inclusion_isPullback (B : AlgebraicGeometry.BigEtaleSite.{u})
 public theorem isStandardEtaleCovering_singleton
     (B : AlgebraicGeometry.BigEtaleSite.{u})
     {U V : B.Scheme} (f : V ⟶ U) [IsIso f]
-    [IsAffine (B.inclusion.obj U)] :
+    [AlgebraicGeometry.IsAffine (B.inclusion.obj U)] :
     IsStandardEtaleCovering B
       ⟨U, PreZeroHypercover.singleton.{u + 1} f⟩ := by
   exact ⟨B.coverings_isSite.1 f, inferInstance, inferInstance, fun _ ↦
-    @IsAffine.of_isIso _ _ (B.inclusion.map f) (Functor.map_isIso B.inclusion f) _⟩
+    @AlgebraicGeometry.IsAffine.of_isIso _ _ (B.inclusion.map f) (Functor.map_isIso B.inclusion f) _⟩
 
 /-- Composing a standard étale covering with standard étale coverings of all its
 members again gives a standard étale covering. -/
@@ -134,7 +136,7 @@ base-changed family. -/
 public theorem isStandardEtaleCovering_baseChange
     (B : AlgebraicGeometry.BigEtaleSite.{u})
     (𝒰 : Covering B.Scheme) (h𝒰 : IsStandardEtaleCovering B 𝒰)
-    (V : B.Scheme) [IsAffine (B.inclusion.obj V)] (g : V ⟶ 𝒰.1) :
+    (V : B.Scheme) [AlgebraicGeometry.IsAffine (B.inclusion.obj V)] (g : V ⟶ 𝒰.1) :
     ∃ (P : 𝒰.2.I₀ → B.Scheme) (π₁ : ∀ i, P i ⟶ 𝒰.2.X i)
       (π₂ : ∀ i, P i ⟶ V),
       (∀ i, IsPullback (B.inclusion.map (π₁ i)) (B.inclusion.map (π₂ i))
@@ -144,9 +146,10 @@ public theorem isStandardEtaleCovering_baseChange
   refine ⟨P, π₁, π₂, fun i ↦ inclusion_isPullback B (hpb i),
     hcov, inferInstance, h𝒰.2.2.1, ?_⟩
   intro i
-  have : IsAffine (B.inclusion.obj (𝒰.2.X i)) := h𝒰.2.2.2 i
-  have : IsAffine (B.inclusion.obj 𝒰.1) := h𝒰.2.1
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj (𝒰.2.X i)) := h𝒰.2.2.2 i
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj 𝒰.1) := h𝒰.2.1
   have hp := inclusion_isPullback B (hpb i)
-  exact @IsAffine.of_isIso _ _ hp.isoPullback.hom inferInstance inferInstance
+  exact @AlgebraicGeometry.IsAffine.of_isIso _ _ hp.isoPullback.hom inferInstance inferInstance
 
 end AlgebraicGeometry.BigEtaleSite
+end Stacks

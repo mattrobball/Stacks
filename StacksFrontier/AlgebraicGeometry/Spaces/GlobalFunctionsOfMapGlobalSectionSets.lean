@@ -29,17 +29,19 @@ All names are in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 0D1K](https://stacks.math.columbia.edu/tag/0D1K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 attribute [local instance] MorphismOfTopoi.preservesFiniteLimits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : AlgebraicSpaces B S hS} {T : BigFppfOver B S hS}
 
 /-- Discrete limits of presheaves of sets on the small étale site (instance search times out
@@ -81,20 +83,20 @@ theorem modulePullbackGlobalSection_unitModuleMul_comp_structureModulePullbackMa
 of the global section `a` of `𝒪_T`, followed by `g^♯ : g⁻¹𝒪_T ⟶ 𝒪_X`. -/
 theorem ringOneHom_comp_map_unitModuleMul_globalFunctionsOfMap (g : X ⟶ schemeSpace T)
     (a : baseRing B S hS T) :
-    ringOneHom (structureRingSheaf B S hS X) ≫
-        (moduleSheafFunctor (structureRingSheaf B S hS X)).map
+    CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B S hS X) ≫
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
           (unitModuleMul B S hS X (globalFunctionsOfMap g a)) =
-      (smallEtaleRingedToposModulesHom B S hS g).toToposHom.inverseImage.globalSectionMap
-          (ringOneHom (structureRingSheaf B S hS (schemeSpace T)) ≫
-            (moduleSheafFunctor (structureRingSheaf B S hS (schemeSpace T))).map
+      (CategoryTheory.Functor.globalSectionMap (smallEtaleRingedToposModulesHom B S hS g).toToposHom.inverseImage
+          (CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B S hS (schemeSpace T)) ≫
+            (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS (schemeSpace T))).map
               (unitModuleMul B S hS (schemeSpace T)
-                (globalFunctionsOfMap (𝟙 (schemeSpace T)) a))) ≫
+                (globalFunctionsOfMap (𝟙 (schemeSpace T)) a)))) ≫
         (sheafCompose (SmallEtale.topology B S hS X.obj) (forget RingCat.{u})).map
           (smallEtaleRingedToposModulesHom B S hS g).fSharpInverseImage := by
   refine (congrArg (fun m : SheafOfModules.unit (structureRingSheaf B S hS X) ⟶
       SheafOfModules.unit (structureRingSheaf B S hS X) =>
-      ringOneHom (structureRingSheaf B S hS X) ≫
-        (moduleSheafFunctor (structureRingSheaf B S hS X)).map m)
+      CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B S hS X) ≫
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map m)
     (modulePullbackGlobalSection_unitModuleMul_comp_structureModulePullbackMap
       B S hS g a).symm).trans ?_
   exact ringOneHom_comp_map_modulePullbackGlobalSection_comp_structureModulePullbackMap B S hS g _
@@ -102,3 +104,4 @@ theorem ringOneHom_comp_map_unitModuleMul_globalFunctionsOfMap (g : X ⟶ scheme
 end AlgebraicGeometry.Space
 
 end
+end Stacks

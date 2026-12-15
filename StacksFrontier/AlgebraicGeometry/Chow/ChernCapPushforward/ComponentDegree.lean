@@ -184,7 +184,7 @@ instance isDominant_integralComponentMap {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X
     IsDominant (integralComponentMap f x) := by
   have := isIntegral_integralComponentAt x
   have := isIntegral_integralComponentAt (f.base x)
-  exact ((tfae_isDominant_of_isIntegral (integralComponentMap f x)).out 1 2).mpr
+  exact ((AlgebraicGeometry.tfae_isDominant_of_isIntegral (integralComponentMap f x)).out 1 2).mpr
     (integralComponentMap_base_genericPoint f x)
 
 /-- The restriction of a proper morphism to integral components is proper: composed with the
@@ -202,7 +202,7 @@ instance isProper_integralComponentMap {X Y : Scheme.{u}} (p : X ⟶ Y) [IsPrope
 /-- **On an integral scheme the function field is the residue field of the generic point.** The
 stalk at the generic point is already a field, so the residue map is injective, and it is always
 surjective. -/
-def functionFieldEquivResidueField (X : Scheme.{u}) [IsIntegral X] :
+def functionFieldEquivResidueField (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] :
     X.functionField ≃+* X.residueField (genericPoint X) :=
   RingEquiv.ofBijective (X.residue (genericPoint X)).hom
     ⟨(X.residue (genericPoint X)).hom.injective, X.residue_surjective (genericPoint X)⟩
@@ -228,13 +228,13 @@ multiplicity `AlgebraicGeometry.Scheme.Hom.residueDegree` in which the pushforwa
 Stacks 02R4 — and so `Stacks.Chow.pushforwardWeight` — is defined. The two function fields are
 the residue fields of the generic points, and under that identification
 `AlgebraicGeometry.dominantFunctionFieldMap` is the residue field map. -/
-theorem finrank_functionField_eq_residueDegree {W W' : Scheme.{u}} [IsIntegral W] [IsIntegral W']
+theorem finrank_functionField_eq_residueDegree {W W' : Scheme.{u}} [AlgebraicGeometry.IsIntegral W] [AlgebraicGeometry.IsIntegral W']
     (r : W ⟶ W') [IsDominant r] :
-    letI : Algebra W'.functionField W.functionField := (dominantFunctionFieldMap r).toAlgebra
+    letI : Algebra W'.functionField W.functionField := (AlgebraicGeometry.dominantFunctionFieldMap r).toAlgebra
     Module.finrank W'.functionField W.functionField = r.residueDegree (genericPoint W) := by
   have hgen : r.base (genericPoint W) = genericPoint W' :=
     Stacks.Divisors.base_genericPoint_of_isDominant r
-  let _ : Algebra W'.functionField W.functionField := (dominantFunctionFieldMap r).toAlgebra
+  let _ : Algebra W'.functionField W.functionField := (AlgebraicGeometry.dominantFunctionFieldMap r).toAlgebra
   let _ : Algebra (W'.residueField (r.base (genericPoint W))) (W.residueField (genericPoint W)) :=
     (r.residueFieldMap (genericPoint W)).hom.toAlgebra
   let i : W'.functionField ≃+* W'.residueField (r.base (genericPoint W)) :=
@@ -269,7 +269,7 @@ theorem finrank_functionField_integralComponent {X Y : Scheme.{u}} (p : X ⟶ Y)
     letI := isIntegral_integralComponentAt (p.base x)
     letI : Algebra (integralComponentAt (p.base x)).subscheme.functionField
         (integralComponentAt x).subscheme.functionField :=
-      (dominantFunctionFieldMap (integralComponentMap p x)).toAlgebra
+      (AlgebraicGeometry.dominantFunctionFieldMap (integralComponentMap p x)).toAlgebra
     Module.finrank (integralComponentAt (p.base x)).subscheme.functionField
         (integralComponentAt x).subscheme.functionField = p.residueDegree x := by
   have := isIntegral_integralComponentAt x
@@ -291,7 +291,7 @@ theorem pushforwardWeight_eq_finrank_functionField (C : ChowSituation.{u}) {X Y 
     letI := isIntegral_integralComponentAt (p.base x)
     letI : Algebra (integralComponentAt (p.base x)).subscheme.functionField
         (integralComponentAt x).subscheme.functionField :=
-      (dominantFunctionFieldMap (integralComponentMap p x)).toAlgebra
+      (AlgebraicGeometry.dominantFunctionFieldMap (integralComponentMap p x)).toAlgebra
     pushforwardWeight C sX sY p x =
       (Module.finrank (integralComponentAt (p.base x)).subscheme.functionField
         (integralComponentAt x).subscheme.functionField : ℤ) := by
@@ -299,7 +299,7 @@ theorem pushforwardWeight_eq_finrank_functionField (C : ChowSituation.{u}) {X Y 
   have := isIntegral_integralComponentAt (p.base x)
   let _ : Algebra (integralComponentAt (p.base x)).subscheme.functionField
       (integralComponentAt x).subscheme.functionField :=
-    (dominantFunctionFieldMap (integralComponentMap p x)).toAlgebra
+    (AlgebraicGeometry.dominantFunctionFieldMap (integralComponentMap p x)).toAlgebra
   rw [show (Module.finrank (integralComponentAt (p.base x)).subscheme.functionField
       (integralComponentAt x).subscheme.functionField : ℤ) = (p.residueDegree x : ℤ) from
     congrArg _ (finrank_functionField_integralComponent p x)]

@@ -109,20 +109,20 @@ section FppfCovering
 variable {S : Scheme.{u}} {I : Type v} {T : I → Scheme.{u}}
 
 /-- Every member of an fppf covering is flat. -/
-theorem flat_of_mem_fppfPrecoverage (g : ∀ i, T i ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.flat_of_mem_fppfPrecoverage (g : ∀ i, T i ⟶ S)
     (hg : Presieve.ofArrows T g ∈ Scheme.fppfPrecoverage S) (i : I) : Flat (g i) := by
   rw [Scheme.fppfPrecoverage_eq_inf] at hg
   exact ((Scheme.ofArrows_mem_precoverage_iff (P := @Flat)).mp hg.1).2 i
 
 /-- Every member of an fppf covering is locally of finite presentation. -/
-theorem locallyOfFinitePresentation_of_mem_fppfPrecoverage (g : ∀ i, T i ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.locallyOfFinitePresentation_of_mem_fppfPrecoverage (g : ∀ i, T i ⟶ S)
     (hg : Presieve.ofArrows T g ∈ Scheme.fppfPrecoverage S) (i : I) :
     LocallyOfFinitePresentation (g i) := by
   rw [Scheme.fppfPrecoverage_eq_inf] at hg
   exact ((Scheme.ofArrows_mem_precoverage_iff (P := @LocallyOfFinitePresentation)).mp hg.2).2 i
 
 /-- An fppf covering is jointly surjective. -/
-theorem exists_mem_range_of_mem_fppfPrecoverage (g : ∀ i, T i ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.exists_mem_range_of_mem_fppfPrecoverage (g : ∀ i, T i ⟶ S)
     (hg : Presieve.ofArrows T g ∈ Scheme.fppfPrecoverage S) (s : S) :
     ∃ i, s ∈ Set.range (g i) := by
   rw [Scheme.fppfPrecoverage_eq_inf] at hg
@@ -130,11 +130,11 @@ theorem exists_mem_range_of_mem_fppfPrecoverage (g : ∀ i, T i ⟶ S)
 
 /-- A member of an fppf covering of a locally Noetherian scheme is locally Noetherian, being
 locally of finite type over it. -/
-theorem isLocallyNoetherian_of_mem_fppfPrecoverage [IsLocallyNoetherian S] (g : ∀ i, T i ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.isLocallyNoetherian_of_mem_fppfPrecoverage [IsLocallyNoetherian S] (g : ∀ i, T i ⟶ S)
     (hg : Presieve.ofArrows T g ∈ Scheme.fppfPrecoverage S) (i : I) :
     IsLocallyNoetherian (T i) :=
   let : LocallyOfFinitePresentation (g i) :=
-    locallyOfFinitePresentation_of_mem_fppfPrecoverage g hg i
+    Stacks.AlgebraicGeometry.locallyOfFinitePresentation_of_mem_fppfPrecoverage g hg i
   LocallyOfFiniteType.isLocallyNoetherian (g i)
 
 end FppfCovering
@@ -148,7 +148,7 @@ namespace Stacks.Chow
 /-- The local dimension of a fibre at any of its points is bounded by the relative dimension of
 the morphism, which is read at the corresponding point of the source. -/
 private theorem topologicalKrullDimAt_fiber_le {Y S : Scheme.{u}} (h : Y ⟶ S)
-    [LocallyOfFiniteType h] {d : ℕ} (hh : RelativeDimensionLE h d) {y : Y} {s : S}
+    [LocallyOfFiniteType h] {d : ℕ} (hh : AlgebraicGeometry.RelativeDimensionLE h d) {y : Y} {s : S}
     (hys : h y = s) (z : h.fiber s) (hz : y = h.fiberι s z) :
     topologicalKrullDimAt (h.fiber s) z ≤ (d : WithBot ℕ∞) := by
   subst hys
@@ -157,16 +157,16 @@ private theorem topologicalKrullDimAt_fiber_le {Y S : Scheme.{u}} (h : Y ⟶ S)
     apply Subtype.ext
     change h.fiberι (h y) (h.asFiber y) = h.fiberι (h y) z
     simpa only [h.fiberι_asFiber] using hz
-  simpa only [relativeDimensionLEAt_iff, hpoint] using hh y
+  simpa only [AlgebraicGeometry.relativeDimensionLEAt_iff, hpoint] using hh y
 
 /-- A morphism of relative dimension at most `d` has fibres of dimension at most `d`, the
 dimension of a space being the supremum of its local dimensions. -/
 private theorem topologicalKrullDim_fiber_le {Y S : Scheme.{u}} (h : Y ⟶ S)
-    [LocallyOfFiniteType h] {d : ℕ} (hh : RelativeDimensionLE h d) (s : S) :
+    [LocallyOfFiniteType h] {d : ℕ} (hh : AlgebraicGeometry.RelativeDimensionLE h d) (s : S) :
     topologicalKrullDim (h.fiber s) ≤ (d : WithBot ℕ∞) := by
-  rw [topologicalKrullDim_eq_iSup_localKrullDim]
+  rw [TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
   refine iSup_le fun z => ?_
-  rw [← topologicalKrullDimAt_eq_localKrullDim]
+  rw [← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim]
   exact topologicalKrullDimAt_fiber_le h hh
     (Set.mem_singleton_iff.mp (h.fiberHomeo s z).property) z rfl
 
@@ -184,7 +184,7 @@ private def fiberSupportHomeo {X S : Scheme.{u}} (f : X ⟶ S) (W : X.IdealSheaf
 of `X/S` has dimension at most `d`. -/
 private theorem topologicalKrullDim_comap_support_le {X S : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] {d : ℕ} (W : X.IdealSheafData)
-    (hW : RelativeDimensionLE (W.subschemeι ≫ f) d) (s : S) :
+    (hW : AlgebraicGeometry.RelativeDimensionLE (W.subschemeι ≫ f) d) (s : S) :
     topologicalKrullDim (W.comap (f.fiberι s)).support ≤ (d : WithBot ℕ∞) :=
   calc topologicalKrullDim (W.comap (f.fiberι s)).support
       = topologicalKrullDim ((W.subschemeι ≫ f).fiber s) :=
@@ -197,10 +197,10 @@ bounded by the dimension of the corresponding fibre of the larger one. -/
 private theorem relativeDimensionLE_of_support_subset {X S : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] {d : ℕ} (A B : X.IdealSheafData)
     (hAB : (A.support : Set X) ⊆ (B.support : Set X))
-    (hB : RelativeDimensionLE (B.subschemeι ≫ f) d) :
-    RelativeDimensionLE (A.subschemeι ≫ f) d := by
+    (hB : AlgebraicGeometry.RelativeDimensionLE (B.subschemeι ≫ f) d) :
+    AlgebraicGeometry.RelativeDimensionLE (A.subschemeι ≫ f) d := by
   intro x
-  rw [relativeDimensionLEAt_iff]
+  rw [AlgebraicGeometry.relativeDimensionLEAt_iff]
   set s := f (A.subschemeι x) with hs
   set JA := A.comap (f.fiberι s) with hJA
   set JB := B.comap (f.fiberι s) with hJB
@@ -257,9 +257,9 @@ private theorem isPullback_comap_subschemeι_comp {X S T : Scheme.{u}} (f : X �
 change along any morphism of the base. -/
 private theorem relativeDimensionLE_comap_subschemeι {X S T : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] (gg : T ⟶ S) {d : ℕ} (W : X.IdealSheafData)
-    (hW : RelativeDimensionLE (W.subschemeι ≫ f) d) :
-    RelativeDimensionLE ((W.comap (pullback.fst f gg)).subschemeι ≫ pullback.snd f gg) d :=
-  RelativeDimensionLE.of_isPullback (isPullback_comap_subschemeι_comp f gg W) hW
+    (hW : AlgebraicGeometry.RelativeDimensionLE (W.subschemeι ≫ f) d) :
+    AlgebraicGeometry.RelativeDimensionLE ((W.comap (pullback.fst f gg)).subschemeι ≫ pullback.snd f gg) d :=
+  AlgebraicGeometry.RelativeDimensionLE.of_isPullback (isPullback_comap_subschemeι_comp f gg W) hW
 
 /-- The map of closed subschemes induced by a morphism `p`, followed by the closed immersion of
 `W` and a morphism `f`, is the closed immersion of the pullback followed by `p ≫ f`. -/
@@ -316,11 +316,11 @@ private theorem exists_idealSheafData_of_jointlySurjective {X S : Scheme.{u}} (f
     [LocallyOfFiniteType f] (r : ℕ) (E : Set X) {I : Type v} {T : I → Scheme.{u}}
     (g : ∀ i, T i ⟶ S) [∀ i, Flat (g i)] [∀ i, LocallyOfFinitePresentation (g i)]
     (hsurj : ∀ x : X, ∃ i, x ∈ Set.range (pullback.fst f (g i)))
-    (h : ∀ i, ∃ V : (pullback f (g i)).IdealSheafData,
-      pullback.fst f (g i) ⁻¹' E ⊆ (V.support : Set ↥(pullback f (g i))) ∧
-        RelativeDimensionLE (V.subschemeι ≫ pullback.snd f (g i)) r) :
+    (h : ∀ i, ∃ V : (Limits.pullback f (g i)).IdealSheafData,
+      pullback.fst f (g i) ⁻¹' E ⊆ (V.support : Set ↥(Limits.pullback f (g i))) ∧
+        AlgebraicGeometry.RelativeDimensionLE (V.subschemeι ≫ pullback.snd f (g i)) r) :
     ∃ W : X.IdealSheafData, E ⊆ (W.support : Set X) ∧
-      RelativeDimensionLE (W.subschemeι ≫ f) r := by
+      AlgebraicGeometry.RelativeDimensionLE (W.subschemeι ≫ f) r := by
   choose V hVsupp hVdim using h
   obtain ⟨W, hWE, hWV⟩ := exists_idealSheafData_comap_support_subset E
     (fun i => pullback.fst f (g i)) (fun i => (pullback.fst f (g i)).isOpenMap) V hVsupp
@@ -329,12 +329,12 @@ private theorem exists_idealSheafData_of_jointlySurjective {X S : Scheme.{u}} (f
   obtain ⟨z, hqz⟩ := exists_subschemeMap_eq (pullback.fst f (g i)) W w y hiy
   have hdim := relativeDimensionLE_of_support_subset (pullback.snd f (g i)) _ (V i) (hWV i)
     (hVdim i)
-  rw [relativeDimensionLEAt_iff]
-  have hdimEq := topologicalKrullDimAt_fiber_eq_of_isPullback
+  rw [AlgebraicGeometry.relativeDimensionLEAt_iff]
+  have hdimEq := AlgebraicGeometry.topologicalKrullDimAt_fiber_eq_of_isPullback
     (isPullback_comap_subschemeι_comp f (g i) W) z
   rw [hqz] at hdimEq
   have hbound := hdim z
-  rw [relativeDimensionLEAt_iff, hdimEq] at hbound
+  rw [AlgebraicGeometry.relativeDimensionLEAt_iff, hdimEq] at hbound
   exact hbound
 
 /-- A subset of the source is contained in a closed subscheme of relative dimension at most `r`
@@ -342,20 +342,20 @@ over the base as soon as its preimage in each member of an fppf covering of the 
 theorem exists_idealSheafData_of_fppfCovering {X S : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] (r : ℕ) (E : Set X) {I : Type v} {T : I → Scheme.{u}}
     (g : ∀ i, T i ⟶ S) (hg : Presieve.ofArrows T g ∈ Scheme.fppfPrecoverage S)
-    (h : ∀ i, ∃ V : (pullback f (g i)).IdealSheafData,
-      pullback.fst f (g i) ⁻¹' E ⊆ (V.support : Set ↥(pullback f (g i))) ∧
-        RelativeDimensionLE (V.subschemeι ≫ pullback.snd f (g i)) r) :
+    (h : ∀ i, ∃ V : (Limits.pullback f (g i)).IdealSheafData,
+      pullback.fst f (g i) ⁻¹' E ⊆ (V.support : Set ↥(Limits.pullback f (g i))) ∧
+        AlgebraicGeometry.RelativeDimensionLE (V.subschemeι ≫ pullback.snd f (g i)) r) :
     ∃ W : X.IdealSheafData, E ⊆ (W.support : Set X) ∧
-      RelativeDimensionLE (W.subschemeι ≫ f) r := by
-  have : ∀ i, Flat (g i) := flat_of_mem_fppfPrecoverage g hg
+      AlgebraicGeometry.RelativeDimensionLE (W.subschemeι ≫ f) r := by
+  have : ∀ i, Flat (g i) := AlgebraicGeometry.flat_of_mem_fppfPrecoverage g hg
   have : ∀ i, LocallyOfFinitePresentation (g i) :=
-    locallyOfFinitePresentation_of_mem_fppfPrecoverage g hg
-  have hX : Presieve.ofArrows (fun i => pullback f (g i)) (fun i => pullback.fst f (g i))
+    AlgebraicGeometry.locallyOfFinitePresentation_of_mem_fppfPrecoverage g hg
+  have hX : Presieve.ofArrows (fun i => Limits.pullback f (g i)) (fun i => pullback.fst f (g i))
       ∈ Scheme.fppfPrecoverage X :=
     Precoverage.mem_coverings_of_isPullback g hg f (fun i => pullback.fst f (g i))
       (fun i => pullback.snd f (g i)) fun i => IsPullback.of_hasPullback f (g i)
   exact exists_idealSheafData_of_jointlySurjective f r E g
-    (exists_mem_range_of_mem_fppfPrecoverage _ hX) h
+    (AlgebraicGeometry.exists_mem_range_of_mem_fppfPrecoverage _ hX) h
 
 /-- The support form of Tag 0H5M: for an fppf covering `{g i : T i ⟶ S}` of the base, a family
 of `r`-cycles on the fibres of `f : X ⟶ S` is equidimensional exactly when each family on the
@@ -372,11 +372,11 @@ theorem isEquidimensional_iff_forall_of_fppfCovering {X S : Scheme.{u}} (f : X �
     (hβ : ∀ i, supportOfFamily (pullback.snd f (g i)) (β i) =
       pullback.fst f (g i) ⁻¹' supportOfFamily f α) :
     letI (i : I) : IsLocallyNoetherian (T i) :=
-      isLocallyNoetherian_of_mem_fppfPrecoverage g hg i
+      AlgebraicGeometry.isLocallyNoetherian_of_mem_fppfPrecoverage g hg i
     (IsEquidimensional f r α ↔
       ∀ i, IsEquidimensional (pullback.snd f (g i)) r (β i)) := by
   have (i : I) : IsLocallyNoetherian (T i) :=
-    isLocallyNoetherian_of_mem_fppfPrecoverage g hg i
+    AlgebraicGeometry.isLocallyNoetherian_of_mem_fppfPrecoverage g hg i
   constructor
   · rintro ⟨W, hsupp, hdim⟩ i
     refine ⟨W.comap (pullback.fst f (g i)), ?_, ?_⟩
@@ -397,7 +397,7 @@ theorem isEquidimensional_iff_forall_baseChangeFamily {X S : Scheme.{u}} (f : X 
     {I : Type v} {T : I → Scheme.{u}} (g : ∀ i, T i ⟶ S)
     (hg : Presieve.ofArrows T g ∈ Scheme.fppfPrecoverage S) :
     letI (i : I) : IsLocallyNoetherian (T i) :=
-      isLocallyNoetherian_of_mem_fppfPrecoverage g hg i
+      AlgebraicGeometry.isLocallyNoetherian_of_mem_fppfPrecoverage g hg i
     (IsEquidimensional f r α ↔
       ∀ i, IsEquidimensional (pullback.snd f (g i)) r (baseChangeFamily f (g i) r α)) :=
   isEquidimensional_iff_forall_of_fppfCovering f r α g hg
@@ -411,7 +411,7 @@ point has local dimension exactly `e`: the fibre is equidimensional of dimension
 scheme locally of finite type over a field has local dimension equal to its dimension at each
 of its points. -/
 private theorem topologicalKrullDimAt_fiber_apply_eq_of_relativeDimension {Y Z : Scheme.{u}}
-    (g : Y ⟶ Z) [LocallyOfFiniteType g] {e : ℕ} (hg : RelativeDimension g e) (y : Y) :
+    (g : Y ⟶ Z) [LocallyOfFiniteType g] {e : ℕ} (hg : AlgebraicGeometry.RelativeDimension g e) (y : Y) :
     topologicalKrullDimAt (g.fiber (g y)) (g.asFiber y) = (e : WithBot ℕ∞) := by
   have hFT : LocallyOfFiniteType (g.fiberToSpecResidueField (g y)) := by
     change LocallyOfFiniteType (pullback.snd g (Z.fromSpecResidueField (g y)))
@@ -422,14 +422,14 @@ private theorem topologicalKrullDimAt_fiber_apply_eq_of_relativeDimension {Y Z :
 
 /-- A morphism of relative dimension `e` has relative dimension at most `e`. -/
 private theorem relativeDimensionLE_of_relativeDimension {Y Z : Scheme.{u}} (g : Y ⟶ Z)
-    [LocallyOfFiniteType g] {e : ℕ} (hg : RelativeDimension g e) : RelativeDimensionLE g e :=
+    [LocallyOfFiniteType g] {e : ℕ} (hg : AlgebraicGeometry.RelativeDimension g e) : AlgebraicGeometry.RelativeDimensionLE g e :=
   fun y => (topologicalKrullDimAt_fiber_apply_eq_of_relativeDimension g hg y).le
 
 /-- A relative-dimension bound depends only on the morphism and on the bound, so it transports
 along an equality of morphisms and an equality of bounds. -/
 private theorem relativeDimensionLE_of_eq {Y Z : Scheme.{u}} {g k : Y ⟶ Z}
     [LocallyOfFiniteType g] [LocallyOfFiniteType k] {d d' : ℕ} (hgk : g = k) (hdd : d = d')
-    (hg : RelativeDimensionLE g d) : RelativeDimensionLE k d' := by
+    (hg : AlgebraicGeometry.RelativeDimensionLE g d) : AlgebraicGeometry.RelativeDimensionLE k d' := by
   subst hgk
   subst hdd
   exact hg
@@ -438,14 +438,14 @@ private theorem relativeDimensionLE_of_eq {Y Z : Scheme.{u}} {g k : Y ⟶ Z}
 `r + e` for its pullback along a morphism `j` of relative dimension at most `e`. -/
 private theorem relativeDimensionLE_comap_subschemeι_comp {X Y S : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] (j : Y ⟶ X) [LocallyOfFiniteType j] {r e : ℕ} (W : X.IdealSheafData)
-    (hj : RelativeDimensionLE j e) (hW : RelativeDimensionLE (W.subschemeι ≫ f) r) :
-    RelativeDimensionLE ((W.comap j).subschemeι ≫ j ≫ f) (r + e) := by
+    (hj : AlgebraicGeometry.RelativeDimensionLE j e) (hW : AlgebraicGeometry.RelativeDimensionLE (W.subschemeι ≫ f) r) :
+    AlgebraicGeometry.RelativeDimensionLE ((W.comap j).subschemeι ≫ j ≫ f) (r + e) := by
   have hqft : LocallyOfFiniteType ((W.comap j).subschemeMap W j (W.le_map_comap j)) :=
     MorphismProperty.of_isPullback (isPullback_comap_subschemeι j W)
       (P := @LocallyOfFiniteType) inferInstance
   exact relativeDimensionLE_of_eq (subschemeMap_comp_subschemeι_comp j W f).symm (Nat.add_comm e r)
-    (RelativeDimensionLE.comp _ (W.subschemeι ≫ f)
-      (RelativeDimensionLE.of_isPullback (isPullback_comap_subschemeι j W) hj) hW)
+    (AlgebraicGeometry.RelativeDimensionLE.comp _ (W.subschemeι ≫ f)
+      (AlgebraicGeometry.RelativeDimensionLE.of_isPullback (isPullback_comap_subschemeι j W) hj) hW)
 
 /-- Subtracting the relative dimension of a flat factor: if `g` is flat of relative dimension
 exactly `e` and the composition `g ≫ k` has relative dimension at most `r + e`, then `k` has
@@ -454,10 +454,10 @@ fibre of `g ≫ k` is the sum of those of the fibres of `g` and of `k` because `
 the summand contributed by `g` is `e`, which may be cancelled. -/
 private theorem relativeDimensionLEAt_of_flat_relativeDimension {Y Z T : Scheme.{u}} (g : Y ⟶ Z)
     (k : Z ⟶ T) [LocallyOfFiniteType g] [LocallyOfFiniteType k] [Flat g] (r e : ℕ)
-    (hg : RelativeDimension g e) (hcomp : RelativeDimensionLE (g ≫ k) (r + e)) (y : Y) :
-    RelativeDimensionLEAt k r (g y) := by
-  rw [relativeDimensionLEAt_iff]
-  have hlocal := topologicalKrullDimAt_fiber_comp_eq_add_of_isFlatAt g k y (Flat.stalkMap g y)
+    (hg : AlgebraicGeometry.RelativeDimension g e) (hcomp : AlgebraicGeometry.RelativeDimensionLE (g ≫ k) (r + e)) (y : Y) :
+    AlgebraicGeometry.RelativeDimensionLEAt k r (g y) := by
+  rw [AlgebraicGeometry.relativeDimensionLEAt_iff]
+  have hlocal := AlgebraicGeometry.topologicalKrullDimAt_fiber_comp_eq_add_of_isFlatAt g k y (Flat.stalkMap g y)
   rw [topologicalKrullDimAt_fiber_apply_eq_of_relativeDimension g hg y] at hlocal
   have hbot : (e : WithBot ℕ∞) ≠ ⊥ := by simp
   have htop : (e : WithBot ℕ∞) ≠ ⊤ := fun he =>
@@ -479,7 +479,7 @@ theorem isEquidimensional_iff_forall_of_jointlySurjective_flat {X S : Scheme.{u}
     [LocallyOfFiniteType f] [IsLocallyNoetherian S] (r e : ℕ) (α : FamilyOfCycles f r)
     {I : Type v} {Xi : I → Scheme.{u}} (fi : ∀ i, Xi i ⟶ X)
     [∀ i, LocallyOfFiniteType (fi i)] [∀ i, Flat (fi i)]
-    (hdim : ∀ i, RelativeDimension (fi i) e)
+    (hdim : ∀ i, AlgebraicGeometry.RelativeDimension (fi i) e)
     (hsurj : ∀ x : X, ∃ i, x ∈ Set.range (fi i))
     (β : ∀ i, FamilyOfCycles (fi i ≫ f) (r + e))
     (hβ : ∀ i, supportOfFamily (fi i ≫ f) (β i) = fi i ⁻¹' supportOfFamily f α) :
@@ -511,7 +511,7 @@ theorem isEquidimensional_iff_forall_of_jointlySurjective_flat {X S : Scheme.{u}
       (relativeDimensionLE_of_support_subset (fi i ≫ f) _ (V i) (hWV i) (hVdim i))
     rw [← hqz]
     exact relativeDimensionLEAt_of_flat_relativeDimension _ (W.subschemeι ≫ f) r e
-      (RelativeDimension.of_isPullback hpull (hdim i)) hcomp z
+      (AlgebraicGeometry.RelativeDimension.of_isPullback hpull (hdim i)) hcomp z
 
 /-- **Stacks Project, Tag 0H5N.** Equidimensionality of a family of `r`-cycles on the fibres of
 `f : X ⟶ S` can be checked after a jointly surjective family `{fi i : Xi i ⟶ X}` of flat
@@ -523,7 +523,7 @@ theorem isEquidimensional_iff_forall_flatPullbackFamily {X S : Scheme.{u}} (f : 
     [LocallyOfFiniteType f] [IsLocallyNoetherian S] (r e : ℕ) (α : FamilyOfCycles f r)
     {I : Type v} {Xi : I → Scheme.{u}} (fi : ∀ i, Xi i ⟶ X)
     [∀ i, LocallyOfFiniteType (fi i)] [∀ i, Flat (fi i)]
-    (hdim : ∀ i, RelativeDimension (fi i) e)
+    (hdim : ∀ i, AlgebraicGeometry.RelativeDimension (fi i) e)
     (hsurj : ∀ x : X, ∃ i, x ∈ Set.range (fi i)) :
     IsEquidimensional f r α ↔
       ∀ i, IsEquidimensional (fi i ≫ f) (r + e)
@@ -553,7 +553,7 @@ its support: the coefficient of the pullback at a point is a multiple of the coe
 cycle at the image point, and the inverse image of the support is closed. -/
 private theorem tsupport_fiberCycleFlatPullback_subset {X S U : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] (fU : U ⟶ S) [LocallyOfFiniteType fU] (j : U ⟶ X)
-    [LocallyOfFiniteType j] [Flat j] (h : j ≫ f = fU) (e : ℕ) (he : RelativeDimension j e)
+    [LocallyOfFiniteType j] [Flat j] (h : j ≫ f = fU) (e : ℕ) (he : AlgebraicGeometry.RelativeDimension j e)
     (s : S) (r : ℕ) (c : FiberCycleGroup f s r) :
     tsupport (fiberCycleFlatPullback f fU j h e he s r c : AlgebraicCycle (fU.fiber s) ℤ) ⊆
       fiberRestrict f fU j h s ⁻¹' tsupport (c : AlgebraicCycle (f.fiber s) ℤ) := by
@@ -568,7 +568,7 @@ image of the support of the family: a point of the former lies in the support of
 the member over its image in the base, hence over a point of the support of that member. -/
 private theorem supportOfFamily_flatPullbackFamily_subset {X S U : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] (fU : U ⟶ S) [LocallyOfFiniteType fU] (j : U ⟶ X)
-    [LocallyOfFiniteType j] [Flat j] (h : j ≫ f = fU) (e : ℕ) (he : RelativeDimension j e)
+    [LocallyOfFiniteType j] [Flat j] (h : j ≫ f = fU) (e : ℕ) (he : AlgebraicGeometry.RelativeDimension j e)
     (r : ℕ) (α : FamilyOfCycles f r) :
     supportOfFamily fU (flatPullbackFamily f fU j h e he r α) ⊆ j ⁻¹' supportOfFamily f α := by
   intro y hy
@@ -590,7 +590,7 @@ family bounds the support of the pullback, and its relative dimension over `S` i
 theorem isEquidimensional_flatPullbackFamily {X S U : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] [IsLocallyNoetherian S] (fU : U ⟶ S) [LocallyOfFiniteType fU]
     (j : U ⟶ X) [LocallyOfFiniteType j] [Flat j] (h : j ≫ f = fU) (e : ℕ)
-    (he : RelativeDimension j e) (r : ℕ) (α : FamilyOfCycles f r)
+    (he : AlgebraicGeometry.RelativeDimension j e) (r : ℕ) (α : FamilyOfCycles f r)
     (hα : IsEquidimensional f r α) :
     IsEquidimensional fU (r + e) (flatPullbackFamily f fU j h e he r α) := by
   obtain ⟨W, hsupp, hdimW⟩ := hα

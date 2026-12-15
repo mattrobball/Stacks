@@ -31,15 +31,16 @@ object is the restriction of an object of the stack over `Spec R`, which presupp
 * [Stacks Project, Tag 07X4](https://stacks.math.columbia.edu/tag/07X4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Cardinal IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.Cardinal IsLocalRing
 
 universe u v w
 
 namespace Deformation.Artin
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}}
 
 /-- A complete local base all of whose infinitesimal thickenings belong to the site has its
 spectrum in the site: the ring embeds into the product of its truncations, and a countable
@@ -47,11 +48,11 @@ product of objects of `Sch_κ` is bounded by **Stacks 000J (3), (4)**. -/
 theorem FormalBase.contains_spec_of_contains_truncation (A : FormalBase S)
     (h : ∀ n, B.Contains (A.truncation n)) : B.Contains (Spec (.of A.R)) := by
   let F : ULift.{u} ℕ → Scheme.{u} := fun n => A.truncation n.down
-  refine Scheme.size_lt_of_le_stacksBound_iSup B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
+  refine AlgebraicGeometry.Scheme.size_lt_of_le_stacksBound_iSup B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
     B.aleph0_lt_cutoff_cof (by simp) F (fun n => h n.down) ?_
-  set s : Cardinal.{u} := ⨆ n, (F n).size
+  set s : Cardinal.{u} := ⨆ n, (AlgebraicGeometry.Scheme.size (F n))
   have hs : ∀ n : ULift.{u} ℕ, max ℵ₀ #(A.R ⧸ maximalIdeal A.R ^ (n.down + 1)) ≤ s := fun n =>
-    (Scheme.size_Spec (.of (A.R ⧸ maximalIdeal A.R ^ (n.down + 1)))).ge.trans
+    (AlgebraicGeometry.Scheme.size_Spec (.of (A.R ⧸ maximalIdeal A.R ^ (n.down + 1)))).ge.trans
       (le_ciSup Cardinal.bddAbove_of_small n)
   have hℵ : ℵ₀ ≤ s := (le_max_left _ _).trans (hs ⟨0⟩)
   have hinj : Function.Injective fun (r : A.R) (n : ULift.{u} ℕ) =>
@@ -72,7 +73,7 @@ theorem FormalBase.contains_spec_of_contains_truncation (A : FormalBase S)
       _ ≤ Cardinal.prod fun _ : ULift.{u} ℕ => s :=
           Cardinal.prod_le_prod _ _ fun n => (le_max_right _ _).trans (hs n)
       _ = s ^ ℵ₀ := by rw [Cardinal.prod_const', Cardinal.mk_uLift, Cardinal.mk_nat, lift_aleph0]
-  rw [Scheme.size_Spec]
+  rw [AlgebraicGeometry.Scheme.size_Spec]
   exact le_max_of_le_left <|
     max_le (hℵ.trans (Cardinal.self_le_power _ Cardinal.one_le_aleph0)) hcard
 
@@ -80,10 +81,11 @@ theorem FormalBase.contains_spec_of_contains_truncation (A : FormalBase S)
 `ξ = (R, ξ_n, f_n)` (**Stacks 07X4**) over the big fppf site of `S`, the spectrum `Spec R` is an
 object of the site, although only its infinitesimal thickenings are recorded as such. -/
 theorem FormalObject.contains_spec_base {hS : B.Contains S} {F : Type v} [Category.{w} F]
-    {p : F ⥤ BigFppfOver B S hS} (ξ : FormalObject B S hS p) :
+    {p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS} (ξ : FormalObject B S hS p) :
     B.Contains (Spec (.of ξ.base.R)) :=
   ξ.base.contains_spec_of_contains_truncation ξ.contains
 
 end Deformation.Artin
 
 end
+end Stacks

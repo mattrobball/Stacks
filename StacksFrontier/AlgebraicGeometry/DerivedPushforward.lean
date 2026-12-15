@@ -97,21 +97,23 @@ yet, and is what the invertibility statement is waiting on.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Functor Opposite
 open Stacks.Cohomology.Localization (derivedUnit_isIsoOnKInjective natTrans_isIso_of_kInjectives)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Sections over an open, and over the inverse image of an open -/
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens)
 
 /-- **Sections over the inverse image of an open.** Sections over `f⁻¹ V` of a sheaf of
 `𝒪_X`-modules, regarded as a module over `Γ(V, 𝒪_Y)` by restriction of scalars along
@@ -128,25 +130,25 @@ instance sectionsOnPreimage_additive : (sectionsOnPreimage f V).Additive where
 
 /-- Sections over `U ⊆ X` read on the homotopy category of cochain complexes of `𝒪_X`-modules,
 with values in `D(Γ(U, 𝒪_X))`. Its right derived functor is `derivedSectionsOn`. -/
-abbrev homotopySectionsOn (X : Scheme.{u}) (U : X.Opens) :
+abbrev homotopySectionsOn (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens) :
     HomotopyCategory X.Modules (ComplexShape.up ℤ) ⥤ DerivedCategory (ModuleCat.{u} Γ(X, U)) :=
   (sectionsOn X U).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh
 
 /-- Sections over `U` on the homotopy category admit a right derived functor with respect to
 quasi-isomorphisms. -/
-instance homotopySectionsOn_hasRightDerivedFunctor (X : Scheme.{u}) (U : X.Opens) :
+instance homotopySectionsOn_hasRightDerivedFunctor (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens) :
     (homotopySectionsOn X U).HasRightDerivedFunctor
       (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ)) :=
   Scheme.Modules.hasRightDerivedFunctor X _
 
 /-- **Unbounded derived sections over an open** `RΓ(U, -) : D(𝒪_X) ⥤ D(Γ(U, 𝒪_X))`. -/
-abbrev derivedSectionsOn (X : Scheme.{u}) (U : X.Opens) :
+abbrev derivedSectionsOn (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens) :
     DerivedCategory X.Modules ⥤ DerivedCategory (ModuleCat.{u} Γ(X, U)) :=
   (homotopySectionsOn X U).totalRightDerived DerivedCategory.Qh
     (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ))
 
 /-- The canonical comparison from termwise sections over `U` to their right derived functor. -/
-abbrev derivedSectionsOnUnit (X : Scheme.{u}) (U : X.Opens) :
+abbrev derivedSectionsOnUnit (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens) :
     homotopySectionsOn X U ⟶ DerivedCategory.Qh ⋙ derivedSectionsOn X U :=
   (homotopySectionsOn X U).totalRightDerivedUnit DerivedCategory.Qh
     (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ))
@@ -192,7 +194,7 @@ abbrev derivedPushforwardUnit :
 `Γ(V, f_* ℱ) = Γ(f⁻¹ V, ℱ)` of `Γ(V, 𝒪_Y)`-modules, which holds on the nose: it is the identity
 natural transformation. -/
 def pushforwardSectionsOnIso :
-    Scheme.Modules.pushforward f ⋙ sectionsOn Y V ≅ sectionsOnPreimage f V :=
+    AlgebraicGeometry.Scheme.Modules.pushforward f ⋙ sectionsOn Y V ≅ sectionsOnPreimage f V :=
   Iso.refl _
 
 /-- The canonical transformation from termwise sections over `f⁻¹ V` to the composite of the
@@ -205,7 +207,7 @@ def lerayUnit :
       (Functor.mapHomotopyCategoryCompIso (pushforwardSectionsOnIso f V)
         (ComplexShape.up ℤ)).inv DerivedCategory.Qh ≫
     Functor.whiskerLeft
-      ((Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ))
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ))
       (derivedSectionsOnUnit Y V) ≫
     Functor.whiskerRight (derivedPushforwardUnit f) (derivedSectionsOn Y V)
 
@@ -248,7 +250,7 @@ theorem isIso_lerayUnit_app_iff (I : CochainComplex X.Modules ℤ) [I.IsKInjecti
     IsIso ((lerayUnit f V).app
         ((HomotopyCategory.quotient X.Modules (ComplexShape.up ℤ)).obj I)) ↔
       IsIso ((derivedSectionsOnUnit Y V).app
-        (((Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ)).obj
+        (((AlgebraicGeometry.Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ)).obj
           ((HomotopyCategory.quotient X.Modules (ComplexShape.up ℤ)).obj I))) := by
   have hunit := derivedUnit_isIsoOnKInjective (Stacks.Duality.homotopyPushforward f)
     (Stacks.Duality.derivedPushforward f) (derivedPushforwardUnit f) I
@@ -270,7 +272,7 @@ theorem isIso_lerayComparison_iff :
     IsIso (lerayComparison f V) ↔
       ∀ (I : CochainComplex X.Modules ℤ) [I.IsKInjective],
         IsIso ((derivedSectionsOnUnit Y V).app
-          (((Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ)).obj
+          (((AlgebraicGeometry.Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ)).obj
             ((HomotopyCategory.quotient X.Modules (ComplexShape.up ℤ)).obj I))) := by
   have key : ∀ (I : CochainComplex X.Modules ℤ) [I.IsKInjective],
       IsIso ((lerayComparison f V).app (DerivedCategory.Qh.obj
@@ -300,14 +302,14 @@ complex. -/
 theorem isIso_lerayComparison_of_isKInjective_pushforward
     (h : ∀ I : CochainComplex X.Modules ℤ, I.IsKInjective →
       CochainComplex.IsKInjective
-        (((Scheme.Modules.pushforward f).mapHomologicalComplex (ComplexShape.up ℤ)).obj I)) :
+        (((AlgebraicGeometry.Scheme.Modules.pushforward f).mapHomologicalComplex (ComplexShape.up ℤ)).obj I)) :
     IsIso (lerayComparison f V) := by
   rw [isIso_lerayComparison_iff]
   intro I hI
   have := h I hI
   exact derivedUnit_isIsoOnKInjective (homotopySectionsOn Y V) (derivedSectionsOn Y V)
     (derivedSectionsOnUnit Y V)
-    (((Scheme.Modules.pushforward f).mapHomologicalComplex (ComplexShape.up ℤ)).obj I)
+    (((AlgebraicGeometry.Scheme.Modules.pushforward f).mapHomologicalComplex (ComplexShape.up ℤ)).obj I)
 
 /-- **Leray for a morphism with exact pullback, in particular a flat morphism.** If
 `f^* : Y.Modules ⥤ X.Modules` preserves finite limits — it always preserves finite colimits,
@@ -319,13 +321,14 @@ This is the adjoint criterion for K-injectivity [Stacks, Tag 08BJ] applied to
 of [Stacks, Tag 0D5W], which asserts the same with no hypothesis on `f` at all; the general
 case is not available here, pullback being a tensor product and hence inexact in general. -/
 theorem isIso_lerayComparison_of_preservesFiniteLimits_pullback
-    [Limits.PreservesFiniteLimits (Scheme.Modules.pullback f)] :
+    [Limits.PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pullback f)] :
     IsIso (lerayComparison f V) :=
   isIso_lerayComparison_of_isKInjective_pushforward f V fun I hI =>
     have := hI
     CochainComplex.isKInjective_mapHomologicalComplex_of_exact _ _
-      (Scheme.Modules.pullbackPushforwardAdjunction f) I
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f) I
 
 end AlgebraicGeometry
 
 end
+end Stacks

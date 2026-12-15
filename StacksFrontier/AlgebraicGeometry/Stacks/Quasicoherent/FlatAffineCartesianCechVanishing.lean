@@ -61,18 +61,20 @@ source does not distinguish.
 * [Stacks Project, Tag 03FJ](https://stacks.math.columbia.edu/tag/03FJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w m t
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.PresheafOfModules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
   (F : PresheafOfModules.{max u t} (ringStructureSheafCore B S hS p hp τ hτ).obj)
 
@@ -107,7 +109,7 @@ theorem cartesianRestrict_smul {z z' : 𝒳} (g : z' ⟶ z)
 
 section Slice
 
-variable (x : 𝒳) [IsAffine ((toScheme B S hS p).obj x)]
+variable (x : 𝒳) [AlgebraicGeometry.IsAffine ((toScheme B S hS p).obj x)]
 
 /-- The module structure on `F(x)` over the coordinate ring of the terminal object of the
 slice of schemes over the scheme below `x`, which is the spelling
@@ -278,17 +280,17 @@ has vanishing positive-degree Čech cohomology on the standard covering below,
 theorem isZero_cechCohomology_of_isCartesianOnFlatAffineArrows
     (F : PresheafOfModules.{max (u + 1) v w m} (ringStructureSheafCore B S hS p hp τ hτ).obj)
     (hF : IsCartesianOnFlatAffineArrows.{u, v, w, m} B S hS p hp τ hτ F)
-    {x : 𝒳} [IsAffine ((toScheme B S hS p).obj x)] (𝒰 : PreZeroHypercover.{u} x)
+    {x : 𝒳} [AlgebraicGeometry.IsAffine ((toScheme B S hS p).obj x)] (𝒰 : PreZeroHypercover.{u} x)
     [∀ (n : ℕ) (i : Fin (n + 1) → 𝒰.I₀), HasProduct (fun a ↦ Over.mk (𝒰.f (i a)))]
     (hstd : IsStandardCovering .fppf (fun i ↦ (toScheme B S hS p).obj (𝒰.X i))
       (fun i ↦ (toScheme B S hS p).map (𝒰.f i)))
     (n : ℕ) (hn : 0 < n) :
     IsZero (Stacks.CechSite.cechCohomology 𝒰 F.presheaf n) := by
   classical
-  have : MorphismProperty.RespectsIso @Flat := MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have : MorphismProperty.IsStableUnderComposition @IsAffineHom :=
+  have : MorphismProperty.RespectsIso @AlgebraicGeometry.Flat := MorphismProperty.IsStableUnderBaseChange.respectsIso
+  have : MorphismProperty.IsStableUnderComposition @AlgebraicGeometry.IsAffineHom :=
     ⟨fun _ _ _ _ ↦ inferInstance⟩
-  have : MorphismProperty.RespectsIso @IsAffineHom :=
+  have : MorphismProperty.RespectsIso @AlgebraicGeometry.IsAffineHom :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have : HasPullbacks 𝒳 := hasPullbacks_fibred B S hS p hp
   set Y := (toScheme B S hS p).obj x
@@ -322,16 +324,17 @@ theorem isZero_cechCohomology_of_isCartesianOnFlatAffineArrows
   refine Stacks.CechSite.isZero_cechCohomology_of_isoAtFibreProducts 𝒰
     (cartesianBaseChangeComparison.{u, v, w, max (u + 1) v w m} B S hS p hp τ hτ F x)
     (fun m i ↦ ?_) n hslice
-  have hflat := prop_toScheme_map_cechProduct_hom B S hS p hp @Flat 𝒰
+  have hflat := prop_toScheme_map_cechProduct_hom B S hS p hp @AlgebraicGeometry.Flat 𝒰
     (fun j ↦ (hstd.standard j).1) m i
-  have haff := prop_toScheme_map_cechProduct_hom B S hS p hp @IsAffineHom 𝒰
+  have haff := prop_toScheme_map_cechProduct_hom B S hS p hp @AlgebraicGeometry.IsAffineHom 𝒰
     (fun j ↦ by have := hstd.affine_source j; infer_instance) m i
-  have hZ : IsAffine ((toScheme B S hS p).obj (∏ᶜ (fun a ↦ Over.mk (𝒰.f (i a)))).left) :=
-    isAffine_of_isAffineHom ((toScheme B S hS p).map (∏ᶜ (fun a ↦ Over.mk (𝒰.f (i a)))).hom)
+  have hZ : AlgebraicGeometry.IsAffine ((toScheme B S hS p).obj (∏ᶜ (fun a ↦ Over.mk (𝒰.f (i a)))).left) :=
+    AlgebraicGeometry.isAffine_of_isAffineHom ((toScheme B S hS p).map (∏ᶜ (fun a ↦ Over.mk (𝒰.f (i a)))).hom)
   exact (ConcreteCategory.isIso_iff_bijective _).2
     (bijective_cartesianBaseChangeComparisonApp.{u, v, w, max (u + 1) v w m} B S hS p hp τ hτ F x _
-      (hF _ hflat hZ ‹IsAffine ((toScheme B S hS p).obj x)›))
+      (hF _ hflat hZ ‹AlgebraicGeometry.IsAffine ((toScheme B S hS p).obj x)›))
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

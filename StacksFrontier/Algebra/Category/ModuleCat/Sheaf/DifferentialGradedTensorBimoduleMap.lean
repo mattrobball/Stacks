@@ -50,11 +50,12 @@ surjective sheafification unit, as for the functoriality in the first variable.
 * [Stacks Project, Tag 0FRM](https://stacks.math.columbia.edu/tag/0FRM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe t m v u
 
@@ -66,13 +67,14 @@ attribute [local implicit_reducible] SheafOfModules.DifferentialGradedAlgebra.op
   SheafOfModules.LeftDifferentialGradedModule.opRight
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace RelativeTensor
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] {Osharp : Sheaf J CommRingCat.{t}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasSheafify J AddCommGrpCat.{m}]
-  {A : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp)}
+  {A : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 section MapLeft
 
@@ -220,7 +222,7 @@ namespace RelativeTensor
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] {Osharp : Sheaf J CommRingCat.{t}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasSheafify J AddCommGrpCat.{m}]
-  {A : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp)}
+  {A : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- **The interchange of the two factors is natural.** For a homomorphism `g : P ⟶ P'` of right
 differential graded `A.op`-modules, the map `g ⊗ 1 : P ⊗_{A.op} M ⟶ P' ⊗_{A.op} M` in the first
@@ -271,7 +273,7 @@ open Stacks
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] {Osharp : Sheaf J CommRingCat.{t}}
-  {A B : DifferentialGradedAlgebra.{t, max u v} (toRingCat J Osharp)}
+  {A B : DifferentialGradedAlgebra.{t, max u v} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   (M : DifferentialGradedModule.{t, max u v, max u v} A)
   {N N' : DifferentialGradedBimodule.{t, max u v, max u v} A B}
   [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
@@ -338,7 +340,7 @@ theorem gradedTensorMap_unit (ν : N ⟶ N') (m : ℤ) (X : Cᵒᵖ)
       PresheafOfModules.Hom.app
         (gradedTensorUnit (gP M) N'.toGradedBimodule.toLeftGradedModule m) X
         (PresheafOfModules.Hom.app (gradedTensorMapPre (gP M) (bMapLeft ν) m) X w) :=
-  PresheafOfModules.unit_naturality_apply (α := 𝟙 (toRingCat J Osharp).obj)
+  PresheafOfModules.unit_naturality_apply (α := 𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
     (φ := gradedTensorMapPre (gP M) (bMapLeft ν) m) X w
 
 /-- **The map in the second variable of `M ⊗_A N` commutes with the right action of `B`**. -/
@@ -352,7 +354,7 @@ theorem gradedTensorMap_smul (ν : N ⟶ N') (m i : ℤ) (X : Cᵒᵖ)
   have hsurj : PresheafOfModules.IsLocallySurjective J
       (gradedTensorUnit (gP M) N.toGradedBimodule.toLeftGradedModule m) :=
     PresheafOfModules.isLocallySurjective_sheafificationAdjunction_unit_app
-      (α := 𝟙 (toRingCat J Osharp).obj) _
+      (α := 𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) _
   refine Stacks.BilinearMap.app_eq_of_isLocallySurjective
     (gradedTensor (gP M) N'.toGradedBimodule.toLeftGradedModule (m + i)).isSheaf.isSeparated
     (gradedTensorUnit (gP M) N.toGradedBimodule.toLeftGradedModule m)
@@ -418,3 +420,4 @@ end RelativeTensor
 end SheafOfModules
 
 end
+end Stacks

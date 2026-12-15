@@ -57,6 +57,7 @@ The local Noetherian hypothesis on `S` is the one of the source; the proof does 
 * [Stacks Project, Tag 04EX](https://stacks.math.columbia.edu/tag/04EX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -64,33 +65,34 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 024R.** Let `f : X ⟶ S` be a morphism of schemes with `S` locally Noetherian and `f`
 locally of finite type. Then `f` is unramified if and only if it is formally unramified in the
 functorial sense: for every affine `S`-scheme `T` and every subscheme `T₀` of `T` defined by a
 square-zero ideal, the natural map `Hom_S(T, X) → Hom_S(T₀, X)` is injective. -/
 @[stacks 024R]
-public theorem unramified_iff_injective_hom_restriction {X S : Scheme.{u}}
-    [IsLocallyNoetherian S] (f : X ⟶ S) [LocallyOfFiniteType f] :
+public theorem unramified_iff_injective_hom_restriction {X S : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian S] (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] :
     Unramified f ↔
-      ∀ (T T₀ : Over S) (_ : IsAffine T.left) (i : T₀ ⟶ T),
+      ∀ (T T₀ : Over S) (_ : AlgebraicGeometry.IsAffine T.left) (i : T₀ ⟶ T),
         Stacks.Thickenings.IsFirstOrderThickening i.left →
           Function.Injective fun g : T ⟶ Over.mk f => i ≫ g := by
   constructor
   · intro hf T T₀ _ i hi g₁ g₂ hg
-    have _ : FormallyUnramified f := formallyUnramified_of_unramified f
-    have _ : IsClosedImmersion i.left := hi.1
-    refine Over.OverMorphism.ext (FormallyUnramified.hom_ext i.left ⟨2, by simpa using hi.2⟩ f
+    have _ : AlgebraicGeometry.FormallyUnramified f := formallyUnramified_of_unramified f
+    have _ : AlgebraicGeometry.IsClosedImmersion i.left := hi.1
+    refine Over.OverMorphism.ext (AlgebraicGeometry.FormallyUnramified.hom_ext i.left ⟨2, by simpa using hi.2⟩ f
       ?_ ?_)
     · simpa using congrArg Over.Hom.left hg
     · simpa using (Over.w g₁).trans (Over.w g₂).symm
   · intro H
     rw [unramified_iff_locallyOfFiniteType_and_formallyUnramified]
-    refine ⟨inferInstance, FormallyUnramified.of_hom_ext f ?_⟩
+    refine ⟨inferInstance, AlgebraicGeometry.FormallyUnramified.of_hom_ext f ?_⟩
     intro R A φ hφ hker g₁ g₂ hig hgf
-    have h := H (Over.mk (g₁ ≫ f)) (Over.mk (Spec.map φ ≫ g₁ ≫ f))
-      (inferInstanceAs (IsAffine (Spec R)))
-      (Over.homMk (Spec.map φ) rfl)
+    have h := H (Over.mk (g₁ ≫ f)) (Over.mk (AlgebraicGeometry.Spec.map φ ≫ g₁ ≫ f))
+      (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec R)))
+      (Over.homMk (AlgebraicGeometry.Spec.map φ) rfl)
       (Stacks.Smooth.isFirstOrderThickening_specMap φ hφ hker)
       (a₁ := Over.homMk g₁ rfl) (a₂ := Over.homMk g₂ hgf.symm)
       (Over.OverMorphism.ext (by simpa using hig))
@@ -99,3 +101,4 @@ public theorem unramified_iff_injective_hom_restriction {X S : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

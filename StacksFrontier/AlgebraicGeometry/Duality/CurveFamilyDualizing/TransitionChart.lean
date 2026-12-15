@@ -19,15 +19,17 @@ square has a transition isomorphism as soon as its étale gap square does
 (`AlgebraicGeometry.Scheme.Hom.ChartSquare.hasRelDualizingTransition_of_gap`).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S X' S' : Scheme.{u}}
+variable {X S X' S' : AlgebraicGeometry.Scheme.{u}}
 
 /-- **A chart square** from `f : X ⟶ S` to `f' : X' ⟶ S'`: morphisms `g' : X' ⟶ X` and
 `g : S' ⟶ S` with `g' ≫ f = f' ≫ g` such that the induced `X' ⟶ X ×_S S'` is étale. These are
@@ -40,17 +42,17 @@ structure ChartSquare (f : X ⟶ S) (f' : X' ⟶ S') where
   /-- The square commutes. -/
   comm : g' ≫ f = f' ≫ g
   /-- The gap map `X' ⟶ X ×_S S'` is étale. -/
-  etale_gap : Etale (pullback.lift g' f' comm)
+  etale_gap : AlgebraicGeometry.Etale (pullback.lift g' f' comm)
 
 namespace ChartSquare
 
 variable {f : X ⟶ S} {f' : X' ⟶ S'} (sq : ChartSquare f f')
 
 /-- The étale gap map `X' ⟶ X ×_S S'`. -/
-abbrev gap : X' ⟶ pullback f sq.g := pullback.lift sq.g' f' sq.comm
+abbrev gap : X' ⟶ Limits.pullback f sq.g := pullback.lift sq.g' f' sq.comm
 
 /-- The gap map of a chart square is étale. -/
-instance : Etale sq.gap := sq.etale_gap
+instance : AlgebraicGeometry.Etale sq.gap := sq.etale_gap
 
 /-- The gap map followed by the first projection is `g'`. -/
 theorem gap_comp_fst : sq.gap ≫ pullback.fst f sq.g = sq.g' := pullback.lift_fst _ _ _
@@ -62,7 +64,7 @@ theorem gap_comp_snd : sq.gap ≫ pullback.snd f sq.g = f' := pullback.lift_snd 
 theorem gap_comm : sq.gap ≫ pullback.snd f sq.g = f' ≫ 𝟙 S' := by
   rw [gap_comp_snd, Category.comp_id]
 
-variable [Flat f] [LocallyOfFinitePresentation f] [Flat f'] [LocallyOfFinitePresentation f']
+variable [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.Flat f'] [AlgebraicGeometry.LocallyOfFinitePresentation f']
 
 /-- **A chart square has a transition isomorphism as soon as its étale gap square does**: it
 is the pasting of the gap square over `𝟙_{S'}` and of the cartesian square of
@@ -91,3 +93,4 @@ end ChartSquare
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

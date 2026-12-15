@@ -93,7 +93,7 @@ universe v u w
 
 namespace Stacks.EtaleCohomology.AffineLimitCohomology
 
-open AlgebraicGeometry CategoryTheory.Sites.InverseSystem
+open _root_.AlgebraicGeometry CategoryTheory.Sites.InverseSystem
 
 /-! ### Terminal objects of a small affine etale site -/
 

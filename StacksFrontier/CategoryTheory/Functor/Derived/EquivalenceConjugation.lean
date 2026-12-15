@@ -42,6 +42,7 @@ morphisms is the inverse image of `W`; that is
 that `W` respects isomorphisms. The target needs no hypothesis on `W`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -49,6 +50,7 @@ open CategoryTheory
 universe v₁ v₂ v₃ v₄ v₅ u₁ u₂ u₃ u₄ u₅
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u₁} {C' : Type u₂} {D : Type u₃} {H : Type u₄} {H' : Type u₅}
   [Category.{v₁} C] [Category.{v₂} C'] [Category.{v₃} D] [Category.{v₄} H] [Category.{v₅} H']
@@ -56,22 +58,22 @@ variable {C : Type u₁} {C' : Type u₂} {D : Type u₃} {H : Type u₄} {H' : 
 /-- Precomposing both the functor being extended and the functor it is extended along with an
 equivalence does not change the existence of a right Kan extension. -/
 lemma hasRightKanExtension_precomp_iff (L : C ⥤ D) (F : C ⥤ H) (G : C' ⥤ C) [G.IsEquivalence] :
-    HasRightKanExtension L F ↔ HasRightKanExtension (G ⋙ L) (G ⋙ F) :=
-  (RightExtension.precomp L F G).asEquivalence.hasTerminal_iff
+    Functor.HasRightKanExtension L F ↔ Functor.HasRightKanExtension (G ⋙ L) (G ⋙ F) :=
+  (Functor.RightExtension.precomp L F G).asEquivalence.hasTerminal_iff
 
 /-- Postcomposing the functor being extended with an equivalence does not change the existence
 of a right Kan extension. -/
 lemma hasRightKanExtension_postcompose_iff (L : C ⥤ D) (F : C ⥤ H) (G : H ⥤ H')
     [G.IsEquivalence] :
-    HasRightKanExtension L F ↔ HasRightKanExtension L (F ⋙ G) :=
-  (RightExtension.postcompose₂ L F G).asEquivalence.hasTerminal_iff
+    Functor.HasRightKanExtension L F ↔ Functor.HasRightKanExtension L (F ⋙ G) :=
+  (Functor.RightExtension.postcompose₂ L F G).asEquivalence.hasTerminal_iff
 
 /-- A functor has a total left derived functor with respect to `W` if and only if its composite
 with an equivalence of the target does. -/
 lemma hasLeftDerivedFunctor_postcompose_iff (F : C ⥤ H) (W : MorphismProperty C) (G : H ⥤ H')
     [G.IsEquivalence] :
     F.HasLeftDerivedFunctor W ↔ (F ⋙ G).HasLeftDerivedFunctor W := by
-  rw [hasLeftDerivedFunctor_iff F W.Q W, hasLeftDerivedFunctor_iff (F ⋙ G) W.Q W]
+  rw [Functor.hasLeftDerivedFunctor_iff F W.Q W, Functor.hasLeftDerivedFunctor_iff (F ⋙ G) W.Q W]
   exact hasRightKanExtension_postcompose_iff W.Q F G
 
 /-- A functor has a total left derived functor with respect to `W` if and only if its composite
@@ -85,8 +87,8 @@ lemma hasLeftDerivedFunctor_precomp_iff (F : C ⥤ H) (W : MorphismProperty C) [
   have := Φ.isLocalizedEquivalence_of_isInduced
   have hloc : (G ⋙ W.Q).IsLocalization (W.inverseImage G) :=
     LocalizerMorphism.IsLocalizedEquivalence.isLocalization Φ W.Q
-  rw [hasLeftDerivedFunctor_iff F W.Q W,
-    hasLeftDerivedFunctor_iff (G ⋙ F) (G ⋙ W.Q) (W.inverseImage G)]
+  rw [Functor.hasLeftDerivedFunctor_iff F W.Q W,
+    Functor.hasLeftDerivedFunctor_iff (G ⋙ F) (G ⋙ W.Q) (W.inverseImage G)]
   exact hasRightKanExtension_precomp_iff W.Q F G
 
 /-- **Total left derived functors are preserved by conjugation by equivalences.** A functor
@@ -103,3 +105,4 @@ theorem hasLeftDerivedFunctor_conjugate_iff (F : C ⥤ H) (W : MorphismProperty 
 end CategoryTheory.Functor
 
 end
+end Stacks

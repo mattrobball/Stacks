@@ -382,7 +382,7 @@ theorem exists_chart_coe_preimage_eq_generatingLocus [IsLocallyNoetherian Y] [Fl
     obtain ⟨i, hi⟩ := hex (f.fiberι y x0)
     have hopen : IsOpen (f.base '' generatingLocus L (t i)) := by
       rw [← isClosed_compl_iff]
-      refine isClosed_of_isClosed_preimage_of_flat f hfiber hfinite ?_
+      refine AlgebraicGeometry.isClosed_of_isClosed_preimage_of_flat f hfiber hfinite ?_
       rw [Set.preimage_compl, preimage_image_generatingLocus f L t hex hirr hagree i]
       exact (isOpen_generatingLocus L (t i)).isClosed_compl
     exact ⟨⟨f.base '' generatingLocus L (t i), hopen⟩, ⟨_, hi, hfx⟩, i,

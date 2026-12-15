@@ -183,7 +183,7 @@ variable {X Y Z T : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (t : T ⟶ Z) (L : T
 change of the divisor to `Y` it is the projection of the base change of the test scheme. -/
 theorem bivariantDivisorBaseChangeIso_hom_comp_fst :
     (bivariantDivisorBaseChangeIso g t L s).hom ≫
-        ((Stacks.Divisors.zeroScheme (pullback g t)
+        ((Stacks.Divisors.zeroScheme (Limits.pullback g t)
             ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
             (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι ≫
           pullback.fst g t) =
@@ -197,7 +197,7 @@ projection of the base change of the test scheme. -/
 @[reassoc (attr := simp)]
 theorem bivariantDivisorBaseChangeIso_hom_comp_snd :
     (bivariantDivisorBaseChangeIso g t L s).hom ≫
-        ((Stacks.Divisors.zeroScheme (pullback g t)
+        ((Stacks.Divisors.zeroScheme (Limits.pullback g t)
             ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
             (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι ≫
           pullback.snd g t) =
@@ -220,18 +220,18 @@ Both sides are checked after composition with the closed immersion of the zero s
 `T ×_Z X`, which is a monomorphism; this is where the hypothesis `he` on the identification `e`
 supplied by the Gysin condition is used. -/
 theorem compositeDivisorIso_square
-    (e : pullback (f ≫ g) ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ t) ≅
-      (Stacks.Divisors.zeroScheme (pullback (f ≫ g) t)
+    (e : Limits.pullback (f ≫ g) ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ t) ≅
+      (Stacks.Divisors.zeroScheme (Limits.pullback (f ≫ g) t)
         ((Scheme.Modules.pullback (pullback.snd (f ≫ g) t)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd (f ≫ g) t) L s)).subscheme)
-    (he : e.hom ≫ (Stacks.Divisors.zeroScheme (pullback (f ≫ g) t)
+    (he : e.hom ≫ (Stacks.Divisors.zeroScheme (Limits.pullback (f ≫ g) t)
           ((Scheme.Modules.pullback (pullback.snd (f ≫ g) t)).obj L)
           (AlgebraicGeometry.pullbackGlobalSections (pullback.snd (f ≫ g) t) L s)).subschemeι =
         bivariantBaseChangeMap (f ≫ g) t (Stacks.Divisors.zeroScheme T L s).subschemeι) :
     (pullbackRightPullbackFstIso g
           ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ t) f).hom ≫ e.hom =
       (baseChangeMapOfEq f
-            ((Stacks.Divisors.zeroScheme (pullback g t)
+            ((Stacks.Divisors.zeroScheme (Limits.pullback g t)
                 ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
                 (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι ≫
               pullback.fst g t)
@@ -247,7 +247,7 @@ theorem compositeDivisorIso_square
         (zeroSchemePullbackIso (pullback.snd f (pullback.fst g t) ≫ pullback.snd g t)
           (pullback.snd (f ≫ g) t) (pullbackRightPullbackFstIso g t f).hom
           (pullbackRightPullbackFstIso_hom_snd g t f) L s).hom := by
-  rw [← cancel_mono (Stacks.Divisors.zeroScheme (pullback (f ≫ g) t)
+  rw [← cancel_mono (Stacks.Divisors.zeroScheme (Limits.pullback (f ≫ g) t)
     ((Scheme.Modules.pullback (pullback.snd (f ≫ g) t)).obj L)
     (AlgebraicGeometry.pullbackGlobalSections (pullback.snd (f ≫ g) t) L s)).subschemeι]
   simp only [Category.assoc]
@@ -281,7 +281,7 @@ variable {C : ChowSituation.{u}} {X Y Z T : Scheme.{u}} (sX : X ⟶ C.S) (sY : Y
 Gysin condition of `Stacks.Chow.BivariantClass` for the canonical identification. -/
 theorem bivariantDivisorBaseChangeIso_hom_comp_structure :
     (bivariantDivisorBaseChangeIso g t L s).hom ≫
-        ((Stacks.Divisors.zeroScheme (pullback g t)
+        ((Stacks.Divisors.zeroScheme (Limits.pullback g t)
             ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
             (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι ≫
           pullback.fst g t ≫ sY) =
@@ -293,13 +293,13 @@ theorem zeroScheme_pullback_comp_eqToHom_comp_structure :
     eqToHom (congrArg Scheme.IdealSheafData.subscheme
         (Stacks.Divisors.zeroScheme_pullback_comp (pullback.snd f (pullback.fst g t))
           (pullback.snd g t) L s)) ≫
-      ((Stacks.Divisors.zeroScheme (pullback f (pullback.fst g t))
+      ((Stacks.Divisors.zeroScheme (Limits.pullback f (pullback.fst g t))
         ((Scheme.Modules.pullback (pullback.snd f (pullback.fst g t) ≫
           pullback.snd g t)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections
           (pullback.snd f (pullback.fst g t) ≫ pullback.snd g t) L s)).subschemeι ≫
         pullback.fst f (pullback.fst g t) ≫ sX) =
-      (Stacks.Divisors.zeroScheme (pullback f (pullback.fst g t))
+      (Stacks.Divisors.zeroScheme (Limits.pullback f (pullback.fst g t))
         ((Scheme.Modules.pullback (pullback.snd f (pullback.fst g t))).obj
           ((Scheme.Modules.pullback (pullback.snd g t)).obj L))
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f (pullback.fst g t))
@@ -317,13 +317,13 @@ theorem compositeDivisorComparisonMiddle_comp_structure :
         eqToHom (congrArg Scheme.IdealSheafData.subscheme
           (Stacks.Divisors.zeroScheme_pullback_comp (pullback.snd f (pullback.fst g t))
             (pullback.snd g t) L s))) ≫
-      ((Stacks.Divisors.zeroScheme (pullback f (pullback.fst g t))
+      ((Stacks.Divisors.zeroScheme (Limits.pullback f (pullback.fst g t))
         ((Scheme.Modules.pullback (pullback.snd f (pullback.fst g t) ≫
           pullback.snd g t)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections
           (pullback.snd f (pullback.fst g t) ≫ pullback.snd g t) L s)).subschemeι ≫
         pullback.fst f (pullback.fst g t) ≫ sX) =
-      pullback.fst f ((Stacks.Divisors.zeroScheme (pullback g t)
+      pullback.fst f ((Stacks.Divisors.zeroScheme (Limits.pullback g t)
         ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι ≫
         pullback.fst g t) ≫ sX := by
@@ -335,7 +335,7 @@ product, its base change once more, and the equality of the two readings of the 
 pulled-back section — read over the base. -/
 theorem compositeDivisorComparison_comp_structure :
     (baseChangeMapOfEq f
-          ((Stacks.Divisors.zeroScheme (pullback g t)
+          ((Stacks.Divisors.zeroScheme (Limits.pullback g t)
             ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
             (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι ≫
             pullback.fst g t) (bivariantDivisorBaseChangeIso g t L s).hom
@@ -347,7 +347,7 @@ theorem compositeDivisorComparison_comp_structure :
           eqToHom (congrArg Scheme.IdealSheafData.subscheme
             (Stacks.Divisors.zeroScheme_pullback_comp (pullback.snd f (pullback.fst g t))
               (pullback.snd g t) L s))) ≫
-      ((Stacks.Divisors.zeroScheme (pullback f (pullback.fst g t))
+      ((Stacks.Divisors.zeroScheme (Limits.pullback f (pullback.fst g t))
         ((Scheme.Modules.pullback (pullback.snd f (pullback.fst g t) ≫
           pullback.snd g t)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections
@@ -421,8 +421,8 @@ theorem bivariantCompositeOuterCap_gysin_naturality (hgys : G.IsNaturalUnderBase
     (hgysc : G.IsNaturalUnderPullbackCompPushforward) {T : Scheme.{u}} (t : T ⟶ Z)
     [LocallyOfFiniteType t] (L : T.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property L]
-    [AlgebraicGeometry.SheafOfModules.IsInvertible (pullback (f ≫ g) t).sheaf.obj
-      (pullback (f ≫ g) t).ringCatSheaf.property
+    [AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback (f ≫ g) t).sheaf.obj
+      (Limits.pullback (f ≫ g) t).ringCatSheaf.property
       ((Scheme.Modules.pullback (pullback.snd (f ≫ g) t)).obj L)]
     (s : Γ(L, ⊤)) (m m' : ℤ) (hm : m' = m + 1)
     (ξ : chowGroup C
@@ -430,7 +430,7 @@ theorem bivariantCompositeOuterCap_gysin_naturality (hgys : G.IsNaturalUnderBase
     (y : chowGroup C (pullback.fst g t ≫ sY) m')
     (hb : properChowPushforward C
         (pullback.fst g ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ t) ≫ sY)
-        ((Stacks.Divisors.zeroScheme (pullback g t)
+        ((Stacks.Divisors.zeroScheme (Limits.pullback g t)
             ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
             (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι ≫
           pullback.fst g t ≫ sY)
@@ -442,8 +442,8 @@ theorem bivariantCompositeOuterCap_gysin_naturality (hgys : G.IsNaturalUnderBase
     let D := Stacks.Divisors.zeroScheme T L s
     let L' := (Scheme.Modules.pullback (pullback.snd (f ≫ g) t)).obj L
     let s' := AlgebraicGeometry.pullbackGlobalSections (pullback.snd (f ≫ g) t) L s
-    let E := Stacks.Divisors.zeroScheme (pullback (f ≫ g) t) L' s'
-    ∀ (e : pullback (f ≫ g) (D.subschemeι ≫ t) ≅ E.subscheme)
+    let E := Stacks.Divisors.zeroScheme (Limits.pullback (f ≫ g) t) L' s'
+    ∀ (e : Limits.pullback (f ≫ g) (D.subschemeι ≫ t) ≅ E.subscheme)
       (_he : e.hom ≫ E.subschemeι = bivariantBaseChangeMap (f ≫ g) t D.subschemeι)
       (hbase : e.hom ≫ (E.subschemeι ≫ pullback.fst (f ≫ g) t ≫ sX) =
         pullback.fst (f ≫ g) (D.subschemeι ≫ t) ≫ sX)
@@ -463,7 +463,7 @@ theorem bivariantCompositeOuterCap_gysin_naturality (hgys : G.IsNaturalUnderBase
   have hidx : m' - p = (m - p) + 1 := by omega
   have hMfst := bivariantDivisorBaseChangeIso_hom_comp_fst g t L s
   have sqX := isPullback_baseChangeMapOfEq f
-    ((Stacks.Divisors.zeroScheme (pullback g t)
+    ((Stacks.Divisors.zeroScheme (Limits.pullback g t)
       ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
       (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι ≫
       pullback.fst g t) (bivariantDivisorBaseChangeIso g t L s).hom
@@ -476,13 +476,13 @@ theorem bivariantCompositeOuterCap_gysin_naturality (hgys : G.IsNaturalUnderBase
   have hpB := compositeOuterSnd_comp_structure sX sY sZ f g t hf hg
   have hMbase := bivariantDivisorBaseChangeIso_hom_comp_structure sY g t L s
   have hXfst := baseChangeMapOfEq_fst f
-    ((Stacks.Divisors.zeroScheme (pullback g t)
+    ((Stacks.Divisors.zeroScheme (Limits.pullback g t)
       ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
       (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι ≫
       pullback.fst g t) (bivariantDivisorBaseChangeIso g t L s).hom
     (pullback.fst g ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ t)) hMfst
   have hXbase := baseChangeMapOfEq_comp_structure sX f
-    ((Stacks.Divisors.zeroScheme (pullback g t)
+    ((Stacks.Divisors.zeroScheme (Limits.pullback g t)
       ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
       (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι ≫
       pullback.fst g t) (bivariantDivisorBaseChangeIso g t L s).hom
@@ -503,7 +503,7 @@ theorem bivariantCompositeOuterCap_gysin_naturality (hgys : G.IsNaturalUnderBase
   -- the proper-pushforward condition of `a`, along the Stacks 0B6Y identification of test
   -- schemes over `Y`
   have ha := a.proper_naturality_of_test_eq
-    ((Stacks.Divisors.zeroScheme (pullback g t)
+    ((Stacks.Divisors.zeroScheme (Limits.pullback g t)
       ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
       (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι ≫
       pullback.fst g t) (bivariantDivisorBaseChangeIso g t L s).hom
@@ -577,15 +577,15 @@ theorem bivariantCompositeCap_gysin_naturality (hgys : G.IsNaturalUnderBaseChang
     (hgysc : G.IsNaturalUnderPullbackCompPushforward) {T : Scheme.{u}} (t : T ⟶ Z)
     [LocallyOfFiniteType t] (L : T.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property L]
-    [AlgebraicGeometry.SheafOfModules.IsInvertible (pullback (f ≫ g) t).sheaf.obj
-      (pullback (f ≫ g) t).ringCatSheaf.property
+    [AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback (f ≫ g) t).sheaf.obj
+      (Limits.pullback (f ≫ g) t).ringCatSheaf.property
       ((Scheme.Modules.pullback (pullback.snd (f ≫ g) t)).obj L)]
     (s : Γ(L, ⊤)) (k : ℤ) :
     let D := Stacks.Divisors.zeroScheme T L s
     let L' := (Scheme.Modules.pullback (pullback.snd (f ≫ g) t)).obj L
     let s' := AlgebraicGeometry.pullbackGlobalSections (pullback.snd (f ≫ g) t) L s
-    let E := Stacks.Divisors.zeroScheme (pullback (f ≫ g) t) L' s'
-    ∀ (e : pullback (f ≫ g) (D.subschemeι ≫ t) ≅ E.subscheme)
+    let E := Stacks.Divisors.zeroScheme (Limits.pullback (f ≫ g) t) L' s'
+    ∀ (e : Limits.pullback (f ≫ g) (D.subschemeι ≫ t) ≅ E.subscheme)
       (_he : e.hom ≫ E.subschemeι = bivariantBaseChangeMap (f ≫ g) t D.subschemeι)
       (hbase : e.hom ≫ (E.subschemeι ≫ pullback.fst (f ≫ g) t ≫ sX) =
         pullback.fst (f ≫ g) (D.subschemeι ≫ t) ≫ sX)

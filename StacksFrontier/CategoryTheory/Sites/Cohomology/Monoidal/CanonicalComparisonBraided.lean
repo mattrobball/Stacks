@@ -73,7 +73,7 @@ and the re-seated one, and neither is an instance.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CategoryTheory.Localization CochainComplex.KFlatBifunctor
+open CategoryTheory.Localization _root_.Stacks.CochainComplex.KFlatBifunctor
 
 universe d u
 
@@ -103,7 +103,7 @@ comparison of the localized structure.**  Tag 06YU's comparison is opaque, being
 `CochainComplex.KFlatMonoidal.derivedTensorIso` a statement about it. -/
 theorem canonicalReseatIso_comp_canonicalComparison {K L : Complexes R}
     (hK : KFlat R K) (hL : KFlat R L) :
-    (@reseatIso (DerivedModules R) _ (derivedMonoidal R) _ (monoidalTensorCanonicalIso R)
+    (@CategoryTheory.MonoidalCategory.reseatIso (DerivedModules R) _ (derivedMonoidal R) _ (monoidalTensorCanonicalIso R)
           (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)).hom ≫
         (canonicalComparison R K L hK hL).hom =
       (CochainComplex.KFlatMonoidal.derivedTensorIso (Mod R) (exists_kFlat_resolution R)
@@ -141,7 +141,7 @@ theorem canonicalComparison_koszulBraiding {K L : Complexes R}
       (canonicalComparison R K L hK hL).hom ≫
         DerivedCategory.Q.map (CochainComplex.koszulBraiding K L).hom :=
   CategoryTheory.comp_congr_eq_left
-    (@reseatSymmetric_braiding (DerivedModules R) _ (derivedMonoidal R) _ _
+    (@CategoryTheory.MonoidalCategory.reseatSymmetric_braiding (DerivedModules R) _ (derivedMonoidal R) _ _
       (derivedSymmetric R) (monoidalTensorCanonicalIso R) (canonicalUnitIso R)
       (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L))
     (CategoryTheory.braiding_transport _ _

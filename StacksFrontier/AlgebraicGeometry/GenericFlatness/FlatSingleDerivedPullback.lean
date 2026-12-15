@@ -74,7 +74,7 @@ same conclusion for an arbitrary morphism of ringed spaces.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 attribute [local instance] HasDerivedCategory.standard
@@ -138,23 +138,23 @@ variable {X S : Scheme.{u}} (f : X ⟶ S)
 finite presentation and let `M` be an object of `D_QCoh(𝒪_S)` with `H^i(M) = 0` for `i > 0`. If
 `M` is isomorphic to a flat `𝒪_S`-module placed in degree `0`, then `Lf^*M` is isomorphic to a
 flat `𝒪_X`-module placed in degree `0`. -/
-theorem exists_isFlat_derivedPullback_of_exists_isFlat [Surjective f]
-    (_hf : FinitePresentation f)
-    (M : DerivedCategory (SheafOfModules.{u} (structureSheafRing S.toRingedSpace)))
+theorem _root_.Stacks.AlgebraicGeometry.exists_isFlat_derivedPullback_of_exists_isFlat [Surjective f]
+    (_hf : Stacks.AlgebraicGeometry.FinitePresentation f)
+    (M : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.toRingedSpace)))
     (_hQCoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (structureSheafRing S.toRingedSpace)) i).obj M).IsQuasicoherent)
+      (SheafOfModules.{u} (Stacks.structureSheafRing S.toRingedSpace)) i).obj M).IsQuasicoherent)
     (_hM : ∀ i : ℤ, 0 < i → IsZero ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (structureSheafRing S.toRingedSpace)) i).obj M))
-    (h₁ : ∃ F : SheafOfModules.{u} (structureSheafRing S.toRingedSpace),
-      SheafOfModules.IsFlat.{u, u, u, u} (O := S.toRingedSpace.sheaf) F ∧
+      (SheafOfModules.{u} (Stacks.structureSheafRing S.toRingedSpace)) i).obj M))
+    (h₁ : ∃ F : SheafOfModules.{u} (Stacks.structureSheafRing S.toRingedSpace),
+      Stacks.AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := S.toRingedSpace.sheaf) F ∧
         Nonempty (M ≅ (DerivedCategory.singleFunctor
-          (SheafOfModules.{u} (structureSheafRing S.toRingedSpace)) 0).obj F)) :
-    ∃ G : SheafOfModules.{u} (structureSheafRing X.toRingedSpace),
-      SheafOfModules.IsFlat.{u, u, u, u} (O := X.toRingedSpace.sheaf) G ∧
+          (SheafOfModules.{u} (Stacks.structureSheafRing S.toRingedSpace)) 0).obj F)) :
+    ∃ G : SheafOfModules.{u} (Stacks.structureSheafRing X.toRingedSpace),
+      Stacks.AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.toRingedSpace.sheaf) G ∧
         Nonempty ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
             f.toLRSHom.toShHom).obj M ≅
           (DerivedCategory.singleFunctor
-            (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) 0).obj G) :=
+            (SheafOfModules.{u} (Stacks.structureSheafRing X.toRingedSpace)) 0).obj G) :=
   Stacks.Cohomology.FlatSingleDerivedPullback.exists_isFlat_derivedPullback
     f.toLRSHom.toShHom M h₁
 

@@ -52,13 +52,15 @@ No tag is registered in this file.
 * [Stacks Project, Tag 0DPJ](https://stacks.math.columbia.edu/tag/0DPJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.CurveFamily
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -80,7 +82,7 @@ identity of `T'`, the base change is therefore a scheme `Z`, and the pullback of
 theorem isSmoothLocallyPolarized_of (X : CurveFamily B hZ)
     (hchart : ∀ t : (BigFppfOver.toScheme B integerBase hZ).obj X.base,
       ∃ (T' : BigFppfOver B integerBase hZ) (π : T' ⟶ X.base),
-        Smooth ((BigFppfOver.toScheme B integerBase hZ).map π) ∧
+        AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B integerBase hZ).map π) ∧
         t ∈ Set.range ((BigFppfOver.toScheme B integerBase hZ).map π) ∧
         ∃ (Xs : AlgebraicSpaces B integerBase hZ) (p : Xs ⟶ X.total) (q : Xs ⟶ schemeSpace T'),
           IsPullback p q X.toBase (schemeSpaceMap π) ∧
@@ -107,3 +109,4 @@ theorem isSmoothLocallyPolarized_of (X : CurveFamily B hZ)
 end AlgebraicGeometry.CurveFamily
 
 end
+end Stacks

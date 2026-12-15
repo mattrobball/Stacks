@@ -42,13 +42,15 @@ their restrictions of scalars before the two additions meet.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The sections over an affine represented algebraic space are the global sections of the
 Zariski restriction.** For an `𝒪`-module `N` on the algebraic space represented by `U`, with `U`
@@ -57,12 +59,12 @@ global sections of `AlgebraicGeometry.Space.representedZariskiRestriction` of `N
 are read through `U ≅ Spec Γ(U, 𝒪)` by `Stacks.Modules.pushforwardHomTopEquiv`, and then across
 `AlgebraicGeometry.Space.restrictToChartSelfChartIsoRestrictModule`. -/
 def representedAffineSectionsLinearEquiv (U : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (N : Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)) :
     (representedAffineSections B S hS U).obj N ≃ₗ[Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)]
       Γ(representedZariskiRestriction B S hS U (isAlgebraicSpace_yoneda B S hS U) N, ⊤) :=
   (Stacks.Modules.pushforwardHomTopEquiv (T := (BigFppfOver.toScheme B S hS).obj U)
-      ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+      ((SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj
         ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj N))).symm.trans
     ((Stacks.Cohomology.sectionsFunctor ((BigFppfOver.toScheme B S hS).obj U) ⊤).mapIso
@@ -78,9 +80,9 @@ restriction of `a^*𝒢`, and `AlgebraicGeometry.Space.representedAffineSections
 carries it to the sections. -/
 theorem flat_representedAffineSections_modulePullback_of_isFlatOver
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (G : Modules.{u, u} B S hS X.obj X.property)
-    (hGq : G.IsQuasicoherentOnSite) (hG : IsFlatOver B S hS X.property f.hom G)
-    {U V : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    (hGq : (SheafOfModules.IsQuasicoherentOnSite G)) (hG : IsFlatOver B S hS X.property f.hom G)
+    {U V : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     (a : (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS) ⟶ X)
     (ha : IsEtale B S hS a.hom)
     (b : (⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ : AlgebraicSpaces B S hS) ⟶ Y)
@@ -110,3 +112,4 @@ theorem flat_representedAffineSections_modulePullback_of_isFlatOver
     (fun r m => L.map_smul ((representedAffineCommRingCatHom B S hS f₀).hom r) m)
 
 end AlgebraicGeometry.Space
+end Stacks

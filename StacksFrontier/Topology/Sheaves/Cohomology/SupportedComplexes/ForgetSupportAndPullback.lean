@@ -137,7 +137,7 @@ for a closed-subset inclusion, and the composites below pass through it in both 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedBaseChange (derivedBaseChangeMap derivedBaseChangeMap_naturality)
 open Stacks.ClosedImmersion (mapDerivedCategoryIsoTotalRightDerived)

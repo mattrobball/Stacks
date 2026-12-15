@@ -42,19 +42,21 @@ the presheaf category and are transported to the site by faithfulness of Yoneda,
 fibre-product object in the site has to be chosen.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A thickening of algebraic spaces pulls back along any scheme chart of the ambient space to
 a thickening of schemes: the inclusion is representable with closed-immersion base changes, and
 it is surjective on points, hence its base changes are surjective. -/
-theorem exists_thickening_chart_pullback (T : BigFppfSite.{u}) (S : Scheme.{u})
+theorem exists_thickening_chart_pullback (T : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : T.Contains S) {X X' : AlgebraicSpaces T S hS} (i : X ⟶ X') [Mono i.hom]
     (hi : IsThickening T S hS X' (Subfunctor.range i.hom))
     (U : BigFppfOver T S hS) (q : yoneda.obj U ⟶ X'.obj) :
@@ -88,7 +90,7 @@ theorem exists_thickening_chart_pullback (T : BigFppfSite.{u}) (S : Scheme.{u})
             (Subfunctor.range i.hom).ι y := by rw [hz]
       _ = x := hy
   let Pclosed := MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+    (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme T S hS))
   have hiClosed : Pclosed i.hom := by
     rw [← Subfunctor.toRange_ι i.hom]
@@ -101,7 +103,7 @@ theorem exists_thickening_chart_pullback (T : BigFppfSite.{u}) (S : Scheme.{u})
       (Functor.relativelyRepresentable.of_isIso yoneda (Subfunctor.toRange i.hom))
       hi.1.2.rep
   have hsurj : (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme T S hS)).presheaf i.hom :=
     (surjective_iff_pointsMap_surjective T S hS X.property X'.property i.hom hirep).2 hpoints
   refine ⟨hirep.pullback q, hirep.snd q, hirep.fst q, hirep.isPullback q,
@@ -143,22 +145,22 @@ private theorem isPullback_chart_of_paste {C : Type (u + 1)} [Category.{u} C]
 
 /-- An étale-local property of morphisms of schemes is invariant under a flat deformation of
 algebraic spaces as soon as it is invariant under every flat deformation of schemes. -/
-theorem holdsOnEveryEtaleChart_iff_of_scheme_diagrams (T : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : T.Contains S) (D : FlatDeformationDiagram T S hS) (P : MorphismProperty Scheme.{u})
+theorem holdsOnEveryEtaleChart_iff_of_scheme_diagrams (T : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : T.Contains S) (D : FlatDeformationDiagram T S hS) (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : IsEtaleLocalOnSourceAndTarget P)
     (hSchemes : ∀ E : Stacks.Thickenings.FlatDeformationDiagram.{u}, P E.f ↔ P E.f') :
     HoldsOnEveryEtaleChart T S hS P D.f.hom ↔ HoldsOnEveryEtaleChart T S hS P D.f'.hom := by
   let Tscheme := BigFppfOver.toScheme T S hS
-  have : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       Tscheme).IsStableUnderBaseChange :=
     inverseImage_isStableUnderBaseChange T S hS inferInstance
-  have : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       Tscheme).IsStableUnderBaseChange :=
     inverseImage_isStableUnderBaseChange T S hS inferInstance
-  have : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       Tscheme).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
-  have : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       Tscheme).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   obtain ⟨U', qB', hqB'surj, hqB'etale⟩ := D.B'.property.exists_atlas
@@ -178,16 +180,16 @@ theorem holdsOnEveryEtaleChart_iff_of_scheme_diagrams (T : BigFppfSite.{u}) (S :
   obtain ⟨W₀, jX, pX, hpbX, hXthick⟩ :=
     exists_thickening_chart_pullback T S hS D.iX D.iX_thickening W' qX'
   have hqY₀surj : (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) Tscheme).presheaf pY :=
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tscheme).presheaf pY :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hpbY.flip hqYsurj
   have hqY₀etale : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) Tscheme).presheaf pY :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tscheme).presheaf pY :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hpbY.flip hqYetale
   have hqX₀surj : (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) Tscheme).presheaf pX :=
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tscheme).presheaf pX :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hpbX.flip hqXsurj
   have hqX₀etale : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) Tscheme).presheaf pX :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tscheme).presheaf pX :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hpbX.flip hqXetale
   -- The charts of the unprimed corners, compatible with the charts of the primed ones.
   obtain ⟨g₀, hg₀pB, hg₀jB⟩ := exists_chart_lift pY pB qY' qB' jY jB α D.iY.hom D.iB.hom D.g.hom
@@ -207,11 +209,11 @@ theorem holdsOnEveryEtaleChart_iff_of_scheme_diagrams (T : BigFppfSite.{u}) (S :
       (AlgebraicSpaces.isPullback_hom T S hS D.isPullback_X) hf₀g₀pB hβaQ.symm
       (by rw [Category.assoc, hg₀jB, ← Category.assoc, hf₀jY, Category.assoc])
   -- The finiteness and flatness hypotheses, read on the charts.
-  have hqY'finiteType : LocallyOfFiniteType (Tscheme.map α) :=
+  have hqY'finiteType : AlgebraicGeometry.LocallyOfFiniteType (Tscheme.map α) :=
     D.finiteType_Y' V' U' qY' qB' α hqYetale hqB'etale hqYcomm.symm
-  have hqX'flat : Flat (Tscheme.map (β ≫ α)) :=
+  have hqX'flat : AlgebraicGeometry.Flat (Tscheme.map (β ≫ α)) :=
     D.flat_X' W' U' qX' qB' (β ≫ α) hqXetale hqB'etale hβaQ
-  have hqX'finitePresentation : LocallyOfFinitePresentation (Tscheme.map (β ≫ α)) :=
+  have hqX'finitePresentation : AlgebraicGeometry.LocallyOfFinitePresentation (Tscheme.map (β ≫ α)) :=
     D.finitePresentation_X' W' U' qX' qB' (β ≫ α) hqXetale hqB'etale hβaQ
   -- The resulting flat deformation diagram of schemes.
   let E : Stacks.Thickenings.FlatDeformationDiagram.{u} :=
@@ -255,3 +257,4 @@ theorem holdsOnEveryEtaleChart_iff_of_scheme_diagrams (T : BigFppfSite.{u}) (S :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -187,7 +187,7 @@ namespace AlgebraicGeometry
 
 /-- The two projections of a fibre product agree in the base: a point of an open `W` of
 `V' ×_{U'} Bs` has the same image in `U'` whether it is taken through `g` or through `q`. -/
-private lemma apply_comp_fst_eq_apply_comp_snd {V' U' : Scheme.{u}} (g : V' ⟶ U')
+private lemma _root_.Stacks.AlgebraicGeometry.apply_comp_fst_eq_apply_comp_snd {V' U' : Scheme.{u}} (g : V' ⟶ U')
     {Bs : Scheme.{u}} (q : Bs ⟶ U') (W : (pullback g q).Opens) (y : W.toScheme) :
     g ((W.ι ≫ pullback.fst g q) y) = q ((W.ι ≫ pullback.snd g q) y) := by
   have h := congrArg (fun m : (pullback g q : Scheme.{u}) ⟶ U' => m (W.ι y))
@@ -201,17 +201,17 @@ two have the same dimension.
 
 Regularity and dimension are read off the étale morphisms `q` and `W.ι ≫ pullback.fst g q`
 ([Stacks, Tags 025P, 04N8]) and normality off the latter ([Stacks, Tag 025N]). -/
-private lemma etale_isLocallyNoetherian_isRegularLocalRing_isNormalRing_of_etale
+private lemma _root_.Stacks.AlgebraicGeometry.etale_isLocallyNoetherian_isRegularLocalRing_isNormalRing_of_etale
     {V' U' : Scheme.{u}} (g : V' ⟶ U') [IsLocallyNoetherian V'] [IsLocallyNoetherian U']
     [LocallyOfFiniteType g] {Bs : Scheme.{u}} (q : Bs ⟶ U') [Etale q]
     (W : (pullback g q).Opens) (v : W.toScheme)
-    (hX : IsNormalRing (V'.presheaf.stalk ((W.ι ≫ pullback.fst g q) v)))
+    (hX : Stacks.IsNormalRing (V'.presheaf.stalk ((W.ι ≫ pullback.fst g q) v)))
     (hY : IsRegularLocalRing (U'.presheaf.stalk (g ((W.ι ≫ pullback.fst g q) v))))
     (hdim : ringKrullDim (V'.presheaf.stalk ((W.ι ≫ pullback.fst g q) v)) =
       ringKrullDim (U'.presheaf.stalk (g ((W.ι ≫ pullback.fst g q) v)))) :
     Etale (W.ι ≫ pullback.fst g q) ∧ IsLocallyNoetherian W.toScheme ∧ IsLocallyNoetherian Bs ∧
       IsRegularLocalRing (Bs.presheaf.stalk ((W.ι ≫ pullback.snd g q) v)) ∧
-      IsNormalRing (W.toScheme.presheaf.stalk v) ∧
+      Stacks.IsNormalRing (W.toScheme.presheaf.stalk v) ∧
         ringKrullDim (W.toScheme.presheaf.stalk v) =
           ringKrullDim (Bs.presheaf.stalk ((W.ι ≫ pullback.snd g q) v)) := by
   have _ : Etale (pullback.fst g q) :=
@@ -221,24 +221,24 @@ private lemma etale_isLocallyNoetherian_isRegularLocalRing_isNormalRing_of_etale
   have _ : IsLocallyNoetherian W.toScheme :=
     LocallyOfFiniteType.isLocallyNoetherian (W.ι ≫ pullback.fst g q)
   have _ : IsLocallyNoetherian Bs := LocallyOfFiniteType.isLocallyNoetherian q
-  have hsq := apply_comp_fst_eq_apply_comp_snd g q W v
-  have hrEt : RingHom.IsEtaleLocalHom ((W.ι ≫ pullback.fst g q).stalkMap v).hom :=
-    (etale_iff_forall_isEtaleAt (W.ι ≫ pullback.fst g q)).mp inferInstance v
+  have hsq := Stacks.AlgebraicGeometry.apply_comp_fst_eq_apply_comp_snd g q W v
+  have hrEt : Stacks.RingHom.IsEtaleLocalHom ((W.ι ≫ pullback.fst g q).stalkMap v).hom :=
+    (Stacks.AlgebraicGeometry.etale_iff_forall_isEtaleAt (W.ι ≫ pullback.fst g q)).mp inferInstance v
   refine ⟨inferInstance, inferInstance, inferInstance,
-    (isRegularLocalRing_stalk_iff_of_etale q _).mpr (hsq ▸ hY), ?_, ?_⟩
+    (Stacks.AlgebraicGeometry.isRegularLocalRing_stalk_iff_of_etale q _).mpr (hsq ▸ hY), ?_, ?_⟩
   · obtain ⟨hd, hic⟩ := hX.of_isLocalRing
-    have hnd : IsNormalDomain (W.toScheme.presheaf.stalk v) :=
-      (RingHom.isNormalDomain_iff_of_isEtaleLocalHom
+    have hnd : Stacks.IsNormalDomain (W.toScheme.presheaf.stalk v) :=
+      (Stacks.RingHom.isNormalDomain_iff_of_isEtaleLocalHom
         ((W.ι ≫ pullback.fst g q).stalkMap v).hom hrEt).mp ⟨hd, hic⟩
     have _ : IsDomain (W.toScheme.presheaf.stalk v) := hnd.isDomain
     have _ : IsIntegrallyClosed (W.toScheme.presheaf.stalk v) := hnd.isIntegrallyClosed
-    exact IsNormalRing.of_isIntegrallyClosed _
-  · rw [ringKrullDim_stalk_eq_of_etale (W.ι ≫ pullback.fst g q) v, hdim, hsq]
-    exact (ringKrullDim_stalk_eq_of_etale q _).symm
+    exact Stacks.IsNormalRing.of_isIntegrallyClosed _
+  · rw [Stacks.AlgebraicGeometry.ringKrullDim_stalk_eq_of_etale (W.ι ≫ pullback.fst g q) v, hdim, hsq]
+    exact (Stacks.AlgebraicGeometry.ringKrullDim_stalk_eq_of_etale q _).symm
 
 /-- A morphism sends the point of `X` cut out by a prime `Q` of `𝒪_{X,x}` to the point of `Y` cut
 out by the contraction of `Q` to `𝒪_{Y,f x}`. -/
-private lemma apply_fromSpecStalk_eq {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
+private lemma _root_.Stacks.AlgebraicGeometry.apply_fromSpecStalk_eq {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
     (Q : (Spec (X.presheaf.stalk x) : Scheme.{u})) :
     f (X.fromSpecStalk x Q) = Y.fromSpecStalk (f x) (Spec.map (f.stalkMap x) Q) := by
   rw [← Scheme.Hom.comp_apply, ← Scheme.SpecMap_stalkMap_fromSpecStalk f, Scheme.Hom.comp_apply]
@@ -249,14 +249,14 @@ under `r` of the point of `W` cut out by a prime of `𝒪_{W,v}`.
 The generizations of `r v` are the primes of `𝒪_{V', r v}` ([Stacks, Tag 01J7]); the stalk map of
 `r` is flat, so it has going down and such a prime is the contraction of a prime `Q` of `𝒪_{W,v}`;
 and `r` carries the point cut out by `Q` to the point cut out by its contraction. -/
-private lemma exists_apply_fromSpecStalk_eq_of_specializes_of_etale {W V' : Scheme.{u}}
+private lemma _root_.Stacks.AlgebraicGeometry.exists_apply_fromSpecStalk_eq_of_specializes_of_etale {W V' : Scheme.{u}}
     [IsLocallyNoetherian W] [IsLocallyNoetherian V']
     (r : W ⟶ V') [Etale r] (v : W) (z' : V') (hz' : z' ⤳ r v) :
     ∃ Q : (Spec (W.presheaf.stalk v) : Scheme.{u}), r (W.fromSpecStalk v Q) = z' := by
   obtain ⟨P, hP⟩ := (show z' ∈ Set.range (V'.fromSpecStalk (r v)) by
     simpa only [Scheme.range_fromSpecStalk, Set.mem_ofPred_eq] using hz')
-  have hrEt : RingHom.IsEtaleLocalHom (r.stalkMap v).hom :=
-    (etale_iff_forall_isEtaleAt r).mp inferInstance v
+  have hrEt : Stacks.RingHom.IsEtaleLocalHom (r.stalkMap v).hom :=
+    (Stacks.AlgebraicGeometry.etale_iff_forall_isEtaleAt r).mp inferInstance v
   let : Algebra (V'.presheaf.stalk (r v)) (W.presheaf.stalk v) := (r.stalkMap v).hom.toAlgebra
   have halgr : algebraMap (V'.presheaf.stalk (r v)) (W.presheaf.stalk v) =
       (r.stalkMap v).hom := RingHom.algebraMap_toAlgebra _
@@ -277,7 +277,7 @@ private lemma exists_apply_fromSpecStalk_eq_of_specializes_of_etale {W V' : Sche
     change Ideal.comap (r.stalkMap v).hom Q.asIdeal = P.asIdeal
     rw [← halgr]
     exact (hQover.over).symm
-  exact ⟨Q, by rw [apply_fromSpecStalk_eq, hmapQ, hP]⟩
+  exact ⟨Q, by rw [Stacks.AlgebraicGeometry.apply_fromSpecStalk_eq, hmapQ, hP]⟩
 
 /-- **Going down for the finite morphism of the model**, in the form of equality of dimensions:
 if `p : W ⟶ Bs` is finite with `v` the only point over `p v`, `𝒪_{Bs, p v}` is regular, `𝒪_{W,v}`
@@ -287,17 +287,17 @@ of `Bs` agree at the point cut out by any prime `Q` of `𝒪_{W,v}`.
 Both sides are heights of corresponding primes ([Stacks, Tag 01J7]) — the local ring of `W` at `v`
 is a finite algebra over that of `Bs` at `p v` ([Stacks, Tag 05B8]) — and those heights agree by
 `Stacks.PurityBranchLocus.height_eq_height_of_finite_of_isRegularLocalRing`. -/
-private lemma ringKrullDim_stalk_fromSpecStalk_eq_of_isFinite {W Bs : Scheme.{u}} (p : W ⟶ Bs)
+private lemma _root_.Stacks.AlgebraicGeometry.ringKrullDim_stalk_fromSpecStalk_eq_of_isFinite {W Bs : Scheme.{u}} (p : W ⟶ Bs)
     [IsFinite p] [IsLocallyNoetherian W] [IsLocallyNoetherian Bs] (v : W)
     (hvuniq : ∀ y : W, p y = p v → y = v)
     (hAreg : IsRegularLocalRing (Bs.presheaf.stalk (p v)))
-    (hBnormal : IsNormalRing (W.presheaf.stalk v))
+    (hBnormal : Stacks.IsNormalRing (W.presheaf.stalk v))
     (hdimAB : ringKrullDim (W.presheaf.stalk v) = ringKrullDim (Bs.presheaf.stalk (p v)))
     (Q : (Spec (W.presheaf.stalk v) : Scheme.{u})) :
     ringKrullDim (W.presheaf.stalk (W.fromSpecStalk v Q)) =
       ringKrullDim (Bs.presheaf.stalk (p (W.fromSpecStalk v Q))) := by
   have hfinstalk : (p.stalkMap v).hom.Finite :=
-    finite_stalkMap_of_preimage_singleton p v
+    Stacks.AlgebraicGeometry.finite_stalkMap_of_preimage_singleton p v
       (Set.eq_singleton_iff_unique_mem.mpr ⟨rfl, fun y hy => hvuniq y hy⟩)
   let : Algebra (Bs.presheaf.stalk (p v)) (W.presheaf.stalk v) := (p.stalkMap v).hom.toAlgebra
   have halgp : algebraMap (Bs.presheaf.stalk (p v)) (W.presheaf.stalk v) =
@@ -312,14 +312,14 @@ private lemma ringKrullDim_stalk_fromSpecStalk_eq_of_isFinite {W Bs : Scheme.{u}
       hAreg hBnormal hdimAB _ Q.asIdeal
   have hpw : p (W.fromSpecStalk v Q) = Bs.fromSpecStalk (p v)
       (⟨Ideal.under (Bs.presheaf.stalk (p v)) Q.asIdeal, hPprime⟩ : PrimeSpectrum _) := by
-    rw [apply_fromSpecStalk_eq]
+    rw [Stacks.AlgebraicGeometry.apply_fromSpecStalk_eq]
     congr 1
   calc ringKrullDim (W.presheaf.stalk (W.fromSpecStalk v Q))
-      = (Q.asIdeal.height : WithBot ℕ∞) := ringKrullDim_stalk_fromSpecStalk W v Q
+      = (Q.asIdeal.height : WithBot ℕ∞) := Stacks.AlgebraicGeometry.ringKrullDim_stalk_fromSpecStalk W v Q
     _ = ((Ideal.under (Bs.presheaf.stalk (p v)) Q.asIdeal).height : WithBot ℕ∞) := by rw [hQP]
     _ = ringKrullDim (Bs.presheaf.stalk (p (W.fromSpecStalk v Q))) := by
         rw [hpw]
-        exact (ringKrullDim_stalk_fromSpecStalk Bs (p v)
+        exact (Stacks.AlgebraicGeometry.ringKrullDim_stalk_fromSpecStalk Bs (p v)
           (⟨Ideal.under (Bs.presheaf.stalk (p v)) Q.asIdeal, hPprime⟩ : PrimeSpectrum _)).symm
 
 /-- In the situation of [Stacks, Tag 02LK] — a morphism `g` made finite near `z` by an elementary
@@ -331,7 +331,7 @@ The generizations of `z` lift to generizations of `v` along the flat étale proj
 (`AlgebraicGeometry.exists_apply_fromSpecStalk_eq_of_specializes_of_etale`), and there the two
 dimensions agree because the finite local homomorphism `𝒪_{Bs,b} → 𝒪_{W,v}` has going down
 (`AlgebraicGeometry.ringKrullDim_stalk_fromSpecStalk_eq_of_isFinite`). -/
-private lemma ringKrullDim_stalk_eq_of_isFiniteNeighborhoodAt
+private lemma _root_.Stacks.AlgebraicGeometry.ringKrullDim_stalk_eq_of_isFiniteNeighborhoodAt
     {V' U' : Scheme.{u}} (g : V' ⟶ U') [IsLocallyNoetherian V'] [IsLocallyNoetherian U']
     [LocallyOfFiniteType g] (z : V')
     {Bs : Scheme.{u}} (q : Bs ⟶ U') [Etale q] (b : Bs) (W : (pullback g q).Opens)
@@ -339,7 +339,7 @@ private lemma ringKrullDim_stalk_eq_of_isFiniteNeighborhoodAt
     (hv : (W.ι ≫ pullback.snd g q) v = b)
     (hvuniq : ∀ y : W.toScheme, (W.ι ≫ pullback.snd g q) y = b → y = v)
     (hrv : (W.ι ≫ pullback.fst g q) v = z)
-    (hX : IsNormalRing (V'.presheaf.stalk z))
+    (hX : Stacks.IsNormalRing (V'.presheaf.stalk z))
     (hY : IsRegularLocalRing (U'.presheaf.stalk (g z)))
     (hdim : ringKrullDim (V'.presheaf.stalk z) = ringKrullDim (U'.presheaf.stalk (g z)))
     (z' : V') (hz' : z' ⤳ z) :
@@ -347,28 +347,28 @@ private lemma ringKrullDim_stalk_eq_of_isFiniteNeighborhoodAt
   subst hv
   subst hrv
   obtain ⟨_, _, _, hAreg, hBnormal, hdimAB⟩ :=
-    etale_isLocallyNoetherian_isRegularLocalRing_isNormalRing_of_etale g q W v hX hY hdim
+    Stacks.AlgebraicGeometry.etale_isLocallyNoetherian_isRegularLocalRing_isNormalRing_of_etale g q W v hX hY hdim
   set p := W.ι ≫ pullback.snd g q
   set r := W.ι ≫ pullback.fst g q
   -- The commuting square of the four points.
-  have hsq : ∀ y : W.toScheme, g (r y) = q (p y) := apply_comp_fst_eq_apply_comp_snd g q W
+  have hsq : ∀ y : W.toScheme, g (r y) = q (p y) := Stacks.AlgebraicGeometry.apply_comp_fst_eq_apply_comp_snd g q W
   -- The generization `z'` of `z = r v` comes from a prime `Q` of `𝒪_{W,v}`.
-  obtain ⟨Q, hQ⟩ := exists_apply_fromSpecStalk_eq_of_specializes_of_etale r v z' hz'
+  obtain ⟨Q, hQ⟩ := Stacks.AlgebraicGeometry.exists_apply_fromSpecStalk_eq_of_specializes_of_etale r v z' hz'
   calc ringKrullDim (V'.presheaf.stalk z')
       = ringKrullDim (W.toScheme.presheaf.stalk (W.toScheme.fromSpecStalk v Q)) := by
-        rw [← hQ, ringKrullDim_stalk_eq_of_etale r (W.toScheme.fromSpecStalk v Q)]
+        rw [← hQ, Stacks.AlgebraicGeometry.ringKrullDim_stalk_eq_of_etale r (W.toScheme.fromSpecStalk v Q)]
     _ = ringKrullDim (Bs.presheaf.stalk (p (W.toScheme.fromSpecStalk v Q))) :=
-        ringKrullDim_stalk_fromSpecStalk_eq_of_isFinite p v hvuniq hAreg hBnormal hdimAB Q
+        Stacks.AlgebraicGeometry.ringKrullDim_stalk_fromSpecStalk_eq_of_isFinite p v hvuniq hAreg hBnormal hdimAB Q
     _ = ringKrullDim (U'.presheaf.stalk (g z')) := by
-        rw [ringKrullDim_stalk_eq_of_etale q (p (W.toScheme.fromSpecStalk v Q)),
+        rw [Stacks.AlgebraicGeometry.ringKrullDim_stalk_eq_of_etale q (p (W.toScheme.fromSpecStalk v Q)),
           ← hsq (W.toScheme.fromSpecStalk v Q), hQ]
 
 /-- A prime of the sections over an affine open `V` cut out by a point equal to `v` is the prime
 cut out by `v`. -/
-private lemma eq_primeIdealOf_of_fromSpec_eq {W : Scheme.{u}} {V : W.Opens} (hV : IsAffineOpen V)
+private lemma _root_.Stacks.AlgebraicGeometry.eq_primeIdealOf_of_fromSpec_eq {W : Scheme.{u}} {V : W.Opens} (hV : IsAffineOpen V)
     (J : PrimeSpectrum Γ(W, V)) {v : W} (hv : v ∈ V) (h : hV.fromSpec J = v) :
     J = hV.primeIdealOf ⟨v, hv⟩ := by
-  rw [← hV.primeIdealOf_fromSpec J (hV.range_fromSpec.le ⟨_, rfl⟩)]
+  rw [← (Stacks.AlgebraicGeometry.IsAffineOpen.primeIdealOf_fromSpec hV J (hV.range_fromSpec.le ⟨_, rfl⟩))]
   congr 1
   exact Subtype.ext h
 
@@ -376,7 +376,7 @@ private lemma eq_primeIdealOf_of_fromSpec_eq {W : Scheme.{u}} {V : W.Opens} (hV 
 sections over an affine open `Ua` of `Bs` and its preimage in `W`, when `v` is the only point of
 `W` over `p v`: a prime of `Γ(W, p ⁻¹ᵁ Ua)` lying over the prime of `Γ(Bs, Ua)` cut out by `p v`
 is cut out by a point of `W` over `p v`, hence by `v`. -/
-private lemma primesOver_eq_singleton_primeIdealOf_of_unique_preimage {W Bs : Scheme.{u}}
+private lemma _root_.Stacks.AlgebraicGeometry.primesOver_eq_singleton_primeIdealOf_of_unique_preimage {W Bs : Scheme.{u}}
     (p : W ⟶ Bs) (v : W) (hvuniq : ∀ y : W, p y = p v → y = v)
     {Ua : Bs.Opens} (hUa : IsAffineOpen Ua) (hvUa : v ∈ p ⁻¹ᵁ Ua)
     (hVa : IsAffineOpen (p ⁻¹ᵁ Ua)) [Algebra Γ(Bs, Ua) Γ(W, p ⁻¹ᵁ Ua)]
@@ -395,7 +395,7 @@ private lemma primesOver_eq_singleton_primeIdealOf_of_unique_preimage {W Bs : Sc
   set y := hVa.fromSpec (⟨J, hJ.1⟩ : PrimeSpectrum _)
   have hyVa : y ∈ p ⁻¹ᵁ Ua := hVa.range_fromSpec.le ⟨_, rfl⟩
   have hyJ : hVa.primeIdealOf ⟨y, hyVa⟩ = (⟨J, hJ.1⟩ : PrimeSpectrum _) :=
-    hVa.primeIdealOf_fromSpec _ hyVa
+    (Stacks.AlgebraicGeometry.IsAffineOpen.primeIdealOf_fromSpec hVa _ hyVa)
   have hunder : (hUa.primeIdealOf ⟨p y, hyVa⟩) = (hUa.primeIdealOf ⟨p v, hvUa⟩) := by
     rw [← hcomapv y hyVa, ← hcomapv v hvUa, hyJ]
     refine PrimeSpectrum.ext ?_
@@ -407,15 +407,15 @@ private lemma primesOver_eq_singleton_primeIdealOf_of_unique_preimage {W Bs : Sc
     rw [hunder] at h1
     exact h1.symm.trans (hUa.fromSpec_primeIdealOf (⟨p v, hvUa⟩ : Ua))
   exact congrArg PrimeSpectrum.asIdeal
-    (eq_primeIdealOf_of_fromSpec_eq hVa ⟨J, hJ.1⟩ hvUa (hvuniq y hpy))
+    (Stacks.AlgebraicGeometry.eq_primeIdealOf_of_fromSpec_eq hVa ⟨J, hJ.1⟩ hvUa (hvuniq y hpy))
 
 /-- **Étaleness below the prime cut out by `v`.** A prime of `Γ(W, p ⁻¹ᵁ Ua)` strictly below the
 one cut out by `v` is cut out by a proper generization of `v`, so `p` is étale there by
 hypothesis, and étaleness of the stalk map is étaleness of the algebra of sections at that prime,
 [Stacks, Tag 039N]. -/
-private lemma isEtaleAt_of_lt_primeIdealOf {W Bs : Scheme.{u}} [IsLocallyNoetherian W]
+private lemma _root_.Stacks.AlgebraicGeometry.isEtaleAt_of_lt_primeIdealOf {W Bs : Scheme.{u}} [IsLocallyNoetherian W]
     [IsLocallyNoetherian Bs] (p : W ⟶ Bs) [IsFinite p] (v : W)
-    (haway : ∀ y : W, y ⤳ v → y ≠ v → EtaleAt p y)
+    (haway : ∀ y : W, y ⤳ v → y ≠ v → Stacks.AlgebraicGeometry.EtaleAt p y)
     {Ua : Bs.Opens} (hUa : IsAffineOpen Ua) (hvUa : v ∈ p ⁻¹ᵁ Ua)
     (hVa : IsAffineOpen (p ⁻¹ᵁ Ua)) (J : Ideal Γ(W, p ⁻¹ᵁ Ua)) (hJ : J.IsPrime)
     (hJle : J ≤ (hVa.primeIdealOf ⟨v, hvUa⟩).asIdeal)
@@ -425,7 +425,7 @@ private lemma isEtaleAt_of_lt_primeIdealOf {W Bs : Scheme.{u}} [IsLocallyNoether
   set y := hVa.fromSpec (⟨J, hJ⟩ : PrimeSpectrum _)
   have hyVa : y ∈ p ⁻¹ᵁ Ua := hVa.range_fromSpec.le ⟨_, rfl⟩
   have hyJ : hVa.primeIdealOf ⟨y, hyVa⟩ = (⟨J, hJ⟩ : PrimeSpectrum _) :=
-    hVa.primeIdealOf_fromSpec _ hyVa
+    (Stacks.AlgebraicGeometry.IsAffineOpen.primeIdealOf_fromSpec hVa _ hyVa)
   -- `y` is a proper generization of `v`.
   have hyv : y ⤳ v := by
     have hsp : (⟨J, hJ⟩ : PrimeSpectrum _) ⤳ (hVa.primeIdealOf ⟨v, hvUa⟩) :=
@@ -436,10 +436,10 @@ private lemma isEtaleAt_of_lt_primeIdealOf {W Bs : Scheme.{u}} [IsLocallyNoether
     intro hcon
     refine hJne ?_
     exact congrArg PrimeSpectrum.asIdeal
-      (eq_primeIdealOf_of_fromSpec_eq hVa ⟨J, hJ⟩ hvUa hcon)
-  have hstalkEt : RingHom.IsEtaleLocalHom (p.stalkMap y).hom :=
-    (isEtaleAt_iff_etaleAt p y).mpr (haway y hyv hyne)
-  have := (isEtaleLocalHom_iff_isEtaleAt_affine p y (p ⁻¹ᵁ Ua) hVa hyVa Ua hUa le_rfl).mp
+      (Stacks.AlgebraicGeometry.eq_primeIdealOf_of_fromSpec_eq hVa ⟨J, hJ⟩ hvUa hcon)
+  have hstalkEt : Stacks.RingHom.IsEtaleLocalHom (p.stalkMap y).hom :=
+    (Stacks.AlgebraicGeometry.isEtaleAt_iff_etaleAt p y).mpr (haway y hyv hyne)
+  have := (Stacks.AlgebraicGeometry.isEtaleLocalHom_iff_isEtaleAt_affine p y (p ⁻¹ᵁ Ua) hVa hyVa Ua hUa le_rfl).mp
     hstalkEt
   rwa [hyJ] at this
 
@@ -453,16 +453,16 @@ The two local rings are the localizations of the rings of sections over an affin
 `Bs` and its preimage in `W`, at the primes cut out by `p v` and by `v`, and the one is a finite
 algebra over the other ([Stacks, Tag 05B8]). That is precisely the situation of
 `Stacks.PurityBranchLocus.isCohenMacaulayLocalRing_of_purityFiniteNormal`. -/
-private lemma isCohenMacaulayLocalRing_stalk_of_purityFiniteNormal
+private lemma _root_.Stacks.AlgebraicGeometry.isCohenMacaulayLocalRing_stalk_of_purityFiniteNormal
     (hPurity : Stacks.PurityBranchLocus.PurityFiniteNormal.{u})
     {W Bs : Scheme.{u}} [IsLocallyNoetherian W] [IsLocallyNoetherian Bs] (p : W ⟶ Bs)
     [IsFinite p] (v : W) (hvuniq : ∀ y : W, p y = p v → y = v)
     (hAreg : IsRegularLocalRing (Bs.presheaf.stalk (p v)))
-    (hBnormal : IsNormalRing (W.presheaf.stalk v))
+    (hBnormal : Stacks.IsNormalRing (W.presheaf.stalk v))
     (hdimAB : ringKrullDim (W.presheaf.stalk v) = ringKrullDim (Bs.presheaf.stalk (p v)))
     (hdim2 : (2 : WithBot ℕ∞) ≤ ringKrullDim (Bs.presheaf.stalk (p v)))
-    (haway : ∀ y : W, y ⤳ v → y ≠ v → EtaleAt p y) :
-    IsCohenMacaulayLocalRing (W.presheaf.stalk v) := by
+    (haway : ∀ y : W, y ⤳ v → y ≠ v → Stacks.AlgebraicGeometry.EtaleAt p y) :
+    Stacks.IsCohenMacaulayLocalRing (W.presheaf.stalk v) := by
   -- An affine open of the base and its preimage, over which `p` is a finite ring map.
   obtain ⟨Ua, hUa, hbUa, -⟩ :=
     exists_isAffineOpen_mem_and_subset (show p v ∈ (⊤ : Bs.Opens) by simp)
@@ -499,10 +499,10 @@ private lemma isCohenMacaulayLocalRing_stalk_of_purityFiniteNormal
         (p.stalkMap v).hom ((Bs.presheaf.germ Ua (p v) hbUa).hom y)
       rw [Scheme.Hom.appLE_eq_app, Scheme.Hom.germ_stalkMap_apply]
   have huniq : 𝔭.primesOver Γ(W, p ⁻¹ᵁ Ua) = {𝔮} :=
-    primesOver_eq_singleton_primeIdealOf_of_unique_preimage p v hvuniq hUa hvVa hVa halgTC
+    Stacks.AlgebraicGeometry.primesOver_eq_singleton_primeIdealOf_of_unique_preimage p v hvuniq hUa hvVa hVa halgTC
   exact Stacks.PurityBranchLocus.isCohenMacaulayLocalRing_of_purityFiniteNormal hPurity 𝔭 𝔮
     huniq hAreg hBnormal hdimAB hdim2
-    fun J hJ hJle hJne => isEtaleAt_of_lt_primeIdealOf p v haway hUa hvVa hVa J hJ hJle hJne
+    fun J hJ hJle hJne => Stacks.AlgebraicGeometry.isEtaleAt_of_lt_primeIdealOf p v haway hUa hvVa hVa J hJ hJle hJne
 
 /-- In the situation of [Stacks, Tag 02LK] — a morphism `g` made finite near `z` by an elementary
 étale change `q` of the base, with `v` the only point of the finite open `W` over the
@@ -515,7 +515,7 @@ Cohen–Macaulayness of `𝒪_{W,v}` is
 morphism `W ⟶ Bs`; its hypothesis of étaleness at the points strictly generizing `v` is what
 [Stacks, Tag 039N] reads off the hypothesis on `g`. Cohen–Macaulayness then descends to
 `𝒪_{V',z}` along the étale projection, [Stacks, Tag 025Q]. -/
-private lemma isCohenMacaulayLocalRing_stalk_of_isFiniteNeighborhoodAt
+private lemma _root_.Stacks.AlgebraicGeometry.isCohenMacaulayLocalRing_stalk_of_isFiniteNeighborhoodAt
     (hPurity : Stacks.PurityBranchLocus.PurityFiniteNormal.{u})
     {V' U' : Scheme.{u}} (g : V' ⟶ U') [IsLocallyNoetherian V'] [IsLocallyNoetherian U']
     [LocallyOfFiniteType g] (z : V')
@@ -524,60 +524,60 @@ private lemma isCohenMacaulayLocalRing_stalk_of_isFiniteNeighborhoodAt
     (hv : (W.ι ≫ pullback.snd g q) v = b)
     (hvuniq : ∀ y : W.toScheme, (W.ι ≫ pullback.snd g q) y = b → y = v)
     (hrv : (W.ι ≫ pullback.fst g q) v = z)
-    (hX : IsNormalRing (V'.presheaf.stalk z))
+    (hX : Stacks.IsNormalRing (V'.presheaf.stalk z))
     (hY : IsRegularLocalRing (U'.presheaf.stalk (g z)))
     (hdim : ringKrullDim (V'.presheaf.stalk z) = ringKrullDim (U'.presheaf.stalk (g z)))
     (hdim2 : (2 : WithBot ℕ∞) ≤ ringKrullDim (V'.presheaf.stalk z))
-    (haway : ∀ z' : V', z' ⤳ z → z' ≠ z → EtaleAt g z') :
-    IsCohenMacaulayLocalRing (V'.presheaf.stalk z) := by
+    (haway : ∀ z' : V', z' ⤳ z → z' ≠ z → Stacks.AlgebraicGeometry.EtaleAt g z') :
+    Stacks.IsCohenMacaulayLocalRing (V'.presheaf.stalk z) := by
   subst hv
   subst hrv
   obtain ⟨_, _, _, hAreg, hBnormal, hdimAB⟩ :=
-    etale_isLocallyNoetherian_isRegularLocalRing_isNormalRing_of_etale g q W v hX hY hdim
+    Stacks.AlgebraicGeometry.etale_isLocallyNoetherian_isRegularLocalRing_isNormalRing_of_etale g q W v hX hY hdim
   set p := W.ι ≫ pullback.snd g q with hp
   set r := W.ι ≫ pullback.fst g q with hr
-  have hrEt : RingHom.IsEtaleLocalHom (r.stalkMap v).hom :=
-    (etale_iff_forall_isEtaleAt r).mp inferInstance v
+  have hrEt : Stacks.RingHom.IsEtaleLocalHom (r.stalkMap v).hom :=
+    (Stacks.AlgebraicGeometry.etale_iff_forall_isEtaleAt r).mp inferInstance v
   -- Étaleness of `p` at the proper generizations of `v`, from that of `g` at those of `z = r v`.
-  have hawayp : ∀ y : W.toScheme, y ⤳ v → y ≠ v → EtaleAt p y := by
+  have hawayp : ∀ y : W.toScheme, y ⤳ v → y ≠ v → Stacks.AlgebraicGeometry.EtaleAt p y := by
     intro y hyv hyne
     have hrne : r y ≠ r v := by
       intro hcon
-      have hlt := ringKrullDim_stalk_lt_of_specializes hyv hyne
-      rw [ringKrullDim_stalk_eq_of_etale r y, ringKrullDim_stalk_eq_of_etale r v, hcon] at hlt
+      have hlt := Stacks.AlgebraicGeometry.ringKrullDim_stalk_lt_of_specializes hyv hyne
+      rw [Stacks.AlgebraicGeometry.ringKrullDim_stalk_eq_of_etale r y, Stacks.AlgebraicGeometry.ringKrullDim_stalk_eq_of_etale r v, hcon] at hlt
       exact lt_irrefl _ hlt
-    have hEtsnd : EtaleAt (pullback.snd g q) (W.ι y) := by
-      refine (etaleAt_iff_of_isPullback (IsPullback.of_hasPullback g q)
+    have hEtsnd : Stacks.AlgebraicGeometry.EtaleAt (pullback.snd g q) (W.ι y) := by
+      refine (Stacks.AlgebraicGeometry.etaleAt_iff_of_isPullback (IsPullback.of_hasPullback g q)
         (Or.inr (inferInstance : Flat q)) (W.ι y)).mp ?_
       have hr' : pullback.fst g q (W.ι y) = r y := by rw [hr, Scheme.Hom.comp_apply]
       rw [hr']
       exact haway (r y) (r.base.hom.map_specializes hyv) hrne
     rw [hp]
-    exact etaleAt_comp W.ι (pullback.snd g q) (x := y)
-      ((etale_iff_forall_etaleAt W.ι).mp inferInstance y) hEtsnd
-  have hCM : IsCohenMacaulayLocalRing (W.toScheme.presheaf.stalk v) :=
-    isCohenMacaulayLocalRing_stalk_of_purityFiniteNormal hPurity p v hvuniq hAreg hBnormal hdimAB
-      (by rwa [← hdimAB, ringKrullDim_stalk_eq_of_etale r v]) hawayp
-  exact (RingHom.isCohenMacaulayLocalRing_iff_of_isEtaleLocalHom (r.stalkMap v).hom hrEt).mpr hCM
+    exact Stacks.AlgebraicGeometry.etaleAt_comp W.ι (pullback.snd g q) (x := y)
+      ((Stacks.AlgebraicGeometry.etale_iff_forall_etaleAt W.ι).mp inferInstance y) hEtsnd
+  have hCM : Stacks.IsCohenMacaulayLocalRing (W.toScheme.presheaf.stalk v) :=
+    Stacks.AlgebraicGeometry.isCohenMacaulayLocalRing_stalk_of_purityFiniteNormal hPurity p v hvuniq hAreg hBnormal hdimAB
+      (by rwa [← hdimAB, Stacks.AlgebraicGeometry.ringKrullDim_stalk_eq_of_etale r v]) hawayp
+  exact (Stacks.RingHom.isCohenMacaulayLocalRing_iff_of_isEtaleLocalHom (r.stalkMap v).hom hrEt).mpr hCM
 
 /-- **Restriction to the quasi-finite locus.** If `f` is quasi-finite at `x` and `𝒪_{X,x}` is
 normal, the point `x` lifts to a point `x₁` of the quasi-finite locus, which is locally Noetherian,
 at which `ι ≫ f` is quasi-finite and whose local ring is normal of the same dimension as `𝒪_{X,x}`
 (an open immersion changes neither). -/
-private lemma exists_quasiFiniteAt_restrict_quasiFiniteLocus {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsLocallyNoetherian X] (x : X) (hX : IsNormalRing (X.presheaf.stalk x))
-    (hqf : quasiFiniteAt f x) :
-    ∃ x₁ : (quasiFiniteLocus f).toScheme, (quasiFiniteLocus f).ι x₁ = x ∧
-      IsLocallyNoetherian (quasiFiniteLocus f).toScheme ∧
-      ringKrullDim ((quasiFiniteLocus f).toScheme.presheaf.stalk x₁) =
+private lemma _root_.Stacks.AlgebraicGeometry.exists_quasiFiniteAt_restrict_quasiFiniteLocus {X Y : Scheme.{u}} (f : X ⟶ Y)
+    [IsLocallyNoetherian X] (x : X) (hX : Stacks.IsNormalRing (X.presheaf.stalk x))
+    (hqf : Stacks.AlgebraicGeometry.quasiFiniteAt f x) :
+    ∃ x₁ : (Stacks.AlgebraicGeometry.quasiFiniteLocus f).toScheme, (Stacks.AlgebraicGeometry.quasiFiniteLocus f).ι x₁ = x ∧
+      IsLocallyNoetherian (Stacks.AlgebraicGeometry.quasiFiniteLocus f).toScheme ∧
+      ringKrullDim ((Stacks.AlgebraicGeometry.quasiFiniteLocus f).toScheme.presheaf.stalk x₁) =
         ringKrullDim (X.presheaf.stalk x) ∧
-      IsNormalRing ((quasiFiniteLocus f).toScheme.presheaf.stalk x₁) ∧
-      quasiFiniteAt ((quasiFiniteLocus f).ι ≫ f) x₁ := by
-  let x₁ : (quasiFiniteLocus f).toScheme := ⟨x, (mem_quasiFiniteLocus_iff f x).mpr hqf⟩
-  exact ⟨x₁, rfl, LocallyOfFiniteType.isLocallyNoetherian (quasiFiniteLocus f).ι,
-    ringKrullDim_stalk_eq_of_etale (quasiFiniteLocus f).ι x₁,
-    IsNormalRing.congr (asIso ((quasiFiniteLocus f).ι.stalkMap x₁)).commRingCatIsoToRingEquiv hX,
-    ⟨finiteTypeAt_of_locallyOfFiniteType ((quasiFiniteLocus f).ι ≫ f) x₁,
+      Stacks.IsNormalRing ((Stacks.AlgebraicGeometry.quasiFiniteLocus f).toScheme.presheaf.stalk x₁) ∧
+      Stacks.AlgebraicGeometry.quasiFiniteAt ((Stacks.AlgebraicGeometry.quasiFiniteLocus f).ι ≫ f) x₁ := by
+  let x₁ : (Stacks.AlgebraicGeometry.quasiFiniteLocus f).toScheme := ⟨x, (Stacks.AlgebraicGeometry.mem_quasiFiniteLocus_iff f x).mpr hqf⟩
+  exact ⟨x₁, rfl, LocallyOfFiniteType.isLocallyNoetherian (Stacks.AlgebraicGeometry.quasiFiniteLocus f).ι,
+    Stacks.AlgebraicGeometry.ringKrullDim_stalk_eq_of_etale (Stacks.AlgebraicGeometry.quasiFiniteLocus f).ι x₁,
+    Stacks.IsNormalRing.congr (asIso ((Stacks.AlgebraicGeometry.quasiFiniteLocus f).ι.stalkMap x₁)).commRingCatIsoToRingEquiv hX,
+    ⟨Stacks.AlgebraicGeometry.finiteTypeAt_of_locallyOfFiniteType ((Stacks.AlgebraicGeometry.quasiFiniteLocus f).ι ≫ f) x₁,
       Scheme.Hom.quasiFiniteAt_comp_iff_of_isOpenImmersion.mpr hqf.2⟩⟩
 
 /-! ### Equality of dimensions at the generizations -/
@@ -593,29 +593,29 @@ available: see `AlgebraicGeometry.ringKrullDim_stalk_eq_of_isFiniteNeighborhoodA
 that model is harmless because the quasi-finite locus is open, so it contains every generization
 of `x`, and because an open immersion changes neither the dimension nor the normality of a local
 ring. -/
-public theorem ringKrullDim_stalk_eq_of_specializes_of_quasiFiniteAt
+public theorem _root_.Stacks.AlgebraicGeometry.ringKrullDim_stalk_eq_of_specializes_of_quasiFiniteAt
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (x : X)
-    (hX : IsNormalRing (X.presheaf.stalk x))
+    (hX : Stacks.IsNormalRing (X.presheaf.stalk x))
     (hY : IsRegularLocalRing (Y.presheaf.stalk (f x)))
-    (hqf : quasiFiniteAt f x)
+    (hqf : Stacks.AlgebraicGeometry.quasiFiniteAt f x)
     (hdim : ringKrullDim (X.presheaf.stalk x) = ringKrullDim (Y.presheaf.stalk (f x)))
     (x' : X) (hx' : x' ⤳ x) :
     ringKrullDim (X.presheaf.stalk x') = ringKrullDim (Y.presheaf.stalk (f x')) := by
   classical
   obtain ⟨x₁, rfl, _, hdimZ, hXZ, hqfZ⟩ :=
-    exists_quasiFiniteAt_restrict_quasiFiniteLocus f x hX hqf
-  set x'₁ : (quasiFiniteLocus f).toScheme := ⟨x',
-      hx'.mem_open (quasiFiniteLocus f).is_open' x₁.property⟩
+    Stacks.AlgebraicGeometry.exists_quasiFiniteAt_restrict_quasiFiniteLocus f x hX hqf
+  set x'₁ : (Stacks.AlgebraicGeometry.quasiFiniteLocus f).toScheme := ⟨x',
+      hx'.mem_open (Stacks.AlgebraicGeometry.quasiFiniteLocus f).is_open' x₁.property⟩
   have hspec : x'₁ ⤳ x₁ :=
-    ((quasiFiniteLocus f).ι.isEmbedding.isInducing).specializes_iff.mp hx'
+    ((Stacks.AlgebraicGeometry.quasiFiniteLocus f).ι.isEmbedding.isInducing).specializes_iff.mp hx'
   -- Make the morphism finite near the point and run the going-down step there.
   obtain ⟨N⟩ := Stacks.Flatness.exists_etaleNeighborhood_finiteAt
-    ((quasiFiniteLocus f).ι ≫ f) x₁
-    (((quasiFiniteAt_tfae ((quasiFiniteLocus f).ι ≫ f) x₁).out 1 2).mp hqfZ)
+    ((Stacks.AlgebraicGeometry.quasiFiniteLocus f).ι ≫ f) x₁
+    (((Stacks.AlgebraicGeometry.quasiFiniteAt_tfae ((Stacks.AlgebraicGeometry.quasiFiniteLocus f).ι ≫ f) x₁).out 1 2).mp hqfZ)
   obtain ⟨hfin, ⟨v, hv, hvuniq⟩, hvspec⟩ := N.spec
-  exact (ringKrullDim_stalk_eq_of_etale (quasiFiniteLocus f).ι x'₁).symm.trans <|
-    ringKrullDim_stalk_eq_of_isFiniteNeighborhoodAt
-    ((quasiFiniteLocus f).ι ≫ f) x₁ N.neighborhood.toBase N.neighborhood.point N.openSubscheme
+  exact (Stacks.AlgebraicGeometry.ringKrullDim_stalk_eq_of_etale (Stacks.AlgebraicGeometry.quasiFiniteLocus f).ι x'₁).symm.trans <|
+    Stacks.AlgebraicGeometry.ringKrullDim_stalk_eq_of_isFiniteNeighborhoodAt
+    ((Stacks.AlgebraicGeometry.quasiFiniteLocus f).ι ≫ f) x₁ N.neighborhood.toBase N.neighborhood.point N.openSubscheme
     hfin v hv hvuniq (hvspec v hv).1 hXZ hY (by rwa [hdimZ]) x'₁ hspec
 
 /-! ### Cohen–Macaulayness of the local ring at the point -/
@@ -629,41 +629,41 @@ every point strictly specializing to `x`. Then `𝒪_{X,x}` is Cohen–Macaulay.
 This is the étale-local reduction of [Stacks, Tag 0BMB] to [Stacks, Tag 0BMA]; see
 `AlgebraicGeometry.isCohenMacaulayLocalRing_stalk_of_isFiniteNeighborhoodAt` for the step carried
 out in the finite model. -/
-public theorem isMaximalCohenMacaulay_stalk_of_etaleAt_generizations
+public theorem _root_.Stacks.AlgebraicGeometry.isMaximalCohenMacaulay_stalk_of_etaleAt_generizations
     (hPurity : Stacks.PurityBranchLocus.PurityFiniteNormal.{u})
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (x : X)
-    (hX : IsNormalRing (X.presheaf.stalk x))
+    (hX : Stacks.IsNormalRing (X.presheaf.stalk x))
     (hY : IsRegularLocalRing (Y.presheaf.stalk (f x)))
-    (hqf : quasiFiniteAt f x)
+    (hqf : Stacks.AlgebraicGeometry.quasiFiniteAt f x)
     (hdim : ringKrullDim (X.presheaf.stalk x) = ringKrullDim (Y.presheaf.stalk (f x)))
     (hdim2 : (2 : WithBot ℕ∞) ≤ ringKrullDim (X.presheaf.stalk x))
-    (haway : ∀ x' : X, x' ⤳ x → x' ≠ x → EtaleAt f x') :
-    Module.IsMaximalCohenMacaulay (X.presheaf.stalk x) (X.presheaf.stalk x) := by
+    (haway : ∀ x' : X, x' ⤳ x → x' ≠ x → Stacks.AlgebraicGeometry.EtaleAt f x') :
+    Stacks.Module.IsMaximalCohenMacaulay (X.presheaf.stalk x) (X.presheaf.stalk x) := by
   classical
   obtain ⟨x₁, rfl, _, hdimZ, hXZ, hqfZ⟩ :=
-    exists_quasiFiniteAt_restrict_quasiFiniteLocus f x hX hqf
+    Stacks.AlgebraicGeometry.exists_quasiFiniteAt_restrict_quasiFiniteLocus f x hX hqf
   -- Étaleness at the proper generizations transfers to the restriction.
-  have hawayZ : ∀ z : (quasiFiniteLocus f).toScheme, z ⤳ x₁ → z ≠ x₁ →
-      EtaleAt ((quasiFiniteLocus f).ι ≫ f) z := by
+  have hawayZ : ∀ z : (Stacks.AlgebraicGeometry.quasiFiniteLocus f).toScheme, z ⤳ x₁ → z ≠ x₁ →
+      Stacks.AlgebraicGeometry.EtaleAt ((Stacks.AlgebraicGeometry.quasiFiniteLocus f).ι ≫ f) z := by
     intro z hz hne
-    refine etaleAt_comp (quasiFiniteLocus f).ι f (x := z)
-      ((etale_iff_forall_etaleAt (quasiFiniteLocus f).ι).mp inferInstance z) ?_
-    exact haway ((quasiFiniteLocus f).ι z) ((quasiFiniteLocus f).ι.base.hom.map_specializes hz)
+    refine Stacks.AlgebraicGeometry.etaleAt_comp (Stacks.AlgebraicGeometry.quasiFiniteLocus f).ι f (x := z)
+      ((Stacks.AlgebraicGeometry.etale_iff_forall_etaleAt (Stacks.AlgebraicGeometry.quasiFiniteLocus f).ι).mp inferInstance z) ?_
+    exact haway ((Stacks.AlgebraicGeometry.quasiFiniteLocus f).ι z) ((Stacks.AlgebraicGeometry.quasiFiniteLocus f).ι.base.hom.map_specializes hz)
       fun hcon => hne (Subtype.ext hcon)
   -- Make the morphism finite near the point and run the Cohen–Macaulay step there.
   obtain ⟨N⟩ := Stacks.Flatness.exists_etaleNeighborhood_finiteAt
-    ((quasiFiniteLocus f).ι ≫ f) x₁
-    (((quasiFiniteAt_tfae ((quasiFiniteLocus f).ι ≫ f) x₁).out 1 2).mp hqfZ)
+    ((Stacks.AlgebraicGeometry.quasiFiniteLocus f).ι ≫ f) x₁
+    (((Stacks.AlgebraicGeometry.quasiFiniteAt_tfae ((Stacks.AlgebraicGeometry.quasiFiniteLocus f).ι ≫ f) x₁).out 1 2).mp hqfZ)
   obtain ⟨hfin, ⟨v, hv, hvuniq⟩, hvspec⟩ := N.spec
-  have hCMZ : IsCohenMacaulayLocalRing
-      ((quasiFiniteLocus f).toScheme.presheaf.stalk x₁) :=
-    isCohenMacaulayLocalRing_stalk_of_isFiniteNeighborhoodAt hPurity
-      ((quasiFiniteLocus f).ι ≫ f) x₁ N.neighborhood.toBase N.neighborhood.point
+  have hCMZ : Stacks.IsCohenMacaulayLocalRing
+      ((Stacks.AlgebraicGeometry.quasiFiniteLocus f).toScheme.presheaf.stalk x₁) :=
+    Stacks.AlgebraicGeometry.isCohenMacaulayLocalRing_stalk_of_isFiniteNeighborhoodAt hPurity
+      ((Stacks.AlgebraicGeometry.quasiFiniteLocus f).ι ≫ f) x₁ N.neighborhood.toBase N.neighborhood.point
       N.openSubscheme hfin v hv hvuniq (hvspec v hv).1 hXZ hY
       (by rwa [hdimZ]) (by rwa [hdimZ]) hawayZ
-  refine (isCohenMacaulayLocalRing_iff_isMaximalCohenMacaulay _).mp ?_
-  exact (isCohenMacaulayLocalRing_iff_of_ringEquiv
-    (asIso ((quasiFiniteLocus f).ι.stalkMap x₁)).commRingCatIsoToRingEquiv).mpr hCMZ
+  refine (Stacks.isCohenMacaulayLocalRing_iff_isMaximalCohenMacaulay _).mp ?_
+  exact (Stacks.isCohenMacaulayLocalRing_iff_of_ringEquiv
+    (asIso ((Stacks.AlgebraicGeometry.quasiFiniteLocus f).ι.stalkMap x₁)).commRingCatIsoToRingEquiv).mpr hCMZ
 
 /-! ### The induction on the dimension -/
 
@@ -695,50 +695,50 @@ Cohen–Macaulayness of `𝒪_{X,x}` above it.",
   ega "IV 21.12.14" "(v), (v), special case",
   sga "1 X 3.1" "more general",
   sga "1 X 3.2" "more general"]
-public theorem etaleAt_of_quasiFiniteAt_of_unramifiedAt_codimensionOne
+public theorem _root_.Stacks.AlgebraicGeometry.etaleAt_of_quasiFiniteAt_of_unramifiedAt_codimensionOne
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (x : X)
-    (hX : IsNormalRing (X.presheaf.stalk x))
+    (hX : Stacks.IsNormalRing (X.presheaf.stalk x))
     (hY : IsRegularLocalRing (Y.presheaf.stalk (f x)))
-    (hqf : quasiFiniteAt f x)
+    (hqf : Stacks.AlgebraicGeometry.quasiFiniteAt f x)
     (hdim : ringKrullDim (X.presheaf.stalk x) = ringKrullDim (Y.presheaf.stalk (f x)))
     (hone : 1 ≤ ringKrullDim (X.presheaf.stalk x))
-    (hunr : ∀ x' : X, x' ⤳ x → ringKrullDim (X.presheaf.stalk x') = 1 → UnramifiedAt f x') :
-    EtaleAt f x := by
+    (hunr : ∀ x' : X, x' ⤳ x → ringKrullDim (X.presheaf.stalk x') = 1 → Stacks.AlgebraicGeometry.UnramifiedAt f x') :
+    Stacks.AlgebraicGeometry.EtaleAt f x := by
   obtain ⟨d, hd⟩ :=
     Stacks.ApproximationProperty.exists_natCast_eq_ringKrullDim (X.presheaf.stalk x)
   induction d using Nat.strong_induction_on generalizing X Y with
   | ind d ih =>
     by_cases hle2 : ringKrullDim (X.presheaf.stalk x) ≤ 2
-    · exact etaleAt_of_quasiFiniteAt_of_unramifiedAt_codimensionOne_of_dim_le_two f x hX hY
+    · exact Stacks.AlgebraicGeometry.etaleAt_of_quasiFiniteAt_of_unramifiedAt_codimensionOne_of_dim_le_two f x hX hY
         hqf hdim hone hle2 hunr
     have h2 : (2 : WithBot ℕ∞) ≤ ringKrullDim (X.presheaf.stalk x) := (not_le.mp hle2).le
     -- Étaleness at a proper generization of positive local dimension, by induction.
     have hgen : ∀ x' : X, x' ⤳ x → x' ≠ x → 1 ≤ ringKrullDim (X.presheaf.stalk x') →
-        EtaleAt f x' := by
+        Stacks.AlgebraicGeometry.EtaleAt f x' := by
       intro x' hx' hne hpos
       obtain ⟨e, he⟩ :=
         Stacks.ApproximationProperty.exists_natCast_eq_ringKrullDim (X.presheaf.stalk x')
       have hlt : e < d := by
-        have hh := ringKrullDim_stalk_lt_of_specializes hx' hne
+        have hh := Stacks.AlgebraicGeometry.ringKrullDim_stalk_lt_of_specializes hx' hne
         rw [hd, he] at hh
         exact_mod_cast hh
-      have hqf' : quasiFiniteAt f x' := (mem_quasiFiniteLocus_iff f x').mp
-        (hx'.mem_open (quasiFiniteLocus f).is_open' ((mem_quasiFiniteLocus_iff f x).mpr hqf))
-      exact ih e hlt f x' (isNormalRing_stalk_of_specializes hx' hX)
-        (isRegularLocalRing_stalk_of_specializes (f.base.hom.map_specializes hx') hY) hqf'
-        (ringKrullDim_stalk_eq_of_specializes_of_quasiFiniteAt f x hX hY hqf hdim x' hx')
+      have hqf' : Stacks.AlgebraicGeometry.quasiFiniteAt f x' := (Stacks.AlgebraicGeometry.mem_quasiFiniteLocus_iff f x').mp
+        (hx'.mem_open (Stacks.AlgebraicGeometry.quasiFiniteLocus f).is_open' ((Stacks.AlgebraicGeometry.mem_quasiFiniteLocus_iff f x).mpr hqf))
+      exact ih e hlt f x' (Stacks.AlgebraicGeometry.isNormalRing_stalk_of_specializes hx' hX)
+        (Stacks.AlgebraicGeometry.isRegularLocalRing_stalk_of_specializes (f.base.hom.map_specializes hx') hY) hqf'
+        (Stacks.AlgebraicGeometry.ringKrullDim_stalk_eq_of_specializes_of_quasiFiniteAt f x hX hY hqf hdim x' hx')
         hpos (fun w hw hdw => hunr w (hw.trans hx') hdw) he
     -- Étaleness at the one-dimensional generizations, and then at every proper generization.
     have hetale1 : ∀ x' : X, x' ⤳ x → ringKrullDim (X.presheaf.stalk x') = 1 →
-        EtaleAt f x' := by
+        Stacks.AlgebraicGeometry.EtaleAt f x' := by
       intro x' hx' hd1
       rcases eq_or_ne x' x with rfl | hne
       · exact absurd (hd1 ▸ h2) (by norm_num)
       · exact hgen x' hx' hne (le_of_eq hd1.symm)
-    have haway : ∀ x' : X, x' ⤳ x → x' ≠ x → EtaleAt f x' := by
+    have haway : ∀ x' : X, x' ⤳ x → x' ≠ x → Stacks.AlgebraicGeometry.EtaleAt f x' := by
       intro x' hx' hne
       by_cases hzero : ringKrullDim (X.presheaf.stalk x') = 0
-      · exact etaleAt_generization_of_ringKrullDim_stalk_eq_zero f hX.of_isLocalRing.1
+      · exact Stacks.AlgebraicGeometry.etaleAt_generization_of_ringKrullDim_stalk_eq_zero f hX.of_isLocalRing.1
           hone hetale1 hx' hzero
       obtain ⟨e, he⟩ :=
         Stacks.ApproximationProperty.exists_natCast_eq_ringKrullDim (X.presheaf.stalk x')
@@ -746,8 +746,8 @@ public theorem etaleAt_of_quasiFiniteAt_of_unramifiedAt_codimensionOne
       rw [he]
       exact_mod_cast Nat.one_le_iff_ne_zero.mpr
         (fun hh => hzero (by simp only [he, hh, Nat.cast_zero]))
-    exact etaleAt_of_quasiFiniteAt_of_unramifiedAt_codimensionOne_of_isMaximalCohenMacaulay f x
-      (isMaximalCohenMacaulay_stalk_of_etaleAt_generizations
+    exact Stacks.AlgebraicGeometry.etaleAt_of_quasiFiniteAt_of_unramifiedAt_codimensionOne_of_isMaximalCohenMacaulay f x
+      (Stacks.AlgebraicGeometry.isMaximalCohenMacaulay_stalk_of_etaleAt_generizations
         Stacks.PurityBranchLocus.purityFiniteNormal f x hX hY hqf hdim h2 haway)
       hY hqf hdim hone hunr
 

@@ -216,7 +216,7 @@ tower.** The projections are forgotten; see
 public theorem isDerivedLimit_Q_milnorObj (F : ℕᵒᵖ ⥤ CochainComplex A ℤ)
     (hpc : IsIso (piComparison DerivedCategory.Q fun k : ℕ ↦ F.obj ⟨k⟩))
     [HasProduct fun n : ℕ ↦ (F ⋙ DerivedCategory.Q).obj ⟨n⟩] :
-    IsDerivedLimit (F ⋙ DerivedCategory.Q) (DerivedCategory.Q.obj (milnorObj F)) := by
+    CategoryTheory.Pretriangulated.IsDerivedLimit (F ⋙ DerivedCategory.Q) (DerivedCategory.Q.obj (milnorObj F)) := by
   obtain ⟨δ, hδ⟩ := exists_distTriang_Q_milnorObj F hpc
   exact ⟨_, δ, hδ⟩
 

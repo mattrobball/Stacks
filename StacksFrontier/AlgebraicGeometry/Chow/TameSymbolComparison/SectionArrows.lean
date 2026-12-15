@@ -49,7 +49,7 @@ namespace Stacks.Chow
 
 attribute [local instance] isIntegral_integralComponentAt
 
-variable {X : Scheme.{u}} [IsLocallyNoetherian X] (δ : DimensionFunction X)
+variable {X : Scheme.{u}} [IsLocallyNoetherian X] (δ : TopologicalSpace.DimensionFunction X)
 
 omit [IsLocallyNoetherian X] in
 /-- A drop of one of a dimension function along a specialization makes the local ring of the

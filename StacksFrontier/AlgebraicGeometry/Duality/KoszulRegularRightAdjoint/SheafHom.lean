@@ -16,8 +16,8 @@ quasi-separated, the right adjoint `c` of `Ri_* : D_QCoh(𝒪_Z) ⥤ D_QCoh(𝒪
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -49,7 +49,7 @@ theorem isBoundedBelow_singleFunctor_obj {Y : Scheme.{u}} (M : Y.Modules) :
     ((DerivedCategory.singleFunctor Y.Modules 0).obj M) 0 n hn⟩
 
 /-- `c(𝒪_X) ≅ R𝓗om_{𝒪_X}(𝒪_Z, 𝒪_X)` for a pseudo-coherent closed immersion. -/
-def twistedInverseImageStructureSheafIso (hpc : PseudoCoherent i) :
+def twistedInverseImageStructureSheafIso (hpc : AlgebraicGeometry.PseudoCoherent i) :
     ((twistedInverseImage i (hpushClosedImmersion i)).obj
         (DerivedPushforward.derivedStructureSheaf X)).obj ≅
       (LocallySmall.derivedSheafHomExactSupport i).obj

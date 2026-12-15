@@ -121,15 +121,17 @@ module itself, which is what the source's two steps do.
 * [Stacks Project, Tag 03FH](https://stacks.math.columbia.edu/tag/03FH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe uK vK u
 
 namespace AlgebraicGeometry.SmallZariski
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Clauses (2), (3) and (4): direct sums, colimits, right exactness -/
 
@@ -213,7 +215,7 @@ public theorem preservesFiniteColimits_associatedModuleQcohOfComparison :
     PreservesFiniteColimits
       (AlgebraicGeometry.SmallZariski.associatedModuleQcoh B S hS) := by
   have : PreservesFiniteColimits (SheafOfModules.isQuasicoherent S.ringCatSheaf).ι :=
-    ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
+    CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
   have := preservesFiniteColimits_associatedModuleOfSheaf B S hS
   exact Limits.comp_preservesFiniteColimits
     (SheafOfModules.isQuasicoherent S.ringCatSheaf).ι (associatedModuleOfSheaf B S hS)
@@ -308,7 +310,7 @@ two directions are Stacks 03DV (2),
 `Mod(S_Zar, 𝒪)` rather than in the quasi-coherent subcategory. -/
 public theorem essImage_associatedModuleQcohOfComparison_iff_isQuasicoherentOnSite
     (E : SheafOfModules.{u} (structureSheaf B S hS)) :
-    (associatedModuleQcoh B S hS).essImage E ↔ E.IsQuasicoherentOnSite := by
+    (associatedModuleQcoh B S hS).essImage E ↔ (Stacks.SheafOfModules.IsQuasicoherentOnSite E) := by
   constructor
   · rintro ⟨F, ⟨e⟩⟩
     exact (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
@@ -330,8 +332,8 @@ of Stacks 0GNB (4) and 0GNC (4) at this site. -/
 @[stacks 06VE "part (10), small site at τ = Zariski, as quasi-coherence on the site"]
 public theorem isQuasicoherentOnSite_X₂_of_shortExactOfComparison
     {C : ShortComplex (SheafOfModules.{u} (structureSheaf B S hS))} (hC : C.ShortExact)
-    (h₁ : C.X₁.IsQuasicoherentOnSite) (h₃ : C.X₃.IsQuasicoherentOnSite) :
-    C.X₂.IsQuasicoherentOnSite :=
+    (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite C.X₁)) (h₃ : (Stacks.SheafOfModules.IsQuasicoherentOnSite C.X₃)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite C.X₂) :=
   (essImage_associatedModuleQcohOfComparison_iff_isQuasicoherentOnSite B S hS _).1
     (essImage_X₂_of_shortExactOfComparison B S hS hC
       ((essImage_associatedModuleQcohOfComparison_iff_isQuasicoherentOnSite B S hS _).2 h₁)
@@ -340,3 +342,4 @@ public theorem isQuasicoherentOnSite_X₂_of_shortExactOfComparison
 end AlgebraicGeometry.SmallZariski
 
 end
+end Stacks

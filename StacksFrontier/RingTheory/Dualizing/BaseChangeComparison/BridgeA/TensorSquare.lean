@@ -109,9 +109,10 @@ at the two ring maps of the square needs, in order:
 * [Stacks Project, Tag 068I](https://stacks.math.columbia.edu/tag/068I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.MonoidalCategory
 open CategoryTheory.Functor.LaxMonoidal CategoryTheory.Functor.OplaxMonoidal
 open scoped ChangeOfRings TensorProduct
 
@@ -260,3 +261,4 @@ end Square
 end Dualizing
 
 end
+end Stacks

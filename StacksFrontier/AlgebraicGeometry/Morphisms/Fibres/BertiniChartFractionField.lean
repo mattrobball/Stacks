@@ -40,11 +40,11 @@ universe u v
 
 /-- Geometric irreducibility of `A` over `k` transports along an equality of the structural ring
 maps. -/
-theorem Algebra.isGeometricallyIrreducible_of_ringHom_eq {k A : Type u} [Field k] [CommRing A]
+theorem _root_.Stacks.Algebra.isGeometricallyIrreducible_of_ringHom_eq {k A : Type u} [Field k] [CommRing A]
     {φ ψ : k →+* A} (hφψ : φ = ψ)
-    (h : letI := φ.toAlgebra; Algebra.IsGeometricallyIrreducible k A) :
+    (h : letI := φ.toAlgebra; Stacks.Algebra.IsGeometricallyIrreducible k A) :
     letI := ψ.toAlgebra
-    Algebra.IsGeometricallyIrreducible k A := by
+    Stacks.Algebra.IsGeometricallyIrreducible k A := by
   subst hφψ
   exact h
 
@@ -77,8 +77,8 @@ theorem isGeometricallyIrreducible_chartRing (c : D.Chart) :
     Algebra.IsGeometricallyIrreducible D.k Γ(c.U.toScheme, ⊤) := by
   have := h.geometricallyIrreducible
   have hgi : GeometricallyIrreducible (c.U.ι ≫ D.toBase) :=
-    geometricallyIrreducible_open D.k D.toBase c.U c.nonempty
-  have h2 := ((geometricallyIrreducible_tfae_local D.k (c.U.ι ≫ D.toBase)).out 1 2).mp hgi
+    AlgebraicGeometry.geometricallyIrreducible_open D.k D.toBase c.U c.nonempty
+  have h2 := ((AlgebraicGeometry.geometricallyIrreducible_tfae_local D.k (c.U.ι ≫ D.toBase)).out 1 2).mp hgi
   have h3 := h2.2 ⟨⊤, isAffineOpen_top c.U.toScheme⟩
     ⟨⟨(Nonempty.some c.nonempty), trivial⟩⟩
   refine Algebra.isGeometricallyIrreducible_of_ringHom_eq ?_ h3

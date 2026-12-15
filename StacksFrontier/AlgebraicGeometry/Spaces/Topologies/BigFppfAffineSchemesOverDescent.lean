@@ -35,15 +35,17 @@ sheaf for the induced topology.
 * `AlgebraicGeometry.Space.globalFunctionsSchemeSpaceIso_naturality`: naturality in the scheme.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The global regular functions on the algebraic space represented by `W`, identified with the
 universe lift of `Γ(W, 𝒪_W)` as an isomorphism of commutative rings. -/
@@ -65,7 +67,7 @@ theorem globalFunctionsSchemeSpaceIso_naturality {V W : BigFppfOver B S hS} (g :
     (globalFunctionsPresheaf B S hS).map ((schemeSpaceFunctor B S hS).map g).op ≫
         (globalFunctionsSchemeSpaceIso B S hS V).hom =
       (globalFunctionsSchemeSpaceIso B S hS W).hom ≫
-        CommRingCat.ofHom ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom.ulift) := by
+        CommRingCat.ofHom ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom.ulift) := by
   ext s
   change chartFunctionsYonedaEquiv B S hS V
       ((globalFunctionsChartEquiv B S hS ((schemeSpaceFunctor B S hS).obj V)).val
@@ -83,8 +85,9 @@ theorem globalFunctionsSchemeSpaceIso_naturality {V W : BigFppfOver B S hS} (g :
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.BigFppfSpaceSite.AffineSchemesOver
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {T : BigFppfSpaceSite S} {X : T.Spaces} {V : BigFppfSpaceOver T X}
+variable {S : AlgebraicGeometry.Scheme.{u}} {T : BigFppfSpaceSite S} {X : T.Spaces} {V : BigFppfSpaceOver T X}
 
 /-- The structure sheaf of rings of the big fppf site of `X`, restricted to the slice at `V`. -/
 noncomputable abbrev sliceRingSheaf :
@@ -113,10 +116,10 @@ noncomputable def ringIso (A : AffineSchemesOver T V) :
 /-- The ring map of the structure sheaf along `homOfScheme`, read through `ringIso`, is the
 universe lift of pullback of global sections. -/
 lemma ringIso_naturality (W : AffineSchemesOver T V) {Z : T.Schemes}
-    (hZ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Z))
+    (hZ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Z))
     (φ : Z ⟶ W.obj.left) (a : (ringPresheaf (T := T) (V := V)).obj (op W)) :
     (ringIso _).hom ((ringPresheaf (T := T) (V := V)).map (homOfScheme W hZ φ).op a) =
-      ULift.up (Scheme.Γ.map ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).map φ).op
+      ULift.up (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).map φ).op
         ((ringIso W).hom a).down) :=
   congrArg (fun m => m.hom a)
     (Space.globalFunctionsSchemeSpaceIso_naturality T.schemeSite S T.scheme_mem φ)
@@ -127,13 +130,13 @@ the underlying morphism of schemes. -/
 lemma ringIso_hom_naturality {A A' : AffineSchemesOver T V} (f : A ⟶ A') :
     CommRingCat.ofHom ((ringPresheaf (T := T) (V := V)).map f.op).hom ≫ (ringIso A).hom =
       (ringIso A').hom ≫ CommRingCat.ofHom
-        ((Scheme.Γ.map
+        ((AlgebraicGeometry.Scheme.Γ.map
           ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).map f.hom.left).op).hom.ulift) :=
   Space.globalFunctionsSchemeSpaceIso_naturality T.schemeSite S T.scheme_mem f.hom.left
 
 /-- The scheme underlying an affine scheme over `V` is affine. -/
 private instance isAffine_toScheme_obj_left (A : AffineSchemesOver T V) :
-    IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj A.obj.left) :=
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj A.obj.left) :=
   A.property
 
 attribute [local instance] ULift.algebra' in
@@ -144,7 +147,7 @@ theorem faithfullyFlat_pi_of_fppf (W : AffineSchemesOver T V) {ι : Type} [Finit
     (hfppf : Presieve.ofArrows
         (fun i => (BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj (A i).obj.left)
         (fun i => (BigFppfOver.toScheme T.schemeSite S T.scheme_mem).map (f i).hom.left) ∈
-      Scheme.fppfPrecoverage ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj W.obj.left)) :
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj W.obj.left)) :
     letI : ∀ i, Algebra ((ringPresheaf (T := T) (V := V)).obj (op W))
         ((ringPresheaf (T := T) (V := V)).obj (op (A i))) :=
       fun i => ((ringPresheaf (T := T) (V := V)).map (f i).op).hom.toAlgebra
@@ -197,12 +200,12 @@ theorem faithfullyFlat_pi_of_fppf (W : AffineSchemesOver T V) {ι : Type} [Finit
 flat over the ring of the object covered**, for a family given by morphisms of schemes into an
 affine scheme over `V`. -/
 theorem faithfullyFlat_pi (W : AffineSchemesOver T V) {n : ℕ} (Z : Fin n → T.Schemes)
-    (hZ : ∀ i, IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj (Z i)))
+    (hZ : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj (Z i)))
     (φ : ∀ i, Z i ⟶ W.obj.left)
     (hfppf : Presieve.ofArrows
         (fun i => (BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj (Z i))
         (fun i => (BigFppfOver.toScheme T.schemeSite S T.scheme_mem).map (φ i)) ∈
-      Scheme.fppfPrecoverage ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj W.obj.left)) :
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj W.obj.left)) :
     letI : ∀ i, Algebra ((ringPresheaf (T := T) (V := V)).obj (op W))
         ((ringPresheaf (T := T) (V := V)).obj (op ⟨CostructuredArrow.mk
           ((schemeSpaceFunctor T.schemeSite S T.scheme_mem).map (φ i) ≫ W.obj.hom), hZ i⟩)) :=
@@ -228,7 +231,7 @@ theorem isPushout_ringPresheaf {A₀ A₁ A₂ A₃ : AffineSchemesOver T V} {f 
       (CommRingCat.ofHom ((ringPresheaf (T := T) (V := V)).map g.op).hom)
       (CommRingCat.ofHom ((ringPresheaf (T := T) (V := V)).map p₁.op).hom)
       (CommRingCat.ofHom ((ringPresheaf (T := T) (V := V)).map p₂.op).hom) := by
-  have h₁ := CommRingCat.isPushout_ulift.{u, u + 1} (isPushout_appTop_of_isPullback h)
+  have h₁ := CommRingCat.isPushout_ulift.{u, u + 1} (AlgebraicGeometry.isPushout_appTop_of_isPullback h)
   exact h₁.of_iso' (ringIso A₀) (ringIso A₁) (ringIso A₂) (ringIso A₃)
     (ringIso_hom_naturality f).symm (ringIso_hom_naturality g).symm
     (ringIso_hom_naturality p₁).symm (ringIso_hom_naturality p₂).symm
@@ -238,41 +241,41 @@ attribute [local instance] BigFppfSite.hasPullbacks_schemes
 /-- The member `Z ⟶ W` of a family of affine schemes over an affine scheme `W` over `V`, as an
 affine scheme over `V`. -/
 abbrev memberObj (W : AffineSchemesOver T V) {Z : T.Schemes}
-    (hZ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Z))
+    (hZ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Z))
     (φ : Z ⟶ W.obj.left) : AffineSchemesOver T V :=
   ⟨CostructuredArrow.mk ((schemeSpaceFunctor T.schemeSite S T.scheme_mem).map φ ≫ W.obj.hom), hZ⟩
 
 /-- The fibre product of two schemes over an affine scheme is affine. -/
 lemma isAffine_toScheme_pullback {W Z₁ Z₂ : T.Schemes}
-    (hW : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj W))
-    (hZ₁ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Z₁))
-    (hZ₂ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Z₂))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj W))
+    (hZ₁ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Z₁))
+    (hZ₂ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Z₂))
     (φ₁ : Z₁ ⟶ W) (φ₂ : Z₂ ⟶ W) :
-    IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj (pullback φ₁ φ₂)) :=
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj (Limits.pullback φ₁ φ₂)) :=
   .of_isPullback ((IsPullback.of_hasPullback φ₁ φ₂).map
     (BigFppfOver.toScheme T.schemeSite S T.scheme_mem))
 
 /-- The fibre product of two members of a family of affine schemes over an affine scheme `W` over
 `V`, as an affine scheme over `V`. -/
 noncomputable abbrev pairObj (W : AffineSchemesOver T V) {Z₁ Z₂ : T.Schemes}
-    (hZ₁ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Z₁))
-    (hZ₂ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Z₂))
+    (hZ₁ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Z₁))
+    (hZ₂ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Z₂))
     (φ₁ : Z₁ ⟶ W.obj.left) (φ₂ : Z₂ ⟶ W.obj.left) : AffineSchemesOver T V :=
   memberObj (memberObj W hZ₁ φ₁)
     (isAffine_toScheme_pullback W.property hZ₁ hZ₂ φ₁ φ₂) (pullback.fst φ₁ φ₂)
 
 /-- The first projection of `pairObj`. -/
 noncomputable abbrev pairFst (W : AffineSchemesOver T V) {Z₁ Z₂ : T.Schemes}
-    (hZ₁ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Z₁))
-    (hZ₂ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Z₂))
+    (hZ₁ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Z₁))
+    (hZ₂ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Z₂))
     (φ₁ : Z₁ ⟶ W.obj.left) (φ₂ : Z₂ ⟶ W.obj.left) :
     pairObj W hZ₁ hZ₂ φ₁ φ₂ ⟶ memberObj W hZ₁ φ₁ :=
   homOfScheme _ _ _
 
 /-- The second projection of `pairObj`. -/
 noncomputable abbrev pairSnd (W : AffineSchemesOver T V) {Z₁ Z₂ : T.Schemes}
-    (hZ₁ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Z₁))
-    (hZ₂ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Z₂))
+    (hZ₁ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Z₁))
+    (hZ₂ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Z₂))
     (φ₁ : Z₁ ⟶ W.obj.left) (φ₂ : Z₂ ⟶ W.obj.left) :
     pairObj W hZ₁ hZ₂ φ₁ φ₂ ⟶ memberObj W hZ₂ φ₂ :=
   ObjectProperty.homMk (CostructuredArrow.homMk (pullback.snd φ₁ φ₂) (by
@@ -285,8 +288,8 @@ noncomputable abbrev pairSnd (W : AffineSchemesOver T V) {Z₁ Z₂ : T.Schemes}
 
 /-- The two projections of `pairObj`, followed by the maps to `W`, agree. -/
 lemma pairFst_comp (W : AffineSchemesOver T V) {Z₁ Z₂ : T.Schemes}
-    (hZ₁ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Z₁))
-    (hZ₂ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Z₂))
+    (hZ₁ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Z₁))
+    (hZ₂ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Z₂))
     (φ₁ : Z₁ ⟶ W.obj.left) (φ₂ : Z₂ ⟶ W.obj.left) :
     pairFst W hZ₁ hZ₂ φ₁ φ₂ ≫ homOfScheme W hZ₁ φ₁ =
       pairSnd W hZ₁ hZ₂ φ₁ φ₂ ≫ homOfScheme W hZ₂ φ₂ :=
@@ -295,8 +298,8 @@ lemma pairFst_comp (W : AffineSchemesOver T V) {Z₁ Z₂ : T.Schemes}
 /-- The rings of the members of a family of affine schemes over `W` and of their pairwise fibre
 products form pushout squares. -/
 theorem isPushout_pair (W : AffineSchemesOver T V) {Z₁ Z₂ : T.Schemes}
-    (hZ₁ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Z₁))
-    (hZ₂ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Z₂))
+    (hZ₁ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Z₁))
+    (hZ₂ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj Z₂))
     (φ₁ : Z₁ ⟶ W.obj.left) (φ₂ : Z₂ ⟶ W.obj.left) :
     IsPushout (CommRingCat.ofHom ((ringPresheaf (T := T) (V := V)).map
         (homOfScheme W hZ₁ φ₁).op).hom)
@@ -313,12 +316,12 @@ theorem isPushout_pair (W : AffineSchemesOver T V) {Z₁ Z₂ : T.Schemes}
 theorem isSheafFor_baseChangePresheaf {W₀ : AffineSchemesOver T V} (hW₀ : IsTerminal W₀)
     (M : ModuleCat.{u + 1} ((ringPresheaf (T := T) (V := V)).obj (op W₀)))
     (W : AffineSchemesOver T V) {n : ℕ} (Z : Fin n → T.Schemes)
-    (hZ : ∀ i, IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj (Z i)))
+    (hZ : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj (Z i)))
     (φ : ∀ i, Z i ⟶ W.obj.left)
     (hfppf : Presieve.ofArrows
         (fun i => (BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj (Z i))
         (fun i => (BigFppfOver.toScheme T.schemeSite S T.scheme_mem).map (φ i)) ∈
-      Scheme.fppfPrecoverage ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj W.obj.left)) :
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj W.obj.left)) :
     Presieve.IsSheafFor
       (((Stacks.TerminalBaseChange.baseChangePresheaf.{u + 1} (ringPresheaf (T := T) (V := V))
           hW₀).obj M).presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{u + 1})
@@ -346,18 +349,18 @@ theorem isSheaf_baseChangePresheaf {W₀ : AffineSchemesOver T V} (hW₀ : IsTer
             CategoryTheory.forget AddCommGrpCat.{u + 1}) (R : Presieve W) := by
     intro W R hR
     obtain ⟨n, Z, hZ, φ, hRφ, -, hfppf⟩ := exists_finite_fppf_ofArrows_le W R hR
-    refine (isSheafFor_baseChangePresheaf hW₀ M W Z hZ φ hfppf).isSeparatedFor.of_le ?_
+    refine (CategoryTheory.Presieve.IsSeparatedFor.of_le (isSheafFor_baseChangePresheaf hW₀ M W Z hZ φ hfppf).isSeparatedFor) ?_
     rintro _ _ ⟨i⟩
     exact hRφ i
   intro W R hR
   obtain ⟨n, Z, hZ, φ, hRφ, hcov, hfppf⟩ := exists_finite_fppf_ofArrows_le W R hR
-  exact Presheaf.isSheafFor_of_exists_isSheafFor_le _ _ hsep R _ hRφ hcov
+  exact CategoryTheory.Presheaf.isSheafFor_of_exists_isSheafFor_le _ _ hsep R _ hRφ hcov
     (isSheafFor_baseChangePresheaf hW₀ M W Z hZ φ hfppf)
 
 /-- **The base change presheaf is a sheaf for every module**, at the terminal affine scheme over
 `V` given by an identification of `V` with an affine scheme. -/
 theorem baseChangeIsSheaf (V₀ : T.Schemes)
-    (hV₀ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
+    (hV₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
     (e : (schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj V₀ ≅ V.left) :
     Stacks.DenseSubsiteBaseChange.BaseChangeIsSheaf (topology (T := T) (V := V))
       ((BigFppfSpaceOver.topology T X).over V) (toSlice T V) sliceRingSheaf
@@ -368,7 +371,7 @@ theorem baseChangeIsSheaf (V₀ : T.Schemes)
 the ring of an affine scheme `V₀` identified with `V`: the unique sheaf of modules whose sections
 over an affine scheme `A` over `V` are `𝒪(A) ⊗_{𝒪(V₀)} M`. -/
 noncomputable def associatedSheaf (V₀ : T.Schemes)
-    (hV₀ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
+    (hV₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
     (e : (schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj V₀ ≅ V.left) :
     ModuleCat.{u + 1} ((ringPresheaf (T := T) (V := V)).obj (op (ofIso V₀ hV₀ e))) ⥤
       SheafOfModules.{u + 1} (sliceRingSheaf (T := T) (V := V)) :=
@@ -377,3 +380,4 @@ noncomputable def associatedSheaf (V₀ : T.Schemes)
 end AlgebraicGeometry.BigFppfSpaceSite.AffineSchemesOver
 
 end
+end Stacks

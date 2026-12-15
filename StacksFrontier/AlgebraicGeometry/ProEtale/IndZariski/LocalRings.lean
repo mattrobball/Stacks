@@ -32,9 +32,11 @@ applies to the lifted target appearing in `AlgebraicGeometry.ProEtale.IsIndZaris
 * [Stacks Project, Tag 096T](https://stacks.math.columbia.edu/tag/096T)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory
 
@@ -354,3 +356,4 @@ theorem identifiesLocalRings_of_isIndZariski
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

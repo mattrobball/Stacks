@@ -74,19 +74,22 @@ the second functor is sections over an affine open, so the identity is taken fro
 `hom`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Category Limits
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- The image of `parallelPair f 0` under `F` is `parallelPair (F.map f) 0`. -/
 private def parallelPairCompIso {C D : Type*} [Category* C] [Category* D]
     [HasZeroMorphisms C] [HasZeroMorphisms D] {X Y : C} (f : X ⟶ Y) (F : C ⥤ D)
     [F.PreservesZeroMorphisms] : parallelPair f 0 ⋙ F ≅ parallelPair (F.map f) 0 :=
-  parallelPair.ext (Iso.refl _) (Iso.refl _) (by simp) (by simp)
+  parallelPair.ext (CategoryTheory.Iso.refl _) (CategoryTheory.Iso.refl _) (by simp) (by simp)
 
 /-- A composite of two functors which preserve homology preserves homology: the first functor
 carries the kernel and the cokernel of a parallel pair to the kernel and the cokernel of the
@@ -102,15 +105,15 @@ lemma preservesHomology_comp {C D E : Type*} [Category* C] [Category* D] [Catego
     [F.PreservesZeroMorphisms] [G.PreservesZeroMorphisms]
     [F.PreservesHomology] [G.PreservesHomology] : (F ⋙ G).PreservesHomology where
   preservesKernels {X Y} f := by
-    have : PreservesLimit (parallelPair f 0) F := PreservesHomology.preservesKernel F f
-    have : PreservesLimit (parallelPair (F.map f) 0) G := PreservesHomology.preservesKernel G _
+    have : PreservesLimit (parallelPair f 0) F := CategoryTheory.Functor.PreservesHomology.preservesKernel F f
+    have : PreservesLimit (parallelPair (F.map f) 0) G := CategoryTheory.Functor.PreservesHomology.preservesKernel G _
     have : PreservesLimit (parallelPair f 0 ⋙ F) G :=
       preservesLimit_of_iso_diagram G (parallelPairCompIso f F).symm
     exact comp_preservesLimit F G
   preservesCokernels {X Y} f := by
-    have : PreservesColimit (parallelPair f 0) F := PreservesHomology.preservesCokernel F f
+    have : PreservesColimit (parallelPair f 0) F := CategoryTheory.Functor.PreservesHomology.preservesCokernel F f
     have : PreservesColimit (parallelPair (F.map f) 0) G :=
-      PreservesHomology.preservesCokernel G _
+      CategoryTheory.Functor.PreservesHomology.preservesCokernel G _
     have : PreservesColimit (parallelPair f 0 ⋙ F) G :=
       preservesColimit_of_iso_diagram G (parallelPairCompIso f F).symm
     exact comp_preservesColimit F G
@@ -118,10 +121,11 @@ lemma preservesHomology_comp {C D E : Type*} [Category* C] [Category* D] [Catego
 end Functor
 
 namespace ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 variable {C D E : Type*} [Category* C] [Category* D] [Category* E]
   [HasZeroMorphisms C] [HasZeroMorphisms D] [HasZeroMorphisms E]
-  (S : ShortComplex C) (F : C ⥤ D) (G : D ⥤ E)
+  (S : CategoryTheory.ShortComplex C) (F : C ⥤ D) (G : D ⥤ E)
   [F.PreservesZeroMorphisms] [G.PreservesZeroMorphisms]
   [S.HasHomology] [(S.map F).HasHomology] [(S.map (F ⋙ G)).HasHomology]
   [((S.map F).map G).HasHomology]
@@ -136,17 +140,17 @@ map between them whose components are identities. -/
 private theorem homologyIso_map_comp_hom :
     (S.homologyData.left.map (F ⋙ G)).homologyIso.hom =
       ((S.homologyData.left.map F).map G).homologyIso.hom := by
-  let d : LeftHomologyMapData (𝟙 (S.map (F ⋙ G)))
+  let d : CategoryTheory.ShortComplex.LeftHomologyMapData (𝟙 (S.map (F ⋙ G)))
       (S.homologyData.left.map (F ⋙ G)) ((S.homologyData.left.map F).map G) :=
     { φK := 𝟙 _
       φH := 𝟙 _
       commi := (id_comp _).trans (comp_id _).symm
       commf' := by
-        rw [LeftHomologyData.map_f', LeftHomologyData.map_f', LeftHomologyData.map_f']
+        rw [CategoryTheory.ShortComplex.LeftHomologyData.map_f', CategoryTheory.ShortComplex.LeftHomologyData.map_f', CategoryTheory.ShortComplex.LeftHomologyData.map_f']
         exact (comp_id _).trans (id_comp _).symm
       commπ := (comp_id _).trans (id_comp _).symm }
   have hcomm := d.homologyMap_comm
-  rw [homologyMap_id, id_comp] at hcomm
+  rw [CategoryTheory.ShortComplex.homologyMap_id, id_comp] at hcomm
   exact (comp_id _).symm.trans hcomm.symm
 
 /-- **The composition law for `ShortComplex.mapHomologyIso`.**  The comparison between the
@@ -157,11 +161,11 @@ theorem mapHomologyIso_comp_inv :
       G.map (S.mapHomologyIso F).inv ≫ ((S.map F).mapHomologyIso G).inv := by
   have hgoal : (S.mapHomologyIso (F ⋙ G)).inv =
       ((S.homologyData.left.map F).map G).homologyIso.inv :=
-    (Iso.inv_eq_inv _ _).2 (homologyIso_map_comp_hom S F G)
+    (CategoryTheory.Iso.inv_eq_inv _ _).2 (homologyIso_map_comp_hom S F G)
   have hinv : ((S.map F).mapHomologyIso G).inv =
       G.map (S.homologyData.left.map F).homologyIso.hom ≫
         ((S.homologyData.left.map F).map G).homologyIso.inv :=
-    congrArg Iso.inv ((S.homologyData.left.map F).mapHomologyIso_eq G)
+    congrArg CategoryTheory.Iso.inv ((S.homologyData.left.map F).mapHomologyIso_eq G)
   have hid : G.map (S.mapHomologyIso F).inv ≫
       G.map (S.homologyData.left.map F).homologyIso.hom =
       𝟙 (G.obj (S.homologyData.left.map F).H) :=
@@ -176,18 +180,19 @@ theorem mapHomologyIso_comp_inv :
 theorem mapHomologyIso_comp_hom :
     (S.mapHomologyIso (F ⋙ G)).hom =
       ((S.map F).mapHomologyIso G).hom ≫ G.map (S.mapHomologyIso F).hom := by
-  rw [← Iso.inv_comp_eq, ← Iso.eq_comp_inv, mapHomologyIso_comp_inv S F G,
-    ← Functor.map_comp_assoc, Iso.hom_inv_id, Functor.map_id, id_comp]
+  rw [← CategoryTheory.Iso.inv_comp_eq, ← CategoryTheory.Iso.eq_comp_inv, mapHomologyIso_comp_inv S F G,
+    ← CategoryTheory.Functor.map_comp_assoc, CategoryTheory.Iso.hom_inv_id, CategoryTheory.Functor.map_id, id_comp]
 
 end ShortComplex
 
 namespace ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 variable {C D E : Type*} [Category* C] [Category* D] [Category* E]
   [HasZeroMorphisms C] [HasZeroMorphisms D] [HasZeroMorphisms E]
-  (S : ShortComplex C) (R : C ⥤ D) (P : D ⥤ E)
+  (S : CategoryTheory.ShortComplex C) (R : C ⥤ D) (P : D ⥤ E)
   [R.PreservesZeroMorphisms] [P.PreservesZeroMorphisms]
-  {S' S'' : ShortComplex D} (a : S' ⟶ S'') (b : S'' ⟶ S.map R) (b' : S.map R ⟶ S'')
+  {S' S'' : CategoryTheory.ShortComplex D} (a : S' ⟶ S'') (b : S'' ⟶ S.map R) (b' : S.map R ⟶ S'')
 
 /-- **A pointwise homology hypothesis moves across a composition.** If `R` preserves homology and
 `R ⋙ P` preserves the left homology of `S`, then `P` preserves the left homology of `S.map R`.
@@ -206,31 +211,31 @@ the kernel fork of `S.g` to a limit fork, `R ⋙ P` carries it to a limit fork, 
 uses. -/
 lemma preservesLeftHomologyOf_map {C D E : Type*} [Category* C] [Category* D] [Category* E]
     [HasZeroMorphisms C] [HasZeroMorphisms D] [HasZeroMorphisms E]
-    (S : ShortComplex C) (R : C ⥤ D) (P : D ⥤ E)
+    (S : CategoryTheory.ShortComplex C) (R : C ⥤ D) (P : D ⥤ E)
     [R.PreservesZeroMorphisms] [P.PreservesZeroMorphisms] [R.PreservesHomology]
     [S.HasLeftHomology] [(R ⋙ P).PreservesLeftHomologyOf S] :
     P.PreservesLeftHomologyOf (S.map R) := by
   have h := S.leftHomologyData
   have : PreservesLimit (parallelPair S.g 0) R :=
-    Functor.PreservesHomology.preservesKernel R S.g
+    CategoryTheory.Functor.PreservesHomology.preservesKernel R S.g
   have : PreservesColimit (parallelPair h.f' 0) R :=
-    Functor.PreservesHomology.preservesCokernel R h.f'
+    CategoryTheory.Functor.PreservesHomology.preservesCokernel R h.f'
   have : PreservesLimit (parallelPair S.g 0) (R ⋙ P) :=
-    LeftHomologyData.IsPreservedBy.hg h (R ⋙ P)
+    CategoryTheory.ShortComplex.LeftHomologyData.IsPreservedBy.hg h (R ⋙ P)
   have : PreservesColimit (parallelPair h.f' 0) (R ⋙ P) :=
-    LeftHomologyData.IsPreservedBy.hf' h (R ⋙ P)
+    CategoryTheory.ShortComplex.LeftHomologyData.IsPreservedBy.hf' h (R ⋙ P)
   have : (h.map R).IsPreservedBy P := by
     refine { g := ?_, f' := ?_ }
     · have : PreservesLimit (parallelPair S.g 0 ⋙ R) P :=
         preservesLimit_of_preserves_limit_cone (isLimitOfPreserves R h.hi)
           (isLimitOfPreserves (R ⋙ P) h.hi)
       exact preservesLimit_of_iso_diagram P (Functor.parallelPairCompIso S.g R)
-    · rw [LeftHomologyData.map_f' h R]
+    · rw [CategoryTheory.ShortComplex.LeftHomologyData.map_f' h R]
       have : PreservesColimit (parallelPair h.f' 0 ⋙ R) P :=
         preservesColimit_of_preserves_colimit_cocone (isColimitOfPreserves R h.hπ')
           (isColimitOfPreserves (R ⋙ P) h.hπ')
       exact preservesColimit_of_iso_diagram P (Functor.parallelPairCompIso h.f' R)
-  exact Functor.PreservesLeftHomologyOf.mk' P (h.map R)
+  exact CategoryTheory.Functor.PreservesLeftHomologyOf.mk' P (h.map R)
 
 /-- **A pointwise homology hypothesis survives postcomposition with an exact functor.** If `G`
 preserves the left homology of `S` and `P` preserves homology, then so does `G ⋙ P`.
@@ -247,25 +252,25 @@ diagram isomorphisms `parallelPair φ 0 ⋙ G ≅ parallelPair (G.map φ) 0` tha
 `CategoryTheory.Functor.preservesHomology_comp` above also uses. -/
 lemma preservesLeftHomologyOf_comp {C D E : Type*} [Category* C] [Category* D] [Category* E]
     [HasZeroMorphisms C] [HasZeroMorphisms D] [HasZeroMorphisms E]
-    (S : ShortComplex C) (G : C ⥤ D) (P : D ⥤ E)
+    (S : CategoryTheory.ShortComplex C) (G : C ⥤ D) (P : D ⥤ E)
     [G.PreservesZeroMorphisms] [P.PreservesZeroMorphisms] [P.PreservesHomology]
     [S.HasLeftHomology] [G.PreservesLeftHomologyOf S] :
     (G ⋙ P).PreservesLeftHomologyOf S := by
   have h := S.leftHomologyData
-  have : PreservesLimit (parallelPair S.g 0) G := LeftHomologyData.IsPreservedBy.hg h G
-  have : PreservesColimit (parallelPair h.f' 0) G := LeftHomologyData.IsPreservedBy.hf' h G
+  have : PreservesLimit (parallelPair S.g 0) G := CategoryTheory.ShortComplex.LeftHomologyData.IsPreservedBy.hg h G
+  have : PreservesColimit (parallelPair h.f' 0) G := CategoryTheory.ShortComplex.LeftHomologyData.IsPreservedBy.hf' h G
   have : PreservesLimit (parallelPair S.g 0 ⋙ G) P := by
     have : PreservesLimit (parallelPair (G.map S.g) 0) P :=
-      Functor.PreservesHomology.preservesKernel P _
+      CategoryTheory.Functor.PreservesHomology.preservesKernel P _
     exact preservesLimit_of_iso_diagram P (Functor.parallelPairCompIso S.g G).symm
   have : PreservesColimit (parallelPair h.f' 0 ⋙ G) P := by
     have : PreservesColimit (parallelPair (G.map h.f') 0) P :=
-      Functor.PreservesHomology.preservesCokernel P _
+      CategoryTheory.Functor.PreservesHomology.preservesCokernel P _
     exact preservesColimit_of_iso_diagram P (Functor.parallelPairCompIso h.f' G).symm
   have : h.IsPreservedBy (G ⋙ P) :=
     { g := comp_preservesLimit G P
       f' := comp_preservesColimit G P }
-  exact Functor.PreservesLeftHomologyOf.mk' (G ⋙ P) h
+  exact CategoryTheory.Functor.PreservesLeftHomologyOf.mk' (G ⋙ P) h
 
 /-- **The composition law and the naturality of `CategoryTheory.ShortComplex.mapHomologyIso`,
 composed.** Let `a : S' ⟶ S''` be a map of short complexes of `D`, and let
@@ -290,25 +295,26 @@ theorem mapHomologyIso_glue
     [R.PreservesLeftHomologyOf S] [P.PreservesLeftHomologyOf (S.map R)]
     [(R ⋙ P).PreservesLeftHomologyOf S] [P.PreservesLeftHomologyOf S']
     (hb : b ≫ b' = 𝟙 S'') :
-    P.map (homologyMap a) ≫ P.map (homologyMap b) ≫ P.map (S.mapHomologyIso R).hom ≫
+    P.map (CategoryTheory.ShortComplex.homologyMap a) ≫ P.map (CategoryTheory.ShortComplex.homologyMap b) ≫ P.map (S.mapHomologyIso R).hom ≫
         (S.mapHomologyIso (R ⋙ P)).inv ≫
-        @homologyMap _ _ _ ((S.map R).map P) (S''.map P) (P.mapShortComplex.map b') _ _ =
+        @CategoryTheory.ShortComplex.homologyMap _ _ _ ((S.map R).map P) (S''.map P) (P.mapShortComplex.map b') _ _ =
       (S'.mapHomologyIso P).inv ≫
-        @homologyMap _ _ _ (S'.map P) (S''.map P) (P.mapShortComplex.map a) _ _ := by
+        @CategoryTheory.ShortComplex.homologyMap _ _ _ (S'.map P) (S''.map P) (P.mapShortComplex.map a) _ _ := by
   have hcomp : P.map (S.mapHomologyIso R).hom ≫ (S.mapHomologyIso (R ⋙ P)).inv =
       ((S.map R).mapHomologyIso P).inv := by
-    rw [mapHomologyIso_comp_inv S R P, ← P.map_comp_assoc, Iso.hom_inv_id, P.map_id, id_comp]
+    rw [mapHomologyIso_comp_inv S R P, ← P.map_comp_assoc, CategoryTheory.Iso.hom_inv_id, P.map_id, id_comp]
   have htail :
-      @homologyMap _ _ _ (S'.map P) ((S.map R).map P) (P.mapShortComplex.map (a ≫ b)) _ _ ≫
-        @homologyMap _ _ _ ((S.map R).map P) (S''.map P) (P.mapShortComplex.map b') _ _ =
-      @homologyMap _ _ _ (S'.map P) (S''.map P) (P.mapShortComplex.map a) _ _ := by
-    rw [← homologyMap_comp, ← Functor.map_comp, assoc, hb, comp_id]
-  rw [← P.map_comp_assoc, ← homologyMap_comp, reassoc_of% hcomp, ← assoc,
-    mapHomologyIso_inv_naturality (a ≫ b) P, assoc, htail]
+      @CategoryTheory.ShortComplex.homologyMap _ _ _ (S'.map P) ((S.map R).map P) (P.mapShortComplex.map (a ≫ b)) _ _ ≫
+        @CategoryTheory.ShortComplex.homologyMap _ _ _ ((S.map R).map P) (S''.map P) (P.mapShortComplex.map b') _ _ =
+      @CategoryTheory.ShortComplex.homologyMap _ _ _ (S'.map P) (S''.map P) (P.mapShortComplex.map a) _ _ := by
+    rw [← CategoryTheory.ShortComplex.homologyMap_comp, ← CategoryTheory.Functor.map_comp, assoc, hb, comp_id]
+  rw [← P.map_comp_assoc, ← CategoryTheory.ShortComplex.homologyMap_comp, reassoc_of% hcomp, ← assoc,
+    CategoryTheory.ShortComplex.mapHomologyIso_inv_naturality (a ≫ b) P, assoc, htail]
 
 end ShortComplex
 
 namespace ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 /-- **`CategoryTheory.ShortComplex.mapHomologyIso` is natural in the functor.** For a natural
 transformation `τ : P ⟶ Q` of functors preserving the left homology of `S`, the comparison of the
@@ -325,19 +331,20 @@ morphisms — in particular no exactness, which is what makes the identity avail
 functors are sections over an affine open. -/
 theorem mapHomologyIso_inv_natTrans {C D : Type*} [Category* C] [Category* D]
     [HasZeroMorphisms C] [HasZeroMorphisms D]
-    (S : ShortComplex C) [S.HasHomology] {P Q : C ⥤ D}
+    (S : CategoryTheory.ShortComplex C) [S.HasHomology] {P Q : C ⥤ D}
     [P.PreservesZeroMorphisms] [Q.PreservesZeroMorphisms]
     [P.PreservesLeftHomologyOf S] [Q.PreservesLeftHomologyOf S]
     [(S.map P).HasHomology] [(S.map Q).HasHomology] (τ : P ⟶ Q) :
     τ.app S.homology ≫ (S.mapHomologyIso Q).inv =
-      (S.mapHomologyIso P).inv ≫ homologyMap (S.mapNatTrans τ) := by
-  have key : homologyMap (S.mapNatTrans τ) =
+      (S.mapHomologyIso P).inv ≫ CategoryTheory.ShortComplex.homologyMap (S.mapNatTrans τ) := by
+  have key : CategoryTheory.ShortComplex.homologyMap (S.mapNatTrans τ) =
       (S.mapHomologyIso P).hom ≫ τ.app S.homology ≫ (S.mapHomologyIso Q).inv :=
-    (LeftHomologyMapData.natTransApp S.homologyData.left τ).homologyMap_eq
-  rw [key, Iso.inv_hom_id_assoc]
+    (CategoryTheory.ShortComplex.LeftHomologyMapData.natTransApp S.homologyData.left τ).homologyMap_eq
+  rw [key, CategoryTheory.Iso.inv_hom_id_assoc]
 
 end ShortComplex
 
 end CategoryTheory
 
 end
+end Stacks

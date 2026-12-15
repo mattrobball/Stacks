@@ -72,15 +72,17 @@ from `AlgebraicGeometry.Space.isNoetherianRing_etaleLocalRing`.
 * [Stacks Project, Tag 04NG](https://stacks.math.columbia.edu/tag/04NG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -103,17 +105,17 @@ of schemes; `AlgebraicGeometry.Space.isNoetherianRing_etaleLocalRing` carries Ta
 the statement for a Noetherian algebraic space. -/
 theorem isNoetherianRing_etaleLocalRing_of_isLocallyNoetherian
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
-    (hN : HasEtaleLocalProperty B S hS F (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hN : HasEtaleLocalProperty B S hS F (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (x : GeometricPoint B S hS F) :
     IsNoetherianRing (etaleLocalRing B S hS F x) := by
   obtain ⟨V⟩ := nonempty_smallEtaleNeighborhood hF x
-  have hVnoeth : IsLocallyNoetherian (chartScheme V.chart) :=
+  have hVnoeth : AlgebraicGeometry.IsLocallyNoetherian (chartScheme V.chart) :=
     (exists_atlas_iff_forall_etale B S hS F
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) hF).mp hN
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) hF).mp hN
       V.chart.obj.left V.chart.obj.hom V.chart.property
   let R := (chartScheme V.chart).presheaf.stalk
     ((chartGeometricPoint V).hom (closedPoint (chartGeometricPoint V).residueField))
-  let T := henselizationTower R
+  let T := Stacks.IsLocalRing.henselizationTower R
     (separableClosure (ResidueField R) (chartGeometricPoint V).residueField)
   have : IsNoetherianRing T.strictHenselization :=
     (isNoetherianRing_iff_henselizations R T.henselization T.strictHenselization
@@ -127,7 +129,7 @@ henselization tower, Stacks 06LM. -/
 @[ega "IV 18.8.13" "(a)"]
 private theorem isCohenMacaulayLocalRing_strictHenselization {R : Type u} [CommRing R]
     [IsLocalRing R] [IsNoetherianRing R] {K : Type u} [Field K] [Algebra (ResidueField R) K]
-    [IsSepClosure (ResidueField R) K] (T : HenselizationTower R K)
+    [IsSepClosure (ResidueField R) K] (T : Stacks.IsLocalRing.HenselizationTower R K)
     (hT : IsNoetherianRing T.strictHenselization) (hR : IsCohenMacaulayLocalRing R) :
     IsCohenMacaulayLocalRing T.strictHenselization :=
   (isCohenMacaulayLocalRing_iff_isMaximalCohenMacaulay T.strictHenselization).mpr
@@ -138,9 +140,9 @@ private theorem isCohenMacaulayLocalRing_strictHenselization {R : Type u} [CommR
 point is a Cohen–Macaulay local ring. -/
 theorem isCohenMacaulayLocalRing_etaleLocalRing
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
-    (hN : HasEtaleLocalProperty B S hS F (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hN : HasEtaleLocalProperty B S hS F (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hCM : HasEtaleLocalProperty B S hS F
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsCohenMacaulay T))
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsCohenMacaulay T))
     (x : GeometricPoint B S hS F) :
     letI : IsLocalRing (etaleLocalRing B S hS F x) := isLocalRing_etaleLocalRing B S hS F hF x
     letI : IsNoetherianRing (etaleLocalRing B S hS F x) :=
@@ -150,19 +152,19 @@ theorem isCohenMacaulayLocalRing_etaleLocalRing
   have : IsNoetherianRing (etaleLocalRing B S hS F x) :=
     isNoetherianRing_etaleLocalRing_of_isLocallyNoetherian B S hS F hF hN x
   obtain ⟨V⟩ := nonempty_smallEtaleNeighborhood hF x
-  have hVnoeth : IsLocallyNoetherian (chartScheme V.chart) :=
+  have hVnoeth : AlgebraicGeometry.IsLocallyNoetherian (chartScheme V.chart) :=
     (exists_atlas_iff_forall_etale B S hS F
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) hF).mp hN
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) hF).mp hN
       V.chart.obj.left V.chart.obj.hom V.chart.property
-  have hVcm : _root_.AlgebraicGeometry.IsCohenMacaulay (chartScheme V.chart) :=
+  have hVcm : AlgebraicGeometry.IsCohenMacaulay (chartScheme V.chart) :=
     (exists_atlas_iff_forall_etale B S hS F
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsCohenMacaulay T) hF).mp hCM
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsCohenMacaulay T) hF).mp hCM
       V.chart.obj.left V.chart.obj.hom V.chart.property
   let R := (chartScheme V.chart).presheaf.stalk
     ((chartGeometricPoint V).hom (closedPoint (chartGeometricPoint V).residueField))
   have hRcm : IsCohenMacaulayLocalRing R :=
     isCohenMacaulayLocalRing_stalk (chartScheme V.chart) hVcm _
-  let T := henselizationTower R
+  let T := Stacks.IsLocalRing.henselizationTower R
     (separableClosure (ResidueField R) (chartGeometricPoint V).residueField)
   have hT : IsNoetherianRing T.strictHenselization :=
     (isNoetherianRing_iff_henselizations R T.henselization T.strictHenselization
@@ -189,32 +191,32 @@ variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 fibres, in the every-chart reading of Tag 0E0W. -/
 theorem hasLocallyNoetherianFibers_of_source (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
-    (hNX : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T)) :
+    (hNX : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) :
     HasLocallyNoetherianFibers B S hS f := by
   intro V g hg v hv
   obtain ⟨U, a, h, comm, haSurjective, haEtale⟩ :=
     exists_surjective_etale_atlas_over_chart B S hS hX hY f V g
   have hgEtale := (isEtale_iff_presheaf_of_yoneda B S hS g).mp hg
-  have hpEtale := chartSource_property B S hS (@Etale.{u})
-    Etale.etale_isStableUnderBaseChange.{u} etale_isStableUnderComposition.{u} f V g hgEtale
+  have hpEtale := chartSource_property B S hS (@AlgebraicGeometry.Etale.{u})
+    AlgebraicGeometry.Etale.etale_isStableUnderBaseChange.{u} etale_isStableUnderComposition.{u} f V g hgEtale
     U a haEtale
-  have hUnoeth : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
+  have hUnoeth : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
     (exists_atlas_iff_forall_etale B S hS X
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) hX).mp hNX U
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) hX).mp hNX U
       (a ≫ pullback.fst f g) hpEtale
   exact (hasEtaleLocalProperty_fiberAt_iff B S hS hX hY f V g U a h comm haSurjective haEtale
-    (fun T : Scheme.{u} => IsLocallyNoetherian T) v hv).mpr
-    (isLocallyNoetherian_fiber ((BigFppfOver.toScheme B S hS).map h) v)
+    (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) v hv).mpr
+    (Root.AlgebraicGeometry.isLocallyNoetherian_fiber ((BigFppfOver.toScheme B S hS).map h) v)
 
 /-- **Stacks 0E0Y.** A flat morphism of locally Noetherian algebraic spaces over `S` whose
 source is a Cohen–Macaulay algebraic space is a Cohen–Macaulay morphism. -/
 @[stacks 0E0Y "the morphism is Cohen-Macaulay"]
 theorem isCohenMacaulay_of_isCohenMacaulay_source (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y)
-    (hNX : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (hNY : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hNX : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
+    (hNY : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hCM : HasEtaleLocalProperty B S hS X
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsCohenMacaulay T))
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsCohenMacaulay T))
     (f : X ⟶ Y) (hf : IsFlat B S hS f) :
     IsCohenMacaulay B S hS f := by
   have key := (isCohenMacaulay_tfae_etaleCharts B S hS hX hY f
@@ -223,33 +225,33 @@ theorem isCohenMacaulay_of_isCohenMacaulay_source (hX : IsAlgebraicSpace B S hS 
   obtain ⟨U, a, h, comm, haSurjective, haEtale⟩ :=
     exists_surjective_etale_atlas_over_chart B S hS hX hY f V g
   have hgEtale := (isEtale_iff_presheaf_of_yoneda B S hS g).mp hg
-  have hpEtale := chartSource_property B S hS (@Etale.{u})
-    Etale.etale_isStableUnderBaseChange.{u} etale_isStableUnderComposition.{u} f V g hgEtale
+  have hpEtale := chartSource_property B S hS (@AlgebraicGeometry.Etale.{u})
+    AlgebraicGeometry.Etale.etale_isStableUnderBaseChange.{u} etale_isStableUnderComposition.{u} f V g hgEtale
     U a haEtale
-  have hUnoeth : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
+  have hUnoeth : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
     (exists_atlas_iff_forall_etale B S hS X
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) hX).mp hNX U
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) hX).mp hNX U
       (a ≫ pullback.fst f g) hpEtale
-  have hVnoeth : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
+  have hVnoeth : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
     (exists_atlas_iff_forall_etale B S hS Y
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) hY).mp hNY V g hgEtale
-  have hUcm : _root_.AlgebraicGeometry.IsCohenMacaulay
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) hY).mp hNY V g hgEtale
+  have hUcm : AlgebraicGeometry.IsCohenMacaulay
       ((BigFppfOver.toScheme B S hS).obj U) :=
     (exists_atlas_iff_forall_etale B S hS X
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsCohenMacaulay T) hX).mp hCM U
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsCohenMacaulay T) hX).mp hCM U
       (a ≫ pullback.fst f g) hpEtale
   have hpcomm : (a ≫ pullback.fst f g) ≫ f = yoneda.map h ≫ g := by
     rw [Category.assoc, pullback.condition, ← Category.assoc, comm]
-  have hflat : Flat ((BigFppfOver.toScheme B S hS).map h) :=
+  have hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map h) :=
     hf U V (a ≫ pullback.fst f g) g h hpEtale hgEtale hpcomm.symm
   have hfibSch : ∀ w : (BigFppfOver.toScheme B S hS).obj V,
-      IsLocallyNoetherian (((BigFppfOver.toScheme B S hS).map h).fiber w) :=
-    fun _ ↦ isLocallyNoetherian_fiber _ _
+      AlgebraicGeometry.IsLocallyNoetherian (((BigFppfOver.toScheme B S hS).map h).fiber w) :=
+    fun _ ↦ Root.AlgebraicGeometry.isLocallyNoetherian_fiber _ _
   exact (hasEtaleLocalProperty_fiberAt_iff B S hS hX hY f V g U a h comm haSurjective haEtale
-    (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsCohenMacaulay T) v hv).mpr
-    (((_root_.AlgebraicGeometry.isCohenMacaulay_iff_flat_and_fibers
+    (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsCohenMacaulay T) v hv).mpr
+    (((isCohenMacaulay_iff_flat_and_fibers
       ((BigFppfOver.toScheme B S hS).map h) hfibSch).mp
-      (_root_.AlgebraicGeometry.isCohenMacaulay_of_isCohenMacaulay_source
+      (AlgebraicGeometry.isCohenMacaulay_of_isCohenMacaulay_source
         ((BigFppfOver.toScheme B S hS).map h) hUcm)).2 v)
 
 /-! ### Localness of the canonical homomorphism of étale local rings -/
@@ -261,7 +263,7 @@ private theorem isLocalHom_of_henselizationTower_square {R A : Type u} [CommRing
     [IsLocalRing R] [CommRing A] [IsLocalRing A] {K L : Type u} [Field K]
     [Algebra (ResidueField R) K] [IsSepClosure (ResidueField R) K] [Field L]
     [Algebra (ResidueField A) L] [IsSepClosure (ResidueField A) L]
-    (T : HenselizationTower R K) (N : HenselizationTower A L) (s : R →+* A) [IsLocalHom s]
+    (T : Stacks.IsLocalRing.HenselizationTower R K) (N : Stacks.IsLocalRing.HenselizationTower A L) (s : R →+* A) [IsLocalHom s]
     (ψ : T.strictHenselization →+* N.strictHenselization)
     (hψ : ψ.comp (algebraMap R T.strictHenselization) =
       (algebraMap A N.strictHenselization).comp s) :
@@ -269,7 +271,7 @@ private theorem isLocalHom_of_henselizationTower_square {R A : Type u} [CommRing
   apply ((IsLocalRing.local_hom_tfae ψ).out 3 1).mp
   calc (maximalIdeal T.strictHenselization).map ψ
       = ((maximalIdeal R).map (algebraMap R T.strictHenselization)).map ψ := by
-        rw [IsHenselization.map_maximalIdeal (R := R) (L := K) (Rh := T.strictHenselization)]
+        rw [Stacks.IsLocalRing.IsHenselization.map_maximalIdeal (R := R) (L := K) (Rh := T.strictHenselization)]
     _ = (maximalIdeal R).map ((algebraMap A N.strictHenselization).comp s) := by
         rw [Ideal.map_map, hψ]
     _ = ((maximalIdeal R).map s).map (algebraMap A N.strictHenselization) := by
@@ -277,7 +279,7 @@ private theorem isLocalHom_of_henselizationTower_square {R A : Type u} [CommRing
     _ ≤ (maximalIdeal A).map (algebraMap A N.strictHenselization) :=
         Ideal.map_mono (map_maximalIdeal_le s)
     _ = maximalIdeal N.strictHenselization :=
-        IsHenselization.map_maximalIdeal (R := A) (L := L) (Rh := N.strictHenselization)
+        Stacks.IsLocalRing.IsHenselization.map_maximalIdeal (R := A) (L := L) (Rh := N.strictHenselization)
 
 /-- A ring equivalence is a local homomorphism. -/
 theorem isLocalHom_ringEquiv {A₁ A₂ : Type*} [CommRing A₁] [CommRing A₂]
@@ -287,19 +289,19 @@ theorem isLocalHom_ringEquiv {A₁ A₂ : Type*} [CommRing A₁] [CommRing A₂]
 /-- A homomorphism between strict henselizations of the local rings of a morphism of schemes at
 a point and its image which agrees with the stalk map on germs of global sections of an affine
 target is local. -/
-private theorem isLocalHom_of_strictHenselization_germs {Z W : Scheme.{u}} [IsAffine W]
+private theorem isLocalHom_of_strictHenselization_germs {Z W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine W]
     (q : Z ⟶ W) (z : Z) (w : W) (hzw : q z = w) {K L : Type u} [Field K]
     [Algebra (ResidueField (W.presheaf.stalk w)) K]
     [IsSepClosure (ResidueField (W.presheaf.stalk w)) K] [Field L]
     [Algebra (ResidueField (Z.presheaf.stalk z)) L]
     [IsSepClosure (ResidueField (Z.presheaf.stalk z)) L]
-    (T : HenselizationTower (W.presheaf.stalk w) K)
-    (N : HenselizationTower (Z.presheaf.stalk z) L) {C D : Type*} [CommRing C] [CommRing D]
+    (T : Stacks.IsLocalRing.HenselizationTower (W.presheaf.stalk w) K)
+    (N : Stacks.IsLocalRing.HenselizationTower (Z.presheaf.stalk z) L) {C D : Type*} [CommRing C] [CommRing D]
     (eW : T.strictHenselization ≃+* C) (eZ : N.strictHenselization ≃+* D) (φ : C →+* D)
     (hc : ∀ a : Γ(W, ⊤),
       φ (eW (algebraMap _ T.strictHenselization (W.presheaf.germ ⊤ w trivial a))) =
         eZ (algebraMap _ N.strictHenselization
-          (Z.presheaf.germ ⊤ z trivial ((Scheme.Γ.map q.op).hom a)))) :
+          (Z.presheaf.germ ⊤ z trivial ((AlgebraicGeometry.Scheme.Γ.map q.op).hom a)))) :
     IsLocalHom φ := by
   subst hzw
   set ψ := eZ.symm.toRingHom.comp (φ.comp eW.toRingHom)
@@ -307,9 +309,9 @@ private theorem isLocalHom_of_strictHenselization_germs {Z W : Scheme.{u}} [IsAf
       (algebraMap _ N.strictHenselization).comp (q.stalkMap z).hom := by
     let _ : Algebra Γ(W, ⊤) (W.presheaf.stalk (q z)) :=
       TopCat.Presheaf.algebra_section_stalk W.presheaf (⟨q z, trivial⟩ : (⊤ : W.Opens))
-    have := (isAffineOpen_top W).isLocalization_stalk (⟨q z, trivial⟩ : (⊤ : W.Opens))
+    have := (AlgebraicGeometry.isAffineOpen_top W).isLocalization_stalk (⟨q z, trivial⟩ : (⊤ : W.Opens))
     apply IsLocalization.ringHom_ext
-      ((isAffineOpen_top W).primeIdealOf ⟨q z, trivial⟩).asIdeal.primeCompl
+      ((AlgebraicGeometry.isAffineOpen_top W).primeIdealOf ⟨q z, trivial⟩).asIdeal.primeCompl
     ext a
     change eZ.symm (φ (eW (algebraMap _ T.strictHenselization
       (W.presheaf.germ ⊤ (q z) trivial a)))) = _
@@ -335,7 +337,7 @@ theorem isLocalHom_etaleLocalRingMap (hX : IsAlgebraicSpace B S hS X)
     IsLocalHom (etaleLocalRingMap hX f x) := by
   obtain ⟨U, V, g, hcomm, hpoint, hAffine⟩ :=
     exists_compatible_affine_chart_square B S hS hX hY f x
-  have : IsAffine (chartScheme V.chart) := hAffine
+  have : AlgebraicGeometry.IsAffine (chartScheme V.chart) := hAffine
   set q : chartScheme U.chart ⟶ chartScheme V.chart :=
     (BigFppfOver.toScheme B S hS).map g
   set u := (chartGeometricPoint U).hom (closedPoint (chartGeometricPoint U).residueField)
@@ -344,10 +346,10 @@ theorem isLocalHom_etaleLocalRingMap (hX : IsAlgebraicSpace B S hS X)
     congrArg (fun k ↦ ((BigFppfOver.toScheme B S hS).map k)
       (show (BigFppfOver.toScheme B S hS).obj x.val.siteObject from
         closedPoint x.val.carrier)) hpoint
-  set TV := henselizationTower ((chartScheme V.chart).presheaf.stalk v)
+  set TV := Stacks.IsLocalRing.henselizationTower ((chartScheme V.chart).presheaf.stalk v)
     (separableClosure (ResidueField ((chartScheme V.chart).presheaf.stalk v))
       (chartGeometricPoint V).residueField)
-  set TU := henselizationTower ((chartScheme U.chart).presheaf.stalk u)
+  set TU := Stacks.IsLocalRing.henselizationTower ((chartScheme U.chart).presheaf.stalk u)
     (separableClosure (ResidueField ((chartScheme U.chart).presheaf.stalk u))
       (chartGeometricPoint U).residueField)
   refine isLocalHom_of_strictHenselization_germs q u v huv TV TU
@@ -361,19 +363,19 @@ theorem isLocalHom_etaleLocalRingMap (hX : IsAlgebraicSpace B S hS X)
           (etaleLocalRingGerm B S hS Y (geometricPointMap f x) (Opposite.op V) a) :=
       congrArg _ (strictHenselizationEquivEtaleLocalRing_germ hY V
         (bigEtaleSiteOfFppfSite B) V.chart.obj.left.left.property TV a)
-    _ = etaleLocalRingGerm B S hS X x (Opposite.op U) ((Scheme.Γ.map q.op).hom a) :=
+    _ = etaleLocalRingGerm B S hS X x (Opposite.op U) ((AlgebraicGeometry.Scheme.Γ.map q.op).hom a) :=
       (congrArg (fun k ↦ k a)
         (etaleLocalRingMap_isEtaleLocalRingMap hX f x U V g hcomm hpoint)).symm
     _ = _ := (strictHenselizationEquivEtaleLocalRing_germ hX U
       (bigEtaleSiteOfFppfSite B) U.chart.obj.left.left.property TU
-      ((Scheme.Γ.map q.op).hom a)).symm
+      ((AlgebraicGeometry.Scheme.Γ.map q.op).hom a)).symm
 
 /-! ### The target local rings -/
 
 /-- Tag 0C0X for the local ring of the target at a prescribed image point. -/
-private theorem isCohenMacaulayLocalRing_stalk_of_map_eq {Z W : Scheme.{u}} (q : Z ⟶ W)
-    [IsLocallyNoetherian Z] [IsLocallyNoetherian W] [Flat q]
-    (hZ : _root_.AlgebraicGeometry.IsCohenMacaulay Z) (z : Z) (w : W) (hzw : q z = w) :
+private theorem isCohenMacaulayLocalRing_stalk_of_map_eq {Z W : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ W)
+    [AlgebraicGeometry.IsLocallyNoetherian Z] [AlgebraicGeometry.IsLocallyNoetherian W] [AlgebraicGeometry.Flat q]
+    (hZ : AlgebraicGeometry.IsCohenMacaulay Z) (z : Z) (w : W) (hzw : q z = w) :
     IsCohenMacaulayLocalRing (W.presheaf.stalk w) := by
   subst hzw
   exact isCohenMacaulayLocalRing_targetStalk_of_isCohenMacaulay_source q hZ z
@@ -384,10 +386,10 @@ any geometric point of the source is Cohen–Macaulay. -/
 @[stacks 0E0Y "the target étale local rings are Cohen-Macaulay"]
 theorem isCohenMacaulayLocalRing_etaleLocalRing_target (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y)
-    (hNX : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (hNY : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hNX : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
+    (hNY : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hCM : HasEtaleLocalProperty B S hS X
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsCohenMacaulay T))
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsCohenMacaulay T))
     (f : X ⟶ Y) (hf : IsFlat B S hS f) (x : GeometricPoint B S hS X) :
     letI : IsLocalRing (etaleLocalRing B S hS Y (geometricPointMap f x)) :=
       isLocalRing_etaleLocalRing B S hS Y hY (geometricPointMap f x)
@@ -402,21 +404,21 @@ theorem isCohenMacaulayLocalRing_etaleLocalRing_target (hX : IsAlgebraicSpace B 
       (geometricPointMap f x)
   obtain ⟨U, V, g, hcomm, hpoint⟩ :=
     exists_compatible_chart_square B S hS hX hY f x
-  have hUnoeth' : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U.chart.obj.left) :=
+  have hUnoeth' : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U.chart.obj.left) :=
     (exists_atlas_iff_forall_etale B S hS X
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) hX).mp hNX
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) hX).mp hNX
       U.chart.obj.left U.chart.obj.hom U.chart.property
-  have hVnoeth' : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V.chart.obj.left) :=
+  have hVnoeth' : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V.chart.obj.left) :=
     (exists_atlas_iff_forall_etale B S hS Y
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) hY).mp hNY
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) hY).mp hNY
       V.chart.obj.left V.chart.obj.hom V.chart.property
-  have hUcm : _root_.AlgebraicGeometry.IsCohenMacaulay (chartScheme U.chart) :=
+  have hUcm : AlgebraicGeometry.IsCohenMacaulay (chartScheme U.chart) :=
     (exists_atlas_iff_forall_etale B S hS X
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsCohenMacaulay T) hX).mp hCM
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsCohenMacaulay T) hX).mp hCM
       U.chart.obj.left U.chart.obj.hom U.chart.property
-  have hUnoeth : IsLocallyNoetherian (chartScheme U.chart) := hUnoeth'
-  have hVnoeth : IsLocallyNoetherian (chartScheme V.chart) := hVnoeth'
-  have hflat : Flat ((BigFppfOver.toScheme B S hS).map g) :=
+  have hUnoeth : AlgebraicGeometry.IsLocallyNoetherian (chartScheme U.chart) := hUnoeth'
+  have hVnoeth : AlgebraicGeometry.IsLocallyNoetherian (chartScheme V.chart) := hVnoeth'
+  have hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map g) :=
     hf U.chart.obj.left V.chart.obj.left U.chart.obj.hom V.chart.obj.hom g
       U.chart.property V.chart.property hcomm.symm
   have huv : ((BigFppfOver.toScheme B S hS).map g)
@@ -429,7 +431,7 @@ theorem isCohenMacaulayLocalRing_etaleLocalRing_target (hX : IsAlgebraicSpace B 
     ((chartGeometricPoint V).hom (closedPoint (chartGeometricPoint V).residueField))
   have hRcm : IsCohenMacaulayLocalRing R :=
     isCohenMacaulayLocalRing_stalk_of_map_eq ((BigFppfOver.toScheme B S hS).map g) hUcm _ _ huv
-  let T := henselizationTower R
+  let T := Stacks.IsLocalRing.henselizationTower R
     (separableClosure (ResidueField R) (chartGeometricPoint V).residueField)
   have hT : IsNoetherianRing T.strictHenselization :=
     (isNoetherianRing_iff_henselizations R T.henselization T.strictHenselization
@@ -442,3 +444,4 @@ theorem isCohenMacaulayLocalRing_etaleLocalRing_target (hX : IsAlgebraicSpace B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

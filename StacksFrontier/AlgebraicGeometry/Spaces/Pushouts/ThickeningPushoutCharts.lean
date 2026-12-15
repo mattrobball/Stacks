@@ -39,15 +39,17 @@ rings of the charts of `V`, `U'`, `U` are the base changes of `Γ(W)`.
 * [Stacks Project, Tag 08KV](https://stacks.math.columbia.edu/tag/08KV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The pullback square of a representable morphism along the Yoneda image of a morphism. -/
 private theorem isPullback_snd_fst'_of_map_eq {X Y Z : BigFppfOver B S hS} {f : X ⟶ Z}
@@ -121,9 +123,9 @@ theorem isThickening_h :
     ((BigFppfOver.toScheme B S hS).map f) E.isThickening
   rw [← E.isPushout.inr_isoPushout_inv]
   exact ⟨by have := h0.1; infer_instance, by
-    have : Surjective (pushout.inr ((BigFppfOver.toScheme B S hS).map i)
+    have : AlgebraicGeometry.Surjective (pushout.inr ((BigFppfOver.toScheme B S hS).map i)
       ((BigFppfOver.toScheme B S hS).map f)) := ⟨h0.2⟩
-    exact (inferInstance : Surjective (pushout.inr _ _ ≫ E.isPushout.isoPushout.inv)).surj⟩
+    exact (inferInstance : AlgebraicGeometry.Surjective (pushout.inr _ _ ≫ E.isPushout.isoPushout.inv)).surj⟩
 
 /-- `Y ⟶ Y'` is affine. -/
 theorem isAffineHom_h :
@@ -358,14 +360,14 @@ theorem isPullback_TZZ'_site :
 
 omit E in
 /-- The structure morphism of `T` over `Y'` is étale, hence flat. -/
-theorem flat_tT : Flat ((BigFppfOver.toScheme B S hS).map (tT dT)) := by
+theorem flat_tT : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (tT dT)) := by
   have h := dT.V.property
   change (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS))) dT.V.obj.hom at h
   rw [← yoneda_map_tT] at h
-  have : Etale ((BigFppfOver.toScheme B S hS).map (tT dT)) :=
-    (presheaf_yoneda_map_iff B S hS (P := @Etale.{u}) inferInstance (tT dT)).1 h
+  have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (tT dT)) :=
+    (presheaf_yoneda_map_iff B S hS (P := @AlgebraicGeometry.Etale.{u}) inferInstance (tT dT)).1 h
   infer_instance
 
 /-! ### The commutativity of the chart squares -/
@@ -424,8 +426,8 @@ and `Γ(T_{Z'})` over `Γ(T_Z)` with `Γ(T_{Z'}) ⟶ Γ(T_Z)` surjective, becaus
 are the base changes of `Γ(W)` along it, because their squares of charts are cartesian with
 affine corners (`AlgebraicGeometry.Space.isPushout_appTop_chartSquare_of_isAffineHom`). -/
 theorem isRelativeSquare
-    (hU : IsAffine ((SmallEtale.toOver B S hS P.obj ⋙ BigFppfOver.toScheme B S hS).obj dT.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS ((schemeSpaceFunctor B S hS).obj Y').obj ⋙
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS P.obj ⋙ BigFppfOver.toScheme B S hS).obj dT.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS ((schemeSpaceFunctor B S hS).obj Y').obj ⋙
       BigFppfOver.toScheme B S hS).obj dT.V)) :
     MilnorPatching.IsRelativeSquare
       (chartDiagramRestrict B S hS ((schemeSpaceFunctor B S hS).map h) (E.dTY dT))
@@ -439,7 +441,7 @@ theorem isRelativeSquare
       (chartDiagramRestrict B S hS c (E.dWZ dT))
       (chartDiagramRestrict B S hS d (E.dWZZ' dT))
       (chartDiagramRestrict B S hS pU (E.dWZT dT)) := by
-  have hTZ' : IsAffine ((BigFppfOver.toScheme B S hS).obj (E.TZ' dT).obj.left) :=
+  have hTZ' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.TZ' dT).obj.left) :=
     isAffine_smallBaseChange_obj B S hS _ (rep_g (g := g)) E.isAffineHom_sp_g dT.V hV
   have hTY := isAffine_smallBaseChange_obj B S hS _ (rep_h (h := h)) E.isAffineHom_sp_h dT.V hV
   have hWY := isAffine_smallBaseChange_obj B S hS a E.rep_a E.isAffineHom_a dT.U hU
@@ -476,3 +478,4 @@ end ThickeningPushoutSpaces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

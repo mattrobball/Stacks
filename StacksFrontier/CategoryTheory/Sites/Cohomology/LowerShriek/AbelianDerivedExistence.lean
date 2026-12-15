@@ -153,14 +153,14 @@ It corepresents sections over `U`, which is what makes it the extension by zero 
 sheaf `ℤ` on the localization of the site at `U`. -/
 @[sga "4 XVIII 1.4.24", sga "7 VII 1.4" "special case"]
 abbrev extensionByZeroUnitAb (U : C) : Sheaf J AddCommGrpCat.{max v₁ w} :=
-  (Presheaf.freeAbelianSheaf.{max v₁ w} J).obj (uliftYoneda.{w}.obj U)
+  (CategoryTheory.Presheaf.freeAbelianSheaf.{max v₁ w} J).obj (uliftYoneda.{w}.obj U)
 
 /-- **Morphisms out of `j_{U!} ℤ_U` are sections over `U`.** This is the composite of the
 free-abelian-sheaf adjunction with the Yoneda lemma. -/
 @[sga "4 XVIII 1.4.24" "(a), special case"]
 def extensionByZeroUnitAbHomEquiv (U : C) (F : Sheaf J AddCommGrpCat.{max v₁ w}) :
     (extensionByZeroUnitAb.{w} J U ⟶ F) ≃ F.obj.obj (op U) :=
-  ((Presheaf.freeAbelianSheafAdj.{max v₁ w} J).homEquiv _ _).trans uliftYonedaEquiv.{w}
+  ((CategoryTheory.Presheaf.freeAbelianSheafAdj.{max v₁ w} J).homEquiv _ _).trans uliftYonedaEquiv.{w}
 
 /-- The identification of morphisms out of `j_{U!} ℤ_U` with sections over `U` is natural in the
 target: postcomposing with `g : F ⟶ G` corresponds to applying `g` to sections over `U`. -/
@@ -170,7 +170,7 @@ lemma extensionByZeroUnitAbHomEquiv_naturality {U : C}
     extensionByZeroUnitAbHomEquiv.{w} J U G (f ≫ g) =
       g.hom.app (op U) (extensionByZeroUnitAbHomEquiv.{w} J U F f) := by
   dsimp only [extensionByZeroUnitAbHomEquiv, Equiv.trans_apply]
-  rw [(Presheaf.freeAbelianSheafAdj.{max v₁ w} J).homEquiv_naturality_right]
+  rw [(CategoryTheory.Presheaf.freeAbelianSheafAdj.{max v₁ w} J).homEquiv_naturality_right]
   exact uliftYonedaEquiv_comp.{w} _ _
 
 /-- The class of direct sums of the `j_{U!} ℤ_U`, the class `P` with which Stacks 07AC runs the
@@ -429,10 +429,10 @@ theorem abelianLowerShriekAcyclic_of_ext_vanishing
     AbelianLowerShriekAcyclic.{w} J K u := by
   intro a L hLE hLP hLac
   have := hLE
-  refine (abelianAdjunction.{w} J K u).map_acyclic_of_extAcyclic L a hLac fun n => ?_
+  refine (CategoryTheory.Adjunction.map_acyclic_of_extAcyclic (abelianAdjunction.{w} J K u) L a hLac) fun n => ?_
   obtain ⟨ι, U, ⟨e⟩⟩ := hLP n
-  exact (abelianAdjunction.{w} J K u).extAcyclic_of_iso e
-    ((abelianAdjunction.{w} J K u).extAcyclic_coproduct _ fun i => hExt (U i))
+  exact (CategoryTheory.Adjunction.extAcyclic_of_iso (abelianAdjunction.{w} J K u) e
+    ((CategoryTheory.Adjunction.extAcyclic_coproduct (abelianAdjunction.{w} J K u) _) fun i => hExt (U i)))
 
 omit [u.IsCocontinuous J K] in
 /-- **Stacks 07AC for abelian sheaves**, existence, conditional on its one remaining input. If
@@ -496,7 +496,7 @@ abbrev abelianRestrictionOnHomotopy :
 categories. Its unit and counit are the degreewise ones. -/
 abbrev abelianHomotopyAdjunction :
     abelianLowerShriekOnHomotopy.{w} J K u ⊣ abelianRestrictionOnHomotopy.{w} J K u :=
-  (abelianAdjunction.{w} J K u).mapHomotopyCategory (ComplexShape.up ℤ)
+  (CategoryTheory.Adjunction.mapHomotopyCategory (abelianAdjunction.{w} J K u) (ComplexShape.up ℤ))
 
 /-- Restriction of abelian sheaves, induced on the unbounded derived categories by
 exactness. -/

@@ -47,6 +47,7 @@ comparison `e`.
 * [Stacks Project, Tag 03DO](https://stacks.math.columbia.edu/tag/03DO)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive
 attribute [local instance]
@@ -58,9 +59,10 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -73,7 +75,7 @@ attribute [local instance] strictComponentRingedToposHom_isIso_fSharp
 attribute [local instance] strictComponentRingedToposHom_pushforward_isEquivalence
 attribute [local instance] strictRingedToposHom_pushforward_isEquivalence
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Quasi-coherent cohomology across the comparisons -/
 
@@ -84,12 +86,12 @@ its pullback of modules is exact, `H^q(Le^*K) ≅ e^*H^q(K)`, and `e^*` preserve
 theorem isQuasicoherentOnSite_homology_derivedPullback_strictRingedToposHom
     (X : SimplicialObject (AlgebraicSpaces B S hS))
     (K : DerivedCategory (strictRingedTopos X).Modules) (q : ℤ)
-    (hK : ((DerivedCategory.homologyFunctor (strictRingedTopos X).Modules q).obj
-      K).IsQuasicoherentOnSite) :
-    ((DerivedCategory.homologyFunctor (SheafOfModules.{u + 1}
+    (hK : (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (strictRingedTopos X).Modules q).obj
+      K))) :
+    (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (SheafOfModules.{u + 1}
         (Stacks.SheafOfModules.Tensor.ringSheaf (ringedTopos X).O)) q).obj
       ((derivedPullback (X := ringedTopos X) (Y := strictRingedTopos X)
-        (strictRingedToposHom X)).obj K)).IsQuasicoherentOnSite := by
+        (strictRingedToposHom X)).obj K))) := by
   open RingedToposHom in
   have := isEquivalence_pullbackModules_of_isEquivalence_ringedToposEquivalenceModules
     (strictRingedToposHom X)
@@ -115,12 +117,12 @@ theorem isQuasicoherentOnSite_homology_of_strictComponentDerivedRealize
     (E : DerivedCategory
       ((strictSituation X).componentRingedTopos (strictStructureSheaf X) n).Modules)
     (q : ℤ)
-    (hE : ((DerivedCategory.homologyFunctor (SheafOfModules.{u + 1}
+    (hE : (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (SheafOfModules.{u + 1}
         (Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleRingedTopos B S hS (X.obj (op n))).O))
-          q).obj ((strictComponentDerivedRealize X n).obj E)).IsQuasicoherentOnSite) :
-    ((DerivedCategory.homologyFunctor
+          q).obj ((strictComponentDerivedRealize X n).obj E)))) :
+    (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
       ((strictSituation X).componentRingedTopos (strictStructureSheaf X) n).Modules q).obj
-        E).IsQuasicoherentOnSite := by
+        E)) := by
   open RingedToposHom in
   have := isEquivalence_pullbackModules_of_isEquivalence_ringedToposEquivalenceModules
     (strictComponentRingedToposHom X n)
@@ -194,9 +196,9 @@ theorem strictCartesianQuasicoherent : StrictCartesianQuasicoherent B S hS := by
     (isCartesianDerivedModule_iff_forall_isCartesianModule_homology_of_preservesFiniteLimits
       (strictSituation U.left) (strictStructureSheaf U.left) hexact K).1 hK q
   have hcomp : ∀ n : SimplexCategory,
-      ((strictSituation U.left).componentModule (strictStructureSheaf U.left)
+      (SheafOfModules.IsQuasicoherentOnSite ((strictSituation U.left).componentModule (strictStructureSheaf U.left)
         ((DerivedCategory.homologyFunctor (strictRingedTopos U.left).Modules q).obj K)
-        n).IsQuasicoherentOnSite := fun n =>
+        n)) := fun n =>
     SheafOfModules.IsQuasicoherentOnSite.of_iso
       ((StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
         ((strictSituation U.left).componentModulesRestriction (strictStructureSheaf U.left) n)
@@ -208,3 +210,5 @@ theorem strictCartesianQuasicoherent : StrictCartesianQuasicoherent B S hS := by
       (strictSituation U.left) (strictStructureSheaf U.left) _).2 ⟨hcart, hcomp⟩)
 
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+end
+end Stacks

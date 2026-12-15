@@ -50,57 +50,57 @@ open scoped RightActions
 variable (A : Type u) [CommRing A] (W : Type w)
 
 /-- The trivial divided powers on the zero ideal of the coefficient ring. -/
-public noncomputable def coefficientDividedPowerRing :
-    DividedPowerRing.{u} :=
+public noncomputable def _root_.Stacks.Crystalline.coefficientDividedPowerRing :
+    Stacks.DividedPowerRing.{u} :=
   { carrier := A
     ideal := ⊥
     dividedPowers := dividedPowersBot A }
 
 /-- The canonical divided powers on its augmentation ideal. -/
-public noncomputable def polynomialDividedPowers :=
-  setIndexedDividedPowerPolynomialDividedPowers (coefficientDividedPowerRing A) W
+public noncomputable def _root_.Stacks.Crystalline.polynomialDividedPowers :=
+  Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowers (Stacks.Crystalline.coefficientDividedPowerRing A) W
 
-attribute [local implicit_reducible] coefficientDividedPowerRing
-  DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
+attribute [local implicit_reducible] Stacks.Crystalline.coefficientDividedPowerRing
+  Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
 
 /-- The ring structure of the set-indexed divided power polynomial algebra, as the quotient of a
 multivariate polynomial ring by the divided power relations.  It is a `local instance` of low
 priority here and in every module that uses the coordinate equivalence below; it is public only
 so that those modules can name it. -/
-@[instance_reducible] public noncomputable def setIndexedDividedPowerPolynomialCommRing :
-    CommRing (setIndexedDividedPowerPolynomialAlgebra A W) :=
-  (DividedPowerAlgebra.ringCon (coefficientDividedPowerRing A)
-    (W →₀ ↑(coefficientDividedPowerRing A))).instCommRingQuotient
+@[instance_reducible] public noncomputable def _root_.Stacks.Crystalline.setIndexedDividedPowerPolynomialCommRing :
+    CommRing (Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W) :=
+  (DividedPowerAlgebra.ringCon (Stacks.Crystalline.coefficientDividedPowerRing A)
+    (W →₀ ↑(Stacks.Crystalline.coefficientDividedPowerRing A))).instCommRingQuotient
 
-attribute [local instance low] setIndexedDividedPowerPolynomialCommRing
+attribute [local instance low] Stacks.Crystalline.setIndexedDividedPowerPolynomialCommRing
 
 /-- The coefficient ring is an algebra over itself through the identity.  A `local instance` of
 low priority, public so that the modules consuming the coordinate equivalence below can name
 it. -/
-@[instance_reducible] public noncomputable def coefficientDividedPowerRingAlgebra :
-    Algebra A (↑(coefficientDividedPowerRing A)) :=
+@[instance_reducible] public noncomputable def _root_.Stacks.Crystalline.coefficientDividedPowerRingAlgebra :
+    Algebra A (↑(Stacks.Crystalline.coefficientDividedPowerRing A)) :=
   (RingHom.id A).toAlgebra
 
-attribute [local instance low] coefficientDividedPowerRingAlgebra
+attribute [local instance low] Stacks.Crystalline.coefficientDividedPowerRingAlgebra
 
 /-- The divided power polynomial algebra `A⟨x_w : w ∈ W⟩` is an `A`-algebra.  A `local instance`
 of low priority, public so that the modules consuming the coordinate equivalence below can name
 it. -/
-@[instance_reducible] public noncomputable def setIndexedDividedPowerPolynomialAlgebra' :
-    Algebra A (setIndexedDividedPowerPolynomialAlgebra A W) :=
+@[instance_reducible] public noncomputable def _root_.Stacks.Crystalline.setIndexedDividedPowerPolynomialAlgebra' :
+    Algebra A (Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W) :=
   Algebra.compHom _ (RingHom.id A)
 
-attribute [local instance low] setIndexedDividedPowerPolynomialAlgebra'
+attribute [local instance low] Stacks.Crystalline.setIndexedDividedPowerPolynomialAlgebra'
 
 /-- The coefficient map `A → A⟨x_w : w ∈ W⟩` into the carrier of the divided power ring of
 divided power polynomials.  It is the structure map of
 `Crystalline.setIndexedDividedPowerPolynomialDividedPowerRingAlgebra`. -/
-public noncomputable def indexedDividedPowerPolynomialCoefficientMap
+public noncomputable def _root_.Stacks.Crystalline.indexedDividedPowerPolynomialCoefficientMap
     (A : Type u) [CommRing A] (W : Type w) : A →+*
-      ↑(setIndexedDividedPowerPolynomialDividedPowerRing
-        (coefficientDividedPowerRing A) W) := by
-  let R := coefficientDividedPowerRing A
-  let P := setIndexedDividedPowerPolynomialAlgebra A W
+      ↑(Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
+        (Stacks.Crystalline.coefficientDividedPowerRing A) W) := by
+  let R := Stacks.Crystalline.coefficientDividedPowerRing A
+  let P := Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W
   let q : ↑R →+* P :=
     (RingCon.mkₐ (↑R) (DividedPowerAlgebra.ringCon (↑R) (W →₀ ↑R))).toRingHom.comp
       (MvPolynomial.C : ↑R →+* MvPolynomial (ℕ × (W →₀ ↑R)) ↑R)
@@ -115,32 +115,32 @@ that module cannot be made without it.  It remains a `local instance` of low pri
 one would compete with `Algebra.id` on the coefficient ring — so a module using it must name it,
 and the three instances above, in a `local instance low` attribute. -/
 @[instance_reducible]
-public noncomputable def setIndexedDividedPowerPolynomialDividedPowerRingAlgebra :
-    Algebra A (↑(setIndexedDividedPowerPolynomialDividedPowerRing
-      (coefficientDividedPowerRing A) W)) :=
-  (indexedDividedPowerPolynomialCoefficientMap A W).toAlgebra
+public noncomputable def _root_.Stacks.Crystalline.setIndexedDividedPowerPolynomialDividedPowerRingAlgebra :
+    Algebra A (↑(Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
+      (Stacks.Crystalline.coefficientDividedPowerRing A) W)) :=
+  (Stacks.Crystalline.indexedDividedPowerPolynomialCoefficientMap A W).toAlgebra
 
-attribute [local instance low] setIndexedDividedPowerPolynomialDividedPowerRingAlgebra
+attribute [local instance low] Stacks.Crystalline.setIndexedDividedPowerPolynomialDividedPowerRingAlgebra
 
-@[instance_reducible] private noncomputable def indexedDividedPowerPolynomialFinsuppModule :
-    Module (↑(setIndexedDividedPowerPolynomialDividedPowerRing
-      (coefficientDividedPowerRing A) W))
-      (W →₀ DividedPowerAlgebra (↑(coefficientDividedPowerRing A))
-        (W →₀ ↑(coefficientDividedPowerRing A))) := by
-  let P := DividedPowerAlgebra (↑(coefficientDividedPowerRing A))
-    (W →₀ ↑(coefficientDividedPowerRing A))
+@[instance_reducible] private noncomputable def _root_.Stacks.Crystalline.indexedDividedPowerPolynomialFinsuppModule :
+    Module (↑(Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
+      (Stacks.Crystalline.coefficientDividedPowerRing A) W))
+      (W →₀ DividedPowerAlgebra (↑(Stacks.Crystalline.coefficientDividedPowerRing A))
+        (W →₀ ↑(Stacks.Crystalline.coefficientDividedPowerRing A))) := by
+  let P := DividedPowerAlgebra (↑(Stacks.Crystalline.coefficientDividedPowerRing A))
+    (W →₀ ↑(Stacks.Crystalline.coefficientDividedPowerRing A))
   change Module P (W →₀ P)
   exact Finsupp.module W P
 
-attribute [local instance low] indexedDividedPowerPolynomialFinsuppModule
+attribute [local instance low] Stacks.Crystalline.indexedDividedPowerPolynomialFinsuppModule
 
-@[instance_reducible] private noncomputable def indexedDividedPowerPolynomialFinsuppModuleOp :
-    Module (↑(setIndexedDividedPowerPolynomialDividedPowerRing
-      (coefficientDividedPowerRing A) W))ᵐᵒᵖ
-      (W →₀ DividedPowerAlgebra (↑(coefficientDividedPowerRing A))
-        (W →₀ ↑(coefficientDividedPowerRing A))) := by
-  let P := DividedPowerAlgebra (↑(coefficientDividedPowerRing A))
-    (W →₀ ↑(coefficientDividedPowerRing A))
+@[instance_reducible] private noncomputable def _root_.Stacks.Crystalline.indexedDividedPowerPolynomialFinsuppModuleOp :
+    Module (↑(Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
+      (Stacks.Crystalline.coefficientDividedPowerRing A) W))ᵐᵒᵖ
+      (W →₀ DividedPowerAlgebra (↑(Stacks.Crystalline.coefficientDividedPowerRing A))
+        (W →₀ ↑(Stacks.Crystalline.coefficientDividedPowerRing A))) := by
+  let P := DividedPowerAlgebra (↑(Stacks.Crystalline.coefficientDividedPowerRing A))
+    (W →₀ ↑(Stacks.Crystalline.coefficientDividedPowerRing A))
   let f : Pᵐᵒᵖ →+* P :=
     { toFun := MulOpposite.unop
       map_one' := rfl
@@ -150,44 +150,44 @@ attribute [local instance low] indexedDividedPowerPolynomialFinsuppModule
   change Module Pᵐᵒᵖ (W →₀ P)
   exact Module.compHom (W →₀ P) f
 
-attribute [local instance low] indexedDividedPowerPolynomialFinsuppModuleOp
+attribute [local instance low] Stacks.Crystalline.indexedDividedPowerPolynomialFinsuppModuleOp
 
-private theorem indexedDividedPowerPolynomialFinsuppCentral :
-    IsCentralScalar (DividedPowerAlgebra (↑(coefficientDividedPowerRing A))
-      (W →₀ ↑(coefficientDividedPowerRing A)))
-      (W →₀ DividedPowerAlgebra (↑(coefficientDividedPowerRing A))
-        (W →₀ ↑(coefficientDividedPowerRing A))) := ⟨by
+private theorem _root_.Stacks.Crystalline.indexedDividedPowerPolynomialFinsuppCentral :
+    IsCentralScalar (DividedPowerAlgebra (↑(Stacks.Crystalline.coefficientDividedPowerRing A))
+      (W →₀ ↑(Stacks.Crystalline.coefficientDividedPowerRing A)))
+      (W →₀ DividedPowerAlgebra (↑(Stacks.Crystalline.coefficientDividedPowerRing A))
+        (W →₀ ↑(Stacks.Crystalline.coefficientDividedPowerRing A))) := ⟨by
   intro c m
   classical
   ext i
   simpa only [Finsupp.smul_apply] using op_smul_eq_smul c (m i)
 ⟩
 
-attribute [local instance low] indexedDividedPowerPolynomialFinsuppCentral
+attribute [local instance low] Stacks.Crystalline.indexedDividedPowerPolynomialFinsuppCentral
 
 /-- The coefficient map identifies the base ring with its image in the polynomial algebra. -/
-public noncomputable def coefficientLinearEquiv :
+public noncomputable def _root_.Stacks.Crystalline.coefficientLinearEquiv :
     A ≃ₗ[A] LinearMap.range
-      (Algebra.linearMap A (setIndexedDividedPowerPolynomialAlgebra A W)) :=
+      (Algebra.linearMap A (Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W)) :=
   LinearEquiv.ofInjective _ (by
     intro a b h
-    have h' := congrArg (dividedPowerPolynomialAugmentation A W) h
+    have h' := congrArg (Stacks.DividedPowers.dividedPowerPolynomialAugmentation A W) h
     simpa using h')
 
 /-- The image of `a` under `coefficientLinearEquiv` is the constant `algebraMap A _ a`. -/
-@[simp] public theorem coefficientLinearEquiv_apply (a : A) :
-    ((coefficientLinearEquiv A W a : LinearMap.range
-      (Algebra.linearMap A (setIndexedDividedPowerPolynomialAlgebra A W))) :
-      setIndexedDividedPowerPolynomialAlgebra A W) =
-      algebraMap A (setIndexedDividedPowerPolynomialAlgebra A W) a := by
+@[simp] public theorem _root_.Stacks.Crystalline.coefficientLinearEquiv_apply (a : A) :
+    ((Stacks.Crystalline.coefficientLinearEquiv A W a : LinearMap.range
+      (Algebra.linearMap A (Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W))) :
+      Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W) =
+      algebraMap A (Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W) a := by
   rfl
 
-private def sqZeroIdeal {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
+private def _root_.Stacks.Crystalline.sqZeroIdeal {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     [Module Rᵐᵒᵖ M] [IsCentralScalar R M] (I : Ideal R) :
     Ideal (TrivSqZeroExt R M) :=
   Ideal.comap (TrivSqZeroExt.fstHom R R M).toRingHom I
 
-private noncomputable def sqZeroDpow {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
+private noncomputable def _root_.Stacks.Crystalline.sqZeroDpow {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     [Module Rᵐᵒᵖ M] [IsCentralScalar R M] {I : Ideal R} (hI : DividedPowers I)
     (n : ℕ) (x : TrivSqZeroExt R M) : TrivSqZeroExt R M := by
   classical
@@ -195,35 +195,35 @@ private noncomputable def sqZeroDpow {R M : Type*} [CommRing R] [AddCommGroup M]
   | 0 => if x.1 ∈ I then 1 else 0
   | n + 1 => (hI.dpow (n + 1) x.1, hI.dpow n x.1 • x.2)
 
-private theorem sqZeroDpow_fst {R M : Type*} [CommRing R] [AddCommGroup M]
+private theorem _root_.Stacks.Crystalline.sqZeroDpow_fst {R M : Type*} [CommRing R] [AddCommGroup M]
     [Module R M] [Module Rᵐᵒᵖ M] [IsCentralScalar R M] {I : Ideal R}
     (hI : DividedPowers I) (n : ℕ) (x : TrivSqZeroExt R M) (hx : x.fst ∈ I) :
-    (sqZeroDpow hI n x).fst = hI.dpow n x.fst := by
+    (Stacks.Crystalline.sqZeroDpow hI n x).fst = hI.dpow n x.fst := by
   change x.1 ∈ I at hx
   cases n with
   | zero =>
-    simp only [sqZeroDpow, ite_eq_left hx, TrivSqZeroExt.fst_one]
+    simp only [Stacks.Crystalline.sqZeroDpow, ite_eq_left hx, TrivSqZeroExt.fst_one]
     change 1 = hI.dpow 0 x.1
     exact (hI.dpow_zero hx).symm
   | succ n => rfl
 
-private theorem sqZeroDpow_snd {R M : Type*} [CommRing R] [AddCommGroup M]
+private theorem _root_.Stacks.Crystalline.sqZeroDpow_snd {R M : Type*} [CommRing R] [AddCommGroup M]
     [Module R M] [Module Rᵐᵒᵖ M] [IsCentralScalar R M] {I : Ideal R}
     (hI : DividedPowers I) (n : ℕ) (x : TrivSqZeroExt R M) :
-    (sqZeroDpow hI n x).snd = match n with
+    (Stacks.Crystalline.sqZeroDpow hI n x).snd = match n with
       | 0 => 0
       | n + 1 => hI.dpow n x.1 • x.2 := by
   classical
   cases n with
   | zero =>
-    simp only [sqZeroDpow]
+    simp only [Stacks.Crystalline.sqZeroDpow]
     split <;> simp
   | succ n => rfl
 
-private theorem sqZeroDpow_snd_of_ne_zero {R M : Type*} [CommRing R] [AddCommGroup M]
+private theorem _root_.Stacks.Crystalline.sqZeroDpow_snd_of_ne_zero {R M : Type*} [CommRing R] [AddCommGroup M]
     [Module R M] [Module Rᵐᵒᵖ M] [IsCentralScalar R M] {I : Ideal R}
     (hI : DividedPowers I) {n : ℕ} (hn : n ≠ 0) (x : TrivSqZeroExt R M) :
-    (sqZeroDpow hI n x).snd = hI.dpow (n - 1) x.1 • x.2 := by
+    (Stacks.Crystalline.sqZeroDpow hI n x).snd = hI.dpow (n - 1) x.1 • x.2 := by
   cases n with
   | zero => exact (hn rfl).elim
   | succ n => rfl
@@ -232,7 +232,7 @@ private theorem match_pred {M : Type*} [Zero M] (f : ℕ → M) (n : ℕ) :
     (match n with | 0 => 0 | n + 1 => f n) = if n = 0 then 0 else f (n - 1) := by
   cases n <;> simp
 
-private theorem antidiag_shift_left {M : Type*} [AddCommMonoid M] (n : ℕ)
+private theorem _root_.Stacks.Crystalline.antidiag_shift_left {M : Type*} [AddCommMonoid M] (n : ℕ)
     (f : ℕ × ℕ → M) :
     (∑ p ∈ Finset.antidiagonal (n + 1),
       (if p.1 = 0 then 0 else f (p.1 - 1, p.2))) =
@@ -240,7 +240,7 @@ private theorem antidiag_shift_left {M : Type*} [AddCommMonoid M] (n : ℕ)
   rw [Finset.Nat.sum_antidiagonal_succ]
   simp
 
-private theorem antidiag_shift_right {M : Type*} [AddCommMonoid M] (n : ℕ)
+private theorem _root_.Stacks.Crystalline.antidiag_shift_right {M : Type*} [AddCommMonoid M] (n : ℕ)
     (f : ℕ × ℕ → M) :
     (∑ p ∈ Finset.antidiagonal (n + 1),
       (if p.2 = 0 then 0 else f (p.1, p.2 - 1))) =
@@ -253,26 +253,26 @@ private theorem antidiag_shift_right {M : Type*} [AddCommMonoid M] (n : ℕ)
     _ = ∑ p ∈ Finset.antidiagonal n, f p := by
       calc
         _ = ∑ p ∈ Finset.antidiagonal n, f p.swap := by
-          simpa [Prod.swap] using antidiag_shift_left n (fun p ↦ f p.swap)
+          simpa [Prod.swap] using Stacks.Crystalline.antidiag_shift_left n (fun p ↦ f p.swap)
         _ = _ := by
           simpa [Prod.swap] using (Finset.Nat.sum_antidiagonal_swap (f := f) (n := n))
 
-private noncomputable def sqZeroDpow_has_structure {R M : Type*} [CommRing R] [AddCommGroup M]
+private noncomputable def _root_.Stacks.Crystalline.sqZeroDpow_has_structure {R M : Type*} [CommRing R] [AddCommGroup M]
     [Module R M] [Module Rᵐᵒᵖ M] [IsCentralScalar R M] {I : Ideal R}
-    (hI : DividedPowers I) : DividedPowers (sqZeroIdeal (R := R) (M := M) I) := by
+    (hI : DividedPowers I) : DividedPowers (Stacks.Crystalline.sqZeroIdeal (R := R) (M := M) I) := by
   classical
-  refine ⟨sqZeroDpow hI, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨Stacks.Crystalline.sqZeroDpow hI, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro n x hx
     change x.1 ∉ I at hx
     cases n with
-    | zero => simp [sqZeroDpow, hx]
+    | zero => simp [Stacks.Crystalline.sqZeroDpow, hx]
     | succ n =>
       apply TrivSqZeroExt.ext
       · exact hI.dpow_null hx
-      · simp [sqZeroDpow, hI.dpow_null hx]
+      · simp [Stacks.Crystalline.sqZeroDpow, hI.dpow_null hx]
   · intro x hx
     change x.1 ∈ I at hx
-    simp [sqZeroDpow, hx]
+    simp [Stacks.Crystalline.sqZeroDpow, hx]
   · intro x hx
     change x.1 ∈ I at hx
     apply TrivSqZeroExt.ext
@@ -281,7 +281,7 @@ private noncomputable def sqZeroDpow_has_structure {R M : Type*} [CommRing R] [A
     · change hI.dpow 0 x.1 • x.2 = x.2
       simp [hI.dpow_zero hx]
   · intro n x hn hx
-    change (sqZeroDpow hI n x).1 ∈ I
+    change (Stacks.Crystalline.sqZeroDpow hI n x).1 ∈ I
     cases n with
     | zero => omega
     | succ n =>
@@ -296,37 +296,37 @@ private noncomputable def sqZeroDpow_has_structure {R M : Type*} [CommRing R] [A
     cases n with
     | zero =>
       apply TrivSqZeroExt.ext
-      · simp [sqZeroDpow, TrivSqZeroExt.fst, hxy, hx, hy]
-      · simp [sqZeroDpow, TrivSqZeroExt.snd, hxy, hx, hy]
+      · simp [Stacks.Crystalline.sqZeroDpow, TrivSqZeroExt.fst, hxy, hx, hy]
+      · simp [Stacks.Crystalline.sqZeroDpow, TrivSqZeroExt.snd, hxy, hx, hy]
     | succ n =>
       apply TrivSqZeroExt.ext
       · change hI.dpow (n + 1) (x.1 + y.1) = _
         rw [hI.dpow_add hx hy]
         change _ = TrivSqZeroExt.fst
           (∑ k ∈ Finset.antidiagonal (n + 1),
-            sqZeroDpow hI k.1 x * sqZeroDpow hI k.2 y)
+            Stacks.Crystalline.sqZeroDpow hI k.1 x * Stacks.Crystalline.sqZeroDpow hI k.2 y)
         rw [TrivSqZeroExt.fst_sum]
         apply Finset.sum_congr rfl
         intro k hk
-        rw [TrivSqZeroExt.fst_mul, sqZeroDpow_fst hI k.1 x hx,
-          sqZeroDpow_fst hI k.2 y hy]
+        rw [TrivSqZeroExt.fst_mul, Stacks.Crystalline.sqZeroDpow_fst hI k.1 x hx,
+          Stacks.Crystalline.sqZeroDpow_fst hI k.2 y hy]
         rfl
       · change hI.dpow n (x.1 + y.1) • (x.2 + y.2) =
           TrivSqZeroExt.snd
             (∑ k ∈ Finset.antidiagonal (n + 1),
-              sqZeroDpow hI k.1 x * sqZeroDpow hI k.2 y)
+              Stacks.Crystalline.sqZeroDpow hI k.1 x * Stacks.Crystalline.sqZeroDpow hI k.2 y)
         rw [TrivSqZeroExt.snd_sum]
-        simp_rw [TrivSqZeroExt.snd_mul, sqZeroDpow_fst hI _ x hx,
-          sqZeroDpow_fst hI _ y hy, sqZeroDpow_snd hI, match_pred]
+        simp_rw [TrivSqZeroExt.snd_mul, Stacks.Crystalline.sqZeroDpow_fst hI _ x hx,
+          Stacks.Crystalline.sqZeroDpow_fst hI _ y hy, Stacks.Crystalline.sqZeroDpow_snd hI, match_pred]
         rw [hI.dpow_add hx hy, Finset.sum_smul]
         simp_rw [smul_add]
         rw [Finset.sum_add_distrib, Finset.sum_add_distrib, add_comm]
         congr 1
         · simpa [TrivSqZeroExt.fst, smul_smul, mul_comm, mul_left_comm, mul_assoc] using
-            (antidiag_shift_right n (fun p ↦
+            (Stacks.Crystalline.antidiag_shift_right n (fun p ↦
               (hI.dpow p.1 x.1 * hI.dpow p.2 y.1) • y.2)).symm
         · simpa [TrivSqZeroExt.fst, smul_smul, mul_comm, mul_left_comm, mul_assoc] using
-            (antidiag_shift_left n (fun p ↦
+            (Stacks.Crystalline.antidiag_shift_left n (fun p ↦
               (hI.dpow p.1 x.1 * hI.dpow p.2 y.1) • x.2)).symm
   · intro n a x hx
     change x.1 ∈ I at hx
@@ -335,18 +335,18 @@ private noncomputable def sqZeroDpow_has_structure {R M : Type*} [CommRing R] [A
       exact I.mul_mem_left _ hx
     cases n with
     | zero =>
-      apply TrivSqZeroExt.ext <;> simp [sqZeroDpow, hax, hx]
+      apply TrivSqZeroExt.ext <;> simp [Stacks.Crystalline.sqZeroDpow, hax, hx]
     | succ n =>
       apply TrivSqZeroExt.ext
-      · simp only [sqZeroDpow]
+      · simp only [Stacks.Crystalline.sqZeroDpow]
         exact hI.dpow_mul hx
       · have hcomm : a.snd <• a.fst = a.fst •> a.snd := by
           simp [op_smul_eq_smul]
         have hcoef : x.1 * hI.dpow n x.1 = (n + 1 : R) * hI.dpow (n + 1) x.1 := by
           simpa [hI.dpow_one hx, add_comm] using (hI.mul_dpow (m := 1) (n := n) hx)
-        simp only [sqZeroDpow_snd, TrivSqZeroExt.snd_mul, TrivSqZeroExt.fst_pow]
+        simp only [Stacks.Crystalline.sqZeroDpow_snd, TrivSqZeroExt.snd_mul, TrivSqZeroExt.fst_pow]
         rw [TrivSqZeroExt.snd_pow_of_smul_comm a (n + 1) hcomm]
-        rw [sqZeroDpow_fst hI (n + 1) x hx]
+        rw [Stacks.Crystalline.sqZeroDpow_fst hI (n + 1) x hx]
         change hI.dpow n (a.fst * x.fst) •> (a.fst •> x.snd + a.snd <• x.fst) =
           a.fst ^ (n + 1) •> hI.dpow n x.fst •> x.snd +
             (n + 1) •> a.fst ^ (n + 1).pred •> a.snd <• hI.dpow (n + 1) x.fst
@@ -367,11 +367,11 @@ private noncomputable def sqZeroDpow_has_structure {R M : Type*} [CommRing R] [A
     change x.1 ∈ I at hx
     cases m with
     | zero =>
-      simp [sqZeroDpow, hx]
+      simp [Stacks.Crystalline.sqZeroDpow, hx]
     | succ m =>
       cases n with
       | zero =>
-        have hzero : sqZeroDpow hI 0 x = 1 := by simp [sqZeroDpow, hx]
+        have hzero : Stacks.Crystalline.sqZeroDpow hI 0 x = 1 := by simp [Stacks.Crystalline.sqZeroDpow, hx]
         rw [hzero, Nat.add_zero, Nat.choose_self, Nat.cast_one, mul_one, one_mul]
       | succ n =>
         apply TrivSqZeroExt.ext
@@ -379,13 +379,13 @@ private noncomputable def sqZeroDpow_has_structure {R M : Type*} [CommRing R] [A
             (Nat.choose (m + 1 + (n + 1)) (m + 1) : R) *
               hI.dpow (m + 1 + (n + 1)) x.1
           exact hI.mul_dpow hx
-        · change (sqZeroDpow hI (m + 1) x * sqZeroDpow hI (n + 1) x).snd =
+        · change (Stacks.Crystalline.sqZeroDpow hI (m + 1) x * Stacks.Crystalline.sqZeroDpow hI (n + 1) x).snd =
             ((Nat.choose (m + 1 + (n + 1)) (m + 1) : TrivSqZeroExt R M) *
-              sqZeroDpow hI (m + 1 + (n + 1)) x).snd
+              Stacks.Crystalline.sqZeroDpow hI (m + 1 + (n + 1)) x).snd
           rw [TrivSqZeroExt.snd_mul, TrivSqZeroExt.snd_mul]
           simp only [TrivSqZeroExt.fst_natCast, TrivSqZeroExt.snd_natCast]
-          rw [sqZeroDpow_fst hI (m + 1) x hx, sqZeroDpow_fst hI (n + 1) x hx]
-          simp only [Nat.add_one, sqZeroDpow_snd]
+          rw [Stacks.Crystalline.sqZeroDpow_fst hI (m + 1) x hx, Stacks.Crystalline.sqZeroDpow_fst hI (n + 1) x hx]
+          simp only [Nat.add_one, Stacks.Crystalline.sqZeroDpow_snd]
           simp only [op_smul_eq_smul, smul_smul]
           rw [show x.fst = x.1 from rfl]
           have h₁ : hI.dpow (m + 1) x.1 * hI.dpow n x.1 =
@@ -419,7 +419,7 @@ private noncomputable def sqZeroDpow_has_structure {R M : Type*} [CommRing R] [A
       have hmem : hI.dpow (n + 1) x.1 ∈ I := hI.dpow_mem hnpos hx
       cases m with
       | zero =>
-        simp [sqZeroDpow, hx, hmem, Nat.uniformBell_zero_left]
+        simp [Stacks.Crystalline.sqZeroDpow, hx, hmem, Nat.uniformBell_zero_left]
       | succ m =>
         have hprod : (m + 1) * (n + 1) - 1 = m * (n + 1) + n := by
           rw [Nat.succ_mul]
@@ -445,41 +445,41 @@ private noncomputable def sqZeroDpow_has_structure {R M : Type*} [CommRing R] [A
             (Nat.uniformBell (m + 1) (n + 1) : R) *
               hI.dpow ((m + 1) * (n + 1)) x.1
           exact hI.dpow_comp hnpos hx
-        · change (sqZeroDpow hI (m + 1) (sqZeroDpow hI (n + 1) x)).snd =
+        · change (Stacks.Crystalline.sqZeroDpow hI (m + 1) (Stacks.Crystalline.sqZeroDpow hI (n + 1) x)).snd =
             ((Nat.uniformBell (m + 1) (n + 1) : TrivSqZeroExt R M) *
-              sqZeroDpow hI ((m + 1) * (n + 1)) x).snd
-          simp only [Nat.add_one, sqZeroDpow_snd]
-          have hfst : (sqZeroDpow hI (n + 1) x).1 = hI.dpow (n + 1) x.1 := rfl
-          have hsnd : (sqZeroDpow hI (n + 1) x).2 = hI.dpow n x.1 •> x.2 := rfl
+              Stacks.Crystalline.sqZeroDpow hI ((m + 1) * (n + 1)) x).snd
+          simp only [Nat.add_one, Stacks.Crystalline.sqZeroDpow_snd]
+          have hfst : (Stacks.Crystalline.sqZeroDpow hI (n + 1) x).1 = hI.dpow (n + 1) x.1 := rfl
+          have hsnd : (Stacks.Crystalline.sqZeroDpow hI (n + 1) x).2 = hI.dpow n x.1 •> x.2 := rfl
           rw [hfst, hsnd]
           rw [TrivSqZeroExt.snd_mul, TrivSqZeroExt.fst_natCast,
             TrivSqZeroExt.snd_natCast]
-          rw [sqZeroDpow_snd_of_ne_zero hI (by positivity) x]
+          rw [Stacks.Crystalline.sqZeroDpow_snd_of_ne_zero hI (by positivity) x]
           simp only [smul_zero, add_zero, smul_smul]
           rw [hI.dpow_comp hnpos hx, mul_assoc, hmul, hprod, hbell]
           congr 1; ring
 
-private noncomputable def sqZeroDividedPowerRing {R M : Type*} [CommRing R]
+private noncomputable def _root_.Stacks.Crystalline.sqZeroDividedPowerRing {R M : Type*} [CommRing R]
     [AddCommGroup M] [Module R M] [Module Rᵐᵒᵖ M] [IsCentralScalar R M]
-    {I : Ideal R} (hI : DividedPowers I) : DividedPowerRing :=
-  .of (TrivSqZeroExt R M) (sqZeroIdeal (R := R) (M := M) I)
-    (sqZeroDpow_has_structure hI)
+    {I : Ideal R} (hI : DividedPowers I) : Stacks.DividedPowerRing :=
+  .of (TrivSqZeroExt R M) (Stacks.Crystalline.sqZeroIdeal (R := R) (M := M) I)
+    (Stacks.Crystalline.sqZeroDpow_has_structure hI)
 
-attribute [local implicit_reducible] sqZeroDividedPowerRing
+attribute [local implicit_reducible] Stacks.Crystalline.sqZeroDividedPowerRing
 
 /-- A divided-power derivation is the second coordinate of a map to the corresponding
 square-zero extension. -/
-private noncomputable def sqZeroDPMorphismOfDerivation
+private noncomputable def _root_.Stacks.Crystalline.sqZeroDPMorphismOfDerivation
     {A R M : Type*} [CommRing A] [CommRing R]
-    (S : DividedPowerRing) {fA : A →+* (↑S)}
+    (S : Stacks.DividedPowerRing) {fA : A →+* (↑S)}
     [AddCommGroup M] [Module R M] [Module Rᵐᵒᵖ M] [IsCentralScalar R M]
     [Module (↑S) M] {I : Ideal R}
     (hI : DividedPowers I)
     (f : ↑S →+* R) (hf : S.dividedPowers.IsDPMorphism hI f)
-    (D : DividedPowerDerivation A S fA M)
+    (D : Stacks.Crystalline.DividedPowerDerivation A S fA M)
     (hsmul : ∀ (c : ↑S) (m : M), c • m = f c • m) :
     S.dividedPowers.DPMorphism
-      (sqZeroDpow_has_structure (R := R) (M := M) hI) := by
+      (Stacks.Crystalline.sqZeroDpow_has_structure (R := R) (M := M) hI) := by
   let φ : ↑S →+* TrivSqZeroExt R M :=
     { toFun := fun c ↦ (f c, D c)
       map_one' := by
@@ -508,7 +508,7 @@ private noncomputable def sqZeroDPMorphismOfDerivation
         · change D (c + d) = D c + D d
           exact D.map_add c d }
   have hφ : S.dividedPowers.IsDPMorphism
-      (sqZeroDpow_has_structure (R := R) (M := M) hI) φ := by
+      (Stacks.Crystalline.sqZeroDpow_has_structure (R := R) (M := M) hI) φ := by
     rw [DividedPowers.isDPMorphism_iff]
     refine ⟨?_, ?_⟩
     · rw [Ideal.map_le_iff_le_comap]
@@ -517,35 +517,35 @@ private noncomputable def sqZeroDPMorphismOfDerivation
       exact hf.ideal_comp (Ideal.mem_map_of_mem _ hx)
     · intro n hn x hx
       apply TrivSqZeroExt.ext
-      · change (sqZeroDpow hI n (f x, D x)).fst = f (S.dividedPowers.dpow n x)
-        rw [sqZeroDpow_fst hI n (f x, D x)
+      · change (Stacks.Crystalline.sqZeroDpow hI n (f x, D x)).fst = f (S.dividedPowers.dpow n x)
+        rw [Stacks.Crystalline.sqZeroDpow_fst hI n (f x, D x)
           (hf.ideal_comp (Ideal.mem_map_of_mem _ hx))]
         exact hf.dpow_comp x hx
       · have hfx : f x ∈ I := hf.ideal_comp (Ideal.mem_map_of_mem _ hx)
         cases n with
         | zero =>
           let y : TrivSqZeroExt R M := (f x, D x)
-          change (sqZeroDpow hI 0 y).snd = D (S.dividedPowers.dpow 0 x)
-          rw [sqZeroDpow_snd hI 0 y, S.dividedPowers.dpow_zero hx, D.map_one_eq_zero]
+          change (Stacks.Crystalline.sqZeroDpow hI 0 y).snd = D (S.dividedPowers.dpow 0 x)
+          rw [Stacks.Crystalline.sqZeroDpow_snd hI 0 y, S.dividedPowers.dpow_zero hx, D.map_one_eq_zero]
         | succ n =>
-          change (sqZeroDpow hI (n + 1) (f x, D x)).snd =
+          change (Stacks.Crystalline.sqZeroDpow hI (n + 1) (f x, D x)).snd =
             D (S.dividedPowers.dpow (n + 1) x)
-          rw [sqZeroDpow_snd_of_ne_zero hI (by omega) (f x, D x)]
+          rw [Stacks.Crystalline.sqZeroDpow_snd_of_ne_zero hI (by omega) (f x, D x)]
           change hI.dpow n (f x) • D x = D (S.dividedPowers.dpow (n + 1) x)
           rw [hf.dpow_comp (n := n) x hx, D.map_dpow (n + 1) (by omega) x hx]
           simp only [Nat.succ_sub_one, hsmul]
   exact DividedPowers.DPMorphism.mk' hφ
 
 
-private noncomputable def sqZeroDPMorphismToDerivation
-    {A : Type*} [CommRing A] (S : DividedPowerRing) [Algebra A (↑S)]
+private noncomputable def _root_.Stacks.Crystalline.sqZeroDPMorphismToDerivation
+    {A : Type*} [CommRing A] (S : Stacks.DividedPowerRing) [Algebra A (↑S)]
     {M : Type*} [AddCommGroup M] [Module (↑S) M]
     [Module (↑S)ᵐᵒᵖ M] [IsCentralScalar (↑S) M]
     (φ : S.dividedPowers.DPMorphism
-      (sqZeroDpow_has_structure (R := (↑S)) (M := M) S.dividedPowers))
+      (Stacks.Crystalline.sqZeroDpow_has_structure (R := (↑S)) (M := M) S.dividedPowers))
     (hfst : ∀ x, (φ x).fst = x)
     (hbase : ∀ a : A, (φ (algebraMap A (↑S) a)).snd = 0) :
-    DividedPowerDerivation A S (algebraMap A (↑S)) M := by
+    Stacks.Crystalline.DividedPowerDerivation A S (algebraMap A (↑S)) M := by
   let s : (↑S) →+ M :=
     { toFun := fun x ↦ (φ x).snd
       map_zero' := by
@@ -580,8 +580,8 @@ private noncomputable def sqZeroDPMorphismToDerivation
     change (φ.toRingHom (S.dividedPowers.dpow n x)).snd =
       S.dividedPowers.dpow (n - 1) x • (φ.toRingHom x).snd
     rw [← hs]
-    change (sqZeroDpow S.dividedPowers n (φ.toRingHom x)).snd = _
-    rw [sqZeroDpow_snd_of_ne_zero S.dividedPowers (Nat.ne_of_gt hn)
+    change (Stacks.Crystalline.sqZeroDpow S.dividedPowers n (φ.toRingHom x)).snd = _
+    rw [Stacks.Crystalline.sqZeroDpow_snd_of_ne_zero S.dividedPowers (Nat.ne_of_gt hn)
       (φ.toRingHom x)]
     have hxfirst : (φ.toRingHom x).1 = x := by
       simpa [TrivSqZeroExt.fst] using hfst x
@@ -589,109 +589,109 @@ private noncomputable def sqZeroDPMorphismToDerivation
     rw [hxfirst]
 
 
-private theorem setIndexedDividedPowerDerivation_ext
+private theorem _root_.Stacks.Crystalline.setIndexedDividedPowerDerivation_ext
     {A : Type u} [CommRing A] (W : Type w)
     {M : Type*} [AddCommGroup M]
-    [Module (↑(setIndexedDividedPowerPolynomialDividedPowerRing
-      (coefficientDividedPowerRing A) W)) M]
-    [Module (↑(setIndexedDividedPowerPolynomialDividedPowerRing
-      (coefficientDividedPowerRing A) W))ᵐᵒᵖ M]
-    [IsCentralScalar (↑(setIndexedDividedPowerPolynomialDividedPowerRing
-      (coefficientDividedPowerRing A) W)) M]
-    (fA : A →+* ↑(setIndexedDividedPowerPolynomialDividedPowerRing
-      (coefficientDividedPowerRing A) W))
-    (D E : DividedPowerDerivation A
-      (setIndexedDividedPowerPolynomialDividedPowerRing
-        (coefficientDividedPowerRing A) W) fA M)
+    [Module (↑(Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
+      (Stacks.Crystalline.coefficientDividedPowerRing A) W)) M]
+    [Module (↑(Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
+      (Stacks.Crystalline.coefficientDividedPowerRing A) W))ᵐᵒᵖ M]
+    [IsCentralScalar (↑(Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
+      (Stacks.Crystalline.coefficientDividedPowerRing A) W)) M]
+    (fA : A →+* ↑(Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
+      (Stacks.Crystalline.coefficientDividedPowerRing A) W))
+    (D E : Stacks.Crystalline.DividedPowerDerivation A
+      (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
+        (Stacks.Crystalline.coefficientDividedPowerRing A) W) fA M)
     (hcoeff : ∀ a : A,
-      D (setIndexedDividedPowerPolynomialCoefficientDPMorphism
-        (coefficientDividedPowerRing A) W a) =
-        E (setIndexedDividedPowerPolynomialCoefficientDPMorphism
-          (coefficientDividedPowerRing A) W a))
+      D (Stacks.DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism
+        (Stacks.Crystalline.coefficientDividedPowerRing A) W a) =
+        E (Stacks.DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism
+          (Stacks.Crystalline.coefficientDividedPowerRing A) W a))
     (hvar : ∀ i : W,
-      D (dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i) =
-        E (dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i)) :
+      D (Stacks.DividedPowers.dividedPowerPolynomialVariable (Stacks.Crystalline.coefficientDividedPowerRing A) i) =
+        E (Stacks.DividedPowers.dividedPowerPolynomialVariable (Stacks.Crystalline.coefficientDividedPowerRing A) i)) :
     D = E := by
   classical
-  let P := setIndexedDividedPowerPolynomialAlgebra A W
+  let P := Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W
   let : CommRing P :=
     (DividedPowerAlgebra.ringCon A (W →₀ A)).instCommRingQuotient
-  let J := dividedPowerPolynomialIdeal (⊥ : Ideal A) W
-  let hJ := polynomialDividedPowers A W
-  let S := setIndexedDividedPowerPolynomialDividedPowerRing
-    (coefficientDividedPowerRing A) W
+  let J := Stacks.DividedPowers.dividedPowerPolynomialIdeal (⊥ : Ideal A) W
+  let hJ := Stacks.Crystalline.polynomialDividedPowers A W
+  let S := Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
+    (Stacks.Crystalline.coefficientDividedPowerRing A) W
   let : Module P M := (inferInstance : Module
-    (↑(setIndexedDividedPowerPolynomialDividedPowerRing
-      (coefficientDividedPowerRing A) W)) M)
+    (↑(Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
+      (Stacks.Crystalline.coefficientDividedPowerRing A) W)) M)
   let : Module Pᵐᵒᵖ M := (inferInstance : Module
-    (↑(setIndexedDividedPowerPolynomialDividedPowerRing
-      (coefficientDividedPowerRing A) W))ᵐᵒᵖ M)
+    (↑(Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
+      (Stacks.Crystalline.coefficientDividedPowerRing A) W))ᵐᵒᵖ M)
   let : IsCentralScalar P M := (inferInstance : IsCentralScalar
-    (↑(setIndexedDividedPowerPolynomialDividedPowerRing
-      (coefficientDividedPowerRing A) W)) M)
-  let T := sqZeroDividedPowerRing
+    (↑(Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
+      (Stacks.Crystalline.coefficientDividedPowerRing A) W)) M)
+  let T := Stacks.Crystalline.sqZeroDividedPowerRing
     (R := P) (M := M) hJ
-  let jD := sqZeroDPMorphismOfDerivation
+  let jD := Stacks.Crystalline.sqZeroDPMorphismOfDerivation
     (A := A) (R := P) (M := M) S hJ (RingHom.id P)
     (DividedPowers.DPMorphism.id hJ).isDPMorphism D (by intro c m; rfl)
-  let jE := sqZeroDPMorphismOfDerivation
+  let jE := Stacks.Crystalline.sqZeroDPMorphismOfDerivation
     (A := A) (R := P) (M := M) S hJ (RingHom.id P)
     (DividedPowers.DPMorphism.id hJ).isDPMorphism E (by intro c m; rfl)
   have hcoeff :
-      jD.comp (setIndexedDividedPowerPolynomialCoefficientDPMorphism
-        (coefficientDividedPowerRing A) W) =
-      jE.comp (setIndexedDividedPowerPolynomialCoefficientDPMorphism
-        (coefficientDividedPowerRing A) W) := by
+      jD.comp (Stacks.DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism
+        (Stacks.Crystalline.coefficientDividedPowerRing A) W) =
+      jE.comp (Stacks.DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism
+        (Stacks.Crystalline.coefficientDividedPowerRing A) W) := by
     ext a
     · rfl
-    · change D (setIndexedDividedPowerPolynomialCoefficientDPMorphism
-        (coefficientDividedPowerRing A) W a) =
-      E (setIndexedDividedPowerPolynomialCoefficientDPMorphism
-        (coefficientDividedPowerRing A) W a)
+    · change D (Stacks.DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism
+        (Stacks.Crystalline.coefficientDividedPowerRing A) W a) =
+      E (Stacks.DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism
+        (Stacks.Crystalline.coefficientDividedPowerRing A) W a)
       exact hcoeff a
   have hvar_mem (i : W) :
-      dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i ∈ J :=
-    variable_mem_polynomialIdeal (coefficientDividedPowerRing A) i
+      Stacks.DividedPowers.dividedPowerPolynomialVariable (Stacks.Crystalline.coefficientDividedPowerRing A) i ∈ J :=
+    Stacks.DividedPowers.variable_mem_polynomialIdeal (Stacks.Crystalline.coefficientDividedPowerRing A) i
   have hunique :=
-    existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial
-      (coefficientDividedPowerRing A) W T
-      (jD.comp (setIndexedDividedPowerPolynomialCoefficientDPMorphism
-        (coefficientDividedPowerRing A) W))
-      (fun i ↦ ⟨(dividedPowerPolynomialVariable
-        (coefficientDividedPowerRing A) i,
-        D (dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i)),
+    Stacks.DividedPowers.existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial
+      (Stacks.Crystalline.coefficientDividedPowerRing A) W T
+      (jD.comp (Stacks.DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism
+        (Stacks.Crystalline.coefficientDividedPowerRing A) W))
+      (fun i ↦ ⟨(Stacks.DividedPowers.dividedPowerPolynomialVariable
+        (Stacks.Crystalline.coefficientDividedPowerRing A) i,
+        D (Stacks.DividedPowers.dividedPowerPolynomialVariable (Stacks.Crystalline.coefficientDividedPowerRing A) i)),
         hvar_mem i⟩)
   obtain ⟨φ, hφ, hφ_unique⟩ := hunique
   have hjD : jD = φ := hφ_unique jD ⟨rfl, fun i ↦ by
-    simp [jD, sqZeroDPMorphismOfDerivation]
+    simp [jD, Stacks.Crystalline.sqZeroDPMorphismOfDerivation]
     rfl⟩
   have hjE : jE = φ := hφ_unique jE ⟨hcoeff.symm, fun i ↦ by
     apply TrivSqZeroExt.ext
     · rfl
     · exact (hvar i).symm⟩
-  apply DividedPowerDerivation.ext
+  apply Stacks.Crystalline.DividedPowerDerivation.ext
   intro x
   exact congrArg (fun ψ : DividedPowers.DPMorphism hJ
-    (sqZeroDpow_has_structure (R := P) (M := M) hJ) ↦ (ψ x).snd) (hjD.trans hjE.symm)
+    (Stacks.Crystalline.sqZeroDpow_has_structure (R := P) (M := M) hJ) ↦ (ψ x).snd) (hjD.trans hjE.symm)
 
-private theorem polynomialVariableDerivationData
+private theorem _root_.Stacks.Crystalline.polynomialVariableDerivationData
     {A : Type u} [CommRing A] (W : Type w) :
-    ∃ D : DividedPowerDerivation A
-      (setIndexedDividedPowerPolynomialDividedPowerRing
-        (coefficientDividedPowerRing A) W)
-      (algebraMap A (↑(setIndexedDividedPowerPolynomialDividedPowerRing
-        (coefficientDividedPowerRing A) W)))
-      (W →₀ DividedPowerAlgebra (↑(coefficientDividedPowerRing A))
-        (W →₀ ↑(coefficientDividedPowerRing A))),
-      (∀ a : A, D (setIndexedDividedPowerPolynomialCoefficientDPMorphism
-        (coefficientDividedPowerRing A) W a) = 0) ∧
-      ∀ i : W, D (dividedPowerPolynomialVariable
-        (coefficientDividedPowerRing A) i) = Finsupp.single i 1 := by
+    ∃ D : Stacks.Crystalline.DividedPowerDerivation A
+      (Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
+        (Stacks.Crystalline.coefficientDividedPowerRing A) W)
+      (algebraMap A (↑(Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
+        (Stacks.Crystalline.coefficientDividedPowerRing A) W)))
+      (W →₀ DividedPowerAlgebra (↑(Stacks.Crystalline.coefficientDividedPowerRing A))
+        (W →₀ ↑(Stacks.Crystalline.coefficientDividedPowerRing A))),
+      (∀ a : A, D (Stacks.DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism
+        (Stacks.Crystalline.coefficientDividedPowerRing A) W a) = 0) ∧
+      ∀ i : W, D (Stacks.DividedPowers.dividedPowerPolynomialVariable
+        (Stacks.Crystalline.coefficientDividedPowerRing A) i) = Finsupp.single i 1 := by
   classical
-  let R := coefficientDividedPowerRing A
-  let S := setIndexedDividedPowerPolynomialDividedPowerRing R W
+  let R := Stacks.Crystalline.coefficientDividedPowerRing A
+  let S := Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing R W
   let P : Type (max u w) := ↑S
-  let J := dividedPowerPolynomialIdeal R.ideal W
+  let J := Stacks.DividedPowers.dividedPowerPolynomialIdeal R.ideal W
   let hJ := S.dividedPowers
   let M := W →₀ P
   let q : ↑R →+* P :=
@@ -701,23 +701,23 @@ private theorem polynomialVariableDerivationData
   let qStd : A →+* P := q.comp c
   let qS := algebraMap A (↑S)
   let : Algebra A (↑R) := c.toAlgebra
-  let T := sqZeroDividedPowerRing
+  let T := Stacks.Crystalline.sqZeroDividedPowerRing
     (R := P) (M := M) hJ
-  have hvar_mem (i : W) : dividedPowerPolynomialVariable R i ∈ J :=
-    variable_mem_polynomialIdeal R i
-  let D0 : DividedPowerDerivation A S qS M := 0
-  let j0 := sqZeroDPMorphismOfDerivation
+  have hvar_mem (i : W) : Stacks.DividedPowers.dividedPowerPolynomialVariable R i ∈ J :=
+    Stacks.DividedPowers.variable_mem_polynomialIdeal R i
+  let D0 : Stacks.Crystalline.DividedPowerDerivation A S qS M := 0
+  let j0 := Stacks.Crystalline.sqZeroDPMorphismOfDerivation
     (A := A) (R := P) (M := M) S hJ (RingHom.id P)
     (DividedPowers.DPMorphism.id hJ).isDPMorphism D0 (by
       intro x m
       rfl)
   let k : W → T.ideal := fun i ↦
-    ⟨(dividedPowerPolynomialVariable R i, Finsupp.single i 1), by
-      change dividedPowerPolynomialVariable R i ∈ J
+    ⟨(Stacks.DividedPowers.dividedPowerPolynomialVariable R i, Finsupp.single i 1), by
+      change Stacks.DividedPowers.dividedPowerPolynomialVariable R i ∈ J
       exact hvar_mem i⟩
-  have hu := existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial
+  have hu := Stacks.DividedPowers.existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial
     R W T
-    (j0.comp (setIndexedDividedPowerPolynomialCoefficientDPMorphism R W)) k
+    (j0.comp (Stacks.DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism R W)) k
   let φ := Classical.choose hu
   have hφ := (Classical.choose_spec hu).1
   have hφ_unique := (Classical.choose_spec hu).2
@@ -729,45 +729,45 @@ private theorem polynomialVariableDerivationData
       intro x hx
       exact hx
     · intro n hn x hx
-      change hJ.dpow n x.fst = (sqZeroDpow hJ n x).fst
-      exact (sqZeroDpow_fst hJ n x (Ideal.mem_comap.mp hx)).symm
+      change hJ.dpow n x.fst = (Stacks.Crystalline.sqZeroDpow hJ n x).fst
+      exact (Stacks.Crystalline.sqZeroDpow_fst hJ n x (Ideal.mem_comap.mp hx)).symm
   have hfstj0 : fst.comp j0 = DividedPowers.DPMorphism.id hJ := by
     ext x
     rfl
   have hφfst : fst.comp φ = DividedPowers.DPMorphism.id hJ := by
-    let huni := existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial
-      R W S (setIndexedDividedPowerPolynomialCoefficientDPMorphism R W)
-      (fun i ↦ ⟨dividedPowerPolynomialVariable R i, hvar_mem i⟩)
+    let huni := Stacks.DividedPowers.existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial
+      R W S (Stacks.DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism R W)
+      (fun i ↦ ⟨Stacks.DividedPowers.dividedPowerPolynomialVariable R i, hvar_mem i⟩)
     obtain ⟨ψ, hψ, hψ_unique⟩ := huni
     have hprop :
-        (fst.comp φ).comp (setIndexedDividedPowerPolynomialCoefficientDPMorphism R W) =
-          setIndexedDividedPowerPolynomialCoefficientDPMorphism R W ∧
+        (fst.comp φ).comp (Stacks.DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism R W) =
+          Stacks.DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism R W ∧
         ∀ i : W,
-          (fst.comp φ) (dividedPowerPolynomialVariable R i) =
-            (dividedPowerPolynomialVariable R i : S) := by
+          (fst.comp φ) (Stacks.DividedPowers.dividedPowerPolynomialVariable R i) =
+            (Stacks.DividedPowers.dividedPowerPolynomialVariable R i : S) := by
       constructor
       · ext a
         have h₁ := congrArg
           (fun f : R.dividedPowers.DPMorphism T.dividedPowers => f a) hφ.1
         have h₂ := congrArg
           (fun f : DividedPowers.DPMorphism hJ hJ =>
-            f (setIndexedDividedPowerPolynomialCoefficientDPMorphism R W a)) hfstj0
-        change fst (φ (setIndexedDividedPowerPolynomialCoefficientDPMorphism R W a)) =
-          setIndexedDividedPowerPolynomialCoefficientDPMorphism R W a
+            f (Stacks.DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism R W a)) hfstj0
+        change fst (φ (Stacks.DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism R W a)) =
+          Stacks.DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism R W a
         exact (congrArg TrivSqZeroExt.fst h₁).trans h₂
       · intro i
         have hv := hφ.2 i
-        change fst (φ (dividedPowerPolynomialVariable R i)) =
-          dividedPowerPolynomialVariable R i
+        change fst (φ (Stacks.DividedPowers.dividedPowerPolynomialVariable R i)) =
+          Stacks.DividedPowers.dividedPowerPolynomialVariable R i
         rw [hv]
         rfl
     have hpropId :
         (DividedPowers.DPMorphism.id hJ).comp
-          (setIndexedDividedPowerPolynomialCoefficientDPMorphism R W) =
-          setIndexedDividedPowerPolynomialCoefficientDPMorphism R W ∧
+          (Stacks.DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism R W) =
+          Stacks.DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism R W ∧
         ∀ i : W,
-          (DividedPowers.DPMorphism.id hJ) (dividedPowerPolynomialVariable R i) =
-            (dividedPowerPolynomialVariable R i : S) := by
+          (DividedPowers.DPMorphism.id hJ) (Stacks.DividedPowers.dividedPowerPolynomialVariable R i) =
+            (Stacks.DividedPowers.dividedPowerPolynomialVariable R i : S) := by
       constructor
       · ext a
         rfl
@@ -778,17 +778,17 @@ private theorem polynomialVariableDerivationData
   have hbase (a : A) : (φ (qStd a)).snd = 0 := by
     have h := congrArg
       (fun f : R.dividedPowers.DPMorphism T.dividedPowers => f a) hφ.1
-    have hmap : setIndexedDividedPowerPolynomialCoefficientDPMorphism R W a = qStd a := by
+    have hmap : Stacks.DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism R W a = qStd a := by
       change (q.comp c) a = qStd a
       rfl
     calc
       (φ (qStd a)).snd =
-          (φ (setIndexedDividedPowerPolynomialCoefficientDPMorphism R W a)).snd := by
+          (φ (Stacks.DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism R W a)).snd := by
             rw [hmap]
-      _ = (j0 (setIndexedDividedPowerPolynomialCoefficientDPMorphism R W a)).snd :=
+      _ = (j0 (Stacks.DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism R W a)).snd :=
         congrArg TrivSqZeroExt.snd h
       _ = 0 := rfl
-  let D := sqZeroDPMorphismToDerivation
+  let D := Stacks.Crystalline.sqZeroDPMorphismToDerivation
     S φ (by
       intro x
       have h := congrArg
@@ -797,13 +797,13 @@ private theorem polynomialVariableDerivationData
       exact h) hbase
   refine ⟨D, ?_, ?_⟩
   · intro a
-    change (φ (setIndexedDividedPowerPolynomialCoefficientDPMorphism
-      (coefficientDividedPowerRing A) W a)).snd = 0
+    change (φ (Stacks.DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism
+      (Stacks.Crystalline.coefficientDividedPowerRing A) W a)).snd = 0
     exact hbase a
   · intro i
     have hv := hφ.2 i
-    change (φ (dividedPowerPolynomialVariable
-      (coefficientDividedPowerRing A) i)).snd = Finsupp.single i 1
+    change (φ (Stacks.DividedPowers.dividedPowerPolynomialVariable
+      (Stacks.Crystalline.coefficientDividedPowerRing A) i)).snd = Finsupp.single i 1
     rw [hv]
     rfl
 

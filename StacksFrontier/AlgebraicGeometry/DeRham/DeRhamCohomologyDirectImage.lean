@@ -88,7 +88,7 @@ priority.
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 open AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (exists_quasiIso_isKInjective
   isRightDerivedFunctor_of_isIso_app_isKInjective)
 
@@ -100,12 +100,12 @@ open Stacks.Cohomology.DerivedSectionsLeray
 
 /-- **Restriction of scalars preserves finite limits.** `Mathlib`'s instance is stated for
 `CommRing`; the sections of a structure sheaf are `RingCat`-valued, so it is restated here. -/
-local instance preservesFiniteLimits_restrictScalars' {R S : Type u} [Ring R] [Ring S]
+local instance _root_.Stacks.preservesFiniteLimits_restrictScalars' {R S : Type u} [Ring R] [Ring S]
     (φ : R →+* S) : PreservesFiniteLimits (ModuleCat.restrictScalars.{u} φ) :=
   Stacks.Cohomology.CechAcyclic.preservesFiniteLimits_restrictScalars φ
 
 /-- **Restriction of scalars preserves finite colimits**, having a right adjoint. -/
-local instance preservesFiniteColimits_restrictScalars' {R S : Type u} [Ring R] [Ring S]
+local instance _root_.Stacks.preservesFiniteColimits_restrictScalars' {R S : Type u} [Ring R] [Ring S]
     (φ : R →+* S) : PreservesFiniteColimits (ModuleCat.restrictScalars.{u} φ) := by
   constructor
   intro J _ _
@@ -115,18 +115,18 @@ local instance preservesFiniteColimits_restrictScalars' {R S : Type u} [Ring R] 
 
 /-- **Restriction of scalars is additive**, at the plain spelling used for a ring map into
 `Γ(U, 𝒪_Z)`. -/
-local instance restrictScalarsAdditive' {R S : Type u} [Ring R] [Ring S] (φ : R →+* S) :
+local instance _root_.Stacks.restrictScalarsAdditive' {R S : Type u} [Ring R] [Ring S] (φ : R →+* S) :
     (ModuleCat.restrictScalars.{u} φ).Additive :=
   ⟨by intros; rfl⟩
 
 /-- **Restriction of scalars along `f^♯` over `V` is additive**, stated with the source category
 spelled as the target of sections over `f⁻¹V`. `Mathlib` spells it as `Γ(V, (opensMap f)_* 𝒪_X)`,
 which instance search does not unfold to this form. -/
-local instance restrictScalarsSectionsAdditive' {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+local instance _root_.Stacks.restrictScalarsSectionsAdditive' {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
     (V : Opens Y.carrier) :
     @Functor.Additive
-      (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ((opensMap f).obj V))))
-      (ModuleCat.{u} ((structureSheafRing Y).obj.obj (op V)))
+      (ModuleCat.{u} ((Stacks.structureSheafRing X).obj.obj (op ((opensMap f).obj V))))
+      (ModuleCat.{u} ((Stacks.structureSheafRing Y).obj.obj (op V)))
       _ _ _ _
       (ModuleCat.restrictScalars.{u} ((structureSheafHom f).hom.app (op V)).hom) :=
   ⟨by intros; rfl⟩
@@ -199,7 +199,7 @@ theorem isIso_derivedSectionsOverOpenUnit_app_isKInjective
     IsIso ((derivedSectionsOverOpenUnit Z U).app
       ((HomotopyCategory.quotient (SheafOfModules.{u} (structureSheafRing Z))
         (ComplexShape.up ℤ)).obj I)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       u, u + 1, u + 1, u + 1, u + 1, u + 1}
       (homotopySectionsOverOpen Z U) (exists_quasiIso_isKInjective Z)).2
     DerivedCategory.Qh (derivedSectionsOverOpen Z U) (derivedSectionsOverOpenUnit Z U) I hI
@@ -242,10 +242,10 @@ derived restriction of scalars. -/
 def derivedPreimageSectionsRestrictIso {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
     (V : Opens Y.carrier) :
     derivedPreimageSections f V ≅
-      derivedSectionsOverOpen X ((opensMap f).obj V) ⋙
-        derivedRestrictSections X ((opensMap f).obj V)
+      derivedSectionsOverOpen X ((RingedSpaceModuleAdjunction.opensMap f).obj V) ⋙
+        derivedRestrictSections X ((RingedSpaceModuleAdjunction.opensMap f).obj V)
           ((structureSheafHom f).hom.app (op V)).hom :=
-  derivedSectionsRestrictIso X ((opensMap f).obj V) ((structureSheafHom f).hom.app (op V)).hom
+  derivedSectionsRestrictIso X ((RingedSpaceModuleAdjunction.opensMap f).obj V) ((structureSheafHom f).hom.app (op V)).hom
 
 end Stacks.Cohomology.DerivedSectionsRestrictScalars
 
@@ -260,23 +260,23 @@ variable {X S : Scheme.{u}} (p : X ⟶ S)
 
 /-- **The relative de Rham complex of `p` is the complex of `p^{-1}𝒪_S`-modules that
 `Stacks.DeRhamDirectImage` pushes forward.** The two spellings are the same complex. -/
-theorem deRhamCochainComplex_eq :
+theorem _root_.Stacks.AlgebraicGeometry.DeRhamCohomologyDirectImage.deRhamCochainComplex_eq :
     (deRhamCochainComplex p : CochainComplex _ ℤ)
-      = SheafOfModules.deRhamComplexInt (Scheme.Hom.deRhamAlgebras p)
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p)) :=
+      = Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplexInt (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)
+        (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)) :=
   rfl
 
 /-- **The direct image used for `Rp_*Ω^•_{X/S}` is the pushforward of ringed spaces along the
 projection `(X, p^{-1}𝒪_S) ⟶ S`.** -/
-theorem relativePushforward_eq_modulePushforward :
+theorem _root_.Stacks.AlgebraicGeometry.DeRhamCohomologyDirectImage.relativePushforward_eq_modulePushforward :
     relativePushforward p = modulePushforward (inverseImageBaseProjection p) :=
   rfl
 
 /-- **The ring map `H^0(S,𝒪_S) ⟶ Γ(X, p^{-1}𝒪_S)` along which `H^i_{dR}(X/S)` is read as an
 `H^0(S,𝒪_S)`-module is the one Leray restricts scalars along.** -/
-theorem structureSheafHom_app_top_eq :
+theorem _root_.Stacks.AlgebraicGeometry.DeRhamCohomologyDirectImage.structureSheafHom_app_top_eq :
     ((structureSheafHom (inverseImageBaseProjection p)).hom.app (op ⊤)).hom
-      = (Scheme.Hom.inverseImageGlobalSections p).hom :=
+      = (Stacks.AlgebraicGeometry.Scheme.Hom.inverseImageGlobalSections p).hom :=
   rfl
 
 /-- **Relative de Rham cohomology as an `H^0(S,𝒪_S)`-module is `H^i` of Leray's derived sections
@@ -284,12 +284,12 @@ of the relative de Rham complex on the ringed space `(X, p^{-1}𝒪_S)`**, with 
 along the structure map of the projection to `S`. This holds on the nose: the ringed space
 `AlgebraicGeometry.SheafOfModules.baseRingedSpace` in which `H^i_{dR}` is defined *is*
 `Stacks.DeRhamDirectImage.inverseImageBase`, and the two restrictions of scalars agree. -/
-theorem deRhamCohomologyBaseModule_eq (i : ℤ) :
-    Scheme.Hom.deRhamCohomologyBaseModule p i
+theorem _root_.Stacks.AlgebraicGeometry.DeRhamCohomologyDirectImage.deRhamCohomologyBaseModule_eq (i : ℤ) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.deRhamCohomologyBaseModule p i
       = (ModuleCat.restrictScalars
           ((structureSheafHom (inverseImageBaseProjection p)).hom.app (op ⊤)).hom).obj
         ((DerivedCategory.homologyFunctor
-            (ModuleCat.{u} ((structureSheafRing (inverseImageBase p)).obj.obj (op ⊤))) i).obj
+            (ModuleCat.{u} ((Stacks.structureSheafRing (inverseImageBase p)).obj.obj (op ⊤))) i).obj
           ((derivedSectionsOverOpen (inverseImageBase p) ⊤).obj
             (DerivedCategory.Q.obj (deRhamCochainComplex p)))) :=
   rfl
@@ -297,8 +297,8 @@ theorem deRhamCohomologyBaseModule_eq (i : ℤ) :
 /-- **`Rp_*Ω^•_{X/S}` in the unbounded derived category of `𝒪_S`-modules**: the unbounded
 derived direct image, along the projection `(X, p^{-1}𝒪_S) ⟶ S`, of the relative de Rham
 complex. -/
-abbrev derivedDeRhamDirectImageUnbounded :
-    DerivedCategory (SheafOfModules.{u} (structureSheafRing S.toRingedSpace)) :=
+abbrev _root_.Stacks.AlgebraicGeometry.DeRhamCohomologyDirectImage.derivedDeRhamDirectImageUnbounded :
+    DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.toRingedSpace)) :=
   (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
       (inverseImageBaseProjection p)).obj
     (DerivedCategory.Q.obj (deRhamCochainComplex p))
@@ -314,20 +314,20 @@ inside, past the cohomology functor and past the derived functor, by
 left is derived sections over `p^{-1}⊤ = ⊤` with scalars restricted, which is Leray's
 `derivedPreimageSections`, and [Stacks, Tag 0D5W] identifies that with derived sections on `S`
 of the derived direct image. -/
-def deRhamCohomologyBaseModuleIso (i : ℤ) :
-    Scheme.Hom.deRhamCohomologyBaseModule p i ≅
+def _root_.Stacks.AlgebraicGeometry.DeRhamCohomologyDirectImage.deRhamCohomologyBaseModuleIso (i : ℤ) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.deRhamCohomologyBaseModule p i ≅
       (DerivedCategory.homologyFunctor
-          (ModuleCat.{u} ((structureSheafRing S.toRingedSpace).obj.obj (op ⊤))) i).obj
+          (ModuleCat.{u} ((Stacks.structureSheafRing S.toRingedSpace).obj.obj (op ⊤))) i).obj
         ((derivedSectionsOverOpen S.toRingedSpace ⊤).obj
-          (derivedDeRhamDirectImageUnbounded p)) :=
-  eqToIso (deRhamCohomologyBaseModule_eq p i) ≪≫
-    ((StacksDraft.DerivedCategoryHomology.mapDerivedCategoryHomologyIso
+          (Stacks.AlgebraicGeometry.DeRhamCohomologyDirectImage.derivedDeRhamDirectImageUnbounded p)) :=
+  eqToIso (Stacks.AlgebraicGeometry.DeRhamCohomologyDirectImage.deRhamCohomologyBaseModule_eq p i) ≪≫
+    ((Stacks.StacksDraft.DerivedCategoryHomology.mapDerivedCategoryHomologyIso
         (ModuleCat.restrictScalars
           ((structureSheafHom (inverseImageBaseProjection p)).hom.app (op ⊤)).hom) i).app
       ((derivedSectionsOverOpen (inverseImageBase p) ⊤).obj
         (DerivedCategory.Q.obj (deRhamCochainComplex p)))).symm ≪≫
     (DerivedCategory.homologyFunctor
-        (ModuleCat.{u} ((structureSheafRing S.toRingedSpace).obj.obj (op ⊤))) i).mapIso
+        (ModuleCat.{u} ((Stacks.structureSheafRing S.toRingedSpace).obj.obj (op ⊤))) i).mapIso
       (((derivedPreimageSectionsRestrictIso (inverseImageBaseProjection p) ⊤).app
         (DerivedCategory.Q.obj (deRhamCochainComplex p))).symm ≪≫
         ((derivedSectionsPushforwardIso (inverseImageBaseProjection p) ⊤).app
@@ -342,7 +342,7 @@ variable {C : Type (u + 1)} [Category.{u} C] [Abelian C] [HasDerivedCategory.{u 
 /-- The localization of a bounded below complex computed through the homotopy category agrees
 with the one computed directly. This is `plusQIsoOn` of
 `StacksFrontier/AlgebraicGeometry/DeRham/Functoriality.lean`, for an arbitrary abelian category. -/
-def plusQhIso (L : CochainComplex.Plus C) :
+def _root_.Stacks.AlgebraicGeometry.DeRhamCohomologyDirectImage.plusQhIso (L : CochainComplex.Plus C) :
     DerivedCategory.Plus.Qh.obj ((HomotopyCategory.Plus.quotient C).obj L) ≅
       DerivedCategory.Plus.Q.obj L :=
   DerivedCategory.Plus.ι.preimageIso ((DerivedCategory.quotientCompQhIso C).app L.obj)
@@ -350,16 +350,16 @@ def plusQhIso (L : CochainComplex.Plus C) :
 /-- **A bounded below complex has the same image in `D(C)` whether it is localized in `D⁺(C)`
 and then included, or localized directly.** `DerivedCategory.Plus.QhCompιIsoιCompQh` is the
 identity, so the inclusion of the homotopy-category route is the unbounded localization. -/
-def plusιQIso (L : CochainComplex.Plus C) :
+def _root_.Stacks.AlgebraicGeometry.DeRhamCohomologyDirectImage.plusιQIso (L : CochainComplex.Plus C) :
     DerivedCategory.Plus.ι.obj (DerivedCategory.Plus.Q.obj L) ≅
       DerivedCategory.Q.obj L.obj :=
-  (DerivedCategory.Plus.ι.mapIso (plusQhIso L)).symm ≪≫
+  (DerivedCategory.Plus.ι.mapIso (Stacks.AlgebraicGeometry.DeRhamCohomologyDirectImage.plusQhIso L)).symm ≪≫
     (DerivedCategory.quotientCompQhIso C).app L.obj
 
 end Plus
 
 /-- The relative de Rham complex of `p` as a bounded below complex of `p^{-1}𝒪_S`-modules. -/
-abbrev deRhamCochainComplexPlus : CochainComplex.Plus (Modules (inverseImageBase p)) :=
+abbrev _root_.Stacks.AlgebraicGeometry.DeRhamCohomologyDirectImage.deRhamCochainComplexPlus : CochainComplex.Plus (Stacks.Modules (inverseImageBase p)) :=
   ⟨deRhamCochainComplex p, 0, inferInstance⟩
 
 /-- **`Rp_*Ω^•_{X/S}` computed in `D⁺(𝒪_S)` and in `D(𝒪_S)` agree.** The bounded below derived
@@ -371,14 +371,14 @@ The direct image is the same functor in both spellings
 (`relativePushforward_eq_modulePushforward`), `boundedDerivedPushforwardIso` compares the two
 derived functors of it, and `plusιQIso` identifies the two localizations of the de Rham
 complex. -/
-def derivedDeRhamDirectImageUnboundedIso :
+def _root_.Stacks.AlgebraicGeometry.DeRhamCohomologyDirectImage.derivedDeRhamDirectImageUnboundedIso :
     DerivedCategory.Plus.ι.obj (derivedDeRhamDirectImage p) ≅
-      derivedDeRhamDirectImageUnbounded p :=
+      Stacks.AlgebraicGeometry.DeRhamCohomologyDirectImage.derivedDeRhamDirectImageUnbounded p :=
   (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.boundedDerivedPushforwardIso
       (inverseImageBaseProjection p)).app
-    (DerivedCategory.Plus.Q.obj (deRhamCochainComplexPlus p)) ≪≫
+    (DerivedCategory.Plus.Q.obj (Stacks.AlgebraicGeometry.DeRhamCohomologyDirectImage.deRhamCochainComplexPlus p)) ≪≫
   (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
-      (inverseImageBaseProjection p)).mapIso (plusιQIso (deRhamCochainComplexPlus p))
+      (inverseImageBaseProjection p)).mapIso (Stacks.AlgebraicGeometry.DeRhamCohomologyDirectImage.plusιQIso (Stacks.AlgebraicGeometry.DeRhamCohomologyDirectImage.deRhamCochainComplexPlus p))
 
 /-! ### Finiteness over a Noetherian affine base -/
 
@@ -391,8 +391,8 @@ variable {A : Type u} [CommRing A] {Y : Scheme.{u}} (q : Y ⟶ Spec (CommRingCat
 /-- **`Rp_*Ω^•_{X/Spec A}` as an object of `D_QCoh(𝒪_{Spec A})`**, read in the unbounded derived
 category: the cohomology sheaves are quasi-coherent by [Stacks, Tag 0FLX], and
 `DerivedCategory.Plus.homologyFunctor` is the inclusion followed by the unbounded one. -/
-def deRhamDirectImageQCoh [QuasiCompact q] [QuasiSeparated q] :
-    (DerivedCategoryB.derivedCategoryB (A := (Spec (CommRingCat.of A)).Modules)
+def _root_.Stacks.AlgebraicGeometry.DeRhamCohomologyDirectImage.deRhamDirectImageQCoh [QuasiCompact q] [QuasiSeparated q] :
+    (Stacks.DerivedCategoryB.derivedCategoryB (A := (Spec (CommRingCat.of A)).Modules)
       (SheafOfModules.isQuasicoherent (Spec (CommRingCat.of A)).ringCatSheaf)).FullSubcategory :=
   ⟨DerivedCategory.Plus.ι.obj (derivedDeRhamDirectImage q),
     fun n => isQuasicoherent_homology_derivedDeRhamDirectImage q n⟩
@@ -404,25 +404,25 @@ def deRhamDirectImageQCoh [QuasiCompact q] [QuasiSeparated q] :
 space with scalars restricted along `A ≅ Γ(Spec A, 𝒪)`, so `derivedGlobalSectionsOver` is
 `derivedSectionsRestrict` and `derivedSectionsRestrictIso` moves that restriction outside the
 derived functor, exactly as the Leray step did for `p^{-1}𝒪_S`. -/
-def deRhamCohomologyModuleIso [QuasiCompact q] [QuasiSeparated q] (i : ℤ) :
+def _root_.Stacks.AlgebraicGeometry.DeRhamCohomologyDirectImage.deRhamCohomologyModuleIso [QuasiCompact q] [QuasiSeparated q] (i : ℤ) :
     (ModuleCat.restrictScalars (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom).obj
-        (Scheme.Hom.deRhamCohomologyBaseModule q i) ≅
+        (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamCohomologyBaseModule q i) ≅
       (DerivedCategory.homologyFunctor (ModuleCat.{u} (CommRingCat.of A)) i).obj
-        ((derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj
-          (deRhamDirectImageQCoh q)) :=
+        ((Stacks.AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj
+          (Stacks.AlgebraicGeometry.DeRhamCohomologyDirectImage.deRhamDirectImageQCoh q)) :=
   (ModuleCat.restrictScalars (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom).mapIso
-      (deRhamCohomologyBaseModuleIso q i) ≪≫
-    ((StacksDraft.DerivedCategoryHomology.mapDerivedCategoryHomologyIso
+      (Stacks.AlgebraicGeometry.DeRhamCohomologyDirectImage.deRhamCohomologyBaseModuleIso q i) ≪≫
+    ((Stacks.StacksDraft.DerivedCategoryHomology.mapDerivedCategoryHomologyIso
         (ModuleCat.restrictScalars (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom) i).app
       ((derivedSectionsOverOpen (Spec (CommRingCat.of A)).toRingedSpace ⊤).obj
-        (derivedDeRhamDirectImageUnbounded q))).symm ≪≫
+        (Stacks.AlgebraicGeometry.DeRhamCohomologyDirectImage.derivedDeRhamDirectImageUnbounded q))).symm ≪≫
     (DerivedCategory.homologyFunctor (ModuleCat.{u} (CommRingCat.of A)) i).mapIso
       (((derivedSectionsRestrictIso (Spec (CommRingCat.of A)).toRingedSpace ⊤
           (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom).app
-        (derivedDeRhamDirectImageUnbounded q)).symm ≪≫
+        (Stacks.AlgebraicGeometry.DeRhamCohomologyDirectImage.derivedDeRhamDirectImageUnbounded q)).symm ≪≫
         (derivedSectionsRestrict (Spec (CommRingCat.of A)).toRingedSpace ⊤
           (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom).mapIso
-          (derivedDeRhamDirectImageUnboundedIso q).symm)
+          (Stacks.AlgebraicGeometry.DeRhamCohomologyDirectImage.derivedDeRhamDirectImageUnboundedIso q).symm)
 
 /-- **[Stacks, Tag 0FLZ].** Let `A` be a Noetherian ring and let `X` be a proper scheme over
 `S = Spec A`. Then `H^i_{dR}(X/S)` is a finite `A`-module, for every `i`.
@@ -434,17 +434,17 @@ are coherent by [Stacks, Tag 0FLY] — unconditionally, [Stacks, Tag 02O5] being
 this library — and over a Noetherian affine base the cohomology of derived global sections of a
 complex with coherent cohomology sheaves is a finite module. -/
 @[stacks 0FLZ]
-theorem moduleFinite_deRhamCohomologyBaseModule_of_isProper [IsNoetherianRing A] [IsProper q]
+theorem _root_.Stacks.AlgebraicGeometry.DeRhamCohomologyDirectImage.moduleFinite_deRhamCohomologyBaseModule_of_isProper [IsNoetherianRing A] [IsProper q]
     (i : ℤ) :
     Module.Finite A
       ((ModuleCat.restrictScalars (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom).obj
-        (Scheme.Hom.deRhamCohomologyBaseModule q i)) :=
-  have hcoh : ((DerivedCategory.homologyFunctor (Spec (CommRingCat.of A)).Modules i).obj
-      (deRhamDirectImageQCoh q).obj).IsCoherent :=
-    DeRhamCoherentDirectImage.isCoherent_homology_derivedDeRhamDirectImage_of_isProper q i
-  have := moduleFinite_homology_derivedGlobalSectionsQuasicoherent
-    (CommRingCat.of A) i (deRhamDirectImageQCoh q) hcoh
-  Module.Finite.equiv (deRhamCohomologyModuleIso q i).symm.toLinearEquiv
+        (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamCohomologyBaseModule q i)) :=
+  have hcoh : (Stacks.Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (Spec (CommRingCat.of A)).Modules i).obj
+      (Stacks.AlgebraicGeometry.DeRhamCohomologyDirectImage.deRhamDirectImageQCoh q).obj)) :=
+    Stacks.AlgebraicGeometry.DeRhamCoherentDirectImage.isCoherent_homology_derivedDeRhamDirectImage_of_isProper q i
+  have := Stacks.AlgebraicGeometry.moduleFinite_homology_derivedGlobalSectionsQuasicoherent
+    (CommRingCat.of A) i (Stacks.AlgebraicGeometry.DeRhamCohomologyDirectImage.deRhamDirectImageQCoh q) hcoh
+  Module.Finite.equiv (Stacks.AlgebraicGeometry.DeRhamCohomologyDirectImage.deRhamCohomologyModuleIso q i).symm.toLinearEquiv
 
 end Affine
 

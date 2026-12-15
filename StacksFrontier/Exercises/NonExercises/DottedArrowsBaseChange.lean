@@ -57,10 +57,11 @@ well-typed.
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open CategoryTheory.Bicategory
+open _root_.CategoryTheory
+open _root_.CategoryTheory.Bicategory
 
 namespace CategoryTheory.DottedArrowBaseChange
 
@@ -126,7 +127,7 @@ private noncomputable def toIsoDottedEquivalence {S T X Y : B}
 @[implicit_reducible]
 private def coneSquare {X Y' Y W : B} {f : X ⟶ Y} {g : Y' ⟶ Y}
     (c : TwoFiberCone f g W) :
-    TwoCommSq f g where
+    Bicategory.TwoCommSq f g where
   pt := W
   fst := c.a
   snd := c.b
@@ -136,19 +137,19 @@ omit [Bicategory.IsLocallyGroupoid B] in
 private theorem terminal_cone_preHom {X' X Y' Y W : B}
     {q : X' ⟶ X} {p : X' ⟶ Y'} {f : X ⟶ Y} {g : Y' ⟶ Y}
     (φ : (p ≫ g) ≅ (q ≫ f))
-    (hcart : IsTwoFibreProduct
-      ({ pt := X', fst := q, snd := p, iso := φ.symm } : TwoCommSq f g))
+    (hcart : Bicategory.IsTwoFibreProduct
+      ({ pt := X', fst := q, snd := p, iso := φ.symm } : Bicategory.TwoCommSq f g))
     (c : TwoFiberCone f g W) :
-    ∃ F : TwoCommSq.PreHom (coneSquare c)
-      ({ pt := X', fst := q, snd := p, iso := φ.symm } : TwoCommSq f g),
+    ∃ F : Bicategory.TwoCommSq.PreHom (coneSquare c)
+      ({ pt := X', fst := q, snd := p, iso := φ.symm } : Bicategory.TwoCommSq f g),
       Quotient.mk _ F = hcart.from (coneSquare c) :=
   Quotient.exists_rep (hcart.from (coneSquare c))
 
 private def factorizationOfPreHom {X' X Y' Y W : B}
     {q : X' ⟶ X} {p : X' ⟶ Y'} {f : X ⟶ Y} {g : Y' ⟶ Y}
     (φ : (p ≫ g) ≅ (q ≫ f)) (c : TwoFiberCone f g W)
-    (F : TwoCommSq.PreHom (coneSquare c)
-      ({ pt := X', fst := q, snd := p, iso := φ.symm } : TwoCommSq f g)) :
+    (F : Bicategory.TwoCommSq.PreHom (coneSquare c)
+      ({ pt := X', fst := q, snd := p, iso := φ.symm } : Bicategory.TwoCommSq f g)) :
     TwoFiberFactorization q p f g φ c where
   h := F.hom
   eq := F.isoFst.symm
@@ -208,8 +209,8 @@ private def preHomOfFactorization {X' X Y' Y W : B}
     {q : X' ⟶ X} {p : X' ⟶ Y'} {f : X ⟶ Y} {g : Y' ⟶ Y}
     (φ : (p ≫ g) ≅ (q ≫ f)) (c : TwoFiberCone f g W)
     (F : TwoFiberFactorization q p f g φ c) :
-    TwoCommSq.PreHom (coneSquare c)
-      ({ pt := X', fst := q, snd := p, iso := φ.symm } : TwoCommSq f g) where
+    Bicategory.TwoCommSq.PreHom (coneSquare c)
+      ({ pt := X', fst := q, snd := p, iso := φ.symm } : Bicategory.TwoCommSq f g) where
   hom := F.h
   isoFst := F.eq.symm
   isoSnd := F.ep.symm
@@ -239,11 +240,11 @@ private theorem inv_comp_eq_inv_iff {C : Type*} [Category C] {X X' Y : C}
 private noncomputable def twoCartesian_of_terminal {X' X Y' Y : B}
     {q : X' ⟶ X} {p : X' ⟶ Y'} {f : X ⟶ Y} {g : Y' ⟶ Y}
     (φ : (p ≫ g) ≅ (q ≫ f))
-    (hcart : IsTwoFibreProduct
-      ({ pt := X', fst := q, snd := p, iso := φ.symm } : TwoCommSq f g))
-    (huniq : ∀ (C : TwoCommSq f g)
-      (F G : TwoCommSq.PreHom C
-        ({ pt := X', fst := q, snd := p, iso := φ.symm } : TwoCommSq f g))
+    (hcart : Bicategory.IsTwoFibreProduct
+      ({ pt := X', fst := q, snd := p, iso := φ.symm } : Bicategory.TwoCommSq f g))
+    (huniq : ∀ (C : Bicategory.TwoCommSq f g)
+      (F G : Bicategory.TwoCommSq.PreHom C
+        ({ pt := X', fst := q, snd := p, iso := φ.symm } : Bicategory.TwoCommSq f g))
       (ρ σ : F.hom ≅ G.hom),
       ((F.isoFst.hom ≫ (ρ.hom ▷ q) = G.isoFst.hom) ∧
         (F.isoSnd.hom ≫ (ρ.hom ▷ p) = G.isoSnd.hom)) →
@@ -283,11 +284,11 @@ property — supplies the $2$-cartesian hypothesis of `dottedArrows_baseChange_e
 theorem nonempty_isTwoCartesian_of_isTwoFibreProduct {X' X Y' Y : B}
     {q : X' ⟶ X} {p : X' ⟶ Y'} {f : X ⟶ Y} {g : Y' ⟶ Y}
     (φ : (p ≫ g) ≅ (q ≫ f))
-    (hcart : IsTwoFibreProduct
-      ({ pt := X', fst := q, snd := p, iso := φ.symm } : TwoCommSq f g))
-    (huniq : ∀ (C : TwoCommSq f g)
-      (F G : TwoCommSq.PreHom C
-        ({ pt := X', fst := q, snd := p, iso := φ.symm } : TwoCommSq f g))
+    (hcart : Bicategory.IsTwoFibreProduct
+      ({ pt := X', fst := q, snd := p, iso := φ.symm } : Bicategory.TwoCommSq f g))
+    (huniq : ∀ (C : Bicategory.TwoCommSq f g)
+      (F G : Bicategory.TwoCommSq.PreHom C
+        ({ pt := X', fst := q, snd := p, iso := φ.symm } : Bicategory.TwoCommSq f g))
       (ρ σ : F.hom ≅ G.hom),
       ((F.isoFst.hom ≫ (ρ.hom ▷ q) = G.isoFst.hom) ∧
         (F.isoSnd.hom ≫ (ρ.hom ▷ p) = G.isoSnd.hom)) →
@@ -324,3 +325,4 @@ by
 end CategoryTheory.DottedArrowBaseChange
 
 end
+end Stacks

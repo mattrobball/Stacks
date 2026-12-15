@@ -69,17 +69,19 @@ and the first and the third are the two instances of
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace DescentDatum
 
-variable {S X T T' : Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f) (g : T ⟶ S) (g' : T' ⟶ T)
+variable {S X T T' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f) (g : T ⟶ S) (g' : T' ⟶ T)
 
 /-- The comparison of the iterated and the direct base change, on underlying schemes. -/
 lemma changeCompDatumIso_hom_hom :
@@ -104,7 +106,7 @@ lemma changeComp_arrow_eq :
   pullbackLeftPullbackSndIso_hom_fst f g g'
 
 /-- **The gluing action along two equal maps is trivial.** -/
-lemma baseChangeAct_eq_fst_of_eq {X' : Scheme.{u}} (f₀ f₁ : X' ⟶ X) (he : f₀ = f₁)
+lemma baseChangeAct_eq_fst_of_eq {X' : AlgebraicGeometry.Scheme.{u}} (f₀ f₁ : X' ⟶ X) (he : f₀ = f₁)
     (hf : f₀ ≫ f = f₁ ≫ f) :
     D.baseChangeAct f₀ f₁ hf = pullback.fst D.over.hom f₀ := by
   subst he
@@ -180,7 +182,7 @@ lemma changeCompNu_comp_changeBase :
   simp [changeBase]
 
 /-- Transport of a point of a base-changed datum along equalities of its two coordinates. -/
-lemma changePt_congr {Z : Scheme.{u}} {ν ν' : Z ⟶ D.over.left} {t t' : Z ⟶ T}
+lemma changePt_congr {Z : AlgebraicGeometry.Scheme.{u}} {ν ν' : Z ⟶ D.over.left} {t t' : Z ⟶ T}
     (hν : ν = ν') (ht : t = t')
     {h : ν ≫ D.over.hom ≫ f = t ≫ g} {h' : ν' ≫ D.over.hom ≫ f = t' ≫ g} :
     D.changePt g ν t h = D.changePt g ν' t' h' := by
@@ -189,7 +191,7 @@ lemma changePt_congr {Z : Scheme.{u}} {ν ν' : Z ⟶ D.over.left} {t t' : Z ⟶
 
 /-- **The comparison of the iterated and the direct base change pushes the base coordinate down
 along `g'` and leaves the datum coordinate alone.** -/
-lemma changePt_comp_changeCompNu {Z : Scheme.{u}} (ν : Z ⟶ D.over.left) (t : Z ⟶ T')
+lemma changePt_comp_changeCompNu {Z : AlgebraicGeometry.Scheme.{u}} (ν : Z ⟶ D.over.left) (t : Z ⟶ T')
     (h : ν ≫ D.over.hom ≫ f = t ≫ (g' ≫ g)) :
     D.changePt (g' ≫ g) ν t h ≫ D.changeCompNu g g' =
       D.changePt g ν (t ≫ g') (by rw [h, Category.assoc]) :=
@@ -224,8 +226,8 @@ lemma changeComp_proj_comp_fst (Q : (D.changeDatum g).Descended) (g' : T' ⟶ T)
 /-- **The projection of a descended scheme transported along an equality of base morphisms**,
 read at a point named by its two coordinates. -/
 lemma changePt_comp_changeCongr_proj {g₁ g₂ : T ⟶ S} (hg : g₁ = g₂)
-    (Q : (D.changeDatum g₁).Descended) {B : Scheme.{u}} (k : Q.base.left ⟶ B)
-    {Z : Scheme.{u}} (ν : Z ⟶ D.over.left) (t : Z ⟶ T)
+    (Q : (D.changeDatum g₁).Descended) {B : AlgebraicGeometry.Scheme.{u}} (k : Q.base.left ⟶ B)
+    {Z : AlgebraicGeometry.Scheme.{u}} (ν : Z ⟶ D.over.left) (t : Z ⟶ T)
     (h₂ : ν ≫ D.over.hom ≫ f = t ≫ g₂) (h₁ : ν ≫ D.over.hom ≫ f = t ≫ g₁) :
     D.changePt g₂ ν t h₂ ≫ (changeCongr hg Q).proj ≫ k =
       D.changePt g₁ ν t h₁ ≫ Q.proj ≫ k := by
@@ -234,15 +236,15 @@ lemma changePt_comp_changeCongr_proj {g₁ g₂ : T ⟶ S} (hg : g₁ = g₂)
 
 section BaseGluing
 
-variable {W : Scheme.{u}} [Surjective f] [IsIntegralHom f] {w : W ⟶ S}
-  (Q : (D.changeDatum w).Descended) [Etale Q.base.hom]
+variable {W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.IsIntegralHom f] {w : W ⟶ S}
+  (Q : (D.changeDatum w).Descended) [AlgebraicGeometry.Etale Q.base.hom]
   (hff : (etaleDescentFunctor (pullback.snd f (pullback.fst w w ≫ w))).FullyFaithful)
 
-omit [Surjective f] [IsIntegralHom f] [Etale Q.base.hom] in
+omit [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.IsIntegralHom f] [AlgebraicGeometry.Etale Q.base.hom] in
 /-- The first projection of the descended scheme over `W ×_S W`, at a point named by its
 coordinates. -/
-lemma fstPullbackProj_comp_fst_changePt {Z : Scheme.{u}} (ν : Z ⟶ D.over.left)
-    (m : Z ⟶ pullback w w) (h : ν ≫ D.over.hom ≫ f = m ≫ (pullback.fst w w ≫ w)) :
+lemma fstPullbackProj_comp_fst_changePt {Z : AlgebraicGeometry.Scheme.{u}} (ν : Z ⟶ D.over.left)
+    (m : Z ⟶ Limits.pullback w w) (h : ν ≫ D.over.hom ≫ f = m ≫ (pullback.fst w w ≫ w)) :
     D.changePt (pullback.fst w w ≫ w) ν m h ≫
         fstPullbackProj Q ≫ pullback.fst Q.base.hom (pullback.fst w w) =
       D.changePt w ν (m ≫ pullback.fst w w) (by rw [h, Category.assoc]) ≫ Q.proj := by
@@ -251,11 +253,11 @@ lemma fstPullbackProj_comp_fst_changePt {Z : Scheme.{u}} (ν : Z ⟶ D.over.left
       changeComp_proj_comp_fst Q (pullback.fst w w),
     ← Category.assoc, changePt_comp_changeCompNu]
 
-omit [Surjective f] [IsIntegralHom f] [Etale Q.base.hom] in
+omit [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.IsIntegralHom f] [AlgebraicGeometry.Etale Q.base.hom] in
 /-- The second projection of the descended scheme over `W ×_S W`, at a point named by its
 coordinates. -/
-lemma sndPullbackProj_comp_fst_changePt {Z : Scheme.{u}} (ν : Z ⟶ D.over.left)
-    (m : Z ⟶ pullback w w) (h : ν ≫ D.over.hom ≫ f = m ≫ (pullback.fst w w ≫ w))
+lemma sndPullbackProj_comp_fst_changePt {Z : AlgebraicGeometry.Scheme.{u}} (ν : Z ⟶ D.over.left)
+    (m : Z ⟶ Limits.pullback w w) (h : ν ≫ D.over.hom ≫ f = m ≫ (pullback.fst w w ≫ w))
     (h' : ν ≫ D.over.hom ≫ f = m ≫ (pullback.snd w w ≫ w)) :
     D.changePt (pullback.fst w w ≫ w) ν m h ≫
         sndPullbackProj Q ≫ pullback.fst Q.base.hom (pullback.snd w w) =
@@ -269,12 +271,12 @@ lemma sndPullbackProj_comp_fst_changePt {Z : Scheme.{u}} (ν : Z ⟶ D.over.left
       (pullback.fst Q.base.hom (pullback.snd w w)) ν m h h'
   rw [e1, changeComp_proj_comp_fst, ← Category.assoc, changePt_comp_changeCompNu]
 
-omit [Surjective f] [IsIntegralHom f] in
+omit [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.IsIntegralHom f] in
 /-- **The gluing isomorphism over the base moves the base coordinate.** This is the hypothesis
 of `AlgebraicGeometry.DescentDatum.Descended.baseDatumOfMovesBase`, discharged. -/
 theorem baseGluingMovesBase : BaseGluingMovesBase Q hff := by
   intro Z ν u₁ u₂ h₁ h₂ hc
-  set m : Z ⟶ pullback w w := pullback.lift u₁ u₂ (h₁.symm.trans h₂)
+  set m : Z ⟶ Limits.pullback w w := pullback.lift u₁ u₂ (h₁.symm.trans h₂)
   have hm1 : m ≫ pullback.fst w w = u₁ := pullback.lift_fst _ _ _
   have hm2 : m ≫ pullback.snd w w = u₂ := pullback.lift_snd _ _ _
   have hmc : ν ≫ D.over.hom ≫ f = m ≫ (pullback.fst w w ≫ w) := by
@@ -306,13 +308,13 @@ theorem baseGluingMovesBase : BaseGluingMovesBase Q hff := by
 /-- **The descent datum relative to `w` with underlying scheme `Q.base`.** This is
 `AlgebraicGeometry.DescentDatum.Descended.baseDatumOfMovesBase` with its hypothesis
 discharged. -/
-def baseDescentDatum [IsSeparated Q.base.hom] : DescentDatum w :=
+def baseDescentDatum [AlgebraicGeometry.IsSeparated Q.base.hom] : DescentDatum w :=
   baseDatumOfMovesBase Q hff (baseGluingMovesBase Q hff)
 
-omit [IsIntegralHom f] in
+omit [AlgebraicGeometry.IsIntegralHom f] in
 /-- The underlying scheme over `W` of `baseDescentDatum Q hff` is `Q.base`. -/
 @[simp]
-lemma baseDescentDatum_over [IsSeparated Q.base.hom] :
+lemma baseDescentDatum_over [AlgebraicGeometry.IsSeparated Q.base.hom] :
     (baseDescentDatum Q hff).over = Q.base :=
   rfl
 
@@ -325,3 +327,4 @@ end DescentDatum
 end AlgebraicGeometry
 
 end
+end Stacks

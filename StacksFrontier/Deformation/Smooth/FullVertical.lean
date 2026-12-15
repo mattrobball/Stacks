@@ -39,11 +39,12 @@ both hypotheses, the vertical arrow being a component of its counit; this is
 * [Stacks Project, Tag 06HG](https://stacks.math.columbia.edu/tag/06HG)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w v₁ u₁ v₂ u₂
 
@@ -91,3 +92,4 @@ theorem isSmooth_of_equivalenceOver
 end Deformation
 
 end
+end Stacks

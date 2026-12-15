@@ -50,15 +50,17 @@ assembly, and `h0D3A` is Stacks 0D3A at a residue field. Nothing here is registe
 * [Stacks Project, Tag 07SK](https://stacks.math.columbia.edu/tag/07SK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0D3D, from W-systems over Noetherian approximations bounded by the cutoff.** Let `S`
 be a scheme, `f : X ⟶ Y` a proper morphism of algebraic spaces over `S` and `L` an invertible
@@ -76,14 +78,14 @@ and the inputs still owed, `h0A0W`, Stacks 0A0W; `h08K1`, Stacks 08K1 for a syst
 cutoff; and `h0D3A`, Stacks 0D3A
 at a residue field over a Noetherian scheme of the site. It is not registered. -/
 theorem exists_isOpenSubspace_factors_iff_isRelativelyAmple_of_cutoffBoundedWSystems
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hW : ElementaryChart.HasCutoffBoundedWSystems B hZ)
-    (h0A0W : ∀ {X Y : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (_ : IsAlgebraicSpace B _ hZ
+    (h0A0W : ∀ {X Y : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (_ : IsAlgebraicSpace B _ hZ
       X) (_ : IsAlgebraicSpace B _ hZ Y)
       (f : X ⟶ Y) (_ : IsProper B _ hZ f) (_ : IsQuasiCompactSpace B _ hZ Y)
       (_ : IsAbsolutelyQuasiSeparated B _ hZ B.contains_terminal Y),
       ∃ (I : Type u) (_ : Preorder I) (_ : IsDirected I (· ≤ ·)) (_ : Nonempty I)
-        (D : Iᵒᵖ ⥤ ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)) (t : D ⟶ (Functor.const
+        (D : Iᵒᵖ ⥤ ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)) (t : D ⟶ (Functor.const
           Iᵒᵖ).obj Y) (π : (Functor.const Iᵒᵖ).obj X ⟶ D),
         (∀ i, IsAlgebraicSpace B _ hZ (D.obj i)) ∧
         (∀ i, IsProper B _ hZ (t.app i) ∧ IsFinitePresentation B _ hZ (t.app i)) ∧
@@ -92,11 +94,11 @@ theorem exists_isOpenSubspace_factors_iff_isRelativelyAmple_of_cutoffBoundedWSys
         π ≫ t = (Functor.const Iᵒᵖ).map f ∧
         Nonempty (IsLimit (Cone.mk X π)))
     (h08K1 : ∀ {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : Iᵒᵖ ⥤
-      ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)), IsCutoffBoundedSystem B _ hZ D →
+      ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)), IsCutoffBoundedSystem B _ hZ D →
       (∀ i : I, IsAlgebraicSpace B _ hZ (D.obj (op i))) →
       (∀ {i j : Iᵒᵖ} (g : i ⟶ j), IsAffineHom B _ hZ (D.map g)) →
       IsAlgebraicSpace B _ hZ (limit D) →
-      ∀ (i₀ : I) {X₀ Y₀ : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (a : X₀ ⟶ D.obj (op i₀))
+      ∀ (i₀ : I) {X₀ Y₀ : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (a : X₀ ⟶ D.obj (op i₀))
         (b : Y₀ ⟶ D.obj (op i₀)) (f₀ : X₀ ⟶ Y₀)
         (hf₀ : f₀ ≫ b = a), IsAlgebraicSpace B _ hZ X₀ → IsAlgebraicSpace B _ hZ Y₀ →
         IsQuasiCompactSpace B _ hZ (D.obj (op i₀)) →
@@ -108,23 +110,23 @@ theorem exists_isOpenSubspace_factors_iff_isRelativelyAmple_of_cutoffBoundedWSys
         IsLocallyOfFiniteType B _ hZ f₀ →
         ∃ (i : I) (hi : i₀ ≤ i), IsProper B _ hZ (pullback.map (D.map (homOfLE hi).op) a
           (D.map (homOfLE hi).op) b (𝟙 _) f₀ (𝟙 _) (by simp) (by simp [hf₀])))
-    (h0D3A : ∀ (T : BigFppfOver B (⊤_ Scheme.{u}) hZ),
+    (h0D3A : ∀ (T : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ),
       _root_.AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B _ hZ).obj T) →
-      ∀ {Xᵢ : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ}
+      ∀ {Xᵢ : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
         (fᵢ : Xᵢ ⟶ schemeSpace T), IsProper B _ hZ fᵢ.hom →
       ∀ (Lᵢ : Modules.{u, u} B _ hZ Xᵢ.obj Xᵢ.property),
         Stacks.SheafOfModules.IsInvertible (structurePresheaf B _ hZ Xᵢ.obj)
           ((Stacks.SheafOfModules.Tensor.ringSheaf
             (smallEtaleRingedSite B _ hZ Xᵢ.obj Xᵢ.property).O)).property Lᵢ →
       ∀ y : (BigFppfOver.toScheme B _ hZ).obj T,
-        (∀ ⦃X₀ : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ⦄ (p₀ : X₀ ⟶ Xᵢ)
+        (∀ ⦃X₀ : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ⦄ (p₀ : X₀ ⟶ Xᵢ)
           (f₀ : X₀ ⟶ schemeSpace (residueFieldObject B _ hZ T y
               (B.residueField_spec_contains T.left.property y))),
           IsPullback p₀ f₀ fᵢ (schemeSpaceMap
               (residueFieldMap B _ hZ T y (B.residueField_spec_contains T.left.property y))) →
           IsRelativelyAmple B _ hZ f₀ ((modulePullback B _ hZ p₀).obj Lᵢ)) →
         ∃ V : ((BigFppfOver.toScheme B _ hZ).obj T).Opens, y ∈ V ∧
-          ∀ ⦃X₁ : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ⦄ (p₁ : X₁ ⟶ Xᵢ)
+          ∀ ⦃X₁ : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ⦄ (p₁ : X₁ ⟶ Xᵢ)
             (f₁ : X₁ ⟶ schemeSpace (openSub T V)),
             IsPullback p₁ f₁ fᵢ (schemeSpaceMap (openSubHom T V)) →
             IsRelativelyAmple B _ hZ f₁ ((modulePullback B _ hZ p₁).obj Lᵢ))
@@ -151,3 +153,4 @@ theorem exists_isOpenSubspace_factors_iff_isRelativelyAmple_of_cutoffBoundedWSys
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -59,9 +59,10 @@ companions discharge them.
 * [Stacks Project, Tag 0EPX](https://stacks.math.columbia.edu/tag/0EPX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open scoped nonZeroDivisors
 
 universe u
@@ -69,6 +70,7 @@ universe u
 /-! ### The ring-theoretic statement -/
 
 namespace Ring
+open scoped _root_.Ring
 
 /-- **On a discrete valuation ring, order of vanishing zero means a unit.** A unit `x` of the
 field of fractions with `ord(x) = 0` is the image of a unit of the ring: the order of vanishing
@@ -88,11 +90,11 @@ theorem exists_isUnit_eq_algebraMap_of_ordTotalFracInt_eq_zero (R : Type*) [Comm
   have hzero : Multiplicative.toAdd (WithZero.unzero hne) = 0 := h
   have hunz : WithZero.unzero hne = 1 := by
     simpa using congrArg (Multiplicative.ofAdd (α := ℤ)) hzero
-  have hfrac : ordFrac R (K := K) x = 1 := by
+  have hfrac : Ring.ordFrac R (K := K) x = 1 := by
     change ordTotalFrac R (K := K) x = 1
     rw [← WithZero.coe_unzero hne, hunz, WithZero.coe_one]
   have hmem : x ∈ (IsUnit.submonoid R).map (algebraMap R K) := by
-    rw [← mker_ordFrac_eq_isUnitSubmonoid (R := R) (K := K)]
+    rw [← Ring.mker_ordFrac_eq_isUnitSubmonoid (R := R) (K := K)]
     exact hfrac
   obtain ⟨r, hr, hre⟩ := hmem
   exact ⟨r, hr, hre⟩
@@ -102,16 +104,17 @@ end Ring
 /-! ### The statement along a prime divisor -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] chartMeromorphicAlgebra
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 attribute [local instance] PrimeDivisor.genericStalkMeromorphicAlgebra
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
     (hNormal : IsNormal B S hS X)
     [∀ W : PrimeDivisor B S hS X,
       Nontrivial ↥(W.genericHenselianLocalRing B S hS hX hdec)]
@@ -178,3 +181,4 @@ theorem PrimeDivisor.exists_isUnit_canonicalGenericRatio_of_orderOfVanishingSect
 end AlgebraicGeometry.Space
 
 end
+end Stacks

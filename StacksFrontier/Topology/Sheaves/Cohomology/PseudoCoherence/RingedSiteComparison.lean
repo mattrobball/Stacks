@@ -94,14 +94,16 @@ second derived category and the statements below would be about a different one.
 * [Stacks Project, Tag 08FU](https://stacks.math.columbia.edu/tag/08FU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry TopologicalSpace
 open StrictlyPerfect
 
 universe u d
 
 namespace AlgebraicGeometry.RingedSpace.PseudoCoherence
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 section StrictPerfection
 
@@ -121,9 +123,9 @@ def finiteFreeIsoFree (n : ℕ) :
 agree. -/
 theorem isDirectSummandOfFiniteFree_iff (E : OXMod.{u, u, u} X) :
     StrictlyPerfect.IsDirectSummandOfFiniteFree E ↔
-      _root_.IsDirectSummandOfFiniteFree (structureSheafOfRings X) E := by
+      IsDirectSummandOfFiniteFree (structureSheafOfRings X) E := by
   rw [StrictlyPerfect.isDirectSummandOfFiniteFree_iff_retract E,
-    _root_.isDirectSummandOfFiniteFree_iff_free (structureSheafOfRings X) E]
+    isDirectSummandOfFiniteFree_iff_free (structureSheafOfRings X) E]
   constructor
   · rintro ⟨n, ⟨ρ⟩⟩
     exact ⟨n, ρ.i ≫ (finiteFreeIsoFree X n).hom, (finiteFreeIsoFree X n).inv ≫ ρ.r, by
@@ -135,7 +137,7 @@ theorem isDirectSummandOfFiniteFree_iff (E : OXMod.{u, u, u} X) :
 /-- **The two notions of strict perfection agree.** -/
 theorem isStrictlyPerfect_iff (E : CochainComplex (OXMod.{u, u, u} X) ℤ) :
     StrictlyPerfect.IsStrictlyPerfect E ↔
-      _root_.IsStrictlyPerfect (structureSheafOfRings X) E :=
+      IsStrictlyPerfect (structureSheafOfRings X) E :=
   ⟨fun h => ⟨h.bounded, fun i => (isDirectSummandOfFiniteFree_iff X _).1 (h.directSummand i)⟩,
    fun h => ⟨h.bounded, fun i => (isDirectSummandOfFiniteFree_iff X _).2 (h.termDirectSummand i)⟩⟩
 
@@ -183,7 +185,7 @@ def restrictComplexBackwardIso (E : CochainComplex (OXMod.{u} X) ℤ) :
 def HasSiteApproximation (X : RingedSpace.{u, u}) (E : CochainComplex (OXMod.{u} X) ℤ) (m : ℤ)
     (W : Opens X.carrier) : Prop :=
   ∃ P : CochainComplex (SheafOfModules.{u} ((structureSheafOfRings X).over W)) ℤ,
-    _root_.IsStrictlyPerfect ((structureSheafOfRings X).over W) P ∧
+    IsStrictlyPerfect ((structureSheafOfRings X).over W) P ∧
     ∃ α : P ⟶ (Stacks.SheafOfModules.ringedSite X.sheaf).restrictComplex E W,
       (∀ j : ℤ, m < j → IsIso (HomologicalComplex.homologyMap α j)) ∧
       Epi (HomologicalComplex.homologyMap α m)
@@ -301,3 +303,4 @@ end Main
 end AlgebraicGeometry.RingedSpace.PseudoCoherence
 
 end
+end Stacks

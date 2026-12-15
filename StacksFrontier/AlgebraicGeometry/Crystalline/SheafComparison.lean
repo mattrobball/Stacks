@@ -145,16 +145,18 @@ morphism over an open and its restriction over the image of an open established 
 * [Stacks Project, Tag 07IQ](https://stacks.math.columbia.edu/tag/07IQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe v v₁ v₂ v₃ u₁ u₂ u₃ u
 
 noncomputable section
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 /-- **The pushforward of a presheaf of modules is contravariantly functorial in the functor along
 which one pushes forward.**  Functors `F : C ⥤ D` and `G : D ⥤ E` and `H : C ⥤ E` with a natural
@@ -165,9 +167,9 @@ pushforward of `M` along `G`, semilinear over the morphism of presheaves of ring
 def pushforwardOfNatTrans {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
     {E : Type u₃} [Category.{v₃} E] {F : C ⥤ D} {G : D ⥤ E} {H : C ⥤ E} (η : F ⋙ G ⟶ H)
     (R : Eᵒᵖ ⥤ RingCat.{u}) (M : PresheafOfModules.{v} R) :
-    (pushforward₀ H R).obj M ⟶
-      (pushforward (F := F) (Functor.whiskerRight (NatTrans.op η) R)).obj
-        ((pushforward₀ G R).obj M) where
+    (_root_.PresheafOfModules.pushforward₀ H R).obj M ⟶
+      (_root_.PresheafOfModules.pushforward (F := F) (Functor.whiskerRight (NatTrans.op η) R)).obj
+        ((_root_.PresheafOfModules.pushforward₀ G R).obj M) where
   app X := M.map (η.app X.unop).op
   naturality {X Y} f := by
     ext x
@@ -200,9 +202,9 @@ theorem bijective_map_of_isIso (M : PresheafOfModules.{v} R) {X Y : Cᵒᵖ} (i 
     Function.Bijective (M.map i) :=
   Function.bijective_iff_has_inverse.2 ⟨M.map (inv i),
     fun x ↦ ((M.map_comp_apply i (inv i) x).symm.trans
-      (M.congr_map_apply (IsIso.hom_inv_id i) x)).trans (M.map_id_apply_self x),
+      (M.congr_map_apply (IsIso.hom_inv_id i) x)).trans ((Stacks.PresheafOfModules.map_id_apply_self M x)),
     fun y ↦ ((M.map_comp_apply (inv i) i (U := Y) y).symm.trans
-      (M.congr_map_apply (IsIso.inv_hom_id i) y)).trans (M.map_id_apply_self (X := Y) y)⟩
+      (M.congr_map_apply (IsIso.inv_hom_id i) y)).trans ((Stacks.PresheafOfModules.map_id_apply_self M (X := Y) y))⟩
 
 /-- **A morphism of presheaves of modules whose every component is an isomorphism is an
 isomorphism.**  The inverse is assembled from the inverses of the components. -/
@@ -236,10 +238,10 @@ two given morphisms of presheaves of rings by the second compatibility assumptio
 def pushforwardAdjunctionUnit
     (hφψ : ∀ W : Cᵒᵖ, φ.app W ≫ ψ.app (op (F.obj W.unop)) =
       S.map (adj.counit.app W.unop).op) :
-    𝟭 (PresheafOfModules.{v} S) ⟶ pushforward.{v} ψ ⋙ pushforward.{v} φ where
+    𝟭 (PresheafOfModules.{v} S) ⟶ _root_.PresheafOfModules.pushforward.{v} ψ ⋙ _root_.PresheafOfModules.pushforward.{v} φ where
   app N :=
     { app := fun W ↦ ModuleCat.ofHom
-        (X := N.obj W) (Y := ((pushforward.{v} ψ ⋙ pushforward.{v} φ).obj N).obj W)
+        (X := N.obj W) (Y := ((_root_.PresheafOfModules.pushforward.{v} ψ ⋙ _root_.PresheafOfModules.pushforward.{v} φ).obj N).obj W)
         { toFun := fun x ↦ N.map (adj.counit.app W.unop).op x
           map_add' := fun x y ↦ map_add (N.map (adj.counit.app W.unop).op).hom x y
           map_smul' := fun r x ↦ (N.map_smul (adj.counit.app W.unop).op r x).trans
@@ -252,7 +254,7 @@ def pushforwardAdjunctionUnit
             (N.map_comp_apply (adj.counit.app W.unop).op ((F ⋙ G).op.map f) x)) }
   naturality {N N'} α := by
     ext W x
-    exact (naturality_apply α (adj.counit.app W.unop).op x).symm
+    exact (_root_.PresheafOfModules.naturality_apply α (adj.counit.app W.unop).op x).symm
 
 /-- **The counit of the adjunction between the pushforwards of presheaves of modules along two
 adjoint functors.**  Over an object `V` it is the restriction map of the presheaf of modules along
@@ -261,10 +263,10 @@ assumption. -/
 def pushforwardAdjunctionCounit
     (hψφ : ∀ V : Dᵒᵖ, ψ.app V ≫ φ.app (op (G.obj V.unop)) ≫
       R.map (adj.unit.app V.unop).op = 𝟙 (R.obj V)) :
-    pushforward.{v} φ ⋙ pushforward.{v} ψ ⟶ 𝟭 (PresheafOfModules.{v} R) where
+    _root_.PresheafOfModules.pushforward.{v} φ ⋙ _root_.PresheafOfModules.pushforward.{v} ψ ⟶ 𝟭 (PresheafOfModules.{v} R) where
   app M :=
     { app := fun V ↦ ModuleCat.ofHom
-        (X := ((pushforward.{v} φ ⋙ pushforward.{v} ψ).obj M).obj V) (Y := M.obj V)
+        (X := ((_root_.PresheafOfModules.pushforward.{v} φ ⋙ _root_.PresheafOfModules.pushforward.{v} ψ).obj M).obj V) (Y := M.obj V)
         { toFun := fun x ↦ M.map (adj.unit.app V.unop).op x
           map_add' := fun x y ↦ map_add (M.map (adj.unit.app V.unop).op).hom x y
           map_smul' := fun r x ↦ (M.map_smul (adj.unit.app V.unop).op _ x).trans
@@ -277,7 +279,7 @@ def pushforwardAdjunctionCounit
             (M.map_comp_apply (adj.unit.app V.unop).op i x)) }
   naturality {M M'} α := by
     ext V x
-    exact (naturality_apply α (adj.unit.app V.unop).op x).symm
+    exact (_root_.PresheafOfModules.naturality_apply α (adj.unit.app V.unop).op x).symm
 
 /-- **The pushforwards of presheaves of modules along two adjoint functors are adjoint.**  Let
 `adj : G ⊣ F` be an adjunction between `G : D ⥤ C` and `F : C ⥤ D`, let `R` and `S` be presheaves
@@ -290,7 +292,7 @@ def pushforwardAdjunction
       S.map (adj.counit.app W.unop).op)
     (hψφ : ∀ V : Dᵒᵖ, ψ.app V ≫ φ.app (op (G.obj V.unop)) ≫
       R.map (adj.unit.app V.unop).op = 𝟙 (R.obj V)) :
-    pushforward.{v} ψ ⊣ pushforward.{v} φ where
+    _root_.PresheafOfModules.pushforward.{v} ψ ⊣ _root_.PresheafOfModules.pushforward.{v} φ where
   unit := pushforwardAdjunctionUnit adj φ ψ hφψ
   counit := pushforwardAdjunctionCounit adj φ ψ hψφ
   left_triangle_components N := by
@@ -298,13 +300,13 @@ def pushforwardAdjunction
     exact (N.map_comp_apply (adj.counit.app (G.obj V.unop)).op
       (G.map (adj.unit.app V.unop)).op x).symm.trans ((N.congr_map_apply
         (congrArg Quiver.Hom.op (adj.left_triangle_components V.unop)) x).trans
-          (N.map_id_apply_self x))
+          ((Stacks.PresheafOfModules.map_id_apply_self N x)))
   right_triangle_components M := by
     ext W x
     exact (M.map_comp_apply (F.map (adj.counit.app W.unop)).op
       (adj.unit.app (F.obj W.unop)).op x).symm.trans ((M.congr_map_apply
         (congrArg Quiver.Hom.op (adj.right_triangle_components W.unop)) x).trans
-          (M.map_id_apply_self x))
+          ((Stacks.PresheafOfModules.map_id_apply_self M x)))
 
 end PushforwardAdjunction
 
@@ -327,6 +329,7 @@ theorem isIso_morphismRestrict_of_le_opensRange {X Y : Scheme.{u}} (f : X ⟶ Y)
 end AlgebraicGeometry
 
 namespace DividedPowers
+open scoped _root_.DividedPowers
 
 /-- **A ring homomorphism is a divided power morphism as soon as it becomes one after composition
 with an injective divided power morphism.**  Compatibility with the divided powers is an equation
@@ -335,7 +338,7 @@ theorem IsDPMorphism.of_injective_comp {R T W : Type*} [CommSemiring R] [CommSem
     [CommSemiring W] {I : Ideal R} {J : Ideal T} {K : Ideal W} (δ : DividedPowers I)
     (ε : DividedPowers J) (ζ : DividedPowers K) (f : R →+* T) (k : T →+* W)
     (hk : Function.Injective k) (hI : Ideal.map f I ≤ J)
-    (hkf : IsDPMorphism δ ζ (k.comp f)) (hε : IsDPMorphism ε ζ k) : IsDPMorphism δ ε f where
+    (hkf : _root_.DividedPowers.IsDPMorphism δ ζ (k.comp f)) (hε : _root_.DividedPowers.IsDPMorphism ε ζ k) : _root_.DividedPowers.IsDPMorphism δ ε f where
   ideal_comp := hI
   dpow_comp a ha := hk (by
     rw [hε.map_dpow (hI (Ideal.mem_map_of_mem f ha))]
@@ -620,7 +623,7 @@ theorem isIso_restrictOpenMap [IsOpenImmersion g.targetHom.hom] (hg : IsCartesia
     IsIso (restrictOpenMap g W) := by
   have ht : IsIso (restrictOpenMap g W).targetHom.hom := by
     rw [restrictOpenMap_targetHom]
-    exact isIso_morphismRestrict_of_le_opensRange g.targetHom.hom hW
+    exact AlgebraicGeometry.isIso_morphismRestrict_of_le_opensRange g.targetHom.hom hW
   have hs : IsIso (restrictOpenMap g W).sourceHom :=
     (isCartesian_restrictOpenMap g hg W).isIso_fst_of_isIso
   exact isIso_of_isIso_sourceHom_targetHom _
@@ -1046,7 +1049,7 @@ theorem isIso_moduleRestrictionImageMap (M : PresheafOfModules.{u} (crisRing S))
   have := isIso_restrictOpenFunctorImageMap_app g hg V.unop
   have : IsIso ((restrictOpenFunctorImageMap g).app V.unop).op := isIso_op _
   exact (ConcreteCategory.isIso_iff_bijective _).2
-    (M.bijective_map_of_isIso ((restrictOpenFunctorImageMap g).app V.unop).op)
+    ((Stacks.PresheafOfModules.bijective_map_of_isIso M ((restrictOpenFunctorImageMap g).app V.unop).op))
 
 /-- The `f`-map of a presheaf of `𝒪_{X/S}`-modules along a Cartesian open immersion of
 `CRIS(X/S)` is the transpose of the comparison over images for the second adjunction. -/
@@ -1086,3 +1089,4 @@ end Crystalline.GlobalCrystallineSituation
 end
 
 end
+end Stacks

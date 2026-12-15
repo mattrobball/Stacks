@@ -29,6 +29,7 @@ components of the relation morphism.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 open PresheafOfModules
 
@@ -161,11 +162,11 @@ noncomputable def moduleDifferentialsRelationMap
     (O₁ O₂ : Sheaf J RingCat.{u}) (φ : O₁ ⟶ O₂)
     [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     [HasWeakSheafify J AddCommGrpCat.{u}] :
-    (sheafification (𝟙 O₂.obj)).obj
+    (PresheafOfModules.sheafification (𝟙 O₂.obj)).obj
       ((freeObj (R := O₂.obj) (ringElementPairs O₂) ⨿
         freeObj (R := O₂.obj) (ringElementPairs O₂)) ⨿
         freeObj (R := O₂.obj) (ringElements O₁)) ⟶
-    (sheafification (𝟙 O₂.obj)).obj
+    (PresheafOfModules.sheafification (𝟙 O₂.obj)).obj
       (freeObj (R := O₂.obj) (ringElements O₂)) :=
   (PresheafOfModules.sheafification (𝟙 O₂.obj)).map
     (coprod.desc (coprod.desc (relationAddSummand O₂) (relationLeibnizSummand O₂))
@@ -177,8 +178,8 @@ noncomputable def sheafifiedFreeGenerator (O : Sheaf J RingCat.{u})
     [HasWeakSheafify J AddCommGrpCat.{u}]
     (F : Cᵒᵖ ⥤ Type u) (X : Cᵒᵖ) (x : F.obj X) :
     (((SheafOfModules.forget O).obj
-      ((sheafification (𝟙 O.obj)).obj (freeObj (R := O.obj) F))).obj X) :=
-  ((sheafificationAdjunction (𝟙 O.obj)).unit.app (freeObj (R := O.obj) F)).app X
+      ((PresheafOfModules.sheafification (𝟙 O.obj)).obj (freeObj (R := O.obj) F))).obj X) :=
+  ((PresheafOfModules.sheafificationAdjunction (𝟙 O.obj)).unit.app (freeObj (R := O.obj) F)).app X
     (ModuleCat.freeMk x)
 
 /-- Evaluating the adjunction transpose of a precomposed relation map. -/
@@ -190,8 +191,8 @@ private lemma sheafificationHomEquiv_relationMap_apply
         freeObj (R := O₂.obj) (ringElementPairs O₂)) ⨿ freeObj (R := O₂.obj) (ringElements O₁))
     (X : Cᵒᵖ) (m : P.obj X) :
     ((sheafificationHomEquiv (𝟙 O₂.obj)
-      ((sheafification (𝟙 O₂.obj)).map k ≫ moduleDifferentialsRelationMap O₁ O₂ φ)).app X) m =
-        ((sheafificationAdjunction (𝟙 O₂.obj)).unit.app
+      ((PresheafOfModules.sheafification (𝟙 O₂.obj)).map k ≫ moduleDifferentialsRelationMap O₁ O₂ φ)).app X) m =
+        ((PresheafOfModules.sheafificationAdjunction (𝟙 O₂.obj)).unit.app
           (freeObj (R := O₂.obj) (ringElements O₂))).app X
           ((k ≫ coprod.desc (coprod.desc (relationAddSummand O₂) (relationLeibnizSummand O₂))
             (relationBaseSummand φ)).app X m) := by
@@ -208,7 +209,7 @@ theorem moduleDifferentialsRelationMap_additive
     [HasWeakSheafify J AddCommGrpCat.{u}]
     (X : Cᵒᵖ) (a b : O₂.obj.obj X) :
     ((sheafificationHomEquiv (𝟙 O₂.obj)
-      ((sheafification (𝟙 O₂.obj)).map (coprod.inl ≫ coprod.inl) ≫
+      ((PresheafOfModules.sheafification (𝟙 O₂.obj)).map (coprod.inl ≫ coprod.inl) ≫
         moduleDifferentialsRelationMap O₁ O₂ φ)).app X) (ModuleCat.freeMk (a, b)) =
       sheafifiedFreeGenerator O₂ (ringElements O₂) X (a + b) -
         sheafifiedFreeGenerator O₂ (ringElements O₂) X a -
@@ -227,7 +228,7 @@ theorem moduleDifferentialsRelationMap_leibniz
     [HasWeakSheafify J AddCommGrpCat.{u}]
     (X : Cᵒᵖ) (f g : O₂.obj.obj X) :
     ((sheafificationHomEquiv (𝟙 O₂.obj)
-      ((sheafification (𝟙 O₂.obj)).map (coprod.inr ≫ coprod.inl) ≫
+      ((PresheafOfModules.sheafification (𝟙 O₂.obj)).map (coprod.inr ≫ coprod.inl) ≫
         moduleDifferentialsRelationMap O₁ O₂ φ)).app X) (ModuleCat.freeMk (f, g)) =
       sheafifiedFreeGenerator O₂ (ringElements O₂) X (f * g) -
         g • sheafifiedFreeGenerator O₂ (ringElements O₂) X f -
@@ -246,10 +247,11 @@ theorem moduleDifferentialsRelationMap_base
     [HasWeakSheafify J AddCommGrpCat.{u}]
     (X : Cᵒᵖ) (h : O₁.obj.obj X) :
     ((sheafificationHomEquiv (𝟙 O₂.obj)
-      ((sheafification (𝟙 O₂.obj)).map coprod.inr ≫
+      ((PresheafOfModules.sheafification (𝟙 O₂.obj)).map coprod.inr ≫
         moduleDifferentialsRelationMap O₁ O₂ φ)).app X) (ModuleCat.freeMk h) =
       sheafifiedFreeGenerator O₂ (ringElements O₂) X (φ.hom.app X h) := by
   rw [sheafificationHomEquiv_relationMap_apply]
   simp only [coprod.inr_desc, relationBaseSummand_app_freeMk, sheafifiedFreeGenerator]
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

@@ -240,7 +240,7 @@ theorem ker_appTop_pullback_snd_comp {Z X Y T : Scheme.{u}} (i : Z ⟶ X) (g : Y
 
 /-! ### Transport of Koszul regularity -/
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- The Koszul homology of a sequence with coefficients in a module only depends on the module up
 to linear equivalence. -/

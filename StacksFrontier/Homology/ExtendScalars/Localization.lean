@@ -29,6 +29,7 @@ ambient algebra; the two carriers are identified by the identity map, which is d
 proof here and stated in general as `StacksDraft.PseudoCoherence.extendScalarsTensorIso`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v
@@ -75,3 +76,4 @@ theorem extendScalars_iso_localizedModuleFunctor_hom_app_tmul {R : Type u} [Comm
     (M.localizedModuleMkLinearMap T)).equiv_tmul s m
 
 end
+end Stacks

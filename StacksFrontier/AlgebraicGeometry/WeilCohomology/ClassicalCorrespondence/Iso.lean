@@ -178,8 +178,8 @@ named through the generic instances, as in `StacksDraft.AlgebraicGeometry.WeilCo
 (comparing morphisms of motives over the two instance paths makes `isDefEq` unfold
 correspondences). -/
 attribute [-instance] ChowMotiveCat.monoidalCategory ChowMotiveCat.braidedCategory
-  ChowMotiveCat.symmetricCategory GradedCategory.TwistedKaroubi.monoidalCategoryStruct
-  CorrespondenceCategory.monoidalCategoryStruct GradedCategory.TwistedKaroubi.symmetricCategory
+  ChowMotiveCat.symmetricCategory CategoryTheory.GradedCategory.TwistedKaroubi.monoidalCategoryStruct
+  CorrespondenceCategory.monoidalCategoryStruct CategoryTheory.GradedCategory.TwistedKaroubi.symmetricCategory
 
 attribute [local instance] WeilRealization.braidedTK WeilRealization.monoidalTK
 

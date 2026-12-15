@@ -93,7 +93,7 @@ theorem germ_restrict_eq_smul (L : X.Modules) (s : Γ(L, ⊤)) {U : X.Opens} {x 
     refine e.injective ?_
     rw [map_smul, e.apply_symm_apply, smul_eq_mul, mul_one]
   conv_lhs => rw [hsU]
-  exact Scheme.Modules.germ_smul L hx _ _
+  exact AlgebraicGeometry.Scheme.Modules.germ_smul L hx _ _
 
 /-- If `eU : L|_U ≅ 𝒪_U` is a trivialization of `L` over `U`, the section of `L` corresponding to
 the constant function `1` has, at every point of `U`, a germ spanning the stalk of `L` there. -/
@@ -125,7 +125,7 @@ theorem span_germ_frameSections_symm_one (X : Scheme.{u}) (L : X.Modules) {U : X
       _ = X.presheaf.germ (U ⊓ V) x hxW c •
             L.presheaf.germ (U ⊓ V) x hxW (L.presheaf.map (homOfLE hWU).op
               ((Stacks.Divisors.frameSections X L eU).symm 1)) :=
-        Scheme.Modules.germ_smul L hxW _ _
+        AlgebraicGeometry.Scheme.Modules.germ_smul L hxW _ _
       _ = X.presheaf.germ (U ⊓ V) x hxW c •
             L.presheaf.germ U x hx ((Stacks.Divisors.frameSections X L eU).symm 1) := by
         rw [L.presheaf.germ_res_apply (homOfLE hWU) x hxW]
@@ -153,7 +153,7 @@ private theorem germ_top_eq_smul (L : X.Modules) (s : Γ(L, ⊤)) {U : X.Opens} 
 /-- The function representing a section under a trivialization is a coordinate of it in the
 sense of Stacks 02SF: the germ of `s` at the generic point is the rational function that function
 determines times the generic value of a basis of the stalk of `L` at `x`. -/
-theorem isCoordinateAt_frameSections [IsIntegral X] [IsLocallyNoetherian X] (L : X.Modules)
+theorem isCoordinateAt_frameSections [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (s : Γ(L, ⊤)) {U : X.Opens} [Nonempty U]
     (eU : L.over U ≅ SheafOfModules.unit (X.ringCatSheaf.over U)) (x : X) (hx : x ∈ U) :
@@ -170,7 +170,7 @@ theorem isCoordinateAt_frameSections [IsIntegral X] [IsLocallyNoetherian X] (L :
 
 /-- On an integral scheme a nonzero global section of an invertible module has a nonzero germ at
 every point. -/
-theorem germ_ne_zero_of_ne_zero [IsIntegral X] (L : X.Modules)
+theorem germ_ne_zero_of_ne_zero [AlgebraicGeometry.IsIntegral X] (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (s : Γ(L, ⊤)) (hs : s ≠ 0) (x : X) : L.presheaf.germ ⊤ x trivial s ≠ 0 := by
   have _ := isInvertible_stacks_of_algebraicGeometry L
@@ -178,7 +178,7 @@ theorem germ_ne_zero_of_ne_zero [IsIntegral X] (L : X.Modules)
 
 /-- The function representing a nonzero global section under a trivialization has a nonzero germ
 at every point of the trivializing open. -/
-theorem germ_frameSections_ne_zero [IsIntegral X] (L : X.Modules)
+theorem germ_frameSections_ne_zero [AlgebraicGeometry.IsIntegral X] (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (s : Γ(L, ⊤)) (hs : s ≠ 0) {U : X.Opens}
     (eU : L.over U ≅ SheafOfModules.unit (X.ringCatSheaf.over U)) (x : X) (hx : x ∈ U) :
@@ -189,7 +189,7 @@ theorem germ_frameSections_ne_zero [IsIntegral X] (L : X.Modules)
   rw [germ_top_eq_smul L s hx (Stacks.Divisors.frameSections X L eU), h0, zero_smul]
 
 /-- The function representing a nonzero global section under a trivialization is nonzero. -/
-theorem frameSections_ne_zero [IsIntegral X] (L : X.Modules)
+theorem frameSections_ne_zero [AlgebraicGeometry.IsIntegral X] (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (s : Γ(L, ⊤)) (hs : s ≠ 0) {U : X.Opens}
     (eU : L.over U ≅ SheafOfModules.unit (X.ringCatSheaf.over U)) (x : X) (hx : x ∈ U) :
@@ -198,7 +198,7 @@ theorem frameSections_ne_zero [IsIntegral X] (L : X.Modules)
 
 /-- On an integral scheme, the zero scheme of a nonzero global section of an invertible module
 does not contain the generic point. -/
-theorem genericPoint_notMem_range_subschemeι_zeroScheme [IsIntegral X] (L : X.Modules)
+theorem genericPoint_notMem_range_subschemeι_zeroScheme [AlgebraicGeometry.IsIntegral X] (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (s : Γ(L, ⊤)) (hs : s ≠ 0) :
     genericPoint X ∉ Set.range (Stacks.Divisors.zeroScheme X L s).subschemeι.base := by
@@ -208,22 +208,22 @@ theorem genericPoint_notMem_range_subschemeι_zeroScheme [IsIntegral X] (L : X.M
       (Stacks.Divisors.frameSections X L eU (L.presheaf.map (homOfLE le_top).op s)) ≠ 0 :=
     germ_frameSections_ne_zero L s hs eU _ hηU
   have hfield : IsField ↑(X.presheaf.stalk (genericPoint X)) :=
-    isField_stalk_of_isMax (fun b _ => genericPoint_specializes b)
+    AlgebraicGeometry.isField_stalk_of_isMax (fun b _ => genericPoint_specializes b)
   obtain ⟨b, hb⟩ := hfield.mul_inv_cancel hgerm
-  have hstalk : IdealSheafData.stalk (Stacks.Divisors.zeroScheme X L s) (genericPoint X) = ⊤ := by
-    rw [IdealSheafData.stalk_eq_span_germ_of_ideal_eq_span (U := U) hηU
+  have hstalk : AlgebraicGeometry.IdealSheafData.stalk (Stacks.Divisors.zeroScheme X L s) (genericPoint X) = ⊤ := by
+    rw [AlgebraicGeometry.IdealSheafData.stalk_eq_span_germ_of_ideal_eq_span (U := U) hηU
       (Stacks.Divisors.zeroScheme_ideal_of_trivialization X L s U
         (Stacks.Divisors.frameSections X L eU) _ rfl)]
     exact Ideal.span_singleton_eq_top.mpr (IsUnit.of_mul_eq_one b hb)
   rw [Scheme.IdealSheafData.range_subschemeι]
-  exact (IdealSheafData.stalk_eq_top_iff_notMem_support _ _).mp hstalk
+  exact (AlgebraicGeometry.IdealSheafData.stalk_eq_top_iff_notMem_support _ _).mp hstalk
 
 /-! ### The two coefficients -/
 
 /-- The order of vanishing of a nonzero global section along a prime divisor is the order of
 vanishing of the function representing it on a trivializing open around the generic point of that
 prime divisor. -/
-theorem orderOfVanishingMeromorphic_eq_ord_frameSections [IsIntegral X] [IsLocallyNoetherian X]
+theorem orderOfVanishingMeromorphic_eq_ord_frameSections [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
     (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (s : Γ(L, ⊤)) (hs : s ≠ 0) (Z : AlgebraicGeometry.PrimeDivisor X) {U : X.Opens} [Nonempty U]
@@ -240,7 +240,7 @@ theorem orderOfVanishingMeromorphic_eq_ord_frameSections [IsIntegral X] [IsLocal
 /-- At a point of codimension one, the coefficient of `[Z(s)]_{n-1}` is the order of vanishing of
 the function representing `s` on a trivializing affine open around that point. -/
 theorem cycleAssociatedToZeroScheme_apply_eq_ord (C : ChowSituation.{u}) (p : X ⟶ C.S)
-    [LocallyOfFiniteType p] [IsIntegral X] [IsLocallyNoetherian X] {n : ℤ}
+    [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] {n : ℤ}
     (hn : schemeDeltaDimension C p = (n : EInt)) (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (s : Γ(L, ⊤)) (hs : s ≠ 0) {x : X} (hco : coheight x = 1) {U : X.affineOpens} [Nonempty U.val]
@@ -251,9 +251,9 @@ theorem cycleAssociatedToZeroScheme_apply_eq_ord (C : ChowSituation.{u}) (p : X 
         (Stacks.Divisors.frameSections X L eU (L.presheaf.map (homOfLE le_top).op s))) x := by
   set a := Stacks.Divisors.frameSections X L eU (L.presheaf.map (homOfLE le_top).op s) with hadef
   have ha : a ≠ 0 := frameSections_ne_zero L s hs eU x hx
-  have hstalk : IdealSheafData.stalk (Stacks.Divisors.zeroScheme X L s) x =
+  have hstalk : AlgebraicGeometry.IdealSheafData.stalk (Stacks.Divisors.zeroScheme X L s) x =
       Ideal.span {(X.presheaf.germ U.val x hx).hom a} :=
-    IdealSheafData.stalk_eq_span_germ_of_ideal_eq_span (U := U) hx
+    AlgebraicGeometry.IdealSheafData.stalk_eq_span_germ_of_ideal_eq_span (U := U) hx
       (Stacks.Divisors.zeroScheme_ideal_of_trivialization X L s U
         (Stacks.Divisors.frameSections X L eU) a rfl)
   by_cases hmem : x ∈ Set.range (Stacks.Divisors.zeroScheme X L s).subschemeι.base
@@ -264,7 +264,7 @@ theorem cycleAssociatedToZeroScheme_apply_eq_ord (C : ChowSituation.{u}) (p : X 
   · rw [cycleAssociatedToClosedSubscheme_apply_eq_zero_of_notMem_range C p _ (n - 1) hmem]
     have hnot : x ∉ (Stacks.Divisors.zeroScheme X L s).support := fun hc =>
       hmem (by rw [Scheme.IdealSheafData.range_subschemeι]; exact hc)
-    have htop := (IdealSheafData.stalk_eq_top_iff_notMem_support _ _).mpr hnot
+    have htop := (AlgebraicGeometry.IdealSheafData.stalk_eq_top_iff_notMem_support _ _).mpr hnot
     rw [hstalk] at htop
     rw [← Scheme.algebraMap_germ_eq_germToFunctionField X hx a,
       Scheme.ord_algebraMap_eq_zero_of_isUnit (Ideal.span_singleton_eq_top.mp htop)]
@@ -277,7 +277,7 @@ global section of `L`. Then the divisor of `s` is the cycle of its zero scheme:
 `div_L(s) = [Z(s)]_{n-1}` in `Z_{n-1}(X)`. -/
 @[stacks 02SK "divisor cycle"]
 theorem divisorOfMeromorphicSectionCycle_eq_cycleAssociatedToZeroScheme (C : ChowSituation.{u})
-    (p : X ⟶ C.S) [LocallyOfFiniteType p] [IsIntegral X] (n : ℤ)
+    (p : X ⟶ C.S) [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral X] (n : ℤ)
     (hn : schemeDeltaDimension C p = (n : EInt)) (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (s : Γ(L, ⊤)) (hs : s ≠ 0) :
@@ -288,8 +288,8 @@ theorem divisorOfMeromorphicSectionCycle_eq_cycleAssociatedToZeroScheme (C : Cho
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian p
   refine Subtype.ext (Function.locallyFinsuppWithin.ext fun x => ?_)
   by_cases hco : coheight x = 1
-  · set Z : AlgebraicGeometry.PrimeDivisor X := PrimeDivisor.ofCoheightOne x hco with hZdef
-    have hZx : Z.genericPoint = x := PrimeDivisor.genericPoint_ofCoheightOne x hco
+  · set Z : AlgebraicGeometry.PrimeDivisor X := AlgebraicGeometry.PrimeDivisor.ofCoheightOne x hco with hZdef
+    have hZx : Z.genericPoint = x := AlgebraicGeometry.PrimeDivisor.genericPoint_ofCoheightOne x hco
     obtain ⟨U, eU, hxU, -⟩ := Stacks.Divisors.exists_affine_frame_subset X L x ⊤ trivial
     have : Nonempty (U : X.Opens) := ⟨⟨x, hxU⟩⟩
     rw [cycleAssociatedToZeroScheme_apply_eq_ord C p hn L s hs hco eU hxU, ← hZx]
@@ -304,7 +304,7 @@ theorem divisorOfMeromorphicSectionCycle_eq_cycleAssociatedToZeroScheme (C : Cho
         (isRegularMeromorphicSection_of_ne_zero X L s hs) : CycleGroup C p (n - 1)) :
         AlgebraicCycle X ℤ) x = 0 :=
       divisorOfMeromorphicSectionCycle_eq_zero C p n hn L _ _ x
-        fun Z hZ => hco (hZ ▸ PrimeDivisor.coheight_genericPoint Z)
+        fun Z hZ => hco (hZ ▸ AlgebraicGeometry.PrimeDivisor.coheight_genericPoint Z)
     have hright : (cycleAssociatedToClosedSubscheme C p
         (Stacks.Divisors.zeroScheme X L s).subschemeι (n - 1)).val x = 0 := by
       by_contra hne
@@ -327,7 +327,7 @@ theorem isInvertible_sheafObj_modulePullback (L : X.Modules)
 
 /-- On an integral scheme, the pullback of a nonzero global section of an invertible module
 along an isomorphism is nonzero. -/
-theorem pullbackGlobalSections_ne_zero_of_isIso [IsIntegral X] (L : X.Modules)
+theorem pullbackGlobalSections_ne_zero_of_isIso [AlgebraicGeometry.IsIntegral X] (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (s : Γ(L, ⊤)) (hs : s ≠ 0) {X' : Scheme.{u}} (f : X' ⟶ X) [IsIso f] :
     AlgebraicGeometry.pullbackGlobalSections f L s ≠ 0 := by
@@ -379,10 +379,10 @@ theorem exists_zeroSchemeIso_of_isIso (L : X.Modules)
 /-- The divisor cycle of the pullback of `s` along an isomorphism, pushed forward, is the cycle of
 the zero scheme of `s`. -/
 theorem properPushforward_divisorOfMeromorphicSectionCycle_pullback (C : ChowSituation.{u})
-    (p : X ⟶ C.S) [LocallyOfFiniteType p] [IsIntegral X] (n : ℤ) (L : X.Modules)
+    (p : X ⟶ C.S) [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral X] (n : ℤ) (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (s : Γ(L, ⊤)) (hs : s ≠ 0) {X' : Scheme.{u}} (j : X' ⟶ X) [IsIso j] [IsClosedImmersion j]
-    [IsIntegral X']
+    [AlgebraicGeometry.IsIntegral X']
     [AlgebraicGeometry.SheafOfModules.IsInvertible X'.sheaf.obj X'.ringCatSheaf.property
       ((Scheme.Modules.pullback j).obj L)]
     (hn' : schemeDeltaDimension C (j ≫ p) = (n : EInt)) :
@@ -408,7 +408,7 @@ degree `n - 1 + 1`, is the class of the cycle of the zero scheme of `s`:
 `c₁(L) ∩ [X] = [Z(s)]_{n-1}` in `CH_{n-1}(X)`. -/
 @[stacks 02SK "first Chern class"]
 theorem firstChernClassCapOfInvertible_fundamentalCycle (C : ChowSituation.{u}) (p : X ⟶ C.S)
-    [LocallyOfFiniteType p] [IsIntegral X] (n : ℤ)
+    [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral X] (n : ℤ)
     (hn : schemeDeltaDimension C p = (n : EInt)) (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (s : Γ(L, ⊤)) (hs : s ≠ 0) :
@@ -417,7 +417,7 @@ theorem firstChernClassCapOfInvertible_fundamentalCycle (C : ChowSituation.{u}) 
       QuotientAddGroup.mk (cycleAssociatedToClosedSubscheme C p
         (Stacks.Divisors.zeroScheme X L s).subschemeι (n - 1)) := by
   have hLN : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian p
-  have hIntW : IsIntegral (⊥ : X.IdealSheafData).subscheme :=
+  have hIntW : AlgebraicGeometry.IsIntegral (⊥ : X.IdealSheafData).subscheme :=
     IsIntegral.of_isIso (asIso (⊥ : X.IdealSheafData).subschemeι).inv
   have hLNW : IsLocallyNoetherian (⊥ : X.IdealSheafData).subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian ((⊥ : X.IdealSheafData).subschemeι ≫ p)

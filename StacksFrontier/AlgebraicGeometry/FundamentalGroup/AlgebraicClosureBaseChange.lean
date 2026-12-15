@@ -54,13 +54,15 @@ hypothesis that every finite étale cover of `X` splitting over `X_Ω` comes fro
 * [Stacks Project, Tag 0BS9](https://stacks.math.columbia.edu/tag/0BS9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.FundamentalGroup
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.FundamentalGroup
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The residue field of an algebraically closed field is separably closed. -/
 private theorem isSepClosed_residueField_of_isAlgClosed (Ω : Type u) [Field Ω] [IsAlgClosed Ω] :
@@ -74,20 +76,20 @@ private theorem isSepClosed_residueField_of_isAlgClosed (Ω : Type u) [Field Ω]
 `X`. -/
 @[stacks 0BTX "connectedness of `X`, implicit in the statement since `π₁(X)` appears in it"]
 theorem connectedSpace_of_connectedSpace_pullback_specMap_algebraMap
-    (k Ω : Type u) [Field k] [Field Ω] [Algebra k Ω] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [ConnectedSpace ↥(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k Ω))))] :
+    (k Ω : Type u) [Field k] [Field Ω] [Algebra k Ω] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [ConnectedSpace ↥(Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω))))] :
     ConnectedSpace ↥X :=
-  (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))).surjective.connectedSpace
-    (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))).continuous
+  (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω)))).surjective.connectedSpace
+    (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω)))).continuous
 
 /-- **A finite étale cover of `Spec k` splits over an algebraically closed extension.** Its base
 change to `Spec Ω` is a finite coproduct of copies of `Spec Ω`. -/
 @[ega "IV 2.7.3" "more general"]
 theorem isFiniteCoproductOfTerminal_finiteEtaleBaseChange_isAlgClosed
     (k Ω : Type u) [Field k] [Field Ω] [Algebra k Ω] [IsAlgClosed Ω]
-    (V : FiniteEtaleOver (Spec (.of k))) :
-    IsFiniteCoproductOfTerminal
-      ((finiteEtaleBaseChange (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))).obj V) :=
+    (V : FiniteEtaleOver (AlgebraicGeometry.Spec (.of k))) :
+    CategoryTheory.IsFiniteCoproductOfTerminal
+      ((finiteEtaleBaseChange (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω)))).obj V) :=
   have := isSepClosed_residueField_of_isAlgClosed Ω
   isFiniteCoproductOfTerminal_of_henselian_isSepClosed Ω _
 
@@ -102,9 +104,9 @@ along `b` and then along `a`, then the composite
 
 is the trivial homomorphism. -/
 theorem etaleFundamentalGroupMap_comp_eq_one_of_isFiniteCoproductOfTerminal
-    {X'' X' X : Scheme.{u}} [ConnectedSpace ↥X''] [ConnectedSpace ↥X'] [ConnectedSpace ↥X]
+    {X'' X' X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace ↥X''] [ConnectedSpace ↥X'] [ConnectedSpace ↥X]
     (a : X'' ⟶ X') (b : X' ⟶ X) (x : GeometricPoint X'')
-    (hsplit : ∀ V : FiniteEtaleOver X, IsFiniteCoproductOfTerminal
+    (hsplit : ∀ V : FiniteEtaleOver X, CategoryTheory.IsFiniteCoproductOfTerminal
       ((finiteEtaleBaseChange a).obj ((finiteEtaleBaseChange b).obj V))) :
     (etaleFundamentalGroupMap b (x.map a)).toMonoidHom.comp
       (etaleFundamentalGroupMap a x).toMonoidHom = 1 := by
@@ -113,16 +115,16 @@ theorem etaleFundamentalGroupMap_comp_eq_one_of_isFiniteCoproductOfTerminal
   let F'' := finiteEtaleFiberFintypeFunctor X'' x
   let t := finiteEtaleFiberFintypeFunctorBaseChangeIso b (x.map a)
   let t' := finiteEtaleFiberFintypeFunctorBaseChangeIso a x
-  let d := galoisFunctorDataOfFiberIso F F' (finiteEtaleBaseChange b) t
-  let d' := galoisFunctorDataOfFiberIso F' F'' (finiteEtaleBaseChange a) t'
-  let _gF : IsGaloisCategory (setValuedFiberFunctor F) :=
+  let d := CategoryTheory.galoisFunctorDataOfFiberIso F F' (finiteEtaleBaseChange b) t
+  let d' := CategoryTheory.galoisFunctorDataOfFiberIso F' F'' (finiteEtaleBaseChange a) t'
+  let _gF : CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F) :=
     isGaloisCategory_setValuedFiberFunctor_finiteEtaleFiberFintypeFunctor X ((x.map a).map b)
-  let _gF' : IsGaloisCategory (setValuedFiberFunctor F') :=
+  let _gF' : CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F') :=
     isGaloisCategory_setValuedFiberFunctor_finiteEtaleFiberFintypeFunctor X' (x.map a)
-  let _gF'' : IsGaloisCategory (setValuedFiberFunctor F'') :=
+  let _gF'' : CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F'') :=
     isGaloisCategory_setValuedFiberFunctor_finiteEtaleFiberFintypeFunctor X'' x
   have hone : d.hom.toMonoidHom.comp d'.hom.toMonoidHom = 1 :=
-    (comp_hom_eq_one_iff_forall_isFiniteCoproductOfTerminal F F' F''
+    (CategoryTheory.comp_hom_eq_one_iff_forall_isFiniteCoproductOfTerminal F F' F''
       (finiteEtaleBaseChange b) (finiteEtaleBaseChange a) t t' d d').mpr hsplit
   ext ρ
   obtain ⟨σ, hσ⟩ := (autMulEquivEtaleFundamentalGroup X'' x).surjective ρ
@@ -137,19 +139,19 @@ change along `f : X ⟶ Spec k` and then along the projection `X_Ω ⟶ X` gives
 of copies of `X_Ω`. -/
 theorem isFiniteCoproductOfTerminal_finiteEtaleBaseChange_pullback_isAlgClosed
     (k Ω : Type u) [Field k] [Field Ω] [Algebra k Ω] [IsAlgClosed Ω]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [ConnectedSpace ↥(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k Ω))))]
-    (x : GeometricPoint (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))))
-    (V : FiniteEtaleOver (Spec (.of k))) :
-    IsFiniteCoproductOfTerminal
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [ConnectedSpace ↥(Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω))))]
+    (x : GeometricPoint (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω)))))
+    (V : FiniteEtaleOver (AlgebraicGeometry.Spec (.of k))) :
+    CategoryTheory.IsFiniteCoproductOfTerminal
       ((finiteEtaleBaseChange
-          (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k Ω))))).obj
+          (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω))))).obj
         ((finiteEtaleBaseChange f).obj V)) := by
-  set g := Spec.map (CommRingCat.ofHom (algebraMap k Ω)) with hg
+  set g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω)) with hg
   have hex := exactFunctor_finiteEtaleBaseChange (pullback.snd f g) x
   have h₁ : PreservesFiniteLimits (finiteEtaleBaseChange (pullback.snd f g)) := hex.1
   have h₂ : PreservesFiniteColimits (finiteEtaleBaseChange (pullback.snd f g)) := hex.2
-  have hsplit : IsFiniteCoproductOfTerminal
+  have hsplit : CategoryTheory.IsFiniteCoproductOfTerminal
       ((finiteEtaleBaseChange (pullback.snd f g)).obj ((finiteEtaleBaseChange g).obj V)) :=
     isFiniteCoproductOfTerminal_map _
       (isFiniteCoproductOfTerminal_finiteEtaleBaseChange_isAlgClosed k Ω V)
@@ -170,15 +172,15 @@ is the trivial homomorphism. -/
   sga "1 XIII 4.0" "vu = 1"]
 theorem etaleFundamentalGroupMap_comp_eq_one_isAlgClosed
     (k Ω : Type u) [Field k] [Field Ω] [Algebra k Ω] [IsAlgClosed Ω]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [ConnectedSpace ↥(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k Ω))))]
-    (x : GeometricPoint (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k Ω))))) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [ConnectedSpace ↥(Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω))))]
+    (x : GeometricPoint (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω))))) :
     letI : ConnectedSpace ↥X := connectedSpace_of_connectedSpace_pullback_specMap_algebraMap k Ω f
     (etaleFundamentalGroupMap f
           (x.map (pullback.fst f
-            (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))))).toMonoidHom.comp
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω)))))).toMonoidHom.comp
         (etaleFundamentalGroupMap
-          (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))) x).toMonoidHom = 1 := by
+          (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω)))) x).toMonoidHom = 1 := by
   have : ConnectedSpace ↥X := connectedSpace_of_connectedSpace_pullback_specMap_algebraMap k Ω f
   exact etaleFundamentalGroupMap_comp_eq_one_of_isFiniteCoproductOfTerminal _ f x
     (isFiniteCoproductOfTerminal_finiteEtaleBaseChange_pullback_isAlgClosed k Ω f x)
@@ -187,16 +189,16 @@ theorem etaleFundamentalGroupMap_comp_eq_one_isAlgClosed
 
 /-- **A scheme finite over the spectrum of a field is discrete.** -/
 @[ega "II 6.1.7" "special case"]
-theorem discreteTopology_of_isFinite_over_field (k : Type u) [Field k] {Y : Scheme.{u}}
-    (p : Y ⟶ Spec (.of k)) [IsFinite p] : DiscreteTopology ↥Y := by
-  have h : p ⁻¹' {(default : ↥(Spec (.of k)))} = (Set.univ : Set ↥Y) :=
+theorem discreteTopology_of_isFinite_over_field (k : Type u) [Field k] {Y : AlgebraicGeometry.Scheme.{u}}
+    (p : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsFinite p] : DiscreteTopology ↥Y := by
+  have h : p ⁻¹' {(default : ↥(AlgebraicGeometry.Spec (.of k)))} = (Set.univ : Set ↥Y) :=
     Set.eq_univ_of_forall fun a ↦ Subsingleton.elim _ _
   rw [← isDiscrete_univ_iff, ← h]
   exact p.isDiscrete_preimage_singleton default
 
 /-- **A connected scheme finite over the spectrum of a field has at most one point.** -/
-theorem subsingleton_of_isFinite_over_field (k : Type u) [Field k] {Y : Scheme.{u}}
-    (p : Y ⟶ Spec (.of k)) [IsFinite p] [ConnectedSpace ↥Y] : Subsingleton ↥Y := by
+theorem subsingleton_of_isFinite_over_field (k : Type u) [Field k] {Y : AlgebraicGeometry.Scheme.{u}}
+    (p : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsFinite p] [ConnectedSpace ↥Y] : Subsingleton ↥Y := by
   have := discreteTopology_of_isFinite_over_field k p
   refine ⟨fun a b ↦ ?_⟩
   rcases isClopen_iff.mp (isClopen_discrete ({a} : Set ↥Y)) with h | h
@@ -206,14 +208,14 @@ theorem subsingleton_of_isFinite_over_field (k : Type u) [Field k] {Y : Scheme.{
 /-- **A connected finite étale scheme over `Spec k` has a surjective `Ω`-point over `Spec k`,
 for `Ω` an algebraically closed extension of `k`.** -/
 theorem exists_surjective_lift_specMap_algebraMap (k Ω : Type u) [Field k] [Field Ω]
-    [Algebra k Ω] [IsAlgClosed Ω] {Y : Scheme.{u}} (p : Y ⟶ Spec (.of k))
-    [IsFinite p] [Etale p] [ConnectedSpace ↥Y] :
-    ∃ l : Spec (.of Ω) ⟶ Y,
-      l ≫ p = Spec.map (CommRingCat.ofHom (algebraMap k Ω)) ∧ Surjective l := by
+    [Algebra k Ω] [IsAlgClosed Ω] {Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsFinite p] [AlgebraicGeometry.Etale p] [ConnectedSpace ↥Y] :
+    ∃ l : AlgebraicGeometry.Spec (.of Ω) ⟶ Y,
+      l ≫ p = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω)) ∧ AlgebraicGeometry.Surjective l := by
   have hsub := subsingleton_of_isFinite_over_field k p
   obtain ⟨v⟩ : Nonempty ↥Y := inferInstance
-  obtain ⟨l, hl, hlv⟩ := Scheme.exists_fac_of_etale_of_isSepClosed p
-    (Spec.map (CommRingCat.ofHom (algebraMap k Ω))) v (Subsingleton.elim _ _)
+  obtain ⟨l, hl, hlv⟩ := AlgebraicGeometry.Scheme.exists_fac_of_etale_of_isSepClosed p
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω))) v (Subsingleton.elim _ _)
   exact ⟨l, hl, ⟨fun y ↦ ⟨default, hlv.trans (hsub.elim v y)⟩⟩⟩
 
 /-- **A connected finite étale scheme over `Spec k` stays connected after base change to a
@@ -221,15 +223,15 @@ scheme whose own base change to `Ω` is connected.** -/
 @[ega "III 4.3.4" "special case"]
 theorem connectedSpace_pullback_of_connectedSpace_pullback_specMap_algebraMap
     (k Ω : Type u) [Field k] [Field Ω] [Algebra k Ω] [IsAlgClosed Ω]
-    {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (p : Y ⟶ Spec (.of k))
-    [IsFinite p] [Etale p] [ConnectedSpace ↥Y]
-    [ConnectedSpace ↥(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k Ω))))] :
-    ConnectedSpace ↥(pullback p f) := by
-  set g := Spec.map (CommRingCat.ofHom (algebraMap k Ω)) with hg
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (p : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsFinite p] [AlgebraicGeometry.Etale p] [ConnectedSpace ↥Y]
+    [ConnectedSpace ↥(Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω))))] :
+    ConnectedSpace ↥(Limits.pullback p f) := by
+  set g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω)) with hg
   obtain ⟨l, hl, hlsurj⟩ := exists_surjective_lift_specMap_algebraMap k Ω p
   have hw : (pullback.snd f g ≫ l) ≫ p = pullback.fst f g ≫ f := by
     rw [Category.assoc, hl, ← pullback.condition]
-  let m : pullback f g ⟶ pullback p f :=
+  let m : Limits.pullback f g ⟶ Limits.pullback p f :=
     pullback.lift (pullback.snd f g ≫ l) (pullback.fst f g) hw
   have hm1 : m ≫ pullback.fst p f = pullback.snd f g ≫ l := pullback.lift_fst _ _ _
   have hm2 : m ≫ pullback.snd p f = pullback.fst f g := pullback.lift_snd _ _ _
@@ -238,7 +240,7 @@ theorem connectedSpace_pullback_of_connectedSpace_pullback_specMap_algebraMap
     exact (IsPullback.of_hasPullback f g).flip
   have hsq : IsPullback (pullback.snd f g) m l (pullback.fst p f) :=
     hbig.of_bot hm1.symm (IsPullback.of_hasPullback p f)
-  have hmsurj : Surjective m := MorphismProperty.of_isPullback (P := @Surjective) hsq hlsurj
+  have hmsurj : AlgebraicGeometry.Surjective m := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Surjective) hsq hlsurj
   exact m.surjective.connectedSpace m.continuous
 
 /-- A categorically connected finite étale cover of `Spec k` stays categorically connected after
@@ -246,14 +248,14 @@ base change to `X`, as soon as the base change of `X` to an algebraically closed
 `k` is connected. -/
 theorem isConnected_finiteEtaleBaseChange_isAlgClosed
     (k Ω : Type u) [Field k] [Field Ω] [Algebra k Ω] [IsAlgClosed Ω]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [ConnectedSpace ↥(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k Ω))))]
-    (V : FiniteEtaleOver (Spec (.of k))) (hV : PreGaloisCategory.IsConnected V) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [ConnectedSpace ↥(Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω))))]
+    (V : FiniteEtaleOver (AlgebraicGeometry.Spec (.of k))) (hV : PreGaloisCategory.IsConnected V) :
     PreGaloisCategory.IsConnected ((finiteEtaleBaseChange f).obj V) := by
-  have hVfin : IsFinite (V.hom : V.left ⟶ Spec (.of k)) := V.prop.1
-  have hVet : Etale (V.hom : V.left ⟶ Spec (.of k)) := V.prop.2
+  have hVfin : AlgebraicGeometry.IsFinite (V.hom : V.left ⟶ AlgebraicGeometry.Spec (.of k)) := V.prop.1
+  have hVet : AlgebraicGeometry.Etale (V.hom : V.left ⟶ AlgebraicGeometry.Spec (.of k)) := V.prop.2
   have hVconn : ConnectedSpace ↥V.left := connectedSpace_left_of_isConnected V hV
-  have hconn : ConnectedSpace ↥(pullback (V.hom : V.left ⟶ Spec (.of k)) f) :=
+  have hconn : ConnectedSpace ↥(Limits.pullback (V.hom : V.left ⟶ AlgebraicGeometry.Spec (.of k)) f) :=
     connectedSpace_pullback_of_connectedSpace_pullback_specMap_algebraMap k Ω f
       (Y := V.left) V.hom
   exact @isConnected_of_connectedSpace_left _ ((finiteEtaleBaseChange f).obj V) hconn
@@ -261,11 +263,11 @@ theorem isConnected_finiteEtaleBaseChange_isAlgClosed
 /-- Base change of finite étale covers along `f : X ⟶ B` between connected schemes, with `X`
 carrying a geometric point `x`, induces a surjection on fundamental groups and is fully faithful
 as soon as it preserves connected objects. -/
-private theorem surjective_and_fullyFaithful_finiteEtaleBaseChange {X B : Scheme.{u}}
+private theorem surjective_and_fullyFaithful_finiteEtaleBaseChange {X B : AlgebraicGeometry.Scheme.{u}}
     [ConnectedSpace ↥X] [ConnectedSpace ↥B] (f : X ⟶ B) (x : GeometricPoint X)
     (h : ∀ V : FiniteEtaleOver B, PreGaloisCategory.IsConnected V →
       PreGaloisCategory.IsConnected ((finiteEtaleBaseChange f).obj V)) :
-    Function.Surjective (galoisFunctorDataOfFiberIso (finiteEtaleFiberFintypeFunctor B (x.map f))
+    Function.Surjective (CategoryTheory.galoisFunctorDataOfFiberIso (finiteEtaleFiberFintypeFunctor B (x.map f))
       (finiteEtaleFiberFintypeFunctor X x) (finiteEtaleBaseChange f)
       (finiteEtaleFiberFintypeFunctorBaseChangeIso f x)).hom ∧
     Nonempty (finiteEtaleBaseChange f).FullyFaithful := by
@@ -273,10 +275,10 @@ private theorem surjective_and_fullyFaithful_finiteEtaleBaseChange {X B : Scheme
   let F := finiteEtaleFiberFintypeFunctor B (x.map f)
   let F' := finiteEtaleFiberFintypeFunctor X x
   let t := finiteEtaleFiberFintypeFunctorBaseChangeIso f x
-  let d := galoisFunctorDataOfFiberIso F F' H t
-  let _gF : IsGaloisCategory (setValuedFiberFunctor F) :=
+  let d := CategoryTheory.galoisFunctorDataOfFiberIso F F' H t
+  let _gF : CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F) :=
     isGaloisCategory_setValuedFiberFunctor_finiteEtaleFiberFintypeFunctor B (x.map f)
-  let _gF' : IsGaloisCategory (setValuedFiberFunctor F') :=
+  let _gF' : CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F') :=
     isGaloisCategory_setValuedFiberFunctor_finiteEtaleFiberFintypeFunctor X x
   let star := finiteEtaleOverTerminal B
   let star' := finiteEtaleOverTerminal X
@@ -285,7 +287,7 @@ private theorem surjective_and_fullyFaithful_finiteEtaleBaseChange {X B : Scheme
   have hH := exactFunctor_finiteEtaleBaseChange f x
   have : PreservesFiniteLimits H := hH.1
   have hHs : IsTerminal (H.obj star) := hs.isTerminalObj H star
-  have T := surjective_inducedHom_tfae F F' H hH t d star star' hs hs' hHs
+  have T := CategoryTheory.surjective_inducedHom_tfae F F' H hH t d star star' hs hs' hHs
   exact ⟨(T.out 3 1).mp h, (T.out 3 2).mp h⟩
 
 /-- **Base change of finite étale covers along `X ⟶ Spec k` is fully faithful**, for a field `k`
@@ -293,8 +295,8 @@ with an algebraically closed extension `Ω` and a scheme `X` over `k` whose base
 connected. -/
 theorem fullyFaithful_finiteEtaleBaseChange_isAlgClosed
     (k Ω : Type u) [Field k] [Field Ω] [Algebra k Ω] [IsAlgClosed Ω]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [ConnectedSpace ↥(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k Ω))))]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [ConnectedSpace ↥(Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω))))]
     (x : GeometricPoint X) :
     letI : ConnectedSpace ↥X := connectedSpace_of_connectedSpace_pullback_specMap_algebraMap k Ω f
     Nonempty (finiteEtaleBaseChange f).FullyFaithful := by
@@ -314,14 +316,14 @@ is surjective. -/
 @[stacks 0BTX "surjectivity of `π₁(X) → π₁(Spec k)`", sga "7 I 5.2" "surjectivity of π₁(X_η"]
 theorem surjective_etaleFundamentalGroupMap_isAlgClosed
     (k Ω : Type u) [Field k] [Field Ω] [Algebra k Ω] [IsAlgClosed Ω]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [ConnectedSpace ↥(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k Ω))))]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [ConnectedSpace ↥(Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω))))]
     (x : GeometricPoint X) :
     letI : ConnectedSpace ↥X := connectedSpace_of_connectedSpace_pullback_specMap_algebraMap k Ω f
     Function.Surjective (etaleFundamentalGroupMap f x) := by
   have : ConnectedSpace ↥X := connectedSpace_of_connectedSpace_pullback_specMap_algebraMap k Ω f
-  let B := Spec (CommRingCat.of k)
-  let d := galoisFunctorDataOfFiberIso (finiteEtaleFiberFintypeFunctor B (x.map f))
+  let B := AlgebraicGeometry.Spec (CommRingCat.of k)
+  let d := CategoryTheory.galoisFunctorDataOfFiberIso (finiteEtaleFiberFintypeFunctor B (x.map f))
     (finiteEtaleFiberFintypeFunctor X x) (finiteEtaleBaseChange f)
     (finiteEtaleFiberFintypeFunctorBaseChangeIso f x)
   have hdsurj : Function.Surjective d.hom :=
@@ -339,12 +341,12 @@ theorem surjective_etaleFundamentalGroupMap_isAlgClosed
 `X_Ω` is a finite coproduct of copies of `X_Ω`. -/
 theorem isFiniteCoproductOfTerminal_of_essImage_isAlgClosed
     (k Ω : Type u) [Field k] [Field Ω] [Algebra k Ω] [IsAlgClosed Ω]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [ConnectedSpace ↥(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k Ω))))]
-    (x : GeometricPoint (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))))
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [ConnectedSpace ↥(Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω))))]
+    (x : GeometricPoint (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω)))))
     (V : FiniteEtaleOver X) (hV : (finiteEtaleBaseChange f).essImage V) :
-    IsFiniteCoproductOfTerminal ((finiteEtaleBaseChange
-      (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k Ω))))).obj V) := by
+    CategoryTheory.IsFiniteCoproductOfTerminal ((finiteEtaleBaseChange
+      (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω))))).obj V) := by
   obtain ⟨W, ⟨e⟩⟩ := hV
   exact isFiniteCoproductOfTerminal_of_iso ((finiteEtaleBaseChange _).mapIso e)
     (isFiniteCoproductOfTerminal_finiteEtaleBaseChange_pullback_isAlgClosed k Ω f x W)
@@ -360,25 +362,26 @@ is exact as soon as every finite étale cover of `X` whose base change to `X_Ω`
 coproduct of copies of `X_Ω` comes from `Spec k`. -/
 theorem isExactSequence_etaleFundamentalGroupMap_isAlgClosed
     (k Ω : Type u) [Field k] [Field Ω] [Algebra k Ω] [IsAlgClosed Ω]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [ConnectedSpace ↥(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k Ω))))]
-    (x : GeometricPoint (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))))
-    (hback : ∀ V : FiniteEtaleOver X, IsFiniteCoproductOfTerminal ((finiteEtaleBaseChange
-        (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k Ω))))).obj V) →
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [ConnectedSpace ↥(Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω))))]
+    (x : GeometricPoint (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω)))))
+    (hback : ∀ V : FiniteEtaleOver X, CategoryTheory.IsFiniteCoproductOfTerminal ((finiteEtaleBaseChange
+        (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω))))).obj V) →
       (finiteEtaleBaseChange f).essImage V) :
     letI : ConnectedSpace ↥X := connectedSpace_of_connectedSpace_pullback_specMap_algebraMap k Ω f
     IsExactSequence
       (etaleFundamentalGroupMap
-        (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))) x)
+        (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω)))) x)
       (etaleFundamentalGroupMap f
-        (x.map (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))))) := by
+        (x.map (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω)))))) := by
   have : ConnectedSpace ↥X := connectedSpace_of_connectedSpace_pullback_specMap_algebraMap k Ω f
   exact isExactSequence_etaleFundamentalGroupMap
-    (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))) f x
+    (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω)))) f x
     (fullyFaithful_finiteEtaleBaseChange_isAlgClosed k Ω f
-      (x.map (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k Ω))))))
+      (x.map (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω))))))
     (fun V ↦ ⟨isFiniteCoproductOfTerminal_of_essImage_isAlgClosed k Ω f x V, hback V⟩)
 
 end AlgebraicGeometry
 
 end
+end Stacks

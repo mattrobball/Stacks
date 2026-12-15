@@ -32,7 +32,7 @@ part (3)).
 
 open CategoryTheory MonoidalCategory
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistSheafOfModules)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistSheafOfModules)
 open Stacks.ProjectiveCohomology (polyGrading)
 
 universe u

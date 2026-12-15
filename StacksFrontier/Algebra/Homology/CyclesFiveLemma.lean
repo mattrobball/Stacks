@@ -30,27 +30,29 @@ cocycles `Z⁰` are the cohomology `H⁰`, so it suffices that `φ` is a quasi-i
 * [Stacks Project, Tag 0EIF](https://stacks.math.columbia.edu/tag/0EIF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits ZeroObject
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {C : Type*} [Category* C] [Abelian C] {K L : CochainComplex C ℤ} (φ : K ⟶ L)
 
 /-- The corestriction `K⁰ ⟶ Z¹(K)` of the differential commutes with the maps a morphism of
 complexes induces. -/
 theorem comp_toCycles_zero_one :
-    φ.f 0 ≫ L.toCycles 0 1 = K.toCycles 0 1 ≫ cyclesMap φ 1 := by
-  rw [← cancel_mono (L.iCycles 1), Category.assoc, Category.assoc, toCycles_i, cyclesMap_i,
-    toCycles_i_assoc, Hom.comm]
+    φ.f 0 ≫ L.toCycles 0 1 = K.toCycles 0 1 ≫ HomologicalComplex.cyclesMap φ 1 := by
+  rw [← cancel_mono (L.iCycles 1), Category.assoc, Category.assoc, HomologicalComplex.toCycles_i, HomologicalComplex.cyclesMap_i,
+    HomologicalComplex.toCycles_i_assoc, HomologicalComplex.Hom.comm]
 
 /-- The inclusion of the cocycles in degree `0`, followed by the corestriction `K⁰ ⟶ Z¹(K)` of
 the differential, vanishes. -/
 @[reassoc (attr := simp)]
 theorem iCycles_zero_comp_toCycles_zero_one (K : CochainComplex C ℤ) :
     K.iCycles 0 ≫ K.toCycles 0 1 = 0 := by
-  rw [← cancel_mono (K.iCycles 1), Category.assoc, toCycles_i, iCycles_d, zero_comp]
+  rw [← cancel_mono (K.iCycles 1), Category.assoc, HomologicalComplex.toCycles_i, HomologicalComplex.iCycles_d, zero_comp]
 
 /-- The cocycles in degree `0` are the kernel of the corestriction `K⁰ ⟶ Z¹(K)` of the
 differential. -/
@@ -60,7 +62,7 @@ theorem exact_iCycles_zero_toCycles_zero_one (K : CochainComplex C ℤ) :
   refine ShortComplex.exact_of_f_is_kernel _ ?_
   refine KernelFork.IsLimit.ofι' _ _ fun {A} k hk => ?_
   have hk' : k ≫ K.d 0 1 = 0 := by
-    rw [← toCycles_i, ← Category.assoc, hk, zero_comp]
+    rw [← HomologicalComplex.toCycles_i, ← Category.assoc, hk, zero_comp]
   exact ⟨K.liftCycles k 1 (by simp) hk', by simp⟩
 
 /-- The corestriction `K⁰ ⟶ Z¹(K)` of the differential and the projection `Z¹(K) ⟶ H¹(K)` form
@@ -73,31 +75,31 @@ theorem exact_toCycles_zero_one_homologyπ_one (K : CochainComplex C ℤ) :
 complexes in an abelian category which induces an epimorphism on the cocycles in degree `0`, and
 isomorphisms in degree `0` and on the cohomology in degree `1`. Then it induces an isomorphism
 on the cocycles in degree `1`. -/
-theorem isIso_cyclesMap_one_of_epi_of_isIso [Epi (cyclesMap φ 0)] [IsIso (φ.f 0)]
-    [IsIso (homologyMap φ 1)] : IsIso (cyclesMap φ 1) := by
-  have hmono : Mono (cyclesMap φ 1) := by
+theorem isIso_cyclesMap_one_of_epi_of_isIso [Epi (HomologicalComplex.cyclesMap φ 0)] [IsIso (φ.f 0)]
+    [IsIso (HomologicalComplex.homologyMap φ 1)] : IsIso (HomologicalComplex.cyclesMap φ 1) := by
+  have hmono : Mono (HomologicalComplex.cyclesMap φ 1) := by
     let R₁ := ComposableArrows.mk₃ (K.iCycles 0) (K.toCycles 0 1) (K.homologyπ 1)
     let R₂ := ComposableArrows.mk₃ (L.iCycles 0) (L.toCycles 0 1) (L.homologyπ 1)
-    let ψ : R₁ ⟶ R₂ := ComposableArrows.homMk₃ (cyclesMap φ 0) (φ.f 0) (cyclesMap φ 1)
-      (homologyMap φ 1) (cyclesMap_i φ 0).symm (comp_toCycles_zero_one φ).symm
-      (homologyπ_naturality φ 1)
+    let ψ : R₁ ⟶ R₂ := ComposableArrows.homMk₃ (HomologicalComplex.cyclesMap φ 0) (φ.f 0) (HomologicalComplex.cyclesMap φ 1)
+      (HomologicalComplex.homologyMap φ 1) (HomologicalComplex.cyclesMap_i φ 0).symm (comp_toCycles_zero_one φ).symm
+      (HomologicalComplex.homologyπ_naturality φ 1)
     refine Abelian.mono_of_epi_of_mono_of_mono' ψ ?_ ?_ ?_ ?_ ?_ ?_
     · rw [R₁.map'_comp 0 1 2]
       exact iCycles_zero_comp_toCycles_zero_one K
     · exact ComposableArrows.exact₂_mk _ _ (exact_toCycles_zero_one_homologyπ_one K)
     · exact ComposableArrows.exact₂_mk _ _ (exact_iCycles_zero_toCycles_zero_one L)
-    · exact (inferInstance : Epi (cyclesMap φ 0))
+    · exact (inferInstance : Epi (HomologicalComplex.cyclesMap φ 0))
     · exact (inferInstance : Mono (φ.f 0))
-    · exact (inferInstance : Mono (homologyMap φ 1))
-  have hepi : Epi (cyclesMap φ 1) := by
+    · exact (inferInstance : Mono (HomologicalComplex.homologyMap φ 1))
+  have hepi : Epi (HomologicalComplex.cyclesMap φ 1) := by
     let R₁ := ComposableArrows.mk₃ (K.toCycles 0 1) (K.homologyπ 1)
       (0 : K.homology 1 ⟶ 0)
     let R₂ := ComposableArrows.mk₃ (L.toCycles 0 1) (L.homologyπ 1)
       (0 : L.homology 1 ⟶ 0)
-    let ψ : R₁ ⟶ R₂ := ComposableArrows.homMk₃ (φ.f 0) (cyclesMap φ 1) (homologyMap φ 1)
-      (𝟙 0) (comp_toCycles_zero_one φ).symm (homologyπ_naturality φ 1)
+    let ψ : R₁ ⟶ R₂ := ComposableArrows.homMk₃ (φ.f 0) (HomologicalComplex.cyclesMap φ 1) (HomologicalComplex.homologyMap φ 1)
+      (𝟙 0) (comp_toCycles_zero_one φ).symm (HomologicalComplex.homologyπ_naturality φ 1)
       (by
-        change (0 : K.homology 1 ⟶ 0) ≫ 𝟙 0 = homologyMap φ 1 ≫ (0 : L.homology 1 ⟶ 0)
+        change (0 : K.homology 1 ⟶ 0) ≫ 𝟙 0 = HomologicalComplex.homologyMap φ 1 ≫ (0 : L.homology 1 ⟶ 0)
         simp)
     refine Abelian.epi_of_epi_of_epi_of_mono' ψ ?_ ?_ ?_ ?_ ?_ ?_
     · refine ComposableArrows.exact₂_mk _ (by exact comp_zero) ?_
@@ -106,7 +108,7 @@ theorem isIso_cyclesMap_one_of_epi_of_isIso [Epi (cyclesMap φ 0)] [IsIso (φ.f 
     · rw [R₂.map'_comp 1 2 3]
       exact comp_zero
     · exact (inferInstance : Epi (φ.f 0))
-    · exact (inferInstance : Epi (homologyMap φ 1))
+    · exact (inferInstance : Epi (HomologicalComplex.homologyMap φ 1))
     · exact (inferInstance : Mono (𝟙 (0 : C)))
   exact isIso_of_mono_of_epi _
 
@@ -115,16 +117,17 @@ morphism of cochain complexes in an abelian category whose differentials into de
 If `φ` is an isomorphism in degree `0` and induces isomorphisms on cohomology in degrees `0` and
 `1`, then it induces an isomorphism on the cocycles in degree `1`. -/
 theorem isIso_cyclesMap_one_of_isIso_homologyMap (hK : K.d (-1) 0 = 0) (hL : L.d (-1) 0 = 0)
-    [IsIso (φ.f 0)] [IsIso (homologyMap φ 0)] [IsIso (homologyMap φ 1)] :
-    IsIso (cyclesMap φ 1) := by
+    [IsIso (φ.f 0)] [IsIso (HomologicalComplex.homologyMap φ 0)] [IsIso (HomologicalComplex.homologyMap φ 1)] :
+    IsIso (HomologicalComplex.cyclesMap φ 1) := by
   have := K.isIso_homologyπ (-1) 0 (by simp) hK
   have := L.isIso_homologyπ (-1) 0 (by simp) hL
-  have hc : cyclesMap φ 0 = K.homologyπ 0 ≫ homologyMap φ 0 ≫ inv (L.homologyπ 0) := by
-    rw [← Category.assoc, homologyπ_naturality, Category.assoc, IsIso.hom_inv_id,
+  have hc : HomologicalComplex.cyclesMap φ 0 = K.homologyπ 0 ≫ HomologicalComplex.homologyMap φ 0 ≫ inv (L.homologyπ 0) := by
+    rw [← Category.assoc, HomologicalComplex.homologyπ_naturality, Category.assoc, IsIso.hom_inv_id,
       Category.comp_id]
-  have : IsIso (cyclesMap φ 0) := by rw [hc]; infer_instance
+  have : IsIso (HomologicalComplex.cyclesMap φ 0) := by rw [hc]; infer_instance
   exact isIso_cyclesMap_one_of_epi_of_isIso φ
 
 end HomologicalComplex
 
 end
+end Stacks

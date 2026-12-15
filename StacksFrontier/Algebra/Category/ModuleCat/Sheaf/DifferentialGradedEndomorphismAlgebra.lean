@@ -103,6 +103,7 @@ the construction.
 * [Stacks Project, Tag 0FRF](https://stacks.math.columbia.edu/tag/0FRF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -110,6 +111,7 @@ open CategoryTheory
 universe t a w s v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
   {A B : DifferentialGradedAlgebra.{t, a} R}
@@ -1028,3 +1030,4 @@ end Correspondence
 end SheafOfModules
 
 end
+end Stacks

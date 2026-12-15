@@ -25,9 +25,10 @@ the site.
 * [Stacks Project, Tag 0E7Y](https://stacks.math.columbia.edu/tag/0E7Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal
+open _root_.Cardinal
 
 universe u
 
@@ -41,11 +42,12 @@ theorem Cardinal.mk_powerSeries_le (A : Type u) [CommRing A] :
     _ = Cardinal.mk A ^ ℵ₀ := by simp
 
 namespace AlgebraicGeometry.BigFppfSite
+open scoped _root_.AlgebraicGeometry
 
 /-- **A big fppf site containing `Spec A` contains `Spec A⟦t⟧`.** The power series ring has at
 most `#A ^ ℵ₀ ≤ size(Spec A) ^ ℵ₀` elements, and Stacks 000R (9) applies. -/
 theorem contains_spec_powerSeries (B : BigFppfSite.{u}) {A : Type u} [CommRing A]
-    (hA : B.Contains (Spec (.of A))) : B.Contains (Spec (.of (PowerSeries A))) := by
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) : B.Contains (AlgebraicGeometry.Spec (.of (PowerSeries A))) := by
   refine Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit _ hA ?_
   rw [Scheme.size_Spec]
   exact (Cardinal.mk_powerSeries_le A).trans
@@ -54,3 +56,4 @@ theorem contains_spec_powerSeries (B : BigFppfSite.{u}) {A : Type u} [CommRing A
 end AlgebraicGeometry.BigFppfSite
 
 end
+end Stacks

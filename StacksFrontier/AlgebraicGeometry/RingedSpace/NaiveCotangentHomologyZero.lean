@@ -38,16 +38,18 @@ sheaves of rings of a ringed space.
   complex of a morphism of ringed spaces.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory TopologicalSpace
 open Stacks.Sheaves.RingedSpaceDifferentials (inverseImageSheaf inverseImageStructureMap)
 
 universe u
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
-variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
 
 /-- **Stacks 08TY in degree `0`,** for a morphism of ringed spaces. The degree `0` cohomology
 sheaf of `NL_{X/Y}` is the sheaf of relative differentials `Ω_{X/Y}` of the homomorphism of
@@ -67,3 +69,4 @@ noncomputable def naiveCotangentComplexHomologyZeroIso :
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

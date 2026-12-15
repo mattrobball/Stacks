@@ -57,11 +57,13 @@ pieces are independent, matching `SheafOfModules.DifferentialGradedAlgebra` and
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe t a m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -227,3 +229,4 @@ end HomotopyCategory
 end DifferentialGradedModule
 
 end SheafOfModules
+end Stacks

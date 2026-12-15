@@ -33,7 +33,8 @@ normality of `T` suffices; for the third one the colon is killed in `B` by the F
   Ann. of Math. 135 (1992), 53–89.
 -/
 
-open IsLocalRing RingTheory.Sequence
+namespace Stacks
+open _root_.IsLocalRing _root_.RingTheory.Sequence
 
 universe u
 
@@ -144,7 +145,7 @@ theorem isWeaklyRegular_of_ringKrullDim_le_three (p : ℕ) [Fact p.Prime] [CharP
     have hx := (map_ne_zero_iff _ hB.injective).mpr
       (IsRegularLocalRing.ne_zero_of_ofList_eq hxs hlen)
     simpa [hx] using hm
-  rw [isWeaklyRegular_iff_forall_mem_ofList]
+  rw [RingTheory.Sequence.isWeaklyRegular_iff_forall_mem_ofList]
   match xs, hxs, hlen, hlen3 with
   | [], _, _, _ =>
     intro i hi
@@ -170,3 +171,4 @@ theorem isWeaklyRegular_of_ringKrullDim_le_three (p : ℕ) [Fact p.Prime] [CharP
     | _ + 3, _, _, _, hi, h => simp at hi h; omega
 
 end IsAbsoluteIntegralClosure
+end Stacks

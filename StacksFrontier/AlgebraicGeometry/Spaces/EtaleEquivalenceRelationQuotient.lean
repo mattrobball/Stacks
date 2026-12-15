@@ -71,17 +71,19 @@ generality: the relation scheme of an étale equivalence relation is an object o
 * [Stacks Project, Tag 0265](https://stacks.math.columbia.edu/tag/0265)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Groupoids
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
   {R U : BigFppfOver B S hS} (s t : R ⟶ U)
   [IsEtaleEquivalenceRelation (relation B S hS s t)]
@@ -98,7 +100,7 @@ The underlying scheme of `U` is arbitrary. This is
 hypothesis is undischarged. -/
 theorem isAlgebraicSpace_quotientSheaf_relation_of_diagDescent
     (hdesc : IsEffectiveDescentAlongCoveringSieve B S hS
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType)) :
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType)) :
     IsAlgebraicSpace B S hS
       (quotientSheaf (BigFppfOver.topology B S hS)
         (Over.post B.inclusion) (relation B S hS s t)).obj :=
@@ -118,7 +120,7 @@ quotient being an algebraic space. It does **not** carry `@[stacks 02WW]`: the d
 hypothesis is undischarged. -/
 def quotientPresentation_of_diagDescent
     (hdesc : IsEffectiveDescentAlongCoveringSieve B S hS
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType)) :
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType)) :
     Presentation B S hS
       (quotientSheaf (BigFppfOver.topology B S hS)
         (Over.post B.inclusion) (relation B S hS s t)).obj
@@ -141,12 +143,12 @@ variable (H : ∀ ⦃X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (f : X ⟶ Y
   Presheaf.IsSheaf (BigFppfOver.topology B S hS) X →
   Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y →
   ∀ ⦃a : BigFppfOver B S hS⦄ (h : yoneda.obj a ⟶ Y) (T : Sieve a),
-    IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
     T ∈ BigFppfOver.topology B S hS a →
     (∀ ⦃b : BigFppfOver B S hS⦄ (q : b ⟶ a), T q →
-      ((MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType).inverseImage
+      ((MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType).inverseImage
         (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f (yoneda.map q ≫ h))) →
-    ((MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType).inverseImage
+    ((MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType).inverseImage
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f h))
 
 include H in
@@ -188,3 +190,4 @@ end AffineBase
 end AlgebraicGeometry.Space
 
 end
+end Stacks

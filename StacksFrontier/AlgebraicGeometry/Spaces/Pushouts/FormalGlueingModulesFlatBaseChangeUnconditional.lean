@@ -88,11 +88,13 @@ than through instance search.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory
 
 namespace ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C : Type*} [Category* C] {C' : Type*} [Category* C'] (P : ObjectProperty C)
   (Q : ObjectProperty C')
@@ -106,12 +108,13 @@ def mapFullSubcategory (F : C ⥤ C') (h : ∀ X, P X → Q (F.obj X)) :
 /-- The restriction of `F` to the full subcategories, followed by the inclusion, is the inclusion
 followed by `F`. -/
 def mapFullSubcategoryCompιIso (F : C ⥤ C') (h : ∀ X, P X → Q (F.obj X)) :
-    P.mapFullSubcategory Q F h ⋙ Q.ι ≅ P.ι ⋙ F :=
+    (ObjectProperty.mapFullSubcategory P Q F h) ⋙ Q.ι ≅ P.ι ⋙ F :=
   Q.liftCompιIso _ _
 
 end ObjectProperty
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {A : Type*} [Category* A] {B : Type*} [Category* B] {T : Type*} [Category* T]
   {E : Type*} [Category* E] {E' : Type*} [Category* E']
@@ -120,7 +123,7 @@ variable {A : Type*} [Category* A] {B : Type*} [Category* B] {T : Type*} [Catego
 shape. -/
 def compToCommaIso {L : A ⥤ T} {R : B ⥤ T} (H : E' ⥤ E) (F : E ⥤ A) (G : E ⥤ B)
     (α : F ⋙ L ≅ G ⋙ R) :
-    H ⋙ toComma F G α.hom ≅ toComma (H ⋙ F) (H ⋙ G) (isoWhiskerLeft H α).hom :=
+    H ⋙ toComma F G α.hom ≅ toComma (H ⋙ F) (H ⋙ G) (Functor.isoWhiskerLeft H α).hom :=
   Iso.refl _
 
 variable {A' : Type*} [Category* A'] {B' : Type*} [Category* B'] {T' : Type*} [Category* T']
@@ -288,8 +291,9 @@ end CategoryTheory
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Square
 
@@ -301,7 +305,7 @@ the comparison along the other, through any presentation of the common diagonal.
 theorem modulePullbackSquareComparison_eq {k : X' ⟶ Y} (h₁ : g' ≫ f = k) (h₂ : f' ≫ g = k) :
     modulePullbackSquareComparison f g f' g' comm =
       (modulePullbackTriangle B S hS h₁).symm ≪≫ modulePullbackTriangle B S hS h₂ :=
-  squareComparison_eq (fun {_ _} m => modulePullback B S hS m)
+  CategoryTheory.squareComparison_eq (fun {_ _} m => modulePullback B S hS m)
     (fun a b => modulePullbackCompIso B S hS a b) f g f' g' comm h₁ h₂
 
 end Square
@@ -318,8 +322,8 @@ theorem cube_wD (D : FormalGlueingSituation B S hS) :
 `QCoh(𝒪_X) ≌ QCoh(Y → X, Z)` with quasi-inverse the functor of Stacks 0AEX. -/
 def glueingEquivalence (D : FormalGlueingSituation B S hS) :
     QuasicoherentSheaves.{u, u} B S hS D.spaceX.obj D.spaceX.property ≌ D.moduleGlueingData :=
-  D.glueingAdjunction.toEquivalenceOfIsIso D.isIso_glueingAdjunction_unit_counit.1
-    D.isIso_glueingAdjunction_unit_counit.2
+  (CategoryTheory.Adjunction.toEquivalenceOfIsIso D.glueingAdjunction D.isIso_glueingAdjunction_unit_counit.1
+    D.isIso_glueingAdjunction_unit_counit.2)
 
 namespace FlatBaseChange
 
@@ -367,7 +371,7 @@ theorem cube_r₁ : D'.openImmersionOver ≫ c.gY ≫ D.ambientMorphism =
 formal glueing: the associativity coherence of Stacks 03LU and the factorization of the
 comparisons of the six faces through their diagonals. -/
 theorem cubeComparisonHyp :
-    CubeComparisonHyp c.openImmersionComparison c.ambientMorphismComparison
+    CategoryTheory.CubeComparisonHyp c.openImmersionComparison c.ambientMorphismComparison
     c.openImmersionOverComparison c.overlapRestrictionComparison D.overlapPullbackComparison
     D'.overlapPullbackComparison
     (modulePullbackTriangle B S hS (rfl : c.gU ≫ D.openImmersion = _))
@@ -412,7 +416,7 @@ for the inverse images of Stacks 03LU and the associativity coherence of their c
 def glueingDiagramPullbackIso :
     D.glueingDiagram ⋙ c.pullbackGlueingComma ≅
       modulePullback B S hS c.g ⋙ D'.glueingDiagram :=
-  cubeToCommaIso c.openImmersionComparison c.ambientMorphismComparison
+  CategoryTheory.cubeToCommaIso c.openImmersionComparison c.ambientMorphismComparison
     c.openImmersionOverComparison c.overlapRestrictionComparison D.overlapPullbackComparison
     D'.overlapPullbackComparison
     (modulePullbackTriangle B S hS (rfl : c.gU ≫ D.openImmersion = _))
@@ -438,7 +442,7 @@ quasi-coherent `𝒪_X`-modules and with values in the ambient comma category. -
 def quasicoherentGlueingDiagramPullbackIso :
     D.quasicoherentGlueingDiagram ⋙ c.pullbackGlueingComma ≅
       quasicoherentPullbackFunctor B S hS c.g ⋙ D'.quasicoherentGlueingDiagram :=
-  Functor.isoWhiskerRight (Functor.compToCommaIso D.ambientInclusion _ _
+  Functor.isoWhiskerRight (CategoryTheory.Functor.compToCommaIso D.ambientInclusion _ _
       D.overlapPullbackComparison).symm c.pullbackGlueingComma ≪≫
     Functor.associator D.ambientInclusion D.glueingDiagram c.pullbackGlueingComma ≪≫
     Functor.isoWhiskerLeft D.ambientInclusion c.glueingDiagramPullbackIso ≪≫
@@ -451,14 +455,14 @@ def quasicoherentGlueingDiagramPullbackIso :
     Functor.associator (quasicoherentPullbackFunctor B S hS c.g) D'.ambientInclusion
       D'.glueingDiagram ≪≫
     Functor.isoWhiskerLeft (quasicoherentPullbackFunctor B S hS c.g)
-      (Functor.compToCommaIso D'.ambientInclusion _ _ D'.overlapPullbackComparison)
+      (CategoryTheory.Functor.compToCommaIso D'.ambientInclusion _ _ D'.overlapPullbackComparison)
 
 /-- **The pullback `QCoh(Y → X, Z) ⥤ QCoh(Y' → X', Z')` of Stacks 0AEZ**: a glueing triple
 `(H, G, φ)` goes to `((g_U)^*H, (g_Y)^*G, ψ)`, where `ψ` is `(g_V)^*φ` read through the comparisons
 of Stacks 03LU over the two faces of the cube meeting the overlap.  The two components are again
 quasi-coherent by Stacks 03GA, which holds for every morphism of algebraic spaces. -/
 def glueingDataPullback : D.moduleGlueingData ⥤ D'.moduleGlueingData :=
-  ObjectProperty.mapFullSubcategory _ _ c.pullbackGlueingComma fun t ht =>
+  CategoryTheory.ObjectProperty.mapFullSubcategory _ _ c.pullbackGlueingComma fun t ht =>
     ⟨c.isIso_pullbackGlueingComma_obj_hom t ht.1,
       isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS c.gU t.left ht.2.1,
       isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS c.gY t.right
@@ -476,7 +480,7 @@ def glueingModulesFunctorPullbackIso :
   ((ObjectProperty.fullyFaithfulι _).whiskeringRight _).preimageIso
     (Functor.associator D.glueingModulesFunctor c.glueingDataPullback (ObjectProperty.ι _) ≪≫
       Functor.isoWhiskerLeft D.glueingModulesFunctor
-        (ObjectProperty.mapFullSubcategoryCompιIso _ _ _ _) ≪≫
+        (CategoryTheory.ObjectProperty.mapFullSubcategoryCompιIso _ _ _ _) ≪≫
       (Functor.associator D.glueingModulesFunctor (ObjectProperty.ι _)
         c.pullbackGlueingComma).symm ≪≫
       Functor.isoWhiskerRight (ObjectProperty.liftCompιIso _ _ _) c.pullbackGlueingComma ≪≫
@@ -533,3 +537,4 @@ def glueingKernelFunctorBaseChangeIso :
 end FormalGlueingSituation
 
 end AlgebraicGeometry.Space
+end Stacks

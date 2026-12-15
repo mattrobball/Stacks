@@ -81,8 +81,8 @@ so nothing in this file covers a tag.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor StacksDraft.DerivedHom
-open CochainComplex.DerivedExtensionScalars
+open CategoryTheory CategoryTheory.Functor _root_.Stacks.StacksDraft.DerivedHom
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
 
 namespace Stacks.CategoryTheory.BaseChange
 
@@ -130,11 +130,11 @@ universe uR uA uRp v
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
-attribute [local instance] extendScalarsAdditiveOfRingHom
+attribute [local instance] Stacks.Dualizing.extendScalarsAdditiveOfRingHom
 
 variable {R : Type uR} {A : Type uA} {R' : Type uRp} [CommRing R] [CommRing A] [CommRing R']
   [Algebra R A] [Algebra R R']
-  (hTor : RingTheory.TorIndependence.TorIndependent R A R')
+  (hTor : Stacks.RingTheory.TorIndependence.TorIndependent R A R')
   (baseChangeR :
     DerivedCategory (ModuleCat.{max v uR uA uRp} R) ⥤
       DerivedCategory (ModuleCat.{max v uR uA uRp} R'))
@@ -183,18 +183,18 @@ comparison along `R → R' → A ⊗_R R'`.
 This is the form that needs no invertibility: `Dualizing.derivedBaseChangeSquareIso_hom_app_q_obj`
 has to invert the right-hand composite comparison at `P`, which only a K-flatness hypothesis on
 `P` gives, whereas this holds at every `P`. -/
-theorem derivedBaseChangeSquareIso_inv_app_comp_comparison
+theorem _root_.Stacks.Dualizing.derivedBaseChangeSquareIso_inv_app_comp_comparison
     (P : CochainComplex (ModuleCat.{max v uR uA uRp} R) ℤ) :
-    (derivedBaseChangeSquareIso Ff alphaf baseChangeA comparisonA baseChangeR comparisonR
+    (Stacks.Dualizing.derivedBaseChangeSquareIso Ff alphaf baseChangeA comparisonA baseChangeR comparisonR
             Fi alphai).inv.app (DerivedCategory.Q.obj P) ≫
-        (StacksDraft.DerivedExtensionScalarsModelComp.compComparisonOfEq.{uR, uA,
+        (Stacks.StacksDraft.DerivedExtensionScalarsModelComp.compComparisonOfEq.{uR, uA,
           max uA uRp, max v uRp, max v uR uA uRp + 1, max v uR uA uRp + 1,
           max v uR uA uRp + 1}
           (algebraMap R A) (algebraMap A (TensorProduct R A R'))
           Ff alphaf baseChangeA comparisonA
           (algebraMap R (TensorProduct R A R'))
-          algebraMap_tensorProduct_comp_left).app P =
-      (StacksDraft.DerivedExtensionScalarsModelComp.compComparisonOfEq.{uR, uRp,
+          Stacks.Dualizing.algebraMap_tensorProduct_comp_left).app P =
+      (Stacks.StacksDraft.DerivedExtensionScalarsModelComp.compComparisonOfEq.{uR, uRp,
         max uA uRp, max v uA, max v uR uA uRp + 1, max v uR uA uRp + 1,
         max v uR uA uRp + 1}
         (algebraMap R R')
@@ -202,8 +202,8 @@ theorem derivedBaseChangeSquareIso_inv_app_comp_comparison
           R' →ₐ[R] TensorProduct R A R').toRingHom
         baseChangeR comparisonR Fi alphai
         (algebraMap R (TensorProduct R A R'))
-        algebraMap_tensorProduct_comp_right).app P := by
-  rw [← derivedBaseChangeSquareIso_hom_app_comp_comparison Ff alphaf baseChangeA comparisonA
+        Stacks.Dualizing.algebraMap_tensorProduct_comp_right).app P := by
+  rw [← Stacks.Dualizing.derivedBaseChangeSquareIso_hom_app_comp_comparison Ff alphaf baseChangeA comparisonA
       baseChangeR comparisonR Fi alphai P, ← Category.assoc,
     Iso.inv_hom_id_app, Category.id_comp]
 
@@ -225,9 +225,9 @@ is known, to the class of the complex `(A ⊗_R K)|_R`, and the counit has becom
 Nothing is assumed about `K`: this is
 `Stacks.CategoryTheory.BaseChange.squareInv_comp_map_counit_comp_map` with the counit formula
 `CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsAdjunction_counit_app_eq`. -/
-theorem squareIso_inv_counit_conjugate_app_q_obj
+theorem _root_.Stacks.Dualizing.squareIso_inv_counit_conjugate_app_q_obj
     (K : CochainComplex (ModuleCat.{max v uR uA uRp} R) ℤ) :
-    (derivedBaseChangeSquareIso Ff alphaf baseChangeA comparisonA baseChangeR comparisonR
+    (Stacks.Dualizing.derivedBaseChangeSquareIso Ff alphaf baseChangeA comparisonA baseChangeR comparisonR
             Fi alphai).inv.app
           ((ModuleCat.restrictScalars.{max v uR uA uRp}
             (algebraMap R A)).mapDerivedCategory.obj (Ff.obj (DerivedCategory.Q.obj K))) ≫
@@ -241,7 +241,7 @@ theorem squareIso_inv_counit_conjugate_app_q_obj
                   (algebraMap R A)).mapDerivedCategoryFactors.hom.app
                 (((ModuleCat.extendScalars.{uR, uA, max v uR uA uRp}
                   (algebraMap R A)).mapHomologicalComplex (ComplexShape.up ℤ)).obj K))) ≫
-        (derivedBaseChangeSquareIso Ff alphaf baseChangeA comparisonA baseChangeR comparisonR
+        (Stacks.Dualizing.derivedBaseChangeSquareIso Ff alphaf baseChangeA comparisonA baseChangeR comparisonR
               Fi alphai).inv.app
             (DerivedCategory.Q.obj
               (((ModuleCat.restrictScalars.{max v uR uA uRp}
@@ -255,14 +255,14 @@ theorem squareIso_inv_counit_conjugate_app_q_obj
                   (((ModuleCat.extendScalars.{uR, uA, max v uR uA uRp}
                     (algebraMap R A)).mapHomologicalComplex (ComplexShape.up ℤ)).obj K)) ≫
               DerivedCategory.Q.map
-                (((ModuleCat.extendRestrictScalarsAdj.{max v uR uRp, uR, uA}
-                    (algebraMap R A)).mapHomologicalComplex
-                  (ComplexShape.up ℤ)).counit.app
+                (((Stacks.CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max v uR uRp, uR, uA}
+                    (algebraMap R A))
+                  (ComplexShape.up ℤ))).counit.app
                   (((ModuleCat.extendScalars.{uR, uA, max v uR uA uRp}
                     (algebraMap R A)).mapHomologicalComplex (ComplexShape.up ℤ)).obj K))) := by
   have key := Stacks.CategoryTheory.BaseChange.squareInv_comp_map_counit_comp_map
     (derivedExtensionScalarsAdjunction.{uR, uA, max v uRp} (algebraMap R A) Ff alphaf)
-    (derivedBaseChangeSquareIso Ff alphaf baseChangeA comparisonA baseChangeR comparisonR
+    (Stacks.Dualizing.derivedBaseChangeSquareIso Ff alphaf baseChangeA comparisonA baseChangeR comparisonR
       Fi alphai)
     (DerivedCategory.Q.obj K) (alphaf.app K)
     ((ModuleCat.restrictScalars.{max v uR uA uRp}
@@ -293,9 +293,9 @@ Everything to the right of `Fi (baseChangeR u)` is now either the square isomorp
 of `(A ⊗_R K)|_R` — where
 `Dualizing.derivedBaseChangeSquareIso_inv_app_comp_comparison` pins it against the composite
 comparison, with no invertibility — or chain-level data.  Still no hypothesis on `K`. -/
-theorem squareIso_inv_counit_conjugate_comp_comparisonA_app_q_obj
+theorem _root_.Stacks.Dualizing.squareIso_inv_counit_conjugate_comp_comparisonA_app_q_obj
     (K : CochainComplex (ModuleCat.{max v uR uA uRp} R) ℤ) :
-    (derivedBaseChangeSquareIso Ff alphaf baseChangeA comparisonA baseChangeR comparisonR
+    (Stacks.Dualizing.derivedBaseChangeSquareIso Ff alphaf baseChangeA comparisonA baseChangeR comparisonR
             Fi alphai).inv.app
           ((ModuleCat.restrictScalars.{max v uR uA uRp}
             (algebraMap R A)).mapDerivedCategory.obj (Ff.obj (DerivedCategory.Q.obj K))) ≫
@@ -312,7 +312,7 @@ theorem squareIso_inv_counit_conjugate_comp_comparisonA_app_q_obj
                   (algebraMap R A)).mapDerivedCategoryFactors.hom.app
                 (((ModuleCat.extendScalars.{uR, uA, max v uR uA uRp}
                   (algebraMap R A)).mapHomologicalComplex (ComplexShape.up ℤ)).obj K))) ≫
-        (derivedBaseChangeSquareIso Ff alphaf baseChangeA comparisonA baseChangeR comparisonR
+        (Stacks.Dualizing.derivedBaseChangeSquareIso Ff alphaf baseChangeA comparisonA baseChangeR comparisonR
                 Fi alphai).inv.app
               (DerivedCategory.Q.obj
                 (((ModuleCat.restrictScalars.{max v uR uA uRp}
@@ -336,15 +336,15 @@ theorem squareIso_inv_counit_conjugate_comp_comparisonA_app_q_obj
             (((ModuleCat.extendScalars.{uA, max uA uRp, max v uR uA uRp}
                   (algebraMap A (TensorProduct R A R'))).mapHomologicalComplex
                 (ComplexShape.up ℤ)).map
-              (((ModuleCat.extendRestrictScalarsAdj.{max v uR uRp, uR, uA}
-                  (algebraMap R A)).mapHomologicalComplex (ComplexShape.up ℤ)).counit.app
+              (((Stacks.CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max v uR uRp, uR, uA}
+                  (algebraMap R A)) (ComplexShape.up ℤ))).counit.app
                 (((ModuleCat.extendScalars.{uR, uA, max v uR uA uRp}
                   (algebraMap R A)).mapHomologicalComplex (ComplexShape.up ℤ)).obj K))) := by
-  have key := squareIso_inv_counit_conjugate_app_q_obj baseChangeR comparisonR baseChangeA
+  have key := Stacks.Dualizing.squareIso_inv_counit_conjugate_app_q_obj baseChangeR comparisonR baseChangeA
     comparisonA Ff alphaf Fi alphai K
   have hnat := comparisonA.naturality
-    (((ModuleCat.extendRestrictScalarsAdj.{max v uR uRp, uR, uA}
-        (algebraMap R A)).mapHomologicalComplex (ComplexShape.up ℤ)).counit.app
+    (((Stacks.CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max v uR uRp, uR, uA}
+        (algebraMap R A)) (ComplexShape.up ℤ))).counit.app
       (((ModuleCat.extendScalars.{uR, uA, max v uR uA uRp}
         (algebraMap R A)).mapHomologicalComplex (ComplexShape.up ℤ)).obj K))
   dsimp only [Functor.comp_map, Functor.comp_obj, Functor.id_obj] at hnat
@@ -355,47 +355,47 @@ theorem squareIso_inv_counit_conjugate_comp_comparisonA_app_q_obj
 /-- The degreewise composition isomorphism of the top-and-right edge `R → A → A ⊗_R R'`,
 retargeted along `Dualizing.algebraMap_tensorProduct_comp_left`: the tail of the composite
 comparison `StacksDraft.DerivedExtensionScalarsModelComp.compComparisonOfEq` of that edge. -/
-def compTailLeft :
+def _root_.Stacks.Dualizing.compTailLeft :
     (ModuleCat.extendScalars.{uR, uA, max v uR uA uRp} (algebraMap R A)).mapHomologicalComplex
           (ComplexShape.up ℤ) ⋙
         extensionOfScalarsComplexGeneral.{uA, max v uR uRp, max uA uRp,
           max v uR uA uRp + 1} (algebraMap A (TensorProduct R A R')) ≅
       extensionOfScalarsComplexGeneral.{uR, max v uA uRp, max uA uRp,
         max v uR uA uRp + 1} (algebraMap R (TensorProduct R A R')) :=
-  StacksDraft.DerivedExtensionScalarsModelComp.extensionOfScalarsComplexCompIso.{uR, uA,
+  Stacks.StacksDraft.DerivedExtensionScalarsModelComp.extensionOfScalarsComplexCompIso.{uR, uA,
       max uA uRp, max v uRp, max v uR uA uRp + 1}
       (algebraMap R A) (algebraMap A (TensorProduct R A R')) ≪≫
     eqToIso (congrArg (fun φ => extensionOfScalarsComplexGeneral.{uR, max v uA uRp, max uA uRp,
-      max v uR uA uRp + 1} φ) algebraMap_tensorProduct_comp_left)
+      max v uR uA uRp + 1} φ) Stacks.Dualizing.algebraMap_tensorProduct_comp_left)
 
 omit hf hA in
 /-- The composite comparison along `R → A → A ⊗_R R'`, factored: the model comparison of `R → A`,
 the model comparison of `A → A ⊗_R R'` at the degreewise extension, and the tail
 `Dualizing.compTailLeft`. -/
-private theorem compComparisonOfEq_left_app
+private theorem _root_.Stacks.Dualizing.compComparisonOfEq_left_app
     (X : CochainComplex (ModuleCat.{max v uR uA uRp} R) ℤ) :
-    (StacksDraft.DerivedExtensionScalarsModelComp.compComparisonOfEq.{uR, uA,
+    (Stacks.StacksDraft.DerivedExtensionScalarsModelComp.compComparisonOfEq.{uR, uA,
         max uA uRp, max v uRp, max v uR uA uRp + 1, max v uR uA uRp + 1,
         max v uR uA uRp + 1}
         (algebraMap R A) (algebraMap A (TensorProduct R A R'))
         Ff alphaf baseChangeA comparisonA
         (algebraMap R (TensorProduct R A R'))
-        algebraMap_tensorProduct_comp_left).app X =
+        Stacks.Dualizing.algebraMap_tensorProduct_comp_left).app X =
       baseChangeA.map (alphaf.app X) ≫
         comparisonA.app
             (((ModuleCat.extendScalars.{uR, uA, max v uR uA uRp}
               (algebraMap R A)).mapHomologicalComplex (ComplexShape.up ℤ)).obj X) ≫
-          (compTailLeft.{uR, uA, uRp, v} (R := R) (A := A) (R' := R')).hom.app X := by
-  dsimp only [StacksDraft.DerivedExtensionScalarsModelComp.compComparisonOfEq,
-    NatTrans.comp_app, compTailLeft, Iso.trans_hom, eqToIso.hom]
-  rw [StacksDraft.DerivedExtensionScalarsModelComp.compComparison_app.{uR, uA,
+          (Stacks.Dualizing.compTailLeft.{uR, uA, uRp, v} (R := R) (A := A) (R' := R')).hom.app X := by
+  dsimp only [Stacks.StacksDraft.DerivedExtensionScalarsModelComp.compComparisonOfEq,
+    NatTrans.comp_app, Stacks.Dualizing.compTailLeft, Iso.trans_hom, eqToIso.hom]
+  rw [Stacks.StacksDraft.DerivedExtensionScalarsModelComp.compComparison_app.{uR, uA,
     max uA uRp, max v uRp, max v uR uA uRp + 1, max v uR uA uRp + 1, max v uR uA uRp + 1}
     (algebraMap R A) (algebraMap A (TensorProduct R A R')) Ff alphaf baseChangeA comparisonA X]
   exact (Category.assoc _ _ _).trans
     (congrArg (fun z => baseChangeA.map (alphaf.app X) ≫ z) (Category.assoc _ _ _))
 
 /-- Reassociate a composite whose left factor is a right-nested composite of four morphisms. -/
-private theorem assoc_four {C : Type*} [Category C] {W X Y Z V T : C} (a : W ⟶ X) (b : X ⟶ Y)
+private theorem _root_.Stacks.Dualizing.assoc_four {C : Type*} [Category C] {W X Y Z V T : C} (a : W ⟶ X) (b : X ⟶ Y)
     (c : Y ⟶ Z) (d : Z ⟶ V) (e : V ⟶ T) : (a ≫ b ≫ c ≫ d) ≫ e = a ≫ b ≫ c ≫ d ≫ e := by
   simp only [Category.assoc]
 
@@ -418,18 +418,18 @@ characterizing equation at `(A ⊗_R K)|_R` in the direction
 This is what `Dualizing.derivedBaseChangeSquareIso_hom_app_q_obj` could not deliver there: that
 lemma has to *invert* the composite comparison at `(A ⊗_R K)|_R`, and `(A ⊗_R K)|_R` is not
 K-flat over `R` unless `A` is flat over `R`. -/
-theorem squareIso_counit_conjugate_comp_comparison_app_q_obj
+theorem _root_.Stacks.Dualizing.squareIso_counit_conjugate_comp_comparison_app_q_obj
     (K : CochainComplex (ModuleCat.{max v uR uA uRp} R) ℤ) :
-    ((derivedBaseChangeSquareIso Ff alphaf baseChangeA comparisonA baseChangeR comparisonR
+    ((Stacks.Dualizing.derivedBaseChangeSquareIso Ff alphaf baseChangeA comparisonA baseChangeR comparisonR
               Fi alphai).inv.app
             ((ModuleCat.restrictScalars.{max v uR uA uRp}
               (algebraMap R A)).mapDerivedCategory.obj (Ff.obj (DerivedCategory.Q.obj K))) ≫
           baseChangeA.map
               ((derivedExtensionScalarsAdjunction.{uR, uA, max v uRp} (algebraMap R A) Ff
                 alphaf).counit.app (Ff.obj (DerivedCategory.Q.obj K))) ≫
-            (derivedBaseChangeSquareIso Ff alphaf baseChangeA comparisonA baseChangeR comparisonR
+            (Stacks.Dualizing.derivedBaseChangeSquareIso Ff alphaf baseChangeA comparisonA baseChangeR comparisonR
               Fi alphai).hom.app (DerivedCategory.Q.obj K)) ≫
-        (StacksDraft.DerivedExtensionScalarsModelComp.compComparisonOfEq.{uR, uRp,
+        (Stacks.StacksDraft.DerivedExtensionScalarsModelComp.compComparisonOfEq.{uR, uRp,
           max uA uRp, max v uA, max v uR uA uRp + 1, max v uR uA uRp + 1,
           max v uR uA uRp + 1}
           (algebraMap R R')
@@ -437,7 +437,7 @@ theorem squareIso_counit_conjugate_comp_comparison_app_q_obj
             R' →ₐ[R] TensorProduct R A R').toRingHom
           baseChangeR comparisonR Fi alphai
           (algebraMap R (TensorProduct R A R'))
-          algebraMap_tensorProduct_comp_right).app K =
+          Stacks.Dualizing.algebraMap_tensorProduct_comp_right).app K =
       Fi.map (baseChangeR.map
             ((ModuleCat.restrictScalars.{max v uR uA uRp}
                   (algebraMap R A)).mapDerivedCategory.map (alphaf.app K) ≫
@@ -445,7 +445,7 @@ theorem squareIso_counit_conjugate_comp_comparison_app_q_obj
                   (algebraMap R A)).mapDerivedCategoryFactors.hom.app
                 (((ModuleCat.extendScalars.{uR, uA, max v uR uA uRp}
                   (algebraMap R A)).mapHomologicalComplex (ComplexShape.up ℤ)).obj K))) ≫
-        (StacksDraft.DerivedExtensionScalarsModelComp.compComparisonOfEq.{uR, uRp,
+        (Stacks.StacksDraft.DerivedExtensionScalarsModelComp.compComparisonOfEq.{uR, uRp,
               max uA uRp, max v uA, max v uR uA uRp + 1, max v uR uA uRp + 1,
               max v uR uA uRp + 1}
               (algebraMap R R')
@@ -453,12 +453,12 @@ theorem squareIso_counit_conjugate_comp_comparison_app_q_obj
                 R' →ₐ[R] TensorProduct R A R').toRingHom
               baseChangeR comparisonR Fi alphai
               (algebraMap R (TensorProduct R A R'))
-              algebraMap_tensorProduct_comp_right).app
+              Stacks.Dualizing.algebraMap_tensorProduct_comp_right).app
             (((ModuleCat.restrictScalars.{max v uR uA uRp}
                 (algebraMap R A)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
               (((ModuleCat.extendScalars.{uR, uA, max v uR uA uRp}
                 (algebraMap R A)).mapHomologicalComplex (ComplexShape.up ℤ)).obj K)) ≫
-          (compTailLeft.{uR, uA, uRp, v} (R := R) (A := A) (R' := R')).inv.app
+          (Stacks.Dualizing.compTailLeft.{uR, uA, uRp, v} (R := R) (A := A) (R' := R')).inv.app
               (((ModuleCat.restrictScalars.{max v uR uA uRp}
                   (algebraMap R A)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
                 (((ModuleCat.extendScalars.{uR, uA, max v uR uA uRp}
@@ -467,27 +467,27 @@ theorem squareIso_counit_conjugate_comp_comparison_app_q_obj
                 (((ModuleCat.extendScalars.{uA, max uA uRp, max v uR uA uRp}
                       (algebraMap A (TensorProduct R A R'))).mapHomologicalComplex
                     (ComplexShape.up ℤ)).map
-                  (((ModuleCat.extendRestrictScalarsAdj.{max v uR uRp, uR, uA}
-                      (algebraMap R A)).mapHomologicalComplex (ComplexShape.up ℤ)).counit.app
+                  (((Stacks.CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max v uR uRp, uR, uA}
+                      (algebraMap R A)) (ComplexShape.up ℤ))).counit.app
                     (((ModuleCat.extendScalars.{uR, uA, max v uR uA uRp}
                       (algebraMap R A)).mapHomologicalComplex (ComplexShape.up ℤ)).obj K))) ≫
-              (compTailLeft.{uR, uA, uRp, v} (R := R) (A := A) (R' := R')).hom.app K := by
-  have h3 := squareIso_inv_counit_conjugate_comp_comparisonA_app_q_obj baseChangeR comparisonR
+              (Stacks.Dualizing.compTailLeft.{uR, uA, uRp, v} (R := R) (A := A) (R' := R')).hom.app K := by
+  have h3 := Stacks.Dualizing.squareIso_inv_counit_conjugate_comp_comparisonA_app_q_obj baseChangeR comparisonR
     baseChangeA comparisonA Ff alphaf Fi alphai K
-  have hhom := derivedBaseChangeSquareIso_hom_app_comp_comparison Ff alphaf baseChangeA
+  have hhom := Stacks.Dualizing.derivedBaseChangeSquareIso_hom_app_comp_comparison Ff alphaf baseChangeA
     comparisonA baseChangeR comparisonR Fi alphai K
-  have hinv := derivedBaseChangeSquareIso_inv_app_comp_comparison baseChangeR comparisonR
+  have hinv := Stacks.Dualizing.derivedBaseChangeSquareIso_inv_app_comp_comparison baseChangeR comparisonR
     baseChangeA comparisonA Ff alphaf Fi alphai
     (((ModuleCat.restrictScalars.{max v uR uA uRp}
         (algebraMap R A)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
       (((ModuleCat.extendScalars.{uR, uA, max v uR uA uRp}
         (algebraMap R A)).mapHomologicalComplex (ComplexShape.up ℤ)).obj K))
-  rw [compComparisonOfEq_left_app baseChangeA comparisonA Ff alphaf
+  rw [Stacks.Dualizing.compComparisonOfEq_left_app baseChangeA comparisonA Ff alphaf
     (((ModuleCat.restrictScalars.{max v uR uA uRp}
         (algebraMap R A)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
       (((ModuleCat.extendScalars.{uR, uA, max v uR uA uRp}
         (algebraMap R A)).mapHomologicalComplex (ComplexShape.up ℤ)).obj K))] at hinv
-  have hx : (StacksDraft.DerivedExtensionScalarsModelComp.compComparisonOfEq.{uR, uRp,
+  have hx : (Stacks.StacksDraft.DerivedExtensionScalarsModelComp.compComparisonOfEq.{uR, uRp,
         max uA uRp, max v uA, max v uR uA uRp + 1, max v uR uA uRp + 1,
         max v uR uA uRp + 1}
         (algebraMap R R')
@@ -495,17 +495,17 @@ theorem squareIso_counit_conjugate_comp_comparison_app_q_obj
           R' →ₐ[R] TensorProduct R A R').toRingHom
         baseChangeR comparisonR Fi alphai
         (algebraMap R (TensorProduct R A R'))
-        algebraMap_tensorProduct_comp_right).app
+        Stacks.Dualizing.algebraMap_tensorProduct_comp_right).app
           (((ModuleCat.restrictScalars.{max v uR uA uRp}
               (algebraMap R A)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
             (((ModuleCat.extendScalars.{uR, uA, max v uR uA uRp}
               (algebraMap R A)).mapHomologicalComplex (ComplexShape.up ℤ)).obj K)) ≫
-        (compTailLeft.{uR, uA, uRp, v} (R := R) (A := A) (R' := R')).inv.app
+        (Stacks.Dualizing.compTailLeft.{uR, uA, uRp, v} (R := R) (A := A) (R' := R')).inv.app
           (((ModuleCat.restrictScalars.{max v uR uA uRp}
               (algebraMap R A)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
             (((ModuleCat.extendScalars.{uR, uA, max v uR uA uRp}
               (algebraMap R A)).mapHomologicalComplex (ComplexShape.up ℤ)).obj K)) =
-      (derivedBaseChangeSquareIso Ff alphaf baseChangeA comparisonA baseChangeR comparisonR
+      (Stacks.Dualizing.derivedBaseChangeSquareIso Ff alphaf baseChangeA comparisonA baseChangeR comparisonR
             Fi alphai).inv.app
           (DerivedCategory.Q.obj
             (((ModuleCat.restrictScalars.{max v uR uA uRp}
@@ -526,22 +526,22 @@ theorem squareIso_counit_conjugate_comp_comparison_app_q_obj
                 (((ModuleCat.extendScalars.{uR, uA, max v uR uA uRp}
                   (algebraMap R A)).mapHomologicalComplex (ComplexShape.up ℤ)).obj K))) := by
     refine Eq.trans (congrArg (· ≫ _) hinv).symm ?_
-    refine Eq.trans (assoc_four _ _ _ _ _) ?_
+    refine Eq.trans (Stacks.Dualizing.assoc_four _ _ _ _ _) ?_
     refine congrArg (_ ≫ ·) (congrArg (_ ≫ ·) ?_)
     exact Eq.trans (congrArg (_ ≫ ·)
-      ((compTailLeft.{uR, uA, uRp, v} (R := R) (A := A) (R' := R')).hom_inv_id_app _))
+      ((Stacks.Dualizing.compTailLeft.{uR, uA, uRp, v} (R := R) (A := A) (R' := R')).hom_inv_id_app _))
       (Category.comp_id _)
   rw [baseChangeA.map_comp, Category.assoc] at h3
   refine Eq.trans (Category.assoc _ _ _) ?_
   refine Eq.trans (congrArg (_ ≫ ·) (Category.assoc _ _ _)) ?_
   refine Eq.trans (congrArg (_ ≫ ·) (congrArg (_ ≫ ·) hhom)) ?_
   refine Eq.trans (congrArg (_ ≫ ·) (congrArg (_ ≫ ·)
-    (compComparisonOfEq_left_app baseChangeA comparisonA Ff alphaf K))) ?_
-  refine Eq.trans (assoc_four _ _ _ _ _).symm ?_
+    (Stacks.Dualizing.compComparisonOfEq_left_app baseChangeA comparisonA Ff alphaf K))) ?_
+  refine Eq.trans (Stacks.Dualizing.assoc_four _ _ _ _ _).symm ?_
   refine Eq.trans (congrArg (· ≫ _) h3) ?_
   refine Eq.trans (Category.assoc _ _ _) ?_
   refine congrArg (_ ≫ ·) ?_
-  refine Eq.trans (assoc_four _ _ _ _ _) ?_
+  refine Eq.trans (Stacks.Dualizing.assoc_four _ _ _ _ _) ?_
   refine Eq.trans ?_ (Category.assoc _ _ _)
   refine Eq.trans ?_ (congrArg (· ≫ _) hx.symm)
   exact ((Category.assoc _ _ _).trans (congrArg (_ ≫ ·) (Category.assoc _ _ _))).symm

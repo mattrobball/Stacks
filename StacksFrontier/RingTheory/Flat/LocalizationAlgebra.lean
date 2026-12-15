@@ -29,6 +29,7 @@ flatness over `R`, and flatness of `M` over `R` can be read off from localizatio
 
 @[expose] public section
 
+namespace Stacks
 open Module TensorProduct
 
 variable {R : Type*} [CommRing R] {A : Type*} [CommRing A] [Algebra R A]
@@ -145,3 +146,4 @@ theorem flat_iff_forall_flat_localizedModule_atMaximal_comap
   refine ⟨fun _ m hm ↦ ?_, flat_of_flat_localizedModule_maximal M⟩
   have : m.IsPrime := hm.isPrime
   exact flat_localizedModule_atPrime_comap_of_flat M m
+end Stacks

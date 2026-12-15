@@ -40,7 +40,8 @@ The lemma needs `A ≠ 0`, that is `1 ≤ dim A`; the corrected statement is
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation.Artin
 
@@ -48,9 +49,9 @@ universe u u₁ v₁
 
 section Zero
 
-open AlgebraicGeometry MonoidalCategory
+open _root_.AlgebraicGeometry MonoidalCategory
 
-variable (k : Type u) [Field k] (C : BigFppfSite.{u})
+variable (k : Type u) [Field k] (C : AlgebraicGeometry.BigFppfSite.{u})
   (hk : C.Contains (Spec (CommRingCat.of k)))
 
 
@@ -76,14 +77,14 @@ public theorem tensorUnit_left_fieldAsAlgebraicSpace :
 /-- For the zero abelian variety `A = 0` over `k`, every system of objects of `[Spec(k)/A]` is
 effective in the sense of Tag 0CXT, over every base cocone: `[Spec(k)/0]` is the base itself. -/
 public theorem isEffectiveSystem_quotientStack_zero
-    (Q : Space.ActionGroupoidConstruction (fieldAsAlgebraicSpace k C hk)
+    (Q : AlgebraicGeometry.Space.ActionGroupoidConstruction (fieldAsAlgebraicSpace k C hk)
       (𝟙_ (Over (fieldAsAlgebraicSpace k C hk).obj))
       (𝟙_ (Over (fieldAsAlgebraicSpace k C hk).obj))
       (fieldAsAlgebraicSpace k C hk).property (fieldAsAlgebraicSpace k C hk).property)
-    {J : Type u₁} [Category.{v₁} J] (ξ : J ⥤ (Stack.quotientStack Q.groupoid).obj)
-    (c : Cocone (ξ ⋙ (Stack.quotientStack Q.groupoid).p)) :
-    IsEffectiveSystem (Stack.quotientStack Q.groupoid).p ξ c :=
-  Stack.isEffectiveSystem_quotientStack_trivialGroup
+    {J : Type u₁} [Category.{v₁} J] (ξ : J ⥤ (AlgebraicGeometry.Stack.quotientStack Q.groupoid).obj)
+    (c : Cocone (ξ ⋙ (AlgebraicGeometry.Stack.quotientStack Q.groupoid).p)) :
+    IsEffectiveSystem (AlgebraicGeometry.Stack.quotientStack Q.groupoid).p ξ c :=
+  AlgebraicGeometry.Stack.isEffectiveSystem_quotientStack_trivialGroup
     (subsingleton_fieldAsAlgebraicSpace_obj k C hk) (nonempty_fieldAsAlgebraicSpace_obj k C hk)
     _ _ Q ξ c
 
@@ -97,28 +98,28 @@ lemma needs the hypothesis `A ≠ 0`; see
 `Deformation.Artin.not_forall_exists_nonEffectiveSystem_quotientStack_zero` for the refutation of
 the statement as printed. -/
 public theorem not_exists_nonEffectiveSystem_quotientStack_zero
-    (Q : Space.ActionGroupoidConstruction (fieldAsAlgebraicSpace k C hk)
+    (Q : AlgebraicGeometry.Space.ActionGroupoidConstruction (fieldAsAlgebraicSpace k C hk)
       (𝟙_ (Over (fieldAsAlgebraicSpace k C hk).obj))
       (𝟙_ (Over (fieldAsAlgebraicSpace k C hk).obj))
       (fieldAsAlgebraicSpace k C hk).property (fieldAsAlgebraicSpace k C hk).property) :
     ¬ ∃ (R : ℕᵒᵖ ⥤ CommAlgCat.{u} k) (cS : Cone R)
-      (ξ : ℕ ⥤ (Stack.quotientStack Q.groupoid).obj)
-      (c : Cocone (ξ ⋙ (Stack.quotientStack Q.groupoid).p))
+      (ξ : ℕ ⥤ (AlgebraicGeometry.Stack.quotientStack Q.groupoid).obj)
+      (c : Cocone (ξ ⋙ (AlgebraicGeometry.Stack.quotientStack Q.groupoid).p))
       (f : ∀ n : ℕ, (schemeOverField k C hk).obj
-        ((ξ ⋙ (Stack.quotientStack Q.groupoid).p).obj n) ≅ Spec (.of (R.obj (.op n))))
+        ((ξ ⋙ (AlgebraicGeometry.Stack.quotientStack Q.groupoid).p).obj n) ≅ Spec (.of (R.obj (.op n))))
       (fL : (schemeOverField k C hk).obj c.pt ≅ Spec (.of cS.pt)),
       Nonempty (IsLimit cS) ∧
       (∀ {i j : ℕᵒᵖ} (g : i ⟶ j), Function.Surjective (R.map g).hom) ∧
       (∀ {i j : ℕᵒᵖ} (g : i ⟶ j),
-        (RingHom.ker (R.map g).hom.toRingHom).LocallyNilpotent) ∧
+        (Ideal.LocallyNilpotent (RingHom.ker (R.map g).hom.toRingHom))) ∧
       (∀ {i j : ℕ} (g : i ⟶ j), (schemeOverField k C hk).map
-          ((ξ ⋙ (Stack.quotientStack Q.groupoid).p).map g) ≫ (f j).hom =
+          ((ξ ⋙ (AlgebraicGeometry.Stack.quotientStack Q.groupoid).p).map g) ≫ (f j).hom =
         (f i).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (R.map g.op).hom.toRingHom).op) ∧
       (∀ n : ℕ, (schemeOverField k C hk).map (c.ι.app n) ≫ fL.hom =
         (f n).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (cS.π.app (.op n)).hom.toRingHom).op) ∧
       (fL.inv ≫ C.inclusion.map c.pt.hom =
         Scheme.Spec.map (CommRingCat.ofHom (algebraMap k cS.pt)).op) ∧
-      ¬ IsEffectiveSystem (Stack.quotientStack Q.groupoid).p ξ c := by
+      ¬ IsEffectiveSystem (AlgebraicGeometry.Stack.quotientStack Q.groupoid).p ξ c := by
   rintro ⟨R, cS, ξ, c, f, fL, -, -, -, -, -, -, hne⟩
   exact hne (isEffectiveSystem_quotientStack_zero k C hk Q ξ c)
 
@@ -126,7 +127,7 @@ end Zero
 
 section Refutation
 
-open AlgebraicGeometry MonoidalCategory
+open _root_.AlgebraicGeometry MonoidalCategory
 
 /-- A field of characteristic zero has no finite subfield, so it is not algebraic over one: the
 hypothesis of Tag 0CXX on `k` holds for every algebraically closed field of characteristic zero,
@@ -162,39 +163,40 @@ and is `Deformation.Artin.exists_nonEffectiveSystem_quotientStack_abelianVariety
 public theorem not_forall_exists_nonEffectiveSystem_quotientStack_zero :
     ¬ ∀ (k : Type) [Field k] [IsAlgClosed k],
       (∀ F : Subfield k, Finite F → ¬ Algebra.IsAlgebraic F k) →
-      ∀ (C : BigFppfSite.{0}) (hk : C.Contains (Spec (CommRingCat.of k)))
-        (Q : Space.ActionGroupoidConstruction (fieldAsAlgebraicSpace k C hk)
+      ∀ (C : AlgebraicGeometry.BigFppfSite.{0}) (hk : C.Contains (Spec (CommRingCat.of k)))
+        (Q : AlgebraicGeometry.Space.ActionGroupoidConstruction (fieldAsAlgebraicSpace k C hk)
           (𝟙_ (Over (fieldAsAlgebraicSpace k C hk).obj))
           (𝟙_ (Over (fieldAsAlgebraicSpace k C hk).obj))
           (fieldAsAlgebraicSpace k C hk).property (fieldAsAlgebraicSpace k C hk).property),
       ∃ (R : ℕᵒᵖ ⥤ CommAlgCat.{0} k) (cS : Cone R)
-        (ξ : ℕ ⥤ (Stack.quotientStack Q.groupoid).obj)
-        (c : Cocone (ξ ⋙ (Stack.quotientStack Q.groupoid).p))
+        (ξ : ℕ ⥤ (AlgebraicGeometry.Stack.quotientStack Q.groupoid).obj)
+        (c : Cocone (ξ ⋙ (AlgebraicGeometry.Stack.quotientStack Q.groupoid).p))
         (f : ∀ n : ℕ, (schemeOverField k C hk).obj
-          ((ξ ⋙ (Stack.quotientStack Q.groupoid).p).obj n) ≅ Spec (.of (R.obj (.op n))))
+          ((ξ ⋙ (AlgebraicGeometry.Stack.quotientStack Q.groupoid).p).obj n) ≅ Spec (.of (R.obj (.op n))))
         (fL : (schemeOverField k C hk).obj c.pt ≅ Spec (.of cS.pt)),
         Nonempty (IsLimit cS) ∧
         (∀ {i j : ℕᵒᵖ} (g : i ⟶ j), Function.Surjective (R.map g).hom) ∧
         (∀ {i j : ℕᵒᵖ} (g : i ⟶ j),
-          (RingHom.ker (R.map g).hom.toRingHom).LocallyNilpotent) ∧
+          (Ideal.LocallyNilpotent (RingHom.ker (R.map g).hom.toRingHom))) ∧
         (∀ {i j : ℕ} (g : i ⟶ j), (schemeOverField k C hk).map
-            ((ξ ⋙ (Stack.quotientStack Q.groupoid).p).map g) ≫ (f j).hom =
+            ((ξ ⋙ (AlgebraicGeometry.Stack.quotientStack Q.groupoid).p).map g) ≫ (f j).hom =
           (f i).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (R.map g.op).hom.toRingHom).op) ∧
         (∀ n : ℕ, (schemeOverField k C hk).map (c.ι.app n) ≫ fL.hom =
           (f n).hom ≫
             Scheme.Spec.map (CommRingCat.ofHom (cS.π.app (.op n)).hom.toRingHom).op) ∧
         (fL.inv ≫ C.inclusion.map c.pt.hom =
           Scheme.Spec.map (CommRingCat.ofHom (algebraMap k cS.pt)).op) ∧
-        ¬ IsEffectiveSystem (Stack.quotientStack Q.groupoid).p ξ c := by
+        ¬ IsEffectiveSystem (AlgebraicGeometry.Stack.quotientStack Q.groupoid).p ξ c := by
   intro h
   let k := AlgebraicClosure ℚ
-  obtain ⟨C, hk⟩ := BigFppfSite.exists_contains (Spec (CommRingCat.of k))
+  obtain ⟨C, hk⟩ := AlgebraicGeometry.BigFppfSite.exists_contains (Spec (CommRingCat.of k))
   let B := fieldAsAlgebraicSpace k C hk
   exact not_exists_nonEffectiveSystem_quotientStack_zero k C hk _
     (h k (forall_finite_subfield_not_isAlgebraic_of_charZero k) C hk
-      (Space.actionGroupoidConstruction B (𝟙_ (Over B.obj)) (𝟙_ (Over B.obj)) B.property
+      (AlgebraicGeometry.Space.actionGroupoidConstruction B (𝟙_ (Over B.obj)) (𝟙_ (Over B.obj)) B.property
         B.property))
 
 end Refutation
 
 end Deformation.Artin
+end Stacks

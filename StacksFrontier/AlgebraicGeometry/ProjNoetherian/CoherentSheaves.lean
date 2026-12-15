@@ -50,9 +50,9 @@ lemma: `ℱ` is a quotient of a finite direct sum of twisting sheaves, each `H�
 @[stacks 0B5Q]
 theorem proj_isNoetherian_and_coherent :
     AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.Proj 𝒜) ∧
-      ∀ F : SheafOfModules.{u} (projRingSheaf 𝒜), _root_.SheafOfModules.IsCoherent F →
+      ∀ F : SheafOfModules.{u} (projRingSheaf 𝒜), Root.SheafOfModules.IsCoherent F →
         (∃ (r : ℕ) (dj : Fin r → ℤ)
-            (b : Bicone fun j : Fin r => twistingSheaf 𝒜 (dj j)) (_ : b.IsBilimit)
+            (b : Limits.Bicone fun j : Fin r => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (dj j)) (_ : b.IsBilimit)
             (φ : b.pt ⟶ F), Epi φ) ∧
           (∀ p : ℕ, Module.Finite (𝒜 0)
             ((ModuleCat.restrictScalars
@@ -61,7 +61,7 @@ theorem proj_isNoetherian_and_coherent :
               (Stacks.AlgebraicGeometry.GradedProperCohomology.cohomologyOf
                 (AlgebraicGeometry.Proj 𝒜) p F))) ∧
           (∀ p : ℕ, 0 < p → ∃ e₀ : ℤ, ∀ e : ℤ, e₀ ≤ e →
-            IsZero (Hgroup (projRingSheaf 𝒜) ⊤ p (twistSheafOfModules 𝒜 F e))) ∧
+            IsZero (Hgroup (projRingSheaf 𝒜) ⊤ p (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F e))) ∧
           (∀ k : ℤ,
             letI := (ProjTwistedSections.twistedGlobalSectionsModule 𝒜 F).moduleInst
             Module.Finite A

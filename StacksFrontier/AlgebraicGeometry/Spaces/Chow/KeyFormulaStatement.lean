@@ -37,13 +37,15 @@ This file builds the ingredients of both sides at the canonical choices.
 * [Stacks Project, Tag 0EQV](https://stacks.math.columbia.edu/tag/0EQV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -211,3 +213,4 @@ end Cycles
 end AlgebraicGeometry.Space
 
 end
+end Stacks

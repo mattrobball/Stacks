@@ -20,12 +20,13 @@ the projections to Artinian local algebras, and the morphisms from an evaluation
 levels of the formal object.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
 section
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u v w uF vF
 
@@ -685,3 +686,4 @@ end
 end Deformation
 
 end
+end Stacks

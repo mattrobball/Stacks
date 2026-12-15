@@ -118,6 +118,7 @@ inhabited by `Situation07MZ.structureCoherentModuleWithConnection` of
 * [Stacks Project, Tag 08TC](https://stacks.math.columbia.edu/tag/08TC)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -128,8 +129,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe w w' v' u' u
 
@@ -157,8 +158,8 @@ need not be bounded below; it is only the two objects being compared that are. -
 theorem nonempty_iso_of_isDerivedLimit_plus {X Y : DerivedCategory.Plus 𝒜}
     (K L : CategoryTheory.Functor ℕᵒᵖ (DerivedCategory 𝒜))
     [HasProduct fun n : ℕ => K.obj (op n)] [HasProduct fun n : ℕ => L.obj (op n)]
-    (hK : Pretriangulated.IsDerivedLimit K (DerivedCategory.Plus.ι.obj X))
-    (hL : Pretriangulated.IsDerivedLimit L (DerivedCategory.Plus.ι.obj Y))
+    (hK : CategoryTheory.Pretriangulated.IsDerivedLimit K (DerivedCategory.Plus.ι.obj X))
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit L (DerivedCategory.Plus.ι.obj Y))
     (a : InverseSequence.ProIso K L) : Nonempty (X ≅ Y) := by
   obtain ⟨f⟩ :=
     Rlim.Pro.nonempty_iso_of_isDerivedLimit_of_pro_isomorphism K L _ _ hK hL a
@@ -205,9 +206,9 @@ def DerivedLimitPresentation07MZ : Prop :=
       (hK : HasProduct fun n : ℕ => K.obj (op n))
       (hL : HasProduct fun n : ℕ => L.obj (op n)),
       haveI := hK; haveI := hL;
-      Pretriangulated.IsDerivedLimit K
+      CategoryTheory.Pretriangulated.IsDerivedLimit K
           (DerivedCategory.Plus.ι.obj (moduleULiftDerivedGlobalSections S F)) ∧
-        Pretriangulated.IsDerivedLimit L
+        CategoryTheory.Pretriangulated.IsDerivedLimit L
           (DerivedCategory.Plus.ι.obj (T.derivedBaseGlobalSections M.complex)) ∧
         Nonempty (InverseSequence.ProIso K L)
 
@@ -239,3 +240,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

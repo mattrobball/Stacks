@@ -94,8 +94,8 @@ This is `Stacks.Cohomology.AffineBase.rightAcyclic_moduleGlobalSections` read th
 clause applies because `moduleGlobalSections` preserves finite limits. -/
 theorem isZero_rightDerivedPlus_moduleGlobalSections_of_isAffine
     (X : Scheme.{u}) [IsAffine X] (F : X.Modules) [F.IsQuasicoherent] (i : ℤ) (hi : 0 < i) :
-    IsZero (((moduleGlobalSections X).rightDerivedPlus i).obj F) :=
-  (((moduleGlobalSections X).rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus F).2
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) i)).obj F) :=
+  (((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) F)).2
     inferInstance).1 (rightAcyclic_moduleGlobalSections X F) i hi
 
 /-- **The vanishing hypothesis of [Stacks, Tag 0E7D], discharged for `d = 0`.** A proper
@@ -115,7 +115,7 @@ theorem cohomology_vanishing_of_forall_topologicalKrullDim_fiber_le_zero :
     ∀ {X₀ Y₀ : Scheme.{u}} (g : X₀ ⟶ Y₀), IsProper g → IsAffine Y₀ →
       (∀ s : Y₀, topologicalKrullDim (g.fiber s) ≤ ((0 : ℕ) : WithBot ℕ∞)) →
       ∀ i : ℤ, ((0 : ℕ) : ℤ) < i → ∀ F : X₀.Modules, F.IsQuasicoherent →
-        IsZero (((moduleGlobalSections X₀).rightDerivedPlus i).obj F) := by
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X₀) i)).obj F) := by
   intro X₀ Y₀ g _ _ hfib i hi F _
   have : IsFinite g :=
     AlgebraicGeometry.isFinite_of_isProper_of_forall_topologicalKrullDim_fiber_le_zero g hfib
@@ -145,7 +145,7 @@ theorem exists_isAffineOpen_vanishing_of_fiber_dimension_le_zero
       CompactSpace V.toScheme ∧ QuasiSeparatedSpace V.toScheme ∧
       (∀ (i : ℤ), ((0 : ℕ) : ℤ) < i →
         ∀ (F : (f ⁻¹ᵁ V).toScheme.Modules), F.IsQuasicoherent →
-          IsZero (((Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus i).obj F)) :=
+          IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) i)).obj F)) :=
   exists_isAffineOpen_vanishing_of_cohomology_vanishing f y 0 hdim
     cohomology_vanishing_of_forall_topologicalKrullDim_fiber_le_zero
 
@@ -163,7 +163,7 @@ theorem isZero_stalk_rightDerivedPlus_of_fiber_dimension_le_zero
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f] (y : Y)
     (hdim : topologicalKrullDim (f.fiber y) ≤ ((0 : ℕ) : WithBot ℕ∞))
     (F : X.Modules) [F.IsQuasicoherent] (i : ℤ) (hi : 0 < i) :
-    IsZero ((((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F).presheaf.stalk y) :=
+    IsZero ((((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F).presheaf.stalk y) :=
   isZero_stalk_rightDerivedPlus_of_cohomology_vanishing f y 0 hdim
     cohomology_vanishing_of_forall_topologicalKrullDim_fiber_le_zero F i
     (by exact_mod_cast hi)

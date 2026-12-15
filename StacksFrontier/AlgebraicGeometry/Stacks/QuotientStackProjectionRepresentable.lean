@@ -64,15 +64,17 @@ statement below is weaker than the tag's and carries no `06FH` site. Once Stacks
 available the unconditional form is this result applied to it.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v₁ w₁
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
 
 /-- Condition (1) of the diagonal criteria implies condition (7): if the diagonal of `𝒳` is
 representable by algebraic spaces, then every 1-morphism to `𝒳` from a category fibred in
@@ -80,7 +82,7 @@ groupoids representable by an algebraic space is representable by algebraic spac
 
 This is the composite of the six equivalences (1) ↔ (2) ↔ ⋯ ↔ (7). -/
 theorem isRepresentableFromAlgebraicSpaces_of_hasRepresentableDiagonal
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver C S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver C S hS))
     (hdiag : HasRepresentableDiagonal C S hS 𝒳) :
     IsRepresentableFromAlgebraicSpaces.{u, v, w, v₁, w₁} C S hS 𝒳 :=
   (hasAlgebraicSpaceRepresentableProducts_iff_isRepresentableFromAlgebraicSpaces.{u,
@@ -98,8 +100,8 @@ variable {B : AlgebraicSpaces C S hS}
 /-- The quotient stack of a groupoid in algebraic spaces, packaged as a category fibred in
 groupoids over the big fppf site. -/
 noncomputable def quotientStackCFG (G : GroupoidInAlgebraicSpaces C S hS B) :
-    CatFiberedInGroupoids (BigFppfOver C S hS) :=
-  CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G)
+    CategoryTheory.CatFiberedInGroupoids (BigFppfOver C S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G)
 
 /-- The canonical projection from the object-space fibration of a groupoid in algebraic spaces
 to its quotient stack is representable by algebraic spaces, provided the quotient stack has
@@ -141,3 +143,4 @@ theorem isRepresentableByAlgebraicSpaces_quotientStackProjectionHom_of_hasRepres
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

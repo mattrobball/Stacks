@@ -98,13 +98,15 @@ descriptions of one sheaf, not a statement of the source.
 * [Stacks Project, Tag 0GKF](https://stacks.math.columbia.edu/tag/0GKF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section TensorUnit
 
@@ -457,3 +459,4 @@ end Stalk
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

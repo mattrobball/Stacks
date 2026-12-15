@@ -70,15 +70,17 @@ Stacks 041W and Stacks 041T.
 * [Stacks Project, Tag 042C](https://stacks.math.columbia.edu/tag/042C)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Being finite locally free in the representable sense of **Stacks 03ZW**, condition (1) — the
 morphism is representable and every represented base change of it is a finite locally free
@@ -86,7 +88,7 @@ morphism of schemes — as a property of morphisms in the category of algebraic 
 This is the spelling at which locality on the base, Stacks 03YH, is stated. -/
 abbrev finiteLocallyFreeMorphismProperty : MorphismProperty (AlgebraicSpaces B S hS) :=
   fun _ _ f => (MorphismProperty.inverseImage
-    (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+    (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf f.hom
 
 /-- **Stacks 0416, conditions (1) and (2), at the packaged spelling**: finite local freeness of
@@ -136,3 +138,4 @@ instance isFiniteLocallyFree_isLocalAtTarget_fppf :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -87,7 +87,7 @@ morphism while the morphism in question is flat.  What that reduction leaves is 
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

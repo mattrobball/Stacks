@@ -16,11 +16,13 @@ For `G : 𝒞 ⥤ 𝒟` an equivalence of abelian categories and `X : 𝒞`,
   functors of an equivalence vanish.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- For an equivalence `G` of abelian categories, the higher right derived functors
 `G.rightDerived (n + 1)` vanish at every object. -/
@@ -41,3 +43,4 @@ public theorem isZero_rightDerived_of_isEquivalence {C D : Type*} [Category* C] 
 end CategoryTheory.Functor
 
 end
+end Stacks

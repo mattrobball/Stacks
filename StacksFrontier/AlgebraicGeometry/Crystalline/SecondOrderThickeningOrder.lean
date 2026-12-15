@@ -119,10 +119,11 @@ realization above yields.  Their sheaf-level counterparts are in
 * [Stacks Project, Tag 01CG](https://stacks.math.columbia.edu/tag/01CG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace PresheafOfModules
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite TopologicalSpace _root_.PresheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -137,11 +138,11 @@ because the first two coordinates of a second-order product are the square-zero 
 first two coordinates. -/
 public def secondOrderThickeningProj :
     secondOrderThickeningPresheaf T Y f ⟶ firstOrderThickeningPresheaf T Y f where
-  app W := sqZeroExtLift (dpDifferentialsModules T Y f)
+  app W := PresheafOfModules.sqZeroExtLift (dpDifferentialsModules T Y f)
     (CommRingCat.ofHom (secondOrderExtFstHom (dpWedge T Y f) W))
     (AddMonoidHom.mk' secondOrderExtLeft (fun x y => secondOrderExtLeft_add x y))
     (fun x y => secondOrderExtLeft_mul x y)
-  naturality _ _ _ := CommRingCat.hom_ext (RingHom.ext fun _ => sqZeroExt_ext rfl rfl)
+  naturality _ _ _ := CommRingCat.hom_ext (RingHom.ext fun _ => PresheafOfModules.sqZeroExt_ext rfl rfl)
 
 /-- **The projection `𝒪_{T''} → 𝒪_T`**, `(f, ω₁, ω₂, η) ↦ f`; the structure map of the
 thickening `T → T''`, taken as the composite of the projection onto `𝒪_{T'}` with the projection
@@ -156,12 +157,12 @@ variable {T Y f} (W : (Opens ↑T.scheme)ᵒᵖ)
 /-- The first coordinate of the image of `x` under `secondOrderThickeningProj` is the first
 coordinate of `x`. -/
 @[simp] public theorem secondOrderThickeningProj_fst (x : SecondOrderExt (dpWedge T Y f) W) :
-    sqZeroExtFst (((secondOrderThickeningProj T Y f).app W).hom x) = secondOrderExtFst x := rfl
+    PresheafOfModules.sqZeroExtFst (((secondOrderThickeningProj T Y f).app W).hom x) = secondOrderExtFst x := rfl
 
 /-- The second coordinate of the image of `x` under `secondOrderThickeningProj` is the first
 middle coordinate of `x`. -/
 @[simp] public theorem secondOrderThickeningProj_snd (x : SecondOrderExt (dpWedge T Y f) W) :
-    sqZeroExtSnd (((secondOrderThickeningProj T Y f).app W).hom x) = secondOrderExtLeft x := rfl
+    PresheafOfModules.sqZeroExtSnd (((secondOrderThickeningProj T Y f).app W).hom x) = secondOrderExtLeft x := rfl
 
 /-- The projection `secondOrderThickeningFstProj` sends a section `x` to its first coordinate. -/
 @[simp] public theorem secondOrderThickeningFstProj_apply
@@ -247,7 +248,7 @@ private theorem ideal_mul_eq_bot_of_forall_mul_eq_zero {R : Type*} [CommSemiring
 public theorem secondOrderThickeningQ₀₁_comp_proj :
     secondOrderThickeningQ₀₁ T Y f ≫ secondOrderThickeningProj T Y f = 𝟙 _ :=
   NatTrans.ext (funext fun _ => CommRingCat.hom_ext (RingHom.ext fun _ =>
-    sqZeroExt_ext rfl rfl))
+    PresheafOfModules.sqZeroExt_ext rfl rfl))
 
 /-- A section of `𝒪_{T''}` is killed by the projection onto `𝒪_{T'}` exactly when its first two
 coordinates vanish. -/
@@ -255,8 +256,8 @@ public theorem mem_ker_secondOrderThickeningProj_iff (W : (Opens ↑T.scheme)ᵒ
     (x : SecondOrderExt (dpWedge T Y f) W) :
     x ∈ RingHom.ker (((secondOrderThickeningProj T Y f).app W).hom) ↔
       secondOrderExtFst x = 0 ∧ secondOrderExtLeft x = 0 :=
-  RingHom.mem_ker.trans ⟨fun h => ⟨congrArg sqZeroExtFst h, congrArg sqZeroExtSnd h⟩,
-    fun h => sqZeroExt_ext h.1 h.2⟩
+  RingHom.mem_ker.trans ⟨fun h => ⟨congrArg PresheafOfModules.sqZeroExtFst h, congrArg PresheafOfModules.sqZeroExtSnd h⟩,
+    fun h => PresheafOfModules.sqZeroExt_ext h.1 h.2⟩
 
 /-- A section of `𝒪_{T''}` is killed by the projection onto `𝒪_T` exactly when its first
 coordinate vanishes. -/
@@ -355,7 +356,7 @@ public theorem secondOrderThickeningProj_isDPMorphism (W : (Opens ↑T.scheme)�
       refine (firstOrderThickeningDividedPowers_dpow_succ T Y f W 0 (hmem x hx)).trans ?_
       refine Eq.trans ?_ (congrArg (fun z => ((secondOrderThickeningProj T Y f).app W).hom z)
         (secondOrderExtDpow_one (dpWedge T Y f) W (T.dividedPowers.dividedPowers W) hx).symm)
-      refine sqZeroExt_ext ?_ ?_
+      refine PresheafOfModules.sqZeroExt_ext ?_ ?_
       · exact (T.dividedPowers.dividedPowers W).dpow_one hx
       · exact (congrArg (fun c : ↑(T.scheme.sheaf.obj.obj W) => c • secondOrderExtLeft x)
           ((T.dividedPowers.dividedPowers W).dpow_zero hx)).trans
@@ -364,8 +365,9 @@ public theorem secondOrderThickeningProj_isDPMorphism (W : (Opens ↑T.scheme)�
       refine (firstOrderThickeningDividedPowers_dpow_succ T Y f W (k + 1) (hmem x hx)).trans ?_
       refine Eq.trans ?_ (congrArg (fun z => ((secondOrderThickeningProj T Y f).app W).hom z)
         (secondOrderThickeningDividedPowers_dpow_add_two T Y f W k hx).symm)
-      exact sqZeroExt_ext rfl rfl
+      exact PresheafOfModules.sqZeroExt_ext rfl rfl
 
 end Crystalline
 
 end
+end Stacks

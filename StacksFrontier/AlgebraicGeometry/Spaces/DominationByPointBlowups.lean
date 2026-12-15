@@ -65,17 +65,19 @@ over `T`, as in Stacks 0BHG.
 * [Stacks Project, Tag 0AHH](https://stacks.math.columbia.edu/tag/0AHH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Dominating a modification by blowing up closed points.** Let `S` be a scheme, let `X` be a
 Noetherian algebraic space over `S` and let `T ⊆ |X|` be a finite set of closed points `x` such
@@ -89,7 +91,7 @@ exist a sequence**
 of `T`, and a factorization `X_n ⟶ Y ⟶ X` of the composition.** -/
 @[stacks 0BHH]
 theorem exists_blowupFactorization_factors_of_isProper
-    (hterm : B.Contains (⊤_ Scheme.{u}))
+    (hterm : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hX : IsNoetherian B S hS hterm X.obj)
     (T : Set (points B S hS X.obj)) (hTfinite : T.Finite)
     (hTclosed : ∀ x ∈ T, IsClosed ({x} : Set (points B S hS X.obj)))
@@ -110,10 +112,10 @@ theorem exists_blowupFactorization_factors_of_isProper
   have hl : IsIso (pullback.snd l.hom D.openAwayFromPoints.ι) := by
     change IsIso (pullback.snd f.hom (openSubspaceOfPoints B S hS X.obj (Set.range pt)ᶜ).ι)
     rwa [hrange]
-  have hloc : ∀ i : Fin n, ∃ (Y' : Scheme.{u}) (f' : Y' ⟶ D.neighborhoodScheme i)
+  have hloc : ∀ i : Fin n, ∃ (Y' : AlgebraicGeometry.Scheme.{u}) (f' : Y' ⟶ D.neighborhoodScheme i)
       (Zc : ClosedSubspaces B S hS (yoneda.obj (D.neighborhood i).scheme))
       (S' : AlgebraicSpaces B S hS) (b : S' ⟶ schemeSpace (D.neighborhood i).scheme)
-      (g' : S'.obj ⟶ pullback l.hom (D.toSpaceHom i).hom),
+      (g' : S'.obj ⟶ Limits.pullback l.hom (D.toSpaceHom i).hom),
       Stacks.ResolutionOfSurfaces.PointBlowupChain (D.neighborhoodScheme i)
         {(D.neighborhood i).point} Y' f' ∧
         Stacks.Divisors.IsEffectiveCartierDivisor
@@ -124,9 +126,9 @@ theorem exists_blowupFactorization_factors_of_isProper
     let U₀ : (D.neighborhoodScheme i).Opens := ⟨{(D.neighborhood i).point}ᶜ, hpcl.isOpen_compl⟩
     have hEet := (isEtale_iff_presheaf_of_yoneda B S hS (D.neighborhood i).toSpace).mp
       (D.neighborhood i).etale_toSpace
-    have : IsAffine (D.neighborhoodScheme i) := D.isAffine_neighborhood i
-    have : IsLocallyNoetherian (D.neighborhoodScheme i) :=
-      (exists_atlas_iff_forall_etale B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T)
+    have : AlgebraicGeometry.IsAffine (D.neighborhoodScheme i) := D.isAffine_neighborhood i
+    have : AlgebraicGeometry.IsLocallyNoetherian (D.neighborhoodScheme i) :=
+      (exists_atlas_iff_forall_etale B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)
         X.property).mp hX.2.2 _ _ hEet
     have : AlgebraicGeometry.IsNoetherian (D.neighborhoodScheme i) := ⟨⟩
     have hset : pointsToScheme B S hS (D.neighborhood i).scheme ⁻¹' (U₀ : Set _) =
@@ -144,7 +146,7 @@ theorem exists_blowupFactorization_factors_of_isProper
           (pointsToScheme B S hS (D.neighborhood i).scheme ⁻¹' (U₀ : Set _))).ι) := by
       rw [hset]
       exact ((D.restrictionComponent i).obj ⟨Over.mk l.hom, Y.property, hl⟩).property.2
-    have hYi : IsAlgebraicSpace B S hS (pullback l.hom (D.toSpaceHom i).hom) :=
+    have hYi : IsAlgebraicSpace B S hS (Limits.pullback l.hom (D.toSpaceHom i).hom) :=
       isAlgebraicSpace_pullback B S hS _ _ Y.property (D.neighborhoodSpace i).property
         X.property
     have hpr : IsProper B S hS (pullback.snd l.hom (D.toSpaceHom i).hom) :=
@@ -165,7 +167,7 @@ theorem exists_blowupFactorization_factors_of_isProper
     have hsupp : (J.support : Set (D.neighborhoodScheme i)) ⊆ {(D.neighborhood i).point} := by
       have : _root_.AlgebraicGeometry.IsClosedImmersion
           ((BigFppfOver.toScheme B S hS).map s) := Zc'.property.2.property_snd _
-      rw [hJ, Scheme.Hom.support_ker]
+      rw [hJ, AlgebraicGeometry.Scheme.Hom.support_ker]
       refine closure_minimal ?_ hpcl
       rintro _ ⟨r, rfl⟩
       have hsq := Zc'.property.2.rep.isPullback (𝟙 (yoneda.obj (D.neighborhood i).scheme))
@@ -197,7 +199,7 @@ theorem exists_blowupFactorization_factors_of_isProper
     exact ⟨Y', f', Zc', S', b, g', hchain, hcart, hbl, hg'⟩
   choose Y' f' Zc S' b g' hchain hcart hbl hg' using hloc
   obtain ⟨A, g, ⟨F⟩, hrep, hiso⟩ := D.exists_blowupFactorization_stageRep hX.2.2 f' hchain
-  have hm : ∀ i, ∃ m : pullback g.hom (D.toSpaceHom i).hom ⟶ pullback l.hom (D.toSpaceHom i).hom,
+  have hm : ∀ i, ∃ m : Limits.pullback g.hom (D.toSpaceHom i).hom ⟶ Limits.pullback l.hom (D.toSpaceHom i).hom,
       m ≫ pullback.snd l.hom (D.toSpaceHom i).hom = pullback.snd g.hom (D.toSpaceHom i).hom := by
     intro i
     obtain ⟨W, q, Φ, θ, hΦ, hθ⟩ := hrep i
@@ -220,7 +222,7 @@ theorem exists_blowupFactorization_factors_of_isProper
           (schemeSpace (D.neighborhood i).scheme).obj =>
             ((BigFppfOver.toScheme B S hS).map ((Zc i).property.2.rep.snd h)).ker) hc).trans h2)
       refine (congrArg Stacks.Divisors.IsEffectiveCartierDivisor key).mpr ?_
-      rw [← hθ, Scheme.IdealSheafData.comap_comp]
+      rw [← hθ, AlgebraicGeometry.Scheme.IdealSheafData.comap_comp]
       exact Stacks.Divisors.isPullbackDefined_of_flat θ.hom _ (hcart i)
     obtain ⟨lft, hlft, -⟩ := (hbl i).existsUnique_lift (schemeSpaceMap q) hy
     have hb : lft.hom ≫ (b i).hom = yoneda.map q := congrArg (fun k => k.hom) hlft
@@ -233,3 +235,4 @@ theorem exists_blowupFactorization_factors_of_isProper
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -36,14 +36,16 @@ generated ideal, so its level sets are constructible; hence so are those of
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Topology CochainComplex.DerivedExtensionScalars
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology CochainComplex.DerivedExtensionScalars
+open scoped _root_.TensorProduct
 
 universe u v
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 /-- **The dimension of the homology of a short complex of vector spaces**:
 `dim H + dim X₃ = dim coker f + dim coker g`. -/
@@ -160,3 +162,4 @@ theorem finrank_quotient_range_extendScalars_map (q : PrimeSpectrum R) {M N : Mo
       (LinearMap.range d.hom)).symm).finrank_eq
 
 end StacksDraft.Perfect
+end Stacks

@@ -108,6 +108,7 @@ before completion.
 * [Stacks Project, Proposition 60.21.3, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -562,3 +563,4 @@ end TorsionExample
 end Crystalline
 
 end
+end Stacks

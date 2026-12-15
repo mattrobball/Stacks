@@ -47,15 +47,17 @@ algebraic space over `B`.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Total
 
@@ -260,7 +262,7 @@ theorem kernelCoproductToIsoClass_kernelCoproductMap (hstr : s.StructureSheafMap
     {U V : BigFppfOver B S hS} (g : V ⟶ U) (a : SectionKernelCoproduct σ hσ U) :
     letI := (sectionedPicardCFG hc ht).property.isFibered
     kernelCoproductToIsoClass hc ht V (kernelCoproductMap g a) =
-      (sectionedPicardCFG hc ht).val.p.isoClassPresheaf.map g.op
+      (CategoryTheory.Functor.isoClassPresheaf (sectionedPicardCFG hc ht).val.p).map g.op
         (kernelCoproductToIsoClass hc ht U a) := by
   let := (sectionedPicardCFG hc ht).property.isFibered
   obtain ⟨h, x⟩ := a
@@ -282,7 +284,7 @@ theorem kernelCoproductToIsoClass_kernelCoproductMap (hstr : s.StructureSheafMap
   obtain ⟨e⟩ := (picardClass_eq_picardClass_iff _ _ _ _ _).1 hcl
   obtain ⟨m, hm⟩ := exists_sectionedPicardHom (A := A') (C := A) (hstr _) b e.symm
   have hpm : (sectionedPicardCFG hc ht).val.p.map m = g := congrArg CommaMorphism.left hm
-  have key := Functor.isoClassPresheaf_map_isoClassMk_of_hom (sectionedPicardCFG hc ht).property
+  have key := CategoryTheory.Functor.isoClassPresheaf_map_isoClassMk_of_hom (sectionedPicardCFG hc ht).property
     (y := A) (x := A') m
   rw [hpm] at key
   exact key.symm
@@ -314,7 +316,7 @@ theorem kernelCoproductEquivOverTotal_kernelCoproductMap (hstr : s.StructureShea
 /-- **The isomorphism classes of `Picardstack_{X/B, σ}` are the total presheaf of `Pic_{X/B}`**:
 Stacks 0D2B followed by Stacks 0D28, at a scheme `U` of the site. -/
 def sectionedPicardIsoClassEquivOverTotal (hstr : s.StructureSheafMapIso) (U : BigFppfOver B S hS) :
-    Quotient (isIsomorphicSetoid ((sectionedPicardCFG hc ht).val.p.Fiber U)) ≃
+    _root_.Quotient (isIsomorphicSetoid ((sectionedPicardCFG hc ht).val.p.Fiber U)) ≃
       OverTotal s.picardFunctor U :=
   (sectionedPicardIsoClassEquiv hc ht hstr U).trans (kernelCoproductEquivOverTotal hstr U)
 
@@ -322,10 +324,10 @@ def sectionedPicardIsoClassEquivOverTotal (hstr : s.StructureSheafMapIso) (U : B
 presheaf of `Pic_{X/B}` is natural in the scheme. -/
 theorem sectionedPicardIsoClassEquivOverTotal_naturality (hstr : s.StructureSheafMapIso)
     {U V : BigFppfOver B S hS} (g : V ⟶ U)
-    (c : Quotient (isIsomorphicSetoid ((sectionedPicardCFG hc ht).val.p.Fiber U))) :
+    (c : _root_.Quotient (isIsomorphicSetoid ((sectionedPicardCFG hc ht).val.p.Fiber U))) :
     letI := (sectionedPicardCFG hc ht).property.isFibered
     sectionedPicardIsoClassEquivOverTotal hc ht hstr V
-        ((sectionedPicardCFG hc ht).val.p.isoClassPresheaf.map g.op c) =
+        ((CategoryTheory.Functor.isoClassPresheaf (sectionedPicardCFG hc ht).val.p).map g.op c) =
       overTotalMap s.picardFunctor g (sectionedPicardIsoClassEquivOverTotal hc ht hstr U c) := by
   let := (sectionedPicardCFG hc ht).property.isFibered
   obtain ⟨a, rfl⟩ := (sectionedPicardIsoClassEquiv hc ht hstr U).symm.surjective c
@@ -362,3 +364,4 @@ end Sectioned
 end AlgebraicGeometry.Space
 
 end
+end Stacks

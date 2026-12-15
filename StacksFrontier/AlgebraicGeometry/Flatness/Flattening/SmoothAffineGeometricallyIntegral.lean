@@ -32,52 +32,54 @@ algebra structure induced by `g`.
 * [Stacks Project, Tag 05MS](https://stacks.math.columbia.edu/tag/05MS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CommRingCat
+open _root_.CategoryTheory _root_.CommRingCat
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Geometric integrality of a morphism of schemes is invariant under pre- and postcomposition
 with an isomorphism. -/
 instance geometricallyIntegral_respectsIso :
-    MorphismProperty.RespectsIso @GeometricallyIntegral := by
-  rw [GeometricallyIntegral.eq_geometrically, geometrically_eq_universally]
+    MorphismProperty.RespectsIso @AlgebraicGeometry.GeometricallyIntegral := by
+  rw [AlgebraicGeometry.GeometricallyIntegral.eq_geometrically, AlgebraicGeometry.geometrically_eq_universally]
   exact MorphismProperty.universally_respectsIso _
 
 /-- **A smooth morphism with geometrically irreducible fibres is geometrically integral.** -/
-theorem geometricallyIntegral_of_smooth_of_geometricallyIrreducible_hom {X Y : Scheme.{u}}
-    (g : X ⟶ Y) [Smooth g] (hg : GeometricallyIrreducible g) :
-    GeometricallyIntegral g :=
+theorem geometricallyIntegral_of_smooth_of_geometricallyIrreducible_hom {X Y : AlgebraicGeometry.Scheme.{u}}
+    (g : X ⟶ Y) [AlgebraicGeometry.Smooth g] (hg : AlgebraicGeometry.GeometricallyIrreducible g) :
+    AlgebraicGeometry.GeometricallyIntegral g :=
   have := geometricallyReduced_of_smooth g
-  GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible g
+  AlgebraicGeometry.GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible g
 
 /-- A morphism of affine schemes which is geometrically integral induces a map of functions
 whose spectrum is again geometrically integral. -/
-theorem geometricallyIntegral_specMap_appTop {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y]
-    (g : X ⟶ Y) (hg : GeometricallyIntegral g) :
-    GeometricallyIntegral (Spec.map g.appTop) := by
-  rw [show Spec.map g.appTop = X.isoSpec.inv ≫ g ≫ Y.isoSpec.hom by
-    rw [← Scheme.isoSpec_hom_naturality]; simp]
+theorem geometricallyIntegral_specMap_appTop {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+    (g : X ⟶ Y) (hg : AlgebraicGeometry.GeometricallyIntegral g) :
+    AlgebraicGeometry.GeometricallyIntegral (AlgebraicGeometry.Spec.map g.appTop) := by
+  rw [show AlgebraicGeometry.Spec.map g.appTop = X.isoSpec.inv ≫ g ≫ Y.isoSpec.hom by
+    rw [← AlgebraicGeometry.Scheme.isoSpec_hom_naturality]; simp]
   exact MorphismProperty.RespectsIso.precomp _ X.isoSpec.inv _
     (MorphismProperty.RespectsIso.postcomp _ Y.isoSpec.hom _ hg)
 
 /-- The functions on the source of a smooth morphism of affine schemes form a smooth algebra
 over the functions on the target. -/
-theorem algebraSmooth_appTop {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (g : X ⟶ Y)
-    [Smooth g] :
+theorem algebraSmooth_appTop {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (g : X ⟶ Y)
+    [AlgebraicGeometry.Smooth g] :
     letI := (g.appTop).hom.toAlgebra
     Algebra.Smooth Γ(Y, ⊤) Γ(X, ⊤) := by
   let := (g.appTop).hom.toAlgebra
   exact RingHom.smooth_algebraMap.1
-    ((HasRingHomProperty.iff_of_isAffine (P := @Smooth)).1 ‹Smooth g›)
+    ((AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Smooth)).1 ‹AlgebraicGeometry.Smooth g›)
 
 /-- The functions on the source of a smooth morphism of affine schemes form an algebra of finite
 presentation over the functions on the target. -/
-theorem finitePresentation_appTop_algebra {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y]
-    (g : X ⟶ Y) [Smooth g] :
+theorem finitePresentation_appTop_algebra {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+    (g : X ⟶ Y) [AlgebraicGeometry.Smooth g] :
     letI := (g.appTop).hom.toAlgebra
     Algebra.FinitePresentation Γ(Y, ⊤) Γ(X, ⊤) := by
   let := (g.appTop).hom.toAlgebra
@@ -85,8 +87,8 @@ theorem finitePresentation_appTop_algebra {X Y : Scheme.{u}} [IsAffine X] [IsAff
 
 /-- The functions on the source of a smooth morphism of affine schemes are flat over the
 functions on the target. -/
-theorem flat_appTop_algebra {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (g : X ⟶ Y)
-    [Smooth g] :
+theorem flat_appTop_algebra {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (g : X ⟶ Y)
+    [AlgebraicGeometry.Smooth g] :
     letI := (g.appTop).hom.toAlgebra
     Module.Flat Γ(Y, ⊤) Γ(X, ⊤) := by
   let := (g.appTop).hom.toAlgebra
@@ -96,10 +98,10 @@ theorem flat_appTop_algebra {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (g : X 
 /-- For a smooth morphism of affine schemes with geometrically irreducible fibres, the spectrum
 of the algebra of functions on the source is geometrically integral over the spectrum of the
 functions on the target. -/
-theorem geometricallyIntegral_specMap_algebraMap_of_smooth {X Y : Scheme.{u}} [IsAffine X]
-    [IsAffine Y] (g : X ⟶ Y) [Smooth g] (hg : GeometricallyIrreducible g) :
+theorem geometricallyIntegral_specMap_algebraMap_of_smooth {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    [AlgebraicGeometry.IsAffine Y] (g : X ⟶ Y) [AlgebraicGeometry.Smooth g] (hg : AlgebraicGeometry.GeometricallyIrreducible g) :
     letI := (g.appTop).hom.toAlgebra
-    GeometricallyIntegral (Spec.map (ofHom (algebraMap Γ(Y, ⊤) Γ(X, ⊤)))) := by
+    AlgebraicGeometry.GeometricallyIntegral (AlgebraicGeometry.Spec.map (ofHom (algebraMap Γ(Y, ⊤) Γ(X, ⊤)))) := by
   let := (g.appTop).hom.toAlgebra
   exact geometricallyIntegral_specMap_appTop g
     (geometricallyIntegral_of_smooth_of_geometricallyIrreducible_hom g hg)
@@ -107,3 +109,4 @@ theorem geometricallyIntegral_specMap_algebraMap_of_smooth {X Y : Scheme.{u}} [I
 end AlgebraicGeometry
 
 end
+end Stacks

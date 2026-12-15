@@ -15,6 +15,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 /-!
 # Left exactness of the internal hom of `O_X`-modules
@@ -460,3 +461,4 @@ theorem sheafHom_leftExact_snd
       = HG₁.sectionsEquiv U.unop x₂
     rw [hmu U.unop ((HG.sectionsEquiv U.unop).symm ψ), AddEquiv.apply_symm_apply, hψ, hφdef]
 
+end Stacks

@@ -24,13 +24,15 @@ of sheaves of sets in `Type (u + 1)` is in
 * [Stacks Project, Tag 04C2](https://stacks.math.columbia.edu/tag/04C2)
 * [Stacks Project, Tag 021B](https://stacks.math.columbia.edu/tag/021B)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {S T : B.Scheme} (f : T ⟶ S)
 
@@ -40,7 +42,7 @@ finite morphism, for instance.  Then the direct image of sheaves of sets along b
 étale base change along `f` carries surjections to surjections, for sheaves of sets in any
 universe `v` at least as large as `u`. -/
 theorem smallEtaleBaseChange_pushforward_preservesEpimorphisms_of_univLE
-    [IsIntegralHom (B.inclusion.map f)] [UnivLE.{u, v}] :
+    [AlgebraicGeometry.IsIntegralHom (B.inclusion.map f)] [UnivLE.{u, v}] :
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous (Type v)
       (topology B S.obj S.property) (topology B T.obj T.property)).PreservesEpimorphisms := by
   have hc : (Stacks.EtaleCohomology.smallEtaleBaseChange (B.inclusion.map f)).IsContinuous
@@ -94,3 +96,4 @@ theorem smallEtaleBaseChange_pushforward_preservesEpimorphisms_of_univLE
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

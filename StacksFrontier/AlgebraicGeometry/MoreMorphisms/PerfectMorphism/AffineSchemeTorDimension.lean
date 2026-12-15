@@ -72,15 +72,17 @@ No `@[stacks]` attribute is placed: this is the affine case of the Tor-dimension
 * [Stacks Project, Tag 0687](https://stacks.math.columbia.edu/tag/0687)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.TorAmplitude
 open StacksDraft.TorAmplitude
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -96,21 +98,21 @@ derived sheafification of its derived global sections, followed by a passage fro
 `D(R)` to a representing complex. The complex produced is a representative of `RΓ(Spec R, A)`, but
 nothing of that is asserted: only existence is, which is all the Tor-amplitude estimate of
 `AlgebraicGeometry.hasFiniteTorDimension_schemeDerivedPushforward_specMap` consumes. -/
-theorem exists_tildeComplex_iso (R : CommRingCat.{u}) (A : DerivedCategory (Spec R).Modules)
+theorem exists_tildeComplex_iso (R : CommRingCat.{u}) (A : DerivedCategory (AlgebraicGeometry.Spec R).Modules)
     (hqc : ∀ i : ℤ,
-      ((DerivedCategory.homologyFunctor (Spec R).Modules i).obj A).IsQuasicoherent) :
+      ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules i).obj A).IsQuasicoherent) :
     ∃ M : CochainComplex (ModuleCat.{u} R) ℤ, Nonempty (A ≅
-      DerivedCategory.Q.obj (((tilde.functor R).mapHomologicalComplex
+      DerivedCategory.Q.obj (((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj M)) := by
   have hiso : IsIso ((derivedTildeGlobalSectionsAdjunction R).val.counit.app A) :=
     derivedTildeGlobalSectionsAdjunction_counit_isIso R ⟨A, hqc⟩
-  set M : DerivedCategory (ModuleCat.{u} R) := (derivedGlobalSectionsOver (𝟙 (Spec R))).obj A
-  have e1 : (tilde.functor R).mapDerivedCategory.obj M ≅ A :=
+  set M : DerivedCategory (ModuleCat.{u} R) := (derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec R))).obj A
+  have e1 : (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M ≅ A :=
     ((derivedTildeCompι R).app M).symm ≪≫ @asIso _ _ _ _ _ hiso
   refine ⟨DerivedCategory.Q.objPreimage M, ⟨e1.symm ≪≫ ?_⟩⟩
-  exact (tilde.functor R).mapDerivedCategory.mapIso
+  exact (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.mapIso
       (DerivedCategory.Q.objObjPreimageIso M).symm ≪≫
-    (tilde.functor R).mapDerivedCategoryFactors.app (DerivedCategory.Q.objPreimage M)
+    (AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.app (DerivedCategory.Q.objPreimage M)
 
 /-! ### Transport of Tor amplitude along an isomorphism of schemes -/
 
@@ -122,11 +124,11 @@ This is `Stacks.Cohomology.TransportAlongIso.hasTorAmplitude_derivedPullback_sch
 stated at the derived pullback, read through
 `AlgebraicGeometry.Scheme.Modules.derivedPullbackObjIsoRestrictFunctor`: for an isomorphism the
 derived pullback is the restriction functor. -/
-theorem hasTorAmplitude_restrictFunctor_iso_iff {A B : Scheme.{u}} (e : A ≅ B)
+theorem hasTorAmplitude_restrictFunctor_iso_iff {A B : AlgebraicGeometry.Scheme.{u}} (e : A ≅ B)
     (T : DerivedCategory (StrictlyPerfect.OXMod.{u, u} B.toRingedSpace)) (a b : ℤ) :
-    HasTorAmplitude A.toRingedSpace
-        ((Scheme.Modules.restrictFunctor e.hom).mapDerivedCategory.obj T) a b ↔
-      HasTorAmplitude B.toRingedSpace T a b := by
+    Cohomology.TorAmplitude.HasTorAmplitude A.toRingedSpace
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor e.hom).mapDerivedCategory.obj T) a b ↔
+      Cohomology.TorAmplitude.HasTorAmplitude B.toRingedSpace T a b := by
   rw [← Stacks.Cohomology.TransportAlongIso.hasTorAmplitude_derivedPullback_scheme_iff e T a b]
   have i := Scheme.Modules.derivedPullbackObjIsoRestrictFunctor e.hom T
   exact ⟨fun h => FlatOpcycles.hasTorAmplitude_of_iso (X := A.toRingedSpace) h i,
@@ -146,13 +148,13 @@ Spec Γ(Z, ⊤) --Spec (h.appLE ⊤ ⊤)--> Spec Γ(W, ⊤)
 is Cartesian: it commutes by `AlgebraicGeometry.Scheme.toSpecΓ_naturality`, and both vertical
 edges are isomorphisms. It is the square at which [Stacks, Tag 08FE] carries the affine base case
 from a morphism of spectra to a morphism of affine schemes. -/
-theorem isPullback_isoSpec {Z W : Scheme.{u}} [IsAffine Z] [IsAffine W] (h : Z ⟶ W)
+theorem isPullback_isoSpec {Z W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Z] [AlgebraicGeometry.IsAffine W] (h : Z ⟶ W)
     (hle : (⊤ : Z.Opens) ≤ h ⁻¹ᵁ ⊤) :
-    IsPullback Z.isoSpec.inv (Spec.map (h.appLE ⊤ ⊤ hle)) h W.isoSpec.inv := by
+    IsPullback Z.isoSpec.inv (AlgebraicGeometry.Spec.map (h.appLE ⊤ ⊤ hle)) h W.isoSpec.inv := by
   rw [Stacks.AffineAlgebraEquivalence.appLE_top_top h hle]
   refine IsPullback.of_horiz_isIso ⟨?_⟩
-  have hn : Z.isoSpec.hom ≫ Spec.map h.appTop = h ≫ W.isoSpec.hom :=
-    (Scheme.toSpecΓ_naturality h).symm
+  have hn : Z.isoSpec.hom ≫ AlgebraicGeometry.Spec.map h.appTop = h ≫ W.isoSpec.hom :=
+    (AlgebraicGeometry.Scheme.toSpecΓ_naturality h).symm
   rw [Iso.inv_comp_eq, ← Category.assoc, hn, Category.assoc, Iso.hom_inv_id, Category.comp_id]
 
 /-- **The Tor clause of perfectness, for a perfect morphism of affine schemes.** For `h : Z ⟶ W`
@@ -163,7 +165,7 @@ This is the Tor half of perfectness (`Algebra.Perfect.moduleHasFiniteTorDimensio
 chart ring map at the pair of affine opens `⊤ ⊆ Z`, `⊤ ⊆ W`, read at the canonical derived tensor
 product by `StacksDraft.TorAmplitude.hasTorAmplitudeIn_canonicalCertified_iff`. It is the
 hypothesis `hφ` of `AlgebraicGeometry.hasFiniteTorDimension_schemeDerivedPushforward_specMap`. -/
-theorem perfectTorAmplitude_appLE_top {Z W : Scheme.{u}} [IsAffine Z] [IsAffine W] (h : Z ⟶ W)
+theorem perfectTorAmplitude_appLE_top {Z W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Z] [AlgebraicGeometry.IsAffine W] (h : Z ⟶ W)
     [AlgebraicGeometry.Perfect h] (hle : (⊤ : Z.Opens) ≤ h ⁻¹ᵁ ⊤) :
     letI : Algebra Γ(W, ⊤) Γ(Z, ⊤) := (h.appLE ⊤ ⊤ hle).hom.toAlgebra
     ∃ c d : ℤ, HasTorAmplitudeCanonical Γ(W, ⊤)
@@ -172,7 +174,7 @@ theorem perfectTorAmplitude_appLE_top {Z W : Scheme.{u}} [IsAffine Z] [IsAffine 
           (ModuleCat.of Γ(Z, ⊤) Γ(Z, ⊤)))) c d := by
   let : Algebra Γ(W, ⊤) Γ(Z, ⊤) := (h.appLE ⊤ ⊤ hle).hom.toAlgebra
   have : Algebra.Perfect Γ(W, ⊤) Γ(Z, ⊤) := RingHom.perfect_algebraMap.mp
-    (HasRingHomProperty.appLE @Perfect h ‹_› ⟨⊤, isAffineOpen_top W⟩ ⟨⊤, isAffineOpen_top Z⟩
+    (AlgebraicGeometry.HasRingHomProperty.appLE @Perfect h ‹_› ⟨⊤, AlgebraicGeometry.isAffineOpen_top W⟩ ⟨⊤, AlgebraicGeometry.isAffineOpen_top Z⟩
       hle)
   let D := canonicalCertifiedDerivedTensoring Γ(W, ⊤)
   obtain ⟨c, d, hcd⟩ :=
@@ -195,14 +197,14 @@ its hypothesis `hA` is `AlgebraicGeometry.exists_tildeComplex_iso`, that is, qua
 cohomology of `B`. -/
 @[sga "5 III 6.3" "special case"]
 theorem hasFiniteTorDimension_schemeDerivedPushforward_of_isAffine
-    {Z W : Scheme.{u}} [IsAffine Z] [IsAffine W] (h : Z ⟶ W) [AlgebraicGeometry.Perfect h]
+    {Z W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Z] [AlgebraicGeometry.IsAffine W] (h : Z ⟶ W) [AlgebraicGeometry.Perfect h]
     (B : DerivedCategory Z.Modules)
     (hqc : ∀ i : ℤ, ((DerivedCategory.homologyFunctor Z.Modules i).obj B).IsQuasicoherent)
-    (hTor : HasFiniteTorDimension Z.toRingedSpace B) :
-    HasFiniteTorDimension W.toRingedSpace ((schemeDerivedPushforward h).obj B) := by
+    (hTor : Cohomology.TorAmplitude.HasFiniteTorDimension Z.toRingedSpace B) :
+    Cohomology.TorAmplitude.HasFiniteTorDimension W.toRingedSpace ((schemeDerivedPushforward h).obj B) := by
   have hle : (⊤ : Z.Opens) ≤ h ⁻¹ᵁ ⊤ := by simp
-  have hAtor : HasFiniteTorDimension (Spec Γ(Z, ⊤)).toRingedSpace
-      ((Scheme.Modules.restrictFunctor Z.isoSpec.inv).mapDerivedCategory.obj B) := by
+  have hAtor : Cohomology.TorAmplitude.HasFiniteTorDimension (AlgebraicGeometry.Spec Γ(Z, ⊤)).toRingedSpace
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor Z.isoSpec.inv).mapDerivedCategory.obj B) := by
     obtain ⟨a, b, hab⟩ := hTor
     exact ⟨a, b, (hasTorAmplitude_restrictFunctor_iso_iff Z.isoSpec.symm B a b).2 hab⟩
   obtain ⟨a, b, hab⟩ := hasFiniteTorDimension_schemeDerivedPushforward_specMap
@@ -210,10 +212,11 @@ theorem hasFiniteTorDimension_schemeDerivedPushforward_of_isAffine
     (exists_tildeComplex_iso Γ(Z, ⊤) _
       (isQuasicoherent_homology_restrictFunctor_mapDerivedCategory Z.isoSpec.inv hqc)) hAtor
   exact ⟨a, b, (hasTorAmplitude_restrictFunctor_iso_iff W.isoSpec.symm _ a b).1
-    (FlatOpcycles.hasTorAmplitude_of_iso (X := (Spec Γ(W, ⊤)).toRingedSpace) hab
-      (schemeDerivedPushforwardRestrictOpenIso h W.isoSpec.inv (Spec.map (h.appLE ⊤ ⊤ hle))
+    (FlatOpcycles.hasTorAmplitude_of_iso (X := (AlgebraicGeometry.Spec Γ(W, ⊤)).toRingedSpace) hab
+      (schemeDerivedPushforwardRestrictOpenIso h W.isoSpec.inv (AlgebraicGeometry.Spec.map (h.appLE ⊤ ⊤ hle))
         Z.isoSpec.inv (isPullback_isoSpec h hle) B))⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

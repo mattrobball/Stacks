@@ -46,6 +46,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Proposition 60.21.1, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -56,8 +57,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite AlgebraicGeometry
-open scoped TensorProduct
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry
+open scoped _root_.TensorProduct
 
 universe u uI
 
@@ -123,7 +124,7 @@ theorem levelCoordinateOperators_map_add (F : QuasiCoherentCrystal S) (j : ι)
     levelCoordinateOperators R E N hdx hann F j (x + y) =
       levelCoordinateOperators R E N hdx hann F j x +
         levelCoordinateOperators R E N hdx hann F j y :=
-  _root_.Crystalline.map_add_of_isCoordinateExpansion p (D : Type u) Omega (L.sections F)
+  map_add_of_isCoordinateExpansion p (D : Type u) Omega (L.sections F)
     (levelCoordinateOperators_isCoordinateExpansion R E N hdx hann F) b hdx
     (L.isPAdicallyComplete_sections p F N (hann F)).toIsHausdorff j x y
 
@@ -140,15 +141,15 @@ def levelReduction07JGOfItems
         b).completedConnection p)) :
     LevelReduction07JG S A D g Omega d p dx L :=
   levelReduction07JGOfThetaPow R E N hdx hann
-    (fun F ↦ (_root_.Crystalline.exists_isThetaMonomialFamily
+    (fun F ↦ (exists_isThetaMonomialFamily
       (levelCoordinateOperators R E N hdx hann F)
       (hint F _ (levelCoordinateOperators_isCoordinateExpansion R E N hdx hann F))).choose)
-    (fun F ↦ (_root_.Crystalline.exists_isThetaMonomialFamily
+    (fun F ↦ (exists_isThetaMonomialFamily
       (levelCoordinateOperators R E N hdx hann F)
       (hint F _ (levelCoordinateOperators_isCoordinateExpansion R E N hdx hann F))).choose_spec)
-    (fun F ↦ _root_.Crystalline.finite_thetaPow_notMem_pSmul_of_isTopologicallyQuasiNilpotent
+    (fun F ↦ finite_thetaPow_notMem_pSmul_of_isTopologicallyQuasiNilpotent
       p (D : Type u) Omega (L.sections F)
-      ((_root_.Crystalline.exists_isThetaMonomialFamily
+      ((exists_isThetaMonomialFamily
         (levelCoordinateOperators R E N hdx hann F)
         (hint F _ (levelCoordinateOperators_isCoordinateExpansion R E N hdx hann F))).choose_spec)
       (fun j x y ↦ levelCoordinateOperators_map_add R E N hdx hann F j x y)
@@ -179,7 +180,7 @@ variable {S : GlobalCrystallineSituation.{u}} (hp : IsNilpotent (S.p : Γ(S.X, �
 [Stacks, Proposition 60.21.1, Tag 07JN].** -/
 abbrev wholeSpaceCoordinateOperators (F : QuasiCoherentCrystal S) :
     ι → ((wholeSpaceLevelScalars hp 0).sections F → (wholeSpaceLevelScalars hp 0).sections F) :=
-  levelCoordinateOperators R E (_root_.Crystalline.uniformLevel (affineSituation S hp)) hdx
+  levelCoordinateOperators R E (uniformLevel (affineSituation S hp)) hdx
     (fun F e ↦ pow_smul_eq_zero_wholeSpaceLevelSections hp 0 e F) F
 
 /-- **The reduction datum of [Stacks, Lemma 60.17.3, Tag 07JG] at the system of levels of
@@ -197,7 +198,7 @@ def reduction07JGWholeSpaceOfThetaPow
         ((wholeSpaceSystemEnvelope hp 0).ring : Type u)
         ((wholeSpaceLevelScalars hp 0).sections F)}.Finite) :
     Reduction07JG S A (wholeSpaceSystemEnvelope hp 0).ring g Omega d S.p dx hp :=
-  (levelReduction07JGOfThetaPow R E (_root_.Crystalline.uniformLevel (affineSituation S hp)) hdx
+  (levelReduction07JGOfThetaPow R E (uniformLevel (affineSituation S hp)) hdx
     (fun F e ↦ pow_smul_eq_zero_wholeSpaceLevelSections hp 0 e F) thetaPow hfam
     hfin).toReduction07JG rfl
 
@@ -215,7 +216,7 @@ def reduction07JGWholeSpaceOfItems
         (((wholeSpaceLevelScalars hp 0).comparisonOfLevels F (E.comparison F)
           (E.comparison_restrict F) b).completedConnection S.p)) :
     Reduction07JG S A (wholeSpaceSystemEnvelope hp 0).ring g Omega d S.p dx hp :=
-  (levelReduction07JGOfItems R E (_root_.Crystalline.uniformLevel (affineSituation S hp)) hdx
+  (levelReduction07JGOfItems R E (uniformLevel (affineSituation S hp)) hdx
     (fun F e ↦ pow_smul_eq_zero_wholeSpaceLevelSections hp 0 e F) hint hqn).toReduction07JG rfl
 
 include hdx in
@@ -254,3 +255,4 @@ end WholeSpace
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

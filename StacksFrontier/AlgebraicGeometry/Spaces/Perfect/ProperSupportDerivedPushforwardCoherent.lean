@@ -40,6 +40,7 @@ the length of the window in which `E` has cohomology.
 * [Stacks Project, Tag 08FA](https://stacks.math.columbia.edu/tag/08FA)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.derivedModulePushforward_commShift
 attribute [local instance] AlgebraicGeometry.Space.derivedModulePushforward_isTriangulated
 attribute [local instance]
@@ -60,20 +61,21 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Coherent modules on an algebraic space form a weak Serre subcategory (Stacks 0754): they
 contain `0` and are closed under isomorphisms, kernels, cokernels and extensions (Stacks 07UC). -/
 theorem isCoherent_isWeakSerreClass_smallEtale (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (hF : IsAlgebraicSpace B S hS F) : (isCoherent.{u, u} B S hS F hF).IsWeakSerreClass where
+    (hF : IsAlgebraicSpace B S hS F) : (CategoryTheory.ObjectProperty.IsWeakSerreClass (isCoherent.{u, u} B S hS F hF)) where
 
 attribute [local instance] AlgebraicGeometry.Space.isCoherent_isWeakSerreClass_smallEtale
 
@@ -93,7 +95,7 @@ def derivedModulePushforwardSingleHomologyIso {X Y : AlgebraicSpaces B S hS} (f 
 let `𝓕` be a coherent `𝒪_X`-module with support proper over `Y`.  Then `Rf_*(𝓕[0])` lies in
 `D^b_Coh(𝒪_Y)`. -/
 theorem derivedCategoryBBounded_derivedModulePushforward_single_coherent
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f.hom)
     (hY : IsNoetherian B S hS hZ Y.obj)
     (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property F)
@@ -150,7 +152,7 @@ theorem derivedCategoryBBounded_derivedModulePushforward_single_coherent
 which is locally of finite type, with `Y` Noetherian.  Let `E` be an object of `D^b_Coh(𝒪_X)`
 such that the support of `Hⁱ(E)` is proper over `Y` for all `i`.  Then `Rf_*E` is an object of
 `D^b_Coh(𝒪_Y)`. -/
-theorem derivedCategoryBBounded_derivedModulePushforward (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem derivedCategoryBBounded_derivedModulePushforward (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f.hom)
     (hY : IsNoetherian B S hS hZ Y.obj)
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
@@ -171,10 +173,11 @@ theorem derivedCategoryBBounded_derivedModulePushforward (hZ : B.Contains (⊤_ 
     refine (DerivedCategory.isLE_iff E _).2 fun i hi => hb i ?_
     have := Int.self_le_toNat (b - a)
     omega
-  exact P.prop_of_isGE_of_isLE a _ E hGE hLE fun q _ _ =>
+  exact (CategoryTheory.ObjectProperty.prop_of_isGE_of_isLE P a _ E hGE hLE) fun q _ _ =>
     derivedCategoryBBounded_derivedModulePushforward_single_coherent B S hS hZ f hf hY _
       (hcoh q) (hsupp q)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

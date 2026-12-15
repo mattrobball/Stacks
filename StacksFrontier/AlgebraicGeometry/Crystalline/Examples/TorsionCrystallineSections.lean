@@ -50,6 +50,7 @@ morphism of `CRIS(X/S)` (`Crystalline.TorsionExample.tauAt_map`).
 * [Stacks Project, Tag 07IX](https://stacks.math.columbia.edu/tag/07IX)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -60,7 +61,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory DividedPowers Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.DividedPowers Opposite
 open Crystalline.DividedPowerScheme Crystalline.GlobalCrystallineSituation
 
 namespace Crystalline
@@ -424,3 +425,4 @@ end TorsionExample
 end Crystalline
 
 end
+end Stacks

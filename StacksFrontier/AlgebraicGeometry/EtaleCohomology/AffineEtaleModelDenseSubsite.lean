@@ -131,13 +131,13 @@ public theorem isDenseSubsite_down (K : Precoverage C) :
       refine le_antisymm le_top fun Y f _ => ?_
       exact ⟨⟨AsSmall.up.obj Y, 𝟙 _, f, Category.id_comp f⟩⟩
     functorPushforward_mem_iff := fun {Z S} => by
-      refine ⟨fun hS => ?_, (AsSmall.coverPreserving_down K).cover_preserve⟩
+      refine ⟨fun hS => ?_, (CategoryTheory.AsSmall.coverPreserving_down K).cover_preserve⟩
       have hS' : Sieve.functorPullback (AsSmall.up : C ⥤ AsSmall.{w} C) S ∈
           K.toGrothendieck (AsSmall.down.obj Z) := by
-        rw [← AsSmall.functorPushforward_down Z S]
+        rw [← CategoryTheory.AsSmall.functorPushforward_down Z S]
         exact hS
       refine (K.comap (AsSmall.down : AsSmall.{w} C ⥤ C)).toGrothendieck.superset_covering
-        ?_ ((AsSmall.coverPreserving_up K).cover_preserve hS')
+        ?_ ((CategoryTheory.AsSmall.coverPreserving_up K).cover_preserve hS')
       rintro Y f ⟨Z', g, i, hg, rfl⟩
       exact S.downward_closed hg i }
 
@@ -201,18 +201,18 @@ public instance toModel_isDenseSubsite :
       Site B S hS ⥤ AlgebraicGeometry.SmallAffineEtale B S hS).IsDenseSubsite
       (topology B S hS) (AlgebraicGeometry.SmallAffineEtale.topology B S hS) :=
     isDenseSubsite_down _
-  have h₁ := Functor.isDenseSubsite_comp
+  have h₁ := CategoryTheory.Functor.isDenseSubsite_comp
     (AlgebraicGeometry.SmallEtale.topology B S hS) S.smallEtaleTopology
     (MayerVietoris.topology S)
     (AlgebraicGeometry.SmallEtale.toEtaleSite B S hS)
     (AsSmall.up : S.Etale ⥤ MayerVietoris.Site S)
-  have h₂ := Functor.isDenseSubsite_comp
+  have h₂ := CategoryTheory.Functor.isDenseSubsite_comp
     (AlgebraicGeometry.SmallAffineEtale.topology B S hS)
     (AlgebraicGeometry.SmallEtale.topology B S hS) (MayerVietoris.topology S)
     (AlgebraicGeometry.SmallAffineEtale.inclusion B S hS)
     (AlgebraicGeometry.SmallEtale.toEtaleSite B S hS ⋙
       (AsSmall.up : S.Etale ⥤ MayerVietoris.Site S))
-  exact Functor.isDenseSubsite_comp
+  exact CategoryTheory.Functor.isDenseSubsite_comp
     (topology B S hS) (AlgebraicGeometry.SmallAffineEtale.topology B S hS)
     (MayerVietoris.topology S)
     (AsSmall.down : Site B S hS ⥤ AlgebraicGeometry.SmallAffineEtale B S hS)

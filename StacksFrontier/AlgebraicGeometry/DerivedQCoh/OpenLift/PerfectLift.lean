@@ -76,11 +76,11 @@ def sliceRestrictionMonoidal :
   letI := Stacks.DerivedTensor.ExtensionByZero.preservesFiniteLimits_restriction (ringedSite Rc) U
   letI := Stacks.DerivedTensor.ExtensionByZero.preservesFiniteColimits_restriction
     (ringedSite Rc) U
-  Functor.monoidalCompOf (derivedMonoidalStructure Rc)
+  CategoryTheory.Functor.monoidalCompOf (derivedMonoidalStructure Rc)
     (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal Rc)
     (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal ((ringedSite Rc).O.over U))
     (𝟭 _) (restriction (ringedSite Rc) U).mapDerivedCategory
-    (@reseatMonoidal _ _ (DerivedMonoidal.derivedMonoidal Rc) _ _ (derivedTensorMonoidalIso Rc)
+    (@CategoryTheory.MonoidalCategory.reseatMonoidal _ _ (DerivedMonoidal.derivedMonoidal Rc) _ _ (derivedTensorMonoidalIso Rc)
       (DerivedMonoidal.canonicalUnitIso Rc))
     (Stacks.Cohomology.DerivedRestriction.mapDerivedCategoryMonoidal (ringedSite Rc) U)
 
@@ -91,35 +91,35 @@ namespace CategoryTheory.Functor
 variable {C D D' : Type*} [Category C] [Category D] [Category D']
 
 /-- `Φ (F g)` is `R g` conjugated by a natural isomorphism `F ⋙ Φ ≅ R`. -/
-theorem map_map_eq_of_natIso (F : C ⥤ D) (Φ : D ⥤ D') (R : C ⥤ D') (ri : F ⋙ Φ ≅ R) {P Q : C}
+theorem _root_.Stacks.CategoryTheory.Functor.map_map_eq_of_natIso (F : C ⥤ D) (Φ : D ⥤ D') (R : C ⥤ D') (ri : F ⋙ Φ ≅ R) {P Q : C}
     (g : P ⟶ Q) : Φ.map (F.map g) = ri.hom.app P ≫ R.map g ≫ ri.inv.app Q := by
   rw [← ri.hom.naturality_assoc g, Iso.hom_inv_id_app, Category.comp_id]
   rfl
 
 /-- A factorization after `R` is a factorization after `F`, for `R ≅ F ⋙ Φ` with `Φ`
 faithful. -/
-theorem map_comp_eq_map_of_natIso (F : C ⥤ D) (Φ : D ⥤ D') (hΦ : Φ.Faithful) (R : C ⥤ D')
+theorem _root_.Stacks.CategoryTheory.Functor.map_comp_eq_map_of_natIso (F : C ⥤ D) (Φ : D ⥤ D') (hΦ : Φ.Faithful) (R : C ⥤ D')
     (ri : F ⋙ Φ ≅ R) {X Y Z : C} (b : X ⟶ Y) (a : F.obj Y ⟶ F.obj Z) (c : X ⟶ Z)
     (h : R.map b ≫ (ri.inv.app Y ≫ Φ.map a ≫ ri.hom.app Z) = R.map c) :
     F.map b ≫ a = F.map c := by
   apply Φ.map_injective
-  rw [Φ.map_comp, map_map_eq_of_natIso F Φ R ri b, map_map_eq_of_natIso F Φ R ri c, ← h]
+  rw [Φ.map_comp, Stacks.CategoryTheory.Functor.map_map_eq_of_natIso F Φ R ri b, Stacks.CategoryTheory.Functor.map_map_eq_of_natIso F Φ R ri c, ← h]
   simp only [Category.assoc, Iso.hom_inv_id_app, Functor.comp_obj, Category.comp_id]
 
 /-- A factorization after `F` is a factorization after `R`, for `R ≅ F ⋙ Φ` with `Φ`
 fully faithful. -/
-theorem map_comp_eq_map_of_natIso' (F : C ⥤ D) (Φ : D ⥤ D') (hΦ : Φ.Full)
+theorem _root_.Stacks.CategoryTheory.Functor.map_comp_eq_map_of_natIso' (F : C ⥤ D) (Φ : D ⥤ D') (hΦ : Φ.Full)
     (R : C ⥤ D') (ri : F ⋙ Φ ≅ R) {X Y Z : C} (b : X ⟶ Y) (α : R.obj Y ⟶ R.obj Z) (c : X ⟶ Z)
     (h : F.map b ≫ Φ.preimage (ri.hom.app Y ≫ α ≫ ri.inv.app Z) = F.map c) :
     R.map b ≫ α = R.map c := by
   have h' := congrArg Φ.map h
-  rw [Φ.map_comp, Φ.map_preimage, map_map_eq_of_natIso F Φ R ri b,
-    map_map_eq_of_natIso F Φ R ri c] at h'
+  rw [Φ.map_comp, Φ.map_preimage, Stacks.CategoryTheory.Functor.map_map_eq_of_natIso F Φ R ri b,
+    Stacks.CategoryTheory.Functor.map_map_eq_of_natIso F Φ R ri c] at h'
   simpa only [Category.assoc, Iso.inv_hom_id_app, Functor.comp_obj, Category.comp_id,
     Iso.inv_hom_id_app_assoc] using congrArg (ri.inv.app X ≫ · ≫ ri.hom.app Z) h'
 
 /-- A factorization is transported along a natural isomorphism. -/
-theorem map_comp_eq_map_of_iso (R R' : C ⥤ D) (ψ : R ≅ R') {X Y Z : C} (β : X ⟶ Y)
+theorem _root_.Stacks.CategoryTheory.Functor.map_comp_eq_map_of_iso (R R' : C ⥤ D) (ψ : R ≅ R') {X Y Z : C} (β : X ⟶ Y)
     (a : R'.obj Y ⟶ R'.obj Z) (γ : X ⟶ Z)
     (h : R.map β ≫ ψ.hom.app Y ≫ a ≫ ψ.inv.app Z = R.map γ) : R'.map β ≫ a = R'.map γ := by
   have e : ∀ {P Q : C} (g : P ⟶ Q), R'.map g = ψ.inv.app P ≫ R.map g ≫ ψ.hom.app Q :=
@@ -129,14 +129,14 @@ theorem map_comp_eq_map_of_iso (R R' : C ⥤ D) (ψ : R ≅ R') {X Y Z : C} (β 
 
 /-- An isomorphism after `R` is an isomorphism after `F`, for `R ≅ F ⋙ Φ` with `Φ` fully
 faithful. -/
-theorem isIso_map_of_natIso (F : C ⥤ D) (Φ : D ⥤ D') (hΦ : Φ.Full) (hΦ' : Φ.Faithful)
+theorem _root_.Stacks.CategoryTheory.Functor.isIso_map_of_natIso (F : C ⥤ D) (Φ : D ⥤ D') (hΦ : Φ.Full) (hΦ' : Φ.Faithful)
     (R : C ⥤ D') (ri : F ⋙ Φ ≅ R) {X Y : C} (g : X ⟶ Y) (h : IsIso (R.map g)) :
     IsIso (F.map g) := by
   have : IsIso (Φ.map (F.map g)) := (NatIso.isIso_map_iff ri g).mpr h
   exact (FullyFaithful.ofFullyFaithful Φ).isIso_of_isIso_map (F.map g)
 
 /-- An isomorphism after `F` is an isomorphism after `R`, for `R ≅ F ⋙ Φ`. -/
-theorem isIso_map_of_natIso' (F : C ⥤ D) (Φ : D ⥤ D') (R : C ⥤ D') (ri : F ⋙ Φ ≅ R) {X Y : C}
+theorem _root_.Stacks.CategoryTheory.Functor.isIso_map_of_natIso' (F : C ⥤ D) (Φ : D ⥤ D') (R : C ⥤ D') (ri : F ⋙ Φ ≅ R) {X Y : C}
     (g : X ⟶ Y) (h : IsIso (F.map g)) : IsIso (R.map g) :=
   (NatIso.isIso_map_iff ri g).mp (Functor.map_isIso Φ (F.map g))
 
@@ -164,7 +164,7 @@ def derivedRestrictionIsoDerivedRestrictModules {A : CommRingCat.{u}} (U : (Spec
     derivedRestriction (Spec A).ringCatSheaf U ≅
       AlgebraicGeometry.RingedSpace.derivedRestrictModules (Spec A).toRingedSpace U :=
   Koszul.DerivedSystem.derivedRestrictionIsoMapDerivedCategory U ≪≫
-    @Functor.mapDerivedCategoryCongr _ _ _ _ _ _ _ _ _ _
+    @CategoryTheory.Functor.mapDerivedCategoryCongr _ _ _ _ _ _ _ _ _ _
       (ExtensionByZeroModules.jStar_additive U (Spec A).ringCatSheaf)
       (Koszul.DerivedSystem.jStar_preservesFiniteLimits (Spec A).ringCatSheaf U)
       (Koszul.DerivedSystem.jStar_preservesFiniteColimits (Spec A).ringCatSheaf U)

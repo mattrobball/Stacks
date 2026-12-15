@@ -103,7 +103,7 @@ public theorem laurentCongrUnitalHom_app (e : L ≅ L') (n : ℤ) :
 
 section Generator
 
-open CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory.MonoidalCategory
 
 attribute [local instance] Stacks.PullbackGradedAlgebra.monoidalCategory
 
@@ -259,7 +259,7 @@ public theorem strictlyEquivalent_quadruple {P Q : F1Pair A TA f}
 quadruple a pair determines, read in the quotient by strict equivalence; well defined by
 `strictlyEquivalent_quadruple`. -/
 public def quadrupleClass :
-    F1 A TA f → Quotient (Quadruple.setoid f (situationAlgebra A) (1 : ℤ)) :=
+    F1 A TA f → _root_.Quotient (Quadruple.setoid f (situationAlgebra A) (1 : ℤ)) :=
   Quot.lift (fun P => Quotient.mk _ (P.quadruple A TA f)) <| by
     intro P Q h
     induction h with

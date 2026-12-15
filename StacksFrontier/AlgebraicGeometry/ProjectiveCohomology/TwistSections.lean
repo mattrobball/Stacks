@@ -101,10 +101,10 @@ variable {f : A} {k : ℕ}
 /-- Multiplying a numerator of degree `m * k + d` by an element of degree `n * k` gives one of
 degree `(n + m) * k + d`. -/
 private theorem mul_mem_integerGrading_add_mul {x a : A} {c n m N : ℕ} {d : ℤ} (hx : x ∈ 𝒜 c)
-    (hc : c = n * k) (ha : a ∈ integerGrading 𝒜 ((m * k : ℕ) + d)) (hN : n + m = N) :
-    x * a ∈ integerGrading 𝒜 ((N * k : ℕ) + d) := by
+    (hc : c = n * k) (ha : a ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading 𝒜 ((m * k : ℕ) + d)) (hN : n + m = N) :
+    x * a ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading 𝒜 ((N * k : ℕ) + d) := by
   subst hc hN
-  convert mul_mem_integerGrading 𝒜 hx ha using 2
+  convert AlgebraicGeometry.ProjectiveSpectrum.Proj.mul_mem_integerGrading 𝒜 hx ha using 2
   push_cast; ring
 
 /-- The degree `d` part of the localization `A[1/f]` of a graded ring at a homogeneous element
@@ -113,15 +113,15 @@ numerator is homogeneous of degree `m * k + d`. -/
 @[ega "II 2.2.1", ega "II 2.2.7" "partial, special case", ega "II 8.2.1" "special case"]
 def awayGradingAddSubgroup (hf : f ∈ 𝒜 k) (d : ℤ) :
     AddSubgroup (LocalizedModule.Away f A) where
-  carrier := {z | ∃ (m : ℕ) (a : A), a ∈ integerGrading 𝒜 ((m * k : ℕ) + d) ∧
+  carrier := {z | ∃ (m : ℕ) (a : A), a ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading 𝒜 ((m * k : ℕ) + d) ∧
       z = LocalizedModule.mk a ⟨f ^ m, by exact ⟨m, rfl⟩⟩}
   zero_mem' := ⟨0, 0, zero_mem _, (LocalizedModule.zero_mk _).symm⟩
   add_mem' := by
     rintro x y ⟨m₁, a₁, h₁, rfl⟩ ⟨m₂, a₂, h₂, rfl⟩
     refine ⟨m₁ + m₂, f ^ m₂ * a₁ + f ^ m₁ * a₂, add_mem ?_ ?_, ?_⟩
-    · convert mul_mem_integerGrading 𝒜 (SetLike.pow_mem_graded m₂ hf) h₁ using 2
+    · convert AlgebraicGeometry.ProjectiveSpectrum.Proj.mul_mem_integerGrading 𝒜 (SetLike.pow_mem_graded m₂ hf) h₁ using 2
       push_cast [smul_eq_mul]; ring
-    · convert mul_mem_integerGrading 𝒜 (SetLike.pow_mem_graded m₁ hf) h₂ using 2
+    · convert AlgebraicGeometry.ProjectiveSpectrum.Proj.mul_mem_integerGrading 𝒜 (SetLike.pow_mem_graded m₁ hf) h₂ using 2
       push_cast [smul_eq_mul]; ring
     · rw [LocalizedModule.mk_add_mk]
       refine congrArg₂ _ ?_ (Subtype.ext ?_)
@@ -140,7 +140,7 @@ def awayGrading (hf : f ∈ 𝒜 k) (d : ℤ) : Submodule ℤ (LocalizedModule.A
 /-- Membership in the degree `d` part of `A[1/f]`: being a fraction `a / fᵐ` with `a`
 homogeneous of degree `m * k + d`. -/
 theorem mem_awayGrading {hf : f ∈ 𝒜 k} {d : ℤ} {z : LocalizedModule.Away f A} :
-    z ∈ awayGrading 𝒜 hf d ↔ ∃ (m : ℕ) (a : A), a ∈ integerGrading 𝒜 ((m * k : ℕ) + d) ∧
+    z ∈ awayGrading 𝒜 hf d ↔ ∃ (m : ℕ) (a : A), a ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading 𝒜 ((m * k : ℕ) + d) ∧
       z = LocalizedModule.mk a ⟨f ^ m, by exact ⟨m, rfl⟩⟩ := Iff.rfl
 
 /-- Two fractions with the same denominator add by adding their numerators. -/
@@ -162,7 +162,7 @@ theorem mk_sum {S : Submonoid A} {ι : Type*} (t : Finset ι) (g : ι → A) (s 
 /-- A fraction `a / fᵐ` with `a` homogeneous of degree `m * k + d` lies in the degree `d` part
 of `A[1/f]`. -/
 theorem mk_mem_awayGrading (hf : f ∈ 𝒜 k) {d : ℤ} {m : ℕ} {a : A}
-    (ha : a ∈ integerGrading 𝒜 ((m * k : ℕ) + d)) :
+    (ha : a ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading 𝒜 ((m * k : ℕ) + d)) :
     LocalizedModule.mk a (⟨f ^ m, by exact ⟨m, rfl⟩⟩ : Submonoid.powers f) ∈
       awayGrading 𝒜 hf d :=
   ⟨m, a, ha, rfl⟩
@@ -183,7 +183,7 @@ when it is a fraction `a / fᵐ` with `a` homogeneous of degree `m * k + d`. -/
 @[ega "II 8.2.7" "partial", ega "II 8.2.9" "partial"]
 theorem mem_degreeZeroLocalization_twistGrading_iff (hf : f ∈ 𝒜 k) (d : ℤ)
     (z : LocalizedModule.Away f A) :
-    z ∈ GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 d) f ↔
+    z ∈ GradedModuleDegreeZeroLocalization 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 d) f ↔
       z ∈ awayGrading 𝒜 hf d := by
   constructor
   · intro hz
@@ -235,7 +235,7 @@ theorem mem_degreeZeroLocalization_twistGrading_iff (hf : f ∈ 𝒜 k) (d : ℤ
 /-- The degree-`d` part `awayGrading` has the same underlying set as the `A₍f₎`-submodule
 `GradedModuleDegreeZeroLocalization` of the shifted module `A(d)`. -/
 theorem coe_degreeZeroLocalization_twistGrading (hf : f ∈ 𝒜 k) (d : ℤ) :
-    (GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 d) f :
+    (GradedModuleDegreeZeroLocalization 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 d) f :
         Set (LocalizedModule.Away f A)) =
       (awayGrading 𝒜 hf d : Set (LocalizedModule.Away f A)) :=
   Set.ext fun z => mem_degreeZeroLocalization_twistGrading_iff 𝒜 hf d z
@@ -257,22 +257,22 @@ theorem iSup_awayGrading_eq_top (hf : f ∈ 𝒜 k) :
 /-- Homogeneous elements of pairwise distinct degrees `c + e`, for `e` in a finite set of
 integers, that sum to zero all vanish. -/
 theorem eq_zero_of_sum_integerGrading_eq_zero {s : Finset ℤ} (c : ℤ) (x : ℤ → A)
-    (hx : ∀ e ∈ s, x e ∈ integerGrading 𝒜 (c + e)) (h0 : ∑ e ∈ s, x e = 0) :
+    (hx : ∀ e ∈ s, x e ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading 𝒜 (c + e)) (h0 : ∑ e ∈ s, x e = 0) :
     ∀ e ∈ s, x e = 0 := by
   classical
-  have hindep : iSupIndep (integerGrading 𝒜) :=
-    (DirectSum.Decomposition.isInternal (integerGrading 𝒜)).submodule_iSupIndep
+  have hindep : iSupIndep (AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading 𝒜) :=
+    (DirectSum.Decomposition.isInternal (AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading 𝒜)).submodule_iSupIndep
   intro e he
   have hmem : c + e ∈ s.map ⟨(c + ·), add_right_injective c⟩ :=
     Finset.mem_map.mpr ⟨e, he, rfl⟩
-  have hall : ∀ j ∈ s.map ⟨(c + ·), add_right_injective c⟩, x (j - c) ∈ integerGrading 𝒜 j := by
+  have hall : ∀ j ∈ s.map ⟨(c + ·), add_right_injective c⟩, x (j - c) ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading 𝒜 j := by
     intro j hj
     obtain ⟨e', he', rfl⟩ := Finset.mem_map.mp hj
     simpa using hx e' he'
   have hsum : ∑ j ∈ s.map ⟨(c + ·), add_right_injective c⟩, x (j - c) = 0 := by
     rw [Finset.sum_map]
     simpa using h0
-  have := (iSupIndep_iff_finsetSum_eq_zero_imp_eq_zero (integerGrading 𝒜)).mp hindep
+  have := (iSupIndep_iff_finsetSum_eq_zero_imp_eq_zero (AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading 𝒜)).mp hindep
     (s.map ⟨(c + ·), add_right_injective c⟩) (fun j => x (j - c)) hall hsum (c + e) hmem
   simpa using this
 
@@ -294,7 +294,7 @@ theorem iSupIndep_awayGrading (hf : f ∈ 𝒜 k) :
   classical
   rw [iSupIndep_iff_finsetSum_eq_zero_imp_eq_zero]
   intro s v hv hv0
-  have hex : ∀ e ∈ s, ∃ (m : ℕ) (a : A), a ∈ integerGrading 𝒜 ((m * k : ℕ) + e) ∧
+  have hex : ∀ e ∈ s, ∃ (m : ℕ) (a : A), a ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading 𝒜 ((m * k : ℕ) + e) ∧
       v e = LocalizedModule.mk a (⟨f ^ m, by exact ⟨m, rfl⟩⟩ : Submonoid.powers f) :=
     fun e he => hv e he
   choose! m a ham hav using hex
@@ -302,7 +302,7 @@ theorem iSupIndep_awayGrading (hf : f ∈ 𝒜 k) :
   have hle : ∀ e ∈ s, m e ≤ M := fun e he =>
     Finset.single_le_sum (f := m) (fun _ _ => Nat.zero_le _) he
   set b : ℤ → A := fun e => f ^ (M - m e) * a e with hb
-  have hbmem : ∀ e ∈ s, b e ∈ integerGrading 𝒜 ((M * k : ℕ) + e) := by
+  have hbmem : ∀ e ∈ s, b e ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading 𝒜 ((M * k : ℕ) + e) := by
     intro e he
     exact mul_mem_integerGrading_add_mul 𝒜 (SetLike.pow_mem_graded (M - m e) hf) (smul_eq_mul ..)
       (ham e he) (Nat.sub_add_cancel (hle e he))
@@ -350,22 +350,22 @@ the localization `A[1/f]`.** This is the identification of the Čech terms in th
 [Stacks, Tag 01XT]; it is [Stacks, Tag 01M6] part (3) for the shifted module `A(d)`, combined
 with the description of the degree-`d` part as single fractions. -/
 def sectionsTwistEquivAwayGrading (hf : f ∈ 𝒜 k) (hk : 0 < k) (d : ℤ) :
-    ((twistingSheaf 𝒜 d).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) ≃+
+    ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 d).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) ≃+
       awayGrading 𝒜 hf d where
-  toFun s := ⟨((associatedModuleSheafStandardOpenEquiv 𝒜 (twistGrading (S := A) 𝒜 d) hf hk s :
+  toFun s := ⟨((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 d) hf hk s :
       LocalizedModule.Away f A)),
     (mem_degreeZeroLocalization_twistGrading_iff 𝒜 hf d _).mp
-      (associatedModuleSheafStandardOpenEquiv 𝒜 (twistGrading (S := A) 𝒜 d) hf hk s).property⟩
-  invFun z := (associatedModuleSheafStandardOpenEquiv 𝒜 (twistGrading (S := A) 𝒜 d) hf hk).symm
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 d) hf hk s).property⟩
+  invFun z := (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 d) hf hk).symm
     ⟨(z : LocalizedModule.Away f A),
       (mem_degreeZeroLocalization_twistGrading_iff 𝒜 hf d _).mpr z.property⟩
   left_inv s :=
-    (associatedModuleSheafStandardOpenEquiv 𝒜 (twistGrading (S := A) 𝒜 d) hf hk).symm_apply_apply s
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 d) hf hk).symm_apply_apply s
   right_inv z := by
     refine Subtype.ext ?_
     simp only
-    rw [(associatedModuleSheafStandardOpenEquiv 𝒜
-      (twistGrading (S := A) 𝒜 d) hf hk).apply_symm_apply]
+    rw [(AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒜
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 d) hf hk).apply_symm_apply]
   map_add' s t := by
     refine Subtype.ext ?_
     simp
@@ -374,9 +374,9 @@ def sectionsTwistEquivAwayGrading (hf : f ∈ 𝒜 k) (hk : 0 < k) (d : ℤ) :
 namely of the `HomogeneousLocalization.Away 𝒜 f`-linear equivalence
 `associatedModuleSheafStandardOpenEquiv`. -/
 theorem coe_sectionsTwistEquivAwayGrading (hf : f ∈ 𝒜 k) (hk : 0 < k) (d : ℤ)
-    (s : (twistingSheaf 𝒜 d).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
+    (s : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 d).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
     ((sectionsTwistEquivAwayGrading 𝒜 hf hk d s : LocalizedModule.Away f A)) =
-      (associatedModuleSheafStandardOpenEquiv 𝒜 (twistGrading (S := A) 𝒜 d) hf hk s :
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 d) hf hk s :
         LocalizedModule.Away f A) := rfl
 
 end Sections
@@ -403,7 +403,7 @@ theorem iInf_projectiveSpectrum_basicOpen_X {n r : ℕ} (s : Fin (r + 1) → Fin
 intersection `D₊(T_{i₀} ⋯ T_{i_p})` of coordinate standard opens of `Proj R[T₀, …, Tₙ]` are the
 degree-`d` part of `R[T₀, …, Tₙ, 1/(T_{i₀} ⋯ T_{i_p})]`. -/
 def sectionsTwistProdXEquiv {n r : ℕ} (s : Fin (r + 1) → Fin (n + 1)) (d : ℤ) :
-    ((twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.obj
+    ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.obj
         (op (ProjectiveSpectrum.basicOpen _ (∏ j, MvPolynomial.X (s j))))) ≃+
       awayGrading (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)
         (prod_X_mem_degree R s) d :=

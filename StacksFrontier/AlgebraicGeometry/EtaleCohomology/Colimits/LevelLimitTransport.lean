@@ -25,7 +25,7 @@ namespace Stacks.EtaleCohomology.TransitionBaseChange
 
 universe v u
 
-open AlgebraicGeometry AlgebraicGeometry.Scheme CategoryTheory.Sites.InverseSystem
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme CategoryTheory.Sites.InverseSystem
   InverseSystemOfFiniteSites Stacks.WeakSites.ExtColimit
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
@@ -96,7 +96,7 @@ omit [Nonempty I] [IsDirected I (· ≤ ·)] in
 theorem isContinuous_limitSmallMathlib :
     (limitSmallMathlib (c := c) (hX := hX)).IsContinuous
       (limitPrecoverageRaised (c := c) (hX := hX)).toGrothendieck (smallEtaleTopology c.pt) := by
-  have := AsSmall.isDenseSubsite_down (AlgebraicGeometry.SmallAffineEtale.precoverage B c.pt hX)
+  have := CategoryTheory.AsSmall.isDenseSubsite_down (AlgebraicGeometry.SmallAffineEtale.precoverage B c.pt hX)
   have := Stacks.EtaleCohomology.BaseChangeAlgebraSystem.isDenseSubsite_smallAffineEtaleInclusion
     B c.pt hX
   have := AlgebraicGeometry.SmallEtale.isContinuous_toEtaleSite B c.pt hX
@@ -163,7 +163,7 @@ theorem legFlat_transition (𝓜 : Sheaf (smallEtaleTopology d.pt) Ab.{max u v +
   have htr : (smallEtaleAdjunctionAb (stageProj E d j)).homEquiv _ _ (transitionFlat E d 𝓜 a) =
       (smallEtaleAdjunctionAb (stageProj E d i)).unit.app 𝓜 ≫
         (projPushComp E d a).inv.app ((smallEtalePullbackAb (stageProj E d i)).obj 𝓜) :=
-    PushforwardCocone.homEquiv_transitionPushforward
+    CategoryTheory.PushforwardCocone.homEquiv_transitionPushforward
       (P := fun {i j : E.system.I} (a : i ⟶ j) => smallEtalePushforwardAb (stageMor E a))
       (fun i => smallEtaleAdjunctionAb (stageProj E d i)) (fun a => projPushComp E d a) 𝓜 a
   rw [homEquiv_legFlat, Adjunction.homEquiv_naturality_right, htr]

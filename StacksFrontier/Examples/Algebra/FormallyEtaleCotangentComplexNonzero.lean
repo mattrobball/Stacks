@@ -53,7 +53,7 @@ namespace Stacks.Examples
 
 section CotangentComplex
 
-open CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory.MonoidalCategory
 
 /-- Vanishing of a left derived map is carried along a post-composition which preserves
 homology: the converse direction of `Stacks.NoncommChangeOfRings.leftDerived_map_eq_zero_of_comp`,

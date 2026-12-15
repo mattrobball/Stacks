@@ -77,17 +77,19 @@ with Stacks 0AJI and Stacks 0AQ8, which this library does not have without hypot
 * [Stacks Project, Tag 0GHD](https://stacks.math.columbia.edu/tag/0GHD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section CompletionSquares
 
@@ -161,7 +163,7 @@ namespace Artin
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace ContractionSituation
 
@@ -647,3 +649,4 @@ end Artin
 end AlgebraicGeometry
 
 end
+end Stacks

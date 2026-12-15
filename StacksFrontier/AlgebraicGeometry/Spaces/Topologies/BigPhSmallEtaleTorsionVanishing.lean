@@ -40,13 +40,15 @@ Part (1) of Stacks 0DGT is
 * [Stacks Project, Tag 0DGT](https://stacks.math.columbia.edu/tag/0DGT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The higher direct images of the ph-to-étale comparison vanish on torsion sheaves, for the
 schemes of a big ph site** (Stacks 0DE4, part (1), second half). For a scheme `X` of a big ph site
@@ -62,7 +64,7 @@ public theorem phEtaleHigherDirectImageVanishingOnSchemes (B : BigPHSite.{u}) :
 
 namespace BigPHSpaceSite
 
-variable {S : Scheme.{u}} (P : BigPHSpaceSite S) (E : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (P : BigPHSpaceSite S) (E : BigEtaleSpaceSite S)
   (h : P.fppfSite = E.fppfSite)
 
 /-- **Stacks 0DGT, part (2).** Let `X` be an algebraic space and `ℱ` a torsion abelian sheaf on
@@ -88,3 +90,4 @@ end BigPHSpaceSite
 end AlgebraicGeometry
 
 end
+end Stacks

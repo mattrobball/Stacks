@@ -47,6 +47,7 @@ algebra's own, and `AddCommGroup.toIntModule` is selected ahead of it, so a pure
 elaborated at a `ℤ`-action only propositionally equal to the one in the type. The instance is
 therefore removed in the section in which pure tensors are written.
 -/
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite TensorProduct Polynomial
@@ -725,3 +726,4 @@ theorem not_forall_projective_of_isLinearlyAdequate :
 end AdequateFunctor
 
 end
+end Stacks

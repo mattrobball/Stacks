@@ -56,54 +56,54 @@ variable {C : Type*} [Category* C] [HasZeroMorphisms C] [HasZeroObject C]
 
 /-- **The comparisons of the stupid filtration are natural in the complex.** Both composites are
 determined by their composites with the monomorphism `σ^{≥a}L ⟶ L`. -/
-lemma stupidTruncMap_stupidTruncGEMapLE {a b : ℤ} (h : a ≤ b) :
-    stupidTruncMap φ (embeddingUpIntGE b) ≫ stupidTruncGEMapLE L h =
-      stupidTruncGEMapLE K h ≫ stupidTruncMap φ (embeddingUpIntGE a) := by
+lemma _root_.Stacks.StacksDraft.StupidTruncation.stupidTruncMap_stupidTruncGEMapLE {a b : ℤ} (h : a ≤ b) :
+    stupidTruncMap φ (embeddingUpIntGE b) ≫ Stacks.StacksDraft.StupidTruncation.stupidTruncGEMapLE L h =
+      Stacks.StacksDraft.StupidTruncation.stupidTruncGEMapLE K h ≫ stupidTruncMap φ (embeddingUpIntGE a) := by
   apply (cancel_mono (ιStupidTrunc L (embeddingUpIntGE a))).1
-  rw [Category.assoc, stupidTruncGEMapLE_ι, ιStupidTrunc_naturality, Category.assoc,
-    ιStupidTrunc_naturality, ← Category.assoc, stupidTruncGEMapLE_ι]
+  rw [Category.assoc, Stacks.StacksDraft.StupidTruncation.stupidTruncGEMapLE_ι, ιStupidTrunc_naturality, Category.assoc,
+    ιStupidTrunc_naturality, ← Category.assoc, Stacks.StacksDraft.StupidTruncation.stupidTruncGEMapLE_ι]
 
 /-- **The projection of the stupid filtration onto its bottom term is natural in the complex.** -/
-lemma stupidTruncMap_stupidTruncGEπ (p : ℤ) :
-    stupidTruncMap φ (embeddingUpIntGE p) ≫ stupidTruncGEπ L p =
-      stupidTruncGEπ K p ≫ (single C (.up ℤ) p).map (φ.f p) := by
+lemma _root_.Stacks.StacksDraft.StupidTruncation.stupidTruncMap_stupidTruncGEπ (p : ℤ) :
+    stupidTruncMap φ (embeddingUpIntGE p) ≫ Stacks.StacksDraft.StupidTruncation.stupidTruncGEπ L p =
+      Stacks.StacksDraft.StupidTruncation.stupidTruncGEπ K p ≫ (single C (.up ℤ) p).map (φ.f p) := by
   apply to_single_hom_ext
   have hp : (embeddingUpIntGE p).f (p - p).toNat = p := by
     change p + (((p - p).toNat : ℤ)) = p; omega
   have hnat := stupidTruncMap_stupidTruncXIso_hom φ (embeddingUpIntGE p) hp
-  simp only [HomologicalComplex.comp_f, stupidTruncGEπ_f, single_map_f_self, Category.assoc,
+  simp only [HomologicalComplex.comp_f, Stacks.StacksDraft.StupidTruncation.stupidTruncGEπ_f, single_map_f_self, Category.assoc,
     Iso.inv_hom_id_assoc]
   rw [← Category.assoc, hnat, Category.assoc]
 
 /-- **The morphism of stupid-filtration short exact sequences** induced by a morphism of
 complexes: the two brutal truncations and the degree-`p` terms, each mapped by `φ`. -/
-noncomputable def stupidTruncGEShortComplexMap (p : ℤ) :
-    stupidTruncGEShortComplex K p ⟶ stupidTruncGEShortComplex L p where
+noncomputable def _root_.Stacks.StacksDraft.StupidTruncation.stupidTruncGEShortComplexMap (p : ℤ) :
+    Stacks.StacksDraft.StupidTruncation.stupidTruncGEShortComplex K p ⟶ Stacks.StacksDraft.StupidTruncation.stupidTruncGEShortComplex L p where
   τ₁ := stupidTruncMap φ (embeddingUpIntGE (p + 1))
   τ₂ := stupidTruncMap φ (embeddingUpIntGE p)
   τ₃ := (single C (.up ℤ) p).map (φ.f p)
-  comm₁₂ := stupidTruncMap_stupidTruncGEMapLE φ (show p ≤ p + 1 by omega)
-  comm₂₃ := stupidTruncMap_stupidTruncGEπ φ p
+  comm₁₂ := Stacks.StacksDraft.StupidTruncation.stupidTruncMap_stupidTruncGEMapLE φ (show p ≤ p + 1 by omega)
+  comm₂₃ := Stacks.StacksDraft.StupidTruncation.stupidTruncMap_stupidTruncGEπ φ p
 
 /-- The first component of `stupidTruncGEShortComplexMap φ p` is the map
 `σ^{≥p+1}K ⟶ σ^{≥p+1}L` induced by `φ`. -/
 @[simp]
-lemma stupidTruncGEShortComplexMap_τ₁ (p : ℤ) :
-    (stupidTruncGEShortComplexMap φ p).τ₁ = stupidTruncMap φ (embeddingUpIntGE (p + 1)) :=
+lemma _root_.Stacks.StacksDraft.StupidTruncation.stupidTruncGEShortComplexMap_τ₁ (p : ℤ) :
+    (Stacks.StacksDraft.StupidTruncation.stupidTruncGEShortComplexMap φ p).τ₁ = stupidTruncMap φ (embeddingUpIntGE (p + 1)) :=
   rfl
 
 /-- The second component of `stupidTruncGEShortComplexMap φ p` is the map
 `σ^{≥p}K ⟶ σ^{≥p}L` induced by `φ`. -/
 @[simp]
-lemma stupidTruncGEShortComplexMap_τ₂ (p : ℤ) :
-    (stupidTruncGEShortComplexMap φ p).τ₂ = stupidTruncMap φ (embeddingUpIntGE p) :=
+lemma _root_.Stacks.StacksDraft.StupidTruncation.stupidTruncGEShortComplexMap_τ₂ (p : ℤ) :
+    (Stacks.StacksDraft.StupidTruncation.stupidTruncGEShortComplexMap φ p).τ₂ = stupidTruncMap φ (embeddingUpIntGE p) :=
   rfl
 
 /-- The third component of `stupidTruncGEShortComplexMap φ p` is the map of single complexes
 in degree `p` induced by `φ.f p`. -/
 @[simp]
-lemma stupidTruncGEShortComplexMap_τ₃ (p : ℤ) :
-    (stupidTruncGEShortComplexMap φ p).τ₃ = (single C (.up ℤ) p).map (φ.f p) :=
+lemma _root_.Stacks.StacksDraft.StupidTruncation.stupidTruncGEShortComplexMap_τ₃ (p : ℤ) :
+    (Stacks.StacksDraft.StupidTruncation.stupidTruncGEShortComplexMap φ p).τ₃ = (single C (.up ℤ) p).map (φ.f p) :=
   rfl
 
 end Naturality
@@ -112,7 +112,7 @@ end StacksDraft.StupidTruncation
 
 namespace Stacks.DerivedCategory.BoundedInduction
 
-open StacksDraft.StupidTruncation
+open _root_.StacksDraft.StupidTruncation
 
 variable {A : Type*} [Category* A] [Abelian A] [HasDerivedCategory A]
   {D : Type*} [Category* D] [HasZeroObject D] [Preadditive D] [HasShift D ℤ]
@@ -122,9 +122,9 @@ variable {A : Type*} [Category* A] [Abelian A] [HasDerivedCategory A]
 /-- The morphism of distinguished triangles of the `p`-th stupid filtration step induced by a
 morphism of complexes. -/
 noncomputable def stupidTruncGETriangleMap {K L : CochainComplex A ℤ} (φ : K ⟶ L) (p : ℤ) :
-    stupidTruncGETriangle K p ⟶ stupidTruncGETriangle L p :=
-  DerivedCategory.triangleOfSES.map (stupidTruncGEShortComplex_shortExact K p)
-    (stupidTruncGEShortComplex_shortExact L p) (stupidTruncGEShortComplexMap φ p)
+    StacksDraft.StupidTruncation.stupidTruncGETriangle K p ⟶ StacksDraft.StupidTruncation.stupidTruncGETriangle L p :=
+  DerivedCategory.triangleOfSES.map (StacksDraft.StupidTruncation.stupidTruncGEShortComplex_shortExact K p)
+    (StacksDraft.StupidTruncation.stupidTruncGEShortComplex_shortExact L p) (StacksDraft.StupidTruncation.stupidTruncGEShortComplexMap φ p)
 
 /-- The induction step: if `Φ` inverts the truncation `σ^{≥p+1}φ` and the degree-`p` component of
 `φ`, it inverts `σ^{≥p}φ`. -/
@@ -134,8 +134,8 @@ lemma isIso_map_Q_map_stupidTruncMap_of_succ {K L : CochainComplex A ℤ} (φ : 
     IsIso (Φ.map (DerivedCategory.Q.map (stupidTruncMap φ (embeddingUpIntGE p)))) := by
   have := Pretriangulated.isIso₂_of_isIso₁₃
     (Φ.mapTriangle.map (stupidTruncGETriangleMap φ p))
-    (Φ.map_distinguished _ (stupidTruncGETriangle_distinguished K p))
-    (Φ.map_distinguished _ (stupidTruncGETriangle_distinguished L p)) h₁ h₃
+    (Φ.map_distinguished _ (StacksDraft.StupidTruncation.stupidTruncGETriangle_distinguished K p))
+    (Φ.map_distinguished _ (StacksDraft.StupidTruncation.stupidTruncGETriangle_distinguished L p)) h₁ h₃
   exact this
 
 omit [HasZeroObject D] [Preadditive D] [HasShift D ℤ] [∀ n : ℤ, (shiftFunctor D n).Additive]
@@ -150,7 +150,7 @@ lemma isIso_map_Q_map_stupidTruncMap_of_upper {K L : CochainComplex A ℤ} (φ :
     ext i
     refine IsZero.eq_of_src ?_ _ _
     by_cases hpi : p ≤ i
-    · exact (hM i hpi).of_iso (stupidTruncGEXIso M p i hpi)
+    · exact (hM i hpi).of_iso (StacksDraft.StupidTruncation.stupidTruncGEXIso M p i hpi)
     · exact CochainComplex.isZero_of_isStrictlyGE _ p i (by omega)
   have hiso : IsIso (DerivedCategory.Q.map (stupidTruncMap φ (embeddingUpIntGE p))) :=
     IsZero.isIso (Functor.map_isZero _ (hz K hK)) (Functor.map_isZero _ (hz L hL)) _
@@ -189,7 +189,7 @@ theorem isIso_map_Q_map_of_isIso_map_singleFunctor_map {K L : CochainComplex A �
       IsIso (ιStupidTrunc M (embeddingUpIntGE a)) := by
     have (i : ℤ) : IsIso ((ιStupidTrunc M (embeddingUpIntGE a)).f i) := by
       by_cases hai : a ≤ i
-      · rw [ιStupidTruncGE_f M a i hai]; infer_instance
+      · rw [StacksDraft.StupidTruncation.ιStupidTruncGE_f M a i hai]; infer_instance
       · exact IsZero.isIso (CochainComplex.isZero_of_isStrictlyGE _ a i (by omega))
           (hM i (by omega)) _
     exact HomologicalComplex.Hom.isIso_of_components _

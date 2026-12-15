@@ -112,15 +112,17 @@ appears only inside the proof term, where
 * [Stacks Project, Tag 0GN7](https://stacks.math.columbia.edu/tag/0GN7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] BigFppfSite.hasPullbacks_schemes
 
@@ -158,7 +160,7 @@ def chartPullbackDifferentialsAssociatedIso (q : Y ⟶ Bb)
     (modulePullback B S hS (schemeSpaceMap r)).obj
         ((modulePullback B S hS w).obj (sheafOfDifferentials B S hS q)) ≅
       (representedAssociatedModule B S hS T (schemeSpace T).property).obj
-        ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
           (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map k))) :=
   (modulePullback B S hS (representedSpaceMap B S hS r)).mapIso
       (chartSquareDifferentialsAssociatedIso B S hS q w v k hw hv hsq) ≪≫
@@ -184,7 +186,7 @@ def chartCompositeDifferentialsAssociatedIso (q : Y ⟶ Bb)
     (c : schemeSpace T ⟶ Y) (hc : c = schemeSpaceMap r ≫ w) :
     (modulePullback B S hS c).obj (sheafOfDifferentials B S hS q) ≅
       (representedAssociatedModule B S hS T (schemeSpace T).property).obj
-        ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
           (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map k))) :=
   eqToIso (congrArg
       (fun g : schemeSpace T ⟶ Y =>
@@ -196,3 +198,4 @@ def chartCompositeDifferentialsAssociatedIso (q : Y ⟶ Bb)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

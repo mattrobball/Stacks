@@ -54,6 +54,7 @@ The module structure on the stalk of an `𝒪_X`-module over the stalk of the st
 * [Stacks Project, Tag 05UA](https://stacks.math.columbia.edu/tag/05UA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -63,6 +64,7 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace IsLocalization
+open scoped _root_.IsLocalization
 
 variable {R A B : Type*} [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
   [Algebra A B] [IsScalarTower R A B] (S : Submonoid R) [IsLocalization S A]
@@ -70,26 +72,26 @@ variable {R A B : Type*} [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [A
 
 /-- The contraction to `R` of a prime of a localization `S⁻¹R` is disjoint from `S`. -/
 theorem le_primeCompl_under : S ≤ (p.under R).primeCompl := fun m hm hmp =>
-  ‹p.IsPrime›.ne_top (p.eq_top_of_isUnit_mem (Ideal.mem_comap.mp hmp) (map_units A ⟨m, hm⟩))
+  ‹p.IsPrime›.ne_top (p.eq_top_of_isUnit_mem (Ideal.mem_comap.mp hmp) (IsLocalization.map_units A ⟨m, hm⟩))
 
 include S in
 /-- If `B` is an `S⁻¹R`-algebra which is the localization of `R` at the contraction of a prime `p`
 of `S⁻¹R`, then `B` is the localization of `S⁻¹R` at `p`. -/
 theorem isLocalization_primeCompl_of_under [IsLocalization.AtPrime B (p.under R)] :
     IsLocalization p.primeCompl B := by
-  have := isLocalization_of_submonoid_le A B S (p.under R).primeCompl (le_primeCompl_under S p)
-  refine of_le ((p.under R).primeCompl.map (algebraMap R A)) p.primeCompl ?_ ?_
+  have := IsLocalization.isLocalization_of_submonoid_le A B S (p.under R).primeCompl (le_primeCompl_under S p)
+  refine IsLocalization.of_le ((p.under R).primeCompl.map (algebraMap R A)) p.primeCompl ?_ ?_
   · rintro b ⟨r, hr, rfl⟩
     exact hr
   · intro b hb
-    obtain ⟨⟨r, t⟩, rfl⟩ := mk'_surjective S b
-    have hspec : mk' A r t * algebraMap R A t = algebraMap R A r := mk'_spec _ _ _
+    obtain ⟨⟨r, t⟩, rfl⟩ := IsLocalization.mk'_surjective S b
+    have hspec : IsLocalization.mk' A r t * algebraMap R A t = algebraMap R A r := IsLocalization.mk'_spec _ _ _
     have hr : r ∈ (p.under R).primeCompl := fun hr => by
-      have hmem : mk' A r t * algebraMap R A t ∈ p := hspec ▸ hr
+      have hmem : IsLocalization.mk' A r t * algebraMap R A t ∈ p := hspec ▸ hr
       rcases ‹p.IsPrime›.mul_mem_iff_mem_or_mem.mp hmem with h | h
       · exact hb h
-      · exact ‹p.IsPrime›.ne_top (p.eq_top_of_isUnit_mem h (map_units A t))
-    have hur : IsUnit (algebraMap R B r) := map_units B (⟨r, hr⟩ : (p.under R).primeCompl)
+      · exact ‹p.IsPrime›.ne_top (p.eq_top_of_isUnit_mem h (IsLocalization.map_units A t))
+    have hur : IsUnit (algebraMap R B r) := IsLocalization.map_units B (⟨r, hr⟩ : (p.under R).primeCompl)
     have hmap := congrArg (algebraMap A B) hspec
     rw [map_mul, ← IsScalarTower.algebraMap_apply, ← IsScalarTower.algebraMap_apply] at hmap
     rw [← hmap] at hur
@@ -98,6 +100,7 @@ theorem isLocalization_primeCompl_of_under [IsLocalization.AtPrime B (p.under R)
 end IsLocalization
 
 namespace IsLocalizedModule
+open scoped _root_.IsLocalizedModule
 
 variable {R A B : Type*} [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
   [Algebra A B] [IsScalarTower R A B] (S : Submonoid R) [IsLocalization S A]
@@ -117,25 +120,26 @@ theorem exists_isLocalizedModule_primeCompl_of_under (f : M →ₗ[R] Mₐ) [IsL
   have := IsLocalization.isLocalization_of_submonoid_le A B S (p.under R).primeCompl hle
   have : IsLocalization (Algebra.algebraMapSubmonoid A (p.under R).primeCompl) B := this
   have := IsLocalization.isLocalization_primeCompl_of_under (B := B) S p
-  set g₀ := liftOfLE S (p.under R).primeCompl hle f g
+  set g₀ := _root_.IsLocalizedModule.liftOfLE S (p.under R).primeCompl hle f g
   have : IsLocalizedModule (p.under R).primeCompl
       ((g₀.extendScalarsOfIsLocalization S A).restrictScalars R) :=
     inferInstanceAs (IsLocalizedModule _ g₀)
   refine ⟨g₀.extendScalarsOfIsLocalization S A, ?_⟩
   have hbase : IsLocalizedModule (Algebra.algebraMapSubmonoid A (p.under R).primeCompl)
       (g₀.extendScalarsOfIsLocalization S A) :=
-    of_restrictScalars _ _
+    _root_.IsLocalizedModule.of_restrictScalars _ _
   exact (isLocalizedModule_iff_isBaseChange p.primeCompl B _).mpr
     ((isLocalizedModule_iff_isBaseChange _ B _).mp hbase)
 
 end IsLocalizedModule
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- On an affine open `U ∋ x`, a prime of `Γ(X, U)` contained in the prime naming `x` names a
 point of `U` generalizing `x`. -/
-theorem IsAffineOpen.exists_primeIdealOf_eq_of_le {X : Scheme.{u}} {U : X.Opens}
-    (hU : IsAffineOpen U) {x : X} (hxU : x ∈ U) (q : PrimeSpectrum Γ(X, U))
+theorem IsAffineOpen.exists_primeIdealOf_eq_of_le {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) {x : X} (hxU : x ∈ U) (q : PrimeSpectrum Γ(X, U))
     (hq : q ≤ hU.primeIdealOf ⟨x, hxU⟩) :
     ∃ (z : X) (hzU : z ∈ U), hU.primeIdealOf ⟨z, hzU⟩ = q ∧ z ⤳ x := by
   have := hU.isOpenImmersion_fromSpec
@@ -147,7 +151,7 @@ theorem IsAffineOpen.exists_primeIdealOf_eq_of_le {X : Scheme.{u}} {U : X.Opens}
   rwa [hU.fromSpec_primeIdealOf ⟨x, hxU⟩] at h
 
 /-- The specialization map of stalks carries the germ at `t` of a section to its germ at `s`. -/
-private theorem stalkSpecializes_germ_apply {X : Scheme.{u}} {s t : X} (h : s ⤳ t)
+private theorem stalkSpecializes_germ_apply {X : AlgebraicGeometry.Scheme.{u}} {s t : X} (h : s ⤳ t)
     {V : X.Opens} (ht : t ∈ V) (hs : s ∈ V) (r : Γ(X, V)) :
     (X.presheaf.stalkSpecializes h).hom ((X.presheaf.germ V t ht).hom r) =
       (X.presheaf.germ V s hs).hom r := by
@@ -158,7 +162,7 @@ quasi-coherent `𝒪_X`-module `F`, a point `x` of `X` and a prime `p` of `𝒪_
 point `z` generalizing `x` such that `𝒪_{X, z}` is the localization of `𝒪_{X, x}` at `p` and
 `F_z` is the localization of `F_x` at `p`. -/
 theorem exists_specializes_isLocalization_isLocalizedModule_stalk
-    {X : Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent] (x : X)
+    {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent] (x : X)
     (p : Ideal (X.presheaf.stalk x)) [p.IsPrime] :
     ∃ (z : X) (h : z ⤳ x),
       letI : Algebra (X.presheaf.stalk x) (X.presheaf.stalk z) :=
@@ -182,7 +186,7 @@ theorem exists_specializes_isLocalization_isLocalizedModule_stalk
           Ideal.comap_mono (IsLocalRing.le_maximalIdeal (Ideal.IsPrime.ne_top ‹p.IsPrime›))
       _ = (hU.primeIdealOf ⟨x, hxU⟩).asIdeal := IsLocalization.AtPrime.under_maximalIdeal _ _
   obtain ⟨z, hzU, hprime, hzx⟩ :=
-    hU.exists_primeIdealOf_eq_of_le hxU ⟨Ideal.under Γ(X, U) p, hqp⟩ hqqx
+    (AlgebraicGeometry.IsAffineOpen.exists_primeIdealOf_eq_of_le hU hxU ⟨Ideal.under Γ(X, U) p, hqp⟩ hqqx)
   let : Algebra (X.presheaf.stalk x) (X.presheaf.stalk z) :=
     (X.presheaf.stalkSpecializes hzx).hom.toAlgebra
   let : Algebra Γ(X, U) (X.presheaf.stalk z) := X.presheaf.algebra_section_stalk ⟨z, hzU⟩
@@ -216,7 +220,7 @@ theorem exists_specializes_isLocalization_isLocalizedModule_stalk
 
 /-- Two points `s ⤳ t` of a scheme are equal as soon as the specialization map
 `𝒪_{S, t} → 𝒪_{S, s}` pulls the maximal ideal back to the maximal ideal. -/
-theorem Scheme.eq_of_specializes_of_comap_maximalIdeal {S : Scheme.{u}} {s t : S} (h : s ⤳ t)
+theorem Scheme.eq_of_specializes_of_comap_maximalIdeal {S : AlgebraicGeometry.Scheme.{u}} {s t : S} (h : s ⤳ t)
     (hcomap : Ideal.comap (S.presheaf.stalkSpecializes h).hom
       (IsLocalRing.maximalIdeal (S.presheaf.stalk s)) =
       IsLocalRing.maximalIdeal (S.presheaf.stalk t)) :
@@ -258,7 +262,7 @@ maximal ideal of the localization; it factors through the local homomorphism
 specialization map `𝒪_{S, f x} → 𝒪_{S, f z}` is local. On an affine open `V ∋ f x`, which also
 contains `f z`, the prime of `Γ(S, V)` naming a point is the contraction of the maximal ideal of
 its local ring, and the two contractions therefore agree. -/
-theorem apply_eq_of_specializes_of_map_maximalIdeal_le {X S : Scheme.{u}} (f : X ⟶ S) {x z : X}
+theorem apply_eq_of_specializes_of_map_maximalIdeal_le {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {x z : X}
     (h : z ⤳ x) (p : Ideal (X.presheaf.stalk x)) [p.IsPrime]
     (hloc : letI : Algebra (X.presheaf.stalk x) (X.presheaf.stalk z) :=
         (X.presheaf.stalkSpecializes h).hom.toAlgebra
@@ -282,7 +286,7 @@ theorem apply_eq_of_specializes_of_map_maximalIdeal_le {X S : Scheme.{u}} (f : X
     have h3 : (f.stalkMap z).hom ((S.presheaf.stalkSpecializes hfzx).hom a) =
         algebraMap (X.presheaf.stalk x) (X.presheaf.stalk z) ((f.stalkMap x).hom a) :=
       congrArg (fun φ : S.presheaf.stalk (f x) ⟶ X.presheaf.stalk z => φ.hom a)
-        (Scheme.Hom.stalkSpecializes_stalkMap f z x h)
+        (AlgebraicGeometry.Scheme.Hom.stalkSpecializes_stalkMap f z x h)
     rw [← h3] at h2
     exact (IsLocalRing.maximalIdeal_comap (f.stalkMap z).hom) ▸ h2
   exact Scheme.eq_of_specializes_of_comap_maximalIdeal hfzx hcomap
@@ -292,3 +296,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

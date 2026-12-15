@@ -45,13 +45,15 @@ presentation at a closed point of degree three.
 * [Stacks Project, Tag 0B64](https://stacks.math.columbia.edu/tag/0B64)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.BlowUpDualizing
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Global generation of the restriction of the dualizing module -/
 
@@ -79,9 +81,9 @@ vanishing-section presentation at every closed point (`hsec`). No hypothesis is 
 residue field. -/
 public theorem nonempty_generatingSections_restriction_of_dualityInputs
     (ωX : (blowUpScheme S.A).Modules) (ωE : (exceptionalCurve S.A).Modules)
-    (hωX : ωX.IsCoherent)
+    (hωX : (Root.SheafOfModules.IsCoherent ωX))
     (e : ωE ≅ curveTwist S.A
-      ((Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX) (-1))
+      ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX) (-1))
     (hdual : (cohenMacaulayCurveSituationExceptionalDivisor S).FirstCohomologyDuality ωE)
     (hone : Module.finrank (cohenMacaulayCurveSituationExceptionalDivisor S).k
       (cohomologyOverField (cohenMacaulayCurveSituationExceptionalDivisor S).k
@@ -100,14 +102,14 @@ public theorem nonempty_generatingSections_restriction_of_dualityInputs
           (cohenMacaulayCurveSituationExceptionalDivisor S).f
           (le_of_eq (cohenMacaulayCurveSituationExceptionalDivisor S).dimension_one)
           (curveTwistSheaf S.A 1)) x) :
-    Nonempty ((Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX).GeneratingSections := by
-  let : IsLocallyNoetherian (exceptionalCurve S.A) := isLocallyNoetherian_exceptionalCurve S.A
+    Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX).GeneratingSections := by
+  let : AlgebraicGeometry.IsLocallyNoetherian (exceptionalCurve S.A) := isLocallyNoetherian_exceptionalCurve S.A
   let := hωX
   obtain ⟨g⟩ := nonempty_pullback_dualizing_iso_curveTwist e
-  have hPc : ((Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX).IsCoherent :=
+  have hPc : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX)) :=
     isCoherent_pullback (exceptionalImmersion S.A) ωX
   let := hPc
-  have hPft : ((Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX).IsFiniteType :=
+  have hPft : ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX).IsFiniteType :=
     hPc.isFiniteType
   have hωq : ωE.IsQuasicoherent :=
     Stacks.AlgebraicGeometry.PerfectCohomology.isQuasicoherent_of_iso e.symm
@@ -125,3 +127,4 @@ public theorem nonempty_generatingSections_restriction_of_dualityInputs
 end AlgebraicGeometry.BlowUpDualizing
 
 end
+end Stacks

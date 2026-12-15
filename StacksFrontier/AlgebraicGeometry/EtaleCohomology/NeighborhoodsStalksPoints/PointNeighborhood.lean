@@ -32,6 +32,7 @@ geometric point `ū` of `U` lying over `u` such that `(U, ū)` is an étale neig
 * [Stacks Project, Tag 04HT](https://stacks.math.columbia.edu/tag/04HT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -39,8 +40,9 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry.GeometricPoint.EtaleNeighborhood
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {s : S} {σ : GeometricPoint S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {s : S} {σ : GeometricPoint S}
 
 /-- The geometric point `ū` of `U` given by an étale neighbourhood `(U, ū)` of a geometric
 point. -/
@@ -96,9 +98,10 @@ such that `(U, ū)` is an étale neighbourhood of `(S, σ)`. -/
 theorem toEtaleNeighborhood_surjective (h : σ.LiesOver s) :
     Function.Surjective fun U : σ.EtaleNeighborhood ↦ U.toEtaleNeighborhood h := by
   rintro ⟨X, x, f, hx⟩
-  obtain ⟨l, hl, rfl⟩ := Scheme.exists_fac_of_etale_of_isSepClosed f σ.hom x (hx.trans h.symm)
+  obtain ⟨l, hl, rfl⟩ := AlgebraicGeometry.Scheme.exists_fac_of_etale_of_isSepClosed f σ.hom x (hx.trans h.symm)
   exact ⟨{ scheme := X, toBase := f, point := l, point_comp := hl }, rfl⟩
 
 end AlgebraicGeometry.GeometricPoint.EtaleNeighborhood
 
 end
+end Stacks

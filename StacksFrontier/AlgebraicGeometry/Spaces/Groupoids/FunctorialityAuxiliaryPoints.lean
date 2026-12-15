@@ -46,15 +46,17 @@ that groupoid at a test object `T` in elementary terms:
 * [Stacks Project, Tag 04Y4](https://stacks.math.columbia.edu/tag/04Y4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} {G G' : GroupoidInAlgebraicSpaces C S hS B}
 
 variable (φ : Hom G G') (T : (BigFppfOver C S hS)ᵒᵖ)
@@ -173,3 +175,4 @@ theorem auxEvaluationArrow_map (P Q : (auxGroupoid φ).toGroupoidInFunctors.Eval
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

@@ -42,15 +42,17 @@ assumed beyond the thickening.
 * [Stacks Project, Tag 05ZR](https://stacks.math.columbia.edu/tag/05ZR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 05ZS.** Let `i : X ⟶ X'` be a thickening of algebraic spaces over `S`. Base change
 `V' ↦ X ×_{X'} V'` is an equivalence from the small étale site of `X'` to that of `X`. -/
@@ -74,3 +76,4 @@ theorem isEquivalence_smallBaseChange_of_isThickeningHom {X X' : AlgebraicSpaces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

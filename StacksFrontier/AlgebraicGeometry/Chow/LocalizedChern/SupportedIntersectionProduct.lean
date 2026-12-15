@@ -306,7 +306,7 @@ def supportedIntersectionMul
 /-- The identification `Z₁ ×_X (Z₂ ×_X T) ≅ W ×_X T` of the two schemes on which the iterated cap
 product `c₁ ∩ (c₂ ∩ -)` and the cap product with the product class land. -/
 def supportedIntersectionTestIso {T : Scheme.{u}} (g : T ⟶ X) :
-    pullback f₁ (pullback.fst f₂ g ≫ f₂) ≅ pullback iW g :=
+    Limits.pullback f₁ (pullback.fst f₂ g ≫ f₂) ≅ Limits.pullback iW g :=
   (pullbackLeftPullbackSndIso f₁ f₂ (pullback.fst f₂ g)).symm ≪≫
     pullbackRightPullbackFstIso f₂ g (pullback.snd f₁ f₂) ≪≫
     transportPullbackIso (pullback.snd f₁ f₂ ≫ f₂) iW sq.isoPullback.symm

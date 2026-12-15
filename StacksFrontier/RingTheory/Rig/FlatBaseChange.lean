@@ -85,12 +85,13 @@ tower argument as part (1).
 * [Stacks Project, Tag 0912](https://stacks.math.columbia.edu/tag/0912)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
 
 open Filter
-open scoped Topology TensorProduct
+open scoped _root_.Topology _root_.TensorProduct
 
 universe u
 
@@ -198,7 +199,7 @@ private theorem finiteType_quotient_of_isTopologicallyOfFiniteType
 
 section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-- The map of completions for extended ideals induced by an algebra homomorphism. -/
 private noncomputable def adicCompletionMapLinearMap {R S T : Type*} [CommRing R]
@@ -926,3 +927,4 @@ public theorem flatAdicFiniteType_isStableUnderBaseChange :
 end TopologicalRing
 
 end
+end Stacks

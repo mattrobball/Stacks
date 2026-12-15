@@ -53,17 +53,19 @@ and purity by step 2.
 * [Stacks Project, Tag 0CWC](https://stacks.math.columbia.edu/tag/0CWC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -80,8 +82,8 @@ local instance (priority := high) hasPullback_presheaf_DevissageInputProof
 `π` which lies over a quasi-compact open of the affine scheme `A` is quasi-compact. -/
 private theorem isCompact_range_pointsMap_inter_preimage
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {Y' A : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Y')]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj A)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y')]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A)]
     (s : yoneda.obj Y' ⟶ F) (π : F ⟶ yoneda.obj A) (h : Y' ⟶ A) (hs : s ≫ π = yoneda.map h)
     (W : ((BigFppfOver.toScheme B S hS).obj A).Opens)
     (hW : IsCompact (W : Set ((BigFppfOver.toScheme B S hS).obj A))) :
@@ -132,7 +134,7 @@ theorem hasAffineFlatChartEtaleLocallyOnBase_of_isPureRelative
       D.X.property D.Y.property D.f.hom D.G y hfp D.quasicoherent_G hGfp hflat
   -- The base change `X_A = X ×_Y A`.
   let bA : schemeSpace A ⟶ D.Y := ObjectProperty.homMk (yoneda.map q ≫ b₀)
-  have hbAE : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hbAE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map q ≫ b₀) :=
     etale_comp_of_scheme B S hS q b₀ hqE hb₀E
   let pX := D.baseChangeTargetProjection bA
@@ -141,7 +143,7 @@ theorem hasAffineFlatChartEtaleLocallyOnBase_of_isPureRelative
     pullback.snd D.f.hom (yoneda.map q ≫ b₀)
   have sqA : IsPullback pX.hom πAh D.f.hom (yoneda.map q ≫ b₀) :=
     IsPullback.of_hasPullback D.f.hom (yoneda.map q ≫ b₀)
-  have hpXE : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hpXE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf pX.hom :=
     presheaf_of_isPullback B S hS sqA.flip hbAE
   -- The chart `s : Y' ⟶ X_A` and its open image.
@@ -149,10 +151,10 @@ theorem hasAffineFlatChartEtaleLocallyOnBase_of_isPureRelative
     pullback.lift (yoneda.map r ≫ U.obj.hom) (yoneda.map h) hsq
   have hsA₁ : sA ≫ pX.hom = yoneda.map r ≫ U.obj.hom := pullback.lift_fst _ _ _
   have hsA₂ : sA ≫ πAh = yoneda.map h := pullback.lift_snd _ _ _
-  have hrUE : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hrUE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map r ≫ U.obj.hom) :=
     etale_comp_of_scheme B S hS r U.obj.hom hrE U.property
-  have hsAE : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hsAE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf sA :=
     presheaf_etale_of_postcomp B S hS hpXE hrUE hsA₁
   have hO : IsOpen (Set.range (pointsMap B S hS _ sA)) :=
@@ -182,8 +184,8 @@ theorem hasAffineFlatChartEtaleLocallyOnBase_of_isPureRelative
   have hπfp : IsFinitePresentation B S hS πA.hom :=
     isFinitePresentation_pullback_snd B S hS D.f.hom (yoneda.map q ≫ b₀) D.X.property D.Y.property
       (isAlgebraicSpace_yoneda B S hS A) hfp
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj A) := hAaff
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj Y') := hY'aff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) := hAaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y') := hY'aff
   have hEloc : IsLocallyConstructible E := by
     refine isLocallyConstructible_relativeAssassinContainmentLocus_of_isFinitePresentation B S hS
       A πA hπfp _ (D.isQuasicoherentOnSite_baseChangeTargetG bA)
@@ -198,7 +200,7 @@ theorem hasAffineFlatChartEtaleLocallyOnBase_of_isPureRelative
   -- A basic open neighbourhood of `a₀` inside the locus.
   obtain ⟨O, hOE, hOopen, ha₀O⟩ := mem_nhds_iff.1 hEnhds
   obtain ⟨_, ⟨t, rfl⟩, hta, htO⟩ := (TopologicalSpace.Opens.isBasis_iff_nbhd.1
-    (isBasis_basicOpen ((BigFppfOver.toScheme B S hS).obj A)))
+    (AlgebraicGeometry.isBasis_basicOpen ((BigFppfOver.toScheme B S hS).obj A)))
     (show a₀ ∈ (⟨O, hOopen⟩ : TopologicalSpace.Opens _) from ha₀O)
   -- Step 4: shrink `A` to `D(t)` and `Y'` to `D(h^♯ t)`.
   set Ah := (BigFppfOver.toScheme B S hS).map h with hAh
@@ -218,10 +220,10 @@ theorem hasAffineFlatChartEtaleLocallyOnBase_of_isPureRelative
     toScheme_map_openSubobjectLift B S hS h jA.ι inferInstance jY.ι inferInstance _ _
   have hαι : α ≫ ιA = ιY ≫ h :=
     openSubobjectLift_comp B S hS h jA.ι inferInstance jY.ι inferInstance _ _
-  have hA'aff : IsAffine ((BigFppfOver.toScheme B S hS).obj A') :=
-    (isAffineOpen_top _).basicOpen t
-  have hY''aff : IsAffine ((BigFppfOver.toScheme B S hS).obj Y'') :=
-    (isAffineOpen_top _).basicOpen _
+  have hA'aff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A') :=
+    (AlgebraicGeometry.isAffineOpen_top _).basicOpen t
+  have hY''aff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y'') :=
+    (AlgebraicGeometry.isAffineOpen_top _).basicOpen _
   have hιAoi : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map ιA) := by
     rw [hιA]
     exact (inferInstance : AlgebraicGeometry.IsOpenImmersion
@@ -230,18 +232,18 @@ theorem hasAffineFlatChartEtaleLocallyOnBase_of_isPureRelative
     rw [hιY]
     exact (inferInstance : AlgebraicGeometry.IsOpenImmersion
       (((BigFppfOver.toScheme B S hS).obj Y').basicOpen (Ah.appTop.hom t)).ι)
-  have hιAE : Etale ((BigFppfOver.toScheme B S hS).map ιA) := inferInstance
-  have hιYE : Etale ((BigFppfOver.toScheme B S hS).map ιY) := inferInstance
+  have hιAE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ιA) := inferInstance
+  have hιYE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ιY) := inferInstance
   have hmemjA : ∀ a : (BigFppfOver.toScheme B S hS).obj A',
       (BigFppfOver.toScheme B S hS).map ιA a ∈ jA := by
     intro a
     have : (BigFppfOver.toScheme B S hS).map ιA a ∈ Set.range jA.ι := by
       rw [← hιA]
       exact ⟨a, rfl⟩
-    rwa [Scheme.Opens.range_ι] at this
+    rwa [AlgebraicGeometry.Scheme.Opens.range_ι] at this
   -- The final chart of the base.
   let b : schemeSpace A' ⟶ D.Y := schemeSpaceMap ιA ≫ bA
-  have hbE : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hbE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b.hom :=
     etale_comp_of_scheme B S hS ιA _ hιAE hbAE
   let a₀' : (BigFppfOver.toScheme B S hS).obj A' := ⟨a₀, hta⟩
@@ -273,14 +275,14 @@ theorem hasAffineFlatChartEtaleLocallyOnBase_of_isPureRelative
   have hgh₁ : gh ≫ pX' = yoneda.map (ιY ≫ r) ≫ U.obj.hom := pullback.lift_fst _ _ _
   have hgh₂ : gh ≫ π' = yoneda.map α := pullback.lift_snd _ _ _
   let g : schemeSpace Y'' ⟶ (D.baseChangeTarget b).X := ObjectProperty.homMk gh
-  have hpX'E : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hpX'E : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf pX' :=
     presheaf_of_isPullback B S hS sq'.flip hbE
-  have hghE : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hghE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf gh :=
     presheaf_etale_of_postcomp B S hS hpX'E
       (etale_comp_of_scheme B S hS (ιY ≫ r) U.obj.hom
-        (by rw [Functor.map_comp]; exact Etale.etale_comp _ _) U.property) hgh₁
+        (by rw [Functor.map_comp]; exact AlgebraicGeometry.Etale.etale_comp _ _) U.property) hgh₁
   refine ⟨A', b, hA'aff, isEtale_of_presheaf_etale B S hS hbE,
     ⟨(pointsEquivScheme B S hS A').symm a₀', by
       change pointsMap B S hS (yoneda.obj A') (yoneda.map ιA ≫ (yoneda.map q ≫ b₀)) _ = y
@@ -330,7 +332,7 @@ theorem hasAffineFlatChartEtaleLocallyOnBase_of_isPureRelative
         change Ah (pointsToScheme B S hS Y' d) ∈ jA
         rw [hdA]
         exact hmemjA a
-      rwa [Scheme.preimage_basicOpen_top] at this
+      rwa [AlgebraicGeometry.Scheme.preimage_basicOpen_top] at this
     let y'' : (BigFppfOver.toScheme B S hS).obj Y'' := ⟨pointsToScheme B S hS Y' d, hdmem⟩
     set d'' := (pointsEquivScheme B S hS Y'').symm y''
     have hd''pt : pointsToScheme B S hS Y'' d'' = y'' :=
@@ -351,12 +353,12 @@ theorem hasAffineFlatChartEtaleLocallyOnBase_of_isPureRelative
     · rw [← pointsMap_comp_apply, hghψ, pointsMap_comp_apply, hιYd, hd]
     · rw [← pointsMap_comp_apply, hgh₂, pointsToScheme_pointsMap_yoneda, hd''pt]
       apply hinj
-      rwa [← Scheme.Hom.comp_apply, ← Functor.map_comp, hαι, Functor.map_comp,
-        Scheme.Hom.comp_apply, hιY]
+      rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hαι, Functor.map_comp,
+        AlgebraicGeometry.Scheme.Hom.comp_apply, hιY]
   · -- Projectivity.
     have hFqc : (restrictToChart B S hS D.X.property D.G U).IsQuasicoherent :=
       isQuasicoherentOnCharts_of_isQuasicoherentOnSite B S hS D.X D.G D.quasicoherent_G U
-    have : ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
+    have : ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
         (restrictToChart B S hS D.X.property D.G U)).IsQuasicoherent :=
       pullback_isQuasicoherent' _ _
     refine chartSectionsProjective_baseChangeTarget B S hS D b g α U (ιY ≫ r) hgh₁ ?_
@@ -380,3 +382,4 @@ end ModuleMapSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

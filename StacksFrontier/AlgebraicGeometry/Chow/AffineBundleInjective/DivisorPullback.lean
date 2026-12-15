@@ -101,7 +101,7 @@ theorem residueFieldMap_comp_residueFieldMap_of_comm {A B X Y : Scheme.{u}} (ιA
 `V`, read back in the residue field of `V` at its generic point, is the residue of the
 function there. -/
 theorem residueFieldMap_rationalFunctionsEquivResidueFieldOfGenericPoint {X : Scheme.{u}}
-    (V : X.IdealSheafData) (hV : IsIntegral V.subscheme) {x : X} (hx : genericPointOf V hV = x)
+    (V : X.IdealSheafData) (hV : AlgebraicGeometry.IsIntegral V.subscheme) {x : X} (hx : genericPointOf V hV = x)
     (g : rationalFunctions V.subscheme) :
     V.subschemeι.residueFieldMap (genericPoint V.subscheme)
         ((X.residueFieldCongr hx.symm).hom
@@ -115,15 +115,15 @@ theorem residueFieldMap_rationalFunctionsEquivResidueFieldOfGenericPoint {X : Sc
 
 /-- The function-field map of a dominant morphism of integral schemes, followed by the residue at
 the generic point, is the residue field map at the generic point. -/
-theorem residue_dominantFunctionFieldMap {T V : Scheme.{u}} [IsIntegral T] [IsIntegral V]
+theorem residue_dominantFunctionFieldMap {T V : Scheme.{u}} [AlgebraicGeometry.IsIntegral T] [AlgebraicGeometry.IsIntegral V]
     (q : T ⟶ V) [IsDominant q] (hgen : q.base (genericPoint T) = genericPoint V)
     (a : V.functionField) :
-    T.residue (genericPoint T) (dominantFunctionFieldMap q a) =
+    T.residue (genericPoint T) (AlgebraicGeometry.dominantFunctionFieldMap q a) =
       q.residueFieldMap (genericPoint T)
         ((V.residueFieldCongr hgen.symm).hom (V.residue (genericPoint V) a)) := by
-  have hfield : dominantFunctionFieldMap q =
+  have hfield : AlgebraicGeometry.dominantFunctionFieldMap q =
       (eqToHom (congrArg V.presheaf.stalk hgen.symm) ≫ q.stalkMap (genericPoint T)).hom := by
-    rw [dominantFunctionFieldMap, stalkMap_eqToHom_eq_cast q (genericPoint T) _ hgen]
+    rw [AlgebraicGeometry.dominantFunctionFieldMap, stalkMap_eqToHom_eq_cast q (genericPoint T) _ hgen]
   rw [hfield]
   exact residue_eqToHom_stalkMap q (genericPoint T) hgen a
 
@@ -133,21 +133,21 @@ theorem residue_dominantFunctionFieldMap {T V : Scheme.{u}} [IsIntegral T] [IsIn
 rational function on `W` is the image, under `κ(f x) → κ(x)`, of its value at `f x`. -/
 theorem rationalFunctionsEquivResidueFieldOfGenericPoint_dominantFunctionFieldMap
     {X Y : Scheme.{u}} (f : X ⟶ Y) (V : X.IdealSheafData) (W : Y.IdealSheafData)
-    [hV : IsIntegral V.subscheme] [hW : IsIntegral W.subscheme] (q : V.subscheme ⟶ W.subscheme)
+    [hV : AlgebraicGeometry.IsIntegral V.subscheme] [hW : AlgebraicGeometry.IsIntegral W.subscheme] (q : V.subscheme ⟶ W.subscheme)
     [IsDominant q] (hq : q ≫ W.subschemeι = V.subschemeι ≫ f) {x : X}
     (hx : genericPointOf V hV = x) (hy : genericPointOf W hW = f.base x)
     (g : rationalFunctions W.subscheme) :
     rationalFunctionsEquivResidueFieldOfGenericPoint V hV hx
         ((rationalFunctionsEquivFunctionField V.subscheme).val.symm
-          (dominantFunctionFieldMap q ((rationalFunctionsEquivFunctionField W.subscheme).val g))) =
+          (AlgebraicGeometry.dominantFunctionFieldMap q ((rationalFunctionsEquivFunctionField W.subscheme).val g))) =
       f.residueFieldMap x (rationalFunctionsEquivResidueFieldOfGenericPoint W hW hy g) := by
   subst hx
   have hgen : q.base (genericPoint V.subscheme) = genericPoint W.subscheme :=
-    ((tfae_isDominant_of_isIntegral q).out 1 2).mp (inferInstance : IsDominant q)
+    ((AlgebraicGeometry.tfae_isDominant_of_isIntegral q).out 1 2).mp (inferInstance : IsDominant q)
   apply (V.subschemeι.residueFieldMap (genericPoint V.subscheme)).hom.injective
   have hL := residueFieldMap_rationalFunctionsEquivResidueFieldOfGenericPoint V hV rfl
     ((rationalFunctionsEquivFunctionField V.subscheme).val.symm
-      (dominantFunctionFieldMap q ((rationalFunctionsEquivFunctionField W.subscheme).val g)))
+      (AlgebraicGeometry.dominantFunctionFieldMap q ((rationalFunctionsEquivFunctionField W.subscheme).val g)))
   rw [Scheme.residueFieldCongr_refl, RingEquiv.apply_symm_apply] at hL
   have hR := residueFieldMap_rationalFunctionsEquivResidueFieldOfGenericPoint W hW hy g
   have hsq := residueFieldMap_comp_residueFieldMap_of_comm V.subschemeι W.subschemeι f q hq
@@ -176,7 +176,7 @@ specializes to `ξ`. -/
 theorem genericPointOf_comap_integralComponentAt_of_isAffineSpaceBundle {ξ : X}
     (hξ : relativeDimension C.dimensionFunction sX ξ =
       relativeDimension C.dimensionFunction sY (f.base ξ) + r)
-    (hW : IsIntegral ((integralComponentAt (f.base ξ)).comap f).subscheme) :
+    (hW : AlgebraicGeometry.IsIntegral ((integralComponentAt (f.base ξ)).comap f).subscheme) :
     genericPointOf _ hW = ξ := by
   set W := integralComponentAt (f.base ξ) with hWdef
   have hrange : ∀ p, p ∈ Set.range (W.comap f).subschemeι.base ↔
@@ -211,8 +211,8 @@ theorem pointClosureOrd_milnorKTransport_of_isAffineSpaceBundle [LocallyOfFinite
     pointClosureOrd C sX ξ (milnorKTransport (f.residueFieldMap ξ).hom 1 u) w =
       pointClosureOrd C sY (f.base ξ) u (f.base w) * flatPullbackWeight C sX f (k + r) w := by
   set W := integralComponentAt (f.base ξ) with hWdef
-  have hWint : IsIntegral W.subscheme := isIntegral_integralComponentAt _
-  have hW'int : IsIntegral (W.comap f).subscheme :=
+  have hWint : AlgebraicGeometry.IsIntegral W.subscheme := isIntegral_integralComponentAt _
+  have hW'int : AlgebraicGeometry.IsIntegral (W.comap f).subscheme :=
     isIntegral_of_isAffineSpaceBundle (comapRestrict W f) r
       (isAffineSpaceBundle_comapRestrict f hb W)
   have := locallyOfFiniteType_comapRestrict W f
@@ -239,7 +239,7 @@ theorem pointClosureOrd_milnorKTransport_of_isAffineSpaceBundle [LocallyOfFinite
   -- the pulled-back rational function
   have hg' : (rationalFunctionsEquivFunctionField (W.comap f).subscheme).val
       (g' : rationalFunctions (W.comap f).subscheme) =
-        dominantFunctionFieldMap (comapRestrict W f) gg := by
+        AlgebraicGeometry.dominantFunctionFieldMap (comapRestrict W f) gg := by
     have hval := rationalFunctionsEquivResidueFieldOfGenericPoint_dominantFunctionFieldMap f
       (W.comap f) W (comapRestrict W f) (comapRestrict_subschemeι W f) hgen
       (genericPointOf_integralComponentAt _) (gY : rationalFunctions W.subscheme)
@@ -258,7 +258,7 @@ theorem pointClosureOrd_milnorKTransport_of_isAffineSpaceBundle [LocallyOfFinite
       congrArg Units.val (integralComponentFunction_value _ _)
     have heq : (g' : rationalFunctions (W.comap f).subscheme) =
         (rationalFunctionsEquivFunctionField (W.comap f).subscheme).val.symm
-          (dominantFunctionFieldMap (comapRestrict W f) gg) :=
+          (AlgebraicGeometry.dominantFunctionFieldMap (comapRestrict W f) gg) :=
       (rationalFunctionsEquivResidueFieldOfGenericPoint (W.comap f) hW'int hgen).injective
         (h1.trans (h2.trans ((congrArg _ h3).symm.trans hval.symm)))
     rw [heq, RingEquiv.apply_symm_apply]

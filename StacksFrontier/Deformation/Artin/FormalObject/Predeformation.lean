@@ -41,11 +41,12 @@ transitions are the arrows `f_n` of `ξ` read backwards.
 * [Stacks Project, Tag 0CXH](https://stacks.math.columbia.edu/tag/0CXH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Deformation.Artin
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v w
 
@@ -129,8 +130,8 @@ end Truncation
 
 section
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {F : Type v} [Category.{w} F] {p : F ⥤ BigFppfOver B S hS}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {F : Type v} [Category.{w} F] {p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS}
 
 /-- The canonical arrow from the closed fibre of a formal object to its `n`-th
 infinitesimal level, the composite of the first `n` transition maps. -/
@@ -163,7 +164,7 @@ theorem FormalObject.transitionLeft (n : ℕ) :
     eqToHom (congrArg Over.left (ξ.truncBase n)).symm ≫
         ((p ⋙ Over.post B.inclusion).map (ξ.transition n)).left ≫
         eqToHom (congrArg Over.left (ξ.truncBase (n + 1)))
-      = adicThickeningSucc ξ.base.R (maximalIdeal ξ.base.R) n := by
+      = AlgebraicGeometry.adicThickeningSucc ξ.base.R (maximalIdeal ξ.base.R) n := by
   have hl := ξ.transition_lift n
   have hfac := CategoryTheory.IsHomLift.fac' p
     (truncationOverSucc B S hS ξ.base ξ.contains n) (ξ.transition n)
@@ -324,9 +325,9 @@ the predeformation category of its closed fibre, with the same levels, the same 
 maps and the same complete local base. -/
 @[stacks 0CXH]
 theorem FormalObject.exists_predeformationFormalObject
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F : Type v} [Category.{w} F]
-    (p : F ⥤ BigFppfOver B S hS)
+    (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
     (ξ : FormalObject B S hS p)
     (Λ : Type u) [CommRing Λ] [Algebra Λ ξ.base.R]
     (iΛ : Spec (.of Λ) ⟶ S)
@@ -371,3 +372,4 @@ end
 end Deformation.Artin
 
 end
+end Stacks

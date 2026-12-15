@@ -136,17 +136,17 @@ public theorem mk_eq_zero_of_den_eq_zero {f : A} (hf : f = 0) {n : ℕ} (hn : 0 
 `f` is the one `twistAway` is formed with. A numerator in a negative degree is zero, and
 contributes the zero element rather than a generator. -/
 public theorem mk_mem_twistAway (f : A) (d : ℕ) (t : ℤ) (n : ℕ) (x : A)
-    (hx : x ∈ integerGrading (S := A) 𝒜 (((n * d : ℕ) : ℤ) + t)) :
+    (hx : x ∈ ProjectiveSpectrum.Proj.integerGrading (S := A) 𝒜 (((n * d : ℕ) : ℤ) + t)) :
     Localization.mk x (⟨f ^ n, Submonoid.pow_mem _ (Submonoid.mem_powers f) n⟩ :
       Submonoid.powers f) ∈ Stacks.ProjStandardOpenBaseChange.twistAway 𝒜 f d t := by
   by_cases h : 0 ≤ ((n * d : ℕ) : ℤ) + t
-  · have heq : integerGrading (S := A) 𝒜 (((n * d : ℕ) : ℤ) + t) =
-        homogeneousSubmodule (S := A) 𝒜 ((((n * d : ℕ) : ℤ) + t).toNat) := by
-      rw [← integerGrading_natCast, Int.toNat_of_nonneg h]
-    rw [heq, mem_homogeneousSubmodule] at hx
+  · have heq : ProjectiveSpectrum.Proj.integerGrading (S := A) 𝒜 (((n * d : ℕ) : ℤ) + t) =
+        ProjectiveSpectrum.Proj.homogeneousSubmodule (S := A) 𝒜 ((((n * d : ℕ) : ℤ) + t).toNat) := by
+      rw [← ProjectiveSpectrum.Proj.integerGrading_natCast, Int.toNat_of_nonneg h]
+    rw [heq, ProjectiveSpectrum.Proj.mem_homogeneousSubmodule] at hx
     exact Submodule.subset_span ⟨n, (((n * d : ℕ) : ℤ) + t).toNat, x,
       (Int.toNat_of_nonneg h), hx, rfl⟩
-  · rw [integerGrading_neg (S := A) 𝒜 _ (not_le.mp h)] at hx
+  · rw [ProjectiveSpectrum.Proj.integerGrading_neg (S := A) 𝒜 _ (not_le.mp h)] at hx
     have hx0 : x = 0 := Submodule.mem_bot ℤ |>.mp hx
     subst hx0
     rw [Localization.mk_zero]
@@ -156,13 +156,13 @@ public theorem mk_mem_twistAway (f : A) (d : ℕ) (t : ℤ) (n : ℕ) (x : A)
 
 /-- The spanning set of the first model, as a set of fractions in `LocalizedModule.Away f A`. -/
 private abbrev twistGenerators (f : A) (t : ℤ) : Set (LocalizedModule.Away (R := A) f A) :=
-  {z | ∃ (e n : ℕ) (_ : f ∈ 𝒜 e) (x : A), x ∈ twistGrading (S := A) 𝒜 t (n • (e : ℤ)) ∧
+  {z | ∃ (e n : ℕ) (_ : f ∈ 𝒜 e) (x : A), x ∈ ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 t (n • (e : ℤ)) ∧
     z = LocalizedModule.mk x ⟨f ^ n, by exact ⟨n, rfl⟩⟩}
 
 /-- The first model's spanning set carries into the second. -/
 public theorem localizedAwayEquiv_mem_twistAway {f : A} {d : ℕ} (hf : f ∈ 𝒜 d) (t : ℤ)
     {z : LocalizedModule.Away (R := A) f A}
-    (hz : z ∈ GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 t) f) :
+    (hz : z ∈ GradedModuleDegreeZeroLocalization 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 t) f) :
     localizedAwayEquiv f z ∈ Stacks.ProjStandardOpenBaseChange.twistAway 𝒜 f d t := by
   let inst := Module.compHom (R := Localization.Away f)
     (LocalizedModule.Away (R := A) f A)
@@ -174,8 +174,8 @@ public theorem localizedAwayEquiv_mem_twistAway {f : A} {d : ℕ} (hf : f ∈ �
         (Stacks.ProjStandardOpenBaseChange.twistAway 𝒜 f d t) := by
     refine Submodule.span_le.mpr ?_
     rintro w ⟨e, n, hfe, x, hx, rfl⟩
-    have hxi : x ∈ integerGrading (S := A) 𝒜 ((n : ℤ) * (e : ℤ) + t) := by
-      simpa [twistGrading, nsmul_eq_mul] using hx
+    have hxi : x ∈ ProjectiveSpectrum.Proj.integerGrading (S := A) 𝒜 ((n : ℤ) * (e : ℤ) + t) := by
+      simpa [ProjectiveSpectrum.Proj.twistGrading, nsmul_eq_mul] using hx
     have hmem : localizedAwayEquiv f (LocalizedModule.mk x
         (⟨f ^ n, Submonoid.pow_mem _ (Submonoid.mem_powers f) n⟩ : Submonoid.powers f)) ∈
         Stacks.ProjStandardOpenBaseChange.twistAway 𝒜 f d t := by
@@ -200,7 +200,7 @@ public theorem exists_mem_of_mem_twistAway {f : A} {d : ℕ} (hf : f ∈ 𝒜 d)
     {y : Localization (Submonoid.powers f)}
     (hy : y ∈ Stacks.ProjStandardOpenBaseChange.twistAway 𝒜 f d t) :
     ∃ z : LocalizedModule.Away (R := A) f A,
-      z ∈ GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 t) f ∧
+      z ∈ GradedModuleDegreeZeroLocalization 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 t) f ∧
         localizedAwayEquiv f z = y := by
   let inst := Module.compHom (R := Localization.Away f)
     (LocalizedModule.Away (R := A) f A)
@@ -215,8 +215,8 @@ public theorem exists_mem_of_mem_twistAway {f : A} {d : ℕ} (hf : f ∈ 𝒜 d)
     refine ⟨LocalizedModule.mk x ⟨f ^ k, ⟨k, rfl⟩⟩,
       Submodule.subset_span ⟨d, k, hf, x, ?_, rfl⟩, ?_⟩
     · have hdeg : (k : ℤ) * (d : ℤ) + t = (e : ℤ) := by rw [he]; push_cast; ring
-      have : x ∈ integerGrading (S := A) 𝒜 ((e : ℤ)) := by simpa using hx
-      simpa [twistGrading, nsmul_eq_mul, hdeg] using this
+      have : x ∈ ProjectiveSpectrum.Proj.integerGrading (S := A) 𝒜 ((e : ℤ)) := by simpa using hx
+      simpa [ProjectiveSpectrum.Proj.twistGrading, nsmul_eq_mul, hdeg] using this
     · exact localizedAwayEquiv_mk f x _
   obtain ⟨z, hz, hzy⟩ := hle hy
   exact ⟨z, hz, hzy⟩
@@ -228,7 +228,7 @@ positivity of `d`. -/
 public theorem mem_twistAway_iff {f : A} {d : ℕ} (hf : f ∈ 𝒜 d) (t : ℤ)
     (z : LocalizedModule.Away (R := A) f A) :
     localizedAwayEquiv f z ∈ Stacks.ProjStandardOpenBaseChange.twistAway 𝒜 f d t ↔
-      z ∈ GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 t) f := by
+      z ∈ GradedModuleDegreeZeroLocalization 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 t) f := by
   refine ⟨fun h => ?_, localizedAwayEquiv_mem_twistAway 𝒜 hf t⟩
   obtain ⟨w, hw, hwz⟩ := exists_mem_of_mem_twistAway 𝒜 hf t h
   rwa [(localizedAwayEquiv f).injective hwz] at hw
@@ -236,14 +236,14 @@ public theorem mem_twistAway_iff {f : A} {d : ℕ} (hf : f ∈ 𝒜 d) (t : ℤ)
 /-- **The two models are isomorphic over the degree-zero localization `A₍f₎`**, by an isomorphism
 that is the identity on fractions. -/
 public def twistAwayEquiv {f : A} {d : ℕ} (hf : f ∈ 𝒜 d) (t : ℤ) :
-    GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 t) f ≃ₗ[Away 𝒜 f]
+    GradedModuleDegreeZeroLocalization 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 t) f ≃ₗ[Away 𝒜 f]
       Stacks.ProjStandardOpenBaseChange.twistAway 𝒜 f d t :=
   letI inst := Module.compHom (R := Localization.Away f)
     (LocalizedModule.Away (R := A) f A)
     (algebraMap (HomogeneousLocalization.Away 𝒜 f) (Localization.Away f))
   LinearEquiv.ofBijective
     (((localizedAwayEquiv f).restrictScalars (Away 𝒜 f)).toLinearMap.restrict
-      (p := GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 t) f)
+      (p := GradedModuleDegreeZeroLocalization 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 t) f)
       (q := Stacks.ProjStandardOpenBaseChange.twistAway 𝒜 f d t)
       fun _ hx => localizedAwayEquiv_mem_twistAway 𝒜 hf t hx)
     ⟨fun a b hab => Subtype.ext ((localizedAwayEquiv f).injective
@@ -254,7 +254,7 @@ public def twistAwayEquiv {f : A} {d : ℕ} (hf : f ∈ 𝒜 d) (t : ℤ) :
 
 /-- The isomorphism of the two models is the identity on fractions. -/
 public theorem twistAwayEquiv_apply_val {f : A} {d : ℕ} (hf : f ∈ 𝒜 d) (t : ℤ)
-    (z : GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 t) f) :
+    (z : GradedModuleDegreeZeroLocalization 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 t) f) :
     ((twistAwayEquiv 𝒜 hf t z : Stacks.ProjStandardOpenBaseChange.twistAway 𝒜 f d t) :
       Localization (Submonoid.powers f)) = localizedAwayEquiv f (z : LocalizedModule.Away f A) :=
   rfl

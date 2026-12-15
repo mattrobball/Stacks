@@ -132,22 +132,22 @@ force `V(ℒ) = X`.
 Affine-locally this is the statement that an ideal `J` with `J ᵉ⁺¹ = 0` consists of nilpotents and
 is therefore contained in — hence, when `J` is radical, equal to — the nilradical, so that `J` lies
 in every minimal prime and `V(J)` is everything. -/
-public theorem pow_succ_ne_bot_of_support_ne_top {L : X.IdealSheafData} (hL : L.support ≠ ⊤)
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.pow_succ_ne_bot_of_support_ne_top {L : X.IdealSheafData} (hL : L.support ≠ ⊤)
     (e : ℕ) : L ^ (e + 1) ≠ ⊥ := fun h =>
   hL (by rw [← support_pow_succ L e, h, support_bot])
 
 /-- **An ideal sheaf whose zero locus is not the whole scheme has no vanishing positive power**,
 with the exponent written as a nonzero natural number. -/
-public theorem pow_ne_bot_of_support_ne_top {L : X.IdealSheafData} (hL : L.support ≠ ⊤) {n : ℕ}
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.pow_ne_bot_of_support_ne_top {L : X.IdealSheafData} (hL : L.support ≠ ⊤) {n : ℕ}
     (hn : n ≠ 0) : L ^ n ≠ ⊥ := by
   obtain ⟨e, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
-  exact pow_succ_ne_bot_of_support_ne_top hL e
+  exact Stacks.AlgebraicGeometry.Scheme.IdealSheafData.pow_succ_ne_bot_of_support_ne_top hL e
 
 /-- **An ideal sheaf that fails to vanish at one point has no vanishing positive power.** The
 pointwise form of `AlgebraicGeometry.Scheme.IdealSheafData.pow_succ_ne_bot_of_support_ne_top`. -/
-public theorem pow_succ_ne_bot_of_notMem_support {L : X.IdealSheafData} {x : X}
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.pow_succ_ne_bot_of_notMem_support {L : X.IdealSheafData} {x : X}
     (hx : x ∉ L.support) (e : ℕ) : L ^ (e + 1) ≠ ⊥ :=
-  pow_succ_ne_bot_of_support_ne_top (fun h => hx (by rw [h]; trivial)) e
+  Stacks.AlgebraicGeometry.Scheme.IdealSheafData.pow_succ_ne_bot_of_support_ne_top (fun h => hx (by rw [h]; trivial)) e
 
 /-- **On a reduced scheme a nonzero ideal sheaf has no vanishing positive power.**
 
@@ -157,14 +157,14 @@ so the two are equivalent; on an arbitrary scheme they are not, `(x) ⊆ 𝒪_{S
 nonzero with square zero. The ambient scheme of the dévissage of [Stacks, Tag 088C] is not
 reduced, which is why the hypothesis there has to be read off the geometry of the Chow step
 instead. -/
-public theorem pow_succ_ne_bot_of_ne_bot_of_isReduced [IsReduced X] {L : X.IdealSheafData}
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.pow_succ_ne_bot_of_ne_bot_of_isReduced [IsReduced X] {L : X.IdealSheafData}
     (hL : L ≠ ⊥) (e : ℕ) : L ^ (e + 1) ≠ ⊥ :=
-  pow_succ_ne_bot_of_support_ne_top (fun h => hL (support_eq_top_iff.mp h)) e
+  Stacks.AlgebraicGeometry.Scheme.IdealSheafData.pow_succ_ne_bot_of_support_ne_top (fun h => hL (support_eq_top_iff.mp h)) e
 
 /-! ### The reduced complement of a dense open -/
 
 /-- The zero locus of the reduced ideal sheaf of the complement of an open is that complement. -/
-private theorem support_vanishingIdeal_compl (U : X.Opens) :
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.support_vanishingIdeal_compl (U : X.Opens) :
     (vanishingIdeal U.compl).support = U.compl :=
   TopologicalSpace.Closeds.ext (coe_support_vanishingIdeal U.compl)
 
@@ -174,11 +174,11 @@ power.**
 The zero locus of `vanishingIdeal Z` is `Z` itself
 (`AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal`), so a point of `U` is a
 point outside the zero locus. -/
-public theorem pow_succ_vanishingIdeal_compl_ne_bot (U : X.Opens) (hU : (U : Set X).Nonempty)
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.pow_succ_vanishingIdeal_compl_ne_bot (U : X.Opens) (hU : (U : Set X).Nonempty)
     (e : ℕ) : vanishingIdeal U.compl ^ (e + 1) ≠ ⊥ := by
   obtain ⟨x, hx⟩ := hU
-  refine pow_succ_ne_bot_of_notMem_support (x := x) ?_ e
-  rw [support_vanishingIdeal_compl]
+  refine Stacks.AlgebraicGeometry.Scheme.IdealSheafData.pow_succ_ne_bot_of_notMem_support (x := x) ?_ e
+  rw [Stacks.AlgebraicGeometry.Scheme.IdealSheafData.support_vanishingIdeal_compl]
   exact fun hmem => hmem hx
 
 /-- **The reduced ideal sheaf of the complement of a dense open on a nonempty scheme has no
@@ -188,9 +188,9 @@ This is the hypothesis `∀ e, ℒ ᵉ⁺¹ ≠ ⊥` of the `V(𝒦)` contractio
 form in which the Chow step of the source supplies it: `ℒ` cuts out the reduced complement of the
 dense open over which the Chow modification is an isomorphism. A dense subset of a nonempty space
 is nonempty. -/
-public theorem pow_succ_vanishingIdeal_compl_ne_bot_of_dense [Nonempty X] (U : X.Opens)
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.pow_succ_vanishingIdeal_compl_ne_bot_of_dense [Nonempty X] (U : X.Opens)
     (hU : Dense (U : Set X)) (e : ℕ) : vanishingIdeal U.compl ^ (e + 1) ≠ ⊥ :=
-  pow_succ_vanishingIdeal_compl_ne_bot U hU.nonempty e
+  Stacks.AlgebraicGeometry.Scheme.IdealSheafData.pow_succ_vanishingIdeal_compl_ne_bot U hU.nonempty e
 
 end AlgebraicGeometry.Scheme.IdealSheafData
 
@@ -214,17 +214,17 @@ non-nilpotence is
 Nonemptiness of `X` is needed and cannot be dropped: on the empty scheme every ideal sheaf is
 `⊥`. -/
 public theorem exists_pow_succ_ne_bot_of_hasDenseChowModification {X S : Scheme.{u}} [Nonempty X]
-    (f : X ⟶ S) (h : HasDenseChowModification f) :
-    ∃ (n : ℕ) (X' : Scheme.{u}) (π : X' ⟶ X) (i : X' ⟶ ProjectiveSpace n S) (U : X.Opens)
+    (f : X ⟶ S) (h : AlgebraicGeometry.HasDenseChowModification f) :
+    ∃ (n : ℕ) (X' : Scheme.{u}) (π : X' ⟶ X) (i : X' ⟶ AlgebraicGeometry.ProjectiveSpace n S) (U : X.Opens)
       (L : X.IdealSheafData),
       IsProper π ∧ Surjective π ∧ IsImmersion i ∧
-        π ≫ f = i ≫ (ProjectiveSpace n S ↘ S) ∧ Dense (U : Set X) ∧ IsIso (π ∣_ U) ∧
+        π ≫ f = i ≫ (AlgebraicGeometry.ProjectiveSpace n S ↘ S) ∧ Dense (U : Set X) ∧ IsIso (π ∣_ U) ∧
           L.support = U.compl ∧ ∀ e : ℕ, L ^ (e + 1) ≠ ⊥ := by
   obtain ⟨n, X', π, i, U, hπ, hsurj, himm, hcomm, hdense, hiso⟩ := h
   exact ⟨n, X', π, i, U, Scheme.IdealSheafData.vanishingIdeal U.compl, hπ, hsurj, himm, hcomm,
     hdense, hiso,
-    Scheme.IdealSheafData.support_vanishingIdeal_compl U,
-    fun e => Scheme.IdealSheafData.pow_succ_vanishingIdeal_compl_ne_bot_of_dense U hdense e⟩
+    AlgebraicGeometry.Scheme.IdealSheafData.support_vanishingIdeal_compl U,
+    fun e => AlgebraicGeometry.Scheme.IdealSheafData.pow_succ_vanishingIdeal_compl_ne_bot_of_dense U hdense e⟩
 
 /-! ### The two consumers with the hypothesis discharged -/
 
@@ -246,7 +246,7 @@ public theorem isEquivalence_completionFunctor_pow_subscheme_of_lt_of_dense
     (hIH : ∀ K' : X.IdealSheafData, K < K' → ∀ 𝓖 : CoherentAdicSystems I,
       IsSystemAnnihilatedBy K' 𝓖.obj → (completionFunctor X I).essImage 𝓖) :
     letI : IsLocallyNoetherian K.subscheme :=
-      isLocallyNoetherian_of_isClosedImmersion K.subschemeι
+      AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion K.subschemeι
     ∀ U : K.subscheme.Opens, (U : Set K.subscheme).Nonempty → ∀ e : ℕ,
       letI : IsLocallyNoetherian
           (Scheme.IdealSheafData.vanishingIdeal U.compl ^ (e + 1)).subscheme :=
@@ -256,10 +256,10 @@ public theorem isEquivalence_completionFunctor_pow_subscheme_of_lt_of_dense
         ((I.comap K.subschemeι).comap
           (Scheme.IdealSheafData.vanishingIdeal U.compl ^ (e + 1)).subschemeι)).IsEquivalence :=
   let : IsLocallyNoetherian K.subscheme :=
-    isLocallyNoetherian_of_isClosedImmersion K.subschemeι
+    AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion K.subschemeι
   fun U hU => isEquivalence_completionFunctor_pow_subscheme_of_lt I K hff hIH
     (Scheme.IdealSheafData.vanishingIdeal U.compl)
-    (Scheme.IdealSheafData.pow_succ_vanishingIdeal_compl_ne_bot U hU)
+    (AlgebraicGeometry.Scheme.IdealSheafData.pow_succ_vanishingIdeal_compl_ne_bot U hU)
 
 /-- **[Stacks, Tag 088A] on the contracted scheme, with hypothesis (1) discharged by the induction
 hypothesis of [Stacks, Tag 088C] and the Chow step.**
@@ -269,14 +269,14 @@ hypothesis `∀ e, ℒ ᵉ⁺¹ ≠ ⊥` discharged, `ℒ` being the reduced ide
 nonempty — in the application, dense — open `U` of `V(𝒦)`. Only hypothesis (2) of
 [Stacks, Tag 088A], the map `α` of [Stacks, Tag 088B], is left as an input. -/
 public theorem essImage_completionFunctor_subscheme_of_lt_of_kernelCokernel_of_dense
-    [IsNoetherian X] (hff : (completionFunctor X I).FullyFaithful)
+    [AlgebraicGeometry.IsNoetherian X] (hff : (completionFunctor X I).FullyFaithful)
     (hIH : ∀ K' : X.IdealSheafData, K < K' → ∀ 𝓖 : CoherentAdicSystems I,
       IsSystemAnnihilatedBy K' 𝓖.obj → (completionFunctor X I).essImage 𝓖) :
     letI : IsLocallyNoetherian K.subscheme :=
-      isLocallyNoetherian_of_isClosedImmersion K.subschemeι
+      AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion K.subschemeι
     letI : CompactSpace K.subscheme :=
       QuasiCompact.compactSpace_of_compactSpace K.subschemeι
-    letI : IsNoetherian K.subscheme := { }
+    letI : AlgebraicGeometry.IsNoetherian K.subscheme := { }
     ∀ U : K.subscheme.Opens, (U : Set K.subscheme).Nonempty →
       ∀ 𝓕 : CoherentAdicSystems (I.comap K.subschemeι),
         ∀ H : AlgebraicGeometry.SheafOfModules.CoherentModules K.subscheme.ringCatSheaf,
@@ -285,13 +285,13 @@ public theorem essImage_completionFunctor_subscheme_of_lt_of_kernelCokernel_of_d
                 (Scheme.IdealSheafData.vanishingIdeal U.compl) α.hom →
               (completionFunctor K.subscheme (I.comap K.subschemeι)).essImage 𝓕 :=
   let : IsLocallyNoetherian K.subscheme :=
-    isLocallyNoetherian_of_isClosedImmersion K.subschemeι
+    AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion K.subschemeι
   let : CompactSpace K.subscheme :=
     QuasiCompact.compactSpace_of_compactSpace K.subschemeι
-  let : IsNoetherian K.subscheme := { }
+  let : AlgebraicGeometry.IsNoetherian K.subscheme := { }
   fun U hU => essImage_completionFunctor_subscheme_of_lt_of_kernelCokernel I K hff hIH
     (Scheme.IdealSheafData.vanishingIdeal U.compl)
-    (Scheme.IdealSheafData.pow_succ_vanishingIdeal_compl_ne_bot U hU)
+    (AlgebraicGeometry.Scheme.IdealSheafData.pow_succ_vanishingIdeal_compl_ne_bot U hU)
 
 end
 

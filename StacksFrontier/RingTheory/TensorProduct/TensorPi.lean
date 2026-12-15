@@ -42,6 +42,7 @@ isomorphism.
 * [Stacks Project, Tag 059K](https://stacks.math.columbia.edu/tag/059K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
@@ -58,7 +59,7 @@ variable (R : Type u) [CommRing R] (S : Type u) [CommRing S] [Algebra R S]
 ring of scalars: `TensorProduct.piRightHom R S N M` and `TensorProduct.piRightHom R R N M` have
 the same underlying function. -/
 theorem piRightHom_apply_eq_of_tower (x : N ⊗[R] (∀ i, M i)) :
-    piRightHom R S N M x = piRightHom R R N M x := by
+    TensorProduct.piRightHom R S N M x = TensorProduct.piRightHom R R N M x := by
   induction x with
   | tmul n m => rfl
   | add x y hx hy => simp [hx, hy]
@@ -68,10 +69,10 @@ comparison map `N ⊗[R] (∀ i, M i) ⟶ ∀ i, N ⊗[R] M i` is bijective for 
 is a finitely presented `R`-module, with no finiteness hypothesis on the index type. This is
 [Stacks, Tag 059K] (1) implies (2), with the scalars extended from `R` to `S`. -/
 theorem bijective_piRightHom_of_finitePresentation [Module.FinitePresentation R N] :
-    Function.Bijective (piRightHom R S N M) := by
+    Function.Bijective (TensorProduct.piRightHom R S N M) := by
   have key := ((Module.FinitePresentation.tfae_piRightHom_bijective R N).out 1 2).mp
     ‹Module.FinitePresentation R N›
-  have h : Function.Bijective (piRightHom R R N M) := key ι M
+  have h : Function.Bijective (TensorProduct.piRightHom R R N M) := key ι M
   simpa [funext (piRightHom_apply_eq_of_tower R S N M)] using h
 
 /-- **Tensoring with a finitely presented module commutes with arbitrary products**, as a linear
@@ -79,7 +80,7 @@ equivalence `N ⊗[R] (∀ i, M i) ≃ₗ[S] ∀ i, N ⊗[R] M i` whose forward 
 comparison map `TensorProduct.piRightHom`. -/
 def piRightOfFinitePresentation [Module.FinitePresentation R N] :
     N ⊗[R] (∀ i, M i) ≃ₗ[S] ∀ i, N ⊗[R] M i :=
-  LinearEquiv.ofBijective (piRightHom R S N M)
+  LinearEquiv.ofBijective (TensorProduct.piRightHom R S N M)
     (bijective_piRightHom_of_finitePresentation R S N M)
 
 /-- `TensorProduct.piRightOfFinitePresentation` acts as the comparison map
@@ -87,7 +88,7 @@ def piRightOfFinitePresentation [Module.FinitePresentation R N] :
 @[simp]
 theorem piRightOfFinitePresentation_apply [Module.FinitePresentation R N]
     (x : N ⊗[R] (∀ i, M i)) :
-    piRightOfFinitePresentation R S N M x = piRightHom R S N M x :=
+    piRightOfFinitePresentation R S N M x = TensorProduct.piRightHom R S N M x :=
   rfl
 
 /-- `TensorProduct.piRightOfFinitePresentation` sends the pure tensor `x ⊗ₜ m` to the family
@@ -101,6 +102,7 @@ theorem piRightOfFinitePresentation_tmul [Module.FinitePresentation R N] (x : N)
 end TensorProduct
 
 namespace Algebra.TensorProduct
+open scoped _root_.Algebra _root_.Algebra.TensorProduct
 
 variable (R : Type u) [CommRing R] (S : Type u) [CommRing S] [Algebra R S]
   (A : Type u) [CommRing A] [Algebra R A] [Algebra S A] [IsScalarTower R S A]
@@ -111,8 +113,8 @@ algebra equivalence `A ⊗[R] (∀ i, B i) ≃ₐ[S] ∀ i, A ⊗[R] B i` whose 
 canonical comparison map `Algebra.TensorProduct.piRightHom`. -/
 def piRightOfFinitePresentation [Module.FinitePresentation R A] :
     A ⊗[R] (∀ i, B i) ≃ₐ[S] ∀ i, A ⊗[R] B i :=
-  AlgEquiv.ofBijective (piRightHom R S A B)
-    (_root_.TensorProduct.bijective_piRightHom_of_finitePresentation R S A B)
+  AlgEquiv.ofBijective (Algebra.TensorProduct.piRightHom R S A B)
+    (TensorProduct.bijective_piRightHom_of_finitePresentation R S A B)
 
 /-- `Algebra.TensorProduct.piRightOfFinitePresentation` sends the pure tensor `x ⊗ₜ f` to the
 family `fun j ↦ x ⊗ₜ f j`. -/
@@ -125,3 +127,4 @@ theorem piRightOfFinitePresentation_tmul [Module.FinitePresentation R A] (x : A)
 end Algebra.TensorProduct
 
 end
+end Stacks

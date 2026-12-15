@@ -168,7 +168,7 @@ theorem exists_good_of_pullbackSpan [N.IsQuasicoherent] (U₀ : X.Opens)
         (hWA : (WA : Z.Opens) ≤ i ⁻¹ᵁ (UA : X.Opens)) (a : Γ(N, (UA : X.Opens))) (z : Z),
         z ∈ (WA : Z.Opens) →
       ∃ (W' : Z.Opens) (h' : W' ≤ (WA : Z.Opens)), z ∈ W' ∧
-        Good W' (Scheme.Modules.pullbackSection i N (UA : X.Opens) W' (h'.trans hWA) a))
+        Good W' (AlgebraicGeometry.Scheme.Modules.pullbackSection i N (UA : X.Opens) W' (h'.trans hWA) a))
     (V : Z.Opens) (hV : V ≤ i ⁻¹ᵁ U₀) (x : Γ((Scheme.Modules.pullback i).obj N, V))
     (z : Z) (hz : z ∈ V) :
     ∃ (W : Z.Opens) (h : W ≤ V), z ∈ W ∧
@@ -184,11 +184,11 @@ theorem exists_good_of_pullbackSpan [N.IsQuasicoherent] (U₀ : X.Opens)
   have hWA₀ : WA ≤ i ⁻¹ᵁ U₀ := hWAV.trans hV
   have hspan : ((Scheme.Modules.pullback i).obj N).val.restrictₛₗ (homOfLE hWAV).op x ∈
       Submodule.span Γ(Z, WA)
-        (Set.range fun a : Γ(N, UA) => pullbackSectionHom i N UA WA hWAU a) :=
-    (span_pullbackSection_eq_top i N hUAaff hWAaff hWAU).ge Submodule.mem_top
+        (Set.range fun a : Γ(N, UA) => AlgebraicGeometry.pullbackSectionHom i N UA WA hWAU a) :=
+    (AlgebraicGeometry.span_pullbackSection_eq_top i N hUAaff hWAaff hWAU).ge Submodule.mem_top
   have key : ∀ t : Γ((Scheme.Modules.pullback i).obj N, WA),
       t ∈ Submodule.span Γ(Z, WA)
-        (Set.range fun a : Γ(N, UA) => pullbackSectionHom i N UA WA hWAU a) →
+        (Set.range fun a : Γ(N, UA) => AlgebraicGeometry.pullbackSectionHom i N UA WA hWAU a) →
       ∃ (W : Z.Opens) (h : W ≤ WA), z ∈ W ∧
         Good W (((Scheme.Modules.pullback i).obj N).val.restrictₛₗ (homOfLE h).op t) := by
     intro t ht
@@ -250,7 +250,7 @@ theorem exists_sieve_good_of_pullbackSpan [N.IsQuasicoherent] (U₀ : X.Opens)
         (hWA : (WA : Z.Opens) ≤ i ⁻¹ᵁ (UA : X.Opens)) (a : Γ(N, (UA : X.Opens))) (z : Z),
         z ∈ (WA : Z.Opens) →
       ∃ (W' : Z.Opens) (h' : W' ≤ (WA : Z.Opens)), z ∈ W' ∧
-        Good W' (Scheme.Modules.pullbackSection i N (UA : X.Opens) W' (h'.trans hWA) a))
+        Good W' (AlgebraicGeometry.Scheme.Modules.pullbackSection i N (UA : X.Opens) W' (h'.trans hWA) a))
     (V : Z.Opens) (hV : V ≤ i ⁻¹ᵁ U₀) (x : Γ((Scheme.Modules.pullback i).obj N, V)) :
     ∃ S : Sieve V, S ∈ Opens.grothendieckTopology ↥Z V ∧
       ∀ (W : Z.Opens) (g : W ⟶ V), S g →
@@ -277,8 +277,8 @@ transported section. -/
 theorem castHom_pullbackSection (Nf : ℤ → X.Modules) {d e : ℤ} (h : d = e) (U : X.Opens)
     (V : Z.Opens) (hV : V ≤ i ⁻¹ᵁ U) (x : Γ(Nf d, U)) :
     SheafOfModules.castHom (fun m => (Scheme.Modules.pullback i).obj (Nf m)) h (op V)
-        (Scheme.Modules.pullbackSection i (Nf d) U V hV x) =
-      Scheme.Modules.pullbackSection i (Nf e) U V hV
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection i (Nf d) U V hV x) =
+      AlgebraicGeometry.Scheme.Modules.pullbackSection i (Nf e) U V hV
         (SheafOfModules.castHom Nf h (op U) x) := by
   subst h
   rfl
@@ -293,13 +293,13 @@ theorem smulSection_pullbackSection (M : SheafOfModules.GradedModule.{u, u, u} A
     (U : X.Opens) (V : Z.Opens) (hV : V ≤ i ⁻¹ᵁ U) (x : Γ(M.piece d, U))
     (a : Γ(A.piece (k - d), U)) :
     (gradedPullbackModule i M).smulSection k
-        (Scheme.Modules.pullbackSection i (M.piece d) U V hV x)
-        (Scheme.Modules.pullbackSection i (A.piece (k - d)) U V hV a) =
-      Scheme.Modules.pullbackSection i (M.piece k) U V hV (M.smulSection k x a) := by
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection i (M.piece d) U V hV x)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection i (A.piece (k - d)) U V hV a) =
+      AlgebraicGeometry.Scheme.Modules.pullbackSection i (M.piece k) U V hV (M.smulSection k x a) := by
   have hfull : (gradedPullbackModule i M).smulSection k
-        (Scheme.Modules.pullbackSection i (M.piece d) U (i ⁻¹ᵁ U) le_rfl x)
-        (Scheme.Modules.pullbackSection i (A.piece (k - d)) U (i ⁻¹ᵁ U) le_rfl a) =
-      Scheme.Modules.pullbackSection i (M.piece k) U (i ⁻¹ᵁ U) le_rfl (M.smulSection k x a) :=
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection i (M.piece d) U (i ⁻¹ᵁ U) le_rfl x)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection i (A.piece (k - d)) U (i ⁻¹ᵁ U) le_rfl a) =
+      AlgebraicGeometry.Scheme.Modules.pullbackSection i (M.piece k) U (i ⁻¹ᵁ U) le_rfl (M.smulSection k x a) :=
     (congrArg
         (SheafOfModules.castHom (fun m => (Scheme.Modules.pullback i).obj (M.piece m))
           (show d + (k - d) = k by omega) (op (i ⁻¹ᵁ U)))
@@ -328,20 +328,20 @@ theorem generates_pullbackSection [N.IsQuasicoherent] {U : X.Opens} {m : ℕ}
     (hs : PresheafOfModules.Generates (Opens.grothendieckTopology ↥X) N.val s) :
     PresheafOfModules.Generates (Opens.grothendieckTopology ↥Z)
       ((Scheme.Modules.pullback i).obj N).val
-      (fun a => Scheme.Modules.pullbackSection i N U (i ⁻¹ᵁ U) le_rfl (s a)) := by
+      (fun a => AlgebraicGeometry.Scheme.Modules.pullbackSection i N U (i ⁻¹ᵁ U) le_rfl (s a)) := by
   intro V fV y
   obtain ⟨S, hS, hGood⟩ := exists_sieve_good_of_pullbackSpan i N U
     (fun (W : Z.Opens) (t : Γ((Scheme.Modules.pullback i).obj N, W)) =>
       ∀ hW : W ≤ i ⁻¹ᵁ U, t ∈
         Submodule.span (M := Γ((Scheme.Modules.pullback i).obj N, W)) Γ(Z, W)
-          (Set.range fun a : Fin m => pullbackSectionHom i N U W hW (s a)))
+          (Set.range fun a : Fin m => AlgebraicGeometry.pullbackSectionHom i N U W hW (s a)))
     (by
       intro W hW W' h t hG hW'
       refine Submodule.span_induction
         (p := fun u _ =>
             ((Scheme.Modules.pullback i).obj N).presheaf.map (homOfLE h).op u ∈
             Submodule.span (M := Γ((Scheme.Modules.pullback i).obj N, W')) Γ(Z, W')
-              (Set.range fun a : Fin m => pullbackSectionHom i N U W' hW' (s a)))
+              (Set.range fun a : Fin m => AlgebraicGeometry.pullbackSectionHom i N U W' hW' (s a)))
         ?_ ?_ ?_ ?_ (hG hW)
       · rintro u ⟨a, rfl⟩
         exact Submodule.subset_span
@@ -375,16 +375,16 @@ theorem generates_pullbackSection [N.IsQuasicoherent] {U : X.Opens} {m : ℕ}
               (homOfLE (hU'A.trans hUAU)).op (g' ≫ homOfLE hUAU).op) (s a'))).trans
           (hc.trans (PresheafOfModules.congr_map_apply N.val
             (Subsingleton.elim g'.op (homOfLE hU'A).op) a))
-      have hsum : Scheme.Modules.pullbackSection i N U'
+      have hsum : AlgebraicGeometry.Scheme.Modules.pullbackSection i N U'
             ((WA : Z.Opens) ⊓ i ⁻¹ᵁ U') inf_le_right
             (∑ a' : Fin m, c a' •
               N.val.map (homOfLE (hU'A.trans hUAU)).op (s a')) =
           ∑ a' : Fin m, i.appLE U' ((WA : Z.Opens) ⊓ i ⁻¹ᵁ U') inf_le_right (c a') •
-            pullbackSectionHom i N U' ((WA : Z.Opens) ⊓ i ⁻¹ᵁ U') inf_le_right
+            AlgebraicGeometry.pullbackSectionHom i N U' ((WA : Z.Opens) ⊓ i ⁻¹ᵁ U') inf_le_right
               (N.val.map (homOfLE (hU'A.trans hUAU)).op (s a')) :=
-        (map_sum (ConcreteCategory.hom (pullbackSectionHom i N U'
+        (map_sum (ConcreteCategory.hom (AlgebraicGeometry.pullbackSectionHom i N U'
           ((WA : Z.Opens) ⊓ i ⁻¹ᵁ U') inf_le_right)) _ Finset.univ).trans
-          (Finset.sum_congr rfl fun a' _ => pullbackSectionHom_smul i N U'
+          (Finset.sum_congr rfl fun a' _ => AlgebraicGeometry.pullbackSectionHom_smul i N U'
             ((WA : Z.Opens) ⊓ i ⁻¹ᵁ U') inf_le_right (c a') _)
       refine (Submodule.mem_span_range_iff_exists_fun
           Γ(Z, (WA : Z.Opens) ⊓ i ⁻¹ᵁ U')).2
@@ -393,7 +393,7 @@ theorem generates_pullbackSection [N.IsQuasicoherent] {U : X.Opens} {m : ℕ}
         (fun w => i.appLE U' ((WA : Z.Opens) ⊓ i ⁻¹ᵁ U') inf_le_right (c a') • w)
         (pullbackSection_restrict_source i N U U' (hU'A.trans hUAU)
           ((WA : Z.Opens) ⊓ i ⁻¹ᵁ U') inf_le_right (s a'))) ?_
-      exact hsum.symm.trans ((congrArg (Scheme.Modules.pullbackSection i N U'
+      exact hsum.symm.trans ((congrArg (AlgebraicGeometry.Scheme.Modules.pullbackSection i N U'
         ((WA : Z.Opens) ⊓ i ⁻¹ᵁ U') inf_le_right) hB).trans hA.symm))
     V (leOfHom fV) y
   refine ⟨S, hS, fun W g hg => ?_⟩
@@ -426,7 +426,7 @@ theorem generatesDegreeZeroPiece_gradedPullbackReesGradedModule [F.IsQuasicohere
     {U : X.Opens} {m : ℕ} (s : Fin m → Γ(F, U))
     (hs : PresheafOfModules.Generates (Opens.grothendieckTopology ↥X) F.val s) :
     (gradedPullbackModule i (reesGradedModule I F)).GeneratesDegreeZeroPiece
-      (fun a => Scheme.Modules.pullbackSection i ((reesGradedModule I F).piece 0) U
+      (fun a => AlgebraicGeometry.Scheme.Modules.pullbackSection i ((reesGradedModule I F).piece 0) U
         (i ⁻¹ᵁ U) le_rfl (reesSectionZero I F (s a))) :=
   have : ((reesGradedModule I F).piece 0).IsQuasicoherent :=
     isQuasicoherent_piece_reesGradedModule I F 0
@@ -503,19 +503,19 @@ theorem exists_sum_smulSection_gradedPullbackReesGradedModule [F.IsQuasicoherent
       have hU'A : U' ≤ (UA : X.Opens) := leOfHom g'
       obtain ⟨q, y, b, hyb⟩ := hcomb U' g' hS₀g'
       refine ⟨(WA : Z.Opens) ⊓ i ⁻¹ᵁ U', inf_le_left, ⟨hz, hzU'⟩, q,
-        fun jj => Scheme.Modules.pullbackSection i ((reesGradedModule I F).piece 0) U'
+        fun jj => AlgebraicGeometry.Scheme.Modules.pullbackSection i ((reesGradedModule I F).piece 0) U'
           ((WA : Z.Opens) ⊓ i ⁻¹ᵁ U') inf_le_right (y jj),
-        fun jj => Scheme.Modules.pullbackSection i ((reesGradedAlgebra I).piece (k - 0)) U'
+        fun jj => AlgebraicGeometry.Scheme.Modules.pullbackSection i ((reesGradedAlgebra I).piece (k - 0)) U'
           ((WA : Z.Opens) ⊓ i ⁻¹ᵁ U') inf_le_right (b jj), ?_⟩
       refine Eq.trans (Finset.sum_congr rfl fun jj _ =>
         Stacks.Conormal.smulSection_pullbackSection i (reesGradedModule I F) k 0 U'
           ((WA : Z.Opens) ⊓ i ⁻¹ᵁ U') inf_le_right (y jj) (b jj)) ?_
-      refine Eq.trans (map_sum (ConcreteCategory.hom (pullbackSectionHom i
+      refine Eq.trans (map_sum (ConcreteCategory.hom (AlgebraicGeometry.pullbackSectionHom i
         ((reesGradedModule I F).piece k) U' ((WA : Z.Opens) ⊓ i ⁻¹ᵁ U') inf_le_right)) _
         Finset.univ).symm ?_
-      refine Eq.trans (congrArg (Scheme.Modules.pullbackSection i
+      refine Eq.trans (congrArg (AlgebraicGeometry.Scheme.Modules.pullbackSection i
         ((reesGradedModule I F).piece k) U' ((WA : Z.Opens) ⊓ i ⁻¹ᵁ U') inf_le_right) hyb) ?_
-      refine Eq.trans (congrArg (Scheme.Modules.pullbackSection i
+      refine Eq.trans (congrArg (AlgebraicGeometry.Scheme.Modules.pullbackSection i
           ((reesGradedModule I F).piece k) U' ((WA : Z.Opens) ⊓ i ⁻¹ᵁ U') inf_le_right)
         (Stacks.Conormal.restrictₛₗ_homOfLE ((reesGradedModule I F).piece k) g' a)) ?_
       exact (Stacks.Conormal.pullbackSection_restrict_source i
@@ -531,7 +531,7 @@ theorem generates_gradedPullbackReesGradedModule [F.IsQuasicoherent]
     {U : X.Opens} {m : ℕ} (s : Fin m → Γ(F, U))
     (hs : PresheafOfModules.Generates (Opens.grothendieckTopology ↥X) F.val s) :
     (gradedPullbackModule i (reesGradedModule I F)).Generates (fun _ : Fin m => (0 : ℤ))
-      (fun a => Scheme.Modules.pullbackSection i ((reesGradedModule I F).piece 0) U
+      (fun a => AlgebraicGeometry.Scheme.Modules.pullbackSection i ((reesGradedModule I F).piece 0) U
         (i ⁻¹ᵁ U) le_rfl (reesSectionZero I F (s a))) :=
   SheafOfModules.GradedModule.generates_of_degreeZero _ _
     (generatesDegreeZeroPiece_gradedPullbackReesGradedModule i I F s hs)

@@ -35,10 +35,11 @@ for `R₁ → R'` up to an isomorphism of rings; and the image in `D(A ⊗_R A)`
 * [Stacks Project, Tag 0E2F](https://stacks.math.columbia.edu/tag/0E2F)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 open CochainComplex.DerivedExtensionScalars
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -296,3 +297,4 @@ end
 end Dualizing
 
 end
+end Stacks

@@ -59,12 +59,12 @@ implication *compact ⇒ perfect* of [Stacks, Tag 09M1] is not used.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open Opposite Stacks.Cohomology.PerfectComplexes
 
 universe w u
@@ -196,8 +196,8 @@ def modelComparisonShiftIso (K : Dstd) (n : ℤ) :
 
 /-- **The two models have the same `Ext` modules**, as `k`-modules. -/
 def extModelLinearEquiv (k : Type w) [Field k] [Linear k X.Modules] (E K : Dstd) (n : ℤ) :
-    @DerivedCategory.Ext X.Modules _ _ (HasDerivedCategory.standard X.Modules) E K n ≃ₗ[k]
-      DerivedCategory.Ext ((modelComparison X).functor.obj E)
+    @CategoryTheory.DerivedCategory.Ext X.Modules _ _ (HasDerivedCategory.standard X.Modules) E K n ≃ₗ[k]
+      CategoryTheory.DerivedCategory.Ext ((modelComparison X).functor.obj E)
         ((modelComparison X).functor.obj K) n :=
   letI := modelComparison_functor_linear (X := X) k
   { toEquiv := (modelComparison X).fullyFaithfulFunctor.homEquiv
@@ -242,7 +242,7 @@ theorem exists_iso_linearYoneda_of_isHomological {k : Type w} [Field k] (X : Sch
   let L := perfectToQuasiCoherent X
   have := Stacks.Duality.DerivedPushforward.hasCoproducts_quasiCoherentDerivedCategory X
   have : L.Linear k := ⟨fun _ _ => Q.ι.map_injective rfl⟩
-  obtain ⟨Y, ⟨e⟩⟩ := exists_iso_comp_linearYoneda_of_isCompactObject_obj k
+  obtain ⟨Y, ⟨e⟩⟩ := CategoryTheory.exists_iso_comp_linearYoneda_of_isCompactObject_obj k
     (Stacks.Duality.quasiCoherentDerivedCategory X)
     (Stacks.Duality.QcqsGeneration.isCompactlyGenerated_quasiCoherentDerivedCategory X)
     (perfectDerived X) L
@@ -314,7 +314,7 @@ theorem hasFiniteTotalExt_of_iso_linearYoneda
   let G := modelComparison X.left
   let K' := G.inverse.obj K
   let P : perfectDerived X.left := ⟨G.functor.obj E, (isPerfect_model_iff X.left E).2 hE⟩
-  have φ : ∀ n : ℤ, @DerivedCategory.Ext X.left.Modules _ _
+  have φ : ∀ n : ℤ, @CategoryTheory.DerivedCategory.Ext X.left.Modules _ _
       (HasDerivedCategory.standard X.left.Modules) E K' n ≃ₗ[k] F.obj (op (P⟦-n⟧)) := fun n =>
     extModelLinearEquiv X.left k E K' n ≪≫ₗ
       Linear.homCongr k (Iso.refl _) ((shiftFunctor _ n).mapIso (G.counitIso.app K)) ≪≫ₗ
@@ -354,7 +354,7 @@ theorem exists_iso_linearYoneda_of_converse
           (HasDerivedCategory.standard X.left.Modules) E →
         BeilinsonCoherentCharacterization.HasFiniteTotalExt k X E K) →
       @DerivedCategoryB.derivedCategoryBBounded X.left.Modules _ _
-        (HasDerivedCategory.standard X.left.Modules) (fun M : X.left.Modules => M.IsCoherent) K)
+        (HasDerivedCategory.standard X.left.Modules) (fun M : X.left.Modules => (Root.SheafOfModules.IsCoherent M)) K)
     [IsProper X.hom]
     (F : (perfectDerived X.left)ᵒᵖ ⥤ ModuleCat.{u} k) [F.IsHomological]
     (hF : ∀ {E E' : (perfectDerived X.left)ᵒᵖ} (f : E ⟶ E') (r : k),
@@ -362,12 +362,12 @@ theorem exists_iso_linearYoneda_of_converse
     (hfin : ∀ E : perfectDerived X.left,
       Cardinal.sum (fun n : ℤ => Module.rank k (F.obj (op (E⟦n⟧)))) < Cardinal.aleph0) :
     ∃ K : DerivedCategory X.left.Modules,
-      DerivedCategoryB.derivedCategoryBBounded (fun M : X.left.Modules => M.IsCoherent) K ∧
+      DerivedCategoryB.derivedCategoryBBounded (fun M : X.left.Modules => (Root.SheafOfModules.IsCoherent M)) K ∧
         Nonempty (F ≅ (ObjectProperty.ι _).op ⋙
           (linearYoneda k (DerivedCategory X.left.Modules)).obj K) := by
   have : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
   have : QuasiSeparatedSpace X.left := quasiSeparatedSpace_of_quasiSeparated X.hom
-  have : ObjectProperty.IsClosedUnderIsomorphisms (fun M : X.left.Modules => M.IsCoherent) :=
+  have : ObjectProperty.IsClosedUnderIsomorphisms (fun M : X.left.Modules => (Root.SheafOfModules.IsCoherent M)) :=
     AlgebraicGeometry.CoherentAbelian.coherentModules_isClosedUnderIsomorphisms
   have := isClosedUnderIsomorphisms_isQuasicoherent X.left
   have hdim : ∀ E, FiniteDimensional k (F.obj E) := fun E => by
@@ -380,8 +380,8 @@ theorem exists_iso_linearYoneda_of_converse
   let K' := (modelComparison X.left).inverse.obj K
   let eK : (modelComparison X.left).functor.obj K' ≅ K :=
     (modelComparison X.left).counitIso.app K
-  exact ⟨K, derivedCategoryBBounded_of_iso (fun M : X.left.Modules => M.IsCoherent) eK
-    ((derivedCategoryBBounded_model_iff X.left (fun M : X.left.Modules => M.IsCoherent) K').2
+  exact ⟨K, derivedCategoryBBounded_of_iso (fun M : X.left.Modules => (Root.SheafOfModules.IsCoherent M)) eK
+    ((derivedCategoryBBounded_model_iff X.left (fun M : X.left.Modules => (Root.SheafOfModules.IsCoherent M)) K').2
       (h0FYD K' ((derivedCategoryB_model_iff X.left _ K').1
         (derivedCategoryB_of_iso _ eK.symm hqc))
         (hasFiniteTotalExt_of_iso_linearYoneda X F hfin K e))),
@@ -412,7 +412,7 @@ theorem exists_iso_linearYoneda_of_isHomological_of_isProper [IsProper X.hom]
     (hfin : ∀ E : perfectDerived X.left,
       Cardinal.sum (fun n : ℤ => Module.rank k (F.obj (op (E⟦n⟧)))) < Cardinal.aleph0) :
     ∃ K : DerivedCategory X.left.Modules,
-      DerivedCategoryB.derivedCategoryBBounded (fun M : X.left.Modules => M.IsCoherent) K ∧
+      DerivedCategoryB.derivedCategoryBBounded (fun M : X.left.Modules => (Root.SheafOfModules.IsCoherent M)) K ∧
         Nonempty (F ≅ (ObjectProperty.ι _).op ⋙
           (linearYoneda k (DerivedCategory X.left.Modules)).obj K) :=
   exists_iso_linearYoneda_of_converse X

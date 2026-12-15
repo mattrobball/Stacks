@@ -29,7 +29,7 @@ holds, and with it Weil II 1.8.4 (`Stacks.EtaleCohomology.CurveLocalInvariantsWe
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 open scoped Pointwise
 
 universe u
@@ -41,22 +41,22 @@ namespace Stacks.EtaleCohomology
 the `E`-subspace of `τ(I_y)`-invariants to `H¹_c(V_k̄, ℱ_{Res_b τ} ⊗ ℚ_ℓ)` intertwining the
 geometric Frobenius `τ(φ Fr⁻¹)` at `y` with `(π^*) ^ deg y`, where `#κ(y) = q ^ deg y`. -/
 public def CurveLocalInvariantsInjectionInput : Prop :=
-  ∀ (B : BigEtaleSite.{u}) (V : B.Scheme) (ℓ : ℕ)
+  ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (V : B.Scheme) (ℓ : ℕ)
     [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (topology B S.obj S.property)
+        (topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B V.obj V.property)
+    [∀ n : ℕ, HasWeakSheafify (topology B V.obj V.property)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [IsNoetherian V.obj] [Fact ℓ.Prime] [ConnectedSpace V.obj] [IrreducibleSpace
-        V.obj] [IsAffine V.obj]
+    [AlgebraicGeometry.IsNoetherian V.obj] [Fact ℓ.Prime] [ConnectedSpace V.obj] [IrreducibleSpace
+        V.obj] [AlgebraicGeometry.IsAffine V.obj]
     (k : Type u) [Field k] [Fintype k] (f : V.obj ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [SmoothOfRelativeDimension 1 f]
-    (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
     [IsAlgClosure k kbar]
     [ConnectedSpace ↥(Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))]
     (p n : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ n) (_ : ℓ ≠ p)
@@ -96,7 +96,7 @@ public def CurveLocalInvariantsInjectionInput : Prop :=
     -- the representation
     (E : Type) [Field E] [Algebra ℚ_[ℓ] E] [FiniteDimensional ℚ_[ℓ] E] {d : ℕ}
     (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ}
-    (τ : EtaleFundamentalGroup V.obj ((algebraicClosureGeometricPoint
+    (τ : AlgebraicGeometry.EtaleFundamentalGroup V.obj ((AlgebraicGeometry.algebraicClosureGeometricPoint
       (V.obj.residueField (genericPoint V.obj)) Ω).map
           (V.obj.fromSpecResidueField (genericPoint V.obj)))
         →* GL (Fin m) E)
@@ -104,25 +104,25 @@ public def CurveLocalInvariantsInjectionInput : Prop :=
     letI := IsIntegralClosure.MulSemiringAction A (V.obj.residueField (genericPoint V.obj)) L
       (integralClosure A L)
     letI := (restrictScalarsRepCoefficientSheaf B V
-      ((algebraicClosureGeometricPoint (V.obj.residueField (genericPoint V.obj)) Ω).map
+      ((AlgebraicGeometry.algebraicClosureGeometricPoint (V.obj.residueField (genericPoint V.obj)) Ω).map
         (V.obj.fromSpecResidueField (genericPoint V.obj)))
       b τ hτ).rationalCohomologyModule f j kbar 1 E
     ∃ dy : ℕ, 0 < dy ∧ Nat.card (IsLocalRing.ResidueField A) = (p ^ n) ^ dy ∧
       ∃ J : Representation.invariants ((matrixRepresentation τ).comp
           (Stacks.FundamentalGroup.curvePointInertia V.obj L Ω A P).subtype) →ₗ[E]
           LAdicSheaf.rationalGeometricCompactlySupportedCohomology B V ℓ f j kbar
-            (restrictScalarsRepCoefficientSheaf B V ((algebraicClosureGeometricPoint
+            (restrictScalarsRepCoefficientSheaf B V ((AlgebraicGeometry.algebraicClosureGeometricPoint
       (V.obj.residueField (genericPoint V.obj)) Ω).map
           (V.obj.fromSpecResidueField (genericPoint V.obj)))
               b τ hτ).toLAdicSheaf 1,
         Function.Injective J ∧
-        J ∘ₗ ((Matrix.toLin' ((τ ((galoisToFundamentalGroup V.obj L Ω).toMonoidHom Fr⁻¹) :
+        J ∘ₗ ((Matrix.toLin' ((τ ((AlgebraicGeometry.galoisToFundamentalGroup V.obj L Ω).toMonoidHom Fr⁻¹) :
             GL (Fin m) E) : Matrix (Fin m) (Fin m) E)).restrict
           (toLin'_mem_invariants_of_mem_normalizer τ
             (Stacks.FundamentalGroup.curvePointInertia V.obj L Ω A P)
             (map_inv_mem_normalizer_map_inertia A (V.obj.residueField (genericPoint V.obj)) L P
-              (galoisToFundamentalGroup V.obj L Ω).toMonoidHom Fr hFrD))) =
-          (((restrictScalarsRepCoefficientSheaf B V ((algebraicClosureGeometricPoint
+              (AlgebraicGeometry.galoisToFundamentalGroup V.obj L Ω).toMonoidHom Fr hFrD))) =
+          (((restrictScalarsRepCoefficientSheaf B V ((AlgebraicGeometry.algebraicClosureGeometricPoint
       (V.obj.residueField (genericPoint V.obj)) Ω).map
           (V.obj.fromSpecResidueField (genericPoint V.obj)))
               b τ hτ).rationalGeometricCompactlySupportedFrobenius
@@ -140,14 +140,14 @@ public theorem curveLocalInvariantsWeightInput_of_injection
   classical
   let := IsIntegralClosure.MulSemiringAction A (V.obj.residueField (genericPoint V.obj)) L
     (integralClosure A L)
-  let x : GeometricPoint V.obj := (algebraicClosureGeometricPoint
+  let x : AlgebraicGeometry.GeometricPoint V.obj := (AlgebraicGeometry.algebraicClosureGeometricPoint
     (V.obj.residueField (genericPoint V.obj)) Ω).map (V.obj.fromSpecResidueField
         (genericPoint V.obj))
   have : Nonempty V.obj := ⟨genericPoint V.obj⟩
   have : IsAlgClosed kbar := IsAlgClosure.isAlgClosed k
   have : CharP kbar p := charP_of_injective_algebraMap (algebraMap k kbar).injective p
   have hdim : topologicalKrullDim V.obj ≤ 1 :=
-    (topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 f).le
+    (AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 f).le
   have hq₀ : (0 : ℝ) < ((p ^ n : ℕ) : ℝ) := by exact_mod_cast pow_pos (Fact.out : p.Prime).pos n
   -- the residue characteristic at `y` is `p`
   obtain ⟨dy₀, hdy₀, hcardA, -⟩ := hinj B V ℓ k f j kbar p n hcard hℓp W fW eW heW jW hjW y hyc hyV
@@ -166,16 +166,16 @@ public theorem curveLocalInvariantsWeightInput_of_injection
     rw [ringChar.eq (IsLocalRing.ResidueField A) r, ← hpr]
     exact hℓp
   refine isCharpolyNormMixedOfWeightLE_invariants_of_weakInertiaBound A
-    (V.obj.residueField (genericPoint V.obj)) L P (G := EtaleFundamentalGroup V.obj x)
+    (V.obj.residueField (genericPoint V.obj)) L P (G := AlgebraicGeometry.EtaleFundamentalGroup V.obj x)
     (Frob := fun z : closedPoints V.obj => geometricFrobeniusFamily f x z)
     (deg := fun z : closedPoints V.obj => residueDegree f z.val) (q₀ := ((p ^ n : ℕ) : ℝ)) hℓA
-    (galoisToFundamentalGroup V.obj L Ω).toMonoidHom (galoisToFundamentalGroup V.obj L Ω).continuous
+    (AlgebraicGeometry.galoisToFundamentalGroup V.obj L Ω).toMonoidHom (AlgebraicGeometry.galoisToFundamentalGroup V.obj L Ω).continuous
     b τ hτ ι' Fr hFrD hFr hq₀ w (fun z c hc => by
       rw [hpure z c hc]
       norm_cast) ?_
   refine weakInertiaBound_of_forall_isRoot_charpoly_restrict A (V.obj.residueField
       (genericPoint V.obj))
-    L P (galoisToFundamentalGroup V.obj L Ω).toMonoidHom b ι' Fr hFrD ?_
+    L P (AlgebraicGeometry.galoisToFundamentalGroup V.obj L Ω).toMonoidHom b ι' Fr hFrD ?_
   intro N τ' hτ' w' hmix z hz
   obtain ⟨dy, hdy, hcardy, J, hJ, hJT⟩ := hinj B V ℓ k f j kbar p n hcard hℓp W fW eW heW jW hjW
     y hyc hyV hy L Ω A eA hA P Fr hFrD hFr E b τ' hτ'

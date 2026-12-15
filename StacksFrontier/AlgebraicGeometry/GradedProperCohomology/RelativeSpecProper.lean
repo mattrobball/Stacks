@@ -101,15 +101,15 @@ and then this is [Stacks, Tag 01LX] part (2). -/
 def baseChangeRelativeSpecIso :
     (Over.pullback g).obj (Over.mk q) ≅
       Over.mk (relativeSpecToBase ((algebraPullback g).obj 𝒜)) :=
-  ((Over.pullback g).mapIso (relativeSpecOverIsoOfAlgebraIso q 𝒜 e)).trans
+  ((Over.pullback g).mapIso (AlgebraicGeometry.relativeSpecOverIsoOfAlgebraIso q 𝒜 e)).trans
     (relativeSpecBaseChangeIso g 𝒜)
 
 /-- The morphism `Spec_Z(𝒞) ⟶ S ×_Y Z` attached to a morphism of algebra sheaves
 `ψ : g^* 𝒜 ⟶ 𝒞`: the relative spectrum of `ψ`, followed by the identification of
 `Spec_Z(g^* 𝒜)` with the base change. -/
 def relativeSpecToPullback (ψ : (algebraPullback g).obj 𝒜 ⟶ 𝒞) :
-    (relativeSpecOver 𝒞).left ⟶ pullback q g :=
-  (relativeSpecMapOfAlgebraHom ((algebraPullback g).obj 𝒜) 𝒞 ψ).left ≫
+    (relativeSpecOver 𝒞).left ⟶ Limits.pullback q g :=
+  (AlgebraicGeometry.relativeSpecMapOfAlgebraHom ((algebraPullback g).obj 𝒜) 𝒞 ψ).left ≫
     (baseChangeRelativeSpecIso g q 𝒜 e).inv.left
 
 /-- **A locally surjective `ψ : g^* 𝒜 ⟶ 𝒞` exhibits `Spec_Z(𝒞)` as a closed subscheme of the base
@@ -144,7 +144,7 @@ namespace Stacks.GradedProperCohomology
 open Stacks.Conormal (gradedPullback gradedPullback_mul_comm)
 
 variable {Z Y : Scheme.{u}} (g : Z ⟶ Y)
-  (𝓐 : _root_.SheafOfModules.GradedAlgebra.{u, u} Y.ringCatSheaf)
+  (𝓐 : SheafOfModules.GradedAlgebra.{u, u} Y.ringCatSheaf)
   (hA : ∀ (i j : ℤ) (W : (Opens ↥Y)ᵒᵖ) (a : (𝓐.piece i).val.obj W)
     (b : (𝓐.piece j).val.obj W), HEq ((𝓐.mul i j).app W a b) ((𝓐.mul j i).app W b a))
 
@@ -210,7 +210,7 @@ theorem exists_isZero_Hgroup_tensorPowTwist_of_gradedPullbackSpec [IsAffine Y]
     [(gradedPullback g 𝓐).IsCommutative]
     [AlgebraSheaf.IsQuasicoherent (pullbackGradedAlgebraSheaf g 𝓐 hA)]
     [IsLocallyNoetherian (relativeSpecOver (pullbackGradedAlgebraSheaf g 𝓐 hA)).left]
-    (M : _root_.SheafOfModules.GradedModule.{u, u, u} (gradedPullback g 𝓐))
+    (M : SheafOfModules.GradedModule.{u, u, u} (gradedPullback g 𝓐))
     (hB : ((_root_.SheafOfModules.restrictScalars
       (gradedPullback g 𝓐).ungradedStructureMap).obj
         (_root_.SheafOfModules.unit (gradedPullback g 𝓐).ungradedSheaf)).IsQuasicoherent)
@@ -242,7 +242,7 @@ At the fibre `X_y` of [Stacks, Tag 0D2N] this is the form to use: `k = κ(y)`,
 `Spec κ(y)`, and `ρ` the identification of `Gr_𝔪(A)` with its global sections. -/
 theorem exists_isZero_Hgroup_tensorPowTwist_of_gradedAlgebraSections {Z : Scheme.{u}}
     {k : Type u} [CommRing k] (g' : Z ⟶ Spec (CommRingCat.of k))
-    (𝓐' : _root_.SheafOfModules.GradedAlgebra.{u, u} (Spec (CommRingCat.of k)).ringCatSheaf)
+    (𝓐' : SheafOfModules.GradedAlgebra.{u, u} (Spec (CommRingCat.of k)).ringCatSheaf)
     (hA' : ∀ (i j : ℤ) (W : (Opens ↥(Spec (CommRingCat.of k)))ᵒᵖ)
       (a : (𝓐'.piece i).val.obj W) (b : (𝓐'.piece j).val.obj W),
       HEq ((𝓐'.mul i j).app W a b) ((𝓐'.mul j i).app W b a))
@@ -256,7 +256,7 @@ theorem exists_isZero_Hgroup_tensorPowTwist_of_gradedAlgebraSections {Z : Scheme
     [(gradedPullback g' 𝓐').IsCommutative]
     [AlgebraSheaf.IsQuasicoherent (pullbackGradedAlgebraSheaf g' 𝓐' hA')]
     [IsLocallyNoetherian (relativeSpecOver (pullbackGradedAlgebraSheaf g' 𝓐' hA')).left]
-    (M : _root_.SheafOfModules.GradedModule.{u, u, u} (gradedPullback g' 𝓐'))
+    (M : SheafOfModules.GradedModule.{u, u, u} (gradedPullback g' 𝓐'))
     (hB : ((_root_.SheafOfModules.restrictScalars
       (gradedPullback g' 𝓐').ungradedStructureMap).obj
         (_root_.SheafOfModules.unit (gradedPullback g' 𝓐').ungradedSheaf)).IsQuasicoherent)

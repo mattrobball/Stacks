@@ -232,7 +232,7 @@ the canonical map of Tag 0GMX; see the implementation notes of
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CategoryTheory.Sheaf
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
 open Stacks.PresheafOfModules.ChangeOfRings
 
 namespace Stacks.SheafOfModules
@@ -372,7 +372,7 @@ end ProdComparisonTransport
 
 section Regroup
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -392,9 +392,9 @@ This is the link whose two readings cancel on a composite route: it is the same 
 `Stacks.SheafOfModules.pullbackTensorStep2` for a further morphism out of the source, which is
 `Stacks.SheafOfModules.pullbackTensorStep2_eq_stepTarget_symm`. -/
 def pullbackTensorStepTarget :
-    { q : moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj F) ⨯
-        moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj G) ⟶
-        moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N //
+    { q : CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj F) ⨯
+        CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj G) ⟶
+        CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N //
       IsBilinearPairing (Stacks.SheafOfModules.Tensor.ringSheaf X.O) q } ≃
       (((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor X.O))).obj
         ((f.pullbackModules).obj F, (f.pullbackModules).obj G) ⟶ N) :=
@@ -412,13 +412,13 @@ product over `O_C` undone by `Stacks.SheafOfModules.pullbackTensorStepTarget`. T
 are exactly the ones a composite route does not meet, and reading them as this one bijection
 between pairings is what makes the two routes correspond. -/
 def pullbackTensorBilinEquiv :
-    { q : moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
-        moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G ⟶
-        moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ((pushforwardModules f).obj N) //
+    { q : CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
+        CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G ⟶
+        CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ((pushforwardModules f).obj N) //
       IsBilinearPairing (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) q } ≃
-      { q : moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj F) ⨯
-          moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj G) ⟶
-          moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N //
+      { q : CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj F) ⨯
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj G) ⟶
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N //
         IsBilinearPairing (Stacks.SheafOfModules.Tensor.ringSheaf X.O) q } :=
   ((pullbackTensorStep3 f F G N).trans ((pullbackTensorStep4 f F G N).trans
     ((pullbackTensorStep5 f F G N).trans (pullbackTensorStep6 f F G N)))).trans
@@ -484,10 +484,10 @@ writes the right-hand side here as the unit of `f⁻¹ ⊣ f_*` followed by the 
 pairing precomposed with the product comparison of `f⁻¹`. What is left of that formula is the
 inner layer, the value of `Stacks.SheafOfModules.pullbackTensorExtendBilinEquiv`'s inverse. -/
 theorem pullbackTensorBilinEquiv_symm_apply
-    (q : { q : moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+    (q : { q : CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
         ((f.pullbackModules).obj F) ⨯
-          moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj G) ⟶
-          moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N //
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj G) ⟶
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N //
         IsBilinearPairing (Stacks.SheafOfModules.Tensor.ringSheaf X.O) q }) :
     (pullbackTensorBilinEquiv f F G N).symm q =
       inverseImageBilinearEquiv f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F G
@@ -522,10 +522,10 @@ computes on a pure tensor. It needs no step of its own for the inverse of step 6
 `CategoryTheory.Iso.homFromEquiv` run backwards, which is composition with the hom, so the
 hom-equivalence of Tag 03CZ absorbs it. -/
 theorem pullbackTensorStep5_symm_step6_symm_stepTarget
-    (q : { q : moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+    (q : { q : CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
         ((f.pullbackModules).obj F) ⨯
-          moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj G) ⟶
-          moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N //
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj G) ⟶
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N //
         IsBilinearPairing (Stacks.SheafOfModules.Tensor.ringSheaf X.O) q }) :
     (pullbackTensorStep5 f F G N).symm ((pullbackTensorStep6 f F G N).symm
         (pullbackTensorStepTarget f F G N q)) =
@@ -571,20 +571,20 @@ and 6; what is left is exactly
 identity for step 4, followed by
 `Stacks.SheafOfModules.bilinearEquivTensorSheafHom_val_app_unit_tmul` for the fourth link. -/
 theorem pullbackTensorExtendBilinEquiv_symm_apply_coe
-    (q : { q : moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+    (q : { q : CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
         ((f.pullbackModules).obj F) ⨯
-          moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj G) ⟶
-          moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N //
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj G) ⟶
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N //
         IsBilinearPairing (Stacks.SheafOfModules.Tensor.ringSheaf X.O) q }) :
     ((pullbackTensorExtendBilinEquiv f F G N).symm q).val =
       prod.map
-          ((moduleSheafFunctor
+          ((CategoryTheory.Sheaf.moduleSheafFunctor
               (commRingSheaf X.J (inverseImageStructureCommRing f)
                 (isSheaf_inverseImageStructureCommRing f))).map
             ((pullbackExtendAdj f).unit.app
               ((inverseImageModules f.toToposHom
                   (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj F)))
-          ((moduleSheafFunctor
+          ((CategoryTheory.Sheaf.moduleSheafFunctor
               (commRingSheaf X.J (inverseImageStructureCommRing f)
                 (isSheaf_inverseImageStructureCommRing f))).map
             ((pullbackExtendAdj f).unit.app
@@ -618,35 +618,35 @@ theorem pullbackTensorExtendBilinEquiv_symm_apply_coe
           ((inverseImageModules f.toToposHom
               (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj G)).val.app U).hom
         b)).trans ?_
-  refine Eq.symm (((Sheaf.sectionsFunctor X.J U).map_comp_apply
+  refine Eq.symm (((CategoryTheory.Sheaf.sectionsFunctor X.J U).map_comp_apply
       (prod.map
-        ((moduleSheafFunctor
+        ((CategoryTheory.Sheaf.moduleSheafFunctor
             (commRingSheaf X.J (inverseImageStructureCommRing f)
               (isSheaf_inverseImageStructureCommRing f))).map
           ((pullbackExtendAdj f).unit.app
             ((inverseImageModules f.toToposHom
                 (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj F)))
-        ((moduleSheafFunctor
+        ((CategoryTheory.Sheaf.moduleSheafFunctor
             (commRingSheaf X.J (inverseImageStructureCommRing f)
               (isSheaf_inverseImageStructureCommRing f))).map
           ((pullbackExtendAdj f).unit.app
             ((inverseImageModules f.toToposHom
                 (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj G))))
-      q.val (Functor.prodObjMk a b)).trans
-    (congrArg ((Sheaf.sectionsFunctor X.J U).map q.val) ?_))
-  refine (Functor.map_prodMap_apply
-    ((moduleSheafFunctor
+      q.val (CategoryTheory.Functor.prodObjMk a b)).trans
+    (congrArg ((CategoryTheory.Sheaf.sectionsFunctor X.J U).map q.val) ?_))
+  refine (CategoryTheory.Functor.map_prodMap_apply
+    ((CategoryTheory.Sheaf.moduleSheafFunctor
         (commRingSheaf X.J (inverseImageStructureCommRing f)
           (isSheaf_inverseImageStructureCommRing f))).map
       ((pullbackExtendAdj f).unit.app
         ((inverseImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj F)))
-    ((moduleSheafFunctor
+    ((CategoryTheory.Sheaf.moduleSheafFunctor
         (commRingSheaf X.J (inverseImageStructureCommRing f)
           (isSheaf_inverseImageStructureCommRing f))).map
       ((pullbackExtendAdj f).unit.app
         ((inverseImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj G)))
-    (Functor.prodObjMk a b)).trans ?_
-  rw [Functor.map_fst_prodObjMk, Functor.map_snd_prodObjMk]
+    (CategoryTheory.Functor.prodObjMk a b)).trans ?_
+  rw [CategoryTheory.Functor.map_fst_prodObjMk, CategoryTheory.Functor.map_snd_prodObjMk]
   rfl
 
 omit [HasWeakSheafify Y.J AddCommGrpCat.{w'}]
@@ -664,27 +664,27 @@ Tag 03D3 and the product comparison, and
 Tag 03CZ. Every factor of the composite is a morphism with a known value formula, which is what
 the composition law for the base change of pairings has to be checked against. -/
 theorem pullbackTensorBilinEquiv_symm_apply_coe_eq_unit_comp
-    (q : { q : moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+    (q : { q : CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
         ((f.pullbackModules).obj F) ⨯
-          moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj G) ⟶
-          moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N //
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj G) ⟶
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N //
         IsBilinearPairing (Stacks.SheafOfModules.Tensor.ringSheaf X.O) q }) :
     ((pullbackTensorBilinEquiv f F G N).symm q).val =
       f.toToposHom.adj.unit.app
-          (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
-              moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G) ≫
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
+              CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G) ≫
         f.toToposHom.pushforward.map
           (prodComparison f.toToposHom.inverseImage
-              (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
-              (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G) ≫
+              (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
+              (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G) ≫
             (prod.map
-                ((moduleSheafFunctor
+                ((CategoryTheory.Sheaf.moduleSheafFunctor
                     (commRingSheaf X.J (inverseImageStructureCommRing f)
                       (isSheaf_inverseImageStructureCommRing f))).map
                   ((pullbackExtendAdj f).unit.app
                     ((inverseImageModules f.toToposHom
                         (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj F)))
-                ((moduleSheafFunctor
+                ((CategoryTheory.Sheaf.moduleSheafFunctor
                     (commRingSheaf X.J (inverseImageStructureCommRing f)
                       (isSheaf_inverseImageStructureCommRing f))).map
                   ((pullbackExtendAdj f).unit.app
@@ -709,27 +709,27 @@ This is what identifies the two factors
 of Tag 03D3 and the unit of Tag 03CZ — with the single unit of Tag 03D7, whose compatibility with
 composition is `Stacks.Sheaves.RingedToposModules.unit_pullbackModulesCompIso_hom_app`. -/
 theorem moduleSheafFunctor_map_pullbackAdjPushforwardModules_unit_app :
-    (moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
         ((pullbackAdjPushforwardModules f).unit.app F) =
-      f.toToposHom.adj.unit.app (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F) ≫
+      f.toToposHom.adj.unit.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F) ≫
         f.toToposHom.pushforward.map
-          ((moduleSheafFunctor
+          ((CategoryTheory.Sheaf.moduleSheafFunctor
               (commRingSheaf X.J (inverseImageStructureCommRing f)
                 (isSheaf_inverseImageStructureCommRing f))).map
             ((pullbackExtendAdj f).unit.app
               ((inverseImageModules f.toToposHom
                   (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj F))) := by
-  have h₁ : (moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+  have h₁ : (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
         ((inverseImageAdjDirectImageModules f.toToposHom
             (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).unit.app F) =
-      f.toToposHom.adj.unit.app (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F) := by
-    change (moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+      f.toToposHom.adj.unit.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F) := by
+    change (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
         (toposModulesHomEquiv f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F
           ((inverseImageModules f.toToposHom
               (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj F) (𝟙 _)) = _
     rw [moduleSheafFunctor_map_toposModulesHomEquiv]
     exact f.toToposHom.adj.homEquiv_id _
-  refine ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map_comp
+  refine ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map_comp
       ((inverseImageAdjDirectImageModules f.toToposHom
           (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).unit.app F)
       ((directImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
@@ -737,14 +737,14 @@ theorem moduleSheafFunctor_map_pullbackAdjPushforwardModules_unit_app :
           ((inverseImageModules f.toToposHom
               (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj F)))).trans ?_
   refine (congrArg (fun m ↦ m ≫
-      (moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
       ((directImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
         ((pullbackExtendAdj f).unit.app
           ((inverseImageModules f.toToposHom
               (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj F)))) h₁).trans ?_
   exact congrArg
     (fun m ↦ f.toToposHom.adj.unit.app
-        (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F) ≫ m)
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F) ≫ m)
     (moduleSheafFunctor_map_directImageModules_map f.toToposHom
         (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
       ((pullbackExtendAdj f).unit.app
@@ -766,28 +766,28 @@ comparison followed by a product of two morphisms into the product of the two tr
 each transpose with a unit of Tag 03D7. In this form the composition law is the compatibility of
 that one unit with composition. -/
 theorem pullbackTensorBilinEquiv_symm_apply_coe_eq_prodMap_unit
-    (q : { q : moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+    (q : { q : CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
         ((f.pullbackModules).obj F) ⨯
-          moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj G) ⟶
-          moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N //
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj G) ⟶
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N //
         IsBilinearPairing (Stacks.SheafOfModules.Tensor.ringSheaf X.O) q }) :
     ((pullbackTensorBilinEquiv f F G N).symm q).val =
       prod.map
-          ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
             ((pullbackAdjPushforwardModules f).unit.app F))
-          ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
             ((pullbackAdjPushforwardModules f).unit.app G)) ≫
         ((PreservesLimitPair.iso f.toToposHom.pushforward
-              (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj F))
-              (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+              (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj F))
+              (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
                   ((f.pullbackModules).obj G))).inv ≫
           f.toToposHom.pushforward.map q.val) := by
   have hn : prodComparison f.toToposHom.pushforward
-          (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj F))
-          (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj G)) ≫
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj F))
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj G)) ≫
         ((PreservesLimitPair.iso f.toToposHom.pushforward
-              (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj F))
-              (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+              (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj F))
+              (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
                   ((f.pullbackModules).obj G))).inv ≫
           f.toToposHom.pushforward.map q.val) =
       f.toToposHom.pushforward.map q.val := by
@@ -799,20 +799,20 @@ theorem pullbackTensorBilinEquiv_symm_apply_coe_eq_prodMap_unit
   -- elaborating the arguments, and at the sealed pullbacks that unification is expensive.
   apply (pullbackTensorBilinEquiv_symm_apply_coe_eq_unit_comp f F G N q).trans
     (homEquiv_prodComparison_prodMap_comp f.toToposHom.adj
-      ((moduleSheafFunctor
+      ((CategoryTheory.Sheaf.moduleSheafFunctor
           (commRingSheaf X.J (inverseImageStructureCommRing f)
             (isSheaf_inverseImageStructureCommRing f))).map
         ((pullbackExtendAdj f).unit.app
           ((inverseImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj F)))
-      ((moduleSheafFunctor
+      ((CategoryTheory.Sheaf.moduleSheafFunctor
           (commRingSheaf X.J (inverseImageStructureCommRing f)
             (isSheaf_inverseImageStructureCommRing f))).map
         ((pullbackExtendAdj f).unit.app
           ((inverseImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj G)))
       q.val
       ((PreservesLimitPair.iso f.toToposHom.pushforward
-            (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj F))
-            (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+            (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj F))
+            (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
                 ((f.pullbackModules).obj G))).inv ≫
         f.toToposHom.pushforward.map q.val) hn)
 
@@ -867,8 +867,8 @@ end Regroup
 
 section ChainComp
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
-    {Z : RingedSite.{u'', v'', w''}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
+    {Z : AlgebraicGeometry.RingedSite.{u'', v'', w''}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{w''} RingCat.{w''})]
@@ -908,9 +908,9 @@ chain. -/
 def pullbackTensorCompPairing
     (ρ : (φ.pullbackModules).obj ((ψ.pullbackModules).obj
       (((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor Z.O))).obj (F, G))) ⟶ N) :
-    { q : moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) F ⨯
-        moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) G ⟶
-        moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)
+    { q : CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) F ⨯
+        CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) G ⟶
+        CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)
           ((pushforwardModules ψ).obj ((pushforwardModules φ).obj N)) //
       IsBilinearPairing (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) q } :=
   pullbackTensorStep2 ψ F G ((pushforwardModules φ).obj N)
@@ -975,8 +975,8 @@ end ChainComp
 
 section ChainCompLaw
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
-    {Z : RingedSite.{u'', v'', w''}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
+    {Z : AlgebraicGeometry.RingedSite.{u'', v'', w''}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{w''} RingCat.{w''})]
@@ -993,7 +993,7 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   (χ : Stacks.Sheaves.RingedToposModules.RingedToposHom X Z)
   (τ : φ.toToposHom.pushforward ⋙ ψ.toToposHom.pushforward ≅ χ.toToposHom.pushforward)
   (hτ : fSharpSetComp φ ψ ≫
-      τ.hom.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet χ)
+      τ.hom.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet χ)
   (F G : SheafOfModules.{w''} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))
   (N : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
 
@@ -1037,19 +1037,19 @@ change of bilinear pairings consumes, both sides of that law being built from pa
 underlying sheaves of sets. -/
 theorem moduleSheafFunctor_map_unit_comp_pullbackModulesCompIso
     (M : SheafOfModules.{w''} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) :
-    (moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
           ((pullbackAdjPushforwardModules χ).unit.app M) ≫
         χ.toToposHom.pushforward.map
-          ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
             ((pullbackModulesCompIso φ ψ χ τ hτ).hom.app M)) =
-      (moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
           ((pullbackAdjPushforwardModules ψ).unit.app M) ≫
         ψ.toToposHom.pushforward.map
-            ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+            ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
               ((pullbackAdjPushforwardModules φ).unit.app ((ψ.pullbackModules).obj M))) ≫
-          τ.hom.app (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+          τ.hom.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
             ((φ.pullbackModules).obj ((ψ.pullbackModules).obj M))) := by
-  have h := congrArg (moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+  have h := congrArg (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
     (pullbackAdjPushforwardModules_unit_comp_pullbackModulesCompIso φ ψ χ τ hτ M)
   simp only [Functor.map_comp, Adjunction.comp_unit_app,
     moduleSheafFunctor_map_pushforwardModules_map,
@@ -1071,7 +1071,7 @@ theorem pullbackTensorHomEquiv_comp_left
           (((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor Z.O))).obj (F, G)) ≫ ρ) =
       pullbackTensorStepTarget χ F G N (pullbackTensorBilinEquiv χ F G N
         ⟨(pullbackTensorCompPairing φ ψ F G N ρ).val ≫
-            (moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+            (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
               ((pushforwardModulesCompIso φ ψ χ τ hτ).hom.app N),
           (pullbackTensorCompPairing φ ψ F G N ρ).property.comp
             ((pushforwardModulesCompIso φ ψ χ τ hτ).hom.app N)⟩) := by
@@ -1086,16 +1086,16 @@ spellings the two routes along a composite use: precomposing a pairing on
 `(χ^*F, χ^*G)` is reading it over `(φ^*ψ^*F, φ^*ψ^*G)` and precomposing with the tensor product
 of the two comparisons. -/
 theorem pullbackTensorStepTarget_precomp
-    (q : { q : moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+    (q : { q : CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
             ((φ.pullbackModules).obj ((ψ.pullbackModules).obj F)) ⨯
-          moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
             ((φ.pullbackModules).obj ((ψ.pullbackModules).obj G)) ⟶
-          moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N //
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N //
         IsBilinearPairing (Stacks.SheafOfModules.Tensor.ringSheaf X.O) q }) :
     pullbackTensorStepTarget χ F G N
-        ⟨prod.map ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
+        ⟨prod.map ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
               ((pullbackModulesCompIso φ ψ χ τ hτ).hom.app F))
-            ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
+            ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
               ((pullbackModulesCompIso φ ψ χ τ hτ).hom.app G)) ≫ q.val,
           q.property.precomp ((pullbackModulesCompIso φ ψ χ τ hτ).hom.app F)
             ((pullbackModulesCompIso φ ψ χ τ hτ).hom.app G)⟩ =
@@ -1153,13 +1153,13 @@ theorem pullbackTensorHomEquiv_comp_iff
                 (pullbackTensorCompTranspose φ ψ F G N ρ))) ↔
       pullbackTensorBilinEquiv χ F G N
             ⟨(pullbackTensorCompPairing φ ψ F G N ρ).val ≫
-                (moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+                (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
                   ((pushforwardModulesCompIso φ ψ χ τ hτ).hom.app N),
               (pullbackTensorCompPairing φ ψ F G N ρ).property.comp
                 ((pushforwardModulesCompIso φ ψ χ τ hτ).hom.app N)⟩ =
-        ⟨prod.map ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
+        ⟨prod.map ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
                 ((pullbackModulesCompIso φ ψ χ τ hτ).hom.app F))
-              ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
+              ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
                 ((pullbackModulesCompIso φ ψ χ τ hτ).hom.app G)) ≫
             (pullbackTensorBilinEquiv φ ((ψ.pullbackModules).obj F)
               ((ψ.pullbackModules).obj G) N
@@ -1194,23 +1194,23 @@ supplying its two factorisation hypotheses. That identity is used in the form
 `Stacks.SheafOfModules.prodMap_natIso_preservesLimitPair_inv_map_comp`, with the inverses of the
 product comparisons as the unit formula produces them. -/
 theorem pullbackTensorBilinEquiv_symm_prodMap_comp
-    (q : { q : moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+    (q : { q : CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
             ((φ.pullbackModules).obj ((ψ.pullbackModules).obj F)) ⨯
-          moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
             ((φ.pullbackModules).obj ((ψ.pullbackModules).obj G)) ⟶
-          moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N //
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N //
         IsBilinearPairing (Stacks.SheafOfModules.Tensor.ringSheaf X.O) q }) :
     ((pullbackTensorBilinEquiv χ F G N).symm
-        ⟨prod.map ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
+        ⟨prod.map ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
               ((pullbackModulesCompIso φ ψ χ τ hτ).hom.app F))
-            ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
+            ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
               ((pullbackModulesCompIso φ ψ χ τ hτ).hom.app G)) ≫ q.val,
           q.property.precomp ((pullbackModulesCompIso φ ψ χ τ hτ).hom.app F)
             ((pullbackModulesCompIso φ ψ χ τ hτ).hom.app G)⟩).val =
       ((pullbackTensorBilinEquiv ψ F G ((pushforwardModules φ).obj N)).symm
           ((pullbackTensorBilinEquiv φ ((ψ.pullbackModules).obj F)
             ((ψ.pullbackModules).obj G) N).symm q)).val ≫
-        (moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
           ((pushforwardModulesCompIso φ ψ χ τ hτ).hom.app N) := by
   rw [pullbackTensorBilinEquiv_symm_apply_coe_eq_prodMap_unit χ F G N,
     pullbackTensorBilinEquiv_symm_apply_coe_eq_prodMap_unit ψ F G
@@ -1221,21 +1221,21 @@ theorem pullbackTensorBilinEquiv_symm_prodMap_comp
   -- elaborating the arguments, and at these objects that unification is the most expensive step
   -- of the proof.
   apply prodMap_natIso_preservesLimitPair_inv_map_comp τ
-    ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
       ((pullbackModulesCompIso φ ψ χ τ hτ).hom.app F))
-    ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
       ((pullbackModulesCompIso φ ψ χ τ hτ).hom.app G))
-    ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
       ((pullbackAdjPushforwardModules ψ).unit.app F))
-    ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
       ((pullbackAdjPushforwardModules ψ).unit.app G))
-    ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
       ((pullbackAdjPushforwardModules φ).unit.app ((ψ.pullbackModules).obj F)))
-    ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
       ((pullbackAdjPushforwardModules φ).unit.app ((ψ.pullbackModules).obj G)))
-    ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
       ((pullbackAdjPushforwardModules χ).unit.app F))
-    ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
       ((pullbackAdjPushforwardModules χ).unit.app G))
     (moduleSheafFunctor_map_unit_comp_pullbackModulesCompIso φ ψ χ τ hτ F)
     (moduleSheafFunctor_map_unit_comp_pullbackModulesCompIso φ ψ χ τ hτ G) q.val
@@ -1252,13 +1252,13 @@ theorem pullbackTensorBilinEquiv_comp
       (((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor Z.O))).obj (F, G))) ⟶ N) :
     pullbackTensorBilinEquiv χ F G N
           ⟨(pullbackTensorCompPairing φ ψ F G N ρ).val ≫
-              (moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+              (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
                 ((pushforwardModulesCompIso φ ψ χ τ hτ).hom.app N),
             (pullbackTensorCompPairing φ ψ F G N ρ).property.comp
               ((pushforwardModulesCompIso φ ψ χ τ hτ).hom.app N)⟩ =
-      ⟨prod.map ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
+      ⟨prod.map ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
               ((pullbackModulesCompIso φ ψ χ τ hτ).hom.app F))
-            ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
+            ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
               ((pullbackModulesCompIso φ ψ χ τ hτ).hom.app G)) ≫
           (pullbackTensorBilinEquiv φ ((ψ.pullbackModules).obj F)
             ((ψ.pullbackModules).obj G) N
@@ -1281,7 +1281,7 @@ theorem pullbackTensorBilinEquiv_comp
   exact (Equiv.eq_symm_apply _).mp
     (Subtype.ext ((pullbackTensorBilinEquiv_symm_prodMap_comp φ ψ χ τ hτ F G N _).trans
       (congrArg
-          (fun s ↦ s.val ≫ (moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+          (fun s ↦ s.val ≫ (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
         ((pushforwardModulesCompIso φ ψ χ τ hτ).hom.app N)) hundo)).symm)
 
 /-- **The composition law for the chain of Tag 03EL.** The comparison of Tag 03EL for `χ` is the

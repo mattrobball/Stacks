@@ -45,23 +45,25 @@ set-theoretic condition; applications combine it with
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0AIJ.** A sheaf on the big fppf site of `S` is *countably indexed* when it is
 the colimit of a sequence of sheaves represented by affine schemes whose transition
 morphisms are thickenings. -/
 @[stacks 0AIJ]
-abbrev IsCountablyIndexed (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev IsCountablyIndexed (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))) : Prop :=
   ∃ D : ℕ ⥤ BigAffineFppf B S hS,
     (∀ ⦃i j : ℕ⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D.map f))) ∧
       Nonempty (X ≅ colimit (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
 
 /-- Restricting a colimit presentation along a final functor does not change the colimit. -/
 private theorem nonempty_iso_colimit_comp_final {C J I : Type*} [Category C] [Category J]
@@ -73,7 +75,7 @@ private theorem nonempty_iso_colimit_comp_final {C J I : Type*} [Category C] [Ca
 countably indexed directed affine presentation by thickenings exists. -/
 @[stacks 0AII]
 theorem exists_sequential_presentation_iff_exists_countable_presentation
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))) :
     (∃ D : ℕ ⥤ BigAffineFppf B S hS,
       (∀ ⦃i j : ℕ⦄ (f : i ⟶ j),
@@ -81,7 +83,7 @@ theorem exists_sequential_presentation_iff_exists_countable_presentation
           ((BigAffineFppf.toScheme B S hS).map (D.map f))) ∧
         Nonempty (X ≅ colimit
           (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-            Sheaf.sheafifiedYoneda
+            CategoryTheory.Sheaf.sheafifiedYoneda
               (BigFppfOver.topology B S hS)))) ↔
     (∃ (I : Type (u + 1)) (pre : Preorder I),
       letI : Preorder I := pre
@@ -92,7 +94,7 @@ theorem exists_sequential_presentation_iff_exists_countable_presentation
               ((BigAffineFppf.toScheme B S hS).map (D.map f))) ∧
             Nonempty (X ≅ colimit
               (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-                Sheaf.sheafifiedYoneda
+                CategoryTheory.Sheaf.sheafifiedYoneda
                   (BigFppfOver.topology B S hS)))) := by
   classical
   constructor
@@ -110,3 +112,4 @@ theorem exists_sequential_presentation_iff_exists_countable_presentation
     exact ⟨e ⋙ D, fun ⦃_ _⦄ f => hthick (e.map f), nonempty_iso_colimit_comp_final e _ hcolim⟩
 
 end AlgebraicGeometry
+end Stacks

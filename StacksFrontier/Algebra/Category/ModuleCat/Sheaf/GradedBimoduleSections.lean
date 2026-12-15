@@ -103,28 +103,28 @@ end Stacks.RightGradedModule
 namespace SheafOfModules.GradedBimodule
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
-  {A B : GradedAlgebra.{t, a} R} (N : GradedBimodule.{t, a, m} A B)
+  {A B : Stacks.SheafOfModules.GradedAlgebra.{t, a} R} (N : Stacks.SheafOfModules.GradedBimodule.{t, a, m} A B)
 
 /-- The sections `N(U) = ⨁_n N^n(U)` of a graded bimodule over an object of the site. -/
-def Sections (X : Cᵒᵖ) : Type m := N.toGradedModule.toPresheafRightGradedModule.Total X
+def _root_.Stacks.SheafOfModules.GradedBimodule.Sections (X : Cᵒᵖ) : Type m := N.toGradedModule.toPresheafRightGradedModule.Total X
 
 variable (X : Cᵒᵖ)
 
 /-- The additive group of sections of a graded bimodule. -/
-noncomputable instance : AddCommGroup (N.Sections X) :=
+noncomputable instance _root_.Stacks.SheafOfModules.GradedBimodule.instAddCommGroupSections : AddCommGroup (N.Sections X) :=
   inferInstanceAs (AddCommGroup (N.toGradedModule.toPresheafRightGradedModule.Total X))
 
 /-- The module of sections of a graded bimodule over the ring of sections `O(U)`. -/
-noncomputable instance : Module (R.obj.obj X) (N.Sections X) :=
+noncomputable instance _root_.Stacks.SheafOfModules.GradedBimodule.instModuleCarrierObjOppositeRingCatObjFunctorIsSheafSections : Module (R.obj.obj X) (N.Sections X) :=
   inferInstanceAs (Module (R.obj.obj X) (N.toGradedModule.toPresheafRightGradedModule.Total X))
 
 /-- The sections `N(U)` are a left module over `A(U) = ⨁_n A^n(U)`. -/
-noncomputable instance leftModuleSections :
+noncomputable instance _root_.Stacks.SheafOfModules.GradedBimodule.leftModuleSections :
     Module (A.toPresheafGradedAlgebra.Total X) (N.Sections X) :=
   inferInstanceAs (Module (A.toPresheafGradedAlgebra.Total X) (N.toLeftGradedModule.Total X))
 
 /-- The sections `N(U)` are a right module over `B(U) = ⨁_n B^n(U)`. -/
-noncomputable instance rightModuleSections :
+noncomputable instance _root_.Stacks.SheafOfModules.GradedBimodule.rightModuleSections :
     Module (B.toPresheafGradedAlgebra.Total X)ᵐᵒᵖ (N.Sections X) :=
   inferInstanceAs (Module (B.toPresheafGradedAlgebra.Total X)ᵐᵒᵖ
     (N.toGradedModule.toPresheafRightGradedModule.Total X))
@@ -132,37 +132,37 @@ noncomputable instance rightModuleSections :
 variable {X}
 
 /-- A homogeneous section of degree `n` of `N` over `U`, viewed in `N(U)`. -/
-def incl (n : ℤ) (x : (N.piece n).val.obj X) : N.Sections X :=
+def _root_.Stacks.SheafOfModules.GradedBimodule.incl (n : ℤ) (x : (N.piece n).val.obj X) : N.Sections X :=
   N.toGradedModule.toPresheafRightGradedModule.incl n x
 
 /-- Every section of `N(U)` is a finite sum of homogeneous ones. -/
-lemma incl_induction {motive : N.Sections X → Prop} (z : N.Sections X) (zero : motive 0)
+lemma _root_.Stacks.SheafOfModules.GradedBimodule.incl_induction {motive : N.Sections X → Prop} (z : N.Sections X) (zero : motive 0)
     (incl : ∀ (n : ℤ) (x : (N.piece n).val.obj X), motive (N.incl n x))
     (add : ∀ z z', motive z → motive z' → motive (z + z')) : motive z :=
   N.toGradedModule.toPresheafRightGradedModule.incl_induction z zero incl add
 
 /-- `incl` is linear over the ring of sections `O(U)`. -/
-lemma incl_smul_base (n : ℤ) (r : R.obj.obj X) (x : (N.piece n).val.obj X) :
+lemma _root_.Stacks.SheafOfModules.GradedBimodule.incl_smul_base (n : ℤ) (r : R.obj.obj X) (x : (N.piece n).val.obj X) :
     N.incl n (r • x) = r • N.incl n x :=
   N.toGradedModule.toPresheafRightGradedModule.incl_smul n r x
 
 /-- **`A^n(U) N^m(U) ⊂ N^{n + m}(U)`**: the left action of `A(U)` on homogeneous sections is the
 left multiplication of the bimodule. -/
-lemma incl_smul_incl (i n : ℤ) (a : (A.piece i).val.obj X) (x : (N.piece n).val.obj X) :
+lemma _root_.Stacks.SheafOfModules.GradedBimodule.incl_smul_incl (i n : ℤ) (a : (A.piece i).val.obj X) (x : (N.piece n).val.obj X) :
     A.toPresheafGradedAlgebra.incl i a • N.incl n x =
       N.incl (i + n) ((N.leftMul i n).app X a x) :=
   N.toLeftGradedModule.incl_smul_incl i n a x
 
 /-- **`N^n(U) B^m(U) ⊂ N^{n + m}(U)`**: the right action of `B(U)` on homogeneous sections is the
 right multiplication of the bimodule. -/
-lemma op_incl_smul_incl (n i : ℤ) (x : (N.piece n).val.obj X) (b : (B.piece i).val.obj X) :
+lemma _root_.Stacks.SheafOfModules.GradedBimodule.op_incl_smul_incl (n i : ℤ) (x : (N.piece n).val.obj X) (b : (B.piece i).val.obj X) :
     op (B.toPresheafGradedAlgebra.incl i b) • N.incl n x =
       N.incl (n + i) ((N.rightMul n i).app X x b) :=
   N.toGradedModule.toPresheafRightGradedModule.act_incl_incl x b
 
 /-- Two homogeneous sections of propositionally equal degrees which are heterogeneously equal have
 the same image in `N(U)`. -/
-lemma incl_eq_incl_of_heq {n n' : ℤ} (h : n = n') {x : (N.piece n).val.obj X}
+lemma _root_.Stacks.SheafOfModules.GradedBimodule.incl_eq_incl_of_heq {n n' : ℤ} (h : n = n') {x : (N.piece n).val.obj X}
     {y : (N.piece n').val.obj X} (hxy : HEq x y) : N.incl n x = N.incl n' y :=
   N.toGradedModule.toPresheafRightGradedModule.incl_eq_incl_of_heq h hxy
 
@@ -173,7 +173,7 @@ lemma incl_eq_incl_of_heq {n n' : ℤ} (h : n = n') {x : (N.piece n).val.obj X}
 `smulCommClass_base_left_sections`, `isScalarTower_right_sections` and
 `smulCommClass_base_right_sections`. -/
 @[stacks 0FR4 "N(U) = ⨁ N^n(U) is a graded (A(U), B(U))-bimodule"]
-instance smulCommClass_sections :
+instance _root_.Stacks.SheafOfModules.GradedBimodule.smulCommClass_sections :
     SMulCommClass (A.toPresheafGradedAlgebra.Total X) (B.toPresheafGradedAlgebra.Total X)ᵐᵒᵖ
       (N.Sections X) where
   smul_comm a b z := by
@@ -195,7 +195,7 @@ instance smulCommClass_sections :
     | add z z' hz hz' => simp only [smul_add, hz, hz']
 
 /-- The left action is linear over `O(U)` in the section of the algebra: `(r a) x = r (a x)`. -/
-instance isScalarTower_left_sections :
+instance _root_.Stacks.SheafOfModules.GradedBimodule.isScalarTower_left_sections :
     IsScalarTower (R.obj.obj X) (A.toPresheafGradedAlgebra.Total X) (N.Sections X) where
   smul_assoc r a z := by
     induction z using N.incl_induction with
@@ -210,7 +210,7 @@ instance isScalarTower_left_sections :
     | add z z' hz hz' => simp only [smul_add, hz, hz']
 
 /-- The left action is linear over `O(U)` in the section of the bimodule: `a (r x) = r (a x)`. -/
-instance smulCommClass_base_left_sections :
+instance _root_.Stacks.SheafOfModules.GradedBimodule.smulCommClass_base_left_sections :
     SMulCommClass (R.obj.obj X) (A.toPresheafGradedAlgebra.Total X) (N.Sections X) where
   smul_comm r a z := by
     induction z using N.incl_induction with
@@ -225,7 +225,7 @@ instance smulCommClass_base_left_sections :
     | add z z' hz hz' => simp only [smul_add, hz, hz']
 
 /-- The right action is linear over `O(U)` in the section of the algebra: `x (r b) = r (x b)`. -/
-instance isScalarTower_right_sections :
+instance _root_.Stacks.SheafOfModules.GradedBimodule.isScalarTower_right_sections :
     IsScalarTower (R.obj.obj X) (B.toPresheafGradedAlgebra.Total X)ᵐᵒᵖ (N.Sections X) where
   smul_assoc r b z := by
     induction b using MulOpposite.rec' with | h b => ?_
@@ -241,7 +241,7 @@ instance isScalarTower_right_sections :
     | add z z' hz hz' => simp only [smul_add, hz, hz']
 
 /-- The right action is linear over `O(U)` in the section of the bimodule: `(r x) b = r (x b)`. -/
-instance smulCommClass_base_right_sections :
+instance _root_.Stacks.SheafOfModules.GradedBimodule.smulCommClass_base_right_sections :
     SMulCommClass (R.obj.obj X) (B.toPresheafGradedAlgebra.Total X)ᵐᵒᵖ (N.Sections X) where
   smul_comm r b z := by
     induction b using MulOpposite.rec' with | h b => ?_

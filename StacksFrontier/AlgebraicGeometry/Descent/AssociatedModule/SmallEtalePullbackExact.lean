@@ -91,27 +91,29 @@ side, is not carried out here.
 * [Stacks Project, Tag 0GNA](https://stacks.math.columbia.edu/tag/0GNA)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.SmallEtale.hasWeakSheafify_ringedTopos_J
 attribute [local instance] AlgebraicGeometry.SmallEtale.wEqualsLocallyBijective_ringedTopos_J
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **`ε^*` on sheaves of modules**: the pullback of Stacks 03D6 (2) along the abstract morphism
 of ringed topoi of `ε = id_{small, étale, Zar} : S_étale → S_Zar`, i.e. the left adjoint of the
 pushforward.  Named with its source and target categories spelled out, so that the universes of
 the two sites are solved for from the shape of the type. -/
 public noncomputable abbrev toZariskiModulePullback :
-    SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedTopos.O) ⥤
+    SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedTopos S).O) ⥤
       SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (ringedTopos B S hS).O) :=
   (toZariskiAbstractRingedToposHom B S hS).toRingedToposModulesHom.pullbackModules
 
@@ -121,8 +123,8 @@ source and target categories spelled out, as `AlgebraicGeometry.SmallEtale.toZar
 is. -/
 public noncomputable abbrev toZariskiModulePushforward :
     SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (ringedTopos B S hS).O) ⥤
-      SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedTopos.O) :=
-  pushforwardModules (X := ringedTopos B S hS) (Y := S.zariskiRingedTopos)
+      SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedTopos S).O) :=
+  pushforwardModules (X := ringedTopos B S hS) (Y := (AlgebraicGeometry.Scheme.zariskiRingedTopos S))
     (toZariskiAbstractRingedToposHom B S hS).toRingedToposModulesHom
 
 /-- **`ε^*` is left adjoint to `ε_*` on sheaves of modules**, the Stacks 03D7 adjunction of the
@@ -151,7 +153,7 @@ public theorem isRightAdjoint_toZariskiModulePushforward :
 comparison of the two constructions of `ε⁻¹`. -/
 private theorem fSharpInverseImage_hom_eq_comp :
     (toZariskiAbstractRingedToposHom B S hS).fSharpInverseImage.hom =
-      ((invCommRingIso B S hS).hom.app S.zariskiCommRingSheaf).hom ≫
+      ((invCommRingIso B S hS).hom.app (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S)).hom ≫
         (inverseImageStructureMap B S hS).hom := by
   rw [toZariskiAbstractRingedToposHom_fSharpInverseImage]
   rfl
@@ -170,7 +172,7 @@ the remaining assertion, that `ε^*𝓕 = 0` implies `𝓕 = 0`, is not carried 
   `ε^*𝓕 = 0 ⟹ 𝓕 = 0` is not carried here"]
 public theorem exactFunctor_pullbackModules_toZariski :
     exactFunctor
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedTopos.O))
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedTopos S).O))
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (ringedTopos B S hS).O))
       (toZariskiModulePullback B S hS) := by
   refine exactFunctor_pullbackModules_of_preservesFiniteLimits
@@ -179,10 +181,10 @@ public theorem exactFunctor_pullbackModules_toZariski :
     (inverseImageStructureMap B S hS) (isFlatMapULift_inverseImageStructureMap B S hS)
   rw [fSharpInverseImage_hom_eq_comp B S hS]
   exact preservesFiniteLimits_extendScalars_comp_iso (topology B S hS)
-    ((invCommRingIso B S hS).hom.app S.zariskiCommRingSheaf).hom
+    ((invCommRingIso B S hS).hom.app (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S)).hom
     (inverseImageStructureMap B S hS).hom _ _ _
     ((sheafCompose (topology B S hS) (forget₂ CommRingCat.{u} RingCat.{u})).mapIso
-      ((invCommRingIso B S hS).app S.zariskiCommRingSheaf)) rfl h₂
+      ((invCommRingIso B S hS).app (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S))) rfl h₂
 
 /-! ### `ε^*𝓕 = 0` implies `𝓕 = 0` -/
 
@@ -194,9 +196,9 @@ on the right Mathlib's pullback of `CommRingCat`-valued sheaves, which is the on
 `AlgebraicGeometry.SmallEtale.imageSectionsToInverseImage` are stated for. -/
 public noncomputable abbrev invCommRingIsoStructure :
     (inverseImageCommRingFunctor.{u, u, u, u + 1, u, u} (toposHom B S hS)).obj
-        S.zariskiCommRingSheaf ≅
-      (inverseImageCommRing B S hS).obj S.zariskiCommRingSheaf :=
-  (invCommRingIso B S hS).app S.zariskiCommRingSheaf
+        (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S) ≅
+      (inverseImageCommRing B S hS).obj (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S) :=
+  (invCommRingIso B S hS).app (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S)
 
 /-- `AlgebraicGeometry.SmallEtale.invCommRingIsoStructure` read on sheaves of not necessarily
 commutative rings.  Spelled through `CategoryTheory.sheafCompose` rather than as a whiskering,
@@ -205,9 +207,9 @@ so that the source of the comparison is the object the local bijectivity instanc
 public noncomputable abbrev invCommRingIsoStructureRing :
     (sheafCompose (topology B S hS) (forget₂ CommRingCat.{u} RingCat.{u})).obj
         ((inverseImageCommRingFunctor.{u, u, u, u + 1, u, u} (toposHom B S hS)).obj
-          S.zariskiCommRingSheaf) ≅
+          (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S)) ≅
       (sheafCompose (topology B S hS) (forget₂ CommRingCat.{u} RingCat.{u})).obj
-        ((inverseImageCommRing B S hS).obj S.zariskiCommRingSheaf) :=
+        ((inverseImageCommRing B S hS).obj (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S)) :=
   (sheafCompose (topology B S hS) (forget₂ CommRingCat.{u} RingCat.{u})).mapIso
     (invCommRingIsoStructure B S hS)
 
@@ -224,7 +226,7 @@ bijective. -/
 public noncomputable def imageSectionsToInverseImageCommRing :
     imageSectionsPresheaf B S hS ⟶
       ((inverseImageCommRingFunctor.{u, u, u, u + 1, u, u} (toposHom B S hS)).obj
-        S.zariskiCommRingSheaf).obj :=
+        (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S)).obj :=
   imageSectionsToInverseImage B S hS ≫ (invCommRingIsoStructure B S hS).inv.hom
 
 /-- The comparison is locally injective, being a sheafification unit followed by an
@@ -264,8 +266,8 @@ public theorem imageSectionsToInverseImageCommRing_comp_fSharpCommRing :
     exact fSharpInverseImage_hom_eq_comp B S hS
   have hid : (invCommRingIsoStructure B S hS).inv.hom ≫
       (invCommRingIsoStructure B S hS).hom.hom = 𝟙 _ :=
-    congrArg (fun m : (inverseImageCommRing B S hS).obj S.zariskiCommRingSheaf ⟶
-        (inverseImageCommRing B S hS).obj S.zariskiCommRingSheaf => m.hom)
+    congrArg (fun m : (inverseImageCommRing B S hS).obj (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S) ⟶
+        (inverseImageCommRing B S hS).obj (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S) => m.hom)
       (invCommRingIsoStructure B S hS).inv_hom_id
   rw [hθ]
   change imageSectionsToInverseImage B S hS ≫ (invCommRingIsoStructure B S hS).inv.hom ≫
@@ -291,7 +293,7 @@ inverse image reflects it by
   existence assertion by
   `AlgebraicGeometry.SmallEtale.isRightAdjoint_toZariskiModulePushforward`"]
 public theorem isZero_of_isZero_toZariskiModulePullback
-    (𝓕 : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedTopos.O))
+    (𝓕 : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedTopos S).O))
     (h : IsZero ((toZariskiModulePullback B S hS).obj 𝓕)) : IsZero 𝓕 := by
   refine isZero_of_isZero_inverseImageModules B S hS 𝓕 ?_
   have hσ : LocallyFaithfullyFlat (topology B S hS)
@@ -304,7 +306,7 @@ public theorem isZero_of_isZero_toZariskiModulePullback
     (fSharpCommRing (toZariskiAbstractRingedToposHom B S hS).toRingedToposModulesHom)
     _ (imageSectionsToInverseImageCommRing B S hS)
     (inverseImageRingSheaf (toposHom B S hS)
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedTopos.O)).property
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedTopos S).O)).property
     (Stacks.SheafOfModules.Tensor.ringSheaf (ringedTopos B S hS).O).property
     _ _ (isLocallyInjective_imageSectionsToInverseImageCommRing B S hS)
     (isLocallySurjective_imageSectionsToInverseImageCommRing B S hS)
@@ -313,3 +315,4 @@ public theorem isZero_of_isZero_toZariskiModulePullback
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

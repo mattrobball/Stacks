@@ -31,6 +31,7 @@ right vertical arrow is flat as soon as the left one is.
 * [Stacks Project, Tag 0C4G](https://stacks.math.columbia.edu/tag/0C4G)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
@@ -76,7 +77,7 @@ end
 
 section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 /-- Ideals contained along a composite of ring homomorphisms stay contained. -/
 private theorem map_comp_le_of_le {A B C : Type*} [CommRing A] [CommRing B] [CommRing C]
@@ -124,3 +125,4 @@ public theorem flat_of_flat_of_bijective_adicCompletionMap
 end
 
 end
+end Stacks

@@ -255,7 +255,7 @@ pairs of affine opens instead of as the lifting property of the morphism. -/
 theorem isLocallyProjective_relativeDifferentials_of_appLE {X S : Scheme.{u}} (f : X ⟶ S)
     (hf : ∀ U : X.Opens, IsAffineOpen U → ∀ V : S.Opens, IsAffineOpen V →
       ∀ hUV : U ≤ f ⁻¹ᵁ V, (f.appLE V U hUV).hom.FormallySmooth) :
-    Scheme.Modules.IsLocallyProjective (Scheme.Hom.relativeDifferentials f) := by
+    AlgebraicGeometry.Scheme.Modules.IsLocallyProjective (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) := by
   rw [AlgebraicGeometry.isLocallyProjective_iff_exists_affineOpen_cover]
   refine ⟨Σ V : S.affineOpens, {U : X.affineOpens // (U : X.Opens) ≤ f ⁻¹ᵁ (V : S.Opens)},
     fun j => (j.2.val : X.Opens), TopologicalSpace.IsOpenCover.mk ?_, fun j => j.2.val.property, ?_⟩
@@ -265,7 +265,7 @@ theorem isLocallyProjective_relativeDifferentials_of_appLE {X S : Scheme.{u}} (f
       (f.iSup_preimage_eq_top (iSup_affineOpens_eq_top S))
   · rintro ⟨V, U, hUV⟩
     change Module.Projective Γ(X, (U : X.Opens))
-      Γ(Scheme.Hom.relativeDifferentials f, (U : X.Opens))
+      Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentials f, (U : X.Opens))
     have _ : IsAffine (U : X.Opens) := U.property
     have _ : IsAffine (V : S.Opens) := V.property
     let _ : Algebra Γ(S, (V : S.Opens)) Γ(X, (U : X.Opens)) :=
@@ -277,7 +277,7 @@ theorem isLocallyProjective_relativeDifferentials_of_appLE {X S : Scheme.{u}} (f
       Stacks.AlgebraicGeometry.AffineDifferentialsIso.existsUnique_affineDifferentialsIso
         f U.property hUV V.property
     have eL : Ω[Γ(X, (U : X.Opens))⁄Γ(S, (V : S.Opens))] ≃ₗ[Γ(X, (U : X.Opens))]
-        Γ(Scheme.Hom.relativeDifferentials f, (U : X.Opens)) := e.symm.toLinearEquiv
+        Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentials f, (U : X.Opens)) := e.symm.toLinearEquiv
     exact Module.Projective.of_equiv' eL
 
 /-! ### Torsors under an abelian sheaf, and the vanishing of their class -/
@@ -307,7 +307,7 @@ private def sheafOfSets {Z : TopCat.{u}} (F : TopCat.Sheaf (Type u) Z) :
 
 /-- An abelian sheaf as a torsor under itself, the trivial torsor. -/
 private def trivialTorsor {Z : TopCat.{u}} (H : TopCat.Sheaf AddCommGrpCat.{u} Z) :
-    Torsor Z H where
+    Cohomology.SheafTorsor.Torsor Z H where
   F :=
     { obj := fun V => H.obj.obj (.op V)
       res := fun hle => H.obj.map (homOfLE hle).op
@@ -336,7 +336,7 @@ private def trivialTorsor {Z : TopCat.{u}} (H : TopCat.Sheaf AddCommGrpCat.{u} Z
 
 /-- Isomorphic torsors have global sections together. -/
 private theorem torsor_nonempty_of_class_eq {Z : TopCat.{u}}
-    {H : TopCat.Sheaf AddCommGrpCat.{u} Z} {F G : Torsor Z H}
+    {H : TopCat.Sheaf AddCommGrpCat.{u} Z} {F G : Cohomology.SheafTorsor.Torsor Z H}
     (hFG : (Quotient.mk _ F : TorsorClass Z H) = Quotient.mk _ G) :
     Nonempty (F.F.obj ⊤) ↔ Nonempty (G.F.obj ⊤) := by
   have hrel := Quotient.exact hFG
@@ -354,7 +354,7 @@ Its class in the first cohomology group agrees with that of the trivial torsor, 
 one. -/
 private theorem torsor_nonempty_of_isZero {Z : TopCat.{u}}
     [HasSheafify (Opens.grothendieckTopology Z) AddCommGrpCat.{u}]
-    {H : TopCat.Sheaf AddCommGrpCat.{u} Z} (F : Torsor Z H)
+    {H : TopCat.Sheaf AddCommGrpCat.{u} Z} (F : Cohomology.SheafTorsor.Torsor Z H)
     (hH : IsZero (sheafCohomologyOne Z H)) :
     Nonempty (F.F.obj ⊤) := by
   have heq : (Quotient.mk _ F : TorsorClass Z H) = Quotient.mk _ (trivialTorsor H) :=
@@ -449,7 +449,7 @@ def IsLiftPseudoTorsor {X S : Scheme.{u}} (f : X ⟶ S) : Prop :=
   ∀ {T T' : Scheme.{u}} {i : T ⟶ T'} [IsClosedImmersion i],
     Stacks.Thickenings.IsFirstOrderThickening i → ∀ (a : T ⟶ X) (h : T' ⟶ S), a ≫ f = i ≫ h →
       ∃ (H : SheafHom T.sheaf
-            ((Scheme.Modules.pullback a).obj (Scheme.Hom.relativeDifferentials f))
+            ((Scheme.Modules.pullback a).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f))
             (Stacks.Conormal.conormalSheaf i))
         (act : ∀ V : T'.Opens, Γ(H.obj, i ⁻¹ᵁ V) → LiftSet f i a h V → LiftSet f i a h V),
         (∀ V s, act V 0 s = s) ∧
@@ -472,9 +472,9 @@ of the sheaf of homomorphisms over an open, which is
 `Stacks.Smooth.deformationHomSectionsEquiv`. -/
 noncomputable def pullbackRelativeDifferentialsIso {X S T : Scheme.{u}} (f : X ⟶ S)
     (a : T ⟶ X) :
-    (Scheme.Modules.pullback a).obj (Scheme.Hom.relativeDifferentials f) ≅
+    (Scheme.Modules.pullback a).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) ≅
       pullbackCotangentSheaf f a :=
-  (Scheme.Modules.pullback a).mapIso (Scheme.Hom.cotangentSheafIso f)
+  (Scheme.Modules.pullback a).mapIso (AlgebraicGeometry.Scheme.Hom.cotangentSheafIso f)
 
 section Bridge
 
@@ -493,7 +493,7 @@ The structure morphism of the target appears as `𝟙 X ≫ f`: Tag 04FJ is appl
 `S` is the one Tag 04FJ reads the differentials of. -/
 noncomputable def deformationHomSectionsEquiv (V : T'.Opens) :
     Stacks.Thickenings.moduleHomSections
-        ((Scheme.Modules.pullback a).obj (Scheme.Hom.relativeDifferentials f))
+        ((Scheme.Modules.pullback a).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f))
         (Stacks.Thickenings.conormalModules i) (i ⁻¹ᵁ V) ≃+
       Stacks.Thickenings.deformationHomSections i a (𝟙 X ≫ f) V where
   toFun θ := (pullbackRelativeDifferentialsIso f a).inv.over (i ⁻¹ᵁ V) ≫ θ
@@ -507,7 +507,7 @@ precomposition with a fixed map is natural in the open, which is
 `Stacks.SheafOfModules.restrictOverHom_comp_left`. -/
 theorem deformationHomSectionsEquiv_restrict {V W : T'.Opens} (hWV : W ≤ V)
     (θ : Stacks.Thickenings.moduleHomSections
-        ((Scheme.Modules.pullback a).obj (Scheme.Hom.relativeDifferentials f))
+        ((Scheme.Modules.pullback a).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f))
         (Stacks.Thickenings.conormalModules i) (i ⁻¹ᵁ V)) :
     deformationHomSectionsEquiv (f := f) (a := a) W
         (Stacks.Thickenings.moduleHomSections.restrict (i.preimage_mono hWV) θ)
@@ -517,7 +517,7 @@ theorem deformationHomSectionsEquiv_restrict {V W : T'.Opens} (hWV : W ≤ V)
     (pullbackRelativeDifferentialsIso f a).inv θ).symm
 
 variable (H : SheafHom T.sheaf
-    ((Scheme.Modules.pullback a).obj (Scheme.Hom.relativeDifferentials f))
+    ((Scheme.Modules.pullback a).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f))
     (Stacks.Conormal.conormalSheaf i))
 
 /-- **A section of `SheafHom(a^*Ω_{X/S}, 𝒞_{T/T'})` over `i⁻¹V` as an element of the group of
@@ -721,13 +721,13 @@ theorem formallySmooth_of_formallySmooth_appLE {X S : Scheme.{u}} (f : X ⟶ S)
   have _ : IsIso i.base := TopCat.isIso_of_bijective_of_isClosedMap i.base
     ⟨i.isClosedEmbedding.injective, hi.isThickening.2⟩ i.isClosedEmbedding.isClosedMap
   obtain ⟨H, act, hzero, hadd, hres, huniq⟩ := isLiftPseudoTorsor f hi a h hcomm
-  have hqcΩ : (Scheme.Hom.relativeDifferentials f).IsQuasicoherent := inferInstance
-  have hqc := @SheafOfModules.modulePullback_isQuasicoherent _ _ a.toLRSHom.toShHom
-    (Scheme.Hom.relativeDifferentials f) hqcΩ
+  have hqcΩ : (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).IsQuasicoherent := inferInstance
+  have hqc := @AlgebraicGeometry.SheafOfModules.modulePullback_isQuasicoherent _ _ a.toLRSHom.toShHom
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) hqcΩ
   have hcqc := Stacks.Conormal.conormalSheaf_isQuasicoherent i
-  have hproj : Scheme.Modules.IsLocallyProjective
-      ((Scheme.Modules.pullback a).obj (Scheme.Hom.relativeDifferentials f)) :=
-    pullback_isLocallyProjective a _ (isLocallyProjective_relativeDifferentials_of_appLE f hf)
+  have hproj : AlgebraicGeometry.Scheme.Modules.IsLocallyProjective
+      ((Scheme.Modules.pullback a).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)) :=
+    AlgebraicGeometry.pullback_isLocallyProjective a _ (isLocallyProjective_relativeDifferentials_of_appLE f hf)
   have hH0 := @Stacks.Cohomology.Affine.isZero_firstCohomology_sheafHom_of_isLocallyProjective
     T hTa _ (Stacks.Conormal.conormalSheaf i) hqc hcqc H hproj
   have hH1 : IsZero (Stacks.Cohomology.SheafTorsor.sheafCohomologyOne T.carrier
@@ -770,7 +770,7 @@ private theorem formallySmooth_appLE_iff_formallySmooth_resLE {X Y : Scheme.{u}}
     (f.appLE V U hUV).hom.FormallySmooth ↔ AlgebraicGeometry.FormallySmooth (f.resLE V U hUV) := by
   have _ : IsAffine (U : Scheme.{u}) := hU
   have _ : IsAffine (V : Scheme.{u}) := hV
-  rw [formallySmooth_iff_appTop_formallySmooth]
+  rw [AlgebraicGeometry.formallySmooth_iff_appTop_formallySmooth]
   exact (RingHom.FormallySmooth.respectsIso.arrow_mk_iso_iff (arrowResLEAppIso f V U hUV)).symm
 
 /-- **Criterion (1) implies criterion (3) of [Stacks Project, Tag 0D0F].** -/

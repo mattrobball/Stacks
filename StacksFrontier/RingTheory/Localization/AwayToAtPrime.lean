@@ -37,6 +37,7 @@ three injectivity statements need a commutative ring.
 
 @[expose] public section
 
+namespace Stacks
 /-- The canonical ring homomorphism `R_f → R_p` for `f ∉ p`.
 
 We model `R_f` as `Localization.Away f` and `R_p` as `Localization.AtPrime p`.
@@ -150,3 +151,4 @@ theorem exists_injective_localizationAwayToAtPrime_of_isReduced_finite_minimalPr
     · exact Ideal.mul_mem_right _ q (q.pow_mem_of_mem (Finset.inf_le (f := id)
         (hfin.mem_toFinset.2 ⟨hq, hqp⟩) hfT) 1 one_pos)
   rwa [Ideal.sInf_minimalPrimes, Ideal.radical_bot_of_isReduced, Ideal.mem_bot] at this
+end Stacks

@@ -45,7 +45,7 @@ in `κ(S)`, the left-hand side being read there through `κ(A) → κ(S)`.
 open IsLocalRing
 
 open scoped TensorProduct
-open FiniteLengthEndomorphism (isFiniteLength_pi)
+open _root_.Stacks.FiniteLengthEndomorphism (isFiniteLength_pi)
 
 universe u v w
 

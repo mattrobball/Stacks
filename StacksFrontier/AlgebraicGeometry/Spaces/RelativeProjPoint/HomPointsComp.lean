@@ -60,9 +60,10 @@ algebra maps define.
 * [Stacks Project, Tag 07ZH](https://stacks.math.columbia.edu/tag/07ZH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.AlgebraicGeometry.RelativeProj (relativeProj)
 open Stacks.AlgebraicGeometry.RelativeProjMapComp
 open Stacks.AlgebraicGeometry.Tag07ZGMorphism
@@ -71,25 +72,26 @@ open Stacks.AlgebraicGeometry.Tag07ZGTwist
 universe u m
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
   {𝒜₁ 𝒜₂ 𝒜₃ : SheafOfModules.GradedAlgebra.{u, m, u, u + 1} (structureRingSheaf B S hS X)}
   (h₁c : ∀ (i j : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ) (a : (𝒜₁.piece i).val.obj U)
     (b : (𝒜₁.piece j).val.obj U), HEq ((𝒜₁.mul i j).app U a b) ((𝒜₁.mul j i).app U b a))
   (h₁n : ∀ n : ℤ, n < 0 → Limits.IsZero (𝒜₁.piece n))
-  (h₁q : ∀ n : ℤ, (𝒜₁.piece n).IsQuasicoherentOnSite)
+  (h₁q : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (𝒜₁.piece n)))
   (h₁k : ∀ (n : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ),
     HasCardinalLT ↥((𝒜₁.piece n).val.obj U) B.cutoff)
   (h₂c : ∀ (i j : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ) (a : (𝒜₂.piece i).val.obj U)
     (b : (𝒜₂.piece j).val.obj U), HEq ((𝒜₂.mul i j).app U a b) ((𝒜₂.mul j i).app U b a))
   (h₂n : ∀ n : ℤ, n < 0 → Limits.IsZero (𝒜₂.piece n))
-  (h₂q : ∀ n : ℤ, (𝒜₂.piece n).IsQuasicoherentOnSite)
+  (h₂q : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (𝒜₂.piece n)))
   (h₂k : ∀ (n : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ),
     HasCardinalLT ↥((𝒜₂.piece n).val.obj U) B.cutoff)
   (h₃c : ∀ (i j : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ) (a : (𝒜₃.piece i).val.obj U)
     (b : (𝒜₃.piece j).val.obj U), HEq ((𝒜₃.mul i j).app U a b) ((𝒜₃.mul j i).app U b a))
   (h₃n : ∀ n : ℤ, n < 0 → Limits.IsZero (𝒜₃.piece n))
-  (h₃q : ∀ n : ℤ, (𝒜₃.piece n).IsQuasicoherentOnSite)
+  (h₃q : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (𝒜₃.piece n)))
   (h₃k : ∀ (n : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ),
     HasCardinalLT ↥((𝒜₃.piece n).val.obj U) B.cutoff)
   (φ : SheafOfModules.GradedAlgebra.UnitalHom 𝒜₁ 𝒜₂)
@@ -142,35 +144,35 @@ theorem homPoints_comp_relativeMap_twist :
           (homPoints_comp h₁c h₁n h₁q h₁k h₂c h₂n h₂q h₂k h₃c h₃n h₃q h₃k φ ψ) ≫
           (𝔥φ).relativeMapSpaceHom = (𝔥ψφ).relativeMapSpaceHom ∧
       ∀ (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ X.obj) (n : ℤ),
-        (Scheme.Modules.pullbackCongr
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr
               (relativeMapHomRestrict_comp_relativeMapHom ((𝔥φ).hom T f) ((𝔥ψ).hom T f))).inv.app
             (relativeTwist (𝔡₁ T f) n) ≫
-          (Scheme.Modules.pullbackComp (relativeMapHomRestrict ((𝔥φ).hom T f) ((𝔥ψ).hom T f))
+          (AlgebraicGeometry.Scheme.Modules.pullbackComp (relativeMapHomRestrict ((𝔥φ).hom T f) ((𝔥ψ).hom T f))
               (relativeMapHom ((𝔥φ).hom T f))).inv.app
             (relativeTwist (𝔡₁ T f) n) ≫
-          (Scheme.Modules.pullback (relativeMapHomRestrict ((𝔥φ).hom T f) ((𝔥ψ).hom T f))).map
+          (AlgebraicGeometry.Scheme.Modules.pullback (relativeMapHomRestrict ((𝔥φ).hom T f) ((𝔥ψ).hom T f))).map
               ((𝔥φ).relativeTwistSpaceMap T f n) ≫
-          (Scheme.Modules.pullbackComp (relativeMapHomRestrict ((𝔥φ).hom T f) ((𝔥ψ).hom T f))
+          (AlgebraicGeometry.Scheme.Modules.pullbackComp (relativeMapHomRestrict ((𝔥φ).hom T f) ((𝔥ψ).hom T f))
               ((𝔥φ).hom T f).relativeMapDomain.ι).hom.app
             (relativeTwist (𝔡₂ T f) n) ≫
-          (Scheme.Modules.pullbackCongr
+          (AlgebraicGeometry.Scheme.Modules.pullbackCongr
               (relativeMapHomRestrict_comp_ι ((𝔥φ).hom T f) ((𝔥ψ).hom T f))).hom.app
             (relativeTwist (𝔡₂ T f) n) ≫
-          (Scheme.Modules.pullbackComp
+          (AlgebraicGeometry.Scheme.Modules.pullbackComp
               ((relativeProj (𝔡₃ T f)).scheme.homOfLE
                 (relativeMapDomain_comp_le ((𝔥φ).hom T f) ((𝔥ψ).hom T f)))
               (relativeMapHom ((𝔥ψ).hom T f))).inv.app
             (relativeTwist (𝔡₂ T f) n) ≫
-          (Scheme.Modules.pullback ((relativeProj (𝔡₃ T f)).scheme.homOfLE
+          (AlgebraicGeometry.Scheme.Modules.pullback ((relativeProj (𝔡₃ T f)).scheme.homOfLE
               (relativeMapDomain_comp_le ((𝔥φ).hom T f) ((𝔥ψ).hom T f)))).map
             ((𝔥ψ).relativeTwistSpaceMap T f n) ≫
-          (Scheme.Modules.pullbackComp
+          (AlgebraicGeometry.Scheme.Modules.pullbackComp
               ((relativeProj (𝔡₃ T f)).scheme.homOfLE
                 (relativeMapDomain_comp_le ((𝔥φ).hom T f) ((𝔥ψ).hom T f)))
               ((𝔥ψ).hom T f).relativeMapDomain.ι).hom.app
             (relativeTwist (𝔡₃ T f) n) ≫
-          (Scheme.Modules.pullbackCongr
-              (Scheme.homOfLE_ι (relativeProj (𝔡₃ T f)).scheme
+          (AlgebraicGeometry.Scheme.Modules.pullbackCongr
+              (AlgebraicGeometry.Scheme.homOfLE_ι (relativeProj (𝔡₃ T f)).scheme
                 (relativeMapDomain_comp_le ((𝔥φ).hom T f) ((𝔥ψ).hom T f)))).hom.app
             (relativeTwist (𝔡₃ T f) n) =
           ((𝔥φ).comp (𝔥ψ)).relativeTwistSpaceMap T f n :=
@@ -183,3 +185,4 @@ theorem homPoints_comp_relativeMap_twist :
 end AlgebraicGeometry.Space.RelativeProjSituation
 
 end
+end Stacks

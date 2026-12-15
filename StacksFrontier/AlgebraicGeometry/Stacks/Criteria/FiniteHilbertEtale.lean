@@ -112,40 +112,42 @@ equal: their identifications differ by a composition with an identity.
 * [Stacks Project, Tag 06D7](https://stacks.math.columbia.edu/tag/06D7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (d : ℕ)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (d : ℕ)
 
 /-- A stack in groupoids over the big fppf site of `S`, regarded as a category fibred in
 groupoids over that site: a stack in groupoids is in particular fibred in groupoids. -/
-def stackFibered (𝒵 : StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
+def stackFibered (𝒵 : CategoryTheory.StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
       (BigFppfOver.topology B S hS)) :
-    CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk 𝒵.toBasedCategory 𝒵.isStackInGroupoids.isFiberedInGroupoids
+    CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk 𝒵.toBasedCategory 𝒵.isStackInGroupoids.isFiberedInGroupoids
 
 /-- A 1-morphism of stacks in groupoids, regarded as a 1-morphism of the associated categories
 fibred in groupoids. -/
-def stackMapFibered {𝒵 𝒲 : StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
+def stackMapFibered {𝒵 𝒲 : CategoryTheory.StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
       (BigFppfOver.topology B S hS)}
     (K : 𝒵.toBasedCategory ⥤ᵇ 𝒲.toBasedCategory) :
     stackFibered B S hS 𝒵 ⟶ stackFibered B S hS 𝒲 :=
   Bicategory.InducedBicategory.mkHom K
 
-variable (𝒳 𝒴 : StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
+variable (𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
     (BigFppfOver.topology B S hS))
   (F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory)
 
 /-- The relative degree-`d` finite Hilbert stack `ℋ_d(𝒳/𝒴)` of a 1-morphism `F : 𝒳 ⟶ 𝒴` of
 stacks in groupoids, regarded as a category fibred in groupoids over the big fppf site of `S`. -/
 noncomputable def finiteHilbertFibered :
-    CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk
+    CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk
     (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d))
     (isFiberedInGroupoids_finiteHilbertProjection (B := B) (S := S) (hS := hS) (𝒳 := 𝒳)
       (𝒴 := 𝒴) (F := F) (d := d))
@@ -157,7 +159,7 @@ noncomputable def forgetTargetFibered :
   Bicategory.InducedBicategory.mkHom
     (forgetTarget (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d))
 
-variable (𝒳' 𝒴' : StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
+variable (𝒳' 𝒴' : CategoryTheory.StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
     (BigFppfOver.topology B S hS))
   (F' : 𝒳'.toBasedCategory ⥤ᵇ 𝒴'.toBasedCategory)
   (G : 𝒳'.toBasedCategory ⥤ᵇ 𝒳.toBasedCategory)
@@ -185,7 +187,7 @@ Stacks 03YK, at étaleness then gives the conclusion. This is the right-hand fac
 factorization by which Stacks 05XS is proved. -/
 theorem isRelativelyEtale_finiteHilbertBaseChange
     (γ : BasedFunctor.comp F' H ≅ BasedFunctor.comp G F)
-    (hcart : Bicategory.IsTwoFibreProduct
+    (hcart : CategoryTheory.Bicategory.IsTwoFibreProduct
       (sourceSquare.{u, w, u, u} B S hS 𝒳' 𝒴' 𝒳 𝒴 F' F G H γ))
     (hH : IsRelativelyEtale B S hS (stackMapFibered B S hS H)) :
     IsRelativelyEtale B S hS (mapRelativeFibered B S hS d 𝒳 𝒴 F 𝒳' 𝒴' F' G H γ) :=
@@ -207,15 +209,15 @@ of morphisms of algebraic spaces by Stacks 06D7, and that property is inherited 
 Stacks 045C; together they are Stacks 06D5. -/
 theorem isSurjectiveOnObjects_finiteHilbertBaseChange
     (γ : BasedFunctor.comp F' H ≅ BasedFunctor.comp G F)
-    (hcart : Bicategory.IsTwoFibreProduct
+    (hcart : CategoryTheory.Bicategory.IsTwoFibreProduct
       (sourceSquare.{u, w, u, u} B S hS 𝒳' 𝒴' 𝒳 𝒴 F' F G H γ))
     (hH : IsRelativelyEtale B S hS (stackMapFibered B S hS H))
     (hHSurj : IsSurjectiveOnObjects B S hS (stackFibered B S hS 𝒴').val.p
       (stackFibered B S hS 𝒴).val.p
-      (CatFiberedInGroupoids.homFunctor (stackMapFibered B S hS H))) :
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (stackMapFibered B S hS H))) :
     IsSurjectiveOnObjects B S hS (finiteHilbertFibered B S hS d 𝒳' 𝒴' F').val.p
       (finiteHilbertFibered B S hS d 𝒳 𝒴 F).val.p
-      (CatFiberedInGroupoids.homFunctor
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor
         (mapRelativeFibered B S hS d 𝒳 𝒴 F 𝒳' 𝒴' F' G H γ)) := by
   have hR := isTwoFibreProduct_hilbertSquare.{u, w, u, u} B S hS d 𝒳' 𝒴' 𝒳 𝒴 F' F G H γ hcart
   have hFstRep := (isRelativelyEtale_finiteHilbertBaseChange B S hS d 𝒳 𝒴 F 𝒳' 𝒴' F' G H γ
@@ -238,30 +240,30 @@ which the proof of Stacks 05XS factors the given square. It is the 2-fibre produ
 of Stacks 0040, which is a stack in groupoids by
 `CategoryTheory.TwoFibreProductOver.isStackInGroupoids_structureFunctor`. -/
 noncomputable def targetFibreProduct
-    (𝒳 𝒴 : StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
+    (𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
       (BigFppfOver.topology B S hS))
     (F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory)
-    (𝒴' : StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
+    (𝒴' : CategoryTheory.StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
       (BigFppfOver.topology B S hS))
     (H : 𝒴'.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory) :
-    StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
+    CategoryTheory.StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
       (BigFppfOver.topology B S hS) where
-  toBasedCategory := BasedCategory.ofFunctor (TwoFibreProductOver.structureFunctor
+  toBasedCategory := BasedCategory.ofFunctor (CategoryTheory.TwoFibreProductOver.structureFunctor
     𝒳.toBasedCategory.p 𝒴'.toBasedCategory.p 𝒴.toBasedCategory.p F.toFunctor H.toFunctor)
-  isStackInGroupoids := TwoFibreProductOver.isStackInGroupoids_structureFunctor _ _ _ _ _ F.w H.w
+  isStackInGroupoids := CategoryTheory.TwoFibreProductOver.isStackInGroupoids_structureFunctor _ _ _ _ _ F.w H.w
     _ 𝒳.isStackInGroupoids 𝒴'.isStackInGroupoids 𝒴.isStackInGroupoids
 
 /-- The first projection `𝒳 ×_𝒴 𝒴' ⟶ 𝒳`. -/
 def targetFibreProductFst :
     (targetFibreProduct B S hS 𝒳 𝒴 F 𝒴' H).toBasedCategory ⥤ᵇ 𝒳.toBasedCategory where
-  toFunctor := TwoFibreProductOver.fst _ _ _ _ _
-  w := TwoFibreProductOver.fst_comp_eq
+  toFunctor := CategoryTheory.TwoFibreProductOver.fst _ _ _ _ _
+  w := CategoryTheory.TwoFibreProductOver.fst_comp_eq
 
 /-- The second projection `𝒳 ×_𝒴 𝒴' ⟶ 𝒴'`. -/
 def targetFibreProductSnd :
     (targetFibreProduct B S hS 𝒳 𝒴 F 𝒴' H).toBasedCategory ⥤ᵇ 𝒴'.toBasedCategory where
-  toFunctor := TwoFibreProductOver.snd _ _ _ _ _
-  w := TwoFibreProductOver.snd_comp_eq
+  toFunctor := CategoryTheory.TwoFibreProductOver.snd _ _ _ _ _
+  w := CategoryTheory.TwoFibreProductOver.snd_comp_eq
 
 /-- The 2-isomorphism `H ∘ pr₂ ⟶ F ∘ pr₁` filling the square of the 2-fibre product
 `𝒳 ×_𝒴 𝒴'`: its component at `(U, x, y', φ)` is the inverse of the comparison isomorphism
@@ -269,14 +271,14 @@ def targetFibreProductSnd :
 noncomputable def targetFibreProductIso :
     BasedFunctor.comp (targetFibreProductSnd B S hS 𝒳 𝒴 F 𝒴' H) H ≅
       BasedFunctor.comp (targetFibreProductFst B S hS 𝒳 𝒴 F 𝒴' H) F :=
-  (BasedNatIso.mkNatIso (TwoFibreProductOver.psiIso _ _ _ _ _)
-    (fun x => TwoFibreProductOver.psiIso_hom_vertical x)).symm
+  (BasedNatIso.mkNatIso (CategoryTheory.TwoFibreProductOver.psiIso _ _ _ _ _)
+    (fun x => CategoryTheory.TwoFibreProductOver.psiIso_hom_vertical x)).symm
 
 /-- The comparison 1-morphism `𝒳' ⟶ 𝒳 ×_𝒴 𝒴'` induced by the given 2-commutative square. -/
 def targetFibreProductComparison (γ : BasedFunctor.comp F' H ≅ BasedFunctor.comp G F) :
     𝒳'.toBasedCategory ⥤ᵇ (targetFibreProduct B S hS 𝒳 𝒴 F 𝒴' H).toBasedCategory where
   toFunctor := sourceComparison.{u, w, u, u} B S hS 𝒳' 𝒴' 𝒳 𝒴 F' F G H γ
-  w := TwoFibreProductOver.lift_comp_structureFunctor _ _ _ _ _ _ _ _ _ _ _ _
+  w := CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor _ _ _ _ _ _ _ _ _ _ _ _
 
 /-- The left-hand square of the factorization commutes on the nose: the second projection of the
 comparison `𝒳' ⟶ 𝒳 ×_𝒴 𝒴'` is `F'`. -/
@@ -289,11 +291,11 @@ def targetFibreProductComparisonIso (γ : BasedFunctor.comp F' H ≅ BasedFuncto
 /-- The square of the 2-fibre product `𝒳 ×_𝒴 𝒴'` is 2-cartesian: as a square of categories fibred
 in groupoids it is the canonical 2-fibre product square of the cospan `(F, H)`. -/
 noncomputable def isTwoFibreProduct_targetFibreProductSquare :
-    Bicategory.IsTwoFibreProduct
+    CategoryTheory.Bicategory.IsTwoFibreProduct
       (sourceSquare.{u, w, u, u} B S hS (targetFibreProduct B S hS 𝒳 𝒴 F 𝒴' H) 𝒴' 𝒳 𝒴
         (targetFibreProductSnd B S hS 𝒳 𝒴 F 𝒴' H) F (targetFibreProductFst B S hS 𝒳 𝒴 F 𝒴' H) H
         (targetFibreProductIso B S hS 𝒳 𝒴 F 𝒴' H)) :=
-  CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
     (Bicategory.InducedBicategory.mkHom (X := toCatFiberedInGroupoids.{u, w, u, u} B S hS 𝒳)
       (Y := toCatFiberedInGroupoids.{u, w, u, u} B S hS 𝒴) F)
     (Bicategory.InducedBicategory.mkHom (X := toCatFiberedInGroupoids.{u, w, u, u} B S hS 𝒴')
@@ -383,9 +385,9 @@ theorem isRelativelyEtale_targetFibreProductComparison
     (stackMapFibered B S hS (targetFibreProductFst B S hS 𝒳 𝒴 F 𝒴' H)) hG
     (isRelativelyEtale_baseChange B S hS (stackFibered B S hS 𝒴') (stackFibered B S hS 𝒴)
       (stackFibered B S hS 𝒳) (stackMapFibered B S hS H) (stackMapFibered B S hS F)
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (stackMapFibered B S hS F) (stackMapFibered B S hS H))
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         (stackMapFibered B S hS F) (stackMapFibered B S hS H)) hH)
 
 /-- **The reduction of Stacks 05XS to the case `𝒴' = 𝒴`, at étaleness.** If `H` is representable
@@ -427,25 +429,25 @@ theorem isSurjectiveOnObjects_mapRelativeFibered_of_comparison
     (hH : IsRelativelyEtale B S hS (stackMapFibered B S hS H))
     (hHSurj : IsSurjectiveOnObjects B S hS (stackFibered B S hS 𝒴').val.p
       (stackFibered B S hS 𝒴).val.p
-      (CatFiberedInGroupoids.homFunctor (stackMapFibered B S hS H)))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (stackMapFibered B S hS H)))
     (hL : IsSurjectiveOnObjects B S hS (finiteHilbertFibered B S hS d 𝒳' 𝒴' F').val.p
       (finiteHilbertFibered B S hS d (targetFibreProduct B S hS 𝒳 𝒴 F 𝒴' H) 𝒴'
         (targetFibreProductSnd B S hS 𝒳 𝒴 F 𝒴' H)).val.p
-      (CatFiberedInGroupoids.homFunctor
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor
         (mapRelativeFibered B S hS d (targetFibreProduct B S hS 𝒳 𝒴 F 𝒴' H) 𝒴'
           (targetFibreProductSnd B S hS 𝒳 𝒴 F 𝒴' H) 𝒳' 𝒴' F'
           (targetFibreProductComparison B S hS 𝒳 𝒴 F 𝒳' 𝒴' F' G H γ) (𝟙 𝒴'.toBasedCategory)
           (targetFibreProductComparisonIso B S hS 𝒳 𝒴 F 𝒳' 𝒴' F' G H γ)))) :
     IsSurjectiveOnObjects B S hS (finiteHilbertFibered B S hS d 𝒳' 𝒴' F').val.p
       (finiteHilbertFibered B S hS d 𝒳 𝒴 F).val.p
-      (CatFiberedInGroupoids.homFunctor
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor
         (mapRelativeFibered B S hS d 𝒳 𝒴 F 𝒳' 𝒴' F' G H γ)) := by
   have hR := isSurjectiveOnObjects_finiteHilbertBaseChange B S hS d 𝒳 𝒴 F
     (targetFibreProduct B S hS 𝒳 𝒴 F 𝒴' H) 𝒴' (targetFibreProductSnd B S hS 𝒳 𝒴 F 𝒴' H)
     (targetFibreProductFst B S hS 𝒳 𝒴 F 𝒴' H) H (targetFibreProductIso B S hS 𝒳 𝒴 F 𝒴' H)
     (isTwoFibreProduct_targetFibreProductSquare B S hS 𝒳 𝒴 F 𝒴' H) hH hHSurj
   have hcomp := isSurjectiveOnObjects_comp B S hS _ _ _ _ _
-    (CatFiberedInGroupoids.homFunctor_comp_p _) hL hR
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p _) hL hR
   intro U hU z hz
   obtain ⟨V, hV, f, x, hx, α, hα⟩ := hcomp U hU z hz
   let e := factorizationIsoApp B S hS d 𝒳 𝒴 F 𝒳' 𝒴' F' G H γ x
@@ -500,14 +502,14 @@ theorem isSurjectiveOnObjects_mapRelativeFibered
     (hH : IsRelativelyEtale B S hS (stackMapFibered B S hS H))
     (hHSurj : IsSurjectiveOnObjects B S hS (stackFibered B S hS 𝒴').val.p
       (stackFibered B S hS 𝒴).val.p
-      (CatFiberedInGroupoids.homFunctor (stackMapFibered B S hS H)))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (stackMapFibered B S hS H)))
     (hcomparison : IsSurjectiveOnObjects B S hS (stackFibered B S hS 𝒳').val.p
       (stackFibered B S hS (targetFibreProduct B S hS 𝒳 𝒴 F 𝒴' H)).val.p
-      (CatFiberedInGroupoids.homFunctor (stackMapFibered B S hS
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (stackMapFibered B S hS
         (targetFibreProductComparison B S hS 𝒳 𝒴 F 𝒳' 𝒴' F' G H γ)))) :
     IsSurjectiveOnObjects B S hS (finiteHilbertFibered B S hS d 𝒳' 𝒴' F').val.p
       (finiteHilbertFibered B S hS d 𝒳 𝒴 F).val.p
-      (CatFiberedInGroupoids.homFunctor
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor
         (mapRelativeFibered B S hS d 𝒳 𝒴 F 𝒳' 𝒴' F' G H γ)) := by
   obtain ⟨hLrep, hLet⟩ :=
     isRelativelyEtale_targetFibreProductComparison B S hS 𝒳 𝒴 F 𝒳' 𝒴' F' G H γ hG hH
@@ -518,3 +520,4 @@ theorem isSurjectiveOnObjects_mapRelativeFibered
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

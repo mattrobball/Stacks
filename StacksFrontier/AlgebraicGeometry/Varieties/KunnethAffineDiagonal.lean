@@ -50,16 +50,18 @@ explicit isomorphisms are `AlgebraicGeometry.KunnethQcqs.kunnethIso` and
 * [Stacks Project, Tag 07MB](https://stacks.math.columbia.edu/tag/07MB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits TopologicalSpace
-open scoped DirectSum TensorProduct
+open _root_.CategoryTheory Limits _root_.TopologicalSpace
+open scoped _root_.DirectSum _root_.TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The Künneth formula.** For quasi-coherent modules `F` on `X` and `G` on `Y`, with `X` and
 `Y` quasi-compact schemes over a field `k` whose diagonals are affine, the cohomology of the
@@ -69,10 +71,10 @@ the tensor products `Hᵖ(X, F) ⊗_k Hᑫ(Y, G)` over the pairs with `p + q = n
 quasi-coherent: H^n(X x_k Y, pr_1^*F (x) pr_2^*G) is isomorphic to the direct sum over \
 p + q = n of H^p(X, F) (x)_k H^q(Y, G)"]
 theorem nonempty_kunnethIso_of_isAffineHom_diagonal
-    (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
-    [CompactSpace X] [IsAffineHom (pullback.diagonal (terminal.from X))]
-    [CompactSpace Y] [IsAffineHom (pullback.diagonal (terminal.from Y))]
+    (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [CompactSpace X] [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X))]
+    [CompactSpace Y] [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from Y))]
     (F : X.Modules) (G : Y.Modules) [F.IsQuasicoherent] [G.IsQuasicoherent] (n : ℕ) :
     Nonempty
       (cohomologyOverField k (pullback.fst f g ≫ f) (externalTensorSheaf f g F G) n ≅
@@ -86,8 +88,8 @@ theorem nonempty_kunnethIso_of_isAffineHom_diagonal
 closed immersion and therefore affine, so the Künneth formula holds for quasi-coherent modules
 on quasi-compact separated schemes over a field. -/
 theorem nonempty_kunnethIso_of_isSeparated
-    (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
+    (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
     [CompactSpace X] [X.IsSeparated] [CompactSpace Y] [Y.IsSeparated]
     (F : X.Modules) (G : Y.Modules) [F.IsQuasicoherent] [G.IsQuasicoherent] (n : ℕ) :
     Nonempty
@@ -101,3 +103,4 @@ theorem nonempty_kunnethIso_of_isSeparated
 end AlgebraicGeometry
 
 end
+end Stacks

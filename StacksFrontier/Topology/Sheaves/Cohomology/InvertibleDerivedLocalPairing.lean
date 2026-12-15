@@ -18,7 +18,7 @@ complexes (Stacks 08C9), and the cohomology of `P` and `P'` splits there.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open StrictlyPerfect Stacks.SheafOfModules.DerivedMonoidal
+open _root_.Stacks.StrictlyPerfect Stacks.SheafOfModules.DerivedMonoidal
 
 universe u d
 
@@ -67,12 +67,12 @@ public theorem isStrictlyPerfect_restrict (U : Opens Y.carrier)
     {P : CochainComplex (OXMod.{u, u} Y) ℤ} (hP : IsStrictlyPerfect P) :
     IsStrictlyPerfect (((restrictModules Y U).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) :=
   ⟨Set.Finite.subset hP.bounded fun _ hi h => hi ((restrictModules Y U).map_isZero h),
-    fun i => RingedSpace.isDirectSummandOfFiniteFree_restrictModules U (hP.directSummand i)⟩
+    fun i => AlgebraicGeometry.RingedSpace.isDirectSummandOfFiniteFree_restrictModules U (hP.directSummand i)⟩
 
 variable (Y) in
 /-- **A derived tensor pairing of strictly perfect complexes splits locally.** -/
 public theorem exists_localSplitting_of_derivedPairing
-    [inst : HasDerivedCategory.{d} (Mod Y.sheaf)]
+    [inst : HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod Y.sheaf)]
     (P P' : CochainComplex (OXMod.{u, u} Y) ℤ) (hP : IsStrictlyPerfect P)
     (hP' : IsStrictlyPerfect P')
     (γ : DerivedCategory.Q.obj
@@ -84,7 +84,7 @@ public theorem exists_localSplitting_of_derivedPairing
       HasDerivedCategory (OXMod.{u, u} (Y.restrict U.isOpenEmbedding)) :=
     fun _ => HasDerivedCategory.standard _
   have hT := StrictlyPerfect.isStrictlyPerfect_tensorComplex Y P P' hP hP'
-  obtain ⟨U₁, hx₁, a, ha⟩ := RingedSpace.exists_local_complex_map_of_instances
+  obtain ⟨U₁, hx₁, a, ha⟩ := AlgebraicGeometry.RingedSpace.exists_local_complex_map_of_instances
     (LeftDualPerfect.isStrictlyPerfect_unitComplex Y) γ.inv x
   have hQa : IsIso (DerivedCategory.Q.map a) := by
     have : IsIso ((restrictModules Y U₁).mapDerivedCategoryFactors.hom.app
@@ -98,7 +98,7 @@ public theorem exists_localSplitting_of_derivedPairing
   let : ∀ U : Opens (Y.restrict U₁.isOpenEmbedding).carrier, HasDerivedCategory
       (OXMod.{u, u} ((Y.restrict U₁.isOpenEmbedding).restrict U.isOpenEmbedding)) :=
     fun _ => HasDerivedCategory.standard _
-  obtain ⟨U₂, hx₂, b, hb⟩ := RingedSpace.exists_local_complex_map_of_instances
+  obtain ⟨U₂, hx₂, b, hb⟩ := AlgebraicGeometry.RingedSpace.exists_local_complex_map_of_instances
     (isStrictlyPerfect_restrict U₁ hT) (@inv _ _ _ _ (DerivedCategory.Q.map a) hQa)
     (⟨x, hx₁⟩ : (Y.restrict U₁.isOpenEmbedding).carrier)
   obtain ⟨e₁, e₂⟩ := Q_map_comp_eq_id_of_factors
@@ -107,17 +107,17 @@ public theorem exists_localSplitting_of_derivedPairing
     (ComplexShape.up ℤ)
   let eT := F₂.mapIso (Stacks.Cohomology.RestrictionTensor.restrictComplexTensorIso Y U₁ P P') ≪≫
     Stacks.Cohomology.RestrictionTensor.restrictComplexTensorIso (Y.restrict U₁.isOpenEmbedding) U₂
-      (RingedSpace.restrictComplex P U₁) (RingedSpace.restrictComplex P' U₁)
+      (AlgebraicGeometry.RingedSpace.restrictComplex P U₁) (AlgebraicGeometry.RingedSpace.restrictComplex P' U₁)
   let eU : F₂.obj (((restrictModules Y U₁).mapHomologicalComplex (ComplexShape.up ℤ)).obj
       (LeftDualPerfect.unitComplex Y)) ≅
       LeftDualPerfect.unitComplex ((Y.restrict U₁.isOpenEmbedding).restrict U₂.isOpenEmbedding) :=
     F₂.mapIso (restrictUnitComplexIso U₁) ≪≫ restrictUnitComplexIso U₂
-  let : HasDerivedCategory (Mod ((Y.restrict U₁.isOpenEmbedding).restrict
+  let : HasDerivedCategory (SheafOfModules.DerivedMonoidal.Mod ((Y.restrict U₁.isOpenEmbedding).restrict
       U₂.isOpenEmbedding).sheaf) := HasDerivedCategory.standard _
   obtain ⟨V, hV, ⟨A⟩⟩ := exists_localSplitting_of_chainPairing
     ((Y.restrict U₁.isOpenEmbedding).restrict U₂.isOpenEmbedding)
-    (RingedSpace.restrictComplex (RingedSpace.restrictComplex P U₁) U₂)
-    (RingedSpace.restrictComplex (RingedSpace.restrictComplex P' U₁) U₂)
+    (AlgebraicGeometry.RingedSpace.restrictComplex (AlgebraicGeometry.RingedSpace.restrictComplex P U₁) U₂)
+    (AlgebraicGeometry.RingedSpace.restrictComplex (AlgebraicGeometry.RingedSpace.restrictComplex P' U₁) U₂)
     (isStrictlyPerfect_restrict U₂ (isStrictlyPerfect_restrict U₁ hP))
     (isStrictlyPerfect_restrict U₂ (isStrictlyPerfect_restrict U₁ hP'))
     (eU.inv ≫ F₂.map a ≫ eT.hom) (eT.inv ≫ b ≫ eU.hom)

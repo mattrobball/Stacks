@@ -32,6 +32,7 @@ every transition map is surjective and so is every projection from the limit.
   have square-zero kernels, so does the projection of the limit onto it.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -39,6 +40,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable {R : Type u} [CommRing R]
 
@@ -69,9 +71,9 @@ theorem mem_sectionsSubalgebra_iff (a : ∀ j, F.obj j) :
 /-- The cone over a diagram of commutative `R`-algebras whose vertex is the algebra of its
 compatible families and whose legs are the projections. -/
 def sectionsCone : Cone F where
-  pt := of R (sectionsSubalgebra F)
+  pt := CommAlgCat.of R (sectionsSubalgebra F)
   π :=
-    { app j := ofHom ((Pi.evalAlgHom R (fun j => F.obj j) j).comp (sectionsSubalgebra F).val)
+    { app j := CommAlgCat.ofHom ((Pi.evalAlgHom R (fun j => F.obj j) j).comp (sectionsSubalgebra F).val)
       naturality i j f := by
         ext a
         exact ((mem_sectionsSubalgebra_iff a.val).mp a.property f).symm }
@@ -82,7 +84,7 @@ theorem sectionsCone_π_app_apply (j : J) (a : sectionsSubalgebra F) :
 
 /-- The cone of compatible families is a limit cone. -/
 def isLimitSectionsCone : IsLimit (sectionsCone F) where
-  lift s := ofHom ((AlgHom.pi fun j => (s.π.app j).hom).codRestrict _
+  lift s := CommAlgCat.ofHom ((AlgHom.pi fun j => (s.π.app j).hom).codRestrict _
     fun x => (mem_sectionsSubalgebra_iff _).mpr fun i j f => by
       change (s.π.app i ≫ F.map f) x = s.π.app j x
       rw [s.w])
@@ -186,3 +188,4 @@ end Sequential
 end CommAlgCat
 
 end
+end Stacks

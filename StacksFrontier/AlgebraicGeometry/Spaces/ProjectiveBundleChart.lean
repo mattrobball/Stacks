@@ -73,15 +73,17 @@ idempotent, and it is an isomorphism, being a base change of an isomorphism.
 * [Stacks Project, Tag 084C](https://stacks.math.columbia.edu/tag/084C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite TopologicalSpace
+open _root_.CategoryTheory Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
   (E : Modules.{u, u} B S hS X.obj X.property)
 
 /-- The restriction `ℰ|_V` of a module on the small étale site of `X` to the scheme of an étale
@@ -106,7 +108,7 @@ morphisms of the associated big étale site, which is the one the comparisons of
 stated in.  It is `AlgebraicGeometry.Space.chartSchemeMap`, by `rfl`. -/
 abbrev chartSchemeMapOfSite {V V' : SmallEtale B S hS X.obj} (h : V' ⟶ V) :
     chartScheme V' ⟶ chartScheme V :=
-  _root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+  AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
     ((SmallEtale.toOver B S hS X.obj).map h).left
 
 /-- `AlgebraicGeometry.Space.chartSchemeMapOfSite h` is the morphism of chart schemes
@@ -117,11 +119,11 @@ theorem chartSchemeMapOfSite_eq {V V' : SmallEtale B S hS X.obj} (h : V' ⟶ V) 
 
 /-- The transport `AlgebraicGeometry.Scheme.Modules.pullbackCongr` along an equation whose two
 sides are one morphism is the identity. -/
-theorem pullbackCongr_self_hom_app {Y Z : Scheme.{u}} {p : Y ⟶ Z} (hp : p = p) (M : Z.Modules) :
-    (Scheme.Modules.pullbackCongr hp).hom.app M = 𝟙 _ :=
+theorem pullbackCongr_self_hom_app {Y Z : AlgebraicGeometry.Scheme.{u}} {p : Y ⟶ Z} (hp : p = p) (M : Z.Modules) :
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr hp).hom.app M = 𝟙 _ :=
   rfl
 
-variable [hE : E.IsQuasicoherentOnSite]
+variable [hE : (SheafOfModules.IsQuasicoherentOnSite E)]
 include hE
 
 /-- The restriction of a quasi-coherent module to the scheme of an étale chart is
@@ -153,7 +155,7 @@ along a morphism of étale charts: the comparison of the readings,
 `AlgebraicGeometry.Space.schemeReadingPullbackIso`, read backwards. -/
 def chartBundleModuleIso {V V' : SmallEtale B S hS X.obj} (h : V' ⟶ V) :
     chartBundleModule E V' ≅
-      (Scheme.Modules.pullback (chartSchemeMapOfSite h)).obj (chartBundleModule E V) :=
+      (AlgebraicGeometry.Scheme.Modules.pullback (chartSchemeMapOfSite h)).obj (chartBundleModule E V) :=
   (schemeReadingPullbackIso E hE ((SmallEtale.toOver B S hS X.obj).map h)
     (representedSpaceMap_toOver_map_comp_chartToSpace h)).symm
 
@@ -170,9 +172,9 @@ theorem chartBundleModuleIso_inv {V V' : SmallEtale B S hS X.obj} (h : V' ⟶ V)
 `AlgebraicGeometry.Space.schemeReadingPullbackIso_comp`. -/
 theorem chartBundleModuleIso_cocycle {V V' V'' : SmallEtale B S hS X.obj} (h : V' ⟶ V)
     (h' : V'' ⟶ V') :
-    (Scheme.Modules.pullbackComp (chartSchemeMapOfSite h') (chartSchemeMapOfSite h)).hom.app
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp (chartSchemeMapOfSite h') (chartSchemeMapOfSite h)).hom.app
           (chartBundleModule E V) ≫ (chartBundleModuleIso E (h' ≫ h)).inv =
-      (Scheme.Modules.pullback (chartSchemeMapOfSite h')).map (chartBundleModuleIso E h).inv ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback (chartSchemeMapOfSite h')).map (chartBundleModuleIso E h).inv ≫
         (chartBundleModuleIso E h').inv := by
   have key := congrArg Iso.hom (schemeReadingPullbackIso_comp E hE
     ((SmallEtale.toOver B S hS X.obj).map h') ((SmallEtale.toOver B S hS X.obj).map h)
@@ -190,7 +192,7 @@ theorem chartBundleModuleIso_cocycle {V V' V'' : SmallEtale B S hS X.obj} (h : V
   · rfl
 
 /-- **The projective bundle `𝐏(ℰ|_V)` over an étale chart `V`.** -/
-abbrev chartBundle (V : SmallEtale B S hS X.obj) : Scheme.{u} :=
+abbrev chartBundle (V : SmallEtale B S hS X.obj) : AlgebraicGeometry.Scheme.{u} :=
   Stacks.RelativeProj.projectiveBundle (chartScheme V) (chartBundleModule E V)
 
 /-- The projection `𝐏(ℰ|_V) ⟶ V`. -/
@@ -243,3 +245,4 @@ theorem chartBundleMap_id (V : SmallEtale B S hS X.obj) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

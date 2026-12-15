@@ -68,15 +68,17 @@ pointwise, with no comparison lemma between the two quantifiers.
 * [Stacks Project, Tag 05W0](https://stacks.math.columbia.edu/tag/05W0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 04YW, the quasi-DM condition, with the representability of the diagonal carried as
 a conjunct.** A 1-morphism of algebraic stacks over `S` is *quasi-DM* when its relative diagonal
@@ -102,9 +104,9 @@ abbrev IsQuasiDMWithRepresentableDiagonal {𝒳 𝒴 : Stack.AlgebraicStacks.{u,
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p T.val.p y
-          (CatFiberedInGroupoids.homFunctor Δ))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p T.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor Δ))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       Space.IsLocallyQuasiFinite B S hS
         (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)).hom
@@ -137,3 +139,4 @@ theorem isQuasiDMWithRepresentableDiagonal_of_isDM
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

@@ -27,7 +27,7 @@ lie.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open Stacks.Chow AlgebraicGeometry.TorFormula
+open Stacks.Chow _root_.Stacks.AlgebraicGeometry.TorFormula
 
 universe u
 
@@ -39,14 +39,14 @@ of `C · X̄` is `∑_{e ∈ S} b(e) [E_{e,0}]_s` for points `e` of `Y × ℙ¹`
 closures `E_e` are contained in neither `Y × 0` nor, by their position, outside `C'`: the zero
 fibre of `E_e` lies over `C` and its infinity fibre over `C'_∞`. -/
 theorem exists_zeroFiber_presentation (k : Type u) [Field k] [IsAlgClosed k] {P : Scheme.{u}}
-    (sP : P ⟶ Spec (.of k)) [IsVariety k sP] [IsLocallyNoetherian P] (hP : IsRegular P) {N : ℕ}
+    (sP : P ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k sP] [IsLocallyNoetherian P] (hP : AlgebraicGeometry.IsRegular P) {N : ℕ}
     (hPd : topologicalKrullDim P = (N : WithBot ℕ∞)) {Xb : Scheme.{u}} (iX : Xb ⟶ P)
-    [IsClosedImmersion iX] [IsVariety k (iX ≫ sP)] {n s : ℕ}
+    [IsClosedImmersion iX] [AlgebraicGeometry.IsVariety k (iX ≫ sP)] {n s : ℕ}
     (hn : topologicalKrullDim Xb = (n : WithBot ℕ∞))
-    {Y : Scheme.{u}} (j₀ : Y ⟶ Xb) [IsOpenImmersion j₀] (p : Y ⟶ Spec (.of k)) [IsVariety k p]
-    (hp : j₀ ≫ iX ≫ sP = p) (hY : IsRegular Y)
+    {Y : Scheme.{u}} (j₀ : Y ⟶ Xb) [IsOpenImmersion j₀] (p : Y ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k p]
+    (hp : j₀ ≫ iX ≫ sP = p) (hY : AlgebraicGeometry.IsRegular Y)
     (C : IrreducibleCloseds P)
-    (hCprop : AlgebraicCycle.IntersectProperly
+    (hCprop : AlgebraicGeometry.AlgebraicCycle.IntersectProperly
       (Function.locallyFinsuppWithin.single C.isIrreducible.genericPoint (1 : ℤ))
       (Function.locallyFinsuppWithin.single (iX.base (genericPoint Xb)) (1 : ℤ)))
     (hrdC : relativeDimension (fieldChowSituation k).dimensionFunction sP
@@ -93,12 +93,12 @@ theorem exists_zeroFiber_presentation (k : Type u) [Field k] [IsAlgClosed k] {P 
   have hyU : ∀ y : Y, U.ι.base (ι.base y) = iX.base (j₀.base y) := fun y ↦ by
     rw [← Scheme.Hom.comp_apply, hι, Scheme.Hom.comp_apply]
   have : Nonempty U.toScheme := ⟨ι.base y₀⟩
-  have : IsVariety k (U.ι ≫ sP) := isVariety_opens_ι k sP U
-  have hUreg : IsRegular U.toScheme := hP.restrict U
+  have : AlgebraicGeometry.IsVariety k (U.ι ≫ sP) := isVariety_opens_ι k sP U
+  have hUreg : AlgebraicGeometry.IsRegular U.toScheme := hP.restrict U
   have hdU : topologicalKrullDim U.toScheme = (N : WithBot ℕ∞) := by
     rw [← hPd]; exact topologicalKrullDim_opens k sP U
   have hdY : topologicalKrullDim Y = (n : WithBot ℕ∞) := by
-    have h := ProjectiveSpaceOfModule.topologicalKrullDim_closure_image_of_isOpenImmersion k
+    have h := AlgebraicGeometry.ProjectiveSpaceOfModule.topologicalKrullDim_closure_image_of_isOpenImmersion k
       (iX ≫ sP) j₀ isClosed_univ (IrreducibleSpace.isIrreducible_univ Y)
     have hdense : closure (j₀.base '' (Set.univ : Set Y)) = Set.univ := by
       rw [Set.image_univ]
@@ -132,7 +132,7 @@ theorem exists_zeroFiber_presentation (k : Type u) [Field k] [IsAlgClosed k] {P 
     exact mem_of_isOpen_of_mem_closure (familyBaseChange sP U.ι).isOpenEmbedding.isOpen_range
       (by rw [Cfam.isIrreducible.closure_genericPoint Cfam.isClosed', hzsupp]
           exact (C.isIrreducible.isGenericPoint_genericPoint C.isClosed').mem) hmem
-  have : IsIntegral (integralComponentAt g').subscheme := isIntegral_integralComponentAt g'
+  have : AlgebraicGeometry.IsIntegral (integralComponentAt g').subscheme := isIntegral_integralComponentAt g'
   have hC''comap : (integralComponentAt Cfam.isIrreducible.genericPoint).comap
       (familyBaseChange sP U.ι) = integralComponentAt g' := by
     rw [← hg']; exact comap_integralComponentAt_of_isOpenImmersion _ g'
@@ -164,12 +164,12 @@ theorem exists_zeroFiber_presentation (k : Type u) [Field k] [IsAlgClosed k] {P 
       topologicalKrullDim_closure_singleton_eq k
         (pullback.fst sP (relativeProjectiveLine (Spec (.of k)) ↘ Spec (.of k)) ≫ sP),
       hrdfam, hc, hc1]
-  have hclosure_dim : ∀ {A B : Scheme.{u}} [IsIntegral A] (f : A ⟶ B) [IsClosedImmersion f]
+  have hclosure_dim : ∀ {A B : Scheme.{u}} [AlgebraicGeometry.IsIntegral A] (f : A ⟶ B) [IsClosedImmersion f]
       {d : WithBot ℕ∞}, topologicalKrullDim A = d →
       topologicalKrullDim (closure ({f.base (genericPoint A)} : Set B)) = d := by
     intro A B _ f _ d hd
     rw [← range_eq_closure_singleton f, ← Set.image_univ,
-      topologicalKrullDim_image_eq_of_isEmbedding f.isClosedEmbedding.isEmbedding,
+      AlgebraicGeometry.topologicalKrullDim_image_eq_of_isEmbedding f.isClosedEmbedding.isEmbedding,
       topologicalKrullDim_univ, hd]
   have hdimw := hclosure_dim ι hdY
   have hC' : topologicalKrullDim ((integralComponentAt g').support :
@@ -195,7 +195,7 @@ theorem exists_zeroFiber_presentation (k : Type u) [Field k] [IsAlgClosed k] {P 
     rwa [intersectProperly_closure_iff hPd
       (by rw [C.isIrreducible.closure_genericPoint C.isClosed']; exact hdimC) hXd,
       C.isIrreducible.closure_genericPoint C.isClosed', ← range_eq_closure_singleton iX] at h
-  have h3 : AlgebraicCycle.IntersectProperly
+  have h3 : AlgebraicGeometry.AlgebraicCycle.IntersectProperly
       (cycleAssociatedToClosedSubscheme (fieldChowSituation k) (U.ι ≫ sP)
         (zeroFiber (U.ι ≫ sP) (integralComponentAt g')).subschemeι (c : ℤ)).val
       (Function.locallyFinsuppWithin.single (ι.base (genericPoint Y)) (1 : ℤ)) := by
@@ -203,7 +203,7 @@ theorem exists_zeroFiber_presentation (k : Type u) [Field k] [IsAlgClosed k] {P 
     refine intersectProperly_single_single_of_closure ((intersectProperly_closure_iff hdU hdimc'
       hdimw).mpr ?_)
     refine le_trans (add_le_add_left ?_ _) hCX
-    rw [← topologicalKrullDim_image_eq_of_isEmbedding U.ι.isOpenEmbedding.isEmbedding]
+    rw [← AlgebraicGeometry.topologicalKrullDim_image_eq_of_isEmbedding U.ι.isOpenEmbedding.isEmbedding]
     refine topologicalKrullDim_le_of_subset ?_
     rintro _ ⟨u, ⟨hu1, hu2⟩, rfl⟩
     refine ⟨?_, ?_⟩
@@ -235,7 +235,7 @@ theorem exists_zeroFiber_presentation (k : Type u) [Field k] [IsAlgClosed k] {P 
         topologicalKrullDim ↥((Cfam : Set (projectiveLineProduct sP)) ∩
           (pullback.fst sP (relativeProjectiveLine (Spec (.of k)) ↘ Spec (.of k))).base ⁻¹'
             Set.range (j₀ ≫ iX).base) := by
-      rw [← topologicalKrullDim_image_eq_of_isEmbedding
+      rw [← AlgebraicGeometry.topologicalKrullDim_image_eq_of_isEmbedding
         (familyBaseChange sP U.ι).isOpenEmbedding.isEmbedding]
       refine topologicalKrullDim_le_of_subset ?_
       rintro _ ⟨w, ⟨hw1, ⟨v, rfl⟩⟩, rfl⟩
@@ -249,7 +249,7 @@ theorem exists_zeroFiber_presentation (k : Type u) [Field k] [IsAlgClosed k] {P 
         (relativeProjectiveLine (Spec (.of k)) ↘ Spec (.of k))).base ⁻¹'
           Set.range (j₀ ≫ iX).base) ≤
         topologicalKrullDim ↥(Set.range (familyBaseChange (U.ι ≫ sP) ι).base) := by
-      rw [← topologicalKrullDim_image_eq_of_isEmbedding
+      rw [← AlgebraicGeometry.topologicalKrullDim_image_eq_of_isEmbedding
         (familyBaseChange sP U.ι).isOpenEmbedding.isEmbedding]
       refine topologicalKrullDim_le_of_subset ?_
       intro q hq
@@ -275,17 +275,17 @@ theorem exists_zeroFiber_presentation (k : Type u) [Field k] [IsAlgClosed k] {P 
     intersectionProduct_zeroFibre_eq_properPushforward_zeroSection k (U.ι ≫ sP) ι hY hUreg n N c
       hdY hdU (integralComponentAt g') hC' h1 h2 h3
   obtain ⟨hβprop, hαeq⟩ := hall α' β' hα' hβ'
-  have : IsLocallyNoetherian U.toScheme := isLocallyNoetherian_of_isRegular hUreg
+  have : IsLocallyNoetherian U.toScheme := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hUreg
   have hQ := isRegular_projectiveLineProduct (ι ≫ U.ι ≫ sP) hY
   have : IsLocallyNoetherian (projectiveLineProduct (ι ≫ U.ι ≫ sP)) :=
-    isLocallyNoetherian_of_isRegular hQ
+    AlgebraicGeometry.isLocallyNoetherian_of_isRegular hQ
   have hQU := isRegular_projectiveLineProduct (U.ι ≫ sP) hUreg
   have : IsLocallyNoetherian (projectiveLineProduct (U.ι ≫ sP)) :=
-    isLocallyNoetherian_of_isRegular hQU
+    AlgebraicGeometry.isLocallyNoetherian_of_isRegular hQU
   have h₀ := not_range_subset_zeroSection_of_intersectProperly k (ι ≫ U.ι ≫ sP) hdY _ β' hβprop
-  have : IsVariety k
+  have : AlgebraicGeometry.IsVariety k
       ((ι ≫ U.ι ≫ sP) ≫ eqToHom (rfl : (fieldChowSituation k).S = Spec (.of k))) := by
-    simpa using ‹IsVariety k (ι ≫ U.ι ≫ sP)›
+    simpa using ‹AlgebraicGeometry.IsVariety k (ι ≫ U.ι ≫ sP)›
   have hmemA := torFormulaCycleIntersectionProduct_zeroSection_mem_cyclesOfDimension
     (fieldChowSituation k) (ι ≫ U.ι ≫ sP) k rfl hQ ((c : ℤ) + n - N) β' (fun x hx ↦ h₀ x hx)
   obtain ⟨S, hS, hSne⟩ := exists_properPushforward_product_zeroSection_eq_sum k (ι ≫ U.ι ≫ sP) hQ

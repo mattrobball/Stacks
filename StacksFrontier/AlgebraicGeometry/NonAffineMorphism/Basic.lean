@@ -55,6 +55,7 @@ here states Tag 09ZM or its negation, and the system realising the refutation is
 * [Stacks Project, Tag 09ZM](https://stacks.math.columbia.edu/tag/09ZM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace
@@ -62,27 +63,28 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 01JD.** In dimension greater than one, a chart inclusion of affine
 space with doubled origin is not an affine morphism, even though its source is an affine scheme:
 the preimage of the other chart is the punctured affine space, which is not affine. -/
 theorem not_isAffineHom_chartInclusion (k : Type u) [Field k] (n : ℕ) (hn : 1 < n) :
-    ¬ IsAffineHom (chartInclusion k n 0) := by
+    ¬ AlgebraicGeometry.IsAffineHom (chartInclusion k n 0) := by
   intro h
   refine not_isAffineOpen_chartIntersection k n hn ?_
-  have hV : IsAffineOpen (chartInclusion k n 1).opensRange := isAffineOpen_opensRange _
-  have hpre : IsAffineOpen (chartInclusion k n 0 ⁻¹ᵁ (chartInclusion k n 1).opensRange) :=
-    IsAffineHom.isAffine_preimage _ hV
+  have hV : AlgebraicGeometry.IsAffineOpen (chartInclusion k n 1).opensRange := AlgebraicGeometry.isAffineOpen_opensRange _
+  have hpre : AlgebraicGeometry.IsAffineOpen (chartInclusion k n 0 ⁻¹ᵁ (chartInclusion k n 1).opensRange) :=
+    AlgebraicGeometry.IsAffineHom.isAffine_preimage _ hV
   have himage : chartInclusion k n 0 ''ᵁ
       (chartInclusion k n 0 ⁻¹ᵁ (chartInclusion k n 1).opensRange) =
       (chartInclusion k n 0).opensRange ⊓ (chartInclusion k n 1).opensRange :=
     (chartInclusion k n 0).image_preimage_eq_opensRange_inf _
   have e := (chartInclusion k n 0).isoImage
     (chartInclusion k n 0 ⁻¹ᵁ (chartInclusion k n 1).opensRange)
-  have hIm : IsAffine
+  have hIm : AlgebraicGeometry.IsAffine
       (chartInclusion k n 0 ''ᵁ
         (chartInclusion k n 0 ⁻¹ᵁ (chartInclusion k n 1).opensRange)).toScheme :=
-    (IsAffine.iff_of_isIso e.hom).mp hpre
+    (AlgebraicGeometry.IsAffine.iff_of_isIso e.hom).mp hpre
   exact himage ▸ hIm
 
 /-- The two chart inclusions cover affine space with doubled origin. -/
@@ -99,22 +101,22 @@ instance compactSpace_affineSpaceWithDoubledZero (k : Type u) [Field k] (n : ℕ
   rw [← isCompact_univ_iff, ← Opens.coe_top, ← iSup_opensRange_chartInclusion k n]
   rw [Opens.coe_iSup]
   refine isCompact_iUnion fun i ↦ ?_
-  exact (isAffineOpen_opensRange (chartInclusion k n i)).isCompact
+  exact (AlgebraicGeometry.isAffineOpen_opensRange (chartInclusion k n i)).isCompact
 
 /-- Affine space with doubled origin is quasi-separated: it has a cover by two affine charts,
 and each pairwise intersection of charts is the image of a subset of a Noetherian space, in which
 every subset is quasi-compact. -/
 instance quasiSeparatedSpace_affineSpaceWithDoubledZero (k : Type u) [Field k] (n : ℕ) :
     QuasiSeparatedSpace (affineSpaceWithDoubledZero k n) := by
-  refine Scheme.quasiSeparatedSpace_of_isOpenCover
+  refine AlgebraicGeometry.Scheme.quasiSeparatedSpace_of_isOpenCover
     (fun i : Fin 2 ↦ (chartInclusion k n i).opensRange)
     (IsOpenCover.mk (iSup_opensRange_chartInclusion k n))
-    (fun i ↦ isAffineOpen_opensRange _) fun i j ↦ ?_
+    (fun i ↦ AlgebraicGeometry.isAffineOpen_opensRange _) fun i j ↦ ?_
   rw [← TopologicalSpace.Opens.coe_inf,
     ← (chartInclusion k n i).image_preimage_eq_opensRange_inf
-      ((chartInclusion k n j).opensRange), Scheme.Hom.coe_image]
+      ((chartInclusion k n j).opensRange), AlgebraicGeometry.Scheme.Hom.coe_image]
   have hnoeth : TopologicalSpace.NoetherianSpace
-      (Spec (.of (MvPolynomial (Fin n) k))) :=
+      (AlgebraicGeometry.Spec (.of (MvPolynomial (Fin n) k))) :=
     inferInstanceAs
       (TopologicalSpace.NoetherianSpace (PrimeSpectrum (MvPolynomial (Fin n) k)))
   exact (hnoeth.isCompact _).image (chartInclusion k n i).continuous
@@ -122,3 +124,4 @@ instance quasiSeparatedSpace_affineSpaceWithDoubledZero (k : Type u) [Field k] (
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -23,9 +23,10 @@ sheaf) factors uniquely through the stable images: `αₙ` composed with the epi
   successive transitions are epimorphisms are epimorphisms.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 namespace CategoryTheory.LAdicTower
 
@@ -93,3 +94,4 @@ theorem LESData.liftStableImage_ι : D.liftStableImage hP α ≫ D.stableImageι
 end CategoryTheory.LAdicTower
 
 end
+end Stacks

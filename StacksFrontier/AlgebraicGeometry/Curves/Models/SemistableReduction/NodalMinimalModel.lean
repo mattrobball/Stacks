@@ -60,72 +60,72 @@ each intermediate model is the unique factorization through the contraction, so 
 public theorem ExceptionalContractionSequence.isAtWorstNodalOfRelativeDimensionOne
     {C : Scheme.{u}} {c : C ⟶ Spec (.of K)} {X Y : Scheme.{u}} {p : X ⟶ Spec (.of R)}
     {q : Y ⟶ Spec (.of R)} {g : X ⟶ Y} (hs : ExceptionalContractionSequence c p q g)
-    (hp : IsAtWorstNodalOfRelativeDimensionOne p) :
-    IsAtWorstNodalOfRelativeDimensionOne q := by
+    (hp : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne p) :
+    AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne q := by
   induction hs with
   | refl p => exact hp
   | step b D k eE hE hb hbp e' hmod hproper hreg rest ih =>
     apply ih
     obtain ⟨f', hf', hn⟩ :=
-      isAtWorstNodalOfRelativeDimensionOne_of_isContractionOfExceptionalCurve D k eE hE b hb _ hp
-    obtain ⟨_, -, huniq⟩ := exists_factor_of_contraction D k eE b hb (A := R) _
+      AlgebraicGeometry.isAtWorstNodalOfRelativeDimensionOne_of_isContractionOfExceptionalCurve D k eE hE b hb _ hp
+    obtain ⟨_, -, huniq⟩ := AlgebraicGeometry.exists_factor_of_contraction D k eE b hb (A := R) _
     rw [← (huniq _ hf').trans (huniq _ hbp).symm]
     exact hn
 
 /-- **[Stacks, Tag 0CDG], (1) ⇒ (2).** A curve with a proper model which is at-worst-nodal of
 relative dimension one has a minimal model which is at-worst-nodal of relative dimension one. -/
 public theorem exists_isMinimalModel_isAtWorstNodal_of_hasSemistableReduction {C : Scheme.{u}}
-    (c : C ⟶ Spec (.of K)) [IsCurve K c] [Smooth c] (hc : IsProjective c)
+    (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c] [Smooth c] (hc : AlgebraicGeometry.IsProjective c)
     [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)]
     (h : HasSemistableReduction R c hc) :
     ∃ (X : Scheme.{u}) (p : X ⟶ Spec (.of R))
-      (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
-      IsMinimalModel c p e ∧ IsAtWorstNodalOfRelativeDimensionOne p := by
+      (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
+      IsMinimalModel c p e ∧ AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne p := by
   obtain ⟨X, p, e, hmod, hprop, hreg, hnod⟩ :=
     exists_isModel_isProper_isRegular_isAtWorstNodal c hc h
   have := hprop
   obtain ⟨X₀, p₀, e₀, g, hseq, hmin⟩ := exists_exceptionalContractionSequence_isMinimalModel c
-    ((isProjective_iff_isProjectiveMorphism_of_isAffine c).mp hc) inferInstance p e hmod hreg
+    ((AlgebraicGeometry.isProjective_iff_isProjectiveMorphism_of_isAffine c).mp hc) inferInstance p e hmod hreg
   exact ⟨X₀, p₀, e₀, hmin, hseq.isAtWorstNodalOfRelativeDimensionOne hnod⟩
 
 omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
 /-- **[Stacks, Tag 0CDG], (2) ⇒ (1).** A minimal model is a proper model. -/
 public theorem hasSemistableReduction_of_isMinimalModel_of_isAtWorstNodal {C X : Scheme.{u}}
-    (c : C ⟶ Spec (.of K)) [IsCurve K c] [Smooth c] (hc : IsProjective c)
+    (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c] [Smooth c] (hc : AlgebraicGeometry.IsProjective c)
     [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)] (p : X ⟶ Spec (.of R))
-    (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
-    (hmin : IsMinimalModel c p e) (hnod : IsAtWorstNodalOfRelativeDimensionOne p) :
+    (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+    (hmin : IsMinimalModel c p e) (hnod : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne p) :
     HasSemistableReduction R c hc :=
   ⟨X, p, e, hmin.isModel, hmin.isProper, hnod⟩
 
 /-- **[Stacks, Tag 0CDG], (3) ⇒ (2).** If every minimal model is at-worst-nodal of relative
 dimension one, there is one, a minimal model existing by [Stacks, Tag 0C2W]. -/
 public theorem exists_isMinimalModel_isAtWorstNodal_of_forall {C : Scheme.{u}}
-    (c : C ⟶ Spec (.of K)) [IsCurve K c] [Smooth c] (hc : IsProjective c)
+    (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c] [Smooth c] (hc : AlgebraicGeometry.IsProjective c)
     [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)]
     (h : ∀ (X : Scheme.{u}) (p : X ⟶ Spec (.of R))
-      (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
-      IsMinimalModel c p e → IsAtWorstNodalOfRelativeDimensionOne p) :
+      (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
+      IsMinimalModel c p e → AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne p) :
     ∃ (X : Scheme.{u}) (p : X ⟶ Spec (.of R))
-      (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
-      IsMinimalModel c p e ∧ IsAtWorstNodalOfRelativeDimensionOne p := by
+      (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
+      IsMinimalModel c p e ∧ AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne p := by
   obtain ⟨X, p, e, hmin⟩ := exists_isMinimalModel (R := R) c
-    ((isProjective_iff_isProjectiveMorphism_of_isAffine c).mp hc) inferInstance
+    ((AlgebraicGeometry.isProjective_iff_isProjectiveMorphism_of_isAffine c).mp hc) inferInstance
   exact ⟨X, p, e, hmin, h X p e hmin⟩
 
 /-- **Two minimal models of a curve of positive genus are isomorphic over `R`**
 ([Stacks, Tag 0C6B]), so a property of the structure morphism preserved by composing with
 isomorphisms passes from one to the other. -/
 public theorem exists_iso_comp_eq_of_isMinimalModel_of_pos_genus {C X Y : Scheme.{u}}
-    (c : C ⟶ Spec (.of K)) [IsCurve K c] [Smooth c] (hc : IsProjective c)
-    [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)] (hg : 0 < genus c)
+    (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c] [Smooth c] (hc : AlgebraicGeometry.IsProjective c)
+    [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)] (hg : 0 < AlgebraicGeometry.genus c)
     (p : X ⟶ Spec (.of R)) (q : Y ⟶ Spec (.of R))
-    (eX : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
-    (eY : C ≅ pullback q (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+    (eX : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+    (eY : C ≅ Limits.pullback q (Spec.map (CommRingCat.ofHom (algebraMap R K))))
     (hX : IsMinimalModel c p eX) (hY : IsMinimalModel c q eY) :
     ∃ φ : Y ≅ X, φ.hom ≫ p = q := by
   obtain ⟨φ, ⟨hφ, -⟩, -⟩ := (exists_isMinimalModel_and_existsUnique_iso c
-    ((isProjective_iff_isProjectiveMorphism_of_isAffine c).mp hc) inferInstance hg).2
+    ((AlgebraicGeometry.isProjective_iff_isProjectiveMorphism_of_isAffine c).mp hc) inferInstance hg).2
       p q eX eY hX hY
   exact ⟨φ.symm, by rw [Iso.symm_hom, ← hφ, Iso.inv_hom_id_assoc]⟩
 

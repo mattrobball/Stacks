@@ -110,7 +110,7 @@ is a fragment. 01YE, 01YF, 01YG and 01YH are not proved here.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits SheafOfModules TopologicalSpace
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits SheafOfModules _root_.Stacks.AlgebraicGeometry.SheafOfModules TopologicalSpace
 open Opposite
 open Stacks.AlgebraicGeometry.CoherentDevissage
 open Stacks.AlgebraicGeometry.DevissageBounded
@@ -130,7 +130,7 @@ variable {X : Scheme.{u}}
 theorem idealPowFamily_zero (I : X.IdealSheafData) (F : X.Modules) (U : X.affineOpens) :
     IdealPowerSmul.idealPowFamily I 0 F U = ⊤ := by
   rw [show IdealPowerSmul.idealPowFamily I 0 F U =
-    I.ideal U ^ 0 • (⊤ : Submodule Γ(X, U.val) Γ(F, U.val)) from rfl, pow_zero, Ideal.one_eq_top,
+    I.ideal U ^ 0 • (⊤ : _root_.Submodule Γ(X, U.val) Γ(F, U.val)) from rfl, pow_zero, Ideal.one_eq_top,
     Submodule.top_smul]
 
 /-- Every section lies locally in the family defining `I ^ 0 • F`. -/
@@ -188,13 +188,13 @@ theorem idealPowSmul_antitone (I : X.IdealSheafData) (F : X.Modules) [F.IsQuasic
 /-- The inclusion between two comparable submodules of a sheaf of modules is a monomorphism,
 since composing it with the inclusion of the larger one gives the inclusion of the smaller. -/
 theorem mono_homOfLE {M : X.Modules} {N₁ N₂ : M.Submodule} (hle : N₁ ≤ N₂) :
-    Mono (SheafOfModules.Submodule.homOfLE hle) :=
+    Mono (Root.SheafOfModules.Submodule.homOfLE hle) :=
   mono_of_mono_fac (SheafOfModules.Submodule.homOfLE_ι hle)
 
 /-- One step `I ^ (n + 1) • F ⟶ I ^ n • F` of the ideal-adic filtration. -/
 def idealPowStep (I : X.IdealSheafData) (F : X.Modules) [F.IsQuasicoherent] (n : ℕ) :
     IdealPowerSmul.idealPowSmulModule I (n + 1) F ⟶ IdealPowerSmul.idealPowSmulModule I n F :=
-  SheafOfModules.Submodule.homOfLE (idealPowSmul_antitone I F (Nat.le_succ n))
+  Root.SheafOfModules.Submodule.homOfLE (idealPowSmul_antitone I F (Nat.le_succ n))
 
 /-- The step map followed by the inclusion of `I ^ n • F` into `F` is the inclusion of
 `I ^ (n + 1) • F` into `F`. -/
@@ -212,13 +212,13 @@ instance mono_idealPowStep (I : X.IdealSheafData) (F : X.Modules) [F.IsQuasicohe
 
 /-- The cokernel of a step of the ideal-adic filtration is coherent and quasi-coherent. -/
 private theorem isCoherent_and_isQuasicoherent_cokernel_idealPowStep [IsLocallyNoetherian X]
-    (I : X.IdealSheafData) (F : X.Modules) [F.IsQuasicoherent] [F.IsCoherent] (n : ℕ) :
-    (cokernel (idealPowStep I F n)).IsCoherent ∧
+    (I : X.IdealSheafData) (F : X.Modules) [F.IsQuasicoherent] [(Root.SheafOfModules.IsCoherent F)] (n : ℕ) :
+    (Root.SheafOfModules.IsCoherent (cokernel (idealPowStep I F n))) ∧
       (cokernel (idealPowStep I F n)).IsQuasicoherent :=
-  have : (cokernel (idealPowStep I F n)).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (cokernel (idealPowStep I F n))) :=
     isCoherent_cokernel' _ (IdealPowerSmul.isCoherent_idealPowSmul I (n + 1) F)
       (IdealPowerSmul.isCoherent_idealPowSmul I n F)
-  ⟨this, isQuasicoherent_of_isCoherent _⟩
+  ⟨this, @isQuasicoherent_of_isCoherent _ _ _ (cokernel (idealPowStep I F n) : X.Modules) this⟩
 
 /-- **The successive quotient of the ideal-adic filtration is killed by the ideal, over a locally
 Noetherian scheme.** On an affine open the sections of the quotient are a quotient of the sections
@@ -228,8 +228,8 @@ of `Γ(-, U)` on quasi-coherent modules over an affine open — and `I(U)` carri
 out. -/
 theorem smul_top_cokernel_idealPowStep_of_isLocallyNoetherian [IsLocallyNoetherian X]
     (I : X.IdealSheafData) (F : X.Modules)
-    [F.IsQuasicoherent] [F.IsCoherent] (n : ℕ) (U : X.affineOpens) :
-    I.ideal U • (⊤ : Submodule Γ(X, U.val) Γ(cokernel (idealPowStep I F n), U.val)) = ⊥ := by
+    [F.IsQuasicoherent] [(Root.SheafOfModules.IsCoherent F)] (n : ℕ) (U : X.affineOpens) :
+    I.ideal U • (⊤ : _root_.Submodule Γ(X, U.val) Γ(cokernel (idealPowStep I F n), U.val)) = ⊥ := by
   have hAq : (IdealPowerSmul.idealPowSmulModule I n F).IsQuasicoherent :=
     IdealPowerSmul.isQuasicoherent_idealPowSmul I n F
   obtain ⟨hCc, hCq⟩ := isCoherent_and_isQuasicoherent_cokernel_idealPowStep I F n
@@ -248,10 +248,10 @@ theorem smul_top_cokernel_idealPowStep_of_isLocallyNoetherian [IsLocallyNoetheri
   have hsloc : IsLocallyIn F (IdealPowerSmul.idealPowFamily I n F) s := by
     rw [← hs]
     exact isLocallyIn_valSection F _ (IdealPowerSmul.isCompatible_idealPowFamily I n F) a
-  have hsmem : s ∈ I.ideal U ^ n • (⊤ : Submodule Γ(X, U.val) Γ(F, U.val)) :=
+  have hsmem : s ∈ I.ideal U ^ n • (⊤ : _root_.Submodule Γ(X, U.val) Γ(F, U.val)) :=
     (isLocallyIn_iff_mem F _ (IdealPowerSmul.isCompatible_idealPowFamily I n F) U s).mp hsloc
   have hrsmem : r • s ∈ IdealPowerSmul.idealPowFamily I (n + 1) F U := by
-    change r • s ∈ I.ideal U ^ (n + 1) • (⊤ : Submodule Γ(X, U.val) Γ(F, U.val))
+    change r • s ∈ I.ideal U ^ (n + 1) • (⊤ : _root_.Submodule Γ(X, U.val) Γ(F, U.val))
     rw [pow_succ', Submodule.mul_smul]
     exact Submodule.smul_mem_smul hr hsmem
   have hrsloc : IsLocallyIn F (IdealPowerSmul.idealPowFamily I (n + 1) F) (r • s) :=
@@ -292,9 +292,9 @@ open the sections of the quotient are a quotient of the sections of `I ^ n • F
 `Stacks.SectionEpiAffine.surjective_app_of_isAffineOpen` — the right-exactness of `Γ(-, U)` on
 quasi-coherent modules over an affine open — and `I(U)` carries `I(U) ^ n • Γ(F, U)` into
 `I(U) ^ (n + 1) • Γ(F, U)`, which is exactly the submodule being divided out. -/
-theorem smul_top_cokernel_idealPowStep [IsNoetherian X] (I : X.IdealSheafData) (F : X.Modules)
-    [F.IsQuasicoherent] [F.IsCoherent] (n : ℕ) (U : X.affineOpens) :
-    I.ideal U • (⊤ : Submodule Γ(X, U.val) Γ(cokernel (idealPowStep I F n), U.val)) = ⊥ :=
+theorem smul_top_cokernel_idealPowStep [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData) (F : X.Modules)
+    [F.IsQuasicoherent] [(Root.SheafOfModules.IsCoherent F)] (n : ℕ) (U : X.affineOpens) :
+    I.ideal U • (⊤ : _root_.Submodule Γ(X, U.val) Γ(cokernel (idealPowStep I F n), U.val)) = ⊥ :=
   smul_top_cokernel_idealPowStep_of_isLocallyNoetherian I F n U
 
 /-! ### Step 4 as a hypothesis, and the reduction to it -/
@@ -306,7 +306,7 @@ theorem isIdealPushforward_or_supp_ssubset_of_iso' {S : Set X} {M N : X.Modules}
     IsIdealPushforward N ∨ SheafOfModules.supp N ⊂ S := by
   rcases h with h | h
   · exact Or.inl (isIdealPushforward_of_iso e h)
-  · exact Or.inr (by rwa [← supp_eq_of_iso e])
+  · exact Or.inr (by rwa [← SheafOfModules.supp_eq_of_iso e])
 
 /-- The confined quotient class of [Stacks, Tag 01YH] is invariant under isomorphism. -/
 theorem isIdealPushforwardIn_of_iso {W : Set X} {M N : X.Modules} (e : M ≅ N)
@@ -321,7 +321,7 @@ theorem isIdealPushforwardIn_or_supp_ssubset_of_iso {W S : Set X} {M N : X.Modul
     ConfinedDevissage.IsIdealPushforwardIn W N ∨ SheafOfModules.supp N ⊂ S := by
   rcases h with h | h
   · exact Or.inl (isIdealPushforwardIn_of_iso e h)
-  · exact Or.inr (by rwa [← supp_eq_of_iso e])
+  · exact Or.inr (by rwa [← SheafOfModules.supp_eq_of_iso e])
 
 /-- **The ideal-adic filtration, spliced.** Every term of the filtration
 `0 = J ^ n • F ⊆ … ⊆ J ^ 1 • F ⊆ J ^ 0 • F` carries a dévissage filtration with quotients in `Q`,
@@ -331,12 +331,12 @@ by downward induction: the bottom term is zero, and each step splices the filtra
 
 Neither the irreducibility of `Z` nor any property of `Q` beyond invariance under isomorphism is
 used; both enter only through `hkilled`. -/
-theorem hasDevissageWith_idealPowSmul [IsNoetherian X] (Z : Closeds X) (Q : X.Modules → Prop)
+theorem hasDevissageWith_idealPowSmul [AlgebraicGeometry.IsNoetherian X] (Z : Closeds X) (Q : X.Modules → Prop)
     (hQ : ∀ {M N : X.Modules}, (M ≅ N) → Q M → Q N)
-    (hkilled : ∀ M : X.Modules, M.IsQuasicoherent → M.IsCoherent →
+    (hkilled : ∀ M : X.Modules, M.IsQuasicoherent → (Root.SheafOfModules.IsCoherent M) →
       (∀ U : X.affineOpens, (IdealPowerSmul.closedIdeal Z).ideal U •
-        (⊤ : Submodule Γ(X, U.val) Γ(M, U.val)) = ⊥) → HasDevissageWith Q M)
-    (F : X.Modules) [F.IsQuasicoherent] [F.IsCoherent] (n : ℕ)
+        (⊤ : _root_.Submodule Γ(X, U.val) Γ(M, U.val)) = ⊥) → HasDevissageWith Q M)
+    (F : X.Modules) [F.IsQuasicoherent] [(Root.SheafOfModules.IsCoherent F)] (n : ℕ)
     (hn : IsZero (IdealPowerSmul.idealPowSmul (IdealPowerSmul.closedIdeal Z) n F).toSheafOfModules)
       :
     ∀ j : ℕ, HasDevissageWith Q
@@ -357,7 +357,7 @@ theorem hasDevissageWith_idealPowSmul [IsNoetherian X] (Z : Closeds X) (Q : X.Mo
       obtain ⟨hCc, hCq⟩ :=
         isCoherent_and_isQuasicoherent_cokernel_idealPowStep (IdealPowerSmul.closedIdeal Z) F m
       have hAc :
-        (IdealPowerSmul.idealPowSmulModule (IdealPowerSmul.closedIdeal Z) m F).IsCoherent :=
+        (Root.SheafOfModules.IsCoherent (IdealPowerSmul.idealPowSmulModule (IdealPowerSmul.closedIdeal Z) m F)) :=
         IdealPowerSmul.isCoherent_idealPowSmul _ m F
       have hmono : Mono (idealPowStep (IdealPowerSmul.closedIdeal Z) F m) :=
         mono_idealPowStep (IdealPowerSmul.closedIdeal Z) F m
@@ -374,12 +374,12 @@ The filtration is the ideal-adic one; it is finite by [Stacks, Tag 01Y9]
 (`exists_isZero_idealPowSmul`), its graded pieces are annihilated by that ideal
 (`smul_top_cokernel_idealPowStep`), and `J ^ 0 • F` is `F`
 (`isIso_idealPowSmulHom_zero`). -/
-theorem hasDevissageWith_of_killed [IsNoetherian X] (Z : Closeds X) (Q : X.Modules → Prop)
+theorem hasDevissageWith_of_killed [AlgebraicGeometry.IsNoetherian X] (Z : Closeds X) (Q : X.Modules → Prop)
     (hQ : ∀ {M N : X.Modules}, (M ≅ N) → Q M → Q N)
-    (hkilled : ∀ M : X.Modules, M.IsQuasicoherent → M.IsCoherent →
+    (hkilled : ∀ M : X.Modules, M.IsQuasicoherent → (Root.SheafOfModules.IsCoherent M) →
       (∀ U : X.affineOpens, (IdealPowerSmul.closedIdeal Z).ideal U •
-        (⊤ : Submodule Γ(X, U.val) Γ(M, U.val)) = ⊥) → HasDevissageWith Q M)
-    (F : X.Modules) [F.IsQuasicoherent] [F.IsCoherent]
+        (⊤ : _root_.Submodule Γ(X, U.val) Γ(M, U.val)) = ⊥) → HasDevissageWith Q M)
+    (F : X.Modules) [F.IsQuasicoherent] [(Root.SheafOfModules.IsCoherent F)]
     (hsupp : SheafOfModules.supp F ⊆ (Z : Set X)) : HasDevissageWith Q F := by
   obtain ⟨n, hn⟩ := exists_isZero_idealPowSmul F Z hsupp
   have key := hasDevissageWith_idealPowSmul Z Q hQ hkilled F n hn n
@@ -402,9 +402,9 @@ so leaves a cokernel supported strictly inside `Z` — together with the filtrat
 `i_*(I ^ {⊕ r})` by its `r` factors. -/
 def HasKilledIdealDevissage (X : Scheme.{u}) : Prop :=
   ∀ Z : Closeds X, IsIrreducible (Z : Set X) →
-    ∀ Q : X.Modules, Q.IsQuasicoherent → Q.IsCoherent →
+    ∀ Q : X.Modules, Q.IsQuasicoherent → (Root.SheafOfModules.IsCoherent Q) →
       (∀ U : X.affineOpens, (IdealPowerSmul.closedIdeal Z).ideal U •
-          (⊤ : Submodule Γ(X, U.val) Γ(Q, U.val)) = ⊥) →
+          (⊤ : _root_.Submodule Γ(X, U.val) Γ(Q, U.val)) = ⊥) →
       HasDevissageWith
         (fun M => IsIdealPushforward M ∨ SheafOfModules.supp M ⊂ (Z : Set X)) Q
 
@@ -415,9 +415,9 @@ what [Stacks, Tag 01YH] consumes, through
 `Stacks.AlgebraicGeometry.ConfinedDevissage.HasIrreducibleDevissageIn`. -/
 def HasKilledIdealDevissageIn (X : Scheme.{u}) : Prop :=
   ∀ Z : Closeds X, IsIrreducible (Z : Set X) →
-    ∀ Q : X.Modules, Q.IsQuasicoherent → Q.IsCoherent →
+    ∀ Q : X.Modules, Q.IsQuasicoherent → (Root.SheafOfModules.IsCoherent Q) →
       (∀ U : X.affineOpens, (IdealPowerSmul.closedIdeal Z).ideal U •
-          (⊤ : Submodule Γ(X, U.val) Γ(Q, U.val)) = ⊥) →
+          (⊤ : _root_.Submodule Γ(X, U.val) Γ(Q, U.val)) = ⊥) →
       HasDevissageWith
         (fun M => ConfinedDevissage.IsIdealPushforwardIn (Z : Set X) M ∨
           SheafOfModules.supp M ⊂ (Z : Set X)) Q
@@ -428,10 +428,10 @@ pieces are annihilated by the ideal of the support — is discharged here uncond
 
 Composed with `Stacks.AlgebraicGeometry.IdealPowerSmul.property_of_irreducibleDevissage` this gives
 the statement of Tag 01YG verbatim with `HasKilledIdealDevissage X` as its one added hypothesis. -/
-theorem hasIrreducibleDevissage_of_hasKilledIdealDevissage [IsNoetherian X]
+theorem hasIrreducibleDevissage_of_hasKilledIdealDevissage [AlgebraicGeometry.IsNoetherian X]
     (h : HasKilledIdealDevissage X) : DevissageNoetherian.HasIrreducibleDevissage X := by
   intro F hF hirr
-  have hFc : F.IsCoherent := hF
+  have hFc : (Root.SheafOfModules.IsCoherent F) := hF
   have hFq : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   exact hasDevissageWith_of_killed
     ⟨SheafOfModules.supp F, DevissageNoetherian.forall_isClosed_supp X F hF⟩ _
@@ -443,10 +443,10 @@ reduction for the confined quotient class that [Stacks, Tag 01YH] needs: step 3 
 the class, so discharging it once serves both
 `Stacks.AlgebraicGeometry.DevissageNoetherian.HasIrreducibleDevissage` and
 `Stacks.AlgebraicGeometry.ConfinedDevissage.HasIrreducibleDevissageIn`. -/
-theorem hasIrreducibleDevissageIn_of_hasKilledIdealDevissageIn [IsNoetherian X]
+theorem hasIrreducibleDevissageIn_of_hasKilledIdealDevissageIn [AlgebraicGeometry.IsNoetherian X]
     (h : HasKilledIdealDevissageIn X) : ConfinedDevissage.HasIrreducibleDevissageIn X := by
   intro F hF hirr
-  have hFc : F.IsCoherent := hF
+  have hFc : (Root.SheafOfModules.IsCoherent F) := hF
   have hFq : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   exact hasDevissageWith_of_killed
     ⟨SheafOfModules.supp F, DevissageNoetherian.forall_isClosed_supp X F hF⟩ _
@@ -460,17 +460,17 @@ integral closed subscheme, holds on every coherent module.
 
 This is the statement of Tag 01YG verbatim with the single added hypothesis
 `HasKilledIdealDevissage X`. -/
-theorem property_of_hasKilledIdealDevissage (X : Scheme.{u}) [IsNoetherian X]
+theorem property_of_hasKilledIdealDevissage (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (h : HasKilledIdealDevissage X)
     (P : X.Modules → Prop)
     (hzero : P (⊤_ X.Modules))
     (hext : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent → P S.X₁ → P S.X₃ → P S.X₂)
-    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) → P S.X₁ → P S.X₃ → P S.X₂)
+    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
       (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
       I.toSheafOfModules.IsQuasicoherent →
       P ((Scheme.Modules.pushforward i).obj I.toSheafOfModules)) :
-    ∀ F : X.Modules, F.IsCoherent → P F :=
+    ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → P F :=
   IdealPowerSmul.property_of_irreducibleDevissage
     (hasIrreducibleDevissage_of_hasKilledIdealDevissage h) P hzero hext hideal
 

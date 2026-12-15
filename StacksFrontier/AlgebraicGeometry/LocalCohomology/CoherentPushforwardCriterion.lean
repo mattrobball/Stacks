@@ -139,7 +139,7 @@ theorem one_le_ringKrullDim_quotient_adicCompletion {A : Type*} [CommRing A]
 dimension at least one: the point specializes from the generic point and is distinct from it, so
 its coheight in the specialization order is at least one, and the Krull dimension of a stalk is
 that coheight ([Stacks, Tag 02IZ]). -/
-theorem one_le_ringKrullDim_stalk_of_ne_genericPoint {Z : Scheme.{u}} [IsIntegral Z] (w : Z)
+theorem one_le_ringKrullDim_stalk_of_ne_genericPoint {Z : Scheme.{u}} [AlgebraicGeometry.IsIntegral Z] (w : Z)
     (hw : w ≠ genericPoint Z) : (1 : WithBot ℕ∞) ≤ ringKrullDim (Z.presheaf.stalk w) := by
   have hwle : w ≤ genericPoint Z := by
     rw [Scheme.le_iff_specializes]
@@ -158,7 +158,7 @@ theorem one_le_ringKrullDim_stalk_of_ne_genericPoint {Z : Scheme.{u}} [IsIntegra
 locally Noetherian scheme and `w` a point of `Z` other than its generic point. Every associated
 prime `𝔭` of the completion `Â` of `A = 𝒪_{Z,w}` at its maximal ideal satisfies
 `1 ≤ dim(Â/𝔭)`. -/
-theorem one_le_ringKrullDim_quotient_adicCompletion_stalk {Z : Scheme.{u}} [IsIntegral Z]
+theorem one_le_ringKrullDim_quotient_adicCompletion_stalk {Z : Scheme.{u}} [AlgebraicGeometry.IsIntegral Z]
     [IsLocallyNoetherian Z] {w : Z} (hw : w ≠ genericPoint Z)
     {p : Ideal (AdicCompletion (maximalIdeal (Z.presheaf.stalk w)) (Z.presheaf.stalk w))}
     (hp : IsAssociatedPrimeStacks
@@ -177,7 +177,7 @@ theorem one_le_ringKrullDim_quotient_adicCompletion_stalk {Z : Scheme.{u}} [IsIn
 /-- An associated component of the completed local ring of an integral locally Noetherian scheme
 at a non-generic point which fails the criterion `2 ≤ dim(Â/𝔭)` of [Stacks, Tag 0BK3] has
 dimension exactly one. -/
-theorem ringKrullDim_quotient_adicCompletion_stalk_eq_one {Z : Scheme.{u}} [IsIntegral Z]
+theorem ringKrullDim_quotient_adicCompletion_stalk_eq_one {Z : Scheme.{u}} [AlgebraicGeometry.IsIntegral Z]
     [IsLocallyNoetherian Z] {w : Z} (hw : w ≠ genericPoint Z)
     {p : Ideal (AdicCompletion (maximalIdeal (Z.presheaf.stalk w)) (Z.presheaf.stalk w))}
     (hp : IsAssociatedPrimeStacks
@@ -221,7 +221,7 @@ be an integral locally Noetherian scheme and `j : W ⟶ Z` an open immersion wit
 source. At a point `w` of `Z` outside the image of `j`, an associated component of the completed
 local ring `Â` of `A = 𝒪_{Z,w}` which fails `2 ≤ dim(Â/𝔭)` has `dim(Â/𝔭) = 1`. -/
 theorem ringKrullDim_quotient_adicCompletion_stalk_eq_one_of_notMem_range {W Z : Scheme.{u}}
-    [IsIntegral Z] [IsLocallyNoetherian Z] [IrreducibleSpace W] (j : W ⟶ Z) [IsOpenImmersion j]
+    [AlgebraicGeometry.IsIntegral Z] [IsLocallyNoetherian Z] [IrreducibleSpace W] (j : W ⟶ Z) [IsOpenImmersion j]
     {w : Z} (hw : w ∉ Set.range j.base)
     {p : Ideal (AdicCompletion (maximalIdeal (Z.presheaf.stalk w)) (Z.presheaf.stalk w))}
     (hp : IsAssociatedPrimeStacks

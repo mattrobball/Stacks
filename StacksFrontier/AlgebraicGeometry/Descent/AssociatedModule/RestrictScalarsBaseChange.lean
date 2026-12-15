@@ -177,35 +177,35 @@ end Stacks.PresheafOfModules
 
 namespace AlgebraicGeometry.SmallEtale
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The comparison of structure sheaves along the inclusion of the small Zariski site of `S` into
 the small étale site of `S`, valued in commutative rings: over an open `U` it is the
 identification of the sections of `𝒪_S` over `U` with the global functions of the open subscheme
 `U`.  Forgetting commutativity gives `AlgebraicGeometry.SmallEtale.structureMap`. -/
-noncomputable def commStructureMap :
-    S.presheaf ⟶ (opensToSmallEtale B S hS).op ⋙ commStructurePresheaf B S hS where
+noncomputable def _root_.Stacks.AlgebraicGeometry.SmallEtale.commStructureMap :
+    S.presheaf ⟶ (Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B S hS).op ⋙ Stacks.AlgebraicGeometry.SmallEtale.commStructurePresheaf B S hS where
   app U := (Scheme.Opens.topIso U.unop).inv
-  naturality _ _ h := (Scheme.Opens.topIso_inv_appTop (X := S) (leOfHom h.unop)).symm
+  naturality _ _ h := (Stacks.AlgebraicGeometry.Scheme.Opens.topIso_inv_appTop (X := S) (leOfHom h.unop)).symm
 
 /-- **Cartesian sections descend from the small étale site to the small Zariski site.**  If the
 sections of a sheaf of modules on the small étale site of `S` are the base change of one another
 along the morphism of the site attached to an inclusion `V' ≤ V` of opens of `S`, then the same
 holds for its restriction along the structure map, since that map is an isomorphism of presheaves
 of rings. -/
-theorem bijective_restrictionBaseChange_restrictModule
-    (G : SheafOfModules.{u} (structureSheaf B S hS))
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.bijective_restrictionBaseChange_restrictModule
+    (G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS))
     {V V' : S.Opens} (hle : V' ≤ V)
     (h : Function.Bijective (Stacks.PresheafOfModules.restrictionBaseChange
-      (R := commStructurePresheaf B S hS) G.val
-      ((opensToSmallEtale B S hS).map (homOfLE hle)).op)) :
+      (R := Stacks.AlgebraicGeometry.SmallEtale.commStructurePresheaf B S hS) G.val
+      ((Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B S hS).map (homOfLE hle)).op)) :
     Function.Bijective (Stacks.PresheafOfModules.restrictionBaseChange
-      (R := S.presheaf) ((restrictModule B S hS).obj G).val (homOfLE hle).op) :=
+      (R := S.presheaf) ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule B S hS).obj G).val (homOfLE hle).op) :=
   Stacks.PresheafOfModules.bijective_restrictionBaseChange_restrictScalars
-    (commStructureMap B S hS)
+    (Stacks.AlgebraicGeometry.SmallEtale.commStructureMap B S hS)
     (fun U => inferInstanceAs (IsIso (Scheme.Opens.topIso U.unop).inv))
-    ((PresheafOfModules.pushforward₀ (opensToSmallEtale B S hS)
-      (commStructurePresheaf B S hS ⋙ forget₂ CommRingCat RingCat)).obj G.val)
+    ((PresheafOfModules.pushforward₀ (Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B S hS)
+      (Stacks.AlgebraicGeometry.SmallEtale.commStructurePresheaf B S hS ⋙ forget₂ CommRingCat RingCat)).obj G.val)
     (homOfLE hle).op h
 
 end AlgebraicGeometry.SmallEtale

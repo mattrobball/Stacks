@@ -59,13 +59,15 @@ for the characteristic-zero form of the same input, which is likewise carried th
 hypothesis.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing Stacks.FundamentalGroup
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing Stacks.FundamentalGroup
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Surjectivity of a specialization map in the smooth proper case.** Let `f : X ⟶ S` be smooth
 and proper with geometrically connected fibres, let `s'` and `s` be geometric points of `S`, and
@@ -75,15 +77,15 @@ A smooth morphism is flat, and its fibres are geometrically reduced, so this is
 `AlgebraicGeometry.surjective_isSpecializationMap_of_isProper_of_flat` with both of its remaining
 hypotheses discharged. -/
 @[sga "1 X 3.8" "more general"]
-theorem surjective_specializationMap_of_smooth {X S : Scheme.{u}} (f : X ⟶ S)
-    [Smooth f] [IsProper f] [GeometricallyConnected f] (s' s : GeometricPoint S)
+theorem surjective_specializationMap_of_smooth {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyConnected f] (s' s : GeometricPoint S)
     (x' : GeometricPoint (fiberOverGeometricPoint f s'))
     (x : GeometricPoint (fiberOverGeometricPoint f s))
     (sp : EtaleFundamentalGroup (fiberOverGeometricPoint f s') x' →ₜ*
       EtaleFundamentalGroup (fiberOverGeometricPoint f s) x)
     (hsp : IsSpecializationMap f s' s x' x sp) :
     Function.Surjective sp := by
-  have hgr : GeometricallyReduced f := geometricallyReduced_of_smooth f
+  have hgr : AlgebraicGeometry.GeometricallyReduced f := geometricallyReduced_of_smooth f
   exact surjective_isSpecializationMap_of_isProper_of_flat f s' s inferInstance x' x sp hsp
 
 /-- **Specialization is an isomorphism on maximal prime-to-`p` quotients, granted the descent of
@@ -101,8 +103,8 @@ Surjectivity is `AlgebraicGeometry.surjective_specializationMap_of_smooth` and n
 hypothesis beyond smoothness and properness; the isomorphism is
 `Stacks.FundamentalGroup.exists_continuousMulEquiv_primeToP`, whose compactness requirement is
 met because the étale fundamental group is profinite. -/
-theorem exists_continuousMulEquiv_primeToP_of_forall_lift {X S : Scheme.{u}} (f : X ⟶ S)
-    [Smooth f] [IsProper f] [GeometricallyConnected f] (s' s : GeometricPoint S) (p : ℕ)
+theorem exists_continuousMulEquiv_primeToP_of_forall_lift {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyConnected f] (s' s : GeometricPoint S) (p : ℕ)
     (x' : GeometricPoint (fiberOverGeometricPoint f s'))
     (x : GeometricPoint (fiberOverGeometricPoint f s))
     (sp : EtaleFundamentalGroup (fiberOverGeometricPoint f s') x' →ₜ*
@@ -132,8 +134,8 @@ a pro-`p` kernel is contained in every open normal subgroup of index prime to `p
 descent hypothesis of
 `AlgebraicGeometry.exists_continuousMulEquiv_primeToP_of_forall_lift` automatic: an open normal
 `N` of index prime to `p` contains the kernel, hence is the preimage of its own image. -/
-theorem exists_continuousMulEquiv_primeToP_of_isProP_ker {X S : Scheme.{u}} (f : X ⟶ S)
-    [Smooth f] [IsProper f] [GeometricallyConnected f] (s' s : GeometricPoint S) {p : ℕ}
+theorem exists_continuousMulEquiv_primeToP_of_isProP_ker {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyConnected f] (s' s : GeometricPoint S) {p : ℕ}
     (hp : p.Prime)
     (x' : GeometricPoint (fiberOverGeometricPoint f s'))
     (x : GeometricPoint (fiberOverGeometricPoint f s))
@@ -155,3 +157,4 @@ theorem exists_continuousMulEquiv_primeToP_of_isProP_ker {X S : Scheme.{u}} (f :
 end AlgebraicGeometry
 
 end
+end Stacks

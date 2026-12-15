@@ -50,7 +50,7 @@ namespace Stacks.SheafOfModules.DerivedTensorProduct
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable {X : RingedSite.{u, u, u}} [HasDerivedCategory.{d} (RingedSite.Modules.{u, u, u} X)]
+variable {X : AlgebraicGeometry.RingedSite.{u, u, u}} [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X)]
 
 /-- **Stacks 08G0, for the derived tensor product of the site.** Let `(C, O)` be a ringed site
 and let `K` be a bounded above complex of flat `O`-modules which, as an object of `D(O)`, has
@@ -62,7 +62,7 @@ No derived tensor product datum is supplied: the one Tor amplitude is measured a
 one Stacks 06YU constructs. -/
 @[stacks 08G0]
 theorem isFlat_cokernel_of_hasTorAmplitude_canonical
-    (K : CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ) (a b : ℤ)
+    (K : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ) (a b : ℤ)
     (hbound : ∃ n : ℤ, K.IsStrictlyLE n)
     (hflat : ∀ i : ℤ,
       AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.O) (K.X i)) :

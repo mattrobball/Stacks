@@ -175,7 +175,7 @@ theorem isFiniteType_baseChangeModule (hft : N.obj.IsFiniteType) :
 /-- **`F'` is coherent**: quasi-coherent and of finite type on a locally Noetherian relative
 spectrum, which is [Stacks, Tag 01XZ]. -/
 theorem isCoherent_baseChangeModule [IsLocallyNoetherian (relativeSpecOver 𝒜).left]
-    (hft : N.obj.IsFiniteType) : (baseChangeModule 𝒜 N).IsCoherent :=
+    (hft : N.obj.IsFiniteType) : (Root.SheafOfModules.IsCoherent (baseChangeModule 𝒜 N)) :=
   have := isQuasicoherent_baseChangeModule 𝒜 N
   have := isFiniteType_baseChangeModule 𝒜 N hft
   Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isQuasicoherent_of_isFiniteType _
@@ -288,7 +288,7 @@ theorem isCoherent_gradedBaseChangeModule
       (SheafOfModules.unit 𝓑.ungradedSheaf)).IsQuasicoherent)
     (hcop : (∐ fun n : ℕ => M.piece (n : ℤ)).IsQuasicoherent)
     (hneg : ∀ n : ℤ, n < 0 → IsZero (M.piece n)) (hft : M.IsFiniteType) :
-    (gradedBaseChangeModule 𝓑 hc M hB hcop hneg).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (gradedBaseChangeModule 𝓑 hc M hB hcop hneg)) :=
   isCoherent_baseChangeModule (gradedAlgebraSheaf X 𝓑 hc) (totalQcoh 𝓑 hc M hB hcop hneg)
     (SheafOfModules.GradedModule.isFiniteType_ungradedSheaf M hft)
 

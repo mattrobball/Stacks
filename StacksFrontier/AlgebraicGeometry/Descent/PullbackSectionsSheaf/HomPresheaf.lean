@@ -48,31 +48,32 @@ functor, and the comparison of the two sides is
 * [Stacks Project, Tag 03DT](https://stacks.math.columbia.edu/tag/03DT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Global sections of a pullback are morphisms from the pulled-back structure sheaf.**  For a
 scheme `T` over `S` and a module `F` on `S`, the global sections of `T^* F` are the morphisms
 `T^* 𝒪_S ⟶ T^* F`, which is the value at `T` of the presheaf of morphisms of
 `AlgebraicGeometry.modulePullbackPseudofunctor`. -/
 noncomputable def pullbackSectionsHomEquiv (F : S.Modules) {T : Over S} :
-    Γ((Scheme.Modules.pullback T.hom).obj F, ⊤) ≃
+    Γ((AlgebraicGeometry.Scheme.Modules.pullback T.hom).obj F, ⊤) ≃
       (modulePullbackPseudofunctor.presheafHom (Scheme.unitModule S) F).obj (op T) :=
-  (Scheme.Modules.unitHomEquivTop ((Scheme.Modules.pullback T.hom).obj F)).trans
+  (Scheme.Modules.unitHomEquivTop ((AlgebraicGeometry.Scheme.Modules.pullback T.hom).obj F)).trans
     ((Scheme.Modules.pullbackUnitIso T.hom).homCongr (Iso.refl _)).symm
 
 /-- `AlgebraicGeometry.pullbackSectionsHomEquiv` is precomposition with the identification of
 `T^* 𝒪_S` with `𝒪_T`. -/
 lemma pullbackSectionsHomEquiv_apply (F : S.Modules) (T : Over S)
-    (x : Γ((Scheme.Modules.pullback T.hom).obj F, ⊤)) :
+    (x : Γ((AlgebraicGeometry.Scheme.Modules.pullback T.hom).obj F, ⊤)) :
     pullbackSectionsHomEquiv F x = (Scheme.Modules.pullbackUnitIso T.hom).hom ≫
       Scheme.Modules.unitHomEquivTop _ x := by
   change (Scheme.Modules.pullbackUnitIso T.hom).hom ≫
@@ -82,18 +83,18 @@ lemma pullbackSectionsHomEquiv_apply (F : S.Modules) (T : Over S)
 /-- **The pullback map on morphisms of the pullback pseudofunctor.**  For a factorisation
 `f ≫ g = h` of morphisms of schemes, pulling a morphism `g^* M ⟶ g^* N` back along `f` is
 conjugation by the comparison isomorphisms of iterated pullback. -/
-lemma modulePullbackPseudofunctor_pullHom {X Y Z : Scheme.{u}}
+lemma modulePullbackPseudofunctor_pullHom {X Y Z : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (g : Y ⟶ Z) (h : X ⟶ Z) (w : f ≫ g = h) (M N : Z.Modules)
-    (φ : (Scheme.Modules.pullback g).obj M ⟶ (Scheme.Modules.pullback g).obj N) :
+    (φ : (AlgebraicGeometry.Scheme.Modules.pullback g).obj M ⟶ (AlgebraicGeometry.Scheme.Modules.pullback g).obj N) :
     Pseudofunctor.LocallyDiscreteOpToCat.pullHom
         (F := modulePullbackPseudofunctor) φ f h h w w =
-      (Scheme.Modules.pullbackCongr w).inv.app M ≫
-        (Scheme.Modules.pullbackComp f g).inv.app M ≫
-        (Scheme.Modules.pullback f).map φ ≫
-        (Scheme.Modules.pullbackComp f g).hom.app N ≫
-        (Scheme.Modules.pullbackCongr w).hom.app N := by
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr w).inv.app M ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp f g).inv.app M ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback f).map φ ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp f g).hom.app N ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr w).hom.app N := by
   subst h
-  simp only [Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_inv, Iso.refl_hom,
+  simp only [AlgebraicGeometry.Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_inv, Iso.refl_hom,
     NatTrans.id_app, Category.id_comp, Category.comp_id]
   rfl
 
@@ -101,7 +102,7 @@ lemma modulePullbackPseudofunctor_pullHom {X Y Z : Scheme.{u}}
 the pullback map on global sections of Stacks 03DS to the restriction map of the presheaf of
 morphisms. -/
 lemma pullbackSectionsHomEquiv_naturality (F : S.Modules) {T U : Over S} (g : U ⟶ T)
-    (sT : Γ((Scheme.Modules.pullback T.hom).obj F, ⊤)) :
+    (sT : Γ((AlgebraicGeometry.Scheme.Modules.pullback T.hom).obj F, ⊤)) :
     pullbackSectionsHomEquiv F (T := U) (pullbackSectionsMap F g sT) =
       (modulePullbackPseudofunctor.presheafHom (Scheme.unitModule S) F).map (op g)
         (pullbackSectionsHomEquiv F (T := T) sT) := by
@@ -115,9 +116,9 @@ lemma pullbackSectionsHomEquiv_naturality (F : S.Modules) {T U : Over S} (g : U 
   apply congrArg (_ ≫ ·)
   apply congrArg (_ ≫ ·)
   convert! Scheme.Modules.pullbackUnitIso_sections_naturality g.left
-      ((Scheme.Modules.pullback T.hom).obj F) ((Scheme.Modules.pullback U.hom).obj F)
-      ((Scheme.Modules.pullbackComp g.left T.hom).hom.app F ≫
-        (Scheme.Modules.pullbackCongr (Over.w g)).hom.app F) sT using 1
+      ((AlgebraicGeometry.Scheme.Modules.pullback T.hom).obj F) ((AlgebraicGeometry.Scheme.Modules.pullback U.hom).obj F)
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp g.left T.hom).hom.app F ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr (Over.w g)).hom.app F) sT using 1
 
 /-- **The presheaf of Stacks 03DS is the presheaf of morphisms from the structure sheaf.**  The
 presheaf on the schemes over `S` whose sections over `T ⟶ S` are the global sections of `T^* F`
@@ -145,3 +146,4 @@ noncomputable def quasiCoherentPresheafIsoPresheafHom (F : S.Modules) [F.IsQuasi
 end AlgebraicGeometry
 
 end
+end Stacks

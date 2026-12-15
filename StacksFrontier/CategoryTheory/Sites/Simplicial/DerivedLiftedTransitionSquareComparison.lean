@@ -31,9 +31,10 @@ identification, and no invertibility of `cmp`, is needed.
 * [Stacks Project, Tag 0D9P](https://stacks.math.columbia.edu/tag/0D9P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -170,3 +171,4 @@ theorem liftedTransition_square_of_comparison
 end CategoryTheory
 
 end
+end Stacks

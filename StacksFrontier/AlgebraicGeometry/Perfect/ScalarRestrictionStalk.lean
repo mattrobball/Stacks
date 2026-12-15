@@ -74,15 +74,17 @@ separated by `SemilinearStalk.commStalkRingEquiv`. That crossing is not made her
 * [Stacks Project, Definition 36.35.1 (Tag 0DI0)](https://stacks.math.columbia.edu/tag/0DI0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 universe d d' e u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) (y : X)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (y : X)
 
 /-- **The stalk of a restriction of scalars along `f^{-1}𝒪_S ⟶ 𝒪_X`.** The stalk at `y` of an
 `𝒪_X`-module read as an `f^{-1}𝒪_S`-module is the stalk of the module, read over `(f^{-1}𝒪_S)_y`
@@ -293,3 +295,4 @@ end Derived
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

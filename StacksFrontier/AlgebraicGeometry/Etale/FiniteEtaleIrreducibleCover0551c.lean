@@ -299,7 +299,7 @@ The image point `z` is passed as a separate argument together with the equation 
 the equation can be `subst`ed before any rewriting; `((Spec.map φ) q).asIdeal` does not even
 elaborate its `Ideal.IsPrime` instance, since instance search does not see through the carrier of
 `Spec`. -/
-theorem algebraMap_Spec_map_residueFieldMap {R S : CommRingCat.{u}} (φ : R ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.algebraMap_Spec_map_residueFieldMap {R S : CommRingCat.{u}} (φ : R ⟶ S)
     (q : PrimeSpectrum S) (z : PrimeSpectrum R) (hz : (Spec.map φ) q = z) :
     CommRingCat.ofHom (algebraMap R z.asIdeal.ResidueField) ≫
         (Scheme.Spec.residueFieldIso R z).inv ≫ ((Spec R).residueFieldCongr hz).inv ≫
@@ -319,7 +319,7 @@ theorem algebraMap_Spec_map_residueFieldMap {R S : CommRingCat.{u}} (φ : R ⟶ 
 
 /-- Restriction of sections followed by evaluation at a point is evaluation at that point. -/
 @[reassoc]
-theorem evaluation_res {X : Scheme.{u}} {V U : X.Opens} (i : V ⟶ U) {x : X} (hx : x ∈ V) :
+theorem _root_.Stacks.AlgebraicGeometry.evaluation_res {X : Scheme.{u}} {V U : X.Opens} (i : V ⟶ U) {x : X} (hx : x ∈ V) :
     X.presheaf.map i.op ≫ X.evaluation V x hx = X.evaluation U x (i.le hx) := by
   rw [Scheme.evaluation, Scheme.evaluation, ← Category.assoc, X.presheaf.germ_res]
 
@@ -328,7 +328,7 @@ theorem evaluation_res {X : Scheme.{u}} {V U : X.Opens} (i : V ⟶ U) {x : X} (h
 `p` of `Γ(Y, U)` compatibly with evaluation of sections, then two ring maps out of `Y.residueField
 x` which agree after evaluation on `U` are equal: `κ(p)` is generated as a field by the image of
 `Γ(Y, U)`. -/
-theorem residueField_hom_ext_of_evaluation {Y : Scheme.{u}} {U : Y.Opens} {x : Y} (hx : x ∈ U)
+theorem _root_.Stacks.AlgebraicGeometry.residueField_hom_ext_of_evaluation {Y : Scheme.{u}} {U : Y.Opens} {x : Y} (hx : x ∈ U)
     (p : Ideal Γ(Y, U)) [p.IsPrime] {T : CommRingCat.{u}}
     (e : Y.residueField x ≅ CommRingCat.of p.ResidueField)
     (heval : Y.evaluation U x hx ≫ e.hom = CommRingCat.ofHom (algebraMap Γ(Y, U) p.ResidueField))
@@ -353,7 +353,7 @@ This is the computation of the residue field map of the cover in Tag 0551. It is
 `AlgebraicGeometry.IsAffineOpen.evaluation_residueFieldIso_hom` for the `fromSpec` factor and
 `AlgebraicGeometry.algebraMap_Spec_map_residueFieldMap` for the `Spec.map` factor, glued by
 `AlgebraicGeometry.Scheme.Hom.residueFieldMap_congr'` along `hz`. -/
-theorem evaluation_residueFieldMap_fromSpec_SpecMap {Y : Scheme.{u}} {V : Y.Opens}
+theorem _root_.Stacks.AlgebraicGeometry.evaluation_residueFieldMap_fromSpec_SpecMap {Y : Scheme.{u}} {V : Y.Opens}
     (hV : IsAffineOpen V) {B : CommRingCat.{u}} (φ : Γ(Y, V) ⟶ B) (η' : PrimeSpectrum B)
     (z : PrimeSpectrum Γ(Y, V)) (hz : (Spec.map φ) η' = z)
     (x : Y) (hx : hV.fromSpec ((Spec.map φ) η') = x) (hxV : x ∈ V) :
@@ -362,8 +362,8 @@ theorem evaluation_residueFieldMap_fromSpec_SpecMap {Y : Scheme.{u}} {V : Y.Open
           (Scheme.Spec.residueFieldIso B η').hom =
       φ ≫ CommRingCat.ofHom (algebraMap B η'.asIdeal.ResidueField) := by
   have hzV : hV.fromSpec z ∈ V := by rwa [← hz, hx]
-  have hstar := hV.evaluation_residueFieldIso_hom z hzV
-  rw [IsAffineOpen.residueFieldIso, Iso.trans_hom, asIso_hom] at hstar
+  have hstar := (Stacks.AlgebraicGeometry.IsAffineOpen.evaluation_residueFieldIso_hom hV z hzV)
+  rw [Stacks.AlgebraicGeometry.IsAffineOpen.residueFieldIso, Iso.trans_hom, asIso_hom] at hstar
   have hstar' : Y.evaluation V (hV.fromSpec z) hzV ≫ hV.fromSpec.residueFieldMap z =
       CommRingCat.ofHom (algebraMap Γ(Y, V) z.asIdeal.ResidueField) ≫
         (Scheme.Spec.residueFieldIso Γ(Y, V) z).inv := by
@@ -373,16 +373,16 @@ theorem evaluation_residueFieldMap_fromSpec_SpecMap {Y : Scheme.{u}} {V : Y.Open
           ((Spec Γ(Y, V)).residueFieldCongr hz).hom) ≫
         ((Spec Γ(Y, V)).residueFieldCongr hz).inv := by
     rw [Category.assoc, Iso.hom_inv_id, Category.comp_id]
-  rw [Scheme.residueFieldCongr_inv, ← Category.assoc, evaluation_residueFieldCongr,
+  rw [Scheme.residueFieldCongr_inv, ← Category.assoc, Stacks.AlgebraicGeometry.evaluation_residueFieldCongr,
     Scheme.residueFieldMap_comp (f := Spec.map φ) hV.fromSpec η', hins,
     Scheme.Hom.residueFieldMap_congr' (f := hV.fromSpec) hz]
   simp only [Category.assoc]
-  rw [← Category.assoc, evaluation_residueFieldCongr, ← Category.assoc, hstar', Category.assoc,
-    algebraMap_Spec_map_residueFieldMap φ η' z hz]
+  rw [← Category.assoc, Stacks.AlgebraicGeometry.evaluation_residueFieldCongr, ← Category.assoc, hstar', Category.assoc,
+    Stacks.AlgebraicGeometry.algebraMap_Spec_map_residueFieldMap φ η' z hz]
 
 /-- `AlgebraicGeometry.evaluation_residueFieldMap_fromSpec_SpecMap` for a morphism presented in
 any spelling, which is what lets it be applied to `(g ≫ hV.isoSpec.inv) ≫ V.ι`. -/
-theorem evaluation_residueFieldMap_eq_of_eq_fromSpec_SpecMap {Y : Scheme.{u}} {V : Y.Opens}
+theorem _root_.Stacks.AlgebraicGeometry.evaluation_residueFieldMap_eq_of_eq_fromSpec_SpecMap {Y : Scheme.{u}} {V : Y.Opens}
     (hV : IsAffineOpen V) {B : CommRingCat.{u}} (φ : Γ(Y, V) ⟶ B) (η' : PrimeSpectrum B)
     (z : PrimeSpectrum Γ(Y, V)) (hz : (Spec.map φ) η' = z) (G : Spec B ⟶ Y)
     (hG : G = Spec.map φ ≫ hV.fromSpec) (x : Y) (hx : G η' = x) (hxV : x ∈ V) :
@@ -390,17 +390,17 @@ theorem evaluation_residueFieldMap_eq_of_eq_fromSpec_SpecMap {Y : Scheme.{u}} {V
         (Scheme.Spec.residueFieldIso B η').hom =
       φ ≫ CommRingCat.ofHom (algebraMap B η'.asIdeal.ResidueField) := by
   subst hG
-  exact evaluation_residueFieldMap_fromSpec_SpecMap hV φ η' z hz x hx hxV
+  exact Stacks.AlgebraicGeometry.evaluation_residueFieldMap_fromSpec_SpecMap hV φ η' z hz x hx hxV
 
 /-- The image of a generic point of the whole space under a surjective morphism is a generic point
 of the whole space. -/
-theorem isGenericPoint_image_of_surjective {X Y : Scheme.{u}} (g : X ⟶ Y) [Surjective g] {x : X}
+theorem _root_.Stacks.AlgebraicGeometry.isGenericPoint_image_of_surjective {X Y : Scheme.{u}} (g : X ⟶ Y) [Surjective g] {x : X}
     (hx : IsGenericPoint x Set.univ) : IsGenericPoint (g x) Set.univ := by
   simpa [Set.image_univ_of_surjective g.surjective] using hx.image g.continuous
 
 /-- A surjection onto an open `V` of an irreducible scheme containing the generic point maps a
 generic point of the whole space to the generic point. -/
-theorem comp_ι_apply_eq_genericPoint {X Y : Scheme.{u}} [IrreducibleSpace Y] {V : Y.Opens}
+theorem _root_.Stacks.AlgebraicGeometry.comp_ι_apply_eq_genericPoint {X Y : Scheme.{u}} [IrreducibleSpace Y] {V : Y.Opens}
     (hV : genericPoint Y ∈ V) (g : X ⟶ V.toScheme) [Surjective g] {x : X}
     (hx : IsGenericPoint x Set.univ) : (g ≫ V.ι) x = genericPoint Y := by
   have : IrreducibleSpace V.toScheme :=
@@ -408,12 +408,12 @@ theorem comp_ι_apply_eq_genericPoint {X Y : Scheme.{u}} [IrreducibleSpace Y] {V
       (IrreducibleSpace.isIrreducible_univ Y).isPreirreducible.open_subset
         V.isOpen (Set.subset_univ _)⟩
   exact (congrArg (fun t => V.ι t)
-      ((isGenericPoint_image_of_surjective g hx).eq (genericPoint_spec V.toScheme))).trans
+      ((Stacks.AlgebraicGeometry.isGenericPoint_image_of_surjective g hx).eq (genericPoint_spec V.toScheme))).trans
     (genericPoint_eq_of_isOpenImmersion V.ι)
 
 /-- If the residue field at `x ∈ U` is identified with `κ(p)` for a prime `p` of `Γ(Y, U)`,
 compatibly with evaluation, then `x` lies in the basic open of every section outside `p`. -/
-theorem mem_basicOpen_of_notMem_of_evaluation {Y : Scheme.{u}} {U : Y.Opens} {x : Y} (hx : x ∈ U)
+theorem _root_.Stacks.AlgebraicGeometry.mem_basicOpen_of_notMem_of_evaluation {Y : Scheme.{u}} {U : Y.Opens} {x : Y} (hx : x ∈ U)
     (p : Ideal Γ(Y, U)) [p.IsPrime] (e : Y.residueField x ≅ CommRingCat.of p.ResidueField)
     (heval : Y.evaluation U x hx ≫ e.hom = CommRingCat.ofHom (algebraMap Γ(Y, U) p.ResidueField))
     {a : Γ(Y, U)} (ha : a ∉ p) : x ∈ Y.basicOpen a := by
@@ -424,7 +424,7 @@ theorem mem_basicOpen_of_notMem_of_evaluation {Y : Scheme.{u}} {U : Y.Opens} {x 
 
 /-- A finite separable extension of `k` is a finite separable extension of any field `F`
 isomorphic to `k`, for the induced algebra structure. -/
-theorem finite_isSeparable_of_ringEquiv {k F K : Type*} [Field k] [Field F] [Field K]
+theorem _root_.Stacks.AlgebraicGeometry.finite_isSeparable_of_ringEquiv {k F K : Type*} [Field k] [Field F] [Field K]
     [Algebra k K] [Module.Finite k K] [Algebra.IsSeparable k K] [Algebra F K] (e : k ≃+* F)
     (halg : algebraMap F K = (algebraMap k K).comp e.symm.toRingHom) :
     Module.Finite F K ∧ Algebra.IsSeparable F K := by
@@ -437,7 +437,7 @@ theorem finite_isSeparable_of_ringEquiv {k F K : Type*} [Field k] [Field F] [Fie
 
 /-- `Spec` of a finite étale algebra which is surjective on spectra is finite, étale and
 surjective. -/
-theorem isFinite_etale_surjective_SpecMap_algebraMap {R B : Type u} [CommRing R] [CommRing B]
+theorem _root_.Stacks.AlgebraicGeometry.isFinite_etale_surjective_SpecMap_algebraMap {R B : Type u} [CommRing R] [CommRing B]
     [Algebra R B] [Module.Finite R B] [Algebra.Etale R B]
     (hs : Function.Surjective (PrimeSpectrum.comap (algebraMap R B))) :
     IsFinite (Spec.map (CommRingCat.ofHom (algebraMap R B))) ∧
@@ -459,17 +459,17 @@ the data `a`, `Bₐ` supplied by
 `Rₐ = Γ(Y, D(a))` — which is a localization of `A` away from `a` by
 `AlgebraicGeometry.IsAffineOpen.isLocalization_basicOpen`, so that no comparison isomorphism of
 rings appears anywhere. -/
-theorem spreadsOutFiniteSeparableResidueExtension (Y : Scheme.{u}) [IrreducibleSpace Y] :
-    SpreadsOutFiniteSeparableResidueExtension Y := by
+theorem _root_.Stacks.AlgebraicGeometry.spreadsOutFiniteSeparableResidueExtension (Y : Scheme.{u}) [IrreducibleSpace Y] :
+    Stacks.AlgebraicGeometry.SpreadsOutFiniteSeparableResidueExtension Y := by
   intro K hKfield hKalg hKfin hKsep
   obtain ⟨U, hU, hηU, p, e, hfp, hmin, heval⟩ :=
-    exists_affineOpen_mem_genericPoint_residueFieldIso Y
+    Stacks.AlgebraicGeometry.exists_affineOpen_mem_genericPoint_residueFieldIso Y
   -- Transport the extension structure on `K` from `κ(η)` to `κ(p)` along `e`.
   let _ : Algebra p.asIdeal.ResidueField K :=
     ((algebraMap (Y.residueField (genericPoint Y)) K).comp e.inv.hom).toAlgebra
   have halgK : (algebraMap p.asIdeal.ResidueField K : _ →+* K) =
       (algebraMap (Y.residueField (genericPoint Y)) K).comp e.inv.hom := rfl
-  obtain ⟨_, _⟩ := finite_isSeparable_of_ringEquiv e.commRingCatIsoToRingEquiv halgK
+  obtain ⟨_, _⟩ := Stacks.AlgebraicGeometry.finite_isSeparable_of_ringEquiv e.commRingCatIsoToRingEquiv halgK
   -- The ring-theoretic input.
   obtain ⟨a, ha, hall⟩ :=
     Stacks.GeometricComponents.exists_notMem_forall_isLocalization_finiteEtale p.asIdeal
@@ -477,10 +477,10 @@ theorem spreadsOutFiniteSeparableResidueExtension (Y : Scheme.{u}) [IrreducibleS
   have hV : IsAffineOpen (Y.basicOpen a) := hU.basicOpen a
   have hloc : IsLocalization.Away a Γ(Y, Y.basicOpen a) := hU.isLocalization_basicOpen a
   have hηV : genericPoint Y ∈ Y.basicOpen a :=
-    mem_basicOpen_of_notMem_of_evaluation hηU p.asIdeal e heval ha
+    Stacks.AlgebraicGeometry.mem_basicOpen_of_notMem_of_evaluation hηU p.asIdeal e heval ha
   obtain ⟨B, _, _, q, hq, hfin, het, hsurjc, ε, hnil, hcompat⟩ := hall Γ(Y, Y.basicOpen a)
   -- The cover.
-  obtain ⟨_, _, _⟩ := isFinite_etale_surjective_SpecMap_algebraMap hsurjc
+  obtain ⟨_, _, _⟩ := Stacks.AlgebraicGeometry.isFinite_etale_surjective_SpecMap_algebraMap hsurjc
   have hirrB : IrreducibleSpace (PrimeSpectrum B) := by
     rwa [PrimeSpectrum.irreducibleSpace_iff_isPrime_nilradical, hnil]
   have hgenq : IsGenericPoint (⟨q, hq⟩ : PrimeSpectrum B) Set.univ := by
@@ -489,9 +489,9 @@ theorem spreadsOutFiniteSeparableResidueExtension (Y : Scheme.{u}) [IrreducibleS
   -- The generic point of the cover lies over the generic point of `Y`.
   have hgenPt : ((Spec.map (CommRingCat.ofHom (algebraMap Γ(Y, Y.basicOpen a) B)) ≫
       hV.isoSpec.inv) ≫ (Y.basicOpen a).ι) (⟨q, hq⟩ : PrimeSpectrum B) = genericPoint Y :=
-    comp_ι_apply_eq_genericPoint hηV _ hgenq
+    Stacks.AlgebraicGeometry.comp_ι_apply_eq_genericPoint hηV _ hgenq
   -- The residue field identification.
-  have hkey := evaluation_residueFieldMap_eq_of_eq_fromSpec_SpecMap hV
+  have hkey := Stacks.AlgebraicGeometry.evaluation_residueFieldMap_eq_of_eq_fromSpec_SpecMap hV
     (CommRingCat.ofHom (algebraMap Γ(Y, Y.basicOpen a) B)) (⟨q, hq⟩ : PrimeSpectrum B) _ rfl _
     (by rw [Category.assoc, IsAffineOpen.isoSpec_inv_ι]) (genericPoint Y) hgenPt hηV
   refine ⟨Y.basicOpen a, ⟨genericPoint Y, hηV⟩, Spec (CommRingCat.of B),
@@ -500,10 +500,10 @@ theorem spreadsOutFiniteSeparableResidueExtension (Y : Scheme.{u}) [IrreducibleS
     (⟨q, hq⟩ : PrimeSpectrum B), hgenq, hgenPt,
     (Scheme.Spec.residueFieldIso (CommRingCat.of B) (⟨q, hq⟩ : PrimeSpectrum B)).trans
       ε.toCommRingCatIso, ?_⟩
-  refine residueField_hom_ext_of_evaluation hηU p.asIdeal e heval ?_
+  refine Stacks.AlgebraicGeometry.residueField_hom_ext_of_evaluation hηU p.asIdeal e heval ?_
   have hkeyres := Y.presheaf.map (homOfLE (Y.basicOpen_le a)).op ≫= hkey
   simp only [← Category.assoc] at hkeyres
-  rw [evaluation_res (X := Y) (homOfLE (Y.basicOpen_le a)) hηV] at hkeyres
+  rw [Stacks.AlgebraicGeometry.evaluation_res (X := Y) (homOfLE (Y.basicOpen_le a)) hηV] at hkeyres
   have hRHS : CommRingCat.ofHom (algebraMap (Y.residueField (genericPoint Y)) K) =
       e.hom ≫ CommRingCat.ofHom (algebraMap p.asIdeal.ResidueField K) :=
     CommRingCat.hom_ext (RingHom.ext fun y => (congrArg (algebraMap _ K)

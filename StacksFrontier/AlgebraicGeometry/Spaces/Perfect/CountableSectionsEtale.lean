@@ -42,6 +42,7 @@ exactly that choice, made a parameter here instead of being fixed. The triangle 
 Stacks 0CRS produces, so the two compose directly.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -49,16 +50,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AddCommGrpCat (HasCountableCohomology)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.Stacks.AddCommGrpCat (HasCountableCohomology)
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   [HasDerivedCategory.{w} AddCommGrpCat.{u}]
 
 /-- **The Mayer–Vietoris step for countability.** Given the Mayer–Vietoris distinguished triangle
@@ -97,7 +99,7 @@ This is the second and third paragraphs of the proof of Stacks 0CRU: the inducti
 Stacks 08GP reduces the lemma to the affine case together with the Mayer–Vietoris step, and the
 latter is `hasCountableCohomology_of_edsSectionsTriangle`. -/
 theorem hasCountableCohomology_of_qcqs_etale
-    (hZ : B.Contains (⊤_ Scheme.{u})) (X : AlgebraicSpaces B S hS)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (X : AlgebraicSpaces B S hS)
     (RΓ : (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) → (Y ⟶ X.obj) →
       DerivedCategory AddCommGrpCat.{u})
     (haff : ∀ V : SpacesEtale B S hS X, IsAffineSpace B S hS V.obj.left.obj →
@@ -108,10 +110,10 @@ theorem hasCountableCohomology_of_qcqs_etale
       ∃ (fU : RΓ W.obj.left.obj W.obj.hom.hom ⟶ RΓ U.toFunctor (U.ι ≫ W.obj.hom.hom))
         (fV : RΓ W.obj.left.obj W.obj.hom.hom ⟶ RΓ V.obj.left.obj V.obj.hom.hom)
         (gU : RΓ U.toFunctor (U.ι ≫ W.obj.hom.hom) ⟶
-          RΓ (pullback U.ι f) (pullback.fst U.ι f ≫ U.ι ≫ W.obj.hom.hom))
+          RΓ (Limits.pullback U.ι f) (pullback.fst U.ι f ≫ U.ι ≫ W.obj.hom.hom))
         (gV : RΓ V.obj.left.obj V.obj.hom.hom ⟶
-          RΓ (pullback U.ι f) (pullback.fst U.ι f ≫ U.ι ≫ W.obj.hom.hom))
-        (δ : RΓ (pullback U.ι f) (pullback.fst U.ι f ≫ U.ι ≫ W.obj.hom.hom) ⟶
+          RΓ (Limits.pullback U.ι f) (pullback.fst U.ι f ≫ U.ι ≫ W.obj.hom.hom))
+        (δ : RΓ (Limits.pullback U.ι f) (pullback.fst U.ι f ≫ U.ι ≫ W.obj.hom.hom) ⟶
           (RΓ W.obj.left.obj W.obj.hom.hom)⟦(1 : ℤ)⟧),
         Triangle.mk (biprod.lift fU fV) (biprod.desc gU (-gV)) δ ∈
           distTriang (DerivedCategory AddCommGrpCat.{u})) :
@@ -161,14 +163,14 @@ consumed by this proof: in the source argument perfectness is used exactly insid
 and inside the reduction of `Ext` to cohomology, and both of those are the hypotheses `haff` and
 `hExt`. The binder is therefore written `_hE`. -/
 @[stacks 0CRU "the sets Ext^i(E|_U, K|_U)"]
-theorem countable_ext_of_qcqs_etale (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem countable_ext_of_qcqs_etale (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (K : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property)
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
     (_hE : RingedSite.IsPerfect (smallEtaleRingedSite B S hS X.obj X.property) E)
     (RΓ : (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) → (Y ⟶ X.obj) →
       DerivedCategory AddCommGrpCat.{u})
     (hExt : ∀ (Y : SpacesEtale B S hS X) (hY : IsEtale B S hS Y.obj.hom.hom) (j : ℤ),
-      Nonempty (DerivedCategory.Ext
+      Nonempty (CategoryTheory.DerivedCategory.Ext
         ((etaleModulePullback.{u, u} B S hS (Y := X) ⟨Y.obj.hom.hom⟩ hY).mapDerivedCategory.obj E)
         ((etaleModulePullback.{u, u} B S hS (Y := X) ⟨Y.obj.hom.hom⟩ hY).mapDerivedCategory.obj
           K.obj) j ≃
@@ -182,17 +184,17 @@ theorem countable_ext_of_qcqs_etale (hZ : B.Contains (⊤_ Scheme.{u}))
       ∃ (fU : RΓ W.obj.left.obj W.obj.hom.hom ⟶ RΓ U.toFunctor (U.ι ≫ W.obj.hom.hom))
         (fV : RΓ W.obj.left.obj W.obj.hom.hom ⟶ RΓ V.obj.left.obj V.obj.hom.hom)
         (gU : RΓ U.toFunctor (U.ι ≫ W.obj.hom.hom) ⟶
-          RΓ (pullback U.ι f) (pullback.fst U.ι f ≫ U.ι ≫ W.obj.hom.hom))
+          RΓ (Limits.pullback U.ι f) (pullback.fst U.ι f ≫ U.ι ≫ W.obj.hom.hom))
         (gV : RΓ V.obj.left.obj V.obj.hom.hom ⟶
-          RΓ (pullback U.ι f) (pullback.fst U.ι f ≫ U.ι ≫ W.obj.hom.hom))
-        (δ : RΓ (pullback U.ι f) (pullback.fst U.ι f ≫ U.ι ≫ W.obj.hom.hom) ⟶
+          RΓ (Limits.pullback U.ι f) (pullback.fst U.ι f ≫ U.ι ≫ W.obj.hom.hom))
+        (δ : RΓ (Limits.pullback U.ι f) (pullback.fst U.ι f ≫ U.ι ≫ W.obj.hom.hom) ⟶
           (RΓ W.obj.left.obj W.obj.hom.hom)⟦(1 : ℤ)⟧),
         Triangle.mk (biprod.lift fU fV) (biprod.desc gU (-gV)) δ ∈
           distTriang (DerivedCategory AddCommGrpCat.{u}))
     (U : SpacesEtale B S hS X) (hU : IsEtale B S hS U.obj.hom.hom)
     (hUqc : IsQuasiCompactSpace B S hS U.obj.left.obj)
     (hUqs : IsAbsolutelyQuasiSeparated B S hS hZ U.obj.left.obj) (i : ℤ) :
-    Countable (DerivedCategory.Ext
+    Countable (CategoryTheory.DerivedCategory.Ext
       ((etaleModulePullback.{u, u} B S hS (Y := X) ⟨U.obj.hom.hom⟩ hU).mapDerivedCategory.obj E)
       ((etaleModulePullback.{u, u} B S hS (Y := X) ⟨U.obj.hom.hom⟩ hU).mapDerivedCategory.obj K.obj)
       i) := by
@@ -206,3 +208,4 @@ end Clauses
 end AlgebraicGeometry.Space
 
 end
+end Stacks

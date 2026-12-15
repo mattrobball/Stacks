@@ -108,6 +108,7 @@ of the forms remain hypotheses because the family of forms is a carried paramete
 * [Stacks Project, Tag 07J9](https://stacks.math.columbia.edu/tag/07J9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -117,8 +118,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open DividedPowers
-open scoped TensorProduct
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u v w uI
 
@@ -136,14 +137,14 @@ variable (p : ℕ) (D : Type u) [CommRing D] (Omega : Type v) [AddCommGroup Omeg
 /-- **An element of `pⁿ (M ⊗_D Ω)` has level-`n` value zero in the completion.**  The level-`n`
 value of the image of `y` is the class of `y` modulo `pⁿ`. -/
 theorem toCompletedTensor_val_eq_zero_of_mem (n : ℕ) {y : M ⊗[D] Omega}
-    (hy : y ∈ ((pAdicIdeal (A := D) p) ^ n • ⊤ : Submodule D (M ⊗[D] Omega))) :
+    (hy : y ∈ ((DividedPowers.pAdicIdeal (A := D) p) ^ n • ⊤ : Submodule D (M ⊗[D] Omega))) :
     (toCompletedTensor p D Omega M y).val n = 0 := by
   rw [AdicCompletion.of_apply, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
   exact hy
 
 /-- **The ring element `pⁿ` lies in the `n`-th power of the `p`-adic ideal.** -/
-theorem pow_mem_pAdicIdeal_pow (n : ℕ) : ((p : D) ^ n) ∈ (pAdicIdeal (A := D) p) ^ n := by
-  rw [pAdicIdeal, Ideal.span_singleton_pow]
+theorem pow_mem_pAdicIdeal_pow (n : ℕ) : ((p : D) ^ n) ∈ (DividedPowers.pAdicIdeal (A := D) p) ^ n := by
+  rw [DividedPowers.pAdicIdeal, Ideal.span_singleton_pow]
   exact Ideal.mem_span_singleton_self _
 
 /-- **A pure tensor whose left factor lies in `pⁿ M` has level-`n` value zero.**  This is the one
@@ -161,7 +162,7 @@ theorem toCompletedTensor_tmul_val_eq_zero_of_mem_pPowSmul (n : ℕ) {x : M} (om
 theorem val_sum_apply {α : Type*} (t : Finset α) (f : α → CompletedTensor p D Omega M) (n : ℕ) :
     (∑ a ∈ t, f a).val n = ∑ a ∈ t, (f a).val n := by
   simp only [← AdicCompletion.eval_apply]
-  exact map_sum (AdicCompletion.eval (pAdicIdeal (A := D) p) (M ⊗[D] Omega) n) f t
+  exact map_sum (AdicCompletion.eval (DividedPowers.pAdicIdeal (A := D) p) (M ⊗[D] Omega) n) f t
 
 end Val
 
@@ -215,8 +216,8 @@ of a `D`-linear map, hence computed level by level by `AdicCompletion.map_val_ap
 theorem wedgeMap_val_congr (i n : ℕ) (ω : Om i) (x y : CompletedTensor p D (Om 1) M)
     (h : x.val n = y.val n) :
     (wedgeMap p D Om wedge M i ω x).val n = (wedgeMap p D Om wedge M i ω y).val n := by
-  change (AdicCompletion.map (pAdicIdeal (A := D) p) (LinearMap.lTensor M (wedge i ω)) x).val n =
-    (AdicCompletion.map (pAdicIdeal (A := D) p) (LinearMap.lTensor M (wedge i ω)) y).val n
+  change (AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p) (LinearMap.lTensor M (wedge i ω)) x).val n =
+    (AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p) (LinearMap.lTensor M (wedge i ω)) y).val n
   rw [AdicCompletion.map_val_apply, AdicCompletion.map_val_apply, h]
 
 /-- **The differential of `M ⊗^∧_D Ω^*_D` on a pure tensor, at the level `pⁿ`, with the connection
@@ -398,7 +399,7 @@ theorem isSquareZero_of_commute_of_isLevelwiseCoordinateExpansion
   refine AddMonoidHom.ext fun x ↦ ?_
   refine AdicCompletion.ext fun n ↦ ?_
   obtain ⟨z, hz⟩ := Submodule.Quotient.mk_surjective
-    ((pAdicIdeal (A := D) p) ^ n • ⊤ : Submodule D (M ⊗[D] Om i)) (x.val n)
+    ((DividedPowers.pAdicIdeal (A := D) p) ^ n • ⊤ : Submodule D (M ⊗[D] Om i)) (x.val n)
   have hxz : x.val n = (toCompletedTensor p D (Om i) M z).val n := hz.symm
   rw [AddMonoidHom.comp_apply, AddMonoidHom.zero_apply, AdicCompletion.val_zero_apply,
     differential_val_congr p D Om wedge deRham M nabla hleib (i + 1) n _ _
@@ -450,18 +451,18 @@ theorem isLevelExpansionAt_of_support_subset
     CompletedDeRham.IsLevelExpansionAt p D Omega dx nabla theta n t m := by
   classical
   let := completedTensorTopology p D Omega M
-  let := Ideal.adicModuleTopology (pAdicIdeal (A := D) p)
-    ((M ⊗[D] Omega) ⧸ ((pAdicIdeal (A := D) p) ^ n • ⊤ : Submodule D (M ⊗[D] Omega)))
+  let := Ideal.adicModuleTopology (DividedPowers.pAdicIdeal (A := D) p)
+    ((M ⊗[D] Omega) ⧸ ((DividedPowers.pAdicIdeal (A := D) p) ^ n • ⊤ : Submodule D (M ⊗[D] Omega)))
   have : DiscreteTopology ((M ⊗[D] Omega) ⧸
-      ((pAdicIdeal (A := D) p) ^ n • ⊤ : Submodule D (M ⊗[D] Omega))) :=
-    discreteTopology_quotient_pow_smul_top (pAdicIdeal (A := D) p) (M ⊗[D] Omega) n
+      ((DividedPowers.pAdicIdeal (A := D) p) ^ n • ⊤ : Submodule D (M ⊗[D] Omega))) :=
+    discreteTopology_quotient_pow_smul_top (DividedPowers.pAdicIdeal (A := D) p) (M ⊗[D] Omega) n
   have hpush := (hco m).map
-    (AdicCompletion.eval (pAdicIdeal (A := D) p) (M ⊗[D] Omega) n).toAddMonoidHom
-    (continuous_adicCompletion_eval (pAdicIdeal (A := D) p) (M ⊗[D] Omega) n)
+    (AdicCompletion.eval (DividedPowers.pAdicIdeal (A := D) p) (M ⊗[D] Omega) n).toAddMonoidHom
+    (continuous_adicCompletion_eval (DividedPowers.pAdicIdeal (A := D) p) (M ⊗[D] Omega) n)
   have hT : Filter.Tendsto (fun u : Finset ι ↦ ∑ i ∈ u,
-        ((AdicCompletion.eval (pAdicIdeal (A := D) p) (M ⊗[D] Omega) n).toAddMonoidHom ∘
+        ((AdicCompletion.eval (DividedPowers.pAdicIdeal (A := D) p) (M ⊗[D] Omega) n).toAddMonoidHom ∘
           fun i ↦ toCompletedTensor p D Omega M (theta i m ⊗ₜ[D] dx i)) i)
-      Filter.atTop (nhds ((AdicCompletion.eval (pAdicIdeal (A := D) p) (M ⊗[D] Omega) n)
+      Filter.atTop (nhds ((AdicCompletion.eval (DividedPowers.pAdicIdeal (A := D) p) (M ⊗[D] Omega) n)
         (nabla m))) := hpush
   rw [nhds_discrete] at hT
   obtain ⟨t₀, ht₀⟩ := Filter.eventually_atTop.mp (Filter.tendsto_pure.mp hT)
@@ -662,3 +663,4 @@ end Pair
 end Crystalline
 
 end
+end Stacks

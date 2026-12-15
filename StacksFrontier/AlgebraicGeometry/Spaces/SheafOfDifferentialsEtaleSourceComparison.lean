@@ -86,9 +86,10 @@ pattern of `StacksFrontier/AlgebraicGeometry/Spaces/ModulePullbackSpellingBridge
   structure map and their adjunction.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.RingedToposModules (pushforwardModules pullbackAdjPushforwardModules
   inverseImageDerivationEquiv derivationSheafHom
   derivationSheafHom_inverseImageDerivationEquiv)
@@ -96,8 +97,9 @@ open Stacks.Sheaves.RingedToposModules (pushforwardModules pullbackAdjPushforwar
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y U : AlgebraicSpaces B S hS}
 
 /-! ### The two spellings of the adjoint transpose -/
@@ -366,3 +368,4 @@ theorem isIso_of_isSheafOfDifferentialsMap_of_isEtale (a : U ⟶ X) (ha : IsEtal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

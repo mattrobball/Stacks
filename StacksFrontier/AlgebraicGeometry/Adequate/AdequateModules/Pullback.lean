@@ -122,27 +122,27 @@ universe u m
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S T : Scheme.{u}}
+variable {τ : AlgebraicGeometry.CoveringTopology} {S T : Scheme.{u}}
 
 /-- The big `τ`-site over `T` with the cardinal cutoff of a given big `τ`-site `B` over `S`.
 Sharing the cutoff makes the two sites slices of one category of schemes, which is the situation
 of the source: there `(Sch/S)_τ` and `(Sch/T)_τ` are the slices of a single `Sch_α`. -/
-public def BigSite.baseChange (B : BigSite τ S) (hT : schemeSizeBelow B.cutoff T)
-    (J : GrothendieckTopology (Over (⟨T, hT⟩ : SchemeBelow B.cutoff)))
+public def BigSite.baseChange (B : BigSite τ S) (hT : AlgebraicGeometry.schemeSizeBelow B.cutoff T)
+    (J : GrothendieckTopology (Over (⟨T, hT⟩ : AlgebraicGeometry.SchemeBelow B.cutoff)))
     (hJ : Presheaf.IsSheaf J
       (Stacks.Sites.structurePresheaf T
-        (Over.post (ObjectProperty.ι (schemeSizeBelow B.cutoff)))))
+        (Over.post (ObjectProperty.ι (AlgebraicGeometry.schemeSizeBelow B.cutoff)))))
     (hchosen :
-      (τ = .zariski ∧ ∃ Z : BigZariskiSite.{u}, ∃ hTZ : Z.Contains T,
-          ∃ _e : Z.schemeCardinal = B.cutoff, HEq J (BigZariskiOver.topology Z T hTZ)) ∨
-      (τ = .etale ∧ ∃ E : BigEtaleSite.{u}, ∃ hTE : E.Contains T,
-          ∃ _e : E.cutoff = B.cutoff, HEq J (BigEtaleOver.topology E T hTE)) ∨
-      (τ = .fppf ∧ ∃ P : BigFppfSite.{u}, ∃ hTP : P.Contains T,
-          ∃ _e : P.cutoff = B.cutoff, HEq J (BigFppfOver.topology P T hTP)) ∨
-      (τ = .smooth ∧ ∃ M : BigSmoothSite.{u}, ∃ hTM : T.size < M.cutoff,
-          ∃ _e : M.cutoff = B.cutoff, HEq J (BigSmoothOver.topology M T hTM)) ∨
-      (τ = .syntomic ∧ ∃ Y : BigSyntomicSite.{u}, ∃ hTY : Y.Contains T,
-          ∃ _e : Y.cutoff = B.cutoff, HEq J (BigSyntomicOver.topology Y T hTY))) :
+      (τ = .zariski ∧ ∃ Z : AlgebraicGeometry.BigZariskiSite.{u}, ∃ hTZ : Z.Contains T,
+          ∃ _e : Z.schemeCardinal = B.cutoff, HEq J (AlgebraicGeometry.BigZariskiOver.topology Z T hTZ)) ∨
+      (τ = .etale ∧ ∃ E : AlgebraicGeometry.BigEtaleSite.{u}, ∃ hTE : E.Contains T,
+          ∃ _e : E.cutoff = B.cutoff, HEq J (AlgebraicGeometry.BigEtaleOver.topology E T hTE)) ∨
+      (τ = .fppf ∧ ∃ P : AlgebraicGeometry.BigFppfSite.{u}, ∃ hTP : P.Contains T,
+          ∃ _e : P.cutoff = B.cutoff, HEq J (AlgebraicGeometry.BigFppfOver.topology P T hTP)) ∨
+      (τ = .smooth ∧ ∃ M : AlgebraicGeometry.BigSmoothSite.{u}, ∃ hTM : (AlgebraicGeometry.Scheme.size T) < M.cutoff,
+          ∃ _e : M.cutoff = B.cutoff, HEq J (AlgebraicGeometry.BigSmoothOver.topology M T hTM)) ∨
+      (τ = .syntomic ∧ ∃ Y : AlgebraicGeometry.BigSyntomicSite.{u}, ∃ hTY : Y.Contains T,
+          ∃ _e : Y.cutoff = B.cutoff, HEq J (AlgebraicGeometry.BigSyntomicOver.topology Y T hTY))) :
     BigSite τ T where
   cutoff := B.cutoff
   base_mem := hT
@@ -152,22 +152,22 @@ public def BigSite.baseChange (B : BigSite τ S) (hT : schemeSizeBelow B.cutoff 
 
 section
 
-variable (B : BigSite τ S) (hT : schemeSizeBelow B.cutoff T)
-  (J : GrothendieckTopology (Over (⟨T, hT⟩ : SchemeBelow B.cutoff)))
+variable (B : BigSite τ S) (hT : AlgebraicGeometry.schemeSizeBelow B.cutoff T)
+  (J : GrothendieckTopology (Over (⟨T, hT⟩ : AlgebraicGeometry.SchemeBelow B.cutoff)))
   (hJ : Presheaf.IsSheaf J
     (Stacks.Sites.structurePresheaf T
-      (Over.post (ObjectProperty.ι (schemeSizeBelow B.cutoff)))))
+      (Over.post (ObjectProperty.ι (AlgebraicGeometry.schemeSizeBelow B.cutoff)))))
   (hchosen :
-    (τ = .zariski ∧ ∃ Z : BigZariskiSite.{u}, ∃ hTZ : Z.Contains T,
-        ∃ _e : Z.schemeCardinal = B.cutoff, HEq J (BigZariskiOver.topology Z T hTZ)) ∨
-    (τ = .etale ∧ ∃ E : BigEtaleSite.{u}, ∃ hTE : E.Contains T,
-        ∃ _e : E.cutoff = B.cutoff, HEq J (BigEtaleOver.topology E T hTE)) ∨
-    (τ = .fppf ∧ ∃ P : BigFppfSite.{u}, ∃ hTP : P.Contains T,
-        ∃ _e : P.cutoff = B.cutoff, HEq J (BigFppfOver.topology P T hTP)) ∨
-    (τ = .smooth ∧ ∃ M : BigSmoothSite.{u}, ∃ hTM : T.size < M.cutoff,
-        ∃ _e : M.cutoff = B.cutoff, HEq J (BigSmoothOver.topology M T hTM)) ∨
-    (τ = .syntomic ∧ ∃ Y : BigSyntomicSite.{u}, ∃ hTY : Y.Contains T,
-        ∃ _e : Y.cutoff = B.cutoff, HEq J (BigSyntomicOver.topology Y T hTY)))
+    (τ = .zariski ∧ ∃ Z : AlgebraicGeometry.BigZariskiSite.{u}, ∃ hTZ : Z.Contains T,
+        ∃ _e : Z.schemeCardinal = B.cutoff, HEq J (AlgebraicGeometry.BigZariskiOver.topology Z T hTZ)) ∨
+    (τ = .etale ∧ ∃ E : AlgebraicGeometry.BigEtaleSite.{u}, ∃ hTE : E.Contains T,
+        ∃ _e : E.cutoff = B.cutoff, HEq J (AlgebraicGeometry.BigEtaleOver.topology E T hTE)) ∨
+    (τ = .fppf ∧ ∃ P : AlgebraicGeometry.BigFppfSite.{u}, ∃ hTP : P.Contains T,
+        ∃ _e : P.cutoff = B.cutoff, HEq J (AlgebraicGeometry.BigFppfOver.topology P T hTP)) ∨
+    (τ = .smooth ∧ ∃ M : AlgebraicGeometry.BigSmoothSite.{u}, ∃ hTM : (AlgebraicGeometry.Scheme.size T) < M.cutoff,
+        ∃ _e : M.cutoff = B.cutoff, HEq J (AlgebraicGeometry.BigSmoothOver.topology M T hTM)) ∨
+    (τ = .syntomic ∧ ∃ Y : AlgebraicGeometry.BigSyntomicSite.{u}, ∃ hTY : Y.Contains T,
+        ∃ _e : Y.cutoff = B.cutoff, HEq J (AlgebraicGeometry.BigSyntomicOver.topology Y T hTY)))
   (f : T ⟶ S)
 
 /-- The index functor of the pullback: a scheme over `T` belonging to the site is a scheme over
@@ -260,22 +260,22 @@ end
 topology of a chosen big site over `T`: it is the topology of the accepted big-site
 construction for `τ`, on the nose. -/
 public theorem BigSite.chosen_overTopology (𝒮 : AlgebraicGeometry.BigSite.{u} τ) (T : Scheme.{u})
-    (hT : T.size < AlgebraicGeometry.cutoff τ 𝒮) :
-    (τ = .zariski ∧ ∃ Z : BigZariskiSite.{u}, ∃ hTZ : Z.Contains T,
+    (hT : (AlgebraicGeometry.Scheme.size T) < AlgebraicGeometry.cutoff τ 𝒮) :
+    (τ = .zariski ∧ ∃ Z : AlgebraicGeometry.BigZariskiSite.{u}, ∃ hTZ : Z.Contains T,
         ∃ _e : Z.schemeCardinal = AlgebraicGeometry.cutoff τ 𝒮,
-          HEq (AlgebraicGeometry.overTopology τ 𝒮 T hT) (BigZariskiOver.topology Z T hTZ)) ∨
-    (τ = .etale ∧ ∃ E : BigEtaleSite.{u}, ∃ hTE : E.Contains T,
+          HEq (AlgebraicGeometry.overTopology τ 𝒮 T hT) (AlgebraicGeometry.BigZariskiOver.topology Z T hTZ)) ∨
+    (τ = .etale ∧ ∃ E : AlgebraicGeometry.BigEtaleSite.{u}, ∃ hTE : E.Contains T,
         ∃ _e : E.cutoff = AlgebraicGeometry.cutoff τ 𝒮,
-          HEq (AlgebraicGeometry.overTopology τ 𝒮 T hT) (BigEtaleOver.topology E T hTE)) ∨
-    (τ = .fppf ∧ ∃ P : BigFppfSite.{u}, ∃ hTP : P.Contains T,
+          HEq (AlgebraicGeometry.overTopology τ 𝒮 T hT) (AlgebraicGeometry.BigEtaleOver.topology E T hTE)) ∨
+    (τ = .fppf ∧ ∃ P : AlgebraicGeometry.BigFppfSite.{u}, ∃ hTP : P.Contains T,
         ∃ _e : P.cutoff = AlgebraicGeometry.cutoff τ 𝒮,
-          HEq (AlgebraicGeometry.overTopology τ 𝒮 T hT) (BigFppfOver.topology P T hTP)) ∨
-    (τ = .smooth ∧ ∃ M : BigSmoothSite.{u}, ∃ hTM : T.size < M.cutoff,
+          HEq (AlgebraicGeometry.overTopology τ 𝒮 T hT) (AlgebraicGeometry.BigFppfOver.topology P T hTP)) ∨
+    (τ = .smooth ∧ ∃ M : AlgebraicGeometry.BigSmoothSite.{u}, ∃ hTM : (AlgebraicGeometry.Scheme.size T) < M.cutoff,
         ∃ _e : M.cutoff = AlgebraicGeometry.cutoff τ 𝒮,
-          HEq (AlgebraicGeometry.overTopology τ 𝒮 T hT) (BigSmoothOver.topology M T hTM)) ∨
-    (τ = .syntomic ∧ ∃ Y : BigSyntomicSite.{u}, ∃ hTY : Y.Contains T,
+          HEq (AlgebraicGeometry.overTopology τ 𝒮 T hT) (AlgebraicGeometry.BigSmoothOver.topology M T hTM)) ∨
+    (τ = .syntomic ∧ ∃ Y : AlgebraicGeometry.BigSyntomicSite.{u}, ∃ hTY : Y.Contains T,
         ∃ _e : Y.cutoff = AlgebraicGeometry.cutoff τ 𝒮,
-          HEq (AlgebraicGeometry.overTopology τ 𝒮 T hT) (BigSyntomicOver.topology Y T hTY)) := by
+          HEq (AlgebraicGeometry.overTopology τ 𝒮 T hT) (AlgebraicGeometry.BigSyntomicOver.topology Y T hTY)) := by
   cases τ with
   | zariski => exact Or.inl ⟨rfl, 𝒮, hT, rfl, HEq.rfl⟩
   | etale => exact Or.inr (Or.inl ⟨rfl, 𝒮, hT, rfl, HEq.rfl⟩)
@@ -288,7 +288,7 @@ the localization of `𝒮` at `T`. This is the source's `(Sch/T)_τ` for a fixed
 takes no hypotheses — its sheaf condition for the presheaf of global functions is
 [Stacks, Tag 03DU], `AlgebraicGeometry.bigSite_structure_isSheaf`. -/
 public def BigSite.ofAmbient (𝒮 : AlgebraicGeometry.BigSite.{u} τ)
-    (T : Scheme.{u}) (hT : T.size < AlgebraicGeometry.cutoff τ 𝒮) :
+    (T : Scheme.{u}) (hT : (AlgebraicGeometry.Scheme.size T) < AlgebraicGeometry.cutoff τ 𝒮) :
     BigSite τ T where
   cutoff := AlgebraicGeometry.cutoff τ 𝒮
   base_mem := hT
@@ -311,7 +311,7 @@ what the `chosen` field of `Stacks.Adequate.BigSite` says, read as a constructio
 statement made for every `BigSite.ofAmbient 𝒮 S hS` is a statement made for every
 `BigSite τ S`. -/
 public theorem BigSite.exists_eq_ofAmbient (B : BigSite τ S) :
-    ∃ (𝒮 : AlgebraicGeometry.BigSite.{u} τ) (hS : S.size < AlgebraicGeometry.cutoff τ 𝒮),
+    ∃ (𝒮 : AlgebraicGeometry.BigSite.{u} τ) (hS : (AlgebraicGeometry.Scheme.size S) < AlgebraicGeometry.cutoff τ 𝒮),
       BigSite.ofAmbient 𝒮 S hS = B := by
   cases τ <;>
   rcases B.chosen with ⟨h, 𝒮, hS, e, ht⟩ | ⟨h, 𝒮, hS, e, ht⟩ | ⟨h, 𝒮, hS, e, ht⟩ |
@@ -325,8 +325,8 @@ public theorem BigSite.exists_eq_ofAmbient (B : BigSite τ S) :
 section Ambient
 
 variable (𝒮 : AlgebraicGeometry.BigSite.{u} τ)
-  (hS : S.size < AlgebraicGeometry.cutoff τ 𝒮)
-  (hT : T.size < AlgebraicGeometry.cutoff τ 𝒮)
+  (hS : (AlgebraicGeometry.Scheme.size S) < AlgebraicGeometry.cutoff τ 𝒮)
+  (hT : (AlgebraicGeometry.Scheme.size T) < AlgebraicGeometry.cutoff τ 𝒮)
 
 /-- Base change of the localization of `𝒮` at `S`, along the localized topology of `𝒮` at `T`,
 is the localization of `𝒮` at `T`. -/
@@ -355,7 +355,7 @@ public theorem isSheaf_pullbackVal (f : T ⟶ S)
         (AlgebraicGeometry.overTopology τ 𝒮 T hT)
         (AlgebraicGeometry.bigSite_structure_isSheaf 𝒮 T hT)
         (BigSite.chosen_overTopology 𝒮 T hT) f F).presheaf =
-      (Over.map (ObjectProperty.homMk (P := schemeSizeBelow (AlgebraicGeometry.cutoff τ 𝒮))
+      (Over.map (ObjectProperty.homMk (P := AlgebraicGeometry.schemeSizeBelow (AlgebraicGeometry.cutoff τ 𝒮))
         (X := ⟨T, hT⟩) (Y := ⟨S, hS⟩) f)).op ⋙ F.val.presheaf := rfl
   rw [hpre]
   have hF : Presheaf.IsSheaf (AlgebraicGeometry.overTopology τ 𝒮 S hS) F.val.presheaf :=

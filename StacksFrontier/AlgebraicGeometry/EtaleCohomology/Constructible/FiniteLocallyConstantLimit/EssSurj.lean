@@ -54,13 +54,15 @@ fibre products named by `AlgebraicGeometry.smallEtaleOverlapObj` and
 * [Stacks Project, Tag 04TR](https://stacks.math.columbia.edu/tag/04TR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe t v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Restrict
 
@@ -213,9 +215,9 @@ variable (B : BigEtaleSite.{u})
 
 /-- The first projection of a fibre product along an étale morphism is étale. -/
 public theorem etale_inclusion_map_pullback_fst {X Y Z : B.Scheme} (f : X ⟶ Z) (g : Y ⟶ Z)
-    [Etale (B.inclusion.map g)] : Etale (B.inclusion.map (pullback.fst f g)) :=
+    [AlgebraicGeometry.Etale (B.inclusion.map g)] : AlgebraicGeometry.Etale (B.inclusion.map (pullback.fst f g)) :=
   MorphismProperty.of_isPullback ((IsPullback.of_hasPullback f g).map B.inclusion).flip
-    ‹Etale (B.inclusion.map g)›
+    ‹AlgebraicGeometry.Etale (B.inclusion.map g)›
 
 attribute [local instance] etale_inclusion_map_pullback_fst
 
@@ -227,10 +229,10 @@ public theorem compactSpace_pullback_bigEtale {X Y Z : B.Scheme} (f : X ⟶ Z) (
   have : CompactSpace (B.inclusion.obj Y) := ‹CompactSpace Y.obj›
   have : CompactSpace (B.inclusion.obj X) := ‹CompactSpace X.obj›
   have : QuasiSeparatedSpace (B.inclusion.obj Z) := ‹QuasiSeparatedSpace Z.obj›
-  have : QuasiCompact (B.inclusion.map (pullback.fst f g)) :=
+  have : AlgebraicGeometry.QuasiCompact (B.inclusion.map (pullback.fst f g)) :=
     MorphismProperty.of_isPullback ((IsPullback.of_hasPullback f g).map B.inclusion).flip
-      (inferInstance : QuasiCompact (B.inclusion.map g))
-  exact QuasiCompact.compactSpace_of_compactSpace (B.inclusion.map (pullback.fst f g))
+      (inferInstance : AlgebraicGeometry.QuasiCompact (B.inclusion.map g))
+  exact AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (B.inclusion.map (pullback.fst f g))
 
 /-- A fibre product of two quasi-separated schemes of a big étale site is quasi-separated. -/
 public theorem quasiSeparatedSpace_pullback_bigEtale {X Y Z : B.Scheme} (f : X ⟶ Z) (g : Y ⟶ Z)
@@ -238,10 +240,10 @@ public theorem quasiSeparatedSpace_pullback_bigEtale {X Y Z : B.Scheme} (f : X �
     QuasiSeparatedSpace (pullback f g).obj := by
   have : QuasiSeparatedSpace (B.inclusion.obj Y) := ‹QuasiSeparatedSpace Y.obj›
   have : QuasiSeparatedSpace (B.inclusion.obj X) := ‹QuasiSeparatedSpace X.obj›
-  have : QuasiSeparated (B.inclusion.map (pullback.fst f g)) :=
+  have : AlgebraicGeometry.QuasiSeparated (B.inclusion.map (pullback.fst f g)) :=
     MorphismProperty.of_isPullback ((IsPullback.of_hasPullback f g).map B.inclusion).flip
-      (inferInstance : QuasiSeparated (B.inclusion.map g))
-  exact quasiSeparatedSpace_of_quasiSeparated (B.inclusion.map (pullback.fst f g))
+      (inferInstance : AlgebraicGeometry.QuasiSeparated (B.inclusion.map g))
+  exact AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (B.inclusion.map (pullback.fst f g))
 
 variable {S : B.Scheme}
 
@@ -250,7 +252,7 @@ site through the first factor. -/
 public abbrev smallEtaleOverlapObj (Z₁ Z₂ : SmallEtale B S.obj S.property) :
     SmallEtale B S.obj S.property :=
   ⟨Over.mk (pullback.fst Z₁.obj.hom Z₂.obj.hom ≫ Z₁.obj.hom), by
-    change Etale (B.inclusion.map (pullback.fst Z₁.obj.hom Z₂.obj.hom ≫ Z₁.obj.hom))
+    change AlgebraicGeometry.Etale (B.inclusion.map (pullback.fst Z₁.obj.hom Z₂.obj.hom ≫ Z₁.obj.hom))
     rw [B.inclusion.map_comp]
     infer_instance⟩
 
@@ -453,7 +455,7 @@ public abbrev smallEtaleTripleObj (W₁ W₂ W₃ : SmallEtale B S.obj S.propert
   ⟨Over.mk (pullback.fst (pullback.snd W₁.obj.hom W₂.obj.hom)
       (pullback.fst W₂.obj.hom W₃.obj.hom) ≫ pullback.fst W₁.obj.hom W₂.obj.hom ≫ W₁.obj.hom),
     by
-      change Etale (B.inclusion.map (pullback.fst (pullback.snd W₁.obj.hom W₂.obj.hom)
+      change AlgebraicGeometry.Etale (B.inclusion.map (pullback.fst (pullback.snd W₁.obj.hom W₂.obj.hom)
         (pullback.fst W₂.obj.hom W₃.obj.hom) ≫ pullback.fst W₁.obj.hom W₂.obj.hom ≫ W₁.obj.hom))
       rw [B.inclusion.map_comp, B.inclusion.map_comp]
       infer_instance⟩
@@ -646,13 +648,13 @@ The overlaps are the vertices of their member systems, so each `σ n m` comes fr
 vertex of the member system of each triple overlap, holds at a later stage
 (`AlgebraicGeometry.exists_stage_transport_eq_of_transport_eq`). -/
 public theorem exists_stage_transitions (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj)
     (P : A → Prop) (hloc : SmallEtaleConstantMapsLocallyConstant B A P)
     (hinj : SmallEtaleConstantFaithful B A) [HasLimitsOfSize.{u + 1, u + 1} A]
     (j : I) {K : Type (u + 1)} [Finite K]
     (W : K → SmallEtale B (Dg.obj (op j)).obj (Dg.obj (op j)).property)
-    (hWaff : ∀ n, IsAffine (W n).obj.left.obj) (E : K → A) (hE : ∀ n, P (E n))
+    (hWaff : ∀ n, AlgebraicGeometry.IsAffine (W n).obj.left.obj) (E : K → A) (hE : ∀ n, P (E n))
     (σ : ∀ n m, (constantSheaf (SmallEtale.topology B
         (pullback (smallEtaleOverlapObj B (W n) (W m)).obj.hom (coneStageHom B Dg c hX j)).obj
         (pullback (smallEtaleOverlapObj B (W n) (W m)).obj.hom
@@ -828,9 +830,9 @@ public theorem smallEtaleConstantTransport_transition {S T₁ T₂ Y Y' : B.Sche
 
 /-- The first projection of a fibre product along an étale morphism is étale. -/
 public theorem etale_inclusion_map_pullback_snd {X Y Z : B.Scheme} (f : X ⟶ Z) (g : Y ⟶ Z)
-    [Etale (B.inclusion.map f)] : Etale (B.inclusion.map (pullback.snd f g)) :=
+    [AlgebraicGeometry.Etale (B.inclusion.map f)] : AlgebraicGeometry.Etale (B.inclusion.map (pullback.snd f g)) :=
   MorphismProperty.of_isPullback ((IsPullback.of_hasPullback f g).map B.inclusion)
-    ‹Etale (B.inclusion.map f)›
+    ‹AlgebraicGeometry.Etale (B.inclusion.map f)›
 
 attribute [local instance] etale_inclusion_map_pullback_snd
 
@@ -850,7 +852,7 @@ variable [HasLimitsOfSize.{u + 1, u + 1} A]
 omit [HasLimitsOfSize.{u + 1, u + 1} A] in
 /-- **Two sheaves trivialized on a covering with the same transitions are isomorphic.** -/
 public theorem nonempty_iso_of_trivializations {S : B.Scheme} {K : Type*}
-    {X : K → B.Scheme} (f : ∀ k, X k ⟶ S) [∀ k, Etale (B.inclusion.map (f k))]
+    {X : K → B.Scheme} (f : ∀ k, X k ⟶ S) [∀ k, AlgebraicGeometry.Etale (B.inclusion.map (f k))]
     (hf : Sieve.ofArrows (fun k => SmallEtale.ofEtaleHom B (f k))
       (fun _ => (SmallEtale.finalIsTerminal B S.obj S.property).from _) ∈
         SmallEtale.topology B S.obj S.property (SmallEtale.final B S.obj S.property))
@@ -936,7 +938,7 @@ sheaves glue; the inverse image of the glued sheaf to `X` has the same trivializ
 transitions as `F`, hence is isomorphic to it
 (`AlgebraicGeometry.nonempty_iso_of_trivializations`). -/
 public theorem smallEtaleStagesEssSurj_isTrivialized (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj)
     (P : A → Prop) (hloc : SmallEtaleConstantMapsLocallyConstant B A P)
@@ -1104,7 +1106,7 @@ inverse system of quasi-compact, quasi-separated schemes with affine transition 
 finite locally constant sheaf of sets on `X_étale` is the inverse image of a finite locally
 constant sheaf of sets at some stage. -/
 public theorem smallEtaleStagesEssSurj_isFiniteLocallyConstant_type (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
     SmallEtaleStagesEssSurj B (Type (u + 1)) Dg c hX
@@ -1121,7 +1123,7 @@ public theorem smallEtaleStagesEssSurj_isFiniteLocallyConstant_type (hc : IsLimi
 finite locally constant sheaf of abelian groups on `X_étale` is the inverse image of a finite
 locally constant sheaf of abelian groups at some stage. -/
 public theorem smallEtaleStagesEssSurj_isFiniteLocallyConstant_addCommGrpCat (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
     SmallEtaleStagesEssSurj B AddCommGrpCat.{u + 1} Dg c hX
@@ -1143,7 +1145,7 @@ the inverse image of a locally constant sheaf of `Λ`-modules of finite type at 
 Noetherian hypothesis on `Λ` is needed. -/
 public theorem smallEtaleStagesEssSurj_isFiniteTypeLocallyConstant_moduleCat
     (Λ : Type (u + 1)) [CommRing Λ] (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
     SmallEtaleStagesEssSurj B (ModuleCat.{u + 1} Λ) Dg c hX
@@ -1164,3 +1166,4 @@ end Instances
 end AlgebraicGeometry
 
 end
+end Stacks

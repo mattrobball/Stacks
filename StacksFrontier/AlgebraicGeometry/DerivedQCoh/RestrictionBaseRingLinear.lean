@@ -89,11 +89,11 @@ theorem appTop_res_appIso_inv_apply {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImme
 the restriction `Γ(Y, 𝒪_Y) ⟶ Γ(X, 𝒪_X)`. -/
 theorem restrictFunctor_linear {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f]
     (φ : A →+* Γ(Y, ⊤)) :
-    letI : Linear A Y.Modules := Scheme.linearOfRingHom Y A φ
-    letI : Linear A X.Modules := Scheme.linearOfRingHom X A ((f.appTop).hom.comp φ)
+    letI : Linear A Y.Modules := AlgebraicGeometry.Scheme.linearOfRingHom Y A φ
+    letI : Linear A X.Modules := AlgebraicGeometry.Scheme.linearOfRingHom X A ((f.appTop).hom.comp φ)
     Functor.Linear A (Scheme.Modules.restrictFunctor f) := by
-  let : Linear A Y.Modules := Scheme.linearOfRingHom Y A φ
-  let : Linear A X.Modules := Scheme.linearOfRingHom X A ((f.appTop).hom.comp φ)
+  let : Linear A Y.Modules := AlgebraicGeometry.Scheme.linearOfRingHom Y A φ
+  let : Linear A X.Modules := AlgebraicGeometry.Scheme.linearOfRingHom X A ((f.appTop).hom.comp φ)
   refine { map_smul := ?_ }
   intro M N g a
   ext U x
@@ -123,11 +123,11 @@ theorem restrictFunctor_linear {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion
 /-- **Restriction of unbounded derived modules along an open immersion is `A`-linear.** -/
 theorem derivedRestrict_linear {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f]
     (φ : A →+* Γ(Y, ⊤)) :
-    letI : Linear A Y.Modules := Scheme.linearOfRingHom Y A φ
-    letI : Linear A X.Modules := Scheme.linearOfRingHom X A ((f.appTop).hom.comp φ)
+    letI : Linear A Y.Modules := AlgebraicGeometry.Scheme.linearOfRingHom Y A φ
+    letI : Linear A X.Modules := AlgebraicGeometry.Scheme.linearOfRingHom X A ((f.appTop).hom.comp φ)
     Functor.Linear A (derivedRestrict f) := by
-  let : Linear A Y.Modules := Scheme.linearOfRingHom Y A φ
-  let : Linear A X.Modules := Scheme.linearOfRingHom X A ((f.appTop).hom.comp φ)
+  let : Linear A Y.Modules := AlgebraicGeometry.Scheme.linearOfRingHom Y A φ
+  let : Linear A X.Modules := AlgebraicGeometry.Scheme.linearOfRingHom X A ((f.appTop).hom.comp φ)
   let : Functor.Linear A (Scheme.Modules.restrictFunctor f) := restrictFunctor_linear f φ
   let : PreservesFiniteLimits (Scheme.Modules.restrictFunctor f) :=
     preservesFiniteLimits_restrictFunctor f

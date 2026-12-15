@@ -40,7 +40,7 @@ theorem IsLocallyProjectiveSpace.smooth {H P : Scheme.{u}} {f : H ⟶ P} {m : �
   obtain ⟨V, hyV, e, he⟩ := hbundle y
   refine ⟨V, hyV, ?_⟩
   rw [← he]
-  exact inferInstanceAs (Smooth (e.hom ≫ (projectiveSpaceOver m V.toScheme ↘ V.toScheme)))
+  exact inferInstanceAs (Smooth (e.hom ≫ (AlgebraicGeometry.projectiveSpaceOver m V.toScheme ↘ V.toScheme)))
 
 /-- **A morphism which is Zariski-locally on the target the projective space `ℙᵐ` is smooth of
 relative dimension `m`**: it is smooth, and every fibre is equidimensional of dimension `m`, so

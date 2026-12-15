@@ -67,48 +67,48 @@ namespace AlgebraicGeometry
 most one, hence regular, and over a perfect field regularity of the local ring is smoothness at the
 point (Stacks 0B8X). -/
 @[ega "IV 6.7.5" "special case"]
-theorem smooth_of_isNormal_of_isCurve (k : Type u) [Field k] [PerfectField k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsCurve k f] [IsNormal X] : Smooth f := by
+theorem _root_.Stacks.AlgebraicGeometry.smooth_of_isNormal_of_isCurve (k : Type u) [Field k] [PerfectField k] {X : Scheme.{u}}
+    (f : X ⟶ Spec (.of k)) [Stacks.AlgebraicGeometry.IsCurve k f] [Stacks.AlgebraicGeometry.IsNormal X] : Smooth f := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : LocallyOfFinitePresentation f :=
     LocallyOfFinitePresentation.iff_locallyOfFiniteType.2 inferInstance
-  have hreg := isRegular_of_isNormal_of_topologicalKrullDim_le_one X
-    (IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le
+  have hreg := Stacks.AlgebraicGeometry.isRegular_of_isNormal_of_topologicalKrullDim_le_one X
+    (Stacks.AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le
   rw [← Scheme.Hom.smoothLocus_eq_top_iff, ← top_le_iff]
   intro x _
   have hx : IsRegularLocalRing (X.presheaf.stalk x) :=
-    (((isRegular_tfae X).out 1 2 rfl rfl).mp hreg).2 x
-  have hsm : InfinitesimalLifting.SmoothAt f x := by
-    have h := smoothAt_locus_eq_regular_locus k f
+    (((Stacks.AlgebraicGeometry.isRegular_tfae X).out 1 2 rfl rfl).mp hreg).2 x
+  have hsm : Stacks.InfinitesimalLifting.SmoothAt f x := by
+    have h := Stacks.AlgebraicGeometry.smoothAt_locus_eq_regular_locus k f
     rw [Set.ext_iff] at h
     exact (h x).2 hx
-  exact InfinitesimalLifting.SmoothAt.formallySmooth_stalkMap f x hsm
+  exact Stacks.InfinitesimalLifting.SmoothAt.formallySmooth_stalkMap f x hsm
 
 /-- **A proper normal irreducible scheme of dimension one over a perfect field is a smooth
 projective curve.** -/
-theorem isCurve_smooth_isProjectiveVariety_of_isNormal (k : Type u) [Field k] [PerfectField k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [IsNormal X] [IrreducibleSpace X]
+theorem _root_.Stacks.AlgebraicGeometry.isCurve_smooth_isProjectiveVariety_of_isNormal (k : Type u) [Field k] [PerfectField k]
+    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [Stacks.AlgebraicGeometry.IsNormal X] [IrreducibleSpace X]
     (hdim : topologicalKrullDim X = 1) :
-    IsCurve k f ∧ Smooth f ∧ IsProjectiveVariety k f := by
+    Stacks.AlgebraicGeometry.IsCurve k f ∧ Smooth f ∧ Stacks.AlgebraicGeometry.IsProjectiveVariety k f := by
   have : IsIntegral X := isIntegral_of_irreducibleSpace_of_isReduced X
-  have : IsCurve k f := { topologicalKrullDim_eq_one := hdim }
-  exact ⟨inferInstance, smooth_of_isNormal_of_isCurve k f,
-    { isProjective := isProjectiveMorphism_of_isProper_of_isCurve k f }⟩
+  have : Stacks.AlgebraicGeometry.IsCurve k f := { topologicalKrullDim_eq_one := hdim }
+  exact ⟨inferInstance, Stacks.AlgebraicGeometry.smooth_of_isNormal_of_isCurve k f,
+    { isProjective := Stacks.AlgebraicGeometry.isProjectiveMorphism_of_isProper_of_isCurve k f }⟩
 
 /-- **The scalar extension of a smooth projective curve over an algebraically closed field is a
 smooth projective curve.** It is integral, the curve being geometrically integral; of dimension
 one, the dimension being invariant under extension of the ground field; smooth and proper by base
 change; and projective, being a proper curve. -/
-theorem isCurve_smooth_isProjectiveVariety_scalarExtension (k k' : Type u) [Field k] [Field k']
-    [Algebra k k'] [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f]
+theorem _root_.Stacks.AlgebraicGeometry.isCurve_smooth_isProjectiveVariety_scalarExtension (k k' : Type u) [Field k] [Field k']
+    [Algebra k k'] [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [Stacks.AlgebraicGeometry.IsCurve k f]
     [Smooth f] [IsProper f] :
-    IsCurve k' (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k k')))) ∧
+    Stacks.AlgebraicGeometry.IsCurve k' (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k k')))) ∧
       Smooth (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k k')))) ∧
-      IsProjectiveVariety k' (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k k')))) := by
+      Stacks.AlgebraicGeometry.IsProjectiveVariety k' (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k k')))) := by
   let f' := pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k k')))
   have : GeometricallyIrreducible f :=
-    geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k X f
-  have : GeometricallyReduced f := geometricallyReduced_of_isReduced f
+    Stacks.AlgebraicGeometry.geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k X f
+  have : GeometricallyReduced f := Stacks.AlgebraicGeometry.geometricallyReduced_of_isReduced f
   have : GeometricallyIntegral f :=
     GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible f
   have : LocallyOfFinitePresentation f :=
@@ -118,12 +118,12 @@ theorem isCurve_smooth_isProjectiveVariety_scalarExtension (k k' : Type u) [Fiel
     inferInstance
   have hdim : topologicalKrullDim
       (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k'))) : Scheme.{u}) = 1 := by
-    rw [topologicalKrullDim_baseChange k k' (pullback.fst _ _) f' f
+    rw [Stacks.AlgebraicGeometry.topologicalKrullDim_baseChange k k' (pullback.fst _ _) f' f
       (IsPullback.of_hasPullback _ _)]
-    exact IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)
-  have : IsCurve k' f' := { topologicalKrullDim_eq_one := hdim }
+    exact Stacks.AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)
+  have : Stacks.AlgebraicGeometry.IsCurve k' f' := { topologicalKrullDim_eq_one := hdim }
   exact ⟨inferInstance, inferInstance,
-    { isProjective := isProjectiveMorphism_of_isProper_of_isCurve k' f' }⟩
+    { isProjective := Stacks.AlgebraicGeometry.isProjectiveMorphism_of_isProper_of_isCurve k' f' }⟩
 
 end AlgebraicGeometry
 
@@ -149,7 +149,7 @@ smooth projective curve over an algebraically closed field `K`, `n` invertible i
 `H^q(X, ℤ/n)` is `μ_n`-cohomology, so `#H¹ = #Pic(X)[n]`, `H² ≅ Pic(X)/n`, and `H^q = 0` for
 `q ≥ 3`. -/
 theorem nat_card_sheafH_constant_zmod_of_isCurve {K : Type u} [Field K] [IsAlgClosed K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of K)) [IsCurve K f] [Smooth f] [IsProjectiveVariety K f]
+    {X : Scheme.{u}} (f : X ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K f] [Smooth f] [AlgebraicGeometry.IsProjectiveVariety K f]
     (n : ℕ) (hn : IsUnit (n : K)) :
     Nat.card (Sheaf.H.{u + 1} ((constantSheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}).obj
         (AddCommGrpCat.of (ULift.{u + 1} (ZMod n)))) 1) =
@@ -188,28 +188,28 @@ an algebraically closed field `K` and every `n` invertible in `K`
 Then an injective restriction map `H^q(C, ℤ/ℓ) ⟶ H^q(C_{k'}, ℤ/ℓ)` is surjective. -/
 theorem surjective_etaleCohomologyRestrictionMap_constant_zmod_of_picard
     (hPic : ∀ (K : Type u) [Field K] [IsAlgClosed K] {X : Scheme.{u}} (f : X ⟶ Spec (.of K))
-      [IsCurve K f] [Smooth f] [IsProjectiveVariety K f] (n : ℕ), IsUnit (n : K) →
+      [AlgebraicGeometry.IsCurve K f] [Smooth f] [AlgebraicGeometry.IsProjectiveVariety K f] (n : ℕ), IsUnit (n : K) →
         Nat.card (AddSubgroup.torsionBy (Stacks.Picard.ofScheme X) (n : ℤ)) =
           n ^ (2 * AlgebraicGeometry.genus f))
     (hdiv : ∀ (K : Type u) [Field K] [IsAlgClosed K] {X : Scheme.{u}} (f : X ⟶ Spec (.of K))
-      [IsCurve K f] [Smooth f] [IsProjectiveVariety K f] (n : ℕ), IsUnit (n : K) →
+      [AlgebraicGeometry.IsCurve K f] [Smooth f] [AlgebraicGeometry.IsProjectiveVariety K f] (n : ℕ), IsUnit (n : K) →
         Nonempty (Stacks.Picard.ofScheme X ⧸
           (nsmulAddMonoidHom n : Stacks.Picard.ofScheme X →+ Stacks.Picard.ofScheme X).range ≃+
             ZMod n))
     (k k' : Type u) [Field k] [Field k'] [Algebra k k'] [IsAlgClosed k] [IsAlgClosed k']
     (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓk : (ℓ : k) ≠ 0) (q : ℕ) {C : Scheme.{u}} (πC : C ⟶ Spec (.of k))
-    [IsProper πC] [IsNormal C] [IrreducibleSpace C] (hdim : topologicalKrullDim C = 1)
+    [IsProper πC] [AlgebraicGeometry.IsNormal C] [IrreducibleSpace C] (hdim : topologicalKrullDim C = 1)
     (hinj : Function.Injective (etaleCohomologyRestrictionMap.{u, 0, u + 1}
       (scalarExtensionFst k k' πC) ((constantSheaf C.smallEtaleTopology
         AddCommGrpCat.{u + 1}).obj (AddCommGrpCat.of (ULift.{u + 1} (ZMod ℓ)))) q)) :
     Function.Surjective (etaleCohomologyRestrictionMap.{u, 0, u + 1}
       (scalarExtensionFst k k' πC) ((constantSheaf C.smallEtaleTopology
         AddCommGrpCat.{u + 1}).obj (AddCommGrpCat.of (ULift.{u + 1} (ZMod ℓ)))) q) := by
-  obtain ⟨_, _, _⟩ := isCurve_smooth_isProjectiveVariety_of_isNormal k πC hdim
+  obtain ⟨_, _, _⟩ := AlgebraicGeometry.isCurve_smooth_isProjectiveVariety_of_isNormal k πC hdim
   let f' := pullback.snd πC (Spec.map (CommRingCat.ofHom (algebraMap k k')))
-  obtain ⟨_, _, _⟩ := isCurve_smooth_isProjectiveVariety_scalarExtension k k' πC
+  obtain ⟨_, _, _⟩ := AlgebraicGeometry.isCurve_smooth_isProjectiveVariety_scalarExtension k k' πC
   have hgenus : AlgebraicGeometry.genus f' = AlgebraicGeometry.genus πC :=
-    genus_baseChange k k' (pullback.fst _ _) f' πC (IsPullback.of_hasPullback _ _)
+    AlgebraicGeometry.genus_baseChange k k' (pullback.fst _ _) f' πC (IsPullback.of_hasPullback _ _)
   have hℓu : IsUnit (ℓ : k) := hℓk.isUnit
   have hℓu' : IsUnit (ℓ : k') := by
     have := hℓu.map (algebraMap k k')
@@ -261,11 +261,11 @@ injectivity of restriction to the scalar extension for every abelian sheaf on ev
 restriction `H^q(X, F) ⟶ H^q(X_{k'}, F)` is bijective. -/
 theorem bijective_etaleCohomologyRestrictionMap_of_torsion_of_curve_of_picard
     (hPic : ∀ (K : Type u) [Field K] [IsAlgClosed K] {X : Scheme.{u}} (f : X ⟶ Spec (.of K))
-      [IsCurve K f] [Smooth f] [IsProjectiveVariety K f] (n : ℕ), IsUnit (n : K) →
+      [AlgebraicGeometry.IsCurve K f] [Smooth f] [AlgebraicGeometry.IsProjectiveVariety K f] (n : ℕ), IsUnit (n : K) →
         Nat.card (AddSubgroup.torsionBy (Stacks.Picard.ofScheme X) (n : ℤ)) =
           n ^ (2 * AlgebraicGeometry.genus f))
     (hdiv : ∀ (K : Type u) [Field K] [IsAlgClosed K] {X : Scheme.{u}} (f : X ⟶ Spec (.of K))
-      [IsCurve K f] [Smooth f] [IsProjectiveVariety K f] (n : ℕ), IsUnit (n : K) →
+      [AlgebraicGeometry.IsCurve K f] [Smooth f] [AlgebraicGeometry.IsProjectiveVariety K f] (n : ℕ), IsUnit (n : K) →
         Nonempty (Stacks.Picard.ofScheme X ⧸
           (nsmulAddMonoidHom n : Stacks.Picard.ofScheme X →+ Stacks.Picard.ofScheme X).range ≃+
             ZMod n))
@@ -282,7 +282,7 @@ theorem bijective_etaleCohomologyRestrictionMap_of_torsion_of_curve_of_picard
   bijective_etaleCohomologyRestrictionMap_of_torsion_of_curve_of_isAlgClosed k k' hinj
     (fun ℓ hℓ hℓk r C πC hC hn hirr hCdim =>
       have : IsProper πC := hC
-      have : IsNormal C := hn
+      have : AlgebraicGeometry.IsNormal C := hn
       have : IrreducibleSpace C := hirr
       surjective_etaleCohomologyRestrictionMap_constant_zmod_of_picard hPic hdiv k k' ℓ hℓ hℓk r
         πC hCdim (hinj C πC hC hCdim.le _ r))
@@ -292,11 +292,11 @@ theorem bijective_etaleCohomologyRestrictionMap_of_torsion_of_curve_of_picard
 injectivity and the Picard group.** -/
 theorem properBaseChangeOverAlgClosed_of_picard
     (hPic : ∀ (K : Type u) [Field K] [IsAlgClosed K] {X : Scheme.{u}} (f : X ⟶ Spec (.of K))
-      [IsCurve K f] [Smooth f] [IsProjectiveVariety K f] (n : ℕ), IsUnit (n : K) →
+      [AlgebraicGeometry.IsCurve K f] [Smooth f] [AlgebraicGeometry.IsProjectiveVariety K f] (n : ℕ), IsUnit (n : K) →
         Nat.card (AddSubgroup.torsionBy (Stacks.Picard.ofScheme X) (n : ℤ)) =
           n ^ (2 * AlgebraicGeometry.genus f))
     (hdiv : ∀ (K : Type u) [Field K] [IsAlgClosed K] {X : Scheme.{u}} (f : X ⟶ Spec (.of K))
-      [IsCurve K f] [Smooth f] [IsProjectiveVariety K f] (n : ℕ), IsUnit (n : K) →
+      [AlgebraicGeometry.IsCurve K f] [Smooth f] [AlgebraicGeometry.IsProjectiveVariety K f] (n : ℕ), IsUnit (n : K) →
         Nonempty (Stacks.Picard.ofScheme X ⧸
           (nsmulAddMonoidHom n : Stacks.Picard.ofScheme X →+ Stacks.Picard.ofScheme X).range ≃+
             ZMod n))
@@ -318,11 +318,11 @@ proper over `k` of dimension at most one and `F` a torsion abelian sheaf, restri
 and the Picard facts `hPic`, `hdiv`. -/
 theorem etaleCohomologyRestrictionMap_bijective_of_isSepClosed_of_picard
     (hPic : ∀ (K : Type u) [Field K] [IsAlgClosed K] {X : Scheme.{u}} (f : X ⟶ Spec (.of K))
-      [IsCurve K f] [Smooth f] [IsProjectiveVariety K f] (n : ℕ), IsUnit (n : K) →
+      [AlgebraicGeometry.IsCurve K f] [Smooth f] [AlgebraicGeometry.IsProjectiveVariety K f] (n : ℕ), IsUnit (n : K) →
         Nat.card (AddSubgroup.torsionBy (Stacks.Picard.ofScheme X) (n : ℤ)) =
           n ^ (2 * AlgebraicGeometry.genus f))
     (hdiv : ∀ (K : Type u) [Field K] [IsAlgClosed K] {X : Scheme.{u}} (f : X ⟶ Spec (.of K))
-      [IsCurve K f] [Smooth f] [IsProjectiveVariety K f] (n : ℕ), IsUnit (n : K) →
+      [AlgebraicGeometry.IsCurve K f] [Smooth f] [AlgebraicGeometry.IsProjectiveVariety K f] (n : ℕ), IsUnit (n : K) →
         Nonempty (Stacks.Picard.ofScheme X ⧸
           (nsmulAddMonoidHom n : Stacks.Picard.ofScheme X →+ Stacks.Picard.ofScheme X).range ≃+
             ZMod n))

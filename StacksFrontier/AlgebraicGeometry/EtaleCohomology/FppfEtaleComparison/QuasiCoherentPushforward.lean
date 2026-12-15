@@ -158,14 +158,16 @@ elaborator, since it unfolds `CategoryTheory.Abelian.Ext` and with it the `Shrin
 * [Stacks Project, Tag 04HR](https://stacks.math.columbia.edu/tag/04HR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.ModuleDirectImageOnACover
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Continuity of a functor of sites is antitone in the topology of its source.**  A sheaf of
 types for the finer topology on the target restricts to a sheaf for the finer topology on the
@@ -195,7 +197,7 @@ public theorem BigFppfSite.toBigEtaleSite_topology_le (B : BigFppfSite.{u}) :
 /-- **The localized big étale topology carried by a big fppf site is coarser than the localized
 fppf topology.**  The big étale site of Stacks 03FF has `B`'s own category, and its covering
 families are those chosen by `B` which are étale coverings. -/
-public theorem bigEtaleOver_topology_le_fppf (B : BigFppfSite.{u}) (S : Scheme.{u})
+public theorem bigEtaleOver_topology_le_fppf (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     BigEtaleOver.topology B.toBigEtaleSite S hS ≤ BigFppfOver.baseOverTopology B S hS .fppf :=
   (bigEtaleOver_topology_eq B.toBigEtaleSite S hS).le.trans
@@ -203,7 +205,7 @@ public theorem bigEtaleOver_topology_le_fppf (B : BigFppfSite.{u}) (S : Scheme.{
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : S.Modules) [F.IsQuasicoherent]
 
 /-! ### The change of topology `ε_S` -/
@@ -367,13 +369,13 @@ public theorem isZero_sheafCohomology_baseAssociatedSheaf_affine
         (FibredSite.baseRingStructureSheaf B S hS .fppf)).obj
       (baseAssociatedSheaf B S hS F .fppf)) p W) := by
   have : (overToSlice CoveringTopology.fppf B S hS).IsContinuous
-      (overTopology CoveringTopology.fppf B S hS) (Scheme.fpqcTopology.{u}.over S) :=
+      (overTopology CoveringTopology.fppf B S hS) (AlgebraicGeometry.Scheme.fpqcTopology.{u}.over S) :=
     isContinuous_overToSlice_fpqc CoveringTopology.fppf B S hS
   have hX : (SheafOfModules.toSheaf
         (FibredSite.baseRingStructureSheaf B S hS .fppf)).obj
         (baseAssociatedSheaf B S hS F .fppf) =
       ((overToSlice CoveringTopology.fppf B S hS).sheafPushforwardContinuous AddCommGrpCat.{u}
-        (overTopology CoveringTopology.fppf B S hS) (Scheme.fpqcTopology.{u}.over S)).obj
+        (overTopology CoveringTopology.fppf B S hS) (AlgebraicGeometry.Scheme.fpqcTopology.{u}.over S)).obj
           (fpqcOverAssociatedSheaf S F) := rfl
   rw [hX]
   exact isZero_sheafCohomology_succ_overAffine S F .fppf B hS W hW p hp
@@ -399,7 +401,7 @@ private theorem isZero_rightDerived_evaluation_baseAssociatedSheaf_affine
     [HasExt.{u + 1} (Sheaf (baseOverTopology B S hS .fppf) AddCommGrpCat.{u})]
     [HasExt.{u + 1} (SheafOfModules.{u} (FibredSite.baseRingStructureSheaf B S hS .fppf))]
     (W : BigFppfOver B S hS) (hW : IsAffineOver B S hS W) (p : ℕ) (hp : 0 < p) :
-    IsZero (((SheafOfModules.evaluation (FibredSite.baseRingStructureSheaf B S hS .fppf)
+    IsZero (((_root_.SheafOfModules.evaluation (FibredSite.baseRingStructureSheaf B S hS .fppf)
       (op W)).rightDerived p).obj (baseAssociatedSheaf B S hS F .fppf)) := by
   obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, by omega⟩
   exact isZero_rightDerived_evaluation_of_isZero_H'_chgUniv.{u + 1, u, u} _ _ W q _
@@ -508,8 +510,8 @@ This is the criterion of [Stacks, Tag 015C] applied to clauses (6) and (7) of
 higher direct images, which is what right acyclicity amounts to for a left exact functor. -/
 @[stacks 0DEX "first half, as documented above"]
 public theorem rightAcyclic_epsilonPushforward :
-    (SheafOfModules.pushforward (F := 𝟭 (BigFppfOver B S hS))
-        (epsilonStructureMap B S hS .etale)).rightAcyclic
+    (CategoryTheory.Functor.rightAcyclic (SheafOfModules.pushforward (F := 𝟭 (BigFppfOver B S hS))
+        (epsilonStructureMap B S hS .etale)))
       (baseAssociatedSheaf B S hS F .fppf) := by
   refine rightAcyclic_pushforward_of_presieve.{u, u + 1, u, u + 1, u, u, u + 1, u + 1}
     (𝟭 (BigFppfOver B S hS)) (FibredSite.baseRingStructureSheaf B S hS .fppf)
@@ -529,8 +531,8 @@ Clause (6) of [Stacks, Tag 0DEW] identifies the source of the map with `𝓕` it
 the higher direct images. -/
 @[stacks 0DEX "second half, as documented above"]
 public theorem rightAcyclic_aPushforward :
-    (SheafOfModules.pushforward (F := smallEtaleToFppf B S hS)
-        (aStructureMap B S hS)).rightAcyclic
+    (CategoryTheory.Functor.rightAcyclic (SheafOfModules.pushforward (F := smallEtaleToFppf B S hS)
+        (aStructureMap B S hS)))
       (baseAssociatedSheaf B S hS F .fppf) := by
   refine rightAcyclic_pushforward_of_presieve.{u, u + 1, u, u + 1, u, u, u + 1, u + 1}
     (smallEtaleToFppf B S hS) (FibredSite.baseRingStructureSheaf B S hS .fppf)
@@ -546,3 +548,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

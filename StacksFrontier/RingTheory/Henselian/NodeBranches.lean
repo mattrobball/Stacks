@@ -40,8 +40,9 @@ where `O` is the local ring of a nodal curve at its node and `R` is its strict h
 
 @[expose] public section
 
-open IsLocalRing Polynomial
-open scoped TensorProduct
+namespace Stacks
+open _root_.IsLocalRing Polynomial
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -339,3 +340,4 @@ public theorem y_not_mem_span_x (h2 : (2 : k) ≠ 0) :
 end Localization
 
 end StacksDraft.Node
+end Stacks

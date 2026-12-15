@@ -71,13 +71,15 @@ opens is where the finiteness of the rank is used:
 `TopologicalSpace.Opens.coe_iInf` needs a finite index type.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
+open _root_.CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-! ### Germs of finite families of sections -/
 
@@ -167,14 +169,14 @@ theorem exists_sections_lift {M N : X.Modules} (g : M ⟶ N) (hg : Epi g)
 /-- A section of `M` over an open `U`, as a global section of the pushforward of the restriction
 of `M` to `U`: over an open `V` its value is the restriction of the given section to `U ⊓ V`. -/
 def pushforwardRestrictSections (M : X.Modules) (U : X.Opens) (b : Γ(M, U)) :
-    ((pushforward U.ι).obj (M.restrict U.ι)).sections :=
+    ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj (M.restrict U.ι)).sections :=
   PresheafOfModules.sectionsMk
     (fun V => (M.presheaf.map (homOfLE (U.ι_image_le (U.ι ⁻¹ᵁ V.unop))).op).hom b)
     (fun {V V'} f => by
       have h : U.ι ''ᵁ (U.ι ⁻¹ᵁ V'.unop) ≤ U.ι ''ᵁ (U.ι ⁻¹ᵁ V.unop) :=
         leOfHom (U.ι.opensFunctor.map ((Opens.map U.ι.base).map f.unop))
       have hmap : ∀ z : Γ(M, U.ι ''ᵁ (U.ι ⁻¹ᵁ V.unop)),
-          (ConcreteCategory.hom (((pushforward U.ι).obj (M.restrict U.ι)).val.map f)) z
+          (ConcreteCategory.hom (((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj (M.restrict U.ι)).val.map f)) z
             = (M.presheaf.map (homOfLE h).op).hom z := fun _ => rfl
       rw [hmap]
       exact TopCat.Presheaf.restrict_restrict (F := M.presheaf) h (U.ι_image_le _) b)
@@ -195,13 +197,13 @@ preserves finite limits, hence monomorphisms and exactness, and is a left adjoin
 preserves epimorphisms. -/
 theorem shortExact_map_restrictFunctor {Y : Scheme.{u}} (j : Y ⟶ X) [IsOpenImmersion j]
     (S : ShortComplex X.Modules) (hS : S.ShortExact) :
-    (S.map (restrictFunctor j)).ShortExact := by
-  have hcol : PreservesColimitsOfSize.{u, u} (restrictFunctor j) :=
-    (Adjunction.ofIsLeftAdjoint (restrictFunctor j)).leftAdjoint_preservesColimits
+    (S.map (AlgebraicGeometry.Scheme.Modules.restrictFunctor j)).ShortExact := by
+  have hcol : PreservesColimitsOfSize.{u, u} (AlgebraicGeometry.Scheme.Modules.restrictFunctor j) :=
+    (Adjunction.ofIsLeftAdjoint (AlgebraicGeometry.Scheme.Modules.restrictFunctor j)).leftAdjoint_preservesColimits
   have hlim := (Functor.preservesFiniteLimits_iff_forall_exact_map_and_mono
-    (restrictFunctor j)).1 inferInstance S hS
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor j)).1 inferInstance S hS
   have hepi := (Functor.preservesFiniteColimits_iff_forall_exact_map_and_epi
-    (restrictFunctor j)).1 inferInstance S hS
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor j)).1 inferInstance S hS
   exact { exact := hlim.1, mono_f := hlim.2, epi_g := hepi.2 }
 
 /-! ### The local splitting -/
@@ -213,7 +215,7 @@ the restricted surjection. -/
 theorem exists_nonempty_splitting_restrict_of_iso_free (S : ShortComplex X.Modules)
     (hS : S.ShortExact) {I : Type u} [Finite I]
     (e : S.X₃ ≅ SheafOfModules.free I) (x : X) :
-    ∃ U : X.Opens, x ∈ U ∧ Nonempty (S.map (restrictFunctor U.ι)).Splitting := by
+    ∃ U : X.Opens, x ∈ U ∧ Nonempty (S.map (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι)).Splitting := by
   classical
   obtain ⟨U, hUtop, hxU, b, hb⟩ := exists_sections_lift S.g hS.epi_g x
     (V := (⊤ : X.Opens)) (Opens.mem_top x) (fun i => (S.X₃.freeHomEquiv e.inv i).val (op ⊤))
@@ -221,38 +223,38 @@ theorem exists_nonempty_splitting_restrict_of_iso_free (S : ShortComplex X.Modul
   have hbU (i : I) : (S.g.val.app (op U)).hom (b i)
       = (S.X₃.freeHomEquiv e.inv i).val (op U) :=
     (hb i).trans ((S.X₃.freeHomEquiv e.inv i).property (homOfLE hUtop).op)
-  set F := restrictFunctor U.ι
-  set adj := restrictAdjunction U.ι
-  set h : SheafOfModules.free (R := X.ringCatSheaf) I ⟶ (pushforward U.ι).obj (F.obj S.X₂) :=
-    ((pushforward U.ι).obj (F.obj S.X₂)).freeHomEquiv.symm
+  set F := AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι
+  set adj := AlgebraicGeometry.Scheme.Modules.restrictAdjunction U.ι
+  set h : SheafOfModules.free (R := X.ringCatSheaf) I ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj (F.obj S.X₂) :=
+    ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj (F.obj S.X₂)).freeHomEquiv.symm
       (fun i => pushforwardRestrictSections S.X₂ U (b i)) with hhdef
   set σ : F.obj (SheafOfModules.free (R := X.ringCatSheaf) I) ⟶ F.obj S.X₂ :=
     (adj.homEquiv _ (F.obj S.X₂)).symm h with hσdef
   have key : σ ≫ F.map S.g = F.map e.inv := by
     refine (adj.homEquiv _ (F.obj S.X₃)).injective ?_
     refine (adj.homEquiv_naturality_right σ (F.map S.g)).trans ?_
-    refine Eq.trans (congrArg (fun z => z ≫ (pushforward U.ι).map (F.map S.g))
+    refine Eq.trans (congrArg (fun z => z ≫ (AlgebraicGeometry.Scheme.Modules.pushforward U.ι).map (F.map S.g))
       ((adj.homEquiv _ (F.obj S.X₂)).apply_symm_apply h)) ?_
     refine Eq.trans ?_ (adj.homEquiv_unit _ _ (F.map e.inv)).symm
     refine Eq.trans ?_ (adj.unit.naturality e.inv)
-    refine ((pushforward U.ι).obj (F.obj S.X₃)).freeHomEquiv.injective (funext fun i => ?_)
-    have hA : ((pushforward U.ι).obj (F.obj S.X₂)).freeHomEquiv h i
+    refine ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj (F.obj S.X₃)).freeHomEquiv.injective (funext fun i => ?_)
+    have hA : ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj (F.obj S.X₂)).freeHomEquiv h i
         = pushforwardRestrictSections S.X₂ U (b i) := by
       rw [hhdef]
-      exact congrFun (((pushforward U.ι).obj (F.obj S.X₂)).freeHomEquiv.apply_symm_apply _) i
-    change SheafOfModules.sectionsMap ((pushforward U.ι).map (F.map S.g))
-          (((pushforward U.ι).obj (F.obj S.X₂)).freeHomEquiv h i)
+      exact congrFun (((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj (F.obj S.X₂)).freeHomEquiv.apply_symm_apply _) i
+    change SheafOfModules.sectionsMap ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).map (F.map S.g))
+          (((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj (F.obj S.X₂)).freeHomEquiv h i)
         = SheafOfModules.sectionsMap (adj.unit.app S.X₃) (S.X₃.freeHomEquiv e.inv i)
     rw [hA]
     refine PresheafOfModules.sections_ext _ _ fun V => ?_
     have hL : ∀ z : Γ(S.X₂, U.ι ''ᵁ (U.ι ⁻¹ᵁ V.unop)),
-        (ConcreteCategory.hom (((pushforward U.ι).map (F.map S.g)).val.app V)) z
+        (ConcreteCategory.hom (((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).map (F.map S.g)).val.app V)) z
           = (S.g.val.app (op (U.ι ''ᵁ (U.ι ⁻¹ᵁ V.unop)))).hom z := fun _ => rfl
     have hR : ∀ z : Γ(S.X₃, V.unop),
         (ConcreteCategory.hom ((adj.unit.app S.X₃).val.app V)) z
           = (S.X₃.presheaf.map
               (homOfLE (U.ι.image_preimage_le V.unop)).op).hom z := fun _ => rfl
-    change (ConcreteCategory.hom (((pushforward U.ι).map (F.map S.g)).val.app V))
+    change (ConcreteCategory.hom (((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).map (F.map S.g)).val.app V))
         ((pushforwardRestrictSections S.X₂ U (b i)).val V)
           = (ConcreteCategory.hom ((adj.unit.app S.X₃).val.app V))
             ((S.X₃.freeHomEquiv e.inv i).val V)
@@ -278,12 +280,12 @@ restriction to the image open.** The open immersion factors as an isomorphism on
 followed by its inclusion, and restriction along an isomorphism carries the splitting across. -/
 theorem nonempty_splitting_restrict_opensRange {Y : Scheme.{u}} (j : Y ⟶ X) [IsOpenImmersion j]
     (S : ShortComplex X.Modules)
-    (hj : Nonempty (S.map (restrictFunctor j)).Splitting) :
-    Nonempty (S.map (restrictFunctor j.opensRange.ι)).Splitting := by
+    (hj : Nonempty (S.map (AlgebraicGeometry.Scheme.Modules.restrictFunctor j)).Splitting) :
+    Nonempty (S.map (AlgebraicGeometry.Scheme.Modules.restrictFunctor j.opensRange.ι)).Splitting := by
   obtain ⟨sp⟩ := hj
-  exact ⟨(sp.map (restrictFunctor j.isoOpensRange.inv)).ofIso
-    (S.mapNatIso ((restrictFunctorCongr j.isoOpensRange_inv_comp).symm ≪≫
-      restrictFunctorComp j.isoOpensRange.inv j)).symm⟩
+  exact ⟨(sp.map (AlgebraicGeometry.Scheme.Modules.restrictFunctor j.isoOpensRange.inv)).ofIso
+    (S.mapNatIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr j.isoOpensRange_inv_comp).symm ≪≫
+      AlgebraicGeometry.Scheme.Modules.restrictFunctorComp j.isoOpensRange.inv j)).symm⟩
 
 /-- **A finite locally free quotient makes a short exact sequence of `𝒪_X`-modules split over an
 open neighbourhood of every point.** Over such an open the restricted sequence has a splitting,
@@ -291,14 +293,14 @@ whose section splits the surjection and whose retraction splits the injection. -
 @[ega "0 5.4.9" "special case"]
 theorem exists_nonempty_splitting_restrict (S : ShortComplex X.Modules) (hS : S.ShortExact)
     (hX₃ : IsFiniteLocallyFree S.X₃) (x : X) :
-    ∃ U : X.Opens, x ∈ U ∧ Nonempty (S.map (restrictFunctor U.ι)).Splitting := by
+    ∃ U : X.Opens, x ∈ U ∧ Nonempty (S.map (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι)).Splitting := by
   obtain ⟨V, hxV, I, hI, ⟨e⟩⟩ := hX₃ x
   have := hI
   obtain ⟨W, hxW, hsp⟩ := exists_nonempty_splitting_restrict_of_iso_free
-    (S.map (restrictFunctor V.ι)) (shortExact_map_restrictFunctor V.ι S hS) e ⟨x, hxV⟩
+    (S.map (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι)) (shortExact_map_restrictFunctor V.ι S hS) e ⟨x, hxV⟩
   obtain ⟨sp⟩ := hsp
-  have hsp' : Nonempty (S.map (restrictFunctor (W.ι ≫ V.ι))).Splitting :=
-    ⟨sp.ofIso (S.mapNatIso (restrictFunctorComp W.ι V.ι)).symm⟩
+  have hsp' : Nonempty (S.map (AlgebraicGeometry.Scheme.Modules.restrictFunctor (W.ι ≫ V.ι))).Splitting :=
+    ⟨sp.ofIso (S.mapNatIso (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp W.ι V.ι)).symm⟩
   refine ⟨(W.ι ≫ V.ι).opensRange, ?_,
     nonempty_splitting_restrict_opensRange (W.ι ≫ V.ι) S hsp'⟩
   rw [Scheme.Hom.opensRange_comp, Scheme.Opens.opensRange_ι]
@@ -312,7 +314,7 @@ theorem exists_nonempty_splitting_restrict_of_isFiniteLocallyFree (S : ShortComp
     (hS : S.ShortExact)
     [hX₃ : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := X.ringCatSheaf) S.X₃] (x : X) :
-    ∃ U : X.Opens, x ∈ U ∧ Nonempty (S.map (restrictFunctor U.ι)).Splitting :=
+    ∃ U : X.Opens, x ∈ U ∧ Nonempty (S.map (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι)).Splitting :=
   have : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) S.X₃ :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.mk
       (M := S.X₃) hX₃.exists_isFiniteLocallyFreeData
@@ -322,3 +324,4 @@ theorem exists_nonempty_splitting_restrict_of_isFiniteLocallyFree (S : ShortComp
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

@@ -17,9 +17,10 @@ unit.
 -/
 
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open KoszulCoefficientTower KoszulCompletion
 
 universe ringLevel moduleLevel
@@ -113,7 +114,7 @@ end
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open KoszulCoefficientTower KoszulCompletion
 
 universe ringLevel moduleLevel targetRingLevel targetModuleLevel
@@ -200,7 +201,7 @@ end
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CountableMilnorTower
 
 universe ringLevel moduleLevel targetRingLevel targetModuleLevel
@@ -303,7 +304,7 @@ end
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open KoszulCoefficientTower KoszulCompletion CountableMilnorTower
 
 universe ringLevel moduleLevel
@@ -337,7 +338,7 @@ end
 noncomputable section
 
 set_option backward.isDefEq.respectTransparency false
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 universe ringLevel moduleLevel targetRingLevel targetModuleLevel
 
@@ -521,7 +522,7 @@ end
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open CountableMilnorTower KoszulCompletion KoszulCoefficientTower
 universe ringLevel moduleLevel targetRingLevel targetModuleLevel
 variable {ring : Type ringLevel} [CommRing ring]
@@ -839,3 +840,4 @@ public theorem coefficientStageMilnorObjectIso_augmentation (stage : ℕ)
 
 end
 end
+end Stacks

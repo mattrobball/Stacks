@@ -94,15 +94,15 @@ theorem lowerShriekPurityComplexVanishing_of_purity (ℓ : ℕ) [Fact ℓ.Prime]
     (ℓ ^ (n + 1)) (NeZero.pos (ℓ ^ (n + 1)))
     (nsmul_id_purityComplex_zmod (ℓ ^ (n + 1)) j H) 2 fun y => ?_
   -- the geometric fibre over `y`
-  let s := (GeometricPoint.ofPoint W y).hom
-  let Ω := (GeometricPoint.ofPoint W y).residueField
+  let s := (AlgebraicGeometry.GeometricPoint.ofPoint W y).hom
+  let Ω := (AlgebraicGeometry.GeometricPoint.ofPoint W y).residueField
   let u' := pullback.fst g s
   let g' := pullback.snd g s
   have hsq : IsPullback u' g' g s := IsPullback.of_hasPullback g s
   have := smoothOfRelativeDimension_isStableUnderBaseChange (n := 1)
   have : SmoothOfRelativeDimension 1 g' :=
     MorphismProperty.of_isPullback (P := @SmoothOfRelativeDimension 1) hsq inferInstance
-  let U' : Scheme.{u} := pullback g s
+  let U' : Scheme.{u} := Limits.pullback g s
   let j' := pullback.snd j u'
   let u₀ := pullback.fst j u'
   have sq : IsPullback u₀ j' j u' := IsPullback.of_hasPullback j u'
@@ -133,7 +133,7 @@ theorem lowerShriekPurityComplexVanishing_of_purity (ℓ : ℕ) [Fact ℓ.Prime]
         ⟨fun Z => h.elim Z.isIrreducible.nonempty.some⟩
       change Order.krullDim (TopologicalSpace.IrreducibleCloseds U') ≤ 1
       rw [Order.krullDim_eq_bot]; exact bot_le
-    · rw [topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 g']; rfl
+    · rw [AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 g']; rfl
   have hfib' : ∀ C ∈ irreducibleComponents U', (∃ x ∈ C, ∃ y ∈ C, x ≠ y) →
       (C ∩ Set.range i'.base).Nonempty := by
     intro C hC h2
@@ -148,19 +148,19 @@ theorem lowerShriekPurityComplexVanishing_of_purity (ℓ : ℕ) [Fact ℓ.Prime]
       (asIso ((etaleModuleDerivedBaseChange.{u, 0} (ZMod (ℓ ^ (n + 1))) j j' u' u₀
           sq.w.symm).app _) ≪≫
         (etaleModuleDerivedDirectImage.{u, 0} (ZMod (ℓ ^ (n + 1))) j').mapIso
-          ((etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ (n + 1)))
-            u₀).mapDerivedCategoryPlusObjSingleIso _))))
+          ((CategoryTheory.Functor.mapDerivedCategoryPlusObjSingleIso (etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ (n + 1)))
+            u₀) _)))))
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 /-- **The Gysin morphism of `R² g_!` along étale divisors, for the family `Rʳ g_! G`, from

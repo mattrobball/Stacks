@@ -86,15 +86,17 @@ needs.
 * [Stacks Project, Tag 04G2](https://stacks.math.columbia.edu/tag/04G2)
 * [Stacks Project, Tag 06BD](https://stacks.math.columbia.edu/tag/06BD)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Limits
+open _root_.CategoryTheory Opposite _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The inclusion into the structure sheaf of the defining ideal sheaf of the whole space is
 zero. -/
@@ -254,3 +256,4 @@ end Chain
 end AlgebraicGeometry.Space
 
 end
+end Stacks

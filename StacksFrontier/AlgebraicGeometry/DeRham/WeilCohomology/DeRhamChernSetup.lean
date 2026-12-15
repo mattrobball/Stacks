@@ -95,17 +95,17 @@ theorem pull_mem_grade {X Y : C} (f : X ⟶ Y) (i : ℕ) {a : evenDeRhamRing (T.
 
 /-- **The first Chern class `c₁^{dR} : Pic(X) ⟶ A^1(X) = H^2_{dR}(X/S)`**, in the even-degree
 ring. -/
-def c₁ (X : C) : (T.obj X).left.picardGroup →+ evenDeRhamRing (T.obj X).hom :=
+def c₁ (X : C) : (AlgebraicGeometry.Scheme.picardGroup (T.obj X).left) →+ evenDeRhamRing (T.obj X).hom :=
   (DirectSum.of _ 1).comp (deRhamFirstChernClassPicard (T.obj X).hom)
 
 /-- The first Chern class lies in degree one. -/
-theorem c₁_mem (X : C) (L : (T.obj X).left.picardGroup) :
+theorem c₁_mem (X : C) (L : (AlgebraicGeometry.Scheme.picardGroup (T.obj X).left)) :
     c₁ T X L ∈ AlgebraicGeometry.SheafOfModules.evenDeRhamGrade _ _ 1 :=
   ⟨_, rfl⟩
 
 /-- **Axiom (1): the first Chern class is central**, the even-degree ring being commutative
 (Tag 0FM3). -/
-theorem c₁_central (X : C) (L : (T.obj X).left.picardGroup) (a : evenDeRhamRing (T.obj X).hom) :
+theorem c₁_central (X : C) (L : (AlgebraicGeometry.Scheme.picardGroup (T.obj X).left)) (a : evenDeRhamRing (T.obj X).hom) :
     c₁ T X L * a = a * c₁ T X L :=
   mul_comm _ _
 
@@ -128,7 +128,7 @@ morphism `p : P ⟶ X` of `𝒞` and a class `ℒ ∈ Pic(P)`, if in every even 
 `(a_i)_{i ≤ r} ↦ ∑_i c₁^{dR}(ℒ)^i ∪ p^*(a_i)`, `a_i ∈ H^{2n - 2i}_{dR}(X/S)`, is bijective, then
 so is `(a_i)_{i ≤ r} ↦ ∑_i c₁^{dR}(ℒ)^i · p^*(a_i)` on `r + 1` copies of `A(X)`. -/
 theorem bijective_bundleFormula_of_degreewise {P X : C} (p : P ⟶ X)
-    (L : (T.obj P).left.picardGroup) (r : ℕ)
+    (L : (AlgebraicGeometry.Scheme.picardGroup (T.obj P).left)) (r : ℕ)
     (hdeg : ∀ n : ℕ, Function.Bijective
       (AlgebraicGeometry.SheafOfModules.degreewiseBundleFormula _ _ _ _
         (deRhamPullbackSquare (T.map p).left (T.obj P).hom (T.obj X).hom (𝟙 S)
@@ -184,28 +184,28 @@ even-degree ring; and
 3. `ch([ℒ]) = exp(c₁^{dR}(ℒ))` for every invertible module `ℒ`, read coefficientwise:
    the component in degree `2n` is `c₁^{dR}(ℒ)^n / n!`. -/
 structure IsDeRhamChernCharacter [∀ X : C, Algebra ℚ (evenDeRhamRing (T.obj X).hom)]
-    (ch : ∀ X : C, VectorBundleKZero (T.obj X).left → ℕ → evenDeRhamRing (T.obj X).hom) :
+    (ch : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (T.obj X).left → ℕ → evenDeRhamRing (T.obj X).hom) :
     Prop where
   /-- The `n`-th component lies in `H^{2n}_{dR}(X/S)`. -/
-  mem_grade : ∀ (X : C) (α : VectorBundleKZero (T.obj X).left) (n : ℕ),
+  mem_grade : ∀ (X : C) (α : AlgebraicGeometry.VectorBundleKZero (T.obj X).left) (n : ℕ),
     ch X α n ∈ AlgebraicGeometry.SheafOfModules.evenDeRhamGrade _ _ n
   /-- **Property (1)**: `ch` is additive. -/
-  map_add : ∀ (X : C) (α β : VectorBundleKZero (T.obj X).left) (n : ℕ),
+  map_add : ∀ (X : C) (α β : AlgebraicGeometry.VectorBundleKZero (T.obj X).left) (n : ℕ),
     ch X (α + β) n = ch X α n + ch X β n
   /-- **Property (1)**: `ch` is multiplicative. -/
-  map_mul : ∀ (X : C) (α β : VectorBundleKZero (T.obj X).left) (n : ℕ),
+  map_mul : ∀ (X : C) (α β : AlgebraicGeometry.VectorBundleKZero (T.obj X).left) (n : ℕ),
     ch X (α * β) n = ∑ p ∈ Finset.HasAntidiagonal.antidiagonal n, ch X α p.1 * ch X β p.2
   /-- **Property (1)**: `ch` sends `1 = [𝒪_X]` to `1`. -/
   map_one : ∀ (X : C) (n : ℕ), ch X 1 n = if n = 0 then 1 else 0
   /-- **Property (2)**: `f^* ∘ ch = ch ∘ f^*` on `K₀(Vect(Y))`, for the pullback homomorphism
   `AlgebraicGeometry.VectorBundleKZero.pullbackRingHom` of `K₀(Vect(-))`. -/
-  map_pull : ∀ {X Y : C} (f : X ⟶ Y) (α : VectorBundleKZero (T.obj Y).left) (n : ℕ),
-    pull T f (ch Y α n) = ch X (VectorBundleKZero.pullbackRingHom (T.map f).left α) n
+  map_pull : ∀ {X Y : C} (f : X ⟶ Y) (α : AlgebraicGeometry.VectorBundleKZero (T.obj Y).left) (n : ℕ),
+    pull T f (ch Y α n) = ch X (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (T.map f).left α) n
   /-- **Property (3)**: `ch([ℒ]) = exp(c₁^{dR}(ℒ))`. -/
   invertible : ∀ (X : C) (L : (T.obj X).left.Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (T.obj X).left.presheaf
       (T.obj X).left.ringCatSheaf.property L) (n : ℕ),
-    ch X (VectorBundleKZero.classOf (T.obj X).left L) n =
+    ch X (AlgebraicGeometry.VectorBundleKZero.classOf (T.obj X).left L) n =
       algebraMap ℚ (evenDeRhamRing (T.obj X).hom) ((n.factorial : ℚ)⁻¹) *
         c₁ T X (picardClassOf (T.obj X).left L hL) ^ n
 
@@ -215,7 +215,7 @@ classes of finite locally free modules on the left and on all of `K₀(Vect(-))`
 two agree because those classes generate. -/
 theorem isChernCharacterOnLocallyFree_chernSetup_iff
     [hQ : ∀ X : C, Algebra ℚ (evenDeRhamRing (T.obj X).hom)] (bundleDatum bijective_bundleFormula)
-    (ch : ∀ X : C, VectorBundleKZero (T.obj X).left → ℕ → evenDeRhamRing (T.obj X).hom) :
+    (ch : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (T.obj X).left → ℕ → evenDeRhamRing (T.obj X).hom) :
     @IsChernCharacterOnLocallyFree _ _ _ (chernSetup T bundleDatum bijective_bundleFormula) hQ ch ↔
       IsDeRhamChernCharacter T ch := by
   let : ∀ X : C, Algebra ℚ ((chernSetup T bundleDatum bijective_bundleFormula).A X) := hQ
@@ -231,9 +231,9 @@ theorem isChernCharacterOnLocallyFree_chernSetup_iff
       map_add := h.map_add
       map_mul := h.map_mul
       map_one := h.map_one
-      map_pull := fun f E hE n => (h.map_pull f (VectorBundleKZero.classOf _ E) n).trans
+      map_pull := fun f E hE n => (h.map_pull f (AlgebraicGeometry.VectorBundleKZero.classOf _ E) n).trans
         (congrArg (fun β => ch _ β n)
-          (VectorBundleKZero.pullbackRingHom_classOf (T.map f).left E hE))
+          (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_classOf (T.map f).left E hE))
       invertible := h.invertible }⟩
 
 /-! ### Rational coefficients -/
@@ -244,7 +244,7 @@ instance algebraRat {X : Scheme.{0}} (p : X ⟶ Spec (CommRingCat.of ℚ)) :
     Algebra ℚ (evenDeRhamRing p) :=
   RingHom.toAlgebra
     ((AlgebraicGeometry.SheafOfModules.evenDeRhamAlgebraMap _ _).comp
-      ((Scheme.Hom.inverseImageGlobalSections p).hom.comp
+      ((AlgebraicGeometry.Scheme.Hom.inverseImageGlobalSections p).hom.comp
         (Scheme.ΓSpecIso (CommRingCat.of ℚ)).inv.hom))
 
 /-- **The rationals lie in degree zero**: `𝐐 ⊆ H^0_{dR}(X/𝐐) = A^0(X)`. -/

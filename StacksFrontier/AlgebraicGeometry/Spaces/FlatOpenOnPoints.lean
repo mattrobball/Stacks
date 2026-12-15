@@ -68,15 +68,17 @@ and `AlgebraicGeometry.Space.isFlat_isLocalAtTarget_fpqc` (041W).
 * [Stacks Project, Tag 042S](https://stacks.math.columbia.edu/tag/042S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of the big fppf site over `S` whose morphism of schemes is open is open on the
 points of the represented presheaves: by clause (1) of Tag 03BX the point topology of a
@@ -118,12 +120,12 @@ theorem isOpenMap_pointsMap_of_isFlat_of_isLocallyOfFinitePresentation
   obtain ⟨V, q, hqSurj, hqEtale⟩ := hG.exists_atlas
   obtain ⟨U, p, α, hcomm, hpSurj, hpEtale⟩ :=
     exists_surjective_etale_presentation_lift B S hS hF hG f V q hqSurj hqEtale
-  have : Flat ((BigFppfOver.toScheme B S hS).map α) :=
+  have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map α) :=
     hflat U V p q α hpEtale hqEtale hcomm.symm
-  have : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map α) :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map α) :=
     hlfp U V p q α hpEtale hqEtale hcomm.symm
-  have : UniversallyOpen ((BigFppfOver.toScheme B S hS).map α) :=
-    UniversallyOpen.of_flat _
+  have : AlgebraicGeometry.UniversallyOpen ((BigFppfOver.toScheme B S hS).map α) :=
+    AlgebraicGeometry.UniversallyOpen.of_flat _
   let _tU : TopologicalSpace (points B S hS (yoneda.obj U)) :=
     pointTopology B S hS (yoneda.obj U)
   let _tV : TopologicalSpace (points B S hS (yoneda.obj V)) :=
@@ -138,7 +140,7 @@ theorem isOpenMap_pointsMap_of_isFlat_of_isLocallyOfFinitePresentation
     ((surjective_iff_surjective_pointsMap B S hS F hF U p).mp hpSurj) ?_
   rw [hcompfun]
   exact (isOpenMap_pointsMap_of_etale B S hS hG V q hqEtale).comp
-    (isOpenMap_pointsMap_yonedaMap_of_isOpenMap B S hS α (Scheme.Hom.isOpenMap _))
+    (isOpenMap_pointsMap_yonedaMap_of_isOpenMap B S hS α (AlgebraicGeometry.Scheme.Hom.isOpenMap _))
 
 /-- **Stacks 042S.** A flat morphism of algebraic spaces over `S` which is locally of finite
 presentation is universally open: in every cartesian square of algebraic spaces over `S`, the
@@ -163,3 +165,4 @@ theorem universallyOpen_pointsMap_of_isFlat_of_isLocallyOfFinitePresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

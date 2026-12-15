@@ -22,7 +22,8 @@ different statement, about composing morphisms inside a single fibred functor.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 namespace CategoryTheory.Functor
 
@@ -43,3 +44,4 @@ theorem IsFibered.comp_functor (F : A ⥤ B) (G : B ⥤ C)
   exact ⟨a', θ, IsStronglyCartesian.comp_functor F G f φ θ⟩
 
 end CategoryTheory.Functor
+end Stacks

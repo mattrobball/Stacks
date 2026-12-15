@@ -62,10 +62,10 @@ direct images of quasi-coherent modules along `f` vanish above `d`, then for an 
 vanish at `M` above `d`. -/
 theorem isZero_rightDerivedPlus_secF_preimage_of_vanishing [QuasiCompact f] [QuasiSeparated f]
     (d : ℕ) (hvan : ∀ i : ℤ, (d : ℤ) < i → ∀ F : X.Modules, F.IsQuasicoherent →
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F))
     (V : Y.Opens) (hV : IsAffineOpen V) (M : X.Modules) (hM : M.IsQuasicoherent)
     (p : ℤ) (hp : ((d + 1 : ℕ) : ℤ) ≤ p) :
-    IsZero (((secF X.ringCatSheaf (f ⁻¹ᵁ V)).rightDerivedPlus p).obj M) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (secF X.ringCatSheaf (f ⁻¹ᵁ V)) p)).obj M) := by
   have : M.IsQuasicoherent := hM
   have : (secF X.ringCatSheaf (f ⁻¹ᵁ V)).Additive := secFAdditive X.ringCatSheaf (f ⁻¹ᵁ V)
   obtain ⟨k, hk⟩ : ∃ k : ℕ, p = (k : ℤ) := ⟨p.toNat, (Int.toNat_of_nonneg (by omega)).symm⟩
@@ -74,7 +74,7 @@ theorem isZero_rightDerivedPlus_secF_preimage_of_vanishing [QuasiCompact f] [Qua
   have : IsAffine V.toScheme := hV
   have : ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj M).IsQuasicoherent :=
     Scheme.Modules.isQuasicoherent_restrictFunctor (f ⁻¹ᵁ V).ι M
-  have h1 : IsZero (((Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus (k : ℤ)).obj
+  have h1 : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) (k : ℤ))).obj
       ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj M)) :=
     IsZero.of_iso ((Scheme.Modules.restrictFunctor V.ι).map_isZero (hvan k (by omega) M hM))
       (SchemeHigherDirectImage.rightDerivedPlusRestrictObjIso f V k M)
@@ -90,7 +90,7 @@ higher direct images of quasi-coherent modules along `f` vanish above `d`, then 
 quasi-coherent cohomology sheaves living in degrees `≤ b`, `Hᵐ(Rf_* E) = 0` for `m > b + d`. -/
 theorem isZero_homology_derivedPushforward_of_isLE [QuasiCompact f] [QuasiSeparated f]
     (d : ℕ) (hvan : ∀ i : ℤ, (d : ℤ) < i → ∀ F : X.Modules, F.IsQuasicoherent →
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F))
     (E : DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)))
     (hcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) i).obj E).IsQuasicoherent)
@@ -112,7 +112,7 @@ The truncation triangle `τ_{≤ b-1} E ⟶ E ⟶ τ_{≥ b} E` goes to a distin
 `Rf_*`, whose first vertex lives in degrees `≤ b - 1 + d`. -/
 theorem isIso_homology_derivedPushforward_truncGEπ [QuasiCompact f] [QuasiSeparated f]
     (d : ℕ) (hvan : ∀ i : ℤ, (d : ℤ) < i → ∀ F : X.Modules, F.IsQuasicoherent →
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F))
     (E : DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)))
     (hcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) i).obj E).IsQuasicoherent)
@@ -174,7 +174,7 @@ handles the truncation. -/
 theorem isIso_homology_derivedPushforward_map_of_isIso_homology_zero
     [QuasiCompact f] [QuasiSeparated f]
     (d : ℕ) (hvan : ∀ i : ℤ, (d : ℤ) < i → ∀ F : X.Modules, F.IsQuasicoherent →
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F))
     {E : DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace))}
     (hcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) i).obj E).IsQuasicoherent)
@@ -197,8 +197,8 @@ theorem isIso_homology_derivedPushforward_map_of_isIso_homology_zero
     rw [DerivedCategory.isIso_iff]
     intro n
     by_cases hn : 0 ≤ n
-    · have h1 := DerivedCategory.isIso_homologyMap_truncGEπ_app 0 n hn E
-      have h2 := DerivedCategory.isIso_homologyMap_truncGEπ_app 0 n hn
+    · have h1 := Root.DerivedCategory.isIso_homologyMap_truncGEπ_app 0 n hn E
+      have h2 := Root.DerivedCategory.isIso_homologyMap_truncGEπ_app 0 n hn
         ((DerivedCategory.singleFunctor
           (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) 0).obj M)
       have hφn : IsIso ((DerivedCategory.homologyFunctor

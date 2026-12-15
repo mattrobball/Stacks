@@ -33,43 +33,43 @@ registers them with the Stacks project tags they formalize:
 
 add_to_stacks 099U "pro-étale cohomology is `Ext` out of the constant sheaf `ℤ`, and `ε⁻¹` is an \
   arbitrary left adjoint of the restriction `ε_*` to the small étale site"
-  AlgebraicGeometry.ProEtale.subsingleton_sheafH_proetaleInverseImage_of_injective
+  Stacks.AlgebraicGeometry.ProEtale.subsingleton_sheafH_proetaleInverseImage_of_injective
 
 add_to_stacks 099V "part (1): `ε_* ε⁻¹ ℱ = ℱ` by the unit, and `R^q ε_*(ε⁻¹ ℱ) = 0` for `q > 0`"
-  AlgebraicGeometry.ProEtale.isIso_unit_app_and_isZero_rightDerived_epsilonDirectImage
+  Stacks.AlgebraicGeometry.ProEtale.isIso_unit_app_and_isZero_rightDerived_epsilonDirectImage
 
 add_to_stacks 099V "part (2); `ε⁻¹` on `D⁺` is `ε⁻¹` applied termwise (its right derived \
   functor), and the map is the unit of the derived adjunction"
-  AlgebraicGeometry.ProEtale.isIso_epsilonAdjunction_rightDerivedFunctorPlus_unit
+  Stacks.AlgebraicGeometry.ProEtale.isIso_epsilonAdjunction_rightDerivedFunctorPlus_unit
 
 add_to_stacks 099W "part (1), naturally in the sheaf; \
   cohomology is `Ext` out of the constant sheaf `ℤ`"
-  AlgebraicGeometry.ProEtale.epsilonInverseImageCompFunctorHIso
+  Stacks.AlgebraicGeometry.ProEtale.epsilonInverseImageCompFunctorHIso
 
 add_to_stacks 099W "part (2), naturally in `K`; `ε⁻¹` on `D⁺` is `ε⁻¹` applied termwise"
-  AlgebraicGeometry.ProEtale.rightDerivedFunctorPlusΓIso
+  Stacks.AlgebraicGeometry.ProEtale.rightDerivedFunctorPlusΓIso
 
 add_to_stacks 099X "`H¹` is the set of isomorphism classes of torsors and the map is `ε⁻¹`"
-  AlgebraicGeometry.ProEtale.bijective_torsorClassesMap
+  Stacks.AlgebraicGeometry.ProEtale.bijective_torsorClassesMap
 
-add_to_stacks 099Y AlgebraicGeometry.ProEtale.isEquivalence_etaleInverseImageLocallyConstant
+add_to_stacks 099Y Stacks.AlgebraicGeometry.ProEtale.isEquivalence_etaleInverseImageLocallyConstant
 
-add_to_stacks 099Z AlgebraicGeometry.ProEtale.isEquivalence_etaleInverseImageDerivedLocallyConstant
+add_to_stacks 099Z Stacks.AlgebraicGeometry.ProEtale.isEquivalence_etaleInverseImageDerivedLocallyConstant
 
 add_to_stacks 09A6 "part (1), naturally in the sheaf of sets"
-  AlgebraicGeometry.Scheme.proetaleDirectImageEtaleInverseImageIso
+  Stacks.AlgebraicGeometry.Scheme.proetaleDirectImageEtaleInverseImageIso
 
 add_to_stacks 09A6 "part (2), for complexes bounded below: \
   `R f_{proétale,*} ∘ ε⁻¹ ≅ ε⁻¹ ∘ R f_{étale,*}` on `D⁺`, with `ε⁻¹` applied termwise"
-  AlgebraicGeometry.ProEtale.proetaleDirectImageRightDerivedEpsilonInverseImageIso
+  Stacks.AlgebraicGeometry.ProEtale.proetaleDirectImageRightDerivedEpsilonInverseImageIso
 
-add_to_stacks 09AK AlgebraicGeometry.ProEtale.isEquivalence_etaleInverseImageConstructible
+add_to_stacks 09AK Stacks.AlgebraicGeometry.ProEtale.isEquivalence_etaleInverseImageConstructible
 
-add_to_stacks 09AL AlgebraicGeometry.ProEtale.isEquivalence_etaleInverseImageDerivedConstructible
+add_to_stacks 09AL Stacks.AlgebraicGeometry.ProEtale.isEquivalence_etaleInverseImageDerivedConstructible
 
-add_to_stacks 09B1 "part (1)" AlgebraicGeometry.Scheme.isWeakSerreClass_etaleInverseImage_essImage
+add_to_stacks 09B1 "part (1)" Stacks.AlgebraicGeometry.Scheme.isWeakSerreClass_etaleInverseImage_essImage
 
 add_to_stacks 09B1 "part (2); the equivalence has functor `ε⁻¹` applied termwise and inverse `Rε_*`"
-  AlgebraicGeometry.Scheme.exists_equivalence_etaleInverseImage_derivedCategoryPlus
+  Stacks.AlgebraicGeometry.Scheme.exists_equivalence_etaleInverseImage_derivedCategoryPlus
 
 end

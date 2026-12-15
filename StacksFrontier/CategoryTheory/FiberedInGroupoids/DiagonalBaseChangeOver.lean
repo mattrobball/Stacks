@@ -84,9 +84,10 @@ spellings.
 * [Stacks Project, Tag 0040](https://stacks.math.columbia.edu/tag/0040)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.TwoFibreProductOver.DiagonalBaseChange
 
@@ -348,3 +349,4 @@ end OneMorphism
 end CategoryTheory.TwoFibreProductOver.DiagonalBaseChange
 
 end
+end Stacks

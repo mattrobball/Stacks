@@ -65,10 +65,11 @@ summand gives a closed immersion.
 * [Stacks Project, Example 72.10.4 (Tag 0ENU)](https://stacks.math.columbia.edu/tag/0ENU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
-open CommRingCat
+open _root_.CategoryTheory Limits
+open _root_.CommRingCat
 open CochainComplex.DerivedChangeOfRings
 
 noncomputable section
@@ -76,6 +77,7 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.Space.EtaleRelation
+open scoped _root_.AlgebraicGeometry
 
 /-- The ground field for the coordinate-axes quotient construction. -/
 structure CoordinateAxesQuotientSetup where
@@ -101,18 +103,18 @@ def swapRingEquiv (S : CoordinateAxesQuotientSetup.{u}) :
         Ideal.map_span, mul_comm])
 
 /-- The union `U = Spec(k[x, y] / (xy))` of the coordinate axes. -/
-abbrev coordinateAxes (S : CoordinateAxesQuotientSetup.{u}) : Scheme.{u} :=
-  Spec (.of (NodalRing S.k))
+abbrev coordinateAxes (S : CoordinateAxesQuotientSetup.{u}) : AlgebraicGeometry.Scheme.{u} :=
+  AlgebraicGeometry.Spec (.of (NodalRing S.k))
 
 /-- The structure morphism `U ⟶ Spec k`. -/
 def baseMap (S : CoordinateAxesQuotientSetup.{u}) :
-    coordinateAxes S ⟶ Spec (.of S.k) :=
-  Spec.map (CommRingCat.ofHom (algebraMap S.k (NodalRing S.k)))
+    coordinateAxes S ⟶ AlgebraicGeometry.Spec (.of S.k) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap S.k (NodalRing S.k)))
 
 /-- The automorphism of `U` which interchanges its two coordinate axes. -/
 def coordinateSwapIso (S : CoordinateAxesQuotientSetup.{u}) :
     coordinateAxes S ≅ coordinateAxes S :=
-  Scheme.Spec.mapIso (swapRingEquiv S).toCommRingCatIso.op
+  AlgebraicGeometry.Scheme.Spec.mapIso (swapRingEquiv S).toCommRingCatIso.op
 
 /-- The morphism underlying the automorphism interchanging the two coordinate axes. -/
 abbrev coordinateSwap (S : CoordinateAxesQuotientSetup.{u}) :
@@ -139,15 +141,15 @@ def originRingMap (S : CoordinateAxesQuotientSetup.{u}) :
 
 /-- The origin `0_U` of the coordinate axes. -/
 def origin (S : CoordinateAxesQuotientSetup.{u}) : coordinateAxes S :=
-  Spec.map (CommRingCat.ofHom (originRingMap S)) default
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (originRingMap S)) default
 
 /-- The global section of `U` given by the first coordinate. -/
 def xSection (S : CoordinateAxesQuotientSetup.{u}) : Γ(coordinateAxes S, ⊤) :=
-  (Scheme.ΓSpecIso (.of (NodalRing S.k))).inv (xClass S.k)
+  (AlgebraicGeometry.Scheme.ΓSpecIso (.of (NodalRing S.k))).inv (xClass S.k)
 
 /-- The global section of `U` given by the second coordinate. -/
 def ySection (S : CoordinateAxesQuotientSetup.{u}) : Γ(coordinateAxes S, ⊤) :=
-  (Scheme.ΓSpecIso (.of (NodalRing S.k))).inv (yClass S.k)
+  (AlgebraicGeometry.Scheme.ΓSpecIso (.of (NodalRing S.k))).inv (yClass S.k)
 
 /-- The punctured coordinate axes `U \ {0_U}`, written as `D(x) ∪ D(y)`. -/
 def puncturedCoordinateAxes (S : CoordinateAxesQuotientSetup.{u}) :
@@ -156,7 +158,7 @@ def puncturedCoordinateAxes (S : CoordinateAxesQuotientSetup.{u}) :
     (coordinateAxes S).basicOpen (ySection S)
 
 /-- The fibre product `U ×ₖ U`. -/
-abbrev selfProduct (S : CoordinateAxesQuotientSetup.{u}) : Scheme.{u} :=
+abbrev selfProduct (S : CoordinateAxesQuotientSetup.{u}) : AlgebraicGeometry.Scheme.{u} :=
   pullback (baseMap S) (baseMap S)
 
 /-- The diagonal `U ⟶ U ×ₖ U`. -/
@@ -170,13 +172,13 @@ def twistedDiagonal (S : CoordinateAxesQuotientSetup.{u}) :
   pullback.lift (𝟙 _) (coordinateSwap S) (by
     rw [Category.id_comp]
     dsimp [baseMap, coordinateSwap, coordinateSwapIso]
-    rw [← Spec.map_comp]
+    rw [← AlgebraicGeometry.Spec.map_comp]
     congr 1
     ext a
     simp [swapRingEquiv, swapPolynomialEquiv])
 
 /-- The scheme `R = U ⨿ (U \ {0_U})` underlying the relation. -/
-abbrev relationScheme (S : CoordinateAxesQuotientSetup.{u}) : Scheme.{u} :=
+abbrev relationScheme (S : CoordinateAxesQuotientSetup.{u}) : AlgebraicGeometry.Scheme.{u} :=
   coordinateAxes S ⨿ puncturedCoordinateAxes S
 
 /-- The map `R ⟶ U ×ₖ U`, equal to the diagonal on `U` and to the graph of the
@@ -210,7 +212,7 @@ theorem relationRight_inl' (S : CoordinateAxesQuotientSetup.{u}) :
 
 /-- The first projection restricts to the open inclusion on the second summand. -/
 theorem relationLeft_inr' (S : CoordinateAxesQuotientSetup.{u}) :
-    (coprod.inr : (↑(puncturedCoordinateAxes S) : Scheme) ⟶ relationScheme S) ≫
+    (coprod.inr : (↑(puncturedCoordinateAxes S) : AlgebraicGeometry.Scheme) ⟶ relationScheme S) ≫
       relationLeft S = (puncturedCoordinateAxes S).ι := by
   dsimp [relationLeft, relationMap]
   rw [← Category.assoc, coprod.inr_desc, Category.assoc, twistedDiagonal,
@@ -219,7 +221,7 @@ theorem relationLeft_inr' (S : CoordinateAxesQuotientSetup.{u}) :
 /-- The second projection restricts to the open inclusion followed by the coordinate swap on
 the second summand. -/
 theorem relationRight_inr' (S : CoordinateAxesQuotientSetup.{u}) :
-    (coprod.inr : (↑(puncturedCoordinateAxes S) : Scheme) ⟶ relationScheme S) ≫
+    (coprod.inr : (↑(puncturedCoordinateAxes S) : AlgebraicGeometry.Scheme) ⟶ relationScheme S) ≫
       relationRight S = (puncturedCoordinateAxes S).ι ≫ coordinateSwap S := by
   dsimp [relationRight, relationMap]
   rw [← Category.assoc, coprod.inr_desc, Category.assoc, twistedDiagonal,
@@ -279,9 +281,9 @@ private lemma origin_eq_of_mem (S : CoordinateAxesQuotientSetup.{u})
 theorem coe_puncturedCoordinateAxes (S : CoordinateAxesQuotientSetup.{u}) :
     (puncturedCoordinateAxes S : Set (coordinateAxes S)) = {origin S}ᶜ := by
   have hxopen : (coordinateAxes S).basicOpen (xSection S) =
-      PrimeSpectrum.basicOpen (xClass S.k) := basicOpen_eq_of_affine _
+      PrimeSpectrum.basicOpen (xClass S.k) := AlgebraicGeometry.basicOpen_eq_of_affine _
   have hyopen : (coordinateAxes S).basicOpen (ySection S) =
-      PrimeSpectrum.basicOpen (yClass S.k) := basicOpen_eq_of_affine _
+      PrimeSpectrum.basicOpen (yClass S.k) := AlgebraicGeometry.basicOpen_eq_of_affine _
   ext p
   change p ∈ ((coordinateAxes S).basicOpen (xSection S) ⊔
     (coordinateAxes S).basicOpen (ySection S)) ↔ p ≠ origin S
@@ -299,27 +301,27 @@ theorem coe_puncturedCoordinateAxes (S : CoordinateAxesQuotientSetup.{u}) :
 private lemma coordinateSwap_comp_baseMap (S : CoordinateAxesQuotientSetup.{u}) :
     coordinateSwap S ≫ baseMap S = baseMap S := by
   dsimp [coordinateSwap, coordinateSwapIso, baseMap]
-  rw [← Spec.map_comp]
+  rw [← AlgebraicGeometry.Spec.map_comp]
   congr 1
   ext a
   simp [swapRingEquiv, swapPolynomialEquiv]
 
 /-- The diagonal of `U` over the ground field is a closed immersion. -/
 private lemma diagonal_isClosedImmersion (S : CoordinateAxesQuotientSetup.{u}) :
-    IsClosedImmersion (diagonal S) := by
+    AlgebraicGeometry.IsClosedImmersion (diagonal S) := by
   unfold diagonal
   infer_instance
 
 /-- The graph of the coordinate swap is a closed immersion. -/
 private lemma twistedDiagonal_isClosedImmersion (S : CoordinateAxesQuotientSetup.{u}) :
-    IsClosedImmersion (twistedDiagonal S) := by
+    AlgebraicGeometry.IsClosedImmersion (twistedDiagonal S) := by
   let e : selfProduct S ≅
       pullback (coordinateSwap S ≫ baseMap S) (baseMap S) :=
     pullback.congrHom (coordinateSwap_comp_baseMap S).symm rfl
   let g : coordinateAxes S ⟶
       pullback (coordinateSwap S ≫ baseMap S) (baseMap S) :=
     pullback.lift (𝟙 _) (coordinateSwap S) (by simp)
-  have hg : IsClosedImmersion g := by
+  have hg : AlgebraicGeometry.IsClosedImmersion g := by
     dsimp [g]
     infer_instance
   have hfst : e.inv ≫ pullback.fst (baseMap S) (baseMap S) =
@@ -371,17 +373,17 @@ private lemma coordinateSwap_eq_origin_of_fixed (S : CoordinateAxesQuotientSetup
 private lemma relationLeft_inl (S : CoordinateAxesQuotientSetup.{u})
     (x : coordinateAxes S) :
     relationLeft S ((coprod.inl : coordinateAxes S ⟶ relationScheme S) x) = x := by
-  rw [← Scheme.Hom.comp_apply (f := (coprod.inl : coordinateAxes S ⟶ relationScheme S))
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply (f := (coprod.inl : coordinateAxes S ⟶ relationScheme S))
     (g := relationLeft S) (x := x)]
   simpa using congrArg (fun f => f x) (relationLeft_inl' S)
 
 /-- On the second summand, the first projection of the relation is the open inclusion. -/
 private lemma relationLeft_inr (S : CoordinateAxesQuotientSetup.{u})
-    (x : (↑(puncturedCoordinateAxes S) : Scheme)) :
-    relationLeft S ((coprod.inr : (↑(puncturedCoordinateAxes S) : Scheme) ⟶
+    (x : (↑(puncturedCoordinateAxes S) : AlgebraicGeometry.Scheme)) :
+    relationLeft S ((coprod.inr : (↑(puncturedCoordinateAxes S) : AlgebraicGeometry.Scheme) ⟶
       relationScheme S) x) = (puncturedCoordinateAxes S).ι x := by
-  rw [← Scheme.Hom.comp_apply
-    (f := (coprod.inr : (↑(puncturedCoordinateAxes S) : Scheme) ⟶ relationScheme S))
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply
+    (f := (coprod.inr : (↑(puncturedCoordinateAxes S) : AlgebraicGeometry.Scheme) ⟶ relationScheme S))
     (g := relationLeft S) (x := x)]
   exact congrArg (fun f => f x) (relationLeft_inr' S)
 
@@ -389,18 +391,18 @@ private lemma relationLeft_inr (S : CoordinateAxesQuotientSetup.{u})
 private lemma relationRight_inl (S : CoordinateAxesQuotientSetup.{u})
     (x : coordinateAxes S) :
     relationRight S ((coprod.inl : coordinateAxes S ⟶ relationScheme S) x) = x := by
-  rw [← Scheme.Hom.comp_apply (f := (coprod.inl : coordinateAxes S ⟶ relationScheme S))
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply (f := (coprod.inl : coordinateAxes S ⟶ relationScheme S))
     (g := relationRight S) (x := x)]
   simpa using congrArg (fun f => f x) (relationRight_inl' S)
 
 /-- On the second summand, the second projection of the relation is the open inclusion
 followed by the coordinate swap. -/
 private lemma relationRight_inr (S : CoordinateAxesQuotientSetup.{u})
-    (x : (↑(puncturedCoordinateAxes S) : Scheme)) :
-    relationRight S ((coprod.inr : (↑(puncturedCoordinateAxes S) : Scheme) ⟶
+    (x : (↑(puncturedCoordinateAxes S) : AlgebraicGeometry.Scheme)) :
+    relationRight S ((coprod.inr : (↑(puncturedCoordinateAxes S) : AlgebraicGeometry.Scheme) ⟶
       relationScheme S) x) = coordinateSwap S ((puncturedCoordinateAxes S).ι x) := by
-  rw [← Scheme.Hom.comp_apply
-    (f := (coprod.inr : (↑(puncturedCoordinateAxes S) : Scheme) ⟶ relationScheme S))
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply
+    (f := (coprod.inr : (↑(puncturedCoordinateAxes S) : AlgebraicGeometry.Scheme) ⟶ relationScheme S))
     (g := relationRight S) (x := x)]
   exact congrArg (fun f => f x) (relationRight_inr' S)
 
@@ -408,17 +410,17 @@ private lemma relationRight_inr (S : CoordinateAxesQuotientSetup.{u})
 private lemma relationLeft_eq_of_relationMap_eq (S : CoordinateAxesQuotientSetup.{u})
     {x y : relationScheme S} (h : relationMap S x = relationMap S y) :
     relationLeft S x = relationLeft S y := by
-  simp only [relationLeft, Scheme.Hom.comp_apply, h]
+  simp only [relationLeft, AlgebraicGeometry.Scheme.Hom.comp_apply, h]
 
 /-- Equal images under the relation have equal second projections. -/
 private lemma relationRight_eq_of_relationMap_eq (S : CoordinateAxesQuotientSetup.{u})
     {x y : relationScheme S} (h : relationMap S x = relationMap S y) :
     relationRight S x = relationRight S y := by
-  simp only [relationRight, Scheme.Hom.comp_apply, h]
+  simp only [relationRight, AlgebraicGeometry.Scheme.Hom.comp_apply, h]
 
 /-- A point of the punctured axes is not fixed by the coordinate swap. -/
 private lemma false_of_coordinateSwap_fixed_punctured (S : CoordinateAxesQuotientSetup.{u})
-    (b : (↑(puncturedCoordinateAxes S) : Scheme))
+    (b : (↑(puncturedCoordinateAxes S) : AlgebraicGeometry.Scheme))
     (hfix : coordinateSwap S ((puncturedCoordinateAxes S).ι b) =
       (puncturedCoordinateAxes S).ι b) : False := by
   have hm : ((puncturedCoordinateAxes S).ι b : coordinateAxes S) ∈
@@ -431,14 +433,14 @@ private lemma false_of_coordinateSwap_fixed_punctured (S : CoordinateAxesQuotien
 private lemma relationMap_injective (S : CoordinateAxesQuotientSetup.{u}) :
     Function.Injective (relationMap S) := by
   intro a b hab
-  let e := coprodMk (coordinateAxes S) (puncturedCoordinateAxes S)
+  let e := AlgebraicGeometry.coprodMk (coordinateAxes S) (puncturedCoordinateAxes S)
   have hab' : relationMap S (e (e.symm a)) = relationMap S (e (e.symm b)) := by
     rw [e.apply_symm_apply a, e.apply_symm_apply b]
     exact hab
   apply e.symm.injective
   rcases hs : e.symm a with a | a <;> rcases ht : e.symm b with b | b
   all_goals rw [hs, ht] at hab'
-  all_goals simp only [e, coprodMk_inl, coprodMk_inr] at hab'
+  all_goals simp only [e, AlgebraicGeometry.coprodMk_inl, AlgebraicGeometry.coprodMk_inr] at hab'
   all_goals have hl := relationLeft_eq_of_relationMap_eq S hab'
   all_goals have hr := relationRight_eq_of_relationMap_eq S hab'
   · simp only [relationLeft_inl] at hl
@@ -452,28 +454,28 @@ private lemma relationMap_injective (S : CoordinateAxesQuotientSetup.{u}) :
 
 /-- Surjectivity on stalks of `i ≫ f` for an open immersion `i` passes to the open
 subscheme `i.opensRange`. -/
-private lemma surjectiveOnStalks_opensRange_comp {X Y Z : Scheme} (i : X ⟶ Y)
-    [IsOpenImmersion i] (f : Y ⟶ Z) (hi : SurjectiveOnStalks (i ≫ f)) :
-    SurjectiveOnStalks (i.opensRange.ι ≫ f) := by
+private lemma surjectiveOnStalks_opensRange_comp {X Y Z : AlgebraicGeometry.Scheme} (i : X ⟶ Y)
+    [AlgebraicGeometry.IsOpenImmersion i] (f : Y ⟶ Z) (hi : AlgebraicGeometry.SurjectiveOnStalks (i ≫ f)) :
+    AlgebraicGeometry.SurjectiveOnStalks (i.opensRange.ι ≫ f) := by
   rw [show i.opensRange.ι ≫ f = i.isoOpensRange.inv ≫ (i ≫ f) by simp]
   have := hi
   infer_instance
 
 /-- The relation is surjective on stalks. -/
 private lemma relationMap_surjectiveOnStalks (S : CoordinateAxesQuotientSetup.{u}) :
-    SurjectiveOnStalks (relationMap S) := by
-  have : IsClosedImmersion (diagonal S) := diagonal_isClosedImmersion S
-  have : IsClosedImmersion (twistedDiagonal S) := twistedDiagonal_isClosedImmersion S
+    AlgebraicGeometry.SurjectiveOnStalks (relationMap S) := by
+  have : AlgebraicGeometry.IsClosedImmersion (diagonal S) := diagonal_isClosedImmersion S
+  have : AlgebraicGeometry.IsClosedImmersion (twistedDiagonal S) := twistedDiagonal_isClosedImmersion S
   let U : Bool → (relationScheme S).Opens := fun b =>
     if b then (coprod.inl : coordinateAxes S ⟶ relationScheme S).opensRange
     else (coprod.inr : _ ⟶ relationScheme S).opensRange
   have hU : iSup U = ⊤ := by
     ext x
     obtain ⟨(x | x), rfl⟩ :=
-      (coprodMk (coordinateAxes S) (puncturedCoordinateAxes S)).surjective x
-    · simp [U, coprodMk_inl, Scheme.Hom.mem_opensRange]
-    · simp [U, coprodMk_inr, Scheme.Hom.mem_opensRange]
-  rw [IsZariskiLocalAtSource.iff_of_iSup_eq_top (P := @SurjectiveOnStalks)
+      (AlgebraicGeometry.coprodMk (coordinateAxes S) (puncturedCoordinateAxes S)).surjective x
+    · simp [U, AlgebraicGeometry.coprodMk_inl, AlgebraicGeometry.Scheme.Hom.mem_opensRange]
+    · simp [U, AlgebraicGeometry.coprodMk_inr, AlgebraicGeometry.Scheme.Hom.mem_opensRange]
+  rw [AlgebraicGeometry.IsZariskiLocalAtSource.iff_of_iSup_eq_top (P := @AlgebraicGeometry.SurjectiveOnStalks)
     (f := relationMap S) U hU]
   intro b
   cases b
@@ -487,11 +489,12 @@ private lemma relationMap_surjectiveOnStalks (S : CoordinateAxesQuotientSetup.{u
 /-- The displayed relation maps monomorphically to `U ×ₖ U`. -/
 theorem relationMap_mono (S : CoordinateAxesQuotientSetup.{u}) :
     Mono (relationMap S) := by
-  have : SurjectiveOnStalks (relationMap S) := relationMap_surjectiveOnStalks S
-  exact SurjectiveOnStalks.mono_of_injective (relationMap_injective S)
+  have : AlgebraicGeometry.SurjectiveOnStalks (relationMap S) := relationMap_surjectiveOnStalks S
+  exact AlgebraicGeometry.SurjectiveOnStalks.mono_of_injective (relationMap_injective S)
 
 end AlgebraicGeometry.Space.EtaleRelation
 
 end
 
 end
+end Stacks

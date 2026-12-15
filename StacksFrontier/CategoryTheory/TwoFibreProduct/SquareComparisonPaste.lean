@@ -55,11 +55,13 @@ Only the comparison functors of Stacks 003R are used; terminality in the categor
 * [Stacks Project, Tag 02XD](https://stacks.math.columbia.edu/tag/02XD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Limits.CategoricalPullback
+open scoped _root_.CategoryTheory.Limits.CategoricalPullback
 
 universe v₁ v₂ v₃ v₄ v₅ v₆ u₁ u₂ u₃ u₄ u₅ u₆
 
@@ -94,7 +96,7 @@ cancels the middle factor (Stacks 02XD): on an object `(x, y, φ : p x ≅ b y)`
 `(a' x, y, β_x ≫ b' φ)`. -/
 def pasteCancel : p ⊡ b ⥤ p' ⊡ (b ⋙ b') :=
   CategoricalPullback.map p b (squareComparison a' p p' b' β) (𝟭 D') (𝟭 D)
-      (π₂ p' b') b (Iso.refl b) (Iso.refl p) ⋙
+      (CategoricalPullback.π₂ p' b') b (Iso.refl b) (Iso.refl p) ⋙
     assocCompFunctor p' b' b
 
 /-- The first component of `pasteCancel` on an object `X` is `a'.obj X.fst`. -/
@@ -131,12 +133,12 @@ equivalence. -/
 instance isEquivalence_pasteCancel [(squareComparison a' p p' b' β).IsEquivalence] :
     (pasteCancel p b a' p' b' β).IsEquivalence :=
   let : (CategoricalPullback.map p b (squareComparison a' p p' b' β) (𝟭 D') (𝟭 D)
-      (π₂ p' b') b (Iso.refl b) (Iso.refl p)).IsEquivalence :=
+      (CategoricalPullback.π₂ p' b') b (Iso.refl b) (Iso.refl p)).IsEquivalence :=
     induced_isEquivalence_of_isEquivalence _ _ _ _ _
   let : (assocCompFunctor p' b' b).IsEquivalence :=
     inferInstanceAs (assocComp p' b' b).functor.IsEquivalence
   inferInstanceAs ((CategoricalPullback.map p b (squareComparison a' p p' b' β) (𝟭 D') (𝟭 D)
-    (π₂ p' b') b (Iso.refl b) (Iso.refl p)) ⋙ assocCompFunctor p' b' b).IsEquivalence
+    (CategoricalPullback.π₂ p' b') b (Iso.refl b) (Iso.refl p)) ⋙ assocCompFunctor p' b' b).IsEquivalence
 
 /-- **The comparison functor of the outer rectangle factors through the left square's.** The
 comparison of the rectangle is the comparison of the left-hand square followed by
@@ -147,8 +149,8 @@ def squareComparisonPasteIso :
     squareComparison a u p b α ⋙ pasteCancel p b a' p' b' β ≅
       squareComparison (a ⋙ a') u p' (b ⋙ b') (pasteFiller a u p b α a' p' b' β) :=
   NatIso.ofComponents
-    (fun x => mkIso (Iso.refl _) (Iso.refl _) (by simp))
-    (fun f => by refine CategoricalPullback.hom_ext ?_ ?_ <;> simp [mkIso])
+    (fun x => CategoricalPullback.mkIso (Iso.refl _) (Iso.refl _) (by simp))
+    (fun f => by refine CategoricalPullback.hom_ext ?_ ?_ <;> simp [CategoricalPullback.mkIso])
 
 /-- **The left-hand square and the outer rectangle are 2-cartesian together,** as soon as the
 right-hand square is: the comparison functors of Stacks 003R differ by the equivalence
@@ -189,15 +191,15 @@ leaves the comparison functor unchanged up to isomorphism: the isomorphism is `i
 def squareComparisonTopIso :
     squareComparison a u p b α ≅ squareComparison a₂ u p b (topIsoFiller a u p b α a₂ ia) :=
   NatIso.ofComponents
-    (fun x => mkIso (ia.app x) (Iso.refl _) (by
+    (fun x => CategoricalPullback.mkIso (ia.app x) (Iso.refl _) (by
       have h : p.map (ia.hom.app x) ≫ p.map (ia.inv.app x) = 𝟙 (p.obj (a.obj x)) := by
         rw [← p.map_comp, Iso.hom_inv_id_app, p.map_id]
       simp only [squareComparison_obj_iso, squareComparison_obj_snd, topIsoFiller_hom_app,
-        Iso.app_hom, Iso.refl_hom, Functor.map_id, Category.comp_id, ← Category.assoc, h]
+        Iso.app_hom, Iso.refl_hom, CategoryTheory.Functor.map_id, Category.comp_id, ← Category.assoc, h]
       exact Category.id_comp _))
     (fun f => by
       refine CategoricalPullback.hom_ext ?_ ?_ <;>
-        simp [mkIso, ia.hom.naturality f])
+        simp [CategoricalPullback.mkIso, ia.hom.naturality f])
 
 /-- **2-cartesianness of a square only depends on its top functor up to isomorphism.** -/
 theorem isEquivalence_squareComparison_congr_top :
@@ -210,3 +212,4 @@ end CongrTop
 end CategoryTheory.Limits.CategoricalPullback
 
 end
+end Stacks

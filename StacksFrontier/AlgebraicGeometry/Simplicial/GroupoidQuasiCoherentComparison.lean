@@ -504,11 +504,11 @@ noncomputable def descentDataToPairFunctor :
       comm := by
         dsimp only [zariskiModuleFamily_map, asIso_hom]
         rw [← map_comp_transportHom, ← transportHom_comp_map, f.comm] }
-  map_id A := SimplicialPseudoFamily.Pair.hom_ext (by
-    simp only [SimplicialPseudoFamily.Pair.id_map]
+  map_id A := CategoryTheory.SimplicialPseudoFamily.Pair.hom_ext (by
+    simp only [CategoryTheory.SimplicialPseudoFamily.Pair.id_map]
     exact (Scheme.Modules.pullback N.objectsIso.hom.left).map_id A.module)
-  map_comp f g := SimplicialPseudoFamily.Pair.hom_ext (by
-    simp only [SimplicialPseudoFamily.Pair.comp_map]
+  map_comp f g := CategoryTheory.SimplicialPseudoFamily.Pair.hom_ext (by
+    simp only [CategoryTheory.SimplicialPseudoFamily.Pair.comp_map]
     exact (Scheme.Modules.pullback N.objectsIso.hom.left).map_comp f.hom g.hom)
 
 /-- **Descent data give quasi-coherent pairs on the nerve.** -/
@@ -521,7 +521,7 @@ noncomputable def descentDataToPair : DescentData G ⥤ QuasicoherentZariskiPair
 instance : N.descentDataToPairFunctor.Faithful where
   map_injective {_ _} _ _ h := DescentData.Hom.ext
     ((Scheme.Modules.pullback N.objectsIso.hom.left).map_injective
-      (congrArg SimplicialPseudoFamily.Pair.Hom.map h))
+      (congrArg CategoryTheory.SimplicialPseudoFamily.Pair.Hom.map h))
 
 /-- The functor `descentDataToPairFunctor` is full. -/
 instance : N.descentDataToPairFunctor.Full where
@@ -531,7 +531,7 @@ instance : N.descentDataToPairFunctor.Full where
     have hψ : (Scheme.Modules.pullback N.objectsIso.hom.left).map
         ((Scheme.Modules.pullback N.objectsIso.hom.left).preimage ψ) = ψ := Functor.map_preimage _ _
     refine ⟨⟨(Scheme.Modules.pullback N.objectsIso.hom.left).preimage ψ, ?_⟩,
-      SimplicialPseudoFamily.Pair.hom_ext hψ⟩
+      CategoryTheory.SimplicialPseudoFamily.Pair.hom_ext hψ⟩
     apply transportHom_injective N.face_one_one N.face_one_zero
     rw [transportHom_comp_map, map_comp_transportHom, hψ]
     exact φ.comm.symm
@@ -601,7 +601,7 @@ theorem pairAlpha_cocycle :
   rw [show asIso (transportHom N.face_one_one N.face_one_zero (pairAlpha A)) = pairConjIso A from
     Iso.ext (transportHom_pairAlpha A)]
   unfold pairConjIso
-  exact SimplicialPseudoFamily.isCocycle_conj (P := zariskiModuleFamily N.toSchemes) (F := A.obj)
+  exact CategoryTheory.SimplicialPseudoFamily.isCocycle_conj (P := zariskiModuleFamily N.toSchemes) (F := A.obj)
     (F' := (Scheme.Modules.pullback N.objectsIso.hom.left).obj (pairModule A)) (pairModuleIso A)
     A.cocycle
 
@@ -618,7 +618,7 @@ noncomputable def pairDescentData (A : QuasicoherentZariskiPair N.toSchemes) : D
 /-- The pair of the descent datum of a pair is that pair. -/
 noncomputable def descentDataToPairPairDescentDataIso (A : QuasicoherentZariskiPair N.toSchemes) :
     N.descentDataToPair.obj (pairDescentData A) ≅ A :=
-  ObjectProperty.isoMk _ (SimplicialPseudoFamily.Pair.isoMk (pairModuleIso A.obj) (by
+  ObjectProperty.isoMk _ (CategoryTheory.SimplicialPseudoFamily.Pair.isoMk (pairModuleIso A.obj) (by
     change _ = transportHom N.face_one_one N.face_one_zero (pairAlpha A.obj) ≫ _
     rw [transportHom_pairAlpha]
     have key : ∀ {𝒞 : Type (u + 1)} [Category.{u} 𝒞] {a b c d : 𝒞} (f : a ⟶ b) (g : b ⟶ c)

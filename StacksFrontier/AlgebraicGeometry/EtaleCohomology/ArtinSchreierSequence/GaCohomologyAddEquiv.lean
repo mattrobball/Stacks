@@ -69,7 +69,7 @@ theorem etaleRestrict_map {U V : X.Etale} (g : V ⟶ U) (r : Γ(X, ⊤)) :
   rw [MorphismProperty.Over.w g]
 
 /-- Multiplication by a global function, on `𝐆_a` at coefficients `AddCommGrpCat.{u}`. -/
-def gaBaseScalar (r : Γ(X, ⊤)) : additiveSheafBase X ⟶ additiveSheafBase X :=
+def gaBaseScalar (r : Γ(X, ⊤)) : AlgebraicGeometry.additiveSheafBase X ⟶ AlgebraicGeometry.additiveSheafBase X :=
   ⟨{ app := fun U => AddCommGrpCat.ofHom
         (show Γ(U.unop.left, ⊤) →+ Γ(U.unop.left, ⊤) from
           AddMonoidHom.mulLeft (etaleRestrict U.unop r))
@@ -108,8 +108,8 @@ theorem gaScalar_app_ofSection (r : Γ(X, ⊤)) (U : X.Etale) (x : Γ(U.left, �
 /-- The universe lift of `gaBaseScalar` is `gaScalar`. -/
 theorem map_gaBaseScalar_comp_uliftIso (r : Γ(X, ⊤)) :
     (sheafCompose X.smallEtaleTopology AddCommGrpCat.uliftFunctor.{u + 1, u}).map
-        (gaBaseScalar r) ≫ (additiveSheafBaseUliftIso X).hom =
-      (additiveSheafBaseUliftIso X).hom ≫ gaScalar r := by
+        (gaBaseScalar r) ≫ (AlgebraicGeometry.additiveSheafBaseUliftIso X).hom =
+      (AlgebraicGeometry.additiveSheafBaseUliftIso X).hom ≫ gaScalar r := by
   ext U x
   rfl
 
@@ -131,25 +131,25 @@ theorem gaScalar_comp_frobeniusMap {p : ℕ} (hp : p.Prime) (hX : (p : Γ(X, ⊤
 
 /-- **Under `f^* 𝒪_X ≅ 𝒪_Y` the pullback of a section over `U` is its image under `appLE`.** -/
 theorem pullbackUnitIso_hom_app_top_pullbackSectionHom_of_le {X Y : Scheme.{u}} (f : Y ⟶ X)
-    (U : X.Opens) (h : (⊤ : Y.Opens) ≤ f ⁻¹ᵁ U) (x : Γ(Scheme.unitModule X, U)) :
-    (Scheme.Modules.pullbackUnitIso f).hom.app ⊤
-        (pullbackSectionHom f (Scheme.unitModule X) U ⊤ h x) = f.appLE U ⊤ h x := by
-  have h1 : (Scheme.Modules.pullbackUnitIso f).hom.app (f ⁻¹ᵁ U)
+    (U : X.Opens) (h : (⊤ : Y.Opens) ≤ f ⁻¹ᵁ U) (x : Γ(AlgebraicGeometry.Scheme.unitModule X, U)) :
+    (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso f).hom.app ⊤
+        (AlgebraicGeometry.pullbackSectionHom f (AlgebraicGeometry.Scheme.unitModule X) U ⊤ h x) = f.appLE U ⊤ h x := by
+  have h1 : (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso f).hom.app (f ⁻¹ᵁ U)
         (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
-          (Scheme.unitModule X)).app U x) =
-      (Scheme.Modules.unitToPushforwardUnit f).app U x := by
-    have h0 := Scheme.Modules.pullbackUnitIso_homEquiv f
+          (AlgebraicGeometry.Scheme.unitModule X)).app U x) =
+      (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit f).app U x := by
+    have h0 := AlgebraicGeometry.Scheme.Modules.pullbackUnitIso_homEquiv f
     rw [Adjunction.homEquiv_unit] at h0
     have h0' := congrArg (fun ψ => Scheme.Modules.Hom.app ψ U) h0
     simp only [Scheme.Modules.Hom.comp_app, Scheme.Modules.pushforward_map_app] at h0'
     exact congr($h0' x)
-  have h2 : (Scheme.Modules.pullbackUnitIso f).hom.app ⊤
-        (pullbackSectionHom f (Scheme.unitModule X) U ⊤ h x) =
-      (Scheme.unitModule Y).presheaf.map (homOfLE h).op
-        ((Scheme.Modules.pullbackUnitIso f).hom.app (f ⁻¹ᵁ U)
+  have h2 : (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso f).hom.app ⊤
+        (AlgebraicGeometry.pullbackSectionHom f (AlgebraicGeometry.Scheme.unitModule X) U ⊤ h x) =
+      (AlgebraicGeometry.Scheme.unitModule Y).presheaf.map (homOfLE h).op
+        ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso f).hom.app (f ⁻¹ᵁ U)
           (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
-            (Scheme.unitModule X)).app U x)) :=
-    Scheme.Modules.Hom.app_presheaf_map _ (homOfLE h) _
+            (AlgebraicGeometry.Scheme.unitModule X)).app U x)) :=
+    AlgebraicGeometry.Scheme.Modules.Hom.app_presheaf_map _ (homOfLE h) _
   rw [h2, h1]
   rfl
 
@@ -159,10 +159,10 @@ open Stacks.Cohomology.HypercoveringModules
 
 /-- Multiplication by a global function, as an endomorphism of the structure sheaf viewed as a
 module over itself: the action of `r` in the `Γ(X, ⊤)`-linear category of `𝒪_X`-modules. -/
-def moduleScalar (r : Γ(X, ⊤)) : Scheme.unitModule X ⟶ Scheme.unitModule X :=
+def moduleScalar (r : Γ(X, ⊤)) : AlgebraicGeometry.Scheme.unitModule X ⟶ AlgebraicGeometry.Scheme.unitModule X :=
   letI := globalSectionsLinear X
   ((show X.ringCatSheaf.obj.obj (op (⊤ : X.Opens)) from r) •
-    𝟙 (show SheafOfModules.{u} X.ringCatSheaf from Scheme.unitModule X) :)
+    𝟙 (show SheafOfModules.{u} X.ringCatSheaf from AlgebraicGeometry.Scheme.unitModule X) :)
 
 /-- On sections over an open `V`, `moduleScalar r` is multiplication by the restriction of `r`
 to `V`. -/
@@ -170,22 +170,22 @@ theorem moduleScalar_app (r : Γ(X, ⊤)) (V : X.Opens) (x : Γ(X, V)) :
     (moduleScalar r).app V x = X.presheaf.map (homOfLE le_top).op r * x :=
   let := globalSectionsLinear X
   Stacks.SheafOfModules.smul_val_app X.ringCatSheaf _ ⊤ isTerminalTop (RingHom.id _) r
-    (𝟙 (show SheafOfModules.{u} X.ringCatSheaf from Scheme.unitModule X)) (op V) x
+    (𝟙 (show SheafOfModules.{u} X.ringCatSheaf from AlgebraicGeometry.Scheme.unitModule X)) (op V) x
 
 /-- The identification `𝒪_X ≅ ε_* 𝐆_a` of abelian sheaves on the opens of `X`: pull a section
 back to the open subscheme, the composite of [Stacks, Tag 03P6] with the unit of
 `AlgebraicGeometry.smallEtaleSectionsUnitIso`. -/
 def structureSheafIsoPushforwardGa :
-    (SheafOfModules.toSheaf X.ringCatSheaf).obj (Scheme.unitModule X) ≅
-      (smallEtaleZariskiPushforward X).obj (additiveSheafBase X) :=
-  smallEtaleSectionsUnitIso X (Scheme.unitModule X) ≪≫
-    (smallEtaleZariskiPushforward X).mapIso (additiveSheafBaseIsoSmallEtaleAssociatedSheaf X).symm
+    (SheafOfModules.toSheaf X.ringCatSheaf).obj (AlgebraicGeometry.Scheme.unitModule X) ≅
+      (AlgebraicGeometry.smallEtaleZariskiPushforward X).obj (AlgebraicGeometry.additiveSheafBase X) :=
+  AlgebraicGeometry.smallEtaleSectionsUnitIso X (AlgebraicGeometry.Scheme.unitModule X) ≪≫
+    (AlgebraicGeometry.smallEtaleZariskiPushforward X).mapIso (AlgebraicGeometry.additiveSheafBaseIsoSmallEtaleAssociatedSheaf X).symm
 
 /-- `structureSheafIsoPushforwardGa` sends a section of `𝒪_X` over `V` to its image under
 `V.ι.appLE`, a global function on the open subscheme `V`. -/
 theorem structureSheafIsoPushforwardGa_hom_app (V : X.Opens) (x : Γ(X, V)) :
     (structureSheafIsoPushforwardGa (X := X)).hom.hom.app (op V) x =
-      V.ι.appLE V ⊤ (Scheme.Opens.top_le_ι_preimage le_rfl) x :=
+      V.ι.appLE V ⊤ (AlgebraicGeometry.Scheme.Opens.top_le_ι_preimage le_rfl) x :=
   pullbackUnitIso_hom_app_top_pullbackSectionHom_of_le V.ι V _ x
 
 /-- On sections over an open `V`, `structureSheafIsoPushforwardGa` carries multiplication by `r`
@@ -193,16 +193,16 @@ to multiplication by `etaleRestrict` of `r` to the étale `X`-scheme `V`. -/
 theorem structureSheafIsoPushforwardGa_hom_app_moduleScalar (r : Γ(X, ⊤)) (V : X.Opens)
     (x : Γ(X, V)) :
     (structureSheafIsoPushforwardGa (X := X)).hom.hom.app (op V) ((moduleScalar r).app V x) =
-      etaleRestrict ((opensToEtale X).obj V) r *
-        (show Γ(((opensToEtale X).obj V).left, ⊤) from
+      etaleRestrict ((AlgebraicGeometry.opensToEtale X).obj V) r *
+        (show Γ(((AlgebraicGeometry.opensToEtale X).obj V).left, ⊤) from
           (structureSheafIsoPushforwardGa (X := X)).hom.hom.app (op V) x) := by
   have e1 := structureSheafIsoPushforwardGa_hom_app (X := X) V ((moduleScalar r).app V x)
   have e2 := structureSheafIsoPushforwardGa_hom_app (X := X) V x
-  have e3 : V.ι.appLE V ⊤ (Scheme.Opens.top_le_ι_preimage le_rfl)
+  have e3 : V.ι.appLE V ⊤ (AlgebraicGeometry.Scheme.Opens.top_le_ι_preimage le_rfl)
       (X.presheaf.map (homOfLE le_top).op r) = V.ι.appTop r := by
     rw [← CommRingCat.comp_apply, Scheme.Hom.map_appLE, AlgebraicGeometry.appLE_top_top_eq_appTop]
-  refine e1.trans (Eq.trans ?_ (congrArg (etaleRestrict ((opensToEtale X).obj V) r * ·) e2.symm))
-  refine (congrArg (V.ι.appLE V ⊤ (Scheme.Opens.top_le_ι_preimage le_rfl))
+  refine e1.trans (Eq.trans ?_ (congrArg (etaleRestrict ((AlgebraicGeometry.opensToEtale X).obj V) r * ·) e2.symm))
+  refine (congrArg (V.ι.appLE V ⊤ (AlgebraicGeometry.Scheme.Opens.top_le_ι_preimage le_rfl))
     (moduleScalar_app r V x)).trans ?_
   exact (map_mul _ _ _).trans (congrArg (· * _) e3)
 
@@ -211,7 +211,7 @@ theorem moduleScalar_comp_structureSheafIsoPushforwardGa (r : Γ(X, ⊤)) :
     (SheafOfModules.toSheaf X.ringCatSheaf).map (moduleScalar r) ≫
         (structureSheafIsoPushforwardGa (X := X)).hom =
       (structureSheafIsoPushforwardGa (X := X)).hom ≫
-        (smallEtaleZariskiPushforward X).map (gaBaseScalar r) := by
+        (AlgebraicGeometry.smallEtaleZariskiPushforward X).map (gaBaseScalar r) := by
   ext V x
   exact structureSheafIsoPushforwardGa_hom_app_moduleScalar r V.unop x
 
@@ -225,18 +225,18 @@ variable {X : Scheme.{u}} [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddC
 
 /-- The natural isomorphism whose components are `hgroupIsoSheafCohomology`: positive-degree
 cohomology of a module computed in `Mod(𝒪_X)` is the cohomology of its underlying abelian sheaf. -/
-def hgroupNatIso (U : X.Opens) (n : ℕ) :
-    Hfunctor X.ringCatSheaf U (n + 1) ≅
+def _root_.Stacks.AlgebraicGeometry.hgroupNatIso (U : X.Opens) (n : ℕ) :
+    Stacks.Hfunctor X.ringCatSheaf U (n + 1) ≅
       SheafOfModules.toSheaf X.ringCatSheaf ⋙
         (Sheaf.cohomologyPresheafFunctor (Opens.grothendieckTopology X) (n + 1) ⋙
           (evaluation _ _).obj (op U)) :=
-  (ModuleSheafCohomology.sectionsComparisonIso (Opens.grothendieckTopology X)
+  (Stacks.ModuleSheafCohomology.sectionsComparisonIso (Opens.grothendieckTopology X)
       X.ringCatSheaf U (n + 1)) ≪≫
     (Functor.isoWhiskerLeft (SheafOfModules.toSheaf X.ringCatSheaf)
-      (ModuleSheafCohomology.rightDerivedIso
-          (ModuleSheafCohomology.evaluationRepresentation
+      (Stacks.ModuleSheafCohomology.rightDerivedIso
+          (Stacks.ModuleSheafCohomology.evaluationRepresentation
             (Opens.grothendieckTopology X) U) (n + 1) ≪≫
-        ModuleSheafCohomology.rightDerivedCoyonedaSuccIso _ n))
+        Stacks.ModuleSheafCohomology.rightDerivedCoyonedaSuccIso _ n))
 
 end AlgebraicGeometry
 
@@ -325,20 +325,20 @@ variable {X : Scheme.{u}}
 
 /-- Raising the coefficients of `𝐆_a` from `AddCommGrpCat.{u}` to `AddCommGrpCat.{u + 1}`. -/
 def gaUliftAddEquiv (m : ℕ) :
-    Sheaf.H.{u} (additiveSheafBase X) m ≃+ Sheaf.H.{u + 1} (additiveSheaf.{u, u + 1} X) m :=
-  (smallEtaleSheafHUliftAddEquiv X (additiveSheafBase X) m).trans
-    (sheafHAddEquivOfIso (additiveSheafBaseUliftIso X) m)
+    Sheaf.H.{u} (AlgebraicGeometry.additiveSheafBase X) m ≃+ Sheaf.H.{u + 1} (additiveSheaf.{u, u + 1} X) m :=
+  (AlgebraicGeometry.smallEtaleSheafHUliftAddEquiv X (AlgebraicGeometry.additiveSheafBase X) m).trans
+    (sheafHAddEquivOfIso (AlgebraicGeometry.additiveSheafBaseUliftIso X) m)
 
 /-- `gaUliftAddEquiv` carries the action of `gaBaseScalar r` on cohomology to the action of
 `gaScalar r`. -/
 theorem gaUliftAddEquiv_map_gaBaseScalar (r : Γ(X, ⊤)) (m : ℕ)
-    (y : Sheaf.H.{u} (additiveSheafBase X) m) :
+    (y : Sheaf.H.{u} (AlgebraicGeometry.additiveSheafBase X) m) :
     gaUliftAddEquiv m (Sheaf.H.map (gaBaseScalar r) m y) =
       Sheaf.H.map (gaScalar r) m (gaUliftAddEquiv m y) := by
   have : HasSheafify X.smallEtaleTopology AddCommGrpCat.{u + 1} :=
-    etaleSheaves_hasSheafify_of_univLE.{u, u + 1} X
-  have := (etaleUlift_properties.{u, u, u + 1} X).1
-  have := (etaleUlift_properties.{u, u, u + 1} X).2
+    AlgebraicGeometry.etaleSheaves_hasSheafify_of_univLE.{u, u + 1} X
+  have := (AlgebraicGeometry.etaleUlift_properties.{u, u, u + 1} X).1
+  have := (AlgebraicGeometry.etaleUlift_properties.{u, u, u + 1} X).2
   have h := Stacks.Cohomology.CoefficientLift.sheafHUliftAddEquiv_map.{u, u, u + 1, u + 1}
     X.smallEtaleTopology (gaBaseScalar r) m y
   simp only [gaUliftAddEquiv, AddEquiv.trans_apply, sheafHAddEquivOfIso_apply]
@@ -350,21 +350,21 @@ theorem gaUliftAddEquiv_map_gaBaseScalar (r : Γ(X, ⊤)) (m : ℕ)
 
 /-- [Stacks, Tag 03P6] on cohomology. -/
 def gaAssocAddEquiv (m : ℕ) :
-    Sheaf.H.{u} (additiveSheafBase X) m ≃+
-      Sheaf.H.{u} (smallEtaleAssociatedSheaf X (Scheme.unitModule X)) m :=
-  sheafHAddEquivOfIso (additiveSheafBaseIsoSmallEtaleAssociatedSheaf X) m
+    Sheaf.H.{u} (AlgebraicGeometry.additiveSheafBase X) m ≃+
+      Sheaf.H.{u} (AlgebraicGeometry.smallEtaleAssociatedSheaf X (AlgebraicGeometry.Scheme.unitModule X)) m :=
+  sheafHAddEquivOfIso (AlgebraicGeometry.additiveSheafBaseIsoSmallEtaleAssociatedSheaf X) m
 
 /-- Multiplication by a global function, on the associated sheaf of the structure module. -/
 def assocScalar (r : Γ(X, ⊤)) :
-    smallEtaleAssociatedSheaf X (Scheme.unitModule X) ⟶
-      smallEtaleAssociatedSheaf X (Scheme.unitModule X) :=
-  (additiveSheafBaseIsoSmallEtaleAssociatedSheaf X).inv ≫ gaBaseScalar r ≫
-    (additiveSheafBaseIsoSmallEtaleAssociatedSheaf X).hom
+    AlgebraicGeometry.smallEtaleAssociatedSheaf X (AlgebraicGeometry.Scheme.unitModule X) ⟶
+      AlgebraicGeometry.smallEtaleAssociatedSheaf X (AlgebraicGeometry.Scheme.unitModule X) :=
+  (AlgebraicGeometry.additiveSheafBaseIsoSmallEtaleAssociatedSheaf X).inv ≫ gaBaseScalar r ≫
+    (AlgebraicGeometry.additiveSheafBaseIsoSmallEtaleAssociatedSheaf X).hom
 
 /-- `gaAssocAddEquiv` carries the action of `gaBaseScalar r` on cohomology to the action of
 `assocScalar r`. -/
 theorem gaAssocAddEquiv_map_gaBaseScalar (r : Γ(X, ⊤)) (m : ℕ)
-    (y : Sheaf.H.{u} (additiveSheafBase X) m) :
+    (y : Sheaf.H.{u} (AlgebraicGeometry.additiveSheafBase X) m) :
     gaAssocAddEquiv m (Sheaf.H.map (gaBaseScalar r) m y) =
       Sheaf.H.map (assocScalar r) m (gaAssocAddEquiv m y) := by
   simp only [gaAssocAddEquiv, sheafHAddEquivOfIso_apply, assocScalar, ← Sheaf.H.map_comp_apply,
@@ -373,11 +373,11 @@ theorem gaAssocAddEquiv_map_gaBaseScalar (r : Γ(X, ⊤)) (m : ℕ)
 /-- The square of `AlgebraicGeometry.smallEtaleSectionsUnitIso` with the scalars. -/
 theorem moduleScalar_comp_smallEtaleSectionsUnitIso (r : Γ(X, ⊤)) :
     (SheafOfModules.toSheaf X.ringCatSheaf).map (moduleScalar r) ≫
-        (smallEtaleSectionsUnitIso X (Scheme.unitModule X)).hom =
-      (smallEtaleSectionsUnitIso X (Scheme.unitModule X)).hom ≫
-        (smallEtaleZariskiPushforward X).map (assocScalar r) := by
-  have h := congrArg (· ≫ (smallEtaleZariskiPushforward X).map
-    (additiveSheafBaseIsoSmallEtaleAssociatedSheaf X).hom)
+        (AlgebraicGeometry.smallEtaleSectionsUnitIso X (AlgebraicGeometry.Scheme.unitModule X)).hom =
+      (AlgebraicGeometry.smallEtaleSectionsUnitIso X (AlgebraicGeometry.Scheme.unitModule X)).hom ≫
+        (AlgebraicGeometry.smallEtaleZariskiPushforward X).map (assocScalar r) := by
+  have h := congrArg (· ≫ (AlgebraicGeometry.smallEtaleZariskiPushforward X).map
+    (AlgebraicGeometry.additiveSheafBaseIsoSmallEtaleAssociatedSheaf X).hom)
       (moduleScalar_comp_structureSheafIsoPushforwardGa (X := X) r)
   simp only [structureSheafIsoPushforwardGa, Iso.trans_hom, Functor.mapIso_hom, Iso.symm_hom,
     Category.assoc, ← Functor.map_comp, Iso.inv_hom_id, CategoryTheory.Functor.map_id,
@@ -387,42 +387,42 @@ theorem moduleScalar_comp_smallEtaleSectionsUnitIso (r : Γ(X, ⊤)) :
 /-- Positive-degree cohomology of the structure module is étale cohomology of its associated
 sheaf: [Stacks, Tag 03P2] for `𝒞 = X_étale`, read through `hgroupNatIso`. -/
 def hgroupAssocIso (n : ℕ) :
-    Hgroup X.ringCatSheaf ⊤ (n + 1) (Scheme.unitModule X) ≅
+    Hgroup X.ringCatSheaf ⊤ (n + 1) (AlgebraicGeometry.Scheme.unitModule X) ≅
       AddCommGrpCat.of
-        (Sheaf.H.{u} (smallEtaleAssociatedSheaf X (Scheme.unitModule X)) (n + 1)) :=
-  (hgroupNatIso (X := X) ⊤ n).app
-      (show SheafOfModules.{u} X.ringCatSheaf from Scheme.unitModule X) ≪≫
-    smallEtaleQuasiCoherentGlobalCohomologyIso X (Scheme.unitModule X) (n + 1) ≪≫
+        (Sheaf.H.{u} (AlgebraicGeometry.smallEtaleAssociatedSheaf X (AlgebraicGeometry.Scheme.unitModule X)) (n + 1)) :=
+  (AlgebraicGeometry.hgroupNatIso (X := X) ⊤ n).app
+      (show SheafOfModules.{u} X.ringCatSheaf from AlgebraicGeometry.Scheme.unitModule X) ≪≫
+    AlgebraicGeometry.smallEtaleQuasiCoherentGlobalCohomologyIso X (AlgebraicGeometry.Scheme.unitModule X) (n + 1) ≪≫
     Stacks.Cohomology.TerminalCohomology.h'IsoH (Scheme.smallEtaleTopology X)
-      (smallEtaleAssociatedSheaf X (Scheme.unitModule X)) (n + 1) _
-      (isTerminal_opensToEtale_top X)
+      (AlgebraicGeometry.smallEtaleAssociatedSheaf X (AlgebraicGeometry.Scheme.unitModule X)) (n + 1) _
+      (AlgebraicGeometry.isTerminal_opensToEtale_top X)
 
 /-- `AlgebraicGeometry.smallEtaleQuasiCoherentGlobalCohomologyIso` for the structure module
 intertwines the actions of `moduleScalar r` and `assocScalar r` on cohomology in degree `n + 1`. -/
 theorem smallEtaleQuasiCoherentGlobalCohomologyIso_naturality (r : Γ(X, ⊤)) (n : ℕ) :
     ((Sheaf.cohomologyPresheafFunctor _ (n + 1)).map
         ((SheafOfModules.toSheaf X.ringCatSheaf).map (moduleScalar r))).app (op ⊤) ≫
-      (smallEtaleQuasiCoherentGlobalCohomologyIso X (Scheme.unitModule X) (n + 1)).hom =
-    (smallEtaleQuasiCoherentGlobalCohomologyIso X (Scheme.unitModule X) (n + 1)).hom ≫
+      (AlgebraicGeometry.smallEtaleQuasiCoherentGlobalCohomologyIso X (AlgebraicGeometry.Scheme.unitModule X) (n + 1)).hom =
+    (AlgebraicGeometry.smallEtaleQuasiCoherentGlobalCohomologyIso X (AlgebraicGeometry.Scheme.unitModule X) (n + 1)).hom ≫
       ((Sheaf.cohomologyPresheafFunctor (Scheme.smallEtaleTopology X) (n + 1)).map
-        (assocScalar r)).app (op ((opensToEtale X).obj ⊤)) := by
+        (assocScalar r)).app (op ((AlgebraicGeometry.opensToEtale X).obj ⊤)) := by
   have hsq := moduleScalar_comp_smallEtaleSectionsUnitIso (X := X) r
   have h1 : ((Sheaf.cohomologyPresheafFunctor _ (n + 1)).map
         ((SheafOfModules.toSheaf X.ringCatSheaf).map (moduleScalar r))).app (op ⊤) ≫
       ((Sheaf.cohomologyPresheafFunctor _ (n + 1)).mapIso
-        (smallEtaleSectionsUnitIso X (Scheme.unitModule X))).hom.app (op ⊤) =
+        (AlgebraicGeometry.smallEtaleSectionsUnitIso X (AlgebraicGeometry.Scheme.unitModule X))).hom.app (op ⊤) =
       ((Sheaf.cohomologyPresheafFunctor _ (n + 1)).mapIso
-        (smallEtaleSectionsUnitIso X (Scheme.unitModule X))).hom.app (op ⊤) ≫
+        (AlgebraicGeometry.smallEtaleSectionsUnitIso X (AlgebraicGeometry.Scheme.unitModule X))).hom.app (op ⊤) ≫
       ((Sheaf.cohomologyPresheafFunctor _ (n + 1)).map
-        ((smallEtaleZariskiPushforward X).map (assocScalar r))).app (op ⊤) := by
+        ((AlgebraicGeometry.smallEtaleZariskiPushforward X).map (assocScalar r))).app (op ⊤) := by
     rw [Functor.mapIso_hom, ← NatTrans.comp_app, ← Functor.map_comp, hsq, Functor.map_comp,
       NatTrans.comp_app]
   have h2 := Stacks.Cohomology.BiggerSite.sheafCohomologyPushforwardIso_hom_naturality
-    (Opens.grothendieckTopology X) (Scheme.smallEtaleTopology X) (opensToEtale X)
+    (Opens.grothendieckTopology X) (Scheme.smallEtaleTopology X) (AlgebraicGeometry.opensToEtale X)
     (assocScalar r) ⊤ (n + 1)
-    (fun q hq _ ↦ isZero_rightDerived_pushforward_opensToEtale X (Scheme.unitModule X) q hq)
-    (fun q hq _ ↦ isZero_rightDerived_pushforward_opensToEtale X (Scheme.unitModule X) q hq)
-  unfold smallEtaleQuasiCoherentGlobalCohomologyIso smallEtaleQuasiCoherentCohomologyIso
+    (fun q hq _ ↦ AlgebraicGeometry.isZero_rightDerived_pushforward_opensToEtale X (AlgebraicGeometry.Scheme.unitModule X) q hq)
+    (fun q hq _ ↦ AlgebraicGeometry.isZero_rightDerived_pushforward_opensToEtale X (AlgebraicGeometry.Scheme.unitModule X) q hq)
+  unfold AlgebraicGeometry.smallEtaleQuasiCoherentGlobalCohomologyIso AlgebraicGeometry.smallEtaleQuasiCoherentCohomologyIso
   rw [Iso.trans_hom, Iso.app_hom, ← Category.assoc, h1, Category.assoc, h2, Category.assoc]
 
 /-- `hgroupAssocIso n` intertwines the actions of `moduleScalar r` and `assocScalar r` on
@@ -430,10 +430,10 @@ cohomology. -/
 theorem hgroupAssocIso_naturality (r : Γ(X, ⊤)) (n : ℕ) :
     (Hfunctor X.ringCatSheaf ⊤ (n + 1)).map (moduleScalar r) ≫ (hgroupAssocIso n).hom =
       (hgroupAssocIso n).hom ≫ (Sheaf.functorH _ (n + 1)).map (assocScalar r) := by
-  have h0 := (hgroupNatIso (X := X) ⊤ n).hom.naturality (moduleScalar r)
+  have h0 := (AlgebraicGeometry.hgroupNatIso (X := X) ⊤ n).hom.naturality (moduleScalar r)
   have h1 := smallEtaleQuasiCoherentGlobalCohomologyIso_naturality (X := X) r n
   have h2 := Stacks.Cohomology.TerminalCohomology.h'IsoH_hom_naturality
-    (Scheme.smallEtaleTopology X) (assocScalar r) (n + 1) _ (isTerminal_opensToEtale_top X)
+    (Scheme.smallEtaleTopology X) (assocScalar r) (n + 1) _ (AlgebraicGeometry.isTerminal_opensToEtale_top X)
   change _ = _ ≫ (Sheaf.functorH _ (n + 1)).map (assocScalar r) at h2
   unfold hgroupAssocIso
   rw [Iso.trans_hom, Iso.trans_hom, Iso.app_hom, ← Category.assoc, h0, Category.assoc,
@@ -456,14 +456,14 @@ def fieldToSections : k →+* Γ(X, ⊤) :=
 /-- **The right derived functors of global sections act on `moduleScalar r` by `r`.** -/
 theorem rightDerived_map_moduleScalar_apply (r : Γ(X, ⊤)) (n : ℕ)
     (w : ((_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerived n).obj
-      (Scheme.unitModule X)) :
+      (AlgebraicGeometry.Scheme.unitModule X)) :
     ((_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerived n).map
         (moduleScalar r) w =
       (show X.ringCatSheaf.obj.obj (op (⊤ : X.Opens)) from r) • w := by
   let := globalSectionsLinear X
   have h := Functor.Linear.map_smul
     (F := (_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerived n)
-    (𝟙 (show SheafOfModules.{u} X.ringCatSheaf from Scheme.unitModule X))
+    (𝟙 (show SheafOfModules.{u} X.ringCatSheaf from AlgebraicGeometry.Scheme.unitModule X))
     (show X.ringCatSheaf.obj.obj (op (⊤ : X.Opens)) from r)
   rw [CategoryTheory.Functor.map_id] at h
   exact congrArg (fun φ => φ.hom w) h
@@ -471,11 +471,11 @@ theorem rightDerived_map_moduleScalar_apply (r : Γ(X, ⊤)) (n : ℕ)
 /-- **The étale cohomology of `𝐆_a` is the cohomology of `𝒪_X`, in positive degree.** -/
 def gaCohomologyAddEquivSucc (n : ℕ) :
     Sheaf.H.{u + 1} (additiveSheaf.{u, u + 1} X) (n + 1) ≃+
-      cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) (n + 1) :=
+      AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) (n + 1) :=
   (gaUliftAddEquiv (n + 1)).symm.trans <| (gaAssocAddEquiv (n + 1)).trans <|
     (hgroupAssocIso n).symm.addCommGroupIsoToAddEquiv.trans <|
       ((Stacks.Cohomology.ModuleComparison.rightDerivedEvaluationForgetIso X.ringCatSheaf ⊤
-        (n + 1)).app (Scheme.unitModule X)).symm.addCommGroupIsoToAddEquiv
+        (n + 1)).app (AlgebraicGeometry.Scheme.unitModule X)).symm.addCommGroupIsoToAddEquiv
 
 /-- In positive degree, `gaCohomologyAddEquivSucc` carries the action of
 `gaScalar (fieldToSections k f a)` to scalar multiplication by `a : k`. -/
@@ -495,12 +495,12 @@ theorem gaCohomologyAddEquivSucc_map_gaScalar (a : k) (n : ℕ)
     ((Stacks.Cohomology.ModuleComparison.rightDerivedEvaluationForgetIso X.ringCatSheaf ⊤
         (n + 1)).inv.naturality (moduleScalar r)) w
   change ((Stacks.Cohomology.ModuleComparison.rightDerivedEvaluationForgetIso X.ringCatSheaf ⊤
-        (n + 1)).inv.app (Scheme.unitModule X))
+        (n + 1)).inv.app (AlgebraicGeometry.Scheme.unitModule X))
       ((hgroupAssocIso n).inv (Sheaf.H.map (assocScalar r) (n + 1)
         ((hgroupAssocIso n).hom w))) =
-    a • (show (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) (n + 1) : Type u) from
+    a • (show (AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) (n + 1) : Type u) from
       ((Stacks.Cohomology.ModuleComparison.rightDerivedEvaluationForgetIso X.ringCatSheaf ⊤
-        (n + 1)).inv.app (Scheme.unitModule X))
+        (n + 1)).inv.app (AlgebraicGeometry.Scheme.unitModule X))
         ((hgroupAssocIso n).inv ((hgroupAssocIso n).hom w)))
   rw [Iso.hom_inv_id_apply]
   have h3' : Sheaf.H.map (assocScalar r) (n + 1) ((hgroupAssocIso n).hom w) =
@@ -525,14 +525,14 @@ def isTerminal_etaleSelf (X : Scheme.{u}) : IsTerminal (etaleSelf X) :=
 global functions. -/
 def gaCohomologyAddEquivZero :
     Sheaf.H.{u + 1} (additiveSheaf.{u, u + 1} X) 0 ≃+
-      cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 0 :=
+      AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 0 :=
   (Sheaf.H.equiv₀ (additiveSheaf.{u, u + 1} X) (isTerminal_etaleSelf X)).trans <|
     AddEquiv.ulift.trans <|
       (show Γ(X, ⊤) ≃+ ((_root_.SheafOfModules.evaluation X.ringCatSheaf
-          (op (⊤ : X.Opens))).rightDerived 0).obj (Scheme.unitModule X) from
+          (op (⊤ : X.Opens))).rightDerived 0).obj (AlgebraicGeometry.Scheme.unitModule X) from
         (((_root_.SheafOfModules.evaluation X.ringCatSheaf
           (op (⊤ : X.Opens))).rightDerivedZeroIsoSelf.app
-            (Scheme.unitModule X)).symm.toLinearEquiv.toAddEquiv))
+            (AlgebraicGeometry.Scheme.unitModule X)).symm.toLinearEquiv.toAddEquiv))
 
 /-- In degree zero, `gaCohomologyAddEquivZero` carries the action of
 `gaScalar (fieldToSections k f a)` to scalar multiplication by `a : k`. -/
@@ -543,15 +543,15 @@ theorem gaCohomologyAddEquivZero_map_gaScalar (a : k)
   set r := fieldToSections k f a
   have h1 := (Sheaf.H.equiv₀_naturality (isTerminal_etaleSelf X) (gaScalar r) x).symm
   change ((_root_.SheafOfModules.evaluation X.ringCatSheaf
-      (op (⊤ : X.Opens))).rightDerivedZeroIsoSelf.inv.app (Scheme.unitModule X))
+      (op (⊤ : X.Opens))).rightDerivedZeroIsoSelf.inv.app (AlgebraicGeometry.Scheme.unitModule X))
       (Sheaf.H.equiv₀ (additiveSheaf.{u, u + 1} X) (isTerminal_etaleSelf X)
         (Sheaf.H.map (gaScalar r) 0 x)).down =
-    a • (show (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 0 : Type u) from
+    a • (show (AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 0 : Type u) from
       ((_root_.SheafOfModules.evaluation X.ringCatSheaf
-        (op (⊤ : X.Opens))).rightDerivedZeroIsoSelf.inv.app (Scheme.unitModule X))
+        (op (⊤ : X.Opens))).rightDerivedZeroIsoSelf.inv.app (AlgebraicGeometry.Scheme.unitModule X))
       (Sheaf.H.equiv₀ (additiveSheaf.{u, u + 1} X) (isTerminal_etaleSelf X) x).down)
   refine (congrArg (fun t => ((_root_.SheafOfModules.evaluation X.ringCatSheaf
-      (op (⊤ : X.Opens))).rightDerivedZeroIsoSelf.inv.app (Scheme.unitModule X)) t.down)
+      (op (⊤ : X.Opens))).rightDerivedZeroIsoSelf.inv.app (AlgebraicGeometry.Scheme.unitModule X)) t.down)
     h1).trans ?_
   generalize Sheaf.H.equiv₀ (additiveSheaf.{u, u + 1} X) (isTerminal_etaleSelf X) x = y
   obtain ⟨y⟩ := y
@@ -570,7 +570,7 @@ theorem gaCohomologyAddEquivZero_map_gaScalar (a : k)
     rw [Scheme.Hom.id_appTop]
     rfl
   change ((_root_.SheafOfModules.evaluation X.ringCatSheaf
-      (op (⊤ : X.Opens))).rightDerivedZeroIsoSelf.inv.app (Scheme.unitModule X))
+      (op (⊤ : X.Opens))).rightDerivedZeroIsoSelf.inv.app (AlgebraicGeometry.Scheme.unitModule X))
       ((show Γ(X, ⊤) from etaleRestrict (etaleSelf X) r) * y) = _
   rw [h4, ← h3]
   exact h2.trans (rightDerived_map_moduleScalar_apply r 0 _)
@@ -579,7 +579,7 @@ theorem gaCohomologyAddEquivZero_map_gaScalar (a : k)
 sheaf on the small étale site, at coefficients `AddCommGrpCat.{u + 1}`). -/
 def gaCohomologyAddEquiv : (n : ℕ) →
     Sheaf.H.{u + 1} (additiveSheaf.{u, u + 1} X) n ≃+
-      cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) n
+      AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) n
   | 0 => gaCohomologyAddEquivZero k f
   | n + 1 => gaCohomologyAddEquivSucc k f n
 
@@ -635,7 +635,7 @@ theorem subsingleton_sheafH_additiveSheaf_of_isZero_hgroup_allDegrees (i : ℕ)
     exact @Equiv.subsingleton _ _ ((Sheaf.H.equiv₀ (additiveSheaf.{u, u + 1} X)
       (isTerminal_etaleSelf X)).trans AddEquiv.ulift).toEquiv hs
   | succ n =>
-    have : Subsingleton (Hgroup X.ringCatSheaf ⊤ (n + 1) (Scheme.unitModule X)) :=
+    have : Subsingleton (Hgroup X.ringCatSheaf ⊤ (n + 1) (AlgebraicGeometry.Scheme.unitModule X)) :=
       AddCommGrpCat.subsingleton_of_isZero h
     exact ((gaUliftAddEquiv (X := X) (n + 1)).symm.trans ((gaAssocAddEquiv (n + 1)).trans
       (hgroupAssocIso n).symm.addCommGroupIsoToAddEquiv)).toEquiv.subsingleton

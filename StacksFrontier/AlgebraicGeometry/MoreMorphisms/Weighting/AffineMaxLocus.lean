@@ -78,21 +78,23 @@ than as an import.
 * [Stacks Project, Tag 0A2X](https://stacks.math.columbia.edu/tag/0A2X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Open immersions from immersions with dense image -/
 
 private lemma isOpenImmersion_of_isImmersion_of_denseRange
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsImmersion f] [QuasiCompact f]
-    [IsReduced Y] (hf : DenseRange f) : IsOpenImmersion f := by
-  have : IsDominant f := ⟨hf⟩
-  have : IsSchemeTheoreticallyDominant f := .of_isDominant f
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsImmersion f] [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.IsReduced Y] (hf : DenseRange f) : AlgebraicGeometry.IsOpenImmersion f := by
+  have : AlgebraicGeometry.IsDominant f := ⟨hf⟩
+  have : AlgebraicGeometry.IsSchemeTheoreticallyDominant f := .of_isDominant f
   have : IsIso f.imageι := by
     change IsIso f.ker.subschemeι
     rw [f.ker_eq_bot]
@@ -101,10 +103,10 @@ private lemma isOpenImmersion_of_isImmersion_of_denseRange
   infer_instance
 
 private lemma isLocallyConstant_weightedFiberSum_of_isFinite
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f] (w : X → ℤ)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsFinite f] (w : X → ℤ)
     (hw : IsWeighting f w) :
     IsLocallyConstant (separableDegreeWeightedFiberSum f w) := by
-  have : IsIso (pullback.lift (𝟙 X) f (by simp) : X ⟶ pullback f (𝟙 Y)) := by
+  have : IsIso (pullback.lift (𝟙 X) f (by simp) : X ⟶ Limits.pullback f (𝟙 Y)) := by
     have heq : pullback.lift (𝟙 X) f (by simp) = inv (pullback.fst f (𝟙 Y)) := by
       apply (cancel_mono (pullback.fst f (𝟙 Y))).mp
       rw [pullback.lift_fst, IsIso.inv_hom_id]
@@ -116,23 +118,23 @@ private lemma isLocallyConstant_weightedFiberSum_of_isFinite
 /-! ### Finiteness from a finite closed cover of the source -/
 
 private lemma universallyClosed_of_finite_closed_cover
-    {X Y : Scheme.{u}} (f : X ⟶ Y) {ι : Type*} [Finite ι]
-    (Z : ι → Scheme.{u}) (j : ∀ index, Z index ⟶ X)
-    (hfinite : ∀ index, IsFinite (j index ≫ f))
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {ι : Type*} [Finite ι]
+    (Z : ι → AlgebraicGeometry.Scheme.{u}) (j : ∀ index, Z index ⟶ X)
+    (hfinite : ∀ index, AlgebraicGeometry.IsFinite (j index ≫ f))
     (hcover : ∀ x : X, ∃ index, ∃ z : Z index, j index z = x) :
-    UniversallyClosed f := by
-  rw [universallyClosed_eq]
+    AlgebraicGeometry.UniversallyClosed f := by
+  rw [AlgebraicGeometry.universallyClosed_eq]
   intro X' Y' source target baseChange square
-  let Z' (index : ι) := pullback (j index) source
+  let Z' (index : ι) := Limits.pullback (j index) source
   let j' (index : ι) : Z' index ⟶ X' := pullback.snd (j index) source
-  have hfinite' (index : ι) : IsFinite (j' index ≫ baseChange) := by
+  have hfinite' (index : ι) : AlgebraicGeometry.IsFinite (j' index ≫ baseChange) := by
     have smaller := IsPullback.of_hasPullback (j index) source
     have composed := smaller.paste_vert square.flip
     exact MorphismProperty.of_isPullback composed (hfinite index)
   have hcover' : ∀ x : X', ∃ index, ∃ z : Z' index, j' index z = x := by
     intro x
     obtain ⟨index, z, hz⟩ := hcover (source x)
-    obtain ⟨lifted, _, hlifted⟩ := Scheme.Pullback.exists_preimage_pullback z x hz
+    obtain ⟨lifted, _, hlifted⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback z x hz
     exact ⟨index, lifted, hlifted⟩
   intro closedSet hclosedSet
   have heq : baseChange '' closedSet =
@@ -153,20 +155,20 @@ private lemma universallyClosed_of_finite_closed_cover
     (hclosedSet.preimage (j' index).continuous)
 
 private lemma isFinite_of_finite_cover
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsAffineHom f] [LocallyOfFiniteType f]
-    {ι : Type*} [Finite ι] (Z : ι → Scheme.{u}) (j : ∀ index, Z index ⟶ X)
-    (hfinite : ∀ index, IsFinite (j index ≫ f))
-    (hcover : ∀ x : X, ∃ index, ∃ z : Z index, j index z = x) : IsFinite f := by
-  have : UniversallyClosed f := universallyClosed_of_finite_closed_cover f Z j hfinite hcover
-  have : IsIntegralHom f :=
-    IsIntegralHom.iff_universallyClosed_and_isAffineHom.mpr ⟨inferInstance, inferInstance⟩
-  exact (IsFinite.iff_isIntegralHom_and_locallyOfFiniteType f).mpr
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsAffineHom f] [AlgebraicGeometry.LocallyOfFiniteType f]
+    {ι : Type*} [Finite ι] (Z : ι → AlgebraicGeometry.Scheme.{u}) (j : ∀ index, Z index ⟶ X)
+    (hfinite : ∀ index, AlgebraicGeometry.IsFinite (j index ≫ f))
+    (hcover : ∀ x : X, ∃ index, ∃ z : Z index, j index z = x) : AlgebraicGeometry.IsFinite f := by
+  have : AlgebraicGeometry.UniversallyClosed f := universallyClosed_of_finite_closed_cover f Z j hfinite hcover
+  have : AlgebraicGeometry.IsIntegralHom f :=
+    AlgebraicGeometry.IsIntegralHom.iff_universallyClosed_and_isAffineHom.mpr ⟨inferInstance, inferInstance⟩
+  exact (AlgebraicGeometry.IsFinite.iff_isIntegralHom_and_locallyOfFiniteType f).mpr
     ⟨inferInstance, inferInstance⟩
 
 /-! ### Covers detected on the generic fibre -/
 
 private theorem denseRange_of_genericPoint_mem_range
-    {X Y : Scheme.{u}} [IrreducibleSpace Y] (f : X ⟶ Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace Y] (f : X ⟶ Y)
     (hf : genericPoint Y ∈ Set.range f) : DenseRange f := by
   rw [denseRange_iff_closure_range]
   apply Set.eq_univ_of_univ_subset
@@ -174,9 +176,9 @@ private theorem denseRange_of_genericPoint_mem_range
   exact closure_mono (Set.singleton_subset_iff.mpr hf)
 
 private theorem covers_of_generic_fiber_cover
-    {X Y : Scheme.{u}} [IrreducibleSpace Y] (f : X ⟶ Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace Y] (f : X ⟶ Y)
     (hopen : IsOpenMap f) {ι : Type*} [Finite ι]
-    (Z : ι → Scheme.{u}) (j : ∀ index, Z index ⟶ X)
+    (Z : ι → AlgebraicGeometry.Scheme.{u}) (j : ∀ index, Z index ⟶ X)
     (hclosed : ∀ index, IsClosed (Set.range (j index)))
     (hcover : ∀ x : X, f x = genericPoint Y →
       ∃ index, ∃ z : Z index, j index z = x) :
@@ -199,87 +201,87 @@ private theorem covers_of_generic_fiber_cover
 /-! ### Restricting a base change over the preimage of an open -/
 
 private theorem isFinite_pullback_restrict
-    {X Y B : Scheme.{u}} (f : X ⟶ Y) (g : B ⟶ Y) (U : Y.Opens)
-    (hfinite : IsFinite (f ∣_ U)) :
-    IsFinite (pullback.snd f g ∣_ (g ⁻¹ᵁ U)) := by
+    {X Y B : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : B ⟶ Y) (U : Y.Opens)
+    (hfinite : AlgebraicGeometry.IsFinite (f ∣_ U)) :
+    AlgebraicGeometry.IsFinite (pullback.snd f g ∣_ (g ⁻¹ᵁ U)) := by
   have := hfinite
   have hUY : (pullback.snd f g ⁻¹ᵁ g ⁻¹ᵁ U) =
       pullback.fst f g ⁻¹ᵁ (f ⁻¹ᵁ U) ⊓ pullback.snd f g ⁻¹ᵁ (g ⁻¹ᵁ U) := by
     have h : pullback.fst f g ⁻¹ᵁ (f ⁻¹ᵁ U) = pullback.snd f g ⁻¹ᵁ (g ⁻¹ᵁ U) := by
-      rw [← Scheme.Hom.comp_preimage, ← Scheme.Hom.comp_preimage, pullback.condition]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, pullback.condition]
     rw [h, inf_idem]
-  have h := Scheme.Hom.isPullback_resLE (IsPullback.of_hasPullback f g)
+  have h := AlgebraicGeometry.Scheme.Hom.isPullback_resLE (IsPullback.of_hasPullback f g)
     (US := U) (UT := g ⁻¹ᵁ U) (UX := f ⁻¹ᵁ U)
     (UY := pullback.snd f g ⁻¹ᵁ g ⁻¹ᵁ U) le_rfl le_rfl hUY
-  rw [Scheme.Hom.resLE_eq_morphismRestrict, Scheme.Hom.resLE_eq_morphismRestrict,
-    Scheme.Hom.resLE_eq_morphismRestrict] at h
+  rw [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict, AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict,
+    AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] at h
   exact MorphismProperty.of_isPullback h hfinite
 
 /-! ### Affineness from a finite surjective base change and from a finite closed cover -/
 
 private theorem isAffineOpen_of_finite_surjective_preimage
-    {Y B : Scheme.{u}} (g : B ⟶ Y) [IsFinite g] [Surjective g]
-    (U : Y.Opens) (hU : IsAffineOpen (g ⁻¹ᵁ U)) : IsAffineOpen U := by
-  have : IsAffine (g ⁻¹ᵁ U).toScheme := hU
-  have : Surjective (g ∣_ U) := MorphismProperty.of_isPullback
-    (isPullback_morphismRestrict g U).flip (inferInstance : Surjective g)
+    {Y B : AlgebraicGeometry.Scheme.{u}} (g : B ⟶ Y) [AlgebraicGeometry.IsFinite g] [AlgebraicGeometry.Surjective g]
+    (U : Y.Opens) (hU : AlgebraicGeometry.IsAffineOpen (g ⁻¹ᵁ U)) : AlgebraicGeometry.IsAffineOpen U := by
+  have : AlgebraicGeometry.IsAffine (g ⁻¹ᵁ U).toScheme := hU
+  have : AlgebraicGeometry.Surjective (g ∣_ U) := MorphismProperty.of_isPullback
+    (AlgebraicGeometry.isPullback_morphismRestrict g U).flip (inferInstance : AlgebraicGeometry.Surjective g)
   exact Stacks.AffineFromFiniteSurjective.isAffine_of_finite_surjective (g ∣_ U)
 
 /-- A point of `X` over a point of `U` gives a point of the restriction over `U`. -/
-private lemma exists_morphismRestrict_apply_eq {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens)
+private lemma exists_morphismRestrict_apply_eq {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens)
     {y : Y} (hy : y ∈ U) {x : X} (hx : f x = y) : ∃ x' : f ⁻¹ᵁ U, (f ∣_ U) x' = ⟨y, hy⟩ :=
-  ⟨⟨x, show f x ∈ U from hx ▸ hy⟩, Subtype.ext ((morphismRestrict_base_coe _ _ _).trans hx)⟩
+  ⟨⟨x, show f x ∈ U from hx ▸ hy⟩, Subtype.ext ((AlgebraicGeometry.morphismRestrict_base_coe _ _ _).trans hx)⟩
 
 private theorem isAffineOpen_of_finite_closed_cover
-    {Y : Scheme.{u}} [IsAffine Y] (U : Y.Opens) {ι : Type u} [Finite ι]
-    (Z : ι → Scheme.{u}) (j : ∀ index, Z index ⟶ Y)
-    (hj : ∀ index, IsFinite (j index))
+    {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y] (U : Y.Opens) {ι : Type u} [Finite ι]
+    (Z : ι → AlgebraicGeometry.Scheme.{u}) (j : ∀ index, Z index ⟶ Y)
+    (hj : ∀ index, AlgebraicGeometry.IsFinite (j index))
     (hcover : ∀ y : Y, ∃ index, ∃ z : Z index, j index z = y)
-    (hU : ∀ index, IsAffineOpen (j index ⁻¹ᵁ U)) : IsAffineOpen U := by
+    (hU : ∀ index, AlgebraicGeometry.IsAffineOpen (j index ⁻¹ᵁ U)) : AlgebraicGeometry.IsAffineOpen U := by
   let Z' (index : ι) := (j index ⁻¹ᵁ U).toScheme
   let j' (index : ι) : Z' index ⟶ U.toScheme := j index ∣_ U
-  have hZ' (index : ι) : IsAffine (Z' index) := hU index
-  have hj' (index : ι) : IsFinite (j' index) := by
+  have hZ' (index : ι) : AlgebraicGeometry.IsAffine (Z' index) := hU index
+  have hj' (index : ι) : AlgebraicGeometry.IsFinite (j' index) := by
     have := hj index
     exact inferInstance
-  have : IsFinite (Sigma.desc j') := isFinite_sigmaDesc
-  have : Surjective (Sigma.desc j') := by
+  have : AlgebraicGeometry.IsFinite (Limits.Sigma.desc j') := isFinite_sigmaDesc
+  have : AlgebraicGeometry.Surjective (Limits.Sigma.desc j') := by
     constructor
     intro y
     obtain ⟨index, z, hz⟩ := hcover y.val
     obtain ⟨z', hz'⟩ := exists_morphismRestrict_apply_eq (j index) U y.property hz
     refine ⟨Sigma.ι Z' index z', ?_⟩
-    change (Sigma.ι Z' index ≫ Sigma.desc j') _ = y
+    change (Sigma.ι Z' index ≫ Limits.Sigma.desc j') _ = y
     rw [Sigma.ι_comp_desc]
     exact hz'
-  exact Stacks.AffineFromFiniteSurjective.isAffine_of_finite_surjective (Sigma.desc j')
+  exact Stacks.AffineFromFiniteSurjective.isAffine_of_finite_surjective (Limits.Sigma.desc j')
 
 /-! ### The maximum locus over an irreducible base covered by sections -/
 
 private lemma isAffineOpen_maxLocus_of_finite_closed_cover
-    {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] [IrreducibleSpace Y]
-    (f : X ⟶ Y) [LocallyOfFiniteType f] [LocallyQuasiFinite f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] [IrreducibleSpace Y]
+    (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f]
     (w : X → ℤ) (hw : IsWeighting f w)
-    (U : Y.Opens) (hfinite : IsFinite (f ∣_ U))
+    (U : Y.Opens) (hfinite : AlgebraicGeometry.IsFinite (f ∣_ U))
     (d : ℤ) (hU : (U : Set Y) = {y | separableDegreeWeightedFiberSum f w y = d})
     (hnonempty : (U : Set Y).Nonempty)
     {ι : Type*} [Finite ι] [Nonempty ι]
-    (Z : ι → Scheme.{u}) (j : ∀ index, Z index ⟶ X)
-    (hj : ∀ index, IsClosedImmersion (j index))
-    (hopen : ∀ index, IsOpenImmersion (j index ≫ f))
+    (Z : ι → AlgebraicGeometry.Scheme.{u}) (j : ∀ index, Z index ⟶ X)
+    (hj : ∀ index, AlgebraicGeometry.IsClosedImmersion (j index))
+    (hopen : ∀ index, AlgebraicGeometry.IsOpenImmersion (j index ≫ f))
     (hdominant : ∀ index, (Set.range (j index ≫ f)).Nonempty)
     (hcover : ∀ x : X, ∃ index, ∃ z : Z index, j index z = x) :
-    IsAffineOpen U := by
+    AlgebraicGeometry.IsAffineOpen U := by
   classical
-  let instClosed : ∀ index, IsClosedImmersion (j index) := hj
-  let instOpen : ∀ index, IsOpenImmersion (j index ≫ f) := hopen
+  let instClosed : ∀ index, AlgebraicGeometry.IsClosedImmersion (j index) := hj
+  let instOpen : ∀ index, AlgebraicGeometry.IsOpenImmersion (j index ≫ f) := hopen
   have : Nonempty U.toScheme := hnonempty.to_subtype
   have : IrreducibleSpace U.toScheme := U.ι.isOpenEmbedding.irreducibleSpace
-  have hpiece (index : ι) : IsFinite ((j index ≫ f) ∣_ U) := by
-    have hfin : IsFinite ((j index ∣_ (f ⁻¹ᵁ U)) ≫ (f ∣_ U)) := by
+  have hpiece (index : ι) : AlgebraicGeometry.IsFinite ((j index ≫ f) ∣_ U) := by
+    have hfin : AlgebraicGeometry.IsFinite ((j index ∣_ (f ⁻¹ᵁ U)) ≫ (f ∣_ U)) := by
       have := hfinite
       infer_instance
-    rw [morphismRestrict_comp]
+    rw [AlgebraicGeometry.morphismRestrict_comp]
     exact hfin
   let V (index : ι) : Y.Opens := (j index ≫ f).opensRange
   have hUle (index : ι) : U ≤ V index := by
@@ -299,40 +301,40 @@ private lemma isAffineOpen_maxLocus_of_finite_closed_cover
     have hmem : (⟨point, hpoint⟩ : U.toScheme) ∈ Set.range ((j index ≫ f) ∣_ U) := by
       rw [hrange]; trivial
     obtain ⟨z, hz⟩ := hmem
-    exact ⟨z.val, (morphismRestrict_base_coe _ _ z).symm.trans (congrArg Subtype.val hz)⟩
+    exact ⟨z.val, (AlgebraicGeometry.morphismRestrict_base_coe _ _ z).symm.trans (congrArg Subtype.val hz)⟩
   let W : Y.Opens := ⨅ index, V index
-  have hW : IsAffineOpen W := by
-    apply IsAffineOpen.iInf
+  have hW : AlgebraicGeometry.IsAffineOpen W := by
+    apply AlgebraicGeometry.IsAffineOpen.iInf
     intro index
-    have : IsAffine (Z index) := isAffine_of_isAffineHom (j index)
-    exact isAffineOpen_opensRange (j index ≫ f)
+    have : AlgebraicGeometry.IsAffine (Z index) := AlgebraicGeometry.isAffine_of_isAffineHom (j index)
+    exact AlgebraicGeometry.isAffineOpen_opensRange (j index ≫ f)
   have hUW : U ≤ W := le_iInf hUle
-  have hWfinite : IsFinite (f ∣_ W) := by
-    have : IsAffine W.toScheme := hW
-    have : IsAffineHom (f ∣_ W) := MorphismProperty.of_isPullback
-      (isPullback_morphismRestrict f W).flip (inferInstance : IsAffineHom f)
+  have hWfinite : AlgebraicGeometry.IsFinite (f ∣_ W) := by
+    have : AlgebraicGeometry.IsAffine W.toScheme := hW
+    have : AlgebraicGeometry.IsAffineHom (f ∣_ W) := MorphismProperty.of_isPullback
+      (AlgebraicGeometry.isPullback_morphismRestrict f W).flip (inferInstance : AlgebraicGeometry.IsAffineHom f)
     refine isFinite_of_finite_cover (f ∣_ W)
       (fun index ↦ (j index ⁻¹ᵁ f ⁻¹ᵁ W).toScheme)
       (fun index ↦ j index ∣_ (f ⁻¹ᵁ W)) ?_ ?_
     · intro index
-      have hsurj : Surjective ((j index ≫ f) ∣_ W) := by
+      have hsurj : AlgebraicGeometry.Surjective ((j index ≫ f) ∣_ W) := by
         constructor
         intro point
         obtain ⟨z, hz⟩ := (iInf_le V index : W ≤ V index) point.property
         exact exists_morphismRestrict_apply_eq _ W point.property hz
       have : IsIso ((j index ≫ f) ∣_ W) :=
-        (isIso_iff_isOpenImmersion_and_surjective _).mpr ⟨inferInstance, hsurj⟩
-      have hfin : IsFinite ((j index ≫ f) ∣_ W) := inferInstance
+        (AlgebraicGeometry.isIso_iff_isOpenImmersion_and_surjective _).mpr ⟨inferInstance, hsurj⟩
+      have hfin : AlgebraicGeometry.IsFinite ((j index ≫ f) ∣_ W) := inferInstance
       rw [show (j index ∣_ (f ⁻¹ᵁ W)) ≫ (f ∣_ W) = ((j index ≫ f) ∣_ W) from
-        (morphismRestrict_comp (j index) f W).symm]
+        (AlgebraicGeometry.morphismRestrict_comp (j index) f W).symm]
       exact hfin
     · intro point
       obtain ⟨index, z, hz⟩ := hcover point.val
       exact ⟨index, exists_morphismRestrict_apply_eq _ _ point.property hz⟩
   have hwW : IsWeighting (f ∣_ W) (w ∘ (f ⁻¹ᵁ W).ι) :=
-    IsWeighting.comp_of_isPullback hw (isPullback_morphismRestrict f W).flip
+    IsWeighting.comp_of_isPullback hw (AlgebraicGeometry.isPullback_morphismRestrict f W).flip
   have hsum := separableDegreeWeightedFiberSum_comp_of_isPullback f
-    (f ⁻¹ᵁ W).ι (f ∣_ W) W.ι (isPullback_morphismRestrict f W).flip
+    (f ⁻¹ᵁ W).ι (f ∣_ W) W.ι (AlgebraicGeometry.isPullback_morphismRestrict f W).flip
     f.finite_preimage_singleton w
   have := hWfinite
   have hconstant := isLocallyConstant_weightedFiberSum_of_isFinite (f ∣_ W) _ hwW
@@ -356,37 +358,37 @@ private lemma isAffineOpen_maxLocus_of_finite_closed_cover
 /-! ### The maximum locus over an integral base covered by sections -/
 
 private theorem isAffineOpen_maxLocus_of_section_envelope
-    {X Y T : Scheme.{u}} [IsAffine X] [IsAffine Y] [IsIntegral Y]
-    (f : X ⟶ Y) [LocallyOfFiniteType f] [LocallyQuasiFinite f]
+    {X Y T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsIntegral Y]
+    (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f]
     (w : X → ℤ) (hw : IsWeighting f w)
     (hfopen : IsOpenMap f)
-    (U : Y.Opens) (hfinite : IsFinite (f ∣_ U))
+    (U : Y.Opens) (hfinite : AlgebraicGeometry.IsFinite (f ∣_ U))
     (d : ℤ) (hU : (U : Set Y) = {y | separableDegreeWeightedFiberSum f w y = d})
-    (e : X ⟶ T) [IsImmersion e] (p : T ⟶ Y) (hep : e ≫ p = f)
+    (e : X ⟶ T) [AlgebraicGeometry.IsImmersion e] (p : T ⟶ Y) (hep : e ≫ p = f)
     {ι : Type*} [Finite ι] (sections : ι → (Y ⟶ T))
-    (hsections : ∀ index, IsClosedImmersion (sections index) ∧
+    (hsections : ∀ index, AlgebraicGeometry.IsClosedImmersion (sections index) ∧
       sections index ≫ p = 𝟙 Y)
     (hcover : ∀ point : T, ∃ index, ∃ y : Y, sections index y = point) :
-    IsAffineOpen U := by
+    AlgebraicGeometry.IsAffineOpen U := by
   classical
-  let instSections : ∀ index, IsClosedImmersion (sections index) :=
+  let instSections : ∀ index, AlgebraicGeometry.IsClosedImmersion (sections index) :=
     fun index ↦ (hsections index).1
   by_cases hnonempty : (U : Set Y).Nonempty
-  · let Z (index : ι) := pullback e (sections index)
+  · let Z (index : ι) := Limits.pullback e (sections index)
     let j (index : ι) : Z index ⟶ X := pullback.fst e (sections index)
     let q (index : ι) : Z index ⟶ Y := pullback.snd e (sections index)
-    have hj (index : ι) : IsClosedImmersion (j index) :=
-      inferInstanceAs (IsClosedImmersion (pullback.fst e (sections index)))
-    have hq (index : ι) : IsImmersion (q index) :=
-      inferInstanceAs (IsImmersion (pullback.snd e (sections index)))
+    have hj (index : ι) : AlgebraicGeometry.IsClosedImmersion (j index) :=
+      inferInstanceAs (AlgebraicGeometry.IsClosedImmersion (pullback.fst e (sections index)))
+    have hq (index : ι) : AlgebraicGeometry.IsImmersion (q index) :=
+      inferInstanceAs (AlgebraicGeometry.IsImmersion (pullback.snd e (sections index)))
     have hqeq (index : ι) : j index ≫ f = q index := by
       change pullback.fst e (sections index) ≫ f = pullback.snd e (sections index)
       rw [← hep, pullback.condition_assoc, (hsections index).2, Category.comp_id]
     let selected := {index : ι // genericPoint Y ∈ Set.range (q index)}
-    have hopen (index : selected) : IsOpenImmersion (j index.val ≫ f) := by
+    have hopen (index : selected) : AlgebraicGeometry.IsOpenImmersion (j index.val ≫ f) := by
       rw [hqeq]
       have := hq index.val
-      have : IsAffine (Z index.val) := isAffine_of_isAffineHom (j index.val)
+      have : AlgebraicGeometry.IsAffine (Z index.val) := AlgebraicGeometry.isAffine_of_isAffineHom (j index.val)
       exact isOpenImmersion_of_isImmersion_of_denseRange _
         (denseRange_of_genericPoint_mem_range _ index.property)
     have hselectedCover : ∀ x : X, ∃ index : selected,
@@ -398,9 +400,9 @@ private theorem isAffineOpen_maxLocus_of_section_envelope
         exact (j index.val).isClosedMap.isClosed_range
       · intro x hx
         obtain ⟨index, y, hy⟩ := hcover (e x)
-        obtain ⟨z, hzx, _⟩ := Scheme.Pullback.exists_preimage_pullback x y hy.symm
+        obtain ⟨z, hzx, _⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback x y hy.symm
         have hqz : q index z = genericPoint Y := by
-          rw [← hqeq, Scheme.Hom.comp_apply, hzx, hx]
+          rw [← hqeq, AlgebraicGeometry.Scheme.Hom.comp_apply, hzx, hx]
         exact ⟨⟨index, z, hqz⟩, z, hzx⟩
     by_cases hX : Nonempty X
     · have : Nonempty selected := by
@@ -426,17 +428,17 @@ private theorem isAffineOpen_maxLocus_of_section_envelope
         ext y
         simp [hzero y, hd]
       rw [htop]
-      exact isAffineOpen_top Y
+      exact AlgebraicGeometry.isAffineOpen_top Y
   · have hbot : U = ⊥ := by
       apply SetLike.coe_injective
       exact Set.not_nonempty_iff_eq_empty.mp hnonempty
     rw [hbot]
-    exact isAffineOpen_bot Y
+    exact AlgebraicGeometry.isAffineOpen_bot Y
 
 /-! ### Zariski's main theorem plus the finite locally free cover of Tag 03HW -/
 
 /-- Base change along `g` of a factorization `f = e ≫ p` is a pullback square over `e`. -/
-private lemma isPullback_fst_pullback_map {X Y B T : Scheme.{u}} (f : X ⟶ Y) (g : B ⟶ Y)
+private lemma isPullback_fst_pullback_map {X Y B T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : B ⟶ Y)
     (e : X ⟶ T) (p : T ⟶ Y) (hep : e ≫ p = f) :
     IsPullback (pullback.fst f g)
       (pullback.map f g p g e (𝟙 B) (𝟙 Y) (by simpa using hep.symm) (by simp)) e
@@ -452,13 +454,13 @@ private lemma isPullback_fst_pullback_map {X Y B T : Scheme.{u}} (f : X ⟶ Y) (
   · exact (IsPullback.of_hasPullback p g).flip
 
 private theorem exists_finite_surjective_section_envelope
-    {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y]
-    (f : X ⟶ Y) [LocallyOfFiniteType f] [LocallyQuasiFinite f] :
-    ∃ (B T : Scheme.{u}) (g : B ⟶ Y)
-      (e : pullback f g ⟶ T) (p : T ⟶ B),
-      IsFinite g ∧ Surjective g ∧ IsImmersion e ∧ e ≫ p = pullback.snd f g ∧
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+    (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f] :
+    ∃ (B T : AlgebraicGeometry.Scheme.{u}) (g : B ⟶ Y)
+      (e : Limits.pullback f g ⟶ T) (p : T ⟶ B),
+      AlgebraicGeometry.IsFinite g ∧ AlgebraicGeometry.Surjective g ∧ AlgebraicGeometry.IsImmersion e ∧ e ≫ p = pullback.snd f g ∧
         ∃ (count : ℕ) (sections : Fin count → (B ⟶ T)),
-          (∀ index, IsClosedImmersion (sections index) ∧ sections index ≫ p = 𝟙 B) ∧
+          (∀ index, AlgebraicGeometry.IsClosedImmersion (sections index) ∧ sections index ≫ p = 𝟙 B) ∧
           (∀ point : T, ∃ index, ∃ b : B, sections index b = point) := by
   obtain ⟨A, inclusion, projection, hopen, hcompact, hfinite, hfactor⟩ :=
     Stacks.FiniteFactorization.exists_isOpenImmersion_isFinite_factorization f
@@ -468,14 +470,14 @@ private theorem exists_finite_surjective_section_envelope
   obtain ⟨B, g, hsurjective, hfree, _, _, T, p, embedding,
     hembedding, hembedding_comp, _, count, sections, hsections, hcover⟩ :=
     Stacks.Morphisms.exists_finiteLocallyFree_cover_closedImmersion projection
-  have hgfinite : IsFinite g :=
+  have hgfinite : AlgebraicGeometry.IsFinite g :=
     ((Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation
       g).mp hfree).1
   have := hembedding
-  let toModel : pullback f g ⟶ pullback projection g :=
+  let toModel : Limits.pullback f g ⟶ Limits.pullback projection g :=
     pullback.map f g projection g inclusion (𝟙 B) (𝟙 Y)
       (by simpa using hfactor) (by simp)
-  have htoModel : IsOpenImmersion toModel := by
+  have htoModel : AlgebraicGeometry.IsOpenImmersion toModel := by
     exact MorphismProperty.of_isPullback
       (isPullback_fst_pullback_map f g inclusion projection hfactor.symm) hopen
   have := htoModel
@@ -487,30 +489,30 @@ private theorem exists_finite_surjective_section_envelope
 /-! ### Finiteness over the maximum locus -/
 
 private theorem exists_finite_maximumLocus
-    {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f]
     (w : X → ℤ) (hw : IsWeighting f w)
     (hpositive : ∀ x, 0 < w x) (d : ℤ)
     (hd : IsGreatest (Set.range (separableDegreeWeightedFiberSum f w)) d) :
     ∃ U : Y.Opens,
       (U : Set Y) = {y | separableDegreeWeightedFiberSum f w y = d} ∧
-        IsFinite (f ∣_ U) :=
+        AlgebraicGeometry.IsFinite (f ∣_ U) :=
   exists_isFinite_restrict_separableDegreeWeightedFiberSum_maxLocus f
     (fun y ↦ f.finite_preimage_singleton y) w hw hpositive d hd
 
 /-! ### The integral components of a Noetherian affine scheme -/
 
 private theorem exists_integral_closed_cover
-    {Y : Scheme.{u}} [IsAffine Y] [IsNoetherian Y] :
-    ∃ (ι : Type u) (_ : Finite ι) (Z : ι → Scheme.{u})
+    {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsNoetherian Y] :
+    ∃ (ι : Type u) (_ : Finite ι) (Z : ι → AlgebraicGeometry.Scheme.{u})
       (j : ∀ index, Z index ⟶ Y),
-      (∀ index, IsAffine (Z index) ∧ IsIntegral (Z index) ∧ IsClosedImmersion (j index)) ∧
+      (∀ index, AlgebraicGeometry.IsAffine (Z index) ∧ AlgebraicGeometry.IsIntegral (Z index) ∧ AlgebraicGeometry.IsClosedImmersion (j index)) ∧
       (∀ y : Y, ∃ index, ∃ z : Z index, j index z = y) := by
   classical
   let ι := {C : Set Y // C ∈ irreducibleComponents Y}
   have : Finite ι := NoetherianSpace.finite_irreducibleComponents.to_subtype
   let I (index : ι) : Y.IdealSheafData :=
-    Scheme.IdealSheafData.vanishingIdeal
+    AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       ⟨index.val, isClosed_of_mem_irreducibleComponents _ index.property⟩
   let Z (index : ι) := (I index).subscheme
   let j (index : ι) : Z index ⟶ Y := (I index).subschemeι
@@ -518,13 +520,13 @@ private theorem exists_integral_closed_cover
     Scheme.IdealSheafData.range_subschemeι_vanishingIdeal _
   refine ⟨ι, inferInstance, Z, j, ?_, ?_⟩
   · intro index
-    have : IsReduced (Z index) :=
+    have : AlgebraicGeometry.IsReduced (Z index) :=
       Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
     have : IrreducibleSpace (Z index) :=
       Scheme.IdealSheafData.irreducibleSpace_subscheme Y (I index)
         ((hrange index).symm ▸ index.property.1)
-    exact ⟨isAffine_of_isAffineHom (j index),
-      isIntegral_of_irreducibleSpace_of_isReduced _, inferInstance⟩
+    exact ⟨AlgebraicGeometry.isAffine_of_isAffineHom (j index),
+      AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced _, inferInstance⟩
   · intro y
     let index : ι :=
       ⟨irreducibleComponent y, irreducibleComponent_mem_irreducibleComponents y⟩
@@ -534,7 +536,7 @@ private theorem exists_integral_closed_cover
 /-! ### The maximum locus over a Noetherian base -/
 
 /-- The preimage of a level set of `F` under `g` is the level set of `F ∘ g`. -/
-private lemma preimage_eq_levelSet_of_comp {Y Y' : Scheme.{u}} (g : Y' ⟶ Y) (U : Y.Opens)
+private lemma preimage_eq_levelSet_of_comp {Y Y' : AlgebraicGeometry.Scheme.{u}} (g : Y' ⟶ Y) (U : Y.Opens)
     (F : Y → ℤ) (F' : Y' → ℤ) (d : ℤ) (hsum : F ∘ g = F')
     (hU : (U : Set Y) = {y | F y = d}) : ((g ⁻¹ᵁ U : Y'.Opens) : Set Y') = {y | F' y = d} := by
   subst hsum
@@ -544,17 +546,17 @@ private lemma preimage_eq_levelSet_of_comp {Y Y' : Scheme.{u}} (g : Y' ⟶ Y) (U
   rfl
 
 private theorem isAffineOpen_maxLocus_of_noetherian_section_envelope
-    {X Y T : Scheme.{u}} [IsAffine X] [IsAffine Y] [IsNoetherian Y]
-    (f : X ⟶ Y) [LocallyOfFiniteType f] [LocallyQuasiFinite f]
-    (w : X → ℤ) (hw : IsWeighting f w) [UniversallyOpen f]
-    (U : Y.Opens) (hfinite : IsFinite (f ∣_ U))
+    {X Y T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsNoetherian Y]
+    (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f]
+    (w : X → ℤ) (hw : IsWeighting f w) [AlgebraicGeometry.UniversallyOpen f]
+    (U : Y.Opens) (hfinite : AlgebraicGeometry.IsFinite (f ∣_ U))
     (d : ℤ) (hU : (U : Set Y) = {y | separableDegreeWeightedFiberSum f w y = d})
-    (e : X ⟶ T) [IsImmersion e] (p : T ⟶ Y) (hep : e ≫ p = f)
+    (e : X ⟶ T) [AlgebraicGeometry.IsImmersion e] (p : T ⟶ Y) (hep : e ≫ p = f)
     {ι : Type*} [Finite ι] (sections : ι → (Y ⟶ T))
-    (hsections : ∀ index, IsClosedImmersion (sections index) ∧
+    (hsections : ∀ index, AlgebraicGeometry.IsClosedImmersion (sections index) ∧
       sections index ≫ p = 𝟙 Y)
     (hcover : ∀ point : T, ∃ index, ∃ y : Y, sections index y = point) :
-    IsAffineOpen U := by
+    AlgebraicGeometry.IsAffineOpen U := by
   obtain ⟨components, hcomponents, Z, j, hj, hcoverZ⟩ := exists_integral_closed_cover (Y := Y)
   have := hcomponents
   refine isAffineOpen_of_finite_closed_cover U Z j (fun index ↦ ?_) hcoverZ ?_
@@ -564,34 +566,34 @@ private theorem isAffineOpen_maxLocus_of_noetherian_section_envelope
   have := (hj index).1
   have := (hj index).2.1
   have := (hj index).2.2
-  let f' : (pullback f (j index) : Scheme.{u}) ⟶ Z index := pullback.snd f (j index)
-  let e' : (pullback f (j index) : Scheme.{u}) ⟶ (pullback p (j index) : Scheme.{u}) :=
+  let f' : (Limits.pullback f (j index) : AlgebraicGeometry.Scheme.{u}) ⟶ Z index := pullback.snd f (j index)
+  let e' : (Limits.pullback f (j index) : AlgebraicGeometry.Scheme.{u}) ⟶ (Limits.pullback p (j index) : AlgebraicGeometry.Scheme.{u}) :=
     pullback.map f (j index) p (j index) e (𝟙 _) (𝟙 _)
       (by simpa using hep.symm) (by simp)
-  let sections' (sectionIndex : ι) : Z index ⟶ (pullback p (j index) : Scheme.{u}) :=
+  let sections' (sectionIndex : ι) : Z index ⟶ (Limits.pullback p (j index) : AlgebraicGeometry.Scheme.{u}) :=
     pullback.lift (j index ≫ sections sectionIndex) (𝟙 _)
       (by rw [Category.assoc, (hsections sectionIndex).2, Category.comp_id, Category.id_comp])
-  have he' : IsImmersion e' :=
+  have he' : AlgebraicGeometry.IsImmersion e' :=
     MorphismProperty.of_isPullback (isPullback_fst_pullback_map f (j index) e p hep)
       inferInstance
   have := he'
-  have hsections' (sectionIndex : ι) : IsClosedImmersion (sections' sectionIndex) ∧
+  have hsections' (sectionIndex : ι) : AlgebraicGeometry.IsClosedImmersion (sections' sectionIndex) ∧
       sections' sectionIndex ≫ pullback.snd p (j index) = 𝟙 _ := by
     refine ⟨?_, by simp only [sections', pullback.lift_snd]⟩
-    have hcomp : IsClosedImmersion (sections' sectionIndex ≫ pullback.fst p (j index)) := by
+    have hcomp : AlgebraicGeometry.IsClosedImmersion (sections' sectionIndex ≫ pullback.fst p (j index)) := by
       simp only [sections', pullback.lift_fst]
       have := (hsections sectionIndex).1
       infer_instance
-    exact IsClosedImmersion.of_comp (sections' sectionIndex) (pullback.fst p (j index))
-  have hcover' : ∀ point : (pullback p (j index) : Scheme.{u}),
+    exact AlgebraicGeometry.IsClosedImmersion.of_comp (sections' sectionIndex) (pullback.fst p (j index))
+  have hcover' : ∀ point : (Limits.pullback p (j index) : AlgebraicGeometry.Scheme.{u}),
       ∃ sectionIndex, ∃ z : Z index, sections' sectionIndex z = point := by
     intro point
     obtain ⟨sectionIndex, y, hy⟩ := hcover (pullback.fst p (j index) point)
     have hy' : j index (pullback.snd p (j index) point) = y := by
-      have h := congrArg (fun morphism : (pullback p (j index) : Scheme.{u}) ⟶ Y ↦ morphism point)
+      have h := congrArg (fun morphism : (Limits.pullback p (j index) : AlgebraicGeometry.Scheme.{u}) ⟶ Y ↦ morphism point)
         (pullback.condition (f := p) (g := j index))
       have hs := congrArg (fun morphism ↦ morphism y) (hsections sectionIndex).2
-      simp only [Scheme.Hom.comp_apply] at h hs
+      simp only [AlgebraicGeometry.Scheme.Hom.comp_apply] at h hs
       exact h.symm.trans (hy.symm ▸ hs)
     refine ⟨sectionIndex, pullback.snd p (j index) point, ?_⟩
     apply (pullback.fst p (j index)).injective
@@ -612,20 +614,20 @@ private theorem isAffineOpen_maxLocus_of_noetherian_section_envelope
     sections' hsections' hcover'
 
 private theorem isAffineOpen_maxLocus_of_isNoetherian
-    {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] [IsNoetherian Y]
-    (f : X ⟶ Y) [LocallyOfFiniteType f] [LocallyQuasiFinite f]
-    (w : X → ℤ) (hw : IsWeighting f w) [UniversallyOpen f]
-    (U : Y.Opens) (hfinite : IsFinite (f ∣_ U))
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsNoetherian Y]
+    (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f]
+    (w : X → ℤ) (hw : IsWeighting f w) [AlgebraicGeometry.UniversallyOpen f]
+    (U : Y.Opens) (hfinite : AlgebraicGeometry.IsFinite (f ∣_ U))
     (d : ℤ) (hU : (U : Set Y) = {y | separableDegreeWeightedFiberSum f w y = d}) :
-    IsAffineOpen U := by
+    AlgebraicGeometry.IsAffineOpen U := by
   obtain ⟨B, T, g, e, p, hg, hsurj, he, hep, count, sections, hs, hcover⟩ :=
     exists_finite_surjective_section_envelope f
   have := hg
   have := hsurj
   have := he
-  have : IsAffine B := isAffine_of_isAffineHom g
-  have : IsLocallyNoetherian B := LocallyOfFiniteType.isLocallyNoetherian g
-  have : IsNoetherian B := (isNoetherian_iff B).mpr ⟨inferInstance, inferInstance⟩
+  have : AlgebraicGeometry.IsAffine B := AlgebraicGeometry.isAffine_of_isAffineHom g
+  have : AlgebraicGeometry.IsLocallyNoetherian B := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
+  have : AlgebraicGeometry.IsNoetherian B := (AlgebraicGeometry.isNoetherian_iff B).mpr ⟨inferInstance, inferInstance⟩
   have hw' : IsWeighting (pullback.snd f g) (w ∘ pullback.fst f g) :=
     IsWeighting.comp_of_isPullback hw (IsPullback.of_hasPullback f g)
   have hsum := separableDegreeWeightedFiberSum_comp_of_isPullback
@@ -640,7 +642,7 @@ private theorem isAffineOpen_maxLocus_of_isNoetherian
 /-! ### Descending an empty bad locus to a finite stage -/
 
 private theorem isClosed_constructible_preimage_of_levelSets
-    {Y : Scheme.{u}} [IsAffine Y] (weight : Y → ℤ)
+    {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y] (weight : Y → ℤ)
     (hweight : ∀ value, Topology.IsLocallyConstructible {y | weight y = value})
     (values : Set ℤ) :
     @IsClosed Y (constructibleTopology Y) (weight ⁻¹' values) := by
@@ -648,21 +650,21 @@ private theorem isClosed_constructible_preimage_of_levelSets
   have hconstant : @IsLocallyConstant Y ℤ (constructibleTopology Y) weight := by
     refine (@IsLocallyConstant.iff_isOpen_fiber Y ℤ (constructibleTopology Y) weight).mpr ?_
     intro value
-    exact (hweight value).isConstructible.isOpen_constructibleTopology
+    exact (Topology.IsConstructible.isOpen_constructibleTopology (hweight value).isConstructible)
   exact @IsClosed.mk Y (constructibleTopology Y) (weight ⁻¹' values) (hconstant valuesᶜ)
 
 private theorem exists_empty_preimage_of_isClosed_constructible
     {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
-    (D : Iᵒᵖ ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ index : I, IsAffine (D.obj (.op index))]
+    (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ index : I, AlgebraicGeometry.IsAffine (D.obj (.op index))]
     (index : I) (bad : Set (D.obj (.op index)))
     (hbad : @IsClosed _ (constructibleTopology (D.obj (.op index))) bad)
     (hempty : (c.π.app (.op index)) ⁻¹' bad = ∅) :
     ∃ later : I, ∃ transition : index ≤ later,
       D.map (homOfLE transition).op ⁻¹' bad = ∅ := by
   have : Nonempty I := ⟨index⟩
-  have hAffine : ∀ i : Iᵒᵖ, IsAffine (D.obj i) := fun i ↦
-    ‹∀ index : I, IsAffine (D.obj (.op index))› i.unop
+  have hAffine : ∀ i : Iᵒᵖ, AlgebraicGeometry.IsAffine (D.obj i) := fun i ↦
+    ‹∀ index : I, AlgebraicGeometry.IsAffine (D.obj (.op index))› i.unop
   let situation : DescentSituation I :=
     { system := D
       transition_affine := fun {_ _} _ ↦ inferInstance
@@ -672,7 +674,7 @@ private theorem exists_empty_preimage_of_isClosed_constructible
       isLimit := hc
       base := index }
   obtain ⟨htop⟩ := nonempty_isLimit_forgetToTop_mapCone situation
-  let F := D ⋙ Scheme.forgetToTop
+  let F := D ⋙ AlgebraicGeometry.Scheme.forgetToTop
   have hspectral : ∀ object : Iᵒᵖ, SpectralSpace (F.obj object) := fun object ↦
     Scheme.spectralSpace_of_compactSpace_quasiSeparatedSpace (D.obj object)
   have hlimit : (limit.π F (.op index)) ⁻¹' bad = ∅ := by
@@ -682,9 +684,9 @@ private theorem exists_empty_preimage_of_isClosed_constructible
     have hcomp' := congrArg (fun morphism ↦ morphism point) hcomp
     have hmem : (htop.conePointUniqueUpToIso (limit.isLimit F)).inv point ∈
         (c.π.app (.op index)) ⁻¹' bad := by
-      change (Scheme.forgetToTop.mapCone c).π.app (.op index)
+      change (AlgebraicGeometry.Scheme.forgetToTop.mapCone c).π.app (.op index)
         ((htop.conePointUniqueUpToIso (limit.isLimit F)).inv point) ∈ bad
-      rw [show (Scheme.forgetToTop.mapCone c).π.app (.op index)
+      rw [show (AlgebraicGeometry.Scheme.forgetToTop.mapCone c).π.app (.op index)
         ((htop.conePointUniqueUpToIso (limit.isLimit F)).inv point) =
           limit.π F (.op index) point from hcomp']
       exact hbadpoint
@@ -707,18 +709,18 @@ private theorem exists_empty_preimage_of_isClosed_constructible
 form in which the descent argument uses it.  It is not yet available in this library and is
 therefore carried as a hypothesis. -/
 private abbrev LevelSetsLocallyConstructible : Prop :=
-  ∀ {X' Y' : Scheme.{u}} (g : X' ⟶ Y'), LocallyQuasiFinite g →
+  ∀ {X' Y' : AlgebraicGeometry.Scheme.{u}} (g : X' ⟶ Y'), AlgebraicGeometry.LocallyQuasiFinite g →
     FinitePresentation g → ∀ (v : X' → ℤ), IsWeighting g v → ∀ m : ℤ,
       Topology.IsLocallyConstructible
         {y : Y' | separableDegreeWeightedFiberSum g v y = m}
 
 private theorem exists_empty_bad_weighting_stage
     {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
-    (D : Iᵒᵖ ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ index : I, IsAffine (D.obj (.op index))]
-    {X X₀ : Scheme.{u}} [IsAffine X] [IsAffine X₀]
+    (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ index : I, AlgebraicGeometry.IsAffine (D.obj (.op index))]
+    {X X₀ : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine X₀]
     (index : I) (f : X ⟶ c.pt) (f₀ : X₀ ⟶ D.obj (.op index))
-    [LocallyOfFinitePresentation f₀] [LocallyQuasiFinite f₀]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f₀] [AlgebraicGeometry.LocallyQuasiFinite f₀]
     (source : X ⟶ X₀) (square : IsPullback source f f₀ (c.π.app (.op index)))
     (w₀ : X₀ → ℤ) (hw₀ : IsWeighting f₀ w₀)
     (hpositive : ∀ x, 0 < w₀ (source x)) (d : ℤ)
@@ -734,9 +736,9 @@ private theorem exists_empty_bad_weighting_stage
     Scheme.spectralSpace_of_compactSpace_quasiSeparatedSpace _
   have himage : IsClosed[constructibleTopology (D.obj (.op index))]
       (f₀ '' {x₀ | w₀ x₀ ≤ 0}) :=
-    f₀.isSpectralMap.isClosedMap_constructibleTopology _
+    (IsSpectralMap.isClosedMap_constructibleTopology f₀.isSpectralMap _
       (isClosed_constructible_preimage_of_levelSets w₀
-        (isLocallyConstructible_weighting_levelSet hw₀) {value | value ≤ 0})
+        (isLocallyConstructible_weighting_levelSet hw₀) {value | value ≤ 0}))
   have hlevel : IsClosed[constructibleTopology (D.obj (.op index))]
       {y₀ | d < separableDegreeWeightedFiberSum f₀ w₀ y₀} := by
     have hfp₀ : FinitePresentation f₀ := ⟨inferInstance, inferInstance, inferInstance⟩
@@ -748,7 +750,7 @@ private theorem exists_empty_bad_weighting_stage
     refine Set.eq_empty_iff_forall_notMem.mpr ?_
     intro y hy
     rcases hy with ⟨x₀, hx₀, hequal⟩ | hy
-    · obtain ⟨x, hx, _⟩ := Scheme.exists_preimage_of_isPullback square x₀ y hequal
+    · obtain ⟨x, hx, _⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback square x₀ y hequal
       exact (not_le_of_gt (hpositive x)) (hx ▸ hx₀)
     · have hsum := separableDegreeWeightedFiberSum_comp_of_isPullback
         f₀ source f (c.π.app (.op index)) square f₀.finite_preimage_singleton w₀
@@ -773,7 +775,7 @@ private theorem exists_empty_bad_weighting_stage
 /-! ### Descending the weighting itself to a finite stage -/
 
 /-- Factoring the base change of `f₀` along `a ≫ b` through the base change along `b`. -/
-private lemma isPullback_lift_pullback_snd {X X₀ S S' C : Scheme.{u}} {f₀ : X₀ ⟶ S} (b : S' ⟶ S)
+private lemma isPullback_lift_pullback_snd {X X₀ S S' C : AlgebraicGeometry.Scheme.{u}} {f₀ : X₀ ⟶ S} (b : S' ⟶ S)
     {a : C ⟶ S'} {source : X ⟶ X₀} {f : X ⟶ C} (h : IsPullback source f f₀ (a ≫ b)) :
     IsPullback (pullback.lift source (f ≫ a) (by rw [Category.assoc]; exact h.w)) f
       (pullback.snd f₀ b) a := by
@@ -784,29 +786,29 @@ private lemma isPullback_lift_pullback_snd {X X₀ S S' C : Scheme.{u}} {f₀ : 
 
 private theorem exists_weighting_stage
     {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
-    (D : Iᵒᵖ ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ index : I, IsAffine (D.obj (.op index))]
-    {X X₀ : Scheme.{u}} [IsAffine X₀]
+    (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ index : I, AlgebraicGeometry.IsAffine (D.obj (.op index))]
+    {X X₀ : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X₀]
     (index : I) (f : X ⟶ c.pt) (f₀ : X₀ ⟶ D.obj (.op index))
-    [LocallyOfFinitePresentation f₀] [LocallyQuasiFinite f₀]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f₀] [AlgebraicGeometry.LocallyQuasiFinite f₀]
     (source : X ⟶ X₀) (square : IsPullback source f f₀ (c.π.app (.op index)))
     (w : X → ℤ) (hw : IsWeighting f w) :
     ∃ later : I, ∃ transition : index ≤ later,
-      ∃ wᵢ : (pullback f₀ (D.map (homOfLE transition).op) : Scheme.{u}) → ℤ,
+      ∃ wᵢ : (Limits.pullback f₀ (D.map (homOfLE transition).op) : AlgebraicGeometry.Scheme.{u}) → ℤ,
         IsWeighting (pullback.snd f₀ (D.map (homOfLE transition).op)) wᵢ ∧
-        ∃ sourceᵢ : X ⟶ pullback f₀ (D.map (homOfLE transition).op),
+        ∃ sourceᵢ : X ⟶ Limits.pullback f₀ (D.map (homOfLE transition).op),
           IsPullback sourceᵢ f (pullback.snd f₀ (D.map (homOfLE transition).op))
             (c.π.app (.op later)) ∧ w = wᵢ ∘ sourceᵢ := by
   have : Nonempty I := ⟨index⟩
-  have : LocallyOfFiniteType f := MorphismProperty.of_isPullback square inferInstance
-  have : LocallyQuasiFinite f := MorphismProperty.of_isPullback square inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType f := MorphismProperty.of_isPullback square inferInstance
+  have : AlgebraicGeometry.LocallyQuasiFinite f := MorphismProperty.of_isPullback square inferInstance
   have hcomm : CommSq square.isoPullback.inv (pullback.snd f₀ (c.π.app (.op index)))
-      f (𝟙 (c.pt : Scheme.{u})) :=
+      f (𝟙 (c.pt : AlgebraicGeometry.Scheme.{u})) :=
     ⟨square.isoPullback_inv_snd.trans (Category.comp_id _).symm⟩
   have hinv : IsIso square.isoPullback.inv := square.isoPullback.isIso_inv
-  have hone : IsIso (𝟙 (c.pt : Scheme.{u})) := IsIso.id _
+  have hone : IsIso (𝟙 (c.pt : AlgebraicGeometry.Scheme.{u})) := IsIso.id _
   have sqiso : IsPullback square.isoPullback.inv (pullback.snd f₀ (c.π.app (.op index)))
-      f (𝟙 (c.pt : Scheme.{u})) := IsPullback.of_horiz_isIso hcomm
+      f (𝟙 (c.pt : AlgebraicGeometry.Scheme.{u})) := IsPullback.of_horiz_isIso hcomm
   have hw' : IsWeighting (pullback.snd f₀ (c.π.app (.op index)))
       (w ∘ square.isoPullback.inv) := IsWeighting.comp_of_isPullback hw sqiso
   have hfp₀ : FinitePresentation f₀ := ⟨inferInstance, inferInstance, inferInstance⟩
@@ -814,7 +816,7 @@ private theorem exists_weighting_stage
     D c hc index X₀ f₀ hfp₀ (w ∘ square.isoPullback.inv) hw').exists_forall_of_atTop
   obtain ⟨later, hindex, hboundlater⟩ := exists_ge_ge index bound
   obtain ⟨wᵢ, hwᵢ, hwi⟩ := hbound later hboundlater hindex
-  let sourceᵢ : X ⟶ pullback f₀ (D.map (homOfLE hindex).op) :=
+  let sourceᵢ : X ⟶ Limits.pullback f₀ (D.map (homOfLE hindex).op) :=
     pullback.lift source (f ≫ c.π.app (.op later)) (by
       rw [Category.assoc, c.w (homOfLE hindex).op]
       exact square.w)
@@ -834,19 +836,19 @@ private theorem exists_weighting_stage
         square.isoPullback_hom_snd_assoc]
   funext x
   have hx := congrArg (fun weight ↦ weight (square.isoPullback.hom x)) hwi
-  simpa [Function.comp_apply, ← Scheme.Hom.comp_apply,
+  simpa [Function.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply,
     square.isoPullback.hom_inv_id, hcomp] using hx
 
 /-! ### The maximum locus over a limit of Noetherian affine schemes -/
 
 private theorem exists_isAffineOpen_maxLocus_of_noetherian_approximation
     {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
-    (D : Iᵒᵖ ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ index : I, IsAffine (D.obj (.op index))]
-    [∀ index : I, IsLocallyNoetherian (D.obj (.op index))]
-    {X X₀ : Scheme.{u}} [IsAffine X] [IsAffine c.pt] [IsAffine X₀]
+    (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ index : I, AlgebraicGeometry.IsAffine (D.obj (.op index))]
+    [∀ index : I, AlgebraicGeometry.IsLocallyNoetherian (D.obj (.op index))]
+    {X X₀ : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine c.pt] [AlgebraicGeometry.IsAffine X₀]
     (index : I) (f : X ⟶ c.pt) (f₀ : X₀ ⟶ D.obj (.op index))
-    [LocallyOfFinitePresentation f₀] [LocallyQuasiFinite f₀]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f₀] [AlgebraicGeometry.LocallyQuasiFinite f₀]
     (source : X ⟶ X₀) (square : IsPullback source f f₀ (c.π.app (.op index)))
     (w : X → ℤ) (hw : IsWeighting f w)
     (hpositive : ∀ x, 0 < w x) (d : ℤ)
@@ -854,12 +856,12 @@ private theorem exists_isAffineOpen_maxLocus_of_noetherian_approximation
     (h0F3H : LevelSetsLocallyConstructible.{u}) :
     ∃ U : c.pt.Opens,
       (U : Set c.pt) = {y | separableDegreeWeightedFiberSum f w y = d} ∧
-        IsAffineOpen U := by
+        AlgebraicGeometry.IsAffineOpen U := by
   obtain ⟨stage, transition, wᵢ, hwᵢ, sourceᵢ, squareᵢ, hwi⟩ :=
     exists_weighting_stage D c hc index f f₀ source square w hw
-  have : LocallyOfFiniteType f := MorphismProperty.of_isPullback square inferInstance
-  have : LocallyQuasiFinite f := MorphismProperty.of_isPullback square inferInstance
-  set fᵢ : (pullback f₀ (D.map (homOfLE transition).op) : Scheme.{u}) ⟶ D.obj (.op stage) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType f := MorphismProperty.of_isPullback square inferInstance
+  have : AlgebraicGeometry.LocallyQuasiFinite f := MorphismProperty.of_isPullback square inferInstance
+  set fᵢ : (Limits.pullback f₀ (D.map (homOfLE transition).op) : AlgebraicGeometry.Scheme.{u}) ⟶ D.obj (.op stage) :=
     pullback.snd f₀ (D.map (homOfLE transition).op) with hfᵢ
   have hpositiveᵢ : ∀ x, 0 < wᵢ (sourceᵢ x) := by
     intro x
@@ -876,9 +878,9 @@ private theorem exists_isAffineOpen_maxLocus_of_noetherian_approximation
       h0F3H
   set base : D.obj (.op later) ⟶ D.obj (.op stage) := D.map (homOfLE laterTransition).op
     with hbase
-  set fₗ : (pullback fᵢ base : Scheme.{u}) ⟶ D.obj (.op later) := pullback.snd fᵢ base
+  set fₗ : (Limits.pullback fᵢ base : AlgebraicGeometry.Scheme.{u}) ⟶ D.obj (.op later) := pullback.snd fᵢ base
     with hfₗ
-  set wₗ : ↥(pullback fᵢ base) → ℤ := wᵢ ∘ pullback.fst fᵢ base with hwₗdef
+  set wₗ : ↥(Limits.pullback fᵢ base) → ℤ := wᵢ ∘ pullback.fst fᵢ base with hwₗdef
   have hwₗ : IsWeighting fₗ wₗ :=
     IsWeighting.comp_of_isPullback hwᵢ (IsPullback.of_hasPullback fᵢ base)
   have hpositiveₗ : ∀ x, 0 < wₗ x := by
@@ -890,7 +892,7 @@ private theorem exists_isAffineOpen_maxLocus_of_noetherian_approximation
     fᵢ.finite_preimage_singleton wᵢ
   have hboundₗ : ∀ y, separableDegreeWeightedFiberSum fₗ wₗ y ≤ d := fun y ↦
     congrFun hsumₗ y ▸ (hgood y).2
-  set sourceₗ : X ⟶ (pullback fᵢ base : Scheme.{u}) :=
+  set sourceₗ : X ⟶ (Limits.pullback fᵢ base : AlgebraicGeometry.Scheme.{u}) :=
     pullback.lift sourceᵢ (f ≫ c.π.app (.op later)) (by
       rw [Category.assoc, c.w (homOfLE laterTransition).op]
       exact squareᵢ.w) with hsourceₗ
@@ -913,9 +915,9 @@ private theorem exists_isAffineOpen_maxLocus_of_noetherian_approximation
     · rintro value ⟨y, rfl⟩
       exact hboundₗ y
   obtain ⟨Uₗ, hUₗ, hfiniteₗ⟩ := exists_finite_maximumLocus fₗ wₗ hwₗ hpositiveₗ d hdₗ
-  have : UniversallyOpen fₗ := universallyOpen_of_positive_weighting hwₗ hpositiveₗ
-  have : IsNoetherian (D.obj (.op later)) :=
-    (isNoetherian_iff _).mpr ⟨inferInstance, inferInstance⟩
+  have : AlgebraicGeometry.UniversallyOpen fₗ := universallyOpen_of_positive_weighting hwₗ hpositiveₗ
+  have : AlgebraicGeometry.IsNoetherian (D.obj (.op later)) :=
+    (AlgebraicGeometry.isNoetherian_iff _).mpr ⟨inferInstance, inferInstance⟩
   have hAffineₗ := isAffineOpen_maxLocus_of_isNoetherian fₗ wₗ hwₗ Uₗ hfiniteₗ d hUₗ
   refine ⟨c.π.app (.op later) ⁻¹ᵁ Uₗ, ?_, hAffineₗ.preimage _⟩
   exact preimage_eq_levelSet_of_comp _ Uₗ _ _ d (by rw [hwcomp]; exact hsum) hUₗ
@@ -923,15 +925,15 @@ private theorem exists_isAffineOpen_maxLocus_of_noetherian_approximation
 /-! ### A Noetherian affine model -/
 
 private theorem exists_noetherianModel
-    {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f]
     (hfp : FinitePresentation f) :
     Nonempty {model : FiniteTypeAffineModel ⊤ f //
-      IsNoetherian model.S₀ ∧ LocallyQuasiFinite model.f₀} := by
+      AlgebraicGeometry.IsNoetherian model.S₀ ∧ AlgebraicGeometry.LocallyQuasiFinite model.f₀} := by
   have hdiscrete (y : Y) : DiscreteTopology (f.fiber y) :=
     (f.fiberHomeo y).discreteTopology_iff.mpr
       (isDiscrete_iff_discreteTopology.mp
-        (locallyQuasiFinite_iff_isDiscrete_preimage_singleton.mp inferInstance y))
+        (AlgebraicGeometry.locallyQuasiFinite_iff_isDiscrete_preimage_singleton.mp inferInstance y))
   obtain ⟨model, hdim⟩ :=
     exists_finiteTypeAffineModel_fiberDimension_le f hfp 0 (fun y ↦ by
       have := hdiscrete y
@@ -941,20 +943,20 @@ private theorem exists_noetherianModel
   have := model.locallyOfFiniteType
   have := model.base_locallyOfFiniteType
   have := model.base_quasiCompact
-  let terminalIso := (terminalIsTerminal : IsTerminal (⊤_ Scheme.{u})).uniqueUpToIso
-    specULiftZIsTerminal
+  let terminalIso := (terminalIsTerminal : IsTerminal (⊤_ AlgebraicGeometry.Scheme.{u})).uniqueUpToIso
+    AlgebraicGeometry.specULiftZIsTerminal
   have : IsNoetherianRing (ULift.{u} ℤ) :=
     isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm
-  have : IsLocallyNoetherian (Spec (.of (ULift.{u} ℤ))) := inferInstance
-  have : IsLocallyNoetherian (⊤_ Scheme.{u}) :=
-    isLocallyNoetherian_of_isOpenImmersion terminalIso.hom
-  have : CompactSpace (⊤_ Scheme.{u}) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) := inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian (⊤_ AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion terminalIso.hom
+  have : CompactSpace (⊤_ AlgebraicGeometry.Scheme.{u}) :=
     terminalIso.symm.hom.homeomorph.compactSpace
-  have : IsLocallyNoetherian model.S₀ :=
-    LocallyOfFiniteType.isLocallyNoetherian (terminal.from _)
+  have : AlgebraicGeometry.IsLocallyNoetherian model.S₀ :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (terminal.from _)
   have : CompactSpace model.S₀ :=
-    QuasiCompact.compactSpace_of_compactSpace (terminal.from model.S₀)
-  have : IsNoetherian model.S₀ := (isNoetherian_iff _).mpr ⟨inferInstance, inferInstance⟩
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (terminal.from model.S₀)
+  have : AlgebraicGeometry.IsNoetherian model.S₀ := (AlgebraicGeometry.isNoetherian_iff _).mpr ⟨inferInstance, inferInstance⟩
   exact ⟨model, inferInstance,
     locallyQuasiFinite_of_forall_topologicalKrullDim_fiber_le_zero model.f₀ hdim⟩
 
@@ -986,50 +988,50 @@ private noncomputable def subalgebraIsColimit (R A : CommRingCat.{u}) [Algebra R
     exact Subtype.ext equal
 
 private noncomputable def affineSystem (R A : CommRingCat.{u}) [Algebra R A] :
-    (Finset A)ᵒᵖ ⥤ Scheme.{u} := (subalgebraDiagram R A).op ⋙ Scheme.Spec
+    (Finset A)ᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} := (subalgebraDiagram R A).op ⋙ AlgebraicGeometry.Scheme.Spec
 
 private noncomputable def affineCone (R A : CommRingCat.{u}) [Algebra R A] :
-    Cone (affineSystem R A) := Scheme.Spec.mapCone (subalgebraCocone R A).op
+    Cone (affineSystem R A) := AlgebraicGeometry.Scheme.Spec.mapCone (subalgebraCocone R A).op
 
 private noncomputable def affineIsLimit (R A : CommRingCat.{u}) [Algebra R A] :
     IsLimit (affineCone R A) :=
-  isLimitOfPreserves Scheme.Spec (subalgebraIsColimit R A).op
+  isLimitOfPreserves AlgebraicGeometry.Scheme.Spec (subalgebraIsColimit R A).op
 
 private theorem isAffine_affineSystem (R A : CommRingCat.{u}) [Algebra R A]
-    (generators : Finset A) : IsAffine ((affineSystem R A).obj (.op generators)) :=
-  inferInstanceAs (IsAffine (Spec (.of (Algebra.adjoin R (generators : Set A)))))
+    (generators : Finset A) : AlgebraicGeometry.IsAffine ((affineSystem R A).obj (.op generators)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of (Algebra.adjoin R (generators : Set A)))))
 
 private theorem isLocallyNoetherian_affineSystem (R A : CommRingCat.{u}) [Algebra R A]
     [IsNoetherianRing R] (generators : Finset A) :
-    IsLocallyNoetherian ((affineSystem R A).obj (.op generators)) := by
+    AlgebraicGeometry.IsLocallyNoetherian ((affineSystem R A).obj (.op generators)) := by
   have : IsNoetherianRing (Algebra.adjoin R (generators : Set A)) :=
     isNoetherianRing_of_fg (Subalgebra.fg_adjoin_finset generators)
   exact inferInstanceAs
-    (IsLocallyNoetherian (Spec (.of (Algebra.adjoin R (generators : Set A)))))
+    (AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of (Algebra.adjoin R (generators : Set A)))))
 
 private theorem isoSpec_comp_subalgebraVal_eq
-    {S Y : Scheme.{u}} [IsAffine S] [IsAffine Y] (t : Y ⟶ S)
+    {S Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine Y] (t : Y ⟶ S)
     [Algebra Γ(S, ⊤) Γ(Y, ⊤)]
     (halg : ∀ r : Γ(S, ⊤), algebraMap Γ(S, ⊤) Γ(Y, ⊤) r = t.appTop.hom r)
     (B : Subalgebra Γ(S, ⊤) Γ(Y, ⊤)) :
-    (Y.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom B.val.toRingHom)) ≫
-        (Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) B)) ≫ S.isoSpec.inv) = t := by
+    (Y.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom B.val.toRingHom)) ≫
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) B)) ≫ S.isoSpec.inv) = t := by
   rw [Category.assoc]
   have heq : CommRingCat.ofHom (algebraMap Γ(S, ⊤) B) ≫
       CommRingCat.ofHom B.val.toRingHom = t.appTop := by
     ext r
     exact halg r
-  rw [← Spec.map_comp_assoc, heq, Scheme.isoSpec_inv_naturality,
+  rw [← AlgebraicGeometry.Spec.map_comp_assoc, heq, AlgebraicGeometry.Scheme.isoSpec_inv_naturality,
     ← Category.assoc, Y.isoSpec.hom_inv_id, Category.id_comp]
 
 private theorem exists_isPullback_of_model
-    {X Y T : Scheme.{u}} {f : X ⟶ Y} (model : FiniteTypeAffineModel ⊤ f)
+    {X Y T : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} (model : FiniteTypeAffineModel ⊤ f)
     (base : T ⟶ model.S₀) (g : Y ⟶ T) (hbase : g ≫ base = model.toBase) :
-    ∃ source : X ⟶ (pullback model.f₀ base : Scheme.{u}),
+    ∃ source : X ⟶ (Limits.pullback model.f₀ base : AlgebraicGeometry.Scheme.{u}),
       IsPullback source f (pullback.snd model.f₀ base) g := by
   exact ⟨_, isPullback_lift_pullback_snd base (by rw [hbase]; exact model.isPullback)⟩
 
-private noncomputable def subalgebraSchemeCone {Y : Scheme.{u}} [IsAffine Y]
+private noncomputable def subalgebraSchemeCone {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y]
     (R : CommRingCat.{u}) [Algebra R Γ(Y, ⊤)] :
     Cone (affineSystem R Γ(Y, ⊤)) :=
   (affineCone R Γ(Y, ⊤)).extend Y.isoSpec.hom
@@ -1037,18 +1039,18 @@ private noncomputable def subalgebraSchemeCone {Y : Scheme.{u}} [IsAffine Y]
 private theorem affineCone_π_app (R A : CommRingCat.{u}) [Algebra R A]
     (generators : Finset A) :
     (affineCone R A).π.app (.op generators) =
-      Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Algebra.adjoin R (generators : Set A)).val.toRingHom) := rfl
 
-private theorem subalgebraSchemeCone_π_app {Y : Scheme.{u}} [IsAffine Y]
+private theorem subalgebraSchemeCone_π_app {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y]
     (R : CommRingCat.{u}) [Algebra R Γ(Y, ⊤)] (generators : Finset Γ(Y, ⊤)) :
     (subalgebraSchemeCone (Y := Y) R).π.app (.op generators) =
-      Y.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom
+      Y.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Algebra.adjoin R (generators : Set Γ(Y, ⊤))).val.toRingHom) := by
   rw [← affineCone_π_app]
   rfl
 
-private noncomputable def subalgebraSchemeConeIsLimit {Y : Scheme.{u}} [IsAffine Y]
+private noncomputable def subalgebraSchemeConeIsLimit {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y]
     (R : CommRingCat.{u}) [Algebra R Γ(Y, ⊤)] :
     IsLimit (subalgebraSchemeCone (Y := Y) R) :=
   (affineIsLimit R Γ(Y, ⊤)).ofIsoLimit
@@ -1058,24 +1060,24 @@ private noncomputable def subalgebraSchemeConeIsLimit {Y : Scheme.{u}} [IsAffine
 affine locally Noetherian schemes, compatibly with a chosen map to the base: take the spectra of
 the finitely generated subalgebras of its ring of sections over the base's. -/
 private theorem exists_affine_noetherian_limit_over
-    {S Y : Scheme.{u}} [IsAffine S] [IsAffine Y] [IsNoetherian S] (t : Y ⟶ S) :
+    {S Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsNoetherian S] (t : Y ⟶ S) :
     ∃ (I : Type u) (_ : Preorder I) (_ : IsDirected I (· ≤ ·))
-      (D : Iᵒᵖ ⥤ Scheme.{u}) (π : (Functor.const Iᵒᵖ).obj Y ⟶ D)
+      (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) (π : (Functor.const Iᵒᵖ).obj Y ⟶ D)
       (_ : IsLimit (Cone.mk Y π))
-      (_ : ∀ i : I, IsAffine (D.obj (.op i)))
-      (_ : ∀ i : I, IsLocallyNoetherian (D.obj (.op i)))
+      (_ : ∀ i : I, AlgebraicGeometry.IsAffine (D.obj (.op i)))
+      (_ : ∀ i : I, AlgebraicGeometry.IsLocallyNoetherian (D.obj (.op i)))
       (i₀ : I) (base : D.obj (.op i₀) ⟶ S),
       (Cone.mk Y π).π.app (.op i₀) ≫ base = t := by
   let : Algebra Γ(S, ⊤) Γ(Y, ⊤) := t.appTop.hom.toAlgebra
   have hR : IsNoetherianRing Γ(S, ⊤) :=
-    IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
   have hlim : IsLimit (Cone.mk Y (subalgebraSchemeCone (Y := Y) Γ(S, ⊤)).π) :=
     subalgebraSchemeConeIsLimit Γ(S, ⊤)
   refine ⟨Finset Γ(Y, ⊤), inferInstance, inferInstance,
     affineSystem Γ(S, ⊤) Γ(Y, ⊤), (subalgebraSchemeCone (Y := Y) Γ(S, ⊤)).π, hlim,
     isAffine_affineSystem Γ(S, ⊤) Γ(Y, ⊤),
     isLocallyNoetherian_affineSystem Γ(S, ⊤) Γ(Y, ⊤), ∅,
-    Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤)
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤)
       (Algebra.adjoin Γ(S, ⊤) ((∅ : Finset Γ(Y, ⊤)) : Set Γ(Y, ⊤))))) ≫ S.isoSpec.inv, ?_⟩
   change (subalgebraSchemeCone (Y := Y) Γ(S, ⊤)).π.app (.op (∅ : Finset Γ(Y, ⊤))) ≫ _ = t
   rw [subalgebraSchemeCone_π_app]
@@ -1085,8 +1087,8 @@ private theorem exists_affine_noetherian_limit_over
 /-! ### The maximum locus of a positive weighting is affine -/
 
 private theorem exists_isAffineOpen_weightedFiberSum_eq_max_of_affine
-    {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f]
     (hfp : FinitePresentation f)
     (w : X → ℤ) (hw : IsWeighting f w)
     (hpositive : ∀ x, 0 < w x) (d : ℤ)
@@ -1094,7 +1096,7 @@ private theorem exists_isAffineOpen_weightedFiberSum_eq_max_of_affine
     (h0F3H : LevelSetsLocallyConstructible.{u}) :
     ∃ U : Y.Opens,
       (U : Set Y) = {y | separableDegreeWeightedFiberSum f w y = d} ∧
-        IsAffineOpen U := by
+        AlgebraicGeometry.IsAffineOpen U := by
   obtain ⟨model, hnoetherian, hquasiFinite⟩ := exists_noetherianModel f hfp
   have := model.source_affine
   have := model.base_affine
@@ -1106,7 +1108,7 @@ private theorem exists_isAffineOpen_weightedFiberSum_eq_max_of_affine
     exists_affine_noetherian_limit_over model.toBase
   have := hAffine
   have := hNoetherian
-  have hpt : IsAffine (Cone.mk Y π).pt := inferInstanceAs (IsAffine Y)
+  have hpt : AlgebraicGeometry.IsAffine (Cone.mk Y π).pt := inferInstanceAs (AlgebraicGeometry.IsAffine Y)
   obtain ⟨source, square⟩ :=
     exists_isPullback_of_model model base ((Cone.mk Y π).π.app (.op index)) hbase
   exact exists_isAffineOpen_maxLocus_of_noetherian_approximation D (Cone.mk Y π) hc index f
@@ -1128,15 +1130,16 @@ together with `AlgebraicGeometry.LocallyQuasiFinite`; the maximum value exists b
 the locus is produced together with its openness rather than assumed open. -/
 @[stacks 0F3R]
 theorem exists_isAffineOpen_separableDegreeWeightedFiberSum_eq_max
-    {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f] (hfp : FinitePresentation f)
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f] (hfp : FinitePresentation f)
     (w : X → ℤ) (hw : IsWeighting f w) (hpositive : ∀ x, 0 < w x) (d : ℤ)
     (hd : IsGreatest (Set.range (separableDegreeWeightedFiberSum f w)) d) :
     ∃ U : Y.Opens,
-      (U : Set Y) = {y | separableDegreeWeightedFiberSum f w y = d} ∧ IsAffineOpen U :=
+      (U : Set Y) = {y | separableDegreeWeightedFiberSum f w y = d} ∧ AlgebraicGeometry.IsAffineOpen U :=
   exists_isAffineOpen_weightedFiberSum_eq_max_of_affine f hfp w hw hpositive d hd
     levelSetsLocallyConstructible
 
 end AlgebraicGeometry
 
 end
+end Stacks

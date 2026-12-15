@@ -132,14 +132,14 @@ variable {X : Scheme.{u}}
 
 /-- **Stacks Project, Tag 01BY (3), kernels**, for modules on a scheme. -/
 theorem isCoherent_kernel_modules {M N : X.Modules}
-    (hM : _root_.SheafOfModules.IsCoherent M) (hN : _root_.SheafOfModules.IsCoherent N)
-    (φ : M ⟶ N) : _root_.SheafOfModules.IsCoherent (kernel φ) :=
+    (hM : Root.SheafOfModules.IsCoherent M) (hN : Root.SheafOfModules.IsCoherent N)
+    (φ : M ⟶ N) : Root.SheafOfModules.IsCoherent (kernel φ) :=
   isCoherent_kernel hM hN φ
 
 /-- **The image of a morphism of coherent modules on a scheme is coherent.** -/
 theorem isCoherent_image_modules {M N : X.Modules}
-    (hM : _root_.SheafOfModules.IsCoherent M) (hN : _root_.SheafOfModules.IsCoherent N)
-    (φ : M ⟶ N) : _root_.SheafOfModules.IsCoherent (Abelian.image φ) :=
+    (hM : Root.SheafOfModules.IsCoherent M) (hN : Root.SheafOfModules.IsCoherent N)
+    (φ : M ⟶ N) : Root.SheafOfModules.IsCoherent (Abelian.image φ) :=
   isCoherent_image hM hN φ
 
 /-- **Stacks Project, Tag 01BY (3), cokernels**, for modules on a scheme. This is the statement
@@ -147,30 +147,30 @@ that a quotient of a coherent module by a coherent submodule is coherent, which 
 dévissage engine `Stacks.AlgebraicGeometry.CoherentDevissage.HasIdealDevissage` has to carry as
 data for want of it. -/
 theorem isCoherent_cokernel_modules {M N : X.Modules}
-    (hM : _root_.SheafOfModules.IsCoherent M) (hN : _root_.SheafOfModules.IsCoherent N)
-    (φ : M ⟶ N) : _root_.SheafOfModules.IsCoherent (cokernel φ) :=
+    (hM : Root.SheafOfModules.IsCoherent M) (hN : Root.SheafOfModules.IsCoherent N)
+    (φ : M ⟶ N) : Root.SheafOfModules.IsCoherent (cokernel φ) :=
   isCoherent_cokernel hM hN φ
 
 /-- **Stacks Project, Tag 01BY (4)**, for modules on a scheme: the middle term of a short exact
 sequence with coherent outer terms is coherent. This is the two-out-of-three hypothesis of the
 dévissage of [Stacks, Tag 01YG]. -/
 theorem isCoherent_X₂_of_shortExact_modules {S : ShortComplex X.Modules} (hS : S.ShortExact)
-    (h₁ : _root_.SheafOfModules.IsCoherent S.X₁) (h₃ : _root_.SheafOfModules.IsCoherent S.X₃) :
-    _root_.SheafOfModules.IsCoherent S.X₂ :=
+    (h₁ : Root.SheafOfModules.IsCoherent S.X₁) (h₃ : Root.SheafOfModules.IsCoherent S.X₃) :
+    Root.SheafOfModules.IsCoherent S.X₂ :=
   isCoherent_X₂_of_shortExact hS h₁ h₃
 
 /-- **Stacks Project, Tag 01BY (3), cokernels**, for modules on a scheme in short exact
 sequence form: the third term of a short exact sequence whose first two terms are coherent is
 coherent. -/
 theorem isCoherent_X₃_of_shortExact_modules {S : ShortComplex X.Modules} (hS : S.ShortExact)
-    (h₁ : _root_.SheafOfModules.IsCoherent S.X₁) (h₂ : _root_.SheafOfModules.IsCoherent S.X₂) :
-    _root_.SheafOfModules.IsCoherent S.X₃ :=
+    (h₁ : Root.SheafOfModules.IsCoherent S.X₁) (h₂ : Root.SheafOfModules.IsCoherent S.X₂) :
+    Root.SheafOfModules.IsCoherent S.X₃ :=
   isCoherent_X₃_of_shortExact hS h₁ h₂
 
 /-- **A finite direct sum of coherent modules on a scheme is coherent.** -/
 theorem isCoherent_sigma_modules {J : Type*} [Finite J] (M : J → X.Modules)
-    (hM : ∀ j, _root_.SheafOfModules.IsCoherent (M j)) :
-    _root_.SheafOfModules.IsCoherent (∐ M) :=
+    (hM : ∀ j, Root.SheafOfModules.IsCoherent (M j)) :
+    Root.SheafOfModules.IsCoherent (∐ M) :=
   isCoherent_sigma M hM
 
 end Modules
@@ -187,8 +187,8 @@ vanish: this needs no hypothesis on the morphism `f` nor on the module `F`.
 This is `Stacks.AlgebraicGeometry.HigherDirectImageCoherent.isCoherent_higherDirectImage_of_neg`
 with the universe restriction to `Scheme.{0}` removed. -/
 theorem isCoherent_higherDirectImage_of_neg (p : ℤ) (hp : p < 0) :
-    _root_.SheafOfModules.IsCoherent
-      (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F) :=
+    Root.SheafOfModules.IsCoherent
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F) :=
   CoherentDevissage.isCoherent_of_isZero (R := S.ringCatSheaf)
     (HigherDirectImage.isZero_higherDirectImage_of_neg f F p hp)
 
@@ -201,9 +201,9 @@ images, with no hypothesis on `f`. It is
 `Stacks.AlgebraicGeometry.HigherDirectImageCoherent.isCoherent_higherDirectImage_zero_iff` with
 the universe restriction to `Scheme.{0}` removed. -/
 theorem isCoherent_higherDirectImage_zero_iff :
-    _root_.SheafOfModules.IsCoherent
-        (((Scheme.Modules.pushforward f).rightDerivedPlus 0).obj F) ↔
-      _root_.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F) :=
+    Root.SheafOfModules.IsCoherent
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) 0)).obj F) ↔
+      Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F) :=
   ⟨fun _ => CoherentDevissage.isCoherent_of_iso (R := S.ringCatSheaf)
       (HigherDirectImage.higherDirectImageZeroIso f F).symm,
     fun _ => CoherentDevissage.isCoherent_of_iso (R := S.ringCatSheaf)
@@ -221,9 +221,9 @@ variable {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
 positive degrees**, because they vanish: a coherent module is quasi-coherent, so
 [Stacks, Tag 01XC] applies, and a zero module is coherent. -/
 theorem isCoherent_higherDirectImage_of_isAffineHom_of_pos [IsAffineHom f]
-    (hF : _root_.SheafOfModules.IsCoherent F) (p : ℤ) (hp : 0 < p) :
-    _root_.SheafOfModules.IsCoherent
-      (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F) :=
+    (hF : Root.SheafOfModules.IsCoherent F) (p : ℤ) (hp : 0 < p) :
+    Root.SheafOfModules.IsCoherent
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F) :=
   have := hF
   have := isQuasicoherent_of_isCoherent F
   CoherentDevissage.isCoherent_of_isZero (R := S.ringCatSheaf)
@@ -238,10 +238,10 @@ No Noetherian hypothesis is used, and no properness: the whole of the proper map
 for affine morphisms is reduced to the single remaining input, the hypothesis `h`. That
 hypothesis is not discharged anywhere in this repository; see the implementation notes. -/
 theorem isCoherent_higherDirectImage_of_isAffineHom [IsAffineHom f]
-    (hF : _root_.SheafOfModules.IsCoherent F)
-    (h : _root_.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) (p : ℤ) :
-    _root_.SheafOfModules.IsCoherent
-      (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F) := by
+    (hF : Root.SheafOfModules.IsCoherent F)
+    (h : Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) (p : ℤ) :
+    Root.SheafOfModules.IsCoherent
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F) := by
   rcases lt_trichotomy p 0 with hp | rfl | hp
   · exact isCoherent_higherDirectImage_of_neg f F p hp
   · exact (isCoherent_higherDirectImage_zero_iff f F).2 h
@@ -251,10 +251,10 @@ theorem isCoherent_higherDirectImage_of_isAffineHom [IsAffineHom f]
 degree-zero assertion.** A finite morphism is affine, so
 `isCoherent_higherDirectImage_of_isAffineHom` applies. -/
 theorem isCoherent_higherDirectImage_of_isFinite [AlgebraicGeometry.IsFinite f]
-    (hF : _root_.SheafOfModules.IsCoherent F)
-    (h : _root_.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) (p : ℤ) :
-    _root_.SheafOfModules.IsCoherent
-      (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F) :=
+    (hF : Root.SheafOfModules.IsCoherent F)
+    (h : Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) (p : ℤ) :
+    Root.SheafOfModules.IsCoherent
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F) :=
   isCoherent_higherDirectImage_of_isAffineHom f F hF h p
 
 end Affine

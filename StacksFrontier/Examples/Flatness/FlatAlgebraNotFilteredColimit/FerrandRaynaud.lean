@@ -70,8 +70,8 @@ universe u v
 
 namespace Stacks.Examples.FlatAlgebraNotFilteredColimit
 
-open scoped TensorProduct IntermediateField.algebraAdjoinAdjoin
-open scoped RatFunc LaurentSeries
+open scoped _root_.TensorProduct IntermediateField.algebraAdjoinAdjoin
+open scoped _root_.RatFunc LaurentSeries
 
 /-- The universe lift of the rational numbers has characteristic zero. -/
 local instance : CharZero (ULift.{u} ℚ) :=

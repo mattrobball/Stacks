@@ -27,7 +27,7 @@ namespace AlgebraicGeometry.FormalSpace
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A family as in Definition 0AIM -/
 

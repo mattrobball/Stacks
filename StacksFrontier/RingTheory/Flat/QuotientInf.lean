@@ -21,6 +21,7 @@ over `R / I₁` and `M / I₂ M` is flat over `R / I₂`, then `M / (I₁ ⊓ I�
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 /-- Let `M ⧸ I • ⊤` be flat over `R ⧸ I` and let `g : N → R ⧸ I` be an injective `R ⧸ I`-linear
@@ -245,3 +246,4 @@ theorem Module.Flat.quotient_inf {R : Type*} [CommRing R] {M : Type*} [AddCommGr
     (Ideal.map_mk_inf_map_mk_eq_bot I₁ I₂)
     (Module.Flat.quotientQuotient_of_le (I₁ ⊓ I₂) I₁ inf_le_left h₁)
     (Module.Flat.quotientQuotient_of_le (I₁ ⊓ I₂) I₂ inf_le_right h₂)
+end Stacks

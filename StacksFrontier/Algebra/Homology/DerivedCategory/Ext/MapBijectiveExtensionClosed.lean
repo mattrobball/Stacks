@@ -68,13 +68,15 @@ therefore means first restructuring that search, which is work in another chapte
 * [Stacks Project, Tag 0754](https://stacks.math.columbia.edu/tag/0754)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Abelian
 
 universe w w' v v' u u'
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜] {𝒞 : Type u'} [Category.{v'} 𝒞] [Abelian 𝒞]
   (Φ : 𝒜 ⥤ 𝒞) [Φ.Additive] [PreservesFiniteLimits Φ] [PreservesFiniteColimits Φ]
@@ -97,7 +99,7 @@ public lemma surjective_mapExtAddHom_one_of_essImage_shortExact
     Function.Surjective (Φ.mapExtAddHom.{w, w'} X Y 1) := by
   intro x
   obtain ⟨E, i, p, w, hE, hx⟩ :=
-    (Ext.extClass_surjective_and_eq_iff_iso_and_baerSum 𝒞 (Φ.obj X) (Φ.obj Y)).1 x
+    (CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum 𝒞 (Φ.obj X) (Φ.obj Y)).1 x
   obtain ⟨E', ⟨e⟩⟩ := hext _ hE (Φ.obj_mem_essImage Y) (Φ.obj_mem_essImage X)
   let j : Y ⟶ E' := Φ.preimage (i ≫ e.inv)
   let q : E' ⟶ X := Φ.preimage (e.hom ≫ p)
@@ -115,7 +117,7 @@ public lemma surjective_mapExtAddHom_one_of_essImage_shortExact
   refine ⟨hS.extClass, ?_⟩
   rw [Functor.mapExtAddHom_apply, Ext.mapExactFunctor_extClass]
   refine Eq.trans ?_ hx
-  exact (Ext.extClass_surjective_and_eq_iff_iso_and_baerSum 𝒞 (Φ.obj X) (Φ.obj Y)).2.1
+  exact (CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum 𝒞 (Φ.obj X) (Φ.obj Y)).2.1
     (Φ.obj E') E (Φ.map j) (Φ.map q) (S.map Φ).zero i p w hmapS hE |>.2
     ⟨e, by rw [hj, Category.assoc, Iso.inv_hom_id, Category.comp_id], by rw [hq]⟩
 
@@ -132,9 +134,10 @@ public lemma bijective_mapExtAddHom_one_of_essImage_shortExact
       Φ.essImage S.X₂)
     (X Y : 𝒜) :
     Function.Bijective (Φ.mapExtAddHom.{w, w'} X Y 1) :=
-  ⟨Φ.extMap_injective_of_fullyFaithful X Y,
-    Φ.surjective_mapExtAddHom_one_of_essImage_shortExact hext X Y⟩
+  ⟨(extMap_injective_of_fullyFaithful Φ X Y),
+    (surjective_mapExtAddHom_one_of_essImage_shortExact Φ hext X Y)⟩
 
 end CategoryTheory.Functor
 
 end
+end Stacks

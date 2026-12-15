@@ -28,6 +28,7 @@ have the same length.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 /-- Every finite-type `R`-algebra `C`, in the universe of `R`, has catenary prime spectrum. This
@@ -41,7 +42,7 @@ def IsUniversallyCatenary (R : Type u) [CommRing R] : Prop :=
 
 @[expose] public section
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
 namespace Catenary
 
@@ -193,9 +194,14 @@ end CatenaryTransport
 
 @[expose] public section
 
-open Order TopologicalSpace
+open Order _root_.TopologicalSpace
 
 @[expose] public section
 
 open Ring
 
+end
+end
+end
+end
+end Stacks

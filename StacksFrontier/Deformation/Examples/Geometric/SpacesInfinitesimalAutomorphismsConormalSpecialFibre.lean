@@ -41,9 +41,10 @@ and `AlgebraicGeometry.Space.conormalModuleIsoUnitOfIsColimit` applies.
 * [Stacks Project, Tag 0E41](https://stacks.math.columbia.edu/tag/0E41)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open AlgebraicGeometry.Space
 
 universe u
@@ -51,13 +52,13 @@ universe u
 namespace Deformation.Examples
 
 variable {Λ : Type u} {k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-variable (B : BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
 variable (hSpec : ∀ A : ArtinianLocalAlgCat.{u, u, u} Λ k, B.Contains (Spec (.of A)))
 variable (P : FlatAlgebraicSpaceFamily B hΛ hSpec)
 
 /-- The identity chart of `Spec A`, as an étale chart of the algebraic space it represents. -/
 abbrev baseIdChart (A : ArtinianLocalAlgCat.{u, u, u} Λ k) :
-    SmallEtale B (Spec (.of Λ)) hΛ (schemeSpace (spaceBaseOver B hΛ hSpec A)).obj :=
+    SmallEtale B (Spec (.of Λ)) hΛ (AlgebraicGeometry.schemeSpace (spaceBaseOver B hΛ hSpec A)).obj :=
   idChart B (Spec (.of Λ)) hΛ (spaceBaseOver B hΛ hSpec A)
 
 /-- The morphism of an étale chart of the total space of a family to `Spec` of its base. -/
@@ -68,7 +69,7 @@ def familyChartToBase (U : SmallEtale B (Spec (.of Λ)) hΛ P.space) :
 /-- **An étale chart of the total space over the identity chart of `Spec A`.** -/
 def familyChartDiagram (U : SmallEtale B (Spec (.of Λ)) hΛ P.space) :
     ChartDiagram B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec P).obj
-      (schemeSpace (spaceBaseOver B hΛ hSpec P.base)).obj (spaceTotalToBase B hΛ hSpec P).hom where
+      (AlgebraicGeometry.schemeSpace (spaceBaseOver B hΛ hSpec P.base)).obj (spaceTotalToBase B hΛ hSpec P).hom where
   U := U
   V := baseIdChart B hΛ hSpec P.base
   g := familyChartToBase B hΛ hSpec P U
@@ -79,7 +80,7 @@ def familyChartDiagram (U : SmallEtale B (Spec (.of Λ)) hΛ P.space) :
 /-- An element of the base ring, as a function on `Spec A`. -/
 def baseFunction (a : P.base) :
     ToType ((structureRingSheaf B (Spec (.of Λ)) hΛ
-      (schemeSpace (spaceBaseOver B hΛ hSpec P.base))).obj.obj
+      (AlgebraicGeometry.schemeSpace (spaceBaseOver B hΛ hSpec P.base))).obj.obj
         (op (baseIdChart B hΛ hSpec P.base))) :=
   (Scheme.ΓSpecIso (CommRingCat.of P.base)).inv.hom a
 
@@ -102,11 +103,11 @@ theorem familyChartScalar_map {U V : SmallEtale B (Spec (.of Λ)) hΛ P.space} (
       Functor.map_preimage, ← Category.assoc]
     exact congrArg (· ≫ P.toBase)
       (CostructuredArrow.w ((SmallEtale.inclusion B (Spec (.of Λ)) hΛ P.space).map g))
-  change (Scheme.Γ.map ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map
+  change (Scheme.Γ.map ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map
       ((SmallEtale.toOver B (Spec (.of Λ)) hΛ P.space).map g)).op).hom
-      ((Scheme.Γ.map ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map
+      ((Scheme.Γ.map ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map
         (familyChartToBase B hΛ hSpec P U)).op).hom (baseFunction B hΛ hSpec P a)) =
-    (Scheme.Γ.map ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map
+    (Scheme.Γ.map ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map
       (familyChartToBase B hΛ hSpec P V)).op).hom (baseFunction B hΛ hSpec P a)
   rw [← hg, Functor.map_comp, op_comp, Functor.map_comp]
   rfl
@@ -114,15 +115,15 @@ theorem familyChartScalar_map {U V : SmallEtale B (Spec (.of Λ)) hΛ P.space} (
 /-- The kernel of the map on functions of a morphism to `Spec A` factoring as an isomorphism
 followed by `Spec k ⟶ Spec A` is the kernel of the residue map. -/
 theorem ker_Γ_map_of_eq_comp (f : P.base ⟶ residueFieldBase Λ k)
-    {W : BigFppfOver B (Spec (.of Λ)) hΛ} (s : W ⟶ spaceBaseOver B hΛ hSpec P.base)
+    {W : AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hΛ} (s : W ⟶ spaceBaseOver B hΛ hSpec P.base)
     (φ : W ⟶ spaceBaseOver B hΛ hSpec (residueFieldBase Λ k))
     (hφ : IsIso φ) (hs : s = φ ≫ spaceBaseOverMap B hΛ hSpec f) :
-    RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map s).op).hom =
+    RingHom.ker (Scheme.Γ.map ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map s).op).hom =
       Ideal.map (Scheme.ΓSpecIso (CommRingCat.of P.base)).inv.hom
         (RingHom.ker f.hom.toRingHom) := by
   subst hs
   have hinj : Function.Injective (Scheme.Γ.map
-      ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map φ).op).hom :=
+      ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map φ).op).hom :=
     (ConcreteCategory.bijective_of_isIso _).1
   rw [Functor.map_comp, op_comp, Functor.map_comp, CommRingCat.hom_comp,
     RingHom.ker_comp_of_injective _ hinj, toScheme_map_spaceBaseOverMap, Scheme.Γ_map_op]
@@ -134,7 +135,7 @@ theorem ker_Γ_map_of_eq_comp (f : P.base ⟶ residueFieldBase Λ k)
 /-- **The ideal of `Spec k` in `Spec A` on the identity chart** is the kernel of the residue map,
 read through `Γ(Spec A) ≅ A`. -/
 theorem definingIdealAt_baseSpecial_idChart (f : P.base ⟶ residueFieldBase Λ k) :
-    definingIdealAt B (Spec (.of Λ)) hΛ (schemeSpace (spaceBaseOver B hΛ hSpec P.base))
+    definingIdealAt B (Spec (.of Λ)) hΛ (AlgebraicGeometry.schemeSpace (spaceBaseOver B hΛ hSpec P.base))
         (spaceBaseSpecialSubspace B hΛ hSpec f) (op (baseIdChart B hΛ hSpec P.base)) =
       Ideal.map (Scheme.ΓSpecIso (CommRingCat.of P.base)).inv.hom
         (RingHom.ker f.hom.toRingHom) := by
@@ -146,14 +147,14 @@ theorem definingIdealAt_baseSpecial_idChart (f : P.base ⟶ residueFieldBase Λ 
     change IsIso (𝟙 (yoneda.obj (spaceBaseOver B hΛ hSpec P.base)))
     exact IsIso.id _)
   have hmono : Mono j := by
-    have hm : Mono ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map
+    have hm : Mono ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map
         (spaceBaseOverMap B hΛ hSpec f)) := by
       rw [toScheme_map_spaceBaseOverMap]
       have := IsClosedImmersion.spec_of_surjective (CommRingCat.ofHom f.hom.toRingHom)
         (surjective_of_hom_residueFieldBase f)
       infer_instance
     have : Mono (spaceBaseOverMap B hΛ hSpec f) :=
-      (BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).mono_of_mono_map hm
+      (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).mono_of_mono_map hm
     exact yoneda.map_mono _
   have htr : IsIso (Subfunctor.toRange j) := inferInstance
   let φ := yoneda.preimage (hf.fst h ≫ @inv _ _ _ _ (Subfunctor.toRange j) htr)
@@ -179,7 +180,7 @@ theorem definingIdealAt_baseSpecial_idChart (f : P.base ⟶ residueFieldBase Λ 
 /-! ### The special fibre is cut out by `ε` -/
 
 /-- The rings of sections of the structure sheaf of an algebraic space are commutative. -/
-@[reducible] def structureRingSheafCommRing (X : AlgebraicSpaces B (Spec (.of Λ)) hΛ)
+@[reducible] def structureRingSheafCommRing (X : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of Λ)) hΛ)
     (U : (SmallEtale B (Spec (.of Λ)) hΛ X.obj)ᵒᵖ) :
     CommRing (ToType ((structureRingSheaf B (Spec (.of Λ)) hΛ X).obj.obj U)) :=
   inferInstanceAs
@@ -194,8 +195,8 @@ variable (f : P.base ⟶ residueFieldBase Λ k) (εA : P.base)
 
 /-- The ring homomorphism `A ⟶ 𝒪(U)` of an étale chart of the total space. -/
 def familyChartRingHom (U : SmallEtale B (Spec (.of Λ)) hΛ P.space) :
-    P.base →+* Γ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).obj U.obj.left, ⊤) :=
-  (Scheme.Γ.map ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map
+    P.base →+* Γ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).obj U.obj.left, ⊤) :=
+  (Scheme.Γ.map ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map
     (familyChartToBase B hΛ hSpec P U)).op).hom.comp
     (Scheme.ΓSpecIso (CommRingCat.of P.base)).inv.hom
 
@@ -209,20 +210,20 @@ include hk in
 /-- **On an affine étale chart `U` of the total space, the ideal of the special fibre is
 generated by the pullback of `ε`.** -/
 theorem definingIdealAt_spaceSpecialSubspace_affine (U : SmallEtale B (Spec (.of Λ)) hΛ P.space)
-    [IsAffine ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).obj U.obj.left)] :
+    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).obj U.obj.left)] :
     definingIdealAt B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec P)
         (spaceSpecialSubspace B hΛ hSpec P f) (op U) =
       Ideal.span {familyChartScalar B hΛ hSpec P U εA} := by
-  have : IsAffine ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).obj
+  have : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).obj
       (familyChartDiagram B hΛ hSpec P U).V.obj.left) :=
     inferInstanceAs (IsAffine (Spec (CommRingCat.of P.base)))
-  have : IsAffine ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).obj
+  have : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).obj
       (familyChartDiagram B hΛ hSpec P U).U.obj.left) :=
-    inferInstanceAs (IsAffine ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).obj U.obj.left))
+    inferInstanceAs (IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).obj U.obj.left))
   refine (definingIdealAt_preimage_eq_map_chartDiagram B (Spec (.of Λ)) hΛ
     (spaceTotalToBase B hΛ hSpec P) (spaceBaseSpecialSubspace B hΛ hSpec f)
     (familyChartDiagram B hΛ hSpec P U)).trans ?_
-  have h : definingIdealAt B (Spec (.of Λ)) hΛ (schemeSpace (spaceBaseOver B hΛ hSpec P.base))
+  have h : definingIdealAt B (Spec (.of Λ)) hΛ (AlgebraicGeometry.schemeSpace (spaceBaseOver B hΛ hSpec P.base))
       (spaceBaseSpecialSubspace B hΛ hSpec f) (op (familyChartDiagram B hΛ hSpec P U).V) =
       Ideal.map (Scheme.ΓSpecIso (CommRingCat.of P.base)).inv.hom
         (RingHom.ker f.hom.toRingHom) :=
@@ -244,7 +245,7 @@ private theorem mem_definingIdealAt_spaceSpecialSubspace_of_affine
     (x : ToType ((structureRingSheaf B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec P)).obj.obj
       (op U)))
     (h : ∀ (W : SmallEtale B (Spec (.of Λ)) hΛ P.space)
-      (_ : IsAffine ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).obj W.obj.left)) (b : W ⟶ U),
+      (_ : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).obj W.obj.left)) (b : W ⟶ U),
       ((structureRingSheaf B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec P)).obj.map b.op).hom
         x ∈ definingIdealAt B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec P)
           (spaceSpecialSubspace B hΛ hSpec P f) (op W)) :
@@ -265,7 +266,7 @@ theorem familyChartScalar_mem_definingIdealAt (U : SmallEtale B (Spec (.of Λ)) 
     familyChartScalar B hΛ hSpec P U εA ∈ definingIdealAt B (Spec (.of Λ)) hΛ
       (spaceTotalSpace B hΛ hSpec P) (spaceSpecialSubspace B hΛ hSpec P f) (op U) := by
   have key : ∀ (W : SmallEtale B (Spec (.of Λ)) hΛ P.space)
-      (_ : IsAffine ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).obj W.obj.left)),
+      (_ : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).obj W.obj.left)),
       familyChartScalar B hΛ hSpec P W εA ∈ definingIdealAt B (Spec (.of Λ)) hΛ
         (spaceTotalSpace B hΛ hSpec P) (spaceSpecialSubspace B hΛ hSpec P f) (op W) := by
     intro W hW
@@ -313,23 +314,23 @@ omit hk in
 /-- **The functions on an affine étale chart of the total space are flat over the base**: the
 chart morphism to `Spec A` is flat, the family being flat. -/
 theorem familyChartRingHom_flat (U : SmallEtale B (Spec (.of Λ)) hΛ P.space)
-    [IsAffine ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).obj U.obj.left)] :
+    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).obj U.obj.left)] :
     (familyChartRingHom B hΛ hSpec P U).Flat := by
-  have hfl : Flat ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map
+  have hfl : Flat ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map
       (familyChartToBase B hΛ hSpec P U)) :=
     P.flat U.obj.left (spaceBaseOver B hΛ hSpec P.base) U.obj.hom (𝟙 _)
       (familyChartToBase B hΛ hSpec P U) U.property
       (presheaf_etale_id B (Spec (.of Λ)) hΛ (spaceBaseOver B hΛ hSpec P.base))
       (by rw [Category.comp_id, familyChartToBase, Functor.map_preimage])
-  have : IsAffine ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).obj
+  have : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).obj
       (spaceBaseOver B hΛ hSpec P.base)) :=
     inferInstanceAs (IsAffine (Spec (CommRingCat.of P.base)))
-  have : IsAffine ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).obj
+  have : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).obj
       ((SmallEtale.toOver B (Spec (.of Λ)) hΛ P.space).obj U)) :=
-    inferInstanceAs (IsAffine ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).obj U.obj.left))
+    inferInstanceAs (IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).obj U.obj.left))
   exact RingHom.Flat.comp (.of_bijective (ConcreteCategory.bijective_of_isIso
     (Scheme.ΓSpecIso (CommRingCat.of P.base)).inv))
-    (Scheme.Hom.flat_appTop ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map
+    (Scheme.Hom.flat_appTop ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map
       (familyChartToBase B hΛ hSpec P U)))
 
 include hk in
@@ -344,7 +345,7 @@ theorem mem_definingIdealAt_of_familyChartScalar_mul_eq_zero
     x ∈ definingIdealAt B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec P)
       (spaceSpecialSubspace B hΛ hSpec P f) (op U) := by
   have key : ∀ (W : SmallEtale B (Spec (.of Λ)) hΛ P.space)
-      (_ : IsAffine ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).obj W.obj.left))
+      (_ : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).obj W.obj.left))
       (y : ToType ((structureRingSheaf B (Spec (.of Λ)) hΛ
         (spaceTotalSpace B hΛ hSpec P)).obj.obj (op W)))
       (_ : familyChartScalar B hΛ hSpec P W εA * y = 0),
@@ -353,10 +354,10 @@ theorem mem_definingIdealAt_of_familyChartScalar_mul_eq_zero
     intro W hW y hy
     rw [definingIdealAt_spaceSpecialSubspace_affine B hΛ hSpec P f εA hk W]
     let := (familyChartRingHom B hΛ hSpec P W).toAlgebra
-    have : Module.Flat P.base Γ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).obj W.obj.left, ⊤) :=
+    have : Module.Flat P.base Γ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).obj W.obj.left, ⊤) :=
       familyChartRingHom_flat B hΛ hSpec P W
     exact Algebra.mem_span_singleton_of_flat_of_mul_eq_zero
-      (R := Γ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).obj W.obj.left, ⊤)) εA hann y hy
+      (R := Γ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).obj W.obj.left, ⊤)) εA hann y hy
   refine mem_definingIdealAt_spaceSpecialSubspace_of_affine B hΛ hSpec P f U x fun W hW b => ?_
   refine key W hW _ ?_
   rw [← familyChartScalar_map B hΛ hSpec P b εA, ← map_mul, hx, map_zero]
@@ -410,7 +411,7 @@ theorem epi_specialEpsilonMul :
     Epi (specialEpsilonMul B hΛ hSpec P f εA hk) := by
   refine epi_of_surjective_affineChartDiagram (spaceTotalToBase B hΛ hSpec P)
     _ (fun d hU _ => ?_)
-  have : IsAffine ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).obj d.U.obj.left) := hU
+  have : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).obj d.U.obj.left) := hU
   rintro ⟨y, hy⟩
   let y' : ToType ((structureRingSheaf B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec P)).obj.obj
     (op d.U)) := y
@@ -441,7 +442,7 @@ def spaceSpecialConormalIsoUnit :
         (spaceSpecialSubspace B hΛ hSpec P f) ≅
       SheafOfModules.unit (structureRingSheaf B (Spec (.of Λ)) hΛ
         (⟨(spaceSpecialSubspace B hΛ hSpec P f).val.toFunctor,
-          (spaceSpecialSubspace B hΛ hSpec P f).property.1⟩ : AlgebraicSpaces B
+          (spaceSpecialSubspace B hΛ hSpec P f).property.1⟩ : AlgebraicGeometry.AlgebraicSpaces B
               (Spec (.of Λ)) hΛ)) :=
   conormalModuleIsoUnitOfIsColimit B (Spec (.of Λ)) hΛ _ _
     (isColimitSpecialEpsilonMul B hΛ hSpec P f εA hk hann hG)
@@ -451,3 +452,4 @@ end Epsilon
 end Deformation.Examples
 
 end
+end Stacks

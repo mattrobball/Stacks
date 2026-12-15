@@ -37,22 +37,24 @@ source states.
 * [Stacks Project, Tag 02WM](https://stacks.math.columbia.edu/tag/02WM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 02WM.** Let `P` be a property of morphisms of schemes which is stable under
 composition. If two representable morphisms of presheaves `a₁ : F₁ ⟶ G₁` and `a₂ : F₂ ⟶ G₂`
 on the big fppf site of `S` both have `P` in the sense of Stacks 025V, then so does their
 product `a₁ × a₂ : F₁ × F₂ ⟶ G₁ × G₂`. -/
 @[stacks 02WM]
-theorem hasSchemeProperty_prod_map (P : MorphismProperty Scheme.{u})
+theorem hasSchemeProperty_prod_map (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.IsStableUnderComposition] {F₁ F₂ G₁ G₂ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (a₁ : F₁ ⟶ G₁) (a₂ : F₂ ⟶ G₂)
     (h₁ : HasSchemeProperty B S hS P a₁) (h₂ : HasSchemeProperty B S hS P a₂) :
@@ -60,8 +62,9 @@ theorem hasSchemeProperty_prod_map (P : MorphismProperty Scheme.{u})
   have : MorphismProperty.IsStableUnderBaseChange
       (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf :=
     MorphismProperty.relative_isStableUnderBaseChange _
-  MorphismProperty.prod_map _ a₁ a₂ h₁ h₂
+  CategoryTheory.MorphismProperty.prod_map _ a₁ a₂ h₁ h₂
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

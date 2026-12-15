@@ -47,6 +47,7 @@ computes `RΓ(U, -)` on `X` through `Rj_*𝒪_U`. It is the instance at the situ
   `c_U` is an isomorphism as soon as the maps of [Stacks, Tag 0CX6] (1) at level `n` are.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.FlatSheafExistenceSituation.hasProduct_derivedSystem
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -58,12 +59,13 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
-open AlgebraicGeometry.GrothendieckExistence (limitBase)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.Opposite _root_.CategoryTheory.Pretriangulated.Opposite
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -134,7 +136,7 @@ abbrev etaleStageBaseChangeMap (hjqc : IsQuasiCompact D.B D.S D.containsLimitBas
 situation. -/
 theorem stageTensorSectionsNatTransOf_eq_tensorSingleSectionsNatTrans
     (H : Modules.{u, u} D.B D.S D.containsLimitBase (D.stage n).obj (D.stage n).property)
-    (hH : H.IsQuasicoherentOnSite) :
+    (hH : (SheafOfModules.IsQuasicoherentOnSite H)) :
     D.stageTensorSectionsNatTransOf n H hH =
       tensorSingleSectionsNatTrans D.B D.S D.containsLimitBase
         (U := limitBaseObject D.system D.B D.containsLimitBase)
@@ -260,3 +262,4 @@ end FlatSheafExistenceSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -116,7 +116,7 @@ theorem isIso_homologyMap_cotangentToNaiveCochain (i : ℤ) (hi : i = -1 ∨ i =
         (Stacks.Cotangent.cotangentComplexToNaive.{u₂, max u₂ v} S.A
           (CommAlgCat.of S.A S.B))) i) :=
     (NatIso.isIso_map_iff
-      (Functor.mapHomologicalComplexHomologyIso S.liftModules (ComplexShape.up ℤ) i) _).2
+      (CategoryTheory.Functor.mapHomologicalComplexHomologyIso S.liftModules (ComplexShape.up ℤ) i) _).2
       (inferInstance : IsIso (S.liftModules.map (HomologicalComplex.homologyMap
         (Stacks.Cotangent.cotangentComplexToNaive.{u₂, max u₂ v} S.A
           (CommAlgCat.of S.A S.B)) i)))

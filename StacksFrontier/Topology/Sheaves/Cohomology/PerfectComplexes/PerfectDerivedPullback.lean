@@ -94,12 +94,14 @@ both are instances for the same category and only one of them can be found by se
 * [Stacks Project, Tag 09UA](https://stacks.math.columbia.edu/tag/09UA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry TopologicalSpace
 open StrictlyPerfect RingedSpaceModuleAdjunction Stacks.Cohomology.HigherDirectImage
 
 namespace AlgebraicGeometry.RingedSpace.KFlatDerivedPullback
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 universe u d d' w₁ w₂
 
@@ -207,3 +209,4 @@ theorem isPerfect_uniqFunctor_obj {X : RingedSpace.{u, u}}
 end AlgebraicGeometry.RingedSpace.KFlatDerivedPullback
 
 end
+end Stacks

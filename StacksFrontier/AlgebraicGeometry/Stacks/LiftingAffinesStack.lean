@@ -185,16 +185,18 @@ topology of Stacks 04XL. That omission is inherited here, through
 * [Stacks Project, Tag 0CJU](https://stacks.math.columbia.edu/tag/0CJU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Bicategory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory _root_.CategoryTheory.Limits
 open Stacks.Thickenings
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w t
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} {ι : 𝒳 ⟶ 𝒳'} {hι : IsThickening ι}
   {W : AlgebraicSpaces B S hS}
   {x : (algebraicSpaceStackFunctor B S hS).obj W ⟶ 𝒳}
@@ -245,7 +247,7 @@ variable {Z : Space.SpacesEtale B S hS W} {K : Type t}
   {hq₁ : ∀ k k' k'', q₁ k k' k'' = s₁₂ k k' k'' ≫ pr₁ k k'}
   {hq₂ : ∀ k k' k'', q₂ k k' k'' = s₁₂ k k' k'' ≫ pr₂ k k'}
   {hq₃ : ∀ k k' k'', q₃ k k' k'' = s₂₃ k k' k'' ≫ pr₂ k' k''}
-  (D : Functor.DescentDatum (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) V f Vij pr₁ pr₂
+  (D : CategoryTheory.Functor.DescentDatum (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) V f Vij pr₁ pr₂
     hVij Vijk s₁₂ s₂₃ hVijk q₁ q₂ q₃ hq₁ hq₂ hq₃)
 
 /-- **The leg `s_{kk'}` of the relation attached to a descent datum.** It is the ambient
@@ -279,12 +281,12 @@ theorem isEtale_relation
       (y' : (algebraicSpaceStackFunctor B S hS).obj V'' ⟶ 𝒳')
       (α : u ≫ ι ≅ (algebraicSpaceStackFunctor B S hS).map i ≫ y)
       (β : v ≫ ι ≅ (algebraicSpaceStackFunctor B S hS).map j ≫ y'),
-      IsTwoFibreProduct
+      CategoryTheory.Bicategory.IsTwoFibreProduct
           (⟨(algebraicSpaceStackFunctor B S hS).obj U, u,
-            (algebraicSpaceStackFunctor B S hS).map i, α⟩ : TwoCommSq ι y) →
-        IsTwoFibreProduct
+            (algebraicSpaceStackFunctor B S hS).map i, α⟩ : CategoryTheory.Bicategory.TwoCommSq ι y) →
+        CategoryTheory.Bicategory.IsTwoFibreProduct
             (⟨(algebraicSpaceStackFunctor B S hS).obj V', v,
-              (algebraicSpaceStackFunctor B S hS).map j, β⟩ : TwoCommSq ι y') →
+              (algebraicSpaceStackFunctor B S hS).map j, β⟩ : CategoryTheory.Bicategory.TwoCommSq ι y') →
           AlgebraicStacks.IsFlat B S hS y →
             AlgebraicStacks.IsLocallyOfFinitePresentation B S hS y →
               AlgebraicStacks.IsLocallyOfFiniteType B S hS y' →
@@ -319,24 +321,24 @@ holds for any fibred category (`DescentDatum.eq_id_of_isRestrictionOf_diagonal`)
 theorem relation_refl
     (hiso : ∀ (ζ ζ' : EtaleSmoothLift B S hS ι hι W x hx) (n : ζ ⟶ ζ'),
       IsIso (Hom.base n) → IsIso (Hom.ambient n))
-    (hfib : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).IsFibredCategory)
+    (hfib : (CategoryTheory.Functor.IsFibredCategory (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)))
     (k : K) {d : V k ⟶ Vijk k k k}
     {hd₁ : 𝟙 (V k) = d ≫ q₁ k k k} {hd₂ : 𝟙 (V k) = d ≫ q₂ k k k}
     {hd₃ : 𝟙 (V k) = d ≫ q₃ k k k}
     {e : D.x k ⟶ D.x k}
-    (he : Functor.FibreHom (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)
+    (he : CategoryTheory.Functor.FibreHom (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)
       (D.x k) (D.x k) (D.hx k) (D.hx k) e)
-    (heij : Functor.IsRestrictionOf (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) d hd₁ hd₂
+    (heij : CategoryTheory.Functor.IsRestrictionOf (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) d hd₁ hd₂
       (D.wi k k k) (D.wj k k k)
-      (Functor.Restriction.id _ (D.x k) (D.hx k)) (Functor.Restriction.id _ (D.x k) (D.hx k))
+      (CategoryTheory.Functor.Restriction.id _ (D.x k) (D.hx k)) (CategoryTheory.Functor.Restriction.id _ (D.x k) (D.hx k))
       (D.αij k k k) e)
-    (hejk : Functor.IsRestrictionOf (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) d hd₂ hd₃
+    (hejk : CategoryTheory.Functor.IsRestrictionOf (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) d hd₂ hd₃
       (D.wj k k k) (D.wk k k k)
-      (Functor.Restriction.id _ (D.x k) (D.hx k)) (Functor.Restriction.id _ (D.x k) (D.hx k))
+      (CategoryTheory.Functor.Restriction.id _ (D.x k) (D.hx k)) (CategoryTheory.Functor.Restriction.id _ (D.x k) (D.hx k))
       (D.αjk k k k) e)
-    (heik : Functor.IsRestrictionOf (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) d hd₁ hd₃
+    (heik : CategoryTheory.Functor.IsRestrictionOf (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) d hd₁ hd₃
       (D.wi k k k) (D.wk k k k)
-      (Functor.Restriction.id _ (D.x k) (D.hx k)) (Functor.Restriction.id _ (D.x k) (D.hx k))
+      (CategoryTheory.Functor.Restriction.id _ (D.x k) (D.hx k)) (CategoryTheory.Functor.Restriction.id _ (D.x k) (D.hx k))
       (D.αik k k k) e) :
     ambientSpaceFunctor.map e = 𝟙 (D.x k).ambient := by
   rw [D.diagonalPullback_eq_id (isFiberedInGroupoids hiso hfib) k he heij hejk heik]
@@ -352,13 +354,13 @@ theorem relation_symm (k k' : K) {d₁₃ : Vij k k' ⟶ Vijk k k' k}
     {hd₁ : pr₁ k k' = d₁₃ ≫ q₁ k k' k} {hd₂ : pr₂ k k' = d₁₃ ≫ q₂ k k' k}
     {hd₃ : pr₁ k k' = d₁₃ ≫ q₃ k k' k}
     {σφ : (D.xrji k k').pt ⟶ (D.xrij k k').pt}
-    (hσφ : Functor.FibreHom (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)
+    (hσφ : CategoryTheory.Functor.FibreHom (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)
       (D.xrji k k').pt (D.xrij k k').pt (D.xrji k k').hpt (D.xrij k k').hpt σφ)
-    (hij : Functor.IsRestrictionOf (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) d₁₃ hd₁ hd₂
+    (hij : CategoryTheory.Functor.IsRestrictionOf (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) d₁₃ hd₁ hd₂
       (D.wi k k' k) (D.wj k k' k) (D.xrij k k') (D.xrji k k') (D.αij k k' k) (D.φ k k'))
-    (hji : Functor.IsRestrictionOf (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) d₁₃ hd₂ hd₃
+    (hji : CategoryTheory.Functor.IsRestrictionOf (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) d₁₃ hd₂ hd₃
       (D.wj k k' k) (D.wk k k' k) (D.xrji k k') (D.xrij k k') (D.αjk k k' k) σφ)
-    (hik : Functor.IsRestrictionOf (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) d₁₃ hd₁ hd₃
+    (hik : CategoryTheory.Functor.IsRestrictionOf (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) d₁₃ hd₁ hd₃
       (D.wi k k' k) (D.wk k k' k) (D.xrij k k') (D.xrij k k') (D.αik k k' k)
       (𝟙 (D.xrij k k').pt)) :
     ambientSpaceFunctor.map (D.φ k k') ≫ ambientSpaceFunctor.map σφ =
@@ -384,3 +386,4 @@ end EtaleSmoothLift
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

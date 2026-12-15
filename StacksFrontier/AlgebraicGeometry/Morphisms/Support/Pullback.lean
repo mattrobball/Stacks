@@ -22,6 +22,7 @@ every morphism of ringed spaces.
 * [Stacks Project, Tag 056J](https://stacks.math.columbia.edu/tag/056J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
@@ -30,12 +31,14 @@ add_to_stacks 056J "pullback_finite_type"
   AlgebraicGeometry.SheafOfModules.pullback_isFiniteType
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- The pullback of a module of finite type along a morphism of schemes is of finite type. -/
-instance instIsFiniteTypePullbackObj {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X.Modules)
-    [F.IsFiniteType] : ((Scheme.Modules.pullback f).obj F).IsFiniteType :=
+instance instIsFiniteTypePullbackObj {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (F : X.Modules)
+    [F.IsFiniteType] : ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F).IsFiniteType :=
   SheafOfModules.pullback_isFiniteType f.toLRSHom.toShHom F
 
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

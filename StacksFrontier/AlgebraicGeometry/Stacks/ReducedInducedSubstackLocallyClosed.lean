@@ -56,15 +56,17 @@ instance; it is written out with `@` in every statement mentioning `IsOpen`, `Is
 * [Stacks Project, Tag 06FK](https://stacks.math.columbia.edu/tag/06FK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace AlgebraicStacks
 
@@ -159,3 +161,4 @@ theorem exists_reducedInducedSubstack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

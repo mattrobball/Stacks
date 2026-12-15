@@ -38,7 +38,7 @@ open Stacks.BaseAdicFiltration Stacks.Algebraization
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.AlgebraicGeometry.FreenessOverDVR
 
@@ -79,7 +79,7 @@ theorem exists_cohomology_lift (F : X.Modules) [F.IsQuasicoherent] {k e : ℕ}
       (i : ℕ), π ^ i • c = 0 → π ^ e • c = 0)
     {n : ℕ} (hn : k ≤ n) (s : cohomologyOver A f 0 (adicQuotient f (Ideal.span {π}) (n + e) F)) :
     ∃ t : cohomologyOver A f 0 F,
-      cohomologyMap A f 0 (adicProj f (Ideal.span {π}) n F) t =
+      cohomologyMap A f 0 (BaseAdicFiltration.adicProj f (Ideal.span {π}) n F) t =
         cohomologyMap A f 0 (idealPowerQuotientDrop (baseIdeal f (Ideal.span {π}))
           (Nat.le_add_right n e) F) s := by
   have hS := idealPowerQuotientShortComplex_shortExact (baseIdeal f (Ideal.span {π})) (n + e) F

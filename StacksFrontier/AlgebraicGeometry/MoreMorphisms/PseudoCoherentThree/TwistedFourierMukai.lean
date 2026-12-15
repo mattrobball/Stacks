@@ -40,14 +40,16 @@ with; the standard model of the derived categories is seated at a raised priorit
 * [Stacks Project, Tag 0FPT](https://stacks.math.columbia.edu/tag/0FPT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -58,8 +60,8 @@ open DerivedChow
 `g ≫ h`. Both sides are `RΓ(Spec A, -)` of the derived direct image along `g ≫ h`
 (`AlgebraicGeometry.derivedGlobalSectionsOverPushforwardIso`, [Stacks, Tag 0D5W]), and derived
 direct image is compatible with composition. -/
-def derivedGlobalSectionsOverCompIso {A : Type u} [CommRing A] {Y Z : Scheme.{u}} (g : Y ⟶ Z)
-    (h : Z ⟶ Spec (CommRingCat.of A)) :
+def derivedGlobalSectionsOverCompIso {A : Type u} [CommRing A] {Y Z : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ Z)
+    (h : Z ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) :
     derivedGlobalSectionsOver (g ≫ h) ≅
       derivedPushforward (ofScheme g) ⋙ derivedGlobalSectionsOver h :=
   derivedGlobalSectionsOverPushforwardIso (g ≫ h) ≪≫
@@ -68,7 +70,7 @@ def derivedGlobalSectionsOverCompIso {A : Type u} [CommRing A] {Y Z : Scheme.{u}
     Functor.isoWhiskerLeft _ (derivedGlobalSectionsOverPushforwardIso h).symm
 
 /-- Shorthand for the derived tensor product of the 0CSK development. -/
-local notation "𝐓" X => Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor (Scheme.sheaf X)
+local notation "𝐓" X => Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor (AlgebraicGeometry.Scheme.sheaf X)
 
 /-- **The twisted Fourier–Mukai comparison of global sections.** Let `p : Y ⟶ X` and
 `q : Y ⟶ P` be quasi-compact quasi-separated morphisms of schemes with `q ≫ π = p ≫ f` for
@@ -82,9 +84,9 @@ This is the computation in the proof of [Stacks, Tag 0CSL]: the projection formu
 (`AlgebraicGeometry.derivedGlobalSectionsOverCompIso`), associativity and commutativity of the
 derived tensor product ([Stacks, Tag 0FPT]), and the projection formula along `p`. -/
 theorem nonempty_derivedGlobalSectionsOver_fourierMukai_iso {A : Type u} [CommRing A]
-    {X P Y : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A))
-    (π : P ⟶ Spec (CommRingCat.of A)) (p : Y ⟶ X) (q : Y ⟶ P) (hcond : q ≫ π = p ≫ f)
-    [QuasiCompact p] [QuasiSeparated p] [QuasiCompact q] [QuasiSeparated q]
+    {X P Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A))
+    (π : P ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) (p : Y ⟶ X) (q : Y ⟶ P) (hcond : q ≫ π = p ≫ f)
+    [AlgebraicGeometry.QuasiCompact p] [AlgebraicGeometry.QuasiSeparated p] [AlgebraicGeometry.QuasiCompact q] [AlgebraicGeometry.QuasiSeparated q]
     (K : DerivedCategory X.Modules)
     (hK : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj K).IsQuasicoherent)
     (E : DerivedCategory Y.Modules)
@@ -134,39 +136,39 @@ with `p` and `q` the two projections of `X ×_A ℙᵐ_A`, for `K ∈ D_QCoh(�
 
 in `D(A)`. The source has `Rq_*` in its last line where `Rp_*` is meant. -/
 theorem nonempty_derivedGlobalSectionsOver_chowTwist_iso {A : Type u} [CommRing A]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A))
-    [QuasiCompact f] [QuasiSeparated f] (m : ℕ)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A))
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] (m : ℕ)
     (K : DerivedCategory X.Modules)
     (hK : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj K).IsQuasicoherent)
     (E : DerivedCategory
-      (pullback f (projectiveSpaceOver m (Spec (CommRingCat.of A)) ↘
-        Spec (CommRingCat.of A))).Modules)
+      (Limits.pullback f (projectiveSpaceOver m (AlgebraicGeometry.Spec (CommRingCat.of A)) ↘
+        AlgebraicGeometry.Spec (CommRingCat.of A))).Modules)
     (hE : ∀ n : ℤ, ((DerivedCategory.homologyFunctor _ n).obj E).IsQuasicoherent) (i : ℤ) :
     Nonempty ((derivedGlobalSectionsOver
-        (projectiveSpaceOver m (Spec (CommRingCat.of A)) ↘ Spec (CommRingCat.of A))).obj
-      (((𝐓 (projectiveSpaceOver m (Spec (CommRingCat.of A)))).obj
+        (projectiveSpaceOver m (AlgebraicGeometry.Spec (CommRingCat.of A)) ↘ AlgebraicGeometry.Spec (CommRingCat.of A))).obj
+      (((𝐓 (projectiveSpaceOver m (AlgebraicGeometry.Spec (CommRingCat.of A)))).obj
         ((derivedPushforward (ofScheme (pullback.snd f
-          (projectiveSpaceOver m (Spec (CommRingCat.of A)) ↘ Spec (CommRingCat.of A))))).obj
-          (((𝐓 (pullback f (projectiveSpaceOver m (Spec (CommRingCat.of A)) ↘
-              Spec (CommRingCat.of A)))).obj
+          (projectiveSpaceOver m (AlgebraicGeometry.Spec (CommRingCat.of A)) ↘ AlgebraicGeometry.Spec (CommRingCat.of A))))).obj
+          (((𝐓 (Limits.pullback f (projectiveSpaceOver m (AlgebraicGeometry.Spec (CommRingCat.of A)) ↘
+              AlgebraicGeometry.Spec (CommRingCat.of A)))).obj
             ((derivedPullback (ofScheme (pullback.fst f
-              (projectiveSpaceOver m (Spec (CommRingCat.of A)) ↘ Spec (CommRingCat.of A))))).obj
+              (projectiveSpaceOver m (AlgebraicGeometry.Spec (CommRingCat.of A)) ↘ AlgebraicGeometry.Spec (CommRingCat.of A))))).obj
                 K)).obj E))).obj
         ((DerivedCategory.singleFunctor
-          (projectiveSpaceOver m (Spec (CommRingCat.of A))).Modules 0).obj
-          (twistOver m (Spec (CommRingCat.of A)) i))) ≅
+          (projectiveSpaceOver m (AlgebraicGeometry.Spec (CommRingCat.of A))).Modules 0).obj
+          (twistOver m (AlgebraicGeometry.Spec (CommRingCat.of A)) i))) ≅
       (derivedGlobalSectionsOver f).obj
         (((𝐓 X).obj K).obj
           ((derivedPushforward (ofScheme (pullback.fst f
-              (projectiveSpaceOver m (Spec (CommRingCat.of A)) ↘ Spec (CommRingCat.of A))))).obj
-            (((𝐓 (pullback f (projectiveSpaceOver m (Spec (CommRingCat.of A)) ↘
-              Spec (CommRingCat.of A)))).obj E).obj
+              (projectiveSpaceOver m (AlgebraicGeometry.Spec (CommRingCat.of A)) ↘ AlgebraicGeometry.Spec (CommRingCat.of A))))).obj
+            (((𝐓 (Limits.pullback f (projectiveSpaceOver m (AlgebraicGeometry.Spec (CommRingCat.of A)) ↘
+              AlgebraicGeometry.Spec (CommRingCat.of A)))).obj E).obj
               ((derivedPullback (ofScheme (pullback.snd f
-                (projectiveSpaceOver m (Spec (CommRingCat.of A)) ↘ Spec (CommRingCat.of A))))).obj
+                (projectiveSpaceOver m (AlgebraicGeometry.Spec (CommRingCat.of A)) ↘ AlgebraicGeometry.Spec (CommRingCat.of A))))).obj
                 ((DerivedCategory.singleFunctor
-                  (projectiveSpaceOver m (Spec (CommRingCat.of A))).Modules 0).obj
-                  (twistOver m (Spec (CommRingCat.of A)) i))))))) := by
-  have : IsProper (projectiveSpaceOver m (Spec (CommRingCat.of A)) ↘ Spec (CommRingCat.of A)) :=
+                  (projectiveSpaceOver m (AlgebraicGeometry.Spec (CommRingCat.of A))).Modules 0).obj
+                  (twistOver m (AlgebraicGeometry.Spec (CommRingCat.of A)) i))))))) := by
+  have : AlgebraicGeometry.IsProper (projectiveSpaceOver m (AlgebraicGeometry.Spec (CommRingCat.of A)) ↘ AlgebraicGeometry.Spec (CommRingCat.of A)) :=
     isProper_projectiveSpaceOver m _
   exact nonempty_derivedGlobalSectionsOver_fourierMukai_iso f _ _ _ pullback.condition.symm K hK E
     hE _
@@ -175,3 +177,4 @@ theorem nonempty_derivedGlobalSectionsOver_chowTwist_iso {A : Type u} [CommRing 
 end AlgebraicGeometry
 
 end
+end Stacks

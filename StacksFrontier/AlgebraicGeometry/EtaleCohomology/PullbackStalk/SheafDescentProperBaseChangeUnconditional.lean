@@ -31,15 +31,17 @@ Effective descent of small étale sheaves along a surjective proper morphism of 
 site, deduced from the proper base change theorem for sheaves of sets in degree zero.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 attribute [-instance] Stacks.EtaleCohomology.preservesLeftKanExtensions_forget_smallEtaleBaseChange
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
@@ -85,14 +87,14 @@ private theorem map₂_eqToHom_toNatTrans_general {X Y : B.Scheme} {k k' : X ⟶
 with the identification of the inverse images along the two equal composites. -/
 public theorem commSqTwoSquare_smallEtaleSheafPullbackSystem {X X' Y Y' : B.Scheme}
     (i : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y) (w : i ≫ f = f' ≫ g) :
-    (Pseudofunctor.commSqTwoSquare (smallEtaleSheafPullbackSystemGeneral B).pseudofunctor w :
+    (CategoryTheory.Pseudofunctor.commSqTwoSquare (smallEtaleSheafPullbackSystemGeneral B).pseudofunctor w :
         _ ⟶ _) =
       (smallEtaleMorphism_comp_inverseImageIso B X' Y' Y f' g).hom ≫
         eqToHom (congrArg (fun m : X' ⟶ Y => B.smallInverseImage m (Type (u + 1))) w.symm) ≫
           (smallEtaleMorphism_comp_inverseImageIso B X' X Y i f).inv := by
   have hw : g.op.toLoc ≫ f'.op.toLoc = f.op.toLoc ≫ i.op.toLoc := by
     rw [← Quiver.Hom.comp_toLoc, ← Quiver.Hom.comp_toLoc, ← op_comp, ← op_comp, w]
-  rw [show Pseudofunctor.commSqTwoSquare (smallEtaleSheafPullbackSystemGeneral B).pseudofunctor w =
+  rw [show CategoryTheory.Pseudofunctor.commSqTwoSquare (smallEtaleSheafPullbackSystemGeneral B).pseudofunctor w =
       ((smallEtaleSheafPullbackSystemGeneral B).pseudofunctor.mapComp g.op.toLoc
           f'.op.toLoc).inv.toNatTrans ≫
         ((smallEtaleSheafPullbackSystemGeneral B).pseudofunctor.map₂ (eqToHom
@@ -100,7 +102,7 @@ public theorem commSqTwoSquare_smallEtaleSheafPullbackSystem {X X' Y Y' : B.Sche
         ((smallEtaleSheafPullbackSystemGeneral B).pseudofunctor.mapComp f.op.toLoc
           i.op.toLoc).hom.toNatTrans
       from by
-        simp only [Pseudofunctor.commSqTwoSquare, Pseudofunctor.isoMapOfCommSq,
+        simp only [CategoryTheory.Pseudofunctor.commSqTwoSquare, Pseudofunctor.isoMapOfCommSq,
           Pseudofunctor.mapComp', Iso.trans_hom, Iso.symm_hom, PrelaxFunctor.map₂Iso_hom,
           eqToIso.hom, Cat.Hom.toNatIso, Cat.Hom.toNatTrans_comp]
         rfl,
@@ -118,7 +120,7 @@ public theorem mateEquiv_commSqTwoSquare_smallEtaleSheafPullbackSystem {X X' Y Y
     (i : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y) (w : i ≫ f = f' ≫ g) :
     (mateEquiv (smallEtaleSheafPseudofunctorAdjunctionGeneral B f)
         (smallEtaleSheafPseudofunctorAdjunctionGeneral B f')
-        (Pseudofunctor.commSqTwoSquare (smallEtaleSheafPullbackSystemGeneral B).pseudofunctor
+        (CategoryTheory.Pseudofunctor.commSqTwoSquare (smallEtaleSheafPullbackSystemGeneral B).pseudofunctor
           w)) =
       smallEtaleBaseChangeNatTransUniv.{u, 0} B i f' f g w := by
   rw [smallEtaleBaseChangeNatTransUniv]
@@ -201,7 +203,7 @@ public theorem smallEtaleSheafDescentFunctor_isEquivalence_of_isIso_smallEtaleBa
   have : ((smallEtaleSheafPullbackSystemGeneral B).pseudofunctor.map
       f.op.toLoc).toFunctor.ReflectsIsomorphisms :=
     reflectsIsomorphisms_smallEtaleSetPullbackFunctor B f hf
-  refine Pseudofunctor.isEquivalence_toDescentData_of_isIso_mateEquiv _ f XX ZZ
+  refine CategoryTheory.Pseudofunctor.isEquivalence_toDescentData_of_isIso_mateEquiv _ f XX ZZ
     (smallEtaleSheafPseudofunctorAdjunctionGeneral B f)
     (smallEtaleSheafPseudofunctorAdjunctionGeneral B XX.p)
     (smallEtaleSheafPseudofunctorAdjunctionGeneral B XX.p₂)
@@ -221,18 +223,18 @@ equivalence. This is Stacks 0GF0 with Stacks 0A3U as its single input.
 -/
 public theorem smallEtaleSheafDescentFunctor_isEquivalence_of_surjective_proper_of_properBaseChange
     {X Y : B.Scheme} (f : X ⟶ Y)
-    [Surjective (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
-    (h0A3U : ∀ {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
-      (sq : IsPullback g' f' f g), IsProper f →
+    [AlgebraicGeometry.Surjective (B.inclusion.map f)] [AlgebraicGeometry.IsProper (B.inclusion.map f)]
+    (h0A3U : ∀ {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
+      (sq : IsPullback g' f' f g), AlgebraicGeometry.IsProper f →
         IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f' f g sq.w)) :
     (smallEtaleSheafDescentFunctorGeneral B f).IsEquivalence := by
   have := preservesPullbacks_bigEtaleSiteInclusion B
-  let XX := ChosenPullback.ofHasPullback f f
-  let ZZ := ChosenPullback.ofHasPullback XX.p f
-  have h₁ : IsProper (B.inclusion.map XX.p₁) :=
-    MorphismProperty.of_isPullback (P := @IsProper)
+  let XX := CategoryTheory.Limits.ChosenPullback.ofHasPullback f f
+  let ZZ := CategoryTheory.Limits.ChosenPullback.ofHasPullback XX.p f
+  have h₁ : AlgebraicGeometry.IsProper (B.inclusion.map XX.p₁) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsProper)
       (B.inclusion.map_isPullback XX.isPullback.flip) ‹_›
-  have hp : IsProper (B.inclusion.map XX.p) := by
+  have hp : AlgebraicGeometry.IsProper (B.inclusion.map XX.p) := by
     rw [← XX.hp₁, B.inclusion.map_comp]
     infer_instance
   refine smallEtaleSheafDescentFunctor_isEquivalence_of_isIso_smallEtaleBaseChangeNatTrans B f
@@ -249,3 +251,4 @@ public theorem smallEtaleSheafDescentFunctor_isEquivalence_of_surjective_proper_
 end AlgebraicGeometry
 
 end
+end Stacks

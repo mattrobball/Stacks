@@ -50,19 +50,21 @@ preservation of finite limits of that direct image are passed explicitly for the
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {T U : BigFppfOver B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {T U : BigFppfOver B S hS}
   (g : T ⟶ U)
 
 /-- **The higher direct images of the structure sheaf along a morphism of schemes, read on the
@@ -72,20 +74,20 @@ quasi-compact and quasi-separated, `Rⁿ g_*𝒪_{yoneda.obj T}`, for the direct
 along `yoneda.obj T ⟶ yoneda.obj U`, is the module `(Rⁿ r_*𝒪_T)ᵃ` on the small étale site of the
 scheme underlying `U`, read on the small étale site of `yoneda.obj U` (Stacks 071N). -/
 def rightDerivedModulePushforwardSchemeSpaceMapStructureSheafModuleIso
-    [QuasiCompact ((BigFppfOver.toScheme B S hS).map g)]
-    [QuasiSeparated ((BigFppfOver.toScheme B S hS).map g)] (n : ℕ) :
+    [AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map g)]
+    [AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B S hS).map g)] (n : ℕ) :
     haveI := hasInjectiveResolutions_modules B S hS (schemeSpace T).obj (schemeSpace T).property
     ((modulePushforward B S hS (schemeSpaceMap g)).rightDerived n).obj
         (structureSheafModule B S hS (schemeSpace T)) ≅
       representedSmallEtaleModule B S hS U
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj
-          (((Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map g)).rightDerived n).obj
+          (((AlgebraicGeometry.Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map g)).rightDerived n).obj
             (SheafOfModules.unit ((BigFppfOver.toScheme B S hS).obj T).ringCatSheaf))) :=
-  haveI : QuasiCompact (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) :=
-    ‹QuasiCompact ((BigFppfOver.toScheme B S hS).map g)›
-  haveI : QuasiSeparated (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) :=
-    ‹QuasiSeparated ((BigFppfOver.toScheme B S hS).map g)›
+  haveI : AlgebraicGeometry.QuasiCompact (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) :=
+    ‹AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map g)›
+  haveI : AlgebraicGeometry.QuasiSeparated (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) :=
+    ‹AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B S hS).map g)›
   haveI : EnoughInjectives (SheafOfModules.{u} (representedStructureRingSheaf B S hS T)) :=
     enoughInjectives_modules B S hS _ _
   haveI : EnoughInjectives (SheafOfModules.{u} (representedSchemeStructureSheaf B S hS T)) :=
@@ -101,7 +103,7 @@ def rightDerivedModulePushforwardSchemeSpaceMapStructureSheafModuleIso
   have hpfl : PreservesFiniteLimits (modulePushforward B S hS (schemeSpaceMap g)) :=
     have := (modulePullbackAdjunction B S hS (schemeSpaceMap g)).rightAdjoint_preservesLimits
     inferInstance
-  (@Functor.rightDerivedObjIsoOfEquivalence _ _ _ _ _ _ _ _ _ _ _ _ _ _
+  (@CategoryTheory.Functor.rightDerivedObjIsoOfEquivalence _ _ _ _ _ _ _ _ _ _ _ _ _ _
     (representedSmallEtaleModuleEquivalence B S hS T)
     (representedSmallEtaleModuleEquivalence B S hS U)
     (SheafOfModules.pushforward.{u} (representedSchemeStructureMapRing B S hS g))
@@ -116,3 +118,5 @@ def rightDerivedModulePushforwardSchemeSpaceMapStructureSheafModuleIso
       (SheafOfModules.unit ((BigFppfOver.toScheme B S hS).obj T).ringCatSheaf) n)
 
 end AlgebraicGeometry.Space
+end
+end Stacks

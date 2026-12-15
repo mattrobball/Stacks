@@ -38,7 +38,7 @@ open Stacks.BaseAdicFiltration Stacks.Algebraization
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.AlgebraicGeometry.FreenessOverDVR
 
@@ -129,9 +129,9 @@ theorem exists_pow_smul_cohomology_adicSub_free_eq_zero [IsNoetherianRing A] [Is
     ∃ e : ℕ, ∀ (r : ℕ) (c : cohomologyOver A f 1
         (adicSub f π k (Scheme.Modules.free X (ULift.{u} (Fin r))))) (i : ℕ),
       π ^ i • c = 0 → π ^ e • c = 0 := by
-  have : (unitX : X.Modules).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (unitX : X.Modules)) :=
     Stacks.AlgebraicGeometry.CoherentKernel.structureSheaf_isCoherent X
-  have : (adicSub f π k unitX).IsCoherent := isCoherent_adicFiltration A f π (unitX : X.Modules) k
+  have : (Root.SheafOfModules.IsCoherent (adicSub f π k unitX)) := isCoherent_adicFiltration A f π (unitX : X.Modules) k
   have := moduleFinite_cohomologyOver A f (adicSub f π k unitX) 1
   obtain ⟨e, he⟩ := exists_forall_pow_smul_torsionBy_eq_bot (A := A)
     (H := cohomologyOver A f 1 (adicSub f π k unitX)) π

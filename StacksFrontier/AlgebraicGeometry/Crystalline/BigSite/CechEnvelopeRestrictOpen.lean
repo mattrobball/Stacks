@@ -44,6 +44,7 @@ so `B'` is a smooth lift of `V`.  The étale map `B → B'` carries étale coord
 * [Stacks Project, Tag 07N5](https://stacks.math.columbia.edu/tag/07N5)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -56,8 +57,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -269,3 +270,5 @@ theorem exists_smoothLift_etaleCoordinates_inter_of_forall [S.X.IsSeparated] {n 
   exact (exists_smoothLift_etaleCoordinates_inter U 0 L ht).imp fun _ h' ↦ ⟨d, h'⟩
 
 end Crystalline.GlobalCrystallineSituation.CechEnvelope
+end
+end Stacks

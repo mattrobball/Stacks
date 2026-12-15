@@ -34,15 +34,17 @@ is the image of a point of `W'` lying over `x` and over `z'`.
 * [Stacks Project, Tag 03H4](https://stacks.math.columbia.edu/tag/03H4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The base change of a cartesian square `D` of algebraic spaces along a morphism
 `t : Z' ⟶ D.Z` into its lower-left corner, given a cartesian square `IsPullback r q' D.q t`
@@ -95,3 +97,4 @@ theorem surjOn_fibrePoints_baseChange (D : PointsFibresDiagram B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

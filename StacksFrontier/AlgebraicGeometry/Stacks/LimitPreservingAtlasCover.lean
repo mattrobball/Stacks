@@ -53,22 +53,24 @@ surjective, so it generates a covering sieve.
 * [Stacks Project, Tag 0CMX](https://stacks.math.columbia.edu/tag/0CMX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- **An object over a cofiltered limit of affine schemes lifts to an atlas after base change
 along a single fppf covering defined at a finite stage.** See the module documentation. -/
-theorem exists_singleCover_lift (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒲 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (a : 𝒲 ⟶ 𝒳)
+theorem exists_singleCover_lift (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {𝒲 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (a : 𝒲 ⟶ 𝒳)
     (H : ∀ (U : BigFppfOver B S hS) (y : 𝒳.val.p.Fiber U),
-      ∃ (T : B.Schemes) (m : T ⟶ U.left), Flat (B.inclusion.map m) ∧
-        LocallyOfFinitePresentation (B.inclusion.map m) ∧ Surjective (B.inclusion.map m) ∧
-        ∃ (z : 𝒲.val.obj) (φ : (CatFiberedInGroupoids.homFunctor a).obj z ⟶ y.val),
+      ∃ (T : B.Schemes) (m : T ⟶ U.left), AlgebraicGeometry.Flat (B.inclusion.map m) ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map m) ∧ AlgebraicGeometry.Surjective (B.inclusion.map m) ∧
+        ∃ (z : 𝒲.val.obj) (φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor a).obj z ⟶ y.val),
           𝒳.val.p.IsHomLift
             (Over.homMk m rfl : (Over.mk (m ≫ U.hom) : BigFppfOver B S hS) ⟶ U) φ)
     {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ BigAffineFppf B S hS) (c : Cone D)
@@ -79,7 +81,7 @@ theorem exists_singleCover_lift (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.C
       (∀ (Z : BigFppfOver B S hS) (g : Z ⟶ (BigAffineFppf.inclusion B S hS).obj (D.obj i₀)),
         Sieve.ofArrows (fun _ : Unit => pullback w g) (fun _ => pullback.snd w g) ∈
           BigFppfOver.topology B S hS Z) ∧
-      ∃ (z : 𝒲.val.obj) (φ : (CatFiberedInGroupoids.homFunctor a).obj z ⟶ x.val),
+      ∃ (z : 𝒲.val.obj) (φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor a).obj z ⟶ x.val),
         𝒳.val.p.IsHomLift
           (pullback.snd w ((BigAffineFppf.inclusion B S hS).map (c.π.app i₀))) φ := by
   classical
@@ -87,7 +89,7 @@ theorem exists_singleCover_lift (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.C
   let toSch := BigFppfOver.toScheme B S hS
   let affSch := BigAffineFppf.toScheme B S hS
   let T := inc.obj c.pt
-  have hTaff : IsAffine (B.inclusion.obj T.left) := c.pt.property
+  have hTaff : AlgebraicGeometry.IsAffine (B.inclusion.obj T.left) := c.pt.property
   -- The lift over `T`.
   obtain ⟨T', m, hflat, hlfp, hsurj, z, φ, hφ⟩ := H T x
   -- A finite standard fppf refinement of `{m}`.
@@ -95,7 +97,7 @@ theorem exists_singleCover_lift (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.C
       B.topology T.left := by
     refine Precoverage.generate_mem_toGrothendieck ?_
     rw [bigFppfPrecoverage_eq_comap B, Precoverage.mem_comap_iff, Presieve.map_ofArrows]
-    exact (Scheme.ofArrows_mem_precoverage_iff _).mpr
+    exact (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).mpr
       ⟨fun y => ⟨PUnit.unit, hsurj.surj y⟩, fun _ => ⟨hflat, hlfp⟩⟩
   obtain ⟨Q, -, hQstd, hQR⟩ := exists_standardFppf_refinement B hR
   have hfac : ∀ k : Q.I₀, ∃ g : Q.X k ⟶ T', g ≫ m = Q.f k := by
@@ -105,20 +107,20 @@ theorem exists_singleCover_lift (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.C
     exact ⟨h, hhg⟩
   choose g hg using hfac
   have : Finite Q.I₀ := hQstd.finite_index
-  let Xs : Q.I₀ → Scheme.{u} := fun k => B.inclusion.obj (Q.X k)
+  let Xs : Q.I₀ → AlgebraicGeometry.Scheme.{u} := fun k => B.inclusion.obj (Q.X k)
   let fs : ∀ k, Xs k ⟶ B.inclusion.obj T.left := fun k => B.inclusion.map (Q.f k)
   have hstd : IsStandardCovering .fppf Xs fs :=
     { finite_index := hQstd.finite_index
       affine_source := hQstd.affine_source
       jointly_surjective := hQstd.jointly_surjective
       standard := fun k => ⟨hQstd.flat k, hQstd.finite_presentation k⟩ }
-  let Ws : Scheme.{u} := ∐ Xs
+  let Ws : AlgebraicGeometry.Scheme.{u} := ∐ Xs
   let fW : Ws ⟶ B.inclusion.obj T.left := Sigma.desc fs
-  have hWaff : IsAffine Ws := hstd.isAffine_sigmaObj .fppf Xs fs
-  have hfW := (Scheme.singleton_mem_precoverage_iff (coveringMorphismProperty .fppf) fW).mp
+  have hWaff : AlgebraicGeometry.IsAffine Ws := hstd.isAffine_sigmaObj .fppf Xs fs
+  have hfW := (AlgebraicGeometry.Scheme.singleton_mem_precoverage_iff (coveringMorphismProperty .fppf) fW).mp
     (hstd.singleton_sigmaDesc_mem_precoverage .fppf (by decide) Xs fs)
-  have hfWflat : Flat fW := hfW.2.1
-  have hfWlfp : LocallyOfFinitePresentation fW := hfW.2.2
+  have hfWflat : AlgebraicGeometry.Flat fW := hfW.2.1
+  have hfWlfp : AlgebraicGeometry.LocallyOfFinitePresentation fW := hfW.2.2
   have hfWfp : FinitePresentation fW := FinitePresentation.mk hfWlfp inferInstance inferInstance
   -- The factorisation of the disjoint union through the lift.
   let G : Ws ⟶ B.inclusion.obj T' := Sigma.desc fun k => B.inclusion.map (g k)
@@ -126,11 +128,11 @@ theorem exists_singleCover_lift (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.C
     refine Sigma.hom_ext _ _ fun k => ?_
     rw [Sigma.ι_comp_desc_assoc, ← B.inclusion.map_comp, hg k, Sigma.ι_comp_desc]
   -- Descend the single morphism to a stage over `i`.
-  let D' : Over i ⥤ Scheme.{u} := Over.forget i ⋙ D ⋙ affSch
+  let D' : Over i ⥤ AlgebraicGeometry.Scheme.{u} := Over.forget i ⋙ D ⋙ affSch
   let c' : Cone D' := (affSch.mapCone c).whisker (Over.forget i)
   have hc' : IsLimit c' := (Functor.Initial.isLimitWhiskerEquiv (Over.forget i) _).symm hc
-  have : ∀ j, IsAffine (D'.obj j) := fun j => (D.obj j.left).property
-  have : IsAffine c'.pt := c.pt.property
+  have : ∀ j, AlgebraicGeometry.IsAffine (D'.obj j) := fun j => (D.obj j.left).property
+  have : AlgebraicGeometry.IsAffine c'.pt := c.pt.property
   have hstd₁ : IsStandardCovering .fppf (fun _ : Unit => Ws) (fun _ => fW) :=
     { finite_index := inferInstance
       affine_source := fun _ => hWaff
@@ -141,10 +143,10 @@ theorem exists_singleCover_lift (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.C
       hstd₁
   obtain ⟨e⟩ := he ()
   let i₀ := j₀.left
-  have hf₀flat : Flat (f₀ ()) := (hf₀.standard ()).1
+  have hf₀flat : AlgebraicGeometry.Flat (f₀ ()) := (hf₀.standard ()).1
   have hf₀fp : FinitePresentation (f₀ ()) := (hf₀.standard ()).2
-  have : LocallyOfFinitePresentation (f₀ ()) := hf₀fp.locallyOfFinitePresentation
-  have : QuasiCompact (f₀ ()) := hf₀fp.quasiCompact
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (f₀ ()) := hf₀fp.locallyOfFinitePresentation
+  have : AlgebraicGeometry.QuasiCompact (f₀ ()) := hf₀fp.quasiCompact
   -- The descended scheme belongs to the site.
   have hU₀ : B.Contains (U₀ ()) :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (f₀ ())
@@ -156,16 +158,16 @@ theorem exists_singleCover_lift (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.C
   have hWaff₀ : IsAffineOver B S hS W₀ := hf₀.affine_source ()
   -- Base changes of `w` are flat, locally finitely presented and surjective.
   have hbc : ∀ {Z : BigFppfOver B S hS} (g : Z ⟶ inc.obj (D.obj i₀)),
-      Flat (toSch.map (pullback.snd w g)) ∧
-        LocallyOfFinitePresentation (toSch.map (pullback.snd w g)) ∧
-        Surjective (toSch.map (pullback.snd w g)) := by
+      AlgebraicGeometry.Flat (toSch.map (pullback.snd w g)) ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation (toSch.map (pullback.snd w g)) ∧
+        AlgebraicGeometry.Surjective (toSch.map (pullback.snd w g)) := by
     intro Z g
     have hpb : IsPullback (toSch.map (pullback.fst w g)) (toSch.map (pullback.snd w g))
         (toSch.map w) (toSch.map g) :=
       toSch.map_isPullback (IsPullback.of_hasPullback w g)
-    have hw₁ : Flat (toSch.map w) := hf₀flat
-    have hw₂ : LocallyOfFinitePresentation (toSch.map w) := hf₀fp.locallyOfFinitePresentation
-    have hw₃ : Surjective (toSch.map w) := ⟨fun y => by
+    have hw₁ : AlgebraicGeometry.Flat (toSch.map w) := hf₀flat
+    have hw₂ : AlgebraicGeometry.LocallyOfFinitePresentation (toSch.map w) := hf₀fp.locallyOfFinitePresentation
+    have hw₃ : AlgebraicGeometry.Surjective (toSch.map w) := ⟨fun y => by
       have hy : y ∈ ⋃ u, Set.range (f₀ u) := hf₀.jointly_surjective ▸ Set.mem_univ y
       obtain ⟨⟨⟩, hu⟩ := Set.mem_iUnion.mp hy
       exact hu⟩
@@ -208,21 +210,22 @@ theorem exists_singleCover_lift (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.C
       Over.OverMorphism.ext hkl
     let : 𝒲.val.p.IsFibered := 𝒲.property.isFibered
     have hz : 𝒲.val.p.obj z = (Over.mk (m ≫ T.hom) : BigFppfOver B S hS) := by
-      have h1 := Functor.congr_obj (CatFiberedInGroupoids.homFunctor_comp_p a) z
+      have h1 := Functor.congr_obj (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p a) z
       exact h1.symm.trans (IsHomLift.domain_eq 𝒳.val.p
         (Over.homMk m rfl : (Over.mk (m ≫ T.hom) : BigFppfOver B S hS) ⟶ T) φ)
     let ψ := Functor.IsPreFibered.pullbackMap hz k
     have hψ : 𝒲.val.p.IsHomLift k ψ := inferInstance
-    have hψ' : 𝒳.val.p.IsHomLift k ((CatFiberedInGroupoids.homFunctor a).map ψ) :=
-      Functor.isHomLift_map_of_comp_eq (CatFiberedInGroupoids.homFunctor_comp_p a) k ψ
+    have hψ' : 𝒳.val.p.IsHomLift k ((CategoryTheory.CatFiberedInGroupoids.homFunctor a).map ψ) :=
+      CategoryTheory.Functor.isHomLift_map_of_comp_eq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p a) k ψ
     refine ⟨Functor.IsPreFibered.pullbackObj hz k,
-      (CatFiberedInGroupoids.homFunctor a).map ψ ≫ φ, ?_⟩
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor a).map ψ ≫ φ, ?_⟩
     have hfin : 𝒳.val.p.IsHomLift
         (k ≫ (Over.homMk m rfl : (Over.mk (m ≫ T.hom) : BigFppfOver B S hS) ⟶ T))
-        ((CatFiberedInGroupoids.homFunctor a).map ψ ≫ φ) := inferInstance
+        ((CategoryTheory.CatFiberedInGroupoids.homFunctor a).map ψ ≫ φ) := inferInstance
     rw [hk] at hfin
     exact hfin
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

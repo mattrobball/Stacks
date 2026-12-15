@@ -41,9 +41,10 @@ already lie in the image of `𝒳` after passing to a later stage. That proviso 
 * [Stacks Project, Tag 02XK](https://stacks.math.columbia.edu/tag/02XK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w uC vC uX vX uY vY vI wI
 
@@ -74,7 +75,7 @@ private lemma isHomLift_pull (m : StacksRepresentableCFG.MorphismOver p q)
 /-- Two lifts of the same base morphism, one along `p` and one along `q`, differ by a vertical
 isomorphism. -/
 private lemma exists_isIso_comp_map_eq (m : StacksRepresentableCFG.MorphismOver p q)
-    (hq : q.IsFiberedInGroupoids) {R T : 𝒞} (f : R ⟶ T) {xk xi : X} (dx : xk ⟶ xi)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) {R T : 𝒞} (f : R ⟶ T) {xk xi : X} (dx : xk ⟶ xi)
     (hdx : p.IsHomLift f dx) {zk : Y} (dz : zk ⟶ m.functor.obj xi) (hdz : q.IsHomLift f dz) :
     ∃ θ : zk ⟶ m.functor.obj xk, IsIso θ ∧ q.IsHomLift (𝟙 R) θ ∧ θ ≫ m.functor.map dx = dz := by
   have := hdz
@@ -98,7 +99,7 @@ def DescentImage (m : StacksRepresentableCFG.MorphismOver p q) : Prop :=
 /-- **Descent of objects pulls back along a fully faithful 1-morphism over the base whose image
 is recognised at a finite stage.** -/
 lemma descentObj_of_morphismOver (m : StacksRepresentableCFG.MorphismOver p q)
-    (hq : q.IsFiberedInGroupoids) (hfull : m.functor.Full)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hfull : m.functor.Full)
     (himg : DescentImage D c m) (h : DescentObj q D c) : DescentObj p D c := by
   intro x
   obtain ⟨i, zi, ε, hε⟩ := h (fiberOfMorphismOver m x)
@@ -116,7 +117,7 @@ lemma descentObj_of_morphismOver (m : StacksRepresentableCFG.MorphismOver p q)
 /-- **Descent of equalities of vertical morphisms pulls back along a faithful 1-morphism over the
 base.** No condition on the image is needed. -/
 lemma descentEq_of_morphismOver (m : StacksRepresentableCFG.MorphismOver p q)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (hfaith : m.functor.Faithful) (h : DescentEq q D c) : DescentEq p D c := by
   intro i xi yi x δ hδ ψ ψ' hψ hψ' hδψ
   obtain ⟨k, s, zk, dz, hdz, hres⟩ :=
@@ -139,7 +140,7 @@ lemma descentEq_of_morphismOver (m : StacksRepresentableCFG.MorphismOver p q)
 /-- **Descent of vertical morphisms pulls back along a fully faithful 1-morphism over the
 base.** No condition on the image is needed. -/
 lemma descentHom_of_morphismOver (m : StacksRepresentableCFG.MorphismOver p q)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (hfull : m.functor.Full) (hfaith : m.functor.Faithful)
     (h : DescentHom q D c) : DescentHom p D c := by
   intro i xi yi x y δ ε hδ hε φ hφ
@@ -181,7 +182,7 @@ lemma descentHom_of_morphismOver (m : StacksRepresentableCFG.MorphismOver p q)
 the target.** Both sides are read at the same cofiltered cone of the base. -/
 lemma isEquivalence_colimitComparison_of_morphismOver [IsCofiltered I]
     (m : StacksRepresentableCFG.MorphismOver p q) [p.IsFibered] [q.IsFibered]
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (hfull : m.functor.Full) (hfaith : m.functor.Faithful)
     (himg : DescentImage D c m)
     (h : (colimitComparison q D c).IsEquivalence) :
@@ -201,10 +202,11 @@ end StrictlyFull
 end Deformation.Artin
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, vX, u + 1, uX} (BigFppfOver B S hS))
-  (𝒴 : CatFiberedInGroupoids.{u, vY, u + 1, uY} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, vX, u + 1, uX} (BigFppfOver B S hS))
+  (𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, vY, u + 1, uY} (BigFppfOver B S hS))
 
 /-- **Limit preservation passes to a strictly full subcategory whose image is recognised at a
 finite stage.** Let `m : 𝒳 ⟶ 𝒴` be a fully faithful 1-morphism of categories fibred in groupoids
@@ -222,8 +224,8 @@ theorem isLimitPreserving_of_morphismOver
         ((BigAffineFppf.inclusion B S hS).mapCone cc) m)
     (h𝒴 : Deformation.Artin.IsLimitPreserving.{u, v, w, uY, vY} B S hS 𝒴) :
     Deformation.Artin.IsLimitPreserving.{u, v, w, uX, vX} B S hS 𝒳 := by
-  have hp : 𝒳.val.p.IsFiberedInGroupoids := 𝒳.property
-  have hq : 𝒴.val.p.IsFiberedInGroupoids := 𝒴.property
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.val.p) := 𝒳.property
+  have hq : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.val.p) := 𝒴.property
   have : 𝒳.val.p.IsFibered := hp.isFibered
   have : 𝒴.val.p.IsFibered := hq.isFibered
   intro J _ _ D cc hc
@@ -235,3 +237,4 @@ theorem isLimitPreserving_of_morphismOver
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

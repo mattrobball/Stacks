@@ -165,10 +165,10 @@ public theorem isZero_Hgroup_chart_twist_of_poly {V : S.Opens} (hV : IsAffineOpe
     (b : Module.Basis (Fin (n + 1)) Γ(S, V) Γ(E, V)) (d : ℤ) (q : ℕ)
     (h : IsZero (Hgroup (AlgebraicGeometry.Proj
         (Stacks.ProjectiveCohomology.polyGrading Γ(S, V) n)).ringCatSheaf ⊤ q
-      (twistingSheaf (Stacks.ProjectiveCohomology.polyGrading Γ(S, V) n) d))) :
+      (ProjectiveSpectrum.Proj.twistingSheaf (Stacks.ProjectiveCohomology.polyGrading Γ(S, V) n) d))) :
     IsZero (Hgroup (AlgebraicGeometry.Proj
         ((Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).grading V)).ringCatSheaf ⊤ q
-      (twistingSheaf ((Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).grading V) d)) :=
+      (ProjectiveSpectrum.Proj.twistingSheaf ((Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).grading V) d)) :=
   (isZero_Hgroup_twistingSheaf_iff_of_inverse (ofPolyGrading E hqc hV b)
       (toPolyGrading E hqc hV b) (ofPolyGrading_toPolyGrading E hqc hV b)
       (toPolyGrading_ofPolyGrading E hqc hV b) d q).mpr h
@@ -180,7 +180,7 @@ public theorem isZero_Hgroup_preimage_twist_of_poly
     (e : E.restrict V.ι ≅ SheafOfModules.free.{u} (ULift.{u} (Fin (n + 1)))) (d : ℤ) (q : ℕ)
     (h : ∀ R : CommRingCat.{u}, IsZero (Hgroup (AlgebraicGeometry.Proj
         (Stacks.ProjectiveCohomology.polyGrading R n)).ringCatSheaf ⊤ q
-      (twistingSheaf (Stacks.ProjectiveCohomology.polyGrading R n) d))) :
+      (ProjectiveSpectrum.Proj.twistingSheaf (Stacks.ProjectiveCohomology.polyGrading R n) d))) :
     IsZero (Hgroup
       (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).scheme.ringCatSheaf
       ((relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase ⁻¹ᵁ V) q
@@ -201,10 +201,10 @@ public theorem isZero_rightDerivedPlus_pushforward_twist_of_poly (n : ℕ)
     (D : TwistData (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)) (d : ℤ) (q : ℕ)
     (h : ∀ R : CommRingCat.{u}, IsZero (Hgroup (AlgebraicGeometry.Proj
         (Stacks.ProjectiveCohomology.polyGrading R n)).ringCatSheaf ⊤ q
-      (twistingSheaf (Stacks.ProjectiveCohomology.polyGrading R n) d))) :
-    IsZero (((Scheme.Modules.pushforward
-        (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase).rightDerivedPlus
-      (q : ℤ)).obj (D.algebra.piece d)) :=
+      (ProjectiveSpectrum.Proj.twistingSheaf (Stacks.ProjectiveCohomology.polyGrading R n) d))) :
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward
+        (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase)
+      (q : ℤ))).obj (D.algebra.piece d)) :=
   Stacks.AffineHigherDirectImage.isZero_rightDerivedPlus_pushforward_of_isZero_hgroup_preimage
     _ _ q (ProjectiveBundleVanishing.isBasis_trivializing E hfree) fun _ hV =>
       isZero_Hgroup_preimage_twist_of_poly E hqc D hV.1 hV.2.some d q h
@@ -216,8 +216,8 @@ public theorem isZero_rightDerivedPlus_pushforward_twist_of_ne (n : ℕ)
     (hfree : Scheme.Modules.IsFiniteLocallyFreeOfRank E (n + 1))
     (D : TwistData (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)) (d : ℤ) (q : ℤ)
     (hq0 : q ≠ 0) (hqn : q ≠ n) :
-    IsZero (((Scheme.Modules.pushforward
-        (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase).rightDerivedPlus
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward
+        (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase))
       q).obj (D.algebra.piece d)) := by
   rcases lt_or_ge q 0 with hq | hq
   · exact Stacks.RightDerivedPlus.isZero_rightDerivedPlus_obj _ q hq _

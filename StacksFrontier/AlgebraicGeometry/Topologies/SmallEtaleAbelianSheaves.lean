@@ -25,25 +25,28 @@ Let `S : Scheme.{u}`. The small étale site `AlgebraicGeometry.Scheme.Etale` has
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Abelian sheaves on the small étale site of `S : Scheme.{u}`, with coefficients at the
 morphism universe `u` of the site, have enough injectives. -/
-public instance enoughInjectives_sheaf_smallEtaleTopology (S : Scheme.{u}) :
-    EnoughInjectives (Sheaf (Scheme.smallEtaleTopology S) AddCommGrpCat.{u}) := by
+public instance enoughInjectives_sheaf_smallEtaleTopology (S : AlgebraicGeometry.Scheme.{u}) :
+    EnoughInjectives (Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology S) AddCommGrpCat.{u}) := by
   have : IsGrothendieckAbelian.{u}
-      (Sheaf (Scheme.smallEtaleTopology S) AddCommGrpCat.{u}) := inferInstance
+      (Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology S) AddCommGrpCat.{u}) := inferInstance
   infer_instance
 
 /-- The `Ext` groups of abelian sheaves on the small étale site of `S : Scheme.{u}`, with
 coefficients at the morphism universe `u` of the site, live in the universe `u + 1` of the
 objects of the site. -/
-public instance hasExt_sheaf_smallEtaleTopology (S : Scheme.{u}) :
-    HasExt.{u + 1} (Sheaf (Scheme.smallEtaleTopology S) AddCommGrpCat.{u}) :=
+public instance hasExt_sheaf_smallEtaleTopology (S : AlgebraicGeometry.Scheme.{u}) :
+    HasExt.{u + 1} (Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology S) AddCommGrpCat.{u}) :=
   HasExt.standard _
 
 end AlgebraicGeometry
+end Stacks

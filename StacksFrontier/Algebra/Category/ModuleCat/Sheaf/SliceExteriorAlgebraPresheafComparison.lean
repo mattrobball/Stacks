@@ -62,29 +62,29 @@ variable {C : Type u} [Category.{v} C] (U : C) {O : Cᵒᵖ ⥤ CommRingCat.{w}}
 abbrev sliceExtPowFamily : ℤ → PresheafOfModules.{w} ((Over.forget U).op ⋙ O ⋙
     forget₂ CommRingCat.{w} RingCat.{w}) :=
   Stacks.GradedAlgebra.extendFamily
-    (fun k => extPow (O := (Over.forget U).op ⋙ O) k ((sliceRestrict U (O := O)).obj F))
+    (fun k => PresheafOfModules.extPow (O := (Over.forget U).op ⋙ O) k ((PresheafOfModules.sliceRestrict U (O := O)).obj F))
 
 /-- The comparison from the sectionwise exterior powers of the restriction of `F` to the
 restriction of the sectionwise exterior powers of `F`, in every integer degree. In a
 nonnegative degree it is `PresheafOfModules.extPowOverIso`, the identity on sections; in a
 negative degree both sides are the zero presheaf and it is the zero morphism. -/
 def extendExtPowOver : (n : ℤ) → sliceExtPowFamily U F n ⟶
-    (sliceRestrict U (O := O)).obj
-      (Stacks.GradedAlgebra.extendFamily (fun k => extPow k F) n)
-  | Int.ofNat k => (extPowOverIso U k F).inv
+    (PresheafOfModules.sliceRestrict U (O := O)).obj
+      (Stacks.GradedAlgebra.extendFamily (fun k => PresheafOfModules.extPow k F) n)
+  | Int.ofNat k => (PresheafOfModules.extPowOverIso U k F).inv
   | Int.negSucc _ => 0
 
 /-- In a nonnegative degree the comparison is `PresheafOfModules.extPowOverIso`. -/
 theorem extendExtPowOver_natCast (k : ℕ) :
-    extendExtPowOver U F (k : ℤ) = (extPowOverIso U k F).inv := rfl
+    extendExtPowOver U F (k : ℤ) = (PresheafOfModules.extPowOverIso U k F).inv := rfl
 
 /-- The comparison `extendExtPowOver`, in every integer degree, as an isomorphism. In a
 nonnegative degree it is `PresheafOfModules.extPowOverIso`; in a negative degree both sides are the
 zero presheaf and it is the zero morphism. -/
 def extendExtPowOverIso : (n : ℤ) → (sliceExtPowFamily U F n ≅
-    (sliceRestrict U (O := O)).obj
-      (Stacks.GradedAlgebra.extendFamily (fun k => extPow k F) n))
-  | Int.ofNat k => (extPowOverIso U k F).symm
+    (PresheafOfModules.sliceRestrict U (O := O)).obj
+      (Stacks.GradedAlgebra.extendFamily (fun k => PresheafOfModules.extPow k F) n))
+  | Int.ofNat k => (PresheafOfModules.extPowOverIso U k F).symm
   | Int.negSucc _ =>
     { hom := 0
       inv := 0
@@ -114,8 +114,8 @@ the sections over an object of the slice site is the value of the original on th
 the underlying object. -/
 def sliceBilinear {M N Q : PresheafOfModules.{w} (O ⋙ forget₂ CommRingCat.{w} RingCat.{w})}
     (b : Stacks.BilinearMap M N Q) :
-    Stacks.BilinearMap ((sliceRestrict U (O := O)).obj M) ((sliceRestrict U (O := O)).obj N)
-      ((sliceRestrict U (O := O)).obj Q) where
+    Stacks.BilinearMap ((PresheafOfModules.sliceRestrict U (O := O)).obj M) ((PresheafOfModules.sliceRestrict U (O := O)).obj N)
+      ((PresheafOfModules.sliceRestrict U (O := O)).obj Q) where
   app V := b.app (op V.unop.left)
   map_smul_left V r x y := b.map_smul_left (op V.unop.left) r x y
   map_smul_right V r x y := b.map_smul_right (op V.unop.left) r x y
@@ -134,7 +134,7 @@ theorem extendExtPowOver_mul (i j : ℤ) (V : (Over U)ᵒᵖ)
     (x : (sliceExtPowFamily U F i).obj V) (y : (sliceExtPowFamily U F j).obj V) :
     PresheafOfModules.Hom.app (extendExtPowOver U F (i + j)) V
         (((PresheafOfModules.extPowGradedAlgebra (O := (Over.forget U).op ⋙ O)
-          ((sliceRestrict U (O := O)).obj F)).extend.mul i j).app V x y) =
+          ((PresheafOfModules.sliceRestrict U (O := O)).obj F)).extend.mul i j).app V x y) =
       (sliceBilinear U ((PresheafOfModules.extPowGradedAlgebra F).extend.mul i j)).app V
         (PresheafOfModules.Hom.app (extendExtPowOver U F i) V x)
         (PresheafOfModules.Hom.app (extendExtPowOver U F j) V y) := by
@@ -145,13 +145,13 @@ theorem extendExtPowOver_mul (i j : ℤ) (V : (Over U)ᵒᵖ)
   rcases lt_or_ge i 0 with hi | hi
   · exact zero_case _ _
       ((PresheafOfModules.extPowGradedAlgebra (O := (Over.forget U).op ⋙ O)
-        ((sliceRestrict U (O := O)).obj F)).extendMul_app_eq_zero_of_neg_left hi j V x y)
+        ((PresheafOfModules.sliceRestrict U (O := O)).obj F)).extendMul_app_eq_zero_of_neg_left hi j V x y)
       ((PresheafOfModules.extPowGradedAlgebra F).extendMul_app_eq_zero_of_neg_left hi j
         (op V.unop.left) _ _)
   rcases lt_or_ge j 0 with hj | hj
   · exact zero_case _ _
       ((PresheafOfModules.extPowGradedAlgebra (O := (Over.forget U).op ⋙ O)
-        ((sliceRestrict U (O := O)).obj F)).extendMul_app_eq_zero_of_neg_right i hj V x y)
+        ((PresheafOfModules.sliceRestrict U (O := O)).obj F)).extendMul_app_eq_zero_of_neg_right i hj V x y)
       ((PresheafOfModules.extPowGradedAlgebra F).extendMul_app_eq_zero_of_neg_right i hj
         (op V.unop.left) _ _)
   obtain ⟨a, rfl⟩ := Int.eq_ofNat_of_zero_le hi
@@ -162,7 +162,7 @@ theorem extendExtPowOver_mul (i j : ℤ) (V : (Over U)ᵒᵖ)
 theorem extendExtPowOver_one (V : (Over U)ᵒᵖ) :
     PresheafOfModules.Hom.app (extendExtPowOver U F 0) V
         ((PresheafOfModules.extPowGradedAlgebra (O := (Over.forget U).op ⋙ O)
-          ((sliceRestrict U (O := O)).obj F)).extend.one.eval V) =
+          ((PresheafOfModules.sliceRestrict U (O := O)).obj F)).extend.one.eval V) =
       (PresheafOfModules.extPowGradedAlgebra F).extend.one.eval (op V.unop.left) := rfl
 
 end Comparison

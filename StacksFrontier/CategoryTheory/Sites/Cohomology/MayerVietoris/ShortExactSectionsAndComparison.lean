@@ -148,7 +148,7 @@ end Abstract
 
 section Chain
 
-open CochainComplex HomComplex
+open _root_.CochainComplex HomComplex
 
 variable {A : Type u₁} [Category.{v₁} A] [Abelian A]
   (T : ShortComplex (CochainComplex A ℤ))
@@ -177,7 +177,7 @@ def shortComplexLift : T.X₁ ⟶ mappingCocone T.g :=
 /-- The map `C(S.g)[-1] ⟶ C(𝟙)[-1]` induced by `toIdentityArrow`. Degreewise it is `S.g` on
 the first summand and the identity on the second, so its kernel is that of `S.g`. -/
 def shortComplexQuotient : mappingCocone T.g ⟶ mappingCocone (𝟙 T.X₃) :=
-  mappingCocone.mapArrow T.g (𝟙 T.X₃) upRelExists (toIdentityArrow T)
+  Stacks.CochainComplex.mappingCocone.mapArrow T.g (𝟙 T.X₃) upRelExists (toIdentityArrow T)
 
 /-- Degreewise, `shortComplexQuotient` acts as `S.g` on the first summand of the mapping
 cocone. -/
@@ -185,7 +185,7 @@ lemma shortComplexQuotient_fst (p : ℤ) :
     (shortComplexQuotient T).f p ≫ (mappingCocone.fst (𝟙 T.X₃)).f p =
       (mappingCocone.fst T.g).f p ≫ T.g.f p := by
   simpa [shortComplexQuotient] using congrArg (fun z : mappingCocone T.g ⟶ T.X₃ => z.f p)
-    (mappingCocone.mapArrow_fst T.g (𝟙 T.X₃) upRelExists (toIdentityArrow T))
+    (Stacks.CochainComplex.mappingCocone.mapArrow_fst T.g (𝟙 T.X₃) upRelExists (toIdentityArrow T))
 
 /-- Degreewise, `shortComplexQuotient` acts as the identity on the second summand of the
 mapping cocone. -/
@@ -193,7 +193,7 @@ lemma shortComplexQuotient_snd (p : ℤ) :
     (shortComplexQuotient T).f p ≫ (mappingCocone.snd (𝟙 T.X₃)).v p (p + -1) (by lia) =
       (mappingCocone.snd T.g).v p (p + -1) (by lia) := by
   simpa [shortComplexQuotient] using
-    mappingCocone.mapArrow_snd_v T.g (𝟙 T.X₃) upRelExists (toIdentityArrow T) p
+    Stacks.CochainComplex.mappingCocone.mapArrow_snd_v T.g (𝟙 T.X₃) upRelExists (toIdentityArrow T) p
 
 /-- The first component of `shortComplexLift` is `S.f`. -/
 @[simp]

@@ -125,18 +125,18 @@ the depth-one reduction of Tag 0DX3, after which a point `x` of `U` with
 `closure {x} ∩ V(I) ⊆ V(𝔞)` has `depth(F_x) ≥ 1` and is therefore not an associated point of
 `F`. Here `x ⤳ y` with `I ≤ y.1.asIdeal` says exactly that `y` lies in `closure {x} ∩ U ∩ Y`. -/
 theorem mono_comparisonMap_of_associatedPoints_specializes_vanishing [IsNoetherianRing A]
-    [F.IsCoherent]
+    [(Root.SheafOfModules.IsCoherent F)]
     (hAss : ∀ x : (complementZeroLocus A a : Scheme),
       x ∈ Stacks.Divisors.associatedPoints F →
       ∃ y : (complementZeroLocus A a : Scheme), x ⤳ y ∧ I ≤ y.val.asIdeal) :
     Mono (comparisonMap A I a F) := by
   have _ : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   refine mono_comparisonMap_of_forall_germ_eq_zero A I a F fun V s hg => ?_
-  refine eq_zero_of_forall_germ_associatedPoints_eq_zero F V.openSet s fun x hx hxass => ?_
+  refine AlgebraicGeometry.eq_zero_of_forall_germ_associatedPoints_eq_zero F V.openSet s fun x hx hxass => ?_
   obtain ⟨y, hxy, hyI⟩ := hAss x hxass
   have hysupp : y ∈ (idealSheafNearVanishing A I a).support :=
     mem_support_baseIdealSheaf I (complementZeroLocus A a).ι hyI
-  exact germ_eq_zero_of_specializes F V.openSet
+  exact AlgebraicGeometry.germ_eq_zero_of_specializes F V.openSet
     (support_idealSheafNearVanishing_le A I a V hysupp) hx hxy s (hg y hysupp)
 
 end Stacks.Algebraization

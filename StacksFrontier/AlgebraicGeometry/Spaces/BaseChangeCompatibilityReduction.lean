@@ -68,16 +68,18 @@ along an arbitrary morphism of algebraic spaces be quasi-coherent; for modules t
 * [Stacks Project, Tag 043C](https://stacks.math.columbia.edu/tag/043C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Geometric base change of an affine algebraic space -/
 
@@ -153,7 +155,7 @@ algebraic spaces. -/
 def quasicoherentAlgebraPullbackFunctor {X Y : AlgebraicSpaces B S hS} (g : Y ⟶ X)
     (hqc : ∀ A : QuasicoherentAlgebra B S hS X,
       AlgebraSheaf.IsQuasicoherent
-        ((_root_.AlgebraicGeometry.Space.algebraPullback B S hS g).obj A.obj)) :
+        ((algebraPullback B S hS g).obj A.obj)) :
     QuasicoherentAlgebra B S hS X ⥤ QuasicoherentAlgebra B S hS Y :=
   ObjectProperty.lift _ (quasicoherentAlgebraInclusion B S hS X ⋙ algebraPullback B S hS g) hqc
 
@@ -166,13 +168,13 @@ canonical comparison.  The other nine are supplied here and in
 def BaseChangeCompatibility.ofBaseChangeIso (E : AffineAlgebraAntiEquivalence B S hS)
     (hqc : ∀ {X Y : AlgebraicSpaces B S hS} (g : Y ⟶ X) (A : QuasicoherentAlgebra B S hS X),
       AlgebraSheaf.IsQuasicoherent
-        ((_root_.AlgebraicGeometry.Space.algebraPullback B S hS g).obj A.obj))
+        ((Space.algebraPullback B S hS g).obj A.obj))
     (baseChangeIso : ∀ {X Y : AlgebraicSpaces B S hS} (g : Y ⟶ X),
       (E.equivalence X).functor ⋙ quasicoherentAlgebraPullbackFunctor B S hS g (hqc g) ≅
         (affineBaseChangeFunctor B S hS g).op ⋙ (E.equivalence Y).functor)
     (baseChangeIso_canonical :
       ∀ {X Y : AlgebraicSpaces B S hS} (g : Y ⟶ X) (Z : AffineOver B S hS X),
-        (_root_.AlgebraicGeometry.Space.algebraPullbackMap B S hS g).app
+        (Space.algebraPullbackMap B S hS g).app
             ((E.equivalence X).functor.obj (.op Z)).obj ≫
             ((quasicoherentAlgebraInclusion B S hS Y).map ((baseChangeIso g).hom.app (.op Z)) ≫
               (quasicoherentAlgebraInclusion B S hS Y).map
@@ -186,10 +188,10 @@ def BaseChangeCompatibility.ofBaseChangeIso (E : AffineAlgebraAntiEquivalence B 
                 (E.pushforward_obj X Z).hom).right ≫
             pushforwardBaseChangeMapOfSquare B S hS g Z) :
     BaseChangeCompatibility B S hS E where
-  algebraPullback g := _root_.AlgebraicGeometry.Space.algebraPullback B S hS g
-  algebraPullbackMap g := _root_.AlgebraicGeometry.Space.algebraPullbackMap B S hS g
+  algebraPullback g := Space.algebraPullback B S hS g
+  algebraPullbackMap g := Space.algebraPullbackMap B S hS g
   algebraPullback_isPushout g A :=
-    _root_.AlgebraicGeometry.Space.algebraPullback_isPushout B S hS g A
+    Space.algebraPullback_isPushout B S hS g A
   algebraPullback_isQuasicoherent g A := hqc g A
   affineBaseChange g := affineBaseChangeFunctor B S hS g
   affineBaseChange_projection g Z := affineBaseChangeProjection B S hS g Z
@@ -204,3 +206,4 @@ def BaseChangeCompatibility.ofBaseChangeIso (E : AffineAlgebraAntiEquivalence B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -46,17 +46,17 @@ so that essential constancy of the system over `A` gives essential constancy of 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open InverseSequence
+open _root_.Stacks.InverseSequence
 
 universe u
 
 namespace Stacks.Algebraization
 
-variable {X : Scheme.{u}} [IsNoetherian X] {I : X.IdealSheafData}
-  (hdual : HasDualizingComplexOnAffineCover X) (F : Stacks.Coherent.CoherentAdicSystems I)
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {I : X.IdealSheafData}
+  (hdual : AlgebraicGeometry.HasDualizingComplexOnAffineCover X) (F : Stacks.Coherent.CoherentAdicSystems I)
   {T T' : Set X} (hT : StableUnderSpecialization T) (hT' : StableUnderSpecialization T')
   (hTY : T ⊆ I.support) (hTT' : T' ⊆ T)
-  (himm : ∀ x x' : X, x ∈ I.support → IsImmediateSpecialization x x' → x' ∈ T' → x ∈ T)
+  (himm : ∀ x x' : X, x ∈ I.support → TopologicalSpace.IsImmediateSpecialization x x' → x' ∈ T' → x ∈ T)
   {U : X.Opens} (hU : IsAffineOpen U) (Mo : DepthOneAdicModel F hT)
 
 /-! ### The pro-isomorphism given by the model -/

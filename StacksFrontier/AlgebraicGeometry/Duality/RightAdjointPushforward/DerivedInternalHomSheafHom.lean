@@ -29,8 +29,9 @@ together with `ℋom(𝒪, -) = id` and the uniqueness of right adjoints of rest
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace HomologicalComplex
-open AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace _root_.HomologicalComplex
+open _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -164,7 +165,7 @@ def derivedInternalHomPushforwardObjIsoOfIsKInjective
         SheafOfModules.restrictScalars f.toRingCatSheafHom).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj I) := by
   letI := homSheaf_comp_restrictScalars_additive f
-  have h := (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  have h := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     ((RingedSpaceModuleAdjunction.homSheaf f.toRingCatSheafHom ⋙
           SheafOfModules.restrictScalars f.toRingCatSheafHom).mapHomotopyCategory
         (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh) (exists_isKInjective_quasiIso X)).2
@@ -205,3 +206,4 @@ def derivedInternalHomPushforwardObjIso (K : DerivedCategory (SheafOfModules.{u}
 end Complex
 
 end AlgebraicGeometry
+end Stacks

@@ -141,16 +141,18 @@ No `set_option` appears in this file.
 * [Stacks Project, Tag 03M8](https://stacks.math.columbia.edu/tag/03M8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open Stacks.Sheaves.ToposPullback CategoryTheory.Sheaf
+open _root_.CategoryTheory
+open Stacks.Sheaves.ToposPullback _root_.CategoryTheory.Sheaf
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U V : AlgebraicSpaces B S hS}
 
 /-- Restriction of sheaves of sets along small étale postcomposition with `h : U ⟶ V`, followed
@@ -164,8 +166,8 @@ structure sheaf of `V`, and hence why
 theorem smallEtaleSetRestriction_comp_sectionsFunctor (h : U ⟶ V) (hh : IsEtale B S hS h.hom)
     (W : (SmallEtale B S hS U.obj)ᵒᵖ) :
     smallEtaleSetRestriction B S hS h hh ⋙
-        sectionsFunctor (SmallEtale.topology B S hS U.obj) W =
-      sectionsFunctor (SmallEtale.topology B S hS V.obj)
+        CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS U.obj) W =
+      CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS V.obj)
         (Opposite.op ((smallEtalePostcomp B S hS h hh).obj W.unop)) :=
   rfl
 
@@ -177,7 +179,7 @@ Both are the restriction along small étale postcomposition of the sheaf of regu
 `rfl`.  It is what makes the isomorphism below land on `𝒪_U`. -/
 theorem ringSheaf_pullbackRingSheaf_smallEtaleSetRestriction (h : U ⟶ V)
     (hh : IsEtale B S hS h.hom) :
-    ringSheaf (pullbackRingSheaf.{u, u, u, u + 1, u, u + 1} (SmallEtale.topology B S hS U.obj)
+    CategoryTheory.Sheaf.ringSheaf (pullbackRingSheaf.{u, u, u, u + 1, u, u + 1} (SmallEtale.topology B S hS U.obj)
         (smallEtaleSetRestriction B S hS h hh) (structureRingSheaf B S hS V)) =
       structureSetSheaf B S hS U :=
   rfl
@@ -257,3 +259,4 @@ theorem isIso_etaleRestrictionRingSheafHom (h : U ⟶ V) (hh : IsEtale B S hS h.
 end AlgebraicGeometry.Space
 
 end
+end Stacks

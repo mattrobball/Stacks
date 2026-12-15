@@ -33,7 +33,9 @@ above the specified source point. The structure fields form the API used downstr
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory CategoryTheory.Limits
 
@@ -43,19 +45,20 @@ universe u
 preserved by étale precomposition and étale base change, and can be checked in a commutative
 square of étale neighbourhoods around every point of the source. -/
 @[stacks 04QZ]
-structure IsEtaleLocalOnSourceAndTarget (P : MorphismProperty Scheme.{u}) : Prop where
+structure IsEtaleLocalOnSourceAndTarget (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) : Prop where
   /-- Precomposing a morphism having the property with an étale morphism preserves the
   property. -/
-  precomp : P.RespectsLeft (@Etale : MorphismProperty Scheme.{u})
+  precomp : P.RespectsLeft (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})
   /-- Base change of a morphism having the property along an étale morphism preserves the
   property. -/
-  pullbackSnd_of_etale : ∀ {X Y Y' : Scheme.{u}} (f : X ⟶ Y), P f →
-    ∀ (g : Y' ⟶ Y), Etale g → P (pullback.snd f g)
+  pullbackSnd_of_etale : ∀ {X Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y), P f →
+    ∀ (g : Y' ⟶ Y), AlgebraicGeometry.Etale g → P (pullback.snd f g)
   /-- The property holds exactly when every source point has étale source and target
   neighbourhoods on which the induced morphism has the property. -/
-  iff_forall_exists_etale_neighborhood : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y),
+  iff_forall_exists_etale_neighborhood : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y),
     P f ↔ ∀ x : X,
-      ∃ (U V : Scheme.{u}) (a : U ⟶ X) (b : V ⟶ Y) (h : U ⟶ V) (u : U),
-        Etale a ∧ Etale b ∧ a.base u = x ∧ h ≫ b = a ≫ f ∧ P h
+      ∃ (U V : AlgebraicGeometry.Scheme.{u}) (a : U ⟶ X) (b : V ⟶ Y) (h : U ⟶ V) (u : U),
+        AlgebraicGeometry.Etale a ∧ AlgebraicGeometry.Etale b ∧ a.base u = x ∧ h ≫ b = a ≫ f ∧ P h
 
 end AlgebraicGeometry
+end Stacks

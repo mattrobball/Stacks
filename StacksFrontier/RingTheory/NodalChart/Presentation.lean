@@ -111,7 +111,7 @@ public theorem ker_baseChange_nodalPresentation (B : Type u) [CommRing B] [Algeb
   congr 1
   rw [show ((nodalPresentation R h).baseChange B).relation =
     fun _ : Fin 1 ↦ nodalEquation B (algebraMap R B h) from
-      funext fun j ↦ by
+      _root_.funext fun j ↦ by
         rw [Algebra.Presentation.baseChange_relation, nodalPresentation_relation,
           map_nodalEquation], Set.range_const]
 
@@ -171,7 +171,7 @@ end Field
 of `Spec R[x, y]/(xy - h) → Spec R` is a nodal chart ring over the residue field, of dimension
 `2 - 1 = 1`. -/
 public theorem nodalPresentation_isRelativeGlobalCompleteIntersection (h : R) :
-    (nodalPresentation R h).IsRelativeGlobalCompleteIntersection where
+    (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection (nodalPresentation R h)) where
   ringKrullDim_fiber_add_card_eq_card p _ _ := by
     have hdim := ringKrullDim_nodalChartRing_add_one p.ResidueField (algebraMap R p.ResidueField h)
     rw [← ringKrullDim_eq_of_ringEquiv (nodalChartRingBaseChangeEquiv R p.ResidueField h)] at hdim

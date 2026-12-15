@@ -82,11 +82,12 @@ general one without transporting the whole conclusion along that isomorphism.
 * [Stacks Project, Tag 0593](https://stacks.math.columbia.edu/tag/0593)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -103,7 +104,7 @@ structure morphism the only such point of `Spec 𝒪_{U, u}` is the one lying ov
 No elementariness is needed; this is the clause `x' = (x, s')` of Tags 05I5, 05ID, 05KY, 05KZ and
 05MF which concerns the second coordinate. -/
 theorem fromSpecStalk_snd_eq_point
-    {x' : ↥(pullback f (N.scheme.fromSpecStalk N.point ≫ N.toBase))}
+    {x' : ↥(Limits.pullback f (N.scheme.fromSpecStalk N.point ≫ N.toBase))}
     (hx' : pullback.fst f (N.scheme.fromSpecStalk N.point ≫ N.toBase) x' = x) :
     N.scheme.fromSpecStalk N.point
       (pullback.snd f (N.scheme.fromSpecStalk N.point ≫ N.toBase) x') = N.point := by
@@ -126,7 +127,7 @@ and 05MF, in existence form and with no elementariness hypothesis; for an elemen
 neighbourhood `AlgebraicGeometry.EtaleNeighborhood.exists_preimage_fst_eq_singleton` says in
 addition that there is no other point over `x`. -/
 theorem exists_point_fst_eq :
-    ∃ x' : ↥(pullback f (N.scheme.fromSpecStalk N.point ≫ N.toBase)),
+    ∃ x' : ↥(Limits.pullback f (N.scheme.fromSpecStalk N.point ≫ N.toBase)),
       pullback.fst f (N.scheme.fromSpecStalk N.point ≫ N.toBase) x' = x ∧
         N.scheme.fromSpecStalk N.point
           (pullback.snd f (N.scheme.fromSpecStalk N.point ≫ N.toBase) x') = N.point := by
@@ -158,7 +159,7 @@ theorem exists_elementaryEtaleNeighborhood_free_sections
       ∃ (N : EtaleNeighborhood S (f x)),
         N.IsElementary ∧ IsAffine N.scheme ∧
           let g := N.scheme.fromSpecStalk N.point ≫ N.toBase
-          let P := pullback f g
+          let P := Limits.pullback f g
           ∃ (x' : P) (W : P.Opens),
             pullback.fst f g x' = x ∧
               IsAffineOpen W ∧ x' ∈ W ∧
@@ -171,7 +172,7 @@ theorem exists_elementaryEtaleNeighborhood_free_sections
     ∃ (N : EtaleNeighborhood S (f x)),
       N.IsElementary ∧ IsAffine N.scheme ∧
         let g := N.scheme.fromSpecStalk N.point ≫ N.toBase
-        let P := pullback f g
+        let P := Limits.pullback f g
         ∃ (x' : P) (W : P.Opens),
           pullback.fst f g x' = x ∧
             N.scheme.fromSpecStalk N.point (pullback.snd f g x') = N.point ∧
@@ -199,7 +200,7 @@ theorem exists_elementaryEtaleNeighborhood_free_sections_unique_point
       ∃ (N : EtaleNeighborhood S (f x)),
         N.IsElementary ∧ IsAffine N.scheme ∧
           let g := N.scheme.fromSpecStalk N.point ≫ N.toBase
-          let P := pullback f g
+          let P := Limits.pullback f g
           ∃ (x' : P) (W : P.Opens),
             pullback.fst f g x' = x ∧
               IsAffineOpen W ∧ x' ∈ W ∧
@@ -212,7 +213,7 @@ theorem exists_elementaryEtaleNeighborhood_free_sections_unique_point
     ∃ (N : EtaleNeighborhood S (f x)),
       N.IsElementary ∧ IsAffine N.scheme ∧
         let g := N.scheme.fromSpecStalk N.point ≫ N.toBase
-        let P := pullback f g
+        let P := Limits.pullback f g
         ∃ (x' : P) (W : P.Opens),
           pullback.fst f g ⁻¹' {x} = {x'} ∧
             N.scheme.fromSpecStalk N.point (pullback.snd f g x') = N.point ∧
@@ -247,7 +248,7 @@ theorem exists_elementaryEtaleNeighborhood_free_sections_of_finitePresentation
     ∃ (N : EtaleNeighborhood S (f x)),
       N.IsElementary ∧ IsAffine N.scheme ∧
         let g := N.scheme.fromSpecStalk N.point ≫ N.toBase
-        let P := pullback f g
+        let P := Limits.pullback f g
         ∃ (x' : P) (W : P.Opens),
           pullback.fst f g x' = x ∧
             N.scheme.fromSpecStalk N.point (pullback.snd f g x') = N.point ∧
@@ -265,3 +266,4 @@ theorem exists_elementaryEtaleNeighborhood_free_sections_of_finitePresentation
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -26,17 +26,19 @@ generates `L`, and `L` is trivial after every base change to `V(c) ∩ D(g)`.
 * `AlgebraicGeometry.DescentLocusComparison.exists_vanishing_family_trivial`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.DescentLocusComparison
+open scoped _root_.AlgebraicGeometry
 
 /-- **An invertible module with a nowhere vanishing global section is trivial** ([Stacks,
 Tag 01CY]). -/
-theorem nonempty_iso_unit_of_nonvanishingLocus_eq_univ {Y : Scheme.{u}} (M : Y.Modules)
+theorem nonempty_iso_unit_of_nonvanishingLocus_eq_univ {Y : AlgebraicGeometry.Scheme.{u}} (M : Y.Modules)
     [Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property M] (s : Γ(M, ⊤))
     (hs : Stacks.Ample.nonvanishingLocus M s = Set.univ) :
     Nonempty (M ≅ SheafOfModules.unit Y.ringCatSheaf) := by
@@ -50,8 +52,8 @@ theorem nonempty_iso_unit_of_nonvanishingLocus_eq_univ {Y : Scheme.{u}} (M : Y.M
 
 /-- **A nonzero global section of the trivial module on a scheme whose ring of global functions
 is a field vanishes nowhere.** -/
-theorem nonvanishingLocus_eq_univ_of_ne_zero {K : Type u} [Field K] {Y : Scheme.{u}}
-    {h : Y ⟶ Spec (.of K)} (hΓ : Function.Bijective (Stacks.Cech.baseRingHom h ⊤).hom)
+theorem nonvanishingLocus_eq_univ_of_ne_zero {K : Type u} [Field K] {Y : AlgebraicGeometry.Scheme.{u}}
+    {h : Y ⟶ AlgebraicGeometry.Spec (.of K)} (hΓ : Function.Bijective (Stacks.Cech.baseRingHom h ⊤).hom)
     {M : Y.Modules} (e : M ≅ SheafOfModules.unit Y.ringCatSheaf) (s : Γ(M, ⊤)) (hs : s ≠ 0) :
     Stacks.Ample.nonvanishingLocus M s = Set.univ := by
   set τ : Γ(Y, ⊤) := e.hom.app ⊤ s
@@ -78,13 +80,13 @@ theorem nonvanishingLocus_eq_univ_of_ne_zero {K : Type u} [Field K] {Y : Scheme.
 
 section Trivial
 
-variable {A : Type u} [CommRing A] {X X' : Scheme.{u}} (a : X' ⟶ X)
-  (f : X ⟶ Spec (.of A)) (f' : X' ⟶ Spec (.of A)) (ha : a ≫ f = f')
-  [IsProper f] [LocallyOfFinitePresentation f] [IsProper f'] [LocallyOfFinitePresentation f']
+variable {A : Type u} [CommRing A] {X X' : AlgebraicGeometry.Scheme.{u}} (a : X' ⟶ X)
+  (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (f' : X' ⟶ AlgebraicGeometry.Spec (.of A)) (ha : a ≫ f = f')
+  [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.IsProper f'] [AlgebraicGeometry.LocallyOfFinitePresentation f']
   (L : X.Modules) [L.IsFinitePresentation]
   [Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
   (hL : IsFlatOver f.toLRSHom.toShHom L)
-  (hL' : IsFlatOver f'.toLRSHom.toShHom ((Scheme.Modules.pullback a).obj L))
+  (hL' : IsFlatOver f'.toLRSHom.toShHom ((AlgebraicGeometry.Scheme.Modules.pullback a).obj L))
 
 include ha hL hL' in
 /-- **The affine form of [Stacks, Tag 0BF1].** In the situation of `exists_vanishing_family`,
@@ -100,28 +102,28 @@ of `L` over `V(c) ∩ D(g)` produced by `exists_vanishing_family` vanishes nowhe
 nonvanishing locus is open, and the image of the complement under the proper projection is a
 closed set missing the point, so a basic open neighbourhood of the point avoids it. -/
 theorem exists_vanishing_family_trivial {K₀ : Type u} [Field K₀] (χ₀ : A →+* K₀)
-    {X₀ X'₀ : Scheme.{u}} {f₀ : X₀ ⟶ Spec (.of K₀)} {f'₀ : X'₀ ⟶ Spec (.of K₀)}
+    {X₀ X'₀ : AlgebraicGeometry.Scheme.{u}} {f₀ : X₀ ⟶ AlgebraicGeometry.Spec (.of K₀)} {f'₀ : X'₀ ⟶ AlgebraicGeometry.Spec (.of K₀)}
     {q₀ : X₀ ⟶ X} {q'₀ : X'₀ ⟶ X'}
-    (hsq₀ : IsPullback q₀ f₀ f (Spec.map (CommRingCat.ofHom χ₀)))
-    (hsq'₀ : IsPullback q'₀ f'₀ f' (Spec.map (CommRingCat.ofHom χ₀)))
+    (hsq₀ : IsPullback q₀ f₀ f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom χ₀)))
+    (hsq'₀ : IsPullback q'₀ f'₀ f' (AlgebraicGeometry.Spec.map (CommRingCat.ofHom χ₀)))
     (a₀ : X'₀ ⟶ X₀) (ha₀ : a₀ ≫ f₀ = f'₀) (hcomm : a₀ ≫ q₀ = q'₀ ≫ a)
-    (hL₀ : Nonempty ((Scheme.Modules.pullback q₀).obj L ≅ SheafOfModules.unit X₀.ringCatSheaf))
+    (hL₀ : Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback q₀).obj L ≅ SheafOfModules.unit X₀.ringCatSheaf))
     (hΓ₀ : Function.Bijective (Stacks.Cech.baseRingHom f₀ ⊤).hom)
     (hΓ'₀ : Function.Bijective (Stacks.Cech.baseRingHom f'₀ ⊤).hom)
     (hH1 : Function.Injective (Stacks.Cohomology.moduleCohomologyPullbackMap
       a₀.toLRSHom.toShHom 1 (SheafOfModules.unit X₀.ringCatSheaf))) :
     ∃ g : A, χ₀ g ≠ 0 ∧ ∃ (n : ℕ) (c : Fin n → A), (∀ k, χ₀ (c k) = 0) ∧
       (∀ (B : Type u) [CommRing B] (φ : A →+* B), IsUnit (φ g) →
-        ∀ {Y' : Scheme.{u}} {p' : Y' ⟶ X'} {h' : Y' ⟶ Spec (.of B)},
-          IsPullback p' h' f' (Spec.map (CommRingCat.ofHom φ)) →
+        ∀ {Y' : AlgebraicGeometry.Scheme.{u}} {p' : Y' ⟶ X'} {h' : Y' ⟶ AlgebraicGeometry.Spec (.of B)},
+          IsPullback p' h' f' (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) →
           Function.Bijective (Stacks.Cech.baseRingHom h' ⊤).hom →
-          Nonempty ((Scheme.Modules.pullback p').obj ((Scheme.Modules.pullback a).obj L) ≅
+          Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback p').obj ((AlgebraicGeometry.Scheme.Modules.pullback a).obj L) ≅
             SheafOfModules.unit Y'.ringCatSheaf) →
           ∀ k, φ (c k) = 0) ∧
       (∀ (B : Type u) [CommRing B] (φ : A →+* B), IsUnit (φ g) → (∀ k, φ (c k) = 0) →
-        ∀ {Y : Scheme.{u}} {p : Y ⟶ X} {h : Y ⟶ Spec (.of B)},
-          IsPullback p h f (Spec.map (CommRingCat.ofHom φ)) →
-          Nonempty ((Scheme.Modules.pullback p).obj L ≅ SheafOfModules.unit Y.ringCatSheaf)) := by
+        ∀ {Y : AlgebraicGeometry.Scheme.{u}} {p : Y ⟶ X} {h : Y ⟶ AlgebraicGeometry.Spec (.of B)},
+          IsPullback p h f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) →
+          Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback p).obj L ≅ SheafOfModules.unit Y.ringCatSheaf)) := by
   classical
   obtain ⟨g, hg, n, c, hc, hI, hII⟩ := exists_vanishing_family a f f' ha L hL hL' χ₀ hsq₀ hsq'₀
     a₀ ha₀ hcomm hL₀ hΓ₀ hΓ'₀ hH1
@@ -148,13 +150,13 @@ theorem exists_vanishing_family_trivial {K₀ : Type u} [Field K₀] (χ₀ : A 
     exact Ideal.Quotient.lift_mk J φ _
   obtain ⟨ψ₀, hψ₀⟩ := hfac K₀ χ₀ (isUnit_iff_ne_zero.mpr hg) hc
   -- the base change to `B₀` and its section
-  set Y₀ := pullback f (Spec.map (CommRingCat.ofHom φ₀))
-  have hsqY₀ : IsPullback (pullback.fst f (Spec.map (CommRingCat.ofHom φ₀)))
-      (pullback.snd f (Spec.map (CommRingCat.ofHom φ₀))) f
-      (Spec.map (CommRingCat.ofHom φ₀)) := IsPullback.of_hasPullback _ _
-  set p₀ := pullback.fst f (Spec.map (CommRingCat.ofHom φ₀))
-  set h₀ := pullback.snd f (Spec.map (CommRingCat.ofHom φ₀))
-  set L₀ := (Scheme.Modules.pullback p₀).obj L with hL₀def
+  set Y₀ := Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ₀))
+  have hsqY₀ : IsPullback (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ₀)))
+      (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ₀))) f
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ₀)) := IsPullback.of_hasPullback _ _
+  set p₀ := pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ₀))
+  set h₀ := pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ₀))
+  set L₀ := (AlgebraicGeometry.Scheme.Modules.pullback p₀).obj L with hL₀def
   obtain ⟨σ, hσ⟩ := hII B₀ φ₀ hφ₀g hφ₀c hsqY₀
   set N := Stacks.Ample.nonvanishingLocus L₀ σ
   have hNopen : IsOpen N := Stacks.NonvanishingOpen.isOpen_nonvanishingLocus Y₀ L₀ σ
@@ -162,32 +164,32 @@ theorem exists_vanishing_family_trivial {K₀ : Type u} [Field K₀] (χ₀ : A 
   have hZc : IsClosed Zc := h₀.isClosedMap _ hNopen.isClosed_compl
   -- maps into the base change `Y₀` over a `B₀`-algebra `B`
   have hlift : ∀ (B : Type u) [CommRing B] (φ : A →+* B) (ψ : B₀ →+* B), ψ.comp φ₀ = φ →
-      ∀ {Y : Scheme.{u}} {p : Y ⟶ X} {h : Y ⟶ Spec (.of B)},
-        IsPullback p h f (Spec.map (CommRingCat.ofHom φ)) →
-        ∃ j : Y ⟶ Y₀, j ≫ p₀ = p ∧ IsPullback j h h₀ (Spec.map (CommRingCat.ofHom ψ)) := by
+      ∀ {Y : AlgebraicGeometry.Scheme.{u}} {p : Y ⟶ X} {h : Y ⟶ AlgebraicGeometry.Spec (.of B)},
+        IsPullback p h f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) →
+        ∃ j : Y ⟶ Y₀, j ≫ p₀ = p ∧ IsPullback j h h₀ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ)) := by
     intro B _ φ ψ hψ Y p h hsq
     subst hψ
-    have hSpec : Spec.map (CommRingCat.ofHom ψ) ≫ Spec.map (CommRingCat.ofHom φ₀) =
-        Spec.map (CommRingCat.ofHom (ψ.comp φ₀)) := by
-      rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
-    exact ⟨hsqY₀.lift p (h ≫ Spec.map (CommRingCat.ofHom ψ))
+    have hSpec : AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ₀) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ψ.comp φ₀)) := by
+      rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
+    exact ⟨hsqY₀.lift p (h ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ))
       (by rw [Category.assoc, hSpec]; exact hsq.w), hsqY₀.lift_fst _ _ _,
       IsPullback.of_right (by rwa [hsqY₀.lift_fst, hSpec]) (hsqY₀.lift_snd _ _ _) hsqY₀⟩
   obtain ⟨r, hr1, hsqr⟩ := hlift K₀ χ₀ ψ₀ hψ₀ hsq₀
   have hσr := hσ K₀ ψ₀ hsqr
   -- the section vanishes nowhere on the fibre
-  let eR : (Scheme.Modules.pullback r).obj L₀ ≅ SheafOfModules.unit X₀.ringCatSheaf :=
-    (Scheme.Modules.pullbackComp r p₀).app L ≪≫ (Scheme.Modules.pullbackCongr hr1).app L ≪≫ e₀
+  let eR : (AlgebraicGeometry.Scheme.Modules.pullback r).obj L₀ ≅ SheafOfModules.unit X₀.ringCatSheaf :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp r p₀).app L ≪≫ (AlgebraicGeometry.Scheme.Modules.pullbackCongr hr1).app L ≪≫ e₀
   have hfib : r.base ⁻¹' N = Set.univ := by
     rw [Stacks.NonvanishingPullback.preimage_nonvanishingLocus r L₀ σ]
     exact nonvanishingLocus_eq_univ_of_ne_zero hΓ₀ eR _
       (show Stacks.NonvanishingPullback.pullbackGlobalSection r L₀ σ ≠ 0 from hσr)
   -- a basic open neighbourhood of the point avoiding the bad locus
-  obtain ⟨ξ⟩ : Nonempty (Spec (CommRingCat.of K₀)) := inferInstance
-  set s₀ := (Spec.map (CommRingCat.ofHom ψ₀)).base ξ
+  obtain ⟨ξ⟩ : Nonempty (AlgebraicGeometry.Spec (CommRingCat.of K₀)) := inferInstance
+  set s₀ := (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ₀)).base ξ
   have hs₀ : s₀ ∉ Zc := by
     rintro ⟨x, hxN, hx⟩
-    obtain ⟨y, hy, -⟩ := Scheme.exists_preimage_of_isPullback hsqr x ξ hx
+    obtain ⟨y, hy, -⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback hsqr x ξ hx
     exact hxN (hy ▸ (Set.ext_iff.1 hfib y).2 trivial)
   obtain ⟨_, ⟨t, rfl⟩, hst, htZ⟩ :=
     PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open hs₀ hZc.isOpen_compl
@@ -219,17 +221,18 @@ theorem exists_vanishing_family_trivial {K₀ : Type u} [Field K₀] (χ₀ : A 
       refine Set.eq_univ_of_forall fun y => ?_
       by_contra hy
       apply htZ (show h₀.base (j.base y) ∈ PrimeSpectrum.basicOpen t from ?_) ⟨j.base y, hy, rfl⟩
-      rw [← Scheme.Hom.comp_apply, hsqj.w, Scheme.Hom.comp_apply]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hsqj.w, AlgebraicGeometry.Scheme.Hom.comp_apply]
       change t ∉ Ideal.comap ψ (h.base y).asIdeal
       rw [Ideal.mem_comap]
       exact fun hmem => (h.base y).isPrime.ne_top (Ideal.eq_top_of_isUnit_mem _ hmem hψt')
     rw [Stacks.NonvanishingPullback.preimage_nonvanishingLocus j L₀ σ] at hall
     obtain ⟨e⟩ := nonempty_iso_unit_of_nonvanishingLocus_eq_univ _ _ hall
-    exact ⟨((Scheme.Modules.pullbackCongr hj1).app L).symm ≪≫
-      ((Scheme.Modules.pullbackComp j p₀).app L).symm ≪≫ e⟩
+    exact ⟨((AlgebraicGeometry.Scheme.Modules.pullbackCongr hj1).app L).symm ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp j p₀).app L).symm ≪≫ e⟩
 
 end Trivial
 
 end AlgebraicGeometry.DescentLocusComparison
 
 end
+end Stacks

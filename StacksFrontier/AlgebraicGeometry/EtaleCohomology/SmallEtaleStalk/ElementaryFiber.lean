@@ -139,7 +139,7 @@ public theorem elementaryEtaleFiber_map_point {W : X.Etale}
 
 /-- The étale neighbourhood of `(X, x)` underlying a lift of `Spec κ(x) ⟶ X`. -/
 public def etaleNeighborhoodOfFiber {W : X.Etale} (p : (elementaryEtaleFiber X x).obj W) :
-    EtaleNeighborhood X x where
+    AlgebraicGeometry.EtaleNeighborhood X x where
   scheme := W.left
   point := elementaryEtaleFiberHom p (default : Spec (X.residueField x))
   toBase := (W.hom : W.left ⟶ X)
@@ -169,7 +169,7 @@ public theorem etaleNeighborhoodOfFiber_toBase {W : X.Etale}
 /-- The étale neighbourhood underlying a lift of `Spec κ(x) ⟶ X` is elementary. -/
 public theorem isElementary_etaleNeighborhoodOfFiber {W : X.Etale}
     (p : (elementaryEtaleFiber X x).obj W) : (etaleNeighborhoodOfFiber p).IsElementary := by
-  rw [EtaleNeighborhood.isElementary_iff, etaleNeighborhoodOfFiber_toBase,
+  rw [AlgebraicGeometry.EtaleNeighborhood.isElementary_iff, etaleNeighborhoodOfFiber_toBase,
     etaleNeighborhoodOfFiber_point]
   exact isIso_residueFieldMap_of_comp_eq_fromSpecResidueField (W.hom : W.left ⟶ X)
     (elementaryEtaleFiberHom p) (elementaryEtaleFiber_w p) _
@@ -178,7 +178,7 @@ public theorem isElementary_etaleNeighborhoodOfFiber {W : X.Etale}
 elementary étale neighbourhoods of `(X, x)`: a lift is sent to the étale neighbourhood it defines,
 and a morphism of lifts to the underlying morphism of schemes. -/
 public def toElementaryEtaleNeighborhood (X : Scheme.{u}) (x : X) :
-    (elementaryEtaleFiber X x).Elements ⥤ ElementaryEtaleNeighborhood X x where
+    (elementaryEtaleFiber X x).Elements ⥤ AlgebraicGeometry.ElementaryEtaleNeighborhood X x where
   obj j := ⟨etaleNeighborhoodOfFiber j.val, isElementary_etaleNeighborhoodOfFiber j.val⟩
   map {j j'} f := ObjectProperty.homMk
     { hom := f.hom.left
@@ -193,7 +193,7 @@ public def toElementaryEtaleNeighborhood (X : Scheme.{u}) (x : X) :
 
 /-- An elementary étale neighbourhood of `(X, x)`, read as an object of the small étale site. -/
 public def elementaryEtaleNeighborhoodToSmallEtale (X : Scheme.{u}) (x : X) :
-    ElementaryEtaleNeighborhood X x ⥤ X.Etale where
+    AlgebraicGeometry.ElementaryEtaleNeighborhood X x ⥤ X.Etale where
   obj N := Scheme.Etale.mk N.obj.toBase
   map f := MorphismProperty.Over.homMk f.hom.hom f.hom.over trivial
   map_id _ := rfl
@@ -203,45 +203,45 @@ public def elementaryEtaleNeighborhoodToSmallEtale (X : Scheme.{u}) (x : X) :
 site, is the scheme of the neighbourhood. -/
 @[simp]
 public theorem elementaryEtaleNeighborhoodToSmallEtale_obj_left
-    (N : ElementaryEtaleNeighborhood X x) :
+    (N : AlgebraicGeometry.ElementaryEtaleNeighborhood X x) :
     ((elementaryEtaleNeighborhoodToSmallEtale X x).obj N).left = N.obj.scheme := rfl
 
 /-- The structure morphism of an elementary étale neighbourhood, read as an object of the small
 étale site, is the morphism of the neighbourhood to `X`. -/
 @[simp]
 public theorem elementaryEtaleNeighborhoodToSmallEtale_obj_hom
-    (N : ElementaryEtaleNeighborhood X x) :
+    (N : AlgebraicGeometry.ElementaryEtaleNeighborhood X x) :
     (((elementaryEtaleNeighborhoodToSmallEtale X x).obj N).hom : N.obj.scheme ⟶ X) =
       N.obj.toBase := rfl
 
 /-- The inverse of the residue field isomorphism of an elementary étale neighbourhood. -/
-public def invResidueFieldMap (N : ElementaryEtaleNeighborhood X x) :
+public def invResidueFieldMap (N : AlgebraicGeometry.ElementaryEtaleNeighborhood X x) :
     N.obj.scheme.residueField N.obj.point ⟶ X.residueField x :=
   @inv _ _ _ _ N.obj.residueFieldMap N.property
 
 /-- The residue field map of the structure morphism of an elementary étale neighbourhood, followed
 by the inverse of its residue field isomorphism, is the canonical identification of `κ(x)` with
 the residue field at the image of the distinguished point. -/
-public theorem residueFieldMap_comp_invResidueFieldMap (N : ElementaryEtaleNeighborhood X x) :
+public theorem residueFieldMap_comp_invResidueFieldMap (N : AlgebraicGeometry.ElementaryEtaleNeighborhood X x) :
     N.obj.toBase.residueFieldMap N.obj.point ≫ invResidueFieldMap N =
       (X.residueFieldCongr N.obj.map_point).hom := by
   have hN : IsIso N.obj.residueFieldMap := N.property
   have h1 : (X.residueFieldCongr N.obj.map_point).inv ≫
       (N.obj.toBase.residueFieldMap N.obj.point ≫ invResidueFieldMap N) = 𝟙 _ := by
-    rw [← Category.assoc, ← EtaleNeighborhood.residueFieldMap_def]
+    rw [← Category.assoc, ← AlgebraicGeometry.EtaleNeighborhood.residueFieldMap_def]
     exact IsIso.hom_inv_id _
   rw [← cancel_epi ((X.residueFieldCongr N.obj.map_point).inv), h1, Iso.inv_hom_id]
 
 /-- The underlying morphism of schemes of the lift attached to an elementary étale
 neighbourhood. -/
-public def fiberHomOfElementaryEtaleNeighborhood (N : ElementaryEtaleNeighborhood X x) :
+public def fiberHomOfElementaryEtaleNeighborhood (N : AlgebraicGeometry.ElementaryEtaleNeighborhood X x) :
     Spec (X.residueField x) ⟶ N.obj.scheme :=
   Spec.map (invResidueFieldMap N) ≫ N.obj.scheme.fromSpecResidueField N.obj.point
 
 /-- The lift of `Spec κ(x) ⟶ X` attached to an elementary étale neighbourhood: the inverse of its
 residue field isomorphism, followed by the canonical morphism out of the residue field at the
 distinguished point. -/
-public def fiberOfElementaryEtaleNeighborhood (N : ElementaryEtaleNeighborhood X x) :
+public def fiberOfElementaryEtaleNeighborhood (N : AlgebraicGeometry.ElementaryEtaleNeighborhood X x) :
     (elementaryEtaleFiber X x).obj ((elementaryEtaleNeighborhoodToSmallEtale X x).obj N) := by
   refine Over.homMk (fiberHomOfElementaryEtaleNeighborhood N) ?_
   change fiberHomOfElementaryEtaleNeighborhood N ≫ N.obj.toBase = X.fromSpecResidueField x
@@ -251,7 +251,7 @@ public def fiberOfElementaryEtaleNeighborhood (N : ElementaryEtaleNeighborhood X
 
 /-- The lift attached to an elementary étale neighbourhood has the distinguished point as its
 image. -/
-public theorem fiberOfElementaryEtaleNeighborhood_apply (N : ElementaryEtaleNeighborhood X x) :
+public theorem fiberOfElementaryEtaleNeighborhood_apply (N : AlgebraicGeometry.ElementaryEtaleNeighborhood X x) :
     elementaryEtaleFiberHom (fiberOfElementaryEtaleNeighborhood N)
       (default : Spec (X.residueField x)) = N.obj.point := by
   change fiberHomOfElementaryEtaleNeighborhood N (default : Spec (X.residueField x)) =
@@ -261,7 +261,7 @@ public theorem fiberOfElementaryEtaleNeighborhood_apply (N : ElementaryEtaleNeig
 /-- The neighbourhood attached to the lift `fiberOfElementaryEtaleNeighborhood N` is isomorphic to
 `N` by the identity on the underlying scheme: the two differ only in how the distinguished point
 is named. -/
-public def etaleNeighborhoodIsoOfFiber (N : ElementaryEtaleNeighborhood X x) :
+public def etaleNeighborhoodIsoOfFiber (N : AlgebraicGeometry.ElementaryEtaleNeighborhood X x) :
     etaleNeighborhoodOfFiber (fiberOfElementaryEtaleNeighborhood N) ≅ N.obj where
   hom :=
     { hom := 𝟙 N.obj.scheme
@@ -271,12 +271,12 @@ public def etaleNeighborhoodIsoOfFiber (N : ElementaryEtaleNeighborhood X x) :
     { hom := 𝟙 N.obj.scheme
       over := by simp
       map_point := (fiberOfElementaryEtaleNeighborhood_apply N).symm }
-  hom_inv_id := EtaleNeighborhood.Hom.ext (by simp)
-  inv_hom_id := EtaleNeighborhood.Hom.ext (by simp)
+  hom_inv_id := AlgebraicGeometry.EtaleNeighborhood.Hom.ext (by simp)
+  inv_hom_id := AlgebraicGeometry.EtaleNeighborhood.Hom.ext (by simp)
 
 /-- **Every elementary étale neighbourhood comes from a lift.** The neighbourhood attached to the
 lift `fiberOfElementaryEtaleNeighborhood N` is isomorphic to `N`. -/
-public def toElementaryEtaleNeighborhoodObjIso (N : ElementaryEtaleNeighborhood X x) :
+public def toElementaryEtaleNeighborhoodObjIso (N : AlgebraicGeometry.ElementaryEtaleNeighborhood X x) :
     (toElementaryEtaleNeighborhood X x).obj
       (Functor.elementsMk _ _ (fiberOfElementaryEtaleNeighborhood N)) ≅ N :=
   ObjectProperty.isoMk _ (etaleNeighborhoodIsoOfFiber N)
@@ -286,8 +286,8 @@ cofiltered: two neighbourhoods are dominated by their fibre product and two morp
 elementary neighbourhoods are equalized after a refinement, both by Tag 057A. -/
 @[stacks 057B]
 public instance isCofiltered_elementaryEtaleNeighborhood (X : Scheme.{u}) (x : X) :
-    IsCofiltered (ElementaryEtaleNeighborhood X x) :=
-  (isFiltered_op_iff_isCofiltered (ElementaryEtaleNeighborhood X x)).1 inferInstance
+    IsCofiltered (AlgebraicGeometry.ElementaryEtaleNeighborhood X x) :=
+  (isFiltered_op_iff_isCofiltered (AlgebraicGeometry.ElementaryEtaleNeighborhood X x)).1 inferInstance
 
 /-- The lifts of `Spec κ(x) ⟶ X` form a cofiltered category of elements, because the small étale
 site has finite limits and both the forgetful functor to `Over X` and a corepresentable functor
@@ -324,7 +324,7 @@ public instance initiallySmall_elementaryEtaleFiber_elements (X : Scheme.{u}) (x
 lifts of `Spec κ(x) ⟶ X` do, and every elementary étale neighbourhood is isomorphic to the one
 attached to a lift. -/
 public instance initiallySmall_elementaryEtaleNeighborhood (X : Scheme.{u}) (x : X) :
-    InitiallySmall.{u} (ElementaryEtaleNeighborhood X x) := by
+    InitiallySmall.{u} (AlgebraicGeometry.ElementaryEtaleNeighborhood X x) := by
   obtain ⟨T, hT, hTinit⟩ :=
     InitiallySmall.exists_small_weakly_initial_set.{u} (elementaryEtaleFiber X x).Elements
   have : Small.{u} T := hT
@@ -338,7 +338,7 @@ public instance initiallySmall_elementaryEtaleNeighborhood (X : Scheme.{u}) (x :
 elementary étale neighbourhoods of a point. -/
 public instance hasColimitsOfShape_elementaryEtaleNeighborhood (X : Scheme.{u}) (x : X)
     {A : Type*} [Category A] [HasColimitsOfSize.{u, u} A] :
-    HasColimitsOfShape (ElementaryEtaleNeighborhood X x)ᵒᵖ A :=
+    HasColimitsOfShape (AlgebraicGeometry.ElementaryEtaleNeighborhood X x)ᵒᵖ A :=
   hasColimitsOfShape_of_finallySmall _ _
 
 end Stacks.EtaleCohomology

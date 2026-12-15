@@ -62,9 +62,9 @@ theorem exists_chart_baseChangeHom (x' : X') :
         AlgebraicGeometry.Proj.map φ hφ ≫
           (relativeProj (schemeSheafGradedAlgebra E hqc)).chart U hU ∧
       ∀ x : Γ(E, U), φ (DirectSum.of ((schemeSheafGradedAlgebra E hqc).sectionPieces U) 1
-          ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) x)) =
+          ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) x)) =
         DirectSum.of ((schemeSheafGradedAlgebra E' hqc').sectionPieces U') 1
-          ((Scheme.Modules.symmetricAlgebraGen X' E').val.app (op U')
+          ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X' E').val.app (op U')
             (E'.val.map (homOfLE hUU').op
               (((Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv _ _ hE.inv).val.app
                 (op U) x))) := by
@@ -109,7 +109,7 @@ theorem bundleBaseChangeHom_bundleProj :
   (isPullback_bundleBaseChangeHom g E E' hE).w.symm
 
 /-- **The base-change isomorphism** `𝐏(ℰ') ≅ X' ×_X 𝐏(ℰ)`. -/
-def bundleBaseChangeIso : bundle E' ≅ pullback g (bundleProj E) :=
+def bundleBaseChangeIso : bundle E' ≅ Limits.pullback g (bundleProj E) :=
   (isPullback_bundleBaseChangeHom g E E' hE).isoPullback
 
 /-- The base-change isomorphism lies over `X'`. -/
@@ -127,7 +127,7 @@ theorem bundleBaseChangeIso_hom_snd :
 
 /-- The second projection of an isomorphism `𝐏(ℰ') ≅ X' ×_X 𝐏(ℰ)` over `X'` lies over `g`. -/
 @[reassoc]
-theorem snd_bundleProj_of_hom_fst (e : bundle E' ≅ pullback g (bundleProj E))
+theorem snd_bundleProj_of_hom_fst (e : bundle E' ≅ Limits.pullback g (bundleProj E))
     (he : e.hom ≫ pullback.fst g (bundleProj E) = bundleProj E') :
     (e.hom ≫ pullback.snd g (bundleProj E)) ≫ bundleProj E = bundleProj E' ≫ g := by
   rw [Category.assoc, ← pullback.condition, ← Category.assoc, he]
@@ -159,7 +159,7 @@ an isomorphism `𝐏(ℰ') ≅ X' ×_X 𝐏(ℰ)` over `X'`, and an isomorphism 
 tautological quotient to the tautological quotient of `ℰ'` (both read on `π'^*g^*ℰ`). -/
 structure BundleBaseChange (hE : E' ≅ (Scheme.Modules.pullback g).obj E) where
   /-- `𝐏(ℰ') ≅ X' ×_X 𝐏(ℰ)`. -/
-  iso : bundle E' ≅ pullback g (bundleProj E)
+  iso : bundle E' ≅ Limits.pullback g (bundleProj E)
   /-- The isomorphism lies over `X'`. -/
   iso_hom_fst : iso.hom ≫ pullback.fst g (bundleProj E) = bundleProj E'
   /-- The twist pulls back to the twist. -/
@@ -188,7 +188,7 @@ def bundleBaseChange : BundleBaseChange g E E' hE where
 with `g^*ℰ`, the projective bundle of `ℰ'` is the base change of that of `ℰ` over `X'`, and the
 pullback of the twist of `𝐏(ℰ)` along the second projection is the twist of `𝐏(ℰ')`. -/
 theorem exists_bundleBaseChange (hE : E' ≅ (Scheme.Modules.pullback g).obj E) :
-    ∃ e : bundle E' ≅ pullback g (bundleProj E),
+    ∃ e : bundle E' ≅ Limits.pullback g (bundleProj E),
       e.hom ≫ pullback.fst g (bundleProj E) = bundleProj E' ∧
         Nonempty ((Scheme.Modules.pullback (e.hom ≫ pullback.snd g (bundleProj E))).obj
           (bundleTwist E) ≅ bundleTwist E') :=

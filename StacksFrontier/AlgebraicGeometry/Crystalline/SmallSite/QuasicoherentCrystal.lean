@@ -86,6 +86,7 @@ exhausts the elaborator's budget.
 * [Stacks Project, Tag 07IP](https://stacks.math.columbia.edu/tag/07IP)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -95,7 +96,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
@@ -280,7 +281,7 @@ theorem isIso_moduleRestrictionImageMap (M : PresheafOfModules.{u} (crisRing S))
   refine PresheafOfModules.isIso_of_forall_isIso_app _ fun V ↦ ?_
   have := isIso_restrictOpenFunctorImageMap_app g hg V.unop
   exact (ConcreteCategory.isIso_iff_bijective _).2
-    (M.bijective_map_of_isIso ((restrictOpenFunctorImageMap g).app V.unop).op)
+    ((Stacks.PresheafOfModules.bijective_map_of_isIso M ((restrictOpenFunctorImageMap g).app V.unop).op))
 
 /-- The `f`-map of a presheaf of `𝒪_{X/S}`-modules on `Cris(X/S)` along a Cartesian open immersion
 is the transpose of the comparison over images for the second adjunction. -/
@@ -502,7 +503,7 @@ invertibility of `c_f` follows because it is Zariski-local on `T`. -/
   implication (1) ⇒ (2)(a) on each of the two sites, carry this tag separately.  The converse
   (2) ⇒ (1) is a separate statement"]
 theorem isSheafCrystal_of_isQuasicoherentOnSite
-    (M : SheafOfModules.{u} (structureSheaf S)) (hM : M.IsQuasicoherentOnSite) :
+    (M : SheafOfModules.{u} (structureSheaf S)) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
     IsSheafCrystal M := by
   choose V hxV hV using exists_hasGlobalPresentation_restrictOpen M hM
   intro A B g
@@ -524,3 +525,4 @@ theorem isSheafCrystal_of_isQuasicoherentOnSite
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

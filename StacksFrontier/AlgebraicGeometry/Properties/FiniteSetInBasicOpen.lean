@@ -42,13 +42,15 @@ accompanied by `X.basicOpen r ≤ U` automatically, since `r` is a section over 
 * [Stacks Project, Tag 01P6](https://stacks.math.columbia.edu/tag/01P6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A finite set of an affine open lies in a basic open of any open containing it.** Let `U` be
 an affine open of a scheme `X`, let `E` be a finite set of points of `U`, and let `V` be an open
@@ -59,16 +61,16 @@ This is the relative form of the slogan of Tag 00DS. It is the prime avoidance o
 `AlgebraicGeometry.Scheme.exists_basicOpen_subset_of_finite_of_isQuasiAffine`, run on the affine
 — hence quasi-affine — open subscheme `↥U` and transported to `X` along `U.ι`. -/
 @[sga "3 V 6.1" "more general"]
-theorem IsAffineOpen.exists_basicOpen_subset_of_finite {X : Scheme.{u}} {U : X.Opens}
-    (hU : IsAffineOpen U) {E : Set X} (hE : E.Finite) (hEU : E ⊆ (U : Set X))
+theorem IsAffineOpen.exists_basicOpen_subset_of_finite {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) {E : Set X} (hE : E.Finite) (hEU : E ⊆ (U : Set X))
     (V : X.Opens) (hEV : E ⊆ (V : Set X)) :
     ∃ r : Γ(X, U), E ⊆ (X.basicOpen r : Set X) ∧ X.basicOpen r ≤ V := by
-  have : IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
   have hE' : (Subtype.val ⁻¹' E : Set U).Finite := hE.preimage Subtype.val_injective.injOn
-  obtain ⟨g, hg1, hg2⟩ := U.toScheme.exists_basicOpen_subset_of_finite_of_isQuasiAffine
-    hE' (U.ι ⁻¹ᵁ V) (fun x hx => hEV hx)
+  obtain ⟨g, hg1, hg2⟩ := (AlgebraicGeometry.Scheme.exists_basicOpen_subset_of_finite_of_isQuasiAffine U.toScheme
+    hE' (U.ι ⁻¹ᵁ V) (fun x hx => hEV hx))
   have hb : U.ι ''ᵁ U.toScheme.basicOpen g = X.basicOpen (U.topIso.hom g) := by
-    rw [← Scheme.Opens.ι_image_basicOpen_topIso_inv (U := U), ← CommRingCat.comp_apply,
+    rw [← AlgebraicGeometry.Scheme.Opens.ι_image_basicOpen_topIso_inv (U := U), ← CommRingCat.comp_apply,
       Iso.hom_inv_id, CommRingCat.id_apply]
   refine ⟨U.topIso.hom g, fun e he => ?_, ?_⟩
   · rw [← hb]
@@ -80,3 +82,4 @@ theorem IsAffineOpen.exists_basicOpen_subset_of_finite {X : Scheme.{u}} {U : X.O
 end AlgebraicGeometry
 
 end
+end Stacks

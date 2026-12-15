@@ -114,13 +114,15 @@ which instance synthesis cannot decompose.
 * [Stacks Project, Tag 0F6M](https://stacks.math.columbia.edu/tag/0F6M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v t
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- The coefficient group of the integral trace map: the integers, lifted to a universe `t`; this
 library takes for `t` the universe `max (u + 1) v` in which it computes étale cohomology. -/
@@ -161,7 +163,7 @@ public theorem colimit_ι_eqToHom_map_desc {J J' : Type*} [Category J] [Category
 
 section ConstantSheaf
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (A : Type (max (u + 1) v)) [AddCommGroup A]
 
 /-- A section of the constant abelian sheaf over an object of the small étale site, read as a
@@ -331,13 +333,13 @@ end Sections
 section Generator
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   {w : X.obj → ℤ} (hw : IsWeighting (B.inclusion.map f) w)
 
 /-- Two fibre integrals of equal sections agree. The section of a fibre integral is an implicit
 argument determined by the proof that it is locally constant, so this is the congruence lemma
 that proof has to be transported along. -/
-public theorem fibreIntegral_congr_section {U Vs Xs : Scheme.{u}} (hh : U ⟶ Xs) (π : U ⟶ Vs)
+public theorem fibreIntegral_congr_section {U Vs Xs : AlgebraicGeometry.Scheme.{u}} (hh : U ⟶ Xs) (π : U ⟶ Vs)
     (ω : Xs → ℤ) {s₁ s₂ : U → ℤ} (h₁ : IsLocallyConstant s₁) (h₂ : IsLocallyConstant s₂)
     (hs : s₁ = s₂) : fibreIntegral hh π ω h₁ = fibreIntegral hh π ω h₂ := by
   subst hs
@@ -411,7 +413,7 @@ end Generator
 section Shrink
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   {w : X.obj → ℤ} (hw : IsWeighting (B.inclusion.map f) w)
 
 /-- **The fibre integral is unchanged when the support is enlarged.** Enlarging the support
@@ -423,36 +425,36 @@ public theorem fibreIntegral_shrink (V : SmallEtale B Y.obj Y.property)
     {s : (finiteSupportOpen B f V E).toScheme → ℤ} (hs : IsLocallyConstant s)
     (hsupp : ∀ x, s x ≠ 0 → x ∈ (finiteSupportOpen B f V E).ι.base ⁻¹' E.val)
     {s' : (finiteSupportOpen B f V E').toScheme → ℤ} (hs' : IsLocallyConstant s')
-    (hss' : ∀ y, s' y = s ((Scheme.homOfLE _ hle).base y)) :
+    (hss' : ∀ y, s' y = s ((AlgebraicGeometry.Scheme.homOfLE _ hle).base y)) :
     fibreIntegral (finiteSupportChartToSource B f V E')
         (finiteSupportChartProj B f V E') w hs' =
       fibreIntegral (finiteSupportChartToSource B f V E)
         (finiteSupportChartProj B f V E) w hs := by
-  have hι : Scheme.homOfLE _ hle ≫ (finiteSupportOpen B f V E).ι =
-      (finiteSupportOpen B f V E').ι := Scheme.homOfLE_ι _ hle
+  have hι : AlgebraicGeometry.Scheme.homOfLE _ hle ≫ (finiteSupportOpen B f V E).ι =
+      (finiteSupportOpen B f V E').ι := AlgebraicGeometry.Scheme.homOfLE_ι _ hle
   have hpt : ∀ y : (finiteSupportOpen B f V E').toScheme,
-      (finiteSupportOpen B f V E).ι.base ((Scheme.homOfLE _ hle).base y) =
-        (finiteSupportOpen B f V E').ι.base y := fun y => Scheme.homOfLE_apply hle y
-  have hsrccomp : Scheme.homOfLE _ hle ≫ finiteSupportChartToSource B f V E =
+      (finiteSupportOpen B f V E).ι.base ((AlgebraicGeometry.Scheme.homOfLE _ hle).base y) =
+        (finiteSupportOpen B f V E').ι.base y := fun y => AlgebraicGeometry.Scheme.homOfLE_apply hle y
+  have hsrccomp : AlgebraicGeometry.Scheme.homOfLE _ hle ≫ finiteSupportChartToSource B f V E =
       finiteSupportChartToSource B f V E' := (reassoc_of% hι) (baseChangeChartToSource B f V)
-  have hprojcomp : Scheme.homOfLE _ hle ≫ finiteSupportChartProj B f V E =
+  have hprojcomp : AlgebraicGeometry.Scheme.homOfLE _ hle ≫ finiteSupportChartProj B f V E =
       finiteSupportChartProj B f V E' := (reassoc_of% hι) (baseChangeChartProj B f V)
   have hsrcpt : ∀ y : (finiteSupportOpen B f V E').toScheme,
       finiteSupportChartToSource B f V E' y =
-        finiteSupportChartToSource B f V E ((Scheme.homOfLE _ hle).base y) := by
+        finiteSupportChartToSource B f V E ((AlgebraicGeometry.Scheme.homOfLE _ hle).base y) := by
     intro y
     rw [← hsrccomp]
     rfl
   have hsupp' : ∀ y, s' y ≠ 0 → y ∈ (finiteSupportOpen B f V E').ι.base ⁻¹' E'.val := by
     intro y hy
-    have hy' : s ((Scheme.homOfLE _ hle).base y) ≠ 0 := by
+    have hy' : s ((AlgebraicGeometry.Scheme.homOfLE _ hle).base y) ≠ 0 := by
       rwa [← hss' y]
     change (finiteSupportOpen B f V E').ι.base y ∈ E'.val
     rw [← hpt y]
     exact hEE' (hsupp _ hy')
   have hrange : ∀ x : (finiteSupportOpen B f V E).toScheme,
       s x * w (finiteSupportChartToSource B f V E x) ≠ 0 →
-        x ∈ Set.range (Scheme.homOfLE _ hle).base := by
+        x ∈ Set.range (AlgebraicGeometry.Scheme.homOfLE _ hle).base := by
     intro x hx
     have hs0 : s x ≠ 0 := fun h0 => hx (by rw [h0, zero_mul])
     have hmem : (finiteSupportOpen B f V E).ι.base x ∈
@@ -460,9 +462,9 @@ public theorem fibreIntegral_shrink (V : SmallEtale B Y.obj Y.property)
           Set ((SmallEtale.toScheme B X.obj X.property).obj (baseChange B f V))) :=
       subset_supportOpen B X.obj X.property (baseChange B f V) E'.val
         (finiteSupport_isLocallyClosed B f V E') (hEE' (hsupp x hs0))
-    exact ⟨⟨_, hmem⟩, Subtype.ext (Scheme.homOfLE_apply hle _)⟩
+    exact ⟨⟨_, hmem⟩, Subtype.ext (AlgebraicGeometry.Scheme.homOfLE_apply hle _)⟩
   have hshrink := separableDegreeWeightedFiberSum_comp_isOpenImmersion_of_support_subset
-    (Scheme.homOfLE _ hle) (finiteSupportChartProj B f V E)
+    (AlgebraicGeometry.Scheme.homOfLE _ hle) (finiteSupportChartProj B f V E)
     (fun x => s x * w (finiteSupportChartToSource B f V E x)) hrange
   rw [hprojcomp] at hshrink
   rw [fibreIntegral_eq_separableDegreeWeightedFiberSum_finiteSupportChart B f V E' w hs' hsupp',
@@ -471,9 +473,9 @@ public theorem fibreIntegral_shrink (V : SmallEtale B Y.obj Y.property)
   congr 1
   funext y
   rw [hss' y]
-  exact congrArg (fun z => s ((Scheme.homOfLE _ hle).base y) * w z) (hsrcpt y)
+  exact congrArg (fun z => s ((AlgebraicGeometry.Scheme.homOfLE _ hle).base y) * w z) (hsrcpt y)
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- The restriction of a supported section of the constant sheaf to the canonical open of a
 larger support is the section read along the inclusion of the two opens. -/
 public theorem integralTraceSectionFun_diagramMap (V : SmallEtale B Y.obj Y.property)
@@ -485,7 +487,7 @@ public theorem integralTraceSectionFun_diagramMap (V : SmallEtale B Y.obj Y.prop
           (locallyConstantSheafAb.{u, v} B X.obj X.property TraceCoeff) V).map h).hom a)
         z =
       integralTraceSectionFun.{u, v} B f V E a
-        ((Scheme.homOfLE _ (supportOpen_antitone B X.obj X.property (baseChange B f V) E.val E'.val
+        ((AlgebraicGeometry.Scheme.homOfLE _ (supportOpen_antitone B X.obj X.property (baseChange B f V) E.val E'.val
           (finiteSupport_isLocallyClosed B f V E) (finiteSupport_isLocallyClosed B f V E')
           (leOfHom h) (finiteSupport_closedWithin B f V E E' (leOfHom h)))).base z) := by
   have := integralTraceSectionFun_comp_of_val_eq.{u, v} B f a _
@@ -544,14 +546,14 @@ variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
 /-- **A cartesian square restricted to an open and its preimage is cartesian.** The one piece of
 geometry in the naturality of the trace map: the canonical open of a support and the canonical
 open of its inverse image form a cartesian square over the square of base changes. -/
-public theorem isPullback_of_opens_preimage {Xv Xv' Vs Vs' : Scheme.{u}} {k : Xv' ⟶ Xv}
+public theorem isPullback_of_opens_preimage {Xv Xv' Vs Vs' : AlgebraicGeometry.Scheme.{u}} {k : Xv' ⟶ Xv}
     {π : Xv ⟶ Vs} {π' : Xv' ⟶ Vs'} {g : Vs' ⟶ Vs} (sq : IsPullback k π' π g)
     (U : Xv.Opens) (U' : Xv'.Opens) (hU : (U' : Set Xv') = k.base ⁻¹' (U : Set Xv))
     (m : U'.toScheme ⟶ U.toScheme) (hm : m ≫ U.ι = U'.ι ≫ k) :
     IsPullback m (U'.ι ≫ π') (U.ι ≫ π) g := by
   obtain rfl : U' = k ⁻¹ᵁ U := TopologicalSpace.Opens.ext hU
   have hmeq : m = k ∣_ U := by
-    rw [← cancel_mono U.ι, hm, morphismRestrict_ι]
+    rw [← cancel_mono U.ι, hm, AlgebraicGeometry.morphismRestrict_ι]
   rw [hmeq]
   exact isPullback_morphismRestrict_comp sq U
 
@@ -607,7 +609,7 @@ end BaseChange
 section Presheaf
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   {w : X.obj → ℤ} (hw : IsWeighting (B.inclusion.map f) w)
 
 /-- **The fibre integral is compatible with base change of the étale test object.** This is the
@@ -627,7 +629,7 @@ public theorem integralTraceGenerator_baseChange {V V' : SmallEtale B Y.obj Y.pr
         (((SmallEtale.toScheme B Y.obj Y.property).map g).base y) := by
   obtain ⟨Z, i, hi, hZ, hrange⟩ :=
     exists_isClosedImmersion_isFinite_range_finiteSupportChart B f V E
-  have hi' : IsClosedImmersion i := hi
+  have hi' : AlgebraicGeometry.IsClosedImmersion i := hi
   have hsq := isPullback_of_opens_preimage (isPullback_baseChangeChartProj_map B f g)
     (finiteSupportOpen B f V E)
     (finiteSupportOpen B f V' (finiteSupportBaseChange B f
@@ -834,3 +836,4 @@ end Presheaf
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

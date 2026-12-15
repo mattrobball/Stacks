@@ -83,24 +83,26 @@ Stacks 06D7), which the family has by hypothesis and the glued 1-morphism inheri
 * [Stacks Project, Tag 0DLN](https://stacks.math.columbia.edu/tag/0DLN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w t
 
 
 section Sigma
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The coproduct of a family of objects of the big fppf category of `S`, when the big fppf site
 contains the coproduct of the underlying schemes. -/
 def sigmaOver {ι : Type u} (W : ι → BigFppfOver B S hS)
     (hW : B.Contains (∐ fun i => (W i).left.obj)) : BigFppfOver B S hS :=
-  Over.mk (ObjectProperty.homMk (Sigma.desc fun i => B.inclusion.map (W i).hom) :
+  Over.mk (ObjectProperty.homMk (Limits.Sigma.desc fun i => B.inclusion.map (W i).hom) :
     B.obj hW ⟶ B.obj hS)
 
 /-- The coprojections of `AlgebraicGeometry.Stack.sigmaOver`. -/
@@ -121,7 +123,7 @@ theorem toScheme_map_sigmaOverι {ι : Type u} (W : ι → BigFppfOver B S hS)
 `AlgebraicGeometry.Stack.sigmaOverι B S hS W hW i` is an open immersion. -/
 instance isOpenImmersion_sigmaOverι {ι : Type u} (W : ι → BigFppfOver B S hS)
     (hW : B.Contains (∐ fun i => (W i).left.obj)) (i : ι) :
-    IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (sigmaOverι B S hS W hW i)) := by
+    _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (sigmaOverι B S hS W hW i)) := by
   change _root_.AlgebraicGeometry.IsOpenImmersion (Sigma.ι (fun j => (W j).left.obj) i)
   infer_instance
 
@@ -131,10 +133,10 @@ theorem exists_sigmaOverι_apply {ι : Type u} (W : ι → BigFppfOver B S hS)
     (hW : B.Contains (∐ fun i => (W i).left.obj))
     (x : (BigFppfOver.toScheme B S hS).obj (sigmaOver B S hS W hW)) :
     ∃ i, x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (sigmaOverι B S hS W hW i)) := by
-  obtain ⟨⟨i, y⟩, h⟩ := (sigmaMk (fun i => (W i).left.obj)).surjective x
+  obtain ⟨⟨i, y⟩, h⟩ := (AlgebraicGeometry.sigmaMk (fun i => (W i).left.obj)).surjective x
   refine ⟨i, y, ?_⟩
   rw [toScheme_map_sigmaOverι]
-  exact (sigmaMk_mk (fun j => (W j).left.obj) i y).symm.trans h
+  exact (AlgebraicGeometry.sigmaMk_mk (fun j => (W j).left.obj) i y).symm.trans h
 
 /-- The empty sieve on an object of the big fppf category of `S` whose underlying scheme is empty
 is a covering sieve. -/
@@ -163,18 +165,18 @@ theorem bot_mem_topology_of_sigmaOverι {ι : Type u} (W : ι → BigFppfOver B 
       T.map b ≫ Sigma.ι (fun j => (W j).left.obj) k := by
     change T.map a ≫ T.map (sigmaOverι B S hS W hW i) = T.map b ≫ T.map (sigmaOverι B S hS W hW k)
     rw [← T.map_comp, ← T.map_comp, hab]
-  exact bot_mem_topology_of_isEmpty B S hS (isEmpty_of_commSq_sigmaι_of_ne ⟨hh⟩ hik)
+  exact bot_mem_topology_of_isEmpty B S hS (AlgebraicGeometry.isEmpty_of_commSq_sigmaι_of_ne ⟨hh⟩ hik)
 
-open CategoryTheory.Functor in
+open _root_.CategoryTheory.Functor in
 /-- **Gluing objects of a stack over a coproduct.** Objects of a stack in groupoids for the fppf
 topology over the members of a family glue to an object over their coproduct. -/
 theorem exists_fiber_sigmaOver {D : Type w} [Category.{v} D] (p : D ⥤ BigFppfOver B S hS)
-    (hp : p.IsStackInGroupoids.{u + 1} (BigFppfOver.topology B S hS))
+    (hp : (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} p (BigFppfOver.topology B S hS)))
     {ι : Type u} (W : ι → BigFppfOver B S hS)
     (hW : B.Contains (∐ fun i => (W i).left.obj)) (xs : ∀ i, p.Fiber (W i)) :
     haveI : p.IsFibered := hp.isFiberedInGroupoids.isFibered
     ∃ x : p.Fiber (sigmaOver B S hS W hW),
-      ∀ i, Nonempty (pullbackFiber p x (sigmaOverι B S hS W hW i) ≅ xs i) := by
+      ∀ i, Nonempty (CategoryTheory.Functor.pullbackFiber p x (sigmaOverι B S hS W hW i) ≅ xs i) := by
   let : p.IsFibered := hp.isFiberedInGroupoids.isFibered
   let X' : ULift.{u + 1} ι → BigFppfOver B S hS := fun i => W i.down
   let j' : ∀ i, X' i ⟶ sigmaOver B S hS W hW := fun i => sigmaOverι B S hS W hW i.down
@@ -194,7 +196,7 @@ end Sigma
 
 section Smooth
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Smoothness of a scheme chart is local on its source for Zariski coverings.** Let
 `g : (Sch/W) ⟶ 𝒳` be a 1-morphism representable by algebraic spaces and let `j i : U i ⟶ W`
@@ -207,11 +209,11 @@ Stacks 04XC: it is represented by an algebraic space `F`, the base changes of th
 presheaves of a 2-fibre product), and `F i ⟶ F ⟶ 𝒵` represents the base change of the composite
 `(Sch/U i) ⟶ 𝒳`, because pasting two 2-fibre product squares gives one. -/
 theorem hasRelativeProperty_smooth_of_openCover
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     {W : BigFppfOver B S hS} (g : schemeFibredCategory B S hS W ⟶ 𝒳)
     (hg : IsRepresentableByAlgebraicSpaces B S hS g.hom)
     {ι : Type u} (U : ι → BigFppfOver B S hS) (j : ∀ i, U i ⟶ W)
-    (hj : ∀ i, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (j i)))
+    (hj : ∀ i, _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (j i)))
     (hcover : ∀ w : W.left.obj, ∃ i u, ((BigFppfOver.toScheme B S hS).map (j i)) u = w)
     (hsmooth : ∀ i, IsRelativelySmooth B S hS (schemeFibredCategoryMap B S hS (j i) ≫ g)) :
     HasRelativeProperty.{u, u, u + 1, u} B S hS (Space.smoothMorphismProperty B S hS) g hg := by
@@ -219,15 +221,15 @@ theorem hasRelativeProperty_smooth_of_openCover
     (Space.smoothMorphismProperty B S hS) g hg ?_
   intro 𝒵 _h𝒵 g' Q hQ F G hF hG eF eG
   let rW := representingMap B S hS Q.pt (schemeFibredCategory B S hS W) F (yoneda.obj W) eF
-    (PresheafOfCategories.sliceElementsEquivalenceOver W) Q.snd
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W) Q.snd
   have key : ∀ i, ∃ (Fi : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_ : IsAlgebraicSpace B S hS Fi)
       (q : Fi ⟶ F) (r : Fi ⟶ yoneda.obj (U i)),
       IsPullback q r rW (yoneda.map (j i)) ∧
         Space.IsSmooth B S hS (q ≫ representingMap B S hS Q.pt 𝒵 F G eF eG Q.fst) := by
     intro i
     let ji := schemeFibredCategoryMap B S hS (j i)
-    let T := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} Q.snd ji
-    have hT := CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    let T := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} Q.snd ji
+    have hT := CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       Q.snd ji
     obtain ⟨Fi, hFi, ⟨eFi⟩⟩ := isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u}
       B S hS _ _ _ ji Q.snd T hT
@@ -235,16 +237,16 @@ theorem hasRelativeProperty_smooth_of_openCover
     obtain ⟨hrep, hP⟩ := hsmooth i
     have h1 := prop_representingMap_of_hasRelativeProperty B S hS
       (Space.smoothMorphismProperty B S hS) _ hrep hP 𝒵 g' (Q.paste T)
-      (Bicategory.isTwoFibreProduct_paste hQ hT) Fi G hFi hG eFi eG
+      (CategoryTheory.Bicategory.isTwoFibreProduct_paste hQ hT) Fi G hFi hG eFi eG
     have : (twoFibreProductStructureFunctor B S hS Q.pt (schemeFibredCategory B S hS (U i))
         (schemeFibredCategory B S hS W) Q.snd ji).IsFibered := T.pt.property.isFibered
     have hpb := isPullback_representingMap_twoFibreProduct B S hS Q.pt
       (schemeFibredCategory B S hS (U i)) (schemeFibredCategory B S hS W) F (yoneda.obj (U i))
-      (yoneda.obj W) eF (PresheafOfCategories.sliceElementsEquivalenceOver (U i))
-      (PresheafOfCategories.sliceElementsEquivalenceOver W) Q.snd ji Fi eFi
+      (yoneda.obj W) eF (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver (U i))
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W) Q.snd ji Fi eFi
     refine ⟨Fi, hFi, representingMap B S hS T.pt Q.pt Fi F eFi eF T.fst,
       representingMap B S hS T.pt (schemeFibredCategory B S hS (U i)) Fi (yoneda.obj (U i)) eFi
-        (PresheafOfCategories.sliceElementsEquivalenceOver (U i)) T.snd, ?_, ?_⟩
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver (U i)) T.snd, ?_, ?_⟩
     · have hji := representingMap_schemeFibredCategoryMap B S hS (j i)
       rw [hji] at hpb
       exact hpb.flip
@@ -255,10 +257,10 @@ theorem hasRelativeProperty_smooth_of_openCover
   have hopen : ∀ i, Space.IsOpenImmersion B S hS (q i) := by
     intro i
     have hst := BigFppfOver.isStableUnderBaseChange_inverseImage B S hS
-      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     have hbc := MorphismProperty.relative_isStableUnderBaseChange
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) (F := yoneda)
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback (hpb i).flip
       ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ (j i)).2 (hj i))
@@ -270,16 +272,16 @@ end Smooth
 
 section Charts
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The 2-Yoneda 1-morphism of an object evaluates back to that object. -/
 theorem nonempty_twoYonedaEvaluation_objectMorphism_iso
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     {U : BigFppfOver B S hS} (x : 𝒳.val.p.Fiber U) :
-    Nonempty ((𝒳.val.p.twoYonedaEvaluation U).obj (objectMorphism B S hS 𝒳 x).hom ≅ x) := by
+    Nonempty (((CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.p U)).obj (objectMorphism B S hS 𝒳 x).hom ≅ x) := by
   have h : 𝒳.val.p.IsHomLift (𝟙 U)
-      (Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids U x (Over.mk (𝟙 U))).φ :=
-    (Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids U x
+      (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids U x (Over.mk (𝟙 U))).φ :=
+    (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids U x
       (Over.mk (𝟙 U))).isStronglyCartesian.toIsHomLift
   exact ⟨fiberIsoOfHomLift B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids U _ h⟩
 
@@ -287,14 +289,14 @@ theorem nonempty_twoYonedaEvaluation_objectMorphism_iso
 values at the identity are isomorphic: the evaluation functor of the 2-Yoneda lemma
 (Stacks 004B) is an equivalence. -/
 theorem nonempty_iso_of_twoYonedaEvaluation_iso
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     {U : BigFppfOver B S hS} (a b : schemeFibredCategory B S hS U ⟶ 𝒳)
-    (e : (𝒳.val.p.twoYonedaEvaluation U).obj a.hom ≅
-      (𝒳.val.p.twoYonedaEvaluation U).obj b.hom) :
+    (e : ((CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.p U)).obj a.hom ≅
+      ((CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.p U)).obj b.hom) :
     Nonempty (a ≅ b) := by
-  have := Functor.twoYonedaEvaluation_isEquivalence 𝒳.val.p 𝒳.isFiberedInGroupoids U
+  have := CategoryTheory.Functor.twoYonedaEvaluation_isEquivalence 𝒳.val.p 𝒳.isFiberedInGroupoids U
   exact ⟨Bicategory.InducedBicategory.isoMk
-    ((𝒳.val.p.twoYonedaEvaluation U).preimageIso e)⟩
+    (((CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.p U)).preimageIso e)⟩
 
 /-- **A family of smooth scheme charts glued along a coproduct.** Let `a i : (Sch/W i) ⟶ 𝒳` be
 1-morphisms into a stack in groupoids over the big fppf site of `S`, and suppose the site contains
@@ -303,27 +305,27 @@ restriction to each `W i` is 2-isomorphic to `a i`: the objects of `𝒳` over t
 `a i` glue, by the stack condition for the Zariski covering of `W` by the `W i`, whose overlaps are
 empty. -/
 theorem exists_sigmaOver_hom
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
-    (hstack : 𝒳.val.p.IsStack (BigFppfOver.topology B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (hstack : (CategoryTheory.Functor.IsStack 𝒳.val.p (BigFppfOver.topology B S hS)))
     {ι : Type u} (W : ι → BigFppfOver B S hS) (a : ∀ i, schemeFibredCategory B S hS (W i) ⟶ 𝒳)
     (hW : B.Contains (∐ fun i => (W i).left.obj)) :
     ∃ g : schemeFibredCategory B S hS (sigmaOver B S hS W hW) ⟶ 𝒳,
       ∀ i, Nonempty (a i ≅ schemeFibredCategoryMap B S hS (sigmaOverι B S hS W hW i) ≫ g) := by
-  have hp : 𝒳.val.p.IsStackInGroupoids.{u + 1} (BigFppfOver.topology B S hS) :=
+  have hp : (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} 𝒳.val.p (BigFppfOver.topology B S hS)) :=
     hstack.isStackInGroupoids 𝒳.isFiberedInGroupoids
   let : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   obtain ⟨z, hz⟩ := exists_fiber_sigmaOver B S hS 𝒳.val.p hp W hW
-    (fun i => (𝒳.val.p.twoYonedaEvaluation (W i)).obj (a i).hom)
+    (fun i => ((CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.p (W i))).obj (a i).hom)
   refine ⟨objectMorphism B S hS 𝒳 z, fun i => ?_⟩
   let ιi := sigmaOverι B S hS W hW i
   obtain ⟨e₁⟩ := nonempty_objectMorphism_iso_of_isHomLift B S hS 𝒳 z
-    (Functor.pullbackFiber 𝒳.val.p z ιi) ιi (Functor.IsPreFibered.pullbackMap z.property
+    (CategoryTheory.Functor.pullbackFiber 𝒳.val.p z ιi) ιi (Functor.IsPreFibered.pullbackMap z.property
         ιi) inferInstance
   obtain ⟨e₂⟩ := hz i
   obtain ⟨e₃⟩ := nonempty_twoYonedaEvaluation_objectMorphism_iso B S hS 𝒳
-    (Functor.pullbackFiber 𝒳.val.p z ιi)
+    (CategoryTheory.Functor.pullbackFiber 𝒳.val.p z ιi)
   obtain ⟨e₄⟩ := nonempty_iso_of_twoYonedaEvaluation_iso B S hS 𝒳 (a i)
-    (objectMorphism B S hS 𝒳 (Functor.pullbackFiber 𝒳.val.p z ιi)) (e₂.symm ≪≫ e₃.symm)
+    (objectMorphism B S hS 𝒳 (CategoryTheory.Functor.pullbackFiber 𝒳.val.p z ιi)) (e₂.symm ≪≫ e₃.symm)
   exact ⟨e₄ ≪≫ e₁⟩
 
 /-- **An algebraic stack from smooth scheme charts whose coproduct is in the site.** Let `𝒳` be a
@@ -338,8 +340,8 @@ This is the step "set `W = ∐ W i`; we obtain a surjective smooth morphism `W �
 of Stacks 0DLN. The hypothesis that the site contains the coproduct is the set-theoretic content
 of that step; see the module docstring. -/
 theorem isAlgebraicStack_of_sigmaCharts
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    (hstack : 𝒳.val.p.IsStack (BigFppfOver.topology B S hS))
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    (hstack : (CategoryTheory.Functor.IsStack 𝒳.val.p (BigFppfOver.topology B S hS)))
     (hdiag : HasRepresentableDiagonal B S hS 𝒳)
     {ι : Type u} (W : ι → BigFppfOver B S hS) (a : ∀ i, schemeFibredCategory B S hS (W i) ⟶ 𝒳)
     (hsmooth : ∀ i, IsRelativelySmooth B S hS (a i))
@@ -348,7 +350,7 @@ theorem isAlgebraicStack_of_sigmaCharts
         ∃ (i : ι) (V : BigFppfOver B S hS), IsFieldObject B S hS V ∧
           ∃ (f : V ⟶ U) (x : (schemeFibredCategory B S hS (W i)).val.obj),
             (schemeFibredCategory B S hS (W i)).val.p.obj x = V ∧
-            ∃ α : (CatFiberedInGroupoids.homFunctor (a i)).obj x ⟶ y, 𝒳.val.p.IsHomLift f α)
+            ∃ α : (CategoryTheory.CatFiberedInGroupoids.homFunctor (a i)).obj x ⟶ y, 𝒳.val.p.IsHomLift f α)
     (hW : B.Contains (∐ fun i => (W i).left.obj)) :
     IsAlgebraicStack.{u, w} B S hS 𝒳.val := by
   obtain ⟨g, hg⟩ := exists_sigmaOver_hom B S hS 𝒳 hstack W a hW
@@ -383,3 +385,4 @@ end Charts
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

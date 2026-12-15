@@ -144,7 +144,7 @@ variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C]
 along monomorphisms: if every morphism into `Y` from an object satisfying `P` vanishes and
 `g : X ⟶ Y` is a monomorphism, then every morphism into `X` from an object satisfying `P`
 vanishes. -/
-private lemma rightOrthogonal_of_mono (P : ObjectProperty C) {X Y : C} (g : X ⟶ Y) [Mono g]
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.rightOrthogonal_of_mono (P : ObjectProperty C) {X Y : C} (g : X ⟶ Y) [Mono g]
     (hY : P.rightOrthogonal Y) : P.rightOrthogonal X :=
   fun _ f hA ↦ zero_of_comp_mono g (hY (f ≫ g) hA)
 
@@ -152,7 +152,7 @@ private lemma rightOrthogonal_of_mono (P : ObjectProperty C) {X Y : C} (g : X �
 along epimorphisms: if every morphism out of `Y` into an object satisfying `P` vanishes and
 `g : Y ⟶ X` is an epimorphism, then every morphism out of `X` into an object satisfying `P`
 vanishes. -/
-private lemma leftOrthogonal_of_epi (P : ObjectProperty C) {X Y : C} (g : Y ⟶ X) [Epi g]
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.leftOrthogonal_of_epi (P : ObjectProperty C) {X Y : C} (g : Y ⟶ X) [Epi g]
     (hY : P.leftOrthogonal Y) : P.leftOrthogonal X :=
   fun _ f hB ↦ zero_of_epi_comp g (hY (g ≫ f) hB)
 
@@ -162,13 +162,13 @@ objects. Then both the right orthogonal `P.rightOrthogonal` and the left orthogo
 strictly full subcategories of `C`. This is the saturation step of [Stacks, Tag 0FXC], whose full
 statement is
 `isClosedUnderIsomorphisms_isSaturated_isTriangulated_rightOrthogonal_and_leftOrthogonal`. -/
-theorem isStableUnderRetracts_rightOrthogonal_and_leftOrthogonal (P : ObjectProperty C) :
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.isStableUnderRetracts_rightOrthogonal_and_leftOrthogonal (P : ObjectProperty C) :
     P.rightOrthogonal.IsStableUnderRetracts ∧ P.leftOrthogonal.IsStableUnderRetracts :=
-  ⟨⟨fun h hY ↦ rightOrthogonal_of_mono P h.i hY⟩, ⟨fun h hY ↦ leftOrthogonal_of_epi P h.r hY⟩⟩
+  ⟨⟨fun h hY ↦ Stacks.CategoryTheory.ObjectProperty.rightOrthogonal_of_mono P h.i hY⟩, ⟨fun h hY ↦ Stacks.CategoryTheory.ObjectProperty.leftOrthogonal_of_epi P h.r hY⟩⟩
 
 /-- If no nonzero morphism goes from `A` to `B`, then `B` is contained in the right orthogonal
 of `A`. -/
-private lemma le_rightOrthogonal_of_le_leftOrthogonal {A B : ObjectProperty C}
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.le_rightOrthogonal_of_le_leftOrthogonal {A B : ObjectProperty C}
     (hAB : A ≤ B.leftOrthogonal) : B ≤ A.rightOrthogonal :=
   fun _ hY _ f hX ↦ hAB _ hX f hY
 
@@ -183,7 +183,7 @@ variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
 /-- The universal arrow criterion for the existence of a right adjoint: if for every object `X`
 of `C` there is an object `G X` of `D` and a morphism `u X : F.obj (G X) ⟶ X` through which every
 morphism `F.obj S ⟶ X` factors uniquely, then `F` has a right adjoint. -/
-private lemma isLeftAdjoint_of_bijective_postcomp (F : D ⥤ C) (G : C → D)
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.isLeftAdjoint_of_bijective_postcomp (F : D ⥤ C) (G : C → D)
     (u : ∀ X : C, F.obj (G X) ⟶ X)
     (hu : ∀ (X : C) (S : D), Function.Bijective fun k : S ⟶ G X ↦ F.map k ≫ u X) :
     F.IsLeftAdjoint := by
@@ -197,7 +197,7 @@ private lemma isLeftAdjoint_of_bijective_postcomp (F : D ⥤ C) (G : C → D)
 /-- The universal arrow criterion for the existence of a left adjoint: if for every object `X`
 of `C` there is an object `F X` of `D` and a morphism `u X : X ⟶ G.obj (F X)` through which every
 morphism `X ⟶ G.obj S` factors uniquely, then `G` has a left adjoint. -/
-private lemma isRightAdjoint_of_bijective_precomp (G : D ⥤ C) (F : C → D)
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.isRightAdjoint_of_bijective_precomp (G : D ⥤ C) (F : C → D)
     (u : ∀ X : C, X ⟶ G.obj (F X))
     (hu : ∀ (X : C) (S : D), Function.Bijective fun k : F X ⟶ S ↦ u X ≫ G.map k) :
     G.IsRightAdjoint :=
@@ -207,7 +207,7 @@ private lemma isRightAdjoint_of_bijective_precomp (G : D ⥤ C) (F : C → D)
 /-- The unit of an adjunction with fully faithful right adjoint is a universal arrow into the
 image of that adjoint: pre-composition with `adj.unit.app X` is a bijection
 `Hom(R L X, R S) = Hom(X, R S)`. -/
-private lemma bijective_precomp_unit {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R)
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.bijective_precomp_unit {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R)
     (hR : R.FullyFaithful) (X : C) (S : D) :
     Function.Bijective fun g : R.obj (L.obj X) ⟶ R.obj S ↦ adj.unit.app X ≫ g := by
   have h : (fun g : R.obj (L.obj X) ⟶ R.obj S ↦ adj.unit.app X ≫ g) =
@@ -220,7 +220,7 @@ private lemma bijective_precomp_unit {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R)
 /-- The composite of the inclusion of a property of objects with a functor `L` is an equivalence
 as soon as `L` is bijective on morphisms between objects of the property and the composite is
 essentially surjective. -/
-private lemma isEquivalence_ι_comp_of_map_bijective {P : ObjectProperty C} (L : C ⥤ D)
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.isEquivalence_ι_comp_of_map_bijective {P : ObjectProperty C} (L : C ⥤ D)
     (hL : ∀ X Y : P.FullSubcategory, Function.Bijective (L.map : (X.obj ⟶ Y.obj) → _))
     (hs : (P.ι ⋙ L).EssSurj) : (P.ι ⋙ L).IsEquivalence := by
   refine ⟨⟨fun {X Y} f g hfg ↦ ObjectProperty.hom_ext _ ((hL X Y).1 hfg)⟩, ⟨fun {X Y} f ↦ ?_⟩, hs⟩
@@ -235,7 +235,7 @@ variable {C : Type u} [Category.{v} C]
 
 /-- Bijectivity of post-composition with a morphism transports along bijections of hom-sets that
 are compatible with the two morphisms. -/
-private lemma bijective_postcomp_of_bijective {D : Type u'} [Category.{v'} D]
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.bijective_postcomp_of_bijective {D : Type u'} [Category.{v'} D]
     {P X Y : C} {P' X' Y' : D} {f : X ⟶ Y} {f' : X' ⟶ Y'}
     (a : (P ⟶ X) ≃ (P' ⟶ X')) (b : (P ⟶ Y) ≃ (P' ⟶ Y'))
     (hab : ∀ g : P ⟶ X, a g ≫ f' = b (g ≫ f))
@@ -251,10 +251,10 @@ variable [HasShift C ℤ]
 
 /-- If post-composition with `f : X ⟶ Y` is bijective on morphisms out of `P⟦-n⟧`, then
 post-composition with `f⟦n⟧'` is bijective on morphisms out of `P`. -/
-private lemma bijective_postcomp_shift {P X Y : C} (f : X ⟶ Y) (n : ℤ)
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.bijective_postcomp_shift {P X Y : C} (f : X ⟶ Y) (n : ℤ)
     (h : Function.Bijective fun g : P⟦-n⟧ ⟶ X ↦ g ≫ f) :
     Function.Bijective fun g : P ⟶ X⟦n⟧ ↦ g ≫ f⟦n⟧' :=
-  bijective_postcomp_of_bijective
+  Stacks.CategoryTheory.ObjectProperty.bijective_postcomp_of_bijective
     ((shiftEquiv' C (-n) n (neg_add_cancel n)).toAdjunction.homEquiv P X)
     ((shiftEquiv' C (-n) n (neg_add_cancel n)).toAdjunction.homEquiv P Y)
     (fun g ↦ ((shiftEquiv' C (-n) n (neg_add_cancel n)).toAdjunction.homEquiv_naturality_right
@@ -275,7 +275,7 @@ strictly full (closed under isomorphisms) and triangulated, and the inclusion
 if and only if every object `X` of `C` fits in a distinguished triangle `A' ⟶ X ⟶ B ⟶ A'⟦1⟧` with
 `A'` satisfying `A` and `B` in the right orthogonal of `A`, and it then forces `A = ᗮ(Aᗮ)`. -/
 @[stacks 0FXD]
-public class IsRightAdmissible (A : ObjectProperty C) : Prop extends
+public class _root_.Stacks.CategoryTheory.ObjectProperty.IsRightAdmissible (A : ObjectProperty C) : Prop extends
   A.IsClosedUnderIsomorphisms, A.IsTriangulated, A.ι.IsLeftAdjoint
 
 /-- A property `A` of the objects of a pretriangulated category `C` is *left admissible* if it is
@@ -284,15 +284,15 @@ strictly full (closed under isomorphisms) and triangulated, and the inclusion
 if and only if every object `X` of `C` fits in a distinguished triangle `A' ⟶ X ⟶ B ⟶ A'⟦1⟧` with
 `A'` in the left orthogonal of `A` and `B` satisfying `A`, and it then forces `A = (ᗮA)ᗮ`. -/
 @[stacks 0FXD]
-public class IsLeftAdmissible (A : ObjectProperty C) : Prop extends
+public class _root_.Stacks.CategoryTheory.ObjectProperty.IsLeftAdmissible (A : ObjectProperty C) : Prop extends
   A.IsClosedUnderIsomorphisms, A.IsTriangulated, A.ι.IsRightAdjoint
 
 /-- A property `A` of the objects of a pretriangulated category `C` is *two-sided admissible* if
 it is both right and left admissible, i.e. `A` is a strictly full triangulated subcategory whose
 inclusion `A.ι : A.FullSubcategory ⥤ C` has both a right and a left adjoint. -/
 @[stacks 0FXD]
-public class IsTwoSidedAdmissible (A : ObjectProperty C) : Prop extends
-  A.IsRightAdmissible, A.IsLeftAdmissible
+public class _root_.Stacks.CategoryTheory.ObjectProperty.IsTwoSidedAdmissible (A : ObjectProperty C) : Prop extends
+  (Stacks.CategoryTheory.ObjectProperty.IsRightAdmissible A), (Stacks.CategoryTheory.ObjectProperty.IsLeftAdmissible A)
 
 section RightOrthogonal
 
@@ -301,7 +301,7 @@ variable (A : ObjectProperty C) [A.IsStableUnderShift ℤ] {T : Triangle C}
 /-- **[Stacks, Tag 0CQQ]**, first implication. If the third object of a distinguished triangle
 lies in the right orthogonal of a shift-invariant `A`, then post-composition with the first
 morphism of the triangle is bijective on morphisms out of any object satisfying `A`. -/
-private lemma bijective_postcomp_mor₁_of_rightOrthogonal (hT : T ∈ distTriang C)
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.bijective_postcomp_mor₁_of_rightOrthogonal (hT : T ∈ distTriang C)
     (hT₃ : A.rightOrthogonal T.obj₃) {W : C} (hW : A W) :
     Function.Bijective fun g : W ⟶ T.obj₁ ↦ g ≫ T.mor₁ := by
   have hker : ∀ g : W ⟶ T.obj₁, g ≫ T.mor₁ = 0 → g = 0 := by
@@ -321,13 +321,13 @@ private lemma bijective_postcomp_mor₁_of_rightOrthogonal (hT : T ∈ distTrian
 /-- **[Stacks, Tag 0CQQ]**, converse implication. If post-composition with the first morphism of
 a distinguished triangle is bijective on morphisms out of every object satisfying a
 shift-invariant `A`, then the third object of the triangle lies in the right orthogonal of `A`. -/
-private lemma rightOrthogonal_obj₃_of_bijective (hT : T ∈ distTriang C)
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.rightOrthogonal_obj₃_of_bijective (hT : T ∈ distTriang C)
     (h : ∀ ⦃W : C⦄, A W → Function.Bijective fun g : W ⟶ T.obj₁ ↦ g ≫ T.mor₁) :
     A.rightOrthogonal T.obj₃ := by
   intro W k hW
   have hW' : A (W⟦(-1 : ℤ)⟧) := A.le_shift (-1) W hW
   have h₁ : k ≫ T.mor₃ = 0 := by
-    refine (bijective_postcomp_shift T.mor₁ 1 (h hW')).1 ?_
+    refine (Stacks.CategoryTheory.ObjectProperty.bijective_postcomp_shift T.mor₁ 1 (h hW')).1 ?_
     dsimp only
     rw [zero_comp, Category.assoc, comp_distTriang_mor_zero₃₁ T hT, comp_zero]
   obtain ⟨g, hg⟩ := Triangle.coyoneda_exact₃ T hT k h₁
@@ -346,11 +346,11 @@ case `A` is saturated, i.e. thick ([Stacks, Tag 05RB]), and the objects isomorph
 satisfying `A` are exactly the objects of the left orthogonal of `A.rightOrthogonal`, so a
 strictly full such `A` satisfies `A = ᗮ(Aᗮ)`. -/
 @[stacks 0CQS]
-theorem isLeftAdjoint_ι_iff_extensionProduct_rightOrthogonal_eq_top_and_isSaturated
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.isLeftAdjoint_ι_iff_extensionProduct_rightOrthogonal_eq_top_and_isSaturated
     (A : ObjectProperty C) [A.IsStableUnderShift ℤ] :
     (A.ι.IsLeftAdjoint ↔ A.extensionProduct A.rightOrthogonal = ⊤) ∧
       (A.extensionProduct A.rightOrthogonal = ⊤ →
-        A.IsSaturated ∧ A.isoClosure = A.rightOrthogonal.leftOrthogonal) := by
+        (Stacks.CategoryTheory.ObjectProperty.IsSaturated A) ∧ A.isoClosure = A.rightOrthogonal.leftOrthogonal) := by
   have hex : A.extensionProduct A.rightOrthogonal = ⊤ → ∀ X : C,
       ∃ (Y Z : C) (a : Y ⟶ X) (b : X ⟶ Z) (c : Z ⟶ Y⟦(1 : ℤ)⟧),
         Triangle.mk a b c ∈ distTriang C ∧ A Y ∧ A.rightOrthogonal Z :=
@@ -364,14 +364,14 @@ theorem isLeftAdjoint_ι_iff_extensionProduct_rightOrthogonal_eq_top_and_isSatur
       intro X _
       obtain ⟨B, g, h, hT⟩ := distinguished_cocone_triangle (adj.counit.app X)
       refine ⟨_, B, adj.counit.app X, g, h, hT, (A.ι.rightAdjoint.obj X).property,
-        rightOrthogonal_obj₃_of_bijective A hT (fun W hW ↦ ?_)⟩
+        Stacks.CategoryTheory.ObjectProperty.rightOrthogonal_obj₃_of_bijective A hT (fun W hW ↦ ?_)⟩
       exact ((A.fullyFaithfulι.homEquiv (X := (⟨W, hW⟩ : A.FullSubcategory))
         (Y := A.ι.rightAdjoint.obj X)).symm.trans (adj.homEquiv _ X).symm).bijective
     · -- (2) ⟹ (1): the first object of the triangle is the value of the right adjoint.
       intro htop
       choose Y Z a b c hT hY hZ using hex htop
-      refine isLeftAdjoint_of_bijective_postcomp A.ι (fun X ↦ ⟨Y X, hY X⟩) a (fun X S ↦ ?_)
-      exact (bijective_postcomp_mor₁_of_rightOrthogonal A (hT X) (hZ X) S.property).comp
+      refine Stacks.CategoryTheory.ObjectProperty.isLeftAdjoint_of_bijective_postcomp A.ι (fun X ↦ ⟨Y X, hY X⟩) a (fun X S ↦ ?_)
+      exact (Stacks.CategoryTheory.ObjectProperty.bijective_postcomp_mor₁_of_rightOrthogonal A (hT X) (hZ X) S.property).comp
         A.fullyFaithfulι.homEquiv.bijective
   · -- The final statement.
     intro htop
@@ -390,7 +390,7 @@ theorem isLeftAdjoint_ι_iff_extensionProduct_rightOrthogonal_eq_top_and_isSatur
       have := T.rotate.rotate.epi₂ hT'' hzero
       have := isSplitEpi_of_epi T.rotate.rotate.mor₂
       have hd : IsIso (biprod.desc T.rotate.rotate.mor₁ (section_ T.rotate.rotate.mor₂)) :=
-        isIso_biprod_desc_of_distTriang T.rotate.rotate hT'' _ (IsSplitEpi.id _)
+        Stacks.CategoryTheory.Pretriangulated.isIso_biprod_desc_of_distTriang T.rotate.rotate hT'' _ (IsSplitEpi.id _)
       -- the retraction `Y⟦1⟧ ⟶ Z` vanishes, since `Y⟦1⟧` satisfies `A` and `Z` is orthogonal
       have hfst : inv (biprod.desc T.rotate.rotate.mor₁ (section_ T.rotate.rotate.mor₂)) ≫
           biprod.fst = 0 := hZ _ (A.le_shift 1 Y hY)
@@ -404,7 +404,7 @@ theorem isLeftAdjoint_ι_iff_extensionProduct_rightOrthogonal_eq_top_and_isSatur
         exact (IsZero.iff_id_eq_zero _).2 hid
       have : IsIso T.mor₁ := (T.isZero₃_iff_isIso₁ hT).1 hZzero
       exact ⟨Y, hY, ⟨(asIso T.mor₁).symm⟩⟩
-    have := (isStableUnderRetracts_rightOrthogonal_and_leftOrthogonal A.rightOrthogonal).2
+    have := (Stacks.CategoryTheory.ObjectProperty.isStableUnderRetracts_rightOrthogonal_and_leftOrthogonal A.rightOrthogonal).2
     refine ⟨⟨fun hbip ↦ ?_, fun hbip ↦ ?_⟩, hiso⟩ <;> rw [hiso] at hbip ⊢
     · exact prop_of_retract _ ⟨biprod.inl, biprod.fst, by simp⟩ hbip
     · exact prop_of_retract _ ⟨biprod.inr, biprod.snd, by simp⟩ hbip
@@ -416,7 +416,7 @@ variable (B : ObjectProperty C)
 /-- Condition (2) of [Stacks, Tag 0CQT], unfolded: if `B.leftOrthogonal.extensionProduct B` is
 `⊤`, then every object `X` of `C` is the second object of a distinguished triangle whose first
 object lies in `B.leftOrthogonal` and whose third object satisfies `B`. -/
-private lemma exists_distTriang_of_extensionProduct_eq_top
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.exists_distTriang_of_extensionProduct_eq_top
     (htop : B.leftOrthogonal.extensionProduct B = ⊤) (X : C) :
     ∃ (A Z : C) (u : A ⟶ X) (v : X ⟶ Z) (w : Z ⟶ A⟦(1 : ℤ)⟧),
       Triangle.mk u v w ∈ distTriang C ∧ B.leftOrthogonal A ∧ B Z :=
@@ -428,7 +428,7 @@ variable [B.IsStableUnderShift ℤ] {T : Triangle C}
 object of a distinguished triangle lies in the left orthogonal of a shift-invariant `B`, then
 pre-composition with the second morphism of the triangle is bijective on morphisms into any
 object satisfying `B`. -/
-private lemma bijective_precomp_mor₂_of_leftOrthogonal (hT : T ∈ distTriang C)
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.bijective_precomp_mor₂_of_leftOrthogonal (hT : T ∈ distTriang C)
     (hT₁ : B.leftOrthogonal T.obj₁) {W : C} (hW : B W) :
     Function.Bijective fun g : T.obj₃ ⟶ W ↦ T.mor₂ ≫ g := by
   have hW' : B.leftOrthogonal.trW.isLocal W := by
@@ -440,7 +440,7 @@ private lemma bijective_precomp_mor₂_of_leftOrthogonal (hT : T ∈ distTriang 
 pre-composition with the second morphism of a distinguished triangle is bijective on morphisms
 into every object satisfying a shift-invariant `B`, then the first object of the triangle lies in
 the left orthogonal of `B`. -/
-private lemma leftOrthogonal_obj₁_of_bijective (hT : T ∈ distTriang C)
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.leftOrthogonal_obj₁_of_bijective (hT : T ∈ distTriang C)
     (h : ∀ ⦃W : C⦄, B W → Function.Bijective fun g : T.obj₃ ⟶ W ↦ T.mor₂ ≫ g) :
     B.leftOrthogonal T.obj₁ := by
   intro W k hW
@@ -464,7 +464,7 @@ private lemma leftOrthogonal_obj₁_of_bijective (hT : T ∈ distTriang C)
 orthogonal of `B.leftOrthogonal`, the object `A` is zero: the morphism `A ⟶ X` vanishes by
 orthogonality, so `B' ⟶ A⟦1⟧` is a split epimorphism, and its section vanishes because it goes
 from `A⟦1⟧`, which is in `B.leftOrthogonal`, to `B'`, which satisfies `B`. -/
-private lemma isZero_obj₁_of_rightOrthogonal_obj₂ (hT : T ∈ distTriang C)
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.isZero_obj₁_of_rightOrthogonal_obj₂ (hT : T ∈ distTriang C)
     (hT₁ : B.leftOrthogonal T.obj₁) (hT₂ : B.leftOrthogonal.rightOrthogonal T.obj₂)
     (hT₃ : B T.obj₃) : IsZero T.obj₁ := by
   have hmor₁ : T.mor₁ = 0 := hT₂ T.mor₁ hT₁
@@ -488,11 +488,11 @@ satisfying `B`, i.e. if and only if `B.leftOrthogonal.extensionProduct B = ⊤`;
 satisfying `B` are exactly the objects of the right orthogonal of `B.leftOrthogonal`, so a
 strictly full such `B` satisfies `B = (ᗮB)ᗮ`. -/
 @[stacks 0CQT]
-theorem isRightAdjoint_ι_iff_extensionProduct_leftOrthogonal_self_eq_top_and_isSaturated
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.isRightAdjoint_ι_iff_extensionProduct_leftOrthogonal_self_eq_top_and_isSaturated
     (B : ObjectProperty C) [B.IsStableUnderShift ℤ] :
     (B.ι.IsRightAdjoint ↔ B.leftOrthogonal.extensionProduct B = ⊤) ∧
       (B.leftOrthogonal.extensionProduct B = ⊤ →
-        B.IsSaturated ∧ B.isoClosure = B.leftOrthogonal.rightOrthogonal) := by
+        (Stacks.CategoryTheory.ObjectProperty.IsSaturated B) ∧ B.isoClosure = B.leftOrthogonal.rightOrthogonal) := by
   refine ⟨⟨fun _ ↦ ?_, fun htop ↦ ?_⟩, fun htop ↦ ?_⟩
   · -- (1) ⟹ (2): extend the unit at `X` to a distinguished triangle; its first object is in `ᗮB`
     -- because the unit is a universal arrow.
@@ -500,26 +500,26 @@ theorem isRightAdjoint_ι_iff_extensionProduct_leftOrthogonal_self_eq_top_and_is
     rw [eq_top_iff]
     intro X _
     obtain ⟨A, f, w, hT⟩ := distinguished_cocone_triangle₁ (adj.unit.app X)
-    exact ⟨A, _, f, adj.unit.app X, w, hT, leftOrthogonal_obj₁_of_bijective B hT
-      (fun W hW ↦ bijective_precomp_unit adj B.fullyFaithfulι X ⟨W, hW⟩),
+    exact ⟨A, _, f, adj.unit.app X, w, hT, Stacks.CategoryTheory.ObjectProperty.leftOrthogonal_obj₁_of_bijective B hT
+      (fun W hW ↦ Stacks.CategoryTheory.ObjectProperty.bijective_precomp_unit adj B.fullyFaithfulι X ⟨W, hW⟩),
       (B.ι.leftAdjoint.obj X).property⟩
   · -- (2) ⟹ (1): the third object of the triangle is the value of the left adjoint.
-    choose A Z u v w hT hA hZ using exists_distTriang_of_extensionProduct_eq_top B htop
-    refine isRightAdjoint_of_bijective_precomp B.ι (fun X ↦ ⟨Z X, hZ X⟩) v (fun X S ↦ ?_)
-    exact (bijective_precomp_mor₂_of_leftOrthogonal B (hT X) (hA X) S.property).comp
+    choose A Z u v w hT hA hZ using Stacks.CategoryTheory.ObjectProperty.exists_distTriang_of_extensionProduct_eq_top B htop
+    refine Stacks.CategoryTheory.ObjectProperty.isRightAdjoint_of_bijective_precomp B.ι (fun X ↦ ⟨Z X, hZ X⟩) v (fun X S ↦ ?_)
+    exact (Stacks.CategoryTheory.ObjectProperty.bijective_precomp_mor₂_of_leftOrthogonal B (hT X) (hA X) S.property).comp
       B.fullyFaithfulι.homEquiv.bijective
   · -- The final statement, both parts of which follow from `B.isoClosure = (ᗮB)ᗮ`.
     have hiso : B.isoClosure = B.leftOrthogonal.rightOrthogonal := by
       refine le_antisymm ((isoClosure_le_iff _ _).2 (le_rightOrthogonal_leftOrthogonal B))
         (fun X hX ↦ ?_)
-      obtain ⟨A, B', u, v, w, hT, hA, hB'⟩ := exists_distTriang_of_extensionProduct_eq_top B htop X
+      obtain ⟨A, B', u, v, w, hT, hA, hB'⟩ := Stacks.CategoryTheory.ObjectProperty.exists_distTriang_of_extensionProduct_eq_top B htop X
       set T : Triangle C := Triangle.mk u v w
       have : IsIso T.mor₂ := (T.isZero₁_iff_isIso₂ hT).1
-        (isZero_obj₁_of_rightOrthogonal_obj₂ B hT hA hX hB')
+        (Stacks.CategoryTheory.ObjectProperty.isZero_obj₁_of_rightOrthogonal_obj₂ B hT hA hX hB')
       exact ⟨B', hB', ⟨asIso T.mor₂⟩⟩
     have : B.isoClosure.IsStableUnderRetracts :=
-      hiso ▸ (isStableUnderRetracts_rightOrthogonal_and_leftOrthogonal B.leftOrthogonal).1
-    exact ⟨isSaturated_of_isStableUnderRetracts_isoClosure B, hiso⟩
+      hiso ▸ (Stacks.CategoryTheory.ObjectProperty.isStableUnderRetracts_rightOrthogonal_and_leftOrthogonal B.leftOrthogonal).1
+    exact ⟨Stacks.CategoryTheory.ObjectProperty.isSaturated_of_isStableUnderRetracts_isoClosure B, hiso⟩
 
 /-! ### Extension products along a semiorthogonal pair -/
 
@@ -529,27 +529,27 @@ variable (P Q : ObjectProperty C)
 
 /-- A biproduct of an object satisfying `P` and an object satisfying `Q` is an extension of the
 first by the second, through the split triangle `Y ⟶ Y ⊞ Z ⟶ Z ⟶ Y⟦1⟧`. -/
-private lemma extensionProduct_biprod {Y Z : C} (hY : P Y) (hZ : Q Z) :
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.extensionProduct_biprod {Y Z : C} (hY : P Y) (hZ : Q Z) :
     P.extensionProduct Q (Y ⊞ Z) :=
   ⟨Y, Z, biprod.inl, biprod.snd, 0, binaryBiproductTriangle_distinguished Y Z, hY, hZ⟩
 
 /-- A distinguished triangle whose connecting map vanishes splits, so its middle object is an
 extension of its third object by its first: for a split triangle the two orders of the extension
 product agree. -/
-private lemma extensionProduct_of_mor₃_eq_zero {T : Triangle C} (hT : T ∈ distTriang C)
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.extensionProduct_of_mor₃_eq_zero {T : Triangle C} (hT : T ∈ distTriang C)
     (hT₀ : T.mor₃ = 0) (h₁ : Q T.obj₁) (h₃ : P T.obj₃) : P.extensionProduct Q T.obj₂ := by
   obtain ⟨e, -, -⟩ := exists_iso_binaryBiproduct_of_distTriang T hT hT₀
   exact (P.extensionProduct Q).prop_of_iso (e.trans (biprod.braiding _ _)).symm
-    (extensionProduct_biprod P Q h₃ h₁)
+    (Stacks.CategoryTheory.ObjectProperty.extensionProduct_biprod P Q h₃ h₁)
 
 /-- If `Q` is contained in the right orthogonal of `P` and is stable under shifts, then an
 extension of an object of `P` by an object of `Q` splits, so `extensionProduct Q P` is contained
 in `extensionProduct P Q`. -/
-private lemma extensionProduct_le_extensionProduct_of_le_rightOrthogonal
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.extensionProduct_le_extensionProduct_of_le_rightOrthogonal
     [Q.IsStableUnderShift ℤ] (hQ : Q ≤ P.rightOrthogonal) :
     Q.extensionProduct P ≤ P.extensionProduct Q := by
   intro X ⟨Y, Z, f, g, h, hT, hY, hZ⟩
-  exact extensionProduct_of_mor₃_eq_zero P Q hT (hQ _ (Q.le_shift 1 _ hY) h hZ) hY hZ
+  exact Stacks.CategoryTheory.ObjectProperty.extensionProduct_of_mor₃_eq_zero P Q hT (hQ _ (Q.le_shift 1 _ hY) h hZ) hY hZ
 
 end Splitting
 
@@ -558,7 +558,7 @@ variable [IsTriangulated C]
 /-- If extensions of an object of `B` by an object of `A` are also extensions of an object of `A`
 by an object of `B`, then `A.extensionProduct B` is idempotent for the extension product: an
 extension of one of its objects by another is again one of its objects. -/
-private lemma extensionProduct_extensionProduct_self_le (A B : ObjectProperty C)
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.extensionProduct_extensionProduct_self_le (A B : ObjectProperty C)
     [A.IsTriangulatedClosed₂] [B.IsTriangulatedClosed₂]
     (h : B.extensionProduct A ≤ A.extensionProduct B) :
     (A.extensionProduct B).extensionProduct (A.extensionProduct B) ≤ A.extensionProduct B :=
@@ -584,7 +584,7 @@ triangulated subcategory of `C`: they are stable under shifts, two out of three 
 distinguished triangle forces the third, and they are stable under direct sums. For
 `B = A.rightOrthogonal` this is the property `P` of [Stacks, Tag 0CQR]. -/
 @[stacks 0CQR]
-theorem isTriangulated_extensionProduct_of_le_rightOrthogonal
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.isTriangulated_extensionProduct_of_le_rightOrthogonal
     (A B : ObjectProperty C) [A.IsTriangulated] [B.IsTriangulated]
     (hB : B ≤ A.rightOrthogonal) :
     (A.extensionProduct B).IsTriangulated := by
@@ -592,8 +592,8 @@ theorem isTriangulated_extensionProduct_of_le_rightOrthogonal
     obtain ⟨Z, hZ, hZA⟩ := A.exists_prop_of_containsZero
     exact ⟨Z, hZ, le_extensionProduct_left B _ hZA⟩
   have : (A.extensionProduct B).IsTriangulatedClosed₂ := .mk' fun T hT h₁ h₃ ↦
-    extensionProduct_extensionProduct_self_le A B
-      (extensionProduct_le_extensionProduct_of_le_rightOrthogonal A B hB) _
+    Stacks.CategoryTheory.ObjectProperty.extensionProduct_extensionProduct_self_le A B
+      (Stacks.CategoryTheory.ObjectProperty.extensionProduct_le_extensionProduct_of_le_rightOrthogonal A B hB) _
       ⟨_, _, T.mor₁, T.mor₂, T.mor₃, hT, h₁, h₃⟩
   exact { }
 
@@ -603,10 +603,10 @@ left orthogonal of `B` and `B'` in `B` form a triangulated subcategory of `C`: t
 under shifts, two out of three of them in a distinguished triangle forces the third, and they are
 stable under direct sums. This is the property `P` of [Stacks, Tag 0H0N]. -/
 @[stacks 0H0N]
-theorem isTriangulated_extensionProduct_leftOrthogonal_self (B : ObjectProperty C)
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.isTriangulated_extensionProduct_leftOrthogonal_self (B : ObjectProperty C)
     [B.IsTriangulated] :
     (B.leftOrthogonal.extensionProduct B).IsTriangulated :=
-  isTriangulated_extensionProduct_of_le_rightOrthogonal _ _
+  Stacks.CategoryTheory.ObjectProperty.isTriangulated_extensionProduct_of_le_rightOrthogonal _ _
     (le_rightOrthogonal_leftOrthogonal B)
 
 /-! ### Semiorthogonal decompositions and Verdier quotients -/
@@ -619,7 +619,7 @@ left orthogonal of `B`.
 Given `X` in `ᗮB`, the triangle `A' ⟶ X ⟶ B' ⟶ A'⟦1⟧` provided by the extension property has
 `X ⟶ B'` zero, so `𝟙 B'` factors through `B' ⟶ A'⟦1⟧`; the factoring morphism goes from `A'⟦1⟧`,
 which lies in `A`, to `B'`, so it vanishes, `B'` is zero and `A' ⟶ X` is an isomorphism. -/
-private lemma leftOrthogonal_le_of_extensionProduct (A B : ObjectProperty C)
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.leftOrthogonal_le_of_extensionProduct (A B : ObjectProperty C)
     [A.IsClosedUnderIsomorphisms] [A.IsStableUnderShift ℤ] (hAB : A ≤ B.leftOrthogonal)
     (hext : A.extensionProduct B = ⊤) :
     B.leftOrthogonal ≤ A := by
@@ -636,16 +636,16 @@ omit [IsTriangulated C] in
 /-- Under condition (3) of [Stacks, Tag 0H0P], each of `A`, `B` is the orthogonal of the other:
 `A = ᗮB` is `leftOrthogonal_le_of_extensionProduct`, and `B = Aᗮ` then follows from the second
 half of [Stacks, Tag 0CQT], `B` being strictly full. -/
-private lemma eq_of_extensionProduct (A B : ObjectProperty C) [A.IsClosedUnderIsomorphisms]
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.eq_of_extensionProduct (A B : ObjectProperty C) [A.IsClosedUnderIsomorphisms]
     [B.IsClosedUnderIsomorphisms] [A.IsStableUnderShift ℤ] [B.IsStableUnderShift ℤ]
     (hAB : A ≤ B.leftOrthogonal) (hext : A.extensionProduct B = ⊤) :
     A = B.leftOrthogonal ∧ B = A.rightOrthogonal := by
   have hA : A = B.leftOrthogonal :=
-    le_antisymm hAB (leftOrthogonal_le_of_extensionProduct A B hAB hext)
+    le_antisymm hAB (Stacks.CategoryTheory.ObjectProperty.leftOrthogonal_le_of_extensionProduct A B hAB hext)
   refine ⟨hA, ?_⟩
   have hext' : B.leftOrthogonal.extensionProduct B = ⊤ := by rw [← hA]; exact hext
   have hiso :=
-    ((isRightAdjoint_ι_iff_extensionProduct_leftOrthogonal_self_eq_top_and_isSaturated B).2
+    ((Stacks.CategoryTheory.ObjectProperty.isRightAdjoint_ι_iff_extensionProduct_leftOrthogonal_self_eq_top_and_isSaturated B).2
       hext').2
   rw [B.isoClosure_eq_self] at hiso
   rw [hA]
@@ -653,10 +653,10 @@ private lemma eq_of_extensionProduct (A B : ObjectProperty C) [A.IsClosedUnderIs
 
 omit [IsTriangulated C] in
 /-- **The three conditions of [Stacks, Tag 0H0P] are equivalent.** -/
-private lemma tfae_admissible_aux (A B : ObjectProperty C) [A.IsClosedUnderIsomorphisms]
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.tfae_admissible_aux (A B : ObjectProperty C) [A.IsClosedUnderIsomorphisms]
     [B.IsClosedUnderIsomorphisms] [A.IsStableUnderShift ℤ] [B.IsStableUnderShift ℤ] :
-    [A.IsRightAdmissible ∧ B = A.rightOrthogonal,
-      B.IsLeftAdmissible ∧ A = B.leftOrthogonal,
+    [(Stacks.CategoryTheory.ObjectProperty.IsRightAdmissible A) ∧ B = A.rightOrthogonal,
+      (Stacks.CategoryTheory.ObjectProperty.IsLeftAdmissible B) ∧ A = B.leftOrthogonal,
       A ≤ B.leftOrthogonal ∧ A.extensionProduct B = ⊤].TFAE := by
   tfae_have 1 → 3 := by
     rintro ⟨hadm, hB⟩
@@ -665,29 +665,29 @@ private lemma tfae_admissible_aux (A B : ObjectProperty C) [A.IsClosedUnderIsomo
     · rw [hB]
       exact le_leftOrthogonal_rightOrthogonal A
     · rw [hB]
-      exact (isLeftAdjoint_ι_iff_extensionProduct_rightOrthogonal_eq_top_and_isSaturated A).1.1
+      exact (Stacks.CategoryTheory.ObjectProperty.isLeftAdjoint_ι_iff_extensionProduct_rightOrthogonal_eq_top_and_isSaturated A).1.1
         inferInstance
   tfae_have 2 → 3 := by
     rintro ⟨hadm, hA⟩
     have := hadm
     refine ⟨le_of_eq hA, ?_⟩
     rw [hA]
-    exact (isRightAdjoint_ι_iff_extensionProduct_leftOrthogonal_self_eq_top_and_isSaturated B).1.1
+    exact (Stacks.CategoryTheory.ObjectProperty.isRightAdjoint_ι_iff_extensionProduct_leftOrthogonal_self_eq_top_and_isSaturated B).1.1
       inferInstance
   tfae_have 3 → 1 := by
     rintro ⟨hAB, hext⟩
-    obtain ⟨hA, hB⟩ := eq_of_extensionProduct A B hAB hext
+    obtain ⟨hA, hB⟩ := Stacks.CategoryTheory.ObjectProperty.eq_of_extensionProduct A B hAB hext
     have : A.IsTriangulated := by rw [hA]; infer_instance
     have : A.ι.IsLeftAdjoint :=
-      (isLeftAdjoint_ι_iff_extensionProduct_rightOrthogonal_eq_top_and_isSaturated A).1.2
+      (Stacks.CategoryTheory.ObjectProperty.isLeftAdjoint_ι_iff_extensionProduct_rightOrthogonal_eq_top_and_isSaturated A).1.2
         (by rw [← hB]; exact hext)
     exact ⟨⟨⟩, hB⟩
   tfae_have 3 → 2 := by
     rintro ⟨hAB, hext⟩
-    obtain ⟨hA, hB⟩ := eq_of_extensionProduct A B hAB hext
+    obtain ⟨hA, hB⟩ := Stacks.CategoryTheory.ObjectProperty.eq_of_extensionProduct A B hAB hext
     have : B.IsTriangulated := by rw [hB]; infer_instance
     have : B.ι.IsRightAdjoint :=
-      (isRightAdjoint_ι_iff_extensionProduct_leftOrthogonal_self_eq_top_and_isSaturated B).1.2
+      (Stacks.CategoryTheory.ObjectProperty.isRightAdjoint_ι_iff_extensionProduct_leftOrthogonal_self_eq_top_and_isSaturated B).1.2
         (by rw [← hA]; exact hext)
     exact ⟨⟨⟩, hA⟩
   tfae_finish
@@ -696,7 +696,7 @@ omit [IsTriangulated C] in
 /-- The composite of `A.ι` with a localization of `C` at `B.trW` is essentially surjective: an
 object of the quotient is `L X`, and the triangle `A' ⟶ X ⟶ B' ⟶ A'⟦1⟧` makes `A' ⟶ X` a morphism
 of `B.trW`, which `L` inverts. -/
-private lemma essSurj_ι_comp (A B : ObjectProperty C) (hext : A.extensionProduct B = ⊤)
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.essSurj_ι_comp (A B : ObjectProperty C) (hext : A.extensionProduct B = ⊤)
     {Q : Type w} [Category.{w'} Q] (L : C ⥤ Q) [L.IsLocalization B.trW] :
     (A.ι ⋙ L).EssSurj where
   mem_essImage Z := by
@@ -709,7 +709,7 @@ private lemma essSurj_ι_comp (A B : ObjectProperty C) (hext : A.extensionProduc
 /-- `L` is bijective on morphisms out of an object of `A`: those objects lie in `ᗮB`. Since the
 morphisms of a full subcategory are those of `C`, this is bijectivity of the map on morphisms
 of `A.ι ⋙ L`. -/
-private lemma map_bijective_of_le (A B : ObjectProperty C) [B.IsTriangulated]
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.map_bijective_of_le (A B : ObjectProperty C) [B.IsTriangulated]
     (hAB : A ≤ B.leftOrthogonal)
     {Q : Type w} [Category.{w'} Q] (L : C ⥤ Q) [L.IsLocalization B.trW]
     (X : A.FullSubcategory) (Y : C) :
@@ -718,18 +718,18 @@ private lemma map_bijective_of_le (A B : ObjectProperty C) [B.IsTriangulated]
 
 /-- **`A` is equivalent to the Verdier quotient of `C` by `B`.** -/
 @[sga "4½ Etat_0 4.2.3" "(b), special case"]
-private lemma isEquivalence_ι_comp (A B : ObjectProperty C) [B.IsTriangulated]
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.isEquivalence_ι_comp (A B : ObjectProperty C) [B.IsTriangulated]
     (hAB : A ≤ B.leftOrthogonal) (hext : A.extensionProduct B = ⊤)
     {Q : Type w} [Category.{w'} Q] (L : C ⥤ Q) [L.IsLocalization B.trW] :
     (A.ι ⋙ L).IsEquivalence := by
-  exact isEquivalence_ι_comp_of_map_bijective L
-    (fun X Y ↦ map_bijective_of_le A B hAB L X Y.obj) (essSurj_ι_comp A B hext L)
+  exact Stacks.CategoryTheory.ObjectProperty.isEquivalence_ι_comp_of_map_bijective L
+    (fun X Y ↦ Stacks.CategoryTheory.ObjectProperty.map_bijective_of_le A B hAB L X Y.obj) (Stacks.CategoryTheory.ObjectProperty.essSurj_ι_comp A B hext L)
 
 omit [IsTriangulated C] in
 /-- A right adjoint of `A.ι` inverts `B.trW`. By Yoneda it suffices that composition with `R f` be
 bijective on morphisms out of an object of `A`, and the adjunction turns that into composition
 with `f`, which is bijective because the objects of `A` are `B.trW`-colocal. -/
-private lemma isInvertedBy_of_adjunction (A B : ObjectProperty C) [B.IsTriangulated]
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.isInvertedBy_of_adjunction (A B : ObjectProperty C) [B.IsTriangulated]
     (hAB : A ≤ B.leftOrthogonal) {R : C ⥤ A.FullSubcategory} (adj : A.ι ⊣ R) :
     B.trW.IsInvertedBy R := by
   intro X Y f hf
@@ -738,24 +738,24 @@ private lemma isInvertedBy_of_adjunction (A B : ObjectProperty C) [B.IsTriangula
   have hT : B.trW.isColocal T.obj := by
     rw [isColocal_trW]
     exact hAB _ T.property
-  exact bijective_postcomp_of_bijective (adj.homEquiv T X) (adj.homEquiv T Y)
+  exact Stacks.CategoryTheory.ObjectProperty.bijective_postcomp_of_bijective (adj.homEquiv T X) (adj.homEquiv T Y)
     (fun g ↦ (adj.homEquiv_naturality_right g f).symm) (hT f hf)
 
 omit [IsTriangulated C] in
 /-- **A right adjoint of `A.ι` factors through the Verdier quotient by `B`.** -/
-private lemma exists_adjunction_ι (A B : ObjectProperty C) [B.IsTriangulated]
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.exists_adjunction_ι (A B : ObjectProperty C) [B.IsTriangulated]
     (hAB : A ≤ B.leftOrthogonal) [A.ι.IsLeftAdjoint]
     {Q : Type w} [Category.{w'} Q] (L : C ⥤ Q) [L.IsLocalization B.trW] :
     ∃ G : Q ⥤ A.FullSubcategory, Nonempty (A.ι ⊣ L ⋙ G) := by
   have adj := Adjunction.ofIsLeftAdjoint A.ι
-  have hR := isInvertedBy_of_adjunction A B hAB adj
+  have hR := Stacks.CategoryTheory.ObjectProperty.isInvertedBy_of_adjunction A B hAB adj
   exact ⟨Localization.lift _ hR L,
     ⟨Adjunction.ofNatIsoRight adj (Localization.fac _ hR L).symm⟩⟩
 
 omit [IsTriangulated C] in
 /-- Dual to `essSurj_ι_comp`: the cone of `X ⟶ B'` is `A'⟦1⟧`, which lies in `A`, so `X ⟶ B'` is a
 morphism of `A.trW`. -/
-private lemma essSurj_ι_comp' (A B : ObjectProperty C) [A.IsStableUnderShift ℤ]
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.essSurj_ι_comp' (A B : ObjectProperty C) [A.IsStableUnderShift ℤ]
     (hext : A.extensionProduct B = ⊤)
     {Q : Type w} [Category.{w'} Q] (L : C ⥤ Q) [L.IsLocalization A.trW] :
     (B.ι ⋙ L).EssSurj where
@@ -768,7 +768,7 @@ private lemma essSurj_ι_comp' (A B : ObjectProperty C) [A.IsStableUnderShift �
     exact ⟨⟨B', hB'⟩, ⟨(asIso (L.map g)).symm ≪≫ L.objObjPreimageIso Z⟩⟩
 
 /-- Dual to `map_bijective_of_le`. -/
-private lemma map_bijective_of_le' (A B : ObjectProperty C) [A.IsTriangulated]
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.map_bijective_of_le' (A B : ObjectProperty C) [A.IsTriangulated]
     (hBA : B ≤ A.rightOrthogonal)
     {Q : Type w} [Category.{w'} Q] (L : C ⥤ Q) [L.IsLocalization A.trW]
     (X : C) (Y : B.FullSubcategory) :
@@ -777,17 +777,17 @@ private lemma map_bijective_of_le' (A B : ObjectProperty C) [A.IsTriangulated]
 
 /-- **`B` is equivalent to the Verdier quotient of `C` by `A`.** -/
 @[sga "4½ Etat_0 4.2.3" "(b), special case"]
-private lemma isEquivalence_ι_comp' (A B : ObjectProperty C) [A.IsTriangulated]
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.isEquivalence_ι_comp' (A B : ObjectProperty C) [A.IsTriangulated]
     (hBA : B ≤ A.rightOrthogonal) (hext : A.extensionProduct B = ⊤)
     {Q : Type w} [Category.{w'} Q] (L : C ⥤ Q) [L.IsLocalization A.trW] :
     (B.ι ⋙ L).IsEquivalence := by
-  exact isEquivalence_ι_comp_of_map_bijective L
-    (fun X Y ↦ map_bijective_of_le' A B hBA L X.obj Y) (essSurj_ι_comp' A B hext L)
+  exact Stacks.CategoryTheory.ObjectProperty.isEquivalence_ι_comp_of_map_bijective L
+    (fun X Y ↦ Stacks.CategoryTheory.ObjectProperty.map_bijective_of_le' A B hBA L X.obj Y) (Stacks.CategoryTheory.ObjectProperty.essSurj_ι_comp' A B hext L)
 
 omit [IsTriangulated C] in
 /-- Dual to `isInvertedBy_of_adjunction`: a left adjoint of `B.ι` inverts `A.trW`, the objects
 of `B` being `A.trW`-local. -/
-private lemma isInvertedBy_of_adjunction' (A B : ObjectProperty C) [A.IsTriangulated]
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.isInvertedBy_of_adjunction' (A B : ObjectProperty C) [A.IsTriangulated]
     (hBA : B ≤ A.rightOrthogonal) {F : C ⥤ B.FullSubcategory} (adj : F ⊣ B.ι) :
     A.trW.IsInvertedBy F := by
   intro X Y f hf
@@ -806,12 +806,12 @@ private lemma isInvertedBy_of_adjunction' (A B : ObjectProperty C) [A.IsTriangul
 
 omit [IsTriangulated C] in
 /-- **A left adjoint of `B.ι` factors through the Verdier quotient by `A`.** -/
-private lemma exists_adjunction_ι' (A B : ObjectProperty C) [A.IsTriangulated]
+private lemma _root_.Stacks.CategoryTheory.ObjectProperty.exists_adjunction_ι' (A B : ObjectProperty C) [A.IsTriangulated]
     (hBA : B ≤ A.rightOrthogonal) [B.ι.IsRightAdjoint]
     {Q : Type w} [Category.{w'} Q] (L : C ⥤ Q) [L.IsLocalization A.trW] :
     ∃ G : Q ⥤ B.FullSubcategory, Nonempty (L ⋙ G ⊣ B.ι) := by
   have adj := Adjunction.ofIsRightAdjoint B.ι
-  have hF := isInvertedBy_of_adjunction' A B hBA adj
+  have hF := Stacks.CategoryTheory.ObjectProperty.isInvertedBy_of_adjunction' A B hBA adj
   exact ⟨Localization.lift _ hF L,
     ⟨Adjunction.ofNatIsoLeft adj (Localization.fac _ hF L).symm⟩⟩
 
@@ -824,11 +824,11 @@ of `C` at `B.trW`, the composite `A.ι ⋙ L : A ⥤ Q` is an equivalence and a 
 inclusion `A.ι` is `L ⋙ G` for some `G : Q ⥤ A`, necessarily a quasi-inverse of `A.ι ⋙ L`; and
 dually for the Verdier quotient of `C` by `A`, the inclusion `B.ι` and its left adjoint. -/
 @[stacks 0H0P, sga "4½ Etat_0 2.6.6"]
-theorem tfae_isRightAdmissible_isLeftAdmissible_extensionProduct_and_isEquivalence_ι_comp
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.tfae_isRightAdmissible_isLeftAdmissible_extensionProduct_and_isEquivalence_ι_comp
     (A B : ObjectProperty C) [A.IsClosedUnderIsomorphisms] [B.IsClosedUnderIsomorphisms]
     [A.IsStableUnderShift ℤ] [B.IsStableUnderShift ℤ] :
-    [A.IsRightAdmissible ∧ B = A.rightOrthogonal,
-      B.IsLeftAdmissible ∧ A = B.leftOrthogonal,
+    [(Stacks.CategoryTheory.ObjectProperty.IsRightAdmissible A) ∧ B = A.rightOrthogonal,
+      (Stacks.CategoryTheory.ObjectProperty.IsLeftAdmissible B) ∧ A = B.leftOrthogonal,
       A ≤ B.leftOrthogonal ∧ A.extensionProduct B = ⊤].TFAE ∧
     (A ≤ B.leftOrthogonal → A.extensionProduct B = ⊤ →
       (∀ {Q : Type w} [Category.{w'} Q] (L : C ⥤ Q) [L.IsLocalization B.trW],
@@ -837,22 +837,22 @@ theorem tfae_isRightAdmissible_isLeftAdmissible_extensionProduct_and_isEquivalen
       (∀ {Q : Type w} [Category.{w'} Q] (L : C ⥤ Q) [L.IsLocalization A.trW],
           (B.ι ⋙ L).IsEquivalence ∧
             ∃ G : Q ⥤ B.FullSubcategory, Nonempty (L ⋙ G ⊣ B.ι))) := by
-  refine ⟨tfae_admissible_aux A B, fun hAB hext => ?_⟩
-  obtain ⟨hA, hB⟩ := eq_of_extensionProduct A B hAB hext
+  refine ⟨Stacks.CategoryTheory.ObjectProperty.tfae_admissible_aux A B, fun hAB hext => ?_⟩
+  obtain ⟨hA, hB⟩ := Stacks.CategoryTheory.ObjectProperty.eq_of_extensionProduct A B hAB hext
   have : A.IsTriangulated := by rw [hA]; infer_instance
   have : B.IsTriangulated := by rw [hB]; infer_instance
   have : A.ι.IsLeftAdjoint :=
-    (isLeftAdjoint_ι_iff_extensionProduct_rightOrthogonal_eq_top_and_isSaturated A).1.2
+    (Stacks.CategoryTheory.ObjectProperty.isLeftAdjoint_ι_iff_extensionProduct_rightOrthogonal_eq_top_and_isSaturated A).1.2
       (by rw [← hB]; exact hext)
   have : B.ι.IsRightAdjoint :=
-    (isRightAdjoint_ι_iff_extensionProduct_leftOrthogonal_self_eq_top_and_isSaturated B).1.2
+    (Stacks.CategoryTheory.ObjectProperty.isRightAdjoint_ι_iff_extensionProduct_leftOrthogonal_self_eq_top_and_isSaturated B).1.2
       (by rw [← hA]; exact hext)
-  have hBA := le_rightOrthogonal_of_le_leftOrthogonal hAB
+  have hBA := Stacks.CategoryTheory.ObjectProperty.le_rightOrthogonal_of_le_leftOrthogonal hAB
   constructor
   · intro Q _ L _
-    exact ⟨isEquivalence_ι_comp A B hAB hext L, exists_adjunction_ι A B hAB L⟩
+    exact ⟨Stacks.CategoryTheory.ObjectProperty.isEquivalence_ι_comp A B hAB hext L, Stacks.CategoryTheory.ObjectProperty.exists_adjunction_ι A B hAB L⟩
   · intro Q _ L _
-    exact ⟨isEquivalence_ι_comp' A B hBA hext L, exists_adjunction_ι' A B hBA L⟩
+    exact ⟨Stacks.CategoryTheory.ObjectProperty.isEquivalence_ι_comp' A B hBA hext L, Stacks.CategoryTheory.ObjectProperty.exists_adjunction_ι' A B hBA L⟩
 
 /-! ### The orthogonals of a shift-invariant subcategory -/
 
@@ -868,21 +868,21 @@ orthogonals of a shift-invariant property; saturation follows from the stability
 orthogonals under retracts, `isStableUnderRetracts_rightOrthogonal_and_leftOrthogonal`, a direct
 summand being a retract. -/
 @[stacks 0FXC, sga "4½ Etat_0 2.6.2" "thickness"]
-theorem isClosedUnderIsomorphisms_isSaturated_isTriangulated_rightOrthogonal_and_leftOrthogonal
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.isClosedUnderIsomorphisms_isSaturated_isTriangulated_rightOrthogonal_and_leftOrthogonal
     (A : ObjectProperty C) [A.IsStableUnderShift ℤ] :
-    (A.rightOrthogonal.IsClosedUnderIsomorphisms ∧ A.rightOrthogonal.IsSaturated ∧
+    (A.rightOrthogonal.IsClosedUnderIsomorphisms ∧ (Stacks.CategoryTheory.ObjectProperty.IsSaturated A.rightOrthogonal) ∧
         A.rightOrthogonal.IsTriangulated ∧
         CategoryTheory.IsTriangulated A.rightOrthogonal.FullSubcategory) ∧
-      (A.leftOrthogonal.IsClosedUnderIsomorphisms ∧ A.leftOrthogonal.IsSaturated ∧
+      (A.leftOrthogonal.IsClosedUnderIsomorphisms ∧ (Stacks.CategoryTheory.ObjectProperty.IsSaturated A.leftOrthogonal) ∧
         A.leftOrthogonal.IsTriangulated ∧
         CategoryTheory.IsTriangulated A.leftOrthogonal.FullSubcategory) := by
-  obtain ⟨hr, hl⟩ := isStableUnderRetracts_rightOrthogonal_and_leftOrthogonal A
+  obtain ⟨hr, hl⟩ := Stacks.CategoryTheory.ObjectProperty.isStableUnderRetracts_rightOrthogonal_and_leftOrthogonal A
   have : A.rightOrthogonal.isoClosure.IsStableUnderRetracts := by
     rw [isoClosure_eq_self]; exact hr
   have : A.leftOrthogonal.isoClosure.IsStableUnderRetracts := by
     rw [isoClosure_eq_self]; exact hl
-  exact ⟨⟨inferInstance, isSaturated_of_isStableUnderRetracts_isoClosure _, inferInstance,
-    inferInstance⟩, ⟨inferInstance, isSaturated_of_isStableUnderRetracts_isoClosure _,
+  exact ⟨⟨inferInstance, Stacks.CategoryTheory.ObjectProperty.isSaturated_of_isStableUnderRetracts_isoClosure _, inferInstance,
+    inferInstance⟩, ⟨inferInstance, Stacks.CategoryTheory.ObjectProperty.isSaturated_of_isStableUnderRetracts_isoClosure _,
     inferInstance, inferInstance⟩⟩
 
 end Admissible
@@ -1025,7 +1025,7 @@ of the source object: if `· ≫ f` is bijective on `Hom(A', X)` and `A ≅ A'`,
 private lemma bijective_postcomp_of_iso {A A' X Y : C} (f : X ⟶ Y) (e : A ≅ A')
     (h : Function.Bijective (fun g : A' ⟶ X => g ≫ f)) :
     Function.Bijective (fun g : A ⟶ X => g ≫ f) :=
-  ObjectProperty.bijective_postcomp_of_bijective (e.symm.homCongr (Iso.refl X))
+  CategoryTheory.ObjectProperty.bijective_postcomp_of_bijective (e.symm.homCongr (Iso.refl X))
     (e.symm.homCongr (Iso.refl Y)) (fun g ↦ by simp [Iso.homCongr]) h
 
 -- Main Statement(s)
@@ -1091,7 +1091,7 @@ theorem inRightOrthogonal_iff_postcomp_bijective
         Function.Bijective (fun g : (shiftFunctor C (-1 : ℤ)).obj A ⟶ T.obj₁ => g ≫ T.mor₁) :=
       bijective_postcomp_of_iso T.mor₁ e hbB
     -- bridge to `· ≫ f⟦1⟧` on Hom(A, X⟦1⟧)
-    have hbridge := ObjectProperty.bijective_postcomp_shift T.mor₁ 1 hbAshift
+    have hbridge := CategoryTheory.ObjectProperty.bijective_postcomp_shift T.mor₁ 1 hbAshift
     -- u ≫ h = 0, via comp_distTriang_mor_zero₂₃ on the rotated triangle
     have hT'' : T.rotate ∈ distinguishedTriangles := rot_of_distTriang T hT
     have hzero23 : T.rotate.mor₂ ≫ T.rotate.mor₃ = 0 :=

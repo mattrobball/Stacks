@@ -139,7 +139,7 @@ Each clause is also registered on the declaration that proves it; nothing new is
 @[stacks 0BK0]
 theorem coherent_complement_affine
     (R : Type u) [CommRing R] [IsNoetherianRing R] (I : Ideal R) (hI : I.FG)
-    (F : (complementZeroLocus R I : Scheme).Modules) [F.IsCoherent] :
+    (F : (complementZeroLocus R I : Scheme).Modules) [(Root.SheafOfModules.IsCoherent F)] :
     (∃ M : ModuleCat.{u} R, Module.Finite R M ∧ Nonempty (F ≅ complementTilde R I M)) ∧
       ∀ M : ModuleCat.{u} R, Module.Finite R M → ∀ e : F ≅ complementTilde R I M,
         ((∃ D : LocalizationTriangleData.{u, u} R I hI,
@@ -153,8 +153,8 @@ theorem coherent_complement_affine
               Nonempty ((complementSheafCohomology R I p).obj F ≅
                 localCohomologyModule R I hI M ((p + 1 : ℕ) : ℤ))) ∧
           (∀ p : ℕ,
-            [(((Scheme.Modules.pushforward (complementZeroLocus R I).ι).rightDerived p).obj
-                F).IsCoherent,
+            [(Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward (complementZeroLocus R I).ι).rightDerived p).obj
+                F)),
               Module.Finite R ((complementSheafCohomology R I p).obj F),
               Module.Finite R (localCohomologyModule R I hI M ((p + 1 : ℕ) : ℤ))].TFAE) ∧
           (Module.Finite R (localCohomologyModule R I hI M 1) →
@@ -167,8 +167,8 @@ theorem coherent_complement_affine
   have := hqc
   have := hft
   refine ⟨?_, fun M hM e ↦ ⟨?_, ?_, ?_⟩⟩
-  · obtain ⟨N, hN, ⟨g⟩⟩ := exists_finiteModule_tilde_restrict (A := CommRingCat.of R)
-      (complementZeroLocus R I) (isCompact_zeroLocusCompl (A := CommRingCat.of R) I) F
+  · obtain ⟨N, hN, ⟨g⟩⟩ := AlgebraicGeometry.exists_finiteModule_tilde_restrict (A := CommRingCat.of R)
+      (complementZeroLocus R I) (AlgebraicGeometry.isCompact_zeroLocusCompl (A := CommRingCat.of R) I) F
     exact ⟨N, hN, ⟨g.symm⟩⟩
   · exact exact_lowDegreeSequence_and_nonempty_complementCohomology_iso R I hI M F e
   · have := hM

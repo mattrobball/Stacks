@@ -19,11 +19,12 @@ compatible with the transition maps, with the maps `ρ_s`, and with base change 
 * `Rig.SquareZeroLift.muH0`: the multiplication `P' → H`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig.SquareZeroLift
 
-open TensorProduct Cech FormalGlueing
+open TensorProduct Cech _root_.Stacks.Root.Cech FormalGlueing
 
 universe u
 
@@ -344,3 +345,4 @@ theorem muH_unit_eq_rho_muV (s : Finset (Fin k)) (hs : s.Nonempty)
 end Rig.SquareZeroLift
 
 end
+end Stacks

@@ -96,7 +96,7 @@ inside that spelling.  What remains is the discrepancy between `(F ⋙ G).obj M`
 universe u
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
 namespace Stacks.AlgebraicGeometry.ModuleBaseChange

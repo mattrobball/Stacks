@@ -169,7 +169,7 @@ def topSheafBaseChangeIso [IsProper f] (hN : N ≠ 0) :
           DerivedCategory.homologyFunctor _ 0)) ≪≫
     Functor.isoWhiskerRight (moduleSquareIso (N := N) (pullback.fst f f) f f (pullback.snd f f)
         pullback.condition)
-      (etaleModuleUnderlyingAbelian (pullback f f) (ZMod N) ⋙ DerivedCategory.singleFunctor _ 0 ⋙
+      (etaleModuleUnderlyingAbelian (Limits.pullback f f) (ZMod N) ⋙ DerivedCategory.singleFunctor _ 0 ⋙
         shiftFunctor _ ((2 : ℕ) : ℤ) ⋙ etaleAbelianDerivedDirectImage.{u, 0} (pullback.snd f f) ⋙
           DerivedCategory.homologyFunctor _ 0)
 
@@ -180,9 +180,9 @@ end BaseChange
 section Descent
 
 variable {k : Type u} [Field k] {S X : Scheme.{u}} (f : X ⟶ S) [IsProper f]
-  [SmoothOfRelativeDimension 1 f] [GeometricallyIrreducible f] {N : ℕ} [NeZero N]
-  (hX : IsUnit ((N : ℕ) : Γ(X, ⊤))) (hY : IsUnit ((N : ℕ) : Γ(pullback f f, ⊤)))
-  (qY : pullback f f ⟶ Spec (.of k)) {ζ : k} (hζ : IsPrimitiveRoot ζ N)
+  [SmoothOfRelativeDimension 1 f] [AlgebraicGeometry.GeometricallyIrreducible f] {N : ℕ} [NeZero N]
+  (hX : IsUnit ((N : ℕ) : Γ(X, ⊤))) (hY : IsUnit ((N : ℕ) : Γ(Limits.pullback f f, ⊤)))
+  (qY : Limits.pullback f f ⟶ Spec (.of k)) {ζ : k} (hζ : IsPrimitiveRoot ζ N)
 
 omit [IsProper f] [SmoothOfRelativeDimension 1 f] in
 /-- `f` has geometrically connected fibres: they are irreducible. -/

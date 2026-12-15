@@ -76,14 +76,16 @@ Bézout domain `ℤ_[ℓ]`.
 * [dJ-conjecture, Theorem 3.5]
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped PowerSeries.WithPiTopology
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **De Jong's conjecture** for a smooth, geometrically irreducible, projective curve
 `f : X ⟶ Spec k` over a finite field, at a prime `ℓ` and in rank `n`: for every finite field `F`
@@ -94,10 +96,10 @@ of `X` to an algebraically closed extension `K` of `k` is finite.
 The coefficient field carries the discrete topology and its power series ring the
 coefficientwise topology. -/
 public def DeJongConjectureHolds (k K : Type u) [Field k] [Finite k] [Field K] [Algebra k K]
-    [IsAlgClosed K] (ℓ n : ℕ) (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-    [IsCurve k f] [Smooth f] [IsProper f] [GeometricallyIrreducible f] [ConnectedSpace X]
-    (X' : Scheme.{u}) (q : X' ⟶ X) (fK : X' ⟶ Spec (.of K))
-    (_hbc : IsPullback q fK f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
+    [IsAlgClosed K] (ℓ n : ℕ) (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyIrreducible f] [ConnectedSpace X]
+    (X' : AlgebraicGeometry.Scheme.{u}) (q : X' ⟶ X) (fK : X' ⟶ AlgebraicGeometry.Spec (.of K))
+    (_hbc : IsPullback q fK f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
     [ConnectedSpace X'] (x : GeometricPoint X') : Prop :=
   ∀ (F : Type w) [Field F] [Finite F] [CharP F ℓ],
     letI : TopologicalSpace F := ⊥
@@ -120,10 +122,10 @@ such hypothesis, is `AlgebraicGeometry.finite_flat_of_isUniversalFixedDeterminan
 public theorem finite_of_isUniversalFixedDeterminantDeformation
     (k K : Type u) [Field k] [Finite k] [Field K] [Algebra k K] [IsAlgClosed K]
     (p ℓ n : ℕ) [CharP k p] [Fact ℓ.Prime] (_hℓp : ℓ ≠ p) (_hn : ¬ ℓ ∣ n)
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-    [IsCurve k f] [Smooth f] [IsProper f] [GeometricallyIrreducible f] [ConnectedSpace X]
-    (X' : Scheme.{u}) (q : X' ⟶ X) (fK : X' ⟶ Spec (.of K))
-    (hbc : IsPullback q fK f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyIrreducible f] [ConnectedSpace X]
+    (X' : AlgebraicGeometry.Scheme.{u}) (q : X' ⟶ X) (fK : X' ⟶ AlgebraicGeometry.Spec (.of K))
+    (hbc : IsPullback q fK f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
     [ConnectedSpace X'] (x : GeometricPoint X')
     (ρ₀ : EtaleFundamentalGroup X (x.map q) →ₜ* Matrix.GeneralLinearGroup (Fin n) (ZMod ℓ))
     (δ : EtaleFundamentalGroup X (x.map q) →ₜ* ℤ_[ℓ]ˣ)
@@ -147,10 +149,10 @@ with no such hypothesis, is
 public theorem flat_of_isUniversalFixedDeterminantDeformation
     (k K : Type u) [Field k] [Finite k] [Field K] [Algebra k K] [IsAlgClosed K]
     (p ℓ n : ℕ) [CharP k p] [Fact ℓ.Prime] (_hℓp : ℓ ≠ p) (_hn : ¬ ℓ ∣ n)
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-    [IsCurve k f] [Smooth f] [IsProper f] [GeometricallyIrreducible f] [ConnectedSpace X]
-    (X' : Scheme.{u}) (q : X' ⟶ X) (fK : X' ⟶ Spec (.of K))
-    (hbc : IsPullback q fK f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyIrreducible f] [ConnectedSpace X]
+    (X' : AlgebraicGeometry.Scheme.{u}) (q : X' ⟶ X) (fK : X' ⟶ AlgebraicGeometry.Spec (.of K))
+    (hbc : IsPullback q fK f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
     [ConnectedSpace X'] (x : GeometricPoint X')
     (ρ₀ : EtaleFundamentalGroup X (x.map q) →ₜ* Matrix.GeneralLinearGroup (Fin n) (ZMod ℓ))
     (δ : EtaleFundamentalGroup X (x.map q) →ₜ* ℤ_[ℓ]ˣ)
@@ -168,3 +170,4 @@ public theorem flat_of_isUniversalFixedDeterminantDeformation
 end AlgebraicGeometry
 
 end
+end Stacks

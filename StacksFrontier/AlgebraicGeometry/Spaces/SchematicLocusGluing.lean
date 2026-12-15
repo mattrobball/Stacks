@@ -39,13 +39,15 @@ agree on the glued object factors through the overlap. The index type of the rel
 * [Stacks Project, Tag 021R](https://stacks.math.columbia.edu/tag/021R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
 namespace CategoryTheory.GrothendieckTopology.OneHypercover
+open scoped _root_.CategoryTheory.GrothendieckTopology _root_.CategoryTheory.GrothendieckTopology.OneHypercover
 
 /-- A glueing datum whose pieces generate a covering sieve of the glued object, and whose
 overlaps are the pullbacks of the pieces, is a `1`-hypercover of the glued object. -/
@@ -75,3 +77,4 @@ namespace AlgebraicGeometry.BigFppfSite
 end AlgebraicGeometry.BigFppfSite
 
 end
+end Stacks

@@ -26,17 +26,19 @@ one of the stages `Spec(A/J)` (Stacks 0AIA).
 * [Stacks Project, Tag 0AIA](https://stacks.math.columbia.edu/tag/0AIA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] sheaf_hasColimits
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
 
 /-- The diagram of quotient spectra of a quotient system, with its index lifted to the universe
@@ -53,7 +55,7 @@ abbrev liftedFormalSpectrumDiagram (D : QuotientSystem B S hS A) :
 /-- A point of `Spf A` over an affine object of the site factors through a stage `Spec(A/J)`. -/
 theorem exists_factor_formalSpectrumInclusion (hA : TopologicalRing.IsWeaklyAdmissible A)
     (D : QuotientSystem B S hS A) (T : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (x : uliftYoneda.{u + 1}.obj T ⟶ (formalSpectrum D).obj) :
     ∃ (J : OrderDual { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I })
       (x' : uliftYoneda.{u + 1}.obj T ⟶ ((formalSpectrumDiagram D).obj J).obj),
@@ -95,3 +97,4 @@ theorem exists_factor_formalSpectrumInclusion (hA : TopologicalRing.IsWeaklyAdmi
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

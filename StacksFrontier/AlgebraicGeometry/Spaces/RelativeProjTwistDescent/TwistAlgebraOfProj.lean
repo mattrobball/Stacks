@@ -53,11 +53,12 @@ construct the twists:
 * [Stacks Project, Tag 03M3](https://stacks.math.columbia.edu/tag/03M3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u m
 
-open CategoryTheory MonoidalCategory AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
 
@@ -225,7 +226,7 @@ theorem twistGradedAlgebra_psi_baseChange_of_compat
     (hBunit : s.PsiChartSchemeUnitCompat Px) :
     -- (1) the quasi-coherent sheaf of `ℤ`-graded algebras `⨁_{n ∈ ℤ} 𝒪_P(n)`
     (∀ n : ℤ, (s.twistGradedAlgebra Px).piece n = (s.twistModule Px n).obj) ∧
-    (∀ n : ℤ, ((s.twistGradedAlgebra Px).piece n).IsQuasicoherentOnSite) ∧
+    (∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((s.twistGradedAlgebra Px).piece n))) ∧
     (∀ i j : ℤ,
       haveI := SmallEtale.instHasSheafify s.site s.base s.containsBase s.relativeProjFunctor
         AddCommGrpCat.{u}
@@ -321,7 +322,7 @@ Tag 01NR, natural in the scheme"]
 theorem twistGradedAlgebra_psi_baseChange :
     -- (1) the quasi-coherent sheaf of `ℤ`-graded algebras `⨁_{n ∈ ℤ} 𝒪_P(n)`
     (∀ n : ℤ, (s.twistGradedAlgebra Px).piece n = (s.twistModule Px n).obj) ∧
-    (∀ n : ℤ, ((s.twistGradedAlgebra Px).piece n).IsQuasicoherentOnSite) ∧
+    (∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((s.twistGradedAlgebra Px).piece n))) ∧
     (∀ i j : ℤ,
       haveI := SmallEtale.instHasSheafify s.site s.base s.containsBase s.relativeProjFunctor
         AddCommGrpCat.{u}
@@ -390,3 +391,4 @@ end RelativeProjSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -146,22 +146,22 @@ private theorem exists_finite_cover_of_singleton (J : Pretopology C) (B : Set C)
 one-element covering by objects of `B`, and split the membership in `B`. -/
 private theorem exists_singleton_of_prop (T : GrothendieckTopology C) (P : Set C) (X : C)
     (H : (∀ Y : C, ∃ (I : Type w) (V : I → C) (f : ∀ i, V i ⟶ Y), Finite I ∧
-        (∀ i, V i ∈ {V : C | V ∈ P ∧ T.IsWeaklyContractible V}) ∧
+        (∀ i, V i ∈ {V : C | V ∈ P ∧ (CategoryTheory.GrothendieckTopology.IsWeaklyContractible T V)}) ∧
           Presieve.ofArrows V f ∈ T.toPretopology Y) →
       ∃ K : SimplicialObject (FormalCoproduct.{w} (Over X)),
         IsHypercovering T.toPretopology K ∧
           ∀ n : ℕ, ∃ i : (K.obj (op ⦋n⦌)).I,
             (∀ j : (K.obj (op ⦋n⦌)).I, j = i) ∧
-              ((K.obj (op ⦋n⦌)).obj i).left ∈ {V : C | V ∈ P ∧ T.IsWeaklyContractible V} ∧
+              ((K.obj (op ⦋n⦌)).obj i).left ∈ {V : C | V ∈ P ∧ (CategoryTheory.GrothendieckTopology.IsWeaklyContractible T V)} ∧
               Presieve.singleton ((K.obj (op ⦋n⦌)).obj i).hom ∈ T.toPretopology X)
     (exists_singleton_cover : ∀ Y : C, ∃ (V : C) (f : V ⟶ Y),
-      V ∈ P ∧ T.IsWeaklyContractible V ∧ Presieve.singleton f ∈ T.toPretopology Y) :
+      V ∈ P ∧ (CategoryTheory.GrothendieckTopology.IsWeaklyContractible T V) ∧ Presieve.singleton f ∈ T.toPretopology Y) :
     ∃ K : SimplicialObject (FormalCoproduct.{w} (Over X)),
       IsHypercovering T.toPretopology K ∧
         ∀ n : ℕ, ∃ i : (K.obj (op ⦋n⦌)).I,
           (∀ j : (K.obj (op ⦋n⦌)).I, j = i) ∧
             ((K.obj (op ⦋n⦌)).obj i).left ∈ P ∧
-            T.IsWeaklyContractible ((K.obj (op ⦋n⦌)).obj i).left ∧
+            (CategoryTheory.GrothendieckTopology.IsWeaklyContractible T ((K.obj (op ⦋n⦌)).obj i).left) ∧
             Presieve.singleton ((K.obj (op ⦋n⦌)).obj i).hom ∈ T.toPretopology X := by
   obtain ⟨K, hK, hterm⟩ := H (exists_finite_cover_of_singleton T.toPretopology _ fun Y ↦
     let ⟨V, f, hVP, hV, hf⟩ := exists_singleton_cover Y; ⟨V, f, ⟨hVP, hV⟩, hf⟩)
@@ -249,14 +249,14 @@ The disjoint unions taken degreewise are governed by the hypotheses of Tag 0DB2 
 that a finite disjoint union of weakly contractible objects is weakly contractible. -/
 theorem exists_singleton_weaklyContractible_hypercovering
     (hunions : TakeUnionsPreservesCoverings.{w} T X)
-    (sum_weaklyContractible : SumMem.{w} {V : C | T.IsWeaklyContractible V} X)
+    (sum_weaklyContractible : SumMem.{w} {V : C | (CategoryTheory.GrothendieckTopology.IsWeaklyContractible T V)} X)
     (exists_singleton_cover : ∀ Y : C, ∃ (V : C) (f : V ⟶ Y),
-      T.IsWeaklyContractible V ∧ Presieve.singleton f ∈ T.toPretopology Y) :
+      (CategoryTheory.GrothendieckTopology.IsWeaklyContractible T V) ∧ Presieve.singleton f ∈ T.toPretopology Y) :
     ∃ K : SimplicialObject (FormalCoproduct.{w} (Over X)),
       IsHypercovering T.toPretopology K ∧
         ∀ n : ℕ, ∃ i : (K.obj (op ⦋n⦌)).I,
           (∀ j : (K.obj (op ⦋n⦌)).I, j = i) ∧
-            T.IsWeaklyContractible ((K.obj (op ⦋n⦌)).obj i).left ∧
+            (CategoryTheory.GrothendieckTopology.IsWeaklyContractible T ((K.obj (op ⦋n⦌)).obj i).left) ∧
             Presieve.singleton ((K.obj (op ⦋n⦌)).obj i).hom ∈ T.toPretopology X :=
   exists_singleton_hypercovering_objects_in T _ X hunions sum_weaklyContractible
     (exists_finite_cover_of_singleton T.toPretopology _ exists_singleton_cover)
@@ -267,15 +267,15 @@ and quasi-separated objects: every object `X` admits a hypercovering each of who
 single object satisfying `P`, weakly contractible, and covering `X`. -/
 theorem exists_singleton_weaklyContractible_hypercovering_of_prop (P : Set C)
     (hunions : TakeUnionsPreservesCoverings.{w} T X)
-    (sum_mem : SumMem.{w} {V : C | V ∈ P ∧ T.IsWeaklyContractible V} X)
+    (sum_mem : SumMem.{w} {V : C | V ∈ P ∧ (CategoryTheory.GrothendieckTopology.IsWeaklyContractible T V)} X)
     (exists_singleton_cover : ∀ Y : C, ∃ (V : C) (f : V ⟶ Y),
-      V ∈ P ∧ T.IsWeaklyContractible V ∧ Presieve.singleton f ∈ T.toPretopology Y) :
+      V ∈ P ∧ (CategoryTheory.GrothendieckTopology.IsWeaklyContractible T V) ∧ Presieve.singleton f ∈ T.toPretopology Y) :
     ∃ K : SimplicialObject (FormalCoproduct.{w} (Over X)),
       IsHypercovering T.toPretopology K ∧
         ∀ n : ℕ, ∃ i : (K.obj (op ⦋n⦌)).I,
           (∀ j : (K.obj (op ⦋n⦌)).I, j = i) ∧
             ((K.obj (op ⦋n⦌)).obj i).left ∈ P ∧
-            T.IsWeaklyContractible ((K.obj (op ⦋n⦌)).obj i).left ∧
+            (CategoryTheory.GrothendieckTopology.IsWeaklyContractible T ((K.obj (op ⦋n⦌)).obj i).left) ∧
             Presieve.singleton ((K.obj (op ⦋n⦌)).obj i).hom ∈ T.toPretopology X := by
   exact exists_singleton_of_prop T P X
     (exists_singleton_hypercovering_objects_in T _ X hunions sum_mem) exists_singleton_cover
@@ -388,14 +388,14 @@ hypothesis exists_singleton_cover (Tag 0F4P), and hunions is the remaining hypot
 library's Tag 0DB2, propagated"]
 theorem exists_singleton_weaklyContractible_hypercovering_finiteDisjointUnions
     (hunions : TakeUnionsFinPreservesCoverings.{w} T X)
-    (sum_weaklyContractible : SumMemFin.{w} {V : C | T.IsWeaklyContractible V} X)
+    (sum_weaklyContractible : SumMemFin.{w} {V : C | (CategoryTheory.GrothendieckTopology.IsWeaklyContractible T V)} X)
     (exists_singleton_cover : ∀ Y : C, ∃ (V : C) (f : V ⟶ Y),
-      T.IsWeaklyContractible V ∧ Presieve.singleton f ∈ T.toPretopology Y) :
+      (CategoryTheory.GrothendieckTopology.IsWeaklyContractible T V) ∧ Presieve.singleton f ∈ T.toPretopology Y) :
     ∃ K : SimplicialObject (FormalCoproduct.{w} (Over X)),
       IsHypercovering T.toPretopology K ∧
         ∀ n : ℕ, ∃ i : (K.obj (op ⦋n⦌)).I,
           (∀ j : (K.obj (op ⦋n⦌)).I, j = i) ∧
-            T.IsWeaklyContractible ((K.obj (op ⦋n⦌)).obj i).left ∧
+            (CategoryTheory.GrothendieckTopology.IsWeaklyContractible T ((K.obj (op ⦋n⦌)).obj i).left) ∧
             Presieve.singleton ((K.obj (op ⦋n⦌)).obj i).hom ∈ T.toPretopology X :=
   exists_singleton_hypercovering_objects_in_finiteDisjointUnions T _ X hunions
     sum_weaklyContractible
@@ -418,15 +418,15 @@ big site with P := affine would be vacuous, since a non-quasi-compact object has
 affine cover. Same carried hypotheses as (1)"]
 theorem exists_singleton_weaklyContractible_hypercovering_of_prop_finiteDisjointUnions (P : Set C)
     (hunions : TakeUnionsFinPreservesCoverings.{w} T X)
-    (sum_mem : SumMemFin.{w} {V : C | V ∈ P ∧ T.IsWeaklyContractible V} X)
+    (sum_mem : SumMemFin.{w} {V : C | V ∈ P ∧ (CategoryTheory.GrothendieckTopology.IsWeaklyContractible T V)} X)
     (exists_singleton_cover : ∀ Y : C, ∃ (V : C) (f : V ⟶ Y),
-      V ∈ P ∧ T.IsWeaklyContractible V ∧ Presieve.singleton f ∈ T.toPretopology Y) :
+      V ∈ P ∧ (CategoryTheory.GrothendieckTopology.IsWeaklyContractible T V) ∧ Presieve.singleton f ∈ T.toPretopology Y) :
     ∃ K : SimplicialObject (FormalCoproduct.{w} (Over X)),
       IsHypercovering T.toPretopology K ∧
         ∀ n : ℕ, ∃ i : (K.obj (op ⦋n⦌)).I,
           (∀ j : (K.obj (op ⦋n⦌)).I, j = i) ∧
             ((K.obj (op ⦋n⦌)).obj i).left ∈ P ∧
-            T.IsWeaklyContractible ((K.obj (op ⦋n⦌)).obj i).left ∧
+            (CategoryTheory.GrothendieckTopology.IsWeaklyContractible T ((K.obj (op ⦋n⦌)).obj i).left) ∧
             Presieve.singleton ((K.obj (op ⦋n⦌)).obj i).hom ∈ T.toPretopology X := by
   exact exists_singleton_of_prop T P X
     (exists_singleton_hypercovering_objects_in_finiteDisjointUnions T _ X hunions sum_mem)

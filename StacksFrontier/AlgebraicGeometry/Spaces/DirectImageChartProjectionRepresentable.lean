@@ -98,16 +98,18 @@ the other comparison; a second attribute would add no covered content.
   morphism of sites of schemes.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback
 
 universe u u₁ u₂ u₃ v₁ v₂ v₃
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- The component, at an object in the image, of an isomorphism of functors chosen along
@@ -152,7 +154,7 @@ private theorem representable_hom_app_restriction (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom)
     (H : Sheaf (SpacesEtale.topology B S hS X) (Type u)) (V : SmallEtale B S hS Y.obj)
     (a : ((smallEtaleDirectImage B S hS f ⋙
-      Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).obj
+      CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).obj
       ((smallEtaleComparisonRestriction B S hS X).obj H))) :
     letI := isContinuous_smallBaseChange B S hS f hf
     ((smallEtaleRingedToposHom_representable B S hS f hf).hom.app
@@ -189,7 +191,7 @@ theorem directImageChartProjection_smallEtaleRingedToposHom_representable (f : X
     (hf : yoneda.relativelyRepresentable f.hom)
     (F : Sheaf (SmallEtale.topology B S hS X.obj) (Type u)) (V : SmallEtale B S hS Y.obj)
     (a : ((smallEtaleDirectImage B S hS f ⋙
-      Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).obj F)) :
+      CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).obj F)) :
     letI := isContinuous_smallBaseChange B S hS f hf
     ((smallEtaleRingedToposHom_representable B S hS f hf).hom.app F).hom.app (op V) a =
       (directImageChartProjection B S hS f V (chartBaseChangeArrow B S hS f hf V)).app F a := by
@@ -200,10 +202,10 @@ theorem directImageChartProjection_smallEtaleRingedToposHom_representable (f : X
   refine Function.LeftInverse.injective
     (f := e.hom.hom.app (chartBaseChangeArrow B S hS f hf V).right)
     (g := e.inv.hom.app (chartBaseChangeArrow B S hS f hf V).right)
-    (fun x => Sheaf.iso_inv_hom_app_apply e (chartBaseChangeArrow B S hS f hf V).right x) ?_
+    (fun x => CategoryTheory.Sheaf.iso_inv_hom_app_apply e (chartBaseChangeArrow B S hS f hf V).right x) ?_
   rw [← directImageChartProjection_map B S hS f V (chartBaseChangeArrow B S hS f hf V) e.hom a,
     ← representable_hom_app_restriction B S hS f hf H V _]
-  exact (Sheaf.hom_congr_app_apply
+  exact (CategoryTheory.Sheaf.hom_congr_app_apply
     ((smallEtaleRingedToposHom_representable B S hS f hf).hom.naturality e.hom) (op V) a).symm
 
 /-- **The two chart comparisons agree on sheaves of rings.**  Forgetting commutativity in the
@@ -233,7 +235,7 @@ theorem sheafCompose_smallEtaleRingedToposHom_representableRing (f : X ⟶ Y)
   apply NatTrans.ext
   funext Z
   refine RingCat.hom_ext (RingHom.ext fun z => ?_)
-  exact (Sheaf.hom_congr_app_apply
+  exact (CategoryTheory.Sheaf.hom_congr_app_apply
     (smallEtaleRingedToposHom_representableRing_forget B S hS f hf
       (smallEtaleRingedTopos B S hS X).O) Z z).trans
     (directImageChartProjection_smallEtaleRingedToposHom_representable B S hS f hf
@@ -296,3 +298,4 @@ theorem fSharp_app_comp_pushforwardAlgebraSectionsIso {Xx : AlgebraicSpaces B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -49,7 +49,7 @@ def unitClassHom (K : CochainComplex.Plus A) :
         (F.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Q.obj K)) :=
   HomologicalComplex.homologyπ _ 0 ≫ (DerivedCategory.homologyFunctorFactors B 0).inv.app _ ≫
     (DerivedCategory.Plus.homologyFunctor B 0).map
-      ((Functor.mapCochainComplexPlusDerivedUnit F).app K)
+      ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F).app K)
 
 /-- Three commutative squares pasted, with every object and morphism a variable. -/
 private theorem paste_three {C : Type*} [Category* C] {p q r s p' q' r' s' : C}
@@ -66,16 +66,16 @@ theorem unitClassHom_naturality {K L : CochainComplex.Plus A} (φ : K ⟶ L) :
         (F.rightDerivedFunctorPlus.map (DerivedCategory.Plus.Q.map φ)) =
       HomologicalComplex.cyclesMap ((F.mapHomologicalComplex (ComplexShape.up ℤ)).map φ.hom) 0 ≫
         unitClassHom F L := by
-  have hu := (Functor.mapCochainComplexPlusDerivedUnit F).naturality φ
+  have hu := (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F).naturality φ
   simp only [Functor.comp_map] at hu
   have h₃ : (DerivedCategory.Plus.homologyFunctor B 0).map
-        ((Functor.mapCochainComplexPlusDerivedUnit F).app K) ≫
+        ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F).app K) ≫
       (DerivedCategory.Plus.homologyFunctor B 0).map
         (F.rightDerivedFunctorPlus.map (DerivedCategory.Plus.Q.map φ)) =
       (DerivedCategory.Plus.homologyFunctor B 0).map
           (DerivedCategory.Plus.Q.map (F.mapCochainComplexPlus.map φ)) ≫
         (DerivedCategory.Plus.homologyFunctor B 0).map
-          ((Functor.mapCochainComplexPlusDerivedUnit F).app L) := by
+          ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F).app L) := by
     rw [← Functor.map_comp, ← Functor.map_comp, hu]
   have h₂ := ((DerivedCategory.homologyFunctorFactors B 0).inv.naturality
     ((F.mapHomologicalComplex (ComplexShape.up ℤ)).map φ.hom)).symm

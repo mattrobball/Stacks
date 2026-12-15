@@ -158,15 +158,17 @@ place of `def` this file elaborates in the same time.
 * [Stacks Project, Tag 01R2](https://stacks.math.columbia.edu/tag/01R2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Every algebraic space has a closed subspace**, namely itself: the top subfunctor is the
 infimum of the empty family of subfunctors, and an infimum of closed subspaces is a closed
@@ -216,11 +218,12 @@ No `@[stacks]` attribute is claimed: a hypothesis-carrying form of a tag's claus
 the bare tag. -/
 theorem isQuasicoherentOnSite_conormalModule_of_h03DO (X : AlgebraicSpaces B S hS)
     (Z : ClosedSubspaces B S hS X.obj)
-    (h03DO : ∀ M : Modules.{u, u} B S hS X.obj X.property, M.IsQuasicoherentOnSite →
-      ((modulePullback B S hS (subspaceInclusion B S hS X Z)).obj M).IsQuasicoherentOnSite) :
-    (conormalModule B S hS X Z).IsQuasicoherentOnSite :=
+    (h03DO : ∀ M : Modules.{u, u} B S hS X.obj X.property, (SheafOfModules.IsQuasicoherentOnSite M) →
+      (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (subspaceInclusion B S hS X Z)).obj M))) :
+    (SheafOfModules.IsQuasicoherentOnSite (conormalModule B S hS X Z)) :=
   h03DO _ (isQuasicoherentOnSite_definingIdealSheaf B S hS X Z)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -44,9 +44,10 @@ base changes of two solutions is the image under `ν` of their difference.
 * [Stacks Project, Tag 08UC](https://stacks.math.columbia.edu/tag/08UC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Sites.Conormal (IdealRestriction kernelIdeal kernelIdeal_le_comap hom_of_comp_eq
   presentationScalar)
@@ -383,3 +384,4 @@ end DeformationSolution
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

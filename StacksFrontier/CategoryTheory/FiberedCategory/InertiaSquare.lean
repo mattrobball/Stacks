@@ -37,8 +37,9 @@ result is stated without the fibredness hypotheses of the source, which makes it
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory
 
@@ -151,7 +152,7 @@ def functoriality : RelativeInertia p ⥤ RelativeInertia p' where
 /-- The functoriality 1-morphism is a 1-morphism over `C`. -/
 lemma functoriality_comp_toBase :
     (functoriality p p' F hF) ⋙ toBase p' = toBase p :=
-  Functor.ext (fun A => Functor.congr_obj hF A.obj) (fun _ _ φ => Functor.congr_hom hF φ.hom)
+  CategoryTheory.Functor.ext (fun A => Functor.congr_obj hF A.obj) (fun _ _ φ => Functor.congr_hom hF φ.hom)
 
 /-! ## The explicit 2-fibre product and the comparison 1-morphism `Θ` -/
 
@@ -479,3 +480,4 @@ def squareTwoCommutes :
 end RelativeInertia
 
 end CategoryTheory
+end Stacks

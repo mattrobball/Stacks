@@ -47,15 +47,17 @@ This file builds these objects, using the strict model of the components of
 * [Stacks Project, Tag 0DH4](https://stacks.math.columbia.edu/tag/0DH4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Coverings carried along cartesian squares -/
 
@@ -203,16 +205,16 @@ private theorem isMorphismOfSites_toGrothendieck_precoverage {C : Type (u + 1)} 
     [HasPullbacks C] {n : SimplexCategory} (K : Precoverage C) (F : C ⥤ EtaleComponent A n)
     [PreservesLimitsOfShape WalkingCospan F] (hK : K ≤ (precoverage n).comap F) {T : C}
     (hT : IsTerminal T) (hF : IsTerminal (F.obj T)) :
-    F.IsMorphismOfSites K.toGrothendieck (precoverage n).toGrothendieck :=
+    (CategoryTheory.Functor.IsMorphismOfSites F K.toGrothendieck (precoverage n).toGrothendieck) :=
   have : F.IsContinuous K.toGrothendieck (precoverage n).toGrothendieck :=
     Stacks.Sites.isContinuous_toGrothendieck_of_le_comap _ _ _
       (hK.trans (Precoverage.comap_monotone (Precoverage.le_toPrecoverage_toGrothendieck _)))
-  Functor.isMorphismOfSites_of_isTerminal _ _ _ hT hF
+  CategoryTheory.Functor.isMorphismOfSites_of_isTerminal _ _ _ hT hF
 
 /-- **Section 0DE7.** Every transition of the components is a morphism of sites. -/
 theorem transition_isMorphismOfSites {n k : SimplexCategory} (ψ : n ⟶ k) :
-    (transition (A := A) ψ).IsMorphismOfSites (precoverage n).toGrothendieck
-      (precoverage k).toGrothendieck :=
+    (CategoryTheory.Functor.IsMorphismOfSites (transition (A := A) ψ) (precoverage n).toGrothendieck
+      (precoverage k).toGrothendieck) :=
   isMorphismOfSites_toGrothendieck_precoverage _ _ (precoverage_le_comap_transition ψ)
     (isTerminalFinal n)
     (IsTerminal.isTerminalOfObj (realizeFunctor k) _
@@ -224,7 +226,7 @@ open EtaleComponent in
 /-- **Section 0DE7.** The simplicial site `n ↦ U_{n, spaces, étale}` of an augmented simplicial
 algebraic space, with the base-change morphisms of sites of Stacks 03G2 as transitions. Its
 total site is the small étale site `U_étale` of the simplicial algebraic space. -/
-def etaleSimplicialSite : SimplicialSite.{u + 1} where
+def etaleSimplicialSite : CategoryTheory.SimplicialSite.{u + 1} where
   underlying := etaleComponentsFunctor A
   coverage n := precoverage (A := A) n
   coverage_hasIsos n := inferInstanceAs (precoverage (A := A) n).HasIsos
@@ -320,8 +322,8 @@ theorem augmentationFunctor_comp_transition {n : SimplexCategory}
 /-- The augmentation functor is a morphism of sites from `X_{spaces, étale}` to the component of
 degree `0`. -/
 theorem augmentationFunctor_isMorphismOfSites :
-    (augmentationFunctor (A := A)).IsMorphismOfSites (SpacesEtale.topology B S hS A.right)
-      (precoverage (SimplexCategory.mk 0)).toGrothendieck :=
+    (CategoryTheory.Functor.IsMorphismOfSites (augmentationFunctor (A := A)) (SpacesEtale.topology B S hS A.right)
+      (precoverage (SimplexCategory.mk 0)).toGrothendieck) :=
   isMorphismOfSites_toGrothendieck_precoverage (SpacesEtale.precoverage B S hS A.right) _
     precoverage_le_comap_augmentationFunctor (SpacesEtale.isTerminal_idObj B S hS _)
     (IsTerminal.isTerminalOfObj (realizeFunctor _) _
@@ -377,8 +379,9 @@ hypercovering* of `X` when `U_0 → X`, `U_1 → U_0 ×_X U_0` and the matching 
 `U_{n + 1} → (cosk_n sk_n U)_{n + 1}`, `n ≥ 1`, are flat, locally of finite presentation and
 surjective. -/
 abbrev IsFppfHypercovering : Prop :=
-  (fppfSurjective B S hS).IsHypercovering A
+  (CategoryTheory.MorphismProperty.IsHypercovering (fppfSurjective B S hS) A)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

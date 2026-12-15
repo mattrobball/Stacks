@@ -80,11 +80,13 @@ equation identifying them with the composites.
 * [Stacks Project, Tag 05ZK](https://stacks.math.columbia.edu/tag/05ZK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -92,7 +94,7 @@ universe u
 *thickening* of `X` when the two have the same associated topological space, i.e. when the
 map on points induced by the closed immersion `G.ι` is surjective. -/
 @[stacks 05ZK "part (1): thickening"]
-abbrev IsThickening (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev IsThickening (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (G : Subfunctor X.obj) : Prop :=
   IsClosedSubspace B S hS G ∧
     Function.Surjective (pointsMap B S hS G.toFunctor G.ι)
@@ -102,7 +104,7 @@ add_to_stacks 05ZK "parts (5) and (6): morphisms of thickenings, also over a bas
 
 /-! ### Morphisms of thickenings -/
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The closed subspace of a thickening, as an algebraic space over `S`.
 
@@ -227,3 +229,4 @@ theorem IsMorphismOfThickeningsOver.restrict_comp {Z : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -40,10 +40,10 @@ namespace Stacks.WeilCohomology.SmoothProjectiveScheme
 variable {k : Type u} [Field k] {Z X : (SmoothProjectiveScheme k).FullSubcategory} (i : Z ⟶ X)
   [IsClosedImmersion i.hom.left]
 
-variable {n e r : ℕ} (hX : RelativeDimension X.obj.hom n) (hZ : RelativeDimension Z.obj.hom e)
-  (hr : e + r = n) (hr0 : 0 < r) (α : VectorBundleKZero X.obj.left)
-  (hα : VectorBundleKZero.pullback i.hom.left α =
-    VectorBundleKZero.classOf _ (centreConormal i))
+variable {n e r : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom n) (hZ : AlgebraicGeometry.RelativeDimension Z.obj.hom e)
+  (hr : e + r = n) (hr0 : 0 < r) (α : AlgebraicGeometry.VectorBundleKZero X.obj.left)
+  (hα : AlgebraicGeometry.VectorBundleKZero.pullback i.hom.left α =
+    AlgebraicGeometry.VectorBundleKZero.classOf _ (centreConormal i))
 
 include hX hZ hr hr0 hα in
 /-- **The first relation of Lemma 0FIH: `b^![Z] = [E] · θ`**, the two sides lying in `CH^r(X')`

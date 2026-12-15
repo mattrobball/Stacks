@@ -56,11 +56,13 @@ lemma (Stacks 015E) the derived unit `K ⟶ Ra_*(a⁻¹K)` is an isomorphism for
 * [Stacks Project, Tag 08J6](https://stacks.math.columbia.edu/tag/08J6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {𝒳 𝒰 𝒴 𝒯 : Type*} [Category* 𝒳] [Category* 𝒰] [Category* 𝒴] [Category* 𝒯]
   [Abelian 𝒳] [Abelian 𝒰] [Abelian 𝒴] [Abelian 𝒯]
@@ -151,7 +153,7 @@ theorem isIso_unit_app_of_comparisonSquare (F : 𝒳) (hUnitH : IsIso (hAdj.unit
     (hUnitF : IsIso (fAdj.unit.app (bInv.obj F))) (hUnitB : IsIso (bAdj.unit.app F)) :
     IsIso (aAdj.unit.app F) := by
   have : IsIso ((bAdj.comp fAdj).unit.app F) := by
-    rw [comp_unit_app]
+    rw [Adjunction.comp_unit_app]
     infer_instance
   have : IsIso ((conjugateEquiv (bAdj.comp fAdj) (aAdj.comp hAdj) e.hom).app
       ((bInv ⋙ fInv).obj F)) :=
@@ -161,7 +163,7 @@ theorem isIso_unit_app_of_comparisonSquare (F : 𝒳) (hUnitH : IsIso (hAdj.unit
     infer_instance
   have h : IsIso ((aAdj.comp hAdj).unit.app F) :=
     IsIso.of_isIso_comp_right _ ((hDir ⋙ aDir).map (e.hom.app F))
-  rw [comp_unit_app] at h
+  rw [Adjunction.comp_unit_app] at h
   exact IsIso.of_isIso_comp_right _ (aDir.map (hAdj.unit.app (aInv.obj F)))
 
 variable [aDir.Additive] [hDir.Additive] [fDir.Additive] [bDir.Additive]
@@ -262,7 +264,7 @@ def derivedGlobalSectionsIsoOfComparisonSquare
     (hVanF : ∀ F (q : ℕ), 0 < q → IsZero ((fDir.rightDerived q).obj (fInv.obj (bInv.obj F))))
     (hUnitB : ∀ F, IsIso (bAdj.unit.app F))
     (hVanB : ∀ F (q : ℕ), 0 < q → IsZero ((bDir.rightDerived q).obj (bInv.obj F))) :
-    ΓX.rightDerivedFunctorPlus ≅ aInv.mapDerivedCategoryPlus ⋙ ΓU.rightDerivedFunctorPlus :=
+    ΓX.rightDerivedFunctorPlus ≅ (Functor.mapDerivedCategoryPlus aInv) ⋙ ΓU.rightDerivedFunctorPlus :=
   have : ∀ K, IsIso ((Stacks.LerayPullbackComparison.lerayPullback aAdj ΓX ΓU eΓ).app K) :=
     isIso_lerayPullback_app_of_comparisonSquare aAdj hAdj fAdj bAdj e ΓX ΓU eΓ hUnitH hVanH
       hUnitF hVanF hUnitB hVanB
@@ -345,7 +347,7 @@ variable {𝒜 : Type*} [Category* 𝒜] [Abelian 𝒜] [HasDerivedCategory 𝒜
 `Γ_𝒳 ∘ a_* = Γ_𝒰`, `RΓ(𝒳, K) = RΓ(𝒰, a⁻¹K)` naturally in `K` of `D⁺(𝒳)`; the forward map is the
 pullback on derived global sections, through the factorization of Stacks 08J6. -/
 def derivedGlobalSectionsIsoOfDegreewise :
-    ΓX.rightDerivedFunctorPlus ≅ aInv.mapDerivedCategoryPlus ⋙ ΓU.rightDerivedFunctorPlus :=
+    ΓX.rightDerivedFunctorPlus ≅ (Functor.mapDerivedCategoryPlus aInv) ⋙ ΓU.rightDerivedFunctorPlus :=
   derivedGlobalSectionsIsoOfComparisonSquare aAdj hAdj fAdj bAdj e ΓX ΓU eΓ
     (isIso_unit_app_inverseImage_of_degreewise hAdj r s hnAdj α hcons hAcycU)
     (isZero_rightDerived_inverseImage_of_degreewise hAdj e r s hnAdj α hcons hAcycU)
@@ -357,3 +359,4 @@ end DegreewiseDerived
 end CategoryTheory.Adjunction
 
 end
+end Stacks

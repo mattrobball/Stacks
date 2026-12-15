@@ -58,9 +58,10 @@ morphism from the presheaf coproduct over the unlifted one carries it there.
 * [Stacks Project, Tag 0AIS](https://stacks.math.columbia.edu/tag/0AIS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u₁ v₁ u
 
@@ -94,7 +95,7 @@ theorem exists_isFormalAtlas_of_mk_lt_cutoff (X : FppfSheaf B S hS)
     have : Sheaf.IsLocallySurjective t := (Sheaf.isLocallySurjective_iff_epi t).mpr ht
     dsimp only [t']
     infer_instance
-  have hchart : ∀ i, ∃ (Z : C) (g : Y.obj Z ⟶ pullback t' (f i).hom),
+  have hchart : ∀ i, ∃ (Z : C) (g : Y.obj Z ⟶ Limits.pullback t' (f i).hom),
       (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
         (BigFppfOver.toScheme B S hS)).relative Y g ∧
       (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
@@ -136,7 +137,7 @@ theorem exists_isFormalAtlas_of_mk_lt_cutoff (X : FppfSheaf B S hS)
       apply uliftYonedaEquiv.injective
       rw [uliftYonedaEquiv_comp, Equiv.apply_symm_apply]
       exact hz.trans (uliftYonedaEquiv_naturality.{u + 1} t' b.op)
-    let ξ : Y.obj T ⟶ pullback t' (f i).hom := pullback.lift (Y.map b) m hw.symm
+    let ξ : Y.obj T ⟶ Limits.pullback t' (f i).hom := pullback.lift (Y.map b) m hw.symm
     let T' : C := (hgs i).rep.pullback ξ
     let q : T' ⟶ T := (hgs i).rep.snd ξ
     let r : T' ⟶ Z i := Y.preimage ((hgs i).rep.fst ξ)
@@ -166,27 +167,27 @@ theorem exists_isFormalAtlas_of_mk_lt_cutoff (X : FppfSheaf B S hS)
       (fun x => by have := hp (idx x); infer_instance)
       (fun x => ⟨x, hidx x⟩)
   have hu : Presheaf.IsLocallySurjective J
-      (Sigma.desc (fun x : U.left.obj => Y.map (p (idx x)))) :=
+      (Limits.Sigma.desc (fun x : U.left.obj => Y.map (p (idx x)))) :=
     (GrothendieckTopology.ofArrows_mem_iff_isLocallySurjective_sigmaDesc_uliftYoneda_map
       J (fun x : U.left.obj => p (idx x))).mp hmem
   have hps : Presheaf.IsLocallySurjective J
-      (Sigma.desc (fun x : U.left.obj => (f (idx x)).hom)) :=
-    Presheaf.isLocallySurjective_sigmaDesc_of_fac J _
+      (Limits.Sigma.desc (fun x : U.left.obj => (f (idx x)).hom)) :=
+    CategoryTheory.Presheaf.isLocallySurjective_sigmaDesc_of_fac J _
       (fun x : U.left.obj => Y.map (p (idx x))) (fun x : U.left.obj => v (idx x)) t'
       hu ht' (fun x => hfac (idx x))
   let c : (∐ fun x : U.left.obj => (Xi (idx x)).obj) ⟶
       (∐ fun k : ULift.{u + 1} U.left.obj => Xi (idx k.down)).obj :=
-    Sigma.desc fun x => (Sigma.ι (fun k : ULift.{u + 1} U.left.obj => Xi (idx k.down))
+    Limits.Sigma.desc fun x => (Sigma.ι (fun k : ULift.{u + 1} U.left.obj => Xi (idx k.down))
       (ULift.up x)).hom
-  have hc : c ≫ (Sigma.desc fun k : ULift.{u + 1} U.left.obj =>
-      f (idx k.down)).hom = Sigma.desc (fun x : U.left.obj => (f (idx x)).hom) := by
+  have hc : c ≫ (Limits.Sigma.desc fun k : ULift.{u + 1} U.left.obj =>
+      f (idx k.down)).hom = Limits.Sigma.desc (fun x : U.left.obj => (f (idx x)).hom) := by
     refine Sigma.hom_ext _ _ fun x => ?_
     rw [← Category.assoc, Sigma.ι_comp_desc]
     change ((Sigma.ι (fun k : ULift.{u + 1} U.left.obj => Xi (idx k.down)) (ULift.up x)) ≫
-      Sigma.desc fun k : ULift.{u + 1} U.left.obj => f (idx k.down)).hom = _
+      Limits.Sigma.desc fun k : ULift.{u + 1} U.left.obj => f (idx k.down)).hom = _
     rw [Sigma.ι_comp_desc, Sigma.ι_comp_desc]
   have : Presheaf.IsLocallySurjective J
-      (c ≫ (Sigma.desc fun k : ULift.{u + 1} U.left.obj => f (idx k.down)).hom) := by
+      (c ≫ (Limits.Sigma.desc fun k : ULift.{u + 1} U.left.obj => f (idx k.down)).hom) := by
     rwa [hc]
   exact Presheaf.isLocallySurjective_of_isLocallySurjective J c _
 
@@ -204,12 +205,13 @@ theorem exists_isFormalAtlas_pullback_cover_of_mk_lt_cutoff (X P : FppfSheaf B S
     ∃ (K : Type u) (Xi : ULift.{u + 1} K → FppfSheaf B S hS) (f : ∀ k, Xi k ⟶ X),
       Cardinal.mk K < B.cutoff ∧ IsFormalAtlas B S hS X Xi f ∧
         letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-        Sheaf.IsLocallySurjective (Sigma.desc fun k => pullback.snd (f k) φ) := by
+        Sheaf.IsLocallySurjective (Limits.Sigma.desc fun k => pullback.snd (f k) φ) := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   obtain ⟨K, Xi, f, hK, hatlas⟩ := exists_isFormalAtlas_of_mk_lt_cutoff B S hS X hX
   exact ⟨K, Xi, f, hK, hatlas,
-    Sheaf.isLocallySurjective_sigmaDesc_pullback_snd φ f hatlas.2.2⟩
+    CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd φ f hatlas.2.2⟩
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

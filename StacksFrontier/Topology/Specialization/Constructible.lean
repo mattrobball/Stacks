@@ -50,9 +50,10 @@ open, and a constructible subset stable under specialization is closed.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
-open TopologicalSpace Topology Set
+open TopologicalSpace _root_.Topology Set
 
 /-- A Noetherian sober `T0` space is spectral. Every subset of a Noetherian space is
 quasi-compact, which at once gives quasi-compactness of the space, a basis of quasi-compact
@@ -95,3 +96,4 @@ theorem isClosed_of_stableUnderSpecialization_of_isConstructible
   exact isOpen_of_stableUnderGeneralization_of_isConstructible
     X Eᶜ hcon.compl hspec.compl
 
+end Stacks

@@ -61,7 +61,8 @@ omits it, saying it follows from Tag 0G55.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance] CategoryTheory.uliftCategory
 
@@ -185,19 +186,20 @@ end CategoryTheory.ProSeq
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe w
 
-variable {S : Scheme.{w}} [IsNoetherian S] {X Y Z : FTS S}
+variable {S : AlgebraicGeometry.Scheme.{w}} [AlgebraicGeometry.IsNoetherian S] {X Y Z : FTS S}
 
 /-- **`Rf_! K` is given by an inverse system**, by the very construction of `Rf_!`: the termwise
 derived direct image `(Rf̄_* K̄_n)` of the Deligne system `(K̄_n)` with value `K` that defines
 `Rj_! K` ([Stacks, Tag 0G4N]). -/
 public noncomputable def lowerShriekObjIso (f : X ⟶ Y) (c : CompactificationOf (Over.mk f.left))
     (K : BoundedCoherentDerived X.left) :
-    ProSeq.of ((CompactificationData.ofOpenImmersion c.immersion c.toBase).assignment.system K ⋙
+    CategoryTheory.ProSeq.of ((CategoryTheory.CompactificationData.ofOpenImmersion c.immersion c.toBase).assignment.system K ⋙
         properPushforwardBoundedCoherent c.toBase) ≅ (lowerShriek f c).obj K :=
-  (ProSeq.mapOfIso _ _).symm ≪≫ (ProSeq.map _).mapIso (extensionByZeroIso _ _ K).symm
+  (CategoryTheory.ProSeq.mapOfIso _ _).symm ≪≫ (CategoryTheory.ProSeq.map _).mapIso (CategoryTheory.extensionByZeroIso _ _ K).symm
 
 /-- **Stacks Project, Tag 0G54**, the definition. In Situation [Stacks, Tag 0F42] let
 `f : X ⟶ Y` and `g : Y ⟶ Z` be composable morphisms of `FTS_S`, with compactifications `cf` of `X`
@@ -215,8 +217,8 @@ for every `L` (`AlgebraicGeometry.lowerShriekCompPointsIso`); it is unique up to
 @[stacks 0G54 "the definition of Rg_! Rf_! K"]
 public noncomputable def lowerShriekComp (f : X ⟶ Y) (g : Y ⟶ Z)
     (cf : CompactificationOf (Over.mk f.left)) (cg : CompactificationOf (Over.mk g.left))
-    (K : BoundedCoherentDerived X.left) : ProSeq (BoundedCoherentDerived Z.left) :=
-  ProSeq.bindObj (lowerShriek g cg) ((lowerShriek f cf).obj K)
+    (K : BoundedCoherentDerived X.left) : CategoryTheory.ProSeq (BoundedCoherentDerived Z.left) :=
+  CategoryTheory.ProSeq.bindObj (lowerShriek g cg) ((lowerShriek f cf).obj K)
 
 /-- **Stacks Project, Tag 0G54**, the defining property: for every inverse system `(M_n)` of
 `D^b_{Coh}(𝒪_Y)` giving `Rf_! K`,
@@ -229,10 +231,10 @@ giving Rf_! K"]
 public noncomputable def lowerShriekCompPointsIso (f : X ⟶ Y) (g : Y ⟶ Z)
     (cf : CompactificationOf (Over.mk f.left)) (cg : CompactificationOf (Over.mk g.left))
     (K : BoundedCoherentDerived X.left) {M : ℕᵒᵖ ⥤ BoundedCoherentDerived Y.left}
-    (e : ProSeq.of M ≅ (lowerShriek f cf).obj K) :
+    (e : CategoryTheory.ProSeq.of M ≅ (lowerShriek f cf).obj K) :
     (lowerShriekComp f g cf cg K).points ≅
-      colimit (M.rightOp ⋙ ProSeq.pointsFunctor (lowerShriek g cg)) :=
-  ProSeq.bindObjPointsIso _ e
+      colimit (M.rightOp ⋙ CategoryTheory.ProSeq.pointsFunctor (lowerShriek g cg)) :=
+  CategoryTheory.ProSeq.bindObjPointsIso _ e
 
 /-- **Stacks Project, Tag 0G54**, the displayed formula with `Hom`-sets of pro-objects: for every
 inverse system `(M_n)` giving `Rf_! K` and every `L` in `D^b_{Coh}(𝒪_Z)`,
@@ -242,16 +244,16 @@ inverse system `(M_n)` giving `Rf_! K` and every `L` in `D^b_{Coh}(𝒪_Z)`,
 public noncomputable def lowerShriekCompHomEquiv (f : X ⟶ Y) (g : Y ⟶ Z)
     (cf : CompactificationOf (Over.mk f.left)) (cg : CompactificationOf (Over.mk g.left))
     (K : BoundedCoherentDerived X.left) {M : ℕᵒᵖ ⥤ BoundedCoherentDerived Y.left}
-    (e : ProSeq.of M ≅ (lowerShriek f cf).obj K) (L : BoundedCoherentDerived Z.left) :
-    (lowerShriekComp f g cf cg K ⟶ ProSeq.const.obj L) ≃
-      colimit (M.rightOp ⋙ (lowerShriek g cg).op ⋙ yoneda.obj (ProSeq.const.obj L)) :=
-  (ProSeq.homConstEquiv _ L).trans <|
+    (e : CategoryTheory.ProSeq.of M ≅ (lowerShriek f cf).obj K) (L : BoundedCoherentDerived Z.left) :
+    (lowerShriekComp f g cf cg K ⟶ CategoryTheory.ProSeq.const.obj L) ≃
+      colimit (M.rightOp ⋙ (lowerShriek g cg).op ⋙ yoneda.obj (CategoryTheory.ProSeq.const.obj L)) :=
+  (CategoryTheory.ProSeq.homConstEquiv _ L).trans <|
     ((lowerShriekCompPointsIso f g cf cg K e).app L ≪≫
       colimitObjIsoColimitCompEvaluation _ L ≪≫
       HasColimit.isoOfNatIso
-        (G := M.rightOp ⋙ (lowerShriek g cg).op ⋙ yoneda.obj (ProSeq.const.obj L))
+        (G := M.rightOp ⋙ (lowerShriek g cg).op ⋙ yoneda.obj (CategoryTheory.ProSeq.const.obj L))
         (NatIso.ofComponents
-          (fun n => (ProSeq.homConstEquiv ((lowerShriek g cg).obj (M.obj (op n))) L).symm.toIso)
+          (fun n => (CategoryTheory.ProSeq.homConstEquiv ((lowerShriek g cg).obj (M.obj (op n))) L).symm.toIso)
           (fun {n _} φ => by
             ext x
             apply Quiver.Hom.unop_inj
@@ -268,10 +270,11 @@ pro-isomorphism class with that property. -/
 public theorem nonempty_iso_lowerShriekComp_iff (f : X ⟶ Y) (g : Y ⟶ Z)
     (cf : CompactificationOf (Over.mk f.left)) (cg : CompactificationOf (Over.mk g.left))
     (K : BoundedCoherentDerived X.left) {M : ℕᵒᵖ ⥤ BoundedCoherentDerived Y.left}
-    (e : ProSeq.of M ≅ (lowerShriek f cf).obj K) (N : ℕᵒᵖ ⥤ BoundedCoherentDerived Z.left) :
-    Nonempty ((ProSeq.of N).points ≅
-        colimit (M.rightOp ⋙ ProSeq.pointsFunctor (lowerShriek g cg))) ↔
-      Nonempty (ProSeq.of N ≅ lowerShriekComp f g cf cg K) :=
-  ProSeq.nonempty_iso_bindObj_iff _ e N
+    (e : CategoryTheory.ProSeq.of M ≅ (lowerShriek f cf).obj K) (N : ℕᵒᵖ ⥤ BoundedCoherentDerived Z.left) :
+    Nonempty ((CategoryTheory.ProSeq.of N).points ≅
+        colimit (M.rightOp ⋙ CategoryTheory.ProSeq.pointsFunctor (lowerShriek g cg))) ↔
+      Nonempty (CategoryTheory.ProSeq.of N ≅ lowerShriekComp f g cf cg K) :=
+  CategoryTheory.ProSeq.nonempty_iso_bindObj_iff _ e N
 
 end AlgebraicGeometry
+end Stacks

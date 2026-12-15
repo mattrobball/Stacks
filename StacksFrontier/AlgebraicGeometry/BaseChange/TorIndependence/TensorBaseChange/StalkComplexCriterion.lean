@@ -19,17 +19,19 @@ change of the stalk of `𝒩`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open scoped TensorProduct ChangeOfRings
 open RingTheory.TorIndependence
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
   (w : g' ≫ f = f' ≫ g)
 
 /-- If `a ≫ b ≫ c = s ≫ e₁.hom ≫ e₂.hom` for isomorphisms `e₁` and `e₂`, then
@@ -54,10 +56,10 @@ theorem derivedStalkFunctor_map_pullbackComparisonOnComplex (x : X')
         DerivedCategory.Q.map ((NatIso.mapHomologicalComplex
           (Stacks.ModuleSkyscraper.pullbackStalkIso g' x) (ComplexShape.up ℤ)).hom.app P) ≫
         (Stacks.ModuleSkyscraper.modulesStalkFunctor X' x).mapDerivedCategoryFactors.inv.app
-          (((Scheme.Modules.pullback g').mapHomologicalComplex (ComplexShape.up ℤ)).obj P) := by
+          (((AlgebraicGeometry.Scheme.Modules.pullback g').mapHomologicalComplex (ComplexShape.up ℤ)).obj P) := by
   have C := derivedPullbackStalkIso_comp_comparison g' x P
   exact eq_comp_inv_inv_of_eq _ ((Stacks.ModuleSkyscraper.modulesStalkFunctor X'
-    x).mapDerivedCategoryFactors.app (((Scheme.Modules.pullback g').mapHomologicalComplex
+    x).mapDerivedCategoryFactors.app (((AlgebraicGeometry.Scheme.Modules.pullback g').mapHomologicalComplex
       (ComplexShape.up ℤ)).obj P))
     (DerivedCategory.Q.mapIso ((NatIso.mapHomologicalComplex
       (Stacks.ModuleSkyscraper.pullbackStalkIso g' x).symm (ComplexShape.up ℤ)).app P)) _ _ _ C
@@ -79,7 +81,7 @@ theorem stalk_chase {C : Type*} [Category C] {P₀ P₁ P₂ P₃ P₄ Q₁ Q₂
 the stalk complexes. -/
 theorem isIso_baseChangeCohomologyMap_complex_iff (𝒩 : CochainComplex X.Modules ℤ)
     (𝒵 : CochainComplex X'.Modules ℤ)
-    (a : ((Scheme.Modules.pullback g').mapHomologicalComplex (ComplexShape.up ℤ)).obj 𝒩 ⟶ 𝒵)
+    (a : ((AlgebraicGeometry.Scheme.Modules.pullback g').mapHomologicalComplex (ComplexShape.up ℤ)).obj 𝒩 ⟶ 𝒵)
     (x' : X') (n : ℤ) :
     letI : Algebra (S.presheaf.stalk (f (g' x'))) (X.presheaf.stalk (g' x')) :=
       ((f.stalkMap (g' x')).hom).toAlgebra
@@ -138,3 +140,4 @@ theorem isIso_baseChangeCohomologyMap_complex_iff (𝒩 : CochainComplex X.Modul
         a).symm
 
 end AlgebraicGeometry
+end Stacks

@@ -52,6 +52,7 @@ dense, in binary, `Finset`-indexed and unindexed form. The empty and binary case
 
 @[expose] public section
 
+namespace Stacks
 /-- `IsNowhereDense A` unfolds to `interior (closure A) = ∅`. -/
 theorem isNowhereDense_iff_interior_closure_eq_empty
     {X : Type*} [TopologicalSpace X] (A : Set X) :
@@ -87,3 +88,4 @@ theorem StacksLemmaCompactSubsetSpectral :
   ⟨fun hA hB => hA.union hB,
    fun s A h => isNowhereDense_finite_union s A h,
    fun hS h => isNowhereDense_sUnion_of_finite hS h⟩
+end Stacks

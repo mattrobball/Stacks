@@ -83,10 +83,10 @@ namespace AlgebraicGeometry.CompactificationOf
 morphism `f : X ⟶ Y` with `Y` quasi-compact and quasi-separated factors as an open immersion
 followed by a finite morphism. -/
 @[ega "IV 18.12.13", sga "4 XVII 3.2.2" "more general"]
-theorem exists_isFinite_toBase_of_locallyQuasiFinite {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.CompactificationOf.exists_isFinite_toBase_of_locallyQuasiFinite {X Y : Scheme.{u}} (f : X ⟶ Y)
     [IsSeparated f] [LocallyQuasiFinite f] [LocallyOfFiniteType f] [QuasiCompact f]
     [CompactSpace Y] [QuasiSeparatedSpace Y] :
-    ∃ jf : CompactificationOf (Over.mk f), IsFinite jf.toBase := by
+    ∃ jf : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f), IsFinite jf.toBase := by
   obtain ⟨T, i, π, hi, -, hπ, hfac⟩ :=
     Stacks.FiniteFactorization.exists_isOpenImmersion_isFinite_factorization f
   have : IsFinite π := hπ
@@ -139,7 +139,7 @@ section Covariance
 variable (k : Type u) [Field k] {X Y : Scheme.{u}} (q : Y ⟶ Spec (.of k)) (f : X ⟶ Y)
   [LocallyOfFiniteType q] [QuasiCompact q] [IsSeparated q]
   [LocallyOfFiniteType (f ≫ q)] [QuasiCompact (f ≫ q)] [IsSeparated (f ≫ q)]
-  (jp : CompactificationOf (Over.mk (f ≫ q))) (jq : CompactificationOf (Over.mk q))
+  (jp : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ q))) (jq : AlgebraicGeometry.CompactificationOf (Over.mk q))
   (Λ : Type u) [Ring Λ]
 
 omit [IsSeparated q] in
@@ -148,18 +148,18 @@ include q in
 compactification finite over the target (Zariski's main theorem, [Stacks, Tag 05K0]). -/
 @[ega "III 4.4.12" "special case"]
 theorem exists_isFinite_toBase_of_covariance [LocallyQuasiFinite f] :
-    ∃ jf : CompactificationOf (Over.mk f), IsFinite jf.toBase :=
+    ∃ jf : AlgebraicGeometry.CompactificationOf (Over.mk f), IsFinite jf.toBase :=
   haveI : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace q
   haveI : QuasiSeparatedSpace Y := quasiSeparatedSpace_of_quasiSeparated q
   haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace (f ≫ q)
   haveI : IsSeparated f := IsSeparated.of_comp f q
   haveI : LocallyOfFiniteType f := locallyOfFiniteType_of_comp f q
   haveI : QuasiCompact f := quasiCompact_of_compactSpace f
-  CompactificationOf.exists_isFinite_toBase_of_locallyQuasiFinite f
+  AlgebraicGeometry.CompactificationOf.exists_isFinite_toBase_of_locallyQuasiFinite f
 
 /-- A chosen compactification of the quasi-finite morphism `f` whose structure morphism to `Y` is
 finite. -/
-def covarianceCompactification [LocallyQuasiFinite f] : CompactificationOf (Over.mk f) :=
+def covarianceCompactification [LocallyQuasiFinite f] : AlgebraicGeometry.CompactificationOf (Over.mk f) :=
   (exists_isFinite_toBase_of_covariance k q f).choose
 
 /-- The structure morphism to `Y` of `covarianceCompactification k q f` is finite. -/
@@ -172,7 +172,7 @@ include q in
 theorem isLocallyNoetherian_of_covariance : IsLocallyNoetherian Y :=
   LocallyOfFiniteType.isLocallyNoetherian q
 
-variable {w : X → ℤ} (hw : IsWeighting f w)
+variable {w : X → ℤ} (hw : AlgebraicGeometry.IsWeighting f w)
 
 /-! ### Case (4): a weighting -/
 
@@ -285,10 +285,10 @@ include q in
 [Stacks, Tag 0F3D], is a weighting of `f`: `f` is locally of finite presentation, being locally of
 finite type over the locally Noetherian `Y`. -/
 theorem isWeighting_flatQuasiFiniteWeight_of_covariance [Flat f] [LocallyQuasiFinite f] :
-    IsWeighting f (flatQuasiFiniteWeight f) :=
+    AlgebraicGeometry.IsWeighting f (AlgebraicGeometry.flatQuasiFiniteWeight f) :=
   haveI := isLocallyNoetherian_of_covariance k q
   haveI : LocallyOfFiniteType f := locallyOfFiniteType_of_comp f q
-  flatQuasiFiniteWeight_isWeighting f
+  AlgebraicGeometry.flatQuasiFiniteWeight_isWeighting f
 
 /-- **Stacks Project, Tag 0GKS**, case (1), on `D⁺_tors`: `f` étale. The weighting is the
 canonical one of [Stacks, Tag 0GKI]. -/
@@ -370,7 +370,7 @@ def compactlySupportedCohomologyConstantTraceOfFlat [Flat f] [LocallyQuasiFinite
 
 /-! ### Case (3): quasi-finite over a geometrically unibranch target -/
 
-variable (hY : IsGeometricallyUnibranch Y)
+variable (hY : AlgebraicGeometry.IsGeometricallyUnibranch Y)
 
 omit [QuasiCompact q] [IsSeparated q] [QuasiCompact (f ≫ q)] [IsSeparated (f ≫ q)] in
 include q hY in
@@ -380,10 +380,10 @@ finite type over a field. This only asserts existence; the weighting of case (3)
 `AlgebraicGeometry.genericSeparableDegreeWeight`
 (`Stacks.EtaleCohomology.isWeighting_genericSeparableDegreeWeight_of_covariance`). -/
 theorem exists_isWeighting_of_isGeometricallyUnibranch [LocallyQuasiFinite f] :
-    ∃ w : X → ℤ, IsWeighting f w :=
+    ∃ w : X → ℤ, AlgebraicGeometry.IsWeighting f w :=
   haveI := isLocallyNoetherian_of_covariance k q
   haveI : LocallyOfFiniteType f := locallyOfFiniteType_of_comp f q
-  let h := exists_weighting_genericSeparableDegree f hY
+  let h := AlgebraicGeometry.exists_weighting_genericSeparableDegree f hY
   ⟨fun x => (h.choose x : ℤ), h.choose_spec.1⟩
 
 include hY in
@@ -441,9 +441,9 @@ include q in
 is locally Noetherian, being of finite type over a field. -/
 theorem isWeighting_genericSeparableDegreeWeight_of_covariance [LocallyOfFiniteType f]
     [LocallyQuasiFinite f] :
-    IsWeighting f (fun x ↦ (genericSeparableDegreeWeight f hY x : ℤ)) :=
+    AlgebraicGeometry.IsWeighting f (fun x ↦ (AlgebraicGeometry.genericSeparableDegreeWeight f hY x : ℤ)) :=
   haveI := isLocallyNoetherian_of_covariance k q
-  isWeighting_genericSeparableDegreeWeight f hY
+  AlgebraicGeometry.isWeighting_genericSeparableDegreeWeight f hY
 
 include hY in
 /-- **Stacks Project, Tag 0GKS**, case (3), on `D⁺_tors`: `f` quasi-finite and `Y` geometrically

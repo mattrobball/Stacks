@@ -29,13 +29,15 @@ ring maps and with composites of ring maps.
 * [Stacks Project, Tag 06Y5](https://stacks.math.columbia.edu/tag/06Y5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u wA wC
 
 namespace CochainComplex.DerivedExtensionScalars
+open scoped _root_.CochainComplex
 
 variable {A B C : Type u} [CommRing A] [CommRing B] [CommRing C]
   [HasDerivedCategory.{wA} (ModuleCat.{u} A)] [HasDerivedCategory.{wC} (ModuleCat.{u} C)]
@@ -96,3 +98,4 @@ theorem extendScalarsComparison_comp (φ : A →+* B) (ψ : B →+* C)
 end CochainComplex.DerivedExtensionScalars
 
 end
+end Stacks

@@ -63,7 +63,7 @@ namespace AlgebraicGeometry
 
 /-- Restriction of sections of a module along the inclusion of a standard open, as a map of
 modules over the sections of the structure sheaf. -/
-public noncomputable def basicOpenSectionMap {X : Scheme.{u}} (M : X.Modules)
+public noncomputable def _root_.Stacks.AlgebraicGeometry.basicOpenSectionMap {X : Scheme.{u}} (M : X.Modules)
     {U : X.Opens} (r : Γ(X, U)) :
     letI : Algebra Γ(X, U) Γ(X, X.basicOpen r) :=
       (X.presheaf.map (homOfLE (X.basicOpen_le r)).op).hom.toAlgebra

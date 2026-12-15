@@ -69,15 +69,17 @@ the crossed chart is a composite on the nose.
 * [Stacks Project, Tag 075V](https://stacks.math.columbia.edu/tag/075V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The slice of the site over a scheme `U`, compared with the stack of the algebraic space
 `h_U`.** The backward 1-morphism of the representing equivalence
@@ -87,7 +89,7 @@ abbrev algebraicSpaceStackOfSchemeStack (U : BigFppfOver B S hS) :
       schemeStack.{u, w} B S hS U :=
   Bicategory.InducedBicategory.mkHom
     (equivalenceOverInvMap B S hS (yoneda.obj U)
-      (PresheafOfCategories.sliceElementsEquivalenceOver.{u} U))
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver.{u} U))
 
 /-- **The comparison is smooth.** It is relatively smooth in the sense of **Stacks 04XB** by
 `AlgebraicGeometry.Stack.isRelativelySmooth_equivalenceOverInvMap`, the morphism of representing
@@ -102,7 +104,7 @@ theorem isSmooth_algebraicSpaceStackOfSchemeStack (U : BigFppfOver B S hS) :
     (isRelativelySmooth_equivalenceOverInvMap B S hS
       (𝒳 := (schemeStack.{u, w} B S hS U).val) (yoneda.obj U)
       (isAlgebraicSpace_yoneda B S hS U)
-      (PresheafOfCategories.sliceElementsEquivalenceOver.{u} U))
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver.{u} U))
     (Space.isSmooth_id B S hS (isAlgebraicSpace_yoneda B S hS U))
 
 /-- **The comparison is surjective on points.** It is surjective on objects in the sense of
@@ -116,7 +118,7 @@ theorem pointsMap_surjective_algebraicSpaceStackOfSchemeStack (U : BigFppfOver B
     (algebraicSpaceStackOfSchemeStack.{u, w} B S hS U)
     (isSurjectiveOnObjects_equivalenceOverInvMap B S hS
       (𝒳 := (schemeStack.{u, w} B S hS U).val) (yoneda.obj U)
-      (PresheafOfCategories.sliceElementsEquivalenceOver.{u} U))
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver.{u} U))
 
 /-- **A 1-morphism out of a scheme of the site, read as a 1-morphism out of the algebraic space
 that scheme represents.** -/
@@ -159,3 +161,4 @@ theorem isSurjective_algebraicSpaceStackChart {𝒳 : AlgebraicStacks.{u, w} B S
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

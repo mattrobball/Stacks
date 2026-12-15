@@ -48,15 +48,17 @@ implication (3) ⟹ (2) of the source unnecessary here.
 * [Stacks Project, Tag 06EL](https://stacks.math.columbia.edu/tag/06EL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Let `S` be a scheme, let `X` be an algebraic space over `S` and let `x` be a point of
 `X`. The following are equivalent:
@@ -100,3 +102,4 @@ theorem isFiniteTypePoint_tfae (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

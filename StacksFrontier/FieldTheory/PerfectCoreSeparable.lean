@@ -31,6 +31,7 @@ separable.
 * [The Stacks Project, Tag 09F9](https://stacks.math.columbia.edu/tag/09F9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Polynomial
@@ -121,3 +122,4 @@ theorem isSeparable_of_adjoin_range_of_isSeparable
     (IntermediateField.topEquiv (F := L) (E := F)).toRingEquiv (by ext x; rfl)
 
 end
+end Stacks

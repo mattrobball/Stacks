@@ -39,7 +39,7 @@ universe u v w
 
 namespace Stacks.EtaleCohomology.AbsolutelyIntegrallyClosed.LocallyConstantCoboundary
 
-open Polynomial AlgebraicGeometry.MultiplicativeDeformation
+open _root_.Polynomial AlgebraicGeometry.MultiplicativeDeformation
 
 private def deformedPointMap {A : Type*} [CommRing A] (π : A)
     {R : Type*} [CommRing R] [Algebra A R]
@@ -105,7 +105,7 @@ private lemma exists_deformedPoint_of_quotient
   exact ⟨⟨r, hu⟩, DeformedPoint.ext hrI, DeformedPoint.ext hrJ⟩
 
 /-- The principal ideals of `a` and `b` meet trivially if `a * b = 0` in a reduced ring. -/
-private lemma span_inf_span_eq_bot_of_mul_eq_zero {R : Type*} [CommRing R] [IsReduced R]
+private lemma span_inf_span_eq_bot_of_mul_eq_zero {R : Type*} [CommRing R] [_root_.IsReduced R]
     (a b : R) (hab : a * b = 0) : Ideal.span {a} ⊓ Ideal.span {b} = ⊥ := by
   apply le_antisymm _ bot_le
   rintro x ⟨hxa, hxb⟩
@@ -119,7 +119,7 @@ private lemma exists_deformedPoint_of_isUnit_of_sub_mem_sup
     {R : Type*} [CommRing R] (π : R) (s t : DeformedPoint π R)
     (f g b : R) (hrel : b * (b - f * g) = 0)
     (hs : s.coord - t.coord ∈ Ideal.span {b} ⊔ Ideal.span {g})
-    {S : Type*} [CommRing S] [IsReduced S] [Algebra R S]
+    {S : Type*} [CommRing S] [_root_.IsReduced S] [Algebra R S]
     (hf : IsUnit (algebraMap R S f)) :
     ∃ x : DeformedPoint π S,
       x.coord - algebraMap R S s.coord ∈ Ideal.span {algebraMap R S b} ∧
@@ -153,8 +153,8 @@ private lemma exists_deformedPoints_of_coprime
     {R : Type*} [CommRing R] (hR : IsAbsolutelyIntegrallyClosed R)
     (π : R) (hπ : IsOfFinOrder (1 + π))
     (f g b : R) (hfg : IsCoprime f g) (hrel : b * (b - f * g) = 0)
-    {S : Type*} [CommRing S] [IsReduced S] [Algebra R S]
-    {T : Type*} [CommRing T] [IsReduced T] [Algebra R T]
+    {S : Type*} [CommRing S] [_root_.IsReduced S] [Algebra R S]
+    {T : Type*} [CommRing T] [_root_.IsReduced T] [Algebra R T]
     (hf : IsUnit (algebraMap R S f)) (hg : IsUnit (algebraMap R T g)) :
     ∃ (s : DeformedPoint π R) (x : DeformedPoint π S) (y : DeformedPoint π T),
       x.coord - algebraMap R S s.coord ∈ Ideal.span {algebraMap R S b} ∧
@@ -254,7 +254,7 @@ private lemma algHom_map_mem_span_singleton
     (hx : x ∈ Ideal.span {algebraMap R S a}) :
     φ x ∈ Ideal.span {algebraMap R T a} := by
   apply Ideal.mem_span_singleton.mpr
-  simpa only [AlgHom.commutes] using map_dvd φ (Ideal.mem_span_singleton.mp hx)
+  simpa only [AlgHom.commutes] using _root_.map_dvd φ (Ideal.mem_span_singleton.mp hx)
 
 private lemma mem_span_singleton_of_mul_eq_of_isUnit
     {R : Type*} [CommRing R] {a b c : R} (hc : IsUnit c) (h : a * c = b) :
@@ -268,9 +268,9 @@ private lemma exists_deformedPoint_coboundary_of_idempotent
     {R : Type*} [CommRing R] (hR : IsAbsolutelyIntegrallyClosed R)
     (π : R) (hπ : IsOfFinOrder (1 + π))
     (f g : R) (hfg : IsCoprime f g)
-    {S : Type*} [CommRing S] [IsReduced S] [Algebra R S]
-    {T : Type*} [CommRing T] [IsReduced T] [Algebra R T]
-    {W : Type*} [CommRing W] [IsReduced W] [Algebra R W]
+    {S : Type*} [CommRing S] [_root_.IsReduced S] [Algebra R S]
+    {T : Type*} [CommRing T] [_root_.IsReduced T] [Algebra R T]
+    {W : Type*} [CommRing W] [_root_.IsReduced W] [Algebra R W]
     [IsLocalization.Away (f * g) W]
     (α : S →ₐ[R] W) (β : T →ₐ[R] W)
     (hf : IsUnit (algebraMap R S f)) (hg : IsUnit (algebraMap R T g))
@@ -428,7 +428,7 @@ private lemma exists_kernel_coboundary_of_idempotent
     (ℓ : ℕ) [NeZero ℓ] (ζ : R) (hζ : ζ ^ ℓ = 1)
     (hsplit : ∏ i : ZMod ℓ, (X - C (ζ ^ i.val)) = X ^ ℓ - 1)
     (f g : R) (hfg : IsCoprime f g)
-    {S T W : CommAlgCat.{u} R} [IsReduced S] [IsReduced T] [IsReduced W]
+    {S T W : CommAlgCat.{u} R} [_root_.IsReduced S] [_root_.IsReduced T] [_root_.IsReduced W]
     [IsLocalization.Away (f * g) W]
     {α : S ⟶ W} {β : T ⟶ W}
     (h : IsPullback (CommAlgCat.ofHom (Algebra.ofId R S))
@@ -469,7 +469,7 @@ private lemma exists_algHom_pi_of_isogeny_eq_zero
   obtain ⟨e, he⟩ := kernelCoordinateRing_algEquiv_pi ℓ ζ hsplit hℓ
   refine ⟨ψ.comp e.symm.toAlgHom, ?_⟩
   have he' : e (Ideal.Quotient.mk I (coordinateGenerator (ζ - 1))) =
-      fun i ↦ sigmaPoint ℓ ζ i := funext he
+      fun i ↦ sigmaPoint ℓ ζ i := _root_.funext he
   rw [← he']
   change ψ (e.symm (e (Ideal.Quotient.mk I (coordinateGenerator (ζ - 1))))) = _
   rw [e.symm_apply_apply]
@@ -544,7 +544,7 @@ private lemma piAlgHom_ext_of_sigmaPoint_eq
     change φ (e (q (coordinateGenerator (ζ - 1)))) =
       ψ (e (q (coordinateGenerator (ζ - 1))))
     have he' : e (q (coordinateGenerator (ζ - 1))) = fun i ↦ sigmaPoint ℓ ζ i :=
-      funext he
+      _root_.funext he
     simpa only [he'] using h
   ext a
   obtain ⟨b, hb⟩ := e.surjective a
@@ -695,7 +695,7 @@ private lemma exists_locallyConstant_coboundary_of_binary
     (ℓ : ℕ) [NeZero ℓ] (hℓ : ℓ.Prime) (ζ : R) (hζ : ζ ^ ℓ = 1)
     (hsplit : ∏ i : ZMod ℓ, (X - C (ζ ^ i.val)) = X ^ ℓ - 1)
     (f g : R) (hfg : IsCoprime f g)
-    {S T W : CommAlgCat.{u} R} [IsReduced S] [IsReduced T] [IsReduced W]
+    {S T W : CommAlgCat.{u} R} [_root_.IsReduced S] [_root_.IsReduced T] [_root_.IsReduced W]
     [IsLocalization.Away (f * g) W]
     {α : S ⟶ W} {β : T ⟶ W}
     (h : IsPullback (CommAlgCat.ofHom (Algebra.ofId R S))
@@ -777,7 +777,7 @@ private lemma exists_locallyConstant_coboundary_of_cyclotomic_splitting
     (ℓ : ℕ) [NeZero ℓ] (hℓ : ℓ.Prime) (ζ : R) (hζ : ζ ^ ℓ = 1)
     (hsplit : ∏ i : ZMod ℓ, (X - C (ζ ^ i.val)) = X ^ ℓ - 1)
     (f g : R) (hfg : IsCoprime f g)
-    {S T W : CommAlgCat.{u} R} [IsReduced S] [IsReduced T] [IsReduced W]
+    {S T W : CommAlgCat.{u} R} [_root_.IsReduced S] [_root_.IsReduced T] [_root_.IsReduced W]
     [IsLocalization.Away (f * g) W]
     {α : S ⟶ W} {β : T ⟶ W}
     (h : IsPullback (CommAlgCat.ofHom (Algebra.ofId R S))
@@ -910,7 +910,7 @@ private lemma exists_locallyConstant_coboundary_of_prime_coefficients
 private lemma exists_locallyConstant_coboundary_of_isPullback
     {R : Type u} [CommRing R] [Nontrivial R]
     (hR : IsAbsolutelyIntegrallyClosed R) (f g : R) (hfg : IsCoprime f g)
-    {S T W : CommAlgCat.{u} R} [IsReduced S] [IsReduced T] [IsReduced W]
+    {S T W : CommAlgCat.{u} R} [_root_.IsReduced S] [_root_.IsReduced T] [_root_.IsReduced W]
     [IsLocalization.Away (f * g) W]
     {α : S ⟶ W} {β : T ⟶ W}
     (h : IsPullback (CommAlgCat.ofHom (Algebra.ofId R S))
@@ -1024,7 +1024,7 @@ private lemma isPullback_of_localizationAway_of_coprime
       f g hfg α.hom β.hom x y hxy
 
 private lemma exists_locallyConstant_coboundary_of_localizationAway
-    {R : Type u} [CommRing R] [Nontrivial R] [IsReduced R]
+    {R : Type u} [CommRing R] [Nontrivial R] [_root_.IsReduced R]
     (hR : IsAbsolutelyIntegrallyClosed R) (f g : R) (hfg : IsCoprime f g)
     {S T W : CommAlgCat.{u} R}
     [IsLocalization.Away f S] [IsLocalization.Away g T]
@@ -1036,9 +1036,9 @@ private lemma exists_locallyConstant_coboundary_of_localizationAway
       (b : LocallyConstant (PrimeSpectrum T) M),
       ∀ p, b (PrimeSpectrum.comap β.hom.toRingHom p) -
         a (PrimeSpectrum.comap α.hom.toRingHom p) = τ p := by
-  let : IsReduced S := isReduced_localizationPreserves (Submonoid.powers f) S inferInstance
-  let : IsReduced T := isReduced_localizationPreserves (Submonoid.powers g) T inferInstance
-  let : IsReduced W := isReduced_localizationPreserves (Submonoid.powers (f * g)) W inferInstance
+  let : _root_.IsReduced S := isReduced_localizationPreserves (Submonoid.powers f) S inferInstance
+  let : _root_.IsReduced T := isReduced_localizationPreserves (Submonoid.powers g) T inferInstance
+  let : _root_.IsReduced W := isReduced_localizationPreserves (Submonoid.powers (f * g)) W inferInstance
   exact exists_locallyConstant_coboundary_of_isPullback hR f g hfg
     (isPullback_of_localizationAway_of_coprime f g hfg α β)
     (IsLocalization.Away.algebraMap_isUnit f) (IsLocalization.Away.algebraMap_isUnit g) τ
@@ -1079,7 +1079,7 @@ private noncomputable def localizationAwayHomeomorph
     (Homeomorph.setCongr (PrimeSpectrum.localization_away_comap_range S r))
 
 private lemma exists_locallyConstant_coboundary_on_basicOpen_of_isReduced
-    {R : Type u} [CommRing R] [IsReduced R]
+    {R : Type u} [CommRing R] [_root_.IsReduced R]
     (hR : IsAbsolutelyIntegrallyClosed R) (f g : R) (hfg : IsCoprime f g)
     {M : Type*} [AddCommGroup M] [Finite M]
     (τ : LocallyConstant (PrimeSpectrum.basicOpen (f * g) : Set (PrimeSpectrum R)) M) :
@@ -1121,7 +1121,7 @@ private lemma exists_locallyConstant_coboundary_on_basicOpen
       ∀ p, b ⟨p.val, (PrimeSpectrum.basicOpen_mul f g).le p.property |>.2⟩ -
         a ⟨p.val, (PrimeSpectrum.basicOpen_mul f g).le p.property |>.1⟩ = τ p := by
   let R' := R ⧸ nilradical R
-  let : IsReduced R' := (Ideal.isRadical_iff_quotient_reduced _).mp
+  let : _root_.IsReduced R' := (Ideal.isRadical_iff_quotient_reduced _).mp
     (show (nilradical R).IsRadical from Ideal.radical_isRadical ⊥)
   let ρ := Ideal.Quotient.mk (nilradical R)
   let e : PrimeSpectrum R' ≃ₜ PrimeSpectrum R :=

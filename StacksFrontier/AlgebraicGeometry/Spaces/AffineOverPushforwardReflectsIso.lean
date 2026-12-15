@@ -42,15 +42,17 @@ contravariant functoriality of `f ↦ f_* 𝒪`, makes it two-sided.
 * [Stacks Project, Tag 0415](https://stacks.math.columbia.edu/tag/0415)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Direct image reflects isomorphisms between algebraic spaces affine over `X`.**  A morphism
 `g : Y ⟶ Z` over `X` of algebraic spaces affine over `X` whose direct-image map
@@ -102,3 +104,4 @@ theorem isIso_of_pushforwardAlgebraMap_eq_integralClosureInclusion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

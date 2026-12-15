@@ -60,15 +60,17 @@ Stacks 084N in the source's argument, is not restated: it is
 * [Stacks Project, Tag 089J](https://stacks.math.columbia.edu/tag/089J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {V T : BigFppfOver B S hS}
 
@@ -109,7 +111,7 @@ category over `S`. -/
 def toSchemeImageObj (h : V ⟶ T) : V ⟶ schemeImageObj B S hS h :=
   BigFppfOver.homMk B S hS _ _ ((BigFppfOver.toScheme B S hS).map h).toImage
     (by
-      rw [← Category.assoc, Scheme.Hom.toImage_imageι,
+      rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι,
         show (BigFppfOver.toScheme B S hS).map h = B.inclusion.map h.left from rfl,
         ← Functor.map_comp, Over.w])
 
@@ -122,7 +124,7 @@ theorem toSchemeImageObj_toScheme (h : V ⟶ T) :
 theorem toSchemeImageObj_comp_schemeImageObjι (h : V ⟶ T) :
     toSchemeImageObj B S hS h ≫ schemeImageObjι B S hS h = h :=
   BigFppfOver.map_toScheme_injective B S hS
-    (Scheme.Hom.toImage_imageι ((BigFppfOver.toScheme B S hS).map h))
+    (AlgebraicGeometry.Scheme.Hom.toImage_imageι ((BigFppfOver.toScheme B S hS).map h))
 
 /-- **The inclusion of the scheme-theoretic image is a closed immersion.** -/
 theorem isClosedImmersion_schemeImageObjι (h : V ⟶ T) :
@@ -140,8 +142,8 @@ instance, so it is passed explicitly, and in Stacks 089J its left branch is take
 complement of the diagonals in a fibre power of a quasi-compact chart being quasi-compact. -/
 theorem isOpenImmersion_toSchemeImageObj (h : V ⟶ T)
     (himm : _root_.AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B S hS).map h))
-    (hq : QuasiCompact ((BigFppfOver.toScheme B S hS).map h) ∨
-      IsReduced ((BigFppfOver.toScheme B S hS).obj V)) :
+    (hq : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map h) ∨
+      AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj V)) :
     _root_.AlgebraicGeometry.IsOpenImmersion
       ((BigFppfOver.toScheme B S hS).map (toSchemeImageObj B S hS h)) := by
   rw [toSchemeImageObj_toScheme]
@@ -151,3 +153,4 @@ theorem isOpenImmersion_toSchemeImageObj (h : V ⟶ T)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

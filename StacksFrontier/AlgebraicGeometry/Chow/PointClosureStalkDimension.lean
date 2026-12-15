@@ -48,7 +48,7 @@ open CategoryTheory AlgebraicGeometry TopologicalSpace
 
 universe u
 
-open TopologicalSpace.IrreducibleCloseds (closureSingleton coe_closureSingleton)
+open _root_.Stacks.TopologicalSpace.IrreducibleCloseds (closureSingleton coe_closureSingleton)
 
 namespace Stacks.Chow
 
@@ -58,13 +58,13 @@ namespace Stacks.Chow
 `e y`. -/
 @[simp] lemma pullbackDimensionFunctionOfClosedEmbedding_apply {X Y : Type*}
     [TopologicalSpace X] [TopologicalSpace Y] {e : Y → X} (he : Topology.IsClosedEmbedding e)
-    (d : DimensionFunction X) (y : Y) :
+    (d : Stacks.TopologicalSpace.DimensionFunction X) (y : Y) :
     pullbackDimensionFunctionClosed he d y = d (e y) := rfl
 
 /-- On an integral scheme with a dimension function `d`, the Krull dimension of the local ring at
 `y` is the drop of `d` from the generic point to `y`. -/
 lemma ringKrullDim_stalk_eq_dimensionFunction_sub_genericPoint
-    {T : Scheme.{u}} [IsIntegral T] (d : DimensionFunction T) (y : T) :
+    {T : Scheme.{u}} [AlgebraicGeometry.IsIntegral T] (d : Stacks.TopologicalSpace.DimensionFunction T) (y : T) :
     ringKrullDim (T.presheaf.stalk y) =
       ↑(((d (genericPoint T) - d y).toNat : ℕ∞)) := by
   classical
@@ -98,16 +98,16 @@ lemma map_vanishingIdeal_closure_singleton {X Y : Scheme.{u}} (f : X ⟶ Y) (x :
 /-- The point `x` is the generic point of the reduced closed subscheme supported on
 `closure {x}`, as a point of that subscheme. -/
 lemma genericPoint_subscheme_vanishingIdeal_closure_singleton {X : Scheme.{u}} (x : X) :
-    letI : IsIntegral (Scheme.IdealSheafData.vanishingIdeal
+    letI : AlgebraicGeometry.IsIntegral (Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({x} : Set X))).subscheme :=
-      Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
+      AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
     genericPoint
         (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))).subscheme =
       ⟨x, subset_closure (Set.mem_singleton x)⟩ := by
   classical
   set I := Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X)) with hI
-  let : IsIntegral I.subscheme :=
-    Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
+  let : AlgebraicGeometry.IsIntegral I.subscheme :=
+    AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
   set i : I.subscheme ⟶ X := I.subschemeι with hi
   set tx : I.subscheme := ⟨x, subset_closure (Set.mem_singleton x)⟩ with htx
   have htxgen : IsGenericPoint tx (Set.univ : Set I.subscheme) := by
@@ -123,13 +123,13 @@ lemma genericPoint_subscheme_vanishingIdeal_closure_singleton {X : Scheme.{u}} (
 dimension one when `x` specializes immediately to `y`. -/
 @[sga "2 VIII 2.5" "Direction"]
 lemma ringKrullDim_pointClosureStalk_eq_one_of_isImmediateSpecialization {X : Scheme.{u}}
-    {x y : X} (hxy : x ⤳ y) (himm : IsImmediateSpecialization x y) :
+    {x y : X} (hxy : x ⤳ y) (himm : Stacks.TopologicalSpace.IsImmediateSpecialization x y) :
     ringKrullDim ((Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set X))).subscheme.presheaf.stalk
       ⟨y, specializes_iff_mem_closure.mp hxy⟩) = 1 := by
   set I := Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X)) with hI
-  let : IsIntegral I.subscheme :=
-    Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
+  let : AlgebraicGeometry.IsIntegral I.subscheme :=
+    AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
   set i : I.subscheme ⟶ X := I.subschemeι with hi
   set tx : I.subscheme := ⟨x, subset_closure (Set.mem_singleton x)⟩ with htx
   set ty : I.subscheme := ⟨y, specializes_iff_mem_closure.mp hxy⟩ with hty
@@ -151,7 +151,7 @@ lemma ringKrullDim_pointClosureStalk_eq_one_of_isImmediateSpecialization {X : Sc
 dimension `n`, then the relative dimension drops by `n` along `x ⤳ y`. -/
 theorem relativeDimension_sub_eq_of_ringKrullDim_pointClosureStalk_eq
     {X S : Scheme.{u}} [IsLocallyNoetherian S]
-    (hS : Scheme.IsUniversallyCatenary S) (δ : DimensionFunction S)
+    (hS : AlgebraicGeometry.Scheme.IsUniversallyCatenary S) (δ : Stacks.TopologicalSpace.DimensionFunction S)
     (f : X ⟶ S) [LocallyOfFiniteType f] {x y : X} (hxy : x ⤳ y) {n : ℕ}
     (hn : ringKrullDim ((Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set X))).subscheme.presheaf.stalk
@@ -164,8 +164,8 @@ theorem relativeDimension_sub_eq_of_ringKrullDim_pointClosureStalk_eq
 /-- Along an immediate specialization `x ⤳ y` the relative dimension drops by exactly one. -/
 theorem relativeDimension_sub_eq_one_of_isImmediateSpecialization
     {X S : Scheme.{u}} [IsLocallyNoetherian S]
-    (hS : Scheme.IsUniversallyCatenary S) (δ : DimensionFunction S)
-    (f : X ⟶ S) [LocallyOfFiniteType f] {x y : X} (hxy : IsImmediateSpecialization x y) :
+    (hS : AlgebraicGeometry.Scheme.IsUniversallyCatenary S) (δ : Stacks.TopologicalSpace.DimensionFunction S)
+    (f : X ⟶ S) [LocallyOfFiniteType f] {x y : X} (hxy : Stacks.TopologicalSpace.IsImmediateSpecialization x y) :
     relativeDimension δ f x - relativeDimension δ f y = 1 :=
   relativeDimension_sub_eq_of_ringKrullDim_pointClosureStalk_eq hS δ f hxy.1 (n := 1) <| by
     simpa using ringKrullDim_pointClosureStalk_eq_one_of_isImmediateSpecialization hxy.1 hxy
@@ -174,9 +174,9 @@ theorem relativeDimension_sub_eq_one_of_isImmediateSpecialization
 exactly two. -/
 theorem relativeDimension_sub_eq_two_of_isImmediateSpecialization
     {X S : Scheme.{u}} [IsLocallyNoetherian S]
-    (hS : Scheme.IsUniversallyCatenary S) (δ : DimensionFunction S)
+    (hS : AlgebraicGeometry.Scheme.IsUniversallyCatenary S) (δ : Stacks.TopologicalSpace.DimensionFunction S)
     (f : X ⟶ S) [LocallyOfFiniteType f] {x z y : X}
-    (hxz : IsImmediateSpecialization x z) (hzy : IsImmediateSpecialization z y) :
+    (hxz : Stacks.TopologicalSpace.IsImmediateSpecialization x z) (hzy : Stacks.TopologicalSpace.IsImmediateSpecialization z y) :
     relativeDimension δ f x - relativeDimension δ f y = 2 := by
   have h₁ := relativeDimension_sub_eq_one_of_isImmediateSpecialization hS δ f hxz
   have h₂ := relativeDimension_sub_eq_one_of_isImmediateSpecialization hS δ f hzy

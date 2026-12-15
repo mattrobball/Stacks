@@ -33,21 +33,23 @@ Noetherian, Nagata and of dimension at most that of `X`, while `Y^ν` is normal,
 * [Stacks Project, Tag 0BB5](https://stacks.math.columbia.edu/tag/0BB5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **An algebraic space proper over a Noetherian algebraic space is Noetherian**: it is
 quasi-compact because the morphism and the target are, absolutely quasi-separated because the
 morphism is separated and the target is quasi-separated, and locally Noetherian because the
 morphism is locally of finite type (Stacks 04ZK). -/
-theorem isNoetherian_of_isProper (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isNoetherian_of_isProper (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (hYN : IsNoetherian B S hS hZ Y) (f : X ⟶ Y)
     (hf : IsProper B S hS f) : IsNoetherian B S hS hZ X :=
@@ -60,7 +62,7 @@ theorem isNoetherian_of_isProper (hZ : B.Contains (⊤_ Scheme.{u}))
 property is proper, since it is finite. -/
 private theorem isProper_normalizationData_hom {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
-    (hnag : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsNagataScheme T))
+    (hnag : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => IsNagataScheme T))
     (D : NormalizationData B S hS X) : IsProper B S hS D.hom :=
   (isProper_and_isLocallyQuasiFinite_of_isFinite B S hS D.isAlgebraicSpace hX _
     (D.isFinite_hom hX hnag)).1
@@ -70,10 +72,10 @@ Nagata algebraic space and `f : Y ⟶ X` a proper birational morphism. There are
 `X^ν ⟶ X` and `Y^ν ⟶ Y` and a morphism `l : Y^ν ⟶ X^ν` with `l ≫ (X^ν ⟶ X) = (Y^ν ⟶ Y) ≫ f`,
 such that `X^ν ⟶ X` and `l` are proper, `l` is birational, `X^ν` is Noetherian, Nagata and
 normal of dimension at most `dim X`, and `Y^ν` is normal and reduced. -/
-theorem exists_normalization_lift_of_isProper_of_isBirational (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_normalization_lift_of_isProper_of_isBirational (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (hXN : IsNoetherian B S hS hZ X)
-    (hXnag : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsNagataScheme T))
+    (hXnag : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => IsNagataScheme T))
     (f : Y ⟶ X) (hf : IsProper B S hS f)
     (hbir : ∃ (hDY : IsDecentSpace B S hS Y) (hDX : IsDecentSpace B S hS X)
       (hCY : (letI := pointTopology B S hS Y; (irreducibleComponents (points B S hS Y)).Finite))
@@ -89,16 +91,16 @@ theorem exists_normalization_lift_of_isProper_of_isBirational (hZ : B.Contains (
             (irreducibleComponents (points B S hS DX.space)).Finite)),
           IsBirational B S hS DY.isAlgebraicSpace DX.isAlgebraicSpace hDY hDX hCY hCX l) ∧
         IsNoetherian B S hS hZ DX.space ∧
-        HasEtaleLocalProperty B S hS DX.space (fun T : Scheme.{u} => IsNagataScheme T) ∧
+        HasEtaleLocalProperty B S hS DX.space (fun T : AlgebraicGeometry.Scheme.{u} => IsNagataScheme T) ∧
         Space.IsNormal B S hS DX.space ∧
         dimension B S hS DX.space DX.isAlgebraicSpace ≤ dimension B S hS X hX ∧
         Space.IsNormal B S hS DY.space ∧
-        HasEtaleLocalProperty B S hS DY.space (fun T : Scheme.{u} => IsReduced T) := by
+        HasEtaleLocalProperty B S hS DY.space (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) := by
   obtain ⟨hDY, hDX, hCY, hCX, hb⟩ := hbir
   obtain ⟨DY, DX, l, hl, hlbir⟩ :=
     exists_normalizationData_isBirational_lift_of_isBirational B S hS hY hX hDY hDX hCY hCX hb
   have hνX := isProper_normalizationData_hom hX hXnag DX
-  have hYnag : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsNagataScheme T) :=
+  have hYnag : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => IsNagataScheme T) :=
     isNagata_of_isLocallyOfFiniteType B S hS hY hX f hf.2.1.1 hXnag
   have hνY := isProper_normalizationData_hom hY hYnag DY
   have hlp : IsProper B S hS l := by
@@ -118,3 +120,4 @@ theorem exists_normalization_lift_of_isProper_of_isBirational (hZ : B.Contains (
 end AlgebraicGeometry.Space
 
 end
+end Stacks

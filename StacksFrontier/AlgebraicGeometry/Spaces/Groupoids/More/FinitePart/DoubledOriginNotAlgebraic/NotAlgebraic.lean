@@ -12,9 +12,10 @@ algebraic space (`not_isAlgebraicSpace_doubledOriginFinitePart`), using the infi
 neighbourhoods `Spec k[t]/(t^(N+1))` of the origin.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
@@ -34,6 +35,7 @@ local instance (priority := high) AlgebraicGeometry.Space.hasPullback_presheaf_n
   (AlgebraicGeometry.Space.hasPullbacks_presheaf_notAlgebraic B S hS).has_limit _
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The fourth point does not extend off the origin -/
 
@@ -42,32 +44,32 @@ section NotExtend
 attribute [local instance] BigFppfSite.hasPullbacks_schemes
   Space.preservesLimitsOfShape_walkingCospan_toScheme
 
-variable {B : BigFppfSite.{u}} {k : Type u} [Field k] {hk : B.Contains (Spec (.of k))} {n : ℕ}
+variable {B : BigFppfSite.{u}} {k : Type u} [Field k] {hk : B.Contains (AlgebraicGeometry.Spec (.of k))} {n : ℕ}
 
 /-- The `i`-th chart section of the pullback `U ×_Y X` of the site along `b : U ⟶ Y`. -/
-noncomputable def siteChartSection {U : BigFppfOver B (Spec (.of k)) hk}
-    (b : U ⟶ affineSpaceObj B k hk n) (i : Fin 2) : U ⟶ pullback b (doubledCoordHom B k hk n) :=
+noncomputable def siteChartSection {U : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk}
+    (b : U ⟶ affineSpaceObj B k hk n) (i : Fin 2) : U ⟶ Limits.pullback b (doubledCoordHom B k hk n) :=
   pullback.lift (𝟙 U) (b ≫ chartHom B k hk n i) (by
     rw [Category.id_comp, Category.assoc, chartHom_doubledCoordHom, Category.comp_id])
 
 /-- The first projection of `siteChartSection b i` is the identity. -/
 @[reassoc (attr := simp)]
-theorem siteChartSection_fst {U : BigFppfOver B (Spec (.of k)) hk}
+theorem siteChartSection_fst {U : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk}
     (b : U ⟶ affineSpaceObj B k hk n) (i : Fin 2) :
     siteChartSection b i ≫ pullback.fst _ _ = 𝟙 U :=
   pullback.lift_fst _ _ _
 
 /-- The second projection of `siteChartSection b i` is `b` followed by the `i`-th chart. -/
 @[reassoc (attr := simp)]
-theorem siteChartSection_snd {U : BigFppfOver B (Spec (.of k)) hk}
+theorem siteChartSection_snd {U : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk}
     (b : U ⟶ affineSpaceObj B k hk n) (i : Fin 2) :
     siteChartSection b i ≫ pullback.snd _ _ = b ≫ chartHom B k hk n i :=
   pullback.lift_snd _ _ _
 
 /-- The chart sections of the ambient fibre product of a pair are the Yoneda images of the chart
 sections of the pullback of the site. -/
-theorem chartSection_eq {U : BigFppfOver B (Spec (.of k)) hk}
-    (z : FiniteOpenSubspace B (Spec (.of k)) hk (schemeSpaceMap (doubledCoordHom B k hk n))
+theorem chartSection_eq {U : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk}
+    (z : FiniteOpenSubspace B (AlgebraicGeometry.Spec (.of k)) hk (schemeSpaceMap (doubledCoordHom B k hk n))
       (schemeSpace U))
     (b : U ⟶ affineSpaceObj B k hk n) (hz : z.toBase = schemeSpaceMap b) (i : Fin 2) :
     chartSection z i = (schemeSpaceMap (siteChartSection b i)).hom ≫
@@ -80,28 +82,28 @@ theorem chartSection_eq {U : BigFppfOver B (Spec (.of k)) hk}
 
 /-- The image under the functor to schemes of the pullback square of the site defining
 `U ×_Y X` is a pullback square over the coordinate morphism. -/
-theorem isPullback_toScheme_pullback_doubledCoordHom {U : BigFppfOver B (Spec (.of k)) hk}
+theorem isPullback_toScheme_pullback_doubledCoordHom {U : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk}
     (b : U ⟶ affineSpaceObj B k hk n) :
-    IsPullback ((BigFppfOver.toScheme B (Spec (.of k)) hk).map (pullback.fst b
+    IsPullback ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (pullback.fst b
         (doubledCoordHom B k hk n)))
-      ((BigFppfOver.toScheme B (Spec (.of k)) hk).map (pullback.snd b (doubledCoordHom B k hk n)))
-      ((BigFppfOver.toScheme B (Spec (.of k)) hk).map b) (coordinateMorphism k n) :=
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (pullback.snd b (doubledCoordHom B k hk n)))
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map b) (coordinateMorphism k n) :=
   (IsPullback.of_hasPullback b (doubledCoordHom B k hk n)).map _
 
 /-- The chart sections of the image of the pullback square of the site are the images of the
 chart sections of the site. -/
-theorem chartSectionOfIsPullback_toScheme {U : BigFppfOver B (Spec (.of k)) hk}
+theorem chartSectionOfIsPullback_toScheme {U : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk}
     (b : U ⟶ affineSpaceObj B k hk n) (i : Fin 2) :
     chartSectionOfIsPullback (isPullback_toScheme_pullback_doubledCoordHom b) i =
-      (BigFppfOver.toScheme B (Spec (.of k)) hk).map (siteChartSection b i) := by
-  have h1 : 𝟙 _ = (BigFppfOver.toScheme B (Spec (.of k)) hk).map (siteChartSection b i) ≫
-      (BigFppfOver.toScheme B (Spec (.of k)) hk).map
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (siteChartSection b i) := by
+  have h1 : 𝟙 _ = (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (siteChartSection b i) ≫
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map
         (pullback.fst b (doubledCoordHom B k hk n)) := by
     rw [← CategoryTheory.Functor.map_comp, siteChartSection_fst, CategoryTheory.Functor.map_id]
-  have h2 : (BigFppfOver.toScheme B (Spec (.of k)) hk).map b ≫
-      (BigFppfOver.toScheme B (Spec (.of k)) hk).map (chartHom B k hk n i) =
-      (BigFppfOver.toScheme B (Spec (.of k)) hk).map (siteChartSection b i) ≫
-      (BigFppfOver.toScheme B (Spec (.of k)) hk).map
+  have h2 : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map b ≫
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (chartHom B k hk n i) =
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (siteChartSection b i) ≫
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map
         (pullback.snd b (doubledCoordHom B k hk n)) := by
     rw [← CategoryTheory.Functor.map_comp, ← CategoryTheory.Functor.map_comp, siteChartSection_snd]
   exact (isPullback_toScheme_pullback_doubledCoordHom b).hom_ext
@@ -113,20 +115,20 @@ of Stacks 04PC over an affine object `U` for the coordinate morphism, with morph
 and let `x : E ⟶ U` and a point `e` of `E` be such that both chart sections of `z`, pulled back
 along `x`, lie in the open subspace of `z`, and `b` maps `x e` off the complement of the origin.
 Then a whole neighbourhood of `x e` is mapped off the complement of the origin. -/
-theorem exists_opens_forall_notMem_of_isAffine {U E : BigFppfOver B (Spec (.of k)) hk}
-    (hU : IsAffine ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj U))
+theorem exists_opens_forall_notMem_of_isAffine {U E : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk}
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj U))
     (b : U ⟶ affineSpaceObj B k hk n)
-    (z : FiniteOpenSubspace B (Spec (.of k)) hk (schemeSpaceMap (doubledCoordHom B k hk n))
+    (z : FiniteOpenSubspace B (AlgebraicGeometry.Spec (.of k)) hk (schemeSpaceMap (doubledCoordHom B k hk n))
       (schemeSpace U))
     (hz : z.toBase = schemeSpaceMap b) (x : E ⟶ U)
     (hmem : ∀ i, ∃ l, l ≫ z.subspace.ι = (schemeSpaceMap x).hom ≫ chartSection z i)
-    (pt : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj E)
-    (hu : (BigFppfOver.toScheme B (Spec (.of k)) hk).map b
-      ((BigFppfOver.toScheme B (Spec (.of k)) hk).map x pt) ∉ puncturedAffineSpace k n) :
-    ∃ O : ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj U).Opens,
-      (BigFppfOver.toScheme B (Spec (.of k)) hk).map x pt ∈ O ∧
-        ∀ y ∈ O, (BigFppfOver.toScheme B (Spec (.of k)) hk).map b y ∉ puncturedAffineSpace k n := by
-  let q := BigFppfOver.toScheme B (Spec (.of k)) hk
+    (pt : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj E)
+    (hu : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map b
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map x pt) ∉ puncturedAffineSpace k n) :
+    ∃ O : ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj U).Opens,
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map x pt ∈ O ∧
+        ∀ y ∈ O, (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map b y ∉ puncturedAffineSpace k n := by
+  let q := BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk
   obtain ⟨W, j, hj, hzj, hfin⟩ := z.exists_eq_range _ b hz
   have hfin := hfin hU
   have : Mono j := q.mono_of_mono_map inferInstance
@@ -136,16 +138,16 @@ theorem exists_opens_forall_notMem_of_isAffine {U E : BigFppfOver B (Spec (.of k
     have h := hmem i
     rw [chartSection_eq z b hz i, ← Category.assoc, schemeSpaceMap_hom_comp] at h
     obtain ⟨g, hg⟩ := FiniteOpenSubspace.exists_comp_eq_of_exists _ hz hzj _ h
-    rw [chartSectionOfIsPullback_toScheme, ← Scheme.Hom.comp_apply,
+    rw [chartSectionOfIsPullback_toScheme, ← AlgebraicGeometry.Scheme.Hom.comp_apply,
       ← CategoryTheory.Functor.map_comp, ← hg, CategoryTheory.Functor.map_comp,
-      Scheme.Hom.comp_apply]
+      AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact ⟨_, rfl⟩
   have hfinW : _root_.AlgebraicGeometry.IsFinite
       ((q.map j).opensRange.ι ≫ q.map (pullback.fst b (doubledCoordHom B k hk n))) := by
     rw [CategoryTheory.Functor.map_comp] at hfin
     have h' : _root_.AlgebraicGeometry.IsFinite
         ((q.map j).isoOpensRange.inv ≫ (q.map j ≫ q.map (pullback.fst b _))) := inferInstance
-    simpa only [← Category.assoc, Scheme.Hom.isoOpensRange_inv_comp] using h'
+    simpa only [← Category.assoc, AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp] using h'
   exact exists_opens_forall_notMem_puncturedAffineSpace
     (isPullback_toScheme_pullback_doubledCoordHom b) _ hfinW (q.map x pt) hu (hmem' 0) (hmem' 1)
 
@@ -157,38 +159,38 @@ subspace of `z`, and `b` maps `x pt` off the complement of the origin. Then a wh
 of `x pt` is mapped off the complement of the origin. The case of an affine `U` is
 `exists_opens_forall_notMem_of_isAffine`; the general case restricts to an affine open
 neighbourhood of `x pt`. -/
-theorem exists_opens_forall_notMem {U E : BigFppfOver B (Spec (.of k)) hk}
+theorem exists_opens_forall_notMem {U E : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk}
     (b : U ⟶ affineSpaceObj B k hk n)
-    (z : FiniteOpenSubspace B (Spec (.of k)) hk (schemeSpaceMap (doubledCoordHom B k hk n))
+    (z : FiniteOpenSubspace B (AlgebraicGeometry.Spec (.of k)) hk (schemeSpaceMap (doubledCoordHom B k hk n))
       (schemeSpace U))
     (hz : z.toBase = schemeSpaceMap b) (x : E ⟶ U)
     (hmem : ∀ i, ∃ l, l ≫ z.subspace.ι = (schemeSpaceMap x).hom ≫ chartSection z i)
-    (pt : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj E)
-    (hu : (BigFppfOver.toScheme B (Spec (.of k)) hk).map b
-      ((BigFppfOver.toScheme B (Spec (.of k)) hk).map x pt) ∉ puncturedAffineSpace k n) :
-    ∃ O : ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj U).Opens,
-      (BigFppfOver.toScheme B (Spec (.of k)) hk).map x pt ∈ O ∧
-        ∀ y ∈ O, (BigFppfOver.toScheme B (Spec (.of k)) hk).map b y ∉ puncturedAffineSpace k n := by
-  let q := BigFppfOver.toScheme B (Spec (.of k)) hk
+    (pt : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj E)
+    (hu : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map b
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map x pt) ∉ puncturedAffineSpace k n) :
+    ∃ O : ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj U).Opens,
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map x pt ∈ O ∧
+        ∀ y ∈ O, (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map b y ∉ puncturedAffineSpace k n := by
+  let q := BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk
   obtain ⟨_, ⟨A₀, hA, rfl⟩, huA, -⟩ := (q.obj U).isBasis_affineOpens.exists_subset_of_mem_open
     (Set.mem_univ (q.map x pt)) isOpen_univ
   let A : (q.obj U).Opens := A₀
-  let U' := Stacks.SeparationLocal.openObj B (Spec (.of k)) hk U A.ι
-  let ι : U' ⟶ U := Stacks.SeparationLocal.openObjHom B (Spec (.of k)) hk U A.ι
-  let z' := restrictFinitePair B (Spec (.of k)) hk (schemeSpaceMap (doubledCoordHom B k hk n)) ι z
-  have hzz' := restrictFinitePair_isBaseChange B (Spec (.of k)) hk
+  let U' := Stacks.SeparationLocal.openObj B (AlgebraicGeometry.Spec (.of k)) hk U A.ι
+  let ι : U' ⟶ U := Stacks.SeparationLocal.openObjHom B (AlgebraicGeometry.Spec (.of k)) hk U A.ι
+  let z' := restrictFinitePair B (AlgebraicGeometry.Spec (.of k)) hk (schemeSpaceMap (doubledCoordHom B k hk n)) ι z
+  have hzz' := restrictFinitePair_isBaseChange B (AlgebraicGeometry.Spec (.of k)) hk
     (schemeSpaceMap (doubledCoordHom B k hk n)) ι z
   have hz' : z'.toBase = schemeSpaceMap (ι ≫ b) :=
     ObjectProperty.hom_ext _ (by rw [hzz'.toBase_hom_eq, hz, schemeSpaceMap_hom_comp])
-  obtain ⟨a, ha⟩ : q.map x pt ∈ Set.range A.ι := by rwa [Scheme.Opens.range_ι]
+  obtain ⟨a, ha⟩ : q.map x pt ∈ Set.range A.ι := by rwa [AlgebraicGeometry.Scheme.Opens.range_ι]
   have hsq := (IsPullback.of_hasPullback x ι).map q
-  obtain ⟨w, hw1, hw2⟩ := Scheme.Pullback.exists_preimage_pullback (f := q.map x) (g := q.map ι)
+  obtain ⟨w, hw1, hw2⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := q.map x) (g := q.map ι)
     pt a ha.symm
   let pt' := hsq.isoPullback.inv w
   have hpt1 : q.map (pullback.fst x ι) pt' = pt := by
-    rw [← hw1, ← hsq.isoPullback_inv_fst, Scheme.Hom.comp_apply]
+    rw [← hw1, ← hsq.isoPullback_inv_fst, AlgebraicGeometry.Scheme.Hom.comp_apply]
   have hpt2 : q.map (pullback.snd x ι) pt' = a := by
-    rw [← hw2, ← hsq.isoPullback_inv_snd, Scheme.Hom.comp_apply]
+    rw [← hw2, ← hsq.isoPullback_inv_snd, AlgebraicGeometry.Scheme.Hom.comp_apply]
   have hmem' : ∀ i, ∃ l, l ≫ z'.subspace.ι =
       (schemeSpaceMap (pullback.snd x ι)).hom ≫ chartSection z' i := by
     intro i
@@ -201,7 +203,7 @@ theorem exists_opens_forall_notMem {U E : BigFppfOver B (Spec (.of k)) hk}
     rw [hpt2]
     exact ha.symm
   have hu' : q.map (ι ≫ b) (q.map (pullback.snd x ι) pt') ∉ puncturedAffineSpace k n := by
-    rwa [CategoryTheory.Functor.map_comp, Scheme.Hom.comp_apply, ← hxa]
+    rwa [CategoryTheory.Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, ← hxa]
   obtain ⟨O, hO, hOb⟩ := exists_opens_forall_notMem_of_isAffine (U := U') hA (ι ≫ b) z' hz'
     (pullback.snd x ι) hmem' pt' hu'
   refine ⟨A.ι ''ᵁ O, ?_, ?_⟩
@@ -214,7 +216,7 @@ theorem exists_opens_forall_notMem {U E : BigFppfOver B (Spec (.of k)) hk}
 
 /-- Both chart sections of a pair lie in its open subspace after any base change along which the
 pair becomes the pair of another pair with open subspace everything. -/
-theorem exists_comp_ι_eq_chartSection_of_map_eq {U E T : BigFppfOver B (Spec (.of k)) hk}
+theorem exists_comp_ι_eq_chartSection_of_map_eq {U E T : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk}
     (τ : (doubledOriginFinitePart B k hk n).toFunctor.obj (op U))
     (σ : (doubledOriginFinitePart B k hk n).toFunctor.obj (op T))
     (hσ : ((doubledOriginFinitePart B k hk n).sections T σ).subspace = ⊤)
@@ -243,11 +245,11 @@ section NotEtale
 attribute [local instance] BigFppfSite.hasPullbacks_schemes
   Space.preservesLimitsOfShape_walkingCospan_toScheme
 
-variable {B : BigFppfSite.{u}} {k : Type u} [Field k] {hk : B.Contains (Spec (.of k))} {n : ℕ}
+variable {B : BigFppfSite.{u}} {k : Type u} [Field k] {hk : B.Contains (AlgebraicGeometry.Spec (.of k))} {n : ℕ}
 
 /-- The projection of the finite part to `Y`, precomposed with a section over a scheme, is the
 morphism to `Y` of the corresponding pair of Stacks 04PC. -/
-theorem _root_.AlgebraicGeometry.Space.FinitePartPresheaf.comp_baseMap {S : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Space.FinitePartPresheaf.comp_baseMap {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y}
     (P : FinitePartPresheaf B S hS f) {U : BigFppfOver B S hS}
     (φ : yoneda.obj U ⟶ P.toFunctor) :
@@ -271,17 +273,17 @@ theorem comp_eq_comp_of_yoneda_map {C : Type*} [Category C] {F : Cᵒᵖ ⥤ Typ
 /-- The pair of Stacks 04PC over `T` with morphism `a` to `Y` and with open subspace the whole of
 `T ×_Y X`, for an `a` mapping every point to the origin. Over the origin `a : Spec k ⟶ Y` it is
 the fourth point `{0₁, 0₂}` of the finite part over the origin. -/
-noncomputable def wholePair {T : BigFppfOver B (Spec (.of k)) hk} (a : T ⟶ affineSpaceObj B k hk n)
-    (ha : ∀ y, (BigFppfOver.toScheme B (Spec (.of k)) hk).map a y ∉ puncturedAffineSpace k n) :
-    FiniteOpenSubspace B (Spec (.of k)) hk (schemeSpaceMap (doubledCoordHom B k hk n))
+noncomputable def wholePair {T : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk} (a : T ⟶ affineSpaceObj B k hk n)
+    (ha : ∀ y, (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map a y ∉ puncturedAffineSpace k n) :
+    FiniteOpenSubspace B (AlgebraicGeometry.Spec (.of k)) hk (schemeSpaceMap (doubledCoordHom B k hk n))
       (schemeSpace T) :=
   wholeFiniteOpenSubspace (doubledCoordHom B k hk n) a
     (isFinite_of_isPullback_of_forall_notMem (isPullback_toScheme_pullback_doubledCoordHom a) ha)
 
 /-- The section of the finite part given by `wholePair a ha` has projection `a` to `Y`. -/
-private theorem wholePair_comp_baseMap {T : BigFppfOver B (Spec (.of k)) hk}
+private theorem wholePair_comp_baseMap {T : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk}
     (a : T ⟶ affineSpaceObj B k hk n)
-    (ha : ∀ y, (BigFppfOver.toScheme B (Spec (.of k)) hk).map a y ∉ puncturedAffineSpace k n) :
+    (ha : ∀ y, (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map a y ∉ puncturedAffineSpace k n) :
     yonedaEquiv.symm (((doubledOriginFinitePart B k hk n).sections T).symm (wholePair a ha)) ≫
       (doubledOriginFinitePart B k hk n).baseMap = yoneda.map a := by
   rw [FinitePartPresheaf.comp_baseMap, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
@@ -292,21 +294,21 @@ a morphism from a scheme, with composite `b : U ⟶ Y` with the projection, and 
 `x : E ⟶ U`, `g : E ⟶ T` exhibit `φ ∘ x` as the pullback along `g` of the pair over `T` with
 whole open subspace, for some `a : T ⟶ Y` mapping everything to the origin. Then every point
 `x pt` of `U` has an open neighbourhood mapped by `b` entirely to the origin. -/
-theorem exists_opens_forall_notMem_of_comp_eq {U T E : BigFppfOver B (Spec (.of k)) hk}
+theorem exists_opens_forall_notMem_of_comp_eq {U T E : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk}
     (φ : yoneda.obj U ⟶ (doubledOriginFinitePart B k hk n).toFunctor)
     (a : T ⟶ affineSpaceObj B k hk n)
-    (ha : ∀ y, (BigFppfOver.toScheme B (Spec (.of k)) hk).map a y ∉ puncturedAffineSpace k n)
+    (ha : ∀ y, (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map a y ∉ puncturedAffineSpace k n)
     (x : E ⟶ U) (g : E ⟶ T)
     (hw : yoneda.map x ≫ φ = yoneda.map g ≫
       yonedaEquiv.symm (((doubledOriginFinitePart B k hk n).sections T).symm (wholePair a ha)))
-    (pt : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj E) :
-    ∃ O : ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj U).Opens,
-      (BigFppfOver.toScheme B (Spec (.of k)) hk).map x pt ∈ O ∧
-      ∀ y ∈ O, (BigFppfOver.toScheme B (Spec (.of k)) hk).map
+    (pt : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj E) :
+    ∃ O : ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj U).Opens,
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map x pt ∈ O ∧
+      ∀ y ∈ O, (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map
         (yoneda.preimage (φ ≫ (doubledOriginFinitePart B k hk n).baseMap)) y ∉
           puncturedAffineSpace k n := by
   let F := doubledOriginFinitePart B k hk n
-  let q := BigFppfOver.toScheme B (Spec (.of k)) hk
+  let q := BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk
   let σ := (F.sections T).symm (wholePair a ha)
   have hσ : F.sections T σ = wholePair a ha := Equiv.apply_symm_apply _ _
   let σm : yoneda.obj T ⟶ F.toFunctor := yonedaEquiv.symm σ
@@ -324,31 +326,31 @@ theorem exists_opens_forall_notMem_of_comp_eq {U T E : BigFppfOver B (Spec (.of 
   have hmem := exists_comp_ι_eq_chartSection_of_map_eq τ σ (by rw [hσ]; rfl) x g hxg
   have hxb : x ≫ b = g ≫ a := comp_eq_comp_of_yoneda_map hφb (wholePair_comp_baseMap a ha) hw
   have hu : q.map b (q.map x pt) ∉ puncturedAffineSpace k n := by
-    rw [← Scheme.Hom.comp_apply, ← CategoryTheory.Functor.map_comp, hxb,
-      CategoryTheory.Functor.map_comp, Scheme.Hom.comp_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← CategoryTheory.Functor.map_comp, hxb,
+      CategoryTheory.Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact ha _
   exact exists_opens_forall_notMem b z hz x hmem pt hu
 
 /-- **The fourth point lifts to every surjective chart.** For a surjective representable morphism
 `φ : U ⟶ (X/Y)_fin` from a scheme, the fourth point `{0₁, 0₂}` of the finite part over the
 origin lifts to a point `x pt` of `U`, and comes with a pullback square exhibiting the lift. -/
-theorem exists_lift_wholePair {U T : BigFppfOver B (Spec (.of k)) hk}
+theorem exists_lift_wholePair {U T : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk}
     (φ : yoneda.obj U ⟶ (doubledOriginFinitePart B k hk n).toFunctor)
-    (hφ : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (Spec (.of k)) hk)).presheaf φ)
+    (hφ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk)).presheaf φ)
     (σm : yoneda.obj T ⟶ (doubledOriginFinitePart B k hk n).toFunctor)
-    [Nonempty ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj T)] :
-    ∃ (E : BigFppfOver B (Spec (.of k)) hk) (x : E ⟶ U) (g : E ⟶ T),
+    [Nonempty ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj T)] :
+    ∃ (E : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk) (x : E ⟶ U) (g : E ⟶ T),
       yoneda.map x ≫ φ = yoneda.map g ≫ σm ∧
-      Nonempty ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj E) := by
-  have hgs : Surjective ((BigFppfOver.toScheme B (Spec (.of k)) hk).map (hφ.rep.snd σm)) :=
+      Nonempty ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj E) := by
+  have hgs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (hφ.rep.snd σm)) :=
     hφ.property_snd σm
-  obtain ⟨pt, -⟩ := ((BigFppfOver.toScheme B (Spec (.of k)) hk).map (hφ.rep.snd σm)).surjective
+  obtain ⟨pt, -⟩ := ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (hφ.rep.snd σm)).surjective
     (Nonempty.some inferInstance)
   exact ⟨_, hφ.rep.fst' σm, hφ.rep.snd σm, (hφ.rep.isPullback' σm).w, ⟨pt⟩⟩
 
 /-- `Spec k` has a point. -/
-instance : Nonempty ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj (pointObj B k hk)) :=
+instance : Nonempty ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj (pointObj B k hk)) :=
   ⟨(⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum k)⟩
 
 /-- **The fourth point does not lift through an étale chart.** Let `φ : U ⟶ (X/Y)_fin` be a
@@ -356,13 +358,13 @@ morphism from a scheme which is surjective and representable, and let `b : U ⟶
 composite with the projection to `Y`. Then some point of `U` above the origin has an open
 neighbourhood mapped by `b` entirely to the origin: the fourth point `{0₁, 0₂}` lifts to `U`,
 and over that lift both chart sections lie in the open subspace of the pair carried by `φ`. -/
-theorem exists_opens_forall_notMem_of_surjective {U : BigFppfOver B (Spec (.of k)) hk}
+theorem exists_opens_forall_notMem_of_surjective {U : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk}
     (φ : yoneda.obj U ⟶ (doubledOriginFinitePart B k hk n).toFunctor)
-    (hφ : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (Spec (.of k)) hk)).presheaf φ) :
-    ∃ (u : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj U)
-      (O : ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj U).Opens), u ∈ O ∧
-      ∀ y ∈ O, (BigFppfOver.toScheme B (Spec (.of k)) hk).map
+    (hφ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk)).presheaf φ) :
+    ∃ (u : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj U)
+      (O : ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj U).Opens), u ∈ O ∧
+      ∀ y ∈ O, (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map
         (yoneda.preimage (φ ≫ (doubledOriginFinitePart B k hk n).baseMap)) y ∉
           puncturedAffineSpace k n := by
   obtain ⟨E, x, g, hw, ⟨pt⟩⟩ := exists_lift_wholePair φ hφ (yonedaEquiv.symm
@@ -380,20 +382,20 @@ mapped entirely to the origin, contradicting
 `{0₁, 0₂}` of the finite part over the origin does not lift to an open subscheme of `U ×_Y X`
 finite over `U` for an étale `U ⟶ Y`. -/
 theorem not_isEtale_baseMap_doubledOriginFinitePart (hn : 0 < n)
-    (hF : IsAlgebraicSpace B (Spec (.of k)) hk (doubledOriginFinitePart B k hk n).toFunctor) :
-    ¬ IsEtale B (Spec (.of k)) hk (doubledOriginFinitePart B k hk n).baseMap := by
+    (hF : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk (doubledOriginFinitePart B k hk n).toFunctor) :
+    ¬ IsEtale B (AlgebraicGeometry.Spec (.of k)) hk (doubledOriginFinitePart B k hk n).baseMap := by
   intro hE
   obtain ⟨U, φ, hsurj, het⟩ := hF.exists_atlas
   obtain ⟨u, O, huO, hO⟩ := exists_opens_forall_notMem_of_surjective φ hsurj
-  have hb : _root_.AlgebraicGeometry.Etale ((BigFppfOver.toScheme B (Spec (.of k)) hk).map
+  have hb : _root_.AlgebraicGeometry.Etale ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map
       (yoneda.preimage (φ ≫ (doubledOriginFinitePart B k hk n).baseMap))) := by
     rw [← presheaf_yoneda_map_etale_iff, yoneda.map_preimage]
     exact hE U φ het
   have hbo : _root_.AlgebraicGeometry.UniversallyOpen
-      ((BigFppfOver.toScheme B (Spec (.of k)) hk).map
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map
       (yoneda.preimage (φ ≫ (doubledOriginFinitePart B k hk n).baseMap))) := inferInstance
   obtain ⟨y, hyO, hy⟩ := mem_closure_iff.mp (@mem_closure_preimage_puncturedAffineSpace k _ n hn _
-    ((BigFppfOver.toScheme B (Spec (.of k)) hk).map
+    ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map
       (yoneda.preimage (φ ≫ (doubledOriginFinitePart B k hk n).baseMap))) hbo u) O O.is_open' huO
   exact hO y hyO hy
 
@@ -407,68 +409,68 @@ section NotAlgebraic
 attribute [local instance] BigFppfSite.hasPullbacks_schemes
   Space.preservesLimitsOfShape_walkingCospan_toScheme
 
-variable {B : BigFppfSite.{u}} {k : Type u} [Field k] {hk : B.Contains (Spec (.of k))} {n : ℕ}
+variable {B : BigFppfSite.{u}} {k : Type u} [Field k] {hk : B.Contains (AlgebraicGeometry.Spec (.of k))} {n : ℕ}
 
 /-- No nonempty affine open subscheme of a scheme étale over `Spec k[t]/(t^(m+1))` kills `t ^ m`:
 the ring of sections would be a flat `k[t]/(t^(m+1))`-algebra killing `t ^ m`, hence zero. -/
-theorem false_of_etale_of_pow_eq_zero {m : ℕ} {E : Scheme.{u}}
-    (g : E ⟶ Spec (.of (thickeningRing k m))) [_root_.AlgebraicGeometry.Etale g]
-    (V : E.Opens) (hV : IsAffineOpen V) [Nonempty V]
+theorem false_of_etale_of_pow_eq_zero {m : ℕ} {E : AlgebraicGeometry.Scheme.{u}}
+    (g : E ⟶ AlgebraicGeometry.Spec (.of (thickeningRing k m))) [_root_.AlgebraicGeometry.Etale g]
+    (V : E.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) [Nonempty V]
     (h : E.presheaf.map (homOfLE le_top : V ⟶ ⊤).op
-      (g.appTop ((Scheme.ΓSpecIso _).inv (thickeningParameter k m))) ^ m = 0) :
+      (g.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso _).inv (thickeningParameter k m))) ^ m = 0) :
     False := by
   have hflat : (g.appLE ⊤ V le_top).hom.Flat :=
-    HasRingHomProperty.appLE @Flat g inferInstance ⟨⊤, isAffineOpen_top _⟩ ⟨V, hV⟩ le_top
+    AlgebraicGeometry.HasRingHomProperty.appLE @AlgebraicGeometry.Flat g inferInstance ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ ⟨V, hV⟩ le_top
   have hφ : ((g.appLE ⊤ V le_top).hom.comp
-      (Scheme.ΓSpecIso (CommRingCat.of (thickeningRing k m))).inv.hom).Flat :=
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (thickeningRing k m))).inv.hom).Flat :=
     RingHom.Flat.comp (RingHom.Flat.of_bijective
-      (Scheme.ΓSpecIso
+      (AlgebraicGeometry.Scheme.ΓSpecIso
         (CommRingCat.of (thickeningRing k m))).symm.commRingCatIsoToRingEquiv.bijective)
       hflat
-  have := hφ.subsingleton_of_map_pow_eq_zero (isNilpotent_thickeningParameter m)
-    (exists_eq_thickeningParameter_mul m) h
+  have := (RingHom.Flat.subsingleton_of_map_pow_eq_zero hφ (isNilpotent_thickeningParameter m)
+    (exists_eq_thickeningParameter_mul m) h)
   exact false_of_nontrivial_of_subsingleton Γ(E, V)
 
 /-- The restriction to an open `V` of the pullback of a global section along `f` is the pullback
 along `f` of its restriction to any open containing the image of `V`. -/
-theorem _root_.AlgebraicGeometry.Scheme.Hom.map_appTop_eq_appLE {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.map_appTop_eq_appLE {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (U : Y.Opens) (V : X.Opens) (e : V ≤ f ⁻¹ᵁ U) (s : Γ(Y, ⊤)) :
     X.presheaf.map (homOfLE le_top : V ⟶ ⊤).op (f.appTop s) =
       f.appLE U V e (Y.presheaf.map (homOfLE le_top : U ⟶ ⊤).op s) := by
-  rw [← CommRingCat.comp_apply, ← CommRingCat.comp_apply, Scheme.Hom.map_appLE]
+  rw [← CommRingCat.comp_apply, ← CommRingCat.comp_apply, AlgebraicGeometry.Scheme.Hom.map_appLE]
   rfl
 
 /-- No nonempty affine open of a scheme étale over `Spec k[t]/(t^(m+1))` maps, compatibly with
 the morphism to `𝔸ⁿ` sending every coordinate to `t`, into an open on which the pullback of the
 first coordinate has vanishing `m`-th power. -/
-theorem false_of_etale_of_comp_eq (hn : 0 < n) {m : ℕ} {X E : Scheme.{u}} (x : E ⟶ X)
-    (b : X ⟶ Spec (.of (MvPolynomial (Fin n) k)))
-    (g : E ⟶ Spec (.of (thickeningRing k m))) [_root_.AlgebraicGeometry.Etale g]
+theorem false_of_etale_of_comp_eq (hn : 0 < n) {m : ℕ} {X E : AlgebraicGeometry.Scheme.{u}} (x : E ⟶ X)
+    (b : X ⟶ AlgebraicGeometry.Spec (.of (MvPolynomial (Fin n) k)))
+    (g : E ⟶ AlgebraicGeometry.Spec (.of (thickeningRing k m))) [_root_.AlgebraicGeometry.Etale g]
     (hxb : x ≫ b =
-      g ≫ Spec.map (CommRingCat.ofHom (thickeningCoordinates (k := k) n m).toRingHom))
-    (U₁ : X.Opens) (E₁ : E.Opens) (hE₁ : IsAffineOpen E₁) [Nonempty E₁] (hE₁U : E₁ ≤ x ⁻¹ᵁ U₁)
+      g ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (thickeningCoordinates (k := k) n m).toRingHom))
+    (U₁ : X.Opens) (E₁ : E.Opens) (hE₁ : AlgebraicGeometry.IsAffineOpen E₁) [Nonempty E₁] (hE₁U : E₁ ≤ x ⁻¹ᵁ U₁)
     (hN : X.presheaf.map (homOfLE le_top : U₁ ⟶ ⊤).op (b.appTop
-      ((Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (Fin n) k))).inv
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (Fin n) k))).inv
         (MvPolynomial.X ⟨0, hn⟩))) ^ m = 0) :
     False := by
   refine false_of_etale_of_pow_eq_zero g E₁ hE₁ ?_
-  have ht : (Scheme.ΓSpecIso (CommRingCat.of (thickeningRing k m))).inv (thickeningParameter k m) =
-      (Spec.map (CommRingCat.ofHom (thickeningCoordinates (k := k) n m).toRingHom)).appTop
-        ((Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (Fin n) k))).inv
+  have ht : (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (thickeningRing k m))).inv (thickeningParameter k m) =
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (thickeningCoordinates (k := k) n m).toRingHom)).appTop
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (Fin n) k))).inv
           (MvPolynomial.X ⟨0, hn⟩)) := by
     rw [show thickeningParameter k m =
       (thickeningCoordinates (k := k) n m) (MvPolynomial.X ⟨0, hn⟩) by simp]
     exact congrArg (fun f => f (MvPolynomial.X ⟨0, hn⟩))
-      (Scheme.ΓSpecIso_inv_naturality
+      (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality
         (CommRingCat.ofHom (thickeningCoordinates (k := k) n m).toRingHom))
-  have hcomp : g.appTop ((Spec.map (CommRingCat.ofHom
+  have hcomp : g.appTop ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (thickeningCoordinates (k := k) n m).toRingHom)).appTop
-        ((Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (Fin n) k))).inv
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (Fin n) k))).inv
           (MvPolynomial.X ⟨0, hn⟩))) = x.appTop (b.appTop
-        ((Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (Fin n) k))).inv
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (Fin n) k))).inv
           (MvPolynomial.X ⟨0, hn⟩))) :=
-    (congrArg (fun f => Scheme.Hom.appTop f
-      ((Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (Fin n) k))).inv
+    (congrArg (fun f => AlgebraicGeometry.Scheme.Hom.appTop f
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial (Fin n) k))).inv
         (MvPolynomial.X ⟨0, hn⟩))) hxb).symm
   rw [ht, hcomp, Scheme.Hom.map_appTop_eq_appLE x U₁ E₁ hE₁U, ← map_pow, hN, map_zero]
 
@@ -513,10 +515,10 @@ affine open neighbourhood of that point inside the preimage of `U₁` has vanish
 This is impossible for a nonempty scheme étale over `T`, by
 `AlgebraicGeometry.Space.false_of_etale_of_pow_eq_zero`. -/
 theorem not_isAlgebraicSpace_doubledOriginFinitePart (hn : 0 < n) :
-    ¬ IsAlgebraicSpace B (Spec (.of k)) hk (doubledOriginFinitePart B k hk n).toFunctor := by
+    ¬ IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk (doubledOriginFinitePart B k hk n).toFunctor := by
   intro hF
   let F := doubledOriginFinitePart B k hk n
-  let q := BigFppfOver.toScheme B (Spec (.of k)) hk
+  let q := BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk
   obtain ⟨U, φ, hsurj, het⟩ := hF.exists_atlas
   set b : U ⟶ affineSpaceObj B k hk n := yoneda.preimage (φ ≫ F.baseMap)
   have hφb : φ ≫ F.baseMap = yoneda.map b := (yoneda.map_preimage _).symm
@@ -526,13 +528,13 @@ theorem not_isAlgebraicSpace_doubledOriginFinitePart (hn : 0 < n) :
   obtain ⟨O, hO, hOb⟩ := exists_opens_forall_notMem_of_comp_eq φ _ _ x₀ g₀ hw₀ pt
   obtain ⟨_, ⟨U₁, hU₁, rfl⟩, hvU₁, hU₁O⟩ :=
     (q.obj U).isBasis_affineOpens.exists_subset_of_mem_open hO O.is_open'
-  let bS : q.obj U ⟶ Spec (.of (MvPolynomial (Fin n) k)) := q.map b
-  let r : Γ(Spec (.of (MvPolynomial (Fin n) k)), ⊤) :=
-    (Scheme.ΓSpecIso _).inv (MvPolynomial.X ⟨0, hn⟩)
+  let bS : q.obj U ⟶ AlgebraicGeometry.Spec (.of (MvPolynomial (Fin n) k)) := q.map b
+  let r : Γ(AlgebraicGeometry.Spec (.of (MvPolynomial (Fin n) k)), ⊤) :=
+    (AlgebraicGeometry.Scheme.ΓSpecIso _).inv (MvPolynomial.X ⟨0, hn⟩)
   obtain ⟨N, hN⟩ : IsNilpotent ((q.obj U).presheaf.map (homOfLE le_top : U₁ ⟶ ⊤).op
       (bS.appTop r)) := by
-    rw [Scheme.isNilpotent_iff_basicOpen_eq_bot_of_isCompact (IsAffineOpen.isCompact hU₁),
-      Scheme.basicOpen_res, ← Scheme.preimage_basicOpen_top, basicOpen_eq_of_affine]
+    rw [AlgebraicGeometry.Scheme.isNilpotent_iff_basicOpen_eq_bot_of_isCompact (AlgebraicGeometry.IsAffineOpen.isCompact hU₁),
+      AlgebraicGeometry.Scheme.basicOpen_res, ← AlgebraicGeometry.Scheme.preimage_basicOpen_top, AlgebraicGeometry.basicOpen_eq_of_affine]
     exact eq_bot_iff.mpr fun y hy => hOb y (hU₁O hy.1) (Opens.mem_iSup.mpr ⟨⟨0, hn⟩, hy.2⟩)
   let σN : yoneda.obj (thickeningObj B k hk N) ⟶ F.toFunctor := yonedaEquiv.symm
     ((F.sections _).symm (wholePair (thickeningHom B k hk n N)
@@ -542,14 +544,14 @@ theorem not_isAlgebraicSpace_doubledOriginFinitePart (hn : 0 < n) :
   let xN : hsurj.rep.pullback σN ⟶ U := hsurj.rep.fst' σN
   let gN : hsurj.rep.pullback σN ⟶ thickeningObj B k hk N := hsurj.rep.snd σN
   have hwN : yoneda.map xN ≫ φ = yoneda.map gN ≫ σN := (hsurj.rep.isPullback' σN).w
-  let gS : q.obj (hsurj.rep.pullback σN) ⟶ Spec (.of (thickeningRing k N)) := q.map gN
+  let gS : q.obj (hsurj.rep.pullback σN) ⟶ AlgebraicGeometry.Spec (.of (thickeningRing k N)) := q.map gN
   have hgN : _root_.AlgebraicGeometry.Etale gS := het.property_snd σN
   let ρ : E₀ ⟶ hsurj.rep.pullback σN :=
     hsurj.rep.lift' x₀ (g₀ ≫ thickeningInclusion B k hk N) (by
       rw [hw₀, CategoryTheory.Functor.map_comp, Category.assoc, hres])
   have hρ : ρ ≫ xN = x₀ := hsurj.rep.lift'_fst _ _ _
   have he : q.map ρ pt ∈ q.map xN ⁻¹ᵁ U₁ := by
-    rwa [Scheme.Hom.mem_preimage, ← Scheme.Hom.comp_apply, ← CategoryTheory.Functor.map_comp, hρ]
+    rwa [AlgebraicGeometry.Scheme.Hom.mem_preimage, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← CategoryTheory.Functor.map_comp, hρ]
   obtain ⟨_, ⟨E₁, hE₁, rfl⟩, heE₁, hE₁U⟩ :=
     (q.obj (hsurj.rep.pullback σN)).isBasis_affineOpens.exists_subset_of_mem_open he
       (q.map xN ⁻¹ᵁ U₁).is_open'
@@ -564,3 +566,4 @@ end NotAlgebraic
 end AlgebraicGeometry.Space
 
 end
+end Stacks

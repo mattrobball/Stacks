@@ -94,9 +94,9 @@ namespace AlgebraicGeometry.SheafOfModules
 /-- On a scheme `T`, the ideal of sections of the structure sheaf over `U` supported on a subset
 `Z` is the kernel of the restriction map to an open subscheme `V` whose points are exactly the
 points of `T` outside `Z`. -/
-public theorem supportedSectionsSubmodule_unit_eq_ker {T : Scheme.{u}} (Z : Set T) {V : T.Opens}
+public theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.supportedSectionsSubmodule_unit_eq_ker {T : Scheme.{u}} (Z : Set T) {V : T.Opens}
     (hV : (V : Set T) = Zᶜ) (U : T.Opens) :
-    (supportedSectionsSubmodule Z
+    (Stacks.AlgebraicGeometry.SheafOfModules.supportedSectionsSubmodule Z
       (_root_.SheafOfModules.unit T.ringCatSheaf)).toSubmodule.obj (op U) =
       RingHom.ker ((Scheme.Opens.ι V).app U).hom := by
   obtain ⟨W, i, hWset, hker⟩ : ∃ (W : T.Opens) (i : op U ⟶ op W),
@@ -111,7 +111,7 @@ public theorem supportedSectionsSubmodule_unit_eq_ker {T : Scheme.{u}} (Z : Set 
       rfl
   rw [hker]
   refine SetLike.ext fun s ↦
-    Iff.trans (mem_supportedSectionsSubmodule_iff_map_eq_zero Z _ i hWset s) ?_
+    Iff.trans (Stacks.AlgebraicGeometry.SheafOfModules.mem_supportedSectionsSubmodule_iff_map_eq_zero Z _ i hWset s) ?_
   exact Iff.rfl
 
 end AlgebraicGeometry.SheafOfModules
@@ -162,7 +162,7 @@ quotient of the pullback of `ℱ` to `X ×_S S'` by the submodule of sections su
 inverse image of the exceptional divisor. -/
 @[stacks 080D "strict transform of a module"]
 abbrev strictTransformSheaf (ℱ : X.Modules) : (blowUpPullback f ℐ).Modules :=
-  cokernel (SheafOfModules.supportedSectionsSubmodule (exceptionalPullbackSet f ℐ)
+  cokernel (AlgebraicGeometry.SheafOfModules.supportedSectionsSubmodule (exceptionalPullbackSet f ℐ)
     ((Scheme.Modules.pullback (blowUpPullbackToSource f ℐ)).obj ℱ)).ι
 
 /-- The quasi-coherent ideal of sections of `𝒪_{X ×_S S'}` supported on the inverse image of
@@ -171,7 +171,7 @@ the exceptional divisor, assembled from its modules of sections over the affine 
 @[stacks 080D "ideal of the strict transform of a scheme"]
 def strictTransformIdeal : (blowUpPullback f ℐ).IdealSheafData :=
   Scheme.IdealSheafData.ofIdeals fun U ↦
-    (SheafOfModules.supportedSectionsSubmodule (exceptionalPullbackSet f ℐ)
+    (AlgebraicGeometry.SheafOfModules.supportedSectionsSubmodule (exceptionalPullbackSet f ℐ)
       (SheafOfModules.unit (blowUpPullback f ℐ).ringCatSheaf)).toSubmodule.obj (op U.val)
 
 /-- The defining ideal of the strict transform is the kernel ideal sheaf of the inclusion of the
@@ -181,13 +181,13 @@ theorem strictTransformIdeal_eq_ker :
     strictTransformIdeal f ℐ = (Scheme.Opens.ι (exceptionalPullbackCompl f ℐ)).ker := by
   rw [strictTransformIdeal, Scheme.Hom.ker]
   exact congrArg Scheme.IdealSheafData.ofIdeals
-    (funext fun U ↦ SheafOfModules.supportedSectionsSubmodule_unit_eq_ker _ rfl U.val)
+    (funext fun U ↦ AlgebraicGeometry.SheafOfModules.supportedSectionsSubmodule_unit_eq_ker _ rfl U.val)
 
 /-- On an affine open, the defining ideal of the strict transform is contained in the module of
 sections supported on `pr_{S'}⁻¹ E`. -/
 theorem ideal_strictTransformIdeal_le (U : (blowUpPullback f ℐ).affineOpens) :
     (strictTransformIdeal f ℐ).ideal U ≤
-      (SheafOfModules.supportedSectionsSubmodule (exceptionalPullbackSet f ℐ)
+      (AlgebraicGeometry.SheafOfModules.supportedSectionsSubmodule (exceptionalPullbackSet f ℐ)
         (SheafOfModules.unit (blowUpPullback f ℐ).ringCatSheaf)).toSubmodule.obj (op U.val) :=
   Scheme.IdealSheafData.ideal_ofIdeals_le _ _
 
@@ -198,10 +198,10 @@ theorem ideal_strictTransformIdeal_of_quasiCompact
     [QuasiCompact (Scheme.Opens.ι (exceptionalPullbackCompl f ℐ))]
     (U : (blowUpPullback f ℐ).affineOpens) :
     (strictTransformIdeal f ℐ).ideal U =
-      (SheafOfModules.supportedSectionsSubmodule (exceptionalPullbackSet f ℐ)
+      (AlgebraicGeometry.SheafOfModules.supportedSectionsSubmodule (exceptionalPullbackSet f ℐ)
         (SheafOfModules.unit (blowUpPullback f ℐ).ringCatSheaf)).toSubmodule.obj (op U.val) := by
   rw [strictTransformIdeal_eq_ker, Scheme.Hom.ker_apply]
-  exact (SheafOfModules.supportedSectionsSubmodule_unit_eq_ker _ rfl U.val).symm
+  exact (AlgebraicGeometry.SheafOfModules.supportedSectionsSubmodule_unit_eq_ker _ rfl U.val).symm
 
 /-- The strict transform of `X` along the blowup of the base in `ℐ`: the closed subscheme of
 `X ×_S S'` cut out by the ideal of sections supported on the inverse image of the exceptional

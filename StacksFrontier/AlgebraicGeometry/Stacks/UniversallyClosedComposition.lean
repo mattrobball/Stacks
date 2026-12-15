@@ -33,15 +33,17 @@ morphisms of algebraic spaces; the two are distinguished by namespace.
 * [Stacks Project, Tag 0515](https://stacks.math.columbia.edu/tag/0515)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The composite of two closed 1-morphisms of algebraic stacks over `S` is closed. -/
 @[stacks 0515 "closed"]
@@ -72,7 +74,7 @@ theorem universallyClosed_comp {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B 
     (A.paste C).underlying
     (Stack.twoFibreProductSquareAlgebraicStacks B S hS k (f ≫ g)).underlying
     (Stack.isTwoFibreProduct_underlying_algebraicStacks B S hS _
-      (Bicategory.isTwoFibreProduct_paste hA hC))
+      (CategoryTheory.Bicategory.isTwoFibreProduct_paste hA hC))
     (Stack.isTwoFibreProduct_underlying_algebraicStacks B S hS _
       (Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS k (f ≫ g)))
     (isClosed_comp B S hS C.fst A.fst (hf A.pt A.snd) (hg 𝒲 k))
@@ -80,3 +82,4 @@ theorem universallyClosed_comp {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

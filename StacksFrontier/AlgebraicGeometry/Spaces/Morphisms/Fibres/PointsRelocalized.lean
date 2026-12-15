@@ -75,9 +75,10 @@ the nose rather than merely up to common extension.
 * [Stacks Project, Tag 0A1A](https://stacks.math.columbia.edu/tag/0A1A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
@@ -173,18 +174,19 @@ noncomputable def viewBaseChangeIso {C : Type v} [Category.{u} C] {S T T' : C} (
 end CategoryTheory.OverShriek
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A section of the lower-shriek extension of `F` along `k : S ⟶ S'` over an object `A` of
 the big fppf site of `S'` is a factorization `ψ` of the structure morphism of `A` through `S`
 together with a section of `F` over `(A, ψ)`. -/
-def relocalizedSectionEquiv (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S)
+def relocalizedSectionEquiv (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (hS' : B.Contains S') (k : B.obj hS ⟶ B.obj hS')
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (A : BigFppfOver B S' hS') :
-    ((OverShriek.relocalizePresheafFunctor k).obj F).obj (op A) ≃
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).obj F).obj (op A) ≃
       {p : Σ ψ : A.left ⟶ B.obj hS, F.obj (op (Over.mk ψ)) // p.1 ≫ k = A.hom} := by
-  dsimp [OverShriek.relocalizePresheafFunctor, OverShriek.presheaf,
-    OverShriek.presheafFunctor, OverShriek.presheafFunctorToOver, OverShriek.fiberFunctor,
-    OverShriek.fiber, OverShriek.presheafToYoneda, Functor.toOver,
+  dsimp [CategoryTheory.OverShriek.relocalizePresheafFunctor, CategoryTheory.OverShriek.presheaf,
+    CategoryTheory.OverShriek.presheafFunctor, CategoryTheory.OverShriek.presheafFunctorToOver, CategoryTheory.OverShriek.fiberFunctor,
+    CategoryTheory.OverShriek.fiber, CategoryTheory.OverShriek.presheafToYoneda, Functor.toOver,
     Functor.toCostructuredArrow]
   exact {
     toFun := fun x => ⟨x.val, by simpa using x.property⟩
@@ -192,18 +194,18 @@ def relocalizedSectionEquiv (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Co
     left_inv _ := rfl
     right_inv _ := rfl }
 
-variable (B : BigFppfSite.{u}) (S Z : Scheme.{u}) (hS : B.Contains S) (hZ : B.Contains Z)
+variable (B : BigFppfSite.{u}) (S Z : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hZ : B.Contains Z)
 
 /-- A field-valued point of `F` read as a field-valued point of the lower-shriek extension of
 `F` along `g`: the same field spectrum, with its structure morphism composed with `g`. -/
 noncomputable def relocalizedFieldPoint (g : B.obj hS ⟶ B.obj hZ)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (p : FieldValuedPoint B S hS F) :
-    FieldValuedPoint B Z hZ ((OverShriek.relocalizePresheafFunctor g).obj F) := by
+    FieldValuedPoint B Z hZ ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F) := by
   classical
   refine { carrier := p.carrier, field := p.field, contained := p.contained
            toBase := B.inclusion.map (p.siteObject.hom ≫ g), value := ?_ }
   let A : BigFppfOver B Z hZ := (Over.map g).obj p.siteObject
-  change ((OverShriek.relocalizePresheafFunctor g).obj F).obj (op A)
+  change ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F).obj (op A)
   exact (relocalizedSectionEquiv B S Z hS hZ g F A).symm
     ⟨⟨p.siteObject.hom, p.value⟩, rfl⟩
 
@@ -212,7 +214,7 @@ point of `F`: the factorization of its structure morphism through `S` carried by
 is the structure morphism of the point of `F`. -/
 noncomputable def originalFieldPoint (g : B.obj hS ⟶ B.obj hZ)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (p : FieldValuedPoint B Z hZ ((OverShriek.relocalizePresheafFunctor g).obj F)) :
+    (p : FieldValuedPoint B Z hZ ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F)) :
     FieldValuedPoint B S hS F := by
   classical
   let z := relocalizedSectionEquiv B S Z hS hZ g F p.siteObject p.value
@@ -236,13 +238,13 @@ theorem dominates_relocalizedFieldPoint (g : B.obj hS ⟶ B.obj hZ)
     Σ t : (B.obj p.contained) ⟶ B.obj hS, F.obj (op (Over.mk t))) =
     ⟨p.siteObject.hom, p.value⟩
   rw [← ha]
-  exact OverShriek.sigmaMk_eq F q.value _ a rfl
+  exact CategoryTheory.OverShriek.sigmaMk_eq F q.value _ a rfl
 
 /-- Reading a field-valued point of the lower-shriek extension as one of `F` preserves
 domination. -/
 theorem dominates_originalFieldPoint (g : B.obj hS ⟶ B.obj hZ)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    {p q : FieldValuedPoint B Z hZ ((OverShriek.relocalizePresheafFunctor g).obj F)}
+    {p q : FieldValuedPoint B Z hZ ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F)}
     (h : p.Dominates B Z hZ _ q) :
     (originalFieldPoint B S Z hS hZ g F p).Dominates B S hS F
       (originalFieldPoint B S Z hS hZ g F q) := by
@@ -251,15 +253,15 @@ theorem dominates_originalFieldPoint (g : B.obj hS ⟶ B.obj hZ)
   let b : (originalFieldPoint B S Z hS hZ g F p).siteObject ⟶
       (originalFieldPoint B S Z hS hZ g F q).siteObject := Over.homMk a.left hi
   refine ⟨b, ?_⟩
-  have ht := OverShriek.sigmaMk_eq F q.value.val.2
+  have ht := CategoryTheory.OverShriek.sigmaMk_eq F q.value.val.2
     (Over.homMk a.left rfl : Over.mk (a.left ≫ q.value.val.1) ⟶ Over.mk q.value.val.1) b rfl
-  exact OverShriek.eq_of_sigma_mk_eq F (ht.symm.trans (congrArg Subtype.val ha))
+  exact CategoryTheory.OverShriek.eq_of_sigma_mk_eq F (ht.symm.trans (congrArg Subtype.val ha))
 
 /-- The map on point sets induced by reading a presheaf on the big fppf site of `S` as one on
 the big fppf site of `Z`. -/
 noncomputable def relocalizedPointsMap (g : B.obj hS ⟶ B.obj hZ)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
-    points B S hS F → points B Z hZ ((OverShriek.relocalizePresheafFunctor g).obj F) :=
+    points B S hS F → points B Z hZ ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F) :=
   Quot.map (relocalizedFieldPoint B S Z hS hZ g F) (by
     rintro p q ⟨r, hp, hq⟩
     exact ⟨relocalizedFieldPoint B S Z hS hZ g F r,
@@ -270,7 +272,7 @@ noncomputable def relocalizedPointsMap (g : B.obj hS ⟶ B.obj hZ)
 `g` as one on the big fppf site of `S`. -/
 noncomputable def originalPointsMap (g : B.obj hS ⟶ B.obj hZ)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
-    points B Z hZ ((OverShriek.relocalizePresheafFunctor g).obj F) → points B S hS F :=
+    points B Z hZ ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F) → points B S hS F :=
   Quot.map (originalFieldPoint B S Z hS hZ g F) (by
     rintro p q ⟨r, hp, hq⟩
     exact ⟨originalFieldPoint B S Z hS hZ g F r,
@@ -295,7 +297,7 @@ theorem relocalizedPointsMap_surjective (g : B.obj hS ⟶ B.obj hZ)
     simp only [Category.id_comp]
     exact congrArg (fun t => B.inclusion.map t)
       (relocalizedSectionEquiv B S Z hS hZ g F p.siteObject p.value).property.symm)
-  exact ⟨a, Subtype.ext (OverShriek.sigmaMk_eq_self F _ _ rfl)⟩
+  exact ⟨a, Subtype.ext (CategoryTheory.OverShriek.sigmaMk_eq_self F _ _ rfl)⟩
 
 /-- Reading a point of `F` as a point of the lower-shriek extension is injective:
 `AlgebraicGeometry.Space.originalPointsMap` is a left inverse. -/
@@ -310,7 +312,7 @@ theorem relocalizedPointsMap_injective (g : B.obj hS ⟶ B.obj hZ)
 theorem relocalizedPointsMap_naturality (g : B.obj hS ⟶ B.obj hZ)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : F ⟶ G) (x : points B S hS F) :
     relocalizedPointsMap B S Z hS hZ g G (pointsMap B S hS F a x) =
-      pointsMap B Z hZ _ ((OverShriek.relocalizePresheafFunctor g).map a)
+      pointsMap B Z hZ _ ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map a)
         (relocalizedPointsMap B S Z hS hZ g F x) := by
   induction x using Quot.inductionOn with | h p => rfl
 
@@ -318,7 +320,7 @@ theorem relocalizedPointsMap_naturality (g : B.obj hS ⟶ B.obj hZ)
 of `S` are the points of its lower-shriek extension to the big fppf site of `Z`. -/
 noncomputable def relocalizedPointsEquiv (g : B.obj hS ⟶ B.obj hZ)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
-    points B S hS F ≃ points B Z hZ ((OverShriek.relocalizePresheafFunctor g).obj F) :=
+    points B S hS F ≃ points B Z hZ ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F) :=
   Equiv.ofBijective _ ⟨relocalizedPointsMap_injective B S Z hS hZ g F,
     relocalizedPointsMap_surjective B S Z hS hZ g F⟩
 
@@ -328,10 +330,10 @@ corresponding to it under Yoneda carries a factorization of the structure morphi
 factorization represents the source. -/
 theorem exists_relocalized_yoneda_factorization (g : B.obj hS ⟶ B.obj hZ)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (W : BigFppfOver B Z hZ)
-    (a : yoneda.obj W ⟶ (OverShriek.relocalizePresheafFunctor g).obj F) :
+    (a : yoneda.obj W ⟶ (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F) :
     ∃ (U : BigFppfOver B S hS) (e : W ≅ (Over.map g).obj U) (b : yoneda.obj U ⟶ F),
       a = yoneda.map e.hom ≫ (relocalizedYonedaIso B (B.obj hS) (B.obj hZ) g U).inv ≫
-        (OverShriek.relocalizePresheafFunctor g).map b := by
+        (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map b := by
   let x := yonedaEquiv a
   let U : BigFppfOver B S hS := Over.mk x.val.1
   let e : W ≅ (Over.map g).obj U := Over.isoMk (Iso.refl _) x.property
@@ -341,19 +343,19 @@ theorem exists_relocalized_yoneda_factorization (g : B.obj hS ⟶ B.obj hZ)
   apply Subtype.ext
   change x.val = ⟨_, F.map
     (Over.homMk (𝟙 W.left) rfl : Over.mk ((𝟙 W.left) ≫ x.val.1) ⟶ U).op x.val.2⟩
-  exact (OverShriek.sigmaMk_eq_self F x.val.2 _ rfl).symm
+  exact (CategoryTheory.OverShriek.sigmaMk_eq_self F x.val.2 _ rfl).symm
 
 /-- A relative property of morphisms of presheaves survives the lower-shriek extension, as
 long as the property of scheme morphisms respects isomorphisms: a morphism out of a
 representable presheaf into an extension factors through the extension of a representable
 presheaf, so the representing fibre product can be formed on the big fppf site of `S` and
 then extended. -/
-theorem presheaf_relocalized (g : B.obj hS ⟶ B.obj hZ) (P : MorphismProperty Scheme.{u})
+theorem presheaf_relocalized (g : B.obj hS ⟶ B.obj hZ) (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.RespectsIso] {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : F ⟶ G)
     (ha : (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf a) :
     (P.inverseImage (BigFppfOver.toScheme B Z hZ)).presheaf
-      ((OverShriek.relocalizePresheafFunctor g).map a) := by
-  let R := OverShriek.relocalizePresheafFunctor g
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map a) := by
+  let R := CategoryTheory.OverShriek.relocalizePresheafFunctor g
   have _ : PreservesLimitsOfShape WalkingCospan R :=
     relocalizePresheaf_preservesConnectedLimits g
   apply MorphismProperty.relative.of_exists
@@ -386,7 +388,7 @@ theorem presheaf_relocalized (g : B.obj hS ⟶ B.obj hZ) (P : MorphismProperty S
 the algebraic spaces over `S` satisfying the three conditions of Stacks 03BX. -/
 noncomputable def relocalizedPointTopologyFamily (g : B.obj hS ⟶ B.obj hZ) :
     PointTopologyFamily B S hS := by
-  let L := OverShriek.relocalizePresheafFunctor g
+  let L := CategoryTheory.OverShriek.relocalizePresheafFunctor g
   let hL := isAlgebraicSpace_viewOver B S Z hS hZ g
   let τ := fun F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u => pointTopology B Z hZ (L.obj F)
   let E := relocalizedPointsEquiv B S Z hS hZ g
@@ -457,10 +459,10 @@ noncomputable def relocalizedPointTopologyFamily (g : B.obj hS ⟶ B.obj hZ) :
     let _ := τ F
     let _ := τ (yoneda.obj U)
     let _ := pointTopology B Z hZ (yoneda.obj U')
-    let _ : MorphismProperty.RespectsIso (@Etale.{u}) :=
+    let _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u}) :=
       MorphismProperty.IsStableUnderBaseChange.respectsIso
-    have hLa := presheaf_relocalized B S Z hS hZ g (@Etale.{u}) a ha
-    have hia : (MorphismProperty.inverseImage (@Etale.{u})
+    have hLa := presheaf_relocalized B S Z hS hZ g (@AlgebraicGeometry.Etale.{u}) a ha
+    have hia : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
         (BigFppfOver.toScheme B Z hZ)).presheaf (i.hom ≫ L.map a) :=
       MorphismProperty.RespectsIso.precomp _ i.hom _ hLa
     have ho := (pointTopologyFamily B Z hZ).etale_isOpenMap (hL _ hF) U' (i.hom ≫ L.map a) hia
@@ -488,13 +490,13 @@ by the uniqueness in that tag the family is the point topology. -/
 noncomputable def relocalizedPointsHomeomorph (g : B.obj hS ⟶ B.obj hZ)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F) :
     @Homeomorph (points B S hS F)
-      (points B Z hZ ((OverShriek.relocalizePresheafFunctor g).obj F))
+      (points B Z hZ ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F))
       (pointTopology B S hS F)
-      (pointTopology B Z hZ ((OverShriek.relocalizePresheafFunctor g).obj F)) := by
+      (pointTopology B Z hZ ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F)) := by
   have he : pointTopologyFamily B S hS = relocalizedPointTopologyFamily B S Z hS hZ g :=
     PointTopologyFamily.eq B S hS _ _
   have ht := congrArg (fun T : PointTopologyFamily B S hS => T.topology F hF) he
-  letI := pointTopology B Z hZ ((OverShriek.relocalizePresheafFunctor g).obj F)
+  letI := pointTopology B Z hZ ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F)
   change @Homeomorph _ _ ((pointTopologyFamily B S hS).topology F hF) _
   rw [ht]
   exact (relocalizedPointsEquiv B S Z hS hZ g F).homeomorph
@@ -502,3 +504,4 @@ noncomputable def relocalizedPointsHomeomorph (g : B.obj hS ⟶ B.obj hZ)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

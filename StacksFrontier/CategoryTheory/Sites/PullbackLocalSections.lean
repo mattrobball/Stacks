@@ -32,6 +32,7 @@ of `F` over `W`.
 * [Stacks Project, Tag 09XN](https://stacks.math.columbia.edu/tag/09XN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite
@@ -39,6 +40,7 @@ open CategoryTheory Opposite
 universe w v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   (G : C ⥤ D) (J : GrothendieckTopology C) (K : GrothendieckTopology D)
@@ -149,3 +151,4 @@ public theorem exists_locally_unit_section (U : D) (s : (L.obj F).obj.obj (op U)
 end CategoryTheory.Functor
 
 end
+end Stacks

@@ -65,44 +65,46 @@ pinned, since the general instance is indexed by `max (u + 1) v` and instance se
 * [Stacks Project, Tag 03QU](https://stacks.math.columbia.edu/tag/03QU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Abelian
 open Stacks.Cohomology.CoefficientLift
 
 universe u v t
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The affine étale site of a `u`-scheme is essentially `v`-small once `u ≤ v`. -/
-public lemma affineEtale_essentiallySmall_of_univLE (X : Scheme.{u}) [UnivLE.{u, v}] :
+public lemma affineEtale_essentiallySmall_of_univLE (X : AlgebraicGeometry.Scheme.{u}) [UnivLE.{u, v}] :
     EssentiallySmall.{v} X.AffineEtale :=
   (essentiallySmall_iff _).mpr ⟨Small.trans_univLE.{u, v} _, inferInstance⟩
 
 /-- Restriction of abelian sheaves along the small dense subsite `Spec : X.AffineEtale ⥤ X.Etale`
 is an equivalence once the coefficients have limits of size `u`. -/
-private lemma isEquivalence_sheafPushforwardContinuous_affineEtale_spec (X : Scheme.{u})
+private lemma isEquivalence_sheafPushforwardContinuous_affineEtale_spec (X : AlgebraicGeometry.Scheme.{u})
     [HasLimitsOfSize.{u, u} AddCommGrpCat.{v}] :
-    ((Scheme.AffineEtale.Spec X).sheafPushforwardContinuous AddCommGrpCat.{v}
-      (Scheme.AffineEtale.topology X) X.smallEtaleTopology).IsEquivalence :=
+    ((AlgebraicGeometry.Scheme.AffineEtale.Spec X).sheafPushforwardContinuous AddCommGrpCat.{v}
+      (AlgebraicGeometry.Scheme.AffineEtale.topology X) X.smallEtaleTopology).IsEquivalence :=
   Functor.isEquivalence_of_isOneHypercoverDense _ _ _ _
 
 /-- Sheafification exists for abelian sheaves at coefficient universe `v` on the small étale site
 of a `u`-scheme once `u ≤ v`, by comparison with the essentially small affine étale site. -/
-public lemma etaleSheaves_hasSheafify_of_univLE (X : Scheme.{u}) [UnivLE.{u, v}] :
+public lemma etaleSheaves_hasSheafify_of_univLE (X : AlgebraicGeometry.Scheme.{u}) [UnivLE.{u, v}] :
     HasSheafify X.smallEtaleTopology AddCommGrpCat.{v} := by
   have := affineEtale_essentiallySmall_of_univLE.{u, v} X
   have : HasLimitsOfSize.{u, u} AddCommGrpCat.{v} := hasLimitsOfSizeOfUnivLE _
-  have : HasSheafify (Scheme.AffineEtale.topology X) AddCommGrpCat.{v} :=
+  have : HasSheafify (AlgebraicGeometry.Scheme.AffineEtale.topology X) AddCommGrpCat.{v} :=
     hasSheafifyEssentiallySmallSite _ _
   have := isEquivalence_sheafPushforwardContinuous_affineEtale_spec.{u, v} X
   exact Functor.IsDenseSubsite.hasSheafify_of_isEquivalence
-    (Scheme.AffineEtale.topology X) X.smallEtaleTopology (Scheme.AffineEtale.Spec X)
+    (AlgebraicGeometry.Scheme.AffineEtale.topology X) X.smallEtaleTopology (AlgebraicGeometry.Scheme.AffineEtale.Spec X)
 
 /-- Universe lifting of abelian groups on the small étale site of a `u`-scheme is compatible with
 sheafification and preserves injective objects, once `u ≤ v`.  The small dense subsite is a
 small model of the affine étale site. -/
-public lemma etaleUlift_properties (X : Scheme.{u}) [UnivLE.{u, v}] :
+public lemma etaleUlift_properties (X : AlgebraicGeometry.Scheme.{u}) [UnivLE.{u, v}] :
     X.smallEtaleTopology.PreservesSheafification AddCommGrpCat.uliftFunctor.{t, v} ∧
     (sheafCompose X.smallEtaleTopology
       AddCommGrpCat.uliftFunctor.{t, v}).PreservesInjectiveObjects := by
@@ -111,9 +113,9 @@ public lemma etaleUlift_properties (X : Scheme.{u}) [UnivLE.{u, v}] :
   have : HasLimitsOfSize.{u, u} AddCommGrpCat.{max v t} := hasLimitsOfSizeOfUnivLE _
   let A := X.AffineEtale
   let e := equivSmallModel.{v} A
-  let J := Scheme.AffineEtale.topology X
+  let J := AlgebraicGeometry.Scheme.AffineEtale.topology X
   let J₀ := e.inverse.inducedTopology J
-  let i := Scheme.AffineEtale.Spec X
+  let i := AlgebraicGeometry.Scheme.AffineEtale.Spec X
   have := isEquivalence_sheafPushforwardContinuous_affineEtale_spec.{u, v} X
   have := isEquivalence_sheafPushforwardContinuous_affineEtale_spec.{u, max v t} X
   have : (e.inverse.sheafPushforwardContinuous AddCommGrpCat.{v} J₀ J).IsEquivalence :=
@@ -127,7 +129,7 @@ public lemma etaleUlift_properties (X : Scheme.{u}) [UnivLE.{u, v}] :
 
 section
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-- Sheafification of abelian groups at the object universe of the small étale site. -/
 local instance hasSheafify_smallEtale_objectUniverse :
@@ -141,7 +143,7 @@ find this on its own: `AlgebraicGeometry.hasExt_sheaf_smallEtaleTopology` gives
 local instance hasExt_sheaf_smallEtale_morphismUniverse :
     HasExt.{u} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u}) :=
   haveI : IsGrothendieckAbelian.{u} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u}) :=
-    Scheme.isGrothendieckAbelian_sheaf_smallEtaleTopology X AddCommGrpCat.{u}
+    AlgebraicGeometry.Scheme.isGrothendieckAbelian_sheaf_smallEtaleTopology X AddCommGrpCat.{u}
   CategoryTheory.IsGrothendieckAbelian.hasExt _
 
 /-- `Ext` of abelian sheaves at the object universe of the small étale site lives in that
@@ -194,3 +196,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

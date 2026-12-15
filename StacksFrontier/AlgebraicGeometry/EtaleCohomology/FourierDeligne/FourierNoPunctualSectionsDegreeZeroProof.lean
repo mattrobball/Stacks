@@ -66,7 +66,7 @@ attribute [local instance] Sheaf.monoidalCategory isMonoidal_W_etaleModules
 
 /-- A pullback of a nonempty scheme along a surjective morphism is nonempty. -/
 theorem nonempty_pullback_of_surjective {X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z)
-    [Nonempty X] [Surjective g] : Nonempty ↥(pullback f g) := by
+    [Nonempty X] [Surjective g] : Nonempty ↥(Limits.pullback f g) := by
   obtain ⟨v⟩ := ‹Nonempty X›
   obtain ⟨x', hx'⟩ := g.surjective (f v)
   obtain ⟨p, -, -⟩ := Scheme.Pullback.exists_preimage_pullback v x' hx'.symm
@@ -79,7 +79,7 @@ theorem isLocallyConstantWith_inverseImage_pullback_snd (Λ : Type) [CommRing Λ
     {N : EtaleModules.{u, 0} Λ Z}
     (hN : Stacks.ConstantSheaf.IsLocallyConstantWith Λ X.smallEtaleTopology Q
       ((etaleModuleInverseImage.{u, 0} Λ f).obj N)) :
-    Stacks.ConstantSheaf.IsLocallyConstantWith Λ (pullback f g).smallEtaleTopology Q
+    Stacks.ConstantSheaf.IsLocallyConstantWith Λ (Limits.pullback f g).smallEtaleTopology Q
       ((etaleModuleInverseImage.{u, 0} Λ (pullback.snd f g)).obj
         ((etaleModuleInverseImage.{u, 0} Λ g).obj N)) :=
   isLocallyConstantWith_of_iso Λ Q
@@ -99,14 +99,14 @@ local notation "𝔸f" => affineLineStructureMap k
 `(u ≫ pr₁)⁻¹ H` the absence of sections supported off `V' = (u ≫ pr₁)⁻¹ V`, and is locally
 constant on `V'`. -/
 theorem mono_unit_app_and_isLocallyConstantWith_fourierIntegrand (Λ : Type) [CommRing Λ]
-    [Finite Λ] (ψ : AddChar k Λ) (B : BigEtaleSite.{u})
-    (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj
+    [Finite Λ] (ψ : AddChar k Λ) (B : AlgebraicGeometry.BigEtaleSite.{u})
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj
       (cover k (Polynomial k) Polynomial.X))
     (H : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))) {V : Scheme.{u}}
     (jV : V ⟶ Spec (.of (Polynomial k))) [IsOpenImmersion jV]
     (hloc : Stacks.ConstantSheaf.IsLocallyConstantWith Λ V.smallEtaleTopology
       (fun E => Module.Finite Λ E) ((etaleModuleInverseImage.{u, 0} Λ jV).obj H))
-    {X : Scheme.{u}} (u' : X ⟶ pullback 𝔸f 𝔸f)
+    {X : Scheme.{u}} (u' : X ⟶ Limits.pullback 𝔸f 𝔸f)
     (hA : Mono ((etaleModuleInverseImageAdj.{u, 0} Λ
       (pullback.snd jV (u' ≫ pullback.fst 𝔸f 𝔸f))).unit.app
         ((etaleModuleInverseImage.{u, 0} Λ (u' ≫ pullback.fst 𝔸f 𝔸f)).obj H))) :
@@ -117,7 +117,7 @@ theorem mono_unit_app_and_isLocallyConstantWith_fourierIntegrand (Λ : Type) [Co
             (etaleModuleInverseImage.{u, 0} Λ (affineLineMul k)).obj
               (affineLineArtinSchreierSheaf k Λ ψ B p₀)))) ∧
     Stacks.ConstantSheaf.IsLocallyConstantWith Λ
-      (pullback jV (u' ≫ pullback.fst 𝔸f 𝔸f)).smallEtaleTopology
+      (Limits.pullback jV (u' ≫ pullback.fst 𝔸f 𝔸f)).smallEtaleTopology
       (fun E => ∃ E₁ E₂, (fun E : ModuleCat.{u + 1} Λ => Module.Finite Λ E) E₁ ∧
         (fun E : ModuleCat.{u + 1} Λ => Module.Free Λ E ∧ Module.Finite Λ E) E₂ ∧
           E = E₁ ⊗ E₂)
@@ -155,10 +155,10 @@ theorem mono_unit_app_and_isLocallyConstantWith_fourierIntegrand (Λ : Type) [Co
 `𝔸¹_k` without sections supported off a nonempty open on which it is locally constant with
 finite values. -/
 theorem isZero_homology_zero_derivedLowerShriek_fourierIntegrand_fibre (Λ : Type) [CommRing Λ]
-    [Finite Λ] (ψ : AddChar k Λ) (B : BigEtaleSite.{u})
-    (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj
+    [Finite Λ] (ψ : AddChar k Λ) (B : AlgebraicGeometry.BigEtaleSite.{u})
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj
       (cover k (Polynomial k) Polynomial.X))
-    (j : CompactificationOf (Over.mk 𝔸f))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
     (H : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))) {V : Scheme.{u}}
     (jV : V ⟶ Spec (.of (Polynomial k))) [IsOpenImmersion jV] [Nonempty V]
     (hloc : Stacks.ConstantSheaf.IsLocallyConstantWith Λ V.smallEtaleTopology
@@ -180,7 +180,7 @@ theorem isZero_homology_zero_derivedLowerShriek_fourierIntegrand_fibre (Λ : Typ
     (etaleModuleInverseImage.{u, 0} Λ (affineLineMul k)).obj
       (affineLineArtinSchreierSheaf k Λ ψ B p₀)
   let jP := j.baseChange (IsPullback.of_hasPullback 𝔸f 𝔸f)
-  have : LocallyOfFiniteType 𝔸f := locallyOfFiniteType_specPolynomial k
+  have : LocallyOfFiniteType 𝔸f := AlgebraicGeometry.locallyOfFiniteType_specPolynomial k
   let f' := pullback.snd pr₂ s
   let u' := pullback.fst pr₂ s
   obtain ⟨_, hnp⟩ := connectedSpace_affineLineFibre_and_not_isProper k Ω s
@@ -195,14 +195,14 @@ theorem isZero_homology_zero_derivedLowerShriek_fourierIntegrand_fibre (Λ : Typ
   let i := pullback.snd jV g
   have := nonempty_pullback_of_surjective jV g
   obtain ⟨eA, -⟩ := nonempty_affineLineFibre_iso k s
-  have : IrreducibleSpace ↥(pullback pr₂ s) := by
-    have : Nonempty ↥(pullback pr₂ s) := ⟨i (Classical.arbitrary _)⟩
+  have : IrreducibleSpace ↥(Limits.pullback pr₂ s) := by
+    have : Nonempty ↥(Limits.pullback pr₂ s) := ⟨i (Classical.arbitrary _)⟩
     exact eA.hom.isOpenEmbedding.irreducibleSpace
-  have : IrreducibleSpace ↥(pullback jV g) := i.isOpenEmbedding.irreducibleSpace
+  have : IrreducibleSpace ↥(Limits.pullback jV g) := i.isOpenEmbedding.irreducibleSpace
   have hd : Dense (Set.range i) := i.isOpenEmbedding.isOpen_range.dense (Set.range_nonempty _)
   -- `g⁻¹ H` has no sections supported off `V'`
-  have : IsNormal (Spec (.of (Polynomial k))) :=
-    isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed (Polynomial k))
+  have : AlgebraicGeometry.IsNormal (Spec (.of (Polynomial k))) :=
+    AlgebraicGeometry.isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed (Polynomial k))
   -- so has the integrand `u'⁻¹ G`
   -- `u'⁻¹ G` is locally constant on `V'`
   obtain ⟨hη', hG⟩ := mono_unit_app_and_isLocallyConstantWith_fourierIntegrand k Λ ψ B p₀ H jV
@@ -242,11 +242,11 @@ theorem fourierNoPunctualSectionsDegreeZeroInput :
           (MonoidalCategory.tensorRight 𝓛) 0).app _)
   refine IsZero.of_iso ?_ ((DerivedCategory.Plus.homologyFunctor _ 0).mapIso eT)
   -- finiteness and separation of `pr₂`
-  have : LocallyOfFiniteType 𝔸f := locallyOfFiniteType_specPolynomial k
-  have : CompactSpace ↥(pullback 𝔸f 𝔸f) := QuasiCompact.compactSpace_of_compactSpace pr₂
+  have : LocallyOfFiniteType 𝔸f := AlgebraicGeometry.locallyOfFiniteType_specPolynomial k
+  have : CompactSpace ↥(Limits.pullback 𝔸f 𝔸f) := QuasiCompact.compactSpace_of_compactSpace pr₂
   refine isZero_homology_derivedLowerShriek_of_geometricFibres Λ pr₂ jP _ (Nat.card Λ)
     Nat.card_pos ?_ 0 fun y => isZero_homology_zero_derivedLowerShriek_fourierIntegrand_fibre
-      k Λ ψ B p₀ j H jV hloc hη _ (GeometricPoint.ofPoint (Spec (.of (Polynomial k))) y).hom
+      k Λ ψ B p₀ j H jV hloc hη _ (AlgebraicGeometry.GeometricPoint.ofPoint (Spec (.of (Polynomial k))) y).hom
   rw [← CategoryTheory.Functor.map_id (DerivedCategory.Plus.singleFunctor _ 0),
     ← Functor.map_nsmul, natCard_nsmul_id_etaleModules Λ G, Functor.map_zero]
 

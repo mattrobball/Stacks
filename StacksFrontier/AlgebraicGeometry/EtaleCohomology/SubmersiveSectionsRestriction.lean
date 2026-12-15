@@ -21,7 +21,7 @@ private there; it is read here through `import all`.
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CategoryTheory.MorphismProperty
 open AlgebraicGeometry.Scheme
 
-attribute [local instance] AlgebraicGeometry.Etale.isStableUnderComposition
+attribute [local instance] Stacks.AlgebraicGeometry.Etale.isStableUnderComposition
 attribute [local instance] AlgebraicGeometry.Etale.instIsMultiplicativeScheme
 
 universe u v

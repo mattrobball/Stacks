@@ -84,7 +84,7 @@ public theorem reesToAffineBlowupEquiv_awayMk {X : Scheme.{u}} (I : X.IdealSheaf
         (HomogeneousLocalization.Away.mk
           ((AlgebraicGeometry.reesSituation I).sectionRingGrading U.val)
           (AlgebraicGeometry.reesDegreeOne I U a).property n x (by simpa using hx)) =
-      _root_.affineBlowupAlgebra.fraction (S := Localization.Away (a : Γ(X, U.val)))
+      affineBlowupAlgebra.fraction (S := Localization.Away (a : Γ(X, U.val)))
         (I.ideal U) (a : Γ(X, U.val)) n
         ⟨AlgebraicGeometry.reesToBase I U x,
           AlgebraicGeometry.reesToBase_mem_pow I U n x hx⟩ := by
@@ -96,7 +96,7 @@ public theorem reesToAffineBlowupEquiv_awayMk {X : Scheme.{u}} (I : X.IdealSheaf
     rw [IsLocalization.Away.invSelf, ← IsLocalization.mk'_pow]
     (congr 1; simp)
   refine Subtype.ext ?_
-  rw [_root_.affineBlowupAlgebra.fraction_coe]
+  rw [affineBlowupAlgebra.fraction_coe]
   change AlgebraicGeometry.reesToLocalization I U a
       (HomogeneousLocalization.Away.mk
         ((AlgebraicGeometry.reesSituation I).sectionRingGrading U.val)

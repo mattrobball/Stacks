@@ -51,15 +51,17 @@ terminality of the identity chart.
 * [Stacks Project, Tag 06N3](https://stacks.math.columbia.edu/tag/06N3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
   (hT : IsAlgebraicSpace B S hS (yoneda.obj T))
 
 /-- **The global sections of the structure sheaf of a represented algebraic space are the global
@@ -105,3 +107,4 @@ theorem eval_representedUnitSection (s : Γ((BigFppfOver.toScheme B S hS).obj T,
 end AlgebraicGeometry.Space
 
 end
+end Stacks

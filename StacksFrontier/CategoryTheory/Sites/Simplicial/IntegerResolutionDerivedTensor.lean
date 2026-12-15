@@ -73,9 +73,10 @@ one.
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Pretriangulated
 open Stacks.DerivedTensor.AbelianSheaves
 open StacksDraft.BrutalPostnikov
 open scoped Simplicial
@@ -171,7 +172,7 @@ def derivedTensorIntegerResolutionIso :
 the image under `- ⊗^L_ℤ K` of the inclusion of the `n`-th brutal truncation of the integral
 resolution, followed by the identification `ℤ ⊗^L_ℤ K ≅ K`. -/
 theorem isHomotopyColimitWith_derivedTensorIntegerResolutionSystem :
-    IsHomotopyColimitWith (integerResolutionSystem S ⋙ integerDerivedTensorRight S K) K
+    Pretriangulated.IsHomotopyColimitWith (integerResolutionSystem S ⋙ integerDerivedTensorRight S K) K
       (fun n ↦ (integerDerivedTensorRight S K).map
         (DerivedCategory.Q.map (HomologicalComplex.ιStupidTrunc
           (integerResolutionComplex S) (ComplexShape.embeddingUpIntGE (-(n : ℤ))))) ≫
@@ -184,7 +185,7 @@ theorem isHomotopyColimitWith_derivedTensorIntegerResolutionSystem :
 `Yₙ[n] = (g_{n!}ℤ → … → g_{0!}ℤ) ⊗^L_ℤ K`. -/
 @[stacks 0D9I]
 theorem isHomotopyColimit_derivedTensorIntegerResolutionSystem :
-    IsHomotopyColimit (integerResolutionSystem S ⋙ integerDerivedTensorRight S K) K :=
+    Pretriangulated.IsHomotopyColimit (integerResolutionSystem S ⋙ integerDerivedTensorRight S K) K :=
   (isHomotopyColimitWith_derivedTensorIntegerResolutionSystem S K).isHomotopyColimit
 
 end Derived
@@ -192,3 +193,4 @@ end Derived
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

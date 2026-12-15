@@ -24,7 +24,7 @@ universe u
 attribute [local instance 10000] HasDerivedCategory.standard
 
 /-- `Functor.leftDerivedNatTrans_app` at the identity, with the instances passed explicitly. -/
-theorem leftDerivedNatTrans_id_app_comp {𝒞 𝒟 ℋ : Type*} [Category 𝒞] [Category 𝒟] [Category ℋ]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.leftDerivedNatTrans_id_app_comp {𝒞 𝒟 ℋ : Type*} [Category 𝒞] [Category 𝒟] [Category ℋ]
     (L : 𝒞 ⥤ 𝒟) (W : MorphismProperty 𝒞) (hL : L.IsLocalization W) {F : 𝒞 ⥤ ℋ}
     (LF LF' : 𝒟 ⥤ ℋ) (α : L ⋙ LF ⟶ F) (α' : L ⋙ LF' ⟶ F) (hLF : LF.IsLeftDerivedFunctor α W)
     (X : 𝒞) :
@@ -32,7 +32,7 @@ theorem leftDerivedNatTrans_id_app_comp {𝒞 𝒟 ℋ : Type*} [Category 𝒞] 
   (Functor.leftDerivedNatTrans_app _ _ _ _ _ _ X).trans (Category.comp_id _)
 
 /-- `(α ≪≫ β⁻¹)⁻¹` read through two characterizations. -/
-theorem trans_symm_inv_app_comp {𝒞 𝒟 : Type*} [Category 𝒞] [Category 𝒟] {P Q R : 𝒞 ⥤ 𝒟}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.trans_symm_inv_app_comp {𝒞 𝒟 : Type*} [Category 𝒞] [Category 𝒟] {P Q R : 𝒞 ⥤ 𝒟}
     (α : P ≅ Q) (β : R ≅ Q) (X : 𝒞) {Y Z : 𝒟} (y : P.obj X ⟶ Y) (z : Q.obj X ⟶ Y)
     (w : Q.obj X ⟶ Z) (c : R.obj X ⟶ Z) (m : Z ⟶ Y) (h1 : α.hom.app X ≫ z = y)
     (h2 : β.hom.app X ≫ w = c) (h3 : z = w ≫ m) :
@@ -42,15 +42,15 @@ theorem trans_symm_inv_app_comp {𝒞 𝒟 : Type*} [Category 𝒞] [Category �
 
 /-- **`D(j^*) ≅ Lj^*` on the homotopy category**: read through the structure maps, it is the
 degreewise identification of restriction with pullback. -/
-theorem derivedRestrictIsoDerivedPullback_inv_app_Qh {U X : Scheme.{u}} (j : U ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback_inv_app_Qh {U X : Scheme.{u}} (j : U ⟶ X)
     [IsOpenImmersion j] (K : HomotopyCategory X.Modules (ComplexShape.up ℤ)) :
-    (derivedRestrictIsoDerivedPullback j).inv.app (DerivedCategory.Qh.obj K) ≫
+    (Stacks.AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback j).inv.app (DerivedCategory.Qh.obj K) ≫
       (restrictFunctor j).mapDerivedCategoryFactorsh.hom.app K =
     (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullbackComparison
         j.toLRSHom.toShHom).app K ≫
       DerivedCategory.Qh.map ((Stacks.Homology.mapHomotopyCategoryIso
         (restrictFunctorIsoPullback j).symm (ComplexShape.up ℤ)).hom.app K) := by
-  dsimp only [derivedRestrictIsoDerivedPullback, Iso.trans_inv, Iso.symm_inv, NatTrans.comp_app]
+  dsimp only [Stacks.AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback, Iso.trans_inv, Iso.symm_inv, NatTrans.comp_app]
   let : (pullback j).Additive := Functor.additive_of_iso (restrictFunctorIsoPullback j)
   let : PreservesFiniteLimits (pullback j) :=
     preservesFiniteLimits_of_natIso (restrictFunctorIsoPullback j)
@@ -59,19 +59,19 @@ theorem derivedRestrictIsoDerivedPullback_inv_app_Qh {U X : Scheme.{u}} (j : U �
   rw [Stacks.Homology.mapDerivedCategoryIsoOfNatIso_eq]
   have h1 := Stacks.Homology.mapDerivedCategoryIsoOfIso_hom_app (restrictFunctor j)
     (pullback j) (restrictFunctorIsoPullback j) K
-  have h2 : (SpecField.derivedPullbackMapDerivedIso j.toLRSHom.toShHom).hom.app
+  have h2 : (Stacks.AlgebraicGeometry.SpecField.derivedPullbackMapDerivedIso j.toLRSHom.toShHom).hom.app
       (DerivedCategory.Qh.obj K) ≫
-      (RingedSpaceModuleAdjunction.modulePullback
+      (Stacks.RingedSpaceModuleAdjunction.modulePullback
         j.toLRSHom.toShHom).mapDerivedCategoryFactorsh.hom.app K =
       (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullbackComparison
         j.toLRSHom.toShHom).app K := by
-    simp only [SpecField.derivedPullbackMapDerivedIso, Functor.leftDerivedNatIso_hom]
-    exact leftDerivedNatTrans_id_app_comp _ _ _ _ _ _ _ _ K
-  refine trans_symm_inv_app_comp _ _ _ _ _ _ _ _ h1 h2 ?_
+    simp only [Stacks.AlgebraicGeometry.SpecField.derivedPullbackMapDerivedIso, Functor.leftDerivedNatIso_hom]
+    exact Stacks.AlgebraicGeometry.Scheme.Modules.leftDerivedNatTrans_id_app_comp _ _ _ _ _ _ _ _ K
+  refine Stacks.AlgebraicGeometry.Scheme.Modules.trans_symm_inv_app_comp _ _ _ _ _ _ _ _ h1 h2 ?_
   rfl
 
 /-- `restrictFunctorIsoPullback_inv_comp` with the two middle factors interchanged. -/
-theorem restrictFunctorIsoPullback_inv_comp_app {A B C : Scheme.{u}} (a : A ⟶ B) (b : B ⟶ C)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback_inv_comp_app {A B C : Scheme.{u}} (a : A ⟶ B) (b : B ⟶ C)
     [IsOpenImmersion a] [IsOpenImmersion b] (M : C.Modules) :
     (restrictFunctorIsoPullback (a ≫ b)).inv.app M =
       (pullbackComp a b).inv.app M ≫ (pullback a).map ((restrictFunctorIsoPullback b).inv.app M) ≫
@@ -83,14 +83,14 @@ theorem restrictFunctorIsoPullback_inv_comp_app {A B C : Scheme.{u}} (a : A ⟶ 
 
 /-- **The degreewise identification of restriction with pullback on homotopy categories is
 compatible with composition.** -/
-theorem mapHomotopyCategoryIso_restrictFunctorIsoPullback_comp {A B C : Scheme.{u}} (a : A ⟶ B)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.mapHomotopyCategoryIso_restrictFunctorIsoPullback_comp {A B C : Scheme.{u}} (a : A ⟶ B)
     (b : B ⟶ C) [IsOpenImmersion a] [IsOpenImmersion b]
     (K : HomotopyCategory C.Modules (ComplexShape.up ℤ)) :
     (Stacks.Homology.mapHomotopyCategoryIso (restrictFunctorIsoPullback (a ≫ b)).symm
         (ComplexShape.up ℤ)).hom.app K =
       (Stacks.DerivedPullback.Composition.pullbackOnHomotopyCompIso a.toLRSHom.toShHom
           b.toLRSHom.toShHom).inv.app K ≫
-        ((RingedSpaceModuleAdjunction.modulePullback a.toLRSHom.toShHom).mapHomotopyCategory
+        ((Stacks.RingedSpaceModuleAdjunction.modulePullback a.toLRSHom.toShHom).mapHomotopyCategory
           (ComplexShape.up ℤ)).map ((Stacks.Homology.mapHomotopyCategoryIso
             (restrictFunctorIsoPullback b).symm (ComplexShape.up ℤ)).hom.app K) ≫
         (Stacks.Homology.mapHomotopyCategoryIso (restrictFunctorIsoPullback a).symm
@@ -108,10 +108,10 @@ theorem mapHomotopyCategoryIso_restrictFunctorIsoPullback_comp {A B C : Scheme.{
   congr 1
   refine HomologicalComplex.hom_ext _ _ (fun n => ?_)
   simp only [NatTrans.mapHomologicalComplex_app_f, Iso.symm_hom]
-  exact restrictFunctorIsoPullback_inv_comp_app a b _
+  exact Stacks.AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback_inv_comp_app a b _
 
 /-- The chase behind `derivedRestrictIsoDerivedPullback_inv_comp`. -/
-theorem derivedRestrictIsoDerivedPullback_inv_comp_chase {𝒜 ℬ ℋ ℋ' : Type*} [Category 𝒜]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback_inv_comp_chase {𝒜 ℬ ℋ ℋ' : Type*} [Category 𝒜]
     [Category ℬ] [Category ℋ] [Category ℋ'] (G P : ℬ ⥤ 𝒜) (L : ℋ ⥤ 𝒜) (L' : ℋ' ⥤ ℬ)
     {a₀ e₀ : 𝒜} {b₀ b₁ : ℬ} {k₀ k₁ : ℋ'} {h₀ h₁ h₂ h₃ h₄ : ℋ}
     (γ : a₀ ⟶ e₀) (φ : e₀ ⟶ L.obj h₃) (φinv : L.obj h₃ ⟶ e₀)
@@ -136,54 +136,54 @@ theorem derivedRestrictIsoDerivedPullback_inv_comp_chase {𝒜 ℬ ℋ ℋ' : Ty
 attribute [local instance]
   Stacks.Cohomology.DerivedOpenImmersion.modulePullbackOpenImmersion_preservesFiniteColimits in
 /-- **Restriction to an open as a derived pullback is compatible with composition.** -/
-theorem derivedRestrictIsoDerivedPullback_inv_comp {A B C : Scheme.{u}} (a : A ⟶ B) (b : B ⟶ C)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback_inv_comp {A B C : Scheme.{u}} (a : A ⟶ B) (b : B ⟶ C)
     [IsOpenImmersion a] [IsOpenImmersion b] :
-    (derivedRestrictIsoDerivedPullback (a ≫ b)).inv =
+    (Stacks.AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback (a ≫ b)).inv =
       (Stacks.DerivedPullback.Composition.derivedPullbackCompIsoCanonical a.toLRSHom.toShHom
         b.toLRSHom.toShHom).inv ≫
       Functor.whiskerLeft (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
-        b.toLRSHom.toShHom) (derivedRestrictIsoDerivedPullback a).inv ≫
-      Functor.whiskerRight (derivedRestrictIsoDerivedPullback b).inv
+        b.toLRSHom.toShHom) (Stacks.AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback a).inv ≫
+      Functor.whiskerRight (Stacks.AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback b).inv
         (restrictFunctor a).mapDerivedCategory ≫
-      (Functor.mapDerivedCategoryCompIsoOfCompIso (restrictFunctorComp a b).symm).hom := by
+      (Stacks.CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (restrictFunctorComp a b).symm).hom := by
   refine Functor.leftDerived_ext (restrictFunctor (a ≫ b)).mapDerivedCategory
     (restrictFunctor (a ≫ b)).mapDerivedCategoryFactorsh.hom
     (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ)) _ _ _ ?_
   ext K
   open Stacks.Cohomology.DerivedPushforwardComposition in
-  exact derivedRestrictIsoDerivedPullback_inv_comp_chase (restrictFunctor a).mapDerivedCategory
+  exact Stacks.AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback_inv_comp_chase (restrictFunctor a).mapDerivedCategory
     (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback a.toLRSHom.toShHom)
     DerivedCategory.Qh DerivedCategory.Qh
-    ((derivedRestrictIsoDerivedPullback (a ≫ b)).inv.app (DerivedCategory.Qh.obj K))
+    ((Stacks.AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback (a ≫ b)).inv.app (DerivedCategory.Qh.obj K))
     ((restrictFunctor (a ≫ b)).mapDerivedCategoryFactorsh.hom.app K)
     ((restrictFunctor (a ≫ b)).mapDerivedCategoryFactorsh.inv.app K)
     ((Stacks.DerivedPullback.Composition.derivedPullbackCompIsoCanonical a.toLRSHom.toShHom
       b.toLRSHom.toShHom).app (DerivedCategory.Qh.obj K)) _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     ((Stacks.DerivedPullback.Composition.pullbackOnHomotopyCompIso a.toLRSHom.toShHom
       b.toLRSHom.toShHom).app K)
-    (derivedRestrictIsoDerivedPullback_inv_app_Qh (a ≫ b) K)
-    (Functor.mapDerivedCategoryCompIso_hom_app_Qh (restrictFunctorComp a b).symm K)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback_inv_app_Qh (a ≫ b) K)
+    (Stacks.CategoryTheory.Functor.mapDerivedCategoryCompIso_hom_app_Qh (restrictFunctorComp a b).symm K)
     ((restrictFunctor (a ≫ b)).mapDerivedCategoryFactorsh.inv_hom_id_app K)
-    ((derivedRestrictIsoDerivedPullback a).inv.naturality _)
-    (derivedRestrictIsoDerivedPullback_inv_app_Qh b K)
-    (derivedRestrictIsoDerivedPullback_inv_app_Qh a _)
+    ((Stacks.AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback a).inv.naturality _)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback_inv_app_Qh b K)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback_inv_app_Qh a _)
     ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullbackComparison
       a.toLRSHom.toShHom).naturality _)
     (derivedPullbackCompIsoCanonical_hom_app_comp_comparison_of_models a.toLRSHom.toShHom
       b.toLRSHom.toShHom K)
-    (mapHomotopyCategoryIso_restrictFunctorIsoPullback_comp a b K)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.mapHomotopyCategoryIso_restrictFunctorIsoPullback_comp a b K)
 
 /-- `Stacks.MapDerivedHomologyCompat.mapDerivedCategoryHomologyIso_hom_app_of_comp_iso` for
 restriction along a composite of open immersions. -/
-theorem homologyFunctor_map_mapDerivedCategoryCompIso_restrictFunctorComp {A B C : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.homologyFunctor_map_mapDerivedCategoryCompIso_restrictFunctorComp {A B C : Scheme.{u}}
     (a : A ⟶ B) (b : B ⟶ C) [IsOpenImmersion a] [IsOpenImmersion b]
     (K : DerivedCategory C.Modules) :
     (DerivedCategory.homologyFunctor A.Modules 0).map
-        ((Functor.mapDerivedCategoryCompIsoOfCompIso (restrictFunctorComp a b).symm).hom.app K) ≫
-      ((restrictFunctor (a ≫ b)).mapDerivedCategoryHomologyIso 0).hom.app K =
-    ((restrictFunctor a).mapDerivedCategoryHomologyIso 0).hom.app
+        ((Stacks.CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (restrictFunctorComp a b).symm).hom.app K) ≫
+      ((Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyIso (restrictFunctor (a ≫ b)) 0)).hom.app K =
+    ((Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyIso (restrictFunctor a) 0)).hom.app
         ((restrictFunctor b).mapDerivedCategory.obj K) ≫
-      (restrictFunctor a).map (((restrictFunctor b).mapDerivedCategoryHomologyIso 0).hom.app K) ≫
+      (restrictFunctor a).map (((Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyIso (restrictFunctor b) 0)).hom.app K) ≫
       (restrictFunctorComp a b).inv.app ((DerivedCategory.homologyFunctor C.Modules 0).obj K) :=
   Stacks.MapDerivedHomologyCompat.mapDerivedCategoryHomologyIso_hom_app_of_comp_iso _ _ _ _ 0 K
 

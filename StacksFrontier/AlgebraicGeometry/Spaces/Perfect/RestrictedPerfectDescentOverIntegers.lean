@@ -43,6 +43,7 @@ off the `Iso` lemmas instead of rewriting with it.
 * [Stacks Project, Tag 08GP](https://stacks.math.columbia.edu/tag/08GP)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -52,12 +53,13 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 attribute [local instance] HasDerivedCategory.standard
@@ -75,9 +77,9 @@ faithfulness, the Mayer–Vietoris step) is
 `DescentSituation.perfectHomsDescend_restrictTo_of_isElementaryDistinguishedSquare`.
 -/
 theorem perfectObjectsDescend_overIntegers_of_restrictTo_objectsSquareStep
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hobj : ∀ (I : Type u) [Preorder I] [IsDirected I (· ≤ ·)]
-      (D : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I)
+      (D : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I)
       (W V : SpacesEtale B _ hZ ⟨D.system.obj (op D.base), D.algebraicSpace D.base⟩)
       (U : Subfunctor W.obj.left.obj) (f : V.obj.left.obj ⟶ W.obj.left.obj),
       f ≫ W.obj.hom.hom = V.obj.hom.hom →
@@ -91,7 +93,7 @@ theorem perfectObjectsDescend_overIntegers_of_restrictTo_objectsSquareStep
       D.RestrictedHomsDescend (pullback.fst U.ι f ≫ U.ι ≫ W.obj.hom.hom) →
       D.RestrictedObjectsDescend W.obj.hom.hom) :
     ∀ (I : Type u) [Preorder I] [IsDirected I (· ≤ ·)]
-      (D : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I), ChartsBounded B _ hZ D.system →
+      (D : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I), ChartsBounded B _ hZ D.system →
       ∀ E : DerivedCategory (spacesEtaleModelRingedTopos B _ hZ
           ⟨D.limitCone.pt, D.limitAlgebraicSpace⟩).Modules,
         (spacesEtaleModelRingedTopos B _ hZ
@@ -109,7 +111,7 @@ theorem perfectObjectsDescend_overIntegers_of_restrictTo_objectsSquareStep
 
 namespace DescentSituation
 
-variable {S : Scheme.{u}} {hS : B.Contains S} {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u}
+variable {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u}
   [Preorder I] [IsDirected I (· ≤ ·)] (D : DescentSituation B S hS hZ I)
 
 /-- An object on the limit that is the pullback of a perfect object on a stage `i` is the pullback
@@ -157,9 +159,9 @@ theorem perfectObjectsDescend_restrictTo_of_isElementaryDistinguishedSquare
     (hU : IsAlgebraicSpace B S hS U.toFunctor) (hUqc : IsQuasiCompactSpace B S hS U.toFunctor)
     (hUqs : IsAbsolutelyQuasiSeparated B S hS hZ U.toFunctor)
     (hVqc : IsQuasiCompactSpace B S hS V₀) (hVqs : IsAbsolutelyQuasiSeparated B S hS hZ V₀)
-    (hP : IsAlgebraicSpace B S hS (pullback U.ι f))
-    (hPqc : IsQuasiCompactSpace B S hS (pullback U.ι f))
-    (hPqs : IsAbsolutelyQuasiSeparated B S hS hZ (pullback U.ι f))
+    (hP : IsAlgebraicSpace B S hS (Limits.pullback U.ι f))
+    (hPqc : IsQuasiCompactSpace B S hS (Limits.pullback U.ι f))
+    (hPqs : IsAbsolutelyQuasiSeparated B S hS hZ (Limits.pullback U.ι f))
     (hESU : (D.restrictTo hU hUqc hUqs (U.ι ≫ w)).PerfectObjectsDescend)
     (hESV : (D.restrictTo hsq.isAlgebraicSpace hVqc hVqs (f ≫ w)).PerfectObjectsDescend)
     (hFFP : (D.restrictTo hP hPqc hPqs (pullback.fst U.ι f ≫ U.ι ≫ w)).PerfectHomsDescend) :
@@ -224,7 +226,7 @@ end DescentSituation
 /-- The finiteness and algebraicity facts about the pieces `U`, `V₀` and `U ×_{W₀} V₀` of an
 elementary distinguished square that the induction of Stacks 08GP needs. -/
 private theorem isAlgebraicSpace_and_qcqs_of_isElementaryDistinguishedSquare
-    {S : Scheme.{u}} {hS : B.Contains S} {hZ : B.Contains (⊤_ Scheme.{u})}
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
     {W₀ V₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hW₀ : IsAlgebraicSpace B S hS W₀)
     (U : Subfunctor W₀) (f : V₀ ⟶ W₀) (hsq : IsElementaryDistinguishedSquare B S hS hW₀ U f)
     (hWqs : IsAbsolutelyQuasiSeparated B S hS hZ W₀) (hUqc : IsQuasiCompactSpace B S hS U.toFunctor)
@@ -232,9 +234,9 @@ private theorem isAlgebraicSpace_and_qcqs_of_isElementaryDistinguishedSquare
     ∃ (_ : IsAlgebraicSpace B S hS U.toFunctor)
       (_ : IsAbsolutelyQuasiSeparated B S hS hZ U.toFunctor)
       (_ : IsQuasiCompactSpace B S hS V₀) (_ : IsAbsolutelyQuasiSeparated B S hS hZ V₀)
-      (_ : IsAlgebraicSpace B S hS (pullback U.ι f))
-      (_ : IsQuasiCompactSpace B S hS (pullback U.ι f)),
-      IsAbsolutelyQuasiSeparated B S hS hZ (pullback U.ι f) := by
+      (_ : IsAlgebraicSpace B S hS (Limits.pullback U.ι f))
+      (_ : IsQuasiCompactSpace B S hS (Limits.pullback U.ι f)),
+      IsAbsolutelyQuasiSeparated B S hS hZ (Limits.pullback U.ι f) := by
   have hUa : IsAlgebraicSpace B S hS U.toFunctor := hsq.isOpenSubspace.1
   have hUqs := isAbsolutelyQuasiSeparated_subfunctor B S hS hZ hWqs U hUa
   have hVqs := isAbsolutelyQuasiSeparated_of_isAffineSpace B S hS hZ hVaff
@@ -249,7 +251,7 @@ objects in the proof of Stacks 09RJ, in the shape the induction
 `DescentSituation.perfectObjectsDescend_of_restrictTo_isElementaryDistinguishedSquare` takes),
 given the compatibility of the comparisons of Stacks 03G1 with composition, `hT`. -/
 theorem DescentSituation.restrictedObjectsDescend_of_isElementaryDistinguishedSquare
-    {S : Scheme.{u}} {hS : B.Contains S} {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u}
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u}
     [Preorder I] [IsDirected I (· ≤ ·)] (D : DescentSituation B S hS hZ I)
     (hT : SpacesEtaleModelEtaleTransportCoherent B S hS)
     (W V : SpacesEtale B S hS ⟨D.system.obj (op D.base), D.algebraicSpace D.base⟩)
@@ -278,10 +280,10 @@ theorem DescentSituation.restrictedObjectsDescend_of_isElementaryDistinguishedSq
 final scheme, given the compatibility of the comparisons of Stacks 03G1 with composition,
 `hTcoh`. -/
 theorem objectsSquareStep_overIntegers_of_etaleTransportCoherent
-    (hZ : B.Contains (⊤_ Scheme.{u}))
-    (hTcoh : SpacesEtaleModelEtaleTransportCoherent B (⊤_ Scheme.{u}) hZ) :
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    (hTcoh : SpacesEtaleModelEtaleTransportCoherent B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) :
     ∀ (I : Type u) [Preorder I] [IsDirected I (· ≤ ·)]
-      (D : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I)
+      (D : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I)
       (W V : SpacesEtale B _ hZ ⟨D.system.obj (op D.base), D.algebraicSpace D.base⟩)
       (U : Subfunctor W.obj.left.obj) (f : V.obj.left.obj ⟶ W.obj.left.obj),
       f ≫ W.obj.hom.hom = V.obj.hom.hom →
@@ -306,7 +308,7 @@ step for objects `DescentSituation.restrictedObjectsDescend_of_isElementaryDisti
 whose input `AlgebraicGeometry.Space.SpacesEtaleModelEtaleTransportCoherent` is
 `AlgebraicGeometry.Space.spacesEtaleModelEtaleTransportCoherent`. -/
 theorem DescentSituation.perfectObjectsDescend_of_chartsBounded
-    {S : Scheme.{u}} {hS : B.Contains S} {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u}
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u}
     [Preorder I] [IsDirected I (· ≤ ·)] (D : DescentSituation B S hS hZ I)
     (hb : ChartsBounded B S hS D.system) : D.PerfectObjectsDescend :=
   D.perfectObjectsDescend_of_restrictTo_isElementaryDistinguishedSquare hb
@@ -321,9 +323,9 @@ charts**, in the shape of the hypothesis `hdescent` of Stacks 0D3F
 `AlgebraicGeometry.Space.perfectObjectsDescend_overIntegers_of_restrictTo_objectsSquareStep` with
 its step `AlgebraicGeometry.Space.objectsSquareStep_overIntegers_of_etaleTransportCoherent`, whose
 input is `AlgebraicGeometry.Space.spacesEtaleModelEtaleTransportCoherent`. -/
-theorem perfectObjectsDescend_overIntegers (hZ : B.Contains (⊤_ Scheme.{u})) :
+theorem perfectObjectsDescend_overIntegers (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) :
     ∀ (I : Type u) [Preorder I] [IsDirected I (· ≤ ·)]
-      (D : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I), ChartsBounded B _ hZ D.system →
+      (D : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I), ChartsBounded B _ hZ D.system →
       ∀ E : DerivedCategory (spacesEtaleModelRingedTopos B _ hZ
           ⟨D.limitCone.pt, D.limitAlgebraicSpace⟩).Modules,
         (spacesEtaleModelRingedTopos B _ hZ
@@ -342,7 +344,7 @@ theorem perfectObjectsDescend_overIntegers (hZ : B.Contains (⊤_ Scheme.{u})) :
 
 section CompOfEqCube
 
-variable (B) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The comparisons `Lf^* ∘ Lg^* ≅ Lp^*` across a commutative cube**: for a commutative diagram
 of algebraic spaces `X' → X'_j → X'_i`, `X → X_j → X_i` with vertical maps `σ`, `τ_j`, `τ_i`, the
@@ -422,7 +424,7 @@ end CompOfEqCube
 
 namespace DescentSituation
 
-variable {S : Scheme.{u}} {hS : B.Contains S} {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u}
+variable {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u}
   [Preorder I] [IsDirected I (· ≤ ·)] (D : DescentSituation B S hS hZ I)
 
 /-- **Morphisms of perfect objects descend in Situation 09RH as soon as they descend for its
@@ -985,3 +987,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

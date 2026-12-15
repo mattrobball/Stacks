@@ -33,16 +33,18 @@ and assembled here through `AlgebraicGeometry.Space.isAlgebraicSpace_of_artinAxi
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (X : AlgebraicSpaces B S hS) (f : X ⟶ schemeSpace (BigFppfOver.terminalObj B S hS))
   (hf : IsFinitePresentation B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-  (hF : F.IsQuasicoherentOnSite)
+  (hF : (SheafOfModules.IsQuasicoherentOnSite F))
 
 /-- **`Quot_{F/X/S}` is an algebraic space locally of finite presentation over `S`.** Let `S` be
 Noetherian with all local rings G-rings, `f : X ⟶ S` separated and of finite presentation, and `F`
@@ -53,7 +55,7 @@ of finite presentation. -/
 Artin's axioms (Stacks 07Y1)"]
 theorem isAlgebraicSpace_and_isLocallyOfFinitePresentation_quotOverBase
     [AlgebraicGeometry.IsNoetherian S] (hG : ∀ s : S, IsGRing (S.presheaf.stalk s))
-    (hsep : IsSeparated B S hS f.hom) (hFfp : F.IsFinitePresentationOnSite)
+    (hsep : IsSeparated B S hS f.hom) (hFfp : (SheafOfModules.IsFinitePresentationOnSite F))
     (hflat : IsFlatOver B S hS X.property f.hom F) :
     ∀ N : QuotSitePresheafModel (quotOverBase X f hf F hF),
       IsAlgebraicSpace B S hS N.presheaf ∧ IsLocallyOfFinitePresentation B S hS N.toBase := by
@@ -73,3 +75,4 @@ theorem isAlgebraicSpace_and_isLocallyOfFinitePresentation_quotOverBase
     (M.isLocallyOfFinitePresentation_toBase halg hFfp)
 
 end AlgebraicGeometry.Space
+end Stacks

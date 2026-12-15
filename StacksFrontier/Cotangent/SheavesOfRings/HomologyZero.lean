@@ -39,13 +39,15 @@ differentials `Ω_{B/A}`.
 * [Stacks Project, Tag 08UR](https://stacks.math.columbia.edu/tag/08UR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe t u v w
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 section Transport
 
@@ -625,3 +627,4 @@ noncomputable def cotangentComplex_homologyZeroIso :
 end CategoryTheory.Sheaf
 
 end
+end Stacks

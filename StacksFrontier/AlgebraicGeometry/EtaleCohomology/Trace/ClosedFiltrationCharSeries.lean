@@ -55,7 +55,7 @@ variable (Λ : Type) [CommRing Λ] {k : Type u} [Field k] [Fintype k]
 /-- **`RΓ_c(X_k̄, G)` is perfect and its characteristic series is inverse to `L`**, for one
 compactification `j` of `X`. -/
 def CompactSupportCharSeriesInverts {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    (j : CompactificationOf (Over.mk f)) (G : EtaleModules.{u, 0} Λ X) (L : PowerSeries Λ) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (G : EtaleModules.{u, 0} Λ X) (L : PowerSeries Λ) :
     Prop :=
   ∃ hp : StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
       (compactSupportFrobeniusCohomology.{u, 0} Λ f j kbar
@@ -69,7 +69,7 @@ variable {Λ kbar p q hcard}
 
 /-- The property is invariant under isomorphisms of sheaves. -/
 theorem CompactSupportCharSeriesInverts.of_iso {X : Scheme.{u}} {f : X ⟶ Spec (.of k)}
-    {j : CompactificationOf (Over.mk f)} {G G' : EtaleModules.{u, 0} Λ X} (e : G ≅ G')
+    {j : AlgebraicGeometry.CompactificationOf (Over.mk f)} {G G' : EtaleModules.{u, 0} Λ X} (e : G ≅ G')
     {L : PowerSeries Λ} (h : CompactSupportCharSeriesInverts Λ kbar p q hcard f j G L) :
     CompactSupportCharSeriesInverts Λ kbar p q hcard f j G' L := by
   obtain ⟨hp, hL⟩ := h
@@ -82,15 +82,15 @@ theorem CompactSupportCharSeriesInverts.of_iso {X : Scheme.{u}} {f : X ⟶ Spec 
 morphisms. -/
 theorem compactSupportCharSeriesInverts_of_eq {X : Scheme.{u}} {f₁ f₂ : X ⟶ Spec (.of k)}
     (h : f₁ = f₂) {G : EtaleModules.{u, 0} Λ X} {L : PowerSeries Λ}
-    (H : ∀ j : CompactificationOf (Over.mk f₂), CompactSupportCharSeriesInverts Λ kbar p q hcard
-      f₂ j G L) (j : CompactificationOf (Over.mk f₁)) :
+    (H : ∀ j : AlgebraicGeometry.CompactificationOf (Over.mk f₂), CompactSupportCharSeriesInverts Λ kbar p q hcard
+      f₂ j G L) (j : AlgebraicGeometry.CompactificationOf (Over.mk f₁)) :
     CompactSupportCharSeriesInverts Λ kbar p q hcard f₁ j G L := by
   subst h
   exact H j
 
 /-- On an empty scheme the property holds with `L = 1`. -/
 theorem compactSupportCharSeriesInverts_of_isEmpty {X : Scheme.{u}} [IsEmpty X]
-    (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f)) (G : EtaleModules.{u, 0} Λ X) :
+    (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (G : EtaleModules.{u, 0} Λ X) :
     CompactSupportCharSeriesInverts Λ kbar p q hcard f j G 1 := by
   refine ⟨isPerfect_compactSupportFrobeniusCohomology_of_isEmpty Λ f j kbar _, ?_⟩
   rw [perfectDerivedCharSeries_canonicalCompactSupportFrobenius_of_isEmpty, mul_one,
@@ -99,7 +99,7 @@ theorem compactSupportCharSeriesInverts_of_isEmpty {X : Scheme.{u}} [IsEmpty X]
 /-- **Excision.** If the property holds on an open subscheme with `L₁` and on its closed
 complement with `L₂`, for the induced compactifications, it holds on `X` with `L₁ · L₂`. -/
 theorem CompactSupportCharSeriesInverts.excision {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [QuasiCompact f] (j : CompactificationOf (Over.mk f)) {Z U : Scheme.{u}} (i : Z ⟶ X)
+    [QuasiCompact f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) {Z U : Scheme.{u}} (i : Z ⟶ X)
     [IsClosedImmersion i] (jU : U ⟶ X) [IsOpenImmersion jU]
     (hij : Set.range jU.base = (Set.range i.base)ᶜ) (G : EtaleModules.{u, 0} Λ X)
     {L₁ L₂ : PowerSeries Λ}
@@ -126,8 +126,8 @@ section Filtration
 variable (Λ : Type) [CommRing Λ] {k : Type u} [Field k] [Fintype k]
   (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q)
-  {B : BigEtaleSite.{u}} {X : B.Scheme} (f : X.obj ⟶ Spec (.of k)) [QuasiCompact f]
-  {s : ConstructibleStratification B X ⊤} (Φ : s.ClosedFiltration)
+  {B : AlgebraicGeometry.BigEtaleSite.{u}} {X : B.Scheme} (f : X.obj ⟶ Spec (.of k)) [QuasiCompact f]
+  {s : AlgebraicGeometry.ConstructibleStratification B X ⊤} (Φ : s.ClosedFiltration)
 
 /-- The structure morphism of the `j`-th member of the filtration. -/
 abbrev filtrationStageMap (j : ℕ) : B.inclusion.obj (Φ.stage j) ⟶ Spec (.of k) :=
@@ -177,10 +177,10 @@ theorem isEmpty_filtrationStage {j : ℕ} (hj : s.n ≤ j) :
 /-- **Dévissage along the members of the filtration.** -/
 theorem compactSupportCharSeriesInverts_stage (G : EtaleModules.{u, 0} Λ X.obj)
     (L : ℕ → PowerSeries Λ)
-    (hpiece : ∀ i < s.n, ∀ J : CompactificationOf (Over.mk (filtrationPieceMap f Φ i)),
+    (hpiece : ∀ i < s.n, ∀ J : AlgebraicGeometry.CompactificationOf (Over.mk (filtrationPieceMap f Φ i)),
       CompactSupportCharSeriesInverts Λ kbar p q hcard (filtrationPieceMap f Φ i) J
         (filtrationPieceSheaf Λ Φ G i) (L i)) :
-    ∀ d j, j + d = s.n → ∀ J : CompactificationOf (Over.mk (filtrationStageMap f Φ j)),
+    ∀ d j, j + d = s.n → ∀ J : AlgebraicGeometry.CompactificationOf (Over.mk (filtrationStageMap f Φ j)),
       CompactSupportCharSeriesInverts Λ kbar p q hcard (filtrationStageMap f Φ j) J
         (filtrationStageSheaf Λ Φ G j) (∏ i ∈ Finset.Ico j s.n, L i) := by
   intro d
@@ -206,10 +206,10 @@ compactification, then for every compactification of `X`, `RΓ_c(X_k̄, G)` is p
 characteristic series inverse to `∏ᵢ L i`. -/
 theorem compactSupportCharSeriesInverts_of_closedFiltration (G : EtaleModules.{u, 0} Λ X.obj)
     (L : ℕ → PowerSeries Λ)
-    (hpiece : ∀ i < s.n, ∀ J : CompactificationOf (Over.mk (filtrationPieceMap f Φ i)),
+    (hpiece : ∀ i < s.n, ∀ J : AlgebraicGeometry.CompactificationOf (Over.mk (filtrationPieceMap f Φ i)),
       CompactSupportCharSeriesInverts Λ kbar p q hcard (filtrationPieceMap f Φ i) J
         (filtrationPieceSheaf Λ Φ G i) (L i))
-    (J : CompactificationOf (Over.mk f)) :
+    (J : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     CompactSupportCharSeriesInverts Λ kbar p q hcard f J G (∏ i ∈ Finset.range s.n, L i) := by
   have hrange : Set.range (⊥ : X.obj.Opens).ι.base =
       (Set.range (B.inclusion.map (Φ.stageInclusion 0)).base)ᶜ := by

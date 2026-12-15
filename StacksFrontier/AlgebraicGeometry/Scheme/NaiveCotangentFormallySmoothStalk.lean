@@ -61,7 +61,7 @@ variable {X S : Scheme.{u}} (f : X ⟶ S)
 
 /-- Local projectivity transfers along an isomorphism of modules. -/
 private theorem isLocallyProjective_of_iso {M N : X.Modules} (e : M ≅ N)
-    (h : Scheme.Modules.IsLocallyProjective M) : Scheme.Modules.IsLocallyProjective N :=
+    (h : AlgebraicGeometry.Scheme.Modules.IsLocallyProjective M) : AlgebraicGeometry.Scheme.Modules.IsLocallyProjective N :=
   fun U hU ↦
     @Module.Projective.of_equiv' Γ(X, U) _ Γ(N, U) _ (N.val.obj (.op U)).isModule
       Γ(M, U) _ (M.val.obj (.op U)).isModule (h U hU)
@@ -71,7 +71,7 @@ private theorem isLocallyProjective_of_iso {M N : X.Modules} (e : M ≅ N)
 schemes `f : X ⟶ S`, the degree `-1` cohomology sheaf of the naive cotangent complex vanishes if
 and only if `H¹(L_{𝒪_{X,x}/𝒪_{S,f x}})` vanishes at every point `x` of `X`. -/
 theorem isZero_homology_negOne_naiveCotangentComplex_iff_subsingleton_h1Cotangent :
-    IsZero ((Scheme.naiveCotangentComplex f).homology (-1)) ↔
+    IsZero ((AlgebraicGeometry.Scheme.naiveCotangentComplex f).homology (-1)) ↔
       ∀ x : X, letI := (f.stalkMap x).hom.toAlgebra
         Subsingleton (Algebra.H1Cotangent (S.presheaf.stalk (f x)) (X.presheaf.stalk x)) := by
   rw [Stacks.NaiveCotangentEtale.isZero_homology_negOne_naiveCotangentComplex_iff]
@@ -84,10 +84,10 @@ theorem isZero_homology_negOne_naiveCotangentComplex_iff_subsingleton_h1Cotangen
 /-- **`H⁰(NL_{X/S})` is locally projective exactly when `Ω_{X/S}` is**, the two being identified
 by the degree-zero clause of [Stacks, Tag 0D0J]. -/
 theorem isLocallyProjective_homology_zero_naiveCotangentComplex_iff :
-    Scheme.Modules.IsLocallyProjective ((Scheme.naiveCotangentComplex f).homology 0) ↔
-      Scheme.Modules.IsLocallyProjective (Scheme.Hom.relativeDifferentials f) :=
-  ⟨isLocallyProjective_of_iso (Scheme.naiveCotangentComplexHomologyZeroIso f),
-    isLocallyProjective_of_iso (Scheme.naiveCotangentComplexHomologyZeroIso f).symm⟩
+    AlgebraicGeometry.Scheme.Modules.IsLocallyProjective ((AlgebraicGeometry.Scheme.naiveCotangentComplex f).homology 0) ↔
+      AlgebraicGeometry.Scheme.Modules.IsLocallyProjective (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) :=
+  ⟨isLocallyProjective_of_iso (AlgebraicGeometry.Scheme.naiveCotangentComplexHomologyZeroIso f),
+    isLocallyProjective_of_iso (AlgebraicGeometry.Scheme.naiveCotangentComplexHomologyZeroIso f).symm⟩
 
 /-- **[Stacks, Tag 0D0L], read on the stalk maps.** A morphism of schemes `f : X ⟶ S` is
 formally smooth if and only if `H¹` of the naive cotangent complex of every stalk map
@@ -96,7 +96,7 @@ theorem formallySmoothScheme_iff_subsingleton_h1Cotangent_and_isLocallyProjectiv
     FormallySmoothScheme f ↔
       ((∀ x : X, letI := (f.stalkMap x).hom.toAlgebra
           Subsingleton (Algebra.H1Cotangent (S.presheaf.stalk (f x)) (X.presheaf.stalk x))) ∧
-        Scheme.Modules.IsLocallyProjective (Scheme.Hom.relativeDifferentials f)) :=
+        AlgebraicGeometry.Scheme.Modules.IsLocallyProjective (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)) :=
   (formallySmooth_iff_isZero_homology_negOne_and_isLocallyProjective_homology_zero f).trans
     (and_congr (isZero_homology_negOne_naiveCotangentComplex_iff_subsingleton_h1Cotangent f)
       (isLocallyProjective_homology_zero_naiveCotangentComplex_iff f))

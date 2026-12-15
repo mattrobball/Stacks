@@ -114,9 +114,9 @@ generic point of an irreducible component of `X`: the source is integral, and it
 maps to that generic point. -/
 theorem pullbacksMeromorphicSections_subschemeι_integralComponentAt {η : X}
     (hη : η ∈ genericPoints X) :
-    PullbacksMeromorphicSections (integralComponentAt η).subschemeι.toLRSHom :=
+    AlgebraicGeometry.PullbacksMeromorphicSections (integralComponentAt η).subschemeι.toLRSHom :=
   let := isIntegral_integralComponentAt η
-  pullbacksMeromorphicSections_of_isIntegral (integralComponentAt η).subschemeι
+  AlgebraicGeometry.pullbacksMeromorphicSections_of_isIntegral (integralComponentAt η).subschemeι
     ((subschemeι_genericPoint_integralComponentAt η).symm ▸ hη)
 
 /-! ### The restricted section -/

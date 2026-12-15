@@ -84,6 +84,7 @@ Nothing here carries a `@[stacks]` attribute: this is one step of the proof of
 * [Stacks Project, Tag 0C2K](https://stacks.math.columbia.edu/tag/0C2K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open AlgebraicGeometry.SemistableReduction Stacks.Divisors
@@ -91,8 +92,9 @@ open AlgebraicGeometry.SemistableReduction Stacks.Divisors
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} {D : X.IdealSheafData} {k : Type u} [Field k]
+variable {X : AlgebraicGeometry.Scheme.{u}} {D : X.IdealSheafData} {k : Type u} [Field k]
   {e : projectiveLineProj k ≅ D.subscheme}
 
 namespace IsExceptionalCurveOfFirstKind
@@ -209,3 +211,4 @@ end ExceptionalMonomialData
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

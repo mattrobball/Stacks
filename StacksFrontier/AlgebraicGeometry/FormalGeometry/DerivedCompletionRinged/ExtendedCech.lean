@@ -120,13 +120,15 @@ the "What remains for Tag 099F" note of `GeneratedIdealAdjoint.lean`.
 * [Stacks Project, Tag 0997](https://stacks.math.columbia.edu/tag/0997)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {R A B D : Sheaf J RingCat.{w}}
@@ -143,7 +145,7 @@ private theorem map_smul_aux {αA : R ⟶ A} {αB : R ⟶ B} (β : A ⟶ B) (h :
 /-- A map `β : A ⟶ B` of sheaves of rings over `R`, viewed as a map `A ⟶ B` of sheaves of
 `R`-modules. -/
 def unitRestrictScalarsMapOfComp {αA : R ⟶ A} {αB : R ⟶ B} (β : A ⟶ B) (h : αA ≫ β = αB) :
-    (restrictScalars.{w} αA).obj (unit A) ⟶ (restrictScalars.{w} αB).obj (unit B) where
+    (SheafOfModules.restrictScalars.{w} αA).obj (SheafOfModules.unit A) ⟶ (SheafOfModules.restrictScalars.{w} αB).obj (SheafOfModules.unit B) where
   val.app U := ModuleCat.homMk ((forget₂ RingCat AddCommGrpCat).map (β.hom.app U))
     (fun r ↦ by ext a; exact map_smul_aux β h U r a)
   val.naturality g := by
@@ -158,7 +160,7 @@ theorem unitRestrictScalarsMap_congr {αA : R ⟶ A} {αB : R ⟶ B} {β β' : A
 
 /-- The identity of `A` induces the identity of `A` as a sheaf of `R`-modules. -/
 theorem unitRestrictScalarsMap_id {αA : R ⟶ A} (h : αA ≫ 𝟙 A = αA) :
-    unitRestrictScalarsMapOfComp (𝟙 A) h = 𝟙 ((restrictScalars.{w} αA).obj (unit A)) :=
+    unitRestrictScalarsMapOfComp (𝟙 A) h = 𝟙 ((SheafOfModules.restrictScalars.{w} αA).obj (SheafOfModules.unit A)) :=
   rfl
 
 /-- Maps of sheaves of rings over `R` compose as maps of sheaves of `R`-modules. -/
@@ -172,7 +174,7 @@ theorem unitRestrictScalarsMap_comp {αA : R ⟶ A} {αB : R ⟶ B} {αD : R ⟶
 /-- A map `γ : R ⟶ B` of sheaves of rings, viewed as a map `R ⟶ B` of sheaves of
 `R`-modules. -/
 def unitToRestrictScalarsUnit (γ : R ⟶ B) :
-    unit R ⟶ (restrictScalars.{w} γ).obj (unit B) where
+    SheafOfModules.unit R ⟶ (SheafOfModules.restrictScalars.{w} γ).obj (SheafOfModules.unit B) where
   val.app U := ModuleCat.homMk ((forget₂ RingCat AddCommGrpCat).map (γ.hom.app U))
     (fun r ↦ by ext a; exact map_smul_aux γ (Category.id_comp γ) U r a)
   val.naturality g := by
@@ -189,13 +191,13 @@ theorem unitToRestrictScalarsUnit_comp {αA : R ⟶ A} {αB : R ⟶ B} {β : A �
 /-- A map `δ : B ⟶ R` of sheaves of rings retracting `γ : R ⟶ B`, viewed as a map `B ⟶ R` of
 sheaves of `R`-modules. -/
 def restrictScalarsUnitToUnit {γ : R ⟶ B} (δ : B ⟶ R) (h : γ ≫ δ = 𝟙 R) :
-    (restrictScalars.{w} γ).obj (unit B) ⟶ unit R :=
+    (SheafOfModules.restrictScalars.{w} γ).obj (SheafOfModules.unit B) ⟶ SheafOfModules.unit R :=
   unitRestrictScalarsMapOfComp δ h
 
 /-- An isomorphism `R ≅ B` of sheaves of rings is an isomorphism `R ≅ B` of sheaves of
 `R`-modules. -/
 def unitIsoRestrictScalarsUnit (e : R ≅ B) :
-    unit R ≅ (restrictScalars.{w} e.hom).obj (unit B) where
+    SheafOfModules.unit R ≅ (SheafOfModules.restrictScalars.{w} e.hom).obj (SheafOfModules.unit B) where
   hom := unitToRestrictScalarsUnit e.hom
   inv := restrictScalarsUnitToUnit e.inv e.hom_inv_id
   hom_inv_id := by
@@ -365,11 +367,12 @@ theorem complex_d (F : Finset (Fin r) ⥤ 𝒜) (p : ℤ) : (complex F).d p (p +
 end CategoryTheory.AlternatingCech
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 section Transition
 
 variable {X : RingedSite.{u, v, w}} [HasWeakSheafify X.J CommRingCat.{w}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
 
 /-- The transition map `𝒪_{f_S} ⟶ 𝒪_{f_T}` for `S ⊆ T`, the unique map of sheaves of rings
 through which `𝒪 ⟶ 𝒪_{f_T}` factors. -/
@@ -408,7 +411,7 @@ end Transition
 section Unitary
 
 variable {X : RingedSite.{u, v, w}} [HasWeakSheafify X.J CommRingCat.{w}]
-  (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
+  (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
   (hu : ∀ (U : X.Cᵒᵖ) (n : ℕ), IsUnit (globalSectionVal h U ^ n))
 
 /-- The retraction of `𝒪 ⟶ 𝒪_f` available when every power of `f` is already invertible in `𝒪`:
@@ -445,7 +448,7 @@ end Unitary
 section Empty
 
 variable {X : RingedSite.{u, v, w}} [HasWeakSheafify X.J CommRingCat.{w}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
 
 omit [HasWeakSheafify X.J CommRingCat.{w}] in
 /-- The empty subproduct `f_∅` is the global section `1`, so all its powers are invertible. -/
@@ -462,10 +465,10 @@ end Empty
 section Modules
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- The canonical map `𝒪 ⟶ 𝒪_f`, as a map of sheaves of `𝒪`-modules. -/
-def unitToAwayModule (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
+def unitToAwayModule (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
     SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⟶ awayModule X h :=
   SheafOfModules.unitToRestrictScalarsUnit (toAwayRingSheaf X h)
 
@@ -527,21 +530,21 @@ global sections `f_1, …, f_r` of `𝒪`: the complex
 with `∏_{|S| = p} 𝒪_{f_S}` in degree `p`, and zero outside degrees `0, …, r`. -/
 def extendedAlternatingCech :
     CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ :=
-  AlternatingCech.complex (awayLocalizationFunctor X f)
+  CategoryTheory.AlternatingCech.complex (awayLocalizationFunctor X f)
 
 /-- The augmentation of the extended alternating Čech complex: the canonical map from `𝒪` into
 its degree-zero term `𝒪_{f_∅}`. -/
 def extendedAlternatingCechAugmentation :
     SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⟶
       (extendedAlternatingCech X f).X 0 :=
-  Pi.lift fun S : AlternatingCech.Idx r 0 => unitToAwayModule X (prodGlobalSection f S.val)
+  Pi.lift fun S : CategoryTheory.AlternatingCech.Idx r 0 => unitToAwayModule X (prodGlobalSection f S.val)
 
 /-- The augmentation is the canonical map `𝒪 ⟶ 𝒪_{f_S}` in each factor of the degree-zero
 term. -/
 @[simp]
-theorem extendedAlternatingCechAugmentation_comp_pi (S : AlternatingCech.Idx r 0) :
+theorem extendedAlternatingCechAugmentation_comp_pi (S : CategoryTheory.AlternatingCech.Idx r 0) :
     extendedAlternatingCechAugmentation X f ≫
-        Pi.π (fun S : AlternatingCech.Idx r 0 => awayModule X (prodGlobalSection f S.val)) S =
+        Pi.π (fun S : CategoryTheory.AlternatingCech.Idx r 0 => awayModule X (prodGlobalSection f S.val)) S =
       unitToAwayModule X (prodGlobalSection f S.val) :=
   Pi.lift_comp_π _ _
 
@@ -566,3 +569,4 @@ end Modules
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

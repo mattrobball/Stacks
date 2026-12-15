@@ -54,9 +54,9 @@ variable {X V : Scheme.{u}} (sX : X ⟶ (fieldChowSituation k).S) [Smooth sX] [I
 omit [IsSeparated sX] in
 include hj in
 /-- An open subscheme of a smooth scheme of constant dimension `d` has constant dimension `d`. -/
-theorem relativeDimension_of_openImmersion {d : ℕ} (hd : RelativeDimension sX d) :
-    RelativeDimension sV d := by
-  have h := RelativeDimension.comp_of_flat j sX (relativeDimension_of_isOpenImmersion j) hd
+theorem relativeDimension_of_openImmersion {d : ℕ} (hd : AlgebraicGeometry.RelativeDimension sX d) :
+    AlgebraicGeometry.RelativeDimension sV d := by
+  have h := AlgebraicGeometry.RelativeDimension.comp_of_flat j sX (relativeDimension_of_isOpenImmersion j) hd
   rw [zero_add] at h
   subst hj
   exact h
@@ -75,7 +75,7 @@ restriction of `[x]`.
 By Stacks 0B76 (1) the Gysin map commutes with the pushforward along `x`, and by Stacks 0FF7 at the
 test scheme `j ∘ x : Spec k ⟶ X` it carries `[Spec k]_0` to `[Z]_0` for `Z = V ×_X Spec k`, which
 is `Spec k` mapping to `V` by `x`. -/
-theorem dimPartPieceGysin_openImmersion_point {d : ℕ} (hd : RelativeDimension sX d)
+theorem dimPartPieceGysin_openImmersion_point {d : ℕ} (hd : AlgebraicGeometry.RelativeDimension sX d)
     (x : (fieldChowSituation k).S ⟶ V) (hx : x ≫ sV = 𝟙 _) :
     haveI := isSeparated_of_openImmersion sX sV j hj
     haveI : IsProper x := isProper_of_comp_eq_id hx
@@ -157,13 +157,13 @@ theorem dimPartPieceGysin_openImmersion_point {d : ℕ} (hd : RelativeDimension 
     rw [pullback.lift_fst_assoc, hx]
   have : IsIso (pullback.fst j (δU ≫ (dimPart sX d).ι) ≫ sV) := ⟨_, hψφ, hφψ⟩
   -- Stacks 0FF7 at the test scheme `j ∘ x : Spec k ⟶ X`: `j^![Spec k]_0 = [Z]_0`
-  have hrelT : RelativeDimension ((δU ≫ (dimPart sX d).ι) ≫ sX) 0 := by
+  have hrelT : AlgebraicGeometry.RelativeDimension ((δU ≫ (dimPart sX d).ι) ≫ sX) 0 := by
     have key : ∀ (s : (fieldChowSituation k).S ⟶ (fieldChowSituation k).S)
-        [LocallyOfFiniteType s], s = 𝟙 _ → RelativeDimension s 0 := by
+        [LocallyOfFiniteType s], s = 𝟙 _ → AlgebraicGeometry.RelativeDimension s 0 := by
       rintro s _ rfl
       exact relativeDimension_of_isOpenImmersion (𝟙 _)
     exact key _ (by rw [hδU, hx'])
-  have hdim : ∀ ξ : (pullback j (δU ≫ (dimPart sX d).ι) : Scheme.{u}),
+  have hdim : ∀ ξ : (Limits.pullback j (δU ≫ (dimPart sX d).ι) : Scheme.{u}),
       relativeDimension (fieldChowSituation k).dimensionFunction
           (pullback.fst j (δU ≫ (dimPart sX d).ι) ≫ sV) ξ ≤
         ((d : ℤ) - d) - ((d : ℤ) - (d : ℤ)) := by
@@ -177,7 +177,7 @@ theorem dimPartPieceGysin_openImmersion_point {d : ℕ} (hd : RelativeDimension 
         (relativeDimension_of_isOpenImmersion (𝟙 _))) _).trans (by simp)
   rw [cap_completedBivariantSequenceOfInvertible_lciGysinMap_fundamentalChowClass
     (fieldChowSituation k) sV sX hj
-    (isLocalCompleteIntersectionMorphism_of_smooth_of_smooth j sX sV hj)
+    (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_smooth_of_smooth j sX sV hj)
     (GysinMapExists.of_smooth_source j sX sV hj) (δU ≫ (dimPart sX d).ι)
     (n := d) (m := (d : ℤ)) (m' := (d : ℤ) - (d : ℤ))
     (fun W ↦ Stacks.WeilCohomology.deltaDimension_irreducibleComponent_of_relativeDimension k sV
@@ -190,7 +190,7 @@ theorem dimPartPieceGysin_openImmersion_point {d : ℕ} (hd : RelativeDimension 
   -- the piece `V_{d,d}` is all of `V`, and all of `V ×_X X_d`
   have : IsIso (dimPartPieceToPreimage sV sX j d d) := by
     apply isIso_of_isOpenImmersion_of_opensRange_eq_top
-    rw [Scheme.Opens.opensRange_ι_morphismRestrict, dimPart_eq_top_of_relativeDimension sV hV]
+    rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι_morphismRestrict, dimPart_eq_top_of_relativeDimension sV hV]
     simp
   have : IsIso (dimPartPieceToPullback sV sX j d d) := by
     dsimp only [dimPartPieceToPullback]
@@ -268,7 +268,7 @@ theorem dimPartPieceGysin_openImmersion_point {d : ℕ} (hd : RelativeDimension 
 /-- **`j^![x] = 0` on the piece `V_{d,d}`**, for an open immersion `j : V ⟶ X` and a rational
 point `x` of `X` outside the image of `j`: by Stacks 0B76 (1) the Gysin map of `j` on `V_{d,d}`
 carries the part of `[x]` on `X_d` to a pushforward from `V ×_X Spec k`, which is empty. -/
-theorem dimPartPieceGysin_openImmersion_point_eq_zero {d : ℕ} (hd : RelativeDimension sX d)
+theorem dimPartPieceGysin_openImmersion_point_eq_zero {d : ℕ} (hd : AlgebraicGeometry.RelativeDimension sX d)
     (x : (fieldChowSituation k).S ⟶ X) (hx : x ≫ sX = 𝟙 _)
     (hxV : ∀ z, x.base z ∉ Set.range j.base) :
     haveI : IsProper x := isProper_of_comp_eq_id hx
@@ -317,14 +317,14 @@ theorem dimPartPieceGysin_openImmersion_point_eq_zero {d : ℕ} (hd : RelativeDi
     (isPullback_bivariantBaseChangeMap j (dimPart sX d).ι δU)
     (by simp [bivariantBaseChangeMap]) _ _]
   -- the scheme-theoretic intersection `Z = V ×_X Spec k` is empty
-  have : IsEmpty (pullback j (δU ≫ (dimPart sX d).ι) : Scheme.{u}) := by
+  have : IsEmpty (Limits.pullback j (δU ≫ (dimPart sX d).ι) : Scheme.{u}) := by
     refine ⟨fun ξ ↦ hxV ((pullback.snd j (δU ≫ (dimPart sX d).ι)).base ξ)
       ⟨(pullback.fst j (δU ≫ (dimPart sX d).ι)).base ξ, ?_⟩⟩
     have hc : pullback.fst j (δU ≫ (dimPart sX d).ι) ≫ j =
         pullback.snd j (δU ≫ (dimPart sX d).ι) ≫ x :=
       pullback.condition.trans
         (congrArg (fun t ↦ pullback.snd j (δU ≫ (dimPart sX d).ι) ≫ t) hδU)
-    exact congrArg (fun f : pullback j (δU ≫ (dimPart sX d).ι) ⟶ X ↦ f.base ξ) hc
+    exact congrArg (fun f : Limits.pullback j (δU ≫ (dimPart sX d).ι) ⟶ X ↦ f.base ξ) hc
   have hsub := subsingleton_chowGroup_of_isEmpty (fieldChowSituation k)
     (pullback.fst j (δU ≫ (dimPart sX d).ι) ≫ sV)
   generalize (smoothGysinClass (fieldChowSituation k) sV sX hj _).cap
@@ -342,7 +342,7 @@ Let `X` be smooth and separated over a field `k`, of constant dimension `d`, let
 open immersion and `x : Spec k ⟶ V` a `k`-rational point of `V`. Then the Gysin map of Stacks 0FF3
 carries `[j ∘ x] ∈ CH^d(X)` to `[x] ∈ CH^d(V)`: the square with corners `Spec k`, `V`, `Spec k`,
 `X` is cartesian of the expected dimension `0` (Stacks 0FF7). -/
-theorem codimensionGysin_openImmersion_point {d : ℕ} (hd : RelativeDimension sX d)
+theorem codimensionGysin_openImmersion_point {d : ℕ} (hd : AlgebraicGeometry.RelativeDimension sX d)
     (x : (fieldChowSituation k).S ⟶ V) (hx : x ≫ sV = 𝟙 _) :
     haveI := isSeparated_of_openImmersion sX sV j hj
     haveI : IsProper x := isProper_of_comp_eq_id hx
@@ -378,7 +378,7 @@ image is zero.** Let `X` be smooth and separated over a field `k`, of constant d
 `j : V ⟶ X` be an open immersion and `x : Spec k ⟶ X` a `k`-rational point of `X` not in the image
 of `j`. Then the Gysin map of Stacks 0FF3 carries `[x] ∈ CH^d(X)` to `0`: the fibre product
 `V ×_X Spec k` is empty. -/
-theorem codimensionGysin_openImmersion_point_eq_zero {d : ℕ} (hd : RelativeDimension sX d)
+theorem codimensionGysin_openImmersion_point_eq_zero {d : ℕ} (hd : AlgebraicGeometry.RelativeDimension sX d)
     (x : (fieldChowSituation k).S ⟶ X) (hx : x ≫ sX = 𝟙 _)
     (hxV : ∀ z, x.base z ∉ Set.range j.base) :
     haveI : IsProper x := isProper_of_comp_eq_id hx
@@ -421,7 +421,7 @@ For `X` smooth projective over `k` of constant dimension `d`, `U ⊆ X` open and
 `k`-rational point of `U`, the Gysin map of Stacks 0FF3 along `U ⟶ X` carries `[x] ∈ CH^d(X)` to
 `[x] ∈ CH^d(U)`. -/
 theorem codimensionGysin_clopen_pointChowClass_of_mem
-    (X : (SmoothProjectiveScheme k).FullSubcategory) {d : ℕ} (hd : RelativeDimension X.obj.hom d)
+    (X : (SmoothProjectiveScheme k).FullSubcategory) {d : ℕ} (hd : AlgebraicGeometry.RelativeDimension X.obj.hom d)
     (U : ((toScheme k).obj X).Opens) (hU : IsClopen (U : Set ((toScheme k).obj X)))
     (x : Spec (.of k) ⟶ (toScheme k).obj (clopen X U hU))
     (hx : x ≫ (clopen X U hU).obj.hom = 𝟙 _) :
@@ -431,7 +431,7 @@ theorem codimensionGysin_clopen_pointChowClass_of_mem
         (pointChowClass (x ≫ (toScheme k).map (clopenInclusion X U hU))
           (by rw [Category.assoc, w]; exact hx) d) =
       pointChowClass x hx d := by
-  have : IsSeparated X.obj.hom := (isProjective X).isSeparated
+  have : IsSeparated X.obj.hom := (WeilCohomology.SmoothProjectiveScheme.isProjective X).isSeparated
   exact codimensionGysin_openImmersion_point X.obj.hom (clopen X U hU).obj.hom U.ι
     (hjo := isOpenImmersion_clopen_ι X U) (w (clopenInclusion X U hU)) hd x hx
 
@@ -440,14 +440,14 @@ it is zero.** For `X` smooth projective over `k` of constant dimension `d`, `U �
 and `x` a `k`-rational point of `X` not in `U`, the Gysin map of Stacks 0FF3 along `U ⟶ X` carries
 `[x] ∈ CH^d(X)` to `0`. -/
 theorem codimensionGysin_clopen_pointChowClass_of_not_mem
-    (X : (SmoothProjectiveScheme k).FullSubcategory) {d : ℕ} (hd : RelativeDimension X.obj.hom d)
+    (X : (SmoothProjectiveScheme k).FullSubcategory) {d : ℕ} (hd : AlgebraicGeometry.RelativeDimension X.obj.hom d)
     (U : ((toScheme k).obj X).Opens) (hU : IsClopen (U : Set ((toScheme k).obj X)))
     (x : Spec (.of k) ⟶ (toScheme k).obj X) (hx : x ≫ X.obj.hom = 𝟙 _)
     (hxU : ∀ z, x.base z ∉ U) :
     haveI := locallyOfFiniteType_map (clopenInclusion X U hU)
     Stacks.Chow.codimensionGysin (clopen X U hU).obj.hom X.obj.hom
         (w (clopenInclusion X U hU)) (d : ℤ) (pointChowClass x hx d) = 0 := by
-  have : IsSeparated X.obj.hom := (isProjective X).isSeparated
+  have : IsSeparated X.obj.hom := (WeilCohomology.SmoothProjectiveScheme.isProjective X).isSeparated
   refine codimensionGysin_openImmersion_point_eq_zero X.obj.hom (clopen X U hU).obj.hom U.ι
     (hjo := isOpenImmersion_clopen_ι X U) (w (clopenInclusion X U hU)) hd x hx
     fun z hz ↦ hxU z ?_

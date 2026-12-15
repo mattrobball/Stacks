@@ -93,15 +93,17 @@ which the four loci can be evaluated on the actual inverse image of modules.
 * [Stacks Project, Tag 04CJ](https://stacks.math.columbia.edu/tag/04CJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Transfer of the four conditions along an isomorphism of arrows -/
 
@@ -479,9 +481,9 @@ structure AffineAdjointData where
   /-- The module on the affine source whose direct image is the target module. -/
   H : Modules.{u, u} B S hS Z.obj Z.property
   /-- The source module is quasi-coherent. -/
-  quasicoherent_F : F.IsQuasicoherentOnSite
+  quasicoherent_F : (SheafOfModules.IsQuasicoherentOnSite F)
   /-- The presenting module is quasi-coherent. -/
-  quasicoherent_H : H.IsQuasicoherentOnSite
+  quasicoherent_H : (SheafOfModules.IsQuasicoherentOnSite H)
   /-- The map `v : i^*F ⟶ H` of the lemma. -/
   v : (modulePullback B S hS i).obj F ⟶ H
 
@@ -492,7 +494,7 @@ variable {B S hS} (A : AffineAdjointData.{u} B S hS)
 /-- The situation of Stacks 083F carried by the adjoint map `v : i^*F ⟶ H`, over the same
 target algebraic space through `i ≫ f`. -/
 def adjointSituation
-    (hqc : ((modulePullback B S hS A.i).obj A.F).IsQuasicoherentOnSite) :
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS A.i).obj A.F))) :
     ModuleMapSituation.{u, u} B S hS where
   X := A.Z
   Y := A.Y
@@ -506,7 +508,7 @@ def adjointSituation
 /-- The situation of Stacks 083F carried by the original map `u : F ⟶ i_*H`, which is the
 adjoint of `v`. -/
 def sourceSituation
-    (hqc : ((modulePushforward B S hS A.i).obj A.H).IsQuasicoherentOnSite) :
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS A.i).obj A.H))) :
     ModuleMapSituation.{u, u} B S hS where
   X := A.X
   Y := A.Y
@@ -518,12 +520,12 @@ def sourceSituation
   u := (modulePullbackAdjunction B S hS A.i).homEquiv A.F A.H A.v
 
 @[simp]
-theorem adjointSituation_Y (hqc : ((modulePullback B S hS A.i).obj A.F).IsQuasicoherentOnSite) :
+theorem adjointSituation_Y (hqc : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS A.i).obj A.F))) :
     (A.adjointSituation hqc).Y = A.Y := rfl
 
 @[simp]
 theorem sourceSituation_Y
-    (hqc : ((modulePushforward B S hS A.i).obj A.H).IsQuasicoherentOnSite) :
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS A.i).obj A.H))) :
     (A.sourceSituation hqc).Y = A.Y := rfl
 
 /-- **The input that the proof of Stacks 0CW7 imports**, at one test scheme `T`: the source's
@@ -532,8 +534,8 @@ morphism `i_T` of base-change spaces, an identification `a` of `i_T^*(F_T)` with
 commutation of pullbacks — and an identification `b` of `(i_*H)_T` with `i_{T,*}(H_T)` — the
 affine base-change clause of Stacks 07U8 — under which `u_T` is the adjoint of `v_T`. -/
 def IsAdjointAfterBaseChange
-    (hqcF : ((modulePullback B S hS A.i).obj A.F).IsQuasicoherentOnSite)
-    (hqcH : ((modulePushforward B S hS A.i).obj A.H).IsQuasicoherentOnSite)
+    (hqcF : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS A.i).obj A.F)))
+    (hqcH : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS A.i).obj A.H)))
     (T : (A.sourceSituation hqcH).SchemesOver)
     (iT : (A.adjointSituation hqcF).baseChangeSpace T ⟶
       (A.sourceSituation hqcH).baseChangeSpace T) : Prop :=
@@ -552,15 +554,15 @@ def IsAdjointAfterBaseChange
 /-- **The input that the proof of Stacks 0CW7 imports**, at one test scheme: some morphism of
 base-change spaces exhibits `u_T` as the adjoint of `v_T`. -/
 def AdjointAfterBaseChange
-    (hqcF : ((modulePullback B S hS A.i).obj A.F).IsQuasicoherentOnSite)
-    (hqcH : ((modulePushforward B S hS A.i).obj A.H).IsQuasicoherentOnSite)
+    (hqcF : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS A.i).obj A.F)))
+    (hqcH : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS A.i).obj A.H)))
     (T : (A.sourceSituation hqcH).SchemesOver) : Prop :=
   ∃ iT : (A.adjointSituation hqcF).baseChangeSpace T ⟶
       (A.sourceSituation hqcH).baseChangeSpace T,
     A.IsAdjointAfterBaseChange hqcF hqcH T iT
 
-variable (hqcF : ((modulePullback B S hS A.i).obj A.F).IsQuasicoherentOnSite)
-  (hqcH : ((modulePushforward B S hS A.i).obj A.H).IsQuasicoherentOnSite)
+variable (hqcF : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS A.i).obj A.F)))
+  (hqcH : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS A.i).obj A.H)))
 
 /-- The pointwise step of Stacks 0CW7, part (1), from the input
 `AlgebraicGeometry.Space.AffineAdjointData.AdjointAfterBaseChange` taken as a hypothesis: the
@@ -619,8 +621,8 @@ and `i_{T,*}` preserves surjections (the exactness assertion of Stacks 04CJ, par
 base change of a closed immersion all three are proved, as
 `AlgebraicGeometry.Space.AffineAdjointData.closedImmersionSurjectivityInput`. -/
 def ClosedImmersionSurjectivityInput
-    (hqcF : ((modulePullback B S hS A.i).obj A.F).IsQuasicoherentOnSite)
-    (hqcH : ((modulePushforward B S hS A.i).obj A.H).IsQuasicoherentOnSite)
+    (hqcF : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS A.i).obj A.F)))
+    (hqcH : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS A.i).obj A.H)))
     (T : (A.sourceSituation hqcH).SchemesOver)
     (iT : (A.adjointSituation hqcF).baseChangeSpace T ⟶
       (A.sourceSituation hqcH).baseChangeSpace T) : Prop :=
@@ -691,3 +693,4 @@ end AffineAdjointData
 end AlgebraicGeometry.Space
 
 end
+end Stacks

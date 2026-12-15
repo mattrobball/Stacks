@@ -38,13 +38,15 @@ chart `Z_V`.  This file proves the two chart-level halves of Stacks 09RY:
 * [Stacks Project, Tag 09RQ](https://stacks.math.columbia.edu/tag/09RQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The monomials of a given degree in `c` variables, for the two spellings `Fin c` and
 `ULift (Fin c)` of the variables. -/
@@ -58,11 +60,11 @@ noncomputable def monomialsULiftEquiv (c n : ℕ) :
       change d.degree = n ↔ (Finsupp.domCongr Equiv.ulift d).degree = n
       rw [Finsupp.domCongr_apply, Finsupp.equivMapDomain_eq_mapDomain, Finsupp.degree_mapDomain]
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Z : AlgebraicSpaces B S hS}
 
 variable (k : Z ⟶ X) (hk : IsClosedImmersion B S hS k.hom) (V : SmallEtale B S hS X.obj)
-  (hV : IsAffine (chartScheme V))
+  (hV : AlgebraicGeometry.IsAffine (chartScheme V))
 
 include hk in
 /-- The inverse image along a closed immersion `k` of the `n`-th power of its kernel ideal sheaf
@@ -78,7 +80,7 @@ theorem isCartesianOnAffineCharts_modulePullback_kernelPowModule (n : ℕ) :
 include hV in
 /-- The base-changed chart of an affine chart is affine. -/
 theorem isAffine_chartScheme_baseChangeChartDiagram :
-    IsAffine (chartScheme (baseChangeChartDiagram B S hS k hk.1 V).U) :=
+    AlgebraicGeometry.IsAffine (chartScheme (baseChangeChartDiagram B S hS k hk.1 V).U) :=
   (isAffine_and_surjective_baseChangeChartDiagram B S hS k hk V hV).1
 
 /-- If the conormal module is free on an affine slice, the sections of each symmetric power over
@@ -86,7 +88,7 @@ it are a free module. -/
 private theorem nonempty_basis_piece_of_iso_free {Cm : Modules.{u, u} B S hS Z.obj Z.property}
     (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS Z))
     (ι : Cm ⟶ A.piece 1) (hA : SheafOfModules.GradedAlgebra.IsSymmetricAlgebra A ι)
-    (T : SmallEtale B S hS Z.obj) (hT : IsAffine (chartScheme T)) {γ : Type u}
+    (T : SmallEtale B S hS Z.obj) (hT : AlgebraicGeometry.IsAffine (chartScheme T)) {γ : Type u}
     (e : Cm.over T ≅
         SheafOfModules.free (R := SmallEtale.sliceRingSheaf B S hS Z.obj Z.property T) γ)
     (n : ℕ) :
@@ -211,3 +213,4 @@ end Converse
 end AlgebraicGeometry.Space
 
 end
+end Stacks

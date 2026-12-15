@@ -78,9 +78,11 @@ relating the two degree functions.
 * [Stacks Project, Tag 0DVZ](https://stacks.math.columbia.edu/tag/0DVZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 variable {R S ι : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
@@ -88,10 +90,10 @@ variable {R S ι : Type*} [CommRing R] [CommRing S] [Algebra R S]
 not involve that variable, so its partial derivative there vanishes. -/
 theorem IsWeightedHomogeneous.pderiv_eq_zero_of_lt {d : ι → ℕ} {n : ℕ} {i : ι}
     {φ : MvPolynomial ι R} (hφ : φ.IsWeightedHomogeneous d n) (hlt : n < d i) :
-    pderiv i φ = 0 := by
+    _root_.MvPolynomial.pderiv i φ = 0 := by
   classical
   ext a
-  rw [coeff_pderiv, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+  rw [_root_.MvPolynomial.coeff_pderiv, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
   have hz : φ.coeff (a + Finsupp.single i 1) = 0 := by
     by_contra hc
     have hw := hφ hc
@@ -104,12 +106,12 @@ theorem IsWeightedHomogeneous.pderiv_eq_zero_of_lt {d : ι → ℕ} {n : ℕ} {i
 degrees are the weights lands in the degree-`n` piece. -/
 theorem aeval_mem_of_isWeightedHomogeneous (𝒜 : ℕ → Submodule R S) [SetLike.GradedMonoid 𝒜]
     (x : ι → S) (d : ι → ℕ) (hx : ∀ i, x i ∈ 𝒜 (d i)) {φ : MvPolynomial ι R} {n : ℕ}
-    (hφ : φ.IsWeightedHomogeneous d n) : aeval x φ ∈ 𝒜 n := by
+    (hφ : φ.IsWeightedHomogeneous d n) : _root_.MvPolynomial.aeval x φ ∈ 𝒜 n := by
   induction hφ using MvPolynomial.IsWeightedHomogeneous.induction_on with
   | zero => simp
   | add p q hp hq ihp ihq => simpa using add_mem ihp ihq
   | monomial a r hr =>
-      rw [aeval_monomial, ← hr, Finsupp.weight_apply, Finsupp.sum]
+      rw [_root_.MvPolynomial.aeval_monomial, ← hr, Finsupp.weight_apply, Finsupp.sum]
       have hprod : (a.prod fun i j ↦ x i ^ j) ∈ 𝒜 (∑ i ∈ a.support, a i • d i) :=
         SetLike.prod_mem_graded 𝒜 (fun i ↦ a i • d i) (fun i ↦ x i ^ a i)
           (fun i _ ↦ by simpa [smul_eq_mul] using SetLike.pow_mem_graded (a i) (hx i))
@@ -136,38 +138,38 @@ theorem eq_zero_of_sum_mem_graded_eq_zero (𝒜 : ℕ → Submodule R S) [Graded
 /-- A polynomial is the sum of its weighted homogeneous components of the degrees occurring in
 its support. -/
 theorem sum_weightedHomogeneousComponent_support (d : ι → ℕ) (φ : MvPolynomial ι R) :
-    ∑ n ∈ Finset.image (Finsupp.weight d) φ.support, weightedHomogeneousComponent d n φ = φ := by
+    ∑ n ∈ Finset.image (Finsupp.weight d) φ.support, _root_.MvPolynomial.weightedHomogeneousComponent d n φ = φ := by
   classical
-  refine Eq.trans ?_ (sum_weightedHomogeneousComponent d φ)
+  refine Eq.trans ?_ (_root_.MvPolynomial.sum_weightedHomogeneousComponent d φ)
   refine (finsum_eq_finsetSum_of_support_subset
-    (fun n ↦ weightedHomogeneousComponent d n φ) ?_).symm
+    (fun n ↦ _root_.MvPolynomial.weightedHomogeneousComponent d n φ) ?_).symm
   intro n hn
   simp only [Function.mem_support, ne_eq] at hn
   by_contra hnn
-  exact hn (weightedHomogeneousComponent_eq_zero_of_notMem d φ n (by simpa using hnn))
+  exact hn (_root_.MvPolynomial.weightedHomogeneousComponent_eq_zero_of_notMem d φ n (by simpa using hnn))
 
 /-- The kernel of a graded evaluation map is a homogeneous ideal: every weighted homogeneous
 component of a relation is a relation. -/
 theorem aeval_weightedHomogeneousComponent_eq_zero (𝒜 : ℕ → Submodule R S) [GradedAlgebra 𝒜]
     (x : ι → S) (d : ι → ℕ) (hx : ∀ i, x i ∈ 𝒜 (d i)) {φ : MvPolynomial ι R}
-    (hφ : aeval x φ = 0) (n : ℕ) : aeval x (weightedHomogeneousComponent d n φ) = 0 := by
+    (hφ : _root_.MvPolynomial.aeval x φ = 0) (n : ℕ) : _root_.MvPolynomial.aeval x (_root_.MvPolynomial.weightedHomogeneousComponent d n φ) = 0 := by
   classical
   by_cases hn : n ∈ Finset.image (Finsupp.weight d) φ.support
   · have h0 : ∑ m ∈ Finset.image (Finsupp.weight d) φ.support,
-        aeval x (weightedHomogeneousComponent d m φ) = 0 := by
+        _root_.MvPolynomial.aeval x (_root_.MvPolynomial.weightedHomogeneousComponent d m φ) = 0 := by
       rw [← map_sum, sum_weightedHomogeneousComponent_support d φ, hφ]
     exact eq_zero_of_sum_mem_graded_eq_zero 𝒜 _
-      (fun m ↦ aeval x (weightedHomogeneousComponent d m φ))
+      (fun m ↦ _root_.MvPolynomial.aeval x (_root_.MvPolynomial.weightedHomogeneousComponent d m φ))
       (fun m ↦ aeval_mem_of_isWeightedHomogeneous 𝒜 x d hx
-        (weightedHomogeneousComponent_isWeightedHomogeneous m φ)) h0 n hn
-  · rw [weightedHomogeneousComponent_eq_zero_of_notMem d φ n hn, map_zero]
+        (_root_.MvPolynomial.weightedHomogeneousComponent_isWeightedHomogeneous m φ)) h0 n hn
+  · rw [_root_.MvPolynomial.weightedHomogeneousComponent_eq_zero_of_notMem d φ n hn, map_zero]
 
 /-- **First-order Taylor expansion.** Perturbing the point of evaluation by a family of
 elements whose pairwise products vanish changes the value of a polynomial by the corresponding
 linear combination of its partial derivatives. -/
 theorem aeval_add_of_mul_eq_zero [Fintype ι] (x z : ι → S) (hz : ∀ i j, z i * z j = 0)
     (φ : MvPolynomial ι R) :
-    aeval (x + z) φ = aeval x φ + ∑ i, z i * aeval x (pderiv i φ) := by
+    _root_.MvPolynomial.aeval (x + z) φ = _root_.MvPolynomial.aeval x φ + ∑ i, z i * _root_.MvPolynomial.aeval x (_root_.MvPolynomial.pderiv i φ) := by
   classical
   induction φ using MvPolynomial.induction_on with
   | C r => simp
@@ -177,28 +179,28 @@ theorem aeval_add_of_mul_eq_zero [Fintype ι] (x z : ι → S) (hz : ∀ i j, z 
       rw [Finset.sum_add_distrib]
       ring
   | mul_X p i hp =>
-      have hpd : ∀ j, pderiv j (p * X i)
-          = (if j = i then p else 0) + pderiv j p * X i := by
+      have hpd : ∀ j, _root_.MvPolynomial.pderiv j (p * _root_.MvPolynomial.X i)
+          = (if j = i then p else 0) + _root_.MvPolynomial.pderiv j p * _root_.MvPolynomial.X i := by
         intro j
-        rw [Derivation.leibniz, pderiv_X]
+        rw [Derivation.leibniz, _root_.MvPolynomial.pderiv_X]
         by_cases h : j = i <;> simp [h, mul_comm]
-      have hsz : (∑ j, z j * aeval x (pderiv j p)) * z i = 0 := by
+      have hsz : (∑ j, z j * _root_.MvPolynomial.aeval x (_root_.MvPolynomial.pderiv j p)) * z i = 0 := by
         rw [Finset.sum_mul]
         refine Finset.sum_eq_zero fun j _ ↦ ?_
         rw [mul_right_comm, hz j i, zero_mul]
-      have hR : ∑ j, z j * aeval x (pderiv j (p * X i))
-          = (∑ j, z j * aeval x (pderiv j p) * x i) + z i * aeval x p := by
-        have hterm : ∀ j : ι, z j * aeval x (pderiv j (p * X i))
-            = z j * aeval x (pderiv j p) * x i + (if j = i then z i * aeval x p else 0) := by
+      have hR : ∑ j, z j * _root_.MvPolynomial.aeval x (_root_.MvPolynomial.pderiv j (p * _root_.MvPolynomial.X i))
+          = (∑ j, z j * _root_.MvPolynomial.aeval x (_root_.MvPolynomial.pderiv j p) * x i) + z i * _root_.MvPolynomial.aeval x p := by
+        have hterm : ∀ j : ι, z j * _root_.MvPolynomial.aeval x (_root_.MvPolynomial.pderiv j (p * _root_.MvPolynomial.X i))
+            = z j * _root_.MvPolynomial.aeval x (_root_.MvPolynomial.pderiv j p) * x i + (if j = i then z i * _root_.MvPolynomial.aeval x p else 0) := by
           intro j
           rw [hpd j]
           by_cases h : j = i
           · subst h; simp; ring
           · simp [h]; ring
         rw [Finset.sum_congr rfl fun j _ ↦ hterm j, Finset.sum_add_distrib,
-          Finset.sum_ite_eq' Finset.univ i fun _ ↦ z i * aeval x p]
+          Finset.sum_ite_eq' Finset.univ i fun _ ↦ z i * _root_.MvPolynomial.aeval x p]
         simp
-      rw [map_mul, map_mul, aeval_X, aeval_X, hp, hR, ← Finset.sum_mul]
+      rw [map_mul, map_mul, _root_.MvPolynomial.aeval_X, _root_.MvPolynomial.aeval_X, hp, hR, ← Finset.sum_mul]
       simp only [Pi.add_apply]
       linear_combination hsz
 
@@ -210,9 +212,9 @@ theorem exists_fin_isWeightedHomogeneous_span_ker [Finite ι] [IsNoetherianRing 
     ∃ (m : ℕ) (F : Fin m → MvPolynomial ι R) (e : Fin m → ℕ),
       (∀ j, (F j).IsWeightedHomogeneous d (e j)) ∧
         Ideal.span (Set.range F) =
-          RingHom.ker (aeval x : MvPolynomial ι R →ₐ[R] S) := by
+          RingHom.ker (_root_.MvPolynomial.aeval x : MvPolynomial ι R →ₐ[R] S) := by
   classical
-  set K : Ideal (MvPolynomial ι R) := RingHom.ker (aeval x : MvPolynomial ι R →ₐ[R] S) with hK
+  set K : Ideal (MvPolynomial ι R) := RingHom.ker (_root_.MvPolynomial.aeval x : MvPolynomial ι R →ₐ[R] S) with hK
   obtain ⟨s, hs⟩ := (isNoetherian_def.mp (inferInstance : IsNoetherian _ _) K)
   -- the finite index set of all weighted homogeneous components of all chosen generators
   set T : {p : MvPolynomial ι R // p ∈ s} → Finset ℕ :=
@@ -223,10 +225,10 @@ theorem exists_fin_isWeightedHomogeneous_span_ker [Finite ι] [IsNoetherianRing 
     rw [← hs]
     exact Submodule.subset_span p.property
   set F₀ : ι₀ → MvPolynomial ι R :=
-    fun z ↦ weightedHomogeneousComponent d z.2.val z.1.val with hF₀
+    fun z ↦ _root_.MvPolynomial.weightedHomogeneousComponent d z.2.val z.1.val with hF₀
   set e₀ : ι₀ → ℕ := fun z ↦ z.2.val with he₀
   have hhom : ∀ z, (F₀ z).IsWeightedHomogeneous d (e₀ z) := fun z ↦
-    weightedHomogeneousComponent_isWeightedHomogeneous _ _
+    _root_.MvPolynomial.weightedHomogeneousComponent_isWeightedHomogeneous _ _
   have hspan : Ideal.span (Set.range F₀) = K := by
     refine le_antisymm (Ideal.span_le.2 ?_) ?_
     · rintro _ ⟨z, rfl⟩
@@ -243,8 +245,9 @@ theorem exists_fin_isWeightedHomogeneous_span_ker [Finite ι] [IsNoetherianRing 
 end MvPolynomial
 
 namespace Algebra
+open scoped _root_.Algebra
 
-open MvPolynomial
+open MvPolynomial _root_.MvPolynomial
 
 universe u v w t
 
@@ -308,7 +311,7 @@ theorem mul_pderivVal_mem (j : σ) (i : ι) {p : S} (hp : p ∈ 𝒜 (P.varDegre
     have := SetLike.mul_mem_graded hp
       (aeval_mem_of_isWeightedHomogeneous 𝒜 P.val P.varDegree P.val_mem hd)
     rwa [Nat.add_sub_cancel' hle] at this
-  · rw [pderivVal, (P.relation_isWeightedHomogeneous j).pderiv_eq_zero_of_lt hlt, map_zero,
+  · rw [pderivVal, (IsWeightedHomogeneous.pderiv_eq_zero_of_lt (P.relation_isWeightedHomogeneous j) hlt), map_zero,
       mul_zero]
     exact zero_mem _
 
@@ -399,3 +402,4 @@ end WeightedHomogeneousPresentation
 end Algebra
 
 end
+end Stacks

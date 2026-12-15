@@ -37,13 +37,15 @@ and of primitive `N_m`-th roots of unity `ζ_m` in `Ω`, satisfying
 * `AlgebraicGeometry.TameMultiplicativeGroup.towerRoot_succ_pow`: `t_{m+1}^{N_{m+1}/N_m} = t_m`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Polynomial
+open _root_.CategoryTheory _root_.Polynomial
 
 universe u
 
 namespace AlgebraicGeometry.TameMultiplicativeGroup
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k]
 
@@ -51,12 +53,12 @@ variable (k : Type u) [Field k]
 abbrev Omega : Type u := (genericGeometricPoint k).residueField
 
 /-- **The base map** `k[x]_x → Ω` of the geometric generic point. -/
-def baseHom : Ring k →+* Omega k := (Spec.preimage (genericGeometricPoint k).hom).hom
+def baseHom : Ring k →+* Omega k := (AlgebraicGeometry.Spec.preimage (genericGeometricPoint k).hom).hom
 
 /-- The morphism `Spec Ω → 𝐆_{m,k}` induced by `baseHom k` is the geometric generic point. -/
 theorem specMap_baseHom :
-    Spec.map (CommRingCat.ofHom (baseHom k)) = (genericGeometricPoint k).hom := by
-  rw [baseHom, CommRingCat.ofHom_hom, Spec.map_preimage]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (baseHom k)) = (genericGeometricPoint k).hom := by
+  rw [baseHom, CommRingCat.ofHom_hom, AlgebraicGeometry.Spec.map_preimage]
 
 /-- The base map is injective: the geometric generic point lies over the generic point. -/
 theorem baseHom_injective : Function.Injective (baseHom k) := by
@@ -64,8 +66,8 @@ theorem baseHom_injective : Function.Injective (baseHom k) := by
   intro z hz
   have hlies := GeometricPoint.ofPoint_liesOver (Gm k) (genericPoint (Gm k))
   change (genericGeometricPoint k).hom default = genericPoint (Gm k) at hlies
-  rw [← specMap_baseHom k, genericPoint_eq_bot_of_affine (CommRingCat.of (Ring k))] at hlies
-  have hmem : z ∈ ((Spec.map (CommRingCat.ofHom (baseHom k))).base default).asIdeal :=
+  rw [← specMap_baseHom k, AlgebraicGeometry.genericPoint_eq_bot_of_affine (CommRingCat.of (Ring k))] at hlies
+  have hmem : z ∈ ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (baseHom k))).base default).asIdeal :=
     (Ideal.mem_comap (f := baseHom k)).mpr (hz ▸ Ideal.zero_mem _)
   rwa [hlies] at hmem
 
@@ -298,3 +300,4 @@ end Finite
 end AlgebraicGeometry.TameMultiplicativeGroup
 
 end
+end Stacks

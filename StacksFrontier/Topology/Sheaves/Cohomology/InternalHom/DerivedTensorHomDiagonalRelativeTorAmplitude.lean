@@ -49,8 +49,8 @@ is an isomorphism.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -541,7 +541,7 @@ theorem exists_mem_isIso_homologyMap_restrictDerived_derivedTensorHomDiagonal
       (ComplexShape.up ℤ)).obj
       (((RingedSpaceModuleAdjunction.modulePullback gU).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj P₀)
-  have hPs : _root_.IsStrictlyPerfect ((StrictlyPerfect.structureSheafOfRings X').over V) Ps :=
+  have hPs : IsStrictlyPerfect ((StrictlyPerfect.structureSheafOfRings X').over V) Ps :=
     Stacks.SheafOfModules.isStrictlyPerfect_mapHomologicalComplex
       (AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictBackward X' V)
       (AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictBackwardUnitIso X' V)
@@ -647,7 +647,7 @@ theorem exists_mem_isIso_homologyMap_restrictDerived_derivedTensorHomDiagonal
             (op ((derivedPullbackFunctor h).obj Z₀))).obj ((derivedPullbackFunctor h).obj N'))).symm
     have := isGE_derivedPullback_openSubspace_of_le V U' hVU' _ _ (hFa N₂ _ hN₂)
     exact DerivedCategory.TStructure.t.isGE_of_iso e _
-  exact RingedSite.isIso_homologyMap_restrictDerived_derivedTensorHomDiagonal_of_distTriang
+  exact AlgebraicGeometry.RingedSite.isIso_homologyMap_restrictDerived_derivedTensorHomDiagonal_of_distTriang
     (Stacks.SheafOfModules.ringedSite X'.sheaf) V F ((derivedPullbackFunctor h).obj N)
     ((derivedPullbackFunctor h).obj N') ((derivedPullbackFunctor h).map (adjB.counit.app N)) hf
     _ _ _ hT' hPs ePs (a + b - n - 1) (a + b) (a + (b - (a + b - n - 1 - 1))) n hZ hc hd

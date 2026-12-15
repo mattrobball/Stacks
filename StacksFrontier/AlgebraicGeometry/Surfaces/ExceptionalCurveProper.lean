@@ -38,81 +38,83 @@ integral.
 * [Stacks Project, Tag 0CY7](https://stacks.math.columbia.edu/tag/0CY7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite TopologicalSpace
+open _root_.CategoryTheory Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 /-- A morphism to an affine scheme factors through `toSpecΓ`. -/
-private theorem eq_toSpecΓ_comp_spec_map {E : Scheme.{u}} {R : CommRingCat.{u}} (f : E ⟶ Spec R) :
-    f = E.toSpecΓ ≫ Spec.map ((Scheme.ΓSpecIso R).inv ≫ f.appTop) := by
-  rw [Spec.map_comp, ← Category.assoc, ← Scheme.toSpecΓ_naturality, Category.assoc,
-    toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
+private theorem eq_toSpecΓ_comp_spec_map {E : AlgebraicGeometry.Scheme.{u}} {R : CommRingCat.{u}} (f : E ⟶ AlgebraicGeometry.Spec R) :
+    f = E.toSpecΓ ≫ AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ f.appTop) := by
+  rw [AlgebraicGeometry.Spec.map_comp, ← Category.assoc, ← AlgebraicGeometry.Scheme.toSpecΓ_naturality, Category.assoc,
+    AlgebraicGeometry.toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
 
 /-- **A scheme isomorphic to `𝐏¹_k` is universally closed over the spectrum of its functions.**
 The structure morphism `𝐏¹_k ⟶ Spec k` is proper, and it factors through
 `E ⟶ Spec Γ(E, 𝒪_E)` followed by an affine, hence separated, morphism. -/
-theorem universallyClosed_toSpecΓ_of_iso_projectiveLineProj {E : Scheme.{u}} {k : Type u}
-    [Field k] (e : projectiveLineProj k ≅ E) : UniversallyClosed E.toSpecΓ := by
-  have : IsProper (Stacks.AlgebraicGeometry.ProjPolyChart.projToSpecCoeff k 1) :=
+theorem universallyClosed_toSpecΓ_of_iso_projectiveLineProj {E : AlgebraicGeometry.Scheme.{u}} {k : Type u}
+    [Field k] (e : projectiveLineProj k ≅ E) : AlgebraicGeometry.UniversallyClosed E.toSpecΓ := by
+  have : AlgebraicGeometry.IsProper (Stacks.AlgebraicGeometry.ProjPolyChart.projToSpecCoeff k 1) :=
     Stacks.ProjCoherentCohomologyFinite.isProper_projToSpecCoeff k 1
-  let g : E ⟶ Spec (.of k) := e.inv ≫ Stacks.AlgebraicGeometry.ProjPolyChart.projToSpecCoeff k 1
-  have : UniversallyClosed g := inferInstance
-  have : UniversallyClosed
-      (E.toSpecΓ ≫ Spec.map ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop)) := by
+  let g : E ⟶ AlgebraicGeometry.Spec (.of k) := e.inv ≫ Stacks.AlgebraicGeometry.ProjPolyChart.projToSpecCoeff k 1
+  have : AlgebraicGeometry.UniversallyClosed g := inferInstance
+  have : AlgebraicGeometry.UniversallyClosed
+      (E.toSpecΓ ≫ AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop)) := by
     rw [← eq_toSpecΓ_comp_spec_map g]
     infer_instance
-  exact UniversallyClosed.of_comp_of_isSeparated E.toSpecΓ
-    (Spec.map ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop))
+  exact AlgebraicGeometry.UniversallyClosed.of_comp_of_isSeparated E.toSpecΓ
+    (AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop))
 
 /-- **An exceptional curve over a closed point is universally closed over the base.** Let `D` cut
 out a closed subscheme `E ≅ 𝐏¹_k` of `X`, and let `φ : X ⟶ Spec R` restrict to a morphism
 `E ⟶ Spec R` locally of finite type carrying `E` to a closed point. Then `E ⟶ Spec R` is
 universally closed. -/
-theorem universallyClosed_subschemeι_comp_of_iso_projectiveLineProj {X : Scheme.{u}}
+theorem universallyClosed_subschemeι_comp_of_iso_projectiveLineProj {X : AlgebraicGeometry.Scheme.{u}}
     (D : X.IdealSheafData) {k : Type u} [Field k] (e : projectiveLineProj k ≅ D.subscheme)
-    {R : CommRingCat.{u}} (φ : X ⟶ Spec R) [LocallyOfFiniteType (D.subschemeι ≫ φ)]
-    (m : Spec R) (hm : IsClosed ({m} : Set (Spec R))) (hφ : ∀ z, φ (D.subschemeι z) = m) :
-    UniversallyClosed (D.subschemeι ≫ φ) := by
+    {R : CommRingCat.{u}} (φ : X ⟶ AlgebraicGeometry.Spec R) [AlgebraicGeometry.LocallyOfFiniteType (D.subschemeι ≫ φ)]
+    (m : AlgebraicGeometry.Spec R) (hm : IsClosed ({m} : Set (AlgebraicGeometry.Spec R))) (hφ : ∀ z, φ (D.subschemeι z) = m) :
+    AlgebraicGeometry.UniversallyClosed (D.subschemeι ≫ φ) := by
   set E := D.subscheme
   set φ' := D.subschemeι ≫ φ
   have := isIntegral_subscheme_of_iso_projectiveLineProj D k e
   let : Field Γ(E, ⊤) :=
     (Scheme.IdealSheafData.isField_sections_subscheme_of_iso_projectiveLineProj D k e).toField
   have := universallyClosed_toSpecΓ_of_iso_projectiveLineProj e
-  let ψ : R ⟶ Γ(E, ⊤) := (Scheme.ΓSpecIso R).inv ≫ φ'.appTop
-  have hfac : φ' = E.toSpecΓ ≫ Spec.map ψ := eq_toSpecΓ_comp_spec_map φ'
+  let ψ : R ⟶ Γ(E, ⊤) := (AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ φ'.appTop
+  have hfac : φ' = E.toSpecΓ ≫ AlgebraicGeometry.Spec.map ψ := eq_toSpecΓ_comp_spec_map φ'
   suffices hint : ψ.hom.IsIntegral by
-    have : IsIntegralHom (Spec.map ψ) := IsIntegralHom.SpecMap_iff.mpr hint
+    have : AlgebraicGeometry.IsIntegralHom (AlgebraicGeometry.Spec.map ψ) := AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mpr hint
     rw [hfac]
     infer_instance
   -- the kernel of `ψ` is the closed point
   obtain ⟨d₀⟩ : Nonempty E := inferInstance
   have hmax : m.asIdeal.IsMaximal := (PrimeSpectrum.isClosed_singleton_iff_isMaximal m).mp hm
   have hker : RingHom.ker ψ.hom = m.asIdeal := by
-    have hpt : (Spec.map ψ).base (E.toSpecΓ d₀) = m := by
-      rw [← Scheme.Hom.comp_apply, ← hfac]
+    have hpt : (AlgebraicGeometry.Spec.map ψ).base (E.toSpecΓ d₀) = m := by
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← hfac]
       exact hφ d₀
-    rw [← hpt, Spec.map_base]
+    rw [← hpt, AlgebraicGeometry.Spec.map_base]
     change RingHom.ker ψ.hom = Ideal.comap ψ.hom (E.toSpecΓ d₀).asIdeal
     rw [Ideal.eq_bot_of_prime (E.toSpecΓ d₀).asIdeal, RingHom.ker_eq_comap_bot]
   -- an affine open of the curve
-  obtain ⟨A, hA, hd₀A, -⟩ := exists_isAffineOpen_mem_and_subset (X := E) (U := ⊤) (x := d₀) trivial
+  obtain ⟨A, hA, hd₀A, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := E) (U := ⊤) (x := d₀) trivial
   have : Nonempty A := ⟨⟨d₀, hd₀A⟩⟩
   let ρ : Γ(E, ⊤) ⟶ Γ(E, A) := E.presheaf.map (homOfLE le_top).op
   have hft : (ψ ≫ ρ).hom.FiniteType := by
-    have hψρ : ψ ≫ ρ = (Scheme.ΓSpecIso R).inv ≫ φ'.appLE ⊤ A le_top := by
-      simp only [ψ, ρ, Category.assoc, Scheme.Hom.appLE]
+    have hψρ : ψ ≫ ρ = (AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ φ'.appLE ⊤ A le_top := by
+      simp only [ψ, ρ, Category.assoc, AlgebraicGeometry.Scheme.Hom.appLE]
       rfl
     rw [hψρ, CommRingCat.hom_comp]
-    exact (HasRingHomProperty.appLE @LocallyOfFiniteType φ' inferInstance
-      ⟨⊤, isAffineOpen_top _⟩ ⟨A, hA⟩ le_top).comp (RingHom.FiniteType.of_surjective _
-      (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso R).inv).2)
+    exact (AlgebraicGeometry.HasRingHomProperty.appLE @AlgebraicGeometry.LocallyOfFiniteType φ' inferInstance
+      ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ ⟨A, hA⟩ le_top).comp (RingHom.FiniteType.of_surjective _
+      (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso R).inv).2)
   -- the residue field and Zariski's lemma
   let : Field (R ⧸ m.asIdeal) := Ideal.Quotient.field m.asIdeal
   let ψ' := Ideal.Quotient.lift m.asIdeal ψ.hom hker.ge
@@ -127,19 +129,20 @@ theorem universallyClosed_subschemeι_comp_of_iso_projectiveLineProj {X : Scheme
 /-- **An exceptional curve over a closed point is closed in every separated scheme over the
 base.** With `φ = j ≫ p` for a separated `p : Y ⟶ Spec R`, the image of the curve in `Y` is
 closed. -/
-theorem isClosed_range_subschemeι_comp_of_iso_projectiveLineProj {X Y : Scheme.{u}}
+theorem isClosed_range_subschemeι_comp_of_iso_projectiveLineProj {X Y : AlgebraicGeometry.Scheme.{u}}
     (D : X.IdealSheafData) {k : Type u} [Field k] (e : projectiveLineProj k ≅ D.subscheme)
-    {R : CommRingCat.{u}} (j : X ⟶ Y) (p : Y ⟶ Spec R) [IsSeparated p]
-    [LocallyOfFiniteType (D.subschemeι ≫ j ≫ p)] (m : Spec R)
-    (hm : IsClosed ({m} : Set (Spec R))) (hφ : ∀ z, (j ≫ p) (D.subschemeι z) = m) :
+    {R : CommRingCat.{u}} (j : X ⟶ Y) (p : Y ⟶ AlgebraicGeometry.Spec R) [AlgebraicGeometry.IsSeparated p]
+    [AlgebraicGeometry.LocallyOfFiniteType (D.subschemeι ≫ j ≫ p)] (m : AlgebraicGeometry.Spec R)
+    (hm : IsClosed ({m} : Set (AlgebraicGeometry.Spec R))) (hφ : ∀ z, (j ≫ p) (D.subschemeι z) = m) :
     IsClosed (Set.range (D.subschemeι ≫ j).base) := by
   have := universallyClosed_subschemeι_comp_of_iso_projectiveLineProj D e (j ≫ p) m hm hφ
-  have : UniversallyClosed ((D.subschemeι ≫ j) ≫ p) := by
+  have : AlgebraicGeometry.UniversallyClosed ((D.subschemeι ≫ j) ≫ p) := by
     rw [Category.assoc]
     infer_instance
-  have := UniversallyClosed.of_comp_of_isSeparated (D.subschemeι ≫ j) p
+  have := AlgebraicGeometry.UniversallyClosed.of_comp_of_isSeparated (D.subschemeι ≫ j) p
   exact (D.subschemeι ≫ j).isClosedMap.isClosed_range
 
 end AlgebraicGeometry
 
 end
+end Stacks

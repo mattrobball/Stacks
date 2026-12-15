@@ -85,15 +85,17 @@ both are defined for an arbitrary module over an arbitrary commutative ring.
 * [Stacks Project, Tag 0EBN](https://stacks.math.columbia.edu/tag/0EBN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveEquivalence
 open Stacks.AlgebraicGeometry.ReflexiveModules
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Multiplication by a section is bijective independently of the model -/
 
@@ -144,7 +146,7 @@ theorem bijective_smul_iff_of_isLocalizedModule {R₀ : Type*} [CommRing R₀] (
 
 /-- A germ of the local ring killing the germ of the unit section is zero: a representative
 restricts to zero on a smaller open, hence has zero germ. -/
-private theorem eq_zero_of_smul_unitGerm_eq_zero {X : Scheme.{u}} (x : X)
+private theorem eq_zero_of_smul_unitGerm_eq_zero {X : AlgebraicGeometry.Scheme.{u}} (x : X)
     (c : X.presheaf.stalk x) (hc : c • unitGerm X x = 0) : c = 0 := by
   obtain ⟨U, hU, r, rfl⟩ := X.presheaf.exists_germ_eq c
   rw [← germ_eq_smul_unitGerm x U hU r] at hc
@@ -158,7 +160,7 @@ private theorem eq_zero_of_smul_unitGerm_eq_zero {X : Scheme.{u}} (x : X)
 
 /-- The stalk of `𝒪_X` as a module over itself is free of rank one on the germ of the unit
 section. -/
-private theorem bijective_smul_unitGerm {X : Scheme.{u}} (x : X) :
+private theorem bijective_smul_unitGerm {X : AlgebraicGeometry.Scheme.{u}} (x : X) :
     Function.Bijective (fun c : X.presheaf.stalk x => c • unitGerm X x) := by
   refine ⟨fun a b hab => ?_, fun y => ?_⟩
   · have h : (a - b) • unitGerm X x = 0 := by
@@ -175,7 +177,7 @@ bijection from the local ring onto the stalk, the stalk being a module over the 
 
 The morphism `𝒪_X ⟶ ℱ` attached to `s` carries `c · 1_x` to `c · s_x`, and `c ↦ c · 1_x` is a
 bijection onto the stalk of `𝒪_X` as a module over itself. -/
-theorem mem_sectionIsomorphismLocus_iff_bijective_smul_germ {X : Scheme.{u}} (F : X.Modules)
+theorem mem_sectionIsomorphismLocus_iff_bijective_smul_germ {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     (s : F.sections) (x : X) :
     x ∈ sectionIsomorphismLocus F s ↔ Function.Bijective
       (fun c : X.presheaf.stalk x => c • F.presheaf.germ ⊤ x trivial (s.eval (op ⊤))) := by
@@ -195,8 +197,8 @@ variable {R : CommRingCat.{u}}
 /-- The germ at a prime of the global section attached to `s` is the canonical image of `s` in
 the stalk, the localization of `M` at that prime. -/
 theorem germ_tildeGlobalSection (M : ModuleCat.{u} R) (s : M) (p : PrimeSpectrum R) :
-    (tilde M).presheaf.germ ⊤ p trivial ((tildeGlobalSection M s).eval (op ⊤)) =
-      StructureSheaf.toStalkₗ R M p s :=
+    (AlgebraicGeometry.tilde M).presheaf.germ ⊤ p trivial ((tildeGlobalSection M s).eval (op ⊤)) =
+      AlgebraicGeometry.StructureSheaf.toStalkₗ R M p s :=
   rfl
 
 /-! ### The bridge -/
@@ -210,34 +212,34 @@ Both sides are "multiplication by `s`" on a localization at `𝔭`; the stalk of
 localization of `R` at `𝔭` (`AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk`) and the
 stalk of `M̃` is a localized module (`AlgebraicGeometry.StructureSheaf.toStalkₗ`), so
 `bijective_smul_iff_of_isLocalizedModule` identifies the two bijectivity statements. -/
-theorem mem_sectionIsomorphismLocus_tilde_iff (M : ModuleCat.{u} R) (s : M) (p : Spec R) :
-    p ∈ sectionIsomorphismLocus (tilde M) (tildeGlobalSection M s) ↔
+theorem mem_sectionIsomorphismLocus_tilde_iff (M : ModuleCat.{u} R) (s : M) (p : AlgebraicGeometry.Spec R) :
+    p ∈ sectionIsomorphismLocus (AlgebraicGeometry.tilde M) (tildeGlobalSection M s) ↔
       p ∈ Stacks.AlgebraicGeometry.ReflexiveHeightOnePrimes.sectionIsomorphismPrimes R s := by
   let q : PrimeSpectrum R := p
-  let B : Type u := (Spec R).presheaf.stalk p
+  let B : Type u := (AlgebraicGeometry.Spec R).presheaf.stalk p
   let S := q.asIdeal.primeCompl
-  let : Algebra R B := StructureSheaf.stalkAlgebra R q
-  let : Module B ↑(TopCat.Presheaf.stalk (moduleStructurePresheaf R M).presheaf q) :=
-    AlgebraicGeometry.Scheme.Modules.moduleStalkPresheaf (tilde M) p
-  have : IsScalarTower R B ↑(TopCat.Presheaf.stalk (moduleStructurePresheaf R M).presheaf q) :=
+  let : Algebra R B := AlgebraicGeometry.StructureSheaf.stalkAlgebra R q
+  let : Module B ↑(TopCat.Presheaf.stalk (AlgebraicGeometry.moduleStructurePresheaf R M).presheaf q) :=
+    AlgebraicGeometry.Scheme.Modules.moduleStalkPresheaf (AlgebraicGeometry.tilde M) p
+  have : IsScalarTower R B ↑(TopCat.Presheaf.stalk (AlgebraicGeometry.moduleStructurePresheaf R M).presheaf q) :=
     .of_algebraMap_smul fun _ _ => rfl
-  let : IsLocalization.AtPrime B q.asIdeal := StructureSheaf.IsLocalization.to_stalk R q
+  let : IsLocalization.AtPrime B q.asIdeal := AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk R q
   have : IsScalarTower R (Localization.AtPrime q.asIdeal) (LocalizedModule S M) :=
     .of_algebraMap_smul fun r m => by
       induction m using LocalizedModule.induction_on with
       | _ a t =>
         rw [← Localization.mk_one_eq_algebraMap, LocalizedModule.mk_smul_mk,
           LocalizedModule.smul'_mk, one_mul]
-  refine (mem_sectionIsomorphismLocus_iff_bijective_smul_germ (tilde M)
+  refine (mem_sectionIsomorphismLocus_iff_bijective_smul_germ (AlgebraicGeometry.tilde M)
     (tildeGlobalSection M s) p).trans ?_
-  exact bijective_smul_iff_of_isLocalizedModule S (StructureSheaf.toStalkₗ R M q)
+  exact bijective_smul_iff_of_isLocalizedModule S (AlgebraicGeometry.StructureSheaf.toStalkₗ R M q)
     (LocalizedModule.mkLinearMap S M) s
 
 /-- **The locus of [Stacks, Tag 0EBN] on an affine scheme, as a set equality.**  The open locus
 cut out on `Spec R` by the global section of `M̃` attached to `s` is the set of primes at which
 `a ↦ a·s` is an isomorphism `R_𝔭 → M_𝔭`. -/
 theorem sectionIsomorphismLocus_tilde_eq (M : ModuleCat.{u} R) (s : M) :
-    sectionIsomorphismLocus (tilde M) (tildeGlobalSection M s) =
+    sectionIsomorphismLocus (AlgebraicGeometry.tilde M) (tildeGlobalSection M s) =
       Stacks.AlgebraicGeometry.ReflexiveHeightOnePrimes.sectionIsomorphismPrimes R s :=
   Set.ext fun p => mem_sectionIsomorphismLocus_tilde_iff M s p
 
@@ -248,9 +250,9 @@ the generic point, because the rank one hypothesis keeps the zero ideal out of t
 `M ⧸ A·s`.  This is the hypothesis the cocone of [Stacks, Tag 0EBN] is stated under. -/
 theorem nonempty_sectionIsomorphismOpen_tilde [IsNoetherianRing R] [IsDomain R]
     [IsIntegrallyClosed R] (M : ModuleCat.{u} R) [Module.Finite R M] [Module.IsReflexive R M]
-    [IsNormal (Spec R)] [_root_.SheafOfModules.IsCoherent (tilde M)]
+    [IsNormal (AlgebraicGeometry.Spec R)] [Root.SheafOfModules.IsCoherent (AlgebraicGeometry.tilde M)]
     (hrank : Module.rank R M = 1) {s : M} (hs : s ≠ 0) :
-    Nonempty (sectionIsomorphismOpen (Spec R) (tilde M) (tildeGlobalSection M s)).toScheme := by
+    Nonempty (sectionIsomorphismOpen (AlgebraicGeometry.Spec R) (AlgebraicGeometry.tilde M) (tildeGlobalSection M s)).toScheme := by
   have htf : Module.IsTorsionFree R M :=
     (isTorsionFree_of_isReflexive_and_dualEval_isTorsion_and_injective_iff
       (R := R) (M := M)).1 inferInstance
@@ -264,3 +266,4 @@ theorem nonempty_sectionIsomorphismOpen_tilde [IsNoetherianRing R] [IsDomain R]
 end AlgebraicGeometry
 
 end
+end Stacks

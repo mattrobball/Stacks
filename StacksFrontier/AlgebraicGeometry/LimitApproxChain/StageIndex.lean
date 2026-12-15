@@ -150,7 +150,7 @@ lemma isDirected [IsDirected K (· ≤ ·)]
 
 section OpenModel
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 open Stacks.FiniteTypeOpenModel (IsOpenModel exists_openModel)
 
 variable {W : K → Scheme.{u}} (f : ∀ k, W k ⟶ Spec (.of (F.obj k)))
@@ -167,7 +167,7 @@ lemma nonempty_isFiniteTypeOpenModel [Nonempty K] :
 directed. -/
 lemma isDirected_isFiniteTypeOpenModel [IsDirected K (· ≤ ·)] :
     IsDirected (StageSubalgebra F fun k A ↦ IsOpenModel (f k) A) (· ≤ ·) :=
-  isDirected (fun _ _ hA ↦ hA.1) fun k C hC ↦ exists_isFiniteTypeOpenModel_ge (f k) C hC
+  isDirected (fun _ _ hA ↦ hA.1) fun k C hC ↦ AlgebraicGeometry.exists_isFiniteTypeOpenModel_ge (f k) C hC
 
 end OpenModel
 

@@ -29,6 +29,7 @@ Stacks 08ZY itself, for the limit of an arbitrary diagram, is
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
@@ -43,6 +44,7 @@ def IsProfinite (X : Type u) [TopologicalSpace X] : Prop :=
     Nonempty (X ≃ₜ (limit F : TopCat.{u}))
 
 namespace TopCat
+open scoped _root_.TopCat
 
 variable {J : Type u} [SmallCategory J] (F : J ⥤ TopCat.{u})
 
@@ -121,3 +123,4 @@ theorem isProfinite_iff (X : Type u) [TopologicalSpace X] :
   have := TopCat.limit_compactSpace_of_finite_discrete F hfin hdisc
   have := TopCat.limit_totallyDisconnectedSpace_of_discrete F hdisc
   exact ⟨φ.symm.t2Space, φ.symm.compactSpace, φ.symm.totallyDisconnectedSpace⟩
+end Stacks

@@ -124,17 +124,19 @@ clause (2)(b); see
 * [Stacks Project, Tag 04K5](https://stacks.math.columbia.edu/tag/04K5)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits Pretriangulated
+open _root_.CategoryTheory Category Limits Pretriangulated
 
 universe v₁ v₂ u₁ u₂ u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- Let `L ⊣ M ⊣ R` be a triple of adjoint functors, `M : C ⥤ D` and `L, R : D ⥤ C`, and let
 `F` be an object of `D`.  The adjunct, under `M ⊣ R`, of the inverse of the unit
@@ -194,8 +196,9 @@ theorem isIso_biprod_snd_of_isZero_fst {C : Type u₁} [Category.{v₁} C] [Prea
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] HasDerivedCategory.standard etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
@@ -273,7 +276,7 @@ theorem isZero_mapDerivedCategory_comp_of_isZero
     (hE : IsZero ((etaleModulePullback.{u, u} B S hS g hg).mapDerivedCategory.obj E)) :
     IsZero ((etaleModulePullback.{u, u} B S hS g hg ⋙ shriek).mapDerivedCategory.obj E) :=
   IsZero.of_iso (shriek.mapDerivedCategory.map_isZero hE)
-    ((Functor.mapDerivedCategoryComp (etaleModulePullback.{u, u} B S hS g hg) shriek).app E)
+    ((CategoryTheory.Functor.mapDerivedCategoryComp (etaleModulePullback.{u, u} B S hS g hg) shriek).app E)
 
 /-- **The deduction of clause (1)(b) of Stacks 08GG from Mayer–Vietoris.**  Let
 `(U ⊆ X, j : V ⟶ X)` be an elementary distinguished
@@ -337,7 +340,7 @@ theorem isIso_counit_mapDerivedCategory_of_cohomologySupportedOn
       (Functor.mapDerivedCategoryIdIso
         (Modules.{u, u} B S hS W.obj W.property)).hom.app E) :=
     (Triangle.isZero₁_iff_isIso₂ _ hδ).1 hPz
-  have hinr := isIso_biprod_inr_of_isZero_fst
+  have hinr := CategoryTheory.Limits.isIso_biprod_inr_of_isZero_fst
     ((etaleModulePullback.{u, u} B S hS (edsOpenHom B S hS hsq)
       (isEtale_edsOpenHom B S hS hsq) ⋙ shriekU).mapDerivedCategory.obj E)
     ((etaleModulePullback.{u, u} B S hS (edsEtaleHom B S hS hsq)
@@ -422,7 +425,7 @@ theorem exists_isIso_derivedRestrictPush_of_cohomologySupportedOn
     hRPzero (hvan hE (edsInterHom B S hS hsq) (isEtale_edsInterHom B S hS hsq)
       (range_pointsMap_edsInterHom_subset B S hS hsq))
   have hlift : IsIso (biprod.lift fU fV') := (Triangle.isZero₃_iff_isIso₁ _ hδ).1 hP
-  have hsnd := isIso_biprod_snd_of_isZero_fst (RU.obj E) (RV.obj E) hU
+  have hsnd := CategoryTheory.Limits.isIso_biprod_snd_of_isZero_fst (RU.obj E) (RV.obj E) hU
   rw [← biprod.lift_snd fU fV']
   infer_instance
 
@@ -502,10 +505,11 @@ theorem isIso_supportedShriekToPushforward
   have := h2b hF
   have := h1aShriek hF
   have := h1aPush hF
-  exact Adjunction.isIso_homEquiv_inv_unit adjShriek adjPush F
+  exact CategoryTheory.Adjunction.isIso_homEquiv_inv_unit adjShriek adjPush F
 
 end SupportedComparison
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

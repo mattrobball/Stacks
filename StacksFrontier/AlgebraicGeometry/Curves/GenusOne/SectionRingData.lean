@@ -27,20 +27,22 @@ Riemann–Roch bounds on the dimensions of the graded pieces, this file packages
   `Stacks.StalkOrder.sectionOrd`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 open Stacks.GradedSections (powSections sectionRing mul mulMap)
 open Stacks.SectionProduct (globalSection)
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.AlgebraicGeometry.ProjectiveSpaceGeneratingSections (baseRingHom)
 open Stacks.StalkOrder
 
-open scoped DirectSum
+open scoped _root_.DirectSum
 
 universe u
 
 namespace AlgebraicGeometry.GenusOne
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModules
   Stacks.SheafOfModules.symmetricCategoryPresheafOfModules
@@ -56,7 +58,7 @@ attribute [local implicit_reducible] Stacks.TensorPowers.natTensorPow
 
 attribute [local instance] Stacks.AlgebraicGeometry.ProjectiveSpaceGeneratingSections.sectionAlgebra
 
-variable {X : Scheme.{u}} (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
+variable {X : AlgebraicGeometry.Scheme.{u}} (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
   (x : X) [IsDomain (X.presheaf.stalk x)] [IsDiscreteValuationRing (X.presheaf.stalk x)]
 
 /-- **The order at `x` of an element of `Γ_*(X, L)`**: the least order at `x` of its homogeneous
@@ -85,7 +87,7 @@ theorem ringOrd_of {m : ℕ} (s : powSections L m) :
   · rw [DirectSum.of_eq_of_ne m n s h, sectionOrd_zero]
     exact le_top
 
-variable (k : Type u) [Field k] [X.Over (Spec (.of k))]
+variable (k : Type u) [Field k] [X.Over (AlgebraicGeometry.Spec (.of k))]
 
 /-- An element of `Γ_*(X, L)` lies in the `m`-th graded piece if and only if it is the image of
 a section of `L ^⊗ m`. -/
@@ -143,7 +145,7 @@ theorem sectionGerm_sub_comp {m : ℕ} (s t : powSections L m) (c : Γ(X, ⊤)) 
 
 /-- **Two homogeneous elements of one degree and one finite order agree to first order up to a
 scalar**, when the residue field at `x` is `k`. -/
-theorem exists_lt_ringOrd_sub [IsIntegral X]
+theorem exists_lt_ringOrd_sub [AlgebraicGeometry.IsIntegral X]
     (hres : ∀ v : X.presheaf.stalk x, ∃ c : k,
       v - (X.presheaf.Γgerm x).hom (baseRingHom k X c) ∈
         IsLocalRing.maximalIdeal (X.presheaf.stalk x))
@@ -216,7 +218,7 @@ theorem exists_eq_algebraMap_of_mem_zero (hsurj : Function.Surjective (baseRingH
     Equiv.symm_apply_apply]
 
 /-- **The data of the abstract theory**, for the section ring of `L` with the order at `x`. -/
-def sectionRingData [IsIntegral X]
+def sectionRingData [AlgebraicGeometry.IsIntegral X]
     (hres : ∀ v : X.presheaf.stalk x, ∃ c : k,
       v - (X.presheaf.Γgerm x).hom (baseRingHom k X c) ∈
         IsLocalRing.maximalIdeal (X.presheaf.stalk x))
@@ -294,22 +296,23 @@ def gradingKEquivSections (m : ℕ) : gradingK L k m ≃ₗ[k] Γ(natTensorPow L
 
 /-- The `m`-th graded piece is `k`-linearly equivalent to `H⁰(X, L ^⊗ m)`. -/
 private def gradingKEquivCohomology (m : ℕ) :
-    gradingK L k m ≃ₗ[k] cohomologyOverField k (X ↘ Spec (.of k)) (natTensorPow L m) 0 :=
+    gradingK L k m ≃ₗ[k] cohomologyOverField k (X ↘ AlgebraicGeometry.Spec (.of k)) (natTensorPow L m) 0 :=
   (gradingKEquivSections L k m).trans
-    (cohomologyOverFieldZeroIsoSections k (X ↘ Spec (.of k)) (natTensorPow L m)).toLinearEquiv.symm
+    (cohomologyOverFieldZeroIsoSections k (X ↘ AlgebraicGeometry.Spec (.of k)) (natTensorPow L m)).toLinearEquiv.symm
 
 /-- **The dimension of the `m`-th graded piece is `dim_k H⁰(X, L ^⊗ m)`.** -/
 theorem finrank_gradingK (m : ℕ) :
     Module.finrank k (gradingK L k m) =
-      Module.finrank k (cohomologyOverField k (X ↘ Spec (.of k)) (natTensorPow L m) 0) :=
+      Module.finrank k (cohomologyOverField k (X ↘ AlgebraicGeometry.Spec (.of k)) (natTensorPow L m) 0) :=
   (gradingKEquivCohomology L k m).finrank_eq
 
 /-- The graded pieces are finite dimensional when the cohomology is. -/
 theorem finiteDimensional_gradingK (m : ℕ)
-    [FiniteDimensional k (cohomologyOverField k (X ↘ Spec (.of k)) (natTensorPow L m) 0)] :
+    [FiniteDimensional k (cohomologyOverField k (X ↘ AlgebraicGeometry.Spec (.of k)) (natTensorPow L m) 0)] :
     FiniteDimensional k (gradingK L k m) :=
   LinearEquiv.finiteDimensional (gradingKEquivCohomology L k m).symm
 
 end AlgebraicGeometry.GenusOne
 
 end
+end Stacks

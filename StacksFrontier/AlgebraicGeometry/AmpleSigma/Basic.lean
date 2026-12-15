@@ -88,7 +88,7 @@ and the unit is `Adjunction.homEquiv` at the identity.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules
 open Stacks.SheafOfModules.Invertible (tensorPower)
 
@@ -109,12 +109,12 @@ This is `AlgebraicGeometry.Scheme.Modules.pullbackUnitIso_sections_naturality` a
 what `Stacks.SheafOfModules.modulePullbackSection` is built from. -/
 public theorem modulePullbackSection_sectionsOfTop_of_unitHom {X Y : Scheme.{u}} (f : X ⟶ Y)
     (M : Y.Modules) (c : Γ(M, ⊤)) (d : Γ((Scheme.Modules.pullback f).obj M, ⊤))
-    (h : (Scheme.Modules.pullbackUnitIso f).hom ≫
-        Scheme.Modules.unitHomEquivTop ((Scheme.Modules.pullback f).obj M) d
-      = (Scheme.Modules.pullback f).map (Scheme.Modules.unitHomEquivTop M c)) :
+    (h : (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso f).hom ≫
+        AlgebraicGeometry.Scheme.Modules.unitHomEquivTop ((Scheme.Modules.pullback f).obj M) d
+      = (Scheme.Modules.pullback f).map (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop M c)) :
     modulePullbackSection f.toLRSHom M (sectionsOfTop M c)
       = sectionsOfTop ((Scheme.Modules.pullback f).obj M) d := by
-  have hnat := Scheme.Modules.pullbackUnitIso_sections_naturality f M
+  have hnat := AlgebraicGeometry.Scheme.Modules.pullbackUnitIso_sections_naturality f M
     ((Scheme.Modules.pullback f).obj M) (𝟙 _) c
   rw [Category.comp_id] at hnat
   have e : (⊤ : X.Opens) = f ⁻¹ᵁ ⊤ := by simp
@@ -123,8 +123,8 @@ public theorem modulePullbackSection_sectionsOfTop_of_unitHom {X Y : Scheme.{u}}
     (((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv M
       ((Scheme.Modules.pullback f).obj M) (𝟙 _)).app ⊤ c) with hd₀
   have hdd : d = d₀ :=
-    (Scheme.Modules.unitHomEquivTop _).injective
-      ((Iso.cancel_iso_hom_left (Scheme.Modules.pullbackUnitIso f) _ _).mp
+    (AlgebraicGeometry.Scheme.Modules.unitHomEquivTop _).injective
+      ((Iso.cancel_iso_hom_left (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso f) _ _).mp
         (hnat.trans h.symm)).symm
   subst hdd
   have hid : ((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv M
@@ -169,10 +169,10 @@ public theorem exists_sectionsOfTop_pullback_eq (M : (∐ Z).Modules)
       modulePullbackSection (Sigma.ι Z k).toLRSHom M (sectionsOfTop M c)
         = sectionsOfTop ((Scheme.Modules.pullback (Sigma.ι Z k)).obj M) (a k) := by
   obtain ⟨ψ, hψ⟩ := AlgebraicGeometry.exists_hom_of_summandHoms (Z := Z)
-    (Scheme.unitModule (∐ Z)) M
-    (fun k => (Scheme.Modules.pullbackUnitIso (Sigma.ι Z k)).hom ≫
-      Scheme.Modules.unitHomEquivTop ((Scheme.Modules.pullback (Sigma.ι Z k)).obj M) (a k))
-  refine ⟨(Scheme.Modules.unitHomEquivTop M).symm ψ, fun k => ?_⟩
+    (AlgebraicGeometry.Scheme.unitModule (∐ Z)) M
+    (fun k => (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (Sigma.ι Z k)).hom ≫
+      AlgebraicGeometry.Scheme.Modules.unitHomEquivTop ((Scheme.Modules.pullback (Sigma.ι Z k)).obj M) (a k))
+  refine ⟨(AlgebraicGeometry.Scheme.Modules.unitHomEquivTop M).symm ψ, fun k => ?_⟩
   refine modulePullbackSection_sectionsOfTop_of_unitHom (Sigma.ι Z k) M _ (a k) ?_
   rw [Equiv.apply_symm_apply]
   exact (hψ k).symm
@@ -213,27 +213,27 @@ witnessing it on `Z j` is extended by zero over the other summands
 of the one on `Z j` ([Stacks, Tag 0H78] on each summand, and
 `Stacks.AmpleSigma.le_opensRange_sigmaι_of_forall_disjoint`), and that image is affine because a
 summand inclusion is an open immersion. -/
-public theorem isAmple_sigma_of_forall_isAmple_pullback_sigmaι {ι : Type u} [Finite ι]
+public theorem _root_.Stacks.AlgebraicGeometry.isAmple_sigma_of_forall_isAmple_pullback_sigmaι {ι : Type u} [Finite ι]
     (Z : ι → Scheme.{u}) (N : (∐ Z).Modules)
-    (hN : SheafOfModules.IsInvertible (∐ Z).toRingedSpace.presheaf
-      (structureSheafRing (∐ Z).toRingedSpace).property N)
-    (hample : ∀ j : ι, @Scheme.Modules.IsAmple (Z j)
+    (hN : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible (∐ Z).toRingedSpace.presheaf
+      (Stacks.structureSheafRing (∐ Z).toRingedSpace).property N)
+    (hample : ∀ j : ι, @Stacks.AlgebraicGeometry.Scheme.Modules.IsAmple (Z j)
       ((Scheme.Modules.pullback (Sigma.ι Z j)).obj N)
-      (SheafOfModules.isInvertible_pullback (Sigma.ι Z j) N)) :
-    @Scheme.Modules.IsAmple (∐ Z) N hN := by
+      (Stacks.AlgebraicGeometry.SheafOfModules.isInvertible_pullback (Sigma.ι Z j) N)) :
+    @Stacks.AlgebraicGeometry.Scheme.Modules.IsAmple (∐ Z) N hN := by
   classical
   have := hN
   have hcpt : ∀ j : ι, CompactSpace ↥(Z j) := fun j => (hample j).1
   refine ⟨(sigmaMk Z).compactSpace, fun x => ?_⟩
-  obtain ⟨j, y, rfl⟩ := StacksTag09NE.exists_component_point_of_sigma Z x
+  obtain ⟨j, y, rfl⟩ := Stacks.StacksTag09NE.exists_component_point_of_sigma Z x
   obtain ⟨n, hn, t, hyt, htaff⟩ := (hample j).2 y
   -- the tensor power on the disjoint union, and its comparison with the one on the summand
-  set M : (∐ Z).Modules := Scheme.Modules.tensorPowerModules N (n : ℤ) with hM
-  have : SheafOfModules.IsInvertible (Z j).toRingedSpace.presheaf
-      (structureSheafRing (Z j).toRingedSpace).property
+  set M : (∐ Z).Modules := Stacks.AlgebraicGeometry.Scheme.Modules.tensorPowerModules N (n : ℤ) with hM
+  have : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible (Z j).toRingedSpace.presheaf
+      (Stacks.structureSheafRing (Z j).toRingedSpace).property
       ((Scheme.Modules.pullback (Sigma.ι Z j)).obj N) :=
-    SheafOfModules.isInvertible_pullback (Sigma.ι Z j) N
-  set P := Scheme.Modules.pullbackTensorPowerIso (Sigma.ι Z j) N n with hP
+    Stacks.AlgebraicGeometry.SheafOfModules.isInvertible_pullback (Sigma.ι Z j) N
+  set P := Stacks.AlgebraicGeometry.Scheme.Modules.pullbackTensorPowerIso (Sigma.ι Z j) N n with hP
   -- the prescribed family: `t` on the `j`th summand, zero elsewhere
   set a : ∀ k : ι, Γ((Scheme.Modules.pullback (Sigma.ι Z k)).obj M, ⊤) :=
     Function.update (fun k => (0 : Γ((Scheme.Modules.pullback (Sigma.ι Z k)).obj M, ⊤))) j
@@ -252,14 +252,14 @@ public theorem isAmple_sigma_of_forall_isAmple_pullback_sigmaι {ι : Type u} [F
     exact (Set.eq_empty_iff_forall_notMem.mp (nonvanishingLocus_sectionsOfTop_zero
       (X := (Z k).toRingedSpace) ((Scheme.Modules.pullback (Sigma.ι Z k)).obj M)) z h1).elim
   have : Stacks.SheafOfModules.IsInvertible (Z j).presheaf
-      (structureSheafRing (Z j).toRingedSpace).property
+      (Stacks.structureSheafRing (Z j).toRingedSpace).property
       ((Scheme.Modules.pullback (Sigma.ι Z j)).obj M) :=
     Stacks.Modules.isInvertible_pullback (Sigma.ι Z j) M
   -- on the `j`th summand the locus is the one `t` cuts out
   have hj : (Sigma.ι Z j) ⁻¹ᵁ W
       = nonvanishingOpen (X := (Z j).toRingedSpace)
         (tensorPower (Z j).toRingedSpace.presheaf
-          (structureSheafRing (Z j).toRingedSpace).property
+          (Stacks.structureSheafRing (Z j).toRingedSpace).property
           ((Scheme.Modules.pullback (Sigma.ι Z j)).obj N) (n : ℤ)) t := by
     have haj : a j = (_root_.SheafOfModules.sectionsMap P.inv t).eval (op ⊤) :=
       Function.update_self _ _ _
@@ -275,7 +275,7 @@ public theorem isAmple_sigma_of_forall_isAmple_pullback_sigmaι {ι : Type u} [F
   -- the locus is the image of the one on the `j`th summand, hence affine
   have himg : (Sigma.ι Z j) ''ᵁ nonvanishingOpen (X := (Z j).toRingedSpace)
       (tensorPower (Z j).toRingedSpace.presheaf
-        (structureSheafRing (Z j).toRingedSpace).property
+        (Stacks.structureSheafRing (Z j).toRingedSpace).property
         ((Scheme.Modules.pullback (Sigma.ι Z j)).obj N) (n : ℤ)) t = W := by
     rw [← hj, Scheme.Hom.image_preimage_eq_opensRange_inf]
     exact inf_eq_right.mpr

@@ -43,13 +43,15 @@ trace and duality of the source's proof.
 * [Stacks Project, Tag 03FD](https://stacks.math.columbia.edu/tag/03FD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SeparableGoUp
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.RestrictionCover
 
@@ -57,7 +59,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 section Theta
 
-variable {X : Scheme.{u}} [IsIntegral X] (U : X.Opens) (θ : X.functionField →+ X.functionField)
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (U : X.Opens) (θ : X.functionField →+ X.functionField)
   (hθ : ∀ x : X, x ∈ U → ∀ a : X.presheaf.stalk x, ∃ b : X.presheaf.stalk x,
     algebraMap _ X.functionField b = θ (algebraMap _ X.functionField a))
 
@@ -112,19 +114,19 @@ def thetaAddHom (V : X.Opens) (hV : V ≤ U) : Γ(X, V) →+ Γ(X, V) where
 /-- **`θ` on `j_* j⁻¹ 𝒪_X`**, as a morphism of abelian sheaves: on sections over `W` it is `θ` on
 the sections of `𝒪_X` over `W ∩ U`. -/
 def thetaHom :
-    (Opens.restrictExtend U AddCommGrpCat.{u}).obj (unitAb X) ⟶
-      (Opens.restrictExtend U AddCommGrpCat.{u}).obj (unitAb X) :=
+    (TopologicalSpace.Opens.restrictExtend U AddCommGrpCat.{u}).obj (unitAb X) ⟶
+      (TopologicalSpace.Opens.restrictExtend U AddCommGrpCat.{u}).obj (unitAb X) :=
   ⟨{ app W := AddCommGrpCat.ofHom
-        (thetaAddHom U θ hθ _ (Opens.openIntersection_obj_le_right U W.unop))
+        (thetaAddHom U θ hθ _ (TopologicalSpace.Opens.openIntersection_obj_le_right U W.unop))
      naturality {W W'} i := by
        ext t
-       exact thetaApp_res U θ hθ (Opens.openIntersection_obj_le_right U W.unop)
+       exact thetaApp_res U θ hθ (TopologicalSpace.Opens.openIntersection_obj_le_right U W.unop)
          ((openIntersection U).map i.unop) t }⟩
 
 /-- On sections over `W`, `thetaHom` is `thetaApp` on sections over `W ∩ U`. -/
 @[simp] theorem thetaHom_app (W : (X.Opens)ᵒᵖ) (t : Γ(X, (openIntersection U).obj W.unop)) :
     (thetaHom U θ hθ).hom.app W t =
-      thetaApp U θ hθ _ (Opens.openIntersection_obj_le_right U W.unop) t := rfl
+      thetaApp U θ hθ _ (TopologicalSpace.Opens.openIntersection_obj_le_right U W.unop) t := rfl
 
 end Theta
 
@@ -142,8 +144,8 @@ theorem sheaf_sum_hom_app {C : Type u} [Category.{u} C] {J : GrothendieckTopolog
 
 section Identity
 
-variable {X Y : Scheme.{u}} (π : Y ⟶ X) (p : ℕ) [Fact p.Prime]
-  [IsIntegral X] [IsIntegral Y] [IsFinite π] [Surjective π] [IsNormal X]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (π : Y ⟶ X) (p : ℕ) [Fact p.Prime]
+  [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsFinite π] [AlgebraicGeometry.Surjective π] [IsNormal X]
   [CharP X.functionField p]
   (hpow : ∀ y : Y.functionField, ∃ k : X.functionField, dominantFunctionFieldMap π k = y ^ p)
   (U : X.Opens) [Nonempty U] (θ : X.functionField →+ X.functionField)
@@ -163,17 +165,17 @@ theorem smulEnd_comp_toRestrictExtend_eq_sum {n : ℕ} (b e : Fin n → Γ(Y, �
         ∑ i, dominantFunctionFieldMap π (θ (k i)) *
           Y.presheaf.germ ⊤ (genericPoint Y) trivial (e i)) :
     (SheafOfModules.toSheaf X.ringCatSheaf).map ((Scheme.smulEnd X d).asHom.app
-        ((Scheme.Modules.pushforward π).obj (SheafOfModules.unit Y.ringCatSheaf))) ≫
-      (Opens.toRestrictExtend U AddCommGrpCat.{u}).app (pushforwardUnitAb π) =
+        ((AlgebraicGeometry.Scheme.Modules.pushforward π).obj (SheafOfModules.unit Y.ringCatSheaf))) ≫
+      (TopologicalSpace.Opens.toRestrictExtend U AddCommGrpCat.{u}).app (pushforwardUnitAb π) =
     ∑ i, ((SheafOfModules.toSheaf X.ringCatSheaf).map (pushMulHom π (b i)) ≫
-      frobeniusHom π p hpow) ≫ ((Opens.toRestrictExtend U AddCommGrpCat.{u}).app (unitAb X) ≫
-        thetaHom U θ hθ ≫ (Opens.restrictExtend U AddCommGrpCat.{u}).map
+      frobeniusHom π p hpow) ≫ ((TopologicalSpace.Opens.toRestrictExtend U AddCommGrpCat.{u}).app (unitAb X) ≫
+        thetaHom U θ hθ ≫ (TopologicalSpace.Opens.restrictExtend U AddCommGrpCat.{u}).map
           ((SheafOfModules.toSheaf X.ringCatSheaf).map (mulHom π (e i)))) := by
   ext W s₀
   rw [sheaf_sum_hom_app]
   let V := (openIntersection U).obj W.unop
-  have hVW : V ≤ W.unop := Opens.openIntersection_obj_le U W.unop
-  have hVU : V ≤ U := Opens.openIntersection_obj_le_right U W.unop
+  have hVW : V ≤ W.unop := TopologicalSpace.Opens.openIntersection_obj_le U W.unop
+  have hVU : V ≤ U := TopologicalSpace.Opens.openIntersection_obj_le_right U W.unop
   let s : Γ(Y, π ⁻¹ᵁ W.unop) := s₀
   change Y.presheaf.map (homOfLE (preimage_openIntersection_le π U W.unop)).op
       (π.app W.unop (resTop X W.unop d) * s) =
@@ -214,12 +216,12 @@ theorem rightDerived_map_toSheaf_smulEnd_eq_zero [IsNormal Y] {n : ℕ} (b e : F
     (hext : Function.Surjective (X.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op)) :
     ((sectionsAb X).rightDerived 1).map ((SheafOfModules.toSheaf X.ringCatSheaf).map
       ((Scheme.smulEnd X d).asHom.app
-        ((Scheme.Modules.pushforward π).obj (SheafOfModules.unit Y.ringCatSheaf)))) = 0 := by
+        ((AlgebraicGeometry.Scheme.Modules.pushforward π).obj (SheafOfModules.unit Y.ringCatSheaf)))) = 0 := by
   have : ((sectionsAb X).rightDerived 1).Additive :=
     (Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives (sectionsAb X)).additive 1
   have := mono_rightDerived_one_toRestrictExtend π p hpow U hX hext
   rw [← cancel_mono (((sectionsAb X).rightDerived 1).map
-      ((Opens.toRestrictExtend U AddCommGrpCat.{u}).app (pushforwardUnitAb π))), zero_comp,
+      ((TopologicalSpace.Opens.toRestrictExtend U AddCommGrpCat.{u}).app (pushforwardUnitAb π))), zero_comp,
     ← Functor.map_comp, smulEnd_comp_toRestrictExtend_eq_sum π p hpow U θ hθ b e d h,
     Functor.map_sum]
   refine Finset.sum_eq_zero fun i _ => ?_
@@ -229,7 +231,7 @@ end Identity
 
 section ModuleComparison
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-- **The module-valued and the abelian first cohomology agree** ([Stacks, Tag 03FD]), naturally
 in the sheaf of modules: forgetting the module structure on `H¹(X, ℱ)` gives the first cohomology
@@ -269,3 +271,4 @@ end ModuleComparison
 end AlgebraicGeometry.SeparableGoUp
 
 end
+end Stacks

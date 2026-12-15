@@ -63,7 +63,7 @@ theorem isWeaklyRegular_of_forall₂_unit_mul {ss rs : List R}
 /-- **Regularity only depends on a sequence up to unit multiples.** -/
 theorem isRegular_of_forall₂_unit_mul {V : Type*} [AddCommGroup V] [Module R V]
     {ss rs : List R} (h : List.Forall₂ (fun s r => ∃ u : Rˣ, s = (u : R) * r) ss rs)
-    (hreg : IsRegular V rs) : IsRegular V ss :=
+    (hreg : RingTheory.Sequence.IsRegular V rs) : RingTheory.Sequence.IsRegular V ss :=
   ⟨isWeaklyRegular_of_forall₂_unit_mul h hreg.toIsWeaklyRegular, by
     rw [ofList_eq_of_forall₂_unit_mul h]
     exact hreg.top_ne_smul⟩

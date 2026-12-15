@@ -49,11 +49,13 @@ with K-projective sections satisfying the quasi-coherence condition. The induced
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 
 universe m u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 attribute [local instance] GradedAlgebra.sectionsGOne GradedAlgebra.sectionsGMul
   GradedAlgebra.sectionsGRing Stacks.uliftIntAlgebra
@@ -82,10 +84,10 @@ variable {C : Type u} [Category.{u} C] {C' : Type u} [Category.{u} C']
 `A(F' U')` acting through `φ'`. -/
 def refineUnit (M : DifferentialGradedModule.{u, m, m} A) (U' : C'ᵒᵖ) :
     M.sectionModule (F'.op.obj U') ⟶
-      _root_.DifferentialGradedModule.restrictScalars (φ'.sectionHom U')
+      Stacks.DifferentialGradedModule.restrictScalars (φ'.sectionHom U')
         (pullbackSections φ M U') :=
   M.sectionModuleRestriction (τ.app U') ≫
-    (_root_.DifferentialGradedModule.restrictScalarsFunctor (A.sectionRestriction (τ.app U'))).map
+    (Stacks.DifferentialGradedModule.restrictScalarsFunctor (A.sectionRestriction (τ.app U'))).map
       (DifferentialGraded.Bimodule.unitHom (φ.sectionHom U') (M.sectionModule (F.op.obj U'))) ≫
     DifferentialGraded.Bimodule.restrictScalarsCongr
       (ψ := (φ.sectionHom U').comp (A.sectionRestriction (τ.app U'))) (hτ U') _
@@ -193,7 +195,7 @@ private theorem refineSections_eq_compIso_hom_comp (M : DifferentialGradedModule
   let r := M.sectionModuleRestriction (τ.app U')
   let p := DifferentialGraded.Bimodule.plainTranspose ψ r
   have hp : DifferentialGraded.Bimodule.plainTranspose ψ
-      (r ≫ (_root_.DifferentialGradedModule.restrictScalarsFunctor ψ).map
+      (r ≫ (Stacks.DifferentialGradedModule.restrictScalarsFunctor ψ).map
         (DifferentialGraded.Bimodule.unitHom χ Y)) =
       p ≫ DifferentialGraded.Bimodule.unitHom χ Y :=
     (DifferentialGraded.Bimodule.tensorRegularAdjRestrictScalars ψ).homEquiv_naturality_right_symm
@@ -218,16 +220,16 @@ omit [(⊥ : GrothendieckTopology C).HasSheafCompose (forget₂ CommRingCat.{u} 
 comparison map tensored with `A'(U')`, a homotopy equivalence between K-projective modules
 tensored. -/
 theorem quasiIso_refineSections (M : DifferentialGradedModule.{u, m, m} A) (U' : C'ᵒᵖ)
-    (hM : (_root_.DifferentialGradedModule.acyclic'
+    (hM : (Stacks.DifferentialGradedModule.acyclic'
       (A.sectionAlgebra (F'.op.obj U'))).leftOrthogonal
-        ((_root_.DifferentialGradedModule.toHomotopyCategory _).obj
+        ((Stacks.DifferentialGradedModule.toHomotopyCategory _).obj
           (M.sectionModule (F'.op.obj U'))))
-    (hM' : (_root_.DifferentialGradedModule.acyclic'
+    (hM' : (Stacks.DifferentialGradedModule.acyclic'
       (A.sectionAlgebra (F.op.obj U'))).leftOrthogonal
-        ((_root_.DifferentialGradedModule.toHomotopyCategory _).obj
+        ((Stacks.DifferentialGradedModule.toHomotopyCategory _).obj
           (M.sectionModule (F.op.obj U'))))
     (hQC : IsIso (Chaotic.sectionComparison M (τ.app U'))) :
-    QuasiIso ((_root_.DifferentialGradedModule.forgetToCochainComplex (A'.sectionAlgebra U')).map
+    QuasiIso ((Stacks.DifferentialGradedModule.forgetToCochainComplex (A'.sectionAlgebra U')).map
       (refineSections φ φ' τ hτ M U')) := by
   let ψ := A.sectionRestriction (τ.app U')
   let χ := φ.sectionHom U'
@@ -238,22 +240,22 @@ theorem quasiIso_refineSections (M : DifferentialGradedModule.{u, m, m} A) (U' :
   have h3 :=
     DifferentialGraded.Bimodule.isIso_tensorFunctorToDerivedCategory_map_of_leftOrthogonal
       (DifferentialGraded.Bimodule.regular χ)
-      ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra (F.op.obj U'))).map p)
-      ((_root_.DifferentialGradedModule.quasiIsomorphisms_map_iff' _ _).2 hm) hX hM'
+      ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra (F.op.obj U'))).map p)
+      ((Stacks.DifferentialGradedModule.quasiIsomorphisms_map_iff' _ _).2 hm) hX hM'
   have h4 : IsIso (((DifferentialGraded.Bimodule.tensorCompFunctor
       (DifferentialGraded.Bimodule.regular χ) ⋙
-        _root_.DifferentialGradedModule.toHomotopyCategory (A'.sectionAlgebra U')) ⋙
-      (_root_.DifferentialGradedModule.quasiIsomorphisms' (A'.sectionAlgebra U')).Q).map p) :=
+        Stacks.DifferentialGradedModule.toHomotopyCategory (A'.sectionAlgebra U')) ⋙
+      (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A'.sectionAlgebra U')).Q).map p) :=
     (NatIso.isIso_map_iff (Functor.isoWhiskerRight
       (DifferentialGraded.Bimodule.tensorCompFunctor_quotient
         (DifferentialGraded.Bimodule.regular χ))
-      (_root_.DifferentialGradedModule.quasiIsomorphisms' (A'.sectionAlgebra U')).Q) _).2 h3
-  have h5 := (_root_.DifferentialGradedModule.quasiIsomorphisms_map_iff' _ _).1
-    (_root_.DifferentialGradedModule.quasiIsomorphisms'_of_isIso_Q_map _ _ h4)
+      (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A'.sectionAlgebra U')).Q) _).2 h3
+  have h5 := (Stacks.DifferentialGradedModule.quasiIsomorphisms_map_iff' _ _).1
+    (Stacks.DifferentialGradedModule.quasiIsomorphisms'_of_isIso_Q_map _ _ h4)
   have h6 : QuasiIso
-      ((_root_.DifferentialGradedModule.forgetToCochainComplex (A'.sectionAlgebra U')).map
+      ((Stacks.DifferentialGradedModule.forgetToCochainComplex (A'.sectionAlgebra U')).map
       (DifferentialGraded.Bimodule.compIso ψ χ (φ'.sectionHom U') (hτ U') X).hom ≫
-      (_root_.DifferentialGradedModule.forgetToCochainComplex (A'.sectionAlgebra U')).map
+      (Stacks.DifferentialGradedModule.forgetToCochainComplex (A'.sectionAlgebra U')).map
         ((DifferentialGraded.Bimodule.tensorCompFunctor
           (DifferentialGraded.Bimodule.regular χ)).map p)) := inferInstance
   rwa [← Functor.map_comp, ← refineSections_eq_compIso_hom_comp] at h6
@@ -325,7 +327,7 @@ theorem isIso_refineDerived_app (K : derivedCategory.{u, m, m} A) (hK : Chaotic.
       Arrow.isoMk ((pullbackSystem φ' P).sectionsIso U') ((pullbackSystem φ P).sectionsIso U')
         (sectionMap_refineCounit φ φ' τ hτ P U').symm
     exact (quasiIso_iff_of_arrow_mk_iso _ _
-      ((_root_.DifferentialGradedModule.forgetToCochainComplex
+      ((Stacks.DifferentialGradedModule.forgetToCochainComplex
         (A'.sectionAlgebra U')).mapArrow.mapIso w)).2
       (quasiIso_refineSections φ φ' τ hτ P U' (hs _) (hs _) (hQC (τ.app U')))
   have : IsIso ((toDerivedCategory.{u, m, m} A').map
@@ -349,3 +351,4 @@ def chaoticQCPullbackRefineIso : chaoticQCPullback φ' ≅ chaoticQCPullback φ 
     (fun f => ObjectProperty.hom_ext _ ((refineDerived φ φ' τ hτ).naturality f.hom))
 
 end SheafOfModules.DifferentialGradedModule
+end Stacks

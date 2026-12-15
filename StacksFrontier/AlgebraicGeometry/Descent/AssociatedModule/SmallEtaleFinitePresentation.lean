@@ -100,17 +100,19 @@ and it is why the index type is raised by `ULift`, exactly as in
 * [Stacks Project, Tag 03DV](https://stacks.math.columbia.edu/tag/03DV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace SmallEtale
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The transport of a finite presentation to a member of the covering, on the small étale
 site.**  A finite presentation of the restriction of an `𝒪_S`-module `𝓕` to an open `V` of `S`
@@ -246,7 +248,7 @@ theorem isFinitePresentation_of_presentation_associatedModule (𝓕 : S.Modules)
 `S`.  This is `AlgebraicGeometry.SmallEtale.coveringHypercover` together with
 `AlgebraicGeometry.SmallEtale.presieve₀_mem_fpqcPrecoverage_coveringHypercover`. -/
 def coveringFpqcCover {I : Type w} (X : I → SmallEtale B S hS)
-    (hX : (topology B S hS).CoversTop X) : S.Cover.{w} Scheme.fpqcPrecoverage where
+    (hX : (topology B S hS).CoversTop X) : S.Cover.{w} AlgebraicGeometry.Scheme.fpqcPrecoverage where
   toPreZeroHypercover := coveringHypercover B S hS X
   mem₀ := presieve₀_mem_fpqcPrecoverage_coveringHypercover B S hS X hX
 
@@ -282,14 +284,14 @@ theorem isFinitePresentation_of_isFinitePresentation_associatedModule (𝓕 : S.
     inferInstanceAs ((objRestrictEquivalence B S hS (q.X i)).functor.IsEquivalence)
   have hf : (coveringFpqcCover B S hS q.X q.coversTop).f i = objHom B S hS (q.X i) := rfl
   rw [hf]
-  have hqc : ((Scheme.Modules.pullback (objHom B S hS (q.X i))).obj 𝓕).IsQuasicoherent :=
+  have hqc : ((AlgebraicGeometry.Scheme.Modules.pullback (objHom B S hS (q.X i))).obj 𝓕).IsQuasicoherent :=
     Stacks.Modules.isQuasicoherent_pullback (objHom B S hS (q.X i)) 𝓕 h𝓕
   let e2 := (associatedModuleObjRestrictObjIso B S hS (q.X i) 𝓕).symm
   have := Stacks.SheafOfModules.LocalCokernel.mapFinitePresentation_isFinite (q.presentation i)
     (objRestrictFunctor B S hS (q.X i)) (Iso.refl _)
   exact isFinitePresentation_of_presentation_associatedModule B (objScheme B S hS (q.X i))
     (contains_objScheme B S hS (q.X i))
-    ((Scheme.Modules.pullback (objHom B S hS (q.X i))).obj 𝓕) hqc
+    ((AlgebraicGeometry.Scheme.Modules.pullback (objHom B S hS (q.X i))).obj 𝓕) hqc
     ((Stacks.SheafOfModules.LocalCokernel.mapFinitePresentation (q.presentation i)
       (objRestrictFunctor B S hS (q.X i)) (Iso.refl _)).ofIsIso e2.hom) inferInstance
 
@@ -317,3 +319,4 @@ end SmallEtale
 end AlgebraicGeometry
 
 end
+end Stacks

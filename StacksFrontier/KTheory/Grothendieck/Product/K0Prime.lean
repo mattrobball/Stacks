@@ -28,6 +28,7 @@ sequences.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 /-- **(A') Forward map, K'₀.** Base change along the two
@@ -585,3 +586,4 @@ theorem K0prime_product (R1 R2 : Type u) [CommRing R1] [CommRing R2]
           ( K0prime.baseChangeMk (RingHom.fst R1 R2) M.module,
             K0prime.baseChangeMk (RingHom.snd R1 R2) M.module ) :=
   K0prime_prod R1 R2
+end Stacks

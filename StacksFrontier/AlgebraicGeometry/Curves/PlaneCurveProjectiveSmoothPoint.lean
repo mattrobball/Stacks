@@ -97,7 +97,7 @@ which it is smooth and whose residue field is a finite **separable** extension o
 at most `d`. -/
 @[stacks 0CCU]
 theorem exists_isClosed_smoothAt_isSeparable_finrank_le_totalDegree [Infinite k]
-    (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion i]
+    (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion i]
     {d : ℕ} (F : MvPolynomial (Fin 3) k) (hF0 : F ≠ 0)
     (hF : F ∈ MvPolynomial.homogeneousSubmodule (Fin 3) k (d • 1))
     (hideal : AlgebraicGeometry.ProjectiveSpectrum.Proj.idealOfClosedSubscheme
@@ -220,7 +220,7 @@ theorem exists_isClosed_smoothAt_isSeparable_finrank_le_totalDegree [Infinite k]
     RingEquiv.ofBijective (algebraMap _ _)
       (Ideal.bijective_algebraMap_quotient_residueField _)
   let Φ : (MvPolynomial (Fin 2) k ⧸ m) ≃+* Z.residueField z :=
-    ((ΦQm.symm.trans Φ₂).trans Φ₃).trans (hU.residueFieldEquiv z hz)
+    ((ΦQm.symm.trans Φ₂).trans Φ₃).trans ((AlgebraicGeometry.IsAffineOpen.residueFieldEquiv hU z hz))
   let algκ : Algebra k (Z.residueField z) :=
     ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ fZ.appTop ≫ Z.Γevaluation z).hom.toAlgebra
   have hevalmor : fZ.appLE ⊤ U le_top ≫ Z.evaluation U z hz =
@@ -236,10 +236,10 @@ theorem exists_isClosed_smoothAt_isSeparable_finrank_le_totalDegree [Infinite k]
   have hΦ : ∀ r : k, Φ (algebraMap k (MvPolynomial (Fin 2) k ⧸ m) r) =
       algebraMap k (Z.residueField z) r := by
     intro r
-    change (hU.residueFieldEquiv z hz) (Φ₃ (Φ₂ (ΦQm.symm
+    change ((AlgebraicGeometry.IsAffineOpen.residueFieldEquiv hU z hz)) (Φ₃ (Φ₂ (ΦQm.symm
       (Ideal.Quotient.mk m (MvPolynomial.C r))))) = _
     rw [DoubleQuot.quotQuotEquivQuotOfLE_symm_mk]
-    change (hU.residueFieldEquiv z hz) (Φ₃ (Φ₂ (Ideal.Quotient.mk Qm
+    change ((AlgebraicGeometry.IsAffineOpen.residueFieldEquiv hU z hz)) (Φ₃ (Φ₂ (Ideal.Quotient.mk Qm
       (Ideal.Quotient.mk (Ideal.span {g}) (MvPolynomial.C r))))) = _
     rw [show Φ₂ (Ideal.Quotient.mk Qm (Ideal.Quotient.mk (Ideal.span {g})
         (MvPolynomial.C r))) =
@@ -248,8 +248,8 @@ theorem exists_isClosed_smoothAt_isSeparable_finrank_le_totalDegree [Infinite k]
       Ideal.quotientEquiv_mk _ _ _ _ _,
       show εₐ (Ideal.Quotient.mk (Ideal.span {g}) (MvPolynomial.C r)) =
         algebraMap k Γ(Z, U) r from hεalg r]
-    change (hU.residueFieldEquiv z hz) (algebraMap Γ(Z, U) _ (algebraMap k Γ(Z, U) r)) = _
-    rw [hU.residueFieldEquiv_algebraMap z hz]
+    change ((AlgebraicGeometry.IsAffineOpen.residueFieldEquiv hU z hz)) (algebraMap Γ(Z, U) _ (algebraMap k Γ(Z, U) r)) = _
+    rw [(AlgebraicGeometry.IsAffineOpen.residueFieldEquiv_algebraMap hU z hz)]
     exact heval r
   let Φₐ : (MvPolynomial (Fin 2) k ⧸ m) ≃ₐ[k] Z.residueField z := AlgEquiv.ofCommutes Φ hΦ
   have hfinκ : Module.Finite k (Z.residueField z) := Module.Finite.equiv Φₐ.toLinearEquiv
@@ -259,7 +259,7 @@ theorem exists_isClosed_smoothAt_isSeparable_finrank_le_totalDegree [Infinite k]
   have hrankκ : Module.finrank k (Z.residueField z) ≤ F.totalDegree := by
     rw [← Φₐ.toLinearEquiv.finrank_eq]
     exact hrank.trans (Stacks.ProjectiveChart.totalDegree_dehomCoeff_le k j F)
-  exact ⟨z, isClosed_singleton_of_module_finite_residueField fZ z hfinκ,
+  exact ⟨z, AlgebraicGeometry.isClosed_singleton_of_module_finite_residueField fZ z hfinκ,
     (hsm z hz Qm hPeq).mpr
       ((isSmoothAt_iff_exists_pderiv_notMem hg0 hgu Qm).mpr ⟨i', by rwa [hcomapQm]⟩),
     hfinκ, hsepκ, hrankκ⟩

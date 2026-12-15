@@ -229,7 +229,7 @@ theorem bivariantCommute_flatPullbackBivariantClass :
       pullback.fst f₁ (pullback.fst f₂ t ≫ f₂) ≫ (f₁ ≫ sX) := by
     rw [Category.assoc, ← Category.assoc ((pullback.congrHom (rfl : f₂ = f₂) e).inv), hinv_fst]
     exact commuteComparisonHom_comp_structureMorphism C sX f₁ f₂ t
-  have hsq : pullback.snd f₁ (pullback.fst f₂ t ≫ f₂) ≫ 𝟙 (pullback f₂ t) =
+  have hsq : pullback.snd f₁ (pullback.fst f₂ t ≫ f₂) ≫ 𝟙 (Limits.pullback f₂ t) =
       (commuteComparisonHom f₁ f₂ t ≫ (pullback.congrHom (rfl : f₂ = f₂) e).inv) ≫
         bivariantBaseChangeMap f₂ t (pullback.snd f₁ t) := by
     refine pullback.hom_ext ?_ ?_
@@ -291,7 +291,7 @@ theorem bivariantCommute_flatPullbackBivariantClass :
   -- the isomorphism case of Stacks 02RG, moving that flat pullback onto `Z₁ ×_X (Z₂ ×_X T)`
   have hII := flatPullbackChow_chowPushforwardOfIso C ((pullback.fst f₂ t ≫ f₂) ≫ sX)
     (pullback.fst f₁ (pullback.fst f₂ t ≫ f₂) ≫ (f₁ ≫ sX)) ((pullback.fst f₂ t ≫ f₂) ≫ sX)
-    (pullback.fst f₂ (pullback.snd f₁ t ≫ t) ≫ (f₂ ≫ sX)) (𝟙 (pullback f₂ t))
+    (pullback.fst f₂ (pullback.snd f₁ t ≫ t) ≫ (f₂ ≫ sX)) (𝟙 (Limits.pullback f₂ t))
     (Category.id_comp _)
     (commuteComparisonHom f₁ f₂ t ≫ (pullback.congrHom (rfl : f₂ = f₂) e).inv) hu₁
     (pullback.snd f₁ (pullback.fst f₂ t ≫ f₂)) hd

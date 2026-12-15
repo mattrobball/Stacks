@@ -79,7 +79,7 @@ variable {X Y : Scheme.{u}} (g : Y ⟶ (fieldChowSituation k).S) [LocallyOfFinit
   (x : (fieldChowSituation k).S ⟶ X) (hx : x ≫ f = 𝟙 _)
 
 /-- The slice `(1, x) : Y ⟶ Y ×_k X` through a rational point `x` of `X`. -/
-def sectionSlice : Y ⟶ pullback g f :=
+def sectionSlice : Y ⟶ Limits.pullback g f :=
   pullback.lift (𝟙 Y) (g ≫ x) (by rw [Category.id_comp, Category.assoc, hx, Category.comp_id])
 
 omit [LocallyOfFiniteType g] [LocallyOfFiniteType f] in
@@ -159,13 +159,13 @@ variable {X : Scheme.{u}} (f : X ⟶ (fieldChowSituation k).S) [LocallyOfFiniteT
   (x x' : (fieldChowSituation k).S ⟶ X) (hx : x ≫ f = 𝟙 _) (hx' : x' ≫ f = 𝟙 _)
 
 /-- `Spec k` is a variety over `k`. -/
-instance isVariety_id_spec : IsVariety k (𝟙 (Spec (.of k))) where
+instance isVariety_id_spec : AlgebraicGeometry.IsVariety k (𝟙 (Spec (.of k))) where
 
 /-- Over an algebraically closed field, the `n`-fold fibre power of a variety of dimension `d`
 is a variety of dimension `n d`. -/
-theorem isVariety_smashPointDifference [IsAlgClosed k] [IsVariety k f] (d : ℕ)
+theorem isVariety_smashPointDifference [IsAlgClosed k] [AlgebraicGeometry.IsVariety k f] (d : ℕ)
     (hd : topologicalKrullDim X = (d : WithBot ℕ∞)) (n : ℕ) :
-    IsVariety k (smashPointDifference k f x x' hx hx' n).Y.hom ∧
+    AlgebraicGeometry.IsVariety k (smashPointDifference k f x x' hx hx' n).Y.hom ∧
       topologicalKrullDim (smashPointDifference k f x x' hx hx' n).Y.left =
         ((n * d : ℕ) : WithBot ℕ∞) := by
   induction n with
@@ -173,13 +173,13 @@ theorem isVariety_smashPointDifference [IsAlgClosed k] [IsVariety k f] (d : ℕ)
     refine ⟨isVariety_id_spec k, ?_⟩
     change topologicalKrullDim (Spec (.of k)) = _
     rw [zero_mul, Nat.cast_zero]
-    exact topologicalKrullDim_eq_zero_of_subsingleton
+    exact AlgebraicGeometry.topologicalKrullDim_eq_zero_of_subsingleton
   | succ n ih =>
     obtain ⟨hv, hdim⟩ := ih
-    refine ⟨isVariety_pullback k _ f, ?_⟩
+    refine ⟨AlgebraicGeometry.isVariety_pullback k _ f, ?_⟩
     change topologicalKrullDim
-      ↑(pullback (smashPointDifference k f x x' hx hx' n).Y.hom f : Scheme.{u}) = _
-    rw [topologicalKrullDim_pullback_of_isVariety k, hdim, hd, ← Nat.cast_add, add_mul, one_mul]
+      ↑(Limits.pullback (smashPointDifference k f x x' hx hx' n).Y.hom f : Scheme.{u}) = _
+    rw [AlgebraicGeometry.topologicalKrullDim_pullback_of_isVariety k, hdim, hd, ← Nat.cast_add, add_mul, one_mul]
 
 end Variety
 
@@ -370,7 +370,7 @@ dimension one over `k`, `x`, `x'` rational points and `ℒ` invertible on `X` wi
   `αₙ = c₁(pr₀^*ℒ) ∩ ⋯ ∩ c₁(pr_{n-1}^*ℒ) ∩ [Xⁿ]`   in `CH_0(Xⁿ)`,
 
 the fundamental class `[Xⁿ]` taken in the degree `0 + n` the iterated cap product starts from. -/
-theorem smashPointDifference_cycle_eq_iteratedChernCapOnChow [IsAlgClosed k] [IsVariety k f]
+theorem smashPointDifference_cycle_eq_iteratedChernCapOnChow [IsAlgClosed k] [AlgebraicGeometry.IsVariety k f]
     (hdim : topologicalKrullDim X = 1) (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (hL : (invCap (fieldChowSituation k) f L).capOnChow (fieldChowSituation k) f 0
@@ -400,9 +400,9 @@ theorem smashPointDifference_cycle_eq_iteratedChernCapOnChow [IsAlgClosed k] [Is
       (by rw [hdim]; rfl) n
     have hg : AlgebraicGeometry.RelativeDimension
         (smashPointDifference k f x x' hx hx' n).Y.hom n :=
-      relativeDimension_of_flat_of_isVariety k _ (𝟙 _) _ (Category.comp_id _) n (by
+      AlgebraicGeometry.relativeDimension_of_flat_of_isVariety k _ (𝟙 _) _ (Category.comp_id _) n (by
         rw [hdY, mul_one]
-        rw [topologicalKrullDim_eq_zero_of_subsingleton, zero_add])
+        rw [AlgebraicGeometry.topologicalKrullDim_eq_zero_of_subsingleton, zero_add])
     have hrel : AlgebraicGeometry.RelativeDimension
         (pullback.snd (smashPointDifference k f x x' hx hx' n).Y.hom f) n :=
       relativeDimension_pullbackSnd _ hg f
@@ -527,7 +527,7 @@ instance locallyOfFiniteType_smashProjection (n : ℕ) (i : Fin n) :
     LocallyOfFiniteType (smashProjection k f x x' hx hx' n i) := by
   have : LocallyOfFiniteType (smashProjection k f x x' hx hx' n i ≫ f) := by
     rw [smashProjection_comp]; infer_instance
-  exact LocallyOfFiniteType.of_comp (f := smashProjection k f x x' hx hx' n i) (g := f) this
+  exact AlgebraicGeometry.LocallyOfFiniteType.of_comp (f := smashProjection k f x x' hx hx' n i) (g := f) this
 
 end Smash
 

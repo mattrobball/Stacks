@@ -52,19 +52,21 @@ depend on `S`: it says that `F` is represented by a scheme affine over `T`
 * [Stacks Project, Tag 0GQE](https://stacks.math.columbia.edu/tag/0GQE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Affineness of the structural morphism of an algebraic space, independently of the base -/
 
 section Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Affineness of an algebraic space over `T` does not depend on the base.** Let `T` be a scheme
 over `S` and `A` an algebraic space over `T`. Its structural morphism, read as a morphism of
@@ -95,7 +97,7 @@ theorem isAffineHom_algebraicSpaceMap_iff (T : BigFppfOver B S hS)
     have hw : j.hom.left ≫ yoneda.map P = (E.functor.obj A).hom := Over.w j.hom
     have hP : Space.IsAffineHom B S hS (yoneda.map P) :=
       Space.isAffineHom_of_presheaf
-        ((Space.presheaf_yoneda_map_iff B S hS isAffineHom_isStableUnderBaseChange P).2 hZ)
+        ((Space.presheaf_yoneda_map_iff B S hS AlgebraicGeometry.isAffineHom_isStableUnderBaseChange P).2 hZ)
     have hj : IsIso j.hom.left := inferInstanceAs (IsIso ((Over.forget _).mapIso j).hom)
     have := Space.isAffineHom_comp B S hS _ _ (Space.isAffineHom_of_isIso j.hom.left) hP
     rwa [hw] at this
@@ -106,7 +108,7 @@ end Space
 
 section ConstructionA
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
 
 /-- **Affineness in the sense of Stacks 04XB is unchanged by Construction A.** A 1-morphism of
@@ -119,21 +121,21 @@ algebraic space is the same object on both sides, and its structural morphism is
 exactly when it is affine over `S'` by
 `AlgebraicGeometry.Stack.isAffineHom_algebraicSpaceMap_iff`. -/
 theorem isAffineHom_changeBaseHom_iff
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴) :
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴) :
     Stack.IsAffineHom B S' hS' (changeBaseHom B S S' hS hS' g f) ↔
       Stack.IsAffineHom B S hS f := by
   constructor
   · rintro hbig U y hy F hF ⟨E⟩
     have key := hbig ((Over.map g).obj U) y
       (comp_changeBase_p_eq_map B S S' hS hS' g 𝒴.val U y hy) F hF
-      ⟨TwoFibreProductOver.unrelocalizeFstEquivalenceOver_trans g hy f.hom.w E⟩
+      ⟨CategoryTheory.TwoFibreProductOver.unrelocalizeFstEquivalenceOver_trans g hy f.hom.w E⟩
     exact ((isAffineHom_algebraicSpaceMap_iff B S' hS' ((Over.map g).obj U) F hF).trans
       (isAffineHom_algebraicSpaceMap_iff B S hS U F hF).symm).1 key
   · rintro hsmall U' y hy' F hF ⟨E'⟩
     obtain ⟨h₀, hy, hg⟩ := exists_comp_p_eq_map_of_changeBase B S S' hS hS' g 𝒴.val U' y hy'
     rw [← hg, Over.mapComp_eq] at E'
     have key := hsmall (Over.mk h₀) y hy F hF
-      ⟨TwoFibreProductOver.fstEquivalenceOver_trans g hy f.hom.w E'⟩
+      ⟨CategoryTheory.TwoFibreProductOver.fstEquivalenceOver_trans g hy f.hom.w E'⟩
     exact ((isAffineHom_algebraicSpaceMap_iff B S' hS' U' F hF).trans
       (isAffineHom_algebraicSpaceMap_iff B S hS (Over.mk h₀) F hF).symm).2 key
 
@@ -159,7 +161,7 @@ end ConstructionA
 
 section SchemeStack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A morphism of the site with affine underlying morphism of schemes induces an affine
 1-morphism of the represented algebraic stacks** (Stacks 0CHQ). Affineness of morphisms of
@@ -181,9 +183,9 @@ theorem AlgebraicStacks.isAffineHom_schemeStackMap {U V : BigFppfOver B S hS} (�
   exact ⟨isRepresentableByAlgebraicSpaces_schemeFibredCategoryMap B S hS φ,
     hasRelativeProperty_schemeFibredCategoryMap.{u, w} B S hS (Space.affineMorphismProperty B S hS)
       φ (Space.isAffineHom_of_presheaf
-        ((Space.presheaf_yoneda_map_iff B S hS isAffineHom_isStableUnderBaseChange φ).2 hφ))⟩
+        ((Space.presheaf_yoneda_map_iff B S hS AlgebraicGeometry.isAffineHom_isStableUnderBaseChange φ).2 hφ))⟩
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **An affine scheme, as an algebraic stack, is affine over `Spec ℤ`.** For an object `U` of the
 big fppf site of `S` with affine underlying scheme, the structure morphism of Stacks 050D of the
@@ -197,45 +199,45 @@ formed with the 1-morphism induced by `U ⟶ Spec ℤ` commutes strictly; that 1
 since `U` and `Spec ℤ` are affine, and affineness passes along the square by Stacks 0457. -/
 theorem AlgebraicStacks.isAffineHom_structureMorphism_viewOverIntegers (U : BigFppfOver B S hS)
     (hU : IsAffineOver B S hS U) :
-    AlgebraicStacks.IsAffineHom B (⊤_ Scheme.{u}) hZ
-      (structureMorphism.{u, w} B (⊤_ Scheme.{u}) hZ
+    AlgebraicStacks.IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (structureMorphism.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
         (AlgebraicStacks.viewOverIntegers B S hS hZ (schemeStack.{u, w} B S hS U))) := by
   let g₀ : B.obj hS ⟶ B.obj hZ := ⟨terminal.from S⟩
-  let U' : BigFppfOver B (⊤_ Scheme.{u}) hZ := (Over.map g₀).obj U
+  let U' : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ := (Over.map g₀).obj U
   let φ : U' ⟶ Over.mk (𝟙 (B.obj hZ)) := Over.homMk U'.hom (Category.comp_id _)
   have hφaff : _root_.AlgebraicGeometry.IsAffineHom
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map φ) :=
-    have : IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj U') := hU
-    have : IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj
-      (Over.mk (𝟙 (B.obj hZ)))) := inferInstanceAs (IsAffine (⊤_ Scheme.{u}))
-    isAffineHom_of_isAffine _
-  have hφ := isAffineHom_schemeStackMap.{u, w} B (⊤_ Scheme.{u}) hZ φ hφaff
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map φ) :=
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj U') := hU
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj
+      (Over.mk (𝟙 (B.obj hZ)))) := inferInstanceAs (AlgebraicGeometry.IsAffine (⊤_ AlgebraicGeometry.Scheme.{u}))
+    AlgebraicGeometry.isAffineHom_of_isAffine _
+  have hφ := isAffineHom_schemeStackMap.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ φ hφaff
   let 𝒱 := AlgebraicStacks.viewOverIntegers B S hS hZ (schemeStack.{u, w} B S hS U)
-  let a : (schemeFibredCategory B (⊤_ Scheme.{u}) hZ U').val ⥤ᵇ 𝒱.val.val :=
-    factorSliceInverse B S (⊤_ Scheme.{u}) hS hZ g₀ U
+  let a : (schemeFibredCategory B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ U').val ⥤ᵇ 𝒱.val.val :=
+    factorSliceInverse B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g₀ U
   have ha : Functor.IsEquivalence a.toFunctor :=
-    isEquivalence_factorSliceInverse B S (⊤_ Scheme.{u}) hS hZ g₀ U
+    isEquivalence_factorSliceInverse B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g₀ U
   have hstr : (Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
-      (BasedFunctor.comp a (structureMorphism.{u, w} B (⊤_ Scheme.{u}) hZ 𝒱).hom.hom)) :
-        schemeStack.{u, w} B (⊤_ Scheme.{u}) hZ U' ⟶ _) =
-      schemeStackMap.{u, w} B (⊤_ Scheme.{u}) hZ φ :=
+      (BasedFunctor.comp a (structureMorphism.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ 𝒱).hom.hom)) :
+        schemeStack.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ U' ⟶ _) =
+      schemeStackMap.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ φ :=
     (eq_structureMorphism _ _ _ _ _).trans (eq_structureMorphism _ _ _ _ _).symm
-  have hα : BasedFunctor.comp a (structureMorphism.{u, w} B (⊤_ Scheme.{u}) hZ 𝒱).hom.hom =
-      BasedFunctor.comp (schemeStackMap.{u, w} B (⊤_ Scheme.{u}) hZ φ).hom.hom
+  have hα : BasedFunctor.comp a (structureMorphism.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ 𝒱).hom.hom =
+      BasedFunctor.comp (schemeStackMap.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ φ).hom.hom
         (BasedFunctor.id _) := by
     rw [← hstr]
     rfl
   have hb : Functor.IsEquivalence (BasedFunctor.id
-      (schemeStack.{u, w} B (⊤_ Scheme.{u}) hZ (Over.mk (𝟙 (B.obj hZ)))).val.val).toFunctor :=
+      (schemeStack.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (Over.mk (𝟙 (B.obj hZ)))).val.val).toFunctor :=
     inferInstanceAs (Functor.IsEquivalence (𝟭 _))
-  exact ⟨(isRepresentableByAlgebraicSpaces_iff_of_equivalences B (⊤_ Scheme.{u}) hZ
-      (schemeStackMap.{u, w} B (⊤_ Scheme.{u}) hZ φ).hom.hom
-      (structureMorphism.{u, w} B (⊤_ Scheme.{u}) hZ 𝒱).hom.hom a (BasedFunctor.id _)
+  exact ⟨(isRepresentableByAlgebraicSpaces_iff_of_equivalences B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (schemeStackMap.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ φ).hom.hom
+      (structureMorphism.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ 𝒱).hom.hom a (BasedFunctor.id _)
       (eqToIso hα)).2 hφ.1,
-    relativeProperty_of_equivalences_symm B (⊤_ Scheme.{u}) hZ
-      (Space.affineMorphismProperty B (⊤_ Scheme.{u}) hZ)
-      (schemeStackMap.{u, w} B (⊤_ Scheme.{u}) hZ φ).hom.hom
-      (structureMorphism.{u, w} B (⊤_ Scheme.{u}) hZ 𝒱).hom.hom a (BasedFunctor.id _)
+    relativeProperty_of_equivalences_symm B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (Space.affineMorphismProperty B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+      (schemeStackMap.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ φ).hom.hom
+      (structureMorphism.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ 𝒱).hom.hom a (BasedFunctor.id _)
       (eqToIso hα) hφ.2⟩
 
 /-- **Stacks 0GQE over `Spec ℤ`, for a 1-morphism out of an affine scheme.** Let `𝒳` be an
@@ -253,26 +255,26 @@ Construction A (`AlgebraicGeometry.Stack.AlgebraicStacks.isAffineHom_constructio
 @[ega "II 1.2.3" "more general"]
 theorem AlgebraicStacks.isAffineHom_of_isAffineHom_diagonal_viewOverIntegers
     {U : BigFppfOver B S hS} (hU : IsAffineOver B S hS U) {𝒳 : AlgebraicStacks.{u, w} B S hS}
-    (hΔ : Stack.IsAffineHom B (⊤_ Scheme.{u}) hZ
-      (diagonal.{u, u, u + 1} B (⊤_ Scheme.{u}) hZ
+    (hΔ : Stack.IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (diagonal.{u, u, u + 1} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
         (AlgebraicStacks.viewOverIntegers B S hS hZ 𝒳).val))
     (g : schemeStack.{u, w} B S hS U ⟶ 𝒳) :
     AlgebraicStacks.IsAffineHom B S hS g := by
   let 𝒳' := AlgebraicStacks.viewOverIntegers B S hS hZ 𝒳
   let g' := viewOverIntegersHom B S hS hZ g
-  have hrel : Stack.IsAffineHom B (⊤_ Scheme.{u}) hZ
-      (relativeDiagonalAlgebraicStacks B (⊤_ Scheme.{u}) hZ
-        (structureMorphism.{u, w} B (⊤_ Scheme.{u}) hZ 𝒳')).hom :=
-    (relativeProperty_diagonal_iff_relativeDiagonal_structureMorphism B (⊤_ Scheme.{u}) hZ 𝒳'
-      (fun _ _ f => Space.IsAffineHom B (⊤_ Scheme.{u}) hZ f.hom)).mp hΔ
-  have hg' : AlgebraicStacks.IsAffineHom B (⊤_ Scheme.{u}) hZ g' :=
-    isAffineHom_of_comp_of_isAffineHom_relativeDiagonal B (⊤_ Scheme.{u}) hZ g'
-      (structureMorphism.{u, w} B (⊤_ Scheme.{u}) hZ
+  have hrel : Stack.IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (relativeDiagonalAlgebraicStacks B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+        (structureMorphism.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ 𝒳')).hom :=
+    (relativeProperty_diagonal_iff_relativeDiagonal_structureMorphism B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ 𝒳'
+      (fun _ _ f => Space.IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f.hom)).mp hΔ
+  have hg' : AlgebraicStacks.IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ g' :=
+    isAffineHom_of_comp_of_isAffineHom_relativeDiagonal B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ g'
+      (structureMorphism.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
         (AlgebraicStacks.viewOverIntegers B S hS hZ (schemeStack.{u, w} B S hS U)))
-      (structureMorphism.{u, w} B (⊤_ Scheme.{u}) hZ 𝒳')
-      (eqToIso (comp_structureMorphism B (⊤_ Scheme.{u}) hZ g').symm)
+      (structureMorphism.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ 𝒳')
+      (eqToIso (comp_structureMorphism B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ g').symm)
       (isAffineHom_structureMorphism_viewOverIntegers.{u, w} B S hS hZ U hU) hrel
-  exact (isAffineHom_constructionA_iff B S (⊤_ Scheme.{u}) hS hZ
+  exact (isAffineHom_constructionA_iff B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
     (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ) g).1 hg'
 
 end SchemeStack
@@ -280,3 +282,4 @@ end SchemeStack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

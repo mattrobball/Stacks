@@ -62,15 +62,17 @@ equal and no transport is needed.
 * [Stacks Project, Tag 06R7](https://stacks.math.columbia.edu/tag/06R7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An open subset of the point space containing every finite type point is everything.**
 
@@ -122,3 +124,4 @@ theorem isSurjective_of_finiteTypePoints_subset_range
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

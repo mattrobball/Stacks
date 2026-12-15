@@ -21,35 +21,37 @@ composite.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf (ringedSpaceHom)
 
 attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 
 variable {T T' : BigFppfOver B S hS} (h : T' ⟶ T)
 variable (N M : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-  (hN : N.IsQuasicoherentOnSite) (hM : M.IsQuasicoherentOnSite)
+  (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
 
 /-- Hypothesis 12 of `AlgebraicGeometry.Space.zariskiReadingTensorSquareMateAux`: the transpose of
 the mate at `𝒩`, as a term whose type fixes the spelling of its factors. -/
 theorem zariskiReadingTensorSquareMate_12Aux (h₀ : T' ⟶ T)
     (N₀ M₀ : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN₀ : N₀.IsQuasicoherentOnSite) (hM₀ : M₀.IsQuasicoherentOnSite) :
+    (hN₀ : (SheafOfModules.IsQuasicoherentOnSite N₀)) (hM₀ : (SheafOfModules.IsQuasicoherentOnSite M₀)) :
     type_of% (fun a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 =>
-        (comp_eq_comp_of_heq (Adjunction.map_equivalenceMateApp_comp_counit
+        (CategoryTheory.comp_eq_comp_of_heq (CategoryTheory.Adjunction.map_equivalenceMateApp_comp_counit
         (representedReindexEquivalenceTopos T) (representedReindexEquivalenceTopos T')
       (representedSquareFactorizationTopos h₀) N₀) a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 :
           HypothesisOf₂₀_12 (zariskiReadingTensorSquareMateAux h₀ N₀ M₀ hN₀ hM₀))) :=
   fun a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 =>
-      (comp_eq_comp_of_heq (Adjunction.map_equivalenceMateApp_comp_counit
+      (CategoryTheory.comp_eq_comp_of_heq (CategoryTheory.Adjunction.map_equivalenceMateApp_comp_counit
       (representedReindexEquivalenceTopos T) (representedReindexEquivalenceTopos T')
     (representedSquareFactorizationTopos h₀) N₀) a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 :
         HypothesisOf₂₀_12 (zariskiReadingTensorSquareMateAux h₀ N₀ M₀ hN₀ hM₀))
@@ -58,10 +60,10 @@ theorem zariskiReadingTensorSquareMate_12Aux (h₀ : T' ⟶ T)
 fixes the spelling of its factors. -/
 theorem zariskiReadingTensorSquareMate_12_9Aux (h₀ : T' ⟶ T)
     (N₀ M₀ : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN₀ : N₀.IsQuasicoherentOnSite) (hM₀ : M₀.IsQuasicoherentOnSite) :
-    type_of% (fun a1 a2 a3 a4 a5 a6 a7 a8 => (NatTrans.app_heq_of_heq a1 a2 a3 a4 a5 a6 a7 a8 :
+    (hN₀ : (SheafOfModules.IsQuasicoherentOnSite N₀)) (hM₀ : (SheafOfModules.IsQuasicoherentOnSite M₀)) :
+    type_of% (fun a1 a2 a3 a4 a5 a6 a7 a8 => (CategoryTheory.NatTrans.app_heq_of_heq a1 a2 a3 a4 a5 a6 a7 a8 :
         HypothesisOf₁₀_9 (zariskiReadingTensorSquareMate_12Aux h₀ N₀ M₀ hN₀ hM₀))) :=
-  fun a1 a2 a3 a4 a5 a6 a7 a8 => (NatTrans.app_heq_of_heq a1 a2 a3 a4 a5 a6 a7 a8 :
+  fun a1 a2 a3 a4 a5 a6 a7 a8 => (CategoryTheory.NatTrans.app_heq_of_heq a1 a2 a3 a4 a5 a6 a7 a8 :
       HypothesisOf₁₀_9 (zariskiReadingTensorSquareMate_12Aux h₀ N₀ M₀ hN₀ hM₀))
 
 /-- A factor of `AlgebraicGeometry.Space.zariskiReadingTensorSquareMate_12`. -/
@@ -82,14 +84,14 @@ theorem zariskiReadingTensorSquareMate_12 : HypothesisOf₂₀_12
 the mate at `ℳ`, as a term whose type fixes the spelling of its factors. -/
 theorem zariskiReadingTensorSquareMate_13Aux (h₀ : T' ⟶ T)
     (N₀ M₀ : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN₀ : N₀.IsQuasicoherentOnSite) (hM₀ : M₀.IsQuasicoherentOnSite) :
+    (hN₀ : (SheafOfModules.IsQuasicoherentOnSite N₀)) (hM₀ : (SheafOfModules.IsQuasicoherentOnSite M₀)) :
     type_of% (fun a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 =>
-        (comp_eq_comp_of_heq (Adjunction.map_equivalenceMateApp_comp_counit
+        (CategoryTheory.comp_eq_comp_of_heq (CategoryTheory.Adjunction.map_equivalenceMateApp_comp_counit
         (representedReindexEquivalenceTopos T) (representedReindexEquivalenceTopos T')
       (representedSquareFactorizationTopos h₀) M₀) a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 :
           HypothesisOf₂₀_13 (zariskiReadingTensorSquareMateAux h₀ N₀ M₀ hN₀ hM₀))) :=
   fun a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 =>
-      (comp_eq_comp_of_heq (Adjunction.map_equivalenceMateApp_comp_counit
+      (CategoryTheory.comp_eq_comp_of_heq (CategoryTheory.Adjunction.map_equivalenceMateApp_comp_counit
       (representedReindexEquivalenceTopos T) (representedReindexEquivalenceTopos T')
     (representedSquareFactorizationTopos h₀) M₀) a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 :
         HypothesisOf₂₀_13 (zariskiReadingTensorSquareMateAux h₀ N₀ M₀ hN₀ hM₀))
@@ -98,10 +100,10 @@ theorem zariskiReadingTensorSquareMate_13Aux (h₀ : T' ⟶ T)
 fixes the spelling of its factors. -/
 theorem zariskiReadingTensorSquareMate_13_9Aux (h₀ : T' ⟶ T)
     (N₀ M₀ : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN₀ : N₀.IsQuasicoherentOnSite) (hM₀ : M₀.IsQuasicoherentOnSite) :
-    type_of% (fun a1 a2 a3 a4 a5 a6 a7 a8 => (NatTrans.app_heq_of_heq a1 a2 a3 a4 a5 a6 a7 a8 :
+    (hN₀ : (SheafOfModules.IsQuasicoherentOnSite N₀)) (hM₀ : (SheafOfModules.IsQuasicoherentOnSite M₀)) :
+    type_of% (fun a1 a2 a3 a4 a5 a6 a7 a8 => (CategoryTheory.NatTrans.app_heq_of_heq a1 a2 a3 a4 a5 a6 a7 a8 :
         HypothesisOf₁₀_9 (zariskiReadingTensorSquareMate_13Aux h₀ N₀ M₀ hN₀ hM₀))) :=
-  fun a1 a2 a3 a4 a5 a6 a7 a8 => (NatTrans.app_heq_of_heq a1 a2 a3 a4 a5 a6 a7 a8 :
+  fun a1 a2 a3 a4 a5 a6 a7 a8 => (CategoryTheory.NatTrans.app_heq_of_heq a1 a2 a3 a4 a5 a6 a7 a8 :
       HypothesisOf₁₀_9 (zariskiReadingTensorSquareMate_13Aux h₀ N₀ M₀ hN₀ hM₀))
 
 /-- A factor of `AlgebraicGeometry.Space.zariskiReadingTensorSquareMate_13`. -/
@@ -122,9 +124,9 @@ theorem zariskiReadingTensorSquareMate_13 : HypothesisOf₂₀_13
 the mate at `𝒩 ⊗ ℳ`, as a term whose type fixes the spelling of its factors. -/
 theorem zariskiReadingTensorSquareMate_14Aux (h₀ : T' ⟶ T)
     (N₀ M₀ : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN₀ : N₀.IsQuasicoherentOnSite) (hM₀ : M₀.IsQuasicoherentOnSite) :
+    (hN₀ : (SheafOfModules.IsQuasicoherentOnSite N₀)) (hM₀ : (SheafOfModules.IsQuasicoherentOnSite M₀)) :
     type_of% (fun a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 =>
-        (comp_eq_comp_of_heq (Adjunction.map_equivalenceMateApp_comp_counit
+        (CategoryTheory.comp_eq_comp_of_heq (CategoryTheory.Adjunction.map_equivalenceMateApp_comp_counit
         (representedReindexEquivalenceTopos T) (representedReindexEquivalenceTopos T')
       (representedSquareFactorizationTopos h₀)
           (((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
@@ -133,7 +135,7 @@ theorem zariskiReadingTensorSquareMate_14Aux (h₀ : T' ⟶ T)
           a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 : HypothesisOf₂₀_14
           (zariskiReadingTensorSquareMateAux h₀ N₀ M₀ hN₀ hM₀))) :=
   fun a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 =>
-      (comp_eq_comp_of_heq (Adjunction.map_equivalenceMateApp_comp_counit
+      (CategoryTheory.comp_eq_comp_of_heq (CategoryTheory.Adjunction.map_equivalenceMateApp_comp_counit
       (representedReindexEquivalenceTopos T) (representedReindexEquivalenceTopos T')
     (representedSquareFactorizationTopos h₀)
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
@@ -145,10 +147,10 @@ theorem zariskiReadingTensorSquareMate_14Aux (h₀ : T' ⟶ T)
 fixes the spelling of its factors. -/
 theorem zariskiReadingTensorSquareMate_14_9Aux (h₀ : T' ⟶ T)
     (N₀ M₀ : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN₀ : N₀.IsQuasicoherentOnSite) (hM₀ : M₀.IsQuasicoherentOnSite) :
-    type_of% (fun a1 a2 a3 a4 a5 a6 a7 a8 => (NatTrans.app_heq_of_heq a1 a2 a3 a4 a5 a6 a7 a8 :
+    (hN₀ : (SheafOfModules.IsQuasicoherentOnSite N₀)) (hM₀ : (SheafOfModules.IsQuasicoherentOnSite M₀)) :
+    type_of% (fun a1 a2 a3 a4 a5 a6 a7 a8 => (CategoryTheory.NatTrans.app_heq_of_heq a1 a2 a3 a4 a5 a6 a7 a8 :
         HypothesisOf₁₀_9 (zariskiReadingTensorSquareMate_14Aux h₀ N₀ M₀ hN₀ hM₀))) :=
-  fun a1 a2 a3 a4 a5 a6 a7 a8 => (NatTrans.app_heq_of_heq a1 a2 a3 a4 a5 a6 a7 a8 :
+  fun a1 a2 a3 a4 a5 a6 a7 a8 => (CategoryTheory.NatTrans.app_heq_of_heq a1 a2 a3 a4 a5 a6 a7 a8 :
       HypothesisOf₁₀_9 (zariskiReadingTensorSquareMate_14Aux h₀ N₀ M₀ hN₀ hM₀))
 
 /-- A factor of `AlgebraicGeometry.Space.zariskiReadingTensorSquareMate_14`. -/
@@ -170,11 +172,11 @@ the inverse of Stacks 04M0 at `T` with tensor products, transposed to the counit
 type fixes the spelling of its factors. -/
 theorem zariskiReadingTensorSquareMate_15Aux (h₀ : T' ⟶ T)
     (N₀ M₀ : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN₀ : N₀.IsQuasicoherentOnSite) (hM₀ : M₀.IsQuasicoherentOnSite) :
+    (hN₀ : (SheafOfModules.IsQuasicoherentOnSite N₀)) (hM₀ : (SheafOfModules.IsQuasicoherentOnSite M₀)) :
     type_of% (fun a1 a2 a3 a4 a5 a6 a7 a8 =>
-        (comp_eq_of_heq (comp_comp_eq_of_eq
+        (CategoryTheory.comp_eq_of_heq (CategoryTheory.comp_comp_eq_of_eq
         (pullbackTensorIsoTransport_representedReindex_hom_eq T _ _)
-      (Equivalence.functor_map_inverseTensor_comp_counit
+      (CategoryTheory.Equivalence.functor_map_inverseTensor_comp_counit
           (representedSmallEtaleModuleEquivalence B S hS T)
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
             (representedSchemeCommRingStructureSheaf B S hS T))
@@ -183,9 +185,9 @@ theorem zariskiReadingTensorSquareMate_15Aux (h₀ : T' ⟶ T)
         (representedSmallEtaleModuleTensorIso B S hS T _ _))) a1 a2 a3 a4 a5 a6 a7 a8 :
             HypothesisOf₂₀_15 (zariskiReadingTensorSquareMateAux h₀ N₀ M₀ hN₀ hM₀))) :=
   fun a1 a2 a3 a4 a5 a6 a7 a8 =>
-      (comp_eq_of_heq (comp_comp_eq_of_eq
+      (CategoryTheory.comp_eq_of_heq (CategoryTheory.comp_comp_eq_of_eq
       (pullbackTensorIsoTransport_representedReindex_hom_eq T _ _)
-    (Equivalence.functor_map_inverseTensor_comp_counit
+    (CategoryTheory.Equivalence.functor_map_inverseTensor_comp_counit
         (representedSmallEtaleModuleEquivalence B S hS T)
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
           (representedSchemeCommRingStructureSheaf B S hS T))
@@ -198,21 +200,21 @@ theorem zariskiReadingTensorSquareMate_15Aux (h₀ : T' ⟶ T)
 fixes the spelling of its factors. -/
 theorem zariskiReadingTensorSquareMate_15_6Aux (h₀ : T' ⟶ T)
     (N₀ M₀ : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN₀ : N₀.IsQuasicoherentOnSite) (hM₀ : M₀.IsQuasicoherentOnSite) :
-    type_of% (fun a1 a2 a3 a4 a5 a6 a7 a8 => (Functor.map_heq_of_heq a1 a2 a3 a4 a5 a6 a7 a8 :
+    (hN₀ : (SheafOfModules.IsQuasicoherentOnSite N₀)) (hM₀ : (SheafOfModules.IsQuasicoherentOnSite M₀)) :
+    type_of% (fun a1 a2 a3 a4 a5 a6 a7 a8 => (CategoryTheory.Functor.map_heq_of_heq a1 a2 a3 a4 a5 a6 a7 a8 :
         HypothesisOf₈_6
         (zariskiReadingTensorSquareMate_15Aux h₀ N₀ M₀ hN₀ hM₀))) :=
-  fun a1 a2 a3 a4 a5 a6 a7 a8 => (Functor.map_heq_of_heq a1 a2 a3 a4 a5 a6 a7 a8 : HypothesisOf₈_6
+  fun a1 a2 a3 a4 a5 a6 a7 a8 => (CategoryTheory.Functor.map_heq_of_heq a1 a2 a3 a4 a5 a6 a7 a8 : HypothesisOf₈_6
       (zariskiReadingTensorSquareMate_15Aux h₀ N₀ M₀ hN₀ hM₀))
 
 /-- A factor of `AlgebraicGeometry.Space.zariskiReadingTensorSquareMate_15`, as a term whose type
 fixes the spelling of its factors. -/
 theorem zariskiReadingTensorSquareMate_15_6_8Aux (h₀ : T' ⟶ T)
     (N₀ M₀ : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN₀ : N₀.IsQuasicoherentOnSite) (hM₀ : M₀.IsQuasicoherentOnSite) :
-    type_of% (fun a1 a2 a3 a4 a5 => (Iso.hom_heq_of_heq a1 a2 a3 a4 a5 : HypothesisOf₈_8
+    (hN₀ : (SheafOfModules.IsQuasicoherentOnSite N₀)) (hM₀ : (SheafOfModules.IsQuasicoherentOnSite M₀)) :
+    type_of% (fun a1 a2 a3 a4 a5 => (CategoryTheory.Iso.hom_heq_of_heq a1 a2 a3 a4 a5 : HypothesisOf₈_8
         (zariskiReadingTensorSquareMate_15_6Aux h₀ N₀ M₀ hN₀ hM₀))) :=
-  fun a1 a2 a3 a4 a5 => (Iso.hom_heq_of_heq a1 a2 a3 a4 a5 : HypothesisOf₈_8
+  fun a1 a2 a3 a4 a5 => (CategoryTheory.Iso.hom_heq_of_heq a1 a2 a3 a4 a5 : HypothesisOf₈_8
       (zariskiReadingTensorSquareMate_15_6Aux h₀ N₀ M₀ hN₀ hM₀))
 
 /-- A factor of `AlgebraicGeometry.Space.zariskiReadingTensorSquareMate_15`. -/
@@ -232,20 +234,20 @@ theorem zariskiReadingTensorSquareMate_15_6 : HypothesisOf₈_6
 fixes the spelling of its factors. -/
 theorem zariskiReadingTensorSquareMate_15_7Aux (h₀ : T' ⟶ T)
     (N₀ M₀ : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN₀ : N₀.IsQuasicoherentOnSite) (hM₀ : M₀.IsQuasicoherentOnSite) :
-    type_of% (fun a1 a2 a3 a4 a5 a6 a7 => (comp_heq_of_heq a1 a2 a3 a4 a5 a6 a7 : HypothesisOf₈_7
+    (hN₀ : (SheafOfModules.IsQuasicoherentOnSite N₀)) (hM₀ : (SheafOfModules.IsQuasicoherentOnSite M₀)) :
+    type_of% (fun a1 a2 a3 a4 a5 a6 a7 => (CategoryTheory.comp_heq_of_heq a1 a2 a3 a4 a5 a6 a7 : HypothesisOf₈_7
         (zariskiReadingTensorSquareMate_15Aux h₀ N₀ M₀ hN₀ hM₀))) :=
-  fun a1 a2 a3 a4 a5 a6 a7 => (comp_heq_of_heq a1 a2 a3 a4 a5 a6 a7 : HypothesisOf₈_7
+  fun a1 a2 a3 a4 a5 a6 a7 => (CategoryTheory.comp_heq_of_heq a1 a2 a3 a4 a5 a6 a7 : HypothesisOf₈_7
       (zariskiReadingTensorSquareMate_15Aux h₀ N₀ M₀ hN₀ hM₀))
 
 /-- A factor of `AlgebraicGeometry.Space.zariskiReadingTensorSquareMate_15`, as a term whose type
 fixes the spelling of its factors. -/
 theorem zariskiReadingTensorSquareMate_15_7_6Aux (h₀ : T' ⟶ T)
     (N₀ M₀ : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN₀ : N₀.IsQuasicoherentOnSite) (hM₀ : M₀.IsQuasicoherentOnSite) :
-    type_of% (fun a1 a2 a3 a4 a5 => (Iso.hom_heq_of_heq a1 a2 a3 a4 a5 : HypothesisOf₇_6
+    (hN₀ : (SheafOfModules.IsQuasicoherentOnSite N₀)) (hM₀ : (SheafOfModules.IsQuasicoherentOnSite M₀)) :
+    type_of% (fun a1 a2 a3 a4 a5 => (CategoryTheory.Iso.hom_heq_of_heq a1 a2 a3 a4 a5 : HypothesisOf₇_6
         (zariskiReadingTensorSquareMate_15_7Aux h₀ N₀ M₀ hN₀ hM₀))) :=
-  fun a1 a2 a3 a4 a5 => (Iso.hom_heq_of_heq a1 a2 a3 a4 a5 : HypothesisOf₇_6
+  fun a1 a2 a3 a4 a5 => (CategoryTheory.Iso.hom_heq_of_heq a1 a2 a3 a4 a5 : HypothesisOf₇_6
       (zariskiReadingTensorSquareMate_15_7Aux h₀ N₀ M₀ hN₀ hM₀))
 
 /-- A factor of `AlgebraicGeometry.Space.zariskiReadingTensorSquareMate_15`. -/
@@ -271,3 +273,4 @@ theorem zariskiReadingTensorSquareMate_15 : HypothesisOf₂₀_15
   all_goals rfl
 
 end AlgebraicGeometry.Space
+end Stacks

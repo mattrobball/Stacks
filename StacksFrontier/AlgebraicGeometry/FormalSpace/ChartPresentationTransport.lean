@@ -42,15 +42,17 @@ any two presentations of `t` differ by isomorphisms of topological rings on eith
 * [Stacks Project, Tag 0GCV](https://stacks.math.columbia.edu/tag/0GCV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (C : ∀ (R : Type u) [CommRing R] [TopologicalSpace R] [IsTopologicalRing R]
     [IsLinearTopology R R], Prop)
   (P : ∀ {R₁ R₂ : Type u} [CommRing R₁] [TopologicalSpace R₁] [IsTopologicalRing R₁]
@@ -148,3 +150,4 @@ theorem propertyInvariantUnderRingEquiv_isRigSmoothArrow :
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

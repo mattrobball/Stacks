@@ -48,13 +48,15 @@ the former only.
 * [Stacks Project, Tag 0EQ2](https://stacks.math.columbia.edu/tag/0EQ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -76,7 +78,7 @@ def minimalPrimesEquivPrimeSpectrum (R : Type*) [CommRing R] :
 
 section ComponentSubspaces
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X)
 
@@ -184,3 +186,4 @@ end ComponentSubspaces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

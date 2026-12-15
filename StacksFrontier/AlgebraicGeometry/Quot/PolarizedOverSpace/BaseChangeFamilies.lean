@@ -31,9 +31,10 @@ isomorphism.
   `T` to `RepresentedPolarized`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Pseudofunctor.CoGrothendieck
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Pseudofunctor.CoGrothendieck
 
 universe u
 
@@ -109,9 +110,10 @@ theorem ObjectProperty.liftNatTrans_comp {C D : Type*} [Category C] [Category D]
 end CategoryTheory
 
 namespace AlgebraicGeometry.PolarizedOverSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] Stack.fibredCategory BasedCategory.ofFunctor schemeSpace
-  Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete typeToGrpd Grpd.forgetToCat
+  Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete CategoryTheory.typeToGrpd Grpd.forgetToCat
   MorphismProperty
 
 -- `AlgebraicGeometry.Space.isFlat_isStableUnderBaseChange` (Stacks 03MO) is a theorem rather than
@@ -122,9 +124,9 @@ variable {B : BigFppfSite.{u}} {T : AlgebraicSpaces B integerBase (hZ B)}
 
 /-- The inverse images of modules along the projections of base changes. -/
 abbrev fibreInverseImage :
-    Comma (arrowSpace B) (forget (Space.modulesPseudofunctor B integerBase (hZ B))) ⥤
+    Comma (arrowSpace B) (Pseudofunctor.CoGrothendieck.forget (Space.modulesPseudofunctor B integerBase (hZ B))) ⥤
       Pseudofunctor.CoGrothendieck (arrowModules B) :=
-  inverseImage (Space.modulesPseudofunctor B integerBase (hZ B)) (arrowSpace B)
+  CategoryTheory.Pseudofunctor.CoGrothendieck.inverseImage (Space.modulesPseudofunctor B integerBase (hZ B)) (arrowSpace B)
 
 section Objects
 
@@ -144,12 +146,12 @@ theorem properFlat_fibreProj :
     ξ.of.obj.base.property
 
 /-- The structure morphism of the base change is proper. -/
-theorem isProper_fibreProj : IsProper (sch B (fibreProj ξ a)) :=
+theorem isProper_fibreProj : AlgebraicGeometry.IsProper (sch B (fibreProj ξ a)) :=
   Space.isProper_toScheme_map_of_isProper_yoneda_map B integerBase (hZ B) (fibreProj ξ a)
     (properFlat_fibreProj ξ a).2.2
 
 /-- The structure morphism of the base change is flat. -/
-theorem flat_fibreProj : Flat (sch B (fibreProj ξ a)) :=
+theorem flat_fibreProj : AlgebraicGeometry.Flat (sch B (fibreProj ξ a)) :=
   Space.flat_of_isFlat_yoneda B integerBase (hZ B) _ _ (fibreProj ξ a)
     (properFlat_fibreProj ξ a).2.1
 
@@ -231,7 +233,7 @@ theorem isPullback_sch_fibreMap (ξ : PolarizedSpacesOver B T) {a' a : (Points T
 /-- The comparison of modules along the base change of a morphism of points is an isomorphism. -/
 theorem isIso_fibreFamily_map_fiber (ξ : PolarizedSpacesOver B T) {a' a : (Points T).obj}
     (u : a' ⟶ a) : IsIso (fibreInverseImage.map ((fibreComma ξ).map u)).fiber :=
-  isIso_inverseImage_map_fiber (arrowSpace B) ((fibreComma ξ).map u)
+  CategoryTheory.Pseudofunctor.CoGrothendieck.isIso_inverseImage_map_fiber (arrowSpace B) ((fibreComma ξ).map u)
     (inferInstance : IsIso (𝟙 ((familyPair B T).obj ξ)))
 
 /-- **The base changes along a morphism of points form a morphism of polarized families.** -/
@@ -262,7 +264,7 @@ polarized families is an isomorphism. -/
 theorem isIso_fibreFamily_hom_fiber {ξ ξ' : PolarizedSpacesOver B T} (e : ξ ⟶ ξ')
     (a : (Points T).obj) :
     IsIso (fibreInverseImage.map ((fibreCommaNatTrans e).app a)).fiber :=
-  isIso_inverseImage_map_fiber (arrowSpace B) ((fibreCommaNatTrans e).app a)
+  CategoryTheory.Pseudofunctor.CoGrothendieck.isIso_inverseImage_map_fiber (arrowSpace B) ((fibreCommaNatTrans e).app a)
     (inferInstance : IsIso ((familyPair B T).map e))
 
 /-- **An isomorphism of polarized families gives morphisms of polarized families at every
@@ -281,7 +283,7 @@ section Functor
 /-- The base changes of a polarized family at the points of `T`, as polarized families. -/
 def baseChangeRepresentedFunctor' (ξ : PolarizedSpacesOver B T) :
     (Points T).obj ⥤ RepresentedPolarized B :=
-  WideSubcategory.lift (cartesianIso B)
+  CategoryTheory.WideSubcategory.lift (cartesianIso B)
     (ObjectProperty.lift (IsRepresentedPolarized B) (fibreComma ξ ⋙ fibreInverseImage)
       (isRepresentedPolarized_fibreFamily ξ))
     (fun u => cartesianIso_fibreFamily_map ξ u)
@@ -302,9 +304,9 @@ abbrev fibreFamilyFunctor : PolarizedSpacesOver B T ⥤
 /-- The morphism of base-change functors induced by an isomorphism of polarized families. -/
 def baseChangeRepresentedHom {ξ ξ' : PolarizedSpacesOver B T} (e : ξ ⟶ ξ') :
     baseChangeRepresented ξ ⟶ baseChangeRepresented ξ' where
-  toNatTrans := WideSubcategory.liftNatTrans (cartesianIso B)
+  toNatTrans := CategoryTheory.WideSubcategory.liftNatTrans (cartesianIso B)
     (fun u => cartesianIso_fibreFamily_map ξ u) (fun u => cartesianIso_fibreFamily_map ξ' u)
-    (ObjectProperty.liftNatTrans (IsRepresentedPolarized B) (isRepresentedPolarized_fibreFamily ξ)
+    (CategoryTheory.ObjectProperty.liftNatTrans (IsRepresentedPolarized B) (isRepresentedPolarized_fibreFamily ξ)
       (isRepresentedPolarized_fibreFamily ξ') ((fibreFamilyFunctor B T).map e))
     (fun a => cartesianIso_fibreFamily_hom e a)
   isHomLift' a := Functor.IsHomLift.map (p := representedPolarizedProjection B)
@@ -320,16 +322,16 @@ def baseChangeRepresentedFunctor : PolarizedSpacesOver B T ⥤
     (Points T ⥤ᵇ BasedCategory.ofFunctor (representedPolarizedProjection B)) where
   obj := baseChangeRepresented
   map := baseChangeRepresentedHom
-  map_id ξ := BasedNatTrans.ext _ _ (WideSubcategory.liftNatTrans_id (cartesianIso B)
+  map_id ξ := BasedNatTrans.ext _ _ (CategoryTheory.WideSubcategory.liftNatTrans_id (cartesianIso B)
     (fun u => cartesianIso_fibreFamily_map ξ u) _ (fun a => cartesianIso_fibreFamily_hom (𝟙 ξ) a)
-    (ObjectProperty.liftNatTrans_id (IsRepresentedPolarized B)
+    (CategoryTheory.ObjectProperty.liftNatTrans_id (IsRepresentedPolarized B)
       (isRepresentedPolarized_fibreFamily ξ) _ ((fibreFamilyFunctor B T).map_id ξ)))
-  map_comp {ξ ξ' ξ''} e e' := BasedNatTrans.ext _ _ (WideSubcategory.liftNatTrans_comp
+  map_comp {ξ ξ' ξ''} e e' := BasedNatTrans.ext _ _ (CategoryTheory.WideSubcategory.liftNatTrans_comp
     (cartesianIso B) (fun u => cartesianIso_fibreFamily_map ξ u)
     (fun u => cartesianIso_fibreFamily_map ξ' u) (fun u => cartesianIso_fibreFamily_map ξ'' u) _
     (fun a => cartesianIso_fibreFamily_hom e a) _ (fun a => cartesianIso_fibreFamily_hom e' a) _
     (fun a => cartesianIso_fibreFamily_hom (e ≫ e') a)
-    (ObjectProperty.liftNatTrans_comp (IsRepresentedPolarized B)
+    (CategoryTheory.ObjectProperty.liftNatTrans_comp (IsRepresentedPolarized B)
       (isRepresentedPolarized_fibreFamily ξ) (isRepresentedPolarized_fibreFamily ξ')
       (isRepresentedPolarized_fibreFamily ξ'') _ _ _ ((fibreFamilyFunctor B T).map_comp e e')))
 
@@ -338,3 +340,4 @@ end Functor
 end AlgebraicGeometry.PolarizedOverSpace
 
 end
+end Stacks

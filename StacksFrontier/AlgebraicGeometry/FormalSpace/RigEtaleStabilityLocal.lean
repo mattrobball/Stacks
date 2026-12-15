@@ -49,15 +49,17 @@ the statements are therefore not registered under their tags.
 * [Stacks Project, Tag 0GH4](https://stacks.math.columbia.edu/tag/0GH4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Stacks 0GD2 without `hcond`: the composite of two rig-étale morphisms of locally
 Noetherian formal algebraic spaces over `S` is rig-étale, on the transfer of Remark 0GBK. -/
@@ -128,7 +130,7 @@ theorem isRigEtale_diagonal_of_transfer
     (hf : IsRigEtale B S hS f) :
     IsRigEtale B S hS (pullback.diagonal f) := by
   have sq : IsPullback (pullback.fst f f) (pullback.snd f f) f f := IsPullback.of_hasPullback f f
-  have hXX : IsLocallyNoetherian B S hS (pullback f f) := h0AQ8 sq hX hft
+  have hXX : IsLocallyNoetherian B S hS (Limits.pullback f f) := h0AQ8 sq hX hft
   have hid : IsRigEtale B S hS (𝟙 X) :=
     isRigEtale_of_comp_of_transfer B S hS htransfer (𝟙 X) f hX hX hY
       (by rwa [Category.id_comp]) hf
@@ -201,3 +203,4 @@ theorem isRigEtale_of_comp_of_mono_of_cover
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

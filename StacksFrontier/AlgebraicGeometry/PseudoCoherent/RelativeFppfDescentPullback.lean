@@ -46,20 +46,23 @@ combined here, in whose spelling the statements below are read.
 * [The Stacks Project, Lemma 36.22.9 (0E23)](https://stacks.math.columbia.edu/tag/0E23)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.Cohomology.PseudoCoherence.FlatDescent
   (locallyOfFinitePresentation_of_mem_fppfPrecoverage)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe v u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- **Stacks 09US, as the proposition
 `AlgebraicGeometry.Scheme.Hom.RelativePseudoCoherencePullbackAlongPseudoCoherent`.** If
@@ -83,12 +86,12 @@ No hypothesis of Stacks 0E23 is needed: Stacks 09US,
 Neither joint surjectivity of the covering nor any hypothesis on the cohomology sheaves of `E` is
 needed. -/
 public theorem isPseudoCoherentFrom_derivedPullback_of_mem_fppfPrecoverage'
-    {X S : Scheme.{u}} {ι : Type v} (Y : ι → Scheme.{u}) (g : ∀ i, Y i ⟶ X) (f : X ⟶ S)
-    [LocallyOfFiniteType f] (hg : Presieve.ofArrows Y g ∈ Scheme.fppfPrecoverage X)
-    (E : DerivedCategory X.Modules) (m : ℤ) (hE : f.IsPseudoCoherentFrom E m) (i : ι) :
-    letI : LocallyOfFinitePresentation (g i) :=
+    {X S : AlgebraicGeometry.Scheme.{u}} {ι : Type v} (Y : ι → AlgebraicGeometry.Scheme.{u}) (g : ∀ i, Y i ⟶ X) (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (hg : Presieve.ofArrows Y g ∈ AlgebraicGeometry.Scheme.fppfPrecoverage X)
+    (E : DerivedCategory X.Modules) (m : ℤ) (hE : (IsPseudoCoherentFrom f E m)) (i : ι) :
+    letI : AlgebraicGeometry.LocallyOfFinitePresentation (g i) :=
       locallyOfFinitePresentation_of_mem_fppfPrecoverage Y g hg i
-    (g i ≫ f).IsPseudoCoherentFrom ((derivedPullback (g i).toLRSHom.toShHom).obj E) m :=
+    (IsPseudoCoherentFrom (g i ≫ f)) ((derivedPullback (g i).toLRSHom.toShHom).obj E) m :=
   isPseudoCoherentFrom_derivedPullback_of_mem_fppfPrecoverage Y g f hg E m hE i
 
 end Scheme.Hom
@@ -112,3 +115,4 @@ entirely."
   AlgebraicGeometry.Scheme.Hom.isPseudoCoherentFrom_derivedPullback_of_mem_fppfPrecoverage'
 
 end
+end Stacks

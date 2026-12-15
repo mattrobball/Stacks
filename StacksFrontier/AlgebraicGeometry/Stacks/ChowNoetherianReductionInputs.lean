@@ -44,15 +44,17 @@ They correspond to the following statements:
 * [Stacks Project, Tag 0CQ8](https://stacks.math.columbia.edu/tag/0CQ8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The statement of Stacks 0CQ2.** A separated 1-morphism of finite type `f : 𝒳 ⟶ Y` from an
 algebraic stack to a quasi-compact quasi-separated algebraic space factors as a closed immersion
@@ -120,3 +122,4 @@ def SeparatedAtFiniteStageStatement : Prop :=
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

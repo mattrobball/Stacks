@@ -58,9 +58,11 @@ direct limit, colimit, directed system, system of modules, homomorphism of syste
 natural transformation
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Module
+open scoped _root_.Module
 
 /-- **Stacks 00D9.** Let `(M i, μ i j)` and `(N i, ν i j)` be systems of `R`-modules over the same
 preordered set `ι`. A family of `R`-linear maps `φ i : M i →ₗ[R] N i` is a *homomorphism of
@@ -110,3 +112,4 @@ theorem IsSystemHom.comp (hψ : IsSystemHom ν ξ ψ) (hφ : IsSystemHom μ ν �
 end Module
 
 end
+end Stacks

@@ -70,6 +70,7 @@ these are steps of the proof of [Stacks, Tag 07MW] part (3), not statements of t
 * [Stacks Project, Tag 015E](https://stacks.math.columbia.edu/tag/015E)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -82,7 +83,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
 
 universe u
 
@@ -102,7 +103,7 @@ variable {S : GlobalCrystallineSituation.{u}} (A : CrystallineThickening S)
 equalizers, its source being a partial order. -/
 instance preservesLimitsOfShape_walkingParallelPair_restrictOpenFunctor :
     PreservesLimitsOfShape WalkingParallelPair (restrictOpenFunctor A) :=
-  preservesLimitsOfShape_walkingParallelPair_of_isThin _
+  CategoryTheory.Limits.preservesLimitsOfShape_walkingParallelPair_of_isThin _
 
 /-- **The left adjoint of `G ↦ G_T` is exact**: the lower shriek of abelian sheaves along
 `W ↦ A|_W` preserves finite limits, by [Stacks, Tag 04BH], the opens of `T` having fibre products
@@ -151,7 +152,7 @@ product of the quasi-coherent `F_T` with an exterior power of the quasi-coherent
 theorem isQuasicoherent_ambientTensorForms (hF : IsLocallyQuasiCoherent F)
     (A : CrystallineThickening S) (a : ℕ) : (ambientTensorForms F A a).IsQuasicoherent :=
   have := isQuasicoherent_ambientModuleRestriction hF A
-  Scheme.Modules.isQuasicoherent_tensorObj _ _ this inferInstance
+  AlgebraicGeometry.Scheme.Modules.isQuasicoherent_tensorObj _ _ this inferInstance
 
 /-- **Part 2: `Hʲ(V, F_T ⊗ Ω^a_{T/S,δ}) = 0` for `j > 0`** and `V` an affine open of `T`, for a
 locally quasi-coherent `F`: Serre vanishing for the quasi-coherent module
@@ -204,7 +205,7 @@ theorem quasiIso_map_sections_abelianAmbientRestriction_of_isZero
         (((abelianAmbientRestriction A).mapHomologicalComplex (ComplexShape.up ℤ)).map φ)) :=
   haveI := instHasSheafifyOpensSpaceAddCommGrpCat A.obj.thickening.target.scheme
   have : (abelianAmbientRestriction A).PreservesHomology := Functor.preservesHomologyOfExact _
-  Functor.quasiIso_mapHomologicalComplex_of_isZero_rightDerived _ _
+  CategoryTheory.Functor.quasiIso_mapHomologicalComplex_of_isZero_rightDerived _ _
     (CochainComplex.plus_mapHomologicalComplex_obj _ hK)
     (CochainComplex.plus_mapHomologicalComplex_obj _ hJ) hKac
     (fun n p hp ↦ isZero_rightDerived_sections_abelianAmbientRestriction_of_injective A
@@ -252,3 +253,6 @@ theorem quasiIso_map_sections_abelianAmbientRestriction (hF : IsLocallyQuasiCohe
 end CrystalDeRhamSheafData
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
+end
+end
+end Stacks

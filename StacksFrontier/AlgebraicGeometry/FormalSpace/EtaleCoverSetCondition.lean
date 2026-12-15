@@ -64,15 +64,17 @@ representability half of condition (b) enters.
 * [Stacks Project, Tag 03XY](https://stacks.math.columbia.edu/tag/03XY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The first half of the set-theoretic condition for an étale cover by formal algebraic
 spaces.** Let `{Xᵢ ⟶ X}` be a family of maps of fppf sheaves over `S`, indexed by a type
@@ -86,7 +88,7 @@ theorem exists_representable_epi_of_etaleCover (X : FppfSheaf B S hS)
     (hXi : ∀ i, IsFormalAlgebraicSpace B S hS (Xi i))
     (hsurj : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc f)) :
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc f)) :
     ∃ (U : BigFppfOver B S hS)
       (t : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj U ⟶ X), Epi t := by
   classical
@@ -96,10 +98,10 @@ theorem exists_representable_epi_of_etaleCover (X : FppfSheaf B S hS)
   choose Ui b hb using fun i ↦ exists_epi_uliftYoneda_of_satisfiesSetTheoreticCondition (hXi i).1
   -- The composites `h_{Uᵢ} ⟶ Xᵢ ⟶ X` are jointly surjective, so their coproduct, an object of
   -- the site, surjects onto `X`.
-  have hdesc : Epi (Sigma.desc f) := (Sheaf.isLocallySurjective_iff_epi _).mp hsurj
+  have hdesc : Epi (Limits.Sigma.desc f) := (Sheaf.isLocallySurjective_iff_epi _).mp hsurj
   obtain ⟨t, ht, -⟩ := exists_epi_uliftYoneda_sigmaObj B S hS Ui (fun i ↦ b i ≫ f i)
     (fun Z g g' hgg' ↦ by
-      refine (cancel_epi (Sigma.desc f)).mp (Sigma.hom_ext _ _ fun i ↦ ?_)
+      refine (cancel_epi (Limits.Sigma.desc f)).mp (Sigma.hom_ext _ _ fun i ↦ ?_)
       have _ : Epi (b i) := hb i
       refine (cancel_epi (b i)).mp ?_
       simpa only [Sigma.ι_comp_desc_assoc, Category.assoc] using hgg' i)
@@ -108,7 +110,7 @@ theorem exists_representable_epi_of_etaleCover (X : FppfSheaf B S hS)
 /-- A family of epimorphisms `αᵢ : Aᵢ ⟶ Bᵢ` induces an epimorphism `∐ Aᵢ ⟶ ∐ Bᵢ`. -/
 private theorem epi_sigmaDesc_comp_ι {C : Type*} [Category C] {ι : Type*} {A B : ι → C}
     [HasCoproduct A] [HasCoproduct B] (α : ∀ i, A i ⟶ B i) (hα : ∀ i, Epi (α i)) :
-    Epi (Sigma.desc fun i ↦ α i ≫ Sigma.ι B i) := by
+    Epi (Limits.Sigma.desc fun i ↦ α i ≫ Sigma.ι B i) := by
   refine ⟨fun w₁ w₂ hw ↦ Sigma.hom_ext _ _ fun i ↦ ?_⟩
   have := hα i
   refine (cancel_epi (α i)).mp ?_
@@ -119,9 +121,9 @@ private theorem epi_sigmaDesc_comp_ι {C : Type*} [Category C] {ι : Type*} {A B
 family induces. -/
 private theorem epi_isColimit_desc_of_epi_sigmaDesc {C : Type*} [Category C] {ι : Type*} {β : ι → C}
     [HasCoproduct β] {s : Cofan β} (hs : IsColimit s) {P : C} (g : ∀ i, β i ⟶ P)
-    [Epi (Sigma.desc g)] : Epi (hs.desc (Cofan.mk P g)) := by
+    [Epi (Limits.Sigma.desc g)] : Epi (hs.desc (Cofan.mk P g)) := by
   let e := (coproductIsCoproduct β).coconePointUniqueUpToIso hs
-  have het : e.hom ≫ hs.desc (Cofan.mk P g) = Sigma.desc g := by
+  have het : e.hom ≫ hs.desc (Cofan.mk P g) = Limits.Sigma.desc g := by
     refine Sigma.hom_ext _ _ fun i ↦ ?_
     have hi : Sigma.ι β i ≫ e.hom = s.ι.app (Discrete.mk i) :=
       IsColimit.comp_coconePointUniqueUpToIso_hom (coproductIsCoproduct β) hs (Discrete.mk i)
@@ -137,9 +139,9 @@ private theorem epi_isColimit_desc_of_epi_sigmaDesc {C : Type*} [Category C] {ι
 that the family induces is. -/
 private theorem epi_sigmaDesc_iff_epi_isColimit_desc {C : Type*} [Category C] {ι : Type*}
     {β : ι → C} [HasCoproduct β] {s : Cofan β} (hs : IsColimit s) {P : C} (g : ∀ i, β i ⟶ P) :
-    Epi (Sigma.desc g) ↔ Epi (hs.desc (Cofan.mk P g)) := by
+    Epi (Limits.Sigma.desc g) ↔ Epi (hs.desc (Cofan.mk P g)) := by
   let e := (coproductIsCoproduct β).coconePointUniqueUpToIso hs
-  have het : Sigma.desc g = e.hom ≫ hs.desc (Cofan.mk P g) := by
+  have het : Limits.Sigma.desc g = e.hom ≫ hs.desc (Cofan.mk P g) := by
     refine Sigma.hom_ext _ _ fun i ↦ ?_
     have hi : Sigma.ι β i ≫ e.hom = s.ι.app (Discrete.mk i) :=
       IsColimit.comp_coconePointUniqueUpToIso_hom (coproductIsCoproduct β) hs (Discrete.mk i)
@@ -157,25 +159,25 @@ private theorem exists_epi_sigmaDesc_pullback_of_isLocallySurjective {T X : Fppf
     {I : Type (u + 1)} (Xi : I → FppfSheaf B S hS) (t : T ⟶ X) (f : ∀ i, Xi i ⟶ X)
     (hcover : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc f)) :
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc f)) :
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-    ∃ c : ∀ i, pullback (pullback.snd t (f i)) (pullback.snd t (f i)) ⟶ pullback t t,
-      Epi (Sigma.desc c) := by
+    ∃ c : ∀ i, Limits.pullback (pullback.snd t (f i)) (pullback.snd t (f i)) ⟶ Limits.pullback t t,
+      Epi (Limits.Sigma.desc c) := by
   classical
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   let J := BigFppfOver.topology B S hS
   -- The kernel pair of `t`, with its projection to `X`, and the base change of that
   -- projection along the surjection from the coproduct of the cover.
   have hEsq : IsPullback (pullback.fst t t) (pullback.snd t t) t t := IsPullback.of_hasPullback t t
-  have hÊ : IsPullback (pullback.fst (pullback.fst t t ≫ t) (Sigma.desc f))
-      (pullback.snd (pullback.fst t t ≫ t) (Sigma.desc f)) (pullback.fst t t ≫ t)
-      (Sigma.desc f) := IsPullback.of_hasPullback _ _
-  have hê : Epi (pullback.fst (pullback.fst t t ≫ t) (Sigma.desc f)) := by
+  have hÊ : IsPullback (pullback.fst (pullback.fst t t ≫ t) (Limits.Sigma.desc f))
+      (pullback.snd (pullback.fst t t ≫ t) (Limits.Sigma.desc f)) (pullback.fst t t ≫ t)
+      (Limits.Sigma.desc f) := IsPullback.of_hasPullback _ _
+  have hê : Epi (pullback.fst (pullback.fst t t ≫ t) (Limits.Sigma.desc f)) := by
     rw [← Sheaf.isLocallySurjective_iff_epi]
     exact isLocallySurjective_of_isPullback J
       (hÊ.flip.map (sheafToPresheaf J (Type (u + 1)))) hcover
   -- The cover of the kernel pair by the relations of `t` over the members of the family.
-  have hrel : ∀ i, ∃ c : pullback (pullback.snd t (f i)) (pullback.snd t (f i)) ⟶ pullback t t,
+  have hrel : ∀ i, ∃ c : Limits.pullback (pullback.snd t (f i)) (pullback.snd t (f i)) ⟶ Limits.pullback t t,
       IsPullback c (pullback.fst (pullback.snd t (f i)) (pullback.snd t (f i)) ≫
         pullback.snd t (f i)) (pullback.fst t t ≫ t) (f i) := by
     intro i
@@ -193,11 +195,11 @@ private theorem exists_epi_sigmaDesc_pullback_of_isLocallySurjective {T X : Fppf
       (hEsq.lift_snd _ _ hcomm)⟩
   choose c hc using hrel
   -- The same cover, read over the coproduct of the family rather than over `X`.
-  have hrel' : ∀ i, ∃ c' : pullback (pullback.snd t (f i)) (pullback.snd t (f i)) ⟶
-      pullback (pullback.fst t t ≫ t) (Sigma.desc f),
-      c' ≫ pullback.fst (pullback.fst t t ≫ t) (Sigma.desc f) = c i ∧
+  have hrel' : ∀ i, ∃ c' : Limits.pullback (pullback.snd t (f i)) (pullback.snd t (f i)) ⟶
+      Limits.pullback (pullback.fst t t ≫ t) (Limits.Sigma.desc f),
+      c' ≫ pullback.fst (pullback.fst t t ≫ t) (Limits.Sigma.desc f) = c i ∧
         IsPullback c' (pullback.fst (pullback.snd t (f i)) (pullback.snd t (f i)) ≫
-          pullback.snd t (f i)) (pullback.snd (pullback.fst t t ≫ t) (Sigma.desc f))
+          pullback.snd t (f i)) (pullback.snd (pullback.fst t t ≫ t) (Limits.Sigma.desc f))
           (Sigma.ι Xi i) := by
     intro i
     refine ⟨hÊ.lift (c i) (pullback.fst (pullback.snd t (f i)) (pullback.snd t (f i)) ≫
@@ -209,13 +211,13 @@ private theorem exists_epi_sigmaDesc_pullback_of_isLocallySurjective {T X : Fppf
     · rw [hÊ.lift_snd]
       simp
   choose c' hc'fac hc' using hrel'
-  obtain ⟨hcofan⟩ := Sheaf.nonempty_isColimit_cofanMk_of_isPullback J (Sigma.ι Xi)
-    (coproductIsCoproduct Xi) (pullback.snd (pullback.fst t t ≫ t) (Sigma.desc f)) c' _ hc'
+  obtain ⟨hcofan⟩ := CategoryTheory.Sheaf.nonempty_isColimit_cofanMk_of_isPullback J (Sigma.ι Xi)
+    (coproductIsCoproduct Xi) (pullback.snd (pullback.fst t t ≫ t) (Limits.Sigma.desc f)) c' _ hc'
   -- The cover is jointly surjective: the coproduct of its members is the base change of the
   -- kernel pair along the surjection from the coproduct of the family.
-  have : hcofan.desc (Cofan.mk (pullback t t) c) =
-      pullback.fst (pullback.fst t t ≫ t) (Sigma.desc f) :=
-    (hcofan.uniq (Cofan.mk (pullback t t) c) _ fun j ↦ hc'fac j.as).symm
+  have : hcofan.desc (Cofan.mk (Limits.pullback t t) c) =
+      pullback.fst (pullback.fst t t ≫ t) (Limits.Sigma.desc f) :=
+    (hcofan.uniq (Cofan.mk (Limits.pullback t t) c) _ fun j ↦ hc'fac j.as).symm
   rw [← this, ← epi_sigmaDesc_iff_epi_isColimit_desc hcofan c] at hê
   exact ⟨c, hê⟩
 
@@ -242,7 +244,7 @@ theorem satisfiesSetTheoreticCondition_of_etaleCover (X : FppfSheaf B S hS)
     (hfrep : ∀ i, Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (f i).hom)
     (hcover : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc f)) :
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc f)) :
     SatisfiesSetTheoreticCondition B S hS X := by
   classical
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
@@ -256,11 +258,11 @@ theorem satisfiesSetTheoreticCondition_of_etaleCover (X : FppfSheaf B S hS)
     Space.isAlgebraicSpaceULift_of_iso B S hS
       (J.uliftYonedaCompSheafToPresheaf.{u + 1}.app U).symm
       (Space.isAlgebraicSpaceULift_uliftYoneda.{u + 1} B S hS U)
-  have hPalg : ∀ i, Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback t (f i)).obj :=
+  have hPalg : ∀ i, Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback t (f i)).obj :=
     fun i ↦ SetTheoreticDescent.isAlgebraicSpaceULift_pullback_of_representable B S hS (f i)
       (hfrep i) t hUalg
   have halg : ∀ i, Space.IsAlgebraicSpaceULift.{u + 1} B S hS
-      (pullback (pullback.snd t (f i)) (pullback.snd t (f i))).obj := fun i ↦
+      (Limits.pullback (pullback.snd t (f i)) (pullback.snd t (f i))).obj := fun i ↦
     SetTheoreticDescent.isAlgebraicSpaceULift_pullback_of_representable B S hS
       (pullback.snd t (f i))
       (isRepresentableByAlgebraicSpacesULift_of_isAlgebraicSpaceULift_of_isFormal B S hS
@@ -277,16 +279,16 @@ theorem satisfiesSetTheoreticCondition_of_etaleCover (X : FppfSheaf B S hS)
     J.uliftYoneda.{u + 1}.obj (BigFppfOver.sigmaObj B S hS R),
     ⟨J.uliftYonedaCompSheafToPresheaf.{u + 1}.app U⟩,
     ⟨J.uliftYonedaCompSheafToPresheaf.{u + 1}.app (BigFppfOver.sigmaObj B S hS R)⟩, t, ht,
-    hLift.desc (Cofan.mk (pullback t t) fun i ↦ α i ≫ c i), ?_⟩
+    hLift.desc (Cofan.mk (Limits.pullback t t) fun i ↦ α i ≫ c i), ?_⟩
   -- The coproduct of the atlases of the members of the cover is an epimorphism, and so is its
   -- composite with the cover.
   have hmap := epi_sigmaDesc_comp_ι
-    (B := fun i ↦ pullback (pullback.snd t (f i)) (pullback.snd t (f i))) α hα
-  have htot : Epi (Sigma.desc fun i ↦ α i ≫ c i) := by
-    have hfac : (Sigma.desc fun i ↦ α i ≫ c i) =
-        (Sigma.desc fun i ↦ α i ≫
-          Sigma.ι (fun i ↦ pullback (pullback.snd t (f i)) (pullback.snd t (f i))) i) ≫
-            Sigma.desc c := by
+    (B := fun i ↦ Limits.pullback (pullback.snd t (f i)) (pullback.snd t (f i))) α hα
+  have htot : Epi (Limits.Sigma.desc fun i ↦ α i ≫ c i) := by
+    have hfac : (Limits.Sigma.desc fun i ↦ α i ≫ c i) =
+        (Limits.Sigma.desc fun i ↦ α i ≫
+          Sigma.ι (fun i ↦ Limits.pullback (pullback.snd t (f i)) (pullback.snd t (f i))) i) ≫
+            Limits.Sigma.desc c := by
       refine Sigma.hom_ext _ _ fun i ↦ ?_
       simp
     rw [hfac]
@@ -324,7 +326,7 @@ theorem isFormalAlgebraicSpace_of_etaleCover_of_admitsCoproductIndex
         (fun _ _ g ↦ Space.IsEtaleULift.{u + 1} B S hS g.hom) (f i).hom hfi)
     (hsurj : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc f)) :
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc f)) :
     IsFormalAlgebraicSpace B S hS X :=
   isFormalAlgebraicSpace_of_etaleCover B S hS X Xi f hXi hf hsurj
     (satisfiesSetTheoreticCondition_of_etaleCover B S hS X Xi f hXi (fun i ↦ (hf i).1) hsurj)
@@ -332,3 +334,4 @@ theorem isFormalAlgebraicSpace_of_etaleCover_of_admitsCoproductIndex
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

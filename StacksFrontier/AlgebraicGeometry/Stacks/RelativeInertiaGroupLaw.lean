@@ -69,9 +69,10 @@ underlying objects and then applied to the comparison isomorphism.
 * [Stacks Project, Tag 050R](https://stacks.math.columbia.edu/tag/050R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.RelativeInertia
 
@@ -154,10 +155,11 @@ end CategoryTheory.RelativeInertia
 add_to_stacks 050R "the neutral element" CategoryTheory.RelativeInertia.neutralSection
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The relative inertia as an object of `Spaces/𝒳`.** For a 1-morphism `f : 𝒳 ⟶ 𝒴` of
 algebraic stacks, the relative inertia `I_{𝒳/𝒴}` is an algebraic stack and its projection to
@@ -171,7 +173,7 @@ noncomputable def relativeInertiaOverStack
   source := ⟨relativeInertia B S hS f.hom,
     isAlgebraicStack_relativeInertia.{u, w} B S hS 𝒳.val 𝒴.val f.hom 𝒳.property 𝒴.property⟩
   map := Bicategory.InducedBicategory.mkHom
-    (Bicategory.InducedBicategory.mkHom (RelativeInertia.basedProjection f.hom.hom))
+    (Bicategory.InducedBicategory.mkHom (CategoryTheory.RelativeInertia.basedProjection f.hom.hom))
   representable :=
     isRepresentableByAlgebraicSpaces_relativeInertiaProjection_of_isAlgebraicStack.{u, u, u, w}
       B S hS 𝒳.val 𝒴.val f.hom 𝒳.property 𝒴.property
@@ -179,3 +181,4 @@ noncomputable def relativeInertiaOverStack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

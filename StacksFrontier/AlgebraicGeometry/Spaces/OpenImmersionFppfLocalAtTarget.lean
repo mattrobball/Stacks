@@ -66,33 +66,35 @@ of `f` to a member of the given covering, hence an open immersion of schemes.
 * [Stacks Project, Tag 042U](https://stacks.math.columbia.edu/tag/042U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 private instance hasPullbacks_presheaf_OpenImmersionFppfLocalAtTarget
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 private instance (priority := high) hasPullback_presheaf_OpenImmersionFppfLocalAtTarget
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
 /-- Pullbacks in the big fppf site (instance search times out without this shortcut). -/
 private instance hasPullbacks_site_OpenImmersionFppfLocalAtTarget
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks (BigFppfOver B S hS) := inferInstance
 
 private instance (priority := high) hasPullback_site_OpenImmersionFppfLocalAtTarget
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : BigFppfOver B S hS} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -101,7 +103,7 @@ private instance (priority := high) hasPullback_site_OpenImmersionFppfLocalAtTar
 `S`:** such a morphism is an open immersion exactly when its base change to every member of some
 fppf covering of its target is an open immersion. This is the fppf form of Stacks 041X. -/
 theorem openImmersion_isLocalAtTarget_fppf
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (openImmersionProperty B S hS).IsLocalAtTarget
       (Topology.precoverage.{u, v} .fppf B S hS) where
   pullbackSnd _ _ hf := isOpenImmersion_of_isPullback B S hS (IsPullback.of_hasPullback _ _) hf
@@ -111,7 +113,7 @@ theorem openImmersion_isLocalAtTarget_fppf
     obtain ⟨I, Yi, gi, rfl, hcov⟩ := hRc
     -- being an open immersion, as a property of morphisms of presheaves
     set Q := (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
     have hQbc : Q.IsStableUnderBaseChange := MorphismProperty.relative_isStableUnderBaseChange _
     -- the base change of `f` to each member of the covering, read on presheaves
@@ -158,12 +160,12 @@ theorem openImmersion_isLocalAtTarget_fppf
       rw [hn i, Category.assoc, pullback.condition, Category.assoc]
     -- Stacks 02L3: being an open immersion of schemes is fppf local on the base
     have : MorphismProperty.IsLocalAtTarget
-        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
-        Scheme.fppfPrecoverage :=
-      .of_le Scheme.fppfPrecoverage_le_fpqcPrecoverage
+        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+        AlgebraicGeometry.Scheme.fppfPrecoverage :=
+      .of_le AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage
     refine MorphismProperty.IsLocalAtTarget.of_forall_pullbackSnd
-      (P := (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}))
-      (K := Scheme.fppfPrecoverage) hmem ?_
+      (P := (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
+      (K := AlgebraicGeometry.Scheme.fppfPrecoverage) hmem ?_
     rintro W q _ ⟨i⟩
     -- the base change of `snd₀` along the member `n i`, formed in the site
     have hsqSite : IsPullback (pullback.fst snd₀ (n i)) (pullback.snd snd₀ (n i)) snd₀ (n i) :=
@@ -189,7 +191,7 @@ theorem openImmersion_isLocalAtTarget_fppf
       hsqSch.isoIsPullback_hom_snd _ _ hsqCh
     rw [← he] at hOI
     exact (MorphismProperty.cancel_left_of_respectsIso
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (hsqSch.isoIsPullback _ _ hsqCh).hom
       (pullback.snd ((BigFppfOver.toScheme B S hS).map snd₀)
         ((BigFppfOver.toScheme B S hS).map (n i)))).mp hOI
@@ -197,3 +199,4 @@ theorem openImmersion_isLocalAtTarget_fppf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

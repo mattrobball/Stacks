@@ -35,7 +35,7 @@ comparison map `Lf^*E ⊗ a(L) ⟶ a(E ⊗ L)` of the monoidal adjunction `Lf^* 
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -180,7 +180,7 @@ theorem comparison_map_adjunctionHomEquiv_symm_id (M : (qcoh Y).FullSubcategory)
         (toQCoh M)).obj) ≫
     ((twistedInverseImageAdjunction f
       (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).counit.app (toQCoh M)).hom
-  have key := DualityFormula.transportedHomEquiv_eq_of_fac (EX := comparison X)
+  have key := CategoryTheory.DualityFormula.transportedHomEquiv_eq_of_fac (EX := comparison X)
     (EY := comparison Y) (π := push f)
     (π' := Stacks.Duality.derivedPushforward f) (eπ := pushModelIso f)
     (PX' := Coherator.quasiCoherentProp X) (PY' := Coherator.quasiCoherentProp Y)
@@ -220,14 +220,14 @@ theorem comparison_map_projectionMap (F : Std X) (D : Std Y) :
     (comparison Y).functor.map (projectionMap f F D) =
       (comparison Y).functor.map
           (((ProjectionFormulaLocallySmall.standardTensorIso Y).inv.app ((push f).obj F)).app D) ≫
-        (comparison Y).functor.map (adjunctionTensorMap
+        (comparison Y).functor.map (CategoryTheory.adjunctionTensorMap
           (ProjectionFormulaMonoidal.standardAdjunction f)
           (ProjectionFormulaMonoidal.standardTensor Y) (ProjectionFormulaMonoidal.standardTensor X)
           (ProjectionFormulaMonoidal.standardComparison f) F D) ≫
         (comparison Y).functor.map ((push f).map
           (((ProjectionFormulaLocallySmall.standardTensorIso X).hom.app F).app
             ((pull f).obj D))) := by
-  simp only [projectionMap, DualityFormula.conjugateProjection, Functor.map_comp]
+  simp only [projectionMap, CategoryTheory.DualityFormula.conjugateProjection, Functor.map_comp]
   rfl
 
 /-- The comparison `E_X(F ⊗ᴸ Lf^*D) ⟶ Lf^*D ⊗ᴸ A` for `F = E_X⁻¹(A)`, through the identifications
@@ -241,7 +241,7 @@ abbrev tensorPullComparison (A : quasiCoherentDerivedCategory X) (D : Std Y) (hD
   (comparison X).functor.map (((ProjectionFormulaLocallySmall.standardTensorIso X).inv.app
       ((comparison X).inverse.obj A.obj)).app ((pull f).obj D)) ≫
     (tensorModelIso X).inv.app ((comparison X).inverse.obj A.obj, (pull f).obj D) ≫
-    (@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal X)).map
+    (@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X)).map
       ((comparison X).counitIso.hom.app A.obj ×ₘ
         (StacksDraft.DerivedModel.derivedPullbackModelIso f.toLRSHom.toShHom).hom.app D) ≫
     (swapIso X).hom.app (A, (quasiCoherentDerivedPullback' f).obj (toQCoh ⟨D, hD⟩))
@@ -263,11 +263,11 @@ theorem comparison_map_projectionMap_comp (A : quasiCoherentDerivedCategory X) (
       (tensorModelIso Y).inv.app
           ((ProjectionFormulaLocallySmall.standardPushforward f).obj
             ((comparison X).inverse.obj A.obj), D) ≫
-        (@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal Y)).map
+        (@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y)).map
             ((StacksDraft.DerivedModel.derivedPushforwardModelIso f.toLRSHom.toShHom).hom.app
                   ((comparison X).inverse.obj A.obj) ×ₘ
               𝟙 ((ProjectionFormulaMonoidal.modelFunctor Y).obj D)) ≫
-          (@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal Y)).map
+          (@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y)).map
               ((Stacks.Duality.derivedPushforward f).map ((comparison X).counitIso.hom.app A.obj) ×ₘ
                 𝟙 ((comparison Y).functor.obj D)) ≫
             (swapIso Y).hom.app ((quasiCoherentDerivedPushforward f
@@ -290,34 +290,34 @@ theorem comparison_map_projectionMap_comp (A : quasiCoherentDerivedCategory X) (
         (((ProjectionFormulaLocallySmall.standardTensorIso X).hom.app
           ((comparison X).inverse.obj A.obj)).app ((pull f).obj D))) :=
     (congrArg (_ ≫ ·) ((pushModelIso f).hom.naturality _)).trans (Iso.inv_hom_id_app_assoc _ _ _)
-  have h₅ : (@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal Y)).map
+  have h₅ : (@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y)).map
         ((Stacks.Duality.derivedPushforward f).map ((comparison X).counitIso.hom.app A.obj) ×ₘ
           𝟙 ((comparison Y).functor.obj D)) ≫
-      adjunctionTensorMap (derivedAdjunction f)
-        (@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal Y))
-        (@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal X))
+      CategoryTheory.adjunctionTensorMap (derivedAdjunction f)
+        (@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y))
+        (@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X))
         (tensorComparison f)
         ((ObjectProperty.ι _).obj A) ((ObjectProperty.ι _).obj (toQCoh ⟨D, hD⟩)) =
-    adjunctionTensorMap (derivedAdjunction f)
-        (@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal Y))
-        (@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal X))
+    CategoryTheory.adjunctionTensorMap (derivedAdjunction f)
+        (@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y))
+        (@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X))
         (tensorComparison f)
         ((ProjectionFormulaMonoidal.modelFunctor X).obj ((comparison X).inverse.obj A.obj))
         ((ProjectionFormulaMonoidal.modelFunctor Y).obj D) ≫
       (Stacks.Duality.derivedPushforward f).map
-        ((@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal X)).map
+        ((@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X)).map
           ((comparison X).counitIso.hom.app A.obj ×ₘ
             (derivedPullback f).map (𝟙 ((comparison Y).functor.obj D)))) :=
-    adjunctionTensorMap_natural (derivedAdjunction f)
-    (@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal Y))
-    (@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal X)) (tensorComparison f)
+    CategoryTheory.adjunctionTensorMap_natural (derivedAdjunction f)
+    (@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y))
+    (@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X)) (tensorComparison f)
     ((comparison X).counitIso.hom.app A.obj) (𝟙 ((comparison Y).functor.obj D))
   have h₆ := ProjectionFormulaMonoidal.ι_map_projectionFormulaMap f
     (isQuasicoherent_homology_derivedPushforward_of_qcqs f) A (toQCoh ⟨D, hD⟩)
   simp only [quasiCoherentDerivedPullbackCompιIso,
     DerivedPushforward.quasiCoherentDerivedPushforwardCompιIso, ObjectProperty.liftCompιIso,
     Iso.symm_hom, Iso.symm_inv, Iso.refl_hom, Iso.refl_inv, NatTrans.id_app, ← prod_id] at h₆
-  have h₄ : ((@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal X)).map
+  have h₄ : ((@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X)).map
           (𝟙 ((ProjectionFormulaMonoidal.modelFunctor X).obj ((comparison X).inverse.obj A.obj)) ×ₘ
             (StacksDraft.DerivedModel.derivedPullbackModelIso f.toLRSHom.toShHom).symm.hom.app D) ≫
           (tensorModelIso X).hom.app
@@ -327,7 +327,7 @@ theorem comparison_map_projectionMap_comp (A : quasiCoherentDerivedCategory X) (
         (((ProjectionFormulaLocallySmall.standardTensorIso X).hom.app
           ((comparison X).inverse.obj A.obj)).app ((pull f).obj D)) ≫
       tensorPullComparison f A D hD =
-      (@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal X)).map
+      (@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X)).map
           ((comparison X).counitIso.hom.app A.obj ×ₘ
             (derivedPullback f).map (𝟙 ((comparison Y).functor.obj D))) ≫
         (swapIso X).hom.app (A, (quasiCoherentDerivedPullback' f).obj (toQCoh ⟨D, hD⟩)) := by
@@ -340,18 +340,18 @@ theorem comparison_map_projectionMap_comp (A : quasiCoherentDerivedCategory X) (
       map_comp_eq_id _ (by simp only [← NatTrans.comp_app, Iso.hom_inv_id, NatTrans.id_app])
     have hb := (tensorModelIso X).hom_inv_id_app
       ((comparison X).inverse.obj A.obj, (ProjectionFormulaMonoidal.standardPullback f).obj D)
-    have hd : (@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal X)).map
+    have hd : (@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X)).map
           (𝟙 ((ProjectionFormulaMonoidal.modelFunctor X).obj ((comparison X).inverse.obj A.obj)) ×ₘ
             (StacksDraft.DerivedModel.derivedPullbackModelIso f.toLRSHom.toShHom).symm.hom.app D) ≫
-        (@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal X)).map
+        (@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X)).map
           ((comparison X).counitIso.hom.app A.obj ×ₘ
             (StacksDraft.DerivedModel.derivedPullbackModelIso f.toLRSHom.toShHom).hom.app D) =
-        (@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal X)).map
+        (@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X)).map
           ((comparison X).counitIso.hom.app A.obj ×ₘ
             (derivedPullback f).map (𝟙 ((comparison Y).functor.obj D))) :=
       ((@MonoidalCategory.tensor _ _
-        (Scheme.Modules.canonicalDerivedMonoidal X)).map_comp _ _).symm.trans
-        (congrArg (@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal X)).map
+        (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X)).map_comp _ _).symm.trans
+        (congrArg (@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X)).map
           (Prod.ext (Category.id_comp _)
             (((StacksDraft.DerivedModel.derivedPullbackModelIso f.toLRSHom.toShHom).inv_hom_id_app
               D).trans ((derivedPullback f).map_id ((comparison Y).functor.obj D)).symm)))
@@ -360,8 +360,8 @@ theorem comparison_map_projectionMap_comp (A : quasiCoherentDerivedCategory X) (
     ((swapIso Y).hom.app ((quasiCoherentDerivedPushforward f
       (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).obj A, toQCoh ⟨D, hD⟩)) _ _ _ _ _
     (comparison_map_projectionMap f ((comparison X).inverse.obj A.obj) D) h₂ h₃ h₄ h₅ h₆
-    ((@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal Y)).map_id _)
-    ((@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal X)).map_id _) rfl
+    ((@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y)).map_id _)
+    ((@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X)).map_id _) rfl
     ((swapIso Y).hom_inv_id_app _)
 
 /-- The counit of `Rf_* ⊣ a` tensored with `D`, at the standard model, through the comparison
@@ -380,12 +380,12 @@ theorem comparison_map_tensor_counit (M : (qcoh Y).FullSubcategory) (D : Std Y) 
           ((ProjectionFormulaLocallySmall.standardPushforward f).obj
             ((comparison X).inverse.obj ((twistedInverseImage f
               (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).obj (toQCoh M)).obj), D) ≫
-        (@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal Y)).map
+        (@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y)).map
           ((StacksDraft.DerivedModel.derivedPushforwardModelIso f.toLRSHom.toShHom).hom.app
               ((comparison X).inverse.obj ((twistedInverseImage f
                 (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).obj (toQCoh M)).obj) ×ₘ
             𝟙 ((ProjectionFormulaMonoidal.modelFunctor Y).obj D)) ≫
-        (@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal Y)).map
+        (@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y)).map
           ((Stacks.Duality.derivedPushforward f).map ((comparison X).counitIso.hom.app
             ((twistedInverseImage f
               (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).obj (toQCoh M)).obj) ×ₘ
@@ -406,12 +406,12 @@ theorem comparison_map_tensor_counit (M : (qcoh Y).FullSubcategory) (D : Std Y) 
         ((rightAdjointStd f).obj M) ((twistedInverseImage f
           (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).obj (toQCoh M)).property).symm
           (𝟙 _))).app D)) _ _
-    ((@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal Y)).map
+    ((@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y)).map
       ((comparison Y).functor.map ((adjunctionHomEquiv f M
         ((rightAdjointStd f).obj M) ((twistedInverseImage f
           (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).obj (toQCoh M)).property).symm
           (𝟙 _)) ×ₘ (comparison Y).functor.map (𝟙 D))) _ _ _
-    ((@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal Y)).map
+    ((@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y)).map
       (((twistedInverseImageAdjunction f
         (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).counit.app (toQCoh M)).hom ×ₘ
         𝟙 ((comparison Y).functor.obj D))) _ _ _ _ ?_ ?_ ?_ ?_
@@ -471,7 +471,7 @@ theorem homEquiv_inv_projectionFormulaMap_comp (K' L : quasiCoherentDerivedCateg
   rw [← Category.assoc, Adjunction.homEquiv_naturality_right]
   rfl
 
-variable [IsNoetherian Y] {K : Std Y} (hK : IsDualizing K)
+variable [AlgebraicGeometry.IsNoetherian Y] {K : Std Y} (hK : IsDualizing K)
 
 /-- **The transpose of the duality isomorphism on `X`.** Under the tensor–internal-Hom bijection
 of [Stacks, Tag 08J8], `a(M) ⟶ R𝓗om(Lf^* D_Y(M), a(K))` is the morphism
@@ -505,7 +505,7 @@ theorem curry_dualityIso_hom_app (M : (plusCoh Y).FullSubcategory) :
               ((twistedInverseImage f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).obj
                 (toQCoh ⟨M.obj, plusCoh_le_qcoh _ M.property⟩)).property).symm (𝟙 _) ≫
             bidual Y (dualizingObject hK).obj M.obj)) := by
-  have h := DualityFormula.cX_dualityFormulaIso_hom_app (TX := tensor X) (HX := sheafHom X)
+  have h := CategoryTheory.DualityFormula.cX_dualityFormulaIso_hom_app (TX := tensor X) (HX := sheafHom X)
       (cX := curry X)
       (TY := tensor Y) (HY := sheafHom Y) (cY := curry Y) (π := push f) (p := pull f)
       (PX := qcoh X) (PY := qcoh Y) (a := rightAdjointStd f) (α := adjunctionHomEquiv f)
@@ -519,8 +519,8 @@ theorem curry_dualityIso_hom_app (M : (plusCoh Y).FullSubcategory) :
       (fun A _ _ Z l θ => curry_naturality_middle X A Z l θ)
       (fun B Z k θ => curry_naturality_left Y B Z k θ)
       (fun A _ _ Z l θ => curry_naturality_middle Y A Z l θ)
-      (fun M _ _ hF hF' g h => DualityFormula.transportedHomEquiv_naturality_left M hF hF' g h)
-      (fun φ F hF h => DualityFormula.transportedHomEquiv_naturality_right φ F hF h)
+      (fun M _ _ hF hF' g h => CategoryTheory.DualityFormula.transportedHomEquiv_naturality_left M hF hF' g h)
+      (fun φ F hF h => CategoryTheory.DualityFormula.transportedHomEquiv_naturality_right φ F hF h)
       (fun g D => projectionMap_natural_left f g D)
       (fun F _ _ d => projectionMap_natural_right f F d)
       (fun φ => bidual_naturality Y K φ)
@@ -561,7 +561,7 @@ theorem curry_dualityIso_hom_app_eq_compareWithPullbackTensor (M : (plusCoh Y).F
               (qcoh_dual hK M.obj M.property) (dualizingObject hK)
               (bidual Y (dualizingObject hK).obj M.obj))).hom) := by
   refine (curry_dualityIso_hom_app f hK M).trans ?_
-  refine (DualityFormula.transportedHomEquiv_eq_of_fac _ _ _ _ _
+  refine (CategoryTheory.DualityFormula.transportedHomEquiv_eq_of_fac _ _ _ _ _
     (ObjectProperty.homMk (tensorPullComparison f ((twistedInverseImage f
             (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).obj
               (toQCoh ⟨M.obj, plusCoh_le_qcoh _ M.property⟩))

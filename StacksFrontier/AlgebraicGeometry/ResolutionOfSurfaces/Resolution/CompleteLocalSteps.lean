@@ -34,11 +34,13 @@ geometric construction of its second paragraph and from the complete case of
 
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The inductive step of the source's proof of [Stacks, Tag 0BGN].** Suppose `geo` provides,
 for a resolution `Y ⟶ Spec B` and `B ⊆ A` finite, a normal modification `X ⟶ Spec A` with
@@ -54,9 +56,9 @@ theorem exists_isResolution_of_completeCaseStep
     (geo : ∀ (B A : Type u) [CommRing B] [CommRing A] [IsNoetherianRing B] [IsLocalRing B]
       [IsNormalDomain B] [IsAdicComplete (maximalIdeal B) B] [IsNoetherianRing A] [IsLocalRing A]
       [IsNormalDomain A] [IsAdicComplete (maximalIdeal A) A], ringKrullDim A = 2 →
-      ∀ [Algebra B A] [Module.Finite B A] [FaithfulSMul B A] {Y : Scheme.{u}}
-        (g : Y ⟶ Spec (.of B)), IsResolution g →
-      ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)), IsNormal X ∧ IsModification f ∧
+      ∀ [Algebra B A] [Module.Finite B A] [FaithfulSMul B A] {Y : AlgebraicGeometry.Scheme.{u}}
+        (g : Y ⟶ AlgebraicGeometry.Spec (.of B)), IsResolution g →
+      ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsNormal X ∧ IsModification f ∧
         (singularLocus X).Finite ∧
         ∀ x ∈ singularLocus X,
           IsNormalDomain (AdicCompletion (maximalIdeal (X.presheaf.stalk x))
@@ -76,26 +78,26 @@ theorem exists_isResolution_of_completeCaseStep
               (X.presheaf.stalk x)) ≤ Module.finrank B A)
     (complete : ∀ (C : Type u) [CommRing C] [IsNoetherianRing C] [IsLocalRing C]
       [IsNormalDomain C] [IsAdicComplete (maximalIdeal C) C], ringKrullDim C = 2 →
-      (∃ (Z : Scheme.{u}) (h : Z ⟶ Spec (.of C)), IsResolution h) →
-      HasResolutionByNormalizedBlowUps (Spec (.of C)))
+      (∃ (Z : AlgebraicGeometry.Scheme.{u}) (h : Z ⟶ AlgebraicGeometry.Spec (.of C)), IsResolution h) →
+      HasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (.of C)))
     (B A : Type u) [CommRing B] [CommRing A] [IsNoetherianRing B] [IsLocalRing B]
     [IsNormalDomain B] [IsAdicComplete (maximalIdeal B) B] [IsNoetherianRing A] [IsLocalRing A]
     [IsNormalDomain A] [IsAdicComplete (maximalIdeal A) A] [Algebra B A] [Module.Finite B A]
     [FaithfulSMul B A] (hdimA : ringKrullDim A = 2)
-    (hB : ∃ (Y : Scheme.{u}) (g : Y ⟶ Spec (.of B)), IsResolution g)
+    (hB : ∃ (Y : AlgebraicGeometry.Scheme.{u}) (g : Y ⟶ AlgebraicGeometry.Spec (.of B)), IsResolution g)
     (ih : ∀ (R C : Type u) [CommRing R] [IsRegularLocalRing R] [IsAdicComplete (maximalIdeal R) R]
         [CommRing C] [IsNoetherianRing C] [IsLocalRing C] [IsNormalDomain C]
         [IsAdicComplete (maximalIdeal C) C] [Algebra R C] [Module.Finite R C] [FaithfulSMul R C],
         ringKrullDim R = 2 → Module.finrank R C ≤ Module.finrank B A →
-        ∃ (Z : Scheme.{u}) (h : Z ⟶ Spec (.of C)), IsResolution h) :
-    ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)), IsResolution f := by
+        ∃ (Z : AlgebraicGeometry.Scheme.{u}) (h : Z ⟶ AlgebraicGeometry.Spec (.of C)), IsResolution h) :
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsResolution f := by
   obtain ⟨Y, g, hg⟩ := hB
   obtain ⟨X, f, hXn, hf, hsing, hpt⟩ := geo B A hdimA g hg
   have := hXn
   refine exists_isResolution_of_isModification_of_singularLocus A f hf hdimA hsing fun x hx => ?_
   obtain ⟨hnC, hdimC, R, _, _, _, _, hfin, hfaith, hdimR, hle⟩ := hpt x hx
-  have : IsProper f := hf.isProper
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsProper f := hf.isProper
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have : IsNormalDomain (X.presheaf.stalk x) := by
     have := hf.source_isIntegral
     exact ⟨hXn.stalk_isDomain x, IsNormal.stalk_normal x⟩
@@ -119,23 +121,23 @@ assemble. -/
 theorem exists_isResolution_of_isReductionToRationalSingularitiesPossible
     (seq : ∀ (A : Type u) [CommRing A] [IsLocalRing A] [IsNormalDomain A], IsNagataRing A →
       ringKrullDim A = 2 → IsReductionToRationalSingularitiesPossible A →
-      ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)) (hX : IsNormal X), IsModification f ∧
+      ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hX : IsNormal X), IsModification f ∧
         ∀ x : X, IsClosed ({x} : Set X) →
           letI := hX; DefinesRationalSingularity (X.presheaf.stalk x))
     (rat : ∀ (B : Type u) [CommRing B] [IsNoetherianRing B] [IsLocalRing B]
       [IsNormalDomain B] [IsAdicComplete (maximalIdeal B) B], ringKrullDim B = 2 →
-      ∀ (Z : Scheme.{u}) [IsNormal Z] (g : Z ⟶ Spec (.of B)), IsModification g →
+      ∀ (Z : AlgebraicGeometry.Scheme.{u}) [IsNormal Z] (g : Z ⟶ AlgebraicGeometry.Spec (.of B)), IsModification g →
         ∀ z ∈ singularLocus Z, DefinesRationalSingularity (Z.presheaf.stalk z) →
-          HasResolutionByNormalizedBlowUps (Spec (Z.presheaf.stalk z)))
+          HasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (Z.presheaf.stalk z)))
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A]
     [IsAdicComplete (maximalIdeal A) A] (hdimA : ringKrullDim A = 2)
     (hred : IsReductionToRationalSingularitiesPossible A) :
-    ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)), IsResolution f := by
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsResolution f := by
   obtain ⟨X, f, hX, hf, hrat⟩ := seq A IsNagataRing.of_isPrecomplete_maximalIdeal hdimA hred
-  have : IsProper f := hf.isProper
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian X := {}
+  have : AlgebraicGeometry.IsProper f := hf.isProper
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : AlgebraicGeometry.IsNoetherian X := {}
   have hdim : topologicalKrullDim X = 2 := by
     rw [topologicalKrullDim_eq_of_isModification f hf, ← hdimA]
     exact PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim A
@@ -218,8 +220,8 @@ attached while the inputs are hypotheses. -/
 theorem exists_isResolution_of_isAdicComplete_of_inputs
     (complete : ∀ (C : Type u) [CommRing C] [IsNoetherianRing C] [IsLocalRing C]
       [IsNormalDomain C] [IsAdicComplete (maximalIdeal C) C], ringKrullDim C = 2 →
-      (∃ (Z : Scheme.{u}) (h : Z ⟶ Spec (.of C)), IsResolution h) →
-      HasResolutionByNormalizedBlowUps (Spec (.of C)))
+      (∃ (Z : AlgebraicGeometry.Scheme.{u}) (h : Z ⟶ AlgebraicGeometry.Spec (.of C)), IsResolution h) →
+      HasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (.of C)))
     (reg : ∀ (R : Type u) [CommRing R] [IsRegularLocalRing R] [IsAdicComplete (maximalIdeal R) R],
       ringKrullDim R = 2 → (hR : IsDomain R) → DefinesRationalSingularity R)
     (sep : ∀ (A B : Type u) [CommRing A] [IsLocalRing A] [IsNormalDomain A] [IsNagataRing A]
@@ -239,12 +241,12 @@ theorem exists_isResolution_of_isAdicComplete_of_inputs
       IsReductionToRationalSingularitiesPossible B)
     (rat : ∀ (B : Type u) [CommRing B] [IsNoetherianRing B] [IsLocalRing B]
       [IsNormalDomain B] [IsAdicComplete (maximalIdeal B) B], ringKrullDim B = 2 →
-      ∀ (Z : Scheme.{u}) [IsNormal Z] (g : Z ⟶ Spec (.of B)), IsModification g →
+      ∀ (Z : AlgebraicGeometry.Scheme.{u}) [IsNormal Z] (g : Z ⟶ AlgebraicGeometry.Spec (.of B)), IsModification g →
         ∀ z ∈ singularLocus Z, DefinesRationalSingularity (Z.presheaf.stalk z) →
-          HasResolutionByNormalizedBlowUps (Spec (Z.presheaf.stalk z)))
+          HasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (Z.presheaf.stalk z)))
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     [IsAdicComplete (maximalIdeal A) A] [IsNormalDomain A] (hdim : ringKrullDim A = 2) :
-    ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)), IsResolution f := by
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsResolution f := by
   refine Stacks.ResolutionOfSurfaces.exists_isResolution_of_steps
     (fun B A _ _ _ _ _ _ _ _ _ _ _ _ _ hdimA hB ih =>
       exists_isResolution_of_completeCaseStep
@@ -256,7 +258,7 @@ theorem exists_isResolution_of_isAdicComplete_of_inputs
   have hdimA := ringKrullDim_eq_two_of_finite R A hR
   have seq : ∀ (A : Type u) [CommRing A] [IsLocalRing A] [IsNormalDomain A], IsNagataRing A →
       ringKrullDim A = 2 → IsReductionToRationalSingularitiesPossible A →
-      ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)) (hX : IsNormal X), IsModification f ∧
+      ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hX : IsNormal X), IsModification f ∧
         ∀ x : X, IsClosed ({x} : Set X) →
           let := hX; DefinesRationalSingularity (X.presheaf.stalk x) := by
     intro A _ _ _ hN hd hr
@@ -270,3 +272,4 @@ theorem exists_isResolution_of_isAdicComplete_of_inputs
       R A hR hmin)
 
 end AlgebraicGeometry
+end Stacks

@@ -89,7 +89,7 @@ over the scheme's own universe, read at `ULift.{u} ℤ` and shrunk along the equ
 `Discrete (ULift.{u} ℤ) ≌ Discrete ℤ`. -/
 public theorem preservesColimitsOfShape_int_rightDerived_moduleGlobalSections (X : Scheme.{u})
     [CompactSpace (X : Type u)] [QuasiSeparatedSpace (X : Type u)] (q : ℕ) :
-    PreservesColimitsOfShape (Discrete ℤ) ((moduleGlobalSections X).rightDerived q) :=
+    PreservesColimitsOfShape (Discrete ℤ) ((Cohomology.AffineBase.moduleGlobalSections X).rightDerived q) :=
   let := preservesColimitsOfShape_discrete_rightDerived_moduleGlobalSections X q (ULift.{u} ℤ)
   CategoryTheory.Limits.preservesColimitsOfShape_discrete_shrink _ ℤ
 
@@ -101,7 +101,7 @@ public def cohomologyCoprodIso (X : Scheme.{u}) [CompactSpace (X : Type u)]
     cohomologyOf X p (∐ N) ≅
       ModuleCat.of Γ(X, ⊤) (DirectSum ℤ fun n => ↥(cohomologyOf X p (N n))) :=
   letI := preservesColimitsOfShape_int_rightDerived_moduleGlobalSections X p
-  PreservesCoproduct.iso ((moduleGlobalSections X).rightDerived p) N ≪≫
+  PreservesCoproduct.iso ((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p) N ≪≫
     ModuleCat.coprodIsoDirectSum _
 
 /-! ### The comparison across an affine morphism -/
@@ -123,7 +123,7 @@ public def cohomologyPushforwardCoprodIso
     (ModuleCat.restrictScalars π.appTop.hom).obj (cohomologyOf X' p G) ≅
       ModuleCat.of Γ(X, ⊤) (DirectSum ℤ fun n => ↥(cohomologyOf X p (N n))) :=
   Stacks.Cohomology.AffineComparison.cohomologyIsoPushforward π G p ≪≫
-    ((moduleGlobalSections X).rightDerived p).mapIso e ≪≫ cohomologyCoprodIso X N p
+    ((Cohomology.AffineBase.moduleGlobalSections X).rightDerived p).mapIso e ≪≫ cohomologyCoprodIso X N p
 
 /-- `cohomologyPushforwardCoprodIso` read on the underlying abelian groups. Restriction of
 scalars does not change the underlying group, so this is an isomorphism of the cohomology

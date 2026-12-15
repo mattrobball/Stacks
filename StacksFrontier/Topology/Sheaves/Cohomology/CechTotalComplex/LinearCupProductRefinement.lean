@@ -109,8 +109,8 @@ noncomputable def cechRefinement (P : PresheafModules.{u} C R) :
 factor indexed by `c ∘ x` followed by restriction along `refinementInter`. -/
 @[reassoc (attr := simp)]
 theorem cechRefinement_f_comp_π (P : PresheafModules.{u} C R) (n : ℕ) (x : Fin (n + 1) → ι') :
-    (cechRefinement W W' R c ρ P).f n ≫ π W' P n x =
-      π W P n (c ∘ x) ≫ P.map (refinementInter W W' c ρ n x).op := by
+    (cechRefinement W W' R c ρ P).f n ≫ CategoryTheory.CechComplex.π W' P n x =
+      CategoryTheory.CechComplex.π W P n (c ∘ x) ≫ P.map (refinementInter W W' c ρ n x).op := by
   rw [cechRefinement, refinementMap_comp_π]
   simp only [idCoeff, Category.id_comp]
 

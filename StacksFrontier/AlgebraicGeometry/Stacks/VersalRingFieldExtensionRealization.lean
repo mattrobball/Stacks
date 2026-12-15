@@ -54,36 +54,37 @@ into a morphism of realizing objects.
 * [Stacks Project, Tag 07X8](https://stacks.math.columbia.edu/tag/07X8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 universe u w
 
 namespace Deformation.Artin.FormalObject
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {F : Type*} [Category F] {p : F ⥤ BigFppfOver B S hS}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {F : Type*} [Category F] {p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS}
 
 /-- **Pulling a realization back along a morphism of formal objects.** In a category fibred in
 groupoids, let `ψ : X ⟶ Y` be a morphism of formal objects whose map of complete local bases is
 `a`, and let `y` realize `Y`. If the base of `X` belongs to the site, the pullback `x` of `y` along
 `a` realizes `X`, and the cartesian arrow `x ⟶ y` lies over `a`. -/
-theorem Realization.exists_pullback (hp : p.IsFiberedInGroupoids) {X Y : FormalObject B S hS p}
+theorem Realization.exists_pullback (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {X Y : FormalObject B S hS p}
     (ψ : X ⟶ Y) {a : Spec (.of X.base.R) ⟶ Spec (.of Y.base.R)} (ha : ψ.IsBaseMap a)
     {hAY : B.Contains (Spec (.of Y.base.R))} {y : F}
     {hy : p.obj y = baseOver B S hS Y.base hAY} (Ry : Realization Y hAY y hy)
     (hAX : B.Contains (Spec (.of X.base.R))) :
     ∃ (x : F) (hx : p.obj x = baseOver B S hS X.base hAX), Nonempty (Realization X hAX x hx) ∧
       ∃ m : x ⟶ y,
-        (BigFppfOver.toScheme B S hS).map (eqToHom hx.symm ≫ p.map m ≫ eqToHom hy) = a := by
+        (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (eqToHom hx.symm ≫ p.map m ≫ eqToHom hy) = a := by
   let g₀ : baseOver B S hS X.base hAX ⟶ baseOver B S hS Y.base hAY :=
     Over.homMk (ObjectProperty.homMk a) (by ext1; exact ha.1)
   have hg₀ : ∀ n, restrictionToBase B S hS X.base hAX X.contains n ≫ g₀ =
       (eqToHom (X.level_eq n).symm ≫ p.map (ψ.app n) ≫ eqToHom (Y.level_eq n)) ≫
         restrictionToBase B S hS Y.base hAY Y.contains n := by
     intro n
-    apply (BigFppfOver.toScheme B S hS).map_injective
+    apply (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_injective
     rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp,
       restrictionToBase_toScheme, restrictionToBase_toScheme]
     exact (ha.2 n).symm
@@ -355,7 +356,7 @@ private theorem exists_versal_ofPredeformation_hom_fieldExtension_of_finite
     Deformation.exists_versal_formalObject_changeOfFields_pushforward.{u, u, u, u}
       T C₀.projection hp₀ ξ hξ
   subst hT'
-  have hp : D.𝒳.val.val.p.IsFiberedInGroupoids := D.𝒳.val.property
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids D.𝒳.val.val.p) := D.𝒳.val.property
   have hη : D.𝒳.val.val.p.IsCartesian (D.𝒳.val.val.p.map η) η :=
     (hp.isStronglyCartesian_homLift _ _).isCartesian_of_isStronglyCartesian
   let Fn := Deformation.Artin.Site.changeOfFieldFunctor T iΛ D.B D.hS D.𝒳.val.val.p
@@ -636,3 +637,4 @@ end FieldExtension
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

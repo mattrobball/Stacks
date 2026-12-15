@@ -38,9 +38,10 @@ connecting maps are then the functoriality of shifted maps, `ShiftedHom.map_comp
 * [Stacks Project, Tag 07YX](https://stacks.math.columbia.edu/tag/07YX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -118,9 +119,9 @@ theorem exists_perfect_shiftedHomEquiv (P : DerivedCategory (ModuleCat.{u} A))
       change (H0.shiftMap (y.map G) 0 1 (add_zero 1) ≫
         H0.shiftMap (ShiftedHom.map (show ShiftedHom T.obj₃ T.obj₁ (1 : ℤ) from T.mor₃) G) 1 2
           (show (1 : ℤ) + 1 = 2 by norm_num)) uP = _
-      rw [H0.shiftMap_comp_shiftMap (y.map G)
+      rw [(CategoryTheory.Functor.shiftMap_comp_shiftMap H0 (y.map G)
         (ShiftedHom.map (show ShiftedHom T.obj₃ T.obj₁ (1 : ℤ) from T.mor₃) G) 2
-          (show (1 : ℤ) + 1 = 2 by norm_num)]
+          (show (1 : ℤ) + 1 = 2 by norm_num))]
       rfl
     refine ((AddEquiv.symm_apply_eq _).2 ?_).trans
       (congrArg (fun y : ShiftedHom P T.obj₃ 1 => y.comp T.mor₃ (by omega))
@@ -133,3 +134,4 @@ theorem exists_perfect_shiftedHomEquiv (P : DerivedCategory (ModuleCat.{u} A))
 end Deformation.Artin
 
 end
+end Stacks

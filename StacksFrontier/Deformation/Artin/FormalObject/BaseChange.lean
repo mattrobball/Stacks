@@ -30,15 +30,16 @@ the maps of thickenings commuting with the transition morphisms.
   commute with the transition morphisms.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v w
 
 namespace Deformation.Artin
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The maps of infinitesimal thickenings -/
 
@@ -56,15 +57,15 @@ def truncationOverMap (n : ℕ) :
     (Spec.map (CommRingCat.ofHom (localQuotientMap φ n)))) (by
     apply ObjectProperty.hom_ext
     change Spec.map (CommRingCat.ofHom (localQuotientMap φ n)) ≫
-        (adicThickeningι A.R (maximalIdeal A.R) n ≫ A.toS) =
-      adicThickeningι A'.R (maximalIdeal A'.R) n ≫ A'.toS
-    rw [← hφ, ← Category.assoc, adicThickeningι, adicThickeningι, ← Spec.map_comp,
+        (AlgebraicGeometry.adicThickeningι A.R (maximalIdeal A.R) n ≫ A.toS) =
+      AlgebraicGeometry.adicThickeningι A'.R (maximalIdeal A'.R) n ≫ A'.toS
+    rw [← hφ, ← Category.assoc, AlgebraicGeometry.adicThickeningι, AlgebraicGeometry.adicThickeningι, ← Spec.map_comp,
       ← Spec.map_comp_assoc, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp,
       localQuotientMap_comp_mk])
 
 /-- The map of thickenings, read on schemes, is the spectrum of `localQuotientMap`. -/
 theorem toScheme_map_truncationOverMap (n : ℕ) :
-    (BigFppfOver.toScheme B S hS).map (truncationOverMap A A' φ hφ c c' n) =
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (truncationOverMap A A' φ hφ c c' n) =
       Spec.map (CommRingCat.ofHom (localQuotientMap φ n)) :=
   rfl
 
@@ -72,10 +73,10 @@ theorem toScheme_map_truncationOverMap (n : ℕ) :
 theorem truncationOverSucc_truncationOverMap (n : ℕ) :
     truncationOverSucc B S hS A' c' n ≫ truncationOverMap A A' φ hφ c c' (n + 1) =
       truncationOverMap A A' φ hφ c c' n ≫ truncationOverSucc B S hS A c n := by
-  apply (BigFppfOver.toScheme B S hS).map_injective
+  apply (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_injective
   simp only [Functor.map_comp, toScheme_map_truncationOverMap]
   change A'.truncationSucc n ≫ _ = _ ≫ A.truncationSucc n
-  simp only [FormalBase.truncationSucc, adicThickeningSucc, ← Spec.map_comp,
+  simp only [FormalBase.truncationSucc, AlgebraicGeometry.adicThickeningSucc, ← Spec.map_comp,
     ← CommRingCat.ofHom_comp]
   congr 2
   apply Ideal.Quotient.ringHom_ext
@@ -88,8 +89,8 @@ end Truncation
 
 section BaseChange
 
-variable {F : Type v} [Category.{w} F] {p : F ⥤ BigFppfOver B S hS}
-  (hp : p.IsFiberedInGroupoids) (ξ : FormalObject B S hS p)
+variable {F : Type v} [Category.{w} F] {p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS}
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (ξ : FormalObject B S hS p)
   (A' : FormalBase S) (φ : ξ.base.R →+* A'.R) [IsLocalHom φ]
   (hφ : Spec.map (CommRingCat.ofHom φ) ≫ ξ.base.toS = A'.toS)
   (c' : ∀ n, B.Contains (A'.truncation n))
@@ -211,11 +212,11 @@ def FormalBase.ofFinite : FormalBase S where
   residueLocallyFiniteType := by
     have hfin : IsFinite (Spec.map (CommRingCat.ofHom (localQuotientMap (algebraMap A.R R') 0))) :=
       (IsFinite.SpecMap_iff _).2 (finite_localQuotientMap A R' 0)
-    have h : adicThickeningι R' (maximalIdeal R') 0 ≫
+    have h : AlgebraicGeometry.adicThickeningι R' (maximalIdeal R') 0 ≫
         Spec.map (CommRingCat.ofHom (algebraMap A.R R')) ≫ A.toS =
         Spec.map (CommRingCat.ofHom (localQuotientMap (algebraMap A.R R') 0)) ≫
-          (adicThickeningι A.R (maximalIdeal A.R) 0 ≫ A.toS) := by
-      simp only [adicThickeningι, ← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+          (AlgebraicGeometry.adicThickeningι A.R (maximalIdeal A.R) 0 ≫ A.toS) := by
+      simp only [AlgebraicGeometry.adicThickeningι, ← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
         localQuotientMap_comp_mk]
     rw [h]
     have := A.residueLocallyFiniteType
@@ -223,11 +224,11 @@ def FormalBase.ofFinite : FormalBase S where
   residueQuasiCompact := by
     have hfin : IsFinite (Spec.map (CommRingCat.ofHom (localQuotientMap (algebraMap A.R R') 0))) :=
       (IsFinite.SpecMap_iff _).2 (finite_localQuotientMap A R' 0)
-    have h : adicThickeningι R' (maximalIdeal R') 0 ≫
+    have h : AlgebraicGeometry.adicThickeningι R' (maximalIdeal R') 0 ≫
         Spec.map (CommRingCat.ofHom (algebraMap A.R R')) ≫ A.toS =
         Spec.map (CommRingCat.ofHom (localQuotientMap (algebraMap A.R R') 0)) ≫
-          (adicThickeningι A.R (maximalIdeal A.R) 0 ≫ A.toS) := by
-      simp only [adicThickeningι, ← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+          (AlgebraicGeometry.adicThickeningι A.R (maximalIdeal A.R) 0 ≫ A.toS) := by
+      simp only [AlgebraicGeometry.adicThickeningι, ← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
         localQuotientMap_comp_mk]
     rw [h]
     have := A.residueQuasiCompact
@@ -247,10 +248,11 @@ omit [IsLocalRing R'] [IsLocalHom (algebraMap A.R R')] in
 site. -/
 theorem FormalBase.contains_spec_ofFinite (hA : B.Contains (Spec (.of A.R))) :
     B.Contains (Spec (.of R')) :=
-  Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit A.R R' hA
+  AlgebraicGeometry.Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit A.R R' hA
 
 end Finite
 
 end Deformation.Artin
 
 end
+end Stacks

@@ -21,6 +21,7 @@ read as an `A`-module through the map. Then the `I`-depth of `M` over `A` and th
 * [Stacks Project, Tag 00LI](https://stacks.math.columbia.edu/tag/00LI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open RingTheory.Sequence
@@ -31,7 +32,7 @@ public theorem Module.depth_eq_depth_map_algebraMap {A B : Type*} [CommRing A] [
     [Algebra A B] (hsurj : Function.Surjective (algebraMap A B)) (I : Ideal A)
     (M : Type*) [AddCommGroup M] [Module A M] [Module B M] [IsScalarTower A B M] :
     Module.depth A I M = Module.depth B (I.map (algebraMap A B)) M := by
-  have hreg : ∀ rs : List A, IsRegular M rs ↔ IsRegular M (rs.map (algebraMap A B)) := fun rs =>
+  have hreg : ∀ rs : List A, RingTheory.Sequence.IsRegular M rs ↔ RingTheory.Sequence.IsRegular M (rs.map (algebraMap A B)) := fun rs =>
     (AddEquiv.refl M).isRegular_congr <| List.forall₂_map_right_iff.mpr <|
       List.forall₂_same.mpr fun r _ x => (algebraMap_smul B r x).symm
   have htop : I • (⊤ : Submodule A M) = ⊤ ↔
@@ -63,3 +64,4 @@ public theorem Module.depth_eq_depth_map_algebraMap {A B : Type*} [CommRing A] [
     simp
 
 end
+end Stacks

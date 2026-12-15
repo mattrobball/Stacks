@@ -37,19 +37,21 @@ support over a later stage by Stacks 08K0 and 08K2 for that system
 * [Stacks Project, Tag 08K2](https://stacks.math.columbia.edu/tag/08K2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-open AlgebraicGeometry.Space.QuasiCoherentDescent (pullbackComparison)
+open _root_.Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent (pullbackComparison)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 08KD, relative form** (helper, unregistered here). In Situation 08KB, the projection
 `Coh_{X/B} ⟶ 𝒮_B` of Stacks 08LP, `(T, g, ℱ) ↦ (T, g)`, is limit preserving on objects
@@ -65,8 +67,8 @@ theorem isLimitPreservingOnObjects_coherentToBaseCFG (D : CoherentSituation B S 
   let incl := BigAffineFppf.inclusion B S hS
   let p := coherentSiteProjection D.categoryData
   let q := (baseBasedCategory D.Y).p
-  have hp : p.IsFiberedInGroupoids := (coherentCFG D).isFiberedInGroupoids
-  have hq : q.IsFiberedInGroupoids := (baseCFG D.Y).isFiberedInGroupoids
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids p) := (coherentCFG D).isFiberedInGroupoids
+  have hq : (CategoryTheory.Functor.IsFiberedInGroupoids q) := (baseCFG D.Y).isFiberedInGroupoids
   have hZ := B.contains_terminal
   obtain ⟨y, hy⟩ := y
   obtain ⟨L, ⟨⟨⟩⟩, g⟩ := y
@@ -109,7 +111,7 @@ theorem isLimitPreservingOnObjects_coherentToBaseCFG (D : CoherentSituation B S 
       properSupport := hfps.2 }
   let δ : CoherentHom A₀ xi :=
     { base := cT.π.app j
-      fibre := (pullbackComparison B S hS (D.relativeMap (cT.π.app j))
+      fibre := (QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap (cT.π.app j))
           (D.relativeMap ((D.stageTestSystem E g).map e)) (D.relativeMap (cT.π.app k))
           (D.relativeMap_cone_comp _ cT e) Q).inv ≫ α.inv
       isIso_fibre := inferInstance }
@@ -142,3 +144,4 @@ theorem isLimitPreservingOnObjects_coherentToBaseCFG (D : CoherentSituation B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

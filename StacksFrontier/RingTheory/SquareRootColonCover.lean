@@ -224,7 +224,7 @@ theorem coverHom_snd (r : R) :
 /-! ### Integrality -/
 
 /-- A product of two integral ring homomorphisms out of the same ring is integral. -/
-theorem _root_.RingHom.IsIntegral.prod {A B : Type*} [CommRing A] [CommRing B]
+theorem _root_.Stacks.RingHom.IsIntegral.prod {A B : Type*} [CommRing A] [CommRing B]
     {f : R →+* A} {g : R →+* B} (hf : f.IsIntegral) (hg : g.IsIntegral) :
     (f.prod g).IsIntegral := by
   have key : ∀ (y : A × B) (r : Polynomial R), Polynomial.eval₂ (f.prod g) y r

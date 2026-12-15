@@ -73,19 +73,21 @@ of which the corresponding statement is available.
 * [Stacks Project, Tag 09AA](https://stacks.math.columbia.edu/tag/09AA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigProetaleSite.{u})
 
 section Compose
 
-variable {Z T : B.Scheme} (j : Z ⟶ T) (hj : WeaklyEtale (B.inclusion.map j))
+variable {Z T : B.Scheme} (j : Z ⟶ T) (hj : AlgebraicGeometry.WeaklyEtale (B.inclusion.map j))
 
 /-- Composition with a weakly étale morphism `j : Z ⟶ T` of a chosen big pro-étale site, as a
 functor from the small pro-étale site of `Z` to the small pro-étale site of `T`: a weakly étale
@@ -95,9 +97,9 @@ def smallProetaleCompose :
   (IsWeaklyEtaleOver B T.obj T.property).lift
     (SmallProetale.inclusion B Z.obj Z.property ⋙ Over.map j)
     (fun X => by
-      have h1 : WeaklyEtale (B.inclusion.map X.obj.hom) := X.property
-      have h2 : WeaklyEtale (B.inclusion.map j) := hj
-      change WeaklyEtale (B.inclusion.map X.obj.hom ≫ B.inclusion.map j)
+      have h1 : AlgebraicGeometry.WeaklyEtale (B.inclusion.map X.obj.hom) := X.property
+      have h2 : AlgebraicGeometry.WeaklyEtale (B.inclusion.map j) := hj
+      change AlgebraicGeometry.WeaklyEtale (B.inclusion.map X.obj.hom ≫ B.inclusion.map j)
       infer_instance)
 
 /-- Composition with `j` followed by the inclusion of the small pro-étale site of `T` into the
@@ -137,7 +139,7 @@ theorem smallProetaleInclusion_isCocontinuous (T : B.Scheme) :
 
 section ComposeSite
 
-variable {Z T : B.Scheme} (j : Z ⟶ T) (hj : WeaklyEtale (B.inclusion.map j))
+variable {Z T : B.Scheme} (j : Z ⟶ T) (hj : AlgebraicGeometry.WeaklyEtale (B.inclusion.map j))
 
 /-- Composition with a weakly étale morphism preserves covering sieves. -/
 theorem smallProetaleCompose_coverPreserving :
@@ -192,13 +194,13 @@ def smallProetaleLocalizationEquivalence :
         exact Over.w f.hom }
   let Gobj : Over Y → C := fun W => by
     have hw : W.hom.hom.left ≫ Y.obj.hom = W.left.obj.hom := Over.w W.hom.hom
-    have hY : WeaklyEtale (B.inclusion.map Y.obj.hom) := Y.property
-    have hcomp : WeaklyEtale (B.inclusion.map W.hom.hom.left ≫
+    have hY : AlgebraicGeometry.WeaklyEtale (B.inclusion.map Y.obj.hom) := Y.property
+    have hcomp : AlgebraicGeometry.WeaklyEtale (B.inclusion.map W.hom.hom.left ≫
         B.inclusion.map Y.obj.hom) := by
       rw [← Functor.map_comp, hw]
       exact W.left.property
     exact ⟨Over.mk W.hom.hom.left,
-      WeaklyEtale.of_comp (B.inclusion.map W.hom.hom.left) (B.inclusion.map Y.obj.hom)⟩
+      AlgebraicGeometry.WeaklyEtale.of_comp (B.inclusion.map W.hom.hom.left) (B.inclusion.map Y.obj.hom)⟩
   let G : Over Y ⥤ C :=
     { obj := Gobj
       map := fun {V W} f => ObjectProperty.homMk (Over.homMk f.left.hom.left (by
@@ -335,7 +337,7 @@ theorem exists_iso_smallProetaleCompose_obj
 
 section ComposeContinuous
 
-variable {Z T : B.Scheme} (j : Z ⟶ T) (hj : WeaklyEtale (B.inclusion.map j))
+variable {Z T : B.Scheme} (j : Z ⟶ T) (hj : AlgebraicGeometry.WeaklyEtale (B.inclusion.map j))
 
 /-- Composition with a weakly étale morphism is continuous. -/
 instance smallProetaleCompose_isContinuous :
@@ -349,3 +351,4 @@ end ComposeContinuous
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

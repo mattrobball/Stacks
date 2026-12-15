@@ -67,9 +67,10 @@ obtains it; Step 1 gives no quasi-finiteness and none is asserted.
 * [Stacks Project, Tag 0489](https://stacks.math.columbia.edu/tag/0489)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Groupoids
 
 universe u
@@ -92,7 +93,7 @@ public noncomputable abbrev cohenMacaulayRestricting : cohenMacaulayObjects G �
 open `t⁻¹(W)` of the arrow scheme, and under that identification the reach map is the source
 map restricted to that open. -/
 public theorem exists_iso_reachMap_cohenMacaulay :
-    ∃ e : (pullback (cohenMacaulayRestricting G) G.target).left ≅
+    ∃ e : (Limits.pullback (cohenMacaulayRestricting G) G.target).left ≅
         (G.target.left ⁻¹ᵁ cohenMacaulayOpen G).toScheme,
       e.hom ≫ (G.target.left ⁻¹ᵁ cohenMacaulayOpen G).ι ≫ G.source.left =
         (restrictionReachMap G (cohenMacaulayRestricting G)).left := by
@@ -176,7 +177,7 @@ public theorem exists_cohenMacaulay_and_quasiFinite_refinement
       Flat (restrictionReachMap G g₁).left ∧
       LocallyOfFinitePresentation (restrictionReachMap G g₁).left ∧
       Surjective (restrictionReachMap G g₁).left ∧
-      U₁.left.size ≤ G.objects.left.size ∧
+      (AlgebraicGeometry.Scheme.size U₁.left) ≤ (AlgebraicGeometry.Scheme.size G.objects.left) ∧
       ∃ (U' : Over S) (g' : U' ⟶ (GroupoidScheme.restrict G g₁).groupoid.objects),
         Flat (restrictionReachMap (GroupoidScheme.restrict G g₁).groupoid g').left ∧
         LocallyOfFinitePresentation
@@ -184,8 +185,8 @@ public theorem exists_cohenMacaulay_and_quasiFinite_refinement
         LocallyQuasiFinite
           (restrictionReachMap (GroupoidScheme.restrict G g₁).groupoid g').left ∧
         Surjective (restrictionReachMap (GroupoidScheme.restrict G g₁).groupoid g').left ∧
-        U'.left.size ≤ 2 ^ G.objects.left.size := by
-  have hopen : (cohenMacaulayObjects G).left.size ≤ G.objects.left.size :=
+        (AlgebraicGeometry.Scheme.size U'.left) ≤ 2 ^ (AlgebraicGeometry.Scheme.size G.objects.left) := by
+  have hopen : (AlgebraicGeometry.Scheme.size (cohenMacaulayObjects G).left) ≤ (AlgebraicGeometry.Scheme.size G.objects.left) :=
     Scheme.size_coe_opens_le G.objects.left (cohenMacaulayOpen G)
   refine ⟨cohenMacaulayObjects G, cohenMacaulayRestricting G,
     flat_reachMap_cohenMacaulay G, locallyOfFinitePresentation_reachMap_cohenMacaulay G,
@@ -210,3 +211,4 @@ public theorem exists_cohenMacaulay_and_quasiFinite_refinement
 end AlgebraicGeometry.GroupoidScheme
 
 end
+end Stacks

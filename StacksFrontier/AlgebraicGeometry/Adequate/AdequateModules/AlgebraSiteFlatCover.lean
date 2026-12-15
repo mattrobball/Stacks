@@ -80,7 +80,7 @@ public theorem faithfullyFlat_pi_of_spec_flat_cover {I : Type u} [Finite I]
     (RingHom.pi fun i => (g i).hom).FaithfullyFlat := by
   let _ (i : I) : Flat (Spec.map (g i)) := hflat i
   have H : (RingHom.pi fun i => (Spec.map (g i)).appTop.hom).FaithfullyFlat :=
-    Scheme.faithfullyFlat_pi_appTop (fun i => Spec (S i)) (fun i => Spec.map (g i)) hcover
+    AlgebraicGeometry.Scheme.faithfullyFlat_pi_appTop (fun i => Spec (S i)) (fun i => Spec.map (g i)) hcover
   refine faithfullyFlat_pi_of_ringEquiv _ _
     (Scheme.ΓSpecIso R).symm.commRingCatIsoToRingEquiv
     (fun i => (Scheme.ΓSpecIso (S i)).commRingCatIsoToRingEquiv) (fun i x => ?_) H
@@ -91,7 +91,7 @@ public theorem faithfullyFlat_pi_of_spec_flat_cover {I : Type u} [Finite I]
 
 /-! ### The algebra site of a big site -/
 
-variable {τ : CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
 
 /-- The spectrum functor of the algebra site is `Spec` applied to the tautological presheaf of
 commutative rings, on the nose. -/

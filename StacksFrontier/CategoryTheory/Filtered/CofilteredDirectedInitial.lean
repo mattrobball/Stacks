@@ -28,6 +28,7 @@ quantifies.
 * [Stacks Project, Tag 07XL](https://stacks.math.columbia.edu/tag/07XL)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -35,6 +36,7 @@ open CategoryTheory CategoryTheory.Limits
 universe w v u
 
 namespace CategoryTheory.IsCofiltered
+open scoped _root_.CategoryTheory.IsCofiltered
 
 /-- **Stacks 0032, for cofiltered categories.** A small cofiltered category `I` receives an
 initial functor from the opposite of a nonempty directed partial order. -/
@@ -55,3 +57,4 @@ noncomputable def isLimit_whisker_directed {I : Type w} [SmallCategory I] {α : 
 end CategoryTheory.IsCofiltered
 
 end
+end Stacks

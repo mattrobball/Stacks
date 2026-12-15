@@ -31,31 +31,33 @@ larger degree by [Stacks, Tag 08A6].
 * [Stacks Project, Tag 08A6](https://stacks.math.columbia.edu/tag/08A6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.AlgebraicGeometry.ProjTwistTensorPow (twistOver)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
-variable {k : Type u} [Field k] {n : ℕ} {X : Scheme.{u}}
-  (φ : X ⟶ projectiveSpaceOverRing n (.of k)) [IsClosedImmersion φ]
+variable {k : Type u} [Field k] {n : ℕ} {X : AlgebraicGeometry.Scheme.{u}}
+  (φ : X ⟶ projectiveSpaceOverRing n (.of k)) [AlgebraicGeometry.IsClosedImmersion φ]
 
 /-- **The Hilbert polynomial of a curve in `ℙⁿ_k`.** For a closed immersion `φ` of a proper scheme
 of dimension at most one, `χ(ℙⁿ_k, (φ_* 𝒪_X)(d)) = d · deg(φ^* 𝒪(1)) + χ(X, 𝒪_X)`. -/
 theorem hilbertPolynomial_pushforward_unit_eq
-    [((Scheme.Modules.pushforward φ).obj (SheafOfModules.unit X.ringCatSheaf)).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward φ).obj (SheafOfModules.unit X.ringCatSheaf)))]
     (hdim : topologicalKrullDim X ≤ 1) (d : ℤ) :
-    hilbertPolynomial k n ((Scheme.Modules.pushforward φ).obj
+    hilbertPolynomial k n ((AlgebraicGeometry.Scheme.Modules.pushforward φ).obj
         (SheafOfModules.unit X.ringCatSheaf)) d =
-      d * invertibleCurveDegree k (φ ≫ (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k))) hdim
-          ((Scheme.Modules.pullback φ).obj (twistOver n (Spec (.of k)) 1)) +
+      d * invertibleCurveDegree k (φ ≫ (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k))) hdim
+          ((AlgebraicGeometry.Scheme.Modules.pullback φ).obj (twistOver n (AlgebraicGeometry.Spec (.of k)) 1)) +
         ∑ᶠ i : ℕ, (-1 : ℤ) ^ i * (Module.finrank k (cohomologyOverField k
-          (φ ≫ (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)))
+          (φ ≫ (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)))
           (SheafOfModules.unit X.ringCatSheaf) i) : ℤ) := by
   rw [hilbertPolynomial_pushforward_unit_eq_finsum, ← invertibleCurveDegree_pullback_twistOver]
   unfold invertibleCurveDegree
@@ -64,8 +66,8 @@ theorem hilbertPolynomial_pushforward_unit_eq
 /-- **The map `𝒪^{⊕ 1} ⟶ φ_* 𝒪_X`** from the free module of rank one on `ℙⁿ_k`, whose kernel is
 the ideal sheaf of the closed subscheme `X`. -/
 def closedImmersionQuotient :
-    freeModules k n 1 ⟶ (Scheme.Modules.pushforward φ).obj (SheafOfModules.unit X.ringCatSheaf) :=
-  Sigma.desc fun _ => ClosedImmersionCoherentImage.unitToPushforwardUnit φ
+    freeModules k n 1 ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward φ).obj (SheafOfModules.unit X.ringCatSheaf) :=
+  Limits.Sigma.desc fun _ => ClosedImmersionCoherentImage.unitToPushforwardUnit φ
 
 /-- The map `closedImmersionQuotient φ : 𝒪^{⊕ 1} ⟶ φ_* 𝒪_X` is an epimorphism. -/
 instance epi_closedImmersionQuotient : Epi (closedImmersionQuotient φ) := by
@@ -79,16 +81,17 @@ instance epi_closedImmersionQuotient : Epi (closedImmersionQuotient φ) := by
 
 /-- For a closed immersion `φ : X ⟶ ℙⁿ_k`, the pushforward `φ_* 𝒪_X` is coherent. -/
 instance isCoherent_pushforward_unit_closedImmersion_projectiveSpace :
-    ((Scheme.Modules.pushforward φ).obj (SheafOfModules.unit X.ringCatSheaf)).IsCoherent :=
-  haveI : IsLocallyNoetherian (projectiveSpaceOverRing n (.of k)) :=
-    projectiveSpaceOver_isLocallyNoetherian n (Spec (.of k))
-  haveI : IsLocallyNoetherian X := isLocallyNoetherian_of_isClosedImmersion φ
+    (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward φ).obj (SheafOfModules.unit X.ringCatSheaf))) :=
+  haveI : AlgebraicGeometry.IsLocallyNoetherian (projectiveSpaceOverRing n (.of k)) :=
+    projectiveSpaceOver_isLocallyNoetherian n (AlgebraicGeometry.Spec (.of k))
+  haveI : AlgebraicGeometry.IsLocallyNoetherian X := isLocallyNoetherian_of_isClosedImmersion φ
   haveI := Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent X
   isCoherent_pushforward_of_isClosedImmersion φ _
 
 /-- The ideal sheaf `ker(𝒪^{⊕ 1} ⟶ φ_* 𝒪_X)` of `X` in `ℙⁿ_k` is coherent. -/
 instance isCoherent_kernel_closedImmersionQuotient :
-    (kernel (closedImmersionQuotient φ)).IsCoherent :=
+    Root.SheafOfModules.IsCoherent
+      (kernel (closedImmersionQuotient φ) : (projectiveSpaceOverRing n (.of k)).Modules) :=
   CoherentAbelian.isCoherent_kernel _
 
 /-- **[Stacks, Tag 08AG] for curves of fixed degree and Euler characteristic.** Given `n`, `e`
@@ -96,19 +99,19 @@ and `c` there is `m` such that for every field `k` and every closed immersion `�
 proper scheme of dimension at most one with `deg(φ^* 𝒪(1)) = e` and `χ(X, 𝒪_X) = c`, the ideal
 sheaf of `X` is `d`-regular for every `d ≥ m`. -/
 theorem exists_isMRegular_kernel_closedImmersionQuotient (n : ℕ) (e c : ℤ) :
-    ∃ m : ℕ, ∀ (k : Type u) [Field k] (X : Scheme.{u})
-      (φ : X ⟶ projectiveSpaceOverRing n (.of k)) [IsClosedImmersion φ]
+    ∃ m : ℕ, ∀ (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u})
+      (φ : X ⟶ projectiveSpaceOverRing n (.of k)) [AlgebraicGeometry.IsClosedImmersion φ]
       (hdim : topologicalKrullDim X ≤ 1),
-      invertibleCurveDegree k (φ ≫ (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k))) hdim
-          ((Scheme.Modules.pullback φ).obj (twistOver n (Spec (.of k)) 1)) = e →
+      invertibleCurveDegree k (φ ≫ (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k))) hdim
+          ((AlgebraicGeometry.Scheme.Modules.pullback φ).obj (twistOver n (AlgebraicGeometry.Spec (.of k)) 1)) = e →
       ∑ᶠ i : ℕ, (-1 : ℤ) ^ i * (Module.finrank k (cohomologyOverField k
-          (φ ≫ (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)))
+          (φ ≫ (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)))
           (SheafOfModules.unit X.ringCatSheaf) i) : ℤ) = c →
       ∀ d : ℤ, (m : ℤ) ≤ d → IsMRegular k n (kernel (closedImmersionQuotient φ)) d := by
   obtain ⟨m₀, hm₀⟩ := exists_isMRegular_kernel_free_of_hilbertPolynomial n 1
     (Polynomial.C (e : ℚ) * Polynomial.X + Polynomial.C (c : ℚ))
   refine ⟨m₀.toNat, fun k _ X φ _ hdim he hc d hd => ?_⟩
-  have hreg := hm₀ k ((Scheme.Modules.pushforward φ).obj (SheafOfModules.unit X.ringCatSheaf))
+  have hreg := hm₀ k ((AlgebraicGeometry.Scheme.Modules.pushforward φ).obj (SheafOfModules.unit X.ringCatSheaf))
     (closedImmersionQuotient φ) (fun d => by
       rw [hilbertPolynomial_pushforward_unit_eq φ hdim d, he, hc]
       simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_X]
@@ -125,3 +128,4 @@ theorem exists_isMRegular_kernel_closedImmersionQuotient (n : ℕ) (e c : ℤ) :
 end AlgebraicGeometry
 
 end
+end Stacks

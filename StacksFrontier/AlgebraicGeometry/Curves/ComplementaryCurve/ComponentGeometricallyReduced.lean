@@ -75,7 +75,7 @@ private theorem range_subschemeι_vanishingIdeal_component {Z : Set X}
 private theorem irreducibleSpace_vanishingIdeal_component {Z : Set X}
     (hZ : Z ∈ irreducibleComponents (X : Type u)) :
     IrreducibleSpace (vanishingIdeal (Closeds.closure Z)).subscheme :=
-  irreducibleSpace_subscheme X _ (by rw [range_subschemeι_vanishingIdeal_component hZ]; exact hZ.1)
+  AlgebraicGeometry.Scheme.IdealSheafData.irreducibleSpace_subscheme X _ (by rw [range_subschemeι_vanishingIdeal_component hZ]; exact hZ.1)
 
 /-- **An irreducible component of a proper one-dimensional equidimensional nodal curve over a
 field, taken with its reduced induced closed subscheme structure, is geometrically reduced over
@@ -86,10 +86,10 @@ one-dimensional because every irreducible component of a one-dimensional equidim
 is. So it is itself a nodal curve by [Stacks, Tag 0E38] (1), and a one-dimensional
 equidimensional nodal curve over a field is geometrically reduced by [Stacks, Tag 0E37]. -/
 theorem geometricallyReduced_vanishingIdeal_component [IsProper (X ↘ Spec (.of k))]
-    (hX_equidimensional : Equidimensional X) (hX_dimension : topologicalKrullDim X = 1)
+    (hX_equidimensional : TopologicalSpace.Equidimensional X) (hX_dimension : topologicalKrullDim X = 1)
     (hX_nodal : HasAtWorstNodalSingularities k X)
     {Z : Set X} (hZ : Z ∈ irreducibleComponents (X : Type u)) :
-    GeometricallyReduced ((vanishingIdeal (Closeds.closure Z)).subschemeι ≫
+    AlgebraicGeometry.GeometricallyReduced ((vanishingIdeal (Closeds.closure Z)).subschemeι ≫
       (X ↘ Spec (.of k))) := by
   set I : X.IdealSheafData := vanishingIdeal (Closeds.closure Z) with hI
   have hrange : Set.range I.subschemeι.base = Z := range_subschemeι_vanishingIdeal_component hZ
@@ -97,7 +97,7 @@ theorem geometricallyReduced_vanishingIdeal_component [IsProper (X ↘ Spec (.of
   have : LocallyOfFiniteType (I.subscheme ↘ Spec (.of k)) :=
     inferInstanceAs (LocallyOfFiniteType (I.subschemeι ≫ (X ↘ Spec (.of k))))
   have : IrreducibleSpace I.subscheme := irreducibleSpace_vanishingIdeal_component hZ
-  have hIeq : Equidimensional I.subscheme := .of_preirreducibleSpace I.subscheme
+  have hIeq : TopologicalSpace.Equidimensional I.subscheme := .of_preirreducibleSpace I.subscheme
   have hIdim : topologicalKrullDim I.subscheme = 1 := by
     have hemb : Topology.IsEmbedding I.subschemeι.base := IsPreimmersion.isEmbedding I.subschemeι
     have e : I.subscheme ≃ₜ Z := hemb.toHomeomorph.trans (Homeomorph.setCongr hrange)
@@ -118,15 +118,15 @@ components by [Stacks, Tag 0BUG]; the component is irreducible, hence connected 
 there is exactly one. -/
 theorem finrank_structureSheafCohomology_zero_vanishingIdeal_component_eq_one [IsSepClosed k]
     [IsProper (X ↘ Spec (.of k))]
-    (hX_equidimensional : Equidimensional X) (hX_dimension : topologicalKrullDim X = 1)
+    (hX_equidimensional : TopologicalSpace.Equidimensional X) (hX_dimension : topologicalKrullDim X = 1)
     (hX_nodal : HasAtWorstNodalSingularities k X)
     {Z : Set X} (hZ : Z ∈ irreducibleComponents (X : Type u)) :
-    Module.finrank k (structureSheafCohomology ((vanishingIdeal (Closeds.closure Z)).subschemeι ≫
+    Module.finrank k (AlgebraicGeometry.structureSheafCohomology ((vanishingIdeal (Closeds.closure Z)).subschemeι ≫
       (X ↘ Spec (.of k))) 0) = 1 := by
   set I : X.IdealSheafData := vanishingIdeal (Closeds.closure Z) with hI
   have hrange : Set.range I.subschemeι.base = Z := range_subschemeι_vanishingIdeal_component hZ
   have : IrreducibleSpace I.subscheme := irreducibleSpace_vanishingIdeal_component hZ
-  have : GeometricallyReduced (I.subschemeι ≫ (X ↘ Spec (.of k))) :=
+  have : AlgebraicGeometry.GeometricallyReduced (I.subschemeι ≫ (X ↘ Spec (.of k))) :=
     geometricallyReduced_vanishingIdeal_component hX_equidimensional hX_dimension hX_nodal hZ
   have : IsProper (I.subschemeι ≫ (X ↘ Spec (.of k))) := inferInstance
   open Stacks.AlgebraicGeometry.ProperSectionsGeom in

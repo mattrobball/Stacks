@@ -64,6 +64,7 @@ copies of `\underline{Λ}^∧`.
 * [Stacks Project, Tag 09C3](https://stacks.math.columbia.edu/tag/09C3)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.ProEtale.completedConstantCoefficientSheafFunctor_additive
 attribute [local instance] AlgebraicGeometry.ProEtale.constantCoefficientRingMap_isLocallyInjective
@@ -72,21 +73,22 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u r w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
   SheafOfModules.hasSheafify_commRingCat
   Stacks.hasSheafCompose_forget₂_commRingCat
   SheafOfModules.wEqualsLocallyBijective_commRingCat
-  GrothendieckTopology.hasSheafify_addCommGrpCat
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
   SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
   proetalePostcompose_isContinuous
 
-variable {U X : Scheme.{u}} (j : U ⟶ X) [WeaklyEtale j] (Λ : Type r) [CommRing Λ]
+variable {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.WeaklyEtale j] (Λ : Type r) [CommRing Λ]
 
 /-- The unit of sheafification of a sheaf of `Λ`-modules `P` on `X_proét`, read as a presheaf of
 modules over the constant presheaf of rings, restricted along composition with `j`: a map from
@@ -94,10 +96,10 @@ the restriction of `P` to `U` into the sections of `j^*` of the sheaf of `\under
 attached to `P`. It is linear because the constant coefficient ring sheaves of `U` and `X` are
 compatible along `j`. -/
 def modulePresheafOverConstantCoefficientsRestrictionUnit
-    (P : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ)) :
+    (P : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ)) :
     (modulePresheafOverConstantCoefficientsFunctor.{u, r, w} U Λ).obj
         (((proetalePostcompose j).sheafPushforwardContinuous (ModuleCat.{max (u + 1) r w} Λ)
-          (Scheme.ProEt.topology U) (Scheme.ProEt.topology X)).obj P) ⟶
+          (AlgebraicGeometry.Scheme.ProEt.topology U) (AlgebraicGeometry.Scheme.ProEt.topology X)).obj P) ⟶
       (SheafOfModules.forget _ ⋙
           PresheafOfModules.restrictScalars (constantCoefficientRingMap.{u, r, w} U Λ)).obj
         ((coefficientRestriction.{u, r, w} j Λ).obj
@@ -135,13 +137,13 @@ def modulePresheafOverConstantCoefficientsRestrictionUnit
 /-- The restricted sheafification unit is invertible: the abelian presheaf underlying a sheaf of
 `Λ`-modules is a sheaf. -/
 instance isIso_modulePresheafOverConstantCoefficientsRestrictionUnit
-    (P : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ)) :
+    (P : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ)) :
     IsIso (modulePresheafOverConstantCoefficientsRestrictionUnit.{u, r, w} j Λ P) := by
-  have hP : Presheaf.IsSheaf (Scheme.ProEt.topology X)
+  have hP : Presheaf.IsSheaf (AlgebraicGeometry.Scheme.ProEt.topology X)
       ((modulePresheafOverConstantCoefficientsFunctor.{u, r, w} X Λ).obj P).presheaf :=
     ((sheafCompose _ (forget₂ (ModuleCat.{max (u + 1) r w} Λ) AddCommGrpCat.{max (u + 1) r w})).obj
       P).property
-  have : IsIso (toSheafify (Scheme.ProEt.topology X)
+  have : IsIso (toSheafify (AlgebraicGeometry.Scheme.ProEt.topology X)
       ((modulePresheafOverConstantCoefficientsFunctor.{u, r, w} X Λ).obj P).presheaf) :=
     isIso_toSheafify _ hP
   have : IsIso ((PresheafOfModules.toPresheaf _).map
@@ -154,17 +156,17 @@ instance isIso_modulePresheafOverConstantCoefficientsRestrictionUnit
 the restriction of a sheaf of `Λ`-modules `P` and the restriction of the one attached to `P`:
 the map out of the sheafification adjoint to the restricted sheafification unit. -/
 def moduleSheafOverConstantCoefficientsRestrictionHom
-    (P : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ)) :
+    (P : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ)) :
     (moduleSheafOverConstantCoefficientsFunctor.{u, r, w} U Λ).obj
         (((proetalePostcompose j).sheafPushforwardContinuous (ModuleCat.{max (u + 1) r w} Λ)
-          (Scheme.ProEt.topology U) (Scheme.ProEt.topology X)).obj P) ⟶
+          (AlgebraicGeometry.Scheme.ProEt.topology U) (AlgebraicGeometry.Scheme.ProEt.topology X)).obj P) ⟶
       (coefficientRestriction.{u, r, w} j Λ).obj
         ((moduleSheafOverConstantCoefficientsFunctor.{u, r, w} X Λ).obj P) :=
   ((PresheafOfModules.sheafificationAdjunction.{max (u + 1) r w}
     (constantCoefficientRingMap.{u, r, w} U Λ)).homEquiv
       ((modulePresheafOverConstantCoefficientsFunctor.{u, r, w} U Λ).obj
         (((proetalePostcompose j).sheafPushforwardContinuous (ModuleCat.{max (u + 1) r w} Λ)
-          (Scheme.ProEt.topology U) (Scheme.ProEt.topology X)).obj P))
+          (AlgebraicGeometry.Scheme.ProEt.topology U) (AlgebraicGeometry.Scheme.ProEt.topology X)).obj P))
       ((coefficientRestriction.{u, r, w} j Λ).obj
         ((moduleSheafOverConstantCoefficientsFunctor.{u, r, w} X Λ).obj P))).symm
     (modulePresheafOverConstantCoefficientsRestrictionUnit.{u, r, w} j Λ P)
@@ -172,7 +174,7 @@ def moduleSheafOverConstantCoefficientsRestrictionHom
 /-- The comparison `(P|_U)^♯ ⟶ j^*(P^♯)` is invertible: it is the sheafification of an
 isomorphism followed by the invertible counit of sheafification. -/
 theorem isIso_moduleSheafOverConstantCoefficientsRestrictionHom
-    (P : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ)) :
+    (P : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ)) :
     IsIso (moduleSheafOverConstantCoefficientsRestrictionHom.{u, r, w} j Λ P) := by
   unfold moduleSheafOverConstantCoefficientsRestrictionHom
   rw [Adjunction.homEquiv_counit]
@@ -188,7 +190,7 @@ over `\underline{Λ}_U` is reading it over `\underline{Λ}_X` and then restricti
 module along `j`. -/
 def moduleSheafOverConstantCoefficientsRestrictionIso :
     (proetalePostcompose j).sheafPushforwardContinuous (ModuleCat.{max (u + 1) r w} Λ)
-          (Scheme.ProEt.topology U) (Scheme.ProEt.topology X) ⋙
+          (AlgebraicGeometry.Scheme.ProEt.topology U) (AlgebraicGeometry.Scheme.ProEt.topology X) ⋙
         moduleSheafOverConstantCoefficientsFunctor.{u, r, w} U Λ ≅
       moduleSheafOverConstantCoefficientsFunctor.{u, r, w} X Λ ⋙
         coefficientRestriction.{u, r, w} j Λ :=
@@ -215,7 +217,7 @@ def constantCoefficientModuleEquivRestrictionIso :
     (constantCoefficientModuleEquiv.{u, r, w} X Λ).functor ⋙
         coefficientRestriction.{u, r, w} j Λ ≅
       (proetalePostcompose j).sheafPushforwardContinuous (ModuleCat.{max (u + 1) r w} Λ)
-          (Scheme.ProEt.topology U) (Scheme.ProEt.topology X) ⋙
+          (AlgebraicGeometry.Scheme.ProEt.topology U) (AlgebraicGeometry.Scheme.ProEt.topology X) ⋙
         (constantCoefficientModuleEquiv.{u, r, w} U Λ).functor :=
   Functor.isoWhiskerRight (constantCoefficientModuleEquivFunctorIso.{u, r, w} X Λ) _ ≪≫
     (moduleSheafOverConstantCoefficientsRestrictionIso.{u, r, w} j Λ).symm ≪≫
@@ -237,7 +239,7 @@ def coefficientRestrictionIsoRestriction :
     coefficientRestriction.{u, r, w} j Λ ≅
       (constantCoefficientModuleEquiv.{u, r, w} X Λ).inverse ⋙
         (proetalePostcompose j).sheafPushforwardContinuous (ModuleCat.{max (u + 1) r w} Λ)
-          (Scheme.ProEt.topology U) (Scheme.ProEt.topology X) ⋙
+          (AlgebraicGeometry.Scheme.ProEt.topology U) (AlgebraicGeometry.Scheme.ProEt.topology X) ⋙
         (constantCoefficientModuleEquiv.{u, r, w} U Λ).functor :=
   (Functor.leftUnitor _).symm ≪≫
     Functor.isoWhiskerRight (constantCoefficientModuleEquiv.{u, r, w} X Λ).counitIso.symm _ ≪≫
@@ -295,21 +297,21 @@ naturally in the module `M`: inverse image preserves the limit and the constant 
 def proetaleModuleInverseImageCompletedConstantSheafNatIso :
     adicQuotientModuleFunctor.{max (u + 1) w, max (u + 1) w} Λ I ⋙
         (Functor.whiskeringRight ℕᵒᵖ (ModuleCat.{max (u + 1) w} Λ)
-          (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))).obj
-          (constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) ⋙
+          (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))).obj
+          (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) ⋙
         lim ⋙ proetaleModuleInverseImage.{u, max (u + 1) w, w} j Λ ≅
       adicQuotientModuleFunctor.{max (u + 1) w, max (u + 1) w} Λ I ⋙
         (Functor.whiskeringRight ℕᵒᵖ (ModuleCat.{max (u + 1) w} Λ)
-          (Sheaf (Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ))).obj
-          (constantSheaf (Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ)) ⋙ lim :=
+          (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ))).obj
+          (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ)) ⋙ lim :=
   Functor.isoWhiskerLeft (adicQuotientModuleFunctor.{max (u + 1) w, max (u + 1) w} Λ I ⋙
       (Functor.whiskeringRight ℕᵒᵖ (ModuleCat.{max (u + 1) w} Λ)
-        (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))).obj
-        (constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
+        (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))).obj
+        (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
       (preservesLimitNatIso (proetaleModuleInverseImage.{u, max (u + 1) w, w} j Λ)) ≪≫
     Functor.isoWhiskerLeft (adicQuotientModuleFunctor.{max (u + 1) w, max (u + 1) w} Λ I)
       (Functor.isoWhiskerRight ((Functor.whiskeringRight ℕᵒᵖ (ModuleCat.{max (u + 1) w} Λ)
-        (Sheaf (Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ))).mapIso
+        (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ))).mapIso
           (constantSheafCompProetaleModuleInverseImageIso j Λ)) lim)
 
 /-- **Inverse image of a completed constant sheaf**: `j⁻¹ \underline{M}^∧_X ≅ \underline{M}^∧_U`
@@ -327,8 +329,8 @@ def completedConstantCoefficientSheafFunctorCompCoefficientRestrictionIso :
       completedConstantCoefficientSheafFunctor.{u, max (u + 1) w, w} U Λ I :=
   Functor.isoWhiskerLeft (adicQuotientModuleFunctor.{max (u + 1) w, max (u + 1) w} Λ I ⋙
       (Functor.whiskeringRight ℕᵒᵖ (ModuleCat.{max (u + 1) w} Λ)
-        (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))).obj
-        (constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) ⋙ lim)
+        (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))).obj
+        (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) ⋙ lim)
       (Functor.isoWhiskerRight
           (constantCoefficientModuleEquivFunctorIso.{u, max (u + 1) w, w} X Λ).symm _ ≪≫
         constantCoefficientModuleEquivInverseImageIso.{u, max (u + 1) w, w} j Λ ≪≫
@@ -354,7 +356,7 @@ variable {Λ : Type r} [CommRing Λ] (I : Ideal Λ)
 /-- The map `Λ → Λ^∧` to the `I`-adic completion, as a map of `Λ`-modules into `Λ^∧` with its
 scalars restricted to `Λ`. -/
 def adicCompletionUnitHom :
-    Functor.unitModule Λ ⟶ (restrictToCoefficients.{r, r} Λ I).obj
+    CategoryTheory.Functor.unitModule Λ ⟶ (restrictToCoefficients.{r, r} Λ I).obj
       (ModuleCat.of (AdicCompletion I Λ) (AdicCompletion I Λ)) :=
   ModuleCat.ofHom
     { toFun := algebraMap Λ (AdicCompletion I Λ)
@@ -399,7 +401,7 @@ theorem bijective_adicQuotientModuleFunctor_map_adicCompletionUnitHom (hI : I.FG
     obtain ⟨y, rfl⟩ := Submodule.Quotient.mk_surjective _ b
     have hab' := (Submodule.Quotient.eq (I ^ n • ⊤ : Submodule Λ N)).mp
       ((happ x).symm.trans (hab.trans (happ y)))
-    refine (Submodule.Quotient.eq (I ^ n • ⊤ : Submodule Λ (Functor.unitModule Λ))).mpr ?_
+    refine (Submodule.Quotient.eq (I ^ n • ⊤ : Submodule Λ (CategoryTheory.Functor.unitModule Λ))).mpr ?_
     have h1 := (hker _).mp hab'
     have h2 : AdicCompletion.eval I Λ n (algebraMap Λ (AdicCompletion I Λ) x) -
         AdicCompletion.eval I Λ n (algebraMap Λ (AdicCompletion I Λ) y) = 0 :=
@@ -431,7 +433,7 @@ tower of adic quotients of `(Λ^∧)^t`, read as a `Λ`-module, is the direct su
 def adicQuotientModuleFunctorCompObjPiIso (t : ℕ) :
     (adicQuotientModuleFunctor.{r, r} Λ I ⋙ H).obj ((restrictToCoefficients.{r, r} Λ I).obj
         (ModuleCat.of (AdicCompletion I Λ) (Fin t → AdicCompletion I Λ))) ≅
-      ⨁ fun _ : Fin t => (adicQuotientModuleFunctor.{r, r} Λ I ⋙ H).obj (Functor.unitModule Λ) :=
+      ⨁ fun _ : Fin t => (adicQuotientModuleFunctor.{r, r} Λ I ⋙ H).obj (CategoryTheory.Functor.unitModule Λ) :=
   (adicQuotientModuleFunctor.{r, r} Λ I ⋙ H).mapIso ((restrictToCoefficients.{r, r} Λ I).mapIso
       (ModuleCat.biproductIsoPi fun _ : Fin t =>
         ModuleCat.of (AdicCompletion I Λ) (AdicCompletion I Λ)).symm ≪≫
@@ -444,7 +446,7 @@ end AdicCompletionTower
 
 section CompletedPi
 
-variable (X : Scheme.{u}) (Λ : Type (max (u + 1) w)) [CommRing Λ] (I : Ideal Λ)
+variable (X : AlgebraicGeometry.Scheme.{u}) (Λ : Type (max (u + 1) w)) [CommRing Λ] (I : Ideal Λ)
   [IsNoetherianRing Λ]
 
 /-- **The completed constant sheaf of a finite free `Λ^∧`-module**: for a Noetherian ring `Λ`, the
@@ -453,11 +455,11 @@ completed constant sheaf of `(Λ^∧)^t`, read as a `Λ`-module, is the direct s
 def completedConstantSheafRestrictPiIso (t : ℕ) :
     completedConstantSheaf X Λ I ((restrictToCoefficients.{max (u + 1) w, max (u + 1) w} Λ I).obj
         (ModuleCat.of (AdicCompletion I Λ) (Fin t → AdicCompletion I Λ))) ≅
-      ⨁ fun _ : Fin t => completedConstantSheaf X Λ I (Functor.unitModule Λ) :=
+      ⨁ fun _ : Fin t => completedConstantSheaf X Λ I (CategoryTheory.Functor.unitModule Λ) :=
   adicQuotientModuleFunctorCompObjPiIso I
     ((Functor.whiskeringRight ℕᵒᵖ (ModuleCat.{max (u + 1) w} Λ)
-      (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))).obj
-      (constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) ⋙ lim) t
+      (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))).obj
+      (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) ⋙ lim) t
 
 /-- A direct sum of `t` copies of `\underline{Λ}^∧` is the completed constant sheaf of a finite
 projective `Λ^∧`-module, read as a `Λ`-module. -/
@@ -466,7 +468,7 @@ theorem exists_completedConstantSheaf_iso_biproduct (t : ℕ) :
       Module.Finite (AdicCompletion I Λ) M ∧ Module.Projective (AdicCompletion I Λ) M ∧
         Nonempty (completedConstantSheaf X Λ I
             ((restrictToCoefficients.{max (u + 1) w, max (u + 1) w} Λ I).obj M) ≅
-          ⨁ fun _ : Fin t => completedConstantSheaf X Λ I (Functor.unitModule Λ)) :=
+          ⨁ fun _ : Fin t => completedConstantSheaf X Λ I (CategoryTheory.Functor.unitModule Λ)) :=
   ⟨ModuleCat.of (AdicCompletion I Λ) (Fin t → AdicCompletion I Λ), inferInstance, inferInstance,
     ⟨completedConstantSheafRestrictPiIso.{u, w} X Λ I t⟩⟩
 
@@ -477,11 +479,11 @@ def completedConstantCoefficientSheafRestrictPiIso (t : ℕ) :
         ((restrictToCoefficients.{max (u + 1) w, max (u + 1) w} Λ I).obj
           (ModuleCat.of (AdicCompletion I Λ) (Fin t → AdicCompletion I Λ))) ≅
       ⨁ fun _ : Fin t => (completedConstantCoefficientSheafFunctor.{u, max (u + 1) w, w} X Λ I).obj
-        (Functor.unitModule Λ) :=
+        (CategoryTheory.Functor.unitModule Λ) :=
   adicQuotientModuleFunctorCompObjPiIso I
     ((Functor.whiskeringRight ℕᵒᵖ (ModuleCat.{max (u + 1) w} Λ)
-      (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))).obj
-      (constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) ⋙ lim ⋙
+      (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))).obj
+      (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) ⋙ lim ⋙
         moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) w, w} X Λ) t
 
 /-- A direct sum of `t` copies of the completed constant sheaf of coefficient modules
@@ -493,10 +495,12 @@ theorem exists_completedConstantCoefficientSheaf_iso_biproduct (t : ℕ) :
             ((restrictToCoefficients.{max (u + 1) w, max (u + 1) w} Λ I).obj M) ≅
           ⨁ fun _ : Fin t =>
             (completedConstantCoefficientSheafFunctor.{u, max (u + 1) w, w} X Λ I).obj
-            (Functor.unitModule Λ)) :=
+            (CategoryTheory.Functor.unitModule Λ)) :=
   ⟨ModuleCat.of (AdicCompletion I Λ) (Fin t → AdicCompletion I Λ), inferInstance, inferInstance,
     ⟨completedConstantCoefficientSheafRestrictPiIso.{u, w} X Λ I t⟩⟩
 
 end CompletedPi
 
 end AlgebraicGeometry.ProEtale
+end
+end Stacks

@@ -50,15 +50,17 @@ lie in the size-bounded category and the family transfers into the site directly
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The cover underlying a syntomic affine cover is a syntomic covering. -/
-public theorem Scheme.AffineCover.isSyntomicCovering {X : Scheme.{u}}
-    (R : Scheme.AffineCover.{v} @Syntomic X) :
+public theorem Scheme.AffineCover.isSyntomicCovering {X : AlgebraicGeometry.Scheme.{u}}
+    (R : AlgebraicGeometry.Scheme.AffineCover.{v} @Syntomic X) :
     IsSyntomicCovering R.cover.toPreZeroHypercover.X R.cover.toPreZeroHypercover.f := by
   refine ⟨R.map_prop, Set.eq_univ_of_forall fun x => ?_⟩
   obtain ⟨y, hy⟩ := R.covers x
@@ -67,7 +69,7 @@ public theorem Scheme.AffineCover.isSyntomicCovering {X : Scheme.{u}}
 /-- An affine scheme with a syntomic morphism to a scheme below the cutoff of a big syntomic site
 is isomorphic to an object of the site. -/
 private theorem exists_iso_obj_of_syntomic_of_size_lt (B : BigSyntomicSite.{u})
-    {X Y : Scheme.{u}} [IsAffine X] (f : X ⟶ Y) (hf : Syntomic f) (hY : Y.size < B.cutoff) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] (f : X ⟶ Y) (hf : Syntomic f) (hY : (AlgebraicGeometry.Scheme.size Y) < B.cutoff) :
     ∃ V : B.category, Nonempty (X ≅ B.inclusion.obj V) :=
   have := locallyOfFinitePresentation hf
   ⟨⟨X, (Scheme.size_le_of_locallyOfFiniteType f).trans_lt hY⟩, ⟨Iso.refl _⟩⟩
@@ -90,7 +92,7 @@ public theorem exists_siteCovering_refining
   let P (i : O.cover.I₀) := E.pullback₂ (O.cover.f i)
   have hP (i : O.cover.I₀) : IsSyntomicCovering (P i).X (P i).f :=
     isSyntomicCovering_pullback E.X E.f (O.cover.f i) hE
-  let (i : O.cover.I₀) : IsAffine (O.cover.X i) := Scheme.isAffine_affineOpenCover S O i
+  let (i : O.cover.I₀) : AlgebraicGeometry.IsAffine (O.cover.X i) := AlgebraicGeometry.Scheme.isAffine_affineOpenCover S O i
   choose R φ _ _ _ using fun i : O.cover.I₀ =>
     exists_finite_affine_standardSyntomic_refinement (P i) (hP i)
   let F : PreZeroHypercover.{u} S := {
@@ -99,14 +101,14 @@ public theorem exists_siteCovering_refining
     f k := (R k.1).cover.f k.2 ≫ O.cover.f k.1
   }
   have hF : IsSyntomicCovering F.X F.f := by
-    simpa [F, Scheme.AffineCover.cover] using
+    simpa [F, AlgebraicGeometry.Scheme.AffineCover.cover] using
       IsSyntomicCovering.comp O.cover.toPreZeroHypercover.X O.cover.toPreZeroHypercover.f hO
         (fun i => (R i).cover.toPreZeroHypercover.X)
-        (fun i => (R i).cover.toPreZeroHypercover.f) fun i => (R i).isSyntomicCovering
+        (fun i => (R i).cover.toPreZeroHypercover.f) fun i => (AlgebraicGeometry.Scheme.AffineCover.isSyntomicCovering (R i))
   have hrep : ∀ k, ∃ V : B.category, Nonempty (F.X k ≅ B.inclusion.obj V) := by
     rintro ⟨i, j⟩
-    have : IsAffine ((R i).cover.X j) := by
-      change IsAffine (Spec ((R i).X j))
+    have : AlgebraicGeometry.IsAffine ((R i).cover.X j) := by
+      change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec ((R i).X j))
       infer_instance
     exact exists_iso_obj_of_syntomic_of_size_lt B ((R i).cover.f j) ((R i).map_prop j)
       (Scheme.size_lt_of_isOpenImmersion (O.cover.f i) T.property)
@@ -135,12 +137,13 @@ public theorem BigSyntomicSite.exists_isCovering_tautologicallyEquivalent_standa
     (hU : IsStandardSyntomicCovering U.X U.f) :
     ∃ V : PreZeroHypercover.{u + 1} T,
       B.IsCovering ⟨T, V⟩ ∧
-        PreZeroHypercover.TautologicallyEquivalent U (V.map B.inclusion) := by
+        CategoryTheory.PreZeroHypercover.TautologicallyEquivalent U (V.map B.inclusion) := by
   have hsyn : IsSyntomicCovering U.X U.f :=
     ⟨fun i => @syntomic_of_standardSyntomic _ _ (hU.affine_source i) hU.affine_target _
       (hU.standard_syntomic i), hU.jointly_surjective⟩
   refine B.exists_isCovering_tautologicallyEquivalent_of_sources_iso T U hsyn fun i => ?_
-  have : IsAffine (U.X i) := hU.affine_source i
+  have : AlgebraicGeometry.IsAffine (U.X i) := hU.affine_source i
   exact exists_iso_obj_of_syntomic_of_size_lt B (U.f i) (hsyn.1 i) T.property
 
 end AlgebraicGeometry
+end Stacks

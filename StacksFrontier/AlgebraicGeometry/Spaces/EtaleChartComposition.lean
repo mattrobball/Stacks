@@ -62,22 +62,24 @@ half is reachable from the three; it is not proved here.
 * [Stacks Project, Tag 0AML](https://stacks.math.columbia.edu/tag/0AML)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The chart-level form of **Stacks 0AML**: if a property `P` of morphisms of schemes is étale
 local on the source and target and stable under composition, and `P` holds on every commuting
 square of étale charts of `f : F ⟶ G` and of `g : G ⟶ H`, then it holds on every commuting
 square of étale charts of `f ≫ g`. -/
 theorem holdsOnEveryEtaleChart_comp
-    (P : MorphismProperty Scheme.{u})
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : IsEtaleLocalOnSourceAndTarget P)
     [P.IsStableUnderComposition]
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -89,10 +91,10 @@ theorem holdsOnEveryEtaleChart_comp
     HoldsOnEveryEtaleChart B S hS P (f ≫ g) := by
   let T := BigFppfOver.toScheme B S hS
   let QEtale : MorphismProperty (BigFppfOver B S hS) :=
-    MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T
+    MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   let QSurjective : MorphismProperty (BigFppfOver B S hS) :=
     MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u}) T
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   let R := QSurjective.presheaf
   have : QSurjective.IsStableUnderBaseChange :=
     inverseImage_isStableUnderBaseChange B S hS inferInstance
@@ -141,7 +143,7 @@ algebraic spaces over `S`, namely the condition that it hold on every commuting 
 étale charts. -/
 @[stacks 0AML]
 theorem holdsOnEveryEtaleChart_isStableUnderComposition
-    (P : MorphismProperty Scheme.{u})
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : IsEtaleLocalOnSourceAndTarget P)
     [P.IsStableUnderComposition] :
     MorphismProperty.IsStableUnderComposition
@@ -167,9 +169,10 @@ theorem isLocallyOfFinitePresentation_comp
     (hg : IsLocallyOfFinitePresentation B S hS g) :
     IsLocallyOfFinitePresentation B S hS (f ≫ g) :=
   holdsOnEveryEtaleChart_comp B S hS
-    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget hF hG hH f g hf hg
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

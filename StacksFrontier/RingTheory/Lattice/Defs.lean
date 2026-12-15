@@ -14,6 +14,7 @@ public import Mathlib.Tactic
 
 @[expose] public section
 
+namespace Stacks
 open Ring
 
 /-- The integer-valued order of vanishing along a `1`-dimensional Noetherian local domain `R`
@@ -27,3 +28,4 @@ noncomputable def ordInt (R : Type*) [CommRing R] [IsNoetherianRing R] [Ring.Kru
     (x : K) (hx : x ≠ 0) : ℤ :=
   Multiplicative.toAdd (WithZero.unzero (x := Ring.ordFrac R x)
     ((hx.isUnit.map (Ring.ordFrac R)).ne_zero))
+end Stacks

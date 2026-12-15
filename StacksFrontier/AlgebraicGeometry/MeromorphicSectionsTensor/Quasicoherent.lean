@@ -76,7 +76,7 @@ open Stacks.AlgebraicGeometry.GenericPointDecomposition
 quasi-compact opens have finitely many irreducible components, the sheaf of meromorphic sections
 of a quasi-coherent `𝒪_X`-module is quasi-coherent. -/
 @[stacks 02OW "part (2), quasi-coherence"]
-theorem meromorphicSections_isQuasicoherent (X : Scheme.{u}) [IsReduced X]
+theorem meromorphicSections_isQuasicoherent (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hfinite : GenericPointProduct.FiniteComponentsOnCompactOpens X)
     (F : X.Modules) [F.IsQuasicoherent] :
     (meromorphicSections X F).IsQuasicoherent :=
@@ -140,7 +140,7 @@ abbrev cardMeromorphicSections (X : Scheme.{u}) (F : X.Modules) : X.Modules :=
 
 /-- Stacks Tag 02OW, label `part (2), quasi-coherence`, in the reference binder order and with
 every reference constant replaced by its own defining expression. -/
-example (X : Scheme.{u}) [IsReduced X]
+example (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hfinite : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (F : X.Modules) [F.IsQuasicoherent] :
     (cardMeromorphicSections X F).IsQuasicoherent :=

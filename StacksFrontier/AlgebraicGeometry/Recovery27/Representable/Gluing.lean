@@ -35,9 +35,10 @@ representing affine spaces cover `G(k, n)` (via the case of the spectrum of a fi
 together with its coordinate charts and the universal quotient on each chart.
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory AlgebraicGeometry Opposite Limits TopologicalSpace
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite Limits TopologicalSpace
 
 universe u
 
@@ -401,7 +402,7 @@ private lemma exists_free_iso_of_rank_spec_field (K : Type u) [Field K]
     (Scheme.Modules.pullback (inv U.ι)).mapIso e ≪≫
     pullbackFreeIso (inv U.ι) r⟩
 
-open Module in
+open _root_.Module in
 /-- A family of `n` vectors spanning a vector space of dimension `r` contains a basis. -/
 private lemma exists_basis_subfamily {K V : Type*} [DivisionRing K]
     [AddCommGroup V] [Module K V] {n r : ℕ} (v : Fin n → V)
@@ -747,3 +748,4 @@ public theorem exists_comp_chartMap_eq_of_isIso {T : Scheme.{u}} {k n : ℕ}
 end AlgebraicGeometry.Grassmannian
 
 end
+end Stacks

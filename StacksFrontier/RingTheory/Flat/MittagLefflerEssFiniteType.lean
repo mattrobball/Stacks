@@ -84,9 +84,10 @@ filtered presentation verbatim.
 * [Stacks Project, Tag 0AS7](https://stacks.math.columbia.edu/tag/0AS7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing _root_.TensorProduct
 
 universe uR uP uP' uM uQ uQ' uN u v w
 
@@ -158,6 +159,7 @@ theorem exists_fg_lTensor_eq_zero {R : Type uR} [CommRing R] {M : Type uM} [AddC
 end TensorProduct
 
 namespace LinearMap
+open scoped _root_.LinearMap
 
 variable {R : Type uR} [CommRing R] {P : Type uP} {M : Type uM} {Q : Type uQ}
   [AddCommGroup P] [Module R P] [AddCommGroup M] [Module R M] [AddCommGroup Q] [Module R Q]
@@ -297,6 +299,7 @@ theorem IsMittagLeffler.of_small_univ {R : Type uR} [CommRing R] [Small.{v} R] {
     exact hd₂' N
 
 namespace Module
+open scoped _root_.Module
 
 /-- **The second half of the proof of Stacks 05U7, in the universes of Stacks 059F.** Let
 `(A, 𝔪)` be a local ring and let `(F i, u_{i i'})` be a directed system of free `A`-modules
@@ -373,3 +376,4 @@ theorem isMittagLeffler_of_flat_finite_essentiallyFiniteType_local
     hfree hinj hc (eiso.toLinearEquiv ≪≫ₗ ULift.moduleEquiv)
 
 end
+end Stacks

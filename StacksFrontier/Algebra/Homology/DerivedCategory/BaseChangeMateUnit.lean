@@ -79,13 +79,13 @@ variable {A : Type*} [Category* A] [Abelian A]
 preserving homology, the unit of `Adjunction.rightDerivedFunctorPlus adj` at `Qh(K)` is the
 degreewise unit, followed by the unit of right derivation of `R` and by `RR` of the (invertible)
 unit of right derivation of `L`. -/
-theorem rightDerivedFunctorPlus_unit_app_Qh (K : HomotopyCategory.Plus A) :
-    letI := L.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology
-    adj.rightDerivedFunctorPlus.unit.app (DerivedCategory.Plus.Qh.obj K) =
-      DerivedCategory.Plus.Qh.map (adj.mapHomotopyCategoryPlus.unit.app K) ≫
+theorem _root_.Stacks.CategoryTheory.Adjunction.rightDerivedFunctorPlus_unit_app_Qh (K : HomotopyCategory.Plus A) :
+    letI := (Stacks.CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology L)
+    (Stacks.CategoryTheory.Adjunction.rightDerivedFunctorPlus adj).unit.app (DerivedCategory.Plus.Qh.obj K) =
+      DerivedCategory.Plus.Qh.map ((Stacks.CategoryTheory.Adjunction.mapHomotopyCategoryPlus adj).unit.app K) ≫
         R.rightDerivedFunctorPlusUnith.app (L.mapHomotopyCategoryPlus.obj K) ≫
           R.rightDerivedFunctorPlus.map (L.rightDerivedFunctorPlusUnith.app K) := by
-  have := L.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology
+  have := (Stacks.CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology L)
   have hαR : (L.rightDerivedFunctorPlus ⋙ R.rightDerivedFunctorPlus).IsLeftDerivedFunctor
       ((Functor.associator _ _ _).inv ≫
         Functor.whiskerRight (asIso L.rightDerivedFunctorPlusUnith).inv R.rightDerivedFunctorPlus)
@@ -93,10 +93,10 @@ theorem rightDerivedFunctorPlus_unit_app_Qh (K : HomotopyCategory.Plus A) :
     Functor.isLeftDerivedFunctor_of_inverts _ _
       ((Functor.associator _ _ _).symm ≪≫
         Functor.isoWhiskerRight (asIso L.rightDerivedFunctorPlusUnith).symm _)
-  have h := adj.mapHomotopyCategoryPlus.derivedη_fac_app
+  have h := (Stacks.CategoryTheory.Adjunction.mapHomotopyCategoryPlus adj).derivedη_fac_app
     (HomotopyCategory.Plus.quasiIso A) (asIso L.rightDerivedFunctorPlusUnith).inv
     R.rightDerivedFunctorPlusUnith K
-  have e : adj.rightDerivedFunctorPlus.unit = adj.mapHomotopyCategoryPlus.derivedη
+  have e : (Stacks.CategoryTheory.Adjunction.rightDerivedFunctorPlus adj).unit = (Stacks.CategoryTheory.Adjunction.mapHomotopyCategoryPlus adj).derivedη
     (HomotopyCategory.Plus.quasiIso A) (asIso L.rightDerivedFunctorPlusUnith).inv
     R.rightDerivedFunctorPlusUnith := rfl
   rw [e, ← cancel_mono (R.rightDerivedFunctorPlus.map
@@ -168,9 +168,9 @@ isomorphisms of right derived functors of exact functors. -/
 def derivedSquareLeftIso :
     Lf.rightDerivedFunctorPlus ⋙ Lh.rightDerivedFunctorPlus ≅
       Lg.rightDerivedFunctorPlus ⋙ Le.rightDerivedFunctorPlus :=
-  Functor.rightDerivedFunctorPlusCompIsoOfExact Lf Lh (Lg ⋙ Le)
+  CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact Lf Lh (Lg ⋙ Le)
       (squareLeftIso adjg adjf adje adjh σ) ≪≫
-    (Functor.rightDerivedFunctorPlusCompIsoOfExact Lg Le (Lg ⋙ Le) (Iso.refl _)).symm
+    (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact Lg Le (Lg ⋙ Le) (Iso.refl _)).symm
 
 /-- The unit of right derivation of the exact `f^*` is invertible. -/
 instance isIso_rightDerivedFunctorPlusUnit_exactPullback : IsIso Lf.rightDerivedFunctorPlusUnith :=
@@ -198,9 +198,9 @@ theorem derivedSquareLeftIso_fac (K : HomotopyCategory.Plus 𝒮) :
           (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (Lg ⋙ Le))).inv.app K) ≫
       Le.rightDerivedFunctorPlusUnith.app (Lg.mapHomotopyCategoryPlus.obj K) ≫
         Le.rightDerivedFunctorPlus.map (Lg.rightDerivedFunctorPlusUnith.app K) := by
-  have h1 := Functor.rightDerivedFunctorPlusCompIsoOfExact_fac Lf Lh (Lg ⋙ Le)
+  have h1 := CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact_fac Lf Lh (Lg ⋙ Le)
     (squareLeftIso adjg adjf adje adjh σ) K
-  have h2 := Functor.rightDerivedFunctorPlusCompIsoOfExact_fac Lg Le (Lg ⋙ Le) (Iso.refl _) K
+  have h2 := CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact_fac Lg Le (Lg ⋙ Le) (Iso.refl _) K
   simp only [derivedSquareLeftIso, Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app]
   rw [reassoc_of% h1, Functor.map_comp, Category.assoc]
   congr 1
@@ -211,10 +211,10 @@ theorem derivedSquareLeftIso_fac (K : HomotopyCategory.Plus 𝒮) :
 /-- `map_derivedUnit_comp_derivedMate_app` at the image of a complex. -/
 theorem map_derivedUnit_comp_derivedMate_app_Qh (K : HomotopyCategory.Plus 𝒮) :
     Lf.rightDerivedFunctorPlus.map
-        (adjg.rightDerivedFunctorPlus.unit.app (DerivedCategory.Plus.Qh.obj K)) ≫
+        ((CategoryTheory.Adjunction.rightDerivedFunctorPlus adjg).unit.app (DerivedCategory.Plus.Qh.obj K)) ≫
       (derivedMate adjf adje σ).app
         (Lg.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Qh.obj K)) =
-    adjh.rightDerivedFunctorPlus.unit.app
+    (CategoryTheory.Adjunction.rightDerivedFunctorPlus adjh).unit.app
         (Lf.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Qh.obj K)) ≫
       Ph.rightDerivedFunctorPlus.map
         ((derivedSquareLeftIso adjg adjf adje adjh σ).hom.app (DerivedCategory.Plus.Qh.obj K)) := by
@@ -224,19 +224,19 @@ theorem map_derivedUnit_comp_derivedMate_app_Qh (K : HomotopyCategory.Plus 𝒮)
     (derived_fac Pg Ph Lf Le (mate adjf adje Pg Ph σ) (asIso Lf.rightDerivedFunctorPlusUnith))
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.associator_hom_app,
     Functor.whiskerLeft_app, Category.id_comp] at hfac
-  rw [Adjunction.rightDerivedFunctorPlus_unit_app_Qh adjg K, Functor.map_comp, Functor.map_comp,
+  rw [CategoryTheory.Adjunction.rightDerivedFunctorPlus_unit_app_Qh adjg K, Functor.map_comp, Functor.map_comp,
     Category.assoc, Category.assoc, hnat, reassoc_of% hfac]
   simp only [onHomotopy, NatTrans.comp_app, Functor.whiskerRight_app, Functor.associator_hom_app,
     Functor.whiskerLeft_app, Functor.associator_inv_app, Category.id_comp, Category.assoc]
   have h5 := (asIso Lf.rightDerivedFunctorPlusUnith).inv.naturality
-    (adjg.mapHomotopyCategoryPlus.unit.app K)
+    ((CategoryTheory.Adjunction.mapHomotopyCategoryPlus adjg).unit.app K)
   simp only [Functor.comp_map, Functor.comp_obj] at h5
   rw [reassoc_of% h5, ← cancel_epi ((asIso Lf.rightDerivedFunctorPlusUnith).hom.app K),
     Iso.hom_inv_id_app_assoc]
-  have h6 := adjh.rightDerivedFunctorPlus.unit.naturality (Lf.rightDerivedFunctorPlusUnith.app K)
+  have h6 := (CategoryTheory.Adjunction.rightDerivedFunctorPlus adjh).unit.naturality (Lf.rightDerivedFunctorPlusUnith.app K)
   simp only [Functor.id_map, Functor.comp_map, Functor.comp_obj, Functor.id_obj] at h6
   simp only [asIso_hom]
-  rw [reassoc_of% h6, Adjunction.rightDerivedFunctorPlus_unit_app_Qh adjh
+  rw [reassoc_of% h6, CategoryTheory.Adjunction.rightDerivedFunctorPlus_unit_app_Qh adjh
     (Lf.mapHomotopyCategoryPlus.obj K)]
   have hR : Ph.rightDerivedFunctorPlus.map
         (Lh.rightDerivedFunctorPlusUnith.app (Lf.mapHomotopyCategoryPlus.obj K)) ≫
@@ -282,13 +282,13 @@ theorem map_derivedUnit_comp_derivedMate_app_Qh (K : HomotopyCategory.Plus 𝒮)
 `Rg^*M`, is the unit of `Rh^* ⊣ Rh_*` at `Rf^*M` followed by `Rh_*` of the derived comparison of
 the composite left adjoints. -/
 theorem map_derivedUnit_comp_derivedMate_app (M : DerivedCategory.Plus 𝒮) :
-    Lf.rightDerivedFunctorPlus.map (adjg.rightDerivedFunctorPlus.unit.app M) ≫
+    Lf.rightDerivedFunctorPlus.map ((CategoryTheory.Adjunction.rightDerivedFunctorPlus adjg).unit.app M) ≫
       (derivedMate adjf adje σ).app (Lg.rightDerivedFunctorPlus.obj M) =
-    adjh.rightDerivedFunctorPlus.unit.app (Lf.rightDerivedFunctorPlus.obj M) ≫
+    (CategoryTheory.Adjunction.rightDerivedFunctorPlus adjh).unit.app (Lf.rightDerivedFunctorPlus.obj M) ≫
       Ph.rightDerivedFunctorPlus.map ((derivedSquareLeftIso adjg adjf adje adjh σ).hom.app M) := by
-  have key : Functor.whiskerRight adjg.rightDerivedFunctorPlus.unit Lf.rightDerivedFunctorPlus ≫
+  have key : Functor.whiskerRight (CategoryTheory.Adjunction.rightDerivedFunctorPlus adjg).unit Lf.rightDerivedFunctorPlus ≫
       Functor.whiskerLeft Lg.rightDerivedFunctorPlus (derivedMate adjf adje σ) =
-    Functor.whiskerLeft Lf.rightDerivedFunctorPlus adjh.rightDerivedFunctorPlus.unit ≫
+    Functor.whiskerLeft Lf.rightDerivedFunctorPlus (CategoryTheory.Adjunction.rightDerivedFunctorPlus adjh).unit ≫
       Functor.whiskerRight (derivedSquareLeftIso adjg adjf adje adjh σ).hom
         Ph.rightDerivedFunctorPlus := by
     apply Localization.natTrans_ext DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso 𝒮)
@@ -301,10 +301,10 @@ theorem map_derivedUnit_comp_derivedMate_app (M : DerivedCategory.Plus 𝒮) :
 of `φ` across `Rg^* ⊣ Rg_*`, followed by the derived base change map at `N`. -/
 theorem homEquiv_derivedSquareLeftIso_comp_map (M : DerivedCategory.Plus 𝒮)
     {N : DerivedCategory.Plus 𝒯} (φ : Lg.rightDerivedFunctorPlus.obj M ⟶ N) :
-    adjh.rightDerivedFunctorPlus.homEquiv _ _
+    (CategoryTheory.Adjunction.rightDerivedFunctorPlus adjh).homEquiv _ _
         ((derivedSquareLeftIso adjg adjf adje adjh σ).hom.app M ≫
           Le.rightDerivedFunctorPlus.map φ) =
-      Lf.rightDerivedFunctorPlus.map (adjg.rightDerivedFunctorPlus.homEquiv _ _ φ) ≫
+      Lf.rightDerivedFunctorPlus.map ((CategoryTheory.Adjunction.rightDerivedFunctorPlus adjg).homEquiv _ _ φ) ≫
         (derivedMate adjf adje σ).app N := by
   have hn := (derivedMate adjf adje σ).naturality φ
   simp only [Functor.comp_map] at hn
@@ -324,10 +324,10 @@ theorem bijective_map_of_isIso_derivedMate_app (M : DerivedCategory.Plus 𝒮)
   have e : (fun φ : Lg.rightDerivedFunctorPlus.obj M ⟶ N ↦
       (derivedSquareLeftIso adjg adjf adje adjh σ).hom.app M ≫
         Le.rightDerivedFunctorPlus.map φ) =
-      (adjh.rightDerivedFunctorPlus.homEquiv _ _).symm ∘
+      ((CategoryTheory.Adjunction.rightDerivedFunctorPlus adjh).homEquiv _ _).symm ∘
         (fun ψ ↦ ψ ≫ (derivedMate adjf adje σ).app N) ∘
           (fun ψ : M ⟶ Pg.rightDerivedFunctorPlus.obj N ↦ Lf.rightDerivedFunctorPlus.map ψ) ∘
-            (adjg.rightDerivedFunctorPlus.homEquiv _ _) := by
+            ((CategoryTheory.Adjunction.rightDerivedFunctorPlus adjg).homEquiv _ _) := by
     funext φ
     simp only [Function.comp_apply]
     rw [← homEquiv_derivedSquareLeftIso_comp_map adjg adjf adje adjh σ, Equiv.symm_apply_apply]

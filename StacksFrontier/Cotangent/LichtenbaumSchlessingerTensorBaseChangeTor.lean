@@ -35,12 +35,14 @@ and its kernel is the image of `A ⊗_R Rel` (right exactness of `A ⊗_R -` app
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TensorProduct
 open scoped ChangeOfRings
 
 universe u
 
 namespace Algebra.Presentation
+open scoped _root_.Algebra _root_.Algebra.Presentation
 
 open RingTheory.TorIndependence
 
@@ -92,7 +94,7 @@ section Mu
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
-variable {B : Type u} [CommRing B] [Algebra R B] {X T : Type u} (P : Presentation R B X T)
+variable {B : Type u} [CommRing B] [Algebra R B] {X T : Type u} (P : _root_.Algebra.Presentation R B X T)
 
 /-- Multiplication by the generator `f_t`, as a map `P → I`. -/
 def mulRelation (t : T) : P.Ring →ₗ[R] presentationKer P where
@@ -102,16 +104,16 @@ def mulRelation (t : T) : P.Ring →ₗ[R] presentationKer P where
 
 /-- The map `F = ⊕_t P → I`, `e_t ↦ f_t`. -/
 def relationToKer : (T →₀ P.Ring) →ₗ[R] presentationKer P :=
-  Finsupp.lsum R P.mulRelation
+  Finsupp.lsum R (Presentation.mulRelation P)
 
 /-- The map `F → I`, read in `P`, is `relationMap P`. -/
-theorem coe_relationToKer (y : T →₀ P.Ring) : (P.relationToKer y : P.Ring) = relationMap P y := by
+theorem coe_relationToKer (y : T →₀ P.Ring) : ((Presentation.relationToKer P y) : P.Ring) = relationMap P y := by
   rw [relationToKer, Finsupp.lsum_apply, relationMap_apply, Finsupp.sum, Finsupp.sum,
     Submodule.coe_sum]
   rfl
 
 /-- The map `F → I`, `e_t ↦ f_t`, is onto. -/
-theorem relationToKer_surjective : Function.Surjective P.relationToKer := by
+theorem relationToKer_surjective : Function.Surjective (Presentation.relationToKer P) := by
   intro i
   have hi : (i : P.Ring) ∈ Submodule.span P.Ring (Set.range P.relation) := by
     rw [← Ideal.span, P.span_range_relation_eq_ker]
@@ -123,7 +125,7 @@ theorem relationToKer_surjective : Function.Surjective P.relationToKer := by
 
 /-- The sequence `Rel → F → I` is exact. -/
 theorem relationToKer_exact :
-    Function.Exact ((relations P).restrictScalars R).subtype P.relationToKer := by
+    Function.Exact ((relations P).restrictScalars R).subtype (Presentation.relationToKer P) := by
   intro y
   constructor
   · intro hy
@@ -136,37 +138,37 @@ theorem relationToKer_exact :
 
 /-- The component `P_A → A ⊗_R I`, `q ↦ q · (1 ⊗ f_t)`. -/
 def muComponent (t : T) :
-    (P.tensorBaseChange A).Ring →ₗ[A] (extA R A).obj (ModuleCat.of R (presentationKer P)) where
+    ((tensorBaseChange P A)).Ring →ₗ[A] (extA R A).obj (ModuleCat.of R (presentationKer P)) where
   toFun q := tensorExtEquiv A _
-    ((P.mulRelation t).baseChange A ((MvPolynomial.algebraTensorAlgEquiv R A).symm q))
+    (((Presentation.mulRelation P t)).baseChange A ((MvPolynomial.algebraTensorAlgEquiv R A).symm q))
   map_add' q q' := by rw [map_add, map_add, map_add]
   map_smul' a q := by
     rw [map_smul, LinearMap.map_smul, tensorExtEquiv_smul]
     rfl
 
 /-- **The map `μ : F_A → A ⊗_R I`**, `e_t ↦ 1 ⊗ f_t`. -/
-def mu : ((T ⊕ PEmpty.{u + 1}) →₀ (P.tensorBaseChange A).Ring) →ₗ[A]
+def mu : ((T ⊕ PEmpty.{u + 1}) →₀ ((tensorBaseChange P A)).Ring) →ₗ[A]
     (extA R A).obj (ModuleCat.of R (presentationKer P)) :=
-  Finsupp.lsum A (Sum.elim (P.muComponent A) fun e => e.elim)
+  Finsupp.lsum A (Sum.elim ((Presentation.muComponent (P := P) A)) fun e => e.elim)
 
 /-- `μ` sends `q · e_t` to `q · (1 ⊗ f_t)`. -/
-theorem mu_single_inl (t : T) (q : (P.tensorBaseChange A).Ring) :
-    P.mu A (Finsupp.single (Sum.inl t) q) = P.muComponent A t q := by
+theorem mu_single_inl (t : T) (q : ((tensorBaseChange P A)).Ring) :
+    (Presentation.mu (P := P) A (Finsupp.single (Sum.inl t) q)) = (Presentation.muComponent (P := P) A t q) := by
   rw [mu, Finsupp.lsum_single]
   rfl
 
 /-- On the image of `p ∈ P` in `P_A`, the component of `μ` at `t` is `1 ⊗ p f_t`. -/
 theorem muComponent_map (t : T) (p : P.Ring) :
-    P.muComponent A t (MvPolynomial.map (algebraMap R A) p) =
-      tensorExtEquiv A _ ((1 : A) ⊗ₜ[R] P.mulRelation t p) := by
-  change tensorExtEquiv A _ ((P.mulRelation t).baseChange A
+    (Presentation.muComponent (P := P) A t (MvPolynomial.map (algebraMap R A) p)) =
+      tensorExtEquiv A _ ((1 : A) ⊗ₜ[R] (Presentation.mulRelation P) t p) := by
+  change tensorExtEquiv A _ (((Presentation.mulRelation P t)).baseChange A
     ((MvPolynomial.algebraTensorAlgEquiv R A).symm (MvPolynomial.map (algebraMap R A) p))) = _
   rw [MvPolynomial.algebraTensorAlgEquiv_symm_map, LinearMap.baseChange_tmul]
 
 /-- `μ` on the image of `F → F_A` is `1 ⊗ (F → I)`. -/
 theorem mu_freeMap (y : T →₀ P.Ring) :
-    P.mu A ((P.tensorBaseChangeHom A).freeMap y) =
-      tensorExtEquiv A _ ((1 : A) ⊗ₜ[R] P.relationToKer y) := by
+    (Presentation.mu (P := P) A (((tensorBaseChangeHom P A)).freeMap y)) =
+      tensorExtEquiv A _ ((1 : A) ⊗ₜ[R] (Presentation.relationToKer P) y) := by
   induction y using Finsupp.induction_linear with
   | zero => rw [map_zero, map_zero, map_zero, TensorProduct.tmul_zero, map_zero]
   | add y y' hy hy' => rw [map_add, map_add, hy, hy', map_add, TensorProduct.tmul_add, map_add]
@@ -184,18 +186,18 @@ private theorem baseChange_mulLeft_apply {S : Type u} [CommRing S] [Algebra R S]
   | add w w' hw hw' => rw [mul_add, map_add, hw, hw']
 
 /-- `μ` intertwines multiplication by a variable on `F_A` with multiplication by it on `I`. -/
-theorem mu_X_smul (i : X) (x : (T ⊕ PEmpty.{u + 1}) →₀ (P.tensorBaseChange A).Ring) :
-    P.mu A ((MvPolynomial.X i : (P.tensorBaseChange A).Ring) • x) =
-      ((extA R A).map (presentationKerMul P (MvPolynomial.X i))).hom (P.mu A x) := by
+theorem mu_X_smul (i : X) (x : (T ⊕ PEmpty.{u + 1}) →₀ ((tensorBaseChange P A)).Ring) :
+    (Presentation.mu (P := P) A ((MvPolynomial.X i : ((tensorBaseChange P A)).Ring) • x)) =
+      ((extA R A).map (presentationKerMul P (MvPolynomial.X i))).hom ((Presentation.mu (P := P) A x)) := by
   induction x using Finsupp.induction_linear with
   | zero => rw [smul_zero, map_zero, map_zero]
   | add x x' hx hx' => rw [smul_add, map_add, map_add, hx, hx', map_add]
   | single t' q =>
     rcases t' with t | e
     · rw [Finsupp.smul_single, mu_single_inl, mu_single_inl, smul_eq_mul]
-      change tensorExtEquiv A _ ((P.mulRelation t).baseChange A
+      change tensorExtEquiv A _ (((Presentation.mulRelation P t)).baseChange A
           ((MvPolynomial.algebraTensorAlgEquiv R A).symm (MvPolynomial.X i * q))) =
-        ((extA R A).map (ModuleCat.ofHom _)).hom (tensorExtEquiv A _ ((P.mulRelation t).baseChange A
+        ((extA R A).map (ModuleCat.ofHom _)).hom (tensorExtEquiv A _ (((Presentation.mulRelation P t)).baseChange A
           ((MvPolynomial.algebraTensorAlgEquiv R A).symm q)))
       rw [extA_map_tensorExtEquiv, map_mul, MvPolynomial.algebraTensorAlgEquiv_symm_X]
       congr 1
@@ -217,10 +219,10 @@ theorem mem_presentationTensorKer_iff (z : (extA R A).obj (ModuleCat.of R (prese
   Iff.rfl
 
 /-- `μ` followed by `A ⊗_R I → A ⊗_R P` is the map `F_A → P_A`, read in `A ⊗_R P`. -/
-theorem extA_map_mu (x : (T ⊕ PEmpty.{u + 1}) →₀ (P.tensorBaseChange A).Ring) :
-    (kerInclusion A P).hom (P.mu A x) =
+theorem extA_map_mu (x : (T ⊕ PEmpty.{u + 1}) →₀ ((tensorBaseChange P A)).Ring) :
+    (kerInclusion A P).hom ((Presentation.mu (P := P) A x)) =
       tensorExtEquiv A P.Ring
-        ((MvPolynomial.algebraTensorAlgEquiv R A).symm (relationMap (P.tensorBaseChange A) x)) := by
+        ((MvPolynomial.algebraTensorAlgEquiv R A).symm (relationMap ((tensorBaseChange P A)) x)) := by
   induction x using Finsupp.induction_linear with
   | zero => rw [map_zero, map_zero, map_zero, map_zero, map_zero]
   | add x x' hx hx' => rw [map_add, map_add, hx, hx', map_add, map_add, map_add]
@@ -229,7 +231,7 @@ theorem extA_map_mu (x : (T ⊕ PEmpty.{u + 1}) →₀ (P.tensorBaseChange A).Ri
     · rw [mu_single_inl, relationMap_single, tensorBaseChange_relation, map_mul,
         MvPolynomial.algebraTensorAlgEquiv_symm_map]
       change (kerInclusion A P).hom
-          (tensorExtEquiv A _ ((P.mulRelation t).baseChange A
+          (tensorExtEquiv A _ (((Presentation.mulRelation P t)).baseChange A
             ((MvPolynomial.algebraTensorAlgEquiv R A).symm q))) = _
       rw [kerInclusion, extA_map_tensorExtEquiv]
       congr 1
@@ -239,19 +241,19 @@ theorem extA_map_mu (x : (T ⊕ PEmpty.{u + 1}) →₀ (P.tensorBaseChange A).Ri
 
 /-- An element of `F_A` is a relation exactly when its image under `μ` lies in
 `Ker(A ⊗_R I → A ⊗_R P)`. -/
-theorem mem_relations_iff_mu (x : (T ⊕ PEmpty.{u + 1}) →₀ (P.tensorBaseChange A).Ring) :
-    x ∈ relations (P.tensorBaseChange A) ↔ P.mu A x ∈ presentationTensorKer A P := by
+theorem mem_relations_iff_mu (x : (T ⊕ PEmpty.{u + 1}) →₀ ((tensorBaseChange P A)).Ring) :
+    x ∈ relations ((tensorBaseChange P A)) ↔ (Presentation.mu (P := P) A x) ∈ presentationTensorKer A P := by
   rw [mem_presentationTensorKer_iff, extA_map_mu, (tensorExtEquiv A P.Ring).map_eq_zero_iff,
     map_eq_zero_iff _ (MvPolynomial.algebraTensorAlgEquiv R A).symm.injective]
   rfl
 
 /-- `μ` is onto. -/
-theorem mu_surjective : Function.Surjective (P.mu A) := by
+theorem mu_surjective : Function.Surjective ((Presentation.mu (P := P) A)) := by
   intro z
   induction z using TensorProduct.inductionOn with
   | tmul a i =>
-    obtain ⟨y, rfl⟩ := P.relationToKer_surjective i
-    refine ⟨(show A from a) • (P.tensorBaseChangeHom A).freeMap y, ?_⟩
+    obtain ⟨y, rfl⟩ := (Presentation.relationToKer_surjective P i)
+    refine ⟨(show A from a) • ((tensorBaseChangeHom P A)).freeMap y, ?_⟩
     rw [map_smul, mu_freeMap, ← tensorExtEquiv_smul, TensorProduct.smul_tmul', smul_eq_mul,
       mul_one]
     rfl
@@ -261,8 +263,8 @@ theorem mu_surjective : Function.Surjective (P.mu A) := by
     exact ⟨x + x', map_add _ _ _⟩
 
 /-- The map `F → F_A`, as an `R`-linear map. -/
-def freeMapR : (T →₀ P.Ring) →ₗ[R] ((T ⊕ PEmpty.{u + 1}) →₀ (P.tensorBaseChange A).Ring) where
-  toFun := (P.tensorBaseChangeHom A).freeMap
+def freeMapR : (T →₀ P.Ring) →ₗ[R] ((T ⊕ PEmpty.{u + 1}) →₀ ((tensorBaseChange P A)).Ring) where
+  toFun := ((tensorBaseChangeHom P A)).freeMap
   map_add' := map_add _
   map_smul' r y := by
     rw [← IsScalarTower.algebraMap_smul P.Ring r y, map_smulₛₗ, tensorBaseChangeHom_ringHom,
@@ -272,22 +274,22 @@ def freeMapR : (T →₀ P.Ring) →ₗ[R] ((T ⊕ PEmpty.{u + 1}) →₀ (P.ten
 
 /-- The map `A ⊗_R F → F_A`, `a ⊗ y ↦ a · y`. -/
 def tensorFreeMap : A ⊗[R] (T →₀ P.Ring) →ₗ[A]
-    ((T ⊕ PEmpty.{u + 1}) →₀ (P.tensorBaseChange A).Ring) :=
-  LinearMap.liftBaseChange A (P.freeMapR A)
+    ((T ⊕ PEmpty.{u + 1}) →₀ ((tensorBaseChange P A)).Ring) :=
+  LinearMap.liftBaseChange A ((Presentation.freeMapR (P := P) A))
 
 /-- `μ` composed with `A ⊗_R F → F_A` is the base change of `F → I`. -/
 theorem mu_tensorFreeMap (w : A ⊗[R] (T →₀ P.Ring)) :
-    P.mu A (P.tensorFreeMap A w) = tensorExtEquiv A _ (P.relationToKer.baseChange A w) := by
+    (Presentation.mu (P := P) A ((Presentation.tensorFreeMap (P := P) A w))) = tensorExtEquiv A _ ((Presentation.relationToKer P).baseChange A w) := by
   induction w using TensorProduct.inductionOn with
   | tmul a y =>
     rw [tensorFreeMap, LinearMap.liftBaseChange_tmul, map_smul]
-    change a • P.mu A ((P.tensorBaseChangeHom A).freeMap y) = _
+    change a • Presentation.mu (P := P) A ((tensorBaseChangeHom P A).freeMap y) = _
     rw [mu_freeMap, ← tensorExtEquiv_smul, TensorProduct.smul_tmul', smul_eq_mul, mul_one,
       LinearMap.baseChange_tmul]
   | add w w' hw hw' => rw [map_add, map_add, hw, hw', map_add, map_add]
 
 /-- The map `A ⊗_R F → F_A` is onto. -/
-theorem tensorFreeMap_surjective : Function.Surjective (P.tensorFreeMap A) := by
+theorem tensorFreeMap_surjective : Function.Surjective ((Presentation.tensorFreeMap (P := P) A)) := by
   intro x
   induction x using Finsupp.induction_linear with
   | zero => exact ⟨0, map_zero _⟩
@@ -303,7 +305,7 @@ theorem tensorFreeMap_surjective : Function.Surjective (P.tensorFreeMap A) := by
         refine ⟨a ⊗ₜ Finsupp.single t p, ?_⟩
         rw [tensorFreeMap, LinearMap.liftBaseChange_tmul, MvPolynomial.algebraTensorAlgEquiv_tmul,
           ← Finsupp.smul_single]
-        change a • (P.tensorBaseChangeHom A).freeMap (Finsupp.single t p) = _
+        change a • ((tensorBaseChangeHom P A)).freeMap (Finsupp.single t p) = _
         rw [LichtenbaumSchlessingerHom.freeMap_single, tensorBaseChangeHom_ringHom]
       | add w w' hw hw' =>
         obtain ⟨v, hv⟩ := hw
@@ -312,33 +314,33 @@ theorem tensorFreeMap_surjective : Function.Surjective (P.tensorFreeMap A) := by
     · exact e.elim
 
 /-- The span `P_A · Rel` of the image of the relations of `P` in `F_A`. -/
-abbrev relationsImage : Submodule (P.tensorBaseChange A).Ring
-    ((T ⊕ PEmpty.{u + 1}) →₀ (P.tensorBaseChange A).Ring) :=
+abbrev relationsImage : Submodule ((tensorBaseChange P A)).Ring
+    ((T ⊕ PEmpty.{u + 1}) →₀ ((tensorBaseChange P A)).Ring) :=
   Submodule.span _ (Set.range fun r : relations P =>
-    (P.tensorBaseChangeHom A).freeMap (r : T →₀ P.Ring))
+    ((tensorBaseChangeHom P A)).freeMap (r : T →₀ P.Ring))
 
 /-- **The kernel of `μ` is contained in `P_A · Rel`**: right exactness of `A ⊗_R -` on
 `Rel → F → I → 0`. -/
 theorem mem_relationsImage_of_mu_eq_zero
-    (x : (T ⊕ PEmpty.{u + 1}) →₀ (P.tensorBaseChange A).Ring) (hx : P.mu A x = 0) :
-    x ∈ P.relationsImage A := by
-  obtain ⟨w, rfl⟩ := P.tensorFreeMap_surjective A x
+    (x : (T ⊕ PEmpty.{u + 1}) →₀ ((tensorBaseChange P A)).Ring) (hx : (Presentation.mu (P := P) A x) = 0) :
+    x ∈ (Presentation.relationsImage (P := P) A) := by
+  obtain ⟨w, rfl⟩ := (Presentation.tensorFreeMap_surjective (P := P) A x)
   rw [mu_tensorFreeMap, (tensorExtEquiv A _).map_eq_zero_iff, LinearMap.baseChange_eq_lTensor]
     at hx
-  obtain ⟨z, rfl⟩ := ((lTensor_exact A P.relationToKer_exact
-    P.relationToKer_surjective) w).1 hx
+  obtain ⟨z, rfl⟩ := ((lTensor_exact A (Presentation.relationToKer_exact P)
+    (Presentation.relationToKer_surjective P)) w).1 hx
   clear hx
   induction z using TensorProduct.inductionOn with
   | tmul a r =>
     rw [LinearMap.lTensor_tmul, tensorFreeMap, LinearMap.liftBaseChange_tmul,
-      ← IsScalarTower.algebraMap_smul (P.tensorBaseChange A).Ring a]
+      ← IsScalarTower.algebraMap_smul ((tensorBaseChange P A)).Ring a]
     exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨r, rfl⟩)
   | add z z' hz hz' => rw [map_add, map_add]; exact add_mem hz hz'
 
 /-- The kernel of `μ` is stable under multiplication by elements of `P_A`. -/
-theorem mu_smul_eq_zero (c : (P.tensorBaseChange A).Ring) :
-    ∀ x : (T ⊕ PEmpty.{u + 1}) →₀ (P.tensorBaseChange A).Ring, P.mu A x = 0 →
-      P.mu A (c • x) = 0 := by
+theorem mu_smul_eq_zero (c : ((tensorBaseChange P A)).Ring) :
+    ∀ x : (T ⊕ PEmpty.{u + 1}) →₀ ((tensorBaseChange P A)).Ring, (Presentation.mu (P := P) A x) = 0 →
+      (Presentation.mu (P := P) A (c • x)) = 0 := by
   induction c using MvPolynomial.induction_on with
   | C a =>
     intro x hx
@@ -352,23 +354,24 @@ theorem mu_smul_eq_zero (c : (P.tensorBaseChange A).Ring) :
     exact hp _ (by rw [mu_X_smul, hx, map_zero])
 
 /-- The elements of `F_A` killed by `μ`, a `P_A`-submodule. -/
-def muKer : Submodule (P.tensorBaseChange A).Ring
-    ((T ⊕ PEmpty.{u + 1}) →₀ (P.tensorBaseChange A).Ring) where
-  carrier := {x | P.mu A x = 0}
+def muKer : Submodule ((tensorBaseChange P A)).Ring
+    ((T ⊕ PEmpty.{u + 1}) →₀ ((tensorBaseChange P A)).Ring) where
+  carrier := {x | (Presentation.mu (P := P) A x) = 0}
   add_mem' {x x'} hx hx' := by
-    change P.mu A (x + x') = 0
-    rw [map_add, show P.mu A x = 0 from hx, show P.mu A x' = 0 from hx', add_zero]
+    change (Presentation.mu (P := P) A (x + x')) = 0
+    rw [map_add, show Presentation.mu (P := P) A x = 0 from hx,
+      show Presentation.mu (P := P) A x' = 0 from hx', add_zero]
   zero_mem' := map_zero _
-  smul_mem' c x hx := P.mu_smul_eq_zero A c x hx
+  smul_mem' c x hx := (Presentation.mu_smul_eq_zero (P := P) A c x hx)
 
 /-- **The kernel of `μ` is `P_A · Rel`.** -/
-theorem mu_eq_zero_iff (x : (T ⊕ PEmpty.{u + 1}) →₀ (P.tensorBaseChange A).Ring) :
-    P.mu A x = 0 ↔ x ∈ P.relationsImage A := by
-  refine ⟨P.mem_relationsImage_of_mu_eq_zero A x, fun hx => ?_⟩
-  have h : P.relationsImage A ≤ P.muKer A := by
+theorem mu_eq_zero_iff (x : (T ⊕ PEmpty.{u + 1}) →₀ ((tensorBaseChange P A)).Ring) :
+    (Presentation.mu (P := P) A x) = 0 ↔ x ∈ (Presentation.relationsImage (P := P) A) := by
+  refine ⟨(mem_relationsImage_of_mu_eq_zero (P := P) A x), fun hx => ?_⟩
+  have h : (Presentation.relationsImage (P := P) A) ≤ (Presentation.muKer (P := P) A) := by
     rw [Submodule.span_le]
     rintro _ ⟨r, rfl⟩
-    change P.mu A _ = 0
+    change (Presentation.mu (P := P) A _) = 0
     rw [mu_freeMap, ((relationToKer_exact P) (r : T →₀ P.Ring)).2 ⟨r, rfl⟩,
       TensorProduct.tmul_zero, map_zero]
   exact h hx
@@ -381,54 +384,55 @@ section Cokernel
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
-variable {B : Type u} [CommRing B] [Algebra R B] {X T : Type u} (P : Presentation R B X T)
+variable {B : Type u} [CommRing B] [Algebra R B] {X T : Type u} (P : _root_.Algebra.Presentation R B X T)
 
 /-- The image `P_A · (Rel/TrivRel)` of the relations of `P` in `Rel_A/TrivRel_A`. -/
-abbrev relationQuotientImage : Submodule (P.tensorBaseChange A).Ring
-    (relationQuotient (P.tensorBaseChange A)) :=
-  Submodule.span _ (Set.range (P.tensorBaseChangeHom A).relationQuotientMap)
+abbrev relationQuotientImage : Submodule ((tensorBaseChange P A)).Ring
+    (relationQuotient ((tensorBaseChange P A))) :=
+  Submodule.span _ (Set.range ((tensorBaseChangeHom P A)).relationQuotientMap)
 
 /-- The component of `tensorBaseChangeComplexMap` in degree `n` sends `1 ⊗ z` to the image of
 `z` under `(P.tensorBaseChangeHom A).complexMap`. -/
 theorem tensorBaseChangeComplexMap_f_one_tmul (n : ℤ)
     (z : (lichtenbaumSchlessingerComplex P).complex.X n) :
-    ((P.tensorBaseChangeComplexMap A).f n).hom
+    (((tensorBaseChangeComplexMap P A)).f n).hom
         ((ModuleCat.extendRestrictScalarsAdj (algebraMap B (A ⊗[R] B))).unit.app _ z) =
-      ((P.tensorBaseChangeHom A).complexMap.f n).hom z := by
+      (((tensorBaseChangeHom P A)).complexMap.f n).hom z := by
   rw [tensorBaseChangeComplexMap_f]
   exact congrArg (fun φ => φ.hom z)
     (((ModuleCat.extendRestrictScalarsAdj (algebraMap B (A ⊗[R] B))).homEquiv _ _).apply_symm_apply
-      ((P.tensorBaseChangeHom A).complexMap.f n))
+      (((tensorBaseChangeHom P A)).complexMap.f n))
 
 /-- `1 ⊗ -` on `Rel_A/TrivRel_A`, landing in the degree `-2` term of `L_A`. -/
-def relationOneTmul (n : relationQuotient (P.tensorBaseChange A)) :
-    (lichtenbaumSchlessingerComplex (P.tensorBaseChange A)).complex.X (-2) :=
-  (lichtenbaumSchlessingerComplex (P.tensorBaseChange A)).relationIso.inv.hom
-    ((1 : A ⊗[R] B) ⊗ₜ[(P.tensorBaseChange A).Ring] n)
+def relationOneTmul (n : relationQuotient ((tensorBaseChange P A))) :
+    (lichtenbaumSchlessingerComplex ((tensorBaseChange P A))).complex.X (-2) :=
+  (lichtenbaumSchlessingerComplex ((tensorBaseChange P A))).relationIso.inv.hom
+    ((1 : A ⊗[R] B) ⊗ₜ[((tensorBaseChange P A)).Ring] n)
 
 /-- `relationOneTmul` is additive. -/
-theorem relationOneTmul_add (n n' : relationQuotient (P.tensorBaseChange A)) :
-    P.relationOneTmul A (n + n') = P.relationOneTmul A n + P.relationOneTmul A n' := by
+theorem relationOneTmul_add (n n' : relationQuotient ((tensorBaseChange P A))) :
+    (Presentation.relationOneTmul (P := P) A (n + n')) = (Presentation.relationOneTmul (P := P) A n) + (Presentation.relationOneTmul (P := P) A n') := by
   rw [relationOneTmul, TensorProduct.tmul_add, map_add]
   rfl
 
 /-- `relationOneTmul` is linear along `P_A → A ⊗_R B`. -/
-theorem relationOneTmul_smul (q : (P.tensorBaseChange A).Ring)
-    (n : relationQuotient (P.tensorBaseChange A)) :
-    P.relationOneTmul A (q • n) = algebraMap _ (A ⊗[R] B) q • P.relationOneTmul A n := by
+theorem relationOneTmul_smul (q : ((tensorBaseChange P A)).Ring)
+    (n : relationQuotient ((tensorBaseChange P A))) :
+    Presentation.relationOneTmul (P := P) A (q • n) =
+      algebraMap _ (A ⊗[R] B) q • Presentation.relationOneTmul (P := P) A n := by
   rw [relationOneTmul, relationOneTmul, ← TensorProduct.smul_tmul, Algebra.smul_def, mul_one,
     ← map_smul, TensorProduct.smul_tmul', smul_eq_mul, mul_one]
 
 /-- `1 ⊗` the image of `n ∈ Rel/TrivRel` in `Rel_A/TrivRel_A` is the image under the degree
 `-2` component of `1 ⊗ (1 ⊗ n)`. -/
 theorem relationOneTmul_relationQuotientMap (n : relationQuotient P) :
-    P.relationOneTmul A ((P.tensorBaseChangeHom A).relationQuotientMap n) =
-      ((P.tensorBaseChangeComplexMap A).f (-2)).hom
+    (Presentation.relationOneTmul (P := P) A (((tensorBaseChangeHom P A)).relationQuotientMap n)) =
+      (((tensorBaseChangeComplexMap P A)).f (-2)).hom
         ((ModuleCat.extendRestrictScalarsAdj (algebraMap B (A ⊗[R] B))).unit.app _
           ((lichtenbaumSchlessingerComplex P).relationIso.inv.hom ((1 : B) ⊗ₜ[P.Ring] n))) := by
   rw [tensorBaseChangeComplexMap_f_one_tmul, LichtenbaumSchlessingerHom.complexMap_f,
     LichtenbaumSchlessingerHom.complexMapComponent_negTwo]
-  have h := LichtenbaumSchlessingerHom.complexMapTwo_apply (P.tensorBaseChangeHom A)
+  have h := LichtenbaumSchlessingerHom.complexMapTwo_apply ((tensorBaseChangeHom P A))
     ((lichtenbaumSchlessingerComplex P).relationIso.inv.hom ((1 : B) ⊗ₜ[P.Ring] n))
   rw [Iso.inv_hom_id_apply, LichtenbaumSchlessingerHom.relationTensorMap_tmul, map_one] at h
   rw [relationOneTmul, ← h]
@@ -436,33 +440,34 @@ theorem relationOneTmul_relationQuotientMap (n : relationQuotient P) :
 
 /-- `P_A · (Rel/TrivRel)` is stable under multiplication by elements of `A ⊗_R B`. -/
 theorem smul_mem_relationQuotientImage (c : A ⊗[R] B)
-    (w : relationQuotient (P.tensorBaseChange A)) (hw : w ∈ P.relationQuotientImage A) :
-    letI := (lichtenbaumSchlessingerComplex (P.tensorBaseChange A)).relationModule
-    c • w ∈ P.relationQuotientImage A := by
-  let := (lichtenbaumSchlessingerComplex (P.tensorBaseChange A)).relationModule
-  obtain ⟨q, rfl⟩ := (P.tensorBaseChange A).algebraMap_surjective c
-  rw [(lichtenbaumSchlessingerComplex (P.tensorBaseChange A)).algebraMap_smul_relation]
+    (w : relationQuotient ((tensorBaseChange P A))) (hw : w ∈ (Presentation.relationQuotientImage (P := P) A)) :
+    letI := (lichtenbaumSchlessingerComplex ((tensorBaseChange P A))).relationModule
+    c • w ∈ (Presentation.relationQuotientImage (P := P) A) := by
+  let := (lichtenbaumSchlessingerComplex ((tensorBaseChange P A))).relationModule
+  obtain ⟨q, rfl⟩ := ((tensorBaseChange P A)).algebraMap_surjective c
+  rw [(lichtenbaumSchlessingerComplex ((tensorBaseChange P A))).algebraMap_smul_relation]
   exact Submodule.smul_mem _ q hw
 
 /-- The degree `-2` term of `L_A`, read as `Rel_A/TrivRel_A`. -/
-def relationRead (v : (lichtenbaumSchlessingerComplex (P.tensorBaseChange A)).complex.X (-2)) :
-    relationQuotient (P.tensorBaseChange A) :=
-  letI := (lichtenbaumSchlessingerComplex (P.tensorBaseChange A)).relationModule
-  (lichtenbaumSchlessingerComplex (P.tensorBaseChange A)).relationBaseChangeEquiv
-    ((lichtenbaumSchlessingerComplex (P.tensorBaseChange A)).relationIso.hom.hom v)
+def relationRead (v : (lichtenbaumSchlessingerComplex ((tensorBaseChange P A))).complex.X (-2)) :
+    relationQuotient ((tensorBaseChange P A)) :=
+  letI := (lichtenbaumSchlessingerComplex ((tensorBaseChange P A))).relationModule
+  (lichtenbaumSchlessingerComplex ((tensorBaseChange P A))).relationBaseChangeEquiv
+    ((lichtenbaumSchlessingerComplex ((tensorBaseChange P A))).relationIso.hom.hom v)
 
 /-- `relationRead` is a left inverse of `relationOneTmul`. -/
-theorem relationRead_relationOneTmul (n : relationQuotient (P.tensorBaseChange A)) :
-    P.relationRead A (P.relationOneTmul A n) = n := by
+theorem relationRead_relationOneTmul (n : relationQuotient ((tensorBaseChange P A))) :
+    (Presentation.relationRead (P := P) A ((Presentation.relationOneTmul (P := P) A n))) = n := by
   rw [relationRead, relationOneTmul, Iso.inv_hom_id_apply]
-  exact (lichtenbaumSchlessingerComplex (P.tensorBaseChange A)).relationBaseChangeEquiv_tmul n
+  exact (lichtenbaumSchlessingerComplex ((tensorBaseChange P A))).relationBaseChangeEquiv_tmul n
 
 /-- `relationRead` is `A ⊗_R B`-linear. -/
 theorem relationRead_smul (c : A ⊗[R] B)
-    (v : (lichtenbaumSchlessingerComplex (P.tensorBaseChange A)).complex.X (-2)) :
-    letI := (lichtenbaumSchlessingerComplex (P.tensorBaseChange A)).relationModule
-    P.relationRead A (c • v) = c • P.relationRead A v := by
-  let := (lichtenbaumSchlessingerComplex (P.tensorBaseChange A)).relationModule
+    (v : (lichtenbaumSchlessingerComplex ((tensorBaseChange P A))).complex.X (-2)) :
+    letI := (lichtenbaumSchlessingerComplex ((tensorBaseChange P A))).relationModule
+    Presentation.relationRead (P := P) A (c • v) =
+      c • Presentation.relationRead (P := P) A v := by
+  let := (lichtenbaumSchlessingerComplex ((tensorBaseChange P A))).relationModule
   rw [relationRead, relationRead, map_smul, map_smul]
 
 /-- Every element of the image of the degree `-2` component, read in `Rel_A/TrivRel_A`, lies in
@@ -470,41 +475,41 @@ theorem relationRead_smul (c : A ⊗[R] B)
 theorem relationRead_tensorBaseChangeComplexMap_mem
     (x : (ModuleCat.extendScalars (algebraMap B (A ⊗[R] B))).obj
       ((lichtenbaumSchlessingerComplex P).complex.X (-2))) :
-    P.relationRead A (((P.tensorBaseChangeComplexMap A).f (-2)).hom x) ∈
-      P.relationQuotientImage A := by
-  let := (lichtenbaumSchlessingerComplex (P.tensorBaseChange A)).relationModule
+    (Presentation.relationRead (P := P) A ((((tensorBaseChangeComplexMap P A)).f (-2)).hom x)) ∈
+      (Presentation.relationQuotientImage (P := P) A) := by
+  let := (lichtenbaumSchlessingerComplex ((tensorBaseChange P A))).relationModule
   have key : ∀ z : (lichtenbaumSchlessingerComplex P).complex.X (-2),
-      P.relationRead A (((P.tensorBaseChangeHom A).complexMap.f (-2)).hom z) ∈
-        P.relationQuotientImage A := by
+      (Presentation.relationRead (P := P) A ((((tensorBaseChangeHom P A)).complexMap.f (-2)).hom z)) ∈
+        (Presentation.relationQuotientImage (P := P) A) := by
     intro z
     rw [LichtenbaumSchlessingerHom.complexMap_f,
       LichtenbaumSchlessingerHom.complexMapComponent_negTwo]
-    change (lichtenbaumSchlessingerComplex (P.tensorBaseChange A)).relationBaseChangeEquiv
-      ((lichtenbaumSchlessingerComplex (P.tensorBaseChange A)).relationIso.hom
-        ((P.tensorBaseChangeHom A).complexMapTwo z)) ∈ _
+    change (lichtenbaumSchlessingerComplex ((tensorBaseChange P A))).relationBaseChangeEquiv
+      ((lichtenbaumSchlessingerComplex ((tensorBaseChange P A))).relationIso.hom
+        (((tensorBaseChangeHom P A)).complexMapTwo z)) ∈ _
     rw [LichtenbaumSchlessingerHom.complexMapTwo_apply]
     generalize (lichtenbaumSchlessingerComplex P).relationIso.hom z = w
     induction w using TensorProduct.inductionOn with
     | tmul b n =>
       rw [LichtenbaumSchlessingerHom.relationTensorMap_tmul,
-        show algebraMap B (A ⊗[R] B) b ⊗ₜ[(P.tensorBaseChange A).Ring]
-            (P.tensorBaseChangeHom A).relationQuotientMap n =
-          algebraMap B (A ⊗[R] B) b • ((1 : A ⊗[R] B) ⊗ₜ[(P.tensorBaseChange A).Ring]
-            (P.tensorBaseChangeHom A).relationQuotientMap n) by
+        show algebraMap B (A ⊗[R] B) b ⊗ₜ[((tensorBaseChange P A)).Ring]
+            ((tensorBaseChangeHom P A)).relationQuotientMap n =
+          algebraMap B (A ⊗[R] B) b • ((1 : A ⊗[R] B) ⊗ₜ[((tensorBaseChange P A)).Ring]
+            ((tensorBaseChangeHom P A)).relationQuotientMap n) by
           rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one],
         map_smul,
-        (lichtenbaumSchlessingerComplex (P.tensorBaseChange A)).relationBaseChangeEquiv_tmul]
-      exact P.smul_mem_relationQuotientImage A _ _ (Submodule.subset_span ⟨n, rfl⟩)
+        (lichtenbaumSchlessingerComplex ((tensorBaseChange P A))).relationBaseChangeEquiv_tmul]
+      exact (Presentation.smul_mem_relationQuotientImage (P := P) A _ _ (Submodule.subset_span ⟨n, rfl⟩))
     | add w w' hw hw' => rw [map_add, map_add]; exact add_mem hw hw'
   let E := (ModuleCat.extendScalars (algebraMap B (A ⊗[R] B))).obj
     ((lichtenbaumSchlessingerComplex P).complex.X (-2))
-  let Θ : E →+ relationQuotient (P.tensorBaseChange A) :=
-    { toFun := fun v => P.relationRead A (((P.tensorBaseChangeComplexMap A).f (-2)).hom v)
+  let Θ : E →+ relationQuotient ((tensorBaseChange P A)) :=
+    { toFun := fun v => (Presentation.relationRead (P := P) A ((((tensorBaseChangeComplexMap P A)).f (-2)).hom v))
       map_zero' := by
         rw [map_zero, relationRead, map_zero, map_zero]
       map_add' := fun v v' => by
         rw [map_add, relationRead, relationRead, relationRead, map_add, map_add] }
-  suffices hΘ : ∀ v : E, v ∈ (P.relationQuotientImage A).toAddSubgroup.comap Θ from hΘ x
+  suffices hΘ : ∀ v : E, v ∈ ((Presentation.relationQuotientImage (P := P) A)).toAddSubgroup.comap Θ from hΘ x
   intro v
   induction v using TensorProduct.inductionOn with
   | add v v' hv hv' => exact add_mem hv hv'
@@ -515,28 +520,28 @@ theorem relationRead_tensorBaseChangeComplexMap_mem
         (M := (lichtenbaumSchlessingerComplex P).complex.X (-2)) z).trans
           (by rw [mul_one]; rfl)).symm
     have h1 : Θ (c ⊗ₜ[B] z) = (show A ⊗[R] B from c) •
-        P.relationRead A (((P.tensorBaseChangeHom A).complexMap.f (-2)).hom z) :=
-      (congrArg Θ e).trans ((congrArg (P.relationRead A)
-        ((LinearMap.map_smul ((P.tensorBaseChangeComplexMap A).f (-2)).hom _ _).trans
-          (congrArg _ (P.tensorBaseChangeComplexMap_f_one_tmul A (-2) z)))).trans
-        (P.relationRead_smul A _ _))
-    change Θ (c ⊗ₜ[B] z) ∈ P.relationQuotientImage A
+        Presentation.relationRead (P := P) A (((tensorBaseChangeHom P A).complexMap.f (-2)).hom z) :=
+      (congrArg Θ e).trans ((congrArg ((Presentation.relationRead (P := P) A))
+        ((LinearMap.map_smul (((tensorBaseChangeComplexMap P A)).f (-2)).hom _ _).trans
+          (congrArg _ ((Presentation.tensorBaseChangeComplexMap_f_one_tmul (P := P) A (-2) z))))).trans
+        ((Presentation.relationRead_smul (P := P) A _ _)))
+    change Θ (c ⊗ₜ[B] z) ∈ (Presentation.relationQuotientImage (P := P) A)
     rw [h1]
-    exact P.smul_mem_relationQuotientImage A _ _ (key z)
+    exact (Presentation.smul_mem_relationQuotientImage (P := P) A _ _ (key z))
 
 /-- **The image of the degree `-2` component** is `P_A · (Rel/TrivRel)`. -/
-theorem relationOneTmul_mem_range_iff (n : relationQuotient (P.tensorBaseChange A)) :
-    P.relationOneTmul A n ∈ LinearMap.range ((P.tensorBaseChangeComplexMap A).f (-2)).hom ↔
-      n ∈ P.relationQuotientImage A := by
+theorem relationOneTmul_mem_range_iff (n : relationQuotient ((tensorBaseChange P A))) :
+    (Presentation.relationOneTmul (P := P) A n) ∈ LinearMap.range (((tensorBaseChangeComplexMap P A)).f (-2)).hom ↔
+      n ∈ (Presentation.relationQuotientImage (P := P) A) := by
   constructor
   · rintro ⟨x, hx⟩
-    rw [← P.relationRead_relationOneTmul A n, ← hx]
-    exact P.relationRead_tensorBaseChangeComplexMap_mem A x
+    rw [← (Presentation.relationRead_relationOneTmul (P := P) A n), ← hx]
+    exact (relationRead_tensorBaseChangeComplexMap_mem (P := P) A x)
   · intro hn
     induction hn using Submodule.span_induction with
     | mem n hn =>
       obtain ⟨n₀, rfl⟩ := hn
-      exact ⟨_, (P.relationOneTmul_relationQuotientMap A n₀).symm⟩
+      exact ⟨_, ((Presentation.relationOneTmul_relationQuotientMap (P := P) A n₀)).symm⟩
     | zero =>
       rw [relationOneTmul, TensorProduct.tmul_zero, map_zero]
       exact zero_mem _
@@ -551,12 +556,12 @@ section Quotients
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
-variable {B : Type u} [CommRing B] [Algebra R B] {X T : Type u} (P : Presentation R B X T)
+variable {B : Type u} [CommRing B] [Algebra R B] {X T : Type u} (P : _root_.Algebra.Presentation R B X T)
 
 /-- The trivial relations of `P_A` lie in the span of the image of the relations of `P`. -/
 theorem trivialRelations_le_span :
-    trivialRelations (P.tensorBaseChange A) ≤
-      Submodule.span _ (Set.range (P.tensorBaseChangeHom A).relationsMap) := by
+    trivialRelations ((tensorBaseChange P A)) ≤
+      Submodule.span _ (Set.range ((tensorBaseChangeHom P A)).relationsMap) := by
   rw [trivialRelations, Submodule.span_le]
   rintro _ ⟨⟨s', t'⟩, rfl⟩
   rcases s' with s | e
@@ -568,14 +573,14 @@ theorem trivialRelations_le_span :
 
 /-- **The class of a relation of `P_A` lies in `P_A · (Rel/TrivRel)` exactly when the relation
 lies in `P_A · Rel`.** -/
-theorem mk_mem_relationQuotientImage_iff (r : relations (P.tensorBaseChange A)) :
-    Submodule.Quotient.mk r ∈ P.relationQuotientImage A ↔
-      (r : (T ⊕ PEmpty.{u + 1}) →₀ (P.tensorBaseChange A).Ring) ∈ P.relationsImage A := by
-  let S := Submodule.span (P.tensorBaseChange A).Ring
-    (Set.range (P.tensorBaseChangeHom A).relationsMap)
-  have hr : Set.range (P.tensorBaseChangeHom A).relationQuotientMap =
-      Set.range ((trivialRelations (P.tensorBaseChange A)).mkQ ∘
-        (P.tensorBaseChangeHom A).relationsMap) := by
+theorem mk_mem_relationQuotientImage_iff (r : relations ((tensorBaseChange P A))) :
+    Submodule.Quotient.mk r ∈ (Presentation.relationQuotientImage (P := P) A) ↔
+      (r : (T ⊕ PEmpty.{u + 1}) →₀ ((tensorBaseChange P A)).Ring) ∈ (Presentation.relationsImage (P := P) A) := by
+  let S := Submodule.span ((tensorBaseChange P A)).Ring
+    (Set.range ((tensorBaseChangeHom P A)).relationsMap)
+  have hr : Set.range ((tensorBaseChangeHom P A)).relationQuotientMap =
+      Set.range ((trivialRelations ((tensorBaseChange P A))).mkQ ∘
+        ((tensorBaseChangeHom P A)).relationsMap) := by
     ext n
     constructor
     · rintro ⟨n₀, rfl⟩
@@ -583,48 +588,49 @@ theorem mk_mem_relationQuotientImage_iff (r : relations (P.tensorBaseChange A)) 
       exact ⟨r₀, rfl⟩
     · rintro ⟨r₀, rfl⟩
       exact ⟨Submodule.Quotient.mk r₀, rfl⟩
-  have hW : P.relationQuotientImage A = S.map (trivialRelations (P.tensorBaseChange A)).mkQ := by
+  have hW : (Presentation.relationQuotientImage (P := P) A) = S.map (trivialRelations ((tensorBaseChange P A))).mkQ := by
     rw [Submodule.map_span, ← Set.range_comp, ← hr]
-  have hS : S.map (relations (P.tensorBaseChange A)).subtype = P.relationsImage A := by
+  have hS : S.map (relations ((tensorBaseChange P A))).subtype = (Presentation.relationsImage (P := P) A) := by
     rw [Submodule.map_span, ← Set.range_comp]
     rfl
   rw [hW, ← Submodule.mkQ_apply, ← Submodule.mem_comap, Submodule.comap_map_mkQ,
-    sup_eq_right.2 (P.trivialRelations_le_span A), ← hS]
+    sup_eq_right.2 ((Presentation.trivialRelations_le_span (P := P) A)), ← hS]
   refine ⟨fun h => ⟨r, h, rfl⟩, ?_⟩
   rintro ⟨r', h, hr'⟩
   rwa [Subtype.ext hr'] at h
 
 /-- The cokernel of `(A ⊗_R B) ⊗_B L ⟶ L_A` in degree `-2`. -/
 abbrev cokernelNegTwo : ModuleCat.{u} (A ⊗[R] B) :=
-  cokernel ((P.tensorBaseChangeComplexMap A).f (-2))
+  cokernel (((tensorBaseChangeComplexMap P A)).f (-2))
 
 /-- The map `Rel_A → Coker((A ⊗_R B) ⊗_B L ⟶ L_A)` in degree `-2`. -/
-def relationsToCokernel : relations (P.tensorBaseChange A) →+ P.cokernelNegTwo A where
-  toFun r := (cokernel.π ((P.tensorBaseChangeComplexMap A).f (-2))).hom
-    (P.relationOneTmul A (Submodule.Quotient.mk r))
+def relationsToCokernel : relations ((tensorBaseChange P A)) →+ (Presentation.cokernelNegTwo (P := P) A) where
+  toFun r := (cokernel.π (((tensorBaseChangeComplexMap P A)).f (-2))).hom
+    ((Presentation.relationOneTmul (P := P) A (Submodule.Quotient.mk r)))
   map_zero' := by
     rw [Submodule.Quotient.mk_zero, relationOneTmul, TensorProduct.tmul_zero, map_zero, map_zero]
   map_add' r r' := by
     rw [Submodule.Quotient.mk_add, relationOneTmul_add, map_add]
 
 /-- `relationsToCokernel` is linear along `P_A → A ⊗_R B`. -/
-theorem relationsToCokernel_smul (q : (P.tensorBaseChange A).Ring)
-    (r : relations (P.tensorBaseChange A)) :
-    P.relationsToCokernel A (q • r) = algebraMap _ (A ⊗[R] B) q • P.relationsToCokernel A r := by
-  change (cokernel.π ((P.tensorBaseChangeComplexMap A).f (-2))).hom
-      (P.relationOneTmul A (Submodule.Quotient.mk (q • r))) = _
+theorem relationsToCokernel_smul (q : ((tensorBaseChange P A)).Ring)
+    (r : relations ((tensorBaseChange P A))) :
+    Presentation.relationsToCokernel (P := P) A (q • r) =
+      algebraMap _ (A ⊗[R] B) q • Presentation.relationsToCokernel (P := P) A r := by
+  change (cokernel.π (((tensorBaseChangeComplexMap P A)).f (-2))).hom
+      ((Presentation.relationOneTmul (P := P) A (Submodule.Quotient.mk (q • r)))) = _
   rw [Submodule.Quotient.mk_smul, relationOneTmul_smul, map_smul]
   rfl
 
 /-- The kernel of `Rel_A → Coker` is `P_A · Rel`. -/
-theorem relationsToCokernel_eq_zero_iff (r : relations (P.tensorBaseChange A)) :
-    P.relationsToCokernel A r = 0 ↔
-      (r : (T ⊕ PEmpty.{u + 1}) →₀ (P.tensorBaseChange A).Ring) ∈ P.relationsImage A := by
-  rw [← P.mk_mem_relationQuotientImage_iff A, ← P.relationOneTmul_mem_range_iff A]
-  let f := (P.tensorBaseChangeComplexMap A).f (-2)
+theorem relationsToCokernel_eq_zero_iff (r : relations ((tensorBaseChange P A))) :
+    (Presentation.relationsToCokernel (P := P) A r) = 0 ↔
+      (r : (T ⊕ PEmpty.{u + 1}) →₀ ((tensorBaseChange P A)).Ring) ∈ (Presentation.relationsImage (P := P) A) := by
+  rw [← (Presentation.mk_mem_relationQuotientImage_iff (P := P) A), ← (Presentation.relationOneTmul_mem_range_iff (P := P) A)]
+  let f := ((tensorBaseChangeComplexMap P A)).f (-2)
   have h := ModuleCat.cokernel_π_cokernelIsoRangeQuotient_hom f
   change (cokernel.π f).hom _ = 0 ↔ _
-  have key := congrArg (fun φ => φ.hom (P.relationOneTmul A (Submodule.Quotient.mk r))) h
+  have key := congrArg (fun φ => φ.hom ((Presentation.relationOneTmul (P := P) A (Submodule.Quotient.mk r)))) h
   simp only [ModuleCat.hom_comp, LinearMap.comp_apply, ModuleCat.hom_ofHom,
     Submodule.mkQ_apply] at key
   constructor
@@ -637,17 +643,17 @@ theorem relationsToCokernel_eq_zero_iff (r : relations (P.tensorBaseChange A)) :
       (ModuleCat.cokernelIsoRangeQuotient f).hom) (key.trans (map_zero _).symm)
 
 /-- The map `Rel_A → Coker` is onto. -/
-theorem relationsToCokernel_surjective : Function.Surjective (P.relationsToCokernel A) := by
+theorem relationsToCokernel_surjective : Function.Surjective ((Presentation.relationsToCokernel (P := P) A)) := by
   intro k
   obtain ⟨v, rfl⟩ := (ModuleCat.epi_iff_surjective _).1
-    (inferInstance : Epi (cokernel.π ((P.tensorBaseChangeComplexMap A).f (-2)))) k
-  have hw : ∀ w : (A ⊗[R] B) ⊗[(P.tensorBaseChange A).Ring]
-      relationQuotient (P.tensorBaseChange A),
-      ∃ n, w = (1 : A ⊗[R] B) ⊗ₜ[(P.tensorBaseChange A).Ring] n := by
+    (inferInstance : Epi (cokernel.π (((tensorBaseChangeComplexMap P A)).f (-2)))) k
+  have hw : ∀ w : (A ⊗[R] B) ⊗[((tensorBaseChange P A)).Ring]
+      relationQuotient ((tensorBaseChange P A)),
+      ∃ n, w = (1 : A ⊗[R] B) ⊗ₜ[((tensorBaseChange P A)).Ring] n := by
     intro w
     induction w using TensorProduct.inductionOn with
     | tmul c n =>
-      obtain ⟨q, rfl⟩ := (P.tensorBaseChange A).algebraMap_surjective c
+      obtain ⟨q, rfl⟩ := ((tensorBaseChange P A)).algebraMap_surjective c
       refine ⟨q • n, ?_⟩
       rw [← TensorProduct.smul_tmul, Algebra.smul_def, mul_one]
     | add w w' hw hw' =>
@@ -655,12 +661,12 @@ theorem relationsToCokernel_surjective : Function.Surjective (P.relationsToCoker
       obtain ⟨n', rfl⟩ := hw'
       exact ⟨n + n', (TensorProduct.tmul_add _ _ _).symm⟩
   obtain ⟨n, hn⟩ :=
-    hw ((lichtenbaumSchlessingerComplex (P.tensorBaseChange A)).relationIso.hom.hom v)
+    hw ((lichtenbaumSchlessingerComplex ((tensorBaseChange P A))).relationIso.hom.hom v)
   obtain ⟨r, rfl⟩ := Submodule.mkQ_surjective _ n
   refine ⟨r, ?_⟩
-  change (cokernel.π ((P.tensorBaseChangeComplexMap A).f (-2))).hom
-    ((lichtenbaumSchlessingerComplex (P.tensorBaseChange A)).relationIso.inv.hom
-      ((1 : A ⊗[R] B) ⊗ₜ[(P.tensorBaseChange A).Ring] Submodule.Quotient.mk r)) = _
+  change (cokernel.π (((tensorBaseChangeComplexMap P A)).f (-2))).hom
+    ((lichtenbaumSchlessingerComplex ((tensorBaseChange P A))).relationIso.inv.hom
+      ((1 : A ⊗[R] B) ⊗ₜ[((tensorBaseChange P A)).Ring] Submodule.Quotient.mk r)) = _
   rw [Submodule.mkQ_apply] at hn
   rw [← hn, Iso.hom_inv_id_apply]
 
@@ -672,13 +678,13 @@ section TorMap
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
-variable {B : Type u} [CommRing B] [Algebra R B] {X T : Type u} (P : Presentation R B X T)
+variable {B : Type u} [CommRing B] [Algebra R B] {X T : Type u} (P : _root_.Algebra.Presentation R B X T)
 
 /-- The map `Rel_A → Tor_1^R(A, B)`: `μ` followed by the identification of
 `Ker(A ⊗_R I → A ⊗_R P)` with `Tor_1^R(A, B)`. -/
-def relationsToTor : relations (P.tensorBaseChange A) →+ TorChangeOfRings.torObj R 1 A B where
+def relationsToTor : relations ((tensorBaseChange P A)) →+ TorChangeOfRings.torObj R 1 A B where
   toFun r := (torOnePresentationKerEquiv A P).symm
-    ⟨P.mu A r, (P.mem_relations_iff_mu A r).1 r.property⟩
+    ⟨(Presentation.mu (P := P) A r), ((Presentation.mem_relations_iff_mu (P := P) A r)).1 r.property⟩
   map_zero' := by
     rw [AddEquiv.symm_apply_eq, map_zero]
     exact Subtype.ext (map_zero _)
@@ -687,43 +693,43 @@ def relationsToTor : relations (P.tensorBaseChange A) →+ TorChangeOfRings.torO
     exact Subtype.ext (map_add _ _ _)
 
 /-- The image of `relationsToTor r` in `Ker(A ⊗_R I → A ⊗_R P)` is `μ r`. -/
-theorem torOnePresentationKerEquiv_relationsToTor (r : relations (P.tensorBaseChange A)) :
-    (torOnePresentationKerEquiv A P (P.relationsToTor A r)).val = P.mu A r := by
+theorem torOnePresentationKerEquiv_relationsToTor (r : relations ((tensorBaseChange P A))) :
+    (torOnePresentationKerEquiv A P ((Presentation.relationsToTor (P := P) A r))).val = (Presentation.mu (P := P) A r) := by
   change (torOnePresentationKerEquiv A P ((torOnePresentationKerEquiv A P).symm _)).val = _
   rw [AddEquiv.apply_symm_apply]
 
 /-- The kernel of `Rel_A → Tor_1^R(A, B)` is `P_A · Rel`. -/
-theorem relationsToTor_eq_zero_iff (r : relations (P.tensorBaseChange A)) :
-    P.relationsToTor A r = 0 ↔
-      (r : (T ⊕ PEmpty.{u + 1}) →₀ (P.tensorBaseChange A).Ring) ∈ P.relationsImage A := by
-  rw [← P.mu_eq_zero_iff A]
+theorem relationsToTor_eq_zero_iff (r : relations ((tensorBaseChange P A))) :
+    (Presentation.relationsToTor (P := P) A r) = 0 ↔
+      (r : (T ⊕ PEmpty.{u + 1}) →₀ ((tensorBaseChange P A)).Ring) ∈ (Presentation.relationsImage (P := P) A) := by
+  rw [← (Presentation.mu_eq_zero_iff (P := P) A)]
   constructor
   · intro h
-    have := P.torOnePresentationKerEquiv_relationsToTor A r
+    have := (Presentation.torOnePresentationKerEquiv_relationsToTor (P := P) A r)
     rw [h, map_zero] at this
     exact this.symm
   · intro h
     apply (torOnePresentationKerEquiv A P).injective
     rw [map_zero]
-    exact Subtype.ext ((P.torOnePresentationKerEquiv_relationsToTor A r).trans h)
+    exact Subtype.ext (((Presentation.torOnePresentationKerEquiv_relationsToTor (P := P) A r)).trans h)
 
 /-- The map `Rel_A → Tor_1^R(A, B)` is onto. -/
-theorem relationsToTor_surjective : Function.Surjective (P.relationsToTor A) := by
+theorem relationsToTor_surjective : Function.Surjective ((Presentation.relationsToTor (P := P) A)) := by
   intro y
-  obtain ⟨x, hx⟩ := P.mu_surjective A (torOnePresentationKerEquiv A P y).val
-  have hrel : x ∈ relations (P.tensorBaseChange A) := by
-    rw [P.mem_relations_iff_mu A, hx]
+  obtain ⟨x, hx⟩ := (Presentation.mu_surjective (P := P) A (torOnePresentationKerEquiv A P y).val)
+  have hrel : x ∈ relations ((tensorBaseChange P A)) := by
+    rw [(Presentation.mem_relations_iff_mu (P := P) A), hx]
     exact (torOnePresentationKerEquiv A P y).property
   exact ⟨⟨x, hrel⟩, (torOnePresentationKerEquiv A P).injective
-    (Subtype.ext ((P.torOnePresentationKerEquiv_relationsToTor A _).trans hx))⟩
+    (Subtype.ext (((Presentation.torOnePresentationKerEquiv_relationsToTor (P := P) A _)).trans hx))⟩
 
 /-- `relationsToTor` intertwines multiplication by a constant `a ∈ A` on `Rel_A` with the action
 of multiplication by `a` on `Tor_1^R(A, B)` in the first variable. -/
-theorem relationsToTor_C_smul (a : A) (r : relations (P.tensorBaseChange A)) :
-    P.relationsToTor A ((MvPolynomial.C a : (P.tensorBaseChange A).Ring) • r) =
+theorem relationsToTor_C_smul (a : A) (r : relations ((tensorBaseChange P A))) :
+    (Presentation.relationsToTor (P := P) A ((MvPolynomial.C a : ((tensorBaseChange P A)).Ring) • r)) =
       ((Tor (ModuleCat.{u} R) 1).map
         (ModuleCat.ofHom (TorChangeOfRings.mulLinear R A a))).app (ModuleCat.of R B)
-          (P.relationsToTor A r) := by
+          ((Presentation.relationsToTor (P := P) A r)) := by
   apply (torOnePresentationKerEquiv A P).injective
   apply Subtype.ext
   rw [torOnePresentationKerEquiv_smul, torOnePresentationKerEquiv_relationsToTor,
@@ -732,10 +738,10 @@ theorem relationsToTor_C_smul (a : A) (r : relations (P.tensorBaseChange A)) :
 
 /-- `relationsToTor` intertwines multiplication by a variable `X_i` on `Rel_A` with the action of
 multiplication by its image in `B` on `Tor_1^R(A, B)` in the second variable. -/
-theorem relationsToTor_X_smul (i : X) (r : relations (P.tensorBaseChange A)) :
-    P.relationsToTor A ((MvPolynomial.X i : (P.tensorBaseChange A).Ring) • r) =
+theorem relationsToTor_X_smul (i : X) (r : relations ((tensorBaseChange P A))) :
+    (Presentation.relationsToTor (P := P) A ((MvPolynomial.X i : ((tensorBaseChange P A)).Ring) • r)) =
       (((Tor (ModuleCat.{u} R) 1).obj (ModuleCat.of R A)).map
-        (ModuleCat.ofHom (TorChangeOfRings.mulLinear R B (P.val i)))) (P.relationsToTor A r) := by
+        (ModuleCat.ofHom (TorChangeOfRings.mulLinear R B (P.val i)))) ((Presentation.relationsToTor (P := P) A r)) := by
   have hval : P.val i = algebraMap P.Ring B (MvPolynomial.X i) := by
     rw [P.algebraMap_apply, MvPolynomial.aeval_X]
   apply (torOnePresentationKerEquiv A P).injective
@@ -748,6 +754,7 @@ end TorMap
 end Algebra.Presentation
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (R : Type u) [CommRing R] (A B : Type u) [CommRing A] [CommRing B] [Algebra R A]
   [Algebra R B]
@@ -788,6 +795,7 @@ theorem torOneTensorProductModule_one_tmul_smul (b : B) (y : torOneTensorProduct
 end CommAlgCat
 
 namespace Algebra.Presentation
+open scoped _root_.Algebra _root_.Algebra.Presentation
 
 open RingTheory.TorIndependence
 
@@ -797,45 +805,47 @@ section Final
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
-variable {B : Type u} [CommRing B] [Algebra R B] {X T : Type u} (P : Presentation R B X T)
+variable {B : Type u} [CommRing B] [Algebra R B] {X T : Type u} (P : _root_.Algebra.Presentation R B X T)
 
 /-- `relationsToTor` is linear along `P_A → A ⊗_R B`, for the canonical `A ⊗_R B`-module
 structure on `Tor_1^R(A, B)`. -/
-theorem relationsToTor_smul (q : (P.tensorBaseChange A).Ring) :
+theorem relationsToTor_smul (q : ((tensorBaseChange P A)).Ring) :
     letI := TorChangeOfRings.moduleStructure TorChangeOfRings.canonicalSystem_nonempty R A B 1
-    ∀ r : relations (P.tensorBaseChange A),
-      P.relationsToTor A (q • r) = algebraMap _ (A ⊗[R] B) q • P.relationsToTor A r := by
+    ∀ r : relations ((tensorBaseChange P A)),
+      Presentation.relationsToTor (P := P) A (q • r) =
+        algebraMap _ (A ⊗[R] B) q • Presentation.relationsToTor (P := P) A r := by
   let := TorChangeOfRings.moduleStructure TorChangeOfRings.canonicalSystem_nonempty R A B 1
   induction q using MvPolynomial.induction_on with
   | C a =>
     intro r
-    have h : algebraMap (P.tensorBaseChange A).Ring (A ⊗[R] B) (MvPolynomial.C a) =
+    have h : algebraMap ((tensorBaseChange P A)).Ring (A ⊗[R] B) (MvPolynomial.C a) =
         a ⊗ₜ[R] (1 : B) := by
       rw [← MvPolynomial.algebraMap_eq, ← IsScalarTower.algebraMap_apply]
       rfl
     rw [h]
-    exact (P.relationsToTor_C_smul A a r).trans
-      (CommAlgCat.torOneTensorProductModule_tmul_one_smul R A B a (P.relationsToTor A r)).symm
+    exact ((Presentation.relationsToTor_C_smul (P := P) A a r)).trans
+      (CommAlgCat.torOneTensorProductModule_tmul_one_smul R A B a ((Presentation.relationsToTor (P := P) A r))).symm
   | add p q hp hq =>
     intro r
     rw [add_smul, map_add, hp, hq, map_add, add_smul]
   | mul_X p i hp =>
     intro r
-    have h : algebraMap (P.tensorBaseChange A).Ring (A ⊗[R] B) (MvPolynomial.X i) =
+    have h : algebraMap ((tensorBaseChange P A)).Ring (A ⊗[R] B) (MvPolynomial.X i) =
         (1 : A) ⊗ₜ[R] P.val i := by
-      rw [(P.tensorBaseChange A).algebraMap_apply, MvPolynomial.aeval_X, tensorBaseChange_val]
-    calc P.relationsToTor A ((p * MvPolynomial.X i) • r)
-        = P.relationsToTor A (p • ((MvPolynomial.X i : (P.tensorBaseChange A).Ring) • r)) := by
+      rw [((tensorBaseChange P A)).algebraMap_apply, MvPolynomial.aeval_X, tensorBaseChange_val]
+    calc Presentation.relationsToTor (P := P) A ((p * MvPolynomial.X i) • r)
+        = (Presentation.relationsToTor (P := P) A (p • ((MvPolynomial.X i : ((tensorBaseChange P A)).Ring) • r))) := by
           rw [mul_smul]
-      _ = algebraMap (P.tensorBaseChange A).Ring (A ⊗[R] B) p • P.relationsToTor A
-            ((MvPolynomial.X i : (P.tensorBaseChange A).Ring) • r) := hp _
-      _ = algebraMap (P.tensorBaseChange A).Ring (A ⊗[R] B) p •
-            (((1 : A) ⊗ₜ[R] P.val i : A ⊗[R] B) • P.relationsToTor A r) :=
-          congrArg _ ((P.relationsToTor_X_smul A i r).trans
+      _ = algebraMap ((tensorBaseChange P A)).Ring (A ⊗[R] B) p •
+            Presentation.relationsToTor (P := P) A
+            ((MvPolynomial.X i : ((tensorBaseChange P A)).Ring) • r) := hp _
+      _ = algebraMap ((tensorBaseChange P A)).Ring (A ⊗[R] B) p •
+            (((1 : A) ⊗ₜ[R] P.val i : A ⊗[R] B) • Presentation.relationsToTor (P := P) A r) :=
+          congrArg _ (((Presentation.relationsToTor_X_smul (P := P) A i r)).trans
             (CommAlgCat.torOneTensorProductModule_one_tmul_smul R A B (P.val i)
-              (P.relationsToTor A r)).symm)
-      _ = algebraMap (P.tensorBaseChange A).Ring (A ⊗[R] B) (p * MvPolynomial.X i) •
-            P.relationsToTor A r := by
+              ((Presentation.relationsToTor (P := P) A r))).symm)
+      _ = algebraMap ((tensorBaseChange P A)).Ring (A ⊗[R] B) (p * MvPolynomial.X i) •
+            Presentation.relationsToTor (P := P) A r := by
           rw [map_mul, h, mul_smul]
 
 /-- **The cokernel in degree `-2` of `(A ⊗_R B) ⊗_B L ⟶ L_A` is `Tor_1^R(A, B)`**, as an
@@ -844,51 +854,53 @@ of `Rel_A` by `P_A · Rel`: the cokernel by `Algebra.Presentation.relationsToCok
 and `Tor_1^R(A, B)` by `Algebra.Presentation.relationsToTor_eq_zero_iff`. -/
 def cokernelNegTwoLinearEquiv :
     letI := TorChangeOfRings.moduleStructure TorChangeOfRings.canonicalSystem_nonempty R A B 1
-    P.cokernelNegTwo A ≃ₗ[A ⊗[R] B] TorChangeOfRings.torObj R 1 A B :=
+    (Presentation.cokernelNegTwo (P := P) A) ≃ₗ[A ⊗[R] B] TorChangeOfRings.torObj R 1 A B :=
   letI := TorChangeOfRings.moduleStructure TorChangeOfRings.canonicalSystem_nonempty R A B 1
-  letI mC : Module (P.tensorBaseChange A).Ring (P.cokernelNegTwo A) :=
-    Module.compHom _ (algebraMap (P.tensorBaseChange A).Ring (A ⊗[R] B))
-  letI mT : Module (P.tensorBaseChange A).Ring (TorChangeOfRings.torObj R 1 A B) :=
-    Module.compHom _ (algebraMap (P.tensorBaseChange A).Ring (A ⊗[R] B))
-  let π : relations (P.tensorBaseChange A) →ₗ[(P.tensorBaseChange A).Ring] P.cokernelNegTwo A :=
-    { toFun := P.relationsToCokernel A
+  letI mC : Module ((tensorBaseChange P A)).Ring ((Presentation.cokernelNegTwo (P := P) A)) :=
+    Module.compHom _ (algebraMap ((tensorBaseChange P A)).Ring (A ⊗[R] B))
+  letI mT : Module ((tensorBaseChange P A)).Ring (TorChangeOfRings.torObj R 1 A B) :=
+    Module.compHom _ (algebraMap ((tensorBaseChange P A)).Ring (A ⊗[R] B))
+  let π : relations ((tensorBaseChange P A)) →ₗ[((tensorBaseChange P A)).Ring]
+      Presentation.cokernelNegTwo (P := P) A :=
+    { toFun := (Presentation.relationsToCokernel (P := P) A)
       map_add' := map_add _
-      map_smul' := P.relationsToCokernel_smul A }
-  let Ξ : relations (P.tensorBaseChange A) →ₗ[(P.tensorBaseChange A).Ring]
+      map_smul' := (Presentation.relationsToCokernel_smul (P := P) A) }
+  let Ξ : relations ((tensorBaseChange P A)) →ₗ[((tensorBaseChange P A)).Ring]
       TorChangeOfRings.torObj R 1 A B :=
-    { toFun := P.relationsToTor A
+    { toFun := (Presentation.relationsToTor (P := P) A)
       map_add' := map_add _
-      map_smul' := fun q r => P.relationsToTor_smul A q r }
+      map_smul' := fun q r => (Presentation.relationsToTor_smul (P := P) A q r) }
   have hker : LinearMap.ker π = LinearMap.ker Ξ := by
     ext r
     rw [LinearMap.mem_ker, LinearMap.mem_ker]
-    exact (P.relationsToCokernel_eq_zero_iff A r).trans (P.relationsToTor_eq_zero_iff A r).symm
-  let eQ : P.cokernelNegTwo A ≃ₗ[(P.tensorBaseChange A).Ring] TorChangeOfRings.torObj R 1 A B :=
-    (π.quotKerEquivOfSurjective (P.relationsToCokernel_surjective A)).symm ≪≫ₗ
+    exact ((Presentation.relationsToCokernel_eq_zero_iff (P := P) A r)).trans ((Presentation.relationsToTor_eq_zero_iff (P := P) A r)).symm
+  let eQ : (Presentation.cokernelNegTwo (P := P) A) ≃ₗ[((tensorBaseChange P A)).Ring] TorChangeOfRings.torObj R 1 A B :=
+    (π.quotKerEquivOfSurjective ((Presentation.relationsToCokernel_surjective (P := P) A))).symm ≪≫ₗ
       Submodule.quotEquivOfEq _ _ hker ≪≫ₗ
-        Ξ.quotKerEquivOfSurjective (P.relationsToTor_surjective A)
+        Ξ.quotKerEquivOfSurjective ((Presentation.relationsToTor_surjective (P := P) A))
   { eQ.toAddEquiv with
     map_smul' := fun c x => by
-      obtain ⟨q, rfl⟩ := (P.tensorBaseChange A).algebraMap_surjective c
+      obtain ⟨q, rfl⟩ := ((tensorBaseChange P A)).algebraMap_surjective c
       exact eQ.map_smul q x }
 
 /-- **The cokernel in degree `-2` of `(A ⊗_R B) ⊗_B L ⟶ L_A` is `Tor_1^R(A, B)`**, as an
 isomorphism of `A ⊗_R B`-modules. -/
 def cokernelNegTwoIsoTorOne :
-    P.cokernelNegTwo A ≅ CommAlgCat.torOneTensorProductModule R A B :=
+    (Presentation.cokernelNegTwo (P := P) A) ≅ CommAlgCat.torOneTensorProductModule R A B :=
   letI := TorChangeOfRings.moduleStructure TorChangeOfRings.canonicalSystem_nonempty R A B 1
-  { hom := ConcreteCategory.ofHom (C := ModuleCat (A ⊗[R] B)) (X := P.cokernelNegTwo A)
-      (Y := CommAlgCat.torOneTensorProductModule R A B) (P.cokernelNegTwoLinearEquiv A).toLinearMap
+  { hom := ConcreteCategory.ofHom (C := ModuleCat (A ⊗[R] B)) (X := (Presentation.cokernelNegTwo (P := P) A))
+      (Y := CommAlgCat.torOneTensorProductModule R A B) ((Presentation.cokernelNegTwoLinearEquiv (P := P) A)).toLinearMap
     inv := ConcreteCategory.ofHom (C := ModuleCat (A ⊗[R] B))
-      (X := CommAlgCat.torOneTensorProductModule R A B) (Y := P.cokernelNegTwo A)
-      (P.cokernelNegTwoLinearEquiv A).symm.toLinearMap
+      (X := CommAlgCat.torOneTensorProductModule R A B) (Y := (Presentation.cokernelNegTwo (P := P) A))
+      ((Presentation.cokernelNegTwoLinearEquiv (P := P) A)).symm.toLinearMap
     hom_inv_id := by
       ext x
-      exact (P.cokernelNegTwoLinearEquiv A).symm_apply_apply x
+      exact ((Presentation.cokernelNegTwoLinearEquiv (P := P) A)).symm_apply_apply x
     inv_hom_id := by
       ext x
-      exact (P.cokernelNegTwoLinearEquiv A).apply_symm_apply x }
+      exact ((Presentation.cokernelNegTwoLinearEquiv (P := P) A)).apply_symm_apply x }
 
 end Final
 
 end Algebra.Presentation
+end Stacks

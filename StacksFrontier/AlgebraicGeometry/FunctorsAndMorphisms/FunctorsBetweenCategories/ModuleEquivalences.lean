@@ -44,11 +44,13 @@ with it is an equivalence.
 
 @[expose] public section
 
+namespace Stacks
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped ModuleCat.Algebra ChangeOfRings TensorProduct
 
 /-- Extension of scalars along a ring isomorphism, followed by tensoring with a module over the
@@ -652,3 +654,4 @@ public lemma exists_ringEquiv_invertible_iso_extensionTensorFunctor
   exact ⟨e, L, invertible_of_tensoringRight_equivalence B L T ⟨hT⟩, ⟨hF⟩⟩
 
 end ModuleCat
+end Stacks

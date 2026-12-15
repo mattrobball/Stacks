@@ -41,20 +41,22 @@ of `Y` at which `f` is flat. Granted the stalk formula for derived pullbacks, in
 * [Stacks Project, Tag 03MK](https://stacks.math.columbia.edu/tag/03MK)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] additive_smallEtalePullbackModules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Kernel
 
@@ -260,9 +262,10 @@ theorem FormalGlueingSituation.exists_geometricPointMap_eq_of_mem
   let w := geometricPointMap (inv (D.Z.fromPreimage D.f)) z
   refine ⟨geometricPointMap (D.Z.preimage D.f).ι w, ?_, D.flat_at_preimage_Z w.image⟩
   have h : inv (D.Z.fromPreimage D.f) ≫ (D.Z.preimage D.f).ι ≫ D.f = D.Z.ι := by
-    rw [← (Subfunctor.isPullback_preimage D.f D.Z).w, IsIso.inv_hom_id_assoc]
+    rw [← (CategoryTheory.Subfunctor.isPullback_preimage D.f D.Z).w, IsIso.inv_hom_id_assoc]
   exact congrArg (fun k ↦ geometricPointMap k z) h
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

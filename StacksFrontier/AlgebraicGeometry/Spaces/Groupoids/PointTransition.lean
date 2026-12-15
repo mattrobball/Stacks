@@ -49,19 +49,21 @@ by `Eq.trans` between syntactically equal terms.
 * [Stacks Project, Tag 06WT](https://stacks.math.columbia.edu/tag/06WT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 open Stacks.AlgebraicGeometry.EquivariantQuasicoherentPullback
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-- Reindexing along `f` and then along `k` is reindexing along `k ≫ f`, with the two inverse
 images identified along the associativity of composition, so that both sides have the same
@@ -71,10 +73,10 @@ theorem transitionReindex_comp_transport {U V W W' : AlgebraicSpaces C S hS}
     (α : (modulePullback C S hS a).obj F ⟶ (modulePullback C S hS b).obj F)
     (k : W' ⟶ W) (f : W ⟶ V) :
     transitionReindex C S hS F (transitionReindex C S hS F α f) k =
-      comp₃ (pullbackTransport F (Category.assoc k f a).symm)
+      CategoryTheory.comp₃ (pullbackTransport F (Category.assoc k f a).symm)
         (transitionReindex C S hS F α (k ≫ f)) (pullbackTransport F (Category.assoc k f b)) := by
   rw [transitionReindex_comp]
-  simp [comp₃, pullbackTransport]
+  simp [CategoryTheory.comp₃, pullbackTransport]
 
 section Shapes
 
@@ -84,25 +86,25 @@ variable {D : Type*} [Category D]
 theorem comp₃_merge {X₁ X₂ X₃ X₄ X₅ X₆ : D} (h₁ : X₁ ⟶ X₂) (h₂ : X₂ ⟶ X₃) (φ : X₃ ⟶ X₄)
     (h₃ : X₄ ⟶ X₅) (h₄ : X₅ ⟶ X₆) {h₅ : X₁ ⟶ X₃} {h₆ : X₄ ⟶ X₆} (e : h₁ ≫ h₂ = h₅)
     (e' : h₃ ≫ h₄ = h₆) :
-    comp₃ h₁ (comp₃ h₂ φ h₃) h₄ = comp₃ h₅ φ h₆ := by
+    CategoryTheory.comp₃ h₁ (CategoryTheory.comp₃ h₂ φ h₃) h₄ = CategoryTheory.comp₃ h₅ φ h₆ := by
   rw [← e, ← e']
-  simp [comp₃]
+  simp [CategoryTheory.comp₃]
 
 /-- The left-hand side of the cocycle law, in normal form. -/
 theorem comp₃_comp_comp₃_shape {X₁ X₂ X₃ X₄ X₅ X₆ X₇ : D} (A : X₁ ⟶ X₂) (φ : X₂ ⟶ X₃)
     (Bh : X₃ ⟶ X₄) (Ch : X₄ ⟶ X₅) (ψ : X₅ ⟶ X₆) (Dh : X₆ ⟶ X₇) {BC : X₃ ⟶ X₅}
     (e : Bh ≫ Ch = BC) :
-    comp₃ A φ Bh ≫ comp₃ Ch ψ Dh = A ≫ φ ≫ BC ≫ ψ ≫ Dh := by
+    CategoryTheory.comp₃ A φ Bh ≫ CategoryTheory.comp₃ Ch ψ Dh = A ≫ φ ≫ BC ≫ ψ ≫ Dh := by
   rw [← e]
-  simp [comp₃]
+  simp [CategoryTheory.comp₃]
 
 /-- The right-hand side of the cocycle law, in normal form. -/
 theorem comp₃_nested_shape {Y₀ Y₁ X₂ X₃ X₅ X₆ Y₆ X₇ : D} (h₀ : Y₀ ⟶ Y₁) (h₁ : Y₁ ⟶ X₂)
     (φ : X₂ ⟶ X₃) (m : X₃ ⟶ X₅) (ψ : X₅ ⟶ X₆) (h₂ : X₆ ⟶ Y₆) (h₃ : Y₆ ⟶ X₇)
     {h₀₁ : Y₀ ⟶ X₂} {h₂₃ : X₆ ⟶ X₇} (e : h₀ ≫ h₁ = h₀₁) (e' : h₂ ≫ h₃ = h₂₃) :
-    comp₃ h₀ (comp₃ h₁ (comp₃ φ m ψ) h₂) h₃ = h₀₁ ≫ φ ≫ m ≫ ψ ≫ h₂₃ := by
+    CategoryTheory.comp₃ h₀ (CategoryTheory.comp₃ h₁ (CategoryTheory.comp₃ φ m ψ) h₂) h₃ = h₀₁ ≫ φ ≫ m ≫ ψ ≫ h₂₃ := by
   rw [← e, ← e']
-  simp [comp₃]
+  simp [CategoryTheory.comp₃]
 
 end Shapes
 
@@ -116,12 +118,12 @@ and `r ≫ b` renamed. -/
 def transitionTwist {W : AlgebraicSpaces C S hS} {x y : W ⟶ U} (r : W ⟶ V)
     (hx : r ≫ b = x) (hy : r ≫ a = y) :
     (modulePullback C S hS y).obj F ⟶ (modulePullback C S hS x).obj F :=
-  comp₃ (pullbackTransport F hy.symm) (transitionReindex C S hS F α r) (pullbackTransport F hx)
+  CategoryTheory.comp₃ (pullbackTransport F hy.symm) (transitionReindex C S hS F α r) (pullbackTransport F hx)
 
 /-- A twisted transition unfolds to its `comp₃` of transports around the reindexed one. -/
 private theorem transitionTwist_eq_comp₃ {W : AlgebraicSpaces C S hS} {x y : W ⟶ U} (r : W ⟶ V)
     (hx : r ≫ b = x) (hy : r ≫ a = y) :
-    transitionTwist F α r hx hy = comp₃ (pullbackTransport F hy.symm)
+    transitionTwist F α r hx hy = CategoryTheory.comp₃ (pullbackTransport F hy.symm)
       (transitionReindex C S hS F α r) (pullbackTransport F hx) := rfl
 
 /-- Reindexing a twisted transition along `f₁`. -/
@@ -129,7 +131,7 @@ theorem transitionReindex_transitionTwist {W W' : AlgebraicSpaces C S hS} (f₁ 
     {x₂ y₂ : W ⟶ U} (r₂ : W ⟶ V) (hx₂ : r₂ ≫ b = x₂) (hy₂ : r₂ ≫ a = y₂)
     (e₁ : f₁ ≫ y₂ = (f₁ ≫ r₂) ≫ a) (e₂ : (f₁ ≫ r₂) ≫ b = f₁ ≫ x₂) :
     transitionReindex C S hS F (transitionTwist F α r₂ hx₂ hy₂) f₁ =
-      comp₃ (pullbackTransport F e₁) (transitionReindex C S hS F α (f₁ ≫ r₂))
+      CategoryTheory.comp₃ (pullbackTransport F e₁) (transitionReindex C S hS F α (f₁ ≫ r₂))
         (pullbackTransport F e₂) := by
   rw [transitionTwist, transitionReindex_comp₃, transitionReindex_pullbackTransport,
     transitionReindex_pullbackTransport, transitionReindex_comp_transport]
@@ -153,18 +155,18 @@ theorem transitionReindex_transitionTwist_comp {W W' : AlgebraicSpaces C S hS} (
   have e₂ : (f₁ ≫ r₂) ≫ b = f₁ ≫ x₂ := hm'.trans hy₁
   have h₁ := congrArg (· ≫ transitionTwist F α r₁ hx₁ hy₁)
     (transitionReindex_transitionTwist F α f₁ r₂ hx₂ hy₂ e₁ e₂)
-  have h₂ := congrArg (comp₃ (pullbackTransport F e₁) (transitionReindex C S hS F α (f₁ ≫ r₂))
+  have h₂ := congrArg (CategoryTheory.comp₃ (pullbackTransport F e₁) (transitionReindex C S hS F α (f₁ ≫ r₂))
     (pullbackTransport F e₂) ≫ ·) (transitionTwist_eq_comp₃ F α r₁ hx₁ hy₁)
   have h₃ := comp₃_comp_comp₃_shape (pullbackTransport F e₁)
     (transitionReindex C S hS F α (f₁ ≫ r₂)) (pullbackTransport F e₂)
     (pullbackTransport F hy₁.symm) (transitionReindex C S hS F α r₁)
     (pullbackTransport F hx₁) (pullbackTransport_comp F e₂ hy₁.symm hm')
   have hc : transitionReindex C S hS F α r =
-      comp₃ (pullbackTransport F ht')
-        (comp₃ (transitionReindex C S hS F α (f₁ ≫ r₂)) (pullbackTransport F hm')
+      CategoryTheory.comp₃ (pullbackTransport F ht')
+        (CategoryTheory.comp₃ (transitionReindex C S hS F α (f₁ ≫ r₂)) (pullbackTransport F hm')
           (transitionReindex C S hS F α r₁)) (pullbackTransport F hs'.symm) :=
     hcoc ht' hm' hs'
-  have h₄ := congrArg (fun z => comp₃ (pullbackTransport F hy.symm) z (pullbackTransport F hx)) hc
+  have h₄ := congrArg (fun z => CategoryTheory.comp₃ (pullbackTransport F hy.symm) z (pullbackTransport F hx)) hc
   have h₅ := comp₃_nested_shape (pullbackTransport F hy.symm) (pullbackTransport F ht')
     (transitionReindex C S hS F α (f₁ ≫ r₂)) (pullbackTransport F hm')
     (transitionReindex C S hS F α r₁) (pullbackTransport F hs'.symm) (pullbackTransport F hx)
@@ -178,7 +180,7 @@ theorem pullbackTransport_comp_transitionTwist {W : AlgebraicSpaces C S hS} {x y
     (r : W ⟶ V) (hx : r ≫ b = x) (hy : r ≫ a = y) (e : y' = y) (hy' : r ≫ a = y') :
     pullbackTransport F e ≫ transitionTwist F α r hx hy = transitionTwist F α r hx hy' := by
   have h := pullbackTransport_comp F e hy.symm hy'.symm
-  rw [transitionTwist_eq_comp₃, transitionTwist_eq_comp₃, comp₃, comp₃, ← h, Category.assoc]
+  rw [transitionTwist_eq_comp₃, transitionTwist_eq_comp₃, CategoryTheory.comp₃, CategoryTheory.comp₃, ← h, Category.assoc]
 
 end Generic
 
@@ -194,7 +196,7 @@ def pointTransition {X X' : AlgebraicSpaces C S hS} (f : X' ⟶ X) (a : X ⟶ G.
     (ht : r ≫ G.target = f ≫ a) :
     (modulePullback C S hS f).obj ((modulePullback C S hS a).obj M.F.obj) ⟶
       (modulePullback C S hS a').obj M.F.obj :=
-  comp₃ ((modulePullbackCompIso C S hS f a).app M.F.obj).hom
+  CategoryTheory.comp₃ ((modulePullbackCompIso C S hS f a).app M.F.obj).hom
     (transitionTwist M.F.obj M.alpha r hs ht) (𝟙 _)
 
 /-- The cocycle condition of Stacks 0441, as a `TransitionCocycle` at the two projections and
@@ -231,3 +233,4 @@ end Groupoid
 end AlgebraicGeometry.Space
 
 end
+end Stacks

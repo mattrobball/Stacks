@@ -29,10 +29,11 @@ whole scheme.
 * `StacksDraft.Perfect.GeomReducedFibre.degreeZeroCyclesSurjective_of_mem_span`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open scoped ChangeOfRings TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
+open scoped ChangeOfRings _root_.TensorProduct
 
 attribute [local instance] IsArtinianRing.fieldOfSubtypeIsMaximal
 
@@ -43,7 +44,7 @@ namespace StacksDraft.Perfect.GeomReducedFibre
 /-- **A finite reduced algebra over an algebraically closed field is spanned by its
 idempotents.** It is a finite product of finite field extensions of `k`, each of which is `k`. -/
 theorem mem_span_isIdempotentElem {k A : Type u} [Field k] [IsAlgClosed k] [CommRing A]
-    [Algebra k A] [Module.Finite k A] [IsReduced A] (z : A) :
+    [Algebra k A] [Module.Finite k A] [_root_.IsReduced A] (z : A) :
     z ∈ Submodule.span k {e : A | IsIdempotentElem e} := by
   classical
   have : IsArtinianRing A := isArtinian_of_tower k inferInstance
@@ -84,11 +85,11 @@ open Stacks.AlgebraicGeometry.ProperFlatGlobalSections in
 /-- The pullback of a global function, as a section of the pulled back structure sheaf, is the
 pulled back function. -/
 theorem pullbackUnitIso_hom_app_pullbackSectionHom {X Y : Scheme.{u}} (g : Y ⟶ X)
-    (a : Γ(Scheme.unitModule X, ⊤)) (h : (⊤ : Y.Opens) ≤ g ⁻¹ᵁ ⊤) :
-    (Scheme.Modules.pullbackUnitIso g).hom.app ⊤
-        (AlgebraicGeometry.pullbackSectionHom g (Scheme.unitModule X) ⊤ ⊤ h a) =
+    (a : Γ(AlgebraicGeometry.Scheme.unitModule X, ⊤)) (h : (⊤ : Y.Opens) ≤ g ⁻¹ᵁ ⊤) :
+    (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).hom.app ⊤
+        (AlgebraicGeometry.pullbackSectionHom g (AlgebraicGeometry.Scheme.unitModule X) ⊤ ⊤ h a) =
       g.appTop a := by
-  refine Eq.trans ?_ (SectionsEqualizer.pullbackUnitIso_unit g a)
+  refine Eq.trans ?_ (AlgebraicGeometry.SectionsEqualizer.pullbackUnitIso_unit g a)
   congr 1
 
 /-- On a local scheme the only open neighbourhood of the closed point is the whole scheme. -/
@@ -130,7 +131,7 @@ idempotent extends to a global function by [Stacks, Tag 0G7X]. -/
 theorem mem_span_range_appTop_closedFibre {B : Type u} [CommRing B] [IsLocalRing B]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of B)) [IsProper f]
     [IsAlgClosed (IsLocalRing.closedPoint B).asIdeal.ResidueField]
-    [IsReduced (f.fiber (IsLocalRing.closedPoint B))]
+    [AlgebraicGeometry.IsReduced (f.fiber (IsLocalRing.closedPoint B))]
     (z : Γ(f.fiber (IsLocalRing.closedPoint B), ⊤)) :
     letI := (Stacks.Cech.globalRingHom (fiberToSpec f (IsLocalRing.closedPoint B))).hom.toAlgebra
     z ∈ Submodule.span (IsLocalRing.closedPoint B).asIdeal.ResidueField
@@ -179,26 +180,26 @@ degree-zero cochain of the base change `Č(U, 𝒪_X) ⊗_B T` of the Čech mode
 in the Čech model of `X'` for the inverse-image cover, read back through the base-change
 isomorphism of [Stacks, Tag 07VK] (2). -/
 def fibreCochain (z : Γ(X', ⊤)) :
-    (extendScalarsCx ψ (baseAlternatingCechComplex f U hU (Scheme.unitModule X))).X 0 :=
-  (baseAlternatingCechComplexBaseChangeIso ψ hsq (Scheme.unitModule X) U hU hUaff).inv.f 0
+    (extendScalarsCx ψ (baseAlternatingCechComplex f U hU (AlgebraicGeometry.Scheme.unitModule X))).X 0 :=
+  (baseAlternatingCechComplexBaseChangeIso ψ hsq (AlgebraicGeometry.Scheme.unitModule X) U hU hUaff).inv.f 0
     (sectionsToModel f' (fun i => g ⁻¹ᵁ U i) (top_eq_iSup_preimage g U hU)
-      ((Scheme.Modules.pullback g).obj (Scheme.unitModule X))
-      ((Scheme.Modules.pullbackUnitIso g).inv.app ⊤ z))
+      ((Scheme.Modules.pullback g).obj (AlgebraicGeometry.Scheme.unitModule X))
+      ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).inv.app ⊤ z))
 
 /-- The cochain of the zero function is zero. -/
 theorem fibreCochain_zero : fibreCochain ψ hsq U hU hUaff 0 = 0 := by
-  have h1 : (Scheme.Modules.pullbackUnitIso g).inv.app ⊤ (0 : Γ(X', ⊤)) = 0 :=
-    map_zero ((Scheme.Modules.pullbackUnitIso g).inv.app ⊤).hom
+  have h1 : (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).inv.app ⊤ (0 : Γ(X', ⊤)) = 0 :=
+    map_zero ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).inv.app ⊤).hom
   simp only [fibreCochain, h1, map_zero]
 
 /-- The cochain of a sum of functions is the sum of their cochains. -/
 theorem fibreCochain_add (z₁ z₂ : Γ(X', ⊤)) :
     fibreCochain ψ hsq U hU hUaff (z₁ + z₂) =
       fibreCochain ψ hsq U hU hUaff z₁ + fibreCochain ψ hsq U hU hUaff z₂ := by
-  have h1 : (Scheme.Modules.pullbackUnitIso g).inv.app ⊤ (z₁ + z₂ : Γ(X', ⊤)) =
-      (Scheme.Modules.pullbackUnitIso g).inv.app ⊤ z₁ +
-        (Scheme.Modules.pullbackUnitIso g).inv.app ⊤ z₂ :=
-    map_add ((Scheme.Modules.pullbackUnitIso g).inv.app ⊤).hom z₁ z₂
+  have h1 : (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).inv.app ⊤ (z₁ + z₂ : Γ(X', ⊤)) =
+      (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).inv.app ⊤ z₁ +
+        (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).inv.app ⊤ z₂ :=
+    map_add ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).inv.app ⊤).hom z₁ z₂
   simp only [fibreCochain, h1, map_add]
 
 /-- The cochain is `T`-linear in the function. -/
@@ -207,90 +208,90 @@ theorem fibreCochain_smul (t : T) (z : Γ(X', ⊤)) :
     fibreCochain ψ hsq U hU hUaff (t • z) = t • fibreCochain ψ hsq U hU hUaff z := by
   let := (Stacks.Cech.globalRingHom f').hom.toAlgebra
   let := Stacks.Cech.sectionsModule f'
-    ((Scheme.Modules.pullback g).obj (Scheme.unitModule X)) ⊤
-  have h1 : (Scheme.Modules.pullbackUnitIso g).inv.app ⊤ (t • z) =
-      t • (Scheme.Modules.pullbackUnitIso g).inv.app ⊤ z := by
-    change (Scheme.Modules.pullbackUnitIso g).inv.app ⊤
+    ((Scheme.Modules.pullback g).obj (AlgebraicGeometry.Scheme.unitModule X)) ⊤
+  have h1 : (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).inv.app ⊤ (t • z) =
+      t • (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).inv.app ⊤ z := by
+    change (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).inv.app ⊤
         ((Stacks.Cech.globalRingHom f').hom t * z) =
-      (Stacks.Cech.baseRingHom f' ⊤).hom t • (Scheme.Modules.pullbackUnitIso g).inv.app ⊤ z
+      (Stacks.Cech.baseRingHom f' ⊤).hom t • (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).inv.app ⊤ z
     rw [baseRingHom_top_apply]
-    exact Scheme.Modules.Hom.app_smul (Scheme.Modules.pullbackUnitIso g).inv _ z
+    exact Scheme.Modules.Hom.app_smul (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).inv _ z
   simp only [fibreCochain, h1, map_smul]
 
 /-- On the pullback of a function on `X`, the cochain is `1 ⊗` the cochain of that function. -/
 theorem fibreCochain_appTop (a : Γ(X, ⊤)) :
     fibreCochain ψ hsq U hU hUaff (g.appTop a) =
-      (1 : T) ⊗ₜ[B, ψ] (letI := Stacks.Cech.sectionsModule f (Scheme.unitModule X) ⊤
-        sectionsToModel f U hU (Scheme.unitModule X) (a : Γ(Scheme.unitModule X, ⊤))) := by
-  let := Stacks.Cech.sectionsModule f (Scheme.unitModule X) ⊤
-  let a' : Γ(Scheme.unitModule X, ⊤) := a
-  have hpb : (Scheme.Modules.pullbackUnitIso g).inv.app ⊤ (g.appTop a) =
-      AlgebraicGeometry.pullbackSectionHom g (Scheme.unitModule X) ⊤ ⊤ (by simp) a' := by
+      (1 : T) ⊗ₜ[B, ψ] (letI := Stacks.Cech.sectionsModule f (AlgebraicGeometry.Scheme.unitModule X) ⊤
+        sectionsToModel f U hU (AlgebraicGeometry.Scheme.unitModule X) (a : Γ(AlgebraicGeometry.Scheme.unitModule X, ⊤))) := by
+  let := Stacks.Cech.sectionsModule f (AlgebraicGeometry.Scheme.unitModule X) ⊤
+  let a' : Γ(AlgebraicGeometry.Scheme.unitModule X, ⊤) := a
+  have hpb : (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).inv.app ⊤ (g.appTop a) =
+      AlgebraicGeometry.pullbackSectionHom g (AlgebraicGeometry.Scheme.unitModule X) ⊤ ⊤ (by simp) a' := by
     rw [← pullbackUnitIso_hom_app_pullbackSectionHom g a' (by simp)]
-    exact SectionsEqualizer.moduleIso_hom_inv_app (Scheme.Modules.pullbackUnitIso g).symm _
-  change (baseAlternatingCechComplexBaseChangeIso ψ hsq (Scheme.unitModule X) U hU hUaff).inv.f 0
-    (sectionsToModel f' _ _ _ ((Scheme.Modules.pullbackUnitIso g).inv.app ⊤ (g.appTop a))) = _
-  rw [hpb, ← baseChangeIso_sectionsToModel ψ hsq (Scheme.unitModule X) U hU hUaff a']
+    exact AlgebraicGeometry.SectionsEqualizer.moduleIso_hom_inv_app (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).symm _
+  change (baseAlternatingCechComplexBaseChangeIso ψ hsq (AlgebraicGeometry.Scheme.unitModule X) U hU hUaff).inv.f 0
+    (sectionsToModel f' _ _ _ ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).inv.app ⊤ (g.appTop a))) = _
+  rw [hpb, ← baseChangeIso_sectionsToModel ψ hsq (AlgebraicGeometry.Scheme.unitModule X) U hU hUaff a']
   exact iso_inv_f_hom_f_apply _ 0 _
 
 /-- Distinct functions on `X'` have distinct cochains. -/
 theorem fibreCochain_injective : Function.Injective (fibreCochain ψ hsq U hU hUaff) := by
   intro z₁ z₂ h
-  have h1 := congrArg ((baseAlternatingCechComplexBaseChangeIso ψ hsq (Scheme.unitModule X) U hU
+  have h1 := congrArg ((baseAlternatingCechComplexBaseChangeIso ψ hsq (AlgebraicGeometry.Scheme.unitModule X) U hU
     hUaff).hom.f 0) h
   simp only [fibreCochain] at h1
-  erw [iso_inv_f_hom_f_apply (baseAlternatingCechComplexBaseChangeIso ψ hsq (Scheme.unitModule X) U
+  erw [iso_inv_f_hom_f_apply (baseAlternatingCechComplexBaseChangeIso ψ hsq (AlgebraicGeometry.Scheme.unitModule X) U
     hU hUaff).symm, iso_inv_f_hom_f_apply (baseAlternatingCechComplexBaseChangeIso ψ hsq
-    (Scheme.unitModule X) U hU hUaff).symm] at h1
+    (AlgebraicGeometry.Scheme.unitModule X) U hU hUaff).symm] at h1
   have h2 := sectionsToModel_injective _ _ _ _ h1
-  have h3 := congrArg ((Scheme.Modules.pullbackUnitIso g).hom.app ⊤) h2
-  exact (SectionsEqualizer.moduleIso_hom_inv_app (Scheme.Modules.pullbackUnitIso g) z₁).symm.trans
-    (h3.trans (SectionsEqualizer.moduleIso_hom_inv_app (Scheme.Modules.pullbackUnitIso g) z₂))
+  have h3 := congrArg ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).hom.app ⊤) h2
+  exact (AlgebraicGeometry.SectionsEqualizer.moduleIso_hom_inv_app (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g) z₁).symm.trans
+    (h3.trans (AlgebraicGeometry.SectionsEqualizer.moduleIso_hom_inv_app (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g) z₂))
 
 /-- The cochain of a function is a cocycle. -/
 theorem d_fibreCochain (z : Γ(X', ⊤)) :
-    (extendScalarsCx ψ (baseAlternatingCechComplex f U hU (Scheme.unitModule X))).d 0 1
+    (extendScalarsCx ψ (baseAlternatingCechComplex f U hU (AlgebraicGeometry.Scheme.unitModule X))).d 0 1
       (fibreCochain ψ hsq U hU hUaff z) = 0 := by
-  let := Stacks.Cech.sectionsModule f' ((Scheme.Modules.pullback g).obj (Scheme.unitModule X)) ⊤
-  let θ := baseAlternatingCechComplexBaseChangeIso ψ hsq (Scheme.unitModule X) U hU hUaff
+  let := Stacks.Cech.sectionsModule f' ((Scheme.Modules.pullback g).obj (AlgebraicGeometry.Scheme.unitModule X)) ⊤
+  let θ := baseAlternatingCechComplexBaseChangeIso ψ hsq (AlgebraicGeometry.Scheme.unitModule X) U hU hUaff
   have hc := congrArg (fun m => m (sectionsToModel f' (fun i => g ⁻¹ᵁ U i)
-    (top_eq_iSup_preimage g U hU) ((Scheme.Modules.pullback g).obj (Scheme.unitModule X))
-    ((Scheme.Modules.pullbackUnitIso g).inv.app ⊤ z))) (θ.inv.comm 0 1)
+    (top_eq_iSup_preimage g U hU) ((Scheme.Modules.pullback g).obj (AlgebraicGeometry.Scheme.unitModule X))
+    ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).inv.app ⊤ z))) (θ.inv.comm 0 1)
   simp only [ModuleCat.comp_apply] at hc
   change _ = 0
   refine hc.trans ?_
   have hd := (range_sectionsToModel f' (fun i => g ⁻¹ᵁ U i) (top_eq_iSup_preimage g U hU)
-    ((Scheme.Modules.pullback g).obj (Scheme.unitModule X))).le
-    (LinearMap.mem_range_self _ ((Scheme.Modules.pullbackUnitIso g).inv.app ⊤ z))
+    ((Scheme.Modules.pullback g).obj (AlgebraicGeometry.Scheme.unitModule X))).le
+    (LinearMap.mem_range_self _ ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).inv.app ⊤ z))
   rw [LinearMap.mem_ker] at hd
   change θ.inv.f 1 _ = 0
   rw [hd, map_zero]
 
 /-- Every degree-zero cocycle of the base changed Čech model is the cochain of a function. -/
 theorem exists_fibreCochain_eq
-    (x : (extendScalarsCx ψ (baseAlternatingCechComplex f U hU (Scheme.unitModule X))).X 0)
-    (hx : (extendScalarsCx ψ (baseAlternatingCechComplex f U hU (Scheme.unitModule X))).d 0 1 x =
+    (x : (extendScalarsCx ψ (baseAlternatingCechComplex f U hU (AlgebraicGeometry.Scheme.unitModule X))).X 0)
+    (hx : (extendScalarsCx ψ (baseAlternatingCechComplex f U hU (AlgebraicGeometry.Scheme.unitModule X))).d 0 1 x =
       0) :
     ∃ z : Γ(X', ⊤), fibreCochain ψ hsq U hU hUaff z = x := by
-  let := Stacks.Cech.sectionsModule f' ((Scheme.Modules.pullback g).obj (Scheme.unitModule X)) ⊤
-  let θ := baseAlternatingCechComplexBaseChangeIso ψ hsq (Scheme.unitModule X) U hU hUaff
+  let := Stacks.Cech.sectionsModule f' ((Scheme.Modules.pullback g).obj (AlgebraicGeometry.Scheme.unitModule X)) ⊤
+  let θ := baseAlternatingCechComplexBaseChangeIso ψ hsq (AlgebraicGeometry.Scheme.unitModule X) U hU hUaff
   have hθd : (baseAlternatingCechComplex f' (fun i => g ⁻¹ᵁ U i) (top_eq_iSup_preimage g U hU)
-      ((Scheme.Modules.pullback g).obj (Scheme.unitModule X))).d 0 1 (θ.hom.f 0 x) = 0 := by
+      ((Scheme.Modules.pullback g).obj (AlgebraicGeometry.Scheme.unitModule X))).d 0 1 (θ.hom.f 0 x) = 0 := by
     have hc := congrArg (fun m => m x) (θ.hom.comm 0 1)
     simp only [ModuleCat.comp_apply] at hc
     refine hc.trans ?_
     change θ.hom.f 1 ((extendScalarsCx ψ (baseAlternatingCechComplex f U hU
-      (Scheme.unitModule X))).d 0 1 x) = 0
+      (AlgebraicGeometry.Scheme.unitModule X))).d 0 1 x) = 0
     rw [hx, map_zero]
   obtain ⟨s, hs⟩ : θ.hom.f 0 x ∈ LinearMap.range (sectionsToModel f' (fun i => g ⁻¹ᵁ U i)
-      (top_eq_iSup_preimage g U hU) ((Scheme.Modules.pullback g).obj (Scheme.unitModule X))) :=
+      (top_eq_iSup_preimage g U hU) ((Scheme.Modules.pullback g).obj (AlgebraicGeometry.Scheme.unitModule X))) :=
     (range_sectionsToModel _ _ _ _).ge hθd
-  refine ⟨(Scheme.Modules.pullbackUnitIso g).hom.app ⊤ s, ?_⟩
-  change θ.inv.f 0 (sectionsToModel f' _ _ _ ((Scheme.Modules.pullbackUnitIso g).inv.app ⊤
-    ((Scheme.Modules.pullbackUnitIso g).hom.app ⊤ s))) = x
-  have hinv : (Scheme.Modules.pullbackUnitIso g).inv.app ⊤
-      ((Scheme.Modules.pullbackUnitIso g).hom.app ⊤ s) = s :=
-    SectionsEqualizer.moduleIso_hom_inv_app (Scheme.Modules.pullbackUnitIso g).symm s
+  refine ⟨(AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).hom.app ⊤ s, ?_⟩
+  change θ.inv.f 0 (sectionsToModel f' _ _ _ ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).inv.app ⊤
+    ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).hom.app ⊤ s))) = x
+  have hinv : (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).inv.app ⊤
+      ((AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).hom.app ⊤ s) = s :=
+    AlgebraicGeometry.SectionsEqualizer.moduleIso_hom_inv_app (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).symm s
   rw [hinv, hs]
   exact iso_inv_f_hom_f_apply θ 0 x
 
@@ -303,31 +304,31 @@ theorem degreeZeroCyclesSurjective_of_mem_span
     (hspan : ∀ z : Γ(X', ⊤),
       letI := (Stacks.Cech.globalRingHom f').hom.toAlgebra
       z ∈ Submodule.span T (Set.range (fun a : Γ(X, ⊤) => (g.appTop a : Γ(X', ⊤))))) :
-    DegreeZeroCyclesSurjective ψ (baseAlternatingCechComplex f U hU (Scheme.unitModule X)) := by
+    DegreeZeroCyclesSurjective ψ (baseAlternatingCechComplex f U hU (AlgebraicGeometry.Scheme.unitModule X)) := by
   classical
   intro x hx
   let := (Stacks.Cech.globalRingHom f').hom.toAlgebra
-  let := Stacks.Cech.sectionsModule f (Scheme.unitModule X) ⊤
+  let := Stacks.Cech.sectionsModule f (AlgebraicGeometry.Scheme.unitModule X) ⊤
   let W := LinearMap.range
     (ModuleCat.extendScalars.{u, u, u} ψ |>.map
-      ((baseAlternatingCechComplex f U hU (Scheme.unitModule X)).iCycles 0)).hom
+      ((baseAlternatingCechComplex f U hU (AlgebraicGeometry.Scheme.unitModule X)).iCycles 0)).hom
   have hP : ∀ z, fibreCochain ψ hsq U hU hUaff z ∈ W := by
     intro z
     refine Submodule.span_induction ?_ ?_ ?_ ?_ (hspan z)
     · rintro _ ⟨a, rfl⟩
-      have hσ : (baseAlternatingCechComplex f U hU (Scheme.unitModule X)).d 0 1
-          (sectionsToModel f U hU (Scheme.unitModule X) (a : Γ(Scheme.unitModule X, ⊤))) =
+      have hσ : (baseAlternatingCechComplex f U hU (AlgebraicGeometry.Scheme.unitModule X)).d 0 1
+          (sectionsToModel f U hU (AlgebraicGeometry.Scheme.unitModule X) (a : Γ(AlgebraicGeometry.Scheme.unitModule X, ⊤))) =
             0 :=
-        (range_sectionsToModel f U hU (Scheme.unitModule X)).le (LinearMap.mem_range_self _ _)
+        (range_sectionsToModel f U hU (AlgebraicGeometry.Scheme.unitModule X)).le (LinearMap.mem_range_self _ _)
       rw [fibreCochain_appTop]
-      refine ⟨(1 : T) ⊗ₜ[B, ψ] (baseAlternatingCechComplex f U hU (Scheme.unitModule X)).cyclesMk
+      refine ⟨(1 : T) ⊗ₜ[B, ψ] (baseAlternatingCechComplex f U hU (AlgebraicGeometry.Scheme.unitModule X)).cyclesMk
         _ 1 (by simp) hσ, ?_⟩
       change (ModuleCat.extendScalars.{u, u, u} ψ).map
-        ((baseAlternatingCechComplex f U hU (Scheme.unitModule X)).iCycles 0)
+        ((baseAlternatingCechComplex f U hU (AlgebraicGeometry.Scheme.unitModule X)).iCycles 0)
         ((1 : T) ⊗ₜ[B, ψ] _) = _
       rw [ModuleCat.ExtendScalars.map_tmul]
       congr 1
-      exact HomologicalComplex.i_cyclesMk (baseAlternatingCechComplex f U hU (Scheme.unitModule X))
+      exact HomologicalComplex.i_cyclesMk (baseAlternatingCechComplex f U hU (AlgebraicGeometry.Scheme.unitModule X))
         _ _ _ _
     · rw [fibreCochain_zero]
       exact W.zero_mem
@@ -345,3 +346,4 @@ end Span
 end StacksDraft.Perfect.GeomReducedFibre
 
 end
+end Stacks

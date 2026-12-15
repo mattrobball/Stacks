@@ -35,7 +35,7 @@ open scoped Stacks.StandardDerivedModel
 
 universe u
 
-attribute [local implicit_reducible] structureSheafRing StacksDraft.KFlat.modulePushforward
+attribute [local implicit_reducible] Stacks.structureSheafRing Stacks.StacksDraft.KFlat.modulePushforward
   Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace Stacks.Cohomology.UnitClassPullback
@@ -96,194 +96,194 @@ end Stacks.Cohomology.UnitClassPullback
 
 namespace AlgebraicGeometry.DeRhamLerayHirsch
 
-open DeRhamKatzOdaCech (baseSheaf)
+open _root_.Stacks.AlgebraicGeometry.DeRhamKatzOdaCech (baseSheaf)
 
-attribute [local instance] SheafOfModules.abelianModules SheafOfModules.hasSheafifyOpens
-  SheafOfModules.wEqualsLocallyBijectiveOpens
+attribute [local instance] Stacks.AlgebraicGeometry.SheafOfModules.abelianModules Stacks.AlgebraicGeometry.SheafOfModules.hasSheafifyOpens
+  Stacks.AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijectiveOpens
 
 variable {X X' S S' : Scheme.{u}} (ι : X' ⟶ X) (p' : X' ⟶ S') (p : X ⟶ S) (h₀ : S' ⟶ S)
   (w : ι ≫ p = p' ≫ h₀)
 
 /-- A scalar equal to `1` acts trivially. -/
-private theorem smul_eq_self_of_eq_one {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
+private theorem _root_.Stacks.AlgebraicGeometry.DeRhamLerayHirsch.smul_eq_self_of_eq_one {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
     {r : R} (hr : r = 1) (m : M) : r • m = m :=
   (congrArg (· • m) hr).trans (one_smul R m)
 
 /-- The unit complex ring map sends the unit section in degree `0` to `1`. -/
-private theorem unitComplexRingHom_unitSection {Y T : Scheme.{u}} (q : Y ⟶ T) :
-    ((_root_.SheafOfModules.DifferentialGradedModule.unitComplexRingHom
-      (X := SheafOfModules.baseSite (baseSheaf q)) (dga q)).f 0).val.app (op ⊤)
+private theorem _root_.Stacks.AlgebraicGeometry.DeRhamLerayHirsch.unitComplexRingHom_unitSection {Y T : Scheme.{u}} (q : Y ⟶ T) :
+    ((Stacks.SheafOfModules.DifferentialGradedModule.unitComplexRingHom
+      (X := Stacks.AlgebraicGeometry.SheafOfModules.baseSite (baseSheaf q)) (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dga q)).f 0).val.app (op ⊤)
         (Stacks.Cohomology.DerivedGlobalCupProduct.unitSection
-          (SheafOfModules.baseRingedSpace (baseSheaf q)) 0) = (dga q).one.eval (op ⊤) := by
-  have h₁ := _root_.SheafOfModules.DifferentialGradedAlgebra.unitAlgebraHomF_app_zero
-    (dga q) (op ⊤)
+          (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace (baseSheaf q)) 0) = (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dga q).one.eval (op ⊤) := by
+  have h₁ := Stacks.SheafOfModules.DifferentialGradedAlgebra.unitAlgebraHomF_app_zero
+    (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dga q) (op ⊤)
     (Stacks.Cohomology.DerivedGlobalCupProduct.unitSection
-      (SheafOfModules.baseRingedSpace (baseSheaf q)) 0)
+      (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace (baseSheaf q)) 0)
   have h₂ := Stacks.Cohomology.DerivedGlobalCupProduct.singleObjXSelf_hom_unitSection
-    (X := SheafOfModules.baseRingedSpace (baseSheaf q)) 0
-  exact h₁.trans (smul_eq_self_of_eq_one (by exact h₂) _)
+    (X := Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace (baseSheaf q)) 0
+  exact h₁.trans (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.smul_eq_self_of_eq_one (by exact h₂) _)
 
-attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat in
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat in
 /-- **The canonical map of de Rham complexes is unital**: composed with the unit
 `p⁻¹𝒪_S ⟶ Ω^•_{X/S}` it is the structure map `p⁻¹𝒪_S ⟶ h_*(p'⁻¹𝒪_{S'})` followed by the direct
 image of the unit of `Ω^•_{X'/S'}`. -/
-theorem unitComplexRingHom_comp_dgaPushforward :
-    Eq (_root_.SheafOfModules.DifferentialGradedModule.unitComplexRingHom
-        (X := SheafOfModules.baseSite (baseSheaf p)) (dga p) ≫ dgaPushforward ι p' p h₀ w)
-      (Stacks.Cohomology.UnitClassPullback.unitToPushforward (squareMap ι p' p h₀ w) 0 ≫
+theorem _root_.Stacks.AlgebraicGeometry.DeRhamLerayHirsch.unitComplexRingHom_comp_dgaPushforward :
+    Eq (Stacks.SheafOfModules.DifferentialGradedModule.unitComplexRingHom
+        (X := Stacks.AlgebraicGeometry.SheafOfModules.baseSite (baseSheaf p)) (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dga p) ≫ Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dgaPushforward ι p' p h₀ w)
+      (Stacks.Cohomology.UnitClassPullback.unitToPushforward (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.squareMap ι p' p h₀ w) 0 ≫
         (Stacks.Cohomology.NaiveCupProductOnRingedSpaces.pushforwardComplex
-          (squareMap ι p' p h₀ w)).map
-          (_root_.SheafOfModules.DifferentialGradedModule.unitComplexRingHom
-            (X := SheafOfModules.baseSite (baseSheaf p')) (dga p'))) := by
+          (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.squareMap ι p' p h₀ w)).map
+          (Stacks.SheafOfModules.DifferentialGradedModule.unitComplexRingHom
+            (X := Stacks.AlgebraicGeometry.SheafOfModules.baseSite (baseSheaf p')) (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dga p'))) := by
   refine Stacks.Cohomology.DerivedGlobalCupProduct.unitComplex_hom_ext
-    (X := SheafOfModules.baseRingedSpace (baseSheaf p)) _ _ ?_
-  have e₂ : ((Stacks.Cohomology.UnitClassPullback.unitToPushforward (squareMap ι p' p h₀ w) 0).f
+    (X := Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace (baseSheaf p)) _ _ ?_
+  have e₂ : ((Stacks.Cohomology.UnitClassPullback.unitToPushforward (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.squareMap ι p' p h₀ w) 0).f
       0).val.app (op ⊤) (Stacks.Cohomology.DerivedGlobalCupProduct.unitSection
-          (SheafOfModules.baseRingedSpace (baseSheaf p)) 0) =
+          (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace (baseSheaf p)) 0) =
       Stacks.Cohomology.DerivedGlobalCupProduct.unitSection
-          (SheafOfModules.baseRingedSpace (baseSheaf p')) 0 :=
+          (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace (baseSheaf p')) 0 :=
     Stacks.Cohomology.UnitClassPullback.unitToPushforward_unitSection _ 0
-  have hL : HEq (((dgaPushforward ι p' p h₀ w).f 0).val.app (op ⊤) ((dga p).one.eval (op ⊤)))
-      ((Scheme.Hom.relativeDifferentialFormsAlgebra p').one.eval (op (ι ⁻¹ᵁ ⊤))) :=
-    (dgaPushforward_f_app_heq ι p' p h₀ w 0 0 rfl (op ⊤) _ _
-      (SheafOfModules.deRhamDifferentialGradedAlgebra_one _ _ (op ⊤))).trans
-      (heq_of_eq (Scheme.Hom.relativeDifferentialFormsPullback_one ι p p' h₀ w ⊤))
-  have hR : HEq ((dga p').one.eval (op ⊤))
-      ((Scheme.Hom.relativeDifferentialFormsAlgebra p').one.eval (op (ι ⁻¹ᵁ ⊤))) :=
-    SheafOfModules.deRhamDifferentialGradedAlgebra_one _ _ (op ⊤)
-  refine (congrArg (fun z => ((dgaPushforward ι p' p h₀ w).f 0).val.app (op ⊤) z)
-    (unitComplexRingHom_unitSection p)).trans ?_
+  have hL : HEq (((Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dgaPushforward ι p' p h₀ w).f 0).val.app (op ⊤) ((Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dga p).one.eval (op ⊤)))
+      ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra p').one.eval (op (ι ⁻¹ᵁ ⊤))) :=
+    (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dgaPushforward_f_app_heq ι p' p h₀ w 0 0 rfl (op ⊤) _ _
+      (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra_one _ _ (op ⊤))).trans
+      (heq_of_eq (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_one ι p p' h₀ w ⊤))
+  have hR : HEq ((Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dga p').one.eval (op ⊤))
+      ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra p').one.eval (op (ι ⁻¹ᵁ ⊤))) :=
+    Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra_one _ _ (op ⊤)
+  refine (congrArg (fun z => ((Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dgaPushforward ι p' p h₀ w).f 0).val.app (op ⊤) z)
+    (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.unitComplexRingHom_unitSection p)).trans ?_
   refine Eq.trans ?_ (congrArg (fun z =>
-    ((_root_.SheafOfModules.DifferentialGradedModule.unitComplexRingHom
-      (X := SheafOfModules.baseSite (baseSheaf p')) (dga p')).f 0).val.app (op ⊤) z) e₂).symm
-  exact eq_of_heq (hL.trans (hR.symm.trans (heq_of_eq (unitComplexRingHom_unitSection p').symm)))
+    ((Stacks.SheafOfModules.DifferentialGradedModule.unitComplexRingHom
+      (X := Stacks.AlgebraicGeometry.SheafOfModules.baseSite (baseSheaf p')) (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dga p')).f 0).val.app (op ⊤) z) e₂).symm
+  exact eq_of_heq (hL.trans (hR.symm.trans (heq_of_eq (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.unitComplexRingHom_unitSection p').symm)))
 
-attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat in
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat in
 /-- **The canonical map is unital in the derived category**: composed with the unit
 `p⁻¹𝒪_S ⟶ Ω^•_{X/S}`, the canonical map `c : Ω^•_{X/S} ⟶ Rh_*Ω^•_{X'/S'}` is
 `v_h : p⁻¹𝒪_S ⟶ Rh_*(p'⁻¹𝒪_{S'})` followed by `Rh_*` of the unit of `Ω^•_{X'/S'}`. -/
-theorem deRhamUnitHom_comp_dgaPushforward :
-    Eq (SheafOfModules.deRhamUnitHom (Scheme.Hom.deRhamAlgebras p)
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p)) ≫
-        DerivedCategory.Q.map (dgaPushforward ι p' p h₀ w) ≫
+theorem _root_.Stacks.AlgebraicGeometry.DeRhamLerayHirsch.deRhamUnitHom_comp_dgaPushforward :
+    Eq (Stacks.AlgebraicGeometry.SheafOfModules.deRhamUnitHom (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)
+        (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)) ≫
+        DerivedCategory.Q.map (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dgaPushforward ι p' p h₀ w) ≫
           Stacks.Cohomology.CupProductAndDerivedPushforwardOnRingedSpaces.pushforwardComparisonQ
-            (squareMap ι p' p h₀ w) (dga p').complex)
-      (Stacks.Cohomology.UnitClassPullback.unitToDerivedPushforward (squareMap ι p' p h₀ w) 0 ≫
+            (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.squareMap ι p' p h₀ w) (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dga p').complex)
+      (Stacks.Cohomology.UnitClassPullback.unitToDerivedPushforward (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.squareMap ι p' p h₀ w) 0 ≫
         (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
-          (squareMap ι p' p h₀ w)).map
-          (SheafOfModules.deRhamUnitHom (Scheme.Hom.deRhamAlgebras p')
-            (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p')))) := by
-  have h₁ := congrArg DerivedCategory.Q.map (unitComplexRingHom_comp_dgaPushforward ι p' p h₀ w)
+          (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.squareMap ι p' p h₀ w)).map
+          (Stacks.AlgebraicGeometry.SheafOfModules.deRhamUnitHom (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p')
+            (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p')))) := by
+  have h₁ := congrArg DerivedCategory.Q.map (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.unitComplexRingHom_comp_dgaPushforward ι p' p h₀ w)
   open Stacks.Cohomology.CupProductAndDerivedPushforwardOnRingedSpaces in
   have h₂ := pushforwardComparisonQ_naturality
-    (squareMap ι p' p h₀ w) (_root_.SheafOfModules.DifferentialGradedModule.unitComplexRingHom
-      (X := SheafOfModules.baseSite (baseSheaf p')) (dga p'))
+    (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.squareMap ι p' p h₀ w) (Stacks.SheafOfModules.DifferentialGradedModule.unitComplexRingHom
+      (X := Stacks.AlgebraicGeometry.SheafOfModules.baseSite (baseSheaf p')) (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dga p'))
   have h₃ := (DerivedCategory.Q.map_comp _ _).symm.trans (h₁.trans (DerivedCategory.Q.map_comp _ _))
   have h₄ := congrArg (DerivedCategory.Q.map
-    (Stacks.Cohomology.UnitClassPullback.unitToPushforward (squareMap ι p' p h₀ w) 0) ≫ ·) h₂
+    (Stacks.Cohomology.UnitClassPullback.unitToPushforward (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.squareMap ι p' p h₀ w) 0) ≫ ·) h₂
   exact (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _) h₃).trans
     ((Category.assoc _ _ _).trans (h₄.trans (Category.assoc _ _ _).symm)))
 
-attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat in
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat in
 /-- **The formation of `ξ'` commutes with pullback along a commutative square** (the property of
 Remark 0FU7 used in the proof of Proposition 0FMR): for `ξ ∈ H^n_{dR}(X/S)`, the canonical map
 `c : Ω^•_{X/S} ⟶ Rh_*Ω^•_{X'/S'}` satisfies `c ≫ Rh_*((ι^*ξ)') = ξ' ≫ c[n]`. -/
-theorem deRhamComparisonQ_comp_classMorphism (n : ℤ)
-    (ξ : SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras p)
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p)) n) :
+theorem _root_.Stacks.AlgebraicGeometry.DeRhamLerayHirsch.deRhamComparisonQ_comp_classMorphism (n : ℤ)
+    (ξ : Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)
+      (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)) n) :
     deRhamComparisonQ ι p' p h₀ w ≫
       (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
         (inverseImageBaseMap ι p' p h₀ w)).map
-        (classMorphism p' n (deRhamPullbackSquare ι p' p h₀ w n ξ)) =
-    classMorphism p n ξ ≫ (deRhamComparisonQ ι p' p h₀ w)⟦n⟧' ≫
+        (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.classMorphism p' n (deRhamPullbackSquare ι p' p h₀ w n ξ)) =
+    Stacks.AlgebraicGeometry.DeRhamLerayHirsch.classMorphism p n ξ ≫ (deRhamComparisonQ ι p' p h₀ w)⟦n⟧' ≫
       ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
         (inverseImageBaseMap ι p' p h₀ w)).commShiftIso n).inv.app _ := by
-  refine SheafOfModules.comp_derivedPushforward_map_eq_of_linear
-    (S := SheafOfModules.baseRingedSpace (baseSheaf p))
-    (S' := SheafOfModules.baseRingedSpace (baseSheaf p')) (squareMap ι p' p h₀ w)
-    (dgaPushforward ι p' p h₀ w) (dgaPushforward_mul ι p' p h₀ w) n _
-    (SheafOfModules.derivedForgetShiftedHom_derivedAction
-      (S := SheafOfModules.baseRingedSpace (baseSheaf p)) (dga p) n
-      (SheafOfModules.deRhamClassDerivedEquiv (Scheme.Hom.deRhamAlgebras p)
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p)) n ξ)) _
-    (SheafOfModules.derivedForgetShiftedHom_derivedAction
-      (S := SheafOfModules.baseRingedSpace (baseSheaf p')) (dga p') n
-      (SheafOfModules.deRhamClassDerivedEquiv (Scheme.Hom.deRhamAlgebras p')
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p')) n
+  refine Stacks.AlgebraicGeometry.SheafOfModules.comp_derivedPushforward_map_eq_of_linear
+    (S := Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace (baseSheaf p))
+    (S' := Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace (baseSheaf p')) (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.squareMap ι p' p h₀ w)
+    (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dgaPushforward ι p' p h₀ w) (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dgaPushforward_mul ι p' p h₀ w) n _
+    (Stacks.AlgebraicGeometry.SheafOfModules.derivedForgetShiftedHom_derivedAction
+      (S := Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace (baseSheaf p)) (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dga p) n
+      (Stacks.AlgebraicGeometry.SheafOfModules.deRhamClassDerivedEquiv (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)
+        (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)) n ξ)) _
+    (Stacks.AlgebraicGeometry.SheafOfModules.derivedForgetShiftedHom_derivedAction
+      (S := Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace (baseSheaf p')) (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dga p') n
+      (Stacks.AlgebraicGeometry.SheafOfModules.deRhamClassDerivedEquiv (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p')
+        (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p')) n
           (deRhamPullbackSquare ι p' p h₀ w n ξ)))
-    (SheafOfModules.deRhamUnitHom (Scheme.Hom.deRhamAlgebras p)
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p)))
-    (SheafOfModules.isIso_dgaUnitHom_derivedAction (dga p)) ?_
-  have hU := deRhamUnitHom_comp_dgaPushforward ι p' p h₀ w
-  have hu₁ := SheafOfModules.deRhamUnitHom_comp_deRhamClassMorphism (Scheme.Hom.deRhamAlgebras p)
-    (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p)) n ξ
-  have hu₂ := SheafOfModules.deRhamUnitHom_comp_deRhamClassMorphism (Scheme.Hom.deRhamAlgebras p')
-    (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p')) n
+    (Stacks.AlgebraicGeometry.SheafOfModules.deRhamUnitHom (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)
+      (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)))
+    (Stacks.AlgebraicGeometry.SheafOfModules.isIso_dgaUnitHom_derivedAction (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dga p)) ?_
+  have hU := Stacks.AlgebraicGeometry.DeRhamLerayHirsch.deRhamUnitHom_comp_dgaPushforward ι p' p h₀ w
+  have hu₁ := Stacks.AlgebraicGeometry.SheafOfModules.deRhamUnitHom_comp_deRhamClassMorphism (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)
+    (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)) n ξ
+  have hu₂ := Stacks.AlgebraicGeometry.SheafOfModules.deRhamUnitHom_comp_deRhamClassMorphism (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p')
+    (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p')) n
     (deRhamPullbackSquare ι p' p h₀ w n ξ)
   have hL := Stacks.Cohomology.UnitClassPullback.lerayCohomologyIso_evalUnit_classPushforward
-    (squareMap ι p' p h₀ w) 0
-    (SheafOfModules.deRhamDerivedClass (Scheme.Hom.deRhamAlgebras p')
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p')) n
+    (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.squareMap ι p' p h₀ w) 0
+    (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDerivedClass (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p')
+      (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p')) n
       (deRhamPullbackSquare ι p' p h₀ w n ξ))
   have hR := Stacks.Cohomology.UnitClassPullback.shiftHomologyIsoU_lerayMap_evalUnit_comp_shift
-    (squareMap ι p' p h₀ w)
-    (DerivedCategory.Q.map (dgaPushforward ι p' p h₀ w) ≫
+    (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.squareMap ι p' p h₀ w)
+    (DerivedCategory.Q.map (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dgaPushforward ι p' p h₀ w) ≫
       Stacks.Cohomology.CupProductAndDerivedPushforwardOnRingedSpaces.pushforwardComparisonQ
-        (squareMap ι p' p h₀ w) (dga p').complex) n
-    (SheafOfModules.deRhamDerivedClass (Scheme.Hom.deRhamAlgebras p)
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p)) n ξ)
+        (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.squareMap ι p' p h₀ w) (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dga p').complex) n
+    (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDerivedClass (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)
+      (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)) n ξ)
   have hξ := deRhamPullbackSquare_eq_lerayMap ι p' p h₀ w n ξ
   have hev₁ := Equiv.ofBijective_apply_symm_apply
-    (SheafOfModules.structureSheafEval (baseSheaf p) _)
-    (SheafOfModules.structureSheafEval_bijective (baseSheaf p) _)
-    ((SheafOfModules.deRhamShiftHomologyIso (Scheme.Hom.deRhamAlgebras p)
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p)) n 0 n (add_zero n)).inv ξ)
+    (Stacks.AlgebraicGeometry.SheafOfModules.structureSheafEval (baseSheaf p) _)
+    (Stacks.AlgebraicGeometry.SheafOfModules.structureSheafEval_bijective (baseSheaf p) _)
+    ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamShiftHomologyIso (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)
+      (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)) n 0 n (add_zero n)).inv ξ)
   have hev₂ := Equiv.ofBijective_apply_symm_apply
-    (SheafOfModules.structureSheafEval (baseSheaf p') _)
-    (SheafOfModules.structureSheafEval_bijective (baseSheaf p') _)
-    ((SheafOfModules.deRhamShiftHomologyIso (Scheme.Hom.deRhamAlgebras p')
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p')) n 0 n (add_zero n)).inv
+    (Stacks.AlgebraicGeometry.SheafOfModules.structureSheafEval (baseSheaf p') _)
+    (Stacks.AlgebraicGeometry.SheafOfModules.structureSheafEval_bijective (baseSheaf p') _)
+    ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamShiftHomologyIso (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p')
+      (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDifferential (Stacks.AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p')) n 0 n (add_zero n)).inv
       (deRhamPullbackSquare ι p' p h₀ w n ξ))
   have eL := (Category.assoc _ _ _).symm.trans ((congrArg (fun g => g ≫
       (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
-        (squareMap ι p' p h₀ w)).map (classMorphism p' n (deRhamPullbackSquare ι p' p h₀ w n ξ)))
+        (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.squareMap ι p' p h₀ w)).map (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.classMorphism p' n (deRhamPullbackSquare ι p' p h₀ w n ξ)))
       hU).trans ((Category.assoc _ _ _).trans (congrArg
-        (Stacks.Cohomology.UnitClassPullback.unitToDerivedPushforward (squareMap ι p' p h₀ w) 0 ≫ ·)
+        (Stacks.Cohomology.UnitClassPullback.unitToDerivedPushforward (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.squareMap ι p' p h₀ w) 0 ≫ ·)
         ((Functor.map_comp _ _ _).symm.trans (congrArg
           (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
-            (squareMap ι p' p h₀ w)).map hu₂)))))
-  refine (SheafOfModules.structureSheafEval_bijective (baseSheaf p) _).1 ?_
-  refine Stacks.Cohomology.LerayCupPairing.lerayMap_injective (squareMap ι p' p h₀ w) _ 0 ?_
+            (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.squareMap ι p' p h₀ w)).map hu₂)))))
+  refine (Stacks.AlgebraicGeometry.SheafOfModules.structureSheafEval_bijective (baseSheaf p) _).1 ?_
+  refine Stacks.Cohomology.LerayCupPairing.lerayMap_injective (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.squareMap ι p' p h₀ w) _ 0 ?_
   refine (ConcreteCategory.bijective_of_isIso (Stacks.Cohomology.RealizationShift.shiftHomologyIsoU
-    (Stacks.Cohomology.GlobalKunneth.baseSections (SheafOfModules.baseRingedSpace (baseSheaf p')))
-    (DerivedCategory.Q.obj (dga p').complex) n 0 n (add_zero n)).hom).1 ?_
+    (Stacks.Cohomology.GlobalKunneth.baseSections (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace (baseSheaf p')))
+    (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dga p').complex) n 0 n (add_zero n)).hom).1 ?_
   refine (congrArg (fun φ => (Stacks.Cohomology.RealizationShift.shiftHomologyIsoU
-    (Stacks.Cohomology.GlobalKunneth.baseSections (SheafOfModules.baseRingedSpace (baseSheaf p')))
-    (DerivedCategory.Q.obj (dga p').complex) n 0 n (add_zero n)).hom.hom
-      (Stacks.Cohomology.LerayCupPairing.lerayMap (squareMap ι p' p h₀ w) _ 0
-        (SheafOfModules.structureSheafEval (baseSheaf p) _ φ))) eL).trans ?_
+    (Stacks.Cohomology.GlobalKunneth.baseSections (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace (baseSheaf p')))
+    (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dga p').complex) n 0 n (add_zero n)).hom.hom
+      (Stacks.Cohomology.LerayCupPairing.lerayMap (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.squareMap ι p' p h₀ w) _ 0
+        (Stacks.AlgebraicGeometry.SheafOfModules.structureSheafEval (baseSheaf p) _ φ))) eL).trans ?_
   refine (congrArg (Stacks.Cohomology.RealizationShift.shiftHomologyIsoU
-    (Stacks.Cohomology.GlobalKunneth.baseSections (SheafOfModules.baseRingedSpace (baseSheaf p')))
-    (DerivedCategory.Q.obj (dga p').complex) n 0 n (add_zero n)).hom.hom (hL.trans hev₂)).trans ?_
+    (Stacks.Cohomology.GlobalKunneth.baseSections (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace (baseSheaf p')))
+    (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dga p').complex) n 0 n (add_zero n)).hom.hom (hL.trans hev₂)).trans ?_
   refine (Iso.inv_hom_id_apply _ _).trans ?_
   refine hξ.trans ?_
   refine Eq.trans ?_ (congrArg (fun φ => (Stacks.Cohomology.RealizationShift.shiftHomologyIsoU
-    (Stacks.Cohomology.GlobalKunneth.baseSections (SheafOfModules.baseRingedSpace (baseSheaf p')))
-    (DerivedCategory.Q.obj (dga p').complex) n 0 n (add_zero n)).hom.hom
-      (Stacks.Cohomology.LerayCupPairing.lerayMap (squareMap ι p' p h₀ w) _ 0
-        (SheafOfModules.structureSheafEval (baseSheaf p) _ φ)))
+    (Stacks.Cohomology.GlobalKunneth.baseSections (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace (baseSheaf p')))
+    (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dga p').complex) n 0 n (add_zero n)).hom.hom
+      (Stacks.Cohomology.LerayCupPairing.lerayMap (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.squareMap ι p' p h₀ w) _ 0
+        (Stacks.AlgebraicGeometry.SheafOfModules.structureSheafEval (baseSheaf p) _ φ)))
     ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ _) hu₁))).symm
   refine Eq.trans ?_ hR.symm
-  exact congrArg (fun z => Stacks.Cohomology.LerayCupPairing.lerayMap (squareMap ι p' p h₀ w) _ n
+  exact congrArg (fun z => Stacks.Cohomology.LerayCupPairing.lerayMap (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.squareMap ι p' p h₀ w) _ n
     (((DerivedCategory.homologyFunctor _ n).map
       ((Stacks.Cohomology.GlobalKunneth.baseSections
-          (SheafOfModules.baseRingedSpace (baseSheaf p))).map
-        (DerivedCategory.Q.map (dgaPushforward ι p' p h₀ w) ≫
+          (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace (baseSheaf p))).map
+        (DerivedCategory.Q.map (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dgaPushforward ι p' p h₀ w) ≫
           Stacks.Cohomology.CupProductAndDerivedPushforwardOnRingedSpaces.pushforwardComparisonQ
-            (squareMap ι p' p h₀ w) (dga p').complex))).hom z))
+            (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.squareMap ι p' p h₀ w) (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dga p').complex))).hom z))
     ((congrArg (Stacks.Cohomology.RealizationShift.shiftHomologyIsoU
-      (Stacks.Cohomology.GlobalKunneth.baseSections (SheafOfModules.baseRingedSpace (baseSheaf p)))
-      (DerivedCategory.Q.obj (dga p).complex) n 0 n (add_zero n)).hom.hom hev₁).trans
+      (Stacks.Cohomology.GlobalKunneth.baseSections (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace (baseSheaf p)))
+      (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.DeRhamLerayHirsch.dga p).complex) n 0 n (add_zero n)).hom.hom hev₁).trans
       (Iso.inv_hom_id_apply _ _)).symm
 
 end AlgebraicGeometry.DeRhamLerayHirsch

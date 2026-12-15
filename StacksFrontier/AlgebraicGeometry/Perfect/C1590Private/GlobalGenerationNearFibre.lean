@@ -35,13 +35,15 @@ and base change (Stacks 0CTM, 0E6A).
 * [Stacks Project, Tag 0BDL](https://stacks.math.columbia.edu/tag/0BDL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 section FreeSections
 
@@ -50,7 +52,7 @@ private theorem map_ne_zero_of_ker_eq {A K : Type*} [CommRing A] [Semiring K] {�
     {p : Ideal A} (hφ : RingHom.ker φ = p) {g : A} (hg : g ∉ p) : φ g ≠ 0 :=
   fun h => hg (hφ ▸ RingHom.mem_ker.2 h)
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (F : X.Modules)
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (F : X.Modules)
 
 /-- **Near a point of minimal fibre rank over a reduced base, the global sections of every base
 change are free on a fixed basis.** Let `A` be reduced, `f : X ⟶ Spec A` proper and of finite
@@ -59,46 +61,46 @@ presentation and `F` of finite presentation and flat over `A`, and let `p` be a 
 point over the prime. Then there are `g ∉ p` and `r` such
 that for every `A`-algebra `B` in which `g` is invertible and every cartesian square exhibiting
 `X'` as `X ×_A B`, the `B`-module `Γ(X', F_{X'})` is identified with `B^r`, naturally in `B`. -/
-theorem exists_away_free_sections_of_finrank_le [_root_.IsReduced A] [IsProper f]
-    [LocallyOfFinitePresentation f] [F.IsFinitePresentation]
+theorem exists_away_free_sections_of_finrank_le [_root_.IsReduced A] [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] [F.IsFinitePresentation]
     (hflat : IsFlatOver f.toLRSHom.toShHom F) (p : Ideal A) [p.IsPrime] (r₀ : ℕ)
-    (hp : ∃ (K : Type u) (_ : Field K) (φ : A →+* K) (_ : RingHom.ker φ = p) (Xp : Scheme.{u})
-      (fp : Xp ⟶ Spec (.of K)) (gp : Xp ⟶ X)
-      (_ : IsPullback gp fp f (Spec.map (CommRingCat.ofHom φ))),
-        letI := Stacks.Cech.sectionsModule fp ((Scheme.Modules.pullback gp).obj F) ⊤
-        Module.finrank K Γ((Scheme.Modules.pullback gp).obj F, ⊤) ≤ r₀)
+    (hp : ∃ (K : Type u) (_ : Field K) (φ : A →+* K) (_ : RingHom.ker φ = p) (Xp : AlgebraicGeometry.Scheme.{u})
+      (fp : Xp ⟶ AlgebraicGeometry.Spec (.of K)) (gp : Xp ⟶ X)
+      (_ : IsPullback gp fp f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))),
+        letI := Stacks.Cech.sectionsModule fp ((AlgebraicGeometry.Scheme.Modules.pullback gp).obj F) ⊤
+        Module.finrank K Γ((AlgebraicGeometry.Scheme.Modules.pullback gp).obj F, ⊤) ≤ r₀)
     (hq : ∀ (q : Ideal A) [q.IsPrime], ∃ (K : Type u) (_ : Field K) (φ : A →+* K)
-      (_ : RingHom.ker φ = q) (Xq : Scheme.{u}) (fq : Xq ⟶ Spec (.of K)) (gq : Xq ⟶ X)
-      (_ : IsPullback gq fq f (Spec.map (CommRingCat.ofHom φ))),
-        letI := Stacks.Cech.sectionsModule fq ((Scheme.Modules.pullback gq).obj F) ⊤
-        r₀ ≤ Module.finrank K Γ((Scheme.Modules.pullback gq).obj F, ⊤)) :
+      (_ : RingHom.ker φ = q) (Xq : AlgebraicGeometry.Scheme.{u}) (fq : Xq ⟶ AlgebraicGeometry.Spec (.of K)) (gq : Xq ⟶ X)
+      (_ : IsPullback gq fq f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))),
+        letI := Stacks.Cech.sectionsModule fq ((AlgebraicGeometry.Scheme.Modules.pullback gq).obj F) ⊤
+        r₀ ≤ Module.finrank K Γ((AlgebraicGeometry.Scheme.Modules.pullback gq).obj F, ⊤)) :
     ∃ (g : A) (_ : g ∉ p) (r : ℕ)
-      (Φ : ∀ {B : Type u} [CommRing B] (φ : A →+* B) (_ : IsUnit (φ g)) {X' : Scheme.{u}}
-          {f' : X' ⟶ Spec (.of B)} {g' : X' ⟶ X}
-          (_ : IsPullback g' f' f (Spec.map (CommRingCat.ofHom φ))),
-          letI := Stacks.Cech.sectionsModule f' ((Scheme.Modules.pullback g').obj F) ⊤
-          (Fin r → B) ≃ₗ[B] Γ((Scheme.Modules.pullback g').obj F, ⊤)),
+      (Φ : ∀ {B : Type u} [CommRing B] (φ : A →+* B) (_ : IsUnit (φ g)) {X' : AlgebraicGeometry.Scheme.{u}}
+          {f' : X' ⟶ AlgebraicGeometry.Spec (.of B)} {g' : X' ⟶ X}
+          (_ : IsPullback g' f' f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))),
+          letI := Stacks.Cech.sectionsModule f' ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F) ⊤
+          (Fin r → B) ≃ₗ[B] Γ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F, ⊤)),
       ∀ {B B' : Type u} [CommRing B] [CommRing B'] (φ : A →+* B) (ψ : B →+* B')
-        (hg : IsUnit (φ g)) {X' X'' : Scheme.{u}} {f' : X' ⟶ Spec (.of B)}
-        {f'' : X'' ⟶ Spec (.of B')} {g' : X' ⟶ X} {g'' : X'' ⟶ X'}
-        (hsq : IsPullback g' f' f (Spec.map (CommRingCat.ofHom φ)))
-        (hsq' : IsPullback g'' f'' f' (Spec.map (CommRingCat.ofHom ψ))) (v : Fin r → B),
-        ((Scheme.Modules.pullbackComp g'' g').hom.app F).app ⊤
-            (AlgebraicGeometry.pullbackSectionHom g'' ((Scheme.Modules.pullback g').obj F) ⊤ ⊤
+        (hg : IsUnit (φ g)) {X' X'' : AlgebraicGeometry.Scheme.{u}} {f' : X' ⟶ AlgebraicGeometry.Spec (.of B)}
+        {f'' : X'' ⟶ AlgebraicGeometry.Spec (.of B')} {g' : X' ⟶ X} {g'' : X'' ⟶ X'}
+        (hsq : IsPullback g' f' f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)))
+        (hsq' : IsPullback g'' f'' f' (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ))) (v : Fin r → B),
+        ((AlgebraicGeometry.Scheme.Modules.pullbackComp g'' g').hom.app F).app ⊤
+            (AlgebraicGeometry.pullbackSectionHom g'' ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F) ⊤ ⊤
               (by simp) (Φ φ hg hsq v)) =
           Φ (ψ.comp φ) (hg.map ψ)
             (Stacks.Cech.isPullback_comp_specMap φ ψ f f' f'' g' g'' hsq hsq') (ψ ∘ v) := by
   classical
   obtain ⟨g, hg, r, β, D, hDp, Φ, hnat⟩ :=
     exists_away_kernelModel_of_finitePresentation f F hflat p
-  have hrank : ∀ {K : Type u} [Field K] (φ : A →+* K) (_ : φ g ≠ 0) {Xq : Scheme.{u}}
-      {fq : Xq ⟶ Spec (.of K)} {gq : Xq ⟶ X}
-      (hsq : IsPullback gq fq f (Spec.map (CommRingCat.ofHom φ))),
-      let := Stacks.Cech.sectionsModule fq ((Scheme.Modules.pullback gq).obj F) ⊤
-      Module.finrank K Γ((Scheme.Modules.pullback gq).obj F, ⊤) =
+  have hrank : ∀ {K : Type u} [Field K] (φ : A →+* K) (_ : φ g ≠ 0) {Xq : AlgebraicGeometry.Scheme.{u}}
+      {fq : Xq ⟶ AlgebraicGeometry.Spec (.of K)} {gq : Xq ⟶ X}
+      (hsq : IsPullback gq fq f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))),
+      let := Stacks.Cech.sectionsModule fq ((AlgebraicGeometry.Scheme.Modules.pullback gq).obj F) ⊤
+      Module.finrank K Γ((AlgebraicGeometry.Scheme.Modules.pullback gq).obj F, ⊤) =
         Module.finrank K (LinearMap.ker (Matrix.mulVecLin (D.map φ))) :=
     fun {K} _ φ hφ Xq fq gq hsq => by
-      let := Stacks.Cech.sectionsModule fq ((Scheme.Modules.pullback gq).obj F) ⊤
+      let := Stacks.Cech.sectionsModule fq ((AlgebraicGeometry.Scheme.Modules.pullback gq).obj F) ⊤
       exact (Φ φ (isUnit_iff_ne_zero.2 hφ) hsq).finrank_eq.symm
   have hrp : r ≤ r₀ := by
     obtain ⟨K, _, φ, hφ, Xp, fp, gp, hsq, hle⟩ := hp
@@ -148,16 +150,16 @@ end FreeSections
 
 /-- The pullback of a global section along the identification `h ⁻¹ ⊤ = ⊤` is
 `AlgebraicGeometry.pullbackGlobalSections`. -/
-theorem pullbackSectionHom_top_apply {Y Z : Scheme.{u}} (h : Y ⟶ Z) (L : Z.Modules)
+theorem pullbackSectionHom_top_apply {Y Z : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ Z) (L : Z.Modules)
     (hle : (⊤ : Y.Opens) ≤ h ⁻¹ᵁ ⊤) (s : Γ(L, ⊤)) :
     pullbackSectionHom h L ⊤ ⊤ hle s = pullbackGlobalSections h L s := by
-  change ((Scheme.Modules.pullback h).obj L).presheaf.map (homOfLE hle).op _ =
-    ((Scheme.Modules.pullback h).obj L).presheaf.map (eqToHom (by simp)).op _
+  change ((AlgebraicGeometry.Scheme.Modules.pullback h).obj L).presheaf.map (homOfLE hle).op _ =
+    ((AlgebraicGeometry.Scheme.Modules.pullback h).obj L).presheaf.map (eqToHom (by simp)).op _
   congr 2
 
 section InvertibleModule
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- An invertible module is of finite presentation. -/
 theorem isFinitePresentation_of_isInvertibleModule (L : X.Modules)
@@ -166,8 +168,8 @@ theorem isFinitePresentation_of_isInvertibleModule (L : X.Modules)
     ‹_›
 
 /-- An invertible module on a scheme flat over an affine base is flat over the base. -/
-theorem isFlatOver_of_isInvertibleModule {A : Type u} [CommRing A] (f : X ⟶ Spec (.of A))
-    [Flat f] (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L] :
+theorem isFlatOver_of_isInvertibleModule {A : Type u} [CommRing A] (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+    [AlgebraicGeometry.Flat f] (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L] :
     IsFlatOver f.toLRSHom.toShHom L := by
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank (R := X.ringCatSheaf) L 1 :=
     Stacks.SheafRankOne.isFiniteLocallyFreeOfRank_one_of_isInvertible_scheme X L
@@ -181,7 +183,7 @@ end InvertibleModule
 
 section GlobalGeneration
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (F : X.Modules)
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (F : X.Modules)
 
 /-- **Global generation spreads from a fibre of minimal rank, over a reduced base.** Let `A` be
 reduced, `f : X ⟶ Spec A` proper and of finite presentation, `F` invertible, of finite
@@ -189,24 +191,24 @@ presentation and flat over `A`, and `p` a prime such that the fibre `F_p` is glo
 and `dim Γ(X_p, F_p) ≤ r₀ ≤ dim Γ(X_q, F_q)` for every prime `q`, each fibre being read at some
 field point over the prime. Then there is `g ∉ p` such that the fibre of `F` at every field point
 `φ : A → K` with `φ(g) ≠ 0` is globally generated. -/
-theorem exists_away_nonempty_generatingSections [_root_.IsReduced A] [IsProper f] [Flat f]
-    [LocallyOfFinitePresentation f] [Stacks.Ample.IsInvertibleModule X F] (p : Ideal A)
+theorem exists_away_nonempty_generatingSections [_root_.IsReduced A] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] [Stacks.Ample.IsInvertibleModule X F] (p : Ideal A)
     [p.IsPrime] (r₀ : ℕ)
-    (hp : ∃ (K : Type u) (_ : Field K) (φ : A →+* K) (_ : RingHom.ker φ = p) (Xp : Scheme.{u})
-      (fp : Xp ⟶ Spec (.of K)) (gp : Xp ⟶ X)
-      (_ : IsPullback gp fp f (Spec.map (CommRingCat.ofHom φ))),
-        (letI := Stacks.Cech.sectionsModule fp ((Scheme.Modules.pullback gp).obj F) ⊤
-        Module.finrank K Γ((Scheme.Modules.pullback gp).obj F, ⊤) ≤ r₀) ∧
-          Nonempty ((Scheme.Modules.pullback gp).obj F).GeneratingSections)
+    (hp : ∃ (K : Type u) (_ : Field K) (φ : A →+* K) (_ : RingHom.ker φ = p) (Xp : AlgebraicGeometry.Scheme.{u})
+      (fp : Xp ⟶ AlgebraicGeometry.Spec (.of K)) (gp : Xp ⟶ X)
+      (_ : IsPullback gp fp f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))),
+        (letI := Stacks.Cech.sectionsModule fp ((AlgebraicGeometry.Scheme.Modules.pullback gp).obj F) ⊤
+        Module.finrank K Γ((AlgebraicGeometry.Scheme.Modules.pullback gp).obj F, ⊤) ≤ r₀) ∧
+          Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback gp).obj F).GeneratingSections)
     (hq : ∀ (q : Ideal A) [q.IsPrime], ∃ (K : Type u) (_ : Field K) (φ : A →+* K)
-      (_ : RingHom.ker φ = q) (Xq : Scheme.{u}) (fq : Xq ⟶ Spec (.of K)) (gq : Xq ⟶ X)
-      (_ : IsPullback gq fq f (Spec.map (CommRingCat.ofHom φ))),
-        letI := Stacks.Cech.sectionsModule fq ((Scheme.Modules.pullback gq).obj F) ⊤
-        r₀ ≤ Module.finrank K Γ((Scheme.Modules.pullback gq).obj F, ⊤)) :
-    ∃ g : A, g ∉ p ∧ ∀ {K : Type u} [Field K] (φ : A →+* K), φ g ≠ 0 → ∀ {XK : Scheme.{u}}
-      {fK : XK ⟶ Spec (.of K)} {gK : XK ⟶ X},
-      IsPullback gK fK f (Spec.map (CommRingCat.ofHom φ)) →
-        Nonempty ((Scheme.Modules.pullback gK).obj F).GeneratingSections := by
+      (_ : RingHom.ker φ = q) (Xq : AlgebraicGeometry.Scheme.{u}) (fq : Xq ⟶ AlgebraicGeometry.Spec (.of K)) (gq : Xq ⟶ X)
+      (_ : IsPullback gq fq f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))),
+        letI := Stacks.Cech.sectionsModule fq ((AlgebraicGeometry.Scheme.Modules.pullback gq).obj F) ⊤
+        r₀ ≤ Module.finrank K Γ((AlgebraicGeometry.Scheme.Modules.pullback gq).obj F, ⊤)) :
+    ∃ g : A, g ∉ p ∧ ∀ {K : Type u} [Field K] (φ : A →+* K), φ g ≠ 0 → ∀ {XK : AlgebraicGeometry.Scheme.{u}}
+      {fK : XK ⟶ AlgebraicGeometry.Spec (.of K)} {gK : XK ⟶ X},
+      IsPullback gK fK f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) →
+        Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback gK).obj F).GeneratingSections := by
   classical
   have : F.IsFinitePresentation := isFinitePresentation_of_isInvertibleModule F
   obtain ⟨g, hg, r, Φ, hnat⟩ := exists_away_free_sections_of_finrank_le f F
@@ -217,19 +219,19 @@ theorem exists_away_nonempty_generatingSections [_root_.IsReduced A] [IsProper f
   set Ag := Localization.Away g
   set α := algebraMap A Ag
   have hα : IsUnit (α g) := IsLocalization.Away.algebraMap_isUnit g
-  set Xg := pullback f (Spec.map (CommRingCat.ofHom α))
-  set fst := pullback.fst f (Spec.map (CommRingCat.ofHom α))
-  set snd := pullback.snd f (Spec.map (CommRingCat.ofHom α))
-  have hsqg : IsPullback fst snd f (Spec.map (CommRingCat.ofHom α)) :=
+  set Xg := Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom α))
+  set fst := pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom α))
+  set snd := pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom α))
+  have hsqg : IsPullback fst snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom α)) :=
     IsPullback.of_hasPullback _ _
-  set Fg := (Scheme.Modules.pullback fst).obj F
+  set Fg := (AlgebraicGeometry.Scheme.Modules.pullback fst).obj F
   have : Stacks.Ample.IsInvertibleModule Xg Fg :=
     AlgebraicGeometry.SheafOfModules.isInvertible_pullback fst F
   let e : Fin r → Γ(Fg, ⊤) := fun i => Φ α hα hsqg (Pi.single i 1)
-  have hbasis : ∀ {B : Type u} [CommRing B] (ψ : Ag →+* B) {X'' : Scheme.{u}}
-      {f'' : X'' ⟶ Spec (.of B)} {g'' : X'' ⟶ Xg}
-      (hsq' : IsPullback g'' f'' snd (Spec.map (CommRingCat.ofHom ψ))) (i : Fin r) (y : X''),
-      y ∈ Stacks.Ample.nonvanishingLocus ((Scheme.Modules.pullback (g'' ≫ fst)).obj F)
+  have hbasis : ∀ {B : Type u} [CommRing B] (ψ : Ag →+* B) {X'' : AlgebraicGeometry.Scheme.{u}}
+      {f'' : X'' ⟶ AlgebraicGeometry.Spec (.of B)} {g'' : X'' ⟶ Xg}
+      (hsq' : IsPullback g'' f'' snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ))) (i : Fin r) (y : X''),
+      y ∈ Stacks.Ample.nonvanishingLocus ((AlgebraicGeometry.Scheme.Modules.pullback (g'' ≫ fst)).obj F)
           (Φ (ψ.comp α) (hα.map ψ)
             (Stacks.Cech.isPullback_comp_specMap α ψ f snd f'' fst g'' hsqg hsq')
             (Pi.single i 1)) ↔
@@ -243,21 +245,21 @@ theorem exists_away_nonempty_generatingSections [_root_.IsReduced A] [IsProper f
     have h := hnat α ψ hα hsqg hsq' (Pi.single i 1)
     rw [hv] at h
     rw [← h]
-    refine (mem_nonvanishingLocus_iso_iff ((Scheme.Modules.pullbackComp g'' fst).app F) _ y).trans
+    refine (mem_nonvanishingLocus_iso_iff ((AlgebraicGeometry.Scheme.Modules.pullbackComp g'' fst).app F) _ y).trans
       ?_
     rw [pullbackSectionHom_top_apply]
     exact (Set.ext_iff.1
       (Stacks.NonvanishingPullback.preimage_nonvanishingLocus_pullbackGlobalSections g'' Fg (e i))
         y).symm
-  have hspan : ∀ {B : Type u} [CommRing B] (ψ : Ag →+* B) {X'' : Scheme.{u}}
-      {f'' : X'' ⟶ Spec (.of B)} {g'' : X'' ⟶ Xg}
-      (hsq' : IsPullback g'' f'' snd (Spec.map (CommRingCat.ofHom ψ)))
-      (t : Γ((Scheme.Modules.pullback (g'' ≫ fst)).obj F, ⊤)),
+  have hspan : ∀ {B : Type u} [CommRing B] (ψ : Ag →+* B) {X'' : AlgebraicGeometry.Scheme.{u}}
+      {f'' : X'' ⟶ AlgebraicGeometry.Spec (.of B)} {g'' : X'' ⟶ Xg}
+      (hsq' : IsPullback g'' f'' snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ)))
+      (t : Γ((AlgebraicGeometry.Scheme.Modules.pullback (g'' ≫ fst)).obj F, ⊤)),
       ∃ c : Fin r → Γ(X'', ⊤), t = ∑ i, c i • Φ (ψ.comp α) (hα.map ψ)
             (Stacks.Cech.isPullback_comp_specMap α ψ f snd f'' fst g'' hsqg hsq')
             (Pi.single i 1) := by
     intro B _ ψ X'' f'' g'' hsq' t
-    let := Stacks.Cech.sectionsModule f'' ((Scheme.Modules.pullback (g'' ≫ fst)).obj F) ⊤
+    let := Stacks.Cech.sectionsModule f'' ((AlgebraicGeometry.Scheme.Modules.pullback (g'' ≫ fst)).obj F) ⊤
     set Ψ := Φ (ψ.comp α) (hα.map ψ)
       (Stacks.Cech.isPullback_comp_specMap α ψ f snd f'' fst g'' hsqg hsq')
     refine ⟨fun i => (Stacks.Cech.baseRingHom f'' ⊤).hom (Ψ.symm t i), ?_⟩
@@ -268,28 +270,28 @@ theorem exists_away_nonempty_generatingSections [_root_.IsReduced A] [IsProper f
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [map_smul]
     rfl
-  have hfib : ∀ {K : Type u} [Field K] (φ : A →+* K) (_ : φ g ≠ 0) {XK : Scheme.{u}}
-      {fK : XK ⟶ Spec (.of K)} {gK : XK ⟶ X}
-      (_ : IsPullback gK fK f (Spec.map (CommRingCat.ofHom φ))),
+  have hfib : ∀ {K : Type u} [Field K] (φ : A →+* K) (_ : φ g ≠ 0) {XK : AlgebraicGeometry.Scheme.{u}}
+      {fK : XK ⟶ AlgebraicGeometry.Spec (.of K)} {gK : XK ⟶ X}
+      (_ : IsPullback gK fK f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))),
       ∃ (ψ : Ag →+* K) (g'' : XK ⟶ Xg)
-        (_ : IsPullback g'' fK snd (Spec.map (CommRingCat.ofHom ψ))),
+        (_ : IsPullback g'' fK snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ))),
         g'' ≫ fst = gK ∧ ψ.comp α = φ := by
     intro K _ φ hφg XK fK gK hsq
     have hu : IsUnit (φ g) := isUnit_iff_ne_zero.2 hφg
     set ψ : Ag →+* K := IsLocalization.Away.lift g hu
     have hψ : ψ.comp α = φ := IsLocalization.Away.lift_comp g hu
-    have hspec : Spec.map (CommRingCat.ofHom ψ) ≫ Spec.map (CommRingCat.ofHom α) =
-        Spec.map (CommRingCat.ofHom φ) := by
-      rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, hψ]
-    let g'' : XK ⟶ Xg := pullback.lift gK (fK ≫ Spec.map (CommRingCat.ofHom ψ))
+    have hspec : AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom α) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) := by
+      rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, hψ]
+    let g'' : XK ⟶ Xg := pullback.lift gK (fK ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ))
       (by rw [Category.assoc, hspec, hsq.w])
     have h1 : g'' ≫ fst = gK := pullback.lift_fst _ _ _
-    have h2 : g'' ≫ snd = fK ≫ Spec.map (CommRingCat.ofHom ψ) := pullback.lift_snd _ _ _
+    have h2 : g'' ≫ snd = fK ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) := pullback.lift_snd _ _ _
     refine ⟨ψ, g'', IsPullback.of_right ?_ h2 hsqg, h1, hψ⟩
     rwa [h1, hspec]
   have hpt : ∀ {K : Type u} [Field K] (φ : A →+* K) (ψ : Ag →+* K) (_ : ψ.comp α = φ)
-      (x : Spec (.of K)),
-      PrimeSpectrum.comap α (Spec.map (CommRingCat.ofHom ψ) x) =
+      (x : AlgebraicGeometry.Spec (.of K)),
+      PrimeSpectrum.comap α (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) x) =
         ⟨RingHom.ker φ, RingHom.ker_isPrime φ⟩ := by
     intro K _ φ ψ hψ x
     obtain rfl : x = IsLocalRing.closedPoint K := Subsingleton.elim _ _
@@ -299,7 +301,7 @@ theorem exists_away_nonempty_generatingSections [_root_.IsReduced A] [IsProper f
   set W : Set Xg := ⋃ i, Stacks.Ample.nonvanishingLocus Fg (e i)
   have hW : IsOpen W := isOpen_iUnion fun i =>
     Stacks.NonvanishingOpen.isOpen_nonvanishingLocus Xg Fg (e i)
-  set C : Set (Spec (.of Ag)) := snd '' Wᶜ
+  set C : Set (AlgebraicGeometry.Spec (.of Ag)) := snd '' Wᶜ
   have hC : IsClosed C := snd.isClosedMap _ hW.isClosed_compl
   have hemb := PrimeSpectrum.localization_away_isOpenEmbedding Ag g
   set U : Set (PrimeSpectrum A) := PrimeSpectrum.comap α '' Cᶜ
@@ -308,15 +310,15 @@ theorem exists_away_nonempty_generatingSections [_root_.IsReduced A] [IsProper f
     obtain ⟨K, _, φ, hφ, Xp, fp, gp, hsq, -, hgen⟩ := hp
     have hφg := map_ne_zero_of_ker_eq hφ hg
     obtain ⟨ψ, g'', hsq', hg'', hψ⟩ := hfib φ hφg hsq
-    set x₀ : Spec (.of K) := IsLocalRing.closedPoint K
-    refine ⟨Spec.map (CommRingCat.ofHom ψ) x₀, ?_, (hpt φ ψ hψ x₀).trans (by ext1; exact hφ)⟩
+    set x₀ : AlgebraicGeometry.Spec (.of K) := IsLocalRing.closedPoint K
+    refine ⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) x₀, ?_, (hpt φ ψ hψ x₀).trans (by ext1; exact hφ)⟩
     rintro ⟨x, hxW, hx⟩
-    obtain ⟨z₀, hz₀, hz₀'⟩ := Scheme.Pullback.exists_preimage_pullback x x₀ hx
+    obtain ⟨z₀, hz₀, hz₀'⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback x x₀ hx
     set z := hsq'.isoPullback.inv z₀
     have hz : g'' z = x := by
-      rw [← hz₀, ← Scheme.Hom.comp_apply, hsq'.isoPullback_inv_fst]
+      rw [← hz₀, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hsq'.isoPullback_inv_fst]
     have := AlgebraicGeometry.SheafOfModules.isInvertible_pullback (g'' ≫ fst) F
-    obtain ⟨σ⟩ : Nonempty ((Scheme.Modules.pullback (g'' ≫ fst)).obj F).GeneratingSections :=
+    obtain ⟨σ⟩ : Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback (g'' ≫ fst)).obj F).GeneratingSections :=
       hg''.symm ▸ hgen
     obtain ⟨i₀, hi₀⟩ := exists_mem_nonvanishingLocus_of_generatingSections _ σ z
     obtain ⟨c, hc⟩ := hspan ψ hsq' (Stacks.NonvanishingSpelling.sectionsEquiv _ _ (σ.s i₀))
@@ -345,7 +347,7 @@ theorem exists_away_nonempty_generatingSections [_root_.IsReduced A] [IsProper f
   have hz : g'' z ∈ W := by
     by_contra hz
     have hs : snd (g'' z) = q'' := hemb.injective (by
-      rw [hq'', ← Scheme.Hom.comp_apply, hsq'.w, Scheme.Hom.comp_apply]
+      rw [hq'', ← AlgebraicGeometry.Scheme.Hom.comp_apply, hsq'.w, AlgebraicGeometry.Scheme.Hom.comp_apply]
       exact hpt φ ψ hψ _)
     exact hq''C ⟨g'' z, hz, hs⟩
   obtain ⟨i, hi⟩ := Set.mem_iUnion.1 hz
@@ -356,3 +358,4 @@ end GlobalGeneration
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

@@ -19,11 +19,13 @@ and the image `Ker(y → Coker f) ⟶ y` is a monomorphism.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Limits
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
-variable {C : Type u} [Category.{v} C] [Preadditive C]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Preadditive C]
 
 /-- Let `f : x ⟶ y` be a morphism in a preadditive category. (1) Every kernel of `f` (a kernel
 fork that is a limit) is a monomorphism; (2) every cokernel of `f` (a cokernel cofork that is a
@@ -32,11 +34,12 @@ coimage map `x ⟶ Coim f` is an epimorphism; (4) if a cokernel of `f` and the i
 `Ker(y → Coker f)` exist, the image map `Im f ⟶ y` is a monomorphism. -/
 @[stacks 0E43 "all four parts; kernels and cokernels are arbitrary limit (co)forks"]
 theorem kernel_mono_and_cokernel_epi_and_coimage_epi_and_image_mono {x y : C} (f : x ⟶ y) :
-    (∀ (c : KernelFork f), IsLimit c → Mono c.ι) ∧
-      (∀ (c : CokernelCofork f), IsColimit c → Epi c.π) ∧
-      (∀ [HasKernel f] [HasCokernel (kernel.ι f)], Epi (Abelian.coimage.π f)) ∧
-      (∀ [HasCokernel f] [HasKernel (cokernel.π f)], Mono (Abelian.image.ι f)) :=
-  ⟨fun _ hc => mono_of_isLimit_fork hc, fun _ hc => epi_of_isColimit_cofork hc,
+    (∀ (c : CategoryTheory.Limits.KernelFork f), CategoryTheory.Limits.IsLimit c → CategoryTheory.Mono c.ι) ∧
+      (∀ (c : CategoryTheory.Limits.CokernelCofork f), CategoryTheory.Limits.IsColimit c → CategoryTheory.Epi c.π) ∧
+      (∀ [CategoryTheory.Limits.HasKernel f] [CategoryTheory.Limits.HasCokernel (CategoryTheory.Limits.kernel.ι f)], CategoryTheory.Epi (CategoryTheory.Abelian.coimage.π f)) ∧
+      (∀ [CategoryTheory.Limits.HasCokernel f] [CategoryTheory.Limits.HasKernel (CategoryTheory.Limits.cokernel.π f)], CategoryTheory.Mono (CategoryTheory.Abelian.image.ι f)) :=
+  ⟨fun _ hc => CategoryTheory.Limits.mono_of_isLimit_fork hc, fun _ hc => CategoryTheory.Limits.epi_of_isColimit_cofork hc,
     fun {_ _} => inferInstance, fun {_ _} => inferInstance⟩
 
 end CategoryTheory.Limits
+end Stacks

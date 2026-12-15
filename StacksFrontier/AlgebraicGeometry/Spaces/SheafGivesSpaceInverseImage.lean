@@ -47,13 +47,15 @@ epimorphism `h_V ⟶ M`, after which the core of Stacks 0GF6,
 * [Stacks Project, Tag 0GG0](https://stacks.math.columbia.edu/tag/0GG0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u v w
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) [J.Subcanonical]
 
@@ -78,8 +80,9 @@ theorem epi_of_imageSieve_id_mem {E : Sheaf J (Type v)} {U : C} (ψ : E ⟶ J.yo
 end CategoryTheory.GrothendieckTopology
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace SheafGivesSpace
 
@@ -175,7 +178,7 @@ theorem exists_iso_yoneda_of_inverseImage_iso
       ((comparisonFunctor B S hS Y).op ⋙ M.obj) :=
     (isSheaf_iff_isSheaf_of_type _ _).1
       (Functor.op_comp_isSheaf _ (SmallEtale.topology B S hS Y.obj) JY M)
-  obtain ⟨s, hs, -⟩ := hM'.existsUnique_section_of_disjoint_arrows j hcov hmono hdisj t
+  obtain ⟨s, hs, -⟩ := (CategoryTheory.Presieve.IsSheaf.existsUnique_section_of_disjoint_arrows hM' j hcov hmono hdisj t)
   have hψ : ∀ τ, F.map (JY.yonedaEquiv.symm (t τ)) ≫ i.hom =
       F.map (JY.yoneda.map ((comparisonFunctor B S hS Y).map (j τ))) ≫
         F.map (JY.yonedaEquiv.symm s) ≫ i.hom := by
@@ -184,7 +187,7 @@ theorem exists_iso_yoneda_of_inverseImage_iso
     exact congrArg (fun k ↦ F.map k ≫ i.hom)
       (GrothendieckTopology.yonedaEquiv_symm_naturality_left _ _ _ _).symm
   have hepi : Epi (F.map (JY.yonedaEquiv.symm s) ≫ i.hom) := by
-    refine GrothendieckTopology.epi_of_imageSieve_id_mem _ _ ?_
+    refine CategoryTheory.GrothendieckTopology.epi_of_imageSieve_id_mem _ _ ?_
     rw [SpacesEtale.mem_topology_iff_sievePointwiseCover]
     intro x
     obtain ⟨w₀, rfl⟩ := hpts x
@@ -207,3 +210,4 @@ end SheafGivesSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

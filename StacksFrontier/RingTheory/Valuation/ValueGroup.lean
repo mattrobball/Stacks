@@ -49,6 +49,7 @@ public import Mathlib.Topology.Sheaves.Init
 -- is a valuation ring with value group `Im(v) ⊆ Γ`, maximal ideal `{x | x = 0 ∨ v x > 0}`
 -- and units `{x | v x = 0}`.
 
+namespace Stacks
 variable {Γ : Type*} [AddCommGroup Γ] [LinearOrder Γ] [IsOrderedAddMonoid Γ]
 variable {K : Type*} [Field K]
 
@@ -690,3 +691,5 @@ theorem ideals_correspond_to_valueGroupIdeals :
   ⟨idealEquivValueGroupIdeal A K, subset_iff_gammaPhi_subset A K, fun 𝔞 =>
     ⟨isPrimeIdealGamma_gammaPhi A K 𝔞, fun h =>
       isPrime_gammaPsi A K _ h 𝔞 (gammaPsi_gammaPhi A K 𝔞).symm⟩⟩
+end
+end Stacks

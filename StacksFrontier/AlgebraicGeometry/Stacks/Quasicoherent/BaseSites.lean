@@ -39,13 +39,15 @@ scheme `S`, each of them induces a topology upstairs by
 * [Stacks Project, Tag 06TP](https://stacks.math.columbia.edu/tag/06TP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The five topologies for which a big site of schemes is prescribed. -/
 public inductive SiteKind where
@@ -97,7 +99,7 @@ end BigFppfSite
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The localization at `S` of the topology of the indicated big site. -/
 public abbrev baseOverTopology (τ : SiteKind) :
@@ -116,7 +118,7 @@ public theorem baseOverTopology_le_fppf (τ : SiteKind) :
 of the five indicated topologies: the topology inherited along the structure functor. -/
 public abbrev associatedTopology {𝒳 : Type v} [Category.{w} 𝒳]
     (p : 𝒳 ⥤ BigFppfOver B S hS) (τ : SiteKind) : GrothendieckTopology 𝒳 :=
-  p.inheritedTopology (baseOverTopology B S hS τ)
+  (CategoryTheory.Functor.inheritedTopology p (baseOverTopology B S hS τ))
 
 /-- Each of the five inherited topologies is coarser than the inherited fppf topology. -/
 public theorem associatedTopology_le_fppf {𝒳 : Type v} [Category.{w} 𝒳]
@@ -131,3 +133,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

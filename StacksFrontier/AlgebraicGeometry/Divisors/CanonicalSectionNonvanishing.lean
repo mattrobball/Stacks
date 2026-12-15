@@ -102,7 +102,7 @@ theorem idealInclusion_val_app_kernelIdealSheafIso_inv (W : Opens X.carrier)
       (φ.val.app (op W)).hom z)
     (IsLimit.conePointUniqueUpToIso_inv_comp
       (kernelIsKernel (structureSheafHomOfIdealSheafData D))
-      (_root_.SheafOfModules.kerIsLimit (structureSheafHomOfIdealSheafData D))
+      (SheafOfModules.kerIsLimit (structureSheafHomOfIdealSheafData D))
       WalkingParallelPair.zero)
 
 /-- The comparison `Stacks.Divisors.kernelIdealSheafIso` with the sectionwise ideal sheaf is
@@ -116,7 +116,7 @@ theorem kernelSection_kernelIdealSheafIso_hom (W : Opens X.carrier)
         SheafOfModules.unit (structureSheafRing X.toRingedSpace) => (φ.val.app (op W)).hom b)
     (IsLimit.conePointUniqueUpToIso_hom_comp
       (kernelIsKernel (structureSheafHomOfIdealSheafData D))
-      (_root_.SheafOfModules.kerIsLimit (structureSheafHomOfIdealSheafData D))
+      (SheafOfModules.kerIsLimit (structureSheafHomOfIdealSheafData D))
       WalkingParallelPair.zero)
 
 /-- The ideal inclusion hits the unit section over `W` exactly when `1 ∈ ℐ_D(W)`. -/
@@ -262,7 +262,7 @@ theorem nonvanishingChart_canonicalSections_nonempty {x : X} (hx : IsClosed ({x}
 is an effective Cartier divisor, and let `s₀, …, s_m` be global sections of `𝒪_X(n·x)` whose
 nonvanishing loci cover `X`, one of which is the canonical section `1_{n·x}`. Then `X ∖ {x}` is
 affine. -/
-theorem isAffineOpen_compl_singleton_of_canonicalSections (hf : IsProper f) (hc : IsCurve k f)
+theorem isAffineOpen_compl_singleton_of_canonicalSections (hf : IsProper f) (hc : AlgebraicGeometry.IsCurve k f)
     {x : X} (hx : IsClosed ({x} : Set X)) {n : ℕ} (hn : 0 < n)
     [IsEffectiveCartierDivisor
       (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ n)]

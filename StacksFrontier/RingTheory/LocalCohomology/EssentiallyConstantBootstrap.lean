@@ -66,7 +66,7 @@ Mittag-Leffler, `H^i_T(M)` is annihilated by a power of `I`, and the canonical m
 theorem essentiallyConstant_and_consequences (S : BootstrapSituation.{u, u, w}) (i : ℤ)
     (hi : i ≤ S.s) :
     (∃ (j : ℕᵒᵖ) (σ : (tower.{u, u} S i).obj j ⟶ (cone.{u, u} S i).pt),
-        EssentiallyConstantPro.IsEssentiallyConstantWith (tower.{u, u} S i) (cone.{u, u} S i)
+        CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith (tower.{u, u} S i) (cone.{u, u} S i)
           j σ) ∧
       IsMittagLefflerCategorical (tower.{u, u} S i) ∧
       (∃ n : ℕ, ∀ a ∈ S.I ^ n,

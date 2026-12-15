@@ -88,7 +88,7 @@ transparency for the whole file.
 
 open CategoryTheory
 open CategoryTheory.Limits
-open AlgebraicGeometry.SheafOfModules (ringPresheaf)
+open _root_.Stacks (ringPresheaf)
 
 
 universe v u w z

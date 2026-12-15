@@ -44,9 +44,9 @@ variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contai
 `Stacks.QCoh.projection_isStack`. -/
 @[stacks 04U6 "clause (2): the restricted projection is a stack over the big fppf site over S"]
 theorem isStack_finiteTypeSmallProjection_unconditional :
-    Functor.IsStack (finiteTypeSmallProjection B S hS)
+    CategoryTheory.Functor.IsStack (finiteTypeSmallProjection B S hS)
       (AlgebraicGeometry.BigFppfOver.topology B S hS) :=
-  Functor.IsStack.fiberSkeletal (finiteTypeProjection B S hS) _
+  CategoryTheory.Functor.IsStack.fiberSkeletal (finiteTypeProjection B S hS) _
     (finiteTypeProjection_isStack B S hS)
 
 /-- **Stacks 04U6 as the source words it, unconditionally.** The hypothesis of
@@ -55,9 +55,9 @@ theorem isStack_finiteTypeSmallProjection_unconditional :
 theorem exists_finiteTypeSmall_unconditional :
     ∃ P : ObjectProperty (FiniteType B S hS),
       (∀ T : AlgebraicGeometry.BigFppfOver B S hS,
-          Small.{u} ((Functor.restrict (finiteTypeProjection B S hS) P).Fiber T)) ∧
+          Small.{u} ((CategoryTheory.Functor.restrict (finiteTypeProjection B S hS) P).Fiber T)) ∧
         P.ι.EssSurj ∧
-        Functor.IsStack (Functor.restrict (finiteTypeProjection B S hS) P)
+        CategoryTheory.Functor.IsStack (CategoryTheory.Functor.restrict (finiteTypeProjection B S hS) P)
           (AlgebraicGeometry.BigFppfOver.topology B S hS) :=
   exists_finiteTypeSmall B S hS (projection_isStack B S hS)
 

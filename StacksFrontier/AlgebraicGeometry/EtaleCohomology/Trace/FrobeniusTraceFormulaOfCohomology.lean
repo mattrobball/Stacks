@@ -48,7 +48,7 @@ public theorem isRoot_charpoly_div_of_isRoot_charpoly_smul {V : Type*} [AddCommG
   rw [Module.End.hasEigenvector_iff, Module.End.mem_eigenspace_iff, Matrix.mulVecLin_apply]
   refine ⟨?_, hv.2⟩
   calc (M.map ι) *ᵥ v = (ι c)⁻¹ • (ι c • ((M.map ι) *ᵥ v)) := by
-        rw [smul_smul, inv_mul_cancel₀ ((map_ne_zero ι).mpr hc), one_smul]
+        rw [smul_smul, inv_mul_cancel₀ ((_root_.map_ne_zero ι).mpr hc), one_smul]
     _ = (a / ι c) • v := by rw [← Matrix.smul_mulVec, hv.1, smul_smul, div_eq_inv_mul]
 
 variable {Γ : Type*} [Group Γ] {m : ℕ} (H : Subgroup Γ) [H.Normal]

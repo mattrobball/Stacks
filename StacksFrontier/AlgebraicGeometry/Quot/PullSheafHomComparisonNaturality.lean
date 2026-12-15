@@ -37,11 +37,12 @@ for perfect `P` this gives the isomorphism of inverse systems
 * [Stacks Project, Tag 08JF](https://stacks.math.columbia.edu/tag/08JF)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory
 
@@ -64,7 +65,7 @@ theorem Functor.flipObjIsoOfUncurryIsoConj_naturality {C M : Type*} [Category* C
       (Functor.flipObjIsoOfUncurryIsoConj e τ P').hom.app X ≫
         e.inverse.map ((TM.obj (e.functor.obj X)).map (e.functor.map v)) := by
   have hn := τ.hom.naturality (X := (X, P')) (Y := (X, P)) (Prod.mkHom (𝟙 X) v)
-  simp only [Functor.comp_map, Functor.uncurry_obj_map, Functor.prod_map, Functor.map_id,
+  simp only [Functor.comp_map, Functor.uncurry_obj_map, Functor.prod_map, CategoryTheory.Functor.map_id,
     NatTrans.id_app, Category.id_comp, Functor.comp_obj, Functor.uncurry_obj_obj,
     Functor.prod_obj] at hn
   simp only [flipObjIsoOfUncurryIsoConj, Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app,
@@ -77,6 +78,7 @@ theorem Functor.flipObjIsoOfUncurryIsoConj_naturality {C M : Type*} [Category* C
   exact e.unitIso.hom.naturality_assoc _ _
 
 namespace Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- **Dinaturality of a family of tensor–Hom adjunctions survives transport along an
 equivalence.**  Let `E : C ≌ M`, let `TM(-, b) ⊣ RM(b, -)` be adjunctions on `M` which are
@@ -99,10 +101,10 @@ theorem homEquiv_symm_comp_map_transport {C M : Type*} [Category* C] [Category* 
       (T.obj X).map v ≫
         ((((e.toAdjunction.comp (adjM (e.functor.obj P))).comp e.symm.toAdjunction).ofNatIsoLeft
           (ρ P).symm).homEquiv X Z).symm h := by
-  rw [homEquiv_ofNatIsoLeft_symm_apply, homEquiv_ofNatIsoLeft_symm_apply]
-  simp only [comp_homEquiv, Equiv.symm_trans_apply, Iso.symm_inv, Equivalence.symm_inverse,
+  rw [Adjunction.homEquiv_ofNatIsoLeft_symm_apply, Adjunction.homEquiv_ofNatIsoLeft_symm_apply]
+  simp only [Adjunction.comp_homEquiv, Equiv.symm_trans_apply, Iso.symm_inv, Equivalence.symm_inverse,
     Equivalence.symm_functor]
-  rw [homEquiv_naturality_right_symm, hM, homEquiv_naturality_left_symm]
+  rw [Adjunction.homEquiv_naturality_right_symm, hM, Adjunction.homEquiv_naturality_left_symm]
   rw [← Category.assoc, ← hρ v X, Category.assoc]
   rfl
 
@@ -142,7 +144,7 @@ theorem counit_dinaturality_of {C : Type*} [Category* C] (T : C ⥤ C ⥤ C) (R 
     (T.map ((R.map v.op).app Z)).app P' ≫ (adj P').counit.app Z =
       (T.obj ((R.obj (Opposite.op P)).obj Z)).map v ≫ (adj P).counit.app Z := by
   have h := hd v ((R.obj (Opposite.op P)).obj Z) Z (𝟙 _)
-  rw [Category.id_comp, homEquiv_counit, homEquiv_counit, Functor.map_id, Category.id_comp] at h
+  rw [Category.id_comp, Adjunction.homEquiv_counit, Adjunction.homEquiv_counit, CategoryTheory.Functor.map_id, Category.id_comp] at h
   exact h
 
 /-- **The comparison `L R(P, M) ⟶ R(L P, L M)` is natural in `P`.**  Let `L` be a functor with a
@@ -168,7 +170,7 @@ theorem homComparison_naturality' {CY CX : Type*} [Category* CY] [Category* CX] 
       (adjX (L.obj P)).homEquiv _ _ (tr P M) ≫ (RX.map (L.map v).op).app (L.obj M) := by
   rw [htr, htr]
   apply ((adjX (L.obj P')).homEquiv _ _).symm.injective
-  rw [homEquiv_naturality_left_symm, Equiv.symm_apply_apply]
+  rw [Adjunction.homEquiv_naturality_left_symm, Equiv.symm_apply_apply]
   simp only [Functor.id_obj]
   rw [hX, Equiv.symm_apply_apply]
   have cY := counit_dinaturality_of TY RY adjY hY v M
@@ -176,7 +178,7 @@ theorem homComparison_naturality' {CY CX : Type*} [Category* CY] [Category* CX] 
     (Y := ((RY.obj (Opposite.op P')).obj M, P')) (Prod.mkHom ((RY.map v.op).app M) (𝟙 P'))
   have n2 := μ.inv.naturality (X := ((RY.obj (Opposite.op P)).obj M, P'))
     (Y := ((RY.obj (Opposite.op P)).obj M, P)) (Prod.mkHom (𝟙 _) v)
-  simp only [Functor.comp_map, Functor.uncurry_obj_map, Functor.prod_map, Functor.map_id,
+  simp only [Functor.comp_map, Functor.uncurry_obj_map, Functor.prod_map, CategoryTheory.Functor.map_id,
     NatTrans.id_app, Category.id_comp, Category.comp_id, Functor.comp_obj,
     Functor.uncurry_obj_obj, Functor.prod_obj] at n1 n2
   simp only [Functor.flip_obj_map, Functor.flip_obj_obj]
@@ -258,8 +260,9 @@ attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWea
   AlgebraicGeometry.Space.hasMapBifunctor_sheafTensor_smallEtaleModel
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Model
 
@@ -330,7 +333,7 @@ theorem smallEtaleDerivedTensorSheafHomAdjunction_dinaturality (X : AlgebraicSpa
             (smallEtaleModelRingedSite B S hS X.obj X.property)).map
           ((smallEtaleModelDerivedEquivalence B S hS X).functor.map v).op).app
             ((smallEtaleModelDerivedEquivalence B S hS X).functor.obj Z)) from rfl]
-  exact Adjunction.homEquiv_symm_comp_map_transport' (smallEtaleModelDerivedEquivalence B S hS X)
+  exact CategoryTheory.Adjunction.homEquiv_symm_comp_map_transport' (smallEtaleModelDerivedEquivalence B S hS X)
     (smallEtaleDerivedTensor B S hS X)
     (Stacks.SheafOfModules.derivedTensorProductFunctor
         (smallEtaleModelRingedSite B S hS X.obj X.property))
@@ -339,7 +342,7 @@ theorem smallEtaleDerivedTensorSheafHomAdjunction_dinaturality (X : AlgebraicSpa
       (smallEtaleModelRingedSite B S hS X.obj X.property) b)
     (fun v a z h => smallEtaleModel_derivedTensorSheafHomAdjunction_dinaturality X v a z h)
     (smallEtaleDerivedTensorRightIso B S hS X)
-    (fun v X' => Functor.flipObjIsoOfUncurryIsoConj_naturality
+    (fun v X' => CategoryTheory.Functor.flipObjIsoOfUncurryIsoConj_naturality
       (smallEtaleModelDerivedEquivalence B S hS X) (smallEtaleModelDerivedTensorIso B S hS X) v X')
     (smallEtaleDerivedTensorSheafHomAdjunction B S hS X) (fun _ => rfl) v A Z h
 
@@ -368,7 +371,7 @@ theorem pullSheafHomComparison_naturality {X Y : AlgebraicSpaces B S hS} (g : X 
         ((smallEtaleDerivedSheafHom B S hS X).map
           (((smallEtaleDerivedPullbackData B S hS).pull g).map v).op).app
           (((smallEtaleDerivedPullbackData B S hS).pull g).obj M) :=
-  Adjunction.homComparison_naturality ((smallEtaleDerivedPullbackData B S hS).pull g)
+  CategoryTheory.Adjunction.homComparison_naturality ((smallEtaleDerivedPullbackData B S hS).pull g)
     (smallEtaleDerivedTensor B S hS Y) (smallEtaleDerivedTensor B S hS X)
     (smallEtaleDerivedSheafHom B S hS Y) (smallEtaleDerivedSheafHom B S hS X)
     (smallEtaleDerivedTensorSheafHomAdjunction B S hS Y)
@@ -387,7 +390,7 @@ through the maps of Stacks 08JF, which are natural in `n`
 (`AlgebraicGeometry.Space.pullSheafHomComparison_naturality`). -/
 theorem pullSheafHomPerfectSystemIso_of_pullSheafHomComparisonIsIso
     (hH : PullSheafHomComparisonIsIso B S hS) : PullSheafHomPerfectSystemIso B S hS :=
-  fun g F hF E => Adjunction.nonempty_homComparison_iso
+  fun g F hF E => CategoryTheory.Adjunction.nonempty_homComparison_iso
     ((smallEtaleDerivedPullbackData B S hS).pull g)
     (smallEtaleDerivedTensor B S hS _) (smallEtaleDerivedTensor B S hS _)
     (smallEtaleDerivedSheafHom B S hS _) (smallEtaleDerivedSheafHom B S hS _)
@@ -401,3 +404,4 @@ theorem pullSheafHomPerfectSystemIso_of_pullSheafHomComparisonIsIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

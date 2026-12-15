@@ -122,7 +122,7 @@ attribute [local instance] SheafOfModules.monoidalCategorySheafTensor
   SheafOfModules.preservesColimit_tensorRight_sheafTensor
   CochainComplex.symmetricCategory
 
-variable (X : RingedSite.{u, u, u}) (U : X.C)
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify (X.J.over U) AddCommGrpCat.{u}]
@@ -222,14 +222,14 @@ theorem map_derivedCurryHomEquiv_of_map_eq
     (K O' E Z : DerivedCategory
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (a : K ⟶ O')
-    (ζ : K ⟶ ((RingedSite.derivedSheafHomBifunctor X).obj (op E)).obj Z)
+    (ζ : K ⟶ ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op E)).obj Z)
     (ψ : (restrictD X U).obj O' ⟶
       ((@AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (X.over U)
       (inferInstance : HasDerivedCategory (Modules (X.O.over U)))).obj
         (op ((restrictD X U).obj E))).obj ((restrictD X U).obj Z))
     (hζ : (restrictD X U).map ζ ≫ derivedSheafHomRestrictionTranspose X U E Z =
       (restrictD X U).map a ≫ ψ) :
-    (restrictD X U).map (RingedSite.derivedCurryHomEquiv X K E Z ζ) =
+    (restrictD X U).map (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv X K E Z ζ) =
       (sliceTensorRestrictionObjIso X U K E).hom ≫
         ((@Stacks.SheafOfModules.derivedTensorProductFunctor (X.over U)
       (inferInstance : HasSheafify (X.J.over U) AddCommGrpCat.{u})
@@ -263,8 +263,8 @@ omit [HasBinaryProducts X.C] [IsIso (Over.forgetAdjStar U).unit] in
 `Stacks.Cohomology.SliceDerivedSheafHom.map_derivedCurryHomEquiv`. -/
 theorem isIso_derivedCurryHomEquiv_restrict_of_isIso
     (O' E : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (v : O' ⟶ ((RingedSite.derivedSheafHomBifunctor X).obj (op E)).obj E)
-    (hv : IsIso (RingedSite.derivedCurryHomEquiv X O' E E v)) :
+    (v : O' ⟶ ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op E)).obj E)
+    (hv : IsIso (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv X O' E E v)) :
     IsIso ((@AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (X.over U)
       (inferInstance : HasSheafify (X.J.over U) AddCommGrpCat.{u})
       (inferInstance : (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u})
@@ -302,7 +302,7 @@ theorem exists_comp_derivedSheafHomRestrictionTranspose_eq
       (inferInstance : HasDerivedCategory (Modules (X.O.over U)))).obj
         (op ((restrictD X U).obj E))).obj ((restrictD X U).obj E')) :
     ∃ ψ : (restrictD X U).obj O' ⟶
-        (restrictD X U).obj (((RingedSite.derivedSheafHomBifunctor X).obj (op E)).obj E'),
+        (restrictD X U).obj (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op E)).obj E'),
       ψ ≫ derivedSheafHomRestrictionTranspose X U E E' = ψ' := by
   have := @Stacks.Cohomology.SliceDerivedSheafHom.isIso_derivedSheafHomRestrictionTranspose X U
     (inferInstance : HasSheafify X.J AddCommGrpCat.{u})
@@ -346,7 +346,7 @@ theorem exists_derivedCurryHomEquiv_comp_mate_eq
       (inferInstance : HasDerivedCategory (Modules (X.O.over U)))).obj
         ((restrictD X U).obj O')).obj ((restrictD X U).obj E) ⟶ (restrictD X U).obj E') :
     ∃ ψ : (restrictD X U).obj O' ⟶
-        (restrictD X U).obj (((RingedSite.derivedSheafHomBifunctor X).obj (op E)).obj E'),
+        (restrictD X U).obj (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op E)).obj E'),
       (@AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (X.over U)
       (inferInstance : HasSheafify (X.J.over U) AddCommGrpCat.{u})
       (inferInstance : (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u})
@@ -384,11 +384,11 @@ theorem exists_roof_of_exists_factorisation {ι : Type*}
     (I : ι → DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (O' E E' : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (a : ∀ i, I i ⟶ O') (ha : ∀ i, IsIso ((restrictD X U).map (a i)))
-    (v : O' ⟶ ((RingedSite.derivedSheafHomBifunctor X).obj (op E)).obj E)
-    (hv : IsIso (RingedSite.derivedCurryHomEquiv X O' E E v))
+    (v : O' ⟶ ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op E)).obj E)
+    (hv : IsIso (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv X O' E E v))
     (hfac : ∀ φ : (restrictD X U).obj O' ⟶
-        (restrictD X U).obj (((RingedSite.derivedSheafHomBifunctor X).obj (op E)).obj E'),
-      ∃ (i : ι) (ξ : I i ⟶ ((RingedSite.derivedSheafHomBifunctor X).obj (op E)).obj E'),
+        (restrictD X U).obj (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op E)).obj E'),
+      ∃ (i : ι) (ξ : I i ⟶ ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op E)).obj E'),
         (restrictD X U).map ξ = (restrictD X U).map (a i) ≫ φ)
     (α : (restrictD X U).obj E ⟶ (restrictD X U).obj E') :
     ∃ (i : ι)
@@ -436,8 +436,8 @@ theorem exists_roof_of_exists_factorisation {ι : Type*}
     (by rw [(restrictD X U).map_comp, Category.assoc])
   have hγ := map_derivedCurryHomEquiv_of_map_eq X U (I i) O' E E' (a i) ξ
     (ψ ≫ derivedSheafHomRestrictionTranspose X U E E') (by rw [hξ, Category.assoc])
-  refine ⟨i, RingedSite.derivedCurryHomEquiv X (I i) E E (a i ≫ v),
-    RingedSite.derivedCurryHomEquiv X (I i) E E' ξ, ?_, ?_⟩
+  refine ⟨i, AlgebraicGeometry.RingedSite.derivedCurryHomEquiv X (I i) E E (a i ≫ v),
+    AlgebraicGeometry.RingedSite.derivedCurryHomEquiv X (I i) E E' ξ, ?_, ?_⟩
   · rw [hβ]
     infer_instance
   · rw [hγ, hψ, (reassoc_of% hβ) α]

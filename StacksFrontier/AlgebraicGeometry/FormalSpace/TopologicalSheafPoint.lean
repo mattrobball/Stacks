@@ -22,13 +22,15 @@ assumed.
 * [Stacks Project, Tag 0AI4](https://stacks.math.columbia.edu/tag/0AI4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.TopologicalSheaf
+open scoped _root_.CategoryTheory
 
 section
 
-open CategoryTheory Opposite Limits
+open CategoryTheory _root_.CategoryTheory Opposite Limits
 
 universe w
 
@@ -109,3 +111,4 @@ end
 end CategoryTheory.TopologicalSheaf
 
 end
+end Stacks

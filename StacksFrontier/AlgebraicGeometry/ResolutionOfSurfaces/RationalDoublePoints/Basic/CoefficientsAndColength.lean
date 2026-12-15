@@ -35,7 +35,8 @@ cover ideals whose quotient has infinite dimension.
 
 @[expose] public section
 
-open MvPolynomial
+namespace Stacks
+open _root_.MvPolynomial
 
 namespace MvPolynomial
 
@@ -585,3 +586,4 @@ private theorem affine_forms_det_eq_zero {k : Type*} [Field k]
   exact not_lt_of_ge hle hcolength
 
 end MvPolynomial
+end Stacks

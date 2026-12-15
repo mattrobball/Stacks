@@ -116,7 +116,7 @@ makes the continuous functor present a morphism of topoi.  The two
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open Stacks.Cohomology.MixedDerivedTensor StacksPullbackFactorization
+open Stacks.Cohomology.MixedDerivedTensor _root_.Stacks.StacksPullbackFactorization
 
 namespace Stacks.Cohomology.MixedDerivedTensorOnARingedSpace
 
@@ -137,7 +137,7 @@ the structure map is `f^♯`.
 form, whose geometric datum is a morphism of topoi rather than a continuous functor between the
 sites; the derived pullback of Tag 06YY is stated for the latter. -/
 def ringedToposSiteHom (f : X ⟶ Y) :
-    RingedToposSiteHom (ToposBridge.ringedTopos X) (ToposBridge.ringedTopos Y) where
+    AlgebraicGeometry.RingedToposSiteHom (ToposBridge.ringedTopos X) (ToposBridge.ringedTopos Y) where
   u := Opens.map f.hom.base
   isContinuous := RingedSpaceModuleAdjunction.opensMap_isContinuous f
   fSharp := Stacks.ToposBridge.commRingStructureHom f
@@ -145,8 +145,8 @@ def ringedToposSiteHom (f : X ⟶ Y) :
 /-- **`V ↦ f⁻¹V` is a morphism of sites.**  This is the hypothesis under which the ringed-topos
 derived pullback exists, and it holds for every morphism of ringed spaces. -/
 theorem isMorphismOfSites (f : X ⟶ Y) :
-    (ringedToposSiteHom f).u.IsMorphismOfSites (ToposBridge.ringedTopos Y).J
-      (ToposBridge.ringedTopos X).J :=
+    (CategoryTheory.Functor.IsMorphismOfSites (ringedToposSiteHom f).u (ToposBridge.ringedTopos Y).J
+      (ToposBridge.ringedTopos X).J) :=
   StacksZariskiSite.isMorphismOfSites_opensMap f.hom.base
 
 /-! ### The instance plumbing of Stacks 08I6 at the site of opens

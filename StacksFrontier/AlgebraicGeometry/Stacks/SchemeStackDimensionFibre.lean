@@ -75,11 +75,13 @@ Stacks 0DRL mentions its 1-morphism on the nose, and `h` is only 2-isomorphic to
 * [Stacks Project, Tag 0DS4](https://stacks.math.columbia.edu/tag/0DS4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -101,7 +103,7 @@ theorem dimensionSubNat_add_zero (δ ε : WithBot ℕ∞) :
     | coe b =>
       induction a using ENat.recTopCoe <;> induction b using ENat.recTopCoe <;> rfl
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The morphism of representing presheaves of **Stacks 04SW** attached to the 1-morphism of
 algebraic stacks induced by a morphism `g : U ⟶ V` of the site is `yoneda.map g`. This is
@@ -111,8 +113,8 @@ of algebraic stacks and so has it as its underlying 1-morphism. -/
 theorem representingMap_schemeStackMap {U V : BigFppfOver B S hS} (g : U ⟶ V) :
     representingMap B S hS (schemeStack.{u, w} B S hS U).val
         (schemeStack.{u, w} B S hS V).val (yoneda.obj U) (yoneda.obj V)
-        (PresheafOfCategories.sliceElementsEquivalenceOver U)
-        (PresheafOfCategories.sliceElementsEquivalenceOver V)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V)
         (schemeStackMap.{u, w} B S hS g).hom = yoneda.map g :=
   representingMap_schemeFibredCategoryMap B S hS g
 
@@ -154,7 +156,7 @@ comparison, whose morphism of representing presheaves is the identity by
 theorem representingMap_representingStackChart (𝒯 : AlgebraicStacks.{u, w} B S hS)
     (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hZ : IsAlgebraicSpace B S hS Z)
     (eZ : StacksRepresentableCFG.EquivalenceOver 𝒯.val.val.p
-      (presheafOfCategories (Z ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (Z ⋙ typeToCat)).p) :
     representingMap B S hS (fibredCategory B S hS Z) 𝒯.val Z Z
         (StacksRepresentableCFG.EquivalenceOver.refl _) eZ
         (representingStackChart.{u, w} B S hS 𝒯 Z hZ eZ).hom = 𝟙 Z :=
@@ -290,7 +292,7 @@ theorem relativeStackDimensionAt_schemeStack_eq_dimensionSubNat
   have hmap : AlgebraicStacks.IsLocallyOfFiniteType B S hS
       (schemeStackMap.{u, w} B S hS (siteMap B S hS h)) :=
     AlgebraicStacks.isLocallyOfFiniteType_of_twoIso B S hS
-      (Bicategory.InducedBicategory.isoHom (schemeStackMapIso B S hS h)) hh
+      (CategoryTheory.Bicategory.InducedBicategory.isoHom (schemeStackMapIso B S hS h)) hh
   rw [relativeStackDimensionAt_congr_twoIso.{u, w} B S hS (schemeStackMapIso B S hS h) hh hmap
     hA hV (representedChartPointMap B S hS A ((Space.pointsEquivScheme B S hS A).symm a))]
   exact relativeStackDimensionAt_schemeStackMap_eq_dimensionSubNat.{u, w} B S hS
@@ -299,3 +301,4 @@ theorem relativeStackDimensionAt_schemeStack_eq_dimensionSubNat
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -40,21 +40,23 @@ Stacks 06BI is proved unconditionally as
 `AlgebraicGeometry.Space.triangleDifferentials_shortExact_of_formallySmooth`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 section AffineLocal
 
-open CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.RelativeDifferentialStalk Stacks.RelativeDifferentialStalkMap
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
-variable {X' Y' Z' : Scheme.{u}}
+variable {X' Y' Z' : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The stalk maps of an affine-locally formally smooth morphism of schemes are formally
 smooth ring maps.**  A point of the source lies in an affine open `V` inside the preimage of an
@@ -71,11 +73,11 @@ theorem formallySmooth_stalkMap_of_formallySmoothAffineLocally {k : X' ⟶ Y'}
   have hVU' : V ≤ k ⁻¹ᵁ U := hVU
   have happ : (k.appLE U V hVU').hom.FormallySmooth :=
     (Stacks.Smooth.formallySmoothAffineLocally_iff_appLE k).mp hk ⟨U, hU⟩ ⟨V, hV⟩ hVU'
-  let : IsAffine (V : Scheme.{u}) := hV
-  let : IsAffine (U : Scheme.{u}) := hU
+  let : AlgebraicGeometry.IsAffine (V : AlgebraicGeometry.Scheme.{u}) := hV
+  let : AlgebraicGeometry.IsAffine (U : AlgebraicGeometry.Scheme.{u}) := hU
   let : Algebra Γ(Y', U) Γ(X', V) := (k.appLE U V hVU').hom.toAlgebra
   let : Algebra.FormallySmooth Γ(Y', U) Γ(X', V) := happ
-  exact (formallySmooth_stalkMap_iff U hU V hV hVU' hxV).mpr
+  exact (AlgebraicGeometry.formallySmooth_stalkMap_iff U hU V hV hVU' hxV).mpr
     (inferInstance : Algebra.FormallySmooth Γ(Y', U)
       (Localization.AtPrime (hV.primeIdealOf ⟨x, hxV⟩).asIdeal))
 
@@ -133,10 +135,11 @@ end AffineLocal
 end AlgebraicGeometry.Scheme.Hom
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section ShortExact
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X Y Z : AlgebraicSpaces B S hS}
 
 /-- **The étale-chart comparison of Stacks 04CU and 04CS for the first map of the transitivity
@@ -155,14 +158,14 @@ this tree, and does not follow from it; the module docstring says why. -/
 abbrev PullbackDifferentialsMapChartComparison (f : X ⟶ Y) (g : Y ⟶ Z) : Prop :=
   ∀ (U V W : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X.obj) (b : yoneda.obj V ⟶ Y.obj)
       (c : yoneda.obj W ⟶ Z.obj) (ψ : U ⟶ V) (χ : V ⟶ W),
-    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a →
-    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b →
-    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c →
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a →
     yoneda.map ψ ≫ b = a ≫ f.hom → yoneda.map χ ≫ c = b ≫ g.hom →
     Mono (Scheme.Hom.relativeDifferentialsMap ((BigFppfOver.toScheme B S hS).map ψ)
@@ -178,16 +181,16 @@ scheme charts whose chart of the first source is surjective.**  An atlas of `B` 
 theorem exists_etale_chart_diagram (f : X ⟶ Y) (g : Y ⟶ Z) :
     ∃ (U V W : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X.obj) (b : yoneda.obj V ⟶ Y.obj)
       (c : yoneda.obj W ⟶ Z.obj) (ψ : U ⟶ V) (χ : V ⟶ W),
-      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf a ∧
         (MorphismProperty.inverseImage
-            (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+            (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B S hS)).presheaf b ∧
         (MorphismProperty.inverseImage
-            (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+            (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B S hS)).presheaf c ∧
         (MorphismProperty.inverseImage
-            (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+            (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B S hS)).presheaf a ∧
         yoneda.map ψ ≫ b = a ≫ f.hom ∧ yoneda.map χ ≫ c = b ≫ g.hom := by
   obtain ⟨W, c, hcSurj, hcEtale⟩ := Z.property.exists_atlas
@@ -204,10 +207,10 @@ monomorphisms. -/
 theorem mono_of_mono_modulePullback_chart (f : X ⟶ Y) (g : Y ⟶ Z)
     (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X.obj)
     (haEtale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (haSurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (h : Mono ((modulePullback B S hS
       (ObjectProperty.homMk a : schemeSpace U ⟶ X)).map
@@ -277,3 +280,4 @@ end ShortExact
 end AlgebraicGeometry.Space
 
 end
+end Stacks

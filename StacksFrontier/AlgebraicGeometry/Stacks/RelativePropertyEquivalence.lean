@@ -37,18 +37,20 @@ and only if `f'` has `P`.
 * [Stacks Project, Tag 03YK](https://stacks.math.columbia.edu/tag/03YK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v₁ v₂ w₁ w₂
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
-variable {𝒳' 𝒴' : CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
-  {𝒳 𝒴 : CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
+variable {𝒳' 𝒴' : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
+  {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
 
 /-- The 2-commutativity isomorphism of the square obtained from a 2-commutative square of
 categories fibred in groupoids by inverting both horizontal equivalences.
@@ -93,10 +95,10 @@ theorem hasRelativeProperty_iff_of_equivalences
   · exact hasRelativeProperty_of_equivalences B S hS P f' f a b α hf hf'
   · intro h'
     obtain ⟨aInv, haInv, ηa, εa, -, hεa⟩ :=
-      Functor.IsFiberedInGroupoids.isEquivalence_over 𝒳'.val.p 𝒳.val.p
+      CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_over 𝒳'.val.p 𝒳.val.p
         𝒳'.isFiberedInGroupoids 𝒳.isFiberedInGroupoids a.toFunctor a.w inferInstance
     obtain ⟨bInv, hbInv, ηb, εb, hηb, -⟩ :=
-      Functor.IsFiberedInGroupoids.isEquivalence_over 𝒴'.val.p 𝒴.val.p
+      CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_over 𝒴'.val.p 𝒴.val.p
         𝒴'.isFiberedInGroupoids 𝒴.isFiberedInGroupoids b.toFunctor b.w inferInstance
     let aB : 𝒳.val ⥤ᵇ 𝒳'.val := { toFunctor := aInv, w := haInv }
     let bB : 𝒴.val ⥤ᵇ 𝒴'.val := { toFunctor := bInv, w := hbInv }
@@ -111,7 +113,7 @@ theorem hasRelativeProperty_iff_of_equivalences
     have hbB : ∀ (X : 𝒳.val.obj) {Y Z : 𝒴.val.obj} (g : Y ⟶ Z),
         𝒴.val.p.IsHomLift (𝟙 (𝒳.val.p.obj X)) g →
           𝒴'.val.p.IsHomLift (𝟙 (𝒳.val.p.obj X)) (bInv.map g) :=
-      fun X _ _ g _ => Functor.isHomLift_map_of_comp_eq hbInv (𝟙 (𝒳.val.p.obj X)) g
+      fun X _ _ g _ => CategoryTheory.Functor.isHomLift_map_of_comp_eq hbInv (𝟙 (𝒳.val.p.obj X)) g
     have hα' : ∀ X : 𝒳.val.obj,
         𝒴'.val.p.IsHomLift (𝟙 (𝒳.val.p.obj X)) (α'.hom.app X) := by
       intro X
@@ -129,7 +131,7 @@ theorem hasRelativeProperty_iff_of_equivalences
           ((f.hom.toFunctor ⋙ bInv).map (εa.hom.app X)) := by
         have := hεa X
         exact hbB X (f.hom.toFunctor.map (εa.hom.app X))
-          (Functor.isHomLift_map_of_comp_eq f.hom.w (𝟙 (𝒳.val.p.obj X)) (εa.hom.app X))
+          (CategoryTheory.Functor.isHomLift_map_of_comp_eq f.hom.w (𝟙 (𝒳.val.p.obj X)) (εa.hom.app X))
       change 𝒴'.val.p.IsHomLift (𝟙 (𝒳.val.p.obj X))
         (ηb.inv.app (f'.hom.obj (aInv.obj X)) ≫ bInv.map (α₀.inv.app (aInv.obj X)) ≫
           (f.hom.toFunctor ⋙ bInv).map (εa.hom.app X))
@@ -146,3 +148,4 @@ theorem hasRelativeProperty_iff_of_equivalences
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

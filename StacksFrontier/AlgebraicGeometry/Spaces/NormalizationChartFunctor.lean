@@ -53,9 +53,10 @@ are supplied by `AlgebraicGeometry.Space.NormalizationGluing.quasiCompact_hrep_s
 * [Stacks Project, Tag 03GV](https://stacks.math.columbia.edu/tag/03GV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -261,3 +262,4 @@ end
 end AlgebraicGeometry.Space.NormalizationGluing
 
 end
+end Stacks

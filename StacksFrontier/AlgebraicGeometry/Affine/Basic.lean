@@ -178,7 +178,7 @@ private theorem mem_span_restrict_of_forall_basicOpen (F : X.Modules) [F.IsQuasi
       (Submodule.span Γ(X, X.basicOpen (c : Γ(X, Z)))
         (restrictₗ F (X.basicOpen_le (c : Γ(X, Z))) ''
           ((Submodule.span Γ(X, Z) (F.presheaf.map (homOfLE hZV).op '' B) :
-            Submodule Γ(X, Z) Γ(F, Z)) : Set Γ(F, Z)))).restrictScalars Γ(X, Z) := by
+            _root_.Submodule Γ(X, Z) Γ(F, Z)) : Set Γ(F, Z)))).restrictScalars Γ(X, Z) := by
     rw [← Submodule.restrictScalars_localized' Γ(X, X.basicOpen (c : Γ(X, Z))),
       Submodule.localized'_eq_span]
   rw [key, Submodule.restrictScalars_mem,
@@ -203,7 +203,7 @@ theorem span_restrict_eq_top_of_le (F : X.Modules) [F.IsQuasicoherent] {V Z Z' :
   have key := span_image_span F hZ'Z (F.presheaf.map (homOfLE hZV).op '' A)
   rw [h, image_res_res F hZV hZ'Z A] at key
   rw [← key]
-  have hcoe : ((⊤ : Submodule Γ(X, Z) Γ(F, Z)) : Set Γ(F, Z)) = Set.univ := by
+  have hcoe : ((⊤ : _root_.Submodule Γ(X, Z) Γ(F, Z)) : Set Γ(F, Z)) = Set.univ := by
     ext x; simp
   rw [hcoe, Set.image_univ]
   exact span_range_restrict_eq_top F hZ hZ' hZ'Z
@@ -239,7 +239,7 @@ theorem mem_span_restrict_of_cover (F : X.Modules) [F.IsQuasicoherent] {V Z : X.
     have hstep : F.presheaf.map (homOfLE h'').op (F.presheaf.map (homOfLE h').op s) ∈
         Submodule.span Γ(X, Z'') (F.presheaf.map (homOfLE h'').op ''
           ((Submodule.span Γ(X, Z') (F.presheaf.map (homOfLE (h'.trans hZV)).op '' B) :
-            Submodule Γ(X, Z') Γ(F, Z')) : Set Γ(F, Z'))) :=
+            _root_.Submodule Γ(X, Z') Γ(F, Z')) : Set Γ(F, Z'))) :=
       Submodule.subset_span ⟨_, hmem, rfl⟩
     rw [span_image_span F h'' (F.presheaf.map (homOfLE (h'.trans hZV)).op '' B),
       image_res_res F (h'.trans hZV) h'' B] at hstep

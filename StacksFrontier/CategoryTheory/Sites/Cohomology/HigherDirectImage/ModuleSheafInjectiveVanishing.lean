@@ -105,9 +105,9 @@ abelian sheaf of an injective sheaf of `R`-modules has vanishing higher cohomolo
 object of the site. The input is the derived-category acyclicity of [Stacks, Tag 0157] and the
 conversion is [Stacks, Tag 015C]. -/
 theorem isZero_rightDerivedPlus_sections_toSheaf (V : C) (i : ℤ) (hi : 0 < i) :
-    IsZero ((((sheafSections K AddCommGrpCat.{u}).obj (op V)).rightDerivedPlus i).obj
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus ((sheafSections K AddCommGrpCat.{u}).obj (op V)) i)).obj
       ((SheafOfModules.toSheaf R).obj I)) :=
-  ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
+  ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
     ((sheafSections K AddCommGrpCat.{u}).obj (op V))
     ((SheafOfModules.toSheaf R).obj I)).1.1
       (Stacks.Cohomology.ModuleComparison.rightAcyclic_toSheaf_obj_of_injective K V R I
@@ -139,7 +139,7 @@ is the zero presheaf, all of its values being zero. -/
 theorem isZero_rightDerived_cohomologyPresheaf_succ (q : ℕ) :
     IsZero (((pushforwardCohomologyPresheaf (K := K) AddCommGrpCat.{u} u).rightDerived
       (q + 1)).obj ((SheafOfModules.toSheaf R).obj I)) :=
-  Functor.isZero_of_isZero_obj _ fun V ↦
+  CategoryTheory.Functor.isZero_of_isZero_obj _ fun V ↦
     IsZero.of_iso (isZero_rightDerived_cohomologyPresheaf_obj_succ K u R I V.unop q)
       ((pushforwardCohomologyPresheafEvaluationIso AddCommGrpCat.{u} u (q + 1)
         V.unop).app ((SheafOfModules.toSheaf R).obj I)).symm

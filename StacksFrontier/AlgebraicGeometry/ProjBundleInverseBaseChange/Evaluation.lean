@@ -165,23 +165,23 @@ public theorem inverseQuotientBaseChangeIso_evaluation (L' : Mods X')
     [Stacks.SheafOfModules.IsInvertible X'.presheaf (isSheaf_structureRingPresheaf X') L']
     (hL : L' ≅ (pullbackFunctor g).obj L) :
     ((pullbackTensorIso g
-            (tensorPower X.presheaf (isSheaf_structureRingPresheaf X) L (-1)) L).inv ≫
+            (TensorPower.tensorPower X.presheaf (isSheaf_structureRingPresheaf X) L (-1)) L).inv ≫
           (pullbackFunctor g).map
             (negOneMulIso X.presheaf (isSheaf_structureRingPresheaf X) L).hom ≫
           (pullbackUnitMonoidalIso g).hom) ▷
-          tensorPower X'.presheaf (isSheaf_structureRingPresheaf X') L' (-1) ≫
-        (λ_ (tensorPower X'.presheaf (isSheaf_structureRingPresheaf X') L' (-1))).hom ≫
+          TensorPower.tensorPower X'.presheaf (isSheaf_structureRingPresheaf X') L' (-1) ≫
+        (λ_ (TensorPower.tensorPower X'.presheaf (isSheaf_structureRingPresheaf X') L' (-1))).hom ≫
           (inverseQuotientBaseChangeIso g L L' hL).inv =
       (α_ ((pullbackFunctor g).obj
-            (tensorPower X.presheaf (isSheaf_structureRingPresheaf X) L (-1)))
+            (TensorPower.tensorPower X.presheaf (isSheaf_structureRingPresheaf X) L (-1)))
           ((pullbackFunctor g).obj L)
-          (tensorPower X'.presheaf (isSheaf_structureRingPresheaf X') L' (-1))).hom ≫
+          (TensorPower.tensorPower X'.presheaf (isSheaf_structureRingPresheaf X') L' (-1))).hom ≫
         (pullbackFunctor g).obj
-            (tensorPower X.presheaf (isSheaf_structureRingPresheaf X) L (-1)) ◁
-            (hL.inv ▷ tensorPower X'.presheaf (isSheaf_structureRingPresheaf X') L' (-1) ≫
+            (TensorPower.tensorPower X.presheaf (isSheaf_structureRingPresheaf X) L (-1)) ◁
+            (hL.inv ▷ TensorPower.tensorPower X'.presheaf (isSheaf_structureRingPresheaf X') L' (-1) ≫
               (negOneMulIso' X'.presheaf (isSheaf_structureRingPresheaf X') L').hom) ≫
           (ρ_ ((pullbackFunctor g).obj
-            (tensorPower X.presheaf (isSheaf_structureRingPresheaf X) L (-1)))).hom :=
+            (TensorPower.tensorPower X.presheaf (isSheaf_structureRingPresheaf X) L (-1)))).hom :=
   TensorInverse.invIso_inv_evaluation
     (pullbackTensorInverse g L
       (negOneTensorInverse X.presheaf (isSheaf_structureRingPresheaf X) L))

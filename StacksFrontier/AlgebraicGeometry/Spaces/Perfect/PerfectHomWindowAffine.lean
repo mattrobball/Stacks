@@ -66,6 +66,7 @@ scheme statement of Stacks 09M4 that is applied here.
 * [Stacks Project, Tag 03DM](https://stacks.math.columbia.edu/tag/03DM)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.SmallEtale.hasDerivedCategory_smallEtaleRingedSite
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -78,15 +79,16 @@ attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocally
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.HomWindow
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.HomWindow
 
 universe u
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The cohomology sheaves of a perfect object are quasi-coherent.**  A perfect object of
 `D(𝒪_Y)` on an algebraic space `Y` is pseudo-coherent, so its cohomology sheaves are
@@ -146,7 +148,7 @@ theorem representedToSchemeModules_additive :
 
 /-- The slice of the opposite comparison at an étale `U` over the scheme is continuous. -/
 theorem representedOverSiteEquivalence_functor_isContinuous
-    (U : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+    (U : AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property) :
     (Stacks.SheafOfModules.overSiteEquivalence (representedSmallEtaleEquivalence B S hS T).symm
       U).functor.IsContinuous ((representedSchemeSmallEtaleTopology B S hS T).over U)
@@ -160,7 +162,7 @@ theorem representedOverSiteEquivalence_functor_isContinuous
 
 /-- The inverse of the slice of the opposite comparison is continuous. -/
 theorem representedOverSiteEquivalence_inverse_isContinuous
-    (U : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+    (U : AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property) :
     (Stacks.SheafOfModules.overSiteEquivalence (representedSmallEtaleEquivalence B S hS T).symm
       U).inverse.IsContinuous
@@ -176,7 +178,7 @@ attribute [local instance] representedOverSiteEquivalence_functor_isContinuous
 over the restricted structure sheaf of the represented space become modules over the restricted
 structure sheaf of the scheme. -/
 abbrev representedToSchemeOverModules
-    (U : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+    (U : AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property) :
     SheafOfModules.{u} ((representedStructureRingSheaf B S hS T).over
         ((representedSmallEtaleEquivalence B S hS T).symm.functor.obj U)) ≌
@@ -189,7 +191,7 @@ abbrev representedToSchemeOverModules
 
 /-- The slice reindexing is additive. -/
 theorem representedToSchemeOverModules_additive
-    (U : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+    (U : AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property) :
     (representedToSchemeOverModules B S hS T U).functor.Additive :=
   Functor.additive_of_preserves_binary_products _
@@ -206,14 +208,14 @@ theorem representedToSchemeModules_preservesFiniteColimits :
 
 /-- The slice reindexing is left exact, being the functor of an equivalence. -/
 theorem representedToSchemeOverModules_preservesFiniteLimits
-    (U : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+    (U : AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property) :
     PreservesFiniteLimits (representedToSchemeOverModules B S hS T U).functor := by
   infer_instance
 
 /-- The slice reindexing is right exact, being the functor of an equivalence. -/
 theorem representedToSchemeOverModules_preservesFiniteColimits
-    (U : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+    (U : AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property) :
     PreservesFiniteColimits (representedToSchemeOverModules B S hS T U).functor := by
   infer_instance
@@ -227,11 +229,11 @@ theorem isPerfect_representedToSchemeModules
     (hK : (smallEtaleRingedSite B S hS (yoneda.obj T)
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T)).IsPerfect K) :
     haveI := representedToSchemeModules_additive B S hS T
-    (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+    (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property).IsPerfect
       ((representedToSchemeModules B S hS T).functor.mapDerivedCategory.obj K) :=
   RingedSite.isPerfect_mapDerivedCategory_of_isCocontinuous
-    (X := _root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+    (X := AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property)
     (Y := smallEtaleRingedSite B S hS (yoneda.obj T)
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T))
@@ -258,7 +260,7 @@ The reindexing to the small étale site of the scheme is an equivalence, so its 
 faithful; it carries quasi-coherent modules to quasi-coherent modules (Stacks 03DM) and `K` to a
 perfect object with quasi-coherent cohomology, which has a window by
 `AlgebraicGeometry.SmallEtale.hasHomWindow_of_isPerfect`. -/
-theorem hasHomWindow_represented (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+theorem hasHomWindow_represented (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (K : DerivedCategory (Modules.{u, u} B S hS (yoneda.obj T)
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T)))
     (hK : (smallEtaleRingedSite B S hS (yoneda.obj T)
@@ -286,7 +288,7 @@ theorem hasHomWindow_represented (hT : IsAffine ((BigFppfOver.toScheme B S hS).o
     ((BigFppfOver.toScheme B S hS).obj T) T.left.property _
     (isPerfect_representedToSchemeModules B S hS T K hK) (fun i => ?_)
   exact (SmallEtale.qcohOnSite (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj T)
-      T.left.property).prop_of_iso ((F.mapDerivedCategoryHomologyIso i).app K).symm
+      T.left.property).prop_of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F i)).app K).symm
     (hQ _ (qcohModules_homology_of_isPerfect B S hS
       ⟨yoneda.obj T, AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T⟩ K hK i))
 
@@ -344,3 +346,4 @@ end Affine
 end AlgebraicGeometry.Space
 
 end
+end Stacks

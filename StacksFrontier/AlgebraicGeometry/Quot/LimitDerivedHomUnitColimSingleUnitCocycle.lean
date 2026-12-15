@@ -54,12 +54,13 @@ sheafification of a tensor product.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.toposPullbackModules_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.PullbackData
 
@@ -114,12 +115,13 @@ theorem leftDerived_transport_unit_comp (P' : PullbackData A M)
 end CategoryTheory.PullbackData
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X Y Z : AlgebraicSpaces B S hS}
 
 /-- **Stacks 03LU at the structure sheaf, along a composite**, in the spelling of
@@ -147,7 +149,7 @@ theorem smallEtaleDerivedPullbackUnitComplexIso_comp (f : X ⟶ Y) (g : Y ⟶ Z)
       (smallEtaleDerivedPullbackUnitComplexIso (f ≫ g)).hom := by
   rw [smallEtaleDerivedPullbackUnitComplexIso_hom f, smallEtaleDerivedPullbackUnitComplexIso_hom g,
     smallEtaleDerivedPullbackUnitComplexIso_hom (f ≫ g)]
-  exact PullbackData.leftDerived_transport_unit_comp (toposModulePullbackData B S hS)
+  exact CategoryTheory.PullbackData.leftDerived_transport_unit_comp (toposModulePullbackData B S hS)
     (fun f => (smallEtaleRingedToposHom B S hS f).toModulesHom.pullbackModules)
     (fun f => toposPullbackModulesIso f)
     (fun X => toposQh X) (fun X => smallEtaleModuleQuasiIso B S hS X)
@@ -173,3 +175,4 @@ theorem derivedPullbackCoherence_unitPullIso_comp (f : X ⟶ Y) (g : Y ⟶ Z) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

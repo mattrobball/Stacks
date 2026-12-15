@@ -49,17 +49,19 @@ order of vanishing itself:
 * [Stacks Project, Tag 0EQE](https://stacks.math.columbia.edu/tag/0EQE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### The generic point of the image of a prime divisor -/
@@ -165,8 +167,8 @@ end Ord
 /-! ### The order of vanishing of a meromorphic section -/
 
 variable (hXint : IsIntegralSpace B S hS X) (hYint : IsIntegralSpace B S hS Y)
-    (hXN : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
-    (hYN : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
+    (hXN : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
+    (hYN : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
 
 /-- The order of vanishing of a regular meromorphic section against its canonical local ratio is
 the order of vanishing of its canonical generic ratio. -/
@@ -257,3 +259,4 @@ theorem orderOfVanishingSection_pushforwardOfIso_of_canonicalGenericRatio_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -38,7 +38,8 @@ dimension of `S` concludes. The first case is `Stacks.spanFinrank_maximalIdeal_l
 
 @[expose] public section
 
-open IsLocalRing
+namespace Stacks
+open _root_.IsLocalRing
 
 universe u v
 
@@ -102,3 +103,4 @@ theorem IsLocalRing.exists_isRegularLocalRing_surjective_spanFinrank_maximalIdea
       infer_instance
   have := MvPowerSeries.isRegularLocalRing Λ n
   exact IsRegularLocalRing.exists_surjective_spanFinrank_maximalIdeal_eq φ hφ
+end Stacks

@@ -66,7 +66,7 @@ private theorem isIso_unboundedUnit_app_of_injective
     have hX := X.property
     rwa [show X.obj = (HomotopyCategory.quotient _ _).obj X.obj.as from rfl,
       HomotopyCategory.plus_quotient_obj_iff] at hX
-  exact (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  exact (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     ((sectionsWithSupportInFunctor.{u, v} A T).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
       DerivedCategory.Qh)
     (fun K ↦ by

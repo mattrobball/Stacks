@@ -65,17 +65,19 @@ evaluating the composites in them.
 * [Stacks Project, Tag 03E8](https://stacks.math.columbia.edu/tag/03E8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasCokernels_modules hasCokernels_modules_succ
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -96,8 +98,8 @@ Noetherian ring comes from `AlgebraicGeometry.Space.isNoetherianAffineChart_of_i
 over an arbitrary chart it is that statement plus the sheaf condition, which is
 `AlgebraicGeometry.Space.bijective_adicSectionsMapAt_of_isAffine`. -/
 theorem bijective_adicSectionsMapAt_smallEtaleInternalHomAdic_of_isNoetherian
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hFN : IsNoetherian B S hS hZ X.obj)
-    (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hFN : IsNoetherian B S hS hZ X.obj)
+    (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules))
     (hM : IsCoherent B S hS X.obj X.property M) (hN : IsCoherent B S hS X.obj X.property N)
     (U : ((smallEtaleRingedSite B S hS X.obj X.property).C)ᵒᵖ) :
     Function.Bijective (adicSectionsMapAt B S hS X.obj X.property
@@ -130,8 +132,8 @@ theorem bijective_adicSectionsMapAt_smallEtaleInternalHomAdic_of_isNoetherian
 at an arbitrary proof `hF` that `X.obj` is an algebraic space, in the form of the hypothesis
 `h0882` of `AlgebraicGeometry.Space.smallEtaleInternalHomAdicEquiv`. -/
 theorem bijective_adicSectionsMapAt_smallEtaleInternalHomAdic_of_isNoetherian'
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hFN : IsNoetherian B S hS hZ X.obj)
-    (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hFN : IsNoetherian B S hS hZ X.obj)
+    (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules))
     (hM : IsCoherent B S hS X.obj X.property M) (hN : IsCoherent B S hS X.obj X.property N)
     (hF : IsAlgebraicSpace B S hS X.obj) :
     ∀ U, Function.Bijective (adicSectionsMapAt B S hS X.obj hF
@@ -170,8 +172,8 @@ naming the pro-isomorphism step and the morphism step.  No registration is place
 hypothesis; this declaration is that one with `h0882` proved. -/
 @[stacks 08B6]
 def smallEtaleInternalHomAdicEquivOfNoetherian
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hFN : IsNoetherian B S hS hZ X.obj)
-    (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hFN : IsNoetherian B S hS hZ X.obj)
+    (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules))
     (hM : IsCoherent B S hS X.obj X.property M) (hN : IsCoherent B S hS X.obj X.property N) :
     adicSections B S hS X.obj X.property
         (fun n => smallEtaleAdicQuotient B S hS X.obj X.property 𝓘 (n + 1)
@@ -188,3 +190,4 @@ def smallEtaleInternalHomAdicEquivOfNoetherian
 end AlgebraicGeometry.Space
 
 end
+end Stacks

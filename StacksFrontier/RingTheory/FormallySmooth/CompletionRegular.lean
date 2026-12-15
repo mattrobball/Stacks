@@ -37,12 +37,13 @@ ring, hence a domain [Stacks, Tag 00NP].
 * [Stacks Project, Tag 00NP](https://stacks.math.columbia.edu/tag/00NP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open IsLocalRing UniformSpace Stacks.FormallySmooth.TopologicalRings
-open scoped TensorProduct
+open _root_.IsLocalRing UniformSpace Stacks.FormallySmooth.TopologicalRings
+open scoped _root_.TensorProduct
 
 section Completion
 
@@ -57,13 +58,13 @@ theorem formallySmoothNAdic_completion_mapRingHom (f : A →+* B) [IsLocalHom f]
     letI : WithIdeal B := ⟨maximalIdeal B⟩
     letI := isLocalRing_uniformCompletion (IsNoetherian.noetherian (maximalIdeal B))
     RingHom.FormallySmoothNAdic.{u}
-      (Completion.mapRingHom f f.continuous_adic_of_isLocalHom)
+      (Completion.mapRingHom f (RingHom.continuous_adic_of_isLocalHom f))
       (maximalIdeal (Completion B)) := by
   let m : Ideal A := maximalIdeal A
   let n : Ideal B := maximalIdeal B
   have hm : m.FG := IsNoetherian.noetherian m
   have hn : n.FG := IsNoetherian.noetherian n
-  have hc := f.continuous_adic_of_isLocalHom
+  have hc := (RingHom.continuous_adic_of_isLocalHom f)
   let : WithIdeal A := ⟨m⟩
   let : WithIdeal B := ⟨n⟩
   let := isLocalRing_uniformCompletion hn
@@ -96,7 +97,7 @@ theorem isRegularRingHom_completion_mapRingHom (f : A →+* B) [IsLocalHom f]
     (hf : RingHom.FormallySmoothNAdic.{u} f (maximalIdeal B)) :
     letI : WithIdeal A := ⟨maximalIdeal A⟩
     letI : WithIdeal B := ⟨maximalIdeal B⟩
-    IsRegularRingHom (Completion.mapRingHom f f.continuous_adic_of_isLocalHom) := by
+    IsRegularRingHom (Completion.mapRingHom f (RingHom.continuous_adic_of_isLocalHom f)) := by
   have hm : (maximalIdeal A).FG := IsNoetherian.noetherian _
   have hn : (maximalIdeal B).FG := IsNoetherian.noetherian _
   let : WithIdeal A := ⟨maximalIdeal A⟩
@@ -105,11 +106,11 @@ theorem isRegularRingHom_completion_mapRingHom (f : A →+* B) [IsLocalHom f]
   let := isNoetherianRing_uniformCompletion (maximalIdeal B)
   let := isLocalRing_uniformCompletion hm
   let := isLocalRing_uniformCompletion hn
-  let := isLocalHom_mapRingHom hm hn f f.continuous_adic_of_isLocalHom
+  let := isLocalHom_mapRingHom hm hn f (RingHom.continuous_adic_of_isLocalHom f)
   let := isAdicComplete_maximalIdeal_uniformCompletion hm
   let := isAdicComplete_maximalIdeal_uniformCompletion hn
   exact ((isRegularRingHom_flat_geometricallyRegular_specialFiber_formallySmooth_tfae
-    (Completion.mapRingHom f f.continuous_adic_of_isLocalHom)).out 4 1).mp
+    (Completion.mapRingHom f (RingHom.continuous_adic_of_isLocalHom f))).out 4 1).mp
     (formallySmoothNAdic_completion_mapRingHom f hf)
 
 /-- If a local homomorphism `f : A → B` of Noetherian local rings is formally smooth for the
@@ -120,14 +121,14 @@ theorem indSmooth_completion_mapRingHom (f : A →+* B) [IsLocalHom f]
     letI : WithIdeal A := ⟨maximalIdeal A⟩
     letI : WithIdeal B := ⟨maximalIdeal B⟩
     letI : Algebra (Completion A) (Completion B) :=
-      (Completion.mapRingHom f f.continuous_adic_of_isLocalHom).toAlgebra
+      (Completion.mapRingHom f (RingHom.continuous_adic_of_isLocalHom f)).toAlgebra
     Stacks.Smoothing.IndSmooth (Completion A) (Completion B) := by
   let : WithIdeal A := ⟨maximalIdeal A⟩
   let : WithIdeal B := ⟨maximalIdeal B⟩
   let := isNoetherianRing_uniformCompletion (maximalIdeal A)
   let := isNoetherianRing_uniformCompletion (maximalIdeal B)
   let : Algebra (Completion A) (Completion B) :=
-    (Completion.mapRingHom f f.continuous_adic_of_isLocalHom).toAlgebra
+    (Completion.mapRingHom f (RingHom.continuous_adic_of_isLocalHom f)).toAlgebra
   exact Stacks.Smoothing.indSmooth_of_isRegularRingMap _ _
     (Stacks.Smoothing.isRegularRingMap_of_regularRingHom _ _
       (isRegularRingHom_completion_mapRingHom f hf))
@@ -159,3 +160,4 @@ theorem isPrime_map_maximalIdeal_of_formallySmoothNAdic {A : Type u} {B : Type u
   exact (Ideal.Quotient.isDomain_iff_prime _).mp (e.injective.isDomain e)
 
 end
+end Stacks

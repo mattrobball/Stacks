@@ -36,6 +36,7 @@ along the two composite horizontal legs.
 * [Stacks Project, Tag 0E47](https://stacks.math.columbia.edu/tag/0E47)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePullback
 attribute [local instance] AlgebraicGeometry.Space.additive_toposModulePushforward
 attribute [local instance] AlgebraicGeometry.Space.modules_enoughInjectives
@@ -44,15 +45,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard enoughInjectives_modules
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X X' X'' Y Y' Y'' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (f' : X' ⟶ Y')
     (f'' : X'' ⟶ Y'') (g : Y' ⟶ Y) (g' : X' ⟶ X) (h : Y'' ⟶ Y') (g'' : X'' ⟶ X')
     [PreservesFiniteLimits (modulePullback B S hS g)]
@@ -77,7 +79,7 @@ theorem toposModuleDerivedBaseChange_horizontal (comm : g' ≫ f = f' ≫ g)
           (toposModuleBaseChangeMap f (h ≫ g) f'' (g'' ≫ g')
             (pasteBaseComm f g f' g' h f'' g'' comm comm'))
           (asIso (modulePullback B S hS (h ≫ g)).rightDerivedFunctorPlusUnith)).app M =
-      (Functor.rightDerivedFunctorPlusCompIsoOfExact (modulePullback B S hS g)
+      (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact (modulePullback B S hS g)
             (modulePullback B S hS h) (modulePullback B S hS (h ≫ g))
             (modulePullbackCompIso B S hS h g)).inv.app
           ((toposModulePushforward f).rightDerivedFunctorPlus.obj M) ≫
@@ -94,7 +96,7 @@ theorem toposModuleDerivedBaseChange_horizontal (comm : g' ≫ f = f' ≫ g)
               (asIso (modulePullback B S hS h).rightDerivedFunctorPlusUnith)).app
               ((modulePullback B S hS g').rightDerivedFunctorPlus.obj M) ≫
             (toposModulePushforward f'').rightDerivedFunctorPlus.map
-              ((Functor.rightDerivedFunctorPlusCompIsoOfExact (modulePullback B S hS g')
+              ((CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact (modulePullback B S hS g')
                 (modulePullback B S hS g'') (modulePullback B S hS (g'' ≫ g'))
                 (modulePullbackCompIso B S hS g'' g')).hom.app M) :=
   Stacks.Cohomology.BaseChange.derived_eq_derivedPaste_app_named
@@ -114,3 +116,4 @@ theorem toposModuleDerivedBaseChange_horizontal (comm : g' ≫ f = f' ≫ g)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

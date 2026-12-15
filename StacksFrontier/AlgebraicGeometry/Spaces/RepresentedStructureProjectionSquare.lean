@@ -106,17 +106,19 @@ represents.
 * [Stacks Project, Tag 070R](https://stacks.math.columbia.edu/tag/070R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] isContinuous_smallBaseChange
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
 
 /-- **The morphism of modules attached to the structure comparison of the identification of the
@@ -332,30 +334,30 @@ theorem representedAssociatedModuleObjUnitIso_hom_pushforward (U : BigFppfOver B
     (representedAssociatedModuleObjUnitIso B S hS U hF).hom =
       (representedModulePushforward B S hS U).map
         (SheafOfModules.pullbackObjUnitToUnit.{u}
-          (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
+          (SmallEtale.structureMap (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property)) :=
   Category.comp_id _
 
 section Assembly
 
 variable [_root_.AlgebraicGeometry.IsAffineHom
-  (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)]
+  (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)]
 
 omit [_root_.AlgebraicGeometry.IsAffineHom
-  (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)] in
+  (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)] in
 private theorem representedAssociatedModule_map_eq :
     (representedAssociatedModule B S hS T (isAlgebraicSpace_yoneda B S hS T)).map
         (SheafOfModules.unitToPushforwardObjUnit
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+          (SmallEtale.schemeHom (associatedBigEtaleSite B)
             g.left).toRingCatSheafHom) =
       (representedModulePushforward B S hS T).map
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T) T.left.property).map
           (SheafOfModules.unitToPushforwardObjUnit
-            (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+            (SmallEtale.schemeHom (associatedBigEtaleSite B)
               g.left).toRingCatSheafHom)) := rfl
 
-open _root_.AlgebraicGeometry.SmallEtale in
+open _root_.Stacks.AlgebraicGeometry.SmallEtale in
 /-- **The assembled square: the transport of the Zariski structure projection of the underlying
 morphism of schemes is the structure projection of the represented morphism of algebraic
 spaces.**
@@ -373,10 +375,10 @@ and `𝒪_{T'}` is quasi-coherent — read through
 theorem representedAssociatedModule_structureProjection_square :
     (representedAssociatedModule B S hS T (isAlgebraicSpace_yoneda B S hS T)).map
           (SheafOfModules.unitToPushforwardObjUnit
-            (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+            (schemeHom (associatedBigEtaleSite B)
               g.left).toRingCatSheafHom) ≫
         ((representedModulePushforward B S hS T).map
-            ((_root_.AlgebraicGeometry.SmallEtale.pushforwardAssociatedModuleIso
+            ((pushforwardAssociatedModuleIso
                   (associatedBigEtaleSite B) g.left
                   (SheafOfModules.unit ((BigFppfOver.toScheme B S hS).obj T').ringCatSheaf)
                   (Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit
@@ -384,7 +386,7 @@ theorem representedAssociatedModule_structureProjection_square :
               (SheafOfModules.pushforward.{u}
                   (representedSchemeStructureMapRing B S hS g)).map
                 (SheafOfModules.pullbackObjUnitToUnit.{u}
-                  (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
+                  (SmallEtale.structureMap (associatedBigEtaleSite B)
                     ((BigFppfOver.toScheme B S hS).obj T') T'.left.property))) ≫
           (representedModulePushforwardSquareIso B S hS g
               (relativelyRepresentable_yoneda_map B S hS g)).hom.app
@@ -412,3 +414,4 @@ end Assembly
 end AlgebraicGeometry.Space
 
 end
+end Stacks

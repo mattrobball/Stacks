@@ -45,6 +45,7 @@ below the proof of Stacks 0H15, which also uses it.
 * [Stacks Project, Tag 0H0B](https://stacks.math.columbia.edu/tag/0H0B)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -53,18 +54,19 @@ attribute [local instance] AlgebraicGeometry.Stack.FlatFppf.additive_affineFppfM
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u v w t r m i
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
   wEqualsLocallyBijective_fppfAssociatedTopology_succ
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-! ### `Q_𝒳` is triangulated -/
@@ -100,7 +102,7 @@ instance isTriangulated_quasiCoherentDerivedFppfSucc :
   have : (Stacks.ModulesOnACategory.ChaoticComparison.pushforwardProperty.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf (affineFppfRingedSite B S hS 𝒳).O)
       (IsQuasiCoherentObject.{u, u + 1, u, u + 1} B S hS 𝒳.val.val.p)).IsTriangulated :=
-    ObjectProperty.isTriangulated_inverseImage_of_commShift
+    CategoryTheory.ObjectProperty.isTriangulated_inverseImage_of_commShift
       (Stacks.ModulesOnACategory.ChaoticComparison.derivedEpsilonPushforward.{u + 1}
         (Stacks.SheafOfModules.Tensor.ringSheaf (affineFppfRingedSite B S hS 𝒳).O))
       (Stacks.ModulesOnACategory.ChaoticComparison.derivedEpsilonPushforwardCommShift.{u + 1}
@@ -115,7 +117,7 @@ instance isTriangulated_quasiCoherentDerivedFppfSucc :
       (affineBaseChangeData.{u, u + 1, u, u + 1} B S hS 𝒳.val.val.p)).of_iso
       ((Stacks.ModulesOnACategory.ChaoticComparison.derivedEpsilonPushforward.{u + 1}
         (Stacks.SheafOfModules.Tensor.ringSheaf (affineFppfRingedSite B S hS 𝒳).O)).mapIso e) hX⟩
-  exact ObjectProperty.isTriangulated_inverseImage_of_commShift
+  exact CategoryTheory.ObjectProperty.isTriangulated_inverseImage_of_commShift
     (affineFppfDerivedRestrictionSucc B S hS 𝒳) inferInstance inferInstance _
 
 end AnyModel
@@ -131,16 +133,16 @@ the affine open coverings of those objects
 (`AlgebraicGeometry.Stack.exists_isAffine_covering_of_object`) refine this to a covering by
 objects lying over affine schemes. -/
 theorem isCoveringFamily_isAffine_hom_flatAffine :
-    (fppfTopology B S hS 𝒳).IsCoveringFamily (fun y =>
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y)) ∧
+    (CategoryTheory.GrothendieckTopology.IsCoveringFamily (fppfTopology B S hS 𝒳) (fun y =>
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y)) ∧
         ∃ x' : 𝒳.val.val.obj, flatObject B S hS 𝒳.val x' ∧
-          IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x')) ∧
-            Nonempty (y ⟶ x')) := by
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x')) ∧
+            Nonempty (y ⟶ x'))) := by
   -- an object is covered by objects lying over affine schemes, over flat morphisms
   have cover : ∀ w (T : Sieve w),
       (∀ y (g : y ⟶ w),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y)) →
-          Flat (B.inclusion.map (𝒳.val.val.p.map g).left) → T g) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y)) →
+          AlgebraicGeometry.Flat (B.inclusion.map (𝒳.val.val.p.map g).left) → T g) →
       T ∈ fppfTopology B S hS 𝒳 w := fun w T hT => by
     obtain ⟨I, y, f, hy, haff, hflat⟩ := exists_isAffine_covering_of_object B S hS 𝒳.val w
     refine (fppfTopology B S hS 𝒳).superset_covering ?_ hy
@@ -148,7 +150,7 @@ theorem isCoveringFamily_isAffine_hom_flatAffine :
     rintro _ _ ⟨i⟩
     exact hT _ _ (haff i) (hflat i)
   have hcov := coversTop_flatObject_of_local B S hS 𝒳
-    (fun x => IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x))) (fun x hx =>
+    (fun x => AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x))) (fun x hx =>
       cover x _ fun y g hy hg => (Sieve.mem_ofObjects_iff _ _).2
         ⟨⟨y, flatObject_of_flat B S hS 𝒳 g hg hx, hy⟩, ⟨𝟙 _⟩⟩)
   intro z
@@ -203,18 +205,18 @@ theorem isZero_of_derivedInter_of_hasAffineDerivedSectionsBaseChange
     fun n => (hC n).2
   -- the sections of the cohomology sheaves over an affine object are the cohomology of `RΓ`
   have edge : ∀ (y : 𝒳.val.val.obj),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y)) → ∀ q : ℤ,
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y)) → ∀ q : ℤ,
       ((DerivedCategory.homologyFunctor _ q).obj
           ((derivedSections.{_, _, _, u + 1, u + 1} (ambientRingStructureSheaf B S hS 𝒳) y).obj
             C)) ≅
-        (SheafOfModules.evaluation (ambientRingStructureSheaf B S hS 𝒳) (op y)).obj
+        (_root_.SheafOfModules.evaluation (ambientRingStructureSheaf B S hS 𝒳) (op y)).obj
           ((DerivedCategory.homologyFunctor _ q).obj C) := fun y hy q =>
     have := isIso_hypercohomologyEdge_app_of_sheafFlatBaseChange B S hS 𝒳 E h C hL y hy q
     asIso ((hypercohomologyEdge.{_, _, _, u + 1, u + 1} (ambientRingStructureSheaf B S hS 𝒳) y
       q).app C)
   -- `RΓ(x', C) = 0` over a flat object lying over an affine scheme
   have hflat : ∀ x' : 𝒳.val.val.obj, flatObject B S hS 𝒳.val x' →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x')) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x')) →
       IsZero ((derivedSections.{_, _, _, u + 1, u + 1} (ambientRingStructureSheaf B S hS 𝒳)
         x').obj C) := fun x' hx' haff => by
     refine (DerivedCategory.isZero_iff_forall_isZero_homology _).2 fun q => ?_
@@ -222,11 +224,11 @@ theorem isZero_of_derivedInter_of_hasAffineDerivedSectionsBaseChange
     exact @ModuleCat.isZero_of_subsingleton _ _ _ ((hC q).1 x' hx')
   -- `Γ(y, H^q C) = 0` for the members of the covering family
   have hsec : ∀ (q : ℤ) (y : 𝒳.val.val.obj),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y)) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y)) ∧
       (∃ x' : 𝒳.val.val.obj, flatObject B S hS 𝒳.val x' ∧
-        IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x')) ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x')) ∧
           Nonempty (y ⟶ x')) →
-      Subsingleton ((SheafOfModules.evaluation (ambientRingStructureSheaf B S hS 𝒳) (op y)).obj
+      Subsingleton ((_root_.SheafOfModules.evaluation (ambientRingStructureSheaf B S hS 𝒳) (op y)).obj
           ((DerivedCategory.homologyFunctor _ q).obj C)) := by
     rintro q y ⟨hy, x', hx', hx'aff, ⟨a⟩⟩
     have := hbc a hy hx'aff
@@ -243,7 +245,7 @@ theorem isZero_of_derivedInter_of_hasAffineDerivedSectionsBaseChange
   -- a sheaf of modules with no sections over a covering family is zero
   have hz : IsZero ((SheafOfModules.toSheaf (ambientRingStructureSheaf B S hS 𝒳)).obj
       ((DerivedCategory.homologyFunctor _ q).obj C)) :=
-    Sheaf.isZero_of_isCoveringFamily _ (isCoveringFamily_isAffine_hom_flatAffine B S hS 𝒳)
+    CategoryTheory.Sheaf.isZero_of_isCoveringFamily _ (isCoveringFamily_isAffine_hom_flatAffine B S hS 𝒳)
       fun y hy => @AddCommGrpCat.isZero_of_subsingleton _ (hsec q y hy)
   exact (IsZero.iff_id_eq_zero _).2
     ((SheafOfModules.toSheaf (ambientRingStructureSheaf B S hS 𝒳)).map_injective (hz.eq_of_src _ _))
@@ -316,3 +318,4 @@ end ParasiticVanishing
 end AlgebraicGeometry.Stack.FlatFppf
 
 end
+end Stacks

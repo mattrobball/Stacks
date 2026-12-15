@@ -49,6 +49,7 @@ functor preserving sheafification
 smaller universe is asked to be pointwise, which is what lets `uliftFunctor` preserve it.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
@@ -58,14 +59,15 @@ universe w w' v₁ v₂ u₁ u₂
 namespace CategoryTheory
 
 namespace Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 variable {C : Type u₁} [Category.{v₁} C] (J : GrothendieckTopology C)
   {P Q : Cᵒᵖ ⥤ Type w} (f : P ⟶ Q)
 
 /-- Lifting the universe of a locally injective morphism of presheaves of sets keeps it locally
 injective: the equalizer sieve of two lifted sections is that of the sections themselves. -/
-lemma isLocallyInjective_whiskerRight_uliftFunctorTypes [IsLocallyInjective J f] :
-    IsLocallyInjective J (Functor.whiskerRight f uliftFunctor.{w'}) where
+lemma isLocallyInjective_whiskerRight_uliftFunctorTypes [CategoryTheory.Presheaf.IsLocallyInjective J f] :
+    CategoryTheory.Presheaf.IsLocallyInjective J (Functor.whiskerRight f uliftFunctor.{w'}) where
   equalizerSieve_mem {X} x y h := by
     have h' : f.app X x.down = f.app X y.down := congrArg ULift.down h
     refine J.superset_covering ?_ (Presheaf.equalizerSieve_mem J f x.down y.down h')
@@ -74,8 +76,8 @@ lemma isLocallyInjective_whiskerRight_uliftFunctorTypes [IsLocallyInjective J f]
 
 /-- Lifting the universe of a locally surjective morphism of presheaves of sets keeps it locally
 surjective: the image sieve of a lifted section is that of the section itself. -/
-lemma isLocallySurjective_whiskerRight_uliftFunctorTypes [IsLocallySurjective J f] :
-    IsLocallySurjective J (Functor.whiskerRight f uliftFunctor.{w'}) where
+lemma isLocallySurjective_whiskerRight_uliftFunctorTypes [CategoryTheory.Presheaf.IsLocallySurjective J f] :
+    CategoryTheory.Presheaf.IsLocallySurjective J (Functor.whiskerRight f uliftFunctor.{w'}) where
   imageSieve_mem {U} s := by
     refine J.superset_covering ?_ (Presheaf.imageSieve_mem J f s.down)
     rintro Z g ⟨t, ht⟩
@@ -84,6 +86,7 @@ lemma isLocallySurjective_whiskerRight_uliftFunctorTypes [IsLocallySurjective J 
 end Presheaf
 
 namespace GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 variable {C : Type u₁} [Category.{v₁} C] (J : GrothendieckTopology C)
 
@@ -181,3 +184,4 @@ end Functor
 end CategoryTheory
 
 end
+end Stacks

@@ -31,16 +31,18 @@ induced morphism of coproducts. The kernel in the diagram category is computed p
 which is what identifies its colimit with `∐ (fun j ↦ kernel (α j))`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Limits
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 universe w v u
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {J : Type w}
-  [HasColimitsOfShape (Discrete J) C] [HasExactColimitsOfShape (Discrete J) C]
+  [Limits.HasColimitsOfShape (Discrete J) C] [HasExactColimitsOfShape (Discrete J) C]
   {X Y : J → C} (α : ∀ j, X j ⟶ Y j)
 
 /-- The morphism of `Discrete J`-shaped diagrams induced by a family of morphisms. -/
@@ -50,8 +52,8 @@ public def discreteNatTransOfFamily : Discrete.functor X ⟶ Discrete.functor Y 
 omit [Abelian C] [HasExactColimitsOfShape (Discrete J) C] in
 /-- The colimit of the family of morphisms is the morphism of coproducts. -/
 public lemma colim_map_discreteNatTransOfFamily :
-    colim.map (discreteNatTransOfFamily α) = Limits.Sigma.map α := by
-  apply colimit.hom_ext
+    Limits.colim.map (discreteNatTransOfFamily α) = Limits.Sigma.map α := by
+  apply Limits.colimit.hom_ext
   intro j
   obtain ⟨j⟩ := j
   simp [discreteNatTransOfFamily, Limits.Sigma.map, Discrete.natTrans]
@@ -59,21 +61,22 @@ public lemma colim_map_discreteNatTransOfFamily :
 /-- The pointwise kernels of a family of morphisms form the kernel of the induced morphism of
 `Discrete J`-shaped diagrams: kernels in a diagram category are computed pointwise. -/
 public noncomputable def kernelDiscreteNatTransOfFamilyIso :
-    kernel (discreteNatTransOfFamily α) ≅ Discrete.functor fun j => kernel (α j) :=
+    Limits.kernel (discreteNatTransOfFamily α) ≅ Discrete.functor fun j => Limits.kernel (α j) :=
   Discrete.natIso fun j =>
-    (PreservesKernel.iso ((evaluation (Discrete J) C).obj j)
+    (Limits.PreservesKernel.iso ((evaluation (Discrete J) C).obj j)
       (discreteNatTransOfFamily α)).trans (eqToIso (by obtain ⟨j⟩ := j; rfl))
 
 /-- **The kernel of a coproduct of morphisms is the coproduct of their kernels**, when
 coproducts indexed by `J` are exact. -/
 public noncomputable def kernelSigmaMapIso :
-    (∐ fun j => kernel (α j)) ≅ kernel (Limits.Sigma.map α) :=
-  haveI : PreservesFiniteLimits (colim (J := Discrete J) (C := C)) :=
+    (∐ fun j => Limits.kernel (α j)) ≅ Limits.kernel (Limits.Sigma.map α) :=
+  haveI : Limits.PreservesFiniteLimits (Limits.colim (J := Discrete J) (C := C)) :=
     HasExactColimitsOfShape.preservesFiniteLimits
-  (HasColimit.isoOfNatIso (kernelDiscreteNatTransOfFamilyIso α)).symm ≪≫
-    PreservesKernel.iso colim (discreteNatTransOfFamily α) ≪≫
-      kernelIsoOfEq (colim_map_discreteNatTransOfFamily α)
+  (Limits.HasColimit.isoOfNatIso (kernelDiscreteNatTransOfFamilyIso α)).symm ≪≫
+    Limits.PreservesKernel.iso Limits.colim (discreteNatTransOfFamily α) ≪≫
+      Limits.kernelIsoOfEq (colim_map_discreteNatTransOfFamily α)
 
 end CategoryTheory.Limits
 
 end
+end Stacks

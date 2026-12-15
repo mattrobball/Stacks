@@ -107,13 +107,15 @@ differential graded extension `PullbackData.HomotopyExtension`, because
 * [Stacks Project, Tag 05S9](https://stacks.math.columbia.edu/tag/05S9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t a a' m v u v' u'
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -319,11 +321,11 @@ noncomputable def derivedPushPullDataOfInverts : DerivedPushPullData P E where
   pullbackComparison := (pullbackComparisonIsoOfInverts hpull).hom
   isRightDerived K := by
     have := quasiIsomorphisms_isMultiplicative.{t, a, m} A
-    exact Functor.exists_isRightDerivedValueAt_of_isInvertedBy hpush _ _
+    exact CategoryTheory.Functor.exists_isRightDerivedValueAt_of_isInvertedBy hpush _ _
       (pushforwardComparisonIsoOfInverts hpush) K
   isLeftDerived M := by
     have := quasiIsomorphisms_isMultiplicative.{t, a', m} B
-    exact Functor.exists_isLeftDerivedValueAt_of_isInvertedBy hpull _ _
+    exact CategoryTheory.Functor.exists_isLeftDerivedValueAt_of_isInvertedBy hpull _ _
       (pullbackComparisonIsoOfInverts hpull) M
 
 /-- The derived pushforward of `derivedPushPullDataOfInverts` is `derivedPushforwardOfInverts`. -/
@@ -365,3 +367,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

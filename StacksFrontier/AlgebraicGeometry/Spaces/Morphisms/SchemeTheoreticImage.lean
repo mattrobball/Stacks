@@ -132,15 +132,17 @@ from a chosen fibre product, matching
 * [Stacks Project, Tag 0CYZ](https://stacks.math.columbia.edu/tag/0CYZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The scheme-theoretic image -/
 
@@ -335,9 +337,9 @@ and `hZred` is what makes the inclusion of `Z` factor through it. The tag sits o
 because part (1) asserts in addition that such a `Z` exists, which is Stacks 03IQ. -/
 theorem schemeTheoreticImageSubfunctor_eq_of_isReduced_of_range_pointsMap_eq (f : X ⟶ Y)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
-    (hXred : HasEtaleLocalProperty B S hS X (fun W : Scheme.{u} => IsReduced W))
+    (hXred : HasEtaleLocalProperty B S hS X (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W))
     {Z : Subfunctor Y} (hZ : IsClosedSubspace B S hS Z)
-    (hZred : HasEtaleLocalProperty B S hS Z.toFunctor (fun W : Scheme.{u} => IsReduced W))
+    (hZred : HasEtaleLocalProperty B S hS Z.toFunctor (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W))
     (hZT : Set.range (pointsMap B S hS Z.toFunctor Z.ι) =
       closure (Set.range (pointsMap B S hS X f))) :
     schemeTheoreticImageSubfunctor B S hS f = Z := by
@@ -369,7 +371,7 @@ descent for closed immersions along the surjective étale morphisms of the site.
 @[stacks 0830 "part (1): the image is the reduced induced structure on the closure"]
 theorem schemeTheoreticImageSubfunctor_eq_reducedClosedSubspace (f : X ⟶ Y)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
-    (hXred : HasEtaleLocalProperty B S hS X (fun W : Scheme.{u} => IsReduced W)) :
+    (hXred : HasEtaleLocalProperty B S hS X (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W)) :
     schemeTheoreticImageSubfunctor B S hS f =
       reducedClosedSubspace B S hS Y hY
         (closure (Set.range (pointsMap B S hS X f))) isClosed_closure :=
@@ -382,8 +384,8 @@ theorem schemeTheoreticImageSubfunctor_eq_reducedClosedSubspace (f : X ⟶ Y)
 étale over it: every étale chart of the source becomes, after composition with the étale
 morphism, an étale chart of the target, and by Stacks 03E8 the property may be tested on all
 étale charts. -/
-theorem hasEtaleLocalProperty_of_isEtale {P : ObjectProperty Scheme.{u}}
-    [P.IsLocal Scheme.etalePrecoverage] {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+theorem hasEtaleLocalProperty_of_isEtale {P : ObjectProperty AlgebraicGeometry.Scheme.{u}}
+    [P.IsLocal AlgebraicGeometry.Scheme.etalePrecoverage] {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G) {h : F ⟶ G}
     (hh : IsEtale B S hS h) (hP : HasEtaleLocalProperty B S hS G P) :
     HasEtaleLocalProperty B S hS F P :=
@@ -408,7 +410,7 @@ theorem schemeTheoreticImageSubfunctor_pullback_snd_of_isEtale
     {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) (g : V ⟶ Y)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hV : IsAlgebraicSpace B S hS V)
-    (hXred : HasEtaleLocalProperty B S hS X (fun W : Scheme.{u} => IsReduced W))
+    (hXred : HasEtaleLocalProperty B S hS X (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W))
     (hg : IsEtale B S hS g) :
     schemeTheoreticImageSubfunctor B S hS (pullback.snd f g) =
       (schemeTheoreticImageSubfunctor B S hS f).preimage g := by
@@ -422,7 +424,7 @@ theorem schemeTheoreticImageSubfunctor_pullback_snd_of_isEtale
         (ObjectProperty.homMk f : (⟨X, hX⟩ : AlgebraicSpaces B S hS) ⟶ ⟨Y, hY⟩)
         (ObjectProperty.homMk g : (⟨V, hV⟩ : AlgebraicSpaces B S hS) ⟶ ⟨Y, hY⟩)).flip hg
   have hXVred : HasEtaleLocalProperty B S hS (pullback f g)
-      (fun W : Scheme.{u} => IsReduced W) :=
+      (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W) :=
     hasEtaleLocalProperty_of_isEtale B S hS hXV hX hfst hXred
   -- The image of the base change is the preimage of the image, and `|g|` is open.
   have hrange : pointsMap B S hS V g ⁻¹' Set.range (pointsMap B S hS X f) =
@@ -442,7 +444,7 @@ theorem schemeTheoreticImageSubfunctor_pullback_snd_of_isEtale
   have hZpre : IsClosedSubspace B S hS (Z.preimage g) :=
     isClosedSubspace_preimage B S hS g Z hY hV hZc
   have hpreSq : IsPullback (Z.fromPreimage g) (Z.preimage g).ι Z.ι g :=
-    Subfunctor.isPullback_preimage g Z
+    CategoryTheory.Subfunctor.isPullback_preimage g Z
   have hfromEtale : IsEtale B S hS (Z.fromPreimage g) :=
     isEtale_of_isPullback B S hS _ _ _ _
       (show IsPullback
@@ -474,3 +476,4 @@ end Reduced
 end AlgebraicGeometry.Space
 
 end
+end Stacks

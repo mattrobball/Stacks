@@ -31,11 +31,13 @@ concatenation to a concatenation.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped TensorProduct
 namespace Module.FiniteLength
+open scoped _root_.Module
 
 universe u v
 
@@ -189,3 +191,4 @@ public theorem determinantExactSequenceMap_natural
 
 end Module.FiniteLength
 end
+end Stacks

@@ -168,7 +168,7 @@ abbrev pieceRing : Type u :=
 from the spectrum of its ring: the fibre product over `Spec Γ(X, U)` of the two standard charts,
 mapped into the fibre product over `X`. -/
 def pieceMap : Spec (CommRingCat.of (pieceRing H G a b)) ⟶
-    pullback (bun H).toBase (bun G).toBase :=
+    Limits.pullback (bun H).toBase (bun G).toBase :=
   (pullbackSpecIso Γ(X, U) (Away ((alg H).grading U) (a : (alg H).sectionRing U))
       (Away ((alg G).grading U) (b : (alg G).sectionRing U))).inv ≫
     pullback.map _ _ (bun H).toBase (bun G).toBase (chartι H hU a) (chartι G hU b) hU.fromSpec

@@ -80,7 +80,7 @@ namespace AlgebraicGeometry
 open Stacks.Divisors
 
 variable {X : Scheme.{u}} (L : X.Modules)
-  [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
+  [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
 
 /-- **The Jacobian criterion for a zero scheme, globalised.** Let `ℒ` be an invertible module on
 a scheme `X` all of whose local rings are regular, let `t` be a global section of `ℒ`, and let the
@@ -92,21 +92,21 @@ A morphism is smooth exactly when it is smooth at every point of its source
 (`InfinitesimalLifting.smooth_iff_forall_smoothAt`), and at a point `z` of `Z(t)` the point
 `y = ι(z)` of `X` lies in the support, so the pointwise criterion
 `AlgebraicGeometry.smoothAt_zeroScheme_of_notMem_maximalSqSmul_of_perfectField` applies there. -/
-theorem smooth_zeroScheme_of_forall_notMem_maximalSqSmul {k : Type u} [Field k] [PerfectField k]
-    (t : Γ(L, ⊤)) (g : (zeroScheme X L t).subscheme ⟶ Spec (.of k)) [LocallyOfFiniteType g]
+theorem _root_.Stacks.AlgebraicGeometry.smooth_zeroScheme_of_forall_notMem_maximalSqSmul {k : Type u} [Field k] [PerfectField k]
+    (t : Γ(L, ⊤)) (g : (Stacks.AlgebraicGeometry.zeroScheme X L t).subscheme ⟶ Spec (.of k)) [LocallyOfFiniteType g]
     (hreg : ∀ y : X, IsRegularLocalRing (X.presheaf.stalk y))
-    (ht : ∀ y : X, y ∈ (zeroScheme X L t).support →
+    (ht : ∀ y : X, y ∈ (Stacks.AlgebraicGeometry.zeroScheme X L t).support →
       (L.presheaf.Γgerm y).hom t ∉ maximalSqSmul L y) :
     Smooth g := by
   obtain ⟨s, hs⟩ : ∃ s : L.sections, s.eval (op ⊤) = t :=
     ⟨Stacks.SheafOfModules.sectionsOfTopOfRingSheaf L t,
       Stacks.SheafOfModules.sectionsOfTopOfRingSheaf_eval_top L t⟩
   subst hs
-  refine InfinitesimalLifting.smooth_of_forall_smoothAt _ fun z => ?_
-  have := hreg ((zeroScheme X L (s.eval (op ⊤))).subschemeι z)
-  refine smoothAt_zeroScheme_of_notMem_maximalSqSmul_of_perfectField L s g z (ht _ ?_)
-  have hrange : (zeroScheme X L (s.eval (op ⊤))).subschemeι z ∈
-      Set.range (zeroScheme X L (s.eval (op ⊤))).subschemeι := Set.mem_range_self z
+  refine Stacks.InfinitesimalLifting.smooth_of_forall_smoothAt _ fun z => ?_
+  have := hreg ((Stacks.AlgebraicGeometry.zeroScheme X L (s.eval (op ⊤))).subschemeι z)
+  refine Stacks.AlgebraicGeometry.smoothAt_zeroScheme_of_notMem_maximalSqSmul_of_perfectField L s g z (ht _ ?_)
+  have hrange : (Stacks.AlgebraicGeometry.zeroScheme X L (s.eval (op ⊤))).subschemeι z ∈
+      Set.range (Stacks.AlgebraicGeometry.zeroScheme X L (s.eval (op ⊤))).subschemeι := Set.mem_range_self z
   rwa [Scheme.IdealSheafData.range_subschemeι] at hrange
 
 end AlgebraicGeometry
@@ -144,7 +144,7 @@ theorem smooth_divisor_of_forall_notMem_maximalSqSmul [PerfectField D.k] [Smooth
     MorphismProperty.IsStableUnderComposition.comp_mem _ _ himm hbase
   exact AlgebraicGeometry.smooth_zeroScheme_of_forall_notMem_maximalSqSmul D.L (D.sectionOf w)
     ((Stacks.Divisors.zeroScheme D.X D.L (D.sectionOf w)).subschemeι ≫ D.toBase)
-    (AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth_over_field D.toBase) hgerm
+    (Root.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth_over_field D.toBase) hgerm
 
 end Stacks.Bertini.FamilyDivisors
 

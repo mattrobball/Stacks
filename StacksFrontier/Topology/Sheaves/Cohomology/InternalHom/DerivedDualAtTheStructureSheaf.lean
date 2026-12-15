@@ -110,7 +110,7 @@ a section of `G` goes to the morphism it names. Conjugating one into the other i
 isomorphism against itself. -/
 theorem internalHomSheafUnitIso_hom_val_app
     (G : SheafOfModules.{u} (structureSheaf Rc)) (U : Opens ↥X)
-    (t : (RingedSite.internalHomSheaf (ringedSite Rc)
+    (t : (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc)
       (_root_.SheafOfModules.unit (structureSheaf Rc)) G).val.obj (op U)) :
     (internalHomSheafUnitIso Rc G).hom.val.app (op U) t =
       unitOverAddEquiv Rc G U
@@ -148,8 +148,8 @@ theorem homSingleStructureSheafComplexIso_unit_comp_eq_evaluation :
           (internalHomSheafUnitIso Rc
             (_root_.SheafOfModules.unit
               (Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite Rc).O))).hom =
-      RingedSite.structureSheafHomEvaluation (ringedSite Rc)
-        (RingedSite.structureSheafComplex (ringedSite Rc)) := by
+      AlgebraicGeometry.RingedSite.structureSheafHomEvaluation (ringedSite Rc)
+        (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc)) := by
   refine HomologicalComplex.hom_ext _ _ fun n => ?_
   by_cases hn : n = 0
   · subst hn
@@ -159,7 +159,7 @@ theorem homSingleStructureSheafComplexIso_unit_comp_eq_evaluation :
         (homSingleStructureSheafDegreeZeroIso Rc
             (_root_.SheafOfModules.unit (Tensor.ringSheaf (ringedSite Rc).O))).hom ≫
           (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
-            (RingedSite.internalHomSheaf (ringedSite Rc)
+            (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc)
               (_root_.SheafOfModules.unit (Tensor.ringSheaf (ringedSite Rc).O))
               (_root_.SheafOfModules.unit (Tensor.ringSheaf (ringedSite Rc).O)))).inv :=
       HomologicalComplex.mkHomToSingle_f _ _
@@ -168,7 +168,7 @@ theorem homSingleStructureSheafComplexIso_unit_comp_eq_evaluation :
           (internalHomSheafUnitIso Rc
             (_root_.SheafOfModules.unit (Tensor.ringSheaf (ringedSite Rc).O))).hom).f 0 =
         (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
-            (RingedSite.internalHomSheaf (ringedSite Rc)
+            (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc)
               (_root_.SheafOfModules.unit (Tensor.ringSheaf (ringedSite Rc).O))
               (_root_.SheafOfModules.unit (Tensor.ringSheaf (ringedSite Rc).O)))).hom ≫
           (internalHomSheafUnitIso Rc
@@ -178,7 +178,7 @@ theorem homSingleStructureSheafComplexIso_unit_comp_eq_evaluation :
       HomologicalComplex.single_map_f_self _ _ _
     change (homSingleToSingleStructureSheaf Rc _).f 0 ≫ _ = _
     let middleIso := HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
-      (RingedSite.internalHomSheaf (ringedSite Rc)
+      (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc)
         (_root_.SheafOfModules.unit (Tensor.ringSheaf (ringedSite Rc).O))
         (_root_.SheafOfModules.unit (Tensor.ringSheaf (ringedSite Rc).O)))
     let targetIso := HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
@@ -197,24 +197,24 @@ theorem homSingleStructureSheafComplexIso_unit_comp_eq_evaluation :
       ModuleCat.hom_ext (LinearMap.ext fun s => ?_))
     change (internalHomSheafUnitIso Rc
           (_root_.SheafOfModules.unit (Tensor.ringSheaf (ringedSite Rc).O))).hom.val.app (op U)
-        ((RingedSite.internalHomPre (ringedSite Rc)
+        ((AlgebraicGeometry.RingedSite.internalHomPre (ringedSite Rc)
             (HomologicalComplex.singleObjXIsoOfEq (ComplexShape.up ℤ) 0
               (_root_.SheafOfModules.unit (Tensor.ringSheaf (ringedSite Rc).O)) (-0)
               neg_zero).inv).val.app
           (op U)
-            ((RingedSite.homStructureSheafDegreeIso (ringedSite Rc)
-              (RingedSite.structureSheafComplex (ringedSite Rc))
+            ((AlgebraicGeometry.RingedSite.homStructureSheafDegreeIso (ringedSite Rc)
+              (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))
               (finite_support_single Rc
                 (_root_.SheafOfModules.unit (Tensor.ringSheaf (ringedSite Rc).O)) 0) 0).hom.val.app
                   (op U) s)) =
       (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
           (_root_.SheafOfModules.unit (Tensor.ringSheaf (ringedSite Rc).O))).hom.val.app (op U)
-        (((RingedSite.structureSheafHomEvaluation (ringedSite Rc)
-          (RingedSite.structureSheafComplex (ringedSite Rc))).f 0).val.app (op U) s)
+        (((AlgebraicGeometry.RingedSite.structureSheafHomEvaluation (ringedSite Rc)
+          (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))).f 0).val.app (op U) s)
     refine (internalHomSheafUnitIso_hom_val_app Rc
       (_root_.SheafOfModules.unit (Tensor.ringSheaf (ringedSite Rc).O)) U _).trans ?_
-    change ((RingedSite.homStructureSheafDegreeIso (ringedSite Rc)
-            (RingedSite.structureSheafComplex (ringedSite Rc))
+    change ((AlgebraicGeometry.RingedSite.homStructureSheafDegreeIso (ringedSite Rc)
+            (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))
             (finite_support_single Rc
               (_root_.SheafOfModules.unit (Tensor.ringSheaf (ringedSite Rc).O)) 0) 0).hom.val.app
           (op U) s).app (op (Over.mk (𝟙 U)))
@@ -222,8 +222,8 @@ theorem homSingleStructureSheafComplexIso_unit_comp_eq_evaluation :
           (_root_.SheafOfModules.unit (Tensor.ringSheaf (ringedSite Rc).O)) (-0)
           neg_zero).inv.val.app
             (op U) (1 : (Tensor.ringSheaf (ringedSite Rc).O).obj.obj (op U))) = _
-    rw [RingedSite.homStructureSheafDegreeIso_hom (ringedSite Rc)
-      (RingedSite.structureSheafComplex (ringedSite Rc))
+    rw [AlgebraicGeometry.RingedSite.homStructureSheafDegreeIso_hom (ringedSite Rc)
+      (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))
       (finite_support_single Rc (_root_.SheafOfModules.unit (Tensor.ringSheaf (ringedSite Rc).O))
         0) 0 rfl]
     rfl
@@ -241,43 +241,43 @@ unit section, and the augmentation into the resolution is invertible in the deri
 it cancels. -/
 theorem strictlyPerfectHomComparison_comp_derivedStructureSheafHomIso :
     strictlyPerfectHomComparison Rc
-          (RingedSite.structureSheafComplex (ringedSite Rc))
-          (RingedSite.structureSheafComplex (ringedSite Rc)) ≫
-        (RingedSite.derivedStructureSheafHomIso (ringedSite Rc)
-          (RingedSite.derivedStructureSheaf (ringedSite Rc))).hom =
-      DerivedCategory.Q.map (RingedSite.structureSheafHomEvaluation (ringedSite Rc)
-        (RingedSite.structureSheafComplex (ringedSite Rc))) := by
-  have : ((RingedSite.kInjectiveResolution (ringedSite Rc)).obj
-      (RingedSite.structureSheafComplex (ringedSite Rc))).IsKInjective :=
+          (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))
+          (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc)) ≫
+        (AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso (ringedSite Rc)
+          (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))).hom =
+      DerivedCategory.Q.map (AlgebraicGeometry.RingedSite.structureSheafHomEvaluation (ringedSite Rc)
+        (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))) := by
+  have : ((AlgebraicGeometry.RingedSite.kInjectiveResolution (ringedSite Rc)).obj
+      (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))).IsKInjective :=
     Stacks.Injectives.kInjectiveResolutionFunctor_obj_isKInjective _ _
   have : IsIso (DerivedCategory.Q.map
-      ((RingedSite.kInjectiveAugmentation (ringedSite Rc)).app
-        (RingedSite.structureSheafComplex (ringedSite Rc)))) := by
+      ((AlgebraicGeometry.RingedSite.kInjectiveAugmentation (ringedSite Rc)).app
+        (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc)))) := by
     rw [DerivedCategory.isIso_Q_map_iff_quasiIso]
     infer_instance
-  have hnat₁ := RingedSite.strictlyPerfectHomComparison_naturality_target (ringedSite Rc)
-    (derivedInternalHom Rc) (RingedSite.structureSheafComplex (ringedSite Rc))
-    (RingedSite.structureSheafComplex (ringedSite Rc))
-    ((RingedSite.kInjectiveResolution (ringedSite Rc)).obj
-      (RingedSite.structureSheafComplex (ringedSite Rc)))
-    ((RingedSite.kInjectiveAugmentation (ringedSite Rc)).app
-      (RingedSite.structureSheafComplex (ringedSite Rc)))
-  have hnat₂ := RingedSite.derivedStructureSheafHomIso_naturality (ringedSite Rc)
-    (DerivedCategory.Q.map ((RingedSite.kInjectiveAugmentation (ringedSite Rc)).app
-      (RingedSite.structureSheafComplex (ringedSite Rc))))
-  have hki := RingedSite.strictlyPerfectHomComparison_eq_homComparison_inv (ringedSite Rc)
-    (derivedInternalHom Rc) (RingedSite.structureSheafComplex (ringedSite Rc))
-    ((RingedSite.kInjectiveResolution (ringedSite Rc)).obj
-      (RingedSite.structureSheafComplex (ringedSite Rc)))
-  have hmodel := RingedSite.derivedStructureSheafHomIso_model (ringedSite Rc)
-    ((RingedSite.kInjectiveResolution (ringedSite Rc)).obj
-      (RingedSite.structureSheafComplex (ringedSite Rc)))
-  have hev := RingedSite.structureSheafHomEvaluation_naturality (ringedSite Rc)
-    ((RingedSite.kInjectiveAugmentation (ringedSite Rc)).app
-      (RingedSite.structureSheafComplex (ringedSite Rc)))
+  have hnat₁ := AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison_naturality_target (ringedSite Rc)
+    (derivedInternalHom Rc) (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))
+    (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))
+    ((AlgebraicGeometry.RingedSite.kInjectiveResolution (ringedSite Rc)).obj
+      (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc)))
+    ((AlgebraicGeometry.RingedSite.kInjectiveAugmentation (ringedSite Rc)).app
+      (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc)))
+  have hnat₂ := AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso_naturality (ringedSite Rc)
+    (DerivedCategory.Q.map ((AlgebraicGeometry.RingedSite.kInjectiveAugmentation (ringedSite Rc)).app
+      (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))))
+  have hki := AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison_eq_homComparison_inv (ringedSite Rc)
+    (derivedInternalHom Rc) (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))
+    ((AlgebraicGeometry.RingedSite.kInjectiveResolution (ringedSite Rc)).obj
+      (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc)))
+  have hmodel := AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso_model (ringedSite Rc)
+    ((AlgebraicGeometry.RingedSite.kInjectiveResolution (ringedSite Rc)).obj
+      (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc)))
+  have hev := AlgebraicGeometry.RingedSite.structureSheafHomEvaluation_naturality (ringedSite Rc)
+    ((AlgebraicGeometry.RingedSite.kInjectiveAugmentation (ringedSite Rc)).app
+      (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc)))
   refine (cancel_mono (DerivedCategory.Q.map
-    ((RingedSite.kInjectiveAugmentation (ringedSite Rc)).app
-      (RingedSite.structureSheafComplex (ringedSite Rc))))).mp ?_
+    ((AlgebraicGeometry.RingedSite.kInjectiveAugmentation (ringedSite Rc)).app
+      (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))))).mp ?_
   refine (Category.assoc _ _ _).trans ?_
   refine (congrArg (fun t => _ ≫ t) hnat₂.symm).trans ?_
   refine (Category.assoc _ _ _).symm.trans ?_
@@ -287,10 +287,10 @@ theorem strictlyPerfectHomComparison_comp_derivedStructureSheafHomIso :
   refine (congrArg (fun t => _ ≫ (_ ≫ t)) hmodel).trans ?_
   refine (congrArg (fun t => _ ≫ t)
     (Iso.inv_hom_id_assoc
-      (RingedSite.derivedSheafHomComparison (ringedSite Rc)
-        (RingedSite.structureSheafComplex (ringedSite Rc))
-        ((RingedSite.kInjectiveResolution (ringedSite Rc)).obj
-          (RingedSite.structureSheafComplex (ringedSite Rc)))) _)).trans ?_
+      (AlgebraicGeometry.RingedSite.derivedSheafHomComparison (ringedSite Rc)
+        (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))
+        ((AlgebraicGeometry.RingedSite.kInjectiveResolution (ringedSite Rc)).obj
+          (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc)))) _)).trans ?_
   refine (DerivedCategory.Q.map_comp _ _).symm.trans ?_
   exact (congrArg DerivedCategory.Q.map hev).trans (DerivedCategory.Q.map_comp _ _)
 
@@ -308,7 +308,7 @@ the two morphisms of complexes agree by
 identification is pinned against the comparison by
 `Stacks.SheafOfModules.strictlyPerfectHomComparison_comp_derivedStructureSheafHomIso`. -/
 theorem derivedSheafHomSingleStructureSheafIso_unit_eq
-    [IsInvertible Rc.obj (_root_.structureSheaf Rc).property
+    [IsInvertible Rc.obj (Stacks.structureSheaf Rc).property
       (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite Rc).O))] :
     (derivedSheafHomSingleStructureSheafIso Rc
           (_root_.SheafOfModules.unit
@@ -318,19 +318,19 @@ theorem derivedSheafHomSingleStructureSheafIso_unit_eq
             (internalHomSheafUnitIso Rc
               (_root_.SheafOfModules.unit
                 (Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite Rc).O))).hom) =
-      (RingedSite.derivedStructureSheafHomIso (ringedSite Rc)
-        (RingedSite.derivedStructureSheaf (ringedSite Rc))).hom := by
+      (AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso (ringedSite Rc)
+        (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))).hom := by
   have comparisonIsIso : IsIso (strictlyPerfectHomComparison Rc
-      (RingedSite.structureSheafComplex (ringedSite Rc))
-      (RingedSite.structureSheafComplex (ringedSite Rc))) :=
+      (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))
+      (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))) :=
     strictlyPerfectHomComparison_isIso_of_isInvertible Rc 0
       (_root_.SheafOfModules.unit (Tensor.ringSheaf (ringedSite Rc).O))
-      (RingedSite.structureSheafComplex (ringedSite Rc))
+      (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))
   have hb : (derivedSheafHomSingleStructureSheafIso Rc
         (_root_.SheafOfModules.unit (Tensor.ringSheaf (ringedSite Rc).O))).hom =
       inv (strictlyPerfectHomComparison Rc
-          (RingedSite.structureSheafComplex (ringedSite Rc))
-          (RingedSite.structureSheafComplex (ringedSite Rc))) ≫
+          (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))
+          (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))) ≫
         DerivedCategory.Q.map (homSingleStructureSheafComplexIso Rc
           (_root_.SheafOfModules.unit (Tensor.ringSheaf (ringedSite Rc).O))).hom := rfl
   refine (congrArg (fun t => t ≫ _) hb).trans ?_
@@ -341,8 +341,8 @@ theorem derivedSheafHomSingleStructureSheafIso_unit_eq
   refine (congrArg (fun t => _ ≫ t)
     (strictlyPerfectHomComparison_comp_derivedStructureSheafHomIso Rc).symm).trans ?_
   exact (@asIso _ _ _ _ (strictlyPerfectHomComparison Rc
-    (RingedSite.structureSheafComplex (ringedSite Rc))
-    (RingedSite.structureSheafComplex (ringedSite Rc))) comparisonIsIso).inv_hom_id_assoc _
+    (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))
+    (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))) comparisonIsIso).inv_hom_id_assoc _
 
 end Stacks.SheafOfModules
 

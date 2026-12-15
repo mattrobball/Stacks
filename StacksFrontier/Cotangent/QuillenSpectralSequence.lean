@@ -209,13 +209,15 @@ proved outright live in `StacksFrontier.Cotangent.SurjectionSiteConormal`,
 * [Stacks Project, Tag 012W](https://stacks.math.columbia.edu/tag/012W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A)
 
@@ -442,7 +444,7 @@ structure QuillenSpectralSequenceData where
   negative first degree. -/
   pageOne_isZero (p q : ℤ) (hp : p < 0) : IsZero ((sequence.page 1).X (p, q))
   /-- The spectral sequence abuts to `Tor^A_{-p-q}(B, B)`. -/
-  abutment : SpectralSequence.AbutsTo sequence (torAbutment A B)
+  abutment : CategoryTheory.SpectralSequence.AbutsTo sequence (torAbutment A B)
 
 /-- **The `E₁`-page display of [Stacks, Tag 08RG] is zero below its antidiagonal.**  For
 `0 < p + q` the homological degree `-p - q` is negative, where there is no homology. -/
@@ -521,7 +523,7 @@ structure QuillenFiltrationData where
   complex : CochainComplex.Filtered (ModuleCat.{u} B)
   /-- The filtration is finite in every degree, which is what makes the spectral sequence
   converge ([Stacks, Tag 012W]). -/
-  isDegreewiseFinite : complex.filtration.IsDegreewiseFinite
+  isDegreewiseFinite : (CategoryTheory.Filtration.IsDegreewiseFinite complex.filtration)
   /-- The filtration is the whole complex in nonpositive filtration degrees, which is what makes
   the spectral sequence concentrated in `p ≥ 0`. -/
   filtrationSubobject_eq_top (p n : ℤ) (hp : p ≤ 0) :
@@ -541,7 +543,7 @@ nonpositive filtration degrees. -/
 def QuillenFiltrationData.toQuillenSpectralSequenceData (D : QuillenFiltrationData A B) :
     QuillenSpectralSequenceData A B where
   sequence :=
-    (CochainComplex.Filtered.spectralSequenceFunctor.obj D.complex).shiftStart (by omega)
+    (CategoryTheory.SpectralSequence.shiftStart (CochainComplex.Filtered.spectralSequenceFunctor.obj D.complex) (by omega))
   pageOneIso p q := D.pageOneIso p q
   pageOne_isZero p q hp :=
     CochainComplex.Filtered.isZero_page_of_lt_of_eq_top D.complex
@@ -560,3 +562,4 @@ theorem nonempty_quillenSpectralSequenceData_of_nonempty_quillenFiltrationData
 end CommAlgCat
 
 end
+end Stacks

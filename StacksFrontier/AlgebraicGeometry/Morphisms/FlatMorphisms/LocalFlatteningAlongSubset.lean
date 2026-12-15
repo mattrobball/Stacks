@@ -40,7 +40,8 @@ Stacks 05PI, and the input of Stacks 0CWP.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -124,12 +125,12 @@ private theorem isOpen_forall_flatOverAt_above {X S : Scheme.{u}}
     (f : X ⟶ S) [LocallyOfFinitePresentation f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFinitePresentation]
     (I : S.IdealSheafData) :
-    IsOpen {x : X | ∀ y : (pullback f I.subschemeι : Scheme.{u}),
+    IsOpen {x : X | ∀ y : (Limits.pullback f I.subschemeι : Scheme.{u}),
       pullback.fst f I.subschemeι y = x →
       AlgebraicGeometry.IsFlatOverAt (pullback.snd f I.subschemeι).toLRSHom.toShHom
         ((modulePullback (pullback.fst f I.subschemeι).toLRSHom.toShHom).obj F) y} := by
   classical
-  have hopen : IsOpen {y : (pullback f I.subschemeι : Scheme.{u}) |
+  have hopen : IsOpen {y : (Limits.pullback f I.subschemeι : Scheme.{u}) |
       AlgebraicGeometry.IsFlatOverAt (pullback.snd f I.subschemeι).toLRSHom.toShHom
         ((modulePullback (pullback.fst f I.subschemeι).toLRSHom.toShHom).obj F) y} :=
     @AlgebraicGeometry.isOpen_setOf_isFlatOverAt_modulePullback _ _ _ _ _ _ _ _
@@ -147,7 +148,7 @@ module `F` on `X`: after the base change along `g : T ⟶ S`, the pulled-back mo
 `T` at every point of `X_T` above `t` whose image in `X` lies in `E`. -/
 def FlatAlongAfter {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (E : Set X) {T : Scheme.{u}}
     (g : T ⟶ S) (t : T) : Prop :=
-  ∀ y : pullback (C := Scheme.{u}) f g, pullback.snd f g y = t → pullback.fst f g y ∈ E →
+  ∀ y : Limits.pullback (C := Scheme.{u}) f g, pullback.snd f g y = t → pullback.fst f g y ∈ E →
     AlgebraicGeometry.IsFlatOverAt (pullback.snd f g).toLRSHom.toShHom
       ((modulePullback (pullback.fst f g).toLRSHom.toShHom).obj F) y
 
@@ -156,7 +157,7 @@ private theorem flatAlongAfter_iff_of_pointwise {A : Type u} [CommRing A] [IsLoc
     (J : E → (Spec (.of A)).IdealSheafData)
     (hJ : ∀ (x : E) {T : Scheme.{u}} (g : T ⟶ Spec (.of A)) (t : T),
       g t = IsLocalRing.closedPoint A →
-        ((∀ y : pullback (C := Scheme.{u}) f g, pullback.snd f g y = t →
+        ((∀ y : Limits.pullback (C := Scheme.{u}) f g, pullback.snd f g y = t →
             pullback.fst f g y = x.val →
               AlgebraicGeometry.IsFlatOverAt (pullback.snd f g).toLRSHom.toShHom
                 ((modulePullback (pullback.fst f g).toLRSHom.toShHom).obj F) y) ↔
@@ -235,7 +236,7 @@ theorem exists_finitePresentation_idealSheafData_flatAlongAfter_iff (A : Type u)
     exists_finitePresentation_closedSubscheme_flatOverAt_iff_factorStalk
       f F x.val s (hE x.val x.property) (hfp _) (hstalk _)
   choose J hJfp hJ using H
-  let U (x : E) : Set X := {z | ∀ y : (pullback f (J x).subschemeι : Scheme.{u}),
+  let U (x : E) : Set X := {z | ∀ y : (Limits.pullback f (J x).subschemeι : Scheme.{u}),
     pullback.fst f (J x).subschemeι y = z →
     AlgebraicGeometry.IsFlatOverAt (pullback.snd f (J x).subschemeι).toLRSHom.toShHom
       ((modulePullback (pullback.fst f (J x).subschemeι).toLRSHom.toShHom).obj F) y}
@@ -355,3 +356,4 @@ theorem flatAlongAfter_iff_of_isPullback {X S T P : Scheme.{u}} {f : X ⟶ S} {g
       (H y' ((hsnd y').symm.trans hy) ((hfst y') ▸ hyE))
 
 end AlgebraicGeometry.LocalFlattening
+end Stacks

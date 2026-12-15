@@ -44,18 +44,19 @@ over `A[k]` with lift classes over `k[k]`, is the class of the connecting arrow
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
 universe u v
 
 variable (Λ A k : Type u) [CommRing Λ] [CommRing A] [Field k] [Algebra Λ A] [Algebra A k]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A))) (hAk : B.Contains (Spec (.of k)))
-variable {X : Type v} [Category X] (p : X ⥤ BigFppfOver B S hS) (x : X)
+variable {X : Type v} [Category X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
-  (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp)
   (hΩ : B.Contains (Spec (squareZeroRing A (differentialsModule Λ A))))
   (hk : B.Contains (Spec (squareZeroRing A (ModuleCat.of A k))))
   (hkk : B.Contains (Spec (squareZeroRing k (ModuleCat.of k k))))
@@ -130,7 +131,7 @@ than at the concrete modules it is used at below) and proved by `rfl`, matching
 `squareZeroOverBaseMap_spec`'s own proof: both `squareZeroOverMap` and `BigFppfOver.toScheme`'s
 action on morphisms unfold, definitionally, straight to the stated `Spec.map`. -/
 theorem squareZeroOverMap_toScheme_spec {M N : SiteModule A B} (f : M ⟶ N) :
-    (BigFppfOver.toScheme B S hS).map (squareZeroOverMap A B S hS toS f) =
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (squareZeroOverMap A B S hS toS f) =
       Spec.map (squareZeroRingMap A B f) :=
   rfl
 
@@ -166,7 +167,7 @@ theorem squareZeroOverBaseMap_comp_squareZeroOverMap {M₀ N₀ : SiteModule A B
       squareZeroOverBaseMap (algebraMap A k) B S hS toS
           (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) rfl N₀ P ψ hψ ≫
         squareZeroOverMap A B S hS toS g := by
-  apply (BigFppfOver.toScheme B S hS).map_injective
+  apply (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_injective
   rw [Functor.map_comp, squareZeroOverBaseMap_spec, squareZeroOverBaseMap_spec,
     squareZeroOverMap_toScheme_spec,
     show squareZeroRingMap A B g = CommRingCat.ofHom (TrivSqZeroExt.map g.hom.hom).toRingHom
@@ -223,10 +224,10 @@ theorem squareZeroOverBaseMap_eq_comp_squareZeroOverMap (θ : Ω[A⁄Λ] →ₗ[
 
 section SquareLiftClassesWitness
 
-open CategoryTheory.Functor CategoryTheory.Limits
+open _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits
 
 variable {C : Type*} [Category C] {D : Type*} [Category D] (q : D ⥤ C)
-  (c : q.ChoiceOfPullbacks) (hq : q.IsFiberedInGroupoids) {U V W Z : C}
+  (c : (CategoryTheory.Functor.ChoiceOfPullbacks q)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) {U V W Z : C}
   (α : U ⟶ V) (β : U ⟶ W) (γ : V ⟶ Z) (δ : W ⟶ Z) (hc : α ≫ γ = β ≫ δ)
 
 /-- **Prerequisite for Stacks 07YM.** Characterizes `squareLiftClassesEquiv`'s action on an
@@ -272,7 +273,7 @@ end SquareLiftClassesWitness
 
 section ClassEquation
 
-open CategoryTheory.Functor CategoryTheory.Limits
+open _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits
 
 include B S hS toS hA hAk x hx hp hRS hΩ hkk baseMap baseFactorization in
 /-- **Prerequisite for Stacks 07YM.** The connecting arrow
@@ -292,7 +293,7 @@ theorem canonicalDualNumbersConnectingArrow_mem_fiber (θ : Ω[A⁄Λ] →ₗ[A]
     (Under.post p).obj (Under.mk
         (canonicalDualNumbersConnectingArrow Λ A k B S hS toS hA hAk p x hx hp hRS hΩ hkk
           baseMap baseFactorization θ y φ hφ)) =
-      Under.mk (eqToHom (((Functor.chosenPullbacks p).pullbackFunctor
+      Under.mk (eqToHom (((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor
           (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
             (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj
                 ⟨x, hx⟩).property ≫
@@ -319,7 +320,7 @@ theorem canonicalDualNumbersConnectingArrow_mem_fiber (θ : Ω[A⁄Λ] →ₗ[A]
           (⟨ModuleCat.of k k, hkk⟩ : SiteModule k B))
         (canonicalDualNumbersConnectingArrow Λ A k B S hS toS hA hAk p x hx hp hRS hΩ hkk
           baseMap baseFactorization θ y φ hφ)) =
-    eqToHom (((Functor.chosenPullbacks p).pullbackFunctor
+    eqToHom (((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor
         (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
           (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj ⟨x, hx⟩).property ≫
       squareZeroArrow k B S hS (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hAk
@@ -460,7 +461,7 @@ theorem canonicalFieldBaseChangeEquiv_canonicalTangentMap (θ : Ω[A⁄Λ] →�
     rw [← Category.assoc, hψ₀fac]
     exact hΦfac
   obtain ⟨b₁, ρ, hb₁eq, hρSC, hρfac⟩ := exists_isStronglyCartesian_squareLiftClassesEquiv_apply p
-    (Functor.chosenPullbacks p) hp
+    (CategoryTheory.Functor.chosenPullbacks p) hp
     (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
       (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)
     (squareZeroArrow k B S hS (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hAk
@@ -481,7 +482,7 @@ theorem canonicalFieldBaseChangeEquiv_canonicalTangentMap (θ : Ω[A⁄Λ] →�
     (Functor.Fiber.mk hx) b'
   have hkey : canonicalFieldBaseChangeEquiv A k B S hS toS hA p x hx hp hRS hk hAk hkk
       (Quotient.mk _ b') = Quotient.mk _ b₁ := by
-    change squareLiftClassesEquiv p (Functor.chosenPullbacks p)
+    change squareLiftClassesEquiv p (CategoryTheory.Functor.chosenPullbacks p)
         (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
           (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)
         (squareZeroArrow k B S hS (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hAk
@@ -527,7 +528,7 @@ theorem canonicalFieldBaseChangeEquiv_canonicalTangentMap (θ : Ω[A⁄Λ] →�
     have step1 := (Category.assoc b₁.val.hom ρ Y).symm
     have step2 := congrArg (· ≫ Y) hρfac
     have step3 := (step1.trans step2).trans (Category.assoc _ _ _)
-    have step4 := congrArg ((Functor.chosenPullbacks p).map
+    have step4 := congrArg ((CategoryTheory.Functor.chosenPullbacks p).map
         (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
           (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)
         (Functor.Fiber.mk hx) ≫ ·) hψΦfac
@@ -554,3 +555,4 @@ theorem canonicalFieldBaseChangeEquiv_canonicalTangentMap (θ : Ω[A⁄Λ] →�
 end ClassEquation
 
 end Deformation.Artin
+end Stacks

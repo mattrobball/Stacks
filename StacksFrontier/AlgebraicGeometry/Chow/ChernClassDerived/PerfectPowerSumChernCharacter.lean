@@ -144,7 +144,7 @@ theorem perfectPowerSum_eq_powerSumComplex (hE : HasDefinedChernClasses E)
   let H : EnvelopePresentation E :=
     { Y := X
       f := 𝟙 X
-      envelope := ⟨inferInstance, isCompletelyDecomposed_id X⟩
+      envelope := ⟨inferInstance, AlgebraicGeometry.isCompletelyDecomposed_id X⟩
       P := P
       locallyBounded := hP
       representation :=

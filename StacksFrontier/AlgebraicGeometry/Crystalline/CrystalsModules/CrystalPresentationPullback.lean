@@ -177,6 +177,7 @@ locally.  That observation is recorded here; the assembly itself is still not pe
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -186,7 +187,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -201,12 +202,12 @@ variable {S : GlobalCrystallineSituation.{u}}
 private theorem hasGlobalPresentation_of_presentation_map {X Y : Type u} [TopologicalSpace X]
     [TopologicalSpace Y] {R : Sheaf (Opens.grothendieckTopology X) RingCat.{u}}
     {R' : Sheaf (Opens.grothendieckTopology Y) RingCat.{u}} {M : SheafOfModules.{u} R}
-    {N : SheafOfModules.{u} R'} (h : N.HasGlobalPresentation)
+    {N : SheafOfModules.{u} R'} (h : (Stacks.SheafOfModules.HasGlobalPresentation N))
     (f : N.Presentation → M.Presentation) :
-    M.HasGlobalPresentation := by
+    (Stacks.SheafOfModules.HasGlobalPresentation M) := by
   have : ∀ N : SheafOfModules.{u} R', Small.{u} N.sections :=
     fun N ↦ SheafOfModules.small_sections_of_univLE N
-  exact (f h.nonempty_presentation_of_small_sections.some).hasGlobalPresentation
+  exact (Stacks.SheafOfModules.Presentation.hasGlobalPresentation (f h.nonempty_presentation_of_small_sections.some))
 
 namespace Thickening
 
@@ -234,8 +235,8 @@ there; the transport itself is
 `Crystalline.GlobalCrystallineSituation.Thickening.presentationModuleRestrictionSheaf`. -/
 theorem hasGlobalPresentation_moduleRestrictionSheaf_of_isIso_moduleComparisonSheaf (g : A ⟶ B)
     (hg : IsIso (moduleComparisonSheaf M g))
-    (h : (moduleRestrictionSheaf M B).HasGlobalPresentation) :
-    (moduleRestrictionSheaf M A).HasGlobalPresentation :=
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation (moduleRestrictionSheaf M B))) :
+    (Stacks.SheafOfModules.HasGlobalPresentation (moduleRestrictionSheaf M A)) :=
   hasGlobalPresentation_of_presentation_map h (presentationModuleRestrictionSheaf M g hg)
 
 end Thickening
@@ -256,7 +257,7 @@ identity functor. -/
 theorem hasGlobalPresentation_moduleRestrictionSheaf_of_isAffine
     {M : SheafOfModules.{u} (crystallineStructureSheaf S)} (hM : IsLocallyQuasiCoherent M)
     (B : Thickening S) [IsAffine B.thickening.target.scheme] :
-    (Thickening.moduleRestrictionSheaf M B).HasGlobalPresentation :=
+    (Stacks.SheafOfModules.HasGlobalPresentation (Thickening.moduleRestrictionSheaf M B)) :=
   SheafOfModules.HasGlobalPresentation.of_iso
     ((Stacks.Sheaves.RingedPoint.sheafRestrictScalarsCompIsoId
         (Thickening.ringRestrictionSheafStructureIso B).inv
@@ -275,8 +276,8 @@ implication itself is not proved; see the module documentation. -/
 theorem hasGlobalPresentation_moduleRestrictionSheaf_of_isSheafCrystal
     (M : SheafOfModules.{u} (crystallineStructureSheaf S)) (hM : IsSheafCrystal M)
     {A B : Thickening S} (g : A ⟶ B)
-    (h : (Thickening.moduleRestrictionSheaf M B).HasGlobalPresentation) :
-    (Thickening.moduleRestrictionSheaf M A).HasGlobalPresentation :=
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation (Thickening.moduleRestrictionSheaf M B))) :
+    (Stacks.SheafOfModules.HasGlobalPresentation (Thickening.moduleRestrictionSheaf M A)) :=
   Thickening.hasGlobalPresentation_moduleRestrictionSheaf_of_isIso_moduleComparisonSheaf M g
     (hM A B g) h
 
@@ -298,7 +299,7 @@ conclusion the tag's direction (2) ⇒ (1) asks for; see the module documentatio
 theorem hasGlobalPresentation_moduleRestrictionSheaf_of_isSheafCrystal_isAffine
     {M : SheafOfModules.{u} (crystallineStructureSheaf S)} (hlqc : IsLocallyQuasiCoherent M)
     (hcrys : IsSheafCrystal M) {A B : Thickening S} [IsAffine B.thickening.target.scheme]
-    (g : A ⟶ B) : (Thickening.moduleRestrictionSheaf M A).HasGlobalPresentation :=
+    (g : A ⟶ B) : (Stacks.SheafOfModules.HasGlobalPresentation (Thickening.moduleRestrictionSheaf M A)) :=
   hasGlobalPresentation_moduleRestrictionSheaf_of_isSheafCrystal M hcrys g
     (hasGlobalPresentation_moduleRestrictionSheaf_of_isAffine hlqc B)
 
@@ -327,8 +328,8 @@ noncomputable def presentationModuleRestrictionSheaf (g : A ⟶ B)
 invertible comparison map**, on the small crystalline site. -/
 theorem hasGlobalPresentation_moduleRestrictionSheaf_of_isIso_moduleComparisonSheaf (g : A ⟶ B)
     (hg : IsIso (moduleComparisonSheaf M g))
-    (h : (moduleRestrictionSheaf M B).HasGlobalPresentation) :
-    (moduleRestrictionSheaf M A).HasGlobalPresentation :=
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation (moduleRestrictionSheaf M B))) :
+    (Stacks.SheafOfModules.HasGlobalPresentation (moduleRestrictionSheaf M A)) :=
   hasGlobalPresentation_of_presentation_map h (presentationModuleRestrictionSheaf M g hg)
 
 end CohomologyRestriction
@@ -341,8 +342,8 @@ takes on the big site. -/
 theorem hasGlobalPresentation_moduleRestrictionSheaf_of_isSheafCrystal
     (M : SheafOfModules.{u} (structureSheaf S)) (hM : IsSheafCrystal M)
     {A B : CrystallineThickening S} (g : A ⟶ B)
-    (h : (CohomologyRestriction.moduleRestrictionSheaf M B).HasGlobalPresentation) :
-    (CohomologyRestriction.moduleRestrictionSheaf M A).HasGlobalPresentation :=
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation (CohomologyRestriction.moduleRestrictionSheaf M B))) :
+    (Stacks.SheafOfModules.HasGlobalPresentation (CohomologyRestriction.moduleRestrictionSheaf M A)) :=
   CohomologyRestriction.hasGlobalPresentation_moduleRestrictionSheaf_of_isIso_moduleComparisonSheaf
     M g (hM A B g) h
 
@@ -359,7 +360,7 @@ quasi-coherent in the sense of Mathlib by
 theorem hasGlobalPresentation_moduleRestrictionSheaf_of_isAffine
     {M : SheafOfModules.{u} (structureSheaf S)} (hM : IsLocallyQuasiCoherent M)
     (B : CrystallineThickening S) [IsAffine B.obj.thickening.target.scheme] :
-    (CohomologyRestriction.moduleRestrictionSheaf M B).HasGlobalPresentation :=
+    (Stacks.SheafOfModules.HasGlobalPresentation (CohomologyRestriction.moduleRestrictionSheaf M B)) :=
   SheafOfModules.HasGlobalPresentation.of_iso
     ((Stacks.Sheaves.RingedPoint.sheafRestrictScalarsCompIsoId
         (Thickening.ringRestrictionSheafStructureIso B.obj).inv
@@ -380,7 +381,7 @@ theorem hasGlobalPresentation_moduleRestrictionSheaf_of_isSheafCrystal_isAffine
     {M : SheafOfModules.{u} (structureSheaf S)} (hlqc : IsLocallyQuasiCoherent M)
     (hcrys : IsSheafCrystal M) {A B : CrystallineThickening S}
     [IsAffine B.obj.thickening.target.scheme] (g : A ⟶ B) :
-    (CohomologyRestriction.moduleRestrictionSheaf M A).HasGlobalPresentation :=
+    (Stacks.SheafOfModules.HasGlobalPresentation (CohomologyRestriction.moduleRestrictionSheaf M A)) :=
   hasGlobalPresentation_moduleRestrictionSheaf_of_isSheafCrystal M hcrys g
     (hasGlobalPresentation_moduleRestrictionSheaf_of_isAffine hlqc B)
 
@@ -389,3 +390,4 @@ end SmallSite
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

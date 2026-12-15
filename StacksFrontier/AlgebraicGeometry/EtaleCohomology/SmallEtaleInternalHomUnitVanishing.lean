@@ -54,19 +54,21 @@ reason.
 * [Stacks Project, Tag 01XB](https://stacks.math.columbia.edu/tag/01XB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.Topology.hasExt_sheafOpens
 
-variable (B : BigEtaleSite.{u}) (T : Scheme.{u}) (hT : B.Contains T)
+variable (B : BigEtaleSite.{u}) (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T)
   [AlgebraicGeometry.IsAffine T]
-  (G : SheafOfModules.{u} (structureSheaf B T hT)) [G.IsQuasicoherentOnSite]
+  (G : SheafOfModules.{u} (structureSheaf B T hT)) [(SheafOfModules.IsQuasicoherentOnSite G)]
   [HasSheafify (topology B T hT) AddCommGrpCat.{u + 1}]
   [HasExt.{w} (Sheaf (topology B T hT) AddCommGrpCat.{u + 1})]
 
@@ -93,3 +95,4 @@ theorem subsingleton_sheafH_one_toSheafSheafHomUnit :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

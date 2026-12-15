@@ -23,9 +23,10 @@ irreducible components. If the canonical map `𝒪_{S, f x} ⟶ 𝒪_{X, x}` is 
 * [Stacks Project, Tag 09NH](https://stacks.math.columbia.edu/tag/09NH)
 -/
 
+namespace Stacks
 public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -80,7 +81,7 @@ components, then the morphism is an open immersion near `x`. -/
 @[stacks 09NH]
 public theorem exists_isOpenImmersion_res_of_isIso_stalkMap
     {X S : Scheme.{u}} (f : X ⟶ S) (x : X)
-    [IsReduced S] [LocallyOfFiniteType f]
+    [AlgebraicGeometry.IsReduced S] [LocallyOfFiniteType f]
     (hcomponents : (irreducibleComponents S).Finite)
     (hstalk : IsIso (f.stalkMap x)) :
     ∃ U : X.Opens, x ∈ U ∧ IsOpenImmersion (U.ι ≫ f) := by
@@ -247,3 +248,4 @@ public theorem exists_isOpenImmersion_res_of_isIso_stalkMap
 end AlgebraicGeometry
 
 end
+end Stacks

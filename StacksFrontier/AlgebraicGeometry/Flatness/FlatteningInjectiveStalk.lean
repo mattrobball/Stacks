@@ -55,13 +55,15 @@ the identification of the stalk of a pullback with a base change is
 * [Stacks Project, Tag 05AP](https://stacks.math.columbia.edu/tag/05AP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For a flat morphism `g : X' ⟶ X` and an `𝒪_X`-module `F`, the stalk at `g x'` of the
 canonical map `F ⟶ g_* g^* F` is injective.
@@ -71,12 +73,12 @@ faithfully flat, and the composite of the stalk of the unit with the comparison 
 a pushforward is the base change `F_{g x'} ⟶ F_{g x'} ⊗_{𝒪_{X, g x'}} 𝒪_{X', x'}`, injective by
 Stacks tag 05CK. -/
 theorem stalk_pullbackPushforwardUnit_injective_of_flat
-    {X' X : Scheme.{u}} (g : X' ⟶ X) [Flat g] (F : X.Modules) (x' : X') :
+    {X' X : AlgebraicGeometry.Scheme.{u}} (g : X' ⟶ X) [AlgebraicGeometry.Flat g] (F : X.Modules) (x' : X') :
     Function.Injective
       (((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} (g x')).map
-        ((Scheme.Modules.toPresheaf X).map
-          ((Scheme.Modules.pullbackPushforwardAdjunction g).unit.app F))).hom) := by
-  let P := (Scheme.Modules.pullback g).obj F
+        ((AlgebraicGeometry.Scheme.Modules.toPresheaf X).map
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).unit.app F))).hom) := by
+  let P := (AlgebraicGeometry.Scheme.Modules.pullback g).obj F
   let fbase := (g.toLRSHom.toShHom).hom.base
   let b := fbase x'
   let R := X.presheaf.stalk b
@@ -88,15 +90,15 @@ theorem stalk_pullbackPushforwardUnit_injective_of_flat
     PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
       (R := X.presheaf) F.val b
   have hff : φ.FaithfullyFlat := by
-    have : Module.Flat R S := Flat.stalkMap g x'
+    have : Module.Flat R S := AlgebraicGeometry.Flat.stalkMap g x'
     have : IsLocalHom (algebraMap R S) := inferInstanceAs (IsLocalHom (g.stalkMap x').hom)
     exact Module.FaithfullyFlat.of_flat_of_isLocalHom
   let eData := RingedSpaceModuleAdjunction.exists_modulePullbackStalkLinearEquiv
     g.toLRSHom.toShHom F x'
   let e := eData.choose
   let unitStalk := (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} b).map
-    ((Scheme.Modules.toPresheaf X).map
-      ((Scheme.Modules.pullbackPushforwardAdjunction g).unit.app F))
+    ((AlgebraicGeometry.Scheme.Modules.toPresheaf X).map
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).unit.app F))
   let pushStalk := TopCat.Presheaf.stalkPushforward AddCommGrpCat.{u}
     fbase P.val.presheaf x'
   let k := unitStalk ≫ pushStalk
@@ -104,20 +106,20 @@ theorem stalk_pullbackPushforwardUnit_injective_of_flat
       AddCommGrpCat.of (TensorProduct R S M) := AddCommGrpCat.ofHom e.toAddMonoidHom
   let tensorMap : M ⟶ AddCommGrpCat.of (TensorProduct R S M) :=
     AddCommGrpCat.ofHom (TensorProduct.mk R S M (1 : S)).toAddMonoidHom
-  have hpush : ((Scheme.Modules.pushforward g).obj P).presheaf =
+  have hpush : ((AlgebraicGeometry.Scheme.Modules.pushforward g).obj P).presheaf =
       (TopCat.Presheaf.pushforward AddCommGrpCat.{u} fbase).obj P.presheaf := rfl
   cases hpush
   have hcomp : k ≫ eMap = tensorMap := by
     refine TopCat.Presheaf.stalk_hom_ext
-      ((Scheme.Modules.toPresheaf X).obj ((𝟭 X.Modules).obj F)) fun U hxU => ?_
+      ((AlgebraicGeometry.Scheme.Modules.toPresheaf X).obj ((𝟭 X.Modules).obj F)) fun U hxU => ?_
     ext s
     simp only [k, unitStalk]
     have hunit := TopCat.Presheaf.stalkFunctor_map_germ_apply
       (C := AddCommGrpCat.{u}) U b hxU
-      ((Scheme.Modules.toPresheaf X).map
-        ((Scheme.Modules.pullbackPushforwardAdjunction g).unit.app F)) s
+      ((AlgebraicGeometry.Scheme.Modules.toPresheaf X).map
+        ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).unit.app F)) s
     have hpush := congrArg (fun k => k.hom
-      ((((Scheme.Modules.pullbackPushforwardAdjunction g).unit.app F).app U) s))
+      ((((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).unit.app F).app U) s))
       (TopCat.Presheaf.stalkPushforward_germ (C := AddCommGrpCat.{u}) fbase P.presheaf U x' hxU)
     exact (congrArg (fun z => eMap.hom (pushStalk.hom z)) hunit).trans
       ((congrArg eMap.hom hpush).trans (eData.choose_spec U hxU s))
@@ -134,13 +136,13 @@ Nothing is assumed of `G`. The section is presented as a map `i : 𝒪_X ⟶ F`;
 quasi-coherent submodule of `F` on which `q` vanishes, so by Stacks tag 05AN it has no weakly
 associated point, hence vanishes by Stacks tag 05AP. -/
 theorem image_eq_zero_of_stalk_injective_on_weaklyAssociatedPoints
-    {X : Scheme.{u}} [IsAffine X] {A F G : X.Modules}
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] {A F G : X.Modules}
     [A.IsQuasicoherent] [F.IsQuasicoherent]
     (i : A ⟶ F) (q : F ⟶ G)
     (hiq : i ≫ q = 0)
     (hinj : ∀ x : X, x ∈ Stacks.Divisors.weaklyAssociatedPoints F →
       Function.Injective ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
-        ((Scheme.Modules.toPresheaf X).map q)).hom) :
+        ((AlgebraicGeometry.Scheme.Modules.toPresheaf X).map q)).hom) :
     i = 0 := by
   classical
   let I := Abelian.image i
@@ -163,7 +165,7 @@ theorem image_eq_zero_of_stalk_injective_on_weaklyAssociatedPoints
     refine ⟨fun hx => ?_, by simp⟩
     have hqinj := hinj x (hsub hx)
     let St := TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x
-    let Q := Scheme.Modules.toPresheaf X
+    let Q := AlgebraicGeometry.Scheme.Modules.toPresheaf X
     let tι := St.map (Q.map ι)
     have hmonoTι : Mono ((PresheafOfModules.toPresheaf X.ringCatSheaf.obj).map ι.val) :=
       @OXModule.mono_val_of_mono _ I F ι (inferInstanceAs (Mono (Abelian.image.ι i)))
@@ -186,7 +188,7 @@ theorem image_eq_zero_of_stalk_injective_on_weaklyAssociatedPoints
     _ = 0 := by rw [hιzero, comp_zero]
 
 /-- A map of `𝒪_X`-modules commutes with restriction of sections to a smaller open. -/
-private theorem app_map_restrict {X : Scheme.{u}} {F G : X.Modules} (q : F ⟶ G) {U V : X.Opens}
+private theorem app_map_restrict {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules} (q : F ⟶ G) {U V : X.Opens}
     (h : U ≤ V) (s : F.presheaf.obj (Opposite.op V)) :
     (q.app U).hom (F.presheaf.map (homOfLE h).op s) =
       G.presheaf.map (homOfLE h).op ((q.app V).hom s) :=
@@ -196,11 +198,11 @@ private theorem app_map_restrict {X : Scheme.{u}} {F G : X.Modules} (q : F ⟶ G
 injective at every weakly associated point of `F` is injective on global sections. Nothing is
 assumed of `G`. -/
 theorem appTop_injective_of_stalk_injective_on_weaklyAssociatedPoints
-    {X : Scheme.{u}} [IsAffine X] {F G : X.Modules} [F.IsQuasicoherent]
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] {F G : X.Modules} [F.IsQuasicoherent]
     (q : F ⟶ G)
     (hinj : ∀ x : X, x ∈ Stacks.Divisors.weaklyAssociatedPoints F →
       Function.Injective ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
-        ((Scheme.Modules.toPresheaf X).map q)).hom) :
+        ((AlgebraicGeometry.Scheme.Modules.toPresheaf X).map q)).hom) :
     Function.Injective (q.app ⊤).hom := by
   refine (injective_iff_map_eq_zero (q.app ⊤).hom).mpr fun s hs => ?_
   let t : F.sections := F.val.sectionsMk
@@ -227,13 +229,13 @@ theorem appTop_injective_of_stalk_injective_on_weaklyAssociatedPoints
 
 /-- Injectivity of a stalk map is inherited by the restriction of a map of modules to an open
 subscheme. -/
-theorem stalk_injective_restrict {X Y : Scheme.{u}} (j : X ⟶ Y)
-    [IsOpenImmersion j] {F G : Y.Modules} (q : F ⟶ G) (x : X)
+theorem stalk_injective_restrict {X Y : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ Y)
+    [AlgebraicGeometry.IsOpenImmersion j] {F G : Y.Modules} (q : F ⟶ G) (x : X)
     (hq : Function.Injective ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} (j x)).map
-      ((Scheme.Modules.toPresheaf Y).map q)).hom) :
+      ((AlgebraicGeometry.Scheme.Modules.toPresheaf Y).map q)).hom) :
     Function.Injective ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
-      ((Scheme.Modules.toPresheaf X).map ((Scheme.Modules.restrictFunctor j).map q))).hom := by
-  let e := Scheme.Modules.restrictStalkNatIso j x
+      ((AlgebraicGeometry.Scheme.Modules.toPresheaf X).map ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).map q))).hom := by
+  let e := AlgebraicGeometry.Scheme.Modules.restrictStalkNatIso j x
   intro a b hab
   apply (ConcreteCategory.bijective_of_isIso (e.hom.app F)).1
   apply hq
@@ -248,11 +250,11 @@ This is `AlgebraicGeometry.mono_of_stalk_injective_on_weaklyAssociatedPoints` wi
 quasi-coherence hypothesis on the target removed; the argument runs on the image of a section
 rather than on the kernel of `q`. -/
 theorem mono_of_stalk_injective_on_weaklyAssociatedPoints_of_source_quasicoherent
-    {X : Scheme.{u}} {F G : X.Modules} [F.IsQuasicoherent]
+    {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules} [F.IsQuasicoherent]
     (q : F ⟶ G)
     (hinj : ∀ x : X, x ∈ Stacks.Divisors.weaklyAssociatedPoints F →
       Function.Injective ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
-        ((Scheme.Modules.toPresheaf X).map q)).hom) :
+        ((AlgebraicGeometry.Scheme.Modules.toPresheaf X).map q)).hom) :
     Mono q := by
   have happ (U : X.Opens) : Function.Injective (q.app U).hom := by
     apply (injective_iff_map_eq_zero (q.app U).hom).mpr
@@ -260,23 +262,24 @@ theorem mono_of_stalk_injective_on_weaklyAssociatedPoints_of_source_quasicoheren
     apply TopCat.Presheaf.section_ext ⟨F.presheaf, F.isSheaf⟩ U s 0
     intro x hx
     obtain ⟨V, hV, hxV, hVU⟩ := Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens hx
-    let j := Scheme.Opens.ι (X := X) V
-    let qV := (Scheme.Modules.restrictFunctor j).map q
-    have : IsAffine (Scheme.Opens.toScheme (X := X) V) := hV
+    let j := AlgebraicGeometry.Scheme.Opens.ι (X := X) V
+    let qV := (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).map q
+    have : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Scheme.Opens.toScheme (X := X) V) := hV
     have hinjV : Function.Injective (qV.app ⊤).hom :=
       appTop_injective_of_stalk_injective_on_weaklyAssociatedPoints qV (fun y hy ↦
         stalk_injective_restrict j q y (hinj (j y)
           ((isWeaklyAssociatedPoint_restrict_iff j F y).mp hy)))
-    have hImage : j ''ᵁ (⊤ : (Scheme.Opens.toScheme (X := X) V).Opens) = V := by simp [j]
+    have hImage : j ''ᵁ (⊤ : (AlgebraicGeometry.Scheme.Opens.toScheme (X := X) V).Opens) = V := by simp [j]
     have hqV : Function.Injective (q.app (j ''ᵁ ⊤)).hom := hinjV
     rw [hImage] at hqV
     have hzero : F.presheaf.map (homOfLE hVU).op s = 0 := by
       apply hqV
       rw [app_map_restrict q hVU s, hs, map_zero, map_zero]
     rw [← F.presheaf.germ_res_apply (homOfLE hVU) x hxV s, hzero, map_zero, map_zero]
-  exact (Scheme.Modules.toPresheaf X).mono_of_mono_map
+  exact (AlgebraicGeometry.Scheme.Modules.toPresheaf X).mono_of_mono_map
     ((NatTrans.mono_iff_mono_app _).mpr fun U ↦ ConcreteCategory.mono_of_injective _ (happ U.unop))
 
 end AlgebraicGeometry
 
 end
+end Stacks

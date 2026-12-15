@@ -49,19 +49,19 @@ variable {𝒜 : Type u} [Category.{v} 𝒜] [Preadditive 𝒜] [HasBinaryBiprod
   (β : G₁ ⋙ forget AddCommGrpCat ≅ G₂ ⋙ forget AddCommGrpCat)
 
 /-- The component of `β`, as a map of the underlying sets. -/
-abbrev natIsoOfForgetFun (F : 𝒜) : G₁.obj F → G₂.obj F := fun t ↦ β.hom.app F t
+abbrev _root_.Stacks.AddCommGrpCat.natIsoOfForgetFun (F : 𝒜) : G₁.obj F → G₂.obj F := fun t ↦ β.hom.app F t
 
 omit [Preadditive 𝒜] [HasBinaryBiproducts 𝒜] [G₁.Additive] [G₂.Additive] in
 /-- The components of `β` are natural. -/
-theorem natIsoOfForgetFun_naturality {X Y : 𝒜} (g : X ⟶ Y) (t : G₁.obj X) :
-    natIsoOfForgetFun G₁ G₂ β Y (G₁.map g t) = G₂.map g (natIsoOfForgetFun G₁ G₂ β X t) :=
+theorem _root_.Stacks.AddCommGrpCat.natIsoOfForgetFun_naturality {X Y : 𝒜} (g : X ⟶ Y) (t : G₁.obj X) :
+    Stacks.AddCommGrpCat.natIsoOfForgetFun G₁ G₂ β Y (G₁.map g t) = G₂.map g (Stacks.AddCommGrpCat.natIsoOfForgetFun G₁ G₂ β X t) :=
   ConcreteCategory.congr_hom (β.hom.naturality g) t
 
 /-- **A natural bijection between the underlying sets of two additive functors to abelian groups
 is additive.** -/
-theorem map_add_of_natIso (F : 𝒜) (x y : G₁.obj F) :
-    natIsoOfForgetFun G₁ G₂ β F (x + y) =
-      natIsoOfForgetFun G₁ G₂ β F x + natIsoOfForgetFun G₁ G₂ β F y := by
+theorem _root_.Stacks.AddCommGrpCat.map_add_of_natIso (F : 𝒜) (x y : G₁.obj F) :
+    Stacks.AddCommGrpCat.natIsoOfForgetFun G₁ G₂ β F (x + y) =
+      Stacks.AddCommGrpCat.natIsoOfForgetFun G₁ G₂ β F x + Stacks.AddCommGrpCat.natIsoOfForgetFun G₁ G₂ β F y := by
   let z : G₁.obj (F ⊞ F) := G₁.map biprod.inl x + G₁.map biprod.inr y
   have key : ∀ p : F ⊞ F ⟶ F,
       G₁.map p z = G₁.map (biprod.inl ≫ p) x + G₁.map (biprod.inr ≫ p) y := by
@@ -71,19 +71,19 @@ theorem map_add_of_natIso (F : 𝒜) (x y : G₁.obj F) :
   have hsnd : G₁.map biprod.snd z = y := by simp [key]
   have h₁ : x + y = G₁.map (biprod.fst + biprod.snd) z := by
     rw [CategoryTheory.Functor.map_add, hom_add_apply, hfst, hsnd]
-  rw [h₁, natIsoOfForgetFun_naturality, CategoryTheory.Functor.map_add, hom_add_apply,
-    ← natIsoOfForgetFun_naturality, ← natIsoOfForgetFun_naturality, hfst, hsnd]
+  rw [h₁, Stacks.AddCommGrpCat.natIsoOfForgetFun_naturality, CategoryTheory.Functor.map_add, hom_add_apply,
+    ← Stacks.AddCommGrpCat.natIsoOfForgetFun_naturality, ← Stacks.AddCommGrpCat.natIsoOfForgetFun_naturality, hfst, hsnd]
 
 /-- **A natural bijection between the underlying sets of two additive functors to abelian groups
 is a natural isomorphism of the functors.** -/
-def natIsoOfForget : G₁ ≅ G₂ :=
+def _root_.Stacks.AddCommGrpCat.natIsoOfForget : G₁ ≅ G₂ :=
   NatIso.ofComponents (fun F ↦ AddEquiv.toAddCommGrpIso
-    { toFun := natIsoOfForgetFun G₁ G₂ β F
+    { toFun := Stacks.AddCommGrpCat.natIsoOfForgetFun G₁ G₂ β F
       invFun := fun t ↦ β.inv.app F t
       left_inv := fun t ↦ ConcreteCategory.congr_hom (β.hom_inv_id_app F) t
       right_inv := fun t ↦ ConcreteCategory.congr_hom (β.inv_hom_id_app F) t
-      map_add' := map_add_of_natIso G₁ G₂ β F })
-    (fun g ↦ by ext t; exact natIsoOfForgetFun_naturality G₁ G₂ β g t)
+      map_add' := Stacks.AddCommGrpCat.map_add_of_natIso G₁ G₂ β F })
+    (fun g ↦ by ext t; exact Stacks.AddCommGrpCat.natIsoOfForgetFun_naturality G₁ G₂ β g t)
 
 end AddCommGrpCat
 
@@ -92,11 +92,11 @@ namespace CategoryTheory.Sheaf
 variable {C : Type w} [SmallCategory C] (J : GrothendieckTopology C)
 
 /-- Global sections of abelian sheaves are additive, preserving binary products. -/
-instance Γ_additive : (Sheaf.Γ J AddCommGrpCat.{w}).Additive :=
+instance _root_.Stacks.CategoryTheory.Sheaf.Γ_additive : (Sheaf.Γ J AddCommGrpCat.{w}).Additive :=
   Functor.additive_of_preserves_binary_products _
 
 /-- Global sections of abelian sheaves are left exact, being a right adjoint. -/
-instance Γ_preservesFiniteLimits : PreservesFiniteLimits (Sheaf.Γ J AddCommGrpCat.{w}) :=
+instance _root_.Stacks.CategoryTheory.Sheaf.Γ_preservesFiniteLimits : PreservesFiniteLimits (Sheaf.Γ J AddCommGrpCat.{w}) :=
   haveI : PreservesLimitsOfSize.{0, 0} (Sheaf.Γ J AddCommGrpCat.{w}) :=
     (constantSheafΓAdj J AddCommGrpCat.{w}).rightAdjoint_preservesLimits
   PreservesLimitsOfSize.preservesFiniteLimits _
@@ -104,7 +104,7 @@ instance Γ_preservesFiniteLimits : PreservesFiniteLimits (Sheaf.Γ J AddCommGrp
 /-- **Global sections of an abelian sheaf, as a set, are the global sections of its underlying
 sheaf of sets**: both are limits of the underlying presheaves, and forgetting the group structure
 preserves limits. -/
-def ΓForgetIso :
+def _root_.Stacks.CategoryTheory.Sheaf.ΓForgetIso :
     Sheaf.Γ J AddCommGrpCat.{w} ⋙ forget AddCommGrpCat ≅
       sheafCompose J (forget AddCommGrpCat.{w}) ⋙ Sheaf.Γ J (Type w) :=
   Functor.isoWhiskerRight (Sheaf.ΓNatIsoLim J AddCommGrpCat.{w}) _ ≪≫
@@ -132,12 +132,12 @@ def abelianPushforwardΓIso :
     abelianPushforward J f ⋙ Sheaf.Γ K AddCommGrpCat.{w} ≅ Sheaf.Γ J AddCommGrpCat.{w} :=
   haveI : PreservesFiniteLimits f.inverseImage := f.preservesFiniteLimits
   AddCommGrpCat.natIsoOfForget _ _
-    (Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ (Sheaf.ΓForgetIso K) ≪≫
+    (Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ (CategoryTheory.Sheaf.ΓForgetIso K) ≪≫
       (Functor.associator _ _ _).symm ≪≫
       Functor.isoWhiskerRight (abelianPushforward_forgetIso J f) _ ≪≫
       Functor.associator _ _ _ ≪≫
       Functor.isoWhiskerLeft _ (Stacks.ConstantSheaf.globalSectionsIsoOfAdjunction f.adj) ≪≫
-      (Sheaf.ΓForgetIso J).symm)
+      (CategoryTheory.Sheaf.ΓForgetIso J).symm)
 
 end Stacks.Topos.AbelianPushforward
 

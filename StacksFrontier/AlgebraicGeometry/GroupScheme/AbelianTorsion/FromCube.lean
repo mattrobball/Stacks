@@ -142,9 +142,9 @@ namespace AlgebraicGeometry.IsAbelianVariety
 algebraically closed, `A` an abelian variety over `k` and `n ≥ 1` invertible in `k`,
 `A(k)[n] ≃+ (ℤ/nℤ)^{2 dim A}`. This is `Stacks.Groupoids.nonempty_torsionBy_addEquiv_pi_zmod`. -/
 @[sga "3 XVII 4.5"]
-theorem nonempty_torsionBy_points_addEquiv_pi_zmod_of_isUnit
+theorem _root_.Stacks.AlgebraicGeometry.IsAbelianVariety.nonempty_torsionBy_points_addEquiv_pi_zmod_of_isUnit
     {k : Type u} [Field k] [IsAlgClosed k] (A : Over (Spec (.of k))) [GrpObj A]
-    [IsAbelianVariety k A] (n : ℕ) (hn : 1 ≤ n) (hnk : IsUnit (n : k)) :
+    [Stacks.AlgebraicGeometry.IsAbelianVariety k A] (n : ℕ) (hn : 1 ≤ n) (hnk : IsUnit (n : k)) :
     letI : IsCommMonObj A := isCommMonObj_of_isProper_of_geometricallyIntegral A
     Nonempty (Submodule.torsionBy ℤ (Additive (𝟙_ (Over (Spec (.of k))) ⟶ A)) (n : ℤ) ≃+
       (Fin (2 * Stacks.Groupoids.abelianVarietyDimension A) → ZMod n)) :=

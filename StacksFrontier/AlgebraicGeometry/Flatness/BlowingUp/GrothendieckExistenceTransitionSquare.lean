@@ -60,9 +60,10 @@ only.
 * [Stacks Project, Tag 0B54](https://stacks.math.columbia.edu/tag/0B54)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward
   derivedAdjunction)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
@@ -72,6 +73,7 @@ open Stacks.Cohomology.DerivedProjectionFormula
 universe u
 
 namespace AlgebraicGeometry.GrothendieckExistence
+open scoped _root_.AlgebraicGeometry
 
 /-- A reassociation, in a bare category. -/
 private theorem comp_eq_of_comp_eq {𝒞 : Type*} [Category 𝒞] {P₀ P₁ P₂ P₃ P₄ P₅ P₆ : 𝒞}
@@ -81,8 +83,8 @@ private theorem comp_eq_of_comp_eq {𝒞 : Type*} [Category 𝒞] {P₀ P₁ P�
   subst h₂
   simp [h₁]
 
-variable {X' X'' X : Scheme.{u}} (t : X' ⟶ X'') {F'' : X''.Modules} {F' : X'.Modules}
-  (φ : (Scheme.Modules.pullback t).obj F'' ≅ F')
+variable {X' X'' X : AlgebraicGeometry.Scheme.{u}} (t : X' ⟶ X'') {F'' : X''.Modules} {F' : X'.Modules}
+  (φ : (AlgebraicGeometry.Scheme.Modules.pullback t).obj F'' ≅ F')
 
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- **`Lt^*(F''[0]) ⟶ F'[0]` induced by `φ : t^* F'' ≅ F'`**: the comparison of the derived with
@@ -158,12 +160,12 @@ attribute [local instance 10000] HasDerivedCategory.standard in
 degree zero, then `(t_* F')[0] ≅ Rt_*(F'[0])`. This is
 `Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedAdjunction_unit_app_single_comp` and the
 naturality of `closedImmersionDerivedPushforwardSingleIso`. -/
-theorem derivedAdjunction_unit_app_single_comp_derivedSingleTransitionOf [IsClosedImmersion t] :
+theorem derivedAdjunction_unit_app_single_comp_derivedSingleTransitionOf [AlgebraicGeometry.IsClosedImmersion t] :
     derivedUnitSingle t F'' ≫
       (derivedPushforward t.toLRSHom.toShHom).map (derivedSingleTransitionOf t φ) =
     (DerivedCategory.singleFunctor X''.Modules 0).map
-        ((Scheme.Modules.pullbackPushforwardAdjunction t).unit.app F'' ≫
-          (Scheme.Modules.pushforward t).map φ.hom) ≫
+        ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction t).unit.app F'' ≫
+          (AlgebraicGeometry.Scheme.Modules.pushforward t).map φ.hom) ≫
       (closedImmersionDerivedPushforwardSingleIso t).hom.app F' :=
   unit_chase (DerivedCategory.singleFunctor X''.Modules 0)
     (derivedPushforward t.toLRSHom.toShHom) _ _ _ _ _ _ _ _ (derivedSingleTransitionOf_eq t φ)
@@ -176,27 +178,27 @@ variable (i' : X'' ⟶ X) (i : X' ⟶ X) (h : t ≫ i' = i)
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- `(i_* F)[0] ⟶ Ri_*(F[0])`, the component of `closedImmersionDerivedPushforwardSingleIso` at
 `F`, typed by `(i_* F)[0]` and `Ri_*(F[0])` rather than through the composite functors. -/
-def closedImmersionSingleMap {Y' Y : Scheme.{u}} (j : Y' ⟶ Y) [IsClosedImmersion j]
+def closedImmersionSingleMap {Y' Y : AlgebraicGeometry.Scheme.{u}} (j : Y' ⟶ Y) [AlgebraicGeometry.IsClosedImmersion j]
     (G : Y'.Modules) :
-    (DerivedCategory.singleFunctor Y.Modules 0).obj ((Scheme.Modules.pushforward j).obj G) ⟶
+    (DerivedCategory.singleFunctor Y.Modules 0).obj ((AlgebraicGeometry.Scheme.Modules.pushforward j).obj G) ⟶
       (derivedPushforward j.toLRSHom.toShHom).obj
         ((DerivedCategory.singleFunctor Y'.Modules 0).obj G) :=
   (closedImmersionDerivedPushforwardSingleIso j).hom.app G
 
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- Naturality of `(i'_* -)[0] ≅ Ri'_*(-[0])` at the adjoint of `φ`. -/
-private theorem single_naturality_adjoint [IsClosedImmersion i'] :
+private theorem single_naturality_adjoint [AlgebraicGeometry.IsClosedImmersion i'] :
     (DerivedCategory.singleFunctor X.Modules 0).map
-        ((Scheme.Modules.pushforward i').map
-          ((Scheme.Modules.pullbackPushforwardAdjunction t).unit.app F'' ≫
-            (Scheme.Modules.pushforward t).map φ.hom)) ≫
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i').map
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction t).unit.app F'' ≫
+            (AlgebraicGeometry.Scheme.Modules.pushforward t).map φ.hom)) ≫
       (closedImmersionDerivedPushforwardSingleIso i').hom.app
-        ((Scheme.Modules.pushforward t).obj F') =
+        ((AlgebraicGeometry.Scheme.Modules.pushforward t).obj F') =
     (closedImmersionDerivedPushforwardSingleIso i').hom.app F'' ≫
       (derivedPushforward i'.toLRSHom.toShHom).map
         ((DerivedCategory.singleFunctor X''.Modules 0).map
-          ((Scheme.Modules.pullbackPushforwardAdjunction t).unit.app F'' ≫
-            (Scheme.Modules.pushforward t).map φ.hom)) :=
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction t).unit.app F'' ≫
+            (AlgebraicGeometry.Scheme.Modules.pushforward t).map φ.hom)) :=
   (closedImmersionDerivedPushforwardSingleIso i').hom.naturality _
 
 attribute [local instance 10000] HasDerivedCategory.standard in
@@ -206,14 +208,14 @@ attribute [local instance 10000] HasDerivedCategory.standard in
 `(i'_* F'')[0] ≅ Ri'_*(F''[0])` followed by `Ri'_*` of the derived unit at `F''[0]` and of
 `Rt_*` of `derivedSingleTransitionOf t φ`, and the composition isomorphism
 `Ri'_* Rt_* ≅ Ri_*`. -/
-theorem singleFunctor_map_pushforwardTransition_comp [IsClosedImmersion t] [IsClosedImmersion i']
-    [IsClosedImmersion i] :
+theorem singleFunctor_map_pushforwardTransition_comp [AlgebraicGeometry.IsClosedImmersion t] [AlgebraicGeometry.IsClosedImmersion i']
+    [AlgebraicGeometry.IsClosedImmersion i] :
     (DerivedCategory.singleFunctor X.Modules 0).map
-        ((Scheme.Modules.pushforward i').map
-            ((Scheme.Modules.pullbackPushforwardAdjunction t).unit.app F'' ≫
-              (Scheme.Modules.pushforward t).map φ.hom) ≫
-          (Scheme.Modules.pushforwardComp t i').hom.app F' ≫
-          (Scheme.Modules.pushforwardCongr h).hom.app F') ≫
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i').map
+            ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction t).unit.app F'' ≫
+              (AlgebraicGeometry.Scheme.Modules.pushforward t).map φ.hom) ≫
+          (AlgebraicGeometry.Scheme.Modules.pushforwardComp t i').hom.app F' ≫
+          (AlgebraicGeometry.Scheme.Modules.pushforwardCongr h).hom.app F') ≫
       closedImmersionSingleMap i F' =
     closedImmersionSingleMap i' F'' ≫
       (derivedPushforward i'.toLRSHom.toShHom).map
@@ -297,7 +299,7 @@ private theorem derivedPushforwardCompIso_eqToIso_spelling
     (hk : t.toLRSHom.toShHom ≫ i'.toLRSHom.toShHom = i.toLRSHom.toShHom) :
     (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforwardCompIso
         t.toLRSHom.toShHom i'.toLRSHom.toShHom ≪≫
-      eqToIso (congrArg (fun h : @Quiver.Hom RingedSpace.{u, u} _
+      eqToIso (congrArg (fun h : @Quiver.Hom AlgebraicGeometry.RingedSpace.{u, u} _
           X'.toLocallyRingedSpace.toSheafedSpace X.toLocallyRingedSpace.toSheafedSpace =>
             derivedPushforward h) hk)) =
     (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforwardCompIso
@@ -323,19 +325,19 @@ It is `chase_sheaf` with the projection formula against the unit
 its naturality in the source and its compatibility with composition
 (`Stacks.Cohomology.DerivedProjectionFormula.projectionFormulaMap_comp_of_comp_eq`), from the
 degree-zero square `singleFunctor_map_pushforwardTransition_comp`. -/
-theorem tensor_pushforwardTransition_comp_projectionFormula [IsClosedImmersion t]
-    [IsClosedImmersion i'] [IsClosedImmersion i] (E : DerivedCategory X.Modules)
+theorem tensor_pushforwardTransition_comp_projectionFormula [AlgebraicGeometry.IsClosedImmersion t]
+    [AlgebraicGeometry.IsClosedImmersion i'] [AlgebraicGeometry.IsClosedImmersion i] (E : DerivedCategory X.Modules)
     (σ : (derivedPullback t.toLRSHom.toShHom).obj
         ((DerivedCategory.singleFunctor X''.Modules 0).obj F'') ⟶
       (DerivedCategory.singleFunctor X'.Modules 0).obj F')
     (hσ : σ = derivedSingleTransitionOf t φ) :
     ((derivedTensorProductFunctor X.toRingedSpace.sheaf).map
           ((DerivedCategory.singleFunctor X.Modules 0).map
-            ((Scheme.Modules.pushforward i').map
-                ((Scheme.Modules.pullbackPushforwardAdjunction t).unit.app F'' ≫
-                  (Scheme.Modules.pushforward t).map φ.hom) ≫
-              (Scheme.Modules.pushforwardComp t i').hom.app F' ≫
-              (Scheme.Modules.pushforwardCongr h).hom.app F'))).app E ≫
+            ((AlgebraicGeometry.Scheme.Modules.pushforward i').map
+                ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction t).unit.app F'' ≫
+                  (AlgebraicGeometry.Scheme.Modules.pushforward t).map φ.hom) ≫
+              (AlgebraicGeometry.Scheme.Modules.pushforwardComp t i').hom.app F' ≫
+              (AlgebraicGeometry.Scheme.Modules.pushforwardCongr h).hom.app F'))).app E ≫
         (((derivedTensorProductFunctor X.toRingedSpace.sheaf).map
             (closedImmersionSingleMap i F')).app E ≫
           Stacks.Cohomology.DerivedProjectionFormula.projectionFormulaMap i.toLRSHom.toShHom
@@ -403,7 +405,7 @@ theorem tensor_pushforwardTransition_comp_projectionFormula [IsClosedImmersion t
   exact chase_atoms _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ S₂R E₅ E₃
     ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforwardCompIso
         t.toLRSHom.toShHom i'.toLRSHom.toShHom ≪≫
-      eqToIso (congrArg (fun h : @Quiver.Hom RingedSpace.{u, u} _
+      eqToIso (congrArg (fun h : @Quiver.Hom AlgebraicGeometry.RingedSpace.{u, u} _
           X'.toLocallyRingedSpace.toSheafedSpace X.toLocallyRingedSpace.toSheafedSpace =>
             derivedPushforward h) hsh)).hom.naturality _)
     (chase_leg (derivedPushforward i'.toLRSHom.toShHom)
@@ -414,3 +416,4 @@ theorem tensor_pushforwardTransition_comp_projectionFormula [IsClosedImmersion t
 end AlgebraicGeometry.GrothendieckExistence
 
 end
+end Stacks

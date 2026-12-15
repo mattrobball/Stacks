@@ -33,6 +33,7 @@ cohomology of `Lq^*ω^•_{X/S}` is `q^*ω_{X/S}`, and reading it on the scheme 
 * [Stacks Project, Tag 0BS2](https://stacks.math.columbia.edu/tag/0BS2)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 -- This file uses the locally small derived-category models below, which are not
@@ -42,11 +43,12 @@ attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.C1764Prereq
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -71,11 +73,11 @@ theorem nonempty_baseChangeModule_dualizingSheafOfComplex_iso {X : CurveFamily B
     Nonempty (Space.baseChangeModule B integerBase hZ (X.dualizingSheafOfComplex D) V q ≅
       Stacks.Duality.dualizingSheafOverField (CurveFamily.fibreMap B hZ X s v)) := by
   have := h.isProper
-  have : IsProper ((BigFppfOver.toScheme B integerBase hZ).map v) := h.isProper
+  have : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map v) := h.isProper
   have sq := C1764Prereq.isPullback_fibre h
-  have : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj
       (CurveFamily.residuePoint B hZ X s)) :=
-    inferInstanceAs (IsAffine (Spec (.of
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of
       (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField s))))
   have hLE : @DerivedCategory.IsLE _ _ _ (HasDerivedCategory.standard _) D.ω (-1) :=
     (@DerivedCategory.isLE_iff _ _ _ (HasDerivedCategory.standard _) _ _).2 fun i hi =>
@@ -100,3 +102,4 @@ theorem nonempty_baseChangeModule_dualizingSheafOfComplex_iso {X : CurveFamily B
 end AlgebraicGeometry.C1764Prereq
 
 end
+end Stacks

@@ -36,15 +36,17 @@ square of algebraic spaces is cartesian, `X = Y ×_{Y'} X'`.
 * [Stacks Project, Tag 083Q](https://stacks.math.columbia.edu/tag/083Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X' Y' : AlgebraicSpaces B S hS} (X : ClosedSubspaces B S hS X'.obj)
     (Y : ClosedSubspaces B S hS Y'.obj) (g : X' ⟶ Y')
     (f : (⟨X.val.toFunctor, X.property.1⟩ : AlgebraicSpaces B S hS) ⟶
@@ -60,15 +62,15 @@ theorem isFlat_and_isPullback_of_chartSquare
     {U' V' U₀ V₀ : BigFppfOver B S hS} (a' : yoneda.obj U' ⟶ X'.obj)
     (b' : yoneda.obj V' ⟶ Y'.obj) (α : U' ⟶ V') (j : U₀ ⟶ U') (k : V₀ ⟶ V') (f₀ : U₀ ⟶ V₀)
     (p : yoneda.obj U₀ ⟶ X.val.toFunctor) (q : yoneda.obj V₀ ⟶ Y.val.toFunctor)
-    (ha'S : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (ha'S : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a')
-    (ha'E : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha'E : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a')
-    (hb'E : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hb'E : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf b')
     (hα : a' ≫ g.hom = yoneda.map α ≫ b')
     (hpU : IsPullback p (yoneda.map j) X.val.ι a') (hpV : IsPullback q (yoneda.map k) Y.val.ι b')
-    (hflatα : Flat ((BigFppfOver.toScheme B S hS).map α))
+    (hflatα : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map α))
     (hpb : IsPullback ((BigFppfOver.toScheme B S hS).map j)
       ((BigFppfOver.toScheme B S hS).map f₀) ((BigFppfOver.toScheme B S hS).map α)
       ((BigFppfOver.toScheme B S hS).map k)) :
@@ -121,7 +123,7 @@ theorem isFlat_and_isPullback_of_chartSquare
         Subtype.ext (congrArg (fun z : (Y.val.preimage g.hom).toFunctor.obj T => z.val) hxy)
     have _ : IsIso ψ := (Sheaf.isLocallyBijective_iff_isIso ψ).1 ⟨hi, hloc⟩
     exact (sheafToPresheaf J (Type u)).map_isIso ψ
-  have hpre0 := Subfunctor.isPullback_preimage g.hom Y.val
+  have hpre0 := CategoryTheory.Subfunctor.isPullback_preimage g.hom Y.val
   have hpre := hpre0.flip
   have hcart : IsPullback X.val.ι f.hom g.hom Y.val.ι := by
     refine hpre.of_iso (asIso φ).symm (Iso.refl _) (Iso.refl _) (Iso.refl _)
@@ -138,3 +140,4 @@ theorem isFlat_and_isPullback_of_chartSquare
 end AlgebraicGeometry.Space
 
 end
+end Stacks

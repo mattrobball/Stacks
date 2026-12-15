@@ -40,21 +40,23 @@ open.
 * [Stacks Project, Tag 01WU](https://stacks.math.columbia.edu/tag/01WU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Stacks.Divisors
+open _root_.CategoryTheory Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Restriction preserves nonzerodivisors.**  A nonzerodivisor of the ring of sections of an
 affine open `U` of a scheme restricts to a nonzerodivisor of the ring of sections of every open
 `V ≤ U`.  The stalks of `X` along `U` are localizations of `Γ(X, U)`, in which a nonzerodivisor
 stays one, and a section of `𝒪_X(V)` vanishes as soon as all its germs do. -/
-theorem isRegular_res_of_isAffineOpen {U : X.Opens} (hU : IsAffineOpen U) {f : Γ(X, U)}
+theorem isRegular_res_of_isAffineOpen {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {f : Γ(X, U)}
     (hf : IsRegular f) {V : X.Opens} (hVU : V ≤ U) :
     IsRegular ((X.presheaf.map (homOfLE hVU).op).hom f) := by
   have h : Function.Injective
@@ -74,7 +76,7 @@ theorem isEffectiveCartierDivisor_mul (I J : X.IdealSheafData)
     exists_affineOpen_ideal_eq_span_of_isEffectiveCartierDivisor I hI x
   obtain ⟨V, hV, hxV, g, hg, hJg⟩ :=
     exists_affineOpen_ideal_eq_span_of_isEffectiveCartierDivisor J hJ x
-  obtain ⟨f₀, g₀, hfg, hxW⟩ := exists_basicOpen_le_affine_inter hU hV x ⟨hxU, hxV⟩
+  obtain ⟨f₀, g₀, hfg, hxW⟩ := AlgebraicGeometry.exists_basicOpen_le_affine_inter hU hV x ⟨hxU, hxV⟩
   set W : X.affineOpens := X.affineBasicOpen (U := ⟨U, hU⟩) f₀ with hW
   have hWU : W ≤ (⟨U, hU⟩ : X.affineOpens) := X.affineBasicOpen_le (V := ⟨U, hU⟩) f₀
   have hWV : W ≤ (⟨V, hV⟩ : X.affineOpens) :=
@@ -90,3 +92,4 @@ theorem isEffectiveCartierDivisor_mul (I J : X.IdealSheafData)
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -53,13 +53,15 @@ direct image of `ε_S` is restriction along the identity functor and is fully fa
 * [Stacks Project, Tag 0DDL](https://stacks.math.columbia.edu/tag/0DDL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (S : B.Schemes)
 
@@ -67,10 +69,10 @@ variable (B : BigFppfSite.{u}) (S : B.Schemes)
 they are fppf covering families by `AlgebraicGeometry.BigFppfSite.isFppfCovering_of_isCovering`,
 and the fppf precoverage of schemes is contained in the fpqc precoverage. -/
 public theorem BigFppfSite.precoverage_le_fpqcPrecoverage_comap :
-    B.precoverage ≤ Scheme.fpqcPrecoverage.comap B.inclusion := by
+    B.precoverage ≤ AlgebraicGeometry.Scheme.fpqcPrecoverage.comap B.inclusion := by
   intro X R hR
   rw [Precoverage.mem_comap_iff]
-  refine Scheme.fppfPrecoverage_le_fpqcPrecoverage _ ?_
+  refine AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage _ ?_
   obtain ⟨E, rfl, hE⟩ := hR
   have h2 := B.isFppfCovering_of_isCovering hE
   rw [IsFppfCovering, Precoverage.mem_comap_iff, PreZeroHypercover.presieve₀,
@@ -82,7 +84,7 @@ public theorem BigFppfSite.precoverage_le_fpqcPrecoverage_comap :
 `S`: localise `AlgebraicGeometry.BigFppfSite.precoverage_le_fpqcPrecoverage_comap` at `S`. -/
 public theorem BigFppfSite.topology_over_le_fpqcPrecoverage_comap_toGrothendieck :
     B.topology.over S ≤
-      (Scheme.fpqcPrecoverage.comap
+      (AlgebraicGeometry.Scheme.fpqcPrecoverage.comap
         (BigEtaleOver.toScheme (associatedBigEtaleSite B) S.obj S.property)).toGrothendieck := by
   refine (Stacks.Sites.over_mono
     (Precoverage.toGrothendieck_mono (B.precoverage_le_fpqcPrecoverage_comap)) S).trans ?_
@@ -92,7 +94,7 @@ public theorem BigFppfSite.topology_over_le_fpqcPrecoverage_comap_toGrothendieck
 chosen site satisfies the big fppf sheaf condition over `S`. -/
 public theorem isSheaf_bigFppfOver_of_isSheaf_fpqc_comap
     (P : (BigEtaleOver (associatedBigEtaleSite B) S.obj S.property)ᵒᵖ ⥤ Type (u + 1))
-    (h : Presheaf.IsSheaf ((Scheme.fpqcPrecoverage.comap
+    (h : Presheaf.IsSheaf ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap
       (BigEtaleOver.toScheme (associatedBigEtaleSite B) S.obj S.property)).toGrothendieck) P) :
     Presheaf.IsSheaf (B.topology.over S) P := by
   rw [isSheaf_iff_isSheaf_of_type] at h ⊢
@@ -135,3 +137,4 @@ public theorem isIso_fppfToBigEtale_unit_app
 end AlgebraicGeometry
 
 end
+end Stacks

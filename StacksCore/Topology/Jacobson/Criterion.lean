@@ -17,6 +17,7 @@ public import Mathlib.Topology.JacobsonSpace
 
 @[expose] public section
 
+namespace Stacks
 /-- **Stacks 005V**. Let `X` be a topological space and `X₀` its set of closed
 points. If for every point `x` the intersection `X₀ ∩ closure {x}` is dense in
 `closure {x}` (equivalently, `closure (closedPoints X ∩ closure {x}) = closure {x}`),
@@ -33,3 +34,4 @@ theorem jacobson_check_irreducible_closed
     exact closure_mono fun _ ⟨hy1, hy2⟩ =>
       ⟨hZ.closure_subset_iff.mpr (Set.singleton_subset_iff.mpr hxZ) hy2, hy1⟩
   exact hclmono (subset_closure rfl)
+end Stacks

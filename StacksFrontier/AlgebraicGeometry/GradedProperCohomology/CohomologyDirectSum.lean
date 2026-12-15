@@ -75,14 +75,14 @@ namespace Stacks.AlgebraicGeometry.GradedProperCohomology
 attribute [local instance] HasDerivedCategory.standard
 
 variable {X : Scheme.{u}}
-  {𝓑 : _root_.SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
+  {𝓑 : SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
 
 /-! ### The total module of a graded module -/
 
 /-- The total module `⨁ₙ ℱₙ` of a graded module, as a single `𝒪_X`-module: the coproduct in
 `X.Modules` of the homogeneous pieces. This is the sheaf [Stacks, Tag 0897] denotes by the same
 letter `ℱ` as the graded module, and whose direct image from the relative spectrum is `ℱ`. -/
-abbrev totalModule (F : _root_.SheafOfModules.GradedModule 𝓑) : X.Modules :=
+abbrev totalModule (F : SheafOfModules.GradedModule 𝓑) : X.Modules :=
   ∐ fun n : ℤ => pieceModule F n
 
 /-! ### Cohomology commutes with the direct sum over the degrees -/
@@ -106,7 +106,7 @@ theorem preservesColimitsOfShape_discrete_int_cohomology (p : ℕ) :
 `Γ(X, ⊤)`-modules. This is the identification [Stacks, Tag 0897] leaves implicit in writing
 `H^p(X, ℱ)` both for the cohomology of the total module and for the graded module of the
 cohomologies of the pieces. -/
-def cohomologyTotalModuleIso (F : _root_.SheafOfModules.GradedModule 𝓑) (p : ℕ) :
+def cohomologyTotalModuleIso (F : SheafOfModules.GradedModule 𝓑) (p : ℕ) :
     cohomologyOf X p (totalModule F) ≅ ∐ fun n : ℤ => cohomologyOf X p (pieceModule F n) :=
   have := preservesColimitsOfShape_discrete_int_cohomology (X := X) p
   preservesColimitIso ((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerived p)
@@ -116,7 +116,7 @@ def cohomologyTotalModuleIso (F : _root_.SheafOfModules.GradedModule 𝓑) (p : 
 /-- **`H^p(X, ⨁ₙ ℱₙ) ≃ ⨁ₙ H^p(X, ℱₙ)`**, with the right-hand side spelled as
 `gradedCohomologySum`: the `DirectSum` in which [Stacks, Tag 0897] part (1) states its
 conclusion. -/
-def gradedCohomologySumEquiv (F : _root_.SheafOfModules.GradedModule 𝓑) (p : ℕ) :
+def gradedCohomologySumEquiv (F : SheafOfModules.GradedModule 𝓑) (p : ℕ) :
     ↥(cohomologyOf X p (totalModule F)) ≃ₗ[Γ(X, ⊤)] gradedCohomologySum F p :=
   (cohomologyTotalModuleIso F p ≪≫
     ModuleCat.coprodIsoDirectSum fun n : ℤ => cohomologyOf X p (pieceModule F n)).toLinearEquiv
@@ -149,7 +149,7 @@ This is the step by which [Stacks, Tag 0897] part (1) reads off its conclusion o
 cohomology of the total module has been identified with the cohomology of `ℱ'` upstairs. -/
 theorem moduleFinite_gradedCohomologySum_of_cohomologyTotalModule
     [CompactSpace (X : Type u)] [QuasiSeparatedSpace (X : Type u)]
-    (F : _root_.SheafOfModules.GradedModule 𝓑) (p : ℕ)
+    (F : SheafOfModules.GradedModule 𝓑) (p : ℕ)
     (R : Type u) [CommRing R] [Module R (gradedCohomologySum F p)]
     [Module R ↥(cohomologyOf X p (totalModule F))]
     (e : ↥(cohomologyOf X p (totalModule F)) ≃ₗ[R] gradedCohomologySum F p)

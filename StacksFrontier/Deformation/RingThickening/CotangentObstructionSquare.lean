@@ -39,47 +39,47 @@ universe u
 
 namespace Stacks.Cotangent
 
-open CommAlgCat
+open _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A)
 
 /-- **The map `L_{B/A} → NL_{B/A}` in degree `-1`, on a pure differential**: `d f ⊗ 1` goes to
 the class of `d₀ f - d₁ f` in the conormal module of the canonical presentation `A[B] → B`. -/
 theorem cotangentComplexToNaive_negOne_apply
-    (q : (standardResolution.{u, u} A B).left.obj (op ⦋1⦌)) :
-    (Algebra.Extension.naiveComplexXNegOneIso (naiveExtension.{u, u} A B)).hom
+    (q : (CommAlgCat.standardResolution.{u, u} A B).left.obj (op ⦋1⦌)) :
+    (Algebra.Extension.naiveComplexXNegOneIso (CommAlgCat.naiveExtension.{u, u} A B)).hom
         ((cotangentComplexToNaive.{u, u} A B).f (-1)
-          ((cotangentComplex_degreeIso.{u, u} A B 1).inv
-            (cotangentTermDifferential.{u, u} A B (op ⦋1⦌) q))) =
+          ((CommAlgCat.cotangentComplex_degreeIso.{u, u} A B 1).inv
+            (CommAlgCat.cotangentTermDifferential.{u, u} A B (op ⦋1⦌) q))) =
       Algebra.Extension.Cotangent.map (standardResolutionExtensionZeroToNaive A B)
-        (naiveCotangentComparison A B
+        (CommAlgCat.naiveCotangentComparison A B
           ((1 : B) ⊗ₜ KaehlerDifferential.D A
-            (standardResolutionExtension.{u, u} A B 1).Ring q)) := by
+            (CommAlgCat.standardResolutionExtension.{u, u} A B 1).Ring q)) := by
   have h : (cotangentComplexToNaive.{u, u} A B).f (-1) =
-      comparisonDegreeNegOne A B ≫
+      CommAlgCat.comparisonDegreeNegOne A B ≫
         Algebra.Extension.naiveComplexMapNegOne (standardResolutionExtensionZeroToNaive A B) := by
-    rw [cotangentComplexToNaive, HomologicalComplex.comp_f, explicitNaiveComparison_f,
-      comparisonComponent_negOne]
+    rw [cotangentComplexToNaive, HomologicalComplex.comp_f, CommAlgCat.explicitNaiveComparison_f,
+      CommAlgCat.comparisonComponent_negOne]
     rfl
   rw [h]
-  simp only [comparisonDegreeNegOne, Algebra.Extension.naiveComplexMapNegOne,
+  simp only [CommAlgCat.comparisonDegreeNegOne, Algebra.Extension.naiveComplexMapNegOne,
     ConcreteCategory.comp_apply, Iso.inv_hom_id_apply]
   rfl
 
 /-- The pure differentials `1 ⊗ d p` span the term `B ⊗_{Pₙ} Ω_{Pₙ/A}` of the cotangent complex. -/
 theorem span_cotangentTermDifferential (n : SimplexCategoryᵒᵖ) :
-    Submodule.span (R := B) (M := (cotangentTerm.{u, u} A B n : Type u))
-      (Set.range (cotangentTermDifferential.{u, u} A B n)) = ⊤ := by
-  let : Module B (cotangentTerm.{u, u} A B n : Type u) := (cotangentTerm.{u, u} A B n).isModule
-  let p := Submodule.span (R := B) (M := (cotangentTerm.{u, u} A B n : Type u))
-    (Set.range (cotangentTermDifferential.{u, u} A B n))
-  have h := cotangentTerm_hom_ext.{u, u} A B n
-    (ModuleCat.ofHom (X := (cotangentTerm.{u, u} A B n : Type u)) p.mkQ) 0 fun q => by
+    Submodule.span (R := B) (M := (CommAlgCat.cotangentTerm.{u, u} A B n : Type u))
+      (Set.range (CommAlgCat.cotangentTermDifferential.{u, u} A B n)) = ⊤ := by
+  let : Module B (CommAlgCat.cotangentTerm.{u, u} A B n : Type u) := (CommAlgCat.cotangentTerm.{u, u} A B n).isModule
+  let p := Submodule.span (R := B) (M := (CommAlgCat.cotangentTerm.{u, u} A B n : Type u))
+    (Set.range (CommAlgCat.cotangentTermDifferential.{u, u} A B n))
+  have h := CommAlgCat.cotangentTerm_hom_ext.{u, u} A B n
+    (ModuleCat.ofHom (X := (CommAlgCat.cotangentTerm.{u, u} A B n : Type u)) p.mkQ) 0 fun q => by
     change p.mkQ _ = 0
     rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
     exact Submodule.subset_span ⟨q, rfl⟩
   refine eq_top_iff.2 fun x _ => ?_
-  have hx : (ModuleCat.ofHom (X := (cotangentTerm.{u, u} A B n : Type u)) p.mkQ).hom x = 0 :=
+  have hx : (ModuleCat.ofHom (X := (CommAlgCat.cotangentTerm.{u, u} A B n : Type u)) p.mkQ).hom x = 0 :=
     congrArg (fun φ => φ.hom x) h
   rwa [ModuleCat.hom_ofHom, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero] at hx
 
@@ -87,7 +87,7 @@ end Stacks.Cotangent
 
 namespace Stacks.Deformation.SquareZeroExtensionProblem
 
-open CommAlgCat
+open _root_.CommAlgCat
 
 variable (S : SquareZeroExtensionProblem.{u, u, u, u})
 
@@ -98,33 +98,33 @@ noncomputable abbrev towerAlgHom : CommAlgCat.of S.A' S.A →ₐ[S.A'] CommAlgCa
 /-- The commutative square `(1_{A'}, A → B)` of the tower, whose functoriality map is the first
 morphism of the fundamental triangle. -/
 noncomputable abbrev towerSquare :
-    AlgebraSquare.{u, u, u} S.A' S.A' (CommAlgCat.of S.A' S.A) (CommAlgCat.of S.A' S.B) :=
-  algebraSquareOfAlgHom (A := S.A') (A' := S.A') (B := CommAlgCat.of S.A' S.A)
+    CommAlgCat.AlgebraSquare.{u, u, u} S.A' S.A' (CommAlgCat.of S.A' S.A) (CommAlgCat.of S.A' S.B) :=
+  CommAlgCat.algebraSquareOfAlgHom (A := S.A') (A' := S.A') (B := CommAlgCat.of S.A' S.A)
     (B' := CommAlgCat.of S.A' S.B) S.towerAlgHom
 
 /-- **In degree zero, the map of standard resolutions is the comparison of canonical
 presentations**: on `P₀ = A'[A] → P₀ = A'[B]` it is `[a] ↦ [a]`, read through
 `A'[A] → A'[B]`. -/
 theorem standardResolutionZeroAlgEquiv_squareMap
-    (p : (standardResolution.{u, u} S.A' (CommAlgCat.of S.A' S.A)).left.obj (op ⦋0⦌)) :
-    standardResolutionZeroAlgEquiv.{u, u} S.A' (CommAlgCat.of S.A' S.B)
-        (standardResolutionSquareMap.{u, u, u} S.towerSquare (op ⦋0⦌) p) =
-      towerPolyHom S.A' S.A S.B (standardResolutionZeroAlgEquiv.{u, u} S.A'
+    (p : (CommAlgCat.standardResolution.{u, u} S.A' (CommAlgCat.of S.A' S.A)).left.obj (op ⦋0⦌)) :
+    CommAlgCat.standardResolutionZeroAlgEquiv.{u, u} S.A' (CommAlgCat.of S.A' S.B)
+        (CommAlgCat.standardResolutionSquareMap.{u, u, u} S.towerSquare (op ⦋0⦌) p) =
+      towerPolyHom S.A' S.A S.B (CommAlgCat.standardResolutionZeroAlgEquiv.{u, u} S.A'
         (CommAlgCat.of S.A' S.A) p) := by
-  obtain ⟨q, rfl⟩ := (standardResolutionZeroAlgEquiv.{u, u} S.A'
+  obtain ⟨q, rfl⟩ := (CommAlgCat.standardResolutionZeroAlgEquiv.{u, u} S.A'
     (CommAlgCat.of S.A' S.A)).symm.surjective p
   rw [AlgEquiv.apply_symm_apply]
-  have h : ((standardResolutionZeroAlgEquiv.{u, u} S.A' (CommAlgCat.of S.A' S.B)).toRingHom.comp
-      ((standardResolutionSquareMap.{u, u, u} S.towerSquare (op ⦋0⦌)).comp
-        (standardResolutionZeroAlgEquiv.{u, u} S.A' (CommAlgCat.of S.A' S.A)).symm.toRingHom)) =
+  have h : ((CommAlgCat.standardResolutionZeroAlgEquiv.{u, u} S.A' (CommAlgCat.of S.A' S.B)).toRingHom.comp
+      ((CommAlgCat.standardResolutionSquareMap.{u, u, u} S.towerSquare (op ⦋0⦌)).comp
+        (CommAlgCat.standardResolutionZeroAlgEquiv.{u, u} S.A' (CommAlgCat.of S.A' S.A)).symm.toRingHom)) =
       (towerPolyHom S.A' S.A S.B).toRingHom := by
     refine MvPolynomial.ringHom_ext (fun c => ?_) (fun a => ?_) <;>
       simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
         AlgEquiv.coe_toRingEquiv, AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
-    · rw [← MvPolynomial.algebraMap_eq, AlgEquiv.commutes, standardResolutionSquareMap_algebraMap,
+    · rw [← MvPolynomial.algebraMap_eq, AlgEquiv.commutes, CommAlgCat.standardResolutionSquareMap_algebraMap,
         AlgEquiv.commutes, AlgHom.commutes]
       rfl
-    · rw [standardResolutionSquareMap_zero_X, AlgEquiv.apply_symm_apply, towerPolyHom_X]
+    · rw [CommAlgCat.standardResolutionSquareMap_zero_X, AlgEquiv.apply_symm_apply, towerPolyHom_X]
       rfl
   exact RingHom.congr_fun h q
 
@@ -133,38 +133,38 @@ of the standard resolution of `A` over `A'`, the class `[d₀ f - d₁ f]` in th
 `A'[A] → A`, pushed to that of `A'[B] → B`, is the class of `[d₀ u(f) - d₁ u(f)]`, `u` being the
 map of standard resolutions. -/
 theorem towerConormal_cotangentComplexToNaive_differential
-    (p : (standardResolution.{u, u} S.A' (CommAlgCat.of S.A' S.A)).left.obj (op ⦋1⦌)) :
+    (p : (CommAlgCat.standardResolution.{u, u} S.A' (CommAlgCat.of S.A' S.A)).left.obj (op ⦋1⦌)) :
     towerConormal S.A' S.A S.B
         ((Algebra.Extension.naiveComplexXNegOneIso S.baseNaive).hom
           ((Cotangent.cotangentComplexToNaive.{u, u} S.A' (CommAlgCat.of S.A' S.A)).f (-1)
-            ((cotangentComplex_degreeIso.{u, u} S.A' (CommAlgCat.of S.A' S.A) 1).inv
-              (cotangentTermDifferential.{u, u} S.A' (CommAlgCat.of S.A' S.A) (op ⦋1⦌) p)))) =
+            ((CommAlgCat.cotangentComplex_degreeIso.{u, u} S.A' (CommAlgCat.of S.A' S.A) 1).inv
+              (CommAlgCat.cotangentTermDifferential.{u, u} S.A' (CommAlgCat.of S.A' S.A) (op ⦋1⦌) p)))) =
       (Algebra.Extension.naiveComplexXNegOneIso S.towerNaive).hom
         ((Cotangent.cotangentComplexToNaive.{u, u} S.A' (CommAlgCat.of S.A' S.B)).f (-1)
-          ((cotangentComplex_degreeIso.{u, u} S.A' (CommAlgCat.of S.A' S.B) 1).inv
-            (cotangentTermDifferential.{u, u} S.A' (CommAlgCat.of S.A' S.B) (op ⦋1⦌)
-              (standardResolutionSquareMap.{u, u, u} S.towerSquare (op ⦋1⦌) p)))) := by
-  have h₁ := naiveCotangentComparison_tmul.{u, u} S.A' (CommAlgCat.of S.A' S.A) 1 p
-  have h₂ := naiveCotangentComparison_tmul.{u, u} S.A' (CommAlgCat.of S.A' S.B) 1
-    (standardResolutionSquareMap.{u, u, u} S.towerSquare (op ⦋1⦌) p)
+          ((CommAlgCat.cotangentComplex_degreeIso.{u, u} S.A' (CommAlgCat.of S.A' S.B) 1).inv
+            (CommAlgCat.cotangentTermDifferential.{u, u} S.A' (CommAlgCat.of S.A' S.B) (op ⦋1⦌)
+              (CommAlgCat.standardResolutionSquareMap.{u, u, u} S.towerSquare (op ⦋1⦌) p)))) := by
+  have h₁ := CommAlgCat.naiveCotangentComparison_tmul.{u, u} S.A' (CommAlgCat.of S.A' S.A) 1 p
+  have h₂ := CommAlgCat.naiveCotangentComparison_tmul.{u, u} S.A' (CommAlgCat.of S.A' S.B) 1
+    (CommAlgCat.standardResolutionSquareMap.{u, u, u} S.towerSquare (op ⦋1⦌) p)
   rw [Cotangent.cotangentComplexToNaive_negOne_apply,
     Cotangent.cotangentComplexToNaive_negOne_apply, h₁, h₂, one_smul, one_smul,
     Algebra.Extension.Cotangent.map_mk, Algebra.Extension.Cotangent.map_mk, towerConormal,
     Algebra.Extension.Cotangent.map_mk]
   congr 1
   apply Subtype.ext
-  change towerPolyHom S.A' S.A S.B (standardResolutionZeroAlgEquiv.{u, u} S.A'
-      (CommAlgCat.of S.A' S.A) (((standardResolutionExtensionFace _ _ 0 0).subToKer
-        (standardResolutionExtensionFace _ _ 0 1) p).val)) =
-    standardResolutionZeroAlgEquiv.{u, u} S.A' (CommAlgCat.of S.A' S.B)
-      (((standardResolutionExtensionFace _ _ 0 0).subToKer
-        (standardResolutionExtensionFace _ _ 0 1)
-          (standardResolutionSquareMap.{u, u, u} S.towerSquare (op ⦋1⦌) p)).val)
-  have h₃ := naiveCotangentComparison_subToKer_coe.{u, u} S.A' (CommAlgCat.of S.A' S.A) p
-  have h₄ := naiveCotangentComparison_subToKer_coe.{u, u} S.A' (CommAlgCat.of S.A' S.B)
-    (standardResolutionSquareMap.{u, u, u} S.towerSquare (op ⦋1⦌) p)
+  change towerPolyHom S.A' S.A S.B (CommAlgCat.standardResolutionZeroAlgEquiv.{u, u} S.A'
+      (CommAlgCat.of S.A' S.A) (((CommAlgCat.standardResolutionExtensionFace _ _ 0 0).subToKer
+        (CommAlgCat.standardResolutionExtensionFace _ _ 0 1) p).val)) =
+    CommAlgCat.standardResolutionZeroAlgEquiv.{u, u} S.A' (CommAlgCat.of S.A' S.B)
+      (((CommAlgCat.standardResolutionExtensionFace _ _ 0 0).subToKer
+        (CommAlgCat.standardResolutionExtensionFace _ _ 0 1)
+          (CommAlgCat.standardResolutionSquareMap.{u, u, u} S.towerSquare (op ⦋1⦌) p)).val)
+  have h₃ := CommAlgCat.naiveCotangentComparison_subToKer_coe.{u, u} S.A' (CommAlgCat.of S.A' S.A) p
+  have h₄ := CommAlgCat.naiveCotangentComparison_subToKer_coe.{u, u} S.A' (CommAlgCat.of S.A' S.B)
+    (CommAlgCat.standardResolutionSquareMap.{u, u, u} S.towerSquare (op ⦋1⦌) p)
   rw [h₃, h₄, map_sub,
-    map_sub, map_sub, ← standardResolutionSquareMap_δ, ← standardResolutionSquareMap_δ,
+    map_sub, map_sub, ← CommAlgCat.standardResolutionSquareMap_δ, ← CommAlgCat.standardResolutionSquareMap_δ,
     S.standardResolutionZeroAlgEquiv_squareMap, S.standardResolutionZeroAlgEquiv_squareMap]
 
 /-- **The compatibility in degree `-1`.** The class in `J_A/J_A²` of an element of `L_{A/A'}` in
@@ -177,25 +177,25 @@ theorem towerConormal_cotangentComplexToNaive
           ((Cotangent.cotangentComplexToNaive.{u, u} S.A' (CommAlgCat.of S.A' S.A)).f (-1) x)) =
       (Algebra.Extension.naiveComplexXNegOneIso S.towerNaive).hom
         ((Cotangent.cotangentComplexToNaive.{u, u} S.A' (CommAlgCat.of S.A' S.B)).f (-1)
-          ((squareCotangentComplexMap.{u, u, u} S.towerSquare).f (-1) x)) := by
-  obtain ⟨y, rfl⟩ : ∃ y, (cotangentComplex_degreeIso.{u, u} S.A' (CommAlgCat.of S.A' S.A) 1).inv
-      y = x := ⟨(cotangentComplex_degreeIso.{u, u} S.A' (CommAlgCat.of S.A' S.A) 1).hom x,
+          ((CommAlgCat.squareCotangentComplexMap.{u, u, u} S.towerSquare).f (-1) x)) := by
+  obtain ⟨y, rfl⟩ : ∃ y, (CommAlgCat.cotangentComplex_degreeIso.{u, u} S.A' (CommAlgCat.of S.A' S.A) 1).inv
+      y = x := ⟨(CommAlgCat.cotangentComplex_degreeIso.{u, u} S.A' (CommAlgCat.of S.A' S.A) 1).hom x,
         Iso.hom_inv_id_apply _ _⟩
-  let φ₁ : (cotangentTerm.{u, u} S.A' (CommAlgCat.of S.A' S.A) (op ⦋1⦌) : Type u) →+
+  let φ₁ : (CommAlgCat.cotangentTerm.{u, u} S.A' (CommAlgCat.of S.A' S.A) (op ⦋1⦌) : Type u) →+
       S.towerNaive.Cotangent :=
     (towerConormal S.A' S.A S.B).toAddMonoidHom.comp
       ((Algebra.Extension.naiveComplexXNegOneIso S.baseNaive).hom.hom.toAddMonoidHom.comp
         (((Cotangent.cotangentComplexToNaive.{u, u} S.A'
           (CommAlgCat.of S.A' S.A)).f (-1)).hom.toAddMonoidHom.comp
-          (cotangentComplex_degreeIso.{u, u} S.A' (CommAlgCat.of S.A' S.A)
+          (CommAlgCat.cotangentComplex_degreeIso.{u, u} S.A' (CommAlgCat.of S.A' S.A)
             1).inv.hom.toAddMonoidHom))
-  let φ₂ : (cotangentTerm.{u, u} S.A' (CommAlgCat.of S.A' S.A) (op ⦋1⦌) : Type u) →+
+  let φ₂ : (CommAlgCat.cotangentTerm.{u, u} S.A' (CommAlgCat.of S.A' S.A) (op ⦋1⦌) : Type u) →+
       S.towerNaive.Cotangent :=
     (Algebra.Extension.naiveComplexXNegOneIso S.towerNaive).hom.hom.toAddMonoidHom.comp
       (((Cotangent.cotangentComplexToNaive.{u, u} S.A' (CommAlgCat.of S.A' S.B)).f
         (-1)).hom.toAddMonoidHom.comp
-        (((squareCotangentComplexMap.{u, u, u} S.towerSquare).f (-1)).hom.toAddMonoidHom.comp
-          (cotangentComplex_degreeIso.{u, u} S.A' (CommAlgCat.of S.A' S.A)
+        (((CommAlgCat.squareCotangentComplexMap.{u, u, u} S.towerSquare).f (-1)).hom.toAddMonoidHom.comp
+          (CommAlgCat.cotangentComplex_degreeIso.{u, u} S.A' (CommAlgCat.of S.A' S.A)
             1).inv.hom.toAddMonoidHom))
   suffices h : φ₁ = φ₂ from DFunLike.congr_fun h y
   have hsmul₁ : ∀ (a : CommAlgCat.of S.A' S.A) z, φ₁ (a • z) = algebraMap S.A S.B a • φ₁ z := by
@@ -203,7 +203,7 @@ theorem towerConormal_cotangentComplexToNaive
     change towerConormal S.A' S.A S.B ((Algebra.Extension.naiveComplexXNegOneIso
         S.baseNaive).hom.hom (((Cotangent.cotangentComplexToNaive.{u, u} S.A'
           (CommAlgCat.of S.A' S.A)).f (-1)).hom
-        ((cotangentComplex_degreeIso.{u, u} S.A' (CommAlgCat.of S.A' S.A) 1).inv.hom
+        ((CommAlgCat.cotangentComplex_degreeIso.{u, u} S.A' (CommAlgCat.of S.A' S.A) 1).inv.hom
           (a • z)))) = _
     rw [LinearMap.map_smul, LinearMap.map_smul, LinearMap.map_smul, LinearMap.map_smul,
       algebraMap_smul]
@@ -212,45 +212,45 @@ theorem towerConormal_cotangentComplexToNaive
     intro a z
     change (Algebra.Extension.naiveComplexXNegOneIso S.towerNaive).hom.hom
         (((Cotangent.cotangentComplexToNaive.{u, u} S.A' (CommAlgCat.of S.A' S.B)).f (-1)).hom
-          (((squareCotangentComplexMap.{u, u, u} S.towerSquare).f (-1)).hom
-            ((cotangentComplex_degreeIso.{u, u} S.A' (CommAlgCat.of S.A' S.A) 1).inv.hom
+          (((CommAlgCat.squareCotangentComplexMap.{u, u, u} S.towerSquare).f (-1)).hom
+            ((CommAlgCat.cotangentComplex_degreeIso.{u, u} S.A' (CommAlgCat.of S.A' S.A) 1).inv.hom
               (a • z)))) = _
     rw [LinearMap.map_smul, LinearMap.map_smul]
     change (Algebra.Extension.naiveComplexXNegOneIso S.towerNaive).hom.hom
         (((Cotangent.cotangentComplexToNaive.{u, u} S.A' (CommAlgCat.of S.A' S.B)).f (-1)).hom
           (S.towerSquare.map a • (show ((CommAlgCat.cotangentComplex.{u, u} S.A'
             (CommAlgCat.of S.A' S.B)).X (-1) : Type u) from
-              ((squareCotangentComplexMap.{u, u, u} S.towerSquare).f (-1)).hom
-                ((cotangentComplex_degreeIso.{u, u} S.A' (CommAlgCat.of S.A' S.A) 1).inv.hom
+              ((CommAlgCat.squareCotangentComplexMap.{u, u, u} S.towerSquare).f (-1)).hom
+                ((CommAlgCat.cotangentComplex_degreeIso.{u, u} S.A' (CommAlgCat.of S.A' S.A) 1).inv.hom
                   z)))) = _
     rw [LinearMap.map_smul, LinearMap.map_smul]
     rfl
-  have hgen : ∀ p, φ₁ (cotangentTermDifferential.{u, u} S.A' (CommAlgCat.of S.A' S.A)
-      (op ⦋1⦌) p) = φ₂ (cotangentTermDifferential.{u, u} S.A' (CommAlgCat.of S.A' S.A)
+  have hgen : ∀ p, φ₁ (CommAlgCat.cotangentTermDifferential.{u, u} S.A' (CommAlgCat.of S.A' S.A)
+      (op ⦋1⦌) p) = φ₂ (CommAlgCat.cotangentTermDifferential.{u, u} S.A' (CommAlgCat.of S.A' S.A)
         (op ⦋1⦌) p) := by
     intro p
-    have hd := squareCotangentComplexMap_differential.{u, u, u} S.towerSquare 1 p
-    have hd' : (squareCotangentComplexMap.{u, u, u} S.towerSquare).f (-1)
-        ((cotangentComplex_degreeIso.{u, u} S.A' (CommAlgCat.of S.A' S.A) 1).inv
-          (cotangentTermDifferential.{u, u} S.A' (CommAlgCat.of S.A' S.A) (op ⦋1⦌) p)) =
-        (cotangentComplex_degreeIso.{u, u} S.A' (CommAlgCat.of S.A' S.B) 1).inv
-          (cotangentTermDifferential.{u, u} S.A' (CommAlgCat.of S.A' S.B) (op ⦋1⦌)
-            (standardResolutionSquareMap.{u, u, u} S.towerSquare (op ⦋1⦌) p)) := by
+    have hd := CommAlgCat.squareCotangentComplexMap_differential.{u, u, u} S.towerSquare 1 p
+    have hd' : (CommAlgCat.squareCotangentComplexMap.{u, u, u} S.towerSquare).f (-1)
+        ((CommAlgCat.cotangentComplex_degreeIso.{u, u} S.A' (CommAlgCat.of S.A' S.A) 1).inv
+          (CommAlgCat.cotangentTermDifferential.{u, u} S.A' (CommAlgCat.of S.A' S.A) (op ⦋1⦌) p)) =
+        (CommAlgCat.cotangentComplex_degreeIso.{u, u} S.A' (CommAlgCat.of S.A' S.B) 1).inv
+          (CommAlgCat.cotangentTermDifferential.{u, u} S.A' (CommAlgCat.of S.A' S.B) (op ⦋1⦌)
+            (CommAlgCat.standardResolutionSquareMap.{u, u, u} S.towerSquare (op ⦋1⦌) p)) := by
       rw [← hd]
       exact (Iso.hom_inv_id_apply
-        (cotangentComplex_degreeIso.{u, u} S.A' (CommAlgCat.of S.A' S.B) 1) _).symm
+        (CommAlgCat.cotangentComplex_degreeIso.{u, u} S.A' (CommAlgCat.of S.A' S.B) 1) _).symm
     change towerConormal S.A' S.A S.B _ = (Algebra.Extension.naiveComplexXNegOneIso
       S.towerNaive).hom ((Cotangent.cotangentComplexToNaive.{u, u} S.A'
-        (CommAlgCat.of S.A' S.B)).f (-1) ((squareCotangentComplexMap.{u, u, u}
-          S.towerSquare).f (-1) ((cotangentComplex_degreeIso.{u, u} S.A'
-            (CommAlgCat.of S.A' S.A) 1).inv (cotangentTermDifferential.{u, u} S.A'
+        (CommAlgCat.of S.A' S.B)).f (-1) ((CommAlgCat.squareCotangentComplexMap.{u, u, u}
+          S.towerSquare).f (-1) ((CommAlgCat.cotangentComplex_degreeIso.{u, u} S.A'
+            (CommAlgCat.of S.A' S.A) 1).inv (CommAlgCat.cotangentTermDifferential.{u, u} S.A'
               (CommAlgCat.of S.A' S.A) (op ⦋1⦌) p))))
     rw [hd']
     exact S.towerConormal_cotangentComplexToNaive_differential p
   refine AddMonoidHom.ext fun z => ?_
   have hz : z ∈ Submodule.span (R := CommAlgCat.of S.A' S.A)
-      (M := (cotangentTerm.{u, u} S.A' (CommAlgCat.of S.A' S.A) (op ⦋1⦌) : Type u))
-      (Set.range (cotangentTermDifferential.{u, u} S.A' (CommAlgCat.of S.A' S.A) (op ⦋1⦌))) := by
+      (M := (CommAlgCat.cotangentTerm.{u, u} S.A' (CommAlgCat.of S.A' S.A) (op ⦋1⦌) : Type u))
+      (Set.range (CommAlgCat.cotangentTermDifferential.{u, u} S.A' (CommAlgCat.of S.A' S.A) (op ⦋1⦌))) := by
     rw [Cotangent.span_cotangentTermDifferential]
     trivial
   induction hz using Submodule.span_induction with
@@ -292,14 +292,14 @@ theorem liftBaseChange_map_comp_baseHomEquiv {M₁ M₀ : ModuleCat.{u} S.A} (d 
 of the standard resolutions. -/
 theorem cotangentExtendScalarsComplexMap_tower_one_tmul
     (x : (CommAlgCat.cotangentComplex.{u, u} S.A' (CommAlgCat.of S.A' S.A)).X (-1)) :
-    (cotangentExtendScalarsComplexMap (A := S.A') (A' := S.A') (B := CommAlgCat.of S.A' S.A)
+    (CommAlgCat.cotangentExtendScalarsComplexMap (A := S.A') (A' := S.A') (B := CommAlgCat.of S.A' S.A)
       (B' := CommAlgCat.of S.A' S.B) S.towerAlgHom).f (-1)
         ((1 : S.B) ⊗ₜ[S.A, algebraMap S.A S.B] x) =
-      (squareCotangentComplexMap.{u, u, u} S.towerSquare).f (-1) x := by
-  rw [cotangentExtendScalarsComplexMap_eq_counit]
+      (CommAlgCat.squareCotangentComplexMap.{u, u, u} S.towerSquare).f (-1) x := by
+  rw [CommAlgCat.cotangentExtendScalarsComplexMap_eq_counit]
   exact one_smul (CommAlgCat.of S.A' S.B) (show ((CommAlgCat.cotangentComplex.{u, u} S.A'
     (CommAlgCat.of S.A' S.B)).X (-1) : Type u) from
-      (squareCotangentComplexMap.{u, u, u} S.towerSquare).f (-1) x)
+      (CommAlgCat.squareCotangentComplexMap.{u, u, u} S.towerSquare).f (-1) x)
 
 /-- The functoriality map `L_{A/A'} ⊗_A B → L_{B/A'}` of Tag 08PN for the tower, lifted to the
 module universe of `cotangentExt`: the first morphism of the fundamental triangle, on
@@ -310,7 +310,7 @@ noncomputable abbrev towerComplexMap :
       (S.liftB.mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (CommAlgCat.cotangentComplex.{u, u} S.A' (CommAlgCat.of S.A' S.B)) :=
   (S.liftB.mapHomologicalComplex (ComplexShape.up ℤ)).map
-    (cotangentExtendScalarsComplexMap (A := S.A') (A' := S.A') (B := CommAlgCat.of S.A' S.A)
+    (CommAlgCat.cotangentExtendScalarsComplexMap (A := S.A') (A' := S.A') (B := CommAlgCat.of S.A' S.A)
       (B' := CommAlgCat.of S.A' S.B) S.towerAlgHom)
 
 /-- **The cocycles are compatible with the tower map, on complexes.** The cocycle on
@@ -349,7 +349,7 @@ theorem baseCocycleMap_comp_coneDesc (f : S.towerNaive.Cotangent →ₗ[S.B] S.N
         S.liftBaseChange.map (Algebra.Extension.naiveComplexXNegOneIso S.baseNaive).hom ≫
           S.baseHomEquiv (ModuleCat.of S.A S.baseNaive.Cotangent)
             (towerConormalPullback S.A' S.A S.B f) =
-      S.liftB.map ((cotangentExtendScalarsComplexMap (A := S.A') (A' := S.A')
+      S.liftB.map ((CommAlgCat.cotangentExtendScalarsComplexMap (A := S.A') (A' := S.A')
           (B := CommAlgCat.of S.A' S.A) (B' := CommAlgCat.of S.A' S.B) S.towerAlgHom).f (-1)) ≫
         S.liftB.map ((Cotangent.cotangentComplexToNaive.{u, u} S.A'
           (CommAlgCat.of S.A' S.B)).f (-1)) ≫
@@ -359,7 +359,7 @@ theorem baseCocycleMap_comp_coneDesc (f : S.towerNaive.Cotangent →ₗ[S.B] S.N
     refine S.liftBaseChange_map_comp_baseHomEquiv _ _ _ _ fun x => ?_
     change f ((Algebra.Extension.naiveComplexXNegOneIso S.towerNaive).hom
         ((Cotangent.cotangentComplexToNaive.{u, u} S.A' (CommAlgCat.of S.A' S.B)).f (-1)
-          ((cotangentExtendScalarsComplexMap (A := S.A') (A' := S.A')
+          ((CommAlgCat.cotangentExtendScalarsComplexMap (A := S.A') (A' := S.A')
             (B := CommAlgCat.of S.A' S.A) (B' := CommAlgCat.of S.A' S.B) S.towerAlgHom).f (-1)
               ((1 : S.B) ⊗ₜ[S.A, algebraMap S.A S.B] x)))) =
       f (towerConormal S.A' S.A S.B ((Algebra.Extension.naiveComplexXNegOneIso S.baseNaive).hom

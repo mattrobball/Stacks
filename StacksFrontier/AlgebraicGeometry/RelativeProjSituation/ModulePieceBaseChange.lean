@@ -266,12 +266,12 @@ public theorem isBaseChange_pieceSectionModuleHom [∀ n : ℤ, (ℳ.piece n).Is
       rw [Algebra.smul_def x y]
       exact mul_smul (algebraMap ↥Γ(s.base, W) ↥Γ(s'.base, W') x) y z⟩
   have hrho0 : ∀ a, (modPieceLinearEquiv g Ψ i W' hΨ).symm (rho a) =
-      Scheme.Modules.pullbackSection g (modPiece ℳ i) W W' h a := fun a =>
+      AlgebraicGeometry.Scheme.Modules.pullbackSection g (modPiece ℳ i) W W' h a := fun a =>
     (congrArg (modPieceLinearEquiv g Ψ i W' hΨ).symm (hrho a)).trans
       ((modPieceLinearEquiv g Ψ i W' hΨ).symm_apply_apply
-        (Scheme.Modules.pullbackSection g (modPiece ℳ i) W W' h a))
-  exact IsBaseChange.of_linearEquiv
-    (isBaseChange_pullbackSection_of_isAffineOpen g (modPiece ℳ i) hW hW' h halg
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g (modPiece ℳ i) W W' h a))
+  exact AlgebraicGeometry.IsBaseChange.of_linearEquiv
+    (AlgebraicGeometry.isBaseChange_pullbackSection_of_isAffineOpen g (modPiece ℳ i) hW hW' h halg
       (((modPieceLinearEquiv g Ψ i W' hΨ).symm.restrictScalars ↥Γ(s.base, W)).toLinearMap.comp
         rho) hrho0)
     (LinearEquiv.refl _ _) (modPieceLinearEquiv g Ψ i W' hΨ).symm rho

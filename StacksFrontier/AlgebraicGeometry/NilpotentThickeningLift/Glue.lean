@@ -187,8 +187,8 @@ theorem rs_eq_of_le (hW : W ≤ U j₀) (hf : ∀ j, X.basicOpen (f j) = W ⊓ U
     intro i hOi
     have hBi : O ≤ X.basicOpen (f i) := by rw [hf i]; exact le_inf hOW hOi
     have e := congrArg (rs hBi) (ha i)
-    rw [sectionsRestrict_comp, map_pow, sectionsRestrict_comp, map_mul, map_pow,
-      sectionsRestrict_comp] at e
+    rw [AlgebraicGeometry.sectionsRestrict_comp, map_pow, AlgebraicGeometry.sectionsRestrict_comp, map_mul, map_pow,
+      AlgebraicGeometry.sectionsRestrict_comp] at e
     exact e
   have E3 := rs_transitionFn_comp L hOj hOk h0 (g j) (g k) (g j₀)
   rw [E j hOj, E k hOk, E3]
@@ -261,7 +261,7 @@ theorem exists_sections_nonvanishingOpen_eq [QuasiSeparatedSpace X] [Finite J]
     have e : -(rs (hB j)) (rs inf_le_left (f j) -
         transitionFn L (g j) (g j₀) ^ n * rs inf_le_right (f j₀)) =
         refFn L U g n f j₀ j (hB j) - rs (X.basicOpen_le (f j)) (f j) := by
-      rw [map_sub, sectionsRestrict_comp, neg_sub]
+      rw [map_sub, AlgebraicGeometry.sectionsRestrict_comp, neg_sub]
     rwa [e] at h1
   choose q₀ hq₀ using fun j => exists_pow_lift_on_basicOpen (hU j) (f j) _ (hφ j)
   set q : ℕ := Finset.univ.sup q₀ + 1 with hq
@@ -292,7 +292,7 @@ theorem exists_sections_nonvanishingOpen_eq [QuasiSeparatedSpace X] [Finite J]
         rs hO (rs inf_le_left (a j) -
           transitionFn L (g j) (g k) ^ (n * q) * rs inf_le_right (a k)) = 0 := by
       intro O hO hOW
-      rw [map_sub, map_mul, map_pow, sectionsRestrict_comp, sectionsRestrict_comp, sub_eq_zero]
+      rw [map_sub, map_mul, map_pow, AlgebraicGeometry.sectionsRestrict_comp, AlgebraicGeometry.sectionsRestrict_comp, sub_eq_zero]
       exact hagree j k (hO.trans inf_le_left) (hO.trans inf_le_right) hOW
     have key : ∀ (i : J) (hi : U j ⊓ U k ≤ U i), ∃ κ : ℕ, ∀ κ', κ ≤ κ' →
         rs hi (f i) ^ κ' * (rs inf_le_left (a j) -

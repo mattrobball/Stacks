@@ -73,15 +73,17 @@ in the image.
   sheaves of modules are the locally surjective morphisms.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X' : AlgebraicSpaces B S hS} (g : X ⟶ X')
     (M : Modules.{u, u} B S hS X'.obj X'.property) (N : Modules.{u, u} B S hS X.obj X.property)
 
@@ -226,3 +228,4 @@ theorem epi_of_spanSieve_moduleFMapSpanningSet_mem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -68,7 +68,8 @@ whose endpoints are stated with them.
 * [The Stacks Project, Lemma 15.87.3 (0FJU)](https://stacks.math.columbia.edu/tag/0FJU)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated TensorProduct
 
 namespace NaiveCotangent
 
@@ -735,7 +736,7 @@ private lemma isIso_extensionComparison_of_kFlat
       (ComplexShape.up ℤ) ⋙ DerivedCategory.Q)
     (hα : L.IsLeftDerivedFunctor α
       (HomologicalComplex.quasiIso (ModuleCat.{uA} R) (ComplexShape.up ℤ)))
-    (K : CochainComplex (ModuleCat.{uA} R) ℤ) (hK : K.KFlat) : IsIso (α.app K) := by
+    (K : CochainComplex (ModuleCat.{uA} R) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) : IsIso (α.app K) := by
   let W := HomologicalComplex.quasiIso (ModuleCat.{uA} R) (ComplexShape.up ℤ)
   let D := CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{uA, uA, uA} f
   let α' : DerivedCategory.Q ⋙ L ⟶
@@ -1012,3 +1013,4 @@ public theorem naiveCotangentComplex_quasiIso_baseChange_of_flat
 end Statement
 
 end NaiveCotangent
+end Stacks

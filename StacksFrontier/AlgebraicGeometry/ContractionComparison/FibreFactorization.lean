@@ -36,7 +36,7 @@ be surjective and universally closed with `Y` reduced and `𝒪_Y = d_*𝒪_W`, 
 with `X` separated be such that every fibre of `d` is mapped by `c` to a single point. Then
 `c = d ≫ a` for some `a : Y ⟶ X`. -/
 theorem exists_comp_eq_of_forall_fiber {W Y X : Scheme.{u}} (d : W ⟶ Y) (c : W ⟶ X)
-    [Surjective d] [UniversallyClosed d] [IsReduced Y] [X.IsSeparated]
+    [Surjective d] [UniversallyClosed d] [AlgebraicGeometry.IsReduced Y] [X.IsSeparated]
     (hd : IsIso (SheafOfModules.unitToPushforwardObjUnit d.toRingCatSheafHom))
     (hfib : ∀ y : Y, ∃ x : X, ∀ w : W, d w = y → c w = x) : ∃ a : Y ⟶ X, d ≫ a = c := by
   choose x hx using hfib

@@ -161,12 +161,12 @@ theorem isIso_inverseImageForgetComparison
     let _ := hasColimitsOfShape_of_essentiallySmall.{u + 1} (CostructuredArrow Φ.op Y) H
     infer_instance
   let _ : ∀ Y : Y.Etaleᵒᵖ, PreservesColimitsOfShape (CostructuredArrow Φ.op Y)
-      (forget AddCommGrpCat.{u + 1}) := fun Y => by
+      (CategoryTheory.forget AddCommGrpCat.{u + 1}) := fun Y => by
     let _ : IsFiltered (CostructuredArrow Φ.op Y) :=
       IsFiltered.of_equivalence (structuredArrowOpEquivalence Φ Y.unop)
-    let _ : PreservesFilteredColimitsOfSize.{u, u + 1} (forget AddCommGrpCat.{u + 1}) :=
+    let _ : PreservesFilteredColimitsOfSize.{u, u + 1} (CategoryTheory.forget AddCommGrpCat.{u + 1}) :=
       preservesFilteredColimitsOfSize_of_univLE.{u + 1, u + 1, u, u + 1}
-        (forget AddCommGrpCat.{u + 1})
+        (CategoryTheory.forget AddCommGrpCat.{u + 1})
     exact PreservesFilteredColimitsOfSize.preserves_filtered_colimits
       (CostructuredArrow Φ.op Y)
   let adjMA := Φ.sheafAdjunctionContinuous AddCommGrpCat.{u + 1} X.smallEtaleTopology
@@ -177,11 +177,11 @@ theorem isIso_inverseImageForgetComparison
   let adjS := smallEtaleInverseImageAdjunction.{u, 0} p
   let eA := adjMA.leftAdjointUniq adjA
   let eS := adjMS.leftAdjointUniq adjS
-  have hm := Φ.isIso_sheafPullbackSheafComposeHom AddCommGrpCat.{u + 1} X.smallEtaleTopology
-    Y.smallEtaleTopology (forget AddCommGrpCat.{u + 1}) F
+  have hm := (CategoryTheory.Functor.isIso_sheafPullbackSheafComposeHom Φ AddCommGrpCat.{u + 1}) X.smallEtaleTopology
+    Y.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{u + 1}) F
   have key : inverseImageForgetComparison p F = eS.inv.app _ ≫
-      Φ.sheafPullbackSheafComposeHom AddCommGrpCat.{u + 1} X.smallEtaleTopology
-        Y.smallEtaleTopology (forget AddCommGrpCat.{u + 1}) F ≫
+      (CategoryTheory.Functor.sheafPullbackSheafComposeHom Φ AddCommGrpCat.{u + 1}) X.smallEtaleTopology
+        Y.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{u + 1}) F ≫
       (etaleForget Y).map (eA.hom.app F) := by
     apply (adjS.homEquiv _ _).injective
     rw [Adjunction.homEquiv_unit, Adjunction.homEquiv_unit,
@@ -194,7 +194,7 @@ theorem isIso_inverseImageForgetComparison
       rw [← Adjunction.unit_leftAdjointUniq_hom_app adjMS adjS, Category.assoc,
         ← Functor.map_comp, Iso.hom_inv_id_app, CategoryTheory.Functor.map_id]
       exact Category.comp_id _
-    rw [h1, Φ.unit_comp_pushforward_map_sheafPullbackSheafComposeHom]
+    rw [h1, (CategoryTheory.Functor.unit_comp_pushforward_map_sheafPullbackSheafComposeHom Φ)]
     have h2 : adjMA.unit.app F ≫ (etaleAbelianDirectImage.{u, u + 1} p).map (eA.hom.app F) =
         adjA.unit.app F := Adjunction.unit_leftAdjointUniq_hom_app adjMA adjA F
     rw [← h2, Functor.map_comp]

@@ -191,15 +191,17 @@ is the one of [Stacks, Tag 0G08], where it is what the section's later lemmas ne
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Cohomology.PerfectComplexes
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Cohomology.PerfectComplexes
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Pairings that exhibit a group as a tensor product -/
 
@@ -331,9 +333,9 @@ attribute [local instance] isTriangulated_isPerfect_locallySmall
 
 namespace DiagonalResolution
 
-variable {k : Type u} [CommRing k] {X Y : Scheme.{u}} {f : X ⟶ Spec (.of k)}
+variable {k : Type u} [CommRing k] {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ AlgebraicGeometry.Spec (.of k)}
   [Linear k X.Modules] [Linear k Y.Modules]
-  (R : DiagonalResolution f) (g : Y ⟶ Spec (.of k))
+  (R : DiagonalResolution f) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
   (F : perfectDerived X ⥤ perfectDerived Y)
 
 /-- **Full faithfulness and `k`-linearity of `F` identify `Hom(𝒢ᵢ, 𝒢ⱼ)` with
@@ -489,8 +491,8 @@ implementation notes of
 consequence of the other two, is proved from the `k`-linearity of `F` by
 `AlgebraicGeometry.DiagonalResolution.kunnethHomDataOfTensorPairings`. -/
 theorem exists_kunnethComplex_of_tensorPairings (k : Type u) [Field k]
-    (X Y : Over (Spec (.of k))) [Smooth X.hom] [Smooth Y.hom]
-    [IsProper X.hom] [IsProper Y.hom] :
+    (X Y : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.Smooth X.hom] [AlgebraicGeometry.Smooth Y.hom]
+    [AlgebraicGeometry.IsProper X.hom] [AlgebraicGeometry.IsProper Y.hom] :
     letI : Linear k X.left.Modules := modulesLinear k X
     letI : Linear k Y.left.Modules := modulesLinear k Y
     ∀ (F : perfectDerived X.left ⥤ perfectDerived Y.left) [F.CommShift ℤ] [F.IsTriangulated],
@@ -520,3 +522,4 @@ theorem exists_kunnethComplex_of_tensorPairings (k : Type u) [Field k]
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -90,13 +90,15 @@ this is the level at which the `curriedTensor` spelling is available at all.
 * [Stacks Project, Tag 064M](https://stacks.math.columbia.edu/tag/064M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 variable {R S : Type u} [CommRing R] [CommRing S]
 
@@ -218,3 +220,4 @@ end Derived
 end CochainComplex.KFlatBifunctor
 
 end
+end Stacks

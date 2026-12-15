@@ -51,19 +51,21 @@ the two agree.
 
 @[expose] public section
 
-open CategoryTheory IsLocalRing
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The two spellings of Definition 01UC agree: `AlgebraicGeometry.SyntomicAt` and
 `AlgebraicGeometry.IsSyntomicAt` are the same condition. -/
-theorem syntomicAt_iff_isSyntomicAt {X S : Scheme.{u}} (f : X ⟶ S) (x : X) :
+theorem syntomicAt_iff_isSyntomicAt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X) :
     SyntomicAt f x ↔ IsSyntomicAt f x := Iff.rfl
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (q : Y ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (q : Y ⟶ S)
 
 /-- Both closed fibres of the tower of local rings at a point. If the fibre of the composite
 `f ≫ q` at `x` is a complete intersection over the residue field of its image, then so is the
@@ -73,7 +75,7 @@ The two maps on local rings `𝒪_{S, q(f x)} → 𝒪_{Y, f x} → 𝒪_{X, x}`
 the second is flat since `f` is, and both are essentially of finite type since `q` and `f` are
 locally of finite type; this is Avramov's criterion on the closed fibres of such a tower. -/
 theorem isCompleteIntersectionFibreAt_pair_of_comp_of_flat
-    [Flat f] [LocallyOfFiniteType f] [LocallyOfFiniteType q] (x : X)
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyOfFiniteType q] (x : X)
     (h : IsCompleteIntersectionFibreAt (f ≫ q) x) :
     IsCompleteIntersectionFibreAt q (f x) ∧ IsCompleteIntersectionFibreAt f x := by
   let R := S.presheaf.stalk (q (f x))
@@ -83,29 +85,30 @@ theorem isCompleteIntersectionFibreAt_pair_of_comp_of_flat
   let _ : Algebra A B := (f.stalkMap x).hom.toAlgebra
   let _ : Algebra R B := ((f ≫ q).stalkMap x).hom.toAlgebra
   have hcomp : ((f ≫ q).stalkMap x).hom = (f.stalkMap x).hom.comp (q.stalkMap (f x)).hom :=
-    congrArg CommRingCat.Hom.hom (Scheme.Hom.stalkMap_comp f q x)
+    congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap_comp f q x)
   have _ : IsScalarTower R A B := IsScalarTower.of_algebraMap_eq' hcomp
   have _ : IsLocalHom (algebraMap R A) := q.toLRSHom.prop (f x)
   have _ : IsLocalHom (algebraMap A B) := f.toLRSHom.prop x
-  have _ : Module.Flat A B := RingHom.flat_algebraMap_iff.mp (Flat.stalkMap f x)
+  have _ : Module.Flat A B := RingHom.flat_algebraMap_iff.mp (AlgebraicGeometry.Flat.stalkMap f x)
   have _ : Algebra.EssFiniteType R A :=
-    RingHom.essFiniteType_algebraMap.mp (LocallyOfFiniteType.stalkMap q (f x))
+    RingHom.essFiniteType_algebraMap.mp (AlgebraicGeometry.LocallyOfFiniteType.stalkMap q (f x))
   have _ : Algebra.EssFiniteType A B :=
-    RingHom.essFiniteType_algebraMap.mp (LocallyOfFiniteType.stalkMap f x)
+    RingHom.essFiniteType_algebraMap.mp (AlgebraicGeometry.LocallyOfFiniteType.stalkMap f x)
   exact ⟨LocalCompleteIntersection.isCompleteIntersection_closedFibre_base_of_flat R A B h,
     LocalCompleteIntersection.isCompleteIntersection_closedFibre_of_flat R A B h⟩
 
 /-- **Stacks Project, Tag 05B7.** A surjective flat morphism locally of finite presentation is
 syntomic as soon as its composite with another morphism is syntomic. -/
 @[stacks 05B7 "f_syntomic"]
-theorem syntomic_of_syntomic_comp_of_fppf [Surjective f] [Flat f]
-    [LocallyOfFinitePresentation f] (hp : Syntomic (f ≫ q)) : Syntomic f := by
-  have _ : LocallyOfFinitePresentation (f ≫ q) := locallyOfFinitePresentation hp
-  have _ : Flat (f ≫ q) := flat hp
-  have _ : LocallyOfFinitePresentation q := locallyOfFinitePresentation_of_comp_of_fppf f q
+theorem syntomic_of_syntomic_comp_of_fppf [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (hp : Syntomic (f ≫ q)) : Syntomic f := by
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation (f ≫ q) := locallyOfFinitePresentation hp
+  have _ : AlgebraicGeometry.Flat (f ≫ q) := flat hp
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation q := locallyOfFinitePresentation_of_comp_of_fppf f q
   intro x
   rw [syntomicAt_iff_isSyntomicAt, isSyntomicAt_iff_isCompleteIntersectionFibreAt f x]
   exact (isCompleteIntersectionFibreAt_pair_of_comp_of_flat f q x
     ((isSyntomicAt_iff_isCompleteIntersectionFibreAt (f ≫ q) x).mp (hp x))).2
 
 end AlgebraicGeometry
+end Stacks

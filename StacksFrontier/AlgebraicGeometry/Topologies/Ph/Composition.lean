@@ -30,7 +30,8 @@ continuous site functors.
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -84,3 +85,4 @@ public noncomputable def bigPHMorphism_comp_inverseImageIso :
         (bigPHMorphismInverseImageIso B X Y f).symm
 
 end AlgebraicGeometry
+end Stacks

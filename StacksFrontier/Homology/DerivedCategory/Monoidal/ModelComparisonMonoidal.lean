@@ -28,9 +28,10 @@ homotopy category, and the comparison identifies the two localization functors �
 * [Stacks Project, Tag 0FPT](https://stacks.math.columbia.edu/tag/0FPT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits MonoidalCategory
+open _root_.CategoryTheory Limits MonoidalCategory
 open CochainComplex.KFlatMonoidal CochainComplex.KFlatBifunctor StacksDraft.DerivedModel
 
 universe w w' v₁ u₁
@@ -89,3 +90,4 @@ def modelEquivFunctorMonoidal [BraidedCategory (CochainComplex A ℤ)]
 end CategoryTheory
 
 end
+end Stacks

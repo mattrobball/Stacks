@@ -186,13 +186,15 @@ member of the inner covering containing it.
 * [Stacks Project, Tag 0AMM](https://stacks.math.columbia.edu/tag/0AMM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Local quasi-finiteness of scheme morphisms is étale local on the source and target -/
 
@@ -200,24 +202,24 @@ namespace AlgebraicGeometry
 type together with Mathlib's fibre condition — absorbs an étale morphism on the right. -/
 theorem LocallyOfFiniteType.inf_locallyQuasiFinite_respectsRight_etale :
     MorphismProperty.RespectsRight
-      ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
-      (@Etale.{u} : MorphismProperty Scheme.{u}) where
+      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) where
   postcomp i hi p hp :=
-    have : Etale i := hi
+    have : AlgebraicGeometry.Etale i := hi
     have hi' := locallyQuasiFinite_of_etale i
-    have : LocallyOfFiniteType i := hi'.1
-    have : LocallyQuasiFinite i := hi'.2
-    have : LocallyOfFiniteType p := hp.1
-    have : LocallyQuasiFinite p := hp.2
+    have : AlgebraicGeometry.LocallyOfFiniteType i := hi'.1
+    have : AlgebraicGeometry.LocallyQuasiFinite i := hi'.2
+    have : AlgebraicGeometry.LocallyOfFiniteType p := hp.1
+    have : AlgebraicGeometry.LocallyQuasiFinite p := hp.2
     ⟨inferInstance, inferInstance⟩
 
 /-- Local quasi-finiteness of morphisms of schemes in the sense of Stacks 03XJ is stable under
 composition, each of its two factors being so. -/
 theorem LocallyOfFiniteType.inf_locallyQuasiFinite_isStableUnderComposition :
     MorphismProperty.IsStableUnderComposition
-      ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u})) :=
+      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
   ⟨fun p q hp hq => ⟨MorphismProperty.comp_mem _ p q hp.1 hq.1,
     MorphismProperty.comp_mem _ p q hp.2 hq.2⟩⟩
 
@@ -230,56 +232,56 @@ that a fibre of a morphism of affine schemes is the image of a fibre of its base
 a surjective étale morphism, hence finite as soon as that one is. -/
 theorem LocallyOfFiniteType.inf_locallyQuasiFinite_isLocalAtSource_etalePrecoverage :
     MorphismProperty.IsLocalAtSource
-      ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
-      Scheme.etalePrecoverage :=
+      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
+      AlgebraicGeometry.Scheme.etalePrecoverage :=
   let := LocallyOfFiniteType.inf_locallyQuasiFinite_respectsLeft_etale.{u}
-  let : IsZariskiLocalAtSource (@LocallyOfFiniteType.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
-  let : IsZariskiLocalAtSource (@LocallyQuasiFinite.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.QuasiFinite)
-  let : IsZariskiLocalAtTarget (@LocallyOfFiniteType.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget
-      (P := @LocallyOfFiniteType.{u}) (Q := RingHom.FiniteType)
-  let : IsZariskiLocalAtTarget (@LocallyQuasiFinite.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget
-      (P := @LocallyQuasiFinite.{u}) (Q := RingHom.QuasiFinite)
-  let : IsZariskiLocalAtSource
-      ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u})) :=
+  let : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
+  let : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyQuasiFinite.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.QuasiFinite)
+  let : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget
+      (P := @AlgebraicGeometry.LocallyOfFiniteType.{u}) (Q := RingHom.FiniteType)
+  let : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.LocallyQuasiFinite.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget
+      (P := @AlgebraicGeometry.LocallyQuasiFinite.{u}) (Q := RingHom.QuasiFinite)
+  let : AlgebraicGeometry.IsZariskiLocalAtSource
+      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
     MorphismProperty.IsLocalAtSource.inf _ _
-  let : IsZariskiLocalAtTarget
-      ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u})) :=
+  let : AlgebraicGeometry.IsZariskiLocalAtTarget
+      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
     MorphismProperty.IsLocalAtTarget.inf _ _
   isLocalAtSource_etale_of_affine_descent
-    ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-      (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+    ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+      (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     fun {X' X _Y} _ _ _ g f hg hg' h => by
-      have : Surjective g := hg
-      have : Etale g := hg'
-      have : LocallyOfFiniteType (g ≫ f) := h.1
-      have : LocallyQuasiFinite (g ≫ f) := h.2
+      have : AlgebraicGeometry.Surjective g := hg
+      have : AlgebraicGeometry.Etale g := hg'
+      have : AlgebraicGeometry.LocallyOfFiniteType (g ≫ f) := h.1
+      have : AlgebraicGeometry.LocallyQuasiFinite (g ≫ f) := h.2
       have hcover : Presieve.ofArrows (fun _ : PUnit.{1} => X') (fun _ => g) ∈
-          Scheme.etalePrecoverage.{u} X :=
+          AlgebraicGeometry.Scheme.etalePrecoverage.{u} X :=
         ofArrows_mem_etalePrecoverage_iff.mpr
           ⟨fun x => ⟨PUnit.unit, hg.surj x⟩, fun _ => hg'⟩
-      have hft : LocallyOfFiniteType f :=
+      have hft : AlgebraicGeometry.LocallyOfFiniteType f :=
         MorphismProperty.IsLocalAtSource.of_forall_comp hcover (by
           rintro W k ⟨_⟩
           infer_instance)
-      have : QuasiCompact f := quasiCompact_of_compactSpace f
-      have : QuasiCompact (g ≫ f) := quasiCompact_of_compactSpace (g ≫ f)
+      have : AlgebraicGeometry.QuasiCompact f := AlgebraicGeometry.quasiCompact_of_compactSpace f
+      have : AlgebraicGeometry.QuasiCompact (g ≫ f) := AlgebraicGeometry.quasiCompact_of_compactSpace (g ≫ f)
       refine ⟨hft, ?_⟩
-      rw [locallyQuasiFinite_iff_finite_preimage_singleton]
+      rw [AlgebraicGeometry.locallyQuasiFinite_iff_finite_preimage_singleton]
       intro y
       have hfibre : f ⁻¹' {y} = g.base '' ((g ≫ f) ⁻¹' {y}) := by
         ext x
         refine ⟨fun hx => ?_, ?_⟩
         · obtain ⟨x', rfl⟩ := hg.surj x
-          exact ⟨x', by simpa [Scheme.Hom.comp_apply] using hx, rfl⟩
+          exact ⟨x', by simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using hx, rfl⟩
         · rintro ⟨x', hx', rfl⟩
-          simpa [Scheme.Hom.comp_apply] using hx'
+          simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using hx'
       rw [hfibre]
       exact ((g ≫ f).finite_preimage_singleton y).image _
 
@@ -287,28 +289,28 @@ theorem LocallyOfFiniteType.inf_locallyQuasiFinite_isLocalAtSource_etalePrecover
 
 /-- Over a field, the transcendence degree of the residue field at a point of a scheme is
 unchanged by pulling the point back along an étale morphism over the field. -/
-private theorem trdeg_residueField_eq_of_etale {k : Type u} [Field k] {X R : Scheme.{u}}
-    (g : X ⟶ Spec (.of k)) (r : R ⟶ Spec (.of k)) (s : R ⟶ X) [Etale s] (hsr : s ≫ g = r)
+private theorem trdeg_residueField_eq_of_etale {k : Type u} [Field k] {X R : AlgebraicGeometry.Scheme.{u}}
+    (g : X ⟶ AlgebraicGeometry.Spec (.of k)) (r : R ⟶ AlgebraicGeometry.Spec (.of k)) (s : R ⟶ X) [AlgebraicGeometry.Etale s] (hsr : s ≫ g = r)
     (z : R) :
     letI : Algebra k (X.residueField (s z)) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ X.Γevaluation (s z)).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ X.Γevaluation (s z)).hom.toAlgebra
     letI : Algebra k (R.residueField z) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ r.appTop ≫ R.Γevaluation z).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ r.appTop ≫ R.Γevaluation z).hom.toAlgebra
     Algebra.trdeg k (X.residueField (s z)) = Algebra.trdeg k (R.residueField z) := by
   dsimp only
   subst hsr
   let _ : Algebra k (X.residueField (s z)) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ X.Γevaluation (s z)).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ X.Γevaluation (s z)).hom.toAlgebra
   let _ : Algebra (X.residueField (s z)) (R.residueField z) :=
     (s.residueFieldMap z).hom.toAlgebra
   let _ : Algebra k (R.residueField z) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (s ≫ g).appTop ≫ R.Γevaluation z).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (s ≫ g).appTop ≫ R.Γevaluation z).hom.toAlgebra
   have htower : IsScalarTower k (X.residueField (s z)) (R.residueField z) :=
     .of_algebraMap_eq fun w => by
-      change (R.Γevaluation z).hom ((s ≫ g).appTop.hom ((Scheme.ΓSpecIso (.of k)).inv.hom w)) =
+      change (R.Γevaluation z).hom ((s ≫ g).appTop.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom w)) =
         (s.residueFieldMap z).hom ((X.Γevaluation (s z)).hom
-          (g.appTop.hom ((Scheme.ΓSpecIso (.of k)).inv.hom w)))
-      rw [Scheme.Γevaluation_naturality_apply s z (g.appTop.hom _)]
+          (g.appTop.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom w)))
+      rw [AlgebraicGeometry.Scheme.Γevaluation_naturality_apply s z (g.appTop.hom _)]
       rfl
   have halg : Algebra.IsAlgebraic (X.residueField (s z)) (R.residueField z) := inferInstance
   have hadd : Algebra.trdeg k (X.residueField (s z)) +
@@ -320,8 +322,8 @@ private theorem trdeg_residueField_eq_of_etale {k : Type u} [Field k] {X R : Sch
 point under a pair of étale morphisms over the field are incomparable: their residue fields have
 the same transcendence degree over the base field, whereas a nontrivial specialization drops it
 strictly. -/
-private theorem eq_of_specializes_of_etale_pair {k : Type u} [Field k] {X R : Scheme.{u}}
-    (g : X ⟶ Spec (.of k)) [LocallyOfFiniteType g] (s t : R ⟶ X) [Etale s] [Etale t]
+private theorem eq_of_specializes_of_etale_pair {k : Type u} [Field k] {X R : AlgebraicGeometry.Scheme.{u}}
+    (g : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType g] (s t : R ⟶ X) [AlgebraicGeometry.Etale s] [AlgebraicGeometry.Etale t]
     (hst : s ≫ g = t ≫ g) (z : R) (hsp : s z ⤳ t z) : s z = t z := by
   by_contra hne
   have hlt := trdeg_residueField_lt_of_specialization k X g hsp hne
@@ -337,10 +339,10 @@ locally quasi-finite.
 The hypothesis makes every scheme-theoretic fibre a `T1` space, so the point of the fibre
 determined by a point of the source is closed in it and nothing specializes to it; that is
 condition (3) of [Stacks Project, Tag 01TH]. -/
-private theorem locallyQuasiFinite_of_eq_of_specializes {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (h : ∀ ⦃x x' : X⦄, x ⤳ x' → f x = f x' → x = x') :
-    LocallyQuasiFinite f := by
-  refine (locallyQuasiFinite_iff_isDiscrete_preimage_singleton (f := f)).mpr fun y => ?_
+private theorem locallyQuasiFinite_of_eq_of_specializes {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (h : ∀ ⦃x x' : X⦄, x ⤳ x' → f x = f x' → x = x') :
+    AlgebraicGeometry.LocallyQuasiFinite f := by
+  refine (AlgebraicGeometry.locallyQuasiFinite_iff_isDiscrete_preimage_singleton (f := f)).mpr fun y => ?_
   rw [isDiscrete_iff_discreteTopology, discreteTopology_iff_isOpen_singleton]
   rintro ⟨x, rfl⟩
   have hmem (a : f.fiber (f x)) : f (f.fiberι (f x) a) = f x := by
@@ -361,17 +363,17 @@ private theorem locallyQuasiFinite_of_eq_of_specializes {X Y : Scheme.{u}} (f : 
       ¬ ∃ x' : f.fiber (f x), x' ≠ f.asFiber x ∧ x' ⤳ f.asFiber x := ⟨hclosed, hno⟩
   have hqf := ((quasiFiniteAt_tfae f x).out 3 1).mp hthird
   change IsOpen ({⟨x, by simp⟩} : Set (f ⁻¹' {f x}))
-  simpa only [Set.image_singleton, Scheme.Hom.asFiber, Homeomorph.apply_symm_apply] using
+  simpa only [Set.image_singleton, AlgebraicGeometry.Scheme.Hom.asFiber, Homeomorph.apply_symm_apply] using
     (f.fiberHomeo (f x)).isOpen_image.mpr
-      (Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber.mp hqf.2)
+      (AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber.mp hqf.2)
 
 /-- A morphism which is locally of finite type and locally quasi-finite with subsingleton
 target has discrete source: its single nonempty fibre is the whole source. -/
 @[ega "II 6.1.7" "special case"]
-private theorem discreteTopology_of_locallyQuasiFinite_of_subsingleton {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [LocallyOfFiniteType f] [LocallyQuasiFinite f] (hY : Subsingleton Y) (y : Y) :
+private theorem discreteTopology_of_locallyQuasiFinite_of_subsingleton {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f] (hY : Subsingleton Y) (y : Y) :
     DiscreteTopology X := by
-  have hfibre := (locallyQuasiFinite_iff_isDiscrete_preimage_singleton (f := f)).mp
+  have hfibre := (AlgebraicGeometry.locallyQuasiFinite_iff_isDiscrete_preimage_singleton (f := f)).mp
     inferInstance y
   have heq : f ⁻¹' ({y} : Set Y) = Set.univ := by
     ext z
@@ -381,7 +383,7 @@ private theorem discreteTopology_of_locallyQuasiFinite_of_subsingleton {X Y : Sc
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -420,14 +422,14 @@ theorem isLocallyQuasiFinite_of_comp {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
     (hfg : IsLocallyQuasiFinite B S hS (f ≫ g)) :
     IsLocallyQuasiFinite B S hS f :=
   holdsOnEveryEtaleChart_of_comp B S hS
-    ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-      (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+    ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+      (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     locallyOfFiniteType_inf_locallyQuasiFinite_isEtaleLocalOnSourceAndTarget
     (fun u v h =>
-      let : LocallyOfFiniteType (u ≫ v) := h.1
-      let : LocallyQuasiFinite (u ≫ v) := h.2
+      let : AlgebraicGeometry.LocallyOfFiniteType (u ≫ v) := h.1
+      let : AlgebraicGeometry.LocallyQuasiFinite (u ≫ v) := h.2
       ⟨LocallyOfFiniteType.of_comp (f := u) (g := v) h.1,
-        LocallyQuasiFinite.of_comp u v⟩)
+        AlgebraicGeometry.LocallyQuasiFinite.of_comp u v⟩)
     hF hG hH f g hfg
 
 /-! ### Étale morphisms -/
@@ -442,7 +444,7 @@ theorem isLocallyOfFiniteType_of_isEtale
     {f : X ⟶ Y} (hf : IsEtale B S hS f) :
     IsLocallyOfFiniteType B S hS f :=
   holdsOnEveryEtaleChart_of_isEtale_hom B S hS
-    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (fun _ hg => have := hg; inferInstance) hY hf
 
 /-- **Stacks 03XU.** An étale morphism of algebraic spaces over `S` is locally quasi-finite: an
@@ -455,8 +457,8 @@ theorem isLocallyQuasiFinite_of_isEtale
     {f : X ⟶ Y} (hf : IsEtale B S hS f) :
     IsLocallyQuasiFinite B S hS f :=
   holdsOnEveryEtaleChart_of_isEtale_hom B S hS
-    ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-      (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+    ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+      (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     (fun g hg => have := hg; locallyQuasiFinite_of_etale g) hY hf
 
 /-- A morphism from a representable presheaf to an algebraic space which is étale after every
@@ -464,7 +466,7 @@ represented base change is locally quasi-finite. -/
 private theorem isLocallyQuasiFinite_of_presheaf_etale {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {U : BigFppfOver B S hS} (hX : IsAlgebraicSpace B S hS X) (p : yoneda.obj U ⟶ X)
     (hp : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p) :
     IsLocallyQuasiFinite B S hS p :=
   isLocallyQuasiFinite_of_isEtale B S hS hX ((isEtale_iff_presheaf_of_yoneda B S hS p).2 hp)
@@ -474,19 +476,19 @@ private theorem isLocallyQuasiFinite_of_presheaf_etale {X : (BigFppfOver B S hS)
 /-- Being étale after every represented base change is stable under base change. -/
 private theorem presheaf_etale_isStableUnderBaseChange :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
   have := isMultiplicative_presheaf_etale B S hS
   MorphismProperty.relative_isStableUnderBaseChange _
 
 /-- A morphism of the site which has an étale left inverse is étale. -/
 private theorem etale_map_of_comp_eq_id {U W : BigFppfOver B S hS} (δ : U ⟶ W) (r : W ⟶ U)
-    (hr : Etale ((BigFppfOver.toScheme B S hS).map r)) (h : δ ≫ r = 𝟙 U) :
-    Etale ((BigFppfOver.toScheme B S hS).map δ) := by
-  have : Etale ((BigFppfOver.toScheme B S hS).map δ ≫ (BigFppfOver.toScheme B S hS).map r) := by
+    (hr : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map r)) (h : δ ≫ r = 𝟙 U) :
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map δ) := by
+  have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map δ ≫ (BigFppfOver.toScheme B S hS).map r) := by
     rw [← CategoryTheory.Functor.map_comp, h, CategoryTheory.Functor.map_id]
     infer_instance
-  exact Etale.of_comp (f := (BigFppfOver.toScheme B S hS).map δ)
+  exact AlgebraicGeometry.Etale.of_comp (f := (BigFppfOver.toScheme B S hS).map δ)
     ((BigFppfOver.toScheme B S hS).map r)
 
 /-- **Stacks 03XM.** An immersion of algebraic spaces over `S` is locally quasi-finite.
@@ -510,27 +512,27 @@ theorem isLocallyQuasiFinite_of_isImmersion {X Y : (BigFppfOver B S hS)ᵒᵖ �
   have hqs : q ≫ s = h := hf.rep.lift_snd (g := b) a h hab.symm
   -- `q` is étale: the base change of `a` along `p` has a section over `U` given by `q`
   have hpEtale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T).presheaf p :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf p :=
     (presheaf_etale_isStableUnderBaseChange B S hS).of_isPullback
       (hf.rep.isPullback b).flip hb
   let r := hpEtale.rep.snd a
   let t := hpEtale.rep.fst' a
-  have hrEtale : Etale (T.map r) := hpEtale.property a (hpEtale.rep.fst a) r
+  have hrEtale : AlgebraicGeometry.Etale (T.map r) := hpEtale.property a (hpEtale.rep.fst a) r
     (hpEtale.rep.isPullback a)
-  have htEtale : Etale (T.map t) :=
+  have htEtale : AlgebraicGeometry.Etale (T.map t) :=
     ha.property p (yoneda.map r) t (hpEtale.rep.isPullback' a).flip
   let δ := hpEtale.rep.lift' q (𝟙 U)
     (show yoneda.map q ≫ p = yoneda.map (𝟙 U) ≫ a by simp [hqp])
   have hδt : δ ≫ t = q := hpEtale.rep.lift'_fst _ _ _
   have hδr : δ ≫ r = 𝟙 U := hpEtale.rep.lift'_snd _ _ _
-  have hδEtale : Etale (T.map δ) := etale_map_of_comp_eq_id B S hS δ r hrEtale hδr
-  have hqEtale : Etale (T.map q) := by
-    simpa only [← Functor.map_comp, hδt] using (inferInstance : Etale (T.map δ ≫ T.map t))
+  have hδEtale : AlgebraicGeometry.Etale (T.map δ) := etale_map_of_comp_eq_id B S hS δ r hrEtale hδr
+  have hqEtale : AlgebraicGeometry.Etale (T.map q) := by
+    simpa only [← Functor.map_comp, hδt] using (inferInstance : AlgebraicGeometry.Etale (T.map δ ≫ T.map t))
   -- an immersion of schemes is locally of finite type and locally quasi-finite, and so is `q`
   have hq' := locallyQuasiFinite_of_etale (T.map q)
-  have : LocallyOfFiniteType (T.map q) := hq'.1
-  have : LocallyQuasiFinite (T.map q) := hq'.2
-  change LocallyOfFiniteType (T.map h) ∧ LocallyQuasiFinite (T.map h)
+  have : AlgebraicGeometry.LocallyOfFiniteType (T.map q) := hq'.1
+  have : AlgebraicGeometry.LocallyQuasiFinite (T.map q) := hq'.2
+  change AlgebraicGeometry.LocallyOfFiniteType (T.map h) ∧ AlgebraicGeometry.LocallyQuasiFinite (T.map h)
   rw [← hqs, Functor.map_comp]
   exact ⟨inferInstance, inferInstance⟩
 
@@ -605,13 +607,13 @@ theorem isLocallyQuasiFinite_pullback_snd {X Y Z : (BigFppfOver B S hS)ᵒᵖ �
 of representable presheaves is local quasi-finiteness of the underlying morphism of schemes. -/
 theorem isLocallyQuasiFinite_yoneda_map_iff {U V : BigFppfOver B S hS} (a : U ⟶ V) :
     IsLocallyQuasiFinite B S hS (yoneda.map a) ↔
-      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
         ((BigFppfOver.toScheme B S hS).map a) := by
   have hstab := LocallyOfFiniteType.inf_locallyQuasiFinite_isStableUnderComposition.{u}
   have hiso : MorphismProperty.RespectsIso
-      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u})) := by
+      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) := by
     apply MorphismProperty.RespectsIso.mk
     · intro A C D e g hg
       refine MorphismProperty.comp_mem _ e.hom g ?_ hg
@@ -620,12 +622,12 @@ theorem isLocallyQuasiFinite_yoneda_map_iff {U V : BigFppfOver B S hS} (a : U �
       refine MorphismProperty.comp_mem _ g e.hom hg ?_
       constructor <;> infer_instance
   change HoldsOnEveryEtaleChart B S hS
-    ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-      (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+    ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+      (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     (yoneda.map a) ↔ _
   rw [holdsOnEveryEtaleChart_iff_representable B S hS
-    ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-      (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+    ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+      (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     locallyOfFiniteType_inf_locallyQuasiFinite_isEtaleLocalOnSourceAndTarget (yoneda.map a)]
   set l := yoneda.preimage (yoneda.obj U).reprW.hom with hl
   set r := yoneda.preimage (yoneda.obj V).reprW.inv with hr
@@ -641,13 +643,13 @@ theorem isLocallyQuasiFinite_yoneda_map_iff {U V : BigFppfOver B S hS} (a : U �
     simp [hl, hr]
   rw [hpre, Functor.map_comp, Functor.map_comp]
   exact (MorphismProperty.cancel_left_of_respectsIso
-      (P := (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+      (P := (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       ((BigFppfOver.toScheme B S hS).map l)
       ((BigFppfOver.toScheme B S hS).map a ≫ (BigFppfOver.toScheme B S hS).map r)).trans
     (MorphismProperty.cancel_right_of_respectsIso
-      (P := (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+      (P := (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       ((BigFppfOver.toScheme B S hS).map a) ((BigFppfOver.toScheme B S hS).map r))
 
 /-! ### The nine criteria of Stacks 040Z -/
@@ -667,11 +669,11 @@ theorem isQuasiFiniteAt_iff_holdsOnEveryEtaleChartAtPoint
     IsQuasiFiniteAt B S hS f x ↔
       HoldsOnEveryEtaleChartAtPoint B S hS
         (MorphismOfGerms.HasRepresentativeWithProperty
-          ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-            (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))) f x := by
+          ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+            (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))) f x := by
   rw [holdsOnEveryEtaleChartAtPoint_iff_exists_open B S hS
-    ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-      (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+    ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+      (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     locallyOfFiniteType_inf_locallyQuasiFinite_isEtaleLocalOnSourceAndTarget hX hY f x]
   exact ⟨fun ⟨U, hU, y, hy, hq⟩ => ⟨U, hU, ⟨y, hy⟩, hq⟩,
     fun ⟨U, hU, ⟨y, hy⟩, hq⟩ => ⟨U, hU, y, hy, hq⟩⟩
@@ -684,11 +686,11 @@ theorem isLocallyQuasiFinite_iff_forall_isQuasiFiniteAt
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
     IsLocallyQuasiFinite B S hS f ↔ ∀ x : points B S hS X, IsQuasiFiniteAt B S hS f x := by
   change HoldsOnEveryEtaleChart B S hS
-    ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-      (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u})) f ↔ _
+    ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+      (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) f ↔ _
   rw [holdsOnEveryEtaleChart_iff_forall_atPoint B S hS
-    ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-      (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+    ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+      (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     locallyOfFiniteType_inf_locallyQuasiFinite_isEtaleLocalOnSourceAndTarget hX hY f]
   exact forall_congr' fun x =>
     (isQuasiFiniteAt_iff_holdsOnEveryEtaleChartAtPoint B S hS hX hY f x).symm
@@ -709,7 +711,7 @@ private theorem isLocallyQuasiFinite_of_affine_baseChange
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hf : ∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ Y),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
         IsLocallyQuasiFinite B S hS (pullback.fst g f)) :
     IsLocallyQuasiFinite B S hS f := by
   intro U V p q a hp _hq ha
@@ -717,7 +719,7 @@ private theorem isLocallyQuasiFinite_of_affine_baseChange
   set aS := T.map a with haSdef
   have hpqf := isLocallyQuasiFinite_of_presheaf_etale B S hS hX p hp
   have hrestrict : ∀ W : (T.obj V).affineOpens,
-      LocallyOfFiniteType (aS ∣_ W.val) ∧ LocallyQuasiFinite (aS ∣_ W.val) := by
+      AlgebraicGeometry.LocallyOfFiniteType (aS ∣_ W.val) ∧ AlgebraicGeometry.LocallyQuasiFinite (aS ∣_ W.val) := by
     intro W
     set Upre := aS ⁻¹ᵁ W.val with hUpre
     let V' : BigFppfOver B S hS :=
@@ -732,23 +734,23 @@ private theorem isLocallyQuasiFinite_of_affine_baseChange
     let a' : U' ⟶ V' := Over.homMk (ObjectProperty.homMk (aS ∣_ W.val)) (by
       apply ObjectProperty.hom_ext
       change (aS ∣_ W.val) ≫ W.val.ι ≫ V.hom.hom = Upre.ι ≫ U.hom.hom
-      rw [morphismRestrict_ι_assoc, haS])
+      rw [AlgebraicGeometry.morphismRestrict_ι_assoc, haS])
     have hav : a' ≫ v = i ≫ a := by
       apply Over.OverMorphism.ext
       apply ObjectProperty.hom_ext
-      exact morphismRestrict_ι aS W.val
+      exact AlgebraicGeometry.morphismRestrict_ι aS W.val
     set g := yoneda.map v ≫ q with hg
     set p' := yoneda.map i ≫ p with hp'def
     have hw : yoneda.map a' ≫ g = p' ≫ f := by
       rw [hg, hp'def, ← Category.assoc, ← yoneda.map_comp, hav, yoneda.map_comp]
       simpa only [Category.assoc] using congrArg (fun k => yoneda.map i ≫ k) ha
-    set r : yoneda.obj U' ⟶ pullback g f := pullback.lift (yoneda.map a') p' hw with hr
+    set r : yoneda.obj U' ⟶ Limits.pullback g f := pullback.lift (yoneda.map a') p' hw with hr
     have hU' := isAlgebraicSpace_yoneda B S hS U'
     have hV' := isAlgebraicSpace_yoneda B S hS V'
     have hpb := isAlgebraicSpace_pullback B S hS g f hV' hX hY
     have hi : IsLocallyQuasiFinite B S hS (yoneda.map i) := by
       refine (isLocallyQuasiFinite_yoneda_map_iff B S hS i).mpr ?_
-      change LocallyOfFiniteType Upre.ι ∧ LocallyQuasiFinite Upre.ι
+      change AlgebraicGeometry.LocallyOfFiniteType Upre.ι ∧ AlgebraicGeometry.LocallyQuasiFinite Upre.ι
       constructor <;> infer_instance
     have hp'qf : IsLocallyQuasiFinite B S hS p' :=
       isLocallyQuasiFinite_comp B S hS hU' (isAlgebraicSpace_yoneda B S hS U) hX
@@ -757,18 +759,18 @@ private theorem isLocallyQuasiFinite_of_affine_baseChange
       refine isLocallyQuasiFinite_of_comp B S hS hU' hpb hX r (pullback.snd g f) ?_
       rwa [show r ≫ pullback.snd g f = p' from pullback.lift_snd _ _ _]
     have hgf : IsLocallyQuasiFinite B S hS (pullback.fst g f) :=
-      hf V' g (by change IsAffine W.val.toScheme; exact W.property)
+      hf V' g (by change AlgebraicGeometry.IsAffine W.val.toScheme; exact W.property)
     have htop := isLocallyQuasiFinite_comp B S hS hU' hpb hV' r (pullback.fst g f) hrqf hgf
     rw [show r ≫ pullback.fst g f = yoneda.map a' from pullback.lift_fst _ _ _] at htop
     exact (isLocallyQuasiFinite_yoneda_map_iff B S hS a').mp htop
   have hP := locallyOfFiniteType_inf_locallyQuasiFinite_isEtaleLocalOnSourceAndTarget.{u}
   refine (hP.iff_forall_exists_etale_neighborhood aS).mpr fun x => ?_
   have hx : aS x ∈ (⨆ W : (T.obj V).affineOpens, W.val) := by
-    rw [iSup_affineOpens_eq_top]
+    rw [AlgebraicGeometry.iSup_affineOpens_eq_top]
     trivial
   obtain ⟨W, hxW⟩ := TopologicalSpace.Opens.mem_iSup.mp hx
   exact ⟨_, _, (aS ⁻¹ᵁ W.val).ι, W.val.ι, aS ∣_ W.val, ⟨x, hxW⟩,
-    inferInstance, inferInstance, rfl, morphismRestrict_ι aS W.val, hrestrict W⟩
+    inferInstance, inferInstance, rfl, AlgebraicGeometry.morphismRestrict_ι aS W.val, hrestrict W⟩
 
 /-- **Stacks 040Z.** Nine criteria for a morphism of algebraic spaces over `S` to be locally
 quasi-finite: pointwise quasi-finiteness, local quasi-finiteness of every base change to a
@@ -785,7 +787,7 @@ theorem locallyQuasiFinite_tfae {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
       ∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ Y),
         IsLocallyQuasiFinite B S hS (pullback.fst g f),
       ∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ Y),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
           IsLocallyQuasiFinite B S hS (pullback.fst g f),
       ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
         IsSurjective B S hS g ∧ IsEtale B S hS g ∧
@@ -799,13 +801,13 @@ theorem locallyQuasiFinite_tfae {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
         IsEtale B S hS p ∧ IsEtale B S hS q ∧ IsSurjective B S hS p ∧
           p ≫ f = yoneda.map a ≫ q ∧ IsLocallyQuasiFinite B S hS (yoneda.map a),
       ∃ (I : Type u) (Yopen : I → Subfunctor Y) (J : I → Type u)
-        (Xopen : ∀ i, J i → Subfunctor (pullback f (Yopen i).ι)),
+        (Xopen : ∀ i, J i → Subfunctor (Limits.pullback f (Yopen i).ι)),
         IsZariskiCover B S hS I Yopen ∧ (∀ i, IsZariskiCover B S hS (J i) (Xopen i)) ∧
           ∀ i j, IsLocallyQuasiFinite B S hS ((Xopen i j).ι ≫ pullback.snd f (Yopen i).ι)
     ] := by
-  set P : MorphismProperty Scheme.{u} :=
-    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-      (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}) with hPdef
+  set P : MorphismProperty AlgebraicGeometry.Scheme.{u} :=
+    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+      (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) with hPdef
   have hP : IsEtaleLocalOnSourceAndTarget P :=
     locallyOfFiniteType_inf_locallyQuasiFinite_isEtaleLocalOnSourceAndTarget
   -- (1) ↔ (7): the chart condition, read off one square at a time
@@ -887,18 +889,18 @@ theorem locallyQuasiFinite_tfae {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
       exact hcomp
     have hQsurj := MorphismProperty.relative_isStableUnderBaseChange
       (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} :
-        MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)) (F := yoneda)
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)) (F := yoneda)
     have hsndSurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) snd.hom := by
       refine hQsurj.of_isPullback (IsPullback.of_hasPullback q f) ?_
       exact (surjective_iff_surjective_pointsMap B S hS Y hY V q).mpr hqSurj
     let _ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} :
-        MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).IsStableUnderComposition :=
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).IsStableUnderComposition :=
       inverseImage_isStableUnderComposition B S hS surjective_isStableUnderComposition.{u}
     have hQsurjcomp := MorphismProperty.relative_isStableUnderComposition
       (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} :
-        MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)) (F := yoneda)
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)) (F := yoneda)
     have hsourceSurj : IsSurjective B S hS (t ≫ snd.hom) := by
       refine (surjective_iff_surjective_pointsMap B S hS X hX U (t ≫ snd.hom)).mp ?_
       exact MorphismProperty.comp_mem _ t snd.hom htSurj hsndSurj
@@ -951,28 +953,28 @@ theorem locallyQuasiFinite_tfae {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   -- (1) → (9): the trivial Zariski coverings
   have h1to9 : IsLocallyQuasiFinite B S hS f →
       ∃ (I : Type u) (Yopen : I → Subfunctor Y) (J : I → Type u)
-        (Xopen : ∀ i, J i → Subfunctor (pullback f (Yopen i).ι)),
+        (Xopen : ∀ i, J i → Subfunctor (Limits.pullback f (Yopen i).ι)),
         IsZariskiCover B S hS I Yopen ∧ (∀ i, IsZariskiCover B S hS (J i) (Xopen i)) ∧
           ∀ i j, IsLocallyQuasiFinite B S hS
             ((Xopen i j).ι ≫ pullback.snd f (Yopen i).ι) := by
     intro hf
     have hYtop := isOpenSubspace_top (B := B) (S := S) (hS := hS) (F := Y) hY
-    have hPpull : IsAlgebraicSpace B S hS (pullback f (⊤ : Subfunctor Y).ι) :=
+    have hPpull : IsAlgebraicSpace B S hS (Limits.pullback f (⊤ : Subfunctor Y).ι) :=
       isAlgebraicSpace_pullback B S hS f (⊤ : Subfunctor Y).ι hX hYtop.1 hY
     have hPtop := isOpenSubspace_top (B := B) (S := S) (hS := hS)
-      (F := pullback f (⊤ : Subfunctor Y).ι) hPpull
+      (F := Limits.pullback f (⊤ : Subfunctor Y).ι) hPpull
     have hbase := isLocallyQuasiFinite_pullback_snd B S hS hX hY hYtop.1 f
       (⊤ : Subfunctor Y).ι hf
     have hPtopQf : IsLocallyQuasiFinite B S hS (⊤ : Subfunctor
-        (pullback f (⊤ : Subfunctor Y).ι)).ι :=
+        (Limits.pullback f (⊤ : Subfunctor Y).ι)).ι :=
       isLocallyQuasiFinite_of_isEtale B S hS hPpull
-        (isEtale_of_isIso B S hS (⊤ : Subfunctor (pullback f (⊤ : Subfunctor Y).ι)).ι)
+        (isEtale_of_isIso B S hS (⊤ : Subfunctor (Limits.pullback f (⊤ : Subfunctor Y).ι)).ι)
     exact ⟨PUnit.{u + 1}, fun _ => ⊤, fun _ => PUnit.{u + 1}, fun _ _ => ⊤,
       isZariskiCover_top hY, fun _ => isZariskiCover_top hPpull, fun _ _ =>
         isLocallyQuasiFinite_comp B S hS hPtop.1 hPpull hYtop.1 _ _ hPtopQf hbase⟩
   -- (9) → (2): a point of the source lies in one member of the inner covering
   have h9to2 : (∃ (I : Type u) (Yopen : I → Subfunctor Y) (J : I → Type u)
-        (Xopen : ∀ i, J i → Subfunctor (pullback f (Yopen i).ι)),
+        (Xopen : ∀ i, J i → Subfunctor (Limits.pullback f (Yopen i).ι)),
         IsZariskiCover B S hS I Yopen ∧ (∀ i, IsZariskiCover B S hS (J i) (Xopen i)) ∧
           ∀ i j, IsLocallyQuasiFinite B S hS
             ((Xopen i j).ι ≫ pullback.snd f (Yopen i).ι)) →
@@ -985,12 +987,12 @@ theorem locallyQuasiFinite_tfae {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
         ⋃ i, Set.range (pointsMap B S hS (Yopen i).toFunctor (Yopen i).ι) := by
       rw [hYpoints]; trivial
     obtain ⟨i, yi, hyi⟩ := Set.mem_iUnion.mp hyCover
-    have hPi : IsAlgebraicSpace B S hS (pullback f (Yopen i).ι) :=
+    have hPi : IsAlgebraicSpace B S hS (Limits.pullback f (Yopen i).ι) :=
       isAlgebraicSpace_pullback B S hS f (Yopen i).ι hX (hYopens i).1 hY
     let X' : AlgebraicSpaces B S hS := ⟨X, hX⟩
     let Y' : AlgebraicSpaces B S hS := ⟨Y, hY⟩
     let Yi' : AlgebraicSpaces B S hS := ⟨(Yopen i).toFunctor, (hYopens i).1⟩
-    let W' : AlgebraicSpaces B S hS := ⟨pullback f (Yopen i).ι, hPi⟩
+    let W' : AlgebraicSpaces B S hS := ⟨Limits.pullback f (Yopen i).ι, hPi⟩
     let f₀ : X' ⟶ Y' := ObjectProperty.homMk f
     let g₀ : Yi' ⟶ Y' := ObjectProperty.homMk (Yopen i).ι
     have hpb : IsPullback (ObjectProperty.homMk (pullback.fst f (Yopen i).ι) : W' ⟶ X')
@@ -999,7 +1001,7 @@ theorem locallyQuasiFinite_tfae {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     obtain ⟨w, hwp, -⟩ := exists_point_of_isPullback B S hS hpb x yi hyi.symm
     have hXicover := hXcover i
     have hXipoints := (isZariskiCover_iff_iUnion_points B S hS
-      (pullback f (Yopen i).ι) hPi (J i) (Xopen i) hXicover.1).mp hXicover
+      (Limits.pullback f (Yopen i).ι) hPi (J i) (Xopen i) hXicover.1).mp hXicover
     have hwCover : w ∈ ⋃ j, Set.range
         (pointsMap B S hS (Xopen i j).toFunctor (Xopen i j).ι) := by
       rw [hXipoints]; trivial
@@ -1008,10 +1010,10 @@ theorem locallyQuasiFinite_tfae {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     set r : (Xopen i j).toFunctor ⟶ X := (Xopen i j).ι ≫ pullback.fst f (Yopen i).ι with hrdef
     have hQbc := MorphismProperty.relative_isStableUnderBaseChange
       (MorphismProperty.inverseImage (@AlgebraicGeometry.IsOpenImmersion.{u} :
-        MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)) (F := yoneda)
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)) (F := yoneda)
     have hQcomp := MorphismProperty.relative_isStableUnderComposition
       (MorphismProperty.inverseImage (@AlgebraicGeometry.IsOpenImmersion.{u} :
-        MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)) (F := yoneda)
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)) (F := yoneda)
     have hfstOpen : IsOpenImmersion B S hS (pullback.fst f (Yopen i).ι) :=
       hQbc.of_isPullback (IsPullback.of_hasPullback f (Yopen i).ι).flip (hYopens i).2
     have hrOpen : IsOpenImmersion B S hS r :=
@@ -1053,10 +1055,10 @@ theorem locallyQuasiFinite_tfae {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
             (Subfunctor.toRange r ≫ (Subfunctor.range r).ι) w' := by
           rw [pointsMap_comp]; rfl
       _ = pointsMap B S hS (Xopen i j).toFunctor r w' := by rw [hgR]
-      _ = pointsMap B S hS (pullback f (Yopen i).ι) (pullback.fst f (Yopen i).ι)
+      _ = pointsMap B S hS (Limits.pullback f (Yopen i).ι) (pullback.fst f (Yopen i).ι)
             (pointsMap B S hS (Xopen i j).toFunctor (Xopen i j).ι w') := by
           rw [hrdef, pointsMap_comp]; rfl
-      _ = pointsMap B S hS (pullback f (Yopen i).ι) (pullback.fst f (Yopen i).ι) w := by
+      _ = pointsMap B S hS (Limits.pullback f (Yopen i).ι) (pullback.fst f (Yopen i).ι) w := by
           rw [hwj]
       _ = x := hwp
   have h1iff2 := isLocallyQuasiFinite_iff_forall_isQuasiFiniteAt B S hS hX hY f
@@ -1108,11 +1110,11 @@ private theorem locallyQuasiFinite_map_of_discrete_points
     (j : yoneda.obj U ⟶ F) (q : F ⟶ yoneda.obj p.siteObject) (g : U ⟶ p.siteObject)
     (hcomm : j ≫ q = yoneda.map g)
     (hj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf j)
     (hdisc : DiscreteTopology (points B S hS F))
-    (hft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g)) :
-    LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map g) := by
+    (hft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g)) :
+    AlgebraicGeometry.LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map g) := by
   have hrep : yoneda.relativelyRepresentable j := hj.1
   have hsq : IsPullback (yoneda.map (hrep.fst' j)) (yoneda.map (hrep.snd j)) j j :=
     hrep.isPullback' j
@@ -1182,24 +1184,24 @@ private theorem presheaf_etale_chartLift {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ T
     {U V : BigFppfOver B S hS} (a : yoneda.obj U ⟶ X) (b : yoneda.obj V ⟶ Y) (f : X ⟶ Y)
     (h : U ⟶ V) (hcomm : yoneda.map h ≫ b = a ≫ f)
     (ha : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hb : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
         (pullback.lift (yoneda.map h) a hcomm) := by
   have _ := isMultiplicative_presheaf_etale B S hS
   have _ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
     inverseImage_isStableUnderBaseChange B S hS
       AlgebraicGeometry.Etale.etale_isStableUnderBaseChange
   have _ := presheaf_etale_isStableUnderBaseChange B S hS
   have hsnd : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd b f) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback b f) hb
   have hrel : yoneda.relativelyRepresentable (pullback.snd b f) := hsnd.1
@@ -1208,17 +1210,17 @@ private theorem presheaf_etale_chartLift {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ T
     rw [pullback.lift_snd, CategoryTheory.Functor.map_id, Category.id_comp]
   have hrs := MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (P := (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf) (hrel.isPullback a) hsnd
   have hrp := MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (P := (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf) (hrel.isPullback a).flip ha
   have hsEtale : AlgebraicGeometry.Etale
       ((BigFppfOver.toScheme B S hS).map (hrel.snd a)) :=
     MorphismProperty.of_relative_map
       (P := MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) hrs
   have hsecEtale := etale_map_of_comp_eq_id B S hS
     (hrel.lift (pullback.lift (yoneda.map h) a hcomm) (𝟙 U) hw) (hrel.snd a) hsEtale
@@ -1240,19 +1242,19 @@ private theorem discreteTopology_sitePullback_of_discrete_fibre
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     {U V : BigFppfOver B S hS} (b : yoneda.obj V ⟶ Y)
-    (c : yoneda.obj U ⟶ pullback b f)
+    (c : yoneda.obj U ⟶ Limits.pullback b f)
     (hc : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c)
     (g : U ⟶ V) (hg : yoneda.map g = c ≫ pullback.fst b f)
-    (hftg : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g))
+    (hftg : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g))
     (q : FieldValuedPoint B S hS Y) (lam : q.siteObject ⟶ V)
     (hlam : yoneda.map lam ≫ b = yonedaEquiv.symm q.value)
-    (hdiscD : DiscreteTopology (points B S hS (pullback (yonedaEquiv.symm q.value) f))) :
+    (hdiscD : DiscreteTopology (points B S hS (Limits.pullback (yonedaEquiv.symm q.value) f))) :
     DiscreteTopology ((BigFppfOver.toScheme B S hS).obj (Limits.pullback g lam)) := by
   have _ := presheaf_etale_isStableUnderBaseChange B S hS
   have _ := preservesLimitsOfShape_walkingCospan_toScheme B S hS
-  have hDalg : IsAlgebraicSpace B S hS (pullback (yonedaEquiv.symm q.value) f) :=
+  have hDalg : IsAlgebraicSpace B S hS (Limits.pullback (yonedaEquiv.symm q.value) f) :=
     isAlgebraicSpace_pullback B S hS _ f (isAlgebraicSpace_yoneda B S hS q.siteObject) hX hY
   -- the fibre product of `g` with the field spectrum of `q`, inside the site
   have hWsq : IsPullback (Limits.pullback.fst g lam) (Limits.pullback.snd g lam) g lam :=
@@ -1311,15 +1313,15 @@ private theorem discreteTopology_sitePullback_of_discrete_fibre
     · exact hjd.symm
   have hjEtale := MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (P := (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf) hpbW hc
   -- the fibre product is locally quasi-finite over the field spectrum, hence discrete
-  have hftW : LocallyOfFiniteType
+  have hftW : AlgebraicGeometry.LocallyOfFiniteType
       ((BigFppfOver.toScheme B S hS).map (Limits.pullback.snd g lam)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}))
+      (P := (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       hWscheme hftg
-  have hqfW : LocallyQuasiFinite
+  have hqfW : AlgebraicGeometry.LocallyQuasiFinite
       ((BigFppfOver.toScheme B S hS).map (Limits.pullback.snd g lam)) :=
     locallyQuasiFinite_map_of_discrete_points B S hS hDalg q _
       (pullback.fst (yonedaEquiv.symm q.value) f) (Limits.pullback.snd g lam) hjfst
@@ -1343,36 +1345,36 @@ private theorem locallyQuasiFinite_map_of_discrete_fibres
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hft : HoldsOnEveryEtaleChart B S hS
-      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) f)
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f)
     (hdisc : ∀ p : FieldValuedPoint B S hS Y,
-      DiscreteTopology (points B S hS (pullback (yonedaEquiv.symm p.value) f)))
+      DiscreteTopology (points B S hS (Limits.pullback (yonedaEquiv.symm p.value) f)))
     {U V : BigFppfOver B S hS} (b : yoneda.obj V ⟶ Y)
     (hb : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
-    (c : yoneda.obj U ⟶ pullback b f)
+    (c : yoneda.obj U ⟶ Limits.pullback b f)
     (hc : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c)
     (g : U ⟶ V) (hg : yoneda.map g = c ≫ pullback.fst b f) :
-    LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map g) := by
+    AlgebraicGeometry.LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map g) := by
   have _ := presheaf_etale_isStableUnderBaseChange B S hS
   have _ := preservesLimitsOfShape_walkingCospan_toScheme B S hS
   have hπX := MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (P := (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf) (IsPullback.of_hasPullback b f) hb
   have haX := MorphismProperty.comp_mem
     ((MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf) c (pullback.snd b f) hc hπX
   have hsqcomm : yoneda.map g ≫ b = (c ≫ pullback.snd b f) ≫ f := by
     rw [hg]
     simp only [Category.assoc]
     rw [pullback.condition]
-  have hftg : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) :=
+  have hftg : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) :=
     hft U V (c ≫ pullback.snd b f) b g haX hb hsqcomm
-  refine (locallyQuasiFinite_iff_isDiscrete_preimage_singleton
+  refine (AlgebraicGeometry.locallyQuasiFinite_iff_isDiscrete_preimage_singleton
     (f := (BigFppfOver.toScheme B S hS).map g)).2 fun v => ?_
   have hlamY : yonedaEquiv.symm (schemePointRepresentative B S hS V v).value =
       yoneda.map (schemePointRepresentative B S hS V v).value :=
@@ -1405,7 +1407,7 @@ private theorem locallyQuasiFinite_map_of_discrete_fibres
       (((BigFppfOver.toScheme B S hS).obj V).fromSpecResidueField v) := hlamScheme ▸ hWscheme
   exact isDiscrete_iff_discreteTopology.mpr
     ((((BigFppfOver.toScheme B S hS).map g).fiberHomeo v).discreteTopology_iff.mp
-      ((Scheme.homeoOfIso hpbFiber.isoPullback).discreteTopology_iff.mp hdiscW))
+      ((AlgebraicGeometry.Scheme.homeoOfIso hpbFiber.isoPullback).discreteTopology_iff.mp hdiscW))
 
 /-- **Stacks 06RW.** A morphism of algebraic spaces over `S` which is locally of finite type is
 locally quasi-finite exactly when, for every field-valued point of its target, the point space
@@ -1428,7 +1430,7 @@ theorem isLocallyQuasiFinite_iff_forall_discreteTopology_fibre
     (hft : IsLocallyOfFiniteType B S hS f) :
     IsLocallyQuasiFinite B S hS f ↔
       ∀ p : FieldValuedPoint B S hS Y,
-        DiscreteTopology (points B S hS (pullback (yonedaEquiv.symm p.value) f)) := by
+        DiscreteTopology (points B S hS (Limits.pullback (yonedaEquiv.symm p.value) f)) := by
   have _ := isMultiplicative_presheaf_etale B S hS
   constructor
   · intro hqf p
@@ -1446,9 +1448,9 @@ theorem isLocallyQuasiFinite_iff_forall_discreteTopology_fibre
     have hchart := hfst U p.siteObject a (𝟙 (yoneda.obj p.siteObject))
       (yonedaEquiv (a ≫ pullback.fst (yonedaEquiv.symm p.value) f)) haEtale
       (MorphismProperty.id_mem _ _) (by rw [hm, Category.comp_id])
-    have _ : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
+    have _ : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
       (yonedaEquiv (a ≫ pullback.fst (yonedaEquiv.symm p.value) f))) := hchart.1
-    have _ : LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map
+    have _ : AlgebraicGeometry.LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map
       (yonedaEquiv (a ≫ pullback.fst (yonedaEquiv.symm p.value) f))) := hchart.2
     have hsub : Subsingleton ((BigFppfOver.toScheme B S hS).obj p.siteObject) := by
       change Subsingleton (PrimeSpectrum p.carrier)
@@ -1475,3 +1477,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

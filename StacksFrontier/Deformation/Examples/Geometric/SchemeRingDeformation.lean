@@ -51,9 +51,10 @@ projections to `𝒞_Λ` hold by `rfl` and the equivalence is recorded as a
 * [Stacks Project, Tag 0DYX](https://stacks.math.columbia.edu/tag/0DYX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -65,7 +66,7 @@ variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
 
 /-- The total space of `specOver k P` is the affine scheme `Spec P`. -/
 instance isAffine_specOver_left (P : Type u) [CommRing P] [Algebra k P] :
-    IsAffine (specOver k P).left :=
+    IsAffine (AlgebraicGeometry.specOver k P).left :=
   inferInstanceAs (IsAffine (Spec (CommRingCat.of P)))
 
 /-! ### The morphism to the residue field object -/
@@ -107,7 +108,7 @@ variable (P : Type u) [CommRing P] [Algebra k P]
 /-- A deformation of an affine scheme is affine: its special-fibre immersion is a thickening of
 `Spec P`, so [Stacks Project, Tag 06AD] applies. -/
 @[sga "7 VI 4.1(b)"]
-theorem isAffine_scheme (Y : SchemeDeformationCategory (Λ := Λ) (k := k) (specOver k P)) :
+theorem isAffine_scheme (Y : SchemeDeformationCategory (Λ := Λ) (k := k) (AlgebraicGeometry.specOver k P)) :
     IsAffine Y.scheme :=
   Stacks.Thickenings.isAffine_of_isThickening (i := Y.specialMap)
     ⟨deformationSpecialMap_isClosedImmersion Y, deformationSpecialMap_surjective Y⟩
@@ -145,14 +146,14 @@ theorem specIsPullback {A B C D : CommRingCat.{u}} {f : A ⟶ B} {g : A ⟶ C}
 
 /-- The structure map making the global sections of a deformation an algebra over its Artinian
 base. -/
-def sectionsStructureMap (Y : SchemeDeformationCategory (Λ := Λ) (k := k) (specOver k P)) :
+def sectionsStructureMap (Y : SchemeDeformationCategory (Λ := Λ) (k := k) (AlgebraicGeometry.specOver k P)) :
     CommRingCat.of Y.base ⟶ CommRingCat.of (Scheme.Γ.obj (Opposite.op Y.scheme)) :=
   (Scheme.ΓSpecIso (.of Y.base)).inv ≫ Y.toBase.appTop
 
 /-- The global sections of a deformation of `Spec P`, as a flat algebra over the Artinian base
 of the deformation. -/
 def sectionsFlatAlgebra
-    (Y : SchemeDeformationCategory (Λ := Λ) (k := k) (specOver k P)) :
+    (Y : SchemeDeformationCategory (Λ := Λ) (k := k) (AlgebraicGeometry.specOver k P)) :
     FlatAlgebraCategory.{u, u} Λ k := by
   have : IsAffine Y.scheme := isAffine_scheme P Y
   have : Flat Y.toBase := Y.flat
@@ -175,7 +176,7 @@ def sectionsFlatAlgebra
 
 /-- The structure map of the flat algebra of global sections is the one it was built from. -/
 theorem structureMap_sectionsFlatAlgebra
-    (Y : SchemeDeformationCategory (Λ := Λ) (k := k) (specOver k P)) :
+    (Y : SchemeDeformationCategory (Λ := Λ) (k := k) (AlgebraicGeometry.specOver k P)) :
     FlatAlgebraCategory.structureMap (sectionsFlatAlgebra P Y) =
       sectionsStructureMap P Y := by
   ext a
@@ -183,14 +184,14 @@ theorem structureMap_sectionsFlatAlgebra
 
 /-- The map from the global sections of a deformation of `Spec P` to `P`, induced by the
 special-fibre immersion. -/
-def sectionsSpecialRingMap (Y : SchemeDeformationCategory (Λ := Λ) (k := k) (specOver k P)) :
+def sectionsSpecialRingMap (Y : SchemeDeformationCategory (Λ := Λ) (k := k) (AlgebraicGeometry.specOver k P)) :
     CommRingCat.of (Scheme.Γ.obj (Opposite.op Y.scheme)) ⟶ CommRingCat.of P :=
   Y.specialMap.appTop ≫ (Scheme.ΓSpecIso (.of P)).hom
 
 /-- The special-fibre square of a deformation of `Spec P` becomes, on global sections, the
 cocartesian square exhibiting `P` as the reduction of the global sections. -/
 theorem sectionsPushout
-    (Y : SchemeDeformationCategory (Λ := Λ) (k := k) (specOver k P)) :
+    (Y : SchemeDeformationCategory (Λ := Λ) (k := k) (AlgebraicGeometry.specOver k P)) :
     IsPushout (sectionsStructureMap P Y)
       (CommRingCat.ofHom (residueBase Y.base).hom.toRingHom)
       (sectionsSpecialRingMap P Y)
@@ -210,7 +211,7 @@ theorem sectionsPushout
 
 /-- The global sections of a deformation of `Spec P`, as a deformation of `P`. -/
 def sectionsObj
-    (Y : SchemeDeformationCategory (Λ := Λ) (k := k) (specOver k P)) :
+    (Y : SchemeDeformationCategory (Λ := Λ) (k := k) (AlgebraicGeometry.specOver k P)) :
     ringDeformationCategory (Λ := Λ) (k := k) P :=
   Over.mk
     (show sectionsFlatAlgebra P Y ⟶ residueFieldAlgebra (Λ := Λ) (k := k) P from
@@ -222,7 +223,7 @@ def sectionsObj
 
 /-- The map on global sections induced by a morphism of deformations of `Spec P`. -/
 def sectionsMap
-    {Y Z : SchemeDeformationCategory (Λ := Λ) (k := k) (specOver k P)} (f : Y ⟶ Z) :
+    {Y Z : SchemeDeformationCategory (Λ := Λ) (k := k) (AlgebraicGeometry.specOver k P)} (f : Y ⟶ Z) :
     sectionsObj P Y ⟶ sectionsObj P Z := by
   have hY : IsAffine Y.scheme := isAffine_scheme P Y
   have hZ : IsAffine Z.scheme := isAffine_scheme P Z
@@ -255,7 +256,7 @@ def sectionsMap
 deformations of `P`. -/
 @[stacks 0DYX "the functor sending (A, Y) to the global sections of Y"]
 def sectionsFunctor :
-    SchemeDeformationCategory (Λ := Λ) (k := k) (specOver k P) ⥤
+    SchemeDeformationCategory (Λ := Λ) (k := k) (AlgebraicGeometry.specOver k P) ⥤
       ringDeformationCategory (Λ := Λ) (k := k) P where
   obj := sectionsObj P
   map := sectionsMap P
@@ -274,7 +275,7 @@ def sectionsFunctor :
 
 /-- The spectrum of a deformation of `P`, as a deformation of `Spec P`. -/
 def specObj (D : ringDeformationCategory (Λ := Λ) (k := k) P) :
-    SchemeDeformationCategory (Λ := Λ) (k := k) (specOver k P) where
+    SchemeDeformationCategory (Λ := Λ) (k := k) (AlgebraicGeometry.specOver k P) where
   base := D.left.base
   scheme := Spec (.of D.left.fiber)
   toBase := Spec.map (FlatAlgebraCategory.structureMap D.left)
@@ -302,7 +303,7 @@ def specMap {D E : ringDeformationCategory (Λ := Λ) (k := k) P} (f : D ⟶ E) 
 /-- Taking spectra as a functor from deformations of `P` to deformations of `Spec P`. -/
 def specFunctor :
     ringDeformationCategory (Λ := Λ) (k := k) P ⥤
-      SchemeDeformationCategory (Λ := Λ) (k := k) (specOver k P) where
+      SchemeDeformationCategory (Λ := Λ) (k := k) (AlgebraicGeometry.specOver k P) where
   obj := specObj P
   map := specMap P
   map_id D := by
@@ -319,7 +320,7 @@ def specFunctor :
 /-- The structure morphism of the spectrum of the global sections of a deformation is the
 structure morphism of the deformation, read through the canonical isomorphism. -/
 theorem specMap_sectionsStructureMap
-    (Y : SchemeDeformationCategory (Λ := Λ) (k := k) (specOver k P)) [IsAffine Y.scheme] :
+    (Y : SchemeDeformationCategory (Λ := Λ) (k := k) (AlgebraicGeometry.specOver k P)) [IsAffine Y.scheme] :
     Spec.map (sectionsStructureMap P Y) = Y.scheme.isoSpec.inv ≫ Y.toBase := by
   have h₁ : Spec.map (sectionsStructureMap P Y) =
       Spec.map Y.toBase.appTop ≫ Spec.map (Scheme.ΓSpecIso (.of Y.base)).inv :=
@@ -330,7 +331,7 @@ theorem specMap_sectionsStructureMap
 /-- The special-fibre immersion of the spectrum of the global sections of a deformation is the
 one of the deformation, read through the canonical isomorphism. -/
 theorem specMap_sectionsSpecialRingMap
-    (Y : SchemeDeformationCategory (Λ := Λ) (k := k) (specOver k P)) :
+    (Y : SchemeDeformationCategory (Λ := Λ) (k := k) (AlgebraicGeometry.specOver k P)) :
     Spec.map (sectionsSpecialRingMap P Y) =
       (Spec (CommRingCat.of P)).isoSpec.hom ≫ Spec.map Y.specialMap.appTop := by
   have h₁ : Spec.map (sectionsSpecialRingMap P Y) =
@@ -345,7 +346,7 @@ theorem comp_baseSpecMap_id {A : ArtinianLocalAlgCat.{u, u, u} Λ k} {W : Scheme
 
 /-- A deformation of `Spec P` is isomorphic to the spectrum of its global sections. -/
 def unitIsoApp
-    (Y : SchemeDeformationCategory (Λ := Λ) (k := k) (specOver k P)) :
+    (Y : SchemeDeformationCategory (Λ := Λ) (k := k) (AlgebraicGeometry.specOver k P)) :
     Y ≅ specObj P (sectionsObj P Y) := by
   have hY : IsAffine Y.scheme := isAffine_scheme P Y
   have hbase : baseSpecMap (𝟙 Y.base) = 𝟙 (baseSpec Y.base) := baseSpecMap_id Y.base
@@ -387,7 +388,7 @@ def unitIsoApp
 
 /-- Every deformation of `Spec P` is the spectrum of its global sections, naturally. -/
 def unitIso :
-    𝟭 (SchemeDeformationCategory (Λ := Λ) (k := k) (specOver k P)) ≅
+    𝟭 (SchemeDeformationCategory (Λ := Λ) (k := k) (AlgebraicGeometry.specOver k P)) ≅
       sectionsFunctor P ⋙ specFunctor P :=
   NatIso.ofComponents (unitIsoApp P) (by
     intro Y Z f
@@ -482,7 +483,7 @@ category of Artinian local `Λ`-algebras with residue field `k`. -/
   sga "7 VI 4.1(b)"]
 def equivalenceOver :
     StacksRepresentableCFG.EquivalenceOver
-      (schemeDeformationCategoryProjection (Λ := Λ) (k := k) (specOver k P))
+      (schemeDeformationCategoryProjection (Λ := Λ) (k := k) (AlgebraicGeometry.specOver k P))
       (Over.forget (residueFieldAlgebra (Λ := Λ) (k := k) P) ⋙
         FlatAlgebraCategory.projection (Λ := Λ) (k := k)) where
   hom := ⟨sectionsFunctor P, rfl⟩
@@ -494,10 +495,11 @@ def equivalenceOver :
 
 /-- **Stacks 0DYX.** The underlying equivalence of categories. -/
 def equivalence :
-    SchemeDeformationCategory (Λ := Λ) (k := k) (specOver k P) ≌
+    SchemeDeformationCategory (Λ := Λ) (k := k) (AlgebraicGeometry.specOver k P) ≌
       ringDeformationCategory (Λ := Λ) (k := k) P :=
   (equivalenceOver P).toEquivalence
 
 end Deformation.Examples.SchemeRingDeformation
 
 end
+end Stacks

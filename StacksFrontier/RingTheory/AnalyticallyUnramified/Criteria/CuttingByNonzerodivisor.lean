@@ -60,7 +60,7 @@ not in Mathlib; it is
 
 namespace Stacks.AnalyticallyUnramified.CuttingCriterion
 
-open IsLocalRing TensorProduct
+open _root_.IsLocalRing TensorProduct
 
 /-! ### Reducedness from square-zero elements -/
 
@@ -481,8 +481,8 @@ open IsLocalRing
 
 /-- **An analytically unramified Noetherian local ring is reduced.** The map `R → R^` is
 injective, by Krull's intersection theorem, so a nilpotent of `R` is a nilpotent of `R^`. -/
-public theorem IsAnalyticallyUnramified.isReduced {R : Type*} [CommRing R] [IsLocalRing R]
-    [IsNoetherianRing R] (h : IsAnalyticallyUnramified R) : IsReduced R := by
+public theorem _root_.Stacks.IsAnalyticallyUnramified.isReduced {R : Type*} [CommRing R] [IsLocalRing R]
+    [IsNoetherianRing R] (h : Stacks.IsAnalyticallyUnramified R) : IsReduced R := by
   have h' : IsReduced (AdicCompletion (IsLocalRing.maximalIdeal R) R) := h
   have key :
     ∀ r : R,
@@ -505,15 +505,15 @@ those two amount to. -/
 @[stacks 0330 "The source's `R` a domain with `x ≠ 0` is generalized to `x` a nonzerodivisor, \
   which is all the proof uses; `R ⧸ xR` having no embedded primes is spelled as every associated \
   prime of `R ⧸ xR` being minimal over `xR`, there being no predicate for it in this library."]
-public theorem IsAnalyticallyUnramified.of_associatedPrimes_quotient_span_singleton {R : Type*}
+public theorem _root_.Stacks.IsAnalyticallyUnramified.of_associatedPrimes_quotient_span_singleton {R : Type*}
     [CommRing R] [IsNoetherianRing R] [IsLocalRing R] {x : R} (hx : x ∈ nonZeroDivisors R)
     (hxm : x ∈ maximalIdeal R)
     (hemb : associatedPrimes R (R ⧸ Ideal.span {x}) ⊆ (Ideal.span {x}).minimalPrimes)
     (hp :
       ∀ (p : Ideal R) [p.IsPrime] [IsLocalRing (R ⧸ p)],
         p ∈ associatedPrimes R (R ⧸ Ideal.span {x}) →
-          IsRegularLocalRing (Localization.AtPrime p) ∧ IsAnalyticallyUnramified (R ⧸ p)) :
-    IsAnalyticallyUnramified R :=
+          IsRegularLocalRing (Localization.AtPrime p) ∧ Stacks.IsAnalyticallyUnramified (R ⧸ p)) :
+    Stacks.IsAnalyticallyUnramified R :=
   Stacks.AnalyticallyUnramified.CuttingCriterion.solution (x := x) hx hxm hemb hp
 
 end

@@ -111,9 +111,10 @@ development has ringed topoi, their morphisms and the pullback of modules, where
 * [Stacks Project, Tag 09WF](https://stacks.math.columbia.edu/tag/09WF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open Stacks.Sheaves.RingedToposModules
 open scoped Simplicial
 
@@ -557,3 +558,4 @@ theorem cartesianModulePairFunctor_faithful :
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

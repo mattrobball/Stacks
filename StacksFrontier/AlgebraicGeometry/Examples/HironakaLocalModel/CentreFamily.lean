@@ -52,7 +52,7 @@ Flatness is checked on two opens of the source of `T`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MvPolynomial
-open AlgebraicGeometry.TwoStepTower AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
+open _root_.Stacks.AlgebraicGeometry.TwoStepTower _root_.Stacks.AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
 
 universe u
 
@@ -74,11 +74,11 @@ theorem mem_range_of_isPullback {P X Y Z : Scheme.{u}} {fst : P ⟶ Y} {snd : P 
 `S`, whose range contains every point lying over the range of `e`. -/
 theorem exists_openImmersion_pullback {X Y Z S : Scheme.{u}} (f : X ⟶ Z) (g : S ⟶ Z)
     (e : Y ⟶ X) [IsOpenImmersion e] (m : Y ⟶ Z) (he : e ≫ f = m) :
-    ∃ j : pullback m g ⟶ pullback f g, IsOpenImmersion j ∧
+    ∃ j : Limits.pullback m g ⟶ Limits.pullback f g, IsOpenImmersion j ∧
       j ≫ pullback.snd f g = pullback.snd m g ∧
       ∀ x, pullback.fst f g x ∈ Set.range e → x ∈ Set.range j := by
   subst he
-  let j : pullback (e ≫ f) g ⟶ pullback f g :=
+  let j : Limits.pullback (e ≫ f) g ⟶ Limits.pullback f g :=
     pullback.lift (pullback.fst _ _ ≫ e) (pullback.snd _ _)
       (by rw [Category.assoc]; exact pullback.condition)
   have hj₂ : j ≫ pullback.snd f g = pullback.snd (e ≫ f) g := pullback.lift_snd _ _ _
@@ -110,10 +110,10 @@ theorem le_asIdeal_of_mem_support (K : Ideal (Ring3 k)) (q : ambient k)
 /-! ### The chart `U₂`: a change of coordinates -/
 
 /-- The change of coordinates `x₁ ↦ v + y` from `U₂ = Spec k[x₁, y, z]` to `Spec k[v, y, z]`. -/
-def shiftHom : Ring3 k →ₐ[k] Ring3 k := aeval ![X 0 + X 1, X 1, X 2]
+def shiftHom : Ring3 k →ₐ[k] Ring3 k := aeval ![MvPolynomial.X 0 + MvPolynomial.X 1, MvPolynomial.X 1, MvPolynomial.X 2]
 
 /-- The inverse change of coordinates `v ↦ x₁ - y`. -/
-def shiftInv : Ring3 k →ₐ[k] Ring3 k := aeval ![X 0 - X 1, X 1, X 2]
+def shiftInv : Ring3 k →ₐ[k] Ring3 k := aeval ![MvPolynomial.X 0 - MvPolynomial.X 1, MvPolynomial.X 1, MvPolynomial.X 2]
 
 /-- `shiftHom` is a left inverse of `shiftInv`. -/
 theorem shiftHom_comp_shiftInv : (shiftHom k).comp (shiftInv k) = AlgHom.id k _ := by
@@ -139,7 +139,7 @@ instance : IsIso (CommRingCat.ofHom (shiftHom k : Ring3 k →+* Ring3 k)) :=
 /-- The change of coordinates carries the strict transform `(x₁ - y, z)` on `U₂` to the
 coordinate line `(v, z)`. -/
 theorem comap_shift_idealSheafOf :
-    (idealSheafOf k (Ideal.span {X 0 - X 1, X 2})).comap
+    (idealSheafOf k (Ideal.span {MvPolynomial.X 0 - MvPolynomial.X 1, MvPolynomial.X 2})).comap
         (Spec.map (CommRingCat.ofHom (shiftHom k : Ring3 k →+* Ring3 k))) =
       idealSheafSpec (secondCentre k) := by
   rw [comap_specMap_idealSheafOf, Ideal.map_span, Set.image_pair]
@@ -149,15 +149,15 @@ theorem comap_shift_idealSheafOf :
 `Bl_{(v,z)} Spec k[v, y, z]` into the source of the tower, over `Spec A`, whose range contains
 every point lying over the chart `U₂`. -/
 theorem exists_chartTwo_openImmersion :
-    ∃ e : blowUp (idealSheafSpec (secondCentre k)) ⟶
-        blowUp (strictCentre (centreIdeal k) (curveIdeal k)),
+    ∃ e : AlgebraicGeometry.blowUp (idealSheafSpec (secondCentre k)) ⟶
+        AlgebraicGeometry.blowUp (strictCentre (centreIdeal k) (curveIdeal k)),
       IsOpenImmersion e ∧ e ≫ strictTower (centreIdeal k) (curveIdeal k) = secondBlowupToBase k ∧
-      ∀ w, blowUpToBase (strictCentre (centreIdeal k) (curveIdeal k)) w ∈ Set.range (chartι k 1) →
+      ∀ w, AlgebraicGeometry.blowUpToBase (strictCentre (centreIdeal k) (curveIdeal k)) w ∈ Set.range (chartι k 1) →
         w ∈ Set.range e := by
   obtain ⟨h₂, sq₂⟩ := exists_isPullback_blowUp_of_comap_eq
     (strictCentre (centreIdeal k) (curveIdeal k)) (chartι k 1) _ (comap_chartι_one_strictCentre k)
   obtain ⟨h₁, sq₁⟩ := exists_isPullback_blowUp_of_comap_eq
-    (idealSheafOf k (Ideal.span {X 0 - X 1, X 2}))
+    (idealSheafOf k (Ideal.span {MvPolynomial.X 0 - MvPolynomial.X 1, MvPolynomial.X 2}))
     (Spec.map (CommRingCat.ofHom (shiftHom k : Ring3 k →+* Ring3 k))) _ (comap_shift_idealSheafOf k)
   have sq := sq₁.flip.paste_horiz sq₂.flip
   refine ⟨h₁ ≫ h₂, MorphismProperty.of_isPullback (P := @IsOpenImmersion) sq.flip inferInstance,
@@ -175,14 +175,14 @@ theorem exists_chartTwo_openImmersion :
 /-! ### The chart `U₁`: off the strict transform -/
 
 /-- The equation `1 - x·y₁²` of the strict transform on `U₁ = Spec k[x, y₁, z]`. -/
-abbrev unitEq : Ring3 k := 1 - X 0 * X 1 ^ 2
+abbrev unitEq : Ring3 k := 1 - MvPolynomial.X 0 * MvPolynomial.X 1 ^ 2
 
 /-- The coordinate ring `k[x, y₁, z]_{1 - x·y₁²}` of the basic open of `U₁` off the strict
 transform. -/
 abbrev offRing : Type u := Localization.Away (unitEq k)
 
 /-- The basic open `D(1 - x·y₁²)` of `U₁`, as an open of the first blow-up. -/
-abbrev offι : Spec (CommRingCat.of (offRing k)) ⟶ blowUp (centreIdeal k) :=
+abbrev offι : Spec (CommRingCat.of (offRing k)) ⟶ AlgebraicGeometry.blowUp (centreIdeal k) :=
   Spec.map (CommRingCat.ofHom (algebraMap (Ring3 k) (offRing k))) ≫ chartι k 0
 
 /-- The basic open `D(1 - x·y₁²)` of `U₁` over `Spec A`. -/
@@ -191,13 +191,13 @@ abbrev offMap : Spec (CommRingCat.of (offRing k)) ⟶ ambient k :=
     (chartHom k 0 : Ring3 k →+* Ring3 k)))
 
 /-- The basic open `offι` followed by the first blow-up map is `offMap`. -/
-theorem offι_comp_blowUpToBase : offι k ≫ blowUpToBase (centreIdeal k) = offMap k := by
+theorem offι_comp_blowUpToBase : offι k ≫ AlgebraicGeometry.blowUpToBase (centreIdeal k) = offMap k := by
   rw [offι, Category.assoc, chartι_comp_blowUpToBase, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
 
 /-- The basic open `D(1 - x·y₁²)` misses the strict transform of `V(J)`. -/
 theorem range_offι_subset :
-    ((offι k).opensRange : Set (blowUp (centreIdeal k))) ⊆
-      ((strictCentre (centreIdeal k) (curveIdeal k)).support : Set (blowUp (centreIdeal k)))ᶜ := by
+    ((offι k).opensRange : Set (AlgebraicGeometry.blowUp (centreIdeal k))) ⊆
+      ((strictCentre (centreIdeal k) (curveIdeal k)).support : Set (AlgebraicGeometry.blowUp (centreIdeal k)))ᶜ := by
   rintro _ ⟨d, rfl⟩ hd
   rw [Scheme.Hom.comp_apply] at hd
   have hd' : Spec.map (CommRingCat.ofHom (algebraMap (Ring3 k) (offRing k))) d ∈
@@ -210,10 +210,10 @@ theorem range_offι_subset :
     (IsLocalization.Away.algebraMap_isUnit (unitEq k)))
 
 /-- A point of `U₁` on `V(x)` lies in the basic open `D(1 - x·y₁²)`. -/
-theorem chartι_zero_mem_range_offι (q : ambient k) (hq : (X 0 : Ring3 k) ∈ q.asIdeal) :
+theorem chartι_zero_mem_range_offι (q : ambient k) (hq : (MvPolynomial.X 0 : Ring3 k) ∈ q.asIdeal) :
     chartι k 0 q ∈ Set.range (offι k) := by
   have hf : unitEq k ∉ q.asIdeal := fun h => q.isPrime.ne_top ((Ideal.eq_top_iff_one _).2 (by
-    have := q.asIdeal.add_mem h (q.asIdeal.mul_mem_right (X 1 ^ 2) hq)
+    have := q.asIdeal.add_mem h (q.asIdeal.mul_mem_right (MvPolynomial.X 1 ^ 2) hq)
     simpa using this))
   have hr : q ∈ Set.range (PrimeSpectrum.comap (algebraMap (Ring3 k) (offRing k))) := by
     rwa [PrimeSpectrum.localization_away_comap_range (offRing k) (unitEq k)]
@@ -227,33 +227,33 @@ theorem chartι_zero_mem_range_offι (q : ambient k) (hq : (X 0 : Ring3 k) ∈ q
 every point lying over that basic open. -/
 theorem exists_off_openImmersion :
     ∃ e : Spec (CommRingCat.of (offRing k)) ⟶
-        blowUp (strictCentre (centreIdeal k) (curveIdeal k)),
+        AlgebraicGeometry.blowUp (strictCentre (centreIdeal k) (curveIdeal k)),
       IsOpenImmersion e ∧ e ≫ strictTower (centreIdeal k) (curveIdeal k) = offMap k ∧
-      ∀ w, blowUpToBase (strictCentre (centreIdeal k) (curveIdeal k)) w ∈ Set.range (offι k) →
+      ∀ w, AlgebraicGeometry.blowUpToBase (strictCentre (centreIdeal k) (curveIdeal k)) w ∈ Set.range (offι k) →
         w ∈ Set.range e := by
   set J' := strictCentre (centreIdeal k) (curveIdeal k)
   set W := (offι k).opensRange
-  have := isIso_blowUpToBase_restrict_of_subset_compl_support J' W (range_offι_subset k)
-  let e : Spec (CommRingCat.of (offRing k)) ⟶ blowUp J' :=
-    (offι k).isoOpensRange.hom ≫ inv (blowUpToBase J' ∣_ W) ≫ (blowUpToBase J' ⁻¹ᵁ W).ι
-  have he : e ≫ blowUpToBase J' = offι k := by
+  have := AlgebraicGeometry.isIso_blowUpToBase_restrict_of_subset_compl_support J' W (range_offι_subset k)
+  let e : Spec (CommRingCat.of (offRing k)) ⟶ AlgebraicGeometry.blowUp J' :=
+    (offι k).isoOpensRange.hom ≫ inv (AlgebraicGeometry.blowUpToBase J' ∣_ W) ≫ (AlgebraicGeometry.blowUpToBase J' ⁻¹ᵁ W).ι
+  have he : e ≫ AlgebraicGeometry.blowUpToBase J' = offι k := by
     simp only [e, Category.assoc]
     rw [← morphismRestrict_ι, IsIso.inv_hom_id_assoc, Scheme.Hom.isoOpensRange_hom_ι]
   refine ⟨e, inferInstance, ?_, fun w hw => ?_⟩
   · rw [strictTower, ← Category.assoc, he, offι_comp_blowUpToBase]
   · obtain ⟨d, hd⟩ := hw
-    have h1 : blowUpToBase J' (e d) = offι k d := by rw [← Scheme.Hom.comp_apply, he]
-    refine ⟨d, blowUpToBase_injective_of_notMem_support J' ?_ (h1.trans hd)⟩
+    have h1 : AlgebraicGeometry.blowUpToBase J' (e d) = offι k d := by rw [← Scheme.Hom.comp_apply, he]
+    refine ⟨d, AlgebraicGeometry.blowUpToBase_injective_of_notMem_support J' ?_ (h1.trans hd)⟩
     rw [h1]
     exact range_offι_subset k ⟨d, rfl⟩
 
 /-! ### The base change of `D(1 - x·y₁²)` to the line -/
 
 /-- The reduction `k[x, y₁, z] ⟶ k[y₁, z]` modulo `x`. -/
-def offReduce : Ring3 k →ₐ[k] MvPolynomial (Fin 2) k := aeval ![0, X 0, X 1]
+def offReduce : Ring3 k →ₐ[k] MvPolynomial (Fin 2) k := aeval ![0, MvPolynomial.X 0, MvPolynomial.X 1]
 
 /-- The section `k[y₁, z] ⟶ k[x, y₁, z]`. -/
-def offSection : MvPolynomial (Fin 2) k →ₐ[k] Ring3 k := aeval ![X 1, X 2]
+def offSection : MvPolynomial (Fin 2) k →ₐ[k] Ring3 k := aeval ![MvPolynomial.X 1, MvPolynomial.X 2]
 
 /-- The reduction of `1 - x·y₁²` modulo `x` is a unit of `k[y₁, z]`. -/
 theorem isUnit_offReduce_unitEq :
@@ -271,7 +271,7 @@ theorem offLineMap_algebraMap (p : Ring3 k) :
 
 /-- The kernel of the reduction `k[x, y₁, z] ⟶ k[y₁, z]` is the ideal `(x)`. -/
 theorem ker_offReduce :
-    RingHom.ker (offReduce k : Ring3 k →+* MvPolynomial (Fin 2) k) = Ideal.span {X 0} := by
+    RingHom.ker (offReduce k : Ring3 k →+* MvPolynomial (Fin 2) k) = Ideal.span {MvPolynomial.X 0} := by
   refine ker_eq_of_sub_mem _ (offSection k : MvPolynomial (Fin 2) k →+* Ring3 k) _ ?_ ?_
   · rw [Ideal.span_le, Set.singleton_subset_iff]
     simp [offReduce]
@@ -295,7 +295,7 @@ theorem offLineMap_surjective : Function.Surjective (offLineMap k) := by
 
 /-- The kernel of `offLineMap` is the ideal generated by `x` in `k[x, y₁, z]_{1 - x·y₁²}`. -/
 theorem ker_offLineMap :
-    RingHom.ker (offLineMap k) = Ideal.span {algebraMap (Ring3 k) (offRing k) (X 0)} := by
+    RingHom.ker (offLineMap k) = Ideal.span {algebraMap (Ring3 k) (offRing k) (MvPolynomial.X 0)} := by
   refine le_antisymm (fun z hz => ?_) ?_
   · obtain ⟨⟨a, s⟩, rfl⟩ := IsLocalization.mk'_surjective (Submonoid.powers (unitEq k)) z
     dsimp only at hz ⊢
@@ -338,7 +338,7 @@ theorem isPushout_off :
       · exact Ideal.subset_span (by simp [chartHom_zero_eq])
       · change _ ∈ Ideal.span _
         rw [Ideal.mem_span_singleton]
-        exact ⟨algebraMap (Ring3 k) (offRing k) (X 1), by simp [chartHom_zero_eq]⟩
+        exact ⟨algebraMap (Ring3 k) (offRing k) (MvPolynomial.X 1), by simp [chartHom_zero_eq]⟩
 
 /-- The base change of `D(1 - x·y₁²)` to the line `V(x, y) = Spec k[z]` is flat over `k[z]`. -/
 theorem flat_off_line : Flat (pullback.snd (offMap k) (lineι k)) := by
@@ -354,17 +354,17 @@ theorem flat_off_line : Flat (pullback.snd (offMap k) (lineι k)) := by
 
 /-- A point of the source of the tower lying over the line `V(x, y)` and over the chart `U₁` has
 its `U₁`-coordinate on `V(x)`. -/
-theorem mem_asIdeal_of_chartι_zero {w : blowUp (strictCentre (centreIdeal k) (curveIdeal k))}
+theorem mem_asIdeal_of_chartι_zero {w : AlgebraicGeometry.blowUp (strictCentre (centreIdeal k) (curveIdeal k))}
     {s : Spec (CommRingCat.of (Polynomial k))}
     (hw : strictTower (centreIdeal k) (curveIdeal k) w = lineι k s) {q : ambient k}
-    (hq : chartι k 0 q = blowUpToBase (strictCentre (centreIdeal k) (curveIdeal k)) w) :
-    (X 0 : Ring3 k) ∈ q.asIdeal := by
+    (hq : chartι k 0 q = AlgebraicGeometry.blowUpToBase (strictCentre (centreIdeal k) (curveIdeal k)) w) :
+    (MvPolynomial.X 0 : Ring3 k) ∈ q.asIdeal := by
   have h : Spec.map (CommRingCat.ofHom (chartHom k 0 : Ring3 k →+* Ring3 k)) q = lineι k s := by
     rw [← hw, strictTower, Scheme.Hom.comp_apply, ← hq, ← Scheme.Hom.comp_apply,
       chartι_comp_blowUpToBase]
   have h' := congrArg PrimeSpectrum.asIdeal h
   rw [specMap_asIdeal, specMap_asIdeal] at h'
-  have hX : (X 0 : Ring3 k) ∈ Ideal.comap (CommRingCat.ofHom (lineMap k :
+  have hX : (MvPolynomial.X 0 : Ring3 k) ∈ Ideal.comap (CommRingCat.ofHom (lineMap k :
       MvPolynomial (Fin 3) k →+* Polynomial k)).hom s.asIdeal := by
     rw [Ideal.mem_comap]
     simp [lineMap]
@@ -385,7 +385,7 @@ theorem flat_strictTower_line :
   · set w := pullback.fst T (lineι k) x
     have hw : T w = lineι k (pullback.snd T (lineι k) x) := by
       rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, pullback.condition]
-    obtain ⟨i, q, hq⟩ := exists_chartι_eq k (blowUpToBase _ w)
+    obtain ⟨i, q, hq⟩ := exists_chartι_eq k (AlgebraicGeometry.blowUpToBase _ w)
     fin_cases i
     · exact Or.inl (hc₁ x (hr₁ w (hq ▸ chartι_zero_mem_range_offι k q
         (mem_asIdeal_of_chartι_zero k hw hq))))
@@ -419,10 +419,10 @@ theorem linePoint_comp_lineι (c : Fin 3 → k) (hc0 : c 0 = 0) (hc1 : c 1 = 0) 
 
 /-- A fibre of the tower over a `k`-point of `V(x, y)` is a fibre of the family over the line. -/
 theorem exists_isPullback_line (c : Fin 3 → k) (hc0 : c 0 = 0) (hc1 : c 1 = 0) {Z : Scheme.{u}}
-    (q : Z ⟶ blowUp (strictCentre (centreIdeal k) (curveIdeal k))) (g : Z ⟶ Spec (.of k))
+    (q : Z ⟶ AlgebraicGeometry.blowUp (strictCentre (centreIdeal k) (curveIdeal k))) (g : Z ⟶ Spec (.of k))
     (sq : IsPullback q g (strictTower (centreIdeal k) (curveIdeal k))
       (HironakaConicChart.modelKPoint k c)) :
-    ∃ q₁ : Z ⟶ pullback (strictTower (centreIdeal k) (curveIdeal k)) (lineι k),
+    ∃ q₁ : Z ⟶ Limits.pullback (strictTower (centreIdeal k) (curveIdeal k)) (lineι k),
       q₁ ≫ pullback.fst _ _ = q ∧
       IsPullback q₁ g (pullback.snd (strictTower (centreIdeal k) (curveIdeal k)) (lineι k))
         (linePoint k (c 2)) := by
@@ -435,16 +435,16 @@ theorem exists_isPullback_line (c : Fin 3 → k) (hc0 : c 0 = 0) (hc1 : c 1 = 0)
 /-- The Euler characteristic of an invertible module is the same on the fibres of the tower over
 two `k`-points of `V(x, y)`, with the centres spelled `centreIdeal`, `curveIdeal`. -/
 theorem eulerSum_eq_of_isPullback_linePoint
-    (H : (blowUp (strictCentre (centreIdeal k) (curveIdeal k))).Modules)
+    (H : (AlgebraicGeometry.blowUp (strictCentre (centreIdeal k) (curveIdeal k))).Modules)
     [hH : SheafOfModules.IsInvertible
-      (blowUp (strictCentre (centreIdeal k) (curveIdeal k))).presheaf
-      (blowUp (strictCentre (centreIdeal k) (curveIdeal k))).ringCatSheaf.property H]
+      (AlgebraicGeometry.blowUp (strictCentre (centreIdeal k) (curveIdeal k))).presheaf
+      (AlgebraicGeometry.blowUp (strictCentre (centreIdeal k) (curveIdeal k))).ringCatSheaf.property H]
     (c c' : Fin 3 → k) (hc0 : c 0 = 0) (hc1 : c 1 = 0) (hc'0 : c' 0 = 0) (hc'1 : c' 1 = 0)
     {Z Z' : Scheme.{u}}
-    (q : Z ⟶ blowUp (strictCentre (centreIdeal k) (curveIdeal k))) (g : Z ⟶ Spec (.of k))
+    (q : Z ⟶ AlgebraicGeometry.blowUp (strictCentre (centreIdeal k) (curveIdeal k))) (g : Z ⟶ Spec (.of k))
     (sq : IsPullback q g (strictTower (centreIdeal k) (curveIdeal k))
       (HironakaConicChart.modelKPoint k c))
-    (q' : Z' ⟶ blowUp (strictCentre (centreIdeal k) (curveIdeal k))) (g' : Z' ⟶ Spec (.of k))
+    (q' : Z' ⟶ AlgebraicGeometry.blowUp (strictCentre (centreIdeal k) (curveIdeal k))) (g' : Z' ⟶ Spec (.of k))
     (sq' : IsPullback q' g' (strictTower (centreIdeal k) (curveIdeal k))
       (HironakaConicChart.modelKPoint k c')) :
     eulerSum k g ((Scheme.Modules.pullback q).obj H) =
@@ -454,10 +454,10 @@ theorem eulerSum_eq_of_isPullback_linePoint
   have := flat_strictTower_line k
   have : PreconnectedSpace (Spec (CommRingCat.of (Polynomial k))) :=
     inferInstanceAs (PreconnectedSpace (PrimeSpectrum (Polynomial k)))
-  have : SheafOfModules.IsInvertible (pullback T (lineι k)).presheaf
-      (pullback T (lineι k)).ringCatSheaf.property
+  have : SheafOfModules.IsInvertible (Limits.pullback T (lineι k)).presheaf
+      (Limits.pullback T (lineι k)).ringCatSheaf.property
       ((Scheme.Modules.pullback (pullback.fst T (lineι k))).obj H) :=
-    SheafOfModules.isInvertible_pullback _ H
+    AlgebraicGeometry.SheafOfModules.isInvertible_pullback _ H
   obtain ⟨q₁, hq₁, sq₁⟩ := exists_isPullback_line k c hc0 hc1 q g sq
   obtain ⟨q₁', hq₁', sq₁'⟩ := exists_isPullback_line k c' hc'0 hc'1 q' g' sq'
   have key := eulerSum_eq_of_isPullback_of_isInvertible (pullback.snd T (lineι k))
@@ -471,19 +471,19 @@ all `k`-points of `V(x, y)`.** For the tower `T : Bl_{J'}(Bl_I Spec A) ⟶ Spec 
 χ(T_{c'}, H|_{T_{c'}})`: the family `T ×_{Spec A} V(x, y) ⟶ V(x, y) = Spec k[z]` is proper and
 flat over a connected base ([Stacks, Tag 0BDJ]). -/
 theorem eulerSum_eq_of_isPullback_modelKPoint
-    (H : (blowUp (strictCentre (HironakaConicChart.modelIdealSheafI k)
+    (H : (AlgebraicGeometry.blowUp (strictCentre (HironakaConicChart.modelIdealSheafI k)
       (HironakaConicChart.modelIdealSheafJ k))).Modules)
-    [SheafOfModules.IsInvertible (blowUp (strictCentre (HironakaConicChart.modelIdealSheafI k)
+    [SheafOfModules.IsInvertible (AlgebraicGeometry.blowUp (strictCentre (HironakaConicChart.modelIdealSheafI k)
       (HironakaConicChart.modelIdealSheafJ k))).presheaf
-      (blowUp (strictCentre (HironakaConicChart.modelIdealSheafI k)
+      (AlgebraicGeometry.blowUp (strictCentre (HironakaConicChart.modelIdealSheafI k)
         (HironakaConicChart.modelIdealSheafJ k))).ringCatSheaf.property H]
     (c c' : Fin 3 → k) (hc0 : c 0 = 0) (hc1 : c 1 = 0) (hc'0 : c' 0 = 0) (hc'1 : c' 1 = 0)
     {Z Z' : Scheme.{u}}
-    (q : Z ⟶ blowUp (strictCentre (HironakaConicChart.modelIdealSheafI k)
+    (q : Z ⟶ AlgebraicGeometry.blowUp (strictCentre (HironakaConicChart.modelIdealSheafI k)
       (HironakaConicChart.modelIdealSheafJ k))) (g : Z ⟶ Spec (.of k))
     (sq : IsPullback q g (strictTower (HironakaConicChart.modelIdealSheafI k)
       (HironakaConicChart.modelIdealSheafJ k)) (HironakaConicChart.modelKPoint k c))
-    (q' : Z' ⟶ blowUp (strictCentre (HironakaConicChart.modelIdealSheafI k)
+    (q' : Z' ⟶ AlgebraicGeometry.blowUp (strictCentre (HironakaConicChart.modelIdealSheafI k)
       (HironakaConicChart.modelIdealSheafJ k))) (g' : Z' ⟶ Spec (.of k))
     (sq' : IsPullback q' g' (strictTower (HironakaConicChart.modelIdealSheafI k)
       (HironakaConicChart.modelIdealSheafJ k)) (HironakaConicChart.modelKPoint k c')) :

@@ -37,9 +37,10 @@ so that it has a `Type u` model.
 * [Stacks Project, Tag 07Y5](https://stacks.math.columbia.edu/tag/07Y5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.TwoFibreProductOver.DiagonalPoint
 
@@ -117,8 +118,8 @@ lemma small_isoClassPresheaf_structureFunctor [pT.Faithful]
     [hfib : (structureFunctor pT p (structureFunctor p p (𝟭 𝒞) p p) y
       (diagonal (Functor.comp_id p))).IsFibered] :
     FunctorToTypes.Small.{v₃}
-      (structureFunctor pT p (structureFunctor p p (𝟭 𝒞) p p) y
-        (diagonal (Functor.comp_id p))).isoClassPresheaf := by
+      (Functor.isoClassPresheaf (structureFunctor pT p (structureFunctor p p (𝟭 𝒞) p p) y
+        (diagonal (Functor.comp_id p)))) := by
   intro c
   have := hT c.unop
   refine small_of_injective
@@ -132,6 +133,7 @@ lemma small_isoClassPresheaf_structureFunctor [pT.Faithful]
 end CategoryTheory.TwoFibreProductOver.DiagonalPoint
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -154,53 +156,53 @@ lemma small_overMap_fiber {C : Type*} [Category.{u} C] {X Y : C} (f : X ⟶ Y) (
   subst h
   rfl
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
   (V : BigFppfOver B S hS)
-  (y : BigFppfOver B V.left.obj V.left.property ⥤ (CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
+  (y : BigFppfOver B V.left.obj V.left.property ⥤ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
 
 /-- The 2-fibre product `𝒴 = (Sch/V)_{fppf} ×_{y, 𝒳 × 𝒳, Δ} 𝒳` of the proof of Stacks 07Y5, as a
 category over `(Sch/S)_{fppf}` through its structure functor. -/
 abbrev diagonalPointFibreOverBase :
-    TwoFibreProductOver (Over.map V.hom) 𝒳.val.p (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
+    CategoryTheory.TwoFibreProductOver (Over.map V.hom) 𝒳.val.p (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
         (diagonalBasedFunctor B S hS 𝒳).toFunctor ⥤ BigFppfOver B S hS :=
-  TwoFibreProductOver.structureFunctor (Over.map V.hom) 𝒳.val.p
-    (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y (diagonalBasedFunctor B S hS 𝒳).toFunctor
+  CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map V.hom) 𝒳.val.p
+    (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p y (diagonalBasedFunctor B S hS 𝒳).toFunctor
 
 /-- The structure functor of `𝒴` is the projection to `(Sch/V)_{fppf}` followed by
 `Over.map V.hom`. -/
 lemma diagonalPointFibre_comp_overMap :
     diagonalPointFibre B S hS 𝒳 V y ⋙ Over.map V.hom = diagonalPointFibreOverBase B S hS 𝒳 V y :=
-  TwoFibreProductOver.fst_comp_eq
+  CategoryTheory.TwoFibreProductOver.fst_comp_eq
 
 variable {B S hS 𝒳 V y}
-variable (hy : y ⋙ (CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom)
+variable (hy : y ⋙ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom)
 
 include hy in
 /-- `𝒴` is fibred in groupoids over `(Sch/S)_{fppf}`. -/
 theorem diagonalPointFibreOverBase_isFiberedInGroupoids :
-    (diagonalPointFibreOverBase B S hS 𝒳 V y).IsFiberedInGroupoids :=
-  TwoFibreProductOver.isFiberedInGroupoids (Over.map V.hom) 𝒳.val.p
-    (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y (diagonalBasedFunctor B S hS 𝒳).toFunctor
-    (Functor.IsFiberedInGroupoids.over_map V.hom) 𝒳.isFiberedInGroupoids
-    (CatFiberedInGroupoids.product 𝒳 𝒳).isFiberedInGroupoids hy
+    (CategoryTheory.Functor.IsFiberedInGroupoids (diagonalPointFibreOverBase B S hS 𝒳 V y)) :=
+  CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids (Over.map V.hom) 𝒳.val.p
+    (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p y (diagonalBasedFunctor B S hS 𝒳).toFunctor
+    (CategoryTheory.Functor.IsFiberedInGroupoids.over_map V.hom) 𝒳.isFiberedInGroupoids
+    (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).isFiberedInGroupoids hy
     (diagonalBasedFunctor B S hS 𝒳).w
 
 include hy in
 /-- **`𝒴` is fibred in setoids** over `(Sch/S)_{fppf}`. -/
 theorem diagonalPointFibreOverBase_isFiberedInSetoids :
-    (diagonalPointFibreOverBase B S hS 𝒳 V y).IsFiberedInSetoids :=
+    (CategoryTheory.Functor.IsFiberedInSetoids (diagonalPointFibreOverBase B S hS 𝒳 V y)) :=
   have := faithful_sliceMap V.hom
   ⟨diagonalPointFibreOverBase_isFiberedInGroupoids hy,
-    fun T => TwoFibreProductOver.DiagonalPoint.structureFunctor_fiber_isThin T⟩
+    fun T => CategoryTheory.TwoFibreProductOver.DiagonalPoint.structureFunctor_fiber_isThin T⟩
 
 include hy in
 /-- The presheaf of isomorphism classes of `𝒴` over `(Sch/S)_{fppf}` is `u`-small. -/
 theorem small_isoClassPresheaf_diagonalPointFibreOverBase :
     letI := (diagonalPointFibreOverBase_isFiberedInGroupoids hy).isFibered
-    FunctorToTypes.Small.{u} (diagonalPointFibreOverBase B S hS 𝒳 V y).isoClassPresheaf :=
+    FunctorToTypes.Small.{u} (CategoryTheory.Functor.isoClassPresheaf (diagonalPointFibreOverBase B S hS 𝒳 V y)) :=
   have := faithful_sliceMap V.hom
-  TwoFibreProductOver.DiagonalPoint.small_isoClassPresheaf_structureFunctor
+  CategoryTheory.TwoFibreProductOver.DiagonalPoint.small_isoClassPresheaf_structureFunctor
     (fun c => small_overMap_fiber V.hom c)
     (hfib := (diagonalPointFibreOverBase_isFiberedInGroupoids hy).isFibered)
 
@@ -209,13 +211,13 @@ theorem small_isoClassPresheaf_diagonalPointFibreOverBase :
 noncomputable def diagonalPointFunctorOverBase : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
   letI := (diagonalPointFibreOverBase_isFiberedInGroupoids hy).isFibered
   letI := small_isoClassPresheaf_diagonalPointFibreOverBase hy
-  Functor.isoClassPresheafModel.{u} (diagonalPointFibreOverBase B S hS 𝒳 V y)
+  CategoryTheory.Functor.isoClassPresheafModel.{u} (diagonalPointFibreOverBase B S hS 𝒳 V y)
 
 /-- The equivalence over `(Sch/S)_{fppf}` of `𝒴` with the category fibred in sets attached to
 its functor `Y` of isomorphism classes. -/
 noncomputable def diagonalPointFibreOverBaseEquivalenceOver :
     StacksRepresentableCFG.EquivalenceOver (diagonalPointFibreOverBase B S hS 𝒳 V y)
-      (presheafOfCategories (diagonalPointFunctorOverBase hy ⋙ typeToCat)).p :=
+      (CategoryTheory.presheafOfCategories (diagonalPointFunctorOverBase hy ⋙ typeToCat)).p :=
   letI := diagonalPointFibreOverBase_isFiberedInSetoids hy
   letI := (diagonalPointFibreOverBase_isFiberedInGroupoids hy).isFibered
   letI := small_isoClassPresheaf_diagonalPointFibreOverBase hy
@@ -224,3 +226,4 @@ noncomputable def diagonalPointFibreOverBaseEquivalenceOver :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

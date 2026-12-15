@@ -40,9 +40,10 @@ structure morphism of `X` followed by the inclusion of `𝒪_{X,x}` into `T`.
 * [Stacks Project, Tag 09IL](https://stacks.math.columbia.edu/tag/09IL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -104,6 +105,7 @@ theorem exists_ringEquiv_localizationAtPrime_of_localizationAlgEquiv
     (Localization.AtPrime (p₀.asIdeal.comap (algebraMap E W)))).commutes _
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- **The structure maps of an affine base across a fibre product over a local ring.** Let
 `h : X ⟶ Spec R` be a scheme over `Spec R`, let `x` be a point of `X`, let `ν : Y ⟶ X` be a
@@ -114,28 +116,28 @@ structure map of `R` on `Y`, followed by the stalk map of `pr`, agrees with the 
 the structure map of `R` on `X`, followed by the inclusion of `𝒪_{X,x}` into `T`, the map of `T`
 into its localization at `w`, and the two isomorphisms identifying that localization with the
 local ring of `P` at `w`. -/
-theorem germ_stalkMap_square {X Y P : Scheme.{u}} {R : CommRingCat.{u}}
-    (h : X ⟶ Spec R) (x : X) (ν : Y ⟶ X)
-    (pr : P ⟶ Y) (sn : P ⟶ Spec (X.presheaf.stalk x))
+theorem germ_stalkMap_square {X Y P : AlgebraicGeometry.Scheme.{u}} {R : CommRingCat.{u}}
+    (h : X ⟶ AlgebraicGeometry.Spec R) (x : X) (ν : Y ⟶ X)
+    (pr : P ⟶ Y) (sn : P ⟶ AlgebraicGeometry.Spec (X.presheaf.stalk x))
     (hcond : pr ≫ ν = sn ≫ X.fromSpecStalk x)
     {T : CommRingCat.{u}} (ψ : X.presheaf.stalk x ⟶ T)
-    (e : P ≅ Spec T) (he : e.hom ≫ Spec.map ψ = sn) (w : P) :
+    (e : P ≅ AlgebraicGeometry.Spec T) (he : e.hom ≫ AlgebraicGeometry.Spec.map ψ = sn) (w : P) :
     haveI : (e.hom.base w).asIdeal.IsPrime := (e.hom.base w).isPrime
-    ((Scheme.ΓSpecIso R).inv ≫ (ν ≫ h).appTop ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ (ν ≫ h).appTop ≫
         Y.presheaf.germ ⊤ (pr.base w) trivial) ≫ pr.stalkMap w =
-      ((Scheme.ΓSpecIso R).inv ≫ h.appTop ≫ X.presheaf.germ ⊤ x trivial) ≫ ψ ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ h.appTop ≫ X.presheaf.germ ⊤ x trivial) ≫ ψ ≫
         CommRingCat.ofHom (algebraMap T (Localization.AtPrime (e.hom.base w).asIdeal)) ≫
-        (Spec.stalkIso T (e.hom.base w)).inv ≫ e.hom.stalkMap w := by
+        (AlgebraicGeometry.Spec.stalkIso T (e.hom.base w)).inv ≫ e.hom.stalkMap w := by
   simp only [Category.assoc]
-  rw [Spec.algebraMap_stalkIso_inv_assoc (R := T) (x := e.hom.base w),
-    Scheme.Hom.germ_stalkMap e.hom ⊤ w trivial]
-  simp only [Hom.preimage_top]
-  rw [Scheme.ΓSpecIso_inv_naturality_assoc, ← Scheme.Hom.comp_appTop_assoc, he,
-    Scheme.Hom.germ_stalkMap pr ⊤ w trivial]
-  simp only [Hom.preimage_top]
-  rw [← Scheme.Hom.comp_appTop_assoc, ← Category.assoc pr ν h, hcond,
-    Category.assoc sn (X.fromSpecStalk x) h, Scheme.Hom.comp_appTop_assoc,
-    ← specMap_stalkStructureMap, ← Scheme.ΓSpecIso_inv_naturality_assoc]
+  rw [AlgebraicGeometry.Spec.algebraMap_stalkIso_inv_assoc (R := T) (x := e.hom.base w),
+    AlgebraicGeometry.Scheme.Hom.germ_stalkMap e.hom ⊤ w trivial]
+  simp only [AlgebraicGeometry.Scheme.Hom.preimage_top]
+  rw [AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality_assoc, ← AlgebraicGeometry.Scheme.Hom.comp_appTop_assoc, he,
+    AlgebraicGeometry.Scheme.Hom.germ_stalkMap pr ⊤ w trivial]
+  simp only [AlgebraicGeometry.Scheme.Hom.preimage_top]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop_assoc, ← Category.assoc pr ν h, hcond,
+    Category.assoc sn (X.fromSpecStalk x) h, AlgebraicGeometry.Scheme.Hom.comp_appTop_assoc,
+    ← specMap_stalkStructureMap, ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality_assoc]
   simp only [Category.assoc]
 
 /-- **The local rings of the normalization, compatibly with an affine structure morphism.** Let
@@ -146,29 +148,29 @@ normalization at `y` is the localization at a prime ideal of the integral closur
 the product of the residue fields of the minimal primes of `𝒪_{X,x}`, by an isomorphism carrying
 the germ at `y` of the structure map of `R` to the image of the germ at `x` of the structure map
 of `R`. -/
-theorem exists_ringEquiv_stalk_normalizationScheme_localizationAtPrime_germ (X : Scheme.{u})
+theorem exists_ringEquiv_stalk_normalizationScheme_localizationAtPrime_germ (X : AlgebraicGeometry.Scheme.{u})
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
-    (x : X) (y : X.normalizationScheme hX) (hy : (normalization X hX).base y = x)
-    {R : CommRingCat.{u}} (h : X ⟶ Spec R) :
+    (x : X) (y : (normalizationScheme X hX)) (hy : (normalization X hX).base y = x)
+    {R : CommRingCat.{u}} (h : X ⟶ AlgebraicGeometry.Spec R) :
     ∃ p : PrimeSpectrum ↥(integralClosure (X.presheaf.stalk x)
         (minimalPrimes.residueFieldProduct (X.presheaf.stalk x))),
-      ∃ φ : (X.normalizationScheme hX).presheaf.stalk y ≃+* Localization.AtPrime p.asIdeal,
-        ∀ r : R, φ (((Scheme.ΓSpecIso R).inv ≫ (normalization X hX ≫ h).appTop ≫
-            (X.normalizationScheme hX).presheaf.germ ⊤ y trivial).hom r) =
+      ∃ φ : ((normalizationScheme X hX)).presheaf.stalk y ≃+* Localization.AtPrime p.asIdeal,
+        ∀ r : R, φ (((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ (normalization X hX ≫ h).appTop ≫
+            ((normalizationScheme X hX)).presheaf.germ ⊤ y trivial).hom r) =
           algebraMap ↥(integralClosure (X.presheaf.stalk x)
               (minimalPrimes.residueFieldProduct (X.presheaf.stalk x)))
             (Localization.AtPrime p.asIdeal)
             (algebraMap (X.presheaf.stalk x)
               ↥(integralClosure (X.presheaf.stalk x)
                 (minimalPrimes.residueFieldProduct (X.presheaf.stalk x)))
-              (((Scheme.ΓSpecIso R).inv ≫ h.appTop ≫
+              (((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ h.appTop ≫
                 X.presheaf.germ ⊤ x trivial).hom r)) := by
   obtain ⟨w, hw, hiso⟩ :=
     exists_point_pullback_fromSpecStalk_isIso_stalkMap (normalization X hX) x y hy
-  have key₀ : ∃ e : (pullback (normalization X hX) (X.fromSpecStalk x) : Scheme.{u}) ≅
-        Spec (CommRingCat.of ↥(integralClosure (X.presheaf.stalk x)
+  have key₀ : ∃ e : (pullback (normalization X hX) (X.fromSpecStalk x) : AlgebraicGeometry.Scheme.{u}) ≅
+        AlgebraicGeometry.Spec (CommRingCat.of ↥(integralClosure (X.presheaf.stalk x)
           (minimalPrimes.residueFieldProduct (X.presheaf.stalk x)))),
-      e.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x)
+      e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x)
         ↥(integralClosure (X.presheaf.stalk x)
           (minimalPrimes.residueFieldProduct (X.presheaf.stalk x))))) =
         pullback.snd (normalization X hX) (X.fromSpecStalk x) :=
@@ -178,8 +180,8 @@ theorem exists_ringEquiv_stalk_normalizationScheme_localizationAtPrime_germ (X :
   refine ⟨e.hom.base w,
     ((asIso ((pullback.fst (normalization X hX) (X.fromSpecStalk x)).stalkMap w)).trans
       ((asIso (e.hom.stalkMap w)).symm.trans
-        (Spec.stalkIso _ (e.hom.base w)))).commRingCatIsoToRingEquiv, fun r => ?_⟩
-  have hsq := germ_stalkMap_square (Y := X.normalizationScheme hX)
+        (AlgebraicGeometry.Spec.stalkIso _ (e.hom.base w)))).commRingCatIsoToRingEquiv, fun r => ?_⟩
+  have hsq := germ_stalkMap_square (Y := (normalizationScheme X hX))
     (P := pullback (normalization X hX) (X.fromSpecStalk x)) h x (normalization X hX)
     (pullback.fst (normalization X hX) (X.fromSpecStalk x))
     (pullback.snd (normalization X hX) (X.fromSpecStalk x)) pullback.condition
@@ -199,19 +201,19 @@ ring of the normalization of `X` at a point `y` over `x` is the localization at 
 the integral closure of `S` in the total ring of fractions of the reduction of `S`, by an
 isomorphism carrying the germ at `y` of the structure map of `R` to the image of `ι`. -/
 theorem exists_ringEquiv_stalk_normalizationScheme_localizationAtPrime_germ_of_isLocalization
-    (X : Scheme.{u})
+    (X : AlgebraicGeometry.Scheme.{u})
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (x : X) (S : Type u) [CommRing S] [Algebra S (X.presheaf.stalk x)] (M : Submonoid S)
     [IsLocalization M (X.presheaf.stalk x)]
     [IsArtinianRing (FractionRing (S ⧸ _root_.nilradical S))]
-    (y : X.normalizationScheme hX) (hy : (normalization X hX).base y = x)
-    {R : CommRingCat.{u}} (h : X ⟶ Spec R) (ι : R ⟶ CommRingCat.of S)
-    (hι : ∀ r : R, ((Scheme.ΓSpecIso R).inv ≫ h.appTop ≫ X.presheaf.germ ⊤ x trivial).hom r =
+    (y : (normalizationScheme X hX)) (hy : (normalization X hX).base y = x)
+    {R : CommRingCat.{u}} (h : X ⟶ AlgebraicGeometry.Spec R) (ι : R ⟶ CommRingCat.of S)
+    (hι : ∀ r : R, ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ h.appTop ≫ X.presheaf.germ ⊤ x trivial).hom r =
       algebraMap S (X.presheaf.stalk x) (ι.hom r)) :
     ∃ p : PrimeSpectrum ↥(integralClosure S (FractionRing (S ⧸ _root_.nilradical S))),
-      ∃ φ : (X.normalizationScheme hX).presheaf.stalk y ≃+* Localization.AtPrime p.asIdeal,
-        ∀ r : R, φ (((Scheme.ΓSpecIso R).inv ≫ (normalization X hX ≫ h).appTop ≫
-            (X.normalizationScheme hX).presheaf.germ ⊤ y trivial).hom r) =
+      ∃ φ : ((normalizationScheme X hX)).presheaf.stalk y ≃+* Localization.AtPrime p.asIdeal,
+        ∀ r : R, φ (((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ (normalization X hX ≫ h).appTop ≫
+            ((normalizationScheme X hX)).presheaf.germ ⊤ y trivial).hom r) =
           algebraMap ↥(integralClosure S (FractionRing (S ⧸ _root_.nilradical S)))
             (Localization.AtPrime p.asIdeal)
             (algebraMap S ↥(integralClosure S (FractionRing (S ⧸ _root_.nilradical S)))
@@ -248,7 +250,7 @@ theorem exists_ringEquiv_stalk_normalizationScheme_localizationAtPrime_germ_of_i
 
 section BaseChange
 
-open scoped nonZeroDivisors TensorProduct
+open scoped nonZeroDivisors _root_.TensorProduct
 
 variable (A O K F B L : Type u) [CommRing A] [CommRing O] [CommRing K] [CommRing F]
   [CommRing B] [CommRing L] [Algebra A O] [Algebra A K] [Algebra A F] [Algebra A B]
@@ -270,28 +272,28 @@ the normalization of `W` at a point `y` over `w` is the localization at a prime 
 integral closure of `O` in the reduction of `F ⊗[K] L`, by an isomorphism carrying the germ at
 `y` of the structure map of `B` to the image of `B` in that integral closure. -/
 theorem exists_ringEquiv_stalk_normalizationScheme_pullback_localizationAtPrime_germ
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
-    (hW : ∀ U : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap A B))) : Scheme.{u}).Opens,
-      IsCompact (U : Set (pullback f (Spec.map (CommRingCat.ofHom (algebraMap A B)))
-        : Scheme.{u})) → (irreducibleComponents U).Finite)
-    (w : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap A B))) : Scheme.{u}))
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+    (hW : ∀ U : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) : AlgebraicGeometry.Scheme.{u}).Opens,
+      IsCompact (U : Set (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
+        : AlgebraicGeometry.Scheme.{u})) → (irreducibleComponents U).Finite)
+    (w : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) : AlgebraicGeometry.Scheme.{u}))
     (e : O ≃+* X.presheaf.stalk
-      (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A B))) w))
+      (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) w))
     (he : ∀ a : A, e (algebraMap A O a) =
-      ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤
-        (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A B))) w) trivial).hom a)
-    (y : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap A B)))
-      : Scheme.{u}).normalizationScheme hW)
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤
+        (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) w) trivial).hom a)
+    (y : (normalizationScheme (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
+      : AlgebraicGeometry.Scheme.{u}) hW))
     (hy : (normalization _ hW).base y = w) :
     letI := integralClosureTensorProductAlgebra A O K F B L
     ∃ p : PrimeSpectrum ↥(integralClosure O ((F ⊗[K] L) ⧸ _root_.nilradical (F ⊗[K] L))),
-      ∃ φ : ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap A B)))
-          : Scheme.{u}).normalizationScheme hW).presheaf.stalk y ≃+*
+      ∃ φ : ((normalizationScheme (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
+          : AlgebraicGeometry.Scheme.{u}) hW)).presheaf.stalk y ≃+*
           Localization.AtPrime p.asIdeal,
-        ∀ b : B, φ (((Scheme.ΓSpecIso (.of B)).inv ≫ (normalization _ hW ≫
-              pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap A B)))).appTop ≫
-            ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap A B)))
-              : Scheme.{u}).normalizationScheme hW).presheaf.germ ⊤ y trivial).hom b) =
+        ∀ b : B, φ (((AlgebraicGeometry.Scheme.ΓSpecIso (.of B)).inv ≫ (normalization _ hW ≫
+              pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))).appTop ≫
+            ((normalizationScheme (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
+              : AlgebraicGeometry.Scheme.{u}) hW)).presheaf.germ ⊤ y trivial).hom b) =
           algebraMap ↥(integralClosure O ((F ⊗[K] L) ⧸ _root_.nilradical (F ⊗[K] L)))
             (Localization.AtPrime p.asIdeal)
             (algebraMap (O ⊗[A] B)
@@ -302,53 +304,53 @@ theorem exists_ringEquiv_stalk_normalizationScheme_pullback_localizationAtPrime_
   let _ := tensorProductFractionRingAlgebra A O K F B L
   let _ := integralClosureTensorProductAlgebra A O K F B L
   obtain ⟨ρ, M, hM, hι⟩ :
-      ∃ (ρ : O ⊗[A] B →+* (pullback f (Spec.map (CommRingCat.ofHom (algebraMap A B)))
-          : Scheme.{u}).presheaf.stalk w)
+      ∃ (ρ : O ⊗[A] B →+* (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
+          : AlgebraicGeometry.Scheme.{u}).presheaf.stalk w)
         (M : Submonoid (O ⊗[A] B)),
         @IsLocalization _ _ M _ _ ρ.toAlgebra ∧
-        ∀ b : B, ((Scheme.ΓSpecIso (.of B)).inv ≫
-            (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap A B)))).appTop ≫
-            (pullback f (Spec.map (CommRingCat.ofHom (algebraMap A B)))
-            : Scheme.{u}).presheaf.germ ⊤ w trivial).hom b =
+        ∀ b : B, ((AlgebraicGeometry.Scheme.ΓSpecIso (.of B)).inv ≫
+            (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))).appTop ≫
+            (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
+            : AlgebraicGeometry.Scheme.{u}).presheaf.germ ⊤ w trivial).hom b =
           ρ ((Algebra.TensorProduct.includeRight : B →ₐ[A] O ⊗[A] B) b) := by
     let _ : Algebra A (X.presheaf.stalk
-        (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A B))) w)) :=
-      ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤
-        (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A B))) w) trivial).hom.toAlgebra
+        (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) w)) :=
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤
+        (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) w) trivial).hom.toAlgebra
     obtain ⟨ψ, -, hψr, hψloc⟩ := exists_isLocalization_atPrime_stalk_tensorProduct A B X f w
     let ea : O ≃ₐ[A] X.presheaf.stalk
-        (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A B))) w) :=
+        (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) w) :=
       AlgEquiv.ofCommutes e he
     let t := Algebra.TensorProduct.congr ea (AlgEquiv.refl : B ≃ₐ[A] B)
     let _ : Algebra (X.presheaf.stalk
-        (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A B))) w) ⊗[A] B)
-        ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap A B)))
-          : Scheme.{u}).presheaf.stalk w) := ψ.toAlgebra
+        (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) w) ⊗[A] B)
+        ((pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
+          : AlgebraicGeometry.Scheme.{u}).presheaf.stalk w) := ψ.toAlgebra
     have hlocS : IsLocalization (Ideal.comap ψ (IsLocalRing.maximalIdeal
-        ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap A B)))
-          : Scheme.{u}).presheaf.stalk w))).primeCompl
-        ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap A B)))
-          : Scheme.{u}).presheaf.stalk w) := hψloc
-    let ρ : O ⊗[A] B →+* (pullback f (Spec.map (CommRingCat.ofHom (algebraMap A B)))
-        : Scheme.{u}).presheaf.stalk w :=
+        ((pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
+          : AlgebraicGeometry.Scheme.{u}).presheaf.stalk w))).primeCompl
+        ((pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
+          : AlgebraicGeometry.Scheme.{u}).presheaf.stalk w) := hψloc
+    let ρ : O ⊗[A] B →+* (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
+        : AlgebraicGeometry.Scheme.{u}).presheaf.stalk w :=
       ψ.comp t.toRingEquiv.toRingHom
     let := ρ.toAlgebra
     refine ⟨ρ, _, IsLocalization.of_ringEquiv_left t.toRingEquiv
       (Submonoid.map_comap_eq_of_surjective t.toRingEquiv.surjective
         (Ideal.comap ψ (IsLocalRing.maximalIdeal
-          ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap A B)))
-            : Scheme.{u}).presheaf.stalk w))).primeCompl)
+          ((pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
+            : AlgebraicGeometry.Scheme.{u}).presheaf.stalk w))).primeCompl)
       fun _ => rfl, fun b => ?_⟩
     have ht : t ((Algebra.TensorProduct.includeRight : B →ₐ[A] O ⊗[A] B) b) =
         (Algebra.TensorProduct.includeRight : B →ₐ[A] X.presheaf.stalk
-          (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A B))) w) ⊗[A] B) b := by
+          (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) w) ⊗[A] B) b := by
       simp [t, Algebra.TensorProduct.includeRight_apply]
     exact (DFunLike.congr_fun hψr b).symm.trans (congrArg ψ ht.symm)
   let := ρ.toAlgebra
   obtain ⟨p₀, φ₀, hφ₀⟩ :=
     exists_ringEquiv_stalk_normalizationScheme_localizationAtPrime_germ_of_isLocalization
-    (pullback f (Spec.map (CommRingCat.ofHom (algebraMap A B)))) hW w (O ⊗[A] B) M y hy
-    (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap A B))))
+    (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))) hW w (O ⊗[A] B) M y hy
+    (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))))
     (CommRingCat.ofHom (Algebra.TensorProduct.includeRight : B →ₐ[A] O ⊗[A] B).toRingHom) hι
   obtain ⟨gT⟩ := nonempty_algEquiv_integralClosure_fractionRing_tensorProduct A O K F B L
   obtain ⟨p, ψ₂, hψ₂⟩ := exists_ringEquiv_localizationAtPrime_of_ringEquiv gT.toRingEquiv p₀
@@ -368,3 +370,4 @@ end BaseChange
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

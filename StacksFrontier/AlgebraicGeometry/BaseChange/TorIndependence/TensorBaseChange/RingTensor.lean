@@ -20,13 +20,15 @@ the map of Stacks 0DJ7 by transitivity of the derived tensor product (Tag 0BYJ).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open scoped TensorProduct ChangeOfRings
 open CochainComplex.DerivedExtensionScalars
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -150,6 +152,7 @@ end TensorModel
 end RingTheory.TorIndependence
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 attribute [local instance] HasDerivedCategory.standard Algebra.TensorProduct.rightAlgebra
 
@@ -165,7 +168,7 @@ local notation "B₀" => A ⊗[R] R₀
 
 variable {F : CochainComplex (ModuleCat.{u} R₀) ℤ}
   (ε : F ⟶ (CochainComplex.singleFunctor (ModuleCat.{u} R₀) 0).obj (ModuleCat.of R₀ R'))
-  [Module.Flat R R₀] (hF : F.KFlat) [QuasiIso ε]
+  [Module.Flat R R₀] (hF : (Stacks.CochainComplex.KFlat F)) [QuasiIso ε]
 
 include ε hF in
 /-- **The base-change map of Stacks 0DJ7 for a tensor product with a K-flat complex**, in the
@@ -175,7 +178,7 @@ theorem isIso_ringBaseChangeCohomologyMap_tensor_of_model
     (hloc : letI := (baseChangeTensorRingMap (R := R) (A := A) (R' := R') (A' := A')).toAlgebra
       IsLocalization S A')
     (hsurj : Function.Surjective (algebraMap R₀ R'))
-    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat)
+    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P))
     (N : CochainComplex (ModuleCat.{u} A) ℤ) (Z : CochainComplex (ModuleCat.{u} A') ℤ)
     (α : ((ModuleCat.extendScalars (algebraMap A A')).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj N ⟶ Z)
@@ -238,6 +241,7 @@ end TensorCriterion
 end RingTheory.TorIndependence
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -256,7 +260,7 @@ theorem isIso_ringBaseChangeCohomologyMap_tensor
     (S : Submonoid (A ⊗[R] R'))
     (hloc : letI := (baseChangeTensorRingMap (R := R) (A := A) (R' := R') (A' := A')).toAlgebra
       IsLocalization S A')
-    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat)
+    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P))
     (N : CochainComplex (ModuleCat.{u} A) ℤ) (Z : CochainComplex (ModuleCat.{u} A') ℤ)
     (α : ((ModuleCat.extendScalars (algebraMap A A')).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj N ⟶ Z)
@@ -283,3 +287,4 @@ theorem isIso_ringBaseChangeCohomologyMap_tensor
 end TensorUnconditional
 
 end RingTheory.TorIndependence
+end Stacks

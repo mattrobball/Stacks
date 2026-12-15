@@ -61,11 +61,12 @@ several clusters, so the move is left to the final integrator.
 * [The Stacks Project, Tag 07KZ](https://stacks.math.columbia.edu/tag/07KZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe w v u
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
   CategoryTheory.Preadditive
 
 /-! ### Cohomology of a derived limit -/
@@ -168,6 +169,7 @@ private lemma shortExact_cokernelDesc_kernelLift {C : Type*} [Category* C] [Abel
 end CategoryTheory.Limits
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
   [HasProductsOfShape ℕ A] [HasExactLimitsOfShape (Discrete ℕ) A]
@@ -212,8 +214,8 @@ public theorem homology_shortExact_of_distinguished
                 H.map a ≫ H.map (Pi.π X n)) ∧
               (ShortComplex.mk i q w).ShortExact := by
   intro X d T r
-  let H := homologyFunctor A r
-  let H₁ := homologyFunctor A (r - 1)
+  let H := _root_.DerivedCategory.homologyFunctor A r
+  let H₁ := _root_.DerivedCategory.homologyFunctor A (r - 1)
   let δ₁ := Pi.lift fun n : ℕ => Pi.π (fun n => H₁.obj (X n)) n -
     Pi.π (fun n => H₁.obj (X n)) (n + 1) ≫ H₁.map (F.map (homOfLE (Nat.le_succ n)).op)
   let δ₀ := Pi.lift fun n : ℕ => Pi.π (fun n => H.obj (X n)) n -
@@ -227,17 +229,17 @@ public theorem homology_shortExact_of_distinguished
     CochainComplex.map_pi_lift_sub_comp_piComparison H₁ X _
   have hd₀ : H.map d ≫ e₀.hom = e₀.hom ≫ δ₀ :=
     CochainComplex.map_pi_lift_sub_comp_piComparison H X _
-  let c := HomologySequence.δ T (r - 1) r
+  let c := _root_.DerivedCategory.HomologySequence.δ T (r - 1) r
   have hc : δ₁ ≫ e₁.inv ≫ c = 0 := by
     rw [← cancel_epi e₁.hom, ← reassoc_of% hd₁, Iso.hom_inv_id_assoc, comp_zero]
-    exact HomologySequence.comp_δ T hT (r - 1) r
-  have hca : c ≫ H.map a = 0 := HomologySequence.δ_comp T hT (r - 1) r
+    exact _root_.DerivedCategory.HomologySequence.comp_δ T hT (r - 1) r
+  have hca : c ≫ H.map a = 0 := _root_.DerivedCategory.HomologySequence.δ_comp T hT (r - 1) r
   have ha : (H.map a ≫ e₀.hom) ≫ δ₀ = 0 := by
     rw [Category.assoc, ← hd₀, ← Category.assoc, ← H.map_comp,
       show a ≫ d = 0 from comp_distTriang_mor_zero₁₂ T hT, H.map_zero, zero_comp]
   let i := cokernel.desc δ₁ (e₁.inv ≫ c) hc
   let eLim : limit (F ⋙ H) ≅ kernel δ₀ :=
-    (inverseSystemLimitKernelForkIsLimit (F ⋙ H)).conePointUniqueUpToIso (limit.isLimit _)
+    (CategoryTheory.Limits.inverseSystemLimitKernelForkIsLimit (F ⋙ H)).conePointUniqueUpToIso (limit.isLimit _)
   let q := kernel.lift δ₀ (H.map a ≫ e₀.hom) ha ≫ eLim.inv
   have heLim : eLim.hom ≫ kernel.ι δ₀ = Pi.lift (fun n : ℕ => limit.π (F ⋙ H) ⟨n⟩) :=
     IsLimit.conePointUniqueUpToIso_hom_comp _ _ WalkingParallelPair.zero
@@ -247,19 +249,19 @@ public theorem homology_shortExact_of_distinguished
   have hqn : ∀ n : ℕᵒᵖ, q ≫ limit.π (F ⋙ H) n = H.map a ≫ H.map (Pi.π X n.unop) := fun n => by
     simpa [e₀, X, Functor.comp_obj] using congrArg (· ≫ Pi.π (fun n => H.obj (X n)) n.unop) hq
   have hcg : (e₁.inv ≫ c) ≫ H.map a ≫ e₀.hom = 0 := by simp [reassoc_of% hca]
-  have hiq : i ≫ q = 0 := by simp [i, q, ← Category.assoc, cokernelDesc_comp_kernelLift hc hcg ha]
+  have hiq : i ≫ q = 0 := by simp [i, q, ← Category.assoc, CategoryTheory.Limits.cokernelDesc_comp_kernelLift hc hcg ha]
   have hprev : (ShortComplex.mk δ₁ (e₁.inv ≫ c) hc).Exact := by
-    refine ShortComplex.exact_of_iso ?_ (HomologySequence.exact₃ T hT (r - 1) r)
+    refine ShortComplex.exact_of_iso ?_ (_root_.DerivedCategory.HomologySequence.exact₃ T hT (r - 1) r)
     exact ShortComplex.isoMk e₁ e₁ (Iso.refl _) (by simpa [T, H₁] using hd₁.symm) (by simp [c])
   have hmid : (ShortComplex.mk (e₁.inv ≫ c) (H.map a ≫ e₀.hom) hcg).Exact := by
-    refine ShortComplex.exact_of_iso ?_ (HomologySequence.exact₁ T hT (r - 1) r)
+    refine ShortComplex.exact_of_iso ?_ (_root_.DerivedCategory.HomologySequence.exact₁ T hT (r - 1) r)
     exact ShortComplex.isoMk e₁ (Iso.refl _) e₀ (by simp [c]) (by simp [T, H])
   have hcurr : (ShortComplex.mk (H.map a ≫ e₀.hom) δ₀ ha).Exact := by
-    refine ShortComplex.exact_of_iso ?_ (HomologySequence.exact₂ T hT r)
+    refine ShortComplex.exact_of_iso ?_ (_root_.DerivedCategory.HomologySequence.exact₂ T hT r)
     exact ShortComplex.isoMk (Iso.refl _) e₀ e₀ (by simp [T, H]) (by simpa [T, H] using hd₀.symm)
   refine ⟨e₁, i, q, hiq, rfl, cokernel.π_desc _ _ _, fun n => hqn ⟨n⟩, ?_⟩
   refine ShortComplex.shortExact_of_iso ?_
-    (shortExact_cokernelDesc_kernelLift hc hcg ha hprev hmid hcurr)
+    (CategoryTheory.Limits.shortExact_cokernelDesc_kernelLift hc hcg ha hprev hmid hcurr)
   exact ShortComplex.isoMk (Iso.refl _) (Iso.refl _) eLim.symm (by simp [i]) (by simp [q])
 
 
@@ -272,7 +274,7 @@ This is the direct long-exact-sequence argument of Stacks 07KY and 07KZ. It appl
 @[stacks 07KY]
 public theorem isDerivedLimit_homology_shortExact
     (F : ℕᵒᵖ ⥤ DerivedCategory A) [HasProduct fun n : ℕ => F.obj ⟨n⟩]
-    (K : DerivedCategory A) (hK : IsDerivedLimit F K) :
+    (K : DerivedCategory A) (hK : CategoryTheory.Pretriangulated.IsDerivedLimit F K) :
     let X : ℕ → DerivedCategory A := fun n ↦ F.obj (Opposite.op n)
     let d : (∏ᶜ X) ⟶ ∏ᶜ X := Pi.lift fun n : ℕ ↦
       Pi.π X n - Pi.π X (n + 1) ≫ F.map (homOfLE (Nat.le_succ n)).op
@@ -305,3 +307,4 @@ public theorem isDerivedLimit_homology_shortExact
 end DerivedCategory
 
 end
+end Stacks

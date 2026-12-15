@@ -32,9 +32,10 @@ the presheaf comparison `lanRestrictComparison`, sheafified and transported alon
 * [Stacks Project, Tag 09WG](https://stacks.math.columbia.edu/tag/09WG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor Opposite
 
 namespace CategoryTheory.Functor
 
@@ -104,7 +105,7 @@ variable (vn : Cn ⥤ E) (vm : Cm ⥤ E) (t : I → (Cm ⥤ Cn)) (σ : ∀ i, vm
   [vn.IsContinuous Jn L] [vm.IsContinuous Jm L] [vm.IsCocontinuous Jm L]
   [HasWeakSheafify L A] [HasWeakSheafify Jm A]
   [∀ F : Cmᵒᵖ ⥤ A, vm.op.HasPointwiseRightKanExtension F]
-  [HasCoproduct fun i => (t i).sheafPullbackCocontinuous A Jm Jn]
+  [HasCoproduct fun i => (sheafPullbackCocontinuous (t i) A Jm Jn)]
   (hcofan : ∀ (P : Cnᵒᵖ ⥤ A) (V : Cm),
     IsColimit (Cofan.mk ((vn.op.lan.obj P).obj (op (vm.obj V)))
       fun i => (vn.op.lanUnit.app P).app (op ((t i).obj V)) ≫
@@ -115,7 +116,7 @@ omit [vn.IsContinuous Jn L] in
 inverse of that formula, is the presheaf comparison `lanRestrictComparison` sheafified and
 transported along `sheafificationCompPushforwardContinuousIso`. -/
 theorem sigma_ι_comp_sheafPullbackCompPushforwardIsoCoproductOfLan_inv (i : I) :
-    Sigma.ι (fun i => (t i).sheafPullbackCocontinuous A Jm Jn) i ≫
+    Sigma.ι (fun i => (sheafPullbackCocontinuous (t i) A Jm Jn)) i ≫
         (sheafPullbackCompPushforwardIsoCoproductOfLan A Jn Jm L vn vm t σ hcofan).inv =
       whiskerLeft (sheafToPresheaf Jn A)
           (whiskerRight (lanRestrictComparison A vn vm t σ i) (presheafToSheaf Jm A)) ≫
@@ -128,3 +129,4 @@ end Lan
 end CategoryTheory.Functor
 
 end
+end Stacks

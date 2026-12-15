@@ -52,7 +52,8 @@ ideals needed to build one with `Ideal.ResidueField.map`.
 
 @[expose] public section
 
-open MvPolynomial
+namespace Stacks
+open _root_.MvPolynomial
 
 attribute [local instance] MvPolynomial.algebraMvPolynomial
 
@@ -79,8 +80,8 @@ theorem purelyTranscendental_of_isFractionRing_mvPolynomial
   have : IsFractionRing (MvPolynomial σ k) K :=
     IsFractionRing.isFractionRing_of_isDomain_of_isLocalization
       ((nonZeroDivisors D).map (C (σ := σ))) (MvPolynomial σ k) K
-  exact ((IsLocalization.algEquiv (nonZeroDivisors (MvPolynomial σ k))
-    (MvRatFunc σ k) K).restrictScalars k).purelyTranscendental
+  exact (AlgEquiv.purelyTranscendental ((IsLocalization.algEquiv (nonZeroDivisors (MvPolynomial σ k))
+    (MvRatFunc σ k) K).restrictScalars k))
 
 /-- A fraction field of a domain `R` is purely transcendental over a fraction field `k` of a
 domain `D` as soon as `R` is isomorphic to a polynomial ring over `D`, compatibly with the two
@@ -235,3 +236,4 @@ theorem purelyTranscendental_residueField_mapC_sup_span_X_image
   exact Ideal.algebraMap_residueField_eq_zero.2 hmem
 
 end MvPolynomial
+end Stacks

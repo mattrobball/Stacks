@@ -122,7 +122,7 @@ public theorem mem_associatedPointsOffVanishing
 `U = Spec(A) ∖ V(𝔞)` is quasi-compact and locally Noetherian, so a coherent module on it has
 finitely many associated points. -/
 public theorem finite_associatedPointsOffVanishing [IsNoetherianRing A]
-    (F : (complementZeroLocus A a : Scheme).Modules) [F.IsCoherent] :
+    (F : (complementZeroLocus A a : Scheme).Modules) [(Root.SheafOfModules.IsCoherent F)] :
     (associatedPointsOffVanishing A I a F).Finite :=
   (AlgebraicGeometry.associatedPoints_finite F).subset Set.inter_subset_left
 
@@ -139,7 +139,7 @@ public theorem associatedPointsOffVanishing_subset_of_mono
 
 /-- The measure does not increase along a monomorphism of coherent modules. -/
 public theorem associatedRank_le_of_mono [IsNoetherianRing A]
-    {F G : (complementZeroLocus A a : Scheme).Modules} [G.IsCoherent] (f : F ⟶ G) [Mono f] :
+    {F G : (complementZeroLocus A a : Scheme).Modules} [(Root.SheafOfModules.IsCoherent G)] (f : F ⟶ G) [Mono f] :
     associatedRank A I a F ≤ associatedRank A I a G :=
   Set.ncard_le_ncard (associatedPointsOffVanishing_subset_of_mono A I a f)
     (finite_associatedPointsOffVanishing A I a G)
@@ -242,7 +242,7 @@ public theorem sheafHasPropertySk_of_forall_subsingleton_stalk {X : Scheme.{u}}
       X.toRingedSpace)) (k : ℕ)
     (h : ∀ x : X, Subsingleton
       (ToType (TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf x))) :
-    SheafHasPropertySk X G k := by
+    AlgebraicGeometry.SheafHasPropertySk X G k := by
   intro x
   have _ := h x
   refine le_trans (min_le_right _ _) ?_
@@ -258,7 +258,7 @@ image in `U` contains no associated point of `F`; that section is therefore zero
 of the restriction are subsingletons, their `Module.supportDim` is `⊥`, and `min 1 ⊥ = ⊥` is
 below every depth. -/
 public theorem isSerreOneOffVanishing_of_associatedPointsOffVanishing_eq_empty
-    [IsNoetherianRing A] (F : (complementZeroLocus A a : Scheme).Modules) [F.IsCoherent]
+    [IsNoetherianRing A] (F : (complementZeroLocus A a : Scheme).Modules) [(Root.SheafOfModules.IsCoherent F)]
     (h : associatedPointsOffVanishing A I a F = ∅) :
     IsSerreOneOffVanishing A I a F := by
   have _ : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
@@ -276,7 +276,7 @@ This is a different statement from the conclusion of Stacks 0EG2 for one module:
 applies to a module failing condition (3), which is the condition Stacks 0EG2 removes. -/
 public def SerreOneAlternativeComparison : Prop :=
   ∀ (B : Type u) [CommRing B] [IsNoetherianRing B] (J b : Ideal B)
-    (G : (complementZeroLocus B b : Scheme).Modules), G.IsCoherent →
+    (G : (complementZeroLocus B b : Scheme).Modules), (Root.SheafOfModules.IsCoherent G) →
       FormalSectionsHypotheses B J b G → IsIso (comparisonMap B J b G)
 
 /-- **The middle comparison of Stacks 0H48**, stated for every Noetherian ring, every pair of
@@ -290,7 +290,7 @@ to be isomorphisms before it produces a third. -/
 public def MiddleComparisonOfShortExact : Prop :=
   ∀ (B : Type u) [CommRing B] [IsNoetherianRing B] (J b : Ideal B)
     (S : ShortComplex (complementZeroLocus B b : Scheme).Modules), S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent →
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) →
       IsIso (comparisonMap B J b S.X₁) → IsIso (comparisonMap B J b S.X₃) →
         IsIso (comparisonMap B J b S.X₂)
 
@@ -308,10 +308,10 @@ the quotient, whose single associated prime is identified by Stacks 0AW0.
 No comparison map occurs in this statement: it is a statement about coherent modules, their
 associated points and Serre's condition. -/
 public def AssociatedPointSplitting [IsNoetherianRing A] : Prop :=
-  ∀ F : (complementZeroLocus A a : Scheme).Modules, F.IsCoherent →
+  ∀ F : (complementZeroLocus A a : Scheme).Modules, (Root.SheafOfModules.IsCoherent F) →
     BootstrapHypotheses A I a F → (associatedPointsOffVanishing A I a F).Nonempty →
       ∃ (F' F'' : (complementZeroLocus A a : Scheme).Modules) (f : F' ⟶ F) (g : F ⟶ F'')
-        (w : f ≫ g = 0), (ShortComplex.mk f g w).ShortExact ∧ F'.IsCoherent ∧ F''.IsCoherent ∧
+        (w : f ≫ g = 0), (ShortComplex.mk f g w).ShortExact ∧ (Root.SheafOfModules.IsCoherent F') ∧ (Root.SheafOfModules.IsCoherent F'') ∧
           FormalSectionsHypotheses A I a F'' ∧
           associatedRank A I a F' < associatedRank A I a F
 
@@ -323,10 +323,10 @@ the full hypotheses of Stacks 0EIF, its third condition holding in the form (3)(
 comparison map is an isomorphism. -/
 public theorem isIso_comparisonMap_of_associatedPointsOffVanishing_eq_empty [IsNoetherianRing A]
     (hEIF : SerreOneAlternativeComparison.{u})
-    (F : (complementZeroLocus A a : Scheme).Modules) (hFc : F.IsCoherent)
+    (F : (complementZeroLocus A a : Scheme).Modules) (hFc : (Root.SheafOfModules.IsCoherent F))
     (hF : BootstrapHypotheses A I a F) (h : associatedPointsOffVanishing A I a F = ∅) :
     IsIso (comparisonMap A I a F) :=
-  have _ : F.IsCoherent := hFc
+  have _ : (Root.SheafOfModules.IsCoherent F) := hFc
   hEIF A I a F hFc (hF.formalSectionsHypotheses A I a
     (Or.inl (isSerreOneOffVanishing_of_associatedPointsOffVanishing_eq_empty A I a F h)))
 
@@ -342,14 +342,14 @@ descend to the submodule `F'`; the middle clause of Stacks 0H48 then concludes f
 public theorem isIso_comparisonMap_of_associatedRank_le [IsNoetherianRing A]
     (hEIF : SerreOneAlternativeComparison.{u}) (h48 : MiddleComparisonOfShortExact.{u})
     (hsplit : AssociatedPointSplitting A I a) :
-    ∀ (n : ℕ) (F : (complementZeroLocus A a : Scheme).Modules), F.IsCoherent →
+    ∀ (n : ℕ) (F : (complementZeroLocus A a : Scheme).Modules), (Root.SheafOfModules.IsCoherent F) →
       BootstrapHypotheses A I a F → associatedRank A I a F ≤ n →
         IsIso (comparisonMap A I a F) := by
   intro n
   induction n using Nat.strong_induction_on with
   | _ n ih =>
     intro F hFc hF hrank
-    have _ : F.IsCoherent := hFc
+    have _ : (Root.SheafOfModules.IsCoherent F) := hFc
     rcases Set.eq_empty_or_nonempty (associatedPointsOffVanishing A I a F) with hemp | hne
     · exact isIso_comparisonMap_of_associatedPointsOffVanishing_eq_empty A I a hEIF F hFc hF hemp
     · obtain ⟨F', F'', f, g, w, hSE, hF'c, hF''c, hF'', hlt⟩ := hsplit F hFc hF hne
@@ -382,7 +382,7 @@ points off V(I). Carried, each in its own generality and none of them this concl
 here: the induction, the base case, and the descent of the measure and of conditions (1) and \
 (2) to a submodule"]
 public theorem isIso_comparisonMap [IsNoetherianRing A]
-    (F : (complementZeroLocus A a : Scheme).Modules) [hFc : F.IsCoherent]
+    (F : (complementZeroLocus A a : Scheme).Modules) [hFc : (Root.SheafOfModules.IsCoherent F)]
     (hF : BootstrapHypotheses A I a F)
     (hEIF : SerreOneAlternativeComparison.{u}) (h48 : MiddleComparisonOfShortExact.{u})
     (hsplit : AssociatedPointSplitting A I a) :

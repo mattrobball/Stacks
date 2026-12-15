@@ -48,13 +48,15 @@ quasi-isomorphism on every `K / F^kK`, and `K ⟶ K / F^kK` is an isomorphism in
 * [Stacks Project, Tag 012K](https://stacks.math.columbia.edu/tag/012K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {R : Type u} [Ring R]
 
@@ -101,12 +103,12 @@ def quotientOfSubmodules : CochainComplex (ModuleCat.{v} R) ℤ where
 /-- The differential of the quotient complex sends the class of `x` to the class of `d x`. -/
 @[simp]
 theorem quotientOfSubmodules_d_mk (n m : ℤ) (x : K.X n) :
-    (K.quotientOfSubmodules F hF).d n m (Submodule.Quotient.mk x) =
+    ((Stacks.CochainComplex.quotientOfSubmodules K F hF)).d n m (Submodule.Quotient.mk x) =
       Submodule.Quotient.mk (K.d n m x) :=
   rfl
 
 /-- The projection of `K` onto its quotient complex by `F`. -/
-def toQuotientOfSubmodules : K ⟶ K.quotientOfSubmodules F hF where
+def toQuotientOfSubmodules : K ⟶ (Stacks.CochainComplex.quotientOfSubmodules K F hF) where
   f n := ModuleCat.ofHom (F n).mkQ
   comm' n m _ := by
     ext x
@@ -115,7 +117,7 @@ def toQuotientOfSubmodules : K ⟶ K.quotientOfSubmodules F hF where
 /-- The projection onto the quotient complex sends `x` to its class. -/
 @[simp]
 theorem toQuotientOfSubmodules_f_apply (n : ℤ) (x : K.X n) :
-    (K.toQuotientOfSubmodules F hF).f n x = Submodule.Quotient.mk x :=
+    ((Stacks.CochainComplex.toQuotientOfSubmodules K F hF)).f n x = Submodule.Quotient.mk x :=
   rfl
 
 variable {K F hF} {L : CochainComplex (ModuleCat.{v} R) ℤ} {G : ∀ n : ℤ, Submodule R (L.X n)}
@@ -123,7 +125,7 @@ variable {K F hF} {L : CochainComplex (ModuleCat.{v} R) ℤ} {G : ∀ n : ℤ, S
 
 /-- The morphism of subcomplexes induced by a morphism of complexes carrying `F` into `G`. -/
 def ofSubmodulesMap (φ : K ⟶ L) (hφ : ∀ n, (F n).map (φ.f n).hom ≤ G n) :
-    K.ofSubmodules F hF ⟶ L.ofSubmodules G hG where
+    (Stacks.CochainComplex.ofSubmodules K F hF) ⟶ (Stacks.CochainComplex.ofSubmodules L G hG) where
   f n := ModuleCat.ofHom ((φ.f n).hom.restrict fun x hx => hφ n ⟨x, hx, rfl⟩)
   comm' n m _ := by
     refine ModuleCat.hom_ext (LinearMap.ext fun (x : F n) => Subtype.ext ?_)
@@ -132,7 +134,7 @@ def ofSubmodulesMap (φ : K ⟶ L) (hφ : ∀ n, (F n).map (φ.f n).hom ≤ G n)
 /-- The morphism of quotient complexes induced by a morphism of complexes carrying `F` into
 `G`. -/
 def quotientOfSubmodulesMap (φ : K ⟶ L) (hφ : ∀ n, (F n).map (φ.f n).hom ≤ G n) :
-    K.quotientOfSubmodules F hF ⟶ L.quotientOfSubmodules G hG where
+    (Stacks.CochainComplex.quotientOfSubmodules K F hF) ⟶ (Stacks.CochainComplex.quotientOfSubmodules L G hG) where
   f n := ModuleCat.ofHom ((F n).mapQ (G n) (φ.f n).hom (Submodule.map_le_iff_le_comap.1 (hφ n)))
   comm' n m _ := by
     ext x
@@ -152,8 +154,8 @@ quotient complexes. -/
 @[reassoc (attr := simp)]
 theorem toQuotientOfSubmodules_comp_quotientOfSubmodulesMap (φ : K ⟶ L)
     (hφ : ∀ n, (F n).map (φ.f n).hom ≤ G n) :
-    K.toQuotientOfSubmodules F hF ≫ quotientOfSubmodulesMap φ hφ =
-      φ ≫ L.toQuotientOfSubmodules G hG := by
+    (Stacks.CochainComplex.toQuotientOfSubmodules K F hF) ≫ quotientOfSubmodulesMap φ hφ =
+      φ ≫ (Stacks.CochainComplex.toQuotientOfSubmodules L G hG) := by
   ext n x
   rfl
 
@@ -182,11 +184,11 @@ variable {K : CochainComplex (ModuleCat.{v} R) ℤ} (F : SubmoduleFiltration K)
 
 /-- The `k`-th step `F^kK` of the filtration, as a complex. -/
 abbrev stepComplex (k : ℕ) : CochainComplex (ModuleCat.{v} R) ℤ :=
-  K.ofSubmodules (F.step k) (F.map_d_le k)
+  (Stacks.CochainComplex.ofSubmodules K (F.step k) (F.map_d_le k))
 
 /-- The quotient `K / F^kK`, as a complex. -/
 abbrev quotient (k : ℕ) : CochainComplex (ModuleCat.{v} R) ℤ :=
-  K.quotientOfSubmodules (F.step k) (F.map_d_le k)
+  (Stacks.CochainComplex.quotientOfSubmodules K (F.step k) (F.map_d_le k))
 
 /-- The `(k+1)`-st step, read inside the `k`-th one. -/
 def stepIn (k : ℕ) (n : ℤ) : Submodule R ((F.stepComplex k).X n) :=
@@ -200,7 +202,7 @@ theorem map_d_stepIn_le (k : ℕ) (n m : ℤ) :
 
 /-- The `k`-th graded piece `gr^kK = F^kK / F^{k+1}K`, as a complex. -/
 abbrev graded (k : ℕ) : CochainComplex (ModuleCat.{v} R) ℤ :=
-  (F.stepComplex k).quotientOfSubmodules (F.stepIn k) (F.map_d_stepIn_le k)
+  (Stacks.CochainComplex.quotientOfSubmodules (F.stepComplex k) (F.stepIn k) (F.map_d_stepIn_le k))
 
 /-- The inclusion `gr^kK ⟶ K / F^{k+1}K`. -/
 def gradedToQuotient (k : ℕ) : F.graded k ⟶ F.quotient (k + 1) where
@@ -274,7 +276,7 @@ theorem isZero_quotient_zero : IsZero (F.quotient 0) := by
 
 /-- The projection `K ⟶ K / F^kK`. -/
 abbrev toQuotient (k : ℕ) : K ⟶ F.quotient k :=
-  K.toQuotientOfSubmodules (F.step k) (F.map_d_le k)
+  (Stacks.CochainComplex.toQuotientOfSubmodules K (F.step k) (F.map_d_le k))
 
 /-- The projection `K ⟶ K / F^kK` is bijective in every degree `< k`. -/
 theorem isIso_toQuotient_f (k : ℕ) (n : ℤ) (hn : n < k) : IsIso ((F.toQuotient k).f n) := by
@@ -367,3 +369,4 @@ end SubmoduleFiltration
 end CochainComplex
 
 end
+end Stacks

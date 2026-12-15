@@ -39,15 +39,15 @@ two entries are therefore the conjunction-level statements
 
 add_to_stacks 02WG "finite_locally_free" Stacks.Morphisms.isFiniteLocallyFree_comp
 
-add_to_stacks 02WG "h_projective" AlgebraicGeometry.IsProjectiveMorphism.comp
+add_to_stacks 02WG "h_projective" Stacks.AlgebraicGeometry.IsProjectiveMorphism.comp
 
 add_to_stacks 02WG "quasi_affine"
-  AlgebraicGeometry.isQuasiAffineHom_isStableUnderComposition
+  Stacks.AlgebraicGeometry.isQuasiAffineHom_isStableUnderComposition
 
-add_to_stacks 02WG "quasi_finite" AlgebraicGeometry.locallyQuasiFinite_conditions_comp
+add_to_stacks 02WG "quasi_finite" Stacks.AlgebraicGeometry.locallyQuasiFinite_conditions_comp
 
-add_to_stacks 02WG "quasi_finite" AlgebraicGeometry.quasiFinite_conditions_comp
+add_to_stacks 02WG "quasi_finite" Stacks.AlgebraicGeometry.quasiFinite_conditions_comp
 
-add_to_stacks 02WG "syntomic" AlgebraicGeometry.syntomic_isStableUnderComposition
+add_to_stacks 02WG "syntomic" Stacks.AlgebraicGeometry.syntomic_isStableUnderComposition
 
 end

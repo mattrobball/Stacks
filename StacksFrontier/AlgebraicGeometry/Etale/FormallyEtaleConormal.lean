@@ -67,15 +67,17 @@ of [Stacks Project, Tag 02HH],
 * [Stacks Project, Tag 04FE](https://stacks.math.columbia.edu/tag/04FE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Thickenings
+open _root_.CategoryTheory CategoryTheory.Limits Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Stacks Project, Tag 04FE, equivalence of (1) and (2).** A morphism of schemes is formally
 étale if and only if it is formally unramified and the inclusion of its source into its universal
@@ -94,13 +96,13 @@ universal property's lift is unique. -/
 @[stacks 04FE "equivalence of (1) and (2)"]
 public theorem formallyEtale_iff_isIso_inclusion (f : X ⟶ S) :
     FormallyEtale f ↔
-      ∃ hf : FormallyUnramified f,
-        letI : FormallyUnramified f := hf
+      ∃ hf : AlgebraicGeometry.FormallyUnramified f,
+        letI : AlgebraicGeometry.FormallyUnramified f := hf
         IsIso (universalFirstOrderThickening f).inclusion := by
   constructor
   · intro hf
     obtain ⟨-, hu⟩ := (formallyEtale_iff_formallySmooth_and_formallyUnramified f).mp hf
-    let : FormallyUnramified f := hu
+    let : AlgebraicGeometry.FormallyUnramified f := hu
     refine ⟨hu, ?_⟩
     set t := universalFirstOrderThickening f
     have hc : 𝟙 X ≫ f = t.inclusion ≫ t.toBase := by
@@ -116,12 +118,12 @@ public theorem formallyEtale_iff_isIso_inclusion (f : X ⟶ S) :
       · rw [Category.assoc, t.isUniversal.inclusion_toBase, hh.2]
     exact ⟨⟨h, hh.1, hright⟩⟩
   · rintro ⟨hf, hI⟩
-    let : FormallyUnramified f := hf
+    let : AlgebraicGeometry.FormallyUnramified f := hf
     set t := universalFirstOrderThickening f
     let : IsIso t.inclusion := hI
     intro T T' hT hT' i hi p g hg
-    let : IsAffine T := hT
-    let : IsAffine T' := hT'
+    let : AlgebraicGeometry.IsAffine T := hT
+    let : AlgebraicGeometry.IsAffine T' := hT'
     obtain ⟨a, ha, hauniq⟩ := t.isUniversal.existsUnique_lift i hi g p hg.symm
     let e : X ≅ t.ambient := asIso t.inclusion
     have hhom : e.hom = t.inclusion := rfl
@@ -144,7 +146,7 @@ The conormal sheaf is by definition the conormal sheaf of the inclusion into the
 first-order thickening, and that inclusion is a first-order thickening, so this is
 `Stacks.Conormal.isIso_iff_isZero_immersionConormalSheaf`. -/
 public theorem isIso_inclusion_iff_isZero_universalConormalSheaf (f : X ⟶ S)
-    [FormallyUnramified f] :
+    [AlgebraicGeometry.FormallyUnramified f] :
     IsIso (universalFirstOrderThickening f).inclusion ↔ IsZero (universalConormalSheaf f) :=
   Stacks.Conormal.isIso_iff_isZero_immersionConormalSheaf
     (universalFirstOrderThickening f).inclusion
@@ -158,12 +160,12 @@ This is the equivalence of (1) and (2) combined with
 @[stacks 04FE "equivalence of (1) and (3)"]
 public theorem formallyEtale_iff_isZero_universalConormalSheaf (f : X ⟶ S) :
     FormallyEtale f ↔
-      ∃ hf : FormallyUnramified f,
-        letI : FormallyUnramified f := hf
+      ∃ hf : AlgebraicGeometry.FormallyUnramified f,
+        letI : AlgebraicGeometry.FormallyUnramified f := hf
         IsZero (universalConormalSheaf f) := by
   rw [formallyEtale_iff_isIso_inclusion]
   refine exists_congr fun hf => ?_
-  let : FormallyUnramified f := hf
+  let : AlgebraicGeometry.FormallyUnramified f := hf
   exact isIso_inclusion_iff_isZero_universalConormalSheaf f
 
 /-- **Stacks Project, Tag 04FE, equivalence of (1) and (4).** A morphism of schemes is formally
@@ -177,13 +179,13 @@ public theorem formallyEtale_iff_isZero_relativeDifferentials_and_universalConor
     (f : X ⟶ S) :
     FormallyEtale f ↔
       ∃ hΩ : IsZero (Scheme.Hom.relativeDifferentials f),
-        letI : FormallyUnramified f :=
+        letI : AlgebraicGeometry.FormallyUnramified f :=
           (Scheme.Hom.formallyUnramified_iff_isZero_relativeDifferentials f).mpr hΩ
         IsZero (universalConormalSheaf f) := by
   rw [formallyEtale_iff_isZero_universalConormalSheaf]
   constructor
   · rintro ⟨hf, hC⟩
-    let : FormallyUnramified f := hf
+    let : AlgebraicGeometry.FormallyUnramified f := hf
     exact ⟨(Scheme.Hom.formallyUnramified_iff_isZero_relativeDifferentials f).mp hf, hC⟩
   · rintro ⟨hOmega, hC⟩
     exact ⟨(Scheme.Hom.formallyUnramified_iff_isZero_relativeDifferentials f).mpr hOmega, hC⟩
@@ -191,3 +193,4 @@ public theorem formallyEtale_iff_isZero_relativeDifferentials_and_universalConor
 end AlgebraicGeometry
 
 end
+end Stacks

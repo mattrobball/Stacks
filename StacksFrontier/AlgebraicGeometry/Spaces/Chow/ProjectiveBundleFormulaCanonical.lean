@@ -48,13 +48,15 @@ the triangular one of the source, `AlgebraicGeometry.Space.eq_zero_of_sum_eq_zer
 * [Stacks Project, Tag 0EQY](https://stacks.math.columbia.edu/tag/0EQY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Identifying Chow groups of equal degrees -/
 
@@ -312,3 +314,4 @@ end Formula
 end AlgebraicGeometry.Space
 
 end
+end Stacks

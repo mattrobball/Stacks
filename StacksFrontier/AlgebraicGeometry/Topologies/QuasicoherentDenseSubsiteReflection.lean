@@ -114,10 +114,10 @@ along a fully faithful functor of sites is fully faithful. -/
 instance essSurj_moduleRestrictionOfUniv :
     (moduleRestrictionOfUniv.{r, max u v w} J i R).EssSurj where
   mem_essImage N :=
-    have _ : IsIso (_root_.SheafOfModules.pushforwardDirectImageAdjunction.{r, w}
+    have _ : IsIso (SheafOfModules.pushforwardDirectImageAdjunction.{r, w}
         i J K R).counit := Adjunction.counit_isIso_of_R_fully_faithful _
-    ⟨(_root_.SheafOfModules.directImage.{r, w} i J K R).obj N,
-      ⟨asIso ((_root_.SheafOfModules.pushforwardDirectImageAdjunction.{r, w}
+    ⟨(SheafOfModules.directImage.{r, w} i J K R).obj N,
+      ⟨asIso ((SheafOfModules.pushforwardDirectImageAdjunction.{r, w}
         i J K R).counit.app N)⟩⟩
 
 /-- Restriction of sheaves of modules along a dense subsite is an equivalence, at a module
@@ -174,27 +174,27 @@ from a global presentation.** This is the direction of [Stacks, Tag 03DM] for cl
 `Stacks.DenseSubsiteModules.moduleRestrictionEquivalenceOfUniv` is spent. -/
 theorem hasGlobalPresentation_of_subsiteRestriction
     (M : _root_.SheafOfModules.{max u v m} R)
-    (h : ((moduleRestrictionOfUniv.{r, max u v m} J i R).obj M).HasGlobalPresentation) :
-    M.HasGlobalPresentation := by
+    (h : (SheafOfModules.HasGlobalPresentation ((moduleRestrictionOfUniv.{r, max u v m} J i R).obj M))) :
+    (SheafOfModules.HasGlobalPresentation M) := by
   have : PreservesColimitsOfSize.{max u v r m, max u v r m}
       (moduleRestrictionEquivalenceOfUniv.{r, max r m} J i R).inverse := inferInstance
   have : (moduleRestrictionEquivalenceOfUniv.{r, max r m} J i
       R).inverse.PreservesZeroMorphisms := inferInstance
   have k₁ : (moduleRestrictionEquivalenceOfUniv.{r, max r m} J i R).functor.obj
-        (_root_.SheafOfModules.uliftForPresentation.{u, v, r, r, max u v m}
+        (uliftForPresentation.{u, v, r, r, max u v m}
           (_root_.SheafOfModules.unit R)) ≅
-      _root_.SheafOfModules.uliftForPresentation.{u, v, r, r, max u v m}
+      uliftForPresentation.{u, v, r, r, max u v m}
         (_root_.SheafOfModules.unit (ringRestriction J K i R)) :=
     (pushforwardUliftForPresentationIso.{u, v, r, r, max u v m} (𝟙 _)
       (_root_.SheafOfModules.unit R)).trans
-      (_root_.SheafOfModules.uliftForPresentationMapIso.{u, v, r, r, max u v m}
+      (uliftForPresentationMapIso.{u, v, r, r, max u v m}
         (subsiteRestrictionUnitIso J i R))
   have kM : (moduleRestrictionEquivalenceOfUniv.{r, max r m} J i R).functor.obj
-        (_root_.SheafOfModules.uliftForPresentation.{u, v, r, max u v m, max u v r} M) ≅
-      _root_.SheafOfModules.uliftForPresentation.{u, v, r, max u v m, max u v r}
+        (uliftForPresentation.{u, v, r, max u v m, max u v r} M) ≅
+      uliftForPresentation.{u, v, r, max u v m, max u v r}
         ((moduleRestrictionEquivalenceOfUniv.{r, m} J i R).functor.obj M) :=
     pushforwardUliftForPresentationIso.{u, v, r, max u v m, max u v r} (𝟙 _) M
-  refine _root_.SheafOfModules.HasGlobalPresentation.of_iso
+  refine SheafOfModules.HasGlobalPresentation.of_iso
     ((moduleRestrictionEquivalenceOfUniv.{r, m} J i R).unitIso.app M).symm
     (hasGlobalPresentation_map
       ((moduleRestrictionEquivalenceOfUniv.{r, m} J i R).functor.obj M)
@@ -204,7 +204,7 @@ theorem hasGlobalPresentation_of_subsiteRestriction
         ((moduleRestrictionEquivalenceOfUniv.{r, max r m} J i R).unitIso.app _).symm)
       ((moduleRestrictionEquivalenceOfUniv.{r, max r m} J i R).inverse.mapIso kM.symm ≪≫
         ((moduleRestrictionEquivalenceOfUniv.{r, max r m} J i R).unitIso.app _).symm ≪≫
-        _root_.SheafOfModules.uliftForPresentationMapIso.{u, v, r, max u v m, max u v r}
+        uliftForPresentationMapIso.{u, v, r, max u v m, max u v r}
           ((moduleRestrictionEquivalenceOfUniv.{r, m} J i R).unitIso.app M)) h)
 
 omit [i.Full] [i.Faithful] in
@@ -232,8 +232,8 @@ restricted structure sheaf is itself quasi-coherent.
 This is the converse of `Stacks.SheafOfModules.isQuasicoherentOnSite_restriction`. -/
 theorem isQuasicoherentOnSite_of_subsiteRestriction
     (M : _root_.SheafOfModules.{max u v m} R)
-    (h : ((moduleRestrictionOfUniv.{r, max u v m} J i R).obj M).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite := by
+    (h : (SheafOfModules.IsQuasicoherentOnSite ((moduleRestrictionOfUniv.{r, max u v m} J i R).obj M))) :
+    (SheafOfModules.IsQuasicoherentOnSite M) := by
   obtain ⟨I, W, hW, hpres⟩ :=
     (isQuasicoherentOnSite_iff_coversTop_hasGlobalPresentation _).mp h
   refine isQuasicoherentOnSite_of_coversTop_hasGlobalPresentation M
@@ -251,8 +251,8 @@ The forward implication is the reflection proved here; the backward one is
 clause (6) of [Stacks, Tag 03DL] in the dense-subsite form. -/
 theorem isQuasicoherentOnSite_subsiteRestriction_iff
     (M : _root_.SheafOfModules.{max u v m} R) :
-    ((moduleRestrictionOfUniv.{r, max u v m} J i R).obj M).IsQuasicoherentOnSite ↔
-      M.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((moduleRestrictionOfUniv.{r, max u v m} J i R).obj M)) ↔
+      (SheafOfModules.IsQuasicoherentOnSite M) :=
   ⟨isQuasicoherentOnSite_of_subsiteRestriction.{r, m} J i R M, fun hM ↦
     have _ : ∀ X : C, (Over.post (X := X) i).IsContinuous (J.over X) (K.over (i.obj X)) :=
       fun X ↦

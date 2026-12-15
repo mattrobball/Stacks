@@ -134,16 +134,16 @@ end Stacks.LimitHomDescent
 
 namespace AlgebraicGeometry.DescentSituation
 
-variable {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)] {D : DescentSituation.{v, u} I}
+variable {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)] {D : Stacks.AlgebraicGeometry.DescentSituation.{v, u} I}
 
 /-! ### The stages `i ≥ 0` -/
 
 /-- The stages of Situation 09RD at or beyond its chosen index — the source's `i ≥ 0` — as a
 preorder. -/
-abbrev Stages (D : DescentSituation.{v, u} I) := {i : I // D.base ≤ i}
+abbrev _root_.Stacks.AlgebraicGeometry.DescentSituation.Stages (D : Stacks.AlgebraicGeometry.DescentSituation.{v, u} I) := {i : I // D.base ≤ i}
 
 /-- The stages at or beyond the chosen index are directed, the ambient index being directed. -/
-instance isDirectedStages : IsDirected D.Stages (· ≤ ·) where
+instance _root_.Stacks.AlgebraicGeometry.DescentSituation.isDirectedStages : IsDirected D.Stages (· ≤ ·) where
   directed i j := by
     obtain ⟨k, hik, hjk⟩ := directed_of (· ≤ ·) i.val j.val
     exact ⟨⟨k, i.property.trans hik⟩, hik, hjk⟩
@@ -151,18 +151,18 @@ instance isDirectedStages : IsDirected D.Stages (· ≤ ·) where
 /-! ### The objects and the comparison maps of Stacks 09RE -/
 
 /-- **The object `E_i = Lf_{i0}^*E₀` of Stacks 09RE.** -/
-def stageObj (E₀ : DerivedCategory (D.stage D.base).Modules) (i : D.Stages) :
+def _root_.Stacks.AlgebraicGeometry.DescentSituation.stageObj (E₀ : DerivedCategory (D.stage D.base).Modules) (i : D.Stages) :
     DerivedCategory (D.stage i.val).Modules :=
   (derivedPullback (D.transition i.property).toLRSHom.toShHom).obj E₀
 
 /-- **The object `E = Lf_0^*E₀` of Stacks 09RE.** -/
-def limitObj (E₀ : DerivedCategory (D.stage D.base).Modules) :
+def _root_.Stacks.AlgebraicGeometry.DescentSituation.limitObj (E₀ : DerivedCategory (D.stage D.base).Modules) :
     DerivedCategory D.limitScheme.Modules :=
   (derivedPullback (D.projection D.base).toLRSHom.toShHom).obj E₀
 
 /-- The comparison `Lf_{i0}^* ⋙ Lf_{ji}^* ≅ Lf_{j0}^*` of the factorisation
 `f_{ji} ≫ f_{i0} = f_{j0}`, which identifies `Lf_{ji}^*E_i` with `E_j`. -/
-def stageComp {i j : D.Stages} (h : i ≤ j) :
+def _root_.Stacks.AlgebraicGeometry.DescentSituation.stageComp {i j : D.Stages} (h : i ≤ j) :
     derivedPullback (D.transition i.property).toLRSHom.toShHom ⋙
         derivedPullback (D.transition (show i.val ≤ j.val from h)).toLRSHom.toShHom ≅
       derivedPullback (D.transition j.property).toLRSHom.toShHom :=
@@ -170,7 +170,7 @@ def stageComp {i j : D.Stages} (h : i ≤ j) :
 
 /-- The comparison `Lf_{i0}^* ⋙ Lf_i^* ≅ Lf_0^*` of the factorisation `f_i ≫ f_{i0} = f_0`,
 which identifies `Lf_i^*E_i` with `E`. -/
-def projComp (i : D.Stages) :
+def _root_.Stacks.AlgebraicGeometry.DescentSituation.projComp (i : D.Stages) :
     derivedPullback (D.transition i.property).toLRSHom.toShHom ⋙
         derivedPullback (D.projection i.val).toLRSHom.toShHom ≅
       derivedPullback (D.projection D.base).toLRSHom.toShHom :=
@@ -181,18 +181,18 @@ variable (E₀ K₀ : DerivedCategory (D.stage D.base).Modules)
 /-- **The transition map `Hom_{D(𝒪_{S_i})}(E_i, K_i) → Hom_{D(𝒪_{S_j})}(E_j, K_j)` of
 Stacks 09RE**: apply `Lf_{ji}^*` and read the result through the comparison
 `Lf_{ji}^*Lf_{i0}^* ≅ Lf_{j0}^*` at `E₀` and at `K₀`. -/
-def homTransition (i j : D.Stages) (h : i ≤ j) :
-    (stageObj E₀ i ⟶ stageObj K₀ i) → (stageObj E₀ j ⟶ stageObj K₀ j) := fun g =>
-  ((stageComp h).app E₀).inv ≫
+def _root_.Stacks.AlgebraicGeometry.DescentSituation.homTransition (i j : D.Stages) (h : i ≤ j) :
+    (Stacks.AlgebraicGeometry.DescentSituation.stageObj E₀ i ⟶ Stacks.AlgebraicGeometry.DescentSituation.stageObj K₀ i) → (Stacks.AlgebraicGeometry.DescentSituation.stageObj E₀ j ⟶ Stacks.AlgebraicGeometry.DescentSituation.stageObj K₀ j) := fun g =>
+  ((Stacks.AlgebraicGeometry.DescentSituation.stageComp h).app E₀).inv ≫
     (derivedPullback (D.transition (show i.val ≤ j.val from h)).toLRSHom.toShHom).map g ≫
-      ((stageComp h).app K₀).hom
+      ((Stacks.AlgebraicGeometry.DescentSituation.stageComp h).app K₀).hom
 
 /-- **The map `Hom_{D(𝒪_{S_i})}(E_i, K_i) → Hom_{D(𝒪_S)}(E, K)` of Stacks 09RE**: apply `Lf_i^*`
 and read the result through the comparison `Lf_i^*Lf_{i0}^* ≅ Lf_0^*` at `E₀` and at `K₀`. -/
-def homProjection (i : D.Stages) :
-    (stageObj E₀ i ⟶ stageObj K₀ i) → (limitObj E₀ ⟶ limitObj K₀) := fun g =>
-  ((projComp i).app E₀).inv ≫
-    (derivedPullback (D.projection i.val).toLRSHom.toShHom).map g ≫ ((projComp i).app K₀).hom
+def _root_.Stacks.AlgebraicGeometry.DescentSituation.homProjection (i : D.Stages) :
+    (Stacks.AlgebraicGeometry.DescentSituation.stageObj E₀ i ⟶ Stacks.AlgebraicGeometry.DescentSituation.stageObj K₀ i) → (Stacks.AlgebraicGeometry.DescentSituation.limitObj E₀ ⟶ Stacks.AlgebraicGeometry.DescentSituation.limitObj K₀) := fun g =>
+  ((Stacks.AlgebraicGeometry.DescentSituation.projComp i).app E₀).inv ≫
+    (derivedPullback (D.projection i.val).toLRSHom.toShHom).map g ≫ ((Stacks.AlgebraicGeometry.DescentSituation.projComp i).app K₀).hom
 
 /-- **The cocone clause of the conclusion of Stacks 09RE.** Pushing a homomorphism from the
 stage `i` to the stage `j` and then to the limit gives the same homomorphism `E ⟶ K` as pushing
@@ -203,10 +203,10 @@ isomorphisms of derived pullback along the factorisations `f_{ji} ≫ f_{i0} = f
 `f_j ≫ f_{ji} = f_i`, together with the naturality of the second. -/
 @[stacks 09RE "the maps to Hom(E, K) are compatible with the transition maps of the directed \
 system, for all E_0 and K_0"]
-theorem homProjection_homTransition (i j : D.Stages) (h : i ≤ j)
-    (g : stageObj E₀ i ⟶ stageObj K₀ i) :
-    homProjection E₀ K₀ j (homTransition E₀ K₀ i j h g) = homProjection E₀ K₀ i g :=
-  Stacks.LimitHomDescent.conjugate_eq (stageComp h) (projComp j) (projComp i)
+theorem _root_.Stacks.AlgebraicGeometry.DescentSituation.homProjection_homTransition (i j : D.Stages) (h : i ≤ j)
+    (g : Stacks.AlgebraicGeometry.DescentSituation.stageObj E₀ i ⟶ Stacks.AlgebraicGeometry.DescentSituation.stageObj K₀ i) :
+    Stacks.AlgebraicGeometry.DescentSituation.homProjection E₀ K₀ j (Stacks.AlgebraicGeometry.DescentSituation.homTransition E₀ K₀ i j h g) = Stacks.AlgebraicGeometry.DescentSituation.homProjection E₀ K₀ i g :=
+  Stacks.LimitHomDescent.conjugate_eq (Stacks.AlgebraicGeometry.DescentSituation.stageComp h) (Stacks.AlgebraicGeometry.DescentSituation.projComp j) (Stacks.AlgebraicGeometry.DescentSituation.projComp i)
     (D.pullbackProjectionIso (show i.val ≤ j.val from h))
     (fun M => (D.pullbackProjectionIso_assoc i.property (show i.val ≤ j.val from h) M).symm) E₀ K₀ g
 
@@ -222,11 +222,11 @@ Like the cocone clause, this holds for all `E₀` and `K₀`; it is the cocycle
 identity of the comparisons `Lf_{i0}^* ⋙ Lf_{ji}^* ≅ Lf_{j0}^*`. -/
 @[stacks 09RE "the directed system whose colimit the tag takes: its transition maps compose, \
 for all E_0 and K_0"]
-theorem homTransition_homTransition (i j k : D.Stages) (h : i ≤ j) (h' : j ≤ k)
-    (g : stageObj E₀ i ⟶ stageObj K₀ i) :
-    homTransition E₀ K₀ j k h' (homTransition E₀ K₀ i j h g) =
-      homTransition E₀ K₀ i k (h.trans h') g :=
-  Stacks.LimitHomDescent.conjugate_eq (stageComp h) (stageComp h') (stageComp (h.trans h'))
+theorem _root_.Stacks.AlgebraicGeometry.DescentSituation.homTransition_homTransition (i j k : D.Stages) (h : i ≤ j) (h' : j ≤ k)
+    (g : Stacks.AlgebraicGeometry.DescentSituation.stageObj E₀ i ⟶ Stacks.AlgebraicGeometry.DescentSituation.stageObj K₀ i) :
+    Stacks.AlgebraicGeometry.DescentSituation.homTransition E₀ K₀ j k h' (Stacks.AlgebraicGeometry.DescentSituation.homTransition E₀ K₀ i j h g) =
+      Stacks.AlgebraicGeometry.DescentSituation.homTransition E₀ K₀ i k (h.trans h') g :=
+  Stacks.LimitHomDescent.conjugate_eq (Stacks.AlgebraicGeometry.DescentSituation.stageComp h) (Stacks.AlgebraicGeometry.DescentSituation.stageComp h') (Stacks.AlgebraicGeometry.DescentSituation.stageComp (h.trans h'))
     (D.pullbackTransitionIso (show i.val ≤ j.val from h) (show j.val ≤ k.val from h'))
     (fun M => (D.pullbackTransitionIso_assoc i.property (show i.val ≤ j.val from h)
       (show j.val ≤ k.val from h') M).symm) E₀ K₀ g
@@ -241,15 +241,15 @@ is an isomorphism, in the elementwise form `Stacks.IsStagesColimit` — the maps
 homomorphisms at one stage with the same image at the limit already agree at a later stage.  The
 index is directed, so these three clauses are precisely bijectivity of the comparison out of the
 colimit. -/
-def IsHomColimit : Prop :=
-  Stacks.IsStagesColimit (homTransition E₀ K₀) (homProjection E₀ K₀)
+def _root_.Stacks.AlgebraicGeometry.DescentSituation.IsHomColimit : Prop :=
+  Stacks.IsStagesColimit (Stacks.AlgebraicGeometry.DescentSituation.homTransition E₀ K₀) (Stacks.AlgebraicGeometry.DescentSituation.homProjection E₀ K₀)
 
 /-! ### Stacks 09RE -/
 
 /-- **The system of schemes of Situation 09RD over `S₀`**: the stages `S_i` for `i ≥ 0` with
 their morphisms `f_{i0}` to `S₀`, the transition morphisms `f_{ji}`, and the limit `S` with its
 projections. -/
-def toSchemeSystem (D : DescentSituation.{v, u} I) :
+def _root_.Stacks.AlgebraicGeometry.DescentSituation.toSchemeSystem (D : Stacks.AlgebraicGeometry.DescentSituation.{v, u} I) :
     Stacks.LimitHomDescent.SchemeSystem.{v, u} (D.stage D.base) D.Stages where
   stage j := D.stage j.val
   toBase j := D.transition j.property
@@ -265,16 +265,16 @@ def toSchemeSystem (D : DescentSituation.{v, u} I) :
 
 /-- `Hom(E, K)` is the filtered colimit of the `Hom(E_i, K_i)` exactly when it is so for the
 system of schemes of the situation. -/
-theorem isHomColimit_iff : IsHomColimit E₀ K₀ ↔ D.toSchemeSystem.IsColim E₀ K₀ := Iff.rfl
+theorem _root_.Stacks.AlgebraicGeometry.DescentSituation.isHomColimit_iff : Stacks.AlgebraicGeometry.DescentSituation.IsHomColimit E₀ K₀ ↔ D.toSchemeSystem.IsColim E₀ K₀ := Iff.rfl
 
 /-- The inclusion of the stages `i ≥ 0` into the index is final. -/
-theorem final_stages : (Subtype.val_monotone (fun i : I => D.base ≤ i)).functor.Final :=
+theorem _root_.Stacks.AlgebraicGeometry.DescentSituation.final_stages : (Subtype.val_monotone (fun i : I => D.base ≤ i)).functor.Final :=
   (Monotone.final_functor_iff _).2 fun i => by
     obtain ⟨k, hik, hk⟩ := directed_of (· ≤ ·) i D.base
     exact ⟨⟨k, hk⟩, hik⟩
 
 /-- The limit of the stages `i ≥ 0` is the limit of the system. -/
-def isLimitToSchemeSystem : IsLimit D.toSchemeSystem.cone :=
+def _root_.Stacks.AlgebraicGeometry.DescentSituation.isLimitToSchemeSystem : IsLimit D.toSchemeSystem.cone :=
   have := D.final_stages
   (Functor.Initial.isLimitWhiskerEquiv (Subtype.val_monotone (fun i : I => D.base ≤ i)).functor.op
     D.limitCone).symm D.isLimit
@@ -283,7 +283,7 @@ end AlgebraicGeometry.DescentSituation
 
 namespace AlgebraicGeometry.DescentSituation
 
-variable {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] {D : DescentSituation.{u, u} I}
+variable {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] {D : Stacks.AlgebraicGeometry.DescentSituation.{u, u} I}
   (E₀ K₀ : DerivedCategory (D.stage D.base).Modules)
 
 /-- **Stacks 09RE.** In Situation 09RD, let `E₀` and `K₀` be objects of `D(𝒪_{S₀})`, put
@@ -298,25 +298,25 @@ is an isomorphism.
 The index set lies in the universe of the schemes; over a larger index set the statement fails,
 see `AlgebraicGeometry.DescentSituation.exists_not_isHomColimit`. -/
 @[stacks 09RE]
-theorem isHomColimit
+theorem _root_.Stacks.AlgebraicGeometry.DescentSituation.isHomColimit
     (hcase :
       (Stacks.Cohomology.PerfectComplexes.IsPerfect
             (X := (D.stage D.base).toRingedSpace) E₀ ∧
           ∀ n : ℤ, SheafOfModules.isQuasicoherent (D.stage D.base).ringCatSheaf
             ((DerivedCategory.homologyFunctor (D.stage D.base).Modules n).obj K₀)) ∨
-        (AlgebraicGeometry.RingedSpace.PseudoCoherence.IsPseudoCoherent
+        (Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence.IsPseudoCoherent
             (X := (D.stage D.base).toRingedSpace) E₀ ∧
           (∀ n : ℤ, SheafOfModules.isQuasicoherent (D.stage D.base).ringCatSheaf
             ((DerivedCategory.homologyFunctor (D.stage D.base).Modules n).obj K₀)) ∧
           Stacks.Cohomology.TorAmplitude.HasFiniteTorDimension
             (D.stage D.base).toRingedSpace K₀)) :
-    IsHomColimit E₀ K₀ := by
+    Stacks.AlgebraicGeometry.DescentSituation.IsHomColimit E₀ K₀ := by
   have := D.quasiCompact D.base
   have := D.quasiSeparated D.base
   have : Nonempty D.Stages := ⟨⟨D.base, le_rfl⟩⟩
   have : ∀ j : D.Stages, IsAffineHom (D.toSchemeSystem.toBase j) := fun j =>
     D.transition_affine _
-  refine (isHomColimit_iff E₀ K₀).2 ?_
+  refine (Stacks.AlgebraicGeometry.DescentSituation.isHomColimit_iff E₀ K₀).2 ?_
   rcases hcase with ⟨hE, hK⟩ | ⟨hE, hK, hKt⟩
   · exact D.toSchemeSystem.isColim_of_isPerfect D.isLimitToSchemeSystem E₀ K₀ hE hK
   · exact D.toSchemeSystem.isColim_of_isPseudoCoherent D.isLimitToSchemeSystem E₀ K₀ hE hK hKt

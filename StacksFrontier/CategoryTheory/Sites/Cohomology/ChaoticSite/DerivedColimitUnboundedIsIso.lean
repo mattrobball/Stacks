@@ -151,7 +151,7 @@ coefficients `D` with a separating family `S` of projective compact objects. -/
 theorem isIso_unboundedComparison_of_isPointResolutions
     {U : CosimplicialObject C'} (hU : IsPointResolution U) (hfU : IsPointResolution (U ⋙ f))
     {ι : Type u} (S : ι → D) [∀ i, Projective (S i)]
-    (hcompact : ∀ i, IsCompactObject.{u} (S i))
+    (hcompact : ∀ i, CategoryTheory.IsCompactObject.{u} (S i))
     (hS : (ObjectProperty.ofObj S).IsSeparating) :
     IsIso (unboundedComparison f D) := by
   have : EnoughProjectives D :=
@@ -165,7 +165,7 @@ resolutions. -/
 def unboundedComparisonNatIsoOfIsPointResolutions
     {U : CosimplicialObject C'} (hU : IsPointResolution U) (hfU : IsPointResolution (U ⋙ f))
     {ι : Type u} (S : ι → D) [∀ i, Projective (S i)]
-    (hcompact : ∀ i, IsCompactObject.{u} (S i))
+    (hcompact : ∀ i, CategoryTheory.IsCompactObject.{u} (S i))
     (hS : (ObjectProperty.ofObj S).IsSeparating) :
     ((Functor.whiskeringLeft C'ᵒᵖ Cᵒᵖ D).obj f.op).mapDerivedCategory ⋙
         totalDerivedColimit C' D ≅

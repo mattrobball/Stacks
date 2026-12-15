@@ -34,13 +34,15 @@ and `V` is nonempty, `n = r`. Empty members are dropped from the covering.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A covering sieve of an object of the small étale site of `S` whose scheme is nonempty
 contains an arrow out of an object whose scheme is nonempty. -/
@@ -57,7 +59,7 @@ of rank `r` on the small Zariski site. -/
 theorem isFiniteLocallyFreeOfRank_of_associatedModule (𝓕 : S.Modules) [𝓕.IsQuasicoherent]
     (r : ℕ) (h : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS)
       ((associatedModule B S hS).obj 𝓕) r) :
-    RingedSite.IsFiniteLocallyFreeOfRank S.zariskiRingedSite 𝓕 r := by
+    RingedSite.IsFiniteLocallyFreeOfRank (AlgebraicGeometry.Scheme.zariskiRingedSite S) 𝓕 r := by
   have hlf := isFiniteLocallyFree_of_isFiniteLocallyFreeOnSite_associatedModule B S hS 𝓕
     h.isFiniteLocallyFreeOnSite
   have hsite := (SheafOfModules.isFiniteLocallyFreeOnSite_iff_exists_cover_isColimit 𝓕).1
@@ -97,8 +99,9 @@ theorem isFiniteLocallyFreeOfRank_associatedModule_iff (𝓕 : S.Modules) [𝓕.
     (r : ℕ) :
     RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS)
         ((associatedModule B S hS).obj 𝓕) r ↔
-      RingedSite.IsFiniteLocallyFreeOfRank S.zariskiRingedSite 𝓕 r :=
+      RingedSite.IsFiniteLocallyFreeOfRank (AlgebraicGeometry.Scheme.zariskiRingedSite S) 𝓕 r :=
   ⟨isFiniteLocallyFreeOfRank_of_associatedModule B S hS 𝓕 r,
     isFiniteLocallyFreeOfRank_associatedModule B S hS 𝓕 r⟩
 
 end AlgebraicGeometry.SmallEtale
+end Stacks

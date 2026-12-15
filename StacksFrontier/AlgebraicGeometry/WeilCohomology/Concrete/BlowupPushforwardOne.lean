@@ -74,11 +74,11 @@ include hγ in
 dimension zero and `b : X' ⟶ X` such that `P ×_X X' = P` along `b ∘ p` and `b`, with `X`, `X'` of
 dimension `d`, `((b p) × b)^* γ([Δ_X]) = (p × 1)^* γ([Δ_{X'}])` in `H^{2d}(P × X')(d)`. -/
 theorem pullTw_diagonal_points_eq {P X' X : (SmoothProjectiveScheme k).FullSubcategory} (p : P ⟶ X')
-    (b : X' ⟶ X) {d : ℕ} (hP : RelativeDimension P.obj.hom 0)
-    (hX' : RelativeDimension X'.obj.hom d) (hX : RelativeDimension X.obj.hom d)
+    (b : X' ⟶ X) {d : ℕ} (hP : AlgebraicGeometry.RelativeDimension P.obj.hom 0)
+    (hX' : AlgebraicGeometry.RelativeDimension X'.obj.hom d) (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d)
     [IsIso (pullback.fst (p.hom.left ≫ b.hom.left) b.hom.left)] :
-    𝔇.pullTw (prodMap (p ≫ b) b) d (γ (prod X X) d (diagonalClass X d)) =
-      𝔇.pullTw (prodMap p (𝟙 X')) d (γ (prod X' X') d (diagonalClass X' d)) := by
+    𝔇.pullTw (prodMap (p ≫ b) b) d (γ (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d)) =
+      𝔇.pullTw (prodMap p (𝟙 X')) d (γ (WeilCohomology.SmoothProjectiveScheme.prod X' X') d (diagonalClass X' d)) := by
   rw [← hγ, ← hγ]
   congr 1
   have h1 := codimensionGysin_prodHom_diagonal_of_isIso X.obj.hom P.obj.hom X'.obj.hom p.hom.left
@@ -109,8 +109,8 @@ theorem trace_comp_pull_blowup_of_cycleClass [CharZero F] (hA1 : 𝔇.CoproductA
     (lam : tateTwist F 𝔇.tate (𝔇.grade X (2 * (d : ℤ))) d →ₗ[F] F)
     (lam' : tateTwist F 𝔇.tate (𝔇.grade (blowupObj i) (2 * (d : ℤ))) d →ₗ[F] F)
     (hlam' : 𝔇.traceContract hA5 (blowupObj i) d lam'
-      (γ (prod (blowupObj i) (blowupObj i)) d (diagonalClass (blowupObj i) d)) = 1)
-    (huniq : ∀ μ, 𝔇.traceContract hA5 X d μ (γ (prod X X) d (diagonalClass X d)) = 1 → μ = lam) :
+      (γ (WeilCohomology.SmoothProjectiveScheme.prod (blowupObj i) (blowupObj i)) d (diagonalClass (blowupObj i) d)) = 1)
+    (huniq : ∀ μ, 𝔇.traceContract hA5 X d μ (γ (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d)) = 1 → μ = lam) :
     lam' ∘ₗ 𝔇.pullGradeTw (blowupHom i) (2 * (d : ℤ)) d = lam := by
   obtain ⟨ι, hι, x, hx, hinj⟩ := exists_separablePoints_blowup i
   have hfin : ∀ j, let := residueAlgebra (blowupObj i) (x j)
@@ -126,9 +126,9 @@ theorem trace_comp_pull_blowup_of_cycleClass [CharZero F] (hA1 : 𝔇.CoproductA
     rw [map_one, map_zero] at this
     exact one_ne_zero this
   have hpts : ∀ j, 𝔇.pullTw (prodMap (pointHom (x j) ≫ blowupHom i) (blowupHom i)) d
-      (γ (prod X X) d (diagonalClass X d)) =
+      (γ (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d)) =
         𝔇.pullTw (prodMap (pointHom (x j)) (𝟙 (blowupObj i))) d
-          (γ (prod (blowupObj i) (blowupObj i)) d (diagonalClass (blowupObj i) d)) := by
+          (γ (WeilCohomology.SmoothProjectiveScheme.prod (blowupObj i) (blowupObj i)) d (diagonalClass (blowupObj i) d)) := by
     intro j
     let := residueAlgebra (blowupObj i) (x j)
     have : IsIso (pullback.fst ((pointHom (x j)).hom.left ≫ (blowupHom i).hom.left)
@@ -161,7 +161,7 @@ end Diagonal
 section CycleClass
 
 variable [CharZero F] {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-    VectorBundleKZero ((SmoothProjectiveScheme.toScheme k).obj X) → ∀ n : ℕ,
+    AlgebraicGeometry.VectorBundleKZero ((SmoothProjectiveScheme.toScheme k).obj X) → ∀ n : ℕ,
       tateTwist F 𝔇.tate (𝔇.H X) n}
 
 /-- **The trace identity of Stacks 0FIS for the cycle class map `γ` of Tag 0FIF**: for the
@@ -177,10 +177,10 @@ theorem trace_comp_pull_blowup (h : 𝔇.IsCohomologicalChernCharacter ch) (hA1 
     (lam : tateTwist F 𝔇.tate (𝔇.grade X (2 * (d : ℤ))) d →ₗ[F] F)
     (lam' : tateTwist F 𝔇.tate (𝔇.grade (blowupObj i) (2 * (d : ℤ))) d →ₗ[F] F)
     (hlam' : 𝔇.traceContract hA5 (blowupObj i) d lam'
-      (h.codimensionCycleClass (prod (blowupObj i) (blowupObj i)) d
+      (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod (blowupObj i) (blowupObj i)) d
         (diagonalClass (blowupObj i) d)) = 1)
     (huniq : ∀ μ, 𝔇.traceContract hA5 X d μ
-      (h.codimensionCycleClass (prod X X) d (diagonalClass X d)) = 1 → μ = lam) :
+      (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d)) = 1 → μ = lam) :
     lam' ∘ₗ 𝔇.pullGradeTw (blowupHom i) (2 * (d : ℤ)) d = lam :=
   𝔇.trace_comp_pull_blowup_of_cycleClass hA1 hA3 hA4 hA5 hA7 hA8 h.codimensionCycleClass
     (fun f i b => h.codimensionCycleClass_codimensionGysin f i b)
@@ -209,9 +209,9 @@ theorem trace_comp_pullGradeTw_blowupHom (h : 𝔇.IsCohomologicalChernCharacter
     (lam : tateTwist F 𝔇.tate (𝔇.grade X (2 * (d : ℤ))) d →ₗ[F] F)
     (lam' : tateTwist F 𝔇.tate (𝔇.grade (blowupObj i) (2 * (d : ℤ))) d →ₗ[F] F)
     (hlam : 𝔇.traceContract hA5 X d lam
-      (h.codimensionCycleClass (prod X X) d (diagonalClass X d)) = 1)
+      (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d)) = 1)
     (hlam' : 𝔇.traceContract hA5 (blowupObj i) d lam'
-      (h.codimensionCycleClass (prod (blowupObj i) (blowupObj i)) d
+      (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod (blowupObj i) (blowupObj i)) d
         (diagonalClass (blowupObj i) d)) = 1) :
     lam' ∘ₗ 𝔇.pullGradeTw (blowupHom i) (2 * (d : ℤ)) d = lam :=
   𝔇.trace_comp_pull_blowup h hA1 hA3 hA4 hA5 hA7 hA8 i hZ hX lam lam' hlam'

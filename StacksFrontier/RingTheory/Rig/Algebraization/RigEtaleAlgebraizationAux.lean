@@ -27,6 +27,7 @@ of Stacks 0AKA.
 * [Stacks Project, Tag 0ALQ](https://stacks.math.columbia.edu/tag/0ALQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Rig
@@ -159,3 +160,4 @@ end Flat
 end Rig
 
 end
+end Stacks

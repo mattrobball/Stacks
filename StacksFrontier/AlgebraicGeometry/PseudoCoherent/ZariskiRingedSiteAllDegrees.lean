@@ -50,13 +50,15 @@ over by `inferInstanceAs`.
 * [Stacks Project, Tag 08CC](https://stacks.math.columbia.edu/tag/08CC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u d
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 -- The derived category of `𝒪_S`-modules read at the underlying ringed space is the same
 -- instance found at the other spelling of the sheaf of rings, which instance search does not
@@ -75,17 +77,18 @@ Both predicates collapse to the conjunction over all degrees of their fixed-degr
 `AlgebraicGeometry.RingedSite.isPseudoCoherent_iff_forall_isPseudoCoherentFrom` and
 `AlgebraicGeometry.RingedSpace.isPseudoCoherent_iff_forall`, under which quantifier the
 fixed-degree comparison applies degree by degree. -/
-public theorem isPseudoCoherent_zariskiRingedSite_iff (S : Scheme.{u})
+public theorem isPseudoCoherent_zariskiRingedSite_iff (S : AlgebraicGeometry.Scheme.{u})
     [HasDerivedCategory.{d}
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))]
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite S).O))]
     (E : DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))) :
-    S.zariskiRingedSite.IsPseudoCoherent E ↔
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite S).O))) :
+    (zariskiRingedSite S).IsPseudoCoherent E ↔
       AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := S.toRingedSpace) E :=
-  (RingedSite.isPseudoCoherent_iff_forall_isPseudoCoherentFrom S.zariskiRingedSite E).trans
+  (RingedSite.isPseudoCoherent_iff_forall_isPseudoCoherentFrom (zariskiRingedSite S) E).trans
     ((forall_congr' fun m => isPseudoCoherentFrom_zariskiRingedSite_iff S E m).trans
       (RingedSpace.isPseudoCoherent_iff_forall E).symm)
 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

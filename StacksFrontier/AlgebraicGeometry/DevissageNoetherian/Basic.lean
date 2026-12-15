@@ -80,7 +80,7 @@ refines into its `r` factors.
 
 noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits SheafOfModules TopologicalSpace
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits SheafOfModules _root_.Stacks.AlgebraicGeometry.SheafOfModules TopologicalSpace
 open Stacks.AlgebraicGeometry.CoherentDevissage
 open Stacks.AlgebraicGeometry.DevissageBounded
 
@@ -104,9 +104,9 @@ The source pairs the two closed sets with the sub and the quotient the other way
 sub-object is supported in the *second* of the two closed sets it names. Since both are
 universally quantified here the two readings differ only by the names of the bound variables. -/
 def HasSupportSplitting (X : Scheme.{u}) : Prop :=
-  ∀ F : X.Modules, F.IsCoherent → ∀ Z₁ Z₂ : Set X, IsClosed Z₁ → IsClosed Z₂ →
+  ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → ∀ Z₁ Z₂ : Set X, IsClosed Z₁ → IsClosed Z₂ →
     SheafOfModules.supp F = Z₁ ∪ Z₂ →
-      ∃ (G : X.Modules) (ι : G ⟶ F), Mono ι ∧ G.IsCoherent ∧ (cokernel ι).IsCoherent ∧
+      ∃ (G : X.Modules) (ι : G ⟶ F), Mono ι ∧ (Root.SheafOfModules.IsCoherent G) ∧ (Root.SheafOfModules.IsCoherent (cokernel ι)) ∧
         SheafOfModules.supp G ⊆ Z₁ ∧ SheafOfModules.supp (cokernel ι) ⊆ Z₂
 
 /-- **The irreducible case of [Stacks, Tag 01YF].** A coherent module with irreducible support
@@ -118,7 +118,7 @@ This is steps 3 and 4 of the source's proof: [Stacks, Tag 01Y9] and [Stacks, Tag
 the case where the ideal of the reduced induced structure on the support annihilates the module,
 and [Stacks, Tag 01YE] handles that case. -/
 def HasIrreducibleDevissage (X : Scheme.{u}) : Prop :=
-  ∀ F : X.Modules, F.IsCoherent → IsIrreducible (SheafOfModules.supp F) →
+  ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → IsIrreducible (SheafOfModules.supp F) →
     HasDevissageWith
       (fun M => IsIdealPushforward M ∨ SheafOfModules.supp M ⊂ SheafOfModules.supp F) F
 
@@ -138,16 +138,16 @@ either it is empty, or it is irreducible and `HasIrreducibleDevissage` applies, 
 by two closed sets neither of which contains it and `HasSupportSplitting` applies; in the last
 two cases the pieces produced have strictly smaller support, so the induction hypothesis
 applies to them and `IsIdealDevissable.ext` assembles the result. -/
-theorem isIdealDevissable_of_isCoherent [IsNoetherian X]
+theorem isIdealDevissable_of_isCoherent [AlgebraicGeometry.IsNoetherian X]
     (hsplit : HasSupportSplitting X) (hirr : HasIrreducibleDevissage X)
-    (F : X.Modules) (hF : F.IsCoherent) : IsIdealDevissable F := by
+    (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) : IsIdealDevissable F := by
   have hclosed := forall_isClosed_supp X
   have hvanish := forall_isZero_of_supp_eq_empty X
   have hext : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent →
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) →
       IsIdealDevissable S.X₁ → IsIdealDevissable S.X₃ → IsIdealDevissable S.X₂ :=
     fun S hS h₁ h₂ h₃ hd₁ hd₃ => .ext S hS h₁ h₂ h₃ hd₁ hd₃
-  suffices H : ∀ Z : Closeds X, ∀ G : X.Modules, G.IsCoherent →
+  suffices H : ∀ Z : Closeds X, ∀ G : X.Modules, (Root.SheafOfModules.IsCoherent G) →
       SheafOfModules.supp G ⊆ (Z : Set X) → IsIdealDevissable G from
     H ⟨_, hclosed F hF⟩ F hF subset_rfl
   intro Z
@@ -161,7 +161,7 @@ theorem isIdealDevissable_of_isCoherent [IsNoetherian X]
     have hZ : (Z : Set X) = SheafOfModules.supp G :=
       congrArg _ (eq_of_le_of_not_lt (SetLike.coe_subset_coe.mp hsub) hlt).symm
     -- The induction hypothesis, available at every closed set strictly inside the support.
-    have IH' : ∀ M : X.Modules, M.IsCoherent →
+    have IH' : ∀ M : X.Modules, (Root.SheafOfModules.IsCoherent M) →
         SheafOfModules.supp M ⊂ SheafOfModules.supp G → IsIdealDevissable M := by
       intro M hM hlt'
       exact IH ⟨SheafOfModules.supp M, hclosed M hM⟩
@@ -207,17 +207,17 @@ sheaf on every integral closed subscheme, holds on every coherent module.
 This is the statement of 01YG, with the hypotheses of
 `isIdealDevissable_of_isCoherent` added; the dévissage half is
 `Stacks.AlgebraicGeometry.DevissageBounded.property_of_forall_isIdealDevissable`. -/
-theorem property_of_devissageSteps [IsNoetherian X]
+theorem property_of_devissageSteps [AlgebraicGeometry.IsNoetherian X]
     (hsplit : HasSupportSplitting X) (hirr : HasIrreducibleDevissage X)
     (P : X.Modules → Prop)
     (hzero : P (⊤_ X.Modules))
     (hext : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent → P S.X₁ → P S.X₃ → P S.X₂)
-    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) → P S.X₁ → P S.X₃ → P S.X₂)
+    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
       (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
       I.toSheafOfModules.IsQuasicoherent →
       P ((Scheme.Modules.pushforward i).obj I.toSheafOfModules)) :
-    ∀ F : X.Modules, F.IsCoherent → P F :=
+    ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → P F :=
   property_of_forall_isIdealDevissable P
     (isIdealDevissable_of_isCoherent hsplit hirr) hzero hext hideal
 

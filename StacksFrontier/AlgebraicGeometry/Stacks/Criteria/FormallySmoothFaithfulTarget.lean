@@ -25,16 +25,18 @@ morphism `x ⟶ x'` over `i` and a morphism `g(x') ⟶ y'` over the identity of 
 * [Stacks Project, Tag 06D0](https://stacks.math.columbia.edu/tag/06D0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒜 ℬ : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} {g : 𝒜 ⟶ ℬ}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {𝒜 ℬ : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} {g : 𝒜 ⟶ ℬ}
 
 /-- **Formal smoothness on objects over a target with faithful structure functor.** If the
 structure functor of `ℬ` is faithful, then `g : 𝒜 ⟶ ℬ` is formally smooth on objects (Stacks
@@ -44,19 +46,19 @@ an object `x'` of `𝒜` over `U'`, a morphism `x ⟶ x'` over `i` and a morphis
 the identity of `U'`. -/
 theorem isFormallySmoothOnObjects_of_faithful_of_exists_lift [ℬ.val.p.Faithful]
     (h : ∀ {U U' : BigFppfOver B S hS} (i : U ⟶ U'),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U') →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U') →
       Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map i) →
       ∀ {x : 𝒜.val.obj} (_ : 𝒜.val.p.obj x = U) {y' : ℬ.val.obj} (_ : ℬ.val.p.obj y' = U')
-        (ψ : (CatFiberedInGroupoids.homFunctor g).obj x ⟶ y') [ℬ.val.p.IsHomLift i ψ],
+        (ψ : (CategoryTheory.CatFiberedInGroupoids.homFunctor g).obj x ⟶ y') [ℬ.val.p.IsHomLift i ψ],
         ∃ (x' : 𝒜.val.obj) (_ : 𝒜.val.p.obj x' = U') (β : x ⟶ x') (_ : 𝒜.val.p.IsHomLift i β)
-          (γ' : (CatFiberedInGroupoids.homFunctor g).obj x' ⟶ y'),
+          (γ' : (CategoryTheory.CatFiberedInGroupoids.homFunctor g).obj x' ⟶ y'),
           ℬ.val.p.IsHomLift (𝟙 U') γ') :
     IsFormallySmoothOnObjects B S hS 𝒜 ℬ g := by
   have : 𝒜.val.p.IsFibered := 𝒜.isFiberedInGroupoids.isFibered
   have : ℬ.val.p.IsFibered := ℬ.isFiberedInGroupoids.isFibered
   intro U U' i hU hU' hi x y' γ
-  let F := CatFiberedInGroupoids.homFunctor g
+  let F := CategoryTheory.CatFiberedInGroupoids.homFunctor g
   let ψ : F.obj x.val ⟶ y'.val :=
     Functor.Fiber.fiberInclusion.map γ.hom ≫ Functor.IsPreFibered.pullbackMap y'.property i
   have hγ : ℬ.val.p.IsHomLift (𝟙 U) (Functor.Fiber.fiberInclusion.map γ.hom) := γ.hom.property
@@ -70,7 +72,7 @@ theorem isFormallySmoothOnObjects_of_faithful_of_exists_lift [ℬ.val.p.Faithful
   have hγ'iso : IsIso (Functor.Fiber.homMk ℬ.val.p U' γ') :=
     (ℬ.isFiberedInGroupoids.fiber_isGroupoid U').all_isIso _
   refine ⟨x'F,
-    Functor.fiberIsoOfCartesian (p := 𝒜.val.p) (z := Functor.pullbackFiber 𝒜.val.p x'F i)
+    CategoryTheory.Functor.fiberIsoOfCartesian (p := 𝒜.val.p) (z := CategoryTheory.Functor.pullbackFiber 𝒜.val.p x'F i)
       (z' := x) i (Functor.IsPreFibered.pullbackMap x'F.property i) β
       (Functor.IsPreFibered.pullbackMap.IsCartesian x'F.property i) hβc,
     @asIso _ _ _ _ (Functor.Fiber.homMk ℬ.val.p U' γ') hγ'iso, ?_⟩
@@ -82,3 +84,4 @@ theorem isFormallySmoothOnObjects_of_faithful_of_exists_lift [ℬ.val.p.Faithful
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

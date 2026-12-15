@@ -61,36 +61,36 @@ namespace CategoryTheory.Adjunction
 
 variable {C D : Type*} [Category C] [Category D] [MonoidalCategory C] [MonoidalCategory D]
   {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G) [F.OplaxMonoidal]
-  [∀ (K : C) (M : D), IsIso (adj.projectionMap K M)] {a : C ⥤ D} (adj₂ : G ⊣ a)
+  [∀ (K : C) (M : D), IsIso ((Stacks.CategoryTheory.Adjunction.projectionMap adj K M))] {a : C ⥤ D} (adj₂ : G ⊣ a)
 
 /-- **The defining equation of the comparison map, transposed**: `G` of the comparison map
 followed by the counit of `G ⊣ a` is the inverse projection map followed by `K` tensored with
 that counit. -/
 @[reassoc]
-lemma map_comparisonMap_comp_counit (K L : C) :
-    G.map (adj.comparisonMap adj₂ K L) ≫ adj₂.counit.app (K ⊗ L) =
-      inv (adj.projectionMap K (a.obj L)) ≫ K ◁ adj₂.counit.app L := by
+lemma _root_.Stacks.CategoryTheory.Adjunction.map_comparisonMap_comp_counit (K L : C) :
+    G.map ((Stacks.CategoryTheory.Adjunction.comparisonMap adj adj₂ K L)) ≫ adj₂.counit.app (K ⊗ L) =
+      inv ((Stacks.CategoryTheory.Adjunction.projectionMap adj K (a.obj L))) ≫ K ◁ adj₂.counit.app L := by
   have h := (adj₂.homEquiv _ _).symm_apply_apply
-    (inv (adj.projectionMap K (a.obj L)) ≫ K ◁ adj₂.counit.app L)
+    (inv ((Stacks.CategoryTheory.Adjunction.projectionMap adj K (a.obj L))) ≫ K ◁ adj₂.counit.app L)
   rwa [Adjunction.homEquiv_counit] at h
 
 /-- **The comparison map is natural in the second variable.** -/
 @[reassoc]
-lemma comparisonMap_naturality_right (K : C) {L L' : C} (g : L ⟶ L') :
-    F.obj K ◁ a.map g ≫ adj.comparisonMap adj₂ K L' =
-      adj.comparisonMap adj₂ K L ≫ a.map (K ◁ g) := by
-  have h := (adj.comparisonTwoSquare adj₂ K).naturality g
-  simp only [Functor.comp_map, comparisonTwoSquare_natTrans_app] at h
+lemma _root_.Stacks.CategoryTheory.Adjunction.comparisonMap_naturality_right (K : C) {L L' : C} (g : L ⟶ L') :
+    F.obj K ◁ a.map g ≫ (Stacks.CategoryTheory.Adjunction.comparisonMap adj adj₂ K L') =
+      (Stacks.CategoryTheory.Adjunction.comparisonMap adj adj₂ K L) ≫ a.map (K ◁ g) := by
+  have h := ((Stacks.CategoryTheory.Adjunction.comparisonTwoSquare adj adj₂ K)).naturality g
+  simp only [Functor.comp_map, Stacks.CategoryTheory.Adjunction.comparisonTwoSquare_natTrans_app] at h
   exact h
 
 /-- **Invertibility of the comparison map only depends on the second variable up to
 isomorphism**, after any functor. -/
-lemma isIso_map_comparisonMap_iff_of_iso_right {E : Type*} [Category E] (H : D ⥤ E) (K : C)
+lemma _root_.Stacks.CategoryTheory.Adjunction.isIso_map_comparisonMap_iff_of_iso_right {E : Type*} [Category E] (H : D ⥤ E) (K : C)
     {L L' : C} (e : L ≅ L') :
-    IsIso (H.map (adj.comparisonMap adj₂ K L)) ↔ IsIso (H.map (adj.comparisonMap adj₂ K L')) := by
-  have h := congrArg H.map (adj.comparisonMap_naturality_right adj₂ K e.hom)
+    IsIso (H.map ((Stacks.CategoryTheory.Adjunction.comparisonMap adj adj₂ K L))) ↔ IsIso (H.map ((Stacks.CategoryTheory.Adjunction.comparisonMap adj adj₂ K L'))) := by
+  have h := congrArg H.map ((Stacks.CategoryTheory.Adjunction.comparisonMap_naturality_right adj adj₂ K e.hom))
   simp only [Functor.map_comp] at h
-  rw [← isIso_comp_right_iff (H.map (adj.comparisonMap adj₂ K L)) (H.map (a.map (K ◁ e.hom))),
+  rw [← isIso_comp_right_iff (H.map ((Stacks.CategoryTheory.Adjunction.comparisonMap adj adj₂ K L))) (H.map (a.map (K ◁ e.hom))),
     ← h, isIso_comp_left_iff]
 
 end CategoryTheory.Adjunction
@@ -103,7 +103,7 @@ variable {C D : Type*} [Category C] [Category D] [MonoidalCategory C] [MonoidalC
 /-- **A monoidal transformation between strong monoidal functors is compatible with the oplax
 structures.** -/
 @[reassoc]
-lemma δ_comp_tensorHom (τ : F ⟶ G) [τ.IsMonoidal] (X Y : C) :
+lemma _root_.Stacks.CategoryTheory.NatTrans.IsMonoidal.δ_comp_tensorHom (τ : F ⟶ G) [τ.IsMonoidal] (X Y : C) :
     δ F X Y ≫ (τ.app X ⊗ₘ τ.app Y) = τ.app (X ⊗ Y) ≫ δ G X Y := by
   rw [← cancel_mono (Functor.LaxMonoidal.μ G X Y), Category.assoc, Category.assoc,
     Functor.Monoidal.δ_μ, Category.comp_id, ← IsMonoidal.tensor, Functor.Monoidal.δ_μ_assoc]
@@ -159,8 +159,8 @@ change map `β` at `E`, then the projection map of `Lf' ⊣ Rf'`, is `Lg` of the
 composites around the square in the first factor. -/
 theorem projectionMap_baseChange (K : S) (E : T) :
     δ Lg K (Rf.obj E) ≫ Lg.obj K ◁ Stacks.CategoryTheory.BaseChange.map adjf adjf' eg ef E ≫
-        adjf'.projectionMap (Lg.obj K) (Lg'.obj E) =
-      Lg.map (adjf.projectionMap K E) ≫
+        (Adjunction.projectionMap adjf' (Lg.obj K) (Lg'.obj E)) =
+      Lg.map ((Adjunction.projectionMap adjf K E)) ≫
         Stacks.CategoryTheory.BaseChange.map adjf adjf' eg ef (Lf.obj K ⊗ E) ≫
           Rf'.map (δ Lg' (Lf.obj K) E ≫ (squareCompositeIso eg ef).inv.app K ▷ Lg'.obj E) := by
   set sq := squareCompositeIso eg ef
@@ -184,10 +184,10 @@ theorem projectionMap_baseChange (K : S) (E : T) :
   have r₂ : Lf'.map (β (Lf.obj K ⊗ E)) ≫ adjf'.counit.app (Lg'.obj (Lf.obj K ⊗ E)) =
       sq.hom.app (Rf.obj (Lf.obj K ⊗ E)) ≫ Lg'.map (adjf.counit.app (Lf.obj K ⊗ E)) :=
     map_baseChangeMap_comp_counit adjf adjf' eg ef _
-  have r₃ : Lf'.map (Lg.map (adjf.projectionMap K E)) ≫ sq.hom.app (Rf.obj (Lf.obj K ⊗ E)) =
-      sq.hom.app (K ⊗ Rf.obj E) ≫ Lg'.map (Lf.map (adjf.projectionMap K E)) :=
-    sq.hom.naturality (adjf.projectionMap K E)
-  have r₃' : Lg'.map (Lf.map (adjf.projectionMap K E)) ≫
+  have r₃ : Lf'.map (Lg.map ((Adjunction.projectionMap adjf K E))) ≫ sq.hom.app (Rf.obj (Lf.obj K ⊗ E)) =
+      sq.hom.app (K ⊗ Rf.obj E) ≫ Lg'.map (Lf.map ((Adjunction.projectionMap adjf K E))) :=
+    sq.hom.naturality ((Adjunction.projectionMap adjf K E))
+  have r₃' : Lg'.map (Lf.map ((Adjunction.projectionMap adjf K E))) ≫
       Lg'.map (adjf.counit.app (Lf.obj K ⊗ E)) =
       Lg'.map (δ Lf K (Rf.obj E)) ≫ Lg'.map (Lf.obj K ◁ adjf.counit.app E) := by
     rw [← Lg'.map_comp, ← Lg'.map_comp, Adjunction.map_projectionMap_comp_counit]
@@ -209,8 +209,8 @@ theorem projectionMap_baseChange (K : S) (E : T) :
     reassoc_of% r₃, reassoc_of% r₃', reassoc_of% r₄, ← r₅, reassoc_of% r₆]
 
 variable {a : S ⥤ T} {a' : S' ⥤ T'} (adja : Rf ⊣ a) (adja' : Rf' ⊣ a')
-  [∀ (K : S) (M : T), IsIso (adjf.projectionMap K M)]
-  [∀ (K : S') (M : T'), IsIso (adjf'.projectionMap K M)]
+  [∀ (K : S) (M : T), IsIso ((Adjunction.projectionMap adjf K M))]
+  [∀ (K : S') (M : T'), IsIso ((Adjunction.projectionMap adjf' K M))]
   [IsIso (twoSquare adjf adjf' eg ef)]
 
 /-- `ξ` is invertible when `β` is. -/
@@ -225,13 +225,13 @@ agree via the base change maps.** For `K, L` downstairs, `Lg'` of the comparison
 composites around the square at `K` tensored with `α` at `L`, and the comparison map of
 `(Lf' ⊣ Rf', Rf' ⊣ a')` at `(Lg K, Lg L)`. -/
 theorem comparisonMap_baseChange (K L : S) :
-    Lg'.map (adjf.comparisonMap adja K L) ≫
+    Lg'.map ((Adjunction.comparisonMap adjf adja K L)) ≫
         (rightAdjointBaseChange adjf adjf' adjg adjg' eg ef adja adja').app (K ⊗ L) ≫
           a'.map (δ Lg K L) =
       δ Lg' (Lf.obj K) (a.obj L) ≫
         ((squareCompositeIso eg ef).inv.app K ⊗ₘ
           (rightAdjointBaseChange adjf adjf' adjg adjg' eg ef adja adja').app L) ≫
-        adjf'.comparisonMap adja' (Lg.obj K) (Lg.obj L) := by
+        (Adjunction.comparisonMap adjf' adja' (Lg.obj K) (Lg.obj L)) := by
   set sq := squareCompositeIso eg ef
   set α := rightAdjointBaseChange adjf adjf' adjg adjg' eg ef adja adja'
   set βt := twoSquare adjf adjf' eg ef
@@ -244,22 +244,22 @@ theorem comparisonMap_baseChange (K L : S) :
   have l₂ : Rf'.map (α.app (K ⊗ L)) ≫ adja'.counit.app (Lg.obj (K ⊗ L)) =
       (inv βt).app (a.obj (K ⊗ L)) ≫ Lg.map (adja.counit.app (K ⊗ L)) :=
     map_rightAdjointBaseChange_comp_counit adjf adjf' adjg adjg' eg ef adja adja' (K ⊗ L)
-  have l₃ : Rf'.map (Lg'.map (adjf.comparisonMap adja K L)) ≫
+  have l₃ : Rf'.map (Lg'.map ((Adjunction.comparisonMap adjf adja K L))) ≫
       (inv βt).app (a.obj (K ⊗ L)) =
       (inv βt).app (Lf.obj K ⊗ a.obj L) ≫
-        Lg.map (Rf.map (adjf.comparisonMap adja K L)) :=
+        Lg.map (Rf.map ((Adjunction.comparisonMap adjf adja K L))) :=
     (inv βt).naturality _
-  have l₄ : Lg.map (Rf.map (adjf.comparisonMap adja K L)) ≫ Lg.map (adja.counit.app (K ⊗ L)) =
-      Lg.map (inv (adjf.projectionMap K (a.obj L))) ≫ Lg.map (K ◁ adja.counit.app L) := by
+  have l₄ : Lg.map (Rf.map ((Adjunction.comparisonMap adjf adja K L))) ≫ Lg.map (adja.counit.app (K ⊗ L)) =
+      Lg.map (inv ((Adjunction.projectionMap adjf K (a.obj L)))) ≫ Lg.map (K ◁ adja.counit.app L) := by
     rw [← Lg.map_comp, ← Lg.map_comp, Adjunction.map_comparisonMap_comp_counit]
-  have r₁ : Rf'.map (adjf'.comparisonMap adja' (Lg.obj K) (Lg.obj L)) ≫
+  have r₁ : Rf'.map ((Adjunction.comparisonMap adjf' adja' (Lg.obj K) (Lg.obj L))) ≫
       adja'.counit.app (Lg.obj K ⊗ Lg.obj L) =
-      inv (adjf'.projectionMap (Lg.obj K) (a'.obj (Lg.obj L))) ≫
+      inv ((Adjunction.projectionMap adjf' (Lg.obj K) (a'.obj (Lg.obj L)))) ≫
         Lg.obj K ◁ adja'.counit.app (Lg.obj L) :=
     Adjunction.map_comparisonMap_comp_counit adjf' adja' _ _
-  have r₂ : adjf'.projectionMap (Lg.obj K) (Lg'.obj (a.obj L)) ≫
+  have r₂ : (Adjunction.projectionMap adjf' (Lg.obj K) (Lg'.obj (a.obj L))) ≫
       Rf'.map (Lf'.obj (Lg.obj K) ◁ α.app L) ≫
-        inv (adjf'.projectionMap (Lg.obj K) (a'.obj (Lg.obj L))) =
+        inv ((Adjunction.projectionMap adjf' (Lg.obj K) (a'.obj (Lg.obj L)))) =
       Lg.obj K ◁ Rf'.map (α.app L) := by
     rw [← Adjunction.whiskerLeft_projectionMap_assoc]
     simp only [Functor.comp_obj, IsIso.hom_inv_id, Category.comp_id]
@@ -277,9 +277,9 @@ theorem comparisonMap_baseChange (K L : S) :
     MonoidalCategory.tensorHom_def _ _
   have key : Rf'.map (δ Lg' (Lf.obj K) (a.obj L)) ≫ Rf'.map (sq.inv.app K ▷ Lg'.obj (a.obj L)) =
       (inv βt).app (Lf.obj K ⊗ a.obj L) ≫
-        Lg.map (inv (adjf.projectionMap K (a.obj L))) ≫
+        Lg.map (inv ((Adjunction.projectionMap adjf K (a.obj L)))) ≫
           δ Lg K (Rf.obj (a.obj L)) ≫ Lg.obj K ◁ βt.app (a.obj L) ≫
-            adjf'.projectionMap (Lg.obj K) (Lg'.obj (a.obj L)) := by
+            (Adjunction.projectionMap adjf' (Lg.obj K) (Lg'.obj (a.obj L))) := by
     rw [hpb, ← Lg.map_comp_assoc, IsIso.inv_hom_id, Lg.map_id, Category.id_comp,
       ← NatTrans.comp_app_assoc, IsIso.inv_hom_id, NatTrans.id_app, Category.id_comp,
       Functor.map_comp]
@@ -297,13 +297,13 @@ around the square at `K` tensored with `α` at `U` and `a'` of the oplax unit of
 comparison map `Lf' (Lg K) ⊗ a' U' ⟶ a' (Lg K)`. -/
 theorem comparisonMap_unit_baseChange {U : S} {U' : S'} (hU : 𝟙_ S = U) (hU' : 𝟙_ S' = U')
     (K : S) :
-    Lg'.map (adjf.comparisonMap adja K U ≫ a.map (K ◁ eqToHom hU.symm ≫ (ρ_ K).hom)) ≫
+    Lg'.map ((Adjunction.comparisonMap adjf adja K U) ≫ a.map (K ◁ eqToHom hU.symm ≫ (ρ_ K).hom)) ≫
         (rightAdjointBaseChange adjf adjf' adjg adjg' eg ef adja adja').app K =
       δ Lg' (Lf.obj K) (a.obj U) ≫
         ((squareCompositeIso eg ef).inv.app K ⊗ₘ
           ((rightAdjointBaseChange adjf adjf' adjg adjg' eg ef adja adja').app U ≫
             a'.map (Lg.map (eqToHom hU.symm) ≫ η Lg ≫ eqToHom hU'))) ≫
-        adjf'.comparisonMap adja' (Lg.obj K) U' ≫
+        (Adjunction.comparisonMap adjf' adja' (Lg.obj K) U') ≫
           a'.map (Lg.obj K ◁ eqToHom hU'.symm ≫ (ρ_ (Lg.obj K)).hom) := by
   subst hU hU'
   simp only [eqToHom_refl, Category.id_comp, Category.comp_id, MonoidalCategory.whiskerLeft_id]
@@ -335,12 +335,12 @@ theorem isIso_map_comparisonMap_iff [∀ K N : S, IsIso (δ Lg K N)]
     [IsIso ((rightAdjointBaseChange adjf adjf' adjg adjg' eg ef adja adja').app L)]
     [IsIso ((rightAdjointBaseChange adjf adjf' adjg adjg' eg ef adja adja').app
       (K ⊗ L))] :
-    IsIso (H.map (Lg'.map (adjf.comparisonMap adja K L))) ↔
-      IsIso (H.map (adjf'.comparisonMap adja' (Lg.obj K) (Lg.obj L))) := by
+    IsIso (H.map (Lg'.map ((Adjunction.comparisonMap adjf adja K L)))) ↔
+      IsIso (H.map ((Adjunction.comparisonMap adjf' adja' (Lg.obj K) (Lg.obj L)))) := by
   set α := rightAdjointBaseChange adjf adjf' adjg adjg' eg ef adja adja'
   have h := congrArg H.map (comparisonMap_baseChange adjf adjf' adjg adjg' eg ef hsq adja adja' K L)
   simp only [Functor.map_comp] at h
-  rw [← isIso_comp_right_iff (H.map (Lg'.map (adjf.comparisonMap adja K L)))
+  rw [← isIso_comp_right_iff (H.map (Lg'.map ((Adjunction.comparisonMap adjf adja K L))))
       (H.map (α.app (K ⊗ L)) ≫ H.map (a'.map (δ Lg K L))), h,
     isIso_comp_left_iff, isIso_comp_left_iff]
 

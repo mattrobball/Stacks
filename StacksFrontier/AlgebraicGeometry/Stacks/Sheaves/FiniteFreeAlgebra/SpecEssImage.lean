@@ -66,17 +66,19 @@ statement asks for.
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CommRingCat
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CommRingCat
 
 universe u
 
 namespace AlgebraicGeometry.FiniteFreeAlgebra
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] FiniteFreeAlgebra.groupoid
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S} {d : ℕ} [NeZero d]
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S} {d : ℕ} [NeZero d]
 
 /-- The category `ℋ_d` of degree-`d` finite locally free covers is fibred over the big fppf site
 over `S`, being fibred in groupoids over it. -/
@@ -131,7 +133,7 @@ theorem mem_topology_sieve₀_openSubObj (T : BigFppfOver 𝒞 S hS)
   exact BigFppfOver.sieve₀_mem_baseTopology_of_isOpenImmersion 𝒞 .fppf
     (C.map (Over.forget (𝒞.obj hS)))
     (fun y => ⟨⟨y⟩, ⟨⟨y, hmem y⟩, rfl⟩⟩)
-    (fun i => inferInstanceAs (IsOpenImmersion (V i.down).ι))
+    (fun i => inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (V i.down).ι))
 
 /-! ### Clause (2) of Stacks 02ZN -/
 
@@ -157,9 +159,9 @@ theorem essImage_pullbackFiber_of_factors_openSubObj
       (B := 𝒞) (S := S) (hS := hS) (d := d)).obj P}
     {h : W ⟶ BigFppfOver.openSubObj 𝒞 S hS P.U V'}
     (hfac : h ≫ BigFppfOver.openSubHom 𝒞 S hS P.U V' = f) :
-    (Functor.fiberFunctorOfCompEq
+    (CategoryTheory.Functor.fiberFunctorOfCompEq
         (isFibredOneMorphism_specFiniteCover 𝒞 S hS d).comp_eq W).essImage
-      (Functor.pullbackFiber (AlgebraicGeometry.Stack.finiteCoverProjection
+      (CategoryTheory.Functor.pullbackFiber (AlgebraicGeometry.Stack.finiteCoverProjection
         (B := 𝒞) (S := S) (hS := hS) (d := d)) ⟨P, rfl⟩ f) := by
   set n := m.map ((BigFppfOver.toScheme 𝒞 S hS).map h).appTop.hom with hn
   refine ⟨⟨⟨W, n⟩, rfl⟩, ⟨?_⟩⟩
@@ -174,7 +176,7 @@ theorem essImage_pullbackFiber_of_factors_openSubObj
       (B := 𝒞) (S := S) (hS := hS) (d := d)).IsHomLift f Ψ := hΦ ▸ IsHomLift.map _ _
   have hcart := (AlgebraicGeometry.Stack.isFiberedInGroupoids_finiteCoverProjection
     (B := 𝒞) (S := S) (hS := hS) (d := d)).isStronglyCartesian_homLift f Ψ
-  exact (Functor.fiberIsoOfCartesian f
+  exact (CategoryTheory.Functor.fiberIsoOfCartesian f
     (Functor.IsPreFibered.pullbackMap (a := P) rfl f) Ψ inferInstance
     (Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian _ f Ψ)).symm
 
@@ -194,10 +196,10 @@ theorem exists_opens_essImage_specFiniteCover (U : BigFppfOver 𝒞 S hS)
     (x : (AlgebraicGeometry.Stack.finiteCoverProjection
       (B := 𝒞) (S := S) (hS := hS) (d := d)).Fiber U) :
     ∃ O : ↥U.left.obj → U.left.obj.Opens, (∀ t, t ∈ O t) ∧
-      ∀ t, (Functor.fiberFunctorOfCompEq
+      ∀ t, (CategoryTheory.Functor.fiberFunctorOfCompEq
           (isFibredOneMorphism_specFiniteCover 𝒞 S hS d).comp_eq
           (BigFppfOver.openSubObj 𝒞 S hS U (O t))).essImage
-        (Functor.pullbackFiber (AlgebraicGeometry.Stack.finiteCoverProjection
+        (CategoryTheory.Functor.pullbackFiber (AlgebraicGeometry.Stack.finiteCoverProjection
           (B := 𝒞) (S := S) (hS := hS) (d := d)) x
           (BigFppfOver.openSubHom 𝒞 S hS U (O t))) := by
   obtain ⟨P, rfl⟩ := x
@@ -218,9 +220,9 @@ theorem essImage_specFiniteCover (U : BigFppfOver 𝒞 S hS)
       (B := 𝒞) (S := S) (hS := hS) (d := d)).Fiber U) :
     ∃ R ∈ BigFppfOver.topology 𝒞 S hS U,
       ∀ ⦃V : BigFppfOver 𝒞 S hS⦄ ⦃f : V ⟶ U⦄, R.arrows f →
-        (Functor.fiberFunctorOfCompEq
+        (CategoryTheory.Functor.fiberFunctorOfCompEq
             (isFibredOneMorphism_specFiniteCover 𝒞 S hS d).comp_eq V).essImage
-          (Functor.pullbackFiber (AlgebraicGeometry.Stack.finiteCoverProjection
+          (CategoryTheory.Functor.pullbackFiber (AlgebraicGeometry.Stack.finiteCoverProjection
             (B := 𝒞) (S := S) (hS := hS) (d := d)) x f) := by
   obtain ⟨P, rfl⟩ := x
   choose V hmem m φ hφ using exists_openSubObj_specCoverHom P
@@ -231,3 +233,4 @@ theorem essImage_specFiniteCover (U : BigFppfOver 𝒞 S hS)
 end AlgebraicGeometry.FiniteFreeAlgebra
 
 end
+end Stacks

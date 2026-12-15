@@ -25,6 +25,7 @@ Reduction modulo `I` is expressed by mapping polynomial coefficients along
 * [The Stacks Project, Tag 09XE](https://stacks.math.columbia.edu/tag/09XE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- A pair `(A, I)` is henselian if `I` lies in the Jacobson radical of `A` and every
@@ -57,3 +58,4 @@ theorem exists_monic_factorization (h : HenselianPair A I) {f : Polynomial A} (h
 end HenselianPair
 
 end
+end Stacks

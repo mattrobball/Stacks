@@ -38,15 +38,17 @@ the universally closed case of Stacks 03IU.
 * [Stacks Project, Tag 05XA](https://stacks.math.columbia.edu/tag/05XA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 -- Pullbacks of presheaves on `BigFppfOver B S hS`: instance search for them times out under
@@ -109,3 +111,4 @@ theorem exists_isOpenSubspace_iff_isClosedImmersion_baseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

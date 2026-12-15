@@ -32,13 +32,15 @@ which `AlgebraicGeometry.Scheme.size_le_of_smooth_surjective_of_locallyOfFiniteT
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} {ι : 𝒳 ⟶ 𝒳'} {hι : IsThickening ι}
   {W : AlgebraicSpaces B S hS}
   {x : (algebraicSpaceStackFunctor B S hS).obj W ⟶ 𝒳}
@@ -53,34 +55,34 @@ theorem size_ambient_le (Y₀ : BigFppfOver B S hS)
     (hb : AlgebraicStacks.IsSmooth B S hS b) (hbs : IsSurjective B S hS b)
     (ξ : EtaleSmoothLift B S hS ι hι W x hx) (hA : ξ.ambient.obj.IsRepresentable)
     [CompactSpace ((BigFppfOver.toScheme B S hS).obj ξ.ambient.obj.reprX)] :
-    ((BigFppfOver.toScheme B S hS).obj ξ.ambient.obj.reprX).size ≤
-      (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ ((BigFppfOver.toScheme B S hS).obj Y₀).size := by
+    (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj ξ.ambient.obj.reprX)) ≤
+      (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Y₀)) := by
   obtain ⟨V, p, q, γ, ⟨hV⟩, hp, hps⟩ := exists_smooth_surjective_twoFibreProduct
-    (U := ⟨yoneda.obj Y₀, isAlgebraicSpace_yoneda B S hS Y₀⟩) ξ.ambientMap b
+    (U := ⟨CategoryTheory.yoneda.obj Y₀, isAlgebraicSpace_yoneda B S hS Y₀⟩) ξ.ambientMap b
     (isRelativelySmooth_of_isSmooth_space_source b hb)
     (hasRelativeProperty_surjective_of_space_source b hbs)
   have hq : Space.IsSmooth B S hS q.hom :=
-    isSmooth_fst_of_isTwoFibreProduct_of_isRelativelySmooth (isTwoFibreProduct_swap hV)
+    isSmooth_fst_of_isTwoFibreProduct_of_isRelativelySmooth (CategoryTheory.Bicategory.isTwoFibreProduct_swap hV)
       (isRelativelySmooth_of_isSmooth_space_source ξ.ambientMap ξ.isSmooth_ambientMap)
   obtain ⟨Z₀, a, has, hae⟩ := V.property.exists_atlas
   let iA := ξ.ambient.obj.reprW
-  let g₀ : Z₀ ⟶ ξ.ambient.obj.reprX := yoneda.preimage (a ≫ p.hom ≫ iA.inv)
-  let h₀ : Z₀ ⟶ Y₀ := yoneda.preimage (a ≫ q.hom)
-  have key : ∀ {T : BigFppfOver B S hS} (c : V.obj ⟶ yoneda.obj T), Space.IsSmooth B S hS c →
-      Smooth ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (a ≫ c))) := by
+  let g₀ : Z₀ ⟶ ξ.ambient.obj.reprX := CategoryTheory.yoneda.preimage (a ≫ p.hom ≫ iA.inv)
+  let h₀ : Z₀ ⟶ Y₀ := CategoryTheory.yoneda.preimage (a ≫ q.hom)
+  have key : ∀ {T : BigFppfOver B S hS} (c : V.obj ⟶ CategoryTheory.yoneda.obj T), Space.IsSmooth B S hS c →
+      AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (CategoryTheory.yoneda.preimage (a ≫ c))) := by
     intro T c hc
-    rw [← Space.isSmooth_yoneda_map_iff B S hS, yoneda.map_preimage]
+    rw [← Space.isSmooth_yoneda_map_iff B S hS, CategoryTheory.yoneda.map_preimage]
     exact Space.isSmooth_comp B S hS (isAlgebraicSpace_yoneda B S hS Z₀) V.property
       (isAlgebraicSpace_yoneda B S hS _) a _
       (Space.isSmooth_of_isEtale B S hS V.property
         (Space.isEtale_of_presheafEtaleProperty B S hS a hae)) hc
-  have : Smooth ((BigFppfOver.toScheme B S hS).map g₀) :=
+  have : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map g₀) :=
     key _ (Space.isSmooth_comp B S hS V.property ξ.ambient.property
       (isAlgebraicSpace_yoneda B S hS _) _ _ hp (Space.isSmooth_of_isIso B S hS ξ.ambient.property
         (isAlgebraicSpace_yoneda B S hS _) iA.inv))
-  have : Surjective ((BigFppfOver.toScheme B S hS).map g₀) := by
+  have : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map g₀) := by
     refine ⟨(Space.surjective_pointsMap_yoneda_iff B S hS g₀).1 ?_⟩
-    rw [yoneda.map_preimage]
+    rw [CategoryTheory.yoneda.map_preimage]
     exact Space.isSurjective_comp B S hS (Space.isSurjective_of_presheafSurjective B S hS a has)
       (Space.isSurjective_comp B S hS hps (Space.isSurjective_of_isIso B S hS iA.inv))
   have := key _ hq
@@ -90,3 +92,4 @@ theorem size_ambient_le (Y₀ : BigFppfOver B S hS)
 end EtaleSmoothLift
 
 end AlgebraicGeometry.Stack
+end Stacks

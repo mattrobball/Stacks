@@ -101,12 +101,14 @@ the conclusion holds with `E = ∅` — but it is what the source's choice of `U
 * [Stacks Project, Tag 0B2M](https://stacks.math.columbia.edu/tag/0B2M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits TopologicalSpace
+open _root_.CategoryTheory Limits _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ProjShared
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -164,7 +166,7 @@ public theorem exists_isClosed_mem_inter_linearSubspace_lineSubmodule [IsAlgClos
       z ∈ linearSubspace k V (lineSubmodule k V p y) := by
   have := isProper_projectiveSpaceOfModuleToSpec k V
   have : JacobsonSpace (projectiveSpaceOfModule k V) :=
-    LocallyOfFiniteType.jacobsonSpace (projectiveSpaceOfModuleToSpec k V)
+    AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace (projectiveSpaceOfModuleToSpec k V)
   obtain ⟨x, ⟨w, hwZ, hproj⟩, hxy⟩ := hy
   have hwline : (projectionDomain k V (pointSubmodule k V p)).ι.base w ∈
       linearSubspace k V (lineSubmodule k V p y) := by
@@ -182,7 +184,7 @@ private theorem range_projectionDomain_ι_base [IsAlgClosed k] [Module.Finite k 
     {p : projectiveSpaceOfModule k V}
     (hpc : IsClosed ({p} : Set (projectiveSpaceOfModule k V))) :
     Set.range (projectionDomain k V (pointSubmodule k V p)).ι.base = {p}ᶜ := by
-  rw [Scheme.Opens.range_ι, coe_mapDomain_pointSubmodule k V p hpc]
+  rw [AlgebraicGeometry.Scheme.Opens.range_ι, coe_mapDomain_pointSubmodule k V p hpc]
 
 /-- The empty subset has dimension `⊥`, so it satisfies any bound of the form `dim E + n ≤ a`. -/
 private theorem topologicalKrullDim_empty_add_le (n : ℕ) (a : WithBot ℕ∞) :
@@ -206,32 +208,32 @@ variable [FiniteDimensional k V] [Nontrivial V]
 /-- The projection of the collinearity subscheme to the first two factors is quasi-compact,
 being a closed immersion followed by a base change of the proper structure morphism of
 `𝐏(V)`. -/
-public instance quasiCompact_collinearProj : QuasiCompact (collinearProj k V) := by
+public instance quasiCompact_collinearProj : AlgebraicGeometry.QuasiCompact (collinearProj k V) := by
   have := isProper_projectiveSpaceOfModuleToSpec k V
   have := isClosedImmersion_collinearSubschemeι k V
   rw [collinearProj, prFst]
   infer_instance
 
 /-- `𝐏(V) ×_k 𝐏(V)` is proper over the ground field. -/
-public instance isProper_prodTwoToSpec : IsProper (prodTwoToSpec k V) := by
+public instance isProper_prodTwoToSpec : AlgebraicGeometry.IsProper (prodTwoToSpec k V) := by
   have := isProper_projectiveSpaceOfModuleToSpec k V
   rw [prodTwoToSpec]
   infer_instance
 
 /-- **`𝐏(V) ×_k 𝐏(V)` has a Noetherian underlying space**, being proper over a field. -/
 public instance noetherianSpace_prodTwo : NoetherianSpace (prodTwo k V) := by
-  have : IsLocallyNoetherian (prodTwo k V) :=
-    LocallyOfFiniteType.isLocallyNoetherian (prodTwoToSpec k V)
+  have : AlgebraicGeometry.IsLocallyNoetherian (prodTwo k V) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (prodTwoToSpec k V)
   have : CompactSpace (prodTwo k V) :=
-    QuasiCompact.compactSpace_of_compactSpace (prodTwoToSpec k V)
-  have : IsNoetherian (prodTwo k V) := {}
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (prodTwoToSpec k V)
+  have : AlgebraicGeometry.IsNoetherian (prodTwo k V) := {}
   infer_instance
 
 variable (Y Z : Set (projectiveSpaceOfModule k V)) (hY : IsClosed Y) (hZ : IsClosed Z)
 
 /-- A closed subscheme of `𝐏(V)` is proper over the ground field. -/
 public instance isProper_closedSubschemeOfToSpec :
-    IsProper (closedSubschemeOfToSpec k V Y hY) := by
+    AlgebraicGeometry.IsProper (closedSubschemeOfToSpec k V Y hY) := by
   have := isProper_projectiveSpaceOfModuleToSpec k V
   have := isClosedImmersion_closedSubschemeOfι k V Y hY
   rw [closedSubschemeOfToSpec]
@@ -241,7 +243,7 @@ public instance isProper_closedSubschemeOfToSpec :
 public instance compactSpace_closedSubschemeOf :
     CompactSpace (closedSubschemeOf k V Y hY) := by
   have := isProper_closedSubschemeOfToSpec k V Y hY
-  exact QuasiCompact.compactSpace_of_compactSpace (closedSubschemeOfToSpec k V Y hY)
+  exact AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (closedSubschemeOfToSpec k V Y hY)
 
 /-- The product of two closed subschemes of `𝐏(V)` has a Noetherian underlying space: it is
 locally of finite type over the ground field, and compact over its first factor, which is itself
@@ -250,12 +252,12 @@ public instance noetherianSpace_prodOfClosed :
     NoetherianSpace (prodOfClosed k V Y Z hY hZ) := by
   have hpY := isProper_closedSubschemeOfToSpec k V Y hY
   have hcZ : CompactSpace (closedSubschemeOf k V Z hZ) := compactSpace_closedSubschemeOf k V Z hZ
-  have : IsLocallyNoetherian (prodOfClosed k V Y Z hY hZ) :=
-    LocallyOfFiniteType.isLocallyNoetherian (prodOfClosedToSpec k V Y Z hY hZ)
+  have : AlgebraicGeometry.IsLocallyNoetherian (prodOfClosed k V Y Z hY hZ) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (prodOfClosedToSpec k V Y Z hY hZ)
   have : CompactSpace (prodOfClosed k V Y Z hY hZ) :=
     inferInstanceAs (CompactSpace
-      ↥(pullback (closedSubschemeOfToSpec k V Y hY) (closedSubschemeOfToSpec k V Z hZ)))
-  have : IsNoetherian (prodOfClosed k V Y Z hY hZ) := {}
+      ↥(Limits.pullback (closedSubschemeOfToSpec k V Y hY) (closedSubschemeOfToSpec k V Z hZ)))
+  have : AlgebraicGeometry.IsNoetherian (prodOfClosed k V Y Z hY hZ) := {}
   infer_instance
 
 /-- The off-diagonal base `(Y ∖ Z) × Z` has a Noetherian underlying space, being an open
@@ -267,7 +269,7 @@ public instance noetherianSpace_offDiagBase :
 /-- The projection of the off-diagonal incidence variety to its base is quasi-compact, being a
 base change of the projection of the collinearity subscheme. -/
 public instance quasiCompact_offDiagIncidenceVarietyToBase :
-    QuasiCompact (offDiagIncidenceVarietyToBase k V Y Z hY hZ) :=
+    AlgebraicGeometry.QuasiCompact (offDiagIncidenceVarietyToBase k V Y Z hY hZ) :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (isPullback_incidenceVariety k V (offDiagBaseToProdTwo k V Y Z hY hZ)) inferInstance
 
@@ -276,11 +278,11 @@ finite type over the ground field, hence locally Noetherian, and compact over it
 itself compact. -/
 public instance noetherianSpace_offDiagIncidenceVariety :
     NoetherianSpace (offDiagIncidenceVariety k V Y Z hY hZ) := by
-  have : IsLocallyNoetherian (offDiagIncidenceVariety k V Y Z hY hZ) :=
-    LocallyOfFiniteType.isLocallyNoetherian (offDiagIncidenceVarietyToSpec k V Y Z hY hZ)
+  have : AlgebraicGeometry.IsLocallyNoetherian (offDiagIncidenceVariety k V Y Z hY hZ) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (offDiagIncidenceVarietyToSpec k V Y Z hY hZ)
   have : CompactSpace (offDiagIncidenceVariety k V Y Z hY hZ) :=
-    QuasiCompact.compactSpace_of_compactSpace (offDiagIncidenceVarietyToBase k V Y Z hY hZ)
-  have : IsNoetherian (offDiagIncidenceVariety k V Y Z hY hZ) := {}
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (offDiagIncidenceVarietyToBase k V Y Z hY hZ)
+  have : AlgebraicGeometry.IsNoetherian (offDiagIncidenceVariety k V Y Z hY hZ) := {}
   infer_instance
 
 omit [FiniteDimensional k V] [Nontrivial V] in
@@ -361,7 +363,7 @@ public theorem exists_point_offDiagIncidenceVariety [IsAlgClosed k]
     (isRationalPoint_of_isClosed k (closedSubschemeOfToSpec k V Z hZ) z' hz'c) with hptZ
   have hptYc : ptY ≫ closedSubschemeOfToSpec k V Y hY = 𝟙 _ := ptOfIsRationalPoint_comp _ _ _
   have hptZc : ptZ ≫ closedSubschemeOfToSpec k V Z hZ = 𝟙 _ := ptOfIsRationalPoint_comp _ _ _
-  set x₀ : ↥(Spec (CommRingCat.of k)) := default with hx₀
+  set x₀ : ↥(AlgebraicGeometry.Spec (CommRingCat.of k)) := default with hx₀
   have hptYa : (closedSubschemeOfι k V Y hY).base (ptY.base x₀) = y := by
     rw [hptY, ptOfIsRationalPoint_apply, hy']
   have hptZa : (closedSubschemeOfι k V Z hZ).base (ptZ.base x₀) = z := by
@@ -369,7 +371,7 @@ public theorem exists_point_offDiagIncidenceVariety [IsAlgClosed k]
   -- the `k`-point of the product of the two closed subschemes
   have hwpair : ptY ≫ closedSubschemeOfToSpec k V Y hY =
       ptZ ≫ closedSubschemeOfToSpec k V Z hZ := by rw [hptYc, hptZc]
-  set ptPair : Spec (CommRingCat.of k) ⟶ prodOfClosed k V Y Z hY hZ :=
+  set ptPair : AlgebraicGeometry.Spec (CommRingCat.of k) ⟶ prodOfClosed k V Y Z hY hZ :=
     pullback.lift ptY ptZ hwpair with hptPair
   have hliftfst : ptPair ≫ pullback.fst (closedSubschemeOfToSpec k V Y hY)
       (closedSubschemeOfToSpec k V Z hZ) = ptY := pullback.lift_fst _ _ _
@@ -386,7 +388,7 @@ public theorem exists_point_offDiagIncidenceVariety [IsAlgClosed k]
         (closedSubschemeOfToSpec k V Z hZ)) (closedSubschemeOfι k V Z hZ)).symm.trans
       (congrArg (· ≫ closedSubschemeOfι k V Z hZ) hliftsnd)
   have hpairfsta : (prodOfClosedFst k V Y Z hY hZ).base (ptPair.base x₀) = y := by
-    rw [← Scheme.Hom.comp_apply, hpairfst, Scheme.Hom.comp_apply, hptYa]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hpairfst, AlgebraicGeometry.Scheme.Hom.comp_apply, hptYa]
   -- it lands in the off-diagonal locus
   have hloc : ptPair.base x₀ ∈
       ((offDiagLocus k V Y Z hY hZ : (prodOfClosed k V Y Z hY hZ).Opens) :
@@ -396,12 +398,12 @@ public theorem exists_point_offDiagIncidenceVariety [IsAlgClosed k]
     exact hyZ
   have hrangesub : Set.range ptPair.base ⊆
       Set.range (offDiagLocus k V Y Z hY hZ).ι.base := by
-    rw [range_base_eq_singleton ptPair x₀, Scheme.Opens.range_ι]
+    rw [range_base_eq_singleton ptPair x₀, AlgebraicGeometry.Scheme.Opens.range_ι]
     exact Set.singleton_subset_iff.mpr hloc
-  set ptBase := IsOpenImmersion.lift (offDiagLocus k V Y Z hY hZ).ι ptPair hrangesub
+  set ptBase := AlgebraicGeometry.IsOpenImmersion.lift (offDiagLocus k V Y Z hY hZ).ι ptPair hrangesub
     with hptBase
   have hbasefac : ptBase ≫ (offDiagLocus k V Y Z hY hZ).ι = ptPair :=
-    IsOpenImmersion.lift_fac _ _ _
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   -- the `k`-point of `𝐏(V) ×_k 𝐏(V)` it determines
   set pt := ptBase ≫ offDiagBaseToProdTwo k V Y Z hY hZ with hpt
   have hptfac : pt = ptPair ≫ prodOfClosedToProdTwo k V Y Z hY hZ := by
@@ -417,25 +419,25 @@ public theorem exists_point_offDiagIncidenceVariety [IsAlgClosed k]
   set q := pt.base x₀ with hq
   have hqrange : Set.range pt.base = {q} := range_base_eq_singleton pt x₀
   have hqfst : (prodTwoFst k V).base q = y := by
-    rw [hq, ← Scheme.Hom.comp_apply, hptfst, Scheme.Hom.comp_apply, hptYa]
+    rw [hq, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hptfst, AlgebraicGeometry.Scheme.Hom.comp_apply, hptYa]
   have hqsnd : (prodTwoSnd k V).base q = z := by
-    rw [hq, ← Scheme.Hom.comp_apply, hptsnd, Scheme.Hom.comp_apply, hptZa]
+    rw [hq, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hptsnd, AlgebraicGeometry.Scheme.Hom.comp_apply, hptZa]
   have hqimg : q ∈ Set.range (offDiagBaseToProdTwo k V Y Z hY hZ).base :=
-    ⟨ptBase.base x₀, by rw [hq, hpt, Scheme.Hom.comp_apply]⟩
+    ⟨ptBase.base x₀, by rw [hq, hpt, AlgebraicGeometry.Scheme.Hom.comp_apply]⟩
   -- the collinear triple
   set t₃ := (rationalFibreSection k V pt hptspec).base p with ht₃
   have h3 : (pr₃ k V).base t₃ = p := pr₃_base_rationalFibreSection pt hptspec p
   have hprFst : (prFst k V).base t₃ = q := by
-    rw [ht₃, ← Scheme.Hom.comp_apply, rationalFibreSection_comp_prFst pt hptspec,
-      Scheme.Hom.comp_apply]
+    rw [ht₃, ← AlgebraicGeometry.Scheme.Hom.comp_apply, rationalFibreSection_comp_prFst pt hptspec,
+      AlgebraicGeometry.Scheme.Hom.comp_apply]
     have hmem : pt.base ((projectiveSpaceOfModuleToSpec k V).base p) ∈ Set.range pt.base :=
       Set.mem_range_self _
     rw [hqrange] at hmem
     exact hmem
   have h1 : (pr₁ k V).base t₃ = y := by
-    rw [pr₁_eq_prFst_comp, Scheme.Hom.comp_apply, hprFst, hqfst]
+    rw [pr₁_eq_prFst_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hprFst, hqfst]
   have h2 : (pr₂ k V).base t₃ = z := by
-    rw [pr₂_eq_prFst_comp, Scheme.Hom.comp_apply, hprFst, hqsnd]
+    rw [pr₂_eq_prFst_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hprFst, hqsnd]
   have hcol : t₃ ∈ collinearLocus k V := by
     refine (mem_collinearLocus_iff_mem_linearSubspace_lineSubmodule k V
       (by rwa [h1]) (by rwa [h2]) (by rwa [h1, h2])).mpr ?_
@@ -443,25 +445,25 @@ public theorem exists_point_offDiagIncidenceVariety [IsAlgClosed k]
   obtain ⟨c, hc⟩ : t₃ ∈ Set.range (collinearSubschemeι k V).base := by
     rwa [range_collinearSubschemeι]
   have hcproj : (collinearProj k V).base c = q := by
-    rw [collinearProj, Scheme.Hom.comp_apply, hc, hprFst]
+    rw [collinearProj, AlgebraicGeometry.Scheme.Hom.comp_apply, hc, hprFst]
   obtain ⟨t, ht⟩ : c ∈
       Set.range (incidenceVarietyToCollinear k V (offDiagBaseToProdTwo k V Y Z hY hZ)).base := by
     have hpre : c ∈ (collinearProj k V).base ⁻¹'
         Set.range (offDiagBaseToProdTwo k V Y Z hY hZ).base := by
       rw [Set.mem_preimage, hcproj]
       exact hqimg
-    exact (Set.ext_iff.mp (Scheme.Pullback.range_fst (collinearProj k V)
+    exact (Set.ext_iff.mp (AlgebraicGeometry.Scheme.Pullback.range_fst (collinearProj k V)
       (offDiagBaseToProdTwo k V Y Z hY hZ)) c).mpr hpre
   refine ⟨t, ?_, ?_⟩
-  · rw [incidenceVarietyToProj, Scheme.Hom.comp_apply, ht, collinearProj₃,
-      Scheme.Hom.comp_apply, hc, h3]
+  · rw [incidenceVarietyToProj, AlgebraicGeometry.Scheme.Hom.comp_apply, ht, collinearProj₃,
+      AlgebraicGeometry.Scheme.Hom.comp_apply, hc, h3]
   · have hbase : (offDiagBaseToProdTwo k V Y Z hY hZ).base
         ((offDiagIncidenceVarietyToBase k V Y Z hY hZ).base t) =
         (collinearProj k V).base
           ((incidenceVarietyToCollinear k V (offDiagBaseToProdTwo k V Y Z hY hZ)).base t) := by
-      rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply,
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply,
         (isPullback_incidenceVariety k V (offDiagBaseToProdTwo k V Y Z hY hZ)).w]
-    rw [offDiagIncidenceFst, Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, hbase, ht, hcproj,
+    rw [offDiagIncidenceFst, AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply, hbase, ht, hcproj,
       hqfst]
 
 /-! ### The dimension of a general fibre of `T ⟶ 𝐏(V)` -/
@@ -533,7 +535,7 @@ public theorem exists_isOpen_inter_projectionCone_eq_of_union_ne_univ [IsAlgClos
           Y ∩ projectionCone k V p Z = (Y ∩ Z) ∪ E := by
   have := isProper_projectiveSpaceOfModuleToSpec k V
   have : JacobsonSpace (projectiveSpaceOfModule k V) :=
-    LocallyOfFiniteType.jacobsonSpace (projectiveSpaceOfModuleToSpec k V)
+    AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace (projectiveSpaceOfModuleToSpec k V)
   obtain ⟨U₀, hU₀open, hU₀ne, hU₀⟩ :=
     exists_isOpen_forall_topologicalKrullDim_fiber_incidenceVarietyToProj_add_le k V Y Z hY hZ hn
   refine ⟨U₀ ∩ (Y ∪ Z)ᶜ, hU₀open.inter (hY.union hZ).isOpen_compl, ?_, ?_⟩
@@ -567,7 +569,7 @@ public theorem exists_isOpen_inter_projectionCone_eq_of_union_ne_univ [IsAlgClos
   have hpre : IsClosed ((projection k V (pointSubmodule k V p)).base ⁻¹'
       ((projection k V (pointSubmodule k V p)).base ''
         ((projectionDomain k V (pointSubmodule k V p)).ι.base ⁻¹' Z))) :=
-    hKclosed.preimage (Scheme.Hom.continuous (projection k V (pointSubmodule k V p)))
+    hKclosed.preimage (AlgebraicGeometry.Scheme.Hom.continuous (projection k V (pointSubmodule k V p)))
   obtain ⟨C, hCclosed, hCeq⟩ :=
     (projectionDomain k V (pointSubmodule k V p)).ι.isOpenEmbedding.isInducing.isClosed_iff.mp
       hpre
@@ -587,7 +589,7 @@ public theorem exists_isOpen_inter_projectionCone_eq_of_union_ne_univ [IsAlgClos
   · -- the dimension bound
     set f := incidenceVarietyToProj k V (offDiagBaseToProdTwo k V Y Z hY hZ) with hf
     set F := f.base ⁻¹' {p} with hF
-    have hFclosed : IsClosed F := hpc.preimage (Scheme.Hom.continuous f)
+    have hFclosed : IsClosed F := hpc.preimage (AlgebraicGeometry.Scheme.Hom.continuous f)
     -- every closed point of the difference is in the image of the fibre
     have hsubimg : ((Y \ Z) ∩ projectionCone k V p Z) ∩
         closedPoints (projectiveSpaceOfModule k V) ⊆
@@ -716,7 +718,7 @@ public theorem not_exists_isOpen_inter_projectionCone_univ_eq [IsAlgClosed k] {n
   rintro ⟨U, hUopen, hUne, hU⟩
   have := isProper_projectiveSpaceOfModuleToSpec k V
   have : JacobsonSpace (projectiveSpaceOfModule k V) :=
-    LocallyOfFiniteType.jacobsonSpace (projectiveSpaceOfModuleToSpec k V)
+    AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace (projectiveSpaceOfModuleToSpec k V)
   obtain ⟨p, hpU, hpc⟩ := nonempty_inter_closedPoints hUne hUopen.isLocallyClosed
   obtain ⟨E, -, -, -, hEeq⟩ := hU p hpU (mem_closedPoints_iff.mp hpc)
   have hp : p ∈ (Set.univ ∩ Set.univ : Set (projectiveSpaceOfModule k V)) ∪ E :=
@@ -730,3 +732,4 @@ public theorem not_exists_isOpen_inter_projectionCone_univ_eq [IsAlgClosed k] {n
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

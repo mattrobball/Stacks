@@ -111,7 +111,7 @@ namespace Stacks.SheafifyStalk
 
 section Naturality
 
-open TopCat.Presheaf
+open _root_.TopCat.Presheaf
 
 attribute [local implicit_reducible] TopCat.Presheaf.stalk
 
@@ -157,10 +157,10 @@ variable [HasTerminal C] [HasWeakSheafify (Opens.grothendieckTopology X) C]
 `TopCat.Presheaf.ExtensionByInitial.stalkSheafifyIso` are the stalks of the sheafification
 unit, so this is the stalk functor applied to the naturality of that unit. -/
 public theorem stalkSheafifyIso_naturality {P Q : X.Presheaf C} (β : P ⟶ Q) (x : X) :
-    (ExtensionByInitial.stalkSheafifyIso P x).hom ≫ (stalkFunctor C x).map
+    (Stacks.TopCat.Presheaf.ExtensionByInitial.stalkSheafifyIso P x).hom ≫ (stalkFunctor C x).map
         (sheafifyMap (Opens.grothendieckTopology X) β) =
-      (stalkFunctor C x).map β ≫ (ExtensionByInitial.stalkSheafifyIso Q x).hom := by
-  simp only [ExtensionByInitial.stalkSheafifyIso, asIso_hom, ← Functor.map_comp]
+      (stalkFunctor C x).map β ≫ (Stacks.TopCat.Presheaf.ExtensionByInitial.stalkSheafifyIso Q x).hom := by
+  simp only [Stacks.TopCat.Presheaf.ExtensionByInitial.stalkSheafifyIso, asIso_hom, ← Functor.map_comp]
   exact congrArg _
     ((sheafificationAdjunction (Opens.grothendieckTopology X) C).unit.naturality β).symm
 

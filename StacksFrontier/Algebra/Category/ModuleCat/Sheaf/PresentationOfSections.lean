@@ -34,7 +34,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe v u u'
 
 /-- **A colimit of modules is spanned by the images of its legs.** -/
-theorem ModuleCat.iSup_range_eq_top_of_isColimit {A : Type u} [Ring A] {ι : Type*}
+theorem _root_.Stacks.ModuleCat.iSup_range_eq_top_of_isColimit {A : Type u} [Ring A] {ι : Type*}
     {F : Discrete ι ⥤ ModuleCat.{u} A} {c : Cocone F} (hc : IsColimit c) :
     ⨆ i : ι, (LinearMap.range (c.ι.app ⟨i⟩).hom : Submodule A c.pt) = ⊤ := by
   let P : Submodule A c.pt := ⨆ i : ι, (LinearMap.range (c.ι.app ⟨i⟩).hom : Submodule A c.pt)
@@ -263,8 +263,8 @@ theorem isPresentedByGlobalSections_of_terminal (I K : Type u) (s : I → N.val.
       ∃ T : Sieve V, T ∈ J V ∧ ∀ ⦃B : C⦄ (g : B ⟶ V), T.arrows g →
         ∃ d : K →₀ R.obj.obj (op B), c.mapRange (R.obj.map g.op).hom (map_zero _) =
           d.sum fun k r ↦ r • (ρ k).mapRange (R.obj.map (ht.from B).op).hom (map_zero _)) :
-    N.IsPresentedByGlobalSections ∧
-      (Finite I → Finite K → N.IsFinitelyPresentedByGlobalSections) := by
+    (IsPresentedByGlobalSections N) ∧
+      (Finite I → Finite K → (IsFinitelyPresentedByGlobalSections N)) := by
   classical
   let F := SheafOfModules.free (R := R) I
   let rel : K → F.sections := fun k ↦

@@ -27,9 +27,10 @@ This file computes that functor on the stage shift `(F^k E, n + k) ≅ (E, n)` o
 * [Stacks Project, Tag 0EXC](https://stacks.math.columbia.edu/tag/0EXC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u u₂
 
@@ -47,11 +48,11 @@ comparison `F ⋙ S_{n + 1} ≅ S_n` carried by the pseudo-cocone, by the invari
 lemma desc_map_shiftStepHom (P : Pseudococone F D) (m : ℕ) (X : C) :
     P.desc.map (shiftStepHom F m X) = (P.compat m).hom.app X := by
   have key := P.mapAt_endoHomCast_endoRaise (m + 1) m 0 1 (by omega)
-    (eqToHom (F.endoIter_obj_obj 0 X)) m (m + 0) (m + 1 + 0) (by omega) (by omega) (by omega)
+    (eqToHom ((Functor.endoIter_obj_obj F 0 X))) m (m + 0) (m + 1 + 0) (by omega) (by omega) (by omega)
   rw [endoRaise_eqToHom, endoHomCast_eqToHom] at key
   refine Eq.trans ?_ (key.trans ?_)
   · rfl
-  · have hid : eqToHom (F.endoIter_obj_obj 0 X) = 𝟙 (F.obj X) := rfl
+  · have hid : eqToHom ((Functor.endoIter_obj_obj F 0 X)) = 𝟙 (F.obj X) := rfl
     rw [mapAt, hid]
     simp [iterObjIso, compatIter]
 
@@ -63,7 +64,7 @@ lemma desc_map_objShiftIso_hom (P : Pseudococone F D) (n : ℕ) : ∀ (k : ℕ) 
     P.desc.map (objShiftIso F n k E).hom = (P.iterObjIso n k E).hom
   | 0, E => P.desc.map_id (⟨E, n⟩ : EndoColim F)
   | k + 1, E => by
-      change P.desc.map ((shiftStepIso F (n + k) ((F.endoIter k).obj E)).hom ≫
+      change P.desc.map ((shiftStepIso F (n + k) (((Functor.endoIter F k)).obj E)).hom ≫
           (objShiftIso F n k E).hom) = (P.compatIter n k E).hom ≫ (P.iterObjIso n k E).hom
       rw [Functor.map_comp, shiftStepIso_hom, desc_map_shiftStepHom,
         desc_map_objShiftIso_hom P n k E]
@@ -91,3 +92,4 @@ lemma map_objShiftIso_hom (F : C ⥤ C) (F' : C' ⥤ C') (Φ : C ⥤ C') (α : F
 end CategoryTheory.EndoColim
 
 end
+end Stacks

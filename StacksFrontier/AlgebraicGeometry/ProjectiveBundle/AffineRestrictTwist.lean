@@ -295,7 +295,7 @@ abbrev restrictProjMap :
 /-- The comparison of projective spectra is an isomorphism, with inverse induced by
 `restrictGradedInv`. -/
 instance isIso_restrictProjMap : IsIso (restrictProjMap E hqc hV G hqcG eG) :=
-  Proj.isIso_map _ (irrelevant_le_map_restrictGradedInv E hqc hV G hqcG eG)
+  AlgebraicGeometry.Proj.isIso_map _ (irrelevant_le_map_restrictGradedInv E hqc hV G hqcG eG)
     (restrictGradedInv_comp_hom E hqc hV G hqcG eG) (restrictGradedHom_comp_inv E hqc hV G hqcG eG)
 
 /-- **The comparison of graded rings is compatible with the degree-zero structure maps**: the
@@ -340,7 +340,7 @@ theorem restrictProjMap_toOpen :
           (isAffineOpen_top_of_isAffineOpen hV) ≫ (⊤ : V.toScheme.Opens).ι =
       projInclusionToOpen (schemeSheafGradedAlgebra E hqc) V hV := by
   rw [← cancel_mono V.ι, Category.assoc, Category.assoc, projInclusionToOpen_ι,
-    projInclusionToOpen_ι_assoc, Proj.map_toSpecZero_assoc,
+    projInclusionToOpen_ι_assoc, AlgebraicGeometry.Proj.map_toSpecZero_assoc,
     ← IsAffineOpen.SpecMap_appLE_fromSpec V.ι hV (isAffineOpen_top_of_isAffineOpen hV)
       V.ι_preimage_self.ge]
   congr 1
@@ -437,7 +437,7 @@ theorem chartTwistIso_hom_val_app
           (Stacks.ProjectiveBundleSplitting.tautologicalTwist E hqc)).symm.hom.val.app U x) :=
   -- The three isomorphisms are named, so that the implicit arguments are read off this
   -- statement rather than off the value of `chartTwistIso`.
-  Scheme.Modules.hom_val_app_apply_eq_of_eq_trans (e := chartTwistIso E hqc hV)
+  AlgebraicGeometry.Scheme.Modules.hom_val_app_apply_eq_of_eq_trans (e := chartTwistIso E hqc hV)
     (α := ((Scheme.Modules.restrictFunctorIsoPullback
       ((relativeProj (schemeSheafGradedAlgebra E hqc)).chart V hV)).app
         (Stacks.ProjectiveBundleSplitting.tautologicalTwist E hqc)).symm)

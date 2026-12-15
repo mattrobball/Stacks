@@ -260,7 +260,7 @@ variable (C : ChowSituation.{u}) {X Y Z Y' Z' : Scheme.{u}} (p : X ⟶ C.S)
 an integral closed subscheme `W`, is supported over `W`. -/
 theorem support_zsmul_extendCycleGroup_cycle_subset
     (R₁ : IntegralComponentRule C p q g (k + 1)) (R₂ : IntegralComponentRule C q r h k)
-    (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 + 1 : ℤ) : EInt)) (n : ℤ) :
     Function.support (n • R₂.extendCycleGroup (R₁.cycle W hW hDim)).val ⊆
       h.base ⁻¹' (g.base ⁻¹' (W.support : Set X)) := by
@@ -296,7 +296,7 @@ theorem rationallyEquivalent_properPushforward_extendCycleGroup_comp_of_componen
     (R₁' : IntegralComponentRule C p q' g' (k + 1)) (R₂' : IntegralComponentRule C q' r' h' k)
     (w : Z ⟶ Z') [IsClosedImmersion w] (hw : w ≫ r' = r)
     (hbase : ∀ z : Z, g'.base (h'.base (w.base z)) = g.base (h.base z))
-    (hcomp : ∀ (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (hcomp : ∀ (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
       (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 + 1 : ℤ) : EInt)),
       IsRationallyEquivalentToZeroWithin C r' k
         (properPushforward C r r' w hw k (R₂.extendCycleGroup (R₁.cycle W hW hDim)) -
@@ -306,7 +306,7 @@ theorem rationallyEquivalent_properPushforward_extendCycleGroup_comp_of_componen
     RationallyEquivalent C r' k
       (properPushforward C r r' w hw k (R₂.extendCycleGroup (R₁.extendCycleGroup a)))
       (R₂'.extendCycleGroup (R₁'.extendCycleGroup a)) := by
-  have hW : ∀ x : cycleSupportIndex a, IsIntegral (integralComponentAt x.val).subscheme :=
+  have hW : ∀ x : cycleSupportIndex a, AlgebraicGeometry.IsIntegral (integralComponentAt x.val).subscheme :=
     fun x ↦ isIntegral_integralComponentAt x.val
   have hDim : ∀ x : cycleSupportIndex a,
       schemeDeltaDimension C ((integralComponentAt x.val).subschemeι ≫ p) =
@@ -418,7 +418,7 @@ abbrev gysinRuleInter : IntegralComponentRule C
 /-- **The iterated Gysin cycle of an integral component**, in the presentation of the
 intersection inside `Z(s)`: apply the Gysin rule of `(L, s)` to `W` and then the Gysin rule of
 the restriction of `(L', s')` to `Z(s)`. -/
-abbrev gysinGysinComponentCycle (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+abbrev gysinGysinComponentCycle (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 + 1 : ℤ) : EInt)) :
     CycleGroup C ((zeroSchemeInter L L' s s').subschemeι ≫
       (Stacks.Divisors.zeroScheme X L s).subschemeι ≫ p) k :=
@@ -532,7 +532,7 @@ def GysinGysinCommutesOnComponents
         (Stacks.Divisors.zeroScheme X L' s').subschemeι =
       (zeroSchemeInter L L' s s').subschemeι ≫
         (Stacks.Divisors.zeroScheme X L s).subschemeι) : Prop :=
-  ∀ (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+  ∀ (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 + 1 : ℤ) : EInt)),
     IsRationallyEquivalentToZeroWithin C ((zeroSchemeInter L' L s' s).subschemeι ≫
         (Stacks.Divisors.zeroScheme X L' s').subschemeι ≫ p) k
@@ -554,7 +554,7 @@ theorem gysinGysinCommutesOnComponents_of_properPushforward
     (he : e.hom ≫ (zeroSchemeInter L' L s' s).subschemeι ≫
         (Stacks.Divisors.zeroScheme X L' s').subschemeι =
       (zeroSchemeInter L L' s s').subschemeι ≫ (Stacks.Divisors.zeroScheme X L s).subschemeι)
-    (h : ∀ (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (h : ∀ (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
       (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 + 1 : ℤ) : EInt)),
       IsRationallyEquivalentToZeroWithin C p k
         (properPushforward C ((zeroSchemeInter L L' s s').subschemeι ≫

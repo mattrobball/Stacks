@@ -44,7 +44,9 @@ equivalences.
 
 public section
 
+namespace Stacks
 namespace Module.FiniteLength
+open scoped _root_.Module
 
 universe u v
 
@@ -447,3 +449,4 @@ theorem exists_sequence_with_successive_quotients_at_minimal_support_and_length_
     eq_toNat_length_localized_of_successive_quotients q x hsupp hx⟩
 
 end Module.FiniteLength
+end Stacks

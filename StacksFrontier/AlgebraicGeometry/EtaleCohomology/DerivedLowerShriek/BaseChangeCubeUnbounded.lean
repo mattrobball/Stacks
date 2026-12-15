@@ -65,7 +65,7 @@ def etaleModuleDerivedExtensionByZeroUnboundedCubeIso (Λ : Type r) [Ring Λ]
 cube of the base change of the compactification. -/
 theorem etaleModuleDerivedExtensionByZeroUnboundedBaseChangeIso_eq_cube (Λ : Type r) [Ring Λ]
     {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y} {g : Y' ⟶ Y} {g' : X' ⟶ X} {f' : X' ⟶ Y'}
-    (sq : IsPullback g' f' f g) (j : CompactificationOf (Over.mk f)) :
+    (sq : IsPullback g' f' f g) (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     etaleModuleDerivedExtensionByZeroUnboundedBaseChangeIso.{u, r} Λ sq j =
       etaleModuleDerivedExtensionByZeroUnboundedCubeIso Λ (j.isPullback_baseChange sq) :=
   rfl
@@ -78,8 +78,8 @@ variable (Λ : Type r) [CommRing Λ] {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y} {f' 
 `φ : X̄' ⟶ X̄` with `j' ≫ φ = g' ≫ j` cartesian and `f̄' ≫ g = φ ≫ f̄`, the unbounded base change
 map `g⁻¹ Rf̄_* Rj_! ⟶ Rf̄'_* φ⁻¹ Rj_!` followed by `Rf̄'_*` of the inverse of
 `(g')⁻¹ ∘ Rj'_! ≅ φ⁻¹ ∘ Rj_!`. -/
-def derivedLowerShriekUnboundedBaseChangeCube (j : CompactificationOf (Over.mk f))
-    (j' : CompactificationOf (Over.mk f')) (φ : j'.space ⟶ j.space)
+def derivedLowerShriekUnboundedBaseChangeCube (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
+    (j' : AlgebraicGeometry.CompactificationOf (Over.mk f')) (φ : j'.space ⟶ j.space)
     (hc : IsPullback g' j'.immersion j.immersion φ) (w : j'.toBase ≫ g = φ ≫ j.toBase) :
     derivedLowerShriekUnbounded.{u, r} f j Λ ⋙ etaleModuleDerivedInverseImage.{u, r} Λ g ⟶
       etaleModuleDerivedInverseImage.{u, r} Λ g' ⋙ derivedLowerShriekUnbounded.{u, r} f' j' Λ :=
@@ -91,15 +91,15 @@ def derivedLowerShriekUnboundedBaseChangeCube (j : CompactificationOf (Over.mk f
 /-- The base change map of `Stacks.EtaleCohomology.derivedLowerShriekUnboundedBaseChange` is that
 of the cube of the base change of the compactification. -/
 theorem derivedLowerShriekUnboundedBaseChange_eq_cube (sq : IsPullback g' f' f g)
-    (j : CompactificationOf (Over.mk f)) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     derivedLowerShriekUnboundedBaseChange.{u, r} Λ sq j =
       derivedLowerShriekUnboundedBaseChangeCube Λ j (j.baseChange sq) (pullback.fst j.toBase g)
         (j.isPullback_baseChange sq) pullback.condition.symm :=
   rfl
 
 /-- The component of the base change map of a cube. -/
-theorem derivedLowerShriekUnboundedBaseChangeCube_app (j : CompactificationOf (Over.mk f))
-    (j' : CompactificationOf (Over.mk f')) (φ : j'.space ⟶ j.space)
+theorem derivedLowerShriekUnboundedBaseChangeCube_app (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
+    (j' : AlgebraicGeometry.CompactificationOf (Over.mk f')) (φ : j'.space ⟶ j.space)
     (hc : IsPullback g' j'.immersion j.immersion φ) (w : j'.toBase ≫ g = φ ≫ j.toBase)
     (K : DerivedCategory (EtaleModules.{u, r} Λ X)) :
     (derivedLowerShriekUnboundedBaseChangeCube Λ j j' φ hc w).app K =

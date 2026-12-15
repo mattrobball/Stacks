@@ -44,13 +44,15 @@ universe of the compatibilities of the operations on Chow homology.
 * [Stacks Project, Tag 0ERY](https://stacks.math.columbia.edu/tag/0ERY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -123,7 +125,7 @@ theorem topSegreCycle_flatPullbackMap_integralCycle_projectiveBundleDatum (d : �
   have hbig := hsqT.paste_horiz (isPullback_projectiveBundleProj (X := goodSpace hX) E hfree)
   rw [hα, Category.comp_id] at hbig
   have hWg := isGood_of_isEtale_of_isAffine D sX hX hWa g hge
-  have hQWa := isAlgebraicSpace_yoneda D.site D.base D.base_mem (pullback α c0)
+  have hQWa := isAlgebraicSpace_yoneda D.site D.base D.base_mem (Limits.pullback α c0)
   have hqWp : IsProper D.site D.base D.base_mem (yoneda.map (pullback.fst α c0)) :=
     isProper_of_isPullback D.site D.base D.base_mem hQWa (projectiveBundleDatum E d hr).isGood.1
       hWg.1 hX.1 hbig (projectiveBundleDatum E d hr).isProper
@@ -141,7 +143,7 @@ theorem topSegreCycle_flatPullbackMap_integralCycle_projectiveBundleDatum (d : �
     isEtale_of_isPullback D.site D.base D.base_mem _ _ _ _
       (isPullback_homMk D.site D.base D.base_mem hWg.1 (projectiveBundleDatum E d hr).isGood.1
         hX.1 hQWa hbig.flip) hge
-  refine ⟨yoneda.obj Wst, yoneda.obj (pullback α c0), g ≫ sX, hWg,
+  refine ⟨yoneda.obj Wst, yoneda.obj (Limits.pullback α c0), g ≫ sX, hWg,
     yoneda.map (pullback.fst α c0) ≫ g ≫ sX, hQWg, g, _, yoneda.map (pullback.fst α c0), hbig,
     rfl, rfl,
     (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ sX) hbig.w).trans (Category.assoc _ _ _)),
@@ -152,7 +154,7 @@ theorem topSegreCycle_flatPullbackMap_integralCycle_projectiveBundleDatum (d : �
   subst hkn'
   have hcomp : (ObjectProperty.homMk
       (yoneda.map (pullback.snd α c0) ≫ projectiveBundleChart (X := goodSpace hX) E hfree) :
-        (⟨yoneda.obj (pullback α c0), hQWg.1⟩ : AlgebraicSpaces D.site D.base D.base_mem) ⟶
+        (⟨yoneda.obj (Limits.pullback α c0), hQWg.1⟩ : AlgebraicSpaces D.site D.base D.base_mem) ⟶
           ⟨(projectiveBundleDatum E d hr).space, (projectiveBundleDatum E d hr).isGood.1⟩) =
       representedSpaceMap D.site D.base D.base_mem (pullback.snd α c0) ≫
         projectiveBundleAtlas (X := goodSpace hX) E hfree :=
@@ -200,3 +202,4 @@ theorem segreCapOfModule_succ_zero (d : ℕ) (hr : IsFiniteLocallyFreeOfRank D s
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

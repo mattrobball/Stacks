@@ -44,13 +44,15 @@ differential are those of `X(U)`.
 * [Stacks Project, Section 24.33 (Tag 0GZ8)](https://stacks.math.columbia.edu/tag/0GZ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 
 universe t m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 attribute [local instance] GradedAlgebra.sectionsGOne GradedAlgebra.sectionsGMul
   GradedAlgebra.sectionsGRing Stacks.uliftIntAlgebra
@@ -274,11 +276,11 @@ every morphism `a : V ⟶ U` of `Cᵒᵖ` a homomorphism `X(V) ⟶ X(U)` of diff
 `A(V) ⟶ A(U)`, the homomorphisms composing on the nose. -/
 structure SectionSystem where
   /-- The differential graded `A(U)`-module over `U`. -/
-  obj (U : Cᵒᵖ) : _root_.DifferentialGradedModule.{m, m, m} (A.sectionAlgebra U)
+  obj (U : Cᵒᵖ) : Stacks.DifferentialGradedModule.{m, m, m} (A.sectionAlgebra U)
   /-- The restriction homomorphism along a morphism of `Cᵒᵖ`. -/
   restr {U V : Cᵒᵖ} (a : V ⟶ U) :
     (obj V).Hom
-      (_root_.DifferentialGradedModule.restrictScalars (A.sectionRestriction a) (obj U))
+      (DifferentialGradedModule.restrictScalars (A.sectionRestriction a) (obj U))
   /-- Restriction along an identity is the identity. -/
   restr_id (U : Cᵒᵖ) (x : (obj U).M) : (restr (𝟙 U)).toFun x = x
   /-- Restriction along a composite is the composite of the restrictions. -/
@@ -294,7 +296,7 @@ theorem scalar_smul_mem (U : Cᵒᵖ) (n : ℤ)
     (r : (Stacks.SheafOfModules.Tensor.ringSheaf Osharp).obj.obj U) {x : (X.obj U).M}
     (hx : x ∈ (X.obj U).grading n) :
     A.sectionScalarOp U r • x ∈ (X.obj U).grading n :=
-  _root_.DifferentialGradedModule.mem_grading_congr (add_zero n)
+  DifferentialGradedModule.mem_grading_congr (add_zero n)
     ((X.obj U).smul_mem n 0 x _ hx (A.sectionScalar_mem U r))
 
 /-- The degree-`n` part of `X(U)` is a module over the sections of the sheaf of rings, which act
@@ -705,7 +707,7 @@ def sectionsHom (U : Cᵒᵖ) : (X.realize.sectionModule U).Hom (X.obj U) where
 /-- **The sections of the realization over `U` are `X(U)`**, as differential graded
 `A(U)`-modules. -/
 def sectionsIso (U : Cᵒᵖ) : X.realize.sectionModule U ≅ X.obj U :=
-  _root_.DifferentialGradedModule.Hom.isoOfBijective (X.sectionsHom U)
+  DifferentialGradedModule.Hom.isoOfBijective (X.sectionsHom U)
     (X.sectionsAddEquiv U).bijective
 
 /-- The underlying map of `sectionsIso` is `sectionsAddEquiv`. -/
@@ -740,10 +742,10 @@ theorem sectionsAddEquiv_sectionRestrictAdd {U V : Cᵒᵖ} (a : V ⟶ U)
 homomorphisms of differential graded `A(V)`-modules. -/
 theorem sectionModuleRestriction_sectionsIso {U V : Cᵒᵖ} (a : V ⟶ U) :
     X.realize.sectionModuleRestriction a ≫
-        _root_.DifferentialGradedModule.restrictScalarsHom (A.sectionRestriction a)
+        DifferentialGradedModule.restrictScalarsHom (A.sectionRestriction a)
           (X.sectionsIso U).hom =
       (X.sectionsIso V).hom ≫ X.restr a :=
-  _root_.DifferentialGradedModule.Hom.ext
+  Stacks.DifferentialGradedModule.Hom.ext
     (DFunLike.ext _ _ fun x => X.sectionsAddEquiv_sectionRestrictAdd a x)
 
 /-! ### Morphisms -/
@@ -850,7 +852,7 @@ def realizeFunctor : SectionSystem A ⥤ DifferentialGradedModule.{t, m, m} A wh
 modules. -/
 theorem sectionsIso_naturality (f : X ⟶ Y) (U : Cᵒᵖ) :
     sectionMap (realizeMap f) U ≫ (Y.sectionsIso U).hom = (X.sectionsIso U).hom ≫ f.app U := by
-  refine _root_.DifferentialGradedModule.Hom.ext (DFunLike.ext _ _ fun x => ?_)
+  refine Stacks.DifferentialGradedModule.Hom.ext (DFunLike.ext _ _ fun x => ?_)
   exact X.sectionsAddEquiv_map_eq (sectionMapAdd (realizeMap f) U) (f.app U).toFun.toAddMonoidHom
     (fun n p => by
       rw [sectionMapAdd_of, sectionsAddEquiv_of, sectionsAddEquiv_of]
@@ -878,7 +880,7 @@ theorem coe_cElt_eqToHom {i j : ℤ} (hij : i = j) {U : Cᵒᵖ} (z : (X.complex
 object, commuting with the restriction homomorphisms. -/
 structure Homotopy (f g : X ⟶ Y) where
   /-- The homotopy over `U`. -/
-  app (U : Cᵒᵖ) : _root_.DifferentialGradedModule.Homotopy (f.app U) (g.app U)
+  app (U : Cᵒᵖ) : Stacks.DifferentialGradedModule.Homotopy (f.app U) (g.app U)
   /-- The homotopies commute with restriction. -/
   naturality {U V : Cᵒᵖ} (a : V ⟶ U) (x : (X.obj V).M) :
     Y.restrFun a ((app V).toLinearMap x) = (app U).toLinearMap (X.restrFun a x)
@@ -943,3 +945,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

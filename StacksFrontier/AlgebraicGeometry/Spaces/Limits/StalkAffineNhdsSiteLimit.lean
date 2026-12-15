@@ -56,15 +56,17 @@ an open of `S`, so the naturality of the cone and the factorisation through it h
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : S)
 
 /-! ### The diagram of affine open neighbourhoods in the site -/
 
@@ -113,7 +115,7 @@ noncomputable def specStalkSiteObj : BigFppfOver B S hS :=
 @[simp]
 theorem toScheme_obj_specStalkSiteObj :
     (BigFppfOver.toScheme B S hS).obj (specStalkSiteObj B S hS s) =
-      Spec (S.presheaf.stalk s) :=
+      AlgebraicGeometry.Spec (S.presheaf.stalk s) :=
   rfl
 
 /-- The canonical morphism `Spec 𝒪_{S, s} ⟶ W` to an affine open neighbourhood of `s`, as a
@@ -121,10 +123,10 @@ morphism of the big fppf category over `S`. -/
 noncomputable def specStalkSiteπ (W : AffineOpenNhds S s) :
     specStalkSiteObj B S hS s ⟶ (affineOpenNhdsSiteDiagram B S hS s).obj W :=
   Over.homMk (ObjectProperty.homMk
-      (Scheme.Opens.fromSpecStalkOfMem (X := S) W.obj.val s W.obj.property))
+      (AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem (X := S) W.obj.val s W.obj.property))
     (by
       apply ObjectProperty.hom_ext
-      exact Scheme.Opens.fromSpecStalkOfMem_ι (X := S) W.obj.val s W.obj.property)
+      exact AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι (X := S) W.obj.val s W.obj.property)
 
 /-- The underlying morphism of schemes of `AlgebraicGeometry.specStalkSiteπ` at `W` is the leg at
 `W` of the cone `AlgebraicGeometry.specStalkCone` of schemes. -/
@@ -171,7 +173,7 @@ theorem schemeConeOfAffineOpenNhdsSiteCone_π_app (d : Cone (affineOpenNhdsSiteD
 
 /-- The lift of a cone of the site through `Spec 𝒪_{S, s}`, as a morphism of schemes. -/
 noncomputable abbrev specStalkSiteLift (d : Cone (affineOpenNhdsSiteDiagram B S hS s)) :
-    (BigFppfOver.toScheme B S hS).obj d.pt ⟶ Spec (S.presheaf.stalk s) :=
+    (BigFppfOver.toScheme B S hS).obj d.pt ⟶ AlgebraicGeometry.Spec (S.presheaf.stalk s) :=
   (isLimitSpecStalkCone S s).lift (schemeConeOfAffineOpenNhdsSiteCone B S hS s d)
 
 /-- The lift of a cone of the site through `Spec 𝒪_{S, s}` is a morphism over `S`: composing it
@@ -181,10 +183,10 @@ theorem specStalkSiteLift_comp_fromSpecStalk
     specStalkSiteLift B S hS s d ≫ S.fromSpecStalk s = B.inclusion.map d.pt.hom := by
   obtain ⟨W₀⟩ := (inferInstance : Nonempty (AffineOpenNhds S s))
   have hfac : specStalkSiteLift B S hS s d ≫
-      Scheme.Opens.fromSpecStalkOfMem (X := S) W₀.obj.val s W₀.obj.property =
+      AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem (X := S) W₀.obj.val s W₀.obj.property =
       (BigFppfOver.toScheme B S hS).map (d.π.app W₀) :=
     (isLimitSpecStalkCone S s).fac (schemeConeOfAffineOpenNhdsSiteCone B S hS s d) W₀
-  rw [← Scheme.Opens.fromSpecStalkOfMem_ι (X := S) W₀.obj.val s W₀.obj.property,
+  rw [← AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι (X := S) W₀.obj.val s W₀.obj.property,
       ← Category.assoc, hfac]
   exact (BigFppfOver.hom_hom_eq B S hS (d.π.app W₀)).symm
 
@@ -232,7 +234,7 @@ theorem subsingleton_hom_of_mono {T : BigFppfOver B S hS}
 
 /-- An object of the big fppf category over `S` presented by a monomorphism of schemes receives
 at most one morphism from each object. -/
-theorem subsingleton_hom_siteObject {T : Scheme.{u}} (hT : B.Contains T) (b : T ⟶ S)
+theorem subsingleton_hom_siteObject {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (b : T ⟶ S)
     (hb : Mono b) (Z : BigFppfOver B S hS) : Subsingleton (Z ⟶ siteObject B S hS hT b) :=
   subsingleton_hom_of_mono B S hS (T := siteObject B S hS hT b) hb Z
 
@@ -240,21 +242,22 @@ theorem subsingleton_hom_siteObject {T : Scheme.{u}} (hT : B.Contains T) (b : T 
 
 /-- Every stage of the diagram of affine open neighbourhoods is an open subscheme of `S`. -/
 theorem isOpenImmersion_affineOpenNhdsSiteDiagram_obj_hom (W : AffineOpenNhds S s) :
-    IsOpenImmersion (B.inclusion.map ((affineOpenNhdsSiteDiagram B S hS s).obj W).hom) :=
-  inferInstanceAs (IsOpenImmersion (Scheme.Opens.ι (X := S) W.obj.val))
+    AlgebraicGeometry.IsOpenImmersion (B.inclusion.map ((affineOpenNhdsSiteDiagram B S hS s).obj W).hom) :=
+  inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Scheme.Opens.ι (X := S) W.obj.val))
 
 /-- Every stage of the diagram of affine open neighbourhoods contains the point `s`. -/
 theorem mem_range_affineOpenNhdsSiteDiagram_obj_hom (W : AffineOpenNhds S s) :
     s ∈ Set.range (B.inclusion.map ((affineOpenNhdsSiteDiagram B S hS s).obj W).hom) := by
-  change s ∈ Set.range ⇑(Scheme.Opens.ι (X := S) W.obj.val)
-  rw [Scheme.Opens.range_ι]
+  change s ∈ Set.range ⇑(AlgebraicGeometry.Scheme.Opens.ι (X := S) W.obj.val)
+  rw [AlgebraicGeometry.Scheme.Opens.range_ι]
   exact W.obj.property
 
 /-- Every stage of the diagram of affine open neighbourhoods is affine. -/
 instance isAffine_toScheme_affineOpenNhdsSiteDiagram_obj (W : AffineOpenNhds S s) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj ((affineOpenNhdsSiteDiagram B S hS s).obj W)) :=
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((affineOpenNhdsSiteDiagram B S hS s).obj W)) :=
   W.property
 
 end AlgebraicGeometry
 
 end
+end Stacks

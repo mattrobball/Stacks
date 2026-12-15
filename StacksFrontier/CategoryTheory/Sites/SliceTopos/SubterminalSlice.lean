@@ -63,17 +63,19 @@ them reducible is what makes that independence visible to `rw` and `simp`, which
 * [Stacks Project, Tag 0791](https://stacks.math.columbia.edu/tag/0791)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v₁ v₂ u₁ u₂
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 namespace Stacks.Topos.Subterminal
 
-open Opposite Limits
+open Opposite _root_.CategoryTheory.Limits
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
   {F : Cᵒᵖ ⥤ Type w} {j : D ⥤ C}
 
 /-- A choice of object of `D` whose image realizes an object in the essential image of `j`.
@@ -95,10 +97,10 @@ theorem natTrans_ext_of_essImage (hG : ∀ {U : C}, G.obj (op U) → j.essImage 
   obtain ⟨B, ⟨e⟩⟩ := hG t
   change α.app (op U) t = β.app (op U) t
   have ht : G.map e.inv.op (G.map e.hom.op t) = t := by
-    rw [← Functor.map_comp_apply, ← op_comp, e.inv_hom_id, op_id,
-      Functor.map_id_apply]
-  have h1 := NatTrans.naturality_apply α e.inv.op (G.map e.hom.op t)
-  have h2 := NatTrans.naturality_apply β e.inv.op (G.map e.hom.op t)
+    rw [← CategoryTheory.Functor.map_comp_apply, ← CategoryTheory.op_comp, e.inv_hom_id, CategoryTheory.op_id,
+      CategoryTheory.Functor.map_id_apply]
+  have h1 := CategoryTheory.NatTrans.naturality_apply α e.inv.op (G.map e.hom.op t)
+  have h2 := CategoryTheory.NatTrans.naturality_apply β e.inv.op (G.map e.hom.op t)
   rw [ht] at h1 h2
   rw [h1, h2, hres B]
 
@@ -123,12 +125,12 @@ private theorem transport_naturality (γ : j.op ⋙ G ⟶ j.op ⋙ G') {U V : C�
     Quiver.Hom.unop_inj (by rw [hk]; simp)
   have htgtMor : (e'.inv ≫ j.map k).op = e.inv.op ≫ f :=
     Quiver.Hom.unop_inj (by rw [hk]; simp)
-  have hnat := NatTrans.naturality_apply γ k.op (G.map e.hom.op t)
-  simp only [Functor.comp_map, Functor.op_map, Quiver.Hom.unop_op] at hnat
+  have hnat := CategoryTheory.NatTrans.naturality_apply γ k.op (G.map e.hom.op t)
+  simp only [CategoryTheory.Functor.comp_map, CategoryTheory.Functor.op_map, Quiver.Hom.unop_op] at hnat
   have hsrc : G.map (j.map k).op (G.map e.hom.op t) = G.map e'.hom.op (G.map f t) := by
-    rw [← Functor.map_comp_apply, ← Functor.map_comp_apply, ← op_comp, hsrcMor]
+    rw [← CategoryTheory.Functor.map_comp_apply, ← CategoryTheory.Functor.map_comp_apply, ← CategoryTheory.op_comp, hsrcMor]
   rw [hsrc] at hnat
-  rw [hnat, ← Functor.map_comp_apply, ← Functor.map_comp_apply, ← op_comp,
+  rw [hnat, ← CategoryTheory.Functor.map_comp_apply, ← CategoryTheory.Functor.map_comp_apply, ← CategoryTheory.op_comp,
     htgtMor]
 
 variable [j.Full] [j.Faithful]
@@ -153,11 +155,11 @@ omit [j.Faithful] in
 /-- The extension restricts back to `γ` on the image of `j`. -/
 theorem whiskerLeft_extendNatTrans (hG : ∀ U : Cᵒᵖ, G.obj U → j.essImage U.unop)
     (γ : j.op ⋙ G ⟶ j.op ⋙ G') :
-    Functor.whiskerLeft j.op (extendNatTrans G G' hG γ) = γ := by
+    CategoryTheory.Functor.whiskerLeft j.op (extendNatTrans G G' hG γ) = γ := by
   ext ⟨B⟩ t
   have h := hG (op (j.obj B)) t
   simpa [extendApp] using (transport_naturality G G' γ (𝟙 (op (j.obj B))) (imgIso h)
-    (Iso.refl _) (j.preimage (imgIso h).inv) (by simp) t).symm
+    (CategoryTheory.Iso.refl _) (j.preimage (imgIso h).inv) (by simp) t).symm
 
 end Presheaf
 
@@ -229,7 +231,7 @@ noncomputable def extend (H : Dᵒᵖ ⥤ Type w) : Cᵒᵖ ⥤ Type w where
     · exact Subsingleton.elim _ _
     · refine heq_of_eq ?_
       change H.map (srcHom hsupp (𝟙 U) s).op x = x
-      rw [srcHom_id, op_id]
+      rw [srcHom_id, CategoryTheory.op_id]
       simp
   map_comp f g := by
     ext ⟨s, x⟩
@@ -237,7 +239,7 @@ noncomputable def extend (H : Dᵒᵖ ⥤ Type w) : Cᵒᵖ ⥤ Type w where
     · refine heq_of_eq ?_
       change H.map (srcHom hsupp (f ≫ g) s).op x =
         H.map (srcHom hsupp g (F.map f s)).op (H.map (srcHom hsupp f s).op x)
-      rw [← Functor.map_comp_apply, ← op_comp, srcHom_comp]
+      rw [← CategoryTheory.Functor.map_comp_apply, ← CategoryTheory.op_comp, srcHom_comp]
 
 /-- The sections of `extend F j hsupp H` over `U`. -/
 theorem extend_obj (H : Dᵒᵖ ⥤ Type w) (U : Cᵒᵖ) :
@@ -282,12 +284,12 @@ omit [j.Faithful] in
 include hmem hsupp in
 /-- Pushing a sieve on an object of `D` forward and pulling it back recovers it, and — because
 the essential image is closed under morphisms into it — so does the other composite. -/
-theorem functorPushforward_functorPullback_of_essImage {A : D} (T : Sieve (j.obj A)) :
+theorem functorPushforward_functorPullback_of_essImage {A : D} (T : CategoryTheory.Sieve (j.obj A)) :
     (T.functorPullback j).functorPushforward j = T := by
-  refine Sieve.ext fun V g ↦ ⟨?_, fun hg ↦ ?_⟩
+  refine CategoryTheory.Sieve.ext fun V g ↦ ⟨?_, fun hg ↦ ?_⟩
   · rintro ⟨B, k, a, hk, rfl⟩
     exact T.downward_closed hk a
-  · obtain ⟨B, ⟨ε⟩⟩ := essImage_of_hom hmem hsupp g ⟨A, ⟨Iso.refl _⟩⟩
+  · obtain ⟨B, ⟨ε⟩⟩ := essImage_of_hom hmem hsupp g ⟨A, ⟨CategoryTheory.Iso.refl _⟩⟩
     refine ⟨B, j.preimage (ε.hom ≫ g), ε.inv, ?_, by rw [j.map_preimage]; simp⟩
     change T.arrows (j.map (j.preimage (ε.hom ≫ g)))
     rw [j.map_preimage]
@@ -295,7 +297,7 @@ theorem functorPushforward_functorPullback_of_essImage {A : D} (T : Sieve (j.obj
 
 /-- For an object of `D`, the object chosen over its image is canonically isomorphic to it. -/
 noncomputable def srcIsoSelf (B : D) (s : F.obj (op (j.obj B))) : srcObj hsupp s ≅ B :=
-  (Functor.FullyFaithful.ofFullyFaithful j).preimageIso (srcIso hsupp s)
+  (CategoryTheory.Functor.FullyFaithful.ofFullyFaithful j).preimageIso (srcIso hsupp s)
 
 /-- The image under `j` of `srcIsoSelf hsupp B s` is `srcIso hsupp s`. -/
 theorem map_srcIsoSelf_hom (B : D) (s : F.obj (op (j.obj B))) :
@@ -309,3 +311,4 @@ end Stacks.Topos.Subterminal
 end CategoryTheory
 
 end
+end Stacks

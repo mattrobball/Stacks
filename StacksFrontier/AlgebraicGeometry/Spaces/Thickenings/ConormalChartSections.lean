@@ -95,15 +95,17 @@ assertion of either.
 * [Stacks Project, Tag 05ZK](https://stacks.math.columbia.edu/tag/05ZK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X : AlgebraicSpaces B S hS}
 
 /-- **The defining ideal of a closed subspace at a presented chart thickening.**  Let `Z ⊆ X` be
@@ -129,7 +131,7 @@ theorem definingIdealAt_eq_ker_of_isPullback (Z : ClosedSubspaces B S hS X.obj)
     refine yoneda.map_injective ?_
     rw [Functor.map_comp, Functor.map_preimage]
     exact hsq.lift_fst _ _ _
-  rw [definingIdealAt_eq_ker B S hS X Z U, ← Scheme.Γ_map_op]
+  rw [definingIdealAt_eq_ker B S hS X Z U, ← AlgebraicGeometry.Scheme.Γ_map_op]
   refine le_antisymm ?_ ?_
   · exact hm ▸ ker_le_ker_comp B S hS _ (Z.property.2.rep.snd U.obj.hom)
   · exact hn ▸ ker_le_ker_comp B S hS _ incl
@@ -149,7 +151,7 @@ def firstOrderConormalChartSectionsIso (Z : ClosedSubspaces B S hS X.obj)
       ((modulePullback B S hS (subspaceInclusion B S hS X Z) ⋙
           modulePushforward B S hS (subspaceInclusion B S hS X Z)).obj
         (definingIdealSheaf B S hS X Z).toSheafOfModules).val.obj (op U) :=
-  (SheafOfModules.evaluation _ (op U)).mapIso (firstOrderConormalModuleIso B S hS Z hZ)
+  (_root_.SheafOfModules.evaluation _ (op U)).mapIso (firstOrderConormalModuleIso B S hS Z hZ)
 
 /-- **The characterising property of
 `AlgebraicGeometry.Space.firstOrderConormalChartSectionsIso`.**  The conormal section attached to
@@ -188,7 +190,7 @@ def conormalChartSectionsIso (Z : ClosedSubspaces B S hS X.obj)
   firstOrderConormalChartSectionsIso B S hS Z hZ U ≪≫
     eqToIso (congrArg (fun N : Modules.{u, u} B S hS X.obj X.property ↦ N.val.obj (op U))
       (modulePushforward_conormalModule_eq B S hS Z).symm) ≪≫
-    (SheafOfModules.evaluation _ (op U)).mapIso
+    (_root_.SheafOfModules.evaluation _ (op U)).mapIso
       ((modulePushforwardChartIso B S hS (subspaceInclusion B S hS X Z) Z.property.2.rep).app
         (conormalModule B S hS X Z))
 
@@ -218,3 +220,4 @@ def conormalChartKerEquiv (Z : ClosedSubspaces B S hS X.obj)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

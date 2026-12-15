@@ -99,11 +99,11 @@ two spellings are different types.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open CategoryTheory.AlternatingCech
+open _root_.Stacks.CategoryTheory.AlternatingCech
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -118,7 +118,7 @@ attribute [local instance]
   monoSubmoduleι
 
 variable (Y : Scheme.{u}) {r : ℕ}
-  (f : Fin r → Presheaf.globalSections
+  (f : Fin r → CategoryTheory.Presheaf.globalSections
     ((_root_.Stacks.SheafOfModules.opensRingedSite Y.sheaf).O.obj ⋙ forget CommRingCat.{u}))
   (ℱ : Y.Modules)
 
@@ -127,8 +127,8 @@ small Zariski site of `Y`; this ascribes its type in the scheme's own presentati
 category of modules, so that the submodules and quotients below, which are stated there, compose
 with it without a transport. -/
 def koszulGenMul (n : ℕ) (i : Fin r) : ℱ ⟶ ℱ :=
-  RingedSite.koszulScalarOn (_root_.Stacks.SheafOfModules.opensRingedSite Y.sheaf) f
-    (RingedSite.koszulGenExp n i) ℱ
+  AlgebraicGeometry.RingedSite.koszulScalarOn (_root_.Stacks.SheafOfModules.opensRingedSite Y.sheaf) f
+    (AlgebraicGeometry.RingedSite.koszulGenExp n i) ℱ
 
 /-- **The chosen global sections of `𝒪_Y`**, read in `Γ(Y, ⊤)`: the ringed-site datum
 `AlgebraicGeometry.RingedSite.globalSectionVal` evaluated at the terminal open. -/
@@ -138,12 +138,12 @@ def koszulGlobalGenerator (i : Fin r) : Γ(Y, ⊤) :=
 /-- Restricting the `i`-th generator from `Γ(Y, ⊤)` to an affine open is its value there. -/
 theorem globalRes_koszulGlobalGenerator (U : Y.affineOpens) (i : Fin r) :
     globalRes U (koszulGlobalGenerator Y f i) = globalSectionOver Y (f i) U.val :=
-  RingedSite.globalSectionVal_map (f i) (homOfLE (le_top (a := U.val))).op
+  AlgebraicGeometry.RingedSite.globalSectionVal_map (f i) (homOfLE (le_top (a := U.val))).op
 
 /-- The value over an affine open of the monomial of the `i`-th generator is the `(n+1)`-st power
 of the restriction of that generator. -/
 theorem koszulValueOver_eq_globalRes_pow (U : Y.affineOpens) (n : ℕ) (i : Fin r) :
-    koszulValueOver Y f (RingedSite.koszulGenExp n i) U.val =
+    koszulValueOver Y f (AlgebraicGeometry.RingedSite.koszulGenExp n i) U.val =
       globalRes U (koszulGlobalGenerator Y f i) ^ (n + 1) :=
   (koszulValueOver_koszulGenExp Y f n U.val i).trans
     (congrArg (fun c => c ^ (n + 1)) (globalRes_koszulGlobalGenerator Y f U i).symm)
@@ -193,8 +193,8 @@ private theorem koszulGenMul_app_apply (U : Y.affineOpens) (n : ℕ) (i : Fin r)
     (x : ℱ.val.obj (op U.val)) :
     ((koszulGenMul Y f ℱ n i).val.app (op U.val)).hom x =
       globalRes U (koszulGlobalGenerator Y f i) ^ (n + 1) • x :=
-  (RingedSite.koszulScalarOn_app (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f
-      (RingedSite.koszulGenExp n i) ℱ (op U.val) x).trans
+  (AlgebraicGeometry.RingedSite.koszulScalarOn_app (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f
+      (AlgebraicGeometry.RingedSite.koszulGenExp n i) ℱ (op U.val) x).trans
     (congrArg (fun c : Γ(Y, U.val) => c • x) (koszulValueOver_eq_globalRes_pow Y f U n i))
 
 /-- **Multiplication by `f_i^{n+1}` carries a section over an arbitrary open into the subsheaf
@@ -228,11 +228,11 @@ theorem koszulGenMul_app_mem_globalSpanMultiple (n : ℕ) (i : Fin r)
 
 /-- The Koszul complex with coefficients in `ℱ`, read in `Y.Modules`. -/
 def koszulComplexOn (n : ℕ) : CochainComplex Y.Modules ℤ :=
-  RingedSite.koszulPowerComplexOn (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f ℱ n
+  AlgebraicGeometry.RingedSite.koszulPowerComplexOn (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f ℱ n
 
 /-- The generator map `ℱ^r ⟶ ℱ`, `(x_i) ↦ ∑_i f_i^{n+1} x_i`, read in `Y.Modules`. -/
 def koszulGenMap (n : ℕ) : (∏ᶜ fun _ : Fin r => ℱ) ⟶ ℱ :=
-  RingedSite.koszulGeneratorsMap (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f n ℱ
+  AlgebraicGeometry.RingedSite.koszulGeneratorsMap (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f n ℱ
 
 /-- The inclusion of the `i`-th factor of `ℱ^r`, read in `Y.Modules`. -/
 def koszulGenSingle (i : Fin r) : ℱ ⟶ (∏ᶜ fun _ : Fin r => ℱ) :=
@@ -325,43 +325,43 @@ theorem prev_top_eq_pred : (ComplexShape.up ℤ).prev ((r : ℤ) - 1 + 1) = (r :
 /-- The differential out of the top degree of the Koszul complex vanishes. -/
 theorem koszulComplexOn_d_top_eq_zero (n : ℕ) :
     (koszulComplexOn Y f ℱ n).d ((r : ℤ) - 1 + 1) ((r : ℤ) - 1 + 1 + 1) = 0 :=
-  RingedSite.koszulPowerComplexOn_d_top_eq_zero'
+  AlgebraicGeometry.RingedSite.koszulPowerComplexOn_d_top_eq_zero'
     (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f n ℱ
 
 /-- The top-degree term of the Koszul complex, projected onto its unique factor `ℱ`. -/
 def koszulTopProjOn (n : ℕ) : (koszulComplexOn Y f ℱ n).X ((r : ℤ) - 1 + 1) ⟶ ℱ :=
-  RingedSite.koszulTopProj (Stacks.SheafOfModules.opensRingedSite Y.sheaf) r ℱ
+  AlgebraicGeometry.RingedSite.koszulTopProj (Stacks.SheafOfModules.opensRingedSite Y.sheaf) r ℱ
 
 /-- The projection of the top-degree term of the Koszul complex onto `ℱ` is an isomorphism. -/
 instance isIso_koszulTopProjOn (n : ℕ) : IsIso (koszulTopProjOn Y f ℱ n) :=
-  RingedSite.isIso_koszulTopProj (Stacks.SheafOfModules.opensRingedSite Y.sheaf) r ℱ
+  AlgebraicGeometry.RingedSite.isIso_koszulTopProj (Stacks.SheafOfModules.opensRingedSite Y.sheaf) r ℱ
 
 /-- The last differential of the Koszul complex, read into `ℱ` through the top projection, is the
 top differential of `KoszulTopCohomologySheaf.lean`. -/
 theorem d_comp_koszulTopProjOn (n : ℕ) :
     (koszulComplexOn Y f ℱ n).d ((r : ℤ) - 1) ((r : ℤ) - 1 + 1) ≫ koszulTopProjOn Y f ℱ n =
-      RingedSite.koszulTopDifferential (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f n ℱ :=
+      AlgebraicGeometry.RingedSite.koszulTopDifferential (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f n ℱ :=
   congrArg (fun φ => φ ≫ koszulTopProjOn Y f ℱ n)
-    (AlternatingCech.complex_d
-      (RingedSite.koszulPowerFunctorOn (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f ℱ n)
+    (complex_d
+      (AlgebraicGeometry.RingedSite.koszulPowerFunctorOn (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f ℱ n)
       ((r : ℤ) - 1))
 
 /-- The sign-weighted reindexing from `ℱ^r` to the term of the Koszul complex below the top
 degree, read in `Y.Modules`. -/
 def koszulToCoIdx (n : ℕ) :
     (∏ᶜ fun _ : Fin r => ℱ) ⟶ (koszulComplexOn Y f ℱ n).X ((r : ℤ) - 1) :=
-  RingedSite.toCoIdxProduct (Stacks.SheafOfModules.opensRingedSite Y.sheaf) r ℱ
+  AlgebraicGeometry.RingedSite.toCoIdxProduct (Stacks.SheafOfModules.opensRingedSite Y.sheaf) r ℱ
 
 /-- The sign-weighted reindexing in the other direction, read in `Y.Modules`. -/
 def koszulFromCoIdx (n : ℕ) :
     (koszulComplexOn Y f ℱ n).X ((r : ℤ) - 1) ⟶ (∏ᶜ fun _ : Fin r => ℱ) :=
-  RingedSite.fromCoIdxProduct (Stacks.SheafOfModules.opensRingedSite Y.sheaf) r ℱ
+  AlgebraicGeometry.RingedSite.fromCoIdxProduct (Stacks.SheafOfModules.opensRingedSite Y.sheaf) r ℱ
 
 /-- **The last differential of the Koszul complex factors through the generator map.** -/
 theorem koszulFromCoIdx_comp_koszulGenMap (n : ℕ) :
     koszulFromCoIdx Y f ℱ n ≫ koszulGenMap Y f ℱ n =
       (koszulComplexOn Y f ℱ n).d ((r : ℤ) - 1) ((r : ℤ) - 1 + 1) ≫ koszulTopProjOn Y f ℱ n :=
-  (RingedSite.koszulTopDifferential_comp_eq
+  (AlgebraicGeometry.RingedSite.koszulTopDifferential_comp_eq
     (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f n ℱ).trans
       (d_comp_koszulTopProjOn Y f ℱ n).symm
 
@@ -372,7 +372,7 @@ theorem koszulToCoIdx_comp_d_comp_koszulTopProjOn (n : ℕ) :
           koszulTopProjOn Y f ℱ n) =
       koszulGenMap Y f ℱ n :=
   (congrArg (fun φ => koszulToCoIdx Y f ℱ n ≫ φ) (d_comp_koszulTopProjOn Y f ℱ n)).trans
-    (RingedSite.koszulGeneratorsMap_eq_comp
+    (AlgebraicGeometry.RingedSite.koszulGeneratorsMap_eq_comp
       (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f n ℱ)
 
 /-- **The last differential is killed by the projection onto
@@ -473,7 +473,7 @@ of the complexes `K(𝒪_Y, f_1^{n+1}, …, f_r^{n+1}) ⊗ ℱ` whose transition
 transitions. This is the tower of the Koszul formula of [Stacks, Tag 0A0E], up to the shift by
 `r` that `AlgebraicGeometry.RingedSite.koszulTensorDualSystemCoefficientIso` carries. -/
 def koszulDualTowerOn : ℕᵒᵖ ⥤ CochainComplex Y.Modules ℤ :=
-  RingedSite.koszulDualSystemOn (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f ℱ
+  AlgebraicGeometry.RingedSite.koszulDualSystemOn (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f ℱ
 
 /-- The level `n` of the dual Koszul tower is the complex `koszulComplexOn Y f ℱ n`. -/
 @[simp]
@@ -483,14 +483,14 @@ theorem koszulDualTowerOn_obj (n : ℕ) :
 
 /-- The one-step transition of the dual Koszul tower, read in `Y.Modules`. -/
 def koszulDualMapOn (m : ℕ) : koszulComplexOn Y f ℱ (m + 1) ⟶ koszulComplexOn Y f ℱ m :=
-  RingedSite.koszulDualComplexOnMap (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f ℱ m
+  AlgebraicGeometry.RingedSite.koszulDualComplexOnMap (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f ℱ m
 
 /-- The transition of the dual Koszul tower from level `m + 1` to level `m` is
 `koszulDualMapOn Y f ℱ m`. -/
 theorem koszulDualTowerOn_map_succ (m : ℕ) :
     (koszulDualTowerOn Y f ℱ).map (homOfLE (Nat.le_add_right m 1)).op =
       koszulDualMapOn Y f ℱ m :=
-  RingedSite.koszulDualSystemOn_map_succ (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f ℱ m
+  AlgebraicGeometry.RingedSite.koszulDualSystemOn_map_succ (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f ℱ m
 
 /-- **The transition of the dual Koszul tower is the identity on the top-degree factor.** The
 factor is indexed by the full subset, whose complement is empty, so the monomial by which the
@@ -498,15 +498,15 @@ transition multiplies it is the empty one. -/
 theorem koszulDualMapOn_f_top_comp_koszulTopProjOn (m : ℕ) :
     (koszulDualMapOn Y f ℱ m).f ((r : ℤ) - 1 + 1) ≫ koszulTopProjOn Y f ℱ m =
       koszulTopProjOn Y f ℱ (m + 1) :=
-  have hone : (RingedSite.koszulDualTransOn
+  have hone : (AlgebraicGeometry.RingedSite.koszulDualTransOn
         (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f ℱ m).app
-      (AlternatingCech.topIdx r).val = 𝟙 ℱ :=
-    (RingedSite.koszulScalarOn_congr (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f
+      (topIdx r).val = 𝟙 ℱ :=
+    (AlgebraicGeometry.RingedSite.koszulScalarOn_congr (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f
       (e' := 0) (fun i => by simp) ℱ).trans
-        (RingedSite.koszulScalarOn_zero (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f ℱ)
-  (AlternatingCech.mapX_comp_pi
-      (RingedSite.koszulDualTransOn (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f ℱ m)
-      (AlternatingCech.topIdx r)).trans
+        (AlgebraicGeometry.RingedSite.koszulScalarOn_zero (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f ℱ)
+  (mapX_comp_pi
+      (AlgebraicGeometry.RingedSite.koszulDualTransOn (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f ℱ m)
+      (topIdx r)).trans
     ((congrArg (fun φ => koszulTopProjOn Y f ℱ (m + 1) ≫ φ) hone).trans (Category.comp_id _))
 
 /-- **The comparison of the top cohomology sheaves with the quotient tower is a morphism of

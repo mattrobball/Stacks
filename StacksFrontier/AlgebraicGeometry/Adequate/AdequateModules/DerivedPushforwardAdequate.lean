@@ -67,7 +67,7 @@ universe u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
 
 attribute [local instance] Stacks.Cohomology.FreeYonedaUnivLE.enoughInjectives_essentiallySmallSite
   Stacks.Cohomology.FreeYonedaUnivLE.hasExt_essentiallySmallSite
@@ -83,14 +83,14 @@ theorem BigSite.rightAcyclic_restrictModuleOfSheaf_of_isAdequate
     [HasDerivedCategory (SheafOfModules.{u} B.structureSheaf)]
     [HasDerivedCategory (SheafOfModules.{u} S.ringCatSheaf)]
     (F : SheafOfModules.{u} B.structureSheaf) (hF : IsAdequate B F) :
-    B.restrictModuleOfSheaf.rightAcyclic F := by
+    (CategoryTheory.Functor.rightAcyclic B.restrictModuleOfSheaf F) := by
   let := HasDerivedCategory.standard (Sheaf B.topology AddCommGrpCat.{u})
   let := HasDerivedCategory.standard (Sheaf (Opens.grothendieckTopology S) AddCommGrpCat.{u})
   rw [Stacks.DerivedIndexing.rightAcyclic_iff_forall_nat]
   intro n hn
   let T := SheafOfModules.toSheaf.{u} S.ringCatSheaf
   have hFG : ∀ I : SheafOfModules.{u} B.structureSheaf, Injective I →
-      B.zariskiRestriction.rightAcyclic ((SheafOfModules.toSheaf B.structureSheaf).obj I) := by
+      (CategoryTheory.Functor.rightAcyclic B.zariskiRestriction ((SheafOfModules.toSheaf B.structureSheaf).obj I)) := by
     intro I hI
     rw [Stacks.DerivedIndexing.rightAcyclic_iff_forall_nat]
     intro q hq
@@ -107,7 +107,7 @@ theorem BigSite.rightAcyclic_restrictModuleOfSheaf_of_isAdequate
         (((Stacks.Cohomology.rightDerivedIsoOfFunctorIso hcomp n).app F).trans
           (Stacks.Cohomology.AffineComparison.rightDerivedCollapseIso
             (SheafOfModules.toSheaf B.structureSheaf) B.zariskiRestriction hFG F
-            (Functor.rightAcyclic_of_exact _ F) n)))
+            (CategoryTheory.Functor.rightAcyclic_of_exact _ F) n)))
   refine (IsZero.iff_id_eq_zero _).2 (T.map_injective ?_)
   rw [T.map_id, T.map_zero]
   exact hz.eq_of_src _ _
@@ -115,17 +115,17 @@ theorem BigSite.rightAcyclic_restrictModuleOfSheaf_of_isAdequate
 /-! ### Homology isomorphisms of complexes of `𝒪_S`-modules are detected on affine opens -/
 
 /-- The coverings of an open of a scheme by affine opens, as a cofinal system of coverings. -/
-def _root_.AlgebraicGeometry.Scheme.affineCoveringSystem (X : Scheme.{u}) (V : X.Opens) :
+def _root_.Stacks.AlgebraicGeometry.Scheme.affineCoveringSystem (X : Scheme.{u}) (V : X.Opens) :
     Stacks.Cohomology.CofinalCoveringSystem (Opens.grothendieckTopology ↥X) V where
-  cov := X.affineCoverings V
-  isCover _ h := X.sieve₀_mem_of_mem_affineCoverings h
-  cofinal 𝒰 h𝒰 := X.exists_mem_affineCoverings_nonempty_hom 𝒰 h𝒰
+  cov := (AlgebraicGeometry.Scheme.affineCoverings X V)
+  isCover _ h := (AlgebraicGeometry.Scheme.sieve₀_mem_of_mem_affineCoverings X h)
+  cofinal 𝒰 h𝒰 := (AlgebraicGeometry.Scheme.exists_mem_affineCoverings_nonempty_hom X 𝒰 h𝒰)
 
 /-- **A map of complexes of `𝒪_X`-modules on a scheme is an isomorphism on the degree-`j`
 homology sheaves as soon as it is so on the homology of the sections over every affine open.**
 The homology sheaf is the sheafification of the presheaf-level homology, and a map of presheaves
 which is bijective on the affine opens, a basis of the topology, is locally bijective. -/
-theorem _root_.AlgebraicGeometry.Scheme.isIso_homologyMap_of_isIso_evaluation_affine
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isIso_homologyMap_of_isIso_evaluation_affine
     (X : Scheme.{u}) {M N : CochainComplex (SheafOfModules.{u} X.ringCatSheaf) ℤ} (g : M ⟶ N)
     (j : ℤ)
     (hg : ∀ V : X.Opens, IsAffineOpen V →
@@ -135,12 +135,12 @@ theorem _root_.AlgebraicGeometry.Scheme.isIso_homologyMap_of_isIso_evaluation_af
     IsIso ((HomologicalComplex.homologyFunctor _ (.up ℤ) j).map g) := by
   rw [Stacks.Cohomology.isIso_homologyMap_iff_w]
   refine Stacks.Cohomology.w_of_cofinal_local_isomorphisms (Opens.grothendieckTopology ↥X)
-    X.affineOpens (fun U ↦ ⟨X.affineZeroHypercover U, X.affineZeroHypercover_sieve₀_mem U,
-      fun i ↦ X.isAffineOpen_affineZeroHypercover_X U i⟩)
-    (fun V _ ↦ X.affineCoveringSystem V) _ (fun V _ ↦ ⟨_, _, 𝟙 _, Category.comp_id _,
+    X.affineOpens (fun U ↦ ⟨(AlgebraicGeometry.Scheme.affineZeroHypercover X U), (AlgebraicGeometry.Scheme.affineZeroHypercover_sieve₀_mem X U),
+      fun i ↦ (AlgebraicGeometry.Scheme.isAffineOpen_affineZeroHypercover_X X U i)⟩)
+    (fun V _ ↦ (AlgebraicGeometry.Scheme.affineCoveringSystem X V)) _ (fun V _ ↦ ⟨_, _, 𝟙 _, Category.comp_id _,
       MorphismProperty.id_mem _ _, fun 𝒰 h𝒰 i ↦ ?_⟩)
   exact Stacks.Cohomology.isIso_presheaf_homologyMap_app_of_evaluation X.ringCatSheaf g j _
-    (hg _ (X.isAffineOpen_of_mem_affineCoverings h𝒰 i))
+    (hg _ ((AlgebraicGeometry.Scheme.isAffineOpen_of_mem_affineCoverings X h𝒰 i)))
 
 /-! ### Truncation and sections over an affine object -/
 
@@ -232,7 +232,7 @@ private theorem BigSite.isIso_homologyMap_restrictModuleOfSheaf_of_truncGE
     (n : ℤ) (hn : 1 - n ≤ (m : ℤ)) :
     IsIso ((HomologicalComplex.homologyFunctor _ (.up ℤ) n).map
       ((B.restrictModuleOfSheaf.mapHomologicalComplex (.up ℤ)).map t)) := by
-  refine S.isIso_homologyMap_of_isIso_evaluation_affine _ n (fun V hV ↦ ?_)
+  refine (AlgebraicGeometry.Scheme.isIso_homologyMap_of_isIso_evaluation_affine S _ n (fun V hV ↦ ?_))
   have : IsAffine (B.opensToBig.obj V).left.obj := hV
   let G := B.restrictModuleOfSheaf
   let E := _root_.SheafOfModules.evaluation S.ringCatSheaf (op V)
@@ -259,14 +259,14 @@ private theorem BigSite.nonempty_homology_derivedZariskiPushforward_iso_of_isKIn
       (Stacks.SheafOfModules.Tensor.ringSheaf B.ringedSite.toRingedTopos.O)) ℤ) [I.IsKInjective]
     (e : DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ _).obj I) ≅ K) (n : ℤ) :
     Nonempty ((DerivedCategory.homologyFunctor (SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.toRingedTopos.O)) n).obj
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O)) n).obj
         (B.derivedZariskiPushforward.obj K) ≅
       ((B.restrictModuleOfSheaf.mapHomologicalComplex (.up ℤ)).obj I).homology n) := by
   let f := B.zariskiRingedToposHom
   let A := SheafOfModules.{u}
     (Stacks.SheafOfModules.Tensor.ringSheaf B.ringedSite.toRingedTopos.O)
   let G : A ⥤ SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.toRingedTopos.O) :=
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O) :=
     B.zariskiRingedSiteHom.toRingedToposSiteHom.pushforwardTopos
   let eG : f.pushforwardModules ≅ G := B.zariskiRingedSiteHom.pushforwardToposIsoGeneral
   have : G.Additive := BigSite.additive_restrictModuleOfSheaf B
@@ -278,7 +278,7 @@ private theorem BigSite.nonempty_homology_derivedZariskiPushforward_iso_of_isKIn
     Stacks.Cohomology.UnboundedComplexes.isIso_app_of_isKInjective _ DerivedCategory.Qh _ α I
       inferInstance
   let Hn := DerivedCategory.homologyFunctor (SheafOfModules.{u}
-    (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.toRingedTopos.O)) n
+    (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O)) n
   exact ⟨Hn.mapIso (B.derivedZariskiPushforward.mapIso e.symm) ≪≫
     Hn.mapIso (asIso (α.app ((HomotopyCategory.quotient A _).obj I))).symm ≪≫
     (DerivedCategory.homologyFunctorFactorsh _ n).app _ ≪≫
@@ -295,7 +295,7 @@ private def homologyIsoOfIsoTruncGE {C : Type*} [Category C] [Abelian C]
     (DerivedCategory.homologyFunctor C q).obj K ≅ J.homology q :=
   @asIso _ _ _ _ ((DerivedCategory.homologyFunctor C q).map
       ((DerivedCategory.TStructure.t.truncGEπ a).app K))
-      (DerivedCategory.isIso_homologyMap_truncGEπ_app a q hq K) ≪≫
+      (Root.DerivedCategory.isIso_homologyMap_truncGEπ_app a q hq K) ≪≫
     (DerivedCategory.homologyFunctor C q).mapIso φ ≪≫
     (DerivedCategory.homologyFunctorFactors C q).app J
 
@@ -324,7 +324,7 @@ theorem BigSite.nonempty_homology_derivedZariskiPushforward_iso
       (Stacks.SheafOfModules.Tensor.ringSheaf B.ringedSite.toRingedTopos.O)))
     (hK : DerivedCategoryB.derivedCategoryB (adequate.{u, u} B) K) (n : ℤ) :
     Nonempty ((DerivedCategory.homologyFunctor (SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.toRingedTopos.O)) n).obj
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O)) n).obj
         (B.derivedZariskiPushforward.obj K) ≅
       B.zariskiRingedSiteHom.toRingedToposSiteHom.pushforwardTopos.obj
         ((DerivedCategory.homologyFunctor (SheafOfModules.{u}
@@ -332,7 +332,7 @@ theorem BigSite.nonempty_homology_derivedZariskiPushforward_iso
   let A := SheafOfModules.{u}
     (Stacks.SheafOfModules.Tensor.ringSheaf B.ringedSite.toRingedTopos.O)
   let G : A ⥤ SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.toRingedTopos.O) :=
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O) :=
     B.zariskiRingedSiteHom.toRingedToposSiteHom.pushforwardTopos
   have : G.Additive := BigSite.additive_restrictModuleOfSheaf B
   have : PreservesFiniteLimits G := BigSite.preservesFiniteLimits_restrictModuleOfSheaf B
@@ -361,10 +361,10 @@ theorem BigSite.nonempty_homology_derivedZariskiPushforward_iso
       (inferInstanceAs J.IsKInjective) m e ε t ht' n (by omega)
   let e₂ : ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj J).homology n ≅
       G.obj (J.homology n) :=
-    G.homologyMapIsoOfRightAcyclic J (-(m : ℤ))
+    (CategoryTheory.Functor.homologyMapIsoOfRightAcyclic G J (-(m : ℤ))
       (fun k ↦ Stacks.BoundedBelowEdge.rightAcyclic_of_injective G (J.X k))
       (fun q ↦ B.rightAcyclic_restrictModuleOfSheaf_of_isAdequate _
-        (B.isAdequate_homology_of_iso_truncGE K hK (-(m : ℤ)) J φ q)) n
+        (B.isAdequate_homology_of_iso_truncGE K hK (-(m : ℤ)) J φ q)) n)
   exact ⟨e₁ ≪≫ @asIso _ _ _ _ _ ha ≪≫ e₂ ≪≫
     G.mapIso (homologyIsoOfIsoTruncGE K (by omega) φ).symm⟩
 
@@ -378,7 +378,7 @@ theorem BigSite.isQuasicoherent_homology_derivedZariskiPushforward
     (hK : DerivedCategoryB.derivedCategoryB (adequate.{u, u} B) K) (n : ℤ) :
     SheafOfModules.isQuasicoherent S.ringCatSheaf
       ((DerivedCategory.homologyFunctor (SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.toRingedTopos.O)) n).obj
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O)) n).obj
         (B.derivedZariskiPushforward.obj K)) := by
   obtain ⟨e⟩ := B.nonempty_homology_derivedZariskiPushforward_iso K hK n
   exact (SheafOfModules.isQuasicoherent S.ringCatSheaf).prop_of_iso e.symm

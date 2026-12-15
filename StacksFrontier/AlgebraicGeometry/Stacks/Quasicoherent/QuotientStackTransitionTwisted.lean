@@ -30,19 +30,21 @@ by any 1-morphism `π : 𝒮_P ⟶ [U/R]` together with a vertical 2-isomorphism
 * [Stacks Project, Tag 076R](https://stacks.math.columbia.edu/tag/076R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
   {P : AlgebraicSpaces C S hS} (a : P ⟶ G.arrows)
   (π : (fibredCategory C S hS P.obj).val.obj ⥤ (quotientStack G).obj)
-  (hπ : (fibredCategory C S hS P.obj).val.p.IsFibredOneMorphism (quotientStack G).p π)
+  (hπ : (CategoryTheory.Functor.IsFibredOneMorphism (fibredCategory C S hS P.obj).val.p (quotientStack G).p π))
   (ψ : reindexLeg G a ⋙ (quotientStackSourceLeg G ⋙ quotientStackProj G) ≅ π)
   (hψ : ∀ X, (quotientStack G).p.IsHomLift (𝟙 ((quotientStack G).p.obj (π.obj X)))
     (ψ.inv.app X))
@@ -65,7 +67,7 @@ theorem isHomLift_twistedTargetIso (X : (fibredCategory C S hS P.obj).val.obj) :
       ((reindexLeg G a).obj X)))
     ((quotientStackTwoArrowNat G).app ((reindexLeg G a).obj X))
 
-variable (F : QuotientStackModules G) (hF : F.IsQuasicoherentOnSite)
+variable (F : QuotientStackModules G) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
 
 /-- The comparison map `a^*((x ∘ s)^*ℱ|_{R_étale}) ⟶ π^*ℱ|_{P_étale}` of equation 076R of the
 triangle through `a`, carried by `ψ`. -/
@@ -260,3 +262,4 @@ theorem groupoidPullbackTransition_quotientStackTransition_twisted :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -59,43 +59,45 @@ by `CommAlgCat.standardResolutionULiftTermIso`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
-open scoped ChangeOfRings TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
+open scoped ChangeOfRings _root_.TensorProduct
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space.PolynomialChart
+open scoped _root_.AlgebraicGeometry
 
 variable (Λ : Type u) [CommRing Λ] (B : BigFppfSite.{u})
-  (hS : B.Contains (Spec (CommRingCat.of Λ)))
-  (X : (BigFppfOver B (Spec (CommRingCat.of Λ)) hS)ᵒᵖ ⥤ Type u)
-  (hX : IsAlgebraicSpace B (Spec (CommRingCat.of Λ)) hS X)
+  (hS : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ)))
+  (X : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS)ᵒᵖ ⥤ Type u)
+  (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
 
 /-- The chart `𝐀_{n,U} = Spec(P_{n,U})` of the standard resolution of `𝒪_X(U)` over `Λ`. -/
-abbrev resolutionChart (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X) (n : SimplexCategory) :
+abbrev resolutionChart (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X) (n : SimplexCategory) :
     PolynomialChart Λ B hS X hX :=
   ((standardResolutionChart Λ B hS X hX).obj U).obj n
 
 /-- The lifted ring of functions `ULift Γ(𝐀_{n,U})` of the chart `𝐀_{n,U}`. -/
-abbrev resolutionChartRing (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X)
+abbrev resolutionChartRing (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
     (n : SimplexCategory) : CommRingCat.{u + 1} :=
   (liftedAffinePresheaf Λ B hS X hX).obj (op (resolutionChart Λ B hS X hX U n))
 
 /-- The sections `ULift 𝒪_X(U)` as an algebra over `ULift Λ`, through the structure morphism
 `U ⟶ Spec Λ`: the algebra whose cotangent complex is the term over `U` of `U ↦ L_{𝒪_X(U)/Λ}`. -/
-abbrev liftedSectionsAlgebra (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X) :
+abbrev liftedSectionsAlgebra (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X) :
     CommAlgCat.{u + 1} (ULift.{u + 1} Λ) :=
   (CommAlgCat.uliftBaseFunctor Λ).obj (sectionsAlgebra Λ B hS X U)
 
 /-- The degree `n` term `P'_n` of the standard resolution of `ULift 𝒪_X(U)` over `ULift Λ`. -/
-abbrev resolutionTermAlgebra (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X)
+abbrev resolutionTermAlgebra (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
     (n : SimplexCategory) : CommAlgCat.{u + 1} (ULift.{u + 1} Λ) :=
   (CommAlgCat.standardResolution.{u + 1, u + 1} (ULift.{u + 1} Λ)
     (liftedSectionsAlgebra Λ B hS X U)).left.obj (op n)
 
 /-- The lifted module of differentials `Ω_{ULift Γ(𝐀_{n,U})/ULift Λ}` of the chart `𝐀_{n,U}`. -/
-abbrev resolutionChartDifferentials (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X)
+abbrev resolutionChartDifferentials (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
     (n : SimplexCategory) : ModuleCat.{u + 1} (resolutionChartRing Λ B hS X hX U n) :=
   CommRingCat.KaehlerDifferential
     ((liftedBasePresheafMap Λ B hS X hX).app (op (resolutionChart Λ B hS X hX U n)))
@@ -103,11 +105,11 @@ abbrev resolutionChartDifferentials (U : SmallEtale B (Spec (CommRingCat.of Λ))
 /-- **The lifted ring of functions of the chart `𝐀_{n,U}` is `P'_n`**: `Γ(Spec P_n) = P_n` for the
 standard resolution `P_•` of `𝒪_X(U)` over `Λ`, and the universe lift of `P_n` is the degree `n`
 term of the standard resolution of `ULift 𝒪_X(U)` over `ULift Λ`. -/
-def chartResolutionIso (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X) (n : SimplexCategory) :
+def chartResolutionIso (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X) (n : SimplexCategory) :
     resolutionChartRing Λ B hS X hX U n ≅
       (forget₂ (CommAlgCat.{u + 1} (ULift.{u + 1} Λ)) CommRingCat.{u + 1}).obj
         (resolutionTermAlgebra Λ B hS X U n) :=
-  liftRing.mapIso (Scheme.ΓSpecIso _) ≪≫
+  liftRing.mapIso (AlgebraicGeometry.Scheme.ΓSpecIso _) ≪≫
     (forget₂ (CommAlgCat.{u + 1} (ULift.{u + 1} Λ)) CommRingCat.{u + 1}).mapIso
       (CommAlgCat.standardResolutionULiftTermIso Λ (sectionsAlgebra Λ B hS X U) n.len)
 
@@ -118,21 +120,21 @@ abbrev chartBaseHom :
     CategoryTheory.Sheaf.presheafBaseSheaf.{u + 1, u, u}
         (etaleConstantBasePresheaf Λ B hS ⟨X, hX⟩) ⟶
       CategoryTheory.Sheaf.presheafBaseSheaf.{u + 1, u, u}
-        (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).obj :=
+        (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).obj :=
   ⟨Functor.whiskerRight (etaleConstantStructurePresheafMap Λ B hS X)
     AlgebraicGeometry.SheafOfModules.commRingCatULift.{u, u + 1}⟩
 
 variable {Λ B hS X} in
 /-- The sectionwise algebra of Tag 08SX at `chartBaseHom` over `U` is `ULift 𝒪_X(U)` over `ULift Λ`
 through the structure morphism of `U`. -/
-theorem sectionsAlgebra_chartBaseHom (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X) :
+theorem sectionsAlgebra_chartBaseHom (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X) :
     CategoryTheory.Sheaf.sectionsAlgebra.{u + 1, u, u} ⊥ (chartBaseHom Λ B hS X hX) (op U) =
       liftedSectionsAlgebra Λ B hS X U :=
   rfl
 
 /-- The comparison of `chartResolutionIso` lies over `ULift 𝒪_X(U)`: followed by the augmentation
 of the standard resolution it is pullback of functions along the chart `U ⟶ 𝐀_{n,U}`. -/
-theorem chartResolutionIso_hom_augmentation (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X)
+theorem chartResolutionIso_hom_augmentation (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
     (n : SimplexCategory) :
     (chartResolutionIso Λ B hS X hX U n).hom ≫
         (forget₂ (CommAlgCat.{u + 1} (ULift.{u + 1} Λ)) CommRingCat.{u + 1}).map
@@ -143,9 +145,9 @@ theorem chartResolutionIso_hom_augmentation (U : SmallEtale B (Spec (CommRingCat
     (CommAlgCat.standardResolutionULiftIso_hom_app_comp_augmentation Λ
       (sectionsAlgebra Λ B hS X U) n.len)
   rw [Functor.map_comp] at h1
-  have h2 : (Scheme.ΓSpecIso _).hom ≫ (forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).map
+  have h2 : (AlgebraicGeometry.Scheme.ΓSpecIso _).hom ≫ (forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).map
       ((CommAlgCat.standardResolution.{u, u} Λ (sectionsAlgebra Λ B hS X U)).hom.app (op n)) =
-      Scheme.Γ.map (resolutionChart Λ B hS X hX U n).toAffine.op := by
+      AlgebraicGeometry.Scheme.Γ.map (resolutionChart Λ B hS X hX U n).toAffine.op := by
     have h := appTop_toSpecΓ_specMap
       ((forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).map
         ((CommAlgCat.standardResolution.{u, u} Λ (sectionsAlgebra Λ B hS X U)).hom.app (op n)))
@@ -157,32 +159,32 @@ theorem chartResolutionIso_hom_augmentation (U : SmallEtale B (Spec (CommRingCat
   exact congrArg liftRing.map h2
 
 /-- `chartResolutionIso` sends the image of `ULift Λ` to the image of `ULift Λ`. -/
-theorem chartResolutionIso_hom_basePresheafMap (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X)
+theorem chartResolutionIso_hom_basePresheafMap (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
     (n : SimplexCategory) (r : ULift.{u + 1} Λ) :
     (chartResolutionIso Λ B hS X hX U n).hom
         ((liftedBasePresheafMap Λ B hS X hX).app (op (resolutionChart Λ B hS X hX U n)) r) =
       algebraMap (ULift.{u + 1} Λ) (resolutionTermAlgebra Λ B hS X U n) r := by
-  have h : (Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫
-      Scheme.Γ.map (resolutionChart Λ B hS X hX U n).toBase.op ≫ (Scheme.ΓSpecIso _).hom =
+  have h : (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫
+      AlgebraicGeometry.Scheme.Γ.map (resolutionChart Λ B hS X hX U n).toBase.op ≫ (AlgebraicGeometry.Scheme.ΓSpecIso _).hom =
       CommRingCat.ofHom (algebraMap Λ ((CommAlgCat.standardResolution.{u, u} Λ
         (sectionsAlgebra Λ B hS X U)).left.obj (op n))) := by
-    rw [show (resolutionChart Λ B hS X hX U n).toBase = Spec.map (CommRingCat.ofHom
+    rw [show (resolutionChart Λ B hS X hX U n).toBase = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap Λ ((CommAlgCat.standardResolution.{u, u} Λ
           (sectionsAlgebra Λ B hS X U)).left.obj (op n)))) from specChart_toBase Λ B hS X hX U _]
-    exact (congrArg ((Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫ ·)
-      (Scheme.ΓSpecIso_naturality _)).trans (Iso.inv_hom_id_assoc _ _)
+    exact (congrArg ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫ ·)
+      (AlgebraicGeometry.Scheme.ΓSpecIso_naturality _)).trans (Iso.inv_hom_id_assoc _ _)
   have h' := commRingCat_apply_congr h r.down
   change (CommAlgCat.standardResolutionULiftTermIso Λ (sectionsAlgebra Λ B hS X U) n.len).hom
-      (ULift.up ((Scheme.ΓSpecIso _).hom ((Scheme.Γ.map (resolutionChart Λ B hS X hX U n).toBase.op)
-        ((Scheme.ΓSpecIso (CommRingCat.of Λ)).inv r.down)))) = _
-  rw [show (Scheme.ΓSpecIso _).hom ((Scheme.Γ.map (resolutionChart Λ B hS X hX U n).toBase.op)
-      ((Scheme.ΓSpecIso (CommRingCat.of Λ)).inv r.down)) = _ from h']
+      (ULift.up ((AlgebraicGeometry.Scheme.ΓSpecIso _).hom ((AlgebraicGeometry.Scheme.Γ.map (resolutionChart Λ B hS X hX U n).toBase.op)
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Λ)).inv r.down)))) = _
+  rw [show (AlgebraicGeometry.Scheme.ΓSpecIso _).hom ((AlgebraicGeometry.Scheme.Γ.map (resolutionChart Λ B hS X hX U n).toBase.op)
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Λ)).inv r.down)) = _ from h']
   exact (CommAlgCat.standardResolutionULiftTermIso Λ (sectionsAlgebra Λ B hS X U)
     n.len).hom.hom.commutes r
 
 /-- The comparison of `chartResolutionIso` is compatible with the simplicial structure: the
 cosimplicial structure maps of `𝐀_{•,U}` correspond to the simplicial structure maps of `P'_•`. -/
-theorem chartResolutionIso_hom_naturality (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X)
+theorem chartResolutionIso_hom_naturality (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
     {m n : SimplexCategory} (θ : m ⟶ n) :
     (liftedAffinePresheaf Λ B hS X hX).map (((standardResolutionChart Λ B hS X hX).obj U).map θ).op
       ≫
@@ -191,11 +193,11 @@ theorem chartResolutionIso_hom_naturality (U : SmallEtale B (Spec (CommRingCat.o
         (forget₂ (CommAlgCat.{u + 1} (ULift.{u + 1} Λ)) CommRingCat.{u + 1}).map
           ((CommAlgCat.standardResolution.{u + 1, u + 1} (ULift.{u + 1} Λ)
             (liftedSectionsAlgebra Λ B hS X U)).left.map θ.op) := by
-  have h1 : Scheme.Γ.map (((standardResolutionChart Λ B hS X hX).obj U).map θ).affine.op ≫
-      (Scheme.ΓSpecIso _).hom = (Scheme.ΓSpecIso _).hom ≫
+  have h1 : AlgebraicGeometry.Scheme.Γ.map (((standardResolutionChart Λ B hS X hX).obj U).map θ).affine.op ≫
+      (AlgebraicGeometry.Scheme.ΓSpecIso _).hom = (AlgebraicGeometry.Scheme.ΓSpecIso _).hom ≫
         (forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).map
           ((CommAlgCat.standardResolution.{u, u} Λ (sectionsAlgebra Λ B hS X U)).left.map θ.op) :=
-    Scheme.ΓSpecIso_naturality _
+    AlgebraicGeometry.Scheme.ΓSpecIso_naturality _
   have h2 := congrArg (forget₂ (CommAlgCat.{u + 1} (ULift.{u + 1} Λ)) CommRingCat.{u + 1}).map
     ((CommAlgCat.standardResolutionULiftIso Λ (sectionsAlgebra Λ B hS X U)).hom.naturality θ.op)
   rw [Functor.map_comp, Functor.map_comp] at h2
@@ -208,7 +210,7 @@ theorem chartResolutionIso_hom_naturality (U : SmallEtale B (Spec (CommRingCat.o
 /-- The comparison of `chartResolutionIso` is natural in the object of the small étale site: the
 maps of charts `𝐀_{n,V} ⟶ 𝐀_{n,U}` over `V ⟶ U` correspond to the maps of standard resolutions
 induced by the restriction `ULift 𝒪_X(U) ⟶ ULift 𝒪_X(V)`. -/
-theorem chartResolutionIso_hom_restriction {U V : SmallEtale B (Spec (CommRingCat.of Λ)) hS X}
+theorem chartResolutionIso_hom_restriction {U V : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X}
     (h : V ⟶ U) (n : SimplexCategory) :
     (liftedAffinePresheaf Λ B hS X hX).map (((standardResolutionChart Λ B hS X hX).map h).app n).op
       ≫
@@ -218,12 +220,12 @@ theorem chartResolutionIso_hom_restriction {U V : SmallEtale B (Spec (CommRingCa
           (((CommAlgCat.standardResolutionFunctor.{u + 1, u + 1} (ULift.{u + 1} Λ)).map
             ((CommAlgCat.uliftBaseFunctor Λ).map
               (sectionsAlgebraRestrict Λ B hS X h))).left.app (op n)) := by
-  have h1 : Scheme.Γ.map (((standardResolutionChart Λ B hS X hX).map h).app n).affine.op ≫
-      (Scheme.ΓSpecIso _).hom = (Scheme.ΓSpecIso _).hom ≫
+  have h1 : AlgebraicGeometry.Scheme.Γ.map (((standardResolutionChart Λ B hS X hX).map h).app n).affine.op ≫
+      (AlgebraicGeometry.Scheme.ΓSpecIso _).hom = (AlgebraicGeometry.Scheme.ΓSpecIso _).hom ≫
         (forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).map
           (((CommAlgCat.standardResolutionFunctor.{u, u} Λ).map
             (sectionsAlgebraRestrict Λ B hS X h)).left.app (op n)) :=
-    Scheme.ΓSpecIso_naturality _
+    AlgebraicGeometry.Scheme.ΓSpecIso_naturality _
   have h2 := congrArg (forget₂ (CommAlgCat.{u + 1} (ULift.{u + 1} Λ)) CommRingCat.{u + 1}).map
     (CommAlgCat.standardResolutionULiftTermIso_naturality Λ
       (sectionsAlgebraRestrict Λ B hS X h) n.len)
@@ -239,14 +241,14 @@ theorem chartResolutionIso_hom_restriction {U V : SmallEtale B (Spec (CommRingCa
 /-- The ring map `ULift Γ(𝐀_{n,U}) → ULift 𝒪_X(U)` through which the cotangent term
 `L^{-n}_{𝒪_X(U)/Λ}` is a module over the lifted functions of the chart: `chartResolutionIso`
 followed by the augmentation. -/
-def chartAugmentationHom (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X) (n : SimplexCategory) :
+def chartAugmentationHom (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X) (n : SimplexCategory) :
     resolutionChartRing Λ B hS X hX U n →+* liftedSectionsAlgebra Λ B hS X U :=
   (CommAlgCat.standardResolutionAugmentationHom.{u + 1, u + 1} (ULift.{u + 1} Λ)
       (liftedSectionsAlgebra Λ B hS X U) (op n)).comp
     (chartResolutionIso Λ B hS X hX U n).hom.hom
 
 /-- Evaluation along the chart `U ⟶ 𝐀_{n,U}` is `chartAugmentationHom`. -/
-theorem evaluation_app_apply (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X)
+theorem evaluation_app_apply (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
     (n : SimplexCategory) (p : resolutionChartRing Λ B hS X hX U n) :
     (liftedEvaluation Λ B hS X hX).app (op (resolutionChart Λ B hS X hX U n)) p =
       chartAugmentationHom Λ B hS X hX U n p :=
@@ -254,13 +256,13 @@ theorem evaluation_app_apply (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X)
 
 /-- The inverse of `chartResolutionIso`, as a ring map from `P'_n` to the lifted functions of the
 chart `𝐀_{n,U}`. -/
-abbrev resolutionToChartHom (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X)
+abbrev resolutionToChartHom (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
     (n : SimplexCategory) :
     resolutionTermAlgebra Λ B hS X U n →+* resolutionChartRing Λ B hS X hX U n :=
   (chartResolutionIso Λ B hS X hX U n).inv.hom
 
 /-- `chartResolutionIso` carries the image of `ULift Λ` back to the image of `ULift Λ`. -/
-theorem chartResolutionIso_inv_algebraMap (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X)
+theorem chartResolutionIso_inv_algebraMap (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
     (n : SimplexCategory) (r : ULift.{u + 1} Λ) :
     (chartResolutionIso Λ B hS X hX U n).inv
         (algebraMap (ULift.{u + 1} Λ) (resolutionTermAlgebra Λ B hS X U n) r) =
@@ -270,7 +272,7 @@ theorem chartResolutionIso_inv_algebraMap (U : SmallEtale B (Spec (CommRingCat.o
 
 /-- The derivation `p ↦ 1 ⊗ d(p)` of the lifted functions of the chart `𝐀_{n,U}` over `ULift Λ`
 with values in `L^{-n}_{𝒪_X(U)/Λ} = 𝒪_X(U) ⊗_{P'_n} Ω_{P'_n/Λ}`. -/
-def chartCotangentDerivation (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X)
+def chartCotangentDerivation (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
     (n : SimplexCategory) :
     ((ModuleCat.restrictScalars (chartAugmentationHom Λ B hS X hX U n)).obj
         (CommAlgCat.cotangentTerm.{u + 1, u + 1} (ULift.{u + 1} Λ)
@@ -299,7 +301,7 @@ def chartCotangentDerivation (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X)
 
 /-- The map of Kähler differentials `Ω_{P'_n/ULift Λ} → Ω_{ULift Γ(𝐀_{n,U})/ULift Λ}` induced by
 the inverse of `chartResolutionIso`. -/
-def resolutionToChartDifferentials (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X)
+def resolutionToChartDifferentials (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
     (n : SimplexCategory) :
     Ω[resolutionTermAlgebra Λ B hS X U n⁄ULift.{u + 1} Λ] →+
       resolutionChartDifferentials Λ B hS X hX U n := by
@@ -332,7 +334,7 @@ def resolutionToChartDifferentials (U : SmallEtale B (Spec (CommRingCat.of Λ)) 
 /-- `resolutionToChartDifferentials` is compatible with `d` and semilinear along the inverse of
 `chartResolutionIso`. -/
 private theorem resolutionToChartDifferentials_D_and_smul
-    (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X) (n : SimplexCategory) :
+    (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X) (n : SimplexCategory) :
     (∀ q : resolutionTermAlgebra Λ B hS X U n,
       resolutionToChartDifferentials Λ B hS X hX U n
           (KaehlerDifferential.D (ULift.{u + 1} Λ) (resolutionTermAlgebra Λ B hS X U n) q) =
@@ -372,7 +374,7 @@ private theorem resolutionToChartDifferentials_D_and_smul
 
 /-- `resolutionToChartDifferentials` sends `d q` to `d` of the corresponding function on the
 chart. -/
-theorem resolutionToChartDifferentials_D (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X)
+theorem resolutionToChartDifferentials_D (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
     (n : SimplexCategory) (q : resolutionTermAlgebra Λ B hS X U n) :
     resolutionToChartDifferentials Λ B hS X hX U n
         (KaehlerDifferential.D (ULift.{u + 1} Λ) (resolutionTermAlgebra Λ B hS X U n) q) =
@@ -380,7 +382,7 @@ theorem resolutionToChartDifferentials_D (U : SmallEtale B (Spec (CommRingCat.of
   (resolutionToChartDifferentials_D_and_smul Λ B hS X hX U n).1 q
 
 /-- `resolutionToChartDifferentials` is semilinear along the inverse of `chartResolutionIso`. -/
-theorem resolutionToChartDifferentials_smul (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X)
+theorem resolutionToChartDifferentials_smul (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
     (n : SimplexCategory) (q : resolutionTermAlgebra Λ B hS X U n)
     (ω : Ω[resolutionTermAlgebra Λ B hS X U n⁄ULift.{u + 1} Λ]) :
     resolutionToChartDifferentials Λ B hS X hX U n (q • ω) =
@@ -390,27 +392,27 @@ theorem resolutionToChartDifferentials_smul (U : SmallEtale B (Spec (CommRingCat
 
 /-- The lifted sections `ULift 𝒪_X(U)` of the chart `𝐀_{n,U}`, read as the algebra
 `liftedSectionsAlgebra`: the identity. -/
-def chartSectionsDown (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X) (n : SimplexCategory) :
+def chartSectionsDown (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X) (n : SimplexCategory) :
     (liftedEtalePresheaf Λ B hS X hX).obj (op (resolutionChart Λ B hS X hX U n)) →+*
       liftedSectionsAlgebra Λ B hS X U :=
   RingHom.id _
 
 /-- `liftedSectionsAlgebra`, read as the lifted sections of the chart `𝐀_{n,U}`: the identity. -/
-def chartSectionsUp (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X) (n : SimplexCategory) :
+def chartSectionsUp (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X) (n : SimplexCategory) :
     liftedSectionsAlgebra Λ B hS X U →+*
       (liftedEtalePresheaf Λ B hS X hX).obj (op (resolutionChart Λ B hS X hX U n)) :=
   RingHom.id _
 
 /-- `chartSectionsUp`, landing in the ring `𝒪̲_X(𝐀_{n,U})` over which the sections of the chart
 site presheaves are modules. -/
-def chartScalarUp (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X) (n : SimplexCategory) :
+def chartScalarUp (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X) (n : SimplexCategory) :
     liftedSectionsAlgebra Λ B hS X U →+*
       (chartStructureRing Λ B hS X hX).obj.obj (op (resolutionChart Λ B hS X hX U n)) :=
   RingHom.id _
 
 /-- The additive map `Ω_{Γ(𝐀_{n,U})/Λ} → L^{-n}_{𝒪_X(U)/Λ}`, `d p ↦ 1 ⊗ d p`, induced by
 `chartCotangentDerivation`. -/
-def chartCotangentDesc (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X) (n : SimplexCategory) :
+def chartCotangentDesc (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X) (n : SimplexCategory) :
     resolutionChartDifferentials Λ B hS X hX U n →+
       CommAlgCat.cotangentTerm.{u + 1, u + 1} (ULift.{u + 1} Λ)
         (liftedSectionsAlgebra Λ B hS X U) (op n) :=
@@ -434,7 +436,7 @@ def chartCotangentDesc (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X) (n : S
 
 /-- `chartCotangentDesc` sends `d p` to `1 ⊗ d p` and is semilinear along
 `chartAugmentationHom`. -/
-private theorem chartCotangentDesc_d_and_smul (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X)
+private theorem chartCotangentDesc_d_and_smul (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
     (n : SimplexCategory) :
     (∀ p : resolutionChartRing Λ B hS X hX U n,
       chartCotangentDesc Λ B hS X hX U n (CommRingCat.KaehlerDifferential.d p) =
@@ -466,7 +468,7 @@ private theorem chartCotangentDesc_d_and_smul (U : SmallEtale B (Spec (CommRingC
       (chartCotangentDerivation Λ B hS X hX U n)).map_smul p m⟩
 
 /-- `chartCotangentDesc` sends `d p` to `1 ⊗ d p`. -/
-theorem chartCotangentDesc_d (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X)
+theorem chartCotangentDesc_d (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
     (n : SimplexCategory) (p : resolutionChartRing Λ B hS X hX U n) :
     chartCotangentDesc Λ B hS X hX U n (CommRingCat.KaehlerDifferential.d p) =
       CommAlgCat.cotangentTermDifferential.{u + 1, u + 1} (ULift.{u + 1} Λ)
@@ -474,7 +476,7 @@ theorem chartCotangentDesc_d (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X)
   (chartCotangentDesc_d_and_smul Λ B hS X hX U n).1 p
 
 /-- `chartCotangentDesc` is semilinear along `chartAugmentationHom`. -/
-theorem chartCotangentDesc_smul (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X)
+theorem chartCotangentDesc_smul (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
     (n : SimplexCategory) (p : resolutionChartRing Λ B hS X hX U n)
     (m : resolutionChartDifferentials Λ B hS X hX U n) :
     chartCotangentDesc Λ B hS X hX U n (p • m) =
@@ -483,7 +485,7 @@ theorem chartCotangentDesc_smul (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS 
 
 /-- The additive map `𝒪_X(U) ⊗_{Γ(𝐀_{n,U})} Ω_{Γ(𝐀_{n,U})/Λ} → L^{-n}_{𝒪_X(U)/Λ}`,
 `b ⊗ d p ↦ b ⊗ d p`, of the computation in the proof of Tag 08VM, on the lifted sections. -/
-def chartToCotangent (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X) (n : SimplexCategory) :
+def chartToCotangent (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X) (n : SimplexCategory) :
     (chartBaseChangePresheaf Λ B hS X hX).obj (op (resolutionChart Λ B hS X hX U n)) →+
       CommAlgCat.cotangentTerm.{u + 1, u + 1} (ULift.{u + 1} Λ)
         (liftedSectionsAlgebra Λ B hS X U) (op n) :=
@@ -513,7 +515,7 @@ def chartToCotangent (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X) (n : Sim
 
 /-- The augmentation of the chart undoes `resolutionToChartHom`. -/
 theorem chartAugmentationHom_resolutionToChartHom
-    (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X) (n : SimplexCategory)
+    (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X) (n : SimplexCategory)
     (q : resolutionTermAlgebra Λ B hS X U n) :
     chartAugmentationHom Λ B hS X hX U n (resolutionToChartHom Λ B hS X hX U n q) =
       CommAlgCat.standardResolutionAugmentationHom.{u + 1, u + 1} (ULift.{u + 1} Λ)
@@ -526,7 +528,7 @@ theorem chartAugmentationHom_resolutionToChartHom
 
 /-- The additive map `L^{-n}_{𝒪_X(U)/Λ} → 𝒪_X(U) ⊗_{Γ(𝐀_{n,U})} Ω_{Γ(𝐀_{n,U})/Λ}`,
 `b ⊗ d q ↦ b ⊗ d q`, inverse to `chartToCotangent`. -/
-def cotangentToChart (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X) (n : SimplexCategory) :
+def cotangentToChart (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X) (n : SimplexCategory) :
     CommAlgCat.cotangentTerm.{u + 1, u + 1} (ULift.{u + 1} Λ)
         (liftedSectionsAlgebra Λ B hS X U) (op n) →+
       (chartBaseChangePresheaf Λ B hS X hX).obj (op (resolutionChart Λ B hS X hX U n)) :=
@@ -567,7 +569,7 @@ def cotangentToChart (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X) (n : Sim
         (chartAugmentationHom_resolutionToChartHom Λ B hS X hX U n q)).symm)
 
 /-- `cotangentToChart` is linear along `chartSectionsUp`. -/
-theorem cotangentToChart_smul (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X)
+theorem cotangentToChart_smul (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
     (n : SimplexCategory) (b : liftedSectionsAlgebra Λ B hS X U)
     (x : CommAlgCat.cotangentTerm.{u + 1, u + 1} (ULift.{u + 1} Λ)
       (liftedSectionsAlgebra Λ B hS X U) (op n)) :
@@ -596,7 +598,7 @@ theorem cotangentToChart_smul (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X)
 /-- `chartCotangentDesc` undoes `resolutionToChartDifferentials`: the composite
 `Ω_{P'_n/ULift Λ} → Ω_{ULift Γ(𝐀_{n,U})/ULift Λ} → L^{-n}_{𝒪_X(U)/Λ}` is `ω ↦ 1 ⊗ ω`. -/
 theorem chartCotangentDesc_resolutionToChartDifferentials
-    (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X) (n : SimplexCategory)
+    (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X) (n : SimplexCategory)
     (ω : Ω[resolutionTermAlgebra Λ B hS X U n⁄ULift.{u + 1} Λ]) :
     chartCotangentDesc Λ B hS X hX U n
         (resolutionToChartDifferentials Λ B hS X hX U n ω) =
@@ -633,7 +635,7 @@ theorem chartCotangentDesc_resolutionToChartDifferentials
 /-- `cotangentToChart` undoes `chartCotangentDesc`: the composite
 `Ω_{ULift Γ(𝐀_{n,U})/ULift Λ} → L^{-n}_{𝒪_X(U)/Λ} → ULift 𝒪_X(U) ⊗ Ω_{ULift Γ(𝐀_{n,U})/ULift Λ}` is
 `m ↦ 1 ⊗ m`. -/
-theorem cotangentToChart_chartCotangentDesc (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X)
+theorem cotangentToChart_chartCotangentDesc (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
     (n : SimplexCategory) (m : resolutionChartDifferentials Λ B hS X hX U n) :
     cotangentToChart Λ B hS X hX U n (chartCotangentDesc Λ B hS X hX U n m) =
       letI := ((liftedEvaluation Λ B hS X hX).app
@@ -695,7 +697,7 @@ theorem cotangentToChart_chartCotangentDesc (U : SmallEtale B (Spec (CommRingCat
     rfl
 
 /-- `chartToCotangent` is a left inverse of `cotangentToChart`. -/
-theorem chartToCotangent_cotangentToChart (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X)
+theorem chartToCotangent_cotangentToChart (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
     (n : SimplexCategory)
     (x : CommAlgCat.cotangentTerm.{u + 1, u + 1} (ULift.{u + 1} Λ)
       (liftedSectionsAlgebra Λ B hS X U) (op n)) :
@@ -723,7 +725,7 @@ theorem chartToCotangent_cotangentToChart (U : SmallEtale B (Spec (CommRingCat.o
         (mul_one (show liftedSectionsAlgebra Λ B hS X U from b)))
 
 /-- `chartToCotangent` is a right inverse of `cotangentToChart`. -/
-theorem cotangentToChart_chartToCotangent (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X)
+theorem cotangentToChart_chartToCotangent (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
     (n : SimplexCategory)
     (t : (chartBaseChangePresheaf Λ B hS X hX).obj (op (resolutionChart Λ B hS X hX U n))) :
     cotangentToChart Λ B hS X hX U n (chartToCotangent Λ B hS X hX U n t) = t := by
@@ -744,3 +746,4 @@ theorem cotangentToChart_chartToCotangent (U : SmallEtale B (Spec (CommRingCat.o
     rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
 
 end AlgebraicGeometry.Space.PolynomialChart
+end Stacks

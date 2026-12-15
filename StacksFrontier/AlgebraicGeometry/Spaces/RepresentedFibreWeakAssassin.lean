@@ -61,26 +61,28 @@ instances of Stacks 03GA through an affine chart of the target.
 * [Stacks Project, Tag 03GA](https://stacks.math.columbia.edu/tag/03GA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {W V : BigFppfOver B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {W V : BigFppfOver B S hS}
 
 /-- The restriction of a module to the fibre of `h_α` over a field-valued point `p` of `h_V`,
 read on the representing scheme of the fibre, is the Zariski inverse image along the
 representing morphism of the projection. -/
 noncomputable def fibreRepresentedModuleIso (α : W ⟶ V)
     (G : Modules.{u, u} B S hS (yoneda.obj W) (isAlgebraicSpace_yoneda B S hS W))
-    (hG : G.IsQuasicoherentOnSite) (p : FieldValuedPoint B S hS (yoneda.obj V)) :
-    (Scheme.Modules.pullback
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (p : FieldValuedPoint B S hS (yoneda.obj V)) :
+    (AlgebraicGeometry.Scheme.Modules.pullback
           ((BigFppfOver.toScheme B S hS).map (pullback.fst α p.siteHom))).obj
         (representedZariskiRestriction B S hS W (isAlgebraicSpace_yoneda B S hS W) G) ≅
-      representedZariskiRestriction B S hS (pullback α p.siteHom)
+      representedZariskiRestriction B S hS (Limits.pullback α p.siteHom)
         (isAlgebraicSpace_yoneda B S hS _)
         ((modulePullback B S hS (fibreRepresentedIso B S hS α p).hom).obj
           ((modulePullback B S hS
@@ -104,27 +106,27 @@ theorem isEtale_fibreRepresentedIso_hom (α : W ⟶ V)
 Zariski weak association of the inverse image on the representing scheme of the fibre.** -/
 theorem isWeaklyAssociatedPoint_fibre_iff_zariski (α : W ⟶ V)
     (G : Modules.{u, u} B S hS (yoneda.obj W) (isAlgebraicSpace_yoneda B S hS W))
-    (hG : G.IsQuasicoherentOnSite) (p : FieldValuedPoint B S hS (yoneda.obj V))
-    (hqc : ((modulePullback B S hS (fibreRepresentedIso B S hS α p).hom).obj
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (p : FieldValuedPoint B S hS (yoneda.obj V))
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (fibreRepresentedIso B S hS α p).hom).obj
       ((modulePullback B S hS
         (fibreAtFieldValuedPointProjection B S hS (schemeSpaceMap α) p)).obj
-          G)).IsQuasicoherentOnSite)
-    (θ : points B S hS (yoneda.obj (pullback α p.siteHom))) :
+          G))))
+    (θ : points B S hS (yoneda.obj (Limits.pullback α p.siteHom))) :
     IsWeaklyAssociatedPoint B S hS (fibreAtFieldValuedPoint B S hS (schemeSpaceMap α) p)
         ((modulePullback B S hS
           (fibreAtFieldValuedPointProjection B S hS (schemeSpaceMap α) p)).obj G)
-        (pointsMap B S hS (yoneda.obj (pullback α p.siteHom))
+        (pointsMap B S hS (yoneda.obj (Limits.pullback α p.siteHom))
           (fibreRepresentedIso B S hS α p).hom.hom θ) ↔
       Stacks.Divisors.IsWeaklyAssociatedPoint
-        ((Scheme.Modules.pullback
+        ((AlgebraicGeometry.Scheme.Modules.pullback
             ((BigFppfOver.toScheme B S hS).map (pullback.fst α p.siteHom))).obj
           (representedZariskiRestriction B S hS W (isAlgebraicSpace_yoneda B S hS W) G))
-        (pointsToScheme B S hS (pullback α p.siteHom) θ) :=
+        (pointsToScheme B S hS (Limits.pullback α p.siteHom) θ) :=
   ((isWeaklyAssociatedPoint_modulePullback_iff B S hS
       (fibreRepresentedIso B S hS α p).hom
       (isEtale_fibreRepresentedIso_hom B S hS α p) _ θ).symm.trans
     ((@isWeaklyAssociatedPoint_iff_isWeaklyAssociatedPoint_zariski B S hS
-        (pullback α p.siteHom) (isAlgebraicSpace_yoneda B S hS _)
+        (Limits.pullback α p.siteHom) (isAlgebraicSpace_yoneda B S hS _)
         ((modulePullback B S hS (fibreRepresentedIso B S hS α p).hom).obj
           ((modulePullback B S hS
             (fibreAtFieldValuedPointProjection B S hS (schemeSpaceMap α) p)).obj G))
@@ -136,7 +138,7 @@ theorem isWeaklyAssociatedPoint_fibre_iff_zariski (α : W ⟶ V)
 point `v` with the scheme-theoretic fibre at `v`. -/
 noncomputable def toSchemeFibreIso (α : W ⟶ V) (v : (BigFppfOver.toScheme B S hS).obj V) :
     (BigFppfOver.toScheme B S hS).obj
-        (pullback α (schemePointRepresentative B S hS V v).siteHom) ≅
+        (Limits.pullback α (schemePointRepresentative B S hS V v).siteHom) ≅
       ((BigFppfOver.toScheme B S hS).map α).fiber v :=
   (isPullback_toScheme_fibre_schemePointRepresentative B S hS α v).isoPullback
 
@@ -151,14 +153,14 @@ theorem toSchemeFibreIso_hom_comp_fiberι (α : W ⟶ V)
 
 /-- Zariski weak association of a pullback along `f = e.hom ≫ g`, for an isomorphism `e`, is that
 of the pullback along `g` at the image point. -/
-private theorem isWeaklyAssociatedPoint_pullback_iff_of_hom_eq_comp {X Y Z : Scheme.{u}}
+private theorem isWeaklyAssociatedPoint_pullback_iff_of_hom_eq_comp {X Y Z : AlgebraicGeometry.Scheme.{u}}
     (e : X ≅ Y) (f : X ⟶ Z) (g : Y ⟶ Z) (h : f = e.hom ≫ g) (N : Z.Modules) (x : X) :
-    Stacks.Divisors.IsWeaklyAssociatedPoint ((Scheme.Modules.pullback f).obj N) x ↔
-      Stacks.Divisors.IsWeaklyAssociatedPoint ((Scheme.Modules.pullback g).obj N)
+    Stacks.Divisors.IsWeaklyAssociatedPoint ((AlgebraicGeometry.Scheme.Modules.pullback f).obj N) x ↔
+      Stacks.Divisors.IsWeaklyAssociatedPoint ((AlgebraicGeometry.Scheme.Modules.pullback g).obj N)
         (e.hom.base x) :=
   (isWeaklyAssociatedPoint_iff_of_iso
-    ((eqToIso (congrArg (fun m => (Scheme.Modules.pullback m).obj N) h)).trans
-      ((Scheme.Modules.pullbackComp e.hom g).app N).symm) x).trans
+    ((eqToIso (congrArg (fun m => (AlgebraicGeometry.Scheme.Modules.pullback m).obj N) h)).trans
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp e.hom g).app N).symm) x).trans
     (isWeaklyAssociatedPoint_pullback_iff_of_isOpenImmersion e.hom _ x)
 
 /-- **Zariski weak association of the inverse image along the projection from the fibre over
@@ -167,12 +169,12 @@ theorem isWeaklyAssociatedPoint_pullback_fst_iff_fiber (α : W ⟶ V)
     (N : ((BigFppfOver.toScheme B S hS).obj W).Modules)
     (v : (BigFppfOver.toScheme B S hS).obj V)
     (θs : (BigFppfOver.toScheme B S hS).obj
-      (pullback α (schemePointRepresentative B S hS V v).siteHom)) :
+      (Limits.pullback α (schemePointRepresentative B S hS V v).siteHom)) :
     Stacks.Divisors.IsWeaklyAssociatedPoint
-        ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map
           (pullback.fst α (schemePointRepresentative B S hS V v).siteHom))).obj N) θs ↔
       Stacks.Divisors.IsWeaklyAssociatedPoint
-        ((Scheme.Modules.pullback
+        ((AlgebraicGeometry.Scheme.Modules.pullback
           (((BigFppfOver.toScheme B S hS).map α).fiberι v)).obj N)
         ((toSchemeFibreIso B S hS α v).hom.base θs) := by
   exact isWeaklyAssociatedPoint_pullback_iff_of_hom_eq_comp (toSchemeFibreIso B S hS α v) _ _
@@ -183,11 +185,11 @@ scheme.** The identity chart of such a space is an affine étale chart through w
 morphism into it factors, so the pullback of a quasi-coherent module is quasi-coherent with no
 further hypothesis. -/
 theorem isQuasicoherentOnSite_modulePullback_schemeSpace_of_isAffine
-    {X : AlgebraicSpaces B S hS} (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+    {X : AlgebraicSpaces B S hS} (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
     (f : X ⟶ schemeSpace W)
     (G : Modules.{u, u} B S hS (yoneda.obj W) (isAlgebraicSpace_yoneda B S hS W))
-    (hG : G.IsQuasicoherentOnSite) :
-    ((modulePullback B S hS f).obj G).IsQuasicoherentOnSite :=
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS f).obj G)) :=
   isQuasicoherentOnSite_modulePullback_of_affineChartFactorization B S hS f
     (selfChart B S hS W) hW f (Category.comp_id f).symm G hG
 
@@ -195,13 +197,13 @@ theorem isQuasicoherentOnSite_modulePullback_schemeSpace_of_isAffine
 of the target, read on the representing scheme of the fibre, is quasi-coherent when the
 representing scheme of the source is affine. -/
 theorem isQuasicoherentOnSite_fibreRepresentedModule (α : W ⟶ V)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
     (G : Modules.{u, u} B S hS (yoneda.obj W) (isAlgebraicSpace_yoneda B S hS W))
-    (hG : G.IsQuasicoherentOnSite) (p : FieldValuedPoint B S hS (yoneda.obj V)) :
-    ((modulePullback B S hS (fibreRepresentedIso B S hS α p).hom).obj
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (p : FieldValuedPoint B S hS (yoneda.obj V)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (fibreRepresentedIso B S hS α p).hom).obj
       ((modulePullback B S hS
         (fibreAtFieldValuedPointProjection B S hS (schemeSpaceMap α) p)).obj
-          G)).IsQuasicoherentOnSite :=
+          G))) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso
     (((modulePullbackCompIso B S hS (fibreRepresentedIso B S hS α p).hom
       (fibreAtFieldValuedPointProjection B S hS (schemeSpaceMap α) p)).app G)).symm
@@ -213,8 +215,8 @@ theorem isQuasicoherentOnSite_fibreRepresentedModule (α : W ⟶ V)
 with the fibre product of the representing schemes. -/
 noncomputable def toSchemePullbackIso (α : W ⟶ V)
     (p : FieldValuedPoint B S hS (yoneda.obj V)) :
-    (BigFppfOver.toScheme B S hS).obj (pullback α p.siteHom) ≅
-      pullback ((BigFppfOver.toScheme B S hS).map α)
+    (BigFppfOver.toScheme B S hS).obj (Limits.pullback α p.siteHom) ≅
+      Limits.pullback ((BigFppfOver.toScheme B S hS).map α)
         ((BigFppfOver.toScheme B S hS).map p.siteHom) :=
   (isPullback_toScheme_fibre B S hS α p).isoPullback
 
@@ -234,12 +236,12 @@ schemes.** -/
 theorem isWeaklyAssociatedPoint_pullback_fst_iff_pullback (α : W ⟶ V)
     (N : ((BigFppfOver.toScheme B S hS).obj W).Modules)
     (p : FieldValuedPoint B S hS (yoneda.obj V))
-    (θs : (BigFppfOver.toScheme B S hS).obj (pullback α p.siteHom)) :
+    (θs : (BigFppfOver.toScheme B S hS).obj (Limits.pullback α p.siteHom)) :
     Stacks.Divisors.IsWeaklyAssociatedPoint
-        ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map
           (pullback.fst α p.siteHom))).obj N) θs ↔
       Stacks.Divisors.IsWeaklyAssociatedPoint
-        ((Scheme.Modules.pullback (pullback.fst ((BigFppfOver.toScheme B S hS).map α)
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst ((BigFppfOver.toScheme B S hS).map α)
           ((BigFppfOver.toScheme B S hS).map p.siteHom))).obj N)
         ((toSchemePullbackIso B S hS α p).hom.base θs) := by
   exact isWeaklyAssociatedPoint_pullback_iff_of_hom_eq_comp (toSchemePullbackIso B S hS α p) _ _
@@ -248,3 +250,4 @@ theorem isWeaklyAssociatedPoint_pullback_fst_iff_pullback (α : W ⟶ V)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

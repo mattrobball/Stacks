@@ -45,25 +45,27 @@ and `AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq`, after which
 * [Stacks Project, Tag 05P2](https://stacks.math.columbia.edu/tag/05P2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Freeness of a fixed rank near a point depends on the module only up to isomorphism.** -/
-theorem freeAtPointOfRank_of_moduleIso {X : Scheme.{u}} {M N : X.Modules} (e : M ≅ N) {x : X}
+theorem freeAtPointOfRank_of_moduleIso {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (e : M ≅ N) {x : X}
     {r : ℕ} (hM : FreeAtPointOfRank M x r) : FreeAtPointOfRank N x r := by
   obtain ⟨U, hU, hdata⟩ := hM
-  exact ⟨U, hU, invertibleRank_of_moduleIso ((Scheme.Modules.pullback U.ι).mapIso e) r hdata⟩
+  exact ⟨U, hU, invertibleRank_of_moduleIso ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).mapIso e) r hdata⟩
 
 /-- **A trivialisation on an open neighbourhood, stated after restriction along the inclusion of
 that open, exhibits a module as free of that rank near every point of the open.** This is the
 companion of `AlgebraicGeometry.freeAtPointOfRank_of_over_iso_free` for the other of the two
 spellings of "restrict a module to an open". -/
-theorem freeAtPointOfRank_of_restrict_iso_free {X : Scheme.{u}} (M : X.Modules) {x : X}
+theorem freeAtPointOfRank_of_restrict_iso_free {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) {x : X}
     {W : X.Opens} (hx : x ∈ W) (n : ℕ)
     (e : M.restrict W.ι ≅ SheafOfModules.free.{u} (ULift.{u} (Fin n))) :
     FreeAtPointOfRank M x n := by
@@ -71,61 +73,61 @@ theorem freeAtPointOfRank_of_restrict_iso_free {X : Scheme.{u}} (M : X.Modules) 
     SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u} e.symm
       (SheafOfModules.isFiniteLocallyFreeOfRank_free.{u, u, u} n)
   have h3 : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback W.ι).obj M) n :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback W.ι).obj M) n :=
     SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
-      ((Scheme.Modules.restrictFunctorIsoPullback W.ι).app M) h2
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback W.ι).app M) h2
   exact ⟨W, hx, { exists_isFiniteLocallyFreeOfRankData :=
     h3.exists_isFiniteLocallyFreeOfRankData }⟩
 
 /-- **Freeness of a fixed rank near a point is carried by pullback.** If `M` is finite locally
 free of rank `r` near the image of `y`, then its pullback is finite locally free of rank `r`
 near `y`. -/
-theorem freeAtPointOfRank_pullback {Y Z : Scheme.{u}} (h : Y ⟶ Z) (M : Z.Modules) (y : Y)
+theorem freeAtPointOfRank_pullback {Y Z : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ Z) (M : Z.Modules) (y : Y)
     (r : ℕ) (hM : FreeAtPointOfRank M (h.base y) r) :
-    FreeAtPointOfRank ((Scheme.Modules.pullback h).obj M) y r := by
+    FreeAtPointOfRank ((AlgebraicGeometry.Scheme.Modules.pullback h).obj M) y r := by
   obtain ⟨U, hU, hdata⟩ := hM
   refine ⟨h ⁻¹ᵁ U, hU, ?_⟩
   have h1 : Stacks.SheafOfModules.Invertible.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback ((h ⁻¹ᵁ U).ι ≫ h)).obj M) r :=
-    invertibleRank_pullback_comp M r (morphismRestrict_ι h U) hdata
+      ((AlgebraicGeometry.Scheme.Modules.pullback ((h ⁻¹ᵁ U).ι ≫ h)).obj M) r :=
+    invertibleRank_pullback_comp M r (AlgebraicGeometry.morphismRestrict_ι h U) hdata
   exact invertibleRank_of_moduleIso
-    ((Scheme.Modules.pullbackComp (h ⁻¹ᵁ U).ι h).app M).symm r h1
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp (h ⁻¹ᵁ U).ι h).app M).symm r h1
 
 /-- **Freeness of a fixed rank near a point is detected by pullback along an isomorphism.** -/
-theorem freeAtPointOfRank_of_pullback_isIso {Y Z : Scheme.{u}} (h : Y ⟶ Z) [IsIso h]
+theorem freeAtPointOfRank_of_pullback_isIso {Y Z : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ Z) [IsIso h]
     (M : Z.Modules) (y : Y) (r : ℕ)
-    (hM : FreeAtPointOfRank ((Scheme.Modules.pullback h).obj M) y r) :
+    (hM : FreeAtPointOfRank ((AlgebraicGeometry.Scheme.Modules.pullback h).obj M) y r) :
     FreeAtPointOfRank M (h.base y) r := by
   have hy : (inv h).base (h.base y) = y := by
     change (h ≫ inv h).base y = y
     rw [IsIso.hom_inv_id]
     rfl
   refine freeAtPointOfRank_of_moduleIso
-    ((Scheme.Modules.pullbackComp (inv h) h).app M ≪≫
-      (Scheme.Modules.pullbackCongr (IsIso.inv_hom_id h)).app M ≪≫
-      (Scheme.Modules.pullbackId Z).app M) ?_
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp (inv h) h).app M ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr (IsIso.inv_hom_id h)).app M ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackId Z).app M) ?_
   exact freeAtPointOfRank_pullback (inv h) _ (h.base y) r (by rw [hy]; exact hM)
 
 /-- **Freeness of a fixed rank near a point is detected by pullback along an open immersion.** -/
-theorem freeAtPointOfRank_of_isOpenImmersion {Y Z : Scheme.{u}} (j : Y ⟶ Z) [IsOpenImmersion j]
+theorem freeAtPointOfRank_of_isOpenImmersion {Y Z : AlgebraicGeometry.Scheme.{u}} (j : Y ⟶ Z) [AlgebraicGeometry.IsOpenImmersion j]
     (M : Z.Modules) (y : Y) (r : ℕ)
-    (hM : FreeAtPointOfRank ((Scheme.Modules.pullback j).obj M) y r) :
+    (hM : FreeAtPointOfRank ((AlgebraicGeometry.Scheme.Modules.pullback j).obj M) y r) :
     FreeAtPointOfRank M (j.base y) r := by
   have hrange : Set.range j.base = Set.range j.opensRange.ι.base := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     rfl
-  set e : Y ≅ j.opensRange.toScheme := IsOpenImmersion.isoOfRangeEq j j.opensRange.ι hrange
+  set e : Y ≅ j.opensRange.toScheme := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq j j.opensRange.ι hrange
     with he
   have hfac : e.hom ≫ j.opensRange.ι = j :=
-    IsOpenImmersion.isoOfRangeEq_hom_fac j j.opensRange.ι hrange
+    AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac j j.opensRange.ι hrange
   have h1 : FreeAtPointOfRank
-      ((Scheme.Modules.pullback e.hom).obj
-        ((Scheme.Modules.pullback j.opensRange.ι).obj M)) y r := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback e.hom).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback j.opensRange.ι).obj M)) y r := by
     refine freeAtPointOfRank_of_moduleIso
-      ((Scheme.Modules.pullbackComp e.hom j.opensRange.ι).app M ≪≫
-        (Scheme.Modules.pullbackCongr hfac).app M).symm hM
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp e.hom j.opensRange.ι).app M ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr hfac).app M).symm hM
   have h2 := freeAtPointOfRank_of_pullback_isIso e.hom
-    ((Scheme.Modules.pullback j.opensRange.ι).obj M) y r h1
+    ((AlgebraicGeometry.Scheme.Modules.pullback j.opensRange.ι).obj M) y r h1
   have h3 := freeAtPointOfRank_of_opens M j.opensRange (e.hom.base y) r h2
   have h4 : j.opensRange.ι.base (e.hom.base y) = j.base y :=
     congrArg (fun k : Y ⟶ Z ↦ k.base y) hfac
@@ -134,3 +136,4 @@ theorem freeAtPointOfRank_of_isOpenImmersion {Y Z : Scheme.{u}} (j : Y ⟶ Z) [I
 end AlgebraicGeometry
 
 end
+end Stacks

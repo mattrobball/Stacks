@@ -55,39 +55,41 @@ neighbourhood of `x` in `X`.
 * [Stacks Project, Tag 0H8E](https://stacks.math.columbia.edu/tag/0H8E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.GroupScheme
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Extending morphisms into affine schemes -/
 
 /-- A morphism from `W` to an affine scheme factors through a morphism `j : W ⟶ X` to an affine
 scheme, provided `j` induces an isomorphism on global sections. -/
-theorem exists_comp_eq_of_isIso_appTop {X W Y : Scheme.{u}} [IsAffine X] [IsAffine Y]
+theorem exists_comp_eq_of_isIso_appTop {X W Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
     (j : W ⟶ X) [IsIso j.appTop] (g : W ⟶ Y) : ∃ s : X ⟶ Y, j ≫ s = g := by
-  refine ⟨X.toSpecΓ ≫ Spec.map (g.appTop ≫ inv j.appTop) ≫ inv Y.toSpecΓ, ?_⟩
-  rw [Scheme.toSpecΓ_naturality_assoc, ← Spec.map_comp_assoc, Category.assoc, IsIso.inv_hom_id,
-    Category.comp_id, ← Scheme.toSpecΓ_naturality_assoc, IsIso.hom_inv_id, Category.comp_id]
+  refine ⟨X.toSpecΓ ≫ AlgebraicGeometry.Spec.map (g.appTop ≫ inv j.appTop) ≫ inv Y.toSpecΓ, ?_⟩
+  rw [AlgebraicGeometry.Scheme.toSpecΓ_naturality_assoc, ← AlgebraicGeometry.Spec.map_comp_assoc, Category.assoc, IsIso.inv_hom_id,
+    Category.comp_id, ← AlgebraicGeometry.Scheme.toSpecΓ_naturality_assoc, IsIso.hom_inv_id, Category.comp_id]
 
 /-- **Algebraic Hartogs for an open subscheme.** On an affine normal integral locally Noetherian
 scheme, restriction of global sections to an open subscheme containing every point of
 codimension one is bijective. -/
-theorem bijective_presheaf_map_of_forall_coheight_eq_one {X : Scheme.{u}} [IsIntegral X]
-    [IsAffine X] [IsLocallyNoetherian X] [IsNormal X] (U : X.Opens) [Nonempty U]
+theorem bijective_presheaf_map_of_forall_coheight_eq_one {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X] (U : X.Opens) [Nonempty U]
     (hU : ∀ y : X, Order.coheight y = 1 → y ∈ U) :
     Function.Bijective (X.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op) := by
   refine ⟨fun a b hab => ?_, fun σ => ?_⟩
   · apply X.germToFunctionField_injective ⊤
     have h := congrArg (X.germToFunctionField U) hab
-    simpa only [Scheme.germToFunctionField, X.presheaf.germ_res_apply] using h
-  · have hA : IsAffineOpen (⊤ : X.Opens) := isAffineOpen_top X
+    simpa only [AlgebraicGeometry.Scheme.germToFunctionField, X.presheaf.germ_res_apply] using h
+  · have hA : AlgebraicGeometry.IsAffineOpen (⊤ : X.Opens) := AlgebraicGeometry.isAffineOpen_top X
     have : IsDomain Γ(X, ⊤) := AlgebraicGeometry.IsIntegral.component_integral ⊤
     have : IsNoetherianRing Γ(X, ⊤) :=
-      IsLocallyNoetherian.component_noetherian ⟨⊤, hA⟩
+      AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, hA⟩
     have : IsIntegrallyClosed Γ(X, ⊤) :=
       (AlgebraicGeometry.isNormal_iff_forall_affineOpen_normal X).mp inferInstance ⟨⊤, hA⟩
         inferInstance
@@ -98,9 +100,9 @@ theorem bijective_presheaf_map_of_forall_coheight_eq_one {X : Scheme.{u}} [IsInt
           X.germToFunctionField U σ * algebraMap Γ(X, ⊤) X.functionField s =
             algebraMap Γ(X, ⊤) X.functionField a := by
       intro q hq
-      let q' : ↥(Spec Γ(X, ⊤)) := q
+      let q' : ↥(AlgebraicGeometry.Spec Γ(X, ⊤)) := q
       have hround : hA.isoSpec.hom.base (hA.isoSpec.inv.base q') = q := by
-        rw [← Scheme.Hom.comp_apply, hA.isoSpec.inv_hom_id]
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hA.isoSpec.inv_hom_id]
         rfl
       obtain ⟨u, hpq⟩ : ∃ u : (⊤ : X.Opens), hA.primeIdealOf u = q :=
         ⟨hA.isoSpec.inv.base q', hround⟩
@@ -121,25 +123,25 @@ theorem bijective_presheaf_map_of_forall_coheight_eq_one {X : Scheme.{u}} [IsInt
       have hspec := IsLocalization.mk'_spec (X.presheaf.stalk (u : X)) b s
       rw [hbs'] at hspec
       have hcg := congrArg (algebraMap (X.presheaf.stalk (u : X)) X.functionField) hspec
-      rw [map_mul, Scheme.algebraMap_germ_eq_germToFunctionField] at hcg
+      rw [map_mul, AlgebraicGeometry.Scheme.algebraMap_germ_eq_germToFunctionField] at hcg
       rwa [IsScalarTower.algebraMap_apply Γ(X, ⊤) (X.presheaf.stalk (u : X)) X.functionField s.val,
         IsScalarTower.algebraMap_apply Γ(X, ⊤) (X.presheaf.stalk (u : X)) X.functionField b]
     obtain ⟨r, hr⟩ :=
       Stacks.AlgebraicGeometry.UnitsNormalProper.exists_algebraMap_eq_of_forall_height_eq_one
         (R := Γ(X, ⊤)) X.functionField hz
     refine ⟨r, X.germToFunctionField_injective U ?_⟩
-    rw [Scheme.germToFunctionField, X.presheaf.germ_res_apply]
+    rw [AlgebraicGeometry.Scheme.germToFunctionField, X.presheaf.germ_res_apply]
     exact hr
 
 /-- On an affine normal integral locally Noetherian scheme, the inclusion of an open subscheme
 containing every point of codimension one induces an isomorphism on global sections. -/
-theorem isIso_appTop_ι_of_forall_coheight_eq_one {X : Scheme.{u}} [IsIntegral X]
-    [IsAffine X] [IsLocallyNoetherian X] [IsNormal X] (U : X.Opens) [Nonempty U]
+theorem isIso_appTop_ι_of_forall_coheight_eq_one {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X] (U : X.Opens) [Nonempty U]
     (hU : ∀ y : X, Order.coheight y = 1 → y ∈ U) : IsIso U.ι.appTop := by
   have hU' : ∀ y : X, Order.coheight y = 1 → y ∈ U.ι ''ᵁ ⊤ := by
-    rw [Scheme.Opens.ι_image_top]; exact hU
-  have : Nonempty (U.ι ''ᵁ ⊤) := by rw [Scheme.Opens.ι_image_top]; infer_instance
-  rw [Scheme.Opens.ι_appTop]
+    rw [AlgebraicGeometry.Scheme.Opens.ι_image_top]; exact hU
+  have : Nonempty (U.ι ''ᵁ ⊤) := by rw [AlgebraicGeometry.Scheme.Opens.ι_image_top]; infer_instance
+  rw [AlgebraicGeometry.Scheme.Opens.ι_appTop]
   exact (ConcreteCategory.isIso_iff_bijective _).mpr
     (bijective_presheaf_map_of_forall_coheight_eq_one _ hU')
 
@@ -157,12 +159,12 @@ most one element specialises to a point other than the closed point on which `t`
 generic point and every point of codimension one, so by algebraic Hartogs `h` restricted to the
 preimage of `V` is the restriction of a morphism `Spec R ⟶ V`. -/
 theorem exists_section_of_forall_mem_isAffineOpen {R : CommRingCat.{u}} [IsRegularLocalRing R]
-    (hdim : (3 : WithBot ℕ∞) ≤ ringKrullDim R) {Y : Scheme.{u}} (p : Y ⟶ Spec R)
-    [IsSeparated p] (h : (Spec R).PartialMap Y) (hh : h.hom ≫ p = h.domain.ι)
-    (hdom : ∀ x : Spec R, x ≠ closedPoint R → x ∈ h.domain) {t : R}
-    (ht : t ∈ maximalIdeal R) (V : Y.Opens) (hV : IsAffineOpen V)
-    (htV : ∀ (x : Spec R) (hx : x ∈ h.domain), t ∈ x.asIdeal → h.hom ⟨x, hx⟩ ∈ V) :
-    ∃ s : Spec R ⟶ Y, s ≫ p = 𝟙 _ ∧ h.domain.ι ≫ s = h.hom := by
+    (hdim : (3 : WithBot ℕ∞) ≤ ringKrullDim R) {Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ AlgebraicGeometry.Spec R)
+    [AlgebraicGeometry.IsSeparated p] (h : (AlgebraicGeometry.Spec R).PartialMap Y) (hh : h.hom ≫ p = h.domain.ι)
+    (hdom : ∀ x : AlgebraicGeometry.Spec R, x ≠ closedPoint R → x ∈ h.domain) {t : R}
+    (ht : t ∈ maximalIdeal R) (V : Y.Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
+    (htV : ∀ (x : AlgebraicGeometry.Spec R) (hx : x ∈ h.domain), t ∈ x.asIdeal → h.hom ⟨x, hx⟩ ∈ V) :
+    ∃ s : AlgebraicGeometry.Spec R ⟶ Y, s ≫ p = 𝟙 _ ∧ h.domain.ι ≫ s = h.hom := by
   classical
   have : IsDomain R := IsRegularLocalRing.isDomain R
   have : UniqueFactorizationMonoid R := IsRegularLocalRing.uniqueFactorizationMonoid R
@@ -173,7 +175,7 @@ theorem exists_section_of_forall_mem_isAffineOpen {R : CommRingCat.{u}} [IsRegul
     have h3 : (3 : WithBot ℕ∞) ≤ ((maximalIdeal R).height : WithBot ℕ∞) := hm ▸ hdim
     have h2 : ((maximalIdeal R).height : WithBot ℕ∞) ≤ (2 : ℕ∞) := by exact_mod_cast hI
     exact absurd (h3.trans h2) (by decide)
-  have key : ∀ (x : Spec R) (hx : x ∈ h.domain) (s : Finset R), s.card ≤ 1 →
+  have key : ∀ (x : AlgebraicGeometry.Spec R) (hx : x ∈ h.domain) (s : Finset R), s.card ≤ 1 →
       x.asIdeal = Ideal.span (s : Set R) → h.hom ⟨x, hx⟩ ∈ V := by
     intro x hx s hs hxs
     by_contra hxV
@@ -188,7 +190,7 @@ theorem exists_section_of_forall_mem_isAffineOpen {R : CommRingCat.{u}} [IsRegul
     have hQh : Q.height ≤ 2 := by
       refine (Ideal.height_le_card_of_mem_minimalPrimes_span_finset hQ).trans ?_
       exact_mod_cast (Finset.card_insert_le t s).trans (by omega)
-    let y : Spec R := ⟨Q, hQp⟩
+    let y : AlgebraicGeometry.Spec R := ⟨Q, hQp⟩
     have hy : y ∈ h.domain := hdom y fun e => hne Q hQh (congrArg PrimeSpectrum.asIdeal e)
     have hty : t ∈ y.asIdeal := hQ.1.2 (Ideal.subset_span (by simp))
     have hxy : x ⤳ y := (PrimeSpectrum.le_iff_specializes x y).mp (by
@@ -198,12 +200,12 @@ theorem exists_section_of_forall_mem_isAffineOpen {R : CommRingCat.{u}} [IsRegul
     have hxy' : (⟨x, hx⟩ : h.domain) ⤳ ⟨y, hy⟩ := (subtype_specializes_iff _ _).mpr hxy
     exact hxV ((hxy'.map h.hom.continuous).mem_open V.is_open' (htV y hy hty))
   let W' : h.domain.toScheme.Opens := h.hom ⁻¹ᵁ V
-  let W : (Spec R).Opens := h.domain.ι ''ᵁ W'
-  have hmemW : ∀ (x : Spec R) (hx : x ∈ h.domain), h.hom ⟨x, hx⟩ ∈ V → x ∈ W :=
+  let W : (AlgebraicGeometry.Spec R).Opens := h.domain.ι ''ᵁ W'
+  have hmemW : ∀ (x : AlgebraicGeometry.Spec R) (hx : x ∈ h.domain), h.hom ⟨x, hx⟩ ∈ V → x ∈ W :=
     fun x hx hxV => ⟨⟨x, hx⟩, hxV, rfl⟩
-  have hcodim : ∀ y : Spec R, Order.coheight y = 1 → y ∈ W := by
+  have hcodim : ∀ y : AlgebraicGeometry.Spec R, Order.coheight y = 1 → y ∈ W := by
     intro y hy
-    have hy1 : y.asIdeal.height = 1 := by rw [idealHeight_eq_coheight]; exact hy
+    have hy1 : y.asIdeal.height = 1 := by rw [AlgebraicGeometry.idealHeight_eq_coheight]; exact hy
     obtain ⟨π, hπy, hπ⟩ :=
       y.isPrime.exists_mem_prime_of_ne_bot (Ideal.ne_bot_of_height_eq_one hy1)
     have hyπ : y.asIdeal = Ideal.span {π} :=
@@ -211,71 +213,71 @@ theorem exists_section_of_forall_mem_isAffineOpen {R : CommRingCat.{u}} [IsRegul
     have hyd : y ∈ h.domain := hdom y fun e =>
       hne y.asIdeal (by rw [hy1]; norm_num) (congrArg PrimeSpectrum.asIdeal e)
     exact hmemW y hyd (key y hyd {π} (by simp) (by simpa using hyπ))
-  let η : Spec R := ⟨⊥, Ideal.isPrime_bot⟩
+  let η : AlgebraicGeometry.Spec R := ⟨⊥, Ideal.isPrime_bot⟩
   have hηd : η ∈ h.domain := hdom η fun e =>
     hne ⊥ (by rw [Ideal.height_bot]; norm_num) (congrArg PrimeSpectrum.asIdeal e)
   have : Nonempty W := ⟨⟨η, hmemW η hηd (key η hηd ∅ (by simp) (by simp [η]))⟩⟩
   have htfae := IsLocalRing.isRegularRing_tfae (R := (R : Type u))
   have : IsRegularRing R := (htfae.out 1 3).mp ‹_›
-  have hreg : IsRegular (Spec R) := Stacks.isRegular_spec_of_isRegularRing R
-  have : IsNormal (Spec R) := isNormal_of_isRegular _ hreg
+  have hreg : IsRegular (AlgebraicGeometry.Spec R) := Stacks.isRegular_spec_of_isRegularRing R
+  have : IsNormal (AlgebraicGeometry.Spec R) := isNormal_of_isRegular _ hreg
   have hiso : IsIso W.ι.appTop := isIso_appTop_ι_of_forall_coheight_eq_one W hcodim
-  have : IsAffine V.toScheme := hV
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
   let g : W.toScheme ⟶ V.toScheme := (h.domain.ι.isoImage W').inv ≫ (h.hom ∣_ V)
   obtain ⟨s₀, hs₀⟩ := exists_comp_eq_of_isIso_appTop W.ι g
   have hgV : g ≫ V.ι = (h.domain.ι.isoImage W').inv ≫ W'.ι ≫ h.hom := by
-    simp only [g, Category.assoc, morphismRestrict_ι]
+    simp only [g, Category.assoc, AlgebraicGeometry.morphismRestrict_ι]
     rfl
   have hW : W.ι ≫ (s₀ ≫ V.ι) ≫ p = W.ι ≫ 𝟙 _ := by
     simp only [Category.assoc]
     rw [reassoc_of% hs₀, Category.comp_id, reassoc_of% hgV, hh,
-      Scheme.Hom.isoImage_inv_ι]
+      AlgebraicGeometry.Scheme.Hom.isoImage_inv_ι]
   have hsp : (s₀ ≫ V.ι) ≫ p = 𝟙 _ := by
-    apply ext_of_isAffine
-    have h1 := congrArg Scheme.Hom.appTop hW
-    simp only [Scheme.Hom.comp_appTop] at h1
+    apply AlgebraicGeometry.ext_of_isAffine
+    have h1 := congrArg AlgebraicGeometry.Scheme.Hom.appTop hW
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_appTop] at h1
     exact (cancel_mono W.ι.appTop).mp h1
   refine ⟨s₀ ≫ V.ι, hsp, ?_⟩
   have hηV : h.hom ⟨η, hηd⟩ ∈ V := key η hηd ∅ (by simp) (by simp [η])
   have : Nonempty h.domain := ⟨⟨η, hηd⟩⟩
-  have : IsDominant W'.ι := AlgebraicGeometry.Opens.isDominant_ι (W'.is_open'.dense ⟨⟨η, hηd⟩, hηV⟩)
-  refine ext_of_isDominant_of_isSeparated p ?_ W'.ι ?_
+  have : AlgebraicGeometry.IsDominant W'.ι := AlgebraicGeometry.Opens.isDominant_ι (W'.is_open'.dense ⟨⟨η, hηd⟩, hηV⟩)
+  refine AlgebraicGeometry.ext_of_isDominant_of_isSeparated p ?_ W'.ι ?_
   · rw [Category.assoc, hsp, Category.comp_id, hh]
-  · rw [← Scheme.Hom.isoImage_hom_ι_assoc, reassoc_of% hs₀, hgV, Iso.hom_inv_id_assoc]
+  · rw [← AlgebraicGeometry.Scheme.Hom.isoImage_hom_ι_assoc, reassoc_of% hs₀, hgV, Iso.hom_inv_id_assoc]
 
 /-! ### Partial sections -/
 
 /-- The pullback of a partial section of `G ⟶ X` along `ψ : X' ⟶ X`, as a partial section of
 the base change of `G`, defined on the preimage of the domain. -/
-noncomputable def pullbackPartialSection {X X' : Scheme.{u}} (G : Over X) (ψ : X' ⟶ X)
+noncomputable def pullbackPartialSection {X X' : AlgebraicGeometry.Scheme.{u}} (G : Over X) (ψ : X' ⟶ X)
     (f : X.PartialMap G.left) (hf : f.hom ≫ G.hom = f.domain.ι)
     (hd : Dense ((ψ ⁻¹ᵁ f.domain : X'.Opens) : Set X')) :
-    X'.PartialMap (pullback G.hom ψ) where
+    X'.PartialMap (Limits.pullback G.hom ψ) where
   domain := ψ ⁻¹ᵁ f.domain
   dense_domain := hd
   hom := pullback.lift ((ψ ∣_ f.domain) ≫ f.hom) (ψ ⁻¹ᵁ f.domain).ι
-    (by rw [Category.assoc, hf, morphismRestrict_ι])
+    (by rw [Category.assoc, hf, AlgebraicGeometry.morphismRestrict_ι])
 
 @[simp]
-theorem pullbackPartialSection_domain {X X' : Scheme.{u}} (G : Over X) (ψ : X' ⟶ X)
+theorem pullbackPartialSection_domain {X X' : AlgebraicGeometry.Scheme.{u}} (G : Over X) (ψ : X' ⟶ X)
     (f : X.PartialMap G.left) (hf : f.hom ≫ G.hom = f.domain.ι)
     (hd : Dense ((ψ ⁻¹ᵁ f.domain : X'.Opens) : Set X')) :
     (pullbackPartialSection G ψ f hf hd).domain = ψ ⁻¹ᵁ f.domain := rfl
 
-theorem pullbackPartialSection_hom_snd {X X' : Scheme.{u}} (G : Over X) (ψ : X' ⟶ X)
+theorem pullbackPartialSection_hom_snd {X X' : AlgebraicGeometry.Scheme.{u}} (G : Over X) (ψ : X' ⟶ X)
     (f : X.PartialMap G.left) (hf : f.hom ≫ G.hom = f.domain.ι)
     (hd : Dense ((ψ ⁻¹ᵁ f.domain : X'.Opens) : Set X')) :
     (pullbackPartialSection G ψ f hf hd).hom ≫ pullback.snd _ _ =
       (pullbackPartialSection G ψ f hf hd).domain.ι :=
   pullback.lift_snd _ _ _
 
-theorem pullbackPartialSection_hom_fst {X X' : Scheme.{u}} (G : Over X) (ψ : X' ⟶ X)
+theorem pullbackPartialSection_hom_fst {X X' : AlgebraicGeometry.Scheme.{u}} (G : Over X) (ψ : X' ⟶ X)
     (f : X.PartialMap G.left) (hf : f.hom ≫ G.hom = f.domain.ι)
     (hd : Dense ((ψ ⁻¹ᵁ f.domain : X'.Opens) : Set X')) :
     (pullbackPartialSection G ψ f hf hd).hom ≫ pullback.fst _ _ = (ψ ∣_ f.domain) ≫ f.hom :=
   pullback.lift_fst _ _ _
 
-theorem pullbackPartialSection_hom_fst_apply {X X' : Scheme.{u}} (G : Over X) (ψ : X' ⟶ X)
+theorem pullbackPartialSection_hom_fst_apply {X X' : AlgebraicGeometry.Scheme.{u}} (G : Over X) (ψ : X' ⟶ X)
     (f : X.PartialMap G.left) (hf : f.hom ≫ G.hom = f.domain.ι)
     (hd : Dense ((ψ ⁻¹ᵁ f.domain : X'.Opens) : Set X')) (b : X') (hb : ψ b ∈ f.domain) :
     pullback.fst G.hom ψ ((pullbackPartialSection G ψ f hf hd).hom ⟨b, hb⟩) = f.hom ⟨ψ b, hb⟩ := by
@@ -286,30 +288,30 @@ theorem pullbackPartialSection_hom_fst_apply {X X' : Scheme.{u}} (G : Over X) (�
   refine e'.trans ?_
   change f.hom ((ψ ∣_ f.domain) ⟨b, hb⟩) = _
   congr 1
-  exact Subtype.ext (morphismRestrict_base_coe ψ f.domain ⟨b, hb⟩)
+  exact Subtype.ext (AlgebraicGeometry.morphismRestrict_base_coe ψ f.domain ⟨b, hb⟩)
 
 /-- **Gluing partial maps.** Over a separated target, partial maps from a reduced scheme which
 are equivalent to a given one glue: for every set of points each lying in the domain of such a
 partial map, there is one partial map equivalent to the given one whose domain contains them
 all. -/
-theorem PartialMap.exists_isOver_equiv_subset_domain {S X Y : Scheme.{u}} (sX : X ⟶ S)
-    (sY : Y ⟶ S) [IsReduced X] [IsSeparated sY] (f : X.PartialMap Y) [f.IsOver sX sY] (P : Set X)
+theorem PartialMap.exists_isOver_equiv_subset_domain {S X Y : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ S)
+    (sY : Y ⟶ S) [AlgebraicGeometry.IsReduced X] [AlgebraicGeometry.IsSeparated sY] (f : X.PartialMap Y) [f.IsOver sX sY] (P : Set X)
     (hP : ∀ x ∈ P, ∃ g : X.PartialMap Y, g.IsOver sX sY ∧ g.equiv f ∧ x ∈ g.domain) :
     ∃ g : X.PartialMap Y, g.IsOver sX sY ∧ g.equiv f ∧ P ⊆ g.domain := by
   let I := {g : X.PartialMap Y // g.IsOver sX sY ∧ g.equiv f}
   let U : I → X.Opens := fun i => i.val.domain
   let i₀ : I := ⟨f, ‹_›, .refl f⟩
-  let 𝒰 := Scheme.Opens.iSupOpenCover U
+  let 𝒰 := AlgebraicGeometry.Scheme.Opens.iSupOpenCover U
   have hcompat : ∀ i j : I, pullback.fst (𝒰.f i) (𝒰.f j) ≫ i.val.hom =
       pullback.snd (𝒰.f i) (𝒰.f j) ≫ j.val.hom := by
     intro i j
     have := i.property.1
     have := j.property.1
-    have hij := (Scheme.PartialMap.equiv_iff_of_isSeparated sX sY (f := i.val)
+    have hij := (AlgebraicGeometry.Scheme.PartialMap.equiv_iff_of_isSeparated sX sY (f := i.val)
       (g := j.val)).mp (i.property.2.trans j.property.2.symm)
-    refine (cancel_epi (isPullback_opens_inf_le (le_iSup U i)
+    refine (cancel_epi (AlgebraicGeometry.isPullback_opens_inf_le (le_iSup U i)
       (le_iSup U j)).isoPullback.hom).mp ?_
-    simp only [𝒰, Scheme.Opens.iSupOpenCover, IsPullback.isoPullback_hom_fst_assoc,
+    simp only [𝒰, AlgebraicGeometry.Scheme.Opens.iSupOpenCover, IsPullback.isoPullback_hom_fst_assoc,
       IsPullback.isoPullback_hom_snd_assoc]
     exact hij
   have hdense : Dense ((⨆ i, U i : X.Opens) : Set X) :=
@@ -320,10 +322,10 @@ theorem PartialMap.exists_isOver_equiv_subset_domain {S X Y : Scheme.{u}} (sX : 
   have hover : g.IsOver sX sY := by
     refine ⟨𝒰.hom_ext _ _ fun i => ?_⟩
     change X.homOfLE (le_iSup U i) ≫ g.hom ≫ sY = X.homOfLE (le_iSup U i) ≫ g.domain.ι ≫ sX
-    rw [reassoc_of% (hres i), Scheme.homOfLE_ι_assoc]
+    rw [reassoc_of% (hres i), AlgebraicGeometry.Scheme.homOfLE_ι_assoc]
     exact i.property.1.over
   refine ⟨g, hover, ⟨f.domain, f.dense_domain, le_iSup U i₀, le_rfl, ?_⟩, ?_⟩
-  · simp only [Scheme.PartialMap.restrict_hom, Scheme.homOfLE_rfl, Category.id_comp]
+  · simp only [AlgebraicGeometry.Scheme.PartialMap.restrict_hom, AlgebraicGeometry.Scheme.homOfLE_rfl, Category.id_comp]
     exact hres i₀
   · intro x hx
     obtain ⟨g', hg', hg'f, hxg'⟩ := hP x hx
@@ -331,69 +333,69 @@ theorem PartialMap.exists_isOver_equiv_subset_domain {S X Y : Scheme.{u}} (sX : 
 
 /-- The restriction of a partial map to the function field, computed at a point of the
 domain. -/
-theorem PartialMap.fromFunctionField_eq_specMap_comp {X Y : Scheme.{u}} [IrreducibleSpace X]
+theorem PartialMap.fromFunctionField_eq_specMap_comp {X Y : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X]
     (f : X.PartialMap Y) {x : X} (hx : x ∈ f.domain) :
-    f.fromFunctionField = Spec.map (X.presheaf.stalkSpecializes (genericPoint_specializes x)) ≫
+    f.fromFunctionField = AlgebraicGeometry.Spec.map (X.presheaf.stalkSpecializes (genericPoint_specializes x)) ≫
       f.fromSpecStalkOfMem hx := by
-  simp only [Scheme.PartialMap.fromFunctionField, Scheme.PartialMap.fromSpecStalkOfMem,
+  simp only [AlgebraicGeometry.Scheme.PartialMap.fromFunctionField, AlgebraicGeometry.Scheme.PartialMap.fromSpecStalkOfMem,
     ← Category.assoc]
   congr 1
   rw [← cancel_mono f.domain.ι]
-  simp only [Category.assoc, Scheme.Opens.fromSpecStalkOfMem_ι,
-    Scheme.SpecMap_stalkSpecializes_fromSpecStalk]
+  simp only [Category.assoc, AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι,
+    AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk]
 
 /-- **From the local ring to a neighbourhood.** A section of `G` over `Spec 𝒪_{X,x}` which agrees
 with a partial section `f` at the generic point gives a partial section equivalent to `f` and
 defined at `x`. -/
-theorem exists_equiv_mem_domain_of_fromSpecStalk {X : Scheme.{u}} [IsIntegral X]
-    [IsLocallyNoetherian X] (G : Over X) [IsSeparated G.hom] [LocallyOfFiniteType G.hom]
-    (f : X.PartialMap G.left) (x : X) (φ : Spec (X.presheaf.stalk x) ⟶ G.left)
+theorem exists_equiv_mem_domain_of_fromSpecStalk {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsLocallyNoetherian X] (G : Over X) [AlgebraicGeometry.IsSeparated G.hom] [AlgebraicGeometry.LocallyOfFiniteType G.hom]
+    (f : X.PartialMap G.left) (x : X) (φ : AlgebraicGeometry.Spec (X.presheaf.stalk x) ⟶ G.left)
     (hφ : φ ≫ G.hom = X.fromSpecStalk x)
-    (hgen : Spec.map (X.presheaf.stalkSpecializes (genericPoint_specializes x)) ≫ φ =
+    (hgen : AlgebraicGeometry.Spec.map (X.presheaf.stalkSpecializes (genericPoint_specializes x)) ≫ φ =
       f.fromFunctionField) :
     ∃ g : X.PartialMap G.left, g.hom ≫ G.hom = g.domain.ι ∧ g.equiv f ∧ x ∈ g.domain := by
   have hφ' : φ ≫ G.hom = X.fromSpecStalk x ≫ 𝟙 X := by rw [hφ, Category.comp_id]
-  let g := Scheme.PartialMap.ofFromSpecStalk (𝟙 X) G.hom φ hφ'
-  have hx : x ∈ g.domain := Scheme.PartialMap.mem_domain_ofFromSpecStalk (𝟙 X) G.hom φ hφ'
-  refine ⟨g, by simpa using Scheme.PartialMap.ofFromSpecStalk_comp (𝟙 X) G.hom φ hφ', ?_, hx⟩
+  let g := AlgebraicGeometry.Scheme.PartialMap.ofFromSpecStalk (𝟙 X) G.hom φ hφ'
+  have hx : x ∈ g.domain := AlgebraicGeometry.Scheme.PartialMap.mem_domain_ofFromSpecStalk (𝟙 X) G.hom φ hφ'
+  refine ⟨g, by simpa using AlgebraicGeometry.Scheme.PartialMap.ofFromSpecStalk_comp (𝟙 X) G.hom φ hφ', ?_, hx⟩
   have hη : genericPoint X ∈ g.domain := (genericPoint_specializes x).mem_open g.domain.is_open' hx
   have hηf : genericPoint X ∈ f.domain :=
     (genericPoint_specializes _).mem_open f.domain.is_open' f.dense_domain.nonempty.choose_spec
-  refine Scheme.PartialMap.equiv_of_fromSpecStalkOfMem_eq g f hη hηf ?_
+  refine AlgebraicGeometry.Scheme.PartialMap.equiv_of_fromSpecStalkOfMem_eq g f hη hηf ?_
   have h1 := PartialMap.fromFunctionField_eq_specMap_comp g hx
-  rw [Scheme.PartialMap.fromSpecStalkOfMem_ofFromSpecStalk, hgen] at h1
+  rw [AlgebraicGeometry.Scheme.PartialMap.fromSpecStalkOfMem_ofFromSpecStalk, hgen] at h1
   exact h1
 
 /-- The agreement at the generic point of a section over `Spec 𝒪_{X,x}` extending the pullback
 of a partial section. -/
-theorem specMap_comp_fst_eq_fromFunctionField {X : Scheme.{u}} [IsIntegral X] (G : Over X)
+theorem specMap_comp_fst_eq_fromFunctionField {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (G : Over X)
     (f : X.PartialMap G.left) (hf : f.hom ≫ G.hom = f.domain.ι) (x : X)
-    (hd : Dense ((X.fromSpecStalk x ⁻¹ᵁ f.domain : (Spec (X.presheaf.stalk x)).Opens) :
-      Set (Spec (X.presheaf.stalk x))))
-    (s : Spec (X.presheaf.stalk x) ⟶ pullback G.hom (X.fromSpecStalk x))
+    (hd : Dense ((X.fromSpecStalk x ⁻¹ᵁ f.domain : (AlgebraicGeometry.Spec (X.presheaf.stalk x)).Opens) :
+      Set (AlgebraicGeometry.Spec (X.presheaf.stalk x))))
+    (s : AlgebraicGeometry.Spec (X.presheaf.stalk x) ⟶ Limits.pullback G.hom (X.fromSpecStalk x))
     (hs : (pullbackPartialSection G (X.fromSpecStalk x) f hf hd).domain.ι ≫ s =
       (pullbackPartialSection G (X.fromSpecStalk x) f hf hd).hom) :
-    Spec.map (X.presheaf.stalkSpecializes (genericPoint_specializes x)) ≫ s ≫
+    AlgebraicGeometry.Spec.map (X.presheaf.stalkSpecializes (genericPoint_specializes x)) ≫ s ≫
       pullback.fst _ _ = f.fromFunctionField := by
   let ι := X.fromSpecStalk x
-  let sp := Spec.map (X.presheaf.stalkSpecializes (genericPoint_specializes x))
+  let sp := AlgebraicGeometry.Spec.map (X.presheaf.stalkSpecializes (genericPoint_specializes x))
   have hηf : genericPoint X ∈ f.domain :=
     (genericPoint_specializes _).mem_open f.domain.is_open' f.dense_domain.nonempty.choose_spec
   have hrange : Set.range sp ⊆ Set.range (ι ⁻¹ᵁ f.domain).ι := by
     rintro _ ⟨a, rfl⟩
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     change ι (sp a) ∈ f.domain
-    rw [← Scheme.Hom.comp_apply, Scheme.SpecMap_stalkSpecializes_fromSpecStalk]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk]
     have ha : X.fromSpecStalk (genericPoint X) a ∈ Set.range (X.fromSpecStalk (genericPoint X)) :=
       ⟨a, rfl⟩
-    rw [Scheme.range_fromSpecStalk] at ha
+    rw [AlgebraicGeometry.Scheme.range_fromSpecStalk] at ha
     exact ha.mem_open f.domain.is_open' hηf
-  let j := IsOpenImmersion.lift (ι ⁻¹ᵁ f.domain).ι sp hrange
-  have hj : j ≫ (ι ⁻¹ᵁ f.domain).ι = sp := IsOpenImmersion.lift_fac _ _ _
+  let j := AlgebraicGeometry.IsOpenImmersion.lift (ι ⁻¹ᵁ f.domain).ι sp hrange
+  have hj : j ≫ (ι ⁻¹ᵁ f.domain).ι = sp := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   have hj' : j ≫ (ι ∣_ f.domain) = f.domain.fromSpecStalkOfMem (genericPoint X) hηf := by
-    rw [← cancel_mono f.domain.ι, Category.assoc, morphismRestrict_ι, reassoc_of% hj,
-      Scheme.Opens.fromSpecStalkOfMem_ι]
-    exact Scheme.SpecMap_stalkSpecializes_fromSpecStalk _
+    rw [← cancel_mono f.domain.ι, Category.assoc, AlgebraicGeometry.morphismRestrict_ι, reassoc_of% hj,
+      AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι]
+    exact AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk _
   have hs' : (ι ⁻¹ᵁ f.domain).ι ≫ s =
       (pullbackPartialSection G (X.fromSpecStalk x) f hf hd).hom := hs
   change sp ≫ s ≫ pullback.fst _ _ = f.domain.fromSpecStalkOfMem _ _ ≫ f.hom
@@ -431,15 +433,15 @@ one less. By `hIH`, the restriction of `h` to `Spec (R ⧸ t)` extends to a sect
 sends the closed point, hence all of `Spec (R ⧸ t)`, into an affine open `V`. So `h` maps every
 point on which `t` vanishes into `V`, and `exists_section_of_forall_mem_isAffineOpen` applies. -/
 theorem exists_section_of_three_le_ringKrullDim {R : CommRingCat.{u}} [IsRegularLocalRing R]
-    (h3 : (3 : WithBot ℕ∞) ≤ ringKrullDim R) (H : Over (Spec R)) [GrpObj H] [IsProper H.hom]
-    (h : (Spec R).PartialMap H.left) (hh : h.hom ≫ H.hom = h.domain.ι)
-    (hdom : ∀ x : Spec R, x ≠ closedPoint R → x ∈ h.domain)
-    (hIH : ∀ (Y : Scheme.{u}) [IsIntegral Y] [IsNoetherian Y], IsRegular Y →
-      ∀ (G' : Over Y) [GrpObj G'] [IsProper G'.hom] (f' : Y.PartialMap G'.left),
+    (h3 : (3 : WithBot ℕ∞) ≤ ringKrullDim R) (H : Over (AlgebraicGeometry.Spec R)) [GrpObj H] [AlgebraicGeometry.IsProper H.hom]
+    (h : (AlgebraicGeometry.Spec R).PartialMap H.left) (hh : h.hom ≫ H.hom = h.domain.ι)
+    (hdom : ∀ x : AlgebraicGeometry.Spec R, x ≠ closedPoint R → x ∈ h.domain)
+    (hIH : ∀ (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNoetherian Y], IsRegular Y →
+      ∀ (G' : Over Y) [GrpObj G'] [AlgebraicGeometry.IsProper G'.hom] (f' : Y.PartialMap G'.left),
         f'.hom ≫ G'.hom = f'.domain.ι → ∀ y : Y,
           ringKrullDim (Y.presheaf.stalk y) + 1 ≤ ringKrullDim R →
           ∃ g : Y.PartialMap G'.left, g.hom ≫ G'.hom = g.domain.ι ∧ g.equiv f' ∧ y ∈ g.domain) :
-    ∃ s : Spec R ⟶ H.left, s ≫ H.hom = 𝟙 _ ∧ h.domain.ι ≫ s = h.hom := by
+    ∃ s : AlgebraicGeometry.Spec R ⟶ H.left, s ≫ H.hom = 𝟙 _ ∧ h.domain.ι ≫ s = h.hom := by
   classical
   have : IsDomain R := IsRegularLocalRing.isDomain R
   obtain ⟨t, ht, ht2⟩ := exists_mem_maximalIdeal_notMem_sq (R := R)
@@ -454,9 +456,9 @@ theorem exists_section_of_three_le_ringKrullDim {R : CommRingCat.{u}} [IsRegular
     ringKrullDim_quotient_span_singleton_succ_eq_ringKrullDim_of_mem_nonZeroDivisors ht0 ht
   have htfae := IsLocalRing.isRegularRing_tfae (R := A)
   have : IsRegularRing A := (htfae.out 1 3).mp ‹_›
-  let D : Scheme.{u} := Spec (CommRingCat.of A)
+  let D : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (CommRingCat.of A)
   have hregD : IsRegular D := Stacks.isRegular_spec_of_isRegularRing A
-  let i : D ⟶ Spec R := Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {t})))
+  let i : D ⟶ AlgebraicGeometry.Spec R := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {t})))
   have hm : ((maximalIdeal R).height : WithBot ℕ∞) = ringKrullDim R :=
     IsLocalRing.maximalIdeal_height_eq_ringKrullDim
   -- the generic point of `D` maps to a point other than the closed point
@@ -479,16 +481,16 @@ theorem exists_section_of_three_le_ringKrullDim {R : CommRingCat.{u}} [IsRegular
   have hDd : Dense ((i ⁻¹ᵁ h.domain : D.Opens) : Set D) :=
     (i ⁻¹ᵁ h.domain).is_open'.dense ⟨ηD, hdom _ hηD⟩
   let N := (Over.pullback i).mapGrp.obj (.mk H)
-  have : IsProper N.X.hom := inferInstanceAs (IsProper (pullback.snd H.hom i))
+  have : AlgebraicGeometry.IsProper N.X.hom := inferInstanceAs (AlgebraicGeometry.IsProper (pullback.snd H.hom i))
   let hD := pullbackPartialSection H i h hh hDd
   have hhD : hD.hom ≫ N.X.hom = hD.domain.ι := pullbackPartialSection_hom_snd H i h hh hDd
   have hstalk : ringKrullDim (D.presheaf.stalk (closedPoint A)) + 1 ≤ ringKrullDim R := by
     rw [ringKrullDim_eq_of_ringEquiv
-      (stalkClosedPointIso (CommRingCat.of A)).commRingCatIsoToRingEquiv, hdimA]
+      (AlgebraicGeometry.stalkClosedPointIso (CommRingCat.of A)).commRingCatIsoToRingEquiv, hdimA]
   obtain ⟨gD, hgD, hgDh, hgDc⟩ := hIH D hregD N.X hD hhD (closedPoint A) hstalk
   have hgDtop : gD.domain = ⊤ := IsLocalRing.closed_point_mem_iff.mp hgDc
   let c : H.left := (gD.hom ≫ pullback.fst H.hom i) ⟨closedPoint A, hgDc⟩
-  obtain ⟨V, hV, hcV, -⟩ := exists_isAffineOpen_mem_and_subset (x := c) (U := ⊤) trivial
+  obtain ⟨V, hV, hcV, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := c) (U := ⊤) trivial
   -- every point of `D` is sent into `V`
   have hDV : ∀ (b : D) (hb : b ∈ gD.domain), (gD.hom ≫ pullback.fst H.hom i) ⟨b, hb⟩ ∈ V := by
     intro b hb
@@ -499,13 +501,13 @@ theorem exists_section_of_three_le_ringKrullDim {R : CommRingCat.{u}} [IsRegular
     have : b' = ⟨b, hb⟩ := Subtype.ext hb'
     exact this ▸ hb'V
   -- agreement of `gD` and `hD`
-  let gD' : D.PartialMap (pullback H.hom i) := gD
+  let gD' : D.PartialMap (Limits.pullback H.hom i) := gD
   have : gD'.IsOver (𝟙 D) (pullback.snd H.hom i) := ⟨hgD.trans (Category.comp_id _).symm⟩
   have : hD.IsOver (𝟙 D) (pullback.snd H.hom i) := ⟨hhD.trans (Category.comp_id _).symm⟩
-  have hagree := (Scheme.PartialMap.equiv_iff_of_isSeparated (𝟙 D) (pullback.snd H.hom i)
+  have hagree := (AlgebraicGeometry.Scheme.PartialMap.equiv_iff_of_isSeparated (𝟙 D) (pullback.snd H.hom i)
     (f := gD') (g := hD)).mp hgDh
-  rw [Scheme.PartialMap.restrict_hom, Scheme.PartialMap.restrict_hom] at hagree
-  have htV : ∀ (x : Spec R) (hx : x ∈ h.domain), t ∈ x.asIdeal → h.hom ⟨x, hx⟩ ∈ V := by
+  rw [AlgebraicGeometry.Scheme.PartialMap.restrict_hom, AlgebraicGeometry.Scheme.PartialMap.restrict_hom] at hagree
+  have htV : ∀ (x : AlgebraicGeometry.Spec R) (hx : x ∈ h.domain), t ∈ x.asIdeal → h.hom ⟨x, hx⟩ ∈ V := by
     intro x hx htx
     obtain ⟨b, hbi⟩ : ∃ b : D, i b = x := by
       have hxr : x ∈ Set.range (PrimeSpectrum.comap (Ideal.Quotient.mk (Ideal.span {t}))) := by
@@ -519,8 +521,8 @@ theorem exists_section_of_three_le_ringKrullDim {R : CommRingCat.{u}} [IsRegular
     have hbg : b ∈ gD'.domain := by rw [hgDtop]; trivial
     let pt : (gD'.domain ⊓ hD.domain : D.Opens) := ⟨b, hbg, hbD⟩
     have h1 := congrArg (fun m => m pt) hagree
-    have e1 : D.homOfLE inf_le_left pt = ⟨b, hbg⟩ := Scheme.homOfLE_apply' _ b _
-    have e2 : D.homOfLE inf_le_right pt = ⟨b, hbD⟩ := Scheme.homOfLE_apply' _ b _
+    have e1 : D.homOfLE inf_le_left pt = ⟨b, hbg⟩ := AlgebraicGeometry.Scheme.homOfLE_apply' _ b _
+    have e2 : D.homOfLE inf_le_right pt = ⟨b, hbD⟩ := AlgebraicGeometry.Scheme.homOfLE_apply' _ b _
     have h1' : gD'.hom ⟨b, hbg⟩ = hD.hom ⟨b, hbD⟩ := by
       change gD'.hom (D.homOfLE inf_le_left pt) = hD.hom (D.homOfLE inf_le_right pt) at h1
       rwa [e1, e2] at h1
@@ -576,37 +578,37 @@ theorem three_le_of_not_le_two {r : WithBot ℕ∞} (h : ¬ r ≤ 2) : 3 ≤ r :
       exact_mod_cast (by omega : 3 ≤ n)
 
 /-- A strict generization has a local ring of smaller dimension. -/
-theorem ringKrullDim_stalk_add_one_le_of_specializes {X : Scheme.{u}} {x z : X} (h : z ⤳ x)
+theorem ringKrullDim_stalk_add_one_le_of_specializes {X : AlgebraicGeometry.Scheme.{u}} {x z : X} (h : z ⤳ x)
     (hne : z ≠ x) :
     ringKrullDim (X.presheaf.stalk z) + 1 ≤ ringKrullDim (X.presheaf.stalk x) := by
-  rw [ringKrullDim_stalk_eq_coheight, ringKrullDim_stalk_eq_coheight]
-  have hlt : x < z := lt_of_le_not_ge (Scheme.le_iff_specializes.mpr h) fun hzx =>
-    hne (inseparable_iff_specializes_and.mpr ⟨h, Scheme.le_iff_specializes.mp hzx⟩).eq
+  rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight, AlgebraicGeometry.ringKrullDim_stalk_eq_coheight]
+  have hlt : x < z := lt_of_le_not_ge (AlgebraicGeometry.Scheme.le_iff_specializes.mpr h) fun hzx =>
+    hne (inseparable_iff_specializes_and.mpr ⟨h, AlgebraicGeometry.Scheme.le_iff_specializes.mp hzx⟩).eq
   exact_mod_cast Order.coheight_add_one_le hlt
 
 /-- The preimage of a dense open under `Spec 𝒪_{X,x} ⟶ X` is dense, for `X` integral. -/
-theorem dense_preimage_fromSpecStalk {X : Scheme.{u}} [IsIntegral X] (x : X) (U : X.Opens)
+theorem dense_preimage_fromSpecStalk {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (x : X) (U : X.Opens)
     (hU : Dense (U : Set X)) :
-    Dense ((X.fromSpecStalk x ⁻¹ᵁ U : (Spec (X.presheaf.stalk x)).Opens) :
-      Set (Spec (X.presheaf.stalk x))) := by
+    Dense ((X.fromSpecStalk x ⁻¹ᵁ U : (AlgebraicGeometry.Spec (X.presheaf.stalk x)).Opens) :
+      Set (AlgebraicGeometry.Spec (X.presheaf.stalk x))) := by
   have hη : genericPoint X ∈ U :=
     (genericPoint_specializes _).mem_open U.is_open' hU.nonempty.choose_spec
   have hr : genericPoint X ∈ Set.range (X.fromSpecStalk x) := by
-    rw [Scheme.range_fromSpecStalk]
+    rw [AlgebraicGeometry.Scheme.range_fromSpecStalk]
     exact genericPoint_specializes x
   obtain ⟨a, ha⟩ := hr
   exact (X.fromSpecStalk x ⁻¹ᵁ U).is_open'.dense ⟨a, show X.fromSpecStalk x a ∈ U from ha ▸ hη⟩
 
 /-- A point of `Spec 𝒪_{X,x}` other than the closed point maps to a strict generization of
 `x`. -/
-theorem fromSpecStalk_specializes_and_ne {X : Scheme.{u}} (x : X)
-    (a : Spec (X.presheaf.stalk x)) (ha : a ≠ closedPoint (X.presheaf.stalk x)) :
+theorem fromSpecStalk_specializes_and_ne {X : AlgebraicGeometry.Scheme.{u}} (x : X)
+    (a : AlgebraicGeometry.Spec (X.presheaf.stalk x)) (ha : a ≠ closedPoint (X.presheaf.stalk x)) :
     X.fromSpecStalk x a ⤳ x ∧ X.fromSpecStalk x a ≠ x := by
   refine ⟨?_, fun e => ha ((X.fromSpecStalk x).isEmbedding.injective ?_)⟩
   · have hr : X.fromSpecStalk x a ∈ Set.range (X.fromSpecStalk x) := ⟨a, rfl⟩
-    rw [Scheme.range_fromSpecStalk] at hr
+    rw [AlgebraicGeometry.Scheme.range_fromSpecStalk] at hr
     exact hr
-  · rw [e, Scheme.fromSpecStalk_closedPoint]
+  · rw [e, AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint]
 
 /-- **Extension across a point**, by induction on the dimension `d` of the local ring. Let `X` be
 an integral Noetherian regular scheme, `G` a proper group scheme over `X` and `f` a partial section
@@ -620,8 +622,8 @@ generizations of `x` (by induction, glued), and then across `x` by
 `AlgebraicGeometry.GroupScheme.exists_section_of_three_le_ringKrullDim` over `Spec 𝒪_{X,x}`, whose
 inductive input is again the induction hypothesis. -/
 theorem exists_equiv_mem_domain_of_ringKrullDim_le (d : ℕ) :
-    ∀ (X : Scheme.{u}) [IsIntegral X] [IsNoetherian X], IsRegular X →
-      ∀ (G : Over X) [GrpObj G] [IsProper G.hom] (f : X.PartialMap G.left),
+    ∀ (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNoetherian X], IsRegular X →
+      ∀ (G : Over X) [GrpObj G] [AlgebraicGeometry.IsProper G.hom] (f : X.PartialMap G.left),
         f.hom ≫ G.hom = f.domain.ι → ∀ x : X, ringKrullDim (X.presheaf.stalk x) ≤ d →
           ∃ g : X.PartialMap G.left, g.hom ≫ G.hom = g.domain.ι ∧ g.equiv f ∧ x ∈ g.domain := by
   induction d using Nat.strong_induction_on with
@@ -631,10 +633,10 @@ theorem exists_equiv_mem_domain_of_ringKrullDim_le (d : ℕ) :
   let ι := X.fromSpecStalk x
   have : IsRegularLocalRing (X.presheaf.stalk x) := IsRegular.isRegularLocalRing_stalk hreg x
   let M := (Over.pullback ι).mapGrp.obj (.mk G)
-  have : IsProper M.X.hom := inferInstanceAs (IsProper (pullback.snd G.hom ι))
+  have : AlgebraicGeometry.IsProper M.X.hom := inferInstanceAs (AlgebraicGeometry.IsProper (pullback.snd G.hom ι))
   let fstG : M.X.left ⟶ G.left := pullback.fst G.hom ι
   have hcond : fstG ≫ G.hom = M.X.hom ≫ ι := pullback.condition
-  have hfst : ∀ s : Spec (X.presheaf.stalk x) ⟶ M.X.left, s ≫ M.X.hom = 𝟙 _ →
+  have hfst : ∀ s : AlgebraicGeometry.Spec (X.presheaf.stalk x) ⟶ M.X.left, s ≫ M.X.hom = 𝟙 _ →
       (s ≫ fstG) ≫ G.hom = ι := by
     intro s hs
     rw [Category.assoc, hcond, ← Category.assoc, hs, Category.id_comp]
@@ -644,25 +646,25 @@ theorem exists_equiv_mem_domain_of_ringKrullDim_le (d : ℕ) :
     have hh : h.hom ≫ M.X.hom = h.domain.ι := pullbackPartialSection_hom_snd G ι f hf hd
     have htfae := IsLocalRing.isRegularRing_tfae (R := X.presheaf.stalk x)
     have : IsRegularRing (X.presheaf.stalk x) := (htfae.out 1 3).mp ‹_›
-    have hregS : IsRegular (Spec (X.presheaf.stalk x)) :=
+    have hregS : IsRegular (AlgebraicGeometry.Spec (X.presheaf.stalk x)) :=
       Stacks.isRegular_spec_of_isRegularRing (X.presheaf.stalk x)
-    have hdimS : topologicalKrullDim (Spec (X.presheaf.stalk x)) ≤ 2 :=
+    have hdimS : topologicalKrullDim (AlgebraicGeometry.Spec (X.presheaf.stalk x)) ≤ 2 :=
       (PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim (R := X.presheaf.stalk x)).trans_le h2
-    have hηS : genericPoint (Spec (X.presheaf.stalk x)) ∈ h.domain :=
+    have hηS : genericPoint (AlgebraicGeometry.Spec (X.presheaf.stalk x)) ∈ h.domain :=
       (genericPoint_specializes _).mem_open h.domain.is_open' h.dense_domain.nonempty.choose_spec
     have hσ : h.fromFunctionField ≫ M.X.hom =
-        (Spec (X.presheaf.stalk x)).fromSpecStalk (genericPoint _) := by
+        (AlgebraicGeometry.Spec (X.presheaf.stalk x)).fromSpecStalk (genericPoint _) := by
       change h.domain.fromSpecStalkOfMem _ _ ≫ h.hom ≫ M.X.hom = _
-      rw [hh, Scheme.Opens.fromSpecStalkOfMem_ι]
-    obtain ⟨s, hs1, hs2⟩ := exists_section_extending_of_isRegular (Spec (X.presheaf.stalk x))
+      rw [hh, AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι]
+    obtain ⟨s, hs1, hs2⟩ := exists_section_extending_of_isRegular (AlgebraicGeometry.Spec (X.presheaf.stalk x))
       hregS hdimS M.X h.fromFunctionField hσ
     have hs3 : h.domain.ι ≫ s = h.hom := by
-      let h' : (Spec (X.presheaf.stalk x)).PartialMap M.X.left := h
+      let h' : (AlgebraicGeometry.Spec (X.presheaf.stalk x)).PartialMap M.X.left := h
       have : h'.IsOver (𝟙 _) M.X.hom := ⟨hh.trans (Category.comp_id _).symm⟩
       have heq : h'.equiv s.toPartialMap :=
-        Scheme.PartialMap.equiv_of_fromSpecStalkOfMem_eq h' s.toPartialMap hηS trivial
-          (by rw [Scheme.PartialMap.fromSpecStalkOfMem_toPartialMap, hs2]; rfl)
-      exact ((Scheme.PartialMap.equiv_toPartialMap_iff_of_isSeparated (𝟙 _) M.X.hom hs1).mp
+        AlgebraicGeometry.Scheme.PartialMap.equiv_of_fromSpecStalkOfMem_eq h' s.toPartialMap hηS trivial
+          (by rw [AlgebraicGeometry.Scheme.PartialMap.fromSpecStalkOfMem_toPartialMap, hs2]; rfl)
+      exact ((AlgebraicGeometry.Scheme.PartialMap.equiv_toPartialMap_iff_of_isSeparated (𝟙 _) M.X.hom hs1).mp
         heq).symm
     exact exists_equiv_mem_domain_of_fromSpecStalk G f x (s ≫ fstG) (hfst s hs1)
       (specMap_comp_fst_eq_fromFunctionField G f hf x hd s hs3)
@@ -682,7 +684,7 @@ theorem exists_equiv_mem_domain_of_ringKrullDim_le (d : ℕ) :
     have hd := dense_preimage_fromSpecStalk x g₀.domain g₀.dense_domain
     let h := pullbackPartialSection G ι g₀ hg₀ hd
     have hh : h.hom ≫ M.X.hom = h.domain.ι := pullbackPartialSection_hom_snd G ι g₀ hg₀ hd
-    have hdom : ∀ a : Spec (X.presheaf.stalk x), a ≠ closedPoint _ → a ∈ h.domain :=
+    have hdom : ∀ a : AlgebraicGeometry.Spec (X.presheaf.stalk x), a ≠ closedPoint _ → a ∈ h.domain :=
       fun a ha => hg₀P (fromSpecStalk_specializes_and_ne x a ha)
     obtain ⟨s, hs1, hs3⟩ := exists_section_of_three_le_ringKrullDim h3 M.X h hh hdom
       (fun Y _ _ hY G' _ _ f' hf' y hy => ih (d - 1) (by omega) Y hY G' f' hf' y
@@ -699,17 +701,17 @@ integral Noetherian regular scheme and let `G` be a proper group scheme over `X`
 The section spreads out to a partial section, which by
 `AlgebraicGeometry.GroupScheme.exists_equiv_mem_domain_of_ringKrullDim_le` extends across every
 point, the local rings of `X` having finite dimension; the extensions glue. -/
-theorem exists_section_extending_of_regular (X : Scheme.{u}) [IsIntegral X] [IsNoetherian X]
-    (hreg : IsRegular X) (G : Over X) [GrpObj G] [IsProper G.hom]
-    (σ : Spec X.functionField ⟶ G.left) (hσ : σ ≫ G.hom = X.fromSpecStalk (genericPoint X)) :
+theorem exists_section_extending_of_regular (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNoetherian X]
+    (hreg : IsRegular X) (G : Over X) [GrpObj G] [AlgebraicGeometry.IsProper G.hom]
+    (σ : AlgebraicGeometry.Spec X.functionField ⟶ G.left) (hσ : σ ≫ G.hom = X.fromSpecStalk (genericPoint X)) :
     ∃ g : X ⟶ G.left, g ≫ G.hom = 𝟙 X ∧ X.fromSpecStalk (genericPoint X) ≫ g = σ := by
   have hσ' : σ ≫ G.hom = X.fromSpecStalk (genericPoint X) ≫ 𝟙 X := by rw [hσ, Category.comp_id]
-  let f := Scheme.PartialMap.ofFromSpecStalk (𝟙 X) G.hom (x := genericPoint X) σ hσ'
+  let f := AlgebraicGeometry.Scheme.PartialMap.ofFromSpecStalk (𝟙 X) G.hom (x := genericPoint X) σ hσ'
   have hf : f.hom ≫ G.hom = f.domain.ι := by
-    simpa using Scheme.PartialMap.ofFromSpecStalk_comp (𝟙 X) G.hom (x := genericPoint X) σ hσ'
-  have hη := Scheme.PartialMap.mem_domain_ofFromSpecStalk (𝟙 X) G.hom (x := genericPoint X) σ hσ'
+    simpa using AlgebraicGeometry.Scheme.PartialMap.ofFromSpecStalk_comp (𝟙 X) G.hom (x := genericPoint X) σ hσ'
+  have hη := AlgebraicGeometry.Scheme.PartialMap.mem_domain_ofFromSpecStalk (𝟙 X) G.hom (x := genericPoint X) σ hσ'
   have hσf : f.domain.fromSpecStalkOfMem _ hη ≫ f.hom = σ :=
-    Scheme.PartialMap.fromSpecStalkOfMem_ofFromSpecStalk (𝟙 X) G.hom (x := genericPoint X) σ hσ'
+    AlgebraicGeometry.Scheme.PartialMap.fromSpecStalkOfMem_ofFromSpecStalk (𝟙 X) G.hom (x := genericPoint X) σ hσ'
   have : f.IsOver (𝟙 X) G.hom := ⟨hf.trans (Category.comp_id _).symm⟩
   obtain ⟨g', hg'o, hg'f, hg'⟩ := PartialMap.exists_isOver_equiv_subset_domain (𝟙 X) G.hom f
     Set.univ fun x _ => by
@@ -719,19 +721,20 @@ theorem exists_section_extending_of_regular (X : Scheme.{u}) [IsIntegral X] [IsN
   have htop : ⊤ ≤ g'.domain := fun x _ => hg' trivial
   have hfg' : f.domain ≤ g'.domain := le_top.trans htop
   have hg'1 : g'.hom ≫ G.hom = g'.domain.ι := hg'o.over.trans (Category.comp_id _)
-  have hres := (Scheme.PartialMap.equiv_iff_of_isSeparated_of_le (𝟙 X) G.hom (f := g') (g := f)
+  have hres := (AlgebraicGeometry.Scheme.PartialMap.equiv_iff_of_isSeparated_of_le (𝟙 X) G.hom (f := g') (g := f)
     f.dense_domain hfg' le_rfl).mp hg'f
-  simp only [Scheme.PartialMap.restrict_hom, Scheme.homOfLE_rfl, Category.id_comp] at hres
+  simp only [AlgebraicGeometry.Scheme.PartialMap.restrict_hom, AlgebraicGeometry.Scheme.homOfLE_rfl, Category.id_comp] at hres
   have hg2 : f.domain.ι ≫ (X.topIso.inv ≫ X.homOfLE htop ≫ g'.hom) = f.hom := by
     rw [← hres]
     simp only [← Category.assoc]
     congr 1
     rw [← cancel_mono g'.domain.ι]
-    simp [Scheme.homOfLE_ι, Scheme.toIso_inv_ι]
+    simp [AlgebraicGeometry.Scheme.homOfLE_ι, AlgebraicGeometry.Scheme.toIso_inv_ι]
   refine ⟨X.topIso.inv ≫ X.homOfLE htop ≫ g'.hom, ?_, ?_⟩
-  · rw [Category.assoc, Category.assoc, hg'1, Scheme.homOfLE_ι, Scheme.toIso_inv_ι]
-  · rw [← Scheme.Opens.fromSpecStalkOfMem_ι f.domain _ hη, Category.assoc, hg2, hσf]
+  · rw [Category.assoc, Category.assoc, hg'1, AlgebraicGeometry.Scheme.homOfLE_ι, AlgebraicGeometry.Scheme.toIso_inv_ι]
+  · rw [← AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι f.domain _ hη, Category.assoc, hg2, hσf]
 
 end AlgebraicGeometry.GroupScheme
 
 end
+end Stacks

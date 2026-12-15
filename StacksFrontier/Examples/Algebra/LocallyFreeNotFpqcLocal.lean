@@ -74,7 +74,7 @@ case is a bibliography reference rather than a tag of the source.
 
 namespace Stacks.Examples
 
-open TensorProduct DirectSum CommRing
+open _root_.TensorProduct DirectSum CommRing
 
 universe u
 

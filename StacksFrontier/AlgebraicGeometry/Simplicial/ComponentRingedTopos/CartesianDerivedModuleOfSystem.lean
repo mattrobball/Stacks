@@ -71,12 +71,13 @@ proved in `CartesianDerivedModuleOfModuleSystem.lean`, cited above.
 * [Stacks Project, Tag 09WE](https://stacks.math.columbia.edu/tag/09WE)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.hasLeftDerivedFunctor_transitionPullbackOnHomotopy
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPushforward
 open scoped Simplicial
 
@@ -153,3 +154,4 @@ theorem isCartesianDerivedModule_of_derivedModuleSystem_cartesian
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

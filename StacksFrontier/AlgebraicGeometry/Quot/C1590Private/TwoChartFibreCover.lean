@@ -29,12 +29,14 @@ closed image, `q` being proper, and that image misses `u`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.Opposite _root_.TopologicalSpace
 open Stacks.TensorPowerTrivialize Stacks.GradedSections
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModules
   Stacks.SheafOfModules.symmetricCategoryPresheafOfModules
@@ -43,7 +45,7 @@ attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModul
   Stacks.SheafInternalHom.braidedCategory Stacks.SheafInternalHom.schemeMonoidalCategory
   Stacks.SectionRingGeometric.schemeBraidedCategory
 
-variable {Z : Scheme.{u}} (L : Z.Modules) [Stacks.Ample.IsInvertibleModule Z L]
+variable {Z : AlgebraicGeometry.Scheme.{u}} (L : Z.Modules) [Stacks.Ample.IsInvertibleModule Z L]
 
 /-- Transporting a section along an equality of degrees does not move its nonvanishing locus. -/
 theorem nvOpen_cast {a b : ℕ} (h : a = b) (s : powSections L a) :
@@ -68,24 +70,24 @@ theorem exists_common_degree {d₁ d₂ : ℕ} (hd₁ : 1 ≤ d₁) (hd₂ : 1 �
   · rw [nvOpen_cast]
     exact nonvanishingOpen_sectionPow L τ₁ _
 
-variable {T : Scheme.{u}} (q : Z ⟶ T)
+variable {T : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ T)
 
 /-- **Two affine nonvanishing loci covering a neighbourhood of a fibre of dimension at most
 one.** -/
-theorem exists_sections_cover_near_fibre [IsAffine T] [IsLocallyNoetherian T] [IsProper q]
+theorem exists_sections_cover_near_fibre [AlgebraicGeometry.IsAffine T] [AlgebraicGeometry.IsLocallyNoetherian T] [AlgebraicGeometry.IsProper q]
     (hL : Stacks.Ample.IsAmple Z L) (t : T) (hdim : topologicalKrullDim (q.fiber t) ≤ 1) :
     ∃ (n : ℕ) (_ : 1 ≤ n) (σ τ : powSections L n),
-      IsAffineOpen (Stacks.AmpleFiniteAvoidance.nvOpen L σ) ∧
-      IsAffineOpen (Stacks.AmpleFiniteAvoidance.nvOpen L τ) ∧
+      AlgebraicGeometry.IsAffineOpen (Stacks.AmpleFiniteAvoidance.nvOpen L σ) ∧
+      AlgebraicGeometry.IsAffineOpen (Stacks.AmpleFiniteAvoidance.nvOpen L τ) ∧
       ∃ f : Γ(T, ⊤), t ∈ T.basicOpen f ∧
         q ⁻¹ᵁ T.basicOpen f ≤
           Stacks.AmpleFiniteAvoidance.nvOpen L σ ⊔ Stacks.AmpleFiniteAvoidance.nvOpen L τ := by
-  have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian q
-  have : LocallyOfFiniteType (q.fiberToSpecResidueField t) :=
-    inferInstanceAs (LocallyOfFiniteType (Limits.pullback.snd q (T.fromSpecResidueField t)))
-  have : IsLocallyNoetherian (q.fiber t) :=
-    LocallyOfFiniteType.isLocallyNoetherian (q.fiberToSpecResidueField t)
-  have : IsNoetherian (q.fiber t) := {}
+  have : AlgebraicGeometry.IsLocallyNoetherian Z := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian q
+  have : AlgebraicGeometry.LocallyOfFiniteType (q.fiberToSpecResidueField t) :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (Limits.pullback.snd q (T.fromSpecResidueField t)))
+  have : AlgebraicGeometry.IsLocallyNoetherian (q.fiber t) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (q.fiberToSpecResidueField t)
+  have : AlgebraicGeometry.IsNoetherian (q.fiber t) := {}
   set ι := q.fiberι t
   have hAss : (Stacks.Divisors.schemeAssociatedPoints (q.fiber t)).Finite := by
     have h := associatedPoints_inter_finite
@@ -115,7 +117,7 @@ theorem exists_sections_cover_near_fibre [IsAffine T] [IsLocallyNoetherian T] [I
   set O := Stacks.AmpleFiniteAvoidance.nvOpen L σ₁ ⊔ Stacks.AmpleFiniteAvoidance.nvOpen L τ₁
   have hfib : ∀ z : Z, q z = t → z ∈ O := by
     intro z hz
-    obtain ⟨x, rfl⟩ : z ∈ Set.range ι := by rw [Scheme.Hom.range_fiberι]; exact hz
+    obtain ⟨x, rfl⟩ : z ∈ Set.range ι := by rw [AlgebraicGeometry.Scheme.Hom.range_fiberι]; exact hz
     by_cases hx : ι x ∈ Stacks.AmpleFiniteAvoidance.nvOpen L σ₁
     · exact Or.inl hx
     · exact Or.inr (hE₂ ⟨x, hx, rfl⟩)
@@ -124,10 +126,11 @@ theorem exists_sections_cover_near_fibre [IsAffine T] [IsLocallyNoetherian T] [I
   have ht : t ∉ q '' (O : Set Z)ᶜ := by
     rintro ⟨z, hz, rfl⟩
     exact hz (hfib z rfl)
-  obtain ⟨f, hf, htf⟩ := (isAffineOpen_top T).exists_basicOpen_le
+  obtain ⟨f, hf, htf⟩ := (AlgebraicGeometry.isAffineOpen_top T).exists_basicOpen_le
     (V := ⟨(q '' (O : Set Z)ᶜ)ᶜ, hK.isOpen_compl⟩) ⟨t, ht⟩ trivial
   refine ⟨f, htf, fun z hz => ?_⟩
   by_contra hzO
   exact hf hz ⟨z, hzO, rfl⟩
 
 end AlgebraicGeometry.C1590Private
+end Stacks

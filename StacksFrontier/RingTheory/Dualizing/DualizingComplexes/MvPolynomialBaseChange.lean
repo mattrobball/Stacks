@@ -55,9 +55,10 @@ here is its iteration.
 * [Stacks Project, Tag 0A7J](https://stacks.math.columbia.edu/tag/0A7J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -231,3 +232,4 @@ theorem mvPolynomialBaseChange_isDualizingComplex {R : Type u} [CommRing R] [IsN
 end Dualizing
 
 end
+end Stacks

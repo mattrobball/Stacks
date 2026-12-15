@@ -47,6 +47,7 @@ local rings are henselian — in this tree,
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial IsLocalRing
 
 /-- **Artin–Schreier surjectivity onto the maximal ideal.**
@@ -96,3 +97,4 @@ theorem pow_sub_self_surjOn_maximalIdeal {R : Type*} [CommRing R] [HenselianLoca
     (p : ℕ) (hp : p.Prime) [CharP R p] :
     ∀ w ∈ (maximalIdeal R : Set R), ∃ y : R, y ^ p - y = w :=
   fun _ hw => exists_pow_sub_self_eq_of_mem_maximalIdeal p hp hw
+end Stacks

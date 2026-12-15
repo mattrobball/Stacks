@@ -28,21 +28,24 @@ available to typeclass inference.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 02JR.** Every quasi-compact immersion of schemes is
 quasi-affine. -/
 @[stacks 02JR]
 instance isQuasiAffineHom_of_isImmersion_of_quasiCompact
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsImmersion f] [QuasiCompact f] :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsImmersion f] [AlgebraicGeometry.QuasiCompact f] :
     IsQuasiAffineHom f := by
   refine ⟨fun U hU => ?_⟩
-  have : IsAffine U.toScheme := hU
-  have : CompactSpace (f ⁻¹ᵁ U).toScheme := QuasiCompact.compactSpace_of_compactSpace (f ∣_ U)
-  exact Scheme.IsQuasiAffine.of_isImmersion (f ∣_ U)
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
+  have : CompactSpace (f ⁻¹ᵁ U).toScheme := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (f ∣_ U)
+  exact AlgebraicGeometry.Scheme.IsQuasiAffine.of_isImmersion (f ∣_ U)
 
 end AlgebraicGeometry
+end Stacks

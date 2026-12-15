@@ -24,13 +24,15 @@ morphism, both being adjoint to the unit of the inverse image along `g ≫ f`.
   agree.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 
 universe u
 
 namespace TopCat.Sheaf
+open scoped _root_.TopCat _root_.TopCat.Sheaf
 
 /-- **The adjoint of the unit of the inverse image along a composite.** For continuous maps
 `i : Z ⟶ W` and `j : W ⟶ X` and a sheaf of rings `𝒪` on `X`, the map
@@ -38,27 +40,27 @@ namespace TopCat.Sheaf
 `i` at `j^{-1}𝒪` followed by the comparison `i^{-1}j^{-1} ≅ (i ≫ j)^{-1}`. -/
 theorem pullbackPushforwardAdjunction_homEquiv_symm_unit_comp {Z W X : TopCat.{u}} (i : Z ⟶ W)
     (j : W ⟶ X) (𝒪 : TopCat.Sheaf CommRingCat.{u} X) :
-    ((pullbackPushforwardAdjunction CommRingCat.{u} j).homEquiv 𝒪
-        ((pushforward CommRingCat.{u} i).obj ((pullback CommRingCat.{u} (i ≫ j)).obj 𝒪))).symm
-        ((pullbackPushforwardAdjunction CommRingCat.{u} (i ≫ j)).unit.app 𝒪) =
-      (pullbackPushforwardAdjunction CommRingCat.{u} i).unit.app
-          ((pullback CommRingCat.{u} j).obj 𝒪) ≫
-        (pushforward CommRingCat.{u} i).map
+    ((_root_.TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} j).homEquiv 𝒪
+        ((_root_.TopCat.Sheaf.pushforward CommRingCat.{u} i).obj ((_root_.TopCat.Sheaf.pullback CommRingCat.{u} (i ≫ j)).obj 𝒪))).symm
+        ((_root_.TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} (i ≫ j)).unit.app 𝒪) =
+      (_root_.TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} i).unit.app
+          ((_root_.TopCat.Sheaf.pullback CommRingCat.{u} j).obj 𝒪) ≫
+        (_root_.TopCat.Sheaf.pushforward CommRingCat.{u} i).map
           ((sheafPullbackCompIso i j CommRingCat.{u}).inv.app 𝒪) := by
-  apply ((pullbackPushforwardAdjunction CommRingCat.{u} j).homEquiv _ _).injective
+  apply ((_root_.TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} j).homEquiv _ _).injective
   refine (Equiv.apply_symm_apply _ _).trans ?_
   rw [Adjunction.homEquiv_unit]
   have h := Adjunction.unit_leftAdjointUniq_hom_app
-    (pullbackPushforwardAdjunction CommRingCat.{u} (i ≫ j))
-    (((pullbackPushforwardAdjunction CommRingCat.{u} j).comp
-      (pullbackPushforwardAdjunction CommRingCat.{u} i)).ofNatIsoRight
+    (_root_.TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} (i ≫ j))
+    (((_root_.TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} j).comp
+      (_root_.TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} i)).ofNatIsoRight
         (sheafPushforwardCompIso i j CommRingCat.{u}).symm) 𝒪
   rw [← sheafPullbackCompIso_compat] at h
-  have h' : (pullbackPushforwardAdjunction CommRingCat.{u} (i ≫ j)).unit.app 𝒪 =
-      (((pullbackPushforwardAdjunction CommRingCat.{u} j).comp
-        (pullbackPushforwardAdjunction CommRingCat.{u} i)).ofNatIsoRight
+  have h' : (_root_.TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} (i ≫ j)).unit.app 𝒪 =
+      (((_root_.TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} j).comp
+        (_root_.TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} i)).ofNatIsoRight
           (sheafPushforwardCompIso i j CommRingCat.{u}).symm).unit.app 𝒪 ≫
-        (pushforward CommRingCat.{u} (i ≫ j)).map
+        (_root_.TopCat.Sheaf.pushforward CommRingCat.{u} (i ≫ j)).map
           ((sheafPullbackCompIso i j CommRingCat.{u}).inv.app 𝒪) := by
     rw [← h, Category.assoc, ← CategoryTheory.Functor.map_comp, Iso.hom_inv_id_app,
       CategoryTheory.Functor.map_id]
@@ -70,6 +72,7 @@ theorem pullbackPushforwardAdjunction_homEquiv_symm_unit_comp {Z W X : TopCat.{u
 end TopCat.Sheaf
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 variable {Y X S : Scheme.{u}} (g : Y ⟶ X) (f : X ⟶ S)
 
@@ -93,3 +96,4 @@ theorem basePushforward_eq_modulePushforward :
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

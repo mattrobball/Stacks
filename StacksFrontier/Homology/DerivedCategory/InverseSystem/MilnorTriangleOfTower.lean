@@ -88,7 +88,7 @@ theorem exists_distTriang_milnor_of_isIso (T : ℕᵒᵖ ⥤ D)
     ∃ δ, Triangle.mk (Pi.lift c) (Pi.lift fun n : ℕ ↦ Pi.π (fun n : ℕ ↦ T.obj ⟨n⟩) n -
       Pi.π (fun n : ℕ ↦ T.obj ⟨n⟩) (n + 1) ≫ T.map (homOfLE (Nat.le_succ n)).op) δ ∈
         distTriang D := by
-  obtain ⟨L, p, δ, hδ⟩ := exists_isDerivedLimit T
+  obtain ⟨L, p, δ, hδ⟩ := CategoryTheory.Pretriangulated.exists_isDerivedLimit T
   set d : (∏ᶜ fun n : ℕ ↦ T.obj ⟨n⟩) ⟶ ∏ᶜ fun n : ℕ ↦ T.obj ⟨n⟩ :=
     Pi.lift fun n : ℕ ↦ Pi.π (fun n : ℕ ↦ T.obj ⟨n⟩) n -
       Pi.π (fun n : ℕ ↦ T.obj ⟨n⟩) (n + 1) ≫ T.map (homOfLE (Nat.le_succ n)).op with hd_def

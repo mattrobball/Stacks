@@ -263,17 +263,17 @@ namespace AlgebraicGeometry
 
 /-- A ringed site read with the chaotic topology, for which every presheaf is a sheaf. The
 underlying category and the structure sheaf are unchanged. -/
-public noncomputable def RingedSite.chaotic (X : RingedSite.{u, v, w}) : RingedSite.{u, v, w} where
+public noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSite.chaotic (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}) : Stacks.AlgebraicGeometry.RingedSite.{u, v, w} where
   C := X.C
   J := ⊥
-  O := X.O.ofLE bot_le
+  O := (Stacks.CategoryTheory.Sheaf.ofLE (F := X.O) bot_le)
 
 /-- A subsite together with the restriction of a structure sheaf along its inclusion, read as a
 ringed site. -/
 @[reducible]
-public noncomputable def affineRingedSite {C : Type u₁} [Category.{v₁} C] {D : Type u₂}
+public noncomputable def _root_.Stacks.AlgebraicGeometry.affineRingedSite {C : Type u₁} [Category.{v₁} C] {D : Type u₂}
     [Category.{v₂} D] (J : GrothendieckTopology C) (K : GrothendieckTopology D) (i : C ⥤ D)
-    [i.IsContinuous J K] (O : Sheaf K CommRingCat.{w}) : RingedSite.{u₁, v₁, w} where
+    [i.IsContinuous J K] (O : Sheaf K CommRingCat.{w}) : Stacks.AlgebraicGeometry.RingedSite.{u₁, v₁, w} where
   C := C
   J := J
   O := (i.sheafPushforwardContinuous CommRingCat.{w} J K).obj O
@@ -282,27 +282,27 @@ end AlgebraicGeometry
 
 namespace Stacks.SheafOfModules
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 /-- **The core of condition (1) of Stacks 0GZX and 0GZV.** A sheaf of modules on a ringed site
 whose base-change maps `F(V) ⊗_{𝒪(V)} 𝒪(U) ⟶ F(U)` are all isomorphisms is quasi-coherent in
 the sense of Stacks 03DL(6). -/
-public theorem isQuasicoherentOnSite_of_canonicalMap_isIso (X : RingedSite.{u, v, w})
+public theorem isQuasicoherentOnSite_of_canonicalMap_isIso (X : AlgebraicGeometry.RingedSite.{u, v, w})
     (F : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (h : ∀ ⦃U V : X.C⦄ (f : U ⟶ V), IsIso (canonicalMap X F f)) :
-    F.IsQuasicoherentOnSite := by
+    (IsQuasicoherentOnSite F) := by
   have hs : ∀ U : X.C, HasWeakSheafify (X.J.over U) AddCommGrpCat.{max u v w} := fun U =>
-    (GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, max u v}
+    (CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, max u v}
         (X.J.over U)).isRightAdjoint
   have hw : ∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{max u v w} := fun U =>
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v w,
       max u v, v} (X.J.over U)
-  have h0 : ((_root_.SheafOfModules.ofLE bot_le
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj F).IsQuasicoherentOnSite :=
+  have h0 : (IsQuasicoherentOnSite ((ofLE bot_le
+      (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj F)) :=
     (isQuasicoherent_iff_canonicalMap_isIso X.chaotic
-      ((_root_.SheafOfModules.ofLE bot_le
+      ((ofLE bot_le
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj F) rfl).mpr fun _ _ f => h f
-  exact _root_.SheafOfModules.IsQuasicoherentOnSite.of_coarser h0
+  exact IsQuasicoherentOnSite.of_coarser h0
 
 /-- **The core of condition (3) of Stacks 0GZX and condition (7) of Stacks 0GZV.** The
 restriction of a quasi-coherent sheaf of modules along the inclusion of a cocontinuous dense
@@ -311,10 +311,10 @@ public theorem isQuasicoherentOnSite_restrictionAlongSubsite {C : Type u} [Categ
     {D : Type u} [Category.{v} D] {J : GrothendieckTopology C} {K : GrothendieckTopology D}
     (i : C ⥤ D) [i.Full] [i.Faithful] [i.IsDenseSubsite J K] [i.IsCocontinuous J K]
     (R : Sheaf K RingCat.{w}) (M : _root_.SheafOfModules.{w} R)
-    (hM : M.IsQuasicoherentOnSite) :
-    ((_root_.SheafOfModules.pushforward.{w} (F := i)
+    (hM : (IsQuasicoherentOnSite M)) :
+    (IsQuasicoherentOnSite ((_root_.SheafOfModules.pushforward.{w} (F := i)
       (S := (i.sheafPushforwardContinuous RingCat.{w} J K).obj R) (𝟙 _)).obj
-        M).IsQuasicoherentOnSite :=
+        M)) :=
   have _hc : ∀ X : C,
       (Over.post (X := X) i).IsContinuous (J.over X) (K.over (i.obj X)) := fun X =>
     have := Stacks.Sites.overPost_isDenseSubsite (J := J) (K := K) i X
@@ -329,319 +329,319 @@ namespace AlgebraicGeometry
 
 /-- The small Zariski site of `S` with its sheaf of global functions `T ↦ Γ(T, 𝒪_T)` as
 structure sheaf, read as a ringed site. -/
-public noncomputable abbrev smallZariskiRingedSite (B : BigZariskiSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) : RingedSite.{u + 1, u, u} where
-  C := SmallZariski B S hS
-  J := SmallZariski.topology B S hS
-  O := (SmallZariski.ringedTopos B S hS).O
+public noncomputable abbrev _root_.Stacks.AlgebraicGeometry.smallZariskiRingedSite (B : Stacks.AlgebraicGeometry.BigZariskiSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) : Stacks.AlgebraicGeometry.RingedSite.{u + 1, u, u} where
+  C := Stacks.AlgebraicGeometry.SmallZariski B S hS
+  J := Stacks.AlgebraicGeometry.SmallZariski.topology B S hS
+  O := (Stacks.AlgebraicGeometry.SmallZariski.ringedTopos B S hS).O
 
 /-- The small affine Zariski site of `S` with the restriction of the sheaf of global functions
 of the small Zariski site as its structure sheaf. -/
-public noncomputable abbrev smallAffineZariskiRingedSite (B : BigZariskiSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) : RingedSite.{u + 1, u, u} :=
-  affineRingedSite (SmallAffineZariski.topology B S hS) (smallZariskiRingedSite B S hS).J
-    (SmallAffineZariski.inclusion B S hS) (smallZariskiRingedSite B S hS).O
+public noncomputable abbrev _root_.Stacks.AlgebraicGeometry.smallAffineZariskiRingedSite (B : Stacks.AlgebraicGeometry.BigZariskiSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) : Stacks.AlgebraicGeometry.RingedSite.{u + 1, u, u} :=
+  Stacks.AlgebraicGeometry.affineRingedSite (Stacks.AlgebraicGeometry.SmallAffineZariski.topology B S hS) (Stacks.AlgebraicGeometry.smallZariskiRingedSite B S hS).J
+    (Stacks.AlgebraicGeometry.SmallAffineZariski.inclusion B S hS) (Stacks.AlgebraicGeometry.smallZariskiRingedSite B S hS).O
 
 /-- The structure sheaf of `smallAffineZariskiRingedSite` is the one used for Stacks 0GZW. -/
-public theorem smallAffineZariskiRingedSite_O (B : BigZariskiSite.{u}) (S : Scheme.{u})
+public theorem _root_.Stacks.AlgebraicGeometry.smallAffineZariskiRingedSite_O (B : Stacks.AlgebraicGeometry.BigZariskiSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) :
-    (smallAffineZariskiRingedSite B S hS).O = (SmallAffineZariski.ringedTopos B S hS).O :=
+    (Stacks.AlgebraicGeometry.smallAffineZariskiRingedSite B S hS).O = (Stacks.AlgebraicGeometry.SmallAffineZariski.ringedTopos B S hS).O :=
   rfl
 
 /-- The small affine étale site of `S` with the restriction of the sheaf of global functions of
 the small étale site as its structure sheaf. -/
-public noncomputable abbrev smallAffineEtaleRingedSite (B : BigEtaleSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) : RingedSite.{u + 1, u, u} :=
-  affineRingedSite (SmallAffineEtale.topology B S hS) (SmallEtale.topology B S hS)
-    (SmallAffineEtale.inclusion B S hS) (SmallEtale.ringedTopos B S hS).O
+public noncomputable abbrev _root_.Stacks.AlgebraicGeometry.smallAffineEtaleRingedSite (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) : Stacks.AlgebraicGeometry.RingedSite.{u + 1, u, u} :=
+  Stacks.AlgebraicGeometry.affineRingedSite (Stacks.AlgebraicGeometry.SmallAffineEtale.topology B S hS) (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS)
+    (Stacks.AlgebraicGeometry.SmallAffineEtale.inclusion B S hS) (Stacks.AlgebraicGeometry.SmallEtale.ringedTopos B S hS).O
 
 /-- The structure sheaf of `smallAffineEtaleRingedSite` is the one used for Stacks 0GZW. -/
-public theorem smallAffineEtaleRingedSite_O (B : BigEtaleSite.{u}) (S : Scheme.{u})
+public theorem _root_.Stacks.AlgebraicGeometry.smallAffineEtaleRingedSite_O (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) :
-    (smallAffineEtaleRingedSite B S hS).O = (SmallAffineEtale.ringedTopos B S hS).O :=
+    (Stacks.AlgebraicGeometry.smallAffineEtaleRingedSite B S hS).O = (Stacks.AlgebraicGeometry.SmallAffineEtale.ringedTopos B S hS).O :=
   rfl
 
 /-- **Stacks 0GZX, Zariski case.** A sheaf of modules on the small affine Zariski site of `S`
 whose base-change maps `𝓕(U') ⊗_{𝒪(U')} 𝒪(U) ⟶ 𝓕(U)` are all isomorphisms is quasi-coherent on
 the ringed site `(S_{affine, Zar}, 𝒪_affine)`. -/
 @[stacks 0GZX "(1) ⇒ (2) at τ = Zariski, quasi-coherence conjunct of (2)"]
-public theorem smallAffineZariski_isQuasicoherentOnSite_of_canonicalMap_isIso
-    (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+public theorem _root_.Stacks.AlgebraicGeometry.smallAffineZariski_isQuasicoherentOnSite_of_canonicalMap_isIso
+    (B : Stacks.AlgebraicGeometry.BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (F : SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallAffineZariskiRingedSite B S hS).O))
-    (h : ∀ ⦃U V : SmallAffineZariski B S hS⦄ (f : U ⟶ V),
-      IsIso (Stacks.SheafOfModules.canonicalMap (smallAffineZariskiRingedSite B S hS) F f)) :
-    F.IsQuasicoherentOnSite :=
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.smallAffineZariskiRingedSite B S hS).O))
+    (h : ∀ ⦃U V : Stacks.AlgebraicGeometry.SmallAffineZariski B S hS⦄ (f : U ⟶ V),
+      IsIso (Stacks.SheafOfModules.canonicalMap (Stacks.AlgebraicGeometry.smallAffineZariskiRingedSite B S hS) F f)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_canonicalMap_isIso _ F h
 
 /-- **Stacks 0GZX, Zariski case.** The restriction to the small affine Zariski site of `S` of a
 quasi-coherent module on the ringed site `(S_Zar, 𝒪)` is quasi-coherent on
 `(S_{affine, Zar}, 𝒪_affine)`. -/
 @[stacks 0GZX "(3) ⇒ (2) at τ = Zariski, quasi-coherence conjunct of (2)"]
-public theorem smallAffineZariski_isQuasicoherentOnSite_restriction
-    (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+public theorem _root_.Stacks.AlgebraicGeometry.smallAffineZariski_isQuasicoherentOnSite_restriction
+    (B : Stacks.AlgebraicGeometry.BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (M : SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallZariskiRingedSite B S hS).O))
-    (hM : M.IsQuasicoherentOnSite) :
-    ((SheafOfModules.pushforward.{u} (F := SmallAffineZariski.inclusion B S hS)
-      (R := (Stacks.SheafOfModules.Tensor.ringSheaf (smallZariskiRingedSite B S hS).O))
-      (S := (Stacks.SheafOfModules.Tensor.ringSheaf (smallAffineZariskiRingedSite B S hS).O))
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.smallZariskiRingedSite B S hS).O))
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{u} (F := Stacks.AlgebraicGeometry.SmallAffineZariski.inclusion B S hS)
+      (R := (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.smallZariskiRingedSite B S hS).O))
+      (S := (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.smallAffineZariskiRingedSite B S hS).O))
         (𝟙 _)).obj
-        M).IsQuasicoherentOnSite :=
+        M)) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_restrictionAlongSubsite _ _ M hM
 
 /-- **Stacks 0GZX, étale case.** A sheaf of modules on the small affine étale site of `S` whose
 base-change maps `𝓕(U') ⊗_{𝒪(U')} 𝒪(U) ⟶ 𝓕(U)` are all isomorphisms is quasi-coherent on the
 ringed site `(S_{affine, étale}, 𝒪_affine)`. -/
 @[stacks 0GZX "(1) ⇒ (2) at τ = étale, quasi-coherence conjunct of (2)"]
-public theorem smallAffineEtale_isQuasicoherentOnSite_of_canonicalMap_isIso
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+public theorem _root_.Stacks.AlgebraicGeometry.smallAffineEtale_isQuasicoherentOnSite_of_canonicalMap_isIso
+    (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (F : SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallAffineEtaleRingedSite B S hS).O))
-    (h : ∀ ⦃U V : SmallAffineEtale B S hS⦄ (f : U ⟶ V),
-      IsIso (Stacks.SheafOfModules.canonicalMap (smallAffineEtaleRingedSite B S hS) F f)) :
-    F.IsQuasicoherentOnSite :=
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.smallAffineEtaleRingedSite B S hS).O))
+    (h : ∀ ⦃U V : Stacks.AlgebraicGeometry.SmallAffineEtale B S hS⦄ (f : U ⟶ V),
+      IsIso (Stacks.SheafOfModules.canonicalMap (Stacks.AlgebraicGeometry.smallAffineEtaleRingedSite B S hS) F f)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_canonicalMap_isIso _ F h
 
 /-- **Stacks 0GZX, étale case.** The restriction to the small affine étale site of `S` of a
 quasi-coherent module on the ringed site `(S_étale, 𝒪)` is quasi-coherent on
 `(S_{affine, étale}, 𝒪_affine)`. -/
 @[stacks 0GZX "(3) ⇒ (2) at τ = étale, quasi-coherence conjunct of (2)"]
-public theorem smallAffineEtale_isQuasicoherentOnSite_restriction
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+public theorem _root_.Stacks.AlgebraicGeometry.smallAffineEtale_isQuasicoherentOnSite_restriction
+    (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (M : SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS).O))
-    (hM : M.IsQuasicoherentOnSite) :
-    ((SheafOfModules.pushforward.{u} (F := SmallAffineEtale.inclusion B S hS)
-      (R := (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS).O))
-      (S := (Stacks.SheafOfModules.Tensor.ringSheaf (smallAffineEtaleRingedSite B S hS).O))
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).O))
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{u} (F := Stacks.AlgebraicGeometry.SmallAffineEtale.inclusion B S hS)
+      (R := (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).O))
+      (S := (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.smallAffineEtaleRingedSite B S hS).O))
         (𝟙 _)).obj
-        M).IsQuasicoherentOnSite :=
+        M)) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_restrictionAlongSubsite _ _ M hM
 
 /-! ### The five big affine sites of Stacks 0GZV -/
 
 /-- The big Zariski site over `S` with its sheaf of global functions as structure sheaf, read as
 a ringed site. -/
-public noncomputable abbrev bigZariskiOverRingedSite (B : BigZariskiSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) : RingedSite.{u + 1, u, u} where
-  C := BigZariskiOver B S hS
-  J := BigZariskiOver.topology B S hS
-  O := commStructureSheaf S (BigZariskiOver.topology B S hS) (Over.post B.inclusion)
-    (BigZariskiOver.structure_isSheaf B S hS)
+public noncomputable abbrev _root_.Stacks.AlgebraicGeometry.bigZariskiOverRingedSite (B : Stacks.AlgebraicGeometry.BigZariskiSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) : Stacks.AlgebraicGeometry.RingedSite.{u + 1, u, u} where
+  C := Stacks.AlgebraicGeometry.BigZariskiOver B S hS
+  J := Stacks.AlgebraicGeometry.BigZariskiOver.topology B S hS
+  O := Stacks.AlgebraicGeometry.commStructureSheaf S (Stacks.AlgebraicGeometry.BigZariskiOver.topology B S hS) (Over.post B.inclusion)
+    (Stacks.AlgebraicGeometry.BigZariskiOver.structure_isSheaf B S hS)
 
 /-- The big affine Zariski site of `S` with the restriction of the sheaf of global functions as
 its structure sheaf. -/
-public noncomputable abbrev bigAffineZariskiRingedSite (B : BigZariskiSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) : RingedSite.{u + 1, u, u} :=
-  affineRingedSite (BigAffineZariski.topology B S hS) (bigZariskiOverRingedSite B S hS).J
-    (BigAffineZariski.inclusion B S hS) (bigZariskiOverRingedSite B S hS).O
+public noncomputable abbrev _root_.Stacks.AlgebraicGeometry.bigAffineZariskiRingedSite (B : Stacks.AlgebraicGeometry.BigZariskiSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) : Stacks.AlgebraicGeometry.RingedSite.{u + 1, u, u} :=
+  Stacks.AlgebraicGeometry.affineRingedSite (Stacks.AlgebraicGeometry.BigAffineZariski.topology B S hS) (Stacks.AlgebraicGeometry.bigZariskiOverRingedSite B S hS).J
+    (Stacks.AlgebraicGeometry.BigAffineZariski.inclusion B S hS) (Stacks.AlgebraicGeometry.bigZariskiOverRingedSite B S hS).O
 
 /-- The big étale site over `S` with its sheaf of global functions as structure sheaf, read as a
 ringed site. -/
-public noncomputable abbrev bigEtaleOverRingedSite (B : BigEtaleSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) : RingedSite.{u + 1, u, u} where
-  C := BigEtaleOver B S hS
-  J := BigEtaleOver.topology B S hS
-  O := commStructureSheaf S (BigEtaleOver.topology B S hS) (Over.post B.inclusion)
-    (BigEtaleOver.structure_isSheaf B S hS)
+public noncomputable abbrev _root_.Stacks.AlgebraicGeometry.bigEtaleOverRingedSite (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) : Stacks.AlgebraicGeometry.RingedSite.{u + 1, u, u} where
+  C := Stacks.AlgebraicGeometry.BigEtaleOver B S hS
+  J := Stacks.AlgebraicGeometry.BigEtaleOver.topology B S hS
+  O := Stacks.AlgebraicGeometry.commStructureSheaf S (Stacks.AlgebraicGeometry.BigEtaleOver.topology B S hS) (Over.post B.inclusion)
+    (Stacks.AlgebraicGeometry.BigEtaleOver.structure_isSheaf B S hS)
 
 /-- The big affine étale site of `S` with the restriction of the sheaf of global functions as
 its structure sheaf. -/
-public noncomputable abbrev bigAffineEtaleRingedSite (B : BigEtaleSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) : RingedSite.{u + 1, u, u} :=
-  affineRingedSite (BigAffineEtale.topology B S hS) (bigEtaleOverRingedSite B S hS).J
-    (BigAffineEtale.inclusion B S hS) (bigEtaleOverRingedSite B S hS).O
+public noncomputable abbrev _root_.Stacks.AlgebraicGeometry.bigAffineEtaleRingedSite (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) : Stacks.AlgebraicGeometry.RingedSite.{u + 1, u, u} :=
+  Stacks.AlgebraicGeometry.affineRingedSite (Stacks.AlgebraicGeometry.BigAffineEtale.topology B S hS) (Stacks.AlgebraicGeometry.bigEtaleOverRingedSite B S hS).J
+    (Stacks.AlgebraicGeometry.BigAffineEtale.inclusion B S hS) (Stacks.AlgebraicGeometry.bigEtaleOverRingedSite B S hS).O
 
 /-- The big smooth site over `S` with its sheaf of global functions as structure sheaf, read as
 a ringed site. -/
-public noncomputable abbrev bigSmoothOverRingedSite (B : BigSmoothSite.{u}) (S : Scheme.{u})
-    (hS : S.size < B.cutoff) : RingedSite.{u + 1, u, u} where
-  C := BigSmoothOver B S hS
-  J := BigSmoothOver.topology B S hS
-  O := commStructureSheaf S (BigSmoothOver.topology B S hS) (Over.post (ObjectProperty.ι _))
-    (BigSmoothOver.structure_isSheaf B S hS)
+public noncomputable abbrev _root_.Stacks.AlgebraicGeometry.bigSmoothOverRingedSite (B : Stacks.AlgebraicGeometry.BigSmoothSite.{u}) (S : Scheme.{u})
+    (hS : (Stacks.AlgebraicGeometry.Scheme.size S) < B.cutoff) : Stacks.AlgebraicGeometry.RingedSite.{u + 1, u, u} where
+  C := Stacks.AlgebraicGeometry.BigSmoothOver B S hS
+  J := Stacks.AlgebraicGeometry.BigSmoothOver.topology B S hS
+  O := Stacks.AlgebraicGeometry.commStructureSheaf S (Stacks.AlgebraicGeometry.BigSmoothOver.topology B S hS) (Over.post (ObjectProperty.ι _))
+    (Stacks.AlgebraicGeometry.BigSmoothOver.structure_isSheaf B S hS)
 
 /-- The big affine smooth site of `S` with the restriction of the sheaf of global functions as
 its structure sheaf. -/
-public noncomputable abbrev bigAffineSmoothRingedSite (B : BigSmoothSite.{u}) (S : Scheme.{u})
-    (hS : S.size < B.cutoff) : RingedSite.{u + 1, u, u} :=
-  affineRingedSite (BigAffineSmooth.topology B S hS) (bigSmoothOverRingedSite B S hS).J
-    (BigAffineSmooth.inclusion B S hS) (bigSmoothOverRingedSite B S hS).O
+public noncomputable abbrev _root_.Stacks.AlgebraicGeometry.bigAffineSmoothRingedSite (B : Stacks.AlgebraicGeometry.BigSmoothSite.{u}) (S : Scheme.{u})
+    (hS : (Stacks.AlgebraicGeometry.Scheme.size S) < B.cutoff) : Stacks.AlgebraicGeometry.RingedSite.{u + 1, u, u} :=
+  Stacks.AlgebraicGeometry.affineRingedSite (Stacks.AlgebraicGeometry.BigAffineSmooth.topology B S hS) (Stacks.AlgebraicGeometry.bigSmoothOverRingedSite B S hS).J
+    (Stacks.AlgebraicGeometry.BigAffineSmooth.inclusion B S hS) (Stacks.AlgebraicGeometry.bigSmoothOverRingedSite B S hS).O
 
 /-- The big syntomic site over `S` with its sheaf of global functions as structure sheaf, read
 as a ringed site. -/
-public noncomputable abbrev bigSyntomicOverRingedSite (B : BigSyntomicSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) : RingedSite.{u + 1, u, u} where
-  C := BigSyntomicOver B S hS
-  J := BigSyntomicOver.topology B S hS
-  O := commStructureSheaf S (BigSyntomicOver.topology B S hS) (Over.post B.inclusion)
-    (BigSyntomicOver.structure_isSheaf B S hS)
+public noncomputable abbrev _root_.Stacks.AlgebraicGeometry.bigSyntomicOverRingedSite (B : Stacks.AlgebraicGeometry.BigSyntomicSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) : Stacks.AlgebraicGeometry.RingedSite.{u + 1, u, u} where
+  C := Stacks.AlgebraicGeometry.BigSyntomicOver B S hS
+  J := Stacks.AlgebraicGeometry.BigSyntomicOver.topology B S hS
+  O := Stacks.AlgebraicGeometry.commStructureSheaf S (Stacks.AlgebraicGeometry.BigSyntomicOver.topology B S hS) (Over.post B.inclusion)
+    (Stacks.AlgebraicGeometry.BigSyntomicOver.structure_isSheaf B S hS)
 
 /-- The big affine syntomic site of `S` with the restriction of the sheaf of global functions as
 its structure sheaf. -/
-public noncomputable abbrev bigAffineSyntomicRingedSite (B : BigSyntomicSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) : RingedSite.{u + 1, u, u} :=
-  affineRingedSite (BigAffineSyntomic.topology B S hS) (bigSyntomicOverRingedSite B S hS).J
-    (BigAffineSyntomic.inclusion B S hS) (bigSyntomicOverRingedSite B S hS).O
+public noncomputable abbrev _root_.Stacks.AlgebraicGeometry.bigAffineSyntomicRingedSite (B : Stacks.AlgebraicGeometry.BigSyntomicSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) : Stacks.AlgebraicGeometry.RingedSite.{u + 1, u, u} :=
+  Stacks.AlgebraicGeometry.affineRingedSite (Stacks.AlgebraicGeometry.BigAffineSyntomic.topology B S hS) (Stacks.AlgebraicGeometry.bigSyntomicOverRingedSite B S hS).J
+    (Stacks.AlgebraicGeometry.BigAffineSyntomic.inclusion B S hS) (Stacks.AlgebraicGeometry.bigSyntomicOverRingedSite B S hS).O
 
 /-- The big fppf site over `S` with its sheaf of global functions as structure sheaf, read as a
 ringed site. -/
-public noncomputable abbrev bigFppfOverRingedSite (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) : RingedSite.{u + 1, u, u} where
-  C := BigFppfOver B S hS
-  J := BigFppfOver.topology B S hS
-  O := commStructureSheaf S (BigFppfOver.topology B S hS) (Over.post B.inclusion)
-    (BigFppfOver.structure_isSheaf B S hS)
+public noncomputable abbrev _root_.Stacks.AlgebraicGeometry.bigFppfOverRingedSite (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) : Stacks.AlgebraicGeometry.RingedSite.{u + 1, u, u} where
+  C := Stacks.AlgebraicGeometry.BigFppfOver B S hS
+  J := Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS
+  O := Stacks.AlgebraicGeometry.commStructureSheaf S (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Over.post B.inclusion)
+    (Stacks.AlgebraicGeometry.BigFppfOver.structure_isSheaf B S hS)
 
 /-- The big affine fppf site of `S` with the restriction of the sheaf of global functions as its
 structure sheaf. -/
-public noncomputable abbrev bigAffineFppfRingedSite (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) : RingedSite.{u + 1, u, u} :=
-  affineRingedSite (BigAffineFppf.topology B S hS) (bigFppfOverRingedSite B S hS).J
-    (BigAffineFppf.inclusion B S hS) (bigFppfOverRingedSite B S hS).O
+public noncomputable abbrev _root_.Stacks.AlgebraicGeometry.bigAffineFppfRingedSite (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) : Stacks.AlgebraicGeometry.RingedSite.{u + 1, u, u} :=
+  Stacks.AlgebraicGeometry.affineRingedSite (Stacks.AlgebraicGeometry.BigAffineFppf.topology B S hS) (Stacks.AlgebraicGeometry.bigFppfOverRingedSite B S hS).J
+    (Stacks.AlgebraicGeometry.BigAffineFppf.inclusion B S hS) (Stacks.AlgebraicGeometry.bigFppfOverRingedSite B S hS).O
 
 /-- **Stacks 0GZV, condition (2).** A sheaf of modules on `(Aff/S)_Zar` whose base-change maps
 `𝓕(U') ⊗_{𝒪(U')} 𝒪(U) ⟶ 𝓕(U)` are all isomorphisms is quasi-coherent on the ringed site
 `((Aff/S)_Zar, 𝒪_Aff)`. -/
 @[stacks 0GZV "(1) ⇒ (2), quasi-coherence conjunct of (2)"]
-public theorem bigAffineZariski_isQuasicoherentOnSite_of_canonicalMap_isIso
-    (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+public theorem _root_.Stacks.AlgebraicGeometry.bigAffineZariski_isQuasicoherentOnSite_of_canonicalMap_isIso
+    (B : Stacks.AlgebraicGeometry.BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (F : SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (bigAffineZariskiRingedSite B S hS).O))
-    (h : ∀ ⦃U V : BigAffineZariski B S hS⦄ (f : U ⟶ V),
-      IsIso (Stacks.SheafOfModules.canonicalMap (bigAffineZariskiRingedSite B S hS) F f)) :
-    F.IsQuasicoherentOnSite :=
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.bigAffineZariskiRingedSite B S hS).O))
+    (h : ∀ ⦃U V : Stacks.AlgebraicGeometry.BigAffineZariski B S hS⦄ (f : U ⟶ V),
+      IsIso (Stacks.SheafOfModules.canonicalMap (Stacks.AlgebraicGeometry.bigAffineZariskiRingedSite B S hS) F f)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_canonicalMap_isIso _ F h
 
 /-- **Stacks 0GZV, condition (2).** The restriction to `(Aff/S)_Zar` of a quasi-coherent module
 on the ringed site `((Sch/S)_Zar, 𝒪)` is quasi-coherent on `((Aff/S)_Zar, 𝒪_Aff)`. -/
 @[stacks 0GZV "(7) ⇒ (2) at τ = Zariski, quasi-coherence conjunct of (2)"]
-public theorem bigAffineZariski_isQuasicoherentOnSite_restriction
-    (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+public theorem _root_.Stacks.AlgebraicGeometry.bigAffineZariski_isQuasicoherentOnSite_restriction
+    (B : Stacks.AlgebraicGeometry.BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (M : SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (bigZariskiOverRingedSite B S hS).O))
-    (hM : M.IsQuasicoherentOnSite) :
-    ((SheafOfModules.pushforward.{u} (F := BigAffineZariski.inclusion B S hS)
-      (R := (Stacks.SheafOfModules.Tensor.ringSheaf (bigZariskiOverRingedSite B S hS).O))
-      (S := (Stacks.SheafOfModules.Tensor.ringSheaf (bigAffineZariskiRingedSite B S hS).O))
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.bigZariskiOverRingedSite B S hS).O))
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{u} (F := Stacks.AlgebraicGeometry.BigAffineZariski.inclusion B S hS)
+      (R := (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.bigZariskiOverRingedSite B S hS).O))
+      (S := (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.bigAffineZariskiRingedSite B S hS).O))
         (𝟙 _)).obj
-        M).IsQuasicoherentOnSite :=
+        M)) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_restrictionAlongSubsite _ _ M hM
 
 /-- **Stacks 0GZV, condition (3).** A sheaf of modules on `(Aff/S)_étale` whose base-change maps
 `𝓕(U') ⊗_{𝒪(U')} 𝒪(U) ⟶ 𝓕(U)` are all isomorphisms is quasi-coherent on the ringed site
 `((Aff/S)_étale, 𝒪_Aff)`. -/
 @[stacks 0GZV "(1) ⇒ (3), quasi-coherence conjunct of (3)"]
-public theorem bigAffineEtale_isQuasicoherentOnSite_of_canonicalMap_isIso
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+public theorem _root_.Stacks.AlgebraicGeometry.bigAffineEtale_isQuasicoherentOnSite_of_canonicalMap_isIso
+    (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (F : SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (bigAffineEtaleRingedSite B S hS).O))
-    (h : ∀ ⦃U V : BigAffineEtale B S hS⦄ (f : U ⟶ V),
-      IsIso (Stacks.SheafOfModules.canonicalMap (bigAffineEtaleRingedSite B S hS) F f)) :
-    F.IsQuasicoherentOnSite :=
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.bigAffineEtaleRingedSite B S hS).O))
+    (h : ∀ ⦃U V : Stacks.AlgebraicGeometry.BigAffineEtale B S hS⦄ (f : U ⟶ V),
+      IsIso (Stacks.SheafOfModules.canonicalMap (Stacks.AlgebraicGeometry.bigAffineEtaleRingedSite B S hS) F f)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_canonicalMap_isIso _ F h
 
 /-- **Stacks 0GZV, condition (3).** The restriction to `(Aff/S)_étale` of a quasi-coherent
 module on the ringed site `((Sch/S)_étale, 𝒪)` is quasi-coherent on
 `((Aff/S)_étale, 𝒪_Aff)`. -/
 @[stacks 0GZV "(7) ⇒ (3) at τ = étale, quasi-coherence conjunct of (3)"]
-public theorem bigAffineEtale_isQuasicoherentOnSite_restriction
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+public theorem _root_.Stacks.AlgebraicGeometry.bigAffineEtale_isQuasicoherentOnSite_restriction
+    (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (M : SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (bigEtaleOverRingedSite B S hS).O))
-    (hM : M.IsQuasicoherentOnSite) :
-    ((SheafOfModules.pushforward.{u} (F := BigAffineEtale.inclusion B S hS)
-      (R := (Stacks.SheafOfModules.Tensor.ringSheaf (bigEtaleOverRingedSite B S hS).O))
-      (S := (Stacks.SheafOfModules.Tensor.ringSheaf (bigAffineEtaleRingedSite B S hS).O))
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.bigEtaleOverRingedSite B S hS).O))
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{u} (F := Stacks.AlgebraicGeometry.BigAffineEtale.inclusion B S hS)
+      (R := (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.bigEtaleOverRingedSite B S hS).O))
+      (S := (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.bigAffineEtaleRingedSite B S hS).O))
         (𝟙 _)).obj
-        M).IsQuasicoherentOnSite :=
+        M)) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_restrictionAlongSubsite _ _ M hM
 
 /-- **Stacks 0GZV, condition (4).** A sheaf of modules on `(Aff/S)_smooth` whose base-change
 maps `𝓕(U') ⊗_{𝒪(U')} 𝒪(U) ⟶ 𝓕(U)` are all isomorphisms is quasi-coherent on the ringed site
 `((Aff/S)_smooth, 𝒪_Aff)`. -/
 @[stacks 0GZV "(1) ⇒ (4), quasi-coherence conjunct of (4)"]
-public theorem bigAffineSmooth_isQuasicoherentOnSite_of_canonicalMap_isIso
-    (B : BigSmoothSite.{u}) (S : Scheme.{u}) (hS : S.size < B.cutoff)
+public theorem _root_.Stacks.AlgebraicGeometry.bigAffineSmooth_isQuasicoherentOnSite_of_canonicalMap_isIso
+    (B : Stacks.AlgebraicGeometry.BigSmoothSite.{u}) (S : Scheme.{u}) (hS : (Stacks.AlgebraicGeometry.Scheme.size S) < B.cutoff)
     (F : SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (bigAffineSmoothRingedSite B S hS).O))
-    (h : ∀ ⦃U V : BigAffineSmooth B S hS⦄ (f : U ⟶ V),
-      IsIso (Stacks.SheafOfModules.canonicalMap (bigAffineSmoothRingedSite B S hS) F f)) :
-    F.IsQuasicoherentOnSite :=
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.bigAffineSmoothRingedSite B S hS).O))
+    (h : ∀ ⦃U V : Stacks.AlgebraicGeometry.BigAffineSmooth B S hS⦄ (f : U ⟶ V),
+      IsIso (Stacks.SheafOfModules.canonicalMap (Stacks.AlgebraicGeometry.bigAffineSmoothRingedSite B S hS) F f)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_canonicalMap_isIso _ F h
 
 /-- **Stacks 0GZV, condition (4).** The restriction to `(Aff/S)_smooth` of a quasi-coherent
 module on the ringed site `((Sch/S)_smooth, 𝒪)` is quasi-coherent on
 `((Aff/S)_smooth, 𝒪_Aff)`. -/
 @[stacks 0GZV "(7) ⇒ (4) at τ = smooth, quasi-coherence conjunct of (4)"]
-public theorem bigAffineSmooth_isQuasicoherentOnSite_restriction
-    (B : BigSmoothSite.{u}) (S : Scheme.{u}) (hS : S.size < B.cutoff)
+public theorem _root_.Stacks.AlgebraicGeometry.bigAffineSmooth_isQuasicoherentOnSite_restriction
+    (B : Stacks.AlgebraicGeometry.BigSmoothSite.{u}) (S : Scheme.{u}) (hS : (Stacks.AlgebraicGeometry.Scheme.size S) < B.cutoff)
     (M : SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (bigSmoothOverRingedSite B S hS).O))
-    (hM : M.IsQuasicoherentOnSite) :
-    ((SheafOfModules.pushforward.{u} (F := BigAffineSmooth.inclusion B S hS)
-      (R := (Stacks.SheafOfModules.Tensor.ringSheaf (bigSmoothOverRingedSite B S hS).O))
-      (S := (Stacks.SheafOfModules.Tensor.ringSheaf (bigAffineSmoothRingedSite B S hS).O))
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.bigSmoothOverRingedSite B S hS).O))
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{u} (F := Stacks.AlgebraicGeometry.BigAffineSmooth.inclusion B S hS)
+      (R := (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.bigSmoothOverRingedSite B S hS).O))
+      (S := (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.bigAffineSmoothRingedSite B S hS).O))
         (𝟙 _)).obj
-        M).IsQuasicoherentOnSite :=
+        M)) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_restrictionAlongSubsite _ _ M hM
 
 /-- **Stacks 0GZV, condition (5).** A sheaf of modules on `(Aff/S)_syntomic` whose base-change
 maps `𝓕(U') ⊗_{𝒪(U')} 𝒪(U) ⟶ 𝓕(U)` are all isomorphisms is quasi-coherent on the ringed site
 `((Aff/S)_syntomic, 𝒪_Aff)`. -/
 @[stacks 0GZV "(1) ⇒ (5), quasi-coherence conjunct of (5)"]
-public theorem bigAffineSyntomic_isQuasicoherentOnSite_of_canonicalMap_isIso
-    (B : BigSyntomicSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+public theorem _root_.Stacks.AlgebraicGeometry.bigAffineSyntomic_isQuasicoherentOnSite_of_canonicalMap_isIso
+    (B : Stacks.AlgebraicGeometry.BigSyntomicSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (F : SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (bigAffineSyntomicRingedSite B S hS).O))
-    (h : ∀ ⦃U V : BigAffineSyntomic B S hS⦄ (f : U ⟶ V),
-      IsIso (Stacks.SheafOfModules.canonicalMap (bigAffineSyntomicRingedSite B S hS) F f)) :
-    F.IsQuasicoherentOnSite :=
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.bigAffineSyntomicRingedSite B S hS).O))
+    (h : ∀ ⦃U V : Stacks.AlgebraicGeometry.BigAffineSyntomic B S hS⦄ (f : U ⟶ V),
+      IsIso (Stacks.SheafOfModules.canonicalMap (Stacks.AlgebraicGeometry.bigAffineSyntomicRingedSite B S hS) F f)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_canonicalMap_isIso _ F h
 
 /-- **Stacks 0GZV, condition (5).** The restriction to `(Aff/S)_syntomic` of a quasi-coherent
 module on the ringed site `((Sch/S)_syntomic, 𝒪)` is quasi-coherent on
 `((Aff/S)_syntomic, 𝒪_Aff)`. -/
 @[stacks 0GZV "(7) ⇒ (5) at τ = syntomic, quasi-coherence conjunct of (5)"]
-public theorem bigAffineSyntomic_isQuasicoherentOnSite_restriction
-    (B : BigSyntomicSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+public theorem _root_.Stacks.AlgebraicGeometry.bigAffineSyntomic_isQuasicoherentOnSite_restriction
+    (B : Stacks.AlgebraicGeometry.BigSyntomicSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (M : SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (bigSyntomicOverRingedSite B S hS).O))
-    (hM : M.IsQuasicoherentOnSite) :
-    ((SheafOfModules.pushforward.{u} (F := BigAffineSyntomic.inclusion B S hS)
-      (R := (Stacks.SheafOfModules.Tensor.ringSheaf (bigSyntomicOverRingedSite B S hS).O))
-      (S := (Stacks.SheafOfModules.Tensor.ringSheaf (bigAffineSyntomicRingedSite B S hS).O))
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.bigSyntomicOverRingedSite B S hS).O))
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{u} (F := Stacks.AlgebraicGeometry.BigAffineSyntomic.inclusion B S hS)
+      (R := (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.bigSyntomicOverRingedSite B S hS).O))
+      (S := (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.bigAffineSyntomicRingedSite B S hS).O))
         (𝟙 _)).obj
-        M).IsQuasicoherentOnSite :=
+        M)) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_restrictionAlongSubsite _ _ M hM
 
 /-- **Stacks 0GZV, condition (6).** A sheaf of modules on `(Aff/S)_fppf` whose base-change maps
 `𝓕(U') ⊗_{𝒪(U')} 𝒪(U) ⟶ 𝓕(U)` are all isomorphisms is quasi-coherent on the ringed site
 `((Aff/S)_fppf, 𝒪_Aff)`. -/
 @[stacks 0GZV "(1) ⇒ (6), quasi-coherence conjunct of (6)"]
-public theorem bigAffineFppf_isQuasicoherentOnSite_of_canonicalMap_isIso
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+public theorem _root_.Stacks.AlgebraicGeometry.bigAffineFppf_isQuasicoherentOnSite_of_canonicalMap_isIso
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (F : SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (bigAffineFppfRingedSite B S hS).O))
-    (h : ∀ ⦃U V : BigAffineFppf B S hS⦄ (f : U ⟶ V),
-      IsIso (Stacks.SheafOfModules.canonicalMap (bigAffineFppfRingedSite B S hS) F f)) :
-    F.IsQuasicoherentOnSite :=
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.bigAffineFppfRingedSite B S hS).O))
+    (h : ∀ ⦃U V : Stacks.AlgebraicGeometry.BigAffineFppf B S hS⦄ (f : U ⟶ V),
+      IsIso (Stacks.SheafOfModules.canonicalMap (Stacks.AlgebraicGeometry.bigAffineFppfRingedSite B S hS) F f)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_canonicalMap_isIso _ F h
 
 /-- **Stacks 0GZV, condition (6).** The restriction to `(Aff/S)_fppf` of a quasi-coherent module
 on the ringed site `((Sch/S)_fppf, 𝒪)` is quasi-coherent on `((Aff/S)_fppf, 𝒪_Aff)`. -/
 @[stacks 0GZV "(7) ⇒ (6) at τ = fppf, quasi-coherence conjunct of (6)"]
-public theorem bigAffineFppf_isQuasicoherentOnSite_restriction
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+public theorem _root_.Stacks.AlgebraicGeometry.bigAffineFppf_isQuasicoherentOnSite_restriction
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (M : SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (bigFppfOverRingedSite B S hS).O))
-    (hM : M.IsQuasicoherentOnSite) :
-    ((SheafOfModules.pushforward.{u} (F := BigAffineFppf.inclusion B S hS)
-      (R := (Stacks.SheafOfModules.Tensor.ringSheaf (bigFppfOverRingedSite B S hS).O))
-      (S := (Stacks.SheafOfModules.Tensor.ringSheaf (bigAffineFppfRingedSite B S hS).O))
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.bigFppfOverRingedSite B S hS).O))
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{u} (F := Stacks.AlgebraicGeometry.BigAffineFppf.inclusion B S hS)
+      (R := (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.bigFppfOverRingedSite B S hS).O))
+      (S := (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.bigAffineFppfRingedSite B S hS).O))
         (𝟙 _)).obj
-        M).IsQuasicoherentOnSite :=
+        M)) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_restrictionAlongSubsite _ _ M hM
 
 end AlgebraicGeometry

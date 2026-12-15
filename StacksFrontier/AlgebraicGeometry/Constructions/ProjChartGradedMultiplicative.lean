@@ -75,7 +75,7 @@ open is the multiplication of the Laurent algebra of [Stacks, Tag 01CU],
 
 open CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading)
 open Stacks.AlgebraicGeometry.ProjChartFullGraded (GradedSections)
 open Stacks.AmpleProjectiveImmersion (tensorPowerModule)
 open Stacks.GradedLocalization (gradedPiece)

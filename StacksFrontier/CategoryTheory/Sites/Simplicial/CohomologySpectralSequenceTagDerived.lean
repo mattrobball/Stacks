@@ -125,9 +125,10 @@ this one builds on state their results unconditionally and so does it.
 * [Stacks Project, Tag 015M](https://stacks.math.columbia.edu/tag/015M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped Simplicial
 
 universe u
@@ -147,7 +148,7 @@ attribute [local instance] HasDerivedCategory.standard
 cochain complex `Z^•`**, presented from its first page. -/
 def complexSpectralSequence :
     CochainComplex (Sheaf S.totalTopology Ab.{u}) ℤ ⥤ CohomologicalSpectralSequence Ab.{u} 1 where
-  obj Z := (S.sectionsSpectralSequence Z).shiftStart zero_le_one
+  obj Z := (SpectralSequence.shiftStart (S.sectionsSpectralSequence Z) zero_le_one)
   map φ := CategoryTheory.SpectralSequence.shiftStartMap
     (HomologicalComplex₂.spectralSequenceMap₂
       (S.sectionsDoubleComplexFunctor.map φ)) zero_le_one
@@ -359,7 +360,7 @@ functor on the bounded below derived categories, and `H^q(C_n, -)` is the `q`-th
 right derived functor of `Γ(C_n, -)`. -/
 def componentDerivedCohomologyFunctor :
     DerivedCategory.Plus (Sheaf S.totalTopology Ab.{u}) ⥤ Ab.{u} :=
-  (S.restrictAb ⦋n⦌).mapDerivedCategoryPlus ⋙
+  (Functor.mapDerivedCategoryPlus (S.restrictAb ⦋n⦌)) ⋙
     (Sheaf.Γ (S.componentTopology ⦋n⦌) Ab.{u}).rightDerivedFunctorPlus ⋙
       DerivedCategory.Plus.homologyFunctor Ab.{u} q
 
@@ -380,7 +381,7 @@ def rightDerivedComponentSectionsPlusNatIso :
         (fun I hI => letI := hI; Functor.rightAcyclic_of_injective _
           ((S.restrictAb ⦋n⦌).obj I)) ≪≫
       Functor.isoWhiskerRight
-        (S.restrictAb ⦋n⦌).rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
+        (Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus (S.restrictAb ⦋n⦌))
         (Sheaf.Γ (S.componentTopology ⦋n⦌) Ab.{u}).rightDerivedFunctorPlus)
     (DerivedCategory.Plus.homologyFunctor Ab.{u} q)
 
@@ -500,3 +501,4 @@ theorem derivedSpectralSequence_abutsTo
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

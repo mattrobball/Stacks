@@ -42,7 +42,8 @@ fpqc local on the target (**Stacks 041Y**), so `c` is an isomorphism, and a squa
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Bicategory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Bicategory
 
@@ -85,10 +86,11 @@ theorem paste_compat_of_compat {𝔅 : Type*} [Bicategory 𝔅] [Bicategory.Stri
 end CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w v
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A 1-morphism between the stacks of two algebraic spaces is the image of a morphism. -/
 private theorem exists_map_eq_of_hom {X Y : AlgebraicSpaces B S hS}
@@ -118,14 +120,14 @@ theorem isIso_of_preHom_of_isTwoFibreProduct {𝒳 𝒴 𝒵 : AlgebraicStacks.{
     {b : (algebraicSpaceStackFunctor.{u, w} B S hS).obj X ⟶ 𝒴} {γ : a ≫ f ≅ b ≫ g}
     {a' : (algebraicSpaceStackFunctor.{u, w} B S hS).obj Z ⟶ 𝒳}
     {b' : (algebraicSpaceStackFunctor.{u, w} B S hS).obj Z ⟶ 𝒴} {γ' : a' ≫ f ≅ b' ≫ g}
-    (hT : IsTwoFibreProduct (⟨_, a, b, γ⟩ : TwoCommSq f g))
-    (hT' : IsTwoFibreProduct (⟨_, a', b', γ'⟩ : TwoCommSq f g))
-    (m : TwoCommSq.PreHom (⟨_, a, b, γ⟩ : TwoCommSq f g) ⟨_, a', b', γ'⟩) (m₀ : X ⟶ Z)
+    (hT : CategoryTheory.Bicategory.IsTwoFibreProduct (⟨_, a, b, γ⟩ : CategoryTheory.Bicategory.TwoCommSq f g))
+    (hT' : CategoryTheory.Bicategory.IsTwoFibreProduct (⟨_, a', b', γ'⟩ : CategoryTheory.Bicategory.TwoCommSq f g))
+    (m : CategoryTheory.Bicategory.TwoCommSq.PreHom (⟨_, a, b, γ⟩ : CategoryTheory.Bicategory.TwoCommSq f g) ⟨_, a', b', γ'⟩) (m₀ : X ⟶ Z)
     (hm : m.hom = (algebraicSpaceStackFunctor.{u, w} B S hS).map m₀) : IsIso m₀ := by
-  let m' := twoFibreProductPreHom hT ⟨_, a', b', γ'⟩
+  let m' := CategoryTheory.Bicategory.twoFibreProductPreHom hT ⟨_, a', b', γ'⟩
   obtain ⟨m'₀, hm'⟩ := exists_map_eq_of_hom m'.hom
-  obtain ⟨θ₁, -, -⟩ := twoFibreProductPreHom_rel hT (m.comp m') (TwoCommSq.PreHom.id _)
-  obtain ⟨θ₂, -, -⟩ := twoFibreProductPreHom_rel hT' (m'.comp m) (TwoCommSq.PreHom.id _)
+  obtain ⟨θ₁, -, -⟩ := CategoryTheory.Bicategory.twoFibreProductPreHom_rel hT (m.comp m') (CategoryTheory.Bicategory.TwoCommSq.PreHom.id _)
+  obtain ⟨θ₂, -, -⟩ := CategoryTheory.Bicategory.twoFibreProductPreHom_rel hT' (m'.comp m) (CategoryTheory.Bicategory.TwoCommSq.PreHom.id _)
   have e₁ : (algebraicSpaceStackFunctor.{u, w} B S hS).map (m₀ ≫ m'₀) =
       (algebraicSpaceStackFunctor.{u, w} B S hS).map (𝟙 X) := by
     rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_id, ← hm, hm']
@@ -146,16 +148,16 @@ theorem exists_isTwoFibreProduct_of_isThickening {𝒳 𝒳' : AlgebraicStacks.{
     (y : (algebraicSpaceStackFunctor.{u, w} B S hS).obj Y ⟶ 𝒳') :
     ∃ (I : AlgebraicSpaces B S hS) (p : (algebraicSpaceStackFunctor.{u, w} B S hS).obj I ⟶ 𝒳)
       (q : I ⟶ Y) (γ : p ≫ ι ≅ (algebraicSpaceStackFunctor.{u, w} B S hS).map q ≫ y),
-      Nonempty (IsTwoFibreProduct (⟨_, p, _, γ⟩ : TwoCommSq ι y)) := by
+      Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct (⟨_, p, _, γ⟩ : CategoryTheory.Bicategory.TwoCommSq ι y)) := by
   have hrep : IsRepresentableByAlgebraicSpace B S hS
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} y.hom ι.hom).pt :=
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} y.hom ι.hom).pt :=
     isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1} B S hS _ _ _ ι.hom y.hom _
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         y.hom ι.hom) hι.1.1
       (isRepresentableByAlgebraicSpace_fibredCategory B S hS Y.obj Y.property)
   obtain ⟨I, c, p, γ, ⟨hγ⟩⟩ := exists_isTwoFibreProduct_algebraicSpaceStackFunctor_obj y ι hrep
   obtain ⟨q, rfl⟩ := exists_map_eq_of_hom c
-  exact ⟨I, p, q, γ.symm, ⟨isTwoFibreProduct_swap hγ⟩⟩
+  exact ⟨I, p, q, γ.symm, ⟨CategoryTheory.Bicategory.isTwoFibreProduct_swap hγ⟩⟩
 
 /-- **Being a 2-fibre product along a thickening is étale local on the target.** Let
 `ι : 𝒳 ⟶ 𝒳'` be a thickening, `y` a 1-morphism out of the stack of an algebraic space `Y` and
@@ -177,16 +179,16 @@ theorem isTwoFibreProduct_of_isEtaleCovering {𝒳 𝒳' : AlgebraicStacks.{u, w
     {K : Type v} {N A : K → AlgebraicSpaces B S hS} (n : ∀ k, N k ⟶ U) (j : ∀ k, N k ⟶ A k)
     (e : ∀ k, A k ⟶ Y) (hpb : ∀ k, IsPullback (n k) (j k) i (e k))
     (he : Space.IsEtaleCovering B S hS (fun k => (A k).obj) (fun k => (e k).hom))
-    (hN : ∀ k, Nonempty (IsTwoFibreProduct ((⟨_, a, _, α⟩ : TwoCommSq ι y).paste
+    (hN : ∀ k, Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct ((⟨_, a, _, α⟩ : CategoryTheory.Bicategory.TwoCommSq ι y).paste
       (algebraicSpaceStackSquare.{u, w} B S hS U.property (A k).property Y.property
         (N k).property (AlgebraicSpaces.isPullback_hom B S hS (hpb k)).w :
-          TwoCommSq ((algebraicSpaceStackFunctor.{u, w} B S hS).map i)
+          CategoryTheory.Bicategory.TwoCommSq ((algebraicSpaceStackFunctor.{u, w} B S hS).map i)
             ((algebraicSpaceStackFunctor.{u, w} B S hS).map (e k)))))) :
-    Nonempty (IsTwoFibreProduct (⟨_, a, _, α⟩ : TwoCommSq ι y)) := by
+    Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct (⟨_, a, _, α⟩ : CategoryTheory.Bicategory.TwoCommSq ι y)) := by
   classical
   obtain ⟨I, p, q, γ, ⟨hP⟩⟩ := exists_isTwoFibreProduct_of_isThickening hι y
-  let Q : TwoCommSq ι y := ⟨_, a, _, α⟩
-  let c := twoFibreProductPreHom hP Q
+  let Q : CategoryTheory.Bicategory.TwoCommSq ι y := ⟨_, a, _, α⟩
+  let c := CategoryTheory.Bicategory.twoFibreProductPreHom hP Q
   obtain ⟨c₀, hc₀⟩ := exists_map_eq_of_hom c.hom
   have hcq : (algebraicSpaceStackFunctor.{u, w} B S hS).map i =
       c.hom ≫ (algebraicSpaceStackFunctor.{u, w} B S hS).map q :=
@@ -219,16 +221,16 @@ theorem isTwoFibreProduct_of_isEtaleCovering {𝒳 𝒳' : AlgebraicStacks.{u, w
     have hmk2 : mk ≫ sk k = j k := (hIk k).lift_snd _ _ _
     have hsq : IsPullback (n k) mk c₀ (g k) :=
       IsPullback.of_bot (by rw [hmk2, hq]; exact hpb k) hmk1.symm (hIk k)
-    let T'k : TwoCommSq ((algebraicSpaceStackFunctor.{u, w} B S hS).map q)
+    let T'k : CategoryTheory.Bicategory.TwoCommSq ((algebraicSpaceStackFunctor.{u, w} B S hS).map q)
         ((algebraicSpaceStackFunctor.{u, w} B S hS).map (e k)) :=
       algebraicSpaceStackSquare.{u, w} B S hS I.property (A k).property Y.property
         (Ik k).property (p := (g k).hom) (q := (sk k).hom) (a := q.hom) (b := (e k).hom)
         (AlgebraicSpaces.isPullback_hom B S hS (hIk k)).w
-    have hT' : IsTwoFibreProduct ((⟨_, p, _, γ⟩ : TwoCommSq ι y).paste T'k) :=
-      isTwoFibreProduct_paste hP (isTwoFibreProduct_algebraicSpaceStackSquare.{u, w} B S hS
+    have hT' : CategoryTheory.Bicategory.IsTwoFibreProduct ((⟨_, p, _, γ⟩ : CategoryTheory.Bicategory.TwoCommSq ι y).paste T'k) :=
+      CategoryTheory.Bicategory.isTwoFibreProduct_paste hP (isTwoFibreProduct_algebraicSpaceStackSquare.{u, w} B S hS
         I.property (A k).property Y.property (Ik k).property (p := (g k).hom) (q := (sk k).hom)
         (a := q.hom) (b := (e k).hom) (AlgebraicSpaces.isPullback_hom B S hS (hIk k)))
-    let Tk : TwoCommSq ((algebraicSpaceStackFunctor.{u, w} B S hS).map i)
+    let Tk : CategoryTheory.Bicategory.TwoCommSq ((algebraicSpaceStackFunctor.{u, w} B S hS).map i)
         ((algebraicSpaceStackFunctor.{u, w} B S hS).map (e k)) :=
       algebraicSpaceStackSquare.{u, w} B S hS U.property (A k).property Y.property
         (N k).property (AlgebraicSpaces.isPullback_hom B S hS (hpb k)).w
@@ -266,13 +268,13 @@ theorem isTwoFibreProduct_of_isEtaleCovering {𝒳 𝒳' : AlgebraicStacks.{u, w
         (c.isoFst.hom ▷ ι) ≫ (α_ c.hom p ι).hom ≫ (c.hom ◁ γ.hom) := by
       rw [← hsnd]
       exact c.compat
-    let M : TwoCommSq.PreHom (Q.paste Tk) ((⟨_, p, _, γ⟩ : TwoCommSq ι y).paste T'k) :=
+    let M : CategoryTheory.Bicategory.TwoCommSq.PreHom (Q.paste Tk) ((⟨_, p, _, γ⟩ : CategoryTheory.Bicategory.TwoCommSq ι y).paste T'k) :=
       { hom := (algebraicSpaceStackFunctor.{u, w} B S hS).map mk
         isoFst := whiskerLeftIso ((algebraicSpaceStackFunctor.{u, w} B S hS).map (n k))
           c.isoFst ≪≫ eqToIso hh1
         isoSnd := eqToIso hh2
         compat := by
-          have h := paste_compat_of_compat α.hom γ.hom c.isoFst.hom hcq hh0 hh2 hw hw' hh1 hc
+          have h := CategoryTheory.Bicategory.paste_compat_of_compat α.hom γ.hom c.isoFst.hom hcq hh0 hh2 hw hw' hh1 hc
           rw [← hTk, ← hT'k] at h
           exact h }
     have hmk : IsIso mk :=
@@ -285,6 +287,7 @@ theorem isTwoFibreProduct_of_isEtaleCovering {𝒳 𝒳' : AlgebraicStacks.{u, w
   have e₂ : c.hom ≫ (algebraicSpaceStackFunctor.{u, w} B S hS).map (inv c₀) = 𝟙 _ := by
     rw [← hc₀, ← CategoryTheory.Functor.map_comp, IsIso.hom_inv_id,
       CategoryTheory.Functor.map_id]
-  exact ⟨isTwoFibreProduct_of_section hP (c.ofSection _ (eqToIso e₁)) c.hom (eqToIso e₂)⟩
+  exact ⟨CategoryTheory.Bicategory.isTwoFibreProduct_of_section hP (c.ofSection _ (eqToIso e₁)) c.hom (eqToIso e₂)⟩
 
 end AlgebraicGeometry.Stack
+end Stacks

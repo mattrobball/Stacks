@@ -216,17 +216,19 @@ companion result Stacks 09TP for `F_surj`, with `IsOpenSubspace` in place of `Is
 * [Stacks Project, Tag 01ZC](https://stacks.math.columbia.edu/tag/01ZC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace ModuleMapSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The purity situation of the target module
 
@@ -310,7 +312,7 @@ with `𝒢 ≅ i_*ℋ`. -/
     (hGft : SheafOfModules.IsFiniteTypeOnSite D.G)
     {Z : AlgebraicSpaces B S hS} (i : Z ⟶ D.X) (hi : IsClosedImmersion B S hS i.hom)
     (H : Modules.{u, u} B S hS Z.obj Z.property) (hHft : SheafOfModules.IsFiniteTypeOnSite H)
-    (hHqc : H.IsQuasicoherentOnSite)
+    (hHqc : (SheafOfModules.IsQuasicoherentOnSite H))
     (e : D.G ≅ (modulePushforward B S hS i).obj H) (y : points B S hS D.Y.obj) :
     ClosedSubspaceModule (D.targetPrePureSituation hft hdec hGft y) where
   Z := Z
@@ -341,7 +343,7 @@ theorem isTargetUniversallyPureRelative_of_pushforward
     (hGft : SheafOfModules.IsFiniteTypeOnSite D.G)
     {Z : AlgebraicSpaces B S hS} (i : Z ⟶ D.X) (hi : IsClosedImmersion B S hS i.hom)
     (H : Modules.{u, u} B S hS Z.obj Z.property) (hHft : SheafOfModules.IsFiniteTypeOnSite H)
-    (hHqc : H.IsQuasicoherentOnSite)
+    (hHqc : (SheafOfModules.IsQuasicoherentOnSite H))
     (e : D.G ≅ (modulePushforward B S hS i).obj H)
     (hZB : IsProper B S hS (i.hom ≫ D.f.hom)) :
     D.IsTargetUniversallyPureRelative hft hdec hGft :=
@@ -383,7 +385,7 @@ This is not carried as an opaque hypothesis by the two theorems below: it is **p
 in `AlgebraicGeometry.Space.ModuleMapSituation.is0CWC_of_hasFlatChartWithClosedZeroLocus`, from
 the geometric and chart inputs of this development's Stacks 0CWC.  The geometric input is the
 dévissage alone, and it is the only one of them still unformalized. -/
-def Is0CWC (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop :=
+def Is0CWC (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) : Prop :=
   ∀ (D : ModuleMapSituation.{u, u} B S hS) (hf : IsFinitePresentation B S hS D.f.hom)
     (_hGfp : SheafOfModules.IsFinitePresentationOnSite D.G)
     (_hGflat : IsFlatOver B S hS D.X.property D.f.hom D.G)
@@ -413,7 +415,7 @@ stated for every situation rather than for those satisfying 0CWC's hypotheses.  
 hypothesis of part (2) is *not* among the inputs — for the situations 0CWC applies to it is
 discharged from finite presentation of `f` by
 `AlgebraicGeometry.Space.ModuleMapSituation.hasQuasiCompactSupportOverTarget_of_isQuasiCompact`. -/
-def Is0CWCStageChartInput (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop :=
+def Is0CWCStageChartInput (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) : Prop :=
   ∀ D : ModuleMapSituation.{u, u} B S hS, D.HasAffineStageChartZeroDescent.{u, u, u}
 
 /-- **The chart input of Stacks 083J part (2) is proved, not carried.**
@@ -534,7 +536,7 @@ theorem zeroLocusRepresentation_of_isFinitePresentation
     (hdec : IsDecent B S hS D.f.hom)
     {Z : AlgebraicSpaces B S hS} (i : Z ⟶ D.X) (hi : IsClosedImmersion B S hS i.hom)
     (H : Modules.{u, u} B S hS Z.obj Z.property) (hHft : SheafOfModules.IsFiniteTypeOnSite H)
-    (hHqc : H.IsQuasicoherentOnSite)
+    (hHqc : (SheafOfModules.IsQuasicoherentOnSite H))
     (e : D.G ≅ (modulePushforward B S hS i).obj H)
     (hZsupp : Set.range (pointsMap B S hS Z.obj i.hom) ⊆
       supportOfSheaf B S hS D.X.obj ((SheafOfModules.toSheaf _).obj D.G)) :
@@ -552,7 +554,7 @@ theorem zeroLocusRepresentation_of_isFinitePresentation
 keeping the target `B` and hence the category of test schemes over it. -/
 def replaceSource (D : ModuleMapSituation.{u, u} B S hS) (X' : AlgebraicSpaces B S hS)
     (f' : X' ⟶ D.Y) (F' G' : Modules.{u, u} B S hS X'.obj X'.property)
-    (hF' : F'.IsQuasicoherentOnSite) (hG' : G'.IsQuasicoherentOnSite) (u' : F' ⟶ G') :
+    (hF' : (SheafOfModules.IsQuasicoherentOnSite F')) (hG' : (SheafOfModules.IsQuasicoherentOnSite G')) (u' : F' ⟶ G') :
     ModuleMapSituation.{u, u} B S hS where
   X := X'
   Y := D.Y
@@ -567,7 +569,7 @@ def replaceSource (D : ModuleMapSituation.{u, u} B S hS) (X' : AlgebraicSpaces B
 @[simp]
 theorem replaceSource_Y (D : ModuleMapSituation.{u, u} B S hS) (X' : AlgebraicSpaces B S hS)
     (f' : X' ⟶ D.Y) (F' G' : Modules.{u, u} B S hS X'.obj X'.property)
-    (hF' : F'.IsQuasicoherentOnSite) (hG' : G'.IsQuasicoherentOnSite) (u' : F' ⟶ G') :
+    (hF' : (SheafOfModules.IsQuasicoherentOnSite F')) (hG' : (SheafOfModules.IsQuasicoherentOnSite G')) (u' : F' ⟶ G') :
     (D.replaceSource X' f' F' G' hF' hG' u').Y = D.Y :=
   rfl
 
@@ -604,7 +606,7 @@ structure FinitePresentationReduction (D : ModuleMapSituation.{u, u} B S hS) whe
   /-- The module `ℋ` on `Z`, Stacks 0CZ6 part (3). -/
   H : Modules.{u, u} B S hS Z.obj Z.property
   /-- `ℋ` is quasi-coherent, Stacks 0CZ6 part (3). -/
-  quasicoherent_H : H.IsQuasicoherentOnSite
+  quasicoherent_H : (SheafOfModules.IsQuasicoherentOnSite H)
   /-- `ℋ` is of finite type, Stacks 0CZ6 part (3). -/
   finiteType_H : SheafOfModules.IsFiniteTypeOnSite H
   /-- `ℋ` is of finite presentation, Stacks 0561. -/
@@ -618,7 +620,7 @@ structure FinitePresentationReduction (D : ModuleMapSituation.{u, u} B S hS) whe
   turns it into the agreement of the two vanishing loci. -/
   iso_pushforward_H : D.G ≅ (modulePushforward B S hS i).obj H
   /-- The pullback `i^*ℱ` is quasi-coherent. -/
-  quasicoherent_pullback_F : ((modulePullback B S hS i).obj D.F).IsQuasicoherentOnSite
+  quasicoherent_pullback_F : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS i).obj D.F))
   /-- The map `v : i^*ℱ ⟶ ℋ` adjoint to `u`. -/
   v : (modulePullback B S hS i).obj D.F ⟶ H
   /-- `F_zero` for `v` on `Z` is `F_zero` for `u` on `X`: Stacks 0CW7 part (1). -/
@@ -747,3 +749,4 @@ end ModuleMapSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

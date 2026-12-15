@@ -44,36 +44,38 @@ being assumed, so the hypotheses are local finite type and local Noetherianness 
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- **The spectrum of a fraction field is flat over the spectrum of the domain.** -/
 theorem flat_Spec_map_algebraMap_of_isFractionRing (B : Type u) [CommRing B] [IsDomain B]
     (L : Type u) [Field L] [Algebra B L] [IsFractionRing B L] :
-    Flat (Spec.map (CommRingCat.ofHom (algebraMap B L))) := by
-  rw [Flat.SpecMap_iff]
+    AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B L))) := by
+  rw [AlgebraicGeometry.Flat.SpecMap_iff]
   exact RingHom.flat_algebraMap_iff.mpr (IsLocalization.flat L (nonZeroDivisors B))
 
 /-- **A dense open of a fibre smooth over the residue field makes the smooth locus dense in that
 fibre.** Let `g : Y ⟶ S` be flat and locally of finite type over a locally Noetherian base and
 let `s` be a point of `S`. If the fibre `Y_s` has a dense open subscheme smooth over the residue
 field `κ(s)`, then the inverse image in `Y_s` of the smooth locus of `g` is dense. -/
-theorem dense_preimage_smoothLocus_fiber_of_dense_open_smooth {Y S : Scheme.{u}} (g : Y ⟶ S)
-    [IsLocallyNoetherian S] [LocallyOfFiniteType g] [Flat g] (s : S) (U : (g.fiber s).Opens)
-    (hU : Dense (U : Set (g.fiber s))) (hsmooth : Smooth (U.ι ≫ g.fiberToSpecResidueField s)) :
+theorem dense_preimage_smoothLocus_fiber_of_dense_open_smooth {Y S : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ S)
+    [AlgebraicGeometry.IsLocallyNoetherian S] [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.Flat g] (s : S) (U : (g.fiber s).Opens)
+    (hU : Dense (U : Set (g.fiber s))) (hsmooth : AlgebraicGeometry.Smooth (U.ι ≫ g.fiberToSpecResidueField s)) :
     Dense ((g.fiberι s ⁻¹ᵁ g.smoothLocus : (g.fiber s).Opens) : Set (g.fiber s)) := by
-  have _ : LocallyOfFinitePresentation g := inferInstance
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation g := inferInstance
   have hsq : IsPullback (g.fiberι s) (g.fiberToSpecResidueField s) g (S.fromSpecResidueField s) :=
     IsPullback.of_hasPullback _ _
-  have _ : LocallyOfFinitePresentation (g.fiberToSpecResidueField s) :=
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation (g.fiberToSpecResidueField s) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq inferInstance
-  rw [← Scheme.Hom.smoothLocus_eq_preimage_of_isPullback hsq (Or.inl ‹Flat g›)]
+  rw [← Scheme.Hom.smoothLocus_eq_preimage_of_isPullback hsq (Or.inl ‹AlgebraicGeometry.Flat g›)]
   refine hU.mono fun z hz ↦ ?_
   have htop := (U.ι ≫ g.fiberToSpecResidueField s).smoothLocus_eq_top
-  rw [← Scheme.Hom.preimage_smoothLocus_eq] at htop
+  rw [← AlgebraicGeometry.Scheme.Hom.preimage_smoothLocus_eq] at htop
   have hz' : (⟨z, hz⟩ : U.toScheme) ∈ U.ι ⁻¹ᵁ (g.fiberToSpecResidueField s).smoothLocus := by
     rw [htop]; trivial
   exact hz'
@@ -86,20 +88,21 @@ is dense. No flatness of `g` is needed: the base change is flat because `L` is a
 of `B`. -/
 theorem dense_preimage_smoothLocus_of_dense_open_smooth {B : Type u} [CommRing B]
     [IsNoetherianRing B] [IsDomain B] {L : Type u} [Field L] [Algebra B L] [IsFractionRing B L]
-    {Y XL : Scheme.{u}} (g : Y ⟶ Spec (.of B)) [LocallyOfFiniteType g]
-    {p : XL ⟶ Y} {q : XL ⟶ Spec (.of L)}
-    (sq : IsPullback p q g (Spec.map (CommRingCat.ofHom (algebraMap B L))))
-    (U : XL.Opens) (hU : Dense (U : Set XL)) (hsmooth : Smooth (U.ι ≫ q)) :
+    {Y XL : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Spec (.of B)) [AlgebraicGeometry.LocallyOfFiniteType g]
+    {p : XL ⟶ Y} {q : XL ⟶ AlgebraicGeometry.Spec (.of L)}
+    (sq : IsPullback p q g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B L))))
+    (U : XL.Opens) (hU : Dense (U : Set XL)) (hsmooth : AlgebraicGeometry.Smooth (U.ι ≫ q)) :
     Dense ((p ⁻¹ᵁ g.smoothLocus : XL.Opens) : Set XL) := by
-  have _ : LocallyOfFinitePresentation g := inferInstance
-  have _ : LocallyOfFinitePresentation q :=
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation g := inferInstance
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation q :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback sq inferInstance
   rw [← Scheme.Hom.smoothLocus_eq_preimage_of_isPullback sq
     (Or.inr (flat_Spec_map_algebraMap_of_isFractionRing B L))]
   refine hU.mono fun z hz ↦ ?_
   have htop := (U.ι ≫ q).smoothLocus_eq_top
-  rw [← Scheme.Hom.preimage_smoothLocus_eq] at htop
+  rw [← AlgebraicGeometry.Scheme.Hom.preimage_smoothLocus_eq] at htop
   have hz' : (⟨z, hz⟩ : U.toScheme) ∈ U.ι ⁻¹ᵁ q.smoothLocus := by rw [htop]; trivial
   exact hz'
 
 end AlgebraicGeometry
+end Stacks

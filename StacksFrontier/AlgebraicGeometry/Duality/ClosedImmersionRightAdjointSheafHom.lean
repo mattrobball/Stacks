@@ -58,7 +58,7 @@ hypotheses of `isDerivedSheafHomRightAdjoint_of_pseudoCoherent`.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory _root_.Stacks.RingedSpaceModuleAdjunction
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -205,7 +205,7 @@ It is not registered as [Stacks, Tag 0A9X]: the registered statement is
 small model where the right adjoint exists, for the canonical restriction of `Ri_*` with that
 preservation proved. -/
 theorem isDerivedSheafHomRightAdjoint_of_pseudoCoherent
-    (hpc : PseudoCoherent i)
+    (hpc : AlgebraicGeometry.PseudoCoherent i)
     (hpush : ∀ (K : quasiCoherentDerivedCategory Z) (n : ℤ),
       ((DerivedCategory.homologyFunctor W.Modules n).obj
         ((derivedPushforward i).obj K.obj)).IsQuasicoherent)
@@ -237,7 +237,7 @@ source needs in order to produce the right adjoint, which here is an explicit pa
 they are part of the statement of the tag and are therefore kept. -/
 theorem tag0A9X :
     ∀ {Z W : Scheme.{u}} (i : Z ⟶ W) [IsClosedImmersion i],
-      CompactSpace W → QuasiSeparatedSpace W → PseudoCoherent i →
+      CompactSpace W → QuasiSeparatedSpace W → AlgebraicGeometry.PseudoCoherent i →
       ∀ (hpush : ∀ (K : quasiCoherentDerivedCategory Z) (n : ℤ),
           ((DerivedCategory.homologyFunctor W.Modules n).obj
             ((derivedPushforward i).obj K.obj)).IsQuasicoherent)

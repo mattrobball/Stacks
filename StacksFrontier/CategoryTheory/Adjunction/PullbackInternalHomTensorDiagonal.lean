@@ -35,9 +35,11 @@ is the step of the proof of Stacks 0DKI (3) which passes condition (2) of Stacks
 * `CategoryTheory.PullbackInternalHom.isIso_tensorBaseChangeComp_pullbackHomMap`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory.PullbackInternalHom
+open scoped _root_.CategoryTheory
 
 open Opposite
 open scoped CategoryTheory.Prod
@@ -45,7 +47,7 @@ open Stacks.Cohomology.DerivedKunneth (adjunctionTensorMapRight)
 
 section Diagonal
 
-variable {C : Type*} [Category C] (TC : C ⥤ C ⥤ C) (HC : Cᵒᵖ ⥤ C ⥤ C)
+variable {C : Type*} [CategoryTheory.Category C] (TC : C ⥤ C ⥤ C) (HC : Cᵒᵖ ⥤ C ⥤ C)
   (adjC : ∀ P : C, TC.flip.obj P ⊣ HC.obj (op P))
   (αC : ∀ A B E : C, (TC.obj ((TC.obj A).obj B)).obj E ≅ (TC.obj A).obj ((TC.obj B).obj E))
 
@@ -62,7 +64,7 @@ theorem leftTensorHomDiagonal_comp_counit (Y P K : C) :
     (TC.map (leftTensorHomDiagonal TC HC adjC αC Y P K)).app P ≫
         (adjC P).counit.app ((TC.obj Y).obj K) =
       (αC Y ((HC.obj (op P)).obj K) P).hom ≫ (TC.obj Y).map ((adjC P).counit.app K) := by
-  rw [← homEquiv_symm_leftTensorHomDiagonal TC HC adjC αC Y P K, Adjunction.homEquiv_counit]
+  rw [← homEquiv_symm_leftTensorHomDiagonal TC HC adjC αC Y P K, CategoryTheory.Adjunction.homEquiv_counit]
   rfl
 
 /-- **The tensor–Hom diagonal is natural in the tensor factor**, for an associator natural in
@@ -75,10 +77,10 @@ theorem leftTensorHomDiagonal_naturality_left
     (TC.map y).app ((HC.obj (op P)).obj K) ≫ leftTensorHomDiagonal TC HC adjC αC Y' P K =
       leftTensorHomDiagonal TC HC adjC αC Y P K ≫ (HC.obj (op P)).map ((TC.map y).app K) := by
   apply ((adjC P).homEquiv _ _).symm.injective
-  rw [Adjunction.homEquiv_naturality_left_symm, Adjunction.homEquiv_naturality_right_symm,
+  rw [CategoryTheory.Adjunction.homEquiv_naturality_left_symm, CategoryTheory.Adjunction.homEquiv_naturality_right_symm,
     homEquiv_symm_leftTensorHomDiagonal, homEquiv_symm_leftTensorHomDiagonal]
-  simp only [Functor.flip_obj_map]
-  rw [reassoc_of% (hαC y ((HC.obj (op P)).obj K) P), Category.assoc]
+  simp only [CategoryTheory.Functor.flip_obj_map]
+  rw [reassoc_of% (hαC y ((HC.obj (op P)).obj K) P), CategoryTheory.Category.assoc]
   exact congrArg ((αC Y ((HC.obj (op P)).obj K) P).hom ≫ ·)
     ((TC.map y).naturality ((adjC P).counit.app K)).symm
 
@@ -92,11 +94,11 @@ theorem leftTensorHomDiagonal_naturality_right
     (TC.obj Y).map ((HC.obj (op P)).map k) ≫ leftTensorHomDiagonal TC HC adjC αC Y P K' =
       leftTensorHomDiagonal TC HC adjC αC Y P K ≫ (HC.obj (op P)).map ((TC.obj Y).map k) := by
   apply ((adjC P).homEquiv _ _).symm.injective
-  rw [Adjunction.homEquiv_naturality_left_symm, Adjunction.homEquiv_naturality_right_symm,
+  rw [CategoryTheory.Adjunction.homEquiv_naturality_left_symm, CategoryTheory.Adjunction.homEquiv_naturality_right_symm,
     homEquiv_symm_leftTensorHomDiagonal, homEquiv_symm_leftTensorHomDiagonal]
-  simp only [Functor.flip_obj_map]
-  rw [reassoc_of% (hαC Y ((HC.obj (op P)).map k) P), ← Functor.map_comp, Category.assoc,
-    ← Functor.map_comp]
+  simp only [CategoryTheory.Functor.flip_obj_map]
+  rw [reassoc_of% (hαC Y ((HC.obj (op P)).map k) P), ← CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc,
+    ← CategoryTheory.Functor.map_comp]
   congr 2
   exact (adjC P).counit.naturality k
 
@@ -109,18 +111,18 @@ theorem leftTensorHomDiagonal_unit (O : C) (lam : TC.obj O ≅ 𝟭 C)
     leftTensorHomDiagonal TC HC adjC αC O P K ≫ (HC.obj (op P)).map (lam.hom.app K) =
       lam.hom.app ((HC.obj (op P)).obj K) := by
   apply ((adjC P).homEquiv _ _).symm.injective
-  rw [Adjunction.homEquiv_naturality_right_symm, homEquiv_symm_leftTensorHomDiagonal]
-  rw [Adjunction.homEquiv_counit]
-  simp only [Functor.flip_obj_map, Functor.id_obj]
-  rw [hunit, Category.assoc, Category.assoc]
+  rw [CategoryTheory.Adjunction.homEquiv_naturality_right_symm, homEquiv_symm_leftTensorHomDiagonal]
+  rw [CategoryTheory.Adjunction.homEquiv_counit]
+  simp only [CategoryTheory.Functor.flip_obj_map, CategoryTheory.Functor.id_obj]
+  rw [hunit, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc]
   exact congrArg ((αC O ((HC.obj (op P)).obj K) P).hom ≫ ·)
     (lam.hom.naturality ((adjC P).counit.app K))
 
 /-- If `f ≫ g = h` with `g` and `h` invertible, then `f` is invertible. -/
-private theorem isIso_of_comp_eq_of_isIso {C : Type*} [Category C] {X Y Z : C} {f : X ⟶ Y}
-    {g : Y ⟶ Z} {h : X ⟶ Z} [IsIso g] [IsIso h] (e : f ≫ g = h) : IsIso f := by
-  have : IsIso (f ≫ g) := by rw [e]; infer_instance
-  exact IsIso.of_isIso_comp_right f g
+private theorem isIso_of_comp_eq_of_isIso {C : Type*} [CategoryTheory.Category C] {X Y Z : C} {f : X ⟶ Y}
+    {g : Y ⟶ Z} {h : X ⟶ Z} [CategoryTheory.IsIso g] [CategoryTheory.IsIso h] (e : f ≫ g = h) : CategoryTheory.IsIso f := by
+  have : CategoryTheory.IsIso (f ≫ g) := by rw [e]; infer_instance
+  exact CategoryTheory.IsIso.of_isIso_comp_right f g
 
 /-- **The tensor–Hom diagonal at an object isomorphic to the unit is invertible.** -/
 theorem isIso_leftTensorHomDiagonal_of_iso_unit
@@ -131,18 +133,18 @@ theorem isIso_leftTensorHomDiagonal_of_iso_unit
     (hunit : ∀ A B : C,
       (TC.map (lam.hom.app A)).app B = (αC O A B).hom ≫ lam.hom.app ((TC.obj A).obj B))
     {Y : C} (e : Y ≅ O) (P K : C) :
-    IsIso (leftTensorHomDiagonal TC HC adjC αC Y P K) := by
-  have hO : IsIso (leftTensorHomDiagonal TC HC adjC αC O P K) := by
+    CategoryTheory.IsIso (leftTensorHomDiagonal TC HC adjC αC Y P K) := by
+  have hO : CategoryTheory.IsIso (leftTensorHomDiagonal TC HC adjC αC O P K) := by
     exact isIso_of_comp_eq_of_isIso (leftTensorHomDiagonal_unit TC HC adjC αC O lam hunit P K)
   exact isIso_of_comp_eq_of_isIso
     (leftTensorHomDiagonal_naturality_left TC HC adjC αC hαC e.hom P K).symm
 
 end Diagonal
 
-variable {C D : Type*} [Category C] [Category D]
+variable {C D : Type*} [CategoryTheory.Category C] [CategoryTheory.Category D]
   {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G)
   (TC : C ⥤ C ⥤ C) (TD : D ⥤ D ⥤ D)
-  (μ : Functor.uncurry.obj TC ⋙ F ≅ F.prod F ⋙ Functor.uncurry.obj TD)
+  (μ : CategoryTheory.Functor.uncurry.obj TC ⋙ F ≅ F.prod F ⋙ CategoryTheory.Functor.uncurry.obj TD)
   (HC : Cᵒᵖ ⥤ C ⥤ C) (HD : Dᵒᵖ ⥤ D ⥤ D)
   (adjC : ∀ P : C, TC.flip.obj P ⊣ HC.obj (op P))
   (adjD : ∀ P : D, TD.flip.obj P ⊣ HD.obj (op P))
@@ -165,38 +167,38 @@ theorem adjunctionTensorMap_comp_map_leftTensorHomDiagonal
         (αD A B E).hom ≫ (TD.obj A).map ((TD.map b).app E))
     (Y : D) (P M : C) (μR : TC.flip.obj P ⋙ F ≅ F ⋙ TD.flip.obj (F.obj P))
     (hμR : ∀ T, μR.hom.app T = μ.hom.app (T, P)) :
-    adjunctionTensorMap adj (Functor.uncurry.obj TC) (Functor.uncurry.obj TD) μ.hom Y
+    adjunctionTensorMap adj (CategoryTheory.Functor.uncurry.obj TC) (CategoryTheory.Functor.uncurry.obj TD) μ.hom Y
         ((HC.obj (op P)).obj M) ≫
       G.map ((TD.obj Y).map (pullbackHomMap TC TD μ HC HD adjC adjD P M)) ≫
       G.map (leftTensorHomDiagonal TD HD adjD αD Y (F.obj P) (F.obj M)) ≫
-      (conjugateIsoEquiv (adj.comp (adjD (F.obj P))) ((adjC P).comp adj) μR).hom.app
+      (CategoryTheory.conjugateIsoEquiv (adj.comp (adjD (F.obj P))) ((adjC P).comp adj) μR).hom.app
         ((TD.obj Y).obj (F.obj M)) =
     leftTensorHomDiagonal TC HC adjC αC (G.obj Y) P M ≫
       (HC.obj (op P)).map
-        (adjunctionTensorMap adj (Functor.uncurry.obj TC) (Functor.uncurry.obj TD) μ.hom Y M) := by
+        (adjunctionTensorMap adj (CategoryTheory.Functor.uncurry.obj TC) (CategoryTheory.Functor.uncurry.obj TD) μ.hom Y M) := by
   apply ((adjC P).homEquiv _ _).symm.injective
-  rw [Adjunction.homEquiv_naturality_left_symm, Adjunction.homEquiv_naturality_left_symm,
-    Adjunction.homEquiv_naturality_left_symm,
+  rw [CategoryTheory.Adjunction.homEquiv_naturality_left_symm, CategoryTheory.Adjunction.homEquiv_naturality_left_symm,
+    CategoryTheory.Adjunction.homEquiv_naturality_left_symm,
     homEquiv_symm_conjugateIsoEquiv_hom_app adj TC TD μ HC HD adjC adjD P μR hμR,
-    Adjunction.homEquiv_naturality_right_symm, Adjunction.homEquiv_counit]
+    CategoryTheory.Adjunction.homEquiv_naturality_right_symm, CategoryTheory.Adjunction.homEquiv_counit]
   have pa := adjunctionTensorMap_assoc adj TC TD μ αC αD hassoc hαD Y
     ((HC.obj (op P)).obj M) P
   have hm := hαDm Y (pullbackHomMap TC TD μ HC HD adjC adjD P M) (F.obj P)
   have hφ := homEquiv_symm_pullbackHomMap TC TD μ HC HD adjC adjD P M
-  rw [Adjunction.homEquiv_counit] at hφ
-  dsimp only [Functor.flip_obj_map] at hφ
-  dsimp only [Functor.flip_obj_map, Functor.uncurry_obj_obj, Functor.prod_obj, Functor.comp_obj]
+  rw [CategoryTheory.Adjunction.homEquiv_counit] at hφ
+  dsimp only [CategoryTheory.Functor.flip_obj_map] at hφ
+  dsimp only [CategoryTheory.Functor.flip_obj_map, CategoryTheory.Functor.uncurry_obj_obj, CategoryTheory.Functor.prod_obj, CategoryTheory.Functor.comp_obj]
     at pa ⊢
-  rw [Category.assoc, leftTensorHomDiagonal_comp_counit_assoc,
+  rw [CategoryTheory.Category.assoc, leftTensorHomDiagonal_comp_counit_assoc,
     adjunctionTensorMap_natural_left_curried_assoc adj TC TD μ.hom
       (leftTensorHomDiagonal TD HD adjD αD Y (F.obj P) (F.obj M)),
     adjunctionTensorMap_natural_left_curried_assoc adj TC TD μ.hom
       ((TD.obj Y).map (pullbackHomMap TC TD μ HC HD adjC adjD P M)),
     ← G.map_comp, ← G.map_comp, leftTensorHomDiagonal_comp_counit, reassoc_of% hm,
-    ← Functor.map_comp (TD.obj Y), hφ]
-  simp only [Functor.map_comp]
+    ← CategoryTheory.Functor.map_comp (TD.obj Y), hφ]
+  simp only [CategoryTheory.Functor.map_comp]
   rw [reassoc_of% pa, adjunctionTensorMap_natural_right_curried adj TC TD μ.hom]
-  simp only [← G.map_comp, ← Functor.map_comp, Iso.hom_inv_id_app_assoc]
+  simp only [← G.map_comp, ← CategoryTheory.Functor.map_comp, CategoryTheory.Iso.hom_inv_id_app_assoc]
 
 /-- **The projection-formula maps of the two orders differ by the commutativity constraints**,
 for a comparison `μ` compatible with them. -/
@@ -209,23 +211,23 @@ theorem braiding_comp_adjunctionTensorMapRight
       (TD.map a).app B ≫ (bD A' B).hom = (bD A B).hom ≫ (TD.obj B).map a)
     (Y : D) (E : C) :
     (bC (G.obj Y) E).hom ≫
-        adjunctionTensorMapRight adj (Functor.uncurry.obj TC) (Functor.uncurry.obj TD) μ.hom E Y =
-      adjunctionTensorMap adj (Functor.uncurry.obj TC) (Functor.uncurry.obj TD) μ.hom Y E ≫
+        adjunctionTensorMapRight adj (CategoryTheory.Functor.uncurry.obj TC) (CategoryTheory.Functor.uncurry.obj TD) μ.hom E Y =
+      adjunctionTensorMap adj (CategoryTheory.Functor.uncurry.obj TC) (CategoryTheory.Functor.uncurry.obj TD) μ.hom Y E ≫
         G.map (bD Y (F.obj E)).hom := by
-  have hR : F.map (adjunctionTensorMapRight adj (Functor.uncurry.obj TC)
-      (Functor.uncurry.obj TD) μ.hom E Y) ≫
-        adj.counit.app ((Functor.uncurry.obj TD).obj (F.obj E, Y)) =
-      μ.hom.app (E, G.obj Y) ≫ (Functor.uncurry.obj TD).map (𝟙 (F.obj E) ×ₘ adj.counit.app Y) := by
+  have hR : F.map (adjunctionTensorMapRight adj (CategoryTheory.Functor.uncurry.obj TC)
+      (CategoryTheory.Functor.uncurry.obj TD) μ.hom E Y) ≫
+        adj.counit.app ((CategoryTheory.Functor.uncurry.obj TD).obj (F.obj E, Y)) =
+      μ.hom.app (E, G.obj Y) ≫ (CategoryTheory.Functor.uncurry.obj TD).map (𝟙 (F.obj E) ×ₘ adj.counit.app Y) := by
     have h := (adj.homEquiv _ _).symm_apply_apply
-      (μ.hom.app (E, G.obj Y) ≫ (Functor.uncurry.obj TD).map (𝟙 (F.obj E) ×ₘ adj.counit.app Y))
-    rw [Adjunction.homEquiv_counit] at h
+      (μ.hom.app (E, G.obj Y) ≫ (CategoryTheory.Functor.uncurry.obj TD).map (𝟙 (F.obj E) ×ₘ adj.counit.app Y))
+    rw [CategoryTheory.Adjunction.homEquiv_counit] at h
     exact h
   apply (adj.homEquiv _ _).symm.injective
-  rw [Adjunction.homEquiv_naturality_left_symm, Adjunction.homEquiv_naturality_right_symm,
-    Adjunction.homEquiv_counit, Adjunction.homEquiv_counit, hR, Category.assoc,
+  rw [CategoryTheory.Adjunction.homEquiv_naturality_left_symm, CategoryTheory.Adjunction.homEquiv_naturality_right_symm,
+    CategoryTheory.Adjunction.homEquiv_counit, CategoryTheory.Adjunction.homEquiv_counit, hR, CategoryTheory.Category.assoc,
     map_adjunctionTensorMap_comp_counit_assoc]
-  simp only [Functor.comp_obj, Functor.prod_obj, Functor.uncurry_obj_obj, Functor.uncurry_obj_map,
-    Functor.map_id, NatTrans.id_app, Category.id_comp, Category.comp_id]
+  simp only [CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.prod_obj, CategoryTheory.Functor.uncurry_obj_obj, CategoryTheory.Functor.uncurry_obj_map,
+    CategoryTheory.Functor.map_id, CategoryTheory.NatTrans.id_app, CategoryTheory.Category.id_comp, CategoryTheory.Category.comp_id]
   rw [reassoc_of% (hbμ (G.obj Y) E), hbD]
 
 section BaseChange
@@ -246,16 +248,16 @@ theorem braiding_comp_tensorBaseChangeComp
       (TD.map a).app B ≫ (TD.obj A').map b ≫ (bD A' B').hom =
         (bD A B).hom ≫ (TD.map b).app A ≫ (TD.obj B').map a)
     {Q : C} {Q' : D} (β : Q ⟶ G.obj Q') (E : C) {K' : D} (χ : F.obj E ⟶ K') :
-    (bC Q E).hom ≫ (Functor.uncurry.obj TC).map (𝟙 E ×ₘ β) ≫
-        adjunctionTensorMapRight adj (Functor.uncurry.obj TC) (Functor.uncurry.obj TD) μ.hom E
-          Q' ≫ G.map ((Functor.uncurry.obj TD).map (χ ×ₘ 𝟙 Q')) =
+    (bC Q E).hom ≫ (CategoryTheory.Functor.uncurry.obj TC).map (𝟙 E ×ₘ β) ≫
+        adjunctionTensorMapRight adj (CategoryTheory.Functor.uncurry.obj TC) (CategoryTheory.Functor.uncurry.obj TD) μ.hom E
+          Q' ≫ G.map ((CategoryTheory.Functor.uncurry.obj TD).map (χ ×ₘ 𝟙 Q')) =
       ((TC.map β).app E ≫
-        adjunctionTensorMap adj (Functor.uncurry.obj TC) (Functor.uncurry.obj TD) μ.hom Q' E ≫
+        adjunctionTensorMap adj (CategoryTheory.Functor.uncurry.obj TC) (CategoryTheory.Functor.uncurry.obj TD) μ.hom Q' E ≫
           G.map ((TD.obj Q').map χ)) ≫ G.map (bD Q' K').hom := by
-  have h₁ : (Functor.uncurry.obj TC).map (𝟙 E ×ₘ β) = (TC.obj E).map β := by
-    simp only [Functor.uncurry_obj_map, Functor.map_id, NatTrans.id_app, Category.id_comp]
-  have h₂ : (Functor.uncurry.obj TD).map (χ ×ₘ 𝟙 Q') = (TD.map χ).app Q' := by
-    simp only [Functor.uncurry_obj_map, Functor.map_id, Category.comp_id]
+  have h₁ : (CategoryTheory.Functor.uncurry.obj TC).map (𝟙 E ×ₘ β) = (TC.obj E).map β := by
+    simp only [CategoryTheory.Functor.uncurry_obj_map, CategoryTheory.Functor.map_id, CategoryTheory.NatTrans.id_app, CategoryTheory.Category.id_comp]
+  have h₂ : (CategoryTheory.Functor.uncurry.obj TD).map (χ ×ₘ 𝟙 Q') = (TD.map χ).app Q' := by
+    simp only [CategoryTheory.Functor.uncurry_obj_map, CategoryTheory.Functor.map_id, CategoryTheory.Category.comp_id]
   have hC : (TC.map β).app E ≫ (bC (G.obj Q') E).hom = (bC Q E).hom ≫ (TC.obj E).map β := by
     simpa using hbC β (𝟙 E)
   have hD : ∀ {A A' : D} (a : A ⟶ A') (B : D),
@@ -265,7 +267,7 @@ theorem braiding_comp_tensorBaseChangeComp
     simpa using hbD (𝟙 Q') χ
   rw [h₁, h₂, ← reassoc_of% hC,
     reassoc_of% (braiding_comp_adjunctionTensorMapRight adj TC TD μ bC bD hbμ hD Q' E),
-    ← G.map_comp, ← hD', G.map_comp, Category.assoc, Category.assoc]
+    ← G.map_comp, ← hD', G.map_comp, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc]
 
 /-- **The core square of Stacks 0DKI (3).** With `ψ = φ ≫ H(F P, φ₀)` for the map `φ` of
 Stacks 08JF, the factor-interchanged Künneth map at `(H(P, M), ψ)` followed by `G(δ_{Q'})` and
@@ -288,25 +290,25 @@ theorem tensorBaseChangeComp_pullbackHomMap_square
     (μR : TC.flip.obj P ⋙ F ≅ F ⋙ TD.flip.obj (F.obj P))
     (hμR : ∀ T, μR.hom.app T = μ.hom.app (T, P)) :
     ((TC.map β).app ((HC.obj (op P)).obj M) ≫
-        adjunctionTensorMap adj (Functor.uncurry.obj TC) (Functor.uncurry.obj TD) μ.hom Q'
+        adjunctionTensorMap adj (CategoryTheory.Functor.uncurry.obj TC) (CategoryTheory.Functor.uncurry.obj TD) μ.hom Q'
           ((HC.obj (op P)).obj M) ≫
         G.map ((TD.obj Q').map (pullbackHomMap TC TD μ HC HD adjC adjD P M ≫
           (HD.obj (op (F.obj P))).map φ₀))) ≫
       G.map (leftTensorHomDiagonal TD HD adjD αD Q' (F.obj P) K') ≫
-      (conjugateIsoEquiv (adj.comp (adjD (F.obj P))) ((adjC P).comp adj) μR).hom.app
+      (CategoryTheory.conjugateIsoEquiv (adj.comp (adjD (F.obj P))) ((adjC P).comp adj) μR).hom.app
         ((TD.obj Q').obj K') =
     leftTensorHomDiagonal TC HC adjC αC Q P M ≫
       (HC.obj (op P)).map ((TC.map β).app M ≫
-        adjunctionTensorMap adj (Functor.uncurry.obj TC) (Functor.uncurry.obj TD) μ.hom Q' M ≫
+        adjunctionTensorMap adj (CategoryTheory.Functor.uncurry.obj TC) (CategoryTheory.Functor.uncurry.obj TD) μ.hom Q' M ≫
           G.map ((TD.obj Q').map φ₀)) := by
   have hR := leftTensorHomDiagonal_naturality_right TD HD adjD αD hαDm Q' (F.obj P) φ₀
-  have hc := (conjugateIsoEquiv (adj.comp (adjD (F.obj P))) ((adjC P).comp adj) μR).hom.naturality
+  have hc := (CategoryTheory.conjugateIsoEquiv (adj.comp (adjD (F.obj P))) ((adjC P).comp adj) μR).hom.naturality
     ((TD.obj Q').map φ₀)
   have hG := adjunctionTensorMap_comp_map_leftTensorHomDiagonal adj TC TD μ HC HD adjC adjD αC αD
     hassoc hαD hαDm Q' P M μR hμR
   have hL := leftTensorHomDiagonal_naturality_left TC HC adjC αC hαC β P M
-  simp only [Functor.comp_obj, Functor.comp_map] at hc
-  simp only [Functor.map_comp, Category.assoc]
+  simp only [CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.comp_map] at hc
+  simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc]
   rw [← G.map_comp_assoc ((TD.obj Q').map ((HD.obj (op (F.obj P))).map φ₀)), hR, G.map_comp_assoc,
     hc, reassoc_of% hG, reassoc_of% hL]
 
@@ -344,21 +346,21 @@ theorem isIso_tensorBaseChangeComp_pullbackHomMap
       (TD.map (lam.hom.app A)).app B = (αD O A B).hom ≫ lam.hom.app ((TD.obj A).obj B))
     {Q : C} {Q' : D} (eQ' : Q' ≅ O) (β : Q ⟶ G.obj Q') (P M : C) {K' : D}
     (φ₀ : F.obj M ⟶ K')
-    (hδ : IsIso (leftTensorHomDiagonal TC HC adjC αC Q P M))
-    (h : IsIso ((Functor.uncurry.obj TC).map (𝟙 M ×ₘ β) ≫
-      adjunctionTensorMapRight adj (Functor.uncurry.obj TC) (Functor.uncurry.obj TD) μ.hom M Q' ≫
-        G.map ((Functor.uncurry.obj TD).map (φ₀ ×ₘ 𝟙 Q')))) :
-    IsIso ((Functor.uncurry.obj TC).map (𝟙 ((HC.obj (op P)).obj M) ×ₘ β) ≫
-      adjunctionTensorMapRight adj (Functor.uncurry.obj TC) (Functor.uncurry.obj TD) μ.hom
+    (hδ : CategoryTheory.IsIso (leftTensorHomDiagonal TC HC adjC αC Q P M))
+    (h : CategoryTheory.IsIso ((CategoryTheory.Functor.uncurry.obj TC).map (𝟙 M ×ₘ β) ≫
+      adjunctionTensorMapRight adj (CategoryTheory.Functor.uncurry.obj TC) (CategoryTheory.Functor.uncurry.obj TD) μ.hom M Q' ≫
+        G.map ((CategoryTheory.Functor.uncurry.obj TD).map (φ₀ ×ₘ 𝟙 Q')))) :
+    CategoryTheory.IsIso ((CategoryTheory.Functor.uncurry.obj TC).map (𝟙 ((HC.obj (op P)).obj M) ×ₘ β) ≫
+      adjunctionTensorMapRight adj (CategoryTheory.Functor.uncurry.obj TC) (CategoryTheory.Functor.uncurry.obj TD) μ.hom
         ((HC.obj (op P)).obj M) Q' ≫
-        G.map ((Functor.uncurry.obj TD).map
+        G.map ((CategoryTheory.Functor.uncurry.obj TD).map
           ((pullbackHomMap TC TD μ HC HD adjC adjD P M ≫ (HD.obj (op (F.obj P))).map φ₀) ×ₘ
             𝟙 Q'))) := by
   let μR : TC.flip.obj P ⋙ F ≅ F ⋙ TD.flip.obj (F.obj P) :=
-    NatIso.ofComponents (fun T => μ.app (T, P)) fun {T T'} t => by
+    CategoryTheory.NatIso.ofComponents (fun T => μ.app (T, P)) fun {T T'} t => by
       have h := μ.hom.naturality (X := (T, P)) (Y := (T', P)) (t ×ₘ 𝟙 P)
-      simp only [Functor.comp_obj, Functor.prod_obj, Functor.uncurry_obj_obj, Functor.comp_map,
-        Functor.uncurry_obj_map, Functor.prod_map, Functor.map_id, Category.comp_id] at h
+      simp only [CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.prod_obj, CategoryTheory.Functor.uncurry_obj_obj, CategoryTheory.Functor.comp_map,
+        CategoryTheory.Functor.uncurry_obj_map, CategoryTheory.Functor.prod_map, CategoryTheory.Functor.map_id, CategoryTheory.Category.comp_id] at h
       simpa using h
   have eM := braiding_comp_tensorBaseChangeComp adj TC TD μ bC bD hbμ hbC hbD β M φ₀
   have eH := braiding_comp_tensorBaseChangeComp adj TC TD μ bC bD hbμ hbC hbD β
@@ -367,31 +369,32 @@ theorem isIso_tensorBaseChangeComp_pullbackHomMap
   have sq := tensorBaseChangeComp_pullbackHomMap_square adj TC TD μ HC HD adjC adjD αC αD hassoc
     hαD hαDm hαC β P M φ₀ μR (fun _ => rfl)
   -- the factor-interchanged map at `(M, φ₀)` is invertible
-  have hM : IsIso ((TC.map β).app M ≫
-      adjunctionTensorMap adj (Functor.uncurry.obj TC) (Functor.uncurry.obj TD) μ.hom Q' M ≫
+  have hM : CategoryTheory.IsIso ((TC.map β).app M ≫
+      adjunctionTensorMap adj (CategoryTheory.Functor.uncurry.obj TC) (CategoryTheory.Functor.uncurry.obj TD) μ.hom Q' M ≫
         G.map ((TD.obj Q').map φ₀)) := by
     exact isIso_of_comp_eq_of_isIso eM.symm
-  have hδ' : IsIso (leftTensorHomDiagonal TD HD adjD αD Q' (F.obj P) K') :=
+  have hδ' : CategoryTheory.IsIso (leftTensorHomDiagonal TD HD adjD αD Q' (F.obj P) K') :=
     isIso_leftTensorHomDiagonal_of_iso_unit TD HD adjD αD hαD O lam hunit eQ' (F.obj P) K'
   -- the factor-interchanged map at `(H(P, M), ψ)` is invertible
-  have hH : IsIso ((TC.map β).app ((HC.obj (op P)).obj M) ≫
-      adjunctionTensorMap adj (Functor.uncurry.obj TC) (Functor.uncurry.obj TD) μ.hom Q'
+  have hH : CategoryTheory.IsIso ((TC.map β).app ((HC.obj (op P)).obj M) ≫
+      adjunctionTensorMap adj (CategoryTheory.Functor.uncurry.obj TC) (CategoryTheory.Functor.uncurry.obj TD) μ.hom Q'
         ((HC.obj (op P)).obj M) ≫
       G.map ((TD.obj Q').map (pullbackHomMap TC TD μ HC HD adjC adjD P M ≫
         (HD.obj (op (F.obj P))).map φ₀))) := by
     exact isIso_of_comp_eq_of_isIso sq
-  have : IsIso ((bC Q ((HC.obj (op P)).obj M)).hom ≫
-      (Functor.uncurry.obj TC).map (𝟙 ((HC.obj (op P)).obj M) ×ₘ β) ≫
-      adjunctionTensorMapRight adj (Functor.uncurry.obj TC) (Functor.uncurry.obj TD) μ.hom
+  have : CategoryTheory.IsIso ((bC Q ((HC.obj (op P)).obj M)).hom ≫
+      (CategoryTheory.Functor.uncurry.obj TC).map (𝟙 ((HC.obj (op P)).obj M) ×ₘ β) ≫
+      adjunctionTensorMapRight adj (CategoryTheory.Functor.uncurry.obj TC) (CategoryTheory.Functor.uncurry.obj TD) μ.hom
         ((HC.obj (op P)).obj M) Q' ≫
-        G.map ((Functor.uncurry.obj TD).map
+        G.map ((CategoryTheory.Functor.uncurry.obj TD).map
           ((pullbackHomMap TC TD μ HC HD adjC adjD P M ≫ (HD.obj (op (F.obj P))).map φ₀) ×ₘ
             𝟙 Q'))) := by
     rw [eH]; infer_instance
-  exact IsIso.of_isIso_comp_left (bC Q ((HC.obj (op P)).obj M)).hom _
+  exact CategoryTheory.IsIso.of_isIso_comp_left (bC Q ((HC.obj (op P)).obj M)).hom _
 
 end BaseChange
 
 end CategoryTheory.PullbackInternalHom
 
 end
+end Stacks

@@ -89,7 +89,7 @@ noncomputable local instance :
   apply derivedCategory_hasCountableCoproducts
   exact ⟨inferInstance, fun J _ ↦ ⟨inferInstance, inferInstance⟩⟩
 
-open Dualizing (powerTorsionComplex kInjectiveRepresentative kInjectiveRepresentativeIso
+open _root_.Stacks.Dualizing (powerTorsionComplex kInjectiveRepresentative kInjectiveRepresentativeIso
   localCohomology quotientSingle quotientPowerSucc derivedHomPowers derivedHomPowersOf extPowers)
 
 open CochainComplex.HomComplex
@@ -217,10 +217,10 @@ noncomputable def homPowersCoconeIsColimit (I : Ideal R)
   apply HomologicalComplex.isColimitOfEval
   intro q
   letI := preservesSmallestFilteredColimits_of_preservesFilteredColimits
-    (forget (ModuleCat.{u} R))
+    (CategoryTheory.forget (ModuleCat.{u} R))
   letI := reflectsColimit_of_reflectsIsomorphisms
-    (homPowersComplex R I J ⋙ HomologicalComplex.eval _ _ q) (forget (ModuleCat.{u} R))
-  apply isColimitOfReflects (forget (ModuleCat.{u} R))
+    (homPowersComplex R I J ⋙ HomologicalComplex.eval _ _ q) (CategoryTheory.forget (ModuleCat.{u} R))
+  apply isColimitOfReflects (CategoryTheory.forget (ModuleCat.{u} R))
   apply Types.FilteredColimit.isColimitOf'
   · intro x
     obtain ⟨n, hn⟩ := (Ideal.primaryComponent_mem (J.X q) I x.val).mp x.property
@@ -547,10 +547,10 @@ lemma ulift_preservesSequentialColimits :
     PreservesColimitsOfShape.{0, 0} ℕ (ModuleCat.uliftFunctor.{u + 1, u} R) := by
   let U := ModuleCat.uliftFunctor.{u + 1, u} R
   let V := CategoryTheory.forget (ModuleCat.{u + 1} R)
-  let hbase : PreservesFilteredColimitsOfSize.{0, 0} (forget (ModuleCat.{u} R)) :=
+  let hbase : PreservesFilteredColimitsOfSize.{0, 0} (CategoryTheory.forget (ModuleCat.{u} R)) :=
     preservesSmallestFilteredColimits_of_preservesFilteredColimits
-      (forget (ModuleCat.{u} R))
-  let : PreservesColimitsOfShape.{0, 0} ℕ (forget (ModuleCat.{u} R)) :=
+      (CategoryTheory.forget (ModuleCat.{u} R))
+  let : PreservesColimitsOfShape.{0, 0} ℕ (CategoryTheory.forget (ModuleCat.{u} R)) :=
     hbase.preserves_filtered_colimits ℕ
   let : PreservesColimitsOfShape.{0, 0} ℕ
       (CategoryTheory.uliftFunctor.{u + 1} : Type u ⥤ Type (u + 1)) := inferInstance
@@ -570,7 +570,7 @@ lemma ulift_preservesSequentialColimits :
     reflectsColimitsOfShape_of_reflectsIsomorphisms
   let : PreservesColimitsOfShape.{0, 0} ℕ (U ⋙ V) := by
     change PreservesColimitsOfShape.{0, 0} ℕ
-      (forget (ModuleCat.{u} R) ⋙ CategoryTheory.uliftFunctor.{u + 1})
+      (CategoryTheory.forget (ModuleCat.{u} R) ⋙ CategoryTheory.uliftFunctor.{u + 1})
     infer_instance
   exact preservesColimitsOfShape_of_reflects_of_preserves U V
 
@@ -620,9 +620,9 @@ the powers of the ideal. -/
 @[stacks 0954 "derived-category identification"]
 theorem localCohomology_isHomotopyColimit_derivedHomPowers (I : Ideal R)
     (K : DerivedCategory (ModuleCat.{u} R)) :
-    IsHomotopyColimit (derivedHomPowersOf R I K) (localCohomology R I K) := by
+    CategoryTheory.Pretriangulated.IsHomotopyColimit (derivedHomPowersOf R I K) (localCohomology R I K) := by
   let J := kInjectiveRepresentative R K
-  change IsHomotopyColimit (derivedHomPowers R I J)
+  change CategoryTheory.Pretriangulated.IsHomotopyColimit (derivedHomPowers R I J)
     (DerivedCategory.Q.obj (powerTorsionComplex R I J))
   let e := DerivedCategory.Q.mapIso (homPowersColimitIso R I J)
   let : HasExactColimitsOfShape ℕ (ModuleCat.{u} R) :=

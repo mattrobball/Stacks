@@ -82,16 +82,18 @@ because `f` is quasi-separated (Stacks 050I).
 * [Stacks Project, Tag 0DUH](https://stacks.math.columbia.edu/tag/0DUH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **A relative property of a 1-morphism read off its composite through the graph.** Let
 `a : 𝒰 ⟶ 𝒳` and `f : 𝒳 ⟶ 𝒴` be 1-morphisms of algebraic stacks over `S` with `a` and `a ≫ f`
@@ -116,9 +118,9 @@ theorem hasRelativeProperty_of_comp_of_graph
     (hPaf : HasRelativeProperty.{u, u, u + 1, u} B S hS P (a ≫ f).hom haf) :
     HasRelativeProperty.{u, u, u + 1, u} B S hS P a.hom ha := by
   have : P.RespectsIso := MorphismProperty.IsStableUnderBaseChange.respectsIso
-  let T := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} (a ≫ f).hom f.hom
-  have hT : Bicategory.IsTwoFibreProduct T.swap := Bicategory.isTwoFibreProduct_swap
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  let T := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} (a ≫ f).hom f.hom
+  have hT : CategoryTheory.Bicategory.IsTwoFibreProduct T.swap := CategoryTheory.Bicategory.isTwoFibreProduct_swap
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       (a ≫ f).hom f.hom)
   have hrep₂ := isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS 𝒰.val 𝒴.val 𝒳.val
     (a ≫ f).hom f.hom T.swap hT haf
@@ -136,7 +138,7 @@ theorem hasRelativeProperty_of_comp_of_graph
   exact relativeProperty_of_equivalences B S hS P a.hom.hom
     ((graph B S hS a (a ≫ f) f (Iso.refl _)).hom ≫ T.swap.fst).hom
     (BasedFunctor.id 𝒰.val.val) (BasedFunctor.id 𝒳.val.val)
-    (Bicategory.InducedBicategory.isoHom (Bicategory.InducedBicategory.isoHom
+    (CategoryTheory.Bicategory.InducedBicategory.isoHom (CategoryTheory.Bicategory.InducedBicategory.isoHom
       (graph_snd_iso B S hS a (a ≫ f) f (Iso.refl _)))).symm hcomp
 
 /-- **Quasi-compactness of a 1-morphism from that of its composite with a quasi-separated
@@ -192,7 +194,7 @@ theorem exists_smoothGroupoid_overBase_of_affineSmoothChart (Y : AlgebraicSpaces
       (AlgebraicStacks.IsLocallyOfFiniteType B S hS f →
         Space.IsLocallyOfFiniteType B S hS G.objectsToBase.hom ∧
           Space.IsLocallyOfFiniteType B S hS G.arrowsToBase.hom) ∧
-      Nonempty (BasedCategory.EquivalenceOver f.hom.hom (quotientStackToBase G)) := by
+      Nonempty (CategoryTheory.BasedCategory.EquivalenceOver f.hom.hom (quotientStackToBase G)) := by
   classical
   obtain ⟨V, hVaff, a, hasurj, hrep, hsmRel⟩ := hchart
   have h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val.val := 𝒳.property
@@ -205,7 +207,7 @@ theorem exists_smoothGroupoid_overBase_of_affineSmoothChart (Y : AlgebraicSpaces
       V V a.hom.hom a.hom.hom
   let Uspace : AlgebraicSpaces B S hS := ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
   let Rspace : AlgebraicSpaces B S hS := ⟨RF, hRF⟩
-  let eU := PresheafOfCategories.sliceElementsEquivalenceOver V
+  let eU := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V
   have hsurjRel : HasRelativeProperty.{u, u, u + 1, u} B S hS
       (Space.surjectiveMorphismProperty B S hS) a.hom hrep :=
     (isSurjectiveOnObjects_iff_isRelativelySurjective.{u, u, u + 1, u} B S hS a.hom hrep).1
@@ -215,8 +217,8 @@ theorem exists_smoothGroupoid_overBase_of_affineSmoothChart (Y : AlgebraicSpaces
   obtain ⟨e, he⟩ := SelfIntersection.exists_equivalenceOver_canonicalMap_of_isSmooth
     (f := a.hom) (U := Uspace) (R := Rspace) eU eR h𝒳 hsmRel hsurjRel
   let G₀ := P.groupoid
-  let Eb := e.toBasedEquivalence
-  have hc : Eb.functor = P.canonicalMap := BasedCategory.BasedFunctor.ext' he
+  let Eb := (CategoryTheory.StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence e)
+  have hc : Eb.functor = P.canonicalMap := CategoryTheory.BasedCategory.BasedFunctor.ext' he
   let L : quotientStack G₀ ⥤ᵇ (fibredCategory B S hS Y.obj).val :=
     BasedFunctor.comp P.canonicalMap f.hom.hom
   let u : G₀.objects ⟶ Y := restrictedMorphism G₀ L
@@ -277,7 +279,7 @@ theorem exists_smoothGroupoid_overBase_of_affineSmoothChart (Y : AlgebraicSpaces
     rw [hobj]
     apply Space.isAbsolutelyQuasiSeparated_of_isQuasiSeparatedScheme B S hS _ hZ
     refine ⟨V, ?_, ⟨Functor.representableByEquiv.symm (Iso.refl _)⟩⟩
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hVaff
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hVaff
     infer_instance
   have huqc : Space.IsQuasiCompact B S hS u.hom :=
     Space.isQuasiCompact_of_isQuasiCompactSpace B S hS hZ Y.property hYqs hUqc u.hom
@@ -290,7 +292,7 @@ theorem exists_smoothGroupoid_overBase_of_affineSmoothChart (Y : AlgebraicSpaces
   have α₁ : BasedFunctor.comp eUb (associatedMap B S hS u.hom).val.hom ≅
       BasedFunctor.comp (a ≫ f).hom.hom (BasedFunctor.id (fibredCategory B S hS Y.obj).val) :=
     eqToIso (congrArg (BasedFunctor.comp eUb) (restrictedMorphism_spec G₀ L).symm) ≪≫
-      BasedCategory.isoWhiskerRight α₀ f.hom.hom
+      CategoryTheory.BasedCategory.isoWhiskerRight α₀ f.hom.hom
   have : Functor.IsEquivalence
       (BasedFunctor.id (fibredCategory B S hS Y.obj).val).toFunctor :=
     Functor.isEquivalence_refl
@@ -341,7 +343,7 @@ theorem exists_smoothGroupoid_overBase_of_affineSmoothChart (Y : AlgebraicSpaces
   · change Eb.inverse.comp (quotientStackToBase G) ≅ f.hom.hom
     rw [hL, show L = BasedFunctor.comp Eb.functor f.hom.hom from
       congrArg (fun F => BasedFunctor.comp F f.hom.hom) hc.symm]
-    exact BasedCategory.isoWhiskerRight Eb.counitIso f.hom.hom
+    exact CategoryTheory.BasedCategory.isoWhiskerRight Eb.counitIso f.hom.hom
 
 /-- **The groupoid presentation over the base, from an affine smooth chart.** An algebraic stack
 `𝒳` of finite presentation over a quasi-compact, quasi-separated algebraic space `Y` over `S`
@@ -363,3 +365,4 @@ theorem groupoidPresentationOfAffineSmoothChart :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

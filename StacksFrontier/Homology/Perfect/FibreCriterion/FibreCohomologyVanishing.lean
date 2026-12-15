@@ -16,6 +16,7 @@ public import StacksFrontier.Homology.PseudoCoherent.Locality
 import Mathlib
 import StacksCore.Tactic.EgaSgaAttribute
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -31,7 +32,7 @@ truncation, and the splitting criterion [stacks 068U]
 Part of `StacksFrontier.Homology.Perfect.FibreCriterion`; see that module for the overview.
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open scoped TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
@@ -750,3 +751,4 @@ theorem exists_localization_iso_biprod_truncGE_truncLE
 end StacksDraft.Perfect
 
 end
+end Stacks

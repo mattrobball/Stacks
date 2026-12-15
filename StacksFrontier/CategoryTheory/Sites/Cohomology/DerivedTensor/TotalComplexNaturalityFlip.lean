@@ -45,9 +45,10 @@ isomorphisms, so invertibility transfers from one leg to the other.
 * [Stacks Project, Section 20.48 (Tag 06YM)](https://stacks.math.columbia.edu/tag/06YM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -108,3 +109,4 @@ theorem quasiIso_tensorTotalMap_right_of_kFlat
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

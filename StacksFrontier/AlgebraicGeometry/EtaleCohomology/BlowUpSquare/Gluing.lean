@@ -67,8 +67,8 @@ Stacks 0EW5).
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -353,7 +353,7 @@ public theorem exists_gluing_of_isPullback_of_cohomologyCommutesWithBaseChange
         isIso_map_etaleAbelianDerivedCompDirectImageMap_of_cohomologyCommutesWithBaseChange.{u, v}
           i b j π c hcπ hcj sq hb K' n hK' hK'T γ.hom
       infer_instance
-    have := isIso_map_mor₁_comp_biprod_fst_of_isIso (etaleAbelianDerivedInverseImage.{u, v} i)
+    have := CategoryTheory.Pretriangulated.isIso_map_mor₁_comp_biprod_fst_of_isIso (etaleAbelianDerivedInverseImage.{u, v} i)
       κ _ _ δ hT
     rw [hg', Adjunction.homEquiv_counit]
     infer_instance
@@ -377,7 +377,7 @@ public theorem exists_gluing_of_isPullback_of_cohomologyCommutesWithBaseChange
         IsZero.of_iso (isZero_etaleAbelianDerivedInverseImage_derivedDirectImage.{u, v} i o hio _)
           ((etaleAbelianDerivedInverseImage.{u, v} o).mapIso
             ((etaleAbelianDerivedDirectImageCompIso'.{u, v} π i c hcπ).app _))
-      have hsnd := isIso_map_mor₁_comp_biprod_snd_of_isZero
+      have hsnd := CategoryTheory.Pretriangulated.isIso_map_mor₁_comp_biprod_snd_of_isZero
         (etaleAbelianDerivedInverseImage.{u, v} o) κ ψ δ hT hA hC
       let α := etaleAbelianDerivedSquare.{u, v} b o o' bU (o' ≫ b) rfl sqU.w
       have hα : IsIso α := isIso_natTrans_etaleAbelianDerivedSquare.{u, v} b o o' bU sqU
@@ -394,7 +394,7 @@ public theorem exists_gluing_of_isPullback_of_cohomologyCommutesWithBaseChange
     have hA := isGE_etaleAbelianDerivedDirectImage_obj.{u, v} i L n hL
     have hB := isGE_etaleAbelianDerivedDirectImage_obj.{u, v} b K' n hK'
     have hC := isGE_etaleAbelianDerivedDirectImage_obj.{u, v} c _ n
-      (Functor.isGE_obj_mapDerivedCategory (etaleAbelianInverseImage.{u, v} π) L n hL)
+      (CategoryTheory.Functor.isGE_obj_mapDerivedCategory (etaleAbelianInverseImage.{u, v} π) L n hL)
     have hAB := DerivedCategory.TStructure.t.isGE₂ _
       (binaryBiproductTriangle_distinguished _ _) n hA hB
     have hC' : DerivedCategory.TStructure.t.IsGE

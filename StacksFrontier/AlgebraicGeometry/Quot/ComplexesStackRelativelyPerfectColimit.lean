@@ -52,11 +52,12 @@ restricted system.
 * [Stacks Project, Tag 0032](https://stacks.math.columbia.edu/tag/0032)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -97,8 +98,9 @@ theorem CategoryTheory.IsPullback.of_yoneda_map {C : Type*} [Category* C]
     ((yoneda.map_comp _ _).trans (H.w.trans (yoneda.map_comp _ _).symm))) H
 
 namespace AlgebraicGeometry.Space.ComplexesSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : ComplexesSituation B S hS) {I : Type u} [Category.{u} I] [IsCofiltered I]
   (F : I ⥤ SchemesOver D.Y) (d : Cone F) {α : Type u} [Preorder α] [IsDirected α (· ≤ ·)]
   (G : α ⥤ Iᵒᵖ)
@@ -172,9 +174,9 @@ theorem conj_tri_eq {f : T₀ ⟶ T₁} {g : T₁ ⟶ T₂} {p : T₂ ⟶ T₃} 
         (((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap p)).obj M) ⟶
       ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap g)).obj
         (((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap p)).obj N)) :
-    (D.tri hkr).hom.app M ≫ Functor.conjHom (D.tri hk) ψ ≫ (D.tri hkr).inv.app N =
-      Functor.conjHom (D.tri hr) ((D.tri hq).hom.app M ≫ ψ ≫ (D.tri hq).inv.app N) :=
-  Functor.conj_conjHom_eq _ _ _ _ (D.tri_assoc_iso hk hq hr hkr) ψ
+    (D.tri hkr).hom.app M ≫ CategoryTheory.Functor.conjHom (D.tri hk) ψ ≫ (D.tri hkr).inv.app N =
+      CategoryTheory.Functor.conjHom (D.tri hr) ((D.tri hq).hom.app M ≫ ψ ≫ (D.tri hq).inv.app N) :=
+  CategoryTheory.Functor.conj_conjHom_eq _ _ _ _ (D.tri_assoc_iso hk hq hr hkr) ψ
 
 end Coherence
 
@@ -187,7 +189,7 @@ changes `X_{F (G a)}` and `X_{d.pt}`. -/
 def descentSituation
     (hd : IsLimit ((CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.Y ⋙
       BigFppfOver.toScheme B S hS).mapCone d))
-    (hF : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (F.obj i).left)) (a₀ : α) :
+    (hF : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (F.obj i).left)) (a₀ : α) :
     RelativeDescentSituation B S hS B.contains_terminal α where
   Y := G.leftOp ⋙ F ⋙ CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.Y ⋙ yoneda
   limitCone := (CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.Y ⋙ yoneda).mapCone
@@ -198,7 +200,7 @@ def descentSituation
   stage_isQuasiCompact a :=
     isQuasiCompactSpace_yoneda_of_isAffine B S hS _ (hF (G.obj a).unop)
   stage_isQuasiSeparated a :=
-    haveI : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    haveI : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.Y).obj
           (F.obj (G.leftOp.obj (op a))))) :=
       hF (G.obj a).unop
@@ -252,16 +254,16 @@ is a limit cone. -/
 theorem isSchemeLimit_descentSituation
     (hd : IsLimit ((CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.Y ⋙
       BigFppfOver.toScheme B S hS).mapCone d))
-    (hF : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (F.obj i).left)) (a₀ : α) :
+    (hF : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (F.obj i).left)) (a₀ : α) :
     (D.descentSituation F d G hd hF a₀).IsSchemeLimit := by
   set D' := D.descentSituation F d G hd hF a₀
   let proj := CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.Y
   let toS := BigFppfOver.toScheme B S hS
-  have : ∀ i, IsAffine ((F ⋙ proj ⋙ toS).obj i) := hF
-  have hpt : IsAffine (toS.obj (proj.obj d.pt)) :=
-    Scheme.isAffine_of_isLimit _ hd
+  have : ∀ i, AlgebraicGeometry.IsAffine ((F ⋙ proj ⋙ toS).obj i) := hF
+  have hpt : AlgebraicGeometry.IsAffine (toS.obj (proj.obj d.pt)) :=
+    AlgebraicGeometry.Scheme.isAffine_of_isLimit _ hd
   refine ⟨?_, fun Z z R => ⟨?_⟩⟩
-  · have : IsAffine (toS.obj (proj.obj (F.obj (G.obj a₀).unop))) := hF _
+  · have : AlgebraicGeometry.IsAffine (toS.obj (proj.obj (F.obj (G.obj a₀).unop))) := hF _
     exact isAffineHom_yoneda_map B S hS (U := proj.obj d.pt)
       (V := proj.obj (F.obj (G.obj a₀).unop)) (proj.map (d.π.app (G.obj a₀).unop))
   let P : ∀ k : D'.LaterIndex, R.W.obj (op k) ⟶ proj.obj (F.obj (G.obj k.val).unop) := fun k =>
@@ -274,9 +276,9 @@ theorem isSchemeLimit_descentSituation
   have hz₀ : yoneda.map z₀ = z := Yoneda.fullyFaithful.map_preimage _
   have hsq : ∀ k : D'.LaterIndex, IsPullback (P k) (R.q k)
       (proj.map (F.map (G.map (homOfLE (show a₀ ≤ k.val from k.property))).unop)) z₀ := fun k =>
-    .of_yoneda_map (by rw [hP k, hz₀]; exact R.isPullback k)
+    CategoryTheory.IsPullback.of_yoneda_map (by rw [hP k, hz₀]; exact R.isPullback k)
   have hsqc : IsPullback Pc R.qc (proj.map (d.π.app (G.obj a₀).unop)) z₀ :=
-    .of_yoneda_map (by rw [hPc, hz₀]; exact R.isPullback_pt)
+    CategoryTheory.IsPullback.of_yoneda_map (by rw [hPc, hz₀]; exact R.isPullback_pt)
   have hp : ∀ (i j : D'.LaterIndex) (h : i ≤ j), R.W.map (homOfLE h).op ≫ P i =
       P j ≫ proj.map (F.map (G.map (homOfLE (show i.val ≤ j.val from h))).unop) := fun i j h =>
     yoneda.map_injective (by
@@ -307,7 +309,7 @@ section Clauses
 variable {F d G}
   (hd : IsLimit ((CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.Y ⋙
       BigFppfOver.toScheme B S hS).mapCone d))
-  (hF : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (F.obj i).left)) (a₀ : α)
+  (hF : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (F.obj i).left)) (a₀ : α)
 
 include hd hF a₀ in
 /-- Essential surjectivity in Stacks 0DKW for `descentSituation`, read on the test schemes. -/
@@ -335,7 +337,7 @@ theorem descentSituation_full (h : (D.descentSituation F d G hd hF a₀).Relativ
           (D.relativeMap (F.map (G.map (homOfLE hab)).unop))).obj E ⟶
         ((smallEtaleDerivedPullbackData B S hS).pull
           (D.relativeMap (F.map (G.map (homOfLE hab)).unop))).obj E'),
-      φ = Functor.conjHom (D.tri (d.w (G.map (homOfLE hab)).unop)) ψ :=
+      φ = CategoryTheory.Functor.conjHom (D.tri (d.w (G.map (homOfLE hab)).unop)) ψ :=
   let ⟨⟨b, _⟩, hab, ψ, hψ⟩ :=
     (h (D.isSchemeLimit_descentSituation hd hF a₀)).2.2.2.1 ⟨a₀, le_refl a₀⟩ E E' hE hE' φ
   ⟨b, hab, ψ, hψ⟩
@@ -367,7 +369,7 @@ section Transfer
 variable {F d G}
   (hd : IsLimit ((CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.Y ⋙
       BigFppfOver.toScheme B S hS).mapCone d))
-  (hF : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (F.obj i).left))
+  (hF : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (F.obj i).left))
 
 /-- The fullness clause at a stage `i` of `F`, from fullness in `descentSituation` over a stage
 `F (G a) ⟶ i` of the restricted system. -/
@@ -388,7 +390,7 @@ theorem full_of_descentSituation {a : α}
   refine ⟨(G.obj b).unop, (G.map (homOfLE hab)).unop ≫ t,
     (D.tri (F.map_comp (G.map (homOfLE hab)).unop t).symm).hom.app E ≫ ψ ≫
       (D.tri (F.map_comp (G.map (homOfLE hab)).unop t).symm).inv.app E', ?_⟩
-  refine Iso.eq_of_conj_app_eq (D.tri (d.w t)) (M := E) (N := E') (φ := φ) hψ ?_
+  refine CategoryTheory.Iso.eq_of_conj_app_eq (D.tri (d.w t)) (M := E) (N := E') (φ := φ) hψ ?_
   rw [conjAt]
   exact D.conj_tri_eq (M := E) (N := E') (d.w (G.map (homOfLE hab)).unop)
     (F.map_comp (G.map (homOfLE hab)).unop t).symm (d.w ((G.map (homOfLE hab)).unop ≫ t))
@@ -435,7 +437,7 @@ theorem relativelyPerfectColimit_of_relativeDescentSituation
   intro I _ _ F d hd hF _
   obtain ⟨α, _, _, ⟨a₀⟩, G, _⟩ := IsFiltered.exists_directed Iᵒᵖ
   have hfin : ∀ i : I, ∃ a : α, Nonempty ((G.obj a).unop ⟶ i) := fun i => by
-    have : IsConnected (StructuredArrow (op i) G) := Functor.Final.out _
+    have : CategoryTheory.IsConnected (StructuredArrow (op i) G) := Functor.Final.out _
     obtain ⟨s⟩ : Nonempty (StructuredArrow (op i) G) := inferInstance
     exact ⟨s.right, ⟨s.hom.unop⟩⟩
   refine ⟨fun E hE => ?_, fun i E E' hE hE' φ => ?_, fun i E E' hE hE' ψ ψ' e => ?_⟩
@@ -452,3 +454,4 @@ theorem relativelyPerfectColimit_of_relativeDescentSituation
 end AlgebraicGeometry.Space.ComplexesSituation
 
 end
+end Stacks

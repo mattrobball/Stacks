@@ -46,7 +46,8 @@ by localizing the transitions at slices.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 namespace CategoryTheory.SimplicialSiteSituation
 
@@ -65,8 +66,8 @@ cocontinuous (Stacks 09WG) and the component structure sheaf is the literal rest
 so restriction of modules along it carries quasi-coherence (Stacks 03DM). -/
 theorem isQuasicoherentOnSite_componentModule_quasicoherentCartesianEquivalence
     (F : SheafOfModules.{u} (S.totalRingSheaf O))
-    (hF : F.IsQuasicoherentOnSite) (n : SimplexCategory) :
-    (S.componentModule O F n).IsQuasicoherentOnSite := by
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (n : SimplexCategory) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (S.componentModule O F n)) := by
   have : ∀ X : S.component n, (Over.post (X := X) (componentFunctor S n)).IsContinuous
       ((S.componentTopology n).over X) (S.totalTopology.over ((componentFunctor S n).obj X)) :=
     fun X => Functor.isContinuous_overPost _ _ _ X
@@ -92,9 +93,9 @@ theorem isQuasicoherentOnSite_iff_isCartesianModule_quasicoherentCartesianEquiva
     (C : SimplicialSite.{u})
     (O : Sheaf (⟨Sum.inl C⟩ : SimplicialSiteSituation.{u}).totalTopology CommRingCat.{u})
     (F : SheafOfModules.{u} ((⟨Sum.inl C⟩ : SimplicialSiteSituation.{u}).totalRingSheaf O)) :
-    F.IsQuasicoherentOnSite ↔ (⟨Sum.inl C⟩ : SimplicialSiteSituation.{u}).IsCartesianModule O F ∧
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F) ↔ (⟨Sum.inl C⟩ : SimplicialSiteSituation.{u}).IsCartesianModule O F ∧
       ∀ n : SimplexCategory,
-        ((⟨Sum.inl C⟩ : SimplicialSiteSituation.{u}).componentModule O F n).IsQuasicoherentOnSite :=
+        (Stacks.SheafOfModules.IsQuasicoherentOnSite ((⟨Sum.inl C⟩ : SimplicialSiteSituation.{u}).componentModule O F n)) :=
   ⟨fun hF ↦ ⟨fun _ _ φ ↦
       C.isIso_fiberTransitionModules_of_isQuasicoherentOnSite_quasicoherentCartesianInl O F hF φ,
     SimplicialSiteSituation.isQuasicoherentOnSite_componentModule_quasicoherentCartesianEquivalence
@@ -108,3 +109,4 @@ namespace CategoryTheory.SimplicialSiteSituation
 universe u
 
 end CategoryTheory.SimplicialSiteSituation
+end Stacks

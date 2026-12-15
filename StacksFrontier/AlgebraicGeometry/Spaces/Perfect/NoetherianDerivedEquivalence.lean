@@ -45,6 +45,7 @@ All names are in the namespace `AlgebraicGeometry`.
 * [Stacks Project, Tag 04ZK](https://stacks.math.columbia.edu/tag/04ZK)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -52,14 +53,15 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **A quasi-compact open subspace of a Noetherian algebraic space is Noetherian.**
 Quasi-compactness is given; quasi-separatedness descends along the open immersion, which is a
@@ -84,7 +86,7 @@ theorem isNoetherian_of_isEtale_of_isAffineSpace
     {V W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hV : IsAlgebraicSpace B S hS V)
     (hW : IsAlgebraicSpace B S hS W) (j : V ⟶ W) (hj : IsEtale B S hS j)
     (hVa : IsAffineSpace B S hS V)
-    (hN : HasEtaleLocalProperty B S hS W (fun T : Scheme.{u} => IsLocallyNoetherian T)) :
+    (hN : HasEtaleLocalProperty B S hS W (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) :
     IsNoetherian B S hS hZ V :=
   ⟨(by
       obtain ⟨T, hT, ⟨e⟩⟩ := hVa
@@ -142,3 +144,4 @@ end Hypothesis
 end AlgebraicGeometry.Space
 
 end
+end Stacks

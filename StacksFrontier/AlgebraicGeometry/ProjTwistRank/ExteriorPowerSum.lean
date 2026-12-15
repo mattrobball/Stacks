@@ -119,7 +119,7 @@ namespace Stacks.AlgebraicGeometry.ProjTwistRank
 
 open Stacks.AlgebraicGeometry.ProjPolyChart
 open Stacks.AlgebraicGeometry.ProjTrivialization
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 /-! ### The instances of the ambient category -/
 
@@ -459,8 +459,8 @@ written with. Multiplication of twists is an isomorphism because `R[T₀, …, T
 degree one over `R`. -/
 def tensorTwistingSheafIso (a b : ℤ) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor ((_root_.AlgebraicGeometry.Proj (polyGrading R
-      n)).sheaf)).obj (twistingSheaf (polyGrading R n) a)).obj (twistingSheaf (polyGrading R n) b) ≅
-      twistingSheaf (polyGrading R n) (a + b) :=
+      n)).sheaf)).obj (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) a)).obj (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) b) ≅
+      ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) (a + b) :=
   @asIso _ _ _ _ (Stacks.AlgebraicGeometry.ProjInvertibleLocus.twistMultiplicationMap
       (polyGrading R n) a b)
     (Stacks.AlgebraicGeometry.ProjRepresentsF1.isIso_twistMultiplicationMap_of_adjoin

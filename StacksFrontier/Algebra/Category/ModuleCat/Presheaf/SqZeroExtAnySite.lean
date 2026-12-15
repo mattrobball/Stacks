@@ -27,6 +27,7 @@ same object.
 * [Stacks Project, Tag 08RR](https://stacks.math.columbia.edu/tag/08RR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite
@@ -34,6 +35,7 @@ open CategoryTheory Opposite
 universe u v₁ u₁
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 attribute [local instance] moduleMulOpposite isCentralScalar_of_commRing
 
@@ -91,14 +93,14 @@ noncomputable def sqZeroExtPresheafAnySite : Cᵒᵖ ⥤ CommRingCat.{u} where
     · change (R.map (𝟙 U)).hom (sqZeroExtFstAnySite x) = sqZeroExtFstAnySite x
       exact congrArg (fun f => (CommRingCat.Hom.hom f) (sqZeroExtFstAnySite x)) (R.map_id U)
     · change M.map (𝟙 U) (sqZeroExtSndAnySite x) = sqZeroExtSndAnySite x
-      rw [← presheaf_map_apply_coe, M.presheaf.map_id]
+      rw [← PresheafOfModules.presheaf_map_apply_coe, M.presheaf.map_id]
       rfl
   map_comp {U V W} i j := by
     refine CommRingCat.hom_ext (RingHom.ext fun x => sqZeroExt_ext_anySite ?_ ?_)
     · change (R.map (i ≫ j)).hom (sqZeroExtFstAnySite x) = _
       exact congrArg (fun f => (CommRingCat.Hom.hom f) (sqZeroExtFstAnySite x)) (R.map_comp i j)
     · change M.map (i ≫ j) (sqZeroExtSndAnySite x) = _
-      exact map_comp_apply M i j (sqZeroExtSndAnySite x)
+      exact PresheafOfModules.map_comp_apply M i j (sqZeroExtSndAnySite x)
 
 /-- The inclusion of the presheaf of commutative rings into its square-zero extension,
 `r ↦ (r, 0)`. -/
@@ -116,3 +118,4 @@ noncomputable def sqZeroExtInlAnySite : R ⟶ sqZeroExtPresheafAnySite M where
 end PresheafOfModules
 
 end
+end Stacks

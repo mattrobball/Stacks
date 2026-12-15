@@ -39,13 +39,15 @@ it is the corresponding identity of a groupoid.
 * [Stacks Project, Tag 06QQ](https://stacks.math.columbia.edu/tag/06QQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Conjugating an endomorphism of a groupoid by an arrow and then by its inverse returns the
 original endomorphism. -/
@@ -56,25 +58,25 @@ private theorem conjugate_inv_conjugate {C : Type*} [Groupoid C] {x y : C} (r : 
   simp [Category.assoc]
 
 /-- The inverse morphism of a groupoid scheme is an involution, read on underlying schemes. -/
-private theorem comp_inverse_left_comp_inverse_left {S : Scheme.{u}} (G : GroupoidScheme S)
-    {X : Scheme.{u}} (f : X ⟶ G.arrows.left) :
+private theorem comp_inverse_left_comp_inverse_left {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ G.arrows.left) :
     (f ≫ G.inverse.left) ≫ G.inverse.left = f := by
   rw [Category.assoc, ← Over.comp_left, groupoidInverse_involutive G, Over.id_left,
     Category.comp_id]
 
 /-- The target of the inverse is the source, read on underlying schemes. -/
-private theorem inverse_left_comp_target_left {S : Scheme.{u}} (G : GroupoidScheme S) :
+private theorem inverse_left_comp_target_left {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) :
     G.inverse.left ≫ G.target.left = G.source.left :=
   congrArg Over.Hom.left G.target_inverse
 
 /-- The source of the inverse is the target, read on underlying schemes. -/
-private theorem inverse_left_comp_source_left {S : Scheme.{u}} (G : GroupoidScheme S) :
+private theorem inverse_left_comp_source_left {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) :
     G.inverse.left ≫ G.source.left = G.target.left :=
   congrArg Over.Hom.left G.source_inverse
 
 /-- The source of a generalized arrow lying over the target has the same image in `S` as the
 test object. -/
-private theorem comp_source_left_comp_objects_hom {S : Scheme.{u}} (G : GroupoidScheme S)
+private theorem comp_source_left_comp_objects_hom {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     {T : Over G.objects.left} (r : T ⟶ arrowsOverTarget G) :
     (r.left ≫ G.source.left) ≫ G.objects.hom = T.hom ≫ G.objects.hom :=
   calc
@@ -85,27 +87,27 @@ private theorem comp_source_left_comp_objects_hom {S : Scheme.{u}} (G : Groupoid
     _ = T.hom ≫ G.objects.hom := congrArg (fun f => f ≫ G.objects.hom) r.w
 
 /-- The inverse of a generalized arrow lying over the target has source the test object. -/
-private theorem comp_inverse_left_comp_source_left {S : Scheme.{u}} (G : GroupoidScheme S)
+private theorem comp_inverse_left_comp_source_left {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     {T : Over G.objects.left} (r : T ⟶ arrowsOverTarget G) :
     (r.left ≫ G.inverse.left) ≫ G.source.left = T.hom := by
   rw [Category.assoc, inverse_left_comp_source_left]
   exact r.w
 
 /-- The generalized arrow underlying a composite in the groupoid of generalized points. -/
-private theorem evaluationHom_comp_arrow {S : Scheme.{u}} (G : GroupoidScheme S) {T : Over S}
+private theorem evaluationHom_comp_arrow {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) {T : Over S}
     {x y z : G.Evaluation T} (f : G.EvaluationHom x y) (g : G.EvaluationHom y z) :
     ((G.evaluationGroupoid T).comp f g).arrow =
       G.compose g.arrow f.arrow (g.source_eq.trans f.target_eq.symm) := rfl
 
 /-- The conjugate `r⁻¹ ∘ g ∘ r` of a generalized arrow `g` by a generalized arrow `r`. -/
-private noncomputable def groupoidConjugate {S : Scheme.{u}} {T : Over S}
+private noncomputable def groupoidConjugate {S : AlgebraicGeometry.Scheme.{u}} {T : Over S}
     (G : GroupoidScheme S) (r g : T ⟶ G.arrows) (w : g ≫ G.source = r ≫ G.target)
     (w' : (r ≫ G.inverse) ≫ G.source = G.compose g r w ≫ G.target) :
     T ⟶ G.arrows :=
   G.compose (r ≫ G.inverse) (G.compose g r w) w'
 
 /-- The conjugate of a generalized arrow may equally be bracketed as `(r⁻¹ ∘ g) ∘ r`. -/
-private theorem groupoidConjugate_assoc {S : Scheme.{u}} {T : Over S} (G : GroupoidScheme S)
+private theorem groupoidConjugate_assoc {S : AlgebraicGeometry.Scheme.{u}} {T : Over S} (G : GroupoidScheme S)
     (r g : T ⟶ G.arrows) (wfg : (r ≫ G.inverse) ≫ G.source = g ≫ G.target)
     (wgh : g ≫ G.source = r ≫ G.target) :
     G.compose (G.compose (r ≫ G.inverse) g wfg) r
@@ -119,7 +121,7 @@ private theorem groupoidConjugate_assoc {S : Scheme.{u}} {T : Over S} (G : Group
 
 /-- In the groupoid of generalized points, the arrow of a conjugate is the conjugate of the
 arrows. -/
-private theorem evaluationHom_conj_arrow {S : Scheme.{u}} (G : GroupoidScheme S) {T : Over S}
+private theorem evaluationHom_conj_arrow {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) {T : Over S}
     {x y : G.Evaluation T} (a : x ⟶ y) (b : y ⟶ y) :
     (a ≫ b ≫ Groupoid.inv a).arrow =
       groupoidConjugate G a.arrow b.arrow (b.source_eq.trans a.target_eq.symm) (by
@@ -131,7 +133,7 @@ private theorem evaluationHom_conj_arrow {S : Scheme.{u}} (G : GroupoidScheme S)
 
 /-- In the groupoid of generalized points, conjugating `b` by `a` and then by an inverse of `a`
 returns the arrow of `b`. -/
-private theorem evaluationHom_conjugate_conjugate {S : Scheme.{u}} (G : GroupoidScheme S)
+private theorem evaluationHom_conjugate_conjugate {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     {T : Over S} {x y : G.Evaluation T} (a : x ⟶ y) (a' : y ⟶ x) (b c : y ⟶ y) (h : x ⟶ x)
     (ha : a'.arrow = a.arrow ≫ G.inverse) (hh : h.arrow = (a ≫ b ≫ Groupoid.inv a).arrow)
     (hc : c.arrow = (a' ≫ h ≫ Groupoid.inv a').arrow) : c.arrow = b.arrow := by
@@ -140,7 +142,7 @@ private theorem evaluationHom_conjugate_conjugate {S : Scheme.{u}} (G : Groupoid
   exact hc.trans (congrArg GroupoidScheme.EvaluationHom.arrow (conjugate_inv_conjugate a b))
 
 /-- Conjugation of generalized arrows commutes with precomposition in the test object. -/
-private theorem groupoidConjugate_pre {S : Scheme.{u}} (G : GroupoidScheme S) {T U : Over S}
+private theorem groupoidConjugate_pre {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) {T U : Over S}
     (k : T ⟶ U) (r g : U ⟶ G.arrows) (w : g ≫ G.source = r ≫ G.target)
     (w' : (r ≫ G.inverse) ≫ G.source = G.compose g r w ≫ G.target) :
     k ≫ groupoidConjugate G r g w w' =
@@ -159,7 +161,7 @@ private theorem groupoidConjugate_pre {S : Scheme.{u}} (G : GroupoidScheme S) {T
 
 /-- The generalized arrow `r⁻¹ ∘ g ∘ r` obtained by conjugating a generalized point `g` of the
 stabilizer by a generalized arrow `r` lying over the target. -/
-private noncomputable def conjugateStabilizerArrow {S : Scheme.{u}} (G : GroupoidScheme S)
+private noncomputable def conjugateStabilizerArrow {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     {T : Over G.objects.left} (r : T ⟶ arrowsOverTarget G) (g : T ⟶ stabilizer G) :
     (Over.map G.objects.hom).obj T ⟶ G.arrows := by
   let r' := arrowOverTargetHom G r
@@ -177,7 +179,7 @@ private noncomputable def conjugateStabilizerArrow {S : Scheme.{u}} (G : Groupoi
   exact groupoidConjugate G r' g' w w'
 
 /-- The conjugate generalized arrow is natural in the test object. -/
-private theorem conjugateStabilizerArrow_pre {S : Scheme.{u}} (G : GroupoidScheme S)
+private theorem conjugateStabilizerArrow_pre {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     {T U : Over G.objects.left} (k : T ⟶ U) (r : U ⟶ arrowsOverTarget G)
     (g : U ⟶ stabilizer G) :
     (Over.map G.objects.hom).map k ≫ conjugateStabilizerArrow G r g =
@@ -192,14 +194,14 @@ private theorem conjugateStabilizerArrow_pre {S : Scheme.{u}} (G : GroupoidSchem
   simp only [hr, hg]
 
 /-- The conjugate generalized arrow has the source of `r` as its source. -/
-private theorem conjugateStabilizerArrow_source {S : Scheme.{u}} (G : GroupoidScheme S)
+private theorem conjugateStabilizerArrow_source {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     {T : Over G.objects.left} (r : T ⟶ arrowsOverTarget G) (g : T ⟶ stabilizer G) :
     conjugateStabilizerArrow G r g ≫ G.source = arrowOverTargetHom G r ≫ G.source := by
   simp [conjugateStabilizerArrow, groupoidConjugate, groupoidCompose_source]
 
 /-- The conjugate generalized arrow has the source of `r` as its target, so it is again a
 generalized point of the stabilizer. -/
-private theorem conjugateStabilizerArrow_target {S : Scheme.{u}} (G : GroupoidScheme S)
+private theorem conjugateStabilizerArrow_target {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     {T : Over G.objects.left} (r : T ⟶ arrowsOverTarget G) (g : T ⟶ stabilizer G) :
     conjugateStabilizerArrow G r g ≫ G.target = arrowOverTargetHom G r ≫ G.source := by
   simp [conjugateStabilizerArrow, groupoidConjugate, groupoidCompose_target, Category.assoc,
@@ -207,7 +209,7 @@ private theorem conjugateStabilizerArrow_target {S : Scheme.{u}} (G : GroupoidSc
 
 /-- The conjugate `r⁻¹ ∘ g ∘ r` of a generalized point of the stabilizer, as a generalized point
 of the stabilizer over the source of `r`. -/
-private noncomputable def conjugateStabilizer {S : Scheme.{u}} (G : GroupoidScheme S)
+private noncomputable def conjugateStabilizer {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     {T : Over G.objects.left} (r : T ⟶ arrowsOverTarget G) (g : T ⟶ stabilizer G) :
     Over.mk (r.left ≫ G.source.left) ⟶ stabilizer G := by
   let Tsrc : Over G.objects.left := Over.mk (r.left ≫ G.source.left)
@@ -232,7 +234,7 @@ private noncomputable def conjugateStabilizer {S : Scheme.{u}} (G : GroupoidSche
 
 /-- The generalized arrow attached to the conjugate of a generalized point of the stabilizer is
 the conjugate generalized arrow. -/
-private theorem stabilizerArrowHom_conjugateStabilizer {S : Scheme.{u}} (G : GroupoidScheme S)
+private theorem stabilizerArrowHom_conjugateStabilizer {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     {T : Over G.objects.left} (r : T ⟶ arrowsOverTarget G) (g : T ⟶ stabilizer G) :
     (stabilizerArrowHom G (conjugateStabilizer G r g)).left =
       (conjugateStabilizerArrow G r g).left := by
@@ -245,7 +247,7 @@ private theorem stabilizerArrowHom_conjugateStabilizer {S : Scheme.{u}} (G : Gro
   exact congrArg Over.Hom.left (pullback.lift_fst _ _ _)
 
 /-- Conjugation of generalized points of the stabilizer is natural in the test object. -/
-private theorem conjugateStabilizer_pre {S : Scheme.{u}} (G : GroupoidScheme S)
+private theorem conjugateStabilizer_pre {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     {T U : Over G.objects.left} (k : T ⟶ U) (r : U ⟶ arrowsOverTarget G)
     (g : U ⟶ stabilizer G) :
     let Tsrc : Over G.objects.left := Over.mk ((k ≫ r).left ≫ G.source.left)
@@ -269,7 +271,7 @@ private theorem conjugateStabilizer_pre {S : Scheme.{u}} (G : GroupoidScheme S)
     _ = _ := (stabilizerArrowHom_conjugateStabilizer G (k ≫ r) (k ≫ g)).symm
 
 /-- Conjugation depends only on the underlying morphisms of schemes of its two arguments. -/
-private theorem conjugateStabilizer_left_congr {S : Scheme.{u}} (G : GroupoidScheme S)
+private theorem conjugateStabilizer_left_congr {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     {T : Over G.objects.left} {r r' : T ⟶ arrowsOverTarget G} {g g' : T ⟶ stabilizer G}
     (hr : r.left = r'.left) (hg : g.left = g'.left) :
     (conjugateStabilizer G r g).left = (conjugateStabilizer G r' g').left := by
@@ -279,7 +281,7 @@ private theorem conjugateStabilizer_left_congr {S : Scheme.{u}} (G : GroupoidSch
 
 /-- The inverse of a generalized arrow lying over the target, as a generalized arrow over the
 target based at the source of the original one. -/
-private noncomputable def inverseOverTarget {S : Scheme.{u}} (G : GroupoidScheme S)
+private noncomputable def inverseOverTarget {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     {T : Over G.objects.left} (r : T ⟶ arrowsOverTarget G) :
     Over.mk (r.left ≫ G.source.left) ⟶ arrowsOverTarget G :=
   Over.homMk (r.left ≫ G.inverse.left) (by
@@ -288,7 +290,7 @@ private noncomputable def inverseOverTarget {S : Scheme.{u}} (G : GroupoidScheme
 
 /-- Conjugating by `r` and then by `r⁻¹` returns the original generalized point of the
 stabilizer. -/
-private theorem conjugateStabilizer_roundtrip {S : Scheme.{u}} (G : GroupoidScheme S)
+private theorem conjugateStabilizer_roundtrip {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     {T : Over G.objects.left} (r : T ⟶ arrowsOverTarget G) (g : T ⟶ stabilizer G) :
     let Tsrc : Over G.objects.left := Over.mk (r.left ≫ G.source.left)
     let rInv : Tsrc ⟶ arrowsOverTarget G := inverseOverTarget G r
@@ -340,7 +342,7 @@ private theorem conjugateStabilizer_roundtrip {S : Scheme.{u}} (G : GroupoidSche
 
 /-- If `k` carries `r₂` to `r⁻¹` and `g₂` to the conjugate of `g` by `r`, then conjugating `g₂`
 by `r₂` recovers `g` along `k`. -/
-private theorem conjugateStabilizer_roundtrip_of_comp {S : Scheme.{u}} (G : GroupoidScheme S)
+private theorem conjugateStabilizer_roundtrip_of_comp {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     {T U : Over G.objects.left} (r : T ⟶ arrowsOverTarget G) (g : T ⟶ stabilizer G)
     (k : Over.mk (r.left ≫ G.source.left) ⟶ U) (r₂ : U ⟶ arrowsOverTarget G)
     (g₂ : U ⟶ stabilizer G) (hr : k ≫ r₂ = inverseOverTarget G r)
@@ -354,20 +356,20 @@ private theorem conjugateStabilizer_roundtrip_of_comp {S : Scheme.{u}} (G : Grou
 
 /-- The tautological generalized arrow over the target on the base change of the stabilizer
 along the target map. -/
-private noncomputable def targetPullbackArrow {S : Scheme.{u}} (G : GroupoidScheme S) :
+private noncomputable def targetPullbackArrow {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) :
     Over.mk (pullback.snd (stabilizer G).hom G.target.left ≫ G.target.left) ⟶
       arrowsOverTarget G :=
   Over.homMk (pullback.snd (stabilizer G).hom G.target.left)
 
 /-- The tautological generalized point of the stabilizer on its base change along the target
 map. -/
-private noncomputable def targetPullbackPoint {S : Scheme.{u}} (G : GroupoidScheme S) :
+private noncomputable def targetPullbackPoint {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) :
     Over.mk (pullback.snd (stabilizer G).hom G.target.left ≫ G.target.left) ⟶ stabilizer G :=
   Over.homMk (pullback.fst (stabilizer G).hom G.target.left) pullback.condition
 
 /-- The inverse of the tautological generalized arrow on the base change of the stabilizer along
 the source map, as a generalized arrow over the target. -/
-private noncomputable def sourcePullbackArrow {S : Scheme.{u}} (G : GroupoidScheme S) :
+private noncomputable def sourcePullbackArrow {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) :
     Over.mk (pullback.snd (stabilizer G).hom G.source.left ≫ G.source.left) ⟶
       arrowsOverTarget G :=
   Over.homMk (pullback.snd (stabilizer G).hom G.source.left ≫ G.inverse.left) (by
@@ -377,13 +379,13 @@ private noncomputable def sourcePullbackArrow {S : Scheme.{u}} (G : GroupoidSche
 
 /-- The tautological generalized point of the stabilizer on its base change along the source
 map. -/
-private noncomputable def sourcePullbackPoint {S : Scheme.{u}} (G : GroupoidScheme S) :
+private noncomputable def sourcePullbackPoint {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) :
     Over.mk (pullback.snd (stabilizer G).hom G.source.left ≫ G.source.left) ⟶ stabilizer G :=
   Over.homMk (pullback.fst (stabilizer G).hom G.source.left) pullback.condition
 
 /-- Conjugation as a morphism from the base change of the stabilizer along the target map to its
 base change along the source map. -/
-private noncomputable def stabilizerPullbackConjugation {S : Scheme.{u}} (G : GroupoidScheme S) :
+private noncomputable def stabilizerPullbackConjugation {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) :
     pullback (stabilizer G).hom G.target.left ⟶ pullback (stabilizer G).hom G.source.left :=
   pullback.lift (conjugateStabilizer G (targetPullbackArrow G) (targetPullbackPoint G)).left
     (pullback.snd (stabilizer G).hom G.target.left)
@@ -391,7 +393,7 @@ private noncomputable def stabilizerPullbackConjugation {S : Scheme.{u}} (G : Gr
 
 /-- Conjugation by the inverse, as a morphism from the base change of the stabilizer along the
 source map to its base change along the target map. -/
-private noncomputable def stabilizerPullbackUnconjugation {S : Scheme.{u}}
+private noncomputable def stabilizerPullbackUnconjugation {S : AlgebraicGeometry.Scheme.{u}}
     (G : GroupoidScheme S) :
     pullback (stabilizer G).hom G.source.left ⟶ pullback (stabilizer G).hom G.target.left :=
   pullback.lift (conjugateStabilizer G (sourcePullbackArrow G) (sourcePullbackPoint G)).left
@@ -403,31 +405,31 @@ private noncomputable def stabilizerPullbackUnconjugation {S : Scheme.{u}}
       rw [Category.assoc, inverse_left_comp_source_left])
 
 /-- Conjugation acts on the stabilizer factor by conjugating. -/
-private theorem stabilizerPullbackConjugation_fst {S : Scheme.{u}} (G : GroupoidScheme S) :
+private theorem stabilizerPullbackConjugation_fst {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) :
     stabilizerPullbackConjugation G ≫ pullback.fst (stabilizer G).hom G.source.left =
       (conjugateStabilizer G (targetPullbackArrow G) (targetPullbackPoint G)).left :=
   pullback.lift_fst _ _ _
 
 /-- Conjugation does not change the arrow factor. -/
-private theorem stabilizerPullbackConjugation_snd {S : Scheme.{u}} (G : GroupoidScheme S) :
+private theorem stabilizerPullbackConjugation_snd {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) :
     stabilizerPullbackConjugation G ≫ pullback.snd (stabilizer G).hom G.source.left =
       pullback.snd (stabilizer G).hom G.target.left :=
   pullback.lift_snd _ _ _
 
 /-- Unconjugation acts on the stabilizer factor by conjugating by the inverse. -/
-private theorem stabilizerPullbackUnconjugation_fst {S : Scheme.{u}} (G : GroupoidScheme S) :
+private theorem stabilizerPullbackUnconjugation_fst {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) :
     stabilizerPullbackUnconjugation G ≫ pullback.fst (stabilizer G).hom G.target.left =
       (conjugateStabilizer G (sourcePullbackArrow G) (sourcePullbackPoint G)).left :=
   pullback.lift_fst _ _ _
 
 /-- Unconjugation does not change the arrow factor. -/
-private theorem stabilizerPullbackUnconjugation_snd {S : Scheme.{u}} (G : GroupoidScheme S) :
+private theorem stabilizerPullbackUnconjugation_snd {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) :
     stabilizerPullbackUnconjugation G ≫ pullback.snd (stabilizer G).hom G.target.left =
       pullback.snd (stabilizer G).hom G.source.left :=
   pullback.lift_snd _ _ _
 
 /-- Unconjugation undoes conjugation on the stabilizer factor. -/
-private theorem stabilizerPullbackConjugation_comp_unconjugation_fst {S : Scheme.{u}}
+private theorem stabilizerPullbackConjugation_comp_unconjugation_fst {S : AlgebraicGeometry.Scheme.{u}}
     (G : GroupoidScheme S) :
     (stabilizerPullbackConjugation G ≫ stabilizerPullbackUnconjugation G) ≫
         pullback.fst (stabilizer G).hom G.target.left =
@@ -453,7 +455,7 @@ private theorem stabilizerPullbackConjugation_comp_unconjugation_fst {S : Scheme
   exact conjugateStabilizer_roundtrip_of_comp G _ _ k _ _ hr hg
 
 /-- Conjugation undoes unconjugation on the stabilizer factor. -/
-private theorem stabilizerPullbackUnconjugation_comp_conjugation_fst {S : Scheme.{u}}
+private theorem stabilizerPullbackUnconjugation_comp_conjugation_fst {S : AlgebraicGeometry.Scheme.{u}}
     (G : GroupoidScheme S) :
     (stabilizerPullbackUnconjugation G ≫ stabilizerPullbackConjugation G) ≫
         pullback.fst (stabilizer G).hom G.source.left =
@@ -479,7 +481,7 @@ private theorem stabilizerPullbackUnconjugation_comp_conjugation_fst {S : Scheme
 
 /-- Conjugation identifies the base change of the stabilizer along the target map with its base
 change along the source map, compatibly with the projection to the arrow scheme. -/
-private noncomputable def stabilizerPullbackIso {S : Scheme.{u}} (G : GroupoidScheme S) :
+private noncomputable def stabilizerPullbackIso {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) :
     pullback (stabilizer G).hom G.target.left ≅ pullback (stabilizer G).hom G.source.left where
   hom := stabilizerPullbackConjugation G
   inv := stabilizerPullbackUnconjugation G
@@ -496,8 +498,8 @@ private noncomputable def stabilizerPullbackIso {S : Scheme.{u}} (G : GroupoidSc
 
 /-- The two base changes of the stabilizer, along the target map and along the source map, have
 the same largest open. -/
-private theorem largestTargetOpen_stabilizer_pullback (P : MorphismProperty Scheme.{u})
-    [P.RespectsIso] {S : Scheme.{u}} (G : GroupoidScheme S) :
+private theorem largestTargetOpen_stabilizer_pullback (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.RespectsIso] {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) :
     largestTargetOpen P (pullback.snd (stabilizer G).hom G.target.left) =
       largestTargetOpen P (pullback.snd (stabilizer G).hom G.source.left) := by
   rw [← show (stabilizerPullbackIso G).hom ≫
@@ -511,15 +513,15 @@ coverings for one of the fppf, syntomic, smooth or étale topologies, the larges
 object scheme over which the stabilizer group scheme has a target-local property is
 invariant. -/
 @[stacks 06QQ]
-theorem isInvariantOpen_largestTargetOpen_stabilizer {S : Scheme.{u}} (G : GroupoidScheme S)
-    (P Q : MorphismProperty Scheme.{u}) (hQ : IsDescentMorphismClass Q)
-    [P.IsLocalAtTarget (Scheme.precoverage Q)]
+theorem isInvariantOpen_largestTargetOpen_stabilizer {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
+    (P Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) (hQ : IsDescentMorphismClass Q)
+    [P.IsLocalAtTarget (AlgebraicGeometry.Scheme.precoverage Q)]
     (hs : Presieve.ofArrows (fun _ : Unit => G.arrows.left)
-      (fun _ => G.source.left) ∈ Scheme.precoverage Q G.objects.left)
+      (fun _ => G.source.left) ∈ AlgebraicGeometry.Scheme.precoverage Q G.objects.left)
     (ht : Presieve.ofArrows (fun _ : Unit => G.arrows.left)
-      (fun _ => G.target.left) ∈ Scheme.precoverage Q G.objects.left) :
+      (fun _ => G.target.left) ∈ AlgebraicGeometry.Scheme.precoverage Q G.objects.left) :
     IsInvariantOpen G (largestTargetOpen P (stabilizer G).hom) := by
-  rw [Scheme.ofArrows_mem_precoverage_iff] at hs ht
+  rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff] at hs ht
   have hpre : G.target.left ⁻¹ᵁ largestTargetOpen P (stabilizer G).hom =
       G.source.left ⁻¹ᵁ largestTargetOpen P (stabilizer G).hom := by
     rw [← largestTargetOpen_baseChange P Q hQ _ _ (ht.2 ()),
@@ -533,3 +535,4 @@ theorem isInvariantOpen_largestTargetOpen_stabilizer {S : Scheme.{u}} (G : Group
 end AlgebraicGeometry
 
 end
+end Stacks

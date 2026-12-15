@@ -107,7 +107,7 @@ theorem epi_pushforward_map [IsAffineHom h]
   intro x hx
   obtain ⟨W, hW, hxW, hWV⟩ := Opens.isBasis_iff_nbhd.mp S.isBasis_affineOpens hx
   refine ⟨W, homOfLE hWV, ?_, hxW⟩
-  obtain ⟨t, ht⟩ := _root_.AlgebraicGeometry.epi_app_of_isAffineOpen ψ (h ⁻¹ᵁ W)
+  obtain ⟨t, ht⟩ := epi_app_of_isAffineOpen ψ (h ⁻¹ᵁ W)
     (hW.preimage h) (((Scheme.Modules.pushforward h).obj N).presheaf.map (homOfLE hWV).op s)
   exact ⟨t, ht⟩
 

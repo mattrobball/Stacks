@@ -133,39 +133,39 @@ This is the opening line of the "if" direction of [Stacks, Tag 0B5X]: the Rieman
 
 and `deg(𝓛) ≥ 1` makes `n · deg(𝓛) ≥ n`, so `n = b + h¹(X, 𝒪_X) + 1` suffices. **No
 hypothesis.** -/
-public theorem exists_one_le_lt_finrank_cohomologyOverField_zero_tensorPower [IsCurve k f]
+public theorem _root_.Stacks.AlgebraicGeometry.exists_one_le_lt_finrank_cohomologyOverField_zero_tensorPower [Stacks.AlgebraicGeometry.IsCurve k f]
     [IsProper f] (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
-    (hdeg : 0 < invertibleCurveDegree k f hdim L) (b : ℕ) :
-    ∃ n : ℕ, 1 ≤ n ∧ b < Module.finrank k (cohomologyOverField k f
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
+    (hdeg : 0 < Stacks.AlgebraicGeometry.invertibleCurveDegree k f hdim L) (b : ℕ) :
+    ∃ n : ℕ, 1 ≤ n ∧ b < Module.finrank k (Stacks.AlgebraicGeometry.cohomologyOverField k f
       (tensorPower X.toRingedSpace.presheaf
-        (structureSheafRing X.toRingedSpace).property L (n : ℤ)) 0) := by
+        (Stacks.structureSheafRing X.toRingedSpace).property L (n : ℤ)) 0) := by
   set a : ℕ := Module.finrank k
-    (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 0) with ha
+    (Stacks.AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 0) with ha
   set c : ℕ := Module.finrank k
-    (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1) with hc
+    (Stacks.AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1) with hc
   refine ⟨b + c + 1, by omega, ?_⟩
-  have hbound := le_finrank_cohomologyOverField_zero_tensorPower k f hdim L ((b + c + 1 : ℕ) : ℤ)
-  have hmul : ((b + c + 1 : ℕ) : ℤ) ≤ ((b + c + 1 : ℕ) : ℤ) * invertibleCurveDegree k f hdim L := by
+  have hbound := Stacks.AlgebraicGeometry.le_finrank_cohomologyOverField_zero_tensorPower k f hdim L ((b + c + 1 : ℕ) : ℤ)
+  have hmul : ((b + c + 1 : ℕ) : ℤ) ≤ ((b + c + 1 : ℕ) : ℤ) * Stacks.AlgebraicGeometry.invertibleCurveDegree k f hdim L := by
     simpa only [mul_one] using
-      mul_le_mul_of_nonneg_left (show (1 : ℤ) ≤ invertibleCurveDegree k f hdim L from hdeg)
+      mul_le_mul_of_nonneg_left (show (1 : ℤ) ≤ Stacks.AlgebraicGeometry.invertibleCurveDegree k f hdim L from hdeg)
         (Int.natCast_nonneg (b + c + 1))
   have hane : (0 : ℤ) ≤ (a : ℤ) := Int.natCast_nonneg a
   rw [← ha, ← hc] at hbound
-  have : (b : ℤ) < (Module.finrank k (cohomologyOverField k f
+  have : (b : ℤ) < (Module.finrank k (Stacks.AlgebraicGeometry.cohomologyOverField k f
       (tensorPower X.toRingedSpace.presheaf
-        (structureSheafRing X.toRingedSpace).property L ((b + c + 1 : ℕ) : ℤ)) 0) : ℤ) := by
+        (Stacks.structureSheafRing X.toRingedSpace).property L ((b + c + 1 : ℕ) : ℤ)) 0) : ℤ) := by
     push_cast at hbound hmul ⊢
     linarith
   exact_mod_cast this
 
 /-- Integer tensor powers of an invertible module are invertible. -/
-private theorem isInvertible_tensorPower (L : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (n : ℤ) :
-    SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
-      (tensorPower X.toRingedSpace.presheaf (structureSheafRing X.toRingedSpace).property L n) :=
+private theorem _root_.Stacks.AlgebraicGeometry.isInvertible_tensorPower (L : X.Modules)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (n : ℤ) :
+    Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
+      (tensorPower X.toRingedSpace.presheaf (Stacks.structureSheafRing X.toRingedSpace).property L n) :=
   tensorPower_isInvertible X.toRingedSpace.presheaf
-    (structureSheafRing X.toRingedSpace).property L n
+    (Stacks.structureSheafRing X.toRingedSpace).property L n
 
 /-! ### A section vanishing at prescribed closed points -/
 
@@ -179,40 +179,40 @@ The residue field at a closed point is finite over `k`
 `E` is a finite-dimensional `k`-vector space whose dimension does not depend on `n`. Taking `n`
 with `dim_k H⁰(X, 𝓛^{⊗ n})` past that dimension makes the evaluation map have a nonzero kernel,
 which is the pigeonhole of the source. -/
-public theorem exists_tensorPower_section_ne_zero_sectionEvaluation_eq_zero [IsCurve k f]
+public theorem _root_.Stacks.AlgebraicGeometry.exists_tensorPower_section_ne_zero_sectionEvaluation_eq_zero [Stacks.AlgebraicGeometry.IsCurve k f]
     [IsProper f] (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
-    (hdeg : 0 < invertibleCurveDegree k f hdim L)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
+    (hdeg : 0 < Stacks.AlgebraicGeometry.invertibleCurveDegree k f hdim L)
     (E : Finset X) (hE : ∀ x ∈ E, IsClosed ({x} : Set X)) :
-    ∃ n : ℕ, 1 ≤ n ∧ ∃ s : (restrictScalarsOverBase k f).obj
+    ∃ n : ℕ, 1 ≤ n ∧ ∃ s : (Stacks.AlgebraicGeometry.restrictScalarsOverBase k f).obj
         ((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).obj
           (tensorPower X.toRingedSpace.presheaf
-            (structureSheafRing X.toRingedSpace).property L (n : ℤ))),
-      s ≠ 0 ∧ ∀ x ∈ E, sectionEvaluation k f
+            (Stacks.structureSheafRing X.toRingedSpace).property L (n : ℤ))),
+      s ≠ 0 ∧ ∀ x ∈ E, Stacks.AlgebraicGeometry.sectionEvaluation k f
         (tensorPower X.toRingedSpace.presheaf
-          (structureSheafRing X.toRingedSpace).property L (n : ℤ)) x s = 0 := by
+          (Stacks.structureSheafRing X.toRingedSpace).property L (n : ℤ)) x s = 0 := by
   classical
-  have (x : E) : Module.Finite k (residueFieldOverBase k f x.val) :=
-    finite_residueFieldOverBase k f x.val (hE x.val x.property)
-  obtain ⟨n, hn, hgt⟩ := exists_one_le_lt_finrank_cohomologyOverField_zero_tensorPower k f hdim L
-    hdeg (Module.finrank k ((x : E) → residueFieldOverBase k f x.val))
-  have := isInvertible_tensorPower L (n : ℤ)
-  rw [(cohomologyOverFieldZeroLinearIso k f
+  have (x : E) : Module.Finite k (Stacks.AlgebraicGeometry.residueFieldOverBase k f x.val) :=
+    Stacks.AlgebraicGeometry.finite_residueFieldOverBase k f x.val (hE x.val x.property)
+  obtain ⟨n, hn, hgt⟩ := Stacks.AlgebraicGeometry.exists_one_le_lt_finrank_cohomologyOverField_zero_tensorPower k f hdim L
+    hdeg (Module.finrank k ((x : E) → Stacks.AlgebraicGeometry.residueFieldOverBase k f x.val))
+  have := Stacks.AlgebraicGeometry.isInvertible_tensorPower L (n : ℤ)
+  rw [(Stacks.AlgebraicGeometry.cohomologyOverFieldZeroLinearIso k f
     (tensorPower X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property L (n : ℤ))).toLinearEquiv.finrank_eq] at hgt
-  have : Module.Finite k ((restrictScalarsOverBase k f).obj
+      (Stacks.structureSheafRing X.toRingedSpace).property L (n : ℤ))).toLinearEquiv.finrank_eq] at hgt
+  have : Module.Finite k ((Stacks.AlgebraicGeometry.restrictScalarsOverBase k f).obj
       ((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).obj
         (tensorPower X.toRingedSpace.presheaf
-          (structureSheafRing X.toRingedSpace).property L (n : ℤ)))) :=
+          (Stacks.structureSheafRing X.toRingedSpace).property L (n : ℤ)))) :=
     Module.finite_of_finrank_pos (lt_of_le_of_lt (Nat.zero_le _) hgt)
-  obtain ⟨s, hsmem, hs0⟩ := (LinearMap.ker (LinearMap.pi fun x : E => sectionEvaluation k f
+  obtain ⟨s, hsmem, hs0⟩ := (LinearMap.ker (LinearMap.pi fun x : E => Stacks.AlgebraicGeometry.sectionEvaluation k f
       (tensorPower X.toRingedSpace.presheaf
-        (structureSheafRing X.toRingedSpace).property L (n : ℤ)) x.val)).ne_bot_iff.mp
+        (Stacks.structureSheafRing X.toRingedSpace).property L (n : ℤ)) x.val)).ne_bot_iff.mp
     (LinearMap.ker_ne_bot_of_finrank_lt hgt)
   refine ⟨n, hn, s, hs0, fun x hx => ?_⟩
-  have h0 : ∀ y : E, sectionEvaluation k f
+  have h0 : ∀ y : E, Stacks.AlgebraicGeometry.sectionEvaluation k f
       (tensorPower X.toRingedSpace.presheaf
-        (structureSheafRing X.toRingedSpace).property L (n : ℤ)) y.val s = 0 := fun y => by
+        (Stacks.structureSheafRing X.toRingedSpace).property L (n : ℤ)) y.val s = 0 := fun y => by
     simpa using congrFun (LinearMap.mem_ker.mp hsmem) y
   exact h0 ⟨x, hx⟩
 
@@ -233,20 +233,20 @@ because `X` is reduced and `s` is nonzero
 
 This is where the source says "choosing the points so that the complement is affine makes `X_s`
 affine as well". **No hypothesis.** -/
-public theorem exists_tensorPower_section_isAffineOpen_nonvanishingOpen [IsCurve k f] [IsProper f]
+public theorem _root_.Stacks.AlgebraicGeometry.exists_tensorPower_section_isAffineOpen_nonvanishingOpen [Stacks.AlgebraicGeometry.IsCurve k f] [IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
-    (hdeg : 0 < invertibleCurveDegree k f hdim L) :
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
+    (hdeg : 0 < Stacks.AlgebraicGeometry.invertibleCurveDegree k f hdim L) :
     ∃ n : ℕ, 1 ≤ n ∧ ∃ s : (tensorPower X.toRingedSpace.presheaf
-        (structureSheafRing X.toRingedSpace).property L (n : ℤ)).sections,
+        (Stacks.structureSheafRing X.toRingedSpace).property L (n : ℤ)).sections,
       (∃ x : X, x ∈ nonvanishingLocus (X := X.toRingedSpace)
           (tensorPower X.toRingedSpace.presheaf
-            (structureSheafRing X.toRingedSpace).property L (n : ℤ)) s) ∧
+            (Stacks.structureSheafRing X.toRingedSpace).property L (n : ℤ)) s) ∧
         IsAffineOpen (nonvanishingOpen (X := X.toRingedSpace)
           (tensorPower X.toRingedSpace.presheaf
-            (structureSheafRing X.toRingedSpace).property L (n : ℤ)) s) := by
+            (Stacks.structureSheafRing X.toRingedSpace).property L (n : ℤ)) s) := by
   classical
-  have : IsIntegral X := IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
+  have : IsIntegral X := Stacks.AlgebraicGeometry.IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   have : IsNoetherian X := ⟨⟩
@@ -256,27 +256,27 @@ public theorem exists_tensorPower_section_isAffineOpen_nonvanishingOpen [IsCurve
   obtain ⟨hfin, hcl⟩ :=
     Stacks.Topology.Dimension.finite_compl_and_isClosed_singleton_of_nonempty hdim U ⟨x, hxU⟩
   obtain ⟨n, hn, s, hs, hzero⟩ :=
-    exists_tensorPower_section_ne_zero_sectionEvaluation_eq_zero k f hdim L hdeg
+    Stacks.AlgebraicGeometry.exists_tensorPower_section_ne_zero_sectionEvaluation_eq_zero k f hdim L hdeg
       hfin.toFinset fun y hy => hcl y (by simpa using hy)
-  have := isInvertible_tensorPower L (n : ℤ)
+  have := Stacks.AlgebraicGeometry.isInvertible_tensorPower L (n : ℤ)
   have : Stacks.SheafOfModules.IsInvertible X.presheaf
-      (structureSheafRing X.toRingedSpace).property
+      (Stacks.structureSheafRing X.toRingedSpace).property
       (tensorPower X.toRingedSpace.presheaf
-        (structureSheafRing X.toRingedSpace).property L (n : ℤ)) :=
+        (Stacks.structureSheafRing X.toRingedSpace).property L (n : ℤ)) :=
     Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ _ inferInstance
   refine ⟨n, hn, sectionsOfTop _ s,
-    nonempty_nonvanishingLocus_of_ne_zero _ s hs, ?_⟩
+    Stacks.AlgebraicGeometry.nonempty_nonvanishingLocus_of_ne_zero _ s hs, ?_⟩
   have hle : nonvanishingOpen (X := X.toRingedSpace)
       (tensorPower X.toRingedSpace.presheaf
-        (structureSheafRing X.toRingedSpace).property L (n : ℤ))
+        (Stacks.structureSheafRing X.toRingedSpace).property L (n : ℤ))
       (sectionsOfTop _ s) ≤ U := by
     intro y hy
     by_contra hnot
-    exact notMem_nonvanishingLocus_of_sectionEvaluation_eq_zero k f _ y s
+    exact Stacks.AlgebraicGeometry.notMem_nonvanishingLocus_of_sectionEvaluation_eq_zero k f _ y s
       (hzero y (by simpa using hnot)) hy
-  have h := Scheme.Modules.isAffineOpen_inf_nonvanishingOpen
+  have h := Stacks.AlgebraicGeometry.Scheme.Modules.isAffineOpen_inf_nonvanishingOpen
     (tensorPower X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property L (n : ℤ))
+      (Stacks.structureSheafRing X.toRingedSpace).property L (n : ℤ))
     (sectionsOfTop _ s) U hU
   rwa [inf_eq_right.mpr hle] at h
 
@@ -289,13 +289,13 @@ a global section whose nonvanishing locus is nonempty and affine, and
 turns that into ampleness of `𝓛` through the third paragraph and [Stacks, Tag 01PT].
 
 **No hypothesis beyond the tag's own.** -/
-public theorem isAmple_of_invertibleCurveDegree_pos_of_isCurve [IsCurve k f] [IsProper f]
+public theorem _root_.Stacks.AlgebraicGeometry.isAmple_of_invertibleCurveDegree_pos_of_isCurve [Stacks.AlgebraicGeometry.IsCurve k f] [IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
-    (hdeg : 0 < invertibleCurveDegree k f hdim L) :
-    Scheme.Modules.IsAmple X L :=
-  isAmple_of_exists_tensorPower_section_of_isCurve k f L
-    (exists_tensorPower_section_isAffineOpen_nonvanishingOpen k f hdim L hdeg)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
+    (hdeg : 0 < Stacks.AlgebraicGeometry.invertibleCurveDegree k f hdim L) :
+    Stacks.AlgebraicGeometry.Scheme.Modules.IsAmple X L :=
+  Stacks.AlgebraicGeometry.isAmple_of_exists_tensorPower_section_of_isCurve k f L
+    (Stacks.AlgebraicGeometry.exists_tensorPower_section_isAffineOpen_nonvanishingOpen k f hdim L hdeg)
 
 end AlgebraicGeometry
 

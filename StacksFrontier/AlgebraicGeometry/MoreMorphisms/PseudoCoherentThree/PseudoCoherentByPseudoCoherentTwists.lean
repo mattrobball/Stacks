@@ -72,14 +72,16 @@ standard model, as in the definition of relative pseudo-coherence.
 * [Stacks Project, Tag 09UU](https://stacks.math.columbia.edu/tag/09UU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -90,31 +92,31 @@ open Stacks.AlgebraicGeometry.ProjTwistTensorPow
 /-- Projective space over a scheme is locally of finite presentation over it: it is the base
 change of the integral model, which is locally of finite type over the Noetherian terminal
 scheme. -/
-instance locallyOfFinitePresentation_projectiveSpaceOver (m : ℕ) (S : Scheme.{u}) :
-    LocallyOfFinitePresentation (projectiveSpaceOver m S ↘ S) := by
+instance locallyOfFinitePresentation_projectiveSpaceOver (m : ℕ) (S : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.LocallyOfFinitePresentation (projectiveSpaceOver m S ↘ S) := by
   have := locallyOfFiniteType_terminal_from_projectiveSpaceAtUniverse.{u} m
-  change LocallyOfFinitePresentation (pullback.fst _ _)
+  change AlgebraicGeometry.LocallyOfFinitePresentation (pullback.fst _ _)
   infer_instance
 
 /-- Along the inclusion of an open subscheme the derived pullback is restriction. -/
-def derivedPullbackRestrictIso {X : Scheme.{u}} (U : X.Opens) (K : DerivedCategory X.Modules) :
+def derivedPullbackRestrictIso {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (K : DerivedCategory X.Modules) :
     (derivedPullback (ofScheme U.ι)).obj K ≅
-      (Scheme.Modules.pullback U.ι).mapDerivedCategory.obj K :=
+      (AlgebraicGeometry.Scheme.Modules.pullback U.ι).mapDerivedCategory.obj K :=
   haveI : PreservesFiniteLimits (modulePullback (ofScheme U.ι)) :=
-    inferInstanceAs (PreservesFiniteLimits (Scheme.Modules.pullback U.ι))
+    inferInstanceAs (PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pullback U.ι))
   haveI : PreservesFiniteColimits (modulePullback (ofScheme U.ι)) :=
     preservesFiniteColimits_modulePullback _
   (SpecField.derivedPullbackMapDerivedIso (ofScheme U.ι)).app K
 
 /-- Pseudo-coherence of an object of `D(R)` depends only on its isomorphism class. -/
-theorem _root_.StacksDraft.PseudoCoherence.IsPseudoCoherent.of_iso {R : Type*} [Ring R]
+theorem _root_.Stacks.StacksDraft.PseudoCoherence.IsPseudoCoherent.of_iso {R : Type*} [Ring R]
     {K K' : DerivedCategory (ModuleCat R)} (h : StacksDraft.PseudoCoherence.IsPseudoCoherent K)
     (e : K ≅ K') : StacksDraft.PseudoCoherence.IsPseudoCoherent K' := by
   obtain ⟨E, hE, ⟨g⟩⟩ := h
   exact ⟨E, hE, ⟨g ≪≫ e⟩⟩
 
 /-- Every twist `𝒪(d)` of projective space, in degree zero, is pseudo-coherent. -/
-theorem isPseudoCoherent_singleFunctor_twistOver (m : ℕ) (S : Scheme.{u}) (d : ℤ) :
+theorem isPseudoCoherent_singleFunctor_twistOver (m : ℕ) (S : AlgebraicGeometry.Scheme.{u}) (d : ℤ) :
     RingedSpace.IsPseudoCoherent (X := (projectiveSpaceOver m S).toRingedSpace)
       ((DerivedCategory.singleFunctor (projectiveSpaceOver m S).Modules 0).obj
         (twistOver m S d)) :=
@@ -125,7 +127,7 @@ theorem isPseudoCoherent_singleFunctor_twistOver (m : ℕ) (S : Scheme.{u}) (d :
 
 section
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}}
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- Let `A` be a ring, let `X` be a scheme separated and of finite presentation over `A`, with
 structure morphism `f : X ⟶ Spec A`, and let `K ∈ D_QCoh(𝒪_X)`. If `RΓ(X, E ⊗^𝐋 K)` is a
@@ -139,67 +141,67 @@ pseudo-coherent relative to `A`.
 `AlgebraicGeometry.Scheme.Hom.IsPseudoCoherent f` (Stacks 09UI). -/
 @[stacks 0CSL]
 theorem isPseudoCoherent_of_derivedGlobalSectionsOver_tensor_isPseudoCoherent
-    (f : X ⟶ Spec (.of A)) [IsSeparated f] [QuasiCompact f]
-    [LocallyOfFinitePresentation f] (K : DerivedCategory X.Modules)
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (K : DerivedCategory X.Modules)
     (hK : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj K).IsQuasicoherent)
     (hpc : ∀ E : DerivedCategory X.Modules, RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E →
       StacksDraft.PseudoCoherence.IsPseudoCoherent
         ((derivedGlobalSectionsOver f).obj
           (((Stacks.SheafOfModules.derivedTensor X.sheaf).obj E).obj K))) :
-    f.IsPseudoCoherent K := by
+    (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherent f K) := by
   refine Scheme.Hom.isPseudoCoherent_of_forall_exists_opens f K fun x => ?_
   obtain ⟨U, m, V, Z, iZ, z, E, hxU, hiZ, hfpZ, hb, hz, hc, hW, hzV, hE, hEpc, hEsupp⟩ :=
     exists_derivedChowDatum f x
   have := hiZ
   obtain ⟨hι, hιfp, hFM⟩ := chowDatum_fourierMukai f m U V iZ hb hc hW E hE
-  have hP2 : ∀ L : DerivedCategory (projectiveSpaceOver m (Spec (.of A))).Modules,
+  have hP2 : ∀ L : DerivedCategory (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A))).Modules,
       (∀ i : ℤ, ((DerivedCategory.homologyFunctor _ i).obj L).IsQuasicoherent) →
       (∀ d : ℤ, StacksDraft.PseudoCoherence.IsPseudoCoherent
-        ((derivedGlobalSectionsOver (projectiveSpaceOver m (Spec (.of A)) ↘ Spec (.of A))).obj
+        ((derivedGlobalSectionsOver (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))).obj
           (((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor
-            (projectiveSpaceOver m (Spec (.of A))).sheaf).obj L).obj
-            ((DerivedCategory.singleFunctor (projectiveSpaceOver m (Spec (.of A))).Modules 0).obj
-              (twistOver m (Spec (.of A)) d))))) →
-      RingedSpace.IsPseudoCoherent (X := (projectiveSpaceOver m (Spec (.of A))).toRingedSpace) L :=
+            (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A))).sheaf).obj L).obj
+            ((DerivedCategory.singleFunctor (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A))).Modules 0).obj
+              (twistOver m (AlgebraicGeometry.Spec (.of A)) d))))) →
+      RingedSpace.IsPseudoCoherent (X := (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A))).toRingedSpace) L :=
     fun L hLq hLt => ProjectiveSpacePseudoCoherence.isPseudoCoherent_of_twists m L hLq
       fun d _ => hLt d
   have hCSD : ∀ F : DerivedCategory
-      (pullback f (projectiveSpaceOver m (Spec (.of A)) ↘ Spec (.of A))).Modules,
-      RingedSpace.IsPseudoCoherent (X := (pullback f
-        (projectiveSpaceOver m (Spec (.of A)) ↘ Spec (.of A))).toRingedSpace) F →
+      (Limits.pullback f (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))).Modules,
+      RingedSpace.IsPseudoCoherent (X := (Limits.pullback f
+        (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))).toRingedSpace) F →
       RingedSpace.IsPseudoCoherent (X := X.toRingedSpace)
         ((derivedPushforward (ofScheme (pullback.fst f
-          (projectiveSpaceOver m (Spec (.of A)) ↘ Spec (.of A))))).obj F) :=
+          (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))))).obj F) :=
     isPseudoCoherent_derivedPushforward_fst_projectiveSpaceOver m f
   have hEqc := isQuasicoherentDerived_of_isPseudoCoherent.{u, u + 1} _ E hEpc
   have hpK : ∀ i : ℤ, ((DerivedCategory.homologyFunctor _ i).obj
       ((derivedPullback (ofScheme (pullback.fst f
-        (projectiveSpaceOver m (Spec (.of A)) ↘ Spec (.of A))))).obj K)).IsQuasicoherent :=
+        (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))))).obj K)).IsQuasicoherent :=
     fun i => Stacks.Duality.isQuasicoherent_homology_derivedPullback_anyModel _ K hK i
   have hL : RingedSpace.IsPseudoCoherent
-      (X := (projectiveSpaceOver m (Spec (.of A))).toRingedSpace)
+      (X := (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A))).toRingedSpace)
       ((derivedPushforward (ofScheme (pullback.snd f
-          (projectiveSpaceOver m (Spec (.of A)) ↘ Spec (.of A))))).obj
+          (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))))).obj
         (((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor
-            (pullback f (projectiveSpaceOver m (Spec (.of A)) ↘ Spec (.of A))).sheaf).obj
+            (Limits.pullback f (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))).sheaf).obj
           ((derivedPullback (ofScheme (pullback.fst f
-            (projectiveSpaceOver m (Spec (.of A)) ↘ Spec (.of A))))).obj K)).obj E)) := by
-    have : IsProper (projectiveSpaceOver m (Spec (.of A)) ↘ Spec (.of A)) :=
+            (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))))).obj K)).obj E)) := by
+    have : AlgebraicGeometry.IsProper (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A)) :=
       isProper_projectiveSpaceOver m _
-    have : CompactSpace (projectiveSpaceOver m (Spec (.of A))) :=
-      QuasiCompact.compactSpace_of_compactSpace
-        (projectiveSpaceOver m (Spec (.of A)) ↘ Spec (.of A))
+    have : CompactSpace (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A))) :=
+      AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace
+        (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))
     refine hP2 _ (fun i => AnyModel.isQuasicoherent_homologyFunctor_derivedPushforward_of_qcqs
       _ _ (TorFormula.isQuasicoherent_homology_derivedTensor _ _ _ hpK hEqc) i) fun d => ?_
     obtain ⟨e⟩ := nonempty_derivedGlobalSectionsOver_chowTwist_iso f m K hK E hEqc d
-    have hOpc := isPseudoCoherent_singleFunctor_twistOver m (Spec (.of A)) d
+    have hOpc := isPseudoCoherent_singleFunctor_twistOver m (AlgebraicGeometry.Spec (.of A)) d
     have hE' := hCSD _ (RingedSpace.isPseudoCoherent_derivedTensorProduct
-      (pullback f (projectiveSpaceOver m (Spec (.of A)) ↘ Spec (.of A))).toRingedSpace
+      (Limits.pullback f (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))).toRingedSpace
       (Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct _) E
       ((derivedPullback (ofScheme (pullback.snd f
-        (projectiveSpaceOver m (Spec (.of A)) ↘ Spec (.of A))))).obj
-        ((DerivedCategory.singleFunctor (projectiveSpaceOver m (Spec (.of A))).Modules 0).obj
-          (twistOver m (Spec (.of A)) d))) hEpc
+        (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))))).obj
+        ((DerivedCategory.singleFunctor (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A))).Modules 0).obj
+          (twistOver m (AlgebraicGeometry.Spec (.of A)) d))) hEpc
       (Scheme.Hom.isPseudoCoherent_derivedPullback _ _ hOpc))
     refine (hpc _ hE').of_iso ?_
     refine ((derivedGlobalSectionsOver f).mapIso ?_) ≪≫ e.symm
@@ -210,11 +212,11 @@ theorem isPseudoCoherent_of_derivedGlobalSectionsOver_tensor_isPseudoCoherent
   have h0 := Scheme.Modules.isPseudoCoherent_derivedPullback _ V _ hL
   have hLV := RingedSpace.IsPseudoCoherent.of_iso (X := V.toScheme.toRingedSpace) h0 e
   have hcomp := chowDatumMorphism_comp_ι_comp _ _ iZ U V f
-    (projectiveSpaceOver m (Spec (.of A)) ↘ Spec (.of A)) pullback.condition hb hW
+    (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A)) pullback.condition hb hW
   have := hι
   refine ⟨U, hxU, fun n => ?_⟩
   have h3 := (Scheme.Hom.derivedPushforwardRelative_iff_pseudoCoherentFrom _
-    (V.ι ≫ (projectiveSpaceOver m (Spec (.of A)) ↘ Spec (.of A))) _ n).2
+    (V.ι ≫ (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))) _ n).2
       (hLV.isPseudoCoherentFrom n)
   have h1 := (Scheme.Hom.isPseudoCoherentFrom_iff_derivedPushforwardRelative _ _ _ n).2 h3
   exact ((Scheme.Hom.isPseudoCoherentFrom_congr_hom hcomp _ n).1 h1).of_iso _
@@ -226,3 +228,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

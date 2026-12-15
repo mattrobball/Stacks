@@ -131,6 +131,7 @@ them first ends in a universe constraint with no solution rather than in a recov
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasBinaryProducts
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
@@ -138,11 +139,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 -- The sheafification data of the small étale ringed site of an algebraic space, of its slices
 -- and of the iterated slices of a slice, together with the two standard derived-category models;
@@ -171,7 +173,7 @@ attribute [local instance] smallEtaleRingedSite_essentiallySmall
   abelian_chartLocalizationModules abelian_chartModules
   additive_chartLocalizationReindex additive_representedSchemeReindex
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- The standard derived category of the `𝒪_X|_U`-modules on the localization of the small étale
@@ -204,7 +206,7 @@ the one remaining input of the site-level form of Stacks 0DII; the theorems belo
 hypothesis and the development does not discharge it. -/
 def ChartPseudoCoherenceDictionaryFrom
     (E : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property) (m : ℤ) : Prop :=
-  ∀ U : (smallEtaleRingedSite B S hS X.obj X.property).C, IsAffine (chartScheme U) →
+  ∀ U : (smallEtaleRingedSite B S hS X.obj X.property).C, AlgebraicGeometry.IsAffine (chartScheme U) →
     (@StacksDraft.PseudoCoherence.IsPseudoCoherentFrom _ _ (_)
         (chartDerivedSections B S hS X.obj X.property U E) m ↔
       ((smallEtaleRingedSite B S hS X.obj X.property).over U).IsPseudoCoherentFrom
@@ -232,7 +234,7 @@ theorem isPseudoCoherentFrom_of_forall_affineChart (f : X ⟶ Y)
     (h : ∀ (U : SmallEtale B S hS X.obj) (V : SmallEtale B S hS Y.obj)
         (g : (SmallEtale.toOver B S hS X.obj).obj U ⟶ (SmallEtale.toOver B S hS Y.obj).obj V),
         yoneda.map g ≫ V.obj.hom = U.obj.hom ≫ f.hom →
-        IsAffine (chartScheme U) → IsAffine (chartScheme V) →
+        AlgebraicGeometry.IsAffine (chartScheme U) → AlgebraicGeometry.IsAffine (chartScheme V) →
       @StacksDraft.PseudoCoherence.IsPseudoCoherentFrom _ _ (_)
         (chartDerivedSections B S hS X.obj X.property U E) m) :
     (smallEtaleRingedSite B S hS X.obj X.property).IsPseudoCoherentFrom E.obj m :=
@@ -263,7 +265,7 @@ derived-sections dictionary at an affine chart" in the module documentation of
 `StacksFrontier/AlgebraicGeometry/Spaces/Morphisms/PseudoCoherent/RelativeAbsolute.lean`. -/
 theorem chartPseudoCoherenceDictionaryFrom_of_chartTransport
     (E : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property) (m : ℤ)
-    (h : ∀ U : (smallEtaleRingedSite B S hS X.obj X.property).C, IsAffine (chartScheme U) →
+    (h : ∀ U : (smallEtaleRingedSite B S hS X.obj X.property).C, AlgebraicGeometry.IsAffine (chartScheme U) →
       (StacksDraft.PseudoCoherence.IsPseudoCoherentFrom
           ((chartTransportDerived B S hS X U (chartSchemeTopObject B S hS X U)).obj E.obj) m ↔
         ((smallEtaleRingedSite B S hS X.obj X.property).over U).IsPseudoCoherentFrom
@@ -333,3 +335,4 @@ theorem isRelativelyPseudoCoherent_iff_isPseudoCoherent_of_chartDictionary
 end AlgebraicGeometry.Space
 
 end
+end Stacks

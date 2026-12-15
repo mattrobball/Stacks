@@ -86,16 +86,18 @@ is why the last step of the naturality proof closes by `exact` rather than by re
 * [Stacks Project, Tag 08RM](https://stacks.math.columbia.edu/tag/08RM).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite TopologicalSpace
 open Stacks.Sites
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
 
 /-- The map of the presheaf of relative differentials of Stacks 08RM along a morphism of schemes
 over the base is an instance of `Stacks.Sites.topUnitMap`: it is the canonical morphism of
@@ -103,7 +105,7 @@ Stacks 01UV, transposed and taken on global sections.
 
 This is the counterpart for `AlgebraicGeometry.differentialSectionsMap` of
 `Stacks.Sites.pullbackSectionsMap_eq_topUnitMap` for `AlgebraicGeometry.pullbackSectionsMap`. -/
-theorem differentialSectionsMap_eq_topUnitMap {S : Scheme.{u}} {A Bb : Over S} (g : A ⟶ Bb)
+theorem differentialSectionsMap_eq_topUnitMap {S : AlgebraicGeometry.Scheme.{u}} {A Bb : Over S} (g : A ⟶ Bb)
     (h : g.left ≫ Bb.hom = A.hom ≫ 𝟙 S) :
     differentialSectionsMap g =
       topUnitMap g.left
@@ -114,8 +116,8 @@ theorem differentialSectionsMap_eq_topUnitMap {S : Scheme.{u}} {A Bb : Over S} (
 /-- **The comparison of the pullback sections of `Ω_{X/Y}` with the relative differentials of the
 source.**  For `h : T ⟶ X`, the canonical morphism `h^*Ω_{X/Y} ⟶ Ω_{T/Y}` of Stacks 01UV — for
 the square with upper edge `h` and lower edge `𝟙 Y` — read on global sections. -/
-noncomputable def differentialSectionsComparison {T : Scheme.{u}} (h : T ⟶ X) :
-    Γ((Scheme.Modules.pullback h).obj (Scheme.Hom.relativeDifferentials f), ⊤) ⟶
+noncomputable def differentialSectionsComparison {T : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ X) :
+    Γ((AlgebraicGeometry.Scheme.Modules.pullback h).obj (Scheme.Hom.relativeDifferentials f), ⊤) ⟶
       Γ(Scheme.Hom.relativeDifferentials (h ≫ f), ⊤) :=
   (Scheme.Hom.relativeDifferentialsMap h f (h ≫ f) (𝟙 Y) (by simp)).app ⊤
 
@@ -127,16 +129,16 @@ comparison of iterated pullback with pullback along the composite.
 This is `AlgebraicGeometry.relativeDifferentialsMap_comp_overBase` with the arrows of
 `CategoryTheory.Over Y` written out, and with the comparison of pullbacks moved to the other
 side so that it reads as a naturality square. -/
-theorem relativeDifferentialsMap_comp_pullbackComp {T₀ T₁ : Scheme.{u}} (j : T₀ ⟶ T₁)
+theorem relativeDifferentialsMap_comp_pullbackComp {T₀ T₁ : AlgebraicGeometry.Scheme.{u}} (j : T₀ ⟶ T₁)
     (h₁ : T₁ ⟶ X) :
-    (Scheme.Modules.pullback j).map
+    (AlgebraicGeometry.Scheme.Modules.pullback j).map
           (Scheme.Hom.relativeDifferentialsMap h₁ f (h₁ ≫ f) (𝟙 Y) (by simp)) ≫
         Scheme.Hom.relativeDifferentialsMap j (h₁ ≫ f) ((j ≫ h₁) ≫ f) (𝟙 Y) (by simp) =
-      (Scheme.Modules.pullbackComp j h₁).hom.app (Scheme.Hom.relativeDifferentials f) ≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp j h₁).hom.app (Scheme.Hom.relativeDifferentials f) ≫
         Scheme.Hom.relativeDifferentialsMap (j ≫ h₁) f ((j ≫ h₁) ≫ f) (𝟙 Y) (by simp) := by
-  have hcomp : (Scheme.Modules.pullbackComp j h₁).inv.app
+  have hcomp : (AlgebraicGeometry.Scheme.Modules.pullbackComp j h₁).inv.app
           (Scheme.Hom.relativeDifferentials f) ≫
-        (Scheme.Modules.pullback j).map
+        (AlgebraicGeometry.Scheme.Modules.pullback j).map
             (Scheme.Hom.relativeDifferentialsMap h₁ f (h₁ ≫ f) (𝟙 Y) (by simp)) ≫
           Scheme.Hom.relativeDifferentialsMap j (h₁ ≫ f) ((j ≫ h₁) ≫ f) (𝟙 Y) (by simp) =
       Scheme.Hom.relativeDifferentialsMap (j ≫ h₁) f ((j ≫ h₁) ≫ f) (𝟙 Y) (by simp) :=
@@ -152,7 +154,7 @@ theorem relativeDifferentialsMap_comp_pullbackComp {T₀ T₁ : Scheme.{u}} (j :
 square formed by the two comparisons and the restriction maps of the two presheaves — the
 pullback-sections presheaf of Stacks 03DS of `Ω_{X/Y}` on `CategoryTheory.Over X`, and the
 presheaf of relative differentials of Stacks 08RM on `CategoryTheory.Over Y` — commutes. -/
-theorem differentialSectionsComparison_naturality {T₀ T₁ : Scheme.{u}} (j : T₀ ⟶ T₁)
+theorem differentialSectionsComparison_naturality {T₀ T₁ : AlgebraicGeometry.Scheme.{u}} (j : T₀ ⟶ T₁)
     (h₁ : T₁ ⟶ X) :
     differentialSectionsComparison f h₁ ≫
         topUnitMap j
@@ -174,7 +176,7 @@ an equation `j ≫ h₁ = h₀`, not the composite `j ≫ h₁` itself; this is
 `AlgebraicGeometry.differentialSectionsComparison_naturality` transported along that equation,
 in the same way that `AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialsMap_of_etale_eq`
 restates Stacks 04BX at an arbitrary spelling. -/
-theorem differentialSectionsComparison_naturality' {T₀ T₁ : Scheme.{u}} (j : T₀ ⟶ T₁)
+theorem differentialSectionsComparison_naturality' {T₀ T₁ : AlgebraicGeometry.Scheme.{u}} (j : T₀ ⟶ T₁)
     (h₁ : T₁ ⟶ X) (h₀ : T₀ ⟶ X) (hj : j ≫ h₁ = h₀) :
     differentialSectionsComparison f h₁ ≫
         topUnitMap j
@@ -189,12 +191,12 @@ theorem differentialSectionsComparison_naturality' {T₀ T₁ : Scheme.{u}} (j :
 /-- **Stacks 04BX on global sections.**  For an étale `h : T ⟶ X` the comparison of the pullback
 sections of `Ω_{X/Y}` with the global relative differentials of `T` over `Y` is an isomorphism,
 because the canonical morphism `h^*Ω_{X/Y} ⟶ Ω_{T/Y}` it is the sections of already is. -/
-instance isIso_differentialSectionsComparison {T : Scheme.{u}} (h : T ⟶ X) [Etale h] :
+instance isIso_differentialSectionsComparison {T : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ X) [AlgebraicGeometry.Etale h] :
     IsIso (differentialSectionsComparison f h) := by
   have : IsIso (Scheme.Hom.relativeDifferentialsMap h f (h ≫ f) (𝟙 Y)
       (show h ≫ f = (h ≫ f) ≫ 𝟙 Y from by simp)) :=
     Scheme.Hom.isIso_relativeDifferentialsMap_of_etale_eq h f (h ≫ f) rfl
-  exact inferInstanceAs (IsIso (Scheme.Modules.Hom.app
+  exact inferInstanceAs (IsIso (AlgebraicGeometry.Scheme.Modules.Hom.app
     (Scheme.Hom.relativeDifferentialsMap h f (h ≫ f) (𝟙 Y) (by simp)) ⊤))
 
 /-- **The comparison of Stacks 04BX on global sections, as an isomorphism**
@@ -205,15 +207,15 @@ It is taken as the global sections of the module isomorphism
 `CategoryTheory.asIso` of the comparison, so that *both* of its directions are the sections of
 a morphism of `𝒪_T`-modules and are therefore `Γ(T, 𝒪_T)`-linear.  Linearity of the inverse is
 what carries the Leibniz rule across the comparison. -/
-noncomputable def differentialSectionsComparisonIso {T : Scheme.{u}} (h : T ⟶ X) [Etale h] :
-    Γ((Scheme.Modules.pullback h).obj (Scheme.Hom.relativeDifferentials f), ⊤) ≅
+noncomputable def differentialSectionsComparisonIso {T : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ X) [AlgebraicGeometry.Etale h] :
+    Γ((AlgebraicGeometry.Scheme.Modules.pullback h).obj (Scheme.Hom.relativeDifferentials f), ⊤) ≅
       Γ(Scheme.Hom.relativeDifferentials (h ≫ f), ⊤) :=
   sectionsTopIso (Scheme.Hom.etaleRelativeDifferentialsIso h f (h ≫ f) rfl)
 
 /-- The forward map of `AlgebraicGeometry.differentialSectionsComparisonIso` is the comparison
 map `AlgebraicGeometry.differentialSectionsComparison`. -/
 @[simp]
-theorem differentialSectionsComparisonIso_hom {T : Scheme.{u}} (h : T ⟶ X) [Etale h] :
+theorem differentialSectionsComparisonIso_hom {T : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ X) [AlgebraicGeometry.Etale h] :
     (differentialSectionsComparisonIso f h).hom = differentialSectionsComparison f h :=
   rfl
 
@@ -226,52 +228,52 @@ isomorphism `Γ(T, Ω_{T/Y}) ≅ Γ(T, h⁺Ω_{X/Y})` of Stacks 04BX.
 Over the objects of the small étale site of `X` these are the values of the `Y_étale`-derivation
 `d^a : 𝒪_{X_étale} ⟶ (Ω_{X/Y})^a` whose existence is the first half of the proof of
 Stacks 04CS. -/
-noncomputable def etaleAssociatedDerivation {T : Scheme.{u}} (h : T ⟶ X) [Etale h] :
+noncomputable def etaleAssociatedDerivation {T : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ X) [AlgebraicGeometry.Etale h] :
     Γ(T, (⊤ : T.Opens)) →+
-      ToType Γ((Scheme.Modules.pullback h).obj (Scheme.Hom.relativeDifferentials f), ⊤) :=
-  (Scheme.Modules.Hom.app
+      ToType Γ((AlgebraicGeometry.Scheme.Modules.pullback h).obj (Scheme.Hom.relativeDifferentials f), ⊤) :=
+  (AlgebraicGeometry.Scheme.Modules.Hom.app
       (Scheme.Hom.etaleRelativeDifferentialsIso h f (h ≫ f) rfl).inv ⊤).hom.comp
     (Scheme.Hom.universalRelativeDerivation (h ≫ f)).d
 
 /-- `AlgebraicGeometry.etaleAssociatedDerivation` is the universal derivation `d_{T/Y}` followed
 by the inverse of the comparison of Stacks 04BX. -/
-theorem etaleAssociatedDerivation_apply {T : Scheme.{u}} (h : T ⟶ X) [Etale h]
+theorem etaleAssociatedDerivation_apply {T : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ X) [AlgebraicGeometry.Etale h]
     (a : Γ(T, (⊤ : T.Opens))) :
     etaleAssociatedDerivation f h a =
-      Scheme.Modules.Hom.app
+      AlgebraicGeometry.Scheme.Modules.Hom.app
           (Scheme.Hom.etaleRelativeDifferentialsIso h f (h ≫ f) rfl).inv ⊤
         ((Scheme.Hom.universalRelativeDerivation (h ≫ f)).d a) :=
   rfl
 
 /-- `d^a` vanishes on a function whose universal `Y`-derivation vanishes. -/
-private theorem etaleAssociatedDerivation_eq_zero_of_d_eq_zero {T : Scheme.{u}} (h : T ⟶ X)
-    [Etale h] {a : Γ(T, (⊤ : T.Opens))}
+private theorem etaleAssociatedDerivation_eq_zero_of_d_eq_zero {T : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ X)
+    [AlgebraicGeometry.Etale h] {a : Γ(T, (⊤ : T.Opens))}
     (ha : (Scheme.Hom.universalRelativeDerivation (h ≫ f)).d a = 0) :
     etaleAssociatedDerivation f h a = 0 :=
   Eq.trans (congrArg
-    (Scheme.Modules.Hom.app
+    (AlgebraicGeometry.Scheme.Modules.Hom.app
       (Scheme.Hom.etaleRelativeDifferentialsIso h f (h ≫ f) rfl).inv (⊤ : T.Opens)) ha)
     (map_zero _)
 
 /-- **The Leibniz rule for `d^a` over an étale scheme.**  It is the Leibniz rule for the
 universal `Y`-derivation of `T`, carried across the comparison of Stacks 04BX by the
 `Γ(T, 𝒪_T)`-linearity of its inverse. -/
-theorem etaleAssociatedDerivation_mul {T : Scheme.{u}} (h : T ⟶ X) [Etale h]
+theorem etaleAssociatedDerivation_mul {T : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ X) [AlgebraicGeometry.Etale h]
     (a b : Γ(T, (⊤ : T.Opens))) :
     etaleAssociatedDerivation f h (a * b) =
       a • etaleAssociatedDerivation f h b + b • etaleAssociatedDerivation f h a := by
   refine Eq.trans (congrArg
-    (Scheme.Modules.Hom.app
+    (AlgebraicGeometry.Scheme.Modules.Hom.app
       (Scheme.Hom.etaleRelativeDifferentialsIso h f (h ≫ f) rfl).inv (⊤ : T.Opens))
     ((Scheme.Hom.universalRelativeDerivation (h ≫ f)).d_mul a b)) ?_
   refine Eq.trans (map_add _ _ _) ?_
   exact congrArg₂ (· + ·)
-    (Scheme.Modules.Hom.app_smul _ a _) (Scheme.Modules.Hom.app_smul _ b _)
+    (AlgebraicGeometry.Scheme.Modules.Hom.app_smul _ a _) (AlgebraicGeometry.Scheme.Modules.Hom.app_smul _ b _)
 
 /-- **`d^a` annihilates the global functions pulled back from `Y`.**  Over an étale `h : T ⟶ X`
 this is the corresponding property of the universal `Y`-derivation of `T`, which holds because
 that derivation is taken relative to `(h ≫ f)⁻¹𝒪_Y`. -/
-theorem etaleAssociatedDerivation_appTop_eq_zero {T : Scheme.{u}} (h : T ⟶ X) [Etale h]
+theorem etaleAssociatedDerivation_appTop_eq_zero {T : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ X) [AlgebraicGeometry.Etale h]
     (b : Γ(Y, (⊤ : Y.Opens))) :
     etaleAssociatedDerivation f h ((h ≫ f).appTop.hom b) = 0 :=
   etaleAssociatedDerivation_eq_zero_of_d_eq_zero f h
@@ -281,8 +283,8 @@ theorem etaleAssociatedDerivation_appTop_eq_zero {T : Scheme.{u}} (h : T ⟶ X) 
 /-- The comparison of Stacks 04BX recovers the universal derivation `d_{T/Y}` from the value of
 `d^a`, since the two differ by the inverse of that comparison. -/
 @[simp]
-theorem differentialSectionsComparison_etaleAssociatedDerivation {T : Scheme.{u}} (h : T ⟶ X)
-    [Etale h] (a : Γ(T, (⊤ : T.Opens))) :
+theorem differentialSectionsComparison_etaleAssociatedDerivation {T : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ X)
+    [AlgebraicGeometry.Etale h] (a : Γ(T, (⊤ : T.Opens))) :
     differentialSectionsComparison f h (etaleAssociatedDerivation f h a) =
       (Scheme.Hom.universalRelativeDerivation (h ≫ f)).d a :=
   (differentialSectionsComparisonIso f h).inv_hom_id_apply
@@ -290,7 +292,7 @@ theorem differentialSectionsComparison_etaleAssociatedDerivation {T : Scheme.{u}
 
 /-- **`d^a` annihilates the constants.**  The universal derivation does, and `d^a` is the
 universal derivation followed by an additive map. -/
-theorem etaleAssociatedDerivation_one {T : Scheme.{u}} (h : T ⟶ X) [Etale h] :
+theorem etaleAssociatedDerivation_one {T : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ X) [AlgebraicGeometry.Etale h] :
     etaleAssociatedDerivation f h 1 = 0 :=
   etaleAssociatedDerivation_eq_zero_of_d_eq_zero f h
     ((Scheme.Hom.universalRelativeDerivation (h ≫ f)).d_one _)
@@ -301,7 +303,7 @@ comorphism of `h ≫ f`.  This is the vanishing of the universal `Y`-derivation 
 sections, which holds because that derivation is taken relative to `(h ≫ f)⁻¹𝒪_Y`.
 
 `AlgebraicGeometry.etaleAssociatedDerivation_appTop_eq_zero` is the case `W = ⊤`. -/
-theorem etaleAssociatedDerivation_appLE_eq_zero {T : Scheme.{u}} (h : T ⟶ X) [Etale h]
+theorem etaleAssociatedDerivation_appLE_eq_zero {T : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ X) [AlgebraicGeometry.Etale h]
     (W : Y.Opens) (e : (⊤ : T.Opens) ≤ (h ≫ f) ⁻¹ᵁ W) (b : Γ(Y, W)) :
     etaleAssociatedDerivation f h (((h ≫ f).appLE W ⊤ e).hom b) = 0 := by
   refine etaleAssociatedDerivation_eq_zero_of_d_eq_zero f h ?_
@@ -319,8 +321,8 @@ morphism of presheaves on the small étale site of `X`.  The two ingredients are
 of the comparison of Stacks 04BX and the characterizing property of the canonical morphism of
 Stacks 01UV, which says that the canonical morphism carries `d_{T₁/Y} x` to `d_{T₀/Y}` of the
 restriction of `x`. -/
-theorem etaleAssociatedDerivation_naturality {T₀ T₁ : Scheme.{u}} (j : T₀ ⟶ T₁)
-    (h₁ : T₁ ⟶ X) (h₀ : T₀ ⟶ X) (hj : j ≫ h₁ = h₀) [Etale h₁] [Etale h₀]
+theorem etaleAssociatedDerivation_naturality {T₀ T₁ : AlgebraicGeometry.Scheme.{u}} (j : T₀ ⟶ T₁)
+    (h₁ : T₁ ⟶ X) (h₀ : T₀ ⟶ X) (hj : j ≫ h₁ = h₀) [AlgebraicGeometry.Etale h₁] [AlgebraicGeometry.Etale h₀]
     (x : Γ(T₁, (⊤ : T₁.Opens))) :
     etaleAssociatedDerivation f h₀ (j.appTop.hom x) =
       pullbackSectionsMap (Scheme.Hom.relativeDifferentials f)
@@ -344,3 +346,4 @@ theorem etaleAssociatedDerivation_naturality {T₀ T₁ : Scheme.{u}} (j : T₀ 
 end AlgebraicGeometry
 
 end
+end Stacks

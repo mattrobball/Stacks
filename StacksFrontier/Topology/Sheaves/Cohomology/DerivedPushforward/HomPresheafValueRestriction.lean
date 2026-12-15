@@ -126,21 +126,21 @@ attribute [local instance 10000] HasDerivedCategory.standard
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory C]
 
 /-- **Normalising the degree-zero shift commutes with the K-injective identification.** -/
-theorem homotopyHomDerivedCategoryEquiv_shiftFunctorZero (K I : CochainComplex C ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.homotopyHomDerivedCategoryEquiv_shiftFunctorZero (K I : CochainComplex C ℤ)
     [I.IsKInjective] [(I⟦(0 : ℤ)⟧).IsKInjective]
     (θ : (HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj K ⟶
       (HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj (I⟦(0 : ℤ)⟧)) :
-    homotopyHomDerivedCategoryEquiv K I
+    Stacks.AlgebraicGeometry.RingedSite.homotopyHomDerivedCategoryEquiv K I
         (Linear.homCongr ℤ (Iso.refl _)
           ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).mapIso
             ((shiftFunctorZero (CochainComplex C ℤ) ℤ).app I)) θ) =
       Linear.homCongr ℤ (Iso.refl _)
           ((shiftFunctorZero (DerivedCategory C) ℤ).app (DerivedCategory.Q.obj I))
         (Linear.homCongr ℤ (Iso.refl _) ((DerivedCategory.Q.commShiftIso (0 : ℤ)).app I)
-          (homotopyHomDerivedCategoryEquiv K (I⟦(0 : ℤ)⟧) θ)) := by
+          (Stacks.AlgebraicGeometry.RingedSite.homotopyHomDerivedCategoryEquiv K (I⟦(0 : ℤ)⟧) θ)) := by
   simp only [Linear.homCongr_apply, Iso.refl_inv, Category.id_comp, Functor.mapIso_hom,
     Iso.app_hom, Category.assoc]
-  have h := homotopyHomDerivedCategoryEquiv_naturality (I := I⟦(0 : ℤ)⟧) (I' := I) (𝟙 K)
+  have h := Stacks.AlgebraicGeometry.RingedSite.homotopyHomDerivedCategoryEquiv_naturality (I := I⟦(0 : ℤ)⟧) (I' := I) (𝟙 K)
     ((shiftFunctorZero (CochainComplex C ℤ) ℤ).hom.app I) θ
   simp only [CategoryTheory.Functor.map_id, Category.id_comp,
     Stacks.DerivedCategoryComparisons.Q_map_shiftFunctorZero_hom_app] at h
@@ -151,7 +151,7 @@ end AlgebraicGeometry.RingedSite
 
 namespace Stacks.SheafOfModules
 
-open TopologicalSpace _root_.Stacks.AlgebraicGeometry
+open _root_.TopologicalSpace _root_.Stacks.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 

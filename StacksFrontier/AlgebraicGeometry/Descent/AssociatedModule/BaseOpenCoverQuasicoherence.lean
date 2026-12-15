@@ -59,17 +59,19 @@ rather than looked up: `AlgebraicGeometry.BigFppfOver.hasWeakSheafify_over` and
 * [Stacks Project, Tag 03FH](https://stacks.math.columbia.edu/tag/03FH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Abelian presheaves on each of the five big sites of `S` have a left exact sheafification,
 the big category of schemes over `S` being essentially small. -/
@@ -225,12 +227,13 @@ the sense of Modules on Sites, Definition 03DL (6). -/
 @[stacks 03DV "part (1), every τ"]
 public theorem isQuasicoherentOnSite_baseAssociatedModule_of_isQuasicoherent (τ : SiteKind)
     (𝓕 : S.Modules) (h : SheafOfModules.IsQuasicoherent (R := S.ringCatSheaf) 𝓕) :
-    ((baseAssociatedModule B S hS τ).obj 𝓕).IsQuasicoherentOnSite :=
-  (baseQuasicoherentDataAssociatedModule B S hS τ
-    h.nonempty_quasicoherentData.some).isQuasicoherentOnSite
+    (SheafOfModules.IsQuasicoherentOnSite ((baseAssociatedModule B S hS τ).obj 𝓕)) :=
+  (SheafOfModules.QuasicoherentData.isQuasicoherentOnSite (baseQuasicoherentDataAssociatedModule B S hS τ
+    h.nonempty_quasicoherentData.some))
 
 end BigFppfOver
 
 end AlgebraicGeometry
 
 end
+end Stacks

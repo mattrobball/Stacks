@@ -51,15 +51,17 @@ nothing about another, and the consumers of Tag 0DJ8 work at a locally small mod
 * [The Stacks Project, Tag 0DJ8](https://stacks.math.columbia.edu/tag/0DJ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Functor
 open CochainComplex.DerivedExtensionScalars
 open scoped TensorProduct ChangeOfRings
 
 universe u w
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 section Congr
 
@@ -122,8 +124,8 @@ variable {R A R' A' R₂ A₂ R₃ A₃ : Type u}
   [CommRing R] [CommRing A] [CommRing R'] [CommRing A']
   [CommRing R₂] [CommRing A₂] [CommRing R₃] [CommRing A₃]
   [Algebra R R₂] [Algebra A A₂]
-  (SR : Submonoid R) [IsLocalization SR R₂]
-  (SA : Submonoid A) [IsLocalization SA A₂]
+  (SR : Submonoid R) [_root_.IsLocalization SR R₂]
+  (SA : Submonoid A) [_root_.IsLocalization SA A₂]
   (a : R →+* A) (b : R →+* R') (c : A →+* A') (d : R' →+* A')
   (e : R' →+* R₃) (v : A' →+* A₃)
   (a₂ : R₂ →+* A₂) (b₂ : R₂ →+* R₃) (c₂ : A₂ →+* A₃) (t : R₃ →+* A₃)
@@ -170,3 +172,4 @@ end Joined
 end RingTheory.TorIndependence
 
 end
+end Stacks

@@ -55,7 +55,7 @@ exactly when the other is.
 
 Only the direction from the source to the target is used below, but the hypothesis is symmetric
 and both readings cost the same, so the biconditional is recorded. -/
-theorem acyclic_iff_of_quasiIso {E : Type*} [Category E] [Abelian E]
+theorem _root_.Stacks.HomologicalComplex.acyclic_iff_of_quasiIso {E : Type*} [Category E] [Abelian E]
     {K L : CochainComplex E ℤ} (f : K ⟶ L) (hf : QuasiIso f) :
     K.Acyclic ↔ L.Acyclic :=
   forall_congr' fun n ↦ by
@@ -80,12 +80,12 @@ The two hypotheses on `K` are used once each and in different variables of `F`. 
 makes `Tot(F(-, K))` carry the quasi-isomorphism `q : P ⟶ G` to a quasi-isomorphism, along
 which that acyclicity transports to `Tot(F(G, K))`. Neither hypothesis can be dropped, and no
 constraint on `G` is needed beyond the existence of `q`. -/
-theorem acyclic_totalComplex_of_kFlat_of_acyclic
-    {K : CochainComplex B ℤ} (hK : KFlat F K) (hKac : K.Acyclic)
-    {G P : CochainComplex A ℤ} (q : P ⟶ G) (hq : QuasiIso q) (hP : KFlatLeft F P) :
-    (totalComplex F G K).Acyclic :=
-  (HomologicalComplex.acyclic_iff_of_quasiIso _
-    (quasiIso_of_kFlat F K hK q hq)).1 (hP K hKac)
+theorem _root_.Stacks.CochainComplex.KFlatBifunctor.acyclic_totalComplex_of_kFlat_of_acyclic
+    {K : CochainComplex B ℤ} (hK : Stacks.CochainComplex.KFlatBifunctor.KFlat F K) (hKac : K.Acyclic)
+    {G P : CochainComplex A ℤ} (q : P ⟶ G) (hq : QuasiIso q) (hP : Stacks.CochainComplex.KFlatBifunctor.KFlatLeft F P) :
+    (Stacks.CochainComplex.KFlatBifunctor.totalComplex F G K).Acyclic :=
+  (Stacks.HomologicalComplex.acyclic_iff_of_quasiIso _
+    (Stacks.CochainComplex.KFlatBifunctor.quasiIso_of_kFlat F K hK q hq)).1 (hP K hKac)
 
 end CochainComplex.KFlatBifunctor
 

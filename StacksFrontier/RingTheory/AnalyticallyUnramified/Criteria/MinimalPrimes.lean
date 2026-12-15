@@ -75,7 +75,7 @@ namespace Stacks.AnalyticallyUnramified.MinimalPrimeCriterion
 
 open Stacks.AnalyticallyUnramified.CuttingCriterion
 
-open IsLocalRing TensorProduct
+open _root_.IsLocalRing TensorProduct
 
 /-! ### Base change of ideals along a flat algebra
 
@@ -633,12 +633,12 @@ The first conjunct is parts (1), (2) and (3) of the source, the forward directio
 (2) and the converse being (3); the second conjunct is part (4), and part (5) is that conjunct
 with `[IsDomain R]` adjoined. -/
 @[stacks 032Y]
-public theorem isAnalyticallyUnramified_iff_minimalPrimes_and_isN1 (R : Type*) [CommRing R]
+public theorem _root_.Stacks.isAnalyticallyUnramified_iff_minimalPrimes_and_isN1 (R : Type*) [CommRing R]
     [IsLocalRing R] [IsNoetherianRing R] :
-    (IsAnalyticallyUnramified R ↔
+    (Stacks.IsAnalyticallyUnramified R ↔
         IsReduced R ∧
-          ∀ q ∈ minimalPrimes R, ∀ [IsLocalRing (R ⧸ q)], IsAnalyticallyUnramified (R ⧸ q)) ∧
-      (IsAnalyticallyUnramified R → IsN1 R) :=
+          ∀ q ∈ minimalPrimes R, ∀ [IsLocalRing (R ⧸ q)], Stacks.IsAnalyticallyUnramified (R ⧸ q)) ∧
+      (Stacks.IsAnalyticallyUnramified R → Stacks.IsN1 R) :=
   Stacks.AnalyticallyUnramified.MinimalPrimeCriterion.solution R
 
 end

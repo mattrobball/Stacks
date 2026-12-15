@@ -54,7 +54,8 @@ Stacks 0DYL over the base `A`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing Opposite
 
 namespace Deformation
 
@@ -216,6 +217,7 @@ theorem exists_versalCogroupoid [IsNoetherianRing Λ] [Module.Finite Λ k] {F : 
 end Deformation
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -226,19 +228,19 @@ prorepresentable groupoid in functors on `𝒞_Λ`: this is Stacks 0DQW and Stac
 @[stacks 0DR3 "F_{X,k,x₀} has a presentation by a smooth prorepresentable groupoid in functors"]
 theorem hasSmoothPresentation_predeformationCategory
     (D : VersalSituation.{u, w}) {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-    [Module.Finite Λ k] (iΛ : Spec (.of Λ) ⟶ D.S) (hiΛ : AlgebraicGeometry.IsOpenImmersion iΛ)
+    [Module.Finite Λ k] (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ D.S) (hiΛ : AlgebraicGeometry.IsOpenImmersion iΛ)
     (x₀ : D.𝒳.val.val.obj)
     (hx₀ : (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x₀ =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-    (hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
-      QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) :
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    (hfinite : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
+      AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) :
     letI := (Deformation.Artin.predeformationCategory iΛ
       (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion) x₀ hx₀).category
     Deformation.HasSmoothPresentation
       (Deformation.Artin.predeformationCategory iΛ
         (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion) x₀ hx₀).projection := by
-  have : IsNoetherianRing Λ := (isLocallyNoetherian_Spec (R := CommRingCat.of Λ)).mp
-    (isLocallyNoetherian_of_isOpenImmersion iΛ)
+  have : IsNoetherianRing Λ := (AlgebraicGeometry.isLocallyNoetherian_Spec (R := CommRingCat.of Λ)).mp
+    (AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion iΛ)
   exact (Deformation.hasSmoothPresentation_iff_isFiniteDimensionalDeformationCategory _).mpr
     (isFiniteDimensionalDeformationCategory_of_versalSituation D iΛ hiΛ x₀ hx₀ hfinite)
 
@@ -264,12 +266,12 @@ equivalence [A|_{𝒞_Λ}/B|_{𝒞_Λ}] → F induced by ξ, the equivalence [A/
 category, and A a versal ring to 𝒳 at x₀"]
 theorem exists_versalCogroupoid_predeformationCategory
     (D : VersalSituation.{u, w}) {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-    [Module.Finite Λ k] (iΛ : Spec (.of Λ) ⟶ D.S) (hiΛ : AlgebraicGeometry.IsOpenImmersion iΛ)
+    [Module.Finite Λ k] (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ D.S) (hiΛ : AlgebraicGeometry.IsOpenImmersion iΛ)
     (x₀ : D.𝒳.val.val.obj)
     (hx₀ : (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x₀ =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-    (hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
-      QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) :
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    (hfinite : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
+      AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) :
     let C := Deformation.Artin.predeformationCategory iΛ
       (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion) x₀ hx₀
     letI := C.category
@@ -295,8 +297,8 @@ theorem exists_versalCogroupoid_predeformationCategory
         (Deformation.FormalObject.projection (p := C.projection))) ∧
       IsVersalRingAt D iΛ hiΛ x₀ hx₀ hfinite P.objects := by
   intro C hp
-  have : IsNoetherianRing Λ := (isLocallyNoetherian_Spec (R := CommRingCat.of Λ)).mp
-    (isLocallyNoetherian_of_isOpenImmersion iΛ)
+  have : IsNoetherianRing Λ := (AlgebraicGeometry.isLocallyNoetherian_Spec (R := CommRingCat.of Λ)).mp
+    (AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion iΛ)
   obtain ⟨ξ, hξ, P, hPo, heG, hs, ht, hc, hE, hÊ⟩ := Deformation.exists_versalCogroupoid
     C.projection hp
     (isFiniteDimensionalDeformationCategory_of_versalSituation D iΛ hiΛ x₀ hx₀ hfinite)
@@ -305,3 +307,4 @@ theorem exists_versalCogroupoid_predeformationCategory
   exact isVersalRingAt_base D iΛ hiΛ x₀ hx₀ hfinite ξ hξ
 
 end AlgebraicGeometry.Stack
+end Stacks

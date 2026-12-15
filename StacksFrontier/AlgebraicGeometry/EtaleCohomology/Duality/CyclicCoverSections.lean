@@ -50,7 +50,7 @@ def homUnitSheafEquiv (F : EtaleModules.{u, 0} (ZMod ℓ) Y) :
 def unitSheafSectionsEquiv :
     (unitSheaf (X := Y) ℓ).obj.obj (op (etaleSiteTerminal Y)) ≃
       LocallyConstant Y (ULift.{u + 1} (ZMod ℓ)) :=
-  (((sheafToPresheaf _ _).mapIso (smallEtaleConstantSheafIsoLocallyConstantMapsModule.{u, 0}
+  (((sheafToPresheaf _ _).mapIso (AlgebraicGeometry.smallEtaleConstantSheafIsoLocallyConstantMapsModule.{u, 0}
     (ZMod ℓ) Y (ModuleCat.of (ZMod ℓ) (ULift.{u + 1} (ZMod ℓ))))).app
       (op (etaleSiteTerminal Y))).toLinearEquiv.toEquiv
 
@@ -137,7 +137,7 @@ theorem exists_comp_cokernelPowLift_shift_and_cancel {j : ℕ} (hj : j ≤ ℓ) 
   have : PreservesFilteredColimitsOfSize.{u + 1, u + 1} (forget (ModuleCat.{u + 1, 0} (ZMod ℓ))) :=
     etaleModules_preservesFilteredColimits_forget.{u} (ZMod ℓ)
   have : GrothendieckTopology.HasEnoughPoints.{u + 1} X.smallEtaleTopology :=
-    Scheme.hasEnoughPoints_smallEtaleTopology.{0, u} X
+    AlgebraicGeometry.Scheme.hasEnoughPoints_smallEtaleTopology.{0, u} X
   obtain ⟨P, _, hP⟩ :=
     GrothendieckTopology.HasEnoughPoints.exists_objectProperty X.smallEtaleTopology
   let Φ : P.FullSubcategory → EtaleModules.{u, 0} (ZMod ℓ) X ⥤ ModuleCat.{u + 1} (ZMod ℓ) :=
@@ -171,7 +171,7 @@ theorem extClass_eq_zero_of_comp_ne_zero [ConnectedSpace X] (e : unitSheaf ℓ �
     (AddSubgroup.eq_bot_or_eq_top_of_prime_card _).resolve_left
       (mt AddSubgroup.zmultiples_eq_bot.1 he)
   obtain ⟨k, hk⟩ := AddSubgroup.mem_zmultiples_iff.1 (htop ▸ AddSubgroup.mem_top (𝟙 _))
-  exact hS.extClass_eq_zero_of_comp_eq_id (k • e) ((Preadditive.zsmul_comp _ _ _).trans hk)
+  exact (CategoryTheory.ShortComplex.ShortExact.extClass_eq_zero_of_comp_eq_id hS (k • e) ((Preadditive.zsmul_comp _ _ _).trans hk))
 
 include hS in
 /-- **A section killed by `s²` is killed by `s`**, for a nonsplit extension on a connected

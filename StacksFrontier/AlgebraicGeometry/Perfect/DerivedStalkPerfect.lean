@@ -88,13 +88,15 @@ statements they are instances of.
 * [Stacks Project, Tag 0BCI](https://stacks.math.columbia.edu/tag/0BCI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 universe u d
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 /-- **A basis survives restriction of scalars along an isomorphism of rings.** If `N` is a module
 over `S` with basis `b` and `e : R ≃+* S`, then `b` is a basis of `N` read as an `R`-module
@@ -105,7 +107,7 @@ def basisRestrictScalars {R S : Type u} [Ring R] [Ring S] (e : R ≃+* S) {ι : 
   have b' : Module.Basis ι S ((ModuleCat.restrictScalars e.toRingHom).obj N) := b
   b'.mapCoeffs e.symm fun c m => congrArg (fun r : S => r • (m : N)) (e.apply_symm_apply c)
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- **The stalk of a direct summand of a finite free `𝒪_X`-module is finite free.** On a ringed
 space whose structure-sheaf stalks are local rings, the stalk at `x` of an `𝒪_X`-module that is a
@@ -132,7 +134,7 @@ theorem exists_basis_moduleStalk_of_isDirectSummandOfFiniteFree
 functor on `𝒪_X`-modules is valued in modules over the `RingCat`-valued stalk of the structure
 sheaf of rings; this composes it with restriction of scalars along an isomorphism `ε` of `R` with
 that stalk ring, so that it is valued in `R`-modules. -/
-abbrev moduleStalkOver (X : RingedSpace.{u, u}) (x : X.carrier) {R : Type u} [Ring R]
+abbrev moduleStalkOver (X : AlgebraicGeometry.RingedSpace.{u, u}) (x : X.carrier) {R : Type u} [Ring R]
     (ε : R ≃+* ringCatStalk X x) : OXMod.{u, u} X ⥤ ModuleCat.{u} R :=
   moduleStalkFunctor X x ⋙ ModuleCat.restrictScalars ε.toRingHom
 
@@ -175,7 +177,7 @@ theorem isPerfect_of_isStrictlyPerfect_model
 /-- The isomorphism of a ring `R` with the stalk ring of the open subspace `X|_U` at a point `x`
 of `U`, obtained from an isomorphism `ε` of `R` with the stalk ring of `X` at `x` and the
 comparison `AlgebraicGeometry.RingedSpace.restrictModulesStalkRingIso` of the two stalk rings. -/
-def stalkRestrictRingEquiv (X : RingedSpace.{u, u}) (U : Opens X.carrier) {x : X.carrier}
+def stalkRestrictRingEquiv (X : AlgebraicGeometry.RingedSpace.{u, u}) (U : Opens X.carrier) {x : X.carrier}
     (hx : x ∈ U) {R : Type u} [Ring R] (ε : R ≃+* ringCatStalk X x) :
     R ≃+* ringCatStalk (X.restrict U.isOpenEmbedding) ⟨x, hx⟩ :=
   ε.trans (restrictModulesStalkRingIso X U hx).ringCatIsoToRingEquiv.symm
@@ -184,7 +186,7 @@ def stalkRestrictRingEquiv (X : RingedSpace.{u, u}) (U : Opens X.carrier) {x : X
 `R` is taking its stalk at `x` on `X` over `R`.** This is
 `AlgebraicGeometry.RingedSpace.restrictModulesStalkNatIso` with the two restrictions of scalars
 that occur on its right-hand side composed into one. -/
-def restrictModuleStalkOverIso (X : RingedSpace.{u, u}) (U : Opens X.carrier)
+def restrictModuleStalkOverIso (X : AlgebraicGeometry.RingedSpace.{u, u}) (U : Opens X.carrier)
     {x : X.carrier} (hx : x ∈ U) {R : Type u} [Ring R] (ε : R ≃+* ringCatStalk X x) :
     StrictlyPerfect.restrictModules.{u, u, u} X U ⋙
         moduleStalkOver (X.restrict U.isOpenEmbedding) ⟨x, hx⟩
@@ -245,7 +247,7 @@ theorem isPerfect_moduleStalkOver_of_isPerfect
   refine isPerfect_of_isStrictlyPerfect_model (X := X.restrict (U i).isOpenEmbedding)
     ⟨x, hxi⟩
     (stalkRestrictRingEquiv X (U i) hxi ε) P hP _ ?_
-  exact (Functor.mapDerivedCategoryCongr eV).app K ≪≫
+  exact (CategoryTheory.Functor.mapDerivedCategoryCongr eV).app K ≪≫
     (moduleStalkOver X x ε).mapDerivedCategory.mapIso eEK.symm ≪≫
     (moduleStalkOver X x ε).mapDerivedCategoryFactors.app E ≪≫
     DerivedCategory.Q.mapIso ((Functor.mapHomologicalComplexCompIso
@@ -271,3 +273,4 @@ theorem isPerfect_moduleStalk_of_isPerfect
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

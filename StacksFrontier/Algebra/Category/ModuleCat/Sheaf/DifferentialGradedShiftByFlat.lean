@@ -26,18 +26,20 @@ module as soon as `P` is, and K-flat as soon as `P` is.
 * [Stacks Project, Tag 0FRM](https://stacks.math.columbia.edu/tag/0FRM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe t m v u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] {Osharp : Sheaf J CommRingCat.{t}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasSheafify J AddCommGrpCat.{m}]
-  {A : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp)}
+  {A : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 omit [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasSheafify J AddCommGrpCat.{m}] in
 /-- Degree `n` of `P[k]` is degree `p` of `P` whenever `n + k = p`. -/
@@ -83,3 +85,4 @@ theorem isKFlat_shiftBy (P : DifferentialGradedModule.{t, m, m} A) (k : ℤ)
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

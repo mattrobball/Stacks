@@ -49,11 +49,13 @@ on absolute weak normalizations, with the cocone whose leg at stage `n` sends a 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 variable {C : Type*} [Category* C] (G : Cᵒᵖ ⥤ CommRingCat.{u}) (p : ℕ) [Fact p.Prime]
   (hp : ∀ X, (p : G.obj X) = 0)
@@ -74,8 +76,9 @@ theorem frobeniusRingHom_app_apply (X : Cᵒᵖ) (a : G.obj X) :
 end CategoryTheory.Presheaf
 
 namespace AlgebraicGeometry.BigHOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The fppf topology on the big h category -/
 
@@ -89,7 +92,7 @@ instance fppfPrecoverage_isStableUnderBaseChange :
     refine ⟨⟨ι, P, p₁⟩, rfl, ?_⟩
     have hR' : Presieve.ofArrows (fun i ↦ (BigHOver.toScheme B S hS).obj (X i))
         (fun i ↦ (BigHOver.toScheme B S hS).map (f i)) ∈
-          Scheme.fppfPrecoverage ((BigHOver.toScheme B S hS).obj X₀) := by
+          AlgebraicGeometry.Scheme.fppfPrecoverage ((BigHOver.toScheme B S hS).obj X₀) := by
       rwa [PreZeroHypercover.presieve₀_map, hE, Presieve.map_ofArrows] at hEf
     exact Precoverage.mem_coverings_of_isPullback _ hR' _ _ _
       (fun i ↦ (h i).map (BigHOver.toScheme B S hS))
@@ -102,7 +105,7 @@ theorem isSheaf_fppfTopology_iff (F : (BigHOver B S hS)ᵒᵖ ⥤ Type v) :
     Presieve.IsSheaf (fppfTopology B S hS) F ↔
       ∀ (X : BigHOver B S hS) (E : PreZeroHypercover.{u + 1} X),
         (E.map (BigHOver.toScheme B S hS)).presieve₀ ∈
-          Scheme.fppfPrecoverage ((BigHOver.toScheme B S hS).obj X) →
+          AlgebraicGeometry.Scheme.fppfPrecoverage ((BigHOver.toScheme B S hS).obj X) →
         Presieve.IsSheafFor F E.presieve₀ := by
   rw [Precoverage.isSheaf_toGrothendieck_iff_of_isStableUnderBaseChange]
   exact ⟨fun h X E hE ↦ h _ ⟨E, rfl, hE⟩, fun h X R ⟨E, hR, hE⟩ ↦ hR ▸ h X E hE⟩
@@ -110,18 +113,18 @@ theorem isSheaf_fppfTopology_iff (F : (BigHOver B S hS)ᵒᵖ ⥤ Type v) :
 /-! ### The structure sheaf -/
 
 /-- Global functions on schemes satisfy the sheaf condition for every fppf covering family. -/
-theorem isSheafFor_Γ_of_mem_fppfPrecoverage {X : Scheme.{u}} {R : Presieve X}
-    (hR : R ∈ Scheme.fppfPrecoverage X) :
-    Presieve.IsSheafFor (Scheme.Γ.{u} ⋙ CategoryTheory.forget CommRingCat.{u}) R := by
-  let e : yoneda.obj (Spec (CommRingCat.of (MvPolynomial PUnit.{u + 1} (ULift.{u} ℤ)))) ≅
-      Scheme.Γ.{u} ⋙ CategoryTheory.forget CommRingCat.{u} :=
-    NatIso.ofComponents (fun T ↦ ((AffineSpace.toSpecMvPolyIntEquiv PUnit.{u + 1}).trans
+theorem isSheafFor_Γ_of_mem_fppfPrecoverage {X : AlgebraicGeometry.Scheme.{u}} {R : Presieve X}
+    (hR : R ∈ AlgebraicGeometry.Scheme.fppfPrecoverage X) :
+    Presieve.IsSheafFor (AlgebraicGeometry.Scheme.Γ.{u} ⋙ CategoryTheory.forget CommRingCat.{u}) R := by
+  let e : yoneda.obj (AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial PUnit.{u + 1} (ULift.{u} ℤ)))) ≅
+      AlgebraicGeometry.Scheme.Γ.{u} ⋙ CategoryTheory.forget CommRingCat.{u} :=
+    NatIso.ofComponents (fun T ↦ ((AlgebraicGeometry.AffineSpace.toSpecMvPolyIntEquiv PUnit.{u + 1}).trans
       (Equiv.funUnique _ _)).toIso) (by
         intro T T' f
         ext g
-        exact AffineSpace.toSpecMvPolyIntEquiv_comp _ f.unop g _)
+        exact AlgebraicGeometry.AffineSpace.toSpecMvPolyIntEquiv_comp _ f.unop g _)
   exact Presieve.isSheafFor_iso e <| (GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable
-    (J := Scheme.fppfTopology) _).isSheafFor R
+    (J := AlgebraicGeometry.Scheme.fppfTopology) _).isSheafFor R
     (Precoverage.generate_mem_toGrothendieck hR)
 
 /-- The presheaf of global functions on the big h category over `S` is a sheaf for the fppf
@@ -133,7 +136,7 @@ theorem isSheaf_globalFunctions_fppfTopology :
   rw [isSheaf_fppfTopology_iff]
   intro X E hE
   rw [Presieve.IsSheafFor.comp_iff_of_preservesPairwisePullbacks (BigHOver.toScheme B S hS)
-    (Scheme.Γ.{u} ⋙ CategoryTheory.forget CommRingCat.{u}) E.presieve₀,
+    (AlgebraicGeometry.Scheme.Γ.{u} ⋙ CategoryTheory.forget CommRingCat.{u}) E.presieve₀,
     ← PreZeroHypercover.presieve₀_map]
   exact isSheafFor_Γ_of_mem_fppfPrecoverage hE
 
@@ -161,8 +164,8 @@ theorem structureSheafFppf_obj :
 family of morphisms of schemes. -/
 theorem affineCover_map_mem_fppfPrecoverage (X : BigHOver B S hS) :
     ((preZeroHypercoverOfOpenCover (affineCover X)).map (BigHOver.toScheme B S hS)).presieve₀ ∈
-      Scheme.fppfPrecoverage ((BigHOver.toScheme B S hS).obj X) :=
-  Scheme.zariskiPrecoverage_le_fppfPrecoverage _ (by
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((BigHOver.toScheme B S hS).obj X) :=
+  AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fppfPrecoverage _ (by
     simpa [preZeroHypercoverOfOpenCover, PreZeroHypercover.presieve₀, PreZeroHypercover.map]
       using (affineCover X).mem₀)
 
@@ -184,7 +187,7 @@ variable {B S hS}
 affine underlying scheme are equal. -/
 theorem ext_of_isAffine_fppf {T : (BigHOver B S hS)ᵒᵖ ⥤ Type v}
     (hT : Presieve.IsSheaf (fppfTopology B S hS) T) {X : BigHOver B S hS} {x y : T.obj (op X)}
-    (h : ∀ (V : BigHOver B S hS), IsAffine ((BigHOver.toScheme B S hS).obj V) →
+    (h : ∀ (V : BigHOver B S hS), AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj V) →
       ∀ f : V ⟶ X, T.map f.op x = T.map f.op y) : x = y := by
   refine ((isSheaf_fppfTopology_iff B S hS T).mp hT X _
     (affineCover_map_mem_fppfPrecoverage B S hS X)).isSeparatedFor.ext ?_
@@ -194,7 +197,7 @@ theorem ext_of_isAffine_fppf {T : (BigHOver B S hS)ᵒᵖ ⥤ Type v}
 /-- A map of presheaves of sets on the big h category over `S` which is injective on every object
 with affine underlying scheme is locally injective for the fppf topology. -/
 theorem isLocallyInjective_fppf_of_injective_isAffine {P F : (BigHOver B S hS)ᵒᵖ ⥤ Type v}
-    (φ : P ⟶ F) (h : ∀ X : BigHOver B S hS, IsAffine ((BigHOver.toScheme B S hS).obj X) →
+    (φ : P ⟶ F) (h : ∀ X : BigHOver B S hS, AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj X) →
       Function.Injective (φ.app (op X))) :
     Presheaf.IsLocallyInjective (fppfTopology B S hS) φ := by
   refine ⟨fun {X} a b hab ↦ ?_⟩
@@ -209,7 +212,7 @@ theorem isLocallyInjective_fppf_of_injective_isAffine {P F : (BigHOver B S hS)�
 /-- A map of presheaves of sets on the big h category over `S` which is surjective on every
 object with affine underlying scheme is locally surjective for the fppf topology. -/
 theorem isLocallySurjective_fppf_of_surjective_isAffine {P F : (BigHOver B S hS)ᵒᵖ ⥤ Type v}
-    (φ : P ⟶ F) (h : ∀ X : BigHOver B S hS, IsAffine ((BigHOver.toScheme B S hS).obj X) →
+    (φ : P ⟶ F) (h : ∀ X : BigHOver B S hS, AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj X) →
       Function.Surjective (φ.app (op X))) :
     Presheaf.IsLocallySurjective (fppfTopology B S hS) φ := by
   refine ⟨fun {X} s ↦ ?_⟩
@@ -257,20 +260,20 @@ include hSp in
 the absolute weak normalization of every object. -/
 theorem natCast_eq_zero_awn (X : (BigHOver B S hS)ᵒᵖ) :
     (p : (awnRingSheaf B S hS).obj.obj X) = 0 := by
-  have h := congrArg ((BigHOver.toScheme B S hS).obj X.unop).absoluteWeakNormalizationHom.appTop
+  have h := congrArg (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom ((BigHOver.toScheme B S hS).obj X.unop)).appTop
     (natCast_eq_zero_of_isInCharacteristic hSp X.unop)
   rwa [map_natCast, map_zero] at h
 
 /-- The Frobenius `f ↦ f^p` of the presheaf of rings `X ↦ Γ(X, 𝒪_X)` over a scheme over `𝔽_p`. -/
 def frobeniusSections : sectionsRingPresheaf B S hS ⟶ sectionsRingPresheaf B S hS :=
-  Presheaf.frobeniusRingHom (sectionsRingPresheaf B S hS) p
+  CategoryTheory.Presheaf.frobeniusRingHom (sectionsRingPresheaf B S hS) p
     (fun X ↦ natCast_eq_zero_of_isInCharacteristic hSp X.unop)
 
 /-- The Frobenius of `X ↦ Γ(X, 𝒪_X)` raises a function to its `p`-th power. -/
 theorem frobeniusSections_app_apply (X : (BigHOver B S hS)ᵒᵖ)
     (a : (sectionsRingPresheaf B S hS).obj X) :
     (frobeniusSections B S hS p hSp).app X a = a ^ p :=
-  Presheaf.frobeniusRingHom_app_apply _ p _ X a
+  CategoryTheory.Presheaf.frobeniusRingHom_app_apply _ p _ X a
 
 /-- **The Frobenius endomorphism `F : 𝒪 ⟶ 𝒪`, `f ↦ f^p`,** of the structure sheaf of the big fppf
 site over a scheme `S` over `𝔽_p`, as a map of sheaves of rings. -/
@@ -294,7 +297,7 @@ theorem frobeniusSystemFppf_map_succ (n : ℕ) :
 
 /-- The Frobenius `f ↦ f^p` of `X ↦ Γ(Xᵃʷⁿ, 𝒪)`, as a map of presheaves of rings. -/
 def awnRingFrobenius : (awnRingSheaf B S hS).obj ⟶ (awnRingSheaf B S hS).obj :=
-  Presheaf.frobeniusRingHom (awnRingSheaf B S hS).obj p (natCast_eq_zero_awn B S hS p hSp)
+  CategoryTheory.Presheaf.frobeniusRingHom (awnRingSheaf B S hS).obj p (natCast_eq_zero_awn B S hS p hSp)
 
 /-- Over a scheme over `𝔽_p` the Frobenius of `X ↦ Γ(Xᵃʷⁿ, 𝒪)` is an isomorphism of presheaves
 of rings. -/
@@ -305,7 +308,7 @@ instance isIso_awnRingFrobenius : IsIso (awnRingFrobenius B S hS p hSp) := by
   refine (ConcreteCategory.isIso_iff_bijective _).mpr ?_
   have he : ⇑(ConcreteCategory.hom ((awnRingFrobenius B S hS p hSp).app X)) =
       (awnFrobenius B S hS p).app X :=
-    funext fun a ↦ (Presheaf.frobeniusRingHom_app_apply _ p _ X a).trans
+    funext fun a ↦ (CategoryTheory.Presheaf.frobeniusRingHom_app_apply _ p _ X a).trans
       (awnFrobenius_app B S hS p X.unop a).symm
   rw [he]
   exact (isIso_iff_bijective _).mp inferInstance
@@ -315,7 +318,7 @@ is the function. -/
 theorem inv_awnRingFrobenius_app_apply_pow (X : (BigHOver B S hS)ᵒᵖ)
     (a : (awnRingSheaf B S hS).obj.obj X) :
     ((inv (awnRingFrobenius B S hS p hSp)).app X a) ^ p = a := by
-  rw [← Presheaf.frobeniusRingHom_app_apply _ p (natCast_eq_zero_awn B S hS p hSp)]
+  rw [← CategoryTheory.Presheaf.frobeniusRingHom_app_apply _ p (natCast_eq_zero_awn B S hS p hSp)]
   change ((inv (awnRingFrobenius B S hS p hSp)).app X ≫ (awnRingFrobenius B S hS p hSp).app X) a = a
   rw [← NatTrans.comp_app, IsIso.inv_hom_id, NatTrans.id_app, CommRingCat.id_apply]
 
@@ -376,8 +379,8 @@ theorem perfectionCocone_ι_app_hom (n : ℕ) :
 /-- Over an object with affine underlying scheme, two global functions on the absolute weak
 normalization are the stage `n` images of two global functions, for a common `n`. -/
 theorem exists_awnStageFun_eq_pair (X : BigHOver B S hS)
-    (hX : IsAffine ((BigHOver.toScheme B S hS).obj X))
-    (x y : Γ(((BigHOver.toScheme B S hS).obj X).absoluteWeakNormalization, ⊤)) :
+    (hX : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj X))
+    (x y : Γ((AlgebraicGeometry.Scheme.absoluteWeakNormalization ((BigHOver.toScheme B S hS).obj X)), ⊤)) :
     ∃ (n : ℕ) (a b : Γ((BigHOver.toScheme B S hS).obj X, ⊤)),
       awnStageFun B S hS p hSp n X a = x ∧ awnStageFun B S hS p hSp n X b = y := by
   obtain ⟨x', hx'⟩ := (bijective_awnComparison_app B S hS p hSp X).2 x
@@ -449,7 +452,7 @@ theorem existsUnique_awnSections_hom (s : Cocone (frobeniusSystemFppf B S hS p h
     (fun X _ ↦ (bijective_awnComparison_app B S hS p hSp X).1)
   have := isLocallySurjective_fppf_of_surjective_isAffine (awnComparison B S hS p hSp)
     (fun X _ ↦ (bijective_awnComparison_app B S hS p hSp X).2)
-  obtain ⟨χ, hχ, hχu⟩ := Presheaf.existsUnique_hom_of_isLocallyBijective (fppfTopology B S hS)
+  obtain ⟨χ, hχ, hχu⟩ := CategoryTheory.Presheaf.existsUnique_hom_of_isLocallyBijective (fppfTopology B S hS)
     (awnComparison B S hS p hSp) ψ hT
   refine ⟨χ, fun n X a ↦ ?_, fun χ' h' ↦ hχu _ (colimit.hom_ext fun n ↦ ?_)⟩
   · rw [← awnComparison_colimitStage, ← hψ, ← hχ]
@@ -470,8 +473,8 @@ private theorem awnSections_hom_map_op_of_isAffine
     {G : (BigHOver B S hS)ᵒᵖ ⥤ CommRingCat.{u}}
     (hG : Presieve.IsSheaf (fppfTopology B S hS) (G ⋙ CategoryTheory.forget CommRingCat.{u}))
     (χ : awnSections B S hS ⟶ G ⋙ CategoryTheory.forget CommRingCat.{u})
-    (h : ∀ V : BigHOver B S hS, IsAffine ((BigHOver.toScheme B S hS).obj V) →
-      ∀ x y : Γ(((BigHOver.toScheme B S hS).obj V).absoluteWeakNormalization, ⊤),
+    (h : ∀ V : BigHOver B S hS, AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj V) →
+      ∀ x y : Γ((AlgebraicGeometry.Scheme.absoluteWeakNormalization ((BigHOver.toScheme B S hS).obj V)), ⊤),
         χ.app (op V) (μ x y) = μ (χ.app (op V) x) (χ.app (op V) y))
     (X : (BigHOver B S hS)ᵒᵖ) (x y : (awnRingSheaf B S hS).obj.obj X) :
     χ.app X (μ x y) = μ (χ.app X x) (χ.app X y) := by
@@ -491,8 +494,8 @@ over every object with affine underlying scheme is additive. -/
 theorem awnSections_hom_map_add_of_isAffine {G : (BigHOver B S hS)ᵒᵖ ⥤ CommRingCat.{u}}
     (hG : Presieve.IsSheaf (fppfTopology B S hS) (G ⋙ CategoryTheory.forget CommRingCat.{u}))
     (χ : awnSections B S hS ⟶ G ⋙ CategoryTheory.forget CommRingCat.{u})
-    (h : ∀ V : BigHOver B S hS, IsAffine ((BigHOver.toScheme B S hS).obj V) →
-      ∀ x y : Γ(((BigHOver.toScheme B S hS).obj V).absoluteWeakNormalization, ⊤),
+    (h : ∀ V : BigHOver B S hS, AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj V) →
+      ∀ x y : Γ((AlgebraicGeometry.Scheme.absoluteWeakNormalization ((BigHOver.toScheme B S hS).obj V)), ⊤),
         χ.app (op V) (x + y) = χ.app (op V) x + χ.app (op V) y)
     (X : (BigHOver B S hS)ᵒᵖ) (x y : (awnRingSheaf B S hS).obj.obj X) :
     χ.app X (x + y) = χ.app X x + χ.app X y :=
@@ -504,8 +507,8 @@ multiplicative over every object with affine underlying scheme is multiplicative
 theorem awnSections_hom_map_mul_of_isAffine {G : (BigHOver B S hS)ᵒᵖ ⥤ CommRingCat.{u}}
     (hG : Presieve.IsSheaf (fppfTopology B S hS) (G ⋙ CategoryTheory.forget CommRingCat.{u}))
     (χ : awnSections B S hS ⟶ G ⋙ CategoryTheory.forget CommRingCat.{u})
-    (h : ∀ V : BigHOver B S hS, IsAffine ((BigHOver.toScheme B S hS).obj V) →
-      ∀ x y : Γ(((BigHOver.toScheme B S hS).obj V).absoluteWeakNormalization, ⊤),
+    (h : ∀ V : BigHOver B S hS, AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj V) →
+      ∀ x y : Γ((AlgebraicGeometry.Scheme.absoluteWeakNormalization ((BigHOver.toScheme B S hS).obj V)), ⊤),
         χ.app (op V) (x * y) = χ.app (op V) x * χ.app (op V) y)
     (X : (BigHOver B S hS)ᵒᵖ) (x y : (awnRingSheaf B S hS).obj.obj X) :
     χ.app X (x * y) = χ.app X x * χ.app X y :=
@@ -519,8 +522,8 @@ theorem awnSections_hom_map_add_of_isAffine_of_stage
     (χ : awnSections B S hS ⟶ s.pt.obj ⋙ CategoryTheory.forget CommRingCat.{u})
     (hχ : ∀ (n : ℕ) (X : BigHOver B S hS) (a : Γ((BigHOver.toScheme B S hS).obj X, ⊤)),
       χ.app (op X) (awnStageFun B S hS p hSp n X a) = (s.ι.app n).hom.app (op X) a)
-    (X : BigHOver B S hS) (hX : IsAffine ((BigHOver.toScheme B S hS).obj X))
-    (x y : Γ(((BigHOver.toScheme B S hS).obj X).absoluteWeakNormalization, ⊤)) :
+    (X : BigHOver B S hS) (hX : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj X))
+    (x y : Γ((AlgebraicGeometry.Scheme.absoluteWeakNormalization ((BigHOver.toScheme B S hS).obj X)), ⊤)) :
     χ.app (op X) (x + y) = χ.app (op X) x + χ.app (op X) y := by
   obtain ⟨n, a, b, rfl, rfl⟩ := exists_awnStageFun_eq_pair B S hS p hSp X hX x y
   rw [← awnStageFun_add, hχ, hχ, hχ]
@@ -534,8 +537,8 @@ theorem awnSections_hom_map_mul_of_isAffine_of_stage
     (χ : awnSections B S hS ⟶ s.pt.obj ⋙ CategoryTheory.forget CommRingCat.{u})
     (hχ : ∀ (n : ℕ) (X : BigHOver B S hS) (a : Γ((BigHOver.toScheme B S hS).obj X, ⊤)),
       χ.app (op X) (awnStageFun B S hS p hSp n X a) = (s.ι.app n).hom.app (op X) a)
-    (X : BigHOver B S hS) (hX : IsAffine ((BigHOver.toScheme B S hS).obj X))
-    (x y : Γ(((BigHOver.toScheme B S hS).obj X).absoluteWeakNormalization, ⊤)) :
+    (X : BigHOver B S hS) (hX : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj X))
+    (x y : Γ((AlgebraicGeometry.Scheme.absoluteWeakNormalization ((BigHOver.toScheme B S hS).obj X)), ⊤)) :
     χ.app (op X) (x * y) = χ.app (op X) x * χ.app (op X) y := by
   obtain ⟨n, a, b, rfl, rfl⟩ := exists_awnStageFun_eq_pair B S hS p hSp X hX x y
   rw [← awnStageFun_mul, hχ, hχ, hχ]
@@ -599,3 +602,4 @@ def isColimitPerfectionCocone : IsColimit (perfectionCocone B S hS p hSp) where
 end Frobenius
 
 end AlgebraicGeometry.BigHOver
+end Stacks

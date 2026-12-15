@@ -34,8 +34,8 @@ in `Type (max (u + 1) v)`, the sizes at which Stacks 0739 is available on this s
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -49,7 +49,7 @@ namespace Stacks.EtaleCohomology
 /-- Every object of the small étale site of a scheme has a covering by objects with affine
 underlying scheme: the members of an affine open cover of its underlying scheme. -/
 theorem smallEtaleTopology_hasEnoughObjects_isAffine (Y : Scheme.{u}) :
-    Y.smallEtaleTopology.HasEnoughObjects (fun V : Y.Etale => IsAffine V.left) := by
+    (CategoryTheory.GrothendieckTopology.HasEnoughObjects Y.smallEtaleTopology (fun V : Y.Etale => IsAffine V.left)) := by
   intro V
   let C := V.left.affineCover
   let W (k : C.I₀) : Y.Etale := Scheme.Etale.mk (C.f k ≫ V.hom)

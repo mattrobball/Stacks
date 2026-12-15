@@ -137,8 +137,8 @@ end Stacks.PresheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (X : AlgebraicSpaces B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
 
 /-! ### The join of the slice spelling and the relocalization spelling -/
 
@@ -149,28 +149,28 @@ relocalization along `p : A' ⟶ A` is the component of `α` over `Over.mk (Z.ho
 
 Both halves hold by `rfl`, and this is the only statement in the tree that puts them side by
 side. -/
-theorem val_app_homRestr_apply (M N : SheafOfModules.{u} (structureRingSheaf B S hS X))
-    {A A' : SmallEtale B S hS X.obj} (p : A' ⟶ A) (α : M.over A ⟶ N.over A)
+theorem _root_.Stacks.AlgebraicGeometry.Space.val_app_homRestr_apply (M N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X))
+    {A A' : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj} (p : A' ⟶ A) (α : M.over A ⟶ N.over A)
     (Z : (Over A')ᵒᵖ)
-    (x : ((restrFun (smallEtaleStructurePresheaf B S hS X.obj X.property) A').obj M.val).obj Z) :
-    ((homRestr (smallEtaleStructurePresheaf B S hS X.obj X.property) M.val N.val p α.val).app
+    (x : ((Stacks.restrFun (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS X.obj X.property) A').obj M.val).obj Z) :
+    ((Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS X.obj X.property) M.val N.val p α.val).app
         Z).hom x =
       (α.val.app (op (Over.mk (Z.unop.hom ≫ p)))).hom x :=
-  Stacks.PresheafOfModules.homRestr_app_apply (smallEtaleStructurePresheaf B S hS X.obj X.property)
+  Stacks.PresheafOfModules.homRestr_app_apply (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS X.obj X.property)
     M.val N.val p α.val Z x
 
 /-! ### The two relocalizations of the chart transport of `θ` -/
 
 section ChartAlpha
 
-variable (I : IdealSheaves B S hS X.obj X.property)
-    (hIc : IsCartesianOnAffineCharts I.toSheafOfModules)
-    (G F : Modules.{u, u} B S hS X.obj X.property)
-    (θ : (restrictToIdealComplement B S hS X I).obj G ⟶
-      (restrictToIdealComplement B S hS X I).obj F)
-    (hZt : B.Contains (⊤_ Scheme.{u})) (hNo : IsNoetherian B S hS hZt X.obj)
-    (hIq : I.toSheafOfModules.IsQuasicoherentOnSite) (hFq : F.IsQuasicoherentOnSite)
-    (hG : IsCoherent B S hS X.obj X.property G) (A : SmallEtale B S hS X.obj) (k : ℕ)
+variable (I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS X.obj X.property)
+    (hIc : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts I.toSheafOfModules)
+    (G F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (θ : (Stacks.AlgebraicGeometry.Space.restrictToIdealComplement B S hS X I).obj G ⟶
+      (Stacks.AlgebraicGeometry.Space.restrictToIdealComplement B S hS X I).obj F)
+    (hZt : B.Contains (⊤_ Scheme.{u})) (hNo : Stacks.AlgebraicGeometry.Space.IsNoetherian B S hS hZt X.obj)
+    (hIq : (Stacks.SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules)) (hFq : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
+    (hG : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS X.obj X.property G) (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (k : ℕ)
 
 /-- **The two relocalizations of the chart transport of `θ` along any two morphisms out of a
 chart lying over `U = X ∖ V(ℐ)` agree.**
@@ -181,30 +181,30 @@ to does — `AlgebraicGeometry.Space.exists_pc_eq_of_over`.  The component deter
 `AlgebraicGeometry.Space.chartAlphaSheaf_val_app_eq_homOnChart_of_homRestrict` then evaluates both
 to the transport of `θ` at that one chart of `U`, with the same identification of it as a
 postcomposition, so the two agree.  Nothing about the two morphisms is used. -/
-theorem homRestr_chartAlphaSheaf_eq_of_pc_eq
+theorem _root_.Stacks.AlgebraicGeometry.Space.homRestr_chartAlphaSheaf_eq_of_pc_eq
     (φ : Stacks.AlgebraicGeometry.IdealPowerColimit.idealPowSmul
-        (idealSheafDataOfChart B S hS X I hIc A) k (chartPush B S hS X G A) ⟶
-      chartPush B S hS X F A)
+        (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A) k (Stacks.AlgebraicGeometry.Space.chartPush B S hS X G A) ⟶
+      Stacks.AlgebraicGeometry.Space.chartPush B S hS X F A)
     (hφ : Stacks.AlgebraicGeometry.IdealPowerColimit.homRestrict
-        (idealSheafDataOfChart B S hS X I hIc A)
+        (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A)
         (Stacks.AlgebraicGeometry.IdealPowerColimit.disjoint_supportCompl_support
-          (idealSheafDataOfChart B S hS X I hIc A)) φ =
-      chartThetaOver B S hS X I hIc G F θ A)
-    {P₀ : SmallEtale B S hS (idealComplement B S hS X I).obj} {A' : SmallEtale B S hS X.obj}
-    (hP₀ : pc B S hS X I P₀ = A') (p q : A' ⟶ A) :
-    homRestr (smallEtaleStructurePresheaf B S hS X.obj X.property) (idealPowModule I k
+          (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A)) φ =
+      Stacks.AlgebraicGeometry.Space.chartThetaOver B S hS X I hIc G F θ A)
+    {P₀ : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Stacks.AlgebraicGeometry.Space.idealComplement B S hS X I).obj} {A' : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj}
+    (hP₀ : Stacks.AlgebraicGeometry.Space.pc B S hS X I P₀ = A') (p q : A' ⟶ A) :
+    Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS X.obj X.property) (Stacks.AlgebraicGeometry.Space.idealPowModule I k
         G).val F.val p
-        (chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG A k φ).val =
-      homRestr (smallEtaleStructurePresheaf B S hS X.obj X.property) (idealPowModule I k
+        (Stacks.AlgebraicGeometry.Space.chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG A k φ).val =
+      Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS X.obj X.property) (Stacks.AlgebraicGeometry.Space.idealPowModule I k
           G).val F.val q
-        (chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG A k φ).val :=
+        (Stacks.AlgebraicGeometry.Space.chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG A k φ).val :=
   Stacks.PresheafOfModules.homRestr_eq_of_forall_app_apply
-    (smallEtaleStructurePresheaf B S hS X.obj X.property) (idealPowModule I k G).val F.val p q
-    (chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG A k φ).val
+    (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS X.obj X.property) (Stacks.AlgebraicGeometry.Space.idealPowModule I k G).val F.val p q
+    (Stacks.AlgebraicGeometry.Space.chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG A k φ).val
     fun Z x =>
-      let hP := (exists_pc_eq_of_over B S hS X I (Z.unop.hom ≫ eqToHom hP₀.symm)).choose_spec
+      let hP := (Stacks.AlgebraicGeometry.Space.exists_pc_eq_of_over B S hS X I (Z.unop.hom ≫ eqToHom hP₀.symm)).choose_spec
       let h := fun r : A' ⟶ A =>
-        chartAlphaSheaf_val_app_eq_homOnChart_of_homRestrict B S hS X I hIc G F θ
+        Stacks.AlgebraicGeometry.Space.chartAlphaSheaf_val_app_eq_homOnChart_of_homRestrict B S hS X I hIc G F θ
           hZt hNo hIq hFq hG A k φ hφ hP (Z.unop.hom ≫ r) x
       (h p).trans (h q).symm
 
@@ -220,54 +220,54 @@ It is **not** the compatibility condition of
 `AlgebraicGeometry.Space.existsUnique_hom_of_single_chart_prod`, which asks for the agreement over
 the whole of `A ⨯ A`: the complement of the support is all of `chartScheme (A ⨯ A)` only when
 `ℐ = 𝒪_X`.  Raising the exponent of the ideal is what closes that gap. -/
-theorem homRestr_openChartInclusion_homRestr_prod_eq
+theorem _root_.Stacks.AlgebraicGeometry.Space.homRestr_openChartInclusion_homRestr_prod_eq
     (φ : Stacks.AlgebraicGeometry.IdealPowerColimit.idealPowSmul
-        (idealSheafDataOfChart B S hS X I hIc A) k (chartPush B S hS X G A) ⟶
-      chartPush B S hS X F A)
+        (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A) k (Stacks.AlgebraicGeometry.Space.chartPush B S hS X G A) ⟶
+      Stacks.AlgebraicGeometry.Space.chartPush B S hS X F A)
     (hφ : Stacks.AlgebraicGeometry.IdealPowerColimit.homRestrict
-        (idealSheafDataOfChart B S hS X I hIc A)
+        (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A)
         (Stacks.AlgebraicGeometry.IdealPowerColimit.disjoint_supportCompl_support
-          (idealSheafDataOfChart B S hS X I hIc A)) φ =
-      chartThetaOver B S hS X I hIc G F θ A)
+          (Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc A)) φ =
+      Stacks.AlgebraicGeometry.Space.chartThetaOver B S hS X I hIc G F θ A)
     :
-    homRestr (smallEtaleStructurePresheaf B S hS X.obj X.property) (idealPowModule I k G).val F.val
-        (openChartInclusion B S hS X.obj (A ⨯ A)
-          ((idealSheafDataOfChart B S hS X I hIc (A ⨯ A)).support.compl :
-            (chartScheme (A ⨯ A : SmallEtale B S hS X.obj)).Opens))
-        (homRestr (smallEtaleStructurePresheaf B S hS X.obj X.property)
-            (idealPowModule I k G).val F.val
-          (Limits.prod.fst : (A ⨯ A : SmallEtale B S hS X.obj) ⟶ A)
-          (chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG A k φ).val) =
-      homRestr (smallEtaleStructurePresheaf B S hS X.obj X.property) (idealPowModule I k
+    Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS X.obj X.property) (Stacks.AlgebraicGeometry.Space.idealPowModule I k G).val F.val
+        (Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS X.obj (A ⨯ A)
+          ((Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc (A ⨯ A)).support.compl :
+            (Stacks.AlgebraicGeometry.Space.chartScheme (A ⨯ A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)).Opens))
+        (Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS X.obj X.property)
+            (Stacks.AlgebraicGeometry.Space.idealPowModule I k G).val F.val
+          (Limits.prod.fst : (A ⨯ A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) ⟶ A)
+          (Stacks.AlgebraicGeometry.Space.chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG A k φ).val) =
+      Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS X.obj X.property) (Stacks.AlgebraicGeometry.Space.idealPowModule I k
           G).val F.val
-        (openChartInclusion B S hS X.obj (A ⨯ A)
-          ((idealSheafDataOfChart B S hS X I hIc (A ⨯ A)).support.compl :
-            (chartScheme (A ⨯ A : SmallEtale B S hS X.obj)).Opens))
-        (homRestr (smallEtaleStructurePresheaf B S hS X.obj X.property)
-            (idealPowModule I k G).val F.val
-          (Limits.prod.snd : (A ⨯ A : SmallEtale B S hS X.obj) ⟶ A)
-          (chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG A k φ).val) :=
-  (homRestr_comp (smallEtaleStructurePresheaf B S hS X.obj X.property)
-      (idealPowModule I k G).val F.val
-        (openChartInclusion B S hS X.obj (A ⨯ A)
-          ((idealSheafDataOfChart B S hS X I hIc (A ⨯ A)).support.compl :
-            (chartScheme (A ⨯ A : SmallEtale B S hS X.obj)).Opens))
+        (Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS X.obj (A ⨯ A)
+          ((Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc (A ⨯ A)).support.compl :
+            (Stacks.AlgebraicGeometry.Space.chartScheme (A ⨯ A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)).Opens))
+        (Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS X.obj X.property)
+            (Stacks.AlgebraicGeometry.Space.idealPowModule I k G).val F.val
+          (Limits.prod.snd : (A ⨯ A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) ⟶ A)
+          (Stacks.AlgebraicGeometry.Space.chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG A k φ).val) :=
+  (Stacks.homRestr_comp (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS X.obj X.property)
+      (Stacks.AlgebraicGeometry.Space.idealPowModule I k G).val F.val
+        (Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS X.obj (A ⨯ A)
+          ((Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc (A ⨯ A)).support.compl :
+            (Stacks.AlgebraicGeometry.Space.chartScheme (A ⨯ A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)).Opens))
         Limits.prod.fst
-        (chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG A k φ).val).symm.trans
-    ((homRestr_chartAlphaSheaf_eq_of_pc_eq B S hS X I hIc G F θ hZt hNo hIq hFq hG A k φ hφ
-          (pc_idealComplementChart B S hS X I hIc (A ⨯ A)
-            ((idealSheafDataOfChart B S hS X I hIc (A ⨯ A)).support.compl :
-              (chartScheme (A ⨯ A : SmallEtale B S hS X.obj)).Opens) le_rfl)
-          (openChartInclusion B S hS X.obj (A ⨯ A) _ ≫ Limits.prod.fst)
-          (openChartInclusion B S hS X.obj (A ⨯ A) _ ≫ Limits.prod.snd)).trans
-      (homRestr_comp (smallEtaleStructurePresheaf B S hS X.obj X.property)
-          (idealPowModule I k G).val
+        (Stacks.AlgebraicGeometry.Space.chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG A k φ).val).symm.trans
+    ((Stacks.AlgebraicGeometry.Space.homRestr_chartAlphaSheaf_eq_of_pc_eq B S hS X I hIc G F θ hZt hNo hIq hFq hG A k φ hφ
+          (Stacks.AlgebraicGeometry.Space.pc_idealComplementChart B S hS X I hIc (A ⨯ A)
+            ((Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc (A ⨯ A)).support.compl :
+              (Stacks.AlgebraicGeometry.Space.chartScheme (A ⨯ A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)).Opens) le_rfl)
+          (Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS X.obj (A ⨯ A) _ ≫ Limits.prod.fst)
+          (Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS X.obj (A ⨯ A) _ ≫ Limits.prod.snd)).trans
+      (Stacks.homRestr_comp (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS X.obj X.property)
+          (Stacks.AlgebraicGeometry.Space.idealPowModule I k G).val
         F.val
-        (openChartInclusion B S hS X.obj (A ⨯ A)
-          ((idealSheafDataOfChart B S hS X I hIc (A ⨯ A)).support.compl :
-            (chartScheme (A ⨯ A : SmallEtale B S hS X.obj)).Opens))
+        (Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS X.obj (A ⨯ A)
+          ((Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hIc (A ⨯ A)).support.compl :
+            (Stacks.AlgebraicGeometry.Space.chartScheme (A ⨯ A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)).Opens))
         Limits.prod.snd
-        (chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG A k φ).val))
+        (Stacks.AlgebraicGeometry.Space.chartAlphaSheaf B S hS X I hIc G F hZt hNo hIq hFq hG A k φ).val))
 
 end ChartAlpha
 

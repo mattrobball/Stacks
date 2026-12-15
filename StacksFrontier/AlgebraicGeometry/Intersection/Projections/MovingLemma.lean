@@ -102,9 +102,10 @@ obtained from it.
 * [Stacks Project, Tag 0FCY](https://stacks.math.columbia.edu/tag/0FCY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -201,3 +202,4 @@ public theorem endProjectionImage_eq_of_represents_identity [Nontrivial V]
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

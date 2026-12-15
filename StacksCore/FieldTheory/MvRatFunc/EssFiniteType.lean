@@ -7,6 +7,7 @@ public import StacksCore.FieldTheory.MvRatFunc.Basic
 
 @[expose] public section
 
+namespace Stacks
 open Algebra
 
 namespace MvRatFunc
@@ -16,3 +17,4 @@ instance essFiniteType (R σ : Type*) [CommRing R] [Finite σ] : EssFiniteType R
   inferInstance
 
 end MvRatFunc
+end Stacks

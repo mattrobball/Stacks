@@ -63,9 +63,10 @@ system `(K_n[1])` as well as for the three vertex systems.
 * [Stacks Project, Tag 0G2H](https://stacks.math.columbia.edu/tag/0G2H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 attribute [local instance] CategoryTheory.uliftCategory
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -250,19 +251,20 @@ end Triangles
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {U X : Scheme.{u}}
+variable {U X : AlgebraicGeometry.Scheme.{u}}
 
 /-- Morphisms into a restriction are the same read in `D^b_{Coh}(𝒪_U)` or in `D(𝒪_U)`, since
 `D^b_{Coh}(𝒪_U)` is a full subcategory. -/
-public def restrictBoundedCoherentLiftHomIso (j : U ⟶ X) [IsOpenImmersion j]
-    [IsLocallyNoetherian X] (K : BoundedCoherentDerived U) :
+public def restrictBoundedCoherentLiftHomIso (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j]
+    [AlgebraicGeometry.IsLocallyNoetherian X] (K : BoundedCoherentDerived U) :
     restrictBoundedCoherentLift j ⋙ coyoneda.obj (op K) ≅
       restrictBoundedCoherent j ⋙ coyoneda.obj (op ((boundedCoherentDerived U).ι.obj K)) :=
   NatIso.ofComponents (fun _ => (boundedCoherentDerived U).fullyFaithfulι.homEquiv.toIso)
     (fun _ => rfl)
 
-variable (j : U ⟶ X) [IsOpenImmersion j] [IsNoetherian X]
+variable (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian X]
 
 /-- **The extension by zero `Rj_! : D^b_{Coh}(𝒪_U) ⥤ Pro-D^b_{Coh}(𝒪_X)`** along an open immersion
 `j` of Noetherian schemes, [Stacks, Tag 0G4N]: it sends `K` to the pro-object of a Deligne system
@@ -273,8 +275,8 @@ it is computed on any morphism of inverse systems restricting to the given one, 
 `CategoryTheory.extensionByZero_map_comp_comparison`. -/
 @[stacks 0G4N "the functor Rj_!"]
 public def extensionByZeroOpenImmersion :
-    BoundedCoherentDerived U ⥤ ProSeq (BoundedCoherentDerived X) :=
-  extensionByZero (restrictBoundedCoherentLift j) (DeligneSystem.values j).toAssignment
+    BoundedCoherentDerived U ⥤ CategoryTheory.ProSeq (BoundedCoherentDerived X) :=
+  CategoryTheory.extensionByZero (restrictBoundedCoherentLift j) (DeligneSystem.values j).toAssignment
 
 variable {j}
 
@@ -308,7 +310,7 @@ section OfComplex
 
 variable (I : X.IdealSheafData) (hI : (I.support : Set X) = (Set.range j.base)ᶜ)
   (F : CochainComplex X.Modules ℤ) (hFge : ∃ a : ℤ, F.IsStrictlyGE a)
-  (hFle : ∃ b : ℤ, F.IsStrictlyLE b) (hFcoh : ∀ i : ℤ, (F.X i).IsCoherent)
+  (hFle : ∃ b : ℤ, F.IsStrictlyLE b) (hFcoh : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent (F.X i)))
 
 /-- For the Deligne system `(𝓘^n 𝓕^•)` of a bounded complex of coherent modules, the
 identification of the restricted system with the constant system at `𝓕^•|_U` is, at `n`, the
@@ -316,7 +318,7 @@ restriction of the inclusion `𝓘^n 𝓕^• ⟶ 𝓕^•`. -/
 public lemma ofComplex_restrictIsoConst_hom_app (n : ℕ) :
     (DeligneTriangle.deligneSystemOfComplex j I hI F hFge hFle hFcoh).restrictIsoConst.hom.app
         (op n) =
-      (Scheme.Modules.restrictFunctor j).mapDerivedCategory.map
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory.map
         (DerivedCategory.Q.map ((idealPowerComplexSystem I F).inclusion n)) := by
   simp only [DeligneTriangle.deligneSystemOfComplex, Functor.comp_obj, ObjectProperty.ι_obj,
     ObjectProperty.lift_obj_obj, Functor.const_obj_obj, restrictIsoConst,
@@ -327,7 +329,7 @@ public lemma ofComplex_restrictIsoConst_hom_app (n : ℕ) :
 /-- **The value of the Deligne system `(𝓘^n 𝓕^•)`.** An identification `φ` of `𝓕^•|_U` with an
 object `K` of `D^b_{Coh}(𝒪_U)` makes `K` the value of the system. -/
 public def ofComplexValue (K : BoundedCoherentDerived U)
-    (φ : (Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj (DerivedCategory.Q.obj F) ≅
+    (φ : (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj (DerivedCategory.Q.obj F) ≅
       (boundedCoherentDerived U).ι.obj K) :
     (DeligneTriangle.deligneSystemOfComplex j I hI F hFge hFle hFcoh).Value :=
   (DeligneTriangle.deligneSystemOfComplex j I hI F hFge hFle hFcoh).valueOfIso K
@@ -337,7 +339,7 @@ public def ofComplexValue (K : BoundedCoherentDerived U)
 /-- The value of `AlgebraicGeometry.DeligneSystem.ofComplexValue` is the object one started
 with. -/
 public lemma ofComplexValue_obj (K : BoundedCoherentDerived U)
-    (φ : (Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj (DerivedCategory.Q.obj F) ≅
+    (φ : (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj (DerivedCategory.Q.obj F) ≅
       (boundedCoherentDerived U).ι.obj K) :
     (ofComplexValue I hI F hFge hFle hFcoh K φ).obj = K :=
   rfl
@@ -346,10 +348,10 @@ public lemma ofComplexValue_obj (K : BoundedCoherentDerived U)
 `φ`, the identification of `K` with `K_n|_U`, followed by the restriction of the inclusion
 `𝓘^n 𝓕^• ⟶ 𝓕^•`, is `φ⁻¹`. -/
 public lemma ofComplexValue_constIso_inv_app_comp (K : BoundedCoherentDerived U)
-    (φ : (Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj (DerivedCategory.Q.obj F) ≅
+    (φ : (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj (DerivedCategory.Q.obj F) ≅
       (boundedCoherentDerived U).ι.obj K) (n : ℕ) :
     (ofComplexValue I hI F hFge hFle hFcoh K φ).constIso.inv.app (op n) ≫
-      (Scheme.Modules.restrictFunctor j).mapDerivedCategory.map
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory.map
         (DerivedCategory.Q.map ((idealPowerComplexSystem I F).inclusion n)) = φ.inv := by
   have h := ofComplex_restrictIsoConst_hom_app I hI F hFge hFle hFcoh n
   change (φ.inv ≫ _) ≫ _ = _
@@ -368,7 +370,7 @@ points `Hom_U(K, j^* -) ≅ colim_n Hom_X(K_n, -)`, morphisms on `U` being read 
 `D^b_{Coh}(𝒪_U)`. -/
 public def pointsIso :
     restrictBoundedCoherentLift j ⋙ coyoneda.obj (op V.obj) ≅
-      Pro.coyonedaColim (Pro.liftedInverseSequence D.system) :=
+      CategoryTheory.Pro.coyonedaColim (CategoryTheory.Pro.liftedInverseSequence D.system) :=
   restrictBoundedCoherentLiftHomIso j V.obj ≪≫ V.homIso.symm
 
 /-- The identification `AlgebraicGeometry.DeligneSystem.Value.pointsIso` sends the class of
@@ -376,10 +378,10 @@ public def pointsIso :
 `K_n|_U`. -/
 public lemma pointsIso_inv_app_ι (i : (ULiftHom.{u + 1} (ULift.{u + 1} ℕᵒᵖ))ᵒᵖ)
     (L : BoundedCoherentDerived X)
-    (g : (Pro.liftedInverseSequence D.system).obj (unop i) ⟶ L) :
+    (g : (CategoryTheory.Pro.liftedInverseSequence D.system).obj (unop i) ⟶ L) :
     V.pointsIso.inv.app L
-        ((colimit.ι ((Pro.liftedInverseSequence D.system).op ⋙ coyoneda) i).app L g) =
-      (ObjectProperty.homMk (V.constIso.inv.app (Pro.liftedIndexDown i) ≫
+        ((colimit.ι ((CategoryTheory.Pro.liftedInverseSequence D.system).op ⋙ coyoneda) i).app L g) =
+      (ObjectProperty.homMk (V.constIso.inv.app (CategoryTheory.Pro.liftedIndexDown i) ≫
         (restrictBoundedCoherent j).map g) : V.obj ⟶ (restrictBoundedCoherentLift j).obj L) :=
   ObjectProperty.hom_ext _ (D.restrictionNatTrans_app_ι V.obj V.constIso i L g)
 
@@ -387,7 +389,7 @@ public lemma pointsIso_inv_app_ι (i : (ULiftHom.{u + 1} (ULift.{u + 1} ℕᵒ�
 points `L ↦ Hom_U(K, L|_U)`, by [Stacks, Tag 0G2H]; the identification is the restriction map. -/
 @[stacks 0G4N "Rj_! K is the pro-object of any Deligne system with value K"]
 public def extensionByZeroIso : D.proObject ≅ (extensionByZeroOpenImmersion j).obj V.obj :=
-  (ObjectProperty.isoMk (IsSequentialProObject (BoundedCoherentDerived X))
+  (ObjectProperty.isoMk (CategoryTheory.IsSequentialProObject (BoundedCoherentDerived X))
     (X := ((extensionByZeroOpenImmersion j).obj V.obj).unop) (Y := D.proObject.unop)
     V.pointsIso).op
 
@@ -424,25 +426,25 @@ with `Hom_U(K, L|_U)` is Stacks 0G2H. -/
 @[stacks 0G4N "Rj_! is left adjoint to j^*"]
 public def extensionByZeroOpenImmersionHomIso :
     (extensionByZeroOpenImmersion j).op ⋙ coyoneda ⋙
-        (Functor.whiskeringLeft _ _ _).obj ProSeq.const ≅
+        (Functor.whiskeringLeft _ _ _).obj CategoryTheory.ProSeq.const ≅
       coyoneda ⋙ (Functor.whiskeringLeft _ _ _).obj (restrictBoundedCoherentLift j) :=
   NatIso.ofComponents
     (fun K => NatIso.ofComponents
-      (fun L => (extensionByZeroHomEquiv _ (DeligneSystem.values j).toAssignment K.unop L).toIso)
+      (fun L => (CategoryTheory.extensionByZeroHomEquiv _ (DeligneSystem.values j).toAssignment K.unop L).toIso)
       (fun {L L'} ψ => by
         ext f
-        exact extensionByZeroHomEquiv_comp_const _ (DeligneSystem.values j).toAssignment ψ
+        exact CategoryTheory.extensionByZeroHomEquiv_comp_const _ (DeligneSystem.values j).toAssignment ψ
           K.unop f))
     (fun {K K'} φ => by
       ext L f
-      exact extensionByZeroHomEquiv_comp_map _ (DeligneSystem.values j).toAssignment φ.unop L f)
+      exact CategoryTheory.extensionByZeroHomEquiv_comp_map _ (DeligneSystem.values j).toAssignment φ.unop L f)
 
 /-- The adjointness isomorphism is the bijection `CategoryTheory.extensionByZeroHomEquiv`. -/
 public lemma extensionByZeroOpenImmersionHomIso_hom_app_app (K : BoundedCoherentDerived U)
     (L : BoundedCoherentDerived X)
-    (f : (extensionByZeroOpenImmersion j).obj K ⟶ ProSeq.const.obj L) :
+    (f : (extensionByZeroOpenImmersion j).obj K ⟶ CategoryTheory.ProSeq.const.obj L) :
     ((extensionByZeroOpenImmersionHomIso j).hom.app (op K)).app L f =
-      extensionByZeroHomEquiv _ (DeligneSystem.values j).toAssignment K L f :=
+      CategoryTheory.extensionByZeroHomEquiv _ (DeligneSystem.values j).toAssignment K L f :=
   rfl
 
 /-- **Stacks Project, Tag 0G4N**, exactness. Let `K ⟶ L ⟶ M ⟶ K[1]` be a distinguished triangle
@@ -468,58 +470,59 @@ public theorem extensionByZeroOpenImmersion_exact (T : Triangle (BoundedCoherent
       (∃ D : DeligneSystem j, Nonempty (TX ⋙ Triangle.π₁ ≅ D.system)) ∧
       (∃ D : DeligneSystem j, Nonempty (TX ⋙ Triangle.π₂ ≅ D.system)) ∧
       (∃ D : DeligneSystem j, Nonempty (TX ⋙ Triangle.π₃ ≅ D.system)) ∧
-      IsIso (extensionByZeroComparison _ (DeligneSystem.values j).toAssignment
-        (mapTriangleConstIsoπ₁ _ e)) ∧
-      IsIso (extensionByZeroComparison _ (DeligneSystem.values j).toAssignment
-        (mapTriangleConstIsoπ₂ _ e)) ∧
-      IsIso (extensionByZeroComparison _ (DeligneSystem.values j).toAssignment
-        (mapTriangleConstIsoπ₃ _ e)) ∧
-      IsIso (extensionByZeroComparison _ (DeligneSystem.values j).toAssignment
-        (mapTriangleConstIsoShiftπ₁ _ e)) ∧
+      IsIso (CategoryTheory.extensionByZeroComparison _ (DeligneSystem.values j).toAssignment
+        (CategoryTheory.mapTriangleConstIsoπ₁ _ e)) ∧
+      IsIso (CategoryTheory.extensionByZeroComparison _ (DeligneSystem.values j).toAssignment
+        (CategoryTheory.mapTriangleConstIsoπ₂ _ e)) ∧
+      IsIso (CategoryTheory.extensionByZeroComparison _ (DeligneSystem.values j).toAssignment
+        (CategoryTheory.mapTriangleConstIsoπ₃ _ e)) ∧
+      IsIso (CategoryTheory.extensionByZeroComparison _ (DeligneSystem.values j).toAssignment
+        (CategoryTheory.mapTriangleConstIsoShiftπ₁ _ e)) ∧
       (extensionByZeroOpenImmersion j).map T.mor₁ ≫
-          extensionByZeroComparison _ (DeligneSystem.values j).toAssignment
-            (mapTriangleConstIsoπ₂ _ e) =
-        extensionByZeroComparison _ (DeligneSystem.values j).toAssignment
-            (mapTriangleConstIsoπ₁ _ e) ≫
-          ProSeq.ofMap (Functor.whiskerLeft TX Triangle.π₁Toπ₂) ∧
+          CategoryTheory.extensionByZeroComparison _ (DeligneSystem.values j).toAssignment
+            (CategoryTheory.mapTriangleConstIsoπ₂ _ e) =
+        CategoryTheory.extensionByZeroComparison _ (DeligneSystem.values j).toAssignment
+            (CategoryTheory.mapTriangleConstIsoπ₁ _ e) ≫
+          CategoryTheory.ProSeq.ofMap (Functor.whiskerLeft TX Triangle.π₁Toπ₂) ∧
       (extensionByZeroOpenImmersion j).map T.mor₂ ≫
-          extensionByZeroComparison _ (DeligneSystem.values j).toAssignment
-            (mapTriangleConstIsoπ₃ _ e) =
-        extensionByZeroComparison _ (DeligneSystem.values j).toAssignment
-            (mapTriangleConstIsoπ₂ _ e) ≫
-          ProSeq.ofMap (Functor.whiskerLeft TX Triangle.π₂Toπ₃) ∧
+          CategoryTheory.extensionByZeroComparison _ (DeligneSystem.values j).toAssignment
+            (CategoryTheory.mapTriangleConstIsoπ₃ _ e) =
+        CategoryTheory.extensionByZeroComparison _ (DeligneSystem.values j).toAssignment
+            (CategoryTheory.mapTriangleConstIsoπ₂ _ e) ≫
+          CategoryTheory.ProSeq.ofMap (Functor.whiskerLeft TX Triangle.π₂Toπ₃) ∧
       (extensionByZeroOpenImmersion j).map T.mor₃ ≫
-          extensionByZeroComparison _ (DeligneSystem.values j).toAssignment
-            (mapTriangleConstIsoShiftπ₁ _ e) =
-        extensionByZeroComparison _ (DeligneSystem.values j).toAssignment
-            (mapTriangleConstIsoπ₃ _ e) ≫
-          ProSeq.ofMap (Functor.whiskerLeft TX Triangle.π₃Toπ₁) := by
+          CategoryTheory.extensionByZeroComparison _ (DeligneSystem.values j).toAssignment
+            (CategoryTheory.mapTriangleConstIsoShiftπ₁ _ e) =
+        CategoryTheory.extensionByZeroComparison _ (DeligneSystem.values j).toAssignment
+            (CategoryTheory.mapTriangleConstIsoπ₃ _ e) ≫
+          CategoryTheory.ProSeq.ofMap (Functor.whiskerLeft TX Triangle.π₃Toπ₁) := by
   obtain ⟨DK, DL, DM, TX, hTX, ⟨eK⟩, ⟨eL⟩, ⟨eM⟩, ⟨e⟩⟩ :=
     DeligneTriangle.exists_deligneSystem_distTriang_boundedCoherent j T hT
   set R := restrictBoundedCoherentLift j with hR
   set A := (DeligneSystem.values j).toAssignment with hA
   have lift : ∀ {D : DeligneSystem j} {S : ℕᵒᵖ ⥤ BoundedCoherentDerived X}, (S ≅ D.system) →
-      ∀ N, RestrictionLifting S R N := fun {D} _ eS N =>
+      ∀ N, CategoryTheory.RestrictionLifting S R N := fun {D} _ eS N =>
     (D.restrictionLifting_lift N).of_natIso eS R N
   have hK := lift eK
   have hL := lift eL
   have hM := lift eM
-  have hK' : ∀ N, RestrictionLifting
+  have hK' : ∀ N, CategoryTheory.RestrictionLifting
       (TX ⋙ Triangle.π₁ ⋙ shiftFunctor (BoundedCoherentDerived X) (1 : ℤ)) R N := fun N =>
     (hK (N⟦(-1 : ℤ)⟧)).map_source (shiftFunctor _ (1 : ℤ)) (shiftFunctor _ (1 : ℤ)) R
       (R.commShiftIso (1 : ℤ))
       ((shiftFunctorCompIsoId (BoundedCoherentDerived X) (-1 : ℤ) 1 (by decide)).app N)
   refine ⟨TX, e, hTX, ⟨DK, ⟨eK⟩⟩, ⟨DL, ⟨eL⟩⟩, ⟨DM, ⟨eM⟩⟩,
-    (extensionByZeroComparisonIso R A _ hK).isIso_hom,
-    (extensionByZeroComparisonIso R A _ hL).isIso_hom,
-    (extensionByZeroComparisonIso R A _ hM).isIso_hom,
-    (extensionByZeroComparisonIso R A _ hK').isIso_hom,
-    extensionByZero_map_mor₁_comp_comparison R A e,
-    extensionByZero_map_mor₂_comp_comparison R A e,
-    extensionByZero_map_mor₃_comp_comparison R A e⟩
+    (CategoryTheory.extensionByZeroComparisonIso R A _ hK).isIso_hom,
+    (CategoryTheory.extensionByZeroComparisonIso R A _ hL).isIso_hom,
+    (CategoryTheory.extensionByZeroComparisonIso R A _ hM).isIso_hom,
+    (CategoryTheory.extensionByZeroComparisonIso R A _ hK').isIso_hom,
+    CategoryTheory.extensionByZero_map_mor₁_comp_comparison R A e,
+    CategoryTheory.extensionByZero_map_mor₂_comp_comparison R A e,
+    CategoryTheory.extensionByZero_map_mor₃_comp_comparison R A e⟩
 
 end Properties
 
 end AlgebraicGeometry
 
 end
+end Stacks

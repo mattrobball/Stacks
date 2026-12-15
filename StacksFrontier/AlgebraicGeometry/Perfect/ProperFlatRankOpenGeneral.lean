@@ -33,11 +33,12 @@ registered here.
 * [Stacks Project, Tag 0B91](https://stacks.math.columbia.edu/tag/0B91)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
-open AlgebraicGeometry.ProperFlatFibreEulerCharacteristic (derivedPushforwardModule)
+open _root_.Stacks.AlgebraicGeometry.ProperFlatFibreEulerCharacteristic (derivedPushforwardModule)
 open Stacks.SchemeCohomology (hom)
 open Stacks.Cohomology.PerfectComplexTriangles (mapDerivedCategoryIsoOfNatIso)
 
@@ -46,8 +47,9 @@ universe u
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.ProperFlatRankOpen
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor) in
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward) in
@@ -71,19 +73,19 @@ source's: `Rf_*ℱ` is perfect and `Lg^*Rf_*ℱ ≅ Rf_{T,*}ℱ_T`, both by [Sta
 and then [Stacks, Tag 0BDK] at `Rf_*ℱ`. The rank is a natural number, as for
 `factorsThrough_rankOpen_iff`. -/
 theorem factorsThrough_rankOpen_iff_of_isPullback
-    (_hPerfBC : ∀ {X S : Scheme.{u}} (f : X ⟶ S) (hf : FinitePresentation f)
+    (_hPerfBC : ∀ {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (hf : FinitePresentation f)
       (E : DerivedCategory X.Modules) (_hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E)
       (G : CochainComplex X.Modules ℤ)
-      (_hG : letI : LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
+      (_hG : letI : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
         FlatProperSupportFinitelyPresented f G),
       RingedSpace.IsPerfect (X := S.toRingedSpace)
           ((derivedPushforward f.toLRSHom.toShHom).obj
             (((derivedTensorProductFunctor X.sheaf).obj E).obj (DerivedCategory.Q.obj G))) ∧
-        ∀ {X' S' : Scheme.{u}} (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+        ∀ {X' S' : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
           (hsq : IsPullback g' f' f g),
           IsIso (tensorFlatBaseChangeMap f g f' g' (comp_toShHom_of_comm hsq.w) E G))
-    (hRankOpen : ∀ {Z : Scheme.{u}} (E : DerivedCategory Z.Modules),
-      RingedSpace.IsPerfect (X := Z.toRingedSpace) E → ∀ (i : ℤ) (r : ℕ) {Y : Scheme.{u}}
+    (hRankOpen : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (E : DerivedCategory Z.Modules),
+      RingedSpace.IsPerfect (X := Z.toRingedSpace) E → ∀ (i : ℤ) (r : ℕ) {Y : AlgebraicGeometry.Scheme.{u}}
         (h : Y ⟶ Z),
         (∃ g : Y ⟶ (Scheme.Modules.singleDegreeRankOpen E i r).toScheme,
             g ≫ (Scheme.Modules.singleDegreeRankOpen E i r).ι = h) ↔
@@ -92,15 +94,15 @@ theorem factorsThrough_rankOpen_iff_of_isPullback
               Nonempty ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
                   h.toLRSHom.toShHom).obj E ≅
                 (DerivedCategory.singleFunctor Y.Modules i).obj M))
-    (f : X ⟶ S) (hf : FinitePresentation f) (hproper : IsProper f)
+    (f : X ⟶ S) (hf : FinitePresentation f) (hproper : AlgebraicGeometry.IsProper f)
     (F : X.Modules) (hfp : F.IsFinitePresentation)
     (hflat : IsFlatOver f.toLRSHom.toShHom F) (i : ℤ) (r : ℕ)
-    {T XT : Scheme.{u}} (g : T ⟶ S) (fT : XT ⟶ T) (g' : XT ⟶ X)
+    {T XT : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) (fT : XT ⟶ T) (g' : XT ⟶ X)
     (hsq : IsPullback g' fT f g) :
     (∃ h : T ⟶ (rankOpen f F i r).toScheme, h ≫ (rankOpen f F i r).ι = g) ↔
       ∃ M : T.Modules,
         AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r ∧
-          Nonempty (derivedPushforwardModule fT ((Scheme.Modules.pullback g').obj F) ≅
+          Nonempty (derivedPushforwardModule fT ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F) ≅
             (DerivedCategory.singleFunctor T.Modules i).obj M) := by
   obtain ⟨e⟩ := ProperFlatBaseChange.nonempty_derivedPullback_derivedPushforward_module_iso
     f g fT g' hsq hf hproper F hfp hflat
@@ -123,19 +125,19 @@ to `X ×_S T`. The open subscheme is `rankOpen f ℱ i r`; see
 `factorsThrough_rankOpen_iff_of_isPullback`. The rank is a natural number, as for
 `factorsThrough_rankOpen_iff`. -/
 theorem exists_opens_factorsThrough_iff
-    (hPerfBC : ∀ {X S : Scheme.{u}} (f : X ⟶ S) (hf : FinitePresentation f)
+    (hPerfBC : ∀ {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (hf : FinitePresentation f)
       (E : DerivedCategory X.Modules) (_hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E)
       (G : CochainComplex X.Modules ℤ)
-      (_hG : letI : LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
+      (_hG : letI : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
         FlatProperSupportFinitelyPresented f G),
       RingedSpace.IsPerfect (X := S.toRingedSpace)
           ((derivedPushforward f.toLRSHom.toShHom).obj
             (((derivedTensorProductFunctor X.sheaf).obj E).obj (DerivedCategory.Q.obj G))) ∧
-        ∀ {X' S' : Scheme.{u}} (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+        ∀ {X' S' : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
           (hsq : IsPullback g' f' f g),
           IsIso (tensorFlatBaseChangeMap f g f' g' (comp_toShHom_of_comm hsq.w) E G))
-    (hRankOpen : ∀ {Z : Scheme.{u}} (E : DerivedCategory Z.Modules),
-      RingedSpace.IsPerfect (X := Z.toRingedSpace) E → ∀ (i : ℤ) (r : ℕ) {Y : Scheme.{u}}
+    (hRankOpen : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (E : DerivedCategory Z.Modules),
+      RingedSpace.IsPerfect (X := Z.toRingedSpace) E → ∀ (i : ℤ) (r : ℕ) {Y : AlgebraicGeometry.Scheme.{u}}
         (h : Y ⟶ Z),
         (∃ g : Y ⟶ (Scheme.Modules.singleDegreeRankOpen E i r).toScheme,
             g ≫ (Scheme.Modules.singleDegreeRankOpen E i r).ι = h) ↔
@@ -144,15 +146,15 @@ theorem exists_opens_factorsThrough_iff
               Nonempty ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
                   h.toLRSHom.toShHom).obj E ≅
                 (DerivedCategory.singleFunctor Y.Modules i).obj M))
-    (f : X ⟶ S) (hf : FinitePresentation f) (hproper : IsProper f)
+    (f : X ⟶ S) (hf : FinitePresentation f) (hproper : AlgebraicGeometry.IsProper f)
     (F : X.Modules) (hfp : F.IsFinitePresentation)
     (hflat : IsFlatOver f.toLRSHom.toShHom F) (i : ℤ) (r : ℕ) :
-    ∃ U : S.Opens, ∀ {T : Scheme.{u}} (g : T ⟶ S),
+    ∃ U : S.Opens, ∀ {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S),
       (∃ h : T ⟶ U.toScheme, h ≫ U.ι = g) ↔
         ∃ M : T.Modules,
           AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r ∧
             Nonempty (derivedPushforwardModule (pullback.snd f g)
-                ((Scheme.Modules.pullback (pullback.fst f g)).obj F) ≅
+                ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj F) ≅
               (DerivedCategory.singleFunctor T.Modules i).obj M) :=
   ⟨rankOpen f F i r, fun g => factorsThrough_rankOpen_iff_of_isPullback hPerfBC
     hRankOpen f hf hproper F hfp hflat i r g (pullback.snd f g) (pullback.fst f g)
@@ -161,3 +163,4 @@ theorem exists_opens_factorsThrough_iff
 end AlgebraicGeometry.ProperFlatRankOpen
 
 end
+end Stacks

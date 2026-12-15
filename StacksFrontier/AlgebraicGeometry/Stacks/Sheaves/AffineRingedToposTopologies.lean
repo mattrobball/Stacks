@@ -56,17 +56,19 @@ companions.
 * [Stacks Project, Tag 06VD](https://stacks.math.columbia.edu/tag/06VD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
 namespace Stack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
 
 /-- The big Zariski topology on the underlying category of schemes is coarser than the fppf
@@ -88,7 +90,7 @@ theorem syntomicTopology_le_topology : B.syntomicTopology ≤ B.topology := by
 
 /-- The affine inclusion of a category fibred in groupoids is a dense subsite for the associated
 Zariski topologies (Stacks 0H0B). -/
-theorem isDenseSubsite_affineInclusion_zariski (hp : p.IsFiberedInGroupoids) :
+theorem isDenseSubsite_affineInclusion_zariski (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     (AffineCategory.inclusion B S hS p).IsDenseSubsite
       (associatedAffineTopology B S hS p
         (BigAffineZariski.topology B.toBigZariskiSite S hS))
@@ -98,7 +100,7 @@ theorem isDenseSubsite_affineInclusion_zariski (hp : p.IsFiberedInGroupoids) :
 
 /-- The affine inclusion of a category fibred in groupoids is a dense subsite for the associated
 étale topologies (Stacks 0H0B). -/
-theorem isDenseSubsite_affineInclusion_etale (hp : p.IsFiberedInGroupoids) :
+theorem isDenseSubsite_affineInclusion_etale (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     (AffineCategory.inclusion B S hS p).IsDenseSubsite
       (associatedAffineTopology B S hS p (BigAffineEtale.topology B.toBigEtaleSite S hS))
       (associatedTopology B S hS p B.etaleTopology) := by
@@ -107,7 +109,7 @@ theorem isDenseSubsite_affineInclusion_etale (hp : p.IsFiberedInGroupoids) :
 
 /-- The affine inclusion of a category fibred in groupoids is a dense subsite for the associated
 smooth topologies (Stacks 0H0B). -/
-theorem isDenseSubsite_affineInclusion_smooth (hp : p.IsFiberedInGroupoids) :
+theorem isDenseSubsite_affineInclusion_smooth (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     (AffineCategory.inclusion B S hS p).IsDenseSubsite
       (associatedAffineTopology B S hS p (BigAffineSmooth.topology B.toBigSmoothSite S hS))
       (associatedTopology B S hS p B.smoothTopology) := by
@@ -116,7 +118,7 @@ theorem isDenseSubsite_affineInclusion_smooth (hp : p.IsFiberedInGroupoids) :
 
 /-- The affine inclusion of a category fibred in groupoids is a dense subsite for the associated
 syntomic topologies (Stacks 0H0B). -/
-theorem isDenseSubsite_affineInclusion_syntomic (hp : p.IsFiberedInGroupoids) :
+theorem isDenseSubsite_affineInclusion_syntomic (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     (AffineCategory.inclusion B S hS p).IsDenseSubsite
       (associatedAffineTopology B S hS p
         (BigAffineSyntomic.topology B.toBigSyntomicSite S hS))
@@ -132,7 +134,7 @@ inverse image is an equivalence and its structure morphism is an isomorphism, by
 `AlgebraicGeometry.Stack.isEquivalence_affineToFull_inverseImage` and
 `AlgebraicGeometry.Stack.isIso_affineToFull_fSharpInverseImage`. -/
 @[stacks 0H0C "the Zariski topology"]
-noncomputable def affineToFullZariski (hp : p.IsFiberedInGroupoids) :
+noncomputable def affineToFullZariski (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     letI : (AffineCategory.inclusion B S hS p).IsDenseSubsite
         (associatedAffineTopology B S hS p
           (BigAffineZariski.topology B.toBigZariskiSite S hS))
@@ -156,7 +158,7 @@ inverse image is an equivalence and its structure morphism is an isomorphism, by
 `AlgebraicGeometry.Stack.isEquivalence_affineToFull_inverseImage` and
 `AlgebraicGeometry.Stack.isIso_affineToFull_fSharpInverseImage`. -/
 @[stacks 0H0C "the étale topology"]
-noncomputable def affineToFullEtale (hp : p.IsFiberedInGroupoids) :
+noncomputable def affineToFullEtale (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     letI : (AffineCategory.inclusion B S hS p).IsDenseSubsite
         (associatedAffineTopology B S hS p (BigAffineEtale.topology B.toBigEtaleSite S hS))
         (associatedTopology B S hS p B.etaleTopology) :=
@@ -177,7 +179,7 @@ inverse image is an equivalence and its structure morphism is an isomorphism, by
 `AlgebraicGeometry.Stack.isEquivalence_affineToFull_inverseImage` and
 `AlgebraicGeometry.Stack.isIso_affineToFull_fSharpInverseImage`. -/
 @[stacks 0H0C "the smooth topology"]
-noncomputable def affineToFullSmooth (hp : p.IsFiberedInGroupoids) :
+noncomputable def affineToFullSmooth (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     letI : (AffineCategory.inclusion B S hS p).IsDenseSubsite
         (associatedAffineTopology B S hS p (BigAffineSmooth.topology B.toBigSmoothSite S hS))
         (associatedTopology B S hS p B.smoothTopology) :=
@@ -198,7 +200,7 @@ inverse image is an equivalence and its structure morphism is an isomorphism, by
 `AlgebraicGeometry.Stack.isEquivalence_affineToFull_inverseImage` and
 `AlgebraicGeometry.Stack.isIso_affineToFull_fSharpInverseImage`. -/
 @[stacks 0H0C "the syntomic topology"]
-noncomputable def affineToFullSyntomic (hp : p.IsFiberedInGroupoids) :
+noncomputable def affineToFullSyntomic (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     letI : (AffineCategory.inclusion B S hS p).IsDenseSubsite
         (associatedAffineTopology B S hS p
           (BigAffineSyntomic.topology B.toBigSyntomicSite S hS))
@@ -222,3 +224,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

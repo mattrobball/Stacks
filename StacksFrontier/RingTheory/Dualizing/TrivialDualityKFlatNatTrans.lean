@@ -67,9 +67,10 @@ there is nothing to compare the shifted comparison against.
 * [The Stacks Project, Tag 09SN](https://stacks.math.columbia.edu/tag/09SN), the dévissage.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -166,3 +167,4 @@ def cardIsoOfIsIsoComparisonNatTrans (h : IsIso (comparisonNatTrans.{u, v} f)) :
 end Stacks0BZE
 
 end
+end Stacks

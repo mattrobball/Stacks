@@ -272,7 +272,7 @@ theorem pullbackSections_comp {W : X.Opens} {V : X'.Opens} {T : X''.Opens}
               (pullbackSections g F W a)))) =
       CechCochains.restr ((Scheme.Modules.pullback (g' ≫ g)).obj F).presheaf hTW
         (pullbackSections (g' ≫ g) F W a) :=
-  Scheme.Modules.pullbackSection_comp g' g F W V T hV hT hTW a
+  AlgebraicGeometry.Scheme.Modules.pullbackSection_comp g' g F W V T hV hT hTW a
 
 variable {I : Type u} (U : I → X.Opens) (U' : I → X'.Opens) (U'' : I → X''.Opens)
   (hU' : ∀ i, U' i = g ⁻¹ᵁ U i) (hU'' : ∀ i, U'' i = g' ⁻¹ᵁ U' i)

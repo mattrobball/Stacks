@@ -36,13 +36,15 @@ of `W_ét` to a terminal object of `C/Y`.
 * [Stacks Project, Tag 0758](https://stacks.math.columbia.edu/tag/0758)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- The structure morphisms of the small étale site commute with its morphisms. -/
 lemma Etale.hom_w {W : Scheme.{u}} {T T' : W.Etale} (h : T ⟶ T') : h.left ≫ T'.hom = T.hom :=
@@ -73,7 +75,7 @@ contains that point. -/
 lemma exists_mem_range_of_mem_smallEtaleTopology {W : Scheme.{u}} {T : W.Etale} {R : Sieve T}
     (hR : R ∈ W.smallEtaleTopology T) (t : T.left) :
     ∃ (Z : W.Etale) (h : Z ⟶ T), R.arrows h ∧ t ∈ Set.range h.left.base := by
-  rw [Etale.sieve_eq_ofArrows R, ofArrows_mem_smallEtaleTopology_iff] at hR
+  rw [Etale.sieve_eq_ofArrows R, AlgebraicGeometry.Scheme.ofArrows_mem_smallEtaleTopology_iff] at hR
   obtain ⟨p, hp⟩ := Set.mem_iUnion.1 (hR ▸ Set.mem_univ t)
   exact ⟨p.1, p.2.val, p.2.property, hp⟩
 
@@ -84,7 +86,7 @@ lemma mem_smallEtaleTopology_of_forall_exists {W : Scheme.{u}} {T : W.Etale} {R 
     R ∈ W.smallEtaleTopology T := by
   choose Z h hRh ht using hR
   refine (W.smallEtaleTopology).superset_covering ?_
-    ((ofArrows_mem_smallEtaleTopology_iff h).2 (Set.eq_univ_of_forall fun t ↦
+    ((AlgebraicGeometry.Scheme.ofArrows_mem_smallEtaleTopology_iff h).2 (Set.eq_univ_of_forall fun t ↦
       Set.mem_iUnion.2 ⟨t, ht t⟩))
   rintro _ _ ⟨_, a, _, ⟨t⟩, rfl⟩
   exact R.downward_closed (hRh t) a
@@ -271,3 +273,4 @@ end LocallyFiniteTypeEtale
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

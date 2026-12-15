@@ -82,11 +82,13 @@ is the content of the direct-sums part of the same tag.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe w t a m p v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -351,3 +353,4 @@ theorem pieceFunctor_preservesColimitsOfSize (A : GradedAlgebra.{t, a} R) (n : â
 end GradedModule
 
 end SheafOfModules
+end Stacks

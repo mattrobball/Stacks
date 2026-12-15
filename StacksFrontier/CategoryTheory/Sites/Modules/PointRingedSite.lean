@@ -42,7 +42,7 @@ variable (A : Type u) [CommRing A]
 
 /-- **The one-point ringed site of `A`**: one object, the chaotic topology, and the constant
 structure sheaf `A`. -/
-def site : RingedSite.{u, u, u} where
+def site : AlgebraicGeometry.RingedSite.{u, u, u} where
   C := Discrete PUnit.{u + 1}
   J := ⊥
   O := ⟨(Functor.const _).obj (CommRingCat.of A), Presheaf.isSheaf_bot _⟩
@@ -113,14 +113,14 @@ section Ideal
 
 /-- The global section of the structure sheaf with value `a` everywhere. -/
 def constSection (a : A) :
-    Presheaf.globalSections ((site A).O.obj ⋙ forget CommRingCat.{u}) :=
-  (Presheaf.globalSectionsEquivSections _).symm ⟨fun _ => a, fun _ => rfl⟩
+    CategoryTheory.Presheaf.globalSections ((site A).O.obj ⋙ forget CommRingCat.{u}) :=
+  (CategoryTheory.Presheaf.globalSectionsEquivSections _).symm ⟨fun _ => a, fun _ => rfl⟩
 
 /-- The global section `constSection A a` has value `a` over every object. -/
 @[simp]
 theorem globalSectionVal_constSection (a : A) (U : (site A).Cᵒᵖ) :
-    RingedSite.globalSectionVal (constSection A a) U = a := by
-  simp only [RingedSite.globalSectionVal, constSection, Equiv.apply_symm_apply]
+    AlgebraicGeometry.RingedSite.globalSectionVal (constSection A a) U = a := by
+  simp only [AlgebraicGeometry.RingedSite.globalSectionVal, constSection, Equiv.apply_symm_apply]
   rfl
 
 /-- The family with value `a` everywhere, as a compatible family of local sections of the
@@ -140,7 +140,7 @@ abbrev mulEnd (a : A) :
 def idealX (x : A) :
     SheafOfModules.Submodule
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (site A).O)) :=
-  RingedSite.idealOfGlobalSections (site A) ![constSection A x]
+  AlgebraicGeometry.RingedSite.idealOfGlobalSections (site A) ![constSection A x]
 
 /-- A covering sieve of the chaotic site contains the identity. -/
 theorem id_mem_of_mem_J {U : (site A).C} {S : Sieve U} (hS : S ∈ (site A).J U) : S (𝟙 U) := by
@@ -155,17 +155,17 @@ abbrev toO (a : A) : (site A).O.obj.obj (op (pt A)) := a
 /-- **The sections of `ℐ` over the point are `x A`.** -/
 theorem sectionIdeal_idealX (x : A) :
     Stacks.Sites.sectionIdeal (idealX A x) (op (pt A)) = Ideal.span {(toO A x)} := by
-  have hspan : Ideal.span (Set.range (RingedSite.restrictGlobalSections (site A)
+  have hspan : Ideal.span (Set.range (AlgebraicGeometry.RingedSite.restrictGlobalSections (site A)
       ![constSection A x] (op (pt A)))) = Ideal.span {(toO A x)} := by
     congr 1
     ext b
     simp only [Set.mem_range, Fin.exists_fin_one, Matrix.cons_val_fin_one,
-      RingedSite.restrictGlobalSections, globalSectionVal_constSection]
+      AlgebraicGeometry.RingedSite.restrictGlobalSections, globalSectionVal_constSection]
     exact eq_comm
   ext s
   refine ⟨fun h => ?_, fun h =>
-    RingedSite.mem_idealOfGlobalSections_of_mem_span (site A) _ (op (pt A)) (hspan ▸ h)⟩
-  obtain ⟨S, hS, hmem⟩ := (RingedSite.mem_idealOfGlobalSections_iff (site A) _ (op (pt A))).1 h
+    AlgebraicGeometry.RingedSite.mem_idealOfGlobalSections_of_mem_span (site A) _ (op (pt A)) (hspan ▸ h)⟩
+  obtain ⟨S, hS, hmem⟩ := (AlgebraicGeometry.RingedSite.mem_idealOfGlobalSections_iff (site A) _ (op (pt A))).1 h
   rw [← hspan]
   exact hmem (𝟙 _) (id_mem_of_mem_J A hS)
 

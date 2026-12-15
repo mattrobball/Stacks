@@ -56,7 +56,7 @@ for some `n ≥ 1`), so that `Λ₂` is torsion too, let `j` be a compactificati
 [Stacks, Tag 0GL6]) yields `Rf^! ⋙ res ≅ res ⋙ Rf^!`, both `Rf^!` being the right adjoints of
 [Stacks, Tag 0G2C]. -/
 def upperShriekRestrictScalarsIsoOfLowerShriek (n : ℕ) (hn : 0 < n) (hΛ₁ : (n : Λ₁) = 0)
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [CompactSpace Y] (j : CompactificationOf (Over.mk f))
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [CompactSpace Y] (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     {LX : DerivedCategory (EtaleModules.{u, 0} Λ₁ X) ⥤ DerivedCategory (EtaleModules.{u, 0} Λ₂ X)}
     {LY : DerivedCategory (EtaleModules.{u, 0} Λ₁ Y) ⥤ DerivedCategory (EtaleModules.{u, 0} Λ₂ Y)}
     (adjX : LX ⊣ derivedRestrictScalars.{u, 0} φ X) (adjY : LY ⊣ derivedRestrictScalars.{u, 0} φ Y)

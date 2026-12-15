@@ -73,9 +73,10 @@ consumers would have to supply.
 * [Stacks Project, Tag 0DVZ](https://stacks.math.columbia.edu/tag/0DVZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open MvPolynomial TensorProduct
+open _root_.MvPolynomial TensorProduct
 
 namespace GradedDeformation
 
@@ -374,3 +375,4 @@ end Pair
 end GradedDeformation
 
 end
+end Stacks

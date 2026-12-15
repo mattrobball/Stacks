@@ -441,8 +441,8 @@ private lemma bridge_etale_of_universalSiteThickenings
     (@Etale.{u} : MorphismProperty Scheme.{u}) F
   let Z := Subfunctor.range (yoneda.map iR)
   let Y := Subfunctor.range (yoneda.map iV)
-  have : IsClosedImmersion (F.map iR) := hiR.1
-  have : IsClosedImmersion (F.map iV) := hiV.1
+  have : AlgebraicGeometry.IsClosedImmersion (F.map iR) := hiR.1
+  have : AlgebraicGeometry.IsClosedImmersion (F.map iV) := hiV.1
   have : Mono iR := F.mono_of_mono_map (inferInstance : Mono (F.map iR))
   have : Mono iV := F.mono_of_mono_map (inferInstance : Mono (F.map iV))
   have : Mono (yoneda.map iR) := (NatTrans.mono_iff_mono_app _).mpr fun T =>

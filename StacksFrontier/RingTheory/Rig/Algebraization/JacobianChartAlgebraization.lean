@@ -60,9 +60,10 @@ As in the source, `B` is compared with the completion of the finite type algebra
 * [Stacks Project, Tag 0GAE](https://stacks.math.columbia.edu/tag/0GAE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MvPolynomial
+open _root_.CategoryTheory _root_.MvPolynomial
 
 namespace Rig
 
@@ -1209,7 +1210,7 @@ public theorem exists_finiteType_adicCompletion_algEquiv_of_jacobianChart
   obtain ⟨c₂, hc₂⟩ := exists_pow_smul_cotangent_eq_bot_of_jacobianChart B P m hm b f hvanish
     ⟨b', hb'⟩ hrelations agen hagen c₁ f' φT hφsurj
   obtain ⟨D, _, _, hD, ⟨E⟩⟩ :=
-    _root_.exists_finiteType_algEquiv_adicCompletion_of_cotangent_annihilated A C B.carrier I
+    exists_finiteType_algEquiv_adicCompletion_of_cotangent_annihilated A C B.carrier I
       φT hφsurj c₂ hc₂
   exact exists_finiteType_algEquiv_adicCompletion_of_algEquiv I E
 
@@ -1218,3 +1219,4 @@ end Main
 end Rig
 
 end
+end Stacks

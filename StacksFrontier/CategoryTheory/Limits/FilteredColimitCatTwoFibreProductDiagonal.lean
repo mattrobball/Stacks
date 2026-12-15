@@ -38,11 +38,13 @@ universal property of the colimit is used.
 * [Stacks Project, Tag 02XA](https://stacks.math.columbia.edu/tag/02XA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Cat
+open scoped _root_.CategoryTheory.Cat
 
 universe t v w
 
@@ -52,15 +54,15 @@ variable {J : Type v} [Category.{w} J] {X Y : J ⥤ Cat.{t, t}} (α : X ⟶ Y)
 functor `X.map s` followed by the diagonal of `α.app k` equals the diagonal of `α.app j` followed
 by the transition functor `twoFibreProductMap α α s` of the stagewise 2-fibre product. -/
 lemma twoFibreProductDiagonalDiagram_naturality {j k : J} (s : j ⟶ k) :
-    (X.map s).toFunctor ⋙ CategoricalPullback.diagonal (α.app k).toFunctor =
-      CategoricalPullback.diagonal (α.app j).toFunctor ⋙ twoFibreProductMap α α s :=
-  (CategoricalPullback.diagonal_comp_map (α.app j).toFunctor (α.app k).toFunctor
+    (X.map s).toFunctor ⋙ Limits.CategoricalPullback.diagonal (α.app k).toFunctor =
+      Limits.CategoricalPullback.diagonal (α.app j).toFunctor ⋙ twoFibreProductMap α α s :=
+  (Limits.CategoricalPullback.diagonal_comp_map (α.app j).toFunctor (α.app k).toFunctor
     (X.map s).toFunctor (Y.map s).toFunctor (naturality_toFunctor α s)).symm
 
 /-- The stagewise diagonal of `α`, as a morphism of diagrams from `X` to the stagewise 2-fibre
 product of `α` with itself; its component at a stage is the diagonal of the component of `α`. -/
 noncomputable def twoFibreProductDiagonalDiagram : X ⟶ twoFibreProductDiagram α α where
-  app j := (CategoricalPullback.diagonal (α.app j).toFunctor).toCatHom
+  app j := (Limits.CategoricalPullback.diagonal (α.app j).toFunctor).toCatHom
   naturality _ _ s := Cat.Hom.ext (twoFibreProductDiagonalDiagram_naturality α s)
 
 /-- The component of `twoFibreProductDiagonalDiagram α` at the stage `j` is the diagonal of
@@ -68,17 +70,17 @@ noncomputable def twoFibreProductDiagonalDiagram : X ⟶ twoFibreProductDiagram 
 @[simp]
 lemma twoFibreProductDiagonalDiagram_app (j : J) :
     ((twoFibreProductDiagonalDiagram α).app j).toFunctor =
-      CategoricalPullback.diagonal (α.app j).toFunctor := rfl
+      Limits.CategoricalPullback.diagonal (α.app j).toFunctor := rfl
 
 variable [HasColimit X] [HasColimit Y]
 
 /-- The diagonal of `α.app j` followed by the stagewise comparison `twoFibreProductStage α α j`
 equals the colimit inclusion `colimit.ι X j` followed by the diagonal of `colimMap α`. -/
 lemma diagonal_comp_twoFibreProductStage (j : J) :
-    CategoricalPullback.diagonal (α.app j).toFunctor ⋙ twoFibreProductStage α α j =
+    Limits.CategoricalPullback.diagonal (α.app j).toFunctor ⋙ twoFibreProductStage α α j =
       (colimit.ι X j).toFunctor ⋙
-        CategoricalPullback.diagonal (colimMap α).toFunctor :=
-  CategoricalPullback.diagonal_comp_map (α.app j).toFunctor (colimMap α).toFunctor
+        Limits.CategoricalPullback.diagonal (colimMap α).toFunctor :=
+  Limits.CategoricalPullback.diagonal_comp_map (α.app j).toFunctor (colimMap α).toFunctor
     (colimit.ι X j).toFunctor (colimit.ι Y j).toFunctor (ι_colimMap_toFunctor α j)
 
 variable [HasColimit (twoFibreProductDiagram α α)]
@@ -89,11 +91,11 @@ of `colimMap α`. -/
 lemma colimMap_twoFibreProductDiagonalDiagram_comp_comparison :
     (colimMap (twoFibreProductDiagonalDiagram α)).toFunctor ⋙
         colimitTwoFibreProductComparison α α =
-      CategoricalPullback.diagonal (colimMap α).toFunctor := by
+      Limits.CategoricalPullback.diagonal (colimMap α).toFunctor := by
   obtain ⟨hd, hdf⟩ :
       Σ' hd : (colimit X : Cat.{t, t}) ⟶ (twoFibreProductCocone α α).pt,
-        hd.toFunctor = CategoricalPullback.diagonal (colimMap α).toFunctor :=
-    ⟨(CategoricalPullback.diagonal (colimMap α).toFunctor).toCatHom, rfl⟩
+        hd.toFunctor = Limits.CategoricalPullback.diagonal (colimMap α).toFunctor :=
+    ⟨(Limits.CategoricalPullback.diagonal (colimMap α).toFunctor).toCatHom, rfl⟩
   have h : colimMap (twoFibreProductDiagonalDiagram α) ≫
       colimit.desc (twoFibreProductDiagram α α) (twoFibreProductCocone α α) = hd := by
     refine colimit.hom_ext fun j => ?_
@@ -110,3 +112,4 @@ lemma colimMap_twoFibreProductDiagonalDiagram_comp_comparison :
 end CategoryTheory.Cat
 
 end
+end Stacks

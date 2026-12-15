@@ -35,11 +35,13 @@ reads off the two "two out of three" consequences.
   the inner factor's counit invertible after applying the outer inverse image.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -53,7 +55,7 @@ composite.** Given adjunctions `Lb ⊣ Rb`, `La ⊣ Ra` and `Lc ⊣ Rc` together
 adjoints. -/
 def compLeftAdjointIso (adjb : Lb ⊣ Rb) (adja : La ⊣ Ra) (adjc : Lc ⊣ Rc)
     (μ : Ra ⋙ Rb ≅ Rc) : Lc ≅ Lb ⋙ La :=
-  leftAdjointUniq adjc ((adjb.comp adja).ofNatIsoRight μ)
+  Adjunction.leftAdjointUniq adjc ((adjb.comp adja).ofNatIsoRight μ)
 
 /-- **The counit at a composite factors through the counits of the two factors.** Read through
 the comparison `CategoryTheory.Adjunction.compLeftAdjointIso` of left adjoints and the given
@@ -65,7 +67,7 @@ theorem counit_app_eq_compLeftAdjointIso (adjb : Lb ⊣ Rb) (adja : La ⊣ Ra) (
       (compLeftAdjointIso adjb adja adjc μ).hom.app (Rc.obj X) ≫
         La.map (Lb.map (μ.inv.app X)) ≫ La.map (adjb.counit.app (Ra.obj X)) ≫
           adja.counit.app X := by
-  rw [← leftAdjointUniq_hom_app_counit adjc ((adjb.comp adja).ofNatIsoRight μ) X]
+  rw [← Adjunction.leftAdjointUniq_hom_app_counit adjc ((adjb.comp adja).ofNatIsoRight μ) X]
   simp [compLeftAdjointIso]
 
 /-- **Two out of three, forwards.** If the counits of the two factors are invertible at the
@@ -99,8 +101,9 @@ end CategoryTheory.Adjunction
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {W Y X : AlgebraicSpaces B S hS}
 
 /-- **The inverse image of abelian sheaves at a composite.** For morphisms `a : W ⟶ Y` and
@@ -116,7 +119,7 @@ def smallEtaleAbelianInverseImageCompIso (a : W ⟶ Y) (b : Y ⟶ X) (c : W ⟶ 
     (hc : yoneda.relativelyRepresentable c.hom) (h : a ≫ b = c) :
     smallEtaleAbelianInverseImage B S hS c hc ≅
       smallEtaleAbelianInverseImage B S hS b hb ⋙ smallEtaleAbelianInverseImage B S hS a ha :=
-  Adjunction.compLeftAdjointIso (smallEtaleAbelianInverseImageAdjunction B S hS b hb)
+  CategoryTheory.Adjunction.compLeftAdjointIso (smallEtaleAbelianInverseImageAdjunction B S hS b hb)
     (smallEtaleAbelianInverseImageAdjunction B S hS a ha)
     (smallEtaleAbelianInverseImageAdjunction B S hS c hc)
     (smallEtaleAbelianPushforwardCompIsoOfEq B S hS a b c ha hb hc h)
@@ -140,7 +143,7 @@ theorem counit_app_smallEtaleAbelianInverseImageAdjunction_comp (a : W ⟶ Y) (b
           ((smallEtaleAbelianInverseImageAdjunction B S hS b hb).counit.app
             ((smallEtaleAbelianPushforward.{u + 1} B S hS a ha).obj G)) ≫
         (smallEtaleAbelianInverseImageAdjunction B S hS a ha).counit.app G :=
-  Adjunction.counit_app_eq_compLeftAdjointIso _ _ _ _ G
+  CategoryTheory.Adjunction.counit_app_eq_compLeftAdjointIso _ _ _ _ G
 
 /-- **Two out of three, forwards, for small étale inverse images.** If the counit of `b` at
 `a_*G` and the counit of `a` at `G` are invertible, then so is the counit of `c = a ≫ b`
@@ -153,7 +156,7 @@ theorem isIso_counit_app_smallEtaleAbelianInverseImageAdjunction_comp (a : W ⟶
       ((smallEtaleAbelianPushforward.{u + 1} B S hS a ha).obj G)))
     (hca : IsIso ((smallEtaleAbelianInverseImageAdjunction B S hS a ha).counit.app G)) :
     IsIso ((smallEtaleAbelianInverseImageAdjunction B S hS c hc).counit.app G) :=
-  Adjunction.isIso_counit_app_of_comp
+  CategoryTheory.Adjunction.isIso_counit_app_of_comp
     (smallEtaleAbelianInverseImageAdjunction B S hS b hb)
     (smallEtaleAbelianInverseImageAdjunction B S hS a ha)
     (smallEtaleAbelianInverseImageAdjunction B S hS c hc)
@@ -171,7 +174,7 @@ theorem isIso_map_counit_app_smallEtaleAbelianInverseImageAdjunction_comp (a : W
     IsIso ((smallEtaleAbelianInverseImage B S hS a ha).map
       ((smallEtaleAbelianInverseImageAdjunction B S hS b hb).counit.app
         ((smallEtaleAbelianPushforward.{u + 1} B S hS a ha).obj G))) :=
-  Adjunction.isIso_map_counit_app_of_comp
+  CategoryTheory.Adjunction.isIso_map_counit_app_of_comp
     (smallEtaleAbelianInverseImageAdjunction B S hS b hb)
     (smallEtaleAbelianInverseImageAdjunction B S hS a ha)
     (smallEtaleAbelianInverseImageAdjunction B S hS c hc)
@@ -180,3 +183,4 @@ theorem isIso_map_counit_app_smallEtaleAbelianInverseImageAdjunction_comp (a : W
 end AlgebraicGeometry.Space
 
 end
+end Stacks

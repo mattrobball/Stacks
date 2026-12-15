@@ -55,15 +55,17 @@ isomorphisms. The comparison with the canonical (RS\*) functor is
 * [Stacks Project, Tag 0ET0](https://stacks.math.columbia.edu/tag/0ET0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits Deformation.Artin
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits Deformation.Artin
 
 universe u
 
 namespace AlgebraicGeometry.ProperFlatFibre
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The structure morphism of an object of the fibre over `U`, transported to `U` along the
 fibre condition. -/
@@ -100,7 +102,7 @@ theorem fiber_isIso {U : BigFppfOver B S hS}
     (cartesianProperFlatProjection_isFiberedInGroupoids B S hS).isIso_of_isHomLift_id
       φ.val φ.property
   have : (cartesianProperFlatProjection B S hS).IsHomLift (𝟙 U) φ.val := φ.property
-  exact ⟨⟨⟨inv φ.val, inferInstance⟩, Fiber.hom_ext (IsIso.hom_inv_id φ.val),
+  exact ⟨⟨⟨CategoryTheory.inv φ.val, inferInstance⟩, Fiber.hom_ext (IsIso.hom_inv_id φ.val),
     Fiber.hom_ext (IsIso.inv_hom_id φ.val)⟩⟩
 
 /-- A morphism of the fibre over `U` as a morphism of algebraic spaces over the algebraic space
@@ -281,8 +283,9 @@ theorem map_eq_of_isHomLift {X Y : CartesianProperFlatSpaces B S hS} {R R' : Big
 end AlgebraicGeometry.ProperFlatFibre
 
 namespace AlgebraicGeometry.ProperFlatFibre
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {T T' Y Y' : BigFppfOver B S hS} {i : T ⟶ T'} {f : T ⟶ Y} {g : T' ⟶ Y'} {h : Y ⟶ Y'}
   (D : Space.ProperPushoutEquivalenceData B S hS i f g h)
 
@@ -445,7 +448,7 @@ the data of Stacks 0D1J for a commutative square of the site, the canonical comp
 fibre of the stack over the fourth corner with the two-fibre product of the fibres over the two
 middle corners is an equivalence, for any choice of pullbacks. -/
 theorem isEquivalence_fiberSquareComparison (w : f ≫ h = i ≫ g)
-    (c : (cartesianProperFlatProjection B S hS).ChoiceOfPullbacks) :
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks (cartesianProperFlatProjection B S hS))) :
     (fiberSquareComparison (cartesianProperFlatProjection B S hS) c f i h g w).IsEquivalence := by
   let R : (cartesianProperFlatProjection B S hS).Fiber Y' ⥤
       CategoricalPullback (toFiberBaseChange D.toOverlapFromS).functor
@@ -462,23 +465,24 @@ theorem isEquivalence_fiberSquareComparison (w : f ≫ h = i ≫ g)
 end AlgebraicGeometry.ProperFlatFibre
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of affine schemes surjective on global sections with square-zero kernel is a
 thickening. -/
-theorem isThickening_of_appTop_surjective {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y]
+theorem isThickening_of_appTop_surjective {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
     (g : X ⟶ Y) (hsurj : Function.Surjective g.appTop)
     (hsq : RingHom.ker g.appTop.hom ^ 2 = ⊥) : Stacks.Thickenings.IsThickening g := by
-  have hspec : Stacks.Thickenings.IsThickening (Spec.map g.appTop) :=
+  have hspec : Stacks.Thickenings.IsThickening (AlgebraicGeometry.Spec.map g.appTop) :=
     Stacks.Thickenings.specMap_isThickening_of_nilKernel g.appTop.hom hsurj fun x hx =>
       ⟨2, by
         have h2 : x ^ 2 ∈ RingHom.ker g.appTop.hom ^ 2 := Ideal.pow_mem_pow hx 2
         rwa [hsq, Ideal.mem_bot] at h2⟩
-  have : Surjective (Spec.map g.appTop) := ⟨hspec.2⟩
-  have : Surjective g :=
-    (MorphismProperty.arrow_mk_iso_iff @Surjective (arrowIsoSpecΓOfIsAffine g)).2 this
-  exact ⟨IsClosedImmersion.of_surjective_of_isAffine g hsurj, this.surj⟩
+  have : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map g.appTop) := ⟨hspec.2⟩
+  have : AlgebraicGeometry.Surjective g :=
+    (MorphismProperty.arrow_mk_iso_iff @AlgebraicGeometry.Surjective (AlgebraicGeometry.arrowIsoSpecΓOfIsAffine g)).2 this
+  exact ⟨AlgebraicGeometry.IsClosedImmersion.of_surjective_of_isAffine g hsurj, this.surj⟩
 
 /-- **(RS\*) for the stack of finitely presented, flat and proper algebraic spaces, from the
 statement of Stacks 0D1J.**  If finitely presented, flat and proper algebraic spaces glue across
@@ -495,11 +499,11 @@ theorem satisfiesRSStar_cartesianProperFlat (rs : Space.ProperPushoutRS B S hS) 
   have hpo : IsPushout (T.map g) (T.map f) (T.map j) (T.map i) :=
     (Stacks.Pushout.isPushout_spec_map_of_isPullback_of_surjective _ _ _ _ hpb hsurj).of_iso'
       (T.obj U).isoSpec (T.obj W).isoSpec (T.obj V).isoSpec (T.obj Z).isoSpec
-      (Scheme.isoSpec_hom_naturality _) (Scheme.isoSpec_hom_naturality _)
-      (Scheme.isoSpec_hom_naturality _) (Scheme.isoSpec_hom_naturality _)
+      (AlgebraicGeometry.Scheme.isoSpec_hom_naturality _) (AlgebraicGeometry.Scheme.isoSpec_hom_naturality _)
+      (AlgebraicGeometry.Scheme.isoSpec_hom_naturality _) (AlgebraicGeometry.Scheme.isoSpec_hom_naturality _)
   let D := rs ((BigAffineFppf.inclusion B S hS).map g) ((BigAffineFppf.inclusion B S hS).map f)
     ((BigAffineFppf.inclusion B S hS).map j) ((BigAffineFppf.inclusion B S hS).map i) hthick
-    (isAffineHom_of_isAffine (T.map f)) hpo
+    (AlgebraicGeometry.isAffineHom_of_isAffine (T.map f)) hpo
   exact ProperFlatFibre.isEquivalence_fiberSquareComparison D _ _
 
 /-- (RS\*) for `Spaces'_{fp, flat, proper}`, given that étale charts lift across thickenings
@@ -513,3 +517,4 @@ theorem satisfiesRSStar_cartesianProperFlat_of_hasEtaleChartLifts
 end AlgebraicGeometry
 
 end
+end Stacks

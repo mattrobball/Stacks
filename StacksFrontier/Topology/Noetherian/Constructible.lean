@@ -21,6 +21,7 @@ finite union of locally closed subsets.
 
 @[expose] public section
 
+namespace Stacks
 variable {X : Type*} [TopologicalSpace X]
 
 /-- **Stacks 005L.** In a Noetherian topological space `X`, a subset `E ⊆ X` is constructible if
@@ -40,3 +41,4 @@ theorem constructible_iff_finite_union_locally_closed
   exact ⟨n, U, fun i => (Z i)ᶜ, hU, fun _ => noetherianSpace_isRetrocompact X _,
     fun i => (hZ i).isOpen_compl, fun _ => noetherianSpace_isRetrocompact X _,
     hE.trans <| Set.iUnion_congr fun i => by rw [hLi, compl_compl]⟩
+end Stacks

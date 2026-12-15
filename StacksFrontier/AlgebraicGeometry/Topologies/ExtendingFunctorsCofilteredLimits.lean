@@ -30,15 +30,17 @@ proves that the two conditions are equivalent.
 * [Stacks Project, Tag 0032](https://stacks.math.columbia.edu/tag/0032)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- A functor on `Sch/S` which carries every cofiltered inverse limit of affine schemes over `S`
 to a filtered colimit carries in particular every such limit indexed by the opposite of a
@@ -76,3 +78,4 @@ theorem ExtendingFunctors.preservesAffineLimits_iff_isLimitPreserving
 end AlgebraicGeometry
 
 end
+end Stacks

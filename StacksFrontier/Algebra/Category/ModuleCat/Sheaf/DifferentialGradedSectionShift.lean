@@ -28,13 +28,15 @@ identification is compatible with restriction of sections.
   identification commutes with restriction of sections.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -90,12 +92,12 @@ section in degree `p - 1` of the shift. -/
 private theorem shiftSections_iso_inv_hom {X Y : SheafOfModules.{a} R} (e : X ≅ Y)
     (x : X.val.obj U) :
     e.inv.val.app U (e.hom.val.app U x) = x := by
-  simp [← comp_val_app_apply]
+  simp [← Root.SheafOfModules.comp_val_app_apply]
 
 private theorem shiftSections_iso_hom_inv {X Y : SheafOfModules.{a} R} (e : X ≅ Y)
     (y : Y.val.obj U) :
     e.hom.val.app U (e.inv.val.app U y) = y := by
-  simp [← comp_val_app_apply]
+  simp [← Root.SheafOfModules.comp_val_app_apply]
 
 private theorem heq_xIso_inv_castHom {m n : ℤ} (hmn : m = n) (h : n + 1 = m + 1)
     (y : M.sectionsPiece U (n + 1)) :
@@ -161,7 +163,7 @@ theorem shiftSectionsAdd_sectionD (x : (shift M).totalSections U) :
       rw [shiftSectionsApp_apply, sectionDApp_apply, sectionDApp_apply, shiftSectionsApp_apply]
       have h := congrArg (fun φ : (M.complex.X (n + 1)) ⟶ (M.complex.X (n + 1 + 1)) ↦
         φ.val.app U (((shiftPackage M).xIso n).hom.val.app U p)) ((shiftPackage M).xIso_d n)
-      simp only [comp_val_app_apply] at h
+      simp only [Root.SheafOfModules.comp_val_app_apply] at h
       rw [shiftSections_iso_inv_hom] at h
       rw [h]
       rfl
@@ -170,7 +172,7 @@ theorem shiftSectionsAdd_sectionD (x : (shift M).totalSections U) :
 differential graded `A(U)`-modules. -/
 def shiftSectionsHom :
     (shift M).sectionModule U ⟶
-      (CategoryTheory.shiftFunctor (_root_.DifferentialGradedModule.{a, a, a}
+      (CategoryTheory.shiftFunctor (Stacks.DifferentialGradedModule.{a, a, a}
         (A.sectionAlgebra U)) (1 : ℤ)).obj (M.sectionModule U) where
   toFun := uliftIntLinear (shiftSectionsAdd M U)
   map_smul x s := shiftSectionsAdd_act M U x s
@@ -182,7 +184,7 @@ def shiftSectionsHom :
     exact Stacks.ExternalGrading.of_mem_intSummand _ (n + 1) _
   map_d := LinearMap.ext fun (x : (shift M).totalSections U) ↦ by
     have h : ∀ y : (M.sectionModule U).M,
-        ((CategoryTheory.shiftFunctor (_root_.DifferentialGradedModule.{a, a, a}
+        ((CategoryTheory.shiftFunctor (Stacks.DifferentialGradedModule.{a, a, a}
           (A.sectionAlgebra U)) (1 : ℤ)).obj (M.sectionModule U)).d y = -M.sectionD U y := by
       intro y
       change ((1 : ℤ).negOnePow • (M.sectionModule U).d) y = _
@@ -199,9 +201,9 @@ def shiftSectionsHom :
 /-- **The isomorphism `M[1](U) ≅ M(U)[1]`** of differential graded `A(U)`-modules. -/
 def shiftSectionsIso :
     (shift M).sectionModule U ≅
-      (CategoryTheory.shiftFunctor (_root_.DifferentialGradedModule.{a, a, a}
+      (CategoryTheory.shiftFunctor (Stacks.DifferentialGradedModule.{a, a, a}
         (A.sectionAlgebra U)) (1 : ℤ)).obj (M.sectionModule U) :=
-  _root_.DifferentialGradedModule.Hom.isoOfBijective (shiftSectionsHom M U)
+  Stacks.DifferentialGradedModule.Hom.isoOfBijective (shiftSectionsHom M U)
     ⟨Function.LeftInverse.injective (g := shiftSectionsInvAdd M U)
       (shiftSectionsInvAdd_shiftSectionsAdd M U),
       Function.RightInverse.surjective (g := shiftSectionsInvAdd M U)
@@ -216,13 +218,13 @@ the sections of the shift and then identifying is identifying and then restricti
 of the module, read through the commutation of restriction of scalars with the shift. -/
 theorem sectionModuleRestriction_shiftSectionsHom {V : Cᵒᵖ} (a : V ⟶ U) :
     (shift M).sectionModuleRestriction a ≫
-        _root_.DifferentialGradedModule.restrictScalarsHom (A.sectionRestriction a)
+        Stacks.DifferentialGradedModule.restrictScalarsHom (A.sectionRestriction a)
           (shiftSectionsHom M U) =
       shiftSectionsHom M V ≫
         (CategoryTheory.shiftFunctor _ (1 : ℤ)).map (M.sectionModuleRestriction a) ≫
-        _root_.DifferentialGradedModule.restrictScalarsShiftInv (A.sectionRestriction a) 1
+        Stacks.DifferentialGradedModule.restrictScalarsShiftInv (A.sectionRestriction a) 1
           (M.sectionModule U) := by
-  refine _root_.DifferentialGradedModule.Hom.ext (LinearMap.ext fun x ↦ ?_)
+  refine Stacks.DifferentialGradedModule.Hom.ext (LinearMap.ext fun x ↦ ?_)
   change shiftSectionsAdd M U ((shift M).sectionRestrictAdd a x) =
     M.sectionRestrictAdd a (shiftSectionsAdd M V x)
   induction x using DirectSum.induction_on with
@@ -240,3 +242,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

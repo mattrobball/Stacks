@@ -33,13 +33,15 @@ read off the first axis: an element `t` with `t x = 0` maps to `0` in `k[t]` und
 `y ↦ 0`, so vanishes at the origin.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing CochainComplex.DerivedChangeOfRings
+open _root_.CategoryTheory _root_.IsLocalRing CochainComplex.DerivedChangeOfRings
 
 universe u
 
 namespace AlgebraicGeometry.CoordinateAxesQuotient
+open scoped _root_.AlgebraicGeometry
 
 variable (S : Setup.{u})
 
@@ -137,11 +139,11 @@ instance isPrime_origin_asIdeal : (origin S).asIdeal.IsPrime :=
 
 /-- `𝒪_{U, 0}` is an algebra over `k[x, y]/(xy)`. -/
 noncomputable instance : Algebra (NodalRing S.k) (originStalk S) :=
-  StructureSheaf.stalkAlgebra (NodalRing S.k) (origin S)
+  AlgebraicGeometry.StructureSheaf.stalkAlgebra (NodalRing S.k) (origin S)
 
 /-- `𝒪_{U, 0}` is the localization of `k[x, y]/(xy)` at the prime ideal of the origin. -/
 instance : IsLocalization.AtPrime (originStalk S) (origin S).asIdeal :=
-  StructureSheaf.IsLocalization.to_stalk (NodalRing S.k) (origin S)
+  AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk (NodalRing S.k) (origin S)
 
 /-- Taking the germ at the origin is additive. -/
 theorem originGerm_add (a b : Γ(coordinateAxes S, ⊤)) :
@@ -228,3 +230,4 @@ theorem ord_originGerm_sum :
 end AlgebraicGeometry.CoordinateAxesQuotient
 
 end
+end Stacks

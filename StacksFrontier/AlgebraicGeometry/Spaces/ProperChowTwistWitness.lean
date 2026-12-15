@@ -30,20 +30,22 @@ has coherent higher direct images along `f'`, and has support containing the ima
 * [Stacks Project, Tag 02O4](https://stacks.math.columbia.edu/tag/02O4)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Ample
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Let `T` be a Noetherian affine scheme of the site, `f' : X' ⟶ h_T` proper and `Z ⊆ X'` a
 closed subspace. There are an object `Z'` of the site, a
@@ -52,14 +54,14 @@ proper surjection `p : h_{Z'} ⟶ Z`, a coherent invertible module `𝓜` on the
 coherent, has coherent higher direct images along `f'`, and has support containing the image
 of `q`. -/
 theorem exists_chowTwist_hasCoherentHigherDirectImages (T : BigFppfOver B S hS)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hTN : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hTN : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))
     (X' : AlgebraicSpaces B S hS)
     (f' : X' ⟶ ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩) (hf' : IsProper B S hS f'.hom)
     {Z : Subfunctor X'.obj} (hZ : IsClosedSubspace B S hS Z) :
     ∃ (Z' : BigFppfOver B S hS) (p : yoneda.obj Z' ⟶ (closedSubfunctorSpace B S hS hZ).obj)
       (M : ((BigFppfOver.toScheme B S hS).obj Z').Modules),
-      IsProper B S hS p ∧ IsSurjective B S hS p ∧ M.IsCoherent ∧
+      IsProper B S hS p ∧ IsSurjective B S hS p ∧ (Root.SheafOfModules.IsCoherent M) ∧
       Stacks.Ample.IsInvertibleModule ((BigFppfOver.toScheme B S hS).obj Z') M ∧
       (have := hasInjectiveResolutions_modules B S hS (yoneda.obj Z')
           (isAlgebraicSpace_yoneda B S hS Z')
@@ -109,10 +111,10 @@ theorem exists_chowTwist_hasCoherentHigherDirectImages (T : BigFppfOver B S hS)
   obtain ⟨m, i, hi, hiψ⟩ := hHproj
   obtain ⟨D, k, hD, hk, -⟩ := exists_projectiveSpaceImmersion_of_isClosedImmersion B S hS T f'
     hf'.1 ψ q hq m i hi hiψ
-  have : IsLocallyNoetherian (TS.obj Z') := LocallyOfFiniteType.isLocallyNoetherian (TS.map ψ)
+  have : AlgebraicGeometry.IsLocallyNoetherian (TS.obj Z') := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (TS.map ψ)
   have hZt := BigFppfSite.contains_terminal B
   have hTY : HasEtaleLocalProperty B S hS (yoneda.obj T)
-      (fun V : Scheme.{u} ↦ IsLocallyNoetherian V) :=
+      (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V) :=
     hasEtaleLocalProperty_of_representable B S hS _ _ T (Iso.refl _) hTN
   have hTnoeth : IsNoetherian B S hS hZt (yoneda.obj T) :=
     ⟨IsAffineSpace.isQuasiCompactSpace ⟨T, hT, ⟨Iso.refl _⟩⟩,
@@ -125,7 +127,7 @@ theorem exists_chowTwist_hasCoherentHigherDirectImages (T : BigFppfOver B S hS)
           (isAlgebraicSpace_yoneda B S hS T) f'.hom
         hTY hf'.2.1 (isQuasiSeparated_of_isSeparated B S hS hf'.1)) hTnoeth
   have hXqc : IsQuasiCompactSpace B S hS X'.obj := hX'noeth.1
-  have hXN : HasEtaleLocalProperty B S hS X'.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V) :=
+  have hXN : HasEtaleLocalProperty B S hS X'.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V) :=
     hX'noeth.2.2
   have hD' : D.hom = ObjectProperty.homMk p ≫ closedSubfunctorι B S hS hZ := hD
   obtain ⟨d₀', hd₀⟩ := ProjectiveSpaceImmersion.exists_isZero_rightDerived_twistPow D k hk hXqc hXN
@@ -144,7 +146,7 @@ theorem exists_chowTwist_hasCoherentHigherDirectImages (T : BigFppfOver B S hS)
         (d₀ : ℤ)) :=
     Stacks.Ample.isInvertibleModule_tensorPowModule (TS.obj Z')
       (ProjectiveSpaceImmersion.schemeTwist k) (d₀ : ℤ)
-  have hMcoh : M.IsCoherent :=
+  have hMcoh : (Root.SheafOfModules.IsCoherent M) :=
     AlgebraicGeometry.SheafOfModules.isCoherent_tensorSheaf_of_isInvertible (TS.obj Z')
       (unitModule (TS.obj Z'))
       (Stacks.Ample.tensorPowModule (TS.obj Z') (ProjectiveSpaceImmersion.schemeTwist k) (d₀ : ℤ))
@@ -170,3 +172,4 @@ theorem exists_chowTwist_hasCoherentHigherDirectImages (T : BigFppfOver B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

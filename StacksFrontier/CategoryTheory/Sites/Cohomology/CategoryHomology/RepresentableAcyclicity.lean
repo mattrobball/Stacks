@@ -42,18 +42,18 @@ namespace CategoryTheory.SimplicialObject
 universe v₁ v₂ u₁ u₂
 
 /-- A functor carries a homotopy equivalence of simplicial objects to a homotopy equivalence. -/
-theorem homotopyEquivalences_whiskering_map {A : Type u₁} [Category.{v₁} A] {B : Type u₂}
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.homotopyEquivalences_whiskering_map {A : Type u₁} [Category.{v₁} A] {B : Type u₂}
     [Category.{v₂} B] (F : A ⥤ B) {X Y : SimplicialObject A} {f : X ⟶ Y}
-    (hf : homotopyEquivalences A f) :
-    homotopyEquivalences B (((whiskering A B).obj F).map f) := by
+    (hf : Stacks.CategoryTheory.SimplicialObject.homotopyEquivalences A f) :
+    Stacks.CategoryTheory.SimplicialObject.homotopyEquivalences B (((whiskering A B).obj F).map f) := by
   let W := (whiskering A B).obj F
   obtain ⟨g, hfg, hgf⟩ := hf
   refine ⟨W.map g, ?_, ?_⟩
   · simpa only [W.map_comp, W.map_id] using
-      Relation.EqvGen.map (fun a : X ⟶ X ↦ W.map a)
+      Stacks.Relation.EqvGen.map (fun a : X ⟶ X ↦ W.map a)
         (fun _ _ (h : Nonempty (Homotopy ..)) ↦ ⟨h.some.whiskerRight F⟩) hfg
   · simpa only [W.map_comp, W.map_id] using
-      Relation.EqvGen.map (fun a : Y ⟶ Y ↦ W.map a)
+      Stacks.Relation.EqvGen.map (fun a : Y ⟶ Y ↦ W.map a)
         (fun _ _ (h : Nonempty (Homotopy ..)) ↦ ⟨h.some.whiskerRight F⟩) hgf
 
 end CategoryTheory.SimplicialObject
@@ -80,7 +80,7 @@ theorem representableReplacementComplex_homology_isZero (U : C) (n : ℕ) (hn : 
   have hhom := (quasiIsoAt_iff_isIso_homologyMap _ n).mp
       ((homotopyEquivalences_le_quasiIso AddCommGrpCat (ComplexShape.down ℕ) _
         (AlgebraicTopology.homotopyEquivalences_alternatingFaceMapComplex_map
-          (SimplicialObject.homotopyEquivalences_whiskering_map AddCommGrpCat.free hf))).quasiIsoAt
+          (CategoryTheory.SimplicialObject.homotopyEquivalences_whiskering_map AddCommGrpCat.free hf))).quasiIsoAt
         n)
   let X := AddCommGrpCat.free.obj PUnit.{u + 1}
   let e : A.obj (W.obj P) ≅ ChainComplex.alternatingConst.obj X :=

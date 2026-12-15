@@ -47,91 +47,93 @@ The fibre over the residue field point and the adic fibre of index `0` are base 
 * [Stacks Project, Tag 0AGN](https://stacks.math.columbia.edu/tag/0AGN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 variable (A : Type u) [CommRing A] [IsLocalRing A] (B : BigFppfSite.{u})
-  (hS : B.Contains (Spec (.of A)))
+  (hS : B.Contains (AlgebraicGeometry.Spec (.of A)))
 
 omit [IsLocalRing A] in
 /-- A modification `f : X → Spec A` of the spectrum of a local domain has exactly one point
 of `|X|` over the generic point of `Spec A`. -/
 theorem IsIntegralModification.existsUnique_pointsToScheme_eq_genericPoint [IsDomain A]
-    {X : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
-    {hX : IsAlgebraicSpace B (Spec (.of A)) hS X}
-    {f : X ⟶ yoneda.obj (baseTerminal B (Spec (.of A)) hS)}
-    (hf : IsIntegralModification B (Spec (.of A)) hS hX
-      (isAlgebraicSpace_yoneda B (Spec (.of A)) hS _)
+    {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+    {hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hS X}
+    {f : X ⟶ yoneda.obj (baseTerminal B (AlgebraicGeometry.Spec (.of A)) hS)}
+    (hf : IsIntegralModification B (AlgebraicGeometry.Spec (.of A)) hS hX
+      (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hS _)
       (isIntegralSpace_yoneda_baseTerminal A B hS) f) :
-    ∃! x : points B (Spec (.of A)) hS X,
-      pointsToScheme B (Spec (.of A)) hS (baseTerminal B (Spec (.of A)) hS)
-        (pointsMap B (Spec (.of A)) hS X f x) = genericPoint (Spec (.of A)) := by
-  have hY : IsAlgebraicSpace B (Spec (.of A)) hS
-      (yoneda.obj (baseTerminal B (Spec (.of A)) hS)) :=
-    isAlgebraicSpace_yoneda B (Spec (.of A)) hS _
-  have hYint : IsIntegralSpace B (Spec (.of A)) hS
-      (yoneda.obj (baseTerminal B (Spec (.of A)) hS)) :=
+    ∃! x : points B (AlgebraicGeometry.Spec (.of A)) hS X,
+      pointsToScheme B (AlgebraicGeometry.Spec (.of A)) hS (baseTerminal B (AlgebraicGeometry.Spec (.of A)) hS)
+        (pointsMap B (AlgebraicGeometry.Spec (.of A)) hS X f x) = genericPoint (AlgebraicGeometry.Spec (.of A)) := by
+  have hY : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hS
+      (yoneda.obj (baseTerminal B (AlgebraicGeometry.Spec (.of A)) hS)) :=
+    isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hS _
+  have hYint : IsIntegralSpace B (AlgebraicGeometry.Spec (.of A)) hS
+      (yoneda.obj (baseTerminal B (AlgebraicGeometry.Spec (.of A)) hS)) :=
     isIntegralSpace_yoneda_baseTerminal A B hS
-  have hXint : IsIntegralSpace B (Spec (.of A)) hS X := hf.isIntegralSpace B (Spec (.of A)) hS
-  have hbir := hf.isBirational B (Spec (.of A)) hS
-  have hlft : IsLocallyOfFiniteType B (Spec (.of A)) hS f :=
-    (hf.isProper B (Spec (.of A)) hS).isFiniteType.1
-  have hdom : IsDominant B (Spec (.of A)) hS f :=
-    isDominant_of_isBirational B (Spec (.of A)) hS hX hY hXint.isDecentSpace hYint.isDecentSpace
-      (hXint.finite_irreducibleComponents B (Spec (.of A)) hS X)
-      (hYint.finite_irreducibleComponents B (Spec (.of A)) hS _) hbir
+  have hXint : IsIntegralSpace B (AlgebraicGeometry.Spec (.of A)) hS X := hf.isIntegralSpace B (AlgebraicGeometry.Spec (.of A)) hS
+  have hbir := hf.isBirational B (AlgebraicGeometry.Spec (.of A)) hS
+  have hlft : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of A)) hS f :=
+    (hf.isProper B (AlgebraicGeometry.Spec (.of A)) hS).isFiniteType.1
+  have hdom : IsDominant B (AlgebraicGeometry.Spec (.of A)) hS f :=
+    isDominant_of_isBirational B (AlgebraicGeometry.Spec (.of A)) hS hX hY hXint.isDecentSpace hYint.isDecentSpace
+      (hXint.finite_irreducibleComponents B (AlgebraicGeometry.Spec (.of A)) hS X)
+      (hYint.finite_irreducibleComponents B (AlgebraicGeometry.Spec (.of A)) hS _) hbir
   -- The two generic points.
-  have gen : ∀ {Z : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
-      (hZ : IsAlgebraicSpace B (Spec (.of A)) hS Z), IsIntegralSpace B (Spec (.of A)) hS Z →
-      ∃ ξ : points B (Spec (.of A)) hS Z, IsGenericPoint ξ Set.univ := fun {Z} hZ hZint => by
-    have := quasiSober_points_of_isDecentSpace B (Spec (.of A)) hS hZ hZint.isDecentSpace
-    have := hZint.irreducibleSpace B (Spec (.of A)) hS Z
+  have gen : ∀ {Z : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+      (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hS Z), IsIntegralSpace B (AlgebraicGeometry.Spec (.of A)) hS Z →
+      ∃ ξ : points B (AlgebraicGeometry.Spec (.of A)) hS Z, IsGenericPoint ξ Set.univ := fun {Z} hZ hZint => by
+    have := quasiSober_points_of_isDecentSpace B (AlgebraicGeometry.Spec (.of A)) hS hZ hZint.isDecentSpace
+    have := hZint.irreducibleSpace B (AlgebraicGeometry.Spec (.of A)) hS Z
     exact QuasiSober.sober (IrreducibleSpace.isIrreducible_univ _) isClosed_univ
-  have _ : IrreducibleSpace (points B (Spec (.of A)) hS X) :=
-    hXint.irreducibleSpace B (Spec (.of A)) hS X
+  have _ : IrreducibleSpace (points B (AlgebraicGeometry.Spec (.of A)) hS X) :=
+    hXint.irreducibleSpace B (AlgebraicGeometry.Spec (.of A)) hS X
   obtain ⟨ξ, hξ⟩ := gen hX hXint
   obtain ⟨η, hη⟩ := gen hY hYint
   -- Stacks 0BBE: an isomorphism between dense open subspaces.
   obtain ⟨U₁, V₁, ψ, hU₁, hV₁, hU₁dense, -, hψ, hψiso⟩ :=
-    exists_dense_isOpenSubspace_isIso_of_isBirational B (Spec (.of A)) hS hX hY
+    exists_dense_isOpenSubspace_isIso_of_isBirational B (AlgebraicGeometry.Spec (.of A)) hS hX hY
       hXint.isDecentSpace hYint.isDecentSpace
-      (hXint.finite_irreducibleComponents B (Spec (.of A)) hS X)
-      (hYint.finite_irreducibleComponents B (Spec (.of A)) hS _) f hbir
-      (Or.inl ⟨hlft, hYint.hasEtaleLocalProperty_isReduced B (Spec (.of A)) hS _⟩)
+      (hXint.finite_irreducibleComponents B (AlgebraicGeometry.Spec (.of A)) hS X)
+      (hYint.finite_irreducibleComponents B (AlgebraicGeometry.Spec (.of A)) hS _) f hbir
+      (Or.inl ⟨hlft, hYint.hasEtaleLocalProperty_isReduced B (AlgebraicGeometry.Spec (.of A)) hS _⟩)
   have _ := hψiso
   -- The generic point of the source lies in `U₁`, where `f` is locally quasi-finite.
-  obtain ⟨u, hu⟩ : ξ ∈ Set.range (pointsMap B (Spec (.of A)) hS U₁.toFunctor U₁.ι) :=
+  obtain ⟨u, hu⟩ : ξ ∈ Set.range (pointsMap B (AlgebraicGeometry.Spec (.of A)) hS U₁.toFunctor U₁.ι) :=
     (hξ.mem_open_set_iff
-      (isOpen_range_pointsMap_of_isOpenImmersion B (Spec (.of A)) hS U₁.ι hU₁.2)).2
+      (isOpen_range_pointsMap_of_isOpenImmersion B (AlgebraicGeometry.Spec (.of A)) hS U₁.ι hU₁.2)).2
       (by simpa using Set.range_nonempty_iff_nonempty.2 hU₁dense.nonempty)
-  have hqf : IsQuasiFiniteAt B (Spec (.of A)) hS f ξ := by
+  have hqf : IsQuasiFiniteAt B (AlgebraicGeometry.Spec (.of A)) hS f ξ := by
     refine ⟨U₁, hU₁, u, hu, ?_⟩
     rw [← hψ]
-    exact isLocallyQuasiFinite_comp B (Spec (.of A)) hS hU₁.1 hV₁.1 hY ψ V₁.ι
-      (isLocallyQuasiFinite_of_isEtale B (Spec (.of A)) hS hV₁.1
-        (isEtale_of_isIso B (Spec (.of A)) hS ψ))
-      (isLocallyQuasiFinite_of_isEtale B (Spec (.of A)) hS hY (isEtale_ι_of_isOpenSubspace hV₁))
-  have huniq := (isQuasiFiniteAt_iff_forall_eq_of_pointsMap_eq B (Spec (.of A)) hS hX hY hYint f
+    exact isLocallyQuasiFinite_comp B (AlgebraicGeometry.Spec (.of A)) hS hU₁.1 hV₁.1 hY ψ V₁.ι
+      (isLocallyQuasiFinite_of_isEtale B (AlgebraicGeometry.Spec (.of A)) hS hV₁.1
+        (isEtale_of_isIso B (AlgebraicGeometry.Spec (.of A)) hS ψ))
+      (isLocallyQuasiFinite_of_isEtale B (AlgebraicGeometry.Spec (.of A)) hS hY (isEtale_ι_of_isOpenSubspace hV₁))
+  have huniq := (isQuasiFiniteAt_iff_forall_eq_of_pointsMap_eq B (AlgebraicGeometry.Spec (.of A)) hS hX hY hYint f
     hlft hdom hξ hη).1 hqf
-  have hξη : pointsMap B (Spec (.of A)) hS X f ξ = η :=
-    pointsMap_eq_of_isGenericPoint B (Spec (.of A)) hS hY hYint.isDecentSpace f hdom hξ hη
+  have hξη : pointsMap B (AlgebraicGeometry.Spec (.of A)) hS X f ξ = η :=
+    pointsMap_eq_of_isGenericPoint B (AlgebraicGeometry.Spec (.of A)) hS hY hYint.isDecentSpace f hdom hξ hη
   -- The generic point of `|Spec A|` is the generic point of the scheme.
-  have hηgen : pointsToScheme B (Spec (.of A)) hS (baseTerminal B (Spec (.of A)) hS) η =
-      genericPoint (Spec (.of A)) := by
+  have hηgen : pointsToScheme B (AlgebraicGeometry.Spec (.of A)) hS (baseTerminal B (AlgebraicGeometry.Spec (.of A)) hS) η =
+      genericPoint (AlgebraicGeometry.Spec (.of A)) := by
     have h := hη.image
-      (schemePointsHomeomorph B (Spec (.of A)) hS (baseTerminal B (Spec (.of A)) hS)).continuous
-    rw [Set.image_univ, (schemePointsHomeomorph B (Spec (.of A)) hS _).surjective.range_eq,
+      (schemePointsHomeomorph B (AlgebraicGeometry.Spec (.of A)) hS (baseTerminal B (AlgebraicGeometry.Spec (.of A)) hS)).continuous
+    rw [Set.image_univ, (schemePointsHomeomorph B (AlgebraicGeometry.Spec (.of A)) hS _).surjective.range_eq,
       closure_univ] at h
-    exact h.eq (genericPoint_spec (Spec (.of A)))
+    exact h.eq (genericPoint_spec (AlgebraicGeometry.Spec (.of A)))
   refine ⟨ξ, by beta_reduce; rw [hξη, hηgen], fun z hz => huniq z ?_⟩
-  exact (bijective_pointsToScheme B (Spec (.of A)) hS (baseTerminal B (Spec (.of A)) hS)).1
+  exact (bijective_pointsToScheme B (AlgebraicGeometry.Spec (.of A)) hS (baseTerminal B (AlgebraicGeometry.Spec (.of A)) hS)).1
     (hz.trans hηgen.symm)
 
 /-- **Stacks 0AYJ, case (1).** Let `(A, 𝔪, κ)` be a Noetherian local domain of dimension at
@@ -140,15 +142,15 @@ dimension at most `dim(A) - 1`. -/
 @[stacks 0AYJ "case (1), f a modification"]
 theorem dimension_fieldFibre_add_one_le_ringKrullDim_of_isIntegralModification [IsDomain A]
     [IsNoetherianRing A] (hdim : 1 ≤ ringKrullDim A)
-    {X : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hS X)
-    (f : X ⟶ yoneda.obj (baseTerminal B (Spec (.of A)) hS))
-    (hf : IsIntegralModification B (Spec (.of A)) hS hX
-      (isAlgebraicSpace_yoneda B (Spec (.of A)) hS _)
+    {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hS X)
+    (f : X ⟶ yoneda.obj (baseTerminal B (AlgebraicGeometry.Spec (.of A)) hS))
+    (hf : IsIntegralModification B (AlgebraicGeometry.Spec (.of A)) hS hX
+      (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hS _)
       (isIntegralSpace_yoneda_baseTerminal A B hS) f) :
-    dimension B (Spec (.of A)) hS
-        (fieldFibre B (Spec (.of A)) hS f (residueFieldPoint A B hS))
-        (isAlgebraicSpace_fieldFibre hX (isAlgebraicSpace_yoneda B (Spec (.of A)) hS _) f
+    dimension B (AlgebraicGeometry.Spec (.of A)) hS
+        (fieldFibre B (AlgebraicGeometry.Spec (.of A)) hS f (residueFieldPoint A B hS))
+        (isAlgebraicSpace_fieldFibre hX (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hS _) f
           (residueFieldPoint A B hS)) + 1
       ≤ ringKrullDim A :=
   dimension_fieldFibre_add_one_le_ringKrullDim_of_isIntegralSpace A B hS hdim hX f
@@ -165,7 +167,7 @@ def residueSpecOverIsoAdicThickeningObject :
     Ideal.quotEquivOfEq (by rw [zero_add, pow_one])
   let eS : B.inclusion.obj (B.obj (residueFieldPoint A B hS).contained) ≅
       B.inclusion.obj (B.obj (contains_adicThickening A (IsLocalRing.maximalIdeal A) B hS 0)) :=
-    Scheme.Spec.mapIso e.toCommRingCatIso.op
+    AlgebraicGeometry.Scheme.Spec.mapIso e.toCommRingCatIso.op
   let iS : B.obj (residueFieldPoint A B hS).contained ≅
       B.obj (contains_adicThickening A (IsLocalRing.maximalIdeal A) B hS 0) :=
     B.inclusion.preimageIso eS
@@ -178,17 +180,17 @@ def residueSpecOverIsoAdicThickeningObject :
   change eS.hom ≫ adicThickeningι A (IsLocalRing.maximalIdeal A) 0 =
     B.inclusion.map (residueSpecHom A B hS)
   rw [residueSpecHom, Functor.map_preimage]
-  change Spec.map (CommRingCat.ofHom e.toRingHom) ≫
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk _)) = _
-  rw [← Spec.map_comp]
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk _)) = _
+  rw [← AlgebraicGeometry.Spec.map_comp]
   congr 1
 
 /-- The fibre of a morphism to `Spec A` over the residue field point is isomorphic to its adic
 fibre of index `0` along the maximal ideal. -/
 def fieldFibreResidueFieldPointIsoAdicFibreZero
-    {X : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
-    (f : X ⟶ yoneda.obj (baseTerminal B (Spec (.of A)) hS)) :
-    fieldFibre B (Spec (.of A)) hS f (residueFieldPoint A B hS) ≅
+    {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+    (f : X ⟶ yoneda.obj (baseTerminal B (AlgebraicGeometry.Spec (.of A)) hS)) :
+    fieldFibre B (AlgebraicGeometry.Spec (.of A)) hS f (residueFieldPoint A B hS) ≅
       adicFibre A (IsLocalRing.maximalIdeal A) B hS (contains_adicThickening A _ B hS) f 0 :=
   have hw : yonedaEquiv.symm (residueFieldPoint A B hS).value =
       yoneda.map (residueSpecOverIsoAdicThickeningObject A B hS).hom ≫
@@ -206,13 +208,13 @@ def fieldFibreResidueFieldPointIsoAdicFibreZero
 fibre `X ×_{Spec A} Spec(A/𝔪)` has dimension at most one. -/
 theorem dimension_adicFibre_zero_le_one_of_isIntegralModification [IsDomain A]
     [IsNoetherianRing A] (hdim : ringKrullDim A = 2)
-    {X : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hS X)
+    {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hS X)
     (f : X ⟶ yoneda.obj (baseObject A B hS))
-    (hf : IsIntegralModification B (Spec (.of A)) hS hX
-      (isAlgebraicSpace_yoneda B (Spec (.of A)) hS _)
+    (hf : IsIntegralModification B (AlgebraicGeometry.Spec (.of A)) hS hX
+      (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hS _)
       (isIntegralSpace_yoneda_baseTerminal A B hS) f) :
-    dimension B (Spec (.of A)) hS
+    dimension B (AlgebraicGeometry.Spec (.of A)) hS
       (adicFibre A (IsLocalRing.maximalIdeal A) B hS (contains_adicThickening A _ B hS) f 0)
       (isAlgebraicSpace_adicFibre A _ B hS (contains_adicThickening A _ B hS) hX f 0) ≤ 1 := by
   have h := dimension_fieldFibre_add_one_le_ringKrullDim_of_isIntegralModification A B hS
@@ -220,7 +222,7 @@ theorem dimension_adicFibre_zero_le_one_of_isIntegralModification [IsDomain A]
   rw [dimension_eq_of_iso B _ hS _
     (isAlgebraicSpace_adicFibre A _ B hS (contains_adicThickening A _ B hS) hX f 0)
     (fieldFibreResidueFieldPointIsoAdicFibreZero A B hS f), hdim] at h
-  generalize dimension B (Spec (.of A)) hS _ _ = d at h ⊢
+  generalize dimension B (AlgebraicGeometry.Spec (.of A)) hS _ _ = d at h ⊢
   cases d with
   | bot => exact bot_le
   | coe d =>
@@ -236,3 +238,4 @@ theorem dimension_adicFibre_zero_le_one_of_isIntegralModification [IsDomain A]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -37,9 +37,10 @@ the structure map of `ψ ∘ φ`.
 * [Stacks Project, Tag 03D8](https://stacks.math.columbia.edu/tag/03D8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open Stacks.Sheaves.RingedToposModules (fSharpSet fSharpSetComp fSharpSetComp_eq)
 
 namespace AlgebraicGeometry.RingedToposHom
@@ -97,7 +98,7 @@ theorem fSharpSetComp_toModulesHomPushforwardIso (φ : RingedToposHom X Y)
     (ψ : RingedToposHom Y Z) :
     fSharpSetComp φ.toModulesHom ψ.toModulesHom ≫
         (toModulesHomPushforwardIso φ ψ).hom.app
-          (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) =
+          (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) =
       fSharpSet (ψ.comp φ).toModulesHom :=
   (Category.comp_id (fSharpSetComp φ.toModulesHom ψ.toModulesHom)).trans
     ((fSharpSetComp_eq φ.toModulesHom ψ.toModulesHom).trans (forgetFSharp_comp ψ φ).symm)
@@ -105,3 +106,4 @@ theorem fSharpSetComp_toModulesHomPushforwardIso (φ : RingedToposHom X Y)
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

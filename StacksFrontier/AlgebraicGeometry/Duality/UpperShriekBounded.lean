@@ -80,7 +80,7 @@ the weaker hypothesis is the one available here.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -88,7 +88,7 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
 open Stacks.AlgebraicGeometry.CoherentTFAE Stacks.AlgebraicGeometry.CoherentOfFiniteType
 
 attribute [local instance 5000] HasDerivedCategory.standard
-attribute [local instance 10000] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance 10000] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 universe u w
 
@@ -174,7 +174,7 @@ finite module, so it is quasi-coherent and of finite type; on a locally Noetheri
 is coherence, by [Stacks, Tag 01XZ] (2) ⇒ (1). -/
 theorem isCoherent_homology_of_tildeModels [IsLocallyNoetherian X]
     {K : DerivedCategory X.Modules} (h : ∀ x : X, HasTildeModelAt.{u, w} K x) (i : ℤ) :
-    _root_.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj K) := by
+    Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj K) := by
   choose U hU hxU ω hω he using h
   set F := (DerivedCategory.homologyFunctor X.Modules i).obj K with hF
   have hcov : IsOpenCover U := by
@@ -186,7 +186,7 @@ theorem isCoherent_homology_of_tildeModels [IsLocallyNoetherian X]
     isQuasicoherent_of_cover_isFiniteTildeOn F U hcov hU hfin
   have _ : F.IsFiniteType :=
     isFiniteType_of_cover_isFiniteTildeOn F U hcov hU hfin
-  exact isCoherent_of_isQuasicoherent_of_isFiniteType F
+  exact AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_isQuasicoherent_of_isFiniteType F
 
 /-- **A complex with bounded tilde models is bounded.** Each chart bounds the cohomology of `K`
 on a neighbourhood; a quasi-compact scheme is covered by finitely many of the charts, the
@@ -229,7 +229,7 @@ end Globalise
 
 section Shriek
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
   (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
 
 /-- The model of `𝒪_Y` over an affine open `V ⊆ Y`: the ring `Γ(Y, V)` itself, placed in
@@ -291,7 +291,7 @@ theorem derivedCategoryBBounded_upperShriek_derivedStructureSheaf
             Scheme.Modules.restrictFunctor hU.isoSpec.hom).mapDerivedCategory.obj
               (p.upperShriekFunctor.{u, u}.obj (structureModel (Y := Y) V)))) :
     DerivedCategoryB.derivedCategoryBBounded
-      (fun M : X.left.Modules ↦ _root_.SheafOfModules.IsCoherent M)
+      (fun M : X.left.Modules ↦ Root.SheafOfModules.IsCoherent M)
       (((upperShriek f j).obj (derivedStructureSheaf Y.left)).obj) := by
   have hnoeth : ∀ Z : AlgebraicGeometry.FTS S, IsLocallyNoetherian Z.left := fun Z => by
     have : IsLocallyNoetherian ((Functor.fromPUnit S).obj Z.right) :=
@@ -314,7 +314,7 @@ theorem derivedCategoryBBounded_upperShriek_derivedStructureSheaf
       IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
     exact ⟨U, hU, hxU, _,
       Dualizing.upperShriekFunctor_derivedCategoryBBounded_of_perfect.{u, u} p
-        (HasRingHomProperty.appLE @Perfect f.left inferInstance ⟨V, hV⟩ ⟨U, hU⟩ hUV)
+        (HasRingHomProperty.appLE @AlgebraicGeometry.Perfect f.left inferInstance ⟨V, hV⟩ ⟨U, hU⟩ hUV)
         (derivedCategoryBBounded_structureModel (Y := Y) V),
       he⟩
   exact ⟨isBounded_of_tildeModels hmodels, fun i => isCoherent_homology_of_tildeModels hmodels i⟩

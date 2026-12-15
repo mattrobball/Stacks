@@ -140,7 +140,7 @@ theorem universallyClosed_left_iff_right {i j : Arrow Scheme.{u}} (φ : i ⟶ j)
 /-- Universal injectivity may be cancelled against a universal homeomorphism on the left. -/
 private theorem universallyInjective_of_comp_left_of_universalHomeomorphism
     {X Y Z : Scheme.{u}} {i : X ⟶ Y} {f : Y ⟶ Z}
-    (hi : UniversalHomeomorphism i)
+    (hi : AlgebraicGeometry.UniversalHomeomorphism i)
     (h : UniversallyInjective (i ≫ f)) : UniversallyInjective f := by
   refine ⟨MorphismProperty.universally_mk' _ f ?_⟩
   intro T k hpull
@@ -174,8 +174,8 @@ isomorphism of schemes is a homeomorphism on points. This is the library's one p
 `Stacks.Thickenings` is where it lives because this module has the smallest import closure of the
 three places that needed it. -/
 public theorem universalHomeomorphism_id (X : Scheme.{u}) :
-    UniversalHomeomorphism (𝟙 X) := by
-  rw [universalHomeomorphism_iff]
+    AlgebraicGeometry.UniversalHomeomorphism (𝟙 X) := by
+  rw [AlgebraicGeometry.universalHomeomorphism_iff]
   have _ : (topologically @IsHomeomorph).RespectsIso :=
     topologically_respectsIso (P := @IsHomeomorph) (fun e => e.isHomeomorph)
       (by intros; exact ‹IsHomeomorph _›.comp ‹IsHomeomorph _›)
@@ -186,9 +186,9 @@ public theorem universalHomeomorphism_id (X : Scheme.{u}) :
 
 /-- The relative diagonal of a universal homeomorphism is a universal homeomorphism. -/
 private theorem universalHomeomorphism_diagonal {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (hf : UniversalHomeomorphism f) :
-    UniversalHomeomorphism (pullback.diagonal f) := by
-  apply universalHomeomorphism_hasTwoOutOfThreeProperty.of_postcomp
+    (hf : AlgebraicGeometry.UniversalHomeomorphism f) :
+    AlgebraicGeometry.UniversalHomeomorphism (pullback.diagonal f) := by
+  apply AlgebraicGeometry.universalHomeomorphism_hasTwoOutOfThreeProperty.of_postcomp
     (pullback.diagonal f) (pullback.fst f f)
   · exact ⟨MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (P := (topologically @IsHomeomorph).universally)
@@ -197,7 +197,7 @@ private theorem universalHomeomorphism_diagonal {X Y : Scheme.{u}} (f : X ⟶ Y)
 
 /-- A universal homeomorphism is universally open. -/
 private theorem universallyOpen_of_universalHomeomorphism {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (hf : UniversalHomeomorphism f) : UniversallyOpen f := by
+    (hf : AlgebraicGeometry.UniversalHomeomorphism f) : UniversallyOpen f := by
   rw [UniversallyOpen.eq]
   exact MorphismProperty.universally_mono (fun _ _ _ h => h.isOpenMap) f
     hf.universally_isHomeomorph
@@ -205,7 +205,7 @@ private theorem universallyOpen_of_universalHomeomorphism {X Y : Scheme.{u}} (f 
 /-- Universal openness may be cancelled against a universal homeomorphism on the left. -/
 private theorem universallyOpen_of_precomp_universalHomeomorphism
     {X Y Z : Scheme.{u}} (i : X ⟶ Y) (f : Y ⟶ Z)
-    (hi : UniversalHomeomorphism i) (hif : UniversallyOpen (i ≫ f)) :
+    (hi : AlgebraicGeometry.UniversalHomeomorphism i) (hif : UniversallyOpen (i ≫ f)) :
     UniversallyOpen f := by
   rw [UniversallyOpen.eq]
   apply MorphismProperty.universally_mk' (P := topologically @IsOpenMap) f
@@ -223,7 +223,7 @@ private theorem universallyOpen_of_precomp_universalHomeomorphism
 /-- Universal openness may be cancelled against a universal homeomorphism on the right. -/
 private theorem universallyOpen_of_postcomp_universalHomeomorphism
     {X Y Z : Scheme.{u}} (f : X ⟶ Y) (j : Y ⟶ Z)
-    (hj : UniversalHomeomorphism j) (hfj : UniversallyOpen (f ≫ j)) :
+    (hj : AlgebraicGeometry.UniversalHomeomorphism j) (hfj : UniversallyOpen (f ≫ j)) :
     UniversallyOpen f := by
   let P : MorphismProperty Scheme.{u} := @UniversallyOpen.{u}
   let Q : MorphismProperty Scheme.{u} :=
@@ -232,7 +232,7 @@ private theorem universallyOpen_of_postcomp_universalHomeomorphism
     intro _ _ g hg
     change UniversallyOpen (pullback.diagonal g)
     exact universallyOpen_of_universalHomeomorphism _
-      (universalHomeomorphism_diagonal g ((universalHomeomorphism_iff g).2 hg))
+      (universalHomeomorphism_diagonal g ((AlgebraicGeometry.universalHomeomorphism_iff g).2 hg))
   have _ : P.IsStableUnderBaseChange := inferInstance
   have _ : P.IsMultiplicative := inferInstance
   have _ : P.HasOfPostcompProperty Q :=

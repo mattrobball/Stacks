@@ -81,6 +81,7 @@ because `qWedge ∘ AWedge = 2 • id`; so `E₋₁ ≅ ⋀²V` has dimension
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 variable {k : Type*} [Field k] {V : Type*} [AddCommGroup V] [Module k V]
@@ -505,3 +506,4 @@ theorem swap_not_isDiagonalizable
   have hmem : z ∈ (swapMap k V).eigenspace 1 := by rw [htop]; trivial
   rw [Module.End.mem_eigenspace_iff, one_smul] at hmem
   exact hmem
+end Stacks

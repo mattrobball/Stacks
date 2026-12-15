@@ -110,7 +110,7 @@ from restriction to inverse image. It holds in every integer degree and for an a
 `Stacks.AlgebraicGeometry.RelativeProjTwists.TwistData`. -/
 def pullbackTopChartPieceIso (D : TwistData A) (n : ℤ) :
     (Scheme.Modules.pullback (topChart A hS)).obj (D.algebra.piece n) ≅
-      twistingSheaf (A.grading (⊤ : S.Opens)) n :=
+      ProjectiveSpectrum.Proj.twistingSheaf (A.grading (⊤ : S.Opens)) n :=
   letI := D.chartData.chart_isOpenImmersion (⊤ : S.Opens) hS
   ((Scheme.Modules.restrictFunctorIsoPullback (topChart A hS)).app (D.algebra.piece n)).symm ≪≫
     D.chartData.chartIso (⊤ : S.Opens) hS n
@@ -120,7 +120,7 @@ stated in: a reusable name for `chartIso` specialised to the top open. -/
 def restrictTopChartPieceIso (D : TwistData A) (n : ℤ) :
     letI := D.chartData.chart_isOpenImmersion (⊤ : S.Opens) hS
     Scheme.Modules.restrict (D.algebra.piece n) (topChart A hS) ≅
-      twistingSheaf (A.grading (⊤ : S.Opens)) n :=
+      ProjectiveSpectrum.Proj.twistingSheaf (A.grading (⊤ : S.Opens)) n :=
   D.chartData.chartIso (⊤ : S.Opens) hS n
 
 /-- **The glued twist on a relative `Proj` over an affine base is an absolute twist.** In every
@@ -129,7 +129,7 @@ absolute twist `𝒪(n)` of `Proj Γ(⊤, A)` along the inverse of the chart ove
 def pieceIsoPullbackTwist (D : TwistData A) (n : ℤ) :
     D.algebra.piece n ≅
       (Scheme.Modules.pullback (inv (topChart A hS))).obj
-        (twistingSheaf (A.grading (⊤ : S.Opens)) n) :=
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading (⊤ : S.Opens)) n) :=
   ((Scheme.Modules.pullbackId (relativeProj A).scheme).app (D.algebra.piece n)).symm ≪≫
     (Scheme.Modules.pullbackCongr
       (IsIso.inv_hom_id (topChart A hS)).symm).app (D.algebra.piece n) ≪≫
@@ -151,7 +151,7 @@ The degree generality is complete: this holds for every `n : ℤ`, and for an ar
 `Stacks.AlgebraicGeometry.RelativeProjTwists.TwistData`. -/
 def pullbackTwistIso (D : TwistData A) (g : Y ⟶ AlgebraicGeometry.Proj (A.grading (⊤ : S.Opens)))
     (n : ℤ) :
-    (Scheme.Modules.pullback g).obj (twistingSheaf (A.grading (⊤ : S.Opens)) n) ≅
+    (Scheme.Modules.pullback g).obj (ProjectiveSpectrum.Proj.twistingSheaf (A.grading (⊤ : S.Opens)) n) ≅
       (Scheme.Modules.pullback (g ≫ topChart A hS)).obj (D.algebra.piece n) :=
   ((Scheme.Modules.pullback g).mapIso (pullbackTopChartPieceIso hS D n)).symm ≪≫
     (Scheme.Modules.pullbackComp g (topChart A hS)).app (D.algebra.piece n)
@@ -171,7 +171,7 @@ the absolute twist `𝒪(n)` of `Proj Γ(⊤, A)` along the corresponding morphi
 def pullbackPieceIso (D : TwistData A) (h : Y ⟶ (relativeProj A).scheme) (n : ℤ) :
     (Scheme.Modules.pullback h).obj (D.algebra.piece n) ≅
       (Scheme.Modules.pullback (h ≫ inv (topChart A hS))).obj
-        (twistingSheaf (A.grading (⊤ : S.Opens)) n) :=
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading (⊤ : S.Opens)) n) :=
   (Scheme.Modules.pullbackCongr
       (show h = (h ≫ inv (topChart A hS)) ≫ topChart A hS by
         rw [Category.assoc, IsIso.inv_hom_id, Category.comp_id])).app (D.algebra.piece n) ≪≫

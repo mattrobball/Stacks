@@ -105,17 +105,19 @@ be exact, whereas `ε_*` is right exact only when every local ring of `X` is str
 * [Stacks Project, Tag 03P2](https://stacks.math.columbia.edu/tag/03P2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The direct image along the inclusion of the small Zariski site -/
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-- The direct image `ε_*` is additive: on sections it is the identity. -/
 public instance smallEtaleZariskiPushforward_additive :
@@ -128,7 +130,7 @@ the opens of `X` have fibre products and equalizers and `opensToEtale` preserves
 public instance smallEtaleZariskiPushforward_preservesInjectiveObjects :
     (smallEtaleZariskiPushforward X).PreservesInjectiveObjects :=
   Stacks.Cohomology.BiggerSite.preservesInjectiveObjects_sheafPushforwardContinuous.{u}
-    (Opens.grothendieckTopology ↥X) (Scheme.smallEtaleTopology X) (opensToEtale X)
+    (Opens.grothendieckTopology ↥X) (AlgebraicGeometry.Scheme.smallEtaleTopology X) (opensToEtale X)
 
 /-- The direct image `ε_*` is left exact, being a right adjoint. -/
 public instance smallEtaleZariskiPushforward_preservesFiniteLimits :
@@ -136,7 +138,7 @@ public instance smallEtaleZariskiPushforward_preservesFiniteLimits :
   haveI : (smallEtaleZariskiPushforward X).IsRightAdjoint :=
     (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous (opensToEtale X)
       AddCommGrpCat.{u} (Opens.grothendieckTopology ↥X)
-      (Scheme.smallEtaleTopology X)).isRightAdjoint
+      (AlgebraicGeometry.Scheme.smallEtaleTopology X)).isRightAdjoint
   inferInstance
 
 /-! ### The two functors of sections vanishing on an open -/
@@ -153,8 +155,8 @@ public abbrev zariskiSectionsVanishingOutside {V' V : X.Opens} (f : V' ⟶ V) :
 smaller open `V'`.  At the inclusion of the complement of a closed subset `Z` into `⊤` this is
 the functor `Γ_Z` on `X_étale`. -/
 public abbrev smallEtaleSectionsVanishingOutside {V' V : X.Opens} (f : V' ⟶ V) :
-    Sheaf (Scheme.smallEtaleTopology X) AddCommGrpCat.{u} ⥤ AddCommGrpCat.{u} :=
-  Stacks.Sites.SupportedSections.sectionsVanishingOutside.{u} (Scheme.smallEtaleTopology X)
+    Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology X) AddCommGrpCat.{u} ⥤ AddCommGrpCat.{u} :=
+  Stacks.Sites.SupportedSections.sectionsVanishingOutside.{u} (AlgebraicGeometry.Scheme.smallEtaleTopology X)
     ((opensToEtale X).map f)
 
 /-- **The étale functor of sections vanishing on an open is the direct image followed by the
@@ -164,7 +166,7 @@ public def smallEtaleSectionsVanishingOutsideIso {V' V : X.Opens} (f : V' ⟶ V)
     smallEtaleZariskiPushforward X ⋙ zariskiSectionsVanishingOutside X f ≅
       smallEtaleSectionsVanishingOutside X f :=
   Stacks.Sites.SupportedSections.sectionsVanishingOutsidePushforward.{u}
-    (Opens.grothendieckTopology ↥X) (Scheme.smallEtaleTopology X) (opensToEtale X) f
+    (Opens.grothendieckTopology ↥X) (AlgebraicGeometry.Scheme.smallEtaleTopology X) (opensToEtale X) f
 
 /-! ### The comparison -/
 
@@ -205,7 +207,7 @@ variable (Z : Set ↥X) (hZ : IsClosed Z)
 restriction to the open complement of `Z`, read as an object of the small étale site,
 vanishes. -/
 public abbrev smallEtaleSectionsWithSupport :
-    Sheaf (Scheme.smallEtaleTopology X) AddCommGrpCat.{u} ⥤ AddCommGrpCat.{u} :=
+    Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology X) AddCommGrpCat.{u} ⥤ AddCommGrpCat.{u} :=
   smallEtaleSectionsVanishingOutside X (SmallEtale.openComplementι X Z hZ)
 
 /-- **Stacks 0A46, clause (1).**  For a quasi-coherent `𝒪_X`-module `F` and a closed subset `Z`
@@ -233,3 +235,4 @@ public def supportedCohomologyEtaleIso (F : X.Modules) [F.IsQuasicoherent] (q : 
 end AlgebraicGeometry
 
 end
+end Stacks

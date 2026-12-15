@@ -43,15 +43,17 @@ smaller than the cutoff and the base changes of the stages are uniformly bounded
 * [Stacks Project, Tag 07SK](https://stacks.math.columbia.edu/tag/07SK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {I : Type u} [Category.{u} I] (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- An inverse system `D` of presheaves on the big fppf site of `S` **has chart limits** when
@@ -96,3 +98,4 @@ theorem isAffineHom_limitπ_of_hasChartLimits (hD : HasChartLimits B S hS D)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

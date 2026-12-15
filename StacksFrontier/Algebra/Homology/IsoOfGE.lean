@@ -38,6 +38,7 @@ comparison in degree `k + m` is the given isomorphism on the nose, and no `eqToH
 the squares of the hypothesis of `CochainComplex.isoOfGE`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -45,6 +46,7 @@ open CategoryTheory CategoryTheory.Limits
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {V : Type u} [Category.{v} V] [HasZeroMorphisms V]
   (K L : CochainComplex V ℤ) (k : ℤ)
@@ -85,3 +87,4 @@ def isoOfGE
 end CochainComplex
 
 end
+end Stacks

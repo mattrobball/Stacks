@@ -191,15 +191,17 @@ of the representing scheme is the transposition recorded above, and the passage 
   quasi-coherence the étale-site readings need.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (V : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (V : BigFppfOver B S hS)
   {R : BigFppfOver B S hS} (j : R ⟶ V)
 
 /-! ### The Zariski restriction is the schemes-side defining ideal sheaf -/
@@ -345,7 +347,7 @@ def representedSmallEtaleRestrictionDefiningIdealSheafIso :
     (representedSmallEtaleModuleEquivalence B S hS V).inverse.obj
         (definingIdealSheaf B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
           (closedSubspaceRange B S hS j hj)).toSheafOfModules ≅
-      (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      (SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj V) V.left.property).obj
         (Stacks.AlgebraicGeometry.RegularIdealSheaf.definingIdealOfHom
           ((BigFppfOver.toScheme B S hS).map j)).toSheafOfModules :=
@@ -357,7 +359,7 @@ def representedSmallEtaleRestrictionDefiningIdealSheafIso :
           (closedSubspaceRange B S hS j hj))).symm ≪≫
     eqToIso (congrArg
       (fun N : (SheafOfModules.unit (chartScheme (selfChart B S hS V)).ringCatSheaf).Submodule =>
-        (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        (SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj V) V.left.property).obj N.toSheafOfModules)
       (chartZariskiIdealSheaf_selfChart_eq_definingIdealOfHom B S hS V j hj))
 
@@ -370,7 +372,7 @@ and `AlgebraicGeometry.Space.representedModulePullbackFunctorIso` are stated in,
 reading the inverse image of Stacks 03LU in the forward direction. -/
 def representedAssociatedModuleDefiningIdealOfHomIso :
     (representedSmallEtaleModuleEquivalence B S hS V).functor.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj V) V.left.property).obj
           (Stacks.AlgebraicGeometry.RegularIdealSheaf.definingIdealOfHom
             ((BigFppfOver.toScheme B S hS).map j)).toSheafOfModules) ≅
@@ -379,7 +381,7 @@ def representedAssociatedModuleDefiningIdealOfHomIso :
   (representedSmallEtaleModuleEquivalence B S hS V).functor.mapIso
       (eqToIso (congrArg
         (fun N : (SheafOfModules.unit (chartScheme (selfChart B S hS V)).ringCatSheaf).Submodule =>
-          (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          (SmallEtale.associatedModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj V) V.left.property).obj N.toSheafOfModules)
         (chartZariskiIdealSheaf_selfChart_eq_definingIdealOfHom B S hS V j hj))).symm ≪≫
     representedAssociatedModuleChartZariskiIdealSheafIso B S hS V
@@ -405,7 +407,7 @@ def representedSmallEtaleRestrictionIdealSheafIso :
     (representedSmallEtaleModuleEquivalence B S hS V).inverse.obj
         (definingIdealSheaf B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
           (closedSubspaceRange B S hS j hj)).toSheafOfModules ≅
-      (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      (SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj V) V.left.property).obj
         (Stacks.ClosedImmersion.idealSheaf
           ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom) :=
@@ -415,7 +417,7 @@ def representedSmallEtaleRestrictionIdealSheafIso :
         (isQuasicoherentOnSite_definingIdealSheaf B S hS
           ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
           (closedSubspaceRange B S hS j hj))).symm ≪≫
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+    (SmallEtale.associatedModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj V) V.left.property).mapIso
       (chartZariskiIdealSheafSelfChartIsoIdealSheaf B S hS V j hj)
 
@@ -425,14 +427,14 @@ the defining ideal sheaf of a represented closed subspace is what
 étale site of the algebraic space. -/
 def representedAssociatedModuleIdealSheafIso :
     (representedSmallEtaleModuleEquivalence B S hS V).functor.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj V) V.left.property).obj
           (Stacks.ClosedImmersion.idealSheaf
             ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom)) ≅
       (definingIdealSheaf B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
         (closedSubspaceRange B S hS j hj)).toSheafOfModules :=
   (representedSmallEtaleModuleEquivalence B S hS V).functor.mapIso
-      ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj V) V.left.property).mapIso
         (chartZariskiIdealSheafSelfChartIsoIdealSheaf B S hS V j hj)).symm ≪≫
     representedAssociatedModuleChartZariskiIdealSheafIso B S hS V
@@ -445,3 +447,4 @@ def representedAssociatedModuleIdealSheafIso :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

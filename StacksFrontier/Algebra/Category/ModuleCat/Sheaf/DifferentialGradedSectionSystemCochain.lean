@@ -39,11 +39,13 @@ This is the cochain-level form of the realization functor
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf CochainComplex.HomComplex
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf CochainComplex.HomComplex
 
 universe t m v u
 
 namespace SheafOfModules.DifferentialGradedModule.SectionSystem
+open scoped _root_.SheafOfModules
 
 attribute [local instance] GradedAlgebra.sectionsGOne GradedAlgebra.sectionsGMul
   GradedAlgebra.sectionsGRing Stacks.uliftIntAlgebra pieceModule
@@ -75,7 +77,7 @@ object `U`, commuting with the restriction homomorphisms. -/
 structure HomogeneousFamily (k : ℤ) where
   /-- The homogeneous map over `U`. -/
   app (U : Cᵒᵖ) :
-    _root_.DifferentialGradedModule.HomogeneousMap (A.sectionAlgebra U) (X.obj U) (Y.obj U) k
+    Stacks.DifferentialGradedModule.HomogeneousMap (A.sectionAlgebra U) (X.obj U) (Y.obj U) k
   /-- The homogeneous maps commute with restriction. -/
   naturality {U V : Cᵒᵖ} (a : V ⟶ U) (x : (X.obj V).M) :
     Y.restrFun a ((app V).val x) = (app U).val (X.restrFun a x)
@@ -101,10 +103,10 @@ omit [(⊥ : GrothendieckTopology C).HasSheafCompose (forget₂ CommRingCat.{t} 
 /-- The differential of a natural family of homogeneous maps: over `U` it is the differential of
 the hom complex `Hom(X(U), Y(U))`. -/
 def d {k : ℤ} (f : HomogeneousFamily X Y k) : HomogeneousFamily X Y (k + 1) where
-  app U := _root_.DifferentialGradedModule.homogeneousMapDifferential (A.sectionAlgebra U) (f.app U)
+  app U := DifferentialGradedModule.homogeneousMapDifferential (A.sectionAlgebra U) (f.app U)
   naturality a x := by
-    rw [_root_.DifferentialGradedModule.homogeneousMapDifferential_val,
-      _root_.DifferentialGradedModule.homogeneousMapDifferential_val, Y.restrFun_apply,
+    rw [DifferentialGradedModule.homogeneousMapDifferential_val,
+      DifferentialGradedModule.homogeneousMapDifferential_val, Y.restrFun_apply,
       linearMap_sub_smul_apply, LinearMap.comp_apply, LinearMap.comp_apply, ← Y.restrFun_apply,
       ← Y.restrFun_apply, Y.restrFun_d, f.naturality, f.naturality, X.restrFun_d]
     rfl
@@ -114,13 +116,13 @@ omit [(⊥ : GrothendieckTopology C).HasSheafCompose (forget₂ CommRingCat.{t} 
 complex `Hom(X(U), Y(U))`. -/
 @[simp] theorem d_app {k : ℤ} (f : HomogeneousFamily X Y k) (U : Cᵒᵖ) :
     f.d.app U =
-      _root_.DifferentialGradedModule.homogeneousMapDifferential (A.sectionAlgebra U) (f.app U) :=
+      DifferentialGradedModule.homogeneousMapDifferential (A.sectionAlgebra U) (f.app U) :=
   rfl
 
 /-- The composite of two natural families of homogeneous maps. -/
 def comp {k l m : ℤ} (h : l + k = m) (g : HomogeneousFamily Y Z l) (f : HomogeneousFamily X Y k) :
     HomogeneousFamily X Z m where
-  app U := _root_.DifferentialGradedModule.homogeneousMapComp (A.sectionAlgebra U) h
+  app U := DifferentialGradedModule.homogeneousMapComp (A.sectionAlgebra U) h
     (g.app U) (f.app U)
   naturality a x := by
     change Z.restrFun a ((g.app _).val ((f.app _).val x)) =
@@ -132,21 +134,21 @@ omit [(⊥ : GrothendieckTopology C).HasSheafCompose (forget₂ CommRingCat.{t} 
 @[simp] theorem comp_app {k l m : ℤ} (h : l + k = m) (g : HomogeneousFamily Y Z l)
     (f : HomogeneousFamily X Y k) (U : Cᵒᵖ) :
     (comp h g f).app U =
-      _root_.DifferentialGradedModule.homogeneousMapComp (A.sectionAlgebra U) h (g.app U)
+      DifferentialGradedModule.homogeneousMapComp (A.sectionAlgebra U) h (g.app U)
         (f.app U) :=
   rfl
 
 /-- The natural family of homogeneous maps of degree zero of a morphism of presheaves of section
 modules. -/
 def ofHom (φ : X ⟶ Y) : HomogeneousFamily X Y 0 where
-  app U := (_root_.DifferentialGradedModule.cocycleOfHom (A.sectionAlgebra U) (φ.app U)).val
+  app U := (DifferentialGradedModule.cocycleOfHom (A.sectionAlgebra U) (φ.app U)).val
   naturality a x := φ.naturality a x
 
 omit [(⊥ : GrothendieckTopology C).HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] in
 /-- The component of `ofHom φ` over `U` is the homogeneous map of degree zero of `φ.app U`. -/
 @[simp] theorem ofHom_app (φ : X ⟶ Y) (U : Cᵒᵖ) :
     (ofHom φ).app U =
-      (_root_.DifferentialGradedModule.cocycleOfHom (A.sectionAlgebra U) (φ.app U)).val :=
+      (DifferentialGradedModule.cocycleOfHom (A.sectionAlgebra U) (φ.app U)).val :=
   rfl
 
 /-! ### Realization -/
@@ -224,9 +226,9 @@ theorem realizeCochain_d {k : ℤ} (f : HomogeneousFamily X Y k) :
         (c : ℤ) • a.val.app U x from fun c a ↦ by
           rw [Units.smul_def]
           exact map_zsmul (evalSectionHom U x) (c : ℤ) a,
-      Y.coe_cElt_add, Y.coe_cElt_zsmul, comp_val_app_apply, comp_val_app_apply,
+      Y.coe_cElt_add, Y.coe_cElt_zsmul, Root.SheafOfModules.comp_val_app_apply, Root.SheafOfModules.comp_val_app_apply,
       Y.coe_cElt_d' (by omega), coe_realizeCochain_v, coe_realizeCochain_v,
-      X.coe_cElt_d' rfl, d_app, _root_.DifferentialGradedModule.homogeneousMapDifferential_val,
+      X.coe_cElt_d' rfl, d_app, DifferentialGradedModule.homogeneousMapDifferential_val,
       linearMap_sub_smul_apply', LinearMap.comp_apply, LinearMap.comp_apply]
     exact (sub_eq_add_neg _ _).trans (congrArg (_ + ·)
       ((congrArg Neg.neg (uliftInt_smul_eq' (Y.obj U).module _ _)).trans
@@ -239,9 +241,9 @@ theorem realizeCochain_comp {k l m : ℤ} (h : k + l = m) (f : HomogeneousFamily
     realizeCochain (comp (show l + k = m by omega) g f) =
       (realizeCochain f).comp (realizeCochain g) h :=
   realize_cochain_ext fun p q hpq U x ↦ by
-    rw [coe_realizeCochain_v, Cochain.comp_v _ _ h p (p + k) q rfl (by omega), comp_val_app_apply,
+    rw [coe_realizeCochain_v, Cochain.comp_v _ _ h p (p + k) q rfl (by omega), Root.SheafOfModules.comp_val_app_apply,
       coe_realizeCochain_v, coe_realizeCochain_v, comp_app,
-      _root_.DifferentialGradedModule.homogeneousMapComp_val, LinearMap.comp_apply]
+      DifferentialGradedModule.homogeneousMapComp_val, LinearMap.comp_apply]
 
 omit [(⊥ : GrothendieckTopology C).HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] in
 /-- **On a morphism, realization is the realization of the morphism.** -/
@@ -270,3 +272,4 @@ theorem HomogeneousFamily.isActionLinear_realizeCochain {k : ℤ} (f : Homogeneo
 end ActionLinear
 
 end SheafOfModules.DifferentialGradedModule.SectionSystem
+end Stacks

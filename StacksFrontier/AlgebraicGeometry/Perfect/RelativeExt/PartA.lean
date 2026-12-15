@@ -33,7 +33,7 @@ universe u
 
 namespace Stacks.Cohomology.RelativeExt
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) [IsNoetherian S] [LocallyOfFiniteType f]
+variable {X S : Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType f]
 
 /-- Let `S` be a Noetherian scheme, `f : X ⟶ S` a morphism locally of finite type,
 `E ∈ D^-_{Coh}(𝒪_X)` and `𝒢` a bounded complex of coherent `𝒪_X`-modules, flat over `S`, with
@@ -69,9 +69,9 @@ theorem exists_perfect_relativeExt_comparison (E : DStd X) (hE : IsBoundedAboveC
   obtain ⟨b, -, hb, -⟩ := hG.bounded
   obtain ⟨Z, hZp, hZs⟩ := hG.properSupport
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  obtain ⟨V, hZV, hVc⟩ := exists_isCompact_open_superset X Z (isCompact_of_isProperOver f Z hZp)
+  obtain ⟨V, hZV, hVc⟩ := exists_isCompact_open_superset X Z (AlgebraicGeometry.isCompact_of_isProperOver f Z hZp)
   have : CompactSpace V := isCompact_iff_compactSpace.mp hVc
-  have : IsNoetherian (V : Scheme.{u}) := {}
+  have : AlgebraicGeometry.IsNoetherian (V : Scheme.{u}) := {}
   have hGU := flatProperSupportComplex_restrictComplex f V G hG Z hZp hZs hZV
   have hGZ : ∀ (q : ℤ) (x : X), x ∉ (Z : Set X) →
       IsZero (TopCat.Presheaf.stalk (X := X.carrier) (G.X q).val.presheaf x) := fun q =>

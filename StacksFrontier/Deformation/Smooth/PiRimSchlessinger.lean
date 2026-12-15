@@ -66,7 +66,8 @@ unfolding of `(Deformation.piBasedCategory 𝓖).obj` is only needed once, at th
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe uι u w v₁ u₁ v₂ u₂
 
@@ -289,3 +290,4 @@ public theorem piBasedCategory_isDeformationCategory
 end
 
 end Deformation
+end Stacks

@@ -38,16 +38,18 @@ universe, and the bound is stated after lifting both cardinals.
 * [Stacks Project, Tag 084R](https://stacks.math.columbia.edu/tag/084R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-! ### The appeal to Stacks 07SQ -/
 
@@ -94,18 +96,18 @@ theorem exists_isAffineSpace_preimage_of_isAffineSpace_preimage_limit
   have hpre : ∀ j, IsOpenSubspace B S hS (V.preimage (τ.app j)) := fun j =>
     isOpenSubspace_preimage B S hS (τ.app j) V (hD (op i₀)) (hD (G.obj j)) hV
   have hfrom : ∀ j, IsAffineHom B S hS (V.fromPreimage (τ.app j)) := fun j =>
-    isAffineHom_of_isPullback' B S hS (Subfunctor.isPullback_fromPreimage V (τ.app j)).flip
+    isAffineHom_of_isPullback' B S hS (CategoryTheory.Subfunctor.isPullback_fromPreimage V (τ.app j)).flip
       (hAffine (homOfLE j.unop.property).op)
   have hVqs : IsAbsolutelyQuasiSeparated B S hS hZ V.toFunctor :=
     isAbsolutelyQuasiSeparated_of_isQuasiSeparated B S hS hZ hV.1 (hQs (op i₀))
       (isQuasiSeparated_of_isSeparated B S hS
         (isSeparated_of_isImmersion B S hS (isImmersion_of_isOpenImmersion B S hS hV.2)))
   let E : DescentSituation B S hS hZ (LimitTail I i₀) :=
-    { system := Subfunctor.preimageDiagram τ V
+    { system := CategoryTheory.Subfunctor.preimageDiagram τ V
       algebraicSpace := fun j => (hpre (op j)).1
       transition_affine := fun {_ _} φ =>
         isAffineHom_of_isPullback' B S hS
-          (Subfunctor.isPullback_preimageDiagram_map τ V φ).flip (hAffine (G.map φ))
+          (CategoryTheory.Subfunctor.isPullback_preimageDiagram_map τ V φ).flip (hAffine (G.map φ))
       quasiCompact := fun j =>
         isQuasiCompactSpace_source_of_isQuasiCompact B S hS hV.1 hVqc
           (isQuasiCompact_of_isAffineHom' B S hS (V.fromPreimage (τ.app (op j)))
@@ -114,8 +116,8 @@ theorem exists_isAffineSpace_preimage_of_isAffineSpace_preimage_limit
         isAbsolutelyQuasiSeparated_of_isQuasiSeparated B S hS hZ (hpre (op j)).1 hVqs
           (isQuasiSeparated_of_isAffineHom B S hS (V.fromPreimage (τ.app (op j)))
             (hpre (op j)).1 hV.1 (hfrom (op j)))
-      limitCone := Subfunctor.preimageCone τ V hσ
-      isLimit := Subfunctor.isLimitPreimageCone τ V hσ hcg
+      limitCone := CategoryTheory.Subfunctor.preimageCone τ V hσ
+      isLimit := CategoryTheory.Subfunctor.isLimitPreimageCone τ V hσ hcg
       limitAlgebraicSpace := hW.isAlgebraicSpace
       base := ⟨i₀, le_rfl⟩ }
   obtain ⟨j, -, hj⟩ := E.exists_isAffineSpace_system_obj_of_mk_lt
@@ -219,3 +221,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -125,7 +125,7 @@ and `…restrictionHom_app_eq_zero_iff_restrictionToClosed` identifies that with
 theorem pullbackGlobalSections_degreeSection_eq_zero_iff (U : S.Opens) (hU : IsAffineOpen U)
     (n : ℕ) (a : Γ(A.piece (n : ℤ), U)) :
     pullbackGlobalSections (pullback.snd i ((relativeProj A).chart U hU))
-        (twistingSheaf (A.grading U) (n : ℤ))
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (n : ℤ))
         (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (A.grading U) n
           ⟨DirectSum.of (A.sectionPieces U) n a, A.of_mem_grading U a⟩) = 0 ↔
       ((psiClosedHom D (closedIdealDegreeZero D i)
@@ -160,7 +160,7 @@ theorem mem_closedVanishingIdeal_iff_chart (U : S.Opens) (hU : IsAffineOpen U) (
           (isQuasicoherentQuotPieces_closedGradedIdeal_closedIdealDegreeZero D i)).piece
         (n : ℤ)).toSubmodule.obj (op U) ↔
       pullbackGlobalSections (pullback.snd i ((relativeProj A).chart U hU))
-        (twistingSheaf (A.grading U) (n : ℤ))
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (n : ℤ))
         (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (A.grading U) n
           ⟨DirectSum.of (A.sectionPieces U) n a, A.of_mem_grading U a⟩) = 0 :=
   (mem_closedVanishingIdeal_iff D (closedIdealDegreeZero D i)

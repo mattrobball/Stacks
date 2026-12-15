@@ -60,12 +60,14 @@ the topoi are sheaves of sets on small sites in one universe.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-variable {C : Type u} [SmallCategory C] {D : Type u} [SmallCategory D]
-  {J : GrothendieckTopology C} {K : GrothendieckTopology D}
+variable {C : Type u} [CategoryTheory.SmallCategory C] {D : Type u} [CategoryTheory.SmallCategory D]
+  {J : CategoryTheory.GrothendieckTopology C} {K : CategoryTheory.GrothendieckTopology D}
 
 /-- The morphism of topoi `g : Sh(C) → Sh(D)` attached to a cocontinuous functor `u : C ⥤ D`
 (Stacks 00XO), bundled: its pushforward is `g_* = {}_su`, Mathlib's
@@ -74,14 +76,15 @@ variable {C : Type u} [SmallCategory C] {D : Type u} [SmallCategory D]
 `Functor.sheafAdjunctionPullbackCocontinuous`, and `g^{-1}` is left exact by
 `Functor.preservesFiniteLimits_sheafPullbackCocontinuous`. -/
 noncomputable def Functor.sheafMorphismOfTopoiCocontinuous (u : C ⥤ D)
-    (J : GrothendieckTopology C) (K : GrothendieckTopology D) [u.IsCocontinuous J K] :
-    MorphismOfTopoi (Sheaf J (Type u)) (Sheaf K (Type u)) where
+    (J : CategoryTheory.GrothendieckTopology C) (K : CategoryTheory.GrothendieckTopology D) [u.IsCocontinuous J K] :
+    MorphismOfTopoi (CategoryTheory.Sheaf J (Type u)) (CategoryTheory.Sheaf K (Type u)) where
   pushforward := u.sheafPushforwardCocontinuous (Type u) J K
-  inverseImage := u.sheafPullbackCocontinuous (Type u) J K
-  adj := u.sheafAdjunctionPullbackCocontinuous (Type u) J K
+  inverseImage := (sheafPullbackCocontinuous u (Type u) J K)
+  adj := (sheafAdjunctionPullbackCocontinuous u (Type u) J K)
   preservesFiniteLimits := inferInstance
 
 namespace Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {u : C ⥤ D} {v : D ⥤ C} (adj : u ⊣ v) [u.IsCocontinuous J K] [v.IsContinuous K J]
 
@@ -96,9 +99,9 @@ of topoi `g` of the cocontinuous functor `u` (Stacks 00XO), by the canonical iso
   cocontinuous u; together with morphismOfTopoiInverseImageIsoOfIsCocontinuous and
   morphismOfTopoi_adj_compatible_of_isCocontinuous this is the equality f = g"]
 noncomputable def morphismOfTopoiPushforwardIsoOfIsCocontinuous :
-    (adj.isMorphismOfSites_of_isLeftAdjoint (J := J) (K := K)).morphismOfTopoi.pushforward ≅
-      (u.sheafMorphismOfTopoiCocontinuous J K).pushforward :=
-  (adj.sheafPushforwardCocontinuousIso (Type u)).symm
+    ((isMorphismOfSites_of_isLeftAdjoint (adj := adj) (J := J) (K := K))).morphismOfTopoi.pushforward ≅
+      ((Functor.sheafMorphismOfTopoiCocontinuous u J K)).pushforward :=
+  ((sheafPushforwardCocontinuousIso (adj := adj) (Type u))).symm
 
 /-- **Stacks 00XY**, `f^{-1} = g^{-1}`. In the situation of
 `morphismOfTopoiPushforwardIsoOfIsCocontinuous`, the inverse image `g^{-1} = (u^p-)^#` of the
@@ -108,22 +111,22 @@ identification `f_* ≅ g_*` of pushforwards under the adjunctions `f^{-1} ⊣ f
 `g^{-1} ⊣ g_*`. -/
 @[stacks 00XY "f^{-1} = v_s = g^{-1}, the conjugate of the identification f_* = g_*"]
 noncomputable def morphismOfTopoiInverseImageIsoOfIsCocontinuous :
-    (u.sheafMorphismOfTopoiCocontinuous J K).inverseImage ≅
-      (adj.isMorphismOfSites_of_isLeftAdjoint (J := J) (K := K)).morphismOfTopoi.inverseImage :=
-  (conjugateIsoEquiv
-      (adj.isMorphismOfSites_of_isLeftAdjoint (J := J) (K := K)).morphismOfTopoi.adj
-      (u.sheafMorphismOfTopoiCocontinuous J K).adj).symm
-    (adj.morphismOfTopoiPushforwardIsoOfIsCocontinuous (J := J))
+    ((Functor.sheafMorphismOfTopoiCocontinuous u J K)).inverseImage ≅
+      ((isMorphismOfSites_of_isLeftAdjoint (adj := adj) (J := J) (K := K))).morphismOfTopoi.inverseImage :=
+  (CategoryTheory.conjugateIsoEquiv
+      ((isMorphismOfSites_of_isLeftAdjoint (adj := adj) (J := J) (K := K))).morphismOfTopoi.adj
+      ((Functor.sheafMorphismOfTopoiCocontinuous u J K)).adj).symm
+    ((Adjunction.morphismOfTopoiPushforwardIsoOfIsCocontinuous adj (J := J)))
 
 /-- The isomorphism `g^{-1} ≅ f^{-1}` of `morphismOfTopoiInverseImageIsoOfIsCocontinuous` is
 the transformation of inverse images induced by the 2-morphism of topoi `f ⇒ g` given by the
 isomorphism `f_* ≅ g_*` (`TwoMorphismOfTopoi.inverseImage`). -/
 theorem morphismOfTopoiInverseImageIsoOfIsCocontinuous_hom :
-    (adj.morphismOfTopoiInverseImageIsoOfIsCocontinuous (J := J)).hom =
+    ((Adjunction.morphismOfTopoiInverseImageIsoOfIsCocontinuous adj (J := J))).hom =
       TwoMorphismOfTopoi.inverseImage
-        (f := (adj.isMorphismOfSites_of_isLeftAdjoint (J := J) (K := K)).morphismOfTopoi)
-        (g := u.sheafMorphismOfTopoiCocontinuous J K)
-        (adj.morphismOfTopoiPushforwardIsoOfIsCocontinuous (J := J)).hom :=
+        (f := ((isMorphismOfSites_of_isLeftAdjoint (adj := adj) (J := J) (K := K))).morphismOfTopoi)
+        (g := (Functor.sheafMorphismOfTopoiCocontinuous u J K))
+        ((Adjunction.morphismOfTopoiPushforwardIsoOfIsCocontinuous adj (J := J))).hom :=
   rfl
 
 /-- **Stacks 00XY**, `f = g` as morphisms of topoi. Let `u : C ⥤ D` be cocontinuous with
@@ -135,21 +138,22 @@ defined by `v` and `g` that of the cocontinuous functor `u`. The identifications
 the bijection `Mor(𝒢, g_*ℱ) = Mor(g^{-1}𝒢, ℱ)` of `g`. -/
 @[stacks 00XY "f = g: the identifications of pushforwards and inverse images are compatible
   with the adjunctions of f and g"]
-theorem morphismOfTopoi_adj_compatible_of_isCocontinuous (𝒢 : Sheaf K (Type u))
-    (ℱ : Sheaf J (Type u))
+theorem morphismOfTopoi_adj_compatible_of_isCocontinuous (𝒢 : CategoryTheory.Sheaf K (Type u))
+    (ℱ : CategoryTheory.Sheaf J (Type u))
     (α : 𝒢 ⟶
-      (adj.isMorphismOfSites_of_isLeftAdjoint (J := J) (K := K)).morphismOfTopoi.pushforward.obj
+      ((isMorphismOfSites_of_isLeftAdjoint (adj := adj) (J := J) (K := K))).morphismOfTopoi.pushforward.obj
         ℱ) :
-    ((u.sheafMorphismOfTopoiCocontinuous J K).adj.homEquiv 𝒢 ℱ).symm
-        (α ≫ (adj.morphismOfTopoiPushforwardIsoOfIsCocontinuous (J := J)).hom.app ℱ) =
-      (adj.morphismOfTopoiInverseImageIsoOfIsCocontinuous (J := J)).hom.app 𝒢 ≫
-        ((adj.isMorphismOfSites_of_isLeftAdjoint (J := J) (K := K)).morphismOfTopoi.adj.homEquiv
+    (((Functor.sheafMorphismOfTopoiCocontinuous u J K)).adj.homEquiv 𝒢 ℱ).symm
+        (α ≫ ((Adjunction.morphismOfTopoiPushforwardIsoOfIsCocontinuous adj (J := J))).hom.app ℱ) =
+      ((Adjunction.morphismOfTopoiInverseImageIsoOfIsCocontinuous adj (J := J))).hom.app 𝒢 ≫
+        (((isMorphismOfSites_of_isLeftAdjoint (adj := adj) (J := J) (K := K))).morphismOfTopoi.adj.homEquiv
           𝒢 ℱ).symm α :=
   TwoMorphismOfTopoi.homEquiv_symm_comp
-    (f := (adj.isMorphismOfSites_of_isLeftAdjoint (J := J) (K := K)).morphismOfTopoi)
-    (g := u.sheafMorphismOfTopoiCocontinuous J K)
-    (adj.morphismOfTopoiPushforwardIsoOfIsCocontinuous (J := J)).hom 𝒢 ℱ α
+    (f := ((isMorphismOfSites_of_isLeftAdjoint (adj := adj) (J := J) (K := K))).morphismOfTopoi)
+    (g := (Functor.sheafMorphismOfTopoiCocontinuous u J K))
+    ((Adjunction.morphismOfTopoiPushforwardIsoOfIsCocontinuous adj (J := J))).hom 𝒢 ℱ α
 
 end Adjunction
 
 end CategoryTheory
+end Stacks

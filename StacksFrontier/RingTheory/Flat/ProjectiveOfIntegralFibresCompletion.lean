@@ -55,15 +55,17 @@ composes with `A → A^∧` to the quotient map.
 * [Stacks Project, Tag 05DP](https://stacks.math.columbia.edu/tag/05DP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CommRingCat
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CommRingCat
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 variable {A : Type*} [CommRing A] (I : Ideal A)
 
@@ -77,12 +79,12 @@ theorem surjective_algebraMap_quotient_map (hI : I.FG) :
       (algebraMap A (AdicCompletion I A ⧸ I.map (algebraMap A (AdicCompletion I A)))) := by
   intro d
   obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective d
-  obtain ⟨a, ha⟩ := Ideal.Quotient.mk_surjective (evalOneₐ I x)
+  obtain ⟨a, ha⟩ := Ideal.Quotient.mk_surjective (AdicCompletion.evalOneₐ I x)
   refine ⟨a, ?_⟩
   rw [IsScalarTower.algebraMap_apply A (AdicCompletion I A) _]
   refine (Ideal.Quotient.mk_eq_mk_iff_sub_mem _ _).mpr ?_
-  rw [← ker_evalOneₐ_eq_map I hI, RingHom.mem_ker, map_sub, AlgHom.toRingHom_eq_coe,
-    RingHom.coe_coe, show evalOneₐ I (algebraMap A (AdicCompletion I A) a)
+  rw [← AdicCompletion.ker_evalOneₐ_eq_map I hI, RingHom.mem_ker, map_sub, AlgHom.toRingHom_eq_coe,
+    RingHom.coe_coe, show AdicCompletion.evalOneₐ I (algebraMap A (AdicCompletion I A) a)
       = Ideal.Quotient.mk I a from rfl, ha, sub_self]
 
 /-- The ideal `I` is contained in the kernel of `A → A^∧/IA^∧`, since the image of `I` in `A^∧`
@@ -105,9 +107,9 @@ theorem smul_top_ne_top_of_le {m : Ideal A} (hm : m ≠ ⊤) (hIm : I ≤ m) :
     m • (⊤ : Submodule A (AdicCompletion I A)) ≠ ⊤ := by
   intro hc
   have hmap : m • (⊤ : Submodule A (A ⧸ I)) = ⊤ := by
-    have := congrArg (Submodule.map (evalOneₐ I).toLinearMap) hc
+    have := congrArg (Submodule.map (AdicCompletion.evalOneₐ I).toLinearMap) hc
     rwa [Submodule.map_smul'', Submodule.map_top, LinearMap.range_eq_top.mpr
-      (evalOneₐ_surjective I)] at this
+      (AdicCompletion.evalOneₐ_surjective I)] at this
   rw [Ideal.smul_top_eq_map, Submodule.restrictScalars_eq_top_iff,
     Ideal.Quotient.algebraMap_eq] at hmap
   refine hm (top_unique ?_)
@@ -133,7 +135,7 @@ condition is `AlgebraicGeometry.GeometricallyIntegral.map_sup_ne_top`, applicabl
 `IA^∧` lies in the Jacobson radical of the `IA^∧`-adically complete `A^∧`. -/
 theorem Module.Projective.tensorProduct_adicCompletion (A C : Type u) [CommRing A] [CommRing C]
     [Algebra A C] [IsNoetherianRing A] [Algebra.FiniteType A C] [Module.Flat A C]
-    (h : GeometricallyIntegral (Spec.map (ofHom (algebraMap A C)))) (I : Ideal A) (hI : I ≠ ⊥)
+    (h : AlgebraicGeometry.GeometricallyIntegral (Spec.map (ofHom (algebraMap A C)))) (I : Ideal A) (hI : I ≠ ⊥)
     (hquot : ∀ (D : Type u) [CommRing D] [Algebra A D],
       Function.Surjective (algebraMap A D) → RingHom.ker (algebraMap A D) ≠ ⊥ →
       Module.Projective D (D ⊗[A] C)) :
@@ -152,9 +154,10 @@ theorem Module.Projective.tensorProduct_adicCompletion (A C : Type u) [CommRing 
       ((TensorProduct.AlgebraTensorModule.cancelBaseChange A Ac (Ac ⧸ J) (Ac ⧸ J) C).symm.trans
         (TensorProduct.quotTensorEquivQuotSMulBase Ac (Ac ⊗[A] C) J))
   -- Hypothesis 6 of Stacks 05DP: the associated primes of the fibres avoid `J`.
-  have h6 := (h.baseChange_algebraMap Ac).map_sup_ne_top J
-    ((IsAdicComplete.le_jacobson J).trans_eq Ideal.jacobson_bot.symm)
+  have h6 := (AlgebraicGeometry.GeometricallyIntegral.map_sup_ne_top ((AlgebraicGeometry.GeometricallyIntegral.baseChange_algebraMap h Ac)) J
+    ((IsAdicComplete.le_jacobson J).trans_eq Ideal.jacobson_bot.symm))
   exact projective_of_flat_of_projective_quotient_of_associatedPrimes Ac (Ac ⊗[A] C) J
     (Ac ⊗[A] C) h5 h6
 
 end
+end Stacks

@@ -29,18 +29,20 @@ and the map is invertible at every `K` with a right dual
 * [Stacks Project, Tag 0A9U](https://stacks.math.columbia.edu/tag/0A9U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory.MonoidalProjectionFormula
+open scoped _root_.CategoryTheory
 
-open MonoidalCategory Limits Pretriangulated ObjectProperty
+open _root_.CategoryTheory.MonoidalCategory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory.Limits _root_.CategoryTheory.Pretriangulated _root_.CategoryTheory.ObjectProperty
 
 universe v₁ v₂ u₁ u₂
 
-variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
-  [MonoidalCategory C] [MonoidalCategory D]
+variable {C : Type u₁} {D : Type u₂} [CategoryTheory.Category.{v₁} C] [CategoryTheory.Category.{v₂} D]
+  [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalCategory D]
   {F : C ⥤ D} [F.Monoidal] {G : D ⥤ C} (adj : F ⊣ G)
-  {a : C ⥤ D} (adj' : G ⊣ a) [∀ (E : D) (K : C), IsIso (projectionFormulaMap adj E K)]
+  {a : C ⥤ D} (adj' : G ⊣ a) [∀ (E : D) (K : C), CategoryTheory.IsIso (projectionFormulaMap adj E K)]
 
 /-- **The comparison map of [Stacks, Tag 0A9S] at a fixed `L`**, `F K ⊗ a L ⟶ a (K ⊗ L)`, as a
 morphism of functors of `K`. -/
@@ -56,18 +58,18 @@ it is invertible at every object with a right dual
 (`CategoryTheory.MonoidalProjectionFormula.isIso_comparison_of_exactPairing`), and the
 dévissage does the rest. -/
 theorem isIso_comparison_app
-    [Preadditive C] [HasZeroObject C] [HasShift C ℤ] [∀ n : ℤ, (shiftFunctor C n).Additive]
-    [Pretriangulated C] [HasCoproducts.{v₁} C]
-    [Preadditive D] [HasZeroObject D] [HasShift D ℤ] [∀ n : ℤ, (shiftFunctor D n).Additive]
-    [Pretriangulated D] (L : C)
+    [CategoryTheory.Preadditive C] [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive]
+    [CategoryTheory.Pretriangulated C] [HasCoproducts.{v₁} C]
+    [CategoryTheory.Preadditive D] [HasZeroObject D] [CategoryTheory.HasShift D ℤ] [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive]
+    [CategoryTheory.Pretriangulated D] (L : C)
     [(F ⋙ tensorRight (a.obj L)).CommShift ℤ] [(tensorRight L ⋙ a).CommShift ℤ]
     [(F ⋙ tensorRight (a.obj L)).IsTriangulated] [(tensorRight L ⋙ a).IsTriangulated]
-    [∀ J : Type v₁, PreservesColimitsOfShape (Discrete J) (F ⋙ tensorRight (a.obj L))]
-    [∀ J : Type v₁, PreservesColimitsOfShape (Discrete J) (tensorRight L ⋙ a)]
+    [∀ J : Type v₁, PreservesColimitsOfShape (CategoryTheory.Discrete J) (F ⋙ tensorRight (a.obj L))]
+    [∀ J : Type v₁, PreservesColimitsOfShape (CategoryTheory.Discrete J) (tensorRight L ⋙ a)]
     {ι : Type v₁} (E : ι → C) (hEc : ∀ i, IsCompactObject.{v₁} (E i))
     (hE : ∀ Y : C, ((ofObj E).shiftClosure ℤ).rightOrthogonal Y → IsZero Y)
-    (hdual : ∀ i (n : ℤ), HasRightDual ((E i)⟦n⟧)) (K : C) :
-    IsIso (comparison adj adj' K L) :=
+    (hdual : ∀ i (n : ℤ), CategoryTheory.HasRightDual ((E i)⟦n⟧)) (K : C) :
+    CategoryTheory.IsIso (comparison adj adj' K L) :=
   StacksDraft.CompactDevissage.isIso_app_of_isCompactlyGenerated_of_forall_shift
     (comparisonNatTrans adj adj' L) E hEc hE
     (fun i n => isIso_comparison_of_exactPairing adj adj' _ ((E i)⟦n⟧)ᘁ L) K
@@ -75,3 +77,4 @@ theorem isIso_comparison_app
 end CategoryTheory.MonoidalProjectionFormula
 
 end
+end Stacks

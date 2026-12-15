@@ -57,14 +57,16 @@ of `Z_x̄` with the coefficient group.
 * [Stacks Project, Tag 0F39](https://stacks.math.columbia.edu/tag/0F39)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped DirectSum
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.DirectSum
 
 universe u v w
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Sums over direct sums and subtypes -/
 
@@ -129,7 +131,7 @@ public theorem iso_inv_comp_of_comp_hom {A : Type*} [Category A] {P Q R T : A}
 section FibreSum
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   (s : GeometricPoint Y.obj) (V : SmallEtale B Y.obj Y.property)
   (u : (geometricPointFiber B Y.obj Y.property s).obj V) (E : FiniteSupport B f V)
 
@@ -142,7 +144,7 @@ public def fiberPointChartEquiv :
         q ≫ finiteSupportChartProj B f V E = u.val} :=
   fiberPointHasFiberLiftEquiv B f s V u E
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- The `s̄`-point of the chart attached to a point of the geometric fibre, followed by the open
 immersion, is the lift of that point to the base change. -/
 public theorem fiberPointChartEquiv_comp_ι
@@ -151,7 +153,7 @@ public theorem fiberPointChartEquiv_comp_ι
       fiberPointLift B f s V u x.val :=
   fiberPointHasFiberLiftEquiv_apply_comp_ι B f s V u E x
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- The `s̄`-point of the chart attached to a point of the geometric fibre, followed by the
 structure map of the chart to `X`, is that point of the geometric fibre. -/
 public theorem fiberPointChartEquiv_comp_toSource
@@ -213,7 +215,7 @@ end FibreSum
 section StalkMap
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   (w : X.obj → ℤ) (s : GeometricPoint Y.obj)
 
 /-- The summand of the weighted sum over the geometric fibre indexed by a point `x̄` of the
@@ -248,7 +250,7 @@ public def integralTraceStalkMap :
   integralTraceStalkValue.{u, v} B f w s ≫
     (etaleStalkLocallyConstantMapsAbIso.{u, v} B Y.obj Y.property s TraceCoeff).inv
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- The weighted sum over the geometric fibre is the coefficient-valued weighted sum followed by
 the identification of the coefficient group with the stalk at `s̄`. -/
 public theorem integralTraceStalkMap_eq :
@@ -257,7 +259,7 @@ public theorem integralTraceStalkMap_eq :
         (etaleStalkLocallyConstantMapsAbIso.{u, v} B Y.obj Y.property s TraceCoeff).inv :=
   rfl
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- The coefficient-valued weighted sum on the summand indexed by a point of the geometric
 fibre. -/
 public theorem integralTraceStalkValue_fiberStalkOf (x : GeometricFiberPoint B f s)
@@ -272,7 +274,7 @@ public theorem integralTraceStalkValue_fiberStalkOf (x : GeometricFiberPoint B f
   let : DecidableEq (GeometricFiberPoint B f s) := Classical.decEq _
   exact DirectSum.toAddMonoid_of (integralTraceStalkValueSummand.{u, v} B f w s) x z
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- The weighted sum over the geometric fibre on the summand indexed by a point of the fibre. -/
 public theorem integralTraceStalkMap_fiberStalkOf (x : GeometricFiberPoint B f s)
     (z : ↥(etaleStalk B X.obj X.property (x.toGeometricPoint B f s)
@@ -297,11 +299,11 @@ end StalkMap
 section Germ
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   (w : X.obj → ℤ) (s : GeometricPoint Y.obj) (V : SmallEtale B Y.obj Y.property)
   (u : (geometricPointFiber B Y.obj Y.property s).obj V) (E : FiniteSupport B f V)
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- The lift of a point of the geometric fibre into the canonical open of a finite support is the
 `s̄`-point of the chart attached to it. -/
 public theorem openObjectLift_base_eq_fiberPointChartEquiv (x : GeometricFiberPoint B f s)
@@ -311,7 +313,7 @@ public theorem openObjectLift_base_eq_fiberPointChartEquiv (x : GeometricFiberPo
         (default : ↥s.source) =
       (fiberPointChartEquiv B f s V u E ⟨x, h⟩).val.base (default : ↥s.source) := rfl
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 open Classical in
 /-- **The germ of a supported section at a point of the geometric fibre, read in the coefficient
 group, is the value of the section at the lift of that point** — and zero when the point does not
@@ -354,7 +356,7 @@ public def integralTraceFiberTerm (a : integralTraceSections.{u, v} B f V E)
       w (x.val.base (default : ↥s.source))
   else 0
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- The integer summand at a point of the geometric fibre which lifts into the canonical open. -/
 public theorem integralTraceFiberTerm_of_hasFiberLift
     (a : integralTraceSections.{u, v} B f V E) (x : GeometricFiberPoint B f s)
@@ -365,7 +367,7 @@ public theorem integralTraceFiberTerm_of_hasFiberLift
         w (x.val.base (default : ↥s.source)) :=
   dite_eq_left h
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- The integer summand vanishes at a point of the geometric fibre which does not lift into the
 canonical open. -/
 public theorem integralTraceFiberTerm_of_not_hasFiberLift
@@ -374,7 +376,7 @@ public theorem integralTraceFiberTerm_of_not_hasFiberLift
     integralTraceFiberTerm.{u, v} B f w s V u E a x = 0 :=
   dite_eq_right h
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- The summand of the weighted sum over the geometric fibre, evaluated at the germ of a
 supported section, is the integer summand lifted to the coefficient group. -/
 public theorem integralTraceStalkValueSummand_fiberStalkComponent
@@ -396,7 +398,7 @@ public theorem integralTraceStalkValueSummand_fiberStalkComponent
       smul_zero]
     rfl
 
-omit [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- The coefficient-valued weighted sum over the geometric fibre of the germ decomposition of a
 supported section is the locally finite sum of the integer summands. -/
 public theorem integralTraceStalkValue_fiberStalkSum
@@ -429,7 +431,7 @@ end Germ
 section Stalk
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   {w : X.obj → ℤ} (hw : IsWeighting (B.inclusion.map f) w)
 
 /-- **The comparison on a generator of the double colimit.** For a section `a` supported on a
@@ -518,3 +520,4 @@ end Stalk
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

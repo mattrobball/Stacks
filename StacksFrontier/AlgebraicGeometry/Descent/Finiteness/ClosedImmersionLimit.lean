@@ -54,6 +54,7 @@ budget.
 * [Stacks Project, Tag 09ZP](https://stacks.math.columbia.edu/tag/09ZP)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -61,13 +62,14 @@ open CategoryTheory CategoryTheory.Limits
 universe v w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A cone of closed subschemes is a limit when the ideal sheaves exhaust -/
 
 section ConeLimit
 
-variable {J : Type v} [Category.{w} J] [IsCofiltered J] {D : J ⥤ Scheme.{u}}
-  {X Y : Scheme.{u}} (f : X ⟶ Y) (t : D ⟶ (Functor.const J).obj Y)
+variable {J : Type v} [Category.{w} J] [IsCofiltered J] {D : J ⥤ AlgebraicGeometry.Scheme.{u}}
+  {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (t : D ⟶ (Functor.const J).obj Y)
 
 /-- All the legs of a cone over a cofiltered diagram of schemes over `Y` induce the same
 morphism to `Y`. -/
@@ -84,24 +86,24 @@ theorem ker_le_cone_comp_ker (hsup : (⨆ j, (t.app j).ker) = f.ker) (s : Cone D
   rw [← hsup]
   refine iSup_le fun j => ?_
   rw [cone_comp_eq_of_isCofiltered t s j₀ j]
-  exact Scheme.Hom.le_ker_comp _ _
+  exact AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _
 
 /-- The morphism from the vertex of a cone to `X`, through which the morphism to `Y` that the
 cone induces factors. -/
-noncomputable def coneLift_of_iSup_ker_eq [IsClosedImmersion f]
+noncomputable def coneLift_of_iSup_ker_eq [AlgebraicGeometry.IsClosedImmersion f]
     (hsup : (⨆ j, (t.app j).ker) = f.ker) (s : Cone D) (j₀ : J) : s.pt ⟶ X :=
-  IsClosedImmersion.lift f (s.π.app j₀ ≫ t.app j₀) (ker_le_cone_comp_ker f t hsup s j₀)
+  AlgebraicGeometry.IsClosedImmersion.lift f (s.π.app j₀ ≫ t.app j₀) (ker_le_cone_comp_ker f t hsup s j₀)
 
 /-- The lift out of a cone composed with `f` is the morphism to `Y` that the cone induces. -/
 @[simp]
-theorem coneLift_of_iSup_ker_eq_fac [IsClosedImmersion f]
+theorem coneLift_of_iSup_ker_eq_fac [AlgebraicGeometry.IsClosedImmersion f]
     (hsup : (⨆ j, (t.app j).ker) = f.ker) (s : Cone D) (j₀ : J) :
     coneLift_of_iSup_ker_eq f t hsup s j₀ ≫ f = s.π.app j₀ ≫ t.app j₀ :=
-  IsClosedImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _
 
 section Limit
 
-variable [IsClosedImmersion f]
+variable [AlgebraicGeometry.IsClosedImmersion f]
 
 /-- The lift out of a cone is compatible with the legs of the cone over `X`. -/
 theorem coneLift_of_iSup_ker_eq_comp_app {p : (Functor.const J).obj X ⟶ D}
@@ -145,7 +147,7 @@ end ConeLimit
 
 section FinitePresentationSystem
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
 
 /-- The ideal sheaf data below the ideal sheaf of `f` whose closed subscheme has a closed
 immersion of finite presentation, ordered by inclusion.  This is the index of the inverse system
@@ -168,7 +170,7 @@ private instance : IsDirected (kerFinitePresentationIndex f) (· ≤ ·) :=
 /-- The ideal sheaf of the closed immersion of a stage is contained in that of `f`. -/
 private theorem ker_subschemeι_le (A : kerFinitePresentationIndex f) :
     (A.val).subschemeι.ker ≤ f.ker :=
-  (Scheme.IdealSheafData.ker_subschemeι A.val).le.trans A.property.2
+  (AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι A.val).le.trans A.property.2
 
 /-- The inverse system over `Y` of the finitely presented closed subschemes of `Y` containing
 the closed subscheme `f` cuts out.  Its transition morphisms are the inclusions of closed
@@ -180,11 +182,11 @@ argument below, and reading them off a composite of two functors costs a definit
 of `AlgebraicGeometry.Scheme.IdealSheafData.subscheme`, which is built from glue data and is
 expensive. -/
 private noncomputable def kerFinitePresentationDiagram :
-    (kerFinitePresentationIndex f)ᵒᵖ ⥤ Scheme.{u} where
+    (kerFinitePresentationIndex f)ᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} where
   obj A := (A.unop.val).subscheme
-  map g := Scheme.IdealSheafData.inclusion g.unop.le
-  map_id _ := Scheme.IdealSheafData.inclusion_id _
-  map_comp _ _ := (Scheme.IdealSheafData.inclusion_comp _ _).symm
+  map g := AlgebraicGeometry.Scheme.IdealSheafData.inclusion g.unop.le
+  map_id _ := AlgebraicGeometry.Scheme.IdealSheafData.inclusion_id _
+  map_comp _ _ := (AlgebraicGeometry.Scheme.IdealSheafData.inclusion_comp _ _).symm
 
 /-- The transition morphisms of the system are the inclusions of closed subschemes, so they
 commute with the closed immersions into `Y`. -/
@@ -192,7 +194,7 @@ private theorem kerFinitePresentationDiagram_map_comp_subschemeι
     {A B : (kerFinitePresentationIndex f)ᵒᵖ} (g : A ⟶ B) :
     (kerFinitePresentationDiagram f).map g ≫ (B.unop.val).subschemeι =
       (A.unop.val).subschemeι :=
-  Scheme.IdealSheafData.inclusion_subschemeι g.unop.le
+  AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι g.unop.le
 
 /-- The closed immersions into `Y` of the stages of the system, as a morphism to the constant
 diagram on `Y`. -/
@@ -205,8 +207,8 @@ private noncomputable def kerFinitePresentationStructure :
 /-- The closed immersions of the stages of the system into `Y` are closed immersions. -/
 private theorem isClosedImmersion_kerFinitePresentationStructure_app
     (A : (kerFinitePresentationIndex f)ᵒᵖ) :
-    IsClosedImmersion ((kerFinitePresentationStructure f).app A) :=
-  inferInstanceAs (IsClosedImmersion ((A.unop.val).subschemeι))
+    AlgebraicGeometry.IsClosedImmersion ((kerFinitePresentationStructure f).app A) :=
+  inferInstanceAs (AlgebraicGeometry.IsClosedImmersion ((A.unop.val).subschemeι))
 
 /-- The closed immersions of the stages of the system into `Y` are monomorphisms. -/
 private theorem mono_kerFinitePresentationStructure_app
@@ -219,22 +221,22 @@ that stage. -/
 private theorem ker_kerFinitePresentationStructure_app
     (A : (kerFinitePresentationIndex f)ᵒᵖ) :
     ((kerFinitePresentationStructure f).app A).ker = (A.unop.val : Y.IdealSheafData) :=
-  Scheme.IdealSheafData.ker_subschemeι _
+  AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι _
 
 /-- The closed immersion of `X` into a stage of the system. -/
-private noncomputable def kerFinitePresentationLift [IsClosedImmersion f]
+private noncomputable def kerFinitePresentationLift [AlgebraicGeometry.IsClosedImmersion f]
     (A : kerFinitePresentationIndex f) : X ⟶ (A.val).subscheme :=
-  IsClosedImmersion.lift (A.val).subschemeι f (ker_subschemeι_le f A)
+  AlgebraicGeometry.IsClosedImmersion.lift (A.val).subschemeι f (ker_subschemeι_le f A)
 
 @[simp]
-private theorem kerFinitePresentationLift_fac [IsClosedImmersion f]
+private theorem kerFinitePresentationLift_fac [AlgebraicGeometry.IsClosedImmersion f]
     (A : kerFinitePresentationIndex f) :
     kerFinitePresentationLift f A ≫ (A.val).subschemeι = f :=
-  IsClosedImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _
 
 /-- The closed immersion of `X` into a stage composed with a transition morphism of the system
 is the closed immersion of `X` into the later stage. -/
-private theorem kerFinitePresentationLift_comp_map [IsClosedImmersion f]
+private theorem kerFinitePresentationLift_comp_map [AlgebraicGeometry.IsClosedImmersion f]
     {A B : (kerFinitePresentationIndex f)ᵒᵖ} (g : A ⟶ B) :
     kerFinitePresentationLift f A.unop ≫ (kerFinitePresentationDiagram f).map g =
       kerFinitePresentationLift f B.unop := by
@@ -245,13 +247,13 @@ private theorem kerFinitePresentationLift_comp_map [IsClosedImmersion f]
 
 /-- The closed immersions of `X` into the stages of the system, as a morphism from the constant
 diagram on `X`. -/
-private noncomputable def kerFinitePresentationProjection [IsClosedImmersion f] :
+private noncomputable def kerFinitePresentationProjection [AlgebraicGeometry.IsClosedImmersion f] :
     (Functor.const (kerFinitePresentationIndex f)ᵒᵖ).obj X ⟶ kerFinitePresentationDiagram f where
   app A := kerFinitePresentationLift f A.unop
   naturality _ B g := (Category.id_comp (kerFinitePresentationLift f B.unop)).trans
     (kerFinitePresentationLift_comp_map f g).symm
 
-private theorem kerFinitePresentationProjection_comp_structure [IsClosedImmersion f]
+private theorem kerFinitePresentationProjection_comp_structure [AlgebraicGeometry.IsClosedImmersion f]
     (A : (kerFinitePresentationIndex f)ᵒᵖ) :
     (kerFinitePresentationProjection f).app A ≫ (kerFinitePresentationStructure f).app A = f :=
   kerFinitePresentationLift_fac f A.unop
@@ -279,13 +281,13 @@ The system is the system of closed subschemes of `Y` cut out by the ideal sheaf 
 `f.ker` ([Stacks, Tag 01PG] for ideal sheaf data), and a cone of closed subschemes whose ideal
 sheaves have supremum `f.ker` has `X` as its limit. -/
 @[stacks 09ZP]
-theorem exists_isLimit_closedImmersion_finitePresentation {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsClosedImmersion f] [CompactSpace Y] [QuasiSeparatedSpace Y] :
+theorem exists_isLimit_closedImmersion_finitePresentation {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsClosedImmersion f] [CompactSpace Y] [QuasiSeparatedSpace Y] :
     ∃ (I : Type u) (_ : Preorder I) (_ : Nonempty I) (_ : IsDirected I (· ≤ ·))
-      (D : Functor Iᵒᵖ Scheme.{u}) (t : D ⟶ (Functor.const Iᵒᵖ).obj Y)
+      (D : CategoryTheory.Functor Iᵒᵖ AlgebraicGeometry.Scheme.{u}) (t : D ⟶ (Functor.const Iᵒᵖ).obj Y)
       (p : (Functor.const Iᵒᵖ).obj X ⟶ D) (_ : IsLimit (Cone.mk X p)),
       p ≫ t = (Functor.const Iᵒᵖ).map f ∧
-        ∀ i, IsClosedImmersion (t.app i) ∧ FinitePresentation (t.app i) := by
+        ∀ i, AlgebraicGeometry.IsClosedImmersion (t.app i) ∧ FinitePresentation (t.app i) := by
   have : IsFiltered (kerFinitePresentationIndex f) :=
     Stacks.Flatness.finitePresentationSubscheme_isFiltered f.ker
   refine ⟨kerFinitePresentationIndex f, inferInstance, inferInstance, inferInstance,
@@ -301,3 +303,4 @@ theorem exists_isLimit_closedImmersion_finitePresentation {X Y : Scheme.{u}} (f 
 end AlgebraicGeometry
 
 end
+end Stacks

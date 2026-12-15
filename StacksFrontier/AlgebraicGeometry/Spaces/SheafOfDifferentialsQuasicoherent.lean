@@ -138,15 +138,17 @@ restriction to a slice, that condition (2) tests.  The two are matched by
   along an étale morphism as étale restriction.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Inducing the small étale topology of a represented algebraic space back along the inverse of
 `AlgebraicGeometry.Space.representedSmallEtaleEquivalence` returns the small étale topology of
@@ -157,7 +159,7 @@ private theorem inducedTopology_representedSmallEtaleEquivalence_inverse
         (SmallEtale.topology B S hS (yoneda.obj U)) =
       AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property :=
-  inducedTopology_symm_of_equivalence (representedSmallEtaleEquivalence B S hS U) _ _
+  CategoryTheory.inducedTopology_symm_of_equivalence (representedSmallEtaleEquivalence B S hS U) _ _
     (representedSmallEtaleEquivalence_topology B S hS U)
 
 /-- The inverse of the equivalence between the small étale site of a scheme of the big fppf site
@@ -183,9 +185,9 @@ theorem isQuasicoherentOnSite_representedAssociatedModule
     (U : BigFppfOver B S hS) (hU : IsAlgebraicSpace B S hS (yoneda.obj U))
     (M : ((BigFppfOver.toScheme B S hS).obj U).Modules)
     (hM : SheafOfModules.IsQuasicoherent M) :
-    ((representedAssociatedModule B S hS U hU).obj M).IsQuasicoherentOnSite := by
-  have h : ((AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj M).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((representedAssociatedModule B S hS U hU).obj M)) := by
+  have h : (SheafOfModules.IsQuasicoherentOnSite ((AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj M)) :=
     AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_associatedModule_of_isQuasicoherent
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property M hM
   have key := Stacks.SheafOfModules.isQuasicoherentOnSite_reindex
@@ -222,7 +224,7 @@ notes. -/
 @[stacks 04CV]
 theorem isQuasicoherentOnSite_sheafOfDifferentials
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) :
-    (sheafOfDifferentials B S hS f).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite (sheafOfDifferentials B S hS f)) := by
   obtain ⟨V, q, hqS, hqE⟩ := Y.property.exists_atlas
   obtain ⟨U, p, α, hdiag, hpS, hpE⟩ :=
     exists_surjective_etale_presentation_lift B S hS X.property Y.property f.hom V q hqS hqE
@@ -235,7 +237,7 @@ theorem isQuasicoherentOnSite_sheafOfDifferentials
   have hcomm : a ≫ f = ψ ≫ bb := ObjectProperty.hom_ext _ hdiag
   have iso1 := sheafOfDifferentialsEtaleLocalizationIso B S hS f a ψ bb haE hbE hcomm
   obtain ⟨echart⟩ := sheafOfDifferentialsSchemeComparison B S hS U V α
-  have hqc : (sheafOfDifferentials B S hS ψ).IsQuasicoherentOnSite :=
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite (sheafOfDifferentials B S hS ψ)) :=
     SheafOfModules.IsQuasicoherentOnSite.of_iso echart.symm
       (isQuasicoherentOnSite_representedAssociatedModule B S hS U _ _
         (Scheme.Hom.isQuasicoherent_relativeDifferentials _))
@@ -248,3 +250,4 @@ theorem isQuasicoherentOnSite_sheafOfDifferentials
 end AlgebraicGeometry.Space
 
 end
+end Stacks

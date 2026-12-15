@@ -33,12 +33,13 @@ projection formula of the affine `i`), and `π'_F` (`isIso_etaleTensorSectionsPr
 * `AlgebraicGeometry.Space.isIso_etaleTensorSectionsIdentification`: `ψ_U` is invertible.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -70,18 +71,19 @@ end CategoryTheory
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {T T₀ : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {T T₀ : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀)]
   {X X₀ U U₀ : AlgebraicSpaces B S hS}
   (h : X ⟶ ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩)
   (h₀ : X₀ ⟶ ⟨yoneda.obj T₀, isAlgebraicSpace_yoneda B S hS T₀⟩)
   (g₀ : T₀ ⟶ T) (i₀ : X₀ ⟶ X) (w₀ : i₀ ≫ h = h₀ ≫ representedSpaceMap B S hS g₀)
   (hi₀ : IsAffineHom B S hS i₀.hom)
-  (F : Modules.{u, u} B S hS X₀.obj X₀.property) (hF : F.IsQuasicoherentOnSite)
+  (F : Modules.{u, u} B S hS X₀.obj X₀.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
   (j : U ⟶ X) (j₀ : U₀ ⟶ X₀) (i' : U₀ ⟶ U) (wU : i' ≫ j = j₀ ≫ i₀)
   (hjqc : IsQuasiCompact B S hS j.hom) (hjqs : IsQuasiSeparated B S hS j.hom)
   (hG : QcohDerived B S hS X
@@ -93,7 +95,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 composite with `RΓ_R(U, Lj^*φ)` is adjoint to `c_U`: the inverse of the projection formula at the
 unit ([Stacks, Tag 08IN]), `ψ_i` at `Rj_*𝒪_U` and `π'_F`. -/
 def etaleTensorSectionsIdentification :=
-  transposeUnitIdentification (smallEtaleDerivedTensor B S hS X)
+  CategoryTheory.transposeUnitIdentification (smallEtaleDerivedTensor B S hS X)
     (derivedModulePushforward B S hS h ⋙ representedAffineDerivedSections B S hS T)
     (smallEtaleDerivedModulePullback B S hS j)
     (derivedModulePushforward B S hS (j ≫ h) ⋙ representedAffineDerivedSections B S hS T)
@@ -120,7 +122,7 @@ theorem etaleTensorSectionsBaseChangeMap_transpose :
           (representedAffineCommRingCatHom B S hS g₀).hom).mapDerivedCategory.map
         (etaleTensorSectionsBaseChangeMap B S hS h h₀ g₀ i₀ w₀ hi₀ F hF j j₀ i' wU hjqc hjqs hG
           φ) :=
-  transposeUnitMap_transpose (smallEtaleDerivedTensor B S hS X)
+  CategoryTheory.transposeUnitMap_transpose (smallEtaleDerivedTensor B S hS X)
     (derivedModulePushforward B S hS h ⋙ representedAffineDerivedSections B S hS T)
     (smallEtaleDerivedModulePullback B S hS j)
     (derivedModulePushforward B S hS (j ≫ h) ⋙ representedAffineDerivedSections B S hS T)
@@ -173,7 +175,7 @@ theorem isIso_etaleTensorSectionsIdentification (sq : IsPullback i' j₀ j i₀)
       hG) := by
   have hO : QcohDerived B S hS U (structureDerived U) :=
     qcohDerived_singleFunctor_structureModule (X := U.obj) (hX := U.property)
-  exact isIso_transposeUnitIdentification (smallEtaleDerivedTensor B S hS X)
+  exact CategoryTheory.isIso_transposeUnitIdentification (smallEtaleDerivedTensor B S hS X)
     (derivedModulePushforward B S hS h ⋙ representedAffineDerivedSections B S hS T)
     (smallEtaleDerivedModulePullback B S hS j)
     (derivedModulePushforward B S hS (j ≫ h) ⋙ representedAffineDerivedSections B S hS T)
@@ -196,3 +198,4 @@ theorem isIso_etaleTensorSectionsIdentification (sq : IsPullback i' j₀ j i₀)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

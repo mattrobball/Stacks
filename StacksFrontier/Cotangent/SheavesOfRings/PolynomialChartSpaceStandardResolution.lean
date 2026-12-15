@@ -54,6 +54,7 @@ Abelian sheaves are taken with sections in `Type (u + 1)`, the universe of the o
 * [Stacks Project, Tag 08VL](https://stacks.math.columbia.edu/tag/08VL)
 -/
 
+namespace Stacks
 open Stacks.Sites.FibredCategory.FibredCategorySituation in
 attribute [local instance] hasPointwiseLeftDerivedFunctor_abelianLowerShriekOnHomotopy
 attribute [local instance]
@@ -62,33 +63,34 @@ attribute [local instance] Stacks.Sites.FibredCategory.FibredCategorySituation.h
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.PolynomialChart
+open scoped _root_.AlgebraicGeometry
 
 noncomputable section
 
 variable (Λ : Type u) [CommRing Λ] (B : BigFppfSite.{u})
-  (hS : B.Contains (Spec (CommRingCat.of Λ)))
-  (X : (BigFppfOver B (Spec (CommRingCat.of Λ)) hS)ᵒᵖ ⥤ Type u)
-  (hX : IsAlgebraicSpace B (Spec (CommRingCat.of Λ)) hS X)
+  (hS : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ)))
+  (X : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS)ᵒᵖ ⥤ Type u)
+  (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
 
 /-- The morphism of polynomial charts `specChart a ⟶ specChart b` over an arrow `f : V ⟶ U` of
 the small étale site attached to a map of `Λ`-algebras `ψ` between the polynomial algebras which
 is compatible with the augmentations `a ⟶ 𝒪_X(V)`, `b ⟶ 𝒪_X(U)` and restriction along `f`. -/
-def specChartHomOver {U V : SmallEtale B (Spec (CommRingCat.of Λ)) hS X} (f : V ⟶ U)
+def specChartHomOver {U V : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X} (f : V ⟶ U)
     {a : CommAlgCat.polynomialSite Λ (sectionsAlgebra Λ B hS X V)}
     {b : CommAlgCat.polynomialSite Λ (sectionsAlgebra Λ B hS X U)}
     (ψ : b.unop.obj.left ⟶ a.unop.obj.left)
     (hψ : ψ ≫ a.unop.obj.hom = b.unop.obj.hom ≫ sectionsAlgebraRestrict Λ B hS X f) :
     specChart Λ B hS X hX V a ⟶ specChart Λ B hS X hX U b where
   openMap := f
-  affine := Spec.map (CommRingCat.ofHom ψ.hom.toRingHom)
+  affine := AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ.hom.toRingHom)
   map_comm := by
     change specAugmentation Λ B hS X V a.unop.obj.hom ≫
-        Spec.map (CommRingCat.ofHom ψ.hom.toRingHom) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ.hom.toRingHom) =
       (smallEtaleToScheme Λ B hS X).map f ≫ specAugmentation Λ B hS X U b.unop.obj.hom
     have h : CommRingCat.ofHom ψ.hom.toRingHom ≫
         augmentationRingHom Λ B hS X V a.unop.obj.hom =
@@ -96,30 +98,30 @@ def specChartHomOver {U V : SmallEtale B (Spec (CommRingCat.of Λ)) hS X} (f : V
           ((smallEtaleToScheme Λ B hS X).map f).appTop := by
       ext x
       exact commAlgCat_apply_congr Λ hψ x
-    rw [specAugmentation, specAugmentation, Category.assoc, ← Spec.map_comp, h, Spec.map_comp,
-      ← Category.assoc, ← Scheme.toSpecΓ_naturality, Category.assoc]
+    rw [specAugmentation, specAugmentation, Category.assoc, ← AlgebraicGeometry.Spec.map_comp, h, AlgebraicGeometry.Spec.map_comp,
+      ← Category.assoc, ← AlgebraicGeometry.Scheme.toSpecΓ_naturality, Category.assoc]
   base_comm := by
-    change Spec.map (CommRingCat.ofHom ψ.hom.toRingHom) ≫ (specChart Λ B hS X hX U b).toBase =
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ.hom.toRingHom) ≫ (specChart Λ B hS X hX U b).toBase =
       (specChart Λ B hS X hX V a).toBase
-    rw [specChart_toBase, specChart_toBase, ← Spec.map_comp]
+    rw [specChart_toBase, specChart_toBase, ← AlgebraicGeometry.Spec.map_comp]
     congr 1
     ext r
     exact ψ.hom.commutes r
 
 /-- The map of affine spaces of `specChartHomOver f ψ hψ` is the spectrum of `ψ`. -/
 @[simp]
-theorem specChartHomOver_affine {U V : SmallEtale B (Spec (CommRingCat.of Λ)) hS X} (f : V ⟶ U)
+theorem specChartHomOver_affine {U V : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X} (f : V ⟶ U)
     {a : CommAlgCat.polynomialSite Λ (sectionsAlgebra Λ B hS X V)}
     {b : CommAlgCat.polynomialSite Λ (sectionsAlgebra Λ B hS X U)}
     (ψ : b.unop.obj.left ⟶ a.unop.obj.left)
     (hψ : ψ ≫ a.unop.obj.hom = b.unop.obj.hom ≫ sectionsAlgebraRestrict Λ B hS X f) :
     (specChartHomOver Λ B hS X hX f ψ hψ).affine =
-      Spec.map (CommRingCat.ofHom ψ.hom.toRingHom) := rfl
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ.hom.toRingHom) := rfl
 
 /-- The standard resolution `P_{•,U}` of `𝒪_X(U)` over `Λ`, functorially in the object `U` of the
 small étale site of `X`. -/
 abbrev sectionsStandardResolution :
-    (SmallEtale B (Spec (CommRingCat.of Λ)) hS X)ᵒᵖ ⥤
+    (SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)ᵒᵖ ⥤
       SimplicialObject.Augmented (CommAlgCat.{u} Λ) :=
   sectionsAlgebraPresheaf Λ B hS X ⋙ CommAlgCat.standardResolutionFunctor.{u, u} Λ
 
@@ -128,7 +130,7 @@ over an object `U` of the small étale site of `X` it is `𝐀_{•,U} = Spec(P_
 `C_{X/Λ}`, and an arrow `V ⟶ U` induces `𝐀_{•,V} ⟶ 𝐀_{•,U}` through the map of standard
 resolutions `P_{•,U} ⟶ P_{•,V}` given by restriction of sections. -/
 def standardResolutionChart :
-    SmallEtale B (Spec (CommRingCat.of Λ)) hS X ⥤
+    SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X ⥤
       CosimplicialObject (PolynomialChart Λ B hS X hX) where
   obj U := standardChartCosimplicialObject Λ B hS X hX U ⋙ Functor.Fiber.fiberInclusion
   map {V U} f :=
@@ -137,16 +139,16 @@ def standardResolutionChart :
         (NatTrans.congr_app ((sectionsStandardResolution Λ B hS X).map f.op).w (op n))
       naturality := fun {n m} g => by
         refine Hom.ext rfl ?_
-        · change Spec.map _ ≫ Spec.map _ = Spec.map _ ≫ Spec.map _
-          rw [← Spec.map_comp, ← Spec.map_comp]
+        · change AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ = AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _
+          rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
           congr 1
           ext x
           exact (commAlgCat_apply_congr Λ
             (((sectionsStandardResolution Λ B hS X).map f.op).left.naturality g.op) x).symm }
   map_id U := by
     refine NatTrans.ext (funext fun n => Hom.ext rfl ?_)
-    · change Spec.map _ = 𝟙 _
-      rw [← Spec.map_id]
+    · change AlgebraicGeometry.Spec.map _ = 𝟙 _
+      rw [← AlgebraicGeometry.Spec.map_id]
       congr 1
       ext x
       change ((((sectionsStandardResolution Λ B hS X).map (𝟙 (op U))).left.app (op n)).hom x) = x
@@ -154,8 +156,8 @@ def standardResolutionChart :
       rfl
   map_comp {W V U} f g := by
     refine NatTrans.ext (funext fun n => Hom.ext rfl ?_)
-    · change Spec.map _ = Spec.map _ ≫ Spec.map _
-      rw [← Spec.map_comp]
+    · change AlgebraicGeometry.Spec.map _ = AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _
+      rw [← AlgebraicGeometry.Spec.map_comp]
       congr 1
       ext x
       change ((((sectionsStandardResolution Λ B hS X).map (g.op ≫ f.op)).left.app (op n)).hom x) =
@@ -165,20 +167,20 @@ def standardResolutionChart :
 
 /-- The chart in degree `n` of `standardResolutionChart` over `U` lies over `U`. -/
 @[simp]
-theorem standardResolutionChart_obj_obj_openPart (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X)
+theorem standardResolutionChart_obj_obj_openPart (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
     (n : SimplexCategory) :
     (((standardResolutionChart Λ B hS X hX).obj U).obj n).openPart = U := rfl
 
 /-- The arrow of the small étale site underlying the chart map induced by `f : V ⟶ U` is `f`. -/
 @[simp]
 theorem standardResolutionChart_map_app_openMap
-    {U V : SmallEtale B (Spec (CommRingCat.of Λ)) hS X} (f : V ⟶ U) (n : SimplexCategory) :
+    {U V : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X} (f : V ⟶ U) (n : SimplexCategory) :
     (((standardResolutionChart Λ B hS X hX).map f).app n).openMap = f := rfl
 
 /-- `𝐀_{•,U}` lies in the fibre of `C_{X/Λ}` over `U`: composing it with the forgetful functor to
 the small étale site gives the constant functor at `U`. -/
 theorem standardResolutionChart_comp_openFunctor
-    (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X) :
+    (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X) :
     (standardResolutionChart Λ B hS X hX).obj U ⋙
         openFunctor (Λ := Λ) (B := B) (hS := hS) (X := X) (hX := hX) =
       (Functor.const SimplexCategory).obj U :=
@@ -187,7 +189,7 @@ theorem standardResolutionChart_comp_openFunctor
 /-- Read in the fibre over `U`, the cosimplicial charts of `standardResolutionChart` over `U` are
 `standardChartCosimplicialObject`. -/
 theorem inducedFunctor_standardResolutionChart_comp_openFunctor
-    (U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X) :
+    (U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X) :
     Functor.Fiber.inducedFunctor (standardResolutionChart_comp_openFunctor Λ B hS X hX U) =
       standardChartCosimplicialObject Λ B hS X hX U := rfl
 
@@ -195,7 +197,7 @@ theorem inducedFunctor_standardResolutionChart_comp_openFunctor
 étale ringed site `(X_étale, 𝒪_X)` and the fibred forgetful functor `C_{X/Λ} ⥤ X_étale`. -/
 def fibredCategorySituation :
     Stacks.Sites.FibredCategory.FibredCategorySituation.{u + 1, u, u + 1, u, u} where
-  base := smallEtaleRingedSite B (Spec (CommRingCat.of Λ)) hS X hX
+  base := smallEtaleRingedSite B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X hX
   C := PolynomialChart Λ B hS X hX
   p := openFunctor (Λ := Λ) (B := B) (hS := hS) (X := X) (hX := hX)
   isFibered := openFunctor_isFibered Λ B hS X hX
@@ -227,14 +229,14 @@ theorem exists_homotopyEquivalences_standardResolutionChart
     ∃ f : (Functor.Fiber.inducedFunctor (Functor.congr_obj
           (standardResolutionChart_comp_whiskeringRight Λ B hS X hX) U)).op ⋙ yoneda.obj W ⟶
         (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{u + 1},
-      SimplicialObject.homotopyEquivalences (Type u) f :=
+      CategoryTheory.SimplicialObject.homotopyEquivalences (Type u) f :=
   exists_homotopyEquivalences_standardChartMor Λ B hS X hX U W
 
 /-- The small étale site of `X` has fibre products, read on the base of the fibred category
 situation. -/
 theorem hasPullbacks_fibredCategorySituation_base :
     HasPullbacks (fibredCategorySituation Λ B hS X hX).base.C :=
-  inferInstanceAs (HasPullbacks (SmallEtale B (Spec (CommRingCat.of Λ)) hS X))
+  inferInstanceAs (HasPullbacks (SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X))
 
 attribute [local instance]
   AlgebraicGeometry.Space.PolynomialChart.hasPullbacks_fibredCategorySituation_base
@@ -260,7 +262,7 @@ of `𝒪_X(U)` over `Λ` and `𝐀_{•,U} = Spec(P_{•,U})` (`standardResoluti
   computes `Lπ_!(ℱ)`. -/
 @[stacks 08VL]
 theorem standardResolutionChart_computes_derivedAbelianLowerShriek :
-    (∀ U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X,
+    (∀ U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X,
       ∃ e : (openFunctor (Λ := Λ) (B := B) (hS := hS) (X := X) (hX := hX)).Fiber U ≌
           CommAlgCat.polynomialSite Λ (sectionsAlgebra Λ B hS X U),
         Nonempty (standardChartCosimplicialObject Λ B hS X hX U ⋙ e.functor ≅
@@ -280,7 +282,7 @@ theorem standardResolutionChart_computes_derivedAbelianLowerShriek :
             (standardResolutionChart_comp_whiskeringRight Λ B hS X hX) U)).op ⋙
             yoneda.obj W ⟶
           (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{u + 1},
-        SimplicialObject.homotopyEquivalences (Type u) f) ∧
+        CategoryTheory.SimplicialObject.homotopyEquivalences (Type u) f) ∧
     ∀ F : Sheaf (fibredCategorySituation Λ B hS X hX).topology AddCommGrpCat.{u + 1},
       (∀ (U : (fibredCategorySituation Λ B hS X hX).base.C) (n : ℕ),
         Nonempty (((((fibredCategorySituation Λ B hS X hX).pointMooreComplex
@@ -317,3 +319,4 @@ end
 end AlgebraicGeometry.Space.PolynomialChart
 
 end
+end Stacks

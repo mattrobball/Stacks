@@ -22,7 +22,7 @@ composition `Lg^*Rf_*E ⟶ Rf'_*L(g')^*E ⟶ Rf'_*E'` is an isomorphism.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open RingedSpaceModuleAdjunction Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 namespace Stacks.Cohomology.DerivedBaseChange
 
@@ -73,13 +73,13 @@ theorem specPullbackDatum_eq (M : CochainComplex (ModuleCat.{u} A) ℤ)
         ((DerivedCategory.quotientCompQhIso (Spec A).Modules).inv.app
           (((tilde.functor A).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)) ≫
       specPullbackDatum c M N ψ₀ =
-    (pullbackComparisonOnComplex (Spec.map c)
+    (AlgebraicGeometry.pullbackComparisonOnComplex (Spec.map c)
         (((tilde.functor A).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) ≫
       DerivedCategory.Q.map ((AlgebraicGeometry.tildePullbackComplexIso A A' c).hom.app
         M ≫ ((tilde.functor A').mapHomologicalComplex (ComplexShape.up ℤ)).map ψ₀)) ≫
       (DerivedCategory.quotientCompQhIso (Spec A').Modules).inv.app
         (((tilde.functor A').mapHomologicalComplex (ComplexShape.up ℤ)).obj N) := by
-  unfold pullbackComparisonOnComplex specPullbackDatum
+  unfold AlgebraicGeometry.pullbackComparisonOnComplex specPullbackDatum
   exact datum_chase _ _ (DerivedCategory.Qh.map
       (((modulePullback (Spec.map c).toLRSHom.toShHom).mapHomotopyCategoryFactors
         (ComplexShape.up ℤ)).hom.app (((tilde.functor A).mapHomologicalComplex
@@ -103,11 +103,11 @@ theorem isIso_comp_specMap_of_isQuasicoherent (h : IsPushout a b c d)
       (SheafOfModules.{u} (structureSheafRing (Spec A).toSheafedSpace)) n).obj E).IsQuasicoherent)
     (hE' : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} (structureSheafRing (Spec A').toSheafedSpace)) n).obj E').IsQuasicoherent)
-    (hp : ∀ (x' : Spec A') (n : ℤ), IsIso (baseChangeCohomologyMap (Spec.map a) (Spec.map b)
+    (hp : ∀ (x' : Spec A') (n : ℤ), IsIso (AlgebraicGeometry.baseChangeCohomologyMap (Spec.map a) (Spec.map b)
       (Spec.map d) (Spec.map c) (isPullback_specMap h).w E E' χ x' n)) :
     IsIso (derivedBaseChangeMap (Spec.map c).toLRSHom.toShHom (Spec.map d).toLRSHom.toShHom
         (Spec.map a).toLRSHom.toShHom (Spec.map b).toLRSHom.toShHom
-        (comp_toShHom_of_comm (isPullback_specMap h).w) E ≫
+        (AlgebraicGeometry.comp_toShHom_of_comm (isPullback_specMap h).w) E ≫
       (derivedPushforward (Spec.map d).toLRSHom.toShHom).map χ) := by
   obtain ⟨M₀, ⟨e₁⟩⟩ := AlgebraicGeometry.StandardModel.exists_iso_mapDerivedCategory A E hE
   obtain ⟨M, π, hM, -, hπ, -⟩ := CochainComplex.KFlat.exists_kFlat_resolution.{u, u}
@@ -124,9 +124,9 @@ theorem isIso_comp_specMap_of_isQuasicoherent (h : IsPushout a b c d)
       (DerivedCategory.Q.objObjPreimageIso M₀') ≪≫ e₁'
   let L := derivedPullback (Spec.map c).toLRSHom.toShHom
   let φQ := L.map u₀.hom ≫ χ
-  let P := pullbackComparisonOnComplex (Spec.map c)
+  let P := AlgebraicGeometry.pullbackComparisonOnComplex (Spec.map c)
     ((T.mapHomologicalComplex (ComplexShape.up ℤ)).obj M)
-  have : IsIso P := isIso_pullbackComparisonOnComplex_of_kFlat _ _
+  have : IsIso P := AlgebraicGeometry.isIso_pullbackComparisonOnComplex_of_kFlat _ _
     (Stacks.TildeStalk.kFlatComplex_tilde A M hM)
   let θ₀ := (AlgebraicGeometry.tildePullbackComplexIso A A' c).hom.app M
   let φ₃ : DerivedCategory.Q.obj ((T'.mapHomologicalComplex (ComplexShape.up ℤ)).obj
@@ -180,10 +180,10 @@ theorem isIso_comp_specMap_of_isQuasicoherent (h : IsPushout a b c d)
       ((L.map_comp _ _).symm.trans ((congrArg L.map (Iso.hom_inv_id_app _ _)).trans (L.map_id _)))
       (Iso.inv_hom_id_app _ _) key2)).1
     (isIso_comp_specMap_of_pointwise h M hM N g fun x' n => ?_)
-  exact (isIso_baseChangeCohomologyMap_iff_of_isIso_target _ _ _ _ hw _ _ E' _ v'.hom
-      (Iso.isIso_hom v') x' n).1 ((congrArg (fun t => IsIso (baseChangeCohomologyMap (Spec.map a)
+  exact (AlgebraicGeometry.isIso_baseChangeCohomologyMap_iff_of_isIso_target _ _ _ _ hw _ _ E' _ v'.hom
+      (Iso.isIso_hom v') x' n).1 ((congrArg (fun t => IsIso (AlgebraicGeometry.baseChangeCohomologyMap (Spec.map a)
         (Spec.map b) (Spec.map d) (Spec.map c) hw _ E' t x' n)) key2).mpr
-        ((isIso_baseChangeCohomologyMap_iff_of_isIso_source _ _ _ _ hw _ E E' u₀.hom
+        ((AlgebraicGeometry.isIso_baseChangeCohomologyMap_iff_of_isIso_source _ _ _ _ hw _ E E' u₀.hom
           (Iso.isIso_hom u₀) χ x' n).2 (hp x' n)))
 
 end Stacks.Cohomology.DerivedBaseChange

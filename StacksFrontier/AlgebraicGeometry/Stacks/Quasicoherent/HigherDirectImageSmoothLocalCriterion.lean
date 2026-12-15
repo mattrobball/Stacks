@@ -214,9 +214,10 @@ to `u`.
 * [Stacks Project, Tag 076Z](https://stacks.math.columbia.edu/tag/076Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u t s
 
@@ -232,7 +233,7 @@ indexing by the structure functor rather than by the stack is what lets the clau
 applied to the strict presentation of the source of a 1-morphism; see the implementation notes. -/
 abbrev StackEtaleModuleRule (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :=
   ∀ {𝒳 : Type (u + 1)} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-      (hp : p.IsFiberedInGroupoids),
+      (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)),
     PresheafOfModules.{u + 1} (ringStructureSheafCore B S hS p hp (etaleTopology B)
       (etaleTopology_le_topology B)).obj → Prop
 
@@ -255,7 +256,7 @@ noncomputable abbrev IsWeakSerre (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.
   ∀ 𝒳 : AlgebraicStacks.{u, t} B S hS,
     letI := hasSheafify_associatedTopology_of_category_succ B S hS 𝒳.val.val.p
     letI := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS 𝒳.val.val.p
-    ObjectProperty.IsWeakSerreClass
+    CategoryTheory.ObjectProperty.IsWeakSerreClass
       (C := SheafOfModules.{u + 1} (ringStructureSheafCore B S hS 𝒳.val.val.p
         𝒳.val.isFiberedInGroupoids (etaleTopology B) (etaleTopology_le_topology B)))
       (fun F => M 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids F.val)
@@ -272,7 +273,7 @@ noncomputable abbrev IsStableUnderSmoothPullback (B : BigFppfSite.{u}) (S : Sche
     ∀ F : SheafOfModules.{u + 1} (ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids (etaleTopology B) (etaleTopology_le_topology B)),
       M 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids F.val →
-        M (CatFiberedInGroupoids.homFunctor g.hom ⋙ 𝒳.val.val.p)
+        M (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom ⋙ 𝒳.val.val.p)
           (isFiberedInGroupoids_homFunctor_comp B S hS g.hom)
           ((stackModulePresheafPullback.{u, t, u + 1} B S hS g).obj F.val)
 
@@ -292,7 +293,7 @@ noncomputable abbrev IsSmoothLocalConverse (B : BigFppfSite.{u}) (S : Scheme.{u}
         ⋃ j, Set.range (AlgebraicStacks.pointsMap B S hS (f j)) →
       ∀ F : SheafOfModules.{u + 1} (ringStructureSheafCore B S hS 𝒳.val.val.p
         𝒳.val.isFiberedInGroupoids (etaleTopology B) (etaleTopology_le_topology B)),
-        (∀ j, M (CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
+        (∀ j, M (CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
             (isFiberedInGroupoids_homFunctor_comp B S hS (f j).hom)
             ((stackModulePresheafPullback.{u, t, u + 1} B S hS (f j)).obj F.val)) →
           M 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids F.val
@@ -312,7 +313,7 @@ noncomputable abbrev IsSmoothLocal (B : BigFppfSite.{u}) (S : Scheme.{u})
       ∀ F : SheafOfModules.{u + 1} (ringStructureSheafCore B S hS 𝒳.val.val.p
         𝒳.val.isFiberedInGroupoids (etaleTopology B) (etaleTopology_le_topology B)),
         M 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids F.val ↔
-          ∀ j, M (CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
+          ∀ j, M (CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
             (isFiberedInGroupoids_homFunctor_comp B S hS (f j).hom)
             ((stackModulePresheafPullback.{u, t, u + 1} B S hS (f j)).obj F.val)
 
@@ -329,22 +330,22 @@ noncomputable abbrev PreservedBy (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.
     (M : StackEtaleModuleRule B S hS) {𝒳 𝒴 : AlgebraicStacks.{u, t} B S hS} (f : 𝒳 ⟶ 𝒴)
     (i : ℕ) : Prop :=
   letI := hasSheafify_associatedTopology_of_category_succ B S hS
-    (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
   letI := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS
-    (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
   letI := hasSheafify_associatedTopology_of_category_succ B S hS 𝒴.val.val.p
   letI := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS 𝒴.val.val.p
   ∀ F : SheafOfModules.{u + 1} (ringStructureSheafCore B S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS f.hom)
       (etaleTopology B) (etaleTopology_le_topology B)),
-    M (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+    M (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
         (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) F.val →
       M 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
         ((moduleSheafHigherDirectImage.{u, u + 1, u, u + 1, u} B S hS
-          (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p
           (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) 𝒴.val.isFiberedInGroupoids
-          (CatFiberedInGroupoids.homFunctor f.hom) rfl (etaleTopology B)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) rfl (etaleTopology B)
           (etaleTopology_le_topology B) i).obj F).val
 
 /-- **Hypothesis (4) of Stacks 076Z.** For a 1-morphism between algebraic stacks representable by
@@ -489,28 +490,28 @@ universe `u + 1`, where the higher direct images live. -/
 noncomputable abbrev HasFlatBaseChangePropertyHigherDirectImage
     {𝒳 𝒴 : AlgebraicStacks.{u, t} B S hS} (f : 𝒳 ⟶ 𝒴) (i : ℕ) : Prop :=
   letI := hasSheafify_associatedTopology_of_category_succ B S hS
-    (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
   letI := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS
-    (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
   letI := hasSheafify_associatedTopology_of_category_succ B S hS 𝒴.val.val.p
   letI := wEqualsLocallyBijective_associatedTopology_of_category_succ B S hS 𝒴.val.val.p
   ∀ ℱ : SheafOfModules.{u + 1} (ringStructureSheafCore B S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS f.hom)
       (etaleTopology B) (etaleTopology_le_topology B)),
     IsLocallyQuasicoherent B E h S hS
-        (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
         (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) ℱ.val →
       HasFlatBaseChangePropertyUnivLE B E h S hS
-          (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
           (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) (etaleTopology B)
           (etaleTopology_le_topology B) ℱ.val →
         HasFlatBaseChangePropertyUnivLE B E h S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
           (etaleTopology B) (etaleTopology_le_topology B)
           ((moduleSheafHigherDirectImage.{u, u + 1, u, u + 1, u} B S hS
-            (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p
             (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) 𝒴.val.isFiberedInGroupoids
-            (CatFiberedInGroupoids.homFunctor f.hom) rfl (etaleTopology B)
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) rfl (etaleTopology B)
             (etaleTopology_le_topology B) i).obj ℱ).val
 
 /-- Let `f : 𝒳 ⟶ 𝒴` be a quasi-compact (**Stacks 050U**) and quasi-separated (**Stacks 04YW**)
@@ -612,3 +613,4 @@ theorem hasFlatBaseChangePropertyUnivLE_moduleSheafHigherDirectImage
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

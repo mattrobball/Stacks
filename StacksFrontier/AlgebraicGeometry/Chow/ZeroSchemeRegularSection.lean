@@ -40,13 +40,13 @@ namespace Stacks.Divisors
 
 /-- On an integral scheme the zero scheme of a nonzero global section of an invertible module is
 an effective Cartier divisor. -/
-theorem isEffectiveCartierDivisor_zeroScheme_of_eval_top_ne_zero (X : Scheme.{u}) [IsIntegral X]
+theorem isEffectiveCartierDivisor_zeroScheme_of_eval_top_ne_zero (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (s : L.sections) (hs : s.eval (op ⊤) ≠ 0) :
     IsEffectiveCartierDivisor (zeroScheme X L (s.eval (op ⊤))) :=
-  (isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection X L s).mpr
-    (isRegularSection_of_eval_top_ne_zero L s hs)
+  (AlgebraicGeometry.isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection X L s).mpr
+    (AlgebraicGeometry.isRegularSection_of_eval_top_ne_zero L s hs)
 
 /-- A closed subscheme is contained in another exactly when the scheme-theoretic inverse image of
 the second along the closed immersion of the first is the zero ideal sheaf. -/
@@ -59,15 +59,15 @@ theorem comap_eq_bot_iff_le {X : Scheme.{u}} (I W : X.IdealSheafData) :
 closed subscheme not contained in it is an effective Cartier divisor on that subscheme. -/
 theorem isEffectiveCartierDivisor_comap_zeroScheme_of_isIntegral {X : Scheme.{u}} (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
-    (s : Γ(L, ⊤)) (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (s : Γ(L, ⊤)) (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hle : ¬ zeroScheme X L s ≤ W) :
     IsEffectiveCartierDivisor ((zeroScheme X L s).comap W.subschemeι) := by
-  have : IsIntegral W.subscheme := hW
+  have : AlgebraicGeometry.IsIntegral W.subscheme := hW
   have hbot : (zeroScheme X L s).comap W.subschemeι ≠ ⊥ :=
     fun h0 ↦ hle ((comap_eq_bot_iff_le _ W).mp h0)
   rw [← zeroScheme_pullback W.subschemeι L s] at hbot ⊢
   exact isEffectiveCartierDivisor_of_isLocallyPrincipal _ hbot
-    (isLocallyPrincipal_zeroScheme _ _ _)
+    (AlgebraicGeometry.isLocallyPrincipal_zeroScheme _ _ _)
 
 end Stacks.Divisors
 

@@ -46,7 +46,7 @@ Tag 08CQ development behind it, and is no restriction for the scheme-level state
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.PerfectComplexes
 
 universe u d
@@ -62,7 +62,7 @@ saturation clause of Tag 0F8I: a direct summand of a perfect object of `D(O_X)` 
 of the source's item (3), which is closure under direct summands, on any ringed space"]
 theorem isSaturated_isPerfect {X : RingedSpace.{u, u}}
     [HasDerivedCategory.{d} (OXMod.{u, u} X)] :
-    ObjectProperty.IsSaturated
+    CategoryTheory.ObjectProperty.IsSaturated
       (fun K : DerivedCategory (OXMod.{u, u} X) => IsPerfect K) :=
   isSaturated_isPerfect_of_biprod Stacks.Cohomology.TorAmplitude.isPerfect_of_biprod
 

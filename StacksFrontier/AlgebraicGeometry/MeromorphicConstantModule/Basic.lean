@@ -89,7 +89,7 @@ open Stacks.AlgebraicGeometry.GenericStalkBaseChange
 open Stacks.AlgebraicGeometry.AssociatedPointPrime
 open Stacks.AlgebraicGeometry.AssociatedPointsMono
 
-variable (X : Scheme.{u}) [IsIntegral X]
+variable (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
 
 /-- The constant presheaf of rings with value the function field. -/
 noncomputable abbrev constPresheaf : TopCat.Presheaf CommRingCat.{u} X :=
@@ -164,7 +164,7 @@ noncomputable def genericStalk (F : X.Modules) : ModuleCat.{u} X.functionField :
 
 /-- The constant presheaf of modules with value `M`, over the constant presheaf of rings with
 value the function field. -/
-noncomputable def constModulePresheaf (X : Scheme.{u}) [IsIntegral X]
+noncomputable def constModulePresheaf (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (M : ModuleCat.{u} X.functionField) :
     PresheafOfModules.{u} (Stacks.PresheafOfModules.ChangeOfRings.ringPresheaf (constPresheaf X))
       where
@@ -183,40 +183,40 @@ noncomputable def constModulePresheaf (X : Scheme.{u}) [IsIntegral X]
 /-- The sections of the constant presheaf of modules are `M` itself; the module structure over
 the function field is not found by instance search because the ring of sections of the constant
 presheaf of rings is only definitionally the function field. -/
-noncomputable local instance moduleConstModulePresheafObj (X : Scheme.{u}) [IsIntegral X]
+noncomputable local instance moduleConstModulePresheafObj (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (M : ModuleCat.{u} X.functionField) (U : (Opens X)ᵒᵖ) :
     Module X.functionField ((constModulePresheaf X M).obj U) :=
   inferInstanceAs (Module X.functionField M)
 
 /-- The restriction maps of the constant presheaf of modules are the identity of `M`. -/
-theorem constModulePresheaf_map_apply (X : Scheme.{u}) [IsIntegral X]
+theorem constModulePresheaf_map_apply (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (M : ModuleCat.{u} X.functionField) {U V : (Opens X)ᵒᵖ} (f : U ⟶ V) (x : M) :
     ((constModulePresheaf X M).map f).hom x = x := rfl
 
 /-- The presheaf `U ↦ K_X(U) ⊗_{K(X)} M` of modules over the sheaf of total quotient rings. Its
 sheafification is the constant sheaf of modules with value `M`. -/
-noncomputable def constModuleOverTotalQuotient (X : Scheme.{u}) [IsIntegral X]
+noncomputable def constModuleOverTotalQuotient (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (M : ModuleCat.{u} X.functionField) :
     Stacks.PresheafOfModules.ChangeOfRings.PMod ((totalQuotientSheaf X.sheaf).obj) :=
   (Stacks.PresheafOfModules.ChangeOfRings.changeOfRings (toTotalQuotient X)).obj
     (constModulePresheaf X M)
 
 /-- The constant section determined by an element of `M`. -/
-noncomputable def constSection (X : Scheme.{u}) [IsIntegral X]
+noncomputable def constSection (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (M : ModuleCat.{u} X.functionField) (U : X.Opens) (v : M) :
     (constModuleOverTotalQuotient X M).obj (op U) :=
   letI := algebraOfFunctionField X U
   (1 : (totalQuotientSheaf X.sheaf).obj.obj (op U)) ⊗ₜ[X.functionField] v
 
 /-- The constant section determined by `v` is the pure tensor `1 ⊗ v`. -/
-theorem constSection_eq (X : Scheme.{u}) [IsIntegral X]
+theorem constSection_eq (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (M : ModuleCat.{u} X.functionField) (U : X.Opens) (v : M) :
     letI := algebraOfFunctionField X U
     constSection X M U v =
       (1 : (totalQuotientSheaf X.sheaf).obj.obj (op U)) ⊗ₜ[X.functionField] v := rfl
 
 /-- The constant section is additive in the element of `M`. -/
-theorem constSection_add (X : Scheme.{u}) [IsIntegral X]
+theorem constSection_add (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (M : ModuleCat.{u} X.functionField) (U : X.Opens) (v w : M) :
     constSection X M U (v + w) = constSection X M U v + constSection X M U w := by
   let := algebraOfFunctionField X U
@@ -224,7 +224,7 @@ theorem constSection_add (X : Scheme.{u}) [IsIntegral X]
 
 /-- The constant section of `c • v` is the image of `c` in the sheaf of total quotient rings
 acting on the constant section of `v`. -/
-theorem constSection_smul (X : Scheme.{u}) [IsIntegral X]
+theorem constSection_smul (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (M : ModuleCat.{u} X.functionField) (U : X.Opens) (c : X.functionField) (v : M) :
     constSection X M U (c • v) =
       ((toTotalQuotient X).app (op U) c) • constSection X M U v := by
@@ -244,7 +244,7 @@ theorem constSection_smul (X : Scheme.{u}) [IsIntegral X]
 
 /-- Restriction carries the constant section determined by `v` over `U` to the constant section
 determined by `v` over `V`. -/
-theorem constSection_naturality (X : Scheme.{u}) [IsIntegral X]
+theorem constSection_naturality (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (M : ModuleCat.{u} X.functionField) {U V : X.Opens} (i : V ⟶ U) (v : M) :
     ((constModuleOverTotalQuotient X M).map i.op).hom (constSection X M U v) =
       constSection X M V v := by
@@ -260,7 +260,7 @@ theorem constSection_naturality (X : Scheme.{u}) [IsIntegral X]
 
 /-- The sections of the sheaf of total quotient rings over the empty open set form the zero
 ring. -/
-theorem subsingleton_totalQuotient_of_eq_bot (X : Scheme.{u}) [IsIntegral X] {V : X.Opens}
+theorem subsingleton_totalQuotient_of_eq_bot (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] {V : X.Opens}
     (hV : V = ⊥) :
     Subsingleton ((totalQuotientSheaf X.sheaf).obj.obj (op V)) := by
   have h := TopCat.Sheaf.isTerminalOfEqEmpty (totalQuotientSheaf X.sheaf) hV
@@ -269,7 +269,7 @@ theorem subsingleton_totalQuotient_of_eq_bot (X : Scheme.{u}) [IsIntegral X] {V 
 
 /-- Over an open set not containing the generic point — that is, over the empty open set — the
 constant presheaf of modules on the generic stalk has only the zero section. -/
-theorem subsingleton_constModuleOverTotalQuotient (X : Scheme.{u}) [IsIntegral X]
+theorem subsingleton_constModuleOverTotalQuotient (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (M : ModuleCat.{u} X.functionField) {V : X.Opens} (hV : genericPoint X ∉ V) :
     Subsingleton ((constModuleOverTotalQuotient X M).obj (op V)) := by
   have hbot : V = ⊥ := by
@@ -297,7 +297,7 @@ instance search does not cross between them. -/
 noncomputable def pmod (F : X.Modules) : Stacks.PresheafOfModules.ChangeOfRings.PMod X.presheaf :=
   F.val
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 /-- `pmod F` is the underlying presheaf of modules of `F`. -/
 theorem pmod_eq (F : X.Modules) : pmod F = F.val := rfl
 
@@ -479,7 +479,7 @@ attribute [local instance]
 
 /-- Sheafification of presheaves of modules over the sheaf of total quotient rings. This is the
 functor used to build the sheaf of meromorphic sections. -/
-noncomputable def tqSheafification (X : Scheme.{u}) [IsIntegral X] :
+noncomputable def tqSheafification (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] :
     PresheafOfModules.{u} (Stacks.Sheaves.Differentials.ringSheaf (C := Opens X)
         (J := Opens.grothendieckTopology X) (totalQuotientSheaf.{u} X.sheaf)).obj ⥤
       SheafOfModules.{u} (Stacks.Sheaves.Differentials.ringSheaf (C := Opens X)
@@ -495,7 +495,7 @@ theorem meromorphicSectionSheaf_eq (F : X.Modules) :
 
 /-- The canonical map from the sections of a presheaf of modules to the sections of its
 sheafification. -/
-noncomputable def tqUnit (X : Scheme.{u}) [IsIntegral X]
+noncomputable def tqUnit (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (P : PresheafOfModules.{u} (Stacks.Sheaves.Differentials.ringSheaf (C := Opens X)
       (J := Opens.grothendieckTopology X) (totalQuotientSheaf.{u} X.sheaf)).obj)
     (U : (Opens X)ᵒᵖ) (t : P.obj U) : ((tqSheafification X).obj P).val.obj U :=

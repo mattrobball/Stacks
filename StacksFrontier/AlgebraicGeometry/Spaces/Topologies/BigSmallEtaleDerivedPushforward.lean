@@ -78,7 +78,7 @@ public theorem rightDerivedUnit_isIso (hGA : IsGrothendieckAbelian.{w} C)
     (I : CochainComplex C ℤ) [I.IsKInjective] :
     IsIso (α.app ((HomotopyCategory.quotient C (.up ℤ)).obj I)) :=
   let := hGA
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{v,
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{v,
     vH, wD, uu, uH, max uu v} F exists_isKInjective_quasiIso).2 _ RF α I
       inferInstance
 
@@ -117,7 +117,7 @@ public theorem hasRightDerivedFunctor (hGA : IsGrothendieckAbelian.{w} C)
     (F : HomotopyCategory C (.up ℤ) ⥤ H) :
     F.HasRightDerivedFunctor (HomotopyCategory.quasiIso C (.up ℤ)) := by
   let := hGA
-  let := (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{v,
+  let := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{v,
     vH, 0, uu, uH, 0} F exists_isKInjective_quasiIso).1
   infer_instance
 
@@ -152,74 +152,74 @@ open Stacks.DerivedCategory
 namespace AlgebraicGeometry.BigEtaleSpaceSite
 
 noncomputable section
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S) {X Y : T.Spaces} (f : Y ⟶ X)
+variable {S : Scheme.{u}} (T : Stacks.AlgebraicGeometry.BigEtaleSpaceSite S) {X Y : T.Spaces} (f : Y ⟶ X)
 
 attribute [local instance] HasDerivedCategory.standard
 
 /-- Direct image of abelian sheaves on the big étale sites. -/
-public abbrev bigEtalePushforward (f : Y ⟶ X) :
+public abbrev _root_.Stacks.AlgebraicGeometry.BigEtaleSpaceSite.bigEtalePushforward (f : Y ⟶ X) :
     Sheaf (T.bigEtaleTopology Y) Ab.{u + 1} ⥤ Sheaf (T.bigEtaleTopology X) Ab.{u + 1} :=
   (Over.map f).sheafPushforwardCocontinuous Ab.{u + 1}
     (T.bigEtaleTopology Y) (T.bigEtaleTopology X)
 
 /-- Direct image of abelian sheaves on the small étale sites. -/
-public abbrev smallEtalePushforward (f : Y ⟶ X) :
-    Sheaf (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Y) Ab.{u + 1} ⥤
-      Sheaf (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem X) Ab.{u + 1} :=
-  letI := (Space.spacesBaseChange_isMorphismOfSites T.fppfSite S T.fppf_mem f).isContinuous
-  (Space.spacesBaseChange T.fppfSite S T.fppf_mem f).functor
+public abbrev _root_.Stacks.AlgebraicGeometry.BigEtaleSpaceSite.smallEtalePushforward (f : Y ⟶ X) :
+    Sheaf (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Y) Ab.{u + 1} ⥤
+      Sheaf (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.fppfSite S T.fppf_mem X) Ab.{u + 1} :=
+  letI := (Stacks.AlgebraicGeometry.Space.spacesBaseChange_isMorphismOfSites T.fppfSite S T.fppf_mem f).isContinuous
+  (Stacks.AlgebraicGeometry.Space.spacesBaseChange T.fppfSite S T.fppf_mem f).functor
     |>.sheafPushforwardContinuous Ab.{u + 1}
-      (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem X)
-      (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Y)
+      (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.fppfSite S T.fppf_mem X)
+      (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Y)
 
 /-- Direct image on the big étale sites is additive, being a right adjoint. -/
-public instance bigEtalePushforward_additive : (bigEtalePushforward T f).Additive := by
+public instance _root_.Stacks.AlgebraicGeometry.BigEtaleSpaceSite.bigEtalePushforward_additive : (Stacks.AlgebraicGeometry.BigEtaleSpaceSite.bigEtalePushforward T f).Additive := by
   let _ := ((Over.map f).sheafAdjunctionCocontinuous Ab.{u + 1}
     (T.bigEtaleTopology Y) (T.bigEtaleTopology X)).isRightAdjoint
   exact Functor.additive_of_preserves_binary_products _
 
 /-- Direct image on the small étale sites is additive. -/
-public instance smallEtalePushforward_additive : (smallEtalePushforward T f).Additive := ⟨rfl⟩
+public instance _root_.Stacks.AlgebraicGeometry.BigEtaleSpaceSite.smallEtalePushforward_additive : (Stacks.AlgebraicGeometry.BigEtaleSpaceSite.smallEtalePushforward T f).Additive := ⟨rfl⟩
 
 /-- Restriction to the spaces-étale site of `Z` is additive. -/
-public instance spacesEtaleRestriction_additive (Z : T.Spaces) :
-    ((Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem Z).sheafPushforwardContinuous
-      Ab.{u + 1} (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Z)
+public instance _root_.Stacks.AlgebraicGeometry.BigEtaleSpaceSite.spacesEtaleRestriction_additive (Z : T.Spaces) :
+    ((Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem Z).sheafPushforwardContinuous
+      Ab.{u + 1} (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Z)
       (T.bigEtaleTopology Z)).Additive := ⟨rfl⟩
 
 /-- Restriction to the spaces-étale site of `Z` preserves finite limits, being a right
 adjoint. -/
-public instance spacesEtaleRestriction_preservesFiniteLimits (Z : T.Spaces) :
+public instance _root_.Stacks.AlgebraicGeometry.BigEtaleSpaceSite.spacesEtaleRestriction_preservesFiniteLimits (Z : T.Spaces) :
     PreservesFiniteLimits
-      ((Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem Z).sheafPushforwardContinuous
-        Ab.{u + 1} (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Z)
+      ((Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem Z).sheafPushforwardContinuous
+        Ab.{u + 1} (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Z)
         (T.bigEtaleTopology Z)) := by
   let := (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous
-    (Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem Z) Ab.{u + 1}
-    (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Z)
+    (Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem Z) Ab.{u + 1}
+    (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Z)
     (T.bigEtaleTopology Z)).rightAdjoint_preservesLimits
   exact inferInstance
 
 /-- Restriction to the spaces-étale site of `Z` preserves finite colimits, being a left
 adjoint. -/
-public instance spacesEtaleRestriction_preservesFiniteColimits (Z : T.Spaces) :
+public instance _root_.Stacks.AlgebraicGeometry.BigEtaleSpaceSite.spacesEtaleRestriction_preservesFiniteColimits (Z : T.Spaces) :
     PreservesFiniteColimits
-      ((Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem Z).sheafPushforwardContinuous
-        Ab.{u + 1} (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Z)
+      ((Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem Z).sheafPushforwardContinuous
+        Ab.{u + 1} (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Z)
         (T.bigEtaleTopology Z)) := by
-  let : (Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem Z).IsCocontinuous
-      (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Z) (T.bigEtaleTopology Z) :=
-    Functor.IsCocontinuous.of_iso (inclusionFunctorIdIso T Z)
-  let := (Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem Z
+  let : (Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem Z).IsCocontinuous
+      (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Z) (T.bigEtaleTopology Z) :=
+    Functor.IsCocontinuous.of_iso (Stacks.AlgebraicGeometry.BigEtaleSpaceSite.inclusionFunctorIdIso T Z)
+  let := (Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem Z
     |>.sheafAdjunctionCocontinuous Ab.{u + 1}
-      (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Z)
+      (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Z)
       (T.bigEtaleTopology Z)).leftAdjoint_preservesColimits
   exact inferInstance
 
 /-- Direct image on the big étale sites has a total right derived functor on the unbounded
 derived categories. -/
-public instance bigEtalePushforward_hasRightDerivedFunctor :
-    ((bigEtalePushforward T f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+public instance _root_.Stacks.AlgebraicGeometry.BigEtaleSpaceSite.bigEtalePushforward_hasRightDerivedFunctor :
+    ((Stacks.AlgebraicGeometry.BigEtaleSpaceSite.bigEtalePushforward T f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
       DerivedCategory.Qh).HasRightDerivedFunctor
         (HomotopyCategory.quasiIso
           (Sheaf (T.bigEtaleTopology Y) Ab.{u + 1}) (ComplexShape.up ℤ)) :=
@@ -227,11 +227,11 @@ public instance bigEtalePushforward_hasRightDerivedFunctor :
 
 /-- Direct image on the small étale sites has a total right derived functor on the unbounded
 derived categories. -/
-public instance smallEtalePushforward_hasRightDerivedFunctor :
-    ((smallEtalePushforward T f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+public instance _root_.Stacks.AlgebraicGeometry.BigEtaleSpaceSite.smallEtalePushforward_hasRightDerivedFunctor :
+    ((Stacks.AlgebraicGeometry.BigEtaleSpaceSite.smallEtalePushforward T f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
       DerivedCategory.Qh).HasRightDerivedFunctor
         (HomotopyCategory.quasiIso
-          (Sheaf (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Y)
+          (Sheaf (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Y)
             Ab.{u + 1}) (ComplexShape.up ℤ)) :=
   hasRightDerivedFunctor (Sheaf.instIsGrothendieckAbelian _ Ab.{u + 1}) _
 
@@ -239,83 +239,83 @@ public instance smallEtalePushforward_hasRightDerivedFunctor :
 restriction to the small étale site of `X` agrees with restriction to the small étale site
 of `Y` followed by small-site direct image. This is the composition isomorphism of
 pushforwards along the commuting square of site functors of Tag 0DF6. -/
-public def bigSmallEtalePushforwardIso (T : BigEtaleSpaceSite S) {X Y : T.Spaces} (f : Y ⟶ X) :
-    (((Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem Y).sheafPushforwardContinuous
-        Ab.{u + 1} (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Y)
-        (T.bigEtaleTopology Y)) ⋙ smallEtalePushforward T f) ≅
-      (bigEtalePushforward T f ⋙
-        ((Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem X).sheafPushforwardContinuous
-        Ab.{u + 1} (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem X)
+public def _root_.Stacks.AlgebraicGeometry.BigEtaleSpaceSite.bigSmallEtalePushforwardIso (T : Stacks.AlgebraicGeometry.BigEtaleSpaceSite S) {X Y : T.Spaces} (f : Y ⟶ X) :
+    (((Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem Y).sheafPushforwardContinuous
+        Ab.{u + 1} (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Y)
+        (T.bigEtaleTopology Y)) ⋙ Stacks.AlgebraicGeometry.BigEtaleSpaceSite.smallEtalePushforward T f) ≅
+      (Stacks.AlgebraicGeometry.BigEtaleSpaceSite.bigEtalePushforward T f ⋙
+        ((Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem X).sheafPushforwardContinuous
+        Ab.{u + 1} (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.fppfSite S T.fppf_mem X)
         (T.bigEtaleTopology X))) := by
-  letI := (Space.spacesBaseChange_isMorphismOfSites T.fppfSite S T.fppf_mem f).isContinuous
-  letI := (StacksRelocalization.isMorphismOfSites_overPullback T.topology f).isContinuous
+  letI := (Stacks.AlgebraicGeometry.Space.spacesBaseChange_isMorphismOfSites T.fppfSite S T.fppf_mem f).isContinuous
+  letI := (Stacks.StacksRelocalization.isMorphismOfSites_overPullback T.topology f).isContinuous
   letI := Functor.isContinuous_comp
-    (Space.spacesBaseChange T.fppfSite S T.fppf_mem f).functor
-    (Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem Y)
-    (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem X)
-    (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Y)
+    (Stacks.AlgebraicGeometry.Space.spacesBaseChange T.fppfSite S T.fppf_mem f).functor
+    (Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem Y)
+    (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.fppfSite S T.fppf_mem X)
+    (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Y)
     (T.bigEtaleTopology Y)
   letI := Functor.isContinuous_comp
-    (Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem X)
+    (Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem X)
     (Over.pullback f)
-    (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem X)
+    (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.fppfSite S T.fppf_mem X)
     (T.bigEtaleTopology X)
     (T.bigEtaleTopology Y)
-  dsimp only [smallEtalePushforward, bigEtalePushforward]
+  dsimp only [Stacks.AlgebraicGeometry.BigEtaleSpaceSite.smallEtalePushforward, Stacks.AlgebraicGeometry.BigEtaleSpaceSite.bigEtalePushforward]
   exact Functor.sheafPushforwardContinuousComp
-      (Space.spacesBaseChange T.fppfSite S T.fppf_mem f).functor
-      (Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem Y)
+      (Stacks.AlgebraicGeometry.Space.spacesBaseChange T.fppfSite S T.fppf_mem f).functor
+      (Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem Y)
       Ab.{u + 1}
-      (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem X)
-      (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Y)
+      (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.fppfSite S T.fppf_mem X)
+      (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Y)
       (T.bigEtaleTopology Y) ≪≫
     Functor.sheafPushforwardContinuousIso
-      (smallBaseChange_comp_inclusionIso T f) Ab.{u + 1}
-      (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem X)
+      (Stacks.AlgebraicGeometry.BigEtaleSpaceSite.smallBaseChange_comp_inclusionIso T f) Ab.{u + 1}
+      (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.fppfSite S T.fppf_mem X)
       (T.bigEtaleTopology Y) ≪≫
     (Functor.sheafPushforwardContinuousComp
-      (Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem X)
+      (Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem X)
       (Over.pullback f) Ab.{u + 1}
-      (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem X)
+      (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.fppfSite S T.fppf_mem X)
       (T.bigEtaleTopology X)
       (T.bigEtaleTopology Y)).symm ≪≫
     Functor.isoWhiskerRight
-      ((Over.mapPullbackAdj f).sheafPushforwardCocontinuousIso Ab.{u + 1}).symm
-      ((Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem X).sheafPushforwardContinuous
-        Ab.{u + 1} (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem X)
+      ((Stacks.CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj f)) Ab.{u + 1})).symm
+      ((Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem X).sheafPushforwardContinuous
+        Ab.{u + 1} (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.fppfSite S T.fppf_mem X)
         (T.bigEtaleTopology X))
 
 /-- **Derived direct image commutes with restriction to the small étale site.** Derived big-site
 direct image followed by restriction to the small étale site agrees naturally with restriction
 followed by derived small-site direct image. -/
 @[stacks 0DGA "big_small_abelian"]
-public def derivedBigSmallEtalePushforwardIso :
-    (((bigEtalePushforward T f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+public def _root_.Stacks.AlgebraicGeometry.BigEtaleSpaceSite.derivedBigSmallEtalePushforwardIso :
+    (((Stacks.AlgebraicGeometry.BigEtaleSpaceSite.bigEtalePushforward T f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
       DerivedCategory.Qh).totalRightDerived DerivedCategory.Qh
         (HomotopyCategory.quasiIso
           (Sheaf (T.bigEtaleTopology Y) Ab.{u + 1})
           (ComplexShape.up ℤ))) ⋙
-      ((Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem X).sheafPushforwardContinuous
-        Ab.{u + 1} (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem X)
+      ((Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem X).sheafPushforwardContinuous
+        Ab.{u + 1} (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.fppfSite S T.fppf_mem X)
         (T.bigEtaleTopology X)).mapDerivedCategory ≅
-    ((Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem Y).sheafPushforwardContinuous
-        Ab.{u + 1} (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Y)
+    ((Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem Y).sheafPushforwardContinuous
+        Ab.{u + 1} (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Y)
         (T.bigEtaleTopology Y)).mapDerivedCategory ⋙
-      (((smallEtalePushforward T f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+      (((Stacks.AlgebraicGeometry.BigEtaleSpaceSite.smallEtalePushforward T f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh).totalRightDerived DerivedCategory.Qh
           (HomotopyCategory.quasiIso
-            (Sheaf (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Y)
+            (Sheaf (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Y)
               Ab.{u + 1}) (ComplexShape.up ℤ))) := by
   let A := Sheaf (T.bigEtaleTopology Y) Ab.{u + 1}
-  let B := Sheaf (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Y) Ab.{u + 1}
-  let P := bigEtalePushforward T f
-  let Q := ((Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem Y).sheafPushforwardContinuous
-        Ab.{u + 1} (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Y)
+  let B := Sheaf (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Y) Ab.{u + 1}
+  let P := Stacks.AlgebraicGeometry.BigEtaleSpaceSite.bigEtalePushforward T f
+  let Q := ((Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem Y).sheafPushforwardContinuous
+        Ab.{u + 1} (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Y)
         (T.bigEtaleTopology Y))
-  let R := ((Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem X).sheafPushforwardContinuous
-        Ab.{u + 1} (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem X)
+  let R := ((Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem X).sheafPushforwardContinuous
+        Ab.{u + 1} (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology T.fppfSite S T.fppf_mem X)
         (T.bigEtaleTopology X))
-  let Hf := smallEtalePushforward T f
+  let Hf := Stacks.AlgebraicGeometry.BigEtaleSpaceSite.smallEtalePushforward T f
   let W := HomotopyCategory.quasiIso A (ComplexShape.up ℤ)
   let Wh := HomotopyCategory.quasiIso B (ComplexShape.up ℤ)
   let Fp := P.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh
@@ -333,7 +333,7 @@ public def derivedBigSmallEtalePushforwardIso :
   let aL : FL ⟶ DerivedCategory.Qh ⋙ RFL :=
     Functor.whiskerRight ap R.mapDerivedCategory ≫ (Functor.associator _ _ _).hom
   let eComp := Functor.mapHomotopyCategoryCompIso
-    (bigSmallEtalePushforwardIso T f).symm (ComplexShape.up ℤ)
+    (Stacks.AlgebraicGeometry.BigEtaleSpaceSite.bigSmallEtalePushforwardIso T f).symm (ComplexShape.up ℤ)
   let eBase : FL ≅ FR :=
     Functor.associator _ _ _ ≪≫
       Functor.isoWhiskerLeft (P.mapHomotopyCategory (ComplexShape.up ℤ))
@@ -361,7 +361,7 @@ public def derivedBigSmallEtalePushforwardIso :
     let := hI
     have hQI : CochainComplex.IsKInjective
         ((Q.mapHomologicalComplex (ComplexShape.up ℤ)).obj I) :=
-      isKInjective_spacesEtaleRestriction T Y I hI
+      Stacks.AlgebraicGeometry.BigEtaleSpaceSite.isKInjective_spacesEtaleRestriction T Y I hI
     let := hQI
     have ha := rightDerivedUnit_isIso (Sheaf.instIsGrothendieckAbelian _ Ab.{u + 1})
       (Hf.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh) Rh ah

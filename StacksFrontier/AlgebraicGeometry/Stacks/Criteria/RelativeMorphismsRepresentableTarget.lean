@@ -95,13 +95,15 @@ arbitrary base of the site, under a hypothesis on the site.
 * [Stacks Project, Tag 0BL4](https://stacks.math.columbia.edu/tag/0BL4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A finite set of points of a scheme which is a coproduct of affine schemes lies in an affine
 open.** The finite set meets finitely many summands, and the union of those is an affine open by
@@ -110,29 +112,29 @@ pairwise disjoint open subschemes.
 
 This is the hypothesis of Stacks 0BL4 on the target, in the form in which the reduction to a
 target that is a disjoint union of affines supplies it; the fibre plays no part. -/
-theorem exists_isAffineOpen_superset_of_sigmaIso {ι : Type u} (Y : ι → Scheme.{u})
-    (hY : ∀ i, IsAffine (Y i)) {X : Scheme.{u}} (e : (∐ Y) ≅ X)
+theorem exists_isAffineOpen_superset_of_sigmaIso {ι : Type u} (Y : ι → AlgebraicGeometry.Scheme.{u})
+    (hY : ∀ i, AlgebraicGeometry.IsAffine (Y i)) {X : AlgebraicGeometry.Scheme.{u}} (e : (∐ Y) ≅ X)
     {t : Set X} (ht : t.Finite) :
-    ∃ O : X.Opens, IsAffineOpen O ∧ t ⊆ O := by
+    ∃ O : X.Opens, AlgebraicGeometry.IsAffineOpen O ∧ t ⊆ O := by
   classical
-  have _ : ∀ i, IsAffine (Y i) := hY
-  set idx : (∐ Y : Scheme.{u}) → ι := fun p => ((sigmaMk Y).symm p).1 with hidx
-  have hmem : ∀ p : (∐ Y : Scheme.{u}), p ∈ (Sigma.ι Y (idx p)).opensRange := by
+  have _ : ∀ i, AlgebraicGeometry.IsAffine (Y i) := hY
+  set idx : (∐ Y : AlgebraicGeometry.Scheme.{u}) → ι := fun p => ((AlgebraicGeometry.sigmaMk Y).symm p).1 with hidx
+  have hmem : ∀ p : (∐ Y : AlgebraicGeometry.Scheme.{u}), p ∈ (Sigma.ι Y (idx p)).opensRange := by
     intro p
-    refine ⟨((sigmaMk Y).symm p).2, ?_⟩
-    have h1 := sigmaMk_mk Y (idx p) ((sigmaMk Y).symm p).2
-    have h0 : (sigmaMk Y) ((sigmaMk Y).symm p) = p := (sigmaMk Y).apply_symm_apply p
+    refine ⟨((AlgebraicGeometry.sigmaMk Y).symm p).2, ?_⟩
+    have h1 := AlgebraicGeometry.sigmaMk_mk Y (idx p) ((AlgebraicGeometry.sigmaMk Y).symm p).2
+    have h0 : (AlgebraicGeometry.sigmaMk Y) ((AlgebraicGeometry.sigmaMk Y).symm p) = p := (AlgebraicGeometry.sigmaMk Y).apply_symm_apply p
     exact h1.symm.trans h0
-  set t' : Set (∐ Y : Scheme.{u}) := e.inv.base '' t with ht'
+  set t' : Set (∐ Y : AlgebraicGeometry.Scheme.{u}) := e.inv.base '' t with ht'
   have ht'fin : t'.Finite := ht.image _
   set F : Set ι := idx '' t' with hF
   have hFfin : F.Finite := ht'fin.image _
   have _ : Finite F := hFfin
-  set O' : (∐ Y : Scheme.{u}).Opens := ⨆ i : F, (Sigma.ι Y (i : ι)).opensRange with hO'
-  have hO'aff : IsAffineOpen O' :=
-    IsAffineOpen.iSup_of_disjoint (fun i => isAffineOpen_opensRange (Sigma.ι Y (i : ι)))
+  set O' : (∐ Y : AlgebraicGeometry.Scheme.{u}).Opens := ⨆ i : F, (Sigma.ι Y (i : ι)).opensRange with hO'
+  have hO'aff : AlgebraicGeometry.IsAffineOpen O' :=
+    AlgebraicGeometry.IsAffineOpen.iSup_of_disjoint (fun i => AlgebraicGeometry.isAffineOpen_opensRange (Sigma.ι Y (i : ι)))
       (fun i j hij =>
-        disjoint_opensRange_sigmaι Y (i : ι) (j : ι) fun h => hij (Subtype.ext h))
+        AlgebraicGeometry.disjoint_opensRange_sigmaι Y (i : ι) (j : ι) fun h => hij (Subtype.ext h))
   refine ⟨e.inv ⁻¹ᵁ O', hO'aff.preimage_of_isIso e.inv, ?_⟩
   intro w hw
   have h1 : e.inv.base w ∈ t' := ⟨w, hw, rfl⟩
@@ -143,7 +145,7 @@ theorem exists_isAffineOpen_superset_of_sigmaIso {ι : Type u} (Y : ι → Schem
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {V Zs Xs : BigFppfOver B S hS}
 
 /-- **The condition that the big fppf site of `S` contain the representing objects of the
@@ -154,11 +156,11 @@ scheme underlying `V` which represents `Mor_V(Z, X)` has its underlying scheme i
 
 This is a condition on the site, asked of the objects the scheme-side representability theorem
 produces something at. -/
-def RelativeHomRepresentingContained (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+def RelativeHomRepresentingContained (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {V Zs : BigFppfOver B S hS} (z : Zs ⟶ V) : Prop :=
   ∀ (Xs : BigFppfOver B S hS) (x : Xs ⟶ V),
     (∀ t : Set ((BigFppfOver.toScheme B S hS).obj Xs), t.Finite →
-      ∃ O : ((BigFppfOver.toScheme B S hS).obj Xs).Opens, IsAffineOpen O ∧ t ⊆ O) →
+      ∃ O : ((BigFppfOver.toScheme B S hS).obj Xs).Opens, AlgebraicGeometry.IsAffineOpen O ∧ t ⊆ O) →
     ∀ W : Over ((BigFppfOver.toScheme B S hS).obj V),
       (AlgebraicGeometry.relativeHom (Over.mk ((BigFppfOver.toScheme B S hS).map z))
           (Over.mk ((BigFppfOver.toScheme B S hS).map x))).RepresentableBy W →
@@ -178,7 +180,7 @@ Stacks 05Y2 is
 theorem isAlgebraicSpace_relativeHom_yoneda_of_finiteSubsets (z : Zs ⟶ V) (x : Xs ⟶ V)
     [Stacks.Morphisms.IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map z)]
     (hXaff : ∀ t : Set ((BigFppfOver.toScheme B S hS).obj Xs), t.Finite →
-      ∃ O : ((BigFppfOver.toScheme B S hS).obj Xs).Opens, IsAffineOpen O ∧ t ⊆ O)
+      ∃ O : ((BigFppfOver.toScheme B S hS).obj Xs).Opens, AlgebraicGeometry.IsAffineOpen O ∧ t ⊆ O)
     (hsize : RelativeHomRepresentingContained B S hS z) :
     IsAlgebraicSpace B S hS
       (relativeHom B S hS (yoneda.obj Zs) (yoneda.obj Xs) (yoneda.obj V)
@@ -238,7 +240,7 @@ theorem isAlgebraicSpace_relativeHom_yoneda_of_isFiniteLocallyFreeOfRank (z : Zs
     IsAlgebraicSpace.exists_affine_coproduct_atlas B S hS (yoneda.obj Xs)
       (isAlgebraicSpace_yoneda B S hS Xs)
   have hXaff' : ∀ t : Set ((BigFppfOver.toScheme B S hS).obj U'), t.Finite →
-      ∃ O : ((BigFppfOver.toScheme B S hS).obj U').Opens, IsAffineOpen O ∧ t ⊆ O :=
+      ∃ O : ((BigFppfOver.toScheme B S hS).obj U').Opens, AlgebraicGeometry.IsAffineOpen O ∧ t ⊆ O :=
     fun t ht => exists_isAffineOpen_superset_of_sigmaIso
       (fun i => (BigFppfOver.toScheme B S hS).obj (Wf i)) hWaff e ht
   exact isAlgebraicSpace_relativeHom_of_etaleSurjectiveTarget
@@ -288,3 +290,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

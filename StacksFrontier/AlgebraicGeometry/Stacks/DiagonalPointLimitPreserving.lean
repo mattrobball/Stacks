@@ -39,15 +39,17 @@ limit preserving categories fibred in groupoids is limit preserving.
 * [Stacks Project, Tag 01ZC](https://stacks.math.columbia.edu/tag/01ZC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u vZ uZ
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The functor of points of a scheme locally of finite presentation over `S` is limit
 preserving** on the big fppf site of `S` (Stacks 01ZC): for a cofiltered inverse system of affine
@@ -56,19 +58,19 @@ bijective. This is `AlgebraicGeometry.Scheme.preservesColimit_yoneda`, read thro
 faithful functor from the big fppf site of `S` to all schemes over `S`. -/
 @[ega "IV 17.3.2" "partial"]
 theorem limitPreserving_yoneda_bigFppfOver_of_locallyOfFinitePresentation
-    (V : BigFppfOver B S hS) (hV : LocallyOfFinitePresentation (B.inclusion.map V.hom)) :
+    (V : BigFppfOver B S hS) (hV : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map V.hom)) :
     LimitPreserving.{u, u, u, u} (BigFppfOver.toScheme B S hS) (yoneda.obj V) := by
   intro I _ _ D c hc hDaff _
-  have : IsConnected I := IsCofiltered.isConnected I
+  have : CategoryTheory.IsConnected I := IsCofiltered.isConnected I
   let P := Over.post (X := B.obj hS) B.inclusion
   let hP : P.FullyFaithful := Functor.FullyFaithful.ofFullyFaithful P
   have hcP : IsLimit (P.mapCone c) := isLimitOfReflects (Over.forget _) hc
-  have : ∀ i, IsAffine ((D ⋙ P).obj i).left := hDaff
-  have : ∀ {i j : I} (g : i ⟶ j), IsAffineHom ((D ⋙ P).map g).left := fun _ => inferInstance
+  have : ∀ i, AlgebraicGeometry.IsAffine ((D ⋙ P).obj i).left := hDaff
+  have : ∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom ((D ⋙ P).map g).left := fun _ => inferInstance
   have : ∀ i, CompactSpace ((D ⋙ P).obj i).left := fun _ => inferInstance
   have : ∀ i, QuasiSeparatedSpace ((D ⋙ P).obj i).left := fun _ => inferInstance
-  have : LocallyOfFinitePresentation (P.obj V).hom := hV
-  obtain ⟨key⟩ := (Scheme.preservesColimit_yoneda (D ⋙ P) (P.obj V)).preserves hcP.op
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (P.obj V).hom := hV
+  obtain ⟨key⟩ := (AlgebraicGeometry.Scheme.preservesColimit_yoneda (D ⋙ P) (P.obj V)).preserves hcP.op
   let e : P.op ⋙ yoneda.obj (P.obj V) ≅ yoneda.obj V :=
     NatIso.ofComponents (fun W => Equiv.toIso (hP.homEquiv (X := W.unop) (Y := V)).symm)
       (by
@@ -83,7 +85,7 @@ theorem limitPreserving_yoneda_bigFppfOver_of_locallyOfFinitePresentation
 category fibred in sets of the functor of points of `V`, which is limit preserving by Stacks
 01ZC, and Section 07XZ turns that into limit preservation in the sense of Stacks 07XL. -/
 theorem isLimitPreserving_schemeSlice
-    (V : BigFppfOver B S hS) (hV : LocallyOfFinitePresentation (B.inclusion.map V.hom)) :
+    (V : BigFppfOver B S hS) (hV : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map V.hom)) :
     Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u} B S hS (schemeSlice B S hS V) :=
   isLimitPreserving_of_equivalenceOver B S hS (schemeSlice B S hS V)
     (fibredCategory B S hS (yoneda.obj V)) (schemeSliceEquivalenceOver B S hS V)
@@ -101,25 +103,26 @@ This is Stacks 07XM, part (2), for the three factors `(Sch/V)_{fppf}`
 (`AlgebraicGeometry.Stack.isLimitPreserving_product`) and `𝒳`, transported along the
 equivalence by `AlgebraicGeometry.Stack.isLimitPreserving_of_equivalenceOver`. -/
 theorem isLimitPreserving_of_equivalenceOver_diagonalPointFibreOverBase
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u} B S hS 𝒳)
-    (V : BigFppfOver B S hS) (hV : LocallyOfFinitePresentation (B.inclusion.map V.hom))
-    (y : BigFppfOver B V.left.obj V.left.property ⥤ (CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
-    (hy : y ⋙ (CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom)
-    (𝒵 : CatFiberedInGroupoids.{u, vZ, u + 1, uZ} (BigFppfOver B S hS))
+    (V : BigFppfOver B S hS) (hV : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map V.hom))
+    (y : BigFppfOver B V.left.obj V.left.property ⥤ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
+    (hy : y ⋙ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom)
+    (𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, vZ, u + 1, uZ} (BigFppfOver B S hS))
     (e : StacksRepresentableCFG.EquivalenceOver (𝒞 := BigFppfOver B S hS)
       (diagonalPointFibreOverBase B S hS 𝒳 V y) 𝒵.val.p) :
     Deformation.Artin.IsLimitPreserving.{u, u, u, uZ, vZ} B S hS 𝒵 :=
   isLimitPreserving_of_equivalenceOver B S hS 𝒵
     (BigFppfOver.twoFibreProduct.{u, u, u + 1} B S hS (schemeSlice B S hS V)
-      (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳 (schemeSliceMap B S hS V y hy)
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳 (schemeSliceMap B S hS V y hy)
       (Bicategory.InducedBicategory.mkHom (diagonalBasedFunctor B S hS 𝒳)))
     e.symm
     (isLimitPreserving_twoFibreProduct B S hS (schemeSlice B S hS V)
-      (CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳 (schemeSliceMap B S hS V y hy)
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳) 𝒳 (schemeSliceMap B S hS V y hy)
       (Bicategory.InducedBicategory.mkHom (diagonalBasedFunctor B S hS 𝒳))
       (isLimitPreserving_schemeSlice B S hS V hV) (isLimitPreserving_product B S hS 𝒳 h𝒳) h𝒳)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

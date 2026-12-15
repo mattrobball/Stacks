@@ -49,6 +49,7 @@ such restriction.
 * [Stacks Project, Tag 0DCA](https://stacks.math.columbia.edu/tag/0DCA)
 -/
 
+namespace Stacks
 attribute [local instance] CategoryTheory.SimplicialSemiRepresentable.summandRestriction_additive
 attribute [local instance]
   CategoryTheory.SimplicialSemiRepresentable.summandRestriction_preservesFiniteColimits
@@ -57,9 +58,10 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe w v₁ u₁ v₂ u₂
 
@@ -109,7 +111,7 @@ theorem derivedSummandRestriction_shift_hom_eq_zero (n : SimplexCategory)
   have e : g = (shiftFunctor _ t).map (a i).hom ≫
       ((shiftFunctor _ t).map (a i).inv ≫ g ≫ (b i).hom) ≫ (b i).inv := by
     simp only [Category.assoc, Iso.hom_inv_id, Category.comp_id, ← Functor.map_comp_assoc,
-      Iso.hom_inv_id, Functor.map_id, Category.id_comp]
+      Iso.hom_inv_id, CategoryTheory.Functor.map_id, Category.id_comp]
   rw [e, h, zero_comp, comp_zero]
 
 end CategoryTheory.SimplicialSemiRepresentable
@@ -147,3 +149,5 @@ theorem LocallyGiven.shift_hom_eq_zero_of_summandIso
     (fun i => hneg ((L.obj (op n)).obj i) t ht) g
 
 end AlgebraicGeometry.RingedSite
+end
+end Stacks

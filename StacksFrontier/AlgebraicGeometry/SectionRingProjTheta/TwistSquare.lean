@@ -381,7 +381,7 @@ theorem restrictComparison_tensorHom
 /-- The crossing isomorphism `f^* A ≅ A|_X` of `Scheme.Modules.restrictFunctorIsoPullback`,
 through which `Stacks.SectionRingProjQuasicoherent.pullbackComparison` is defined from
 `restrictComparison`. -/
-def crossIso (A : (AlgebraicGeometry.Proj (grading L)).Modules) :
+def crossIso (A : (AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L)).Modules) :
     (Scheme.Modules.pullback (projHomOfIsAmple L hL)).obj A ≅
       (Scheme.Modules.restrictFunctor (projHomOfIsAmple L hL)).obj A :=
   ((Scheme.Modules.restrictFunctorIsoPullback (projHomOfIsAmple L hL)).app A).symm

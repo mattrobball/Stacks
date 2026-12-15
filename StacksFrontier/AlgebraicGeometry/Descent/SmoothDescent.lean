@@ -121,7 +121,7 @@ theorem smooth_of_comp_of_fppf (f : X ⟶ Y) (q : Y ⟶ S) [Surjective f] [Flat 
   let q' := q.resLE V U e
   have : IsAffine U.toScheme := hU
   have : IsAffine V.toScheme := hV
-  have : Surjective f' := surjective_resLE f U
+  have : Surjective f' := AlgebraicGeometry.surjective_resLE f U
   have : Flat f' := by dsimp only [f']; infer_instance
   have : LocallyOfFinitePresentation f' := by dsimp only [f']; infer_instance
   have : Smooth (f' ≫ q') := by

@@ -105,13 +105,15 @@ no thinning at all.
 * [Stacks Project, Tag 0B81](https://stacks.math.columbia.edu/tag/0B81)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Quotients stay inside the site -/
 
@@ -119,8 +121,8 @@ namespace AlgebraicGeometry
 every quotient of `A`: the quotient is a surjective image of `A`, so its cardinality is no
 larger, and the size of an affine scheme is the cardinality of its ring together with `ℵ₀`. -/
 theorem BigFppfSite.contains_spec_quotient (B : BigFppfSite.{u}) {A : Type u} [CommRing A]
-    (hA : B.Contains (Spec (.of A))) (I : Ideal A) :
-    B.Contains (Spec (.of (A ⧸ I))) :=
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (I : Ideal A) :
+    B.Contains (AlgebraicGeometry.Spec (.of (A ⧸ I))) :=
   Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hA
     ((Cardinal.mk_le_of_surjective (Ideal.Quotient.mk_surjective (I := I))).trans
       (le_max_right _ _))
@@ -266,27 +268,27 @@ end RingColimit
 
 section QuotientBase
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
+variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
 
 /-- The terminal object `Spec A` of the big fppf category over `Spec A`. -/
-noncomputable abbrev affineBaseObject : BigFppfOver B (Spec (.of A)) hA :=
+noncomputable abbrev affineBaseObject : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA :=
   Over.mk (𝟙 (B.obj hA))
 
 /-- `Spec (A/I)` as an object of the big fppf category over `Spec A`, through the morphism
 induced by `A → A/I`. -/
-noncomputable def quotientBase (I : Ideal A) : BigFppfOver B (Spec (.of A)) hA :=
-  siteObject B (Spec (.of A)) hA (B.contains_spec_quotient hA I)
-    (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))
+noncomputable def quotientBase (I : Ideal A) : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA :=
+  siteObject B (AlgebraicGeometry.Spec (.of A)) hA (B.contains_spec_quotient hA I)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))
 
 /-- The underlying scheme of `AlgebraicGeometry.Space.quotientBase` is affine. -/
 instance isAffine_quotientBase (I : Ideal A) :
-    IsAffine ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj (quotientBase A B hA I)) :=
-  inferInstanceAs (IsAffine (Spec (.of (A ⧸ I))))
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj (quotientBase A B hA I)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of (A ⧸ I))))
 
 /-- The underlying scheme of the terminal object `Spec A` is affine. -/
 instance isAffine_affineBaseObject :
-    IsAffine ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj (affineBaseObject A B hA)) :=
-  inferInstanceAs (IsAffine (Spec (.of A)))
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj (affineBaseObject A B hA)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of A)))
 
 /-- The structure morphism `Spec (A/I) ⟶ Spec A` as a morphism of the site over
 `Spec A`. -/
@@ -296,10 +298,10 @@ noncomputable def quotientBaseHom (I : Ideal A) :
 
 /-- The base change `X_{A/I} = X ×_{Spec A} Spec (A/I)` of a presheaf `X` over `Spec A`
 along `Spec (A/I) ⟶ Spec A`. -/
-noncomputable def quotientSpace {X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
+noncomputable def quotientSpace {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
     (φ : X ⟶ yoneda.obj (affineBaseObject A B hA)) (I : Ideal A) :
-    (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u :=
-  pullback (yoneda.map (quotientBaseHom A B hA I)) φ
+    (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u :=
+  Limits.pullback (yoneda.map (quotientBaseHom A B hA I)) φ
 
 end QuotientBase
 
@@ -307,42 +309,42 @@ end QuotientBase
 
 section SiteLimit
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
+variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
 variable {ι : Type u} [Preorder ι] (K : ι → Ideal A) (hK : Monotone K)
 
 /-- The transition morphism `Spec (A/K i) ⟶ Spec (A/K j)` for `K j ≤ K i`. -/
 noncomputable def quotientBaseTransition {i j : ι} (hji : j ≤ i) :
     quotientBase A B hA (K i) ⟶ quotientBase A B hA (K j) := by
   refine Over.homMk (ObjectProperty.homMk
-    (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (hK hji))) :
-      Spec (.of (A ⧸ K i)) ⟶ Spec (.of (A ⧸ K j)))) ?_
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (hK hji))) :
+      AlgebraicGeometry.Spec (.of (A ⧸ K i)) ⟶ AlgebraicGeometry.Spec (.of (A ⧸ K j)))) ?_
   apply B.inclusion.map_injective
-  change Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (hK hji))) ≫
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (K j))) =
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (K i)))
-  rw [← Spec.map_comp]
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (hK hji))) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (K j))) =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (K i)))
+  rw [← AlgebraicGeometry.Spec.map_comp]
   congr 1
 
 /-- The inverse system of the quotient bases `Spec (A/K i)` of a monotone family of
 ideals. -/
-noncomputable def quotientBaseDiagram : ιᵒᵖ ⥤ BigFppfOver B (Spec (.of A)) hA where
+noncomputable def quotientBaseDiagram : ιᵒᵖ ⥤ BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA where
   obj i := quotientBase A B hA (K i.unop)
   map f := quotientBaseTransition A B hA K hK (leOfHom f.unop)
   map_id i := by
     apply Over.OverMorphism.ext
     apply B.inclusion.map_injective
     dsimp [quotientBaseTransition]
-    change Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (hK le_rfl))) = 𝟙 _
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (hK le_rfl))) = 𝟙 _
     simp
   map_comp f g := by
     apply Over.OverMorphism.ext
     apply B.inclusion.map_injective
     dsimp [quotientBaseTransition]
-    change Spec.map (CommRingCat.ofHom
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Ideal.Quotient.factor (hK (leOfHom (f ≫ g).unop)))) =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (hK (leOfHom f.unop)))) ≫
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (hK (leOfHom g.unop))))
-    rw [← Spec.map_comp]
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (hK (leOfHom f.unop)))) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (hK (leOfHom g.unop))))
+    rw [← AlgebraicGeometry.Spec.map_comp]
     congr 1
     apply CommRingCat.hom_ext
     change Ideal.Quotient.factor (S := K _) (T := K _) (hK (leOfHom (f ≫ g).unop)) =
@@ -360,14 +362,14 @@ noncomputable def quotientBaseUnderlyingCone :
     Cone (quotientBaseUnderlyingDiagram A B hA K hK) := by
   refine Cone.mk (B.obj (B.contains_spec_quotient hA (⨆ i, K i)))
     { app := fun i => ObjectProperty.homMk
-        (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (le_iSup K i.unop))))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (le_iSup K i.unop))))
       naturality := ?_ }
   intro i j f
   apply B.inclusion.map_injective
-  change Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (le_iSup K j.unop))) =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (le_iSup K i.unop))) ≫
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (hK (leOfHom f.unop))))
-  rw [← Spec.map_comp]
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (le_iSup K j.unop))) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (le_iSup K i.unop))) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (hK (leOfHom f.unop))))
+  rw [← AlgebraicGeometry.Spec.map_comp]
   congr 1
   apply CommRingCat.hom_ext
   change Ideal.Quotient.factor (S := K j.unop) (T := ⨆ k, K k) (le_iSup K j.unop) =
@@ -382,11 +384,11 @@ site into schemes is fully faithful, so it reflects a limit whose vertex is alre
 object of the site. -/
 noncomputable def isLimitQuotientBaseUnderlyingCone [Nonempty ι] [IsDirected ι (· ≤ ·)] :
     IsLimit (quotientBaseUnderlyingCone A B hA K hK) := by
-  let cS := Scheme.Spec.mapCone (quotientRingCocone K hK).op
+  let cS := AlgebraicGeometry.Scheme.Spec.mapCone (quotientRingCocone K hK).op
   have hcS : IsLimit cS :=
-    isLimitOfPreserves Scheme.Spec (isColimitQuotientRingCocone K hK).op
+    isLimitOfPreserves AlgebraicGeometry.Scheme.Spec (isColimitQuotientRingCocone K hK).op
   have hD : quotientBaseUnderlyingDiagram A B hA K hK ⋙ B.inclusion =
-      (quotientRingDiagram K hK).op ⋙ Scheme.Spec := rfl
+      (quotientRingDiagram K hK).op ⋙ AlgebraicGeometry.Scheme.Spec := rfl
   have hcone : cS ≅ B.inclusion.mapCone (quotientBaseUnderlyingCone A B hA K hK) := by
     cases hD
     exact Cone.ext (Iso.refl _)
@@ -405,10 +407,10 @@ theorem quotientBaseUnderlyingCone_comp_toBase (i : ιᵒᵖ) :
         (quotientBaseToBase A B hA K hK).app i =
       (quotientBase A B hA (⨆ i, K i)).hom := by
   apply B.inclusion.map_injective
-  change Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (le_iSup K i.unop))) ≫
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (K i.unop))) =
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (⨆ i, K i)))
-  rw [← Spec.map_comp]
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (le_iSup K i.unop))) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (K i.unop))) =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (⨆ i, K i)))
+  rw [← AlgebraicGeometry.Spec.map_comp]
   congr 1
 
 /-- The cone on the diagram of quotient bases, in the site over `Spec A`, with vertex
@@ -436,7 +438,7 @@ end SiteLimit
 
 section BaseChangeLimit
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
+variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
 variable {ι : Type u} [Preorder ι] (K : ι → Ideal A) (hK : Monotone K)
 
 /-- The terminal object `Spec A` of the site, read as a presheaf, is terminal there. -/
@@ -446,7 +448,7 @@ noncomputable def isTerminalYonedaAffineBase :
 
 /-- The inverse system of quotient bases, read as presheaves. -/
 noncomputable abbrev quotientBasePresheafDiagram :
-    ιᵒᵖ ⥤ ((BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u) :=
+    ιᵒᵖ ⥤ ((BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u) :=
   quotientBaseDiagram A B hA K hK ⋙ yoneda
 
 /-- The structure morphisms of the quotient bases to `Spec A`, read as presheaves. Their
@@ -457,12 +459,12 @@ noncomputable def quotientBasePresheafToBase :
   app i := yoneda.map (quotientBaseHom A B hA (K i.unop))
   naturality _ _ _ := (isTerminalYonedaAffineBase A B hA).hom_ext _ _
 
-variable {X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
+variable {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
 variable (φ : X ⟶ yoneda.obj (affineBaseObject A B hA))
 
 /-- The inverse system of base changes `X_{A/K i}`. -/
 noncomputable abbrev quotientSpaceDiagram :
-    ιᵒᵖ ⥤ ((BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u) :=
+    ιᵒᵖ ⥤ ((BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u) :=
   Over.lift (quotientBasePresheafDiagram A B hA K hK)
       (quotientBasePresheafToBase A B hA K hK) ⋙
     Over.pullback φ ⋙ Over.forget X
@@ -496,7 +498,7 @@ theorem isPullback_quotientSpaceDiagram_map {i j : ιᵒᵖ} (f : i ⟶ j) :
   set t := quotientBasePresheafToBase A B hA K hK with ht
   set a := yoneda.map ((quotientBaseDiagram A B hA K hK).map f) with ha
   have hcomp : a ≫ t.app j = t.app i := t.naturality f
-  set m : pullback (t.app i) φ ⟶ pullback (t.app j) φ :=
+  set m : Limits.pullback (t.app i) φ ⟶ Limits.pullback (t.app j) φ :=
     pullback.map (t.app i) φ (t.app j) φ a (𝟙 X)
       (𝟙 (yoneda.obj (affineBaseObject A B hA)))
       ((Category.comp_id _).trans hcomp.symm) (by simp) with hm
@@ -516,10 +518,10 @@ theorem isPullback_quotientSpaceDiagram_map {i j : ιᵒᵖ} (f : i ⟶ j) :
 schemes: it is `Spec` of the surjection `A/K j ↠ A/K i` given by `Ideal.Quotient.factor`. -/
 theorem isClosedImmersion_toScheme_map_quotientBaseDiagram_map {i j : ιᵒᵖ} (f : i ⟶ j) :
     _root_.AlgebraicGeometry.IsClosedImmersion
-      ((BigFppfOver.toScheme B (Spec (.of A)) hA).map
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).map
         ((quotientBaseDiagram A B hA K hK).map f)) := by
   change _root_.AlgebraicGeometry.IsClosedImmersion
-    (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (hK (leOfHom f.unop)))))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (hK (leOfHom f.unop)))))
   exact _root_.AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _
     (Ideal.Quotient.factor_surjective (hK (leOfHom f.unop)))
 
@@ -528,10 +530,10 @@ merely affine: they are base changes of `Spec (A/K i) ⟶ Spec (A/K j)`, which i
 surjection. This is what puts the system in the scope of Stacks 07SR for closed-immersion
 transitions, which needs no bound on the index. -/
 theorem isClosedImmersion_quotientSpaceDiagram_map {i j : ιᵒᵖ} (f : i ⟶ j) :
-    IsClosedImmersion B (Spec (.of A)) hA ((quotientSpaceDiagram A B hA K hK φ).map f) :=
-  (isClosedImmersion_isStableUnderBaseChange B (Spec (.of A)) hA).of_isPullback
+    IsClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hA ((quotientSpaceDiagram A B hA K hK φ).map f) :=
+  (isClosedImmersion_isStableUnderBaseChange B (AlgebraicGeometry.Spec (.of A)) hA).of_isPullback
     (isPullback_quotientSpaceDiagram_map A B hA K hK φ f)
-    ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B (Spec (.of A)) hA
+    ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B (AlgebraicGeometry.Spec (.of A)) hA
         (@_root_.AlgebraicGeometry.IsClosedImmersion.{u})
         ((quotientBaseDiagram A B hA K hK).map f)).2
       (isClosedImmersion_toScheme_map_quotientBaseDiagram_map A B hA K hK f))
@@ -540,9 +542,9 @@ theorem isClosedImmersion_quotientSpaceDiagram_map {i j : ιᵒᵖ} (f : i ⟶ j
 the transition morphisms `Spec (A/K i) ⟶ Spec (A/K j)`, which are morphisms of affine
 schemes. -/
 theorem isAffineHom_quotientSpaceDiagram_map {i j : ιᵒᵖ} (f : i ⟶ j) :
-    IsAffineHom B (Spec (.of A)) hA ((quotientSpaceDiagram A B hA K hK φ).map f) :=
+    IsAffineHom B (AlgebraicGeometry.Spec (.of A)) hA ((quotientSpaceDiagram A B hA K hK φ).map f) :=
   IsAffineHom.of_isPullback (isPullback_quotientSpaceDiagram_map A B hA K hK φ f)
-    (@isAffineHom_yoneda_map B (Spec (.of A)) hA _ _ ((quotientBaseDiagram A B hA K hK).map f)
+    (@isAffineHom_yoneda_map B (AlgebraicGeometry.Spec (.of A)) hA _ _ ((quotientBaseDiagram A B hA K hK).map f)
       (isAffine_quotientBase A B hA (K i.unop)) (isAffine_quotientBase A B hA (K j.unop)))
 
 /-- The limiting cone on the system of base changes, with vertex `X_{A/⨆ K}`: the quotient
@@ -567,7 +569,7 @@ theorem quotientSpaceLimitCone_pt [Nonempty ι] [IsDirected ι (· ≤ ·)] :
 noncomputable def isLimitQuotientSpaceLimitCone [Nonempty ι] [IsDirected ι (· ≤ ·)] :
     IsLimit (quotientSpaceLimitCone A B hA K hK φ) := by
   have _ : Nonempty ιᵒᵖ := ⟨op (Classical.choice ‹Nonempty ι›)⟩
-  have _ : IsConnected ιᵒᵖ := IsCofiltered.isConnected _
+  have _ : CategoryTheory.IsConnected ιᵒᵖ := IsCofiltered.isConnected _
   exact isLimitOfPreserves (Over.forget X)
     (isLimitOfPreserves (Over.pullback φ)
       (Over.isLimitLiftCone (quotientBasePresheafDiagram A B hA K hK)
@@ -583,24 +585,24 @@ end BaseChangeLimit
 
 section DescentSituation
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
+variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
 
-variable {X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
+variable {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
 variable (φ : X ⟶ yoneda.obj (affineBaseObject A B hA))
 
 /-- The base `Spec A`, read as a presheaf, is an algebraic space. -/
 theorem isAlgebraicSpace_yoneda_affineBaseObject :
-    IsAlgebraicSpace B (Spec (.of A)) hA (yoneda.obj (affineBaseObject A B hA)) :=
-  isAlgebraicSpace_yoneda B (Spec (.of A)) hA (affineBaseObject A B hA)
+    IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA (yoneda.obj (affineBaseObject A B hA)) :=
+  isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hA (affineBaseObject A B hA)
 
 /-- A quasi-compact structure morphism to the affine base makes the space quasi-compact: the
 base change of `φ` along the identity of `Spec A`, which is quasi-compact because `Spec A` is,
 is isomorphic to the space. -/
 theorem isQuasiCompactSpace_of_isQuasiCompact_toAffineBase
-    (hqc : IsQuasiCompact B (Spec (.of A)) hA φ) :
-    IsQuasiCompactSpace B (Spec (.of A)) hA X := by
+    (hqc : IsQuasiCompact B (AlgebraicGeometry.Spec (.of A)) hA φ) :
+    IsQuasiCompactSpace B (AlgebraicGeometry.Spec (.of A)) hA X := by
   have hpbqc := hqc _ (isAlgebraicSpace_yoneda_affineBaseObject A B hA)
-    (isQuasiCompactSpace_yoneda_of_isAffine B (Spec (.of A)) hA (affineBaseObject A B hA)
+    (isQuasiCompactSpace_yoneda_of_isAffine B (AlgebraicGeometry.Spec (.of A)) hA (affineBaseObject A B hA)
       inferInstance) (𝟙 _)
   have hpb : IsPullback (pullback.fst (𝟙 (yoneda.obj (affineBaseObject A B hA))) φ)
       (pullback.snd (𝟙 (yoneda.obj (affineBaseObject A B hA))) φ)
@@ -608,30 +610,30 @@ theorem isQuasiCompactSpace_of_isQuasiCompact_toAffineBase
     IsPullback.of_hasPullback _ _
   have _ : IsIso (pullback.snd (𝟙 (yoneda.obj (affineBaseObject A B hA))) φ) :=
     hpb.isIso_snd_of_isIso
-  exact IsQuasiCompactSpace.of_iso B (Spec (.of A)) hA hpbqc
+  exact IsQuasiCompactSpace.of_iso B (AlgebraicGeometry.Spec (.of A)) hA hpbqc
     (asIso (pullback.snd (𝟙 (yoneda.obj (affineBaseObject A B hA))) φ))
 
 /-- A quasi-separated structure morphism to the affine base makes the space quasi-separated:
 `Spec A` is quasi-separated, and Stacks 04ZH part (2) passes that to the source. -/
 theorem isAbsolutelyQuasiSeparated_of_isQuasiSeparated_toAffineBase
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
-    (hqs : IsQuasiSeparated B (Spec (.of A)) hA φ) :
-    IsAbsolutelyQuasiSeparated B (Spec (.of A)) hA B.contains_terminal X :=
-  isAbsolutelyQuasiSeparated_of_isQuasiSeparated B (Spec (.of A)) hA B.contains_terminal hX
-    (isAbsolutelyQuasiSeparated_yoneda_of_isAffine B (Spec (.of A)) hA B.contains_terminal
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
+    (hqs : IsQuasiSeparated B (AlgebraicGeometry.Spec (.of A)) hA φ) :
+    IsAbsolutelyQuasiSeparated B (AlgebraicGeometry.Spec (.of A)) hA B.contains_terminal X :=
+  isAbsolutelyQuasiSeparated_of_isQuasiSeparated B (AlgebraicGeometry.Spec (.of A)) hA B.contains_terminal hX
+    (isAbsolutelyQuasiSeparated_yoneda_of_isAffine B (AlgebraicGeometry.Spec (.of A)) hA B.contains_terminal
       (affineBaseObject A B hA) inferInstance) hqs
 
 variable {ι : Type u} [Preorder ι] (K : ι → Ideal A) (hK : Monotone K)
 
 /-- The base `Spec (A/I)`, read as a presheaf, is an algebraic space. -/
 private theorem isAlgebraicSpace_yoneda_quotientBase (I : Ideal A) :
-    IsAlgebraicSpace B (Spec (.of A)) hA (yoneda.obj (quotientBase A B hA I)) :=
-  isAlgebraicSpace_yoneda B (Spec (.of A)) hA _
+    IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA (yoneda.obj (quotientBase A B hA I)) :=
+  isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hA _
 
 /-- The base change `X_{A/I}` of an algebraic space over `Spec A` is an algebraic space. -/
-theorem isAlgebraicSpace_quotientSpace (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
-    (I : Ideal A) : IsAlgebraicSpace B (Spec (.of A)) hA (quotientSpace A B hA φ I) :=
-  isAlgebraicSpace_pullback B (Spec (.of A)) hA _ φ
+theorem isAlgebraicSpace_quotientSpace (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
+    (I : Ideal A) : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA (quotientSpace A B hA φ I) :=
+  isAlgebraicSpace_pullback B (AlgebraicGeometry.Spec (.of A)) hA _ φ
     (isAlgebraicSpace_yoneda_quotientBase A B hA I) hX
     (isAlgebraicSpace_yoneda_affineBaseObject A B hA)
 
@@ -639,28 +641,28 @@ theorem isAlgebraicSpace_quotientSpace (hX : IsAlgebraicSpace B (Spec (.of A)) h
 quasi-compact: it is a fibre product of quasi-compact algebraic spaces over the
 quasi-separated `Spec A`. -/
 theorem isQuasiCompactSpace_quotientSpace
-    (hXqc : IsQuasiCompactSpace B (Spec (.of A)) hA X) (I : Ideal A) :
-    IsQuasiCompactSpace B (Spec (.of A)) hA (quotientSpace A B hA φ I) :=
-  isQuasiCompactSpace_pullback B (Spec (.of A)) hA B.contains_terminal _ φ
+    (hXqc : IsQuasiCompactSpace B (AlgebraicGeometry.Spec (.of A)) hA X) (I : Ideal A) :
+    IsQuasiCompactSpace B (AlgebraicGeometry.Spec (.of A)) hA (quotientSpace A B hA φ I) :=
+  isQuasiCompactSpace_pullback B (AlgebraicGeometry.Spec (.of A)) hA B.contains_terminal _ φ
     (isAlgebraicSpace_yoneda_quotientBase A B hA I)
     (isAlgebraicSpace_yoneda_affineBaseObject A B hA)
-    (isQuasiCompactSpace_yoneda_of_isAffine B (Spec (.of A)) hA (quotientBase A B hA I)
+    (isQuasiCompactSpace_yoneda_of_isAffine B (AlgebraicGeometry.Spec (.of A)) hA (quotientBase A B hA I)
       inferInstance)
     hXqc
-    (isAbsolutelyQuasiSeparated_yoneda_of_isAffine B (Spec (.of A)) hA B.contains_terminal
+    (isAbsolutelyQuasiSeparated_yoneda_of_isAffine B (AlgebraicGeometry.Spec (.of A)) hA B.contains_terminal
       (affineBaseObject A B hA) inferInstance)
 
 /-- The base change `X_{A/I}` of a quasi-separated algebraic space over `Spec A` is
 quasi-separated: it is a fibre product of quasi-separated algebraic spaces. -/
-theorem isAbsolutelyQuasiSeparated_quotientSpace (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
-    (hXqs : IsAbsolutelyQuasiSeparated B (Spec (.of A)) hA B.contains_terminal X)
+theorem isAbsolutelyQuasiSeparated_quotientSpace (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
+    (hXqs : IsAbsolutelyQuasiSeparated B (AlgebraicGeometry.Spec (.of A)) hA B.contains_terminal X)
     (I : Ideal A) :
-    IsAbsolutelyQuasiSeparated B (Spec (.of A)) hA B.contains_terminal
+    IsAbsolutelyQuasiSeparated B (AlgebraicGeometry.Spec (.of A)) hA B.contains_terminal
       (quotientSpace A B hA φ I) :=
-  isAbsolutelyQuasiSeparated_pullback B (Spec (.of A)) hA B.contains_terminal _ φ
+  isAbsolutelyQuasiSeparated_pullback B (AlgebraicGeometry.Spec (.of A)) hA B.contains_terminal _ φ
     (isAlgebraicSpace_yoneda_quotientBase A B hA I) hX
     (isAlgebraicSpace_yoneda_affineBaseObject A B hA)
-    (isAbsolutelyQuasiSeparated_yoneda_of_isAffine B (Spec (.of A)) hA B.contains_terminal
+    (isAbsolutelyQuasiSeparated_yoneda_of_isAffine B (AlgebraicGeometry.Spec (.of A)) hA B.contains_terminal
       (quotientBase A B hA I) inferInstance)
     hXqs
 
@@ -668,11 +670,11 @@ theorem isAbsolutelyQuasiSeparated_quotientSpace (hX : IsAlgebraicSpace B (Spec 
 ideals `K` of `A` and a quasi-compact, quasi-separated algebraic space `X` over `Spec A`, the
 base changes `X_{A/K i}` form a limit situation whose limit is `X_{A/⨆ K}`. -/
 noncomputable def quotientDescentSituation [Nonempty ι] [IsDirected ι (· ≤ ·)]
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
-    (hXqc : IsQuasiCompactSpace B (Spec (.of A)) hA X)
-    (hXqs : IsAbsolutelyQuasiSeparated B (Spec (.of A)) hA B.contains_terminal X)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
+    (hXqc : IsQuasiCompactSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
+    (hXqs : IsAbsolutelyQuasiSeparated B (AlgebraicGeometry.Spec (.of A)) hA B.contains_terminal X)
     (base : ι) :
-    DescentSituation B (Spec (.of A)) hA B.contains_terminal ι where
+    DescentSituation B (AlgebraicGeometry.Spec (.of A)) hA B.contains_terminal ι where
   system := quotientSpaceDiagram A B hA K hK φ
   algebraicSpace i := isAlgebraicSpace_quotientSpace A B hA φ hX (K i)
   transition_affine f := isAffineHom_quotientSpaceDiagram_map A B hA K hK φ f
@@ -689,16 +691,16 @@ end DescentSituation
 
 section Bot
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
+variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
 
 /-- `Spec (A/0) ⟶ Spec A` is an isomorphism of objects of the site over `Spec A`. -/
 theorem isIso_quotientBaseHom_bot : IsIso (quotientBaseHom A B hA (⊥ : Ideal A)) := by
   have hmk : Ideal.Quotient.mk (⊥ : Ideal A) = (RingEquiv.quotientBot A).symm.toRingHom := by
     ext a
     simp
-  have hSpec : IsIso (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (⊥ : Ideal A)))) := by
+  have hSpec : IsIso (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (⊥ : Ideal A)))) := by
     rw [hmk]
-    exact (Scheme.Spec.mapIso (RingEquiv.quotientBot A).symm.toCommRingCatIso.op).isIso_hom
+    exact (AlgebraicGeometry.Scheme.Spec.mapIso (RingEquiv.quotientBot A).symm.toCommRingCatIso.op).isIso_hom
   have hB : IsIso (B.inclusion.map (quotientBase A B hA (⊥ : Ideal A)).hom) := hSpec
   have hObj : IsIso (quotientBase A B hA (⊥ : Ideal A)).hom :=
     (ObjectProperty.fullyFaithfulι _).isIso_of_isIso_map _
@@ -706,7 +708,7 @@ theorem isIso_quotientBaseHom_bot : IsIso (quotientBaseHom A B hA (⊥ : Ideal A
     hObj
   exact isIso_of_reflects_iso (quotientBaseHom A B hA (⊥ : Ideal A)) (Over.forget (B.obj hA))
 
-variable {X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
+variable {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
 variable (φ : X ⟶ yoneda.obj (affineBaseObject A B hA))
 
 /-- The base change of `X` along `A → A/0` is isomorphic to `X`. -/
@@ -724,8 +726,8 @@ end Bot
 
 section Main
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
-variable {X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
+variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+variable {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
 variable (φ : X ⟶ yoneda.obj (affineBaseObject A B hA))
 
 /-- **The Zorn skeleton of Stacks 0B81.** Given that the supremum of a nonempty chain of
@@ -766,9 +768,9 @@ the chain as presented, so the limit argument may be run over a subfamily — wh
 makes the *index* of the limit situation negotiable even when the chain itself is not, and
 which is what lets one Zorn proof serve both a size-free and a size-bounded Stacks 07SR. -/
 theorem not_isRepresentable_quotientSpace_sSup_of_subfamily
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
-    (hXqc : IsQuasiCompactSpace B (Spec (.of A)) hA X)
-    (hXqs : IsAbsolutelyQuasiSeparated B (Spec (.of A)) hA B.contains_terminal X)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
+    (hXqc : IsQuasiCompactSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
+    (hXqs : IsAbsolutelyQuasiSeparated B (AlgebraicGeometry.Spec (.of A)) hA B.contains_terminal X)
     {c : Set (Ideal A)} (hc : ∀ J ∈ c, ¬ (quotientSpace A B hA φ J).IsRepresentable)
     {ι : Type u} [Preorder ι] [Nonempty ι] [IsDirected ι (· ≤ ·)]
     (K : ι → Ideal A) (hK : Monotone K) (base : ι)
@@ -803,16 +805,16 @@ morphisms of this system are closed immersions, by
 is surjective, hence monomorphisms, and for such a system nothing is asked of the index. -/
 @[stacks 0B81]
 theorem exists_maximal_not_isRepresentable_quotientSpace
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
-    (hqc : IsQuasiCompact B (Spec (.of A)) hA φ)
-    (hqs : IsQuasiSeparated B (Spec (.of A)) hA φ)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
+    (hqc : IsQuasiCompact B (AlgebraicGeometry.Spec (.of A)) hA φ)
+    (hqs : IsQuasiSeparated B (AlgebraicGeometry.Spec (.of A)) hA φ)
     (hnot : ¬ X.IsRepresentable) :
     ∃ I : Ideal A, ¬ (quotientSpace A B hA φ I).IsRepresentable ∧
       ∀ I' : Ideal A, I < I' → (quotientSpace A B hA φ I').IsRepresentable := by
   classical
-  have hXqc : IsQuasiCompactSpace B (Spec (.of A)) hA X :=
+  have hXqc : IsQuasiCompactSpace B (AlgebraicGeometry.Spec (.of A)) hA X :=
     isQuasiCompactSpace_of_isQuasiCompact_toAffineBase A B hA φ hqc
-  have hXqs : IsAbsolutelyQuasiSeparated B (Spec (.of A)) hA B.contains_terminal X :=
+  have hXqs : IsAbsolutelyQuasiSeparated B (AlgebraicGeometry.Spec (.of A)) hA B.contains_terminal X :=
     isAbsolutelyQuasiSeparated_of_isQuasiSeparated_toAffineBase A B hA φ hX hqs
   refine exists_maximal_not_isRepresentable_quotientSpace_of_chainStep A B hA φ hnot ?_
   rintro c hc ⟨J₀, hJ₀⟩ hchain
@@ -829,7 +831,7 @@ theorem exists_maximal_not_isRepresentable_quotientSpace
     (DescentSituation.exists_isRepresentable_system_obj_of_isSiteSmall
       (quotientDescentSituation A B hA φ (fun i : ↥c => i.val) (fun _ _ h => h)
         hX hXqc hXqs ⟨J₀, hJ₀⟩)
-      (.of_mono fun {_ _} f => mono_of_isClosedImmersion B (Spec (.of A)) hA _
+      (.of_mono fun {_ _} f => mono_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hA _
         (isClosedImmersion_quotientSpaceDiagram_map A B hA
           (fun i : ↥c => i.val) (fun _ _ h => h) φ f)))
 
@@ -856,8 +858,8 @@ Over the terminal object `Spec A` the fibre product is a product, so this is
 `CategoryTheory.OverShriek.isRepresentable_relocalizeRestrict_iff`. -/
 theorem isRepresentable_quotientSpace_iff (I : Ideal A) :
     (quotientSpace A B hA φ I).IsRepresentable ↔
-      ((OverShriek.relocalizeRestrict (quotientBase A B hA I).hom).obj X).IsRepresentable := by
-  rw [OverShriek.isRepresentable_relocalizeRestrict_iff]
+      ((CategoryTheory.OverShriek.relocalizeRestrict (quotientBase A B hA I).hom).obj X).IsRepresentable := by
+  rw [CategoryTheory.OverShriek.isRepresentable_relocalizeRestrict_iff]
   constructor
   · intro h
     let : (quotientSpace A B hA φ I).IsRepresentable := h
@@ -872,14 +874,14 @@ statement as `AlgebraicGeometry.Space.exists_maximal_not_isRepresentable_quotien
 the fibre product over `Spec A`. The two readings agree by
 `AlgebraicGeometry.Space.isRepresentable_quotientSpace_iff`. -/
 theorem exists_maximal_not_isRepresentable_relocalizeRestrict
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
-    (hqc : IsQuasiCompact B (Spec (.of A)) hA φ)
-    (hqs : IsQuasiSeparated B (Spec (.of A)) hA φ)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
+    (hqc : IsQuasiCompact B (AlgebraicGeometry.Spec (.of A)) hA φ)
+    (hqs : IsQuasiSeparated B (AlgebraicGeometry.Spec (.of A)) hA φ)
     (hnot : ¬ X.IsRepresentable) :
     ∃ I : Ideal A,
-      ¬ ((OverShriek.relocalizeRestrict (quotientBase A B hA I).hom).obj X).IsRepresentable ∧
+      ¬ ((CategoryTheory.OverShriek.relocalizeRestrict (quotientBase A B hA I).hom).obj X).IsRepresentable ∧
         ∀ I' : Ideal A, I < I' →
-          ((OverShriek.relocalizeRestrict (quotientBase A B hA I').hom).obj X).IsRepresentable := by
+          ((CategoryTheory.OverShriek.relocalizeRestrict (quotientBase A B hA I').hom).obj X).IsRepresentable := by
   obtain ⟨I, hI, hI'⟩ :=
     exists_maximal_not_isRepresentable_quotientSpace A B hA φ hX hqc hqs hnot
   exact ⟨I, fun hcon => hI ((isRepresentable_quotientSpace_iff A B hA φ I).mpr hcon),
@@ -892,3 +894,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -74,16 +74,18 @@ topology of Stacks 04XL. That omission is inherited here, through
 * [Stacks Project, Tag 0CJV](https://stacks.math.columbia.edu/tag/0CJV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Thickenings
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An étale scheme over an algebraic space, as an object of its spaces-étale site.** A scheme
 `T` of the big fppf category over `S` together with an étale morphism `t` from its represented
@@ -103,10 +105,11 @@ theorem SpacesEtale.ofRepresentable_hom (Z : AlgebraicSpaces B S hS) (T : BigFpp
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CJV, the covering.** Let `ι : 𝒳 ⟶ 𝒳'` be a thickening of algebraic stacks over
 `S`, let `W` be an algebraic space over `S` and let `x : W ⟶ 𝒳` be a smooth 1-morphism. Let
@@ -130,7 +133,7 @@ theorem exists_etaleCovering_etaleSmoothLift
     (V₀ : AlgebraicSpaces B S hS) (p : V₀ ⟶ W)
     (hp : Space.IsSmooth B S hS p.hom)
     (hpsurj : Function.Surjective (Space.pointsMap B S hS V₀.obj p.hom))
-    (hlift : ∀ (T : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+    (hlift : ∀ (T : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
       ∀ (t : yoneda.obj T ⟶ W.obj) (ht : Space.IsEtale B S hS t),
         (∃ s : yoneda.obj T ⟶ V₀.obj, s ≫ p.hom = t) →
           ∃ ξ : EtaleSmoothLift B S hS ι hι W x hx,
@@ -151,13 +154,13 @@ theorem exists_etaleCovering_etaleSmoothLift
   -- Shrink each member to the affine opens of its underlying scheme.
   have haff : ∀ (j : J) (y : (BigFppfOver.toScheme B S hS).obj (T j)),
       ∃ (A : BigFppfOver B S hS) (m : A ⟶ T j),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
           Space.IsEtale B S hS (yoneda.map m) ∧
             y ∈ Set.range ((BigFppfOver.toScheme B S hS).map m) := by
     intro j y
-    obtain ⟨V, hV, hyV, -⟩ := exists_isAffineOpen_mem_and_subset
+    obtain ⟨V, hV, hyV, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
       (X := (BigFppfOver.toScheme B S hS).obj (T j)) (x := y) (U := ⊤) trivial
-    have hVaff : IsAffine V.toScheme := hV
+    have hVaff : AlgebraicGeometry.IsAffine V.toScheme := hV
     have hcontains : B.Contains V.toScheme :=
       Scheme.size_lt_of_isOpenImmersion V.ι (T j).left.property
     let cs : B.obj hcontains ⟶ (T j).left := B.inclusion.preimage
@@ -206,3 +209,4 @@ theorem exists_etaleCovering_etaleSmoothLift
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

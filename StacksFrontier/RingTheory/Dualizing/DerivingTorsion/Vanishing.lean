@@ -39,7 +39,8 @@ inclusion into `D(A)`, which is fully faithful.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -127,3 +128,4 @@ theorem localCohomology_isZero_of_isIso_smul
   exact IsZero.of_full_of_faithful_of_isZero ι X hzero
 
 end Dualizing
+end Stacks

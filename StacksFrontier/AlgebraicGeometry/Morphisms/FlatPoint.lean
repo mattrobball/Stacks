@@ -31,9 +31,11 @@ is flat and surjective, is `AlgebraicGeometry.FaithfullyFlat`.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 01U3 "part (1)" AlgebraicGeometry.IsFlatAt
 add_to_stacks 01U3 "part (2)" AlgebraicGeometry.IsFlatOverAt
@@ -53,19 +55,20 @@ add_to_stacks 0253 "(3) `f` flat, Mathlib's affine-local definition; it is flatn
 /-- A morphism of schemes is flat at `x`, as a morphism of the underlying ringed spaces, if and
 only if its map on local rings `O_{Y, f(x)} → O_{X, x}` is flat. -/
 @[stacks 0253 "(2) flat at `x` is flatness of the stalk map `O_{Y,f(x)} → O_{X,x}`"]
-public theorem isFlatAt_iff_flat_stalkMap {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) :
+public theorem isFlatAt_iff_flat_stalkMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) :
     IsFlatAt f.toLRSHom.toShHom x ↔ (f.stalkMap x).hom.Flat :=
   Iff.rfl
 
 /-- A morphism of schemes is flat if and only if it is flat at every point of its source. -/
 @[stacks 0253 "(3) flat is flat at every point of `X`"]
-public theorem flat_iff_forall_isFlatAt {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    Flat f ↔ ∀ x : X, IsFlatAt f.toLRSHom.toShHom x :=
-  Flat.iff_flat_stalkMap f
+public theorem flat_iff_forall_isFlatAt {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
+    AlgebraicGeometry.Flat f ↔ ∀ x : X, IsFlatAt f.toLRSHom.toShHom x :=
+  AlgebraicGeometry.Flat.iff_flat_stalkMap f
 
 /-- A morphism of schemes is faithfully flat if it is flat and surjective. -/
 @[stacks 0253 "(4) faithfully flat: flat and surjective"]
-public abbrev FaithfullyFlat {X Y : Scheme.{u}} (f : X ⟶ Y) : Prop :=
-  Flat f ∧ Surjective f
+public abbrev FaithfullyFlat {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) : Prop :=
+  AlgebraicGeometry.Flat f ∧ AlgebraicGeometry.Surjective f
 
 end AlgebraicGeometry
+end Stacks

@@ -136,15 +136,17 @@ the tower being over one site.
   for sheaves of modules.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicTopology Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.AlgebraicTopology Opposite Simplicial
 open Stacks.Sheaves.RingedToposModules (extendScalars extendRestrictScalarsAdjunction)
 
 universe u v w t
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   {A B D : Sheaf J CommRingCat.{max u v w}} (g : A ⟶ B) (h : B ⟶ D)
@@ -407,3 +409,4 @@ theorem exists_distTriang_cotangentComplexDerived_of_shortExact
 end CategoryTheory.Sheaf
 
 end
+end Stacks

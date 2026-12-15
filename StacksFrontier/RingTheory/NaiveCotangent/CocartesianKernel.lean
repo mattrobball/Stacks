@@ -45,6 +45,7 @@ that no global instance is imposed.
 * [The Stacks Project, Lemma 15.88.2 (0FV1)](https://stacks.math.columbia.edu/tag/0FV1)
 -/
 
+namespace Stacks
 open TensorProduct
 
 namespace NaiveCotangent
@@ -322,3 +323,4 @@ public theorem finite_projective_ker_naiveCotangent_baseChange_homology_negOne
     (Pc.defaultHom Pc').toExtensionHom hf hp
 
 end NaiveCotangent
+end Stacks

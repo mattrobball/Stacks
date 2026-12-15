@@ -37,12 +37,14 @@ is canonical: any two such pairs `(L, η)`, `(L', η')` are related by a unique 
 * [Stacks Project, Tag 09LK](https://stacks.math.columbia.edu/tag/09LK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
-open CategoryTheory.Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Category _root_.CategoryTheory.Limits
+open _root_.CategoryTheory.Pretriangulated
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 universe v u
 
@@ -74,7 +76,7 @@ def reflectorCompare
     (hη : ∀ (X Z : C) (f : Z ⟶ X) (g : L.obj X ⟶ Z⟦(1 : ℤ)⟧),
       Triangle.mk f (η.app X) g ∈ distTriang C → N Z)
     (hL' : ∀ X, N.rightOrthogonal (L'.obj X)) (X : C) : L.obj X ⟶ L'.obj X :=
-  ((N.bijective_precomp_of_distTriang_mem (η.app X) (hL' X) (hη X)).2 (η'.app X)).choose
+  (((ObjectProperty.bijective_precomp_of_distTriang_mem N (η.app X) (hL' X) (hη X))).2 (η'.app X)).choose
 
 @[reassoc (attr := simp)]
 lemma unit_comp_reflectorCompare
@@ -82,7 +84,7 @@ lemma unit_comp_reflectorCompare
       Triangle.mk f (η.app X) g ∈ distTriang C → N Z)
     (hL' : ∀ X, N.rightOrthogonal (L'.obj X)) (X : C) :
     η.app X ≫ reflectorCompare η η' hη hL' X = η'.app X :=
-  ((N.bijective_precomp_of_distTriang_mem (η.app X) (hL' X) (hη X)).2 (η'.app X)).choose_spec
+  (((ObjectProperty.bijective_precomp_of_distTriang_mem N (η.app X) (hL' X) (hη X))).2 (η'.app X)).choose_spec
 
 variable (hL : ∀ X, N.rightOrthogonal (L.obj X))
   (hη : ∀ (X Z : C) (f : Z ⟶ X) (g : L.obj X ⟶ Z⟦(1 : ℤ)⟧),
@@ -100,13 +102,13 @@ def reflectorIsoOfUnits : L ≅ L' :=
     (fun X ↦
       { hom := reflectorCompare η η' hη hL' X
         inv := reflectorCompare η' η hη' hL X
-        hom_inv_id := (N.bijective_precomp_of_distTriang_mem (η.app X) (hL X) (hη X)).1
+        hom_inv_id := ((ObjectProperty.bijective_precomp_of_distTriang_mem N (η.app X) (hL X) (hη X))).1
           ((unit_comp_reflectorCompare_assoc η η' hη hL' X _).trans
             ((unit_comp_reflectorCompare η' η hη' hL X).trans (comp_id _).symm))
-        inv_hom_id := (N.bijective_precomp_of_distTriang_mem (η'.app X) (hL' X) (hη' X)).1
+        inv_hom_id := ((ObjectProperty.bijective_precomp_of_distTriang_mem N (η'.app X) (hL' X) (hη' X))).1
           ((unit_comp_reflectorCompare_assoc η' η hη' hL X _).trans
             ((unit_comp_reflectorCompare η η' hη hL' X).trans (comp_id _).symm)) })
-    (fun {X Y} f ↦ (N.bijective_precomp_of_distTriang_mem (η.app X) (hL' Y) (hη X)).1
+    (fun {X Y} f ↦ ((ObjectProperty.bijective_precomp_of_distTriang_mem N (η.app X) (hL' Y) (hη X))).1
       (calc η.app X ≫ L.map f ≫ reflectorCompare η η' hη hL' Y
           = (η.app X ≫ L.map f) ≫ reflectorCompare η η' hη hL' Y := (assoc _ _ _).symm
         _ = ((𝟭 C).map f ≫ η.app Y) ≫ reflectorCompare η η' hη hL' Y :=
@@ -130,7 +132,7 @@ include hL hη hL' hη' in
 theorem eq_reflectorIsoOfUnits (τ : L ⟶ L') (hτ : ∀ X, η.app X ≫ τ.app X = η'.app X) :
     τ = (reflectorIsoOfUnits η η' hL hη hL' hη').hom := by
   ext X
-  exact (N.bijective_precomp_of_distTriang_mem (η.app X) (hL' X) (hη X)).1
+  exact ((ObjectProperty.bijective_precomp_of_distTriang_mem N (η.app X) (hL' X) (hη X))).1
     ((hτ X).trans (unit_comp_reflectorIsoOfUnits_hom η η' hL hη hL' hη' X).symm)
 
 end CategoryTheory.ObjectProperty
@@ -167,6 +169,7 @@ def derivedHomReflectorIsoOfIso (e : L ≅ L')
 end DGCategory
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 universe v
 
@@ -200,10 +203,11 @@ def derivedHomReflectorFunctorIso
       IsZero ((((DGCategory.yonedaDGFunctor (CochainComplex.dgCategory A)).onK) ⋙ L').obj X)) :
     derivedHomReflectorFunctor A K ≅ DGCategory.phiReflector A K L' hΦ' :=
   DGCategory.derivedHomReflectorIsoOfIso (CochainComplex.dgCategory A) K _ _ _
-    (ObjectProperty.reflectorIsoOfUnits (derivedHomReflectorEta A) η'
+    (CategoryTheory.ObjectProperty.reflectorIsoOfUnits (derivedHomReflectorEta A) η'
       (derivedHomReflector_local A) (derivedHomReflector_cone A) hL' hη')
     (derivedHomReflector_isZero A) hΦ'
 
 end CochainComplex
 
 end
+end Stacks

@@ -30,7 +30,7 @@ of an `O(U)`-bilinear map `A(U) →ₗ B(U) →ₗ N(U)` in the sense of Mathlib
 @[expose] public noncomputable section
 
 open CategoryTheory Limits CategoryTheory.Sheaf
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
 
 universe w v u
 
@@ -51,8 +51,8 @@ condition the rest of the section is phrased in, is shown to be exactly that, wi
 meaning given by an `O_X(U)`-linear map `F(U) -> Hom(G(U), H(U))`. Over an arbitrary site rather
 than only the opens of a ringed space"]
 theorem isBilinearPairing_iff_forall_exists_linearMap
-    (q : moduleSheaf (Tensor.ringSheaf O) A ⨯ moduleSheaf (Tensor.ringSheaf O) B ⟶
-      moduleSheaf (Tensor.ringSheaf O) N) :
+    (q : CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf O) A ⨯ CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf O) B ⟶
+      CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf O) N) :
     IsBilinearPairing (Tensor.ringSheaf O) q ↔
       ∀ U : Cᵒᵖ, ∃ φ : A.val.obj U →ₗ[(Tensor.ringSheaf O).obj.obj U]
           B.val.obj U →ₗ[(Tensor.ringSheaf O).obj.obj U] N.val.obj U,

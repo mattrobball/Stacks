@@ -145,20 +145,20 @@ public def cechNerveObjIsoSheafPower (K : Sheaf J (Type u)) (i : ℕ) :
 /-- The degree-`i` term of the complex `s(**Z**_•^♯)` of the Čech nerve of `K ⟶ *` is the free
 abelian sheaf on the self power `K^{i+1}`. -/
 public def freeCechObjIso (K : Sheaf J (Type u)) (i : ℕ) :
-    ((SimplicialObject.freeAbelianSheafComplexFunctor J).obj
+    ((CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj
         (Arrow.mk (terminal.from K).hom).cechNerve).X i ≅
-      (Presheaf.freeAbelianSheaf J).obj (sheafPower J K (i + 1)).obj :=
-  (Presheaf.freeAbelianSheaf J).mapIso (cechNerveObjIsoSheafPower J K i)
+      (CategoryTheory.Presheaf.freeAbelianSheaf J).obj (sheafPower J K (i + 1)).obj :=
+  (CategoryTheory.Presheaf.freeAbelianSheaf J).mapIso (cechNerveObjIsoSheafPower J K i)
 
 /-! ### Exactness -/
 
 /-- **Stacks 01GC.** The complex `s(**Z**_•^♯)` of the Čech nerve of a surjection of sheaves of
 sets is exact in positive degrees. -/
 public lemma freeCechExactAt (f : K ⟶ T) (hf : Sheaf.IsLocallySurjective f) (n : ℕ) (hn : 0 < n) :
-    ((SimplicialObject.freeAbelianSheafComplexFunctor J).obj (Arrow.mk f.hom).cechNerve).ExactAt
+    ((CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj (Arrow.mk f.hom).cechNerve).ExactAt
       n := by
   rw [HomologicalComplex.exactAt_iff_isZero_homology]
-  exact Presheaf.isZero_sheafHomology_cechNerve_of_isLocallySurjective J f.hom hf n hn
+  exact CategoryTheory.Presheaf.isZero_sheafHomology_cechNerve_of_isLocallySurjective J f.hom hf n hn
 
 /-! ### Degree zero -/
 
@@ -170,46 +170,46 @@ variable (f : K ⟶ T)
 abelian sheaf functor applied to the unique projection of the degree-zero Čech term followed by
 `f` itself. -/
 public def freeCechAugmentationZero :
-    ((SimplicialObject.freeAbelianSheafComplexFunctor J).obj (Arrow.mk f.hom).cechNerve).X 0 ⟶
-      (Presheaf.freeAbelianSheaf J).obj T.obj :=
-  (Presheaf.freeAbelianSheaf J).map (WidePullback.π (fun _ : Fin 1 => f.hom) 0) ≫
-    (Presheaf.freeAbelianSheaf J).map f.hom
+    ((CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj (Arrow.mk f.hom).cechNerve).X 0 ⟶
+      (CategoryTheory.Presheaf.freeAbelianSheaf J).obj T.obj :=
+  (CategoryTheory.Presheaf.freeAbelianSheaf J).map (WidePullback.π (fun _ : Fin 1 => f.hom) 0) ≫
+    (CategoryTheory.Presheaf.freeAbelianSheaf J).map f.hom
 
 /-- `freeCechAugmentationZero` is the degree-zero component of
 `CategoryTheory.Presheaf.cechNerveSheafAugmentation`, read as a morphism to the free abelian
 sheaf on the target: that component is the free abelian sheaf functor applied to the base map of
 the wide pullback, and the base map factors as the unique projection followed by `f`. -/
 public lemma cechNerveSheafAugmentation_f_zero_eq :
-    (Presheaf.cechNerveSheafAugmentation J f.hom).f 0 ≫
+    (CategoryTheory.Presheaf.cechNerveSheafAugmentation J f.hom).f 0 ≫
         (HomologicalComplex.singleObjXSelf (ComplexShape.down ℕ) 0
-          ((Presheaf.freeAbelianSheaf J).obj T.obj)).hom =
+          ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj T.obj)).hom =
       freeCechAugmentationZero J f := by
-  rw [Presheaf.cechNerveSheafAugmentation_f_zero_comp_singleObjXSelf_hom,
+  rw [CategoryTheory.Presheaf.cechNerveSheafAugmentation_f_zero_comp_singleObjXSelf_hom,
     ← WidePullback.π_arrow (fun _ : Fin 1 => f.hom) 0, Functor.map_comp]
   rfl
 
 /-- The degree-zero augmentation annihilates the incoming differential, hence descends through the
 degree-zero opcycles. -/
 public lemma d_comp_freeCechAugmentationZero (j : ℕ) :
-    ((SimplicialObject.freeAbelianSheafComplexFunctor J).obj (Arrow.mk f.hom).cechNerve).d j 0 ≫
+    ((CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj (Arrow.mk f.hom).cechNerve).d j 0 ≫
       freeCechAugmentationZero J f = 0 :=
-  Presheaf.d_comp_cechNerveSheafAugmentation_f_zero J f.hom
+  CategoryTheory.Presheaf.d_comp_cechNerveSheafAugmentation_f_zero J f.hom
     (cechNerveSheafAugmentation_f_zero_eq J f) j
 
 /-- The descent of the degree-zero augmentation through the degree-zero opcycles of the free
 abelian Čech complex of `f`. -/
 public def freeCechOpcyclesZeroDesc :
-    ((SimplicialObject.freeAbelianSheafComplexFunctor J).obj
+    ((CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj
         (Arrow.mk f.hom).cechNerve).opcycles 0 ⟶
-      (Presheaf.freeAbelianSheaf J).obj T.obj :=
-  ((SimplicialObject.freeAbelianSheafComplexFunctor J).obj
+      (CategoryTheory.Presheaf.freeAbelianSheaf J).obj T.obj :=
+  ((CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj
       (Arrow.mk f.hom).cechNerve).descOpcycles (freeCechAugmentationZero J f) 1 (by simp)
     (d_comp_freeCechAugmentationZero J f 1)
 
 /-- The defining property of `freeCechOpcyclesZeroDesc`: restricted to the degree-zero term of the
 complex it is the degree-zero augmentation. -/
 public lemma pOpcycles_comp_freeCechOpcyclesZeroDesc :
-    ((SimplicialObject.freeAbelianSheafComplexFunctor J).obj
+    ((CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj
           (Arrow.mk f.hom).cechNerve).pOpcycles 0 ≫ freeCechOpcyclesZeroDesc J f =
       freeCechAugmentationZero J f :=
   HomologicalComplex.p_descOpcycles _ _ _ _ _
@@ -223,9 +223,9 @@ homology, and `homologyι` in degree zero is invertible for a chain complex. -/
 public lemma isIso_freeCechOpcyclesZeroDesc (hf : Sheaf.IsLocallySurjective f) :
     IsIso (freeCechOpcyclesZeroDesc J f) :=
   @IsIso.of_isIso_comp_left _ _ _ _ _
-    (((SimplicialObject.freeAbelianSheafComplexFunctor J).obj
+    (((CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj
       (Arrow.mk f.hom).cechNerve).homologyι 0) (freeCechOpcyclesZeroDesc J f) inferInstance
-    (Presheaf.isIso_homologyι_descOpcycles_cechNerve_of_isLocallySurjective J f.hom hf
+    (CategoryTheory.Presheaf.isIso_homologyι_descOpcycles_cechNerve_of_isLocallySurjective J f.hom hf
       (cechNerveSheafAugmentation_f_zero_eq J f) 1 (by simp)
       (d_comp_freeCechAugmentationZero J f 1))
 
@@ -234,18 +234,18 @@ surjection `f` of sheaves of sets are the free abelian sheaf on the target of `f
 degree-zero augmentation; see `pOpcycles_comp_freeCechOpcyclesZeroDesc` for the compatibility with
 the degree-zero term of the complex. -/
 public def freeCechOpcyclesZeroIso (hf : Sheaf.IsLocallySurjective f) :
-    ((SimplicialObject.freeAbelianSheafComplexFunctor J).obj
+    ((CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj
         (Arrow.mk f.hom).cechNerve).opcycles 0 ≅
-      (Presheaf.freeAbelianSheaf J).obj T.obj :=
+      (CategoryTheory.Presheaf.freeAbelianSheaf J).obj T.obj :=
   @asIso _ _ _ _ (freeCechOpcyclesZeroDesc J f) (isIso_freeCechOpcyclesZeroDesc J f hf)
 
 /-- `freeCechOpcyclesZeroIso`, read on the degree-zero term of the complex, is the free abelian
 sheaf functor applied to the unique projection of the degree-zero Čech term followed by `f`. -/
 public lemma pOpcycles_comp_freeCechOpcyclesZeroIso_hom (hf : Sheaf.IsLocallySurjective f) :
-    ((SimplicialObject.freeAbelianSheafComplexFunctor J).obj
+    ((CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj
           (Arrow.mk f.hom).cechNerve).pOpcycles 0 ≫ (freeCechOpcyclesZeroIso J f hf).hom =
-      (Presheaf.freeAbelianSheaf J).map (WidePullback.π (fun _ : Fin 1 => f.hom) 0) ≫
-        (Presheaf.freeAbelianSheaf J).map f.hom :=
+      (CategoryTheory.Presheaf.freeAbelianSheaf J).map (WidePullback.π (fun _ : Fin 1 => f.hom) 0) ≫
+        (CategoryTheory.Presheaf.freeAbelianSheaf J).map f.hom :=
   pOpcycles_comp_freeCechOpcyclesZeroDesc J f
 
 end Zero

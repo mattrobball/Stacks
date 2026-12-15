@@ -34,9 +34,10 @@ on cochain complexes whose components are the identity on sections
 * `AlgebraicGeometry.RingedSite.derivedOverMapComp_hom_app_derivedOverMapIdIso`: the unit law.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -60,6 +61,7 @@ macro "fixes_sections" : tactic => `(tactic| repeat' (first
   | exact fun _ _ => HEq.rfl))
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -144,13 +146,13 @@ macro_rules
 restrictions of sheaves of modules.** -/
 theorem derivedOverMapComp_hom_isInducedBy {U V W : X.C} {f : V ⟶ U} {g : W ⟶ V} {h : W ⟶ U}
     (e : g ≫ f = h) :
-    NatTrans.IsInducedBy (X.derivedOverMapFactors h)
-      (Functor.compFactorization (X.derivedOverMapFactors f) (X.derivedOverMapFactors g))
+    CategoryTheory.NatTrans.IsInducedBy (X.derivedOverMapFactors h)
+      (CategoryTheory.Functor.compFactorization (X.derivedOverMapFactors f) (X.derivedOverMapFactors g))
       (derivedOverMapComp.{0} X e).hom
       (Functor.mapHomologicalComplexCompIso (X.overMapCompInv e).symm
         (ComplexShape.up ℤ)).inv := by
   intro C
-  simp only [Functor.compFactorization_hom_app]
+  simp only [CategoryTheory.Functor.compFactorization_hom_app]
   simp only [derivedOverMapComp, Iso.symm_hom, Localization.liftNatIso_inv,
     Localization.liftNatTrans_app, Localization.Lifting.iso, Iso.trans_inv,
     NatTrans.comp_app, Functor.isoWhiskerRight_inv, Functor.isoWhiskerLeft_inv,
@@ -170,12 +172,12 @@ theorem isInducedBy_ext_of_fixesSections {𝒜 : Type*} [Category 𝒜] [Abelian
     {F₀ G₀ : CochainComplex 𝒜 ℤ ⥤ CochainComplex (SheafOfModules.{u} R) ℤ}
     {ΦF : DerivedCategory.Q ⋙ F ≅ F₀ ⋙ L₂}
     {ΦG : DerivedCategory.Q ⋙ G ≅ G₀ ⋙ L₂} {γ γ' : F ⟶ G} {γ₀ γ₀' : F₀ ⟶ G₀}
-    (h : NatTrans.IsInducedBy ΦF ΦG γ γ₀) (h' : NatTrans.IsInducedBy ΦF ΦG γ' γ₀')
+    (h : CategoryTheory.NatTrans.IsInducedBy ΦF ΦG γ γ₀) (h' : CategoryTheory.NatTrans.IsInducedBy ΦF ΦG γ' γ₀')
     (hγ₀ : ∀ (K : CochainComplex 𝒜 ℤ) (p : ℤ), SheafOfModules.FixesSections ((γ₀.app K).f p))
     (hγ₀' : ∀ (K : CochainComplex 𝒜 ℤ) (p : ℤ),
       SheafOfModules.FixesSections ((γ₀'.app K).f p)) :
     γ = γ' :=
-  NatTrans.IsInducedBy.ext_of_eq (HomologicalComplex.quasiIso _ (ComplexShape.up ℤ)) h h'
+  CategoryTheory.NatTrans.IsInducedBy.ext_of_eq (HomologicalComplex.quasiIso _ (ComplexShape.up ℤ)) h h'
     (NatTrans.ext (funext fun K => HomologicalComplex.hom_ext _ _ fun p =>
       SheafOfModules.FixesSections.ext (hγ₀ K p) (hγ₀' K p)))
 
@@ -192,9 +194,9 @@ theorem derivedOverMapComp_assoc {U V W Z : X.C} (g : V ⟶ U) (h : W ⟶ V) (k 
   have hL := (X.derivedOverMapComp_hom_isInducedBy e₃).comp
     ((X.derivedOverMapComp_hom_isInducedBy e₁).whiskerRight (X.derivedOverMapFactors k))
   have hR := ((X.derivedOverMapComp_hom_isInducedBy e₄).comp
-    (NatTrans.IsInducedBy.whiskerLeft (X.derivedOverMapFactors g)
+    (CategoryTheory.NatTrans.IsInducedBy.whiskerLeft (X.derivedOverMapFactors g)
       (X.derivedOverMapComp_hom_isInducedBy e₂))).comp
-    (NatTrans.IsInducedBy.associator_inv (X.derivedOverMapFactors g) (X.derivedOverMapFactors h)
+    (CategoryTheory.NatTrans.IsInducedBy.associator_inv (X.derivedOverMapFactors g) (X.derivedOverMapFactors h)
       (X.derivedOverMapFactors k))
   have := isInducedBy_ext_of_fixesSections hL hR
     (fun K p => by simp_fixesSections; fixes_sections)
@@ -210,13 +212,13 @@ abbrev derivedIdFactorization (𝒜 : Type*) [Category 𝒜] [Abelian 𝒜] [Has
 /-- The right unitor of a functor `F` into a derived category is induced by the right unitor of a
 functor `F₀` on cochain complexes inducing it, through the factorization `derivedIdFactorization`
 of the identity. -/
-theorem _root_.CategoryTheory.NatTrans.IsInducedBy.rightUnitor_hom {𝒜 : Type*} [Category 𝒜]
+theorem _root_.Stacks.CategoryTheory.NatTrans.IsInducedBy.rightUnitor_hom {𝒜 : Type*} [Category 𝒜]
     [Abelian 𝒜] [HasDerivedCategory 𝒜] {D₁ C₁ : Type*} [Category D₁] [Category C₁]
     {L₁ : C₁ ⥤ D₁} {F : D₁ ⥤ DerivedCategory 𝒜} {F₀ : C₁ ⥤ CochainComplex 𝒜 ℤ}
     (ΦF : L₁ ⋙ F ≅ F₀ ⋙ DerivedCategory.Q) :
-    NatTrans.IsInducedBy (Functor.compFactorization ΦF (derivedIdFactorization 𝒜)) ΦF
+    CategoryTheory.NatTrans.IsInducedBy (CategoryTheory.Functor.compFactorization ΦF (derivedIdFactorization 𝒜)) ΦF
       (Functor.rightUnitor F).hom (Functor.rightUnitor F₀).hom := fun c => by
-  simp [Functor.compFactorization_hom_app]
+  simp [CategoryTheory.Functor.compFactorization_hom_app]
 
 /-- Restriction of complexes of sheaves of modules along an identity arrow is the identity. -/
 def overMapIdComplexIso (U : X.C) :
@@ -236,15 +238,15 @@ theorem overMapIdIso_hom_app_fixesSections (U : X.C)
 
 /-- **Derived restriction along an identity arrow is the identity functor.** -/
 def derivedOverMapIdIso (U : X.C) : derivedOverMap.{0} X (𝟙 U) ≅ 𝟭 _ :=
-  NatIso.liftAlong (HomologicalComplex.quasiIso _ (ComplexShape.up ℤ))
+  CategoryTheory.NatIso.liftAlong (HomologicalComplex.quasiIso _ (ComplexShape.up ℤ))
     (X.derivedOverMapFactors (𝟙 U)) (derivedIdFactorization _) (X.overMapIdComplexIso U)
 
 /-- The identification `X.derivedOverMapIdIso U` of derived restriction along `𝟙 U` with the
 identity is induced by the identification `X.overMapIdComplexIso U` on cochain complexes. -/
 theorem derivedOverMapIdIso_hom_isInducedBy (U : X.C) :
-    NatTrans.IsInducedBy (X.derivedOverMapFactors (𝟙 U)) (derivedIdFactorization _)
+    CategoryTheory.NatTrans.IsInducedBy (X.derivedOverMapFactors (𝟙 U)) (derivedIdFactorization _)
       (X.derivedOverMapIdIso U).hom (X.overMapIdComplexIso U).hom :=
-  NatTrans.isInducedBy_liftAlong _ _ _ _
+  CategoryTheory.NatTrans.isInducedBy_liftAlong _ _ _ _
 
 /-- **The unit law for the comparisons of derived restrictions.** Restricting along `f` and then
 along the identity, compared with restriction along `f` through the comparison of the composite
@@ -254,10 +256,10 @@ theorem derivedOverMapComp_hom_app_derivedOverMapIdIso {U V : X.C} (f : V ⟶ U)
     (derivedOverMapComp.{0} X e).hom.app E ≫
         (X.derivedOverMapIdIso V).hom.app ((derivedOverMap.{0} X f).obj E) = 𝟙 _ := by
   have hL := ((X.derivedOverMapComp_hom_isInducedBy e).comp
-    (NatTrans.IsInducedBy.whiskerLeft (X.derivedOverMapFactors f)
+    (CategoryTheory.NatTrans.IsInducedBy.whiskerLeft (X.derivedOverMapFactors f)
       (X.derivedOverMapIdIso_hom_isInducedBy V))).comp
-    (NatTrans.IsInducedBy.rightUnitor_hom (X.derivedOverMapFactors f))
-  have := isInducedBy_ext_of_fixesSections hL NatTrans.IsInducedBy.id
+    (CategoryTheory.NatTrans.IsInducedBy.rightUnitor_hom (X.derivedOverMapFactors f))
+  have := isInducedBy_ext_of_fixesSections hL CategoryTheory.NatTrans.IsInducedBy.id
     (fun K p => by
       simp_fixesSections
       simp only [overMapIdComplexIso, Iso.trans_hom, NatTrans.comp_app,
@@ -271,3 +273,4 @@ theorem derivedOverMapComp_hom_app_derivedOverMapIdIso {U V : X.C} (f : V ⟶ U)
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

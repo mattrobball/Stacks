@@ -146,14 +146,16 @@ comparison is not proved here either.
 * [Stacks Project, Tag 01O4](https://stacks.math.columbia.edu/tag/01O4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.AlgebraicGeometry.ProjRepresentsF1
 open Stacks.AlgebraicGeometry.RelativeProjTwists
 open Stacks.AlgebraicGeometry.RelativeProjInvertibleMorphism
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -169,7 +171,7 @@ those restrictions under base change.
 The subfunctor is not a free parameter: `mem_locus_iff_locus_eq_top` pins it to the open `U(ψ)`
 of `points`, and at most one subfunctor has that property.  See the module docstring for why the
 family of restrictions of `ψ` is carried rather than cut out of a global `ψ`. -/
-public structure InvertibleQuotientLocus {B : BigFppfSite.{u}} {S : Scheme.{u}}
+public structure InvertibleQuotientLocus {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {Y Proj : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {π : Proj ⟶ Y}
     (d : RelativeProjPoints B S hS π) (TA : TensorAlgebras.{u})
     (i : TensorAlgebraPullbackIsos.{u} TA) (X : BigFppfOver B S hS)
@@ -196,7 +198,7 @@ public structure InvertibleQuotientLocus {B : BigFppfSite.{u}} {S : Scheme.{u}}
 
 namespace InvertibleQuotientLocus
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Y Proj : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {π : Proj ⟶ Y}
     {d : RelativeProjPoints B S hS π} {TA : TensorAlgebras.{u}}
     {i : TensorAlgebraPullbackIsos.{u} TA}
@@ -323,3 +325,4 @@ end InvertibleQuotientLocus
 end AlgebraicGeometry.Space
 
 end
+end Stacks

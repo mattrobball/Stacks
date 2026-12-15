@@ -126,9 +126,9 @@ theorem exists_isZero_rightDerivedPlus_projectiveTwist :
       ∀ F : SheafOfModules.{u} (projectiveSpaceOverRing n (CommRingCat.of R)).ringCatSheaf,
         SheafOfModules.IsQuasicoherent
           (R := (projectiveSpaceOverRing n (CommRingCat.of R)).ringCatSheaf) F → ∀ d : ℤ,
-          IsZero (((Scheme.Modules.pushforward
+          IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward
             (projectiveSpaceOverRing n (CommRingCat.of R) ↘ Spec (CommRingCat.of R)
-              )).rightDerivedPlus p).obj (projectiveTwist n F d)) := by
+              )) p)).obj (projectiveTwist n F d)) := by
   have := AlgebraicGeometry.isProper_projectiveSpaceOver n (Spec (CommRingCat.of R))
   obtain ⟨m, hm⟩ :=
     Tag01XJUniformVanishing.exists_isZero_rightDerived_pushforward_of_isAffine
@@ -161,7 +161,7 @@ theorem hasUniformProjectiveTwistBound :
   obtain ⟨e, he⟩ := exists_isZero_hgroup_projectiveTwist.{u} (R := R) n
   refine ⟨e, fun p hp F hF d ↦ he p hp F ?_ d⟩
   have := hF
-  exact _root_.isQuasicoherent_of_isCoherent F
+  exact isQuasicoherent_of_isCoherent F
 
 /-! ### Coherence of the twisting sheaves -/
 
@@ -177,7 +177,7 @@ theorem isLocallyNoetherian_projectiveSpaceOverRing :
 /-- **`𝒪_{ℙⁿ_R}(k)` is coherent** for a Noetherian ring `R`, for every `k : ℤ`. -/
 @[sga "6 I 3.6" "special case"]
 theorem isCoherent_projectiveTwistingSheaf (k : ℤ) :
-    _root_.SheafOfModules.IsCoherent (projectiveTwistingSheaf (R := R) n k) :=
+    Root.SheafOfModules.IsCoherent (projectiveTwistingSheaf (R := R) n k) :=
   have := isLocallyNoetherian_projectiveSpaceOverRing.{u} (R := R) n
   @CoherenceCriteria.isCoherent_of_isInvertible _ this _
     (TwistFlatness.isInvertible_projectiveTwistingSheaf n k)
@@ -202,7 +202,7 @@ sheaves.** For `R` Noetherian, `ℱ` coherent on `ℙⁿ_R` and `i > 0`, `Hⁱ(�
 theorem isZero_cohomology_high_twist_of_serre
     (hquot : ProjectiveSerreDevissage.HasProjectiveTwistQuotients (R := R) n)
     (hvan : ProjectiveSerreDevissage.HasEventuallyAcyclicProjectiveTwists (R := R) n ⊤)
-    (F : (projectiveSpaceOverRing n (CommRingCat.of R)).Modules) [hF : F.IsCoherent]
+    (F : (projectiveSpaceOverRing n (CommRingCat.of R)).Modules) [hF : (Root.SheafOfModules.IsCoherent F)]
     (i : ℕ) (hi : 0 < i) :
     ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d →
       IsZero (Hgroup (projectiveSpaceOverRing n (CommRingCat.of R)).ringCatSheaf ⊤ i
@@ -214,7 +214,7 @@ theorem isZero_cohomology_high_twist_of_serre
 example {S : Type u} [CommRing S] [IsNoetherianRing S] (m : ℕ)
     (hquot : ProjectiveSerreDevissage.HasProjectiveTwistQuotients (R := S) m)
     (hvan : ProjectiveSerreDevissage.HasEventuallyAcyclicProjectiveTwists (R := S) m ⊤)
-    (G : (projectiveSpaceOverRing m (CommRingCat.of S)).Modules) [G.IsCoherent]
+    (G : (projectiveSpaceOverRing m (CommRingCat.of S)).Modules) [(Root.SheafOfModules.IsCoherent G)]
     (j : ℕ) (hj : 0 < j) :
     ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d →
       IsZero (Hgroup (projectiveSpaceOverRing m (CommRingCat.of S)).ringCatSheaf ⊤ j

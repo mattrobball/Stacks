@@ -81,15 +81,17 @@ check.
 * [Stacks Project, Tag 0H2X](https://stacks.math.columbia.edu/tag/0H2X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing Opposite
+open _root_.CategoryTheory _root_.IsLocalRing Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
   (x : points B S hS X)
 
@@ -237,7 +239,7 @@ theorem exists_isLocalHom_henselianLocalRing_to_etaleLocalRing
     (chartStalkToEtaleLocalRing B S hS hX (V.smallEtaleNeighborhood xbar hxbar)
       (chartPoint_smallEtaleNeighborhood B S hS X hX V xbar hxbar)).toAlgebra
   let hH := henselianLocalRing_isHenselization B S hS X hX x hdec V
-  let hR : IsHenselization (V.scheme.left.obj.presheaf.stalk V.point)
+  let hR : IsLocalRing.IsHenselization (V.scheme.left.obj.presheaf.stalk V.point)
       (SeparableClosure (ResidueField (V.scheme.left.obj.presheaf.stalk V.point)))
       (etaleLocalRing B S hS X xbar : Type (u + 1)) :=
     isHenselization_chartStalkToEtaleLocalRing B S hS hX
@@ -245,23 +247,23 @@ theorem exists_isLocalHom_henselianLocalRing_to_etaleLocalRing
       (chartPoint_smallEtaleNeighborhood B S hS X hX V xbar hxbar)
   let : IsLocalHom (algebraMap (V.scheme.left.obj.presheaf.stalk V.point)
       (henselianLocalRing B S hS X hX x hdec : Type (u + 1))) :=
-    IsHenselization.isLocalHom
+    IsLocalRing.IsHenselization.isLocalHom
       (L := ResidueField (V.scheme.left.obj.presheaf.stalk V.point))
   let : IsLocalHom (algebraMap (V.scheme.left.obj.presheaf.stalk V.point)
       (etaleLocalRing B S hS X xbar : Type (u + 1))) :=
-    IsHenselization.isLocalHom
+    IsLocalRing.IsHenselization.isLocalHom
       (L := SeparableClosure (ResidueField (V.scheme.left.obj.presheaf.stalk V.point)))
   let : HenselianLocalRing (etaleLocalRing B S hS X xbar : Type (u + 1)) :=
-    IsHenselization.henselian
+    IsLocalRing.IsHenselization.henselian
       (L := SeparableClosure (ResidueField (V.scheme.left.obj.presheaf.stalk V.point)))
       (R := V.scheme.left.obj.presheaf.stalk V.point)
   obtain ⟨k, hk, -⟩ := StacksDraft.existsUnique_isLocalHom_of_indEtale
     (A := V.scheme.left.obj.presheaf.stalk V.point)
     (B := (henselianLocalRing B S hS X hX x hdec : Type (u + 1)))
     (C := (etaleLocalRing B S hS X xbar : Type (u + 1)))
-    (IsHenselization.ind_etale
+    (IsLocalRing.IsHenselization.ind_etale
       (L := ResidueField (V.scheme.left.obj.presheaf.stalk V.point)))
-    (IsHenselization.residueField_map_bijective
+    (IsLocalRing.IsHenselization.residueField_map_bijective
       (R := V.scheme.left.obj.presheaf.stalk V.point)
       (Rh := (henselianLocalRing B S hS X hX x hdec : Type (u + 1)))).2
   exact ⟨k.toRingHom, ⟨fun a ha ↦ hk.map_nonunit a ha⟩, fun r ↦ k.commutes r⟩
@@ -320,3 +322,4 @@ theorem PrimeDivisor.henselianToEtaleLocalRing_stalkToHenselianLocalRing_chart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

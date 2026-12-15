@@ -104,15 +104,15 @@ public theorem exists_isPullback_of_isPullback_restrict {Y G : Scheme.{u}} [IsLo
     (hdepth : ∀ y : Y, y ∉ V' →
       (2 : ℕ∞) ≤ Module.depth (Y.presheaf.stalk y) (maximalIdeal (Y.presheaf.stalk y))
         (Y.presheaf.stalk y))
-    (W : FiniteEtaleOver V.toScheme) (f : G ⟶ Y) [IsFinite f]
-    (c' : ((finiteEtaleBaseChange (Y.homOfLE hVV)).obj W).left ⟶ G)
-    (hc' : IsPullback ((finiteEtaleBaseChange (Y.homOfLE hVV)).obj W).hom c' V'.ι f)
+    (W : AlgebraicGeometry.FiniteEtaleOver V.toScheme) (f : G ⟶ Y) [IsFinite f]
+    (c' : ((AlgebraicGeometry.finiteEtaleBaseChange (Y.homOfLE hVV)).obj W).left ⟶ G)
+    (hc' : IsPullback ((AlgebraicGeometry.finiteEtaleBaseChange (Y.homOfLE hVV)).obj W).hom c' V'.ι f)
     (hdepthG : ∀ y : G, f y ∉ V' →
       (2 : ℕ∞) ≤ Module.depth (G.presheaf.stalk y) (maximalIdeal (G.presheaf.stalk y))
         (G.presheaf.stalk y)) :
     ∃ c : W.left ⟶ G, IsPullback W.hom c V.ι f := by
   classical
-  let W' := (finiteEtaleBaseChange (Y.homOfLE hVV)).obj W
+  let W' := (AlgebraicGeometry.finiteEtaleBaseChange (Y.homOfLE hVV)).obj W
   have : IsFinite W.hom := W.prop.1
   have : Etale W.hom := W.prop.2
   have : IsFinite W'.hom := W'.prop.1
@@ -142,9 +142,9 @@ public theorem exists_isPullback_of_isPullback_restrict {Y G : Scheme.{u}} [IsLo
   let cW := extendedEtaleCoverMap V.ι W.hom hdV
   have hE : IsPullback W.hom cW V.ι E.toBase := extendedEtaleCoverMap_isPullback V.ι W.hom hdV
   have : IsOpenImmersion cW := MorphismProperty.of_isPullback hE inferInstance
-  have hA : IsPullback (finiteEtaleBaseChangeProj (Y.homOfLE hVV) W) W'.hom W.hom
+  have hA : IsPullback (AlgebraicGeometry.finiteEtaleBaseChangeProj (Y.homOfLE hVV) W) W'.hom W.hom
       (Y.homOfLE hVV) := IsPullback.of_hasPullback W.hom (Y.homOfLE hVV)
-  have hE' : IsPullback W'.hom (finiteEtaleBaseChangeProj (Y.homOfLE hVV) W ≫ cW) V'.ι
+  have hE' : IsPullback W'.hom (AlgebraicGeometry.finiteEtaleBaseChangeProj (Y.homOfLE hVV) W ≫ cW) V'.ι
       E.toBase := by
     have := (hA.paste_horiz hE.flip).flip
     rwa [Scheme.homOfLE_ι] at this
@@ -201,11 +201,11 @@ private theorem isPullback_of_iso_left {C : Type*} [Category C] {P P' X Y Z : C}
 then `g : E ⟶ Y` is étale at every point above `U`. -/
 private theorem etaleAt_of_mem_of_isPullback {Y E W : Scheme.{u}} (U : Y.Opens) (a : W ⟶ U.toScheme)
     (c : W ⟶ E) (g : E ⟶ Y) [Etale a] [IsOpenImmersion c] (h : IsPullback a c U.ι g) (y : E)
-    (hy : g y ∈ U) : EtaleAt g y := by
+    (hy : g y ∈ U) : AlgebraicGeometry.EtaleAt g y := by
   obtain ⟨w, -, rfl⟩ := Scheme.exists_preimage_of_isPullback h (⟨g y, hy⟩ : U.toScheme) y rfl
   refine ExtendedEtaleFold.etaleAt_of_etaleAt_isOpenImmersion_comp c g w ?_
   rw [← h.w]
-  exact (etale_iff_forall_etaleAt _).1 inferInstance w
+  exact (AlgebraicGeometry.etale_iff_forall_etaleAt _).1 inferInstance w
 
 open ExtendedEtaleFold Stacks.RelativeSpec Stacks.Algebraization in
 /-- **Essential surjectivity in [Stacks, Tag 0EYA].** Let `(A, 𝔪)` be a Noetherian local ring of
@@ -222,7 +222,7 @@ public theorem essSurj_finiteEtaleBaseChange_mvPowerSeries (A : Type u) [CommRin
     (hV₂ : ∀ q : PrimeSpectrum (MvPowerSeries (Fin d) A),
       q.asIdeal = Ideal.map (MvPowerSeries.C : A →+* MvPowerSeries (Fin d) A)
         (maximalIdeal A) → q ∈ V) :
-    (finiteEtaleBaseChange V.ι).EssSurj := by
+    (AlgebraicGeometry.finiteEtaleBaseChange V.ι).EssSurj := by
   classical
   refine ⟨fun W => ?_⟩
   let B := MvPowerSeries (Fin d) A
@@ -254,8 +254,8 @@ public theorem essSurj_finiteEtaleBaseChange_mvPowerSeries (A : Type u) [CommRin
     ext x
     exact hmemU₀ x
   obtain ⟨hFF⟩ := fullyFaithful_finiteEtaleBaseChange_restrict_mvPowerSeries A d hd hdepth V' hU₀
-  let W' := (finiteEtaleBaseChange (Y.homOfLE hVV)).obj W
-  let W₀ := (finiteEtaleBaseChange (s ∣_ V')).obj W'
+  let W' := (AlgebraicGeometry.finiteEtaleBaseChange (Y.homOfLE hVV)).obj W
+  let W₀ := (AlgebraicGeometry.finiteEtaleBaseChange (s ∣_ V')).obj W'
   have : IsFinite W₀.hom := W₀.prop.1
   have : Etale W₀.hom := W₀.prop.2
   have hle : V' ≤ p ⁻¹ᵁ U₀ := fun y hy => by
@@ -267,10 +267,10 @@ public theorem essSurj_finiteEtaleBaseChange_mvPowerSeries (A : Type u) [CommRin
   have hsq : (s ∣_ V') ≫ q = 𝟙 U₀.toScheme := by
     rw [← cancel_mono U₀.ι, Category.assoc, hq, ← Category.assoc, morphismRestrict_ι,
       Category.assoc, hsp, Category.comp_id, Category.id_comp]
-  let W'' := (finiteEtaleBaseChange q).obj W₀
-  let eI : (finiteEtaleBaseChange (s ∣_ V')).obj W'' ≅ W₀ :=
-    ((finiteEtaleBaseChangeComp (s ∣_ V') q (𝟙 _) hsq.symm).app W₀).symm ≪≫
-      finiteEtaleBaseChangeId.app W₀
+  let W'' := (AlgebraicGeometry.finiteEtaleBaseChange q).obj W₀
+  let eI : (AlgebraicGeometry.finiteEtaleBaseChange (s ∣_ V')).obj W'' ≅ W₀ :=
+    ((AlgebraicGeometry.finiteEtaleBaseChangeComp (s ∣_ V') q (𝟙 _) hsq.symm).app W₀).symm ≪≫
+      AlgebraicGeometry.finiteEtaleBaseChangeId.app W₀
   let e : W'' ≅ W' := hFF.preimageIso eI
   have hdX : ∀ x : X, x ∉ (U₀.ι.opensRange : Set X) →
       (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x) (maximalIdeal (X.presheaf.stalk x))
@@ -306,12 +306,12 @@ public theorem essSurj_finiteEtaleBaseChange_mvPowerSeries (A : Type u) [CommRin
   have : Flat gfst := MorphismProperty.of_isPullback hG.flip inferInstance
   have : IsLocallyNoetherian Y := inferInstance
   have : IsLocallyNoetherian G := LocallyOfFiniteType.isLocallyNoetherian g
-  have hW'' : IsPullback (finiteEtaleBaseChangeProj q W₀) W''.hom W₀.hom q :=
+  have hW'' : IsPullback (AlgebraicGeometry.finiteEtaleBaseChangeProj q W₀) W''.hom W₀.hom q :=
     IsPullback.of_hasPullback W₀.hom q
   have hrect := hW''.paste_horiz hE₀.flip
   rw [hq] at hrect
   have hS := (IsPullback.of_right' hrect hG).flip
-  let k : W''.left ⟶ G := hG.lift (finiteEtaleBaseChangeProj q W₀ ≫ c₀) (W''.hom ≫ V'.ι)
+  let k : W''.left ⟶ G := hG.lift (AlgebraicGeometry.finiteEtaleBaseChangeProj q W₀ ≫ c₀) (W''.hom ≫ V'.ι)
     (by rw [hrect.w, Category.assoc])
   change IsPullback W''.hom k V'.ι g at hS
   let eL : W''.left ≅ W'.left := (MorphismProperty.Over.forget _ _ _ ⋙ Over.forget _).mapIso e
@@ -335,7 +335,7 @@ public theorem essSurj_finiteEtaleBaseChange_mvPowerSeries (A : Type u) [CommRin
   have : IsFinite W.hom := W.prop.1
   have : Etale W.hom := W.prop.2
   have : IsOpenImmersion c := MorphismProperty.of_isPullback hc inferInstance
-  have hetG : ∀ y : G, g y ∈ V → EtaleAt g y := etaleAt_of_mem_of_isPullback V W.hom c g hc
+  have hetG : ∀ y : G, g y ∈ V → AlgebraicGeometry.EtaleAt g y := etaleAt_of_mem_of_isPullback V W.hom c g hc
   have hker := MvPowerSeries.ker_map_of_fg (σ := Fin d) (residue A)
     (by rw [IsLocalRing.ker_residue]; exact (maximalIdeal A).fg_of_isNoetherianRing)
   rw [IsLocalRing.ker_residue] at hker
@@ -352,7 +352,7 @@ public theorem essSurj_finiteEtaleBaseChange_mvPowerSeries (A : Type u) [CommRin
       (MvPowerSeries.C : A →+* B) = maximalIdeal A
     exact ((maximalIdeal.isMaximal A).eq_of_le (Ideal.IsPrime.comap _).ne_top
       Ideal.le_comap_map).symm
-  have hetZ : ∀ z : E₀.scheme, EtaleAt f₀ z := by
+  have hetZ : ∀ z : E₀.scheme, AlgebraicGeometry.EtaleAt f₀ z := by
     intro z
     by_cases hz : f₀ z ∈ U₀
     · exact etaleAt_of_mem_of_isPullback U₀ W₀.hom c₀ f₀ hE₀ z hz
@@ -360,12 +360,12 @@ public theorem essSurj_finiteEtaleBaseChange_mvPowerSeries (A : Type u) [CommRin
         rw [hpP]
         exact not_not.1 fun h => hz ((hmemU₀ _).2 h)
       obtain ⟨y, hy1, hy2⟩ := Scheme.Pullback.exists_preimage_pullback z P hz'
-      have hy := (etaleAt_iff_of_isPullback hG (Or.inr hpflat) y).2
+      have hy := (AlgebraicGeometry.etaleAt_iff_of_isPullback hG (Or.inr hpflat) y).2
         (hetG y (by rw [show g y = P from hy2]; exact hPV))
       rwa [show gfst y = z from hy1] at hy
-  have : Etale f₀ := (etale_iff_forall_etaleAt f₀).2 hetZ
-  let F : FiniteEtaleOver X := MorphismProperty.Over.mk ⊤ f₀ ⟨inferInstance, inferInstance⟩
-  refine ⟨(finiteEtaleBaseChange p).obj F, ⟨?_⟩⟩
+  have : Etale f₀ := (AlgebraicGeometry.etale_iff_forall_etaleAt f₀).2 hetZ
+  let F : AlgebraicGeometry.FiniteEtaleOver X := MorphismProperty.Over.mk ⊤ f₀ ⟨inferInstance, inferInstance⟩
+  refine ⟨(AlgebraicGeometry.finiteEtaleBaseChange p).obj F, ⟨?_⟩⟩
   exact MorphismProperty.Over.isoMk hc.flip.isoPullback.symm hc.flip.isoPullback_inv_snd
 
 /-! ### Étaleness of a finite extension over a power series ring -/
@@ -388,7 +388,7 @@ public theorem etale_of_etaleAt_of_two_le_depth_mvPowerSeries (A : Type u) [Comm
       q.asIdeal = Ideal.map (MvPowerSeries.C : A →+* MvPowerSeries (Fin d) A)
         (maximalIdeal A) → q ∈ V)
     {E : Scheme.{u}} (f : E ⟶ Spec (.of (MvPowerSeries (Fin d) A))) [IsFinite f]
-    (het : ∀ e : E, f e ∈ V → EtaleAt f e)
+    (het : ∀ e : E, f e ∈ V → AlgebraicGeometry.EtaleAt f e)
     (hdE : ∀ e : E, f e ∉ V →
       (2 : ℕ∞) ≤ Module.depth (E.presheaf.stalk e) (maximalIdeal (E.presheaf.stalk e))
         (E.presheaf.stalk e)) :
@@ -399,7 +399,7 @@ public theorem etale_of_etaleAt_of_two_le_depth_mvPowerSeries (A : Type u) [Comm
   rcases Nat.eq_zero_or_pos d with hd0 | hd
   · -- for `d = 0` the open `V` contains the closed point, hence everything
     subst hd0
-    refine (etale_iff_forall_etaleAt f).2 fun e => het e ?_
+    refine (AlgebraicGeometry.etale_iff_forall_etaleAt f).2 fun e => het e ?_
     have hmax : Ideal.map (MvPowerSeries.C : A →+* MvPowerSeries (Fin 0) A) (maximalIdeal A) =
         maximalIdeal (MvPowerSeries (Fin 0) A) := by
       refine le_antisymm (Ideal.map_le_iff_le_comap.mpr fun a ha => ?_) fun x hx => ?_
@@ -425,16 +425,16 @@ public theorem etale_of_etaleAt_of_two_le_depth_mvPowerSeries (A : Type u) [Comm
   have : IsFinite (Limits.pullback.snd f V.ι) := MorphismProperty.of_isPullback hEsq inferInstance
   have : LocallyOfFinitePresentation f := inferInstance
   have : Etale (Limits.pullback.snd f V.ι) := by
-    refine (etale_iff_forall_etaleAt _).2 fun w => ?_
-    refine (etaleAt_iff_of_isPullback hEsq (Or.inr inferInstance) w).1 (het _ ?_)
+    refine (AlgebraicGeometry.etale_iff_forall_etaleAt _).2 fun w => ?_
+    refine (AlgebraicGeometry.etaleAt_iff_of_isPullback hEsq (Or.inr inferInstance) w).1 (het _ ?_)
     rw [← Scheme.Hom.comp_apply, hEsq.w, Scheme.Hom.comp_apply]
     exact (Limits.pullback.snd f V.ι w).property
-  let WV : FiniteEtaleOver V.toScheme :=
+  let WV : AlgebraicGeometry.FiniteEtaleOver V.toScheme :=
     MorphismProperty.Over.mk ⊤ (Limits.pullback.snd f V.ι) ⟨inferInstance, inferInstance⟩
   have hes := essSurj_finiteEtaleBaseChange_mvPowerSeries A d hd hdepth V hV₁ hV₂
-  let F := (finiteEtaleBaseChange V.ι).objPreimage WV
-  let eF : (finiteEtaleBaseChange V.ι).obj F ≅ WV :=
-    (finiteEtaleBaseChange V.ι).objObjPreimageIso WV
+  let F := (AlgebraicGeometry.finiteEtaleBaseChange V.ι).objPreimage WV
+  let eF : (AlgebraicGeometry.finiteEtaleBaseChange V.ι).obj F ≅ WV :=
+    (AlgebraicGeometry.finiteEtaleBaseChange V.ι).objObjPreimageIso WV
   have : IsFinite F.hom := F.prop.1
   have : Etale F.hom := F.prop.2
   have hFsq : IsPullback (Limits.pullback.snd F.hom V.ι) (Limits.pullback.fst F.hom V.ι) V.ι

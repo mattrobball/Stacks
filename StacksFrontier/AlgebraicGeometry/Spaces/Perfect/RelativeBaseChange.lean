@@ -53,6 +53,7 @@ Stacks 08H4. Tor independence of `X` and `Y'` over `Y` is flatness of `f`.
 * [Stacks Project, Tag 08H4](https://stacks.math.columbia.edu/tag/08H4)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtale_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -63,7 +64,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open StacksDraft.TorAmplitude
 
 universe u v w d
@@ -71,6 +72,7 @@ universe u v w d
 /-! ### Tor amplitude of a stalk at a lifted point -/
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
@@ -124,14 +126,15 @@ end AlgebraicGeometry.RingedSite
 /-! ### Stacks 0DKD (1) at one geometric point -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Stalk
 
-open AlgebraicGeometry.BaseChangeTorAmplitude (hasTorAmplitudeCanonical_of_iso)
+open _root_.Stacks.AlgebraicGeometry.BaseChangeTorAmplitude (hasTorAmplitudeCanonical_of_iso)
 
 variable {X' X Y' Y : AlgebraicSpaces B S hS} (g' : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y)
   (g : Y' ⟶ Y) (hpb : IsPullback g' f' f g)
@@ -277,3 +280,4 @@ end BaseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

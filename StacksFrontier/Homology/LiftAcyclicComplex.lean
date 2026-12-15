@@ -52,6 +52,7 @@ descending recursion.
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 open CategoryTheory
 
@@ -934,3 +935,4 @@ theorem exists_lift_acyclic_complex
   exact ⟨PC, hPC, hbPC, hacPC, ⟨FR.preimageIso (bridge.app PC ≪≫ e)⟩⟩
 
 end LiftAcyclic
+end Stacks

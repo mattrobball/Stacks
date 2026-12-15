@@ -44,6 +44,7 @@ the identification is `isStacksCompatible_iff_pushforward_hom`, and `FMap` names
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite
 
 
@@ -90,3 +91,4 @@ theorem isStacksCompatible_iff_pushforward_hom
   · -- Naturality of `η.val` at `hV.op` gives the Stacks compatibility square.
     rw [← hrec V s, ← hrec V' (G.obj.map hV.op s)]
     exact (NatTrans.naturality_apply ((TopCat.Sheaf.forget (Type u) Y).map η) hV.op s).symm
+end Stacks

@@ -490,15 +490,15 @@ of those are at most the size of the respective scheme by
   ega "IV 17.3.1" "sufficiency direction",
   sga "1 III 5.5" "sufficiency"]
 theorem smooth_of_exists_lift_of_size_lt {κ : Cardinal.{u}} (hκ : ℵ₀ < κ) {X S : Scheme.{u}}
-    (f : X ⟶ S) [LocallyOfFinitePresentation f] (hX : X.size < κ) (hS : S.size < κ)
-    (H : ∀ (T T' : Scheme.{u}), IsAffine T → IsAffine T' → T.size < κ → T'.size < κ →
+    (f : X ⟶ S) [LocallyOfFinitePresentation f] (hX : (AlgebraicGeometry.Scheme.size X) < κ) (hS : (AlgebraicGeometry.Scheme.size S) < κ)
+    (H : ∀ (T T' : Scheme.{u}), IsAffine T → IsAffine T' → (AlgebraicGeometry.Scheme.size T) < κ → (AlgebraicGeometry.Scheme.size T') < κ →
       ∀ i : T ⟶ T', Thickenings.IsFirstOrderThickening i →
       ∀ (g : T ⟶ X) (k : T' ⟶ S), g ≫ f = i ≫ k →
         ∃ τ : T' ⟶ X, i ≫ τ = g ∧ τ ≫ f = k) :
     AlgebraicGeometry.Smooth f := by
-  have hspec : ∀ Rr : CommRingCat.{u}, #Rr < κ → (Spec Rr).size < κ := by
+  have hspec : ∀ Rr : CommRingCat.{u}, #Rr < κ → (AlgebraicGeometry.Scheme.size (Spec Rr)) < κ := by
     intro Rr hRr
-    rw [Scheme.size_of_isAffine]
+    rw [AlgebraicGeometry.Scheme.size_of_isAffine]
     exact max_lt hκ (lt_of_le_of_lt (le_of_eq (Cardinal.mk_congr
       (Scheme.ΓSpecIso Rr).commRingCatIsoToRingEquiv.toEquiv)) hRr)
   rw [HasRingHomProperty.iff_appLE (P := @AlgebraicGeometry.Smooth) (Q := @RingHom.Smooth)]
@@ -506,15 +506,15 @@ theorem smooth_of_exists_lift_of_size_lt {κ : Cardinal.{u}} (hκ : ℵ₀ < κ)
   let instAlg : Algebra Γ(S, V₀.val) Γ(X, W.val) := (f.appLE V₀.val W.val e).hom.toAlgebra
   refine ⟨?_, HasRingHomProperty.appLE (@LocallyOfFinitePresentation) f inferInstance V₀ W e⟩
   refine formallySmooth_of_exists_section_of_mk_lt hκ
-    (lt_of_le_of_lt (S.mk_sections_le_size V₀) hS)
-    (lt_of_le_of_lt (X.mk_sections_le_size W) hX) ?_
+    (lt_of_le_of_lt ((AlgebraicGeometry.Scheme.mk_sections_le_size S V₀)) hS)
+    (lt_of_le_of_lt ((AlgebraicGeometry.Scheme.mk_sections_le_size X W)) hX) ?_
   intro Q _ _ π hπ hπ2 hQ
   obtain ⟨s, hs₁, hs₂⟩ := exists_appLE_section_of_exists_lift f V₀.property W.property e
     (Q := CommRingCat.of Q) (CommRingCat.ofHom π.toRingHom) hπ hπ2
     (CommRingCat.ofHom (algebraMap Γ(S, V₀.val) Q))
     (CommRingCat.hom_ext (RingHom.ext fun r => π.commutes r))
     (fun g k hgk => H _ _ inferInstance inferInstance
-      (hspec _ (lt_of_le_of_lt (X.mk_sections_le_size W) hX)) (hspec _ hQ) _
+      (hspec _ (lt_of_le_of_lt ((AlgebraicGeometry.Scheme.mk_sections_le_size X W)) hX)) (hspec _ hQ) _
       (isFirstOrderThickening_specMap _ hπ hπ2) g k hgk)
   refine ⟨{ s.hom with commutes' := fun r => ?_ }, AlgHom.ext fun x => ?_⟩
   · have h2 := congr($(hs₂).hom r)
@@ -529,7 +529,7 @@ end Stacks.Smooth
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Formal smoothness -/
 
@@ -538,11 +538,11 @@ variable {B S hS}
 /-- A section `ρ` of the scheme underlying `p : P ⟶ T'` which restricts to `σ₀` along `i` is the
 image of a section of `p` in the site, because the inclusion of the site into schemes is fully
 faithful. -/
-private theorem exists_section_of_map_section {P T T' : BigFppfOver B S hS} (p : P ⟶ T')
-    (i : T ⟶ T') (σ₀ : T ⟶ P) (ρ : (BigFppfOver.toScheme B S hS).obj T' ⟶
-      (BigFppfOver.toScheme B S hS).obj P)
-    (hρ₁ : ρ ≫ (BigFppfOver.toScheme B S hS).map p = 𝟙 _)
-    (hρ₂ : (BigFppfOver.toScheme B S hS).map i ≫ ρ = (BigFppfOver.toScheme B S hS).map σ₀) :
+private theorem _root_.Stacks.AlgebraicGeometry.Space.exists_section_of_map_section {P T T' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (p : P ⟶ T')
+    (i : T ⟶ T') (σ₀ : T ⟶ P) (ρ : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T' ⟶
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj P)
+    (hρ₁ : ρ ≫ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map p = 𝟙 _)
+    (hρ₂ : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i ≫ ρ = (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map σ₀) :
     ∃ σ : T' ⟶ P, σ ≫ p = 𝟙 T' ∧ i ≫ σ = σ₀ := by
   have hρleft : B.inclusion.preimage ρ ≫ p.left = 𝟙 _ :=
     B.inclusion.map_injective (by
@@ -552,12 +552,12 @@ private theorem exists_section_of_map_section {P T T' : BigFppfOver B S hS} (p :
     Over.homMk (B.inclusion.preimage ρ) (by
       rw [← Over.w p, ← Category.assoc, hρleft]
       simp)
-  have hmapσ : (BigFppfOver.toScheme B S hS).map σ = ρ := B.inclusion.map_preimage ρ
-  refine ⟨σ, (BigFppfOver.toScheme B S hS).map_injective ?_,
-    (BigFppfOver.toScheme B S hS).map_injective ?_⟩
-  · rw [(BigFppfOver.toScheme B S hS).map_comp, hmapσ, hρ₁,
-      (BigFppfOver.toScheme B S hS).map_id]
-  · rw [(BigFppfOver.toScheme B S hS).map_comp, hmapσ, hρ₂]
+  have hmapσ : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map σ = ρ := B.inclusion.map_preimage ρ
+  refine ⟨σ, (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_injective ?_,
+    (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_injective ?_⟩
+  · rw [(Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_comp, hmapσ, hρ₁,
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_id]
+  · rw [(Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_comp, hmapσ, hρ₂]
 
 /-- **Stacks 061H.** Let `f : X ⟶ Y` be a formally smooth morphism of algebraic spaces over
 `S` and let `a : U ⟶ X`, `b : V ⟶ Y` be étale scheme charts fitting in a commuting square over
@@ -572,23 +572,23 @@ an étale morphism of the site admitting a section over `T`, which extends over 
 compatible with the chart of `Y` because two morphisms `T' ⟶ V` which agree over `Y` and
 restrict to the same morphism on `T` define two sections of the étale pullback of `b`, which
 agree by `Stacks.Smooth.lift_unique`. -/
-theorem exists_lift_of_formallySmooth {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
-    (hf : FormallySmooth f) {U V : BigFppfOver B S hS} {a : yoneda.obj U ⟶ X}
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_lift_of_formallySmooth {X Y : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
+    (hf : Stacks.AlgebraicGeometry.Space.FormallySmooth f) {U V : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {a : yoneda.obj U ⟶ X}
     {b : yoneda.obj V ⟶ Y} {h : U ⟶ V}
     (ha : (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf a)
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf a)
     (hb : (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf b)
-    (hsq : yoneda.map h ≫ b = a ≫ f) {T T' : BigFppfOver B S hS}
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
-    {i : T ⟶ T'} (hi : IsSquareZeroClosedImmersion B S hS i)
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf b)
+    (hsq : yoneda.map h ≫ b = a ≫ f) {T T' : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    (hT : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T))
+    (hT' : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T'))
+    {i : T ⟶ T'} (hi : Stacks.AlgebraicGeometry.Space.IsSquareZeroClosedImmersion B S hS i)
     {g : T ⟶ U} {k : T' ⟶ V} (hcomm : g ≫ h = i ≫ k) :
     ∃ τ : T' ⟶ U, i ≫ τ = g ∧ τ ≫ h = k := by
   have hthick : Stacks.Thickenings.IsFirstOrderThickening
-      ((BigFppfOver.toScheme B S hS).map i) := ⟨hi.1, hi.2⟩
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i) := ⟨hi.1, hi.2⟩
   -- The lifting problem pushed into `X` and `Y`.
   have hsqx : (yoneda.map g ≫ a) ≫ f = yoneda.map i ≫ yoneda.map k ≫ b := by
     rw [Category.assoc, ← hsq, ← Functor.map_comp_assoc, hcomm, Functor.map_comp,
@@ -607,16 +607,16 @@ theorem exists_lift_of_formallySmooth {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type
     rw [hw, yonedaEquiv_symm_naturality_right, hz₂, Equiv.symm_apply_apply]
   -- Pull the chart `a` back along it; the pullback is étale over `T'`.
   have hetale : AlgebraicGeometry.Etale
-      ((BigFppfOver.toScheme B S hS).map (ha.rep.snd w)) := ha.property_snd w
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (ha.rep.snd w)) := ha.property_snd w
   set σ₀ : T ⟶ ha.rep.pullback w := ha.rep.lift' g i hw₁.symm with hσ₀
   obtain ⟨ρ, hρ₁, hρ₂⟩ := Stacks.Smooth.formallySmoothScheme_of_etale
-    ((BigFppfOver.toScheme B S hS).map (ha.rep.snd w)) hT hT'
-    ((BigFppfOver.toScheme B S hS).map i) hthick
-    ((BigFppfOver.toScheme B S hS).map σ₀) (𝟙 _)
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (ha.rep.snd w)) hT hT'
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i) hthick
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map σ₀) (𝟙 _)
     (by rw [← Functor.map_comp, hσ₀, Functor.relativelyRepresentable.lift'_snd,
       Category.comp_id])
   -- The section of that étale morphism is a morphism of the site.
-  obtain ⟨σ, hσsnd, hσi⟩ := exists_section_of_map_section (ha.rep.snd w) i σ₀ ρ hρ₁ hρ₂
+  obtain ⟨σ, hσsnd, hσi⟩ := Stacks.AlgebraicGeometry.Space.exists_section_of_map_section (ha.rep.snd w) i σ₀ ρ hρ₁ hρ₂
   -- The solution of the original lifting problem.
   refine ⟨σ ≫ ha.rep.fst' w, ?_, ?_⟩
   · rw [← Category.assoc, hσi, hσ₀, Functor.relativelyRepresentable.lift'_fst]
@@ -630,7 +630,7 @@ theorem exists_lift_of_formallySmooth {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type
       rw [yoneda.map_comp, Category.assoc, hsq, ← Category.assoc, hτa, hw₂]
       simp
     have hetaleb : AlgebraicGeometry.Etale
-        ((BigFppfOver.toScheme B S hS).map (hb.rep.snd (yoneda.map k ≫ b))) :=
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hb.rep.snd (yoneda.map k ≫ b))) :=
       hb.property_snd _
     set ω₁ : T' ⟶ hb.rep.pullback (yoneda.map k ≫ b) :=
       hb.rep.lift' ((σ ≫ ha.rep.fst' w) ≫ h) (𝟙 T') hτb with hω₁
@@ -646,16 +646,16 @@ theorem exists_lift_of_formallySmooth {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type
           Functor.relativelyRepresentable.lift'_snd,
           Functor.relativelyRepresentable.lift'_snd]
     have hω : ω₁ = ω₂ := by
-      refine (BigFppfOver.toScheme B S hS).map_injective ?_
+      refine (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_injective ?_
       refine Stacks.Smooth.lift_unique
-        ((BigFppfOver.toScheme B S hS).map (hb.rep.snd (yoneda.map k ≫ b))) hthick
-        (h := 𝟙 _) (a := (BigFppfOver.toScheme B S hS).map (i ≫ ω₁)) ?_ ?_ ?_ ?_
-      · rw [← (BigFppfOver.toScheme B S hS).map_comp, hω₁,
-          Functor.relativelyRepresentable.lift'_snd, (BigFppfOver.toScheme B S hS).map_id]
-      · rw [← (BigFppfOver.toScheme B S hS).map_comp, hω₂,
-          Functor.relativelyRepresentable.lift'_snd, (BigFppfOver.toScheme B S hS).map_id]
-      · rw [← (BigFppfOver.toScheme B S hS).map_comp]
-      · rw [← (BigFppfOver.toScheme B S hS).map_comp, hiω]
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hb.rep.snd (yoneda.map k ≫ b))) hthick
+        (h := 𝟙 _) (a := (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (i ≫ ω₁)) ?_ ?_ ?_ ?_
+      · rw [← (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_comp, hω₁,
+          Functor.relativelyRepresentable.lift'_snd, (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_id]
+      · rw [← (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_comp, hω₂,
+          Functor.relativelyRepresentable.lift'_snd, (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_id]
+      · rw [← (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_comp]
+      · rw [← (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_comp, hiω]
     calc (σ ≫ ha.rep.fst' w) ≫ h
         = ω₁ ≫ hb.rep.fst' (yoneda.map k ≫ b) := by
           rw [hω₁, Functor.relativelyRepresentable.lift'_fst]
@@ -674,23 +674,23 @@ commutes.
 This is the statement that the implication `locally of finite presentation and formally
 smooth → smooth` consumes. It is weaker than `Stacks.Smooth.FormallySmoothScheme` for the
 chart morphism exactly in requiring `B.Contains T` and `B.Contains T'`. -/
-theorem exists_lift_scheme_of_formallySmooth {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
-    (hf : FormallySmooth f) {U V : BigFppfOver B S hS} {a : yoneda.obj U ⟶ X}
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_lift_scheme_of_formallySmooth {X Y : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
+    (hf : Stacks.AlgebraicGeometry.Space.FormallySmooth f) {U V : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {a : yoneda.obj U ⟶ X}
     {b : yoneda.obj V ⟶ Y} {h : U ⟶ V}
     (ha : (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf a)
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf a)
     (hb : (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf b)
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf b)
     (hsq : yoneda.map h ≫ b = a ≫ f) {T T' : Scheme.{u}} (hT : IsAffine T) (hT' : IsAffine T')
     (hTB : B.Contains T) (hT'B : B.Contains T') {i : T ⟶ T'}
     (hi : Stacks.Thickenings.IsFirstOrderThickening i)
-    {g : T ⟶ (BigFppfOver.toScheme B S hS).obj U}
-    {k : T' ⟶ (BigFppfOver.toScheme B S hS).obj V}
-    (hcomm : g ≫ (BigFppfOver.toScheme B S hS).map h = i ≫ k) :
-    ∃ τ : T' ⟶ (BigFppfOver.toScheme B S hS).obj U,
-      i ≫ τ = g ∧ τ ≫ (BigFppfOver.toScheme B S hS).map h = k := by
+    {g : T ⟶ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U}
+    {k : T' ⟶ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V}
+    (hcomm : g ≫ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map h = i ≫ k) :
+    ∃ τ : T' ⟶ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U,
+      i ≫ τ = g ∧ τ ≫ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map h = k := by
   -- Present the thickening and the lifting problem in the site over `S`.
   set g' : B.obj hTB ⟶ U.left := B.inclusion.preimage g with hg'
   set k' : B.obj hT'B ⟶ V.left := B.inclusion.preimage k with hk'
@@ -699,28 +699,28 @@ theorem exists_lift_scheme_of_formallySmooth {X Y : (BigFppfOver B S hS)ᵒᵖ �
     rw [B.inclusion.map_comp, B.inclusion.map_comp, hg', hk', hi', B.inclusion.map_preimage,
       B.inclusion.map_preimage, B.inclusion.map_preimage]
     exact hcomm.symm)
-  set Tₛ : BigFppfOver B S hS := Over.mk (g' ≫ U.hom)
-  set T'ₛ : BigFppfOver B S hS := Over.mk (k' ≫ V.hom)
+  set Tₛ : Stacks.AlgebraicGeometry.BigFppfOver B S hS := Over.mk (g' ≫ U.hom)
+  set T'ₛ : Stacks.AlgebraicGeometry.BigFppfOver B S hS := Over.mk (k' ≫ V.hom)
   set gₛ : Tₛ ⟶ U := Over.homMk g' rfl
   set kₛ : T'ₛ ⟶ V := Over.homMk k' rfl
   set iₛ : Tₛ ⟶ T'ₛ := Over.homMk i'
     (show i' ≫ k' ≫ V.hom = g' ≫ U.hom by
       rw [← Category.assoc, hik, Category.assoc, Over.w h])
-  have hmapg : (BigFppfOver.toScheme B S hS).map gₛ = g :=
+  have hmapg : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map gₛ = g :=
     B.inclusion.map_preimage (X := B.obj hTB) (Y := U.left) g
-  have hmapk : (BigFppfOver.toScheme B S hS).map kₛ = k :=
+  have hmapk : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map kₛ = k :=
     B.inclusion.map_preimage (X := B.obj hT'B) (Y := V.left) k
-  have hmapi : (BigFppfOver.toScheme B S hS).map iₛ = i :=
+  have hmapi : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map iₛ = i :=
     B.inclusion.map_preimage (X := B.obj hTB) (Y := B.obj hT'B) i
-  have hiₛsq : IsSquareZeroClosedImmersion B S hS iₛ := ⟨hmapi ▸ hi.1, hmapi ▸ hi.2⟩
-  have hcommₛ : gₛ ≫ h = iₛ ≫ kₛ := (BigFppfOver.forget B S hS).map_injective (by
-    rw [(BigFppfOver.forget B S hS).map_comp, (BigFppfOver.forget B S hS).map_comp]
+  have hiₛsq : Stacks.AlgebraicGeometry.Space.IsSquareZeroClosedImmersion B S hS iₛ := ⟨hmapi ▸ hi.1, hmapi ▸ hi.2⟩
+  have hcommₛ : gₛ ≫ h = iₛ ≫ kₛ := (Stacks.AlgebraicGeometry.BigFppfOver.forget B S hS).map_injective (by
+    rw [(Stacks.AlgebraicGeometry.BigFppfOver.forget B S hS).map_comp, (Stacks.AlgebraicGeometry.BigFppfOver.forget B S hS).map_comp]
     exact hik.symm)
-  obtain ⟨τ, hτ₁, hτ₂⟩ := exists_lift_of_formallySmooth hf ha hb hsq
+  obtain ⟨τ, hτ₁, hτ₂⟩ := Stacks.AlgebraicGeometry.Space.exists_lift_of_formallySmooth hf ha hb hsq
     (T := Tₛ) (T' := T'ₛ) hT hT' hiₛsq hcommₛ
-  refine ⟨(BigFppfOver.toScheme B S hS).map τ, ?_, ?_⟩
-  · rw [← hmapi, ← (BigFppfOver.toScheme B S hS).map_comp, hτ₁, hmapg]
-  · rw [← (BigFppfOver.toScheme B S hS).map_comp, hτ₂, hmapk]
+  refine ⟨(Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map τ, ?_, ?_⟩
+  · rw [← hmapi, ← (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_comp, hτ₁, hmapg]
+  · rw [← (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_comp, hτ₂, hmapk]
 
 /-- **Stacks 04AM, the implication towards smoothness.** A morphism of algebraic spaces over
 `S` which is locally of finite presentation and formally smooth is smooth.
@@ -733,17 +733,17 @@ the hypothesis of `Stacks.Smooth.smooth_of_exists_lift_of_size_lt`, which upgrad
 smoothness: the only thickening the criterion needs is the spectrum of a polynomial
 presentation of the sections over an affine chart, and the site contains it. -/
 @[stacks 04AM "condition (2) implies condition (1)"]
-theorem isSmooth_of_isLocallyOfFinitePresentation_of_formallySmooth
-    {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
-    (hlfp : IsLocallyOfFinitePresentation B S hS f) (hf : FormallySmooth f) :
-    IsSmooth B S hS f := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSmooth_of_isLocallyOfFinitePresentation_of_formallySmooth
+    {X Y : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
+    (hlfp : Stacks.AlgebraicGeometry.Space.IsLocallyOfFinitePresentation B S hS f) (hf : Stacks.AlgebraicGeometry.Space.FormallySmooth f) :
+    Stacks.AlgebraicGeometry.Space.IsSmooth B S hS f := by
   intro U V a b h ha hb hsq
-  have hLFP : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map h) :=
+  have hLFP : LocallyOfFinitePresentation ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map h) :=
     hlfp U V a b h ha hb hsq
   exact Stacks.Smooth.smooth_of_exists_lift_of_size_lt B.aleph0_lt_cutoff _
     U.left.property V.left.property
     fun T T' hT hT' hTB hT'B i hi g k hcomm =>
-      exists_lift_scheme_of_formallySmooth hf ha hb hsq hT hT' hTB hT'B hi hcomm
+      Stacks.AlgebraicGeometry.Space.exists_lift_scheme_of_formallySmooth hf ha hb hsq hT hT' hTB hT'B hi hcomm
 
 /-- **Stacks 04AM, the implication from smoothness, for a representable morphism.** A smooth
 representable morphism of algebraic spaces over `S` is locally of finite presentation and
@@ -756,29 +756,29 @@ morphism of schemes; the scheme case Tag 02H6 extends the section of that base c
 by the given section of `X` over the test object, and the extension is a morphism of the site
 because the inclusion of the site into schemes is fully faithful. -/
 @[stacks 04AM "condition (1) implies condition (2), for a representable morphism"]
-theorem isLocallyOfFinitePresentation_and_formallySmooth_of_isSmooth
-    {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
-    (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
-    (hrep : yoneda.relativelyRepresentable f) (hf : IsSmooth B S hS f) :
-    IsLocallyOfFinitePresentation B S hS f ∧ FormallySmooth f := by
-  refine ⟨isLocallyOfFinitePresentation_of_isSmooth B S hS hf, ?_⟩
+theorem _root_.Stacks.AlgebraicGeometry.Space.isLocallyOfFinitePresentation_and_formallySmooth_of_isSmooth
+    {X Y : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
+    (hY : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
+    (hrep : yoneda.relativelyRepresentable f) (hf : Stacks.AlgebraicGeometry.Space.IsSmooth B S hS f) :
+    Stacks.AlgebraicGeometry.Space.IsLocallyOfFinitePresentation B S hS f ∧ Stacks.AlgebraicGeometry.Space.FormallySmooth f := by
+  refine ⟨Stacks.AlgebraicGeometry.Space.isLocallyOfFinitePresentation_of_isSmooth B S hS hf, ?_⟩
   have : MorphismProperty.IsLocalAtTarget
       (@AlgebraicGeometry.Smooth.{u} : MorphismProperty Scheme.{u})
       Scheme.fppfPrecoverage :=
     MorphismProperty.IsLocalAtTarget.of_le Scheme.fppfPrecoverage_le_fpqcPrecoverage
   have hrel : (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Smooth.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf f :=
-    (holdsOnEveryEtaleChart_iff_relative B S hS
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf f :=
+    (Stacks.AlgebraicGeometry.Space.holdsOnEveryEtaleChart_iff_relative B S hS
       (@AlgebraicGeometry.Smooth.{u} : MorphismProperty Scheme.{u})
-      AlgebraicGeometry.Smooth.isEtaleLocalOnSourceAndTarget hX hY f hrep).mp hf
+      Stacks.AlgebraicGeometry.Smooth.isEtaleLocalOnSourceAndTarget hX hY f hrep).mp hf
   intro T T' hT hT' i hi x y hxy
   -- The base change of `f` along `y`, a smooth morphism of schemes over `T'`.
   set y' : yoneda.obj T' ⟶ Y := yonedaEquiv.symm y with hy'
   have hsm : AlgebraicGeometry.Smooth
-      ((BigFppfOver.toScheme B S hS).map (hrel.rep.snd y')) := hrel.property_snd y'
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hrel.rep.snd y')) := hrel.property_snd y'
   have hthick : Stacks.Thickenings.IsFirstOrderThickening
-      ((BigFppfOver.toScheme B S hS).map i) := ⟨hi.1, hi.2⟩
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i) := ⟨hi.1, hi.2⟩
   -- The section of that base change over `T` cut out by `x`.
   have hw : yonedaEquiv.symm x ≫ f = yoneda.map i ≫ y' := by
     rw [hy', yonedaEquiv_symm_naturality_right, yonedaEquiv_symm_naturality_left, hxy]
@@ -788,12 +788,12 @@ theorem isLocallyOfFinitePresentation_and_formallySmooth_of_isSmooth
     hrel.rep.lift_fst (yonedaEquiv.symm x) i hw
   -- Its extension over `T'`, by the scheme case.
   obtain ⟨ρ, hρ₁, hρ₂⟩ := Stacks.Smooth.formallySmoothScheme_of_smooth
-    ((BigFppfOver.toScheme B S hS).map (hrel.rep.snd y')) hT hT'
-    ((BigFppfOver.toScheme B S hS).map i) hthick
-    ((BigFppfOver.toScheme B S hS).map σ₀) (𝟙 _)
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hrel.rep.snd y')) hT hT'
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i) hthick
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map σ₀) (𝟙 _)
     (by rw [← Functor.map_comp, hσ₀snd, Category.comp_id])
   -- The extension is a morphism of the site.
-  obtain ⟨σ, hσsnd, hσi⟩ := exists_section_of_map_section (hrel.rep.snd y') i σ₀ ρ hρ₁ hρ₂
+  obtain ⟨σ, hσsnd, hσi⟩ := Stacks.AlgebraicGeometry.Space.exists_section_of_map_section (hrel.rep.snd y') i σ₀ ρ hρ₁ hρ₂
   -- The solution of the lifting problem it carries.
   refine ⟨yonedaEquiv (yoneda.map σ ≫ hrel.rep.fst y'), ?_, ?_⟩
   · rw [yonedaEquiv_naturality, ← Functor.map_comp_assoc, hσi, hσ₀fst,
@@ -806,21 +806,21 @@ theorem isLocallyOfFinitePresentation_and_formallySmooth_of_isSmooth
 
 section Chart
 
-variable (B S hS) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable (B S hS) {X Y : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A smooth open subspace of the source witnesses smoothness at each of its points. -/
-theorem isSmoothAt_of_isOpenSubspace {f : X ⟶ Y} (U : Subfunctor X)
-    (hU : IsOpenSubspace B S hS U) (hf : IsSmooth B S hS (U.ι ≫ f))
-    (x' : points B S hS U.toFunctor) :
-    IsSmoothAt B S hS f (pointsMap B S hS U.toFunctor U.ι x') :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSmoothAt_of_isOpenSubspace {f : X ⟶ Y} (U : Subfunctor X)
+    (hU : Stacks.AlgebraicGeometry.Space.IsOpenSubspace B S hS U) (hf : Stacks.AlgebraicGeometry.Space.IsSmooth B S hS (U.ι ≫ f))
+    (x' : Stacks.AlgebraicGeometry.Space.points B S hS U.toFunctor) :
+    Stacks.AlgebraicGeometry.Space.IsSmoothAt B S hS f (Stacks.AlgebraicGeometry.Space.pointsMap B S hS U.toFunctor U.ι x') :=
   ⟨U, hU, x', rfl, hf⟩
 
 /-- Smoothness at a point, with the point condition read as a membership in the image of the
 open subspace on points. -/
-theorem IsSmoothAt.exists_mem_range_pointsMap {f : X ⟶ Y} {x : points B S hS X}
-    (h : IsSmoothAt B S hS f x) :
-    ∃ U : Subfunctor X, IsOpenSubspace B S hS U ∧ IsSmooth B S hS (U.ι ≫ f) ∧
-      x ∈ Set.range (pointsMap B S hS U.toFunctor U.ι) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.IsSmoothAt.exists_mem_range_pointsMap {f : X ⟶ Y} {x : Stacks.AlgebraicGeometry.Space.points B S hS X}
+    (h : Stacks.AlgebraicGeometry.Space.IsSmoothAt B S hS f x) :
+    ∃ U : Subfunctor X, Stacks.AlgebraicGeometry.Space.IsOpenSubspace B S hS U ∧ Stacks.AlgebraicGeometry.Space.IsSmooth B S hS (U.ι ≫ f) ∧
+      x ∈ Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS U.toFunctor U.ι) := by
   obtain ⟨U, hU, x', hx', hf⟩ := h
   exact ⟨U, hU, hf, x', hx'⟩
 

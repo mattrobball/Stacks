@@ -38,15 +38,17 @@ already do because the given submodule is finitely generated there.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hX : IsAlgebraicSpace B S hS X}
     {F : Modules.{u, u} B S hS X hX}
 
@@ -76,10 +78,10 @@ presheaf represented by an affine chart `V₀`, covered by finitely many affine 
 of the sections over `V₀`, containing a given finitely generated `N` whose restrictions to the
 `Z i` lie in `D`, such that the chart submodule spanned by `M` restricts to exactly `D` on `Q`. -/
 theorem exists_fg_comap_spanOfChart_eq (hF : IsCartesianOnAffineCharts F)
-    {V₀ : SmallEtale B S hS X} (hV₀ : IsAffine (chartScheme V₀))
+    {V₀ : SmallEtale B S hS X} (hV₀ : AlgebraicGeometry.IsAffine (chartScheme V₀))
     {Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (q : Q ⟶ yoneda.obj V₀.obj.left) [Mono q] {n : ℕ}
     (Z : Fin n → SmallEtale B S hS X) (g : ∀ i, Z i ⟶ V₀)
-    (z : ∀ i, yoneda.obj (Z i).obj.left ⟶ Q) (hZ : ∀ i, IsAffine (chartScheme (Z i)))
+    (z : ∀ i, yoneda.obj (Z i).obj.left ⟶ Q) (hZ : ∀ i, AlgebraicGeometry.IsAffine (chartScheme (Z i)))
     (hz : ∀ i, z i ≫ q = yoneda.map (g i).hom.left)
     (hcov : ∀ (R : SmallEtale B S hS X) (c : R ⟶ V₀) (yR : yoneda.obj R.obj.left ⟶ Q),
       yR ≫ q = yoneda.map c.hom.left →
@@ -126,7 +128,7 @@ theorem exists_fg_comap_spanOfChart_eq (hF : IsCartesianOnAffineCharts F)
     intro j σ hσ
     refine mem_chartSpan_of_forall_pullback hF hV₀ (hZ j) (g j) Z g hZ
       (fun i => D.obj (Z i) (z i) (hzc i)) fun i => ?_
-    have hP : IsAffine (chartScheme (pullback (g i) (g j))) :=
+    have hP : AlgebraicGeometry.IsAffine (chartScheme (Limits.pullback (g i) (g j))) :=
       SmallEtale.isAffine_of_isPullback_charts (IsPullback.of_hasPullback (g i) (g j)) hV₀
         (hZ i) (hZ j)
     have h1 := D.map (pullback.snd (g i) (g j)) (z j) (hzc j) hσ
@@ -210,7 +212,7 @@ variable (F) in
 an affine chart of `Y` lies in a finite type quasi-coherent submodule of `F|_Y`, read on charts. -/
 def ChartExtensionProperty {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (π : Y ⟶ X) : Prop :=
   ∀ (T : SmallEtale B S hS X) (a : yoneda.obj T.obj.left ⟶ Y) (ha : a ≫ π = T.obj.hom),
-    IsAffine (chartScheme T) → ∀ σ : F.val.obj (op T), ∃ D : ChartSubmodule F π, σ ∈ D.obj T a ha
+    AlgebraicGeometry.IsAffine (chartScheme T) → ∀ σ : F.val.obj (op T), ∃ D : ChartSubmodule F π, σ ∈ D.obj T a ha
 
 /-- Finitely many sections over affine charts of `Y` lie in one finite type quasi-coherent
 submodule as soon as each of them lies in one. -/
@@ -218,7 +220,7 @@ theorem ChartExtensionProperty.exists_forall_mem (hF : IsCartesianOnAffineCharts
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {π : Y ⟶ X} (hP : ChartExtensionProperty F π)
     {α : Type*} (s : Finset α) (T : α → SmallEtale B S hS X)
     (a : ∀ x, yoneda.obj (T x).obj.left ⟶ Y) (ha : ∀ x, a x ≫ π = (T x).obj.hom)
-    (hT : ∀ x, IsAffine (chartScheme (T x))) (σ : ∀ x, F.val.obj (op (T x))) :
+    (hT : ∀ x, AlgebraicGeometry.IsAffine (chartScheme (T x))) (σ : ∀ x, F.val.obj (op (T x))) :
     ∃ D : ChartSubmodule F π, ∀ x ∈ s, σ x ∈ D.obj (T x) (a x) (ha x) := by
   classical
   induction s using Finset.induction_on with
@@ -234,7 +236,7 @@ theorem ChartExtensionProperty.exists_forall_mem (hF : IsCartesianOnAffineCharts
 /-- A section over an affine chart is a combination of the restrictions of finitely many sections
 over a larger affine chart, `F` being cartesian on affine charts. -/
 theorem exists_finset_mem_span_chartRes (hF : IsCartesianOnAffineCharts F)
-    {T T' : SmallEtale B S hS X} (hT : IsAffine (chartScheme T)) (hT' : IsAffine (chartScheme T'))
+    {T T' : SmallEtale B S hS X} (hT : AlgebraicGeometry.IsAffine (chartScheme T)) (hT' : AlgebraicGeometry.IsAffine (chartScheme T'))
     (κ : T' ⟶ T) (x : F.val.obj (op T')) :
     ∃ t : Finset (F.val.obj (op T)),
       x ∈ Submodule.span (chartRing B S hS X hX T') (chartRes F κ '' (t : Set _)) := by
@@ -269,7 +271,7 @@ theorem chartExtensionProperty_of_isAffineSpace (hF : IsCartesianOnAffineCharts 
   classical
   obtain ⟨T₀, hT₀, ⟨e⟩⟩ := hY
   let V₀ := affineChartOfIso π hπ e
-  have hV₀ : IsAffine (chartScheme V₀) := hT₀
+  have hV₀ : AlgebraicGeometry.IsAffine (chartScheme V₀) := hT₀
   intro T a ha hT σ
   have hc : (a ≫ e.hom) ≫ V₀.obj.hom = T.obj.hom := by
     change (a ≫ e.hom) ≫ e.inv ≫ π = T.obj.hom
@@ -295,7 +297,7 @@ open `V ×_W U` of `V` to `V` is a submodule `DV` agreeing with `DU` on charts o
 two charts of `V` with the same image in `W`, which over the diagonal is trivial and over `U`
 reduces to the first agreement.  Glueing `DU` and `DV` gives the required submodule. -/
 theorem chartExtensionProperty_of_isElementaryDistinguishedSquare
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hF : IsCartesianOnAffineCharts F)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hF : IsCartesianOnAffineCharts F)
     {W V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hW : IsAlgebraicSpace B S hS W)
     (hWqs : IsAbsolutelyQuasiSeparated B S hS hZ W) (πW : W ⟶ X) (U : Subfunctor W)
     (f : V ⟶ W) (h : IsElementaryDistinguishedSquare B S hS hW U f)
@@ -305,7 +307,7 @@ theorem chartExtensionProperty_of_isElementaryDistinguishedSquare
   classical
   obtain ⟨T₀, hT₀, ⟨e⟩⟩ := hV
   let QV := affineChartOfIso (f ≫ πW) hπV e
-  have hQV : IsAffine (chartScheme QV) := hT₀
+  have hQV : AlgebraicGeometry.IsAffine (chartScheme QV) := hT₀
   have hQVc : CompactSpace (chartScheme QV) := inferInstance
   let aV : yoneda.obj QV.obj.left ⟶ W := e.inv ≫ f
   have haV : aV ≫ πW = QV.obj.hom := Category.assoc _ _ _
@@ -347,7 +349,7 @@ theorem chartExtensionProperty_of_isElementaryDistinguishedSquare
       change uG p.1 ≫ U.ι ≫ πW = (G p.1).obj.hom
       rw [← Category.assoc, huG p.1, Category.assoc, haV]
       exact CostructuredArrow.w (gG p.1).hom
-  have hTα : ∀ x, IsAffine (chartScheme (Tα x)) := fun x => match x with
+  have hTα : ∀ x, AlgebraicGeometry.IsAffine (chartScheme (Tα x)) := fun x => match x with
     | Sum.inl l => hEU l
     | Sum.inr p => hG p.1
   let σα : ∀ x, F.val.obj (op (Tα x)) := fun x => match x with
@@ -362,7 +364,7 @@ theorem chartExtensionProperty_of_isElementaryDistinguishedSquare
     fun m x hx => hDU (Sum.inr (m, x)) (Finset.mem_union_right _ (Finset.mem_map_of_mem _
       (Finset.mem_product.2 ⟨Finset.mem_univ _, hx⟩)))
   -- the exact extension to `V`
-  let VU := pullback U.ι aV
+  let VU := Limits.pullback U.ι aV
   have hVUc : pullback.fst U.ι aV ≫ U.ι ≫ πW = pullback.snd U.ι aV ≫ QV.obj.hom := by
     rw [← Category.assoc, pullback.condition, Category.assoc, haV]
   let DVU := DU.comap (pullback.fst U.ι aV) (pullback.snd U.ι aV ≫ QV.obj.hom) hVUc
@@ -456,7 +458,7 @@ quasi-coherent submodule, read on charts.  This is the induction of Stacks 08GP:
 is `AlgebraicGeometry.Space.chartExtensionProperty_of_isAffineSpace` and the step across an
 elementary distinguished square is
 `AlgebraicGeometry.Space.chartExtensionProperty_of_isElementaryDistinguishedSquare`. -/
-theorem chartExtensionProperty_id (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem chartExtensionProperty_id (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hqc : IsQuasiCompactSpace B S hS X) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X)
     (hF : IsCartesianOnAffineCharts F) : ChartExtensionProperty F (𝟙 X) :=
   qcqs_induction_on_self B S hS hZ ⟨X, hX⟩ hqc hqs (fun _ π => ChartExtensionProperty F π)
@@ -468,3 +470,4 @@ theorem chartExtensionProperty_id (hZ : B.Contains (⊤_ Scheme.{u}))
 end AlgebraicGeometry.Space
 
 end
+end Stacks

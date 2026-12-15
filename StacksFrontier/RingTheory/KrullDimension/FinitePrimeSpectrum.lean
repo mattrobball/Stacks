@@ -178,7 +178,7 @@ namespace Ring
 /-- A Noetherian ring with finitely many primes has dimension at most `1`: every prime ideal is
 either minimal or maximal. -/
 @[stacks 0ALV]
-public theorem krullDimLE_one_of_finite_primeSpectrum (R : Type*) [CommRing R]
+public theorem _root_.Stacks.Ring.krullDimLE_one_of_finite_primeSpectrum (R : Type*) [CommRing R]
     [IsNoetherianRing R] [Finite (PrimeSpectrum R)] :
     KrullDimLE 1 R :=
       by apply Stacks.KrullDimension.FiniteSpectrum.solution

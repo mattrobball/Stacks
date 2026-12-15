@@ -22,15 +22,17 @@ extension of scalars along `f.appLE U V`, read on `V`.
 * [Stacks Project, Tag 01I9](https://stacks.math.columbia.edu/tag/01I9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 attribute [local instance] AlgebraicGeometry.preservesFiniteLimits_modulesPullback_of_flat
   AlgebraicGeometry.preservesFiniteColimits_modulesPullback
@@ -53,7 +55,7 @@ def affineModelPullbackIso_unconditional {X Y : Scheme.{u}} (f : X ⟶ Y)
   Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _
       (pullbackRestrictionSquareIso (Spec.map (f.appLE U V hVU)) (f.resLE U V hVU)
-        hV.isoSpec.hom hU.isoSpec.hom (hU.isoSpec_hom_specMap_appLE f hV hVU)).symm ≪≫
+        hV.isoSpec.hom hU.isoSpec.hom ((AlgebraicGeometry.IsAffineOpen.isoSpec_hom_specMap_appLE (hU := hU) f hV hVU))).symm ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (pullbackTildeIso Γ(Y, U) Γ(X, V) (f.appLE U V hVU)) _ ≪≫
     Functor.associator _ _ _
@@ -63,3 +65,4 @@ end Scheme.Modules
 end AlgebraicGeometry
 
 end
+end Stacks

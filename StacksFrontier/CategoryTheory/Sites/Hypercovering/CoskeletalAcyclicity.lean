@@ -106,7 +106,8 @@ through `f` can be intersected, which is `GrothendieckTopology.iInf_covering`.
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe w v u
 
@@ -121,9 +122,10 @@ add_to_stacks 01GB CategoryTheory.SimplicialObject.sheafHomology
 
 namespace CategoryTheory
 
-open Limits _root_.CategoryTheory.Functor AlgebraicTopology
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor _root_.AlgebraicTopology
 
 namespace GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 variable {C : Type u} [Category.{v} C]
 
@@ -145,6 +147,7 @@ theorem iInf_covering (J : GrothendieckTopology C) {X : C} {I : Type*} [Finite I
 end GrothendieckTopology
 
 namespace Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 variable {C : Type u} [Category.{v} C]
 
@@ -183,7 +186,7 @@ theorem W_ι_of_isLocallySurjective (J : GrothendieckTopology C) {F : Cᵒᵖ �
     change a ≫ ((S.sheafify J).ι ≫ b) = a ≫ ((S.sheafify J).ι ≫ c)
     simpa only [← Category.assoc, ha] using h
   · intro b
-    refine ⟨inv (S.sheafify J).ι ≫ S.sheafifyLift b hg, ?_⟩
+    refine ⟨CategoryTheory.inv (S.sheafify J).ι ≫ S.sheafifyLift b hg, ?_⟩
     change S.ι ≫ _ = b
     rw [← ha, Category.assoc, IsIso.hom_inv_id_assoc]
     exact S.to_sheafifyLift b hg
@@ -191,6 +194,7 @@ theorem W_ι_of_isLocallySurjective (J : GrothendieckTopology C) {F : Cᵒᵖ �
 end Presheaf
 
 namespace SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 variable {C : Type u} [Category.{v} C]
 
@@ -213,8 +217,9 @@ end SimplicialObject
 end CategoryTheory
 
 namespace SSet
+open scoped _root_.SSet
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor AlgebraicTopology
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor _root_.AlgebraicTopology
 
 /-- A morphism of simplicial sets which is bijective in degrees below `n`, surjective in
 degree `n`, and whose source and target are `n`-coskeletal is a trivial Kan fibration
@@ -232,7 +237,7 @@ theorem quasiIso_alternatingFaceMapComplex_map_free_of_coskeletal
   obtain ⟨g, ⟨h₁⟩, ⟨h₂⟩⟩ := SSet.trivialKanFibrations_isHomotopyEquiv f
     (SSet.trivialKanFibrations_of_coskeletal f n h_lt h_surj hK hL)
   apply homotopyEquivalences_le_quasiIso
-  apply homotopyEquivalences_alternatingFaceMapComplex_map
+  apply AlgebraicTopology.homotopyEquivalences_alternatingFaceMapComplex_map
   refine ⟨whiskerRight g AddCommGrpCat.free, ?_, ?_⟩
   · apply Relation.EqvGen.rel
     simpa using Nonempty.intro (h₁.toSimplicialObjectHomotopy.whiskerRight AddCommGrpCat.free)
@@ -242,8 +247,9 @@ theorem quasiIso_alternatingFaceMapComplex_map_free_of_coskeletal
 end SSet
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
-open Limits _root_.CategoryTheory.Functor AlgebraicTopology
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor _root_.AlgebraicTopology
 
 variable {C : Type u} [Category.{v} C]
 
@@ -413,11 +419,11 @@ theorem isIso_coskAdj_unit_app_coskeletalImage
   have : Mono (T.map a) := (NatTrans.mono_iff_mono_app _).2 fun q => hm _
   have : Mono (R.map a) :=
     inferInstanceAs (Mono ((SimplicialObject.Truncated.cosk n).map (T.map a)))
-  let β : R.obj S ⟶ K := R.map a ≫ inv (η.app K)
+  let β : R.obj S ⟶ K := R.map a ≫ CategoryTheory.inv (η.app K)
   have htr : T.map β = ε.app (T.obj S) ≫ T.map a := by
     dsimp [β]
     rw [T.map_comp]
-    have hε : ε.app (T.obj K) = inv (T.map (η.app K)) := by
+    have hε : ε.app (T.obj K) = CategoryTheory.inv (T.map (η.app K)) := by
       apply (cancel_epi (T.map (η.app K))).1
       rw [IsIso.hom_inv_id]
       exact (SimplicialObject.coskAdj n).left_triangle_components K
@@ -469,7 +475,7 @@ theorem isLocallySurjective_coskeletalImageι_app
     intro q
     have := h q.1 (by omega)
     exact Presheaf.imageSieve_mem J _ _
-  apply J.superset_covering (S := ⨅ q, U q) _ (J.iInf_covering U hU)
+  apply J.superset_covering (S := ⨅ q, U q) _ ((CategoryTheory.GrothendieckTopology.iInf_covering J U hU))
   intro Y a ha
   refine ⟨⟨(K.obj m).map a.op s, ?_⟩, rfl⟩
   intro j θ
@@ -537,3 +543,4 @@ theorem isIso_sheafHomologyFunctor_map_of_coskeletal
   infer_instance
 
 end CategoryTheory.SimplicialObject
+end Stacks

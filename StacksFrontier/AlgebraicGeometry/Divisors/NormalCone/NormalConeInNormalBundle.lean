@@ -170,7 +170,7 @@ def conormalAlgebraSheaf (i : Z ⟶ X) [IsImmersion i] : Stacks.RelativeSpec.Alg
 /-- `Sym(𝒞_{Z/X})` as a sheaf of commutative `𝒪_Z`-algebras, the algebra whose relative spectrum
 is the normal bundle. -/
 abbrev normalBundleAlgebra (i : Z ⟶ X) [IsImmersion i] : Stacks.RelativeSpec.AlgebraSheaf Z :=
-  Scheme.Modules.symmetricAlgebraSheaf Z (conormalSheafDegreeOne i)
+  AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf Z (conormalSheafDegreeOne i)
 
 /-- **The canonical map of algebra sheaves `Sym(𝒞_{Z/X}) ⟶ 𝒞_{Z/X,*}`**: the ungraded realization
 of the canonical map of graded algebras `Stacks.Conormal.conormalSymmetricHom` of Tag 0632. -/
@@ -178,7 +178,7 @@ of the canonical map of graded algebras `Stacks.Conormal.conormalSymmetricHom` o
 def conormalSymmetricAlgebraSheafHom (i : Z ⟶ X) [IsImmersion i] :
     normalBundleAlgebra i ⟶ conormalAlgebraSheaf i :=
   Stacks.RelativeSpec.gradedAlgebraSheafMap Z (conormalSymmetricHom i)
-    (Scheme.Modules.symmetricAlgebra_mul_comm Z (conormalSheafDegreeOne i))
+    (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm Z (conormalSheafDegreeOne i))
     (conormalAlgebra i).mul_comm_int
 
 /-! ### Quasi-coherence of the conormal algebra sheaf -/
@@ -231,7 +231,7 @@ spectra attached to that map of algebra sheaves, and
 `Stacks.Conormal.ι_normalConeToNormalBundle` is its characterising property. -/
 @[stacks 0637 "the canonical surjection of graded algebras defines a morphism C_ZX → N_ZX"]
 def normalConeToNormalBundle :
-    normalCone i ⟶ Scheme.Modules.vectorBundle Z (conormalSheafDegreeOne i) :=
+    normalCone i ⟶ AlgebraicGeometry.Scheme.Modules.vectorBundle Z (conormalSheafDegreeOne i) :=
   Stacks.RelativeSpec.relativeSpectrumMapOfAlgebraHom (normalBundleSituation i)
     (conormalAlgebraSheaf i) (isQuasicoherent_conormalAlgebraSheaf i)
     (conormalSymmetricAlgebraSheafHom i)
@@ -241,7 +241,7 @@ over `Z`: it carries the projection of the normal bundle to the projection of th
 @[stacks 0637 "the morphism C_ZX → N_ZX is a morphism over Z"]
 theorem normalConeToNormalBundle_toBase :
     normalConeToNormalBundle i ≫
-        Scheme.Modules.vectorBundleToBase Z (conormalSheafDegreeOne i) =
+        AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Z (conormalSheafDegreeOne i) =
       normalConeToBase i :=
   Stacks.RelativeSpec.relativeSpectrumMapOfAlgebraHom_toBase (normalBundleSituation i)
     (conormalAlgebraSheaf i) (isQuasicoherent_conormalAlgebraSheaf i)
@@ -269,10 +269,10 @@ of the canonical map of algebra sheaves followed by the universal algebra map of
 theorem normalConeToNormalBundle_appLE (U : Z.affineOpens)
     (h : normalConeToBase i ⁻¹ᵁ U.val ≤
       normalConeToNormalBundle i ⁻¹ᵁ
-        (Scheme.Modules.vectorBundleToBase Z (conormalSheafDegreeOne i) ⁻¹ᵁ U.val)) :
+        (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Z (conormalSheafDegreeOne i) ⁻¹ᵁ U.val)) :
     (Stacks.RelativeSpec.universalAlgebraMap (normalBundleSituation i)).right.app (op U.val) ≫
         (normalConeToNormalBundle i).appLE
-          (Scheme.Modules.vectorBundleToBase Z (conormalSheafDegreeOne i) ⁻¹ᵁ U.val)
+          (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Z (conormalSheafDegreeOne i) ⁻¹ᵁ U.val)
           (normalConeToBase i ⁻¹ᵁ U.val) h =
       (conormalSymmetricAlgebraSheafHom i).right.hom.app (op U.val) ≫
         (Stacks.RelativeSpec.universalAlgebraMap

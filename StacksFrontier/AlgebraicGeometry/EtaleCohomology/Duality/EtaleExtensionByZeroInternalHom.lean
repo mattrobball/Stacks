@@ -42,7 +42,7 @@ lemma etaleRestrictionInternalHomIso_hom_naturality_left
       (etaleRestrictionInternalHomIso j F' G).hom ≫
         internalHomSheafMapLeft _ ((etaleRestriction.{u, 0} j).map f)
           ((etaleRestriction.{u, 0} j).obj G) :=
-  Sheaf.hom_ext (internalHomPresheafPrecomp_naturality_left (Scheme.Etale.smallEtaleCompose j)
+  Sheaf.hom_ext (internalHomPresheafPrecomp_naturality_left (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j)
     (G := G.obj) f.hom)
 
 /-- `j⁻¹ ℋom(F, G) ≅ ℋom(j⁻¹ F, j⁻¹ G)` is natural in `G`. -/
@@ -54,7 +54,7 @@ lemma etaleRestrictionInternalHomIso_hom_naturality_right
       (etaleRestrictionInternalHomIso j F G).hom ≫
         internalHomSheafMapRight _ ((etaleRestriction.{u, 0} j).obj F)
           ((etaleRestriction.{u, 0} j).map g) :=
-  Sheaf.hom_ext (internalHomPresheafPrecomp_naturality_right (Scheme.Etale.smallEtaleCompose j)
+  Sheaf.hom_ext (internalHomPresheafPrecomp_naturality_right (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j)
     (F := F.obj) g.hom)
 
 variable (A : Sheaf U.smallEtaleTopology AddCommGrpCat.{u + 1})

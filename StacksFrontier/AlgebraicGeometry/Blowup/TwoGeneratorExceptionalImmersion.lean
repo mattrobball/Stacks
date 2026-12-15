@@ -89,7 +89,7 @@ public instance isClosedImmersion_centerToBase : IsClosedImmersion (centerToBase
 definition the ideal sheaf attached to that ideal on `Spec A`. -/
 public theorem ker_centerToBase :
     (centerToBase A f₁ f₂).ker = centerIdealSheaf A f₁ f₂ := by
-  rw [centerToBase, Scheme.ker_SpecMap, CommRingCat.hom_ofHom, Ideal.mk_ker]
+  rw [centerToBase, AlgebraicGeometry.Scheme.ker_SpecMap, CommRingCat.hom_ofHom, Ideal.mk_ker]
   rfl
 
 /-! ### The exceptional line as a closed subscheme of the modification -/

@@ -25,17 +25,19 @@ corresponding square of `X'`, and the étale member `g'⁻¹(V)` of that square 
   `AlgebraicGeometry.Space.isPullback_edsEtalePreimageHom`: `g'⁻¹(V) = V ×_X X'`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X X' : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X X' : AlgebraicSpaces B S hS}
 
 /-- **The preimage square.** If `Z ⊆ |X|` is closed and contained in the points of the open
 subspace `V`, then for `g' : X' ⟶ X` the open complement of `|g'|⁻¹(Z)` and `g'⁻¹(V)` form an
@@ -73,8 +75,9 @@ theorem isPullback_edsEtalePreimageHom :
     IsPullback (edsEtalePreimageHom hsq g' hsq') (edsEtaleHom B S hS hsq')
       (edsEtaleHom B S hS hsq) g' :=
   IsPullback.of_map_of_faithful (F := ObjectProperty.ι _)
-    (Subfunctor.isPullback_preimage g'.hom V)
+    (CategoryTheory.Subfunctor.isPullback_preimage g'.hom V)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

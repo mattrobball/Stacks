@@ -45,8 +45,8 @@ variable {ℓ : ℕ} [Fact ℓ.Prime]
 algebra it generates is finite, so `a ^ ℓ ^ i = a ^ ℓ ^ j` for some `i < j`; then
 `b = a - a₀` satisfies `c = c ^ ℓ ^ (j - i)` for `c = b ^ ℓ ^ i`, which is divisible by every
 power of `X`. -/
-theorem eq_C_constantCoeff_of_isIntegral {a : PowerSeries (ZMod ℓ)}
-    (ha : IsIntegral (ZMod ℓ) a) : a = C (constantCoeff a) := by
+theorem _root_.Stacks.PowerSeries.eq_C_constantCoeff_of_isIntegral {a : PowerSeries (ZMod ℓ)}
+    (ha : _root_.IsIntegral (ZMod ℓ) a) : a = C (constantCoeff a) := by
   classical
   have hℓ : 1 < ℓ := (Fact.out : ℓ.Prime).one_lt
   have : CharP (PowerSeries (ZMod ℓ)) ℓ :=
@@ -94,7 +94,7 @@ theorem eq_C_constantCoeff_of_isIntegral {a : PowerSeries (ZMod ℓ)}
 
 /-- The constant power series form a closed subset of `F_ℓ[[t]]` with its coefficientwise
 topology. -/
-theorem isClosed_range_C : IsClosed (Set.range (C (R := ZMod ℓ))) := by
+theorem _root_.Stacks.PowerSeries.isClosed_range_C : IsClosed (Set.range (C (R := ZMod ℓ))) := by
   have : Set.range (C (R := ZMod ℓ)) = ⋂ m : ℕ, {a | coeff (m + 1) a = 0} := by
     ext a
     simp only [Set.mem_range, Set.mem_iInter, Set.mem_ofPred_eq]
@@ -138,19 +138,19 @@ over a finite field and a continuous representation `ρ : π₁(X) → GL_m(F_�
 coefficients of the characteristic polynomials of `ρ` at all Frobenius elements are integral
 over `F_ℓ`, then for every `g ∈ π₁(X)` the characteristic polynomial of `ρ(g)` has constant
 coefficients. -/
-theorem charpoly_coeff_mem_range_C_of_frobenius (f : X ⟶ Spec (.of k)) [IsCurve k f]
-    [Smooth f] [IsProper f] [GeometricallyIrreducible f] (base : GeometricPoint X)
-    (ρ : EtaleFundamentalGroup X base →ₜ*
+theorem charpoly_coeff_mem_range_C_of_frobenius (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f]
+    [Smooth f] [IsProper f] [AlgebraicGeometry.GeometricallyIrreducible f] (base : AlgebraicGeometry.GeometricPoint X)
+    (ρ : AlgebraicGeometry.EtaleFundamentalGroup X base →ₜ*
       Matrix.GeneralLinearGroup (Fin m) (PowerSeries (ZMod ℓ)))
-    (hρ : ∀ F ∈ frobeniusElements base Set.univ, ∀ i,
-      IsIntegral (ZMod ℓ) ((ρ F : Matrix (Fin m) (Fin m) (PowerSeries (ZMod ℓ))).charpoly.coeff i))
-    (g : EtaleFundamentalGroup X base) (i : ℕ) :
+    (hρ : ∀ F ∈ AlgebraicGeometry.frobeniusElements base Set.univ, ∀ i,
+      _root_.IsIntegral (ZMod ℓ) ((ρ F : Matrix (Fin m) (Fin m) (PowerSeries (ZMod ℓ))).charpoly.coeff i))
+    (g : AlgebraicGeometry.EtaleFundamentalGroup X base) (i : ℕ) :
     (ρ g : Matrix (Fin m) (Fin m) (PowerSeries (ZMod ℓ))).charpoly.coeff i ∈
       Set.range (PowerSeries.C (R := ZMod ℓ)) := by
-  have hdense : Dense (frobeniusElements base (∅ : Set (closedPoints X))ᶜ) :=
-    dense_frobeniusElements_compl f base Set.finite_empty
+  have hdense : Dense (AlgebraicGeometry.frobeniusElements base (∅ : Set (closedPoints X))ᶜ) :=
+    AlgebraicGeometry.dense_frobeniusElements_compl f base Set.finite_empty
   rw [Set.compl_empty] at hdense
-  have hcont : Continuous fun γ : EtaleFundamentalGroup X base =>
+  have hcont : Continuous fun γ : AlgebraicGeometry.EtaleFundamentalGroup X base =>
       (ρ γ : Matrix (Fin m) (Fin m) (PowerSeries (ZMod ℓ))).charpoly.coeff i :=
     (continuous_charpoly_coeff i).comp (Units.continuous_val.comp ρ.continuous_toFun)
   refine hdense.induction (fun F hF => ⟨_, (PowerSeries.eq_C_constantCoeff_of_isIntegral

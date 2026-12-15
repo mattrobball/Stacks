@@ -91,8 +91,8 @@ include hseq in
 /-- **`N'` is the fibre of `N ⟶ 𝐕(ℰ^∨)` over the zero section of `𝐕(ℰ^∨)`.** -/
 theorem isPullback_subbundleEmbedding :
     IsPullback (subbundleEmbedding N' N inc) (dualVectorBundleToBase N')
-      (vectorBundleMap X (dualMap pr)).left (vectorBundleOverZeroSection (dualSheaf E)).left :=
-  isPullback_vectorBundleMap_zeroSection (dualMap pr) (dualMap inc)
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleMap X (dualMap pr)).left (AlgebraicGeometry.Scheme.Modules.vectorBundleOverZeroSection (dualSheaf E)).left :=
+  AlgebraicGeometry.Scheme.Modules.isPullback_vectorBundleMap_zeroSection (dualMap pr) (dualMap inc)
     (dualMap_comp_dualMap_eq_zero N' N E inc pr w hseq)
     (dualShortComplex_shortExact N' N E inc pr w hseq).gIsCokernel
 
@@ -103,11 +103,11 @@ finite locally free `𝒪_X`-modules, of arbitrary ranks, the morphism
 of the zero section of `𝐕(ℰ^∨)`, a section of a separated morphism. -/
 theorem isClosedImmersion_subbundleEmbedding_of_shortExact :
     IsClosedImmersion (subbundleEmbedding N' N inc) := by
-  have := isAffineHom_vectorBundleToBase X (dualSheaf E)
-  have : IsSeparated (vectorBundleToBase X (dualSheaf E)) := IsSeparated.of_isAffineHom _
-  have : IsClosedImmersion (vectorBundleOverZeroSection (dualSheaf E)).left :=
+  have := AlgebraicGeometry.Scheme.Modules.isAffineHom_vectorBundleToBase X (dualSheaf E)
+  have : IsSeparated (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X (dualSheaf E)) := IsSeparated.of_isAffineHom _
+  have : IsClosedImmersion (AlgebraicGeometry.Scheme.Modules.vectorBundleOverZeroSection (dualSheaf E)).left :=
     Stacks.AlgebraicGeometry.RelativeProjSeparated.isClosedImmersion_of_section
-      (vectorBundleToBase X (dualSheaf E)) _ (vectorBundleOverZeroSection_left_comp _)
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X (dualSheaf E)) _ (AlgebraicGeometry.Scheme.Modules.vectorBundleOverZeroSection_left_comp _)
   exact MorphismProperty.of_isPullback (isPullback_subbundleEmbedding N' N E inc pr w hseq).flip
     inferInstance
 
@@ -132,13 +132,13 @@ instance isFiniteLocallyFreeOfRank_dualSheaf' (M : X.Modules) (r : ℕ)
 
 include hseq hr' in
 /-- The morphism `q : N ⟶ 𝐕(ℰ^∨)` is flat. -/
-theorem flat_vectorBundleMap_dualMap : Flat (vectorBundleMap X (dualMap pr)).left :=
+theorem flat_vectorBundleMap_dualMap : Flat (AlgebraicGeometry.Scheme.Modules.vectorBundleMap X (dualMap pr)).left :=
   flat_vectorBundleMap_of_shortExact _ (dualShortComplex_shortExact N' N E inc pr w hseq) r'
 
 include hseq hr' in
 /-- The morphism `q : N ⟶ 𝐕(ℰ^∨)` is locally of finite type. -/
 theorem locallyOfFiniteType_vectorBundleMap_dualMap :
-    LocallyOfFiniteType (vectorBundleMap X (dualMap pr)).left :=
+    LocallyOfFiniteType (AlgebraicGeometry.Scheme.Modules.vectorBundleMap X (dualMap pr)).left :=
   locallyOfFiniteType_vectorBundleMap_of_shortExact _
     (dualShortComplex_shortExact N' N E inc pr w hseq) r'
 
@@ -146,7 +146,7 @@ include hseq hr' in
 /-- The morphism `q : N ⟶ 𝐕(ℰ^∨)` has relative dimension the rank of `𝒩'`. -/
 theorem relativeDimension_vectorBundleMap_dualMap :
     haveI := locallyOfFiniteType_vectorBundleMap_dualMap N' N E inc pr w hseq r'
-    AlgebraicGeometry.RelativeDimension (vectorBundleMap X (dualMap pr)).left r' :=
+    AlgebraicGeometry.RelativeDimension (AlgebraicGeometry.Scheme.Modules.vectorBundleMap X (dualMap pr)).left r' :=
   relativeDimension_vectorBundleMap_of_shortExact _
     (dualShortComplex_shortExact N' N E inc pr w hseq) r'
 
@@ -238,7 +238,7 @@ variable (K N L : X.Modules) (m : ℕ)
 
 /-- The morphism `N ⟶ 𝐕(ℒ^∨) ⟶ Tot(ℒ^∨)`. -/
 def toDualLine : dualVectorBundle N ⟶ (dualLineSituation L).totalSpace :=
-  (vectorBundleMap X (dualMap pr)).left ≫ (dualLineSituation L).vectorBundleToTotalSpace
+  (AlgebraicGeometry.Scheme.Modules.vectorBundleMap X (dualMap pr)).left ≫ (dualLineSituation L).vectorBundleToTotalSpace
 
 /-- The morphism from the vector bundle of a line-bundle situation to its total space is an open
 immersion. -/
@@ -281,7 +281,7 @@ theorem relativeDimension_toDualLine :
     have := Stacks.LineBundle.Situation.isIso_vectorBundleToTotalSpace (dualLineSituation L)
     (AlgebraicGeometry.locallyQuasiFinite_iff_relativeDimension_zero _).mp inferInstance
   have h := AlgebraicGeometry.RelativeDimension.comp_of_flat
-    (vectorBundleMap X (dualMap pr)).left (dualLineSituation L).vectorBundleToTotalSpace
+    (AlgebraicGeometry.Scheme.Modules.vectorBundleMap X (dualMap pr)).left (dualLineSituation L).vectorBundleToTotalSpace
     (relativeDimension_vectorBundleMap_dualMap K N L inc pr w hseq m) hφ0
   exact h
 
@@ -289,11 +289,11 @@ omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1] 
 /-- The composite `N ⟶ Tot(ℒ^∨) ⟶ X` is the projection `p : N ⟶ X`. -/
 theorem toDualLine_comp_totalSpaceToBase :
     toDualLine N L pr ≫ (dualLineSituation L).totalSpaceToBase = dualVectorBundleToBase N :=
-  (Category.assoc (vectorBundleMap X (dualMap pr)).left
+  (Category.assoc (AlgebraicGeometry.Scheme.Modules.vectorBundleMap X (dualMap pr)).left
       (dualLineSituation L).vectorBundleToTotalSpace (dualLineSituation L).totalSpaceToBase).trans
-    ((congrArg ((vectorBundleMap X (dualMap pr)).left ≫ ·)
+    ((congrArg ((AlgebraicGeometry.Scheme.Modules.vectorBundleMap X (dualMap pr)).left ≫ ·)
       (dualLineSituation L).vectorBundleToTotalSpace_comp_totalSpaceToBase).trans
-        (vectorBundleMap_left_comp X (dualMap pr)))
+        (AlgebraicGeometry.Scheme.Modules.vectorBundleMap_left_comp X (dualMap pr)))
 
 include hseq in
 omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1] in

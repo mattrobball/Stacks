@@ -36,17 +36,19 @@ makes `X` proper and of finite presentation over `S`.
 * [Stacks Project, Tag 08AJ](https://stacks.math.columbia.edu/tag/08AJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A scheme proper over `S` is a proper algebraic space over `S`.** For an object `Z` of the big
 fppf site of `S` whose structure morphism is proper, the structure morphism of its Yoneda presheaf
@@ -66,7 +68,7 @@ end Space
 
 namespace Artin.ContractionSituation.Solution
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {c : ContractionSituation B S hS} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (s : c.Solution X)
 
@@ -126,3 +128,4 @@ end Artin.ContractionSituation.Solution
 end AlgebraicGeometry
 
 end
+end Stacks

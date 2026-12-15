@@ -103,7 +103,7 @@ the model in the hypothesis is fixed by the statement of tag 0GTW rather than se
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 
 universe u d
 
@@ -196,7 +196,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 Situation 0F8S and a morphism `b : X' ⟶ X` along which the pullback `D' = b⁻¹D` of the
 effective Cartier divisor is defined: the derived décalage, by the ideal sheaf `ℐ'` of `D'`, of
 the derived pullback `Lb^*M`. -/
-def etaDerivedPullbackObject (S : ComplexAndDivisorSituation.{u, d}) {X' : Scheme.{u}}
+def _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.etaDerivedPullbackObject (S : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.{u, d}) {X' : Scheme.{u}}
     (b : X' ⟶ S.X) (hb : Stacks.Divisors.IsPullbackDefined b S.D) :
     DerivedCategory X'.Modules :=
   (@Stacks.Divisors.Eta.derivedEtaData X' (S.D.comap b) hb).functor.obj

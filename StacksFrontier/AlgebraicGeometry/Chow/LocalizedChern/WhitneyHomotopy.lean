@@ -87,7 +87,7 @@ identified with the base change of `𝐀¹_Z`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 open Stacks.SheafOfModules.FlatShortExact (abStalk stalkModule stalkShortExact)
 
 universe u
@@ -113,7 +113,7 @@ theorem fiberRank_eq_finrank_stalk_of_free (F : Y.Modules) (x : Y)
     letI : Module (Y.presheaf.stalk x) (F.presheaf.stalk x) :=
       PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
         (R := Y.presheaf) F.val x
-    Scheme.Modules.fiberRank F x = Module.finrank (Y.presheaf.stalk x) (F.presheaf.stalk x) := by
+    AlgebraicGeometry.Scheme.Modules.fiberRank F x = Module.finrank (Y.presheaf.stalk x) (F.presheaf.stalk x) := by
   let A := ToType (Y.presheaf.stalk x)
   let M := ToType (F.presheaf.stalk x)
   let : Module A M :=
@@ -128,16 +128,16 @@ theorem fiberRank_eq_finrank_stalk_of_free (F : Y.Modules) (x : Y)
 /-- At every point the fibre rank of a module of rank `< p` is `< p`. -/
 theorem IsFiniteLocallyFreeOfRankLT.fiberRank_lt {M : Y.Modules} {p : ℕ} (hM :
     IsFiniteLocallyFreeOfRankLT M p)
-    (x : Y) : Scheme.Modules.fiberRank M x < p := by
+    (x : Y) : AlgebraicGeometry.Scheme.Modules.fiberRank M x < p := by
   obtain ⟨V, hxV, r, hrp, hr⟩ := hM.2 x
   let V' : Y.Opens := V
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.restrictFunctor V'.ι).obj M) r :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso
       ((Stacks.AlgebraicGeometry.PerfectCohomology.restrictModulesIsoRestrict Y V').app M) hr
-  have h : Scheme.Modules.fiberRank M x = r :=
+  have h : AlgebraicGeometry.Scheme.Modules.fiberRank M x = r :=
     (Stacks.FiniteLocallyFree.Reduced.fiberRank_restrict V'.ι M ⟨x, hxV⟩).symm.trans
-      (Scheme.Modules.fiberRank_eq_rank_of_isFiniteLocallyFreeOfRank _ r _)
+      (AlgebraicGeometry.Scheme.Modules.fiberRank_eq_rank_of_isFiniteLocallyFreeOfRank _ r _)
   exact h ▸ hrp
 
 /-- A finite locally free module placed in degree `0` is perfect. -/
@@ -168,8 +168,8 @@ theorem free_stalk_and_fiberRank_add_of_shortExact (S : ShortComplex Y.Modules) 
         x)) ∧
       Module.Finite (ToType (Y.presheaf.stalk x)) (ToType (TopCat.Presheaf.stalk S.X₂.val.presheaf
           x))) ∧
-      Scheme.Modules.fiberRank S.X₂ x =
-        Scheme.Modules.fiberRank S.X₁ x + Scheme.Modules.fiberRank S.X₃ x := by
+      AlgebraicGeometry.Scheme.Modules.fiberRank S.X₂ x =
+        AlgebraicGeometry.Scheme.Modules.fiberRank S.X₁ x + AlgebraicGeometry.Scheme.Modules.fiberRank S.X₃ x := by
   let R := ToType (Y.presheaf.stalk x)
   let := stalkModule (X := Y.toRingedSpace) S.X₁ x
   let := stalkModule (X := Y.toRingedSpace) S.X₂ x
@@ -209,10 +209,10 @@ theorem exists_isFiniteLocallyFreeOfRankLT_iso_obj₂ (T : Triangle (DerivedCate
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} M₁ := hM₁.1
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} M₃ := hM₃.1
   have hz₁ : ∀ n : ℤ, n ≠ 0 → IsZero ((DerivedCategory.homologyFunctor Y.Modules n).obj T.obj₁) :=
-    fun n hn => (Scheme.Modules.isZero_homologyFunctor_singleFunctor_obj M₁ hn).of_iso
+    fun n hn => (AlgebraicGeometry.Scheme.Modules.isZero_homologyFunctor_singleFunctor_obj M₁ hn).of_iso
       ((DerivedCategory.homologyFunctor Y.Modules n).mapIso e₁)
   have hz₃ : ∀ n : ℤ, n ≠ 0 → IsZero ((DerivedCategory.homologyFunctor Y.Modules n).obj T.obj₃) :=
-    fun n hn => (Scheme.Modules.isZero_homologyFunctor_singleFunctor_obj M₃ hn).of_iso
+    fun n hn => (AlgebraicGeometry.Scheme.Modules.isZero_homologyFunctor_singleFunctor_obj M₃ hn).of_iso
       ((DerivedCategory.homologyFunctor Y.Modules n).mapIso e₃)
   have hz₂ : ∀ n : ℤ, n ≠ 0 → IsZero ((DerivedCategory.homologyFunctor Y.Modules n).obj T.obj₂) :=
     fun n hn => (DerivedCategory.HomologySequence.exact₂ T hT n).isZero_of_both_isZero
@@ -241,17 +241,17 @@ theorem exists_isFiniteLocallyFreeOfRankLT_iso_obj₂ (T : Triangle (DerivedCate
       ((DerivedCategory.homologyFunctor Y.Modules n).obj T.obj₂).val.presheaf x)) :=
     fun n hn x => ModuleCat.subsingleton_of_isZero
       (Functor.map_isZero (Stacks.ModuleSkyscraper.modulesStalkFunctor Y x) (hz₂ n hn))
-  have hpt : ∀ x : Y, x ∈ RingedSpace.cohomologyFiniteFreeLocus.{u} T.obj₂ ∧
-      (∀ n : ℤ, n ≠ 0 → Scheme.Modules.fiberRank
+  have hpt : ∀ x : Y, x ∈ AlgebraicGeometry.RingedSpace.cohomologyFiniteFreeLocus.{u} T.obj₂ ∧
+      (∀ n : ℤ, n ≠ 0 → AlgebraicGeometry.Scheme.Modules.fiberRank
         ((DerivedCategory.homologyFunctor Y.Modules n).obj T.obj₂) x = 0) ∧
-      Scheme.Modules.fiberRank ((DerivedCategory.homologyFunctor Y.Modules 0).obj T.obj₂) x <
+      AlgebraicGeometry.Scheme.Modules.fiberRank ((DerivedCategory.homologyFunctor Y.Modules 0).obj T.obj₂) x <
         a + c - 1 := by
     intro x
     obtain ⟨⟨hfree, hfin⟩, hrank⟩ := free_stalk_and_fiberRank_add_of_shortExact S hS x
       (Stacks.StalkFreeBridge.freeAndFinite_stalk_of_isFiniteLocallyFree S.X₁ x)
       (Stacks.StalkFreeBridge.freeAndFinite_stalk_of_isFiniteLocallyFree S.X₃ x)
     refine ⟨fun n => ?_, fun n hn =>
-      Scheme.Modules.fiberRank_eq_zero_of_subsingleton_stalk _ _ (hsub n hn x), ?_⟩
+      AlgebraicGeometry.Scheme.Modules.fiberRank_eq_zero_of_subsingleton_stalk _ _ (hsub n hn x), ?_⟩
     · by_cases hn : n = 0
       · subst hn
         exact ⟨hfree, hfin⟩
@@ -261,9 +261,9 @@ theorem exists_isFiniteLocallyFreeOfRankLT_iso_obj₂ (T : Triangle (DerivedCate
         exact Submodule.zero_mem _
     · have h₁ := hM₁.fiberRank_lt x
       have h₃ := hM₃.fiberRank_lt x
-      rw [← Scheme.Modules.fiberRank_eq_of_iso i₁ x] at h₁
-      rw [← Scheme.Modules.fiberRank_eq_of_iso i₃ x] at h₃
-      change Scheme.Modules.fiberRank S.X₂ x < a + c - 1
+      rw [← AlgebraicGeometry.Scheme.Modules.fiberRank_eq_of_iso i₁ x] at h₁
+      rw [← AlgebraicGeometry.Scheme.Modules.fiberRank_eq_of_iso i₃ x] at h₃
+      change AlgebraicGeometry.Scheme.Modules.fiberRank S.X₂ x < a + c - 1
       omega
   obtain ⟨U, hU, M, hM, ⟨e⟩⟩ :=
     exists_opens_iso_singleFunctor_isFiniteLocallyFreeOfRankLT T.obj₂ hP₂ (a + c - 1)
@@ -492,7 +492,7 @@ variable {X Z Z' V : Scheme.{u}} {π : V ⟶ X} {z : Z ⟶ X} {z' : Z' ⟶ V} {z
   [LocallyOfFiniteType π] [Flat π] [LocallyOfFiniteType z] [LocallyOfFiniteType z'] {p : ℤ}
 
 /-- **The base change of `Z' ⟶ V` along the section of a divisor is `Z`.** -/
-def SectionDivisor.sectionIso (D : SectionDivisor π) : pullback z' D.section ≅ Z :=
+def SectionDivisor.sectionIso (D : SectionDivisor π) : Limits.pullback z' D.section ≅ Z :=
   testIso sqZ (IsPullback.id_horiz z) D.section D.section_comp
 
 omit [LocallyOfFiniteType π] [Flat π] [LocallyOfFiniteType z] [LocallyOfFiniteType z'] in
@@ -586,8 +586,8 @@ theorem SectionDivisor.sectionRestriction_eq (hπ : AlgebraicGeometry.RelativeDi
     MorphismProperty.of_isPullback sqM inferInstance
   have : Flat (testMap sqZ sqA sqT) := MorphismProperty.of_isPullback sqM inferInstance
   exact SectionDivisor.cap_section_eq sqZ sqA sqT C f c D D'
-    (RelativeDimension.of_isPullback (IsPullback.of_hasPullback π g) hπ)
-    (RelativeDimension.of_isPullback sqM hπ) (isAffineSpaceBundle_of_isPullback sqM hb) k α
+    (AlgebraicGeometry.RelativeDimension.of_isPullback (IsPullback.of_hasPullback π g) hπ)
+    (AlgebraicGeometry.RelativeDimension.of_isPullback sqM hπ) (isAffineSpaceBundle_of_isPullback sqM hb) k α
 
 end SectionRestriction
 

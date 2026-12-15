@@ -72,11 +72,11 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
-variable {X : Scheme.{u}} [IsNoetherian X] (I K : X.IdealSheafData)
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (I K : X.IdealSheafData)
   (F : CoherentAdicSystems I)
   (H : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
   (α : F ⟶ (completionFunctor X I).obj H)

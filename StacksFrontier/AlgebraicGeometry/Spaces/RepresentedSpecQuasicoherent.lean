@@ -62,15 +62,17 @@ of the Stacks project.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The quasi-coherent modules on the algebraic space represented by a spectrum are modules
 over the ring.**  If the scheme underlying an object `U` of the big fppf site is `Spec R`, then
@@ -79,7 +81,7 @@ over the ring.**  If the scheme underlying an object `U` of the big fppf site is
 The equivalence is `M ↦ M̃` on the Zariski site of `Spec R`, followed by the reading of a
 quasi-coherent module on the small étale site of the represented algebraic space. -/
 def representedSpecQuasicoherentSheavesEquivalence (R : CommRingCat.{u})
-    (U : BigFppfOver B S hS) (hU : (BigFppfOver.toScheme B S hS).obj U = Spec R) :
+    (U : BigFppfOver B S hS) (hU : (BigFppfOver.toScheme B S hS).obj U = AlgebraicGeometry.Spec R) :
     ModuleCat.{u} R ≌ QuasicoherentSheaves.{u, u} B S hS (yoneda.obj U)
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U) :=
   (hU ▸ AlgebraicGeometry.tildeEquiv (R := R)).trans
@@ -88,7 +90,7 @@ def representedSpecQuasicoherentSheavesEquivalence (R : CommRingCat.{u})
 /-- The functor of `AlgebraicGeometry.Space.representedSpecQuasicoherentSheavesEquivalence` is
 `M ↦ M̃` followed by the reading on the represented algebraic space. -/
 theorem representedSpecQuasicoherentSheavesEquivalence_functor (R : CommRingCat.{u})
-    (U : BigFppfOver B S hS) (hU : (BigFppfOver.toScheme B S hS).obj U = Spec R) :
+    (U : BigFppfOver B S hS) (hU : (BigFppfOver.toScheme B S hS).obj U = AlgebraicGeometry.Spec R) :
     (representedSpecQuasicoherentSheavesEquivalence B S hS R U hU).functor =
       (hU ▸ AlgebraicGeometry.tildeEquiv (R := R)).functor ⋙
         (representedQuasicoherentSheavesEquivalence B S hS U).functor :=
@@ -98,7 +100,7 @@ theorem representedSpecQuasicoherentSheavesEquivalence_functor (R : CommRingCat.
 `AlgebraicGeometry.Space.representedSpecQuasicoherentSheavesEquivalence` takes global sections on
 the represented algebraic space and reads the result as an `R`-module. -/
 theorem representedSpecQuasicoherentSheavesEquivalence_inverse (R : CommRingCat.{u})
-    (U : BigFppfOver B S hS) (hU : (BigFppfOver.toScheme B S hS).obj U = Spec R) :
+    (U : BigFppfOver B S hS) (hU : (BigFppfOver.toScheme B S hS).obj U = AlgebraicGeometry.Spec R) :
     (representedSpecQuasicoherentSheavesEquivalence B S hS R U hU).inverse =
       (representedQuasicoherentSheavesEquivalence B S hS U).inverse ⋙
         (hU ▸ AlgebraicGeometry.tildeEquiv (R := R)).inverse :=
@@ -107,3 +109,4 @@ theorem representedSpecQuasicoherentSheavesEquivalence_inverse (R : CommRingCat.
 end AlgebraicGeometry.Space
 
 end
+end Stacks

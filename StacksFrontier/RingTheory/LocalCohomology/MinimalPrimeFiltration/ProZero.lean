@@ -55,7 +55,7 @@ namespace Stacks.LocalCohomology
 
 attribute [local instance] HasDerivedCategory.standard
 
-open Opposite PrimeSpectrum
+open Opposite _root_.PrimeSpectrum
 
 /-! ### Iterating the local bound -/
 
@@ -155,7 +155,7 @@ abbrev restrictScalarsAtPrime (A : Type u) [CommRing A] (p : PrimeSpectrum A) :
 the closed point. -/
 theorem localized_support_of_minimal_prime_eq_closedPoint
     {A : Type u} [CommRing A] (T : Set (PrimeSpectrum A))
-    (p : PrimeSpectrum A) (hp : p ∈ T \ nonminimalPrimes T) :
+    (p : PrimeSpectrum A) (hp : p ∈ T \ Stacks.PrimeSpectrum.nonminimalPrimes T) :
     comap (algebraMap A (Localization p.asIdeal.primeCompl)) ⁻¹' T =
       {IsLocalRing.closedPoint (Localization p.asIdeal.primeCompl)} := by
   let B := Localization p.asIdeal.primeCompl
@@ -224,7 +224,7 @@ naturally in the `A`-module `M`. -/
     (A : Type u) [CommRing A] [IsNoetherianRing A]
     (hdim : ringKrullDim A < ⊤) (T : Set (PrimeSpectrum A))
     (hT : StableUnderSpecialization T) (p : PrimeSpectrum A)
-    (hp : p ∈ T \ nonminimalPrimes T) (i : ℤ) :
+    (hp : p ∈ T \ Stacks.PrimeSpectrum.nonminimalPrimes T) (i : ℤ) :
     localCohomologyWithSupportInModuleFunctor.{u, v} A T i ⋙
         CochainComplex.DerivedTensor.localizedModuleFunctor.{u, max u v}
           p.asIdeal.primeCompl ≅
@@ -295,7 +295,7 @@ private theorem localized_localCohomology_map_eq_zero
     (A : Type u) [CommRing A] [IsNoetherianRing A]
     (hdim : ringKrullDim A < ⊤) (T : Set (PrimeSpectrum A))
     (hT : StableUnderSpecialization T) (p : PrimeSpectrum A)
-    (hp : p ∈ T \ nonminimalPrimes T) (i : ℤ)
+    (hp : p ∈ T \ Stacks.PrimeSpectrum.nonminimalPrimes T) (i : ℤ)
     {M N : ModuleCat.{max u v} A} (f : M ⟶ N)
     (hf : (ModuleCat.localizedModuleFunctor.{max u v} p.asIdeal.primeCompl ⋙
       localCohomologyModuleFunctor (Localization p.asIdeal.primeCompl) i).map f = 0)
@@ -337,8 +337,8 @@ private theorem transition_image_mem_changeOfSupport_range
       (ModuleCat.localizedModuleFunctor.{max u v} p.asIdeal.primeCompl ⋙
         localCohomologyModuleFunctor (Localization p.asIdeal.primeCompl) i).map f = 0)
     (x : (localCohomologyWithSupportInModuleFunctor.{u, v} A T i).obj M) :
-    ∃ y : (localCohomologyWithSupportInModuleFunctor.{u, v} A (nonminimalPrimes T) i).obj N,
-      (changeOfSupport.{u, v} A (nonminimalPrimes_subset T)
+    ∃ y : (localCohomologyWithSupportInModuleFunctor.{u, v} A (Stacks.PrimeSpectrum.nonminimalPrimes T) i).obj N,
+      (changeOfSupport.{u, v} A (Stacks.PrimeSpectrum.nonminimalPrimes_subset T)
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} A) 0).obj N) i).hom y =
           ((localCohomologyWithSupportInModuleFunctor.{u, v} A T i).map f).hom x := by
   exact (range_changeOfSupport_eq_localizationKernel.{u, v} A T hT _ i _).mpr fun p hp =>
@@ -355,7 +355,7 @@ theorem localCohomologyWithSupportIn_map_eq_zero_of_local_of_dimension_le
     (F : ℕᵒᵖ ⥤ ModuleCat.{max u v} A) (i : ℕ)
     (m' : ℕ → ℕ) (hm' : ∀ m, m ≤ m' m) (n : ℕ)
     (T : Set (PrimeSpectrum A)) (hT : StableUnderSpecialization T)
-    (hTdim : nonminimalDim T ≤ n)
+    (hTdim : Stacks.PrimeSpectrum.nonminimalDim T ≤ n)
     (hlocal : ∀ (m k : ℕ) (hbound : m' m ≤ k),
       ∀ (p : PrimeSpectrum A), p ∈ T →
       ((ModuleCat.localizedModuleFunctor.{max u v} p.asIdeal.primeCompl ⋙
@@ -368,9 +368,9 @@ theorem localCohomologyWithSupportIn_map_eq_zero_of_local_of_dimension_le
   induction n generalizing T m k with
   | zero =>
     by_cases hTne : T.Nonempty
-    · have hempty : nonminimalPrimes T = ∅ := by
+    · have hempty : Stacks.PrimeSpectrum.nonminimalPrimes T = ∅ := by
         by_contra hne
-        have hlt := nonminimalDim_nonminimalPrimes_lt T hTne
+        have hlt := Stacks.PrimeSpectrum.nonminimalDim_nonminimalPrimes_lt T hTne
           (Set.ne_empty_iff_nonempty.mp hne) hdim
         omega
       apply ModuleCat.hom_ext
@@ -379,7 +379,7 @@ theorem localCohomologyWithSupportIn_map_eq_zero_of_local_of_dimension_le
       obtain ⟨y, hy⟩ := transition_image_mem_changeOfSupport_range.{u, v} A hdim T hT
         (i : ℤ) (F.map (homOfLE ((hm' m).trans hbound)).op) (hlocal m k hbound) x
       have hsrc : IsZero ((localCohomologyWithSupportInModuleFunctor.{u, v} A
-          (nonminimalPrimes T) (i : ℤ)).obj (F.obj (op m))) := by
+          (Stacks.PrimeSpectrum.nonminimalPrimes T) (i : ℤ)).obj (F.obj (op m))) := by
         rw [hempty]
         exact isZero_localCohomologyWithSupportIn_empty.{u, v} A _ (i : ℤ)
       have hy0 : y = 0 :=
@@ -392,8 +392,8 @@ theorem localCohomologyWithSupportIn_map_eq_zero_of_local_of_dimension_le
         A (i : ℤ) hTne _
   | succ n ih =>
     by_cases hTne : T.Nonempty
-    · let T' := nonminimalPrimes T
-      have hT'stable := stableUnderSpecialization_nonminimalPrimes hT
+    · let T' := Stacks.PrimeSpectrum.nonminimalPrimes T
+      have hT'stable := Stacks.PrimeSpectrum.stableUnderSpecialization_nonminimalPrimes hT
       let q := m'^[2 ^ n] m
       have hmq : m ≤ q := Function.id_le_iterate_of_id_le hm' _ m
       have hqk : m'^[2 ^ n] q ≤ k := by
@@ -404,9 +404,9 @@ theorem localCohomologyWithSupportIn_map_eq_zero_of_local_of_dimension_le
       have hleft : (localCohomologyWithSupportInModuleFunctor.{u, v} A T' (i : ℤ)).map
           (F.map (homOfLE hmq).op) = 0 := by
         by_cases hT'ne : T'.Nonempty
-        · have hT'dim : nonminimalDim T' ≤ n := by
-            have hlt := nonminimalDim_nonminimalPrimes_lt T hTne hT'ne hdim
-            change nonminimalDim T' < nonminimalDim T at hlt
+        · have hT'dim : Stacks.PrimeSpectrum.nonminimalDim T' ≤ n := by
+            have hlt := Stacks.PrimeSpectrum.nonminimalDim_nonminimalPrimes_lt T hTne hT'ne hdim
+            change Stacks.PrimeSpectrum.nonminimalDim T' < Stacks.PrimeSpectrum.nonminimalDim T at hlt
             omega
           exact ih T' hT'stable hT'dim
             (fun m k hbound p hp => hlocal m k hbound p hp.1) m q le_rfl
@@ -421,14 +421,14 @@ theorem localCohomologyWithSupportIn_map_eq_zero_of_local_of_dimension_le
         simpa using congrArg (fun φ => φ.hom y) hleft
       have hcomm := congrArg (fun φ => φ.hom y)
         (changeOfSupportModule_naturality.{u, v} A (S := T') (T := T)
-          (nonminimalPrimes_subset T) (F.obj (op q)) (F.obj (op m)) (i : ℤ)
+          (Stacks.PrimeSpectrum.nonminimalPrimes_subset T) (F.obj (op q)) (F.obj (op m)) (i : ℤ)
           (F.map (homOfLE hmq).op))
       change ((localCohomologyWithSupportInModuleFunctor.{u, v} A T (i : ℤ)).map
           (F.map (homOfLE hmq).op)).hom
-          ((changeOfSupport.{u, v} A (nonminimalPrimes_subset T)
+          ((changeOfSupport.{u, v} A (Stacks.PrimeSpectrum.nonminimalPrimes_subset T)
             ((DerivedCategory.singleFunctor (ModuleCat.{max u v} A) 0).obj
               (F.obj (op q))) (i : ℤ)).hom y) =
-        (changeOfSupport.{u, v} A (nonminimalPrimes_subset T)
+        (changeOfSupport.{u, v} A (Stacks.PrimeSpectrum.nonminimalPrimes_subset T)
           ((DerivedCategory.singleFunctor (ModuleCat.{max u v} A) 0).obj
             (F.obj (op m))) (i : ℤ)).hom
           (((localCohomologyWithSupportInModuleFunctor.{u, v} A T' (i : ℤ)).map
@@ -467,7 +467,7 @@ theorem localCohomologyWithSupportIn_map_eq_zero_of_local
         ((Function.id_le_iterate_of_id_le (fun m => hm' m) _ m).trans hk)).op) = 0 := by
   by_cases hTne : T.Nonempty
   · exact localCohomologyWithSupportIn_map_eq_zero_of_local_of_dimension_le.{u, v}
-      A hdim F i m' hm' _ T hT (nonminimalDim_le_topologicalDim T hTne hdim) hlocal m k hk
+      A hdim F i m' hm' _ T hT (Stacks.PrimeSpectrum.nonminimalDim_le_topologicalDim T hTne hdim) hlocal m k hk
   · exact localCohomologyWithSupportInModuleFunctor_map_eq_zero_of_not_nonempty.{u, v}
       A (i : ℤ) hTne _
 

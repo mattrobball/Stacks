@@ -89,20 +89,22 @@ statement is literally the set of Stacks 0AC2.
 * [Stacks Project, Tag 07S3](https://stacks.math.columbia.edu/tag/07S3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Multiplicative Opposite Polynomial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Multiplicative Opposite _root_.Polynomial
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Fibre
 
-variable {K : Type u} [Field K] {S : Scheme.{u}} {B : BigFppfSite.{u}}
-  (hS : B.Contains S) (hK : B.Contains (Spec (.of K)))
-  (hL : B.Contains (Spec (.of K[X]))) (s : Spec (.of K) ⟶ S) (σ : K ≃+* K)
-  (hs : Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ s = s)
+variable {K : Type u} [Field K] {S : AlgebraicGeometry.Scheme.{u}} {B : BigFppfSite.{u}}
+  (hS : B.Contains S) (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+  (hL : B.Contains (AlgebraicGeometry.Spec (.of K[X]))) (s : AlgebraicGeometry.Spec (.of K) ⟶ S) (σ : K ≃+* K)
+  (hs : AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ s = s)
   [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
 
 /-- `Spec K`, as an object of a big fppf site over `S`. -/
@@ -111,7 +113,7 @@ abbrev twistedBaseSite : BigFppfOver B S hS := Over.mk (⟨s⟩ : B.obj hK ⟶ B
 /-- The affine line `Spec K[t]`, as an object of a big fppf site over `S` through the
 inclusion of the constants. -/
 abbrev twistedLineSite : BigFppfOver B S hS :=
-  Over.mk (⟨Spec.map (CommRingCat.ofHom (C : K →+* K[X])) ≫ s⟩ : B.obj hL ⟶ B.obj hS)
+  Over.mk (⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom (C : K →+* K[X])) ≫ s⟩ : B.obj hL ⟶ B.obj hS)
 
 /-- The inclusion of the constants `Spec K[t] ⟶ Spec K`, as a morphism of the site. -/
 def twistedLineToBaseSite : twistedLineSite hS hL s ⟶ twistedBaseSite hS hK s :=
@@ -264,14 +266,14 @@ hypotheses in the same way as for the sibling example Stacks 02Z1,
 descent along covering sieves for the two morphism properties of Stacks 0265. -/
 theorem isAlgebraicSpace_twistedLineQuotient [CharZero K]
     (hdiag : IsEffectiveDescentAlongCoveringSieve B S hS
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType))
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType))
     (hchart : IsEffectiveDescentAlongCoveringSieve B S hS
-      (@AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓ @LocallyOfFiniteType ⊓
-        @AlgebraicGeometry.Surjective ⊓ @Etale : MorphismProperty Scheme.{u})) :
+      (@AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite ⊓ @AlgebraicGeometry.LocallyOfFiniteType ⊓
+        @AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})) :
     IsAlgebraicSpace B S hS (actionQuotient (Multiplicative ℤ) B hS (twistedLineSite hS hL s)
       (twistedLineSiteAction hS hL s σ hs)) := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (twistedLineSite hS hL s)) := by
-    change IsAffine (Spec (CommRingCat.of K[X]))
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (twistedLineSite hS hL s)) := by
+    change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of K[X]))
     infer_instance
   have := actionRelation_isEtaleEquivalenceRelation
     (underlyingOver B hS (twistedLineSite hS hL s)) (Multiplicative ℤ)
@@ -284,14 +286,14 @@ theorem isAlgebraicSpace_twistedLineQuotient [CharZero K]
 descent along covering sieves for the two morphism properties of Stacks 0265. -/
 theorem isAlgebraicSpace_twistedBaseQuotient (hσ : orderOf σ = 0)
     (hdiag : IsEffectiveDescentAlongCoveringSieve B S hS
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType))
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType))
     (hchart : IsEffectiveDescentAlongCoveringSieve B S hS
-      (@AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓ @LocallyOfFiniteType ⊓
-        @AlgebraicGeometry.Surjective ⊓ @Etale : MorphismProperty Scheme.{u})) :
+      (@AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite ⊓ @AlgebraicGeometry.LocallyOfFiniteType ⊓
+        @AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})) :
     IsAlgebraicSpace B S hS (actionQuotient (Multiplicative ℤ) B hS (twistedBaseSite hS hK s)
       (twistedBaseSiteAction hS hK s σ hs)) := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (twistedBaseSite hS hK s)) := by
-    change IsAffine (Spec (CommRingCat.of K))
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (twistedBaseSite hS hK s)) := by
+    change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of K))
     infer_instance
   have := actionRelation_isEtaleEquivalenceRelation
     (underlyingOver B hS (twistedBaseSite hS hK s)) (Multiplicative ℤ)
@@ -305,11 +307,11 @@ theorem isAlgebraicSpace_twistedBaseQuotient (hσ : orderOf σ = 0)
 /-- The `n`-th twisted translate of the origin pulls the coordinate of the affine line back to
 the integer `n`, and this persists after precomposition with a morphism of field spectra. -/
 theorem appTop_twistedTranslate_origin_coord {Ω : Type u} [Field Ω]
-    (F : Spec (.of Ω) ⟶ Spec (.of K)) (n : ℤ) :
+    (F : AlgebraicGeometry.Spec (.of Ω) ⟶ AlgebraicGeometry.Spec (.of K)) (n : ℤ) :
     (F ≫ (twistedBaseToLine s).left ≫
         (twistedLineAction s σ hs (ofAdd n)).asIso.hom.left).appTop (twistedLineCoord K) =
-      (n : Γ(Spec (.of Ω), ⊤)) := by
-  simp only [Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
+      (n : Γ(AlgebraicGeometry.Spec (.of Ω), ⊤)) := by
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
     twistedLineAction_appTop_coord s σ hs n, map_add,
     twistedBaseToLine_appTop_coord s, map_intCast, zero_add]
 
@@ -318,19 +320,19 @@ morphisms of field spectra translate by the same integer: the coordinate of the 
 translate is `n`, and in characteristic zero distinct integers stay distinct in every field
 receiving `K`. -/
 theorem twistedTranslate_origin_inj [CharZero K] {Ω : Type u} [Field Ω]
-    (F G : Spec (.of Ω) ⟶ Spec (.of K)) {n m : ℤ}
+    (F G : AlgebraicGeometry.Spec (.of Ω) ⟶ AlgebraicGeometry.Spec (.of K)) {n m : ℤ}
     (h : F ≫ (twistedBaseToLine s).left ≫ (twistedLineAction s σ hs (ofAdd n)).asIso.hom.left =
       G ≫ (twistedBaseToLine s).left ≫ (twistedLineAction s σ hs (ofAdd m)).asIso.hom.left) :
     n = m := by
-  have hcast : ((n : ℤ) : Γ(Spec (.of Ω), ⊤)) = ((m : ℤ) : Γ(Spec (.of Ω), ⊤)) :=
+  have hcast : ((n : ℤ) : Γ(AlgebraicGeometry.Spec (.of Ω), ⊤)) = ((m : ℤ) : Γ(AlgebraicGeometry.Spec (.of Ω), ⊤)) :=
     ((appTop_twistedTranslate_origin_coord s σ hs F n).symm.trans
-      (congrArg (fun k : Spec (.of Ω) ⟶ Spec (.of K[X]) ↦
+      (congrArg (fun k : AlgebraicGeometry.Spec (.of Ω) ⟶ AlgebraicGeometry.Spec (.of K[X]) ↦
         k.appTop (twistedLineCoord K)) h)).trans
       (appTop_twistedTranslate_origin_coord s σ hs G m)
-  have hnt : Nontrivial Γ(Spec (.of Ω), ⊤) :=
-    (Scheme.ΓSpecIso (.of Ω)).hom.hom.domain_nontrivial
+  have hnt : Nontrivial Γ(AlgebraicGeometry.Spec (.of Ω), ⊤) :=
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of Ω)).hom.hom.domain_nontrivial
   have hinj : Function.Injective
-      (F.appTop.hom.comp (Scheme.ΓSpecIso (.of K)).inv.hom) :=
+      (F.appTop.hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv.hom) :=
     RingHom.injective _
   refine Int.cast_injective (α := K) (hinj ?_)
   rw [map_intCast, map_intCast]
@@ -468,3 +470,4 @@ end Fibre
 end AlgebraicGeometry.Space
 
 end
+end Stacks

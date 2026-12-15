@@ -126,10 +126,10 @@ theorem isWeaklyRegular_ofFn_iff (f : Fin r → R) :
 quotient by the whole sequence is nonzero, which for `R` as a module over itself is that the
 sequence does not generate the unit ideal. -/
 theorem isRegular_ofFn_iff (f : Fin r → R) :
-    IsRegular R (List.ofFn f) ↔
+    RingTheory.Sequence.IsRegular R (List.ofFn f) ↔
       (∀ i : Fin r, IsRegularRel (f i) (precedingIdeal f i)) ∧
         Ideal.span (Set.range f) ≠ ⊤ := by
-  rw [isRegular_iff, isWeaklyRegular_ofFn_iff]
+  rw [RingTheory.Sequence.isRegular_iff, isWeaklyRegular_ofFn_iff]
   refine and_congr_right' ?_
   have h : (Ideal.ofList (List.ofFn f) • (⊤ : Submodule R R))
       = ((Ideal.span (Set.range f) : Ideal R) : Submodule R R) := by

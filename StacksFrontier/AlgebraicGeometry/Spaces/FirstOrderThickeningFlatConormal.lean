@@ -67,15 +67,17 @@ The direction (1) ⟹ (2) is the flat clause of [Stacks Project, Tag 04CQ],
 * [Stacks Project, Tag 04CQ](https://stacks.math.columbia.edu/tag/04CQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X' Y' : AlgebraicSpaces B S hS} (X : ClosedSubspaces B S hS X'.obj)
     (Y : ClosedSubspaces B S hS Y'.obj) (g : X' ⟶ Y')
     (f : (⟨X.val.toFunctor, X.property.1⟩ : AlgebraicSpaces B S hS) ⟶
@@ -110,21 +112,21 @@ theorem exists_charts_of_isIso_conormalMapOfImmersions
     ∃ (U' V' U₀ V₀ : BigFppfOver B S hS) (a' : yoneda.obj U' ⟶ X'.obj)
       (b' : yoneda.obj V' ⟶ Y'.obj) (α : U' ⟶ V') (j : U₀ ⟶ U') (k : V₀ ⟶ V') (f₀ : U₀ ⟶ V₀)
       (p : yoneda.obj U₀ ⟶ X.val.toFunctor) (q : yoneda.obj V₀ ⟶ Y.val.toFunctor),
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a' ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a' ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf b' ∧
       a' ≫ g.hom = yoneda.map α ≫ b' ∧
       IsPullback p (yoneda.map j) X.val.ι a' ∧ IsPullback q (yoneda.map k) Y.val.ι b' ∧
       f₀ ≫ k = j ≫ α ∧ yoneda.map f₀ ≫ q = p ≫ f.hom ∧
-      Flat ((BigFppfOver.toScheme B S hS).map α) ∧
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map α) ∧
       IsPullback ((BigFppfOver.toScheme B S hS).map j) ((BigFppfOver.toScheme B S hS).map f₀)
         ((BigFppfOver.toScheme B S hS).map α) ((BigFppfOver.toScheme B S hS).map k) := by
   let T := BigFppfOver.toScheme B S hS
   have : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) T)).IsStableUnderBaseChange :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T)).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   obtain ⟨V', b', hb'S, hb'E⟩ := Y'.property.exists_atlas
   obtain ⟨U', a', α, hα, ha'S, ha'E⟩ :=
@@ -141,7 +143,7 @@ theorem exists_charts_of_isIso_conormalMapOfImmersions
   have hf₀k : f₀ ≫ k = j ≫ α := by
     apply yoneda.map_injective
     simp only [f₀, Functor.map_comp, Functor.map_preimage, IsPullback.lift_snd]
-  have hflat₀ : Flat (T.map f₀) := hf U₀ V₀ p q f₀ (MorphismProperty.of_isPullback hpU.flip ha'E)
+  have hflat₀ : AlgebraicGeometry.Flat (T.map f₀) := hf U₀ V₀ p q f₀ (MorphismProperty.of_isPullback hpU.flip ha'E)
     (MorphismProperty.of_isPullback hpV.flip hb'E) hf₀q
   have : _root_.AlgebraicGeometry.IsClosedImmersion (T.map j) := hjc
   have : _root_.AlgebraicGeometry.IsClosedImmersion (T.map k) := hkc
@@ -238,14 +240,14 @@ theorem isFlat_and_isPullback_of_isIso_conormalMapOfImmersions
     exact (sheafToPresheaf J (Type u)).map_isIso ψ
   -- Hence `X` is the fibre product.
   have hcart : IsPullback X.val.ι f.hom g.hom Y.val.ι := by
-    refine (Subfunctor.isPullback_preimage g.hom Y.val).flip.of_iso (asIso φ).symm (Iso.refl _)
+    refine (CategoryTheory.Subfunctor.isPullback_preimage g.hom Y.val).flip.of_iso (asIso φ).symm (Iso.refl _)
       (Iso.refl _) (Iso.refl _) ?_ ?_ ?_ ?_
     · simp only [Iso.refl_hom, Category.comp_id, Iso.symm_hom, asIso_inv]
       rw [IsIso.eq_inv_comp]
       exact Subfunctor.homOfLe_ι hle
     · simp only [Iso.refl_hom, Category.comp_id, Iso.symm_hom, asIso_inv]
       rw [IsIso.eq_inv_comp, ← cancel_mono Y.val.ι, Category.assoc,
-        (Subfunctor.isPullback_preimage g.hom Y.val).w, ← Category.assoc]
+        (CategoryTheory.Subfunctor.isPullback_preimage g.hom Y.val).w, ← Category.assoc]
       simpa only [φ, Subfunctor.homOfLe_ι] using h1
     · simp
     · simp
@@ -279,3 +281,4 @@ theorem isFlat_and_isPullback_iff_isIso_conormalMapOfImmersions
 end AlgebraicGeometry.Space
 
 end
+end Stacks

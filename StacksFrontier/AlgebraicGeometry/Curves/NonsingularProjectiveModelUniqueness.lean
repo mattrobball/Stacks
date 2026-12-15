@@ -32,19 +32,21 @@ Consequently the genus of a nonsingular projective model of a curve does not dep
 * [Stacks Project, Tag 0BY2](https://stacks.math.columbia.edu/tag/0BY2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Uniqueness of the nonsingular projective model.** Two regular proper curves over a field
 `F` whose function fields are `F`-isomorphic are isomorphic over `F`. -/
-theorem exists_iso_of_functionFieldEquiv (F : Type u) [Field F] {Y Y' : Scheme.{u}}
-    (s : Y ⟶ Spec (.of F)) (s' : Y' ⟶ Spec (.of F)) [IsCurve F s] [IsCurve F s']
-    [IsProper s] [IsProper s'] (hY : IsRegular Y) (hY' : IsRegular Y')
+theorem exists_iso_of_functionFieldEquiv (F : Type u) [Field F] {Y Y' : AlgebraicGeometry.Scheme.{u}}
+    (s : Y ⟶ AlgebraicGeometry.Spec (.of F)) (s' : Y' ⟶ AlgebraicGeometry.Spec (.of F)) [IsCurve F s] [IsCurve F s']
+    [AlgebraicGeometry.IsProper s] [AlgebraicGeometry.IsProper s'] (hY : IsRegular Y) (hY' : IsRegular Y')
     (e : letI := functionFieldAlgebra F s; letI := functionFieldAlgebra F s'
       Y.functionField ≃ₐ[F] Y'.functionField) :
     ∃ φ : Y ≅ Y', φ.hom ≫ s' = s := by
@@ -81,9 +83,9 @@ theorem exists_iso_of_functionFieldEquiv (F : Type u) [Field F] {Y Y' : Scheme.{
 
 /-- Two regular proper curves over a field `F` whose function fields are `F`-isomorphic have the
 same genus. -/
-theorem genus_eq_of_functionFieldEquiv (F : Type u) [Field F] {Y Y' : Scheme.{u}}
-    (s : Y ⟶ Spec (.of F)) (s' : Y' ⟶ Spec (.of F)) [IsCurve F s] [IsCurve F s']
-    [IsProper s] [IsProper s'] (hY : IsRegular Y) (hY' : IsRegular Y')
+theorem genus_eq_of_functionFieldEquiv (F : Type u) [Field F] {Y Y' : AlgebraicGeometry.Scheme.{u}}
+    (s : Y ⟶ AlgebraicGeometry.Spec (.of F)) (s' : Y' ⟶ AlgebraicGeometry.Spec (.of F)) [IsCurve F s] [IsCurve F s']
+    [AlgebraicGeometry.IsProper s] [AlgebraicGeometry.IsProper s'] (hY : IsRegular Y) (hY' : IsRegular Y')
     (e : letI := functionFieldAlgebra F s; letI := functionFieldAlgebra F s'
       Y.functionField ≃ₐ[F] Y'.functionField) :
     genus s = genus s' := by
@@ -92,15 +94,15 @@ theorem genus_eq_of_functionFieldEquiv (F : Type u) [Field F] {Y Y' : Scheme.{u}
 
 /-- The structure morphism of a nonsingular projective model is proper. -/
 theorem NonsingularProjectiveModel.isProper_structureMap {F : Type u} [Field F]
-    {X : Scheme.{u}} {sX : X ⟶ Spec (.of F)} [IsCurve F sX]
-    (M : NonsingularProjectiveModel F X sX) : IsProper M.structureMap :=
+    {X : AlgebraicGeometry.Scheme.{u}} {sX : X ⟶ AlgebraicGeometry.Spec (.of F)} [IsCurve F sX]
+    (M : NonsingularProjectiveModel F X sX) : AlgebraicGeometry.IsProper M.structureMap :=
   isProper_of_isProjectiveMorphism _ M.isProjectiveVariety.isProjective
 
 /-- **The genus of a nonsingular projective model does not depend on the model.** Any two
 nonsingular projective models of a curve over a field `F` have the same genus: their function
 fields are both `F`-isomorphic to that of the curve. -/
-theorem NonsingularProjectiveModel.genus_eq {F : Type u} [Field F] {X : Scheme.{u}}
-    {sX : X ⟶ Spec (.of F)} [IsCurve F sX] (M M' : NonsingularProjectiveModel F X sX) :
+theorem NonsingularProjectiveModel.genus_eq {F : Type u} [Field F] {X : AlgebraicGeometry.Scheme.{u}}
+    {sX : X ⟶ AlgebraicGeometry.Spec (.of F)} [IsCurve F sX] (M M' : NonsingularProjectiveModel F X sX) :
     genus M.structureMap = genus M'.structureMap := by
   let := M.isCurve
   let := M'.isCurve
@@ -115,3 +117,4 @@ theorem NonsingularProjectiveModel.genus_eq {F : Type u} [Field F] {X : Scheme.{
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -69,6 +69,7 @@ are carried out here.  Nothing is registered.
 * [Stacks Project, Tag 064U](https://stacks.math.columbia.edu/tag/064U)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -78,7 +79,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -102,8 +103,9 @@ attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWea
   AlgebraicGeometry.Space.instModulesHasDerivedCategory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Stacks 0DKY, with one `L` for both of its forms -/
 
@@ -126,7 +128,7 @@ further base change.  Each of the two named propositions alone leaves `L` indepe
 other, which does not suffice: part (3) of Stacks 0DLC needs the natural form at an `L` of which
 the objectwise form shows `H^i(L) = 0` for `i > 0`. -/
 def RelativeDerivedHomDualExistsNaturalCompatible : Prop :=
-  ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y),
+  ∀ (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y),
     IsQuasiCompactSpace B S hS Y.obj → IsAbsolutelyQuasiSeparated B S hS hZ Y.obj →
     IsProper B S hS f.hom →
     ∀ (hflat : IsFlat B S hS f.hom) (hfp : IsFinitePresentation B S hS f.hom)
@@ -176,7 +178,7 @@ theorem RelativeDerivedHomDualExistsNaturalCompatible.relativeDerivedHomDualExis
 /-- The augmentation of an augmented simplicial algebraic space `U_• ⟶ X`, as a cone from the
 simplicial object to `X`: its legs are the morphisms `a_n : U_n ⟶ X`. -/
 def augmentationCone (A : SimplicialObject.Augmented (AlgebraicSpaces B S hS)) :
-    PullbackData.ConeTo A.left A.right where
+    CategoryTheory.PullbackData.ConeTo A.left A.right where
   leg n := A.hom.app n
   w g := by simp
 
@@ -205,7 +207,7 @@ the case the proof of Stacks 0DLC uses (there `K` is pseudo-coherent and `E` is 
 hence pseudo-coherent). -/
 def DerivedHomHypercoveringDescent : Prop :=
   ∀ (A : SimplicialObject.Augmented (AlgebraicSpaces B S hS)),
-    (fppfCoveringMorphisms B S hS).IsHypercovering A →
+    (CategoryTheory.MorphismProperty.IsHypercovering (fppfCoveringMorphisms B S hS) A) →
     ∀ K E : derivedModules B S hS A.right,
       (smallEtaleRingedSite B S hS A.right.obj A.right.property).IsPseudoCoherent K →
       (smallEtaleRingedSite B S hS A.right.obj A.right.property).IsPseudoCoherent E →
@@ -256,7 +258,7 @@ presentation over `V`.  In the source: `L` is a complex `⋯ → 𝒪^{m₁} →
 064U), so the functor is `T ↦ Ker(Γ(T, 𝒪_T)^{m₀} → Γ(T, 𝒪_T)^{m₁})`, the fibre product of a
 linear map `𝐀^{m₀}_V ⟶ 𝐀^{m₁}_V` with the zero section. -/
 def RelHomStructureRepresentableOfIsLE : Prop :=
-  ∀ (V : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+  ∀ (V : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
     ∀ L : derivedModules B S hS ((schemeSpaceFunctor B S hS).obj V),
       (smallEtaleRingedSite B S hS _
           ((schemeSpaceFunctor B S hS).obj V).property).IsPseudoCoherent L →
@@ -356,3 +358,4 @@ end Assembly
 end AlgebraicGeometry.Space
 
 end
+end Stacks

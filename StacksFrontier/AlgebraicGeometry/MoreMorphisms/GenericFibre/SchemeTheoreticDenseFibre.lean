@@ -35,27 +35,29 @@ containment statement for a finite type quasi-coherent module applies to it.
 * [Stacks Project, Tag 0573](https://stacks.math.columbia.edu/tag/0573)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An open subscheme of a fibre of a morphism locally of finite type is scheme-theoretically
 dense exactly when it contains every associated point of the pullback of the structure sheaf of
 the source, that pullback being the structure sheaf of the fibre. -/
 public theorem isSchemeTheoreticallyDense_fiber_iff_associatedPoints_subset
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] (U : X.Opens) (y : Y) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] (U : X.Opens) (y : Y) :
     Scheme.Opens.IsSchemeTheoreticallyDense (f.fiberι y ⁻¹ᵁ U) ↔
       Stacks.Divisors.associatedPoints
-          ((Scheme.Modules.pullback (f.fiberι y)).obj (SheafOfModules.unit X.ringCatSheaf)) ⊆
+          ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι y)).obj (SheafOfModules.unit X.ringCatSheaf)) ⊆
         f.fiberι y ⁻¹' (U : Set X) := by
-  have hnoeth : IsLocallyNoetherian (f.fiber y) :=
+  have hnoeth : AlgebraicGeometry.IsLocallyNoetherian (f.fiber y) :=
     isLocallyNoetherian_fiber_of_locallyOfFiniteType f y
   have hiso : Stacks.Divisors.associatedPoints
-      ((Scheme.Modules.pullback (f.fiberι y)).obj (SheafOfModules.unit X.ringCatSheaf)) =
+      ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι y)).obj (SheafOfModules.unit X.ringCatSheaf)) =
       Stacks.Divisors.schemeAssociatedPoints (f.fiber y) :=
     Stacks.Divisors.associatedPoints_congr (Scheme.Modules.pullbackUnitIso (f.fiberι y))
   have hcoe : ((f.fiberι y ⁻¹ᵁ U : (f.fiber y).Opens) : Set (f.fiber y)) =
@@ -68,8 +70,8 @@ irreducible with generic point `η`, and let `U ⊆ X` be an open subscheme whos
 over `η` is scheme-theoretically dense there. Then there is a nonempty open `V ⊆ Y` such that the
 trace of `U` on the fibre over `y` is scheme-theoretically dense for every `y ∈ V`. -/
 @[stacks 0573]
-public theorem exists_open_isSchemeTheoreticallyDense_fiber {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IrreducibleSpace Y] [LocallyOfFiniteType f] [QuasiCompact f] (U : X.Opens) (η : Y)
+public theorem exists_open_isSchemeTheoreticallyDense_fiber {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [IrreducibleSpace Y] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (U : X.Opens) (η : Y)
     (hη : IsGenericPoint η Set.univ)
     (hηU : Scheme.Opens.IsSchemeTheoreticallyDense (f.fiberι η ⁻¹ᵁ U)) :
     ∃ V : Y.Opens, (V : Set Y).Nonempty ∧ ∀ y ∈ V,
@@ -84,3 +86,4 @@ public theorem exists_open_isSchemeTheoreticallyDense_fiber {X Y : Scheme.{u}} (
 end AlgebraicGeometry
 
 end
+end Stacks

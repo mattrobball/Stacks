@@ -58,15 +58,17 @@ them. The statements here are the further coherences a pseudofunctor needs, and 
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The identity datum for the spaces-étale inverse images.** The inverse image of
 spaces-étale sheaves along an identity morphism of algebraic spaces is the identity functor.
@@ -76,7 +78,7 @@ comparison by precomposition, there is no such description here: the inverse ima
 given as a left adjoint, so this isomorphism is the adjoint mate of the direct-image one. -/
 noncomputable abbrev spacesEtaleInverseImage_id (X : AlgebraicSpaces B S hS) :
     spacesEtaleInverseImage B S hS (𝟙 X) ≅ 𝟭 (spacesEtaleSheafCat B S hS X) :=
-  LocallyDiscrete.lId (spacesEtaleSheafCat B S hS)
+  CategoryTheory.LocallyDiscrete.lId (spacesEtaleSheafCat B S hS)
     (fun {_ _} f => spacesEtaleInverseImage B S hS f)
     (fun {_ _} f => spacesEtaleSheafPushforward B S hS f)
     (fun {_ _} f => spacesEtaleAdjunction B S hS f)
@@ -93,7 +95,7 @@ theorem spacesEtaleInverseImage_comp_id {X Y : AlgebraicSpaces B S hS} (p : X �
           (Functor.leftUnitor (spacesEtaleInverseImage B S hS p)).hom =
       eqToHom (congrArg (fun k : X ⟶ Y => spacesEtaleInverseImage B S hS k)
         (Category.comp_id p)) :=
-  LocallyDiscrete.lComp_comp_id (spacesEtaleSheafCat B S hS)
+  CategoryTheory.LocallyDiscrete.lComp_comp_id (spacesEtaleSheafCat B S hS)
     (fun {_ _} f => spacesEtaleInverseImage B S hS f)
     (fun {_ _} f => spacesEtaleSheafPushforward B S hS f)
     (fun {_ _} f => spacesEtaleAdjunction B S hS f)
@@ -112,7 +114,7 @@ theorem spacesEtaleInverseImage_id_comp {X Y : AlgebraicSpaces B S hS} (p : X �
           (Functor.rightUnitor (spacesEtaleInverseImage B S hS p)).hom =
       eqToHom (congrArg (fun k : X ⟶ Y => spacesEtaleInverseImage B S hS k)
         (Category.id_comp p)) :=
-  LocallyDiscrete.lComp_id_comp (spacesEtaleSheafCat B S hS)
+  CategoryTheory.LocallyDiscrete.lComp_id_comp (spacesEtaleSheafCat B S hS)
     (fun {_ _} f => spacesEtaleInverseImage B S hS f)
     (fun {_ _} f => spacesEtaleSheafPushforward B S hS f)
     (fun {_ _} f => spacesEtaleAdjunction B S hS f)
@@ -138,3 +140,4 @@ theorem spacesEtalePseudofunctor_mapComp {X Y Z : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

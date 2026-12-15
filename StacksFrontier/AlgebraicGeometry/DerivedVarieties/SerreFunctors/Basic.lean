@@ -46,6 +46,7 @@ take values in modules in the maximum of the field and morphism universes.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite
 
 universe u v w
@@ -551,3 +552,4 @@ lemma nonempty_serreEquivalence_iff
     pairing_naturality_right := fun f g => serrePairingOfRepresentable_naturality_right k hr f g }⟩
 
 end CategoryTheory
+end Stacks

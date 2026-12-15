@@ -34,9 +34,10 @@ morphisms `Spf R ⟶ X` for every scheme `X` in the site.
 * [Stacks Project, Tag 0AQG](https://stacks.math.columbia.edu/tag/0AQG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -116,7 +117,7 @@ public theorem existsUnique_equiv_specHom_formalSpectrumHom_maximalAdic
     ∃! e : ((Over.mk p : Over S) ⟶ (Over.mk xS : Over S)) ≃
         (@formalSpectrum B S hS R _ (maximalAdicTopology hR)
             (@quotientSystemOfSpec B S hS R _ (maximalAdicTopology hR) hRS p) ⟶
-          (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj Xo),
+          (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj Xo),
       ∀ (f : (Over.mk p : Over S) ⟶ (Over.mk xS : Over S))
         (J : { I : Ideal R // @TopologicalRing.IsWeakIdealOfDefinition R _
           (maximalAdicTopology hR) I }),
@@ -128,7 +129,7 @@ public theorem existsUnique_equiv_specHom_formalSpectrumHom_maximalAdic
             @formalSpectrumInclusion B S hS R _ (maximalAdicTopology hR)
                 (@quotientSystemOfSpec B S hS R _ (maximalAdicTopology hR) hRS p)
                 (OrderDual.toDual J) ≫ e f =
-              (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g :=
+              (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g :=
   @existsUnique_equiv_specHom_formalSpectrumHom B S hS R _ (maximalAdicTopology hR) _
     (isLinearTopology_maximalAdicTopology hR)
     (isWeaklyAdmissible_maximalAdicTopology hR)
@@ -141,3 +142,4 @@ public theorem existsUnique_equiv_specHom_formalSpectrumHom_maximalAdic
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

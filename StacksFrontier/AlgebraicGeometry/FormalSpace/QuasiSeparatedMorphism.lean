@@ -92,15 +92,17 @@ quasi-compactness of morphisms of fppf sheaves read as a
 * [Stacks Project, Tag 0ARS](https://stacks.math.columbia.edu/tag/0ARS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0ARN, part (2).** A morphism of formal algebraic spaces over `S` is
 *quasi-separated* when its relative diagonal `X ⟶ X ×_Y X` is a quasi-compact morphism of
@@ -117,8 +119,8 @@ out: every fibre product of the relative diagonal with an affine scheme over `S`
 mapping to the relative self-product is a quasi-compact formal algebraic space over `S`. -/
 theorem hasQuasiCompactDiagonal_iff {X Y : FppfSheaf B S hS} (f : X ⟶ Y) :
     HasQuasiCompactDiagonal B S hS f ↔
-      ∀ (T : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
-        ∀ (g : yonedaSheaf B S hS T ⟶ pullback f f) (W : FppfSheaf B S hS)
+      ∀ (T : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+        ∀ (g : yonedaSheaf B S hS T ⟶ Limits.pullback f f) (W : FppfSheaf B S hS)
           (p : W ⟶ yonedaSheaf B S hS T) (q : W ⟶ X),
           IsPullback p q g (pullback.diagonal f) → IsQuasiCompactSpace B S hS W :=
   Iff.rfl
@@ -168,3 +170,4 @@ theorem isQuasiCompact_mapDesc {X Y Z T : FppfSheaf B S hS} (f : X ⟶ Z) (g : Y
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

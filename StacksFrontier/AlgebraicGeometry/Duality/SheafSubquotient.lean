@@ -42,15 +42,17 @@ identities between composites are proved as explicit chains of `CategoryTheory.C
 `congrArg` steps.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Inclusions of submodules -/
 
@@ -69,7 +71,7 @@ instance mono_subι {L : X.Modules} (N : L.Submodule) : Mono (subι N) :=
 /-- The inclusion between two comparable submodules, typed at `X.Modules`. -/
 def subHom {L : X.Modules} {N₁ N₂ : L.Submodule} (h : N₁ ≤ N₂) :
     (N₁.toSheafOfModules : X.Modules) ⟶ (N₂.toSheafOfModules : X.Modules) :=
-  SheafOfModules.Submodule.homOfLE h
+  Root.SheafOfModules.Submodule.homOfLE h
 
 /-- The inclusion between comparable submodules composes to the inclusion into the ambient
 module. -/
@@ -679,3 +681,4 @@ lemma subqPushIso_hom_eq {M : X.Modules} (j : M ⟶ L) (hj : Mono j) (N M' : M.S
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -71,7 +71,7 @@ being quasi-separated and `P^n_A` being quasi-separated.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -164,7 +164,7 @@ def restrictedTwistSumIso :
   closed subscheme of P^n_A, the object O_X ⊕ O_X(-1) ⊕ … ⊕ O_X(-n) is a generator for \
   D_QCoh(O_X)"]
 theorem isWeakTriangulatedGenerator_restrictedTwistSum [IsImmersion i] [CompactSpace W] :
-    (ObjectProperty.singleton (restrictedTwistSum i)).IsWeakTriangulatedGenerator := by
+    (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton (restrictedTwistSum i))) := by
   let : QuasiSeparatedSpace W := quasiSeparatedSpace_of_quasiSeparated i
   exact isWeakTriangulatedGenerator_of_iso (restrictedTwistSumIso i)
     (conditions_of_multiplicativeClosure (immersion_mem_multiplicativeClosure i)

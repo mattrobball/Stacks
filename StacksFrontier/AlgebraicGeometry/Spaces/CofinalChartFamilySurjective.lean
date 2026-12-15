@@ -103,15 +103,17 @@ what the two named forms of the statement supply.
 * [Stacks Project, Tag 04KL](https://stacks.math.columbia.edu/tag/04KL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w' w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) {I : Type w'}
 
 /-- **One of the sheaves `G i` has a section over an object of the small étale site of `F`.**
@@ -212,11 +214,11 @@ theorem isCofinalChartFamily_hasSomeChartSection_of_nonempty
     {G : I → Sheaf (SmallEtale.topology B S hS F) (Type w)} [HasCoproduct G]
     {Y : Sheaf (SmallEtale.topology B S hS F) (Type w)} (c : ∀ i, G i ⟶ Y)
     (hY : ∀ W : SmallEtale B S hS F, Nonempty (Y.obj.obj (op W)))
-    (hc : Sheaf.IsLocallySurjective (Sigma.desc c)) :
+    (hc : Sheaf.IsLocallySurjective (Limits.Sigma.desc c)) :
     IsCofinalChartFamily B S hS (F := F) (HasSomeChartSection B S hS F G) := by
   refine isCofinalChartFamily_hasSomeChartSection B S hS F G fun W => ?_
   obtain ⟨T, hT, hTsec⟩ :=
-    Sheaf.exists_sieve_of_isLocallySurjective_sigmaDesc c hc (hY W).some
+    CategoryTheory.Sheaf.exists_sieve_of_isLocallySurjective_sigmaDesc c hc (hY W).some
   exact ⟨T, hT, fun {V} g hg => by
     obtain ⟨i, t, -⟩ := hTsec g hg
     exact ⟨i, ⟨t⟩⟩⟩
@@ -233,7 +235,7 @@ because the constant sheaf `PUnit` maps into it. -/
 theorem isCofinalChartFamily_of_isLocallySurjective_sigmaDesc
     {G : I → Sheaf (SmallEtale.topology B S hS F) (Type w)} [HasCoproduct G]
     {Y : Sheaf (SmallEtale.topology B S hS F) (Type w)} (hYterm : IsTerminal Y)
-    (c : ∀ i, G i ⟶ Y) (hc : Sheaf.IsLocallySurjective (Sigma.desc c)) :
+    (c : ∀ i, G i ⟶ Y) (hc : Sheaf.IsLocallySurjective (Limits.Sigma.desc c)) :
     IsCofinalChartFamily B S hS (F := F) (HasSomeChartSection B S hS F G) :=
   isCofinalChartFamily_hasSomeChartSection_of_nonempty B S hS F c
     (fun W => ⟨(hYterm.from (Sheaf.terminal _ Types.isTerminalPUnit)).hom.app (op W) PUnit.unit⟩)
@@ -247,7 +249,7 @@ also produce a terminal object of the category of sheaves. -/
 theorem isCofinalChartFamily_of_isLocallySurjective_finalSheaf
     {G : I → Sheaf (SmallEtale.topology B S hS F) (Type w)} [HasCoproduct G]
     (c : ∀ i, G i ⟶ Sheaf.terminal (SmallEtale.topology B S hS F) Types.isTerminalPUnit)
-    (hc : Sheaf.IsLocallySurjective (Sigma.desc c)) :
+    (hc : Sheaf.IsLocallySurjective (Limits.Sigma.desc c)) :
     IsCofinalChartFamily B S hS (F := F) (HasSomeChartSection B S hS F G) :=
   isCofinalChartFamily_of_isLocallySurjective_sigmaDesc B S hS F
     (Sheaf.isTerminalTerminal _ Types.isTerminalPUnit) c hc
@@ -284,7 +286,7 @@ is read off the section of one of the `G i` there, and the surjectivity is what 
 selected charts cover. -/
 theorem exists_hom_of_chartHoms_twoIso_of_isLocallySurjective_sigmaDesc
     (hZ : IsTerminal Z) (cz : ∀ i, G i ⟶ Z)
-    (hcz : Sheaf.IsLocallySurjective (Sigma.desc cz))
+    (hcz : Sheaf.IsLocallySurjective (Limits.Sigma.desc cz))
     (k : ∀ T : BigFppfOver B S hS, IsAffineOver B S hS T →
       ∀ b : yoneda.obj T ⟶ X.obj, IsEtale B S hS b →
         HasSomeChartSection B S hS X.obj G T b → (yoneda.obj T ⟶ Y.obj))
@@ -302,7 +304,7 @@ theorem exists_hom_of_chartHoms_twoIso_of_isLocallySurjective_sigmaDesc
             (⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩ : AlgebraicSpaces B S hS) ⟶ Y))))
     (U : BigFppfOver B S hS) (b : yoneda.obj U ⟶ X.obj) (hb : IsEtale B S hS b)
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b) :
     ∃ l : X.obj ⟶ Y.obj, ∀ (T : BigFppfOver B S hS) (hT : IsAffineOver B S hS T) (r : T ⟶ U)
       (hrb : IsEtale B S hS (yoneda.map r ≫ b))
@@ -320,7 +322,7 @@ proof of [Stacks Project, Tag 04KL] — with its cofinality hypothesis discharge
 theorem inducesSmallEtaleRingedToposHom_of_isLocallySurjective_sigmaDesc
     (ψ : RingedToposHom (smallEtaleRingedTopos B S hS X) (smallEtaleRingedTopos B S hS Y))
     (l : X ⟶ Y) (hZ : IsTerminal Z) (cz : ∀ i, G i ⟶ Z)
-    (hcz : Sheaf.IsLocallySurjective (Sigma.desc cz))
+    (hcz : Sheaf.IsLocallySurjective (Limits.Sigma.desc cz))
     (ht : ∀ T : BigFppfOver B S hS, IsAffineOver B S hS T →
       ∀ b : yoneda.obj T ⟶ X.obj, IsEtale B S hS b →
         HasSomeChartSection B S hS X.obj G T b →
@@ -336,3 +338,4 @@ end Gluing
 end AlgebraicGeometry.Space
 
 end
+end Stacks

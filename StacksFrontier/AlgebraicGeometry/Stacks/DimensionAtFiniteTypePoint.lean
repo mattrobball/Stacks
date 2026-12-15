@@ -123,15 +123,17 @@ descent universe at which algebraicity of `𝒳` is tested; the two are independ
 * [Stacks Project, Tag 0DS1](https://stacks.math.columbia.edu/tag/0DS1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The dimension of **Stacks 04N5** of the algebraic space represented by a scheme `U` of the
 site, at a point, is the Krull dimension of `U` at the corresponding point: the identity is an
@@ -142,7 +144,7 @@ theorem dimensionAtPoint_yoneda_eq_topologicalKrullDimAt (U : BigFppfOver B S hS
       topologicalKrullDimAt ((BigFppfOver.toScheme B S hS).obj U)
         (Space.pointsToScheme B S hS U q) := by
   have hid : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (𝟙 (yoneda.obj U)) :=
     Space.presheaf_etale_of_iso B S hS (Iso.refl (yoneda.obj U))
   revert q
@@ -157,9 +159,9 @@ maps on points of **Stacks 04XL**. -/
 private theorem exists_isSmooth_hom_pointsMap_eq_of_equivalenceOver
     (𝒜 𝒞 𝒳 : AlgebraicStacks.{u, w} B S hS) (U : BigFppfOver B S hS)
     (eA : StacksRepresentableCFG.EquivalenceOver 𝒜.val.val.p
-      (presheafOfCategories (yoneda.obj U ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (yoneda.obj U ⋙ typeToCat)).p)
     (eC : StacksRepresentableCFG.EquivalenceOver 𝒞.val.val.p
-      (presheafOfCategories (yoneda.obj U ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (yoneda.obj U ⋙ typeToCat)).p)
     (f : 𝒞 ⟶ 𝒳) (hf : AlgebraicStacks.IsSmooth B S hS f) :
     ∃ g : 𝒜 ⟶ 𝒳, AlgebraicStacks.IsSmooth B S hS g ∧
       ∀ q : Space.points B S hS (yoneda.obj U),
@@ -268,7 +270,7 @@ theorem isFiniteTypePoint_pointsMap_of_space_isFiniteTypePoint
   have hψ' : Space.IsEtale B S hS (yoneda.map (yoneda.preimage ψ)) := by rw [hgψ]; exact hψ
   have hψy' : Space.pointsMap B S hS (yoneda.obj V) (yoneda.map (yoneda.preimage ψ))
       (t.class B S hS (yoneda.obj V)) = y := by rw [hgψ]; exact hψy
-  have hgetale : Etale ((BigFppfOver.toScheme B S hS).map (yoneda.preimage ψ)) :=
+  have hgetale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (yoneda.preimage ψ)) :=
     (Space.presheaf_yoneda_map_etale_iff B S hS (yoneda.preimage ψ)).1
       ((Space.isEtale_iff_presheaf_of_yoneda B S hS (yoneda.map (yoneda.preimage ψ))).1 hψ')
   refine isFiniteTypePoint_of_exists_isClosed_smoothChart.{u, w} B S hS 𝒳 _
@@ -327,7 +329,7 @@ theorem exists_isFiniteTypePoint_dimensionAtPoint_eq_of_relativeDimension_const
     ∃ u₀ : Space.points B S hS (yoneda.obj U),
       IsClosed ({Space.pointsToScheme B S hS U u₀} :
           Set ((BigFppfOver.toScheme B S hS).obj U)) ∧
-        _root_.AlgebraicGeometry.IsFiniteTypePoint (Space.pointsToScheme B S hS U u₀) ∧
+        AlgebraicGeometry.IsFiniteTypePoint (Space.pointsToScheme B S hS U u₀) ∧
           IsFiniteTypePoint.{u, w} B S hS 𝒳
               (pointsMap B S hS (fibredCategory B S hS (yoneda.obj U)).val
                 (fibredCategory B S hS (yoneda.obj U)).property 𝒳.val.property a.hom.hom
@@ -501,3 +503,4 @@ end ZeroDS1
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

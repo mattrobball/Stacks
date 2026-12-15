@@ -304,6 +304,7 @@ is what would settle that.  [Stacks, Tag 07LH] itself is
 * [Stacks Project, Tag 07KJ](https://stacks.math.columbia.edu/tag/07KJ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -313,7 +314,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
 
 universe u v uI uI'
 
@@ -457,8 +458,8 @@ namespace GlobalCrystallineSituation.SmallSite
 statement of [Stacks, Tag 07LH] below compares against is the cohomology of `ℱ` itself. -/
 public theorem toQuasiCoherentCrystal_obj (S : GlobalCrystallineSituation.{u})
     (h07IT : ∀ F : SheafOfModules.{u} (structureSheaf S),
-      F.IsQuasicoherentOnSite → IsSheafCrystal F)
-    (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite) :
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite F) → IsSheafCrystal F)
+    (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) :
     (toQuasiCoherentCrystal S h07IT F hF).obj = F :=
   rfl
 
@@ -490,7 +491,7 @@ variable (S : GlobalCrystallineSituation.{u}) [IsAffine S.X] [IsAffine S.S.schem
     (derivationFun ((affineSituation S hp).A : Type u) Dr g (Om 1) der))
   (R : Reduction07JG S ((affineSituation S hp).A : Type u) Dr g (Om 1) der S.p dx hp)
   (h07IT : ∀ F : SheafOfModules.{u} (structureSheaf S),
-    F.IsQuasicoherentOnSite → IsSheafCrystal F)
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F) → IsSheafCrystal F)
   (T : SmoothPresentation (affineSituation S hp))
   [Algebra (Dr : Type u) (T.completedEnvelope : Type u)]
   (Om' : ℕ → Type u) [∀ i, AddCommGroup (Om' i)]
@@ -514,7 +515,7 @@ variable (S : GlobalCrystallineSituation.{u}) [IsAffine S.X] [IsAffine S.S.schem
 through the reduction datum `R`.  This is the pair [Stacks, Proposition 60.21.3, Tag 07LG] speaks
 of, and the one [Stacks, Lemma 60.17.5, Tag 07L5] base changes along `a : D → D'`. -/
 public noncomputable abbrev pairOverEnvelope (F : SheafOfModules.{u} (structureSheaf S))
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) :
     Pair.{u, u, uI, u} S.p Dr (Om 1) dx
       (derivationFun ((affineSituation S hp).A : Type u) Dr g (Om 1) der) :=
   (functor07JG R).obj (toQuasiCoherentCrystal S h07IT F hF)
@@ -525,7 +526,7 @@ public noncomputable abbrev pairOverEnvelope (F : SheafOfModules.{u} (structureS
 `∇'(b' • x) = b' • ∇' x + x ⊗ d' b'`; the two product-rule hypotheses the base change needs of
 `d'` are supplied by `der'`, which extends a `Derivation ℤ`. -/
 public noncomputable abbrev baseChangedConnection (F : SheafOfModules.{u} (structureSheaf S))
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) :
     CompletedConnection S.p (T.completedEnvelope : Type u) (Om' 1)
       (derivationFun ((affineSituation S hp).A : Type u) T.completedEnvelope T.baseHom
         (Om' 1) der')
@@ -539,7 +540,7 @@ public noncomputable abbrev baseChangedConnection (F : SheafOfModules.{u} (struc
     (fun x y ↦ der'.map_add x y) (fun x y ↦ der'.leibniz x y) hpsi
 
 variable (hcoord : ∀ (F : SheafOfModules.{u} (structureSheaf S))
-    (hF : F.IsQuasicoherentOnSite),
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)),
     ∃ theta : ι' → (CompletedConnection.baseChangeCarrier S.p (Dr : Type u)
           (T.completedEnvelope : Type u)
           (pairOverEnvelope S hp Dr g Om der dx R h07IT F hF).carrier →
@@ -547,10 +548,10 @@ variable (hcoord : ∀ (F : SheafOfModules.{u} (structureSheaf S))
           (pairOverEnvelope S hp Dr g Om der dx R h07IT F hF).carrier),
       IsCoordinateExpansion S.p (T.completedEnvelope : Type u) (Om' 1) dx'
         (baseChangedConnection S hp Dr g Om der dx R h07IT T Om' der' psi hpsi F hF) theta)
-  (hint : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite),
+  (hint : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)),
     IsIntegrable S.p (T.completedEnvelope : Type u) (Om' 1) dx'
       (baseChangedConnection S hp Dr g Om der dx R h07IT T Om' der' psi hpsi F hF))
-  (hqn : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite),
+  (hqn : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)),
     IsTopologicallyQuasiNilpotent S.p (T.completedEnvelope : Type u) (Om' 1) dx'
       (baseChangedConnection S hp Dr g Om der dx R h07IT T Om' der' psi hpsi F hF))
 
@@ -564,7 +565,7 @@ base change itself; `hcoord`, `hint` and `hqn` are the remaining three, carried 
 They are not an assumption beyond the source's: [Stacks, Tag 07L5] asserts that `(M', ∇')` *is* a
 pair, so in the situation of the lemma they hold. -/
 public noncomputable abbrev basePairOverSmooth (F : SheafOfModules.{u} (structureSheaf S))
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) :
     Pair.{u, u, uI', u} S.p (T.completedEnvelope : Type u) (Om' 1) dx'
       (derivationFun ((affineSituation S hp).A : Type u) T.completedEnvelope T.baseHom
         (Om' 1) der') :=
@@ -575,7 +576,7 @@ public noncomputable abbrev basePairOverSmooth (F : SheafOfModules.{u} (structur
     (fun x y ↦ der'.map_add x y) (fun x y ↦ der'.leibniz x y) hpsi
     (hcoord F hF) (hint F hF) (hqn F hF)
 
-variable (hsq' : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite),
+variable (hsq' : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)),
   CompletedDeRham.IsSquareZero S.p (T.completedEnvelope : Type u) Om' wedge' deRham'
     (basePairOverSmooth S hp Dr g Om der dx R h07IT T Om' der' dx' psi hpsi hcoord hint hqn
       F hF).carrier
@@ -586,7 +587,7 @@ variable (hsq' : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasi
 the completed tensor product `M' ⊗̂_{D'} Ω^i_{D'}`, with the de Rham differential
 `∇'(m ⊗ ω) = ∇'(m) ∧ ω + m ⊗ d ω` of the base-changed connection. -/
 public noncomputable abbrev smoothDeRhamComplex (F : SheafOfModules.{u} (structureSheaf S))
-    (hF : F.IsQuasicoherentOnSite) : CochainComplex AddCommGrpCat.{u} ℕ :=
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) : CochainComplex AddCommGrpCat.{u} ℕ :=
   CompletedDeRham.complex S.p (T.completedEnvelope : Type u) Om' wedge' deRham'
     (basePairOverSmooth S hp Dr g Om der dx R h07IT T Om' der' dx' psi hpsi hcoord hint hqn
       F hF).carrier
@@ -647,7 +648,7 @@ The hypotheses are, exhaustively:
 The prime is `S.p` throughout, not a free parameter: `D'` is the `S.p`-adic completion of the
 envelope, so the complex and the situation use the same prime. -/
 public def Computes07LH : Prop :=
-  ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite) (j : ℕ),
+  ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (j : ℕ),
     Nonempty (AddCommGrpCat.uliftFunctor.{u + 1, u}.obj
         ((smoothDeRhamComplex S hp Dr g Om der dx R h07IT T Om' der' dx' wedge' deRham' hleib'
           psi hpsi hcoord hint hqn hsq' F hF).homology j) ≅
@@ -678,7 +679,7 @@ here; what each still owes is recorded on `...SmallSite.computes07LH_of_computes
 -/
 
 variable (hsqD : ∀ (F : SheafOfModules.{u} (structureSheaf S))
-    (hF : F.IsQuasicoherentOnSite),
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)),
     CompletedDeRham.IsSquareZero S.p Dr Om wedge deRham
       (pairOverEnvelope S hp Dr g Om der dx R h07IT F hF).carrier
       (pairOverEnvelope S hp Dr g Om der dx R h07IT F hF).nabla hleib)
@@ -711,7 +712,7 @@ variable (psiG : ∀ i, Om i →ₛₗ[algebraMap (Dr : Type u) (T.completedEnve
   (hpsiG_deRham : ∀ (i : ℕ) (omega : Om i),
     psiG (i + 1) (deRham i omega) = deRham' i (psiG i omega))
   (hcoordG : ∀ (F : SheafOfModules.{u} (structureSheaf S))
-    (hF : F.IsQuasicoherentOnSite),
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)),
     ∃ theta : ι' → (CompletedConnection.baseChangeCarrier S.p (Dr : Type u)
           (T.completedEnvelope : Type u)
           (pairOverEnvelope S hp Dr g Om der dx R h07IT F hF).carrier →
@@ -720,13 +721,13 @@ variable (psiG : ∀ i, Om i →ₛₗ[algebraMap (Dr : Type u) (T.completedEnve
       IsCoordinateExpansion S.p (T.completedEnvelope : Type u) (Om' 1) dx'
         (baseChangedConnection S hp Dr g Om der dx R h07IT T Om' der' (psiG 1) hpsiG F hF)
         theta)
-  (hintG : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite),
+  (hintG : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)),
     IsIntegrable S.p (T.completedEnvelope : Type u) (Om' 1) dx'
       (baseChangedConnection S hp Dr g Om der dx R h07IT T Om' der' (psiG 1) hpsiG F hF))
-  (hqnG : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite),
+  (hqnG : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)),
     IsTopologicallyQuasiNilpotent S.p (T.completedEnvelope : Type u) (Om' 1) dx'
       (baseChangedConnection S hp Dr g Om der dx R h07IT T Om' der' (psiG 1) hpsiG F hF))
-  (hsqG : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite),
+  (hsqG : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)),
     CompletedDeRham.IsSquareZero S.p (T.completedEnvelope : Type u) Om' wedge' deRham'
       (basePairOverSmooth S hp Dr g Om der dx R h07IT T Om' der' dx' (psiG 1) hpsiG hcoordG
         hintG hqnG F hF).carrier
@@ -745,7 +746,7 @@ connection of `...SmallSite.basePairOverSmooth`, so the target *is*
 `...SmallSite.smoothDeRhamComplex`.  Nothing is quantified over here and nothing is assumed
 about the map; it is determined by `a` and `ψ_*`. -/
 public noncomputable def comparisonAlpha (F : SheafOfModules.{u} (structureSheaf S))
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) :
     crystalDeRhamComplex S ((affineSituation S hp).A : Type u) Dr g Om der S.p dx wedge
         deRham hleib R h07IT F hF (hsqD F hF) ⟶
       smoothDeRhamComplex S hp Dr g Om der dx R h07IT T Om' der' dx' wedge' deRham' hleib'
@@ -788,7 +789,7 @@ variable [Algebra (T.completedEnvelope : Type u) (Dr : Type u)]
 is the connection of the pair that the second assertion of [Stacks, Lemma 60.17.5, Tag 07L5]
 identifies with `(M, ∇)`. -/
 public noncomputable abbrev backChangedConnection (F : SheafOfModules.{u} (structureSheaf S))
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) :
     CompletedConnection S.p (Dr : Type u) (Om 1)
       (derivationFun ((affineSituation S hp).A : Type u) Dr g (Om 1) der)
       (CompletedConnection.baseChangeCarrier S.p (T.completedEnvelope : Type u) (Dr : Type u)
@@ -803,14 +804,14 @@ public noncomputable abbrev backChangedConnection (F : SheafOfModules.{u} (struc
     (fun x y ↦ der.map_add x y) (fun x y ↦ der.leibniz x y) hchi
 
 variable (hsqBack : ∀ (F : SheafOfModules.{u} (structureSheaf S))
-    (hF : F.IsQuasicoherentOnSite),
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)),
     CompletedDeRham.IsSquareZero S.p (Dr : Type u) Om wedge deRham
       (CompletedConnection.baseChangeCarrier S.p (T.completedEnvelope : Type u) (Dr : Type u)
         (basePairOverSmooth S hp Dr g Om der dx R h07IT T Om' der' dx' (psiG 1) hpsiG hcoordG
           hintG hqnG F hF).carrier)
       (backChangedConnection S hp Dr g Om der dx R h07IT T Om' der' dx' psiG hpsiG hcoordG
         hintG hqnG chi hchi F hF) hleib)
-  (gamma : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite),
+  (gamma : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)),
     CompletedDeRham.complex S.p (Dr : Type u) Om wedge deRham
         (CompletedConnection.baseChangeCarrier S.p (T.completedEnvelope : Type u) (Dr : Type u)
           (basePairOverSmooth S hp Dr g Om der dx R h07IT T Om' der' dx' (psiG 1) hpsiG
@@ -841,7 +842,7 @@ produces them.  The lemma's first assertion is
 `F ∘ G = id`, is
 `Crystalline.CompletedDeRham.isIso_baseChangeComplexHom_comp_of_retract`; both carry the tag. -/
 public noncomputable def gammaOfHorizontalEquiv (F : SheafOfModules.{u} (structureSheaf S))
-    (hF : F.IsQuasicoherentOnSite)
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
     (e : CompletedConnection.baseChangeCarrier S.p (T.completedEnvelope : Type u)
           (Dr : Type u)
           (basePairOverSmooth S hp Dr g Om der dx R h07IT T Om' der' dx' (psiG 1) hpsiG
@@ -876,7 +877,7 @@ about it that is not determined by `b` and `chi` is `gamma`, which is the direct
 `G ∘ F ≅ id` of the second assertion of [Stacks, Lemma 60.17.5, Tag 07L5] — the direction whose
 last step, the horizontality of the comparison, the source's proof omits. -/
 public noncomputable def comparisonBeta (F : SheafOfModules.{u} (structureSheaf S))
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) :
     smoothDeRhamComplex S hp Dr g Om der dx R h07IT T Om' der' dx' wedge' deRham' hleib'
         (psiG 1) hpsiG hcoordG hintG hqnG hsqG F hF ⟶
       crystalDeRhamComplex S ((affineSituation S hp).A : Type u) Dr g Om der S.p dx wedge
@@ -985,14 +986,14 @@ No tag attribute is placed on this theorem: it is the retract step of a supersed
 public theorem computes07LH_of_computes07LG
     (h07LG : Computes07LG S ((affineSituation S hp).A : Type u) Dr g Om der S.p dx wedge
       deRham hleib hp R h07IT hsqD)
-    (hab : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite),
+    (hab : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)),
       comparisonBeta S hp Dr g Om der dx wedge deRham hleib R h07IT T Om' der' dx' wedge'
           deRham' hleib' hsqD psiG hpsiG hcoordG hintG hqnG hsqG chi hchi hchi_wedge
           hchi_deRham hsqBack gamma F hF ≫
         comparisonAlpha S hp Dr g Om der dx wedge deRham hleib R h07IT T Om' der' dx' wedge'
           deRham' hleib' hsqD psiG hpsiG hpsiG_wedge hpsiG_deRham hcoordG hintG hqnG hsqG
           F hF = 𝟙 _)
-    (hba : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite)
+    (hba : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
       (j : ℕ), IsIso (HomologicalComplex.homologyMap
         (comparisonAlpha S hp Dr g Om der dx wedge deRham hleib R h07IT T Om' der' dx' wedge'
             deRham' hleib' hsqD psiG hpsiG hpsiG_wedge hpsiG_deRham hcoordG hintG hqnG hsqG
@@ -1051,7 +1052,7 @@ Nothing here constructs `Y`, `s`, `t`, `incl`, `e`, and nothing here proves `hin
 reduction of `hba` to those five pieces of data and that one quasi-isomorphism, which is what
 the source's proof of this step consists of.  In particular no tag attribute is placed. -/
 theorem isIso_homologyMap_comparison_of_factorization
-    (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite)
+    (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
     (Y : CochainComplex AddCommGrpCat.{u} ℕ)
     (s : crystalDeRhamComplex S ((affineSituation S hp).A : Type u) Dr g Om der S.p dx wedge
       deRham hleib R h07IT F hF (hsqD F hF) ⟶ Y)
@@ -1111,14 +1112,14 @@ the second assertion of [Stacks, Tag 07L5], whose last step the source omits. -/
 theorem computes07LH_of_computes07LG_of_factorization
     (h07LG : Computes07LG S ((affineSituation S hp).A : Type u) Dr g Om der S.p dx wedge
       deRham hleib hp R h07IT hsqD)
-    (hab : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite),
+    (hab : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)),
       comparisonBeta S hp Dr g Om der dx wedge deRham hleib R h07IT T Om' der' dx' wedge'
           deRham' hleib' hsqD psiG hpsiG hcoordG hintG hqnG hsqG chi hchi hchi_wedge
           hchi_deRham hsqBack gamma F hF ≫
         comparisonAlpha S hp Dr g Om der dx wedge deRham hleib R h07IT T Om' der' dx' wedge'
           deRham' hleib' hsqD psiG hpsiG hpsiG_wedge hpsiG_deRham hcoordG hintG hqnG hsqG
           F hF = 𝟙 _)
-    (hfactor : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite),
+    (hfactor : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)),
       ∃ (Y : CochainComplex AddCommGrpCat.{u} ℕ)
         (s : crystalDeRhamComplex S ((affineSituation S hp).A : Type u) Dr g Om der S.p dx
           wedge deRham hleib R h07IT F hF (hsqD F hF) ⟶ Y)
@@ -1196,7 +1197,7 @@ section coming from a ring map.  Deriving it from `hfac` would need `H(ρ)`, the
 Nothing here constructs `Y₁`, `Y₂`, `s`, `t`, `incl`, `Tr`, and nothing here proves `hincl`, `hT`
 or `ht`.  In particular no tag attribute is placed. -/
 theorem isIso_homologyMap_comparison_of_transport
-    (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite)
+    (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
     (Y₁ Y₂ : CochainComplex AddCommGrpCat.{u} ℕ)
     (s : crystalDeRhamComplex S ((affineSituation S hp).A : Type u) Dr g Om der S.p dx wedge
       deRham hleib R h07IT F hF (hsqD F hF) ⟶ Y₁)
@@ -1267,7 +1268,7 @@ hypotheses at all: the source derives `d² = 0` from integrability of the connec
 theorem computes07LH_of_computes07LG_of_transport
     (h07LG : Computes07LG S ((affineSituation S hp).A : Type u) Dr g Om der S.p dx wedge
       deRham hleib hp R h07IT hsqD)
-    (hab : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite),
+    (hab : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)),
       comparisonBeta S hp Dr g Om der dx wedge deRham hleib R h07IT T Om' der' dx' wedge'
           deRham' hleib' hsqD psiG hpsiG hcoordG hintG hqnG hsqG chi hchi hchi_wedge
           hchi_deRham hsqBack gamma F hF ≫
@@ -1275,7 +1276,7 @@ theorem computes07LH_of_computes07LG_of_transport
           deRham' hleib' hsqD psiG hpsiG hpsiG_wedge hpsiG_deRham hcoordG hintG hqnG hsqG
           F hF = 𝟙 _)
     (htransport : ∀ (F : SheafOfModules.{u} (structureSheaf S))
-      (hF : F.IsQuasicoherentOnSite),
+      (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)),
       ∃ (Y₁ Y₂ : CochainComplex AddCommGrpCat.{u} ℕ)
         (s : crystalDeRhamComplex S ((affineSituation S hp).A : Type u) Dr g Om der S.p dx
           wedge deRham hleib R h07IT F hF (hsqD F hF) ⟶ Y₁)
@@ -1313,3 +1314,4 @@ end GlobalCrystallineSituation.SmallSite
 end Crystalline
 
 end
+end Stacks

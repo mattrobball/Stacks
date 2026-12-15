@@ -32,6 +32,7 @@ sheaves carry no information about the members.
   prescribed section lifts form a covering sieve.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite
@@ -39,6 +40,7 @@ open CategoryTheory Opposite
 universe w v u
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   {I : Type*} {A : I → Cᵒᵖ ⥤ Type w} {P F : Cᵒᵖ ⥤ Type w}
@@ -141,3 +143,4 @@ end
 end CategoryTheory.Presheaf
 
 end
+end Stacks

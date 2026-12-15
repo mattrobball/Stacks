@@ -216,17 +216,17 @@ namespace AlgebraicGeometry
 
 open Stacks.GroupCohomology Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
+  [Stacks.AlgebraicGeometry.IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar] [Algebra.IsSeparable k kbar]
   [CompactSpace (kbar ≃ₐ[k] kbar)]
-  (y : GeometricPoint (fieldBaseChange (Over.mk f) kbar)) (n : ℕ) [NeZero n]
-  (j : CompactificationOf (Over.mk f))
-  (K₀ : letI := connectedSpace_of_isCurve B X f
-    CochainComplex.InjectiveResolution
+  (y : Stacks.AlgebraicGeometry.GeometricPoint (fieldBaseChange (Over.mk f) kbar)) (n : ℕ) [NeZero n]
+  (j : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f))
+  (K₀ : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    Stacks.CochainComplex.InjectiveResolution
       ((CochainComplex.singleFunctor _ 0).obj
         ((etaleModuleExtensionByZero (ZMod n) j.immersion).obj
-          ((representationSheaf B X _ (ZMod n)).obj (cyclotomicContinuousModule B X f kbar y n)))))
+          ((Stacks.AlgebraicGeometry.representationSheaf B X _ (ZMod n)).obj (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n)))))
   (Λ : Type) [Ring Λ] [Finite Λ] [Algebra (ZMod n) Λ]
   [HasDerivedCategory.{w₁} (EtaleModules.{u, 0} Λᵐᵒᵖ (Over.mk f).left)]
   [HasDerivedCategory.{w₂} (GaloisModules Λᵐᵒᵖ k kbar)]
@@ -241,68 +241,68 @@ set_option maxHeartbeats 1000000 in
 `(j_! ℱ_M)[0]` over `(j_! ℱ_π)[0]`, the isomorphisms
 `AlgebraicGeometry.galoisHomOpECyclotomicDerivedIso` commute with precomposition by `φ` and
 `RΓ^Gal(X, -)` of `ℋom_ℤ(ℱ_π, ℱ_μ)`. -/
-theorem galoisHomOpECyclotomicDerivedIso_hom_naturality [ConnectedSpace X.obj]
-    {M N : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
-      (y.map (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))}
+theorem _root_.Stacks.AlgebraicGeometry.galoisHomOpECyclotomicDerivedIso_hom_naturality [ConnectedSpace X.obj]
+    {M N : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj
+      (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom))}
     (π : N ⟶ M)
-    (IM : CochainComplex.InjectiveResolution
+    (IM : Stacks.CochainComplex.InjectiveResolution
       ((CochainComplex.singleFunctor (EtaleModules.{u, 0} Λ (Over.mk j.toBase).left) 0).obj
         ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj
-          ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
-            (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj M))))
-    (IN : CochainComplex.InjectiveResolution
+          ((Stacks.AlgebraicGeometry.representationSheaf B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+            (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj M))))
+    (IN : Stacks.CochainComplex.InjectiveResolution
       ((CochainComplex.singleFunctor (EtaleModules.{u, 0} Λ (Over.mk j.toBase).left) 0).obj
         ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj
-          ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
-            (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj N))))
+          ((Stacks.AlgebraicGeometry.representationSheaf B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+            (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj N))))
     [K₀.cocomplex.IsStrictlyGE 0]
     (hG'M : IsFinitePresentationLocallyConstantModuleSheaf.{u + 1, u, 0, 0} X.obj.smallEtaleTopology
       (ZMod n) ((etaleModuleRestrictScalars (algebraMap (ZMod n) Λ) X.obj).obj
-        ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj M)))
+        ((Stacks.AlgebraicGeometry.representationSheaf B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj M)))
     (hG'N : IsFinitePresentationLocallyConstantModuleSheaf.{u + 1, u, 0, 0} X.obj.smallEtaleTopology
       (ZMod n) ((etaleModuleRestrictScalars (algebraMap (ZMod n) Λ) X.obj).obj
-        ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj N)))
-    (hω : letI := connectedSpace_of_isCurve B X f
+        ((Stacks.AlgebraicGeometry.representationSheaf B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj N)))
+    (hω : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
       Stacks.ModuleInternalHom.IsLocallyConstantInjective X.obj.smallEtaleTopology (ZMod n)
-        ((representationSheaf B X _ (ZMod n)).obj (cyclotomicContinuousModule B X f kbar y n)))
+        ((Stacks.AlgebraicGeometry.representationSheaf B X _ (ZMod n)).obj (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n)))
     (φ : IN.cocomplex ⟶ IM.cocomplex)
     (hφ : IN.ι ≫ φ = (CochainComplex.singleFunctor _ 0).map
       ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).map
-        ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).map π)) ≫ IM.ι) :
+        ((Stacks.AlgebraicGeometry.representationSheaf B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).map π)) ≫ IM.ι) :
     DerivedCategory.Q.map
         (((galoisGlobalSections Λᵐᵒᵖ (Over.mk j.toBase) kbar).mapHomologicalComplex
         _).map (homOpComplexPrecomp (M := etaleHomOpTarget (Over.mk j.toBase)
-          (cyclotomicIntResolution B X f kbar y n j K₀)) φ)) ≫
-        (galoisHomOpECyclotomicDerivedIso B X f kbar y n j K₀ Λ N IN hG'N hω).hom =
-      (galoisHomOpECyclotomicDerivedIso B X f kbar y n j K₀ Λ M IM hG'M hω).hom ≫
+          (Stacks.AlgebraicGeometry.cyclotomicIntResolution B X f kbar y n j K₀)) φ)) ≫
+        (Stacks.AlgebraicGeometry.galoisHomOpECyclotomicDerivedIso B X f kbar y n j K₀ Λ N IN hG'N hω).hom =
+      (Stacks.AlgebraicGeometry.galoisHomOpECyclotomicDerivedIso B X f kbar y n j K₀ Λ M IM hG'M hω).hom ≫
         (DerivedCategory.Plus.singleFunctor _ 0 ⋙ galoisDerivedGlobalSections Λᵐᵒᵖ
             (Over.mk f) kbar ⋙
           DerivedCategory.Plus.ι).map
-            ((etaleHomOpRepresentationFunctor B X (y.map (fieldBaseChangeObjProj B X f kbar
-              (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ n
-                (cyclotomicContinuousModule B X f kbar y n)).map π.op) := by
+            ((Stacks.AlgebraicGeometry.etaleHomOpRepresentationFunctor B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+              (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ n
+                (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n)).map π.op) := by
   have hE := galoisHomOpEDerivedGlobalSectionsOverIso_hom_naturality Λ kbar
-    (compactificationImmersionOverHom j) ((representationSheaf B X _ Λ).map π)
+    (compactificationImmersionOverHom j) ((Stacks.AlgebraicGeometry.representationSheaf B X _ Λ).map π)
     ((etaleModuleRestrictScalars (algebraMap (ZMod n) Λ) X.obj).obj
-        ((representationSheaf B X _ Λ).obj N))
+        ((Stacks.AlgebraicGeometry.representationSheaf B X _ Λ).obj N))
     (Iso.refl _) hG'N
     ((etaleModuleRestrictScalars (algebraMap (ZMod n) Λ) X.obj).obj
-        ((representationSheaf B X _ Λ).obj M))
-    (Iso.refl _) hG'M _ hω K₀.cocomplex K₀.ι (hι₀ := K₀.quasiIso) (natCast_eq_zero_of_zmodAlgebra Λ)
+        ((Stacks.AlgebraicGeometry.representationSheaf B X _ Λ).obj M))
+    (Iso.refl _) hG'M _ hω K₀.cocomplex K₀.ι (hι₀ := K₀.quasiIso) (Stacks.AlgebraicGeometry.natCast_eq_zero_of_zmodAlgebra Λ)
     rfl rfl IN IM _ rfl φ _ hφ
     ((Category.id_comp _).symm.trans (congrArg (𝟙 _ ≫ ·) (Category.comp_id _).symm))
   have hH := map_comp_eqToHom_eq_eqToHom_comp_map
     (DerivedCategory.Plus.singleFunctor _ 0 ⋙ galoisDerivedGlobalSections Λᵐᵒᵖ (Over.mk f) kbar ⋙
       DerivedCategory.Plus.ι)
-    (homOpSheaf_cyclotomic_eq_etaleHomOpRepresentationFunctor_obj B X f kbar y n Λ N)
-    (homOpSheaf_cyclotomic_eq_etaleHomOpRepresentationFunctor_obj B X f kbar y n Λ M) _
-    ((etaleHomOpRepresentationFunctor B X (y.map (fieldBaseChangeObjProj B X f kbar
-      (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ n
-        (cyclotomicContinuousModule B X f kbar y n)).map π.op)
+    (Stacks.AlgebraicGeometry.homOpSheaf_cyclotomic_eq_etaleHomOpRepresentationFunctor_obj B X f kbar y n Λ N)
+    (Stacks.AlgebraicGeometry.homOpSheaf_cyclotomic_eq_etaleHomOpRepresentationFunctor_obj B X f kbar y n Λ M) _
+    ((Stacks.AlgebraicGeometry.etaleHomOpRepresentationFunctor B X (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+      (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ n
+        (Stacks.AlgebraicGeometry.cyclotomicContinuousModule B X f kbar y n)).map π.op)
     ((Category.comp_id _).trans (Category.id_comp _).symm)
   exact comp_comp_square hE hH
 

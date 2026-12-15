@@ -152,7 +152,7 @@ identification `sheafifyIsoTensorObj`. True by `rfl`. -/
 lemma tensorSection_eq (m : Γ(F, U)) (n : Γ(G, U)) :
     tensorSection F G m n =
       (sheafifyIsoTensorObj X.presheaf (schemeSheafCondition X) F G).hom.val.app (op U)
-        ((toSheafify X.presheaf (schemeSheafCondition X) (F.val ⊗ G.val)).app (op U)
+        ((SheafOfModules.TensorSheafification.toSheafify X.presheaf (schemeSheafCondition X) (F.val ⊗ G.val)).app (op U)
           (m ⊗ₜ[Γ(X, U)] n)) :=
   rfl
 

@@ -35,9 +35,11 @@ image of a unit of `A`, and the equality then takes place in the residue field.
 
 noncomputable section
 
+namespace Stacks
 open Module.FiniteLength
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -341,3 +343,4 @@ theorem tameSymbol_eq_negOnePow_mul_residue
   simpa only [Units.val_mul, Units.val_zpow_eq_zpow_val] using congrArg Units.val hgroup
 
 end AlgebraicGeometry
+end Stacks

@@ -157,7 +157,7 @@ section LowerShriek
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (Λ : Type) [Ring Λ] {X Y : Scheme.{u}} (f : X ⟶ Y) (j : CompactificationOf (Over.mk f))
+variable (Λ : Type) [Ring Λ] {X Y : Scheme.{u}} (f : X ⟶ Y) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **`R^q f_! G`** for a sheaf `G` of `Λ`-modules on `X_étale`, placed in degree `0`: the
 `q`-th cohomology sheaf of `Rf_! G = R f̄_*(j_! G)`, computed through the compactification `j`. -/

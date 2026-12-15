@@ -19,9 +19,10 @@ the surjectivity of the degree-zero base-change map `H⁰(D) ⊗_R T → H⁰(D 
 * `DegreeZeroCyclesSurjective.of_field_comp`: it descends along an extension of fields.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped ChangeOfRings TensorProduct
 
 universe u
@@ -190,3 +191,4 @@ theorem DegreeZeroCyclesSurjective.of_field_comp {κ k : Type u} [Field κ] [Fie
 end StacksDraft.Perfect.GeomReducedFibre
 
 end
+end Stacks

@@ -265,7 +265,7 @@ those of the factors, in every degree. This is
 supplied. -/
 theorem powerSumShift_lexFamily_of_quotients
     (hquot : ∀ (i : Fin r) (j : Fin s),
-      M (finLexIndex i j) ≅ Scheme.Modules.tensorObj (L i) (N j)) (k : ℕ) :
+      M (finLexIndex i j) ≅ AlgebraicGeometry.Scheme.Modules.tensorObj (L i) (N j)) (k : ℕ) :
     powerSumShift C p n M (fun j ↦ invertibleChernCapDescends C p (M j)) k
       = ∑ q ∈ Finset.HasAntidiagonal.antidiagonal k,
           k.choose q.1 •
@@ -295,7 +295,7 @@ their Chern classes is `Stacks.Chow.modulePowerSumArbitraryRank_tensorObj` of
 of bivariant classes in `A^*(X)` which carries nothing. -/
 theorem powerSumCap_lexFamily_of_quotients
     (hquot : ∀ (i : Fin r) (j : Fin s),
-      M (finLexIndex i j) ≅ Scheme.Modules.tensorObj (L i) (N j))
+      M (finLexIndex i j) ≅ AlgebraicGeometry.Scheme.Modules.tensorObj (L i) (N j))
     (k : ℕ) (α : chowGroup C p n) :
     powerSumCap C p n M (fun j ↦ invertibleChernCapDescends C p (M j)) k α
       = ∑ q ∈ Finset.HasAntidiagonal.antidiagonal k, k.choose q.1 •

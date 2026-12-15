@@ -155,7 +155,7 @@ out, a rewrite whose motive mentions `pullback ((gluingFunctor i f hi).obj T).ho
 type-correct without unfolding the colimit defining that pushout. -/
 theorem isIso_pullback_map_of_isPullback {S W : Scheme.{u}} (j : W ⟶ S)
     {B C : Over S} (m : B ⟶ C) {A : Scheme.{u}} {p : A ⟶ B.left} {q : A ⟶ W}
-    (hd : IsPullback p q B.hom j) (g : A ⟶ pullback C.hom j) (hg : IsIso g)
+    (hd : IsPullback p q B.hom j) (g : A ⟶ Limits.pullback C.hom j) (hg : IsIso g)
     (hgf : g ≫ pullback.fst C.hom j = p ≫ m.left)
     (hgs : g ≫ pullback.snd C.hom j = q) :
     IsIso (((Over.pullback j).map m).left) := by
@@ -315,12 +315,12 @@ theorem isIso_of_isIso_gluingToPair (hZ : Flat Z.hom) (hk : IsIso (gluingToPair 
           calc Z.hom.appLE S U hUS ≫ k.left.appLE U (k.left ⁻¹ᵁ U) le_rfl
               = (k.left ≫ Z.hom).appLE S (k.left ⁻¹ᵁ U) hSU' :=
                 Scheme.Hom.appLE_comp_appLE k.left Z.hom S U (k.left ⁻¹ᵁ U) hUS le_rfl
-            _ = _ := Scheme.Hom.appLE_congr_hom hcomp S (k.left ⁻¹ᵁ U) hSU' hSU)
+            _ = _ := AlgebraicGeometry.Scheme.Hom.appLE_congr_hom hcomp S (k.left ⁻¹ᵁ U) hSU' hSU)
       have hPush : ∀ {W : Scheme.{u}} (j : W ⟶ pushout i f) [IsAffineHom j],
           IsIso (((Over.pullback j).map k).left) →
           IsIso ((MorphismProperty.Under.pushout CommRingCat.flat ⊤
             (j.appLE S (j ⁻¹ᵁ S) le_rfl)).map fObj) := fun j _ hj =>
-        isIso_sectionsPushoutMap_of_isIso_pullback ((gluingFunctor i f hi).obj T).hom Z.hom
+        AlgebraicGeometry.isIso_sectionsPushoutMap_of_isIso_pullback ((gluingFunctor i f hi).obj T).hom Z.hom
           k.left j hcomp hS hU hUS hj
       have hRing : IsIso fObj :=
         MilnorPatching.isIso_of_isIso_baseChange_of_isPullback

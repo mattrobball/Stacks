@@ -120,7 +120,7 @@ end Stacks.CategoryTheory
 
 namespace AlgebraicGeometry.SmallEtale
 
-variable (B : BigEtaleSite.{u}) (A : Type u') [Category.{v'} A] [HasLimitsOfSize.{u, u} A]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (A : Type u') [Category.{v'} A] [HasLimitsOfSize.{u, u} A]
 
 /-- **The equivalence of the two presentations of the small étale site, as an adjunction whose
 right adjoint is restriction along the embedding.**
@@ -129,30 +129,30 @@ This is `AlgebraicGeometry.SmallEtale.sheafEquiv` read through
 `CategoryTheory.Equivalence.toAdjunction`, with the inverse of the equivalence spelled as
 restriction of sheaves along `AlgebraicGeometry.SmallEtale.toEtaleSite`, which is the spelling
 the base change comparisons use. -/
-public noncomputable def toEtaleSiteRestrictionAdjunction (S : B.Scheme) :
-    (sheafEquiv B S.obj S.property A).functor ⊣
-      (toEtaleSite B S.obj S.property).sheafPushforwardContinuous A
-        (topology B S.obj S.property) S.obj.smallEtaleTopology :=
-  (sheafEquiv B S.obj S.property A).toAdjunction
+public noncomputable def _root_.Stacks.AlgebraicGeometry.SmallEtale.toEtaleSiteRestrictionAdjunction (S : B.Scheme) :
+    (Stacks.AlgebraicGeometry.SmallEtale.sheafEquiv B S.obj S.property A).functor ⊣
+      (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B S.obj S.property).sheafPushforwardContinuous A
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) S.obj.smallEtaleTopology :=
+  (Stacks.AlgebraicGeometry.SmallEtale.sheafEquiv B S.obj S.property A).toAdjunction
 
 /-- The unit of the adjunction of an equivalence is invertible. -/
-public instance isIso_toEtaleSiteRestrictionAdjunction_unit (S : B.Scheme) :
-    IsIso (toEtaleSiteRestrictionAdjunction B A S).unit :=
-  inferInstanceAs (IsIso (sheafEquiv B S.obj S.property A).toAdjunction.unit)
+public instance _root_.Stacks.AlgebraicGeometry.SmallEtale.isIso_toEtaleSiteRestrictionAdjunction_unit (S : B.Scheme) :
+    IsIso (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSiteRestrictionAdjunction B A S).unit :=
+  inferInstanceAs (IsIso (Stacks.AlgebraicGeometry.SmallEtale.sheafEquiv B S.obj S.property A).toAdjunction.unit)
 
 /-- The counit of the adjunction of an equivalence is invertible. -/
-public instance isIso_toEtaleSiteRestrictionAdjunction_counit (S : B.Scheme) :
-    IsIso (toEtaleSiteRestrictionAdjunction B A S).counit :=
-  inferInstanceAs (IsIso (sheafEquiv B S.obj S.property A).toAdjunction.counit)
+public instance _root_.Stacks.AlgebraicGeometry.SmallEtale.isIso_toEtaleSiteRestrictionAdjunction_counit (S : B.Scheme) :
+    IsIso (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSiteRestrictionAdjunction B A S).counit :=
+  inferInstanceAs (IsIso (Stacks.AlgebraicGeometry.SmallEtale.sheafEquiv B S.obj S.property A).toAdjunction.counit)
 
 variable {S T : B.Scheme} (f : T ⟶ S)
   {LU : Sheaf S.obj.smallEtaleTopology A ⥤ Sheaf T.obj.smallEtaleTopology A}
-  {LB : Sheaf (topology B S.obj S.property) A ⥤ Sheaf (topology B T.obj T.property) A}
+  {LB : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) A ⥤ Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) A}
   (adjU : LU ⊣ (Stacks.EtaleCohomology.smallEtaleBaseChange
       (B.inclusion.map f)).sheafPushforwardContinuous A
       S.obj.smallEtaleTopology T.obj.smallEtaleTopology)
-  (adjB : LB ⊣ (AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous A
-      (topology B S.obj S.property) (topology B T.obj T.property))
+  (adjB : LB ⊣ (Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous A
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property))
 
 /-- **The comparison of the two inverse images along base change, in the direction of
 restriction.** Restriction along the embedding of the bounded site of `S`, followed by inverse
@@ -163,31 +163,31 @@ Mathlib's presentation followed by restriction along the embedding of the bounde
 quasi-inverses of the two restriction functors; this is its mate along the two horizontal
 adjunctions, which is what puts it in the direction in which the comparison of direct images,
 `AlgebraicGeometry.SmallEtale.toEtaleSitePushforwardBaseChangeIso`, is stated. -/
-public noncomputable def restrictionPullbackBaseChange :
-    TwoSquare ((toEtaleSite B S.obj S.property).sheafPushforwardContinuous A
-        (topology B S.obj S.property) S.obj.smallEtaleTopology) LU LB
-      ((toEtaleSite B T.obj T.property).sheafPushforwardContinuous A
-        (topology B T.obj T.property) T.obj.smallEtaleTopology) :=
-  mateEquiv (toEtaleSiteRestrictionAdjunction B A S) (toEtaleSiteRestrictionAdjunction B A T)
-    (TwoSquare.mk _ _ _ _ (sheafEquivPullbackBaseChangeIso B f A adjU adjB).inv)
+public noncomputable def _root_.Stacks.AlgebraicGeometry.SmallEtale.restrictionPullbackBaseChange :
+    TwoSquare ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B S.obj S.property).sheafPushforwardContinuous A
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) S.obj.smallEtaleTopology) LU LB
+      ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B T.obj T.property).sheafPushforwardContinuous A
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) T.obj.smallEtaleTopology) :=
+  mateEquiv (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSiteRestrictionAdjunction B A S) (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSiteRestrictionAdjunction B A T)
+    (TwoSquare.mk _ _ _ _ (Stacks.AlgebraicGeometry.SmallEtale.sheafEquivPullbackBaseChangeIso B f A adjU adjB).inv)
 
 /-- **The comparison of inverse images along the restriction functors is invertible.** The two
 adjunctions along which the mate is taken are those of equivalences, so their units and counits
 are invertible and `Stacks.CategoryTheory.isIso_mateEquiv_natTrans` applies. -/
-public instance isIso_restrictionPullbackBaseChange :
-    IsIso (restrictionPullbackBaseChange B A f adjU adjB) :=
+public instance _root_.Stacks.AlgebraicGeometry.SmallEtale.isIso_restrictionPullbackBaseChange :
+    IsIso (Stacks.AlgebraicGeometry.SmallEtale.restrictionPullbackBaseChange B A f adjU adjB) :=
   Stacks.CategoryTheory.isIso_mateEquiv_natTrans _ _ _
 
 /-- **The two presentations of the small étale site have the same inverse image along base
 change, compared along the restriction functors.** The isomorphism
 `ρ_S ⋙ f⁻¹ ≅ f⁻¹ ⋙ ρ_T` underlying
 `AlgebraicGeometry.SmallEtale.restrictionPullbackBaseChange`. -/
-public noncomputable def restrictionPullbackBaseChangeIso :
-    (toEtaleSite B S.obj S.property).sheafPushforwardContinuous A
-          (topology B S.obj S.property) S.obj.smallEtaleTopology ⋙ LB ≅
-      LU ⋙ (toEtaleSite B T.obj T.property).sheafPushforwardContinuous A
-        (topology B T.obj T.property) T.obj.smallEtaleTopology :=
-  asIso (restrictionPullbackBaseChange B A f adjU adjB)
+public noncomputable def _root_.Stacks.AlgebraicGeometry.SmallEtale.restrictionPullbackBaseChangeIso :
+    (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B S.obj S.property).sheafPushforwardContinuous A
+          (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) S.obj.smallEtaleTopology ⋙ LB ≅
+      LU ⋙ (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B T.obj T.property).sheafPushforwardContinuous A
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) T.obj.smallEtaleTopology :=
+  asIso (Stacks.AlgebraicGeometry.SmallEtale.restrictionPullbackBaseChange B A f adjU adjB)
 
 /-- **The mate of the comparison of inverse images along the restriction functors is the
 comparison of direct images.** Under the two inverse-image/direct-image adjunctions for base
@@ -202,18 +202,18 @@ the comparison of inverse images only through the two composite adjunctions. The
 the one to the other is `CategoryTheory.iterated_mateEquiv_conjugateEquiv`, that iterating the
 mate operation of a square of four adjunctions in the two directions gives the conjugate of the
 2-cell one started from, read backwards. -/
-public theorem mateEquiv_restrictionPullbackBaseChange :
-    (mateEquiv adjU adjB (restrictionPullbackBaseChange B A f adjU adjB)) =
-      (toEtaleSitePushforwardBaseChangeIso B f A).hom := by
-  rw [restrictionPullbackBaseChange, iterated_mateEquiv_conjugateEquiv
-    (toEtaleSiteRestrictionAdjunction B A S) (toEtaleSiteRestrictionAdjunction B A T) adjB adjU]
-  have hi : conjugateIsoEquiv (adjB.comp (toEtaleSiteRestrictionAdjunction B A T))
-        ((toEtaleSiteRestrictionAdjunction B A S).comp adjU)
-        (toEtaleSitePullbackBaseChangeIso B f A adjU adjB
-          (toEtaleSiteRestrictionAdjunction B A S) (toEtaleSiteRestrictionAdjunction B A T)) =
-      (toEtaleSitePushforwardBaseChangeIso B f A).symm :=
-    Iso.ext (conjugateEquiv_toEtaleSitePullbackBaseChangeIso_hom B f A adjU adjB
-      (toEtaleSiteRestrictionAdjunction B A S) (toEtaleSiteRestrictionAdjunction B A T))
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.mateEquiv_restrictionPullbackBaseChange :
+    (mateEquiv adjU adjB (Stacks.AlgebraicGeometry.SmallEtale.restrictionPullbackBaseChange B A f adjU adjB)) =
+      (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSitePushforwardBaseChangeIso B f A).hom := by
+  rw [Stacks.AlgebraicGeometry.SmallEtale.restrictionPullbackBaseChange, iterated_mateEquiv_conjugateEquiv
+    (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSiteRestrictionAdjunction B A S) (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSiteRestrictionAdjunction B A T) adjB adjU]
+  have hi : conjugateIsoEquiv (adjB.comp (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSiteRestrictionAdjunction B A T))
+        ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSiteRestrictionAdjunction B A S).comp adjU)
+        (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSitePullbackBaseChangeIso B f A adjU adjB
+          (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSiteRestrictionAdjunction B A S) (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSiteRestrictionAdjunction B A T)) =
+      (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSitePushforwardBaseChangeIso B f A).symm :=
+    Iso.ext (Stacks.AlgebraicGeometry.SmallEtale.conjugateEquiv_toEtaleSitePullbackBaseChangeIso_hom B f A adjU adjB
+      (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSiteRestrictionAdjunction B A S) (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSiteRestrictionAdjunction B A T))
   exact congrArg Iso.inv hi
 
 end AlgebraicGeometry.SmallEtale

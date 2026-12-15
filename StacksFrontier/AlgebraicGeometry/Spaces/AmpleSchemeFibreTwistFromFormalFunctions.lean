@@ -32,13 +32,14 @@ the local case is `AlgebraicGeometry.Space.exists_local_ampleFibreTwist`.
 * [Stacks Project, Tag 08AY](https://stacks.math.columbia.edu/tag/08AY)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.CategoryTheory.MonoidalCategory
 open Stacks.Cohomology.SiteModules (globalSectionsFunctor)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Ample Stacks.RelativeVeryAmple
@@ -46,15 +47,16 @@ open Stacks.Ample Stacks.RelativeVeryAmple
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Clause (1) of the theorem on formal functions** (Stacks 08AY, part (1)) over `Spec 𝒪_{Y,y}`,
 for the ideal of the closed point: for a proper `f' : X' ⟶ Spec 𝒪_{Y,y}` and a coherent `𝒢`,
 the kernel of `Hⁱ(X', 𝒢) ⟶ Hⁱ(X', 𝒢/𝔪ⁿ𝒢)` lies in `𝔪^{n-c} Hⁱ(X', 𝒢)` for `n ≥ c`. -/
-def FormalFunctionsKernelClause (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+def FormalFunctionsKernelClause (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     Prop :=
   ∀ (Y : BigFppfOver B S hS)
     [_root_.AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B S hS).obj Y)]
@@ -76,7 +78,7 @@ def FormalFunctionsKernelClause (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.C
 in degree zero, for the ideal of the closed point, in the form the proof of Stacks 0D39 uses: for a
 proper `f' : X' ⟶ Spec 𝒪_{Y,y}` and a coherent `𝒢`, if every transition
 `H⁰(X', 𝒢/𝔪^{m+1}𝒢) ⟶ H⁰(X', 𝒢/𝔪𝒢)` is surjective, then so is `H⁰(X', 𝒢) ⟶ H⁰(X', 𝒢/𝔪𝒢)`. -/
-def FormalFunctionsImageClause (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+def FormalFunctionsImageClause (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     Prop :=
   ∀ (Y : BigFppfOver B S hS)
     [_root_.AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B S hS).obj Y)]
@@ -135,7 +137,7 @@ theorem ampleSchemeFibreTwistStatement_of_formalFunctions
   intro Y _ X f hf L _ F hF y U p q hsq hL
   obtain ⟨hLinv, hamp⟩ := hL
   have := hLinv
-  have hFqc : F.IsQuasicoherentOnSite := hF.toIsQuasicoherentOnSite
+  have hFqc : (SheafOfModules.IsQuasicoherentOnSite F) := hF.toIsQuasicoherentOnSite
   have hfqc : IsQuasiCompact B S hS f.hom := hf.2.1.2
   have hfqs : IsQuasiSeparated B S hS f.hom := isQuasiSeparated_of_isSeparated B S hS hf.1
   -- an affine neighbourhood `W` of `y`, its preimage `X_W`, and `X' = X_W ×_W Spec 𝒪_{Y,y}`
@@ -155,7 +157,7 @@ theorem ampleSchemeFibreTwistStatement_of_formalFunctions
   -- the fibre over the closed point of `Spec 𝒪_{Y,y}`
   have hsq' := isPullback_fibreToStalkBaseChange hsq sq
   have hp' : fibreToStalkBaseChange hsq sq ≫ (g' ≫ pW).hom = p := fibreToStalkBaseChange_comp hsq sq
-  have : Fact (HasEtaleLocalProperty B S hS X'.obj (fun V : Scheme.{u} => IsLocallyNoetherian V)) :=
+  have : Fact (HasEtaleLocalProperty B S hS X'.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :=
     ⟨hasEtaleLocalProperty_isLocallyNoetherian_stalkBaseChange hf sq⟩
   have hf' : IsProper B S hS f'.hom := isProper_stalkBaseChange hf sq
   obtain ⟨r, x, hx⟩ := exists_fin_span_eq_ker (residueToStalkPointHom Y y)
@@ -197,3 +199,4 @@ theorem ampleSchemeFibreTwistStatement_of_formalFunctions
 end AlgebraicGeometry.Space
 
 end
+end Stacks

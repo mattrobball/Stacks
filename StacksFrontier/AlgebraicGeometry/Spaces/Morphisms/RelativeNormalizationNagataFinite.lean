@@ -42,15 +42,17 @@ sense of `AlgebraicGeometry.Space.IsRelativeNormalization`, is finite.
 * [Stacks Project, Tag 03ZQ](https://stacks.math.columbia.edu/tag/03ZQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -73,21 +75,21 @@ theorem isFinite_of_isFinite_of_isPullback_affine_etale
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hrep : yoneda.relativelyRepresentable f)
     (hf : ∀ (V N : BigFppfOver B S hS) (q : yoneda.obj V ⟶ Y) (p : N ⟶ V)
-      (i : yoneda.obj N ⟶ X), IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+      (i : yoneda.obj N ⟶ X), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
         (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf q →
         IsPullback i (yoneda.map p) f q →
         _root_.AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map p)) :
     IsFinite B S hS f := by
   let T := BigFppfOver.toScheme B S hS
   have _ : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       T).IsStableUnderBaseChange :=
     BigFppfOver.isStableUnderBaseChange_inverseImage B S hS
       (@_root_.AlgebraicGeometry.IsFinite.{u})
   have _ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       T).IsStableUnderBaseChange :=
     BigFppfOver.isStableUnderBaseChange_inverseImage B S hS (@AlgebraicGeometry.Etale.{u})
   obtain ⟨V, q, hsurj, hetale⟩ := hY.exists_atlas
@@ -96,7 +98,7 @@ theorem isFinite_of_isFinite_of_isPullback_affine_etale
   have hfin : _root_.AlgebraicGeometry.IsFinite (T.map (hrep.snd q)) := by
     have _ := isZariskiLocalAtTarget_isFinite.{u}
     let cover := (T.obj V).affineCover
-    refine IsZariskiLocalAtTarget.of_openCover
+    refine AlgebraicGeometry.IsZariskiLocalAtTarget.of_openCover
       (P := @_root_.AlgebraicGeometry.IsFinite.{u}) cover fun j => ?_
     let T₀ : B.Schemes := B.obj (Scheme.size_lt_of_isOpenImmersion (cover.f j) V.left.property)
     let a₀ : T₀ ⟶ V.left :=
@@ -104,14 +106,14 @@ theorem isFinite_of_isFinite_of_isPullback_affine_etale
     let Tj : BigFppfOver B S hS := Over.mk (a₀ ≫ V.hom)
     let a : Tj ⟶ V := Over.homMk a₀
     have ha : T.map a = cover.f j := B.inclusion.map_preimage _
-    have hTaff : IsAffine (T.obj Tj) := by
-      change IsAffine (cover.X j); infer_instance
+    have hTaff : AlgebraicGeometry.IsAffine (T.obj Tj) := by
+      change AlgebraicGeometry.IsAffine (cover.X j); infer_instance
     have haEtale : (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T) a := by
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T) a := by
       change AlgebraicGeometry.Etale (T.map a)
       rw [ha]; infer_instance
     have hqa : (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T).presheaf
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf
         (yoneda.map a ≫ q) :=
       (isEtale_of_presheaf_etale B S hS hetale) Tj (yoneda.map a)
         (MorphismProperty.relative_map haEtale)
@@ -137,10 +139,10 @@ theorem isFinite_of_isFinite_of_isPullback_affine_etale
   have hPull : IsAlgebraicSpace B S hS (Limits.pullback f q) :=
     isAlgebraicSpace_pullback B S hS f q hX hVspace hY
   have hrelq : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       T).relative yoneda (Limits.pullback.snd f q) := by
     refine (((MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       T).relative yoneda).cancel_left_of_respectsIso
       hpb.isoPullback.hom (Limits.pullback.snd f q)).mp ?_
     rw [hpb.isoPullback_hom_snd]
@@ -187,7 +189,7 @@ reduced algebraic space `Y`. -/
 theorem IsRelativeNormalization.dense_range_pointsMap
     (hnorm : IsRelativeNormalization B S hS f ν f')
     (hY : IsAlgebraicSpace B S hS Y) (hX' : IsAlgebraicSpace B S hS X')
-    (hYred : HasEtaleLocalProperty B S hS Y fun Z : Scheme.{u} => IsReduced Z) :
+    (hYred : HasEtaleLocalProperty B S hS Y fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Z) :
     Dense (Set.range (pointsMap B S hS Y f')) := by
   have _ := hnorm.isIso_ι_schemeTheoreticImage hX'
   have heq := range_pointsMap_ι_schemeTheoreticImage_eq_closure B S hS f' hY hX'
@@ -204,17 +206,17 @@ theorem IsRelativeNormalization.injective_appTop_of_isPullback
     (hnorm : IsRelativeNormalization B S hS f ν f')
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hX' : IsAlgebraicSpace B S hS X')
-    (hYred : HasEtaleLocalProperty B S hS Y fun Z : Scheme.{u} => IsReduced Z)
+    (hYred : HasEtaleLocalProperty B S hS Y fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Z)
     {V N W : BigFppfOver B S hS} {q : yoneda.obj V ⟶ X} {n : N ⟶ V}
     {i : yoneda.obj N ⟶ X'} {w : yoneda.obj W ⟶ Limits.pullback q f} {c : W ⟶ N}
-    (hNaff : IsAffine ((BigFppfOver.toScheme B S hS).obj N))
-    (hWaff : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+    (hNaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj N))
+    (hWaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
     (hq : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     (hpb : IsPullback i (yoneda.map n) ν q)
     (hwSurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf w)
     (hci : yoneda.map c ≫ i = w ≫ Limits.pullback.snd q f ≫ f')
     (hcn : yoneda.map c ≫ yoneda.map n = w ≫ Limits.pullback.fst q f) :
@@ -226,8 +228,8 @@ theorem IsRelativeNormalization.injective_appTop_of_isPullback
   have hiEt : IsEtale B S hS i :=
     isEtale_of_isPullback_yoneda B S hS hpb.flip
       ((isEtale_iff_presheaf_of_yoneda B S hS q).mpr hq)
-  have _ : IsReduced ((BigFppfOver.toScheme B S hS).obj N) :=
-    (exists_atlas_iff_forall_etale B S hS X' (fun Z : Scheme.{u} => IsReduced Z) hX').mp
+  have _ : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj N) :=
+    (exists_atlas_iff_forall_etale B S hS X' (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Z) hX').mp
       (hnorm.hasEtaleLocalProperty_isReduced hX' hY hYred) N i
       (presheaf_of_isPullback B S hS hpb.flip hq)
   have hwfac : (Limits.pullback.snd q f ≫ f') ≫ ν = Limits.pullback.fst q f ≫ q := by
@@ -266,8 +268,8 @@ theorem IsRelativeNormalization.injective_appTop_of_isPullback
     refine dense_iff_closure_eq.2 ?_
     rw [← himg, ← he, ← (schemePointsHomeomorph B S hS N).image_closure, hdenseC.closure_eq,
       Set.image_univ, Set.range_eq_univ.2 (schemePointsHomeomorph B S hS N).surjective]
-  have _ : IsDominant ((BigFppfOver.toScheme B S hS).map c) := ⟨hdenseScheme⟩
-  have _ : IsSchemeTheoreticallyDominant ((BigFppfOver.toScheme B S hS).map c) :=
+  have _ : AlgebraicGeometry.IsDominant ((BigFppfOver.toScheme B S hS).map c) := ⟨hdenseScheme⟩
+  have _ : AlgebraicGeometry.IsSchemeTheoreticallyDominant ((BigFppfOver.toScheme B S hS).map c) :=
     .of_isDominant _
   exact ((BigFppfOver.toScheme B S hS).map c).app_injective ⊤
 
@@ -284,8 +286,8 @@ theorem IsRelativeNormalization.isFinite_of_isNagata_of_isReduced
     (hnorm : IsRelativeNormalization B S hS f ν f')
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hX' : IsAlgebraicSpace B S hS X')
-    (hXnagata : HasEtaleLocalProperty B S hS X fun Z : Scheme.{u} => IsNagataScheme Z)
-    (hYred : HasEtaleLocalProperty B S hS Y fun Z : Scheme.{u} => IsReduced Z)
+    (hXnagata : HasEtaleLocalProperty B S hS X fun Z : AlgebraicGeometry.Scheme.{u} => IsNagataScheme Z)
+    (hYred : HasEtaleLocalProperty B S hS Y fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Z)
     (hft : IsFiniteType B S hS f) (_hqs : IsQuasiSeparated B S hS f) :
     IsFinite B S hS ν := by
   let T := BigFppfOver.toScheme B S hS
@@ -293,10 +295,10 @@ theorem IsRelativeNormalization.isFinite_of_isNagata_of_isReduced
   refine isFinite_of_isFinite_of_isPullback_affine_etale B S hS ν hX' hX hrepν.1
     fun V N q n i hV hq hpb => ?_
   have hVnag : IsNagataScheme (T.obj V) :=
-    (exists_atlas_iff_forall_etale B S hS X (fun Z : Scheme.{u} => IsNagataScheme Z) hX).mp
+    (exists_atlas_iff_forall_etale B S hS X (fun Z : AlgebraicGeometry.Scheme.{u} => IsNagataScheme Z) hX).mp
       hXnagata V q hq
   have hnInt : _root_.AlgebraicGeometry.IsIntegralHom (T.map n) := hrepν.2.property q i n hpb
-  have hNaff : IsAffine (T.obj N) := isAffine_of_isIntegralHom (T.map n) hnInt hV
+  have hNaff : AlgebraicGeometry.IsAffine (T.obj N) := isAffine_of_isIntegralHom (T.map n) hnInt hV
   have hVspace : IsAlgebraicSpace B S hS (yoneda.obj V) := isAlgebraicSpace_yoneda B S hS V
   have hPspace : IsAlgebraicSpace B S hS (Limits.pullback q f) :=
     isAlgebraicSpace_pullback B S hS q f hVspace hY hX
@@ -305,20 +307,20 @@ theorem IsRelativeNormalization.isFinite_of_isNagata_of_isReduced
       (Limits.pullback q f) hPspace).mp
       (hft.2 (yoneda.obj V) hVspace (isQuasiCompactSpace_yoneda_of_isAffine B S hS V hV) q)
   have hsnd : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T).presheaf
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf
       (Limits.pullback.snd q f) :=
     presheaf_of_isPullback B S hS (IsPullback.of_hasPullback q f) hq
   have hchart : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T).presheaf
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf
       (w ≫ Limits.pullback.snd q f) := by
     have := isMultiplicative_presheaf_etale B S hS
     exact MorphismProperty.comp_mem _ _ _ (presheaf_etale_of_isEtale B S hS hwEt) hsnd
-  have hWred : IsReduced (T.obj W) :=
-    (exists_atlas_iff_forall_etale B S hS Y (fun Z : Scheme.{u} => IsReduced Z) hY).mp
+  have hWred : AlgebraicGeometry.IsReduced (T.obj W) :=
+    (exists_atlas_iff_forall_etale B S hS Y (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Z) hY).mp
       hYred W (w ≫ Limits.pullback.snd q f) hchart
   let m : W ⟶ V := yoneda.preimage (w ≫ Limits.pullback.fst q f)
   have hm : yoneda.map m = w ≫ Limits.pullback.fst q f := yoneda.map_preimage _
-  have hmft : LocallyOfFiniteType (T.map m) := by
+  have hmft : AlgebraicGeometry.LocallyOfFiniteType (T.map m) := by
     refine hft.1 W V (w ≫ Limits.pullback.snd q f) q m hchart hq ?_
     rw [hm, Category.assoc, Category.assoc, Limits.pullback.condition]
   have hwfac : (w ≫ Limits.pullback.snd q f ≫ f') ≫ ν = (w ≫ Limits.pullback.fst q f) ≫ q := by
@@ -335,10 +337,11 @@ theorem IsRelativeNormalization.isFinite_of_isNagata_of_isReduced
   have hcm : c ≫ n = m := yoneda.map_injective (by rw [Functor.map_comp, hcn, hm])
   have hinj := hnorm.injective_appTop_of_isPullback hX hY hX' hYred hNaff hWaff hq hpb hwSurj
     hci hcn
-  have _ : LocallyOfFiniteType (T.map c ≫ T.map n) := by
+  have _ : AlgebraicGeometry.LocallyOfFiniteType (T.map c ≫ T.map n) := by
     rwa [← Functor.map_comp, hcm]
   exact isFinite_of_isIntegralHom_of_injective_appTop (T.map n) (T.map c) hVnag hinj
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

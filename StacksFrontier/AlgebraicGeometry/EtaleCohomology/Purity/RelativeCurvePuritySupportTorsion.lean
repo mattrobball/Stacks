@@ -43,7 +43,7 @@ theorem isZero_restriction_rightDerived_directImage_of_nsmul_id_eq_zero
   have hFa : N • 𝟙 Fa = 0 := by
     rw [← (etaleModuleForgetAb.{u, 0} Λ U₀).map_id, ← (etaleModuleForgetAb.{u, 0} Λ U₀).map_nsmul,
       hF, Functor.map_zero]
-  have htors : ∀ (t : GeometricPoint U₀) (a : (smallEtaleStalkAb t.hom).obj Fa),
+  have htors : ∀ (t : AlgebraicGeometry.GeometricPoint U₀) (a : (smallEtaleStalkAb t.hom).obj Fa),
       ∃ n : ℕ, 0 < n ∧ IsUnit ((n : ℤ) : Γ(U, ⊤)) ∧ n • a = 0 := fun t a =>
     ⟨N, hN0, hN, nsmul_eq_zero_stalk_of_nsmul_id hFa t a⟩
   exact (isZero_etaleModuleInverseImage_rightDerived_of_ab Λ j j F q

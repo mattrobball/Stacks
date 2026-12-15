@@ -174,18 +174,20 @@ They are proved once, naturally in the complex, and specialised by evaluation.
 * [Stacks project, Tag 06UR](https://stacks.math.columbia.edu/tag/06UR)
 -/
 
+namespace Stacks
 universe w w' v v' u u'
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory _root_.CategoryTheory.ObjectProperty
 
 /-! ### Exact functors, homology, and boundedness in the derived category -/
 
 section ExactFunctor
 
-open Limits _root_.DerivedCategory
+open _root_.CategoryTheory.Limits _root_.DerivedCategory
 
-variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
-  {D : Type u'} [Category.{v'} D] [Abelian D] [HasDerivedCategory.{w'} D]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Abelian C] [HasDerivedCategory.{w} C]
+  {D : Type u'} [CategoryTheory.Category.{v'} D] [CategoryTheory.Abelian D] [HasDerivedCategory.{w'} D]
   (F : C ⥤ D) [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
 
 /-- An exact functor `F` commutes with the homology of cochain complexes:
@@ -194,8 +196,8 @@ private noncomputable def mapHomologicalComplexCompHomologyFunctorIso (n : ℤ) 
     F.mapHomologicalComplex (ComplexShape.up ℤ) ⋙
         HomologicalComplex.homologyFunctor D (ComplexShape.up ℤ) n ≅
       HomologicalComplex.homologyFunctor C (ComplexShape.up ℤ) n ⋙ F :=
-  NatIso.ofComponents (fun K ↦ (K.sc n).mapHomologyIso F) (fun φ ↦
-    ShortComplex.mapHomologyIso_hom_naturality
+  CategoryTheory.NatIso.ofComponents (fun K ↦ (K.sc n).mapHomologyIso F) (fun φ ↦
+    CategoryTheory.ShortComplex.mapHomologyIso_hom_naturality
       ((HomologicalComplex.shortComplexFunctor C (ComplexShape.up ℤ) n).map φ) F)
 
 /-- An exact functor between abelian categories commutes with the homology of a complex. -/
@@ -210,15 +212,15 @@ isomorphisms. -/
 private noncomputable def mapDerivedCategoryCompHomologyFunctorIso (n : ℤ) :
     F.mapDerivedCategory ⋙ DerivedCategory.homologyFunctor D n ≅
       DerivedCategory.homologyFunctor C n ⋙ F :=
-  Localization.liftNatIso DerivedCategory.Q
+  CategoryTheory.Localization.liftNatIso DerivedCategory.Q
     (HomologicalComplex.quasiIso C (ComplexShape.up ℤ))
     (DerivedCategory.Q ⋙ (F.mapDerivedCategory ⋙ DerivedCategory.homologyFunctor D n))
     (DerivedCategory.Q ⋙ (DerivedCategory.homologyFunctor C n ⋙ F)) _ _
-    (Functor.isoWhiskerRight F.mapDerivedCategoryFactors (DerivedCategory.homologyFunctor D n) ≪≫
-      Functor.isoWhiskerLeft (F.mapHomologicalComplex (ComplexShape.up ℤ))
+    (CategoryTheory.Functor.isoWhiskerRight F.mapDerivedCategoryFactors (DerivedCategory.homologyFunctor D n) ≪≫
+      CategoryTheory.Functor.isoWhiskerLeft (F.mapHomologicalComplex (ComplexShape.up ℤ))
         (DerivedCategory.homologyFunctorFactors D n) ≪≫
       mapHomologicalComplexCompHomologyFunctorIso F n ≪≫
-      Functor.isoWhiskerRight (DerivedCategory.homologyFunctorFactors C n).symm F)
+      CategoryTheory.Functor.isoWhiskerRight (DerivedCategory.homologyFunctorFactors C n).symm F)
 
 /-- An exact functor between abelian categories commutes with the homology functors on the
 derived categories. -/
@@ -241,11 +243,11 @@ end ExactFunctor
 
 section EssSurj
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 section Towers
 
-variable {C : Type u} [Category.{v} C] (W : MorphismProperty C) [W.IsMultiplicative]
+variable {C : Type u} [CategoryTheory.Category.{v} C] (W : CategoryTheory.MorphismProperty C) [W.IsMultiplicative]
 
 /-- **The tower of pushouts of [Stacks, Tag 06XL].** Given objects `A n` of `C` and morphisms
 `s n : B n ⟶ A n` in `W` and `g n : B n ⟶ A (n + 1)`, there are objects `A' n`, morphisms
@@ -258,7 +260,7 @@ a cobase change of `s n ≫ φ n`. In particular `φ 0` is an isomorphism. -/
 private theorem exists_pushout_tower [W.IsStableUnderCobaseChange] [HasPushouts C] (A B : ℕ → C)
     (s : ∀ n, B n ⟶ A n) (hs : ∀ n, W (s n)) (g : ∀ n, B n ⟶ A (n + 1)) :
     ∃ (A' : ℕ → C) (φ : ∀ n, A n ⟶ A' n) (f : ∀ n, A' n ⟶ A' (n + 1)),
-      IsIso (φ 0) ∧ (∀ n, W (φ n)) ∧ ∀ n, s n ≫ φ n ≫ f n = g n ≫ φ (n + 1) := by
+      CategoryTheory.IsIso (φ 0) ∧ (∀ n, W (φ n)) ∧ ∀ n, s n ≫ φ n ≫ f n = g n ≫ φ (n + 1) := by
   let T : ∀ n, Σ' (X : C) (φ : A n ⟶ X), W φ := fun n =>
     Nat.rec (motive := fun n => Σ' (X : C) (φ : A n ⟶ X), W φ)
       ⟨A 0, 𝟙 _, W.id_mem _⟩
@@ -266,8 +268,8 @@ private theorem exists_pushout_tower [W.IsStableUnderCobaseChange] [HasPushouts 
         W.pushout_inr _ _ (W.comp_mem _ _ (hs n) ih.2.2)⟩) n
   refine ⟨fun n => (T n).1, fun n => (T n).2.1,
     fun n => pushout.inl (s n ≫ (T n).2.1) (g n), ?_, fun n => (T n).2.2, fun n => ?_⟩
-  · exact inferInstanceAs (IsIso (𝟙 (A 0)))
-  · rw [← Category.assoc]
+  · exact inferInstanceAs (CategoryTheory.IsIso (𝟙 (A 0)))
+  · rw [← CategoryTheory.Category.assoc]
     exact pushout.condition
 
 /-- **The tower of pullbacks of [Stacks, Tag 06XL].** The dual of `exists_pushout_tower`, with
@@ -301,9 +303,9 @@ end Towers
 
 section Complexes
 
-variable {C : Type u} [Category.{v} C] [Abelian C]
-  {D : Type u'} [Category.{v'} D] [Abelian D]
-  (L : C ⥤ D) (P : ObjectProperty C) [P.IsSerreClass] [L.IsLocalization P.isoModSerre]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Abelian C]
+  {D : Type u'} [CategoryTheory.Category.{v'} D] [CategoryTheory.Abelian D]
+  (L : C ⥤ D) (P : CategoryTheory.ObjectProperty C) [P.IsSerreClass] [L.IsLocalization P.isoModSerre]
   [L.Additive]
 
 /-- **Lifting the differentials in nonnegative degrees.** A family of morphisms
@@ -322,28 +324,28 @@ private theorem exists_diff_eq_map_nonneg (A : ℤ → C)
         ∀ n : ℕ, (e n).hom ≫ d n = L.map (f n) ≫ (e (n + 1)).hom := by
   have key : ∀ n : ℕ, ∃ (Z : C) (s : Z ⟶ A n) (_ : P.isoModSerre s) (g : Z ⟶ A ((n : ℤ) + 1)),
       L.map s ≫ d n = L.map g := fun n => by
-    obtain ⟨φ, hφ⟩ := Localization.exists_rightFraction (W := P.isoModSerre) (L := L) (d n)
-    exact ⟨φ.X', φ.s, φ.hs, φ.f, by rw [hφ]; exact φ.map_s_comp_map L (Localization.inverts L _)⟩
+    obtain ⟨φ, hφ⟩ := CategoryTheory.Localization.exists_rightFraction (W := P.isoModSerre) (L := L) (d n)
+    exact ⟨φ.X', φ.s, φ.hs, φ.f, by rw [hφ]; exact φ.map_s_comp_map L (CategoryTheory.Localization.inverts L _)⟩
   choose B s hs g hg using key
   obtain ⟨A', φ, f, h0, hφ, hcomm⟩ :=
     exists_pushout_tower P.isoModSerre (fun n : ℕ => A n) B s hs g
-  have hs' : ∀ n, IsIso (L.map (s n)) := fun n =>
-    (ObjectProperty.SerreClassLocalization.isIso_map_iff L P _).2 (hs n)
-  have hφ' : ∀ n, IsIso (L.map (φ n)) := fun n =>
-    (ObjectProperty.SerreClassLocalization.isIso_map_iff L P _).2 (hφ n)
+  have hs' : ∀ n, CategoryTheory.IsIso (L.map (s n)) := fun n =>
+    (CategoryTheory.ObjectProperty.SerreClassLocalization.isIso_map_iff L P _).2 (hs n)
+  have hφ' : ∀ n, CategoryTheory.IsIso (L.map (φ n)) := fun n =>
+    (CategoryTheory.ObjectProperty.SerreClassLocalization.isIso_map_iff L P _).2 (hφ n)
   have key2 : ∀ n : ℕ, d n ≫ L.map (φ (n + 1)) = L.map (φ n) ≫ L.map (f n) := fun n => by
     have := hs' n
-    rw [← cancel_epi (L.map (s n)), ← Category.assoc, hg n]
-    simp only [← Functor.map_comp]
+    rw [← CategoryTheory.cancel_epi (L.map (s n)), ← CategoryTheory.Category.assoc, hg n]
+    simp only [← CategoryTheory.Functor.map_comp]
     rw [hcomm n]
   have := h0
-  refine ⟨A', f, fun n => (asIso (L.map (φ n))).symm, inv (φ 0),
+  refine ⟨A', f, fun n => (CategoryTheory.asIso (L.map (φ n))).symm, CategoryTheory.inv (φ 0),
     P.isoModSerre_of_isIso _, by simp, fun n => ?_⟩
   have := hφ' n
   have := hφ' (n + 1)
-  simp only [Iso.symm_hom, asIso_inv]
-  rw [IsIso.inv_comp_eq, ← Category.assoc, ← key2 n, Category.assoc, IsIso.hom_inv_id,
-    Category.comp_id]
+  simp only [CategoryTheory.Iso.symm_hom, CategoryTheory.asIso_inv]
+  rw [CategoryTheory.IsIso.inv_comp_eq, ← CategoryTheory.Category.assoc, ← key2 n, CategoryTheory.Category.assoc, CategoryTheory.IsIso.hom_inv_id,
+    CategoryTheory.Category.comp_id]
 
 /-- **Lifting the differentials in negative degrees.** The dual of
 `exists_diff_eq_map_nonneg`: a family of morphisms `d i : L (A i) ⟶ L (A (i + 1))` of the
@@ -365,24 +367,24 @@ private theorem exists_diff_eq_map_neg (A : ℤ → C)
         (e 0).hom ≫ d (Int.negSucc 0) = L.map f₀ ≫ L.map ψ := by
   have key : ∀ n : ℕ, ∃ (Z : C) (t : A (Int.negSucc n + 1) ⟶ Z) (_ : P.isoModSerre t)
       (g : A (Int.negSucc n) ⟶ Z), d (Int.negSucc n) ≫ L.map t = L.map g := fun n => by
-    obtain ⟨φ, hφ⟩ := Localization.exists_leftFraction (W := P.isoModSerre) (L := L)
+    obtain ⟨φ, hφ⟩ := CategoryTheory.Localization.exists_leftFraction (W := P.isoModSerre) (L := L)
       (d (Int.negSucc n))
-    exact ⟨φ.Y', φ.s, φ.hs, φ.f, by rw [hφ]; exact φ.map_comp_map_s L (Localization.inverts L _)⟩
+    exact ⟨φ.Y', φ.s, φ.hs, φ.f, by rw [hφ]; exact φ.map_comp_map_s L (CategoryTheory.Localization.inverts L _)⟩
   choose Z t ht g hg using key
   obtain ⟨A', φ, f, f₀, hφ, hcomm, hcomm₀⟩ :=
     exists_pullback_tower P.isoModSerre (fun n : ℕ => A (Int.negSucc n + 1)) Z t ht g X₀ ψ hψ
-  have ht' : ∀ n, IsIso (L.map (t n)) := fun n =>
-    (ObjectProperty.SerreClassLocalization.isIso_map_iff L P _).2 (ht n)
-  have hφ' : ∀ n, IsIso (L.map (φ n)) := fun n =>
-    (ObjectProperty.SerreClassLocalization.isIso_map_iff L P _).2 (hφ n)
-  refine ⟨A', f, f₀, fun n => asIso (L.map (φ n)), fun n => ?_, ?_⟩
+  have ht' : ∀ n, CategoryTheory.IsIso (L.map (t n)) := fun n =>
+    (CategoryTheory.ObjectProperty.SerreClassLocalization.isIso_map_iff L P _).2 (ht n)
+  have hφ' : ∀ n, CategoryTheory.IsIso (L.map (φ n)) := fun n =>
+    (CategoryTheory.ObjectProperty.SerreClassLocalization.isIso_map_iff L P _).2 (hφ n)
+  refine ⟨A', f, f₀, fun n => CategoryTheory.asIso (L.map (φ n)), fun n => ?_, ?_⟩
   · have := ht' (n + 1)
-    rw [← cancel_mono (L.map (t (n + 1)))]
-    simp only [asIso_hom, Category.assoc, hg (n + 1), ← Functor.map_comp]
+    rw [← CategoryTheory.cancel_mono (L.map (t (n + 1)))]
+    simp only [CategoryTheory.asIso_hom, CategoryTheory.Category.assoc, hg (n + 1), ← CategoryTheory.Functor.map_comp]
     rw [hcomm n]
   · have := ht' 0
-    rw [← cancel_mono (L.map (t 0))]
-    simp only [asIso_hom, Category.assoc, hg 0, ← Functor.map_comp]
+    rw [← CategoryTheory.cancel_mono (L.map (t 0))]
+    simp only [CategoryTheory.asIso_hom, CategoryTheory.Category.assoc, hg 0, ← CategoryTheory.Functor.map_comp]
     rw [hcomm₀]
 
 include P in
@@ -431,8 +433,8 @@ of [Stacks, Tag 06XL] uses. Mathlib has `ObjectProperty.SerreClassLocalization.m
 and `ObjectProperty.isoModSerre_of_mono` but not their combination. -/
 private theorem isoModSerre_kernel_ι {X Y : C} (g : X ⟶ Y) (hg : L.map g = 0) :
     P.isoModSerre (kernel.ι g) :=
-  P.isoModSerre_of_mono _ <| (P.prop_iff_of_iso (Abelian.coimageIsoImage g)).2
-    ((ObjectProperty.SerreClassLocalization.map_eq_zero_iff L P g).1 hg)
+  P.isoModSerre_of_mono _ <| (P.prop_iff_of_iso (CategoryTheory.Abelian.coimageIsoImage g)).2
+    ((CategoryTheory.ObjectProperty.SerreClassLocalization.map_eq_zero_iff L P g).1 hg)
 
 include P in
 /-- **Strictifying `d ∘ d = 0`** ([Stacks, Tag 06XL], third paragraph of the proof). A family of
@@ -453,28 +455,28 @@ private theorem exists_cochainComplex_of_map_comp_eq_zero (A : ℤ → C)
       (kernel.ι (f i ≫ f (i + 1)) ≫ f i) ≫ (f (i + 1) ≫ f (i + 1 + 1)) = 0 := fun i =>
     calc (kernel.ι (f i ≫ f (i + 1)) ≫ f i) ≫ (f (i + 1) ≫ f (i + 1 + 1))
         = (kernel.ι (f i ≫ f (i + 1)) ≫ (f i ≫ f (i + 1))) ≫ f (i + 1 + 1) := by
-          simp only [Category.assoc]
+          simp only [CategoryTheory.Category.assoc]
       _ = 0 := by rw [kernel.condition, zero_comp]
-  have hι : ∀ i : ℤ, IsIso (L.map (kernel.ι (f i ≫ f (i + 1)))) := fun i =>
-    (ObjectProperty.SerreClassLocalization.isIso_map_iff L P _).2
+  have hι : ∀ i : ℤ, CategoryTheory.IsIso (L.map (kernel.ι (f i ≫ f (i + 1)))) := fun i =>
+    (CategoryTheory.ObjectProperty.SerreClassLocalization.isIso_map_iff L P _).2
       (isoModSerre_kernel_ι L P _ (hf i))
   refine ⟨{ X := fun i => kernel (f i ≫ f (i + 1))
             d := fun i j => if h : i + 1 = j then
               kernel.lift _ (kernel.ι (f i ≫ f (i + 1)) ≫ f i) (hcomp i) ≫
-                eqToHom (by rw [h]) else 0
+                CategoryTheory.eqToHom (by rw [h]) else 0
             shape := fun i j hij => dite_eq_right hij
             d_comp_d' := ?_ },
-    fun i => @asIso _ _ _ _ (L.map (kernel.ι (f i ≫ f (i + 1)))) (hι i), ?_⟩
+    fun i => @CategoryTheory.asIso _ _ _ _ (L.map (kernel.ι (f i ≫ f (i + 1)))) (hι i), ?_⟩
   · intro i j k h₁ h₂
     subst h₁
     subst h₂
     rw [dite_eq_left rfl, dite_eq_left rfl]
-    simp only [eqToHom_refl, Category.comp_id]
+    simp only [CategoryTheory.eqToHom_refl, CategoryTheory.Category.comp_id]
     refine zero_of_comp_mono (kernel.ι (f (i + 1 + 1) ≫ f (i + 1 + 1 + 1))) ?_
-    simp only [Category.assoc, kernel.lift_ι]
-    rw [← Category.assoc, kernel.lift_ι, Category.assoc, kernel.condition]
+    simp only [CategoryTheory.Category.assoc, kernel.lift_ι]
+    rw [← CategoryTheory.Category.assoc, kernel.lift_ι, CategoryTheory.Category.assoc, kernel.condition]
   · intro i
-    simp only [dite_eq_left rfl, eqToHom_refl, Category.comp_id, asIso_hom, ← Functor.map_comp,
+    simp only [dite_eq_left rfl, CategoryTheory.eqToHom_refl, CategoryTheory.Category.comp_id, CategoryTheory.asIso_hom, ← CategoryTheory.Functor.map_comp,
       kernel.lift_ι]
 
 include P in
@@ -486,38 +488,38 @@ private theorem exists_cochainComplex_of_comp_eq_zero (A : ℤ → C)
       ∀ i, (e i).hom ≫ d i = L.map (Y.d i (i + 1)) ≫ (e (i + 1)).hom := by
   obtain ⟨A', f, e₁, h₁⟩ := exists_diff_eq_map L P A d
   have hmap : ∀ i, L.map (f i) = (e₁ i).hom ≫ d i ≫ (e₁ (i + 1)).inv := fun i => by
-    rw [← Category.assoc, h₁ i]; simp
+    rw [← CategoryTheory.Category.assoc, h₁ i]; simp
   obtain ⟨Y, e₂, h₂⟩ := exists_cochainComplex_of_map_comp_eq_zero L P A' f (fun i => by
     rw [L.map_comp, hmap i, hmap (i + 1)]
-    slice_lhs 3 4 => rw [Iso.inv_hom_id]
-    rw [Category.id_comp]
+    slice_lhs 3 4 => rw [CategoryTheory.Iso.inv_hom_id]
+    rw [CategoryTheory.Category.id_comp]
     slice_lhs 2 3 => rw [hd i]
     simp)
   refine ⟨Y, fun i => e₂ i ≪≫ e₁ i, fun i => ?_⟩
   have := h₂ i
-  simp only [Iso.trans_hom, Category.assoc]
-  rw [h₁ i, ← Category.assoc, h₂ i, Category.assoc]
+  simp only [CategoryTheory.Iso.trans_hom, CategoryTheory.Category.assoc]
+  rw [h₁ i, ← CategoryTheory.Category.assoc, h₂ i, CategoryTheory.Category.assoc]
 
 include P in
 /-- The termwise application of the quotient functor `L` is essentially surjective on complexes:
 every complex of `C / P` is isomorphic to one obtained from a complex of `C`. -/
 private theorem essSurj_mapHomologicalComplex :
     (L.mapHomologicalComplex (ComplexShape.up ℤ)).EssSurj := by
-  have := Localization.essSurj L P.isoModSerre
+  have := CategoryTheory.Localization.essSurj L P.isoModSerre
   constructor
   intro X
   set iso : ∀ i : ℤ, L.obj (L.objPreimage (X.X i)) ≅ X.X i := fun i => L.objObjPreimageIso _
     with hiso
   obtain ⟨Y, e, he⟩ := exists_cochainComplex_of_comp_eq_zero L P (fun i => L.objPreimage (X.X i))
     (fun i => (iso i).hom ≫ X.d i (i + 1) ≫ (iso (i + 1)).inv) (fun i => by
-      slice_lhs 3 4 => rw [Iso.inv_hom_id]
-      rw [Category.id_comp]
+      slice_lhs 3 4 => rw [CategoryTheory.Iso.inv_hom_id]
+      rw [CategoryTheory.Category.id_comp]
       slice_lhs 2 3 => rw [X.d_comp_d i (i + 1) (i + 1 + 1)]
       simp)
   refine ⟨Y, ⟨HomologicalComplex.Hom.isoOfComponents (fun i => e i ≪≫ iso i) ?_⟩⟩
   rintro i j (rfl : i + 1 = j)
   have h := congrArg (fun φ => φ ≫ (iso (i + 1)).hom) (he i)
-  simp only [Category.assoc, Iso.inv_hom_id, Category.comp_id] at h
+  simp only [CategoryTheory.Category.assoc, CategoryTheory.Iso.inv_hom_id, CategoryTheory.Category.comp_id] at h
   simpa using h
 
 end Complexes
@@ -528,14 +530,14 @@ i.e. let `D` be the quotient abelian category `C/P`. Then the induced functor
 `DerivedCategory C ⥤ DerivedCategory D` is essentially surjective. -/
 @[stacks 06XL]
 public theorem SerreClassLocalization.essSurj_mapDerivedCategory
-    {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
-    {D : Type u'} [Category.{v'} D] [Abelian D] [HasDerivedCategory.{w'} D]
-    (L : C ⥤ D) (P : ObjectProperty C) [P.IsSerreClass] [L.IsLocalization P.isoModSerre]
+    {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Abelian C] [HasDerivedCategory.{w} C]
+    {D : Type u'} [CategoryTheory.Category.{v'} D] [CategoryTheory.Abelian D] [HasDerivedCategory.{w'} D]
+    (L : C ⥤ D) (P : CategoryTheory.ObjectProperty C) [P.IsSerreClass] [L.IsLocalization P.isoModSerre]
     [L.Additive] [PreservesFiniteLimits L] [PreservesFiniteColimits L] :
     L.mapDerivedCategory.EssSurj := by
   have := essSurj_mapHomologicalComplex L P
   have hQ : (DerivedCategory.Q (C := D)).EssSurj :=
-    Localization.essSurj _ (HomologicalComplex.quasiIso D (ComplexShape.up ℤ))
+    CategoryTheory.Localization.essSurj _ (HomologicalComplex.quasiIso D (ComplexShape.up ℤ))
   constructor
   intro K
   refine ⟨DerivedCategory.Q.obj
@@ -552,26 +554,26 @@ end EssSurj
 
 section LeftAdjoint
 
-open Category Limits Pretriangulated
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 /-- An object is zero as soon as the zero endomorphism is an isomorphism. -/
-private lemma isZero_iff_isIso_zero {A : Type*} [Category A] [HasZeroMorphisms A] (X : A) :
-    IsZero X ↔ IsIso (0 : X ⟶ X) :=
+private lemma isZero_iff_isIso_zero {A : Type*} [CategoryTheory.Category A] [HasZeroMorphisms A] (X : A) :
+    IsZero X ↔ CategoryTheory.IsIso (0 : X ⟶ X) :=
   ⟨fun h ↦ (isIsoZeroSelfEquiv X).symm ((IsZero.iff_id_eq_zero X).1 h),
     fun h ↦ (IsZero.iff_id_eq_zero X).2 (isIsoZeroSelfEquiv X h)⟩
 
 section Complexes
 
-variable {C : Type u} [Category.{v} C] [Preadditive C] {D : Type u'} [Category.{v'} D]
-  [Preadditive D] (L : C ⥤ D) [L.Additive] {u : D ⥤ C} [u.Additive] (adj : u ⊣ L)
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Preadditive C] {D : Type u'} [CategoryTheory.Category.{v'} D]
+  [CategoryTheory.Preadditive D] (L : C ⥤ D) [L.Additive] {u : D ⥤ C} [u.Additive] (adj : u ⊣ L)
 
 /-- The counit `L u ⟶ 𝟭` of the adjunction, applied termwise to cochain complexes: the source's
 `c_K : u L K ⟶ K`. -/
 private noncomputable def counitCochainComplex :
     L.mapHomologicalComplex (ComplexShape.up ℤ) ⋙ u.mapHomologicalComplex (ComplexShape.up ℤ) ⟶
       𝟭 (CochainComplex C ℤ) :=
-  NatTrans.mapHomologicalComplex adj.counit (ComplexShape.up ℤ) ≫
-    (Functor.mapHomologicalComplexIdIso C (ComplexShape.up ℤ)).hom
+  CategoryTheory.NatTrans.mapHomologicalComplex adj.counit (ComplexShape.up ℤ) ≫
+    (CategoryTheory.Functor.mapHomologicalComplexIdIso C (ComplexShape.up ℤ)).hom
 
 private lemma counitCochainComplex_app_f (K : CochainComplex C ℤ) (i : ℤ) :
     ((counitCochainComplex L adj).app K).f i = adj.counit.app (K.X i) := by
@@ -585,11 +587,11 @@ variable [u.Full] [u.Faithful]
 in each degree it is `L` of the counit, invertible because the unit of an adjunction with fully
 faithful left adjoint is invertible. -/
 private lemma isIso_map_counitCochainComplex_app (K : CochainComplex C ℤ) :
-    IsIso ((L.mapHomologicalComplex (ComplexShape.up ℤ)).map
+    CategoryTheory.IsIso ((L.mapHomologicalComplex (ComplexShape.up ℤ)).map
       ((counitCochainComplex L adj).app K)) := by
-  have (i : ℤ) : IsIso (((L.mapHomologicalComplex (ComplexShape.up ℤ)).map
+  have (i : ℤ) : CategoryTheory.IsIso (((L.mapHomologicalComplex (ComplexShape.up ℤ)).map
       ((counitCochainComplex L adj).app K)).f i) := by
-    rw [Functor.mapHomologicalComplex_map_f, counitCochainComplex_app_f]
+    rw [CategoryTheory.Functor.mapHomologicalComplex_map_f, counitCochainComplex_app_f]
     infer_instance
   exact HomologicalComplex.Hom.isIso_of_components _
 
@@ -597,8 +599,8 @@ private lemma isIso_map_counitCochainComplex_app (K : CochainComplex C ℤ) :
 private noncomputable def mapHomologicalComplexCompIsoId :
     u.mapHomologicalComplex (ComplexShape.up ℤ) ⋙ L.mapHomologicalComplex (ComplexShape.up ℤ) ≅
       𝟭 (CochainComplex D ℤ) :=
-  (NatIso.mapHomologicalComplex (asIso adj.unit) (ComplexShape.up ℤ)).symm ≪≫
-    Functor.mapHomologicalComplexIdIso D (ComplexShape.up ℤ)
+  (CategoryTheory.NatIso.mapHomologicalComplex (CategoryTheory.asIso adj.unit) (ComplexShape.up ℤ)).symm ≪≫
+    CategoryTheory.Functor.mapHomologicalComplexIdIso D (ComplexShape.up ℤ)
 
 end
 
@@ -606,8 +608,8 @@ end Complexes
 
 section
 
-variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
-  {D : Type u'} [Category.{v'} D] [Abelian D] [HasDerivedCategory.{w'} D]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Abelian C] [HasDerivedCategory.{w} C]
+  {D : Type u'} [CategoryTheory.Category.{v'} D] [CategoryTheory.Abelian D] [HasDerivedCategory.{w'} D]
 
 /-- An object of the derived category is zero iff all its cohomology objects are. -/
 private lemma isZero_iff_forall_isZero_homology (X : DerivedCategory C) :
@@ -619,46 +621,46 @@ private lemma isZero_iff_forall_isZero_homology (X : DerivedCategory C) :
 /-- `D_ℬ(𝒜) ⊆ D(𝒜)`, the objects of the derived category all of whose cohomology objects lie in
 `ℬ = P`, [Stacks, Tag 06UP]. -/
 @[sga "4 Vbis 2.4.1" "partial", sga "4 Vbis 2.4.2" "partial", sga "6 IV 1.6"]
-private abbrev homologyProp (P : ObjectProperty C) : ObjectProperty (DerivedCategory C) :=
+private abbrev homologyProp (P : CategoryTheory.ObjectProperty C) : CategoryTheory.ObjectProperty (DerivedCategory C) :=
   fun X ↦ ∀ n : ℤ, P ((DerivedCategory.homologyFunctor C n).obj X)
 
 variable (L : C ⥤ D) [L.Additive] [PreservesFiniteLimits L] [PreservesFiniteColimits L]
 
-variable (P : ObjectProperty C) [P.IsSerreClass] [L.IsLocalization P.isoModSerre]
+variable (P : CategoryTheory.ObjectProperty C) [P.IsSerreClass] [L.IsLocalization P.isoModSerre]
 
 /-- `D_ℬ(𝒜)` is the kernel of `D(L)`: a morphism of `D(𝒜)` has its cone in `D_ℬ(𝒜)` if and only
 if `D(L) : D(𝒜) ⥤ D(𝒜/ℬ)` inverts it. -/
 private lemma mem_trW_iff {X Y : DerivedCategory C} (f : X ⟶ Y) :
-    trW (homologyProp P) f ↔ IsIso (L.mapDerivedCategory.map f) := by
+    CategoryTheory.ObjectProperty.trW (homologyProp P) f ↔ CategoryTheory.IsIso (L.mapDerivedCategory.map f) := by
   have : (homologyProp P).IsClosedUnderIsomorphisms :=
     ⟨fun e h n ↦ P.prop_of_iso ((DerivedCategory.homologyFunctor C n).mapIso e) (h n)⟩
   obtain ⟨Z, g, h, hT⟩ := distinguished_cocone_triangle f
-  refine (ObjectProperty.trW_iff_of_distinguished _ (Triangle.mk f g h) hT).trans
-    (Iff.trans ?_ (Pretriangulated.Triangle.isZero₃_iff_isIso₁ _
+  refine (CategoryTheory.ObjectProperty.trW_iff_of_distinguished _ (Triangle.mk f g h) hT).trans
+    (Iff.trans ?_ (CategoryTheory.Pretriangulated.Triangle.isZero₃_iff_isIso₁ _
       (L.mapDerivedCategory.map_distinguished _ hT)))
   rw [isZero_iff_forall_isZero_homology]
-  exact forall_congr' fun n ↦ (SerreClassLocalization.isZero_obj_iff L P _).symm.trans
+  exact forall_congr' fun n ↦ (CategoryTheory.ObjectProperty.SerreClassLocalization.isZero_obj_iff L P _).symm.trans
     ((mapDerivedCategoryCompHomologyFunctorIso L n).app Z).isZero_iff.symm
 
 /-- On complexes: a morphism of cochain complexes of `𝒜` has its cone in `D_ℬ(𝒜)` exactly when
 applying `L` termwise makes it a quasi-isomorphism. -/
 private lemma trW_Q_map_iff {K K' : CochainComplex C ℤ} (f : K ⟶ K') :
-    trW (homologyProp P) (DerivedCategory.Q.map f) ↔
-      IsIso (DerivedCategory.Q.map
+    CategoryTheory.ObjectProperty.trW (homologyProp P) (DerivedCategory.Q.map f) ↔
+      CategoryTheory.IsIso (DerivedCategory.Q.map
         ((L.mapHomologicalComplex (ComplexShape.up ℤ)).map f)) := by
   rw [mem_trW_iff L P]
-  exact NatIso.isIso_map_iff L.mapDerivedCategoryFactors f
+  exact CategoryTheory.NatIso.isIso_map_iff L.mapDerivedCategoryFactors f
 
 include L in
 /-- The functor `D(𝒜)/D_ℬ(𝒜) ⥤ D(𝒜/ℬ)` induced by `D(L)`. -/
 private noncomputable def liftMapDerivedCategory :
-    (trW (homologyProp P)).Localization ⥤ DerivedCategory D :=
-  Localization.lift L.mapDerivedCategory (fun _ _ f hf ↦ (mem_trW_iff L P f).1 hf)
-    (trW (homologyProp P)).Q
+    (CategoryTheory.ObjectProperty.trW (homologyProp P)).Localization ⥤ DerivedCategory D :=
+  CategoryTheory.Localization.lift L.mapDerivedCategory (fun _ _ f hf ↦ (mem_trW_iff L P f).1 hf)
+    (CategoryTheory.ObjectProperty.trW (homologyProp P)).Q
 
 private noncomputable def liftMapDerivedCategoryFactors :
-    (trW (homologyProp P)).Q ⋙ liftMapDerivedCategory L P ≅ L.mapDerivedCategory :=
-  Localization.fac _ (fun _ _ f hf ↦ (mem_trW_iff L P f).1 hf) _
+    (CategoryTheory.ObjectProperty.trW (homologyProp P)).Q ⋙ liftMapDerivedCategory L P ≅ L.mapDerivedCategory :=
+  CategoryTheory.Localization.fac _ (fun _ _ f hf ↦ (mem_trW_iff L P f).1 hf) _
 
 section Adjoint
 
@@ -668,19 +670,19 @@ variable {u : D ⥤ C} [u.Additive] [u.Full] [u.Faithful] (adj : u ⊣ L)
 its cone in `D_ℬ(𝒜)`, hence becomes invertible in the Verdier quotient `D(𝒜)/D_ℬ(𝒜)`: it is
 inverted by `D(L)`, being an isomorphism in every degree after applying `L`. -/
 private lemma trW_Q_map_counitCochainComplex_app (K : CochainComplex C ℤ) :
-    trW (homologyProp P) (DerivedCategory.Q.map ((counitCochainComplex L adj).app K)) := by
+    CategoryTheory.ObjectProperty.trW (homologyProp P) (DerivedCategory.Q.map ((counitCochainComplex L adj).app K)) := by
   rw [trW_Q_map_iff L P]
   have := isIso_map_counitCochainComplex_app L adj K
   infer_instance
 
 private lemma isIso_whiskerRight_counitCochainComplex :
-    IsIso (Functor.whiskerRight (counitCochainComplex L adj)
-      (DerivedCategory.Q ⋙ (trW (homologyProp P)).Q)) := by
-  have (K : CochainComplex C ℤ) : IsIso ((Functor.whiskerRight (counitCochainComplex L adj)
-      (DerivedCategory.Q ⋙ (trW (homologyProp P)).Q)).app K) :=
-    Localization.inverts (trW (homologyProp P)).Q (trW (homologyProp P)) _
+    CategoryTheory.IsIso (CategoryTheory.Functor.whiskerRight (counitCochainComplex L adj)
+      (DerivedCategory.Q ⋙ (CategoryTheory.ObjectProperty.trW (homologyProp P)).Q)) := by
+  have (K : CochainComplex C ℤ) : CategoryTheory.IsIso ((CategoryTheory.Functor.whiskerRight (counitCochainComplex L adj)
+      (DerivedCategory.Q ⋙ (CategoryTheory.ObjectProperty.trW (homologyProp P)).Q)).app K) :=
+    CategoryTheory.Localization.inverts (CategoryTheory.ObjectProperty.trW (homologyProp P)).Q (CategoryTheory.ObjectProperty.trW (homologyProp P)) _
       (trW_Q_map_counitCochainComplex_app L P adj K)
-  exact NatIso.isIso_of_isIso_app _
+  exact CategoryTheory.NatIso.isIso_of_isIso_app _
 
 include L adj in
 /-- Applying `u` termwise to a quasi-isomorphism of complexes of `𝒜/ℬ` gives a morphism inverted
@@ -688,69 +690,69 @@ in `D(𝒜)/D_ℬ(𝒜)`, because `L ∘ u ≅ 𝟭`. -/
 private lemma isInvertedBy_quasiIso :
     (HomologicalComplex.quasiIso D (ComplexShape.up ℤ)).IsInvertedBy
       (u.mapHomologicalComplex (ComplexShape.up ℤ) ⋙
-        DerivedCategory.Q ⋙ (trW (homologyProp P)).Q) := fun K K' f hf ↦ by
-  refine Localization.inverts (trW (homologyProp P)).Q (trW (homologyProp P)) _
+        DerivedCategory.Q ⋙ (CategoryTheory.ObjectProperty.trW (homologyProp P)).Q) := fun K K' f hf ↦ by
+  refine CategoryTheory.Localization.inverts (CategoryTheory.ObjectProperty.trW (homologyProp P)).Q (CategoryTheory.ObjectProperty.trW (homologyProp P)) _
     ((trW_Q_map_iff L P _).2 ?_)
-  refine (NatIso.isIso_map_iff (Functor.isoWhiskerRight
+  refine (CategoryTheory.NatIso.isIso_map_iff (CategoryTheory.Functor.isoWhiskerRight
     (mapHomologicalComplexCompIsoId L adj) DerivedCategory.Q) f).2 ?_
-  exact Localization.inverts DerivedCategory.Q (HomologicalComplex.quasiIso D _) _ hf
+  exact CategoryTheory.Localization.inverts DerivedCategory.Q (HomologicalComplex.quasiIso D _) _ hf
 
 include L adj in
 /-- The quasi-inverse of `D(𝒜)/D_ℬ(𝒜) ⥤ D(𝒜/ℬ)`: `u` applied termwise to cochain complexes,
 descended to the derived categories. -/
 private noncomputable def quasiInverse :
-    DerivedCategory D ⥤ (trW (homologyProp P)).Localization :=
-  Localization.lift (u.mapHomologicalComplex (ComplexShape.up ℤ) ⋙
-    DerivedCategory.Q ⋙ (trW (homologyProp P)).Q) (isInvertedBy_quasiIso L P adj)
+    DerivedCategory D ⥤ (CategoryTheory.ObjectProperty.trW (homologyProp P)).Localization :=
+  CategoryTheory.Localization.lift (u.mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+    DerivedCategory.Q ⋙ (CategoryTheory.ObjectProperty.trW (homologyProp P)).Q) (isInvertedBy_quasiIso L P adj)
     DerivedCategory.Q
 
 private noncomputable def quasiInverseFactors :
     DerivedCategory.Q ⋙ quasiInverse L P adj ≅ u.mapHomologicalComplex (ComplexShape.up ℤ) ⋙
-      DerivedCategory.Q ⋙ (trW (homologyProp P)).Q :=
-  Localization.fac _ (isInvertedBy_quasiIso L P adj) DerivedCategory.Q
+      DerivedCategory.Q ⋙ (CategoryTheory.ObjectProperty.trW (homologyProp P)).Q :=
+  CategoryTheory.Localization.fac _ (isInvertedBy_quasiIso L P adj) DerivedCategory.Q
 
 /-- One composite is the identity because `L ∘ u ≅ 𝟭`. -/
 private noncomputable def quasiInverseCompLiftIso :
     quasiInverse L P adj ⋙ liftMapDerivedCategory L P ≅ 𝟭 (DerivedCategory D) :=
-  Localization.liftNatIso DerivedCategory.Q (HomologicalComplex.quasiIso D (ComplexShape.up ℤ))
+  CategoryTheory.Localization.liftNatIso DerivedCategory.Q (HomologicalComplex.quasiIso D (ComplexShape.up ℤ))
     (DerivedCategory.Q ⋙ (quasiInverse L P adj ⋙ liftMapDerivedCategory L P))
     DerivedCategory.Q _ _
-    (Functor.isoWhiskerRight (quasiInverseFactors L P adj) (liftMapDerivedCategory L P) ≪≫
-      Functor.isoWhiskerLeft (u.mapHomologicalComplex (ComplexShape.up ℤ) ⋙ DerivedCategory.Q)
+    (CategoryTheory.Functor.isoWhiskerRight (quasiInverseFactors L P adj) (liftMapDerivedCategory L P) ≪≫
+      CategoryTheory.Functor.isoWhiskerLeft (u.mapHomologicalComplex (ComplexShape.up ℤ) ⋙ DerivedCategory.Q)
         (liftMapDerivedCategoryFactors L P) ≪≫
-      Functor.isoWhiskerLeft (u.mapHomologicalComplex (ComplexShape.up ℤ))
+      CategoryTheory.Functor.isoWhiskerLeft (u.mapHomologicalComplex (ComplexShape.up ℤ))
         L.mapDerivedCategoryFactors ≪≫
-      Functor.isoWhiskerRight (mapHomologicalComplexCompIsoId L adj) DerivedCategory.Q ≪≫
+      CategoryTheory.Functor.isoWhiskerRight (mapHomologicalComplexCompIsoId L adj) DerivedCategory.Q ≪≫
       DerivedCategory.Q.leftUnitor)
 
 /-- `D(L)` followed by the quasi-inverse is the localization functor `D(𝒜) ⥤ D(𝒜)/D_ℬ(𝒜)`:
 on a complex `K` this is the counit `u L K ⟶ K`, invertible in the quotient. -/
 private noncomputable def mapDerivedCategoryCompQuasiInverseIso :
-    L.mapDerivedCategory ⋙ quasiInverse L P adj ≅ (trW (homologyProp P)).Q :=
+    L.mapDerivedCategory ⋙ quasiInverse L P adj ≅ (CategoryTheory.ObjectProperty.trW (homologyProp P)).Q :=
   have := isIso_whiskerRight_counitCochainComplex L P adj
-  Localization.liftNatIso DerivedCategory.Q (HomologicalComplex.quasiIso C (ComplexShape.up ℤ))
+  CategoryTheory.Localization.liftNatIso DerivedCategory.Q (HomologicalComplex.quasiIso C (ComplexShape.up ℤ))
     (DerivedCategory.Q ⋙ (L.mapDerivedCategory ⋙ quasiInverse L P adj))
-    (DerivedCategory.Q ⋙ (trW (homologyProp P)).Q) _ _
-    (Functor.isoWhiskerRight L.mapDerivedCategoryFactors (quasiInverse L P adj) ≪≫
-      Functor.isoWhiskerLeft (L.mapHomologicalComplex (ComplexShape.up ℤ))
+    (DerivedCategory.Q ⋙ (CategoryTheory.ObjectProperty.trW (homologyProp P)).Q) _ _
+    (CategoryTheory.Functor.isoWhiskerRight L.mapDerivedCategoryFactors (quasiInverse L P adj) ≪≫
+      CategoryTheory.Functor.isoWhiskerLeft (L.mapHomologicalComplex (ComplexShape.up ℤ))
         (quasiInverseFactors L P adj) ≪≫
-      asIso (Functor.whiskerRight (counitCochainComplex L adj)
-        (DerivedCategory.Q ⋙ (trW (homologyProp P)).Q)))
+      CategoryTheory.asIso (CategoryTheory.Functor.whiskerRight (counitCochainComplex L adj)
+        (DerivedCategory.Q ⋙ (CategoryTheory.ObjectProperty.trW (homologyProp P)).Q)))
 
 /-- The other composite is the identity because the counit is invertible in the quotient. -/
 private noncomputable def liftCompQuasiInverseIso :
-    𝟭 ((trW (homologyProp P)).Localization) ≅
+    𝟭 ((CategoryTheory.ObjectProperty.trW (homologyProp P)).Localization) ≅
       liftMapDerivedCategory L P ⋙ quasiInverse L P adj :=
-  (Localization.liftNatIso (trW (homologyProp P)).Q (trW (homologyProp P))
-    ((trW (homologyProp P)).Q ⋙ (liftMapDerivedCategory L P ⋙ quasiInverse L P adj))
-    (trW (homologyProp P)).Q _ _
-    (Functor.isoWhiskerRight (liftMapDerivedCategoryFactors L P) (quasiInverse L P adj) ≪≫
+  (CategoryTheory.Localization.liftNatIso (CategoryTheory.ObjectProperty.trW (homologyProp P)).Q (CategoryTheory.ObjectProperty.trW (homologyProp P))
+    ((CategoryTheory.ObjectProperty.trW (homologyProp P)).Q ⋙ (liftMapDerivedCategory L P ⋙ quasiInverse L P adj))
+    (CategoryTheory.ObjectProperty.trW (homologyProp P)).Q _ _
+    (CategoryTheory.Functor.isoWhiskerRight (liftMapDerivedCategoryFactors L P) (quasiInverse L P adj) ≪≫
       mapDerivedCategoryCompQuasiInverseIso L P adj)).symm
 
 include L adj in
 /-- The equivalence `D(𝒜)/D_ℬ(𝒜) ≌ D(𝒜/ℬ)` induced by `D(L)`. -/
 private noncomputable def equivalence :
-    (trW (homologyProp P)).Localization ≌ DerivedCategory D :=
+    (CategoryTheory.ObjectProperty.trW (homologyProp P)).Localization ≌ DerivedCategory D :=
   .mk (liftMapDerivedCategory L P) (quasiInverse L P adj)
     (liftCompQuasiInverseIso L P adj) (quasiInverseCompLiftIso L P adj)
 
@@ -766,17 +768,17 @@ equivalently `u` fully faithful. Then `D(𝒜)/D_ℬ(𝒜) = D(𝒜/ℬ)`: the i
 `D(𝒜)` whose cone has all its cohomology objects in `ℬ`. -/
 @[stacks 06XM]
 public theorem SerreClassLocalization.isLocalization_mapDerivedCategory_of_leftAdjoint
-    {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
-    {D : Type u'} [Category.{v'} D] [Abelian D] [HasDerivedCategory.{w'} D]
-    (L : C ⥤ D) (P : ObjectProperty C) [P.IsSerreClass]
+    {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Abelian C] [HasDerivedCategory.{w} C]
+    {D : Type u'} [CategoryTheory.Category.{v'} D] [CategoryTheory.Abelian D] [HasDerivedCategory.{w'} D]
+    (L : C ⥤ D) (P : CategoryTheory.ObjectProperty C) [P.IsSerreClass]
     [L.IsLocalization P.isoModSerre] [L.Additive]
     [PreservesFiniteLimits L] [PreservesFiniteColimits L]
     {u : D ⥤ C} [u.Full] [u.Faithful] (adj : u ⊣ L) :
     L.mapDerivedCategory.IsLocalization
-      (trW (fun X : DerivedCategory C ↦
+      (CategoryTheory.ObjectProperty.trW (fun X : DerivedCategory C ↦
         ∀ n : ℤ, P ((DerivedCategory.homologyFunctor C n).obj X))) :=
   have : u.Additive := adj.left_adjoint_additive
-  Functor.IsLocalization.of_equivalence_target (trW (homologyProp P)).Q (trW (homologyProp P))
+  CategoryTheory.Functor.IsLocalization.of_equivalence_target (CategoryTheory.ObjectProperty.trW (homologyProp P)).Q (CategoryTheory.ObjectProperty.trW (homologyProp P))
     L.mapDerivedCategory (equivalence L P adj) (liftMapDerivedCategoryFactors L P)
 
 end LeftAdjoint
@@ -785,9 +787,9 @@ end LeftAdjoint
 
 section Minus
 
-open Limits ZeroObject _root_.DerivedCategory
+open _root_.CategoryTheory.Limits ZeroObject _root_.DerivedCategory
 
-variable {A : Type u} [Category.{v} A] [Abelian A] (P : ObjectProperty A) [P.IsSerreClass]
+variable {A : Type u} [CategoryTheory.Category.{v} A] [CategoryTheory.Abelian A] (P : CategoryTheory.ObjectProperty A) [P.IsSerreClass]
   [P.IsClosedUnderFiniteProducts] [PreservesFiniteLimits P.ι] [PreservesFiniteColimits P.ι]
   [HasDerivedCategory.{w} A] [HasDerivedCategory.{w'} P.FullSubcategory]
 
@@ -803,7 +805,7 @@ with `g ≫ f` again epi. When `P` is a Serre class this is the source's hypothe
 for a *subobject* of `X` lying in `P` and surjecting onto `Y`: replace `g` by its image, a
 subobject of `X` which lies in `P` because it is a quotient of `X'`. -/
 private def CoversEpis : Prop :=
-  ∀ ⦃X Y : A⦄ (f : X ⟶ Y), Epi f → P Y → ∃ (X' : A) (g : X' ⟶ X), P X' ∧ Epi (g ≫ f)
+  ∀ ⦃X Y : A⦄ (f : X ⟶ Y), CategoryTheory.Epi f → P Y → ∃ (X' : A) (g : X' ⟶ X), P X' ∧ CategoryTheory.Epi (g ≫ f)
 
 end Covers
 
@@ -818,7 +820,7 @@ omit [P.IsSerreClass] [P.IsClosedUnderFiniteProducts] [PreservesFiniteLimits P.�
 private def liftCochainComplex (K : CochainComplex A ℤ) (hK : ∀ i, P (K.X i)) :
     CochainComplex P.FullSubcategory ℤ where
   X i := ⟨K.X i, hK i⟩
-  d i j := ObjectProperty.homMk (K.d i j)
+  d i j := CategoryTheory.ObjectProperty.homMk (K.d i j)
   shape i j h := by ext; exact K.shape i j h
   d_comp_d' i j k _ _ := by ext; simp
 
@@ -840,7 +842,7 @@ private def liftHom {K : CochainComplex A ℤ} (hK : ∀ i, P (K.X i))
     {L : CochainComplex P.FullSubcategory ℤ}
     (f : K ⟶ (P.ι.mapHomologicalComplex (ComplexShape.up ℤ)).obj L) :
     liftCochainComplex P K hK ⟶ L where
-  f i := ObjectProperty.homMk (f.f i)
+  f i := CategoryTheory.ObjectProperty.homMk (f.f i)
   comm' i j _ := by ext; exact f.comm i j
 
 /-- The underlying complex of `liftCochainComplex P K hK` is `K`. This isomorphism is the
@@ -848,14 +850,14 @@ identity, but stating the identification as a morphism rather than relying on th
 definitional equality keeps every composite below type-correct without unfolding. -/
 private def liftCochainComplexIso (K : CochainComplex A ℤ) (hK : ∀ i, P (K.X i)) :
     (P.ι.mapHomologicalComplex (ComplexShape.up ℤ)).obj (liftCochainComplex P K hK) ≅ K :=
-  Iso.refl _
+  CategoryTheory.Iso.refl _
 
 private lemma map_liftHom {K : CochainComplex A ℤ} (hK : ∀ i, P (K.X i))
     {L : CochainComplex P.FullSubcategory ℤ}
     (f : K ⟶ (P.ι.mapHomologicalComplex (ComplexShape.up ℤ)).obj L) :
     (P.ι.mapHomologicalComplex (ComplexShape.up ℤ)).map (liftHom P hK f) =
       (liftCochainComplexIso P K hK).hom ≫ f :=
-  (Category.id_comp f).symm
+  (CategoryTheory.Category.id_comp f).symm
 
 end Lift
 
@@ -885,7 +887,7 @@ private lemma exists_quasiIso_of_prop_homology (hP : CoversEpis P)
   · intro C E hC hE
     exact P.prop_biprod hC hE
   · intro V W e he hV
-    exact P.prop_of_iso (asIso e) hV
+    exact P.prop_of_iso (CategoryTheory.asIso e) hV
 
 end Key
 
@@ -899,7 +901,7 @@ private lemma prop_homology_of_quasiIso {Z : CochainComplex A ℤ}
     {K : CochainComplex P.FullSubcategory ℤ}
     (t : Z ⟶ (P.ι.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) [QuasiIso t] (i : ℤ) :
     P (Z.homology i) :=
-  P.prop_of_iso (asIso (HomologicalComplex.homologyMap t i)).symm
+  P.prop_of_iso (CategoryTheory.asIso (HomologicalComplex.homologyMap t i)).symm
     (P.prop_of_iso (mapHomologicalComplexHomologyIso P.ι K i).symm
       (P.prop_ι_obj (K.homology i)))
 
@@ -925,9 +927,9 @@ private lemma quotient_map_eq_zero {K L : CochainComplex P.FullSubcategory ℤ} 
       ((P.ι.mapHomologicalComplex (ComplexShape.up ℤ)).map u) = 0) :
     (HomotopyCategory.quotient P.FullSubcategory (ComplexShape.up ℤ)).map u = 0 := by
   have h := (P.ι.mapHomotopyCategoryFactors (ComplexShape.up ℤ)).hom.naturality u
-  simp only [Functor.comp_map, hu, comp_zero] at h
+  simp only [CategoryTheory.Functor.comp_map, hu, comp_zero] at h
   apply (P.ι.mapHomotopyCategory (ComplexShape.up ℤ)).map_injective
-  rw [Functor.map_zero, ← cancel_mono
+  rw [CategoryTheory.Functor.map_zero, ← CategoryTheory.cancel_mono
     ((P.ι.mapHomotopyCategoryFactors (ComplexShape.up ℤ)).hom.app L), zero_comp]
   exact h
 
@@ -935,7 +937,7 @@ end Homotopies
 
 section Zero
 
-variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Abelian C] [HasDerivedCategory.{w} C]
 
 /-- A morphism of cochain complexes vanishes in the derived category if and only if its image
 in the localization of the homotopy category vanishes. -/
@@ -943,10 +945,10 @@ private lemma Qh_map_quotient_map_eq_zero_iff {K L : CochainComplex C ℤ} (f : 
     Qh.map ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).map f) = 0 ↔ Q.map f = 0 := by
   constructor
   · intro h
-    rw [← cancel_epi ((quotientCompQhIso C).hom.app K), comp_zero,
+    rw [← CategoryTheory.cancel_epi ((quotientCompQhIso C).hom.app K), comp_zero,
       ← quotientCompQhIso_hom_naturality, h, zero_comp]
   · intro h
-    rw [← cancel_mono ((quotientCompQhIso C).hom.app L), zero_comp,
+    rw [← CategoryTheory.cancel_mono ((quotientCompQhIso C).hom.app L), zero_comp,
       quotientCompQhIso_hom_naturality, h, comp_zero]
 
 end Zero
@@ -961,41 +963,41 @@ private lemma Q_map_eq_zero_of_map_eq_zero (hP : CoversEpis P)
   have hKA : CochainComplex.IsStrictlyLE
       ((P.ι.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) n :=
     (CochainComplex.isStrictlyLE_mapHomologicalComplex_obj_iff K P.ι n).2 inferInstance
-  obtain ⟨Zbar, sbar, hsbar, hcomp⟩ := (MorphismProperty.map_eq_iff_precomp Qh
+  obtain ⟨Zbar, sbar, hsbar, hcomp⟩ := (CategoryTheory.MorphismProperty.map_eq_iff_precomp Qh
     (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))
     ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).map
       ((P.ι.mapHomologicalComplex (ComplexShape.up ℤ)).map g)) 0).1
-      (by rw [Functor.map_zero]; exact (Qh_map_quotient_map_eq_zero_iff _).2 hg)
+      (by rw [CategoryTheory.Functor.map_zero]; exact (Qh_map_quotient_map_eq_zero_iff _).2 hg)
   obtain ⟨Z, rfl⟩ := HomotopyCategory.quotient_obj_surjective Zbar
   obtain ⟨s, rfl⟩ := (HomotopyCategory.quotient _ _).map_surjective sbar
-  rw [comp_zero, ← Functor.map_comp] at hcomp
+  rw [comp_zero, ← CategoryTheory.Functor.map_comp] at hcomp
   have hqs : QuasiIso s := (HomotopyCategory.quotient_map_mem_quasiIso_iff s).1 hsbar
   have hZLE : CochainComplex.IsLE Z n := by
     rw [CochainComplex.isLE_iff]
     intro i hi
     rw [HomologicalComplex.exactAt_iff_isZero_homology]
     exact (CochainComplex.isZero_of_isLE _ n i hi).of_iso
-      (asIso (HomologicalComplex.homologyMap s i))
+      (CategoryTheory.asIso (HomologicalComplex.homologyMap s i))
   have hqt : QuasiIso (CochainComplex.ιTruncLE Z n ≫ s) := inferInstance
   obtain ⟨Y₀, hY₀, f, hf, hPY₀⟩ :=
     exists_quasiIso_of_prop_homology P hP (CochainComplex.truncLE Z n) n
       (fun i ↦ prop_homology_of_quasiIso P (CochainComplex.ιTruncLE Z n ≫ s) i)
   have := hf
-  have hu : IsIso (Q.map (liftHom P hPY₀ (f ≫ CochainComplex.ιTruncLE Z n ≫ s))) :=
+  have hu : CategoryTheory.IsIso (Q.map (liftHom P hPY₀ (f ≫ CochainComplex.ιTruncLE Z n ≫ s))) :=
     (isIso_Q_map_iff_quasiIso _ _).2 (quasiIso_liftHom P hPY₀ _ inferInstance)
   have hmap : (P.ι.mapHomologicalComplex (ComplexShape.up ℤ)).map
       (liftHom P hPY₀ (f ≫ CochainComplex.ιTruncLE Z n ≫ s) ≫ g) =
       (liftCochainComplexIso P Y₀ hPY₀).hom ≫ f ≫ CochainComplex.ιTruncLE Z n ≫
         (s ≫ (P.ι.mapHomologicalComplex (ComplexShape.up ℤ)).map g) := by
-    rw [Functor.map_comp, map_liftHom]
-    simp only [Category.assoc]
+    rw [CategoryTheory.Functor.map_comp, map_liftHom]
+    simp only [CategoryTheory.Category.assoc]
   have hzero : Q.map (liftHom P hPY₀ (f ≫ CochainComplex.ιTruncLE Z n ≫ s) ≫ g) = 0 := by
     refine (Qh_map_quotient_map_eq_zero_iff _).1 ?_
     rw [quotient_map_eq_zero P _ (by
-        rw [hmap, Functor.map_comp, Functor.map_comp, Functor.map_comp, hcomp, comp_zero,
-          comp_zero, comp_zero]), Functor.map_zero]
-  rw [Functor.map_comp] at hzero
-  exact (cancel_epi (Q.map (liftHom P hPY₀ (f ≫ CochainComplex.ιTruncLE Z n ≫ s)))).1
+        rw [hmap, CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, hcomp, comp_zero,
+          comp_zero, comp_zero]), CategoryTheory.Functor.map_zero]
+  rw [CategoryTheory.Functor.map_comp] at hzero
+  exact (CategoryTheory.cancel_epi (Q.map (liftHom P hPY₀ (f ≫ CochainComplex.ιTruncLE Z n ≫ s)))).1
     (by rw [hzero, comp_zero])
 
 /-- Every bounded above object of `D(A)` whose cohomology objects lie in `P` comes from
@@ -1009,8 +1011,8 @@ private lemma essImage_of_isLE_of_prop_homology (hP : CoversEpis P)
     (((homologyFunctorFactors A i).app K).symm ≪≫
       (homologyFunctor A i).mapIso e.symm).symm (hX i)
   obtain ⟨Y, hY, f, hf, hPY⟩ := exists_quasiIso_of_prop_homology P hP K n hK
-  have hf' : IsIso (Q.map f) := by rw [isIso_Q_map_iff_quasiIso]; exact hf
-  have e' : Q.obj Y ≅ Q.obj K := @asIso _ _ _ _ (Q.map f) hf'
+  have hf' : CategoryTheory.IsIso (Q.map f) := by rw [isIso_Q_map_iff_quasiIso]; exact hf
+  have e' : Q.obj Y ≅ Q.obj K := @CategoryTheory.asIso _ _ _ _ (Q.map f) hf'
   have hLE := isStrictlyLE_liftCochainComplex P Y hPY n
   exact ⟨⟨Q.obj (liftCochainComplex P Y hPY), ⟨n, inferInstance⟩⟩,
     ⟨(P.ι.mapDerivedCategoryFactors.app (liftCochainComplex P Y hPY)) ≪≫
@@ -1026,15 +1028,15 @@ private lemma eq_zero_of_map_eq_zero (hP : CoversEpis P)
   obtain ⟨K, hK, ⟨e⟩⟩ := X.exists_iso_Q_obj_of_isLE n
   obtain ⟨K', hK', s, hs, g, hfac⟩ := right_fac_of_isStrictlyLE
     (e.inv ≫ θ ≫ (Q.objObjPreimageIso Y).inv) n
-  have h1 : P.ι.mapDerivedCategory.map (inv (Q.map s) ≫ Q.map g) = 0 := by
-    rw [← hfac, Functor.map_comp, Functor.map_comp, hθ, zero_comp, comp_zero]
-  rw [Functor.map_comp, Functor.map_inv] at h1
+  have h1 : P.ι.mapDerivedCategory.map (CategoryTheory.inv (Q.map s) ≫ Q.map g) = 0 := by
+    rw [← hfac, CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, hθ, zero_comp, comp_zero]
+  rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_inv] at h1
   have h2 : P.ι.mapDerivedCategory.map (Q.map g) = 0 :=
-    (cancel_epi (inv (P.ι.mapDerivedCategory.map (Q.map s)))).1 (by rw [h1, comp_zero])
+    (CategoryTheory.cancel_epi (CategoryTheory.inv (P.ι.mapDerivedCategory.map (Q.map s)))).1 (by rw [h1, comp_zero])
   have h3 : Q.map ((P.ι.mapHomologicalComplex (ComplexShape.up ℤ)).map g) = 0 := by
     have hnat := P.ι.mapDerivedCategoryFactors.hom.naturality g
-    simp only [Functor.comp_map] at hnat
-    rw [← cancel_epi (P.ι.mapDerivedCategoryFactors.hom.app K'), comp_zero, ← hnat, h2,
+    simp only [CategoryTheory.Functor.comp_map] at hnat
+    rw [← CategoryTheory.cancel_epi (P.ι.mapDerivedCategoryFactors.hom.app K'), comp_zero, ← hnat, h2,
       zero_comp]
   have h4 : e.inv ≫ θ ≫ (Q.objObjPreimageIso Y).inv = 0 := by
     rw [hfac, Q_map_eq_zero_of_map_eq_zero P hP n g h3, comp_zero]
@@ -1051,7 +1053,7 @@ private lemma faithful_minus_mapDerivedCategory (hP : CoversEpis P) :
     apply Minus.ι.map_injective
     rw [← sub_eq_zero]
     refine eq_zero_of_map_eq_zero P hP (X := X.obj) (Y := Y.obj) n _ ?_
-    rw [Functor.map_sub, sub_eq_zero]
+    rw [CategoryTheory.Functor.map_sub, sub_eq_zero]
     exact h
 
 /-- The canonical functor `D⁻(B) ⥤ D(A)` is full. -/
@@ -1074,28 +1076,28 @@ private lemma full_minus_mapDerivedCategory (hP : CoversEpis P) :
     obtain ⟨Y₀, hY₀, f, hf, hPY₀⟩ := exists_quasiIso_of_prop_homology P hP Z n₁
       (fun i ↦ prop_homology_of_quasiIso P t i)
     have := hf
-    have hA1 : IsIso (Q.map (liftHom P hPY₀ (f ≫ t))) :=
+    have hA1 : CategoryTheory.IsIso (Q.map (liftHom P hPY₀ (f ≫ t))) :=
       (isIso_Q_map_iff_quasiIso _ _).2 (quasiIso_liftHom P hPY₀ (f ≫ t) inferInstance)
-    refine ⟨Minus.ι.preimage (eX.hom ≫ inv (Q.map (liftHom P hPY₀ (f ≫ t))) ≫
+    refine ⟨Minus.ι.preimage (eX.hom ≫ CategoryTheory.inv (Q.map (liftHom P hPY₀ (f ≫ t))) ≫
       Q.map (liftHom P hPY₀ (f ≫ k)) ≫ eY.inv), ?_⟩
     have hnt := P.ι.mapDerivedCategoryFactors.hom.naturality (liftHom P hPY₀ (f ≫ t))
     have hnk := P.ι.mapDerivedCategoryFactors.hom.naturality (liftHom P hPY₀ (f ≫ k))
-    simp only [Functor.comp_map, map_liftHom] at hnt hnk
-    have hkey : P.ι.mapDerivedCategory.map (inv (Q.map (liftHom P hPY₀ (f ≫ t))) ≫
+    simp only [CategoryTheory.Functor.comp_map, map_liftHom] at hnt hnk
+    have hkey : P.ι.mapDerivedCategory.map (CategoryTheory.inv (Q.map (liftHom P hPY₀ (f ≫ t))) ≫
         Q.map (liftHom P hPY₀ (f ≫ k))) =
-        P.ι.mapDerivedCategoryFactors.hom.app U ≫ (inv (Q.map t) ≫ Q.map k) ≫
+        P.ι.mapDerivedCategoryFactors.hom.app U ≫ (CategoryTheory.inv (Q.map t) ≫ Q.map k) ≫
           P.ι.mapDerivedCategoryFactors.inv.app V := by
-      rw [Functor.map_comp, Functor.map_inv, IsIso.inv_comp_eq,
-        ← cancel_mono (P.ι.mapDerivedCategoryFactors.hom.app V), hnk]
-      simp only [Category.assoc, Iso.inv_hom_id_app]
+      rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_inv, CategoryTheory.IsIso.inv_comp_eq,
+        ← CategoryTheory.cancel_mono (P.ι.mapDerivedCategoryFactors.hom.app V), hnk]
+      simp only [CategoryTheory.Category.assoc, CategoryTheory.Iso.inv_hom_id_app]
       rw [reassoc_of% hnt]
-      simp [Functor.map_comp]
-    rw [Functor.comp_map, Functor.map_preimage,
-      show eX.hom ≫ inv (Q.map (liftHom P hPY₀ (f ≫ t))) ≫
+      simp [CategoryTheory.Functor.map_comp]
+    rw [CategoryTheory.Functor.comp_map, CategoryTheory.Functor.map_preimage,
+      show eX.hom ≫ CategoryTheory.inv (Q.map (liftHom P hPY₀ (f ≫ t))) ≫
             Q.map (liftHom P hPY₀ (f ≫ k)) ≫ eY.inv =
-          eX.hom ≫ (inv (Q.map (liftHom P hPY₀ (f ≫ t))) ≫
+          eX.hom ≫ (CategoryTheory.inv (Q.map (liftHom P hPY₀ (f ≫ t))) ≫
             Q.map (liftHom P hPY₀ (f ≫ k))) ≫ eY.inv from by simp,
-      Functor.map_comp, Functor.map_comp, hkey, ← hfac]
+      CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, hkey, ← hfac]
     simp
 
 /-- Let `A` be an abelian category and `P` a Serre class in `A`, cutting out the Serre
@@ -1107,10 +1109,10 @@ canonical functor `D⁻(B) ⥤ D⁻_B(A)` is an equivalence: the composite
 above objects all of whose cohomology objects lie in `B`. -/
 @[stacks 0FCL]
 public theorem full_faithful_essImage_minus_mapDerivedCategory
-    {A : Type u} [Category.{v} A] [Abelian A] (P : ObjectProperty A) [P.IsSerreClass]
+    {A : Type u} [CategoryTheory.Category.{v} A] [CategoryTheory.Abelian A] (P : CategoryTheory.ObjectProperty A) [P.IsSerreClass]
     [P.IsClosedUnderFiniteProducts] [PreservesFiniteLimits P.ι] [PreservesFiniteColimits P.ι]
     [HasDerivedCategory.{w} A] [HasDerivedCategory.{w'} P.FullSubcategory]
-    (hP : ∀ ⦃X Y : A⦄ (f : X ⟶ Y), Epi f → P Y → ∃ (X' : A) (g : X' ⟶ X), P X' ∧ Epi (g ≫ f)) :
+    (hP : ∀ ⦃X Y : A⦄ (f : X ⟶ Y), CategoryTheory.Epi f → P Y → ∃ (X' : A) (g : X' ⟶ X), P X' ∧ CategoryTheory.Epi (g ≫ f)) :
     (Minus.ι ⋙ P.ι.mapDerivedCategory).Full ∧
       (Minus.ι ⋙ P.ι.mapDerivedCategory).Faithful ∧
       ∀ X : DerivedCategory A, (Minus.ι ⋙ P.ι.mapDerivedCategory).essImage X ↔
@@ -1175,7 +1177,7 @@ cuts it out (a predicate `P` on objects, i.e. a `CategoryTheory.ObjectProperty`)
   `D^b_B(A)`.
 -/
 
-open CategoryTheory CategoryTheory.Limits
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits
 
 namespace WeakSerre
 
@@ -1809,3 +1811,4 @@ end DerivedCategoryB
 end
 
 end
+end Stacks

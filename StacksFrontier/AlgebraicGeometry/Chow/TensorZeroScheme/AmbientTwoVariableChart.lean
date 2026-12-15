@@ -269,11 +269,11 @@ theorem exists_twoVariableChart_of_charts (V : Y.affineOpens)
   have hc₁ : (lineBundleProj Y L₁).appLE (V.val : Y.Opens)
       (lineBundleProj Y L₁ ⁻¹ᵁ (V.val : Y.Opens)) le_rfl =
       (lineBundleProj Y L₁).app (V.val : Y.Opens) :=
-    Scheme.Hom.appLE_preimage_self _ _
+    AlgebraicGeometry.Scheme.Hom.appLE_preimage_self _ _
   have hc₂ : (lineBundleProj Y L₂).appLE (V.val : Y.Opens)
       (lineBundleProj Y L₂ ⁻¹ᵁ (V.val : Y.Opens)) le_rfl =
       (lineBundleProj Y L₂).app (V.val : Y.Opens) :=
-    Scheme.Hom.appLE_preimage_self _ _
+    AlgebraicGeometry.Scheme.Hom.appLE_preimage_self _ _
   have hgeo' : IsPushout
       (CommRingCat.ofHom (MvPolynomial.C (σ := Fin 1) (R := Γ(Y, (V.val : Y.Opens)))))
       (CommRingCat.ofHom (MvPolynomial.C (σ := Fin 1) (R := Γ(Y, (V.val : Y.Opens)))))
@@ -299,7 +299,7 @@ theorem exists_twoVariableChart_of_charts (V : Y.affineOpens)
         (le_of_eq (preimage_totalProj_eq_firstProj Y L₁ L₂ (V.val : Y.Opens))) =
       (totalProj Y L₁ L₂).app (V.val : Y.Opens) := by
     rw [Scheme.Hom.appLE_comp_appLE]
-    exact Scheme.Hom.appLE_preimage_self _ _
+    exact AlgebraicGeometry.Scheme.Hom.appLE_preimage_self _ _
   refine ⟨(((isPushout_mvPolyIncl Γ(Y, (V.val : Y.Opens))).isoIsPushout _ _
     hgeo').commRingCatIsoToRingEquiv).symm, fun s => ?_, ?_, ?_⟩
   · have h0 := congrArg (fun φ : CommRingCat.of (MvPolynomial (Fin 1) Γ(Y, (V.val : Y.Opens))) ⟶
@@ -422,7 +422,7 @@ theorem zeroScheme_coord₁_eq :
       Stacks.Divisors.zeroScheme (totalSpace Y L₁ L₂)
         ((Scheme.Modules.pullback (firstProj Y L₁ L₂)).obj
           (Stacks.LineBundle.lineBundlePullback Y L₁))
-        (pullbackGlobalSections (firstProj Y L₁ L₂)
+        (AlgebraicGeometry.pullbackGlobalSections (firstProj Y L₁ L₂)
           (Stacks.LineBundle.lineBundlePullback Y L₁)
           (Stacks.LineBundle.fibreCoordinate Y L₁)) :=
   (AlgebraicGeometry.zeroScheme_eq_of_iso
@@ -449,7 +449,7 @@ theorem zeroScheme_coord₂Of_eq {m : totalSpace Y L₁ L₂ ⟶ Y}
       Stacks.Divisors.zeroScheme (totalSpace Y L₁ L₂)
         ((Scheme.Modules.pullback (secondProj Y L₁ L₂)).obj
           (Stacks.LineBundle.lineBundlePullback Y L₂))
-        (pullbackGlobalSections (secondProj Y L₁ L₂)
+        (AlgebraicGeometry.pullbackGlobalSections (secondProj Y L₁ L₂)
           (Stacks.LineBundle.lineBundlePullback Y L₂)
           (Stacks.LineBundle.fibreCoordinate Y L₂)) :=
   ((AlgebraicGeometry.zeroScheme_eq_of_iso
@@ -467,7 +467,7 @@ theorem zeroScheme_coord₂_eq :
       Stacks.Divisors.zeroScheme (totalSpace Y L₁ L₂)
         ((Scheme.Modules.pullback (secondProj Y L₁ L₂)).obj
           (Stacks.LineBundle.lineBundlePullback Y L₂))
-        (pullbackGlobalSections (secondProj Y L₁ L₂)
+        (AlgebraicGeometry.pullbackGlobalSections (secondProj Y L₁ L₂)
           (Stacks.LineBundle.lineBundlePullback Y L₂)
           (Stacks.LineBundle.fibreCoordinate Y L₂)) :=
   zeroScheme_coord₂Of_eq Y L₁ L₂ (secondProj_comp Y L₁ L₂)

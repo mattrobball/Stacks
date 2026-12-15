@@ -57,30 +57,32 @@ for stability of the Nagata condition under morphisms locally of finite type, an
 * [Stacks Project, Tag 0AAZ](https://stacks.math.columbia.edu/tag/0AAZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The normalization morphism of an integral Nagata scheme is a modification.** It is
 birational because the scheme is reduced, proper because it is finite, and its source is
 integral because the scheme is. -/
-theorem isModification_normalization {X : Scheme.{u}} [IsIntegral X] (hNagata : IsNagataScheme X)
+theorem isModification_normalization {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (hNagata : IsNagataScheme X)
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
-    IsModification (X.normalization hX) :=
-  have : IsFinite (X.normalization hX) := Scheme.isFinite_normalization hNagata hX
-  ⟨X.isBirational_normalization hX, inferInstance, inferInstance⟩
+    IsModification ((AlgebraicGeometry.Scheme.normalization X hX)) :=
+  have : AlgebraicGeometry.IsFinite ((AlgebraicGeometry.Scheme.normalization X hX)) := Scheme.isFinite_normalization hNagata hX
+  ⟨(AlgebraicGeometry.Scheme.isBirational_normalization X hX), inferInstance, inferInstance⟩
 
 /-- **A modification stays a modification after normalizing its source.** For a modification
 `f : X ⟶ S` with `X` an integral Nagata scheme, the composite of the normalization morphism of
 `X` with `f` is again a modification of `S`. -/
-theorem isModification_normalization_comp_of_isNagataScheme {X S : Scheme.{u}} [IsIntegral S]
-    [IsIntegral X] (f : X ⟶ S) (hf : IsModification f) (hNagata : IsNagataScheme X)
+theorem isModification_normalization_comp_of_isNagataScheme {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral S]
+    [AlgebraicGeometry.IsIntegral X] (f : X ⟶ S) (hf : IsModification f) (hNagata : IsNagataScheme X)
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
-    IsModification (X.normalization hX ≫ f) :=
+    IsModification ((AlgebraicGeometry.Scheme.normalization X hX) ≫ f) :=
   have hν := isModification_normalization hNagata hX
   have := hν.isProper
   have := hf.isProper
@@ -90,18 +92,19 @@ theorem isModification_normalization_comp_of_isNagataScheme {X S : Scheme.{u}} [
 modification `f : X ⟶ S` with `S` a Nagata scheme there is a normal scheme `Y`, a modification
 `ν : Y ⟶ X` and a modification `g : Y ⟶ S` with `g = ν ≫ f`; one may take `Y` to be the
 normalization of `X`, which is Nagata because `f` is locally of finite type. -/
-theorem exists_isNormal_isModification_normalization {X S : Scheme.{u}} [IsIntegral S]
-    [IsIntegral X] (f : X ⟶ S) (hf : IsModification f) (hS : IsNagataScheme S) :
-    ∃ (Y : Scheme.{u}) (_ : IsNormal Y) (ν : Y ⟶ X) (g : Y ⟶ S),
+theorem exists_isNormal_isModification_normalization {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral S]
+    [AlgebraicGeometry.IsIntegral X] (f : X ⟶ S) (hf : IsModification f) (hS : IsNagataScheme S) :
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (_ : IsNormal Y) (ν : Y ⟶ X) (g : Y ⟶ S),
       IsModification ν ∧ IsModification g ∧ g = ν ≫ f := by
-  have : IsProper f := hf.isProper
+  have : AlgebraicGeometry.IsProper f := hf.isProper
   have hNagata : IsNagataScheme X := isNagataScheme_of_locallyOfFiniteType f hS
   have hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite :=
     Stacks.AlgebraicGeometry.Normalization.finite_irreducibleComponents_of_isNagataScheme X hNagata
-  exact ⟨X.normalizationScheme hX, Scheme.isNormal_normalizationScheme X hX, X.normalization hX,
-    X.normalization hX ≫ f, isModification_normalization hNagata hX,
+  exact ⟨(AlgebraicGeometry.Scheme.normalizationScheme X hX), Scheme.isNormal_normalizationScheme X hX, (AlgebraicGeometry.Scheme.normalization X hX),
+    (AlgebraicGeometry.Scheme.normalization X hX) ≫ f, isModification_normalization hNagata hX,
     isModification_normalization_comp_of_isNagataScheme f hf hNagata hX, rfl⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -26,11 +26,13 @@ faithful, and essentially surjective when restriction of sheaves is an equivalen
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe w v₁ v₂ u₁ u₂
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {J : GrothendieckTopology C} {K : GrothendieckTopology D} (F : C ⥤ D) [F.IsDenseSubsite J K]
@@ -40,24 +42,24 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 /-- The pushforward along a dense subsite and a ring isomorphism is restriction to the subsite
 followed by restriction of scalars. -/
 def pushforwardIsoModuleRestriction :
-    pushforward.{w} φ.hom ≅
+    _root_.SheafOfModules.pushforward.{w} φ.hom ≅
       Stacks.DenseSubsiteModules.moduleRestriction J K F R ⋙
         (Stacks.Sheaves.RingedPoint.restrictScalarsEquivalenceOfIso φ.symm).functor :=
   Iso.refl _
 
 /-- Pushforward along a dense subsite and a ring isomorphism is full. -/
-theorem full_pushforward_of_iso : (pushforward.{w} φ.hom).Full :=
+theorem full_pushforward_of_iso : (_root_.SheafOfModules.pushforward.{w} φ.hom).Full :=
   Functor.Full.of_iso (pushforwardIsoModuleRestriction F φ).symm
 
 /-- Pushforward along a dense subsite and a ring isomorphism is faithful. -/
-theorem faithful_pushforward_of_iso : (pushforward.{w} φ.hom).Faithful :=
+theorem faithful_pushforward_of_iso : (_root_.SheafOfModules.pushforward.{w} φ.hom).Faithful :=
   Functor.Faithful.of_iso (pushforwardIsoModuleRestriction F φ).symm
 
 /-- Pushforward along a dense subsite inducing an equivalence of sheaf categories and a ring
 isomorphism is essentially surjective. -/
 theorem essSurj_pushforward_of_iso
     [(F.sheafPushforwardContinuous AddCommGrpCat.{w} J K).IsEquivalence] :
-    (pushforward.{w} φ.hom).EssSurj :=
+    (_root_.SheafOfModules.pushforward.{w} φ.hom).EssSurj :=
   have := (Stacks.DenseSubsiteModules.moduleRestrictionEquivalence J K F R).isEquivalence_functor
   Functor.essSurj_of_iso (pushforwardIsoModuleRestriction F φ).symm
 
@@ -79,11 +81,11 @@ include comm in
 is restricting along `a` and pushing forward along `α`. Both have the sections of the module over
 the objects `F(U)`, with `A'` acting through the two equal composites. -/
 def pushforwardRestrictScalarsIso :
-    pushforward.{w} ω ⋙ restrictScalars a' ≅ restrictScalars a ⋙ pushforward.{w} α :=
-  NatIso.ofComponents (fun M => (fullyFaithfulForget _).preimageIso
+    _root_.SheafOfModules.pushforward.{w} ω ⋙ _root_.SheafOfModules.restrictScalars a' ≅ _root_.SheafOfModules.restrictScalars a ⋙ _root_.SheafOfModules.pushforward.{w} α :=
+  NatIso.ofComponents (fun M => (_root_.SheafOfModules.fullyFaithfulForget _).preimageIso
     (PresheafOfModules.isoMk (fun U => (AddEquiv.toLinearEquiv
-      (M := ↑(((pushforward.{w} ω ⋙ restrictScalars a').obj M).val.obj U))
-      (M₂ := ↑(((restrictScalars a ⋙ pushforward.{w} α).obj M).val.obj U))
+      (M := ↑(((_root_.SheafOfModules.pushforward.{w} ω ⋙ _root_.SheafOfModules.restrictScalars a').obj M).val.obj U))
+      (M₂ := ↑(((_root_.SheafOfModules.restrictScalars a ⋙ _root_.SheafOfModules.pushforward.{w} α).obj M).val.obj U))
       (AddEquiv.refl _) (fun r x => by
         have h : (show O.obj.obj (Opposite.op (F.obj U.unop)) from
               (ω.hom.app U).hom ((a'.hom.app U).hom r)) =
@@ -112,12 +114,13 @@ theorem pushforwardRestrictScalarsIso_inv_app_val_app (M : SheafOfModules.{w} O)
 /-- Pushing forward a map into a module with restricted scalars and commuting the restrictions:
 on sections, the map itself. -/
 theorem pushforward_map_comp_pushforwardRestrictScalarsIso_inv_app_val_app
-    {I : SheafOfModules.{w} A} {N : SheafOfModules.{w} O} (c : I ⟶ (restrictScalars a).obj N)
-    (U : Cᵒᵖ) (y : ((pushforward.{w} α).obj I).val.obj U) :
-    ((pushforward.{w} α).map c ≫ (pushforwardRestrictScalarsIso a a' ω α comm).inv.app N).val.app
+    {I : SheafOfModules.{w} A} {N : SheafOfModules.{w} O} (c : I ⟶ (_root_.SheafOfModules.restrictScalars a).obj N)
+    (U : Cᵒᵖ) (y : ((_root_.SheafOfModules.pushforward.{w} α).obj I).val.obj U) :
+    ((_root_.SheafOfModules.pushforward.{w} α).map c ≫ (pushforwardRestrictScalarsIso a a' ω α comm).inv.app N).val.app
       U y = c.val.app (F.op.obj U) y :=
   rfl
 
 end Square
 
 end SheafOfModules
+end Stacks

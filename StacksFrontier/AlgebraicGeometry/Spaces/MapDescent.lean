@@ -45,9 +45,10 @@ that diagonal.
 * [Stacks Project, Tag 03KN](https://stacks.math.columbia.edu/tag/03KN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
@@ -98,8 +99,9 @@ theorem pullback.diagonal_comp_mapDesc {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z)
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### Transport along a base change -/
@@ -147,7 +149,7 @@ theorem isQuasiCompact_of_isPullback {F G F' G' : (BigFppfOver B S hS)ᵒᵖ ⥤
 product is a monomorphism. -/
 theorem mono_prodLift_pullback (h : Z ⟶ T) :
     Mono (prod.lift (pullback.fst h h) (pullback.snd h h)) :=
-  ⟨fun _ _ huv ↦ pullback.hom_ext_of_prod_lift huv⟩
+  ⟨fun _ _ huv ↦ CategoryTheory.Limits.pullback.hom_ext_of_prod_lift huv⟩
 
 /-- The *magic diagram*: the comparison `X ×[Z] Y ⟶ X ×[T] Y` is a base change of the
 relative diagonal of `h : Z ⟶ T`. -/
@@ -200,3 +202,4 @@ theorem isQuasiCompact_mapDesc (f : X ⟶ Z) (g : Y ⟶ Z) (h : Z ⟶ T)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

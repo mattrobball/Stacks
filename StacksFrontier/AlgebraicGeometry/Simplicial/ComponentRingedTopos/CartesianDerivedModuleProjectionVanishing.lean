@@ -65,6 +65,7 @@ instances it declares for the same two functors are `local`, so there is nothing
 * [Stacks Project, Tag 0D9Q](https://stacks.math.columbia.edu/tag/0D9Q)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -78,7 +79,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 open scoped Simplicial
 
@@ -86,7 +87,7 @@ universe u
 
 namespace CategoryTheory.SimplicialSiteSituation
 
-open AlgebraicGeometry Stacks.Cohomology.DerivedPushforward
+open _root_.AlgebraicGeometry Stacks.Cohomology.DerivedPushforward
 
 attribute [local instance] HasDerivedCategory.standard
   CategoryTheory.SimplicialSiteSituation.hasWeakSheafifyComponent
@@ -178,3 +179,4 @@ theorem comp_eq_zero_of_derivedComponentModule_map_eq_zero
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

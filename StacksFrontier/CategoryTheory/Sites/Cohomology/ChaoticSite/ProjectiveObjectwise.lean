@@ -43,6 +43,7 @@ The site, the rings and the modules live in one universe `u`, as they must for
 `PresheafOfModules.freeYonedaCoproduct` to be available.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -50,24 +51,25 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u} [SmallCategory C] {R : Cᵒᵖ ⥤ RingCat.{u}}
 
 /-- The sections over `X` of the free presheaf of modules on a presheaf of types `F` form the
 free `R.obj X`-module on `F.obj X`, hence a projective object of `ModuleCat (R.obj X)`. -/
 instance projective_free_obj (F : Cᵒᵖ ⥤ Type u) (X : Cᵒᵖ) :
-    Projective (((free R).obj F).obj X) :=
-  ModuleCat.projective_of_free (M := ((free R).obj F).obj X)
+    Projective (((_root_.PresheafOfModules.free R).obj F).obj X) :=
+  ModuleCat.projective_of_free (M := ((_root_.PresheafOfModules.free R).obj F).obj X)
     (Finsupp.basisSingleOne (ι := F.obj X) (R := R.obj X))
 
 /-- The sections over `X` of `M.freeYonedaCoproduct` form a projective `R.obj X`-module:
 evaluation at `X` preserves coproducts, and each summand has free modules of sections. -/
 instance projective_freeYonedaCoproduct_obj (M : PresheafOfModules.{u} R) (X : Cᵒᵖ) :
     Projective (M.freeYonedaCoproduct.obj X) := by
-  have : ∀ m : M.Elements, Projective ((evaluation R X).obj (Elements.freeYoneda m)) :=
+  have : ∀ m : M.Elements, Projective ((_root_.PresheafOfModules.evaluation R X).obj (_root_.PresheafOfModules.Elements.freeYoneda m)) :=
     fun m ↦ projective_free_obj (R := R) (yoneda.obj m.obj.unop) X
   exact Projective.of_iso
-    (PreservesCoproduct.iso (evaluation R X) (Elements.freeYoneda (M := M))).symm inferInstance
+    (PreservesCoproduct.iso (_root_.PresheafOfModules.evaluation R X) (_root_.PresheafOfModules.Elements.freeYoneda (M := M))).symm inferInstance
 
 /-- A projective presheaf of modules `P` is a retract of `P.freeYonedaCoproduct`: the identity of
 `P` factors through the epimorphism `P.fromFreeYonedaCoproduct`. -/
@@ -82,25 +84,27 @@ of `PresheafOfModules R`, then its module of sections over any object `X` is a p
 `R.obj X`-module. -/
 theorem projective_obj (P : PresheafOfModules.{u} R) [Projective P] (X : Cᵒᵖ) :
     Module.Projective (R.obj X) (P.obj X) := by
-  have : Projective ((evaluation R X).obj P.freeYonedaCoproduct) :=
+  have : Projective ((_root_.PresheafOfModules.evaluation R X).obj P.freeYonedaCoproduct) :=
     projective_freeYonedaCoproduct_obj P X
   have : Projective (P.obj X) :=
-    Retract.projective (P.retractFreeYonedaCoproduct.map (evaluation R X))
+    Retract.projective ((Stacks.PresheafOfModules.retractFreeYonedaCoproduct P).map (_root_.PresheafOfModules.evaluation R X))
   exact ModuleCat.projective_of_module_projective (P.obj X)
 
 end PresheafOfModules
 
 namespace PresheafOfModulesOfCommRing
+open scoped _root_.PresheafOfModulesOfCommRing
 
 variable {C : Type u} [SmallCategory C] {R : Cᵒᵖ ⥤ CommRingCat.{u}}
 
 /-- **A projective presheaf of modules over a presheaf of commutative rings is objectwise flat**:
 its module of sections over any object `X` is projective, hence flat, over `R.obj X`. -/
 theorem flat_obj (P : PresheafOfModulesOfCommRing.{u} R) [CategoryTheory.Projective P]
-    (X : Cᵒᵖ) : Module.Flat (R.obj X) (obj P X) := by
-  have : Module.Projective (R.obj X) (obj P X) := PresheafOfModules.projective_obj P X
+    (X : Cᵒᵖ) : Module.Flat (R.obj X) (PresheafOfModulesOfCommRing.obj P X) := by
+  have : Module.Projective (R.obj X) (PresheafOfModulesOfCommRing.obj P X) := PresheafOfModules.projective_obj P X
   infer_instance
 
 end PresheafOfModulesOfCommRing
 
 end
+end Stacks

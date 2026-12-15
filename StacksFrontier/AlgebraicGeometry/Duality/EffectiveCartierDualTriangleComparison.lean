@@ -79,7 +79,7 @@ natural transformations `R ℰom(Ri_* 𝒪_D, -) ⟶ 𝟭`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open Opposite TopologicalSpace RingedSpaceModuleAdjunction
+open Opposite TopologicalSpace _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules (StructureSheafModules derivedSheafHom ringedSite)
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -100,7 +100,7 @@ private theorem isIso_of_distTriang_of_forall_eq_zero {C : Type*} [Category C] [
     (hvan : ∀ w : T.obj₁⟦(1 : ℤ)⟧ ⟶ T'.obj₃, w = 0) :
     IsIso a := by
   obtain ⟨c, hc₂, hc₃⟩ :=
-    complete_distinguished_triangle_morphism T T' hT hT' a e₂.hom h₁
+    CategoryTheory.Pretriangulated.complete_distinguished_triangle_morphism T T' hT hT' a e₂.hom h₁
   have hzero : T.mor₂ ≫ (c - e₃.hom) = 0 := by
     rw [Preadditive.comp_sub, hc₂, h₂, sub_self]
   obtain ⟨w, hw⟩ := Triangle.yoneda_exact₃ T hT (c - e₃.hom) hzero
@@ -214,11 +214,11 @@ in degree zero, which is `𝒪_X` itself
 (`Stacks.SheafOfModules.internalHomSheafUnitIso`). -/
 def dualTriangleSecondVertexIso :
     ((derivedSheafHom X.sheaf).flip.obj
-          (DerivedCategory.Q.obj (RingedSite.structureSheafComplex (ringedSite X.sheaf)))).obj
+          (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite X.sheaf)))).obj
         (op (divisorIdealShortComplex_shortExact D).singleTriangle.obj₂) ≅
       (normalShortComplex_shortExact D).singleTriangle.obj₁ :=
   haveI : Stacks.SheafOfModules.IsInvertible X.sheaf.obj
-      (_root_.structureSheaf X.sheaf).property
+      (structureSheaf X.sheaf).property
       (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf)) :=
     Stacks.SheafOfModules.isInvertible_unit _ _
   Stacks.SheafOfModules.derivedSheafHomSingleStructureSheafIso X.sheaf
@@ -230,7 +230,7 @@ def dualTriangleSecondVertexIso :
 /-- The unit of the structure sheaf of a scheme is invertible. -/
 private theorem isInvertible_unit_structureSheaf :
     Stacks.SheafOfModules.IsInvertible X.sheaf.obj
-      (_root_.structureSheaf X.sheaf).property
+      (structureSheaf X.sheaf).property
       (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf)) :=
   Stacks.SheafOfModules.isInvertible_unit _ _
 
@@ -240,8 +240,8 @@ section**, that is, the component at `𝒪_X[0]` of the natural identification
 the structure sheaf with the identity functor. -/
 theorem dualTriangleSecondVertexIso_hom_eq_derivedStructureSheafHomIso :
     (dualTriangleSecondVertexIso D).hom =
-      (RingedSite.derivedStructureSheafHomIso (ringedSite X.sheaf)
-        (RingedSite.derivedStructureSheaf (ringedSite X.sheaf))).hom := by
+      (AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso (ringedSite X.sheaf)
+        (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite X.sheaf))).hom := by
   have := isInvertible_unit_structureSheaf (X := X)
   exact Stacks.SheafOfModules.derivedSheafHomSingleStructureSheafIso_unit_eq X.sheaf
 
@@ -253,7 +253,7 @@ contravariant variable of the derived internal Hom. -/
 def pushforwardStructureSheafDerivedUnit :
     (DerivedCategory.singleFunctor X.Modules 0).obj (structureModule X) ⟶
       (modulePushforward (closedQuotient D).i).mapDerivedCategory.obj
-        (RingedSite.derivedStructureSheaf (ringedSite (closedQuotient D).Z.sheaf)) :=
+        (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite (closedQuotient D).Z.sheaf)) :=
   (divisorIdealShortComplex_shortExact D).singleTriangle.mor₂ ≫
     (((modulePushforward (closedQuotient D).i).mapDerivedCategorySingleFunctor 0).app
       (SheafOfModules.unit
@@ -266,10 +266,10 @@ internal Hom out of the structure sheaf. -/
 def dualTriangleFirstNatTrans :
     (derivedSheafHom X.sheaf).obj
         (op ((modulePushforward (closedQuotient D).i).mapDerivedCategory.obj
-          (RingedSite.derivedStructureSheaf (ringedSite (closedQuotient D).Z.sheaf)))) ⟶
+          (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite (closedQuotient D).Z.sheaf)))) ⟶
       𝟭 (DerivedCategory X.Modules) :=
   (derivedSheafHom X.sheaf).map (pushforwardStructureSheafDerivedUnit D).op ≫
-    (RingedSite.derivedStructureSheafHomNatIso (ringedSite X.sheaf)).hom
+    (AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso (ringedSite X.sheaf)).hom
 
 /-- **The derived evaluation at one as a natural transformation `R ℰom(Ri_* 𝒪_D, -) ⟶ 𝟭`:** the
 identification of the two models of [Stacks, Tag 0A77] followed by the derived evaluation at one
@@ -277,7 +277,7 @@ of [Stacks, Tag 0B6M]. -/
 def derivedEvaluationAtOneNatTrans :
     (derivedSheafHom X.sheaf).obj
         (op ((modulePushforward (closedQuotient D).i).mapDerivedCategory.obj
-          (RingedSite.derivedStructureSheaf (ringedSite (closedQuotient D).Z.sheaf)))) ⟶
+          (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite (closedQuotient D).Z.sheaf)))) ⟶
       𝟭 (DerivedCategory X.Modules) :=
   (closedQuotient D).derivedHomSheafFromPushforwardStructureSheafIsoDerivedSheafHom.inv ≫
     (closedQuotient D).derivedEvaluationAtOne
@@ -316,13 +316,13 @@ theorem dualTriangleFirstNatTrans_app_structureSheaf :
       (derivedSheafHomPushforwardStructureSheafIsoDualVertex D).hom ≫
         ((derivedSheafHom X.sheaf).flip.obj
               (DerivedCategory.Q.obj
-                (RingedSite.structureSheafComplex (ringedSite X.sheaf)))).map
+                (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite X.sheaf)))).map
             (divisorIdealShortComplex_shortExact D).singleTriangle.mor₂.op ≫
           (dualTriangleSecondVertexIso D).hom := by
   rw [dualTriangleSecondVertexIso_hom_eq_derivedStructureSheafHomIso]
   change ((derivedSheafHom X.sheaf).map (pushforwardStructureSheafDerivedUnit D).op).app _ ≫
-      (RingedSite.derivedStructureSheafHomIso (ringedSite X.sheaf)
-        (RingedSite.derivedStructureSheaf (ringedSite X.sheaf))).hom = _
+      (AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso (ringedSite X.sheaf)
+        (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite X.sheaf))).hom = _
   have hmap := Functor.map_comp (derivedSheafHom X.sheaf)
     (((modulePushforward (closedQuotient D).i).mapDerivedCategorySingleFunctor 0).app
       (SheafOfModules.unit
@@ -331,10 +331,10 @@ theorem dualTriangleFirstNatTrans_app_structureSheaf :
   refine Eq.trans (congrArg
     (fun f : ((derivedSheafHom X.sheaf).obj
         (op ((modulePushforward (closedQuotient D).i).mapDerivedCategory.obj
-          (RingedSite.derivedStructureSheaf (ringedSite (closedQuotient D).Z.sheaf))))).obj
+          (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite (closedQuotient D).Z.sheaf))))).obj
           ((DerivedCategory.singleFunctor X.Modules 0).obj (structureModule X)) ⟶ _ ↦
-      f ≫ (RingedSite.derivedStructureSheafHomIso (ringedSite X.sheaf)
-        (RingedSite.derivedStructureSheaf (ringedSite X.sheaf))).hom)
+      f ≫ (AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso (ringedSite X.sheaf)
+        (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite X.sheaf))).hom)
     (NatTrans.congr_app hmap
       ((DerivedCategory.singleFunctor X.Modules 0).obj (structureModule X)))) ?_
   exact Category.assoc _ _ _
@@ -355,7 +355,7 @@ theorem dualTriangleFirstMap_of_natTrans_app
     (e : Z ≅ (DerivedCategory.singleFunctor X.Modules 0).obj (structureModule X))
     (h : (dualTriangleFirstNatTrans D).app Z = (derivedEvaluationAtOneNatTrans D).app Z) :
     ((derivedSheafHom X.sheaf).flip.obj
-            (DerivedCategory.Q.obj (RingedSite.structureSheafComplex (ringedSite X.sheaf)))).map
+            (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite X.sheaf)))).map
           (divisorIdealShortComplex_shortExact D).singleTriangle.mor₂.op ≫
         (dualTriangleSecondVertexIso D).hom =
       (derivedSheafHomPushforwardStructureSheafIsoDualVertex D).inv ≫
@@ -372,7 +372,7 @@ two natural transformations `Stacks.Divisors.dualTriangleFirstNatTrans` and
 theorem dualTriangleFirstMap_of_natTrans_eq
     (h : dualTriangleFirstNatTrans D = derivedEvaluationAtOneNatTrans D) :
     ((derivedSheafHom X.sheaf).flip.obj
-            (DerivedCategory.Q.obj (RingedSite.structureSheafComplex (ringedSite X.sheaf)))).map
+            (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite X.sheaf)))).map
           (divisorIdealShortComplex_shortExact D).singleTriangle.mor₂.op ≫
         (dualTriangleSecondVertexIso D).hom =
       (derivedSheafHomPushforwardStructureSheafIsoDualVertex D).inv ≫
@@ -403,12 +403,12 @@ theorem dualTriangleSecondVertexIso_hom_comp_normalMor₁ :
     (dualTriangleSecondVertexIso D).hom ≫
         (normalShortComplex_shortExact D).singleTriangle.mor₁ =
       ((derivedSheafHom X.sheaf).flip.obj
-            (DerivedCategory.Q.obj (RingedSite.structureSheafComplex (ringedSite X.sheaf)))).map
+            (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite X.sheaf)))).map
           (divisorIdealShortComplex_shortExact D).singleTriangle.mor₁.op ≫
         (derivedDualIdealSheafIso D).hom := by
   have := isInvertible_unit_structureSheaf (X := X)
   have : Stacks.SheafOfModules.IsInvertible X.sheaf.obj
-      (_root_.structureSheaf X.sheaf).property
+      (structureSheaf X.sheaf).property
       (_root_.SheafOfModules.unit (structureSheafRing X.toRingedSpace)) :=
     isInvertible_unit_structureSheaf
   have hnat := Stacks.SheafOfModules.derivedSheafHomSingleStructureSheafIso_naturality X.sheaf
@@ -447,7 +447,7 @@ triangle's first morphism is the derived evaluation at one (`hmor₁`). Then
 the isomorphism assertion of [Stacks, Tag 0B4B]. -/
 theorem isIso_normalShiftToDualTriangleVertex_of_dualTriangleFirstMap
     (hmor₁ : ((derivedSheafHom X.sheaf).flip.obj
-            (DerivedCategory.Q.obj (RingedSite.structureSheafComplex (ringedSite X.sheaf)))).map
+            (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite X.sheaf)))).map
           (divisorIdealShortComplex_shortExact D).singleTriangle.mor₂.op ≫
           (dualTriangleSecondVertexIso D).hom =
         (derivedSheafHomPushforwardStructureSheafIsoDualVertex D).inv ≫
@@ -457,13 +457,13 @@ theorem isIso_normalShiftToDualTriangleVertex_of_dualTriangleFirstMap
   obtain ⟨del, hdel⟩ := exists_distinguished_derivedDual_divisorIdeal D
   have hmor₂ : b.hom ≫ (normalShortComplex_shortExact D).singleTriangle.mor₁ =
       ((derivedSheafHom X.sheaf).flip.obj
-          (DerivedCategory.Q.obj (RingedSite.structureSheafComplex (ringedSite X.sheaf)))).map
+          (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite X.sheaf)))).map
         (divisorIdealShortComplex_shortExact D).singleTriangle.mor₁.op ≫
         (derivedDualIdealSheafIso D).hom :=
     dualTriangleSecondVertexIso_hom_comp_normalMor₁ D
   have hu : normalShiftToDualTriangleVertex D ≫
       ((derivedSheafHom X.sheaf).flip.obj
-          (DerivedCategory.Q.obj (RingedSite.structureSheafComplex (ringedSite X.sheaf)))).map
+          (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite X.sheaf)))).map
             (divisorIdealShortComplex_shortExact D).singleTriangle.mor₂.op ≫ b.hom =
       pushforwardNormalShift D := by
     refine (congrArg (fun t ↦ normalShiftToDualTriangleVertex D ≫ t) hmor₁).trans ?_
@@ -506,7 +506,7 @@ triangle of the ideal sequence: the canonical comparison morphism
 of an effective Cartier divisor is an isomorphism. -/
 theorem isIso_normalSheafShiftToDerivedSheafHomExactSupport_of_dualTriangleFirstMap
     (hmor₁ : ((derivedSheafHom X.sheaf).flip.obj
-            (DerivedCategory.Q.obj (RingedSite.structureSheafComplex (ringedSite X.sheaf)))).map
+            (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite X.sheaf)))).map
           (divisorIdealShortComplex_shortExact D).singleTriangle.mor₂.op ≫
           (dualTriangleSecondVertexIso D).hom =
         (derivedSheafHomPushforwardStructureSheafIsoDualVertex D).inv ≫

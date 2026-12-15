@@ -19,6 +19,7 @@ module-valued functors on a domain of algebras, giving
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 universe w v u z u₁ v₁
 
@@ -541,3 +542,4 @@ public theorem exists_lift_from_finite_free_kernel_on
   exact ⟨ψ, lift_eq_of_eq_at_universalSolution_on A M Q n m L i d φ ψ hd f hbase hB ℓ hℓ hψx⟩
 
 end AdequateFunctor
+end Stacks

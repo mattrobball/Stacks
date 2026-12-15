@@ -37,16 +37,18 @@ objectwise.
 * [Stacks Project, Tag 06WV](https://stacks.math.columbia.edu/tag/06WV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   [EssentiallySmall.{u} 𝒳]
 
 /-- **Sections over an affine object of a colimit of quasi-coherent modules.** For a diagram `F`
@@ -55,8 +57,8 @@ of quasi-coherent modules on the fppf site of `𝒳` and a colimit cocone `c` of
 of the sections of `F` over `x`. -/
 theorem isColimit_mapCocone_evaluation_of_isAffine {K : Type u} [Category.{u} K]
     (F : K ⥤ SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))
-    (hF : ∀ k, (F.obj k).IsQuasicoherentOnSite) {c : Cocone F} (hc : IsColimit c) {x : 𝒳}
-    (hx : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x))) :
+    (hF : ∀ k, (SheafOfModules.IsQuasicoherentOnSite (F.obj k))) {c : Cocone F} (hc : IsColimit c) {x : 𝒳}
+    (hx : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x))) :
     Nonempty (IsColimit ((SheafOfModules.forget _ ⋙
       PresheafOfModules.evaluation _ (op x)).mapCocone c)) := by
   have := hasWeakSheafify_associatedTopology B S hS p .fppf
@@ -72,9 +74,9 @@ theorem isColimit_mapCocone_evaluation_of_isAffine {K : Type u} [Category.{u} K]
   let φ : s.pt ⟶ U.obj c.pt := hs.desc (U.mapCocone c)
   have hφ (k : K) : s.ι.app k ≫ φ = U.map (c.ι.app k) := hs.fac _ k
   -- the colimit presheaf is cartesian along flat morphisms of affines
-  have hP : ∀ {z y : 𝒳} (g : z ⟶ y), IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y)) →
-      Flat ((BigFppfOver.toScheme B S hS).map (p.map g)) →
+  have hP : ∀ {z y : 𝒳} (g : z ⟶ y), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj z)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y)) →
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (p.map g)) →
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange
         (R := (structureSheaf B S hS p hp .fppf).obj) s.pt g.op) := fun g hz hy _ =>
     Stacks.PresheafOfModules.isIso_restrictionBaseChange_colimit
@@ -115,7 +117,7 @@ theorem isColimit_mapCocone_evaluation_of_isAffine {K : Type u} [Category.{u} K]
 object `x` of `𝒳` lying over an affine scheme, the functor `QCoh(𝒪_𝒳) ⥤ Mod_{𝒪(x)}` sending a
 quasi-coherent module to its sections over `x` preserves small colimits. -/
 theorem preservesColimitsOfSize_quasicoherentEvaluation {x : 𝒳}
-    (hx : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x))) :
+    (hx : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x))) :
     PreservesColimitsOfSize.{u, u} ((SheafOfModules.isQuasicoherentOnSite.{v, u, u, u}
       (ringStructureSheafCore B S hS p hp .fppf)).ι ⋙ SheafOfModules.forget _ ⋙
         PresheafOfModules.evaluation _ (op x)) := by
@@ -128,3 +130,4 @@ theorem preservesColimitsOfSize_quasicoherentEvaluation {x : 𝒳}
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

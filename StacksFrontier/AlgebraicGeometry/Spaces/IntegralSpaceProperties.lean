@@ -57,24 +57,27 @@ through `AlgebraicGeometry.Space.HasEtaleLocalProperty`.
 * [Stacks Project, Tag 0BH3](https://stacks.math.columbia.edu/tag/0BH3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u v w
 
 namespace RingCat
+open scoped _root_.RingCat
 
 /-- The compatible families of elements of a diagram of commutative rings form a commutative
 ring. -/
 instance commRing_sectionsSubring {J : Type v} [Category.{w} J] (F : J ⥤ CommRingCat.{u}) :
-    CommRing (sectionsSubring (F ⋙ forget₂ CommRingCat.{u} RingCat.{u})) :=
+    CommRing (_root_.RingCat.sectionsSubring (F ⋙ forget₂ CommRingCat.{u} RingCat.{u})) :=
   @Subring.toCommRing (∀ j, F.obj j) _
-    (sectionsSubring.{v, u} (F ⋙ forget₂ CommRingCat RingCat.{u}))
+    (_root_.RingCat.sectionsSubring.{v, u} (F ⋙ forget₂ CommRingCat RingCat.{u}))
 
 end RingCat
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -82,7 +85,7 @@ attribute [local instance] pointTopology
 
 section Charts
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Evaluation of a global section of the structure presheaf of `X` on a single étale chart, as
@@ -112,10 +115,10 @@ private theorem eq_zero_of_evalChart_eq_zero
 
 /-- A point of a scheme lies in the non-vanishing locus of a global regular function exactly
 when any of its preimages lies in the non-vanishing locus of the pulled back function. -/
-private theorem mem_basicOpen_appTop_iff {A Y : Scheme.{u}} (f : A ⟶ Y) (r : Γ(Y, ⊤)) (a : A) :
+private theorem mem_basicOpen_appTop_iff {A Y : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ Y) (r : Γ(Y, ⊤)) (a : A) :
     a ∈ A.basicOpen (f.appTop r) ↔ f a ∈ Y.basicOpen r := by
-  rw [← Scheme.preimage_basicOpen_top]
-  exact Scheme.Hom.mem_preimage f
+  rw [← AlgebraicGeometry.Scheme.preimage_basicOpen_top]
+  exact AlgebraicGeometry.Scheme.Hom.mem_preimage f
 
 end Charts
 
@@ -123,7 +126,7 @@ end Charts
 
 section Points
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The set of points of a represented presheaf lying over an open subset of the representing
@@ -183,7 +186,7 @@ private theorem mem_basicOpen_iff_of_pointsMap_eq
   let p : W ⟶ U.obj.left := U.property.rep.fst' V.obj.hom
   let q : W ⟶ V.obj.left := U.property.rep.snd V.obj.hom
   have sq := U.property.rep.isPullback' V.obj.hom
-  have hq : Etale ((BigFppfOver.toScheme B S hS).map q) := U.property.property_snd V.obj.hom
+  have hq : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) := U.property.property_snd V.obj.hom
   let C : SmallEtale B S hS X :=
     ⟨CostructuredArrow.mk (yoneda.map q ≫ V.obj.hom),
       etale_comp_of_scheme B S hS q V.obj.hom hq V.property⟩
@@ -208,26 +211,26 @@ end Points
 
 section EtaleLocal
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- An étale-local property of schemes which holds on some surjective étale atlas of an
 algebraic space holds on every one of its étale charts. -/
-private theorem property_chartScheme (P : ObjectProperty Scheme.{u})
-    [P.IsLocal Scheme.etalePrecoverage] (hX : IsAlgebraicSpace B S hS X)
+private theorem property_chartScheme (P : ObjectProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsLocal AlgebraicGeometry.Scheme.etalePrecoverage] (hX : IsAlgebraicSpace B S hS X)
     (hP : HasEtaleLocalProperty B S hS X P) (U : SmallEtale B S hS X) :
     P (chartScheme U) :=
   (exists_atlas_iff_forall_etale B S hS X P hX).mp hP U.obj.left U.obj.hom U.property
 
 /-- Every étale chart of a reduced algebraic space is reduced. -/
 private theorem isReduced_chartScheme (hX : IsAlgebraicSpace B S hS X)
-    (hred : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsReduced Y))
-    (U : SmallEtale B S hS X) : IsReduced (chartScheme U) :=
+    (hred : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y))
+    (U : SmallEtale B S hS X) : AlgebraicGeometry.IsReduced (chartScheme U) :=
   property_chartScheme _ hX hred U
 
 /-- Every étale chart of a normal algebraic space is normal. -/
 private theorem isNormal_chartScheme (hX : IsAlgebraicSpace B S hS X)
-    (hnormal : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsNormal Y))
+    (hnormal : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => IsNormal Y))
     (U : SmallEtale B S hS X) : IsNormal (chartScheme U) :=
   property_chartScheme _ hX hnormal U
 
@@ -237,14 +240,14 @@ end EtaleLocal
 
 section NonVanishing
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- If the space of points of `X` is irreducible and every étale chart of `X` is reduced, then a
 nonzero global regular function on `X` has nonzero germ at every point of every chart. -/
 private theorem germ_ne_zero_of_ne_zero
     (hirr : IrreducibleSpace (points B S hS X))
-    (hred : ∀ U : SmallEtale B S hS X, IsReduced (chartScheme U))
+    (hred : ∀ U : SmallEtale B S hS X, AlgebraicGeometry.IsReduced (chartScheme U))
     {s : RingCat.sectionsSubring
       (structurePresheaf B S hS X ⋙ forget₂ CommRingCat.{u} RingCat.{u})}
     (hs : s ≠ 0) (U : SmallEtale B S hS X) (x : chartScheme U) :
@@ -264,8 +267,8 @@ private theorem germ_ne_zero_of_ne_zero
   have hw : (chartScheme U).presheaf.map (homOfLE (le_top : W ≤ ⊤)).op (evalChart U s) = 0 := by
     rwa [show i = homOfLE (le_top : W ≤ ⊤) from Subsingleton.elim _ _, map_zero] at hij
   have hbot : W ⊓ (chartScheme U).basicOpen (evalChart U s) = ⊥ := by
-    rw [← Scheme.basicOpen_res _ (evalChart U s) (homOfLE (le_top : W ≤ ⊤)).op, hw,
-      Scheme.basicOpen_zero]
+    rw [← AlgebraicGeometry.Scheme.basicOpen_res _ (evalChart U s) (homOfLE (le_top : W ≤ ⊤)).op, hw,
+      AlgebraicGeometry.Scheme.basicOpen_zero]
   obtain ⟨a, b, hab, ha, hb⟩ := exists_pointsMap_eq_of_nonempty (X := X) U V
     (W : (chartScheme U).Opens).isOpen ((chartScheme V).basicOpen (evalChart V s)).isOpen
     ⟨x, hxW⟩ hn
@@ -282,14 +285,14 @@ end NonVanishing
 /-- The ring of global regular functions on an integral algebraic space, the compatible families
 of regular functions on its étale charts, is a domain. -/
 @[stacks 0BH2]
-theorem isDomain_globalSections_of_isIntegralSpace (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isDomain_globalSections_of_isIntegralSpace (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hX : IsAlgebraicSpace B S hS X) (hXint : IsIntegralSpace B S hS X) :
     IsDomain (RingCat.sectionsSubring
       (structurePresheaf B S hS X ⋙ forget₂ CommRingCat.{u} RingCat.{u})) := by
   classical
   have : IrreducibleSpace (points B S hS X) := hXint.irreducibleSpace B S hS X
-  have hred : ∀ U : SmallEtale B S hS X, IsReduced (chartScheme U) :=
+  have hred : ∀ U : SmallEtale B S hS X, AlgebraicGeometry.IsReduced (chartScheme U) :=
     isReduced_chartScheme hX (hXint.hasEtaleLocalProperty_isReduced B S hS X)
   obtain ⟨U₀, f₀, hsurj, hetale, -⟩ := hXint.hasEtaleLocalProperty_isReduced B S hS X
   let V : SmallEtale B S hS X := ⟨CostructuredArrow.mk f₀, hetale⟩
@@ -307,16 +310,16 @@ theorem isDomain_globalSections_of_isIntegralSpace (B : BigFppfSite.{u}) (S : Sc
       (nonempty_basicOpen_of_ne_zero _ hU) (nonempty_basicOpen_of_ne_zero _ hU')
     have hmem : pointsToScheme B S hS U.obj.left a ∈
         (chartScheme U).basicOpen (evalChart U (g * h)) := by
-      rw [map_mul, Scheme.basicOpen_mul]
+      rw [map_mul, AlgebraicGeometry.Scheme.basicOpen_mul]
       exact ⟨ha, (mem_basicOpen_iff_of_pointsMap_eq h U U' a b hab).mpr hb⟩
-    rw [hgh, map_zero, Scheme.basicOpen_zero] at hmem
+    rw [hgh, map_zero, AlgebraicGeometry.Scheme.basicOpen_zero] at hmem
     exact hmem
   · intro h10
     have hx : pointsToScheme B S hS U₀ p ∈
         (chartScheme V).basicOpen (evalChart V (1 : RingCat.sectionsSubring
           (structurePresheaf B S hS X ⋙ forget₂ CommRingCat.{u} RingCat.{u}))) := by
       simp
-    rw [h10, map_zero, Scheme.basicOpen_zero] at hx
+    rw [h10, map_zero, AlgebraicGeometry.Scheme.basicOpen_zero] at hx
     exact hx
 
 /-! ### Gluing a stalkwise quotient -/
@@ -406,17 +409,17 @@ end Gluing
 /-- The ring of global regular functions on a normal integral algebraic space, the compatible
 families of regular functions on its étale charts, is a normal domain. -/
 @[stacks 0BH3, ega "II 8.8.6.1"]
-theorem isNormalDomain_globalSections_of_isIntegralSpace (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isNormalDomain_globalSections_of_isIntegralSpace (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hX : IsAlgebraicSpace B S hS X) (hXint : IsIntegralSpace B S hS X)
-    (hXnormal : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsNormal Y)) :
+    (hXnormal : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => IsNormal Y)) :
     IsNormalDomain (RingCat.sectionsSubring
       (structurePresheaf B S hS X ⋙ forget₂ CommRingCat.{u} RingCat.{u})) := by
   classical
   set R := RingCat.sectionsSubring
     (structurePresheaf B S hS X ⋙ forget₂ CommRingCat.{u} RingCat.{u})
   have : IsDomain R := isDomain_globalSections_of_isIntegralSpace B S hS X hX hXint
-  have hred : ∀ U : SmallEtale B S hS X, IsReduced (chartScheme U) :=
+  have hred : ∀ U : SmallEtale B S hS X, AlgebraicGeometry.IsReduced (chartScheme U) :=
     isReduced_chartScheme hX (hXint.hasEtaleLocalProperty_isReduced B S hS X)
   have hirr : IrreducibleSpace (points B S hS X) := hXint.irreducibleSpace B S hS X
   have hnormal : ∀ U : SmallEtale B S hS X, IsNormal (chartScheme U) :=
@@ -474,3 +477,4 @@ theorem isNormalDomain_globalSections_of_isIntegralSpace (B : BigFppfSite.{u}) (
 end AlgebraicGeometry.Space
 
 end
+end Stacks

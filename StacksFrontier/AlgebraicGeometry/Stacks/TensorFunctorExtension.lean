@@ -52,34 +52,37 @@ of `F` on coherent modules.
 * [Stacks Project, Tag 0GRF](https://stacks.math.columbia.edu/tag/0GRF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 
 universe u w w' v v' u₁ u₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u₁} [Category.{v} C] {D : Type u₂} [Category.{v'} D]
   [MonoidalCategory C] [MonoidalCategory D] (Q : ObjectProperty D) [Q.IsMonoidal]
 
 /-- A functor of monoidal categories (Stacks 0FFL) into a full monoidal subcategory remains one
 after composing with the inclusion: the inclusion is strict monoidal. -/
-def TensorStructure.compι {F : C ⥤ Q.FullSubcategory} (hF : F.TensorStructure) :
-    (F ⋙ Q.ι).TensorStructure where
+def TensorStructure.compι {F : C ⥤ Q.FullSubcategory} (hF : (TensorStructure F)) :
+    (TensorStructure (F ⋙ Q.ι)) where
   μIso X Y := Q.ι.mapIso (hF.μIso X Y)
   μIso_natural_left f Y := congrArg (fun φ ↦ φ.hom) (hF.μIso_natural_left f Y)
   μIso_natural_right X _ _ g := congrArg (fun φ ↦ φ.hom) (hF.μIso_natural_right X g)
   associativity X Y Z := congrArg (fun φ ↦ φ.hom) (hF.associativity X Y Z)
   isUnitObject_obj_tensorUnit := by
-    obtain ⟨e⟩ := (isUnitObject_iff _).1 hF.isUnitObject_obj_tensorUnit
-    exact (isUnitObject_iff _).2 ⟨Q.ι.mapIso e⟩
+    obtain ⟨e⟩ := (CategoryTheory.MonoidalCategory.isUnitObject_iff _).1 hF.isUnitObject_obj_tensorUnit
+    exact (CategoryTheory.MonoidalCategory.isUnitObject_iff _).2 ⟨Q.ι.mapIso e⟩
 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Instances
 
@@ -98,7 +101,7 @@ theorem hasZeroObject_quasicoherentModules :
   hasZeroObject_of_hasInitial_object
 
 variable (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS
-  (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
+  (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) 𝒳)
 
 include h𝒳
 
@@ -158,12 +161,12 @@ theorem existsUnique_tensorExtension_quasicoherent_of_coherentGeneration
     ∀ (F' : (coherentQuasicoherent B S hS 𝒳).FullSubcategory ⥤
         FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS 𝒴.val.val.p
           𝒴.val.isFiberedInGroupoids) [F'.Additive] [PreservesFiniteColimits F']
-      (hF' : F'.TensorStructure),
+      (hF' : (CategoryTheory.Functor.TensorStructure F')),
       ∃ (F : FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS 𝒳.val.val.p
           𝒳.val.isFiberedInGroupoids ⥤
           FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS 𝒴.val.val.p
             𝒴.val.isFiberedInGroupoids)
-        (e : (coherentQuasicoherent B S hS 𝒳).ι ⋙ F ≅ F') (hF : F.TensorStructure),
+        (e : (coherentQuasicoherent B S hS 𝒳).ι ⋙ F ≅ F') (hF : (CategoryTheory.Functor.TensorStructure F)),
         (F.Additive ∧ PreservesFiniteColimits F ∧ PreservesColimitsOfSize.{u, u} F ∧
           (hF.restrict (coherentQuasicoherent B S hS 𝒳)).IsCompatible hF' e) ∧
         ∀ (G : FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS 𝒳.val.val.p
@@ -174,7 +177,7 @@ theorem existsUnique_tensorExtension_quasicoherent_of_coherentGeneration
             ∀ (e' : (coherentQuasicoherent B S hS 𝒳).ι ⋙ G ≅ F'),
               ∃! φ : F ≅ G, Functor.whiskerLeft (coherentQuasicoherent B S hS 𝒳).ι φ.hom =
                   (e ≪≫ e'.symm).hom ∧
-                ∀ hG : G.TensorStructure,
+                ∀ hG : (CategoryTheory.Functor.TensorStructure G),
                   (hG.restrict (coherentQuasicoherent B S hS 𝒳)).IsCompatible hF' e' →
                     hF.IsCompatible hG φ := by
   intro F' _ _ hF'
@@ -196,7 +199,7 @@ theorem existsUnique_tensorExtension_quasicoherent_of_coherentGeneration
   have := fun M ↦ preservesColimitsOfSize_quasicoherentTensorRight B S hS 𝒳 M
   have := fun M ↦ preservesColimitsOfSize_quasicoherentTensorLeft B S hS 𝒴 M
   have := fun M ↦ preservesColimitsOfSize_quasicoherentTensorRight B S hS 𝒴 M
-  exact ObjectProperty.existsUnique_tensorExtension (coherentQuasicoherent B S hS 𝒳)
+  exact CategoryTheory.ObjectProperty.existsUnique_tensorExtension (coherentQuasicoherent B S hS 𝒳)
     (coherentQuasicoherent_le_isFinitelyPresentable B S hS 𝒳 h𝒳) hgen F' hF'
 
 /-- **Stacks 0GRJ, over the generation of `QCoh(𝒪_𝒳)` by coherent modules (Stacks 0GRF).** Let
@@ -223,13 +226,13 @@ theorem existsUnique_tensorExtension_of_coherentGeneration
     haveI := coherentQuasicoherent_isMonoidal B S hS 𝒴 h𝒴.2.2
     ∀ (F' : (coherentQuasicoherent B S hS 𝒳).FullSubcategory ⥤
         (coherentQuasicoherent B S hS 𝒴).FullSubcategory) [F'.Additive]
-      [PreservesFiniteColimits F'] (hF' : F'.TensorStructure),
+      [PreservesFiniteColimits F'] (hF' : (CategoryTheory.Functor.TensorStructure F')),
       ∃ (F : FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS 𝒳.val.val.p
           𝒳.val.isFiberedInGroupoids ⥤
           FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS 𝒴.val.val.p
             𝒴.val.isFiberedInGroupoids)
         (e : (coherentQuasicoherent B S hS 𝒳).ι ⋙ F ≅ F' ⋙ (coherentQuasicoherent B S hS 𝒴).ι)
-        (hF : F.TensorStructure),
+        (hF : (CategoryTheory.Functor.TensorStructure F)),
         (F.Additive ∧ PreservesFiniteColimits F ∧ PreservesColimitsOfSize.{u, u} F ∧
           (hF.restrict (coherentQuasicoherent B S hS 𝒳)).IsCompatible
             (hF'.compι (coherentQuasicoherent B S hS 𝒴)) e) ∧
@@ -242,7 +245,7 @@ theorem existsUnique_tensorExtension_of_coherentGeneration
                 F' ⋙ (coherentQuasicoherent B S hS 𝒴).ι),
               ∃! φ : F ≅ G, Functor.whiskerLeft (coherentQuasicoherent B S hS 𝒳).ι φ.hom =
                   (e ≪≫ e'.symm).hom ∧
-                ∀ hG : G.TensorStructure,
+                ∀ hG : (CategoryTheory.Functor.TensorStructure G),
                   (hG.restrict (coherentQuasicoherent B S hS 𝒳)).IsCompatible
                     (hF'.compι (coherentQuasicoherent B S hS 𝒴)) e' →
                     hF.IsCompatible hG φ := by
@@ -258,3 +261,4 @@ theorem existsUnique_tensorExtension_of_coherentGeneration
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

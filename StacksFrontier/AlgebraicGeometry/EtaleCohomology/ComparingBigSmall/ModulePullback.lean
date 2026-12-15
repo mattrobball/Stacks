@@ -66,13 +66,15 @@ of site functors are then the triangle identities of that adjunction.
 * [Stacks Project, Tag 04CC](https://stacks.math.columbia.edu/tag/04CC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (T S : B.Scheme) (f : T ⟶ S)
 
@@ -419,3 +421,4 @@ end Square
 end AlgebraicGeometry
 
 end
+end Stacks

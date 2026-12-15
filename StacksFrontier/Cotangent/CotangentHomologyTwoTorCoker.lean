@@ -95,14 +95,14 @@ end MooreZero
 
 section Standard
 
-open CommAlgCat Stacks.Cotangent.TorTwo.Resolution
+open _root_.CommAlgCat Stacks.Cotangent.TorTwo.Resolution
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{max u v} A)
 
 /-- The standard resolution is a resolution. -/
 abbrev stdIsResolution :
-    CommAlgCat.IsResolution A B (standardResolution A B).left (standardResolution A B).hom :=
-  standardResolution_isResolution A B
+    CommAlgCat.IsResolution A B (CommAlgCat.standardResolution A B).left (CommAlgCat.standardResolution A B).hom :=
+  CommAlgCat.standardResolution_isResolution A B
 
 /-- The term `Tor₁^{P_n}(J_n, B)` of `Tor₁^𝒪(𝒥, B̲)` on the standard resolution is the model of
 `Tor₂^{P_n}(B, B)`, as `B`-modules; on elements it is the identity of `Ker(J_n ⊗ J_n → J_n²)`. -/
@@ -114,9 +114,9 @@ def stdTorOneEquiv (n : ℕ) :
   invFun k := (torOneTermEquiv.{u, v} A B (op ⦋n⦌)).symm ⟨k.val, k.property⟩
   map_add' _ _ := rfl
   map_smul' b t := by
-    have : Fact (Function.Surjective (aug (standardResolution A B).hom n)) :=
+    have : Fact (Function.Surjective (aug (CommAlgCat.standardResolution A B).hom n)) :=
       ⟨aug_surjective (stdIsResolution A B) n⟩
-    have hp : standardResolutionAugmentationHom.{u, v} A B (op ⦋n⦌)
+    have hp : CommAlgCat.standardResolutionAugmentationHom.{u, v} A B (op ⦋n⦌)
         (Function.surjInv (aug_surjective (stdIsResolution A B) n) b) = b :=
       Function.surjInv_eq (aug_surjective (stdIsResolution A B) n) b
     exact Subtype.ext (congrArg Subtype.val (torOneTermEquiv_smul.{u, v} A B (op ⦋n⦌) b _ hp t))
@@ -137,8 +137,8 @@ theorem stdTorOneEquiv_face (y : (torOneSimplicialB.{u, v} A B).obj (op ⦋1⦌)
     change (idealTensorIdeal.{u, v} A B).map (SimplexCategory.δ i).op
       (torOneTermEquiv.{u, v} A B (op ⦋1⦌) y).val = _
     induction ((torOneTermEquiv.{u, v} A B (op ⦋1⦌) y).val :
-        augmentationIdeal A B (op ⦋1⦌) ⊗[(standardResolution A B).left.obj (op ⦋1⦌)]
-          augmentationIdeal A B (op ⦋1⦌)) using TensorProduct.inductionOn with
+        CommAlgCat.augmentationIdeal A B (op ⦋1⦌) ⊗[(CommAlgCat.standardResolution A B).left.obj (op ⦋1⦌)]
+          CommAlgCat.augmentationIdeal A B (op ⦋1⦌)) using TensorProduct.inductionOn with
     | tmul a b => rfl
     | add s t hs ht => exact (map_add _ s t).trans ((congrArg₂ (· + ·) hs ht).trans
         (map_add _ s t).symm)
@@ -206,7 +206,7 @@ end Standard
 
 section Main
 
-open CommAlgCat Stacks.Cotangent.TorTwo.Resolution
+open _root_.CommAlgCat Stacks.Cotangent.TorTwo.Resolution
 
 variable {A : Type u} [CommRing A] {B : CommAlgCat.{max u v} A}
   {P : SimplicialObject (CommAlgCat.{max u v} A)}
@@ -222,7 +222,7 @@ cokernels of two resolutions. -/
   Tor₂^{P_n}(B, B) read as Ker(J_n ⊗_{P_n} J_n → J_n²); obtained from Remark 09D5, \
   Stacks.Cotangent.cotangentComplexHomologyTwoLinearIsoTorOne, as the source obtains it"]
 def cotangentHomologyTwoIsoTorTwoCoker (hP : CommAlgCat.IsResolution A B P ε) :
-    (cotangentComplex A B).homology (-2) ≅ torTwoCoker hP :=
+    (CommAlgCat.cotangentComplex A B).homology (-2) ≅ torTwoCoker hP :=
   cotangentComplexHomologyTwoLinearIsoTorOne.{u, v} A B ≪≫ mooreHomologyZeroIso _ ≪≫
     (stdCokerEquiv.{u, v} A B).toModuleIso ≪≫ torTwoCokerIso (stdIsResolution A B) hP
 
@@ -232,7 +232,7 @@ end Main
 
 section Explicit
 
-open CommAlgCat Stacks.Cotangent.TorTwo.Resolution Stacks.Cotangent.TorTwo.Explicit
+open _root_.CommAlgCat Stacks.Cotangent.TorTwo.Resolution Stacks.Cotangent.TorTwo.Explicit
 
 universe x
 
@@ -247,15 +247,15 @@ abbrev explicitIso :=
 /-- The map `Tor₂^{P₀}(B, B) → H^{-2}(L_{B/A})` for the resolution of 09D4: the class in
 `Coker(d₀ - d₁)`, read in `H₂(L_{B/A})` through `cotangentHomologyTwoIsoTorTwoCoker`. -/
 def toHomologyTwo :
-    mulKernel (aug p 0) →ₗ[target p]
-      ((cotangentComplex.{u, max v w x} p.A
+    mulKernel (Explicit.aug p 0) →ₗ[target p]
+      ((CommAlgCat.cotangentComplex.{u, max v w x} p.A
         (Algebra.PolynomialPresentationWithKernelGenerators.Degeneracies.commAlgB p)).homology
           (-2)) :=
-  (explicitIso p).inv.hom ∘ₗ (LinearMap.range (face p)).mkQ
+  (explicitIso p).inv.hom ∘ₗ (LinearMap.range (Explicit.face p)).mkQ
 
 /-- `toHomologyTwo` sends `k` to the image of its class in `Coker(d₀ - d₁)` under the inverse of
 `explicitIso`. -/
-theorem toHomologyTwo_apply (k : mulKernel (aug p 0)) :
+theorem toHomologyTwo_apply (k : mulKernel (Explicit.aug p 0)) :
     toHomologyTwo p k = (explicitIso p).inv.hom (Submodule.Quotient.mk k) := rfl
 
 /-- The map `Tor₂^{P₀}(B, B) → H^{-2}(L_{B/A})` is surjective. -/
@@ -272,12 +272,12 @@ second map is surjective by `toHomologyTwo_surjective`. Both maps are `B`-linear
   resolution of Example 09D4: exactness at Tor₂^{P₀}(B, B), the first map being \
   ā ∧ b̄ ↦ a ⊗ b - b ⊗ a"]
 theorem exact_wedgeAntisymm_toHomologyTwo :
-    Function.Exact (wedgeAntisymm (φ := aug p 0)) (toHomologyTwo p) := by
+    Function.Exact (wedgeAntisymm (φ := Explicit.aug p 0)) (toHomologyTwo p) := by
   intro k
   have hinj : Function.Injective (explicitIso p).inv.hom :=
     (ModuleCat.mono_iff_injective _).1 inferInstance
   rw [toHomologyTwo_apply]
-  change _ ↔ k ∈ LinearMap.range (wedgeAntisymm (φ := aug p 0))
+  change _ ↔ k ∈ LinearMap.range (wedgeAntisymm (φ := Explicit.aug p 0))
   rw [← range_face p, ← Submodule.Quotient.mk_eq_zero]
   exact map_eq_zero_iff _ hinj
 

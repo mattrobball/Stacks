@@ -38,9 +38,10 @@ nothing beyond surjectivity of `A' → A` — not Noetherianness, not finite typ
 * [Stacks Project, Tag 0DYE](https://stacks.math.columbia.edu/tag/0DYE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -282,3 +283,4 @@ public theorem syntomic_quotient_X_sq (A : Type u) [CommRing A] :
 end Deformation
 
 end
+end Stacks

@@ -144,7 +144,7 @@ structure Situation where
   [triangulatedF : F.IsTriangulated]
   /-- The saturated multiplicative system `S`. -/
   S : MorphismProperty D
-  saturatedS : S.IsSaturated
+  saturatedS : (CategoryTheory.MorphismProperty.IsSaturated S)
   [shiftCompatibleS : S.IsCompatibleWithShift ℤ]
   compatibleTriangulationS : S.IsCompatibleWithTriangulation
 
@@ -312,24 +312,24 @@ The shift and isomorphism invariance below are proved on the full-subcategory pr
 /-- The computing condition on `S.Under ⊤ X` gives the same condition on `RightFractions X`. -/
 private lemma rightFractions_of_canonical (X : sit.D)
     (h : ∃ c : Cocone (MorphismProperty.Under.forget sit.S ⊤ X ⋙ Under.forget X ⋙ sit.F),
-      (∃ i r, EssentiallyConstantInd.IsEssentiallyConstantWith _ c i r) ∧
+      (∃ i r, CategoryTheory.EssentiallyConstantInd.IsEssentiallyConstantWith _ c i r) ∧
         IsIso (c.ι.app (MorphismProperty.Under.mk ⊤ (𝟙 X) (MorphismProperty.id_mem sit.S X)))) :
     ∃ c : Cocone (sit.rightDiagram X),
-      (∃ i r, EssentiallyConstantInd.IsEssentiallyConstantWith _ c i r) ∧
+      (∃ i r, CategoryTheory.EssentiallyConstantInd.IsEssentiallyConstantWith _ c i r) ∧
         IsIso (c.ι.app (sit.rightId X)) :=
-  EssentiallyConstantInd.exists_isIso_of_equivalence (sit.rightFractionsEquivCanonical X).functor
+  CategoryTheory.EssentiallyConstantInd.exists_isIso_of_equivalence (sit.rightFractionsEquivCanonical X).functor
     (𝟭 _) (sit.rightDiagramCanonicalIso X ≪≫
       Functor.isoWhiskerLeft _ (Functor.rightUnitor _).symm) (Iso.refl _) h
 
 /-- The computing condition on `RightFractions X` gives the same condition on `S.Under ⊤ X`. -/
 private lemma canonical_of_rightFractions (X : sit.D)
     (h : ∃ c : Cocone (sit.rightDiagram X),
-      (∃ i r, EssentiallyConstantInd.IsEssentiallyConstantWith _ c i r) ∧
+      (∃ i r, CategoryTheory.EssentiallyConstantInd.IsEssentiallyConstantWith _ c i r) ∧
         IsIso (c.ι.app (sit.rightId X))) :
     ∃ c : Cocone (MorphismProperty.Under.forget sit.S ⊤ X ⋙ Under.forget X ⋙ sit.F),
-      (∃ i r, EssentiallyConstantInd.IsEssentiallyConstantWith _ c i r) ∧
+      (∃ i r, CategoryTheory.EssentiallyConstantInd.IsEssentiallyConstantWith _ c i r) ∧
         IsIso (c.ι.app (MorphismProperty.Under.mk ⊤ (𝟙 X) (MorphismProperty.id_mem sit.S X))) :=
-  EssentiallyConstantInd.exists_isIso_of_equivalence (sit.rightFractionsEquivCanonical X).inverse
+  CategoryTheory.EssentiallyConstantInd.exists_isIso_of_equivalence (sit.rightFractionsEquivCanonical X).inverse
     (𝟭 _) ((Functor.leftUnitor _).symm ≪≫
       Functor.isoWhiskerRight (sit.rightFractionsEquivCanonical X).counitIso.symm _ ≪≫
       Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _
@@ -339,24 +339,24 @@ private lemma canonical_of_rightFractions (X : sit.D)
 /-- The computing condition on `S.Over ⊤ X` gives the same condition on `LeftFractions X`. -/
 private lemma leftFractions_of_canonical (X : sit.D)
     (h : ∃ c : Cone (MorphismProperty.Over.forget sit.S ⊤ X ⋙ Over.forget X ⋙ sit.F),
-      (∃ i r, EssentiallyConstantPro.IsEssentiallyConstantWith _ c i r) ∧
+      (∃ i r, CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith _ c i r) ∧
         IsIso (c.π.app (MorphismProperty.Over.mk ⊤ (𝟙 X) (MorphismProperty.id_mem sit.S X)))) :
     ∃ c : Cone (sit.leftDiagram X),
-      (∃ i r, EssentiallyConstantPro.IsEssentiallyConstantWith _ c i r) ∧
+      (∃ i r, CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith _ c i r) ∧
         IsIso (c.π.app (sit.leftId X)) :=
-  EssentiallyConstantPro.exists_isIso_of_equivalence (sit.leftFractionsEquivCanonical X).functor
+  CategoryTheory.EssentiallyConstantPro.exists_isIso_of_equivalence (sit.leftFractionsEquivCanonical X).functor
     (𝟭 _) (Functor.isoWhiskerLeft _ (Functor.rightUnitor _) ≪≫
       (sit.leftDiagramCanonicalIso X).symm) (Iso.refl _) h
 
 /-- The computing condition on `LeftFractions X` gives the same condition on `S.Over ⊤ X`. -/
 private lemma canonical_of_leftFractions (X : sit.D)
     (h : ∃ c : Cone (sit.leftDiagram X),
-      (∃ i r, EssentiallyConstantPro.IsEssentiallyConstantWith _ c i r) ∧
+      (∃ i r, CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith _ c i r) ∧
         IsIso (c.π.app (sit.leftId X))) :
     ∃ c : Cone (MorphismProperty.Over.forget sit.S ⊤ X ⋙ Over.forget X ⋙ sit.F),
-      (∃ i r, EssentiallyConstantPro.IsEssentiallyConstantWith _ c i r) ∧
+      (∃ i r, CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith _ c i r) ∧
         IsIso (c.π.app (MorphismProperty.Over.mk ⊤ (𝟙 X) (MorphismProperty.id_mem sit.S X))) :=
-  EssentiallyConstantPro.exists_isIso_of_equivalence (sit.leftFractionsEquivCanonical X).inverse
+  CategoryTheory.EssentiallyConstantPro.exists_isIso_of_equivalence (sit.leftFractionsEquivCanonical X).inverse
     (𝟭 _) (Functor.isoWhiskerLeft _ ((Functor.rightUnitor _) ≪≫ sit.leftDiagramCanonicalIso X) ≪≫
       (Functor.associator _ _ _).symm ≪≫
       Functor.isoWhiskerRight (sit.leftFractionsEquivCanonical X).counitIso _ ≪≫

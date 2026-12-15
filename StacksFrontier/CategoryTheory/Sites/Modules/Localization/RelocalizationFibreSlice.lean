@@ -35,7 +35,8 @@ is the naturality of the two comparisons together with `Equivalence.unit_inverse
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -134,3 +135,4 @@ theorem functor_map_relocalizationFibreIso_hom_app_comp_counit (a : H ⟶ K) (S 
     (localizationEquivalence X H).counitIso.hom.app ((Over.pullback a).obj S)) hinner
 
 end AlgebraicGeometry.RingedSite
+end Stacks

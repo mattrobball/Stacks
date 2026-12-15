@@ -252,7 +252,7 @@ dimension. -/
 @[stacks 00P0 "The transcendence degree is compared through `Cardinal.toENat`, the field of
 fractions is an abstract `IsFractionRing` and the local ring an abstract
 `IsLocalization.AtPrime`. See the module docstring.", ega "IV 5.5.8" "special case"]
-public theorem ringKrullDim_eq_trdeg_and_ringKrullDim_localization_eq_trdeg
+public theorem _root_.Stacks.ringKrullDim_eq_trdeg_and_ringKrullDim_localization_eq_trdeg
     (k : Type u) [Field k] (S : Type v) [CommRing S] [IsDomain S] [Algebra k S]
     [Algebra.FiniteType k S] (K : Type w) [Field K] [Algebra S K] [IsFractionRing S K]
     [Algebra k K] [IsScalarTower k S K] :
@@ -531,7 +531,7 @@ steps covering pairs — has length `dim S`. -/
 ring at `𝔪`; the source's \"in words\" clause is kept as a second conjunct, a maximal chain of
 primes being a `RelSeries` for the covering relation `⋖` on `PrimeSpectrum S` whose head is
 minimal and whose last is maximal. See the module docstring."]
-public theorem ringKrullDim_eq_height_of_isMaximal_and_length_eq_ringKrullDim (k : Type*)
+public theorem _root_.Stacks.Algebra.FiniteType.ringKrullDim_eq_height_of_isMaximal_and_length_eq_ringKrullDim (k : Type*)
     [Field k] (S : Type*) [CommRing S] [IsDomain S] [Algebra k S] [Algebra.FiniteType k S] :
     (∀ (𝔪 : Ideal S) [𝔪.IsMaximal], ringKrullDim S = (𝔪.height : WithBot ℕ∞)) ∧
       ∀ s : RelSeries {(p, q) : PrimeSpectrum S × PrimeSpectrum S | p ⋖ q},

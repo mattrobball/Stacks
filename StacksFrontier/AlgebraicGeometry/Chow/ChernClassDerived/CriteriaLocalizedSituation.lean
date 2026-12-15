@@ -30,7 +30,7 @@ identity envelope; (d) by clauses (3) and (5).
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.StrictlyPerfect
 
 universe u
 
@@ -65,7 +65,7 @@ theorem LocalizedSituation.hasDefinedChernClasses (S : LocalizedSituation.{u}) :
   rcases S.finiteness with h | h | ⟨P, hP, ⟨e⟩⟩ | ⟨X', a', g, E', ha', -, hE', hi, hX'⟩
   · exact hasDefinedChernClasses_of_compactSpace S.base S.a S.E S.perfect
   · exact hasDefinedChernClasses_of_isCompact_irreducibleComponents S.base S.a h S.E S.perfect
-  · exact hasDefinedChernClasses_of_envelope (𝟙 S.X) ⟨inferInstance, isCompletelyDecomposed_id _⟩
+  · exact hasDefinedChernClasses_of_envelope (𝟙 S.X) ⟨inferInstance, AlgebraicGeometry.isCompletelyDecomposed_id _⟩
       S.E P hP ⟨(Cohomology.DerivedPullbackAlongIso.derivedPullbackIdIso
         S.X.toRingedSpace).app S.E ≪≫ e.symm⟩
   · exact hasDefinedChernClasses_of_derivedPullback_of_isCompact S.base a' g E' hE' hX' S.E hi

@@ -109,14 +109,16 @@ above and state no tag in full. [Stacks, Tag 0999] is carried by the predicate i
 * [Stacks Project, Tag 099F](https://stacks.math.columbia.edu/tag/099F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped IsMulCommutative
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] linearCatCenterRingSheaf
   isMulCommutative_over overCatCenterLinear
@@ -129,7 +131,7 @@ variable (X : RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-  {r : ℕ} (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  {r : ℕ} (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 attribute [local instance] hasProductsOfShape_nat_derivedCategory
 
@@ -204,3 +206,4 @@ theorem isDerivedComplete_idealOfGlobalSections_iff_forall_memVanishingIdeal_pro
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -122,10 +122,10 @@ names. -/
 public theorem isPrincipal_of_codimension_one_of_associatedPrimes_height_eq_one
     (R : Type u) [CommRing R] [IsDomain R] [IsNoetherianRing R]
     [UniqueFactorizationMonoid R] (n : ℕ) {Z : Scheme.{u}}
-    (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R))
+    (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R))
     [IsClosedImmersion i] (_hno : HasNoEmbeddedPoints Z)
     (_hcodim : ∀ W ∈ irreducibleComponents Z, ∀ x : Z,
-      IsGenericPoint x W → codimension (IrreducibleCloseds.closureSingleton (i x)) = 1)
+      IsGenericPoint x W → codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton (i x)) = 1)
     (hassoc : ∀ p ∈ Submodule.associatedPrimes
         (idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) i),
       p.height = 1) :
@@ -141,10 +141,10 @@ which is the reading of "every irreducible component has codimension one". -/
 public theorem isPrincipal_of_codimension_one_of_isUnmixed_of_minimalPrimes_height_eq_one
     (R : Type u) [CommRing R] [IsDomain R] [IsNoetherianRing R]
     [UniqueFactorizationMonoid R] (n : ℕ) {Z : Scheme.{u}}
-    (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R))
+    (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R))
     [IsClosedImmersion i] (_hno : HasNoEmbeddedPoints Z)
     (_hcodim : ∀ W ∈ irreducibleComponents Z, ∀ x : Z,
-      IsGenericPoint x W → codimension (IrreducibleCloseds.closureSingleton (i x)) = 1)
+      IsGenericPoint x W → codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton (i x)) = 1)
     (hunmixed : ∀ p ∈ Submodule.associatedPrimes
         (idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) i),
       p ∈ (idealOfClosedSubscheme
@@ -162,7 +162,7 @@ the first ingredient of the usual reading of the tag, that `Z` is cut out by one
 equation. -/
 public theorem idealOfClosedSubscheme_isHomogeneous_mvPolynomial
     (R : Type u) [CommRing R] (n : ℕ) {Z : Scheme.{u}}
-    (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R))
+    (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R))
     [IsClosedImmersion i] :
     (idealOfClosedSubscheme
         (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) i).IsHomogeneous

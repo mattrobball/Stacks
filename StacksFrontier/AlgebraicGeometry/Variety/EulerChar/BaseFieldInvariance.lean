@@ -38,35 +38,37 @@ search from the cartesian square alone.
 * [Stacks Project, Tag 0EBF](https://stacks.math.columbia.edu/tag/0EBF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (k k' : Type u) [Field k] [Field k'] [Algebra k k'] {X' X : Scheme.{u}}
-  (g' : X' ⟶ X) (f' : X' ⟶ Spec (.of k')) (f : X ⟶ Spec (.of k))
+variable (k k' : Type u) [Field k] [Field k'] [Algebra k k'] {X' X : AlgebraicGeometry.Scheme.{u}}
+  (g' : X' ⟶ X) (f' : X' ⟶ AlgebraicGeometry.Spec (.of k')) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- A base change of a proper morphism along an extension of the ground field is proper. -/
 public theorem isProper_of_isPullback_specMapAlgebraMap
-    (h : IsPullback g' f' f (specMapAlgebraMap k k')) [IsProper f] : IsProper f' :=
-  MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsProper) h inferInstance
+    (h : IsPullback g' f' f (specMapAlgebraMap k k')) [AlgebraicGeometry.IsProper f] : AlgebraicGeometry.IsProper f' :=
+  MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.IsProper) h inferInstance
 
 /-- A base change of a proper scheme over a field along an extension of that field is locally
 Noetherian, being of finite type over a field. -/
 @[ega "IV 6.7.1" "X proper over k"]
 public theorem isLocallyNoetherian_of_isPullback_specMapAlgebraMap
-    (h : IsPullback g' f' f (specMapAlgebraMap k k')) [IsProper f] : IsLocallyNoetherian X' :=
+    (h : IsPullback g' f' f (specMapAlgebraMap k k')) [AlgebraicGeometry.IsProper f] : AlgebraicGeometry.IsLocallyNoetherian X' :=
   have := isProper_of_isPullback_specMapAlgebraMap k k' g' f' f h
-  LocallyOfFiniteType.isLocallyNoetherian f'
+  AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f'
 
 /-- The pullback of a coherent module to a base change of a proper scheme over a field along an
 extension of that field is coherent. -/
 public theorem isCoherent_pullback_of_isPullback_specMapAlgebraMap
-    (h : IsPullback g' f' f (specMapAlgebraMap k k')) [IsProper f] (F : X.Modules)
-    [F.IsCoherent] : ((Scheme.Modules.pullback g').obj F).IsCoherent :=
+    (h : IsPullback g' f' f (specMapAlgebraMap k k')) [AlgebraicGeometry.IsProper f] (F : X.Modules)
+    [(Root.SheafOfModules.IsCoherent F)] : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F)) :=
   have := isLocallyNoetherian_of_isPullback_specMapAlgebraMap k k' g' f' f h
   isCoherent_pullback g' F
 
@@ -76,30 +78,31 @@ let `ℱ'` be the pullback of `ℱ` to a base change `X'` of `X` to `k'`. Then
 `χ(X, ℱ) = χ(X', ℱ')`. -/
 @[stacks 08AB, ega "III 7.9.7" "special case"]
 public theorem eulerCharacteristic_baseChange_field
-    (h : IsPullback g' f' f (specMapAlgebraMap k k')) [IsProper f] (F : X.Modules)
-    [F.IsCoherent] :
+    (h : IsPullback g' f' f (specMapAlgebraMap k k')) [AlgebraicGeometry.IsProper f] (F : X.Modules)
+    [(Root.SheafOfModules.IsCoherent F)] :
     eulerCharacteristic k f F =
       @eulerCharacteristic k' _ X' f' (isProper_of_isPullback_specMapAlgebraMap k k' g' f' f h)
-        ((Scheme.Modules.pullback g').obj F)
+        ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F)
         (isCoherent_pullback_of_isPullback_specMapAlgebraMap k k' g' f' f h F) :=
   have := isProper_of_isPullback_specMapAlgebraMap k k' g' f' f h
   have := isCoherent_pullback_of_isPullback_specMapAlgebraMap k k' g' f' f h F
   have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   (eulerCharacteristic_eq_of_finrank_cohomologyOverField_eq k k' f F f'
-    ((Scheme.Modules.pullback g').obj F)
+    ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F)
     fun n => finrank_cohomologyOverField_baseChange_field k k' g' f' f h F n).symm
 
 /-- **The Euler characteristic is unchanged by extension of the ground field**, for the
 canonical base change `X' = X ×_{Spec k} Spec k'`. -/
-public theorem eulerCharacteristic_pullback_specMapAlgebraMap [IsProper f] (F : X.Modules)
-    [F.IsCoherent] :
+public theorem eulerCharacteristic_pullback_specMapAlgebraMap [AlgebraicGeometry.IsProper f] (F : X.Modules)
+    [(Root.SheafOfModules.IsCoherent F)] :
     eulerCharacteristic k f F =
-      @eulerCharacteristic k' _ (pullback f (specMapAlgebraMap k k'))
+      @eulerCharacteristic k' _ (Limits.pullback f (specMapAlgebraMap k k'))
         (pullback.snd f (specMapAlgebraMap k k')) inferInstance
-        ((Scheme.Modules.pullback (pullback.fst f (specMapAlgebraMap k k'))).obj F)
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (specMapAlgebraMap k k'))).obj F)
         (isCoherent_pullback (pullback.fst f (specMapAlgebraMap k k')) F) :=
   eulerCharacteristic_baseChange_field k k' _ _ f (IsPullback.of_hasPullback f _) F
 
 end AlgebraicGeometry
 
 end
+end Stacks

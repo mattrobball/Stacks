@@ -23,31 +23,33 @@ and its functor of points is representable by that object.
 * [Stacks Project, Tag 07SQ](https://stacks.math.columbia.edu/tag/07SQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A scheme contained in a big fppf site, as an object of the big fppf category over a terminal
 base: its structure morphism is the unique one. -/
-def schemePointsObj (hterminal : IsTerminal S) {T : Scheme.{u}} (hT : B.Contains T) :
+def schemePointsObj (hterminal : IsTerminal S) {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) :
     BigFppfOver B S hS :=
   BigFppfOver.mk B S hS hT (hterminal.from T)
 
 /-- The underlying scheme of `schemePointsObj B S hS hterminal hT` is `T`. -/
 @[simp]
-theorem toScheme_obj_schemePointsObj (hterminal : IsTerminal S) {T : Scheme.{u}}
+theorem toScheme_obj_schemePointsObj (hterminal : IsTerminal S) {T : AlgebraicGeometry.Scheme.{u}}
     (hT : B.Contains T) :
     (BigFppfOver.toScheme B S hS).obj (schemePointsObj B S hS hterminal hT) = T :=
   rfl
 
 /-- **Over a terminal base the functor of points of a contained scheme is representable.** -/
-def schemePointsIsoYoneda (hterminal : IsTerminal S) {T : Scheme.{u}} (hT : B.Contains T) :
+def schemePointsIsoYoneda (hterminal : IsTerminal S) {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) :
     schemePoints B S hS T ≅ yoneda.obj (schemePointsObj B S hS hterminal hT) :=
   haveI := isIso_schemePointsUnit B S hS hterminal (schemePointsObj B S hS hterminal hT)
   (asIso (schemePointsUnit B S hS (schemePointsObj B S hS hterminal hT))).symm
@@ -55,3 +57,4 @@ def schemePointsIsoYoneda (hterminal : IsTerminal S) {T : Scheme.{u}} (hT : B.Co
 end AlgebraicGeometry.Space
 
 end
+end Stacks

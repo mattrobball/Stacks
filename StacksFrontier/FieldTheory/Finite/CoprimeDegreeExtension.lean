@@ -25,6 +25,7 @@ ground field ("choose an integer `n ≫ 0` prime to `d`"), and again in Stacks R
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open Module
@@ -49,3 +50,4 @@ theorem FiniteField.exists_finrank_coprime_lt_card (k : Type u) [Field k] [Finit
     calc N < n := by omega
       _ < 2 ^ n := Nat.lt_two_pow_self
       _ ≤ Nat.card k ^ n := Nat.pow_le_pow_left Finite.one_lt_card n
+end Stacks

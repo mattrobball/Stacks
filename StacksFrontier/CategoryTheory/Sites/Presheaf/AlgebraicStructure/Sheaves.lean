@@ -133,13 +133,15 @@ pullback of sheaves of algebraic structures commutes with taking the underlying 
 -/
 
 
+namespace Stacks
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 section
 
 universe w w' v v' u w'' v'' u₁ u₂ u₃ u₄ v₁ v₂ v₃ v₄
-open CategoryTheory Limits
-open CategoryTheory Limits _root_.CategoryTheory.Functor
+open CategoryTheory _root_.CategoryTheory Limits
+open CategoryTheory _root_.CategoryTheory Limits _root_.CategoryTheory.Functor _root_.Stacks.CategoryTheory.Functor
 
 namespace Stacks.AlgebraicStructure.SheafPullback
 
@@ -415,10 +417,10 @@ public theorem isIso_mateEquiv_sheafAdjunctionContinuous {C : Type u} [SmallCate
           (TwoSquare.mk (u.sheafPushforwardContinuous A J K) (sheafCompose K s) (sheafCompose J s)
             (u.sheafPushforwardContinuous B J K) (𝟙 _))) := by
   refine
-    isIso_mateEquiv_symm_natTrans _ (sheafPullbackConstruction.sheafAdjunctionContinuous u A J K) _
+    Stacks.AlgebraicStructure.SheafPullback.isIso_mateEquiv_symm_natTrans _ (sheafPullbackConstruction.sheafAdjunctionContinuous u A J K) _
       (sheafPullbackConstruction.sheafAdjunctionContinuous u B J K) _ ?_
-  rw [mateEquiv_symm_eq u J K s]
-  exact inferInstanceAs (IsIso (middleIso u J K s).hom)
+  rw [Stacks.AlgebraicStructure.SheafPullback.mateEquiv_symm_eq u J K s]
+  exact inferInstanceAs (IsIso (Stacks.AlgebraicStructure.SheafPullback.middleIso u J K s).hom)
 
 end
 
@@ -506,12 +508,13 @@ functors are pinned as postcomposition, so a structure `M` is sent to `M ⋙ f�
 
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Adjunction
 
 section
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
-open CategoryTheory Limits
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory Limits
+open CategoryTheory _root_.CategoryTheory
 
 namespace Stacks.AlgebraicStructure.ToposAdjoint
 
@@ -558,11 +561,12 @@ public noncomputable def leftExactWhiskerRight (T : Type u₁) [Category.{v₁} 
     (LeftExactFunctor.whiskeringRight T E E').obj f ⊣
       (LeftExactFunctor.whiskeringRight T E' E).obj g :=
   (Adjunction.whiskerRight T adj).restrictFullyFaithful (LeftExactFunctor.fullyFaithful T E)
-    (LeftExactFunctor.fullyFaithful T E') (forgetCompWhiskeringRightIso T f)
-    (forgetCompWhiskeringRightIso T g)
+    (LeftExactFunctor.fullyFaithful T E') (Stacks.AlgebraicStructure.ToposAdjoint.forgetCompWhiskeringRightIso T f)
+    (Stacks.AlgebraicStructure.ToposAdjoint.forgetCompWhiskeringRightIso T g)
 
 end
 
 end
 
 end CategoryTheory.Adjunction
+end Stacks

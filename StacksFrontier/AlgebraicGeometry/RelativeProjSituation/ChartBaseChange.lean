@@ -102,7 +102,7 @@ public def mulPowPiece (n m : ℕ) (_ : n ≤ m) :
     ↥(gradePieceSubmodule 𝒞 (n • d)) →ₗ[↥(𝒞 0)] ↥(gradePieceSubmodule 𝒞 (m • d)) where
   toFun y := ⟨a ^ (m - n) * y, by
     rcases Nat.le_total n m with h | h
-    · have := Away.pow_mul_mem 𝒞 ha (mem_of_gradePiece 𝒞 y) (m - n)
+    · have := HomogeneousLocalization.Away.pow_mul_mem 𝒞 ha (mem_of_gradePiece 𝒞 y) (m - n)
       rwa [Nat.add_sub_cancel' h] at this
     · rw [Nat.sub_eq_zero_of_le h, pow_zero, one_mul]
       exact (Nat.le_antisymm h (by omega) ▸ mem_of_gradePiece 𝒞 y : (y : A) ∈ 𝒞 (m • d))⟩
@@ -120,7 +120,7 @@ public def mulPowPiece (n m : ℕ) (_ : n ≤ m) :
 public theorem awayMk_mulPowPiece (n m : ℕ) (h : n ≤ m)
     (y : ↥(gradePieceSubmodule 𝒞 (n • d))) :
     awayMk 𝒞 ha m (mulPowPiece 𝒞 ha n m h y) = awayMk 𝒞 ha n y :=
-  Away.mk_eq_mk_of_le 𝒞 ha h (y : A) (mem_of_gradePiece 𝒞 y) _
+  HomogeneousLocalization.Away.mk_eq_mk_of_le 𝒞 ha h (y : A) (mem_of_gradePiece 𝒞 y) _
 
 end OneRing
 
@@ -265,7 +265,7 @@ public theorem awayTensorLift_bijective :
   · refine (injective_iff_map_eq_zero _).mpr fun w hw => ?_
     obtain ⟨n, u, rfl⟩ := exists_lTensor ha w
     rw [awayTensorLift_lTensor f halg ha hf hmap] at hw
-    obtain ⟨k, hk⟩ := (Away.mk_eq_zero_iff ℬ (f.map_mem ha) n
+    obtain ⟨k, hk⟩ := (HomogeneousLocalization.Away.mk_eq_zero_iff ℬ (f.map_mem ha) n
       ((hf (n • d)).equiv u : B) (mem_of_gradePiece ℬ _)).mp hw
     have hzero : mulPowPiece ℬ (f.map_mem ha) n (n + k) (Nat.le_add_right n k)
         ((hf (n • d)).equiv u) = 0 := by

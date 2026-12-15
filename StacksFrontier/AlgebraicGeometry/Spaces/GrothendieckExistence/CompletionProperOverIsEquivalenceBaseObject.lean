@@ -23,30 +23,32 @@ ideal `I ⊆ A` and the sheaf of ideals `AlgebraicGeometry.Space.C1573.baseIdeal
   `CompletionProperOverIsEquivalence (baseObject A B hA) J f`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 section Completion
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- Completion functors on modules with support proper over `Y`, along equal sheaves of ideals,
 are equivalences together. -/
 theorem isEquivalence_completionFunctorProperOver_congr
     [Fact (HasEtaleLocalProperty B S hS X.obj
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T))]
+      (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T))]
     (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f.hom)
     {𝓘 𝓙 : (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedSite B S hS X.obj X.property).O))).Submodule} (h : 𝓘 = 𝓙)
-    (h𝓘 : 𝓘.toSheafOfModules.IsQuasicoherentOnSite)
-    (h𝓙 : 𝓙.toSheafOfModules.IsQuasicoherentOnSite) :
+    (h𝓘 : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules))
+    (h𝓙 : (SheafOfModules.IsQuasicoherentOnSite 𝓙.toSheafOfModules)) :
     (completionFunctorProperOver B S hS X.obj Y.obj X.property Y.property f.hom hf 𝓘
         h𝓘).IsEquivalence ↔
       (completionFunctorProperOver B S hS X.obj Y.obj X.property Y.property f.hom hf 𝓙
@@ -66,16 +68,16 @@ the base object of the big fppf site over `Spec A`.**  For a Noetherian ring `A`
 complete and `f` is separated of finite type, then completion along `J 𝒪_X` is an equivalence
 `Coh_{support proper over A}(𝒪_X) ⥤ Coh_{support proper over A}(X, J 𝒪_X)`. -/
 theorem completionProperOverIsEquivalence_baseObject (A : Type u) [CommRing A]
-    [IsNoetherianRing A] (hA : B.Contains (Spec (.of A)))
-    [IsAffine ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj (baseObject A B hA))]
+    [IsNoetherianRing A] (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj (baseObject A B hA))]
     [_root_.AlgebraicGeometry.IsLocallyNoetherian
-      ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj (baseObject A B hA))]
-    (J : Ideal Γ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj (baseObject A B hA), ⊤))
-    {X : AlgebraicSpaces B (Spec (.of A)) hA} (f : X ⟶ schemeSpace (baseObject A B hA)) :
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj (baseObject A B hA))]
+    (J : Ideal Γ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj (baseObject A B hA), ⊤))
+    {X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA} (f : X ⟶ schemeSpace (baseObject A B hA)) :
     CompletionProperOverIsEquivalence (baseObject A B hA) J f := by
   intro hJ hsep hft
-  let e : A ≃+* Γ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj (baseObject A B hA), ⊤) :=
-    (Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv
+  let e : A ≃+* Γ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj (baseObject A B hA), ⊤) :=
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv
   have : IsAdicComplete (J.comap e.toRingHom) A := by
     refine (IsAdicComplete.congr_ringEquiv (J.comap e.toRingHom) e).1 ?_
     convert hJ using 1
@@ -99,3 +101,4 @@ end BaseObject
 end AlgebraicGeometry.Space.C1573
 
 end
+end Stacks

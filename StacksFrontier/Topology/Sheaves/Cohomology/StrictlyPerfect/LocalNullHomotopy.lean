@@ -86,12 +86,12 @@ universe u
 /-- **The finite free module of rank `n` is a free sheaf of modules.** `finiteFree X n` is the
 biproduct of `n` copies of the structure sheaf and `SheafOfModules.free I` is the coproduct of
 `I` copies of the unit; the two agree for `I = ULift (Fin n)`. -/
-noncomputable def finiteFreeIsoFree (X : AlgebraicGeometry.RingedSpace.{u, u}) (n : ℕ) :
-    finiteFree X n ≅ free (R := structureSheafOfRings X) (ULift.{u} (Fin n)) := by
-  change (⨁ fun _ : Fin n => unit (structureSheafOfRings X)) ≅
-    ∐ (fun _ : ULift.{u} (Fin n) => unit (structureSheafOfRings X))
+noncomputable def _root_.Stacks.StrictlyPerfect.finiteFreeIsoFree (X : AlgebraicGeometry.RingedSpace.{u, u}) (n : ℕ) :
+    Stacks.StrictlyPerfect.finiteFree X n ≅ free (R := Stacks.StrictlyPerfect.structureSheafOfRings X) (ULift.{u} (Fin n)) := by
+  change (⨁ fun _ : Fin n => unit (Stacks.StrictlyPerfect.structureSheafOfRings X)) ≅
+    ∐ (fun _ : ULift.{u} (Fin n) => unit (Stacks.StrictlyPerfect.structureSheafOfRings X))
   exact (biproduct.whiskerEquiv
-    (g := fun _ : ULift.{u} (Fin n) => unit (structureSheafOfRings X))
+    (g := fun _ : ULift.{u} (Fin n) => unit (Stacks.StrictlyPerfect.structureSheafOfRings X))
     Equiv.ulift.symm (fun _ => Iso.refl _)).trans (biproduct.isoCoproduct _)
 
 end StrictlyPerfect
@@ -164,36 +164,36 @@ modules.** The restriction functor carries the retract exhibiting `E` as a summa
 `O_X^{⊕ n}` to a retract of the restriction of `O_X^{⊕ n}`, which is the free sheaf of modules
 on `ULift (Fin n)` over the restricted sheaf of rings by `StrictlyPerfect.finiteFreeIsoFree`
 and `SheafOfModules.overFunctorFreeIso`. -/
-lemma exists_retract_free_of_isDirectSummand (E : OXMod.{u, u} X)
-    (hE : IsDirectSummandOfFiniteFree E) (U : Opens X.carrier) :
-    ∃ n : ℕ, Nonempty (Retract ((overFunctor.{u} (structureSheafOfRings X) U).obj E)
-      (free (R := (structureSheafOfRings X).over U) (ULift.{u} (Fin n)))) := by
-  obtain ⟨n, ⟨ρ⟩⟩ := (isDirectSummandOfFiniteFree_iff_retract E).mp hE
-  exact ⟨n, ⟨(ρ.map (overFunctor.{u} (structureSheafOfRings X) U)).trans
-    (((overFunctor.{u} (structureSheafOfRings X) U).mapIso (finiteFreeIsoFree X n)).trans
-      (overFunctorFreeIso (structureSheafOfRings X) U (ULift.{u} (Fin n))).symm).retract⟩⟩
+lemma exists_retract_free_of_isDirectSummand (E : StrictlyPerfect.OXMod.{u, u} X)
+    (hE : StrictlyPerfect.IsDirectSummandOfFiniteFree E) (U : Opens X.carrier) :
+    ∃ n : ℕ, Nonempty (Retract ((overFunctor.{u} (StrictlyPerfect.structureSheafOfRings X) U).obj E)
+      (free (R := (StrictlyPerfect.structureSheafOfRings X).over U) (ULift.{u} (Fin n)))) := by
+  obtain ⟨n, ⟨ρ⟩⟩ := (StrictlyPerfect.isDirectSummandOfFiniteFree_iff_retract E).mp hE
+  exact ⟨n, ⟨(ρ.map (overFunctor.{u} (StrictlyPerfect.structureSheafOfRings X) U)).trans
+    (((overFunctor.{u} (StrictlyPerfect.structureSheafOfRings X) U).mapIso (StrictlyPerfect.finiteFreeIsoFree X n)).trans
+      (Stacks.SheafOfModules.overFunctorFreeIso (StrictlyPerfect.structureSheafOfRings X) U (ULift.{u} (Fin n))).symm).retract⟩⟩
 
 /-- Restriction of complexes of `O_X`-modules to the slice over an open set `U`. -/
 noncomputable abbrev restr (X : AlgebraicGeometry.RingedSpace.{u, u}) (U : Opens X.carrier) :
-    CochainComplex (OXMod.{u, u} X) ℤ ⥤
-      CochainComplex (SheafOfModules.{u} ((structureSheafOfRings X).over U)) ℤ :=
-  (overFunctor.{u} (structureSheafOfRings X) U).mapHomologicalComplex (ComplexShape.up ℤ)
+    CochainComplex (StrictlyPerfect.OXMod.{u, u} X) ℤ ⥤
+      CochainComplex (SheafOfModules.{u} ((StrictlyPerfect.structureSheafOfRings X).over U)) ℤ :=
+  (overFunctor.{u} (StrictlyPerfect.structureSheafOfRings X) U).mapHomologicalComplex (ComplexShape.up ℤ)
 
 /-- **The invariant of the induction proving Tag 08C7.** Over the open set `U` there is a
 null-homotopic map `ψ` between the restrictions of `E` and `F` which agrees with the restriction
 of `α` in every degree above `n`. -/
-def HasNullHomotopyAbove {E F : CochainComplex (OXMod.{u, u} X) ℤ} (α : E ⟶ F)
+def HasNullHomotopyAbove {E F : CochainComplex (StrictlyPerfect.OXMod.{u, u} X) ℤ} (α : E ⟶ F)
     (U : Opens X.carrier) (n : ℤ) : Prop :=
   ∃ ψ : (restr X U).obj E ⟶ (restr X U).obj F, Nonempty (Homotopy ψ 0) ∧
     ∀ i : ℤ, n < i → ((restr X U).map α).f i = ψ.f i
 
-variable {E F : CochainComplex (OXMod.{u, u} X) ℤ} (α : E ⟶ F)
+variable {E F : CochainComplex (StrictlyPerfect.OXMod.{u, u} X) ℤ} (α : E ⟶ F)
 
 /-- Any two maps out of the restriction of a zero module to a slice are equal. -/
-private theorem overFunctor_hom_ext_of_isZero {Z : OXMod.{u, u} X} (hZ : IsZero Z)
-    (U : Opens X.carrier) {W : SheafOfModules.{u} ((structureSheafOfRings X).over U)}
-    (f g : (overFunctor.{u} (structureSheafOfRings X) U).obj Z ⟶ W) : f = g :=
-  ((overFunctor.{u} (structureSheafOfRings X) U).map_isZero hZ).eq_of_src _ _
+private theorem overFunctor_hom_ext_of_isZero {Z : StrictlyPerfect.OXMod.{u, u} X} (hZ : IsZero Z)
+    (U : Opens X.carrier) {W : SheafOfModules.{u} ((StrictlyPerfect.structureSheafOfRings X).over U)}
+    (f g : (overFunctor.{u} (StrictlyPerfect.structureSheafOfRings X) U).obj Z ⟶ W) : f = g :=
+  ((overFunctor.{u} (StrictlyPerfect.structureSheafOfRings X) U).map_isZero hZ).eq_of_src _ _
 
 /-- **The shrinking step.** Suppose `α` admits a null-homotopic comparison map over `U` in
 every degree above `m`. Then, after shrinking `U` to a smaller neighbourhood `V` of `x`, it
@@ -207,7 +207,7 @@ lies in one of the open sets of that sieve. Transporting `ψ` to `V` with
 `SheafOfModules.overFunctorMapHomologicalComplex` and adding the null-homotopic map built from
 the single morphism `h` gives the new comparison map; the added map vanishes in all degrees
 above `m` and contributes exactly `β` in degree `m`. -/
-lemma step (a : ℤ) (hE : ∀ i : ℤ, IsDirectSummandOfFiniteFree (E.X i))
+lemma step (a : ℤ) (hE : ∀ i : ℤ, StrictlyPerfect.IsDirectSummandOfFiniteFree (E.X i))
     (hE₀ : ∀ i : ℤ, i < a → IsZero (E.X i))
     (hF : ∀ i : ℤ, a ≤ i → IsZero (F.homology i))
     (x : X.carrier) (m : ℤ) {U : Opens X.carrier} (hxU : x ∈ U)
@@ -233,9 +233,9 @@ lemma step (a : ℤ) (hE : ∀ i : ℤ, IsDirectSummandOfFiniteFree (E.X i))
   obtain ⟨V, g, hSg, hxV⟩ := hS x hxU
   obtain ⟨h', hh'⟩ := hlift g hSg
   refine ⟨V, hxV, ?_⟩
-  let Ψ := (overMap.{u} (structureSheafOfRings X) g).mapHomologicalComplex (ComplexShape.up ℤ)
-  let e := overFunctorMapHomologicalComplex.{u} (structureSheafOfRings X) g (ComplexShape.up ℤ)
-  have hnat : ∀ (A B : CochainComplex (OXMod.{u, u} X) ℤ) (φ : A ⟶ B),
+  let Ψ := (overMap.{u} (StrictlyPerfect.structureSheafOfRings X) g).mapHomologicalComplex (ComplexShape.up ℤ)
+  let e := Stacks.SheafOfModules.overFunctorMapHomologicalComplex.{u} (StrictlyPerfect.structureSheafOfRings X) g (ComplexShape.up ℤ)
+  have hnat : ∀ (A B : CochainComplex (StrictlyPerfect.OXMod.{u, u} X) ℤ) (φ : A ⟶ B),
       (restr X V).map φ = (e.inv.app A ≫ Ψ.map ((restr X U).map φ)) ≫ e.hom.app B := by
     intro A B φ
     have h := e.hom.naturality φ
@@ -244,7 +244,7 @@ lemma step (a : ℤ) (hE : ∀ i : ℤ, IsDirectSummandOfFiniteFree (E.X i))
   set ψV : (restr X V).obj E ⟶ (restr X V).obj F :=
     (e.inv.app E ≫ Ψ.map ψ) ≫ e.hom.app F with hψV
   have HV : Homotopy ψV 0 := by
-    refine ((((overMap.{u} (structureSheafOfRings X) g).mapHomotopy H).compLeft
+    refine ((((overMap.{u} (StrictlyPerfect.structureSheafOfRings X) g).mapHomotopy H).compLeft
         (e.inv.app E)).compRight (e.hom.app F)).trans (Homotopy.ofEq ?_)
     simp
   have key : ∀ i : ℤ, ((restr X V).map α).f i - ψV.f i =
@@ -255,8 +255,8 @@ lemma step (a : ℤ) (hE : ∀ i : ℤ, IsDirectSummandOfFiniteFree (E.X i))
     simp only [HomologicalComplex.comp_f, Preadditive.comp_sub, Preadditive.sub_comp,
       Category.assoc]
   have hsub : (Ψ.map ((restr X U).map α)).f m - (Ψ.map ψ).f m =
-      (overMap.{u} (structureSheafOfRings X) g).map (((restr X U).map α).f m - ψ.f m) :=
-    ((overMap.{u} (structureSheafOfRings X) g).map_sub).symm
+      (overMap.{u} (StrictlyPerfect.structureSheafOfRings X) g).map (((restr X U).map α).f m - ψ.f m) :=
+    ((overMap.{u} (StrictlyPerfect.structureSheafOfRings X) g).map_sub).symm
   have hh'' : ((e.inv.app E).f m ≫ h' ≫ (e.hom.app F).f (m - 1)) ≫
       ((restr X V).obj F).d (m - 1) m = ((restr X V).map α).f m - ψV.f m := by
     rw [key m, hsub, ← hh']
@@ -311,7 +311,7 @@ lemma step (a : ℤ) (hE : ∀ i : ℤ, IsDirectSummandOfFiniteFree (E.X i))
   · rw [HomologicalComplex.add_f_apply, hδ i, hnext i (by omega), hprev i hlt, zero_comp,
       comp_zero, add_zero, add_zero]
     have hfi : (Ψ.map ((restr X U).map α)).f i = (Ψ.map ψ).f i :=
-      congrArg (overMap.{u} (structureSheafOfRings X) g).map (hag i hlt)
+      congrArg (overMap.{u} (StrictlyPerfect.structureSheafOfRings X) g).map (hag i hlt)
     have hk := key i
     rw [hfi, sub_self, zero_comp, comp_zero] at hk
     exact sub_eq_zero.mp hk
@@ -325,7 +325,7 @@ lemma base {b : ℤ} (hb : ∀ i : ℤ, b < i → IsZero (E.X i)) (U : Opens X.c
 /-- **The induction.** Iterating `Stacks.Cohomology.LocalNullHomotopy.step` `k` times produces a
   neighbourhood of `x`
 over which `α` has a null-homotopic comparison map in every degree above `b - k`. -/
-lemma main (a b : ℤ) (hE : ∀ i : ℤ, IsDirectSummandOfFiniteFree (E.X i))
+lemma main (a b : ℤ) (hE : ∀ i : ℤ, StrictlyPerfect.IsDirectSummandOfFiniteFree (E.X i))
     (hE₀ : ∀ i : ℤ, i < a → IsZero (E.X i))
     (hb : ∀ i : ℤ, b < i → IsZero (E.X i))
     (hF : ∀ i : ℤ, a ≤ i → IsZero (F.homology i)) (x : X.carrier) (k : ℕ) :
@@ -340,12 +340,12 @@ lemma main (a b : ℤ) (hE : ∀ i : ℤ, IsDirectSummandOfFiniteFree (E.X i))
       exact hV
 
 /-- A strictly perfect complex vanishes in all large degrees. -/
-lemma exists_upper_bound (hE : IsStrictlyPerfect E) : ∃ b : ℤ, ∀ i : ℤ, b < i → IsZero (E.X i) := by
+lemma exists_upper_bound (hE : StrictlyPerfect.IsStrictlyPerfect E) : ∃ b : ℤ, ∀ i : ℤ, b < i → IsZero (E.X i) := by
   obtain ⟨b, hb⟩ := hE.bounded.bddAbove
   exact ⟨b, fun i hi => not_not.mp fun h => absurd (hb h) (by omega)⟩
 
 /-- A strictly perfect complex vanishes in all small degrees. -/
-lemma exists_lower_bound (hE : IsStrictlyPerfect E) : ∃ a : ℤ, ∀ i : ℤ, i < a → IsZero (E.X i) := by
+lemma exists_lower_bound (hE : StrictlyPerfect.IsStrictlyPerfect E) : ∃ a : ℤ, ∀ i : ℤ, i < a → IsZero (E.X i) := by
   obtain ⟨a, ha⟩ := hE.bounded.bddBelow
   exact ⟨a, fun i hi => not_not.mp fun h => absurd (ha h) (by omega)⟩
 
@@ -360,11 +360,11 @@ degrees `E` vanishes, so the two agree there too and `α` is itself null-homotop
 neighbourhood. -/
 @[sga "6 I 4.1" "special case"]
 theorem exists_local_homotopy_zero_of_isZero_homology (a : ℤ)
-    (hE : IsStrictlyPerfect E) (hE₀ : ∀ i : ℤ, i < a → IsZero (E.X i))
+    (hE : StrictlyPerfect.IsStrictlyPerfect E) (hE₀ : ∀ i : ℤ, i < a → IsZero (E.X i))
     (hF : ∀ i : ℤ, a ≤ i → IsZero (F.homology i)) :
     ∀ x : X.carrier, ∃ U : Opens X.carrier, x ∈ U ∧
       Nonempty (Homotopy
-        (((SheafOfModules.overFunctor (structureSheafOfRings X) U).mapHomologicalComplex
+        (((SheafOfModules.overFunctor (StrictlyPerfect.structureSheafOfRings X) U).mapHomologicalComplex
           (ComplexShape.up ℤ)).map α) 0) := by
   intro x
   obtain ⟨b, hb⟩ := exists_upper_bound hE
@@ -391,10 +391,10 @@ needed by `Stacks.Cohomology.LocalNullHomotopy.exists_local_homotopy_zero_of_isZ
 vanishing cohomology in every degree. -/
 @[sga "6 I 4.1" "special case"]
 theorem exists_local_homotopy_zero_of_acyclic
-    (hE : IsStrictlyPerfect E) (hF : F.Acyclic) :
+    (hE : StrictlyPerfect.IsStrictlyPerfect E) (hF : F.Acyclic) :
     ∀ x : X.carrier, ∃ U : Opens X.carrier, x ∈ U ∧
       Nonempty (Homotopy
-        (((SheafOfModules.overFunctor (structureSheafOfRings X) U).mapHomologicalComplex
+        (((SheafOfModules.overFunctor (StrictlyPerfect.structureSheafOfRings X) U).mapHomologicalComplex
           (ComplexShape.up ℤ)).map α) 0) := by
   obtain ⟨a, ha⟩ := exists_lower_bound hE
   exact exists_local_homotopy_zero_of_isZero_homology α a hE ha

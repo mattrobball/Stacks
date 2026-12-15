@@ -38,13 +38,15 @@ canonical comparisons of inverse images
 * [Stacks Project, Tag 0D41](https://stacks.math.columbia.edu/tag/0D41)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {X₀ : CartesianProperFlatSpaces B integerBase B.contains_integerBase}
   {hc : Space.ModulePushforwardCoherence B integerBase B.contains_integerBase}
@@ -61,7 +63,7 @@ isomorphism. -/
 theorem asIso_fibreComp {C₀ C₁ C₂ : Type*} [Category* C₀] [Category* C₁] [Category* C₂]
     {La : C₁ ⥤ C₀} {Lb : C₂ ⥤ C₁} {Lab : C₂ ⥤ C₀} (τ : Lab ≅ Lb ⋙ La) {M : C₀} {M' : C₁}
     {M'' : C₂} (a : La.obj M' ⟶ M) (b : Lb.obj M'' ⟶ M') [IsIso a] [IsIso b]
-    (e : Lab.obj M'' ≅ M) (he : e.hom = Functor.fibreComp τ a b) :
+    (e : Lab.obj M'' ≅ M) (he : e.hom = CategoryTheory.Functor.fibreComp τ a b) :
     e = τ.app M'' ≪≫ La.mapIso (asIso b) ≪≫ asIso a :=
   Iso.ext he
 
@@ -109,11 +111,11 @@ open Space.QuasiCoherentDescent in
 /-- The contraction of the inverse images along two composable represented morphisms, read
 backwards at a module, is the comparison of the inverse image along the composite with the
 iterated inverse image. -/
-theorem representedModulePullbackCompIso_app_symm {S : Scheme.{u}} {hS : B.Contains S}
+theorem representedModulePullbackCompIso_app_symm {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {T'' T' T : BigFppfOver B S hS} (h : T'' ⟶ T') (g : T' ⟶ T)
     (F : Space.Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)) :
     ((Space.representedModulePullbackCompIso B S hS h g).app F).symm =
-      pullbackComparison B S hS (Space.representedSpaceMap B S hS h)
+      Space.QuasiCoherentDescent.pullbackComparison B S hS (Space.representedSpaceMap B S hS h)
         (Space.representedSpaceMap B S hS g) (Space.representedSpaceMap B S hS (h ≫ g))
         (Space.representedSpaceMap_comp B S hS h g) F := by
   rw [pullbackComparison_eq_eqToIso, pullbackComparison_rfl]
@@ -161,7 +163,7 @@ theorem ampleModuleComparison_comp (m : Space.PicardHom A C) (n : Space.PicardHo
       Space.baseChangeMap (properFlatPicardSituation X₀).f (Space.PicardHom.comp m n).base :=
     (Space.baseChangeMap_comp (properFlatPicardSituation X₀).f m.base n.base).symm
   have hfib : picardFibreIso (Space.PicardHom.comp m n) =
-      pullbackComparison B integerBase B.contains_integerBase
+      Space.QuasiCoherentDescent.pullbackComparison B integerBase B.contains_integerBase
           (Space.baseChangeMap (properFlatPicardSituation X₀).f m.base)
           (Space.baseChangeMap (properFlatPicardSituation X₀).f n.base) _ hz D.lineBundle ≪≫
         (Space.modulePullback B integerBase B.contains_integerBase
@@ -194,13 +196,13 @@ pulled back along the morphism of scheme models of `m`, followed by the comparis
 theorem ampleLineBundleIso_comp (m : Space.PicardHom A C) (n : Space.PicardHom C D) :
     ampleLineBundleIso hA hD (Space.PicardHom.comp m n) =
       (eqToIso (congrArg (fun k : ampleModel hA ⟶ ampleModel hD =>
-          (Scheme.Modules.pullback (SmallEtale.schemeHom (associatedBigEtaleSite B) k.left)).obj
+          (AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom (associatedBigEtaleSite B) k.left)).obj
             (ampleModelLineBundle hD)) (ampleModelMap_comp m n).symm)).symm ≪≫
-        ((Scheme.Modules.pullbackComp
+        ((AlgebraicGeometry.Scheme.Modules.pullbackComp
             (SmallEtale.schemeHom (associatedBigEtaleSite B) (ampleModelMap hA hC m).left)
             (SmallEtale.schemeHom (associatedBigEtaleSite B)
               (ampleModelMap hC hD n).left)).app (ampleModelLineBundle hD)).symm ≪≫
-        (Scheme.Modules.pullback (SmallEtale.schemeHom (associatedBigEtaleSite B)
+        (AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom (associatedBigEtaleSite B)
           (ampleModelMap hA hC m).left)).mapIso (ampleLineBundleIso hC hD n) ≪≫
         ampleLineBundleIso hA hC m := by
   have hcongr := Space.representedZariskiModulePullbackIso_congr B integerBase
@@ -232,7 +234,7 @@ theorem ampleLineBundleIso_comp (m : Space.PicardHom A C) (n : Space.PicardHom C
     (SmallEtale.restrictModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B integerBase B.contains_integerBase).obj (ampleModel hC))
       (ampleModel hC).left.property)
-    (Scheme.Modules.pullback (SmallEtale.schemeHom (associatedBigEtaleSite B)
+    (AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom (associatedBigEtaleSite B)
       (ampleModelMap hA hC m).left))
     (Space.modulePullback B integerBase B.contains_integerBase
       (Space.representedSpaceMap B integerBase B.contains_integerBase (ampleModelMap hA hC m)))
@@ -251,11 +253,11 @@ theorem amplePolarizedHom_comp (m : Space.PicardHom A C) (n : Space.PicardHom C 
       SmallEtale.schemeHom (associatedBigEtaleSite B) k.left) (ampleModelMap_comp m n)).trans
       (B.inclusion.map_comp _ _)
   · change ampleLineBundleIso hA hD (Space.PicardHom.comp m n) ≍
-      ((Scheme.Modules.pullbackComp
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp
           (SmallEtale.schemeHom (associatedBigEtaleSite B) (ampleModelMap hA hC m).left)
           (SmallEtale.schemeHom (associatedBigEtaleSite B)
             (ampleModelMap hC hD n).left)).symm.app (ampleModelLineBundle hD) ≪≫
-        (Scheme.Modules.pullback (SmallEtale.schemeHom (associatedBigEtaleSite B)
+        (AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom (associatedBigEtaleSite B)
           (ampleModelMap hA hC m).left)).mapIso (ampleLineBundleIso hC hD n) ≪≫
         ampleLineBundleIso hA hC m)
     rw [ampleLineBundleIso_comp]
@@ -270,7 +272,7 @@ theorem amplePolarizedHom_id :
   have hbase : IsIso ((polarizedProjection B).map e) :=
     (inferInstance : IsIso (𝟙 A.T.left.left))
   have : (polarizedProjection B).IsStronglyCartesian ((polarizedProjection B).map e) e :=
-    Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift
+    CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift
       polarizedProjection_isFiberedInGroupoids_unconditional _ e
   have : IsIso e := Functor.IsStronglyCartesian.isIso_of_base_isIso (polarizedProjection B)
     ((polarizedProjection B).map e) e
@@ -295,3 +297,4 @@ def amplePolarizedFunctor :
 end AlgebraicGeometry
 
 end
+end Stacks

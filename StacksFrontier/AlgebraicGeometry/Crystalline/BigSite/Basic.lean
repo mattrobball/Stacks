@@ -60,10 +60,11 @@ and the objects of `CRIS(X/S)` are `S.Thickening` for `S` the standing situation
 * [Stacks Project, Tag 07I7](https://stacks.math.columbia.edu/tag/07I7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 open Stacks.Thickenings
 
 universe u
@@ -96,7 +97,7 @@ section of the divided power ideal. -/
 theorem immersion_app_eq_zero_of_mem (D : SchemeThickening.{u}) (V : D.target.scheme.Opens)
     (s : Γ(D.target.scheme, V)) (hs : s ∈ D.target.ideal.obj (op V)) :
     D.immersion.app V s = 0 :=
-  D.immersion.app_eq_zero_of_mem_of_le_ker _ (fun U ↦ (D.ideal_eq_ker U).le) V s hs
+  (AlgebraicGeometry.Scheme.Hom.app_eq_zero_of_mem_of_le_ker D.immersion _ (fun U ↦ (D.ideal_eq_ker U).le) V s hs)
 
 end SchemeThickening
 
@@ -239,3 +240,4 @@ end GlobalCrystallineSituation
 end Crystalline
 
 end
+end Stacks

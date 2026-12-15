@@ -23,19 +23,21 @@ the specialization map of [Stacks, Tag 0BUP] and its functoriality.
   `AlgebraicGeometry.algebraMap_residueField_residue` identifies the comparison map on residues.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A universally closed morphism with geometrically connected fibres and connected target has
 connected source: it is a quotient map, and the preimage of every point is connected. -/
 @[ega "IV 4.4.2" "special case"]
 theorem connectedSpace_of_universallyClosed_geometricallyConnected
-    {X S : Scheme.{u}} (f : X ⟶ S) [UniversallyClosed f] [GeometricallyConnected f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.UniversallyClosed f] [AlgebraicGeometry.GeometricallyConnected f]
     [ConnectedSpace S] : ConnectedSpace X := by
   have hq : Topology.IsCoinducing f :=
     (f.isClosedMap.isQuotientMap f.continuous f.surjective).isCoinducing
@@ -46,9 +48,9 @@ theorem connectedSpace_of_universallyClosed_geometricallyConnected
 
 /-- The base change of a proper morphism with geometrically connected fibres along a morphism out
 of the spectrum of a local ring is connected. -/
-theorem connectedSpace_pullback_spec_of_isProper {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsProper f] [GeometricallyConnected f] (R : Type u) [CommRing R] [IsLocalRing R]
-    (r : Spec (.of R) ⟶ S) : ConnectedSpace (pullback f r : Scheme.{u}) :=
+theorem connectedSpace_pullback_spec_of_isProper {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyConnected f] (R : Type u) [CommRing R] [IsLocalRing R]
+    (r : AlgebraicGeometry.Spec (.of R) ⟶ S) : ConnectedSpace (pullback f r : AlgebraicGeometry.Scheme.{u}) :=
   have := connectedSpace_spec_of_isLocalRing R
   connectedSpace_of_universallyClosed_geometricallyConnected (pullback.snd f r)
 
@@ -72,3 +74,4 @@ noncomputable def residueFieldEquivMaximalIdealResidueField (R : Type u) [CommRi
 end AlgebraicGeometry
 
 end
+end Stacks

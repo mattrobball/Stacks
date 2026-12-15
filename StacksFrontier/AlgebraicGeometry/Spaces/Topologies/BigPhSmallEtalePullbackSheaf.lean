@@ -57,13 +57,15 @@ structure this file follows.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigPHSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (P : BigPHSpaceSite S) (E : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (P : BigPHSpaceSite S) (E : BigEtaleSpaceSite S)
   (h : P.fppfSite = E.fppfSite)
 
 /-- **`π_X⁻¹F` is a ph sheaf** (Stacks 0DGT, part (1), first step). For a sheaf `G` on the small
@@ -223,8 +225,9 @@ theorem isSheaf_bigToSmallEtale_abelianInverseImage
       AddCommGrpCat.{u + 1}) :
     Presheaf.IsSheaf (BigPHSpaceOver.topology P X)
       ((Over.postEquiv (canonicalSpaceEquivalence P E h).val (X := X)).functor.op ⋙
-        ((Sites.abelianInverseImage (E.bigToSmallEtaleMorphism (etaleSpace P E h X))).obj ℱ).obj) :=
+        ((CategoryTheory.Sites.abelianInverseImage (E.bigToSmallEtaleMorphism (etaleSpace P E h X))).obj ℱ).obj) :=
   isSheaf_of_forget_iso_bigToSmallEtale_inverseImage P E h X _ _
-    ((Sites.abelianInverseImage_forgetIso (E.bigToSmallEtaleMorphism (etaleSpace P E h X))).app ℱ)
+    ((CategoryTheory.Sites.abelianInverseImage_forgetIso (E.bigToSmallEtaleMorphism (etaleSpace P E h X))).app ℱ)
 
 end AlgebraicGeometry.BigPHSpaceSite
+end Stacks

@@ -49,7 +49,7 @@ record the absence of the invertibility as an obstacle to assembling the six law
 @[expose] public noncomputable section
 
 open CategoryTheory Limits AlgebraicGeometry CategoryTheory.Sheaf
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe w w' w'' v u v' u' v'' u''
@@ -74,7 +74,7 @@ lemma restrictScalars_map_injective (u : R ⟶ R') {M N : SheafOfModules.{w} R'}
     k = k' :=
   hom_ext_moduleSheafFunctor
     ((moduleSheafFunctor_map_restrictScalars_map u k).symm.trans
-      ((congrArg (Sheaf.moduleSheafFunctor R).map h).trans
+      ((congrArg (CategoryTheory.Sheaf.moduleSheafFunctor R).map h).trans
         (moduleSheafFunctor_map_restrictScalars_map u k')))
 
 end Faithful
@@ -85,8 +85,8 @@ namespace Stacks.SheafOfModules
 
 section Step4
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
-  {Z : RingedSite.{u'', v'', w''}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
+  {Z : AlgebraicGeometry.RingedSite.{u'', v'', w''}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{w''} RingCat.{w''})]
@@ -112,9 +112,9 @@ Stacks 03EL: the law itself has the step at the composite under
 followed by a faithful functor. -/
 theorem pullbackTensorStep4_comp_eq
     (F G : SheafOfModules.{w''} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))
-    (q : { q : Sheaf.moduleSheaf (step4CompRingSheaf φ ψ) (step4CompSource φ ψ F) ⨯
-            Sheaf.moduleSheaf (step4CompRingSheaf φ ψ) (step4CompSource φ ψ G) ⟶
-          Sheaf.moduleSheaf (step4CompRingSheaf φ ψ) (step3CompValues φ ψ N) //
+    (q : { q : CategoryTheory.Sheaf.moduleSheaf (step4CompRingSheaf φ ψ) (step4CompSource φ ψ F) ⨯
+            CategoryTheory.Sheaf.moduleSheaf (step4CompRingSheaf φ ψ) (step4CompSource φ ψ G) ⟶
+          CategoryTheory.Sheaf.moduleSheaf (step4CompRingSheaf φ ψ) (step3CompValues φ ψ N) //
         IsBilinearPairing (step4CompRingSheaf φ ψ) q })
     {m : inverseImageTensorSheaf (ψ.comp φ).toModulesHom (step4CompSource φ ψ F)
         (step4CompSource φ ψ G) ⟶

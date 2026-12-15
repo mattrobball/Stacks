@@ -363,7 +363,7 @@ theorem hasChernRoots_tensorObj_of_hasQuotients (r s t : ℕ) (E₁ E₂ : X.Mod
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E₁ r]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E₂ s]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Modules.tensorObj E₁ E₂) t]
+      (AlgebraicGeometry.Scheme.Modules.tensorObj E₁ E₂) t]
     (L : Fin r → X.Modules)
     [hL : ∀ i, AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
       (L i)]
@@ -371,7 +371,7 @@ theorem hasChernRoots_tensorObj_of_hasQuotients (r s t : ℕ) (E₁ E₂ : X.Mod
     [∀ j, AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property (N j)]
     (h₁ : HasQuotients X r E₁ L) (h₂ : HasQuotients X s E₂ N) (ht : t = r * s) :
     AlgebraicGeometry.HasChernRoots t
-      (fun i : ℕ+ => chernClassSub C sX (Scheme.Modules.tensorObj E₁ E₂) t (i : ℕ))
+      (fun i : ℕ+ => chernClassSub C sX (AlgebraicGeometry.Scheme.Modules.tensorObj E₁ E₂) t (i : ℕ))
       (fun ij : Fin r × Fin s => firstChernSub C sX (L ij.1) + firstChernSub C sX (N ij.2)) := by
   refine hasChernRoots_chernSubring C sX (fun ij => ?_) ?_ (by rw [ht]; simp)
   · exact (isHomogeneous_firstChernElem C sX (L ij.1)).add

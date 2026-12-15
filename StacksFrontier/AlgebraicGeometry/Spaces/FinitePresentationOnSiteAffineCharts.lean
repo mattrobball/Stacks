@@ -57,17 +57,19 @@ charts cut out by the affine opens of any chart cover it.
 * [Stacks Project, Tag 01XZ](https://stacks.math.columbia.edu/tag/01XZ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.moduleChartSections
 
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### A finite global presentation over an affine chart -/
@@ -83,7 +85,7 @@ right exactness of the base change and injectivity of the comparison of Stacks 0
 theorem hasFiniteGlobalPresentation_over_of_moduleFinitePresentation
     (G : Modules.{u, u} B S hS F hF) (hG : IsCartesianOnAffineCharts G)
     (C : (smallEtaleRingedSite B S hS F hF).C)
-    (hC : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj C))
+    (hC : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj C))
     (hfp : Module.FinitePresentation (chartRing B S hS F hF C) (G.val.obj (op C))) :
     SheafOfModules.HasFiniteGlobalPresentation (G.over C) := by
   classical
@@ -97,7 +99,7 @@ theorem hasFiniteGlobalPresentation_over_of_moduleFinitePresentation
     (Module.FinitePresentation.fg_ker bT hbT)
   have hrker : ∀ k, bT (r k) = 0 := fun k =>
     LinearMap.mem_ker.mp (hr ▸ Submodule.subset_span ⟨k, rfl⟩)
-  refine _root_.SheafOfModules.hasFiniteGlobalPresentation_over_of_generates G C s r
+  refine SheafOfModules.hasFiniteGlobalPresentation_over_of_generates G C s r
     (fun k => ?_) (generates_of_span_eq_top G hG hC s hs) ?_
   · have h := hrker k
     rwa [Fintype.linearCombination_apply] at h
@@ -110,7 +112,7 @@ theorem hasFiniteGlobalPresentation_over_of_moduleFinitePresentation
   obtain ⟨O, h, rfl⟩ := (Sieve.mem_ofArrows_iff _ _ _).1 hg
   let P := openChart B S hS F V O.down.val
   let ι : P ⟶ V := openChartInclusion B S hS F V O.down.val
-  have hPaff : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj P) :=
+  have hPaff : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj P) :=
     isAffine_chartScheme_openChart B S hS F V O.down
   let φ : P ⟶ C := ι ≫ hV
   let := chartAlgebra (hF := hF) φ
@@ -194,7 +196,7 @@ out by the affine opens of the chart's scheme. -/
 theorem isFinitePresentationOnSite_of_forall_affine_moduleFinitePresentation
     (G : Modules.{u, u} B S hS F hF) (hG : IsCartesianOnAffineCharts G)
     (hfp : ∀ C : (smallEtaleRingedSite B S hS F hF).C,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj C) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj C) →
         Module.FinitePresentation (chartRing B S hS F hF C) (G.val.obj (op C))) :
     SheafOfModules.IsFinitePresentationOnSite G := by
   refine ⟨fun U => ⟨ULift.{u + 1} ((chartScheme U).affineOpens),
@@ -212,10 +214,10 @@ faithfully flat descent happens; the converse is
 `AlgebraicGeometry.Space.isFinitePresentationOnSite_of_forall_affine_moduleFinitePresentation`,
 quasi-coherence giving cartesianness by Stacks 03DX (2). -/
 theorem isFinitePresentationOnSite_iff_forall_affine_moduleFinitePresentation
-    (G : Modules.{u, u} B S hS F hF) (hG : G.IsQuasicoherentOnSite) :
+    (G : Modules.{u, u} B S hS F hF) (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
     SheafOfModules.IsFinitePresentationOnSite G ↔
       ∀ C : (smallEtaleRingedSite B S hS F hF).C,
-        IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj C) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj C) →
           Module.FinitePresentation (chartRing B S hS F hF C) (G.val.obj (op C)) :=
   ⟨fun hfp => module_finitePresentation_sections_of_isFinitePresentationOnSite G hG hfp,
     isFinitePresentationOnSite_of_forall_affine_moduleFinitePresentation B S hS F hF G
@@ -233,10 +235,10 @@ sections of a module of finite presentation are finitely presented. -/
 theorem moduleFinitePresentation_sections_of_isFinitePresentation_restrictToChart
     (M : Modules.{u, u} B S hS X.obj X.property)
     (C : SmallEtale B S hS X.obj)
-    (hC : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj C))
+    (hC : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj C))
     (hfp : (restrictToChart B S hS X.property M C).IsFinitePresentation) :
     Module.FinitePresentation (chartRing B S hS X.obj X.property C) (M.val.obj (op C)) := by
-  have : IsAffine (chartScheme C) := hC
+  have : AlgebraicGeometry.IsAffine (chartScheme C) := hC
   have : (chartRestrictionSheaf B S hS X M C).IsFinitePresentation :=
     SheafOfModules.IsFinitePresentation.of_iso hfp
       (restrictToChartIsoChartRestrictionSheaf B S hS X M C)
@@ -252,7 +254,7 @@ presentation on the small étale site.**  This is the converse of
 over every affine étale chart are finitely presented, and a finite presentation of them descends
 to a finite global presentation on the slice at the chart. -/
 theorem isFinitePresentationOnSite_of_isFinitePresentationOnCharts
-    (M : Modules.{u, u} B S hS X.obj X.property) (hqc : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS X.obj X.property) (hqc : (SheafOfModules.IsQuasicoherentOnSite M))
     (hfp : IsFinitePresentationOnCharts B S hS X.property M) :
     SheafOfModules.IsFinitePresentationOnSite M :=
   (isFinitePresentationOnSite_iff_forall_affine_moduleFinitePresentation B S hS X.obj
@@ -270,7 +272,7 @@ property of the corresponding module on the scheme (the scheme case being Stacks
 finite presentation on the small etale site is finite presentation of its restriction to every \
 etale scheme chart, read on the Zariski site of the chart (items (2) and (4) of the section)"]
 theorem isFinitePresentationOnSite_iff_isFinitePresentationOnCharts
-    (M : Modules.{u, u} B S hS X.obj X.property) (hqc : M.IsQuasicoherentOnSite) :
+    (M : Modules.{u, u} B S hS X.obj X.property) (hqc : (SheafOfModules.IsQuasicoherentOnSite M)) :
     SheafOfModules.IsFinitePresentationOnSite M ↔
       IsFinitePresentationOnCharts B S hS X.property M :=
   ⟨isFinitePresentationOnCharts_of_isFinitePresentationOnSite B S hS X M hqc,
@@ -279,3 +281,4 @@ theorem isFinitePresentationOnSite_iff_isFinitePresentationOnCharts
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -58,15 +58,17 @@ Stacks 0EQ6 being identified with the summands of `CH_*(X')` by
 * [Stacks Project, Tag 0ERY](https://stacks.math.columbia.edu/tag/0ERY)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Subobject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Subobject
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open PrivateChern
 
@@ -196,7 +198,7 @@ end Comparison
 
 /-- A homomorphism intertwining two families of endomorphisms intertwines the products of their
 lists. -/
-theorem _root_.AddMonoidHom.map_list_ofFn_prod_apply_of_intertwines {M N : Type*} [AddCommGroup M]
+theorem _root_.Stacks.AddMonoidHom.map_list_ofFn_prod_apply_of_intertwines {M N : Type*} [AddCommGroup M]
     [AddCommGroup N] (φ : M →+ N) : ∀ {r : ℕ} (a : Fin r → AddMonoid.End M)
     (b : Fin r → AddMonoid.End N), (∀ i x, φ (a i x) = b i (φ x)) →
       ∀ x, φ ((List.ofFn a).prod x) = (List.ofFn b).prod (φ x)
@@ -280,3 +282,4 @@ theorem totalChernCapGraded_eq_prod_one_add_chernCapGraded {r : ℕ}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

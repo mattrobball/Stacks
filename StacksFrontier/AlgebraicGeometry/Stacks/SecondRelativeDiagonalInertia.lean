@@ -164,25 +164,27 @@ that base change in the other. Parts (1) and (2) are
 * [Stacks Project, Tag 07WG](https://stacks.math.columbia.edu/tag/07WG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section FibredInGroupoids
 
-variable {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- The target `𝒳 ×_{Δ_f, 𝒳 ×_{f, 𝒴, f} 𝒳, Δ_f} 𝒳` of the second relative diagonal of a
 1-morphism `f : 𝒳 ⟶ 𝒴` of categories fibred in groupoids over the big fppf site of `S`: the
 2-fibre product of the relative diagonal of `f` with itself. -/
 abbrev secondRelativeDiagonalTarget (f : 𝒳 ⟶ 𝒴) :
-    CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
   twoFibreProduct.{u, u, u + 1, u, u + 1, u, u + 1} B S hS
     (twoFibreProduct.{u, u, u + 1, u, u + 1, u, u + 1} B S hS 𝒴 𝒳 𝒳 f.hom f.hom) 𝒳 𝒳
     (relativeDiagonal.{u, u, u + 1} B S hS 𝒳 𝒴 f).hom
@@ -202,7 +204,7 @@ the site: the structure functor of the relative inertia is the forgetful functor
 of `𝒳`. -/
 abbrev relativeInertiaNeutralSection (f : 𝒳 ⟶ 𝒴) : 𝒳 ⟶ relativeInertia B S hS f :=
   Bicategory.InducedBicategory.mkHom
-    { toFunctor := RelativeInertia.neutralSection f.hom.toFunctor
+    { toFunctor := CategoryTheory.RelativeInertia.neutralSection f.hom.toFunctor
       w := rfl }
 
 /-- The comparison 1-morphism from the target of the second relative diagonal to the relative
@@ -211,8 +213,8 @@ inertia, `(x, y, φ) ↦ (x, φ₁ ∘ φ₂⁻¹)`. It is a 1-morphism over the
 def secondRelativeDiagonalToRelativeInertia (f : 𝒳 ⟶ 𝒴) :
     secondRelativeDiagonalTarget B S hS f ⟶ relativeInertia B S hS f :=
   Bicategory.InducedBicategory.mkHom
-    { toFunctor := TwoFibreProductOver.toRelativeInertia f.hom.w
-      w := TwoFibreProductOver.toRelativeInertia_comp_relativeInertiaStruct f.hom.w }
+    { toFunctor := CategoryTheory.TwoFibreProductOver.toRelativeInertia f.hom.w
+      w := CategoryTheory.TwoFibreProductOver.toRelativeInertia_comp_relativeInertiaStruct f.hom.w }
 
 /-- The quasi-inverse of `AlgebraicGeometry.Stack.secondRelativeDiagonalToRelativeInertia`, which
 sends an object `(x, α)` of the relative inertia to the object `(x, x, (α, 𝟙 x))` of the target of
@@ -220,23 +222,23 @@ the second relative diagonal. -/
 def relativeInertiaToSecondRelativeDiagonal (f : 𝒳 ⟶ 𝒴) :
     relativeInertia B S hS f ⟶ secondRelativeDiagonalTarget B S hS f :=
   Bicategory.InducedBicategory.mkHom
-    { toFunctor := TwoFibreProductOver.ofRelativeInertia f.hom.w
-      w := TwoFibreProductOver.ofRelativeInertia_comp_structureFunctor f.hom.w }
+    { toFunctor := CategoryTheory.TwoFibreProductOver.ofRelativeInertia f.hom.w
+      w := CategoryTheory.TwoFibreProductOver.ofRelativeInertia_comp_structureFunctor f.hom.w }
 
 /-- The comparison 1-morphism is an equivalence of the underlying categories. -/
 theorem isEquivalence_secondRelativeDiagonalToRelativeInertia (f : 𝒳 ⟶ 𝒴) :
     Functor.IsEquivalence
       (secondRelativeDiagonalToRelativeInertia B S hS f).hom.toFunctor :=
-  TwoFibreProductOver.isEquivalence_toRelativeInertia f.hom.w
+  CategoryTheory.TwoFibreProductOver.isEquivalence_toRelativeInertia f.hom.w
 
 /-- Its quasi-inverse is an equivalence of the underlying categories too. -/
 theorem isEquivalence_relativeInertiaToSecondRelativeDiagonal (f : 𝒳 ⟶ 𝒴) :
     Functor.IsEquivalence
       (relativeInertiaToSecondRelativeDiagonal B S hS f).hom.toFunctor :=
-  (CategoryTheory.Equivalence.mk (TwoFibreProductOver.ofRelativeInertia f.hom.w)
-    (TwoFibreProductOver.toRelativeInertia f.hom.w)
-    (eqToIso (TwoFibreProductOver.ofRelativeInertia_comp_toRelativeInertia f.hom.w).symm)
-    (TwoFibreProductOver.unitIso f.hom.w).symm).isEquivalence_functor
+  (CategoryTheory.Equivalence.mk (CategoryTheory.TwoFibreProductOver.ofRelativeInertia f.hom.w)
+    (CategoryTheory.TwoFibreProductOver.toRelativeInertia f.hom.w)
+    (eqToIso (CategoryTheory.TwoFibreProductOver.ofRelativeInertia_comp_toRelativeInertia f.hom.w).symm)
+    (CategoryTheory.TwoFibreProductOver.unitIso f.hom.w).symm).isEquivalence_functor
 
 /-- **The second relative diagonal is the neutral section of the relative inertia.** Composing
 `Δ_{f, 2} = Δ_{Δ_f}` with the comparison 1-morphism identifying the target of the second relative
@@ -246,8 +248,8 @@ theorem secondRelativeDiagonal_comp_toRelativeInertia (f : 𝒳 ⟶ 𝒴) :
     secondRelativeDiagonal B S hS f ≫ secondRelativeDiagonalToRelativeInertia B S hS f =
       relativeInertiaNeutralSection B S hS f :=
   Bicategory.InducedBicategory.hom_ext
-    (BasedCategory.BasedFunctor.ext'
-      (TwoFibreProductOver.diagonal_comp_toRelativeInertia f.hom.w))
+    (CategoryTheory.BasedCategory.BasedFunctor.ext'
+      (CategoryTheory.TwoFibreProductOver.diagonal_comp_toRelativeInertia f.hom.w))
 
 /-- The same identification read through the quasi-inverse: composing the neutral section of the
 relative inertia with it gives the second relative diagonal. -/
@@ -255,7 +257,7 @@ theorem relativeInertiaNeutralSection_comp_toSecondRelativeDiagonal (f : 𝒳 �
     relativeInertiaNeutralSection B S hS f ≫
         relativeInertiaToSecondRelativeDiagonal B S hS f =
       secondRelativeDiagonal B S hS f :=
-  Bicategory.InducedBicategory.hom_ext (BasedCategory.BasedFunctor.ext' rfl)
+  Bicategory.InducedBicategory.hom_ext (CategoryTheory.BasedCategory.BasedFunctor.ext' rfl)
 
 /-- The 2-commutativity datum that `AlgebraicGeometry.Stack.relativeProperty_of_equivalences` and
 Stacks 0457 are fed in order to move a property from the neutral section to the second relative
@@ -264,8 +266,8 @@ private def neutralSectionCompIso (f : 𝒳 ⟶ 𝒴) :
     BasedFunctor.comp (BasedFunctor.id 𝒳.val) (relativeInertiaNeutralSection B S hS f).hom ≅
       BasedFunctor.comp (secondRelativeDiagonal B S hS f).hom
         (secondRelativeDiagonalToRelativeInertia B S hS f).hom :=
-  eqToIso (BasedCategory.BasedFunctor.ext'
-    (TwoFibreProductOver.diagonal_comp_toRelativeInertia f.hom.w).symm)
+  eqToIso (CategoryTheory.BasedCategory.BasedFunctor.ext'
+    (CategoryTheory.TwoFibreProductOver.diagonal_comp_toRelativeInertia f.hom.w).symm)
 
 /-- The 2-commutativity datum for the other direction: the composite of the neutral section with
 the quasi-inverse of the comparison is `Δ_{f, 2}`. -/
@@ -273,11 +275,11 @@ private def secondRelativeDiagonalCompIso (f : 𝒳 ⟶ 𝒴) :
     BasedFunctor.comp (BasedFunctor.id 𝒳.val) (secondRelativeDiagonal B S hS f).hom ≅
       BasedFunctor.comp (relativeInertiaNeutralSection B S hS f).hom
         (relativeInertiaToSecondRelativeDiagonal B S hS f).hom :=
-  eqToIso (BasedCategory.BasedFunctor.ext' rfl)
+  eqToIso (CategoryTheory.BasedCategory.BasedFunctor.ext' rfl)
 
 /-- The identity of `𝒳` is an equivalence, in the form the transport results take it. -/
 theorem isEquivalence_basedFunctorId
-    (𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) :
+    (𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) :
     Functor.IsEquivalence (BasedFunctor.id 𝒵.val).toFunctor :=
   inferInstanceAs (Functor.IsEquivalence (𝟭 𝒵.val.obj))
 
@@ -312,10 +314,10 @@ theorem relativeProperty_secondRelativeDiagonal_iff_neutralSection
         (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p
             (secondRelativeDiagonalTarget B S hS f).val.p y
             (secondRelativeDiagonal B S hS f).hom.toFunctor)
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         P (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩))) ↔
       (∀ (U : BigFppfOver B S hS)
@@ -324,9 +326,9 @@ theorem relativeProperty_secondRelativeDiagonal_iff_neutralSection
         (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p (relativeInertia B S hS f).val.p y
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p (relativeInertia B S hS f).val.p y
             (relativeInertiaNeutralSection B S hS f).hom.toFunctor)
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         P (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
               ⟨F, hF⟩))) := by
@@ -421,3 +423,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

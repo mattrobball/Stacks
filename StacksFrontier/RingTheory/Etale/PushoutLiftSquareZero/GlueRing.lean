@@ -23,6 +23,7 @@ restriction maps between these lifts and comparison maps to the localizations of
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open TensorProduct
 
 universe u v
@@ -512,7 +513,7 @@ theorem genB_prod (s : Finset (Fin r)) :
 
 omit [Algebra A B₀] [IsScalarTower A (A ⧸ J) B₀] in
 /-- Being a localization only depends on the submonoid, not on how it is written. -/
-theorem _root_.IsLocalization.of_submonoid_eq {R S : Type*} [CommSemiring R] [CommSemiring S]
+theorem _root_.Stacks.IsLocalization.of_submonoid_eq {R S : Type*} [CommSemiring R] [CommSemiring S]
     [Algebra R S] {M M' : Submonoid R} (h : M = M') [IsLocalization M S] : IsLocalization M' S :=
   h ▸ inferInstance
 
@@ -694,3 +695,4 @@ noncomputable def glueReduction (σ : Setup J f B₀)
 end Reduction
 
 end SquareZero
+end Stacks

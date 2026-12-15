@@ -28,12 +28,14 @@ spelling `StacksDraft.DerivedExtensionScalarsComp.extensionScalarsComplexCompIso
 * [The Stacks Project, Tag 065Z](https://stacks.math.columbia.edu/tag/065Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Functor
 open scoped TensorProduct ChangeOfRings
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 universe u
 
@@ -78,8 +80,8 @@ theorem derivedBaseChangeComparison_fst_mapHomologicalComplex_app
     (C : CochainComplex (ModuleCat.{u} A) ℤ) :
     (NatTrans.mapHomologicalComplex (derivedBaseChangeComparison.{u, u, u, u, u} f g h i sq
           L_g L_h alpha_g alpha_h).1 (ComplexShape.up ℤ)).app C =
-      ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} i).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app
+      ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} i)
+            (ComplexShape.up ℤ))).unit.app
           (((ModuleCat.extendScalars.{u, u, u} g).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj
             (((ModuleCat.restrictScalars.{u} f).mapHomologicalComplex
@@ -100,12 +102,12 @@ theorem derivedBaseChangeComparison_fst_mapHomologicalComplex_app
                       (ComplexShape.up ℤ)).obj C)) ≫
             ((ModuleCat.extendScalars.{u, u, u} h).mapHomologicalComplex
                 (ComplexShape.up ℤ)).map
-              (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-                (ComplexShape.up ℤ)).counit.app C)) := by
+              (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+                (ComplexShape.up ℤ))).counit.app C)) := by
   refine HomologicalComplex.hom_ext _ _ fun n => ?_
   simp only [HomologicalComplex.comp_f, NatTrans.mapHomologicalComplex_app_f,
     Functor.mapHomologicalComplex_map_f, Functor.mapHomologicalComplexCompIso_hom_app_f,
-    Functor.mapHomologicalComplexCompIso_inv_app_f, Adjunction.mapHomologicalComplex,
+    Functor.mapHomologicalComplexCompIso_inv_app_f, CategoryTheory.Adjunction.mapHomologicalComplex,
     Adjunction.mkOfUnitCounit_unit, Adjunction.mkOfUnitCounit_counit, Iso.symm_hom, Iso.symm_inv,
     Functor.mapHomologicalComplex_obj_X, extendScalars_mapHC_eqToHom_f sq.symm]
   exact (derivedBaseChangeComparison_fst_app_eq_unit_comp_counit_extendScalarsComp.{u}
@@ -114,3 +116,4 @@ theorem derivedBaseChangeComparison_fst_mapHomologicalComplex_app
 end RingTheory.TorIndependence
 
 end
+end Stacks

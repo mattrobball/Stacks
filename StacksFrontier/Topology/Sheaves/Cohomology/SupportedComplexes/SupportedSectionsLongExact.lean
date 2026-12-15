@@ -41,8 +41,8 @@ form of [Stacks, Tag 0A45]:
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open ExtensionByZeroModules
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.ExtensionByZeroModules
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.SectionsWithSupport (openComplement)
 open Stacks.SheafOfModules.SupportedSections
 
@@ -56,7 +56,7 @@ variable (X : RingedSpace.{u, u}) (Z : Set X.carrier) (hZ : IsClosed Z)
 at every injective module. -/
 theorem supportedSectionsShortComplex_shortExact_on_injectives
     (M : _root_.SheafOfModules.{u} (structureSheafRing X)) (hM : Injective M) :
-    (NatTrans.appShortComplex (supportedSectionsSubsheafInclusion X Z)
+    (CategoryTheory.NatTrans.appShortComplex (supportedSectionsSubsheafInclusion X Z)
       (jStarAdjunction (openComplement Z hZ) (structureSheafRing X)).unit
       (supportedSectionsSubsheafInclusion_comp_unit X Z hZ) M).ShortExact :=
   have := hM
@@ -74,14 +74,14 @@ instance preservesFiniteLimits_restrictPush :
 def supportedSectionsRightDerivedZeroIso (F : _root_.SheafOfModules.{u} (structureSheafRing X)) :
     ((supportedSectionsFunctor X Z).rightDerived 0).obj F ≅
       kernel ((jStarAdjunction (openComplement Z hZ) (structureSheafRing X)).unit.app F) :=
-  rightDerivedZeroIsoKernelOfShortExactOnInjectives _ _ _
+  CategoryTheory.rightDerivedZeroIsoKernelOfShortExactOnInjectives _ _ _
     (supportedSectionsShortComplex_shortExact_on_injectives X Z hZ) F
 
 /-- **`i_*ℋ¹_Z(ℱ) = coker(ℱ ⟶ j_*(ℱ|_U))`.** -/
 def supportedSectionsRightDerivedOneIso (F : _root_.SheafOfModules.{u} (structureSheafRing X)) :
     ((supportedSectionsFunctor X Z).rightDerived 1).obj F ≅
       cokernel ((jStarAdjunction (openComplement Z hZ) (structureSheafRing X)).unit.app F) :=
-  rightDerivedOneIsoCokernelOfShortExactOnInjectives _ _ _
+  CategoryTheory.rightDerivedOneIsoCokernelOfShortExactOnInjectives _ _ _
     (supportedSectionsShortComplex_shortExact_on_injectives X Z hZ) F
 
 /-- **`R^p(j_*(-|_U)) = R^pj_*(-|_U)`**: the right derived functors of `ℱ ↦ j_*(ℱ|_U)` are those
@@ -104,7 +104,7 @@ def restrictPushHigherDirectImageSupportedIso
         ((jStar (openComplement Z hZ) (structureSheafRing X)).obj F) ≅
       ((supportedSectionsFunctor X Z).rightDerived (n + 1)).obj F :=
   ((restrictPushRightDerivedIso X Z hZ n).app F).symm ≪≫
-    rightDerivedSuccIsoOfShortExactOnInjectives _ _ _
+    CategoryTheory.rightDerivedSuccIsoOfShortExactOnInjectives _ _ _
       (supportedSectionsShortComplex_shortExact_on_injectives X Z hZ) F n hn
 
 end Stacks.Cohomology.SupportedComplexes

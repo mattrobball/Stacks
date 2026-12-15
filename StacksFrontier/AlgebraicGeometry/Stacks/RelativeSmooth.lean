@@ -82,15 +82,17 @@ polymorphic in the index universe.
 * [Stacks Project, Tag 04XC](https://stacks.math.columbia.edu/tag/04XC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A 1-morphism of categories fibred in groupoids over the big fppf site of `S` *is smooth*
 when it is representable by algebraic spaces and every algebraic space representing its base
@@ -100,7 +102,7 @@ morphism of algebraic spaces over `S`. This is the notion of Stacks 04XB at
 there; both instance hypotheses of that definition are discharged for smoothness, so this
 carries no hypothesis on the property. -/
 abbrev IsRelativelySmooth
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴) : Prop :=
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴) : Prop :=
   ∃ hf : IsRepresentableByAlgebraicSpaces B S hS f.hom,
     HasRelativeProperty.{u, v, w, u} B S hS (Space.smoothMorphismProperty B S hS) f hf
 
@@ -108,7 +110,7 @@ abbrev IsRelativelySmooth
 categories fibred in groupoids over the big fppf site of `S` is smooth. Representability of the
 composite is Stacks 0301 and stability of smoothness under composition is Stacks 03ZD. -/
 theorem isRelativelySmooth_comp
-    {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+    {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵)
     (hf : IsRelativelySmooth B S hS f) (hg : IsRelativelySmooth B S hS g) :
     IsRelativelySmooth B S hS (f ≫ g) := by
@@ -121,10 +123,10 @@ theorem isRelativelySmooth_comp
 /-- **Stacks 045C** at the smooth property: in a 2-fibre product square over a cospan
 `g : 𝒵 ⟶ 𝒴`, `f : 𝒳 ⟶ 𝒴`, the projection to `𝒵` is smooth as soon as `f` is. -/
 theorem isRelativelySmooth_baseChange
-    (𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
+    (𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
       (BigFppfOver B S hS))
     (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴)
-    (R : Bicategory.TwoCommSq g f) (hR : Bicategory.IsTwoFibreProduct R)
+    (R : CategoryTheory.Bicategory.TwoCommSq g f) (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R)
     (hf : IsRelativelySmooth B S hS f) :
     IsRelativelySmooth B S hS R.fst := by
   obtain ⟨hfr, hPf⟩ := hf
@@ -137,15 +139,15 @@ smooth as soon as one of its base changes is, along a 1-morphism `g : 𝒵 ⟶ �
 object of a fibre of `𝒴` becomes, after restriction to a covering sieve, isomorphic to the image
 of an object of `𝒵`. -/
 theorem isRelativelySmooth_of_baseChange
-    (𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
+    (𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
       (BigFppfOver B S hS))
     (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴)
-    (D : Bicategory.TwoCommSq g f) (hD : Bicategory.IsTwoFibreProduct D)
+    (D : CategoryTheory.Bicategory.TwoCommSq g f) (hD : CategoryTheory.Bicategory.IsTwoFibreProduct D)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
     (hg : ∀ (U : BigFppfOver B S hS) (y : 𝒴.val.p.Fiber U),
       ∃ R ∈ BigFppfOver.topology B S hS U,
         ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
-          ∃ z : 𝒵.val.obj, ∃ φ : (CatFiberedInGroupoids.homFunctor g).obj z ⟶ y.val,
+          ∃ z : 𝒵.val.obj, ∃ φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor g).obj z ⟶ y.val,
             𝒴.val.p.IsHomLift k φ)
     (hP : IsRelativelySmooth B S hS D.fst) :
     IsRelativelySmooth B S hS f := by
@@ -158,19 +160,19 @@ smooth exactly when, for every 2-fibre product square over a 1-morphism out of a
 representable by an algebraic space, the morphism of representing presheaves induced by the
 first projection is a smooth morphism of algebraic spaces over `S`. -/
 theorem isRelativelySmooth_iff_forall_space_baseChange
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (f : 𝒳 ⟶ 𝒴) (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom) :
     IsRelativelySmooth B S hS f ↔
-      ∀ (𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+      ∀ (𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
         (_h𝒵 : IsRepresentableByAlgebraicSpace B S hS 𝒵)
-        (g : 𝒵 ⟶ 𝒴) (Q : Bicategory.TwoCommSq g f)
-        (_hQ : Bicategory.IsTwoFibreProduct Q)
+        (g : 𝒵 ⟶ 𝒴) (Q : CategoryTheory.Bicategory.TwoCommSq g f)
+        (_hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
         (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
         (eF : StacksRepresentableCFG.EquivalenceOver
-          Q.pt.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+          Q.pt.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
         (eG : StacksRepresentableCFG.EquivalenceOver
-          𝒵.val.p (presheafOfCategories (G ⋙ typeToCat)).p),
+          𝒵.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p),
         Space.smoothMorphismProperty B S hS
           (ObjectProperty.homMk (representingMap B S hS Q.pt 𝒵 F G eF eG Q.fst) :
             (⟨F, hF⟩ : AlgebraicSpaces B S hS) ⟶ (⟨G, hG⟩ : AlgebraicSpaces B S hS)) := by
@@ -181,3 +183,4 @@ theorem isRelativelySmooth_iff_forall_space_baseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

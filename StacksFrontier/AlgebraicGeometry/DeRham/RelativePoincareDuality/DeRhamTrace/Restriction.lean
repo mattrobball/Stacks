@@ -44,13 +44,14 @@ connecting map is automatic.
 * [Stacks Project, Tag 0G8J](https://stacks.math.columbia.edu/tag/0G8J)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Stacks.StandardDerivedModel
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward)
 open Stacks.DerivedTensor.RingedSite (DerivedModules derivedTensorProductFunctor
@@ -60,6 +61,7 @@ open Stacks.DeRhamDirectImage (inverseImageBase inverseImageBaseProjection)
 universe u
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 open Pretriangulated
 
@@ -71,38 +73,38 @@ variable {C C' : Type*} [Category* C] [Abelian C] [HasDerivedCategory C]
 
 /-- The functors `X ↦ H^{b+q}(F(X[-q]))` and `X ↦ H^b(F(X[0]))` agree. -/
 def singleFunctorCompHomologyShiftIso (q b : ℤ) :
-    singleFunctor C q ⋙ F ⋙ homologyFunctor C' (b + q) ≅
-      singleFunctor C 0 ⋙ F ⋙ homologyFunctor C' b :=
-  Functor.isoWhiskerRight ((singleFunctors C).shiftIso (-q) q 0 (by omega)).symm _ ≪≫
+    _root_.DerivedCategory.singleFunctor C q ⋙ F ⋙ _root_.DerivedCategory.homologyFunctor C' (b + q) ≅
+      _root_.DerivedCategory.singleFunctor C 0 ⋙ F ⋙ _root_.DerivedCategory.homologyFunctor C' b :=
+  Functor.isoWhiskerRight ((_root_.DerivedCategory.singleFunctors C).shiftIso (-q) q 0 (by omega)).symm _ ≪≫
     Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _ ((Functor.associator _ _ _).symm ≪≫
       Functor.isoWhiskerRight (F.commShiftIso (-q)) _ ≪≫ Functor.associator _ _ _ ≪≫
-      Functor.isoWhiskerLeft F ((homologyFunctor C' 0).shiftIso (-q) (b + q) b (by omega)))
+      Functor.isoWhiskerLeft F ((_root_.DerivedCategory.homologyFunctor C' 0).shiftIso (-q) (b + q) b (by omega)))
 
 omit [F.IsTriangulated] in
 /-- If `F` kills `g` placed in degree `0` on `H^b`, it kills `g` placed in degree `q` on
 `H^{b+q}`. -/
 theorem homologyFunctor_map_map_singleFunctor_map_eq_zero {M M' : C} (g : M ⟶ M') (q b : ℤ)
-    (h : (homologyFunctor C' b).map (F.map ((singleFunctor C 0).map g)) = 0) :
-    (homologyFunctor C' (b + q)).map (F.map ((singleFunctor C q).map g)) = 0 := by
+    (h : (_root_.DerivedCategory.homologyFunctor C' b).map (F.map ((_root_.DerivedCategory.singleFunctor C 0).map g)) = 0) :
+    (_root_.DerivedCategory.homologyFunctor C' (b + q)).map (F.map ((_root_.DerivedCategory.singleFunctor C q).map g)) = 0 := by
   refine (NatIso.naturality_2 (singleFunctorCompHomologyShiftIso F q b) g).symm.trans ?_
-  change _ ≫ (homologyFunctor C' b).map (F.map ((singleFunctor C 0).map g)) ≫ _ = 0
+  change _ ≫ (_root_.DerivedCategory.homologyFunctor C' b).map (F.map ((_root_.DerivedCategory.singleFunctor C 0).map g)) ≫ _ = 0
   rw [h, zero_comp, comp_zero]
 
 omit [F.IsTriangulated] in
 /-- If `H^b(F(M[0])) = 0`, then `H^{b+q}(F(M[-q])) = 0`. -/
 theorem isZero_homologyFunctor_obj_map_singleFunctor_obj (M : C) (q b : ℤ)
-    (h : IsZero ((homologyFunctor C' b).obj (F.obj ((singleFunctor C 0).obj M)))) :
-    IsZero ((homologyFunctor C' (b + q)).obj (F.obj ((singleFunctor C q).obj M))) :=
+    (h : IsZero ((_root_.DerivedCategory.homologyFunctor C' b).obj (F.obj ((_root_.DerivedCategory.singleFunctor C 0).obj M)))) :
+    IsZero ((_root_.DerivedCategory.homologyFunctor C' (b + q)).obj (F.obj ((_root_.DerivedCategory.singleFunctor C q).obj M))) :=
   h.of_iso ((singleFunctorCompHomologyShiftIso F q b).app M)
 
 omit [F.IsTriangulated] in
 /-- If `F(f)` is invertible on `H^a`, then `F(f[a])` is invertible on `H^0`. -/
 theorem isIso_homologyFunctor_zero_map_map_shift_map {X Y : DerivedCategory C} (f : X ⟶ Y)
-    (a : ℤ) (h : IsIso ((homologyFunctor C' a).map (F.map f))) :
-    IsIso ((homologyFunctor C' 0).map (F.map (f⟦a⟧'))) := by
-  have : IsIso ((homologyFunctor C' 0).map ((F.map f)⟦a⟧')) :=
-    (NatIso.isIso_map_iff ((homologyFunctor C' 0).shiftIso a 0 a (add_zero a)) (F.map f)).2 h
+    (a : ℤ) (h : IsIso ((_root_.DerivedCategory.homologyFunctor C' a).map (F.map f))) :
+    IsIso ((_root_.DerivedCategory.homologyFunctor C' 0).map (F.map (f⟦a⟧'))) := by
+  have : IsIso ((_root_.DerivedCategory.homologyFunctor C' 0).map ((F.map f)⟦a⟧')) :=
+    (NatIso.isIso_map_iff ((_root_.DerivedCategory.homologyFunctor C' 0).shiftIso a 0 a (add_zero a)) (F.map f)).2 h
   have e : F.map (f⟦a⟧') = (F.commShiftIso a).hom.app X ≫ (F.map f)⟦a⟧' ≫
       (F.commShiftIso a).inv.app Y := by
     simp
@@ -115,19 +117,19 @@ as `H^b(Y) ⟶ H^b(Z)` vanishes and the connecting map `H^{b-1}(Z) ⟶ H^b(X)` v
 image of some `H^{b-1}(W) ⟶ H^{b-1}(Z)` which is surjective. -/
 theorem isIso_homologyFunctor_map_of_distinguished {X Y Z W : DerivedCategory C'} (f : X ⟶ Y)
     (g : Y ⟶ Z) (h : Z ⟶ X⟦(1 : ℤ)⟧) (hT : Triangle.mk f g h ∈ distTriang _) (u : W ⟶ Z)
-    (a b : ℤ) (hab : a + 1 = b) (hg : (homologyFunctor C' b).map g = 0)
-    (hu : Epi ((homologyFunctor C' a).map u)) (huh : (homologyFunctor C' a).map (u ≫ h) = 0) :
-    IsIso ((homologyFunctor C' b).map f) := by
-  have hepi : Epi ((homologyFunctor C' b).map f) :=
-    (HomologySequence.epi_homologyMap_mor₁_iff _ hT b).2 hg
-  have hmono : Mono ((homologyFunctor C' b).map f) := by
-    refine (HomologySequence.mono_homologyMap_mor₁_iff _ hT a b hab).2 ?_
-    refine (cancel_epi ((homologyFunctor C' a).map u)).1 ?_
+    (a b : ℤ) (hab : a + 1 = b) (hg : (_root_.DerivedCategory.homologyFunctor C' b).map g = 0)
+    (hu : Epi ((_root_.DerivedCategory.homologyFunctor C' a).map u)) (huh : (_root_.DerivedCategory.homologyFunctor C' a).map (u ≫ h) = 0) :
+    IsIso ((_root_.DerivedCategory.homologyFunctor C' b).map f) := by
+  have hepi : Epi ((_root_.DerivedCategory.homologyFunctor C' b).map f) :=
+    (_root_.DerivedCategory.HomologySequence.epi_homologyMap_mor₁_iff _ hT b).2 hg
+  have hmono : Mono ((_root_.DerivedCategory.homologyFunctor C' b).map f) := by
+    refine (_root_.DerivedCategory.HomologySequence.mono_homologyMap_mor₁_iff _ hT a b hab).2 ?_
+    refine (cancel_epi ((_root_.DerivedCategory.homologyFunctor C' a).map u)).1 ?_
     rw [comp_zero]
-    change ((homologyFunctor C' 0).shift a).map u ≫
-      (homologyFunctor C' 0).shiftMap h a b (by omega) = 0
+    change ((_root_.DerivedCategory.homologyFunctor C' 0).shift a).map u ≫
+      (_root_.DerivedCategory.homologyFunctor C' 0).shiftMap h a b (by omega) = 0
     rw [← Functor.shiftMap_comp', Functor.shiftMap]
-    change (homologyFunctor C' a).map (u ≫ h) ≫ _ = 0
+    change (_root_.DerivedCategory.homologyFunctor C' a).map (u ≫ h) ≫ _ = 0
     rw [huh]
     exact zero_comp
   exact isIso_of_mono_of_epi _
@@ -137,15 +139,15 @@ object in degrees `≥ a`, between objects in degrees `≤ a`: such maps are det
 effect on `H^a`. -/
 theorem bijective_comp_of_isIso_homologyFunctor_map {X Y Z : DerivedCategory C'} (i : X ⟶ Y)
     (a : ℤ) [hX : X.IsLE a] [hY : Y.IsLE a] [hZ : Z.IsGE a]
-    (hi : IsIso ((homologyFunctor C' a).map i)) :
+    (hi : IsIso ((_root_.DerivedCategory.homologyFunctor C' a).map i)) :
     Function.Bijective (fun s : Y ⟶ Z => i ≫ s) := by
   have bX := bijective_homologyFunctor_map_of_isLE_of_isGE X Z a
   have bY := bijective_homologyFunctor_map_of_isLE_of_isGE Y Z a
   refine ⟨fun s s' hs => bY.1 ?_, fun t => ?_⟩
-  · have := congrArg (homologyFunctor C' a).map hs
+  · have := congrArg (_root_.DerivedCategory.homologyFunctor C' a).map hs
     simp only [Functor.map_comp] at this
     exact (cancel_epi _).1 this
-  · obtain ⟨s, hs⟩ := bY.2 (inv ((homologyFunctor C' a).map i) ≫ (homologyFunctor C' a).map t)
+  · obtain ⟨s, hs⟩ := bY.2 (inv ((_root_.DerivedCategory.homologyFunctor C' a).map i) ≫ (_root_.DerivedCategory.homologyFunctor C' a).map t)
     refine ⟨s, bX.1 ?_⟩
     simp only [Functor.map_comp] at hs ⊢
     rw [hs, IsIso.hom_inv_id_assoc]
@@ -156,7 +158,7 @@ end DerivedCategory
 
 namespace StacksDraft.StupidTruncation
 
-open DerivedCategory Pretriangulated HomologicalComplex ComplexShape
+open DerivedCategory _root_.DerivedCategory Pretriangulated _root_.HomologicalComplex _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape
 
 /-- **The connecting map of the stupid filtration on the next term down is the differential.**
 The inclusion `K^{p'}[-p'] ⟶ σ^{≤p'}K` followed by the connecting map
@@ -182,7 +184,7 @@ theorem stupidTruncLEι_comp_homOfDegreewiseSplit {C : Type*} [Category* C] [Abe
   have hd : (stupidTruncLEShortComplex K (p' + 1) p' rfl).X₂.d p' (p' + 1) =
       (stupidTruncLEXIso K (p' + 1) p' (by omega)).hom ≫ K.d p' (p' + 1) ≫
         (stupidTruncLEXIso K (p' + 1) (p' + 1) le_rfl).inv :=
-    K.stupidTrunc_d_eq (embeddingUpIntLE (p' + 1)) _ _
+    (HomologicalComplex.stupidTrunc_d_eq K (embeddingUpIntLE (p' + 1)) _ _)
   change (stupidTruncLEι K p').f p' ≫ (CochainComplex.homOfDegreewiseSplit _
     (stupidTruncLESplitting K (p' + 1) p' rfl)).f p' = _
   rw [CochainComplex.homOfDegreewiseSplit_f, CochainComplex.cocycleOfDegreewiseSplit,
@@ -208,18 +210,18 @@ degrees `≤ N + m`. -/
 theorem isZero_homologyFunctor_obj_map_Q_obj_stupidTruncLE
     (hK₀ : ∀ j : ℤ, j < 0 → IsZero (K.X j)) (N : ℤ)
     (hK : ∀ p : ℤ, 0 ≤ p → ∀ i : ℤ, N + p < i →
-      IsZero ((homologyFunctor C' i).obj (F.obj ((singleFunctor C p).obj (K.X p)))))
+      IsZero ((_root_.DerivedCategory.homologyFunctor C' i).obj (F.obj ((singleFunctor C p).obj (K.X p)))))
     (m i : ℤ) (hi : N + m < i) :
-    IsZero ((homologyFunctor C' i).obj
+    IsZero ((_root_.DerivedCategory.homologyFunctor C' i).obj
       (F.obj (Q.obj (K.stupidTrunc (embeddingUpIntLE m))))) := by
-  have hzero : ∀ m : ℤ, m < 0 → ∀ i : ℤ, IsZero ((homologyFunctor C' i).obj
+  have hzero : ∀ m : ℤ, m < 0 → ∀ i : ℤ, IsZero ((_root_.DerivedCategory.homologyFunctor C' i).obj
       (F.obj (Q.obj (K.stupidTrunc (embeddingUpIntLE m))))) := by
     intro m hm i
     have : IsZero (K.stupidTrunc (embeddingUpIntLE m)) := by
       rw [HomologicalComplex.isZero_stupidTrunc_iff]
       exact ⟨fun j => hK₀ (m - j) (by omega)⟩
-    exact (homologyFunctor C' i).map_isZero (F.map_isZero (Q.map_isZero this))
-  have key : ∀ m : ℤ, (h : -1 ≤ m) → ∀ i : ℤ, N + m < i → IsZero ((homologyFunctor C' i).obj
+    exact (_root_.DerivedCategory.homologyFunctor C' i).map_isZero (F.map_isZero (Q.map_isZero this))
+  have key : ∀ m : ℤ, (h : -1 ≤ m) → ∀ i : ℤ, N + m < i → IsZero ((_root_.DerivedCategory.homologyFunctor C' i).obj
       (F.obj (Q.obj (K.stupidTrunc (embeddingUpIntLE m))))) := by
     intro m hm
     induction m, hm using Int.leInduction with
@@ -240,9 +242,9 @@ isomorphism on `H^{N+p}` after applying `F`. -/
 theorem isIso_homologyFunctor_map_map_Q_map_stupidTruncLEι
     (hK₀ : ∀ j : ℤ, j < 0 → IsZero (K.X j)) (N p p' p'' : ℤ) (hp : p' + 1 = p) (hp' : p'' + 1 = p')
     (hK : ∀ q : ℤ, 0 ≤ q → ∀ i : ℤ, N + q < i →
-      IsZero ((homologyFunctor C' i).obj (F.obj ((singleFunctor C q).obj (K.X q)))))
-    (hd : (homologyFunctor C' (N + p')).map (F.map ((singleFunctor C p').map (K.d p' p))) = 0) :
-    IsIso ((homologyFunctor C' (N + p)).map (F.map (Q.map (stupidTruncLEι K p)))) := by
+      IsZero ((_root_.DerivedCategory.homologyFunctor C' i).obj (F.obj ((singleFunctor C q).obj (K.X q)))))
+    (hd : (_root_.DerivedCategory.homologyFunctor C' (N + p')).map (F.map ((singleFunctor C p').map (K.d p' p))) = 0) :
+    IsIso ((_root_.DerivedCategory.homologyFunctor C' (N + p)).map (F.map (Q.map (stupidTruncLEι K p)))) := by
   let ψ : K.stupidTrunc (embeddingUpIntLE p') ⟶ ((single C (up ℤ) p).obj (K.X p))⟦(1 : ℤ)⟧ :=
     CochainComplex.homOfDegreewiseSplit _ (stupidTruncLESplitting K p p' hp)
   have hψ : stupidTruncLEι K p' ≫ ψ = (single C (up ℤ) p').map (K.d p' p) ≫
@@ -263,7 +265,7 @@ theorem isIso_homologyFunctor_map_map_Q_map_stupidTruncLEι
         (by omega)).eq_of_tgt _ _)) ?_
   rw [← Category.assoc, ← F.map_comp, ← Category.assoc, ← Q.map_comp, hψ]
   simp only [Functor.map_comp, Category.assoc]
-  change (homologyFunctor C' (N + p')).map (F.map ((singleFunctor C p').map (K.d p' p))) ≫ _ = 0
+  change (_root_.DerivedCategory.homologyFunctor C' (N + p')).map (F.map ((singleFunctor C p').map (K.d p' p))) ≫ _ = 0
   rw [hd, zero_comp]
 
 end Derived
@@ -271,10 +273,11 @@ end Derived
 end StacksDraft.StupidTruncation
 
 namespace AlgebraicGeometry.RelativeDualitySituation
+open scoped _root_.AlgebraicGeometry
 
 variable (D : RelativeDualitySituation.{u})
 
-open StacksDraft.StupidTruncation DerivedCategory
+open StacksDraft.StupidTruncation DerivedCategory _root_.DerivedCategory
 
 /-- `Ω^•_{X/S}`, extended by zero to `ℤ`, lives in degrees `≤ n`. -/
 theorem isStrictlyLE_deRhamCx_extend :
@@ -303,20 +306,20 @@ theorem isZero_homologyFunctor_obj_derivedPushforward_deRhamCx_X (q : ℤ) (hq :
     (derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection D.f)) _ (k : ℤ) b ?_
   have := D.isLE_derivedPushforward_formsInDegreeZero k
   exact (DerivedCategory.isZero_of_isLE
-    ((Stacks.Duality.derivedPushforward D.f).obj (D.f.formsInDegreeZero k)) D.n b
+    ((Stacks.Duality.derivedPushforward D.f).obj ((Scheme.Hom.formsInDegreeZero D.f k))) D.n b
       (by omega)).of_iso
     ((DerivedCategory.homologyFunctor D.S.Modules b).mapIso
       ((derivedPushforward (inverseImageBaseProjection D.f)).mapIso
         ((DerivedCategory.singleFunctor _ 0).mapIso
           (D.deRhamCx.extendXIso ComplexShape.embeddingUpNat (i := k) rfl)) ≪≫
-        (D.f.formsDirectImageIso k).symm))
+        ((Scheme.Hom.formsDirectImageIso D.f k)).symm))
 
 /-- **The top de Rham differential vanishes on `R^{2n-1}f_*` of `Ω^{n-1}[-(n-1)]`**, given that
 it vanishes on `R^nf_*Ω^{n-1} ⟶ R^nf_*Ω^n` ([Stacks, Tag 0G8J]). For `n = 0` the source is
 zero. -/
 theorem homologyFunctor_map_derivedPushforward_singleFunctor_map_deRhamCx_extend_d
     (h : (Stacks.Cohomology.AbelianSheaf.higherDirectImage D.f.base D.n).map
-      ((SheafOfModules.toSheaf _).map (D.f.deRhamComplex.d (D.n - 1) D.n)) = 0) :
+      ((SheafOfModules.toSheaf _).map ((Scheme.Hom.deRhamComplex D.f).d (D.n - 1) D.n)) = 0) :
     (DerivedCategory.homologyFunctor D.S.Modules ((D.n : ℤ) + ((D.n : ℤ) - 1))).map
       ((derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection D.f)).map
         ((DerivedCategory.singleFunctor _ ((D.n : ℤ) - 1)).map
@@ -380,7 +383,7 @@ theorem topFormsToDeRham_comp_πStupidTrunc :
 differential on `R^nf_*` ([Stacks, Tag 0G8J]). -/
 theorem isIso_homologyFunctor_map_derivedPushforward_Q_map_topFormsToDeRham
     (h : (Stacks.Cohomology.AbelianSheaf.higherDirectImage D.f.base D.n).map
-      ((SheafOfModules.toSheaf _).map (D.f.deRhamComplex.d (D.n - 1) D.n)) = 0) :
+      ((SheafOfModules.toSheaf _).map ((Scheme.Hom.deRhamComplex D.f).d (D.n - 1) D.n)) = 0) :
     IsIso ((DerivedCategory.homologyFunctor D.S.Modules (2 * D.n : ℤ)).map
       ((derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection D.f)).map
         (DerivedCategory.Q.map D.topFormsToDeRham))) := by
@@ -422,7 +425,7 @@ theorem isIso_homologyFunctor_map_derivedPushforward_Q_map_topFormsToDeRham
 vanishing of the top de Rham differential on `R^nf_*` ([Stacks, Tag 0G8J]). -/
 theorem isIso_homologyFunctor_zero_map_topInclusion
     (h : (Stacks.Cohomology.AbelianSheaf.higherDirectImage D.f.base D.n).map
-      ((SheafOfModules.toSheaf _).map (D.f.deRhamComplex.d (D.n - 1) D.n)) = 0) :
+      ((SheafOfModules.toSheaf _).map ((Scheme.Hom.deRhamComplex D.f).d (D.n - 1) D.n)) = 0) :
     IsIso ((DerivedCategory.homologyFunctor D.S.Modules 0).map D.topInclusion) := by
   let _ := Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforwardCommShift
     (inverseImageBaseProjection D.f)
@@ -447,7 +450,7 @@ theorem isIso_homologyFunctor_zero_map_topInclusion
 that the top de Rham differential `d : R^nf_*Ω^{n-1} ⟶ R^nf_*Ω^n` vanishes ([Stacks, Tag 0G8J]). -/
 theorem bijective_topInclusion_comp_of_topDifferential
     (h : (Stacks.Cohomology.AbelianSheaf.higherDirectImage D.f.base D.n).map
-      ((SheafOfModules.toSheaf _).map (D.f.deRhamComplex.d (D.n - 1) D.n)) = 0) :
+      ((SheafOfModules.toSheaf _).map ((Scheme.Hom.deRhamComplex D.f).d (D.n - 1) D.n)) = 0) :
     Function.Bijective
       (fun s : D.deRhamDirectImageTop ⟶ (Stacks.Duality.derivedStructureSheafInDegree D.S 0).obj =>
         D.topInclusion ≫ s) :=
@@ -459,3 +462,4 @@ theorem bijective_topInclusion_comp_of_topDifferential
 end AlgebraicGeometry.RelativeDualitySituation
 
 end
+end Stacks

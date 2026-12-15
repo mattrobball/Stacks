@@ -59,7 +59,7 @@ set-theoretic two-member cover was a cover scheme-theoretically, here the ambien
 
 open AlgebraicGeometry CategoryTheory Set TopologicalSpace Topology
 open CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open AlgebraicGeometry.Scheme.IdealSheafData
 
 universe u

@@ -78,9 +78,10 @@ that need it set `backward.isDefEq.respectTransparency` to `false`, as their pro
 * [The Stacks Project, Lemma 15.85.9 (0GHJ)](https://stacks.math.columbia.edu/tag/0GHJ)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
-open scoped TensorProduct ChangeOfRings
+open scoped _root_.TensorProduct ChangeOfRings
 
 namespace PseudoCoherence
 
@@ -144,7 +145,7 @@ private lemma isZero_homology_restrictComplex_iff
   degree-`i` cohomology of the
 termwise tensor product complex `P ⊗ M`. -/
 def derivedTensorHomologyIsoTermwise {R : Type u} [CommRing R]
-    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat) (M : ModuleCat.{u} R) (i : ℤ) :
+    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) (M : ModuleCat.{u} R) (i : ℤ) :
     StacksDraft.TorAmplitude.FaithfullyFlat.derivedTensorHomology P M i ≅
       (StacksDraft.TorAmplitude.Termwise.tensorComplex P M).homology i := by
   have hq : QuasiIso ((tensorLeft P).map (ProjectiveResolution.of M).π') :=
@@ -163,7 +164,7 @@ def derivedTensorHomologyIsoTermwise {R : Type u} [CommRing R]
 
 /-- At a K-flat complex, projective-resolution Tor amplitude is termwise Tor amplitude. -/
 private lemma termwise_torAmplitude_of_derived {R : Type u} [CommRing R]
-    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat) (a b : ℤ)
+    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) (a b : ℤ)
     (h : StacksDraft.TorAmplitude.FaithfullyFlat.HasTorAmplitude P a b) :
       StacksDraft.TorAmplitude.Termwise.HasTorAmplitudeIn P a b :=
   fun M i hi => (derivedTensorHomologyIsoTermwise P hP M i).isZero_iff.1 (h M i hi)
@@ -632,3 +633,4 @@ theorem isRelativelyPerfect_iff_isBoundedBelow_and_fibres_isBoundedBelow
       derivedTensor comparison isLeftDerived K hK hbounded hfibres⟩
 
 end PseudoCoherence
+end Stacks

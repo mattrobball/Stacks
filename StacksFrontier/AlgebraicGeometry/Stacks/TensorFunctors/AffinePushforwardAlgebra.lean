@@ -30,11 +30,13 @@ localizing the objectwise tensor product of presheaves of modules).  This is the
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite MonoidalCategory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] FibredSite.hasWeakSheafify_associatedTopology
   FibredSite.wEqualsLocallyBijective_associatedTopology
@@ -45,7 +47,7 @@ local notation "𝒪c[" Y "]" => AlgebraicStacks.fppfStructureSheaf _ _ _ Y
 
 section Monoidal
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The structure presheaf of rings of an algebraic stack is a sheaf for its fppf topology. -/
 theorem AlgebraicStacks.isSheaf_structureRingPresheaf (𝒴 : AlgebraicStacks.{u, w} B S hS) :
@@ -72,7 +74,7 @@ end Monoidal
 attribute [local instance] AlgebraicStacks.modulesMonoidalCategory
   AlgebraicStacks.modulesSymmetricCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒰 𝒳 : AlgebraicStacks.{u, w} B S hS} (g : 𝒰 ⟶ 𝒳)
   (hg : AlgebraicStacks.IsAffineHom B S hS g)
 
@@ -146,3 +148,4 @@ theorem isCommMonObjAffinePushforwardStructureSheaf :
       (affinePushforwardStructureSheaf g hg))
 
 end AlgebraicGeometry.Stack
+end Stacks

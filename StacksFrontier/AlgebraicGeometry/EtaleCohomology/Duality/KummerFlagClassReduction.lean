@@ -175,7 +175,7 @@ theorem extSq_kummerUnitClass {k : Type u} [Field k] {V : Scheme.{u}} [Preconnec
   obtain ⟨y, hy⟩ := (bijective_mk₀CompMapExactFunctor_unitSheafReduction_zero
     (Dvd.intro_left e he) (ExtensionTorsor.unitSheaf (X := V) N')).2 (Ext.mk₀ w)
   obtain ⟨g, rfl⟩ := (Ext.mk₀_bijective _ _).2 y
-  rw [mk₀CompMapExactFunctor_apply, Ext.mapExactFunctor_mk₀, Ext.mk₀_comp_mk₀] at hy
+  rw [CategoryTheory.Abelian.mk₀CompMapExactFunctor_apply, Ext.mapExactFunctor_mk₀, Ext.mk₀_comp_mk₀] at hy
   have hw := (Ext.mk₀_bijective _ _).1 hy
   obtain ⟨c, rfl⟩ := KummerFlag.exists_eq_smul_id g
   have hc : c • 𝟙 (ExtensionTorsor.unitSheaf (X := V) N') = c.val • 𝟙 _ := by

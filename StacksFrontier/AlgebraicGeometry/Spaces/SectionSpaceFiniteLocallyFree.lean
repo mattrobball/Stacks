@@ -60,15 +60,17 @@ the library.
 * [Stacks Project, Tag 0BL4](https://stacks.math.columbia.edu/tag/0BL4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {U : Scheme.{u}} {hU : B.Contains U}
+variable {B : BigFppfSite.{u}} {U : AlgebraicGeometry.Scheme.{u}} {hU : B.Contains U}
 
 /-- **The space of sections of an algebraic space over a finite locally free cover is an
 algebraic space** (Stacks 05YF over a scheme base). Let `Z` be an object of the big fppf site of
@@ -87,7 +89,7 @@ theorem isAlgebraicSpace_sectionSpace_of_isFiniteLocallyFree (Z : BigFppfOver B 
   let v : V ⟶ Z := yoneda.preimage (c ≫ w)
   have hv : c ≫ w = yoneda.map v := (yoneda.map_preimage _).symm
   have hV : ∀ t : Set ((BigFppfOver.toScheme B U hU).obj V), t.Finite →
-      ∃ O : ((BigFppfOver.toScheme B U hU).obj V).Opens, IsAffineOpen O ∧ t ⊆ O :=
+      ∃ O : ((BigFppfOver.toScheme B U hU).obj V).Opens, AlgebraicGeometry.IsAffineOpen O ∧ t ⊆ O :=
     exists_isAffineOpen_finite_of_iso e (exists_isAffineOpen_finite_sigma Y)
   have h₀ := isAlgebraicSpace_sectionSpace_yoneda v hV
   -- the morphism of spaces of sections, read on the subfunctors of `T ↦ W(Z × T)`
@@ -105,3 +107,4 @@ theorem isAlgebraicSpace_sectionSpace_of_isFiniteLocallyFree (Z : BigFppfOver B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

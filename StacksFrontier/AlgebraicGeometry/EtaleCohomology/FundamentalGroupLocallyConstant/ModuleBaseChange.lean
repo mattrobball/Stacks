@@ -60,15 +60,15 @@ neither the inverse image of abelian sheaves nor restriction of an action distur
 * [Stacks Project, Tag 0DV6](https://stacks.math.columbia.edu/tag/0DV6)
 -/
 
-attribute [local instance] CategoryTheory.sheafPullback_additive
+attribute [local instance] Stacks.CategoryTheory.sheafPullback_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sites
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.Sites
 
 universe r v₁ u₁ v₂ u₂ v₃ u₃ v₄ u₄ uR uG uW
 
-attribute [local instance] discreteForget₂AddCommGrpCat
+attribute [local instance] Stacks.discreteForget₂AddCommGrpCat
   Stacks.DiscreteModuleTopology.hasForget₂ModuleCatTopCat
   Stacks.DiscreteModuleTopology.actionDiscreteTopology
 
@@ -85,7 +85,7 @@ variable (Λ : Type r) [Ring Λ] {A : Type u₁} [Category.{v₁} A] [Preadditiv
 /-- **Postcomposition with an additive functor, on the additive functors out of the one-object
 category of a ring.** Composing an additive functor with an additive functor is additive, so
 postcomposition restricts to the additive functors. -/
-public def additiveWhiskerRight (F : A ⥤ Bc) [F.Additive] :
+public def _root_.Stacks.CategoryTheory.additiveWhiskerRight (F : A ⥤ Bc) [F.Additive] :
     (SingleObj Λ ⥤+ A) ⥤ (SingleObj Λ ⥤+ Bc) :=
   ObjectProperty.lift _
     (ObjectProperty.ι _ ⋙ (Functor.whiskeringRight (SingleObj Λ) A Bc).obj F)
@@ -95,44 +95,44 @@ public def additiveWhiskerRight (F : A ⥤ Bc) [F.Additive] :
       exact h
 
 /-- Postcomposition on the additive functors is postcomposition on all functors. -/
-public theorem additiveWhiskerRight_comp_ι (F : A ⥤ Bc) [F.Additive] :
-    additiveWhiskerRight Λ F ⋙ ObjectProperty.ι _ =
+public theorem _root_.Stacks.CategoryTheory.additiveWhiskerRight_comp_ι (F : A ⥤ Bc) [F.Additive] :
+    Stacks.CategoryTheory.additiveWhiskerRight Λ F ⋙ ObjectProperty.ι _ =
       (ObjectProperty.ι _ : (SingleObj Λ ⥤+ A) ⥤ (SingleObj Λ ⥤ A)) ⋙
         (Functor.whiskeringRight (SingleObj Λ) A Bc).obj F := rfl
 
 /-- Postcomposition is functorial in the functor postcomposed with. -/
-public theorem additiveWhiskerRight_comp (F : A ⥤ Bc) [F.Additive] (G : Bc ⥤ E) [G.Additive] :
-    additiveWhiskerRight Λ (F ⋙ G) =
-      additiveWhiskerRight Λ F ⋙ additiveWhiskerRight Λ G := rfl
+public theorem _root_.Stacks.CategoryTheory.additiveWhiskerRight_comp (F : A ⥤ Bc) [F.Additive] (G : Bc ⥤ E) [G.Additive] :
+    Stacks.CategoryTheory.additiveWhiskerRight Λ (F ⋙ G) =
+      Stacks.CategoryTheory.additiveWhiskerRight Λ F ⋙ Stacks.CategoryTheory.additiveWhiskerRight Λ G := rfl
 
 /-- Postcomposition with a fully faithful additive functor is fully faithful. -/
-public def additiveWhiskerRightFullyFaithful (F : A ⥤ Bc) [F.Additive]
-    (hF : F.FullyFaithful) : (additiveWhiskerRight Λ F).FullyFaithful := by
+public def _root_.Stacks.CategoryTheory.additiveWhiskerRightFullyFaithful (F : A ⥤ Bc) [F.Additive]
+    (hF : F.FullyFaithful) : (Stacks.CategoryTheory.additiveWhiskerRight Λ F).FullyFaithful := by
   refine Functor.FullyFaithful.ofCompFaithful (G := ObjectProperty.ι _) ?_
-  rw [additiveWhiskerRight_comp_ι]
+  rw [Stacks.CategoryTheory.additiveWhiskerRight_comp_ι]
   exact (ObjectProperty.fullyFaithfulι _).comp (hF.whiskeringRight (SingleObj Λ))
 
 /-- **Postcomposition carries an adjunction of additive functors to an adjunction.** -/
-public def additiveWhiskerRightAdjunction {L : A ⥤ Bc} {R : Bc ⥤ A} [L.Additive] [R.Additive]
-    (adj : L ⊣ R) : additiveWhiskerRight Λ L ⊣ additiveWhiskerRight Λ R :=
+public def _root_.Stacks.CategoryTheory.additiveWhiskerRightAdjunction {L : A ⥤ Bc} {R : Bc ⥤ A} [L.Additive] [R.Additive]
+    (adj : L ⊣ R) : Stacks.CategoryTheory.additiveWhiskerRight Λ L ⊣ Stacks.CategoryTheory.additiveWhiskerRight Λ R :=
   Adjunction.restrictFullyFaithful (Adjunction.whiskerRight (SingleObj Λ) adj)
     (ObjectProperty.fullyFaithfulι _) (ObjectProperty.fullyFaithfulι _)
-    (eqToIso (additiveWhiskerRight_comp_ι Λ L)).symm
-    (eqToIso (additiveWhiskerRight_comp_ι Λ R)).symm
+    (eqToIso (Stacks.CategoryTheory.additiveWhiskerRight_comp_ι Λ L)).symm
+    (eqToIso (Stacks.CategoryTheory.additiveWhiskerRight_comp_ι Λ R)).symm
 
 /-- Postcomposition carries an isomorphism of additive functors to an isomorphism. -/
-public def additiveWhiskerRightNatIso {F G : A ⥤ Bc} [F.Additive] [G.Additive] (α : F ≅ G) :
-    additiveWhiskerRight Λ F ≅ additiveWhiskerRight Λ G :=
+public def _root_.Stacks.CategoryTheory.additiveWhiskerRightNatIso {F G : A ⥤ Bc} [F.Additive] [G.Additive] (α : F ≅ G) :
+    Stacks.CategoryTheory.additiveWhiskerRight Λ F ≅ Stacks.CategoryTheory.additiveWhiskerRight Λ G :=
   Functor.fullyFaithfulCancelRight (ObjectProperty.ι _)
     (Functor.isoWhiskerLeft (ObjectProperty.ι _)
       ((Functor.whiskeringRight (SingleObj Λ) A Bc).mapIso α))
 
 /-- **A commuting square of additive functors induces a commuting square of the
 postcompositions.** -/
-public def additiveWhiskerRightSquare {F : A ⥤ Bc} [F.Additive] {G : Bc ⥤ E} [G.Additive]
+public def _root_.Stacks.CategoryTheory.additiveWhiskerRightSquare {F : A ⥤ Bc} [F.Additive] {G : Bc ⥤ E} [G.Additive]
     {H : A ⥤ E} [H.Additive] (α : F ⋙ G ≅ H) :
-    additiveWhiskerRight Λ F ⋙ additiveWhiskerRight Λ G ≅ additiveWhiskerRight Λ H :=
-  eqToIso (additiveWhiskerRight_comp Λ F G).symm ≪≫ additiveWhiskerRightNatIso Λ α
+    Stacks.CategoryTheory.additiveWhiskerRight Λ F ⋙ Stacks.CategoryTheory.additiveWhiskerRight Λ G ≅ Stacks.CategoryTheory.additiveWhiskerRight Λ H :=
+  eqToIso (Stacks.CategoryTheory.additiveWhiskerRight_comp Λ F G).symm ≪≫ Stacks.CategoryTheory.additiveWhiskerRightNatIso Λ α
 
 end Postcomp
 
@@ -164,9 +164,9 @@ functor, computed sectionwise. -/
 @[sga "4 IV 11.2.3" "partial"]
 public theorem moduleSheafPushforwardScalarSquare :
     F.sheafPushforwardContinuous (ModuleCat.{uW} Λ) J K ⋙
-        (moduleSheafScalarActionEquivalence J Λ).functor =
-      (moduleSheafScalarActionEquivalence K Λ).functor ⋙
-        additiveWhiskerRight Λ (F.sheafPushforwardContinuous AddCommGrpCat.{uW} J K) := rfl
+        (CategoryTheory.moduleSheafScalarActionEquivalence J Λ).functor =
+      (CategoryTheory.moduleSheafScalarActionEquivalence K Λ).functor ⋙
+        CategoryTheory.additiveWhiskerRight Λ (F.sheafPushforwardContinuous AddCommGrpCat.{uW} J K) := rfl
 
 /-- **The inverse image of sheaves of modules is the inverse image of the underlying abelian
 sheaves with its scalar operations.** Uniqueness of left adjoints: the right-hand side is left
@@ -175,26 +175,26 @@ abelian sheaves to an adjunction and the direct images agree by
 `moduleSheafPushforwardScalarSquare`. -/
 public def moduleSheafPullbackScalarSquare :
     F.sheafPullback (ModuleCat.{uW} Λ) J K ⋙
-        (moduleSheafScalarActionEquivalence K Λ).functor ≅
-      (moduleSheafScalarActionEquivalence J Λ).functor ⋙
-        additiveWhiskerRight Λ (F.sheafPullback AddCommGrpCat.{uW} J K) := by
-  have hR : ((moduleSheafScalarActionEquivalence K Λ).functor ⋙
-        additiveWhiskerRight Λ (F.sheafPushforwardContinuous AddCommGrpCat.{uW} J K)) ⋙
-          (moduleSheafScalarActionEquivalence J Λ).inverse ≅
+        (CategoryTheory.moduleSheafScalarActionEquivalence K Λ).functor ≅
+      (CategoryTheory.moduleSheafScalarActionEquivalence J Λ).functor ⋙
+        CategoryTheory.additiveWhiskerRight Λ (F.sheafPullback AddCommGrpCat.{uW} J K) := by
+  have hR : ((CategoryTheory.moduleSheafScalarActionEquivalence K Λ).functor ⋙
+        CategoryTheory.additiveWhiskerRight Λ (F.sheafPushforwardContinuous AddCommGrpCat.{uW} J K)) ⋙
+          (CategoryTheory.moduleSheafScalarActionEquivalence J Λ).inverse ≅
       F.sheafPushforwardContinuous (ModuleCat.{uW} Λ) J K :=
     Functor.isoWhiskerRight (eqToIso (moduleSheafPushforwardScalarSquare F J K Λ)).symm _ ≪≫
       Functor.associator _ _ _ ≪≫
-      Functor.isoWhiskerLeft _ (moduleSheafScalarActionEquivalence J Λ).unitIso.symm ≪≫
+      Functor.isoWhiskerLeft _ (CategoryTheory.moduleSheafScalarActionEquivalence J Λ).unitIso.symm ≪≫
       Functor.rightUnitor _
   have e := (F.sheafAdjunctionContinuous (ModuleCat.{uW} Λ) J K).leftAdjointUniq
-    (((moduleSheafScalarActionEquivalence J Λ).toAdjunction.comp
-      ((additiveWhiskerRightAdjunction Λ
+    (((CategoryTheory.moduleSheafScalarActionEquivalence J Λ).toAdjunction.comp
+      ((CategoryTheory.additiveWhiskerRightAdjunction Λ
           (F.sheafAdjunctionContinuous AddCommGrpCat.{uW} J K)).comp
-        (moduleSheafScalarActionEquivalence K Λ).symm.toAdjunction)).ofNatIsoRight hR)
+        (CategoryTheory.moduleSheafScalarActionEquivalence K Λ).symm.toAdjunction)).ofNatIsoRight hR)
   exact Functor.isoWhiskerRight e _ ≪≫
     Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _ (Functor.associator _ _ _ ≪≫
-      Functor.isoWhiskerLeft _ (moduleSheafScalarActionEquivalence K Λ).counitIso ≪≫
+      Functor.isoWhiskerLeft _ (CategoryTheory.moduleSheafScalarActionEquivalence K Λ).counitIso ≪≫
       Functor.rightUnitor _)
 
 end ModulePullback
@@ -227,8 +227,8 @@ omit [Finite Λ] [∀ U : C, HasWeakSheafify (J.over U) AddCommGrpCat.{max u₁ 
 sheaf with scalar operations is the ambient reading.** -/
 public theorem finiteModuleSheafToScalarAction_comp_ι :
     finiteModuleSheafToScalarAction J Λ ⋙
-        additiveWhiskerRight Λ (isFiniteLocallyConstantAbelianSheaf.{v₁, u₁, u₁} J).ι =
-      ObjectProperty.ι _ ⋙ moduleSheafToScalarAction J Λ := rfl
+        CategoryTheory.additiveWhiskerRight Λ (isFiniteLocallyConstantAbelianSheaf.{v₁, u₁, u₁} J).ι =
+      ObjectProperty.ι _ ⋙ CategoryTheory.moduleSheafToScalarAction J Λ := rfl
 
 end FiniteModuleDictionary
 
@@ -260,25 +260,25 @@ public def finiteModuleSheafPullbackScalarSquare
       ObjectProperty.FullSubcategory
         (fun G : Sheaf K (ModuleCat.{max u₁ v₁} Λ) ↦ IsFiniteLocallyConstant K G))
     (hPmod : Pmod ⋙ ObjectProperty.ι _ = ObjectProperty.ι _ ⋙ pmod)
-    (hmod : moduleSheafToScalarAction J Λ ⋙ additiveWhiskerRight Λ pab ≅
-      pmod ⋙ moduleSheafToScalarAction K Λ) :
+    (hmod : CategoryTheory.moduleSheafToScalarAction J Λ ⋙ CategoryTheory.additiveWhiskerRight Λ pab ≅
+      pmod ⋙ CategoryTheory.moduleSheafToScalarAction K Λ) :
     (finiteLocallyConstantModuleSheafScalarActionEquivalence J Λ).functor ⋙
-        additiveWhiskerRight Λ Pab ≅
+        CategoryTheory.additiveWhiskerRight Λ Pab ≅
       Pmod ⋙ (finiteLocallyConstantModuleSheafScalarActionEquivalence K Λ).functor :=
-  letI := (additiveWhiskerRightFullyFaithful Λ
+  letI := (CategoryTheory.additiveWhiskerRightFullyFaithful Λ
     (isFiniteLocallyConstantAbelianSheaf.{v₁, u₁, u₁} K).ι
     (ObjectProperty.fullyFaithfulι _)).full
-  letI := (additiveWhiskerRightFullyFaithful Λ
+  letI := (CategoryTheory.additiveWhiskerRightFullyFaithful Λ
     (isFiniteLocallyConstantAbelianSheaf.{v₁, u₁, u₁} K).ι
     (ObjectProperty.fullyFaithfulι _)).faithful
-  Functor.squareOfAmbient (ObjectProperty.ι _) (ObjectProperty.ι _)
-    (additiveWhiskerRight Λ (isFiniteLocallyConstantAbelianSheaf.{v₁, u₁, u₁} J).ι)
-    (additiveWhiskerRight Λ (isFiniteLocallyConstantAbelianSheaf.{v₁, u₁, u₁} K).ι)
+  CategoryTheory.Functor.squareOfAmbient (ObjectProperty.ι _) (ObjectProperty.ι _)
+    (CategoryTheory.additiveWhiskerRight Λ (isFiniteLocallyConstantAbelianSheaf.{v₁, u₁, u₁} J).ι)
+    (CategoryTheory.additiveWhiskerRight Λ (isFiniteLocallyConstantAbelianSheaf.{v₁, u₁, u₁} K).ι)
     (eqToIso (finiteModuleSheafToScalarAction_comp_ι J Λ))
-    (eqToIso (additiveWhiskerRight_comp Λ Pab
+    (eqToIso (CategoryTheory.additiveWhiskerRight_comp Λ Pab
         (isFiniteLocallyConstantAbelianSheaf.{v₁, u₁, u₁} K).ι).symm ≪≫
-      additiveWhiskerRightNatIso Λ (eqToIso hPab) ≪≫
-      eqToIso (additiveWhiskerRight_comp Λ
+      CategoryTheory.additiveWhiskerRightNatIso Λ (eqToIso hPab) ≪≫
+      eqToIso (CategoryTheory.additiveWhiskerRight_comp Λ
         (isFiniteLocallyConstantAbelianSheaf.{v₁, u₁, u₁} J).ι pab))
     (eqToIso hPmod)
     (eqToIso (finiteModuleSheafToScalarAction_comp_ι K Λ))
@@ -328,7 +328,7 @@ public theorem finiteTypeContinuousModuleRes_comp_ι :
 
 /-- Restriction of finite discrete modules is additive. -/
 public instance additive_continuousGAddCommGrpResIsFinite :
-    (ContinuousGAddCommGrp.resIsFinite φ).Additive where
+    (CategoryTheory.ContinuousGAddCommGrp.resIsFinite φ).Additive where
   map_add := rfl
 
 /-- **Reading a finite `Λ`-`H`-module as a finite discrete `H`-module with scalar operations
@@ -336,7 +336,7 @@ commutes with restriction along `φ`.** Restriction changes neither the underlyi
 nor the scalar operations, so the two composites agree on the nose. -/
 public theorem finiteTypeContinuousModuleToScalarAction_res [Finite Λ] :
     finiteTypeContinuousModuleToScalarAction.{uR, uG, uW} Λ H ⋙
-        additiveWhiskerRight Λ (ContinuousGAddCommGrp.resIsFinite φ) =
+        CategoryTheory.additiveWhiskerRight Λ (CategoryTheory.ContinuousGAddCommGrp.resIsFinite φ) =
       finiteTypeContinuousModuleRes.{uR, uG, uW} Λ φ ⋙
         finiteTypeContinuousModuleToScalarAction.{uR, uG, uW} Λ G := rfl
 
@@ -356,8 +356,8 @@ variable (Λ : Type r) [Ring Λ]
 
 /-- The functor of `CategoryTheory.scalarActionCongrRight` is postcomposition with the functor of
 the equivalence. -/
-public theorem scalarActionCongrRight_functor (e : A₁ ≌ B₁) [e.functor.Additive] :
-    (scalarActionCongrRight Λ e).functor = additiveWhiskerRight Λ e.functor := rfl
+public theorem _root_.Stacks.CategoryTheory.scalarActionCongrRight_functor (e : A₁ ≌ B₁) [e.functor.Additive] :
+    (Stacks.CategoryTheory.scalarActionCongrRight Λ e).functor = Stacks.CategoryTheory.additiveWhiskerRight Λ e.functor := rfl
 
 end Transport
 
@@ -374,7 +374,7 @@ categories as additive functors out of the one-object category of a ring.** The 
 equivalences enter only through `CategoryTheory.additiveWhiskerRight`, so the square they induce
 is the given one; the two vertical functors are matched with their counterparts by `h₁` and
 `h₂`. -/
-public def scalarActionTransportSquare
+public def _root_.Stacks.CategoryTheory.scalarActionTransportSquare
     {A₁' : Type*} [Category* A₁'] {A₂' : Type*} [Category* A₂']
     {B₁' : Type*} [Category* B₁'] {B₂' : Type*} [Category* B₂']
     (Φ₁ : A₁' ≌ (SingleObj Λ ⥤+ A₁)) (Φ₂ : A₂' ≌ (SingleObj Λ ⥤+ A₂))
@@ -382,18 +382,18 @@ public def scalarActionTransportSquare
     {e₁ : A₁ ≌ B₁} [e₁.functor.Additive] {e₂ : A₂ ≌ B₂} [e₂.functor.Additive]
     {P : A₁ ⥤ A₂} [P.Additive] {R : B₁ ⥤ B₂} [R.Additive]
     {Pm : A₁' ⥤ A₂'} {Rm : B₁' ⥤ B₂'}
-    (h₁ : Pm ⋙ Φ₂.functor ≅ Φ₁.functor ⋙ additiveWhiskerRight Λ P)
-    (h₂ : additiveWhiskerRight Λ R ⋙ Ψ₂.functor ≅ Ψ₁.functor ⋙ Rm)
+    (h₁ : Pm ⋙ Φ₂.functor ≅ Φ₁.functor ⋙ Stacks.CategoryTheory.additiveWhiskerRight Λ P)
+    (h₂ : Stacks.CategoryTheory.additiveWhiskerRight Λ R ⋙ Ψ₂.functor ≅ Ψ₁.functor ⋙ Rm)
     (α : e₁.functor ⋙ R ≅ P ⋙ e₂.functor) :
-    (Φ₁.functor ⋙ additiveWhiskerRight Λ e₁.functor ⋙ Ψ₁.functor) ⋙ Rm ≅
-      Pm ⋙ (Φ₂.functor ⋙ additiveWhiskerRight Λ e₂.functor ⋙ Ψ₂.functor) :=
-  Functor.isoWhiskerLeft (Φ₁.functor ⋙ additiveWhiskerRight Λ e₁.functor) h₂.symm ≪≫
+    (Φ₁.functor ⋙ Stacks.CategoryTheory.additiveWhiskerRight Λ e₁.functor ⋙ Ψ₁.functor) ⋙ Rm ≅
+      Pm ⋙ (Φ₂.functor ⋙ Stacks.CategoryTheory.additiveWhiskerRight Λ e₂.functor ⋙ Ψ₂.functor) :=
+  Functor.isoWhiskerLeft (Φ₁.functor ⋙ Stacks.CategoryTheory.additiveWhiskerRight Λ e₁.functor) h₂.symm ≪≫
     Functor.isoWhiskerLeft Φ₁.functor
       (Functor.isoWhiskerRight
-        (eqToIso (additiveWhiskerRight_comp Λ e₁.functor R).symm ≪≫
-          additiveWhiskerRightNatIso Λ α ≪≫
-          eqToIso (additiveWhiskerRight_comp Λ P e₂.functor)) Ψ₂.functor) ≪≫
-    Functor.isoWhiskerRight h₁.symm (additiveWhiskerRight Λ e₂.functor ⋙ Ψ₂.functor)
+        (eqToIso (Stacks.CategoryTheory.additiveWhiskerRight_comp Λ e₁.functor R).symm ≪≫
+          Stacks.CategoryTheory.additiveWhiskerRightNatIso Λ α ≪≫
+          eqToIso (Stacks.CategoryTheory.additiveWhiskerRight_comp Λ P e₂.functor)) Ψ₂.functor) ≪≫
+    Functor.isoWhiskerRight h₁.symm (Stacks.CategoryTheory.additiveWhiskerRight Λ e₂.functor ⋙ Ψ₂.functor)
 
 end TransportSquare
 

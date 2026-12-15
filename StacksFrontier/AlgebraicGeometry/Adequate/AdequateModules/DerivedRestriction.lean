@@ -152,7 +152,7 @@ variable {A A' : Type*} [Category A] [Abelian A] [HasDerivedCategory A]
 category. On a complex the comparison is `ShortComplex.mapHomologyIso`; it descends to the
 derived category because both sides factor through the localisation at the
 quasi-isomorphisms. -/
-public def mapDerivedCategoryHomologyIso (n : ℤ) :
+public def _root_.Stacks.DerivedCategoryB.mapDerivedCategoryHomologyIso (n : ℤ) :
     G.mapDerivedCategory ⋙ DerivedCategory.homologyFunctor A' n ≅
       DerivedCategory.homologyFunctor A n ⋙ G := by
   let e : G.mapHomologicalComplex (ComplexShape.up ℤ) ⋙
@@ -179,23 +179,23 @@ include hGQ in
 /-- **The landing statement for an exact functor.** An exact additive functor carrying `B` into
 `B'` carries the complexes with cohomology in `B` to complexes with cohomology in `B'`: its
 degree-`n` cohomology is the image of the degree-`n` cohomology. -/
-public theorem derivedCategoryB_mapDerivedCategory {K : DerivedCategory A}
-    (hK : derivedCategoryB P K) :
-    derivedCategoryB Q (G.mapDerivedCategory.obj K) := fun n ↦
-  Q.prop_of_iso ((mapDerivedCategoryHomologyIso G n).app K).symm (hGQ _ (hK n))
+public theorem _root_.Stacks.DerivedCategoryB.derivedCategoryB_mapDerivedCategory {K : DerivedCategory A}
+    (hK : Stacks.DerivedCategoryB.derivedCategoryB P K) :
+    Stacks.DerivedCategoryB.derivedCategoryB Q (G.mapDerivedCategory.obj K) := fun n ↦
+  Q.prop_of_iso ((Stacks.DerivedCategoryB.mapDerivedCategoryHomologyIso G n).app K).symm (hGQ _ (hK n))
 
 /-- The functor `D_B(A) ⥤ D_B'(A')` induced by an exact additive functor carrying `B` into
 `B'`. -/
-public def mapDerivedCategoryB :
-    (derivedCategoryB P).FullSubcategory ⥤ (derivedCategoryB Q).FullSubcategory :=
-  (derivedCategoryB Q).lift ((derivedCategoryB P).ι ⋙ G.mapDerivedCategory)
-    fun K ↦ derivedCategoryB_mapDerivedCategory G hGQ K.property
+public def _root_.Stacks.DerivedCategoryB.mapDerivedCategoryB :
+    (Stacks.DerivedCategoryB.derivedCategoryB P).FullSubcategory ⥤ (Stacks.DerivedCategoryB.derivedCategoryB Q).FullSubcategory :=
+  (Stacks.DerivedCategoryB.derivedCategoryB Q).lift ((Stacks.DerivedCategoryB.derivedCategoryB P).ι ⋙ G.mapDerivedCategory)
+    fun K ↦ Stacks.DerivedCategoryB.derivedCategoryB_mapDerivedCategory G hGQ K.property
 
 /-- Composing the induced functor with the inclusion of `D_B'(A')` gives the inclusion of
 `D_B(A)` followed by the ambient induced functor. -/
-public def mapDerivedCategoryBCompι :
-    mapDerivedCategoryB G hGQ ⋙ (derivedCategoryB Q).ι ≅
-      (derivedCategoryB P).ι ⋙ G.mapDerivedCategory :=
+public def _root_.Stacks.DerivedCategoryB.mapDerivedCategoryBCompι :
+    Stacks.DerivedCategoryB.mapDerivedCategoryB G hGQ ⋙ (Stacks.DerivedCategoryB.derivedCategoryB Q).ι ≅
+      (Stacks.DerivedCategoryB.derivedCategoryB P).ι ⋙ G.mapDerivedCategory :=
   ObjectProperty.liftCompιIso _ _ _
 
 end Exact
@@ -208,63 +208,63 @@ variable {A A' : Type*} [Category A] [Abelian A] [HasDerivedCategory A]
   [Category A'] [Abelian A'] [HasDerivedCategory A']
   {P : ObjectProperty A} {Q : ObjectProperty A'}
   (L : DerivedCategory A' ⥤ DerivedCategory A) (R : DerivedCategory A ⥤ DerivedCategory A')
-  (hL : ∀ K : DerivedCategory A', derivedCategoryB Q K → derivedCategoryB P (L.obj K))
-  (hR : ∀ K : DerivedCategory A, derivedCategoryB P K → derivedCategoryB Q (R.obj K))
+  (hL : ∀ K : DerivedCategory A', Stacks.DerivedCategoryB.derivedCategoryB Q K → Stacks.DerivedCategoryB.derivedCategoryB P (L.obj K))
+  (hR : ∀ K : DerivedCategory A, Stacks.DerivedCategoryB.derivedCategoryB P K → Stacks.DerivedCategoryB.derivedCategoryB Q (R.obj K))
 
 /-- A functor `D(A') ⥤ D(A)` carrying `D_B'(A')` into `D_B(A)`, cut down to those
 subcategories. -/
-public def liftLeft :
-    (derivedCategoryB Q).FullSubcategory ⥤ (derivedCategoryB P).FullSubcategory :=
-  (derivedCategoryB P).lift ((derivedCategoryB Q).ι ⋙ L) fun K ↦ hL _ K.property
+public def _root_.Stacks.DerivedCategoryB.liftLeft :
+    (Stacks.DerivedCategoryB.derivedCategoryB Q).FullSubcategory ⥤ (Stacks.DerivedCategoryB.derivedCategoryB P).FullSubcategory :=
+  (Stacks.DerivedCategoryB.derivedCategoryB P).lift ((Stacks.DerivedCategoryB.derivedCategoryB Q).ι ⋙ L) fun K ↦ hL _ K.property
 
 /-- A functor `D(A) ⥤ D(A')` carrying `D_B(A)` into `D_B'(A')`, cut down to those
 subcategories. -/
-public def liftRight :
-    (derivedCategoryB P).FullSubcategory ⥤ (derivedCategoryB Q).FullSubcategory :=
-  (derivedCategoryB Q).lift ((derivedCategoryB P).ι ⋙ R) fun K ↦ hR _ K.property
+public def _root_.Stacks.DerivedCategoryB.liftRight :
+    (Stacks.DerivedCategoryB.derivedCategoryB P).FullSubcategory ⥤ (Stacks.DerivedCategoryB.derivedCategoryB Q).FullSubcategory :=
+  (Stacks.DerivedCategoryB.derivedCategoryB Q).lift ((Stacks.DerivedCategoryB.derivedCategoryB P).ι ⋙ R) fun K ↦ hR _ K.property
 
 /-- Composing `liftLeft` with the inclusion of `D_B(A)`. -/
-public def liftLeftCompι :
-    liftLeft L hL ⋙ (derivedCategoryB P).ι ≅ (derivedCategoryB Q).ι ⋙ L :=
+public def _root_.Stacks.DerivedCategoryB.liftLeftCompι :
+    Stacks.DerivedCategoryB.liftLeft L hL ⋙ (Stacks.DerivedCategoryB.derivedCategoryB P).ι ≅ (Stacks.DerivedCategoryB.derivedCategoryB Q).ι ⋙ L :=
   ObjectProperty.liftCompιIso _ _ _
 
 /-- Composing `liftRight` with the inclusion of `D_B'(A')`. -/
-public def liftRightCompι :
-    liftRight R hR ⋙ (derivedCategoryB Q).ι ≅ (derivedCategoryB P).ι ⋙ R :=
+public def _root_.Stacks.DerivedCategoryB.liftRightCompι :
+    Stacks.DerivedCategoryB.liftRight R hR ⋙ (Stacks.DerivedCategoryB.derivedCategoryB Q).ι ≅ (Stacks.DerivedCategoryB.derivedCategoryB P).ι ⋙ R :=
   ObjectProperty.liftCompιIso _ _ _
 
 /-- **An adjunction of derived categories restricts to two subcategories it preserves.** The
 two compatibility isomorphisms are the identity, each restriction being by construction the lift
 of the composite of the inclusion with the ambient functor. -/
-public def restrictAdjunction (adj : L ⊣ R) : liftLeft L hL ⊣ liftRight R hR :=
+public def _root_.Stacks.DerivedCategoryB.restrictAdjunction (adj : L ⊣ R) : Stacks.DerivedCategoryB.liftLeft L hL ⊣ Stacks.DerivedCategoryB.liftRight R hR :=
   Adjunction.restrictFullyFaithful adj (ObjectProperty.fullyFaithfulι _)
-    (ObjectProperty.fullyFaithfulι _) (liftLeftCompι L hL).symm (liftRightCompι R hR).symm
+    (ObjectProperty.fullyFaithfulι _) (Stacks.DerivedCategoryB.liftLeftCompι L hL).symm (Stacks.DerivedCategoryB.liftRightCompι R hR).symm
 
 /-- If the unit of the ambient adjunction is invertible at every object of `D_B'(A')`, then the
 unit of the restricted adjunction is invertible: the inclusion of `D_B'(A')` carries it to the
 ambient unit, and a fully faithful functor reflects isomorphisms. -/
-public theorem isIso_restrictAdjunction_unit_app (adj : L ⊣ R)
-    (hunit : ∀ K : DerivedCategory A', derivedCategoryB Q K → IsIso (adj.unit.app K))
-    (K : (derivedCategoryB Q).FullSubcategory) :
-    IsIso ((restrictAdjunction L R hL hR adj).unit.app K) := by
-  have h₁ : IsIso ((derivedCategoryB Q).ι.map
-      ((restrictAdjunction L R hL hR adj).unit.app K)) := by
-    have h₀ : IsIso (adj.unit.app ((derivedCategoryB Q).ι.obj K)) := hunit _ K.property
-    rw [restrictAdjunction, Adjunction.map_restrictFullyFaithful_unit_app]
+public theorem _root_.Stacks.DerivedCategoryB.isIso_restrictAdjunction_unit_app (adj : L ⊣ R)
+    (hunit : ∀ K : DerivedCategory A', Stacks.DerivedCategoryB.derivedCategoryB Q K → IsIso (adj.unit.app K))
+    (K : (Stacks.DerivedCategoryB.derivedCategoryB Q).FullSubcategory) :
+    IsIso ((Stacks.DerivedCategoryB.restrictAdjunction L R hL hR adj).unit.app K) := by
+  have h₁ : IsIso ((Stacks.DerivedCategoryB.derivedCategoryB Q).ι.map
+      ((Stacks.DerivedCategoryB.restrictAdjunction L R hL hR adj).unit.app K)) := by
+    have h₀ : IsIso (adj.unit.app ((Stacks.DerivedCategoryB.derivedCategoryB Q).ι.obj K)) := hunit _ K.property
+    rw [Stacks.DerivedCategoryB.restrictAdjunction, Adjunction.map_restrictFullyFaithful_unit_app]
     infer_instance
-  exact isIso_of_reflects_iso _ (derivedCategoryB Q).ι
+  exact isIso_of_reflects_iso _ (Stacks.DerivedCategoryB.derivedCategoryB Q).ι
 
 /-- **`R ∘ L ≅ id` on the subcategory.** If the unit of the ambient adjunction is invertible at
 every object of `D_B'(A')`, the restricted composite is isomorphic to the identity of
 `D_B'(A')`. -/
-public def restrictAdjunctionUnitIso (adj : L ⊣ R)
-    (hunit : ∀ K : DerivedCategory A', derivedCategoryB Q K → IsIso (adj.unit.app K)) :
-    liftLeft L hL ⋙ liftRight R hR ≅ 𝟭 (derivedCategoryB Q).FullSubcategory :=
-  haveI : ∀ K : (derivedCategoryB Q).FullSubcategory,
-      IsIso ((restrictAdjunction L R hL hR adj).unit.app K) :=
-    fun K ↦ isIso_restrictAdjunction_unit_app L R hL hR adj hunit K
-  haveI : IsIso (restrictAdjunction L R hL hR adj).unit := NatIso.isIso_of_isIso_app _
-  (asIso (restrictAdjunction L R hL hR adj).unit).symm
+public def _root_.Stacks.DerivedCategoryB.restrictAdjunctionUnitIso (adj : L ⊣ R)
+    (hunit : ∀ K : DerivedCategory A', Stacks.DerivedCategoryB.derivedCategoryB Q K → IsIso (adj.unit.app K)) :
+    Stacks.DerivedCategoryB.liftLeft L hL ⋙ Stacks.DerivedCategoryB.liftRight R hR ≅ 𝟭 (Stacks.DerivedCategoryB.derivedCategoryB Q).FullSubcategory :=
+  haveI : ∀ K : (Stacks.DerivedCategoryB.derivedCategoryB Q).FullSubcategory,
+      IsIso ((Stacks.DerivedCategoryB.restrictAdjunction L R hL hR adj).unit.app K) :=
+    fun K ↦ Stacks.DerivedCategoryB.isIso_restrictAdjunction_unit_app L R hL hR adj hunit K
+  haveI : IsIso (Stacks.DerivedCategoryB.restrictAdjunction L R hL hR adj).unit := NatIso.isIso_of_isIso_app _
+  (asIso (Stacks.DerivedCategoryB.restrictAdjunction L R hL hR adj).unit).symm
 
 end Restrict
 
@@ -278,7 +278,7 @@ universe d u
 
 section Pushforward
 
-variable {S : Scheme.{u}} (B : BigFppfSite.{u}) (hS : B.Contains S)
+variable {S : Scheme.{u}} (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains S)
 
 variable
   [HasDerivedCategory.{d}
@@ -314,7 +314,7 @@ public def BigSite.derivedRestrictAdequateCompι :
 
 end Pushforward
 
-variable {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
   [HasSheafify B.topology AddCommGrpCat.{u}]
   [B.topology.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasDerivedCategory.{d} (SheafOfModules.{u} B.structureSheaf)]

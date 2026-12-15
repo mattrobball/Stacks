@@ -49,8 +49,8 @@ restricted morphism satisfies the condition by hypothesis.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -112,7 +112,7 @@ public theorem isIso_of_isIso_etaleAbelianDerivedInverseImage {X : Scheme.{u}} {
   rw [DerivedCategory.isIso_iff]
   intro n
   exact isIso_of_isIso_etaleAbelianInverseImage_of_coversTop _ j (coversTop_smallEtaleObj j hj)
-    fun i => ((etaleAbelianInverseImage.{u, v} (j i)).isIso_mapDerivedCategory_map_iff φ).1 (h i) n
+    fun i => ((CategoryTheory.Functor.isIso_mapDerivedCategory_map_iff (etaleAbelianInverseImage.{u, v} (j i)) φ)).1 (h i) n
 
 /-- **Over the preimage of an open on which the condition holds, the base change map is
 invertible.** Let `V ⊆ Y` be open with cohomology commuting with base change for `f⁻¹(V) ⟶ V`.

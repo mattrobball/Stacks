@@ -47,13 +47,15 @@ the only thing the hypothesis `f ∈ I` is used for.
 * [Stacks Project, Tag 0BLT](https://stacks.math.columbia.edu/tag/0BLT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace Module
+open scoped _root_.Module
 
 /-- **Local freeness of a localization, read off a finite locally free sheaf on an open.** Let
 `U` be an open of `Spec A` over which `M̃` restricts to a finite locally free sheaf, and let `f`
@@ -64,21 +66,21 @@ Restriction along `D(f) ⟶ U` and then along `D(f) ≅ Spec A_f` carries the hy
 to `M_f`. -/
 public theorem isFiniteLocallyFree_localization_away_of_isFiniteLocallyFree_restrict
     {A : CommRingCat.{u}} (U : (Spec A).Opens) (M : ModuleCat.{u} A)
-    (hU : Scheme.Modules.IsFiniteLocallyFree ((tilde M).restrict U.ι))
+    (hU : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree ((tilde M).restrict U.ι))
     (f : ToType A) (hf : specBasicOpen (ToType A) f ≤ U) :
     Module.IsFiniteLocallyFree (Localization.Away f) (LocalizedModule.Away f (M : Type u)) := by
-  have hbasic : Scheme.Modules.IsFiniteLocallyFree
+  have hbasic : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree
       ((tilde M).restrict (specBasicOpen (ToType A) f).ι) :=
-    Scheme.Modules.IsFiniteLocallyFree.of_iso
+    AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree.of_iso
       (((Scheme.Modules.restrictFunctorComp ((Spec A).homOfLE hf) U.ι).app (tilde M)).symm ≪≫
         (Scheme.Modules.restrictFunctorCongr ((Spec A).homOfLE_ι hf)).app (tilde M))
-      (Scheme.Modules.IsFiniteLocallyFree.restrict ((Spec A).homOfLE hf) hU)
+      (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree.restrict ((Spec A).homOfLE hf) hU)
   let e := AlgebraicGeometry.basicOpenIsoSpecAway (R := A) f
   have : IsOpenImmersion e.inv := IsOpenImmersion.of_isIso e.inv
   exact (tilde_isFiniteLocallyFree_iff (Localization.Away f)
       (LocalizedModule (Submonoid.powers f) (M : Type u))).mp
-    (Scheme.Modules.IsFiniteLocallyFree.of_iso (bridge_N_iso (ToType A) (M : Type u) f)
-      (Scheme.Modules.IsFiniteLocallyFree.restrict e.inv hbasic))
+    (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree.of_iso (bridge_N_iso (ToType A) (M : Type u) f)
+      (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree.restrict e.inv hbasic))
 
 /-- **The hypothesis of [Stacks, Tag 0BPY], read off a finite locally free sheaf on the
 complement of a vanishing locus.** If `M̃` restricts to a finite locally free sheaf on
@@ -88,7 +90,7 @@ For `f ∈ I` the vanishing locus `V(I)` is contained in `V(f)`, so `D(f)` lies 
 complement of `V(I)`. -/
 public theorem isFiniteLocallyFree_localization_away_of_mem_of_isFiniteLocallyFree_zeroLocusCompl
     {A : CommRingCat.{u}} (I : Ideal (ToType A)) (M : ModuleCat.{u} A)
-    (hU : Scheme.Modules.IsFiniteLocallyFree ((tilde M).restrict (zeroLocusCompl I).ι))
+    (hU : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree ((tilde M).restrict (AlgebraicGeometry.zeroLocusCompl I).ι))
     (f : ToType A) (hf : f ∈ I) :
     Module.IsFiniteLocallyFree (Localization.Away f) (LocalizedModule.Away f (M : Type u)) := by
   refine isFiniteLocallyFree_localization_away_of_isFiniteLocallyFree_restrict _ M hU f ?_
@@ -100,3 +102,4 @@ public theorem isFiniteLocallyFree_localization_away_of_mem_of_isFiniteLocallyFr
 end Module
 
 end
+end Stacks

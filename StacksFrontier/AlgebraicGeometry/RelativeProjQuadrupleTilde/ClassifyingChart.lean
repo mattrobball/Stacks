@@ -21,7 +21,7 @@ read into `Proj 𝒜(U)` and followed by the chart of `U`.**
 
 open CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry Stacks.RingedSpace
-open AlgebraicGeometry.Proj (degreeOpen)
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open Stacks.AlgebraicGeometry.MorphismsIntoProj
 open Stacks.AlgebraicGeometry.MorphismToProjUniversal
 open Stacks.AlgebraicGeometry.ProjChartFromRatios
@@ -29,7 +29,7 @@ open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
 open Stacks.NonvanishingOpen (nonvanishingOpen)
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -129,7 +129,7 @@ theorem toFun_eq_sectionHom {d : ℕ} {Y : Scheme.{u}} (U : s.base.Opens) (gU : 
     (ψ : VeroneseSections ((sheafGradedAlgebra s).grading U) d P.L)
     (hψ : HEq (veroneseSections (chartQuadruple s U gU P).twisting) ψ) (n : ℕ)
     (a : (sheafGradedAlgebra s).sectionPieces U (n * d))
-    (e : (opensMap (ringedSpaceHom (gU ≫ U.ι))).op.obj (op U) ⟶ op (⊤ : Y.Opens)) :
+    (e : (RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom (gU ≫ U.ι))).op.obj (op U) ⟶ op (⊤ : Y.Opens)) :
     ψ.toFun n ⟨DirectSum.of _ (n * d) a, (sheafGradedAlgebra s).of_mem_grading U a⟩ =
       (Stacks.AlgebraicGeometry.CoherentMulSections.powCompare P.L n).inv.app ⊤
         (((laurent P.L).piece (n : ℤ)).val.restrictₛₗ e

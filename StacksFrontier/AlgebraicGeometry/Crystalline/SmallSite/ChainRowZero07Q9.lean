@@ -27,6 +27,7 @@ killed by `p ^ n`.
 * [Stacks Project, Lemma 60.25.3, Tag 07N1](https://stacks.math.columbia.edu/tag/07N1)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -39,12 +40,13 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory Simplicial DividedPowers Crystalline.CompletedDeRham Crystalline.PrimeTower07Q9
-open scoped TensorProduct
+open _root_.CategoryTheory Simplicial _root_.DividedPowers Crystalline.CompletedDeRham Crystalline.PrimeTower07Q9
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace Crystalline.CosimplicialCompletedModule
+open scoped _root_.Crystalline
 
 variable {A : Type u} [CommRing A] {E E' : CosimplicialDPAlgebra.{u, u} A} {p : ℕ}
   (V : CosimplicialCompletedModule.{u, u, u} E p) (g : E.Hom E')
@@ -55,7 +57,7 @@ variable {A : Type u} [CommRing A] {E E' : CosimplicialDPAlgebra.{u, u} A} {p : 
       (V.carrier 0) ≃ₗ[E.completedRing p b] V.carrier b)
   (hbeta : ∀ (b : ℕ) (x : E.completedRing p b) (m : V.carrier 0),
     letI := E.coprojectionAlgebra p b
-    beta b (AdicCompletion.of (pAdicIdeal (A := E.completedRing p b) p)
+    beta b (AdicCompletion.of (Stacks.DividedPowers.pAdicIdeal (A := E.completedRing p b) p)
         (E.completedRing p b ⊗[E.completedRing p 0] V.carrier 0) (x ⊗ₜ[E.completedRing p 0] m)) =
       x • V.map (CosimplicialDPAlgebra.coprojection b) m)
   (hδ : ∀ x : V.carrier 0,
@@ -97,7 +99,7 @@ theorem coneKilledNat07Q9_pairPullbackHom {q : ℤ}
 
 /-- The completed components of a morphism of cosimplicial divided power algebras are maps of
 `A`-algebras. -/
-theorem _root_.Crystalline.CosimplicialDPAlgebra.Hom.completedRingMap_algebraMap07Q9
+theorem _root_.Stacks.Crystalline.CosimplicialDPAlgebra.Hom.completedRingMap_algebraMap07Q9
     (b : ℕ) (a : A) :
     g.completedRingMap p b (algebraMap A (E.completedRing p b) a) =
       algebraMap A (E'.completedRing p b) a := by
@@ -116,15 +118,15 @@ theorem coneKilledNat07Q9_pairPullbackHom_of_tower
     (hp' : IsNilpotent (Ideal.Quotient.mk (E'.ideal 0) (p : E'.carrier 0)))
     (B : DividedPowerRing.{u}) [Algebra A (B : Type u)] {n : ℕ} (T : PrimeTower07Q9 p B n)
     (θ₀ : E.completedRing p 0 ≃ₐ[A] (B : Type u))
-    (hθ₀ : IsDPMorphism (completedDividedPowers (E.ideal 0) (E.dividedPowers 0) p hp).val
+    (hθ₀ : IsDPMorphism (Stacks.DividedPowers.completedDividedPowers (E.ideal 0) (E.dividedPowers 0) p hp).val
       B.dividedPowers θ₀.toAlgHom.toRingHom)
     (hθ₀' : IsDPMorphism B.dividedPowers
-      (completedDividedPowers (E.ideal 0) (E.dividedPowers 0) p hp).val θ₀.symm.toAlgHom.toRingHom)
+      (Stacks.DividedPowers.completedDividedPowers (E.ideal 0) (E.dividedPowers 0) p hp).val θ₀.symm.toAlgHom.toRingHom)
     (Θ : E'.completedRing p 0 ≃+* (T.top : Type u))
-    (hΘ : IsDPMorphism (completedDividedPowers (E'.ideal 0) (E'.dividedPowers 0) p hp').val
+    (hΘ : IsDPMorphism (Stacks.DividedPowers.completedDividedPowers (E'.ideal 0) (E'.dividedPowers 0) p hp').val
       T.top.dividedPowers Θ.toRingHom)
     (hΘ' : IsDPMorphism T.top.dividedPowers
-      (completedDividedPowers (E'.ideal 0) (E'.dividedPowers 0) p hp').val Θ.symm.toRingHom)
+      (Stacks.DividedPowers.completedDividedPowers (E'.ideal 0) (E'.dividedPowers 0) p hp').val Θ.symm.toRingHom)
     (hcomm : ∀ x, Θ (g.completedRingMap p 0 x) = T.toTop (θ₀ x))
     (hstep : ∀ (B : DividedPowerRing.{u}) [Algebra A (B : Type u)] (hp : p ≠ 0)
       (hB : IsNilpotent (Ideal.Quotient.mk B.ideal ((p : ℕ) : (B : Type u))))
@@ -156,13 +158,14 @@ theorem coneKilledNat07Q9_pairPullbackHom_of_tower
 end Crystalline.CosimplicialCompletedModule
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
-open AlgebraicGeometry PrimeTower07Q9
+open _root_.AlgebraicGeometry PrimeTower07Q9
 
 variable (S : GlobalCrystallineSituation.{u}) {V : S.S.scheme.Opens} {W : S.X.Opens}
   (hV : IsAffineOpen V) (hW : IsAffineOpen W) (hVW : W ≤ sourceToBase S ⁻¹ᵁ V)
   {X' : Scheme.{u}} (f : X' ⟶ S.X) (hW₂ : IsAffineOpen (f ⁻¹ᵁ W)) {n : ℕ}
-  (ch : AlphaPChain S.p Γ(S.X, W) n) (e : Γ(X', f ⁻¹ᵁ W) ≅ ch.top)
+  (ch : AlgebraicGeometry.AlphaPChain S.p Γ(S.X, W) n) (e : Γ(X', f ⁻¹ᵁ W) ≅ ch.top)
   (he : f.app W ≫ e.hom = ch.toTop)
   (F : SheafOfModules.{u} (structureSheaf S)) (hF : IsQuasiCoherentCrystal S F)
   [IsAffine (restrict S V W hVW).X] [IsAffine (restrict S V W hVW).S.scheme]
@@ -250,10 +253,12 @@ theorem smul_id_homology_chainRowZero07Q9 (j : ℤ) :
     ((S.p ^ n : ℕ) : ℤ) • 𝟙 ((CochainComplex.mappingCone (HomologicalComplex.extendMap
       ((chainPullbackHom07Q9 S hW hVW f hW₂ ch e F hF).degreeDeRhamMap 0)
       ComplexShape.embeddingUpNat)).homology j) = 0 :=
-  let : Algebra (IntegersAtPrime S.p) ((openAffineSituation07Q9 S hW hVW).A : Type u) :=
+  let : Algebra (Stacks.DividedPowers.IntegersAtPrime S.p) ((openAffineSituation07Q9 S hW hVW).A : Type u) :=
     (openAffineSituation07Q9 S hW hVW).algebraAtPrime
   smul_id_homology_chainRowZero07Q9_of S hW hVW f hW₂ ch e he F hF
     (fun B _ hp hB lam ↦ genuineBaseChangeConeKilled07Q9_completedPrimeStep _ S.p B hp hB lam)
     (fun _ _ _ _ hJ hp i ↦ bijective_completionFormsMap07Q9 S.p _ hJ hp i) j
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
+end
+end Stacks

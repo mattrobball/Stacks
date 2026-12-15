@@ -50,7 +50,8 @@ The ring and the modules lie in one universe, which is where [Stacks, Tag 0EEU] 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -258,3 +259,4 @@ theorem bijective_comp_adicCompletionOf (P : Type u) [AddCommGroup P] [Module A 
   · exact LinearMap.ext fun z => congrArg φ (gE.symm_apply_apply z)
 
 end AdicCompletionFlatTensor
+end Stacks

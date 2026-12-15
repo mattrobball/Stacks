@@ -78,15 +78,15 @@ variable {X S : Scheme.{u}} (f : X ⟶ S) (x : X) (p : ℕ)
 
 /-- The `𝒪_{X,x}`-module structure on the stalk at `x` of `Ω^p_{X/S}`. -/
 abbrev moduleStalkRelativeDifferentialForms : Module (ToType (X.presheaf.stalk x))
-    (ToType ((relativeDifferentialForms f (p : ℤ)).presheaf.stalk x)) :=
+    (ToType ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)).presheaf.stalk x)) :=
   PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-    (R := X.presheaf) (relativeDifferentialForms f (p : ℤ)).val x
+    (R := X.presheaf) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)).val x
 
 /-- The `𝒪_{X,x}`-module structure on the stalk at `x` of `Ω_{X/S}`. -/
 abbrev moduleStalkRelativeDifferentials : Module (ToType (X.presheaf.stalk x))
-    (ToType ((relativeDifferentials f).presheaf.stalk x)) :=
+    (ToType ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).presheaf.stalk x)) :=
   PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-    (R := X.presheaf) (relativeDifferentials f).val x
+    (R := X.presheaf) (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val x
 
 /-- **Stacks Project, Tag 01CH in degree `p` for the relative differentials of a morphism of
 schemes.** The stalk at `x` of `Ω^p_{X/S}` is the `p`-th exterior power of the stalk of
@@ -94,14 +94,14 @@ schemes.** The stalk at `x` of `Ω^p_{X/S}` is the `p`-th exterior power of the 
 def relativeDifferentialFormsStalkEquiv :
     letI := moduleStalkRelativeDifferentialForms f x p
     letI := moduleStalkRelativeDifferentials f x
-    ToType ((relativeDifferentialForms f (p : ℤ)).presheaf.stalk x)
+    ToType ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)).presheaf.stalk x)
       ≃ₗ[ToType (X.presheaf.stalk x)]
       ⋀[ToType (X.presheaf.stalk x)]^p
-        (ToType ((relativeDifferentials f).presheaf.stalk x)) :=
+        (ToType ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).presheaf.stalk x)) :=
   SheafOfModules.exteriorPowerStalkEquiv
-    (Scheme.Modules.exteriorAlgebra (relativeDifferentials f))
-    (Scheme.Modules.exteriorGenerator _)
-    (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _) p x
+    (AlgebraicGeometry.Scheme.Modules.exteriorAlgebra (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f))
+    (AlgebraicGeometry.Scheme.Modules.exteriorGenerator _)
+    (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _) p x
 
 variable [DecidableEq (OrderDual (TopologicalSpace.OpenNhds x))]
 
@@ -112,7 +112,7 @@ def relativeDifferentialFormsStalkKaehlerEquiv :
     letI := moduleStalkRelativeDifferentialForms f x p
     letI : Algebra (ToType (S.presheaf.stalk (f x))) (ToType (X.presheaf.stalk x)) :=
       (f.stalkMap x).hom.toAlgebra
-    ToType ((relativeDifferentialForms f (p : ℤ)).presheaf.stalk x)
+    ToType ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)).presheaf.stalk x)
       ≃ₗ[ToType (X.presheaf.stalk x)]
       ⋀[ToType (X.presheaf.stalk x)]^p
         (KaehlerDifferential (ToType (S.presheaf.stalk (f x)))
@@ -136,10 +136,10 @@ theorem relativeDifferentialFormsStalkKaehlerEquiv_germ (U : X.Opens) (hx : x �
     letI : Algebra (ToType (S.presheaf.stalk (f x))) (ToType (X.presheaf.stalk x)) :=
       (f.stalkMap x).hom.toAlgebra
     relativeDifferentialFormsStalkKaehlerEquiv f x p (TopCat.Presheaf.germ
-        (relativeDifferentialForms f (p : ℤ)).val.presheaf U x hx
-        ((relativeDifferentialFormsAlgebra f).toPresheafGradedAlgebra.homogeneousProd (op U) p
-          fun j => (Scheme.Modules.exteriorGenerator (relativeDifferentials f)).val.app (op U)
-            ((universalRelativeDerivation f).d (b j)))) =
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)).val.presheaf U x hx
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra f).toPresheafGradedAlgebra.homogeneousProd (op U) p
+          fun j => (AlgebraicGeometry.Scheme.Modules.exteriorGenerator (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)).val.app (op U)
+            ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d (b j)))) =
       exteriorPower.ιMulti (ToType (X.presheaf.stalk x)) p
         fun j => KaehlerDifferential.D (ToType (S.presheaf.stalk (f x)))
           (ToType (X.presheaf.stalk x)) ((X.presheaf.germ U x hx).hom (b j)) := by
@@ -150,10 +150,10 @@ theorem relativeDifferentialFormsStalkKaehlerEquiv_germ (U : X.Opens) (hx : x �
   refine Eq.trans (congrArg
     (Koszul.exteriorPowerLinearEquiv p (relativeDifferentialsStalkKaehlerEquiv f x))
     (SheafOfModules.exteriorPowerStalkEquiv_germ_homogeneousProd
-      (Scheme.Modules.exteriorAlgebra (relativeDifferentials f))
-      (Scheme.Modules.exteriorGenerator _)
-      (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _) p x U hx
-      (fun j => (universalRelativeDerivation f).d (b j)))) ?_
+      (AlgebraicGeometry.Scheme.Modules.exteriorAlgebra (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f))
+      (AlgebraicGeometry.Scheme.Modules.exteriorGenerator _)
+      (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _) p x U hx
+      (fun j => (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d (b j)))) ?_
   refine Eq.trans (exteriorPower.map_apply_ιMulti _ _) ?_
   refine congrArg _ (funext fun j => ?_)
   exact relativeDifferentialsStalkKaehlerEquiv_germ_d f x
@@ -186,23 +186,23 @@ variable {X' X S' S : Scheme.{u}} (f : X' ⟶ X) (a : X ⟶ S) (a' : X' ⟶ S') 
 the ordered product of their pullbacks.** The ordered product of
 `Stacks.GradedAlgebra.homogeneousProd` multiplies on the right, in degree `(p : ℤ) + 1`, which is
 the degree the multiplicativity of the pullback produces, so no degree transport appears. -/
-theorem relativeDifferentialFormsPullback_homogeneousProd (q : ℕ) (U : X.Opens)
-    (zz : Fin q → Γ(relativeDifferentialForms a 1, U)) :
-    relativeDifferentialFormsPullback f a a' g hcomm ((q : ℕ) : ℤ) U
-        ((relativeDifferentialFormsAlgebra a).toPresheafGradedAlgebra.homogeneousProd
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_homogeneousProd (q : ℕ) (U : X.Opens)
+    (zz : Fin q → Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms a 1, U)) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback f a a' g hcomm ((q : ℕ) : ℤ) U
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra a).toPresheafGradedAlgebra.homogeneousProd
           (op U) q zz) =
-      (relativeDifferentialFormsAlgebra a').toPresheafGradedAlgebra.homogeneousProd
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra a').toPresheafGradedAlgebra.homogeneousProd
         (op (f ⁻¹ᵁ U)) q fun j =>
-          relativeDifferentialFormsPullback f a a' g hcomm 1 U (zz j) := by
+          Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback f a a' g hcomm 1 U (zz j) := by
   induction q with
-  | zero => exact relativeDifferentialFormsPullback_one f a a' g hcomm U
+  | zero => exact Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_one f a a' g hcomm U
   | succ q ih =>
-      refine Eq.trans (relativeDifferentialFormsPullback_mul f a a' g hcomm (q : ℤ) 1 U
-        ((relativeDifferentialFormsAlgebra a).toPresheafGradedAlgebra.homogeneousProd (op U) q
+      refine Eq.trans (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_mul f a a' g hcomm (q : ℤ) 1 U
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra a).toPresheafGradedAlgebra.homogeneousProd (op U) q
           (fun j => zz j.castSucc)) (zz (Fin.last q))) ?_
-      exact congrArg (fun w => ((relativeDifferentialFormsAlgebra a').mul (q : ℤ) 1).app
+      exact congrArg (fun w => ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra a').mul (q : ℤ) 1).app
           (op (f ⁻¹ᵁ U)) w
-          (relativeDifferentialFormsPullback f a a' g hcomm 1 U (zz (Fin.last q))))
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback f a a' g hcomm 1 U (zz (Fin.last q))))
         (ih fun j => zz j.castSucc)
 
 end AlgebraicGeometry.Scheme.Hom
@@ -214,7 +214,7 @@ namespace KaehlerDifferential
 /-- **Two additive maps out of `⋀^p_R Ω[R⁄A]`, semilinear over a map of `A`-algebras `R → R'`,
 which agree on the wedges `D c₁ ∧ ⋯ ∧ D c_p`, are equal.** Those wedges and their `R`-multiples
 span `⋀^p_R Ω[R⁄A]` by `Crystalline.span_range_smul_ιMulti_eq_top`. -/
-theorem ext_of_wedge_gens (A R R' : Type*) [CommRing A] [CommRing R] [CommRing R']
+theorem _root_.Stacks.KaehlerDifferential.ext_of_wedge_gens (A R R' : Type*) [CommRing A] [CommRing R] [CommRing R']
     [Algebra A R] [Algebra A R'] [Algebra R R'] [IsScalarTower A R R'] (q : ℕ)
     {N : Type*} [AddCommGroup N] [Module R' N] [Module R N] [IsScalarTower R R' N]
     (Φ Ψ : (⋀[R]^q (Ω[R⁄A])) → N)
@@ -228,7 +228,7 @@ theorem ext_of_wedge_gens (A R R' : Type*) [CommRing A] [CommRing R] [CommRing R
         Ψ (exteriorPower.ιMulti R q fun j => KaehlerDifferential.D A R (c j)))
     (ξ : ⋀[R]^q (Ω[R⁄A])) : Φ ξ = Ψ ξ := by
   let : IsScalarTower R R (Ω[R⁄A]) := ⟨fun x y w => mul_smul x y w⟩
-  have htop := Crystalline.span_range_smul_ιMulti_eq_top (R := R)
+  have htop := Stacks.Crystalline.span_range_smul_ιMulti_eq_top (R := R)
     (KaehlerDifferential.D A R) (KaehlerDifferential.span_range_derivation A R) q
   have hmem : ξ ∈ Submodule.span R (Set.range fun c : Fin (q + 1) → R =>
       c 0 • (exteriorPower.ιMulti R q) fun j => KaehlerDifferential.D A R (c j.succ)) := by
@@ -288,7 +288,7 @@ def formsStalkKaehlerEquivAt :
     letI := Stacks.GysinStalk.algebraAmbient i π z
     letI := Stacks.RelativeDifferentialStalkMap.moduleStalkRelativeDifferentialForms π
       (i.base z) p
-    ToType ((relativeDifferentialForms π (p : ℤ)).presheaf.stalk (i.base z))
+    ToType ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)).presheaf.stalk (i.base z))
       ≃ₗ[ToType (X.presheaf.stalk (i.base z))]
       ⋀[ToType (X.presheaf.stalk (i.base z))]^p
         (KaehlerDifferential (ToType (S.presheaf.stalk ((i ≫ π) z)))
@@ -304,10 +304,10 @@ theorem formsStalkKaehlerEquivAt_germ (U : X.Opens) (hxU : i.base z ∈ U)
     letI := Stacks.RelativeDifferentialStalkMap.moduleStalkRelativeDifferentialForms π
       (i.base z) p
     formsStalkKaehlerEquivAt i π z p (TopCat.Presheaf.germ
-        (relativeDifferentialForms π (p : ℤ)).val.presheaf U (i.base z) hxU
-        ((relativeDifferentialFormsAlgebra π).toPresheafGradedAlgebra.homogeneousProd (op U) p
-          fun j => (Scheme.Modules.exteriorGenerator (relativeDifferentials π)).val.app (op U)
-            ((universalRelativeDerivation π).d (b j)))) =
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)).val.presheaf U (i.base z) hxU
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).toPresheafGradedAlgebra.homogeneousProd (op U) p
+          fun j => (AlgebraicGeometry.Scheme.Modules.exteriorGenerator (AlgebraicGeometry.Scheme.Hom.relativeDifferentials π)).val.app (op U)
+            ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation π).d (b j)))) =
       exteriorPower.ιMulti (ToType (X.presheaf.stalk (i.base z))) p
         fun j => KaehlerDifferential.D (ToType (S.presheaf.stalk ((i ≫ π) z)))
           (ToType (X.presheaf.stalk (i.base z)))
@@ -324,15 +324,15 @@ theorem formsStalkMapEquation_germ (U : X.Opens) (hxU : i.base z ∈ U) (b : Fin
     letI := Stacks.GysinStalk.algebraSub i π z
     Stacks.RelativeDifferentialStalkMap.relativeDifferentialFormsStalkKaehlerEquiv
         (i ≫ π) z p (Stacks.Chow.stalkPushforwardComparison i
-        (relativeDifferentialForms (i ≫ π) (p : ℤ)) z
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ)) z
         (PresheafOfModules.stalkMapL (R := X.sheaf.presheaf) (i.base z)
-          (formRestriction i π (p : ℤ)).val
-          (TopCat.Presheaf.germ (relativeDifferentialForms π (p : ℤ)).val.presheaf U
+          (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)).val
+          (TopCat.Presheaf.germ (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)).val.presheaf U
             (i.base z) hxU
-            ((relativeDifferentialFormsAlgebra π).toPresheafGradedAlgebra.homogeneousProd
-              (op U) p fun j => (Scheme.Modules.exteriorGenerator
-                (relativeDifferentials π)).val.app (op U)
-                ((universalRelativeDerivation π).d (b j)))))) =
+            ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).toPresheafGradedAlgebra.homogeneousProd
+              (op U) p fun j => (AlgebraicGeometry.Scheme.Modules.exteriorGenerator
+                (AlgebraicGeometry.Scheme.Hom.relativeDifferentials π)).val.app (op U)
+                ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation π).d (b j)))))) =
       exteriorPower.ιMulti (ToType (Z.presheaf.stalk z)) p
         fun j => KaehlerDifferential.D (ToType (S.presheaf.stalk ((i ≫ π) z)))
           (ToType (Z.presheaf.stalk z))
@@ -341,36 +341,36 @@ theorem formsStalkMapEquation_germ (U : X.Opens) (hxU : i.base z ∈ U) (b : Fin
   have hcomm : i ≫ π = (i ≫ π) ≫ 𝟙 S := by simp
   have hinner :
       PresheafOfModules.stalkMapL (R := X.sheaf.presheaf) (i.base z)
-          (formRestriction i π (p : ℤ)).val
-          (TopCat.Presheaf.germ (relativeDifferentialForms π (p : ℤ)).val.presheaf U
+          (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)).val
+          (TopCat.Presheaf.germ (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)).val.presheaf U
             (i.base z) hxU
-            ((relativeDifferentialFormsAlgebra π).toPresheafGradedAlgebra.homogeneousProd
-              (op U) p fun j => (Scheme.Modules.exteriorGenerator
-                (relativeDifferentials π)).val.app (op U)
-                ((universalRelativeDerivation π).d (b j)))) =
+            ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).toPresheafGradedAlgebra.homogeneousProd
+              (op U) p fun j => (AlgebraicGeometry.Scheme.Modules.exteriorGenerator
+                (AlgebraicGeometry.Scheme.Hom.relativeDifferentials π)).val.app (op U)
+                ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation π).d (b j)))) =
         TopCat.Presheaf.germ ((Scheme.Modules.pushforward i).obj
-            (relativeDifferentialForms (i ≫ π) (p : ℤ))).val.presheaf U (i.base z) hxU
-          ((relativeDifferentialFormsAlgebra (i ≫ π)).toPresheafGradedAlgebra.homogeneousProd
-            (op (i ⁻¹ᵁ U)) p fun j => (Scheme.Modules.exteriorGenerator
-              (relativeDifferentials (i ≫ π))).val.app (op (i ⁻¹ᵁ U))
-              ((universalRelativeDerivation (i ≫ π)).d ((i.app U).hom (b j)))) := by
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ))).val.presheaf U (i.base z) hxU
+          ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra (i ≫ π)).toPresheafGradedAlgebra.homogeneousProd
+            (op (i ⁻¹ᵁ U)) p fun j => (AlgebraicGeometry.Scheme.Modules.exteriorGenerator
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i ≫ π))).val.app (op (i ⁻¹ᵁ U))
+              ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (i ≫ π)).d ((i.app U).hom (b j)))) := by
     refine Eq.trans (PresheafOfModules.stalkMapL_germ (R := X.sheaf.presheaf) (i.base z)
-      (formRestriction i π (p : ℤ)).val U hxU _) ?_
+      (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)).val U hxU _) ?_
     refine congrArg _ ?_
-    refine Eq.trans (relativeDifferentialFormsPullback_homogeneousProd i π (i ≫ π) (𝟙 S)
-      hcomm p U (fun j => (Scheme.Modules.exteriorGenerator
-        (relativeDifferentials π)).val.app (op U)
-        ((universalRelativeDerivation π).d (b j)))) ?_
+    refine Eq.trans (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_homogeneousProd i π (i ≫ π) (𝟙 S)
+      hcomm p U (fun j => (AlgebraicGeometry.Scheme.Modules.exteriorGenerator
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials π)).val.app (op U)
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation π).d (b j)))) ?_
     exact congrArg _ (funext fun j =>
-      relativeDifferentialFormsPullback_exteriorGenerator_d i π (i ≫ π) (𝟙 S) hcomm U (b j))
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_exteriorGenerator_d i π (i ≫ π) (𝟙 S) hcomm U (b j))
   refine Eq.trans (congrArg (fun w =>
     Stacks.RelativeDifferentialStalkMap.relativeDifferentialFormsStalkKaehlerEquiv (i ≫ π) z p
       (Stacks.Chow.stalkPushforwardComparison i
-        (relativeDifferentialForms (i ≫ π) (p : ℤ)) z w)) hinner) ?_
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ)) z w)) hinner) ?_
   refine Eq.trans (congrArg
     (Stacks.RelativeDifferentialStalkMap.relativeDifferentialFormsStalkKaehlerEquiv (i ≫ π) z p)
     (Stacks.Chow.stalkPushforwardComparison_germ i
-      (relativeDifferentialForms (i ≫ π) (p : ℤ)) z U hxU _)) ?_
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ)) z U hxU _)) ?_
   refine Eq.trans
     (Stacks.RelativeDifferentialStalkMap.relativeDifferentialFormsStalkKaehlerEquiv_germ
       (i ≫ π) z p (i ⁻¹ᵁ U) hxU (fun j => (i.app U).hom (b j))) ?_
@@ -382,9 +382,9 @@ omit [DecidableEq (OrderDual (TopologicalSpace.OpenNhds (i.base z)))]
 /-- The transport to the stalk at `z` kills zero. -/
 theorem stalkPushforwardComparison_zero :
     Stacks.Chow.stalkPushforwardComparison i
-      (relativeDifferentialForms (i ≫ π) (p : ℤ)) z 0 = 0 := by
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ)) z 0 = 0 := by
   have h := Stacks.Chow.stalkPushforwardComparison_smul i
-    (relativeDifferentialForms (i ≫ π) (p : ℤ)) z 0 0
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ)) z 0 0
   rw [zero_smul, map_zero, zero_smul] at h
   exact h
 
@@ -397,35 +397,35 @@ theorem formsStalkRestriction_zero :
     letI := Stacks.GysinStalk.algebraRestriction i z
     letI := Stacks.GysinStalk.isScalarTower_stalk_comp i π z
     letI := PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-      (R := X.sheaf.presheaf) (relativeDifferentialForms π (p : ℤ)).val (i.base z)
+      (R := X.sheaf.presheaf) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)).val (i.base z)
     letI := PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
       (R := X.sheaf.presheaf) ((Scheme.Modules.pushforward i).obj
-        (relativeDifferentialForms (i ≫ π) (p : ℤ))).val (i.base z)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ))).val (i.base z)
     Stacks.RelativeDifferentialStalkMap.relativeDifferentialFormsStalkKaehlerEquiv
       (i ≫ π) z p
         (Stacks.Chow.stalkPushforwardComparison i
-          (relativeDifferentialForms (i ≫ π) (p : ℤ)) z
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ)) z
           (PresheafOfModules.stalkMapL (R := X.sheaf.presheaf) (i.base z)
-          (formRestriction i π (p : ℤ)).val
+          (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)).val
             ((formsStalkKaehlerEquivAt i π z p).symm 0))) = 0 := by
   let := Stacks.GysinStalk.algebraAmbient i π z
   let := Stacks.GysinStalk.algebraSub i π z
   let := Stacks.GysinStalk.algebraRestriction i z
   let := Stacks.GysinStalk.isScalarTower_stalk_comp i π z
   let := PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-    (R := X.sheaf.presheaf) (relativeDifferentialForms π (p : ℤ)).val (i.base z)
+    (R := X.sheaf.presheaf) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)).val (i.base z)
   let := PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
     (R := X.sheaf.presheaf) ((Scheme.Modules.pushforward i).obj
-      (relativeDifferentialForms (i ≫ π) (p : ℤ))).val (i.base z)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ))).val (i.base z)
   exact Eq.trans (congrArg (fun v =>
       Stacks.RelativeDifferentialStalkMap.relativeDifferentialFormsStalkKaehlerEquiv
       (i ≫ π) z p (Stacks.Chow.stalkPushforwardComparison i
-          (relativeDifferentialForms (i ≫ π) (p : ℤ)) z v))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ)) z v))
       (Eq.trans (congrArg (PresheafOfModules.stalkMapL (R := X.sheaf.presheaf) (i.base z)
-          (formRestriction i π (p : ℤ)).val)
+          (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)).val)
         (formsStalkKaehlerEquivAt i π z p).symm.map_zero)
         (PresheafOfModules.stalkMapL (R := X.sheaf.presheaf) (i.base z)
-          (formRestriction i π (p : ℤ)).val).map_zero))
+          (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)).val).map_zero))
     (Eq.trans (congrArg
       (Stacks.RelativeDifferentialStalkMap.relativeDifferentialFormsStalkKaehlerEquiv
         (i ≫ π) z p)
@@ -440,58 +440,58 @@ theorem formsStalkRestriction_add :
     letI := Stacks.GysinStalk.algebraRestriction i z
     letI := Stacks.GysinStalk.isScalarTower_stalk_comp i π z
     letI := PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-      (R := X.sheaf.presheaf) (relativeDifferentialForms π (p : ℤ)).val (i.base z)
+      (R := X.sheaf.presheaf) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)).val (i.base z)
     letI := PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
       (R := X.sheaf.presheaf) ((Scheme.Modules.pushforward i).obj
-        (relativeDifferentialForms (i ≫ π) (p : ℤ))).val (i.base z)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ))).val (i.base z)
     ∀ w w' : ⋀[ToType (X.presheaf.stalk (i.base z))]^p
       (KaehlerDifferential (ToType (S.presheaf.stalk ((i ≫ π) z)))
         (ToType (X.presheaf.stalk (i.base z)))),
     Stacks.RelativeDifferentialStalkMap.relativeDifferentialFormsStalkKaehlerEquiv
       (i ≫ π) z p
         (Stacks.Chow.stalkPushforwardComparison i
-          (relativeDifferentialForms (i ≫ π) (p : ℤ)) z
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ)) z
           (PresheafOfModules.stalkMapL (R := X.sheaf.presheaf) (i.base z)
-          (formRestriction i π (p : ℤ)).val
+          (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)).val
             ((formsStalkKaehlerEquivAt i π z p).symm (w + w')))) =
       Stacks.RelativeDifferentialStalkMap.relativeDifferentialFormsStalkKaehlerEquiv
       (i ≫ π) z p
         (Stacks.Chow.stalkPushforwardComparison i
-          (relativeDifferentialForms (i ≫ π) (p : ℤ)) z
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ)) z
           (PresheafOfModules.stalkMapL (R := X.sheaf.presheaf) (i.base z)
-          (formRestriction i π (p : ℤ)).val
+          (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)).val
             ((formsStalkKaehlerEquivAt i π z p).symm w))) +
         Stacks.RelativeDifferentialStalkMap.relativeDifferentialFormsStalkKaehlerEquiv
       (i ≫ π) z p
         (Stacks.Chow.stalkPushforwardComparison i
-          (relativeDifferentialForms (i ≫ π) (p : ℤ)) z
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ)) z
           (PresheafOfModules.stalkMapL (R := X.sheaf.presheaf) (i.base z)
-          (formRestriction i π (p : ℤ)).val
+          (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)).val
             ((formsStalkKaehlerEquivAt i π z p).symm w'))) := by
   let := Stacks.GysinStalk.algebraAmbient i π z
   let := Stacks.GysinStalk.algebraSub i π z
   let := Stacks.GysinStalk.algebraRestriction i z
   let := Stacks.GysinStalk.isScalarTower_stalk_comp i π z
   let := PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-    (R := X.sheaf.presheaf) (relativeDifferentialForms π (p : ℤ)).val (i.base z)
+    (R := X.sheaf.presheaf) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)).val (i.base z)
   let := PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
     (R := X.sheaf.presheaf) ((Scheme.Modules.pushforward i).obj
-      (relativeDifferentialForms (i ≫ π) (p : ℤ))).val (i.base z)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ))).val (i.base z)
   intro w w'
   exact Eq.trans (congrArg (fun v =>
       Stacks.RelativeDifferentialStalkMap.relativeDifferentialFormsStalkKaehlerEquiv
       (i ≫ π) z p (Stacks.Chow.stalkPushforwardComparison i
-          (relativeDifferentialForms (i ≫ π) (p : ℤ)) z v))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ)) z v))
       (Eq.trans (congrArg (PresheafOfModules.stalkMapL (R := X.sheaf.presheaf) (i.base z)
-          (formRestriction i π (p : ℤ)).val)
+          (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)).val)
         ((formsStalkKaehlerEquivAt i π z p).symm.map_add w w'))
         ((PresheafOfModules.stalkMapL (R := X.sheaf.presheaf) (i.base z)
-          (formRestriction i π (p : ℤ)).val).map_add _ _)))
+          (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)).val).map_add _ _)))
     (Eq.trans (congrArg
       (Stacks.RelativeDifferentialStalkMap.relativeDifferentialFormsStalkKaehlerEquiv
         (i ≫ π) z p)
         (Stacks.Chow.stalkPushforwardComparison_add i
-          (relativeDifferentialForms (i ≫ π) (p : ℤ)) z _ _))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ)) z _ _))
       ((Stacks.RelativeDifferentialStalkMap.relativeDifferentialFormsStalkKaehlerEquiv
         (i ≫ π) z p).map_add _ _))
 
@@ -502,10 +502,10 @@ theorem formsStalkRestriction_smul :
     letI := Stacks.GysinStalk.algebraRestriction i z
     letI := Stacks.GysinStalk.isScalarTower_stalk_comp i π z
     letI := PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-      (R := X.sheaf.presheaf) (relativeDifferentialForms π (p : ℤ)).val (i.base z)
+      (R := X.sheaf.presheaf) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)).val (i.base z)
     letI := PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
       (R := X.sheaf.presheaf) ((Scheme.Modules.pushforward i).obj
-        (relativeDifferentialForms (i ≫ π) (p : ℤ))).val (i.base z)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ))).val (i.base z)
     ∀ (r : ToType (X.presheaf.stalk (i.base z)))
       (w : ⋀[ToType (X.presheaf.stalk (i.base z))]^p
         (KaehlerDifferential (ToType (S.presheaf.stalk ((i ≫ π) z)))
@@ -513,42 +513,42 @@ theorem formsStalkRestriction_smul :
     Stacks.RelativeDifferentialStalkMap.relativeDifferentialFormsStalkKaehlerEquiv
       (i ≫ π) z p
         (Stacks.Chow.stalkPushforwardComparison i
-          (relativeDifferentialForms (i ≫ π) (p : ℤ)) z
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ)) z
           (PresheafOfModules.stalkMapL (R := X.sheaf.presheaf) (i.base z)
-          (formRestriction i π (p : ℤ)).val
+          (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)).val
             ((formsStalkKaehlerEquivAt i π z p).symm (r • w)))) =
       (i.stalkMap z).hom r •
         Stacks.RelativeDifferentialStalkMap.relativeDifferentialFormsStalkKaehlerEquiv
           (i ≫ π) z p
         (Stacks.Chow.stalkPushforwardComparison i
-          (relativeDifferentialForms (i ≫ π) (p : ℤ)) z
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ)) z
           (PresheafOfModules.stalkMapL (R := X.sheaf.presheaf) (i.base z)
-          (formRestriction i π (p : ℤ)).val
+          (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)).val
             ((formsStalkKaehlerEquivAt i π z p).symm w))) := by
   let := Stacks.GysinStalk.algebraAmbient i π z
   let := Stacks.GysinStalk.algebraSub i π z
   let := Stacks.GysinStalk.algebraRestriction i z
   let := Stacks.GysinStalk.isScalarTower_stalk_comp i π z
   let := PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-    (R := X.sheaf.presheaf) (relativeDifferentialForms π (p : ℤ)).val (i.base z)
+    (R := X.sheaf.presheaf) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)).val (i.base z)
   let := PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
     (R := X.sheaf.presheaf) ((Scheme.Modules.pushforward i).obj
-      (relativeDifferentialForms (i ≫ π) (p : ℤ))).val (i.base z)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ))).val (i.base z)
   intro r w
   exact Eq.trans (congrArg (fun v =>
       Stacks.RelativeDifferentialStalkMap.relativeDifferentialFormsStalkKaehlerEquiv
       (i ≫ π) z p (Stacks.Chow.stalkPushforwardComparison i
-          (relativeDifferentialForms (i ≫ π) (p : ℤ)) z v))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ)) z v))
       (Eq.trans (congrArg (PresheafOfModules.stalkMapL (R := X.sheaf.presheaf) (i.base z)
-          (formRestriction i π (p : ℤ)).val)
+          (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)).val)
         ((formsStalkKaehlerEquivAt i π z p).symm.map_smul r w))
         ((PresheafOfModules.stalkMapL (R := X.sheaf.presheaf) (i.base z)
-          (formRestriction i π (p : ℤ)).val).map_smul r _)))
+          (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)).val).map_smul r _)))
     (Eq.trans (congrArg
       (Stacks.RelativeDifferentialStalkMap.relativeDifferentialFormsStalkKaehlerEquiv
         (i ≫ π) z p)
         (Stacks.Chow.stalkPushforwardComparison_smul i
-          (relativeDifferentialForms (i ≫ π) (p : ℤ)) z r _))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ)) z r _))
       ((Stacks.RelativeDifferentialStalkMap.relativeDifferentialFormsStalkKaehlerEquiv
         (i ≫ π) z p).map_smul _ _))
 
@@ -561,16 +561,16 @@ theorem formsStalkRestriction_wedge
     letI := Stacks.GysinStalk.algebraRestriction i z
     letI := Stacks.GysinStalk.isScalarTower_stalk_comp i π z
     letI := PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-      (R := X.sheaf.presheaf) (relativeDifferentialForms π (p : ℤ)).val (i.base z)
+      (R := X.sheaf.presheaf) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)).val (i.base z)
     letI := PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
       (R := X.sheaf.presheaf) ((Scheme.Modules.pushforward i).obj
-        (relativeDifferentialForms (i ≫ π) (p : ℤ))).val (i.base z)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ))).val (i.base z)
     Stacks.RelativeDifferentialStalkMap.relativeDifferentialFormsStalkKaehlerEquiv
       (i ≫ π) z p
         (Stacks.Chow.stalkPushforwardComparison i
-          (relativeDifferentialForms (i ≫ π) (p : ℤ)) z
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ)) z
           (PresheafOfModules.stalkMapL (R := X.sheaf.presheaf) (i.base z)
-          (formRestriction i π (p : ℤ)).val
+          (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)).val
             ((formsStalkKaehlerEquivAt i π z p).symm
               (exteriorPower.ιMulti (ToType (X.presheaf.stalk (i.base z))) p
                 fun j => KaehlerDifferential.D _ _ (c j))))) =
@@ -583,21 +583,21 @@ theorem formsStalkRestriction_wedge
   let := Stacks.GysinStalk.algebraRestriction i z
   let := Stacks.GysinStalk.isScalarTower_stalk_comp i π z
   let := PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-    (R := X.sheaf.presheaf) (relativeDifferentialForms π (p : ℤ)).val (i.base z)
+    (R := X.sheaf.presheaf) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)).val (i.base z)
   let := PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
     (R := X.sheaf.presheaf) ((Scheme.Modules.pushforward i).obj
-      (relativeDifferentialForms (i ≫ π) (p : ℤ))).val (i.base z)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ))).val (i.base z)
   obtain ⟨U, hxU, b, hb⟩ :=
     Stacks.RelativeDifferentialStalkMap.exists_germ_eq_of_fin (i.base z) c
   have hsymm : (formsStalkKaehlerEquivAt i π z p).symm
         ((exteriorPower.ιMulti (ToType (X.presheaf.stalk (i.base z))) p)
           fun j => KaehlerDifferential.D _ _ (c j)) =
-      TopCat.Presheaf.germ (relativeDifferentialForms π (p : ℤ)).val.presheaf U
+      TopCat.Presheaf.germ (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)).val.presheaf U
         (i.base z) hxU
-        ((relativeDifferentialFormsAlgebra π).toPresheafGradedAlgebra.homogeneousProd
-          (op U) p fun j => (Scheme.Modules.exteriorGenerator
-            (relativeDifferentials π)).val.app (op U)
-            ((universalRelativeDerivation π).d (b j))) := by
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).toPresheafGradedAlgebra.homogeneousProd
+          (op U) p fun j => (AlgebraicGeometry.Scheme.Modules.exteriorGenerator
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials π)).val.app (op U)
+            ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation π).d (b j))) := by
     refine (formsStalkKaehlerEquivAt i π z p).symm_apply_eq.2 ?_
     refine Eq.trans ?_ (formsStalkKaehlerEquivAt_germ i π z p U hxU b).symm
     exact congrArg _ (funext fun j => congrArg _ (hb j).symm)
@@ -622,21 +622,21 @@ local ring of `Z` at `z`. Under the identification of the stalk at `i z` of `Ω^
 Both sides are additive and semilinear over `R → R'`, and the wedges of universal differentials
 span the source, so the identity reduces to `Stacks.GysinStalk.formsStalkRestriction_wedge`. -/
 theorem formsStalkMapEquation
-    (m : ToType ((relativeDifferentialForms π (p : ℤ)).presheaf.stalk (i.base z))) :
+    (m : ToType ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)).presheaf.stalk (i.base z))) :
     letI := Stacks.GysinStalk.algebraAmbient i π z
     letI := Stacks.GysinStalk.algebraSub i π z
     letI := Stacks.GysinStalk.algebraRestriction i z
     letI := Stacks.GysinStalk.isScalarTower_stalk_comp i π z
     letI := PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-      (R := X.sheaf.presheaf) (relativeDifferentialForms π (p : ℤ)).val (i.base z)
+      (R := X.sheaf.presheaf) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)).val (i.base z)
     letI := PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
       (R := X.sheaf.presheaf) ((Scheme.Modules.pushforward i).obj
-        (relativeDifferentialForms (i ≫ π) (p : ℤ))).val (i.base z)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ))).val (i.base z)
     Stacks.RelativeDifferentialStalkMap.relativeDifferentialFormsStalkKaehlerEquiv
       (i ≫ π) z p (Stacks.Chow.stalkPushforwardComparison i
-          (relativeDifferentialForms (i ≫ π) (p : ℤ)) z
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ)) z
           (PresheafOfModules.stalkMapL (R := X.sheaf.presheaf) (i.base z)
-          (formRestriction i π (p : ℤ)).val m)) =
+          (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)).val m)) =
       KaehlerDifferential.mapExteriorPower (ToType (S.presheaf.stalk ((i ≫ π) z)))
         (ToType (X.presheaf.stalk (i.base z))) (ToType (Z.presheaf.stalk z)) p
         (formsStalkKaehlerEquivAt i π z p m) := by
@@ -645,16 +645,16 @@ theorem formsStalkMapEquation
   let := Stacks.GysinStalk.algebraRestriction i z
   let := Stacks.GysinStalk.isScalarTower_stalk_comp i π z
   let := PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-    (R := X.sheaf.presheaf) (relativeDifferentialForms π (p : ℤ)).val (i.base z)
+    (R := X.sheaf.presheaf) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)).val (i.base z)
   let := PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
     (R := X.sheaf.presheaf) ((Scheme.Modules.pushforward i).obj
-      (relativeDifferentialForms (i ≫ π) (p : ℤ))).val (i.base z)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ))).val (i.base z)
   refine Eq.trans (congrArg (fun w =>
     Stacks.RelativeDifferentialStalkMap.relativeDifferentialFormsStalkKaehlerEquiv
       (i ≫ π) z p (Stacks.Chow.stalkPushforwardComparison i
-        (relativeDifferentialForms (i ≫ π) (p : ℤ)) z
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ)) z
         (PresheafOfModules.stalkMapL (R := X.sheaf.presheaf) (i.base z)
-          (formRestriction i π (p : ℤ)).val w)))
+          (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)).val w)))
     ((formsStalkKaehlerEquivAt i π z p).symm_apply_apply m).symm) ?_
   exact KaehlerDifferential.ext_of_wedge_gens
     (ToType (S.presheaf.stalk ((i ≫ π) z))) (ToType (X.presheaf.stalk (i.base z)))
@@ -662,9 +662,9 @@ theorem formsStalkMapEquation
     (fun ξ => Stacks.RelativeDifferentialStalkMap.relativeDifferentialFormsStalkKaehlerEquiv
       (i ≫ π) z p
         (Stacks.Chow.stalkPushforwardComparison i
-          (relativeDifferentialForms (i ≫ π) (p : ℤ)) z
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ)) z
           (PresheafOfModules.stalkMapL (R := X.sheaf.presheaf) (i.base z)
-          (formRestriction i π (p : ℤ)).val
+          (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)).val
             ((formsStalkKaehlerEquivAt i π z p).symm ξ))))
     (fun ξ => KaehlerDifferential.mapExteriorPower _ _ _ p ξ)
     (formsStalkRestriction_zero i π z p) (map_zero _)

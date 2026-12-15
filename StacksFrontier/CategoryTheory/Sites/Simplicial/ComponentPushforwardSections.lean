@@ -31,7 +31,8 @@ degree of the restriction of a sheaf `F` on the total site has, over `W` in `D`,
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -41,7 +42,7 @@ open SimplicialSiteSituation SimplicialSiteSituation.Augmentation
 
 /-- The transport of the direct image along an equality of continuous site functors acts on
 sections as restriction along the transport of the equality. -/
-theorem _root_.CategoryTheory.Functor.sheafPushforwardContinuous_eqToHom_app_hom_app
+theorem _root_.Stacks.CategoryTheory.Functor.sheafPushforwardContinuous_eqToHom_app_hom_app
     {X Y : Type u} [SmallCategory X] [SmallCategory Y] (J : GrothendieckTopology X)
     (M : GrothendieckTopology Y) {F F' : X ⥤ Y} [F.IsContinuous J M] [F'.IsContinuous J M]
     (e : F = F')
@@ -113,3 +114,4 @@ theorem componentPushforwardTransition_app_hom_app {m n : SimplexCategory} (φ :
   exact congrArg (fun k => F.obj.map (Quiver.Hom.op k)) (congrArg (· ≫ g₁) hι)
 
 end CategoryTheory.SimplicialSite.ContinuousAugmentation
+end Stacks

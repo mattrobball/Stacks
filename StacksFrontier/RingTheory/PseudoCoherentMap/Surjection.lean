@@ -37,7 +37,8 @@ the five conditions.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open StacksDraft.PseudoCoherence
 
 namespace PseudoCoherence
@@ -154,3 +155,4 @@ public theorem pseudoCoherent_tfae_of_surjective_base
     tfae_finish
 
 end PseudoCoherence
+end Stacks

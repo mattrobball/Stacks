@@ -93,15 +93,17 @@ a step of [Stacks Project, Tag 04AM] and not an assertion of either tag.
 * [Stacks Project, Tag 061D](https://stacks.math.columbia.edu/tag/061D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
 variable {B X' Y : AlgebraicSpaces C S hS}
 
 namespace ChartLiftPresentation
@@ -152,7 +154,7 @@ structure Restriction (P : ChartLiftPresentation C S hS p q a U')
   squareZero : IsSquareZeroClosedImmersion C S hS incl
   /-- the smaller chart is affine -/
   isAffineAmbient :
-    IsAffine ((BigFppfOver.toScheme C S hS).obj ((SmallEtale.toOver C S hS X'.obj).obj V'))
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj ((SmallEtale.toOver C S hS X'.obj).obj V'))
 
 namespace Restriction
 
@@ -275,8 +277,8 @@ thickenings commutes. -/
 theorem mem_conormal_appTop (x : P.conormal) :
     R.ambientMapScheme.appTop.hom (x : Γ(P.ambientScheme, (⊤ : P.ambientScheme.Opens)))
       ∈ RingHom.ker R.presentation.inclScheme.appTop.hom := by
-  rw [RingHom.mem_ker, ← CommRingCat.comp_apply, ← Scheme.Hom.comp_appTop,
-    ← R.subMapScheme_comp_inclScheme, Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
+  rw [RingHom.mem_ker, ← CommRingCat.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_appTop,
+    ← R.subMapScheme_comp_inclScheme, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
     RingHom.mem_ker.mp x.property, map_zero]
 
 /-- **Restriction of the conormal data of the chart thickening.**  Restriction of regular
@@ -311,7 +313,7 @@ noncomputable def restrictConormal :
       rw [coe_smul_conormal P r x, map_mul,
         coe_smul_conormal R.presentation r ⟨R.ambientMapScheme.appTop.hom
           (x : Γ(P.ambientScheme, _)), R.mem_conormal_appTop x⟩,
-        ← CommRingCat.comp_apply, ← Scheme.Hom.comp_appTop,
+        ← CommRingCat.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_appTop,
         R.ambientMapScheme_comp_liftHomScheme]) }
 
 /-- The value of `AlgebraicGeometry.Space.ChartLiftPresentation.Restriction.restrictConormal` is
@@ -380,7 +382,7 @@ theorem translateHom_restrictDeriv (δ : P.Deriv) :
     = R.ambientMapScheme.appTop.hom ((P.translateHom δ).hom x)
   simp only [translateHom, Stacks.Smooth.addDerivationHom_apply]
   rw [map_add, R.coe_restrictDeriv_apply δ x, Stacks.Smooth.appLE_top_top,
-    Stacks.Smooth.appLE_top_top, ← CommRingCat.comp_apply, ← Scheme.Hom.comp_appTop,
+    Stacks.Smooth.appLE_top_top, ← CommRingCat.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_appTop,
     R.ambientMapScheme_comp_liftHomScheme]
 
 /-- **The translate of the restriction is the restriction of the translate.**  The translate of
@@ -392,7 +394,7 @@ theorem translateScheme_restrictDeriv (δ : P.Deriv) :
   let := P.isAffineTgt
   refine Stacks.Smooth.homEquivOfIsAffine.injective ?_
   rw [Stacks.Smooth.homEquivOfIsAffine_apply, Stacks.Smooth.homEquivOfIsAffine_apply,
-    Scheme.Hom.comp_appTop, R.presentation.translateScheme_appTop, P.translateScheme_appTop]
+    AlgebraicGeometry.Scheme.Hom.comp_appTop, R.presentation.translateScheme_appTop, P.translateScheme_appTop]
   exact R.translateHom_restrictDeriv δ
 
 /-- The translate of the restriction is the restriction of the translate, as morphisms of the
@@ -474,7 +476,7 @@ The cartesian square presenting the chart thickening at the smaller chart is sup
 the presentation itself. -/
 theorem Restriction.exists_of_isFirstOrderThickening (P : ChartLiftPresentation C S hS p q a U')
     (hX : IsFirstOrderThickening C S hS X' X) {V' : SmallEtale C S hS X'.obj} (m : V' ⟶ U')
-    (hV' : IsAffine
+    (hV' : AlgebraicGeometry.IsAffine
       ((BigFppfOver.toScheme C S hS).obj ((SmallEtale.toOver C S hS X'.obj).obj V'))) :
     ∃ R : Restriction P V', R.chartMap = m := by
   obtain ⟨T₀, i₀, u₀, hpb, -, -, hsz⟩ :=
@@ -494,3 +496,4 @@ end ChartLiftPresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

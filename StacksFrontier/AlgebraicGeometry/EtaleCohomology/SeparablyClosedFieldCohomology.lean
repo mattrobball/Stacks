@@ -71,8 +71,8 @@ def etaleModuleDerivedGlobalSectionsHomologyIsoOfIsSepClosed
       (etaleModuleGlobalSections.{u, r} Λ (Spec (.of k))).obj
         ((DerivedCategory.Plus.homologyFunctor _ n).obj K) :=
   (DerivedCategory.Plus.homologyFunctor _ n).mapIso
-      ((etaleModuleGlobalSections.{u, r} Λ
-        (Spec (.of k))).rightDerivedFunctorPlusIsoMapDerivedCategoryPlus.app K) ≪≫
+      ((CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus (etaleModuleGlobalSections.{u, r} Λ
+        (Spec (.of k)))).app K) ≪≫
     (StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
       (etaleModuleGlobalSections.{u, r} Λ (Spec (.of k))) n).app (DerivedCategory.Plus.ι.obj K)
 
@@ -128,7 +128,7 @@ private theorem module_finite_of_iso {R : Type*} [Ring R] {M N : ModuleCat R} (e
     (h : Module.Finite R M) : Module.Finite R N :=
   Module.Finite.equiv e.toLinearEquiv
 
-variable (B : BigEtaleSite.{u}) (k : Type u) [Field k] [IsAlgClosed k]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (k : Type u) [Field k] [IsAlgClosed k]
   (hk : B.Contains (Spec (.of k))) (Λ : Type r) [Ring Λ]
 
 /-- **A constructible sheaf of `Λ`-modules over an algebraically closed field has finitely
@@ -141,23 +141,23 @@ theorem module_finite_etaleModuleGlobalSections_of_isConstructibleModuleSheaf
     [∀ (S T : B.Scheme) (f : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
         (ModuleCat.{max (u + 1) r} Λ)
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+        (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
         (ModuleCat.{max (u + 1) r} Λ)]
     (N : EtaleModules.{u, r} Λ (Spec (.of k)))
-    (hN : IsConstructibleModuleSheaf B (B.obj _ hk) Λ
-      ((SmallEtale.sheafEquiv B (Spec (.of k)) hk (ModuleCat.{max (u + 1) r} Λ)).inverse.obj N)) :
+    (hN : AlgebraicGeometry.IsConstructibleModuleSheaf B (B.obj _ hk) Λ
+      ((AlgebraicGeometry.SmallEtale.sheafEquiv B (Spec (.of k)) hk (ModuleCat.{max (u + 1) r} Λ)).inverse.obj N)) :
     Module.Finite Λ ((etaleModuleGlobalSections.{u, r} Λ (Spec (.of k))).obj N) := by
   have : HasColimitsOfSize.{u, u} (ModuleCat.{max (u + 1) r} Λ) :=
     hasColimitsOfSizeShrink.{u, u, max (u + 1) r, max (u + 1) r} _
-  let E := SmallEtale.sheafEquiv B (Spec (.of k)) hk (ModuleCat.{max (u + 1) r} Λ)
-  let s : GeometricPoint (Spec (.of k)) := ⟨k, 𝟙 _⟩
-  have h₁ : Module.Finite Λ (((etaleModuleStalkFunctor B (B.obj _ hk) Λ s :
+  let E := AlgebraicGeometry.SmallEtale.sheafEquiv B (Spec (.of k)) hk (ModuleCat.{max (u + 1) r} Λ)
+  let s : AlgebraicGeometry.GeometricPoint (Spec (.of k)) := ⟨k, 𝟙 _⟩
+  have h₁ : Module.Finite Λ (((AlgebraicGeometry.etaleModuleStalkFunctor B (B.obj _ hk) Λ s :
       Sheaf _ (ModuleCat.{max (u + 1) r} Λ) ⥤ ModuleCat.{max (u + 1) r} Λ)).obj
         (E.inverse.obj N)) := by
-    have h := stalk_prop_of_isStratifiedLocallyConstantWith B (B.obj _ hk) Λ
+    have h := AlgebraicGeometry.stalk_prop_of_isStratifiedLocallyConstantWith B (B.obj _ hk) Λ
       (ModuleCat.isFG Λ : ModuleCat.{max (u + 1) r} Λ → Prop)
       (fun {_ _} e hE => by
         rw [ModuleCat.isFG_iff] at hE ⊢
@@ -169,7 +169,7 @@ theorem module_finite_etaleModuleGlobalSections_of_isConstructibleModuleSheaf
         infer_instance)
       _ hN s
     rwa [ModuleCat.isFG_iff] at h
-  have h₂ := finite_sheafFiber_sheafEquiv B (B.obj _ hk) Λ s _ h₁
+  have h₂ := AlgebraicGeometry.finite_sheafFiber_sheafEquiv B (B.obj _ hk) Λ s _ h₁
   let Φ := Scheme.pointSmallEtale (𝟙 (Spec (.of k)))
   have h₃ : Module.Finite Λ ((Φ.sheafFiber (A := ModuleCat.{max (u + 1) r} Λ)).obj N) :=
     module_finite_of_iso ((Φ.sheafFiber (A := ModuleCat.{max (u + 1) r} Λ)).mapIso
@@ -191,14 +191,14 @@ cohomology sheaves of `L ∈ D⁺(Spec k_étale, Λ)` are constructible:
 theorem module_finite_homology_etaleModuleDerivedGlobalSections_of_isConstructibleModuleSheaf
     [∀ (S T : B.Scheme) (f : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
-        (ModuleCat.{max (u + 1) r} Λ) (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (ModuleCat.{max (u + 1) r} Λ) (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+        (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
         (ModuleCat.{max (u + 1) r} Λ)]
     (L : DerivedCategory.Plus (EtaleModules.{u, r} Λ (Spec (.of k))))
-    (hL : ∀ q : ℤ, IsConstructibleModuleSheaf B (B.obj _ hk) Λ
-      ((SmallEtale.sheafEquiv B (Spec (.of k)) hk (ModuleCat.{max (u + 1) r} Λ)).inverse.obj
+    (hL : ∀ q : ℤ, AlgebraicGeometry.IsConstructibleModuleSheaf B (B.obj _ hk) Λ
+      ((AlgebraicGeometry.SmallEtale.sheafEquiv B (Spec (.of k)) hk (ModuleCat.{max (u + 1) r} Λ)).inverse.obj
         ((DerivedCategory.Plus.homologyFunctor _ q).obj L))) (n : ℤ) :
     Module.Finite Λ ((DerivedCategory.Plus.homologyFunctor (ModuleCat.{max (u + 1) r} Λ) n).obj
       ((etaleModuleDerivedGlobalSections.{u, r} Λ (Spec (.of k))).obj L)) :=
@@ -212,14 +212,14 @@ theorem
     module_finite_homology_etaleModuleDerivedGlobalSectionsUnbounded_of_isConstructibleModuleSheaf
     [∀ (S T : B.Scheme) (f : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
-        (ModuleCat.{max (u + 1) r} Λ) (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (ModuleCat.{max (u + 1) r} Λ) (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+        (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
         (ModuleCat.{max (u + 1) r} Λ)]
     (L : DerivedCategory (EtaleModules.{u, r} Λ (Spec (.of k))))
-    (hL : ∀ q : ℤ, IsConstructibleModuleSheaf B (B.obj _ hk) Λ
-      ((SmallEtale.sheafEquiv B (Spec (.of k)) hk (ModuleCat.{max (u + 1) r} Λ)).inverse.obj
+    (hL : ∀ q : ℤ, AlgebraicGeometry.IsConstructibleModuleSheaf B (B.obj _ hk) Λ
+      ((AlgebraicGeometry.SmallEtale.sheafEquiv B (Spec (.of k)) hk (ModuleCat.{max (u + 1) r} Λ)).inverse.obj
         ((DerivedCategory.homologyFunctor _ q).obj L))) (n : ℤ) :
     Module.Finite Λ ((DerivedCategory.homologyFunctor (ModuleCat.{max (u + 1) r} Λ) n).obj
       ((etaleModuleDerivedGlobalSectionsUnbounded.{u, r} Λ (Spec (.of k))).obj L)) :=
@@ -242,7 +242,7 @@ theorem isZero_obj_of_isIso_app_of_isZero {A : Type*} [Category* A] [Abelian A]
 
 variable (k : Type u) [Field k] [IsSepClosed k] {X : Scheme.{u}} [IsEmpty X]
   (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (Λ : Type) [Ring Λ]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type) [Ring Λ]
 
 /-- Every object of the derived category of sheaves of modules on an empty scheme is zero: its
 cohomology sheaves are sheaves on an empty scheme. -/

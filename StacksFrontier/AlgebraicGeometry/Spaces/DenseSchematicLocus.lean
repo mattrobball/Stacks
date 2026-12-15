@@ -205,13 +205,15 @@ assertions; the elaborated terms are the same.
 * [Stacks Project, Tag 000Q](https://stacks.math.columbia.edu/tag/000Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A third route into the site -/
 
@@ -228,20 +230,21 @@ dominating every member. Here the supremum is bounded directly, so an index type
 below the cutoff — for instance a set of opens of one object of the site, the cutoff being a
 strong prelimit cardinal — is admissible. -/
 theorem BigFppfSite.contains_of_openCover_of_iSup_size_lt (B : BigFppfSite.{u})
-    {Y : Scheme.{u}} {ι : Type u} [Nonempty ι] (hι : Cardinal.mk ι < B.cutoff)
-    {X : ι → Scheme.{u}} (g : ∀ i, X i ⟶ Y) [∀ i, IsOpenImmersion (g i)]
+    {Y : AlgebraicGeometry.Scheme.{u}} {ι : Type u} [Nonempty ι] (hι : Cardinal.mk ι < B.cutoff)
+    {X : ι → AlgebraicGeometry.Scheme.{u}} (g : ∀ i, X i ⟶ Y) [∀ i, AlgebraicGeometry.IsOpenImmersion (g i)]
     (hcov : ∀ y : Y, ∃ i, y ∈ Set.range (g i))
-    (hX : (⨆ i, (X i).size) < B.cutoff) : B.Contains Y :=
+    (hX : (⨆ i, (AlgebraicGeometry.Scheme.size (X i))) < B.cutoff) : B.Contains Y :=
   B.contains_of_openCover_of_size_le (max_lt hι hX) (le_max_left _ _) g hcov
     fun i => le_max_of_le_right (le_ciSup Cardinal.bddAbove_of_small i)
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The point set of a subspace grows with the subspace: if `G ≤ G'` then every point of `F`
 coming from `G` comes from `G'`. -/
@@ -429,7 +432,7 @@ theorem mk_lt_cutoff_of_injective_points {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
     fun a b h => hf (Set.preimage_injective.2 he h)).trans_lt ?_
   rw [Cardinal.mk_set]
   exact B.cutoff_isStrongPrelimit
-    (((BigFppfOver.toScheme B S hS).obj U).mk_le_two_pow_size.trans_lt
+    ((AlgebraicGeometry.Scheme.mk_le_two_pow_size ((BigFppfOver.toScheme B S hS).obj U)).trans_lt
       (B.cutoff_isStrongPrelimit U.left.property))
 
 /-- The representable open subspaces of an algebraic space over `S` form a small family. -/
@@ -464,7 +467,7 @@ theorem isRepresentable_sheafify_iSup_of_contains
     {ι : Type u} (X : ι → Subfunctor F) (hXopen : ∀ i, IsOpenImmersion B S hS (X i).ι)
     (hXrep : ∀ i, (X i).toFunctor.IsRepresentable)
     (hcontains : ∀ T : ι → BigFppfOver B S hS,
-      (∀ i, Nonempty (yoneda.obj (T i) ≅ (X i).toFunctor)) → ∀ (Z : Scheme.{u})
+      (∀ i, Nonempty (yoneda.obj (T i) ≅ (X i).toFunctor)) → ∀ (Z : AlgebraicGeometry.Scheme.{u})
       (k : ∀ i, (BigFppfOver.toScheme B S hS).obj (T i) ⟶ Z),
       (∀ i, _root_.AlgebraicGeometry.IsOpenImmersion (k i)) →
       (∀ z : Z, ∃ i, z ∈ Set.range (k i)) → B.Contains Z) :
@@ -510,7 +513,7 @@ theorem isOpenSubspace_sheafify_iSup_of_contains
     {ι : Type u} (X : ι → Subfunctor F) (hXopen : ∀ i, IsOpenImmersion B S hS (X i).ι)
     (hXrep : ∀ i, (X i).toFunctor.IsRepresentable)
     (hcontains : ∀ T : ι → BigFppfOver B S hS,
-      (∀ i, Nonempty (yoneda.obj (T i) ≅ (X i).toFunctor)) → ∀ (Z : Scheme.{u})
+      (∀ i, Nonempty (yoneda.obj (T i) ≅ (X i).toFunctor)) → ∀ (Z : AlgebraicGeometry.Scheme.{u})
       (k : ∀ i, (BigFppfOver.toScheme B S hS).obj (T i) ⟶ Z),
       (∀ i, _root_.AlgebraicGeometry.IsOpenImmersion (k i)) →
       (∀ z : Z, ∃ i, z ∈ Set.range (k i)) → B.Contains Z) :
@@ -531,7 +534,7 @@ theorem schematicLocus_eq_sheafify_iSup_of_contains
     (hcof : ∀ G : Subfunctor F, IsOpenSubspace B S hS G → G.toFunctor.IsRepresentable →
       G ≤ ⨆ i, X i)
     (hcontains : ∀ T : ι → BigFppfOver B S hS,
-      (∀ i, Nonempty (yoneda.obj (T i) ≅ (X i).toFunctor)) → ∀ (Z : Scheme.{u})
+      (∀ i, Nonempty (yoneda.obj (T i) ≅ (X i).toFunctor)) → ∀ (Z : AlgebraicGeometry.Scheme.{u})
       (k : ∀ i, (BigFppfOver.toScheme B S hS).obj (T i) ⟶ Z),
       (∀ i, _root_.AlgebraicGeometry.IsOpenImmersion (k i)) →
       (∀ z : Z, ∃ i, z ∈ Set.range (k i)) → B.Contains Z) :
@@ -557,7 +560,7 @@ theorem isOpenSubspace_and_isRepresentable_schematicLocus_of_contains
     (hcof : ∀ G : Subfunctor F, IsOpenSubspace B S hS G → G.toFunctor.IsRepresentable →
       G ≤ ⨆ i, X i)
     (hcontains : ∀ T : ι → BigFppfOver B S hS,
-      (∀ i, Nonempty (yoneda.obj (T i) ≅ (X i).toFunctor)) → ∀ (Z : Scheme.{u})
+      (∀ i, Nonempty (yoneda.obj (T i) ≅ (X i).toFunctor)) → ∀ (Z : AlgebraicGeometry.Scheme.{u})
       (k : ∀ i, (BigFppfOver.toScheme B S hS).obj (T i) ⟶ Z),
       (∀ i, _root_.AlgebraicGeometry.IsOpenImmersion (k i)) →
       (∀ z : Z, ∃ i, z ∈ Set.range (k i)) → B.Contains Z) :
@@ -582,9 +585,9 @@ theorem contains_of_iSup_size_lt {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {ι : Type u} [Nonempty ι] (hι : Cardinal.mk ι < B.cutoff) (X : ι → Subfunctor F)
     (hsize : ∀ T : ι → BigFppfOver B S hS,
       (∀ i, Nonempty (yoneda.obj (T i) ≅ (X i).toFunctor)) →
-      (⨆ i, ((BigFppfOver.toScheme B S hS).obj (T i)).size) < B.cutoff) :
+      (⨆ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (T i)))) < B.cutoff) :
     ∀ T : ι → BigFppfOver B S hS,
-      (∀ i, Nonempty (yoneda.obj (T i) ≅ (X i).toFunctor)) → ∀ (Z : Scheme.{u})
+      (∀ i, Nonempty (yoneda.obj (T i) ≅ (X i).toFunctor)) → ∀ (Z : AlgebraicGeometry.Scheme.{u})
       (k : ∀ i, (BigFppfOver.toScheme B S hS).obj (T i) ⟶ Z),
       (∀ i, _root_.AlgebraicGeometry.IsOpenImmersion (k i)) →
       (∀ z : Z, ∃ i, z ∈ Set.range (k i)) → B.Contains Z :=
@@ -641,7 +644,7 @@ theorem exists_denseRange_isRepresentable_isOpenSubspace_of_contains
     (hcof : ∀ G : Subfunctor X, IsOpenSubspace B S hS G → G.toFunctor.IsRepresentable →
       G ≤ ⨆ i, Y i)
     (hcontains : ∀ T : ι → BigFppfOver B S hS,
-      (∀ i, Nonempty (yoneda.obj (T i) ≅ (Y i).toFunctor)) → ∀ (Z : Scheme.{u})
+      (∀ i, Nonempty (yoneda.obj (T i) ≅ (Y i).toFunctor)) → ∀ (Z : AlgebraicGeometry.Scheme.{u})
       (k : ∀ i, (BigFppfOver.toScheme B S hS).obj (T i) ⟶ Z),
       (∀ i, _root_.AlgebraicGeometry.IsOpenImmersion (k i)) →
       (∀ z : Z, ∃ i, z ∈ Set.range (k i)) → B.Contains Z)
@@ -706,7 +709,7 @@ theorem exists_denseRange_isRepresentable_isOpenSubspace_of_size_le
     {μ : Cardinal.{u}} (hμ : μ < B.cutoff)
     (hbound : ∀ (V : BigFppfOver B S hS) (G : Subfunctor X), IsOpenSubspace B S hS G →
       Nonempty (yoneda.obj V ≅ G.toFunctor) →
-      ((BigFppfOver.toScheme B S hS).obj V).size ≤ μ)
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤ μ)
     (hnonempty : ∀ G : Subfunctor X, IsOpenSubspace B S hS G →
       (Set.range (pointsMap B S hS G.toFunctor G.ι)).Nonempty →
       ∃ H : Subfunctor X, H ≤ G ∧ IsOpenSubspace B S hS H ∧
@@ -746,9 +749,9 @@ theorem exists_lt_cutoff_size_le_of_isOpenSubspace {X : (BigFppfOver B S hS)ᵒ�
     (hX : IsAlgebraicSpace B S hS X) :
     ∃ μ : Cardinal.{u}, μ < B.cutoff ∧ ∀ (V : BigFppfOver B S hS) (G : Subfunctor X),
       IsOpenSubspace B S hS G → Nonempty (yoneda.obj V ≅ G.toFunctor) →
-      ((BigFppfOver.toScheme B S hS).obj V).size ≤ μ := by
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤ μ := by
   obtain ⟨U, a, hsurj, hetale⟩ := hX.exists_atlas
-  refine ⟨(2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ ((BigFppfOver.toScheme B S hS).obj U).size,
+  refine ⟨(2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)),
     B.cutoff_isStrongPrelimit (B.cutoff_isStrongPrelimit U.left.property),
     fun V G hG ⟨e⟩ => size_le_two_pow_two_pow_size_of_atlas B S hS hsurj hetale
       (MorphismProperty.RespectsIso.precomp _ e.hom G.ι hG.2)⟩
@@ -773,7 +776,7 @@ theorem isRepresentable_sheafify_iSup_of_size_le {F : (BigFppfOver B S hS)ᵒᵖ
     (hXrep : ∀ i, (X i).toFunctor.IsRepresentable) (hι : Cardinal.mk ι < B.cutoff)
     {μ : Cardinal.{u}} (hμ : μ < B.cutoff)
     (hsize : ∀ (i : ι) (T : BigFppfOver B S hS), Nonempty (yoneda.obj T ≅ (X i).toFunctor) →
-      ((BigFppfOver.toScheme B S hS).obj T).size ≤ μ) :
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T)) ≤ μ) :
     ((⨆ i, X i).sheafify (BigFppfOver.topology B S hS)).toFunctor.IsRepresentable := by
   obtain ⟨T, w, f, -, hfopen, hfls⟩ := exists_charts_sheafify_iSup B S hS X hXopen hXrep
   exact isRepresentable_of_openCharts
@@ -793,7 +796,7 @@ theorem isOpenSubspace_sheafify_iSup_of_size_le {F : (BigFppfOver B S hS)ᵒᵖ 
     (hXrep : ∀ i, (X i).toFunctor.IsRepresentable) (hι : Cardinal.mk ι < B.cutoff)
     {μ : Cardinal.{u}} (hμ : μ < B.cutoff)
     (hsize : ∀ (i : ι) (T : BigFppfOver B S hS), Nonempty (yoneda.obj T ≅ (X i).toFunctor) →
-      ((BigFppfOver.toScheme B S hS).obj T).size ≤ μ) :
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T)) ≤ μ) :
     IsOpenSubspace B S hS ((⨆ i, X i).sheafify (BigFppfOver.topology B S hS)) := by
   have := isRepresentable_sheafify_iSup_of_size_le B S hS hF X hXopen hXrep hι hμ hsize
   exact isOpenSubspace_sheafify_iSup_of_isRepresentable B S hS hF X hXopen
@@ -812,7 +815,7 @@ theorem schematicLocus_eq_sheafify_iSup_of_size_le {F : (BigFppfOver B S hS)ᵒ�
       G ≤ ⨆ i, X i)
     (hι : Cardinal.mk ι < B.cutoff) {μ : Cardinal.{u}} (hμ : μ < B.cutoff)
     (hsize : ∀ (i : ι) (T : BigFppfOver B S hS), Nonempty (yoneda.obj T ≅ (X i).toFunctor) →
-      ((BigFppfOver.toScheme B S hS).obj T).size ≤ μ) :
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T)) ≤ μ) :
     schematicLocus B S hS F = (⨆ i, X i).sheafify (BigFppfOver.topology B S hS) :=
   schematicLocus_eq_sheafify_iSup_of_isOpenSubspace B S hS X hcof
       (isOpenSubspace_sheafify_iSup_of_size_le B S hS hF.isSheaf X
@@ -836,7 +839,7 @@ theorem isOpenSubspace_and_isRepresentable_schematicLocus_of_size_le
       G ≤ ⨆ i, X i)
     (hι : Cardinal.mk ι < B.cutoff) {μ : Cardinal.{u}} (hμ : μ < B.cutoff)
     (hsize : ∀ (i : ι) (T : BigFppfOver B S hS), Nonempty (yoneda.obj T ≅ (X i).toFunctor) →
-      ((BigFppfOver.toScheme B S hS).obj T).size ≤ μ) :
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T)) ≤ μ) :
     IsOpenSubspace B S hS (schematicLocus B S hS F) ∧
       (schematicLocus B S hS F).toFunctor.IsRepresentable := by
   rw [schematicLocus_eq_sheafify_iSup_of_size_le B S hS hF X hXopen hXrep hcof hι hμ hsize]
@@ -902,3 +905,4 @@ theorem exists_denseRange_isRepresentable_isOpenSubspace_of_isAlgebraicSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

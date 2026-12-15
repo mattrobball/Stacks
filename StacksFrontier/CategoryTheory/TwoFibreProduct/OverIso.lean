@@ -36,9 +36,10 @@ that makes the bookkeeping go through.
   a morphism of `C` if and only if its two components do.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -176,3 +177,4 @@ end EssSurj
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

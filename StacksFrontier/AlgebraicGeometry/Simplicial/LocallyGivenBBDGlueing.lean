@@ -56,6 +56,7 @@ degree-one summand give the compatibility directly.
 * [Stacks Project, Tag 0DA2](https://stacks.math.columbia.edu/tag/0DA2)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSemiRepresentable.hasLeftDerivedFunctor_transition
 attribute [local instance] CategoryTheory.SimplicialSemiRepresentable.summandRestriction_additive
@@ -70,7 +71,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open CategoryTheory.SimplicialSemiRepresentable Stacks.CategoryTheory.Hypercovering Simplicial
 
 attribute [local instance] isIso_structureAugmentation_fSharpInverseImage_pretopology
@@ -139,7 +140,7 @@ theorem isZero_of_forall_isZero_componentModulesRestriction (M : (S.totalRingedT
   rw [← S.inclusion_obj_totalObjFibre X]
   have e : (S.componentModulesRestriction O (S.totalObjDegree X)).map (𝟙 M) =
       (S.componentModulesRestriction O (S.totalObjDegree X)).map 0 := by
-    rw [Functor.map_id, Functor.map_zero]
+    rw [CategoryTheory.Functor.map_id, Functor.map_zero]
     exact (h _).eq_of_src _ _
   exact ModuleCat.hom_ext (LinearMap.ext fun x ↦
     congrArg (fun t ↦ (t.val.app (op (S.totalObjFibre X))).hom x) e)
@@ -148,7 +149,7 @@ end CategoryTheory.SimplicialSiteSituation
 
 namespace CategoryTheory.SimplicialSemiRepresentable
 
-variable (X : RingedSite.{u, u, u}) [X.J.toCoverage.HasPullbacks]
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) [X.J.toCoverage.HasPullbacks]
   (K : SimplicialObject (FormalCoproduct.{u} X.C))
 
 /-- **A sheaf of `O_n`-modules vanishes if its restrictions to all summands `C/U_{n,i}` do**, the
@@ -160,7 +161,7 @@ theorem isZero_of_forall_isZero_summandRestriction (n : SimplexCategory)
   apply (Functor.pi' (summandRestriction X K n)).map_injective
   funext i
   change (summandRestriction X K n i).map (𝟙 Z) = (summandRestriction X K n i).map 0
-  rw [Functor.map_id, Functor.map_zero]
+  rw [CategoryTheory.Functor.map_id, Functor.map_zero]
   exact (h i).eq_of_src _ _
 
 end CategoryTheory.SimplicialSemiRepresentable
@@ -190,7 +191,7 @@ theorem isIso_structureCounit_of_hypercovering
     IsIso ((RingedToposHom.derivedAdjunctionOfIsIsoFSharp
       (structureAugmentation (pretopologyRingedSite P O)
         Y.toSimplicialObject).totalRingedHom).counit.app E) := by
-  refine SimplicialSiteSituation.RingedAugmentation.isIso_derivedCounit_app_of_hypercovering Y
+  refine CategoryTheory.SimplicialSiteSituation.RingedAugmentation.isIso_derivedCounit_app_of_hypercovering Y
     (structureAugmentation (pretopologyRingedSite P O) Y.toSimplicialObject) E ?_
   convert hE using 3
   dsimp only [structureAugmentation_O]
@@ -205,7 +206,7 @@ attribute [local instance] HasDerivedCategory.standard
   CategoryTheory.SimplicialSiteSituation.objectModuleDescentHasWeakSheafifyTotal
   CategoryTheory.SimplicialSiteSituation.objectModuleDescentWEqualsLocallyBijectiveTotal
   CategoryTheory.SimplicialSiteSituation.objectModuleDescentHasWeakSheafifyComponent
-  RingedSite.overFunctor_preservesFiniteLimits' RingedSite.overFunctor_preservesFiniteColimits'
+  AlgebraicGeometry.RingedSite.overFunctor_preservesFiniteLimits' AlgebraicGeometry.RingedSite.overFunctor_preservesFiniteColimits'
 
 namespace AlgebraicGeometry.RingedSite.LocallyGiven
 
@@ -543,7 +544,7 @@ theorem existsUnique_compatibleIso_of_hypercovering
   let σ' := S'.summandIdentification L
   obtain ⟨ε, hε, hεu⟩ := huniq _ _ σ.isCartesian σ'.isCartesian σ σ'
   let hff : (G.structurePullback L).FullyFaithful :=
-    SimplicialSiteSituation.RingedAugmentation.derivedPullbackFullyFaithfulOfHypercovering Y
+    CategoryTheory.SimplicialSiteSituation.RingedAugmentation.derivedPullbackFullyFaithfulOfHypercovering Y
       (structureAugmentation (pretopologyRingedSite PC O) Y.toSimplicialObject)
   have hn : ∀ (e : S.obj ⟶ S'.obj) (n : SimplexCategory) (i : (L.obj (op n)).I),
       (G.summandDerivedRestriction L n i).map
@@ -642,3 +643,4 @@ end BBD
 end AlgebraicGeometry.RingedSite.LocallyGiven
 
 end
+end Stacks

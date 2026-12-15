@@ -58,9 +58,10 @@ No `@[stacks]` attribute is placed here: the obligation is still open.
 * [Stacks Project, Tag 0A63](https://stacks.math.columbia.edu/tag/0A63)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits StacksDraft.DerivedHom
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits StacksDraft.DerivedHom
 open CochainComplex.DerivedExtensionScalars
 open scoped ChangeOfRings
 
@@ -1019,3 +1020,4 @@ end Square
 end Dualizing
 
 end
+end Stacks

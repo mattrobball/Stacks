@@ -37,9 +37,10 @@ unit laws of the composition comparisons of small étale base change, checked af
 étale condition), kept as a definition.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -327,3 +328,4 @@ public abbrev smallEtaleSheafInverseImageDescentFunctor (B : BigEtaleSite.{u}) {
 end AlgebraicGeometry
 
 end
+end Stacks

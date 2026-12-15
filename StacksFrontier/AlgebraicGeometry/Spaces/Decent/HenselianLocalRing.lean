@@ -39,13 +39,15 @@ the opposite of the category of elementary étale neighborhoods.
 * [Stacks Project, Tag 0BGW](https://stacks.math.columbia.edu/tag/0BGW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Lifting a compatible family of ring homomorphisms through a colimit -/
 
@@ -119,13 +121,13 @@ end ColimitLift
 
 /-! ### The diagram of global sections of the elementary étale neighborhoods -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
   (x : points B S hS X)
 
 /-- The scheme underlying an elementary étale neighborhood, functorially. -/
 @[implicit_reducible]
-def neighborhoodScheme : ElementaryEtaleNeighborhood B S hS X hX x ⥤ Scheme.{u} where
+def neighborhoodScheme : ElementaryEtaleNeighborhood B S hS X hX x ⥤ AlgebraicGeometry.Scheme.{u} where
   obj U := U.scheme.left.obj
   map f := f.hom.left.hom
   map_id _U := rfl
@@ -136,7 +138,7 @@ neighborhoods of a point. -/
 @[implicit_reducible]
 def globalSections :
     (ElementaryEtaleNeighborhood B S hS X hX x)ᵒᵖ ⥤ CommRingCat.{u} :=
-  (neighborhoodScheme B S hS X hX x).op ⋙ Scheme.Γ
+  (neighborhoodScheme B S hS X hX x).op ⋙ AlgebraicGeometry.Scheme.Γ
 
 /-- The diagram of global sections, lifted to the universe of the index category. -/
 @[implicit_reducible]
@@ -250,3 +252,4 @@ theorem existsUnique_lift (hDecent : IsDecentSpace B S hS X) (R : Type v) [CommR
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -21,6 +21,7 @@ Let `U` be an object of the big fppf site over `S` with underlying scheme `X_0`,
 * [Stacks Project, Tag 071Q](https://stacks.math.columbia.edu/tag/071Q)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedZariskiModulePullback
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -32,11 +33,12 @@ attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 -- The same choice of models as
 -- `AlgebraicGeometry.Space.representedEquivalenceHomologyRestrictIso`: the locally small model
@@ -46,7 +48,7 @@ attribute [local instance low] HasDerivedCategory.standard
 
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- **`H^n(Φ E_0) = ε^* H^n(E_0)`** for `E_0 ∈ D_QCoh(𝒪_{X_0})`, `Φ` the equivalence of
 Stacks 071Q. -/
@@ -95,3 +97,4 @@ theorem isZero_homology_of_isZero_restrictToChartScheme_homology
 end AlgebraicGeometry.Space
 
 end
+end Stacks

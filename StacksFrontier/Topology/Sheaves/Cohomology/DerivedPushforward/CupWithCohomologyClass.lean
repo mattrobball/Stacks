@@ -70,7 +70,7 @@ Tag 0FP2; `baseShiftSplitting` is the canonical choice.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedRelativeCupProduct
 open Stacks.Cohomology.GlobalKunneth
 open Stacks.DerivedTensor.RingedSite

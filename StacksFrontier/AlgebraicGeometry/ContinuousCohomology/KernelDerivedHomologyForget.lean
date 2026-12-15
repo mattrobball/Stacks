@@ -21,7 +21,7 @@ is the module of coinvariants `M_G` (`Stacks.ContinuousCohomology.restrictedHomo
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Stacks.GroupCohomology Stacks.GroupHomology
-open scoped CharacterModule.MulOppositeAction
+open scoped _root_.Stacks.CharacterModule.MulOppositeAction
 
 universe v
 
@@ -143,23 +143,23 @@ local instance (priority := 3000) additive_underlying_kdhf :
 def plusHomologyUnderlyingIso (n : ℤ) :
     DerivedCategory.Plus.homologyFunctor (Stacks.Injectives.ContinuousModule.{0, v, v + 1} R Q) n ⋙
         Stacks.Injectives.continuousModuleUnderlying.{0, v, v + 1} R Q ≅
-      (Stacks.Injectives.continuousModuleUnderlying.{0, v, v + 1} R Q).mapDerivedCategoryPlus ⋙
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (Stacks.Injectives.continuousModuleUnderlying.{0, v, v + 1} R Q)) ⋙
         DerivedCategory.Plus.homologyFunctor (ModuleCat.{v + 1} R) n :=
   (Functor.isoWhiskerLeft DerivedCategory.Plus.ι
-    (Functor.mapDerivedCategoryHomologyFunctorIso
+    (CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso
       (Stacks.Injectives.continuousModuleUnderlying.{0, v, v + 1} R Q) n)).symm
 
 /-- `X[0] ↦ res(X)[0]`: the derived restriction of a single complex, naturally. -/
 def singleResIso :
     DerivedCategory.Plus.singleFunctor
         (Stacks.Injectives.ContinuousModule.{0, v + 1, v + 1} R Γ) 0 ⋙
-        (continuousModuleRes.{0, v + 1, v + 1} R φ).mapDerivedCategoryPlus ≅
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (continuousModuleRes.{0, v + 1, v + 1} R φ)) ≅
       continuousModuleRes.{0, v + 1, v + 1} R φ ⋙
         DerivedCategory.Plus.singleFunctor
           (Stacks.Injectives.ContinuousModule.{0, v + 1, v + 1} R G) 0 :=
   haveI : IsIso (continuousModuleRes.{0, v + 1, v + 1} R φ).rightDerivedFunctorPlusUnith :=
-    Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology _
-  Functor.isoWhiskerLeft _ (Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
+    CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology _
+  Functor.isoWhiskerLeft _ (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
       (continuousModuleRes.{0, v + 1, v + 1} R φ)).symm ≪≫
     Stacks.Cohomology.ModulePushforwardComparison.singleFunctorPlusRightDerivedIso
       (continuousModuleRes.{0, v + 1, v + 1} R φ)
@@ -207,7 +207,7 @@ def kernelDerivedHomologyForgetHomologyIso (n : ℕ) :
     kernelDerivedHomology Λ π hπ ⋙ (completedGroupAlgebraForget Λ (Q := Q)).mapDerivedCategory ⋙
         DerivedCategory.homologyFunctor (ModuleCat.{v + 1} Λ) (-(n : ℤ)) ≅
       (restrictedHomologyDelta Λ φ).functor n :=
-  Functor.isoWhiskerLeft _ (Functor.mapDerivedCategoryHomologyFunctorIso
+  Functor.isoWhiskerLeft _ (CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso
       (completedGroupAlgebraForget Λ (Q := Q)) (-(n : ℤ))) ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (kernelDerivedHomologyHomologyIso Λ π hπ n) _ ≪≫

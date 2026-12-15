@@ -25,8 +25,9 @@ The derived tensor products on `D(A)` and `D(B)` and the derived extension of sc
 * [Stacks Project, Tag 066L](https://stacks.math.columbia.edu/tag/066L)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
-  CategoryTheory.MonoidalCategory HomologicalComplex
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
+  CategoryTheory.MonoidalCategory _root_.HomologicalComplex
 
 namespace StacksDraft.TorAmplitude
 
@@ -104,8 +105,8 @@ private noncomputable def quotientCompMapHomotopyDerivedIso :
 private noncomputable def mapDerivedCounit :
     DerivedCategory.Q ⋙ mapDerived F ⟶
       F.mapHomologicalComplex (ComplexShape.up ℤ) ⋙ DerivedCategory.Q :=
-  whiskerRight (DerivedCategory.quotientCompQhIso C).inv (mapDerived F) ≫
-    whiskerLeft (HomotopyCategory.quotient C (ComplexShape.up ℤ))
+  Functor.whiskerRight (DerivedCategory.quotientCompQhIso C).inv (mapDerived F) ≫
+    Functor.whiskerLeft (HomotopyCategory.quotient C (ComplexShape.up ℤ))
       (mapDerivedCounitHomotopy F) ≫ (quotientCompMapHomotopyDerivedIso F).hom
 
 private instance isLeftDerivedFunctor_mapDerivedCounit :
@@ -440,3 +441,4 @@ public theorem hasTorAmplitude_derivedExtendScalars {A B : Type u} [CommRing A] 
 end ExtendScalars
 
 end StacksDraft.TorAmplitude
+end Stacks

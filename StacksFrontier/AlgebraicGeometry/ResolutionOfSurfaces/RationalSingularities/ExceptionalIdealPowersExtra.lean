@@ -32,9 +32,10 @@ divisor.
 * [Stacks Project, Tag 0B4Y](https://stacks.math.columbia.edu/tag/0B4Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits RingedSpaceModuleAdjunction
 
 universe u
 
@@ -79,7 +80,7 @@ def exceptionalIdealGeneratingSections :
 sheaf of the special fibre `E = X_s`. -/
 @[stacks 0B4Y "the conclusion H¹(X, 𝓘ⁿ) = 0 for all n"]
 theorem isZero_firstCohomology_exceptionalIdealPow_unconditional (n : ℕ) :
-    IsZero (((moduleGlobalSections S.X).rightDerivedPlus 1).obj
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections S.X) 1)).obj
       (S.exceptionalIdealPow n)) := by
   have : (S.exceptionalIdealPow n).IsQuasicoherent :=
     isQuasicoherent_idealSheafOfModules (S.exceptionalIdeal ^ n)
@@ -135,3 +136,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

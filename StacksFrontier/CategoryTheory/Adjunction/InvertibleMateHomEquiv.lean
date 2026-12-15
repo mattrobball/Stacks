@@ -39,49 +39,51 @@ by precomposition with `β_A` and adjunction, and this bijection carries the pre
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Adjunction
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
-variable {C : Type u₁} {D : Type u₂} {E : Type u₃} {F : Type u₄} [Category.{v₁} C]
-  [Category.{v₂} D] [Category.{v₃} E] [Category.{v₄} F]
+variable {C : Type u₁} {D : Type u₂} {E : Type u₃} {F : Type u₄} [CategoryTheory.Category.{v₁} C]
+  [CategoryTheory.Category.{v₂} D] [CategoryTheory.Category.{v₃} E] [CategoryTheory.Category.{v₄} F]
   {ℓ : C ⥤ D} {r : D ⥤ C} {ℓ' : E ⥤ F} {r' : F ⥤ E} (adj : ℓ ⊣ r) (adj' : ℓ' ⊣ r')
-  {G : C ⥤ E} {H : D ⥤ F} (e : TwoSquare r H G r')
+  {G : C ⥤ E} {H : D ⥤ F} (e : CategoryTheory.TwoSquare r H G r')
 
 /-- **Homomorphisms out of a base-changed left adjoint**: when the mate
 `β : G ⋙ ℓ' ⟶ ℓ ⋙ H` of `e : r ⋙ G ⟶ H ⋙ r'` is invertible at `A`, morphisms
 `H(ℓ A) ⟶ Y` correspond to morphisms `G A ⟶ r' Y`, by precomposition with `β_A` followed by the
 adjunction `ℓ' ⊣ r'`. -/
-def homEquivOfIsIsoMate (A : C) [IsIso (((mateEquiv adj adj').symm e).app A)] (Y : F) :
+def homEquivOfIsIsoMate (A : C) [CategoryTheory.IsIso (((CategoryTheory.mateEquiv adj adj').symm e).app A)] (Y : F) :
     (H.obj (ℓ.obj A) ⟶ Y) ≃ (G.obj A ⟶ r'.obj Y) where
-  toFun x := adj'.homEquiv _ _ (((mateEquiv adj adj').symm e).app A ≫ x)
-  invFun y := inv (((mateEquiv adj adj').symm e).app A) ≫ (adj'.homEquiv _ _).symm y
+  toFun x := adj'.homEquiv _ _ (((CategoryTheory.mateEquiv adj adj').symm e).app A ≫ x)
+  invFun y := CategoryTheory.inv (((CategoryTheory.mateEquiv adj adj').symm e).app A) ≫ (adj'.homEquiv _ _).symm y
   left_inv x := by simp
   right_inv y := by simp
 
 /-- The bijection `homEquivOfIsIsoMate` sends `x : H(ℓ A) ⟶ Y` to the adjoint along `ℓ' ⊣ r'` of
 `β_A ≫ x`. -/
-theorem homEquivOfIsIsoMate_apply (A : C) [IsIso (((mateEquiv adj adj').symm e).app A)] (Y : F)
+theorem homEquivOfIsIsoMate_apply (A : C) [CategoryTheory.IsIso (((CategoryTheory.mateEquiv adj adj').symm e).app A)] (Y : F)
     (x : H.obj (ℓ.obj A) ⟶ Y) :
     homEquivOfIsIsoMate adj adj' e A Y x =
-      adj'.homEquiv _ _ (((mateEquiv adj adj').symm e).app A ≫ x) := rfl
+      adj'.homEquiv _ _ (((CategoryTheory.mateEquiv adj adj').symm e).app A ≫ x) := rfl
 
 /-- **The bijection is compatible with restriction**: precomposition with `H` of the counit
 `ℓ(r X) ⟶ X` corresponds to `φ ↦ e_X ≫ r' φ`. -/
-theorem homEquivOfIsIsoMate_counit (X : D) [IsIso (((mateEquiv adj adj').symm e).app (r.obj X))]
+theorem homEquivOfIsIsoMate_counit (X : D) [CategoryTheory.IsIso (((CategoryTheory.mateEquiv adj adj').symm e).app (r.obj X))]
     {Y : F} (φ : H.obj X ⟶ Y) :
     homEquivOfIsIsoMate adj adj' e (r.obj X) Y (H.map (adj.counit.app X) ≫ φ) =
       e.app X ≫ r'.map φ := by
-  rw [homEquivOfIsIsoMate_apply, ← Category.assoc, ← mateEquiv_counit_symm, Category.assoc,
+  rw [homEquivOfIsIsoMate_apply, ← CategoryTheory.Category.assoc, ← CategoryTheory.mateEquiv_counit_symm, CategoryTheory.Category.assoc,
     adj'.homEquiv_naturality_left, adj'.homEquiv_unit]
   simp
 
 /-- **The bijection is natural in the target.** -/
-theorem homEquivOfIsIsoMate_naturality (A : C) [IsIso (((mateEquiv adj adj').symm e).app A)]
+theorem homEquivOfIsIsoMate_naturality (A : C) [CategoryTheory.IsIso (((CategoryTheory.mateEquiv adj adj').symm e).app A)]
     {Y Y' : F} (x : H.obj (ℓ.obj A) ⟶ Y) (y : Y ⟶ Y') :
     homEquivOfIsIsoMate adj adj' e A Y' (x ≫ y) =
       homEquivOfIsIsoMate adj adj' e A Y x ≫ r'.map y := by
-  rw [homEquivOfIsIsoMate_apply, homEquivOfIsIsoMate_apply, ← Category.assoc,
+  rw [homEquivOfIsIsoMate_apply, homEquivOfIsIsoMate_apply, ← CategoryTheory.Category.assoc,
     adj'.homEquiv_naturality_right]
 
 /-- **The base change morphism is invertible exactly when the other mate is.** When `G ⊣ RG` and
@@ -91,12 +93,12 @@ latter is the iterated mate of `β`, which is its conjugate along the composite 
 `ℓ ⋙ H ⊣ RH ⋙ r` and `G ⋙ ℓ' ⊣ r' ⋙ RG` (`CategoryTheory.iterated_mateEquiv_conjugateEquiv`). -/
 theorem isIso_mateEquiv_symm_iff_isIso_mateEquiv {RG : E ⥤ C} {RH : F ⥤ D} (adjG : G ⊣ RG)
     (adjH : H ⊣ RH) :
-    IsIso ((mateEquiv adj adj').symm e) ↔ IsIso (mateEquiv adjH adjG e) := by
-  have h : (mateEquiv adjH adjG e) =
-      conjugateEquiv (adj.comp adjH) (adjG.comp adj') ((mateEquiv adj adj').symm e) := by
-    rw [← iterated_mateEquiv_conjugateEquiv, Equiv.apply_symm_apply]
+    CategoryTheory.IsIso ((CategoryTheory.mateEquiv adj adj').symm e) ↔ CategoryTheory.IsIso (CategoryTheory.mateEquiv adjH adjG e) := by
+  have h : (CategoryTheory.mateEquiv adjH adjG e) =
+      CategoryTheory.conjugateEquiv (adj.comp adjH) (adjG.comp adj') ((CategoryTheory.mateEquiv adj adj').symm e) := by
+    rw [← CategoryTheory.iterated_mateEquiv_conjugateEquiv, Equiv.apply_symm_apply]
   rw [h]
-  exact ⟨fun _ => inferInstance, fun _ => conjugateEquiv_of_iso (adj.comp adjH) (adjG.comp adj') _⟩
+  exact ⟨fun _ => inferInstance, fun _ => CategoryTheory.conjugateEquiv_of_iso (adj.comp adjH) (adjG.comp adj') _⟩
 
 section Comparison
 
@@ -120,8 +122,8 @@ is the class of the mate of `e₀` at `K`, read through the comparisons.
 When the comparisons are invertible at `K` (for instance on K-injective `K`, with `j₀'`
 preserving K-injectivity), this says the derived base change morphism is invertible there as
 soon as the underived one is. -/
-theorem mateEquiv_app_eq_of_fac (a₀ : g₀ ⊣ g₀') (b₀ : h₀ ⊣ h₀') (e₀ : TwoSquare j₀ g₀ h₀ j₀')
-    (a : Lg ⊣ Rg) (b : Lh ⊣ Rh) (e : TwoSquare Lj Lg Lh Lj')
+theorem mateEquiv_app_eq_of_fac (a₀ : g₀ ⊣ g₀') (b₀ : h₀ ⊣ h₀') (e₀ : CategoryTheory.TwoSquare j₀ g₀ h₀ j₀')
+    (a : Lg ⊣ Rg) (b : Lh ⊣ Rh) (e : CategoryTheory.TwoSquare Lj Lg Lh Lj')
     (cg : ∀ M : KW, Lg.obj (QW.obj M) ⟶ QW'.obj (g₀.obj M))
     (ch : ∀ M : KY, Lh.obj (QY.obj M) ⟶ QY'.obj (h₀.obj M))
     (cj : ∀ M : KW, Lj.obj (QW.obj M) ⟶ QY.obj (j₀.obj M))
@@ -137,18 +139,18 @@ theorem mateEquiv_app_eq_of_fac (a₀ : g₀ ⊣ g₀') (b₀ : h₀ ⊣ h₀') 
     (he : ∀ K : KW, e.app (QW.obj K) ≫ Lj'.map (cg K) ≫ cj' (g₀.obj K) =
       Lh.map (cj K) ≫ ch (j₀.obj K) ≫ QY'.map (e₀.app K))
     (K : KW') :
-    Lj.map (ug K) ≫ (mateEquiv a b e).app (QW'.obj K) ≫ Rh.map (cj' K) =
-      cj (g₀'.obj K) ≫ QY.map ((mateEquiv a₀ b₀ e₀).app K) ≫ uh (j₀'.obj K) := by
-  have hθ : (mateEquiv a b e).app (QW'.obj K) =
+    Lj.map (ug K) ≫ (CategoryTheory.mateEquiv a b e).app (QW'.obj K) ≫ Rh.map (cj' K) =
+      cj (g₀'.obj K) ≫ QY.map ((CategoryTheory.mateEquiv a₀ b₀ e₀).app K) ≫ uh (j₀'.obj K) := by
+  have hθ : (CategoryTheory.mateEquiv a b e).app (QW'.obj K) =
       b.unit.app (Lj.obj (Rg.obj (QW'.obj K))) ≫ Rh.map (e.app (Rg.obj (QW'.obj K))) ≫
         Rh.map (Lj'.map (a.counit.app (QW'.obj K))) := by
-    simp [mateEquiv_apply]
-  have hθ₀ : (mateEquiv a₀ b₀ e₀).app K =
+    simp [CategoryTheory.mateEquiv_apply]
+  have hθ₀ : (CategoryTheory.mateEquiv a₀ b₀ e₀).app K =
       b₀.unit.app (j₀.obj (g₀'.obj K)) ≫ h₀'.map (e₀.app (g₀'.obj K)) ≫
         h₀'.map (j₀'.map (a₀.counit.app K)) := by
-    simp [mateEquiv_apply]
+    simp [CategoryTheory.mateEquiv_apply]
   rw [hθ, hθ₀]
-  simp only [Category.assoc, Functor.map_comp]
+  simp only [CategoryTheory.Category.assoc, CategoryTheory.Functor.map_comp]
   have h4 : QY.map (h₀'.map (j₀'.map (a₀.counit.app K))) ≫ uh (j₀'.obj K) =
       uh (j₀'.obj (g₀.obj (g₀'.obj K))) ≫ Rh.map (QY'.map (j₀'.map (a₀.counit.app K))) :=
     huh _
@@ -162,15 +164,15 @@ theorem mateEquiv_app_eq_of_fac (a₀ : g₀ ⊣ g₀') (b₀ : h₀ ⊣ h₀') 
       cj' (g₀.obj (g₀'.obj K)) ≫ QY'.map (j₀'.map (a₀.counit.app K)) :=
     hcj' _
   rw [reassoc_of% (e.naturality (ug K)), ← Lj'.map_comp_assoc, hcounit, Lj'.map_comp,
-    Category.assoc, h6, reassoc_of% (he (g₀'.obj K))]
+    CategoryTheory.Category.assoc, h6, reassoc_of% (he (g₀'.obj K))]
 
 /-- **The derived base change morphism is invertible as soon as the underived one is, on enough
 objects.** In the situation of `CategoryTheory.Adjunction.mateEquiv_app_eq_of_fac`, if every
 object of the derived category is isomorphic to the class of an object `K` (a K-injective
 complex, say) at which the comparisons `ug`, `cj`, `uh`, `cj'` and the underived mate are
 invertible, then the mate of `e` is invertible. -/
-theorem isIso_mateEquiv_of_fac (a₀ : g₀ ⊣ g₀') (b₀ : h₀ ⊣ h₀') (e₀ : TwoSquare j₀ g₀ h₀ j₀')
-    (a : Lg ⊣ Rg) (b : Lh ⊣ Rh) (e : TwoSquare Lj Lg Lh Lj')
+theorem isIso_mateEquiv_of_fac (a₀ : g₀ ⊣ g₀') (b₀ : h₀ ⊣ h₀') (e₀ : CategoryTheory.TwoSquare j₀ g₀ h₀ j₀')
+    (a : Lg ⊣ Rg) (b : Lh ⊣ Rh) (e : CategoryTheory.TwoSquare Lj Lg Lh Lj')
     (cg : ∀ M : KW, Lg.obj (QW.obj M) ⟶ QW'.obj (g₀.obj M))
     (ch : ∀ M : KY, Lh.obj (QY.obj M) ⟶ QY'.obj (h₀.obj M))
     (cj : ∀ M : KW, Lj.obj (QW.obj M) ⟶ QY.obj (j₀.obj M))
@@ -185,25 +187,26 @@ theorem isIso_mateEquiv_of_fac (a₀ : g₀ ⊣ g₀') (b₀ : h₀ ⊣ h₀') (
       cg (g₀'.obj K) ≫ QW'.map (a₀.counit.app K))
     (he : ∀ K : KW, e.app (QW.obj K) ≫ Lj'.map (cg K) ≫ cj' (g₀.obj K) =
       Lh.map (cj K) ≫ ch (j₀.obj K) ≫ QY'.map (e₀.app K))
-    (hK : ∀ X : DW', ∃ K : KW', Nonempty (QW'.obj K ≅ X) ∧ IsIso (ug K) ∧
-      IsIso (cj (g₀'.obj K)) ∧ IsIso ((mateEquiv a₀ b₀ e₀).app K) ∧
-      IsIso (uh (j₀'.obj K)) ∧ IsIso (cj' K)) :
-    IsIso (mateEquiv a b e) := by
-  rw [NatTrans.isIso_iff_isIso_app]
+    (hK : ∀ X : DW', ∃ K : KW', Nonempty (QW'.obj K ≅ X) ∧ CategoryTheory.IsIso (ug K) ∧
+      CategoryTheory.IsIso (cj (g₀'.obj K)) ∧ CategoryTheory.IsIso ((CategoryTheory.mateEquiv a₀ b₀ e₀).app K) ∧
+      CategoryTheory.IsIso (uh (j₀'.obj K)) ∧ CategoryTheory.IsIso (cj' K)) :
+    CategoryTheory.IsIso (CategoryTheory.mateEquiv a b e) := by
+  rw [CategoryTheory.NatTrans.isIso_iff_isIso_app]
   intro X
   obtain ⟨K, ⟨φ⟩, h₁, h₂, h₃, h₄, h₅⟩ := hK X
   have hfac := mateEquiv_app_eq_of_fac a₀ b₀ e₀ a b e cg ch cj cj' ug uh hcj' huh hunit hcounit
     he K
-  have : IsIso ((mateEquiv a b e).app (QW'.obj K)) := by
-    have h : (mateEquiv a b e).app (QW'.obj K) =
-        inv (Lj.map (ug K)) ≫ (cj (g₀'.obj K) ≫ QY.map ((mateEquiv a₀ b₀ e₀).app K) ≫
-          uh (j₀'.obj K)) ≫ inv (Rh.map (cj' K)) := by
+  have : CategoryTheory.IsIso ((CategoryTheory.mateEquiv a b e).app (QW'.obj K)) := by
+    have h : (CategoryTheory.mateEquiv a b e).app (QW'.obj K) =
+        CategoryTheory.inv (Lj.map (ug K)) ≫ (cj (g₀'.obj K) ≫ QY.map ((CategoryTheory.mateEquiv a₀ b₀ e₀).app K) ≫
+          uh (j₀'.obj K)) ≫ CategoryTheory.inv (Rh.map (cj' K)) := by
       rw [← hfac]
       simp
     rw [h]
     infer_instance
-  exact (NatTrans.isIso_app_iff_of_iso _ φ).1 this
+  exact (CategoryTheory.NatTrans.isIso_app_iff_of_iso _ φ).1 this
 
 end Comparison
 
 end CategoryTheory.Adjunction
+end Stacks

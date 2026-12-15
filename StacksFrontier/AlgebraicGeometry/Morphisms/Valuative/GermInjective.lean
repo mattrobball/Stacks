@@ -34,6 +34,7 @@ number of irreducible components.
 * [Stacks Project, Tag 0BX3](https://stacks.math.columbia.edu/tag/0BX3)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -41,6 +42,7 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An open embedding does not increase the number of irreducible components. -/
 lemma finite_irreducibleComponents_of_isOpenEmbedding
@@ -63,8 +65,8 @@ germ injective. -/
 private lemma isGermInjective_Spec_of_isReduced_finite_irreducibleComponents
     (R : CommRingCat.{u}) [_root_.IsReduced R]
     (hR : (irreducibleComponents (PrimeSpectrum R)).Finite) :
-    (Spec R).IsGermInjective := by
-  apply Scheme.IsGermInjective.Spec
+    (AlgebraicGeometry.Spec R).IsGermInjective := by
+  apply AlgebraicGeometry.Scheme.IsGermInjective.Spec
   intro p hp
   have : p.IsPrime := hp
   obtain ⟨f, hf, hinj⟩ :=
@@ -84,12 +86,12 @@ private lemma isGermInjective_Spec_of_isReduced_finite_irreducibleComponents
 
 /-- An affine reduced scheme with finitely many irreducible components is germ injective. -/
 private lemma isGermInjective_of_isAffine_isReduced_finite_irreducibleComponents
-    (Y : Scheme.{u}) [IsAffine Y] [IsReduced Y]
+    (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsReduced Y]
     (hY : (irreducibleComponents Y).Finite) : Y.IsGermInjective := by
   let R := Γ(Y, ⊤)
-  have : _root_.IsReduced R := (affine_isReduced_iff R).mp
-    (isReduced_of_isOpenImmersion Y.isoSpec.inv)
-  have : (Spec R).IsGermInjective :=
+  have : _root_.IsReduced R := (AlgebraicGeometry.affine_isReduced_iff R).mp
+    (AlgebraicGeometry.isReduced_of_isOpenImmersion Y.isoSpec.inv)
+  have : (AlgebraicGeometry.Spec R).IsGermInjective :=
     isGermInjective_Spec_of_isReduced_finite_irreducibleComponents R
       (finite_irreducibleComponents_of_isOpenEmbedding Y.isoSpec.inv
         Y.isoSpec.inv.isOpenEmbedding hY)
@@ -101,11 +103,11 @@ private lemma isGermInjective_of_isAffine_isReduced_finite_irreducibleComponents
 point has an affine open neighbourhood whose ring of sections injects into the local ring at
 that point. -/
 lemma Scheme.isGermInjective_of_isReduced_of_finite_irreducibleComponents
-    (X : Scheme.{u}) [IsReduced X]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hX : (irreducibleComponents X).Finite) : X.IsGermInjective :=
-  @Scheme.IsGermInjective.of_openCover _ X.affineCover (fun i ↦ by
-    have : IsReduced (X.affineCover.X i) :=
-      isReduced_of_isOpenImmersion (X.affineCover.f i)
+  @AlgebraicGeometry.Scheme.IsGermInjective.of_openCover _ X.affineCover (fun i ↦ by
+    have : AlgebraicGeometry.IsReduced (X.affineCover.X i) :=
+      AlgebraicGeometry.isReduced_of_isOpenImmersion (X.affineCover.f i)
     exact isGermInjective_of_isAffine_isReduced_finite_irreducibleComponents _
       (finite_irreducibleComponents_of_isOpenEmbedding (X.affineCover.f i)
       (X.affineCover.f i).isOpenEmbedding hX))
@@ -113,3 +115,4 @@ lemma Scheme.isGermInjective_of_isReduced_of_finite_irreducibleComponents
 end AlgebraicGeometry
 
 end
+end Stacks

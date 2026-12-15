@@ -56,7 +56,7 @@ universe u
 
 namespace Stacks.Examples.CurveFamilyNotScheme
 
-attribute [local instance] Space.pointTopology
+attribute [local instance] AlgebraicGeometry.Space.pointTopology
 
 variable (k : Type u) [Field k] [IsAlgClosed k] [Uncountable k] (h3 : ringChar k ≠ 3)
 
@@ -64,15 +64,15 @@ variable (k : Type u) [Field k] [IsAlgClosed k] [Uncountable k] (h3 : ringChar k
 
 /-- A big fppf site containing `A¹_k`, `Z`, `Spec A` and `Spec ℤ`. -/
 theorem exists_cubicSite :
-    ∃ B : BigFppfSite.{u}, B.Contains (affineLine k) ∧ B.Contains (cubicBlowup k h3) ∧
-      B.Contains (Spec (.of (cubicFormalRing k h3))) ∧ B.Contains integerBase := by
-  obtain ⟨B, hB⟩ := BigFppfSite.exists_containing
-    ({affineLine k, cubicBlowup k h3, Spec (.of (cubicFormalRing k h3)), integerBase} :
+    ∃ B : AlgebraicGeometry.BigFppfSite.{u}, B.Contains (affineLine k) ∧ B.Contains (cubicBlowup k h3) ∧
+      B.Contains (Spec (.of (cubicFormalRing k h3))) ∧ B.Contains AlgebraicGeometry.integerBase := by
+  obtain ⟨B, hB⟩ := AlgebraicGeometry.BigFppfSite.exists_containing
+    ({affineLine k, cubicBlowup k h3, Spec (.of (cubicFormalRing k h3)), AlgebraicGeometry.integerBase} :
       Set Scheme.{u})
   exact ⟨B, hB _ (by simp), hB _ (by simp), hB _ (by simp), hB _ (by simp)⟩
 
 /-- The big fppf site of the construction. -/
-def cubicSite : BigFppfSite.{u} := (exists_cubicSite k h3).choose
+def cubicSite : AlgebraicGeometry.BigFppfSite.{u} := (exists_cubicSite k h3).choose
 
 /-- The site contains `A¹_k`. -/
 theorem cubicSite_contains_affineLine : (cubicSite k h3).Contains (affineLine k) :=
@@ -88,36 +88,36 @@ theorem cubicSite_contains_spec_cubicFormalRing :
   (exists_cubicSite k h3).choose_spec.2.2.1
 
 /-- The site contains `Spec ℤ`. -/
-theorem cubicSite_contains_integerBase : (cubicSite k h3).Contains integerBase :=
+theorem cubicSite_contains_integerBase : (cubicSite k h3).Contains AlgebraicGeometry.integerBase :=
   (exists_cubicSite k h3).choose_spec.2.2.2
 
 /-- `Z`, as an object of the big fppf site over `A¹_k`. -/
 abbrev cubicBlowupObject :
-    BigFppfOver (cubicSite k h3) (affineLine k) (cubicSite_contains_affineLine k h3) :=
-  siteObject (cubicSite k h3) (affineLine k) (cubicSite_contains_affineLine k h3)
+    AlgebraicGeometry.BigFppfOver (cubicSite k h3) (affineLine k) (cubicSite_contains_affineLine k h3) :=
+  AlgebraicGeometry.siteObject (cubicSite k h3) (affineLine k) (cubicSite_contains_affineLine k h3)
     (cubicSite_contains_cubicBlowup k h3) (cubicToLine k h3)
 
 /-! ### The formal modification -/
 
 /-- `Spec A ⟶ A¹_k`, from `k[t] ⟶ Γ(Z, 𝒪) ⟶ A`. -/
 abbrev cubicFormalRingToLine : Spec (.of (cubicFormalRing k h3)) ⟶ affineLine k :=
-  formalNeighborhoodToSpec (strictTransformCentralFibre k h3) (cubicToLine k h3)
+  AlgebraicGeometry.Scheme.IdealSheafData.formalNeighborhoodToSpec (strictTransformCentralFibre k h3) (cubicToLine k h3)
 
 /-- The thickenings of `C` lie over `A¹_k` compatibly with `Spec A ⟶ A¹_k`. -/
 theorem thickeningToSpec_cubicFormalRingToLine (n : ℕ) :
-    thickeningToSpec (strictTransformCentralFibre k h3) n ≫ cubicFormalRingToLine k h3 =
+    AlgebraicGeometry.Scheme.IdealSheafData.thickeningToSpec (strictTransformCentralFibre k h3) n ≫ cubicFormalRingToLine k h3 =
       (strictTransformCentralFibre k h3 ^ (n + 1)).subschemeι ≫ cubicToLine k h3 :=
-  thickeningToSpec_formalNeighborhoodToSpec _ _ n
+  AlgebraicGeometry.Scheme.IdealSheafData.thickeningToSpec_formalNeighborhoodToSpec _ _ n
 
 /-- `Z` is regular. -/
-theorem isRegular_cubicBlowup : IsRegular (cubicBlowup k h3) :=
+theorem isRegular_cubicBlowup : AlgebraicGeometry.IsRegular (cubicBlowup k h3) :=
   isRegular_pointBlowup _ _ (isRegular_cubicSurface k h3)
     (ringKrullDim_stalk_cubicSurface k h3 _ (isClosed_chosenPoint k h3))
 
 /-- **The algebraization is integral of dimension at most two.** -/
 theorem isIntegral_cubicAlgebraization_and_topologicalKrullDim_le_two :
-    IsIntegral (cubicAlgebraization k h3) ∧ topologicalKrullDim (cubicAlgebraization k h3) ≤ 2 :=
-  isIntegral_and_topologicalKrullDim_le_two (strictTransformCentralFibre k h3)
+    AlgebraicGeometry.IsIntegral (cubicAlgebraization k h3) ∧ topologicalKrullDim (cubicAlgebraization k h3) ≤ 2 :=
+  AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_and_topologicalKrullDim_le_two (strictTransformCentralFibre k h3)
     monotone_cubicTowerIndex (cubicAlgebraizationHom k h3) (cubicAlgebraizationTower k h3)
     (adicTowerSucc_comp_cubicAlgebraizationTower k h3) (isPullback_cubicAlgebraizationTower k h3)
     le_cubicTowerIndex (bijective_appTop_cubicAlgebraizationHom k h3)
@@ -138,7 +138,7 @@ instance isIso_appTop_cubicAlgebraizationHom : IsIso (cubicAlgebraizationHom k h
 
 /-- **The formal contraction of `C`**: `g : Z_{/C} ≅ Z~_{/f⁻¹(𝔪)} ⟶ (Spec A)_{/\{𝔪\}}`. -/
 def cubicFormalModification :=
-  algebraizationCompletionMap (strictTransformCentralFibre k h3)
+  AlgebraicGeometry.Scheme.IdealSheafData.algebraizationCompletionMap (strictTransformCentralFibre k h3)
     (cubicSite_contains_cubicBlowup k h3) (cubicToLine k h3) monotone_cubicTowerIndex
     (hS := cubicSite_contains_affineLine k h3)
     (cubicSite_contains_spec_cubicFormalRing k h3) (cubicFormalRingToLine k h3)
@@ -148,8 +148,8 @@ def cubicFormalModification :=
 
 /-- **`g` is a formal modification** (Stacks 0GDK). -/
 theorem isFormalModification_cubicFormalModification :
-    FormalSpace.IsFormalModification _ _ _ (cubicFormalModification k h3) :=
-  isFormalModification_algebraizationCompletionMap (strictTransformCentralFibre k h3)
+    AlgebraicGeometry.FormalSpace.IsFormalModification _ _ _ (cubicFormalModification k h3) :=
+  AlgebraicGeometry.Scheme.IdealSheafData.isFormalModification_algebraizationCompletionMap (strictTransformCentralFibre k h3)
     (cubicSite_contains_cubicBlowup k h3) (cubicToLine k h3) monotone_cubicTowerIndex
     (hS := cubicSite_contains_affineLine k h3)
     (cubicSite_contains_spec_cubicFormalRing k h3) (cubicFormalRingToLine k h3)
@@ -169,17 +169,17 @@ theorem locallyOfFiniteType_closedPoint_cubicFormalRingToLine :
   have : CompactSpace (cubicBlowup k h3) :=
     QuasiCompact.compactSpace_of_compactSpace (cubicToLine k h3)
   obtain ⟨p, -, -, -⟩ := exists_point_conormal_iso k h3
-  exact locallyOfFiniteType_fromSpecResidueField_comp_formalNeighborhoodToSpec _
+  exact AlgebraicGeometry.Scheme.IdealSheafData.locallyOfFiniteType_fromSpecResidueField_comp_formalNeighborhoodToSpec _
     (maximalIdeal_cubicFormalRing_eq k h3).le
-    ⟨_, subschemeι_mem_support (GenusOne.point p)⟩ (cubicToLine k h3)
+    ⟨_, AlgebraicGeometry.Scheme.IdealSheafData.subschemeι_mem_support (AlgebraicGeometry.GenusOne.point p)⟩ (cubicToLine k h3)
 
 /-- **The situation of Stacks 0GH8 for the contraction of `C`**: `X' = h_Z` over `S = A¹_k`,
 `T' = |C|`, `W = (Spec A)_{/\{𝔪\}}` and the formal modification `g`. -/
 def cubicContraction :
-    Artin.ContractionSituation (cubicSite k h3) (affineLine k)
+    AlgebraicGeometry.Artin.ContractionSituation (cubicSite k h3) (affineLine k)
       (cubicSite_contains_affineLine k h3) :=
-  Artin.ContractionSituation.ofScheme
-    (Artin.ContractionSituation.isLocallyNoetherian_spec_of_finiteType k (Polynomial k))
+  AlgebraicGeometry.Artin.ContractionSituation.ofScheme
+    (AlgebraicGeometry.Artin.ContractionSituation.isLocallyNoetherian_spec_of_finiteType k (Polynomial k))
     (cubicBlowupObject k h3) (inferInstanceAs (LocallyOfFiniteType (cubicToLine k h3)))
     ((strictTransformCentralFibre k h3).support : Set (cubicBlowup k h3))
     (strictTransformCentralFibre k h3).support.isClosed
@@ -196,7 +196,7 @@ theorem cubicContraction_X' : (cubicContraction k h3).X' = yoneda.obj (cubicBlow
 @[simp]
 theorem cubicContraction_T' :
     (cubicContraction k h3).T' =
-      Space.pointsToScheme _ _ _ (cubicBlowupObject k h3) ⁻¹'
+      AlgebraicGeometry.Space.pointsToScheme _ _ _ (cubicBlowupObject k h3) ⁻¹'
         ((strictTransformCentralFibre k h3).support : Set (cubicBlowup k h3)) :=
   rfl
 
@@ -204,10 +204,10 @@ theorem cubicContraction_T' :
 algebraic space `X` over `A¹_k` with a solution `(f : h_Z ⟶ X, T, a)` of the contraction problem
 for `C ⊆ Z`, whose open subspace `U ≅ Z ∖ C` has point set `|X| ∖ T`. -/
 theorem exists_solution_cubicContraction :
-    ∃ (X : (BigFppfOver (cubicSite k h3) (affineLine k) (cubicSite_contains_affineLine k h3))ᵒᵖ ⥤
-        Type u) (s : Artin.ContractionSituation.Solution (cubicContraction k h3) X),
-      Set.range (Space.pointsMap _ _ _ s.U.toFunctor s.U.ι) = s.Tᶜ :=
-  Artin.ContractionSituation.exists_solution_ofScheme_spec k (cubicBlowupObject k h3)
+    ∃ (X : (AlgebraicGeometry.BigFppfOver (cubicSite k h3) (affineLine k) (cubicSite_contains_affineLine k h3))ᵒᵖ ⥤
+        Type u) (s : AlgebraicGeometry.Artin.ContractionSituation.Solution (cubicContraction k h3) X),
+      Set.range (AlgebraicGeometry.Space.pointsMap _ _ _ s.U.toFunctor s.U.ι) = s.Tᶜ :=
+  AlgebraicGeometry.Artin.ContractionSituation.exists_solution_ofScheme_spec k (cubicBlowupObject k h3)
     (inferInstanceAs (LocallyOfFiniteType (cubicToLine k h3)))
     (inferInstanceAs (AlgebraicGeometry.IsSeparated (cubicToLine k h3))) _
     (strictTransformCentralFibre k h3).support.isClosed _ _

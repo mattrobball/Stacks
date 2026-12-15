@@ -27,6 +27,7 @@ The proof is the usual one: exactness of `- ⊗ V` over a field puts the class o
 * `StacksDraft.KunnethOne.exists_eq_of_faces`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct LinearMap
@@ -210,3 +211,4 @@ theorem exists_eq_of_faces (dC0 : C0 →ₗ[k] C1) (dC1 : C1 →ₗ[k] C2) (dD0 
 end StacksDraft.KunnethOne
 
 end
+end Stacks

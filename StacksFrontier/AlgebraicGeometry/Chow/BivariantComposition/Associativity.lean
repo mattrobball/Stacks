@@ -129,7 +129,7 @@ theorem bivariantComposite_assoc_cap (hgys : G.IsNaturalUnderBaseChangeIso)
           hgysc).cap t k α := by
   -- The last pasting isomorphism lands in `pullback ((f ≫ g) ≫ h) t` only up to the definitional
   -- associativity of composition, which instance search does not see; name its properness.
-  have hpr : IsProper (Y := pullback ((f ≫ g) ≫ h) t)
+  have hpr : IsProper (Y := Limits.pullback ((f ≫ g) ≫ h) t)
       (pullbackRightPullbackFstIso (g ≫ h) t f).hom :=
     inferInstanceAs (IsProper (pullbackRightPullbackFstIso (g ≫ h) t f).hom)
   have hcomp := properChowPushforward_comp_eq C

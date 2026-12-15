@@ -80,10 +80,10 @@ variable {S : Scheme.{u}} (A B : AlgebraSheaf S)
 in `Spec_S(𝓑)` of the preimage in `Spec_S(𝓐)` of an open `U` of `S` is the preimage of `U` in
 `Spec_S(𝓑)`. -/
 theorem preimage_relativeSpecMapOfAlgebraHom (U : S.Opens) :
-    (relativeSpecMapOfAlgebraHom A B φ).left ⁻¹ᵁ (relativeSpecToBase A ⁻¹ᵁ U) =
+    (AlgebraicGeometry.relativeSpecMapOfAlgebraHom A B φ).left ⁻¹ᵁ (relativeSpecToBase A ⁻¹ᵁ U) =
       relativeSpecToBase B ⁻¹ᵁ U :=
   congrArg (fun g : relativeSpec B ⟶ S => g ⁻¹ᵁ U)
-    (Over.w (relativeSpecMapOfAlgebraHom A B φ))
+    (Over.w (AlgebraicGeometry.relativeSpecMapOfAlgebraHom A B φ))
 
 /-- **A morphism of schemes is surjective on the sections over an open of the target as soon as
 it is so on the sections into a given open of the source equal to the full preimage.** This is
@@ -108,20 +108,20 @@ and the map between them is `φ` over `U`, which is surjective because `φ` is l
 surjective. -/
 theorem surjective_app_relativeSpecMapOfAlgebraHom
     (hφ : CategoryTheory.Sheaf.IsLocallySurjective φ.right) {U : S.Opens} (hU : IsAffineOpen U) :
-    Function.Surjective ((relativeSpecMapOfAlgebraHom A B φ).left.app
+    Function.Surjective ((AlgebraicGeometry.relativeSpecMapOfAlgebraHom A B φ).left.app
       (relativeSpecToBase A ⁻¹ᵁ U)) := by
   have hφU : Function.Surjective (φ.right.hom.app (op U)) :=
     Stacks.SectionEpiAffine.surjective_sections_of_isLocallySurjective φ
       ‹AlgebraSheaf.IsQuasicoherent A› ‹AlgebraSheaf.IsQuasicoherent B› hφ U hU
   have key : Function.Surjective
-      ((pushforwardAlgebraMap (relativeSpecMapOfAlgebraHom A B φ)).right.hom.app (op U)) := by
-    rw [pushforwardAlgebraMap_relativeSpecMapOfAlgebraHom]
+      ((pushforwardAlgebraMap (AlgebraicGeometry.relativeSpecMapOfAlgebraHom A B φ)).right.hom.app (op U)) := by
+    rw [AlgebraicGeometry.pushforwardAlgebraMap_relativeSpecMapOfAlgebraHom]
     exact Stacks.FiniteFactorization.surjective_comp
       (surjective_app_of_algebraIso (pushforwardAlgebraIso A) (op U))
       (Stacks.FiniteFactorization.surjective_comp hφU
         (surjective_app_of_algebraIso (pushforwardAlgebraIso B).symm (op U)))
-  rw [pushforwardAlgebraMap_app (relativeSpecMapOfAlgebraHom A B φ) U
-    (preimage_le_preimage_preimage (relativeSpecMapOfAlgebraHom A B φ) U)] at key
+  rw [pushforwardAlgebraMap_app (AlgebraicGeometry.relativeSpecMapOfAlgebraHom A B φ) U
+    (preimage_le_preimage_preimage (AlgebraicGeometry.relativeSpecMapOfAlgebraHom A B φ) U)] at key
   exact surjective_app_of_surjective_appLE _ (preimage_relativeSpecMapOfAlgebraHom A B φ U) _ key
 
 /-- **The relative spectrum of a locally surjective morphism of quasi-coherent algebra sheaves is
@@ -129,7 +129,7 @@ a closed immersion.** This is the statement that makes a surjection of quasi-coh
 sheaves cut out a closed subscheme of a relative spectrum. -/
 theorem isClosedImmersion_relativeSpecMapOfAlgebraHom
     (hφ : CategoryTheory.Sheaf.IsLocallySurjective φ.right) :
-    IsClosedImmersion (relativeSpecMapOfAlgebraHom A B φ).left := by
+    IsClosedImmersion (AlgebraicGeometry.relativeSpecMapOfAlgebraHom A B φ).left := by
   refine IsZariskiLocalAtTarget.of_iSup_eq_top
     (fun U : S.affineOpens => relativeSpecToBase A ⁻¹ᵁ (U : S.Opens))
     ((relativeSpecToBase A).iSup_preimage_eq_top (iSup_affineOpens_eq_top S)) fun U => ?_

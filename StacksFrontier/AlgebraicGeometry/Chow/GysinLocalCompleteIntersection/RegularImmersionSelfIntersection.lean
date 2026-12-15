@@ -84,7 +84,7 @@ theorem completedFlatPullbackOfSmooth_id :
     completedFlatPullbackOfSmooth C sX sX (𝟙 X) (Category.id_comp sX) =
       completedIdentityClass C sX := by
   have hrel : ∀ a : _root_.ConnectedComponents X,
-      ∃ r : ℕ, AlgebraicGeometry.RelativeDimension (Scheme.Hom.resConnectedComponent (𝟙 X) a) r :=
+      ∃ r : ℕ, AlgebraicGeometry.RelativeDimension (AlgebraicGeometry.Scheme.Hom.resConnectedComponent (𝟙 X) a) r :=
     fun a ↦ ⟨0, relativeDimension_of_isOpenImmersion _⟩
   rw [completedFlatPullbackOfSmooth_eq_completedFlatPullback C sX sX (𝟙 X) _ hrel]
   refine completedBivariantGroup.eq_of_hasCapFundamentalFormula C sX sX (𝟙 X)
@@ -117,14 +117,14 @@ def excessNormalSheafIsoOfIdentity {T : Scheme.{u}} (π : T ⟶ Y) (g : T ⟶ P)
     kernel.ι_of_zero ((Stacks.Conormal.isZero_immersionConormalSheaf_of_isIso (𝟙 T)).eq_of_tgt
       _ _)
   haveI := isIso_toDoubleDual_of_isFiniteLocallyFree 𝒩'.bundle 𝒩'.isFiniteLocallyFree
-  (dualMapIso (asIso (kernel.ι 𝒩'.conormalSurjection))).symm ≪≫
+  (AlgebraicGeometry.dualMapIso (asIso (kernel.ι 𝒩'.conormalSurjection))).symm ≪≫
     (asIso (toDoubleDual 𝒩'.bundle)).symm
 
 end Excess
 
 /-- The Chern cap of the fundamental class depends only on the structure morphism and degree. -/
 private theorem chernCap_fundamentalChowClass_heq (C : ChowSituation.{u}) (c : ℕ) {T : Scheme.{u}}
-    (ℱ : T.Modules) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} ℱ c]
+    (ℱ : T.Modules) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} ℱ c]
     (s s' : T ⟶ C.S) [LocallyOfFiniteType s] [LocallyOfFiniteType s'] (hs : s = s')
     (m m' : ℤ) (hm : m = m') :
     GenuineChern.chernCap C c s ℱ m (Fin.last c) (fundamentalChowClass C s m) ≍
@@ -146,7 +146,7 @@ along the identity is the unit (`Stacks.Chow.completedFlatPullbackOfSmooth_id`),
 immersion the class of Stacks 0FBQ (3) is that of Stacks 0FBK. By Stacks 0FF2 the factorization
 computes `i^!`. -/
 theorem lciGysinMap_eq_completedVirtualNormalGysinClass
-    (hlci : IsLocalCompleteIntersectionMorphism i) (h : GysinMapExists i) :
+    (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism i) (h : GysinMapExists i) :
     haveI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian (i ≫ sP)
     lciGysinMap C (i ≫ sP) sP rfl hlci h =
       completedVirtualNormalGysinClass C (i ≫ sP) sP i rfl
@@ -171,7 +171,7 @@ theorem lciGysinMap_eq_completedVirtualNormalGysinClass
   exact completedBivariantCompositeOfInvertible_completedIdentityClass C (i ≫ sP) sP i rfl _
 
 variable (c : ℕ)
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualSheaf (conormalModule i)) c]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualSheaf (conormalModule i)) c]
 
 include hreg in
 /-- **The Gysin map of `i` on the fundamental class of a test scheme lying over `Y`.** Let
@@ -184,7 +184,7 @@ immersion of codimension `0`, whose excess normal sheaf is `π^*𝒩`
 (`Stacks.Chow.excessNormalSheafIsoOfIdentity`), with `i^!` the class of the normal sheaf
 (`Stacks.Chow.lciGysinMap_eq_completedVirtualNormalGysinClass`). -/
 theorem lciGysinBivariantClass_cap_fundamentalChowClass_of_factor
-    (hlci : IsLocalCompleteIntersectionMorphism i) (h : GysinMapExists i) {T : Scheme.{u}}
+    (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism i) (h : GysinMapExists i) {T : Scheme.{u}}
     (π : T ⟶ Y) (g : T ⟶ P) [LocallyOfFiniteType g] (sq : IsPullback (𝟙 T) π g i) (m : ℤ)
     (hm : schemeDeltaDimension C (g ≫ sP) ≤ (m : EInt)) (q : ℤ) (hq : q = c) :
     haveI := AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback π
@@ -203,11 +203,11 @@ theorem lciGysinBivariantClass_cap_fundamentalChowClass_of_factor
   have : IsLocallyNoetherian T := LocallyOfFiniteType.isLocallyNoetherian (g ≫ sP)
   have := AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback π (dualSheaf (conormalModule i)) c
   set 𝒩 := VirtualNormalBundle.ofIsRegularImmersion i hreg
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle (0 + c) := by
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle (0 + c) := by
     rw [Nat.zero_add]
     exact (inferInstance :
-      SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualSheaf (conormalModule i)) c)
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule (𝟙 T)) 0 :=
+      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualSheaf (conormalModule i)) c)
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule (𝟙 T)) 0 :=
     isFiniteLocallyFreeOfRank_zero_of_isZero _
       (Stacks.Conormal.isZero_immersionConormalSheaf_of_isIso (𝟙 T))
   have hreg' : IsRegularImmersion (𝟙 T) :=
@@ -223,7 +223,7 @@ theorem lciGysinBivariantClass_cap_fundamentalChowClass_of_factor
     (g ≫ sP) (Category.id_comp _) hreg' m hm]
   refine congrArg _ (eq_of_heq ((chowGroupDegreeEquiv_heq C _ _ _).trans (HEq.trans ?_
     (chowGroupDegreeEquiv_heq C _ _ _).symm)))
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.baseChange i (𝟙 T) π g sq).bundle
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.baseChange i (𝟙 T) π g sq).bundle
       (0 + c) :=
     isFiniteLocallyFreeOfRank_modulePullback π 𝒩.bundle (0 + c) inferInstance
   have := (𝒩.baseChange i (𝟙 T) π g sq).isFiniteLocallyFreeOfRank_excessNormalSheaf_of_add 0 c
@@ -263,13 +263,13 @@ product commutes with that pushforward (Stacks 0B76 (1)) and is computed at the 
 (`Stacks.Chow.lciGysinBivariantClass_cap_fundamentalChowClass_of_factor`). -/
 @[sga "5 VII 9.2" "(1), special case"]
 theorem regularImmersionGysin_closedSubschemeClass_self (e c n : ℕ) (hn : e + c = n)
-    (hP : RelativeDimension sP n) (hY : RelativeDimension (i ≫ sP) e)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualSheaf (conormalModule i)) c] :
+    (hP : AlgebraicGeometry.RelativeDimension sP n) (hY : AlgebraicGeometry.RelativeDimension (i ≫ sP) e)
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualSheaf (conormalModule i)) c] :
     regularImmersionGysin sP i hreg e c (closedSubschemeClass sP i c) =
       chowGroupDegreeEquiv (fieldChowSituation k) (i ≫ sP) (by rw [Fin.val_last])
         (GenuineChern.chernCap (fieldChowSituation k) c (i ≫ sP) (dualSheaf (conormalModule i))
           e (Fin.last c) (fundamentalChowClass (fieldChowSituation k) (i ≫ sP) e)) := by
-  have hlci := isLocalCompleteIntersectionMorphism_of_isRegularImmersion i hreg
+  have hlci := AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_isRegularImmersion i hreg
   have hex := GysinMapExists.of_isImmersion i
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian (i ≫ sP)
   refine (chowGroupClopenRestrictEquiv (fieldChowSituation k) (i ≫ sP)
@@ -284,7 +284,7 @@ theorem regularImmersionGysin_closedSubschemeClass_self (e c n : ℕ) (hn : e + 
   swap
   · -- the pieces over the parts `P_d`, `d ≠ n`, are empty
     have : IsEmpty (dimPart sP d).toScheme := isEmpty_dimPart_of_ne sP hP hd
-    have : IsEmpty (pullback i (dimPart sP d).ι : Scheme.{u}) :=
+    have : IsEmpty (Limits.pullback i (dimPart sP d).ι : Scheme.{u}) :=
       ⟨fun x ↦ isEmptyElim (pullback.snd i (dimPart sP d).ι x)⟩
     have := subsingleton_chowGroup_of_isEmpty (fieldChowSituation k)
       (pullback.fst i (dimPart sP d).ι ≫ i ≫ sP) ((e : ℤ) - c)

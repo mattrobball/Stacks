@@ -32,18 +32,20 @@ derived-fibre Betti number of `Rh_*Ω^p_{Y/S}` in degree `q` at the image of the
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 
 universe u
 
 namespace AlgebraicGeometry.HodgeSpreadingOut
+open scoped _root_.AlgebraicGeometry
 
 section
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {Y S : Scheme.{u}} (h : Y ⟶ S)
+variable {Y S : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ S)
 
 /-- **`Rh_*Ω^p_{Y/S}`**, the derived direct image of the sheaf of relative differential `p`-forms
 placed in degree zero, as an object of `D(𝒪_S)`. -/
@@ -52,14 +54,14 @@ abbrev hodgeDirectImage (p : ℕ) : DerivedCategory S.Modules :=
 
 /-- **`Rh_*Ω^p_{Y/S}` is pseudo-coherent** for `h` proper and smooth: it is perfect by
 [Stacks, Tag 0FM0]. -/
-theorem isPseudoCoherent_hodgeDirectImage [IsProper h] [Smooth h] (p : ℕ) :
+theorem isPseudoCoherent_hodgeDirectImage [AlgebraicGeometry.IsProper h] [AlgebraicGeometry.Smooth h] (p : ℕ) :
     RingedSpace.IsPseudoCoherent (X := S.toRingedSpace) (hodgeDirectImage h p) :=
   Scheme.Modules.isPseudoCoherent_of_isPerfect _
     (ProperSmoothDeRham.isPerfect_derivedPushforward_forms h p)
 
 /-- The object `Ω^p_{X/S}` placed in degree zero, read through the homotopy category, is the
 image of `Ω^p_{X/S}` under the single functor of the derived category. -/
-def formsObjIsoSingle {X T : Scheme.{u}} (f : X ⟶ T) (p : ℕ) :
+def formsObjIsoSingle {X T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ T) (p : ℕ) :
     ProperSmoothDeRham.formsObj f p ≅
       (DerivedCategory.singleFunctor X.Modules 0).obj
         (Scheme.Hom.relativeDifferentialForms f (p : ℤ)) :=
@@ -74,14 +76,14 @@ The derived-fibre Betti function of `Lg^*Rh_*Ω^p_{Y/S}` is that of `Rh_*Ω^p_{Y
 `g` ([Stacks, Tag 0BDI] part (1)); base change ([Stacks, Tag 0FM0]) identifies
 `Lg^*Rh_*Ω^p_{Y/S}` with `Rf_*Ω^p_{X/K}`; and over a field the derived-fibre Betti numbers of
 `Rf_*Ω^p_{X/K}` are the dimensions of the cohomology groups of `Ω^p_{X/K}`. -/
-theorem derivedFiberBetti_hodgeDirectImage [IsProper h] [Smooth h] (K : Type u) [Field K]
-    {X : Scheme.{u}} {f : X ⟶ Spec (.of K)} {g' : X ⟶ Y} {g : Spec (.of K) ⟶ S}
-    (hsq : IsPullback g' f h g) (p q : ℕ) (pt : Spec (.of K)) :
+theorem derivedFiberBetti_hodgeDirectImage [AlgebraicGeometry.IsProper h] [AlgebraicGeometry.Smooth h] (K : Type u) [Field K]
+    {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ AlgebraicGeometry.Spec (.of K)} {g' : X ⟶ Y} {g : AlgebraicGeometry.Spec (.of K) ⟶ S}
+    (hsq : IsPullback g' f h g) (p q : ℕ) (pt : AlgebraicGeometry.Spec (.of K)) :
     DerivedFibreBetti.derivedFiberBetti S (hodgeDirectImage h p)
         (isPseudoCoherent_hodgeDirectImage h p) q (g.base pt) =
       Module.finrank K (cohomologyOverField K f (Scheme.Hom.relativeDifferentialForms f p) q) := by
-  have : IsProper f := MorphismProperty.of_isPullback (P := @IsProper) hsq inferInstance
-  have : Smooth f := MorphismProperty.of_isPullback (P := @Smooth) hsq inferInstance
+  have : AlgebraicGeometry.IsProper f := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsProper) hsq inferInstance
+  have : AlgebraicGeometry.Smooth f := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Smooth) hsq inferInstance
   refine (congrFun (DerivedFibreBetti.derivedFiberBetti_derivedPullback g
     (hodgeDirectImage h p) (isPseudoCoherent_hodgeDirectImage h p) q) pt).symm.trans ?_
   let e : (derivedPullback g.toLRSHom.toShHom).obj (hodgeDirectImage h p) ≅
@@ -89,12 +91,12 @@ theorem derivedFiberBetti_hodgeDirectImage [IsProper h] [Smooth h] (K : Type u) 
         (Scheme.Hom.relativeDifferentialForms f (p : ℤ)) :=
     ProperSmoothDeRham.formsBaseChangeIso hsq p ≪≫
       (derivedPushforward f.toLRSHom.toShHom).mapIso (formsObjIsoSingle f p)
-  have hE : RingedSpace.IsPseudoCoherent (X := (Spec (.of K)).toRingedSpace)
+  have hE : RingedSpace.IsPseudoCoherent (X := (AlgebraicGeometry.Spec (.of K)).toRingedSpace)
       (ProperFlatFibreEulerCharacteristic.derivedPushforwardModule f
         (Scheme.Hom.relativeDifferentialForms f (p : ℤ))) :=
     Scheme.Modules.isPseudoCoherent_of_isPerfect _
       (Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso
-        (X := (Spec (.of K)).toRingedSpace)
+        (X := (AlgebraicGeometry.Spec (.of K)).toRingedSpace)
         ((derivedPushforward f.toLRSHom.toShHom).mapIso (formsObjIsoSingle f p))
         (ProperSmoothDeRham.isPerfect_derivedPushforward_forms f p))
   exact (congrFun (FibreBetti.derivedFiberBetti_eq_of_iso _ _ hE e q) pt).trans
@@ -103,3 +105,4 @@ theorem derivedFiberBetti_hodgeDirectImage [IsProper h] [Smooth h] (K : Type u) 
 end
 
 end AlgebraicGeometry.HodgeSpreadingOut
+end Stacks

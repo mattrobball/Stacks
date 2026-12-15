@@ -83,10 +83,10 @@ point `i : P → N` (irreducible, smooth of relative dimension zero over `k`) cl
 `Ext⁰_X̄(Λ, (n ≫ j)_! i_* Λ_P) ≅ ℤ/N`. -/
 theorem nonempty_ext_zero_point_addEquiv_zmod (N : ℕ) [NeZero N] {W : Scheme.{u}}
     (f : W ⟶ Spec (.of k)) [TopologicalSpace.NoetherianSpace W]
-    (jc : CompactificationOf (Over.mk f)) {M P : Scheme.{u}} (n : M ⟶ W) [IsOpenImmersion n]
+    (jc : AlgebraicGeometry.CompactificationOf (Over.mk f)) {M P : Scheme.{u}} (n : M ⟶ W) [IsOpenImmersion n]
     (i : P ⟶ M) [IsClosedImmersion i] [IrreducibleSpace P]
     [SmoothOfRelativeDimension 0 (i ≫ n ≫ f)] :
-    Nonempty (Ext (unitSheaf (X := jc.space) N)
+    Nonempty (Abelian.Ext (unitSheaf (X := jc.space) N)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod N) (n ≫ jc.immersion)).obj
         ((etaleModuleDirectImage.{u, 0} (ZMod N) i).obj (unitSheaf (X := P) N))) 0 ≃+
       ZMod N) := by
@@ -130,15 +130,15 @@ some `z ∈ Ext⁰_X̄(Λ, (n ≫ j)_! i_* Λ_P)` has `z ∘ (n ≫ j)_! γ ≠ 
 def TopCohomologyPointClassNonzero : Prop :=
   ∀ (e : ℕ) (W : Scheme.{u}) (f : W ⟶ Spec (.of k)) [SmoothOfRelativeDimension e f]
     [TopologicalSpace.NoetherianSpace W] [IrreducibleSpace W]
-    (jc : CompactificationOf (Over.mk f))
+    (jc : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (N P : Scheme.{u}) (n : N ⟶ W) [IsOpenImmersion n] (i : P ⟶ N) [IsClosedImmersion i]
       [IrreducibleSpace P] [SmoothOfRelativeDimension 0 (i ≫ n ≫ f)]
-      (γ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := P) ℓ))
+      (γ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := P) ℓ))
         ((etaleModuleRestriction.{u, 0} (ZMod ℓ) (n ≫ jc.immersion)).obj
           ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj
             (unitSheaf (X := W) ℓ))) (2 * e)),
       IsPurityClass i _ γ →
-        ∃ z : Ext (unitSheaf (X := jc.space) ℓ)
+        ∃ z : Abelian.Ext (unitSheaf (X := jc.space) ℓ)
             ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) (n ≫ jc.immersion)).obj
               ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := P) ℓ))) 0,
           z.comp (Stacks.ExtAdjunction.extMap (etaleModuleExtensionByZeroAdj.{u, 0} (ZMod ℓ)
@@ -170,10 +170,10 @@ purity class for `i : T → Y` in degree `c`, every `γ₀ ∈ Ext^c_Y(i_* Λ_T,
 some `v ∈ Ext⁰_T(Λ_T, Λ_T)`. -/
 theorem exists_mapExactFunctor_comp_eq_of_isPurityClass {T Y : Scheme.{u}} (i : T ⟶ Y)
     [IsClosedImmersion i] (A : EtaleModules.{u, 0} (ZMod ℓ) Y) {c c' : ℕ}
-    (γ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := T) ℓ)) A c)
+    (γ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := T) ℓ)) A c)
     (hγ : IsPurityClass i A γ) (h : 0 + c = c')
-    (γ₀ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := T) ℓ)) A c') :
-    ∃ v : Ext (unitSheaf (X := T) ℓ) (unitSheaf (X := T) ℓ) 0,
+    (γ₀ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := T) ℓ)) A c') :
+    ∃ v : Abelian.Ext (unitSheaf (X := T) ℓ) (unitSheaf (X := T) ℓ) 0,
       (v.mapExactFunctor (etaleModuleDirectImage.{u, 0} (ZMod ℓ) i)).comp γ h = γ₀ := by
   subst h
   exact (hγ.1 _ 0).2 γ₀
@@ -187,19 +187,19 @@ for instance a Kummer flag class. -/
 theorem topCohomologyPointClassNonzero_of_exists
     (hex : ∀ (e : ℕ) (W : Scheme.{u}) (f : W ⟶ Spec (.of k)) [SmoothOfRelativeDimension e f]
       [TopologicalSpace.NoetherianSpace W] [IrreducibleSpace W]
-      (jc : CompactificationOf (Over.mk f))
+      (jc : AlgebraicGeometry.CompactificationOf (Over.mk f))
       (N P : Scheme.{u}) (n : N ⟶ W) [IsOpenImmersion n] (i : P ⟶ N) [IsClosedImmersion i]
         [IrreducibleSpace P] [SmoothOfRelativeDimension 0 (i ≫ n ≫ f)]
-        (γ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := P) ℓ))
+        (γ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := P) ℓ))
           ((etaleModuleRestriction.{u, 0} (ZMod ℓ) (n ≫ jc.immersion)).obj
             ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj
               (unitSheaf (X := W) ℓ))) (2 * e)),
         IsPurityClass i _ γ →
-          ∃ (γ₀ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := P) ℓ))
+          ∃ (γ₀ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := P) ℓ))
               ((etaleModuleRestriction.{u, 0} (ZMod ℓ) (n ≫ jc.immersion)).obj
                 ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj
                   (unitSheaf (X := W) ℓ))) (2 * e))
-            (z : Ext (unitSheaf (X := jc.space) ℓ)
+            (z : Abelian.Ext (unitSheaf (X := jc.space) ℓ)
               ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) (n ≫ jc.immersion)).obj
                 ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := P) ℓ))) 0),
             z.comp (Stacks.ExtAdjunction.extMap (etaleModuleExtensionByZeroAdj.{u, 0} (ZMod ℓ)

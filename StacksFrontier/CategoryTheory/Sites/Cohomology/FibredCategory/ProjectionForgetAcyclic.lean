@@ -117,17 +117,17 @@ def forgetExtensionByZeroUnitCorepresentation :
   let adjσ := σ.cartesianSection_adjunction.sheafPushforwardContinuous (E := A) JU K
   let adjj := (Over.forget U).sheafAdjunctionContinuous A JU s.topology
   have : ((Over.forget U).sheafPushforwardContinuous A JU s.topology).Additive :=
-    Functor.additive_sheafPushforwardContinuous _ _ _ A
+    CategoryTheory.Functor.additive_sheafPushforwardContinuous _ _ _ A
   have : (σ.cartesianSectionFunctor.sheafPushforwardContinuous A K JU).Additive :=
-    Functor.additive_sheafPushforwardContinuous _ _ _ A
+    CategoryTheory.Functor.additive_sheafPushforwardContinuous _ _ _ A
   let X := (SheafOfModules.toSheaf ((s.totalRing O).over U)).obj (SheafOfModules.unit _)
   let eZ := (Stacks.SheafOfModules.lowerShriekForgetOverForgetIso.{u, u} s.topology
     (s.totalRing O) U).app
     (SheafOfModules.unit _)
-  exact preadditiveCoyoneda.mapIso eZ.op ≪≫ adjj.coyonedaAddIso X ≪≫
+  exact preadditiveCoyoneda.mapIso eZ.op ≪≫ (CategoryTheory.Adjunction.coyonedaAddIso adjj X) ≪≫
     Functor.isoWhiskerLeft ((Over.forget U).sheafPushforwardContinuous A JU s.topology)
       (preadditiveCoyoneda.mapIso (s.localizedTotalUnitIso O U).symm.op ≪≫
-        adjσ.coyonedaAddIso (s.localizedBaseUnit O U))
+        (CategoryTheory.Adjunction.coyonedaAddIso adjσ (s.localizedBaseUnit O U)))
 
 /-- **The underlying abelian sheaf of `j_{U!} O_U` is `Ext`-acyclic for `π_!^{Ab} ⊣ π^{-1}`**: for
 an injective abelian sheaf `I` on the base, `Ext^n(j_{U!} O_U, π^{-1} I) = 0` for `n ≥ 1`.
@@ -137,18 +137,18 @@ Restriction along the cartesian lifts at `U` is exact and preserves injectives, 
 of `j_{U!} O_U` is `Ext` out of `O_{p(U)}` after that restriction; it carries `π^{-1} I` to the
 injective `I|_{p(U)}`. -/
 theorem extAcyclic_toSheaf_extensionByZeroUnit :
-    s.abelianLowerShriekAdjunction.extAcyclic
-      ((SheafOfModules.toSheaf (s.totalRing O)).obj (extensionByZeroUnit (s.totalRing O) U)) := by
+    (CategoryTheory.Adjunction.extAcyclic s.abelianLowerShriekAdjunction
+      ((SheafOfModules.toSheaf (s.totalRing O)).obj (extensionByZeroUnit (s.totalRing O) U))) := by
   intro I _ n hn
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
   obtain ⟨h₁, h₂, h₃⟩ := s.cartesianLiftRestriction_exact U
   have : (s.cartesianLiftRestriction U).Additive := by
     let := (localizedProjectionSection s U).cartesianSection_isContinuous
     have : (s.topology.overPullback AddCommGrpCat.{u} U).Additive :=
-      Functor.additive_sheafPushforwardContinuous (Over.forget U) (s.topology.over U) s.topology _
+      CategoryTheory.Functor.additive_sheafPushforwardContinuous (Over.forget U) (s.topology.over U) s.topology _
     have : ((localizedProjectionSection s U).cartesianSectionFunctor.sheafPushforwardContinuous
         AddCommGrpCat.{u} (s.base.J.over (s.p.obj U)) (s.topology.over U)).Additive :=
-      Functor.additive_sheafPushforwardContinuous _ _ _ _
+      CategoryTheory.Functor.additive_sheafPushforwardContinuous _ _ _ _
     exact inferInstanceAs (Functor.Additive (_ ⋙ _))
   have e := (ModuleSheafCohomology.extComparisonIso (s.cartesianLiftRestriction U)
     (s.localizedBaseUnit O U)

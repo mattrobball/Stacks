@@ -118,16 +118,16 @@ theorem properChowPushforward_firstChernComponentClass (C : ChowSituation.{u})
     {X X' : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p] (p' : X' ⟶ C.S)
     [LocallyOfFiniteType p'] (k : ℤ) (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
-    {f : X' ⟶ X} (hf : f ≫ p = p') (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    {f : X' ⟶ X} (hf : f ≫ p = p') (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
-    (W' : X'.IdealSheafData) (hW' : IsIntegral W'.subscheme)
+    (W' : X'.IdealSheafData) (hW' : AlgebraicGeometry.IsIntegral W'.subscheme)
     (hDim' : schemeDeltaDimension C (W'.subschemeι ≫ p') = ((k + 1 : ℤ) : EInt))
     (π : W'.subscheme ⟶ W.subscheme) [IsProper π] [IsDominant π]
     (hπ : π ≫ W.subschemeι = W'.subschemeι ≫ f) :
-    letI : IsIntegral W.subscheme := hW
-    letI : IsIntegral W'.subscheme := hW'
+    letI : AlgebraicGeometry.IsIntegral W.subscheme := hW
+    letI : AlgebraicGeometry.IsIntegral W'.subscheme := hW'
     letI : Algebra W.subscheme.functionField W'.subscheme.functionField :=
-      (dominantFunctionFieldMap π).toAlgebra
+      (AlgebraicGeometry.dominantFunctionFieldMap π).toAlgebra
     properChowPushforward C (W'.subschemeι ≫ p') (W.subschemeι ≫ p) π
         (componentSquare_comp hf hπ) k
         (properPushforwardFactorsThroughRationalEquivalence C (W'.subschemeι ≫ p')
@@ -143,7 +143,7 @@ theorem properChowPushforward_firstChernComponentClass (C : ChowSituation.{u})
   have : IsLocallyNoetherian W'.subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian (W'.subschemeι ≫ p')
   let _ : Algebra W.subscheme.functionField W'.subscheme.functionField :=
-    (dominantFunctionFieldMap π).toAlgebra
+    (AlgebraicGeometry.dominantFunctionFieldMap π).toAlgebra
   -- the restriction of `L` to `W` and to `W'`, and the pullback of the former along `π`
   set M : W.subscheme.Modules := (Scheme.Modules.pullback W.subschemeι).obj L with hMdef
   set Q : W'.subscheme.Modules :=
@@ -166,9 +166,9 @@ theorem properChowPushforward_firstChernComponentClass (C : ChowSituation.{u})
   set τ := genericStalkPullback π M σ with hτdef
   have hτ : τ ≠ 0 := genericStalkPullback_ne_zero π hMtriv hσ
   set e := componentPullbackModuleIso f L hπ with hedef
-  set t := stalkLinearMap R Q e.hom (genericPoint W'.subscheme) τ with htdef
+  set t := Root.AlgebraicGeometry.stalkLinearMap R Q e.hom (genericPoint W'.subscheme) τ with htdef
   have ht : t ≠ 0 := fun h =>
-    hτ ((bijective_stalkLinearMap R Q e.hom (genericPoint W'.subscheme)).1
+    hτ ((AlgebraicGeometry.bijective_stalkLinearMap R Q e.hom (genericPoint W'.subscheme)).1
       (h.trans (map_zero _).symm))
   -- Stacks 02SJ (2): the two rules are the classes of the divisor cycles of the chosen sections
   have hstep1 :
@@ -229,14 +229,14 @@ theorem properChowPushforward_firstChernComponentClass_residueDegree (C : ChowSi
     {X X' : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p] (p' : X' ⟶ C.S)
     [LocallyOfFiniteType p'] (k : ℤ) (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
-    {f : X' ⟶ X} (hf : f ≫ p = p') (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    {f : X' ⟶ X} (hf : f ≫ p = p') (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
-    (W' : X'.IdealSheafData) (hW' : IsIntegral W'.subscheme)
+    (W' : X'.IdealSheafData) (hW' : AlgebraicGeometry.IsIntegral W'.subscheme)
     (hDim' : schemeDeltaDimension C (W'.subschemeι ≫ p') = ((k + 1 : ℤ) : EInt))
     (π : W'.subscheme ⟶ W.subscheme) [IsProper π] [IsDominant π]
     (hπ : π ≫ W.subschemeι = W'.subschemeι ≫ f) :
-    letI : IsIntegral W.subscheme := hW
-    letI : IsIntegral W'.subscheme := hW'
+    letI : AlgebraicGeometry.IsIntegral W.subscheme := hW
+    letI : AlgebraicGeometry.IsIntegral W'.subscheme := hW'
     properChowPushforward C (W'.subschemeι ≫ p') (W.subschemeι ≫ p) π
         (componentSquare_comp hf hπ) k
         (properPushforwardFactorsThroughRationalEquivalence C (W'.subschemeι ≫ p')
@@ -247,7 +247,7 @@ theorem properChowPushforward_firstChernComponentClass_residueDegree (C : ChowSi
   have := hW
   have := hW'
   let _ : Algebra W.subscheme.functionField W'.subscheme.functionField :=
-    (dominantFunctionFieldMap π).toAlgebra
+    (AlgebraicGeometry.dominantFunctionFieldMap π).toAlgebra
   have h := properChowPushforward_firstChernComponentClass C p p' k L hf W hW hDim W' hW' hDim'
     π hπ
   rwa [finrank_functionField_eq_residueDegree π] at h

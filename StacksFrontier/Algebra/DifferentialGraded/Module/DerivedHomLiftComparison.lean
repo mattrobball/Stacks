@@ -106,13 +106,15 @@ exactly that reflection.
   left-hand identification.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Category _root_.CategoryTheory.Limits
 
 universe v w u u' v'
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable (A : Type u) [Category.{0} A] [Abelian A] [HasDerivedCategory.{v} A]
   (K : CochainComplex A ℤ) [HasDerivedCategory.{w} (ModuleCat.{0} ℤ)]
@@ -128,8 +130,8 @@ def derivedHomForgetUnitOfLift (V : HomotopyCategory A (ComplexShape.up ℤ) ⥤
     homToDerivedCategoryForget A K ⟶ DerivedCategory.Qh ⋙ Rt ⋙ U :=
   ι.inv ≫ Functor.whiskerRight η U ≫ (Functor.associator _ _ _).hom
 
-variable (h : (homToDerivedCategoryForget A K).IsRightDerivable
-    (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))
+variable (h : (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategoryForget A K)
+    (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))))
   (β : homToDerivedCategoryForget A K ⟶ DerivedCategory.Qh ⋙ Rt ⋙ U)
 
 /-- **The comparison `θ : R ⟶ R̃ ⋙ U`.** Tag 09LK's own hypothesis makes
@@ -156,11 +158,11 @@ theorem derivedUnitCocone_ι_app_comp_derivedHomForgetComparison_app
     (S : (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)).Under ⊤ X) :
     (derivedHomForgetUnitCocone A K h X).ι.app S ≫
         (derivedHomForgetComparison A K U Rt h β).app (DerivedCategory.Qh.obj X) =
-      (Functor.derivedUnitCocone (homToDerivedCategoryForget A K)
+      (CategoryTheory.Functor.derivedUnitCocone (homToDerivedCategoryForget A K)
         (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) DerivedCategory.Qh (Rt ⋙ U) β X).ι.app
         S :=
   have := derivedHomForgetFunctor_isRightDerivedFunctor A K h
-  Functor.derivedUnitCocone_ι_app_comp_rightDerivedDesc_app (homToDerivedCategoryForget A K)
+  CategoryTheory.Functor.derivedUnitCocone_ι_app_comp_rightDerivedDesc_app (homToDerivedCategoryForget A K)
     (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) DerivedCategory.Qh
     (derivedHomForgetFunctor A K h) (derivedHomForgetFunctorUnit A K h) (Rt ⋙ U) β X S
 
@@ -195,7 +197,7 @@ structure DerivedHomLiftIdentification where
     (x : ↥((homToDerivedCategoryForget A K ⋙
       DerivedCategory.homologyFunctor (ModuleCat.{0} ℤ) n).obj S.right)),
     φ X n ((DerivedCategory.homologyFunctor (ModuleCat.{0} ℤ) n).map
-        ((Functor.derivedUnitCocone (homToDerivedCategoryForget A K)
+        ((CategoryTheory.Functor.derivedUnitCocone (homToDerivedCategoryForget A K)
           (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) DerivedCategory.Qh (Rt ⋙ U) β
           X).ι.app S) x) =
       DerivedCategory.Qh.map (homologyHomAddEquiv A K n S.right x) ≫
@@ -219,7 +221,7 @@ theorem homologyFunctor_map_derivedHomForgetComparison_app_apply
         ((DerivedCategory.homologyFunctor (ModuleCat.{0} ℤ) n).map
           ((derivedHomForgetUnitCocone A K h X).ι.app S) x) =
       (DerivedCategory.homologyFunctor (ModuleCat.{0} ℤ) n).map
-        ((Functor.derivedUnitCocone (homToDerivedCategoryForget A K)
+        ((CategoryTheory.Functor.derivedUnitCocone (homToDerivedCategoryForget A K)
           (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) DerivedCategory.Qh (Rt ⋙ U) β
           X).ι.app S) x :=
   have key : (DerivedCategory.homologyFunctor (ModuleCat.{0} ℤ) n).map
@@ -227,7 +229,7 @@ theorem homologyFunctor_map_derivedHomForgetComparison_app_apply
       (DerivedCategory.homologyFunctor (ModuleCat.{0} ℤ) n).map
         ((derivedHomForgetComparison A K U Rt h β).app (DerivedCategory.Qh.obj X)) =
       (DerivedCategory.homologyFunctor (ModuleCat.{0} ℤ) n).map
-        ((Functor.derivedUnitCocone (homToDerivedCategoryForget A K)
+        ((CategoryTheory.Functor.derivedUnitCocone (homToDerivedCategoryForget A K)
           (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) DerivedCategory.Qh (Rt ⋙ U) β
           X).ι.app S) :=
     ((DerivedCategory.homologyFunctor (ModuleCat.{0} ℤ) n).map_comp _ _).symm.trans
@@ -394,3 +396,4 @@ def derivedHomForgetComparisonIsoOfIsRightDerivedFunctor
 end CochainComplex
 
 end
+end Stacks

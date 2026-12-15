@@ -15,11 +15,13 @@ a commutative square with `Q(G(g))` and `ι(RG(a[0]))`.
 * `CategoryTheory.Functor.rightDerivedFunctorPlusSingleIsoOfAcyclic_hom_naturality`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
@@ -72,11 +74,11 @@ theorem rightDerivedFunctorPlusSingleIsoOfAcyclic_hom_naturality {A A' : C} (a :
     (R R' : CochainComplex C ℤ) (n₀ : ℤ) [R.IsStrictlyGE n₀] [R'.IsStrictlyGE n₀]
     (q : (HomologicalComplex.single C (ComplexShape.up ℤ) 0).obj A ⟶ R) [hq : QuasiIso q]
     (q' : (HomologicalComplex.single C (ComplexShape.up ℤ) 0).obj A' ⟶ R') [hq' : QuasiIso q']
-    (hR : ∀ n, G.rightAcyclic (R.X n)) (hR' : ∀ n, G.rightAcyclic (R'.X n)) (g : R ⟶ R')
+    (hR : ∀ n, (rightAcyclic G (R.X n))) (hR' : ∀ n, (rightAcyclic G (R'.X n))) (g : R ⟶ R')
     (hg : q ≫ g = (HomologicalComplex.single C (ComplexShape.up ℤ) 0).map a ≫ q') :
     DerivedCategory.Q.map ((G.mapHomologicalComplex _).map g) ≫
-        (G.rightDerivedFunctorPlusSingleIsoOfAcyclic A' R' n₀ q' hR').hom =
-      (G.rightDerivedFunctorPlusSingleIsoOfAcyclic A R n₀ q hR).hom ≫
+        ((rightDerivedFunctorPlusSingleIsoOfAcyclic G A' R' n₀ q' hR')).hom =
+      ((rightDerivedFunctorPlusSingleIsoOfAcyclic G A R n₀ q hR)).hom ≫
         DerivedCategory.Plus.ι.map
           (G.rightDerivedFunctorPlus.map ((DerivedCategory.Plus.singleFunctor C 0).map a)) := by
   have h₁ := (DerivedCategory.quotientCompQhIso D).inv.naturality
@@ -103,3 +105,4 @@ theorem rightDerivedFunctorPlusSingleIsoOfAcyclic_hom_naturality {A A' : C} (a :
 end CategoryTheory.Functor
 
 end
+end Stacks

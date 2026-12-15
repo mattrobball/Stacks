@@ -101,7 +101,7 @@ relating a clause to clause (4) can only be stated in this one.
 
 open CategoryTheory TopologicalSpace Opposite MonoidalCategory
 open AlgebraicGeometry
-open AlgebraicGeometry.Proj (degreeOpen)
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open Stacks.AlgebraicGeometry.MorphismsIntoProj
 open Stacks.AlgebraicGeometry.MorphismToProjUniversal
 open Stacks.AlgebraicGeometry.ProjChartFromRatios

@@ -56,9 +56,10 @@ representability of Tag 05YM, and the coordinates are its values on the coordina
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
   AlgebraicGeometry.FiniteFreeAlgebra
 
 open scoped BigOperators
@@ -66,6 +67,7 @@ open scoped BigOperators
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A multiplication table on a free module of rank `d` over `R`, together with the coordinates
 of a section of the algebra it defines. -/
@@ -515,47 +517,47 @@ section Scheme
 /-- A morphism to an affine scheme is recovered from its map on global sections: the `Γ`–`Spec`
 adjunction with the opposite-category bookkeeping discharged. -/
 @[ega "I 2.2.4" "partial"]
-theorem eq_toSpecΓ_comp {T : Scheme.{u}} {B : CommRingCat.{u}} (a : T ⟶ Spec B) :
-    a = T.toSpecΓ ≫ Spec.map ((Scheme.ΓSpecIso B).inv ≫ a.appTop) := by
-  rw [Spec.map_comp, ← Category.assoc, ← Scheme.toSpecΓ_naturality a, Category.assoc,
-    toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
+theorem eq_toSpecΓ_comp {T : AlgebraicGeometry.Scheme.{u}} {B : CommRingCat.{u}} (a : T ⟶ AlgebraicGeometry.Spec B) :
+    a = T.toSpecΓ ≫ AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.ΓSpecIso B).inv ≫ a.appTop) := by
+  rw [AlgebraicGeometry.Spec.map_comp, ← Category.assoc, ← AlgebraicGeometry.Scheme.toSpecΓ_naturality a, Category.assoc,
+    AlgebraicGeometry.toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
 
 /-- Two morphisms to an affine scheme that agree on global sections agree. -/
-theorem hom_ext_of_appTop {T : Scheme.{u}} {B : CommRingCat.{u}} {a c : T ⟶ Spec B}
-    (h : (Scheme.ΓSpecIso B).inv ≫ a.appTop = (Scheme.ΓSpecIso B).inv ≫ c.appTop) : a = c := by
+theorem hom_ext_of_appTop {T : AlgebraicGeometry.Scheme.{u}} {B : CommRingCat.{u}} {a c : T ⟶ AlgebraicGeometry.Spec B}
+    (h : (AlgebraicGeometry.Scheme.ΓSpecIso B).inv ≫ a.appTop = (AlgebraicGeometry.Scheme.ΓSpecIso B).inv ≫ c.appTop) : a = c := by
   rw [eq_toSpecΓ_comp a, eq_toSpecΓ_comp c, h]
 
 /-- The map on global sections of the morphism to an affine scheme built from a ring map. -/
-theorem appTop_toSpecΓ_comp {T : Scheme.{u}} {B : CommRingCat.{u}} (φ : B ⟶ Γ(T, ⊤)) :
-    (Scheme.ΓSpecIso B).inv ≫ (T.toSpecΓ ≫ Spec.map φ).appTop = φ := by
-  rw [Scheme.Hom.comp_appTop, Scheme.toSpecΓ_appTop, ← Category.assoc,
-    ← Scheme.ΓSpecIso_inv_naturality, Category.assoc, Iso.inv_hom_id, Category.comp_id]
+theorem appTop_toSpecΓ_comp {T : AlgebraicGeometry.Scheme.{u}} {B : CommRingCat.{u}} (φ : B ⟶ Γ(T, ⊤)) :
+    (AlgebraicGeometry.Scheme.ΓSpecIso B).inv ≫ (T.toSpecΓ ≫ AlgebraicGeometry.Spec.map φ).appTop = φ := by
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.toSpecΓ_appTop, ← Category.assoc,
+    ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, Category.assoc, Iso.inv_hom_id, Category.comp_id]
 
 variable {d : ℕ} [NeZero d]
 
 /-- The ring map out of the universal free carrier `B_d` attached to a point of `Y_d`. -/
-def universalTotalPointHom (d : ℕ) [NeZero d] {T : Scheme.{u}}
+def universalTotalPointHom (d : ℕ) [NeZero d] {T : AlgebraicGeometry.Scheme.{u}}
     (a : T ⟶ universalTotalScheme.{u} d (universalAlgebraStructure d)) :
     letI := (universalAlgebraStructure d).ring
     UniversalFiniteFreeModule d →+* Γ(T, ⊤) :=
   letI := (universalAlgebraStructure d).ring
-  (((Scheme.ΓSpecIso (CommRingCat.of
+  (((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of
       (ULift.{u} (UniversalFiniteFreeModule d)))).inv ≫ a.appTop).hom).comp
     (ULift.ringEquiv (R := UniversalFiniteFreeModule d)).symm.toRingHom
 
 /-- The ring map attached to a point `a` of `Y_d` is the map of `a` on global sections, composed
 with the inverse of the `Γ`–`Spec` isomorphism. -/
-theorem universalTotalPointHom_apply (d : ℕ) [NeZero d] {T : Scheme.{u}}
+theorem universalTotalPointHom_apply (d : ℕ) [NeZero d] {T : AlgebraicGeometry.Scheme.{u}}
     (a : T ⟶ universalTotalScheme.{u} d (universalAlgebraStructure d))
     (x : letI := (universalAlgebraStructure d).ring; UniversalFiniteFreeModule d) :
     letI := (universalAlgebraStructure d).ring
     universalTotalPointHom.{u} d a x =
-      a.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of
+      a.appTop.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of
         (ULift.{u} (UniversalFiniteFreeModule d)))).inv.hom (ULift.up x)) := rfl
 
 /-- The value of a point of `Y_d` on a distinguished basis vector is its value on the
 corresponding vector of the coordinate basis of `Y_d`. -/
-theorem universalTotalPointHom_basisVector (d : ℕ) [NeZero d] {T : Scheme.{u}}
+theorem universalTotalPointHom_basisVector (d : ℕ) [NeZero d] {T : AlgebraicGeometry.Scheme.{u}}
     (a : T ⟶ universalTotalScheme.{u} d (universalAlgebraStructure d)) (i : Fin d) :
     letI := (universalAlgebraStructure d).ring
     universalTotalPointHom.{u} d a (universalBasisVector d i) =
@@ -565,7 +567,7 @@ theorem universalTotalPointHom_basisVector (d : ℕ) [NeZero d] {T : Scheme.{u}}
 
 /-- The restriction of a point of `Y_d` along the universal family is the corresponding point of
 `X_d`. -/
-theorem universalTotalPointHom_algebraMap (d : ℕ) [NeZero d] {T : Scheme.{u}}
+theorem universalTotalPointHom_algebraMap (d : ℕ) [NeZero d] {T : AlgebraicGeometry.Scheme.{u}}
     (a : T ⟶ universalTotalScheme.{u} d (universalAlgebraStructure d)) (x : universalRing d) :
     letI := (universalAlgebraStructure d).ring
     letI := (universalAlgebraStructure d).algebra
@@ -578,17 +580,17 @@ theorem universalTotalPointHom_algebraMap (d : ℕ) [NeZero d] {T : Scheme.{u}}
       CommRingCat.of (ULift.{u} (UniversalFiniteFreeModule d)) :=
     CommRingCat.ofHom (RingHom.ulift
       (algebraMap (universalRing d) (UniversalFiniteFreeModule d)))
-  have hnat := congrArg CommRingCat.Hom.hom (Scheme.ΓSpecIso_inv_naturality ρ)
-  change a.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of
+  have hnat := congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality ρ)
+  change a.appTop.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of
       (ULift.{u} (UniversalFiniteFreeModule d)))).inv.hom
         (ρ.hom (ULift.up x))) = _
-  change _ = a.appTop.hom ((Spec.map ρ).appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of
+  change _ = a.appTop.hom ((AlgebraicGeometry.Spec.map ρ).appTop.hom ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of
       (ULift.{u} (universalRing d)))).inv.hom (ULift.up x)))
   exact congrArg a.appTop.hom (DFunLike.congr_fun hnat (ULift.up x))
 
 /-- The pointed table of a point of `Y_d` over a scheme: the point of `X_d` below it, together
 with its values on the coordinate basis of `Y_d`. -/
-def pointedFamilyTable (d : ℕ) [NeZero d] {T : Scheme.{u}}
+def pointedFamilyTable (d : ℕ) [NeZero d] {T : AlgebraicGeometry.Scheme.{u}}
     (a : T ⟶ universalTotalScheme.{u} d (universalAlgebraStructure d)) :
     PointedFiniteFreeAlgebra Γ(T, ⊤) d :=
   universalCarrierHomEquiv d (universalAlgebraStructure d) Γ(T, ⊤)
@@ -596,14 +598,14 @@ def pointedFamilyTable (d : ℕ) [NeZero d] {T : Scheme.{u}}
 
 /-- The coordinates of the pointed table of a point of `Y_d` are its values on the coordinate
 basis of `Y_d`. -/
-@[simp] theorem pointedFamilyTable_coord (d : ℕ) [NeZero d] {T : Scheme.{u}}
+@[simp] theorem pointedFamilyTable_coord (d : ℕ) [NeZero d] {T : AlgebraicGeometry.Scheme.{u}}
     (a : T ⟶ universalTotalScheme.{u} d (universalAlgebraStructure d)) (i : Fin d) :
     (pointedFamilyTable.{u} d a).coord i = a.appTop.hom (universalTotalGammaBasis.{u} d i) := by
   rw [← universalTotalPointHom_basisVector.{u} d a i]
   rfl
 
 /-- The table of the pointed table of a point of `Y_d` is the point of `X_d` below it. -/
-theorem pointedFamilyTable_table (d : ℕ) [NeZero d] {T : Scheme.{u}}
+theorem pointedFamilyTable_table (d : ℕ) [NeZero d] {T : AlgebraicGeometry.Scheme.{u}}
     (a : T ⟶ universalTotalScheme.{u} d (universalAlgebraStructure d)) :
     (pointedFamilyTable.{u} d a).table =
       (representation.{u} d).equiv T
@@ -615,17 +617,17 @@ theorem pointedFamilyTable_table (d : ℕ) [NeZero d] {T : Scheme.{u}}
   rfl
 
 /-- The morphism to `Y_d` determined by a pointed table over the global sections of a scheme. -/
-def pointedFamilyHom (d : ℕ) [NeZero d] {T : Scheme.{u}}
+def pointedFamilyHom (d : ℕ) [NeZero d] {T : AlgebraicGeometry.Scheme.{u}}
     (p : PointedFiniteFreeAlgebra Γ(T, ⊤) d) :
     T ⟶ universalTotalScheme.{u} d (universalAlgebraStructure d) :=
   letI := (universalAlgebraStructure d).ring
-  T.toSpecΓ ≫ Spec.map (CommRingCat.ofHom
+  T.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     ((universalCarrierSectionHom d (universalAlgebraStructure d) p).comp
       (ULift.ringEquiv (R := UniversalFiniteFreeModule d)).toRingHom))
 
 /-- The ring map attached to the morphism determined by a pointed table is the ring map determined
 by that table. -/
-theorem universalTotalPointHom_pointedFamilyHom (d : ℕ) [NeZero d] {T : Scheme.{u}}
+theorem universalTotalPointHom_pointedFamilyHom (d : ℕ) [NeZero d] {T : AlgebraicGeometry.Scheme.{u}}
     (p : PointedFiniteFreeAlgebra Γ(T, ⊤) d) :
     letI := (universalAlgebraStructure d).ring
     universalTotalPointHom.{u} d (pointedFamilyHom.{u} d p) =
@@ -639,14 +641,14 @@ theorem universalTotalPointHom_pointedFamilyHom (d : ℕ) [NeZero d] {T : Scheme
   exact DFunLike.congr_fun h (ULift.up x)
 
 /-- The pointed table of the morphism to `Y_d` determined by a pointed table is that table. -/
-@[simp] theorem pointedFamilyTable_pointedFamilyHom (d : ℕ) [NeZero d] {T : Scheme.{u}}
+@[simp] theorem pointedFamilyTable_pointedFamilyHom (d : ℕ) [NeZero d] {T : AlgebraicGeometry.Scheme.{u}}
     (p : PointedFiniteFreeAlgebra Γ(T, ⊤) d) :
     pointedFamilyTable.{u} d (pointedFamilyHom.{u} d p) = p := by
   rw [pointedFamilyTable, universalTotalPointHom_pointedFamilyHom.{u} d p]
   exact (universalCarrierHomEquiv d (universalAlgebraStructure d) Γ(T, ⊤)).apply_symm_apply p
 
 /-- A point of `Y_d` is determined by its pointed table. -/
-theorem universalTotal_hom_ext (d : ℕ) [NeZero d] {T : Scheme.{u}}
+theorem universalTotal_hom_ext (d : ℕ) [NeZero d] {T : AlgebraicGeometry.Scheme.{u}}
     {a c : T ⟶ universalTotalScheme.{u} d (universalAlgebraStructure d)}
     (h : pointedFamilyTable.{u} d a = pointedFamilyTable.{u} d c) : a = c := by
   let := (universalAlgebraStructure d).ring
@@ -659,7 +661,7 @@ theorem universalTotal_hom_ext (d : ℕ) [NeZero d] {T : Scheme.{u}}
 /-- **The functor of points of `Y_d`.** A point of the total space of the universal finite free
 family of rank `d` over a scheme `T` is a multiplication table over the global sections of `T`
 together with the coordinates of a section of the algebra it defines. -/
-def pointedFamilyEquiv (d : ℕ) [NeZero d] (T : Scheme.{u}) :
+def pointedFamilyEquiv (d : ℕ) [NeZero d] (T : AlgebraicGeometry.Scheme.{u}) :
     (T ⟶ universalTotalScheme.{u} d (universalAlgebraStructure d)) ≃
       PointedFiniteFreeAlgebra Γ(T, ⊤) d where
   toFun := pointedFamilyTable.{u} d
@@ -677,18 +679,18 @@ def universalSyntomicPreimage (d : ℕ) [NeZero d] :
 
 /-- Morphisms to an open subscheme are the morphisms to the ambient scheme whose image lies in
 the open. -/
-def openImmersionHomEquiv {X : Scheme.{u}} (U : X.Opens) (T : Scheme.{u}) :
+def openImmersionHomEquiv {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (T : AlgebraicGeometry.Scheme.{u}) :
     (T ⟶ U.toScheme) ≃ {a : T ⟶ X // Set.range a.base ⊆ Set.range U.ι.base} where
   toFun g := ⟨g ≫ U.ι, by
     rintro _ ⟨t, rfl⟩
     exact ⟨g.base t, by simp⟩⟩
-  invFun a := IsOpenImmersion.lift U.ι a.val a.property
-  left_inv g := (cancel_mono U.ι).1 (IsOpenImmersion.lift_fac _ _ _)
-  right_inv a := Subtype.ext (IsOpenImmersion.lift_fac _ _ _)
+  invFun a := AlgebraicGeometry.IsOpenImmersion.lift U.ι a.val a.property
+  left_inv g := (cancel_mono U.ι).1 (AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _)
+  right_inv a := Subtype.ext (AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _)
 
 /-- A morphism to `Y_d` has image in `V_d` exactly when its composite with the universal family
 factors through the open `U_d` of Tag 0FL0. -/
-theorem range_subset_universalSyntomicPreimage_iff (d : ℕ) [NeZero d] (T : Scheme.{u})
+theorem range_subset_universalSyntomicPreimage_iff (d : ℕ) [NeZero d] (T : AlgebraicGeometry.Scheme.{u})
     (a : T ⟶ universalTotalScheme.{u} d (universalAlgebraStructure d)) :
     Set.range a.base ⊆ Set.range (universalSyntomicPreimage.{u} d).ι.base ↔
       ∃ ĝ : T ⟶ (universalSyntomicOpen.{u} d).toScheme,
@@ -698,25 +700,25 @@ theorem range_subset_universalSyntomicPreimage_iff (d : ℕ) [NeZero d] (T : Sch
       ((a ≫ universalFamily.{u} d (universalAlgebraStructure d)).base t ∈
         (universalSyntomicOpen.{u} d : Set _)) := fun t => by
     simp [universalSyntomicPreimage]
-  rw [Scheme.Opens.range_ι, Set.range_subset_iff]
+  rw [AlgebraicGeometry.Scheme.Opens.range_ι, Set.range_subset_iff]
   constructor
   · intro h
-    refine ⟨IsOpenImmersion.lift (universalSyntomicOpen.{u} d).ι _ ?_,
-      IsOpenImmersion.lift_fac _ _ _⟩
-    rw [Scheme.Opens.range_ι, Set.range_subset_iff]
+    refine ⟨AlgebraicGeometry.IsOpenImmersion.lift (universalSyntomicOpen.{u} d).ι _ ?_,
+      AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι, Set.range_subset_iff]
     exact fun t => (hmem t).mp (h t)
   · rintro ⟨ĝ, hĝ⟩ t
     refine (hmem t).mpr ?_
     have ht : (a ≫ universalFamily.{u} d (universalAlgebraStructure d)).base t ∈
         Set.range (universalSyntomicOpen.{u} d).ι.base :=
       ⟨ĝ.base t, by simpa using congrArg (fun k : T ⟶ _ => k.base t) hĝ⟩
-    simpa only [Scheme.Opens.range_ι] using ht
+    simpa only [AlgebraicGeometry.Scheme.Opens.range_ι] using ht
 
 /-- **The functor of points of `V_d = pi_d^{-1}(U_d)`.** A point of `V_d` over a scheme `T` is a
 multiplication table over the global sections of `T` whose classifying morphism factors through
 the open `U_d` of Tag 0FL0, together with the coordinates of a section of the algebra the table
 defines. -/
-def pointedSyntomicEquiv (d : ℕ) [NeZero d] (T : Scheme.{u}) :
+def pointedSyntomicEquiv (d : ℕ) [NeZero d] (T : AlgebraicGeometry.Scheme.{u}) :
     (T ⟶ (universalSyntomicPreimage.{u} d).toScheme) ≃
       {p : PointedFiniteFreeAlgebra Γ(T, ⊤) d //
         ∃ ĝ : T ⟶ (universalSyntomicOpen.{u} d).toScheme,
@@ -734,3 +736,4 @@ end Scheme
 end AlgebraicGeometry
 
 end
+end Stacks

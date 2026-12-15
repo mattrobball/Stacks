@@ -54,15 +54,17 @@ is the one with sections in `Type (max m r)` for the chart rings at the universe
 * [Stacks Project, Tag 04JS](https://stacks.math.columbia.edu/tag/04JS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.PresheafOfModules DirectSum
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.PresheafOfModules _root_.DirectSum
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A presheaf of modules over the chart rings of the affine étale site which is cartesian over
 every morphism is a sheaf, with its sections at the universe of the schemes. -/
@@ -76,7 +78,7 @@ theorem isSheaf_of_cartesian_affineEtaleChart_small (F : (BigFppfOver B S hS)ᵒ
     (AffineEtale.toScheme B S hS F) (affineEtaleChartRings B S hS F) ?_ ?_ M hM
     (AffineEtale.precoverage B S hS F) ?_
   · intro U E _ hE
-    obtain ⟨hcov, hfl⟩ := (Scheme.presieve₀_mem_precoverage_iff
+    obtain ⟨hcov, hfl⟩ := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff
       (E.map (AffineEtale.toScheme B S hS F))).mp hE
     exact faithfullyFlat_pi_affineEtaleChartRings B S hS F E.X E.f hcov hfl
   · intro _ _ _ _ _ _ _ _ h
@@ -84,9 +86,9 @@ theorem isSheaf_of_cartesian_affineEtaleChart_small (F : (BigFppfOver B S hS)ᵒ
   · intro U P hP
     obtain ⟨E, rfl, hE⟩ := hP
     refine ⟨E, rfl, hE.2, ?_⟩
-    obtain ⟨hs, het⟩ := (Scheme.presieve₀_mem_precoverage_iff
+    obtain ⟨hs, het⟩ := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff
       (E.map (AffineEtale.toScheme B S hS F))).mp hE.1.2
-    exact (Scheme.presieve₀_mem_precoverage_iff _).mpr
+    exact (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).mpr
       ⟨hs, fun i => by have := het i; infer_instance⟩
 
 /-- **Sheafification of a presheaf of `𝒪_W`-modules which is cartesian between affine charts does
@@ -95,12 +97,12 @@ live in the universe of the schemes. -/
 theorem bijective_sheafificationUnit_app_of_isAffine_of_cartesian (W : AlgebraicSpaces B S hS)
     (P : PresheafOfModules.{u} (structureRingSheaf B S hS W).obj)
     (hP : ∀ (U V : SmallEtale B S hS W.obj),
-      IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj U) →
-      IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj V) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj U) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj V) →
       ∀ g : V ⟶ U, IsIso (restrictionBaseChange.{u + 1, u, u, u}
         (R := structurePresheaf B S hS W.obj) P g.op))
     (U : SmallEtale B S hS W.obj)
-    (hU : IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     Function.Bijective (((PresheafOfModules.sheafificationAdjunction.{u}
         (𝟙 (structureRingSheaf B S hS W).obj)).unit.app P).app (op U)) := by
   have hsh : Presheaf.IsSheaf (AffineEtale.topology B S hS W.obj)
@@ -113,7 +115,7 @@ theorem bijective_sheafificationUnit_app_of_isAffine_of_cartesian (W : Algebraic
   obtain ⟨_, _⟩ := AffineEtale.inclusion_isSpecialCocontinuous B S hS W.obj W.property
   have : IsIso ((toSheafify (SmallEtale.topology B S hS W.obj) P.presheaf).app
       (op ((AffineEtale.inclusion B S hS W.obj).obj ⟨U, hU⟩))) :=
-    Presheaf.isIso_toSheafify_app_of_isDenseSubsite _ _ _ P.presheaf hsh ⟨U, hU⟩
+    CategoryTheory.Presheaf.isIso_toSheafify_app_of_isDenseSubsite _ _ _ P.presheaf hsh ⟨U, hU⟩
   exact ConcreteCategory.bijective_of_isIso
     ((toSheafify (SmallEtale.topology B S hS W.obj) P.presheaf).app
       (op ((AffineEtale.inclusion B S hS W.obj).obj ⟨U, hU⟩)))
@@ -121,10 +123,10 @@ theorem bijective_sheafificationUnit_app_of_isAffine_of_cartesian (W : Algebraic
 /-- The underlying presheaf of a quasi-coherent `𝒪_W`-module is cartesian between affine
 charts, in the form of `Stacks.PresheafOfModules.restrictionBaseChange`. -/
 theorem isIso_restrictionBaseChange_val_of_isQuasicoherentOnSite (W : AlgebraicSpaces B S hS)
-    (G : SheafOfModules.{u} (structureRingSheaf B S hS W)) (hG : G.IsQuasicoherentOnSite)
+    (G : SheafOfModules.{u} (structureRingSheaf B S hS W)) (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G))
     (U V : SmallEtale B S hS W.obj)
-    (hU : IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
     (g : V ⟶ U) :
     IsIso (restrictionBaseChange.{u + 1, u, u, u} (R := structurePresheaf B S hS W.obj)
         G.val g.op) :=
@@ -136,9 +138,9 @@ for `𝒢` quasi-coherent: the sheafification unit of the presheaf of sectionwis
 is bijective over every affine chart.  Its target is the degree-`n` piece of
 `AlgebraicGeometry.Space.symmetricAlgebra` by definition. -/
 theorem bijective_symmetricAlgebra_sheafifyUnit_of_isAffine (W : AlgebraicSpaces B S hS)
-    (G : SheafOfModules.{u} (structureRingSheaf B S hS W)) (hG : G.IsQuasicoherentOnSite)
+    (G : SheafOfModules.{u} (structureRingSheaf B S hS W)) (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G))
     (n : ℤ) (U : SmallEtale B S hS W.obj)
-    (hU : IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     Function.Bijective (((PresheafOfModules.sheafificationAdjunction.{u}
         (𝟙 (structureRingSheaf B S hS W).obj)).unit.app
           (PresheafOfModules.symPowInt n G.val)).app (op U)) :=
@@ -176,7 +178,7 @@ theorem isLocallySurjective_toTotalSheaf_smallEtale :
 unit of the ungraded realization is bijective there, an affine chart being a quasi-compact object
 of the small étale site. -/
 theorem bijective_totalUnit_of_isAffine (V : SmallEtale B S hS W.obj)
-    (hV : IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj V)) :
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj V)) :
     Function.Bijective (A.toPresheafGradedAlgebra.totalUnit
       (SmallEtale.topology B S hS W.obj) (op V)) :=
   (Stacks.PresheafOfModules.bijective_sheafifyUnit_app_iff (𝟙 (structureRingSheaf B S hS W).obj)
@@ -222,8 +224,8 @@ abbrev commStructureVal {W : AlgebraicSpaces B S hS}
   G.val
 
 variable (W : AlgebraicSpaces B S hS) (G : SheafOfModules.{u} (structureRingSheaf B S hS W))
-  (hG : G.IsQuasicoherentOnSite) (V : SmallEtale B S hS W.obj)
-  (hV : IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
+  (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) (V : SmallEtale B S hS W.obj)
+  (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
 
 /-- `Symⁿ` of the sections of `𝒢` over an affine chart is the sections of `Symⁿ(𝒢)` there, as an
 isomorphism of additive groups: the sheafification unit. -/
@@ -556,3 +558,4 @@ end SymSections
 end AlgebraicGeometry.Space
 
 end
+end Stacks

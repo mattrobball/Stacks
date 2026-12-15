@@ -232,7 +232,7 @@ theorem isAffine_of_isZero_cohomology_negative_tensorPower_of_quasiSeparated
       IsZero (Hgroup X.ringCatSheaf ⊤ p F))
     (hgen : ∀ F : X.Modules, F.IsQuasicoherent → SheafOfModules.IsFiniteType.{u, u, u} F →
       ∃ (S : ShortComplex X.Modules) (r : ℕ) (d : Fin r → ℤ)
-        (b : Bicone fun j : Fin r => Stacks.Ample.tensorPowModule X L (-(d j)))
+        (b : Limits.Bicone fun j : Fin r => Stacks.Ample.tensorPowModule X L (-(d j)))
         (_ : b.IsBilimit) (_ : S.X₂ ≅ b.pt),
         S.ShortExact ∧ S.X₃ = F ∧ S.X₁.IsQuasicoherent ∧ ∀ j, n₀ ≤ d j) :
     IsAffine X :=

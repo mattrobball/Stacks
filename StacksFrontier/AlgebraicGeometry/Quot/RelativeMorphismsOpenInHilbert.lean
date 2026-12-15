@@ -68,34 +68,36 @@ Stacks 05XD (`AlgebraicGeometry.Space.exists_isOpenSubspace_iff_isIso_baseChange
 * [Stacks Project, Tag 05XD](https://stacks.math.columbia.edu/tag/05XD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_RelativeMorphismsOpenInHilbert {B : BigFppfSite.{u}}
-    {S : Scheme.{u}} {hS : B.Contains S} :
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 local instance (priority := high) hasPullback_presheaf_RelativeMorphismsOpenInHilbert
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Z X Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (z : Z ⟶ Q) (x : X ⟶ Q)
 
 /-- The canonical retraction `(Z ×_Q X)_W ⟶ Z_W` of the base change of the ambient space of the
 graph construction onto the base change of `Z`: the projection to `Z` of the ambient fibre product,
 paired with the projection to `W`. -/
 def graphRetraction {W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : W ⟶ Q) :
-    pullback (pullback.fst z x ≫ z) a ⟶ pullback a z :=
+    Limits.pullback (pullback.fst z x ≫ z) a ⟶ Limits.pullback a z :=
   pullback.lift (pullback.snd (pullback.fst z x ≫ z) a)
     (pullback.fst (pullback.fst z x ≫ z) a ≫ pullback.fst z x)
     (by rw [Category.assoc]; exact pullback.condition.symm)
@@ -118,20 +120,20 @@ theorem graphRetraction_snd {W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : W �
 /-- The graph of a relative morphism is a section of the canonical retraction. -/
 theorem graphMap_comp_graphRetraction {T : BigFppfOver B S hS}
     (p : RelativeMorphism B S hS Z X Q z x (yoneda.obj T)) :
-    graphMap p ≫ graphRetraction z x p.base = 𝟙 (pullback p.base z) := by
+    graphMap p ≫ graphRetraction z x p.base = 𝟙 (Limits.pullback p.base z) := by
   apply pullback.hom_ext <;> simp [graphMap_snd, graphMap_fst_fst]
 
 /-- The projection `k = pr_Z|_Y : Y ⟶ Z_W` of a subfunctor `Y` of the base change `(Z ×_Q X)_W`:
 the inclusion of `Y` followed by the canonical retraction. -/
 def graphProjection {W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : W ⟶ Q)
-    (Y : Subfunctor (pullback (pullback.fst z x ≫ z) a)) : Y.toFunctor ⟶ pullback a z :=
+    (Y : Subfunctor (Limits.pullback (pullback.fst z x ≫ z) a)) : Y.toFunctor ⟶ Limits.pullback a z :=
   Y.ι ≫ graphRetraction z x a
 
 /-- The projection of `Y` followed by the projection `Z_W ⟶ W` is the inclusion of `Y` followed by
 the projection `(Z ×_Q X)_W ⟶ W`. -/
 @[reassoc (attr := simp)]
 theorem graphProjection_comp_fst {W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : W ⟶ Q)
-    (Y : Subfunctor (pullback (pullback.fst z x ≫ z) a)) :
+    (Y : Subfunctor (Limits.pullback (pullback.fst z x ≫ z) a)) :
     graphProjection z x a Y ≫ pullback.fst a z =
       Y.ι ≫ pullback.snd (pullback.fst z x ≫ z) a := by
   rw [graphProjection, Category.assoc, graphRetraction_fst]
@@ -140,7 +142,7 @@ theorem graphProjection_comp_fst {W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a 
 the projection of `(Z ×_Q X)_W` to `Z`. -/
 @[reassoc (attr := simp)]
 theorem graphProjection_comp_snd {W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : W ⟶ Q)
-    (Y : Subfunctor (pullback (pullback.fst z x ≫ z) a)) :
+    (Y : Subfunctor (Limits.pullback (pullback.fst z x ≫ z) a)) :
     graphProjection z x a Y ≫ pullback.snd a z =
       Y.ι ≫ pullback.fst (pullback.fst z x ≫ z) a ≫ pullback.fst z x := by
   rw [graphProjection, Category.assoc, graphRetraction_snd]
@@ -156,7 +158,7 @@ its three components: the projection to the test scheme, the projection to `Z`, 
 itself. -/
 theorem graphMap_eq_of_components {T : BigFppfOver B S hS}
     (p : RelativeMorphism B S hS Z X Q z x (yoneda.obj T))
-    (g : pullback p.base z ⟶ pullback (pullback.fst z x ≫ z) p.base)
+    (g : Limits.pullback p.base z ⟶ Limits.pullback (pullback.fst z x ≫ z) p.base)
     (h₁ : g ≫ pullback.snd (pullback.fst z x ≫ z) p.base = pullback.fst p.base z)
     (h₂ : g ≫ pullback.fst (pullback.fst z x ≫ z) p.base ≫ pullback.fst z x =
       pullback.snd p.base z)
@@ -171,33 +173,33 @@ variable {W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A section of the projection of `Y`, followed by the inclusion of `Y`, projects to `W` as the
 projection of the base change of `Z`. -/
-theorem comp_ι_comp_snd (a : W ⟶ Q) (Y : Subfunctor (pullback (pullback.fst z x ≫ z) a))
-    (r : pullback a z ⟶ Y.toFunctor)
-    (hr : r ≫ graphProjection z x a Y = 𝟙 (pullback a z)) :
+theorem comp_ι_comp_snd (a : W ⟶ Q) (Y : Subfunctor (Limits.pullback (pullback.fst z x ≫ z) a))
+    (r : Limits.pullback a z ⟶ Y.toFunctor)
+    (hr : r ≫ graphProjection z x a Y = 𝟙 (Limits.pullback a z)) :
     (r ≫ Y.ι) ≫ pullback.snd (pullback.fst z x ≫ z) a = pullback.fst a z := by
   rw [Category.assoc, ← graphProjection_comp_fst, reassoc_of% hr]
 
 /-- A section of the projection of `Y`, followed by the inclusion of `Y`, projects to `Z` as the
 projection of the base change of `Z`. -/
-theorem comp_ι_comp_fst_fst (a : W ⟶ Q) (Y : Subfunctor (pullback (pullback.fst z x ≫ z) a))
-    (r : pullback a z ⟶ Y.toFunctor)
-    (hr : r ≫ graphProjection z x a Y = 𝟙 (pullback a z)) :
+theorem comp_ι_comp_fst_fst (a : W ⟶ Q) (Y : Subfunctor (Limits.pullback (pullback.fst z x ≫ z) a))
+    (r : Limits.pullback a z ⟶ Y.toFunctor)
+    (hr : r ≫ graphProjection z x a Y = 𝟙 (Limits.pullback a z)) :
     (r ≫ Y.ι) ≫ pullback.fst (pullback.fst z x ≫ z) a ≫ pullback.fst z x =
       pullback.snd a z := by
   rw [Category.assoc, ← graphProjection_comp_snd, reassoc_of% hr]
 
 /-- The morphism `b : Z_W ⟶ X` recovered from a subfunctor of `(Z ×_Q X)_W` together with a
 section of its projection to `Z_W`: the section followed by the projection to `X`. -/
-def graphSectionMorphism (a : W ⟶ Q) (Y : Subfunctor (pullback (pullback.fst z x ≫ z) a))
-    (r : pullback a z ⟶ Y.toFunctor) : pullback a z ⟶ X :=
+def graphSectionMorphism (a : W ⟶ Q) (Y : Subfunctor (Limits.pullback (pullback.fst z x ≫ z) a))
+    (r : Limits.pullback a z ⟶ Y.toFunctor) : Limits.pullback a z ⟶ X :=
   r ≫ Y.ι ≫ pullback.fst (pullback.fst z x ≫ z) a ≫ pullback.snd z x
 
 /-- For a section `r` of the projection of `Y`, the morphism
 `AlgebraicGeometry.Space.graphSectionMorphism` followed by `x` is the projection `Z_W ⟶ Z` followed
 by `z`. -/
 theorem graphSectionMorphism_comp (a : W ⟶ Q)
-    (Y : Subfunctor (pullback (pullback.fst z x ≫ z) a)) (r : pullback a z ⟶ Y.toFunctor)
-    (hr : r ≫ graphProjection z x a Y = 𝟙 (pullback a z)) :
+    (Y : Subfunctor (Limits.pullback (pullback.fst z x ≫ z) a)) (r : Limits.pullback a z ⟶ Y.toFunctor)
+    (hr : r ≫ graphProjection z x a Y = 𝟙 (Limits.pullback a z)) :
     graphSectionMorphism z x a Y r ≫ x = pullback.snd a z ≫ z := by
   have h₁ : pullback.snd z x ≫ x = pullback.fst z x ≫ z := pullback.condition.symm
   rw [graphSectionMorphism, ← comp_ι_comp_fst_fst z x a Y r hr]
@@ -209,8 +211,8 @@ end OfSection
 of the projection of that subfunctor to `Z_T`: its first component is the base of the subfunctor
 and its second is `AlgebraicGeometry.Space.graphSectionMorphism`. -/
 def relativeMorphismOfSection {T : BigFppfOver B S hS} (a : yoneda.obj T ⟶ Q)
-    (Y : Subfunctor (pullback (pullback.fst z x ≫ z) a)) (r : pullback a z ⟶ Y.toFunctor)
-    (hr : r ≫ graphProjection z x a Y = 𝟙 (pullback a z)) :
+    (Y : Subfunctor (Limits.pullback (pullback.fst z x ≫ z) a)) (r : Limits.pullback a z ⟶ Y.toFunctor)
+    (hr : r ≫ graphProjection z x a Y = 𝟙 (Limits.pullback a z)) :
     RelativeMorphism B S hS Z X Q z x (yoneda.obj T) where
   base := a
   morphism := graphSectionMorphism z x a Y r
@@ -220,15 +222,15 @@ def relativeMorphismOfSection {T : BigFppfOver B S hS} (a : yoneda.obj T ⟶ Q)
 subfunctor. -/
 @[simp]
 theorem relativeMorphismOfSection_base {T : BigFppfOver B S hS} (a : yoneda.obj T ⟶ Q)
-    (Y : Subfunctor (pullback (pullback.fst z x ≫ z) a)) (r : pullback a z ⟶ Y.toFunctor)
-    (hr : r ≫ graphProjection z x a Y = 𝟙 (pullback a z)) :
+    (Y : Subfunctor (Limits.pullback (pullback.fst z x ≫ z) a)) (r : Limits.pullback a z ⟶ Y.toFunctor)
+    (hr : r ≫ graphProjection z x a Y = 𝟙 (Limits.pullback a z)) :
     (relativeMorphismOfSection z x a Y r hr).base = a := rfl
 
 /-- The graph map of `AlgebraicGeometry.Space.relativeMorphismOfSection` is the section followed by
 the inclusion of the subfunctor. -/
 theorem graphMap_relativeMorphismOfSection {T : BigFppfOver B S hS} (a : yoneda.obj T ⟶ Q)
-    (Y : Subfunctor (pullback (pullback.fst z x ≫ z) a)) (r : pullback a z ⟶ Y.toFunctor)
-    (hr : r ≫ graphProjection z x a Y = 𝟙 (pullback a z)) :
+    (Y : Subfunctor (Limits.pullback (pullback.fst z x ≫ z) a)) (r : Limits.pullback a z ⟶ Y.toFunctor)
+    (hr : r ≫ graphProjection z x a Y = 𝟙 (Limits.pullback a z)) :
     graphMap (relativeMorphismOfSection z x a Y r hr) = r ≫ Y.ι :=
   graphMap_eq_of_components z x _ _ (comp_ι_comp_snd z x a Y r hr)
     (comp_ι_comp_fst_fst z x a Y r hr) (Category.assoc _ _ _)
@@ -237,8 +239,8 @@ theorem graphMap_relativeMorphismOfSection {T : BigFppfOver B S hS} (a : yoneda.
 `AlgebraicGeometry.Space.relativeMorphismOfSection` is the subfunctor it was built from: a
 subfunctor of `(Z ×_Q X)_T` whose projection to `Z_T` is an isomorphism really is a graph. -/
 theorem range_graphMap_relativeMorphismOfSection {T : BigFppfOver B S hS} (a : yoneda.obj T ⟶ Q)
-    (Y : Subfunctor (pullback (pullback.fst z x ≫ z) a)) (r : pullback a z ⟶ Y.toFunctor)
-    (hr : r ≫ graphProjection z x a Y = 𝟙 (pullback a z))
+    (Y : Subfunctor (Limits.pullback (pullback.fst z x ≫ z) a)) (r : Limits.pullback a z ⟶ Y.toFunctor)
+    (hr : r ≫ graphProjection z x a Y = 𝟙 (Limits.pullback a z))
     (hr' : graphProjection z x a Y ≫ r = 𝟙 Y.toFunctor) :
     Subfunctor.range (graphMap (relativeMorphismOfSection z x a Y r hr)) = Y := by
   have : IsIso r := ⟨graphProjection z x a Y, hr, hr'⟩
@@ -259,9 +261,9 @@ instance isIso_graphProjection_range_graphMap {T : BigFppfOver B S hS}
 /-- A subfunctor `Y` of the base change `(Z ×_Q X)_T` is the graph of a relative morphism exactly
 when its projection `k = pr_Z|_Y : Y ⟶ Z_T` is an isomorphism. -/
 theorem isIso_graphProjection_iff {T : BigFppfOver B S hS} (a : yoneda.obj T ⟶ Q)
-    (Y : Subfunctor (pullback (pullback.fst z x ≫ z) a)) :
+    (Y : Subfunctor (Limits.pullback (pullback.fst z x ≫ z) a)) :
     IsIso (graphProjection z x a Y) ↔
-      ∃ (b : pullback a z ⟶ X) (hb : b ≫ x = pullback.snd a z ≫ z),
+      ∃ (b : Limits.pullback a z ⟶ X) (hb : b ≫ x = pullback.snd a z ≫ z),
         Subfunctor.range (graphMap (⟨a, b, hb⟩ :
           RelativeMorphism B S hS Z X Q z x (yoneda.obj T))) = Y := by
   refine ⟨fun _ ↦ ⟨graphSectionMorphism z x a Y (inv (graphProjection z x a Y)),
@@ -280,8 +282,8 @@ variable (hZ : IsAlgebraicSpace B S hS Z) (hX : IsAlgebraicSpace B S hS X)
 functor of `Z ×_Q X` over `Q` and a section `r` of its projection to the base change of `Z`. -/
 def relativeHomSectionOfGraph {T : BigFppfOver B S hS}
     (Y : HilbertFamilyOver (graphAmbientMap B S hS z x hZ hX hQ) T)
-    (r : pullback Y.toBase z ⟶ Y.family.Z.toFunctor)
-    (hr : r ≫ graphProjection z x Y.toBase Y.family.Z = 𝟙 (pullback Y.toBase z)) :
+    (r : Limits.pullback Y.toBase z ⟶ Y.family.Z.toFunctor)
+    (hr : r ≫ graphProjection z x Y.toBase Y.family.Z = 𝟙 (Limits.pullback Y.toBase z)) :
     (relativeHom B S hS Z X Q z x hZ hX hQ).obj (Opposite.op T) :=
   (relativeHomSections B S hS Z X Q z x hZ hX hQ T).symm
     (relativeMorphismOfSection z x Y.toBase Y.family.Z r hr)
@@ -293,8 +295,8 @@ theorem graphTransformation_app_relativeHomSectionOfGraph (hsep : IsSeparated B 
     (hfp : IsFinitePresentation B S hS z) (hflat : IsFlat B S hS z)
     (hproper : IsProper B S hS z) {T : BigFppfOver B S hS}
     (Y : HilbertFamilyOver (graphAmbientMap B S hS z x hZ hX hQ) T)
-    (r : pullback Y.toBase z ⟶ Y.family.Z.toFunctor)
-    (hr : r ≫ graphProjection z x Y.toBase Y.family.Z = 𝟙 (pullback Y.toBase z))
+    (r : Limits.pullback Y.toBase z ⟶ Y.family.Z.toFunctor)
+    (hr : r ≫ graphProjection z x Y.toBase Y.family.Z = 𝟙 (Limits.pullback Y.toBase z))
     (hr' : graphProjection z x Y.toBase Y.family.Z ≫ r = 𝟙 Y.family.Z.toFunctor) :
     (graphTransformation hZ hX hQ hsep hfp hflat hproper).app (Opposite.op T)
         (ULift.up (relativeHomSectionOfGraph z x hZ hX hQ Y r hr)) = Y := by
@@ -314,8 +316,8 @@ theorem graphTransformation_app_relativeHomSectionOfGraph (hsep : IsSeparated B 
 changes of `Z ×_Q X` to the comparison map of the two base changes of `Z`. -/
 theorem graphRetraction_comp_mapFst {W W' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (t : W' ⟶ W)
     (a : W ⟶ Q) :
-    graphRetraction z x (t ≫ a) ≫ pullback.mapFst t a z =
-      pullback.mapSnd t (pullback.fst z x ≫ z) a ≫ graphRetraction z x a := by
+    graphRetraction z x (t ≫ a) ≫ CategoryTheory.Limits.pullback.mapFst t a z =
+      CategoryTheory.Limits.pullback.mapSnd t (pullback.fst z x ≫ z) a ≫ graphRetraction z x a := by
   apply pullback.hom_ext <;> simp
 
 /-- **The canonical retraction of `(Z ×_Q X)_W` onto `Z_W` is stable under base change of `W`.**
@@ -323,40 +325,40 @@ The square formed by the two retractions and the comparison maps of the two base
 `Z ×_Q X` and of `Z` is cartesian. -/
 theorem isPullback_graphRetraction {W W' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (t : W' ⟶ W)
     (a : W ⟶ Q) :
-    IsPullback (pullback.mapSnd t (pullback.fst z x ≫ z) a) (graphRetraction z x (t ≫ a))
-      (graphRetraction z x a) (pullback.mapFst t a z) := by
+    IsPullback (CategoryTheory.Limits.pullback.mapSnd t (pullback.fst z x ≫ z) a) (graphRetraction z x (t ≫ a))
+      (graphRetraction z x a) (CategoryTheory.Limits.pullback.mapFst t a z) := by
   refine IsPullback.of_bot ?_ (graphRetraction_comp_mapFst z x t a).symm
-    (pullback.isPullback_mapFst t a z).flip
+    (CategoryTheory.Limits.pullback.isPullback_mapFst t a z).flip
   simpa only [graphRetraction_fst] using
-    (pullback.isPullback_mapSnd t (pullback.fst z x ≫ z) a).flip
+    (CategoryTheory.Limits.pullback.isPullback_mapSnd t (pullback.fst z x ≫ z) a).flip
 
 /-- **The projection of the inverse image of a subfunctor is a base change of its projection.**
 The square formed by the two projections and the comparison maps of the two base changes of `Z` is
 cartesian. -/
 theorem isPullback_graphProjection_preimage {W W' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (t : W' ⟶ W)
-    (a : W ⟶ Q) (Y : Subfunctor (pullback (pullback.fst z x ≫ z) a)) :
-    IsPullback (Y.fromPreimage (pullback.mapSnd t (pullback.fst z x ≫ z) a))
-      (graphProjection z x (t ≫ a) (Y.preimage (pullback.mapSnd t (pullback.fst z x ≫ z) a)))
-      (graphProjection z x a Y) (pullback.mapFst t a z) :=
-  (Subfunctor.isPullback_preimage _ Y).paste_vert (isPullback_graphRetraction z x t a)
+    (a : W ⟶ Q) (Y : Subfunctor (Limits.pullback (pullback.fst z x ≫ z) a)) :
+    IsPullback (Y.fromPreimage (CategoryTheory.Limits.pullback.mapSnd t (pullback.fst z x ≫ z) a))
+      (graphProjection z x (t ≫ a) (Y.preimage (CategoryTheory.Limits.pullback.mapSnd t (pullback.fst z x ≫ z) a)))
+      (graphProjection z x a Y) (CategoryTheory.Limits.pullback.mapFst t a z) :=
+  (CategoryTheory.Subfunctor.isPullback_preimage _ Y).paste_vert (isPullback_graphRetraction z x t a)
 
 /-- **The base change over the base of the projection of `Y` is invertible exactly when the
 projection of the inverse image of `Y` is.** The two agree up to the comparison isomorphism
 `CategoryTheory.Limits.pullback.isoMapFst`. -/
 theorem isIso_graphProjection_preimage_iff {W W' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (t : W' ⟶ W)
-    (a : W ⟶ Q) (Y : Subfunctor (pullback (pullback.fst z x ≫ z) a))
-    (m : pullback (pullback.fst z x ≫ z) (t ≫ a) ⟶ pullback (pullback.fst z x ≫ z) a)
-    (hm : m = pullback.mapSnd t (pullback.fst z x ≫ z) a) :
+    (a : W ⟶ Q) (Y : Subfunctor (Limits.pullback (pullback.fst z x ≫ z) a))
+    (m : Limits.pullback (pullback.fst z x ≫ z) (t ≫ a) ⟶ Limits.pullback (pullback.fst z x ≫ z) a)
+    (hm : m = CategoryTheory.Limits.pullback.mapSnd t (pullback.fst z x ≫ z) a) :
     IsIso (graphProjection z x (t ≫ a) (Y.preimage m)) ↔
       IsIso (baseChangeOverBase B S hS (graphProjection z x a Y)
         (Y.ι ≫ pullback.snd (pullback.fst z x ≫ z) a) (pullback.fst a z)
         (graphProjection_comp_fst z x a Y) t) := by
   subst hm
-  have hcomm : IsPullback (pullback.fst (pullback.fst a z) t) (pullback.isoMapFst t a z).inv
-      (𝟙 (pullback a z)) (pullback.mapFst t a z) := by
+  have hcomm : IsPullback (pullback.fst (pullback.fst a z) t) (CategoryTheory.Limits.pullback.isoMapFst t a z).inv
+      (𝟙 (Limits.pullback a z)) (CategoryTheory.Limits.pullback.mapFst t a z) := by
     refine IsPullback.of_vert_isIso ⟨?_⟩
     rw [Category.comp_id, Iso.eq_inv_comp]
-    exact pullback.isoMapFst_hom_comp_fst t a z
+    exact CategoryTheory.Limits.pullback.isoMapFst_hom_comp_fst t a z
   have hC := (isPullback_baseChangeOverBase B S hS (graphProjection z x a Y)
     (Y.ι ≫ pullback.snd (pullback.fst z x ≫ z) a) (pullback.fst a z)
     (graphProjection_comp_fst z x a Y) t).paste_vert hcomm
@@ -364,16 +366,16 @@ theorem isIso_graphProjection_preimage_iff {W W' : (BigFppfOver B S hS)ᵒᵖ �
   set e := (isPullback_graphProjection_preimage z x t a Y).isoIsPullback _ _ hC
   have hsnd : e.hom ≫ (baseChangeOverBase B S hS (graphProjection z x a Y)
         (Y.ι ≫ pullback.snd (pullback.fst z x ≫ z) a) (pullback.fst a z)
-        (graphProjection_comp_fst z x a Y) t ≫ (pullback.isoMapFst t a z).inv) =
+        (graphProjection_comp_fst z x a Y) t ≫ (CategoryTheory.Limits.pullback.isoMapFst t a z).inv) =
       graphProjection z x (t ≫ a)
-        (Y.preimage (pullback.mapSnd t (pullback.fst z x ≫ z) a)) :=
+        (Y.preimage (CategoryTheory.Limits.pullback.mapSnd t (pullback.fst z x ≫ z) a)) :=
     IsPullback.isoIsPullback_hom_snd _ _ _ _
   have key : baseChangeOverBase B S hS (graphProjection z x a Y)
       (Y.ι ≫ pullback.snd (pullback.fst z x ≫ z) a) (pullback.fst a z)
       (graphProjection_comp_fst z x a Y) t =
       e.inv ≫ graphProjection z x (t ≫ a)
-        (Y.preimage (pullback.mapSnd t (pullback.fst z x ≫ z) a)) ≫
-          (pullback.isoMapFst t a z).hom := by
+        (Y.preimage (CategoryTheory.Limits.pullback.mapSnd t (pullback.fst z x ≫ z) a)) ≫
+          (CategoryTheory.Limits.pullback.isoMapFst t a z).hom := by
     rw [← hsnd]
     simp
   rw [key, isIso_comp_left_iff, isIso_comp_right_iff]
@@ -471,3 +473,4 @@ end Representability
 end AlgebraicGeometry.Space
 
 end
+end Stacks

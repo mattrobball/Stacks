@@ -111,14 +111,16 @@ rings, where they are not instances. That morphism is
 * [Stacks Project, Tag 08PU](https://stacks.math.columbia.edu/tag/08PU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open scoped ChangeOfRings TensorProduct
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 section Sections
 
@@ -372,3 +374,4 @@ end Sections
 end CommAlgCat
 
 end
+end Stacks

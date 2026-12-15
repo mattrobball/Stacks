@@ -110,7 +110,7 @@ private lemma cechZero_hasEqualizers [HasEqualizers U] :
 /-- The two-fold fibre product over `𝒳` of `𝒰` with the degree-`n` term of the relative Čech
 nerve. -/
 private abbrev cechProduct (n : ℕ) :=
-  TwoFibreProductOver (f ⋙ q) (Tuple.projection q f n ⋙ q) q
+  CategoryTheory.TwoFibreProductOver (f ⋙ q) (Tuple.projection q f n ⋙ q) q
     f (Tuple.projection q f n)
 /-- The degree-`n + 1` term of the relative Čech nerve as the two-fold fibre product of `𝒰` with
 its degree-`n` term. -/
@@ -144,8 +144,8 @@ its degree-`n` term. -/
             Category.comp_id] using e
       hb := IsHomLift.of_fac' _ _ _ rfl rfl (by simp [Tuple.projection, Tuple.reindex])
       w := g.comparison_naturality 0 }
-  map_id a := TwoFibreProductOver.Hom.ext' rfl rfl
-  map_comp g h := TwoFibreProductOver.Hom.ext' rfl rfl
+  map_id a := CategoryTheory.TwoFibreProductOver.Hom.ext' rfl rfl
+  map_comp g h := CategoryTheory.TwoFibreProductOver.Hom.ext' rfl rfl
 /-- The tuple attached to an object of the two-fold fibre product, obtained by adjoining the extra
 source object in degree zero. -/
 @[implicit_reducible] private def cechFromProductObj {n : ℕ} (a : cechProduct q f n) :
@@ -167,7 +167,7 @@ private def cechToProductFullyFaithful (n : ℕ) : (cechToProduct q f n).FullyFa
       source := fun i => Fin.cases g.a g.b.source i
       comparison_naturality := fun i => Fin.cases g.w g.b.comparison_naturality i }
   map_preimage g := by
-    apply TwoFibreProductOver.Hom.ext'
+    apply CategoryTheory.TwoFibreProductOver.Hom.ext'
     · rfl
     · exact tuple_hom_ext _ _ rfl (funext fun _ => rfl)
   preimage_map g := by
@@ -192,8 +192,8 @@ private lemma cechSucc_hasEqualizers (n : ℕ) [HasEqualizers (cechProduct q f n
 /-- For `f` faithful and `𝒰` with equalizers, every term of the relative Čech nerve of `f` has
 equalizers. -/
 private lemma cech_hasEqualizers
-    (hq : q.IsFiberedInGroupoids) (hf : (f ⋙ q).IsFiberedInGroupoids)
-    (h : ∀ n, (Tuple.projection q f n ⋙ q).IsFiberedInGroupoids)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hf : (CategoryTheory.Functor.IsFiberedInGroupoids (f ⋙ q)))
+    (h : ∀ n, (CategoryTheory.Functor.IsFiberedInGroupoids (Tuple.projection q f n ⋙ q)))
     [f.Faithful] [HasEqualizers U] (n : ℕ) : HasEqualizers (Tuple q f n) := by
   induction n with
   | zero => exact cechZero_hasEqualizers q f
@@ -229,7 +229,7 @@ universe t
 essentially small. -/
 private theorem siteHasSheafifyAt (J : GrothendieckTopology 𝒳) [EssentiallySmall.{t} 𝒳] :
     HasSheafify J AddCommGrpCat.{t} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{t, _, _} J
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{t, _, _} J
 
 /-- Sheafification of abelian sheaves on a site on `𝒳` inverts exactly the locally bijective
 maps, in any universe in which `𝒳` is essentially small. -/
@@ -252,8 +252,8 @@ public abbrev tupleStructureFunctor (n : ℕ) :
 /-- `Hʲ((𝒰ᵢ)_τ, fᵢ^*𝓕)`, the degree-`j` module cohomology of the inverse image of `𝓕`
 on the degree-`i` term of the relative Čech nerve, with its scalars restricted from
 `Γ(𝒪_{𝒰ᵢ})` to `Γ(𝒪_𝒳)`. -/
-public def tupleModuleCohomology (hq : q.IsFiberedInGroupoids) (i j : ℕ)
-    (hi : (tupleStructureFunctor B S hS q f i).IsFiberedInGroupoids)
+public def tupleModuleCohomology (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (i j : ℕ)
+    (hi : (CategoryTheory.Functor.IsFiberedInGroupoids (tupleStructureFunctor B S hS q f i)))
     (𝓕 : SheafOfModules.{max u vᵤ vₓ wᵤ wₓ a}
       (AlgebraicGeometry.Stack.ringStructureSheafCore B S hS q hq (B.baseTopology τ)
         (B.baseTopology_le_topology τ))) :
@@ -276,12 +276,12 @@ public def tupleModuleCohomology (hq : q.IsFiberedInGroupoids) (i j : ℕ)
 
 /-- The first page and the finite abutment of the relative Čech spectral sequence of a
 sheaf of modules, as a spectral sequence of `Γ(𝒪_𝒳)`-modules. -/
-public structure ModuleSpectralSequenceData (hq : q.IsFiberedInGroupoids)
+public structure ModuleSpectralSequenceData (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (𝓕 : SheafOfModules.{max u vᵤ vₓ wᵤ wₓ a}
       (AlgebraicGeometry.Stack.ringStructureSheafCore B S hS q hq (B.baseTopology τ)
         (B.baseTopology_le_topology τ))) where
   /-- Each term of the relative Čech nerve is fibred in groupoids over the base site. -/
-  fiberedInGroupoids (n : ℕ) : (tupleStructureFunctor B S hS q f n).IsFiberedInGroupoids
+  fiberedInGroupoids (n : ℕ) : (CategoryTheory.Functor.IsFiberedInGroupoids (tupleStructureFunctor B S hS q f n))
   /-- A spectral sequence of `Γ(𝒪_𝒳)`-modules, starting at its first page. -/
   sequence : CohomologicalSpectralSequence
     (ModuleCat.{max u vᵤ vₓ wᵤ wₓ a}
@@ -298,18 +298,18 @@ public structure ModuleSpectralSequenceData (hq : q.IsFiberedInGroupoids)
   firstQuadrant (i j : ℤ) (h : (i < 0) ∨ (j < 0)) :
     IsZero ((sequence.page 1).X (i, j))
   /-- The finite filtration abuts to the module cohomology of `𝓕` on `𝒳_τ`. -/
-  abutment : sequence.AbutsTo (fun n : ℤ =>
+  abutment : (CategoryTheory.SpectralSequence.AbutsTo sequence (fun n : ℤ =>
     if n < 0 then 0 else
       (Stacks.Cohomology.SiteModules.globalModuleCohomology.{vₓ, wₓ, u, max u vᵤ vₓ wᵤ wₓ a}
         (AlgebraicGeometry.Stack.ringStructureSheafCore B S hS q hq (B.baseTopology τ)
-        (B.baseTopology_le_topology τ)) n.toNat).obj 𝓕)
+        (B.baseTopology_le_topology τ)) n.toNat).obj 𝓕))
 
 section
 
 /-- Global sections on the degree-`n` term of the relative Čech nerve of the inverse image of a
 sheaf of modules, with scalars restricted to `Γ(𝒪_𝒳)`. -/
-private abbrev cechLevelSectionsFunctor (hq : q.IsFiberedInGroupoids) (n : ℕ)
-    (hn : (tupleStructureFunctor B S hS q f n).IsFiberedInGroupoids) :=
+private abbrev cechLevelSectionsFunctor (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (n : ℕ)
+    (hn : (CategoryTheory.Functor.IsFiberedInGroupoids (tupleStructureFunctor B S hS q f n))) :=
   AlgebraicGeometry.Stack.modulePullback.{u, max vᵤ vₓ wₓ, max wᵤ wₓ,
       max u vᵤ vₓ wᵤ wₓ a, vₓ, wₓ}
       B S hS (tupleStructureFunctor B S hS q f n) q hn hq
@@ -323,8 +323,8 @@ private abbrev cechLevelSectionsFunctor (hq : q.IsFiberedInGroupoids) (n : ℕ)
         (B.baseTopology_le_topology τ)).obj)
 
 /-- `cechLevelSectionsFunctor` is additive. -/
-private theorem cechLevelSectionsFunctor_additive (hq : q.IsFiberedInGroupoids) (n : ℕ)
-    (hn : (tupleStructureFunctor B S hS q f n).IsFiberedInGroupoids) :
+private theorem cechLevelSectionsFunctor_additive (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (n : ℕ)
+    (hn : (CategoryTheory.Functor.IsFiberedInGroupoids (tupleStructureFunctor B S hS q f n))) :
     (cechLevelSectionsFunctor.{u, vᵤ, vₓ, wᵤ, wₓ, a} B S hS q f τ hq n hn).Additive where
   map_add := by intros; rfl
 
@@ -332,8 +332,8 @@ attribute [local instance] cechLevelSectionsFunctor_additive
 
 /-- The map of degree-`m` to degree-`n` sections induced by a map `Fin (m + 1) → Fin (n + 1)` of
 index sets, by reindexing the tuples. -/
-private def cechLevelSectionsMap (hq : q.IsFiberedInGroupoids)
-    (h : ∀ n, (tupleStructureFunctor B S hS q f n).IsFiberedInGroupoids)
+private def cechLevelSectionsMap (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (h : ∀ n, (CategoryTheory.Functor.IsFiberedInGroupoids (tupleStructureFunctor B S hS q f n)))
     {m n : ℕ} (φ : Fin (m + 1) → Fin (n + 1)) :
     cechLevelSectionsFunctor.{u, vᵤ, vₓ, wᵤ, wₓ, a} B S hS q f τ hq m (h m) ⟶
       cechLevelSectionsFunctor.{u, vᵤ, vₓ, wᵤ, wₓ, a} B S hS q f τ hq n (h n) where
@@ -347,16 +347,16 @@ private def cechLevelSectionsMap (hq : q.IsFiberedInGroupoids)
   naturality := by intros; rfl
 
 /-- Reindexing along the identity induces the identity on sections. -/
-private lemma cechLevelSectionsMap_id (hq : q.IsFiberedInGroupoids)
-    (h : ∀ n, (tupleStructureFunctor B S hS q f n).IsFiberedInGroupoids) (n : ℕ) :
+private lemma cechLevelSectionsMap_id (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (h : ∀ n, (CategoryTheory.Functor.IsFiberedInGroupoids (tupleStructureFunctor B S hS q f n))) (n : ℕ) :
     cechLevelSectionsMap.{u, vᵤ, vₓ, wᵤ, wₓ, a} B S hS q f τ hq h
       (id : Fin (n + 1) → Fin (n + 1)) = 𝟙 _ := by
   ext M s
   rfl
 
 /-- Reindexing composes contravariantly on sections. -/
-private lemma cechLevelSectionsMap_comp (hq : q.IsFiberedInGroupoids)
-    (h : ∀ n, (tupleStructureFunctor B S hS q f n).IsFiberedInGroupoids)
+private lemma cechLevelSectionsMap_comp (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (h : ∀ n, (CategoryTheory.Functor.IsFiberedInGroupoids (tupleStructureFunctor B S hS q f n)))
     {l m n : ℕ} (φ : Fin (l + 1) → Fin (m + 1)) (ψ : Fin (m + 1) → Fin (n + 1)) :
     cechLevelSectionsMap.{u, vᵤ, vₓ, wᵤ, wₓ, a} B S hS q f τ hq h (ψ ∘ φ) =
       cechLevelSectionsMap.{u, vᵤ, vₓ, wᵤ, wₓ, a} B S hS q f τ hq h φ ≫
@@ -365,8 +365,8 @@ private lemma cechLevelSectionsMap_comp (hq : q.IsFiberedInGroupoids)
   rfl
 
 /-- The cosimplicial object of sections functors of the relative Čech nerve of `f`. -/
-@[implicit_reducible] private def cechSectionsCosimplicial (hq : q.IsFiberedInGroupoids)
-    (h : ∀ n, (tupleStructureFunctor B S hS q f n).IsFiberedInGroupoids) :
+@[implicit_reducible] private def cechSectionsCosimplicial (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (h : ∀ n, (CategoryTheory.Functor.IsFiberedInGroupoids (tupleStructureFunctor B S hS q f n))) :
     CosimplicialObject (SheafOfModules.{max u vᵤ vₓ wᵤ wₓ a}
         (AlgebraicGeometry.Stack.ringStructureSheafCore B S hS q hq (B.baseTopology τ)
         (B.baseTopology_le_topology τ)) ⥤
@@ -382,14 +382,14 @@ private lemma cechLevelSectionsMap_comp (hq : q.IsFiberedInGroupoids)
 
 /-- The relative Čech complex of sections of a sheaf of modules: the alternating coface complex of
 `cechSectionsCosimplicial`. -/
-private abbrev cechSectionsComplexFunctor (hq : q.IsFiberedInGroupoids)
-    (h : ∀ n, (tupleStructureFunctor B S hS q f n).IsFiberedInGroupoids) :=
+private abbrev cechSectionsComplexFunctor (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (h : ∀ n, (CategoryTheory.Functor.IsFiberedInGroupoids (tupleStructureFunctor B S hS q f n))) :=
   (cechSectionsCosimplicial.{u, vᵤ, vₓ, wᵤ, wₓ, a} B S hS q f τ hq h).flip ⋙
     AlgebraicTopology.alternatingCofaceMapComplex _
 
 /-- The relative Čech complex of sections is additive in the sheaf of modules. -/
-private theorem cechSectionsComplexFunctor_additive (hq : q.IsFiberedInGroupoids)
-    (h : ∀ n, (tupleStructureFunctor B S hS q f n).IsFiberedInGroupoids) :
+private theorem cechSectionsComplexFunctor_additive (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (h : ∀ n, (CategoryTheory.Functor.IsFiberedInGroupoids (tupleStructureFunctor B S hS q f n))) :
     (cechSectionsComplexFunctor.{u, vᵤ, vₓ, wᵤ, wₓ, a}
       B S hS q f τ hq h).Additive where
   map_add := by
@@ -401,8 +401,8 @@ attribute [local instance] cechSectionsComplexFunctor_additive
 
 /-- The augmentation of the sections complex: global sections on `𝒳` restrict to sections on the
 degree-zero term of the relative Čech nerve. -/
-private def cechSectionsAugmentation (hq : q.IsFiberedInGroupoids)
-    (h : ∀ n, (tupleStructureFunctor B S hS q f n).IsFiberedInGroupoids) :
+private def cechSectionsAugmentation (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (h : ∀ n, (CategoryTheory.Functor.IsFiberedInGroupoids (tupleStructureFunctor B S hS q f n))) :
     Stacks.Cohomology.SiteModules.globalSectionsFunctor.{vₓ, wₓ, u, max u vᵤ vₓ wᵤ wₓ a}
       (AlgebraicGeometry.Stack.ringStructureSheafCore B S hS q hq (B.baseTopology τ)
         (B.baseTopology_le_topology τ)) ⟶
@@ -420,8 +420,8 @@ private def cechSectionsAugmentation (hq : q.IsFiberedInGroupoids)
   naturality := by intros; rfl
 
 /-- The augmentation of the sections complex lands in the kernel of the first differential. -/
-private lemma cechSectionsAugmentation_d (hq : q.IsFiberedInGroupoids)
-    (h : ∀ n, (tupleStructureFunctor B S hS q f n).IsFiberedInGroupoids)
+private lemma cechSectionsAugmentation_d (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (h : ∀ n, (CategoryTheory.Functor.IsFiberedInGroupoids (tupleStructureFunctor B S hS q f n)))
     (M : SheafOfModules.{max u vᵤ vₓ wᵤ wₓ a}
       (AlgebraicGeometry.Stack.ringStructureSheafCore B S hS q hq (B.baseTopology τ)
         (B.baseTopology_le_topology τ))) :
@@ -439,8 +439,8 @@ private lemma cechSectionsAugmentation_d (hq : q.IsFiberedInGroupoids)
 
 /-- The augmentation of global sections into the relative Čech complex of sections, as a map of
 cochain complexes. -/
-private def cechSectionsAugmentationComplex (hq : q.IsFiberedInGroupoids)
-    (h : ∀ n, (tupleStructureFunctor B S hS q f n).IsFiberedInGroupoids) :
+private def cechSectionsAugmentationComplex (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (h : ∀ n, (CategoryTheory.Functor.IsFiberedInGroupoids (tupleStructureFunctor B S hS q f n))) :
     Stacks.Cohomology.SiteModules.globalSectionsFunctor.{vₓ, wₓ, u, max u vᵤ vₓ wᵤ wₓ a}
         (AlgebraicGeometry.Stack.ringStructureSheafCore B S hS q hq (B.baseTopology τ)
         (B.baseTopology_le_topology τ)) ⋙
@@ -459,8 +459,8 @@ private def cechSectionsAugmentationComplex (hq : q.IsFiberedInGroupoids)
 
 /-- The double complex obtained by applying the relative Čech complex of sections to a cochain
 complex of sheaves of modules. -/
-private abbrev cechModuleDoubleComplex (hq : q.IsFiberedInGroupoids)
-    (h : ∀ n, (tupleStructureFunctor B S hS q f n).IsFiberedInGroupoids)
+private abbrev cechModuleDoubleComplex (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (h : ∀ n, (CategoryTheory.Functor.IsFiberedInGroupoids (tupleStructureFunctor B S hS q f n)))
     (K : CochainComplex (SheafOfModules.{max u vᵤ vₓ wᵤ wₓ a}
       (AlgebraicGeometry.Stack.ringStructureSheafCore B S hS q hq (B.baseTopology τ)
         (B.baseTopology_le_topology τ))) ℕ) := by
@@ -476,8 +476,8 @@ private abbrev cechModuleDoubleComplex (hq : q.IsFiberedInGroupoids)
 
 /-- The degree-`n` column of the relative Čech double complex is the degree-`n` sections
 complex. -/
-private lemma cechModuleDoubleComplex_column (hq : q.IsFiberedInGroupoids)
-    (h : ∀ n, (tupleStructureFunctor B S hS q f n).IsFiberedInGroupoids)
+private lemma cechModuleDoubleComplex_column (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (h : ∀ n, (CategoryTheory.Functor.IsFiberedInGroupoids (tupleStructureFunctor B S hS q f n)))
     (K : CochainComplex (SheafOfModules.{max u vᵤ vₓ wᵤ wₓ a}
       (AlgebraicGeometry.Stack.ringStructureSheafCore B S hS q hq (B.baseTopology τ)
         (B.baseTopology_le_topology τ))) ℕ) (n : ℕ) :
@@ -490,8 +490,8 @@ private lemma cechModuleDoubleComplex_column (hq : q.IsFiberedInGroupoids)
 /-- The degree-`j` cohomology of the degree-`i` column of the relative Čech double complex of an
 injective resolution of `𝓕` is `Hʲ((𝒰ᵢ)_τ, fᵢ^*𝓕)`. -/
 private def cechColumnCohomologyIso
-    (hq : q.IsFiberedInGroupoids)
-    (h : ∀ n, (tupleStructureFunctor B S hS q f n).IsFiberedInGroupoids)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (h : ∀ n, (CategoryTheory.Functor.IsFiberedInGroupoids (tupleStructureFunctor B S hS q f n)))
     (heq : ∀ n, HasEqualizers (Tuple q f n)) [f.Faithful]
     (𝓕 : SheafOfModules.{max u vᵤ vₓ wᵤ wₓ a}
       (AlgebraicGeometry.Stack.ringStructureSheafCore B S hS q hq (B.baseTopology τ)

@@ -51,11 +51,13 @@ the ring at all. So the vanishing transports for free, and the statement proved 
 * [Stacks Project, Tag 035P](https://stacks.math.columbia.edu/tag/035P)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace Ring
+open scoped _root_.Ring
 
 /-- **A reduced local ring of delta invariant one with at least two minimal primes has
 integrally closed minimal-prime quotients.** The normalization of `A` factors through
@@ -173,3 +175,4 @@ public theorem isDiscreteValuationRing_quotient_minimalPrimes_of_deltaInvariant_
 end Ring
 
 end
+end Stacks

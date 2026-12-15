@@ -20,9 +20,11 @@ fibre products are identified by the associativity isomorphism
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.MorphismProperty
+open scoped _root_.CategoryTheory.MorphismProperty
 
 /-- A two-square cancellation for a base-change-stable morphism property: given a commuting
 square `a ≫ g = b ≫ h`, the property of the base change of `f` along `g` transports to the base
@@ -33,7 +35,7 @@ theorem pullbackSnd_of_comm {C : Type*} [Category* C] [HasPullbacks C]
     (comm : a ≫ g = b ≫ h) (hf : P (pullback.snd f g)) :
     P (pullback.snd (pullback.snd f h) b) := by
   have h₁ : P (pullback.snd (pullback.snd f g) a) :=
-    IsStableUnderBaseChange.of_isPullback
+    CategoryTheory.MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (P := P) (IsPullback.of_hasPullback (pullback.snd f g) a) hf
   let e₁ := pullbackLeftPullbackSndIso f g a
   have h₂ : P (pullback.snd f (a ≫ g)) := by
@@ -46,3 +48,4 @@ theorem pullbackSnd_of_comm {C : Type*} [Category* C] [HasPullbacks C]
   simpa only [e₂, pullbackLeftPullbackSndIso_hom_snd] using h₃
 
 end CategoryTheory.MorphismProperty
+end Stacks

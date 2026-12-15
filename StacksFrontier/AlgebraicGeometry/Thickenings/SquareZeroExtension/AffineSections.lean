@@ -271,7 +271,7 @@ theorem affineModuleGermMap_isLocalized {X : Scheme.{u}} (F : X.Modules)
         rw [← IsScalarTower.algebraMap_smul C r m, q.map_smul,
           restrictStalk_smul, heRing]
         rfl }
-  let es : M ≃ₗ[A] Γ(F, U.val) := affineSectionsLinearEquiv F U.property
+  let es : M ≃ₗ[A] Γ(F, U.val) := AlgebraicGeometry.affineSectionsLinearEquiv F U.property
   let g := e.toLinearMap.comp ((tilde.toStalk M y).hom.comp es.symm.toLinearMap)
   have hg : g = affineModuleGermMap F U y := by
     ext s
@@ -343,7 +343,7 @@ private noncomputable def derivedPlusIsoNat
     {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
     [HasDerivedCategory C] [HasDerivedCategory D] [EnoughInjectives C]
     (F : C ⥤ D) [F.Additive] (A : C) (n : ℕ) :
-    (F.rightDerivedPlus (n : ℤ)).obj A ≅ (F.rightDerived n).obj A := by
+    ((CategoryTheory.Functor.rightDerivedPlus F (n : ℤ))).obj A ≅ (F.rightDerived n).obj A := by
   let I := injectiveResolution A
   let L := I.cocomplex.extend ComplexShape.embeddingUpNat
   let Lp : CochainComplex.Plus C := ⟨L, 0, inferInstance⟩
@@ -363,7 +363,7 @@ private noncomputable def derivedPlusIsoNat
   have hunit : IsIso (F.rightDerivedFunctorPlusUnith.app hp) := by infer_instance
   refine (DerivedCategory.Plus.homologyFunctor D (n : ℤ)).mapIso
     ((F.rightDerivedFunctorPlus.mapIso
-        ((Functor.singleFunctorPlusIsoCompQh (A := C) 0).app A ≪≫
+        ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := C) 0).app A ≪≫
           @CategoryTheory.asIso _ _ _ _
             (DerivedCategory.Plus.Qh.map ((HomotopyCategory.Plus.quotient C).map sp)) hq)) ≪≫
       (@CategoryTheory.asIso _ _ _ _ (F.rightDerivedFunctorPlusUnith.app hp) hunit).symm) ≪≫ ?_
@@ -398,8 +398,8 @@ private theorem sheafSections_preservesFiniteLimits {X : Scheme.{u}} (U : X.Open
 private theorem sections_rightAcyclic_of_isQuasicoherent
     {X : Scheme.{u}} (M : SheafOfModules.{u} X.ringCatSheaf) [M.IsQuasicoherent]
     (U : X.Opens) (hU : IsAffineOpen U) :
-    (((sheafSections (Opens.grothendieckTopology (X : TopCat)) AddCommGrpCat).obj
-      (Opposite.op U))).rightAcyclic
+    (CategoryTheory.Functor.rightAcyclic (((sheafSections (Opens.grothendieckTopology (X : TopCat)) AddCommGrpCat).obj
+      (Opposite.op U))))
       ((SheafOfModules.toSheaf X.ringCatSheaf).obj M) := by
   let : HasDerivedCategory
       (Sheaf (Opens.grothendieckTopology (X : TopCat)) AddCommGrpCat) :=
@@ -427,8 +427,8 @@ private theorem sections_rightAcyclic_of_isQuasicoherent
 
 private theorem structureSheaf_sections_rightAcyclic
     {X : Scheme.{u}} (U : X.Opens) (hU : IsAffineOpen U) :
-    (((sheafSections (Opens.grothendieckTopology (X : TopCat)) AddCommGrpCat).obj
-      (Opposite.op U))).rightAcyclic
+    (CategoryTheory.Functor.rightAcyclic (((sheafSections (Opens.grothendieckTopology (X : TopCat)) AddCommGrpCat).obj
+      (Opposite.op U))))
       ((SheafOfModules.toSheaf X.ringCatSheaf).obj
         (SheafOfModules.unit X.ringCatSheaf)) := by
   let : (SheafOfModules.unit X.ringCatSheaf).IsQuasicoherent := by

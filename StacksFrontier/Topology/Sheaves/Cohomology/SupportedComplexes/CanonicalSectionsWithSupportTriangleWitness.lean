@@ -29,7 +29,7 @@ of `2`; the prime `(2)` lies in it and the generic point `(0)` does not.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite CategoryTheory.Pretriangulated
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.SectionsWithSupport
 
 universe u

@@ -139,6 +139,7 @@ The module universe is the universe of the structure rings, as it is for
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -146,14 +147,15 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.RingedToposModules (inverseImageModules)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- The inverse image `f⁻¹F` of Stacks 03D2 of an `𝒪_Y`-module `F` along a morphism `f : X ⟶ Y`
@@ -182,7 +184,7 @@ needs: 03GA holds unconditionally, by
 route bypasses `f⁻¹F`.  This predicate is the inverse-image factor of Stacks 03DO and remains
 undischarged in its own right. -/
 def HasLocalInverseImagePresentations (f : X ⟶ Y) : Prop :=
-  ∀ F : Modules.{u, u} B S hS Y.obj Y.property, F.IsQuasicoherentOnSite →
+  ∀ F : Modules.{u, u} B S hS Y.obj Y.property, (SheafOfModules.IsQuasicoherentOnSite F) →
     InverseImageLocallyPresented B S hS f F
 
 /-- **Stacks 03GA for a single module, reduced to the inverse-image factor of Stacks 03DO.**  If
@@ -193,7 +195,7 @@ Quasi-coherence of `F` itself is not used: it enters only through the hypothesis
 the business of the inverse-image factor to deduce from it. -/
 theorem isQuasicoherentOnSite_modulePullback_of_inverseImage_local (f : X ⟶ Y)
     (F : Modules.{u, u} B S hS Y.obj Y.property) (hF : InverseImageLocallyPresented B S hS f F) :
-    ((modulePullback B S hS f).obj F).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS f).obj F)) :=
   Stacks.Sheaves.Quasicoherence.isQuasicoherentOnSite_pullbackModules_of_inverseImage_local
     (smallEtaleRingedToposModulesHom B S hS f) F hF
 
@@ -202,8 +204,8 @@ theorem isQuasicoherentOnSite_modulePullback_of_inverseImage_local (f : X ⟶ Y)
 quasi-coherence. -/
 theorem isQuasicoherentOnSite_modulePullback (f : X ⟶ Y)
     (hf : HasLocalInverseImagePresentations B S hS f)
-    (F : Modules.{u, u} B S hS Y.obj Y.property) (hF : F.IsQuasicoherentOnSite) :
-    ((modulePullback B S hS f).obj F).IsQuasicoherentOnSite :=
+    (F : Modules.{u, u} B S hS Y.obj Y.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS f).obj F)) :=
   isQuasicoherentOnSite_modulePullback_of_inverseImage_local B S hS f F (hf F hF)
 
 /-- **Stacks 03GA**, in the form the source states it, reduced to the inverse-image factor of
@@ -227,7 +229,7 @@ the presentation along; extension of scalars to `𝒪_X` carries it further. -/
 @[stacks 03GA "the pullback of a module with a global presentation is quasi-coherent"]
 theorem isQuasicoherentOnSite_modulePullback_of_presentation (f : X ⟶ Y)
     (F : Modules.{u, u} B S hS Y.obj Y.property) (P : F.Presentation) :
-    ((modulePullback B S hS f).obj F).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS f).obj F)) :=
   Stacks.Sheaves.Quasicoherence.isQuasicoherentOnSite_pullbackModules_of_presentation
     (smallEtaleRingedToposModulesHom B S hS f) P
 
@@ -252,7 +254,7 @@ finite presentation is quasi-coherent. -/
 @[stacks 03GA "the pullback of a module of finite presentation is quasi-coherent"]
 theorem isQuasicoherentOnSite_modulePullback_of_isFinitePresentation (f : X ⟶ Y)
     (F : Modules.{u, u} B S hS Y.obj Y.property) (hF : F.IsFinitePresentation) :
-    ((modulePullback B S hS f).obj F).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS f).obj F)) := by
   let F' : SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS Y).O) := F
   have hF' : F'.IsFinitePresentation := hF
@@ -273,8 +275,8 @@ that restriction. -/
 @[stacks 03GA "the pullback functor preserves quasi-coherence along an étale morphism"]
 theorem isQuasicoherentOnSite_modulePullback_of_isEtale (f : X ⟶ Y)
     (hf : IsEtale B S hS f.hom) (F : Modules.{u, u} B S hS Y.obj Y.property)
-    (hF : F.IsQuasicoherentOnSite) :
-    ((modulePullback B S hS f).obj F).IsQuasicoherentOnSite :=
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS f).obj F)) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso
     ((modulePullbackIsoEtaleModulePullback B S hS f hf).app F).symm
     (isQuasicoherentOnSite_etaleModulePullback B S hS f hf F hF)
@@ -302,10 +304,10 @@ space; the globally presented case of Stacks 03GA then applies to `k`, and the t
 matched by the composition comparison of Stacks 03LU. -/
 theorem isQuasicoherentOnSite_modulePullback_comp_chartToSpace_of_isAffine
     (V : SmallEtale B S hS Y.obj)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)))
     (k : X ⟶ chartSpace B S hS Y V) (F : Modules.{u, u} B S hS Y.obj Y.property)
-    (hF : F.IsQuasicoherentOnSite) :
-    ((modulePullback B S hS (k ≫ chartToSpace B S hS Y V)).obj F).IsQuasicoherentOnSite := by
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (k ≫ chartToSpace B S hS Y V)).obj F)) := by
   obtain ⟨P⟩ :=
     nonempty_presentation_modulePullback_chartToSpace_of_isAffine B S hS Y F hF V hV
   exact SheafOfModules.IsQuasicoherentOnSite.of_iso
@@ -322,10 +324,10 @@ implementation notes for what the general case still needs. -/
 @[stacks 03GA "the pullback along a morphism factoring through an affine chart of the target"]
 theorem isQuasicoherentOnSite_modulePullback_of_affineChartFactorization (f : X ⟶ Y)
     (V : SmallEtale B S hS Y.obj)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)))
     (k : X ⟶ chartSpace B S hS Y V) (hk : f = k ≫ chartToSpace B S hS Y V)
-    (F : Modules.{u, u} B S hS Y.obj Y.property) (hF : F.IsQuasicoherentOnSite) :
-    ((modulePullback B S hS f).obj F).IsQuasicoherentOnSite := by
+    (F : Modules.{u, u} B S hS Y.obj Y.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS f).obj F)) := by
   subst hk
   exact isQuasicoherentOnSite_modulePullback_comp_chartToSpace_of_isAffine B S hS V hV k F hF
 
@@ -335,7 +337,7 @@ morphism of an affine étale chart of `Y`, restricts to a functor `QCoh(𝒪_Y) 
 between the categories of quasi-coherent modules of Stacks 03G9. -/
 @[stacks 03GA "the induced functor on quasi-coherent modules, through an affine chart"]
 noncomputable def quasicoherentPullbackOfAffineChartFactorization (V : SmallEtale B S hS Y.obj)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)))
     (k : X ⟶ chartSpace B S hS Y V) :
     QuasicoherentSheaves.{u, u} B S hS Y.obj Y.property ⥤
       QuasicoherentSheaves.{u, u} B S hS X.obj X.property :=
@@ -347,3 +349,4 @@ noncomputable def quasicoherentPullbackOfAffineChartFactorization (V : SmallEtal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

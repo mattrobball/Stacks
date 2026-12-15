@@ -24,20 +24,22 @@ available only for abstract rings.
 * [Stacks Project, Tag 05UU](https://stacks.math.columbia.edu/tag/05UU)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The uniqueness clause of [Stacks, Tag 0BD7], on the local rings.** For `φ` flat between
 integral schemes, two germs on the base whose pullbacks differ by a unit of `𝒪_{X, x}` already
 differ by a unit of `𝒪_{Y, φ(x)}`: extension of ideals along `𝒪_{Y, φ(x)} → 𝒪_{X, x}` is
 injective because that map is faithfully flat. -/
-theorem exists_isUnit_mul_eq_of_isUnit_stalkMap {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
-    [IsIntegral X] [IsIntegral Y] (x : X) (p q : Y.presheaf.stalk (f.base x))
+theorem exists_isUnit_mul_eq_of_isUnit_stalkMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] (x : X) (p q : Y.presheaf.stalk (f.base x))
     {u : X.presheaf.stalk x} (hu : IsUnit u)
     (h : (f.stalkMap x).hom p = u * (f.stalkMap x).hom q) :
     ∃ v : Y.presheaf.stalk (f.base x), IsUnit v ∧ p = v * q := by
@@ -54,3 +56,4 @@ theorem exists_isUnit_mul_eq_of_isUnit_stalkMap {X Y : Scheme.{u}} (f : X ⟶ Y)
 end AlgebraicGeometry
 
 end
+end Stacks

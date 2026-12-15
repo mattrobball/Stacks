@@ -30,13 +30,15 @@ group scheme over `k` is reduced, its ring of global sections being such a Hopf 
 * W. C. Waterhouse, *Introduction to affine group schemes*, 3.3 and 11.4
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
 namespace HopfAlgebra
+open scoped _root_.HopfAlgebra
 
 /-- A finitely generated commutative Hopf algebra over a field of characteristic `0` is
 reduced: its spectrum is a group scheme of finite type over the field, which is reduced by
@@ -44,7 +46,7 @@ reduced: its spectrum is a group scheme of finite type over the field, which is 
 @[sga "3 VIA 6.9" "partial", sga "3 VIII 7.1" "affine algebraic groups"]
 theorem isReduced_of_charZero_of_finiteType (k : Type u) [Field k] [CharZero k]
     (B : Type u) [CommRing B] [HopfAlgebra k B] [Algebra.FiniteType k B] :
-    IsReduced B :=
+    _root_.IsReduced B :=
   (affine_isReduced_iff (CommRingCat.of B)).mp
     (@AlgebraicGeometry.isReduced_of_groupScheme_of_charZero k _ _ _
       (Spec (CommRingCat.of B) ↘ Spec (CommRingCat.of k))
@@ -56,7 +58,7 @@ characteristic `0` is reduced.  A nilpotent element lies in a finitely generated
 nilpotent and hence zero by `HopfAlgebra.isReduced_of_charZero_of_finiteType`. -/
 @[sga "3 VIII 7.1" "affine algebraic groups"]
 theorem isReduced_of_charZero (k : Type u) [Field k] [CharZero k]
-    (A : Type u) [CommRing A] [HopfAlgebra k A] : IsReduced A := by
+    (A : Type u) [CommRing A] [HopfAlgebra k A] : _root_.IsReduced A := by
   refine ⟨fun x hx => ?_⟩
   obtain ⟨B, _, _, φ, hφ, _, ⟨b, rfl⟩⟩ := exists_finiteType_hopfAlgebra_mem_range (k := k) x
   have := isReduced_of_charZero_of_finiteType k B
@@ -89,7 +91,7 @@ commutative Hopf algebra, reduced by `HopfAlgebra.isReduced_of_charZero`. -/
   sga "3 VIII 7.1" "affine group schemes"]
 theorem isReduced_of_groupScheme_of_charZero_of_isAffine (k : Type u) [Field k] [CharZero k]
     (G : Scheme.{u}) (f : G ⟶ Spec (CommRingCat.of k)) [GrpObj (Over.mk f)] [IsAffine G] :
-    IsReduced G := by
+    AlgebraicGeometry.IsReduced G := by
   let : G.Over (Spec (CommRingCat.of k)) := ⟨f⟩
   have : _root_.IsReduced Γ(G, ⊤) :=
     @isReduced_globalSections_of_grpObj_of_isField (CommRingCat.of k)
@@ -99,3 +101,4 @@ theorem isReduced_of_groupScheme_of_charZero_of_isAffine (k : Type u) [Field k] 
 end AlgebraicGeometry
 
 end
+end Stacks

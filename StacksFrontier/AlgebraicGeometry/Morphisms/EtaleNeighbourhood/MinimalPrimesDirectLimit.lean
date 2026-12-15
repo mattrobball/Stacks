@@ -41,6 +41,7 @@ lives in the root namespace alongside the rest of the `minimalPrimes` API.
 
 public section
 
+namespace Stacks
 universe u v
 
 private theorem directLimit_of_flat
@@ -203,3 +204,4 @@ theorem encard_minimalPrimes_directLimit
         Classical.choose_spec (himg p hp)
     exact Set.encard_le_encard_of_injOn (f := liftPrime) (fun p hp => (hlift p hp).1)
       fun p hp q hq heq => by rw [← (hlift p hp).2, ← (hlift q hq).2, heq]
+end Stacks

@@ -127,12 +127,14 @@ localizations.
 * [Stacks Project, Tag 04MR](https://stacks.math.columbia.edu/tag/04MR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CartesianMonoidalCategory
 open Stacks.Groupoids
 
 namespace AlgebraicGeometry.RationalFunctionPairGroupoid
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The arrow ring -/
 
@@ -689,8 +691,8 @@ theorem not_finiteType_includeRight :
 
 /-- The morphism `Spec 𝐐(x) → Spec 𝐐`. -/
 noncomputable def baseMap :
-    Spec (CommRingCat.of (RatFunc ℚ)) ⟶ Spec (CommRingCat.of ℚ) :=
-  Spec.map (CommRingCat.ofHom (algebraMap ℚ (RatFunc ℚ)))
+    AlgebraicGeometry.Spec (CommRingCat.of (RatFunc ℚ)) ⟶ AlgebraicGeometry.Spec (CommRingCat.of ℚ) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ℚ (RatFunc ℚ)))
 
 /-- **The groupoid scheme of the warning.**  The restriction of the groupoid scheme of the
 multiplicative action of `𝐆_{m,𝐐}` on `𝐀¹_𝐐` to the generic point of `𝐀¹_𝐐`, presented as the
@@ -698,10 +700,10 @@ pair groupoid of `Spec 𝐐(x) → Spec 𝐐`: its object scheme is `Spec 𝐐(x
 field, and its arrow scheme is `Spec 𝐐(x) ×_{Spec 𝐐} Spec 𝐐(x)`, whose ring of functions is
 the arrow ring `𝐐(x)[Y][1/P(Y)]` of the source. -/
 @[stacks 04MR "the groupoid scheme of the warning, as the pair groupoid of Spec Q(x) over Q"]
-noncomputable def groupoid : GroupoidScheme (Spec (CommRingCat.of ℚ)) := pairGroupoid baseMap
+noncomputable def groupoid : GroupoidScheme (AlgebraicGeometry.Spec (CommRingCat.of ℚ)) := pairGroupoid baseMap
 
 /-- The object scheme is the spectrum of the field `𝐐(x)`. -/
-theorem objects_left : groupoid.objects.left = Spec (CommRingCat.of (RatFunc ℚ)) := rfl
+theorem objects_left : groupoid.objects.left = AlgebraicGeometry.Spec (CommRingCat.of (RatFunc ℚ)) := rfl
 
 /-- The arrow scheme is the fibre square of `Spec 𝐐(x)` over `Spec 𝐐`. -/
 theorem arrows_left : groupoid.arrows.left = Limits.pullback baseMap baseMap := rfl
@@ -712,8 +714,8 @@ theorem sourceTarget_left :
     simp [sourceTarget, groupoid, pairTarget, pairSource]
 
 theorem isIso_sourceTarget : IsIso (sourceTarget groupoid) := by
-  have h : IsIso ((Over.forget (Spec (CommRingCat.of ℚ))).map (sourceTarget groupoid)) := by
-    have he : (Over.forget (Spec (CommRingCat.of ℚ))).map (sourceTarget groupoid)
+  have h : IsIso ((Over.forget (AlgebraicGeometry.Spec (CommRingCat.of ℚ))).map (sourceTarget groupoid)) := by
+    have he : (Over.forget (AlgebraicGeometry.Spec (CommRingCat.of ℚ))).map (sourceTarget groupoid)
         = 𝟙 (Limits.pullback baseMap baseMap) := sourceTarget_left
     rw [he]
     exact IsIso.id _
@@ -724,7 +726,7 @@ theorem isIso_stabilizer_proj :
   have := isIso_sourceTarget
   have : IsIso (pullback.snd (sourceTarget groupoid) (diagonal groupoid)) :=
     pullback_snd_iso_of_left_iso _ _
-  have h : IsIso ((Over.forget (Spec (CommRingCat.of ℚ))).map
+  have h : IsIso ((Over.forget (AlgebraicGeometry.Spec (CommRingCat.of ℚ))).map
     (pullback.snd (sourceTarget groupoid) (diagonal groupoid))) := inferInstance
   exact h
 
@@ -735,9 +737,9 @@ theorem topologicalKrullDim_stabilizer :
     topologicalKrullDim (stabilizer groupoid).left = 0 := by
   have := isIso_stabilizer_proj
   calc topologicalKrullDim (stabilizer groupoid).left
-      = topologicalKrullDim (Spec (CommRingCat.of (RatFunc ℚ))) :=
+      = topologicalKrullDim (AlgebraicGeometry.Spec (CommRingCat.of (RatFunc ℚ))) :=
         IsHomeomorph.topologicalKrullDim_eq _
-          (Scheme.Hom.homeomorph
+          (AlgebraicGeometry.Scheme.Hom.homeomorph
             (pullback.snd (sourceTarget groupoid) (diagonal groupoid)).left).isHomeomorph
     _ = ringKrullDim (RatFunc ℚ) :=
         PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim (RatFunc ℚ)
@@ -747,12 +749,12 @@ theorem topologicalKrullDim_stabilizer :
 theorem topologicalKrullDim_arrows :
     topologicalKrullDim groupoid.arrows.left
       = ringKrullDim (TensorProduct ℚ (RatFunc ℚ) (RatFunc ℚ)) := by
-  have h : topologicalKrullDim (Limits.pullback (C := Scheme.{0})
-        (Spec.map (CommRingCat.ofHom (algebraMap ℚ (RatFunc ℚ))))
-        (Spec.map (CommRingCat.ofHom (algebraMap ℚ (RatFunc ℚ)))))
+  have h : topologicalKrullDim (Limits.pullback (C := AlgebraicGeometry.Scheme.{0})
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ℚ (RatFunc ℚ))))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ℚ (RatFunc ℚ)))))
       = ringKrullDim (TensorProduct ℚ (RatFunc ℚ) (RatFunc ℚ)) := by
     rw [IsHomeomorph.topologicalKrullDim_eq _
-      (pullbackSpecIso ℚ (RatFunc ℚ) (RatFunc ℚ)).hom.homeomorph.isHomeomorph]
+      (AlgebraicGeometry.pullbackSpecIso ℚ (RatFunc ℚ) (RatFunc ℚ)).hom.homeomorph.isHomeomorph]
     exact PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim _
   exact h
 
@@ -787,28 +789,28 @@ theorem target_left : groupoid.target.left = Limits.pullback.fst baseMap baseMap
 /-- **The source of the groupoid scheme is not locally of finite type.**  On rings it is the
 inclusion of `𝐐(x)` into `𝐐(x) ⊗_𝐐 𝐐(x)` as the right factor, which is not of finite type. -/
 @[stacks 04MR "s is not locally of finite type"]
-theorem not_locallyOfFiniteType_source : ¬ LocallyOfFiniteType groupoid.source.left := by
+theorem not_locallyOfFiniteType_source : ¬ AlgebraicGeometry.LocallyOfFiniteType groupoid.source.left := by
   intro hsrc
-  have : LocallyOfFiniteType (Limits.pullback.snd
-      (Spec.map (CommRingCat.ofHom (algebraMap ℚ (RatFunc ℚ))))
-      (Spec.map (CommRingCat.ofHom (algebraMap ℚ (RatFunc ℚ))))) := hsrc
-  have h : LocallyOfFiniteType ((pullbackSpecIso ℚ (RatFunc ℚ) (RatFunc ℚ)).inv ≫
+  have : AlgebraicGeometry.LocallyOfFiniteType (Limits.pullback.snd
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ℚ (RatFunc ℚ))))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ℚ (RatFunc ℚ))))) := hsrc
+  have h : AlgebraicGeometry.LocallyOfFiniteType ((AlgebraicGeometry.pullbackSpecIso ℚ (RatFunc ℚ) (RatFunc ℚ)).inv ≫
       Limits.pullback.snd _ _) := inferInstance
-  rw [pullbackSpecIso_inv_snd] at h
-  exact not_finiteType_includeRight (HasRingHomProperty.Spec_iff.mp h)
+  rw [AlgebraicGeometry.pullbackSpecIso_inv_snd] at h
+  exact not_finiteType_includeRight (AlgebraicGeometry.HasRingHomProperty.Spec_iff.mp h)
 
 /-- **The target of the groupoid scheme is not locally of finite type.**  On rings it is the
 inclusion of `𝐐(x)` into `𝐐(x) ⊗_𝐐 𝐐(x)` as the left factor, which is not of finite type. -/
 @[stacks 04MR "t is not locally of finite type"]
-theorem not_locallyOfFiniteType_target : ¬ LocallyOfFiniteType groupoid.target.left := by
+theorem not_locallyOfFiniteType_target : ¬ AlgebraicGeometry.LocallyOfFiniteType groupoid.target.left := by
   intro htgt
-  have : LocallyOfFiniteType (Limits.pullback.fst
-      (Spec.map (CommRingCat.ofHom (algebraMap ℚ (RatFunc ℚ))))
-      (Spec.map (CommRingCat.ofHom (algebraMap ℚ (RatFunc ℚ))))) := htgt
-  have h : LocallyOfFiniteType ((pullbackSpecIso ℚ (RatFunc ℚ) (RatFunc ℚ)).inv ≫
+  have : AlgebraicGeometry.LocallyOfFiniteType (Limits.pullback.fst
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ℚ (RatFunc ℚ))))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ℚ (RatFunc ℚ))))) := htgt
+  have h : AlgebraicGeometry.LocallyOfFiniteType ((AlgebraicGeometry.pullbackSpecIso ℚ (RatFunc ℚ) (RatFunc ℚ)).inv ≫
       Limits.pullback.fst _ _) := inferInstance
-  rw [pullbackSpecIso_inv_fst] at h
-  exact not_finiteType_includeLeftRingHom (HasRingHomProperty.Spec_iff.mp h)
+  rw [AlgebraicGeometry.pullbackSpecIso_inv_fst] at h
+  exact not_finiteType_includeLeftRingHom (AlgebraicGeometry.HasRingHomProperty.Spec_iff.mp h)
 
 /-! ### The warning -/
 
@@ -816,12 +818,12 @@ theorem not_locallyOfFiniteType_target : ¬ LocallyOfFiniteType groupoid.target.
 `Spec (𝐐(x)[y][1/P(xy)])`: the arrow scheme is the fibre square of `Spec 𝐐(x)` over `Spec 𝐐`,
 whose ring of functions is the tensor square, and the tensor square is that localization. -/
 noncomputable def arrowsIsoSpecSourceArrowRing :
-    groupoid.arrows.left ≅ Spec (CommRingCat.of sourceArrowRing) := by
+    groupoid.arrows.left ≅ AlgebraicGeometry.Spec (CommRingCat.of sourceArrowRing) := by
   refine (?_ : groupoid.arrows.left
-      ≅ Spec (CommRingCat.of (TensorProduct ℚ (RatFunc ℚ) (RatFunc ℚ)))).trans
-    (Scheme.Spec.mapIso (RingEquiv.toCommRingCatIso
+      ≅ AlgebraicGeometry.Spec (CommRingCat.of (TensorProduct ℚ (RatFunc ℚ) (RatFunc ℚ)))).trans
+    (AlgebraicGeometry.Scheme.Spec.mapIso (RingEquiv.toCommRingCatIso
       (sourceArrowRingEquiv.trans arrowRingEquiv.symm)).op)
-  exact pullbackSpecIso ℚ (RatFunc ℚ) (RatFunc ℚ)
+  exact AlgebraicGeometry.pullbackSpecIso ℚ (RatFunc ℚ) (RatFunc ℚ)
 
 /-- **The example of Tag 04MR, in full.**  There is a groupoid scheme whose object scheme is
 the spectrum of a field — here `𝐐(x)` — whose arrow scheme is `Spec (𝐐(x)[y][1/P(xy)])`, whose
@@ -830,11 +832,11 @@ arrow scheme is one while the dimension of the stabilizer group scheme is zero. 
 @[stacks 04MR "the example in full: U = Spec Q(x) with Q(x) a field, R = Spec (Q(x)[y][1/P(xy)]), \
 s and t are not locally of finite type, dim R = 1 and dim G = 0"]
 theorem exists_dim_arrows_eq_one_dim_stabilizer_eq_zero :
-    ∃ (k : Type) (_ : Field k) (G : GroupoidScheme (Spec (CommRingCat.of ℚ))),
-      G.objects.left = Spec (CommRingCat.of k) ∧
-        Nonempty (G.arrows.left ≅ Spec (CommRingCat.of sourceArrowRing)) ∧
-        ¬ LocallyOfFiniteType G.source.left ∧
-        ¬ LocallyOfFiniteType G.target.left ∧
+    ∃ (k : Type) (_ : Field k) (G : GroupoidScheme (AlgebraicGeometry.Spec (CommRingCat.of ℚ))),
+      G.objects.left = AlgebraicGeometry.Spec (CommRingCat.of k) ∧
+        Nonempty (G.arrows.left ≅ AlgebraicGeometry.Spec (CommRingCat.of sourceArrowRing)) ∧
+        ¬ AlgebraicGeometry.LocallyOfFiniteType G.source.left ∧
+        ¬ AlgebraicGeometry.LocallyOfFiniteType G.target.left ∧
         topologicalKrullDim G.arrows.left = 1 ∧
         topologicalKrullDim (stabilizer G).left = 0 :=
   ⟨RatFunc ℚ, inferInstance, groupoid, objects_left, ⟨arrowsIsoSpecSourceArrowRing⟩,
@@ -846,12 +848,13 @@ locally of finite type: for a groupoid scheme whose object scheme is the spectru
 the dimension of the arrow scheme need not be the dimension of the stabilizer group scheme. -/
 @[stacks 04MR "Tag 04MQ is wrong without the condition that s and t are locally of finite type"]
 theorem not_forall_dim_arrows_eq_dim_stabilizer :
-    ¬ ∀ (S : Scheme.{0}) (G : GroupoidScheme S) (k : Type) (_ : Field k),
-        G.objects.left = Spec (CommRingCat.of k) →
+    ¬ ∀ (S : AlgebraicGeometry.Scheme.{0}) (G : GroupoidScheme S) (k : Type) (_ : Field k),
+        G.objects.left = AlgebraicGeometry.Spec (CommRingCat.of k) →
           topologicalKrullDim G.arrows.left = topologicalKrullDim (stabilizer G).left :=
   fun h => topologicalKrullDim_arrows_ne_stabilizer
-    (h (Spec (CommRingCat.of ℚ)) groupoid (RatFunc ℚ) inferInstance objects_left)
+    (h (AlgebraicGeometry.Spec (CommRingCat.of ℚ)) groupoid (RatFunc ℚ) inferInstance objects_left)
 
 end AlgebraicGeometry.RationalFunctionPairGroupoid
 
 end
+end Stacks

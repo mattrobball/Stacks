@@ -146,7 +146,7 @@ degreewise sheafification of the sectionwise map, as a homomorphism of sheaves o
 `𝒪_X`-algebras. -/
 @[ega "II 1.7.4" "special case"]
 public def schemeSymAlgebraHom :
-    Scheme.Modules.symmetricAlgebra X E₁ ⟶ Scheme.Modules.symmetricAlgebra X E₂ :=
+    AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E₁ ⟶ AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E₂ :=
   (sitePresheafAlgebra E₁.val).sheafifyGradedHom (𝟙 X.ringCatSheaf.obj)
     (sitePresheafAlgebra E₂.val) (siteGradedPieceMap u.val)
     (siteGradedPieceMap_siteMul u.val)
@@ -163,8 +163,8 @@ multiplicativity; the unit law is the naturality of the sheafification unit appl
 sectionwise unit. -/
 public theorem schemeSymAlgebraHom_app_one (U : (Opens X.carrier)ᵒᵖ) :
     ((schemeSymAlgebraHom u).app 0).val.app U
-        ((Scheme.Modules.symmetricAlgebra X E₁).one.eval U) =
-      (Scheme.Modules.symmetricAlgebra X E₂).one.eval U := by
+        ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E₁).one.eval U) =
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E₂).one.eval U := by
   have h := PresheafOfModules.unit_naturality_apply (α := 𝟙 X.ringCatSheaf.obj)
     (siteGradedPieceMap u.val 0) U ((sitePresheafAlgebra E₁.val).one.eval U)
   exact h.trans (congrArg

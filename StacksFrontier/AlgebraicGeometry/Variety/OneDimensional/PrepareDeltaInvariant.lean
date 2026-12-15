@@ -65,36 +65,39 @@ of a ring `R` is `FractionRing R`, the localization at the non-zero-divisors, an
 * [Stacks Project, Tag 0C3T](https://stacks.math.columbia.edu/tag/0C3T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.IsLocalRing
 open Stacks.AlgebraicGeometry.Normalization (finite_irreducibleComponents_of_isNagataScheme)
 open Stacks.AlgebraicGeometry.NormalizationQuotient Stacks.NormalizationStalkAmbient
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- **Stacks Project, Tag 0C1R, part (1).** The normalization `ν : X^ν ⟶ X` of a reduced Nagata
 scheme is finite, surjective and birational.
 
 The dimension of `X` is not used. -/
 @[stacks 0C1R "part (1): ν is finite, surjective and birational", ega "II 6.3.8" "special case"]
-public theorem isFinite_surjective_isBirational_normalization (X : Scheme.{u}) [IsReduced X]
+public theorem isFinite_surjective_isBirational_normalization (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hX : IsNagataScheme X) :
-    IsFinite (X.normalization (finite_irreducibleComponents_of_isNagataScheme X hX)) ∧
-      Surjective (X.normalization (finite_irreducibleComponents_of_isNagataScheme X hX)) ∧
-      IsBirational (X.normalization (finite_irreducibleComponents_of_isNagataScheme X hX)) :=
-  ⟨isFinite_normalization hX _, surjective_normalization X _, X.isBirational_normalization _⟩
+    AlgebraicGeometry.IsFinite ((normalization X (finite_irreducibleComponents_of_isNagataScheme X hX))) ∧
+      AlgebraicGeometry.Surjective ((normalization X (finite_irreducibleComponents_of_isNagataScheme X hX))) ∧
+      IsBirational ((normalization X (finite_irreducibleComponents_of_isNagataScheme X hX))) :=
+  ⟨isFinite_normalization hX _, surjective_normalization X _, (isBirational_normalization X _)⟩
 
 end Scheme
 
 /-- The normalization morphism of a reduced scheme is injective on sections over every open. -/
-private theorem injective_normalization_app (X : Scheme.{u}) [IsReduced X]
+private theorem injective_normalization_app (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
-    (U : X.Opens) : Function.Injective ((X.normalization hX).app U) :=
+    (U : X.Opens) : Function.Injective (((AlgebraicGeometry.Scheme.normalization X hX)).app U) :=
   let := Scheme.quasiCompactFromGenericPointResidueFields X hX
   let := Scheme.quasiSeparatedFromGenericPointResidueFields X
   Stacks.AlgebraicGeometry.Normalization.injective_fromNormalization_app
@@ -102,7 +105,7 @@ private theorem injective_normalization_app (X : Scheme.{u}) [IsReduced X]
 
 /-- The module map `𝒪_X ⟶ ν_* 𝒪_{X^ν}` of a reduced scheme is a monomorphism, because the
 normalization morphism is injective on sections over every open. -/
-public theorem mono_normalizationModuleMap (X : Scheme.{u}) [IsReduced X]
+public theorem mono_normalizationModuleMap (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
     Mono (normalizationModuleMap X hX) := by
   refine (SheafOfModules.forget _ ⋙ PresheafOfModules.toPresheaf _).mono_of_mono_map ?_
@@ -117,10 +120,10 @@ and the quotient `ν_* 𝒪_{X^ν} / 𝒪_X` is the direct sum, over the singula
 the skyscraper sheaves at `x` with value `𝒬_x`, the stalk of the quotient at `x`; that stalk is
 nonzero exactly at the singular points. -/
 @[stacks 0C1R "part (2): O_X ⊂ ν_*O, the quotient a sum of skyscrapers Q_x at singular points"]
-public theorem normalizationQuotient_mono_iso_coproduct_skyscraperModule (X : Scheme.{u})
-    [IsReduced X] (hX : IsNagataScheme X) (hdim : topologicalKrullDim X = 1) :
-    Mono (Scheme.Hom.toRingCatSheafHom
-        (X.normalization (finite_irreducibleComponents_of_isNagataScheme X hX))) ∧
+public theorem normalizationQuotient_mono_iso_coproduct_skyscraperModule (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsReduced X] (hX : IsNagataScheme X) (hdim : topologicalKrullDim X = 1) :
+    Mono (AlgebraicGeometry.Scheme.Hom.toRingCatSheafHom
+        ((AlgebraicGeometry.Scheme.normalization X (finite_irreducibleComponents_of_isNagataScheme X hX)))) ∧
       Mono (normalizationModuleMap X (finite_irreducibleComponents_of_isNagataScheme X hX)) ∧
       Nonempty
         (normalizationQuotient X (finite_irreducibleComponents_of_isNagataScheme X hX) ≅
@@ -141,8 +144,8 @@ stalk `𝒬_x` of `ν_* 𝒪_{X^ν} / 𝒪_X` at `x` is `A' / A`, where `A = �
 `A' = (ν_* 𝒪_{X^ν})_x`; it has finite length over `A`, and that length is the `δ`-invariant of
 `X` at `x`. -/
 @[stacks 0C1R "part (4): Q_x = A'/A has finite length equal to the δ-invariant"]
-public theorem normalizationQuotientStalk_finiteLength_eq_deltaInvariant (X : Scheme.{u})
-    [IsReduced X] (hX : IsNagataScheme X) (hdim : topologicalKrullDim X = 1) (x : X) :
+public theorem normalizationQuotientStalk_finiteLength_eq_deltaInvariant (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsReduced X] (hX : IsNagataScheme X) (hdim : topologicalKrullDim X = 1) (x : X) :
     letI : Algebra (X.presheaf.stalk x)
         (normalizationPushforwardStalk X (finite_irreducibleComponents_of_isNagataScheme X hX) x) :=
       normalizationPushforwardStalkAlgebra X _ x
@@ -168,7 +171,7 @@ finite product of Dedekind domains.
 Reducedness of `X` is not used. -/
 @[stacks 0C1R "part (5): A' is semi-local and a finite product of Dedekind domains"]
 public theorem normalizationPushforwardStalk_semilocal_finiteProductOfDedekindDomains
-    (X : Scheme.{u}) (hX : IsNagataScheme X) (hdim : topologicalKrullDim X = 1) (x : X) :
+    (X : AlgebraicGeometry.Scheme.{u}) (hX : IsNagataScheme X) (hdim : topologicalKrullDim X = 1) (x : X) :
     Finite (MaximalSpectrum
         (normalizationPushforwardStalk X (finite_irreducibleComponents_of_isNagataScheme X hX) x)) ∧
       IsDiscreteValuationRing.IsFiniteProductOfDedekindDomains
@@ -185,8 +188,8 @@ whose local ring is a field (an isolated point), `A^∧ = A` has dimension zero.
 the dimension holds without it. -/
 @[stacks 0C1R "part (6): A^ is reduced Noetherian complete local of dimension 1 (dim A = 1)",
   ega "IV 7.3.19" "dim(Â)=1"]
-public theorem adicCompletion_stalk_reduced_noetherian_complete_local_dim_one (X : Scheme.{u})
-    [IsReduced X] (hX : IsNagataScheme X) (x : X)
+public theorem adicCompletion_stalk_reduced_noetherian_complete_local_dim_one (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsReduced X] (hX : IsNagataScheme X) (x : X)
     (hxdim : ringKrullDim (X.presheaf.stalk x) = 1) :
     _root_.IsReduced (AdicCompletion (maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x)) ∧
       IsNoetherianRing (AdicCompletion (maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x)) ∧
@@ -216,7 +219,7 @@ used. -/
 @[stacks 0C1R "part (6) at every point: A^ reduced Noetherian complete local, dim A^ = dim A ≤ 1",
   ega "IV 7.3.19" "dim(Â)=1"]
 public theorem adicCompletion_stalk_reduced_noetherian_complete_local_ringKrullDim_eq
-    (X : Scheme.{u}) [IsReduced X] (hX : IsNagataScheme X) (hdim : topologicalKrullDim X = 1)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsReduced X] (hX : IsNagataScheme X) (hdim : topologicalKrullDim X = 1)
     (x : X) :
     _root_.IsReduced (AdicCompletion (maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x)) ∧
       IsNoetherianRing (AdicCompletion (maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x)) ∧
@@ -265,7 +268,7 @@ Closedness of the point is not needed. -/
 @[stacks 0C1R "part (7): (A')^ is the integral closure of A^ in its total ring of fractions"]
 public theorem
     exists_injective_range_eq_integralClosure_adicCompletion_normalizationStalk_of_isNagataScheme
-    (X : Scheme.{u}) [IsReduced X] (hX : IsNagataScheme X) (hdim : topologicalKrullDim X = 1)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsReduced X] (hX : IsNagataScheme X) (hdim : topologicalKrullDim X = 1)
     (x : X) :
     letI : Algebra (X.presheaf.stalk x)
         (normalizationPushforwardStalk X (finite_irreducibleComponents_of_isNagataScheme X hX) x) :=
@@ -293,3 +296,4 @@ public theorem
 end AlgebraicGeometry
 
 end
+end Stacks

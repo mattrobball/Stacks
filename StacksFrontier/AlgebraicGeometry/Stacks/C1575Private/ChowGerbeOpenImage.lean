@@ -49,17 +49,19 @@ gerbe, since a gerbe is surjective. This feeds the flat case,
 * [Stacks Project, Tag 06R7](https://stacks.math.columbia.edu/tag/06R7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.PresheafOfCategories
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CategoryTheory.PresheafOfCategories
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks.ChowGerbeOpenImage
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hY : IsAlgebraicSpace B S hS Y}
   {𝒳 : AlgebraicStacks.{u, w} B S hS} {f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS Y hY}
 
@@ -79,9 +81,9 @@ theorem isFlat_corestrict {W : Subfunctor Y} (hW : Space.IsOpenSubspace B S hS W
   let fW := corestrictAlgebraicSpaceStack f W hW.1 hfW
   let ι := algebraicSpaceStackMap.{u, w} B S hS hW.1 hY W.ι
   exact isFlat_baseChange B S hS (fW ≫ ι) ι _
-    (Bicategory.isTwoFibreProduct_pasteSnd _
+    (CategoryTheory.Bicategory.isTwoFibreProduct_pasteSnd _
       (isTwoFibreProduct_selfCospanSquare B S hS ι (isMonomorphism_algebraicSpaceStackMap_ι hW)) _
-      (Bicategory.isTwoFibreProduct_idCospan fW))
+      (CategoryTheory.Bicategory.isTwoFibreProduct_idCospan fW))
     (by rwa [corestrictAlgebraicSpaceStack_comp])
 
 /-- **The corestriction of a 1-morphism locally of finite presentation to an open subspace is
@@ -208,3 +210,4 @@ theorem hasProperCompactifiableCover_of_isFlat
 end AlgebraicGeometry.Stack.AlgebraicStacks.ChowGerbeOpenImage
 
 end
+end Stacks

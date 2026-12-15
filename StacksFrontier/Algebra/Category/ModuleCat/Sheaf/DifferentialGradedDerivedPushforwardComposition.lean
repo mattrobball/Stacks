@@ -88,13 +88,15 @@ modules preserves it.
 * [Stacks Project, Tag 05S9](https://stacks.math.columbia.edu/tag/05S9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t a a' a'' m v u v' u' v'' u''
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -135,9 +137,9 @@ structure DerivedPushPullData (P : PullbackData φ) (E : P.HomotopyExtension) wh
   isRightDerived (K : HomotopyCategory.{t, a, m} A) :
     ∃ (c : Cocone (MorphismProperty.Under.forget (quasiIsomorphisms.{t, a, m} A) ⊤ K ⋙
           Under.forget K ⋙ homotopyPushforwardFunctor φ ⋙ toDerivedCategory.{t, a', m} B))
-        (_ : (homotopyPushforwardFunctor φ ⋙
-          toDerivedCategory.{t, a', m} B).IsRightDerivedValueAt
-            (quasiIsomorphisms.{t, a, m} A) K c)
+        (_ : (CategoryTheory.Functor.IsRightDerivedValueAt (homotopyPushforwardFunctor φ ⋙
+          toDerivedCategory.{t, a', m} B)
+            (quasiIsomorphisms.{t, a, m} A) K c))
         (ε : c.pt ≅ derivedPushforward.obj ((toDerivedCategory.{t, a, m} A).obj K)),
       ∀ s : (quasiIsomorphisms.{t, a, m} A).Under ⊤ K,
         c.ι.app s ≫ ε.hom ≫
@@ -149,9 +151,9 @@ structure DerivedPushPullData (P : PullbackData φ) (E : P.HomotopyExtension) wh
   isLeftDerived (M : HomotopyCategory.{t, a', m} B) :
     ∃ (d : Cone (MorphismProperty.Over.forget (quasiIsomorphisms.{t, a', m} B) ⊤ M ⋙
           Over.forget M ⋙ homotopyPullbackFunctor P E ⋙ toDerivedCategory.{t, a, m} A))
-        (_ : (homotopyPullbackFunctor P E ⋙
-          toDerivedCategory.{t, a, m} A).IsLeftDerivedValueAt
-            (quasiIsomorphisms.{t, a', m} B) M d)
+        (_ : (CategoryTheory.Functor.IsLeftDerivedValueAt (homotopyPullbackFunctor P E ⋙
+          toDerivedCategory.{t, a, m} A)
+            (quasiIsomorphisms.{t, a', m} B) M d))
         (ε : derivedPullback.obj ((toDerivedCategory.{t, a', m} B).obj M) ≅ d.pt),
       ∀ j : (quasiIsomorphisms.{t, a', m} B).Over ⊤ M,
         derivedPullback.map ((toDerivedCategory.{t, a', m} B).map j.hom) ≫ ε.hom ≫ d.π.app j =
@@ -214,3 +216,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

@@ -33,9 +33,10 @@ global crystalline situation of the example of [Stacks, Tag 07LK] — `X = Spec(
 * [Stacks Project, Tag 07MV](https://stacks.math.columbia.edu/tag/07MV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory DividedPowers
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.DividedPowers
 open Crystalline.DividedPowerScheme
 
 namespace Crystalline
@@ -118,3 +119,4 @@ end AffineSpaceCrystallineSetup
 end Crystalline
 
 end
+end Stacks

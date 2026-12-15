@@ -164,9 +164,9 @@ agrees with the sectionwise kernel, whose sections over an affine open are `I.id
 
 This is `SheafOfModules.Submodule.kernelIso` at the projection. -/
 public noncomputable def unitSubmoduleIsoKernel :
-    (I.unitSubmodule.toSheafOfModules : X.Modules) ≅
+    ((AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules : X.Modules) ≅
       kernel (C := X.Modules) (structureSheafProjection I) :=
-  SheafOfModules.Submodule.kernelIso (structureSheafProjection I)
+  AlgebraicGeometry.SheafOfModules.Submodule.kernelIso (structureSheafProjection I)
 
 /-- **`ι_* 𝒪_{V(I)}` is the quotient `𝒪_X / I`**, exhibited as a cokernel of the inclusion of
 the ideal sheaf rather than merely compared to one. -/

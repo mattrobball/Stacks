@@ -80,7 +80,7 @@ omit [LocallyOfFiniteType g] in
 with pushforward along the base changes of `h`. -/
 theorem middleCap_properChowPushforward {T T' : Scheme.{u}} (t : T ⟶ Z)
     [LocallyOfFiniteType t] (h : T' ⟶ T) [IsProper h]
-    (h' : pullback (f ≫ g) (h ≫ t) ⟶ pullback (f ≫ g) t)
+    (h' : Limits.pullback (f ≫ g) (h ≫ t) ⟶ Limits.pullback (f ≫ g) t)
     (sq : IsPullback (pullback.snd (f ≫ g) (h ≫ t)) h' h (pullback.snd (f ≫ g) t))
     (hfst : h' ≫ pullback.fst (f ≫ g) t = pullback.fst (f ≫ g) (h ≫ t)) (m : ℤ)
     (x : chowGroup C (pullback.fst g (h ≫ t) ≫ sY) m) :
@@ -134,7 +134,7 @@ omit [LocallyOfFiniteType g] in
 theorem middleCap_flatPullbackChow {T T' : Scheme.{u}} (t : T ⟶ Z)
     [LocallyOfFiniteType t] (h : T' ⟶ T) [LocallyOfFiniteType h] [Flat h] (r : ℕ)
     (hr : AlgebraicGeometry.RelativeDimension h r)
-    (h' : pullback (f ≫ g) (h ≫ t) ⟶ pullback (f ≫ g) t)
+    (h' : Limits.pullback (f ≫ g) (h ≫ t) ⟶ Limits.pullback (f ≫ g) t)
     (sq : IsPullback (pullback.snd (f ≫ g) (h ≫ t)) h' h (pullback.snd (f ≫ g) t))
     (hfst : h' ≫ pullback.fst (f ≫ g) t = pullback.fst (f ≫ g) (h ≫ t)) (m : ℤ)
     (x : chowGroup C (pullback.fst g t ≫ sY) m) :
@@ -215,8 +215,8 @@ theorem middleCap_gysin (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ] (hg : g ≫ sZ
     (hgysc : G.IsNaturalUnderPullbackCompPushforward) {T : Scheme.{u}} (t : T ⟶ Z)
     [LocallyOfFiniteType t] (L : T.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property L]
-    [AlgebraicGeometry.SheafOfModules.IsInvertible (pullback (f ≫ g) t).sheaf.obj
-      (pullback (f ≫ g) t).ringCatSheaf.property
+    [AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback (f ≫ g) t).sheaf.obj
+      (Limits.pullback (f ≫ g) t).ringCatSheaf.property
       ((Scheme.Modules.pullback (pullback.snd (f ≫ g) t)).obj L)]
     (s : Γ(L, ⊤)) (m : ℤ)
     (xD : chowGroup C (pullback.fst g ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ t) ≫ sY)
@@ -224,7 +224,7 @@ theorem middleCap_gysin (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ] (hg : g ≫ sZ
     (x : chowGroup C (pullback.fst g t ≫ sY) (m + 1))
     (hx : properChowPushforward C
         (pullback.fst g ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ t) ≫ sY)
-        ((Stacks.Divisors.zeroScheme (pullback g t)
+        ((Stacks.Divisors.zeroScheme (Limits.pullback g t)
           ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
           (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι ≫
           pullback.fst g t ≫ sY)
@@ -236,8 +236,8 @@ theorem middleCap_gysin (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ] (hg : g ≫ sZ
     let D := Stacks.Divisors.zeroScheme T L s
     let L' := (Scheme.Modules.pullback (pullback.snd (f ≫ g) t)).obj L
     let s' := AlgebraicGeometry.pullbackGlobalSections (pullback.snd (f ≫ g) t) L s
-    let E := Stacks.Divisors.zeroScheme (pullback (f ≫ g) t) L' s'
-    ∀ (e : pullback (f ≫ g) (D.subschemeι ≫ t) ≅ E.subscheme)
+    let E := Stacks.Divisors.zeroScheme (Limits.pullback (f ≫ g) t) L' s'
+    ∀ (e : Limits.pullback (f ≫ g) (D.subschemeι ≫ t) ≅ E.subscheme)
       (_he : e.hom ≫ E.subschemeι = bivariantBaseChangeMap (f ≫ g) t D.subschemeι)
       (hbase : e.hom ≫ (E.subschemeι ≫ pullback.fst (f ≫ g) t ≫ sX) =
         pullback.fst (f ≫ g) (D.subschemeι ≫ t) ≫ sX)
@@ -256,7 +256,7 @@ theorem middleCap_gysin (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ] (hg : g ≫ sZ
   have hidx : (m + 1) - p = (m - p) + 1 := by omega
   have hMfst := bivariantDivisorBaseChangeIso_hom_comp_fst g t L s
   have sqX := isPullback_baseChangeMapOfEq f
-    ((Stacks.Divisors.zeroScheme (pullback g t)
+    ((Stacks.Divisors.zeroScheme (Limits.pullback g t)
       ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
       (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι ≫
       pullback.fst g t) (bivariantDivisorBaseChangeIso g t L s).hom
@@ -269,13 +269,13 @@ theorem middleCap_gysin (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ] (hg : g ≫ sZ
   have hpB := compositeOuterSnd_comp_structure sX sY sZ f g t hf hg
   have hMbase := bivariantDivisorBaseChangeIso_hom_comp_structure sY g t L s
   have hXfst := baseChangeMapOfEq_fst f
-    ((Stacks.Divisors.zeroScheme (pullback g t)
+    ((Stacks.Divisors.zeroScheme (Limits.pullback g t)
       ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
       (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι ≫
       pullback.fst g t) (bivariantDivisorBaseChangeIso g t L s).hom
     (pullback.fst g ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ t)) hMfst
   have hXbase := baseChangeMapOfEq_comp_structure sX f
-    ((Stacks.Divisors.zeroScheme (pullback g t)
+    ((Stacks.Divisors.zeroScheme (Limits.pullback g t)
       ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
       (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι ≫
       pullback.fst g t) (bivariantDivisorBaseChangeIso g t L s).hom
@@ -293,7 +293,7 @@ theorem middleCap_gysin (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ] (hg : g ≫ sZ
     (pullback.snd f (pullback.fst g t) ≫ pullback.snd g t) (pullback.snd (f ≫ g) t)
     (pullbackRightPullbackFstIso g t f).hom (pullbackRightPullbackFstIso_hom_snd g t f) L s) hQ
   have ha := a.proper_naturality_of_test_eq
-    ((Stacks.Divisors.zeroScheme (pullback g t)
+    ((Stacks.Divisors.zeroScheme (Limits.pullback g t)
       ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
       (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι ≫
       pullback.fst g t) (bivariantDivisorBaseChangeIso g t L s).hom

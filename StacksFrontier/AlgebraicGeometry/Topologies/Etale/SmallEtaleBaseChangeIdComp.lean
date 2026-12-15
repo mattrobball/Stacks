@@ -58,13 +58,15 @@ source's statement, so it is left untagged.
 * [Stacks Project, Tag 070R](https://stacks.math.columbia.edu/tag/070R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 variable {C : Type*} [Category C] {P : C} [Limits.HasPullbacksAlong (𝟙 P)]
 
@@ -80,6 +82,7 @@ theorem pullbackId_hom_app_left (V : Over P) :
 end CategoryTheory.Over
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (b : X ⟶ Y)
 
@@ -94,7 +97,7 @@ public theorem smallEtaleBaseChange_idIso_hom_app_left (W : SmallEtale B X.obj X
     Functor.map_preimage]
   simp only [Iso.trans_hom, NatTrans.comp_app, Functor.isoWhiskerLeft_hom,
     Functor.whiskerLeft_app, Functor.rightUnitor_hom_app, Over.comp_left, Over.id_left,
-    Over.pullbackId_hom_app_left]
+    CategoryTheory.Over.pullbackId_hom_app_left]
   exact Category.id_comp _
 
 /-- **The left unit law for the composition of small étale base changes.**  Base changing along
@@ -142,3 +145,4 @@ public theorem smallEtaleBaseChange_factoredCompIso_id_left_inv_app
 end AlgebraicGeometry
 
 end
+end Stacks

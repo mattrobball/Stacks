@@ -30,6 +30,7 @@ carries pseudo-coherent objects to pseudo-coherent objects, and an object suppor
   (Stacks 08GF).
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.hasLeftDerivedFunctor_relocalizePullbackOnHomotopy
 attribute [local instance] AlgebraicGeometry.Space.relocalizeModulesEquivalence_functor_additive
@@ -41,28 +42,29 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) {T S : Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {T S : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
   (g : B.obj hT ⟶ B.obj hS) (X : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u)
   (hX : IsAlgebraicSpace B T hT X)
 
 /-- The functor `D(𝒪_{Λ X}) ⥤ D(𝒪_X)` induced by the inverse of the relocalization of modules. -/
 abbrev relocalizeInverse :
-    DerivedCategory (Modules.{u, u} B S hS ((OverShriek.relocalizePresheafFunctor g).obj X)
+    DerivedCategory (Modules.{u, u} B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X)
       (isAlgebraicSpace_relocalize' B hT hS g X hX)) ⥤
       DerivedCategory (Modules.{u, u} B T hT X hX) :=
   (relocalizeModulesEquivalence B hT hS g X hX).inverse.mapDerivedCategory
 
 /-- **The inverse relocalization preserves pseudo-coherence.** -/
 theorem isPseudoCoherent_relocalizeInverse_obj
-    (L : DerivedCategory (Modules.{u, u} B S hS ((OverShriek.relocalizePresheafFunctor g).obj X)
+    (L : DerivedCategory (Modules.{u, u} B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X)
       (isAlgebraicSpace_relocalize' B hT hS g X hX)))
     (hL : (smallEtaleRingedSite B S hS _
       (isAlgebraicSpace_relocalize' B hT hS g X hX)).IsPseudoCoherent L) :
@@ -83,16 +85,16 @@ theorem isPseudoCoherent_relocalizeInverse_obj
 /-- **The inverse relocalization and supports.** If `L ∈ D(𝒪_{Λ X})` is supported on `Y ⊆ |Λ X|`,
 then its image in `D(𝒪_X)` is supported on the inverse image of `Y` in `|X|`. -/
 theorem cohomologySupportedOn_relocalizeInverse_obj
-    (Y : Set (points B S hS ((OverShriek.relocalizePresheafFunctor g).obj X)))
-    (L : DerivedCategory (Modules.{u, u} B S hS ((OverShriek.relocalizePresheafFunctor g).obj X)
+    (Y : Set (points B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X)))
+    (L : DerivedCategory (Modules.{u, u} B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X)
       (isAlgebraicSpace_relocalize' B hT hS g X hX)))
     (hL : CohomologySupportedOn B S hS _ (isAlgebraicSpace_relocalize' B hT hS g X hX) Y L) :
     CohomologySupportedOn B T hT X hX (pointsRelocalize B T S hT hS g X ⁻¹' Y)
       ((relocalizeInverse B hT hS g X hX).obj L) := by
   intro i
   refine (supportOfSheaf_eq_of_isoSheaf B T hT X hX ((SheafOfModules.toSheaf _).mapIso
-    (((relocalizeModulesEquivalence B hT hS g X hX).inverse.mapDerivedCategoryHomologyFunctorIso
-      i).app L))).trans_subset ?_
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (relocalizeModulesEquivalence B hT hS g X hX).inverse
+      i)).app L))).trans_subset ?_
   exact (supportOfSheaf_relocalize B hT hS g hX _).le.trans (Set.preimage_mono (hL i))
 
 
@@ -100,7 +102,7 @@ theorem cohomologySupportedOn_relocalizeInverse_obj
 `AlgebraicGeometry.Space.relocalizeInverse`. -/
 abbrev relocalizeInverseEquivalence :
     DerivedCategory (Modules.{u, u} B T hT X hX) ≌
-      DerivedCategory (Modules.{u, u} B S hS ((OverShriek.relocalizePresheafFunctor g).obj X)
+      DerivedCategory (Modules.{u, u} B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X)
         (isAlgebraicSpace_relocalize' B hT hS g X hX)) :=
   StacksDraft.DerivedRingIso.mapDerivedCategoryEquivalence
     (relocalizeModulesEquivalence B hT hS g X hX).functor
@@ -183,3 +185,4 @@ def relocalizeInversePullbackIso :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -54,15 +54,17 @@ here does not need it.
 * [Stacks Project, Tag 06Q2](https://stacks.math.columbia.edu/tag/06Q2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The category `𝒮_Y` of test schemes over `Y` is locally small** at the universe of the site:
 its morphisms are those of the test schemes over `Y`, lifted along `CategoryTheory.ULiftHom`. -/
@@ -102,3 +104,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

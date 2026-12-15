@@ -75,7 +75,7 @@ namespace MorphismOfTopoi
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 attribute [local implicit_reducible] Stacks.Sheaves.ToposPullback.pullbackCommRingSheafFunctor
-  Stacks.Sheaves.ToposPullback.pullbackCommRingSheaf MorphismOfTopoi.comp
+  Stacks.Sheaves.ToposPullback.pullbackCommRingSheaf Stacks.MorphismOfTopoi.comp
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
   {E : Type u''} [Category.{v''} E]
@@ -86,13 +86,13 @@ variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
   [K.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [L.HasSheafCompose (forget RingCat.{w''})]
   [L.HasSheafCompose (forget₂ CommRingCat.{w''} RingCat.{w''})]
-  (f : MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w')))
-  (g : MorphismOfTopoi (Sheaf K (Type w')) (Sheaf L (Type w'')))
+  (f : Stacks.MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w')))
+  (g : Stacks.MorphismOfTopoi (Sheaf K (Type w')) (Sheaf L (Type w'')))
 
 /-- The inverse image of sheaves of commutative rings along a composite morphism of topoi is the
 inverse image along `g` followed by the inverse image along `f`, naturally in the sheaf. This is
 the commutative-ring half of the composition comparison of Stacks 00YV. -/
-noncomputable def inverseImageCommRingCompIso :
+noncomputable def _root_.Stacks.MorphismOfTopoi.inverseImageCommRingCompIso :
     inverseImageCommRingFunctor (g.comp f) ≅
       inverseImageCommRingFunctor g ⋙ inverseImageCommRingFunctor f :=
   NatIso.ofComponents

@@ -11,6 +11,7 @@ public import StacksFrontier.Algebra.Module.Projective.OfQuotient
 public import StacksFrontier.RingTheory.Etale.LiftIdempotentsAndModules
 public import StacksFrontier.RingTheory.Henselian.Pair.Criteria
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -44,7 +45,7 @@ universe u v w
 
 section FiniteProjectiveLift
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 attribute [local instance] RingHomInvPair.of_ringEquiv RingHomInvPair.of_ringEquiv_symm
 
@@ -219,7 +220,7 @@ end FiniteProjectiveLift
 
 section InverseLimit
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
+open CategoryTheory CategoryTheory.Limits _root_.TensorProduct
 
 private theorem surjective_of_isBaseChange
     {R S X Y : Type*} [CommSemiring R] [CommSemiring S] [Algebra R S]
@@ -630,3 +631,4 @@ theorem finiteProjective_limit_of_finiteFlat_of_isBaseChange
 end InverseLimit
 
 end
+end Stacks

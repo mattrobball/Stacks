@@ -33,7 +33,8 @@ proves, at variables over two sites `B₁ = B₂`, that the square over `B₁` g
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
@@ -41,6 +42,7 @@ attribute [local instance 5000] AlgebraicGeometry.Space.SmallEtale.instHasSheafi
   AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
+open scoped _root_.AlgebraicGeometry
 
 section Generic
 
@@ -52,7 +54,7 @@ module `A` on `W`, let `Θ₁ : A ⟶ C`, `Θ₂ : C ⟶ D` be maps of quasi-coh
 `T : D^a ⟶ p^*I` and `b : G ⟶ I`.  If the square `K ≫ (Θ₁^a ≫ Θ₂^a) ≫ T = p^*b` holds over
 `B₁`, it holds over `B₂ = B₁` for heterogeneously equal leaves. -/
 theorem targetSquare_of_site_heq {B₁ B₂ : BigFppfSite.{u}} (hB : B₁ = B₂)
-    {S₁ S₂ : Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁} {hS₂ : B₂.Contains S₂}
+    {S₁ S₂ : AlgebraicGeometry.Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁} {hS₂ : B₂.Contains S₂}
     {W₁ : BigFppfOver B₁ S₁ hS₁} {U₁ F₁ : AlgebraicSpaces B₁ S₁ hS₁}
     {p₁ : yonedaSpace B₁ S₁ hS₁ W₁ ⟶ U₁}
     {c₁ : (⟨yoneda.obj W₁, isAlgebraicSpace_yoneda B₁ S₁ hS₁ W₁⟩ : AlgebraicSpaces B₁ S₁ hS₁) ⟶ F₁}
@@ -110,3 +112,4 @@ theorem targetSquare_of_site_heq {B₁ B₂ : BigFppfSite.{u}} (hB : B₁ = B₂
 end Generic
 
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
+end Stacks

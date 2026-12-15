@@ -44,18 +44,20 @@ a global section over `X`, that is a morphism `X ⟶ X'` over `X`.
 * [Stacks Project, Tag 0A0B](https://stacks.math.columbia.edu/tag/0A0B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Discrete limits of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasLimitsOfShape_discrete_presheaf_etaleSectionOverProperBase
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (J : Type) :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (J : Type) :
     HasLimitsOfShape (Discrete J) ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   functorCategoryHasLimitsOfShape
 
@@ -71,14 +73,14 @@ theorem isIso_of_isPullback_comp {C : Type*} [Category C] {P Q Y Z X' X : C} {q 
 section ClosedFibre
 
 variable {A : Type u} [CommRing A] {I : Ideal A} {B : BigFppfSite.{u}}
-  {hS : B.Contains (Spec (.of A))} {hSn : ∀ n, B.Contains (adicThickening A I n)}
+  {hS : B.Contains (AlgebraicGeometry.Spec (.of A))} {hSn : ∀ n, B.Contains (adicThickening A I n)}
 
 /-- The closed immersion `Spec (A ⧸ I) ⟶ Spec (A ⧸ I ^ 1)` lies over `Spec A`. -/
 theorem spec_factor_comp_adicThickeningι :
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor
         (show I ^ (0 + 1) ≤ I by rw [zero_add, pow_one]))) ≫ adicThickeningι A I 0 =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) := by
-  rw [adicThickeningι, ← Spec.map_comp]
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) := by
+  rw [adicThickeningι, ← AlgebraicGeometry.Spec.map_comp]
   rfl
 
 variable (A I B hS hSn) in
@@ -86,7 +88,7 @@ variable (A I B hS hSn) in
 `Spec (A ⧸ I ^ 1)`, as objects of the big fppf site over `Spec A`. -/
 def quotientSpecOverToAdicThickening :
     quotientSpecOver A I hS ⟶ adicThickeningObject A I B hS hSn 0 :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor
       (show I ^ (0 + 1) ≤ I by rw [zero_add, pow_one]))))) (ObjectProperty.hom_ext _
     spec_factor_comp_adicThickeningι)
 
@@ -102,17 +104,17 @@ theorem quotientSpecOverToAdicThickening_adicThickeningMap :
 isomorphism. Then every base change of `q` along the inclusion
 `X ×_{Spec A} Spec (A ⧸ I) ⟶ X` of the closed fibre is an isomorphism. -/
 theorem isIso_of_isPullback_closedFibre_of_isIso_adicFibreMap
-    {X X' P : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+    {X X' P : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
     {fX : X ⟶ yoneda.obj (baseObject A B hS)} (q : X' ⟶ X)
     (h0 : IsIso (adicFibreMap A I B hS hSn q (rfl : q ≫ fX = q ≫ fX) 0))
-    {a : P ⟶ pullback fX (yoneda.map (quotientSpecOverHom A I hS))} {b : P ⟶ X'}
+    {a : P ⟶ Limits.pullback fX (yoneda.map (quotientSpecOverHom A I hS))} {b : P ⟶ X'}
     (h : IsPullback a b (pullback.fst fX (yoneda.map (quotientSpecOverHom A I hS))) q) :
     IsIso a := by
   set t0 := yoneda.map (adicThickeningMap A I B hS hSn 0)
   set e := yoneda.map (quotientSpecOverToAdicThickening A I B hS hSn)
   have he : e ≫ t0 = yoneda.map (quotientSpecOverHom A I hS) := by
     rw [← yoneda.map_comp, quotientSpecOverToAdicThickening_adicThickeningMap]
-  let k : pullback fX (yoneda.map (quotientSpecOverHom A I hS)) ⟶ pullback fX t0 :=
+  let k : Limits.pullback fX (yoneda.map (quotientSpecOverHom A I hS)) ⟶ Limits.pullback fX t0 :=
     pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ e) (by
       rw [Category.assoc, he, pullback.condition])
   have hk : k ≫ pullback.fst fX t0 = pullback.fst fX (yoneda.map (quotientSpecOverHom A I hS)) :=
@@ -130,7 +132,7 @@ end ClosedFibre
 
 section SheafOfSections
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The inverse image of the small étale topoi along a morphism of algebraic spaces, unfolded:
 it is the inverse image of the spaces-étale morphism of sites, conjugated by the comparison
@@ -182,7 +184,7 @@ theorem nonempty_globalSections_inverseImage {X Y : AlgebraicSpaces B S hS} (i :
     (Sheaf.ΓObjEquivSections Js0 G0).symm ⟨fun _ => hV.from _, fun _ => hV.hom_ext _ _⟩
   let ψ : G0 ⟶ eY.functor.obj (φ.inverseImage.obj (eX.inverse.obj
       (eX.functor.obj (J.yoneda.obj V)))) :=
-    eY.functor.map ((adj.yonedaIso V).inv ≫ φ.inverseImage.map (eX.unitIso.hom.app _))
+    eY.functor.map (((CategoryTheory.Adjunction.yonedaIso adj V)).inv ≫ φ.inverseImage.map (eX.unitIso.hom.app _))
   rw [smallToposMorphism_inverseImage_eq]
   exact ⟨(Sheaf.Γ Js0 (Type (u + 1))).map ψ y0⟩
 
@@ -191,7 +193,7 @@ end SheafOfSections
 section Section
 
 variable {A : Type u} [CommRing A] {I : Ideal A} {B : BigFppfSite.{u}}
-  {hS : B.Contains (Spec (.of A))} {hSn : ∀ n, B.Contains (adicThickening A I n)}
+  {hS : B.Contains (AlgebraicGeometry.Spec (.of A))} {hSn : ∀ n, B.Contains (adicThickening A I n)}
 
 /-- **Sections of étale morphisms over a proper base, from the closed fibre.** Let `(A, I)` be a
 henselian pair, let `X` be an algebraic space proper over `Spec A`, and let `q : X' ⟶ X` be an
@@ -202,20 +204,20 @@ No separation or finiteness hypothesis on `q` is needed: the section is a global
 sheaf on `X_étale` represented by `X'`, and such global sections are those over the closed fibre
 by Stacks 0DFY, where the inverse image of that sheaf is represented by `X'_0 ≅ X_0`. -/
 theorem exists_section_of_isEtale_of_isIso_adicFibreMap_of_henselianPair
-    (hI : HenselianPair A I) {X X' : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+    (hI : HenselianPair A I) {X X' : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B _ hS X) (hX' : IsAlgebraicSpace B _ hS X')
     {fX : X ⟶ yoneda.obj (baseObject A B hS)} (hpX : IsProper B _ hS fX)
     (q : X' ⟶ X) (hq : IsEtale B _ hS q)
     (h0 : IsIso (adicFibreMap A I B hS hSn q (rfl : q ≫ fX = q ≫ fX) 0)) :
     ∃ σ : X ⟶ X', σ ≫ q = 𝟙 X := by
-  let 𝕏 : AlgebraicSpaces B (Spec (.of A)) hS := ⟨X, hX⟩
-  let 𝕏' : AlgebraicSpaces B (Spec (.of A)) hS := ⟨X', hX'⟩
+  let 𝕏 : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hS := ⟨X, hX⟩
+  let 𝕏' : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hS := ⟨X', hX'⟩
   let f : 𝕏 ⟶ ⟨yoneda.obj (Over.mk (𝟙 (B.obj hS))),
-      isAlgebraicSpace_yoneda B (Spec (.of A)) hS (Over.mk (𝟙 (B.obj hS)))⟩ :=
+      isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hS (Over.mk (𝟙 (B.obj hS)))⟩ :=
     ObjectProperty.homMk fX
   let i := closedFibreInclusion A I hS 𝕏 f
   let qq : 𝕏' ⟶ 𝕏 := ObjectProperty.homMk q
-  let V' : SpacesEtale B (Spec (.of A)) hS 𝕏 := ⟨Over.mk qq, hq⟩
+  let V' : SpacesEtale B (AlgebraicGeometry.Spec (.of A)) hS 𝕏 := ⟨Over.mk qq, hq⟩
   have hsnd : IsIso (pullback.snd qq i) := by
     have hpb := AlgebraicSpaces.isPullback_hom B _ hS (IsPullback.of_hasPullback qq i)
     have : IsIso (pullback.snd qq i).hom :=
@@ -244,7 +246,7 @@ section. `X'` need not be separated, quasi-compact or quasi-separated over `X`.
 This is the case of `exists_section_of_isEtale_of_isIso_adicFibreMap_of_henselianPair` for the
 henselian pair `(A, I)` of a complete ring. -/
 theorem exists_section_of_isEtale_of_isIso_adicFibreMap [IsAdicComplete I A]
-    {X X' : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+    {X X' : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B _ hS X) (hX' : IsAlgebraicSpace B _ hS X')
     {fX : X ⟶ yoneda.obj (baseObject A B hS)} (hpX : IsProper B _ hS fX)
     (q : X' ⟶ X) (hq : IsEtale B _ hS q)
@@ -258,3 +260,4 @@ end Section
 end AlgebraicGeometry.Space
 
 end
+end Stacks

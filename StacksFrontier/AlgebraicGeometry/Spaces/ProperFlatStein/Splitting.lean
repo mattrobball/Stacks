@@ -61,27 +61,29 @@ presentation over objects already in the site.
 * [Stacks Project, Tag 0BSR](https://stacks.math.columbia.edu/tag/0BSR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.ProperFlatStein
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Residue fields of a morphism of spectra -/
 
 /-- A prime of `S` over which `Spec` of an algebra map sends a prime `t` to `z` lies over `z`. -/
 private theorem liesOver_of_specMap_eq {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
     {t : PrimeSpectrum S} {z : PrimeSpectrum R}
-    (hz : Spec.map (CommRingCat.ofHom (algebraMap R S)) t = z) : t.asIdeal.LiesOver z.asIdeal :=
+    (hz : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S)) t = z) : t.asIdeal.LiesOver z.asIdeal :=
   ⟨by rw [← hz]; rfl⟩
 
 /-- `Spec` of an algebra map sends a prime `t` lying over `z` to `z`. -/
 private theorem specMap_eq_of_liesOver {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
     (t : PrimeSpectrum S) (z : PrimeSpectrum R) [h : t.asIdeal.LiesOver z.asIdeal] :
-    Spec.map (CommRingCat.ofHom (algebraMap R S)) t = z :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S)) t = z :=
   PrimeSpectrum.ext h.over.symm
 
 /-- **The residue field map of `Spec` of an algebra map is the algebra map of residue fields.**
@@ -90,13 +92,13 @@ Read through `AlgebraicGeometry.Scheme.Spec.residueFieldIso`, the map of residue
 `Localization.AtPrime.algebraOfLiesOver`. -/
 private theorem algebraMap_residueField_eq_residueFieldMap {R S : Type u} [CommRing R]
     [CommRing S] [Algebra R S] (t : PrimeSpectrum S) (z : PrimeSpectrum R)
-    (hz : Spec.map (CommRingCat.ofHom (algebraMap R S)) t = z) [t.asIdeal.LiesOver z.asIdeal] :
+    (hz : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S)) t = z) [t.asIdeal.LiesOver z.asIdeal] :
     letI := Localization.AtPrime.algebraOfLiesOver z.asIdeal t.asIdeal
     algebraMap z.asIdeal.ResidueField t.asIdeal.ResidueField =
-      ((Scheme.Spec.residueFieldIso (.of R) z).inv ≫
-        ((Spec (.of R)).residueFieldCongr hz).inv ≫
-          (Spec.map (CommRingCat.ofHom (algebraMap R S))).residueFieldMap t ≫
-            (Scheme.Spec.residueFieldIso (.of S) t).hom).hom := by
+      ((AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of R) z).inv ≫
+        ((AlgebraicGeometry.Spec (.of R)).residueFieldCongr hz).inv ≫
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))).residueFieldMap t ≫
+            (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of S) t).hom).hom := by
   let := Localization.AtPrime.algebraOfLiesOver z.asIdeal t.asIdeal
   have h := congrArg CommRingCat.Hom.hom
     (algebraMap_Spec_map_residueFieldMap (CommRingCat.ofHom (algebraMap R S)) t z hz)
@@ -134,20 +136,20 @@ private theorem finite_of_isIso_comp {K K' L L' : CommRingCat.{u}} (g₁ : K' �
 gives pure inseparability of the residue field map of `Spec` of the algebra map at `t`. -/
 private theorem isPurelyInseparable_residueFieldMap_specMap {R S : Type u} [CommRing R]
     [CommRing S] [Algebra R S] (t : PrimeSpectrum S) (z : PrimeSpectrum R)
-    (hz : Spec.map (CommRingCat.ofHom (algebraMap R S)) t = z) [t.asIdeal.LiesOver z.asIdeal]
+    (hz : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S)) t = z) [t.asIdeal.LiesOver z.asIdeal]
     (h : letI := Localization.AtPrime.algebraOfLiesOver z.asIdeal t.asIdeal
       IsPurelyInseparable z.asIdeal.ResidueField t.asIdeal.ResidueField) :
-    ((Spec.map (CommRingCat.ofHom (algebraMap R S))).residueFieldMap
+    ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))).residueFieldMap
       t).hom.IsPurelyInseparable := by
   let := Localization.AtPrime.algebraOfLiesOver z.asIdeal t.asIdeal
   have hp := RingHom.isPurelyInseparable_algebraMap_iff.mpr h
   rw [algebraMap_residueField_eq_residueFieldMap t z hz] at hp
-  let : Field ((Spec (.of S)).residueField t) :=
-    Scheme.instFieldCarrierResidueField (Spec (.of S)) t
+  let : Field ((AlgebraicGeometry.Spec (.of S)).residueField t) :=
+    AlgebraicGeometry.Scheme.instFieldCarrierResidueField (AlgebraicGeometry.Spec (.of S)) t
   exact isPurelyInseparable_of_comp_ringEquiv
-    ((Scheme.Spec.residueFieldIso _ _).symm ≪≫
-      ((Spec _).residueFieldCongr hz).symm).commRingCatIsoToRingEquiv _
-    (Scheme.Spec.residueFieldIso _ _).commRingCatIsoToRingEquiv hp
+    ((AlgebraicGeometry.Scheme.Spec.residueFieldIso _ _).symm ≪≫
+      ((AlgebraicGeometry.Spec _).residueFieldCongr hz).symm).commRingCatIsoToRingEquiv _
+    (AlgebraicGeometry.Scheme.Spec.residueFieldIso _ _).commRingCatIsoToRingEquiv hp
 
 /-! ### Stacks 0BSR on spectra -/
 
@@ -166,19 +168,19 @@ theorem exists_mem_range_comap_away_of_completeOrthogonalIdempotents {A : Type u
 /-- **Stacks 0E1C, read on global sections.** If `g : U ⟶ X` is surjective with `U`
 quasi-compact, `p : X ⟶ Y` is integral between affine schemes and `g ≫ p` is locally of finite
 type, then `Spec` of `p` on global sections has finite fibres and finite residue field maps. -/
-theorem finite_specMap_appTop_of_surjective_of_locallyOfFiniteType {U X Y : Scheme.{u}}
-    (g : U ⟶ X) (p : X ⟶ Y) [IsAffine X] [IsAffine Y] [CompactSpace U] [IsIntegralHom p]
-    [LocallyOfFiniteType (g ≫ p)] (hg : Function.Surjective g) :
-    (∀ x, (Spec.map p.appTop ⁻¹' {x}).Finite) ∧
-      ∀ t, ((Spec.map p.appTop).residueFieldMap t).hom.Finite := by
-  have : IsIntegralHom (Spec.map p.appTop) :=
-    IsIntegralHom.SpecMap_iff.mpr (p.isIntegral_app ⊤ (isAffineOpen_top _))
-  have : LocallyOfFiniteType ((g ≫ X.isoSpec.hom) ≫ Spec.map p.appTop) := by
-    rw [Category.assoc, Scheme.isoSpec_hom_naturality, ← Category.assoc]
+theorem finite_specMap_appTop_of_surjective_of_locallyOfFiniteType {U X Y : AlgebraicGeometry.Scheme.{u}}
+    (g : U ⟶ X) (p : X ⟶ Y) [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] [CompactSpace U] [AlgebraicGeometry.IsIntegralHom p]
+    [AlgebraicGeometry.LocallyOfFiniteType (g ≫ p)] (hg : Function.Surjective g) :
+    (∀ x, (AlgebraicGeometry.Spec.map p.appTop ⁻¹' {x}).Finite) ∧
+      ∀ t, ((AlgebraicGeometry.Spec.map p.appTop).residueFieldMap t).hom.Finite := by
+  have : AlgebraicGeometry.IsIntegralHom (AlgebraicGeometry.Spec.map p.appTop) :=
+    AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mpr (p.isIntegral_app ⊤ (AlgebraicGeometry.isAffineOpen_top _))
+  have : AlgebraicGeometry.LocallyOfFiniteType ((g ≫ X.isoSpec.hom) ≫ AlgebraicGeometry.Spec.map p.appTop) := by
+    rw [Category.assoc, AlgebraicGeometry.Scheme.isoSpec_hom_naturality, ← Category.assoc]
     infer_instance
-  have : Surjective g := ⟨hg⟩
+  have : AlgebraicGeometry.Surjective g := ⟨hg⟩
   have hg' : Function.Surjective (g ≫ X.isoSpec.hom) :=
-    (inferInstance : Surjective (g ≫ X.isoSpec.hom)).surj
+    (inferInstance : AlgebraicGeometry.Surjective (g ≫ X.isoSpec.hom)).surj
   exact ⟨finite_preimage_singleton_of_surjective_of_locallyOfFiniteType _ _ hg',
     finite_residueFieldMap_of_surjective_of_locallyOfFiniteType _ _ hg'⟩
 
@@ -188,15 +190,15 @@ there is an étale `R`-algebra `R₂` with a prime `u` over `x` such that `Spec 
 covered by finitely many open and closed affine pieces `Spec (L i)`, each having exactly one
 point over `u`, with purely inseparable residue field extension. -/
 private theorem exists_split_spec {R S : CommRingCat.{u}} (φ : R ⟶ S) (hφ : φ.hom.IsIntegral)
-    (x : PrimeSpectrum R) (hfin : ((Spec.map φ) ⁻¹' {x}).Finite)
-    (hres : ∀ t, ((Spec.map φ).residueFieldMap t).hom.Finite) :
+    (x : PrimeSpectrum R) (hfin : ((AlgebraicGeometry.Spec.map φ) ⁻¹' {x}).Finite)
+    (hres : ∀ t, ((AlgebraicGeometry.Spec.map φ).residueFieldMap t).hom.Finite) :
     ∃ (R₂ A : CommRingCat.{u}) (a : R ⟶ R₂) (i₁ : R₂ ⟶ A) (i₂ : S ⟶ A),
-      IsPushout φ a i₂ i₁ ∧ a.hom.Etale ∧ ∃ u : Spec R₂, Spec.map a u = x ∧
+      IsPushout φ a i₂ i₁ ∧ a.hom.Etale ∧ ∃ u : AlgebraicGeometry.Spec R₂, AlgebraicGeometry.Spec.map a u = x ∧
       ∃ (n : ℕ) (L : Fin n → CommRingCat.{u}) (l : ∀ i, A ⟶ L i),
-        (∀ i, IsOpenImmersion (Spec.map (l i))) ∧ (∀ i, IsClosedImmersion (Spec.map (l i))) ∧
-        (∀ t : Spec A, ∃ i, t ∈ Set.range (Spec.map (l i))) ∧
-        ∀ i, ∃ v : Spec (L i), (Spec.map (i₁ ≫ l i)) ⁻¹' {u} = {v} ∧
-          ((Spec.map (i₁ ≫ l i)).residueFieldMap v).hom.IsPurelyInseparable := by
+        (∀ i, AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map (l i))) ∧ (∀ i, AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (l i))) ∧
+        (∀ t : AlgebraicGeometry.Spec A, ∃ i, t ∈ Set.range (AlgebraicGeometry.Spec.map (l i))) ∧
+        ∀ i, ∃ v : AlgebraicGeometry.Spec (L i), (AlgebraicGeometry.Spec.map (i₁ ≫ l i)) ⁻¹' {u} = {v} ∧
+          ((AlgebraicGeometry.Spec.map (i₁ ≫ l i)).residueFieldMap v).hom.IsPurelyInseparable := by
   let : Algebra R S := φ.hom.toAlgebra
   have : Algebra.IsIntegral R S := ⟨hφ⟩
   have hfinite : Set.Finite {q : Ideal S | q.IsPrime ∧ q.LiesOver x.asIdeal} := by
@@ -227,7 +229,7 @@ private theorem exists_split_spec {R S : CommRingCat.{u}} (φ : R ⟶ S) (hφ : 
     ⟨p₂, inferInstance⟩, specMap_eq_of_liesOver _ _, n,
     fun i => .of (Localization.Away (e i)), fun i => CommRingCat.ofHom (algebraMap _ _),
     fun i => inferInstance,
-    fun i => IsClosedImmersion.spec_of_surjective _
+    fun i => AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _
       (IsLocalization.Away.algebraMap_surjective_of_isIdempotentElem (e i) (he.idem i)), ?_, ?_⟩
   · exact exists_mem_range_comap_away_of_completeOrthogonalIdempotents he
   · intro i
@@ -256,12 +258,13 @@ private theorem exists_split_spec {R S : CommRingCat.{u}} (φ : R ⟶ S) (hφ : 
 end AlgebraicGeometry.ProperFlatStein
 
 namespace AlgebraicGeometry.Space.ProperFlatStein
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.ProperFlatStein
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -279,14 +282,14 @@ the private `exists_compact_chart_scheme_data` of
 target. -/
 private theorem exists_compact_chart_over_affine {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {T T' : BigFppfOver B S hS} (s : X ⟶ yoneda.obj T') (p : T' ⟶ T)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (hsurj : IsSurjective B S hS s)
     (hqc : IsQuasiCompact B S hS (s ≫ yoneda.map p))
     (hlft : IsLocallyOfFiniteType B S hS (s ≫ yoneda.map p)) :
     ∃ (U : BigFppfOver B S hS) (g : U ⟶ T'),
       CompactSpace ((BigFppfOver.toScheme B S hS).obj U) ∧
       Function.Surjective ((BigFppfOver.toScheme B S hS).map g) ∧
-      LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g ≫
+      AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g ≫
         (BigFppfOver.toScheme B S hS).map p) := by
   have hXqc : IsQuasiCompactSpace B S hS X :=
     isQuasiCompactSpace_source_of_isQuasiCompact B S hS (isAlgebraicSpace_yoneda B S hS T)
@@ -305,22 +308,22 @@ private theorem exists_compact_chart_over_affine {X : (BigFppfOver B S hS)ᵒᵖ
         ((surjective_yonedaMap_iff_surjective_pointsMap B S hS _).mpr hpts)
     exact (AlgebraicGeometry.surjective_iff _).mp hsurj'
   · have h0 : MorphismProperty.ContainsIdentities
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) :=
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       MorphismProperty.IsMultiplicative.toContainsIdentities
     have h1 : MorphismProperty.ContainsIdentities
         (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)) :=
       MorphismProperty.ContainsIdentities.inverseImage (BigFppfOver.toScheme B S hS)
     have h2 : MorphismProperty.RespectsIso
         (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)) :=
       MorphismProperty.RespectsIso.inverseImage _ (BigFppfOver.toScheme B S hS)
     have hbet : (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (𝟙 (yoneda.obj T)) :=
-      MorphismProperty.presheaf_of_isIso _ _
+      CategoryTheory.MorphismProperty.presheaf_of_isIso _ _
     have hsq2 : yoneda.map (Yoneda.fullyFaithful.preimage (a ≫ s) ≫ p) ≫ 𝟙 (yoneda.obj T) =
         a ≫ (s ≫ yoneda.map p) := by
       rw [CategoryTheory.Functor.map_comp, hgmap, Category.comp_id, Category.assoc]
@@ -366,22 +369,22 @@ theorem exists_isPullback_of_isPullback_toScheme_map {U₀ T₀ W T' : BigFppfOv
 /-- A point `u` of `Spec R` over the image of a point `w` of an affine object `W` of the site,
 along `Spec` of a map `a : Γ(W) ⟶ R`, is a point of the site object `Spec R ⟶ W` over `w`. -/
 theorem exists_pointsMap_siteMapOver_eq {W : BigFppfOver B S hS} {R : CommRingCat.{u}}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
-    (a : Γ((BigFppfOver.toScheme B S hS).obj W, ⊤) ⟶ R) (hR : B.Contains (Spec R))
-    (w : points B S hS (yoneda.obj W)) (u : Spec R)
-    (hu : Spec.map a u =
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
+    (a : Γ((BigFppfOver.toScheme B S hS).obj W, ⊤) ⟶ R) (hR : B.Contains (AlgebraicGeometry.Spec R))
+    (w : points B S hS (yoneda.obj W)) (u : AlgebraicGeometry.Spec R)
+    (hu : AlgebraicGeometry.Spec.map a u =
       ((BigFppfOver.toScheme B S hS).obj W).isoSpec.hom (pointsToScheme B S hS W w)) :
     ∃ z, pointsToScheme B S hS (BigFppfOver.siteObjectOver B S hS W hR
-        (Spec.map a ≫ ((BigFppfOver.toScheme B S hS).obj W).isoSpec.inv)) z = u ∧
+        (AlgebraicGeometry.Spec.map a ≫ ((BigFppfOver.toScheme B S hS).obj W).isoSpec.inv)) z = u ∧
       pointsMap B S hS _ (yoneda.map (BigFppfOver.siteMapOver B S hS W hR
-        (Spec.map a ≫ ((BigFppfOver.toScheme B S hS).obj W).isoSpec.inv))) z = w := by
+        (AlgebraicGeometry.Spec.map a ≫ ((BigFppfOver.toScheme B S hS).obj W).isoSpec.inv))) z = w := by
   obtain ⟨z, hz⟩ := surjective_pointsToScheme B S hS (BigFppfOver.siteObjectOver B S hS W hR
-    (Spec.map a ≫ ((BigFppfOver.toScheme B S hS).obj W).isoSpec.inv)) u
+    (AlgebraicGeometry.Spec.map a ≫ ((BigFppfOver.toScheme B S hS).obj W).isoSpec.inv)) u
   refine ⟨z, hz, injective_pointsToScheme B S hS W ?_⟩
   rw [pointsToScheme_pointsMap_yoneda, hz]
-  change ((BigFppfOver.toScheme B S hS).obj W).isoSpec.inv (Spec.map a u) =
+  change ((BigFppfOver.toScheme B S hS).obj W).isoSpec.inv (AlgebraicGeometry.Spec.map a u) =
     pointsToScheme B S hS W w
-  rw [hu, ← Scheme.Hom.comp_apply, Iso.hom_inv_id]
+  rw [hu, ← AlgebraicGeometry.Scheme.Hom.comp_apply, Iso.hom_inv_id]
   rfl
 
 /-- **Stacks 0BSR in the site.** Let `p : T' ⟶ W` be a morphism of the site between affine
@@ -391,24 +394,24 @@ residue field maps.  Then every point `w` of `W` is the image of a point `z₀` 
 pieces `V i`, open and closed in `T₀`, each of which has exactly one point `v` over `z₀`, with
 `κ(v)` purely inseparable over `κ(z₀)`. -/
 theorem exists_split_affine_chart_of_isAffine {W T' : BigFppfOver B S hS} (p : T' ⟶ W)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
     [_root_.AlgebraicGeometry.IsIntegralHom ((BigFppfOver.toScheme B S hS).map p)]
     (w : points B S hS (yoneda.obj W))
-    (hfin : ∀ x, (Spec.map ((BigFppfOver.toScheme B S hS).map p).appTop ⁻¹' {x}).Finite)
+    (hfin : ∀ x, (AlgebraicGeometry.Spec.map ((BigFppfOver.toScheme B S hS).map p).appTop ⁻¹' {x}).Finite)
     (hres : ∀ t,
-      ((Spec.map ((BigFppfOver.toScheme B S hS).map p).appTop).residueFieldMap t).hom.Finite) :
+      ((AlgebraicGeometry.Spec.map ((BigFppfOver.toScheme B S hS).map p).appTop).residueFieldMap t).hom.Finite) :
     ∃ (U₀ T₀ : BigFppfOver B S hS) (a₀ : U₀ ⟶ W) (p₀ : T₀ ⟶ U₀) (q₀ : T₀ ⟶ T')
       (z₀ : points B S hS (yoneda.obj U₀)) (n : ℕ)
       (V : Fin n → BigFppfOver B S hS) (ι : ∀ i, V i ⟶ T₀),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U₀) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T₀) ∧
-      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀) ∧
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map a₀) ∧
       IsPullback q₀ p₀ p a₀ ∧
       _root_.AlgebraicGeometry.IsIntegralHom ((BigFppfOver.toScheme B S hS).map p₀) ∧
       pointsMap B S hS (yoneda.obj U₀) (yoneda.map a₀) z₀ = w ∧
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (V i))) ∧
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V i))) ∧
       (∀ i, _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (ι i))) ∧
       (∀ i, _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map (ι i))) ∧
       (∀ t : (BigFppfOver.toScheme B S hS).obj T₀,
@@ -421,52 +424,52 @@ theorem exists_split_affine_chart_of_isAffine {W T' : BigFppfOver B S hS} (p : T
   -- Stacks 0BSR.
   obtain ⟨R₂, A, a, i₁, i₂, hpo, ha, u, hu, n, L, l, hopen, hclosed, hcover, hpiece⟩ :=
     exists_split_spec φ (((BigFppfOver.toScheme B S hS).map p).isIntegral_app ⊤
-      (isAffineOpen_top _))
+      (AlgebraicGeometry.isAffineOpen_top _))
       (((BigFppfOver.toScheme B S hS).obj W).isoSpec.hom (pointsToScheme B S hS W w)) (hfin _) hres
   -- The étale chart `U₀ = Spec R₂` of `W`, and the base change `T₀ = Spec A` of `T'`.
-  have : _root_.AlgebraicGeometry.Etale (Spec.map a) := HasRingHomProperty.Spec_iff.mpr ha
-  have hsqS : IsPullback (Spec.map i₂) (Spec.map i₁) (Spec.map φ) (Spec.map a) :=
-    isPullback_SpecMap_of_isPushout _ _ _ _ hpo
-  have : LocallyOfFinitePresentation (Spec.map i₂) :=
-    MorphismProperty.of_isPullback (P := @LocallyOfFinitePresentation) hsqS.flip inferInstance
-  let aS : Spec R₂ ⟶ (BigFppfOver.toScheme B S hS).obj W :=
-    Spec.map a ≫ ((BigFppfOver.toScheme B S hS).obj W).isoSpec.inv
-  let qS : Spec A ⟶ (BigFppfOver.toScheme B S hS).obj T' :=
-    Spec.map i₂ ≫ ((BigFppfOver.toScheme B S hS).obj T').isoSpec.inv
-  have hU₀c : B.Contains (Spec R₂) :=
+  have : _root_.AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map a) := AlgebraicGeometry.HasRingHomProperty.Spec_iff.mpr ha
+  have hsqS : IsPullback (AlgebraicGeometry.Spec.map i₂) (AlgebraicGeometry.Spec.map i₁) (AlgebraicGeometry.Spec.map φ) (AlgebraicGeometry.Spec.map a) :=
+    AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _ hpo
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (AlgebraicGeometry.Spec.map i₂) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFinitePresentation) hsqS.flip inferInstance
+  let aS : AlgebraicGeometry.Spec R₂ ⟶ (BigFppfOver.toScheme B S hS).obj W :=
+    AlgebraicGeometry.Spec.map a ≫ ((BigFppfOver.toScheme B S hS).obj W).isoSpec.inv
+  let qS : AlgebraicGeometry.Spec A ⟶ (BigFppfOver.toScheme B S hS).obj T' :=
+    AlgebraicGeometry.Spec.map i₂ ≫ ((BigFppfOver.toScheme B S hS).obj T').isoSpec.inv
+  have hU₀c : B.Contains (AlgebraicGeometry.Spec R₂) :=
     BigFppfSite.contains_of_locallyOfFinitePresentation B aS W.left.property
-  have hT₀c : B.Contains (Spec A) :=
+  have hT₀c : B.Contains (AlgebraicGeometry.Spec A) :=
     BigFppfSite.contains_of_locallyOfFinitePresentation B qS T'.left.property
   let U₀ := BigFppfOver.siteObjectOver B S hS W hU₀c aS
   let a₀ : U₀ ⟶ W := BigFppfOver.siteMapOver B S hS W hU₀c aS
-  let T₀ := BigFppfOver.siteObjectOver B S hS U₀ hT₀c (Spec.map i₁)
-  let p₀ : T₀ ⟶ U₀ := BigFppfOver.siteMapOver B S hS U₀ hT₀c (Spec.map i₁)
-  have hschemeSq : IsPullback qS (Spec.map i₁) ((BigFppfOver.toScheme B S hS).map p) aS :=
+  let T₀ := BigFppfOver.siteObjectOver B S hS U₀ hT₀c (AlgebraicGeometry.Spec.map i₁)
+  let p₀ : T₀ ⟶ U₀ := BigFppfOver.siteMapOver B S hS U₀ hT₀c (AlgebraicGeometry.Spec.map i₁)
+  have hschemeSq : IsPullback qS (AlgebraicGeometry.Spec.map i₁) ((BigFppfOver.toScheme B S hS).map p) aS :=
     hsqS.of_iso (Iso.refl _) ((BigFppfOver.toScheme B S hS).obj T').isoSpec.symm (Iso.refl _)
       ((BigFppfOver.toScheme B S hS).obj W).isoSpec.symm (by simp [qS]) (by simp)
-      (Scheme.isoSpec_inv_naturality _) (by simp [aS])
+      (AlgebraicGeometry.Scheme.isoSpec_inv_naturality _) (by simp [aS])
   obtain ⟨q₀, -, hsite⟩ :=
     exists_isPullback_of_isPullback_toScheme_map B S hS p a₀ p₀ hschemeSq
   -- The pieces `V i = Spec (L i)` of `T₀`.
-  have hVc : ∀ i, B.Contains (Spec (L i)) := fun i => by
+  have hVc : ∀ i, B.Contains (AlgebraicGeometry.Spec (L i)) := fun i => by
     have := hopen i
-    exact BigFppfSite.contains_of_locallyOfFinitePresentation B (Spec.map (l i)) hT₀c
+    exact BigFppfSite.contains_of_locallyOfFinitePresentation B (AlgebraicGeometry.Spec.map (l i)) hT₀c
   let V : Fin n → BigFppfOver B S hS := fun i =>
-    BigFppfOver.siteObjectOver B S hS T₀ (hVc i) (Spec.map (l i))
+    BigFppfOver.siteObjectOver B S hS T₀ (hVc i) (AlgebraicGeometry.Spec.map (l i))
   let ι : ∀ i, V i ⟶ T₀ := fun i =>
-    BigFppfOver.siteMapOver B S hS T₀ (hVc i) (Spec.map (l i))
+    BigFppfOver.siteMapOver B S hS T₀ (hVc i) (AlgebraicGeometry.Spec.map (l i))
   -- The point `z₀` of `U₀` over `w`.
   obtain ⟨z₀, rfl, hz₀⟩ := exists_pointsMap_siteMapOver_eq B S hS a hU₀c w u hu
-  refine ⟨U₀, T₀, a₀, p₀, q₀, z₀, n, V, ι, (inferInstance : IsAffine (Spec R₂)),
-    (inferInstance : IsAffine (Spec A)),
+  refine ⟨U₀, T₀, a₀, p₀, q₀, z₀, n, V, ι, (inferInstance : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec R₂)),
+    (inferInstance : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec A)),
     (presheaf_yoneda_map_etale_iff B S hS a₀).2
       (inferInstance : _root_.AlgebraicGeometry.Etale aS), hsite,
     MorphismProperty.of_isPullback (P := @_root_.AlgebraicGeometry.IsIntegralHom)
       hschemeSq inferInstance, hz₀,
-    fun i => (inferInstance : IsAffine (Spec (L i))), hopen, hclosed, hcover, fun i => ?_⟩
+    fun i => (inferInstance : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (L i))), hopen, hclosed, hcover, fun i => ?_⟩
   obtain ⟨v, hv⟩ := hpiece i
-  have hmap : (BigFppfOver.toScheme B S hS).map (ι i ≫ p₀) = Spec.map (i₁ ≫ l i) := by
-    rw [Functor.map_comp, Spec.map_comp]
+  have hmap : (BigFppfOver.toScheme B S hS).map (ι i ≫ p₀) = AlgebraicGeometry.Spec.map (i₁ ≫ l i) := by
+    rw [Functor.map_comp, AlgebraicGeometry.Spec.map_comp]
     rfl
   exact ⟨v, by rwa [hmap]⟩
 
@@ -489,14 +492,14 @@ theorem exists_split_affine_chart
     ∃ (U₀ T₀ : BigFppfOver B S hS) (ξ₀ : yoneda.obj U₀ ⟶ Y) (p₀ : T₀ ⟶ U₀)
       (e₀ : yoneda.obj T₀ ⟶ Y') (z₀ : points B S hS (yoneda.obj U₀)) (n : ℕ)
       (V : Fin n → BigFppfOver B S hS) (ι : ∀ i, V i ⟶ T₀),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U₀) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T₀) ∧
-      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀) ∧
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf ξ₀ ∧
       IsPullback e₀ (yoneda.map p₀) π ξ₀ ∧
       _root_.AlgebraicGeometry.IsIntegralHom ((BigFppfOver.toScheme B S hS).map p₀) ∧
       pointsMap B S hS (yoneda.obj U₀) ξ₀ z₀ = y ∧
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (V i))) ∧
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V i))) ∧
       (∀ i, _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (ι i))) ∧
       (∀ i, _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map (ι i))) ∧
       (∀ t : (BigFppfOver.toScheme B S hS).obj T₀,
@@ -525,7 +528,7 @@ theorem exists_split_affine_chart
   have := hT'aff
   have : CompactSpace ((BigFppfOver.toScheme B S hS).obj U) := hUcpt
   have := hpint
-  have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g ≫
+  have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g ≫
       (BigFppfOver.toScheme B S hS).map p) := hglft
   obtain ⟨hfin, hres⟩ := finite_specMap_appTop_of_surjective_of_locallyOfFiniteType
     ((BigFppfOver.toScheme B S hS).map g) ((BigFppfOver.toScheme B S hS).map p) hgsurj
@@ -539,3 +542,4 @@ theorem exists_split_affine_chart
 end AlgebraicGeometry.Space.ProperFlatStein
 
 end
+end Stacks

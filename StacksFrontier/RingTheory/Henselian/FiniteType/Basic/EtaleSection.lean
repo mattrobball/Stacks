@@ -26,6 +26,7 @@ to an idempotent, finiteness of the quasi-finite primes over the maximal ideal, 
 étale algebras over a henselian local ring at a residue point.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -624,3 +625,4 @@ lemma henselian_etale_residue_point_section
   exact henselian_etale_section_residue_compat R R' P c hcunit pres a ha hpin
 
 end
+end Stacks

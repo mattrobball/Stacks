@@ -53,11 +53,13 @@ is bijective, and a uniformizer of a discrete valuation ring is an irreducible e
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
-open AdicCompletion IsLocalRing
+open _root_.AdicCompletion _root_.IsLocalRing
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- **Stacks Project, Tag 039H**, part (1). The completion of the target of an unramified local
 homomorphism of Noetherian local rings is a finite module over the completion of the source. -/
@@ -234,3 +236,4 @@ theorem unramified_iff_uniformizer_and_residueField
     exact ⟨Algebra.FormallyUnramified.of_map_maximalIdeal hmax, hft⟩
 
 end RingHom
+end Stacks

@@ -61,7 +61,7 @@ private theorem isSchemeTheoreticallyDominant_morphismRestrict {A B : Scheme.{u}
 /-- The compatibility making `Z ×_X B ⟶ X' ×_S Y` well defined, for `Z ⟶ X ×_S Y` and
 `b : X' ⟶ X` identified with `b₀ : B ⟶ X` through `e`. -/
 theorem pullback_snd_inv_comp_eq {X Y S X' B Z : Scheme.{u}} (p : X ⟶ S) (q : Y ⟶ S)
-    (b : X' ⟶ X) (b₀ : B ⟶ X) (e : X' ≅ B) (he : e.hom ≫ b₀ = b) (i : Z ⟶ pullback p q) :
+    (b : X' ⟶ X) (b₀ : B ⟶ X) (e : X' ≅ B) (he : e.hom ≫ b₀ = b) (i : Z ⟶ Limits.pullback p q) :
     (pullback.snd (i ≫ pullback.fst p q) b₀ ≫ e.inv) ≫ b ≫ p =
       (pullback.fst (i ≫ pullback.fst p q) b₀ ≫ i ≫ pullback.snd p q) ≫ q := by
   subst he
@@ -73,15 +73,15 @@ theorem pullback_snd_inv_comp_eq {X Y S X' B Z : Scheme.{u}} (p : X ⟶ S) (q : 
 closed immersion, being a base change of `i`. -/
 theorem isClosedImmersion_of_comp_fst_of_comp_snd {X Y S X' B Z : Scheme.{u}} (p : X ⟶ S)
     (q : Y ⟶ S) (b : X' ⟶ X) (b₀ : B ⟶ X) (e : X' ≅ B) (he : e.hom ≫ b₀ = b)
-    (i : Z ⟶ pullback p q) [IsClosedImmersion i]
-    (l : pullback (i ≫ pullback.fst p q) b₀ ⟶ pullback (b ≫ p) q)
+    (i : Z ⟶ Limits.pullback p q) [IsClosedImmersion i]
+    (l : Limits.pullback (i ≫ pullback.fst p q) b₀ ⟶ Limits.pullback (b ≫ p) q)
     (hl₁ : l ≫ pullback.fst (b ≫ p) q = pullback.snd (i ≫ pullback.fst p q) b₀ ≫ e.inv)
     (hl₂ : l ≫ pullback.snd (b ≫ p) q =
       pullback.fst (i ≫ pullback.fst p q) b₀ ≫ i ≫ pullback.snd p q) :
     IsClosedImmersion l := by
-  let f₁ : pullback p q ⟶ X := pullback.fst p q
-  let m := pullback.map b f₁ b₀ f₁ e.hom (𝟙 (pullback p q)) (𝟙 X) he.symm (by simp)
-  let τ : pullback (b ≫ p) q ⟶ pullback f₁ b₀ :=
+  let f₁ : Limits.pullback p q ⟶ X := pullback.fst p q
+  let m := pullback.map b f₁ b₀ f₁ e.hom (𝟙 (Limits.pullback p q)) (𝟙 X) he.symm (by simp)
+  let τ : Limits.pullback (b ≫ p) q ⟶ Limits.pullback f₁ b₀ :=
     (pullbackRightPullbackFstIso p q b).inv ≫ m ≫ (pullbackSymmetry f₁ b₀).inv
   have hm₁ : m ≫ pullback.fst b₀ f₁ = pullback.fst b f₁ ≫ e.hom := pullback.lift_fst _ _ _
   have hm₂ : m ≫ pullback.snd b₀ f₁ = pullback.snd b f₁ :=
@@ -92,7 +92,7 @@ theorem isClosedImmersion_of_comp_fst_of_comp_snd {X Y S X' B Z : Scheme.{u}} (p
   have hτsnd : τ ≫ pullback.snd f₁ b₀ = pullback.fst (b ≫ p) q ≫ e.hom := by
     simp [τ, hm₁, f₁]
   have : IsIso m :=
-    pullback.map_isIso b f₁ b₀ f₁ e.hom (𝟙 (pullback p q)) (𝟙 X) he.symm (by simp)
+    pullback.map_isIso b f₁ b₀ f₁ e.hom (𝟙 (Limits.pullback p q)) (𝟙 X) he.symm (by simp)
   have : IsIso τ := by
     dsimp only [τ]
     infer_instance
@@ -111,13 +111,13 @@ theorem isClosedImmersion_of_comp_fst_of_comp_snd {X Y S X' B Z : Scheme.{u}} (p
 change `pullback.fst h b₀` over `h ⁻¹ᵁ C`. -/
 theorem isIso_morphismRestrict_pullbackFst {Z X B : Scheme.{u}} (h : Z ⟶ X) (b₀ : B ⟶ X)
     (C : X.Opens) [IsIso (b₀ ∣_ C)] : IsIso (pullback.fst h b₀ ∣_ h ⁻¹ᵁ C) := by
-  let R : (pullback h b₀).Opens := pullback.fst h b₀ ⁻¹ᵁ (h ⁻¹ᵁ C)
+  let R : (Limits.pullback h b₀).Opens := pullback.fst h b₀ ⁻¹ᵁ (h ⁻¹ᵁ C)
   let pR : R.toScheme ⟶ (h ⁻¹ᵁ C).toScheme := pullback.fst h b₀ ∣_ (h ⁻¹ᵁ C)
   have hRB : R = pullback.snd h b₀ ⁻¹ᵁ (b₀ ⁻¹ᵁ C) := by
     change (pullback.fst h b₀ ≫ h) ⁻¹ᵁ C = (pullback.snd h b₀ ≫ b₀) ⁻¹ᵁ C
     rw [pullback.condition]
   let qR : R.toScheme ⟶ (b₀ ⁻¹ᵁ C).toScheme :=
-    ((pullback h b₀).isoOfEq hRB).hom ≫ (pullback.snd h b₀ ∣_ (b₀ ⁻¹ᵁ C))
+    ((Limits.pullback h b₀).isoOfEq hRB).hom ≫ (pullback.snd h b₀ ∣_ (b₀ ⁻¹ᵁ C))
   have hqR : qR ≫ (b₀ ⁻¹ᵁ C).ι = R.ι ≫ pullback.snd h b₀ := by
     simp [qR, morphismRestrict_ι]
   have hBig : IsPullback pR (R.ι ≫ pullback.snd h b₀) ((h ⁻¹ᵁ C).ι ≫ h) b₀ := by
@@ -167,15 +167,15 @@ statement, which picks a centre out of the admissibility hypothesis. -/
 theorem exists_iso_image_strictTransform_of_centre
     {X Y S V X' : Scheme.{u}} (p : X ⟶ S) (q : Y ⟶ S)
     (U : X.Opens) (b : X' ⟶ X)
-    (f : V ⟶ pullback p q) [QuasiCompact f]
-    (g : V ⟶ pullback (b ≫ p) q)
+    (f : V ⟶ Limits.pullback p q) [QuasiCompact f]
+    (g : V ⟶ Limits.pullback (b ≫ p) q)
     (hfU : Set.range (f ≫ pullback.fst p q).base ⊆ (U : Set X))
     (hbgX : g ≫ pullback.fst (b ≫ p) q ≫ b = f ≫ pullback.fst p q)
     (hbgY : g ≫ pullback.snd (b ≫ p) q = f ≫ pullback.snd p q)
     (I : X.IdealSheafData) (e : X' ≅ blowUp I)
     (he : e.hom ≫ blowUpToBase I = b)
     (hdisj : Disjoint (U : Set X) (I.support : Set X)) :
-    ∃ (j : strictTransform (f.imageι ≫ pullback.fst p q) I ⟶ pullback (b ≫ p) q)
+    ∃ (j : strictTransform (f.imageι ≫ pullback.fst p q) I ⟶ Limits.pullback (b ≫ p) q)
       (a : g.image ≅ strictTransform (f.imageι ≫ pullback.fst p q) I),
       j ≫ pullback.fst (b ≫ p) q ≫ e.hom =
         strictTransformι (f.imageι ≫ pullback.fst p q) I ≫
@@ -188,15 +188,15 @@ theorem exists_iso_image_strictTransform_of_centre
   classical
   let b₀ : blowUp I ⟶ X := blowUpToBase I
   let h : f.image ⟶ X := f.imageι ≫ pullback.fst p q
-  let l : pullback h b₀ ⟶ pullback (b ≫ p) q :=
+  let l : Limits.pullback h b₀ ⟶ Limits.pullback (b ≫ p) q :=
     pullback.lift (pullback.snd h b₀ ≫ e.inv) (pullback.fst h b₀ ≫ f.imageι ≫ pullback.snd p q)
       (pullback_snd_inv_comp_eq p q b b₀ e he f.imageι)
   have hl₁ : l ≫ pullback.fst (b ≫ p) q = pullback.snd h b₀ ≫ e.inv := pullback.lift_fst _ _ _
   have hl₂ : l ≫ pullback.snd (b ≫ p) q = pullback.fst h b₀ ≫ f.imageι ≫ pullback.snd p q :=
     pullback.lift_snd _ _ _
   have := isClosedImmersion_of_comp_fst_of_comp_snd p q b b₀ e he f.imageι l hl₁ hl₂
-  let j : strictTransform h I ⟶ pullback (b ≫ p) q := strictTransformι h I ≫ l
-  let t : V ⟶ pullback h b₀ := pullback.lift f.toImage (g ≫ pullback.fst (b ≫ p) q ≫ e.hom)
+  let j : strictTransform h I ⟶ Limits.pullback (b ≫ p) q := strictTransformι h I ≫ l
+  let t : V ⟶ Limits.pullback h b₀ := pullback.lift f.toImage (g ≫ pullback.fst (b ≫ p) q ≫ e.hom)
     (by simp [h, b₀, he, hbgX])
   have ht₁ : t ≫ pullback.fst h b₀ = f.toImage := pullback.lift_fst _ _ _
   have ht₂ : t ≫ pullback.snd h b₀ = g ≫ pullback.fst (b ≫ p) q ≫ e.hom := pullback.lift_snd _ _ _
@@ -204,7 +204,7 @@ theorem exists_iso_image_strictTransform_of_centre
     (by simp [hl₂, reassoc_of% ht₁, reassoc_of% f.toImage_imageι, hbgY])
   let C : X.Opens := I.support.compl
   let W : f.image.Opens := h ⁻¹ᵁ C
-  let R : (pullback h b₀).Opens := pullback.fst h b₀ ⁻¹ᵁ W
+  let R : (Limits.pullback h b₀).Opens := pullback.fst h b₀ ⁻¹ᵁ W
   have hWpre : f.toImage ⁻¹ᵁ W = ⊤ := by
     ext x
     change ((f.toImage ≫ f.imageι) ≫ pullback.fst p q) x ∈ C ↔ True
@@ -242,8 +242,8 @@ scheme-theoretic image of `g` is the strict transform along `b` of that of `f`. 
 theorem exists_iso_image_strictTransform
     {X Y S V X' : Scheme.{u}} (p : X ⟶ S) (q : Y ⟶ S)
     (U : X.Opens) (b : X' ⟶ X)
-    (f : V ⟶ pullback p q) [QuasiCompact f]
-    (g : V ⟶ pullback (b ≫ p) q)
+    (f : V ⟶ Limits.pullback p q) [QuasiCompact f]
+    (g : V ⟶ Limits.pullback (b ≫ p) q)
     (hfU : Set.range (f ≫ pullback.fst p q).base ⊆ (U : Set X))
     (hbgX : g ≫ pullback.fst (b ≫ p) q ≫ b = f ≫ pullback.fst p q)
     (hbgY : g ≫ pullback.snd (b ≫ p) q = f ≫ pullback.snd p q)
@@ -252,7 +252,7 @@ theorem exists_iso_image_strictTransform
       ∃ e : X' ≅ blowUp I,
         e.hom ≫ blowUpToBase I = b ∧
         Disjoint (U : Set X) (I.support : Set X) ∧
-        ∃ (j : strictTransform (f.imageι ≫ pullback.fst p q) I ⟶ pullback (b ≫ p) q)
+        ∃ (j : strictTransform (f.imageι ≫ pullback.fst p q) I ⟶ Limits.pullback (b ≫ p) q)
           (a : g.image ≅ strictTransform (f.imageι ≫ pullback.fst p q) I),
           j ≫ pullback.fst (b ≫ p) q ≫ e.hom =
             strictTransformι (f.imageι ≫ pullback.fst p q) I ≫

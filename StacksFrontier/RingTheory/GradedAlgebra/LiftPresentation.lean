@@ -107,6 +107,7 @@ and of
 `private exists_homogeneous_lift` of the latter file. Those files are not edited here.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open DirectSum MvPolynomial TensorProduct
@@ -184,6 +185,7 @@ private theorem mul_eq_zero_of_mem_of_mul_eq_bot {A : Type*} [CommRing A] {I : I
   simpa using h
 
 namespace Submodule
+open scoped _root_.Submodule
 
 variable {A M : Type*} [CommRing A] [AddCommGroup M] [Module A M]
 
@@ -228,6 +230,7 @@ theorem eq_top_of_le_sup_smul_top_of_isNilpotent {I : Ideal A} (hI : IsNilpotent
 end Submodule
 
 namespace LinearMap
+open scoped _root_.LinearMap
 
 variable {A M Q : Type*} [CommRing A] [AddCommGroup M] [Module A M]
   [AddCommGroup Q] [Module A Q]
@@ -303,6 +306,7 @@ theorem ker_eq_bot_of_ker_le_smul_top_of_flat [Module.Flat A Q] {I : Ideal A} (h
 end LinearMap
 
 namespace Module.Flat
+open scoped _root_.Module _root_.Module.Flat
 
 /-- A module which decomposes as a direct sum of flat submodules is flat. For a graded algebra
 whose graded pieces are finite projective this gives flatness of the algebra, which is the
@@ -315,6 +319,7 @@ theorem of_decomposition {ι R M : Type*} [DecidableEq ι] [CommRing R] [AddComm
 end Module.Flat
 
 namespace Ideal
+open scoped _root_.Ideal
 
 section SquareZero
 
@@ -533,8 +538,9 @@ theorem mem_smul_top_of_map_eq_zero (ε : A →ₐ[k] k) (I : Ideal A)
 end MvPolynomial
 
 namespace GradedAlgebra
+open scoped _root_.GradedAlgebra
 
-open MvPolynomial
+open MvPolynomial _root_.MvPolynomial
 
 universe u v w t
 
@@ -646,7 +652,7 @@ theorem exists_isWeightedHomogeneous_aeval_eq_of_mem_smul
       Submodule.smul_eq_zero_of_mem_smul_top_of_mul_eq_bot hIsq ha
         (hπker _ (by rw [map_sub, hπH₀, sub_self]))
     refine ⟨MvPolynomial.C a * H₀, ?_, ?_, ?_⟩
-    · simpa using (isWeightedHomogeneous_C d a).mul (hG.map (algebraMap k A))
+    · simpa using (isWeightedHomogeneous_C d a).mul ((IsWeightedHomogeneous.map hG (algebraMap k A)))
     · rw [map_mul, MvPolynomial.map_C, show (ε : A →+* k) a = ε a from rfl, hεI a ha,
         map_zero, zero_mul]
     · rw [map_mul, MvPolynomial.aeval_C, ← Algebra.smul_def]
@@ -681,7 +687,7 @@ theorem exists_homogeneous_lift_relation
     ∃ G : MvPolynomial (Fin n) A, IsWeightedHomogeneous d G e ∧
       MvPolynomial.map (ε : A →+* k) G = F ∧ aeval q G = 0 := by
   set F' := MvPolynomial.map (algebraMap k A) F with hF'def
-  have hF' : IsWeightedHomogeneous d F' e := hF.map _
+  have hF' : IsWeightedHomogeneous d F' e := (IsWeightedHomogeneous.map hF _)
   have hmapF' : MvPolynomial.map (ε : A →+* k) F' = F := MvPolynomial.map_map_algebraMap ε F
   have hmem : aeval q F' ∈ gradingQ e :=
     aeval_mem_grading_of_isWeightedHomogeneous gradingQ hqmem hF'
@@ -802,3 +808,4 @@ theorem aeval_eq_zero_iff_mem_span_of_flat [Module.Flat A Q] (hIsq : I * I = ⊥
 end GradedAlgebra
 
 end
+end Stacks

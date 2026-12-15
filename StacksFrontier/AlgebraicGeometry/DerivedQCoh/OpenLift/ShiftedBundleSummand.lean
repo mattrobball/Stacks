@@ -88,7 +88,7 @@ instances for sheaf categories as global ones.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open TopologicalSpace StrictlyPerfect HomologicalComplex StacksDraft.StupidTruncation
+open TopologicalSpace _root_.Stacks.StrictlyPerfect HomologicalComplex _root_.Stacks.StacksDraft.StupidTruncation
 open Stacks.Cohomology.PerfectComplexes Stacks.Cohomology.TorAmplitude
 
 universe u
@@ -317,7 +317,7 @@ private theorem iso_free_restrict {X : Scheme.{u}} (V : X.Opens) (M : X.Modules)
   refine ⟨I, hI, ⟨?_⟩⟩
   exact (Stacks.AlgebraicGeometry.PerfectCohomology.restrictModulesIsoRestrict X V).app M ≪≫
     (Scheme.Modules.restrictFunctor V.ι).mapIso e ≪≫
-    (Scheme.Modules.restrictFreeIso V.ι I).symm
+    (AlgebraicGeometry.Scheme.Modules.restrictFreeIso V.ι I).symm
 
 /-! ### The two global inputs extracted from the local data -/
 

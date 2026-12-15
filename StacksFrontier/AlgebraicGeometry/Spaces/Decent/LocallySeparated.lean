@@ -89,14 +89,16 @@ ranges of `AlgebraicGeometry.Space.Decent.residuePairMap` and the diagonal is th
 * [Stacks Project, Tag 03JV](https://stacks.math.columbia.edu/tag/03JV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
+open scoped _root_.TensorProduct
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The diagonal of a kernel pair -/
 
@@ -129,7 +131,7 @@ private theorem isPullback_diagonal_of_kernelPair
 /-! ### An immersed equivalence relation over a field is a closed immersion -/
 
 /-- The codiscrete groupoid on an object: all pairs of points are arrows. -/
-private noncomputable def pairGroupoid {S : Scheme.{u}} (U : Over S) :
+private noncomputable def pairGroupoid {S : AlgebraicGeometry.Scheme.{u}} (U : Over S) :
     GroupoidScheme S where
   objects := U
   arrows := U ⨯ U
@@ -164,9 +166,9 @@ private noncomputable def pairGroupoid {S : Scheme.{u}} (U : Over S) :
 /-- The relation of a groupoid over a field has closed image as soon as that image is
 locally closed. -/
 private theorem isClosed_range_groupoid_relation
-    {S : Scheme.{u}} {k : Type u} [Field k]
+    {S : AlgebraicGeometry.Scheme.{u}} {k : Type u} [Field k]
     (G : GroupoidScheme S)
-    (hfield : G.objects.left = Spec (.of k))
+    (hfield : G.objects.left = AlgebraicGeometry.Spec (.of k))
     (h : IsLocallyClosed (Set.range (prod.lift G.target G.source).left.base)) :
     IsClosed (Set.range (prod.lift G.target G.source).left.base) := by
   let F : GroupoidScheme.Hom G (pairGroupoid G.objects) :=
@@ -186,11 +188,11 @@ private theorem isClosed_range_groupoid_relation
 
 /-- An immersed equivalence relation on the spectrum of a field is a closed immersion. -/
 private theorem isClosedImmersion_equivalenceRelation_over_field
-    {S : Scheme.{u}} {k : Type u} [Field k] {R U : Over S}
+    {S : AlgebraicGeometry.Scheme.{u}} {k : Type u} [Field k] {R U : Over S}
     (j : PreRelation R U)
     [IsEquivalenceRelation j.target j.source]
-    (hfield : U.left = Spec (.of k)) [IsImmersion j.left] :
-    IsClosedImmersion j.left := by
+    (hfield : U.left = AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsImmersion j.left] :
+    AlgebraicGeometry.IsClosedImmersion j.left := by
   obtain ⟨G, hG, _⟩ := existsUnique_groupoidScheme_of_isEquivalenceRelation j
   rcases hG with ⟨hobj, harr, hsource, htarget⟩
   cases hobj
@@ -204,25 +206,25 @@ private theorem isClosedImmersion_equivalenceRelation_over_field
     rw [← hj]
     apply isClosed_range_groupoid_relation G hfield
     rw [hj]
-    exact IsImmersion.isLocallyClosed_range (f := j.left)
-  exact (IsClosedImmersion.iff_isPreimmersion (f := j.left)).mpr ⟨inferInstance, hc⟩
+    exact AlgebraicGeometry.IsImmersion.isLocallyClosed_range (f := j.left)
+  exact (AlgebraicGeometry.IsClosedImmersion.iff_isPreimmersion (f := j.left)).mpr ⟨inferInstance, hc⟩
 
 /-! ### Monomorphisms into schemes étale over a field -/
 
 /-- A monomorphism into a coproduct of spectra of fields is an open immersion. -/
 private theorem isOpenImmersion_of_mono_to_coproduct_fields
     {ι : Type v} [Small.{u} ι] (k : ι → Type u) [∀ i, Field (k i)]
-    {Y : Scheme.{u}} (f : Y ⟶ ∐ fun i ↦ Spec (.of (k i))) [Mono f] :
-    IsOpenImmersion f := by
+    {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ ∐ fun i ↦ AlgebraicGeometry.Spec (.of (k i))) [Mono f] :
+    AlgebraicGeometry.IsOpenImmersion f := by
   obtain ⟨J, e, he⟩ := exists_iso_coproduct_spec_of_mono k f
-  have : IsOpenImmersion (Sigma.desc
-      (fun j : J ↦ Sigma.ι (fun i ↦ Spec (.of (k i))) j.val)) := by
-    apply isOpenImmersion_sigmaDesc
+  have : AlgebraicGeometry.IsOpenImmersion (Limits.Sigma.desc
+      (fun j : J ↦ Sigma.ι (fun i ↦ AlgebraicGeometry.Spec (.of (k i))) j.val)) := by
+    apply AlgebraicGeometry.isOpenImmersion_sigmaDesc
     intro i j hij
     change Disjoint _ _
     rw [Set.disjoint_left]
     rintro z ⟨a, rfl⟩ ⟨b, hab⟩
-    have heq := (sigmaι_eq_iff (fun i ↦ Spec (.of (k i))) j.val i.val b a).mp hab
+    have heq := (AlgebraicGeometry.sigmaι_eq_iff (fun i ↦ AlgebraicGeometry.Spec (.of (k i))) j.val i.val b a).mp hab
     exact hij (Subtype.ext (congrArg Sigma.fst heq).symm)
   rw [← he]
   infer_instance
@@ -231,14 +233,14 @@ private theorem isOpenImmersion_of_mono_to_coproduct_fields
 immersion. -/
 @[sga "3 XI 3.10" "special case"]
 private theorem isOpenImmersion_of_mono_to_etale_field
-    {k : Type u} [Field k] {Y Z : Scheme.{u}}
-    (f : Y ⟶ Z) (g : Z ⟶ Spec (.of k)) [Mono f] [Etale g] :
-    IsOpenImmersion f := by
+    {k : Type u} [Field k] {Y Z : AlgebraicGeometry.Scheme.{u}}
+    (f : Y ⟶ Z) (g : Z ⟶ AlgebraicGeometry.Spec (.of k)) [Mono f] [AlgebraicGeometry.Etale g] :
+    AlgebraicGeometry.IsOpenImmersion f := by
   obtain ⟨I, K, hfield, halg, hfinite, hsep, e, he⟩ :=
     (etale_iff_iso_coproduct_spectra_finite_separable k g).mp inferInstance
-  have : IsOpenImmersion (f ≫ e.hom) :=
+  have : AlgebraicGeometry.IsOpenImmersion (f ≫ e.hom) :=
     isOpenImmersion_of_mono_to_coproduct_fields K (f ≫ e.hom)
-  exact IsOpenImmersion.of_comp f e.hom
+  exact AlgebraicGeometry.IsOpenImmersion.of_comp f e.hom
 
 /-! ### The product of two affine schemes -/
 
@@ -246,28 +248,28 @@ private theorem isOpenImmersion_of_mono_to_etale_field
 private noncomputable def tensorProductBinaryFanIsLimit
     (A B : Type u) [CommRing A] [CommRing B] :
     IsLimit (BinaryFan.mk
-      (Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeft
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeft
         (R := ℤ) (S := ℤ) (A := A) (B := B)).toRingHom))
-      (Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight
         (R := ℤ) (A := A) (B := B)).toRingHom))) := by
   let c := CommRingCat.coproductCocone (.of A) (.of B)
   let hc := CommRingCat.coproductCoconeIsColimit (.of A) (.of B)
   let h : IsLimit (BinaryFan.mk c.inl.op c.inr.op) := BinaryCofan.IsColimit.op hc
-  exact isLimitMapConeBinaryFanEquiv Scheme.Spec _ _ (isLimitOfPreserves Scheme.Spec h)
+  exact isLimitMapConeBinaryFanEquiv AlgebraicGeometry.Scheme.Spec _ _ (isLimitOfPreserves AlgebraicGeometry.Scheme.Spec h)
 
 /-- The spectrum of a tensor product over `ℤ` as the product of the two spectra. -/
 private noncomputable def tensorProductIsoProd
     (A B : Type u) [CommRing A] [CommRing B] :
-    Spec (.of (A ⊗[ℤ] B)) ≅ Spec (.of A) ⨯ Spec (.of B) :=
+    AlgebraicGeometry.Spec (.of (A ⊗[ℤ] B)) ≅ AlgebraicGeometry.Spec (.of A) ⨯ AlgebraicGeometry.Spec (.of B) :=
   (tensorProductBinaryFanIsLimit A B).conePointUniqueUpToIso
     (t := BinaryFan.mk prod.fst prod.snd) (prodIsProd _ _)
 
 private lemma tensorProductIsoProd_hom
     (A B : Type u) [CommRing A] [CommRing B] :
     (tensorProductIsoProd A B).hom = prod.lift
-      (Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeft
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeft
         (R := ℤ) (S := ℤ) (A := A) (B := B)).toRingHom))
-      (Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight
         (R := ℤ) (A := A) (B := B)).toRingHom)) := by
   apply prod.hom_ext
   · simp only [prod.lift_fst]
@@ -298,15 +300,15 @@ private theorem closure_image_compl_disjoint_image_of_isInducing
 residue field at a prime of the target. -/
 private theorem exists_residueFieldIso_of_mono
     {A K : Type u} [CommRing A] [Field K]
-    (a : Spec (.of K) ⟶ Spec (.of A)) [Mono a] :
+    (a : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of A)) [Mono a] :
     ∃ (p : PrimeSpectrum A) (e : p.asIdeal.ResidueField ≃+* K),
-      e.toRingHom.comp (algebraMap A p.asIdeal.ResidueField) = (Spec.preimage a).hom := by
-  let f := (Spec.preimage a).hom
+      e.toRingHom.comp (algebraMap A p.asIdeal.ResidueField) = (AlgebraicGeometry.Spec.preimage a).hom := by
+  let f := (AlgebraicGeometry.Spec.preimage a).hom
   have : Epi (CommRingCat.ofHom f) := ⟨by
     intro Z g h hgh
-    apply Spec.map_injective
+    apply AlgebraicGeometry.Spec.map_injective
     apply (cancel_mono a).mp
-    simpa [Spec.map_comp, f] using congrArg Spec.map hgh⟩
+    simpa [AlgebraicGeometry.Spec.map_comp, f] using congrArg AlgebraicGeometry.Spec.map hgh⟩
   let p : PrimeSpectrum A := ⟨RingHom.ker f, RingHom.ker_isPrime f⟩
   have : p.asIdeal.IsPrime := p.isPrime
   have hunit : p.asIdeal.primeCompl ≤ Submonoid.comap f (IsUnit.submonoid K) :=
@@ -365,21 +367,21 @@ private lemma finite_of_disjoint_offDiagonalClosure
 an immersed relation with an open diagonal and a map from the self-intersection, is finite
 over the field. -/
 private theorem finite_etale_field_of_immersed_relation
-    {A k : Type u} [CommRing A] [Field k] {T R : Scheme.{u}}
-    (a : T ⟶ Spec (.of A)) [Mono a]
-    (g : T ⟶ Spec (.of k)) [Etale g]
-    (s t : R ⟶ Spec (.of A)) [IsImmersion (prod.lift s t)]
-    (e : Spec (.of A) ⟶ R) [IsOpenImmersion e]
+    {A k : Type u} [CommRing A] [Field k] {T R : AlgebraicGeometry.Scheme.{u}}
+    (a : T ⟶ AlgebraicGeometry.Spec (.of A)) [Mono a]
+    (g : T ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Etale g]
+    (s t : R ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsImmersion (prod.lift s t)]
+    (e : AlgebraicGeometry.Spec (.of A) ⟶ R) [AlgebraicGeometry.IsOpenImmersion e]
     (hes : e ≫ s = 𝟙 _) (het : e ≫ t = 𝟙 _)
-    (c : pullback g g ⟶ R)
+    (c : Limits.pullback g g ⟶ R)
     (hcs : c ≫ s = pullback.fst g g ≫ a)
     (hct : c ≫ t = pullback.snd g g ≫ a) :
-    IsFinite g := by
+    AlgebraicGeometry.IsFinite g := by
   classical
   obtain ⟨I, K, _, _, hfinite, _, E, hE⟩ :=
     (etale_iff_iso_coproduct_spectra_finite_separable k g).mp inferInstance
-  let v (i : I) := Sigma.ι (fun i ↦ Spec (.of (K i))) i ≫ E.inv
-  have hvg (i : I) : v i ≫ g = Spec.map (CommRingCat.ofHom (algebraMap k (K i))) := by
+  let v (i : I) := Sigma.ι (fun i ↦ AlgebraicGeometry.Spec (.of (K i))) i ≫ E.inv
+  have hvg (i : I) : v i ≫ g = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (K i))) := by
     rw [← hE]
     simp [v]
   have hvmono (i : I) : Mono (v i ≫ a) := by
@@ -388,48 +390,48 @@ private theorem finite_etale_field_of_immersed_relation
   choose p ε hε using fun i ↦ exists_residueFieldIso_of_mono (v i ≫ a)
   let (i : I) : Algebra k (p i).asIdeal.ResidueField :=
     ((ε i).symm.toRingHom.comp (algebraMap k (K i))).toAlgebra
-  let d (i : I) : Spec (.of (p i).asIdeal.ResidueField) ⟶ T :=
-    Spec.map (CommRingCat.ofHom (ε i).symm.toRingHom) ≫ v i
+  let d (i : I) : AlgebraicGeometry.Spec (.of (p i).asIdeal.ResidueField) ⟶ T :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ε i).symm.toRingHom) ≫ v i
   have hda (i : I) : d i ≫ a =
-      Spec.map (CommRingCat.ofHom (algebraMap A (p i).asIdeal.ResidueField)) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (p i).asIdeal.ResidueField)) := by
     dsimp only [d]
-    rw [Category.assoc, ← Spec.map_preimage (v i ≫ a), ← Spec.map_comp]
+    rw [Category.assoc, ← AlgebraicGeometry.Spec.map_preimage (v i ≫ a), ← AlgebraicGeometry.Spec.map_comp]
     congr 1
     ext r
-    change (ε i).symm ((Spec.preimage (v i ≫ a)).hom r) = _
+    change (ε i).symm ((AlgebraicGeometry.Spec.preimage (v i ≫ a)).hom r) = _
     rw [← hε i]
     exact (ε i).symm_apply_apply _
   have hdg (i : I) : d i ≫ g =
-      Spec.map (CommRingCat.ofHom (algebraMap k (p i).asIdeal.ResidueField)) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (p i).asIdeal.ResidueField)) := by
     dsimp only [d]
-    rw [Category.assoc, hvg, ← Spec.map_comp]
+    rw [Category.assoc, hvg, ← AlgebraicGeometry.Spec.map_comp]
     rfl
-  have hdap (i : I) (z : Spec (.of (p i).asIdeal.ResidueField)) : a (d i z) = p i := by
-    rw [← Scheme.Hom.comp_apply, hda]
+  have hdap (i : I) (z : AlgebraicGeometry.Spec (.of (p i).asIdeal.ResidueField)) : a (d i z) = p i := by
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hda]
     exact Set.mem_singleton_iff.mp ((PrimeSpectrum.residueField_comap (p i)).le ⟨z, rfl⟩)
   have hpinj : Function.Injective p := by
     intro i j hij
     let zi := IsLocalRing.closedPoint (p i).asIdeal.ResidueField
     let zj := IsLocalRing.closedPoint (p j).asIdeal.ResidueField
-    have hdE (m : I) : d m ≫ E.hom = Spec.map (CommRingCat.ofHom
-        (ε m).symm.toRingHom) ≫ Sigma.ι (fun i ↦ Spec (.of (K i))) m := by
+    have hdE (m : I) : d m ≫ E.hom = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+        (ε m).symm.toRingHom) ≫ Sigma.ι (fun i ↦ AlgebraicGeometry.Spec (.of (K i))) m := by
       simp [d, v]
     have hh : (d i ≫ E.hom) zi = (d j ≫ E.hom) zj :=
       congrArg E.hom (a.injective ((hdap i zi).trans (hij.trans (hdap j zj).symm)))
     rw [hdE, hdE] at hh
-    exact congrArg Sigma.fst ((sigmaι_eq_iff _ i j _ _).mp hh)
-  let j : R ⟶ Spec (.of (A ⊗[ℤ] A)) := prod.lift s t ≫ (tensorProductIsoProd A A).inv
-  have : IsImmersion j := by
+    exact congrArg Sigma.fst ((AlgebraicGeometry.sigmaι_eq_iff _ i j _ _).mp hh)
+  let j : R ⟶ AlgebraicGeometry.Spec (.of (A ⊗[ℤ] A)) := prod.lift s t ≫ (tensorProductIsoProd A A).inv
+  have : AlgebraicGeometry.IsImmersion j := by
     dsimp [j]
     infer_instance
   have hj : j ≫ (tensorProductIsoProd A A).hom = prod.lift s t := by simp [j]
-  have hed : e ≫ j = Spec.map (CommRingCat.ofHom (Space.Decent.diagonalMap A)) := by
+  have hed : e ≫ j = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Space.Decent.diagonalMap A)) := by
     apply (cancel_mono (tensorProductIsoProd A A).hom).mp
     rw [Category.assoc, hj, tensorProductIsoProd_hom]
     apply prod.hom_ext <;> simp only [Category.assoc, prod.lift_fst,
-      prod.lift_snd, hes, het, ← Spec.map_comp]
+      prod.lift_snd, hes, het, ← AlgebraicGeometry.Spec.map_comp]
     all_goals
-      rw [← Spec.map_id]
+      rw [← AlgebraicGeometry.Spec.map_id]
       congr 1
       ext x
       simp [Space.Decent.diagonalMap]
@@ -450,27 +452,27 @@ private theorem finite_etale_field_of_immersed_relation
     obtain ⟨i, l, hil, w, rfl⟩ := hz
     let L := (p i).asIdeal.ResidueField
     let M := (p l).asIdeal.ResidueField
-    let b₁ : Spec (.of (L ⊗[k] M)) ⟶ Spec (.of L) :=
-      Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeft (R := k)
+    let b₁ : AlgebraicGeometry.Spec (.of (L ⊗[k] M)) ⟶ AlgebraicGeometry.Spec (.of L) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeft (R := k)
         (S := k) (A := L) (B := M)).toRingHom)
-    let b₂ : Spec (.of (L ⊗[k] M)) ⟶ Spec (.of M) :=
-      Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight
+    let b₂ : AlgebraicGeometry.Spec (.of (L ⊗[k] M)) ⟶ AlgebraicGeometry.Spec (.of M) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight
         (R := k) (A := L) (B := M)).toRingHom)
     have hb : b₁ ≫ d i ≫ g = b₂ ≫ d l ≫ g := by
       rw [hdg, hdg]
-      change b₁ ≫ Spec.map (CommRingCat.ofHom (algebraMap k L)) =
-        b₂ ≫ Spec.map (CommRingCat.ofHom (algebraMap k M))
-      simp only [b₁, b₂, ← Spec.map_comp]
+      change b₁ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L)) =
+        b₂ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k M))
+      simp only [b₁, b₂, ← AlgebraicGeometry.Spec.map_comp]
       congr 1
       ext r
       exact Algebra.TensorProduct.tmul_one_eq_one_tmul r
-    let b : Spec (.of (L ⊗[k] M)) ⟶ R :=
+    let b : AlgebraicGeometry.Spec (.of (L ⊗[k] M)) ⟶ R :=
       pullback.lift (b₁ ≫ d i) (b₂ ≫ d l) (by simpa only [Category.assoc] using hb) ≫ c
     have hbs : b ≫ s = b₁ ≫ d i ≫ a := by
       simp [b, Category.assoc, hcs]
     have hbt : b ≫ t = b₂ ≫ d l ≫ a := by
       simp [b, Category.assoc, hct]
-    have hbj : b ≫ j = Spec.map
+    have hbj : b ≫ j = AlgebraicGeometry.Spec.map
         (CommRingCat.ofHom (Space.Decent.residuePairMap A k p i l)) := by
       apply (cancel_mono (tensorProductIsoProd A A).hom).mp
       rw [Category.assoc, hj, tensorProductIsoProd_hom]
@@ -481,47 +483,47 @@ private theorem finite_etale_field_of_immersed_relation
         (B := M)).toRingHom.comp (algebraMap A M)).toIntAlgHom
       apply prod.hom_ext <;>
         simp only [Category.assoc, prod.lift_fst, prod.lift_snd, hbs, hbt, hda, b₁, b₂,
-          ← Spec.map_comp] <;>
+          ← AlgebraicGeometry.Spec.map_comp] <;>
         congr 1 <;> ext x
       · exact (Algebra.TensorProduct.productMap_left_apply φ₁ φ₂ x).symm
       · exact (Algebra.TensorProduct.productMap_right_apply φ₁ φ₂ x).symm
     dsimp only [L, M] at b b₁ b₂
-    let w' : Spec (.of ((p i).asIdeal.ResidueField ⊗[k]
+    let w' : AlgebraicGeometry.Spec (.of ((p i).asIdeal.ResidueField ⊗[k]
         (p l).asIdeal.ResidueField)) :=
-      OrderDual.ofDual (primeSpectrumOrderIsoSpec _ w)
+      OrderDual.ofDual (AlgebraicGeometry.primeSpectrumOrderIsoSpec _ w)
     refine ⟨b w', ?_, ?_⟩
     · rintro ⟨y, hy⟩
       have hs : s (b w') = p i := by
-        rw [← Scheme.Hom.comp_apply, hbs]
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hbs]
         exact hdap i (b₁ w')
       have ht : t (b w') = p l := by
-        rw [← Scheme.Hom.comp_apply, hbt]
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hbt]
         exact hdap l (b₂ w')
       exact hil (hpinj (hs.symm.trans ((congrArg s hy).symm.trans
-        ((congrArg (fun f : Spec (.of A) ⟶ Spec (.of A) ↦ f y) (hes.trans het.symm)).trans
+        ((congrArg (fun f : AlgebraicGeometry.Spec (.of A) ⟶ AlgebraicGeometry.Spec (.of A) ↦ f y) (hes.trans het.symm)).trans
           ((congrArg t hy).trans ht)))))
-    · rw [← Scheme.Hom.comp_apply, hbj]
+    · rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hbj]
       rfl
   have : Finite I := finite_of_disjoint_offDiagonalClosure (k := k) p hpinj
     (hdisj.mono_left (closure_mono hsub))
-  have (i : I) : IsFinite (Spec.map (CommRingCat.ofHom (algebraMap k (K i)))) := by
-    rw [IsFinite.SpecMap_iff]
+  have (i : I) : AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (K i)))) := by
+    rw [AlgebraicGeometry.IsFinite.SpecMap_iff]
     exact RingHom.finite_algebraMap.mpr (hfinite i)
-  have : IsFinite (Sigma.desc (fun i ↦
-      Spec.map (CommRingCat.ofHom (algebraMap k (K i))))) := isFinite_sigmaDesc
+  have : AlgebraicGeometry.IsFinite (Limits.Sigma.desc (fun i ↦
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (K i))))) := isFinite_sigmaDesc
   rw [← hE]
   infer_instance
 
 /-- An immersed relation on the base of a morphism in the over-category gives an immersed
 relation on the underlying schemes. -/
 private theorem isImmersion_prod_lift_of_relative
-    {S : Scheme.{u}} {R U : Over S} (s t : R ⟶ U)
-    [IsImmersion (prod.lift s t).left] :
-    IsImmersion (prod.lift s.left t.left) := by
+    {S : AlgebraicGeometry.Scheme.{u}} {R U : Over S} (s t : R ⟶ U)
+    [AlgebraicGeometry.IsImmersion (prod.lift s t).left] :
+    AlgebraicGeometry.IsImmersion (prod.lift s.left t.left) := by
   let q := prod.lift (pullback.fst U.hom U.hom) (pullback.snd U.hom U.hom)
-  have : IsImmersion q := MorphismProperty.of_isPullback
+  have : AlgebraicGeometry.IsImmersion q := MorphismProperty.of_isPullback
     (isPullback_diagonal_of_kernelPair (IsPullback.of_hasPullback U.hom U.hom))
-    (inferInstance : IsImmersion (diag S))
+    (inferInstance : AlgebraicGeometry.IsImmersion (diag S))
   have heq : (prod.lift s t).left ≫ (Over.prodLeftIsoPullback U U).hom ≫ q =
       prod.lift s.left t.left := by
     apply prod.hom_ext <;> simp [q, ← Over.comp_left]
@@ -531,18 +533,18 @@ private theorem isImmersion_prod_lift_of_relative
 /-- The affine form of the finiteness criterion: the ambient scheme need only be affine, not
 a spectrum presented as such. -/
 private theorem finite_etale_field_of_immersed_affine_relation
-    {k : Type u} [Field k] {U T R : Scheme.{u}} [IsAffine U]
-    (a : T ⟶ U) [Mono a] (g : T ⟶ Spec (.of k)) [Etale g]
-    (s t : R ⟶ U) [IsImmersion (prod.lift s t)]
-    (e : U ⟶ R) [IsOpenImmersion e]
+    {k : Type u} [Field k] {U T R : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U]
+    (a : T ⟶ U) [Mono a] (g : T ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Etale g]
+    (s t : R ⟶ U) [AlgebraicGeometry.IsImmersion (prod.lift s t)]
+    (e : U ⟶ R) [AlgebraicGeometry.IsOpenImmersion e]
     (hes : e ≫ s = 𝟙 _) (het : e ≫ t = 𝟙 _)
-    (c : pullback g g ⟶ R)
+    (c : Limits.pullback g g ⟶ R)
     (hcs : c ≫ s = pullback.fst g g ≫ a)
-    (hct : c ≫ t = pullback.snd g g ≫ a) : IsFinite g := by
+    (hct : c ≫ t = pullback.snd g g ≫ a) : AlgebraicGeometry.IsFinite g := by
   let E := U.isoSpec
   have hprod : prod.lift s t ≫ prod.map E.hom E.hom =
       prod.lift (s ≫ E.hom) (t ≫ E.hom) := by ext <;> simp
-  have : IsImmersion (prod.lift (s ≫ E.hom) (t ≫ E.hom)) := by
+  have : AlgebraicGeometry.IsImmersion (prod.lift (s ≫ E.hom) (t ≫ E.hom)) := by
     rw [← hprod]
     infer_instance
   exact finite_etale_field_of_immersed_relation (a ≫ E.hom) g
@@ -557,31 +559,31 @@ namespace Space
 
 /-! ### Products in the big fppf category over a scheme -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] AlgebraicGeometry.preservesPullbacks_bigFppfOverToScheme
 
 /-- Discrete limits of presheaves on the big fppf site (instance search times out without
 this shortcut). -/
 private instance (priority := high) hasLimitsOfShape_discrete_presheaf_locallySeparated
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (J : Type) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (J : Type) :
     HasLimitsOfShape (Discrete J) ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 private instance hasPullbacks_presheaf_locallySeparated
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 private instance (priority := high) hasPullback_presheaf_locallySeparated
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
 section Site
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The relation of a chart of a locally separated algebraic space -/
 
@@ -622,7 +624,7 @@ private theorem isImmersion_of_represented_kernelPair
     change IsIso ((Over.forget S).map d.hom)
     infer_instance
   have : _root_.AlgebraicGeometry.IsOpenImmersion d.hom.left :=
-    IsOpenImmersion.of_isIso _
+    AlgebraicGeometry.IsOpenImmersion.of_isIso _
   have : _root_.AlgebraicGeometry.IsImmersion d.hom.left := inferInstance
   rw [← heq]
   exact @_root_.AlgebraicGeometry.IsImmersion.comp _ _ _ (Q.map j) d.hom.left
@@ -652,8 +654,8 @@ private theorem isAffine_represented_field_relation
     (f : yoneda.obj U ⟶ X) (s t : R ⟶ U)
     (hR : IsPullback (yoneda.map s) (yoneda.map t) f f)
     {k : Type u} [Field k]
-    (hfield : (BigFppfOver.toScheme B S hS).obj U = Spec (.of k)) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj R) := by
+    (hfield : (BigFppfOver.toScheme B S hS).obj U = AlgebraicGeometry.Spec (.of k)) :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj R) := by
   let H := Over.post B.inclusion (X := B.obj hS)
   let U' := H.obj U
   let j : PreRelation (H.obj R) U' := prod.lift (H.map s) (H.map t)
@@ -664,19 +666,19 @@ private theorem isAffine_represented_field_relation
     exact isEquivalenceRelation_of_isPullback B S hS f s t hR
   have : _root_.AlgebraicGeometry.IsImmersion j.left :=
     isImmersion_of_represented_kernelPair B S hS hsep f s t hR
-  have hfield' : U'.left = Spec (.of k) := hfield
+  have hfield' : U'.left = AlgebraicGeometry.Spec (.of k) := hfield
   have : _root_.AlgebraicGeometry.IsClosedImmersion j.left :=
     isClosedImmersion_equivalenceRelation_over_field j hfield'
   have : _root_.AlgebraicGeometry.IsAffineHom j.left := inferInstance
-  have : IsAffine U'.left := hfield'.symm ▸ inferInstance
+  have : AlgebraicGeometry.IsAffine U'.left := hfield'.symm ▸ inferInstance
   have : Subsingleton U'.left := hfield'.symm ▸ inferInstance
   have : _root_.AlgebraicGeometry.IsAffineHom U'.hom :=
-    ⟨fun _ _ => IsAffineOpen.of_subsingleton (fun _ _ _ _ => Subsingleton.elim _ _)⟩
-  have : IsAffine (pullback U'.hom U'.hom) := inferInstance
-  have : IsAffine (U' ⨯ U').left :=
-    isAffine_of_isAffineHom (Over.prodLeftIsoPullback U' U').hom
-  exact @isAffine_of_isAffineHom _ _ j.left
-    ‹_root_.AlgebraicGeometry.IsAffineHom j.left› ‹IsAffine (U' ⨯ U').left›
+    ⟨fun _ _ => AlgebraicGeometry.IsAffineOpen.of_subsingleton (fun _ _ _ _ => Subsingleton.elim _ _)⟩
+  have : AlgebraicGeometry.IsAffine (Limits.pullback U'.hom U'.hom) := inferInstance
+  have : AlgebraicGeometry.IsAffine (U' ⨯ U').left :=
+    AlgebraicGeometry.isAffine_of_isAffineHom (Over.prodLeftIsoPullback U' U').hom
+  exact @AlgebraicGeometry.isAffine_of_isAffineHom _ _ j.left
+    ‹_root_.AlgebraicGeometry.IsAffineHom j.left› ‹AlgebraicGeometry.IsAffine (U' ⨯ U').left›
 
 /-- The projection of the kernel pair of a field-valued point of an étale chart is étale:
 it factors as an open immersion followed by an étale morphism. -/
@@ -684,15 +686,15 @@ private theorem etale_projection_of_kernelPair_over_chart
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {R U V : BigFppfOver B S hS}
     (g : U ⟶ V) (φ : yoneda.obj V ⟶ X)
-    (hφ : (MorphismProperty.inverseImage (@Etale.{u})
+    (hφ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ)
     (s t : R ⟶ U)
     (hR : IsPullback (yoneda.map s) (yoneda.map t)
       (yoneda.map g ≫ φ) (yoneda.map g ≫ φ))
     {k : Type u} [Field k]
-    (hfield : (BigFppfOver.toScheme B S hS).obj U = Spec (.of k))
+    (hfield : (BigFppfOver.toScheme B S hS).obj U = AlgebraicGeometry.Spec (.of k))
     [Mono ((BigFppfOver.toScheme B S hS).map g)] :
-    Etale ((BigFppfOver.toScheme B S hS).map s) := by
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map s) := by
   let Q := BigFppfOver.toScheme B S hS
   let f := yoneda.map g ≫ φ
   let M := hφ.rep.pullback f
@@ -710,8 +712,8 @@ private theorem etale_projection_of_kernelPair_over_chart
   have hscheme := (htop.of_map_of_faithful yoneda).map Q
   have : Mono (Q.map r) :=
     PullbackCone.mono_fst_of_is_pullback_of_mono hscheme.flip.isLimit
-  have : Etale (Q.map b) := hφ.property f _ b hM
-  have : Etale (Q.map b ≫ eqToHom hfield) := inferInstance
+  have : AlgebraicGeometry.Etale (Q.map b) := hφ.property f _ b hM
+  have : AlgebraicGeometry.Etale (Q.map b ≫ eqToHom hfield) := inferInstance
   have : _root_.AlgebraicGeometry.IsOpenImmersion (Q.map r) :=
     isOpenImmersion_of_mono_to_etale_field (Q.map r) (Q.map b ≫ eqToHom hfield)
   have hcomp : r ≫ b = s := by
@@ -731,14 +733,14 @@ private theorem exists_monomorphic_chart_representative
       Mono ((BigFppfOver.toScheme B S hS).map q.value) := by
   let Q := BigFppfOver.toScheme B S hS
   let T := Q.obj U
-  let pAbs : _root_.AlgebraicGeometry.FieldValuedPoint T :=
+  let pAbs : AlgebraicGeometry.FieldValuedPoint T :=
     { carrier := p.carrier
       field := p.field
       map := Q.map p.value }
   let z := pAbs.point
   have : _root_.AlgebraicGeometry.IsAffineHom (T.fromSpecResidueField z) :=
-    ⟨fun _ _ => IsAffineOpen.of_subsingleton (fun _ _ _ _ => Subsingleton.elim _ _)⟩
-  have hK : B.Contains (Spec (T.residueField z)) :=
+    ⟨fun _ _ => AlgebraicGeometry.IsAffineOpen.of_subsingleton (fun _ _ _ _ => Subsingleton.elim _ _)⟩
+  have hK : B.Contains (AlgebraicGeometry.Spec (T.residueField z)) :=
     (Scheme.size_le_of_mono_quasiCompact (T.fromSpecResidueField z)).trans_lt U.left.property
   let kobj := B.obj hK
   let i : kobj ⟶ U.left := B.inclusion.preimage (T.fromSpecResidueField z)
@@ -750,8 +752,8 @@ private theorem exists_monomorphic_chart_representative
   have hq : Q.map q.value = T.fromSpecResidueField z := B.inclusion.map_preimage _
   refine ⟨q, ?_, ?_⟩
   · obtain ⟨φ, hφ, _⟩ :=
-      (_root_.AlgebraicGeometry.FieldValuedPoint.canonical_isSmallest z) pAbs
-      (Scheme.fromSpecResidueField_apply z _).symm
+      (AlgebraicGeometry.FieldValuedPoint.canonical_isSmallest z) pAbs
+      (AlgebraicGeometry.Scheme.fromSpecResidueField_apply z _).symm
     let φ' : B.inclusion.obj p.siteObject.left ⟶ B.inclusion.obj q.siteObject.left := φ
     let r := B.inclusion.preimage φ'
     have hr : r ≫ q.value.left = p.value.left := by
@@ -775,7 +777,7 @@ private theorem exists_monomorphic_chart_representative
 /-- A property of schemes stable under base change, verified on a represented morphism,
 transfers to any morphism of presheaves isomorphic to it as an arrow. -/
 private theorem presheaf_of_represented_arrowIso
-    (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
     {R U : BigFppfOver B S hS}
     {Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (s : R ⟶ U) (g : Y ⟶ Z)
@@ -796,7 +798,7 @@ end Site
 
 section Main
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
@@ -806,7 +808,7 @@ private theorem hasEtaleQuasiCompactFieldRepresentative_of_chart
     (hX : IsAlgebraicSpace B S hS X)
     (hsep : IsLocallySeparatedOver B S hS X)
     (U : BigFppfOver B S hS) (φ : yoneda.obj U ⟶ X)
-    (hφ : (MorphismProperty.inverseImage (@Etale.{u})
+    (hφ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ)
     (p : FieldValuedPoint B S hS (yoneda.obj U))
     [Mono ((BigFppfOver.toScheme B S hS).map p.value)] :
@@ -824,23 +826,23 @@ private theorem hasEtaleQuasiCompactFieldRepresentative_of_chart
   let s : R ⟶ p.siteObject := rep.fst' f
   let t : R ⟶ p.siteObject := rep.snd f
   have hR : IsPullback (yoneda.map s) (yoneda.map t) f f := rep.isPullback' f
-  have : IsAffine (Q.obj R) :=
+  have : AlgebraicGeometry.IsAffine (Q.obj R) :=
     isAffine_represented_field_relation B S hS hsep f s t hR (k := p.carrier) rfl
-  have : IsAffine (Q.obj p.siteObject) := inferInstanceAs (IsAffine (Spec (.of p.carrier)))
-  have : Etale (Q.map s) :=
+  have : AlgebraicGeometry.IsAffine (Q.obj p.siteObject) := inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of p.carrier)))
+  have : AlgebraicGeometry.Etale (Q.map s) :=
     etale_projection_of_kernelPair_over_chart B S hS p.value φ hφ s t hR
       (k := p.carrier) rfl
-  have : Etale (Q.map t) :=
+  have : AlgebraicGeometry.Etale (Q.map t) :=
     etale_projection_of_kernelPair_over_chart B S hS p.value φ hφ t s hR.flip
       (k := p.carrier) rfl
   refine ⟨q, rfl, ?_⟩
   have hRq : IsPullback (yoneda.map s) (yoneda.map t)
       (fieldMorphism B S hS X q) (fieldMorphism B S hS X q) := by
     simpa only [hf] using hR
-  let P : MorphismProperty Scheme.{u} := @Etale.{u} ⊓ @QuasiCompact.{u}
+  let P : MorphismProperty AlgebraicGeometry.Scheme.{u} := @AlgebraicGeometry.Etale.{u} ⊓ @AlgebraicGeometry.QuasiCompact.{u}
   have : MorphismProperty.IsStableUnderBaseChange P :=
     @MorphismProperty.IsStableUnderBaseChange.inf _ _ _ _
-      Etale.etale_isStableUnderBaseChange quasiCompact_isStableUnderBaseChange
+      AlgebraicGeometry.Etale.etale_isStableUnderBaseChange AlgebraicGeometry.quasiCompact_isStableUnderBaseChange
   let g := fieldMorphism B S hS X q
   let e₁ : Arrow.mk (yoneda.map s) ≅ Arrow.mk (pullback.fst g g) :=
     Arrow.isoMk' (yoneda.map s) (pullback.fst g g) hRq.isoPullback (Iso.refl _) (by
@@ -891,9 +893,9 @@ theorem isFinite_of_isPullback_fieldMorphism_of_isLocallySeparatedOver
     (p : FieldValuedPoint B S hS X)
     [Mono (fieldMorphism B S hS X p)]
     (V : BigFppfOver B S hS)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (ψ : yoneda.obj V ⟶ X)
-    (hψ : (MorphismProperty.inverseImage (@Etale.{u})
+    (hψ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).presheaf ψ)
     {W : BigFppfOver B S hS} (a : W ⟶ V) (g : W ⟶ p.siteObject)
     (hF : IsPullback (yoneda.map a) (yoneda.map g) ψ (fieldMorphism B S hS X p)) :
@@ -904,7 +906,7 @@ theorem isFinite_of_isPullback_fieldMorphism_of_isLocallySeparatedOver
   have : Mono (yoneda.map a) := PullbackCone.mono_fst_of_is_pullback_of_mono hF.isLimit
   have : Mono a := yoneda.mono_of_mono_map inferInstance
   have : Mono (Q.map a) := inferInstance
-  have : Etale (Q.map g) := hψ.property f _ g hF
+  have : AlgebraicGeometry.Etale (Q.map g) := hψ.property f _ g hF
   let rep := hX.diagonal_representable.of_diag ψ
   let R := rep.pullback ψ
   let s : R ⟶ V := rep.fst' ψ
@@ -919,17 +921,17 @@ theorem isFinite_of_isPullback_fieldMorphism_of_isLocallySeparatedOver
     apply yoneda.map_injective
     simp [yoneda.map_comp, e, e']
   have hQes : Q.map e ≫ Q.map s = 𝟙 _ := by rw [← Q.map_comp, hes, Q.map_id]
-  have : Etale (Q.map s) := hψ.property ψ _ s hR.flip
-  have : Etale (Q.map e ≫ Q.map s) := by
+  have : AlgebraicGeometry.Etale (Q.map s) := hψ.property ψ _ s hR.flip
+  have : AlgebraicGeometry.Etale (Q.map e ≫ Q.map s) := by
     rw [hQes]
     infer_instance
-  have : Etale (Q.map e) := Etale.of_comp (Q.map e) (Q.map s)
+  have : AlgebraicGeometry.Etale (Q.map e) := AlgebraicGeometry.Etale.of_comp (Q.map e) (Q.map s)
   have : Mono (Q.map e) := mono_of_mono_fac hQes
   have : _root_.AlgebraicGeometry.IsImmersion (prod.lift (H.map s) (H.map t)).left :=
     isImmersion_of_represented_kernelPair B S hS hsep ψ s t hR
   have : _root_.AlgebraicGeometry.IsImmersion (prod.lift (Q.map s) (Q.map t)) :=
     isImmersion_prod_lift_of_relative (H.map s) (H.map t)
-  let D := pullback g g
+  let D := Limits.pullback g g
   let l₁ : D ⟶ W := pullback.fst g g
   let l₂ : D ⟶ W := pullback.snd g g
   have hw : yoneda.map (l₁ ≫ a) ≫ ψ = yoneda.map (l₂ ≫ a) ≫ ψ := by
@@ -947,7 +949,7 @@ theorem isFinite_of_isPullback_fieldMorphism_of_isLocallySeparatedOver
     simp [yoneda.map_comp, c, c']
   have hD : IsPullback (Q.map l₁) (Q.map l₂) (Q.map g) (Q.map g) :=
     (IsPullback.of_hasPullback g g).map Q
-  let cQ : pullback (Q.map g) (Q.map g) ⟶ Q.obj R := hD.isoPullback.inv ≫ Q.map c
+  let cQ : Limits.pullback (Q.map g) (Q.map g) ⟶ Q.obj R := hD.isoPullback.inv ≫ Q.map c
   have hcQs : cQ ≫ Q.map s = pullback.fst (Q.map g) (Q.map g) ≫ Q.map a := by
     dsimp only [cQ]
     rw [Category.assoc, ← Q.map_comp, hcs, Q.map_comp,
@@ -956,7 +958,7 @@ theorem isFinite_of_isPullback_fieldMorphism_of_isLocallySeparatedOver
     dsimp only [cQ]
     rw [Category.assoc, ← Q.map_comp, hct, Q.map_comp,
       ← Category.assoc, hD.isoPullback_inv_snd]
-  have : IsAffine (Q.obj V) := hV
+  have : AlgebraicGeometry.IsAffine (Q.obj V) := hV
   exact finite_etale_field_of_immersed_affine_relation
     (k := p.carrier) (Q.map a) (Q.map g) (Q.map s) (Q.map t) (Q.map e)
     hQes (by rw [← Q.map_comp, het, Q.map_id]) cQ hcQs hcQt
@@ -970,16 +972,16 @@ theorem isFinite_pullback_fieldMorphism_of_isLocallySeparatedOver
     (p : FieldValuedPoint B S hS X)
     [Mono (fieldMorphism B S hS X p)]
     (V : BigFppfOver B S hS)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (ψ : yoneda.obj V ⟶ X)
-    (hψ : (MorphismProperty.inverseImage (@Etale.{u})
+    (hψ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).presheaf ψ) :
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
       (pullback.fst (fieldMorphism B S hS X p) ψ) :=
   presheaf_of_represented_arrowIso B S hS
-    (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+    (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hψ.rep.snd (fieldMorphism B S hS X p))
     (pullback.fst (fieldMorphism B S hS X p) ψ)
     (Arrow.isoMk (hψ.rep.isPullback' (fieldMorphism B S hS X p)).flip.isoPullback
@@ -1012,7 +1014,7 @@ theorem isDecentSpace_of_isLocallySeparatedOver (hX : IsAlgebraicSpace B S hS X)
 
 /-- **Stacks 088J.** A locally separated algebraic space is decent. -/
 @[stacks 088J]
-theorem isDecentSpace_of_isAbsolutelyLocallySeparated (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isDecentSpace_of_isAbsolutelyLocallySeparated (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hX : IsAlgebraicSpace B S hS X) (hsep : IsAbsolutelyLocallySeparated B S hS hZ X) :
     IsDecentSpace B S hS X :=
   isDecentSpace_of_isLocallySeparatedOver B S hS hX
@@ -1031,3 +1033,4 @@ add_to_stacks 03E0 "a locally separated algebraic space is decent"
   AlgebraicGeometry.Space.isDecentSpace_of_isAbsolutelyLocallySeparated
 
 end
+end Stacks

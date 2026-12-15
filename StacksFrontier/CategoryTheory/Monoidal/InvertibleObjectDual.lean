@@ -68,11 +68,13 @@ compatibility reduces to `unitIso_whiskerLeft`, a single pentagon-and-naturality
 * [Stacks Project, Tag 0FPG](https://stacks.math.columbia.edu/tag/0FPG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory.MonoidalCategory
+open scoped _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
-open CategoryTheory MonoidalCategory
+open CategoryTheory _root_.CategoryTheory MonoidalCategory
 
 universe v u
 
@@ -161,7 +163,7 @@ theorem tensorRightAdjunction_homEquiv (A B : C) :
 /-- **The adjunction of a two-sided inverse is compatible with the tensor structure**, in the
 sense of Stacks 0FFR: tensoring on the left by an object commutes with the hom-set bijection.
 This is `unitIso_whiskerLeft` together with the naturality of the associator. -/
-theorem isTensorCompatible : (h.tensorRightAdjunction).IsTensorCompatible := by
+theorem isTensorCompatible : (Adjunction.IsTensorCompatible (h.tensorRightAdjunction)) := by
   intro W Z Z' f
   rw [h.tensorRightAdjunction_homEquiv, h.tensorRightAdjunction_homEquiv, h.homEquiv_apply,
     h.homEquiv_apply, comp_whiskerRight, ← Category.assoc, h.unitIso_whiskerLeft,
@@ -187,7 +189,7 @@ theorem coevaluation_exactPairing :
     letI := h.exactPairing
     (η_ L h.inv : 𝟙_ C ⟶ L ⊗ h.inv) = h.isoLeft.inv := by
   let := h.exactPairing
-  change h.tensorRightAdjunction.tensorCoevaluation = _
+  change (Adjunction.tensorCoevaluation h.tensorRightAdjunction) = _
   rw [Adjunction.tensorCoevaluation_def, h.tensorRightAdjunction_homEquiv, h.homEquiv_apply,
     unitIso_hom, Category.assoc, Category.assoc,
     show (α_ (𝟙_ C) L h.inv).inv ≫ (λ_ L).hom ▷ h.inv = (λ_ (L ⊗ h.inv)).hom from by monoidal,
@@ -230,3 +232,4 @@ end CategoryTheory.MonoidalCategory
 end
 
 
+end Stacks

@@ -16,6 +16,7 @@ at most one is bijective.
 
 @[expose] public section
 
+namespace Stacks
 /-- A nonzero `K`-linear map `ℓ : K →ₗ[K] N` from a field `K` to a finite `K`-module `N` with
 `Module.finrank K N ≤ 1` is bijective. -/
 theorem LinearMap.bijective_of_ne_zero_of_finrank_le_one {K N : Type*} [CommRing K]
@@ -34,3 +35,4 @@ theorem LinearMap.bijective_of_ne_zero_of_finrank_le_one {K N : Type*} [CommRing
       Submodule.eq_top_of_finrank_eq (le_antisymm (Submodule.finrank_le _)
         (hN.trans (Nat.one_le_iff_ne_zero.2 hpos.ne')))
     exact LinearMap.range_eq_top.1 htop n
+end Stacks

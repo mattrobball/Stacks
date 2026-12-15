@@ -56,7 +56,7 @@ end Generic
 
 section LocalPrincipal
 
-variable {k : Type u} [Field k] {Y : Scheme.{u}} (f : Y ⟶ Spec (.of k)) [IsCurve k f]
+variable {k : Type u} [Field k] {Y : Scheme.{u}} (f : Y ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f]
 
 /-- **Every point of a curve other than the generic point is closed.** This specialises
 `Stacks.AlgebraicGeometry.AmpleDimensionOne.isClosed_singleton_of_ne_genericPoint` to a curve,
@@ -64,7 +64,7 @@ whose topological Krull dimension is one. -/
 theorem isClosed_singleton_of_isCurve {x : Y} (hx : x ≠ genericPoint Y) :
     IsClosed ({x} : Set Y) :=
   Stacks.AlgebraicGeometry.AmpleDimensionOne.isClosed_singleton_of_ne_genericPoint Y
-    (IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)) hx
+    (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)) hx
 
 /-- **A finitely supported family of integers, trivial at the generic point, vanishes on an open
 neighbourhood of `x` away from `x`**: the rest of its support is a finite set of closed points. -/
@@ -87,7 +87,7 @@ valuation ring, hence its valuation surjective onto `ℤ`. -/
 theorem exists_units_functionField_ord_eq_one {x : Y} (hx : x ≠ genericPoint Y) :
     ∃ g : (↥Y.functionField)ˣ, Scheme.ord (g : ↥Y.functionField) x = 1 := by
   have : IsDiscreteValuationRing (Y.presheaf.stalk x) :=
-    IsCurve.isDiscreteValuationRing_stalk k f hx
+    AlgebraicGeometry.IsCurve.isDiscreteValuationRing_stalk k f hx
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible (Y.presheaf.stalk x)
   refine ⟨Units.mk0 _ (Scheme.algebraMap_functionField_ne_zero hϖ.ne_zero), ?_⟩
   rw [Units.val_mk0]
@@ -106,7 +106,7 @@ theorem exists_opens_ord_eq_single {x : Y} (hx : x ≠ genericPoint Y) (n : ℤ)
     rw [Units.val_zpow_eq_zpow_val, Scheme.ord_zpow]
   have hfin : {y : Y |
       Scheme.ord ((g₀ ^ n : (↥Y.functionField)ˣ) : ↥Y.functionField) y ≠ 0}.Finite :=
-    IsCurve.finite_support_ord f ((g₀ ^ n : (↥Y.functionField)ˣ) : ↥Y.functionField)
+    AlgebraicGeometry.IsCurve.finite_support_ord f ((g₀ ^ n : (↥Y.functionField)ˣ) : ↥Y.functionField)
   obtain ⟨V, hxV, hV⟩ := exists_opens_forall_eq_zero_of_finite_support f hfin
     (Scheme.ord_eq_zero_of_coheight_neq_one (by rw [coheight_genericPoint_eq_zero Y]; simp) _) x
   exact ⟨V, g₀ ^ n, hxV, by rw [hordg, hg₀, mul_one], hV⟩
@@ -146,16 +146,16 @@ variable {k : Type u} [Field k] {Y : Scheme.{u}}
 valuation ring, hence integrally closed, and the local ring at the generic point is the function
 field. -/
 @[ega "IV 11.3.13" "(ii), special case"]
-theorem isNormal_of_smooth_isCurve (f : Y ⟶ Spec (.of k)) [IsCurve k f] [Smooth f] :
+theorem isNormal_of_smooth_isCurve (f : Y ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [Smooth f] :
     AlgebraicGeometry.IsNormal Y := by
   refine (AlgebraicGeometry.isNormal_iff_stalk_normal Y).2 fun x => ⟨inferInstance, ?_⟩
   by_cases hx : x = genericPoint Y
   · subst hx
     exact inferInstanceAs (IsIntegrallyClosed ↥Y.functionField)
   · have hdvr : IsDiscreteValuationRing ↑(Y.presheaf.stalk x) :=
-      IsCurve.isDiscreteValuationRing_stalk k f hx
+      AlgebraicGeometry.IsCurve.isDiscreteValuationRing_stalk k f hx
     have hnorm : IsNormalRing ↑(Y.presheaf.stalk x) :=
-      ((isDiscreteValuationRing_stalk_tfae_of_isCurve k f
+      ((AlgebraicGeometry.isDiscreteValuationRing_stalk_tfae_of_isCurve k f
         (isClosed_singleton_of_isCurve f hx)).out 3 2).mp hdvr
     exact hnorm.of_isLocalRing.2
 
@@ -194,7 +194,7 @@ theorem injective_germ_top_of_subsingleton {V : Scheme.{u}} [Subsingleton ↥V] 
 /-- **Reading a global function on the generic fibre as a rational function loses nothing.** The
 comparison is the germ at the single point of the generic fibre followed by isomorphisms of local
 rings, and a section of a one-point scheme is determined by its germ. -/
-theorem injective_genericFibreToFunctionField {X V : Scheme.{u}} [IsIntegral X] [IsIntegral V]
+theorem injective_genericFibreToFunctionField {X V : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral V]
     (g : V ⟶ X) [Etale g] : Function.Injective (genericFibreToFunctionField g) := by
   have := subsingleton_pullback_genericPointInclusion g
   have hiso : IsIso ((pullback.fst g (genericPointInclusion X)).stalkMap
@@ -218,8 +218,8 @@ invertible global function.** This is algebraic Hartogs on a normal scheme, appl
 rational function and to its inverse; the two global sections produced are inverse to one
 another because a section of an integral scheme is determined by its germ at the generic
 point. -/
-theorem exists_units_restrict_eq_of_forall_ord_eq_zero {X V : Scheme.{u}} [IsIntegral X]
-    [IsIntegral V] [IsLocallyNoetherian V] [AlgebraicGeometry.IsNormal V]
+theorem exists_units_restrict_eq_of_forall_ord_eq_zero {X V : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsIntegral V] [IsLocallyNoetherian V] [AlgebraicGeometry.IsNormal V]
     (g : V ⟶ X) [Etale g]
     (a : (Γ(pullback g (genericPointInclusion X), ⊤))ˣ)
     (h0 : ∀ y : V, coheight y = 1 →
@@ -263,14 +263,14 @@ Every point of `U` of codimension one lies over a closed point of `X`, so the va
 divisor map at the closed points of `X` is the vanishing of all orders of vanishing on `U`, and
 algebraic Hartogs then produces the global function. -/
 theorem exists_restrict_eq_of_genericFibreDivisorSections_eq_zero
-    {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (.of k)) [IsCurve k fX]
-    (U : X.Etale) [IsIntegral U.left] [IsLocallyNoetherian U.left] [NoetherianSpace U.left]
+    {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k fX]
+    (U : X.Etale) [AlgebraicGeometry.IsIntegral U.left] [IsLocallyNoetherian U.left] [NoetherianSpace U.left]
     [AlgebraicGeometry.IsNormal U.left]
     (a : (Γ(pullback U.hom (genericPointInclusion X), ⊤))ˣ)
     (h : genericFibreDivisorSections.{u, v} U (Additive.ofMul a) = 0) :
     ∃ b : (Γ(U.left, ⊤))ˣ,
       Units.map (pullback.fst U.hom (genericPointInclusion X)).appTop.hom.toMonoidHom b = a := by
-  have hint : IsIntegral ((𝟭 Scheme).obj U.left) := inferInstanceAs (IsIntegral U.left)
+  have hint : AlgebraicGeometry.IsIntegral ((𝟭 Scheme).obj U.left) := inferInstanceAs (AlgebraicGeometry.IsIntegral U.left)
   have hln : IsLocallyNoetherian ((𝟭 Scheme).obj U.left) :=
     inferInstanceAs (IsLocallyNoetherian U.left)
   have hnorm : AlgebraicGeometry.IsNormal ((𝟭 Scheme).obj U.left) :=

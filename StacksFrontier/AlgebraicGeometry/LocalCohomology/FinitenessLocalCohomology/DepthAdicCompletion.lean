@@ -32,11 +32,13 @@ Stacks Project.
 
 @[expose] public section
 
-open IsLocalRing
+namespace Stacks
+open _root_.IsLocalRing
 
 universe u v
 
 namespace Module
+open scoped _root_.Module
 
 /-- The depth of a finite module at a prime cannot decrease after adic completion and
 localization at a prime above it. -/
@@ -55,3 +57,4 @@ theorem depth_localized_adicCompletion_le
   exact le_add_of_nonneg_right bot_le
 
 end Module
+end Stacks

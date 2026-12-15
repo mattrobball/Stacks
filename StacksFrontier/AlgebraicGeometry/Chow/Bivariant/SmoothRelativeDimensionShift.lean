@@ -183,7 +183,7 @@ section Section
 variable {Y P T : Scheme.{u}} (Δ : Y ⟶ P) (pr : P ⟶ Y) (hdiag : Δ ≫ pr = 𝟙 Y) (t : T ⟶ Y)
 
 /-- The inverse of `Stacks.Chow.sectionPullbackIso`. -/
-def sectionPullbackIsoInv : T ⟶ pullback Δ (pullback.fst pr t) :=
+def sectionPullbackIsoInv : T ⟶ Limits.pullback Δ (pullback.fst pr t) :=
   pullback.lift t (pullback.lift (t ≫ Δ) (𝟙 T)
     (by rw [Category.assoc, hdiag, Category.comp_id, Category.id_comp]))
     (pullback.lift_fst _ _ _).symm
@@ -200,7 +200,7 @@ theorem sectionPullback_fst_eq :
 
 /-- If `Δ : Y ⟶ P` is a section of `pr : P ⟶ Y`, then for every `t : T ⟶ Y` the pullback of `Δ`
 along the base change `P ×_Y T ⟶ P` is `T`. -/
-def sectionPullbackIso : pullback Δ (pullback.fst pr t) ≅ T where
+def sectionPullbackIso : Limits.pullback Δ (pullback.fst pr t) ≅ T where
   hom := pullback.snd _ _ ≫ pullback.snd _ _
   inv := sectionPullbackIsoInv Δ pr hdiag t
   hom_inv_id := by
@@ -234,7 +234,7 @@ include hdiag in
 section of `v : W ⟶ T` is an isomorphism, when `Δ` is a section of `pr` and `W` is the fibre
 product `P ×_Y T`. -/
 theorem isIso_of_isPullback_of_section {W : Scheme.{u}} {w : W ⟶ P} {v : W ⟶ T}
-    (sq : IsPullback w v pr t) (e : T ⟶ pullback Δ w) (he₁ : e ≫ pullback.fst Δ w = t)
+    (sq : IsPullback w v pr t) (e : T ⟶ Limits.pullback Δ w) (he₁ : e ≫ pullback.fst Δ w = t)
     (he₂ : e ≫ pullback.snd Δ w ≫ v = 𝟙 T) : IsIso e := by
   have hfst : pullback.snd Δ w ≫ v ≫ t = pullback.fst Δ w := by
     rw [← sq.w, ← pullback.condition_assoc, hdiag, Category.comp_id]
@@ -278,7 +278,7 @@ omit [LocallyOfFiniteType sY] [LocallyOfFiniteType sP] [LocallyOfFiniteType Δ] 
 /-- The structure morphism of `Y ×_P W` over the base, through a section of `v`. -/
 theorem comp_fst_comp_structureMorphism_of_section {pr : P ⟶ Y} (hpr : pr ≫ sY = sP)
     (hdiag : Δ ≫ pr = 𝟙 Y) {T W : Scheme.{u}} (t : T ⟶ Y) (w : W ⟶ P)
-    (e : T ⟶ pullback Δ w) (he₁ : e ≫ pullback.fst Δ w = t) :
+    (e : T ⟶ Limits.pullback Δ w) (he₁ : e ≫ pullback.fst Δ w = t) :
     e ≫ (pullback.fst Δ w ≫ (Δ ≫ sP)) = t ≫ sY := by
   rw [reassoc_of% he₁, ← hpr, reassoc_of% hdiag]
 
@@ -293,7 +293,7 @@ theorem BivariantClass.CompFlatPullbackEqOne.cap_flatPullbackChow
     [LocallyOfFiniteType t] (w : W ⟶ P) [LocallyOfFiniteType w] (v : W ⟶ T)
     [LocallyOfFiniteType v] [Flat v] (sq : IsPullback w v pr t)
     (hvr : AlgebraicGeometry.RelativeDimension v r) (hv : v ≫ (t ≫ sY) = w ≫ sP)
-    (e : T ⟶ pullback Δ w) [IsIso e] (he₁ : e ≫ pullback.fst Δ w = t)
+    (e : T ⟶ Limits.pullback Δ w) [IsIso e] (he₁ : e ≫ pullback.fst Δ w = t)
     (he₂ : e ≫ pullback.snd Δ w ≫ v = 𝟙 T) (k : ℤ) (α : chowGroup C (t ≫ sY) k) :
     D.cap w (k + r) (flatPullbackChow C (w ≫ sP) (t ≫ sY) v hv r hvr k
         (flatPullbackDescends C _ _ _ _ _ _ _) α) =
@@ -345,12 +345,12 @@ theorem relativeDimension_pullback_fst_self [LocallyOfFiniteType g] {d : ℕ}
   AlgebraicGeometry.RelativeDimension.of_isPullback (IsPullback.of_hasPullback g g).flip hgd
 
 /-- The morphism `f × 𝟙 : X ×_Z Y ⟶ Y ×_Z Y`. -/
-abbrev smoothShiftBaseMap : pullback (f ≫ g) g ⟶ pullback g g :=
+abbrev smoothShiftBaseMap : Limits.pullback (f ≫ g) g ⟶ Limits.pullback g g :=
   pullback.map (f ≫ g) g g g f (𝟙 Y) (𝟙 Z) (by simp) (by simp)
 
 /-- The inverse of `smoothShiftDiagonalPullbackIso`. -/
 def smoothShiftDiagonalPullbackIsoInv :
-    X ⟶ pullback (pullback.diagonal g) (smoothShiftBaseMap f g) :=
+    X ⟶ Limits.pullback (pullback.diagonal g) (smoothShiftBaseMap f g) :=
   pullback.lift f (pullback.lift (f := f ≫ g) (g := g) (𝟙 X) f (by simp)) (by
     refine pullback.hom_ext ?_ ?_
     · simp only [Category.assoc, pullback.diagonal_fst, Category.comp_id, pullbackMap_fst,
@@ -359,14 +359,14 @@ def smoothShiftDiagonalPullbackIsoInv :
 
 /-- The first projection of the pullback of the diagonal along `m`, read through the first
 projection of `Y ×_Z Y`. -/
-private theorem diagonal_fst_eq_snd_comp_fst {W : Scheme.{u}} (m : W ⟶ pullback g g) :
+private theorem diagonal_fst_eq_snd_comp_fst {W : Scheme.{u}} (m : W ⟶ Limits.pullback g g) :
     pullback.fst (pullback.diagonal g) m = pullback.snd _ _ ≫ m ≫ pullback.fst g g := by
   simpa using congrArg (· ≫ pullback.fst g g)
     (pullback.condition (f := pullback.diagonal g) (g := m))
 
 /-- The first projection of the pullback of the diagonal along `m`, read through the second
 projection of `Y ×_Z Y`. -/
-private theorem diagonal_fst_eq_snd_comp_snd {W : Scheme.{u}} (m : W ⟶ pullback g g) :
+private theorem diagonal_fst_eq_snd_comp_snd {W : Scheme.{u}} (m : W ⟶ Limits.pullback g g) :
     pullback.fst (pullback.diagonal g) m = pullback.snd _ _ ≫ m ≫ pullback.snd g g := by
   simpa using congrArg (· ≫ pullback.snd g g)
     (pullback.condition (f := pullback.diagonal g) (g := m))
@@ -388,7 +388,7 @@ theorem smoothShift_diagonal_fst_eq_snd :
 /-- The square formed by `f : X ⟶ Y`, the diagonal `Y ⟶ Y ×_Z Y` and `f × 𝟙` is cartesian:
 the pullback of the diagonal along `f × 𝟙` is `X`. -/
 def smoothShiftDiagonalPullbackIso :
-    pullback (pullback.diagonal g) (smoothShiftBaseMap f g) ≅ X where
+    Limits.pullback (pullback.diagonal g) (smoothShiftBaseMap f g) ≅ X where
   hom := pullback.snd _ _ ≫ pullback.fst _ _
   inv := smoothShiftDiagonalPullbackIsoInv f g
   hom_inv_id := by
@@ -420,7 +420,7 @@ theorem smoothShiftDiagonalPullbackIso_hom_comp :
 /-- The test morphism `X ×_Z T ⟶ Y ×_Z Y`, `(x, τ) ↦ (f x, t τ)`, of a test scheme
 `t : T ⟶ Y`. -/
 abbrev smoothShiftTestMap {T : Scheme.{u}} (t : T ⟶ Y) :
-    pullback (f ≫ g) (t ≫ g) ⟶ pullback g g :=
+    Limits.pullback (f ≫ g) (t ≫ g) ⟶ Limits.pullback g g :=
   pullback.map (f ≫ g) (t ≫ g) g g f t (𝟙 Z) (by simp) (by simp)
 
 variable {T : Scheme.{u}} (t : T ⟶ Y)
@@ -444,7 +444,7 @@ theorem smoothShift_diagonal_testMap_fst_eq_snd :
 /-- The pullback of the diagonal of `g` along the test morphism `X ×_Z T ⟶ Y ×_Z Y` is
 `X ×_Y T`. -/
 def smoothShiftCapIso :
-    pullback (pullback.diagonal g) (smoothShiftTestMap f g t) ≅ pullback f t where
+    Limits.pullback (pullback.diagonal g) (smoothShiftTestMap f g t) ≅ Limits.pullback f t where
   hom := pullback.lift (pullback.snd _ _ ≫ pullback.fst _ _) (pullback.snd _ _ ≫ pullback.snd _ _)
     (by rw [Category.assoc, Category.assoc, ← smoothShift_diagonal_testMap_fst_eq_fst,
       smoothShift_diagonal_testMap_fst_eq_snd])
@@ -487,7 +487,7 @@ theorem smoothShiftCapIso_hom_snd :
 section Diagonal
 
 /-- The test morphism `Y ×_Z T ⟶ Y ×_Z Y`, `(y, τ) ↦ (y, t τ)`. -/
-abbrev smoothShiftDiagonalTestMap : pullback g (t ≫ g) ⟶ pullback g g :=
+abbrev smoothShiftDiagonalTestMap : Limits.pullback g (t ≫ g) ⟶ Limits.pullback g g :=
   pullback.map g (t ≫ g) g g (𝟙 Y) t (𝟙 Z) (by simp) (by simp)
 
 /-- The square formed by `Y ×_Z T ⟶ Y ×_Z Y`, `Y ×_Z T ⟶ T`, the second projection of
@@ -500,7 +500,7 @@ theorem isPullback_smoothShiftDiagonalTestMap :
 
 /-- The section `T ⟶ Y ×_{Y ×_Z Y} (Y ×_Z T)`, `τ ↦ (t τ, (t τ, τ))`. -/
 def smoothShiftDiagonalSection :
-    T ⟶ pullback (pullback.diagonal g) (smoothShiftDiagonalTestMap g t) :=
+    T ⟶ Limits.pullback (pullback.diagonal g) (smoothShiftDiagonalTestMap g t) :=
   pullback.lift t (pullback.lift (f := g) (g := t ≫ g) t (𝟙 T) (by simp)) (by
     refine pullback.hom_ext ?_ ?_
     · simp only [Category.assoc, pullback.diagonal_fst, Category.comp_id, pullback.lift_fst]
@@ -542,15 +542,15 @@ variable (s : T ⟶ Z)
 
 /-- The projection `X ×_Z (Y ×_Z T) ⟶ X ×_Z T` forgetting the point of `Y`. -/
 abbrev smoothShiftForgetMap :
-    pullback (f ≫ g) (pullback.fst g s ≫ g) ⟶ pullback (f ≫ g) s :=
+    Limits.pullback (f ≫ g) (pullback.fst g s ≫ g) ⟶ Limits.pullback (f ≫ g) s :=
   pullback.map (f ≫ g) (pullback.fst g s ≫ g) (f ≫ g) s (𝟙 X) (pullback.snd g s) (𝟙 Z)
     (by simp) (by simp [pullback.condition])
 
 /-- A point of `Y ×_Z Y` and a point of `X ×_Z T` with the same image in `Y` have the same image
 in `Z`. -/
 @[reassoc]
-theorem smoothShift_fst_comp_snd_comp_eq {Q : Scheme.{u}} (q₁ : Q ⟶ pullback g g)
-    (q₂ : Q ⟶ pullback (f ≫ g) s)
+theorem smoothShift_fst_comp_snd_comp_eq {Q : Scheme.{u}} (q₁ : Q ⟶ Limits.pullback g g)
+    (q₂ : Q ⟶ Limits.pullback (f ≫ g) s)
     (hq : q₁ ≫ pullback.fst g g = q₂ ≫ pullback.fst (f ≫ g) s ≫ f) :
     q₁ ≫ pullback.snd g g ≫ g = q₂ ≫ pullback.snd (f ≫ g) s ≫ s := by
   rw [← pullback.condition (f := g) (g := g), reassoc_of% hq,
@@ -605,7 +605,7 @@ theorem isPullback_smoothShiftForgetMap_snd :
 
 /-- The section `X ×_Z T ⟶ X ×_Z (Y ×_Z T)`, `(x, τ) ↦ (x, f x, τ)`, of the projection
 forgetting `Y`. -/
-def smoothShiftForgetSection : pullback (f ≫ g) s ⟶ pullback (f ≫ g) (pullback.fst g s ≫ g) :=
+def smoothShiftForgetSection : Limits.pullback (f ≫ g) s ⟶ Limits.pullback (f ≫ g) (pullback.fst g s ≫ g) :=
   pullback.lift (pullback.fst _ _)
     (pullback.lift (f := g) (g := s) (pullback.fst _ _ ≫ f) (pullback.snd _ _)
       (by rw [Category.assoc, pullback.condition]))
@@ -635,8 +635,8 @@ theorem smoothShiftForgetSection_forgetMap :
 
 /-- The isomorphism `X ×_Z T ≅ Y ×_{Y ×_Z Y} (X ×_Z (Y ×_Z T))`. -/
 def smoothShiftForgetIso :
-    pullback (f ≫ g) s ⟶
-      pullback (pullback.diagonal g) (smoothShiftTestMap f g (pullback.fst g s)) :=
+    Limits.pullback (f ≫ g) s ⟶
+      Limits.pullback (pullback.diagonal g) (smoothShiftTestMap f g (pullback.fst g s)) :=
   pullback.lift (pullback.fst (f ≫ g) s ≫ f) (smoothShiftForgetSection f g s)
     (smoothShiftForgetSection_testMap f g s).symm
 
@@ -852,7 +852,7 @@ theorem smoothShiftBackward_cap
     (c' : BivariantClass C (gysinSystemOfInvertible C) sX sZ (f ≫ g)
       (comp_comp_structureMorphism_eq hf hg) (p - d)) {T : Scheme.{u}} (t : T ⟶ Y)
     [LocallyOfFiniteType t] (k : ℤ) (α : chowGroup C (t ≫ sY) k)
-    (Ξ : pullback (pullback.diagonal g) (smoothShiftTestMap f g t) ⟶ pullback f t) [IsIso Ξ]
+    (Ξ : Limits.pullback (pullback.diagonal g) (smoothShiftTestMap f g t) ⟶ Limits.pullback f t) [IsIso Ξ]
     (hΞ₁ : Ξ ≫ pullback.fst f t = pullback.snd _ _ ≫ pullback.fst (f ≫ g) (t ≫ g))
     (hΞ₂ : Ξ ≫ pullback.snd f t = pullback.snd _ _ ≫ pullback.snd (f ≫ g) (t ≫ g))
     (hΞ : Ξ ≫ (pullback.fst f t ≫ sX) =
@@ -1061,10 +1061,10 @@ omit [Flat g] in
 /-- The cap operation of `c` at `m' ≫ pr₁` is that of `res(c)` at a test scheme
 `m' : T' ⟶ Y ×_Z Y`, carried along any isomorphism over the two projections. -/
 theorem smoothShiftRestriction_cap (c : BivariantClass C (gysinSystemOfInvertible C) sX sY f hf p)
-    {T' : Scheme.{u}} (m' : T' ⟶ pullback g g) [LocallyOfFiniteType m'] (m : T' ⟶ Y)
+    {T' : Scheme.{u}} (m' : T' ⟶ Limits.pullback g g) [LocallyOfFiniteType m'] (m : T' ⟶ Y)
     [LocallyOfFiniteType m] (hm : m' ≫ pullback.fst g g = m) (k : ℤ)
     (x : chowGroup C (m' ≫ (pullback.fst g g ≫ sY)) k) (y : chowGroup C (m ≫ sY) k) (hxy : x ≍ y)
-    (Ψ : pullback (pullback.snd f (pullback.fst g g)) m' ⟶ pullback f m) [IsIso Ψ]
+    (Ψ : Limits.pullback (pullback.snd f (pullback.fst g g)) m' ⟶ Limits.pullback f m) [IsIso Ψ]
     (hΨ₁ : Ψ ≫ pullback.fst f m = pullback.fst _ _ ≫ pullback.fst f (pullback.fst g g))
     (hΨ₂ : Ψ ≫ pullback.snd f m = pullback.snd _ _)
     (hΨ : Ψ ≫ (pullback.fst f m ≫ sX) = pullback.fst (pullback.snd f (pullback.fst g g)) m' ≫
@@ -1119,8 +1119,8 @@ of `α`, carried along any isomorphism over the two projections. -/
 theorem smoothShiftForward_cap_eq_restriction
     (c : BivariantClass C (gysinSystemOfInvertible C) sX sY f hf p) {T : Scheme.{u}} (t : T ⟶ Y)
     [LocallyOfFiniteType t] (k : ℤ) (α : chowGroup C (t ≫ sY) k)
-    (Φ : pullback (pullback.snd f (pullback.fst g g)) (smoothShiftDiagonalTestMap g t) ⟶
-      pullback (f ≫ g) (t ≫ g)) [IsIso Φ]
+    (Φ : Limits.pullback (pullback.snd f (pullback.fst g g)) (smoothShiftDiagonalTestMap g t) ⟶
+      Limits.pullback (f ≫ g) (t ≫ g)) [IsIso Φ]
     (hΦ₁ : Φ ≫ pullback.fst (f ≫ g) (t ≫ g) =
       pullback.fst _ _ ≫ pullback.fst f (pullback.fst g g))
     (hΦ₂ : Φ ≫ pullback.snd (f ≫ g) (t ≫ g) = pullback.snd _ _ ≫ pullback.snd g (t ≫ g))
@@ -1178,7 +1178,7 @@ theorem smoothShiftRestriction_cap_diagonal
       (relativeDimension_pullback_snd g g d hgd))
     (c : BivariantClass C (gysinSystemOfInvertible C) sX sY f hf p) {T : Scheme.{u}} (t : T ⟶ Y)
     [LocallyOfFiniteType t] (k : ℤ) (α : chowGroup C (t ≫ sY) k)
-    (Θ : pullback f t ⟶ pullback (pullback.snd f (pullback.fst g g))
+    (Θ : Limits.pullback f t ⟶ Limits.pullback (pullback.snd f (pullback.fst g g))
       (pullback.fst (pullback.diagonal g) (smoothShiftDiagonalTestMap g t) ≫ pullback.diagonal g))
     [IsIso Θ]
     (hΘ₁ : Θ ≫ pullback.fst _ _ ≫ pullback.fst f (pullback.fst g g) = pullback.fst f t)
@@ -1255,7 +1255,7 @@ theorem smoothShiftRestriction_cap_diagonal
 /-- **The first computation of Stacks 0FBT**: `res(D) ∘ res(c ∘ g^*) = c`, from the commutation
 of `D` with every bivariant class over `Y ×_Z Y` and `D ∘ pr₂^* = 1`. -/
 theorem smoothShiftBackward_smoothShiftForward
-    (hcomm : ∀ {Z₂ : Scheme.{u}} (f₂ : Z₂ ⟶ pullback g g) [LocallyOfFiniteType f₂] (p₂ : ℤ)
+    (hcomm : ∀ {Z₂ : Scheme.{u}} (f₂ : Z₂ ⟶ Limits.pullback g g) [LocallyOfFiniteType f₂] (p₂ : ℤ)
       (c₂ : BivariantClass C (gysinSystemOfInvertible C) (f₂ ≫ (pullback.fst g g ≫ sY))
         (pullback.fst g g ≫ sY) f₂ rfl p₂),
       BivariantCommute C (gysinSystemOfInvertible C) (pullback.fst g g ≫ sY) (pullback.diagonal g)
@@ -1358,7 +1358,7 @@ For `g` smooth of relative dimension `d` the Gysin class `Δ^!` of the diagonal 
 properties, by Stacks 0FBP (with Stacks 0FF6) and Stacks 0FBS, and Stacks 0FBT is this equivalence
 for `D = Δ^!`. -/
 def smoothShiftEquiv
-    (hcomm : ∀ {Z₂ : Scheme.{u}} (f₂ : Z₂ ⟶ pullback g g) [LocallyOfFiniteType f₂] (p₂ : ℤ)
+    (hcomm : ∀ {Z₂ : Scheme.{u}} (f₂ : Z₂ ⟶ Limits.pullback g g) [LocallyOfFiniteType f₂] (p₂ : ℤ)
       (c₂ : BivariantClass C (gysinSystemOfInvertible C) (f₂ ≫ (pullback.fst g g ≫ sY))
         (pullback.fst g g ≫ sY) f₂ rfl p₂),
       BivariantCommute C (gysinSystemOfInvertible C) (pullback.fst g g ≫ sY) (pullback.diagonal g)

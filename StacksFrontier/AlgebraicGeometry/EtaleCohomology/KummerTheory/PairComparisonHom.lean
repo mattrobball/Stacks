@@ -74,9 +74,10 @@ local instance stated that way is not matched either.
 * [Stacks Project, Tag 040Q](https://stacks.math.columbia.edu/tag/040Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.AlgebraicGeometry.ReflexiveModules (schemeRingedSite)
 open Stacks.Cohomology.Torsors (torsorSetoid torsorIsoClassesEquivH1)
 open Stacks.Cohomology.Torsors.Generators (tpow powerMap tensorTriv tensorSheafOfModules
@@ -87,8 +88,9 @@ open Stacks.SheafOfModules.TensorPowerTransport (transportTriv_tensor)
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (τ : SiteKind) (n : ℕ)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (τ : SiteKind) (n : ℕ)
 
 -- The invertibility of a sheaf of modules on a scheme retyped for the ringed site of the scheme,
 -- the invertibility of a transported pair sheaf at its two spellings, and the two sheafification
@@ -245,3 +247,4 @@ public theorem basePairCohomologyClassHom_apply
 end AlgebraicGeometry
 
 end
+end Stacks

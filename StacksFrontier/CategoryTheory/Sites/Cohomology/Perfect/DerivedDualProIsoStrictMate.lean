@@ -80,7 +80,7 @@ theorem mate_exactPairingDualComplex (s : Finset ℤ) (hb : ∀ m, m ∉ s → I
     (F' : CochainComplex (Mod R) ℤ)
     (hF' : ∀ n : ℤ, IsLocallyDirectSummandOfFiniteFree R.obj (isSheaf_ringSheaf R) (F'.X n))
     (s' : Finset ℤ) (hb' : ∀ m, m ∉ s' → IsZero (F'.X m)) (φ : F ⟶ F') :
-    @ExactPairing.mate (CochainComplex (Mod R) ℤ) _ (monoidalCategoryCochainComplex R)
+    @CategoryTheory.ExactPairing.mate (CochainComplex (Mod R) ℤ) _ (monoidalCategoryCochainComplex R)
         F F' (dualComplex R F hF) (dualComplex R F' hF')
         (exactPairingDualComplex R F hF s hb) (exactPairingDualComplex R F' hF' s' hb') φ =
       dualComplexMap R F hF F' hF' φ := by

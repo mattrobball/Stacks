@@ -42,6 +42,7 @@ section of `Sym(F_k)` killed by `ψ_k` lies in a finite type quasi-coherent subm
   granted Stacks 07V9 and Stacks 0829.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasBinaryProducts
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -51,13 +52,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 namespace FPAlgColim
@@ -191,13 +193,13 @@ theorem essentiallySmall : EssentiallySmall.{u} (Idx φ) := by
 
 variable (φ) in
 /-- If every `F_k` and `𝒜` are quasi-coherent, then the kernel `J_k` is quasi-coherent. -/
-theorem isQuasicoherentOnSite_J (hD : ∀ k, (D.obj k).IsQuasicoherentOnSite)
-    (h𝒜 : 𝒜.IsQuasicoherent) (k : K) : (J φ k).IsQuasicoherentOnSite := by
+theorem isQuasicoherentOnSite_J (hD : ∀ k, (SheafOfModules.IsQuasicoherentOnSite (D.obj k)))
+    (h𝒜 : 𝒜.IsQuasicoherent) (k : K) : (SheafOfModules.IsQuasicoherentOnSite (J φ k)) := by
   have := isClosedUnderKernels_quasicoherentSheaves B S hS F hF
     (isQuasicoherentOnSite_iff_isCartesianOnAffineCharts B S hS F hF)
-  have h1 : (AlgebraSheaf.underlyingModule (SymSections.algebra (D.obj k))).IsQuasicoherentOnSite :=
+  have h1 : (SheafOfModules.IsQuasicoherentOnSite (AlgebraSheaf.underlyingModule (SymSections.algebra (D.obj k)))) :=
     SymSections.isQuasicoherent_algebra _ (hD k)
-  have h2 : (kernel (AlgebraSheaf.underlyingModuleMap (ψ φ k))).IsQuasicoherentOnSite :=
+  have h2 : (SheafOfModules.IsQuasicoherentOnSite (kernel (AlgebraSheaf.underlyingModuleMap (ψ φ k)))) :=
     ObjectProperty.prop_kernel _ _ h1 h𝒜
   exact ObjectProperty.prop_of_iso _
     (IsLimit.conePointUniqueUpToIso (SheafOfModules.kerIsLimit _) (kernelIsKernel _)).symm h2
@@ -243,7 +245,7 @@ theorem homOfImageLE_val {i j : Idx φ} (f : i.k ⟶ j.k)
 
 variable (φ) in
 /-- The image of a finite type quasi-coherent submodule of `J_k` in `J_{k'}`. -/
-noncomputable def imageFT (hD : ∀ k, (D.obj k).IsQuasicoherentOnSite) (h𝒜 : 𝒜.IsQuasicoherent)
+noncomputable def imageFT (hD : ∀ k, (SheafOfModules.IsQuasicoherentOnSite (D.obj k))) (h𝒜 : 𝒜.IsQuasicoherent)
     {k k' : K} (E : FiniteTypeQuasicoherentSubobject B S hS F hF (J φ k)) (f : k ⟶ k') :
     FiniteTypeQuasicoherentSubobject B S hS F hF (J φ k') :=
   ⟨imageSubobject (E.obj.arrow ≫ jmap φ f),
@@ -256,7 +258,7 @@ noncomputable def imageFT (hD : ∀ k, (D.obj k).IsQuasicoherentOnSite) (h𝒜 :
 
 /-- If every `F_k` and `𝒜` are quasi-coherent, the finite type quasi-coherent submodules of `J_k`
 form a filtered category. -/
-private theorem isFiltered_subobject_J (hD : ∀ k, (D.obj k).IsQuasicoherentOnSite)
+private theorem isFiltered_subobject_J (hD : ∀ k, (SheafOfModules.IsQuasicoherentOnSite (D.obj k)))
     (h𝒜 : 𝒜.IsQuasicoherent) (k : K) :
     IsFiltered (FiniteTypeQuasicoherentSubobject B S hS F hF (J φ k)) :=
   have := isQuasicoherentOnSite_J φ hD h𝒜 k
@@ -264,7 +266,7 @@ private theorem isFiltered_subobject_J (hD : ∀ k, (D.obj k).IsQuasicoherentOnS
 
 /-- If `K` is filtered and every `F_k` and `𝒜` are quasi-coherent, then the index category of
 pairs `(k, E)` is filtered. -/
-theorem isFiltered [IsFiltered K] (hD : ∀ k, (D.obj k).IsQuasicoherentOnSite)
+theorem isFiltered [IsFiltered K] (hD : ∀ k, (SheafOfModules.IsQuasicoherentOnSite (D.obj k)))
     (h𝒜 : 𝒜.IsQuasicoherent) : IsFiltered (Idx φ) := by
   have hJ := isFiltered_subobject_J (φ := φ) hD h𝒜
   have : Nonempty (Idx φ) := by
@@ -329,14 +331,14 @@ noncomputable def coconeι : diagram φ ⟶ (Functor.const (Idx φ)).obj 𝒜 wh
     exact ConcreteCategory.congr_hom (congrArg (fun g => g.right.hom.app U) (map_comp_ψ φ f.val)) a
 
 /-- If every `F_k` is quasi-coherent, then each `Sym(F_k)/(E)` is quasi-coherent. -/
-theorem isQuasicoherent_diagram_obj (hD : ∀ k, (D.obj k).IsQuasicoherentOnSite) (i : Idx φ) :
+theorem isQuasicoherent_diagram_obj (hD : ∀ k, (SheafOfModules.IsQuasicoherentOnSite (D.obj k))) (i : Idx φ) :
     ((diagram φ).obj i).IsQuasicoherent :=
   GenQuot.isQuasicoherent_algebra (n i) (SymSections.isQuasicoherent_algebra _ (hD i.k))
     i.E.property.1
 
 /-- If every `F_k` is quasi-coherent and of finite presentation on the site, then each
 `Sym(F_k)/(E)` is of finite presentation. -/
-theorem isFinitePresentation_diagram_obj (hD : ∀ k, (D.obj k).IsQuasicoherentOnSite)
+theorem isFinitePresentation_diagram_obj (hD : ∀ k, (SheafOfModules.IsQuasicoherentOnSite (D.obj k)))
     (hfp : ∀ k, SheafOfModules.IsFinitePresentationOnSite (D.obj k)) (i : Idx φ) :
     ((diagram φ).obj i).IsFinitePresentation :=
   GenQuot.isFinitePresentation_algebra (n i) (SymSections.isQuasicoherent_algebra _ (hD i.k))
@@ -347,8 +349,8 @@ theorem isFinitePresentation_diagram_obj (hD : ∀ k, (D.obj k).IsQuasicoherentO
 and every quasi-coherent module is the colimit of its finite type quasi-coherent submodules, then
 the cocone of the morphisms `Sym(F_k)/(E) ⟶ 𝒜` is a colimit. -/
 theorem nonempty_isColimit [IsFiltered K] (hc : IsColimit (Cocone.mk _ φ))
-    (hD : ∀ k, (D.obj k).IsQuasicoherentOnSite) (h𝒜 : 𝒜.IsQuasicoherent)
-    (h0829 : ∀ G : Modules.{u, u} B S hS F hF, G.IsQuasicoherentOnSite →
+    (hD : ∀ k, (SheafOfModules.IsQuasicoherentOnSite (D.obj k))) (h𝒜 : 𝒜.IsQuasicoherent)
+    (h0829 : ∀ G : Modules.{u, u} B S hS F hF, (SheafOfModules.IsQuasicoherentOnSite G) →
       Nonempty (IsColimit (finiteTypeQuasicoherentSubobjectCocone B S hS F hF G))) :
     Nonempty (IsColimit (Cocone.mk 𝒜 (coconeι φ))) := by
   have hJ := isFiltered_subobject_J (φ := φ) hD h𝒜
@@ -405,13 +407,13 @@ presentation**, over Stacks 07V9 (`h07V9`) and the colimit assertion of Stacks 0
 the algebraic space.  The index category is small and filtered, and the colimit is taken in the
 category of all algebra sheaves. -/
 theorem exists_isColimit_isFinitePresentation_quasicoherentAlgebra
-    (h07V9 : ∀ G : Modules.{u, u} B S hS F hF, G.IsQuasicoherentOnSite →
+    (h07V9 : ∀ G : Modules.{u, u} B S hS F hF, (SheafOfModules.IsQuasicoherentOnSite G) →
       ∃ (K : Type u) (inst : SmallCategory K),
         let _ := inst
         ∃ (_ : IsFiltered K) (D : K ⥤ Modules.{u, u} B S hS F hF)
           (φ : D ⟶ (Functor.const K).obj G),
           (∀ k, (D.obj k).IsFinitePresentation) ∧ Nonempty (IsColimit (Cocone.mk G φ)))
-    (h0829 : ∀ G : Modules.{u, u} B S hS F hF, G.IsQuasicoherentOnSite →
+    (h0829 : ∀ G : Modules.{u, u} B S hS F hF, (SheafOfModules.IsQuasicoherentOnSite G) →
       Nonempty (IsColimit (finiteTypeQuasicoherentSubobjectCocone B S hS F hF G)))
     (𝒜 : AlgebraSheaf.{u, u} B S hS F hF) (h𝒜 : 𝒜.IsQuasicoherent) :
     ∃ (K : Type u) (inst : SmallCategory K),
@@ -422,11 +424,11 @@ theorem exists_isColimit_isFinitePresentation_quasicoherentAlgebra
           Nonempty (IsColimit (Cocone.mk 𝒜 φ)) := by
   obtain ⟨K, inst, hK, D, φ, hfp, ⟨hc⟩⟩ := h07V9 _ h𝒜
   let _ := inst
-  have hD : ∀ k, (D.obj k).IsQuasicoherentOnSite := fun k =>
+  have hD : ∀ k, (SheafOfModules.IsQuasicoherentOnSite (D.obj k)) := fun k =>
     have := hfp k
     Stacks.SheafOfModules.isQuasicoherentOnSite_of_isFinitePresentation (D.obj k)
   have hD' : ∀ k, SheafOfModules.IsFinitePresentationOnSite (D.obj k) := fun k =>
-    SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation (D.obj k) (h := hfp k)
+    Root.SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation (D.obj k) (h := hfp k)
   have := FPAlgColim.isFiltered hD h𝒜 (φ := φ)
   have := FPAlgColim.essentiallySmall (φ := φ)
   obtain ⟨hcol⟩ := FPAlgColim.nonempty_isColimit hc hD h𝒜 h0829
@@ -443,3 +445,4 @@ theorem exists_isColimit_isFinitePresentation_quasicoherentAlgebra
 end AlgebraicGeometry.Space
 
 end
+end Stacks

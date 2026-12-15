@@ -172,7 +172,7 @@ theorem isNowhereDense_support_of_nhds (I : X.IdealSheafData)
 
 /-! ### The denominator ideal -/
 
-variable (L : SheafOfModules.{u} (O X)) (s : MeromorphicSection.{u, u} X.sheaf L)
+variable (L : SheafOfModules.{u} (O X)) (s : AlgebraicGeometry.MeromorphicSection.{u, u} X.sheaf L)
 
 /-- **The denominator ideal as affine-local ideal-sheaf data, usable for blowups.**  This is the
 largest ideal sheaf whose ideal on each affine open is contained in the denominators there. -/

@@ -79,8 +79,8 @@ variable {n : ℕ} (hfree : Scheme.Modules.IsFiniteLocallyFreeOfRank E (n + 1))
 integer q, for E finite locally free of constant rank n + 1 over an arbitrary scheme S",
   ega "III 2.1.15" "partial"]
 public theorem isZero_higherDirectImage_twist (d q : ℤ) (hq0 : q ≠ 0) (hqn : q ≠ n) :
-    IsZero (((Scheme.Modules.pushforward
-        (relativeProj (bundleAlgebra E hfree)).toBase).rightDerivedPlus
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward
+        (relativeProj (bundleAlgebra E hfree)).toBase))
       q).obj (D.algebra.piece d)) :=
   have := isQuasicoherent_of_isFiniteLocallyFreeOfRank E hfree
   isZero_rightDerivedPlus_pushforward_twist_of_ne E _ n hfree D d q hq0 hqn
@@ -97,16 +97,16 @@ public theorem isIso_symToPushforwardTwist (hn : 1 ≤ n) (d : ℕ) : IsIso (D.�
 [Stacks, Tag 05TD] followed by the inverse of the canonical map of Tag 01NR. -/
 @[stacks 01XX "the q = 0 row, d ≥ 0: R^0 π_* O(d) ≅ Sym^d(E), for n ≥ 1"]
 public def higherDirectImageZeroIso (hn : 1 ≤ n) (d : ℕ) :
-    ((Scheme.Modules.pushforward (relativeProj (bundleAlgebra E hfree)).toBase).rightDerivedPlus
-      0).obj (D.algebra.piece (d : ℤ)) ≅ (bundleAlgebra E hfree).piece (d : ℤ) :=
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (relativeProj (bundleAlgebra E hfree)).toBase)
+      0)).obj (D.algebra.piece (d : ℤ)) ≅ (bundleAlgebra E hfree).piece (d : ℤ) :=
   haveI := isQuasicoherent_of_isFiniteLocallyFreeOfRank E hfree
   zeroIso E _ D hn hfree d
 
 /-- For `d < 0`, both `R^0 π_* 𝒪_{𝐏(E)}(d)` and `Sym^d(E)` vanish. -/
 @[stacks 01XX "the q = 0 row, d < 0: R^0 π_* O(d) = 0 = Sym^d(E), for n ≥ 1"]
 public theorem isZero_higherDirectImage_zero_of_neg (hn : 1 ≤ n) {d : ℤ} (hd : d < 0) :
-    IsZero (((Scheme.Modules.pushforward
-        (relativeProj (bundleAlgebra E hfree)).toBase).rightDerivedPlus
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward
+        (relativeProj (bundleAlgebra E hfree)).toBase))
       0).obj (D.algebra.piece d)) ∧ IsZero ((bundleAlgebra E hfree).piece d) :=
   have := isQuasicoherent_of_isFiniteLocallyFreeOfRank E hfree
   ⟨isZero_rightDerivedPlus_zero_of_neg E _ D hn hfree hd,
@@ -120,8 +120,8 @@ by the multiplication pairing `𝒪(d) ⊗ π^* Sym^{-n-1-d}(E) ⟶ 𝒪(-n-1)` 
 ∧^(n+1) E, O_S), for E finite locally free of constant rank n + 1 over an arbitrary scheme S, \
 n ≥ 1", ega "III 2.1.16" "(ii)"]
 public def higherDirectImageTopIso (hn : 1 ≤ n) (d : ℤ) :
-    ((Scheme.Modules.pushforward (relativeProj (bundleAlgebra E hfree)).toBase).rightDerivedPlus
-      (n : ℤ)).obj (D.algebra.piece d) ≅
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (relativeProj (bundleAlgebra E hfree)).toBase)
+      (n : ℤ))).obj (D.algebra.piece d) ≅
       Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf
         ((Stacks.ProjectionFormula.tensorRightInvertible S
           (Scheme.Modules.exteriorPower E ((n + 1 : ℕ) : ℤ))).obj
@@ -133,8 +133,8 @@ public def higherDirectImageTopIso (hn : 1 ≤ n) (d : ℤ) :
 `Rⁿ π_* 𝒪_{𝐏(E)}(-n-1) ≅ SheafHom(Sym⁰(E) ⊗ ⋀ⁿ⁺¹ E, 𝒪_S)`, the trace of the Koszul complex of
 the tautological surjection `π^* E ⟶ 𝒪(1)`, for `n ≥ 1`. -/
 public def higherDirectImageTopIsoOfEq (hn : 1 ≤ n) {d : ℤ} (hd : d = -(n : ℤ) - 1) :
-    ((Scheme.Modules.pushforward (relativeProj (bundleAlgebra E hfree)).toBase).rightDerivedPlus
-      (n : ℤ)).obj (D.algebra.piece d) ≅
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (relativeProj (bundleAlgebra E hfree)).toBase)
+      (n : ℤ))).obj (D.algebra.piece d) ≅
       Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf
         ((Stacks.ProjectionFormula.tensorRightInvertible S
           (Scheme.Modules.exteriorPower E ((n + 1 : ℕ) : ℤ))).obj
@@ -145,9 +145,9 @@ public def higherDirectImageTopIsoOfEq (hn : 1 ≤ n) {d : ℤ} (hd : d = -(n : 
 /-- The row `q = n` for `d ≥ -n`: both `Rⁿ π_* 𝒪_{𝐏(E)}(d)` and
 `SheafHom(Sym^{-n-1-d}(E) ⊗ ⋀ⁿ⁺¹ E, 𝒪_S)` vanish, for `n ≥ 1`. -/
 public theorem isZero_higherDirectImage_top_of_le (hn : 1 ≤ n) {d : ℤ} (hd : -(n : ℤ) ≤ d) :
-    IsZero (((Scheme.Modules.pushforward
-        (relativeProj (bundleAlgebra E hfree)).toBase).rightDerivedPlus
-      (n : ℤ)).obj (D.algebra.piece d)) ∧
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward
+        (relativeProj (bundleAlgebra E hfree)).toBase)
+      (n : ℤ))).obj (D.algebra.piece d)) ∧
       IsZero (Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf
         ((Stacks.ProjectionFormula.tensorRightInvertible S
           (Scheme.Modules.exteriorPower E ((n + 1 : ℕ) : ℤ))).obj

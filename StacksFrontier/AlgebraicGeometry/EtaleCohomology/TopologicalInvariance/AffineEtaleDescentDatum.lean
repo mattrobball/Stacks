@@ -78,13 +78,13 @@ cocycle condition.** Let `f : X ⟶ Y` be a universal homeomorphism, let `w : W 
 A test scheme carrying no point of `X` is handled by pulling back along the surjection from one
 that does, which is legitimate because `V` is étale over `W`. -/
 theorem exists_gluing_iso_actPullbackLaw_of_isoBaseChange {X Y W U V : Scheme.{u}} (f : X ⟶ Y)
-    [UniversalHomeomorphism f] (w : W ⟶ Y) [Etale w] (p : U ⟶ X) [Etale p] (q : V ⟶ W) [Etale q]
-    (e : pullback q (pullback.snd f w) ≅ pullback p (pullback.fst f w))
+    [AlgebraicGeometry.UniversalHomeomorphism f] (w : W ⟶ Y) [Etale w] (p : U ⟶ X) [Etale p] (q : V ⟶ W) [Etale q]
+    (e : Limits.pullback q (pullback.snd f w) ≅ Limits.pullback p (pullback.fst f w))
     (he : e.hom ≫ pullback.snd p (pullback.fst f w) = pullback.snd q (pullback.snd f w)) :
-    ∃ i : pullback (q ≫ w) w ≅ pullback w (q ≫ w),
+    ∃ i : Limits.pullback (q ≫ w) w ≅ Limits.pullback w (q ≫ w),
       i.hom ≫ pullback.fst w (q ≫ w) = pullback.fst (q ≫ w) w ≫ q ∧
       i.hom ≫ pullback.snd w (q ≫ w) ≫ q = pullback.snd (q ≫ w) w ∧
-      DescentDatum.ActPullbackLaw (f := w) (Over.mk q) i.hom ∧
+      AlgebraicGeometry.DescentDatum.ActPullbackLaw (f := w) (Over.mk q) i.hom ∧
       ∀ {Z : Scheme.{u}} (v : Z ⟶ V) (x : Z ⟶ X) (w₂ : Z ⟶ W)
         (h₁ : v ≫ q ≫ w = x ≫ f) (h₂ : x ≫ f = w₂ ≫ w),
         pullback.lift v w₂ (h₁.trans h₂) ≫ i.hom ≫ pullback.snd w (q ≫ w) =
@@ -92,13 +92,13 @@ theorem exists_gluing_iso_actPullbackLaw_of_isoBaseChange {X Y W U V : Scheme.{u
   obtain ⟨i, hi₁, hi₂, hact⟩ := exists_gluing_iso_of_isoBaseChange f w p q e he
   have hactP : ∀ {Z : Scheme.{u}} (v : Z ⟶ V) (x : Z ⟶ X) (w₂ : Z ⟶ W)
       (h₁ : v ≫ q ≫ w = x ≫ f) (h₂ : x ≫ f = w₂ ≫ w) (h : v ≫ q ≫ w = w₂ ≫ w),
-      DescentDatum.actPullback (f := w) (Over.mk q) i.hom v w₂ h =
+      AlgebraicGeometry.DescentDatum.actPullback (f := w) (Over.mk q) i.hom v w₂ h =
         gluingAct f w p q e he v x w₂ h₁ h₂ := fun v x w₂ h₁ h₂ _ ↦ hact v x w₂ h₁ h₂
-  have hcoc : DescentDatum.ActPullbackLaw (f := w) (Over.mk q) i.hom := by
+  have hcoc : AlgebraicGeometry.DescentDatum.ActPullbackLaw (f := w) (Over.mk q) i.hom := by
     intro Z v x y hv₀ hxy hvx
     have hv : v ≫ q ≫ w = x ≫ w := hv₀
     have hsurj : Surjective f :=
-      ((universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp
+      ((AlgebraicGeometry.universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp
         inferInstance).2.2
     have _ : Surjective (pullback.fst (v ≫ q ≫ w) f) :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Surjective)
@@ -114,15 +114,15 @@ theorem exists_gluing_iso_actPullbackLaw_of_isoBaseChange {X Y W U V : Scheme.{u
         (pullback.fst (v ≫ q ≫ w) f ≫ y) ≫ w := by
       rw [← hkf, Category.assoc, hv, hxy]
     have hg₁ := gluingAct_comp_proj_comp f w p q e he _ _ _ ha₁ ha₂
-    refine _root_.AlgebraicGeometry.eq_of_comp_eq_of_surjective_of_etale q
+    refine AlgebraicGeometry.eq_of_comp_eq_of_surjective_of_etale q
       (pullback.fst (v ≫ q ≫ w) f) _ _ ?_ ?_
-    · exact (DescentDatum.actPullback_comp_hom (f := w) (Over.mk q) i.hom hi₂ _ y hvx).trans
-        (DescentDatum.actPullback_comp_hom (f := w) (Over.mk q) i.hom hi₂ v y
+    · exact (AlgebraicGeometry.DescentDatum.actPullback_comp_hom (f := w) (Over.mk q) i.hom hi₂ _ y hvx).trans
+        (AlgebraicGeometry.DescentDatum.actPullback_comp_hom (f := w) (Over.mk q) i.hom hi₂ v y
           (hv₀.trans hxy)).symm
-    refine DescentDatum.comp_actPullback_act_act (Over.mk q) i.hom _ v x y hv₀ hxy hvx
-      (ha₁.trans ha₂) (ha₂.symm.trans ha₃) (DescentDatum.actPullback_comp_hom_comp (Over.mk q)
+    refine AlgebraicGeometry.DescentDatum.comp_actPullback_act_act (Over.mk q) i.hom _ v x y hv₀ hxy hvx
+      (ha₁.trans ha₂) (ha₂.symm.trans ha₃) (AlgebraicGeometry.DescentDatum.actPullback_comp_hom_comp (Over.mk q)
         i.hom hi₂ _ _ _ (ha₁.trans ha₂) (ha₂.symm.trans ha₃)) ?_
-    rw [DescentDatum.actPullback_congr (Over.mk q) i.hom (hactP _ _ _ ha₁ ha₂ (ha₁.trans ha₂))
+    rw [AlgebraicGeometry.DescentDatum.actPullback_congr (Over.mk q) i.hom (hactP _ _ _ ha₁ ha₂ (ha₁.trans ha₂))
       rfl _ (hg₁.trans ha₃), hactP _ _ _ hg₁ ha₃ (hg₁.trans ha₃),
       gluingAct_gluingAct f w p q e he _ _ _ _ ha₁ ha₂ ha₃ hg₁, hactP _ _ _ ha₁ ha₃]
   exact ⟨i, hi₁, hi₂, hcoc, hact⟩
@@ -134,29 +134,29 @@ coordinate in `A₀`. -/
 theorem actPullback_canonicalFunctor_eq {Y W : Scheme.{u}} (w : W ⟶ Y) (A₀ : Over Y)
     {Z : Scheme.{u}} (v₀ : Z ⟶ A₀.left) (w₁ x₂ : Z ⟶ W) (h₁ : v₀ ≫ A₀.hom = w₁ ≫ w)
     (h₂ : w₁ ≫ w = x₂ ≫ w)
-    (hc : (pullback.lift v₀ w₁ h₁ ≫ (DescentData.canonicalObjIso w A₀).inv.left) ≫
-      (((DescentData.canonicalFunctor w).obj A₀).obj ()).hom ≫ w = x₂ ≫ w) :
-    DescentDatum.actPullback (f := w) (((DescentData.canonicalFunctor w).obj A₀).obj ())
-        (((DescentData.canonicalFunctor w).obj A₀).gluingPullbackIso () ()).hom
-        (pullback.lift v₀ w₁ h₁ ≫ (DescentData.canonicalObjIso w A₀).inv.left) x₂ hc =
-      pullback.lift v₀ x₂ (h₁.trans h₂) ≫ (DescentData.canonicalObjIso w A₀).inv.left := by
-  have hKstr : (DescentData.canonicalObjIso w A₀).inv.left ≫
-      (((DescentData.canonicalFunctor w).obj A₀).obj ()).hom = pullback.snd A₀.hom w := by
-    simpa only [Over.pullback_obj_hom] using Over.w (DescentData.canonicalObjIso w A₀).inv
-  have hKK : (DescentData.canonicalObjIso w A₀).inv.left ≫
-      (DescentData.canonicalObjIso w A₀).hom.left = 𝟙 _ := by
+    (hc : (pullback.lift v₀ w₁ h₁ ≫ (AlgebraicGeometry.DescentData.canonicalObjIso w A₀).inv.left) ≫
+      (((AlgebraicGeometry.DescentData.canonicalFunctor w).obj A₀).obj ()).hom ≫ w = x₂ ≫ w) :
+    AlgebraicGeometry.DescentDatum.actPullback (f := w) (((AlgebraicGeometry.DescentData.canonicalFunctor w).obj A₀).obj ())
+        (((AlgebraicGeometry.DescentData.canonicalFunctor w).obj A₀).gluingPullbackIso () ()).hom
+        (pullback.lift v₀ w₁ h₁ ≫ (AlgebraicGeometry.DescentData.canonicalObjIso w A₀).inv.left) x₂ hc =
+      pullback.lift v₀ x₂ (h₁.trans h₂) ≫ (AlgebraicGeometry.DescentData.canonicalObjIso w A₀).inv.left := by
+  have hKstr : (AlgebraicGeometry.DescentData.canonicalObjIso w A₀).inv.left ≫
+      (((AlgebraicGeometry.DescentData.canonicalFunctor w).obj A₀).obj ()).hom = pullback.snd A₀.hom w := by
+    simpa only [Over.pullback_obj_hom] using Over.w (AlgebraicGeometry.DescentData.canonicalObjIso w A₀).inv
+  have hKK : (AlgebraicGeometry.DescentData.canonicalObjIso w A₀).inv.left ≫
+      (AlgebraicGeometry.DescentData.canonicalObjIso w A₀).hom.left = 𝟙 _ := by
     simpa only [Over.comp_left, Over.id_left] using
-      congrArg Over.Hom.left (DescentData.canonicalObjIso w A₀).inv_hom_id
-  have hKproj : (DescentData.canonicalObjIso w A₀).inv.left ≫
-      DescentData.canonicalProjection w A₀ = pullback.fst A₀.hom w := by
-    rw [DescentData.canonicalProjection, ← Category.assoc, hKK, Category.id_comp]
-  refine DescentData.canonical_hom_ext w A₀ ?_ ?_
-  · rw [DescentDatum.actPullback, Category.assoc, Category.assoc,
-      DescentData.canonicalFunctor_gluingPullbackIso_hom_snd_projection w A₀,
+      congrArg Over.Hom.left (AlgebraicGeometry.DescentData.canonicalObjIso w A₀).inv_hom_id
+  have hKproj : (AlgebraicGeometry.DescentData.canonicalObjIso w A₀).inv.left ≫
+      AlgebraicGeometry.DescentData.canonicalProjection w A₀ = pullback.fst A₀.hom w := by
+    rw [AlgebraicGeometry.DescentData.canonicalProjection, ← Category.assoc, hKK, Category.id_comp]
+  refine AlgebraicGeometry.DescentData.canonical_hom_ext w A₀ ?_ ?_
+  · rw [AlgebraicGeometry.DescentDatum.actPullback, Category.assoc, Category.assoc,
+      AlgebraicGeometry.DescentData.canonicalFunctor_gluingPullbackIso_hom_snd_projection w A₀,
       ← Category.assoc, pullback.lift_fst, Category.assoc, hKproj, pullback.lift_fst,
       Category.assoc, hKproj, pullback.lift_fst]
-  · rw [DescentDatum.actPullback_comp_hom _ _ (DescentData.gluingPullbackIso_hom_snd_structureMap
-      w ((DescentData.canonicalFunctor w).obj A₀)), Category.assoc, hKstr, pullback.lift_snd]
+  · rw [AlgebraicGeometry.DescentDatum.actPullback_comp_hom _ _ (AlgebraicGeometry.DescentData.gluingPullbackIso_hom_snd_structureMap
+      w ((AlgebraicGeometry.DescentData.canonicalFunctor w).obj A₀)), Category.assoc, hKstr, pullback.lift_snd]
 
 /-- A morphism is étale if its base change along a surjective, flat, locally finitely presented
 morphism is étale. -/
@@ -165,7 +165,7 @@ private theorem etale_of_etale_pullback_snd {A W Y : Scheme.{u}} (g : A ⟶ Y) (
     Etale g := by
   have : MorphismProperty.DescendsAlong (@Etale.{u})
       (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) :=
-    Space.etale_descendsAlong_surjective_inf_flat_inf_locallyOfFinitePresentation
+    AlgebraicGeometry.Space.etale_descendsAlong_surjective_inf_flat_inf_locallyOfFinitePresentation
   have hw : (@Surjective.{u} ⊓ @Flat ⊓ @LocallyOfFinitePresentation :
       MorphismProperty Scheme.{u}) w := ⟨⟨inferInstance, inferInstance⟩, inferInstance⟩
   exact MorphismProperty.DescendsAlong.of_isPullback (IsPullback.of_hasPullback g w).flip hw
@@ -178,11 +178,11 @@ and let `e` identify the base change of `V` along `X ×_Y W ⟶ W` with `U ×_X 
 `X ×_Y W`. Then there are a scheme `V₀` étale over `Y` and an isomorphism `V₀ ×_Y W ≅ V` over
 `W` under which the gluing action replaces the coordinate in `W`. -/
 theorem exists_etale_descent_of_isoBaseChange {X Y W U V : Scheme.{u}} (f : X ⟶ Y)
-    [UniversalHomeomorphism f] (w : W ⟶ Y) [Etale w] [Surjective w] [IsAffine W] (p : U ⟶ X)
+    [AlgebraicGeometry.UniversalHomeomorphism f] (w : W ⟶ Y) [Etale w] [Surjective w] [IsAffine W] (p : U ⟶ X)
     [Etale p] (q : V ⟶ W) [Etale q] [IsAffine V]
-    (e : pullback q (pullback.snd f w) ≅ pullback p (pullback.fst f w))
+    (e : Limits.pullback q (pullback.snd f w) ≅ Limits.pullback p (pullback.fst f w))
     (he : e.hom ≫ pullback.snd p (pullback.fst f w) = pullback.snd q (pullback.snd f w)) :
-    ∃ (V₀ : Scheme.{u}) (q₀ : V₀ ⟶ Y) (_ : Etale q₀) (Ψ : pullback q₀ w ≅ V),
+    ∃ (V₀ : Scheme.{u}) (q₀ : V₀ ⟶ Y) (_ : Etale q₀) (Ψ : Limits.pullback q₀ w ≅ V),
       Ψ.hom ≫ q = pullback.snd q₀ w ∧
       ∀ {Z : Scheme.{u}} (v₀ : Z ⟶ V₀) (w₁ x₂ : Z ⟶ W) (x : Z ⟶ X)
         (h₁ : v₀ ≫ q₀ = w₁ ≫ w) (hx : x ≫ f = w₁ ≫ w) (h₂ : x ≫ f = x₂ ≫ w)
@@ -191,27 +191,27 @@ theorem exists_etale_descent_of_isoBaseChange {X Y W U V : Scheme.{u}} (f : X �
           pullback.lift v₀ x₂ (h₁.trans (hx.symm.trans h₂)) ≫ Ψ.hom := by
   obtain ⟨i, hi₁, hi₂, hcoc, hact⟩ :=
     exists_gluing_iso_actPullbackLaw_of_isoBaseChange f w p q e he
-  obtain ⟨A₀, ⟨ξ⟩⟩ : DescentData.IsEffective
-      (DescentDatum.ofPullbackIso (f := w) (Over.mk q) i hi₁ hi₂ hcoc) :=
-    DescentDatum.isEffective_of_isAffineHom_of_locallyOfFinitePresentation _
+  obtain ⟨A₀, ⟨ξ⟩⟩ : AlgebraicGeometry.DescentData.IsEffective
+      (AlgebraicGeometry.DescentDatum.ofPullbackIso (f := w) (Over.mk q) i hi₁ hi₂ hcoc) :=
+    AlgebraicGeometry.DescentDatum.isEffective_of_isAffineHom_of_locallyOfFinitePresentation _
       (_root_.AlgebraicGeometry.isAffineHom_of_isAffine q)
-  have hcomm := DescentData.hom_comm_gluingPullbackIso w ξ.hom
-  rw [DescentDatum.ofPullbackIso_gluingPullbackIso_hom] at hcomm
-  set cS := (((DescentData.canonicalFunctor w).obj A₀).obj ()).hom with hcS
-  set ψ₁ : (((DescentData.canonicalFunctor w).obj A₀).obj ()).left ⟶ V :=
+  have hcomm := AlgebraicGeometry.DescentData.hom_comm_gluingPullbackIso w ξ.hom
+  rw [AlgebraicGeometry.DescentDatum.ofPullbackIso_gluingPullbackIso_hom] at hcomm
+  set cS := (((AlgebraicGeometry.DescentData.canonicalFunctor w).obj A₀).obj ()).hom with hcS
+  set ψ₁ : (((AlgebraicGeometry.DescentData.canonicalFunctor w).obj A₀).obj ()).left ⟶ V :=
     (ξ.hom.hom ()).left with hψ₁
-  set CGl : pullback (cS ≫ w) w ⟶ pullback w (cS ≫ w) :=
-    (((DescentData.canonicalFunctor w).obj A₀).gluingPullbackIso () ()).hom with hCGl
-  set K' : pullback A₀.hom w ⟶ (((DescentData.canonicalFunctor w).obj A₀).obj ()).left :=
-    (DescentData.canonicalObjIso w A₀).inv.left with hK'
+  set CGl : Limits.pullback (cS ≫ w) w ⟶ Limits.pullback w (cS ≫ w) :=
+    (((AlgebraicGeometry.DescentData.canonicalFunctor w).obj A₀).gluingPullbackIso () ()).hom with hCGl
+  set K' : Limits.pullback A₀.hom w ⟶ (((AlgebraicGeometry.DescentData.canonicalFunctor w).obj A₀).obj ()).left :=
+    (AlgebraicGeometry.DescentData.canonicalObjIso w A₀).inv.left with hK'
   have hψq : ψ₁ ≫ q = cS := Over.w (ξ.hom.hom ())
   have hKstr : K' ≫ cS = pullback.snd A₀.hom w :=
-    Over.w (DescentData.canonicalObjIso w A₀).inv
+    Over.w (AlgebraicGeometry.DescentData.canonicalObjIso w A₀).inv
   -- the comparison isomorphism `A₀ ×_Y W ≅ V`
   set ΨO : (Over.pullback w).obj A₀ ≅ Over.mk q :=
-    (DescentData.canonicalObjIso w A₀).symm ≪≫
-      (DescentData.evaluation (f := fun _ : Unit ↦ w) ()).mapIso ξ with hΨO
-  set Ψ : pullback A₀.hom w ≅ V := (Over.forget W).mapIso ΨO with hΨdef
+    (AlgebraicGeometry.DescentData.canonicalObjIso w A₀).symm ≪≫
+      (AlgebraicGeometry.DescentData.evaluation (f := fun _ : Unit ↦ w) ()).mapIso ξ with hΨO
+  set Ψ : Limits.pullback A₀.hom w ≅ V := (Over.forget W).mapIso ΨO with hΨdef
   have hΨhom : Ψ.hom = K' ≫ ψ₁ := rfl
   have hΨq : Ψ.hom ≫ q = pullback.snd A₀.hom w := Over.w ΨO.hom
   -- the descended morphism is étale, by fppf descent of étaleness
@@ -241,8 +241,8 @@ theorem exists_etale_descent_of_isoBaseChange {X Y W U V : Scheme.{u}} (f : X �
       exact (congrArg (fun m ↦ m ≫ ψ₁)
         (pullback.lift_fst (pullback.lift v₀ w₁ h₁ ≫ K') x₂ hc)).symm
     · simp only [pullback.map, Category.assoc, pullback.lift_snd, Category.comp_id, hΨhom]
-  have hactC : DescentDatum.actPullback (f := w) (((DescentData.canonicalFunctor w).obj A₀).obj ())
-      (((DescentData.canonicalFunctor w).obj A₀).gluingPullbackIso () ()).hom
+  have hactC : AlgebraicGeometry.DescentDatum.actPullback (f := w) (((AlgebraicGeometry.DescentData.canonicalFunctor w).obj A₀).obj ())
+      (((AlgebraicGeometry.DescentData.canonicalFunctor w).obj A₀).gluingPullbackIso () ()).hom
       (pullback.lift v₀ w₁ h₁ ≫ K') x₂ hc =
       pullback.lift (pullback.lift v₀ w₁ h₁ ≫ K') x₂ hc ≫ CGl ≫
         pullback.snd w (cS ≫ w) := rfl
@@ -260,9 +260,9 @@ theorem exists_etale_descent_of_isoBaseChange {X Y W U V : Scheme.{u}} (f : X �
         rw [hcomm₂]
         simp only [Category.assoc]
         rw [hmap₂]
-    _ = DescentDatum.actPullback (f := w)
-          (((DescentData.canonicalFunctor w).obj A₀).obj ())
-          (((DescentData.canonicalFunctor w).obj A₀).gluingPullbackIso () ()).hom
+    _ = AlgebraicGeometry.DescentDatum.actPullback (f := w)
+          (((AlgebraicGeometry.DescentData.canonicalFunctor w).obj A₀).obj ())
+          (((AlgebraicGeometry.DescentData.canonicalFunctor w).obj A₀).gluingPullbackIso () ()).hom
           (pullback.lift v₀ w₁ h₁ ≫ K') x₂ hc ≫ ψ₁ := by
         rw [hactC]
         simp only [Category.assoc]

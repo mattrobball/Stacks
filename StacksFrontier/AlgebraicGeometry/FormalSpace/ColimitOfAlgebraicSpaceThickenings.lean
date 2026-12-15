@@ -50,16 +50,18 @@ concludes.
 * [Stacks Project, Tag 07VT](https://stacks.math.columbia.edu/tag/07VT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.FormalSpace.CartesianColimit (equifibered_colimit_isPullback)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry.FormalSpace.CartesianColimit (equifibered_colimit_isPullback)
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0AIU, corrected.** Let `E` be a directed system of algebraic spaces over `S` whose
 transition morphisms are representable thickenings. A sheaf `Z` isomorphic to `colim E` which
@@ -115,18 +117,18 @@ theorem isFormalAlgebraicSpace_of_colimit_isRepresentableThickeningULift
     thickeningChart B S hS E' hthick' o' ho' (uk k) halg' (hu k)
   let α : ∀ k, G k ⟶ E' := fun k ↦ thickeningChartπ B S hS E' hthick' o' ho' (uk k) halg' (hu k)
   let f : I → Cardinal.{u} → Cardinal.{u} := fun k s ↦
-    (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ max ((BigFppfOver.toScheme B S hS).obj (U k)).size s
+    (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ max (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (U k))) s
   have hfmono : ∀ k, Monotone (f k) := fun k ↦ monotone_two_pow_two_pow_max _
   have hf : ∀ k, ∀ s < B.cutoff, f k s < B.cutoff := fun k ↦
     two_pow_two_pow_max_lt_cutoff B (U k).left.property
   have hαet : ∀ (k : I) (i : {j : Λ // o ≤ j}) (X : BigFppfOver B S hS),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj X) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X) →
       ∀ ξ : J.uliftYoneda.{u + 1}.obj X ⟶ E'.obj i,
       ∃ (W : BigFppfOver B S hS) (pr : W ⟶ X) (c : J.uliftYoneda.{u + 1}.obj W ⟶ (G k).obj i),
         IsPullback c (J.uliftYoneda.{u + 1}.map pr) ((α k).app i) ξ ∧
-        Etale ((BigFppfOver.toScheme B S hS).map pr) ∧
-        ((BigFppfOver.toScheme B S hS).obj W).size ≤
-          f k ((BigFppfOver.toScheme B S hS).obj X).size := fun k i X _ ξ ↦
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map pr) ∧
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj W)) ≤
+          f k (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj X)) := fun k i X _ ξ ↦
     exists_isPullback_thickeningChartπ_app_size_le B S hS E' hthick' o' ho' halg' (uk k) (hu k)
       i X ξ
   have hα : ∀ k, (α k).Equifibered := fun k ↦
@@ -137,11 +139,11 @@ theorem isFormalAlgebraicSpace_of_colimit_isRepresentableThickeningULift
     have hsq : ∀ i, IsPullback (colimit.ι (G k) i) ((α k).app i) (colimMap (α k))
         (colimit.ι E' i) := by
       intro i
-      have _ : IsConnected (Under i) := IsFiltered.isConnected _
+      have _ : CategoryTheory.IsConnected (Under i) := IsFiltered.isConnected _
       exact equifibered_colimit_isPullback (α k) (hα k) i
     refine isRepresentableEtale_of_etale_over_affinePoints B S hS
       (colimMap (α k) ≫ eZ'.inv) (f k) (hfmono k) (hf k) fun X hX ξ ↦ ?_
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj X) := hX
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X) := hX
     have : CompactSpace ((BigFppfOver.toScheme B S hS).obj X) := inferInstance
     obtain ⟨i, ξ', hξ'⟩ :=
       exists_factor_through_stage_of_compact B S hS E' hmono X (ξ ≫ eZ'.hom)
@@ -163,3 +165,4 @@ theorem isFormalAlgebraicSpace_of_colimit_isRepresentableThickeningULift
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

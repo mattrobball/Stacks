@@ -83,7 +83,8 @@ rather than a `commShiftIso` component is
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits ZeroObject
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits ZeroObject
 
 universe u
 
@@ -706,3 +707,4 @@ theorem distinguishedTriangles_eq :
 end
 
 end DifferentialGradedModule
+end Stacks

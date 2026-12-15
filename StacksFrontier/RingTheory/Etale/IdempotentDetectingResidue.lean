@@ -34,6 +34,7 @@ idempotent is the image in `R' ⊗_R M` of the sum of the idempotents of those `
 * [Stacks Project, Tag 00UK](https://stacks.math.columbia.edu/tag/00UK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
@@ -65,6 +66,7 @@ theorem CompleteOrthogonalIdempotents.exists_notMem {S ι : Type*} [CommRing S] 
   exact Ideal.sum_mem _ fun j _ => hall j
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **An idempotent detecting `a ≡ 1` along the fibre over `p`, after an étale extension.**  Let
 `a ∈ M` be integral over `R` and `p` a prime of `R`.  There are an étale `R`-algebra `R'`, a prime
@@ -77,7 +79,7 @@ theorem exists_etale_isIdempotentElem_detecting_sub_one {R M : Type u} [CommRing
       (p' : Ideal R') (_ : p'.IsPrime) (_ : p'.LiesOver p) (ε : R' ⊗[R] M),
       IsIdempotentElem ε ∧
       ∀ {K : Type*} [Field K] (χ : R' ⊗[R] M →+* K),
-        RingHom.ker (χ.comp (TensorProduct.includeLeftRingHom (R := R))) = p' →
+        RingHom.ker (χ.comp (_root_.Algebra.TensorProduct.includeLeftRingHom (R := R))) = p' →
         (χ ε ≠ 0 ↔ χ (1 ⊗ₜ (a - 1)) = 0) := by
   classical
   set D : Subalgebra R M := Algebra.adjoin R {a}
@@ -110,13 +112,13 @@ theorem exists_etale_isIdempotentElem_detecting_sub_one {R M : Type u} [CommRing
   have hlast : e (Fin.last n) ∈ q := by
     by_contra hmem
     exact hB q hqo hmem (Algebra.QuasiFinite.instLocalization q.primeCompl)
-  obtain ⟨j, hj⟩ := he.exists_notMem q
+  obtain ⟨j, hj⟩ := (Stacks.CompleteOrthogonalIdempotents.exists_notMem he q)
   obtain ⟨i₀, rfl⟩ : ∃ i₀ : Fin n, i₀.castSucc = j :=
     ⟨j.castPred fun h => hj (h ▸ hlast), Fin.castSucc_castPred _ _⟩
   have hkey : χ (ι εD) ≠ 0 ↔ i₀ ∈ I := by
     change χ' εD ≠ 0 ↔ i₀ ∈ I
     rw [← not_iff_not, not_not]
-    exact (hortho.embedding Fin.castSuccEmb).sum_mem_iff_notMem_of_notMem hj I
+    exact (Stacks.OrthogonalIdempotents.sum_mem_iff_notMem_of_notMem (hortho.embedding Fin.castSuccEmb) hj I)
   rw [hkey, show χ (1 ⊗ₜ (a - 1)) = χ' (1 ⊗ₜ (aD - 1)) by simp [χ', ι, aD]]
   change i₀ ∈ I ↔ (1 ⊗ₜ (aD - 1) : R' ⊗[R] D) ∈ q
   rw [huniq i₀ q hq hqo hj]
@@ -125,3 +127,4 @@ theorem exists_etale_isIdempotentElem_detecting_sub_one {R M : Type u} [CommRing
 end Algebra
 
 end
+end Stacks

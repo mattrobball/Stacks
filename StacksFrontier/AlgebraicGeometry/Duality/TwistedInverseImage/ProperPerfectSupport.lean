@@ -41,7 +41,7 @@ general Tor-independent case is
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -54,7 +54,7 @@ namespace Stacks.Duality
 open OpenImmersion
 
 variable {U X V Y : Scheme.{u}} (j' : U ⟶ X) (f' : U ⟶ V) (f : X ⟶ Y) (j : V ⟶ Y)
-  [IsOpenImmersion j] [IsNoetherian X] [IsNoetherian Y] [IsProper f] [AlgebraicGeometry.Perfect f]
+  [IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] [IsProper f] [AlgebraicGeometry.Perfect f]
 
 /-- **[Stacks, Tag 0AAA] (2), for a supplied cartesian square.** Let `f : X ⟶ Y` be a perfect
 proper morphism of Noetherian schemes and `j : V ⟶ Y` an open immersion, with base change

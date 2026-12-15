@@ -48,15 +48,17 @@ at scheme-valued points.
 * [Stacks Project, Tag 06PR](https://stacks.math.columbia.edu/tag/06PR)
 * [Stacks Project, Tag 06QJ](https://stacks.math.columbia.edu/tag/06QJ)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} [HasSheafify (BigFppfOver.topology C S hS) (Type u)]
 
 /-- A point of the quotient `R' = R/S` of the arrow space by the stabilizer action lifts, after
@@ -164,8 +166,9 @@ theorem isInvariant_toQuotientSheaf_arrowStabilizerQuotientPreRelation
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An algebraic stack `𝒳` over `S` whose inertia projection `I_𝒳 ⟶ 𝒳` is flat and locally of
 finite presentation is a gerbe: there are an algebraic space `X` and a 1-morphism `𝒳 ⟶ X` making
@@ -209,7 +212,7 @@ theorem isGerbe_of_isFlat_and_isLocallyOfFinitePresentation_inertiaProjection
     (quotientStackToBase H).w
   have hp : (i ⋙ F') ⋙ (fibredCategory B S hS X.obj).val.p = 𝒳.val.val.p :=
     (Functor.assoc _ _ _).trans ((congrArg (i ⋙ ·) hr).trans P.equivalence.inv.w)
-  have e : Functor.IsEquivalenceOver ((i ⋙ F') ⋙ (fibredCategory B S hS X.obj).val.p)
+  have e : CategoryTheory.Functor.IsEquivalenceOver ((i ⋙ F') ⋙ (fibredCategory B S hS X.obj).val.p)
       (F' ⋙ (fibredCategory B S hS X.obj).val.p) i := by
     rw [hp, hr]
     exact StacksRepresentableCFG.EquivalenceOver.toFunctorIsEquivalenceOver P.equivalence.symm
@@ -225,8 +228,9 @@ end AlgebraicGeometry.Stack.AlgebraicStacks
 -/
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Automorphism spaces along a fully faithful 1-morphism -/
 
@@ -234,24 +238,24 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 1-morphism `i : 𝒳' ⟶ 𝒳` whose underlying functor is fully faithful (an inclusion of a substack),
 the automorphism space of an object `x` of `𝒳'` is that of its image in `𝒳`. -/
 theorem nonempty_isomSpace_iso_of_fullyFaithful {𝒳' 𝒳 : AlgebraicStacks.{u, w} B S hS}
-    (i : 𝒳' ⟶ 𝒳) [(CatFiberedInGroupoids.homFunctor i.hom).Full]
-    [(CatFiberedInGroupoids.homFunctor i.hom).Faithful] (U : BigFppfOver B S hS) :
+    (i : 𝒳' ⟶ 𝒳) [(CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).Full]
+    [(CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).Faithful] (U : BigFppfOver B S hS) :
     letI : 𝒳'.val.val.p.IsFibered := 𝒳'.val.isFiberedInGroupoids.isFibered
     letI : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
     ∀ x : 𝒳'.val.val.p.Fiber U,
       Nonempty (isomSpace B S hS 𝒳'.val U x x ≅
-        isomSpace B S hS 𝒳.val U ((Functor.fiberFunctorOfCompEq i.hom.hom.w U).obj x)
-          ((Functor.fiberFunctorOfCompEq i.hom.hom.w U).obj x)) := by
+        isomSpace B S hS 𝒳.val U ((CategoryTheory.Functor.fiberFunctorOfCompEq i.hom.hom.w U).obj x)
+          ((CategoryTheory.Functor.fiberFunctorOfCompEq i.hom.hom.w U).obj x)) := by
   let : 𝒳'.val.val.p.IsFibered := 𝒳'.val.isFiberedInGroupoids.isFibered
   let : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
   intro x
-  have hLift : 𝒳'.val.val.p.IsFibredOneMorphism 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor i.hom) :=
+  have hLift : (CategoryTheory.Functor.IsFibredOneMorphism 𝒳'.val.val.p 𝒳.val.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom)) :=
     { comp_eq := i.hom.hom.w
       map_isStronglyCartesian := by
         intro A A' g a b k hk
-        have : 𝒳.val.val.p.IsHomLift g ((CatFiberedInGroupoids.homFunctor i.hom).map k) :=
-          Functor.isHomLift_map_of_comp_eq i.hom.hom.w g k
+        have : 𝒳.val.val.p.IsHomLift g ((CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).map k) :=
+          CategoryTheory.Functor.isHomLift_map_of_comp_eq i.hom.hom.w g k
         exact 𝒳.val.isFiberedInGroupoids.isStronglyCartesian_homLift g _ }
   let e := liftedIsomPresheafIso.{_, _, _, _, _, u} hLift 𝒳'.val.isFiberedInGroupoids
     𝒳.val.isFiberedInGroupoids x x
@@ -262,32 +266,32 @@ theorem nonempty_isomSpace_iso_of_fullyFaithful {𝒳' 𝒳 : AlgebraicStacks.{u
 /-- **Quasi-compactness of automorphism spaces passes along a fully faithful 1-morphism**, read
 at the scheme-valued points of the source. -/
 theorem isQuasiCompact_isomSpace_of_fullyFaithful {𝒳' 𝒳 : AlgebraicStacks.{u, w} B S hS}
-    (i : 𝒳' ⟶ 𝒳) [(CatFiberedInGroupoids.homFunctor i.hom).Full]
-    [(CatFiberedInGroupoids.homFunctor i.hom).Faithful]
+    (i : 𝒳' ⟶ 𝒳) [(CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).Full]
+    [(CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).Faithful]
     (hqc : letI : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
       ∀ (U : BigFppfOver B S hS) (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒳.val.val.obj)
         (hy : y ⋙ 𝒳.val.val.p = Over.map U.hom),
         Space.IsQuasiCompact B U.left.obj U.left.property
-          (terminal.from (isomSpace B S hS 𝒳.val U (Functor.sliceValue 𝒳.val.val.p U y hy)
-            (Functor.sliceValue 𝒳.val.val.p U y hy)))) :
+          (terminal.from (isomSpace B S hS 𝒳.val U (CategoryTheory.Functor.sliceValue 𝒳.val.val.p U y hy)
+            (CategoryTheory.Functor.sliceValue 𝒳.val.val.p U y hy)))) :
     letI : 𝒳'.val.val.p.IsFibered := 𝒳'.val.isFiberedInGroupoids.isFibered
     ∀ (U : BigFppfOver B S hS) (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒳'.val.val.obj)
       (hy : y ⋙ 𝒳'.val.val.p = Over.map U.hom),
       Space.IsQuasiCompact B U.left.obj U.left.property
-        (terminal.from (isomSpace B S hS 𝒳'.val U (Functor.sliceValue 𝒳'.val.val.p U y hy)
-          (Functor.sliceValue 𝒳'.val.val.p U y hy))) := by
+        (terminal.from (isomSpace B S hS 𝒳'.val U (CategoryTheory.Functor.sliceValue 𝒳'.val.val.p U y hy)
+          (CategoryTheory.Functor.sliceValue 𝒳'.val.val.p U y hy))) := by
   let : 𝒳'.val.val.p.IsFibered := 𝒳'.val.isFiberedInGroupoids.isFibered
   let : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
   intro U y hy
-  have hy' : (y ⋙ CatFiberedInGroupoids.homFunctor i.hom) ⋙ 𝒳.val.val.p = Over.map U.hom := by
+  have hy' : (y ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom) ⋙ 𝒳.val.val.p = Over.map U.hom := by
     rw [Functor.assoc]
     exact (congrArg (fun F => y ⋙ F) i.hom.hom.w).trans hy
   obtain ⟨e⟩ := nonempty_isomSpace_iso_of_fullyFaithful B S hS i U
-    (Functor.sliceValue 𝒳'.val.val.p U y hy)
+    (CategoryTheory.Functor.sliceValue 𝒳'.val.val.p U y hy)
   have hP : (Space.quasiCompactPresheafProperty B U.left.obj U.left.property).RespectsIso :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  rw [show terminal.from (isomSpace B S hS 𝒳'.val U (Functor.sliceValue 𝒳'.val.val.p U y hy)
-      (Functor.sliceValue 𝒳'.val.val.p U y hy)) = e.hom ≫ terminal.from _ from
+  rw [show terminal.from (isomSpace B S hS 𝒳'.val U (CategoryTheory.Functor.sliceValue 𝒳'.val.val.p U y hy)
+      (CategoryTheory.Functor.sliceValue 𝒳'.val.val.p U y hy)) = e.hom ≫ terminal.from _ from
     terminal.hom_ext _ _]
   exact (MorphismProperty.cancel_left_of_respectsIso
     (Space.quasiCompactPresheafProperty B U.left.obj U.left.property) e.hom _).2 (hqc U _ hy')
@@ -301,8 +305,8 @@ theorem exists_dense_openSubstack_isGerbe_of_isomSpace
       ∀ (U : BigFppfOver B S hS) (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒳.val.val.obj)
         (hy : y ⋙ 𝒳.val.val.p = Over.map U.hom),
         Space.IsQuasiCompact B U.left.obj U.left.property
-          (terminal.from (isomSpace B S hS 𝒳.val U (Functor.sliceValue 𝒳.val.val.p U y hy)
-            (Functor.sliceValue 𝒳.val.val.p U y hy)))) :
+          (terminal.from (isomSpace B S hS 𝒳.val U (CategoryTheory.Functor.sliceValue 𝒳.val.val.p U y hy)
+            (CategoryTheory.Functor.sliceValue 𝒳.val.val.p U y hy)))) :
     ∃ 𝒰 : OpenSubstack 𝒳, @Dense _ (pointTopology B S hS 𝒳.val) (𝒰.pointSet B S hS) ∧
       AlgebraicStacks.IsGerbe B S hS 𝒰.toAlgebraicStack := by
   obtain ⟨𝒰, hdense, hF, hL⟩ :=
@@ -315,3 +319,4 @@ theorem exists_dense_openSubstack_isGerbe_of_isomSpace
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

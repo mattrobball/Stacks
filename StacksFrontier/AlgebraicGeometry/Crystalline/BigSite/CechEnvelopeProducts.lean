@@ -66,6 +66,7 @@ power envelope `D`; and a quasi-coherent module on `CRIS(X/S)` has no higher coh
 * [Stacks Project, Tag 07N5](https://stacks.math.columbia.edu/tag/07N5)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -78,8 +79,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry _root_.TensorProduct
 
 universe u
 
@@ -202,7 +203,7 @@ theorem closure_range_restr [S.X.IsSeparated] :
   let e : Γ((inter U).toScheme, ⊤) ≃+* Γ(S.X, inter U) :=
     (inter U).topIso.commRingCatIsoToRingEquiv
   have key : ∀ k c, e (restr U k c) =
-      sectionsRestrict (inter_le U k) ((U k).topIso.hom.hom c) := fun k c ↦ by
+      AlgebraicGeometry.sectionsRestrict (inter_le U k) ((U k).topIso.hom.hom c) := fun k c ↦ by
     have hr : restr U k c = (S.X.presheaf.map
         (homOfLE (S.X.ι_image_homOfLE_le_ι_image (inter_le U k) ⊤)).op).hom c := by
       rw [restr, Scheme.homOfLE_appTop]
@@ -212,7 +213,7 @@ theorem closure_range_restr [S.X.IsSeparated] :
     exact (presheaf_map_map S.X _ _ (homOfLE hle) c).trans
       (presheaf_map_map S.X _ _ (homOfLE hle) c).symm
   have himage : e.toRingHom '' (⋃ k, Set.range (restr U k)) =
-      ⋃ k, Set.range (sectionsRestrict (inter_le U k)) := by
+      ⋃ k, Set.range (AlgebraicGeometry.sectionsRestrict (inter_le U k)) := by
     ext y
     simp only [Set.mem_image, Set.mem_iUnion, Set.mem_range]
     constructor
@@ -226,7 +227,7 @@ theorem closure_range_restr [S.X.IsSeparated] :
       exact ConcreteCategory.congr_hom (U k).topIso.inv_hom_id c
   refine eq_top_iff.mpr fun y _ ↦ ?_
   obtain ⟨x, hx, hxy⟩ : e y ∈ (Subring.closure (⋃ k, Set.range (restr U k))).map e.toRingHom := by
-    rw [RingHom.map_closure, himage, closure_iUnion_range_sectionsRestrict_eq_top n U
+    rw [RingHom.map_closure, himage, AlgebraicGeometry.closure_iUnion_range_sectionsRestrict_eq_top n U
       (fun k ↦ hU k) (inter U) rfl (inter_le U)]
     trivial
   rwa [show x = y from e.injective hxy] at hx
@@ -898,7 +899,7 @@ theorem piIsoEnvelopeObject_hom_proj (k : Fin (n + 1)) :
 
 /-- **A quasi-coherent module has no higher cohomology over the envelope object.** -/
 theorem isZero_bigRightDerivedSections_envelopeObject
-    (N : SheafOfModules.{u} (crystallineStructureSheaf S)) (hN : N.IsQuasicoherentOnSite)
+    (N : SheafOfModules.{u} (crystallineStructureSheaf S)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N))
     (q : ℕ) (hq : 0 < q) :
     IsZero ((((sheafSections (topology S) AddCommGrpCat.{u + 1}).obj
       (op (envelopeObject hp L))).rightDerived q).obj
@@ -909,16 +910,18 @@ theorem isZero_bigRightDerivedSections_envelopeObject
 smooth lifts**: the product is the envelope object, whose map to `X` is an open immersion and
 whose ambient scheme is affine. -/
 theorem isZero_bigRightDerivedSections_pi
-    (N : SheafOfModules.{u} (crystallineStructureSheaf S)) (hN : N.IsQuasicoherentOnSite)
+    (N : SheafOfModules.{u} (crystallineStructureSheaf S)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N))
     (q : ℕ) (hq : 0 < q) :
     IsZero ((((sheafSections (topology S) AddCommGrpCat.{u + 1}).obj
       (op (∏ᶜ fun k ↦ (L k).object hp))).rightDerived q).obj
         ((SmallSite.bigToAbelianSheaf S).obj ((SmallSite.bigModuleULift S).obj N))) :=
   (isZero_bigRightDerivedSections_envelopeObject hp L N hN q hq).of_iso
-    ((Functor.rightDerivedIsoOfNatIso
+    ((CategoryTheory.Functor.rightDerivedIsoOfNatIso
       ((sheafSections (topology S) AddCommGrpCat.{u + 1}).mapIso
         (piIsoEnvelopeObject hp L).op) q).app _).symm
 
 end Product
 
 end Crystalline.GlobalCrystallineSituation.CechEnvelope
+end
+end Stacks

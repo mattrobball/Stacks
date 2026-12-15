@@ -31,8 +31,8 @@ Tag 0G75 with the pairing of Tag 0G88.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -43,7 +43,7 @@ open scoped TensorProduct
 
 universe u
 
-attribute [local implicit_reducible] structureSheafRing Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] Stacks.structureSheafRing Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace Stacks.Gysin
 
@@ -95,72 +95,72 @@ restricted to `V`. -/
 def extendedFormWedgePair :
     SheafOfModules.BilinearMap
       ((Scheme.Modules.pushforward V.ι).obj ((Scheme.Modules.restrictFunctor V.ι).obj
-        (relativeDifferentialForms π (p : ℤ))))
-      (relativeDifferentialForms π (c : ℤ))
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ))))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))
       ((Scheme.Modules.pushforward V.ι).obj ((Scheme.Modules.restrictFunctor V.ι).obj
-        (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))) :=
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))) :=
   (pushforwardOpenBilinear V (restrictBilinear V.ι (formWedgePair π p c))).compRight
-    (openUnit V (relativeDifferentialForms π (c : ℤ))).val
+    (openUnit V (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))).val
 
 /-- The extended wedge on local sections. -/
 theorem extendedFormWedgePair_app (U : X.Opens)
     (x : ((Scheme.Modules.pushforward V.ι).obj ((Scheme.Modules.restrictFunctor V.ι).obj
-      (relativeDifferentialForms π (p : ℤ)))).val.obj (op U))
-    (y : (relativeDifferentialForms π (c : ℤ)).val.obj (op U)) :
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)))).val.obj (op U))
+    (y : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ)).val.obj (op U)) :
     (extendedFormWedgePair π c p V).app (op U) x y =
       (formWedgePair π p c).app (op (V.ι ''ᵁ (V.ι ⁻¹ᵁ U))) x
-        ((relativeDifferentialForms π (c : ℤ)).val.map (homOfLE (V.ι.image_preimage_le U)).op y) :=
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ)).val.map (homOfLE (V.ι.image_preimage_le U)).op y) :=
   rfl
 
 /-- **The section of `(V.ι)_*(Ω^p|_V)` given by a section of `Ω^p` over `V`.** -/
-def extendedSection (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) :
+def extendedSection (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) :
     ((Scheme.Modules.pushforward V.ι).obj ((Scheme.Modules.restrictFunctor V.ι).obj
-      (relativeDifferentialForms π (p : ℤ)))).val.sections :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)))).val.sections :=
   PresheafOfModules.sectionsMk
-    (fun U => (localSections V (relativeDifferentialForms π (p : ℤ)) ω).eval (op (V.ι ⁻¹ᵁ U.unop)))
-    (fun {_ _} h => (localSections V (relativeDifferentialForms π (p : ℤ)) ω).property
+    (fun U => (localSections V (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)) ω).eval (op (V.ι ⁻¹ᵁ U.unop)))
+    (fun {_ _} h => (localSections V (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)) ω).property
       (homOfLE (V.ι.preimage_mono (leOfHom h.unop))).op)
 
 /-- **The extended wedge restricts the ordinary one**: precomposed with the unit
 `Ω^p ⟶ (V.ι)_*(Ω^p|_V)` it is the wedge of forms followed by the unit of `Ω^{p+c}`. -/
 theorem openUnit_tensor_extendedFormWedge :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).map
-        (openUnit V (relativeDifferentialForms π (p : ℤ)))).app
-        (relativeDifferentialForms π (c : ℤ)) ≫
+        (openUnit V (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)))).app
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ)) ≫
       Stacks.RingedSpace.ofBilinearSheaf (extendedFormWedgePair π c p V) =
-    SheafOfModules.GradedAlgebra.mulSheaf (relativeDifferentialFormsAlgebra π) (p : ℤ) (c : ℤ) ≫
-      openUnit V (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) := by
+    SheafOfModules.GradedAlgebra.mulSheaf (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π) (p : ℤ) (c : ℤ) ≫
+      openUnit V (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) := by
   refine PresheafOfModules.tensorSheaf_hom_ext (Osharp := X.sheaf)
-    (F := relativeDifferentialForms π (p : ℤ)) (G := relativeDifferentialForms π (c : ℤ))
+    (F := AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)) (G := AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))
     fun U x y => ?_
-  have h₁ := sheafTensor_map_app_tensorSheafUnit (G := relativeDifferentialForms π (c : ℤ))
-    (openUnit V (relativeDifferentialForms π (p : ℤ))) U x y
+  have h₁ := sheafTensor_map_app_tensorSheafUnit (G := AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))
+    (openUnit V (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ))) U x y
   have h₂ := Stacks.RingedSpace.ofBilinearSheaf_unit_tmul (Y := X.toRingedSpace)
     (extendedFormWedgePair π c p V) U
-    ((openUnit V (relativeDifferentialForms π (p : ℤ))).val.app U x) y
-  have h₃ := SheafOfModules.GradedAlgebra.mulSheaf_unit (relativeDifferentialFormsAlgebra π)
+    ((openUnit V (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ))).val.app U x) y
+  have h₃ := SheafOfModules.GradedAlgebra.mulSheaf_unit (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π)
     (p : ℤ) (c : ℤ) U x y
   have h₄ := (formWedgePair π p c).naturality (homOfLE (V.ι.image_preimage_le U.unop)).op x y
   exact ((congrArg (fun t => (Stacks.RingedSpace.ofBilinearSheaf
     (extendedFormWedgePair π c p V)).val.app U t) h₁).trans h₂).trans
-    ((congrArg (fun t => (openUnit V (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))).val.app U t)
+    ((congrArg (fun t => (openUnit V (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))).val.app U t)
       h₃).trans h₄).symm
 
 /-- **The global section of `(V.ι)_*(Ω^p|_V)` given by `ω`, as a morphism out of `𝒪_X`.** -/
-def extendedSectionHom (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) :
+def extendedSectionHom (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) :
     Stacks.DeRham.GysinCupHodge.unitModule X.toRingedSpace ⟶
       (Scheme.Modules.pushforward V.ι).obj ((Scheme.Modules.restrictFunctor V.ι).obj
-        (relativeDifferentialForms π (p : ℤ))) :=
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ))) :=
   (SheafOfModules.unitHomEquiv _).symm (extendedSection π p V ω)
 
 /-- Over an open `U`, `extendedSectionHom` sends a local function `r` to `r` times the section
 given by `ω`. -/
-theorem extendedSectionHom_app (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) (U : X.Opens)
+theorem extendedSectionHom_app (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) (U : X.Opens)
     (r : (Stacks.DeRham.GysinCupHodge.unitModule X.toRingedSpace).val.obj (op U)) :
     (extendedSectionHom π p V ω).val.app (op U) r =
       (show X.ringCatSheaf.obj.obj (op U) from r) •
         (show ((Scheme.Modules.pushforward V.ι).obj ((Scheme.Modules.restrictFunctor V.ι).obj
-          (relativeDifferentialForms π (p : ℤ)))).val.obj (op U) from
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)))).val.obj (op U) from
             (extendedSection π p V ω).val (op U)) := by
   simp only [extendedSectionHom, SheafOfModules.unitHomEquiv]
   change ((PresheafOfModules.unitHomEquiv _).symm (extendedSection π p V ω)).app (op U) r = _
@@ -169,21 +169,21 @@ theorem extendedSectionHom_app (ω : Γ(relativeDifferentialForms π (p : ℤ), 
 
 /-- **On the section given by `ω` the extended wedge is multiplication by `ω`.** -/
 theorem extendedSectionHom_tensor_extendedFormWedge
-    (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) :
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).map
-        (extendedSectionHom π p V ω)).app (relativeDifferentialForms π (c : ℤ)) ≫
+        (extendedSectionHom π p V ω)).app (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ)) ≫
       Stacks.RingedSpace.ofBilinearSheaf (extendedFormWedgePair π c p V) =
     (Stacks.DeRham.GysinCupHodge.sheafLeftUnitor (X := X.toRingedSpace)
-        (relativeDifferentialForms π (c : ℤ))).hom ≫ localFormWedgeExt π p V ω := by
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))).hom ≫ localFormWedgeExt π p V ω := by
   refine PresheafOfModules.tensorSheaf_hom_ext (Osharp := X.sheaf)
     (F := Stacks.DeRham.GysinCupHodge.unitModule X.toRingedSpace)
-    (G := relativeDifferentialForms π (c : ℤ)) fun U r m => ?_
-  have h₁ := sheafTensor_map_app_tensorSheafUnit (G := relativeDifferentialForms π (c : ℤ))
+    (G := AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ)) fun U r m => ?_
+  have h₁ := sheafTensor_map_app_tensorSheafUnit (G := AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))
     (extendedSectionHom π p V ω) U r m
   have h₂ := Stacks.RingedSpace.ofBilinearSheaf_unit_tmul (Y := X.toRingedSpace)
     (extendedFormWedgePair π c p V) U ((extendedSectionHom π p V ω).val.app U r) m
   have h₃ := Stacks.DeRham.GysinCupHodge.sheafLeftUnitor_hom_apply (X := X.toRingedSpace)
-    (relativeDifferentialForms π (c : ℤ)) U r m
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ)) U r m
   refine ((congrArg (fun t => (Stacks.RingedSpace.ofBilinearSheaf
     (extendedFormWedgePair π c p V)).val.app U t) h₁).trans h₂).trans ?_
   refine Eq.trans ?_ (congrArg (fun t => (localFormWedgeExt π p V ω).val.app U t) h₃).symm

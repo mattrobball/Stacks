@@ -36,21 +36,23 @@ Let `S` be a scheme, `Y ⊂ Y'` a first order thickening of algebraic spaces ove
 * [Stacks Project, Tag 08UG](https://stacks.math.columbia.edu/tag/08UG)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasSheafify_smallEtaleRingedTopos
 attribute [local instance] AlgebraicGeometry.Space.wEqualsLocallyBijective_smallEtaleRingedTopos
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Deformation.ToposThickening Deformation.ToposThickening.RingedToposExtensionProblem
 
 universe t u
 
 namespace AlgebraicGeometry.Space.FlatThickeningDeformation
+open scoped _root_.AlgebraicGeometry
 
-attribute [local instance 1] Sheaf.hasWeakSheafifyCommRingCat
+attribute [local instance 1] CategoryTheory.Sheaf.hasWeakSheafifyCommRingCat
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Y' : AlgebraicSpaces B S hS} {Z : ClosedSubspaces B S hS Y'.obj}
   (hZ : IsFirstOrderThickening B S hS Y' Z.val) {X : AlgebraicSpaces B S hS}
   (f : X ⟶ (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS))
@@ -73,7 +75,7 @@ their solutions `0 → f^*𝒞_{Y/Y'} → i⁻¹𝒪_{X'ᵢ} → 𝒪_X → 0` (
 computed on the `Type u` model of the small étale site of `X` and carried back to `Ext` out of
 `NL_{X/Y}` by `modelExtAddEquiv`. -/
 def Deformation.obstruction (D₁ D₂ : Deformation f) :
-    DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
+    CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
       ((DerivedCategory.singleFunctor _ 0).obj (liftedPulledBackConormal hZ f)) 1 :=
   letI := HasDerivedCategory.standard (_root_.SheafOfModules.{u}
     (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -88,10 +90,10 @@ obstruction class `Deformation.obstruction D₁ D₂` of [Stacks 08UG] is `ξ` (
 [Stacks 08UK] on the solutions of the extension problem, read through `classesEquiv`). -/
 theorem classes_addTorsor_vadd_iff (hf : IsFlat B S hS f.hom) (hD : Nonempty (Deformation f)) :
     ∃ T : AddTorsor
-        (DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
+        (CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
           ((DerivedCategory.singleFunctor _ 0).obj (liftedPulledBackConormal hZ f)) 1)
         (Classes f),
-      ∀ (ξ : DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
+      ∀ (ξ : CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
           ((DerivedCategory.singleFunctor _ 0).obj (liftedPulledBackConormal hZ f)) 1)
         (D₁ D₂ : Deformation f),
         T.vadd ξ (Quotient.mk (setoid f) D₁) = Quotient.mk (setoid f) D₂ ↔
@@ -131,15 +133,15 @@ the automorphism (phi^#)^(-1) of the solution and 08UG"]
 theorem classes_naturalAddTorsor_and_autMulEquiv (hf : IsFlat B S hS f.hom)
     (hD : Nonempty (Deformation f)) :
     (∃ T : AddTorsor
-        (DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
+        (CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
           ((DerivedCategory.singleFunctor _ 0).obj (liftedPulledBackConormal hZ f)) 1)
         (Classes f),
-      ∀ (ξ : DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
+      ∀ (ξ : CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
           ((DerivedCategory.singleFunctor _ 0).obj (liftedPulledBackConormal hZ f)) 1)
         (D₁ D₂ : Deformation f),
         T.vadd ξ (Quotient.mk (setoid f) D₁) = Quotient.mk (setoid f) D₂ ↔
           D₁.obstruction hZ D₂ = ξ) ∧
-      ∀ D : Deformation f, ∃ e : Aut D ≃* Multiplicative (DerivedCategory.Ext
+      ∀ D : Deformation f, ∃ e : Aut D ≃* Multiplicative (CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj (naiveCotangentComplex B S hS f))
         ((DerivedCategory.singleFunctor _ 0).obj (liftedPulledBackConormal hZ f)) 0),
         ∀ φ : Aut D, e φ = solutionAutMulEquivExtZero hZ f (D.ambientSolution hZ)
@@ -150,3 +152,4 @@ theorem classes_naturalAddTorsor_and_autMulEquiv (hf : IsFlat B S hS f.hom)
 end AlgebraicGeometry.Space.FlatThickeningDeformation
 
 end
+end Stacks

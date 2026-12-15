@@ -72,9 +72,9 @@ variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contai
 /-- A scheme over `S` in the chosen big fppf site, equipped with a quasi-coherent module. -/
 public structure Object where
   /-- The underlying object of the big fppf category over `S`. -/
-  base : BigFppfOver B S hS
+  base : AlgebraicGeometry.BigFppfOver B S hS
   /-- The module on the underlying scheme. -/
-  module : ((BigFppfOver.toScheme B S hS).obj base).Modules
+  module : ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj base).Modules
   /-- The module is quasi-coherent. -/
   quasicoherent : module.IsQuasicoherent
 
@@ -82,8 +82,8 @@ variable {B S hS}
 
 /-- The morphism of schemes underlying a morphism of the big fppf category over `S`. -/
 public abbrev Object.schemeMap {A C : Object B S hS} (f : A.base ⟶ C.base) :
-    (BigFppfOver.toScheme B S hS).obj A.base ⟶ (BigFppfOver.toScheme B S hS).obj C.base :=
-  (BigFppfOver.toScheme B S hS).map f
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj A.base ⟶ (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj C.base :=
+  (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f
 
 /-- An `f`-map of quasi-coherent modules, together with its morphism of schemes over `S`:
 a morphism of the base and a morphism from the target module into the pushforward of the
@@ -108,7 +108,7 @@ identity. -/
 public noncomputable def FMap.id (A : Object B S hS) : FMap A A :=
   ⟨𝟙 A.base,
     (Scheme.Modules.pushforwardId
-      ((BigFppfOver.toScheme B S hS).obj A.base)).inv.app A.module ≫
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj A.base)).inv.app A.module ≫
     (Scheme.Modules.pushforwardCongr rfl).inv.app A.module⟩
 
 /-- Composition of `f`-maps, built from the canonical isomorphism comparing the pushforward
@@ -156,7 +156,7 @@ public structure CategoryData (B : AlgebraicGeometry.BigFppfSite.{u})
   category : Category.{u} (Object B S hS)
   /-- The projection to the big fppf category over `S`. -/
   projection : letI : Category.{u} (Object B S hS) := category
-    Object B S hS ⥤ BigFppfOver B S hS
+    Object B S hS ⥤ AlgebraicGeometry.BigFppfOver B S hS
   /-- The projection forgets the module. -/
   projection_obj : ∀ A : Object B S hS, projection.obj A = A.base
   /-- The identification of the hom-sets with the `f`-maps. -/
@@ -206,7 +206,7 @@ public noncomputable instance : Category.{u} (Object B S hS) :=
   (Classical.choice (exists_categoryData (B := B) (S := S) (hS := hS))).category
 
 /-- The projection of the category of quasi-coherent pairs to the big fppf slice. -/
-public noncomputable def projection : Object B S hS ⥤ BigFppfOver B S hS :=
+public noncomputable def projection : Object B S hS ⥤ AlgebraicGeometry.BigFppfOver B S hS :=
   (Classical.choice (exists_categoryData (B := B) (S := S) (hS := hS))).projection
 
 /-- The identification of a hom-set of the category of quasi-coherent pairs with the `f`-maps,

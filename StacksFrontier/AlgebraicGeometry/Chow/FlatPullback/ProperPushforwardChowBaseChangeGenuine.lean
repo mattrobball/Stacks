@@ -69,12 +69,12 @@ private theorem coherence_and_base_change_of_unit_pushforward
     letI : IsProper f' := MorphismProperty.of_isPullback hsq inferInstance
     letI : LocallyOfFiniteType g' := MorphismProperty.of_isPullback hsq.flip inferInstance
     letI : Flat g' := MorphismProperty.of_isPullback hsq.flip inferInstance
-    ∀ x : X, ((Scheme.Modules.pushforward f).obj
+    ∀ x : X, (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj
         ((Scheme.Modules.pushforward (integralComponentAt x).subschemeι).obj
-          (Ample.unitModule (integralComponentAt x).subscheme))).IsCoherent ∧
-      ((Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj
+          (Ample.unitModule (integralComponentAt x).subscheme)))) ∧
+      (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj
         ((Scheme.Modules.pushforward (integralComponentAt x).subschemeι).obj
-          (Ample.unitModule (integralComponentAt x).subscheme)))).IsCoherent ∧
+          (Ample.unitModule (integralComponentAt x).subscheme))))) ∧
       IsIso ((Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans hsq.w).app
         ((Scheme.Modules.pushforward (integralComponentAt x).subschemeι).obj
           (Ample.unitModule (integralComponentAt x).subscheme))) := by
@@ -87,17 +87,17 @@ private theorem coherence_and_base_change_of_unit_pushforward
   have : Flat g' := MorphismProperty.of_isPullback hsq.flip inferInstance
   intro x
   have : IsLocallyNoetherian (integralComponentAt x).subscheme :=
-    isLocallyNoetherian_of_isClosedImmersion (integralComponentAt x).subschemeι
-  have : (Ample.unitModule (integralComponentAt x).subscheme).IsCoherent :=
+    AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion (integralComponentAt x).subschemeι
+  have : (Root.SheafOfModules.IsCoherent (Ample.unitModule (integralComponentAt x).subscheme)) :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_unit _
-  have := isCoherent_pushforward_of_isClosedImmersion (integralComponentAt x).subschemeι
+  have := AlgebraicGeometry.isCoherent_pushforward_of_isClosedImmersion (integralComponentAt x).subschemeι
     (Ample.unitModule (integralComponentAt x).subscheme)
-  have := isCoherent_pullback g' ((Scheme.Modules.pushforward
+  have := AlgebraicGeometry.isCoherent_pullback g' ((Scheme.Modules.pushforward
     (integralComponentAt x).subschemeι).obj (Ample.unitModule (integralComponentAt x).subscheme))
   have := isQuasicoherent_of_isCoherent ((Scheme.Modules.pushforward
     (integralComponentAt x).subschemeι).obj (Ample.unitModule (integralComponentAt x).subscheme))
-  exact ⟨ProperCoherenceWitness.isCoherent_pushforward f _,
-    ProperCoherenceWitness.isCoherent_pushforward f' _,
+  exact ⟨AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f _,
+    AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f' _,
     Stacks.AlgebraicGeometry.FlatBaseChangeCohomology.isIso_baseChangeNatTrans_of_flat hsq _⟩
 
 /-- **Proper pushforward commutes with flat pullback on cycles.** For a cartesian square

@@ -79,11 +79,13 @@ The clause itself is `AlgebraicGeometry.FormalSpace.isEssentiallySurjectiveSpf`.
 * [Stacks Project, Tag 0AL1](https://stacks.math.columbia.edu/tag/0AL1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u v
 
@@ -159,7 +161,7 @@ theorem exists_etale_algebra_of_etaleSystem (JB : IdealBasis R I)
   have hqAet : ∀ i : I, (Ideal.quotientMap ((JB.ideal i).map (algebraMap R A))
       (algebraMap R A) Ideal.le_comap_map).Etale := fun i =>
     RingHom.Etale.quotientMap (algebraMap R A) hAetm (JB.ideal i)
-  have hN : ∀ i : I, ((JB.ideal i₀).map (Ideal.Quotient.mk (JB.ideal i))).IsLocallyNilpotent :=
+  have hN : ∀ i : I, (Stacks.Ideal.IsLocallyNilpotent ((JB.ideal i₀).map (Ideal.Quotient.mk (JB.ideal i)))) :=
     fun i x hx => mem_nilradical.mp
       (TopologicalRing.map_quotient_le_nilradical_of_isWeakIdealOfDefinition
         (JB.weak i₀) (JB.weak i).1 hx)
@@ -286,3 +288,4 @@ theorem exists_etale_algebra_of_etaleSystem (JB : IdealBasis R I)
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

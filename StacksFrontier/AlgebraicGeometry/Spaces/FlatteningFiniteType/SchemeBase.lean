@@ -38,17 +38,19 @@ locally of finite presentation.
 * [Stacks Project, Tag 087E](https://stacks.math.columbia.edu/tag/087E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Every open subspace of the algebraic space of a scheme is cut out by an open of the
 scheme**: it is the open subspace of the points over that open. -/
@@ -83,7 +85,7 @@ an étale chart.**  Let `f : X ⟶ h_Q` be a morphism of algebraic spaces whose 
 open subspace cut out by an open `O ⊆ Q` has a property `P` (étale local on source and target,
 stable under composition, satisfied by étale morphisms), and let `u : h_V ⟶ X` be an étale chart
 with `u ≫ f = h_g`.  Then the restriction `g|_O : g⁻¹(O) ⟶ O` has `P`. -/
-theorem prop_morphismRestrict_of_holdsOnEveryEtaleChart {P : MorphismProperty Scheme.{u}}
+theorem prop_morphismRestrict_of_holdsOnEveryEtaleChart {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (hP : IsEtaleLocalOnSourceAndTarget P)
     (hcomp : ∀ {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : F ⟶ G) (c : G ⟶ H),
       IsAlgebraicSpace B S hS F → IsAlgebraicSpace B S hS G → IsAlgebraicSpace B S hS H →
@@ -184,7 +186,7 @@ theorem flattensByBlowup_of_iso {A A₂ X : AlgebraicSpaces B S hS} (e : A ≅ A
 /-- **The restriction over an open subspace crosses an isomorphism of the base.**  If the base
 change of `f : X ⟶ A` over `U ⊆ A` has a property `P` stable under composition and satisfied by
 étale morphisms, so does the base change of `f ≫ e.hom` over the corresponding open `e(U)`. -/
-theorem holdsOnEveryEtaleChart_pullback_snd_comp_iso {P : MorphismProperty Scheme.{u}}
+theorem holdsOnEveryEtaleChart_pullback_snd_comp_iso {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (hcomp : ∀ {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : F ⟶ G) (c : G ⟶ H),
       IsAlgebraicSpace B S hS F → IsAlgebraicSpace B S hS G → IsAlgebraicSpace B S hS H →
         HoldsOnEveryEtaleChart B S hS P a → HoldsOnEveryEtaleChart B S hS P c →
@@ -198,7 +200,7 @@ theorem holdsOnEveryEtaleChart_pullback_snd_comp_iso {P : MorphismProperty Schem
     HoldsOnEveryEtaleChart B S hS P (pullback.snd (f ≫ e.hom) (U.preimage e.inv).ι) := by
   have hV : IsOpenSubspace B S hS (U.preimage e.inv) :=
     isOpenSubspace_preimage B S hS e.inv U hA hA₂ hU
-  have hsq := Subfunctor.isPullback_preimage e.inv U
+  have hsq := CategoryTheory.Subfunctor.isPullback_preimage e.inv U
   have : IsIso (U.fromPreimage e.inv) := hsq.isIso_fst_of_isIso
   have hψ : U.ι ≫ e.hom = inv (U.fromPreimage e.inv) ≫ (U.preimage e.inv).ι := by
     rw [IsIso.eq_inv_comp, ← Category.assoc, hsq.w, Category.assoc, e.inv_hom_id,
@@ -265,21 +267,21 @@ theorem flattensByBlowup_of_iso_schemeSpace (Q : BigFppfOver B S hS)
       (isLocallyOfFiniteType_of_isEtale' B S hS a hae)
       (isLocallyOfFiniteType_comp' B S hS _ _ A.property hQ hft.1
         (isLocallyOfFiniteType_of_isEtale' B S hS _ (isEtale_of_isIso B S hS eF.hom)))
-  have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) :=
     (isLocallyOfFiniteType_yoneda_map_iff B S hS g).1 hlftg
-  have : QuasiSeparated ((BigFppfOver.toScheme B S hS).map g) := inferInstance
-  have : QuasiCompact ((BigFppfOver.toScheme B S hS).map g) := inferInstance
+  have : AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B S hS).map g) := inferInstance
+  have : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map g) := inferInstance
   have hgu : a ≫ (f.hom ≫ eF.hom) = yoneda.map g := hg.symm
-  have hflO : Flat ((BigFppfOver.toScheme B S hS).map g ∣_ O) :=
+  have hflO : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map g ∣_ O) :=
     prop_morphismRestrict_of_holdsOnEveryEtaleChart Flat.isEtaleLocalOnSourceAndTarget hcompF
       (fun a ha => isFlat_of_isEtale B S hS ha) O X.property _ hfl₂ a hae g hgu
-  have hlfpO : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map g ∣_ O) :=
+  have hlfpO : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map g ∣_ O) :=
     prop_morphismRestrict_of_holdsOnEveryEtaleChart
       LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget hcompL
       (fun a ha =>
           isLocallyOfFinitePresentation_of_isEtale B S hS ha) O X.property _ hlfp₂ a hae g hgu
   have hOc : IsCompact (O : Set ((BigFppfOver.toScheme B S hS).obj Q)) := by
-    have hsq := Subfunctor.isPullback_preimage eF.inv U.val
+    have hsq := CategoryTheory.Subfunctor.isPullback_preimage eF.inv U.val
     have : IsIso (U.val.fromPreimage eF.inv) := hsq.isIso_fst_of_isIso
     have hU₂qc : IsQuasiCompactSpace B S hS U₂.toFunctor :=
       IsQuasiCompactSpace.of_iso B S hS hUqc (asIso (U.val.fromPreimage eF.inv)).symm
@@ -290,7 +292,7 @@ theorem flattensByBlowup_of_iso_schemeSpace (Q : BigFppfOver B S hS)
         (asIso (Subfunctor.toRange (yoneda.map (openSubHom Q O)))).symm)
     have h := isCompact_range ((BigFppfOver.toScheme B S hS).map (openSubHom Q O)).continuous
     have hr : Set.range ((BigFppfOver.toScheme B S hS).map (openSubHom Q O)) = (O : Set _) := by
-      rw [← Scheme.Opens.range_ι O]
+      rw [← AlgebraicGeometry.Scheme.Opens.range_ι O]
       exact congrArg (fun k : (BigFppfOver.toScheme B S hS).obj (openSub Q O) ⟶
         (BigFppfOver.toScheme B S hS).obj Q => Set.range k) (toScheme_map_openSubHom B S hS Q O)
     exact hr ▸ h
@@ -304,7 +306,7 @@ theorem flattensByBlowup_of_iso_schemeSpace (Q : BigFppfOver B S hS)
       (schemeSpaceMap (blowUpObjHom Q ℐ)) := by
     have h := hb''.of_iso_over eb.symm
     rwa [← heb, Iso.symm_hom, Iso.inv_hom_id_assoc] at h
-  have hlfpst : LocallyOfFinitePresentation
+  have hlfpst : AlgebraicGeometry.LocallyOfFinitePresentation
       (strictTransformToBlowUp ((BigFppfOver.toScheme B S hS).map g) ℐ) := hstfp.1
   obtain ⟨hC1, hC2⟩ := isFlat_and_isLocallyOfFinitePresentation_strictTransform_schemeSpaceMap g ℐ
     hb₀ hstfl hlfpst
@@ -333,3 +335,4 @@ theorem flattensByBlowup_of_iso_schemeSpace (Q : BigFppfOver B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

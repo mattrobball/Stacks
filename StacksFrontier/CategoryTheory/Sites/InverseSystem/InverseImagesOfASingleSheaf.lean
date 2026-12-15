@@ -88,9 +88,10 @@ them, only the adjunctions and the comparisons.
 Tags covered: none.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe jv ju tv tu y z v u w t
 
@@ -263,3 +264,4 @@ theorem isIso_inverseImageSystem_map (F : S) {i j : D.I} (a : i ⟶ j) :
 end InverseSystemOfFiniteSites
 
 end
+end Stacks

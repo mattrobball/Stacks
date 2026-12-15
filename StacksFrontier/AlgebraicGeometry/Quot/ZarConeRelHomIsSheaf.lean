@@ -15,17 +15,19 @@ test scheme `Z₀`, the relative Hom presheaves of modules
 Nothing here is registered.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullbackDataTopos_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (T : SchemesOver Y)
   {Z₀ : BigFppfOver B S hS} (h₀ : Z₀ ⟶ T.left)
 
@@ -43,3 +45,4 @@ def ZarConeRelHomIsSheaf : Prop :=
 end AlgebraicGeometry.Space
 
 end
+end Stacks

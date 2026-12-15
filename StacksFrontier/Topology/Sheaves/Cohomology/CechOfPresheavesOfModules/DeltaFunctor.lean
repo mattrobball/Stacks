@@ -230,14 +230,14 @@ noncomputable def deltaFunctorOfExactCochainComplex
     {B : Type uB} [Category.{vB} B] [Abelian B]
     (G : A ⥤ CochainComplex B ℕ)
     (hG : exactFunctor A (CochainComplex B ℕ) G) :
-    { F : DeltaFunctor A B //
+    { F : CategoryTheory.DeltaFunctor A B //
       ∀ n : ℕ, F.functor n = G ⋙
         HomologicalComplex.homologyFunctor B (ComplexShape.up ℕ) n } := by
   have hG' := (exactFunctor_iff G).mp hG
   have : PreservesFiniteLimits G := hG'.1
   have : PreservesFiniteColimits G := hG'.2
   have : G.Additive := exactFunctor_le_additiveFunctor _ _ G hG
-  let D : DeltaFunctor A B :=
+  let D : CategoryTheory.DeltaFunctor A B :=
     { functor := fun n => G ⋙ HomologicalComplex.homologyFunctor B (ComplexShape.up ℕ) n
       additive := fun n => inferInstance
       δ := fun hS n => (hS.map_of_exact G).δ n (n + 1) rfl
@@ -263,7 +263,7 @@ degree-`n` functor is the degree-`n` homology of the Čech complex of `U`. -/
 public noncomputable def cechCohomologyDeltaFunctor
     {C : Type u} [Category.{v} C] [HasFiniteProducts C]
     (R : Type uR) [Ring R] {ι : Type w} (U : ι → C) :
-    { F : DeltaFunctor (Cᵒᵖ ⥤ ModuleCat R) (ModuleCat R) //
+    { F : CategoryTheory.DeltaFunctor (Cᵒᵖ ⥤ ModuleCat R) (ModuleCat R) //
       ∀ n : ℕ, F.functor n = CategoryTheory.cechComplexFunctor (A := ModuleCat.{max w u_1} R) U ⋙
         HomologicalComplex.homologyFunctor (ModuleCat R) (ComplexShape.up ℕ) n } :=
   deltaFunctorOfExactCochainComplex
@@ -286,7 +286,7 @@ modules over the ring of sections on the ambient open. -/
 public noncomputable def presheafCechCohomologyDeltaFunctor
     (R : (Opens X)ᵒᵖ ⥤ RingCat.{uR}) (U : Opens X) {ι : Type w}
     (obj : ι → Opens X) (le : ∀ i, obj i ≤ U) :
-    { F : DeltaFunctor (PresheafOfModules.{max v w} R)
+    { F : CategoryTheory.DeltaFunctor (PresheafOfModules.{max v w} R)
         (ModuleCat.{max v w} (R.obj (op U))) //
       ∀ n : ℕ, F.functor n =
         ((PresheafOfModules.pushforward₀ (Over.forget U) R ⋙

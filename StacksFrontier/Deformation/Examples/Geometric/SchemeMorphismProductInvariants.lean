@@ -54,7 +54,8 @@ file identifies the source's terms with those, and the source's arrows with the 
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -275,3 +276,4 @@ theorem schemeMorphismInfinitesimalPair'_canonical_eq :
     (schemeMorphismSourcePushforwards f pX pY hf) (schemeMorphismTargetPushforwards f pX pY hf)
 
 end Deformation.Examples
+end Stacks

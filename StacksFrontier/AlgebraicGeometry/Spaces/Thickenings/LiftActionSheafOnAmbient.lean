@@ -73,15 +73,17 @@ consumer should go through.
 * [Stacks Project, Tag 061C](https://stacks.math.columbia.edu/tag/061C), the action this serves.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
   {X' : AlgebraicSpaces C S hS} {G : Subfunctor X'.obj}
 
 /-- **A sheaf of modules on the subspace of a thickening, read as a sheaf of abelian groups on
@@ -140,3 +142,4 @@ def liftActionAbelianSheaf (hG : IsThickening C S hS X' G) (q : Y ⟶ B)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

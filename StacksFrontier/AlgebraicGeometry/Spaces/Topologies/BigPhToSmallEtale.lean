@@ -108,15 +108,17 @@ comparison that makes the change-of-topology functor continuous.
 * [Stacks Project, Tag 0DGW](https://stacks.math.columbia.edu/tag/0DGW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.BigPHSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (P : BigPHSpaceSite S) (E : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (P : BigPHSpaceSite S) (E : BigEtaleSpaceSite S)
   (h : P.fppfSite = E.fppfSite)
 
 /-- The identification of the category of algebraic spaces a big ph site of algebraic spaces is
@@ -174,14 +176,14 @@ instance phToBigEtale_isContinuous (X : P.Spaces) :
               (Space.isPHCovering_of_isEtaleCovering pFppfSite S eFppfMem
                 (BigEtaleSpaceSite.IsCovering.etale hE₀))
             cases hU
-            rw [PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hCE']
+            rw [CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hCE']
             exact Precoverage.generate_mem_toGrothendieck ⟨E₁.2, rfl, hE₁⟩
         | top => exact P'.topology.top_mem _
         | pullback U R _ V f ih => exact P'.topology.pullback_stable _ ih
         | transitive U R R' _ _ ihR ihT =>
             exact P'.topology.transitive ihR _ fun _ _ hg ↦ ihT hg
       change (𝟭 (Over X)).IsContinuous (E'.topology.over X) (P'.topology.over X)
-      refine Functor.isContinuous_id_of_le _ _ fun Z R hR => ?_
+      refine CategoryTheory.Functor.isContinuous_id_of_le _ _ fun Z R hR => ?_
       rw [GrothendieckTopology.mem_over_iff] at hR ⊢
       exact htop Z.left hR
 
@@ -193,7 +195,7 @@ def phToBigEtaleMorphism (X : P.Spaces) :
     MorphismOfTopoi (Sheaf (BigPHSpaceOver.topology P X) (Type (u + 1)))
       (Sheaf (E.bigEtaleTopology (etaleSpace P E h X)) (Type (u + 1))) :=
   letI := phToBigEtale_isContinuous P E h X
-  (Functor.isMorphismOfSites_of_representablyFlat
+  (CategoryTheory.Functor.isMorphismOfSites_of_representablyFlat
     ((Over.postEquiv (canonicalSpaceEquivalence P E h).val (X := X)).inverse)
     (E.bigEtaleTopology (etaleSpace P E h X))
     (BigPHSpaceOver.topology P X)).morphismOfTopoi
@@ -350,7 +352,7 @@ private theorem phCovering_generates_covering_sieve {X : P.Spaces}
   obtain ⟨F', hF', hX, hcomb⟩ := P.covering_representative ⟨X, F⟩ hF
   cases hX
   apply Precoverage.generate_mem_toGrothendieck
-  rw [PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb]
+  rw [CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb]
   exact ⟨F'.2, rfl, hF'⟩
 
 /-- A jointly point-surjective family of algebraic spaces étale over `X` becomes a ph covering
@@ -500,3 +502,4 @@ def bigPHSmallEtaleCharts_pushforwardCommIso {X Y : P.Spaces} (f : X ⟶ Y) :
 end AlgebraicGeometry.BigPHSpaceSite
 
 end
+end Stacks

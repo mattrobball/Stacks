@@ -73,23 +73,23 @@ does not vanish at the generic point of `X`, so the homogeneous coordinates of
 `φ_{(L, (s₀, …, sₙ))}` there are the germs of the ratios `s_k / sᵢ`. If each of those germs lies
 in the image of `K(Y) ⟶ K(X)` then `φ_{(L, (s₀, …, sₙ))}` factors as `g` followed by a morphism
 `Y ⟶ 𝐏ⁿ_k` over `k`. -/
-theorem exists_hom_over_comp_eq_toProjectiveSpaceOver {k : Type u} [Field k] {X Y : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k)) [IsIntegral X] [IsCurve k pY] [IsNormal Y]
+theorem _root_.Stacks.AlgebraicGeometry.exists_hom_over_comp_eq_toProjectiveSpaceOver {k : Type u} [Field k] {X Y : Scheme.{u}}
+    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k)) [IsIntegral X] [Stacks.AlgebraicGeometry.IsCurve k pY] [Stacks.AlgebraicGeometry.IsNormal Y]
     (g : X ⟶ Y) [IsDominant g] (hg : g ≫ pY = pX)
     {L : X.Modules} [Stacks.Ample.IsInvertibleModule X L] {n : ℕ}
     (s : Fin (n + 1) → Γ(L, ⊤)) (hs : Stacks.ProjectiveFromSections.GeneratesStalks s)
     {i : Fin (n + 1)} (hη : genericPoint X ∈ Stacks.ProjectiveFromSections.nvCover s i)
     (hmem : ∀ j, X.presheaf.germ (Stacks.ProjectiveFromSections.nvCover s i) (genericPoint X) hη
-        (Stacks.ProjectiveFromSections.ratio s i j) ∈ (functionFieldMap g).range) :
-    ∃ ψ : Y ⟶ projectiveSpaceOver n (Spec (.of k)),
-      ψ ≫ (projectiveSpaceOver n (Spec (.of k)) ↘ Spec (.of k)) = pY ∧
+        (Stacks.ProjectiveFromSections.ratio s i j) ∈ (Stacks.AlgebraicGeometry.functionFieldMap g).range) :
+    ∃ ψ : Y ⟶ Stacks.AlgebraicGeometry.projectiveSpaceOver n (Spec (.of k)),
+      ψ ≫ (Stacks.AlgebraicGeometry.projectiveSpaceOver n (Spec (.of k)) ↘ Spec (.of k)) = pY ∧
       g ≫ ψ = Stacks.ProjectiveFromSections.toProjectiveSpaceOver s hs pX := by
   classical
   -- Projective space over `k` is a proper variety, for every `n`.
-  have hproper : IsProper (projectiveSpaceOver n (Spec (CommRingCat.of k)) ↘
-      Spec (CommRingCat.of k)) := isProper_projectiveSpaceOver n (Spec (CommRingCat.of k))
-  have hpvar : IsProperVariety k (projectiveSpaceOver n (Spec (CommRingCat.of k)) ↘
-      Spec (CommRingCat.of k)) := IsProperVariety.mk
+  have hproper : IsProper (Stacks.AlgebraicGeometry.projectiveSpaceOver n (Spec (CommRingCat.of k)) ↘
+      Spec (CommRingCat.of k)) := Stacks.AlgebraicGeometry.isProper_projectiveSpaceOver n (Spec (CommRingCat.of k))
+  have hpvar : Stacks.AlgebraicGeometry.IsProperVariety k (Stacks.AlgebraicGeometry.projectiveSpaceOver n (Spec (CommRingCat.of k)) ↘
+      Spec (CommRingCat.of k)) := Stacks.AlgebraicGeometry.IsProperVariety.mk
   -- The `i`-th germ of the ratios is `1`.
   have hone : X.presheaf.germ (Stacks.ProjectiveFromSections.nvCover s i) (genericPoint X) hη
       (Stacks.ProjectiveFromSections.ratio s i i) = 1 := by
@@ -97,7 +97,7 @@ theorem exists_hom_over_comp_eq_toProjectiveSpaceOver {k : Type u} [Field k] {X 
   -- Step 1: lift the homogeneous coordinates to the function field of `Y`, keeping the `i`-th
   -- coordinate equal to `1`.
   obtain ⟨ξ, hξi, hξf⟩ : ∃ ξ : Fin (n + 1) → Y.functionField, ξ i = 1 ∧
-      ∀ j, functionFieldMap g (ξ j) =
+      ∀ j, Stacks.AlgebraicGeometry.functionFieldMap g (ξ j) =
         X.presheaf.germ (Stacks.ProjectiveFromSections.nvCover s i) (genericPoint X) hη
           (Stacks.ProjectiveFromSections.ratio s i j) := by
     refine ⟨Function.update (fun j => (RingHom.mem_range.mp (hmem j)).choose) i 1,
@@ -110,60 +110,60 @@ theorem exists_hom_over_comp_eq_toProjectiveSpaceOver {k : Type u} [Field k] {X 
     rw [Ideal.eq_top_iff_one, ← hξi]
     exact Ideal.subset_span ⟨i, rfl⟩
   have hξmap : Ideal.span (Set.range fun j =>
-      (ConcreteCategory.hom (CommRingCat.ofHom (functionFieldMap g))) (ξ j)) = ⊤ := by
-    have : (fun j => (ConcreteCategory.hom (CommRingCat.ofHom (functionFieldMap g))) (ξ j)) =
+      (ConcreteCategory.hom (CommRingCat.ofHom (Stacks.AlgebraicGeometry.functionFieldMap g))) (ξ j)) = ⊤ := by
+    have : (fun j => (ConcreteCategory.hom (CommRingCat.ofHom (Stacks.AlgebraicGeometry.functionFieldMap g))) (ξ j)) =
         fun j => X.presheaf.germ (Stacks.ProjectiveFromSections.nvCover s i) (genericPoint X) hη
           (Stacks.ProjectiveFromSections.ratio s i j) := funext hξf
     rw [this]
-    exact span_range_germ_ratio s hη
+    exact Stacks.AlgebraicGeometry.span_range_germ_ratio s hη
   -- Step 2: the `K(Y)`-point of `𝐏ⁿ_ℤ` with those coordinates reads over `K(X)` as the point
   -- with the germs of the ratios as coordinates.
-  have hspecmap : Spec.map (CommRingCat.ofHom (functionFieldMap g)) ≫
-      projectiveSpacePoint ξ hξ =
-      projectiveSpacePoint
+  have hspecmap : Spec.map (CommRingCat.ofHom (Stacks.AlgebraicGeometry.functionFieldMap g)) ≫
+      Stacks.AlgebraicGeometry.projectiveSpacePoint ξ hξ =
+      Stacks.AlgebraicGeometry.projectiveSpacePoint
         (fun j => X.presheaf.germ (Stacks.ProjectiveFromSections.nvCover s i) (genericPoint X) hη
           (Stacks.ProjectiveFromSections.ratio s i j))
-        (span_range_germ_ratio s hη) := by
-    rw [specMap_comp_projectiveSpacePoint (CommRingCat.ofHom (functionFieldMap g)) ξ hξ hξmap]
+        (Stacks.AlgebraicGeometry.span_range_germ_ratio s hη) := by
+    rw [Stacks.AlgebraicGeometry.specMap_comp_projectiveSpacePoint (CommRingCat.ofHom (Stacks.AlgebraicGeometry.functionFieldMap g)) ξ hξ hξmap]
     have hcoord : ∀ (c : Fin (n + 1) → X.functionField)
         (hc : Ideal.span (Set.range c) = ⊤),
         (c = fun j => X.presheaf.germ (Stacks.ProjectiveFromSections.nvCover s i)
             (genericPoint X) hη (Stacks.ProjectiveFromSections.ratio s i j)) →
-        projectiveSpacePoint c hc = projectiveSpacePoint _
-          (span_range_germ_ratio s hη) := by
+        Stacks.AlgebraicGeometry.projectiveSpacePoint c hc = Stacks.AlgebraicGeometry.projectiveSpacePoint _
+          (Stacks.AlgebraicGeometry.span_range_germ_ratio s hη) := by
       intro c hc hc'; subst hc'; rfl
     exact hcoord _ hξmap (funext hξf)
   -- Step 3: lift the `K(Y)`-point into projective space over `k`.
-  obtain ⟨q, hqfst, hqsnd⟩ : ∃ q : Spec Y.functionField ⟶ projectiveSpaceOver n
+  obtain ⟨q, hqfst, hqsnd⟩ : ∃ q : Spec Y.functionField ⟶ Stacks.AlgebraicGeometry.projectiveSpaceOver n
         (Spec (CommRingCat.of k)),
-      q ≫ (projectiveSpaceOver n (Spec (CommRingCat.of k)) ↘ Spec (CommRingCat.of k)) =
+      q ≫ (Stacks.AlgebraicGeometry.projectiveSpaceOver n (Spec (CommRingCat.of k)) ↘ Spec (CommRingCat.of k)) =
           Y.fromSpecStalk (genericPoint Y) ≫ pY ∧
         q ≫ pullback.snd (terminal.from (Spec (CommRingCat.of k)))
-          (terminal.from (projectiveSpaceAtUniverse.{u} n)) = projectiveSpacePoint ξ hξ :=
+          (terminal.from (Stacks.AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = Stacks.AlgebraicGeometry.projectiveSpacePoint ξ hξ :=
     ⟨Stacks.AmpleProjectiveImmersion.liftOver _ _,
       Stacks.AmpleProjectiveImmersion.liftOver_fst _ _,
       Stacks.AmpleProjectiveImmersion.liftOver_snd _ _⟩
   -- Steps 4, 5 and 6: spread the `K(Y)`-point out to a rational map, realize it by a morphism
   -- `ψ : Y ⟶ 𝐏ⁿ_k` over `k`, and identify `ψ` at the generic point of `Y` with the point `q`.
-  obtain ⟨ψ, hψfst, hψgeneric⟩ : ∃ ψ : Y ⟶ projectiveSpaceOver n (Spec (CommRingCat.of k)),
+  obtain ⟨ψ, hψfst, hψgeneric⟩ : ∃ ψ : Y ⟶ Stacks.AlgebraicGeometry.projectiveSpaceOver n (Spec (CommRingCat.of k)),
       ψ ≫ pullback.fst (terminal.from (Spec (CommRingCat.of k)))
-          (terminal.from (projectiveSpaceAtUniverse.{u} n)) = pY ∧
+          (terminal.from (Stacks.AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = pY ∧
         Y.fromSpecStalk (genericPoint Y) ≫ ψ = q := by
     let _ : Y.Over (Spec (CommRingCat.of k)) := ⟨pY⟩
-    have _ : IsCurve k (Over.mk pY).hom := inferInstanceAs (IsCurve k pY)
-    have _ : IsNormal (Over.mk pY).left := inferInstanceAs (IsNormal Y)
-    have _ : IsProperVariety k (Over.mk (projectiveSpaceOver n (Spec (CommRingCat.of k)) ↘
+    have _ : Stacks.AlgebraicGeometry.IsCurve k (Over.mk pY).hom := inferInstanceAs (Stacks.AlgebraicGeometry.IsCurve k pY)
+    have _ : Stacks.AlgebraicGeometry.IsNormal (Over.mk pY).left := inferInstanceAs (Stacks.AlgebraicGeometry.IsNormal Y)
+    have _ : Stacks.AlgebraicGeometry.IsProperVariety k (Over.mk (Stacks.AlgebraicGeometry.projectiveSpaceOver n (Spec (CommRingCat.of k)) ↘
         Spec (CommRingCat.of k))).hom := hpvar
     set rm := Scheme.RationalMap.ofFunctionField pY
-      (projectiveSpaceOver n (Spec (CommRingCat.of k)) ↘ Spec (CommRingCat.of k)) q hqfst
+      (Stacks.AlgebraicGeometry.projectiveSpaceOver n (Spec (CommRingCat.of k)) ↘ Spec (CommRingCat.of k)) q hqfst
       with hrm
     have hrmOver : rm.IsOver pY
-        (projectiveSpaceOver n (Spec (CommRingCat.of k)) ↘ Spec (CommRingCat.of k)) :=
+        (Stacks.AlgebraicGeometry.projectiveSpaceOver n (Spec (CommRingCat.of k)) ↘ Spec (CommRingCat.of k)) :=
       ⟨Scheme.PartialMap.ofFromSpecStalk pY
-        (projectiveSpaceOver n (Spec (CommRingCat.of k)) ↘ Spec (CommRingCat.of k)) q hqfst,
+        (Stacks.AlgebraicGeometry.projectiveSpaceOver n (Spec (CommRingCat.of k)) ↘ Spec (CommRingCat.of k)) q hqfst,
         ⟨Scheme.PartialMap.ofFromSpecStalk_comp _ _ _ _⟩, rfl⟩
-    obtain ⟨Ψ, hΨ⟩ := (toRationalMap_bijective k (Over.mk pY)
-      (Over.mk (projectiveSpaceOver n (Spec (CommRingCat.of k)) ↘
+    obtain ⟨Ψ, hΨ⟩ := (Stacks.AlgebraicGeometry.toRationalMap_bijective k (Over.mk pY)
+      (Over.mk (Stacks.AlgebraicGeometry.projectiveSpaceOver n (Spec (CommRingCat.of k)) ↘
         Spec (CommRingCat.of k)))).2 ⟨rm, hrmOver⟩
     refine ⟨Ψ.left, Over.w Ψ, ?_⟩
     have hΨr : Ψ.left.toRationalMap = rm := congrArg Subtype.val hΨ
@@ -181,25 +181,25 @@ theorem exists_hom_over_comp_eq_toProjectiveSpaceOver {k : Type u} [Field k] {X 
         Stacks.ProjectiveFromSections.toProjectiveSpaceOver_fst, hg]
     · calc (X.fromSpecStalk (genericPoint X) ≫ g ≫ ψ) ≫
               pullback.snd (terminal.from (Spec (CommRingCat.of k)))
-                (terminal.from (projectiveSpaceAtUniverse.{u} n))
-          = (Spec.map (CommRingCat.ofHom (functionFieldMap g)) ≫ q) ≫
+                (terminal.from (Stacks.AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n))
+          = (Spec.map (CommRingCat.ofHom (Stacks.AlgebraicGeometry.functionFieldMap g)) ≫ q) ≫
               pullback.snd (terminal.from (Spec (CommRingCat.of k)))
-                (terminal.from (projectiveSpaceAtUniverse.{u} n)) := by
+                (terminal.from (Stacks.AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) := by
             rw [← hψgeneric, ← Category.assoc (X.fromSpecStalk (genericPoint X)) g ψ,
-              ← functionFieldMap_fromSpecStalk g]
+              ← Stacks.AlgebraicGeometry.functionFieldMap_fromSpecStalk g]
             simp only [Category.assoc]
-        _ = Spec.map (CommRingCat.ofHom (functionFieldMap g)) ≫ projectiveSpacePoint ξ hξ := by
+        _ = Spec.map (CommRingCat.ofHom (Stacks.AlgebraicGeometry.functionFieldMap g)) ≫ Stacks.AlgebraicGeometry.projectiveSpacePoint ξ hξ := by
             rw [Category.assoc, hqsnd]
-        _ = projectiveSpacePoint
+        _ = Stacks.AlgebraicGeometry.projectiveSpacePoint
               (fun j => X.presheaf.germ (Stacks.ProjectiveFromSections.nvCover s i)
                 (genericPoint X) hη (Stacks.ProjectiveFromSections.ratio s i j))
-              (span_range_germ_ratio s hη) := hspecmap
+              (Stacks.AlgebraicGeometry.span_range_germ_ratio s hη) := hspecmap
         _ = (X.fromSpecStalk (genericPoint X) ≫
               Stacks.ProjectiveFromSections.toProjectiveSpaceOver s hs pX) ≫
               pullback.snd (terminal.from (Spec (CommRingCat.of k)))
-                (terminal.from (projectiveSpaceAtUniverse.{u} n)) := by
+                (terminal.from (Stacks.AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) := by
             rw [Category.assoc, Stacks.ProjectiveFromSections.toProjectiveSpaceOver_snd,
-              fromSpecStalk_comp_toProjectiveSpaceAtUniverse s hs hη]
+              Stacks.AlgebraicGeometry.fromSpecStalk_comp_toProjectiveSpaceAtUniverse s hs hη]
   -- Step 8: propagate the agreement from the generic point to all of `X`.
   have hrat : (g ≫ ψ).toRationalMap =
       (Stacks.ProjectiveFromSections.toProjectiveSpaceOver s hs pX).toRationalMap := by
@@ -210,15 +210,15 @@ theorem exists_hom_over_comp_eq_toProjectiveSpaceOver {k : Type u} [Field k] {X 
   change X.homOfLE hUl ≫ (g ≫ ψ).toPartialMap.hom =
     X.homOfLE hUr ≫
       (Stacks.ProjectiveFromSections.toProjectiveSpaceOver s hs pX).toPartialMap.hom at hEq
-  have hover1 : (g ≫ ψ) ≫ (projectiveSpaceOver n (Spec (CommRingCat.of k)) ↘
+  have hover1 : (g ≫ ψ) ≫ (Stacks.AlgebraicGeometry.projectiveSpaceOver n (Spec (CommRingCat.of k)) ↘
       Spec (CommRingCat.of k)) = pX := by
     rw [Category.assoc, ← hg]; exact congrArg (g ≫ ·) hψfst
   have hover2 : Stacks.ProjectiveFromSections.toProjectiveSpaceOver s hs pX ≫
-      (projectiveSpaceOver n (Spec (CommRingCat.of k)) ↘ Spec (CommRingCat.of k)) = pX :=
+      (Stacks.AlgebraicGeometry.projectiveSpaceOver n (Spec (CommRingCat.of k)) ↘ Spec (CommRingCat.of k)) = pX :=
     Stacks.ProjectiveFromSections.toProjectiveSpaceOver_fst s hs pX
-  have _ : IsSeparated (Over.mk (projectiveSpaceOver n (Spec (CommRingCat.of k)) ↘
+  have _ : IsSeparated (Over.mk (Stacks.AlgebraicGeometry.projectiveSpaceOver n (Spec (CommRingCat.of k)) ↘
       Spec (CommRingCat.of k))).hom :=
-    inferInstanceAs (IsSeparated (projectiveSpaceOver n (Spec (CommRingCat.of k)) ↘
+    inferInstanceAs (IsSeparated (Stacks.AlgebraicGeometry.projectiveSpaceOver n (Spec (CommRingCat.of k)) ↘
       Spec (CommRingCat.of k)))
   have hι : ∀ {Z : Scheme.{u}} (f : X ⟶ Z) (hl : U ≤ f.toPartialMap.domain),
       U.ι ≫ f = X.homOfLE hl ≫ f.toPartialMap.hom := fun f hl => by
@@ -226,12 +226,12 @@ theorem exists_hom_over_comp_eq_toProjectiveSpaceOver {k : Type u} [Field k] {X 
   have hfgU : U.ι ≫ (g ≫ ψ) =
       U.ι ≫ Stacks.ProjectiveFromSections.toProjectiveSpaceOver s hs pX := by
     rw [hι _ hUl, hι _ hUr, hEq]
-  have hfinal := eq_of_isSchemeTheoreticallyDense
+  have hfinal := Stacks.AlgebraicGeometry.eq_of_isSchemeTheoreticallyDense
     (Over.homMk (g ≫ ψ) hover1 :
-      Over.mk pX ⟶ Over.mk (projectiveSpaceOver n (Spec (CommRingCat.of k)) ↘
+      Over.mk pX ⟶ Over.mk (Stacks.AlgebraicGeometry.projectiveSpaceOver n (Spec (CommRingCat.of k)) ↘
         Spec (CommRingCat.of k)))
     (Over.homMk (Stacks.ProjectiveFromSections.toProjectiveSpaceOver s hs pX) hover2)
-    U (((dense_open_tfae U).out 1 3).mp hU) hfgU
+    U (((Stacks.AlgebraicGeometry.dense_open_tfae U).out 1 3).mp hU) hfgU
   exact ⟨ψ, hψfst, congrArg Over.Hom.left hfinal⟩
 
 end AlgebraicGeometry

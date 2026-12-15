@@ -52,11 +52,13 @@ This module is the group-theoretic half of the prime-to-characteristic clause of
 
 @[expose] public section
 
+namespace Stacks
 open scoped DirectSum
 
 universe v
 
 namespace AddCommGroup
+open scoped _root_.AddCommGroup
 
 variable {H : Type*} [AddCommGroup H]
 
@@ -417,3 +419,4 @@ theorem nonempty_torsionBy_addEquiv_pi_zmod {H : Type*} [AddCommGroup H] {n r : 
 end General
 
 end AddCommGroup
+end Stacks

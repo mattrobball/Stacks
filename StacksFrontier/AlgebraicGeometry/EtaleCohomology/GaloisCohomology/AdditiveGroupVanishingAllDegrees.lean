@@ -75,18 +75,20 @@ here with `attribute [local instance]`.
   first term.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.CoefficientLift
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Etale
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 -- Sheafification of abelian groups at the object universe of the small étale site, and `Ext`
 -- of abelian sheaves at the object and at the morphism universe of that site.  All three are
@@ -125,7 +127,7 @@ cohomology over an affine scheme vanishes by [Stacks, Tag 03P2] together with [S
 that statement is at the morphism universe of the site and is carried to the object universe by
 `AlgebraicGeometry.smallEtaleSheafHUliftAddEquiv`. -/
 @[sga "1 XI 6.9" "partial", sga "3 XXII 5.9.6" "special case"]
-public theorem subsingleton_sheafH_additiveSheaf_of_isAffine [IsAffine X] (q : ℕ) (hq : 0 < q) :
+public theorem subsingleton_sheafH_additiveSheaf_of_isAffine [AlgebraicGeometry.IsAffine X] (q : ℕ) (hq : 0 < q) :
     Subsingleton (Sheaf.H.{u + 1, u + 1}
       (Stacks.ArtinSchreier.additiveSheaf.{u, u + 1} X) q) :=
   (subsingleton_sheafH_congr (additiveSheafBaseUliftIso X) q).mp
@@ -136,8 +138,8 @@ end Etale
 
 section Galois
 
-variable (B : BigEtaleSite.{u}) (K : Type u) [Field K] (hK : B.Contains (Spec (.of K)))
-  (sbar : GeometricPoint (Spec (.of K)))
+variable (B : BigEtaleSite.{u}) (K : Type u) [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+  (sbar : GeometricPoint (AlgebraicGeometry.Spec (.of K)))
 
 include B hK in
 /-- **`H^q(Gal(Kˢᵉᵖ/κ), Kˢᵉᵖ) = 0` in every degree `q ≥ 1`**, `κ` being the residue field at the
@@ -151,7 +153,7 @@ public theorem isZero_continuousGroupCohomology_sepClosureAdd (q : ℕ) (hq : 0 
     IsZero (continuousGroupCohomology.{u, u + 1}
       (GeometricPoint.absoluteGaloisGroup sbar) q (sepClosureAddGModule K sbar)) :=
   (subsingleton_additiveSheafH_iff_isZero B K hK sbar q).mp
-    (subsingleton_sheafH_additiveSheaf_of_isAffine (Spec (.of K)) q hq)
+    (subsingleton_sheafH_additiveSheaf_of_isAffine (AlgebraicGeometry.Spec (.of K)) q hq)
 
 end Galois
 
@@ -173,7 +175,7 @@ public theorem isZero_continuousGroupCohomology_sepClosureAdd_ofAlgebraicClosure
     IsZero (continuousGroupCohomology.{u, u + 1}
       (GeometricPoint.absoluteGaloisGroup (GeometricPoint.ofAlgebraicClosure K)) q
       (sepClosureAddGModule K (GeometricPoint.ofAlgebraicClosure K))) :=
-  isZero_continuousGroupCohomology_sepClosureAdd (BigEtaleSite.containing (Spec (.of K))) K
+  isZero_continuousGroupCohomology_sepClosureAdd (BigEtaleSite.containing (AlgebraicGeometry.Spec (.of K))) K
     (BigEtaleSite.contains_containing _) (GeometricPoint.ofAlgebraicClosure K) q hq
 
 end Absolute
@@ -181,3 +183,4 @@ end Absolute
 end AlgebraicGeometry
 
 end
+end Stacks

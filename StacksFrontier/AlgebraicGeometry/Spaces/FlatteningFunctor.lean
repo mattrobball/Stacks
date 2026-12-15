@@ -109,15 +109,17 @@ otherwise, and the restriction maps carry no information.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CWX.** The standing data of Stacks 0CWX: a morphism `f : X ⟶ Y` of algebraic
 spaces over `S` and a quasi-coherent `𝒪_X`-module `F`, whose base changes to the schemes over
@@ -133,7 +135,7 @@ structure FlatnessSituation where
   /-- The module whose base changes are tested for flatness. -/
   F : Modules.{u, u} B S hS X.obj X.property
   /-- The module is quasi-coherent, as in the source. -/
-  quasicoherent : F.IsQuasicoherentOnSite
+  quasicoherent : (SheafOfModules.IsQuasicoherentOnSite F)
 
 namespace FlatnessSituation
 
@@ -180,7 +182,7 @@ Stacks 03GA. -/
 theorem isFlatAfterBaseChange_of_hom (D : FlatnessSituation.{u} B S hS)
     {T U : SchemesOver D.Y} (g : U ⟶ T) (h : D.IsFlatAfterBaseChange T) :
     D.IsFlatAfterBaseChange U := by
-  have hT : (D.baseChangeModule T).IsQuasicoherentOnSite :=
+  have hT : (SheafOfModules.IsQuasicoherentOnSite (D.baseChangeModule T)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
       (baseChangeProjection D.f T) D.F D.quasicoherent
   have := isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
@@ -228,3 +230,4 @@ end FlatnessSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

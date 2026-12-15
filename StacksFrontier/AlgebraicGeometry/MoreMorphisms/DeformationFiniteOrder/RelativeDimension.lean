@@ -63,8 +63,8 @@ noncomputable def fiberHomeomorph (D : CartesianFiniteOrderDeformationDiagram.{u
 finite-order deformation with flat ambient source. -/
 @[stacks 06AG "relative_dimension"]
 theorem relativeDimension_iff (D : CartesianFiniteOrderDeformationDiagram.{u}) (d : ℕ) :
-    (∃ _ : LocallyOfFiniteType D.f, RelativeDimension D.f d) ↔
-      (∃ _ : LocallyOfFiniteType D.f', RelativeDimension D.f' d) := by
+    (∃ _ : LocallyOfFiniteType D.f, AlgebraicGeometry.RelativeDimension D.f d) ↔
+      (∃ _ : LocallyOfFiniteType D.f', AlgebraicGeometry.RelativeDimension D.f' d) := by
   constructor
   · rintro ⟨hft, hrd⟩
     refine ⟨D.locallyOfFiniteType_iff.1 hft, fun y' hne ↦ ?_⟩
@@ -90,8 +90,8 @@ noncomputable def fiberHomeomorph (D : FlatDeformationDiagram.{u}) (y : D.Y) :
 diagram. -/
 @[stacks 0CF4 "relative_dimension"]
 theorem relativeDimension_iff (D : FlatDeformationDiagram.{u}) (d : ℕ) :
-    (∃ _ : LocallyOfFiniteType D.f, RelativeDimension D.f d) ↔
-      (∃ _ : LocallyOfFiniteType D.f', RelativeDimension D.f' d) := by
+    (∃ _ : LocallyOfFiniteType D.f, AlgebraicGeometry.RelativeDimension D.f d) ↔
+      (∃ _ : LocallyOfFiniteType D.f', AlgebraicGeometry.RelativeDimension D.f' d) := by
   constructor
   · rintro ⟨_, hrd⟩
     refine ⟨D.locallyOfFiniteType_f', fun y' hne ↦ ?_⟩

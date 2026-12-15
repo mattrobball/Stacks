@@ -76,9 +76,10 @@ compatibility with a ring map is a step in the proofs that consume it, not a cla
 * [Stacks Project, Tag 0GBA](https://stacks.math.columbia.edu/tag/0GBA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -203,7 +204,7 @@ theorem continuous_adicCompletionMap (hII' : I.map φ ≤ I') :
 
 /-- If `g ∘ α = β ∘ ψ`, then the map of quotients induced by `g` commutes with the composites of
 `α` and `β` with the quotient maps. -/
-private theorem _root_.Ideal.quotientMap_comp_mk_comp_of_comp_eq {R R' P Q : Type*}
+private theorem _root_.Stacks.Ideal.quotientMap_comp_mk_comp_of_comp_eq {R R' P Q : Type*}
     [CommRing R] [CommRing R'] [CommRing P] [CommRing Q] {g : R →+* R'} {α : P →+* R}
     {β : Q →+* R'} {ψ : P →+* Q} (hg : g.comp α = β.comp ψ) (J : Ideal R) (K : Ideal R')
     (h : J ≤ K.comap g) :
@@ -382,7 +383,7 @@ theorem quotientStageToCompletion_comp_completionSheafRestrict
           (zeroLocusPoints B S hS hA f I)
           (zeroLocusPoints_subset_preimage_zeroLocusPoints B S hS hA hC f φ I I' specMap hspec
             hII') =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map (g.stageMap J K hJ)) ≫
         quotientStageToCompletion B S hS hA f I D hD J := by
   let R := Space.completionSheafRestrict B S hS (yoneda.map specMap)
@@ -392,20 +393,20 @@ theorem quotientStageToCompletion_comp_completionSheafRestrict
   let UK := (BigAffineFppf.inclusion B S hS).obj (E.stage K)
   let UJ := (BigAffineFppf.inclusion B S hS).obj (D.stage J)
   let m : UK ⟶ UJ := (BigAffineFppf.inclusion B S hS).map (g.stageMap J K hJ)
-  refine (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).injective ?_
-  refine Eq.trans (Sheaf.sectionEquiv_comp (BigFppfOver.topology B S hS)
+  refine (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).injective ?_
+  refine Eq.trans (CategoryTheory.Sheaf.sectionEquiv_comp (BigFppfOver.topology B S hS)
     (quotientStageToCompletion B S hS hC (Spec.map (CommRingCat.ofHom φ) ≫ f) I' E hE K) R) ?_
-  refine Eq.trans ?_ (Sheaf.sectionEquiv_map_comp (BigFppfOver.topology B S hS) m
+  refine Eq.trans ?_ (CategoryTheory.Sheaf.sectionEquiv_map_comp (BigFppfOver.topology B S hS) m
     (quotientStageToCompletion B S hS hA f I D hD J)).symm
   refine Eq.trans (congrArg (fun s => R.hom.app (Opposite.op UK) s)
-    ((Sheaf.sectionEquiv (BigFppfOver.topology B S hS) (X := UK)
+    ((CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) (X := UK)
         (F := Space.completionSheaf B S hS
           (yoneda.obj (affineOver B S hS hC (Spec.map (CommRingCat.ofHom φ) ≫ f)))
           (zeroLocusPoints B S hS hC (Spec.map (CommRingCat.ofHom φ) ≫ f) I'))).apply_symm_apply
       (quotientStageSection B S hS hC (Spec.map (CommRingCat.ofHom φ) ≫ f) I' E hE K))) ?_
   refine Eq.trans ?_ (congrArg (fun s => (Space.completionSheaf B S hS
       (yoneda.obj (affineOver B S hS hA f)) (zeroLocusPoints B S hS hA f I)).obj.map m.op s)
-    ((Sheaf.sectionEquiv (BigFppfOver.topology B S hS) (X := UJ)
+    ((CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) (X := UJ)
         (F := Space.completionSheaf B S hS (yoneda.obj (affineOver B S hS hA f))
           (zeroLocusPoints B S hS hA f I))).apply_symm_apply
       (quotientStageSection B S hS hA f I D hD J))).symm
@@ -453,7 +454,7 @@ theorem completionComparison_naturality
       TopologicalRing.isWeakIdealOfDefinition_inf_of_isOpen_right hL ?_⟩, inf_le_right⟩
     change IsOpen (g.toRingHom ⁻¹' (K.val : Set (AdicCompletion I' C)))
     exact K.property.1.preimage g.continuous
-  let sYm := (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+  let sYm := (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
     ((BigAffineFppf.inclusion B S hS).map (g.stageMap J K hJ))
   refine Eq.trans (Category.assoc (formalSpectrumInclusion E (OrderDual.toDual K))
     (completionComparison B S hS hC (Spec.map (CommRingCat.ofHom φ) ≫ f) I' E hE) R).symm ?_
@@ -527,3 +528,4 @@ theorem completionComparison_naturality_adicCompletionMap
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

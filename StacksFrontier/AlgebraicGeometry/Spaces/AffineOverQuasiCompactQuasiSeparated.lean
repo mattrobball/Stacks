@@ -39,16 +39,18 @@ Two facts the proofs of Stacks 07UW and Stacks 07V9 use without comment.
 * [Stacks Project, Tag 04ZL](https://stacks.math.columbia.edu/tag/04ZL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- An algebraic space affine over a quasi-compact and quasi-separated algebraic space is
 quasi-compact and quasi-separated. -/
@@ -76,40 +78,41 @@ Noetherian. -/
 theorem isNoetherian_of_isFiniteType_viewOverIntegers
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X)
-    (hft : IsFiniteType B (⊤_ Scheme.{u}) hZ
+    (hft : IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (terminal.from (viewOverIntegers B S hS hZ X))) :
     IsNoetherian B S hS hZ X := by
   let h : B.obj hS ⟶ B.obj hZ := ⟨terminal.from S⟩
-  refine ⟨isQuasiCompactSpace_of_relocalize B S (⊤_ Scheme.{u}) hS hZ h X
-    (isQuasiCompactSpace_source_of_isQuasiCompact B (⊤_ Scheme.{u}) hZ
-      (isAlgebraicSpace_terminal B (⊤_ Scheme.{u}) hZ)
+  refine ⟨isQuasiCompactSpace_of_relocalize B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ h X
+    (isQuasiCompactSpace_source_of_isQuasiCompact B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (isAlgebraicSpace_terminal B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
       (isQuasiCompactSpace_terminal_of_isAffine B _ hZ) hft.2), hqs, ?_⟩
   obtain ⟨U, c, hsurj, hetale⟩ := hX.exists_atlas
-  have _ : MorphismProperty.ContainsIdentities (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+  have _ : MorphismProperty.ContainsIdentities (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsMultiplicative.toContainsIdentities
-  have _ : MorphismProperty.RespectsIso (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+  have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   refine ⟨U, c, hsurj, hetale, ?_⟩
-  let V : BigFppfOver B (⊤_ Scheme.{u}) hZ := Over.mk (𝟙 (B.obj hZ))
-  let b : yoneda.obj V ⟶ ⊤_ ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) :=
+  let V : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ := Over.mk (𝟙 (B.obj hZ))
+  let b : yoneda.obj V ⟶ ⊤_ ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) :=
     (((Over.mkIdTerminal (X := B.obj hZ)).isTerminalObj yoneda _).uniqueUpToIso
       terminalIsTerminal).hom
-  have hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)).presheaf b :=
-    presheaf_of_isIso B (⊤_ Scheme.{u}) hZ (MorphismProperty.RespectsIso.inverseImage _ _)
+  have hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)).presheaf b :=
+    presheaf_of_isIso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (MorphismProperty.RespectsIso.inverseImage _ _)
       (fun W => by
-        change Etale ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (𝟙 W))
+        change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (𝟙 W))
         rw [CategoryTheory.Functor.map_id]
         exact MorphismProperty.id_mem _ _) b
   let k : (Over.map h).obj U ⟶ V := Over.homMk ((Over.map h).obj U).hom (Category.comp_id _)
-  have hk : LocallyOfFiniteType ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map k) :=
-    hft.1 _ _ _ b k ((presheaf_relocalizeChart_iff B S (⊤_ Scheme.{u}) hS hZ h _ c).2 hetale) hb
+  have hk : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map k) :=
+    hft.1 _ _ _ b k ((presheaf_relocalizeChart_iff B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ h _ c).2 hetale) hb
       (terminal.hom_ext _ _)
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj V) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj V) :=
     isLocallyNoetherian_terminal
-  exact LocallyOfFiniteType.isLocallyNoetherian
-    ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map k)
+  exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian
+    ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map k)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

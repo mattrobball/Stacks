@@ -133,10 +133,10 @@ in `e`-cycles: to every integral closed subscheme `W ⊆ X` of delta-dimension `
 `e`-cycle on `Y` whose support lies over `W`. -/
 structure GradedIntegralComponentRule where
   /-- The `e`-cycle on `Y` attached to an integral closed subscheme of delta-dimension `d`. -/
-  cycle : ∀ W : X.IdealSheafData, IsIntegral W.subscheme →
+  cycle : ∀ W : X.IdealSheafData, AlgebraicGeometry.IsIntegral W.subscheme →
     schemeDeltaDimension C (W.subschemeι ≫ p) = (d : EInt) → CycleGroup C q e
   /-- The cycle attached to `W` is supported over `W`. -/
-  support_subset : ∀ (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+  support_subset : ∀ (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = (d : EInt)),
     Function.support (cycle W hW hDim).val ⊆ g.base ⁻¹' (W.support : Set X)
 
@@ -147,23 +147,23 @@ variable {C p q g d e} (R : GradedIntegralComponentRule C p q g d e)
 /-- The rule extended by zero to every quasi-coherent ideal sheaf of `X`. -/
 def totalize (W : X.IdealSheafData) : AlgebraicCycle Y ℤ :=
   open Classical in
-  if h : IsIntegral W.subscheme ∧
+  if h : AlgebraicGeometry.IsIntegral W.subscheme ∧
       schemeDeltaDimension C (W.subschemeι ≫ p) = (d : EInt) then
     (R.cycle W h.1 h.2).val
   else 0
 
 /-- On an integral closed subscheme of delta-dimension `d` the totalized rule is the rule. -/
-theorem totalize_eq (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+theorem totalize_eq (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = (d : EInt)) :
     R.totalize W = (R.cycle W hW hDim).val := by
   classical
-  rw [totalize, dite_eq_left (⟨hW, hDim⟩ : IsIntegral W.subscheme ∧ _)]
+  rw [totalize, dite_eq_left (⟨hW, hDim⟩ : AlgebraicGeometry.IsIntegral W.subscheme ∧ _)]
 
 /-- Every value of the totalized rule is an `e`-cycle. -/
 theorem totalize_mem_cyclesOfDimension (W : X.IdealSheafData) :
     R.totalize W ∈ cyclesOfDimension C q e := by
   classical
-  by_cases h : IsIntegral W.subscheme ∧
+  by_cases h : AlgebraicGeometry.IsIntegral W.subscheme ∧
       schemeDeltaDimension C (W.subschemeι ≫ p) = (d : EInt)
   · rw [R.totalize_eq W h.1 h.2]
     exact (R.cycle W h.1 h.2).property
@@ -174,7 +174,7 @@ theorem totalize_mem_cyclesOfDimension (W : X.IdealSheafData) :
 theorem support_totalize_subset (W : X.IdealSheafData) :
     Function.support (R.totalize W) ⊆ g.base ⁻¹' (W.support : Set X) := by
   classical
-  by_cases h : IsIntegral W.subscheme ∧
+  by_cases h : AlgebraicGeometry.IsIntegral W.subscheme ∧
       schemeDeltaDimension C (W.subschemeι ≫ p) = (d : EInt)
   · rw [R.totalize_eq W h.1 h.2]
     exact R.support_subset W h.1 h.2
@@ -191,7 +191,7 @@ def toComponentRule : ComponentRule g.base where
 /-- The cycle the induced rule on points attaches to the generic point of an integral closed
 subscheme of delta-dimension `d` is the cycle the original rule attaches to it. -/
 theorem toComponentRule_cycle_genericPointOf (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = (d : EInt)) :
     R.toComponentRule.cycle (genericPointOf W hW) = (R.cycle W hW hDim).val := by
   change R.totalize (integralComponentAt (genericPointOf W hW)) = _
@@ -231,7 +231,7 @@ integral closed subschemes of delta-dimension `d`, the extension of a graded rul
 components is the locally finite sum of the cycles the rule attaches to the `W_j`, weighted by
 the coefficients `n_j`. -/
 theorem extendCycleGroup_apply_of_presentation {J : Type u} (W : J → X.IdealSheafData)
-    (hW : ∀ j, IsIntegral (W j).subscheme)
+    (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hDim : ∀ j, schemeDeltaDimension C ((W j).subschemeι ≫ p) = (d : EInt))
     (hLocal : LocallyFinite fun j ↦ ((W j).support : Set X)) (n : J → ℤ)
     (α : CycleGroup C p d)
@@ -260,7 +260,7 @@ theorem extendCycleGroup_apply_of_presentation {J : Type u} (W : J → X.IdealSh
 of a single integral closed subscheme of delta-dimension `d` is the cycle the rule attaches to
 it. -/
 theorem extendCycleGroup_cycleAssociatedToClosedSubscheme (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = (d : EInt)) :
     R.extendCycleGroup (cycleAssociatedToClosedSubscheme C p W.subschemeι d) =
       R.cycle W hW hDim := by
@@ -278,7 +278,7 @@ end GradedIntegralComponentRule
 over the base, of delta-dimension `d`, every finite locally free module `F` of rank `r` on it and
 every `0 ≤ j ≤ r`, a `(d - j)`-cycle on `T` representing `c_j(F) ∩ [T]`. -/
 abbrev ChernClassCycleRule (C : ChowSituation.{u}) (r : ℕ) : Type (u + 1) :=
-  ∀ {T : Scheme.{u}} (pT : T ⟶ C.S) [LocallyOfFiniteType pT], IsIntegral T →
+  ∀ {T : Scheme.{u}} (pT : T ⟶ C.S) [LocallyOfFiniteType pT], AlgebraicGeometry.IsIntegral T →
     ∀ (F : T.Modules)
       [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r] (d : ℤ),
       schemeDeltaDimension C pT = (d : EInt) → ∀ j : Fin (r + 1),
@@ -292,7 +292,7 @@ variable {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p] (E : X.Modules
 
 /-- The cycle on an integral closed subscheme `W ⊆ X` of delta-dimension `k` representing
 `c_j(ℰ|_W) ∩ [W]`, read off the datum of Stacks 02U0 at the restriction `ℰ|_W`. -/
-def chernClassComponentCycleOn (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+def chernClassComponentCycleOn (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = (k : EInt)) :
     CycleGroup C (W.subschemeι ≫ p) (k - (j : ℤ)) :=
   have _hr : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
@@ -302,7 +302,7 @@ def chernClassComponentCycleOn (W : X.IdealSheafData) (hW : IsIntegral W.subsche
 /-- **Stacks 02U5 (1).** The cycle on `X` attached to an integral closed subscheme `W` of
 delta-dimension `k`: the pushforward along `W ⟶ X` of a cycle representing
 `c_j(ℰ|_W) ∩ [W]`. -/
-def chernClassComponentCycle (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+def chernClassComponentCycle (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = (k : EInt)) :
     CycleGroup C p (k - (j : ℤ)) :=
   properPushforward C (W.subschemeι ≫ p) p W.subschemeι rfl (k - (j : ℤ))
@@ -311,7 +311,7 @@ def chernClassComponentCycle (W : X.IdealSheafData) (hW : IsIntegral W.subscheme
 /-- The component cycle of `W` is supported on `W`: a proper pushforward is supported on the
 image of the morphism, and the image of the closed immersion of `W` is the support of `W`. -/
 theorem support_chernClassComponentCycle_subset (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = (k : EInt)) :
     Function.support (chernClassComponentCycle C p E r hrank k j chern W hW hDim).val ⊆
       (𝟙 X : X ⟶ X).base ⁻¹' (W.support : Set X) := by
@@ -331,7 +331,7 @@ def chernClassCapRule : GradedIntegralComponentRule C p p (𝟙 X) k (k - (j : �
 presentation of a `k`-cycle. -/
 def IsChernClassCap (F : CycleGroup C p k →+ chowGroup C p (k - (j : ℤ))) : Prop :=
   ∀ {J : Type u} (W : J → X.IdealSheafData)
-    (hW : ∀ t, IsIntegral (W t).subscheme)
+    (hW : ∀ t, AlgebraicGeometry.IsIntegral (W t).subscheme)
     (hDim : ∀ t, schemeDeltaDimension C ((W t).subschemeι ≫ p) = (k : EInt))
     (_hLocal : LocallyFinite fun t ↦ ((W t).support : Set X))
     (n : J → ℤ) (α : CycleGroup C p k),
@@ -361,7 +361,7 @@ def chernClassCap : CycleGroup C p k →+ chowGroup C p (k - (j : ℤ)) :=
 /-- **Stacks 02U5 (1).** On the fundamental cycle of a single integral closed subscheme of
 delta-dimension `k` the cap product is the class of the pushforward to `X` of
 `c_j(ℰ|_W) ∩ [W]`. -/
-theorem chernClassCap_integral_cycle (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+theorem chernClassCap_integral_cycle (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = (k : EInt)) :
     chernClassCap C p E r hrank k j chern
         (cycleAssociatedToClosedSubscheme C p W.subschemeι k) =
@@ -378,7 +378,7 @@ theorem chernClassCap_integral_cycle (W : X.IdealSheafData) (hW : IsIntegral W.s
 subschemes of delta-dimension `k`, the cap product is the class of
 `∑ n_t (c_j(ℰ) ∩ [W_t])`. -/
 theorem chernClassCap_finsum {J : Type u} (W : J → X.IdealSheafData)
-    (hW : ∀ t, IsIntegral (W t).subscheme)
+    (hW : ∀ t, AlgebraicGeometry.IsIntegral (W t).subscheme)
     (hDim : ∀ t, schemeDeltaDimension C ((W t).subschemeι ≫ p) = (k : EInt))
     (hLocal : LocallyFinite fun t ↦ ((W t).support : Set X)) (n : J → ℤ)
     (α : CycleGroup C p k)

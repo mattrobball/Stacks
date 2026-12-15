@@ -174,7 +174,7 @@ theorem hasPrimeBase_of_isProPGroup_of_unique_index_eq (hℓ : ℓ.Prime) (hG : 
     have : Finite (G ⧸ (N : Subgroup G)) := Subgroup.quotient_finite_of_isOpen _ N.isOpen'
     obtain ⟨k, hk⟩ := IsPGroup.iff_card.1 (hG N)
     exact hpℓ ((Nat.prime_dvd_prime_iff_eq hp hℓ).1
-      (hp.dvd_of_dvd_pow (hk ▸ hdvd.trans (orderOf_dvd_natCard _))))
+      (hp.dvd_of_dvd_pow (hk ▸ hdvd.trans (_root_.orderOf_dvd_natCard _))))
 
 end Stacks.GroupCohomology
 

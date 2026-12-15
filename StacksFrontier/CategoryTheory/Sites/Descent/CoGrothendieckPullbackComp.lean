@@ -62,11 +62,13 @@ Grothendieck construction, Stacks 003S and 02XO, neither of which this file prov
 * [Stacks Project, Tag 02XO](https://stacks.math.columbia.edu/tag/02XO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory.Pseudofunctor.CoGrothendieck
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Pseudofunctor _root_.CategoryTheory.Pseudofunctor.CoGrothendieck
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Functor.IsFibered Opposite
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.IsFibered Opposite
 open scoped CategoryTheory.Bicategory
 
 universe v₁ u₁ v₂ u₂
@@ -101,36 +103,36 @@ at the fibre. -/
 lemma pullbackCmp_comp_pbMapComp {a b c : LocallyDiscrete 𝒮ᵒᵖ} (f : a ⟶ b) (g : b ⟶ c)
     (X : F.obj a) :
     (pullbackCmpIso F (f ≫ g)).hom.app X ≫
-        (pbMapComp (CoGrothendieck.forget F) f g).hom.toNatTrans.app
+        (Functor.IsFibered.pbMapComp (Pseudofunctor.CoGrothendieck.forget F) f g).hom.toNatTrans.app
           ((fiberFunctor F a.as.unop).obj X) =
       (fiberFunctor F c.as.unop).map ((F.mapComp f g).hom.toNatTrans.app X) ≫
         (pullbackCmpIso F g).hom.app ((F.map f).toFunctor.obj X) ≫
-          (fiberPullback g.as.unop).map ((pullbackCmpIso F f).hom.app X) := by
-  let _ := (cartComp (p := CoGrothendieck.forget F) f.as.unop g.as.unop).isCart
+          (Functor.IsFibered.fiberPullback g.as.unop).map ((pullbackCmpIso F f).hom.app X) := by
+  let _ := (Functor.IsFibered.cartComp (p := Pseudofunctor.CoGrothendieck.forget F) f.as.unop g.as.unop).isCart
     ((fiberFunctor F a.as.unop).obj X)
   refine Functor.fiber_hom_ext_of_cartesian (g.as.unop ≫ f.as.unop)
-    ((cartComp (p := CoGrothendieck.forget F) f.as.unop g.as.unop).proj
+    ((Functor.IsFibered.cartComp (p := Pseudofunctor.CoGrothendieck.forget F) f.as.unop g.as.unop).proj
       ((fiberFunctor F a.as.unop).obj X))
     (Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian _ _ _) _ _ ?_
   -- The left side: the compositor's triangle turns it into the comparison at `f ≫ g` followed by
   -- the chosen lift of `f ≫ g`, and the comparison's own triangle into the tautological lift.
-  rw [Functor.map_comp, Category.assoc, pbMapComp_hom_app, CartStruct.cmpUnderlying_fac,
-    cartPullback_proj, pullbackCmpIso_hom_app, pullbackCmp_hom_fac]
+  rw [Functor.map_comp, Category.assoc, Functor.IsFibered.pbMapComp_hom_app, Functor.IsFibered.CartStruct.cmpUnderlying_fac,
+    Functor.IsFibered.cartPullback_proj, pullbackCmpIso_hom_app, pullbackCmp_hom_fac]
   -- The right side: split the projection of `cartComp` into the two chosen lifts it is made of.
   rw [Functor.map_comp, Functor.map_comp, Category.assoc, Category.assoc,
     fiberInclusion_map_fiberFunctor_map,
-    show (cartComp (p := CoGrothendieck.forget F) f.as.unop g.as.unop).proj
+    show (Functor.IsFibered.cartComp (p := Pseudofunctor.CoGrothendieck.forget F) f.as.unop g.as.unop).proj
           ((fiberFunctor F a.as.unop).obj X)
         = IsPreFibered.pullbackMap
-            ((fiberPullback f.as.unop).obj ((fiberFunctor F a.as.unop).obj X)).property g.as.unop ≫
+            ((Functor.IsFibered.fiberPullback f.as.unop).obj ((fiberFunctor F a.as.unop).obj X)).property g.as.unop ≫
           IsPreFibered.pullbackMap ((fiberFunctor F a.as.unop).obj X).property f.as.unop from rfl]
   -- Slide the `g`-pullback of the comparison at `f` past the chosen lift of `g`, then cancel the
   -- comparison at `f` against its triangle.
-  rw [show (fiberPullback g.as.unop).map ((pullbackCmpIso F f).hom.app X)
-        = fiberPullbackMap g.as.unop ((pullbackCmpIso F f).hom.app X) from rfl,
+  rw [show (Functor.IsFibered.fiberPullback g.as.unop).map ((pullbackCmpIso F f).hom.app X)
+        = Functor.IsFibered.fiberPullbackMap g.as.unop ((pullbackCmpIso F f).hom.app X) from rfl,
     ← Category.assoc (Fiber.fiberInclusion.map
-      (fiberPullbackMap g.as.unop ((pullbackCmpIso F f).hom.app X))),
-    fiberPullbackMap_comm, Category.assoc, pullbackCmpIso_hom_app, pullbackCmpIso_hom_app]
+      (Functor.IsFibered.fiberPullbackMap g.as.unop ((pullbackCmpIso F f).hom.app X))),
+    Functor.IsFibered.fiberPullbackMap_comm, Category.assoc, pullbackCmpIso_hom_app, pullbackCmpIso_hom_app]
   dsimp only [Functor.comp_obj]
   rw [pullbackCmp_hom_fac F f X]
   -- What is left is the composition law for the tautological cartesian lifts, and the triangle of
@@ -151,8 +153,8 @@ strong transformation.** Its component at an object is the identification
 `CategoryTheory.Pseudofunctor.CoGrothendieck.pullbackCmp_comp_pbMapComp`. -/
 @[sga "4 VI 7.1.4" "partial", sga "4 XVII 3.3.3" "Reverse direction"]
 def pullbackCmpStrongTrans :
-    F.StrongTrans (pullbackPseudofunctor (CoGrothendieck.forget F)) :=
-  catStrongTransOfIsLocallyDiscrete F (pullbackPseudofunctor (CoGrothendieck.forget F))
+    F.StrongTrans (Functor.IsFibered.pullbackPseudofunctor (Pseudofunctor.CoGrothendieck.forget F)) :=
+  catStrongTransOfIsLocallyDiscrete F (Functor.IsFibered.pullbackPseudofunctor (Pseudofunctor.CoGrothendieck.forget F))
     (fun a => fiberFunctor F a.as.unop)
     (fun {_ _} φ => pullbackCmpIso F φ)
     (fun _ _ => by apply pullbackCmp_comp_pbMapId)
@@ -167,3 +169,4 @@ lemma pullbackCmpStrongTrans_app_toFunctor (a : LocallyDiscrete 𝒮ᵒᵖ) :
 end CategoryTheory.Pseudofunctor.CoGrothendieck
 
 end
+end Stacks

@@ -116,22 +116,22 @@ theorem comp_eqToHom_comp {X : ℤ → SheafOfModules.{a} R} (d : ∀ n : ℤ, X
 sheafification functor, applied degreewise. -/
 noncomputable def sheafifyD (dPre : ∀ n : ℤ, P n ⟶ P (n - 1)) (n : ℤ) :
     (A.sheafify α).piece n ⟶ (A.sheafify α).piece (n - 1) :=
-  (sheafification α).map (dPre n)
+  (_root_.PresheafOfModules.sheafification α).map (dPre n)
 
 variable (dPre : ∀ n : ℤ, P n ⟶ P (n - 1))
 
 /-- The sheafified family on the unit-image of a local section of the presheaf piece. -/
 theorem sheafifyD_unit (n : ℤ) (X : Cᵒᵖ) (x : (P n).obj X) :
-    (A.sheafifyD α dPre n).val.app X (Hom.app (sheafifyUnit α (P n)) X x) =
-      Hom.app (sheafifyUnit α (P (n - 1))) X (Hom.app (dPre n) X x) :=
+    (A.sheafifyD α dPre n).val.app X (Hom.app (Stacks.PresheafOfModules.sheafifyUnit α (P n)) X x) =
+      Hom.app (Stacks.PresheafOfModules.sheafifyUnit α (P (n - 1))) X (Hom.app (dPre n) X x) :=
   PresheafOfModules.unit_naturality_apply (dPre n) X x
 
 /-- A local lift of a local section gives a local lift of its image under the sheafified
 family. -/
 theorem sheafifyD_lift (n : ℤ) {X Y : Cᵒᵖ} (f : X ⟶ Y)
     (b : ((A.sheafify α).piece n).val.obj X) (x : (P n).obj Y)
-    (hx : Hom.app (sheafifyUnit α (P n)) Y x = ((A.sheafify α).piece n).val.map f b) :
-    Hom.app (sheafifyUnit α (P (n - 1))) Y (Hom.app (dPre n) Y x) =
+    (hx : Hom.app (Stacks.PresheafOfModules.sheafifyUnit α (P n)) Y x = ((A.sheafify α).piece n).val.map f b) :
+    Hom.app (Stacks.PresheafOfModules.sheafifyUnit α (P (n - 1))) Y (Hom.app (dPre n) Y x) =
       ((A.sheafify α).piece (n - 1)).val.map f ((A.sheafifyD α dPre n).val.app X b) :=
   ((A.sheafifyD_unit α dPre n Y x).symm.trans
       (congrArg ((A.sheafifyD α dPre n).val.app Y) hx)).trans
@@ -142,10 +142,10 @@ theorem sheafifyD_lift (n : ℤ) {X Y : Cᵒᵖ} (f : X ⟶ Y)
 /-- Restricting a degree transport of a section is the transport of its local lift. -/
 private theorem restrict_degCast_unit {s t : ℤ} (h : s = t) {U Y : Cᵒᵖ} (f : U ⟶ Y)
     (z : ((A.sheafify α).piece s).val.obj U) (z₀ : (P s).obj Y)
-    (hz : Hom.app (sheafifyUnit α (P s)) Y z₀ = ((A.sheafify α).piece s).val.map f z) :
+    (hz : Hom.app (Stacks.PresheafOfModules.sheafifyUnit α (P s)) Y z₀ = ((A.sheafify α).piece s).val.map f z) :
     ((A.sheafify α).piece t).val.map f
         (Stacks.degCast (F := fun q : ℤ => ((((A.sheafify α).piece q).val.obj U : Type a))) h z) =
-      Hom.app (sheafifyUnit α (P t)) Y
+      Hom.app (Stacks.PresheafOfModules.sheafifyUnit α (P t)) Y
         (Stacks.degCast (F := fun q : ℤ => ((P q).obj Y : Type a)) h z₀) := by
   subst h
   exact hz.symm
@@ -179,13 +179,13 @@ theorem sheafifyD_mul
   refine Stacks.eq_of_isSeparated ((A.sheafify α).piece (n + m - 1))
     (J.intersection_covering (liftSieve_mem α (P n) a) (liftSieve_mem α (P m) b)) ?_
   rintro Y f ⟨⟨a₀, ha₀⟩, ⟨b₀, hb₀⟩⟩
-  have ha : Hom.app (sheafifyUnit α (P n)) (op Y) a₀ =
+  have ha : Hom.app (Stacks.PresheafOfModules.sheafifyUnit α (P n)) (op Y) a₀ =
     ((A.sheafify α).piece n).val.map f.op a := ha₀
-  have hb : Hom.app (sheafifyUnit α (P m)) (op Y) b₀ =
+  have hb : Hom.app (Stacks.PresheafOfModules.sheafifyUnit α (P m)) (op Y) b₀ =
     ((A.sheafify α).piece m).val.map f.op b := hb₀
   have hL : ((A.sheafify α).piece (n + m - 1)).val.map f.op
         ((A.sheafifyD α dPre (n + m)).val.app U (((A.sheafify α).mul n m).app U a b)) =
-      Hom.app (sheafifyUnit α (P (n + m - 1))) (op Y)
+      Hom.app (Stacks.PresheafOfModules.sheafifyUnit α (P (n + m - 1))) (op Y)
         (Hom.app (dPre (n + m)) (op Y) ((A.mul n m).app (op Y) a₀ b₀)) :=
     ((naturality_apply (A.sheafifyD α dPre (n + m)).val f.op _).symm.trans
       (congrArg ((A.sheafifyD α dPre (n + m)).val.app (op Y))
@@ -243,7 +243,7 @@ noncomputable def sheafifyChain (hsq : ∀ n : ℤ, dPre n ≫ dPre (n - 1) = 0)
     have hij' : i - 1 = j := by omega
     have hzero : A.sheafifyD α dPre i ≫ A.sheafifyD α dPre (i - 1) = 0 := by
       rw [show A.sheafifyD α dPre i ≫ A.sheafifyD α dPre (i - 1) =
-          (sheafification α).map (dPre i ≫ dPre (i - 1)) from (Functor.map_comp _ _ _).symm,
+          (_root_.PresheafOfModules.sheafification α).map (dPre i ≫ dPre (i - 1)) from (Functor.map_comp _ _ _).symm,
         hsq i]
       simp
       rfl

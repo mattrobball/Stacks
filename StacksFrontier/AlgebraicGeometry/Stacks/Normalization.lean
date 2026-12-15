@@ -70,11 +70,13 @@ immersion `V ⟶ U` is étale.
 * [Stacks Project, Tag 0GMI](https://stacks.math.columbia.edu/tag/0GMI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -84,9 +86,9 @@ family is an fppf covering family. -/
 @[sga "7 VIII 5.2" "partial"]
 instance finiteIrreducibleComponents_isLocal_smooth :
     ObjectProperty.IsLocal
-      (fun X : Scheme.{u} =>
+      (fun X : AlgebraicGeometry.Scheme.{u} =>
         ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
-      (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})) :=
+      (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
   ObjectProperty.IsLocal.of_le Scheme.smoothPrecoverage_le_fppfPrecoverage
 
 namespace Stack
@@ -97,7 +99,7 @@ private theorem finite_irreducibleComponents_of_homeomorph {X Y : Type*} [Topolo
     (irreducibleComponents Y).Finite :=
   (ncard_irreducibleComponents_le_of_surjective e e.continuous e.surjective h).1
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The étale-local property of Tag 03E6 at finiteness of irreducible components over
 quasi-compact opens is the every-chart condition
@@ -106,7 +108,7 @@ Tag 0BB1. -/
 private theorem hasEtaleLocalProperty_iff_hasLocallyFiniteIrreducibleComponents
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F) :
     Space.HasEtaleLocalProperty B S hS F
-        (fun X : Scheme.{u} =>
+        (fun X : AlgebraicGeometry.Scheme.{u} =>
           ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite) ↔
       Space.HasLocallyFiniteIrreducibleComponents B S hS F := by
   rw [Space.exists_atlas_iff_forall_etale B S hS F _ hF]
@@ -119,10 +121,10 @@ chart of the algebraic stack has that property. -/
 @[stacks 0GMI "conditions (1) and (2)"]
 theorem exists_smooth_atlas_iff_forall_smooth_chart (𝒳 : AlgebraicStacks.{u, w} B S hS) :
     HasPropertyOnSomeSchemeAtlas B S hS
-        (fun X : Scheme.{u} =>
+        (fun X : AlgebraicGeometry.Scheme.{u} =>
           ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite) 𝒳 ↔
       HasPropertyOnEverySchemeChart B S hS
-        (fun X : Scheme.{u} =>
+        (fun X : AlgebraicGeometry.Scheme.{u} =>
           ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite) 𝒳 :=
   exists_scheme_atlas_iff_forall_scheme B S hS _ 𝒳
 
@@ -132,7 +134,7 @@ algebraic space smooth over it satisfies the equivalent conditions of Tag 0BB1. 
 @[stacks 0GMI "conditions (2) and (3)"]
 theorem forall_smooth_chart_iff_forall_space (𝒳 : AlgebraicStacks.{u, w} B S hS) :
     HasPropertyOnEverySchemeChart B S hS
-        (fun X : Scheme.{u} =>
+        (fun X : AlgebraicGeometry.Scheme.{u} =>
           ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite) 𝒳 ↔
       ∀ (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
         (f : algebraicSpaceStack.{u, w} B S hS F hF ⟶ 𝒳),
@@ -153,7 +155,7 @@ irreducible components. -/
 theorem forall_smooth_chart_iff_finite_irreducibleComponents
     (𝒳 : AlgebraicStacks.{u, w} B S hS) :
     HasPropertyOnEverySchemeChart B S hS
-        (fun X : Scheme.{u} =>
+        (fun X : AlgebraicGeometry.Scheme.{u} =>
           ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite) 𝒳 ↔
       ∀ (𝒴 : AlgebraicStacks.{u, w} B S hS) (f : 𝒴 ⟶ 𝒳),
         IsQuasiCompactStack.{u, w} B S hS 𝒴.val 𝒴.property →
@@ -164,7 +166,7 @@ theorem forall_smooth_chart_iff_finite_irreducibleComponents
   · let _ := pointTopology B S hS 𝒴.val
     obtain ⟨U, hU, g, hgSurj, hgRel⟩ :=
       (isQuasiCompactStack_iff_hasAffineSmoothPresentation B S hS 𝒴).1 hqc
-    let _ : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+    let _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
     have hgSmooth : AlgebraicStacks.IsSmooth B S hS g :=
       hasPropertyOnSomeSmoothDiagram_of_hasRelativeProperty.{u, w, u} B S hS
         (fun _ _ k => Space.IsSmooth B S hS k) 𝒴.property _ hgRel.1 hgRel.2
@@ -178,7 +180,7 @@ theorem forall_smooth_chart_iff_finite_irreducibleComponents
       (AlgebraicStacks.chartPointMap B S hS U 𝒴 g)
       (AlgebraicStacks.continuous_chartPointMap B S hS U 𝒴 g)
       (AlgebraicStacks.surjective_chartPointMap B S hS U 𝒴 g hgSurj) hfin).1
-  · have hsize : V.toScheme.size < B.cutoff :=
+  · have hsize : (AlgebraicGeometry.Scheme.size V.toScheme) < B.cutoff :=
       (Scheme.size_coe_opens_le _ V).trans_lt U.left.property
     let i : B.obj hsize ⟶ U.left := B.inclusion.preimage V.ι
     let W : BigFppfOver B S hS := Over.mk (i ≫ U.hom)
@@ -189,7 +191,7 @@ theorem forall_smooth_chart_iff_finite_irreducibleComponents
       change CompactSpace V.toScheme
       exact isCompact_iff_compactSpace.mp (by simpa using hV)
     have hjEtale : (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map j) :=
       (Space.presheaf_yoneda_map_etale_iff B S hS j).2
         (by rw [hj]; exact AlgebraicGeometry.Etale.instOfIsOpenImmersion V.ι)
@@ -210,3 +212,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

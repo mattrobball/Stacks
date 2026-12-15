@@ -32,19 +32,21 @@ spaces. The algebraicity of `Curves` is Stacks 0D5A,
 * [Stacks Project, Tag 0DSW](https://stacks.math.columbia.edu/tag/0DSW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.curvesSmall
+open scoped _root_.AlgebraicGeometry
 
 open Deformation Deformation.Examples
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
-variable {k : Type u} [Field k] (X : Over (Spec (.of k))) [IsProper X.hom]
-  (hk : B.Contains (Spec (.of k))) (hdim : topologicalKrullDim X.left ≤ 1)
+variable {k : Type u} [Field k] (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom]
+  (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (hdim : topologicalKrullDim X.left ≤ 1)
 
 /-- Let `X` be a proper scheme of dimension at most one over a field `k`, and `x : Spec k → Curves`
 the point of the algebraic stack of curves classifying it. The following are equivalent:
@@ -64,7 +66,7 @@ theorem tfae_curvesDMLocus_unramified_derivations :
               (curveFieldPoint X hk hdim (curvesFiberedCategory_isAlgebraicStack.{u, w} B hZ)))
             (Stack.isAlgebraicSpace_automorphismGroupSpaceOverField B integerBase hZ _
               (curveFieldPoint X hk hdim (curvesFiberedCategory_isAlgebraicStack B hZ))) ∧
-          Space.dimension B (Spec (.of k)) hk
+          Space.dimension B (AlgebraicGeometry.Spec (.of k)) hk
             (Stack.automorphismGroupSpaceOverField B integerBase hZ _
               (curveFieldPoint X hk hdim (curvesFiberedCategory_isAlgebraicStack.{u, w} B hZ)))
             (Stack.isAlgebraicSpace_automorphismGroupSpaceOverField B integerBase hZ _
@@ -79,3 +81,4 @@ theorem tfae_curvesDMLocus_unramified_derivations :
 end AlgebraicGeometry.curvesSmall
 
 end
+end Stacks

@@ -60,13 +60,15 @@ chart lying over `U`.
 * [Stacks Project, Tag 01QX](https://stacks.math.columbia.edu/tag/01QX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Global sections of open subschemes -/
 
@@ -74,32 +76,32 @@ namespace AlgebraicGeometry
 function along the inclusion of a smaller open subscheme is restricting the corresponding
 section.  This is the naturality of `AlgebraicGeometry.Scheme.restrictFunctorΓ`, read through
 `AlgebraicGeometry.Scheme.Opens.topIso`. -/
-theorem homOfLE_appTop_comp_topIso_hom {Z : Scheme.{u}} {V W : Z.Opens} (h : W ≤ V) :
+theorem homOfLE_appTop_comp_topIso_hom {Z : AlgebraicGeometry.Scheme.{u}} {V W : Z.Opens} (h : W ≤ V) :
     (Z.homOfLE h).appTop ≫ W.topIso.hom =
       V.topIso.hom ≫ Z.presheaf.map (homOfLE h).op :=
-  Scheme.restrictFunctorΓ.hom.naturality (X := op V) (Y := op W) (homOfLE h).op
+  AlgebraicGeometry.Scheme.restrictFunctorΓ.hom.naturality (X := op V) (Y := op W) (homOfLE h).op
 
 /-- **The comparison `Γ(V, ⊤) ≅ Γ(Z, V)` turns the restriction of a morphism to a pair of
 opens into the induced map on sections.**  This is
 `AlgebraicGeometry.Scheme.Hom.resLE_app_top` with the inverse comparison moved to the other
 side. -/
-theorem resLE_appTop_comp_topIso_hom {Y Z : Scheme.{u}} (g : Y ⟶ Z) {V : Z.Opens}
+theorem resLE_appTop_comp_topIso_hom {Y Z : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ Z) {V : Z.Opens}
     {W : Y.Opens} (h : W ≤ g ⁻¹ᵁ V) :
     (g.resLE V W h).appTop ≫ W.topIso.hom = V.topIso.hom ≫ g.appLE V W h := by
-  rw [Scheme.Hom.appTop, Scheme.Hom.resLE_app_top]
+  rw [AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Hom.resLE_app_top]
   simp only [Category.assoc, Iso.inv_hom_id, Category.comp_id]
 
 /-- **The inclusion of the whole of a scheme as an open subscheme induces, on global
 functions, the inverse of the comparison `Γ(⊤, ⊤) ≅ Γ(Z, ⊤)`.** -/
-theorem appTop_ι_top {Z : Scheme.{u}} :
+theorem appTop_ι_top {Z : AlgebraicGeometry.Scheme.{u}} :
     (⊤ : Z.Opens).ι.appTop = (⊤ : Z.Opens).topIso.inv := by
-  rw [Scheme.Hom.appTop, Scheme.Opens.ι_app, Scheme.Opens.topIso_inv]
+  rw [AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Opens.ι_app, AlgebraicGeometry.Scheme.Opens.topIso_inv]
   exact congrArg Z.presheaf.map (Subsingleton.elim _ _)
 
 
 /-- **A scheme over another is covered by affine opens each lying inside an affine open of the
 target.**  The family is indexed by the points of the source. -/
-theorem exists_affineOpens_le_preimage {Y Z : Scheme.{u}} (g : Y ⟶ Z) :
+theorem exists_affineOpens_le_preimage {Y Z : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ Z) :
     ∃ (W : Y → Y.affineOpens) (V : Y → Z.affineOpens),
       (∀ x, (W x).val ≤ g ⁻¹ᵁ (V x).val) ∧ ⨆ x, (W x).val = ⊤ := by
   have hV : ∀ x : Y, ∃ V : Z.affineOpens, g.base x ∈ V.val := fun x => by
@@ -119,7 +121,7 @@ theorem exists_affineOpens_le_preimage {Y Z : Scheme.{u}} (g : Y ⟶ Z) :
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Open subobjects of the site -/
 
@@ -158,7 +160,7 @@ theorem exists_openChartHom_resLE {A A' : SmallEtale B S hS F} (m : A' ⟶ A)
   have hover : ψ ≫ B.inclusion.map ((SmallEtale.toOver B S hS F).obj A).hom =
       B.inclusion.map ((SmallEtale.toOver B S hS F).obj A').hom :=
     congrArg (fun q => B.inclusion.map q) (Over.w ((SmallEtale.toOver B S hS F).map m))
-  have key : ψ.resLE V W h ≫ V.ι = W.ι ≫ ψ := Scheme.Hom.resLE_comp_ι ψ h
+  have key : ψ.resLE V W h ≫ V.ι = W.ι ≫ ψ := AlgebraicGeometry.Scheme.Hom.resLE_comp_ι ψ h
   obtain ⟨n, hn⟩ := BigFppfOver.exists_hom_of_comp_eq B S hS (X := openSub _ W)
     (Y := openSub _ V) (ψ.resLE V W h) (by
       rw [inclusion_map_openSub_hom, inclusion_map_openSub_hom]
@@ -237,8 +239,8 @@ carries the ideal of sections onto the ideal of sections.** -/
 theorem chartIdeal_map_of_isCartesianOnAffineCharts
     (hN : IsCartesianOnAffineCharts N.toSheafOfModules)
     {A A' : SmallEtale B S hS X.obj}
-    (hA : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A))
-    (hA' : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A'))
+    (hA : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A))
+    (hA' : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A'))
     (m : A' ⟶ A) :
     Ideal.map (chartRestrict (hF := X.property) m) (chartIdeal B S hS X N A) =
       chartIdeal B S hS X N A' :=
@@ -264,7 +266,7 @@ theorem openChartIdeal_map_of_chartHom
     (hN : IsCartesianOnAffineCharts N.toSheafOfModules)
     {A A' : SmallEtale B S hS X.obj}
     {V : (chartScheme A).Opens} {W : (chartScheme A').Opens}
-    (hV : IsAffineOpen V) (hW : IsAffineOpen W)
+    (hV : AlgebraicGeometry.IsAffineOpen V) (hW : AlgebraicGeometry.IsAffineOpen W)
     (n : openChart B S hS X.obj A' W ⟶ openChart B S hS X.obj A V)
     (ρ : Γ(chartScheme A, V) ⟶ Γ(chartScheme A', W))
     (hcomm : ((BigFppfOver.toScheme B S hS).map
@@ -272,9 +274,9 @@ theorem openChartIdeal_map_of_chartHom
       V.topIso.hom ≫ ρ) :
     Ideal.map ρ.hom (openChartIdeal B S hS X N A V) =
       openChartIdeal B S hS X N A' W := by
-  have hVa : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj
+  have hVa : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj
       (openChart B S hS X.obj A V)) := hV
-  have hWa : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj
+  have hWa : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj
       (openChart B S hS X.obj A' W)) := hW
   have hρ : (CommRingCat.Hom.hom ρ).comp (openChartTopRingHom B S hS X A V)
       = (openChartTopRingHom B S hS X A' W).comp (chartRestrict (hF := X.property) n) :=
@@ -288,7 +290,7 @@ theorem openChartIdeal_map_of_chartHom
 `AlgebraicGeometry.Space.openChartIdeal` onto the ideal there.** -/
 theorem openChartIdeal_map_presheaf_map
     (hN : IsCartesianOnAffineCharts N.toSheafOfModules) (A : SmallEtale B S hS X.obj)
-    {V W : (chartScheme A).Opens} (hV : IsAffineOpen V) (hW : IsAffineOpen W)
+    {V W : (chartScheme A).Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hW : AlgebraicGeometry.IsAffineOpen W)
     (h : W ≤ V) :
     Ideal.map ((chartScheme A).presheaf.map (homOfLE h).op).hom
         (openChartIdeal B S hS X N A V) =
@@ -305,7 +307,7 @@ theorem openChartIdeal_map_appLE
     (hN : IsCartesianOnAffineCharts N.toSheafOfModules)
     {A A' : SmallEtale B S hS X.obj} (m : A' ⟶ A)
     {V : (chartScheme A).Opens} {W : (chartScheme A').Opens}
-    (hV : IsAffineOpen V) (hW : IsAffineOpen W)
+    (hV : AlgebraicGeometry.IsAffineOpen V) (hW : AlgebraicGeometry.IsAffineOpen W)
     (h : W ≤ (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X.obj).map m) ⁻¹ᵁ V) :
     Ideal.map (((BigFppfOver.toScheme B S hS).map
           ((SmallEtale.toOver B S hS X.obj).map m)).appLE V W h).hom
@@ -357,8 +359,8 @@ theorem comap_idealSheafDataOfChart
       ideal_idealSheafDataOfChart, ideal_idealSheafDataOfChart]
     exact openChartIdeal_map_appLE B S hS X N hN m (V x).property (W x).property (hle x)
   exact le_antisymm
-    (Scheme.IdealSheafData.le_of_iSup_eq_top W hsup fun x => (key x).le)
-    (Scheme.IdealSheafData.le_of_iSup_eq_top W hsup fun x => (key x).ge)
+    (AlgebraicGeometry.Scheme.IdealSheafData.le_of_iSup_eq_top W hsup fun x => (key x).le)
+    (AlgebraicGeometry.Scheme.IdealSheafData.le_of_iSup_eq_top W hsup fun x => (key x).ge)
 
 
 /-! ### The closed subscheme cut out on an affine chart -/
@@ -368,13 +370,13 @@ theorem comap_idealSheafDataOfChart
 ideals.** -/
 theorem ker_appTop_subschemeι_idealSheafDataOfChart
     (hN : IsCartesianOnAffineCharts N.toSheafOfModules) (A : SmallEtale B S hS X.obj)
-    (hA : IsAffine (chartScheme A)) :
+    (hA : AlgebraicGeometry.IsAffine (chartScheme A)) :
     RingHom.ker ((idealSheafDataOfChart B S hS X N hN A).subschemeι.appTop).hom =
       chartIdeal B S hS X N A := by
-  have hT : IsAffineOpen (⊤ : (chartScheme A).Opens) := isAffineOpen_top _
-  have hTa : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj
+  have hT : AlgebraicGeometry.IsAffineOpen (⊤ : (chartScheme A).Opens) := AlgebraicGeometry.isAffineOpen_top _
+  have hTa : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj
       (openChart B S hS X.obj A ⊤)) := hT
-  have hAa : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙
+  have hAa : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙
     BigFppfOver.toScheme B S hS).obj A) := hA
   have hring : ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X.obj).map
         (openChartInclusion B S hS X.obj A ⊤))).appTop ≫
@@ -386,7 +388,7 @@ theorem ker_appTop_subschemeι_idealSheafDataOfChart
     (openChartInclusion B S hS X.obj A ⊤)
   have hker : RingHom.ker ((idealSheafDataOfChart B S hS X N hN A).subschemeι.appTop).hom =
       (idealSheafDataOfChart B S hS X N hN A).ideal ⟨⊤, hT⟩ :=
-    Scheme.IdealSheafData.ker_subschemeι_app _ ⟨⊤, hT⟩
+    AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι_app _ ⟨⊤, hT⟩
   rw [hker,
     ideal_idealSheafDataOfChart, openChartIdeal, ← hcart, Ideal.map_map,
     show (openChartTopRingHom B S hS X A ⊤).comp
@@ -400,19 +402,19 @@ section Chart
 
 variable {U : BigFppfOver B S hS} {φ : yoneda.obj U ⟶ X.obj}
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) φ)
     (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
 
 include hs he in
 /-- The source leg of the relation `R = U ×_X U` of a chart is étale, for *the* presentation
 of the relation that `AlgebraicGeometry.Space.atlasRelation` uses — which is the one chosen by
 the surjectivity hypothesis, not by the étaleness hypothesis. -/
 theorem etale_toScheme_map_atlasRelationSource :
-    Etale ((BigFppfOver.toScheme B S hS).map (atlasRelationSource B S hS hs)) := by
-  have hRI : MorphismProperty.RespectsIso (@Etale.{u}) :=
-    MorphismProperty.IsStableUnderBaseChange.respectsIso (P := @Etale.{u})
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (atlasRelationSource B S hS hs)) := by
+  have hRI : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u}) :=
+    MorphismProperty.IsStableUnderBaseChange.respectsIso (P := @AlgebraicGeometry.Etale.{u})
   exact property_snd_of_isPullback B S hS hs.rep (he.rep.isPullback φ) (he.property_snd φ)
 
 include hs he in
@@ -420,7 +422,7 @@ include hs he in
 of `X` through its source leg. -/
 theorem presheaf_etale_atlasRelation :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
         (yoneda.map (atlasRelationSource B S hS hs) ≫ φ) :=
   etale_comp_of_scheme B S hS (atlasRelationSource B S hS hs) φ
@@ -439,7 +441,7 @@ theorem exists_idealSheafData_of_isCartesianOnAffineCharts
     ∃ J : ((BigFppfOver.toScheme B S hS).obj U).IdealSheafData,
       ∃ _ : IsInvariantSubscheme B S hS hs (Subobject.mk J.subschemeι),
         ∀ A : SmallEtale B S hS X.obj,
-          IsAffine ((BigFppfOver.toScheme B S hS).obj
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
             ((SmallEtale.toOver B S hS X.obj).obj A)) →
           ∀ m : A ⟶ (⟨CostructuredArrow.mk φ, he⟩ : SmallEtale B S hS X.obj),
             RingHom.ker ((J.comap ((BigFppfOver.toScheme B S hS).map
@@ -474,3 +476,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

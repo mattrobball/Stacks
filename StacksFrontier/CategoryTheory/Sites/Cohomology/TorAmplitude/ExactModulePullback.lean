@@ -77,26 +77,26 @@ namespace Stacks.SheafOfModules.DerivedTensorProduct
 -- sheaf-condition composition that `AlgebraicGeometry.SheafOfModules.IsFlat` is stated through.
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable {X : RingedSite.{u, v, max u v}} {X' : RingedSite.{u', v', max u v}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, max u v}} {X' : AlgebraicGeometry.RingedSite.{u', v', max u v}}
   [HasSheafify X.J AddCommGrpCat.{max u v}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
   [HasSheafify X'.J AddCommGrpCat.{max u v}]
   [X'.J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
-  [HasDerivedCategory.{d} (RingedSite.Modules.{u, v, max u v} X)]
-  [HasDerivedCategory.{d'} (RingedSite.Modules.{u', v', max u v} X')]
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} X)]
+  [HasDerivedCategory.{d'} (AlgebraicGeometry.RingedSite.Modules.{u', v', max u v} X')]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, max u v, max u v, max u v} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, max u v, max u v, max u v}
     X.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, v, max u v} X) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u', v', max u v, max u v, max u v} X'.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u', v', max u v, max u v, max u v}
     X'.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u', v', max u v} X') ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u', v', max u v} X') ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor X'.O)
       (ComplexShape.up ℤ)]
-  (P : RingedSite.Modules.{u, v, max u v} X ⥤ RingedSite.Modules.{u', v', max u v} X')
+  (P : AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} X ⥤ AlgebraicGeometry.RingedSite.Modules.{u', v', max u v} X')
   [P.Additive] [PreservesFiniteLimits P] [PreservesFiniteColimits P]
   (T : DerivedTensorProduct.{u, v, max u v, d} X)
   (T' : DerivedTensorProduct.{u', v', max u v, d'} X')
@@ -105,7 +105,7 @@ variable {X : RingedSite.{u, v, max u v}} {X' : RingedSite.{u', v', max u v}}
 
 section Preservation
 
-variable (hPflat : ∀ M : RingedSite.Modules.{u, v, max u v} X,
+variable (hPflat : ∀ M : AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} X,
   AlgebraicGeometry.SheafOfModules.IsFlat.{v, u, max u v, max u v} (O := X.O) M →
     AlgebraicGeometry.SheafOfModules.IsFlat.{v', u', max u v, max u v} (O := X'.O) (P.obj M))
 
@@ -118,7 +118,7 @@ Stacks 08G1 represents `E` by a complex `K` of flat `O`-modules concentrated in 
 additive, and represents `LP E` since `P` is exact; the direction of Stacks 08G1 which takes no
 input concludes. -/
 theorem hasTorAmplitude_mapDerivedCategory_of_le
-    (E : RingedSite.DerivedModules.{u, v, max u v, d} X) (a b : ℤ) (hab : a ≤ b)
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, max u v, d} X) (a b : ℤ) (hab : a ≤ b)
     (hamp : HasTorAmplitude T E a b) :
     HasTorAmplitude T' (P.mapDerivedCategory.obj E) a b := by
   obtain ⟨K, hflat, hzero, ⟨e⟩⟩ := exists_flatRepresentative_of_hasTorAmplitude T E a b hab hamp
@@ -135,7 +135,7 @@ vanish in *every* degree, so `E` has Tor amplitude in the one-point interval `[i
 for whichever degree `i` is being examined, and
 `hasTorAmplitude_mapDerivedCategory_of_le` applies there. -/
 theorem hasTorAmplitude_mapDerivedCategory
-    (E : RingedSite.DerivedModules.{u, v, max u v, d} X) (a b : ℤ)
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, max u v, d} X) (a b : ℤ)
     (hamp : HasTorAmplitude T E a b) :
     HasTorAmplitude T' (P.mapDerivedCategory.obj E) a b := by
   by_cases hab : a ≤ b
@@ -150,7 +150,7 @@ include hPflat in
 /-- **Finite Tor dimension is preserved by an exact functor of modules which preserves
 flatness**: an interval containing the Tor amplitude of `E` contains that of `LP E`. -/
 theorem hasFiniteTorDimension_mapDerivedCategory
-    (E : RingedSite.DerivedModules.{u, v, max u v, d} X) (h : HasFiniteTorDimension T E) :
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, max u v, d} X) (h : HasFiniteTorDimension T E) :
     HasFiniteTorDimension T' (P.mapDerivedCategory.obj E) := by
   obtain ⟨a, b, hamp⟩ := h
   exact ⟨a, b, hasTorAmplitude_mapDerivedCategory P T T' hPflat E a b hamp⟩
@@ -161,14 +161,14 @@ end Preservation
 
 section Reflection
 
-variable (hPzero : ∀ M : RingedSite.Modules.{u, v, max u v} X, IsZero (P.obj M) → IsZero M)
-  (hPtensor : ∀ (E : RingedSite.DerivedModules.{u, v, max u v, d} X)
-      (F : RingedSite.Modules.{u, v, max u v} X),
+variable (hPzero : ∀ M : AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} X, IsZero (P.obj M) → IsZero M)
+  (hPtensor : ∀ (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, max u v, d} X)
+      (F : AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} X),
     (T'.tensor.obj (P.mapDerivedCategory.obj E)).obj
-        ((DerivedCategory.singleFunctor (RingedSite.Modules.{u', v', max u v} X') 0).obj
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.RingedSite.Modules.{u', v', max u v} X') 0).obj
           (P.obj F)) ≅
       P.mapDerivedCategory.obj ((T.tensor.obj E).obj
-        ((DerivedCategory.singleFunctor (RingedSite.Modules.{u, v, max u v} X) 0).obj F)))
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} X) 0).obj F)))
 
 include hPzero hPtensor in
 /-- **Tor amplitude in `[a, b]` is reflected by an exact functor of modules which reflects zero
@@ -179,23 +179,23 @@ degree `i` is `P` applied to the cohomology of `E ⊗^L F[0]` in degree `i`, exa
 commuting with the homology of the derived category.  Vanishing of the former therefore forces
 vanishing of the latter. -/
 theorem hasTorAmplitude_of_mapDerivedCategory
-    (E : RingedSite.DerivedModules.{u, v, max u v, d} X) (a b : ℤ)
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, max u v, d} X) (a b : ℤ)
     (hamp : HasTorAmplitude T' (P.mapDerivedCategory.obj E) a b) :
     HasTorAmplitude T E a b := by
   intro F i hi
   refine hPzero _ ?_
   refine ((hamp (P.obj F) i hi).of_iso
-    ((DerivedCategory.homologyFunctor (RingedSite.Modules.{u', v', max u v} X') i).mapIso
+    ((DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u', v', max u v} X') i).mapIso
       (hPtensor E F).symm)).of_iso ?_
-  exact ((P.mapDerivedCategoryHomologyIso i).app
+  exact (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso P i)).app
     ((T.tensor.obj E).obj
-      ((DerivedCategory.singleFunctor (RingedSite.Modules.{u, v, max u v} X) 0).obj F))).symm
+      ((DerivedCategory.singleFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} X) 0).obj F))).symm
 
 include hPzero hPtensor in
 /-- **Finite Tor dimension is reflected** under the hypotheses of
 `hasTorAmplitude_of_mapDerivedCategory`. -/
 theorem hasFiniteTorDimension_of_mapDerivedCategory
-    (E : RingedSite.DerivedModules.{u, v, max u v, d} X)
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, max u v, d} X)
     (h : HasFiniteTorDimension T' (P.mapDerivedCategory.obj E)) :
     HasFiniteTorDimension T E := by
   obtain ⟨a, b, hamp⟩ := h
@@ -207,24 +207,24 @@ end Reflection
 
 section Iff
 
-variable (hPflat : ∀ M : RingedSite.Modules.{u, v, max u v} X,
+variable (hPflat : ∀ M : AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} X,
     AlgebraicGeometry.SheafOfModules.IsFlat.{v, u, max u v, max u v} (O := X.O) M →
       AlgebraicGeometry.SheafOfModules.IsFlat.{v', u', max u v, max u v} (O := X'.O) (P.obj M))
-  (hPzero : ∀ M : RingedSite.Modules.{u, v, max u v} X, IsZero (P.obj M) → IsZero M)
-  (hPtensor : ∀ (E : RingedSite.DerivedModules.{u, v, max u v, d} X)
-      (F : RingedSite.Modules.{u, v, max u v} X),
+  (hPzero : ∀ M : AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} X, IsZero (P.obj M) → IsZero M)
+  (hPtensor : ∀ (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, max u v, d} X)
+      (F : AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} X),
     (T'.tensor.obj (P.mapDerivedCategory.obj E)).obj
-        ((DerivedCategory.singleFunctor (RingedSite.Modules.{u', v', max u v} X') 0).obj
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.RingedSite.Modules.{u', v', max u v} X') 0).obj
           (P.obj F)) ≅
       P.mapDerivedCategory.obj ((T.tensor.obj E).obj
-        ((DerivedCategory.singleFunctor (RingedSite.Modules.{u, v, max u v} X) 0).obj F)))
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} X) 0).obj F)))
 
 include hPflat hPzero hPtensor in
 /-- **Tor amplitude in `[a, b]` holds for `E` exactly when it holds for `LP E`**, for an exact
 functor of modules which preserves flatness, reflects zero objects and is compatible with the
 two derived tensor products. -/
 theorem hasTorAmplitude_mapDerivedCategory_iff
-    (E : RingedSite.DerivedModules.{u, v, max u v, d} X) (a b : ℤ) :
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, max u v, d} X) (a b : ℤ) :
     HasTorAmplitude T E a b ↔ HasTorAmplitude T' (P.mapDerivedCategory.obj E) a b :=
   ⟨hasTorAmplitude_mapDerivedCategory P T T' hPflat E a b,
     hasTorAmplitude_of_mapDerivedCategory P T T' hPzero hPtensor E a b⟩
@@ -233,7 +233,7 @@ include hPflat hPzero hPtensor in
 /-- **Finite Tor dimension holds for `E` exactly when it holds for `LP E`**, under the
 hypotheses of `hasTorAmplitude_mapDerivedCategory_iff`. -/
 theorem hasFiniteTorDimension_mapDerivedCategory_iff
-    (E : RingedSite.DerivedModules.{u, v, max u v, d} X) :
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, max u v, d} X) :
     HasFiniteTorDimension T E ↔ HasFiniteTorDimension T' (P.mapDerivedCategory.obj E) :=
   ⟨hasFiniteTorDimension_mapDerivedCategory P T T' hPflat E,
     hasFiniteTorDimension_of_mapDerivedCategory P T T' hPzero hPtensor E⟩

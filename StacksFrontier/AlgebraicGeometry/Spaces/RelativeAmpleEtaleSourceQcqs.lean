@@ -36,27 +36,29 @@ surjective étale chart `yoneda V₀ ⟶ U` of the target, by Stacks 03KG and St
 * [Stacks Project, Tag 03KM](https://stacks.math.columbia.edu/tag/03KM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 private instance hasPullbacks_presheaf_relativeAmpleEtaleSourceQcqs
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 private instance (priority := high) hasPullback_presheaf_relativeAmpleEtaleSourceQcqs
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {U V X Y : AlgebraicSpaces B S hS} {f : X ⟶ U} {g : V ⟶ U} {f' : Y ⟶ V} {pr : Y ⟶ X}
 
 /-- The square of 0D35 read on presheaves, with its bottom edge replaced by the chart
@@ -78,15 +80,15 @@ theorem isPullback_chart_of_baseChange_etale (hsq : IsPullback pr f' f g)
 variable (hsq : IsPullback pr f' f g) {U₀ V₀ : BigFppfOver B S hS}
   (eU : U.obj ≅ yoneda.obj U₀) (eV : V.obj ≅ yoneda.obj V₀)
   (h₀ : V₀ ⟶ U₀) (hg : g.hom ≫ eU.hom = eV.hom ≫ yoneda.map h₀)
-  (hsurj : Surjective ((BigFppfOver.toScheme B S hS).map h₀))
-  (hetale : Etale ((BigFppfOver.toScheme B S hS).map h₀))
+  (hsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map h₀))
+  (hetale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map h₀))
   {N : Modules.{u, u} B S hS Y.obj Y.property} (hN : IsRelativelyAmple B S hS f' N)
 
 include hsurj in
 /-- The chart `yoneda V₀ ⟶ U` is surjective after every represented base change. -/
 theorem presheaf_surjective_chart_of_baseChange_etale :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)))
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)))
       (yoneda.map h₀ ≫ eU.inv) :=
   MorphismProperty.RespectsIso.postcomp _ eU.inv _
     ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ h₀).2 hsurj)
@@ -95,7 +97,7 @@ include hetale in
 /-- The chart `yoneda V₀ ⟶ U` is étale after every represented base change. -/
 theorem presheaf_etale_chart_of_baseChange_etale :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)))
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)))
       (yoneda.map h₀ ≫ eU.inv) :=
   MorphismProperty.RespectsIso.postcomp _ eU.inv _
     ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ h₀).2 hetale)
@@ -103,7 +105,7 @@ theorem presheaf_etale_chart_of_baseChange_etale :
 /-- The pullback of `f` along the chart `yoneda V₀ ⟶ U` is isomorphic to `Y` over `yoneda V₀`. -/
 private theorem exists_iso_pullback_chart_snd (hsq : IsPullback pr f' f g)
     (hg : g.hom ≫ eU.hom = eV.hom ≫ yoneda.map h₀) :
-    ∃ he : pullback f.hom (yoneda.map h₀ ≫ eU.inv) ≅ Y.obj,
+    ∃ he : Limits.pullback f.hom (yoneda.map h₀ ≫ eU.inv) ≅ Y.obj,
       he.hom ≫ (f'.hom ≫ eV.hom) = pullback.snd f.hom (yoneda.map h₀ ≫ eU.inv) :=
   have hpb := isPullback_chart_of_baseChange_etale hsq eU eV h₀ hg
   ⟨_, (IsPullback.of_hasPullback f.hom _).isoIsPullback_hom_snd _ _ hpb⟩
@@ -149,3 +151,4 @@ theorem isQuasiSeparated_of_isRelativelyAmple_baseChange_etale :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

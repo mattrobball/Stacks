@@ -167,9 +167,10 @@ section universe `u + 1`.  It is proved at module universe `u`, where `QCoh(𝒪
 * [Stacks Project, Tag 077A](https://stacks.math.columbia.edu/tag/077A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
@@ -177,7 +178,7 @@ namespace AlgebraicGeometry.FibredSite
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The inclusion `QCoh(𝒪_𝒳) ⥤ Mod(𝒪_𝒳)` of the quasi-coherent modules of **Stacks 06WG** into
 all modules on the associated fppf site, at the section universe `u + 1` in which the direct
@@ -275,7 +276,7 @@ namespace AlgebraicGeometry.Stack
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] {𝒴 : Type (u + 1)} [Category.{u} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p)
 
 /-- The associated fppf site of a category fibred in groupoids whose objects lie in `Type (u + 1)`
@@ -440,16 +441,16 @@ the source, which is the strictness the inverse image asks for. -/
 abbrev fppfQuasicoherentModulePullback :
     fppfQuasicoherentModules B S hS 𝒴 ⥤ fppfQuasicoherentModules B S hS 𝒳 :=
   quasicoherentModulePullback B S hS 𝒳.val.val.p 𝒴.val.val.p 𝒳.val.isFiberedInGroupoids
-    𝒴.val.isFiberedInGroupoids (CatFiberedInGroupoids.homFunctor g.hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p g.hom)
+    𝒴.val.isFiberedInGroupoids (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom)
 
 /-- **The quasi-coherent direct image `g_{QCoh,*} : QCoh(𝒪_𝒳) ⥤ QCoh(𝒪_𝒴)` of Stacks 077A for a
 1-morphism of algebraic stacks, at section universe `u + 1`.** -/
 abbrev fppfQuasicoherentPushforward :
     fppfQuasicoherentModules B S hS 𝒳 ⥤ fppfQuasicoherentModules B S hS 𝒴 :=
   quasicoherentPushforward B S hS 𝒳.val.val.p 𝒴.val.val.p 𝒳.val.isFiberedInGroupoids
-    𝒴.val.isFiberedInGroupoids (CatFiberedInGroupoids.homFunctor g.hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p g.hom) hclosed hwp hsep
+    𝒴.val.isFiberedInGroupoids (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom) hclosed hwp hsep
 
 /-- **The higher direct images `R^i g_{QCoh,*} : QCoh(𝒪_𝒳) ⥤ QCoh(𝒪_𝒴)` of Stacks 077A for a
 1-morphism of algebraic stacks, at section universe `u + 1`.**  This is the higher direct image
@@ -458,8 +459,8 @@ all of `Mod(𝒪_𝒴)`. -/
 abbrev fppfHigherDirectImageQuasicoherent (i : ℕ) :
     fppfQuasicoherentModules B S hS 𝒳 ⥤ fppfQuasicoherentModules B S hS 𝒴 :=
   higherDirectImageQuasicoherent B S hS 𝒳.val.val.p 𝒴.val.val.p 𝒳.val.isFiberedInGroupoids
-    𝒴.val.isFiberedInGroupoids (CatFiberedInGroupoids.homFunctor g.hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p g.hom) hclosed hwp hsep i
+    𝒴.val.isFiberedInGroupoids (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom) hclosed hwp hsep i
 
 /-- **`R^0 g_{QCoh,*} = g_{QCoh,*}`** for a 1-morphism of algebraic stacks. -/
 abbrev fppfHigherDirectImageQuasicoherentZeroIso :
@@ -467,9 +468,10 @@ abbrev fppfHigherDirectImageQuasicoherentZeroIso :
       fppfQuasicoherentPushforward B S hS g hclosed hwp hsep :=
   higherDirectImageQuasicoherentZeroIso B S hS 𝒳.val.val.p 𝒴.val.val.p
     𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor g.hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p g.hom) hclosed hwp hsep
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom) hclosed hwp hsep
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

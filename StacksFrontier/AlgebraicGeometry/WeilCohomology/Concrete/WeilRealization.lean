@@ -332,7 +332,7 @@ structure WeilRealization [CharZero F] where
   functor : ChowMotiveCat k ⥤ GradedObject ℤ (ModuleCat.{w} F)
   /-- `G` is a functor of symmetric monoidal categories. -/
   [braided : @Functor.Braided (ChowMotiveCat k) _ _ _ (GradedObject ℤ (ModuleCat.{w} F)) _ _
-    GradedObject.koszulBraidedCategory functor]
+    CategoryTheory.GradedObject.koszulBraidedCategory functor]
   /-- `G` is additive. -/
   [additive : functor.Additive]
   /-- `G` is `ℚ`-linear. -/
@@ -348,7 +348,7 @@ attribute [instance] WeilRealization.additive WeilRealization.linear
 
 /-- The monoidal structure on `G` underlying its braided structure. -/
 instance (G : WeilRealization k F) : G.functor.Monoidal :=
-  @Functor.Braided.toMonoidal _ _ _ _ _ _ _ GradedObject.koszulBraidedCategory G.functor G.braided
+  @Functor.Braided.toMonoidal _ _ _ _ _ _ _ CategoryTheory.GradedObject.koszulBraidedCategory G.functor G.braided
 
 /-- **An isomorphism of realizations**: a monoidal natural isomorphism `G ≅ G'`. -/
 structure Iso (G G' : WeilRealization k F) where

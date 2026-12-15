@@ -38,21 +38,23 @@ transport along the comparison; cohomology sheaves are compared by
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.PerfectApproximation
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The standard model of `D(𝒪_X)`, named so that it can be passed explicitly. -/
-abbrev standardModel (X : Scheme.{u}) : HasDerivedCategory.{u + 1} X.Modules :=
+abbrev standardModel (X : AlgebraicGeometry.Scheme.{u}) : HasDerivedCategory.{u + 1} X.Modules :=
   HasDerivedCategory.standard X.Modules
 
 /-- The cohomology sheaves of an object of `D(𝒪_X)` at the two models. -/
@@ -149,7 +151,7 @@ theorem isZero_stalk_homology_standard_iff (K : DerivedCategory X.Modules) (i : 
           K).val.presheaf) x) ↔
       IsZero (TopCat.Presheaf.stalk (X := X)
         (((DerivedCategory.homologyFunctor X.Modules i).obj K).val.presheaf) x) := by
-  have e := (Scheme.Modules.toPresheaf X ⋙
+  have e := (AlgebraicGeometry.Scheme.Modules.toPresheaf X ⋙
     TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).mapIso (homologyStandardIso K i)
   exact ⟨fun h => h.of_iso e, fun h => h.of_iso e.symm⟩
 
@@ -185,7 +187,7 @@ theorem approximationHolds_iff_locallySmall (T : Set X) (E : DerivedCategory X.M
       exact hepi
 
 /-- **The property of [Stacks, Tag 08EN] at the locally small model.** -/
-theorem hasApproximationByPerfectComplexes_iff_locallySmall (X : Scheme.{u}) :
+theorem hasApproximationByPerfectComplexes_iff_locallySmall (X : AlgebraicGeometry.Scheme.{u}) :
     HasApproximationByPerfectComplexes X ↔
       ∀ T : Set X, IsClosed T → IsRetrocompact Tᶜ → ∃ r : ℤ,
         ∀ (E : DerivedCategory X.Modules) (m : ℤ),
@@ -217,3 +219,4 @@ theorem hasApproximationByPerfectComplexes_iff_locallySmall (X : Scheme.{u}) :
 end AlgebraicGeometry.PerfectApproximation
 
 end
+end Stacks

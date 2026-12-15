@@ -117,7 +117,7 @@ variable {A : Type u} [Category.{v} A] {M : ℕ}
 /-- The action of a one-step extension on a morphism from an `M`-truncated object into degree
 `M + 1` is the face family, conjugated by the two object identifications of
 `ExtensionData.obj`. -/
-theorem ExtensionData.extend_map_homMk {Y : SimplicialObject.Truncated A M} (D : ExtensionData Y)
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.ExtensionData.extend_map_homMk {Y : SimplicialObject.Truncated A M} (D : Stacks.CategoryTheory.SimplicialObject.Truncated.ExtensionData Y)
     (x : SimplexCategory.Truncated M) (m : x.obj ⟶ ⦋M + 1⦌) :
     D.extend.map (ObjectProperty.homMk
         (X := (⟨x.obj, x.property.trans (Nat.le_succ M)⟩ : SimplexCategory.Truncated (M + 1)))
@@ -136,18 +136,18 @@ variable [∀ F : (SimplexCategory.Truncated M)ᵒᵖ ⥤ A,
 
 /-- Precomposing a morphism into the matching object before cutting out its face family is cutting
 out the face family of the composite. -/
-theorem comp_coskFace (Y : SimplicialObject.Truncated A M) {P Q : A} (s : Q ⟶ P)
-    (u : P ⟶ matchingObj Y) (x : SimplexCategory.Truncated M) (m : x.obj ⟶ ⦋M + 1⦌) :
-    s ≫ coskFace Y u x m = coskFace Y (s ≫ u) x m := by
-  simp only [coskFace, Category.assoc]
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.comp_coskFace (Y : SimplicialObject.Truncated A M) {P Q : A} (s : Q ⟶ P)
+    (u : P ⟶ Stacks.CategoryTheory.SimplicialObject.Truncated.matchingObj Y) (x : SimplexCategory.Truncated M) (m : x.obj ⟶ ⦋M + 1⦌) :
+    s ≫ Stacks.CategoryTheory.SimplicialObject.Truncated.coskFace Y u x m = Stacks.CategoryTheory.SimplicialObject.Truncated.coskFace Y (s ≫ u) x m := by
+  simp only [Stacks.CategoryTheory.SimplicialObject.Truncated.coskFace, Category.assoc]
 
 /-- The face family cut out by a morphism into the matching object is unchanged by transporting
 that morphism along an equality of truncated simplicial objects, up to the induced identification
 of the targets. -/
-theorem coskFace_comp_eqToHom {Y Y' : SimplicialObject.Truncated A M} (h : Y = Y') {P : A}
-    (u : P ⟶ matchingObj Y) (x : SimplexCategory.Truncated M) (m : x.obj ⟶ ⦋M + 1⦌) :
-    coskFace Y' (u ≫ eqToHom (congrArg matchingObj h)) x m
-      = coskFace Y u x m ≫ eqToHom (Functor.congr_obj h (op x)) := by
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.coskFace_comp_eqToHom {Y Y' : SimplicialObject.Truncated A M} (h : Y = Y') {P : A}
+    (u : P ⟶ Stacks.CategoryTheory.SimplicialObject.Truncated.matchingObj Y) (x : SimplexCategory.Truncated M) (m : x.obj ⟶ ⦋M + 1⦌) :
+    Stacks.CategoryTheory.SimplicialObject.Truncated.coskFace Y' (u ≫ eqToHom (congrArg Stacks.CategoryTheory.SimplicialObject.Truncated.matchingObj h)) x m
+      = Stacks.CategoryTheory.SimplicialObject.Truncated.coskFace Y u x m ≫ eqToHom (Functor.congr_obj h (op x)) := by
   subst h
   simp
 
@@ -156,11 +156,11 @@ the one cut out by a morphism `toMatching` into the matching object and the dege
 prescribed only along the epimorphisms out of `⦋M + 1⦌`. This is the shape in which the data of a
 one-step extension of a truncated hypercovering arises: `toMatching` is the covering of the
 matching object and `degenEpi` carries the degeneracies. -/
-structure CoskExtensionData (Y : SimplicialObject.Truncated A M) where
+structure _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.CoskExtensionData (Y : SimplicialObject.Truncated A M) where
   /-- The object sitting in degree `M + 1`. -/
   pt : A
   /-- The morphism to the matching object out of which the whole face family is cut. -/
-  toMatching : pt ⟶ matchingObj Y
+  toMatching : pt ⟶ Stacks.CategoryTheory.SimplicialObject.Truncated.matchingObj Y
   /-- The degeneracy data, prescribed only along the epimorphisms out of `⦋M + 1⦌`. -/
   degenEpi (x : SimplexCategory.Truncated M) (e : (⦋M + 1⦌ : SimplexCategory) ⟶ x.obj) [Epi e] :
     Y.obj (op x) ⟶ pt
@@ -171,7 +171,7 @@ structure CoskExtensionData (Y : SimplicialObject.Truncated A M) where
   /-- A face after a degeneracy along an epimorphism is computed inside `Y`. -/
   degenEpi_face (x y : SimplexCategory.Truncated M)
       (e : (⦋M + 1⦌ : SimplexCategory) ⟶ x.obj) [Epi e] (m : y.obj ⟶ ⦋M + 1⦌) :
-    degenEpi x e ≫ coskFace Y toMatching y m
+    degenEpi x e ≫ Stacks.CategoryTheory.SimplicialObject.Truncated.coskFace Y toMatching y m
       = Y.map (ObjectProperty.homMk (m ≫ e)).op
 
 namespace CoskExtensionData
@@ -180,11 +180,11 @@ variable {Y : SimplicialObject.Truncated A M}
 
 /-- The epimorphism-only one-step extension data underlying `CoskExtensionData`: the face family
 is the one cut out by `toMatching`, and its cone law is `coskFace_comp`. -/
-noncomputable def toEpiExtensionData (D : CoskExtensionData Y) : EpiExtensionData Y where
+noncomputable def _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.CoskExtensionData.toEpiExtensionData (D : Stacks.CategoryTheory.SimplicialObject.Truncated.CoskExtensionData Y) : Stacks.CategoryTheory.SimplicialObject.Truncated.EpiExtensionData Y where
   pt := D.pt
-  face := coskFace Y D.toMatching
+  face := Stacks.CategoryTheory.SimplicialObject.Truncated.coskFace Y D.toMatching
   degenEpi := D.degenEpi
-  face_comp := coskFace_comp Y D.toMatching
+  face_comp := Stacks.CategoryTheory.SimplicialObject.Truncated.coskFace_comp Y D.toMatching
   degenEpi_comp := D.degenEpi_comp
   degenEpi_face := D.degenEpi_face
 
@@ -194,8 +194,8 @@ degeneracies followed by `s`. In the one-step extension of a truncated hypercove
 degeneracy family is naturally built on the *degenerate part* `D.pt`, with `D.toMatching` the
 morphism recording the degeneracies, while the clause to be verified is about the *covering* `u`;
 this is what moves the data from the former to the latter. -/
-noncomputable def ofFac (D : CoskExtensionData Y) {P : A} (s : D.pt ⟶ P)
-    (u : P ⟶ matchingObj Y) (hsu : s ≫ u = D.toMatching) : CoskExtensionData Y where
+noncomputable def _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.CoskExtensionData.ofFac (D : Stacks.CategoryTheory.SimplicialObject.Truncated.CoskExtensionData Y) {P : A} (s : D.pt ⟶ P)
+    (u : P ⟶ Stacks.CategoryTheory.SimplicialObject.Truncated.matchingObj Y) (hsu : s ≫ u = D.toMatching) : Stacks.CategoryTheory.SimplicialObject.Truncated.CoskExtensionData Y where
   pt := P
   toMatching := u
   degenEpi x e := D.degenEpi x e ≫ s
@@ -204,7 +204,7 @@ noncomputable def ofFac (D : CoskExtensionData Y) {P : A} (s : D.pt ⟶ P)
     rw [D.degenEpi_comp x y e g, Category.assoc]
   degenEpi_face := by
     intro x y e _ m
-    rw [Category.assoc, comp_coskFace Y s u y m, hsu, D.degenEpi_face x y e m]
+    rw [Category.assoc, Stacks.CategoryTheory.SimplicialObject.Truncated.comp_coskFace Y s u y m, hsu, D.degenEpi_face x y e m]
 
 end CoskExtensionData
 
@@ -221,15 +221,15 @@ component of the canonical morphism from `D.extend` to the `M`-th coskeleton of 
 is `u`, conjugated by the identification of the degree-`M + 1` term of `D.extend` with `D.pt` and
 by the identification of the two matching objects coming from `ExtensionData.trunc_extend`. The
 cone legs of the matching object are jointly monic, so nothing is chosen here. -/
-theorem ExtensionData.truncCoskUnitTop_extend {Y : SimplicialObject.Truncated A M}
-    (D : ExtensionData Y) (u : D.pt ⟶ matchingObj Y)
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.ExtensionData.truncCoskUnitTop_extend {Y : SimplicialObject.Truncated A M}
+    (D : Stacks.CategoryTheory.SimplicialObject.Truncated.ExtensionData Y) (u : D.pt ⟶ Stacks.CategoryTheory.SimplicialObject.Truncated.matchingObj Y)
     (hface : ∀ (x : SimplexCategory.Truncated M) (m : x.obj ⟶ ⦋M + 1⦌),
-      D.face x m = coskFace Y u x m) :
-    truncCoskUnitTop (Nat.le_succ M) D.extend
+      D.face x m = Stacks.CategoryTheory.SimplicialObject.Truncated.coskFace Y u x m) :
+    Stacks.CategoryTheory.SimplicialObject.Truncated.truncCoskUnitTop (Nat.le_succ M) D.extend
       = eqToHom D.extend_obj_mk ≫ u
-        ≫ eqToHom (congrArg matchingObj D.trunc_extend.symm) := by
-  refine hom_ext_of_coskFace _ fun x m ↦ ?_
-  rw [coskFace_truncCoskUnitTop, ← comp_coskFace, coskFace_comp_eqToHom D.trunc_extend.symm u x m,
+        ≫ eqToHom (congrArg Stacks.CategoryTheory.SimplicialObject.Truncated.matchingObj D.trunc_extend.symm) := by
+  refine Stacks.CategoryTheory.SimplicialObject.Truncated.hom_ext_of_coskFace _ fun x m ↦ ?_
+  rw [Stacks.CategoryTheory.SimplicialObject.Truncated.coskFace_truncCoskUnitTop, ← Stacks.CategoryTheory.SimplicialObject.Truncated.comp_coskFace, Stacks.CategoryTheory.SimplicialObject.Truncated.coskFace_comp_eqToHom D.trunc_extend.symm u x m,
     D.extend_map_homMk x m, hface x m]
   rfl
 
@@ -237,11 +237,11 @@ theorem ExtensionData.truncCoskUnitTop_extend {Y : SimplicialObject.Truncated A 
 morphism from an `(M + 1)`-truncated simplicial object to the `n`-th coskeleton of its
 `n`-truncation gives the canonical morphism of its `M`-truncation. Both sides lift the identity
 through the same right Kan extension. -/
-theorem trunc_map_truncCoskUnit {n M : ℕ} (hnM : n ≤ M) (hM : M ≤ M + 1) (hn : n ≤ M + 1)
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.trunc_map_truncCoskUnit {n M : ℕ} (hnM : n ≤ M) (hM : M ≤ M + 1) (hn : n ≤ M + 1)
     (Z : SimplicialObject.Truncated A (M + 1)) :
-    (Truncated.trunc A (M + 1) M hM).map (truncCoskUnit hn Z)
-      = truncCoskUnit hnM ((Truncated.trunc A (M + 1) M hM).obj Z) := by
-  have := isRightKanExtension_truncation_cosk hnM
+    (Truncated.trunc A (M + 1) M hM).map (Stacks.CategoryTheory.SimplicialObject.Truncated.truncCoskUnit hn Z)
+      = Stacks.CategoryTheory.SimplicialObject.Truncated.truncCoskUnit hnM ((Truncated.trunc A (M + 1) M hM).obj Z) := by
+  have := Stacks.CategoryTheory.SimplicialObject.Truncated.isRightKanExtension_truncation_cosk hnM
     ((Truncated.trunc A M n hnM).obj ((Truncated.trunc A (M + 1) M hM).obj Z))
   refine Functor.hom_ext_of_isRightKanExtension
     (L := (SimplexCategory.Truncated.incl n M hnM).op)
@@ -249,30 +249,30 @@ theorem trunc_map_truncCoskUnit {n M : ℕ} (hnM : n ≤ M) (hM : M ≤ M + 1) (
       ((Truncated.trunc A M n hnM).obj ((Truncated.trunc A (M + 1) M hM).obj Z)))
     ((SimplexCategory.Truncated.inclusion n).op.ranCounit.app
       ((Truncated.trunc A M n hnM).obj ((Truncated.trunc A (M + 1) M hM).obj Z))) _ _ ?_
-  rw [truncCoskUnit_fac hnM]
-  exact truncCoskUnit_fac hn Z
+  rw [Stacks.CategoryTheory.SimplicialObject.Truncated.truncCoskUnit_fac hnM]
+  exact Stacks.CategoryTheory.SimplicialObject.Truncated.truncCoskUnit_fac hn Z
 
 /-- The componentwise form of `trunc_map_truncCoskUnit` at an `M`-truncated object. -/
-theorem truncCoskUnit_app_trunc {n M : ℕ} (hnM : n ≤ M) (hM : M ≤ M + 1) (hn : n ≤ M + 1)
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.truncCoskUnit_app_trunc {n M : ℕ} (hnM : n ≤ M) (hM : M ≤ M + 1) (hn : n ≤ M + 1)
     (Z : SimplicialObject.Truncated A (M + 1)) (x : SimplexCategory.Truncated M) :
-    (truncCoskUnit hn Z).app (op ⟨x.obj, x.property.trans hM⟩)
-      = (truncCoskUnit hnM ((Truncated.trunc A (M + 1) M hM).obj Z)).app (op x) :=
-  congrArg (fun t ↦ NatTrans.app t (op x)) (trunc_map_truncCoskUnit hnM hM hn Z)
+    (Stacks.CategoryTheory.SimplicialObject.Truncated.truncCoskUnit hn Z).app (op ⟨x.obj, x.property.trans hM⟩)
+      = (Stacks.CategoryTheory.SimplicialObject.Truncated.truncCoskUnit hnM ((Truncated.trunc A (M + 1) M hM).obj Z)).app (op x) :=
+  congrArg (fun t ↦ NatTrans.app t (op x)) (Stacks.CategoryTheory.SimplicialObject.Truncated.trunc_map_truncCoskUnit hnM hM hn Z)
 
 /-- `truncCoskUnit_app_trunc` with the `M`-truncation of `Z` identified with a given `M`-truncated
 simplicial object. This is the form a consumer of `ExtensionData.trunc_extend` uses: the
 identification is an equality of functors, so both the source and the target of the component have
 to be transported. -/
-theorem truncCoskUnit_app_eq_of_trunc_eq {n M : ℕ} (hnM : n ≤ M) (hM : M ≤ M + 1) (hn : n ≤ M + 1)
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Truncated.truncCoskUnit_app_eq_of_trunc_eq {n M : ℕ} (hnM : n ≤ M) (hM : M ≤ M + 1) (hn : n ≤ M + 1)
     (Z : SimplicialObject.Truncated A (M + 1)) {Y : SimplicialObject.Truncated A M}
     (hY : (Truncated.trunc A (M + 1) M hM).obj Z = Y) (x : SimplexCategory.Truncated M) :
-    (truncCoskUnit hn Z).app (op ⟨x.obj, x.property.trans hM⟩)
+    (Stacks.CategoryTheory.SimplicialObject.Truncated.truncCoskUnit hn Z).app (op ⟨x.obj, x.property.trans hM⟩)
       = eqToHom (Functor.congr_obj hY (op x))
-        ≫ (truncCoskUnit hnM Y).app (op x)
+        ≫ (Stacks.CategoryTheory.SimplicialObject.Truncated.truncCoskUnit hnM Y).app (op x)
         ≫ eqToHom (Functor.congr_obj (congrArg (fun W ↦ (Truncated.cosk n ⋙ truncation M).obj
             ((Truncated.trunc A M n hnM).obj W)) hY) (op x)).symm := by
   subst hY
-  rw [truncCoskUnit_app_trunc hnM hM hn Z x]
+  rw [Stacks.CategoryTheory.SimplicialObject.Truncated.truncCoskUnit_app_trunc hnM hM hn Z x]
   simp only [eqToHom_refl, Category.id_comp, Category.comp_id]
   rfl
 
@@ -282,7 +282,7 @@ end CategoryTheory.SimplicialObject.Truncated
 
 namespace Stacks.CategoryTheory.Hypercovering
 
-open CategoryTheory.SimplicialObject.Truncated
+open _root_.CategoryTheory.SimplicialObject.Truncated
 
 variable {C : Type u} [Category.{v} C] [HasPullbacks C]
 
@@ -322,10 +322,10 @@ coskeleton commutes with truncation, and the clause in degree `M + 1` is the hyp
 because the canonical morphism of the extension *is* `u` there. -/
 theorem isTruncatedHypercoveringOver_extend (J : Pretopology C) (B : Set C)
     {X : C} {M : ℕ} {Y : SimplicialObject.Truncated (FormalCoproduct.{w} (Over X)) M}
-    (hY : IsTruncatedHypercoveringOver.{w} J B M Y) (D : ExtensionData Y)
-    (u : D.pt ⟶ matchingObj Y)
+    (hY : IsTruncatedHypercoveringOver.{w} J B M Y) (D : SimplicialObject.Truncated.ExtensionData Y)
+    (u : D.pt ⟶ SimplicialObject.Truncated.matchingObj Y)
     (hface : ∀ (x : SimplexCategory.Truncated M) (m : x.obj ⟶ ⦋M + 1⦌),
-      D.face x m = coskFace Y u x m)
+      D.face x m = SimplicialObject.Truncated.coskFace Y u x m)
     (hBD : ∀ i : D.pt.I, (D.pt.obj i).left ∈ B) (hu : IsCoveringOver J u) :
     IsTruncatedHypercoveringOver.{w} J B (M + 1) D.extend := by
   refine ⟨?_, ?_, ?_⟩
@@ -338,13 +338,13 @@ theorem isTruncatedHypercoveringOver_extend (J : Pretopology C) (B : Set C)
   · intro n hn
     rcases Nat.lt_or_ge n M with hlt | hge
     · have hn' : n + 1 ≤ M := by omega
-      rw [truncCoskUnit_app_eq_of_trunc_eq (Nat.le_of_succ_le hn') (Nat.le_succ M)
+      rw [SimplicialObject.Truncated.truncCoskUnit_app_eq_of_trunc_eq (Nat.le_of_succ_le hn') (Nat.le_succ M)
         (Nat.le_of_succ_le hn) D.extend D.trunc_extend ⟨⦋n + 1⦌, hn'⟩]
       exact isCoveringOver_of_eq J _ _ (hY.2.2 n hn')
     · obtain rfl : M = n := by omega
-      have key : (truncCoskUnit (Nat.le_of_succ_le hn) D.extend).app (op ⟨⦋M + 1⦌, hn⟩)
+      have key : (SimplicialObject.Truncated.truncCoskUnit (Nat.le_of_succ_le hn) D.extend).app (op ⟨⦋M + 1⦌, hn⟩)
           = eqToHom D.extend_obj_mk ≫ u
-            ≫ eqToHom (congrArg matchingObj D.trunc_extend.symm) :=
+            ≫ eqToHom (congrArg SimplicialObject.Truncated.matchingObj D.trunc_extend.symm) :=
         D.truncCoskUnitTop_extend u hface
       rw [key]
       exact isCoveringOver_of_eq J _ _ hu
@@ -353,7 +353,7 @@ theorem isTruncatedHypercoveringOver_extend (J : Pretopology C) (B : Set C)
 the face family is `coskFace` by construction. -/
 theorem isTruncatedHypercoveringOver_extend_coskExtensionData (J : Pretopology C) (B : Set C)
     {X : C} {M : ℕ} {Y : SimplicialObject.Truncated (FormalCoproduct.{w} (Over X)) M}
-    (hY : IsTruncatedHypercoveringOver.{w} J B M Y) (D : CoskExtensionData Y)
+    (hY : IsTruncatedHypercoveringOver.{w} J B M Y) (D : SimplicialObject.Truncated.CoskExtensionData Y)
     (hBD : ∀ i : D.pt.I, (D.pt.obj i).left ∈ B)
     (hu : IsCoveringOver J D.toMatching) :
     IsTruncatedHypercoveringOver.{w} J B (M + 1)
@@ -382,9 +382,9 @@ theorem exists_hypercovering_of_objects_in_of_extensionData (J : Pretopology C) 
       IsTruncatedHypercoveringOver.{w} J B 0 Y₀ → Q 0 Y₀)
     (step : ∀ (M : ℕ) (Y : SimplicialObject.Truncated (FormalCoproduct.{w} (Over X)) M),
       IsTruncatedHypercoveringOver.{w} J B M Y → Q M Y →
-      ∃ (D : ExtensionData Y) (u : D.pt ⟶ matchingObj Y),
+      ∃ (D : SimplicialObject.Truncated.ExtensionData Y) (u : D.pt ⟶ SimplicialObject.Truncated.matchingObj Y),
         (∀ (x : SimplexCategory.Truncated M) (m : x.obj ⟶ ⦋M + 1⦌),
-          D.face x m = coskFace Y u x m) ∧
+          D.face x m = SimplicialObject.Truncated.coskFace Y u x m) ∧
           (∀ i : D.pt.I, (D.pt.obj i).left ∈ B) ∧ IsCoveringOver J u ∧ Q (M + 1) D.extend) :
     ∃ K : SimplicialObject (FormalCoproduct.{w} (Over X)),
       IsHypercovering J K ∧
@@ -405,7 +405,7 @@ theorem exists_hypercovering_of_objects_in_of_extensionData (J : Pretopology C) 
     ⟨hY₀, base Y₀ hY₀⟩ hstep
   refine ⟨K, ⟨(hK 0).1.2.1, fun n ↦ ?_⟩, fun n i ↦ (hK n).1.1 (op ⟨⦋n⦌, le_rfl⟩) i⟩
   have h := (hK (n + 1)).1.2.2 n le_rfl
-  rwa [truncCoskUnit_app_eq_coskAdj_unit_app] at h
+  rwa [SimplicialObject.Truncated.truncCoskUnit_app_eq_coskAdj_unit_app] at h
 
 end Stacks.CategoryTheory.Hypercovering
 

@@ -43,9 +43,10 @@ The proof is the source's, in three steps.
 * [Stacks Project, Tag 06Q0](https://stacks.math.columbia.edu/tag/06Q0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 namespace AlgebraicGeometry.Stack
 
@@ -96,7 +97,7 @@ theorem flat_and_surjective_specMap_of_formallySmoothNAdic {A A' : Type u} [Comm
     Flat (Spec.map (CommRingCat.ofHom f)) ∧ Surjective (Spec.map (CommRingCat.ofHom f)) := by
   let : Algebra A A' := f.toAlgebra
   have htfae := isRegularRingHom_flat_geometricallyRegular_specialFiber_formallySmooth_tfae f
-  have h42 : f.FormallySmoothNAdic (maximalIdeal A') →
+  have h42 : (RingHom.FormallySmoothNAdic f (maximalIdeal A')) →
       Module.Flat A A' ∧ Algebra.IsGeometricallyRegular (ResidueField A)
         (TensorProduct A (ResidueField A) A') := (htfae.out 4 2).mp
   exact flat_and_surjective_specMap_of_flat_of_isLocalHom f (h42 hf).1
@@ -224,3 +225,4 @@ theorem realizationsFlatAt_iff_of_hom {k l : Type u} [Field k] [Field l]
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

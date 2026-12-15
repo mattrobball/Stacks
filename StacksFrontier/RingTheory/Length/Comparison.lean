@@ -50,6 +50,7 @@ submodule lattices coincide and the two lengths are equal. Lengths are taken in 
 
 @[expose] public section
 
+namespace Stacks
 /-- If every submodule for one module structure on `M` is stable under the scalars of another,
 the length for the first structure is at most that for the second. -/
 private theorem length_le_of_smul_mem {R S : Type*} [CommRing R] [CommRing S]
@@ -195,3 +196,6 @@ theorem Module.length_localizedModule_le :
     Module.length (Localization S) (LocalizedModule S M) ≤ Module.length R M := by
   rw [← WithBot.coe_le_coe, Module.coe_length, Module.coe_length]
   exact Order.krullDim_le_of_orderEmbedding (LocalizedModule.comapSubmoduleOrderEmbedding S)
+end
+end
+end Stacks

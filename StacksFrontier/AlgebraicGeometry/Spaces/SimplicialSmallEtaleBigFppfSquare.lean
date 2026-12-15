@@ -31,21 +31,23 @@ restriction along the continuous ones (Stacks 0FN1).
   **Stacks 0DH5.**
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite CategoryTheory.Limits
+open _root_.CategoryTheory Opposite _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {T : BigFppfSpaceSite S} {U : SimplicialObject T.Spaces} {X : T.Spaces}
+variable {S : AlgebraicGeometry.Scheme.{u}} {T : BigFppfSpaceSite S} {U : SimplicialObject T.Spaces} {X : T.Spaces}
   (a : U ⟶ (SimplicialObject.const T.Spaces).obj X)
 
 /-- The first projection `V ×_X U_n ⟶ V`, a morphism over `X`. -/
 def bigFppfSquareApp (V : SimplicialSpacesEtaleSite T.schemeSite S T.scheme_mem
       ((SimplicialObject.const T.Spaces).obj X)) :
-    (SimplicialOver.augmentationFunctor U a).obj
+    (CategoryTheory.SimplicialOver.augmentationFunctor U a).obj
         ((toBigFppfTotal U).obj ((pullbackFunctor a).obj V)) ⟶
       (SpacesEtale.inclusion T.schemeSite S T.scheme_mem X).obj ((constForget X).obj V) :=
   Over.homMk (pullback.fst V.obj.obj.hom (a.app (op V.degree))) pullback.condition
@@ -57,13 +59,13 @@ theorem bigFppfSquareApp_left (V : SimplicialSpacesEtaleSite T.schemeSite S T.sc
 
 /-- The first projections `V ×_X U_n ⟶ V` form a natural transformation. -/
 def bigFppfSquare :
-    (pullbackFunctor a ⋙ toBigFppfTotal U) ⋙ SimplicialOver.augmentationFunctor U a ⟶
+    (pullbackFunctor a ⋙ toBigFppfTotal U) ⋙ CategoryTheory.SimplicialOver.augmentationFunctor U a ⟶
       constForget X ⋙ SpacesEtale.inclusion T.schemeSite S T.scheme_mem X where
   app := bigFppfSquareApp a
   naturality {_V V'} g := Over.OverMorphism.ext
     (((Over.comp_left _ _).trans
       (congrArg (· ≫ pullback.fst V'.obj.obj.hom (a.app (op V'.degree)))
-      (SimplicialOver.augmentationFunctor_map_left_overSimplicialObjectAugmentationFunctorLeft a
+      (CategoryTheory.SimplicialOver.augmentationFunctor_map_left_overSimplicialObjectAugmentationFunctorLeft a
         ((toBigFppfTotal U).map ((pullbackFunctor a).map g))))).trans
       ((pullback.lift_fst _ _ _).trans (Over.comp_left _ _).symm))
 
@@ -72,15 +74,15 @@ def bigFppfSquare :
 compared by the first projection. -/
 abbrev bigFppfTwoSquare :
     TwoSquare (pullbackFunctor a ⋙ toBigFppfTotal U) (constForget X)
-      (SimplicialOver.augmentationFunctor U a)
+      (CategoryTheory.SimplicialOver.augmentationFunctor U a)
       (SpacesEtale.inclusion T.schemeSite S T.scheme_mem X) :=
   bigFppfSquare a
 
 namespace BigFppfSquare
 
-variable {a} {X₂ : Grothendieck (SimplicialOver.slices U)}
+variable {a} {X₂ : Grothendieck (CategoryTheory.SimplicialOver.slices U)}
   {X₃ : SpacesEtale T.schemeSite S T.scheme_mem X}
-  (g : (SimplicialOver.augmentationFunctor U a).obj X₂ ⟶
+  (g : (CategoryTheory.SimplicialOver.augmentationFunctor U a).obj X₂ ⟶
     (SpacesEtale.inclusion T.schemeSite S T.scheme_mem X).obj X₃)
 
 /-- The factorization `W/U_m ⟶ V ×_X U_m / U_m` of an arrow `g : W/X ⟶ V/X`, in degree `m`. -/
@@ -98,21 +100,21 @@ structure morphism `W ⟶ U_m`. -/
 theorem canonicalLift_fiber_left :
     (Grothendieck.Hom.fiber (canonicalLift g)).left =
       pullback.lift g.left (fiberOver U X₂).hom (Over.w g) :=
-  SimplicialOver.overMap_ι_map_fiber_left_simplicialSmallEtaleBigFppf U (op X₂.base.unop)
+  CategoryTheory.SimplicialOver.overMap_ι_map_fiber_left_simplicialSmallEtaleBigFppf U (op X₂.base.unop)
     (X := fiberOver U X₂) (Y := ((pullbackFunctor a).obj ⟨X₂.base.unop, X₃⟩).obj.obj)
     (canonicalHom g)
 
 /-- The image of `canonicalLift g` composed with the first projection `V ×_X U_m ⟶ V` is `g`. -/
 theorem canonicalLift_comm :
-    (SimplicialOver.augmentationFunctor U a).map (canonicalLift g) ≫
+    (CategoryTheory.SimplicialOver.augmentationFunctor U a).map (canonicalLift g) ≫
       (bigFppfTwoSquare a).app ⟨X₂.base.unop, X₃⟩ ≫
         (SpacesEtale.inclusion T.schemeSite S T.scheme_mem X).map (𝟙 X₃) = g := by
   refine Over.OverMorphism.ext ?_
-  change ((SimplicialOver.augmentationFunctor U a).map (canonicalLift g)).left ≫
+  change ((CategoryTheory.SimplicialOver.augmentationFunctor U a).map (canonicalLift g)).left ≫
     pullback.fst X₃.obj.hom (a.app (op X₂.base.unop)) ≫ 𝟙 _ = g.left
   exact (whisker_eq _ (Category.comp_id _)).trans
     ((eq_whisker
-      ((SimplicialOver.augmentationFunctor_map_left_overSimplicialObjectAugmentationFunctorLeft a
+      ((CategoryTheory.SimplicialOver.augmentationFunctor_map_left_overSimplicialObjectAugmentationFunctorLeft a
         (canonicalLift g)).trans (canonicalLift_fiber_left g)) _).trans (pullback.lift_fst _ _ _))
 
 /-- The canonical object of `(bigFppfTwoSquare a).StructuredArrowRightwards g`. -/
@@ -126,7 +128,7 @@ variable {g}
 determined by its components in the two projections of the pullback. -/
 private theorem comp_map_eq_of_pullback_eq {V W : SimplicialSpacesEtaleSite T.schemeSite S
       T.scheme_mem ((SimplicialObject.const T.Spaces).obj X)} (m : V ⟶ W)
-    {A : Grothendieck (SimplicialOver.slices U)}
+    {A : Grothendieck (CategoryTheory.SimplicialOver.slices U)}
     (p : A ⟶ (pullbackFunctor a ⋙ toBigFppfTotal U).obj V)
     (q : A ⟶ (pullbackFunctor a ⋙ toBigFppfTotal U).obj W)
     (hb : Grothendieck.Hom.base p ≫ m.base.op = Grothendieck.Hom.base q)
@@ -136,8 +138,8 @@ private theorem comp_map_eq_of_pullback_eq {V W : SimplicialSpacesEtaleSite T.sc
       U.map m.base.op = (Grothendieck.Hom.fiber q).left ≫
         pullback.snd W.obj.obj.hom (a.app (op W.degree))) :
     p ≫ (pullbackFunctor a ⋙ toBigFppfTotal U).map m = q := by
-  refine SimplicialOver.overMapHom_ext_simplicialSmallEtaleBigFppf U hb ?_
-  refine (SimplicialOver.overMap_comp_fiber_left_simplicialSmallEtaleBigFppf U p
+  refine CategoryTheory.SimplicialOver.overMapHom_ext_simplicialSmallEtaleBigFppf U hb ?_
+  refine (CategoryTheory.SimplicialOver.overMap_comp_fiber_left_simplicialSmallEtaleBigFppf U p
     ((pullbackFunctor a ⋙ toBigFppfTotal U).map m)).trans ?_
   change _ ≫ ((pullbackFunctor a).map m).hom = _
   have pf : ((pullbackFunctor a).map m).hom ≫ pullback.fst W.obj.obj.hom (a.app (op W.degree)) =
@@ -155,19 +157,19 @@ theorem zigzag_canonicalObj (j : (bigFppfTwoSquare a).StructuredArrowRightwards 
   obtain ⟨X₁, b₁, b, comm, rfl⟩ := TwoSquare.StructuredArrowRightwards.mk_surjective j
   let m := X₂.base.unop
   have hU : U.map (Grothendieck.Hom.base b₁) ≫ a.app (op X₁.degree) = a.app (op m) :=
-    SimplicialOver.augmentationApp_naturality U a (Grothendieck.Hom.base b₁)
+    CategoryTheory.SimplicialOver.augmentationApp_naturality U a (Grothendieck.Hom.base b₁)
   have hb₁ : (Grothendieck.Hom.fiber b₁).left ≫
       pullback.snd X₁.obj.obj.hom (a.app (op X₁.degree)) =
         (fiberOver U X₂).hom ≫ U.map (Grothendieck.Hom.base b₁) :=
     Over.w (Grothendieck.Hom.fiber b₁)
   have hc : ((Grothendieck.Hom.fiber b₁).left ≫
       pullback.fst X₁.obj.obj.hom (a.app (op X₁.degree))) ≫ b.hom.left = g.left := by
-    have h0 : ((SimplicialOver.augmentationFunctor U a).map b₁).left ≫
+    have h0 : ((CategoryTheory.SimplicialOver.augmentationFunctor U a).map b₁).left ≫
         pullback.fst X₁.obj.obj.hom (a.app (op X₁.degree)) ≫ b.hom.left = g.left :=
       congrArg Over.Hom.left comm
     exact (Category.assoc _ _ _).trans
       ((eq_whisker
-        (SimplicialOver.augmentationFunctor_map_left_overSimplicialObjectAugmentationFunctorLeft a
+        (CategoryTheory.SimplicialOver.augmentationFunctor_map_left_overSimplicialObjectAugmentationFunctorLeft a
           b₁).symm _).trans h0)
   have hw : ((Grothendieck.Hom.fiber b₁).left ≫
       pullback.fst X₁.obj.obj.hom (a.app (op X₁.degree))) ≫ X₁.obj.obj.hom =
@@ -181,15 +183,15 @@ theorem zigzag_canonicalObj (j : (bigFppfTwoSquare a).StructuredArrowRightwards 
     Over.homMk (pullback.lift _ _ hw) (pullback.lift_snd _ _ _)
   let b₁' : X₂ ⟶ (pullbackFunctor a ⋙ toBigFppfTotal U).obj X₁' := (slicesι U m).map c'
   have hb₁' : (Grothendieck.Hom.fiber b₁').left = pullback.lift _ _ hw :=
-    SimplicialOver.overMap_ι_map_fiber_left_simplicialSmallEtaleBigFppf U (op m)
+    CategoryTheory.SimplicialOver.overMap_ι_map_fiber_left_simplicialSmallEtaleBigFppf U (op m)
       (X := fiberOver U X₂) (Y := ((pullbackFunctor a).obj X₁').obj.obj) c'
-  have comm' : (SimplicialOver.augmentationFunctor U a).map b₁' ≫ (bigFppfTwoSquare a).app X₁' ≫
+  have comm' : (CategoryTheory.SimplicialOver.augmentationFunctor U a).map b₁' ≫ (bigFppfTwoSquare a).app X₁' ≫
       (SpacesEtale.inclusion T.schemeSite S T.scheme_mem X).map b = g := by
     refine Over.OverMorphism.ext ?_
-    change ((SimplicialOver.augmentationFunctor U a).map b₁').left ≫
+    change ((CategoryTheory.SimplicialOver.augmentationFunctor U a).map b₁').left ≫
       pullback.fst X₁.obj.obj.hom (a.app (op m)) ≫ b.hom.left = g.left
     exact (eq_whisker
-      ((SimplicialOver.augmentationFunctor_map_left_overSimplicialObjectAugmentationFunctorLeft a
+      ((CategoryTheory.SimplicialOver.augmentationFunctor_map_left_overSimplicialObjectAugmentationFunctorLeft a
         b₁').trans hb₁') _).trans
       ((Category.assoc _ _ _).symm.trans ((eq_whisker (pullback.lift_fst _ _ _) _).trans hc))
   let j' : (bigFppfTwoSquare a).StructuredArrowRightwards g :=
@@ -247,10 +249,10 @@ instance guitartExact_bigFppfTwoSquare : (bigFppfTwoSquare a).GuitartExact := by
 instance pullbackFunctor_comp_toBigFppfTotal_isContinuous :
     (pullbackFunctor a ⋙ toBigFppfTotal U).IsContinuous
       (topology ((SimplicialObject.const T.Spaces).obj X))
-      (SimplicialOver.totalTopology T.topology U) :=
+      (CategoryTheory.SimplicialOver.totalTopology T.topology U) :=
   Functor.isContinuous_comp (pullbackFunctor a) (toBigFppfTotal U)
     (topology ((SimplicialObject.const T.Spaces).obj X)) (topology U)
-    (SimplicialOver.totalTopology T.topology U)
+    (CategoryTheory.SimplicialOver.totalTopology T.topology U)
 
 /-- **Stacks 0FN1 for the square of Stacks 0DH5**: right Kan extension along the cocontinuous
 functors `V/U_n ↦ V/X` and "forget the degree" exchanges with restriction along the continuous
@@ -258,18 +260,18 @@ functors `V/X ↦ V ×_X U_n / U_n` and `X_{spaces,étale} ⊂ (Spaces/X)_fppf`.
 def bigFppfExchangeIso :
     (pullbackFunctor a ⋙ toBigFppfTotal U).sheafPushforwardContinuous (Type (u + 1))
         (topology ((SimplicialObject.const T.Spaces).obj X))
-        (SimplicialOver.totalTopology T.topology U) ⋙
+        (CategoryTheory.SimplicialOver.totalTopology T.topology U) ⋙
       (constForget X).sheafPushforwardCocontinuous (Type (u + 1))
         (topology ((SimplicialObject.const T.Spaces).obj X))
         (SpacesEtale.topology T.schemeSite S T.scheme_mem X) ≅
-    (SimplicialOver.augmentationFunctor U a).sheafPushforwardCocontinuous (Type (u + 1))
-        (SimplicialOver.totalTopology T.topology U) (BigFppfSpaceOver.topology T X) ⋙
+    (CategoryTheory.SimplicialOver.augmentationFunctor U a).sheafPushforwardCocontinuous (Type (u + 1))
+        (CategoryTheory.SimplicialOver.totalTopology T.topology U) (BigFppfSpaceOver.topology T X) ⋙
       (SpacesEtale.inclusion T.schemeSite S T.scheme_mem X).sheafPushforwardContinuous
         (Type (u + 1)) (SpacesEtale.topology T.schemeSite S T.scheme_mem X)
         (BigFppfSpaceOver.topology T X) :=
   Stacks.Sites.CocontinuousExchange.sheafIsoOfTwoSquareAndMorphismsTwoSquare (Type (u + 1))
     (topology ((SimplicialObject.const T.Spaces).obj X))
-    (SimplicialOver.totalTopology T.topology U)
+    (CategoryTheory.SimplicialOver.totalTopology T.topology U)
     (SpacesEtale.topology T.schemeSite S T.scheme_mem X) (BigFppfSpaceOver.topology T X)
     (bigFppfTwoSquare a)
 
@@ -287,10 +289,11 @@ sites (Stacks 0DE7) and `h_{-1} = a_X` is the comparison of Stacks 0DGM. -/
 def bigFppfAugmentationSquareIso :
     ((augmentationRingedToposHom a).toToposHom.comp (bigFppfTotalToposHom U)).pushforward ≅
       ((BigFppfSpaceSite.fppfToSpacesEtaleMorphism T X).comp
-        (SimplicialOver.augmentationMorphismOfTopoi T.topology U a)).pushforward :=
+        (CategoryTheory.SimplicialOver.augmentationMorphismOfTopoi T.topology U a)).pushforward :=
   bigFppfExchangeIso a ≪≫ Functor.isoWhiskerRight
-    (eqToIso (SimplicialOver.augmentationMorphismOfTopoi_pushforward T.topology U a).symm) _
+    (eqToIso (CategoryTheory.SimplicialOver.augmentationMorphismOfTopoi_pushforward T.topology U a).symm) _
 
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
 end
+end Stacks

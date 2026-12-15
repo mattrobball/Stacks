@@ -52,15 +52,17 @@ above, and is not proved here in any form.
 * [Stacks Project, Tag 01QO](https://stacks.math.columbia.edu/tag/01QO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {T X Y : Scheme.{u}} (a : X ⟶ T) (b : Y ⟶ T)
+variable {T X Y : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ T) (b : Y ⟶ T)
 
 /-- **A morphism out of a binary coproduct of schemes whose two restrictions are closed
 immersions with disjoint images is a closed immersion.** It is finite because a binary
@@ -72,35 +74,35 @@ Surjectivity on stalks is checked on the two members of the coproduct open cover
 morphism restricts to `a` and to `b`. Injectivity on points is where disjointness of the images
 is used: two points of the same summand have equal images only if they are equal, and two
 points of different summands have distinct images. -/
-theorem isClosedImmersion_coprodDesc [IsClosedImmersion a] [IsClosedImmersion b]
+theorem isClosedImmersion_coprodDesc [AlgebraicGeometry.IsClosedImmersion a] [AlgebraicGeometry.IsClosedImmersion b]
     (hd : Disjoint (Set.range a.base) (Set.range b.base)) :
-    IsClosedImmersion (coprod.desc a b) := by
+    AlgebraicGeometry.IsClosedImmersion (coprod.desc a b) := by
   have hl : ∀ x : X, (coprod.desc a b).base ((coprod.inl : X ⟶ X ⨿ Y).base x) = a.base x :=
     fun x => congrArg (fun k : X ⟶ T => k.base x) (coprod.inl_desc a b)
   have hr : ∀ x : Y, (coprod.desc a b).base ((coprod.inr : Y ⟶ X ⨿ Y).base x) = b.base x :=
     fun x => congrArg (fun k : Y ⟶ T => k.base x) (coprod.inr_desc a b)
-  have hsos : SurjectiveOnStalks (coprod.desc a b) := by
-    refine IsZariskiLocalAtSource.of_openCover (coprodOpenCover.{u, 0} X Y) ?_
+  have hsos : AlgebraicGeometry.SurjectiveOnStalks (coprod.desc a b) := by
+    refine AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover (AlgebraicGeometry.coprodOpenCover.{u, 0} X Y) ?_
     rintro (_ | _)
-    · change SurjectiveOnStalks ((coprod.inl : X ⟶ X ⨿ Y) ≫ coprod.desc a b)
+    · change AlgebraicGeometry.SurjectiveOnStalks ((coprod.inl : X ⟶ X ⨿ Y) ≫ coprod.desc a b)
       rw [coprod.inl_desc]; infer_instance
-    · change SurjectiveOnStalks ((coprod.inr : Y ⟶ X ⨿ Y) ≫ coprod.desc a b)
+    · change AlgebraicGeometry.SurjectiveOnStalks ((coprod.inr : Y ⟶ X ⨿ Y) ≫ coprod.desc a b)
       rw [coprod.inr_desc]; infer_instance
   have hinj : Function.Injective (coprod.desc a b).base := by
     intro p q hpq
-    obtain ⟨p', rfl⟩ := (coprodMk X Y).surjective p
-    obtain ⟨q', rfl⟩ := (coprodMk X Y).surjective q
+    obtain ⟨p', rfl⟩ := (AlgebraicGeometry.coprodMk X Y).surjective p
+    obtain ⟨q', rfl⟩ := (AlgebraicGeometry.coprodMk X Y).surjective q
     obtain (p' | p') := p' <;> obtain (q' | q') := q' <;>
-      simp only [coprodMk_inl, coprodMk_inr] at hpq ⊢
-    · exact congrArg _ ((Scheme.Hom.isClosedEmbedding a).injective
+      simp only [AlgebraicGeometry.coprodMk_inl, AlgebraicGeometry.coprodMk_inr] at hpq ⊢
+    · exact congrArg _ ((AlgebraicGeometry.Scheme.Hom.isClosedEmbedding a).injective
         ((hl p').symm.trans (hpq.trans (hl q'))))
     · exact absurd ((hl p').symm.trans (hpq.trans (hr q')))
         (Set.disjoint_iff_forall_ne.mp hd ⟨p', rfl⟩ ⟨q', rfl⟩)
     · exact absurd ((hl q').symm.trans (hpq.symm.trans (hr p')))
         (Set.disjoint_iff_forall_ne.mp hd ⟨q', rfl⟩ ⟨p', rfl⟩)
-    · exact congrArg _ ((Scheme.Hom.isClosedEmbedding b).injective
+    · exact congrArg _ ((AlgebraicGeometry.Scheme.Hom.isClosedEmbedding b).injective
         ((hr p').symm.trans (hpq.trans (hr q'))))
-  exact (IsClosedImmersion.iff_isFinite_and_mono (coprod.desc a b)).2
+  exact (AlgebraicGeometry.IsClosedImmersion.iff_isFinite_and_mono (coprod.desc a b)).2
     ⟨inferInstance, hsos.mono_of_injective hinj⟩
 
 /-- **A morphism out of a binary coproduct of schemes whose two restrictions are open
@@ -108,15 +110,15 @@ immersions with disjoint images is an open immersion.** This is Mathlib's
 `AlgebraicGeometry.isOpenImmersion_sigmaDesc` for the two-element family of
 `AlgebraicGeometry.coprodIsoSigma`, transported along that isomorphism by
 `AlgebraicGeometry.coprodIsoSigma_inv_comp_coprodDesc`. -/
-theorem isOpenImmersion_coprodDesc [IsOpenImmersion a] [IsOpenImmersion b]
+theorem isOpenImmersion_coprodDesc [AlgebraicGeometry.IsOpenImmersion a] [AlgebraicGeometry.IsOpenImmersion b]
     (hd : Disjoint (Set.range a.base) (Set.range b.base)) :
-    IsOpenImmersion (coprod.desc a b) := by
-  have hfam : ∀ i, IsOpenImmersion (coprodDescFamily a b i) := by
+    AlgebraicGeometry.IsOpenImmersion (coprod.desc a b) := by
+  have hfam : ∀ i, AlgebraicGeometry.IsOpenImmersion (coprodDescFamily a b i) := by
     rintro ⟨i⟩; cases i <;> assumption
-  rw [← MorphismProperty.cancel_left_of_respectsIso @IsOpenImmersion (coprodIsoSigma X Y).inv,
+  rw [← MorphismProperty.cancel_left_of_respectsIso @AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.coprodIsoSigma X Y).inv,
     coprodIsoSigma_inv_comp_coprodDesc]
-  refine isOpenImmersion_sigmaDesc
-    (fun i : ULift.{u} WalkingPair => (WalkingPair.casesOn i.down X Y : Scheme.{u}))
+  refine AlgebraicGeometry.isOpenImmersion_sigmaDesc
+    (fun i : ULift.{u} WalkingPair => (WalkingPair.casesOn i.down X Y : AlgebraicGeometry.Scheme.{u}))
     (coprodDescFamily a b) ?_
   rintro ⟨i⟩ ⟨j⟩ hij
   cases i <;> cases j
@@ -128,8 +130,8 @@ theorem isOpenImmersion_coprodDesc [IsOpenImmersion a] [IsOpenImmersion b]
 /-- **A morphism out of a binary coproduct of schemes whose two restrictions are quasi-compact
 is quasi-compact.** The preimage of a quasi-compact open of the target is the union of the
 images in the coproduct of the two preimages, hence compact. No disjointness is needed. -/
-theorem quasiCompact_coprodDesc [QuasiCompact a] [QuasiCompact b] :
-    QuasiCompact (coprod.desc a b) := by
+theorem quasiCompact_coprodDesc [AlgebraicGeometry.QuasiCompact a] [AlgebraicGeometry.QuasiCompact b] :
+    AlgebraicGeometry.QuasiCompact (coprod.desc a b) := by
   have hl : ∀ x : X, (coprod.desc a b).base ((coprod.inl : X ⟶ X ⨿ Y).base x) = a.base x :=
     fun x => congrArg (fun k : X ⟶ T => k.base x) (coprod.inl_desc a b)
   have hr : ∀ x : Y, (coprod.desc a b).base ((coprod.inr : Y ⟶ X ⨿ Y).base x) = b.base x :=
@@ -139,11 +141,11 @@ theorem quasiCompact_coprodDesc [QuasiCompact a] [QuasiCompact b] :
       (coprod.inl : X ⟶ X ⨿ Y).base '' (a.base ⁻¹' U) ∪
         (coprod.inr : Y ⟶ X ⨿ Y).base '' (b.base ⁻¹' U) := by
     refine Set.eq_of_subset_of_subset (fun p hp => ?_) (Set.union_subset ?_ ?_)
-    · obtain ⟨p', rfl⟩ := (coprodMk X Y).surjective p
+    · obtain ⟨p', rfl⟩ := (AlgebraicGeometry.coprodMk X Y).surjective p
       obtain (p' | p') := p'
-      · rw [coprodMk_inl] at hp ⊢
+      · rw [AlgebraicGeometry.coprodMk_inl] at hp ⊢
         exact Or.inl ⟨p', by rwa [Set.mem_preimage, ← hl p'], rfl⟩
-      · rw [coprodMk_inr] at hp ⊢
+      · rw [AlgebraicGeometry.coprodMk_inr] at hp ⊢
         exact Or.inr ⟨p', by rwa [Set.mem_preimage, ← hr p'], rfl⟩
     · rintro _ ⟨x, hx, rfl⟩
       rw [Set.mem_preimage, hl x]
@@ -152,11 +154,12 @@ theorem quasiCompact_coprodDesc [QuasiCompact a] [QuasiCompact b] :
       rw [Set.mem_preimage, hr x]
       exact hx
   rw [hset]
-  exact (((‹QuasiCompact a›).isCompact_preimage U hUo hUc).image
+  exact (((‹AlgebraicGeometry.QuasiCompact a›).isCompact_preimage U hUo hUc).image
       (coprod.inl : X ⟶ X ⨿ Y).base.hom.continuous_toFun).union
-    (((‹QuasiCompact b›).isCompact_preimage U hUo hUc).image
+    (((‹AlgebraicGeometry.QuasiCompact b›).isCompact_preimage U hUo hUc).image
       (coprod.inr : Y ⟶ X ⨿ Y).base.hom.continuous_toFun)
 
 end AlgebraicGeometry
 
 end
+end Stacks

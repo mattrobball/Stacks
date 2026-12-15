@@ -39,17 +39,19 @@ slice.
 * [Stacks Project, Tag 06P9](https://stacks.math.columbia.edu/tag/06P9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S}
   {B : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u}
 
 /-- An action of a group algebraic space that is free on the points of every *scheme* over the
@@ -79,11 +81,12 @@ action–projection morphism `G ×_B X ⟶ X ×_B X`, `(g, x) ↦ (g · x, x)`, 
 @[stacks 06P9, sga "3 IV 3.2.1" "(i), special case"]
 theorem isFreeAction_iff_mono_leftSMul (G X : Over B) [GrpObj G] [ModObj G X] :
     IsFreeAction 𝒞 S hS B G X ↔ Mono (ModObj.leftSMul G X) :=
-  ⟨fun hfree => (_root_.AlgebraicGeometry.isFreeAction_iff_mono_leftSMul G X).mp
+  ⟨fun hfree => (AlgebraicGeometry.isFreeAction_iff_mono_leftSMul G X).mp
       (isCancelSMul_of_isFreeAction hfree),
     fun hmono _ b =>
-      (_root_.AlgebraicGeometry.isFreeAction_iff_mono_leftSMul G X).mpr hmono (Over.mk b)⟩
+      (AlgebraicGeometry.isFreeAction_iff_mono_leftSMul G X).mpr hmono (Over.mk b)⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -63,13 +63,15 @@ by rewriting, the terms involved being too large for the rewriting tactics to re
 * [Stacks Project, Tag 03PU](https://stacks.math.columbia.edu/tag/03PU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- An equality of composites may be used inside a longer composite. -/
 private theorem comp_reassoc {𝒞 : Type*} [Category 𝒞] {W X Y Z T : 𝒞} {a : W ⟶ X} {b : X ⟶ Y}
@@ -154,7 +156,7 @@ public theorem fiberPointLift_base_fiberBaseChangeScheme
   have h := congrArg (fun k : t.source ⟶
       (SmallEtale.toScheme B X.obj X.property).obj (baseChange B f V) => k.base default)
     (fiberPointLift_comp_fiberBaseChangeScheme B p f' f g sq t V u x)
-  simpa only [Scheme.Hom.comp_base, TopCat.comp_app] using h
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app] using h
 
 section Germ
 
@@ -281,7 +283,7 @@ public theorem fiberStalkComponent_fiberBaseChangeSectionsMap
             (geometricPointFiberBaseChangeEquiv B g t V u) x)
           (finiteSupportOpen B f' (baseChange B g V)
             (fiberBaseChangeSupport B p f' f g sq V E)) h').val ≫ _
-      rw [Category.assoc, openObjectHomOfLE_map, Scheme.homOfLE_ι]
+      rw [Category.assoc, openObjectHomOfLE_map, AlgebraicGeometry.Scheme.homOfLE_ι]
       exact (openObjectLift_comp_ι B X'.obj X'.property (x.toGeometricPoint B f' t)
           (baseChange B f' (baseChange B g V))
           (fiberPointElement B f' t (baseChange B g V)
@@ -336,7 +338,7 @@ exchanged by the base-change map on supported sections and the comparison of the
 stalks over the two geometric fibres. -/
 @[stacks 0F5J "the germ decompositions exchanged by the base-change map on supported sections"]
 public theorem fiberBaseChangeDiagramMap_comp_fiberStalkHom
-    [LocallyOfFiniteType (B.inclusion.map f)] [LocallyOfFiniteType (B.inclusion.map f')] :
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f')] :
     fiberBaseChangeDiagramMap.{u, u + 1} B p f' f g sq V F E ≫
         fiberStalkHom.{u, u + 1} B f' t ((abPullback.{u, u + 1} B p).obj F)
           (baseChange B g V) (geometricPointFiberBaseChangeEquiv B g t V u)
@@ -356,8 +358,8 @@ end Germ
 section Stalk
 
 variable (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map f')] [LocallyQuasiFinite (B.inclusion.map f')]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f')] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f')]
 
 /-- The germ at `t` of the inverse image of a section of `f_!F` over a test object is the germ
 of the section at the image point, read through the comparison of the two stalks. -/
@@ -673,8 +675,8 @@ end Stalk
 section Iso
 
 variable (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map f')] [LocallyQuasiFinite (B.inclusion.map f')]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f')] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f')]
 
 /-- **Stacks 0F5J.** The base-change map `g⁻¹f_!F ⟶ f'_!(p⁻¹F)` is an isomorphism: it is an
 isomorphism on the stalk at every geometric point of `Y'`, both sides becoming the direct sum of
@@ -692,8 +694,8 @@ end Iso
 
 section NatIso
 
-variable [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map f')] [LocallyQuasiFinite (B.inclusion.map f')]
+variable [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f')] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f')]
 
 /-- **Stacks 0F5J.** For a cartesian square with `f` locally quasi-finite there is an
 isomorphism `g⁻¹f_!F ≅ f'_!(p⁻¹F)`, functorial in the abelian sheaf `F` on the small étale site
@@ -735,7 +737,7 @@ end NatIso
 
 section Statement
 
-variable [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+variable [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- **Stacks 0F5J.** For a cartesian square of a big étale site with `f` locally quasi-finite
 there is an isomorphism `g⁻¹f_!F ≅ f'_!(p⁻¹F)`, functorial in `F` in the abelian sheaves on the
@@ -776,3 +778,4 @@ end Fibre
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

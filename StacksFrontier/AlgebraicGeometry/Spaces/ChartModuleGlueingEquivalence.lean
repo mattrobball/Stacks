@@ -76,15 +76,17 @@ are not used here.
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-! ### The comparisons, applied at a module -/
@@ -126,7 +128,7 @@ def overMapCompInvApp {W V U : SmallEtale B S hS X.obj} (f : V ⟶ U) (g : W ⟶
     (SheafOfModules.overMap (structureRingSheaf B S hS X) (g ≫ f)).obj T ⟶
       (SheafOfModules.overMap (structureRingSheaf B S hS X) g).obj
         ((SheafOfModules.overMap (structureRingSheaf B S hS X) f).obj T) :=
-  (SiteGlueing.overMapComp (structureRingSheaf B S hS X) f g).inv.app T
+  (CategoryTheory.SiteGlueing.overMapComp (structureRingSheaf B S hS X) f g).inv.app T
 
 /-! ### The dictionary squares, as hypotheses -/
 
@@ -170,7 +172,7 @@ def ChartModuleRestrictionSliceSquare : Prop :=
 modules: the chart-to-slice dictionary followed by the datum's own comparison isomorphism, read
 through the comparison equivalence of Stacks 04M0 on modules. -/
 def sliceToChartModuleTransition
-    (D : SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X))
+    (D : CategoryTheory.SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X))
     {V U : SmallEtale B S hS X.obj} (f : V ⟶ U) :
     (chartModuleInverseImage B S hS X f).obj
         ((chartModuleSliceReindex B S hS X U).obj (D.sheaf U)) ≅
@@ -181,20 +183,20 @@ def sliceToChartModuleTransition
 /-- **Datum (1) of Stacks 03LY for a slice-indexed glueing datum**: its modules on the slices,
 read as modules on the small étale sites of the charts. -/
 def sliceToChartModuleFamily
-    (D : SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X)) :
+    (D : CategoryTheory.SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X)) :
     ChartModuleFamily B S hS X :=
   fun U ↦ (chartModuleSliceReindex B S hS X U).obj (D.sheaf U)
 
 /-- **Datum (2) of Stacks 03LY for a slice-indexed glueing datum**. -/
 def sliceToChartModuleTransitionFamily
-    (D : SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X)) :
+    (D : CategoryTheory.SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X)) :
     ChartModuleTransitions B S hS X (sliceToChartModuleFamily B S hS X D) :=
   fun {_ _} f ↦ sliceToChartModuleTransition B S hS X D f
 
 /-- The cocycle condition of a slice-indexed glueing datum, with the composition comparison of
 the slice pullbacks inverted and applied at the module. -/
 theorem overMapCompInvApp_iso_comp
-    (D : SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X))
+    (D : CategoryTheory.SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X))
     {W V U : SmallEtale B S hS X.obj} (f : V ⟶ U) (g : W ⟶ V) :
     overMapCompInvApp B S hS X f g (D.sheaf U) ≫
         ((SheafOfModules.overMap (structureRingSheaf B S hS X) g).map (D.iso f).hom ≫
@@ -206,7 +208,7 @@ theorem overMapCompInvApp_iso_comp
 /-- The cocycle condition of a slice-indexed glueing datum, read through the comparison
 equivalence of Stacks 04M0 at the smallest chart. -/
 theorem reindex_overMapCompInvApp_iso_comp
-    (D : SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X))
+    (D : CategoryTheory.SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X))
     {W V U : SmallEtale B S hS X.obj} (f : V ⟶ U) (g : W ⟶ V) :
     (chartModuleSliceReindex B S hS X W).map (overMapCompInvApp B S hS X f g (D.sheaf U)) ≫
         (chartModuleSliceReindex B S hS X W).map
@@ -218,7 +220,7 @@ theorem reindex_overMapCompInvApp_iso_comp
 
 /-- The naturality of the dictionary, moved into the middle of the composite. -/
 theorem sliceToChartModuleCocycle_step_nat
-    (D : SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X))
+    (D : CategoryTheory.SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X))
     {W V U : SmallEtale B S hS X.obj} (f : V ⟶ U) (g : W ⟶ V) :
     (chartModuleInverseImage B S hS X g).map
             (chartModuleInverseImageSliceApp B S hS X f (D.sheaf U)) ≫
@@ -255,7 +257,7 @@ theorem sliceToChartModuleCocycle_step_nat
 /-- The datum's own cocycle condition, at the tail of the composite: a single
 `Stacks.CategoryTheory.proj_congr`, which leaves the kernel no motive to check. -/
 theorem sliceToChartModuleCocycle_step_comp
-    (D : SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X))
+    (D : CategoryTheory.SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X))
     {W V U : SmallEtale B S hS X.obj} (f : V ⟶ U) (g : W ⟶ V) :
     (chartModuleInverseImageCompApp B S hS X f g
       ((chartModuleSliceReindex B S hS X U).obj (D.sheaf U))) ≫
@@ -283,7 +285,7 @@ written out here exhausts the elaborator's recursion depth, while the same ident
 immediate.  Composing it with the tail is then a chain of `Stacks.CategoryTheory.proj_congr`
 applications, which leaves the kernel no motive to check. -/
 theorem sliceToChartModuleCocycle_step_square
-    (D : SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X))
+    (D : CategoryTheory.SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X))
     (hsq : ∀ {W V U : SmallEtale B S hS X.obj} (f : V ⟶ U) (g : W ⟶ V)
       (T : SheafOfModules.{u} ((structureRingSheaf B S hS X).over U)),
       (chartModuleInverseImage B S hS X g).map
@@ -374,7 +376,7 @@ every step of the fold is immediate.  This is the same obstruction as the one
 `AlgebraicGeometry.Space.sliceToChartModuleCocycle_step_square` meets, and the shape that avoids
 it. -/
 theorem isChartModuleCocycle_sliceToChartModuleTransitionFamily
-    (D : SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X))
+    (D : CategoryTheory.SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X))
     (hcoc : ∀ {W V U : SmallEtale B S hS X.obj} (f : V ⟶ U) (g : W ⟶ V),
       (chartModuleInverseImage B S hS X g).map
               (chartModuleInverseImageSliceApp B S hS X f (D.sheaf U)) ≫
@@ -389,7 +391,7 @@ theorem isChartModuleCocycle_sliceToChartModuleTransitionFamily
     IsChartModuleCocycle B S hS X (sliceToChartModuleFamily B S hS X D)
       (sliceToChartModuleTransitionFamily B S hS X D) := by
   intro W V U f g
-  refine Functor.map_comp_eq_comp_of_heq (chartModuleInverseImage B S hS X g) ?_ ?_ ?_ ?_
+  refine CategoryTheory.Functor.map_comp_eq_comp_of_heq (chartModuleInverseImage B S hS X g) ?_ ?_ ?_ ?_
     _ _ _ _
     (chartModuleInverseImageSliceApp B S hS X f (D.sheaf U) ≫
       (chartModuleSliceReindex B S hS X V).map (D.iso f).hom)
@@ -420,7 +422,7 @@ The square is again a binder rather than
 `AlgebraicGeometry.Space.ChartModuleInverseImageSliceSquare`, and is passed on unchanged; a
 separately proved theorem is supplied here as `fun f g T ↦ …`. -/
 theorem isChartModuleCocycle_sliceToChartModuleTransitionFamily_of_square
-    (D : SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X))
+    (D : CategoryTheory.SiteGlueing.ModuleGlueingData.{u} (structureRingSheaf B S hS X))
     (hsq : ∀ {W V U : SmallEtale B S hS X.obj} (f : V ⟶ U) (g : W ⟶ V)
       (T : SheafOfModules.{u} ((structureRingSheaf B S hS X).over U)),
       (chartModuleInverseImage B S hS X g).map
@@ -467,3 +469,4 @@ implementation notes record it.
 end AlgebraicGeometry.Space
 
 end
+end Stacks

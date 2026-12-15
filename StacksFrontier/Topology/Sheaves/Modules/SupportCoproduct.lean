@@ -66,9 +66,10 @@ of those, and a second attribute would claim a tag twice.
 * [Stacks Project, Tag 01AH](https://stacks.math.columbia.edu/tag/01AH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits DirectSum TopologicalSpace Opposite AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits DirectSum TopologicalSpace Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -139,3 +140,4 @@ public theorem mem_supp_coproduct_iff {X : Scheme.{u}} {ι : Type} (M : ι → X
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

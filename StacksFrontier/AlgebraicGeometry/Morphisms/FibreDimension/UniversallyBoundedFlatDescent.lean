@@ -60,21 +60,23 @@ hand, which is what keeps the argument inside the default heartbeat limit.
 * [Stacks Project, Tag 03JB](https://stacks.math.columbia.edu/tag/03JB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A scheme which receives a flat, surjective and quasi-compact morphism from a finite discrete
 scheme is affine: the morphism is a quotient map, so the target is finite and discrete as well,
 and a finite discrete scheme is affine. -/
-private theorem isAffine_of_flat_surjective_of_finite_discrete {A B : Scheme.{u}} (p : A ⟶ B)
-    [Flat p] [Surjective p] [QuasiCompact p] [Finite A] [DiscreteTopology A] : IsAffine B := by
+private theorem isAffine_of_flat_surjective_of_finite_discrete {A B : AlgebraicGeometry.Scheme.{u}} (p : A ⟶ B)
+    [AlgebraicGeometry.Flat p] [AlgebraicGeometry.Surjective p] [AlgebraicGeometry.QuasiCompact p] [Finite A] [DiscreteTopology A] : AlgebraicGeometry.IsAffine B := by
   have : Finite B := .of_surjective p p.surjective
-  have hq : Topology.IsQuotientMap p := Flat.isQuotientMap_of_surjective p
+  have hq : Topology.IsQuotientMap p := AlgebraicGeometry.Flat.isQuotientMap_of_surjective p
   have : DiscreteTopology B :=
     discreteTopology_iff_forall_isOpen.mpr fun s ↦
       hq.isCoinducing.isOpen_preimage.mp (isOpen_discrete _)
@@ -87,36 +89,36 @@ This is the one-fibre form of Stacks Tag 03JB: `gA` is the structure morphism of
 the composite, `gB` that of the fibre of the second morphism, and `p` the comparison between
 them. -/
 private theorem exists_rank_le_of_flat_surjective_of_field {K : Type u} [Field K]
-    {A B : Scheme.{u}} (gA : A ⟶ Spec (.of K)) (gB : B ⟶ Spec (.of K)) (p : A ⟶ B)
-    (hpg : p ≫ gB = gA) [Flat p] [Surjective p] (r : ℕ)
+    {A B : AlgebraicGeometry.Scheme.{u}} (gA : A ⟶ AlgebraicGeometry.Spec (.of K)) (gB : B ⟶ AlgebraicGeometry.Spec (.of K)) (p : A ⟶ B)
+    (hpg : p ≫ gB = gA) [AlgebraicGeometry.Flat p] [AlgebraicGeometry.Surjective p] (r : ℕ)
     [Stacks.Morphisms.IsFiniteLocallyFreeOfRank gA r] :
     ∃ t : ℕ, t ≤ r ∧ Stacks.Morphisms.IsFiniteLocallyFreeOfRank gB t := by
-  have : IsAffine A := isAffine_of_isAffineHom gA
-  let _ : Algebra K Γ(A, ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ gA.appTop).hom.toAlgebra
+  have : AlgebraicGeometry.IsAffine A := AlgebraicGeometry.isAffine_of_isAffineHom gA
+  let _ : Algebra K Γ(A, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ gA.appTop).hom.toAlgebra
   obtain ⟨hAfin, hAdim⟩ := finite_and_finrank_sections_of_isFiniteLocallyFreeOfRank (k := K) gA r
   -- The source of `p` is a finite discrete affine scheme, so `p` is an affine morphism.
   have : IsArtinianRing Γ(A, ⊤) := IsArtinianRing.of_finite K _
-  have : IsLocallyArtinian A := IsLocallyArtinian.of_isImmersion A.isoSpec.hom
-  have : IsArtinianScheme A :=
+  have : AlgebraicGeometry.IsLocallyArtinian A := AlgebraicGeometry.IsLocallyArtinian.of_isImmersion A.isoSpec.hom
+  have : AlgebraicGeometry.IsArtinianScheme A :=
     { toIsLocallyArtinian := inferInstance, toCompactSpace := inferInstance }
-  have : IsAffineHom p := by
-    have : IsAffineHom (A.isoSpec.inv ≫ p) := isAffineHom_of_isArtinianRing (A.isoSpec.inv ≫ p)
+  have : AlgebraicGeometry.IsAffineHom p := by
+    have : AlgebraicGeometry.IsAffineHom (A.isoSpec.inv ≫ p) := isAffineHom_of_isArtinianRing (A.isoSpec.inv ≫ p)
     have hid : A.isoSpec.hom ≫ A.isoSpec.inv ≫ p = p := by simp
-    exact hid ▸ (inferInstance : IsAffineHom (A.isoSpec.hom ≫ A.isoSpec.inv ≫ p))
-  have : IsAffine B := isAffine_of_flat_surjective_of_finite_discrete p
+    exact hid ▸ (inferInstance : AlgebraicGeometry.IsAffineHom (A.isoSpec.hom ≫ A.isoSpec.inv ≫ p))
+  have : AlgebraicGeometry.IsAffine B := isAffine_of_flat_surjective_of_finite_discrete p
   -- On global sections `p` is faithfully flat, hence injective.
-  have hcomm : gB.appTop ≫ p.appTop = gA.appTop := by rw [← Scheme.Hom.comp_appTop, hpg]
-  let _ : Algebra K Γ(B, ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ gB.appTop).hom.toAlgebra
+  have hcomm : gB.appTop ≫ p.appTop = gA.appTop := by rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, hpg]
+  let _ : Algebra K Γ(B, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ gB.appTop).hom.toAlgebra
   let sect : Γ(B, ⊤) →ₗ[K] Γ(A, ⊤) :=
     { toFun := p.appTop.hom
       map_add' := fun x y ↦ map_add _ x y
       map_smul' := fun k x ↦ by
-        change p.appTop.hom (((Scheme.ΓSpecIso (.of K)).inv ≫ gB.appTop).hom k * x) =
-          ((Scheme.ΓSpecIso (.of K)).inv ≫ gA.appTop).hom k * p.appTop.hom x
+        change p.appTop.hom (((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ gB.appTop).hom k * x) =
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ gA.appTop).hom k * p.appTop.hom x
         rw [map_mul, ← hcomm]
         rfl }
   have hinj : Function.Injective sect :=
-    ((Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine (f := p)).mp
+    ((AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine (f := p)).mp
       ⟨inferInstance, inferInstance⟩).injective
   have : Module.Finite K Γ(B, ⊤) := Module.Finite.of_injective sect hinj
   exact ⟨Module.finrank K Γ(B, ⊤), hAdim ▸ LinearMap.finrank_le_finrank_of_injective hinj,
@@ -127,8 +129,8 @@ private theorem exists_rank_le_of_flat_surjective_of_field {K : Type u} [Field K
 integer bounding the degrees of the fibres of `f ≫ h` also bounds the degrees of the fibres
 of `h`. -/
 @[stacks 03JB "specified bound"]
-public theorem boundsFiberDegrees_of_comp_of_surjective_flat {X Y Z : Scheme.{u}}
-    (f : X ⟶ Y) (h : Y ⟶ Z) [Surjective f] [Flat f] (n : ℤ)
+public theorem boundsFiberDegrees_of_comp_of_surjective_flat {X Y Z : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (h : Y ⟶ Z) [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] (n : ℤ)
     (hbound : BoundsFiberDegrees (f ≫ h) n) :
     BoundsFiberDegrees h n := by
   intro z
@@ -142,15 +144,15 @@ public theorem boundsFiberDegrees_of_comp_of_surjective_flat {X Y Z : Scheme.{u}
   have hsq : IsPullback (pullback.fst f (pullback.fst h (Z.fromSpecResidueField z))) bc f
       (pullback.fst h (Z.fromSpecResidueField z)) :=
     IsPullback.of_hasPullback f (pullback.fst h (Z.fromSpecResidueField z))
-  have hflate : Flat e.inv :=
-    HasRingHomProperty.of_isOpenImmersion RingHom.Flat.containsIdentities
-  have hflatbc : Flat bc := Flat.isStableUnderBaseChange.of_isPullback hsq inferInstance
-  have hsurjbc : Surjective bc :=
-    Surjective.instIsStableUnderBaseChangeScheme.of_isPullback hsq inferInstance
-  have hflatp : Flat p := Flat.comp e.inv bc (hf := hflate) (hg := hflatbc)
-  have hsurjp : Surjective p := ⟨bc.surjective.comp e.inv.surjective⟩
+  have hflate : AlgebraicGeometry.Flat e.inv :=
+    AlgebraicGeometry.HasRingHomProperty.of_isOpenImmersion RingHom.Flat.containsIdentities
+  have hflatbc : AlgebraicGeometry.Flat bc := AlgebraicGeometry.Flat.isStableUnderBaseChange.of_isPullback hsq inferInstance
+  have hsurjbc : AlgebraicGeometry.Surjective bc :=
+    AlgebraicGeometry.Surjective.instIsStableUnderBaseChangeScheme.of_isPullback hsq inferInstance
+  have hflatp : AlgebraicGeometry.Flat p := AlgebraicGeometry.Flat.comp e.inv bc (hf := hflate) (hg := hflatbc)
+  have hsurjp : AlgebraicGeometry.Surjective p := ⟨bc.surjective.comp e.inv.surjective⟩
   have hpg : p ≫ h.fiberToSpecResidueField z = (f ≫ h).fiberToSpecResidueField z := by
-    simpa only [p, e, bc, Scheme.Hom.fiberToSpecResidueField, Scheme.Hom.fiber,
+    simpa only [p, e, bc, AlgebraicGeometry.Scheme.Hom.fiberToSpecResidueField, AlgebraicGeometry.Scheme.Hom.fiber,
       Category.assoc] using
       pullbackRightPullbackFstIso_inv_snd_snd h (Z.fromSpecResidueField z) f
   obtain ⟨t, ht, hrank⟩ := exists_rank_le_of_flat_surjective_of_field
@@ -161,8 +163,8 @@ public theorem boundsFiberDegrees_of_comp_of_surjective_flat {X Y Z : Scheme.{u}
 /-- **Stacks Project, Tag 03JB.** If `f` is surjective and flat and the fibres of `f ≫ h` are
 universally bounded, then so are the fibres of `h`. -/
 @[stacks 03JB "universally bounded fibres"]
-public theorem hasUniversallyBoundedFibers_of_comp_of_surjective_flat {X Y Z : Scheme.{u}}
-    (f : X ⟶ Y) (h : Y ⟶ Z) [Surjective f] [Flat f]
+public theorem hasUniversallyBoundedFibers_of_comp_of_surjective_flat {X Y Z : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (h : Y ⟶ Z) [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f]
     (hbound : HasUniversallyBoundedFibers (f ≫ h)) :
     HasUniversallyBoundedFibers h :=
   let ⟨n, hn⟩ := hbound
@@ -171,3 +173,4 @@ public theorem hasUniversallyBoundedFibers_of_comp_of_surjective_flat {X Y Z : S
 end AlgebraicGeometry
 
 end
+end Stacks

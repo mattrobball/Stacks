@@ -145,7 +145,7 @@ closure, which is étale; and étaleness descends. -/
 theorem etale_of_finite_of_smooth (A : Type u) [CommRing A] [Algebra k A] [Module.Finite k A]
     [Algebra.Smooth k A] : Algebra.Etale k A := by
   let K := AlgebraicClosure k
-  have : IsReduced (K ⊗[k] A) := Algebra.isReduced_of_smooth K _
+  have : _root_.IsReduced (K ⊗[k] A) := Algebra.isReduced_of_smooth K _
   have : IsArtinianRing (K ⊗[k] A) := IsArtinianRing.of_finite K (K ⊗[k] A)
   let eField (m : MaximalSpectrum (K ⊗[k] A)) : K ≃ₐ[K] ((K ⊗[k] A) ⧸ m.asIdeal) :=
     AlgEquiv.ofBijective (IsScalarTower.toAlgHom K K _)

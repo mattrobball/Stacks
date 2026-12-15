@@ -87,18 +87,20 @@ exploits to name the Galois module.
   which presents `μ_n` as the kernel of the `n`-th power map.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] GeometricPoint.residueFieldAlgebra
 
-variable (B : BigEtaleSite.{u}) (K : Type u) [Field K] (hK : B.Contains (Spec (.of K)))
-  (sbar : GeometricPoint (Spec (.of K))) (n : ℕ)
+variable (B : BigEtaleSite.{u}) (K : Type u) [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+  (sbar : GeometricPoint (AlgebraicGeometry.Spec (.of K))) (n : ℕ)
 
 /-! ### Reading germ evaluation on `μ_n` through the underlying invertible global function -/
 
@@ -117,8 +119,8 @@ theorem sepClosureRootsOfUnity_ext {a b : ToType (sepClosureRootsOfUnity K sbar 
 /-- Germ evaluation on a section of `μ_n`, read as an invertible element of the separable
 closure, is germ evaluation on `𝐆_m` of the invertible global function underlying the
 section. -/
-theorem coe_rootsOfUnitySectionEval_apply (U : SmallEtale B (Spec (.of K)) hK)
-    (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U)
+theorem coe_rootsOfUnitySectionEval_apply (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+    (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U)
     (s : ToType ((rootsOfUnitySheafRestriction B K hK n).obj.obj (op U))) :
     ((Additive.toMul (ULift.down
             (ConcreteCategory.hom (rootsOfUnitySectionEval B K hK sbar n U p) s)) :
@@ -131,59 +133,59 @@ theorem coe_rootsOfUnitySectionEval_apply (U : SmallEtale B (Spec (.of K)) hK)
 `Stacks.Kummer.rootsOfUnitySection` attaches to it: sections of the restricted sheaf over an
 object of the site of Tag 021B are the sections of `μ_n` over its image in Mathlib's small étale
 site. -/
-theorem rootsOfUnitySectionUnit_eq_rootsOfUnitySection (U : SmallEtale B (Spec (.of K)) hK)
+theorem rootsOfUnitySectionUnit_eq_rootsOfUnitySection (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
     (s : ToType ((rootsOfUnitySheafRestriction B K hK n).obj.obj (op U))) :
     rootsOfUnitySectionUnit B K hK n U s =
-      (Stacks.Kummer.rootsOfUnitySection.{u, u + 1} (Spec (.of K)) n
-        (op ((SmallEtale.toEtaleSite B (Spec (.of K)) hK).obj U)) s).val :=
+      (Stacks.Kummer.rootsOfUnitySection.{u, u + 1} (AlgebraicGeometry.Spec (.of K)) n
+        (op ((SmallEtale.toEtaleSite B (AlgebraicGeometry.Spec (.of K)) hK).obj U)) s).val :=
   rfl
 
 /-- **Two sections of `μ_n` with the same underlying invertible global function are equal.**
 Sections of `μ_n` over an object of the small étale site are exactly the `n`-th roots of unity in
 the global functions there. -/
-theorem rootsOfUnitySection_injective (U : SmallEtale B (Spec (.of K)) hK)
+theorem rootsOfUnitySection_injective (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
     {s s' : ToType ((rootsOfUnitySheafRestriction B K hK n).obj.obj (op U))}
     (h : rootsOfUnitySectionUnit B K hK n U s = rootsOfUnitySectionUnit B K hK n U s') :
     s = s' :=
-  (Stacks.Kummer.rootsOfUnitySection_bijective.{u, u + 1} (Spec (.of K)) n
-    (op ((SmallEtale.toEtaleSite B (Spec (.of K)) hK).obj U))).1 (Subtype.ext h)
+  (Stacks.Kummer.rootsOfUnitySection_bijective.{u, u + 1} (AlgebraicGeometry.Spec (.of K)) n
+    (op ((SmallEtale.toEtaleSite B (AlgebraicGeometry.Spec (.of K)) hK).obj U))).1 (Subtype.ext h)
 
 /-- **Every `n`-th root of unity in the global functions on an object of the small étale site is
 the invertible global function underlying a section of `μ_n`.** -/
-theorem exists_rootsOfUnitySectionUnit_eq (U : SmallEtale B (Spec (.of K)) hK)
-    (y : (Γ((SmallEtale.toScheme B (Spec (.of K)) hK).obj U, ⊤))ˣ) (hy : y ^ n = 1) :
+theorem exists_rootsOfUnitySectionUnit_eq (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+    (y : (Γ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj U, ⊤))ˣ) (hy : y ^ n = 1) :
     ∃ s : ToType ((rootsOfUnitySheafRestriction B K hK n).obj.obj (op U)),
       rootsOfUnitySectionUnit B K hK n U s = y := by
-  obtain ⟨s, hs⟩ := (Stacks.Kummer.rootsOfUnitySection_bijective.{u, u + 1} (Spec (.of K)) n
-    (op ((SmallEtale.toEtaleSite B (Spec (.of K)) hK).obj U))).2 ⟨y, hy⟩
+  obtain ⟨s, hs⟩ := (Stacks.Kummer.rootsOfUnitySection_bijective.{u, u + 1} (AlgebraicGeometry.Spec (.of K)) n
+    (op ((SmallEtale.toEtaleSite B (AlgebraicGeometry.Spec (.of K)) hK).obj U))).2 ⟨y, hy⟩
   exact ⟨s, congrArg Subtype.val hs⟩
 
 /-- Restricting a section of `μ_n` along a morphism of the small étale site pulls the underlying
 invertible global function back. -/
-theorem rootsOfUnitySectionUnit_map {U V : SmallEtale B (Spec (.of K)) hK} (f : U ⟶ V)
+theorem rootsOfUnitySectionUnit_map {U V : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK} (f : U ⟶ V)
     (s : ToType ((rootsOfUnitySheafRestriction B K hK n).obj.obj (op V))) :
     rootsOfUnitySectionUnit B K hK n U
         ((rootsOfUnitySheafRestriction B K hK n).obj.map f.op s) =
-      Units.map ((SmallEtale.toScheme B (Spec (.of K)) hK).map f).appTop.hom.toMonoidHom
+      Units.map ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).map f).appTop.hom.toMonoidHom
         (rootsOfUnitySectionUnit B K hK n V s) :=
-  Stacks.Kummer.rootsOfUnitySection_naturality.{u, u + 1} (Spec (.of K)) n
-    ((SmallEtale.toEtaleSite B (Spec (.of K)) hK).map f) s
+  Stacks.Kummer.rootsOfUnitySection_naturality.{u, u + 1} (AlgebraicGeometry.Spec (.of K)) n
+    ((SmallEtale.toEtaleSite B (AlgebraicGeometry.Spec (.of K)) hK).map f) s
 
 /-- **Germ evaluation on sections of `μ_n` is compatible with restriction along a morphism of the
 small étale site**, which is what lets it descend to the stalk. -/
-theorem rootsOfUnitySectionEval_naturality {U V : SmallEtale B (Spec (.of K)) hK} (f : U ⟶ V)
-    (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U) :
+theorem rootsOfUnitySectionEval_naturality {U V : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK} (f : U ⟶ V)
+    (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U) :
     (rootsOfUnitySheafRestriction B K hK n).obj.map f.op ≫
         rootsOfUnitySectionEval B K hK sbar n U p =
       rootsOfUnitySectionEval B K hK sbar n V
-        ((geometricPointFiber B (Spec (.of K)) hK sbar).map f p) := by
+        ((geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).map f p) := by
   refine AddCommGrpCat.hom_ext (AddMonoidHom.ext fun s => ?_)
   refine sepClosureRootsOfUnity_ext K sbar n ?_
   have hmid : geometricPointFiberEvalUnits B K hK sbar U p
         (rootsOfUnitySectionUnit B K hK n U
           ((rootsOfUnitySheafRestriction B K hK n).obj.map f.op s)) =
       geometricPointFiberEvalUnits B K hK sbar V
-        ((geometricPointFiber B (Spec (.of K)) hK sbar).map f p)
+        ((geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).map f p)
         (rootsOfUnitySectionUnit B K hK n V s) := by
     rw [rootsOfUnitySectionUnit_map, geometricPointFiberEvalUnits_map]
     rfl
@@ -196,7 +198,7 @@ theorem rootsOfUnitySectionEval_naturality {U V : SmallEtale B (Spec (.of K)) hK
 roots of unity of the separable closure.**  The germ of a section of `μ_n` on a pointed étale
 neighbourhood is sent to the value at the lift of the underlying invertible global function. -/
 def rootsOfUnityStalkToRootsOfUnity :
-    (abelianEtaleStalkFunctor.{u, u + 1} B (Spec (.of K)) hK sbar).obj
+    (abelianEtaleStalkFunctor.{u, u + 1} B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj
         (rootsOfUnitySheafRestriction B K hK n) ⟶ sepClosureRootsOfUnity K sbar n :=
   (fieldSitePoint B K hK sbar).presheafFiberDesc
     (P := (rootsOfUnitySheafRestriction B K hK n).obj)
@@ -206,8 +208,8 @@ def rootsOfUnityStalkToRootsOfUnity :
 /-- The comparison map out of the stalk, precomposed with the germ map over a pointed étale
 neighbourhood, is germ evaluation there. -/
 theorem toPresheafFiber_comp_rootsOfUnityStalkToRootsOfUnity
-    (U : SmallEtale B (Spec (.of K)) hK)
-    (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U) :
+    (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+    (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U) :
     (fieldSitePoint B K hK sbar).toPresheafFiber U p
           (rootsOfUnitySheafRestriction B K hK n).obj ≫
         rootsOfUnityStalkToRootsOfUnity B K hK sbar n =
@@ -232,7 +234,7 @@ def sepClosureRootsOfUnitySmul (σ : GeometricPoint.absoluteGaloisGroup sbar) :
     sepClosureRootsOfUnity K sbar n ⟶ sepClosureRootsOfUnity K sbar n :=
   AddCommGrpCat.ofHom (sepClosureRootsOfUnityHom K sbar n
     (Stacks.GaloisCohomology.rootsOfUnityGalHom
-        ((Spec (CommRingCat.of K)).residueField (sbar.hom default))
+        ((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField (sbar.hom default))
         ↥(GeometricPoint.separableClosure sbar) n σ).toMonoidHom)
 
 /-- The Galois action on the `n`-th roots of unity of the separable closure is the Galois action
@@ -240,7 +242,7 @@ on the underlying invertible elements. -/
 theorem coe_rootsOfUnityGalHom (σ : GeometricPoint.absoluteGaloisGroup sbar)
     (ζ : ↥(rootsOfUnity n ↥(GeometricPoint.separableClosure sbar))) :
     ((Stacks.GaloisCohomology.rootsOfUnityGalHom
-            ((Spec (CommRingCat.of K)).residueField (sbar.hom default))
+            ((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField (sbar.hom default))
             ↥(GeometricPoint.separableClosure sbar) n σ ζ :
           ↥(rootsOfUnity n ↥(GeometricPoint.separableClosure sbar))) :
         (↥(GeometricPoint.separableClosure sbar))ˣ) =
@@ -252,8 +254,8 @@ theorem coe_rootsOfUnityGalHom (σ : GeometricPoint.absoluteGaloisGroup sbar)
 translate of the lift is evaluating and then acting by the automorphism.  This is the
 equivariance that makes the comparison of the stalk with `μ_n(Kˢᵉᵖ)` a map of Galois modules. -/
 theorem rootsOfUnitySectionEval_galoisFiberAction
-    (σ : GeometricPoint.absoluteGaloisGroup sbar) (U : SmallEtale B (Spec (.of K)) hK)
-    (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U) :
+    (σ : GeometricPoint.absoluteGaloisGroup sbar) (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+    (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U) :
     rootsOfUnitySectionEval B K hK sbar n U (galoisFiberAction B K hK sbar σ p) =
       rootsOfUnitySectionEval B K hK sbar n U p ≫ sepClosureRootsOfUnitySmul K sbar n σ := by
   refine AddCommGrpCat.hom_ext (AddMonoidHom.ext fun s => ?_)
@@ -276,16 +278,16 @@ theorem rootsOfUnitySectionEval_galoisFiberAction
 
 /-- Two invertible global functions with the same value at the lift agree on a refinement of the
 neighbourhood. -/
-private theorem exists_refinement_units_map_eq (U : SmallEtale B (Spec (.of K)) hK)
-    (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U)
-    (a b : (Γ((SmallEtale.toScheme B (Spec (.of K)) hK).obj U, ⊤))ˣ)
+private theorem exists_refinement_units_map_eq (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+    (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U)
+    (a b : (Γ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj U, ⊤))ˣ)
     (h : geometricPointFiberEvalUnits B K hK sbar U p a =
       geometricPointFiberEvalUnits B K hK sbar U p b) :
-    ∃ (V : SmallEtale B (Spec (.of K)) hK) (f : V ⟶ U)
-      (q : (geometricPointFiber B (Spec (.of K)) hK sbar).obj V),
-      (geometricPointFiber B (Spec (.of K)) hK sbar).map f q = p ∧
-        Units.map ((SmallEtale.toScheme B (Spec (.of K)) hK).map f).appTop.hom.toMonoidHom a =
-          Units.map ((SmallEtale.toScheme B (Spec (.of K)) hK).map f).appTop.hom.toMonoidHom b := by
+    ∃ (V : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK) (f : V ⟶ U)
+      (q : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj V),
+      (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).map f q = p ∧
+        Units.map ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).map f).appTop.hom.toMonoidHom a =
+          Units.map ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).map f).appTop.hom.toMonoidHom b := by
   have hw : (geometricPointFiberEval B K hK sbar U p).hom (a.val - b.val) = 0 := by
     rw [map_sub, sub_eq_zero]
     exact congrArg Units.val h
@@ -300,20 +302,20 @@ right value; its `n`-th power is then one at the lift, hence already one on a re
 neighbourhood, and the restricted function is the one wanted. -/
 theorem exists_pow_eq_one_geometricPointFiberEvalUnits_eq
     (x : (↥(GeometricPoint.separableClosure sbar))ˣ) (hx : x ^ n = 1) :
-    ∃ (V : SmallEtale B (Spec (.of K)) hK)
-      (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj V)
-      (y : (Γ((SmallEtale.toScheme B (Spec (.of K)) hK).obj V, ⊤))ˣ),
+    ∃ (V : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+      (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj V)
+      (y : (Γ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj V, ⊤))ˣ),
       y ^ n = 1 ∧ geometricPointFiberEvalUnits B K hK sbar V p y = x := by
   obtain ⟨V, p, y, hy⟩ := exists_geometricPointFiberEvalUnits_eq B K hK sbar x
   obtain ⟨W, f, q, hq, hz⟩ := exists_refinement_units_map_eq B K hK sbar V p (y ^ n) 1
     (by rw [map_pow, hy, hx, map_one])
   refine ⟨W, q,
-    Units.map ((SmallEtale.toScheme B (Spec (.of K)) hK).map f).appTop.hom.toMonoidHom y,
+    Units.map ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).map f).appTop.hom.toMonoidHom y,
     by rw [← map_pow, hz, map_one], ?_⟩
   · refine Eq.trans ?_ hy
     rw [← hq]
     exact (congrArg
-      (fun φ : (Γ((SmallEtale.toScheme B (Spec (.of K)) hK).obj V, ⊤))ˣ →*
+      (fun φ : (Γ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj V, ⊤))ˣ →*
           (↥(GeometricPoint.separableClosure sbar))ˣ => φ y)
       (geometricPointFiberEvalUnits_map B K hK sbar f q)).symm
 
@@ -371,7 +373,7 @@ theorem rootsOfUnityStalkToRootsOfUnity_bijective :
       (toPresheafFiber_comp_rootsOfUnityStalkToRootsOfUnity B K hK sbar n V p) s).trans ?_
     refine sepClosureRootsOfUnity_ext K sbar n ?_
     exact (coe_rootsOfUnitySectionEval_apply B K hK sbar n V p s).trans
-      ((congrArg (fun z : (Γ((SmallEtale.toScheme B (Spec (.of K)) hK).obj V, ⊤))ˣ =>
+      ((congrArg (fun z : (Γ((SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj V, ⊤))ˣ =>
           geometricPointFiberEvalUnits B K hK sbar V p z) hs).trans hy)
 
 /-- The comparison of the stalk of `μ_n` at a geometric point of the spectrum of a field with the
@@ -385,10 +387,11 @@ instance isIso_rootsOfUnityStalkToRootsOfUnity :
 roots of unity of the separable closure**, written additively and raised to the coefficient
 universe of étale cohomology. -/
 def rootsOfUnityStalkIsoRootsOfUnity :
-    (abelianEtaleStalkFunctor.{u, u + 1} B (Spec (.of K)) hK sbar).obj
+    (abelianEtaleStalkFunctor.{u, u + 1} B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj
         (rootsOfUnitySheafRestriction B K hK n) ≅ sepClosureRootsOfUnity K sbar n :=
   asIso (rootsOfUnityStalkToRootsOfUnity B K hK sbar n)
 
 end AlgebraicGeometry
 
 end
+end Stacks

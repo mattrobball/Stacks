@@ -51,16 +51,18 @@ and `𝒪_{W', q'}` a field, the chart readings followed by
 * [Stacks Project, Tag 0ENK](https://stacks.math.columbia.edu/tag/0ENK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite IsLocalRing
+open _root_.CategoryTheory Opposite _root_.IsLocalRing
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {T : Scheme.{u}} [IsAffine T] (t : T) (ht : IsField (T.presheaf.stalk t))
+variable {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (t : T) (ht : IsField (T.presheaf.stalk t))
 
 include ht in
 /-- At a point whose local ring is a field, a nonzerodivisor of the global sections has a nonzero,
@@ -69,7 +71,7 @@ theorem isUnit_residue_germ_of_mem_nonZeroDivisors {a : Γ(T, ⊤)} (ha : a ∈ 
     IsUnit (T.residue t (T.presheaf.germ ⊤ t trivial a)) := by
   refine isUnit_iff_ne_zero.mpr fun h0 ↦ ?_
   have hb := (bijective_residue_of_isField ht).1 (h0.trans (map_zero (T.residue t).hom).symm)
-  exact nonZeroDivisors.ne_zero (T.nonZeroDivisors_le_comap_germ_top t ha) hb
+  exact nonZeroDivisors.ne_zero ((nonZeroDivisors_le_comap_germ_top T t ha)) hb
 
 /-- **The reading `Q(Γ(T, 𝒪_T)) → κ(t)` at a point whose local ring is a field**, induced by the
 germ followed by the residue map. -/
@@ -88,24 +90,24 @@ theorem totalFractionRingToResidueField_algebraMap (a : Γ(T, ⊤)) :
 field, by the reading `Q(Γ(T, 𝒪_T)) → κ(t)`. -/
 theorem fromSpecResidueField_eq_SpecMap_comp_fromSpecTotalFractionRing :
     T.fromSpecResidueField t =
-      Spec.map (CommRingCat.ofHom (totalFractionRingToResidueField t ht)) ≫
-        T.fromSpecTotalFractionRing := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (totalFractionRingToResidueField t ht)) ≫
+        (fromSpecTotalFractionRing T) := by
   have h : CommRingCat.ofHom (algebraMap Γ(T, ⊤) (FractionRing Γ(T, ⊤))) ≫
       CommRingCat.ofHom (totalFractionRingToResidueField t ht) =
       T.presheaf.germ ⊤ t trivial ≫ T.residue t := by
     ext a
     exact totalFractionRingToResidueField_algebraMap t ht a
-  rw [fromSpecTotalFractionRing, ← Category.assoc, ← Spec.map_comp, h, Spec.map_comp,
-    Category.assoc, fromSpecResidueField,
-    ← (isAffineOpen_top T).fromSpecStalk_eq_fromSpecStalk (x := t) trivial]
-  delta IsAffineOpen.fromSpecStalk
-  rw [IsAffineOpen.fromSpec_top]
+  rw [fromSpecTotalFractionRing, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, h, AlgebraicGeometry.Spec.map_comp,
+    Category.assoc, AlgebraicGeometry.Scheme.fromSpecResidueField,
+    ← (AlgebraicGeometry.isAffineOpen_top T).fromSpecStalk_eq_fromSpecStalk (x := t) trivial]
+  delta AlgebraicGeometry.IsAffineOpen.fromSpecStalk
+  rw [AlgebraicGeometry.IsAffineOpen.fromSpec_top]
 
 /-- A ring map `K → Q(𝒪_{T, y})` and a ring map `K → κ(z)` from a localization of `R` at its
 nonzerodivisors, which on `R` are the germ at `y` and the residue of the germ at `z`, are
 related by the reading `Q(𝒪_{T, y}) → κ(z)`. -/
 private theorem totalFractionToResidueFieldOfSpecializes_apply_of_algebraMap
-    {T : Scheme.{u}} {y z : T} (h : z ⤳ y) (hz : IsField (T.presheaf.stalk z))
+    {T : AlgebraicGeometry.Scheme.{u}} {y z : T} (h : z ⤳ y) (hz : IsField (T.presheaf.stalk z))
     {R K : Type*} [CommRing R] [CommRing K] [Algebra R K] [IsLocalization R⁰ K]
     (g : R →+* Γ(T, ⊤)) (F : K →+* FractionRing (T.presheaf.stalk y)) (G : K →+* T.residueField z)
     (hF : ∀ a, F (algebraMap R K a) = algebraMap _ _ (T.presheaf.germ ⊤ y trivial (g a)))
@@ -128,7 +130,7 @@ with `𝒪_{T, z}` a field, `Q(Γ(T, 𝒪_T)) → Q(𝒪_{T, y}) → κ(z)` is t
 theorem totalFractionToResidueFieldOfSpecializes_totalFractionRingToStalkFractionRing
     {y : T} (h : t ⤳ y) (f : FractionRing Γ(T, ⊤)) :
     totalFractionToResidueFieldOfSpecializes h ht (FractionRing (T.presheaf.stalk y))
-        (T.totalFractionRingToStalkFractionRing y f) =
+        ((totalFractionRingToStalkFractionRing T y f)) =
       totalFractionRingToResidueField t ht f := by
   exact totalFractionToResidueFieldOfSpecializes_apply_of_algebraMap h ht (RingHom.id _) _ _
     (fun a ↦ totalFractionRingToStalkFractionRing_algebraMap T y a)
@@ -137,10 +139,11 @@ theorem totalFractionToResidueFieldOfSpecializes_totalFractionRingToStalkFractio
 end AlgebraicGeometry.Scheme
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Evaluation at a field point factoring through `Spec Q(Γ(U, 𝒪_U))`.**  If a field-valued
 representative `p` of the generic point of an integral algebraic space `Y` factors through the
@@ -149,13 +152,13 @@ spectrum of the total ring of fractions of an affine étale chart `U` by a morph
 `Q(Γ(U, 𝒪_U))` (Stacks 0ENK). -/
 theorem evalRingHom_eq_rationalFunctionsToTotalFractionRing
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
-    (hInt : IsIntegralSpace B S hS Y) (U : BigFppfOver B S hS) [IsAffine U.left.obj]
-    [IsReduced U.left.obj] [IsLocallyNoetherian U.left.obj] (c : yoneda.obj U ⟶ Y)
+    (hInt : IsIntegralSpace B S hS Y) (U : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine U.left.obj]
+    [AlgebraicGeometry.IsReduced U.left.obj] [AlgebraicGeometry.IsLocallyNoetherian U.left.obj] (c : yoneda.obj U ⟶ Y)
     (hc : IsEtale B S hS c) (p : FieldValuedPoint B S hS Y)
     (hp : p.class B S hS Y = genericPoint B S hS hY hInt)
     (ρ : FractionRing Γ(U.left.obj, ⊤) →+* p.carrier)
     (g : p.siteObject B S hS Y ⟶ totalFractionObject B S hS U)
-    (hgS : (BigFppfOver.toScheme B S hS).map g = Spec.map (CommRingCat.ofHom ρ))
+    (hgS : (BigFppfOver.toScheme B S hS).map g = AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ))
     (hg : yoneda.map (g ≫ totalFractionObjectMap B S hS U) ≫ c = fieldMorphism B S hS Y p)
     (x : rationalFunctions B S hS hY) :
     evalRingHom B S hS hY hInt p hp x =
@@ -167,21 +170,21 @@ theorem evalRingHom_eq_rationalFunctionsToTotalFractionRing
     rw [j.property, ← Category.assoc, ← yoneda.map_comp]
     exact hg
   have h2 : rationalFunctionsToTotalFractionRing B S hS hY U c hc (f.toRationalMap B S hS) =
-      (Scheme.ΓSpecIso (CommRingCat.of (FractionRing Γ(U.left.obj, ⊤)))).hom.hom
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (FractionRing Γ(U.left.obj, ⊤)))).hom.hom
         (affineLineCoordinate B S hS (op (totalFractionObject B S hS U))
           (yonedaEquiv (j.val ≫ f.hom))) :=
-    congrArg (Scheme.ΓSpecIso (CommRingCat.of (FractionRing Γ(U.left.obj, ⊤)))).hom.hom
+    congrArg (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (FractionRing Γ(U.left.obj, ⊤)))).hom.hom
       (evalSiteRingHom_eq B S hS hY hm f j.val j.property)
   refine (evalRingHom_eq_appTop B S hS hY hInt p hp f _ j.val g hj).trans ?_
   rw [h2]
-  have key : ∀ (k : Spec (CommRingCat.of p.carrier) ⟶
-      Spec (CommRingCat.of (FractionRing Γ(U.left.obj, ⊤)))) (_ : k =
-          Spec.map (CommRingCat.ofHom ρ))
-      (a : Γ(Spec (CommRingCat.of (FractionRing Γ(U.left.obj, ⊤))), ⊤)),
-      (Scheme.ΓSpecIso (CommRingCat.of p.carrier)).hom.hom (k.appTop a) =
-        ρ ((Scheme.ΓSpecIso (CommRingCat.of (FractionRing Γ(U.left.obj, ⊤)))).hom.hom a) := by
+  have key : ∀ (k : AlgebraicGeometry.Spec (CommRingCat.of p.carrier) ⟶
+      AlgebraicGeometry.Spec (CommRingCat.of (FractionRing Γ(U.left.obj, ⊤)))) (_ : k =
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ))
+      (a : Γ(AlgebraicGeometry.Spec (CommRingCat.of (FractionRing Γ(U.left.obj, ⊤))), ⊤)),
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of p.carrier)).hom.hom (k.appTop a) =
+        ρ ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (FractionRing Γ(U.left.obj, ⊤)))).hom.hom a) := by
     rintro k rfl a
-    exact ConcreteCategory.congr_hom (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom ρ)) a
+    exact ConcreteCategory.congr_hom (AlgebraicGeometry.Scheme.ΓSpecIso_naturality (CommRingCat.ofHom ρ)) a
   exact key _ hgS _
 
 /-! ### Reading meromorphic functions of a chart at a point whose local ring is a field -/
@@ -190,7 +193,7 @@ section Meromorphic
 
 attribute [local instance] chartMeromorphicFunctionAlgebra
 
-variable (Y : AlgebraicSpaces B S hS) (W : SmallEtale B S hS Y.obj) (hW : IsAffine (chartScheme W))
+variable (Y : AlgebraicSpaces B S hS) (W : SmallEtale B S hS Y.obj) (hW : AlgebraicGeometry.IsAffine (chartScheme W))
     (hK : IsFractionRing ((structurePresheaf B S hS Y.obj).obj (op W))
       ((meromorphicFunctionSheaf B S hS Y.obj Y.property).obj.obj (op W)))
     (w : chartScheme W) (hw : IsField ((chartScheme W).presheaf.stalk w))
@@ -251,9 +254,9 @@ theorem PrimeDivisor.isField_stalk_baseChangeChart :
   refine Order.coheight_eq_zero.mp ((Z.coheight_eq_zero_iff_baseChangeChart B S hS hX V q').mpr ?_)
   exact Z.class_baseChangeChartFieldPoint B S hS hX V q' hq'
 
-variable [IsAffine (Z.baseChangeChart B S hS hX V).obj.left.left.obj]
-    [IsReduced (Z.baseChangeChart B S hS hX V).obj.left.left.obj]
-    [IsLocallyNoetherian (Z.baseChangeChart B S hS hX V).obj.left.left.obj]
+variable [AlgebraicGeometry.IsAffine (Z.baseChangeChart B S hS hX V).obj.left.left.obj]
+    [AlgebraicGeometry.IsReduced (Z.baseChangeChart B S hS hX V).obj.left.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian (Z.baseChangeChart B S hS hX V).obj.left.left.obj]
     (hz : IsField ((Z.baseChangeChart B S hS hX V).obj.left.left.obj.presheaf.stalk q'))
 
 /-- **(B4, rational functions, first half): the value at `q'` of a rational function of `Z` is
@@ -269,7 +272,7 @@ theorem PrimeDivisor.baseChangeChartRationalReading_eq_totalFractionRingToResidu
             (Z.baseChangeChart B S hS hX V).property) f) := by
   have hfac := Scheme.fromSpecResidueField_eq_SpecMap_comp_fromSpecTotalFractionRing
     (T := (Z.baseChangeChart B S hS hX V).obj.left.left.obj) q' hz
-  have hw : Spec.map (CommRingCat.ofHom
+  have hw : AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Scheme.totalFractionRingToResidueField
         (T := (Z.baseChangeChart B S hS hX V).obj.left.left.obj) q' hz)) ≫
       B.inclusion.map (totalFractionObject B S hS (Z.baseChangeChart B S hS hX V).obj.left).hom =
@@ -320,10 +323,11 @@ theorem PrimeDivisor.totalFractionToResidueFieldOfSpecializes_chartPointRational
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology chartMeromorphicFunctionAlgebra
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (Z : PrimeDivisor B S hS X) (L : Modules.{u, u} B S hS X hX)
     (hL : IsInvertibleModule (B := B) ⟨X, hX⟩ L) (V : SmallEtale B S hS X)
@@ -348,7 +352,7 @@ def PrimeDivisor.baseChangeChartSectionCoefficient
 /-- **The reading at a point `q'` of `W'` (with `𝒪_{W', q'}` a field) of a meromorphic section
 of `ℒ|_Z` against the restricted generator**: the value in `κ(q')` of its coefficient. -/
 def PrimeDivisor.baseChangeChartSectionReading
-    (hW : IsAffine (chartScheme (Z.baseChangeChart B S hS hX V)))
+    (hW : AlgebraicGeometry.IsAffine (chartScheme (Z.baseChangeChart B S hS hX V)))
     (hK : @IsFractionRing ((structurePresheaf B S hS (Z.space B S hS).obj).obj
         (op (Z.baseChangeChart B S hS hX V))) _
       ((meromorphicFunctionSheaf B S hS (Z.space B S hS).obj (Z.space B S hS).property).obj.obj
@@ -366,3 +370,4 @@ def PrimeDivisor.baseChangeChartSectionReading
 end AlgebraicGeometry.Space
 
 end
+end Stacks

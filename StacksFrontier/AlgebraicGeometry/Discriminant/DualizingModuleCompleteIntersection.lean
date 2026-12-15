@@ -75,7 +75,7 @@ source's `dim B = 0`, and it rules out the zero ring, whose Krull dimension is `
 
 open CategoryTheory CategoryTheory.Limits
 open CategoryTheory.MonoidalCategory
-open CochainComplex.DerivedExtensionScalars
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
 open scoped TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
@@ -139,7 +139,7 @@ private theorem isRelativeGlobalCompleteIntersection_of_isGlobalCompleteIntersec
     hB.resolve_left (not_subsingleton_iff_nontrivial.mpr inferInstance)
   let P : Algebra.Presentation k B (Fin n) (Fin c) :=
     (Algebra.Presentation.naive (v := f)).ofAlgEquiv e.symm
-  have : P.IsRelativeGlobalCompleteIntersection := by
+  have : (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P) := by
     refine ⟨fun p hp hfiber => ?_⟩
     obtain rfl : p = ⊥ := (Ideal.eq_bot_or_top p).resolve_right hp.ne_top
     let eFiber : (⊥ : Ideal k).Fiber B ≃ₐ[k] B :=
@@ -209,7 +209,7 @@ private noncomputable def derivedHom_single_coextendScalars_iso
     exact ⟨J, g, hJ, hg⟩
   have : IsIso (α.app
       ((HomotopyCategory.quotient (ModuleCat.{u} k) (ComplexShape.up ℤ)).obj I)) := by
-    have hh := Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    have hh := CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       F hA
     have : RF.IsRightDerivedFunctor α W := Dualizing.derivedHom_isRightDerivedFunctor f
     exact hh.2 (L := DerivedCategory.Qh) (RF := RF) (α := α) I hI
@@ -269,7 +269,7 @@ private theorem module_invertible_of_derived_single_invertible
     {R : Type u} [CommRing R] (M : ModuleCat.{u} R)
     (hfaith : FaithfulSMul R M)
     (hinv : letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory R).choose
-      MonoidalCategory.IsInvertible
+      CategoryTheory.MonoidalCategory.IsInvertible
         ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M)) :
     Module.Invertible R M := by
   let D := (DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M
@@ -514,7 +514,7 @@ private noncomputable def coextendScalars_dual_equiv
 
 /-- Invertibility of an object of a monoidal category transfers along an isomorphism. -/
 private theorem isInvertible_of_iso {C : Type*} [Category C] [MonoidalCategory C] {X Y : C}
-    (e : X ≅ Y) (h : MonoidalCategory.IsInvertible X) : MonoidalCategory.IsInvertible Y := by
+    (e : X ≅ Y) (h : CategoryTheory.MonoidalCategory.IsInvertible X) : CategoryTheory.MonoidalCategory.IsInvertible Y := by
   obtain ⟨h⟩ := h
   exact ⟨{
     inv := h.inv
@@ -526,7 +526,7 @@ scalars of `K` to `B`, placed in degree zero, is invertible in `D(B)`. -/
 private theorem isGorensteinRing_iff_isInvertible_single_coextendScalars
     {K B : Type v} [Field K] [CommRing B] [Algebra K B] [Module.Finite K B] [IsNoetherianRing B] :
     letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory B).choose
-    Dualizing.IsGorensteinRing B ↔ MonoidalCategory.IsInvertible
+    Dualizing.IsGorensteinRing B ↔ CategoryTheory.MonoidalCategory.IsInvertible
       ((DerivedCategory.singleFunctor (ModuleCat.{v} B) 0).obj
         ((ModuleCat.coextendScalars (algebraMap K B)).obj (ModuleCat.of K K))) := by
   let := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory B).choose
@@ -589,7 +589,7 @@ theorem invertible_dual_of_isGorensteinRing
 theorem isInvertible_single_of_invertible {R : Type u} [CommRing R] (M : ModuleCat.{u} R)
     [Module.Invertible R M] :
     letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory R).choose
-    MonoidalCategory.IsInvertible
+    CategoryTheory.MonoidalCategory.IsInvertible
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M) := by
   let := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory R).choose
   refine ((DerivedCategory.Invertible.isInvertible_iff_locallyShiftedUnit _).1).mpr ?_

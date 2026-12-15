@@ -52,7 +52,8 @@ algebra need not be.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace ExternallyGraded
 
@@ -359,7 +360,7 @@ instance (M N : RightModuleCat 𝒜) :
 
 /-- The category of graded right modules is graded by the degrees of homogeneous maps. -/
 @[stacks 09MN "graded_category_of_graded_modules"]
-instance instGradedCategory : GradedCategory R (RightModuleCat 𝒜) where
+instance instGradedCategory : CategoryTheory.GradedCategory R (RightModuleCat 𝒜) where
   grade M N := DirectSum.lofRange (R := R) (fun n ↦ HomogeneousMap M N n)
   decomposition M N := DirectSum.lofRangeDecomposition (R := R) _
   id_mem M := ⟨HomogeneousMap.id M, rfl⟩
@@ -373,20 +374,20 @@ instance instGradedCategory : GradedCategory R (RightModuleCat 𝒜) where
 /-- A morphism has degree `n` if and only if it is a single homogeneous map of degree `n`. -/
 @[simp]
 theorem mem_grade_iff {M N : RightModuleCat 𝒜} {n : ℤ} {f : M ⟶ N} :
-    f ∈ GradedCategory.grade (R := R) M N n ↔
+    f ∈ CategoryTheory.GradedCategory.grade (R := R) M N n ↔
       ∃ g : HomogeneousMap M N n, DirectSum.of _ n g = f := Iff.rfl
 
 /-- The canonical identification of degree-zero morphisms with graded right-module maps. -/
 @[stacks 09MN "degree-zero morphisms"]
 noncomputable def degreeZeroHomEquiv (𝒜 : ExternallyGradedAlgebra.{u, v} R)
     (M N : RightModuleCat.{u, v, w} 𝒜) :
-    { e : GradedCategory.DegreeZero.Hom R (RightModuleCat 𝒜) M N ≃ HomogeneousMap M N 0 //
+    { e : CategoryTheory.GradedCategory.DegreeZero.Hom R (RightModuleCat 𝒜) M N ≃ HomogeneousMap M N 0 //
       ∀ f, (e f).val = toLinearMap M N f.val } :=
-  let hmem : ∀ f : GradedCategory.DegreeZero.Hom R (RightModuleCat 𝒜) M N,
+  let hmem : ∀ f : CategoryTheory.GradedCategory.DegreeZero.Hom R (RightModuleCat 𝒜) M N,
       ∃ g : HomogeneousMap M N 0,
         DirectSum.of (fun n ↦ HomogeneousMap M N n) 0 g = f.val :=
     fun f => (mem_grade_iff (R := R) (M := M) (N := N)).mp f.property
-  let e : GradedCategory.DegreeZero.Hom R (RightModuleCat 𝒜) M N ≃ HomogeneousMap M N 0 :=
+  let e : CategoryTheory.GradedCategory.DegreeZero.Hom R (RightModuleCat 𝒜) M N ≃ HomogeneousMap M N 0 :=
     { toFun := fun f => Classical.choose (hmem f)
       invFun := fun g => ⟨DirectSum.of (fun n ↦ HomogeneousMap M N n) 0 g,
         (mem_grade_iff (R := R) (M := M) (N := N)).mpr ⟨g, rfl⟩⟩
@@ -404,28 +405,29 @@ noncomputable def degreeZeroHomEquiv (𝒜 : ExternallyGradedAlgebra.{u, v} R)
 theorem degreeZeroHomEquiv_id (𝒜 : ExternallyGradedAlgebra.{u, v} R)
     (M : RightModuleCat.{u, v, w} 𝒜) :
     ((degreeZeroHomEquiv 𝒜 M M).val
-      (GradedCategory.DegreeZero.identity R (RightModuleCat 𝒜) M)) =
+      (CategoryTheory.GradedCategory.DegreeZero.identity R (RightModuleCat 𝒜) M)) =
       HomogeneousMap.id M := by
   refine HomogeneousMap.ext _ _ fun x ↦ ?_
   rw [(degreeZeroHomEquiv 𝒜 M M).property]
-  simp [GradedCategory.DegreeZero.identity, toLinearMap_category_id]
+  simp [CategoryTheory.GradedCategory.DegreeZero.identity, toLinearMap_category_id]
 
 /-- Under the canonical identification, composition is composition of homogeneous maps. -/
 @[stacks 09MN "composition"]
 theorem degreeZeroHomEquiv_comp (𝒜 : ExternallyGradedAlgebra.{u, v} R)
     {M N P : RightModuleCat.{u, v, w} 𝒜}
-    (f : GradedCategory.DegreeZero.Hom R (RightModuleCat 𝒜) M N)
-    (g : GradedCategory.DegreeZero.Hom R (RightModuleCat 𝒜) N P) :
+    (f : CategoryTheory.GradedCategory.DegreeZero.Hom R (RightModuleCat 𝒜) M N)
+    (g : CategoryTheory.GradedCategory.DegreeZero.Hom R (RightModuleCat 𝒜) N P) :
     (degreeZeroHomEquiv 𝒜 M P).val
-      (GradedCategory.DegreeZero.comp R (RightModuleCat 𝒜) f g) =
+      (CategoryTheory.GradedCategory.DegreeZero.comp R (RightModuleCat 𝒜) f g) =
       HomogeneousMap.comp ((degreeZeroHomEquiv 𝒜 M N).val f)
         ((degreeZeroHomEquiv 𝒜 N P).val g) := by
   refine HomogeneousMap.ext _ _ fun x ↦ ?_
   rw [(degreeZeroHomEquiv 𝒜 M P).property]
-  simp only [GradedCategory.DegreeZero.comp, toLinearMap_category_comp,
+  simp only [CategoryTheory.GradedCategory.DegreeZero.comp, toLinearMap_category_comp,
     LinearMap.comp_apply, HomogeneousMap.comp_val]
   rw [(degreeZeroHomEquiv 𝒜 M N).property, (degreeZeroHomEquiv 𝒜 N P).property]
 
 end RightModuleCat
 
 end ExternallyGraded
+end Stacks

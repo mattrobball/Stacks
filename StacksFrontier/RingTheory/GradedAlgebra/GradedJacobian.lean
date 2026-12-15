@@ -52,18 +52,20 @@ every quotient of it is. The content of the result is therefore the existence of
 degree bookkeeping above.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 variable {R σ : Type*} [CommSemiring R] {φ : MvPolynomial σ R}
 
 /-- A partial derivative of a weighted homogeneous polynomial vanishes as soon as the weight of
 the variable differentiated against exceeds the weighted degree. -/
 theorem IsWeightedHomogeneous.pderiv_eq_zero_of_lt' {w : σ → ℕ} {n : ℕ} {i : σ}
-    (h : φ.IsWeightedHomogeneous w n) (hi : n < w i) : pderiv i φ = 0 := by
+    (h : φ.IsWeightedHomogeneous w n) (hi : n < w i) : _root_.MvPolynomial.pderiv i φ = 0 := by
   refine MvPolynomial.ext _ _ fun m => ?_
-  rw [coeff_pderiv, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+  rw [_root_.MvPolynomial.coeff_pderiv, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
   rcases eq_or_ne (φ.coeff (m + Finsupp.single i 1)) 0 with h0 | h0
   · rw [h0, zero_mul]
   · exfalso
@@ -77,17 +79,18 @@ number weights the partial derivative of a weighted homogeneous polynomial of we
 derivative vanishes in the case `n < w i`. -/
 theorem IsWeightedHomogeneous.pderiv_tsub {w : σ → ℕ} {n : ℕ} {i : σ}
     (h : φ.IsWeightedHomogeneous w n) :
-    (pderiv i φ).IsWeightedHomogeneous w (n - w i) := by
+    (_root_.MvPolynomial.pderiv i φ).IsWeightedHomogeneous w (n - w i) := by
   rcases le_or_gt (w i) n with hi | hi
   · exact h.pderiv (Nat.sub_add_cancel hi)
-  · rw [h.pderiv_eq_zero_of_lt' hi]
-    exact isWeightedHomogeneous_zero _ _ _
+  · rw [(pderiv_eq_zero_of_lt' h hi)]
+    exact _root_.MvPolynomial.isWeightedHomogeneous_zero _ _ _
 
 end MvPolynomial
 
 namespace GradedAlgebra
+open scoped _root_.GradedAlgebra
 
-open MvPolynomial
+open MvPolynomial _root_.MvPolynomial
 
 universe u v
 
@@ -103,10 +106,10 @@ theorem mul_aeval_pderiv_mem_grading (grading : ℕ → Submodule k P) [GradedAl
     z * aeval x (pderiv i G) ∈ grading ej := by
   rcases le_or_gt (d i) ej with hle | hlt
   · have h1 : aeval x (pderiv i G) ∈ grading (ej - d i) :=
-      aeval_mem_grading_of_isWeightedHomogeneous grading hx hG.pderiv_tsub
+      aeval_mem_grading_of_isWeightedHomogeneous grading hx (Stacks.MvPolynomial.IsWeightedHomogeneous.pderiv_tsub hG)
     have h2 := SetLike.mul_mem_graded hz h1
     rwa [Nat.add_sub_cancel' hle] at h2
-  · rw [hG.pderiv_eq_zero_of_lt' hlt, map_zero, mul_zero]
+  · rw [(Stacks.MvPolynomial.IsWeightedHomogeneous.pderiv_eq_zero_of_lt' hG hlt), map_zero, mul_zero]
     exact (grading ej).zero_mem
 
 /-- One term of the graded Jacobian: the `k`-linear map sending `p` to
@@ -188,3 +191,4 @@ theorem exists_gradedJacobian (grading : ℕ → Submodule k P) [GradedAlgebra g
 end GradedAlgebra
 
 end
+end Stacks

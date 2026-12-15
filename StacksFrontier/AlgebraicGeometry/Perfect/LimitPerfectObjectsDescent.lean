@@ -29,14 +29,16 @@ pullback of a perfect object of `D(𝒪_{S_i})` for some `i`.
 * [Stacks Project, Tag 09RF](https://stacks.math.columbia.edu/tag/09RF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite StrictlyPerfect
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
 
 namespace AlgebraicGeometry.DescentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -47,12 +49,12 @@ stage. -/
 def identityRelative : RelativeDescentSituation.{u, u} I where
   descent := D
   X₀ := Over.mk (𝟙 (D.system.obj (op D.base)))
-  flat := inferInstanceAs (Flat (𝟙 _))
-  finitePresentation := ⟨inferInstanceAs (LocallyOfFinitePresentation (𝟙 _)),
-    inferInstanceAs (QuasiCompact (𝟙 _)), inferInstanceAs (QuasiSeparated (𝟙 _))⟩
+  flat := inferInstanceAs (AlgebraicGeometry.Flat (𝟙 _))
+  finitePresentation := ⟨inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (𝟙 _)),
+    inferInstanceAs (AlgebraicGeometry.QuasiCompact (𝟙 _)), inferInstanceAs (AlgebraicGeometry.QuasiSeparated (𝟙 _))⟩
 
 /-- The second projection of the fibre product along an identity is an isomorphism. -/
-theorem isIso_pullback_snd_id {X Y : Scheme.{u}} (g : Y ⟶ X) : IsIso (pullback.snd (𝟙 X) g) :=
+theorem isIso_pullback_snd_id {X Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X) : IsIso (pullback.snd (𝟙 X) g) :=
   inferInstance
 
 /-- Perfect objects descend along a directed limit: every perfect object of `D(𝒪_S)` is, up to
@@ -74,7 +76,7 @@ theorem exists_isPerfect_derivedPullback_iso
   have hs : IsIso (D.identityRelative.structureMapAt i) := isIso_pullback_snd_id _
   have : CompactSpace (D.identityRelative.descent.system.obj (op i.val)) := D.quasiCompact i.val
   have : CompactSpace (D.identityRelative.schemeAt i) :=
-    (Scheme.homeoOfIso (asIso (D.identityRelative.structureMapAt i)).symm).compactSpace
+    (AlgebraicGeometry.Scheme.homeoOfIso (asIso (D.identityRelative.structureMapAt i)).symm).compactSpace
   have hEi' := Scheme.Hom.isPerfect_of_isPerfectRelativeTo_of_isIso
     (D.identityRelative.structureMapAt i) Ei hEi
   let es := asIso (D.identityRelative.structureMapAt i)
@@ -94,3 +96,4 @@ theorem exists_isPerfect_derivedPullback_iso
 end AlgebraicGeometry.DescentSituation
 
 end
+end Stacks

@@ -44,13 +44,15 @@ the identity `det_{κ'}(u : M ⊗_A A') = ∏ det_{κ'}(u : B'_{𝔮'}/π)`.
 
 @[expose] public section
 
-open IsLocalRing
+namespace Stacks
+open _root_.IsLocalRing
 
 open scoped TensorProduct
 
 universe u v w
 
 namespace AlgebraicGeometry.TameSymbolPreparation
+open scoped _root_.AlgebraicGeometry
 
 section TensorQuotient
 
@@ -457,3 +459,4 @@ theorem det_localization_fibreRing (hV : IsFiniteLength A' (FibreRing A' P q))
 end Fibre
 
 end AlgebraicGeometry.TameSymbolPreparation
+end Stacks

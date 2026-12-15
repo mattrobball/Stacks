@@ -47,15 +47,15 @@ namespace Stacks.AlgebraicGeometry.ProperAmpleCohomology
 /-- On a scheme carrying an ample invertible module `ℒ`, every coherent module `ℱ` is a quotient
 of a finite direct sum `⨁_{j ∈ ι} ℒ ^⊗ dⱼ` of integer tensor powers of `ℒ`. -/
 theorem exists_epi_biproduct_tensorPowModule_of_isAmple {X : Scheme.{u}} (F L : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] [IsInvertibleModule X L] (hL : IsAmple X L) :
+    [Root.SheafOfModules.IsCoherent F] [IsInvertibleModule X L] (hL : IsAmple X L) :
     ∃ (ι : Type u) (_ : Finite ι) (d : ι → ℤ)
-      (b : Bicone fun j : ι => tensorPowModule X L (d j)) (_ : b.IsBilimit)
+      (b : Limits.Bicone fun j : ι => tensorPowModule X L (d j)) (_ : b.IsBilimit)
       (p : b.pt ⟶ F), Epi p := by
   obtain ⟨-, hquot⟩ :=
     Stacks.AmpleLocalGeneration.quasiSeparatedSpace_and_exists_epi_biproduct_of_isAmple L hL
   obtain ⟨n, ι, hfin, -, b, hb, p, hp⟩ :=
-    hquot F (_root_.isQuasicoherent_of_isCoherent F)
-      _root_.SheafOfModules.IsCoherent.isFiniteType
+    hquot F (isQuasicoherent_of_isCoherent F)
+      Root.SheafOfModules.IsCoherent.isFiniteType
   exact ⟨ι, hfin, fun _ => -n, b, hb, p, hp⟩
 
 /-- Let `f : X ⟶ S` be proper with `S` Noetherian, let `ℒ` be an ample invertible `𝒪_X`-module
@@ -66,10 +66,10 @@ and let `ℱ` be a coherent `𝒪_X`-module. Then there are a finite index type 
    clauses (1), (3), (4) and (5) are not covered"]
 theorem exists_epi_biproduct_tensorPowModule {X S : Scheme.{u}} (f : X ⟶ S)
     [AlgebraicGeometry.IsNoetherian S] [IsProper f] (F L : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F]
+    [Root.SheafOfModules.IsCoherent F]
     [IsInvertibleModule X L] (hL : IsAmple X L) :
     ∃ (ι : Type u) (_ : Finite ι) (d : ι → ℤ)
-      (b : Bicone fun j : ι => tensorPowModule X L (d j)) (_ : b.IsBilimit)
+      (b : Limits.Bicone fun j : ι => tensorPowModule X L (d j)) (_ : b.IsBilimit)
       (p : b.pt ⟶ F), Epi p :=
   exists_epi_biproduct_tensorPowModule_of_isAmple F L hL
 
@@ -83,7 +83,7 @@ theorem exists_epi_biproduct_tensorPowModule {X S : Scheme.{u}} (f : X ⟶ S)
   of a coherent module, with one exponent serving every positive degree"]
 theorem exists_isZero_Hgroup_tensorPowTwist {X : Scheme.{u}} {R : Type u}
     [CommRing R] [IsNoetherianRing R] (f : X ⟶ Spec (CommRingCat.of R)) [IsProper f]
-    (F L : X.Modules) [_root_.SheafOfModules.IsCoherent F] [IsInvertibleModule X L]
+    (F L : X.Modules) [Root.SheafOfModules.IsCoherent F] [IsInvertibleModule X L]
     (hL : IsAmple X L) :
     ∃ d₀ : ℕ, ∀ d p : ℕ, d₀ ≤ d → 0 < p →
       IsZero (Hgroup X.ringCatSheaf ⊤ p

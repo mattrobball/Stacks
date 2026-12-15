@@ -29,9 +29,11 @@ standard properties of [Stacks, Tag 015B]:
 
 @[expose] public section
 
-open CategoryTheory Limits Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory Limits Pretriangulated
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 open _root_.DerivedCategory
 
@@ -148,17 +150,18 @@ theorem rightDerivedPlus_properties :
           (∃ hz : δ i ≫ (Plus.homologyFunctor B (i + 1)).map
               (F.rightDerivedFunctorPlus.map (Plus.Q.map S.f)) = 0,
             (ShortComplex.mk _ _ hz).Exact)) ∧
-      ((∀ i < 0, ∀ X : A, IsZero ((F.rightDerivedPlus i).obj X)) ∧
-        Nonempty (F.rightDerivedPlus 0 ≅ F)) ∧
-      (∀ i : ℤ, 0 < i → ∀ (I : A), Injective I → IsZero ((F.rightDerivedPlus i).obj I)) ∧
-      ((∀ n : ℕ, (Stacks.DerivedIndexing.plusDelta F).functor n = F.rightDerivedPlus n) ∧
+      ((∀ i < 0, ∀ X : A, IsZero (((rightDerivedPlus F i)).obj X)) ∧
+        Nonempty ((rightDerivedPlus F 0) ≅ F)) ∧
+      (∀ i : ℤ, 0 < i → ∀ (I : A), Injective I → IsZero (((rightDerivedPlus F i)).obj I)) ∧
+      ((∀ n : ℕ, (Stacks.DerivedIndexing.plusDelta F).functor n = (rightDerivedPlus F n)) ∧
         (Stacks.DerivedIndexing.plusDelta F).IsUniversal) :=
-  ⟨fun S hS ↦ F.exists_δ_exact_homology_rightDerivedFunctorPlus S hS,
+  ⟨fun S hS ↦ (exists_δ_exact_homology_rightDerivedFunctorPlus F S hS),
     ⟨fun i hi X ↦ Stacks.RightDerivedPlus.isZero_rightDerivedPlus_obj F i hi X,
       ⟨Stacks.RightDerivedPlus.rightDerivedPlusZeroIso F⟩⟩,
-    fun i hi I _ ↦ F.isZero_rightDerivedPlus_obj_injective i hi.ne' I,
+    fun i hi I _ ↦ (isZero_rightDerivedPlus_obj_injective F i hi.ne' I),
     ⟨fun _ ↦ rfl, DeltaFunctor.isUniversal_of_effaceable _⟩⟩
 
 end Properties
 
 end CategoryTheory.Functor
+end Stacks

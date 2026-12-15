@@ -60,17 +60,19 @@ point in the internal-Hom clause. The nonisomorphisms are of the underlying `�
 * [Stacks Project, Tag 0EBB](https://stacks.math.columbia.edu/tag/0EBB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MonoidalCategory TopologicalSpace
+open _root_.CategoryTheory MonoidalCategory _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveModules (IsReflexive unitModule dualSheaf)
 open Stacks.AlgebraicGeometry.ReflexiveHull (CoherentReflexiveModules)
-open AlgebraicGeometry.CoherentReflexive (tensorObj dualObj)
+open _root_.Stacks.AlgebraicGeometry.CoherentReflexive (tensorObj dualObj)
 open Stacks.PlaneSubalgebra
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The example of Stacks Tag 0EBB as a sheaf on an affine scheme -/
 
@@ -126,38 +128,38 @@ theorem finrank_planeModule : Module.finrank planeRing.{u} planeModule.{u} = 1 :
 
 /-- `P~` is coherent on `Spec R`. -/
 instance isCoherent_tilde_planeModule :
-    _root_.SheafOfModules.IsCoherent (tilde planeModule.{u}) :=
+    Root.SheafOfModules.IsCoherent (AlgebraicGeometry.tilde planeModule.{u}) :=
   tilde_isCoherent_of_finite planeModule.{u}
 
 /-- `P~` is a reflexive `𝒪_{Spec R}`-module. -/
-theorem isReflexive_tilde_planeModule : IsReflexive (tilde planeModule.{u}) :=
+theorem isReflexive_tilde_planeModule : IsReflexive (AlgebraicGeometry.tilde planeModule.{u}) :=
   isReflexive_tilde planeModule.{u}
 
 /-- The sheaf `P~` associated to `k[x, y]` on `Spec R`, as a coherent reflexive module. -/
-noncomputable def planeSheaf : CoherentReflexiveModules (Spec planeRing.{u}) :=
-  ⟨⟨tilde planeModule.{u}, isCoherent_tilde_planeModule.{u}⟩, isReflexive_tilde_planeModule.{u}⟩
+noncomputable def planeSheaf : CoherentReflexiveModules (AlgebraicGeometry.Spec planeRing.{u}) :=
+  ⟨⟨AlgebraicGeometry.tilde planeModule.{u}, isCoherent_tilde_planeModule.{u}⟩, isReflexive_tilde_planeModule.{u}⟩
 
 /-- `P~` has fibre rank one at the generic point of `Spec R`. -/
 theorem fiberRank_planeSheaf :
-    Scheme.Modules.fiberRank (tilde planeModule.{u}) (genericPoint (Spec planeRing.{u})) = 1 :=
+    Scheme.Modules.fiberRank (AlgebraicGeometry.tilde planeModule.{u}) (genericPoint (AlgebraicGeometry.Spec planeRing.{u})) = 1 :=
   fiberRank_tilde_genericPoint_eq_one planeModule.{u} planeFunctional.{u}
     injective_planeFunctional.{u}
 
 /-- `P~` has rank one at *every* point of `Spec R`, not only at the generic point. -/
-theorem rank_stalk_planeSheaf (x : Spec planeRing.{u}) :
-    Module.rank ((Spec planeRing.{u}).presheaf.stalk x)
-      ((tilde planeModule.{u}).presheaf.stalk x) = 1 :=
+theorem rank_stalk_planeSheaf (x : AlgebraicGeometry.Spec planeRing.{u}) :
+    Module.rank ((AlgebraicGeometry.Spec planeRing.{u}).presheaf.stalk x)
+      ((AlgebraicGeometry.tilde planeModule.{u}).presheaf.stalk x) = 1 :=
   rank_stalk_tilde_eq_one planeModule.{u} finrank_planeModule.{u} x
 
 /-! ### The three computations -/
 
 /-- **The dual of `P~` is `m~`.** -/
 noncomputable def dualSheaf_tilde_planeModule_iso :
-    dualSheaf (tilde planeModule.{u}) ≅ tilde planeIdealModule.{u} :=
+    dualSheaf (AlgebraicGeometry.tilde planeModule.{u}) ≅ AlgebraicGeometry.tilde planeIdealModule.{u} :=
   have : Module.FinitePresentation planeRing.{u} planeModule.{u} :=
     Module.finitePresentation_of_finite _ _
   dualSheafTildeIso planeRing.{u} planeModule.{u} ≪≫
-    (tilde.functor planeRing.{u}).mapIso (dualPlaneEquiv planeBase.{u}).toModuleIso
+    (AlgebraicGeometry.tilde.functor planeRing.{u}).mapIso (dualPlaneEquiv planeBase.{u}).toModuleIso
 
 /-- The ideal `m` is a finitely generated `R`-module. -/
 instance finite_planeIdealModule : Module.Finite planeRing.{u} planeIdealModule.{u} :=
@@ -166,10 +168,10 @@ instance finite_planeIdealModule : Module.Finite planeRing.{u} planeIdealModule.
 /-- **`P~ ⊗_𝒞 (P~)^∨ ≅ m~`.**  The hull tensor product of the rank-one coherent reflexive
 module `P~` with its dual is the sheaf associated to the ideal `m`. -/
 noncomputable def tensorObj_planeSheaf_dualObj_iso :
-    (tensorObj planeSheaf.{u} (dualObj planeSheaf.{u})).obj.obj ≅ tilde planeIdealModule.{u} :=
-  doubleDualTensorTildeIso planeRing.{u} (Iso.refl (tilde planeModule.{u}))
+    (CoherentReflexive.tensorObj planeSheaf.{u} (dualObj planeSheaf.{u})).obj.obj ≅ AlgebraicGeometry.tilde planeIdealModule.{u} :=
+  doubleDualTensorTildeIso planeRing.{u} (Iso.refl (AlgebraicGeometry.tilde planeModule.{u}))
       dualSheaf_tilde_planeModule_iso.{u} ≪≫
-    (tilde.functor planeRing.{u}).mapIso
+    (AlgebraicGeometry.tilde.functor planeRing.{u}).mapIso
       (((TensorProduct.comm planeRing.{u} (plane planeBase.{u})
         (generatorIdeal planeBase.{u})).dualMap.dualMap).trans
         (nonempty_dual_dual_tensor_equiv planeBase.{u}).some).toModuleIso
@@ -177,22 +179,22 @@ noncomputable def tensorObj_planeSheaf_dualObj_iso :
 /-- **`(P~)^∨ ⊗_𝒞 P~ ≅ m~`.**  The hull tensor product of the dual of `P~` with `P~` is the
 sheaf associated to the ideal `m`. -/
 noncomputable def tensorObj_dualObj_planeSheaf_iso :
-    (tensorObj (dualObj planeSheaf.{u}) planeSheaf.{u}).obj.obj ≅ tilde planeIdealModule.{u} :=
+    (CoherentReflexive.tensorObj (dualObj planeSheaf.{u}) planeSheaf.{u}).obj.obj ≅ AlgebraicGeometry.tilde planeIdealModule.{u} :=
   doubleDualTensorTildeIso planeRing.{u} dualSheaf_tilde_planeModule_iso.{u}
-      (Iso.refl (tilde planeModule.{u})) ≪≫
-    (tilde.functor planeRing.{u}).mapIso
+      (Iso.refl (AlgebraicGeometry.tilde planeModule.{u})) ≪≫
+    (AlgebraicGeometry.tilde.functor planeRing.{u}).mapIso
       (nonempty_dual_dual_tensor_equiv planeBase.{u}).some.toModuleIso
 
 /-- **`ℋom_{𝒪_X}(P~, P~) ≅ P~`.** -/
 noncomputable def sheafHom_planeSheaf_iso :
-    Stacks.SheafOfModules.sheafHomSpace (Spec planeRing.{u}).toRingedSpace
-        (tilde planeModule.{u}) (tilde planeModule.{u}) ≅ tilde planeModule.{u} :=
+    Stacks.SheafOfModules.sheafHomSpace (AlgebraicGeometry.Spec planeRing.{u}).toRingedSpace
+        (AlgebraicGeometry.tilde planeModule.{u}) (AlgebraicGeometry.tilde planeModule.{u}) ≅ AlgebraicGeometry.tilde planeModule.{u} :=
   have : Module.FinitePresentation planeRing.{u} planeModule.{u} :=
     Module.finitePresentation_of_finite _ _
   (internalHomTildeIso planeRing.{u} planeModule.{u} planeModule.{u}
-      (sheafHomPackage (Spec planeRing.{u}) (tilde planeModule.{u})
-        (tilde planeModule.{u}))).iso ≪≫
-    (tilde.functor planeRing.{u}).mapIso
+      (sheafHomPackage (AlgebraicGeometry.Spec planeRing.{u}) (AlgebraicGeometry.tilde planeModule.{u})
+        (AlgebraicGeometry.tilde planeModule.{u}))).iso ≪≫
+    (AlgebraicGeometry.tilde.functor planeRing.{u}).mapIso
       ((ModuleCat.homLinearEquiv (M := planeModule.{u}) (N := planeModule.{u})
         (S := planeRing.{u})).trans (endEquiv planeBase.{u})).toModuleIso
 
@@ -200,38 +202,38 @@ noncomputable def sheafHom_planeSheaf_iso :
 
 /-- An isomorphism of associated sheaves on `Spec R` gives a linear equivalence of modules. -/
 private theorem nonempty_linearEquiv_of_tilde_iso {M N : ModuleCat.{u} planeRing.{u}}
-    (e : tilde M ≅ tilde N) : Nonempty (M ≃ₗ[planeRing.{u}] N) :=
-  ⟨((tilde.fullyFaithfulFunctor (R := planeRing.{u})).preimageIso e).toLinearEquiv⟩
+    (e : AlgebraicGeometry.tilde M ≅ AlgebraicGeometry.tilde N) : Nonempty (M ≃ₗ[planeRing.{u}] N) :=
+  ⟨((AlgebraicGeometry.tilde.fullyFaithfulFunctor (R := planeRing.{u})).preimageIso e).toLinearEquiv⟩
 
 /-- On an integral locally Noetherian scheme a coherent reflexive module of rank one at the
 generic point need not have its dual as a tensor inverse for the hull tensor product. -/
 @[stacks 0EBH "unit_failure"]
 theorem not_forall_fiberRank_one_tensorObj_dualObj_iso_unit :
-    ¬ ∀ (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X]
+    ¬ ∀ (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
         (F : CoherentReflexiveModules X),
         Scheme.Modules.fiberRank (F.obj.obj : X.Modules) (genericPoint X) = 1 →
-        Nonempty ((tensorObj F (dualObj F)).obj.obj ≅ unitModule X) := by
+        Nonempty ((CoherentReflexive.tensorObj F (dualObj F)).obj.obj ≅ unitModule X) := by
   intro h
-  obtain ⟨e⟩ := h (Spec planeRing.{u}) planeSheaf.{u} fiberRank_planeSheaf.{u}
+  obtain ⟨e⟩ := h (AlgebraicGeometry.Spec planeRing.{u}) planeSheaf.{u} fiberRank_planeSheaf.{u}
   exact not_nonempty_linearEquiv_generatorIdeal_self planeBase.{u}
     (nonempty_linearEquiv_of_tilde_iso
-      (tensorObj_planeSheaf_dualObj_iso.{u}.symm ≪≫ e ≪≫ tildeSelf.symm))
+      (tensorObj_planeSheaf_dualObj_iso.{u}.symm ≪≫ e ≪≫ AlgebraicGeometry.tildeSelf.symm))
 
 /-- On an integral locally Noetherian scheme the sheaf Hom of two coherent reflexive modules of
 rank one at every point need not be the hull tensor product of the dual of the first with the
 second. -/
 @[stacks 0EBH "hom_failure"]
 theorem not_forall_rank_one_sheafHom_iso_dualObj_tensorObj :
-    ¬ ∀ (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X]
+    ¬ ∀ (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
         (F G : CoherentReflexiveModules X),
         (∀ x : X, Module.rank (X.presheaf.stalk x)
           ((show X.Modules from F.obj.obj).presheaf.stalk x) = 1) →
         (∀ x : X, Module.rank (X.presheaf.stalk x)
           ((show X.Modules from G.obj.obj).presheaf.stalk x) = 1) →
         Nonempty (Stacks.SheafOfModules.sheafHomSpace X.toRingedSpace F.obj.obj G.obj.obj ≅
-          (tensorObj (dualObj F) G).obj.obj) := by
+          (CoherentReflexive.tensorObj (dualObj F) G).obj.obj) := by
   intro h
-  obtain ⟨e⟩ := h (Spec planeRing.{u}) planeSheaf.{u} planeSheaf.{u}
+  obtain ⟨e⟩ := h (AlgebraicGeometry.Spec planeRing.{u}) planeSheaf.{u} planeSheaf.{u}
     rank_stalk_planeSheaf.{u} rank_stalk_planeSheaf.{u}
   exact not_nonempty_linearEquiv_plane_generatorIdeal planeBase.{u}
     (nonempty_linearEquiv_of_tilde_iso
@@ -240,3 +242,4 @@ theorem not_forall_rank_one_sheafHom_iso_dualObj_tensorObj :
 end AlgebraicGeometry
 
 end
+end Stacks

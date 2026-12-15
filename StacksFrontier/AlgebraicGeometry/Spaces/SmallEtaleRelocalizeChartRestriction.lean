@@ -34,21 +34,23 @@ has identity underlying morphisms by
 properties of the equivalence the comparisons use.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (W S : Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (W S : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
   (h : B.obj hW ⟶ B.obj hS) {X : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u}
   (hX : IsAlgebraicSpace B W hW X)
-  (hX' : IsAlgebraicSpace B S hS ((OverShriek.relocalizePresheafFunctor h).obj X))
+  (hX' : IsAlgebraicSpace B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj X))
 
 /-- The inclusion of the chart cut out by a Zariski open of an étale chart into that chart. -/
-def chartOpensιSE {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+def chartOpensιSE {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (U : SmallEtale B S hS Y)
     (V : (etaleChartScheme B S hS U).Opens) : (chartOpens B S hS U).obj V ⟶ U :=
   ObjectProperty.homMk (CostructuredArrow.homMk (chartOpenOverι B S hS U V) rfl)
@@ -179,7 +181,7 @@ theorem chartRestrictionSheafHom_relocalizeSE :
   refine Sheaf.hom_ext (NatTrans.ext (funext fun V => ?_))
   have hh : (relocalizeRingSheafSE B W S hW hS h hX').obj.map
       ((chartOpensRelocalizeIsoSE B W S hW hS h U).hom.app V.unop).op = 𝟙 _ := by
-    change (forget₂ CommRingCat RingCat).map (Scheme.Γ.map (𝟙 _).op) = 𝟙 _
+    change (forget₂ CommRingCat RingCat).map (AlgebraicGeometry.Scheme.Γ.map (𝟙 _).op) = 𝟙 _
     simp
   refine (congrArg (fun k => NatTrans.app k V)
     (ObjectProperty.FullSubcategory.comp_hom _ _ _)).trans ?_
@@ -193,7 +195,7 @@ theorem chartRestrictionSheafHom_relocalizeSE :
 restriction to a chart `U` of `X` is the restriction of `M` to the chart of `Λ X` attached to
 `U`, as modules on the same scheme. -/
 def restrictToChartRelocalizeInverseIsoSE
-    (M : Modules.{u, u} B S hS ((OverShriek.relocalizePresheafFunctor h).obj X)
+    (M : Modules.{u, u} B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj X)
       (hX')) :
     restrictToChart B W hW hX
         ((relocalizeModulesEquivalenceSE B W S hW hS h hX hX').inverse.obj M) U ≅
@@ -212,7 +214,7 @@ def restrictToChartRelocalizeInverseIsoSE
         (SmallEtale.relocalizeEquivalence B W S hW hS h X)
         (relocalizeRingSheafSE B W S hW hS h hX')))).app M ≪≫
     (@SheafOfModules.pushforwardCongr₂ (chartScheme U).Opens _
-      (SmallEtale B S hS ((OverShriek.relocalizePresheafFunctor h).obj X)) _
+      (SmallEtale B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj X)) _
       (Opens.grothendieckTopology (chartScheme U)) (SmallEtale.topology B S hS _)
       (chartOpens B S hS ((SmallEtale.relocalizeEquivalence B W S hW hS h X).functor.obj U))
       (chartOpens B W hW U ⋙ (SmallEtale.relocalizeEquivalence B W S hW hS h X).functor)
@@ -236,12 +238,12 @@ section Inverse
 /-- The inverse of the equivalence of small étale sites does not change the underlying morphism
 of schemes of a morphism of charts. -/
 theorem relocalizeEquivalence_inverse_map_hom_left_left
-    {V V' : SmallEtale B S hS ((OverShriek.relocalizePresheafFunctor h).obj X)} (f : V ⟶ V') :
+    {V V' : SmallEtale B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj X)} (f : V ⟶ V') :
     ((SmallEtale.relocalizeEquivalence B W S hW hS h X).inverse.map f).hom.left.left =
       f.hom.left.left :=
   relocalizeChartsInverse_map_left_left B W S hW hS h X f.hom
 
-variable (U : SmallEtale B S hS ((OverShriek.relocalizePresheafFunctor h).obj X))
+variable (U : SmallEtale B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj X))
 
 /-- The open subscheme cut out by `V`, read over `T`, has the structure morphism of the chart of
 `X` attached to the chart it cuts out of `U`. -/
@@ -354,18 +356,18 @@ def chartOpensRelocalizeInverseIsoSE :
 /-- The counit of the equivalence of small étale sites, read in `Λ X`, is the identity on
 underlying schemes, so the structure sheaf sends it to the identity. -/
 theorem relocalizeRingSheaf_map_counitSE
-    (V₀ : SmallEtale B S hS ((OverShriek.relocalizePresheafFunctor h).obj X)) :
+    (V₀ : SmallEtale B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj X)) :
     (relocalizeRingSheafSE B W S hW hS h hX').obj.map
       ((SmallEtale.relocalizeEquivalence B W S hW hS h X).counit.app V₀).op = 𝟙 _ := by
   have e : ((SmallEtale.relocalizeEquivalence B W S hW hS h X).counit.app V₀).hom.left.left =
       𝟙 _ := relocalizeChartsDescentIso_hom_left_left B W S hW hS h V₀.obj
-  change (forget₂ CommRingCat RingCat).map (Scheme.Γ.map (B.inclusion.map
+  change (forget₂ CommRingCat RingCat).map (AlgebraicGeometry.Scheme.Γ.map (B.inclusion.map
     ((SmallEtale.relocalizeEquivalence B W S hW hS h X).counit.app V₀).hom.left.left).op) = 𝟙 _
   have e2 : B.inclusion.map
       ((SmallEtale.relocalizeEquivalence B W S hW hS h X).counit.app V₀).hom.left.left = 𝟙 _ := by
     rw [e]; exact B.inclusion.map_id _
   rw [e2]
-  exact (congrArg (forget₂ CommRingCat RingCat).map (Scheme.Γ.map_id _)).trans
+  exact (congrArg (forget₂ CommRingCat RingCat).map (AlgebraicGeometry.Scheme.Γ.map_id _)).trans
     ((forget₂ CommRingCat RingCat).map_id _)
 
 /-- The change of scalars of the chart restriction of `U` along the inverse relocalization is
@@ -397,7 +399,7 @@ theorem chartRestrictionSheafHom_relocalizeInverseSE :
       (SmallEtale.relocalizeEquivalence B W S hW hS h X)
       (relocalizeRingSheafSE B W S hW hS h hX')).obj.map
       ((chartOpensRelocalizeInverseIsoSE B W S hW hS h U).hom.app V.unop).op = 𝟙 _ := by
-    change (forget₂ CommRingCat RingCat).map (Scheme.Γ.map (𝟙 _).op) = 𝟙 _
+    change (forget₂ CommRingCat RingCat).map (AlgebraicGeometry.Scheme.Γ.map (𝟙 _).op) = 𝟙 _
     simp
   have h' := relocalizeRingSheaf_map_counitSE B W S hW hS h hX' ((chartOpens B S hS U).obj V.unop)
   refine (congrArg (fun k => NatTrans.app k V)
@@ -454,3 +456,4 @@ end Inverse
 end AlgebraicGeometry.Space
 
 end
+end Stacks

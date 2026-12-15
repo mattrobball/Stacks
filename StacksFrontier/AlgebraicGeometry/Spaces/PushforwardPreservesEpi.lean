@@ -102,17 +102,19 @@ the source carry `hscheme`.
 * [Stacks Project, Tag 04D9](https://stacks.math.columbia.edu/tag/04D9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Cover density of postcomposition along a surjective étale morphism -/
 
@@ -278,11 +280,12 @@ theorem smallEtaleAbelianPushforward_rightDerivedPlus_isZero_of_scheme_case
       (smallToposMorphism B S hS f').pushforward.PreservesEpimorphisms)
     (F : Sheaf (SmallEtale.topology B S hS X.obj) AddCommGrpCat.{u + 1})
     (p : ℤ) (hp : 0 < p) :
-    IsZero (((Stacks.Topos.AbelianPushforward.abelianPushforward (SmallEtale.topology B S hS X.obj)
-      (smallToposMorphism B S hS f)).rightDerivedPlus p).obj F) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Topos.AbelianPushforward.abelianPushforward (SmallEtale.topology B S hS X.obj)
+      (smallToposMorphism B S hS f)) p)).obj F) :=
   smallEtaleAbelianPushforward_rightDerivedPlus_isZero B S hS f hf
     (fun hf' => smallEtalePushforward_preservesEpimorphisms B S hS f hf' hscheme) F p hp
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

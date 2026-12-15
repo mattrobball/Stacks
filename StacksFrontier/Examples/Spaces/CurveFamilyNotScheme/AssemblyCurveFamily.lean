@@ -54,7 +54,7 @@ universe u
 
 namespace Stacks.Examples.CurveFamilyNotScheme
 
-attribute [local instance] Space.pointTopology
+attribute [local instance] AlgebraicGeometry.Space.pointTopology
 
 variable (k : Type u) [Field k] [IsAlgClosed k] [Uncountable k] (h3 : ringChar k ≠ 3)
 
@@ -63,8 +63,8 @@ variable (k : Type u) [Field k] [IsAlgClosed k] [Uncountable k] (h3 : ringChar k
 /-- **`Z` is flat over `A¹_k`**: an integral scheme whose generic point maps to the generic point
 of the spectrum of the Dedekind domain `k[t]`. -/
 instance flat_cubicToLine : Flat (cubicToLine k h3) :=
-  flat_of_genericPoint_map_eq (A := Polynomial k) (cubicToLine k h3)
-    (((tfae_isDominant_of_isIntegral (cubicToLine k h3)).out 1 2).mp
+  AlgebraicGeometry.flat_of_genericPoint_map_eq (A := Polynomial k) (cubicToLine k h3)
+    (((AlgebraicGeometry.tfae_isDominant_of_isIntegral (cubicToLine k h3)).out 1 2).mp
       (inferInstance : IsDominant (cubicToLine k h3)))
 
 /-! ### The residue field of `A` -/
@@ -76,14 +76,14 @@ instance isAlgClosed_residueField_cubicFormalRing :
   obtain ⟨p, hp, _, ⟨ψ⟩⟩ := exists_point_conormal_iso k h3
   have h0 := finrank_structureSheafCohomology_zero_strictTransformCentralFibre k h3
   have hg := genus_strictTransformCentralFibre k h3
-  have hsurj := surjective_thickeningRestriction_of_isZero (strictTransformCentralFibre k h3)
-    (isZero_H1_conormalPow_of_genusOne h0 hg p hp
-      (fun n => (nonempty_pullback_negativeTwist_pow_iso _ _ ψ n).some))
+  have hsurj := AlgebraicGeometry.Scheme.IdealSheafData.surjective_thickeningRestriction_of_isZero (strictTransformCentralFibre k h3)
+    (AlgebraicGeometry.Scheme.IdealSheafData.isZero_H1_conormalPow_of_genusOne h0 hg p hp
+      (fun n => (AlgebraicGeometry.Scheme.IdealSheafData.nonempty_pullback_negativeTwist_pow_iso _ _ ψ n).some))
   let e : IsLocalRing.ResidueField (cubicFormalRing k h3) ≃+* k :=
     ((Ideal.quotEquivOfEq (maximalIdeal_cubicFormalRing_eq k h3)).trans
-      (residueRingEquiv (strictTransformCentralFibre k h3)
-        (surjective_formalNeighborhoodProjection _ hsurj 0))).trans
-      (RingEquiv.ofBijective _ (GenusOne.bijective_globalSectionsHom _ h0)).symm
+      (AlgebraicGeometry.Scheme.IdealSheafData.residueRingEquiv (strictTransformCentralFibre k h3)
+        (AlgebraicGeometry.Scheme.IdealSheafData.surjective_formalNeighborhoodProjection _ hsurj 0))).trans
+      (RingEquiv.ofBijective _ (AlgebraicGeometry.GenusOne.bijective_globalSectionsHom _ h0)).symm
   exact IsAlgClosed.of_ringEquiv k _ e.symm
 
 /-! ### Artin's contraction with a limit preserving target -/
@@ -92,17 +92,17 @@ instance isAlgClosed_residueField_cubicFormalRing :
 algebraic space `X` over `A¹_k`, limit preserving, with a solution `(f : h_Z ⟶ X, T, a)` of the
 contraction problem for `C ⊆ Z` whose open subspace `U ≅ Z ∖ C` has point set `|X| ∖ T`. -/
 theorem exists_solution_limitPreserving_cubicContraction :
-    ∃ (X : (BigFppfOver (cubicSite k h3) (affineLine k) (cubicSite_contains_affineLine k h3))ᵒᵖ ⥤
-        Type u) (s : Artin.ContractionSituation.Solution (cubicContraction k h3) X),
-      Set.range (Space.pointsMap _ _ _ s.U.toFunctor s.U.ι) = s.Tᶜ ∧
-        LimitPreserving.{u, u, u, u, u + 1, u}
-          (BigFppfOver.toScheme (cubicSite k h3) (affineLine k)
+    ∃ (X : (AlgebraicGeometry.BigFppfOver (cubicSite k h3) (affineLine k) (cubicSite_contains_affineLine k h3))ᵒᵖ ⥤
+        Type u) (s : AlgebraicGeometry.Artin.ContractionSituation.Solution (cubicContraction k h3) X),
+      Set.range (AlgebraicGeometry.Space.pointsMap _ _ _ s.U.toFunctor s.U.ι) = s.Tᶜ ∧
+        AlgebraicGeometry.LimitPreserving.{u, u, u, u, u + 1, u}
+          (AlgebraicGeometry.BigFppfOver.toScheme (cubicSite k h3) (affineLine k)
             (cubicSite_contains_affineLine k h3)) X :=
-  Artin.ContractionSituation.exists_solution_limitPreserving_of_isSeparated _
-    (isGRing_stalk_of_isFiniteTypePoint_spec k (Polynomial k))
-    (Space.isSeparated_terminal_from_yoneda (cubicBlowupObject k h3)
+  AlgebraicGeometry.Artin.ContractionSituation.exists_solution_limitPreserving_of_isSeparated _
+    (AlgebraicGeometry.isGRing_stalk_of_isFiniteTypePoint_spec k (Polynomial k))
+    (AlgebraicGeometry.Space.isSeparated_terminal_from_yoneda (cubicBlowupObject k h3)
       (inferInstanceAs (AlgebraicGeometry.IsSeparated (cubicToLine k h3))))
-    (FormalSpace.isSeparatedMorphism_terminal_from_completionAtClosedPoint _ _)
+    (AlgebraicGeometry.FormalSpace.isSeparatedMorphism_terminal_from_completionAtClosedPoint _ _)
 
 /-! ### The family of curves -/
 
@@ -120,7 +120,7 @@ instance isDedekindDomain_sections_affineLine : IsDedekindDomain Γ(affineLine k
 theorem cubicContraction_T'_nonempty : (cubicContraction k h3).T'.Nonempty := by
   obtain ⟨p, -, -, -⟩ := exists_point_conormal_iso k h3
   exact ⟨(cubicPointsEquiv (h3 := h3)).symm _,
-    (symm_cubicPointsEquiv_mem_T'_iff _).mpr (subschemeι_mem_support (GenusOne.point p))⟩
+    (symm_cubicPointsEquiv_mem_T'_iff _).mpr (AlgebraicGeometry.Scheme.IdealSheafData.subschemeι_mem_support (AlgebraicGeometry.GenusOne.point p))⟩
 
 /-- **The contraction of `C` is a family of curves whose total space is not a scheme**
 (Stacks 0D5E). There is a family of curves `F` (Stacks 0D4Z) in the big fppf site of the
@@ -129,22 +129,22 @@ algebraic space of any scheme of the site: `F` is Artin's contraction `X` of the
 `C` of the central fibre in the blowup `Z` of the cubic surface `Y` at the chosen point, read over
 `Spec ℤ`. -/
 theorem exists_curveFamily_cubicContraction :
-    ∃ F : CurveFamily (cubicSite k h3) (cubicSite_contains_integerBase k h3),
-      F.base = Over.mk (integerBaseMap (cubicSite k h3) (cubicSite_contains_affineLine k h3)
+    ∃ F : AlgebraicGeometry.CurveFamily (cubicSite k h3) (cubicSite_contains_integerBase k h3),
+      F.base = Over.mk (AlgebraicGeometry.integerBaseMap (cubicSite k h3) (cubicSite_contains_affineLine k h3)
         (cubicSite_contains_integerBase k h3)) ∧
-      ¬ ∃ V : BigFppfOver (cubicSite k h3) integerBase (cubicSite_contains_integerBase k h3),
-        Nonempty (F.total ≅ schemeSpace V) := by
+      ¬ ∃ V : AlgebraicGeometry.BigFppfOver (cubicSite k h3) AlgebraicGeometry.integerBase (cubicSite_contains_integerBase k h3),
+        Nonempty (F.total ≅ AlgebraicGeometry.schemeSpace V) := by
   obtain ⟨X, s, hU, hl⟩ := exists_solution_limitPreserving_cubicContraction k h3
   have hT' := cubicContraction_T'_nonempty k h3
-  have hW := FormalSpace.isSeparatedMorphism_terminal_from_completionAtClosedPoint
+  have hW := AlgebraicGeometry.FormalSpace.isSeparatedMorphism_terminal_from_completionAtClosedPoint
     (hS := cubicSite_contains_affineLine k h3) (cubicSite_contains_spec_cubicFormalRing k h3)
     (cubicFormalRingToLine k h3)
-  have hWpt : FormalSpace.HasAtMostOnePoint (cubicContraction k h3).W :=
-    FormalSpace.hasAtMostOnePoint_completionSheaf_of_subsingleton
-      (BigFppfOver.isSheaf_yoneda_obj _ _ _ _)
-      (Set.subsingleton_singleton.preimage (Space.pointsEquivScheme _ _ _ _).injective)
-  have hX'p : Space.IsProper _ _ _ (terminal.from (cubicContraction k h3).X') :=
-    Space.isProper_terminal_from_yoneda _ _ _ (cubicBlowupObject k h3)
+  have hWpt : AlgebraicGeometry.FormalSpace.HasAtMostOnePoint (cubicContraction k h3).W :=
+    AlgebraicGeometry.FormalSpace.hasAtMostOnePoint_completionSheaf_of_subsingleton
+      (AlgebraicGeometry.BigFppfOver.isSheaf_yoneda_obj _ _ _ _)
+      (Set.subsingleton_singleton.preimage (AlgebraicGeometry.Space.pointsEquivScheme _ _ _ _).injective)
+  have hX'p : AlgebraicGeometry.Space.IsProper _ _ _ (terminal.from (cubicContraction k h3).X') :=
+    AlgebraicGeometry.Space.isProper_terminal_from_yoneda _ _ _ (cubicBlowupObject k h3)
       (inferInstanceAs (IsProper (cubicToLine k h3)))
   have hft := s.isLocallyOfFiniteType_terminal_from_of_limitPreserving hl
   obtain ⟨F, hb, -, -, himp⟩ := s.exists_curveFamily_of_solution_of_affineOver

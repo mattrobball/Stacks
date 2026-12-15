@@ -42,6 +42,7 @@ lengths agree in `ℕ∞` before `ENat.toNat` is applied.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u v
@@ -220,3 +221,4 @@ add_to_ega "III 7.6.11" HomologicalComplex.homology
 add_to_stacks 02PG "part (1): vanishing of cohomology in a degree" HomologicalComplex.ExactAt
 add_to_stacks 02PG "part (1): exactness" HomologicalComplex.Acyclic
 add_to_stacks 02PG "part (2): (2, 1)-periodic complexes" AlgebraicGeometry.twoPeriodicComplex
+end Stacks

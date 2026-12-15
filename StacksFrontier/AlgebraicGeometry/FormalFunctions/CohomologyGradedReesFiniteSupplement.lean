@@ -279,10 +279,10 @@ theorem actHom_comp_filtrationPieceIso_gradedActHom (k n : ℕ) (b : ↥(reesGra
         filtrationPieceIso I X F (k + n) =
       filtrationPieceIso I X F n ≫
         idealPowerSmul I X F (le_refl (k + n)) (reesElt I b) (reesElt_mem I b) := by
-  refine cancel_sheafSubmodule_ι _ _ _ (hom_ext_of_sections X fun U x ↦ ?_)
+  refine AlgebraicGeometry.cancel_sheafSubmodule_ι _ _ _ (hom_ext_of_sections X fun U x ↦ ?_)
   have hL : (((gradedActHom (reesSectionSystem I X) (reesFiltrationModule I X F) b (n : ℤ)
         (degree_add_eq k n)).val.app U) x).val =
-      baseRingToSections A X U (reesElt I b) • (x.val : F.val.obj U) :=
+      AlgebraicGeometry.baseRingToSections A X U (reesElt I b) • (x.val : F.val.obj U) :=
     (congrArg (fun z : ((reesFiltrationModule I X F).piece ((k + n : ℕ) : ℤ)).val.obj U => z.val)
       (gradedActHom_app (reesSectionSystem I X) (reesFiltrationModule I X F) b (n : ℤ)
         (degree_add_eq k n) U x)).trans
@@ -292,7 +292,7 @@ theorem actHom_comp_filtrationPieceIso_gradedActHom (k n : ℕ) (b : ↥(reesGra
     (((gradedActHom (reesSectionSystem I X) (reesFiltrationModule I X F) b (n : ℤ)
       (degree_add_eq k n)).val.app U) x)).trans ?_
   refine hL.trans ?_
-  refine (congrArg (fun z : F.val.obj U => baseRingToSections A X U (reesElt I b) • z)
+  refine (congrArg (fun z : F.val.obj U => AlgebraicGeometry.baseRingToSections A X U (reesElt I b) • z)
     (submoduleCast_coe X F (reesMultiple_natCast_eq_idealPowerSub I X F n) U x).symm).trans ?_
   exact (idealPowerSmul_coe I X F (le_refl (k + n)) (reesElt I b) (reesElt_mem I b) U
     (((filtrationPieceIso I X F n).val.app U) x)).symm
@@ -323,7 +323,7 @@ The finite-type antecedent is the affine-local one that
 `Stacks.AlgebraicGeometry.GradedProperCohomology.moduleFinite_gradedCohomologySum`, a proof of
 part (1), consumes. -/
 theorem isCohomologyReesFinite_of_isCoherent_of_isFiniteTypeOnAffine [IsNoetherianRing A]
-    (hX : AlgebraicGeometry.IsProper X.hom) [F.IsCoherent]
+    (hX : AlgebraicGeometry.IsProper X.hom) [(Root.SheafOfModules.IsCoherent F)]
     (h0897 : ∀ M : SheafOfModules.GradedModule.{u, u, u} (baseReesAlgebra I X),
       IsNoetherianRing A → AlgebraicGeometry.IsProper X.hom →
         Stacks.Coherent.IsFiniteTypeOnAffine M →

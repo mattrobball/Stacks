@@ -282,7 +282,7 @@ local instance : Algebra.IsPushout R S M (S ⊗[R] M) := Algebra.IsPushout.symm 
 
 end FlatFinitePresentationDualBaseChange
 
-open Topology CategoryTheory Opposite AlgebraicGeometry
+open Topology _root_.CategoryTheory Opposite AlgebraicGeometry
 
 /-- If `A → B` admits a finite open factorization, then `B` is of finite type and quasi-finite
 over `A`. -/

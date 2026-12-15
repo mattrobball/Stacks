@@ -178,8 +178,8 @@ theorem aut_mul (σ τ : k' ≃ₐ[k] k') : aut (σ * τ) = aut σ ≫ aut τ :=
   hom_ext_left (specAut_mul σ τ)
 
 /-- The `τ`-th copy `c_τ = (id, Spec(τ)) : Spec(k') ⟶ Spec(k') × Spec(k')`. -/
-def copy (τ : k' ≃ₐ[k] k') : X (k := k) k' ⟶ prod (X k') (X k') :=
-  ObjectProperty.homMk (Over.homMk (U := (X (k := k) k').obj) (V := (prod (X k') (X k')).obj)
+def copy (τ : k' ≃ₐ[k] k') : X (k := k) k' ⟶ WeilCohomology.SmoothProjectiveScheme.prod (X k') (X k') :=
+  ObjectProperty.homMk (Over.homMk (U := (X (k := k) k').obj) (V := (WeilCohomology.SmoothProjectiveScheme.prod (X k') (X k')).obj)
     (specGaloisCoprojection τ) (by
       change specGaloisCoprojection τ ≫ pullback.fst _ _ ≫ _ = _
       rw [specGaloisCoprojection_fst_assoc]))
@@ -203,11 +203,11 @@ theorem copy_snd (τ : k' ≃ₐ[k] k') : copy τ ≫ snd (X k') (X k') = aut τ
   hom_ext_left (specGaloisCoprojection_snd τ)
 
 /-- The diagonal is the copy `c_1`. -/
-theorem diag_eq_copy_one : diag (X (k := k) k') = copy 1 :=
+theorem diag_eq_copy_one : WeilCohomology.SmoothProjectiveScheme.diag (X (k := k) k') = copy 1 :=
   prod_hom_ext (by rw [diag_fst, copy_fst]) (by rw [diag_snd, copy_snd, aut_one])
 
 /-- `f_σ = Spec(σ) × id`. -/
-def autProd (σ : k' ≃ₐ[k] k') : prod (X (k := k) k') (X k') ⟶ prod (X k') (X k') :=
+def autProd (σ : k' ≃ₐ[k] k') : WeilCohomology.SmoothProjectiveScheme.prod (X (k := k) k') (X k') ⟶ WeilCohomology.SmoothProjectiveScheme.prod (X k') (X k') :=
   prodLift (fst (X k') (X k') ≫ aut σ) (snd (X k') (X k'))
 
 /-- The first projection of `f_σ` is the first projection followed by `a_σ`. -/
@@ -229,7 +229,7 @@ theorem copy_comp_autProd (σ τ : k' ≃ₐ[k] k') :
 
 /-- The copies are the coprojections of a coproduct of schemes. -/
 def isColimitCopy :
-    IsColimit (Cofan.mk (prod (X (k := k) k') (X k')).obj.left fun τ ↦ (copy τ).hom.left) :=
+    IsColimit (Cofan.mk (WeilCohomology.SmoothProjectiveScheme.prod (X (k := k) k') (X k')).obj.left fun τ ↦ (copy τ).hom.left) :=
   isColimitSpecGaloisCofan k k'
 
 /-- Distinct copies have disjoint images. -/
@@ -249,16 +249,16 @@ open GaloisTrace
 
 variable {F : Type w} [Field F] [CharZero F] {𝔇 : FirstChernClassData k F}
   {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-    VectorBundleKZero ((SmoothProjectiveScheme.toScheme k).obj X) →
+    AlgebraicGeometry.VectorBundleKZero ((SmoothProjectiveScheme.toScheme k).obj X) →
       ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
   (h : 𝔇.IsCohomologicalChernCharacter ch)
   {k' : Type u} [Field k'] [Algebra k k'] [FiniteDimensional k k'] [IsGalois k k']
 
 /-- The untwisted class `κ(γ([Δ])) ∈ H^0(X × X)` of the diagonal of `X = Spec(k')`. -/
 abbrev diagonalUntwist (k' : Type u) [Field k'] [Algebra k k'] [FiniteDimensional k k']
-    [IsGalois k k'] : 𝔇.H (prod (X (k := k) k') (X k')) :=
+    [IsGalois k k'] : 𝔇.H (WeilCohomology.SmoothProjectiveScheme.prod (GaloisTrace.X (k := k) k') (GaloisTrace.X k')) :=
   𝔇.κ _ ((0 : ℕ) : ℤ)
-    (h.codimensionCycleClass (prod (X k') (X k')) 0 (diagonalClass (X k') 0))
+    (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod (GaloisTrace.X k') (GaloisTrace.X k')) 0 (diagonalClass (GaloisTrace.X k') 0))
 
 open Classical in
 /-- **`c_ρ^* γ([Δ])` is `1` for `ρ = 1` and `0` otherwise.** -/
@@ -267,20 +267,20 @@ theorem pull_copy_diagonalUntwist (ρ : k' ≃ₐ[k] k') :
   rw [diagonalUntwist, ← κ_pullTw, ← h.codimensionCycleClass_codimensionGysin]
   split_ifs with hρ
   · subst hρ
-    have : IsOpenImmersion (diag (X (k := k) k')).hom.left := by
+    have : IsOpenImmersion (WeilCohomology.SmoothProjectiveScheme.diag (GaloisTrace.X (k := k) k')).hom.left := by
       rw [diag_eq_copy_one]; infer_instance
     rw [← diag_eq_copy_one]
-    have h0 : codimensionGysin (X (k := k) k').obj.hom (prod (X k') (X k')).obj.hom
-        (Over.w (diag (X k')).hom) ((0 : ℕ) : ℤ) (diagonalClass (X k') 0) =
-          fundamentalClass (X k') :=
-      codimensionGysin_closedSubschemeClass_of_isOpenImmersion_self (diag (X k'))
+    have h0 : codimensionGysin (GaloisTrace.X (k := k) k').obj.hom (WeilCohomology.SmoothProjectiveScheme.prod (GaloisTrace.X k') (GaloisTrace.X k')).obj.hom
+        (Over.w (WeilCohomology.SmoothProjectiveScheme.diag (GaloisTrace.X k')).hom) ((0 : ℕ) : ℤ) (diagonalClass (GaloisTrace.X k') 0) =
+          fundamentalClass (GaloisTrace.X k') :=
+      codimensionGysin_closedSubschemeClass_of_isOpenImmersion_self (WeilCohomology.SmoothProjectiveScheme.diag (GaloisTrace.X k'))
     rw [h0, h.codimensionCycleClass_fundamentalClass]
     exact 𝔇.κ_unitTw _
   · have hd : Disjoint (Set.range (copy ρ).hom.left.base)
-        (Set.range (diag (X (k := k) k')).hom.left.base) := by
+        (Set.range (WeilCohomology.SmoothProjectiveScheme.diag (GaloisTrace.X (k := k) k')).hom.left.base) := by
       rw [diag_eq_copy_one]; exact disjoint_range_copy hρ
-    have h0 : codimensionGysin (X (k := k) k').obj.hom (prod (X k') (X k')).obj.hom
-        (Over.w (copy ρ).hom) ((0 : ℕ) : ℤ) (diagonalClass (X k') 0) = 0 :=
+    have h0 : codimensionGysin (GaloisTrace.X (k := k) k').obj.hom (WeilCohomology.SmoothProjectiveScheme.prod (GaloisTrace.X k') (GaloisTrace.X k')).obj.hom
+        (Over.w (copy ρ).hom) ((0 : ℕ) : ℤ) (diagonalClass (GaloisTrace.X k') 0) = 0 :=
       codimensionGysin_closedSubschemeClass_of_disjoint_range (copy ρ) _ hd
     rw [h0, map_zero, map_zero]
 
@@ -304,9 +304,9 @@ theorem sum_pull_autProd_diagonalUntwist (hA1 : 𝔇.CoproductAxiom) :
 
 omit [CharZero F] in
 /-- Through the Künneth map, `(Spec(σ) × id)^*` is `Spec(σ)^* ⊗ id`. -/
-theorem pull_autProd_kunnethMap (σ : k' ≃ₐ[k] k') (t : 𝔇.H (X (k := k) k') ⊗[F] 𝔇.H (X k')) :
-    𝔇.pull (autProd σ) (𝔇.kunnethMap (X k') (X k') t) =
-      𝔇.kunnethMap (X k') (X k')
+theorem pull_autProd_kunnethMap (σ : k' ≃ₐ[k] k') (t : 𝔇.H (GaloisTrace.X (k := k) k') ⊗[F] 𝔇.H (GaloisTrace.X k')) :
+    𝔇.pull (autProd σ) (𝔇.kunnethMap (GaloisTrace.X k') (GaloisTrace.X k') t) =
+      𝔇.kunnethMap (GaloisTrace.X k') (GaloisTrace.X k')
         (TensorProduct.map (𝔇.pull (aut σ)).toLinearMap LinearMap.id t) := by
   induction t using TensorProduct.inductionOn with
   | tmul a b =>
@@ -331,19 +331,19 @@ nonvanishing of `H^*(Spec(k'))`. -/
 theorem untwistTrace_one_smul_spec_galois (hA1 : 𝔇.CoproductAxiom) (hA5 : 𝔇.KunnethAxiom)
     (lam : tateTwist F 𝔇.tate (𝔇.grade (spec k k') (2 * ((0 : ℕ) : ℤ))) (0 : ℕ) →ₗ[F] F)
     (hlam : 𝔇.traceContract hA5 (spec k k') 0 lam
-      (h.codimensionCycleClass (prod (spec k k') (spec k k')) 0
+      (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod (spec k k') (spec k k')) 0
         (diagonalClass (spec k k') 0)) = 1) :
     𝔇.untwistTrace (spec k k') 0 lam 1 • (1 : 𝔇.H (spec k k')) =
       (Module.finrank k k' : F) • (1 : 𝔇.H (spec k k')) := by
   classical
   set μ := 𝔇.untwistTrace (spec k k') 0 lam
-  set t := (𝔇.kunnethEquiv hA5 (X (k := k) k') (X k')).symm (h.diagonalUntwist k')
-  have ht : 𝔇.kunnethMap (X (k := k) k') (X k') t = h.diagonalUntwist k' :=
+  set t := (𝔇.kunnethEquiv hA5 (GaloisTrace.X (k := k) k') (GaloisTrace.X k')).symm (h.diagonalUntwist k')
+  have ht : 𝔇.kunnethMap (GaloisTrace.X (k := k) k') (GaloisTrace.X k') t = h.diagonalUntwist k' :=
     (𝔇.kunnethEquiv hA5 _ _).apply_symm_apply _
   have hμ : DiagonalExpansion.contractRight μ t = 1 := hlam
   have hsum : ∑ σ : k' ≃ₐ[k] k', TensorProduct.map (𝔇.pull (aut σ)).toLinearMap LinearMap.id t =
-      (1 : 𝔇.H (X (k := k) k')) ⊗ₜ[F] (1 : 𝔇.H (X k')) := by
-    refine (hA5.2 (X k') (X k')).1 ?_
+      (1 : 𝔇.H (GaloisTrace.X (k := k) k')) ⊗ₜ[F] (1 : 𝔇.H (GaloisTrace.X k')) := by
+    refine (hA5.2 (GaloisTrace.X k') (GaloisTrace.X k')).1 ?_
     rw [map_sum, kunnethMap_tmul, map_one, map_one, one_mul]
     simp_rw [← pull_autProd_kunnethMap, ht]
     exact h.sum_pull_autProd_diagonalUntwist hA1
@@ -372,7 +372,7 @@ cancel the unit is derived from (A3), (A4), (A5)"]
 theorem untwistTrace_one_spec_galois
     (lam : tateTwist F 𝔚.tate (𝔚.grade (spec k k') (2 * ((0 : ℕ) : ℤ))) (0 : ℕ) →ₗ[F] F)
     (hlam : 𝔚.traceContract 𝔚.kunneth (spec k k') 0 lam
-      (𝔚.γ (prod (spec k k') (spec k k')) 0 (diagonalClass (spec k k') 0)) = 1) :
+      (𝔚.γ (WeilCohomology.SmoothProjectiveScheme.prod (spec k k') (spec k k')) 0 (diagonalClass (spec k k') 0)) = 1) :
     𝔚.untwistTrace (spec k k') 0 lam 1 = (Module.finrank k k' : F) := by
   have := 𝔚.nontrivial_H_spec 𝔚.projectiveBundle 𝔚.divisor 𝔚.kunneth k'
   have h := 𝔚.isCohomologicalChernCharacter.untwistTrace_one_smul_spec_galois 𝔚.coproduct

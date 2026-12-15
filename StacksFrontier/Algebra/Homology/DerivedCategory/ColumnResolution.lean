@@ -43,9 +43,10 @@ for comparing a right derived functor of a complex with the right derived functo
 * [Stacks Project, Tag 0133](https://stacks.math.columbia.edu/tag/0133)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits ZeroObject HomologicalComplex StacksDraft.TotalComplexQuasiIso
+open _root_.CategoryTheory Limits ZeroObject _root_.HomologicalComplex StacksDraft.TotalComplexQuasiIso
 
 namespace StacksDraft.ColumnResolution
 
@@ -124,7 +125,7 @@ instance (X : C) (n : ℤ) : Injective ((R.F.obj X).X n) := R.injective X n
 /-- The resolution functor preserves zero morphisms. -/
 instance : R.F.PreservesZeroMorphisms :=
   Functor.preservesZeroMorphisms_of_map_zero_object
-    ((R.isZero 0 (isZero_zero C)).iso (isZero_zero _))
+    ((R.isZero 0 (Limits.isZero_zero C)).iso (Limits.isZero_zero _))
 
 /-- The degree-zero component of the augmentation, read out of `X` itself. -/
 abbrev aug₀ (X : C) : X ⟶ (R.F.obj X).X 0 :=
@@ -345,3 +346,4 @@ end FunctorialResolution
 end StacksDraft.ColumnResolution
 
 end
+end Stacks

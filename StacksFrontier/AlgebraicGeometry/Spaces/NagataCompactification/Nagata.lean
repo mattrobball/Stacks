@@ -46,21 +46,23 @@ of `StacksFrontier.AlgebraicGeometry.Spaces.NagataCompactification.NoetherianRed
 * [B. Conrad, M. Lieblich, M. Olsson, *Nagata compactification for algebraic spaces*][CLO]
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Nagata's compactification theorem for algebraic spaces.** Let `Y` be a quasi-compact and
 quasi-separated algebraic space over `S`, and let `f : X ⟶ Y` be a separated morphism of finite
 type. Then `X` has a compactification over `Y`. -/
 @[stacks 0F4D]
-theorem hasCompactification_of_isSeparated_of_isFiniteType (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem hasCompactification_of_isSeparated_of_isFiniteType (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (hYqc : IsQuasiCompactSpace B S hS Y)
     (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y) (f : X ⟶ Y) (hsep : IsSeparated B S hS f)
@@ -73,13 +75,14 @@ theorem hasCompactification_of_isSeparated_of_isFiniteType (hZ : B.Contains (⊤
       hasCompactification_of_isFiniteType_viewOverIntegers hZ
         (hasCompactification_of_isElementaryDistinguishedSquare hZ) hX' hY'
         hY'qc hY'qs hY'ft g hgsep hgft)
-    _ (isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ g X hX)
-    (isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ g Y hY)
-    ((isQuasiCompactSpace_relocalize_iff B S hS (⊤_ Scheme.{u}) hZ g Y).2 hYqc)
+    _ (isAlgebraicSpace_viewOver B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g X hX)
+    (isAlgebraicSpace_viewOver B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g Y hY)
+    ((isQuasiCompactSpace_relocalize_iff B S hS (⊤_ AlgebraicGeometry.Scheme.{u}) hZ g Y).2 hYqc)
     (isAbsolutelyQuasiSeparated_viewOverIntegers B S hS hZ Y hYqs)
     (isSeparated_relocalize B S hS hZ g hsep)
-    ((isFiniteType_relocalize_iff B S hS (⊤_ Scheme.{u}) hZ g f).2 hft)
+    ((isFiniteType_relocalize_iff B S hS (⊤_ AlgebraicGeometry.Scheme.{u}) hZ g f).2 hft)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

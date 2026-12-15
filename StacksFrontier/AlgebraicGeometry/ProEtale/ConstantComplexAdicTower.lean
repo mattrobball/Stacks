@@ -49,7 +49,7 @@ instance (n : ℕᵒᵖ) : ((constantAdicQuotientFunctorTower J Λ I).obj n).Pre
 a complex `N` of `Λ`-modules, the transition maps being the reductions. -/
 abbrev constantAdicQuotientComplexTower (N : CochainComplex (ModuleCat.{w} Λ) ℤ) :
     ℕᵒᵖ ⥤ CochainComplex (Sheaf J (ModuleCat.{w} Λ)) ℤ :=
-  (constantAdicQuotientFunctorTower J Λ I).mapHomologicalComplexDiagram _ N
+  (CategoryTheory.Functor.mapHomologicalComplexDiagram (Φ := (constantAdicQuotientFunctorTower J Λ I)) _ N)
 
 end Stacks.ModuleSheaf
 

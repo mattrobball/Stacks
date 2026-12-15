@@ -58,9 +58,10 @@ the zero ring.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -71,6 +72,7 @@ public lemma TensorProduct.subsingleton_of_subsingleton_right {R S M : Type*}
   inferInstance
 
 namespace IsLocalizedModule
+open scoped _root_.IsLocalizedModule
 
 /-- Localization of a scalar extension is the scalar extension of a localized module. -/
 @[ega "0 1.5.4" "partial"]
@@ -131,6 +133,7 @@ public theorem baseChangeLocalizedEquiv_comp
 end IsLocalizedModule
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The ground field of the flattening example on the affine plane. -/
 public structure PlaneFlatteningExample where
@@ -160,13 +163,13 @@ public abbrev M (E : PlaneFlatteningExample.{u}) :=
   LocalizedModule (Submonoid.powers E.x) (E.R ⧸ E.yIdeal)
 
 /-- The affine plane `Spec (k[x, y])`. -/
-public abbrev X (E : PlaneFlatteningExample.{u}) : Scheme.{u} :=
-  Spec (.of E.R)
+public abbrev X (E : PlaneFlatteningExample.{u}) : AlgebraicGeometry.Scheme.{u} :=
+  AlgebraicGeometry.Spec (.of E.R)
 
 /-- The associated quasi-coherent sheaf of the localized quotient module. -/
 public abbrev F (E : PlaneFlatteningExample.{u}) :
     SheafOfModules.{u} (structureSheafRing E.X.toRingedSpace) :=
-  tilde (ModuleCat.of (CommRingCat.of E.R) E.M)
+  AlgebraicGeometry.tilde (ModuleCat.of (CommRingCat.of E.R) E.M)
 
 /-- The flatness situation for the identity of `Spec (k[x, y])`. -/
 public def flatnessSituation (E : PlaneFlatteningExample.{u}) :
@@ -176,22 +179,22 @@ public def flatnessSituation (E : PlaneFlatteningExample.{u}) :
   f := 𝟙 E.X
   F := E.F
   isQuasicoherent := by
-    change (tilde (ModuleCat.of (CommRingCat.of E.R) E.M)).IsQuasicoherent
+    change (AlgebraicGeometry.tilde (ModuleCat.of (CommRingCat.of E.R) E.M)).IsQuasicoherent
     infer_instance
 
 /-- The value of the flatness functor on an affine `R`-scheme `Spec A`. -/
 public abbrev flatValue (E : PlaneFlatteningExample.{u}) (A : Type u)
     [CommRing A] [Algebra E.R A] : Type :=
   E.flatnessSituation.flatFunctor.obj
-    (Opposite.op (Over.mk (Spec.map (CommRingCat.ofHom (algebraMap E.R A)))))
+    (Opposite.op (Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap E.R A)))))
 
 /-- On `Spec A`, the example module is the associated sheaf of `(A/yA)[1/x]`. -/
 public noncomputable def affineBaseChangeModuleIso
     (E : PlaneFlatteningExample.{u}) (A : Type u)
     [CommRing A] [Algebra E.R A] :
     (modulePullback
-      (Spec.map (CommRingCat.ofHom (algebraMap E.R A))).toLRSHom.toShHom).obj E.F ≅
-      tilde (ModuleCat.of (CommRingCat.of A)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap E.R A))).toLRSHom.toShHom).obj E.F ≅
+      AlgebraicGeometry.tilde (ModuleCat.of (CommRingCat.of A)
         (LocalizedModule (Submonoid.powers (algebraMap E.R A E.x))
           (A ⧸ Ideal.span {algebraMap E.R A E.y}))) := by
   let f : CommRingCat.of E.R ⟶ CommRingCat.of A :=
@@ -250,7 +253,7 @@ public noncomputable def affineBaseChangeModuleIso
     eChange.trans eLoc.symm
   exact (pullbackTildeIso (CommRingCat.of E.R) (CommRingCat.of A) f).app
       (ModuleCat.of (CommRingCat.of E.R) E.M) ≪≫
-    (tilde.functor (CommRingCat.of A)).mapIso eBase.toModuleIso
+    (AlgebraicGeometry.tilde.functor (CommRingCat.of A)).mapIso eBase.toModuleIso
 
 end PlaneFlatteningExample
 
@@ -266,9 +269,9 @@ public lemma localizedModule_subsingleton_of_pow_eq_zero
 /-- The stalks of the sheaf associated to the zero module on an affine scheme are trivial. -/
 public lemma tilde_stalk_subsingleton
     {R : CommRingCat.{u}} (M : ModuleCat.{u} R)
-    (hM : Subsingleton M) (q : PrimeSpectrum.Top R) :
-    Subsingleton ((tilde M).presheaf.stalk q) := by
-  let f := (tilde.toStalk M q).hom
+    (hM : Subsingleton M) (q : AlgebraicGeometry.PrimeSpectrum.Top R) :
+    Subsingleton ((AlgebraicGeometry.tilde M).presheaf.stalk q) := by
+  let f := (AlgebraicGeometry.tilde.toStalk M q).hom
   refine subsingleton_of_forall_eq 0 fun z => ?_
   obtain ⟨⟨m, s⟩, hs⟩ := IsLocalizedModule.surj q.asIdeal.primeCompl f z
   have hs0 : s • z = 0 := by rw [hs, Subsingleton.elim m 0, map_zero]
@@ -294,9 +297,9 @@ public noncomputable instance flatValue_infinitesimalQuotient_unique
     exact Ideal.pow_mem_pow (Ideal.subset_span (by simp)) n
   let M := LocalizedModule (Submonoid.powers a) (A ⧸ Ideal.span {b})
   have hM : Subsingleton M := localizedModule_subsingleton_of_pow_eq_zero ha
-  let F_A := tilde (ModuleCat.of (CommRingCat.of A) M)
-  let t : Spec (CommRingCat.of A) ⟶ E.X :=
-    Spec.map (CommRingCat.ofHom (algebraMap E.R A))
+  let F_A := AlgebraicGeometry.tilde (ModuleCat.of (CommRingCat.of A) M)
+  let t : AlgebraicGeometry.Spec (CommRingCat.of A) ⟶ E.X :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap E.R A))
   let p1 := pullback.fst (𝟙 E.X) t
   let p2 := pullback.snd (𝟙 E.X) t
   let G := (modulePullback p2.toLRSHom.toShHom).obj F_A
@@ -305,18 +308,18 @@ public noncomputable instance flatValue_infinitesimalQuotient_unique
     intro z
     have hsource := tilde_stalk_subsingleton
       (ModuleCat.of (CommRingCat.of A) M) hM (p2.toLRSHom.toShHom.hom.base z)
-    let : Algebra ((Spec (CommRingCat.of A)).presheaf.stalk
+    let : Algebra ((AlgebraicGeometry.Spec (CommRingCat.of A)).presheaf.stalk
         (p2.toLRSHom.toShHom.hom.base z))
         ((Limits.pullback (𝟙 E.X) t).presheaf.stalk z) :=
       (p2.toLRSHom.toShHom.hom.stalkMap z).hom.toAlgebra
-    let : Module ((Spec (CommRingCat.of A)).presheaf.stalk
+    let : Module ((AlgebraicGeometry.Spec (CommRingCat.of A)).presheaf.stalk
         (p2.toLRSHom.toShHom.hom.base z))
         (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) F_A.val.presheaf
           (p2.toLRSHom.toShHom.hom.base z)) :=
       PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
         F_A.val (p2.toLRSHom.toShHom.hom.base z)
     have htarget : Subsingleton (TensorProduct
-        ((Spec (CommRingCat.of A)).presheaf.stalk (p2.toLRSHom.toShHom.hom.base z))
+        ((AlgebraicGeometry.Spec (CommRingCat.of A)).presheaf.stalk (p2.toLRSHom.toShHom.hom.base z))
         ((Limits.pullback (𝟙 E.X) t).presheaf.stalk z)
         (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) F_A.val.presheaf
           (p2.toLRSHom.toShHom.hom.base z))) :=
@@ -341,7 +344,7 @@ public noncomputable instance flatValue_infinitesimalQuotient_unique
         ((modulePullback p1.toLRSHom.toShHom).obj E.F) := by
     simpa only [hcomp, Functor.comp_obj] using ecomp.app E.F
   have hflat : E.flatnessSituation.IsFlatAfterBaseChange
-      (Over.mk (Spec.map (CommRingCat.ofHom (algebraMap E.R A)))) := by
+      (Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap E.R A)))) := by
     change IsFlatOver p2.toLRSHom.toShHom
       ((modulePullback p1.toLRSHom.toShHom).obj E.F)
     exact isFlatOver_of_moduleIso p2.toLRSHom.toShHom ecomp' hG'
@@ -352,3 +355,4 @@ public noncomputable instance flatValue_infinitesimalQuotient_unique
 end PlaneFlatteningExample
 
 end AlgebraicGeometry
+end Stacks

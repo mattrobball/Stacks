@@ -156,9 +156,10 @@ all in the same directory and all in the source's ambient category.
 * [Stacks Project, Tag 070R](https://stacks.math.columbia.edu/tag/070R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w m j jv
 
@@ -166,7 +167,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   [UnivLE.{u, m}]
 
 section Comparison
@@ -414,7 +415,7 @@ theorem hasFlatBaseChangePropertySheaf_colimit
         (etaleTopology_le_topology B) φ) :=
     ((sheafifiedPullbackComparisonAdjunctionUnivLE B E h S hS p hp (etaleTopology B)
       (etaleTopology_le_topology B) φ).leftAdjoint_preservesColimits).preservesColimitsOfShape
-  exact NatTrans.isIso_app_colimit
+  exact CategoryTheory.NatTrans.isIso_app_colimit
     (restrictSheafPullbackComparisonNatTrans B E h S hS p hp φ) K fun i => hK i φ hflat
 
 /-- The comparison map `c_φ^{sh}` is an isomorphism at one of two isomorphic sheaves if it is at
@@ -693,3 +694,4 @@ end Subcategory
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

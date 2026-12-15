@@ -55,23 +55,25 @@ inductive step, where it would contribute a spurious factor of `S`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Stacks 01WD for the base `S`, the Segre embedding.** The fibre product over `S` of two
 projective spaces over `S` admits a closed immersion into a projective space over `S`, over `S`.
 
 Stated with the target dimension existential, so that assuming it is weaker than assuming
 Stacks 01WD itself, which produces `n * m + n + m`. -/
-def HasSegreEmbedding (S : Scheme.{u}) : Prop :=
+def HasSegreEmbedding (S : AlgebraicGeometry.Scheme.{u}) : Prop :=
   ∀ n m : ℕ, ∃ (N : ℕ)
       (e : pullback (ProjectiveSpace n S ↘ S) (ProjectiveSpace m S ↘ S) ⟶ ProjectiveSpace N S),
-      IsClosedImmersion e ∧ e ≫ (ProjectiveSpace N S ↘ S) =
+      AlgebraicGeometry.IsClosedImmersion e ∧ e ≫ (ProjectiveSpace N S ↘ S) =
         pullback.fst (ProjectiveSpace n S ↘ S) (ProjectiveSpace m S ↘ S) ≫
           (ProjectiveSpace n S ↘ S)
 
@@ -85,12 +87,12 @@ This is the fibre product `ℙ^{n₁}_S ×_S … ×_S ℙ^{n_m}_S` of the Stacks
 over a Noetherian base, presented as an existential so that the projections do not have a type
 depending on the list. -/
 theorem exists_chartEnvelope (hsegre : HasSegreEmbedding S) {f : X ⟶ S} {I : Type v} (n : I → ℕ)
-    (j : ∀ i, X ⟶ ProjectiveSpace (n i) S) (hj : ∀ i, IsImmersion (j i))
+    (j : ∀ i, X ⟶ ProjectiveSpace (n i) S) (hj : ∀ i, AlgebraicGeometry.IsImmersion (j i))
     (hcomm : ∀ i, j i ≫ (ProjectiveSpace (n i) S ↘ S) = f) :
     ∀ l : List I, l ≠ [] →
-      ∃ (P : Scheme.{u}) (q : P ⟶ S) (N : ℕ) (c : P ⟶ ProjectiveSpace N S) (a : X ⟶ P),
-        IsClosedImmersion c ∧ c ≫ (ProjectiveSpace N S ↘ S) = q ∧
-          IsImmersion a ∧ a ≫ q = f ∧
+      ∃ (P : AlgebraicGeometry.Scheme.{u}) (q : P ⟶ S) (N : ℕ) (c : P ⟶ ProjectiveSpace N S) (a : X ⟶ P),
+        AlgebraicGeometry.IsClosedImmersion c ∧ c ≫ (ProjectiveSpace N S ↘ S) = q ∧
+          AlgebraicGeometry.IsImmersion a ∧ a ≫ q = f ∧
           ∀ i ∈ l, ∃ ri : P ⟶ ProjectiveSpace (n i) S,
             ri ≫ (ProjectiveSpace (n i) S ↘ S) = q ∧ a ≫ ri = j i := by
   intro l
@@ -120,16 +122,16 @@ theorem exists_chartEnvelope (hsegre : HasSegreEmbedding S) {f : X ⟶ S} {I : T
           have hbig : IsPullback (pullback.snd p q) (k ≫ pullback.fst p d) (c ≫ d) p := by
             rw [hkfst, hcq]
             exact (IsPullback.of_hasPullback p q).flip
-          have : IsClosedImmersion k := MorphismProperty.IsStableUnderBaseChange.of_isPullback
+          have : AlgebraicGeometry.IsClosedImmersion k := MorphismProperty.IsStableUnderBaseChange.of_isPullback
             (hbig.of_bot hksnd.symm (IsPullback.of_hasPullback p d).flip) hc
           -- and `pullback p d` closed-immerses into a single projective space, by Segre
           obtain ⟨M, e, he, hebase⟩ := hsegre (n i₀) N
-          have : IsClosedImmersion e := he
+          have : AlgebraicGeometry.IsClosedImmersion e := he
           refine ⟨pullback p q, pullback.fst p q ≫ p, M, k ≫ e, a',
             inferInstance, ?_, ?_, ?_, ?_⟩
           · rw [Category.assoc, hebase, ← Category.assoc, hkfst]
-          · have : IsImmersion (a' ≫ pullback.fst p q) := ha'fst ▸ hj i₀
-            exact IsImmersion.of_comp a' (pullback.fst p q)
+          · have : AlgebraicGeometry.IsImmersion (a' ≫ pullback.fst p q) := ha'fst ▸ hj i₀
+            exact AlgebraicGeometry.IsImmersion.of_comp a' (pullback.fst p q)
           · rw [← Category.assoc, ha'fst, hcomm i₀]
           · intro i hi
             obtain rfl | h := List.mem_cons.mp hi
@@ -143,10 +145,10 @@ scheme projective over `S`.** The form of `AlgebraicGeometry.exists_chartEnvelop
 proof of Chow's lemma over a Noetherian base. -/
 theorem exists_chartEnvelope_of_finite (hsegre : HasSegreEmbedding S) {f : X ⟶ S} {I : Type v}
     [Finite I] [Nonempty I] (n : I → ℕ) (j : ∀ i, X ⟶ ProjectiveSpace (n i) S)
-    (hj : ∀ i, IsImmersion (j i)) (hcomm : ∀ i, j i ≫ (ProjectiveSpace (n i) S ↘ S) = f) :
-    ∃ (P : Scheme.{u}) (q : P ⟶ S) (N : ℕ) (c : P ⟶ ProjectiveSpace N S) (a : X ⟶ P),
-      IsClosedImmersion c ∧ c ≫ (ProjectiveSpace N S ↘ S) = q ∧
-        IsImmersion a ∧ a ≫ q = f ∧
+    (hj : ∀ i, AlgebraicGeometry.IsImmersion (j i)) (hcomm : ∀ i, j i ≫ (ProjectiveSpace (n i) S ↘ S) = f) :
+    ∃ (P : AlgebraicGeometry.Scheme.{u}) (q : P ⟶ S) (N : ℕ) (c : P ⟶ ProjectiveSpace N S) (a : X ⟶ P),
+      AlgebraicGeometry.IsClosedImmersion c ∧ c ≫ (ProjectiveSpace N S ↘ S) = q ∧
+        AlgebraicGeometry.IsImmersion a ∧ a ≫ q = f ∧
         ∀ i, ∃ ri : P ⟶ ProjectiveSpace (n i) S,
           ri ≫ (ProjectiveSpace (n i) S ↘ S) = q ∧ a ≫ ri = j i := by
   classical
@@ -157,3 +159,4 @@ theorem exists_chartEnvelope_of_finite (hsegre : HasSegreEmbedding S) {f : X ⟶
   exact ⟨P, q, N, c, a, hc, hcq, ha, haq, fun i => hr i (by simp)⟩
 
 end AlgebraicGeometry
+end Stacks

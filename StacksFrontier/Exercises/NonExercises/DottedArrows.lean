@@ -38,6 +38,6 @@ Composition is diagrammatic throughout, so `j ≫ y` is the source's `y ∘ j`.
 * [Stacks Project, Tag 0CLF](https://stacks.math.columbia.edu/tag/0CLF)
 -/
 
-add_to_stacks 0CLA "dotted arrows" CategoryTheory.DottedArrow
-add_to_stacks 0CLA "morphisms of dotted arrows" CategoryTheory.DottedArrow.Hom
-add_to_stacks 0CLC "groupoid" CategoryTheory.instGroupoidDottedArrow
+add_to_stacks 0CLA "dotted arrows" Stacks.CategoryTheory.DottedArrow
+add_to_stacks 0CLA "morphisms of dotted arrows" Stacks.CategoryTheory.DottedArrow.Hom
+add_to_stacks 0CLC "groupoid" Stacks.CategoryTheory.instGroupoidDottedArrow

@@ -28,9 +28,10 @@ along the first order thickening `X_A ⊂ X_{A'}`
 This module is a helper and carries no `@[stacks]` attribute.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Deformation.ToposThickening
 
@@ -41,10 +42,11 @@ attribute [local instance 5000] Abelian.has_kernels Abelian.has_cokernels
 universe e e' u
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
 
 /-- The projection `X_T ⟶ T` of a base change along a flat morphism is flat (Stacks 03MO). -/
 theorem isFlat_projection_of_isFlat (hflat : IsFlat B S hS D.f.hom) (T : SchemesOver D.Y) :
@@ -90,3 +92,4 @@ theorem nonempty_thickeningLift_iff_thickeningObstructionOnBase_eq_zero :
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

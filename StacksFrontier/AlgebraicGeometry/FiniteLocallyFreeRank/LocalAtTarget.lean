@@ -52,8 +52,8 @@ the direct image of the structure sheaf in its pointwise form. -/
 theorem isFiniteLocallyFreeOfRank_iff_pointwise {X S : Scheme.{u}} (f : X ⟶ S) (r : ℕ) :
     IsFiniteLocallyFreeOfRank f r ↔
       IsAffineHom f ∧
-        Scheme.Modules.IsFiniteLocallyFreeOfRank (pushforwardStructureSheaf f) r := by
-  rw [isFiniteLocallyFreeOfRank_iff, Scheme.Modules.isFiniteLocallyFreeOfRank_iff]
+        AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank (pushforwardStructureSheaf f) r := by
+  rw [isFiniteLocallyFreeOfRank_iff, AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff]
 
 /-- Being finite locally free of rank `r`, as a property of morphisms of schemes. -/
 def IsFiniteLocallyFreeOfRank.property (r : ℕ) : MorphismProperty Scheme.{u} :=
@@ -69,9 +69,9 @@ theorem IsFiniteLocallyFreeOfRank.property_iff {X S : Scheme.{u}} (f : X ⟶ S) 
 finite locally free module of rank `r` is finite locally free of rank `r`. -/
 private theorem isFiniteLocallyFreeOfRank_of_iso {X S : Scheme.{u}} {r : ℕ} (g : X ⟶ S)
     [IsAffineHom g] {M : S.Modules} (E : M ≅ pushforwardStructureSheaf g)
-    (hM : M.IsFiniteLocallyFreeOfRank r) : IsFiniteLocallyFreeOfRank g r :=
+    (hM : (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank M r)) : IsFiniteLocallyFreeOfRank g r :=
   (isFiniteLocallyFreeOfRank_iff_pointwise _ r).mpr
-    ⟨inferInstance, Scheme.Modules.IsFiniteLocallyFreeOfRank.of_iso E hM⟩
+    ⟨inferInstance, AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank.of_iso E hM⟩
 
 /-- Precomposing a finite locally free morphism of rank `r` with an isomorphism keeps it finite
 locally free of rank `r`. -/
@@ -80,7 +80,7 @@ theorem isFiniteLocallyFreeOfRank_precomp {X X' S : Scheme.{u}} {r : ℕ} (e : X
   have hA : IsAffineHom f := h.toIsAffineHom
   have eu : (Scheme.Modules.pushforward e.hom).obj (SheafOfModules.unit X'.ringCatSheaf) ≅
       SheafOfModules.unit X.ringCatSheaf :=
-    Scheme.Modules.pushforwardIsoRestrict e _ ≪≫ Scheme.Modules.restrictUnitIso e.inv
+    AlgebraicGeometry.Scheme.Modules.pushforwardIsoRestrict e _ ≪≫ Scheme.Modules.restrictUnitIso e.inv
   have E : pushforwardStructureSheaf f ≅ pushforwardStructureSheaf (e.hom ≫ f) :=
     ((Scheme.Modules.pushforward f).mapIso eu).symm ≪≫
       (Scheme.Modules.pushforwardComp e.hom f).app (SheafOfModules.unit X'.ringCatSheaf)
@@ -111,7 +111,7 @@ private theorem isFiniteLocallyFreeOfRank_restrict {X S : Scheme.{u}} {r : ℕ} 
   obtain ⟨hA, hM⟩ := (isFiniteLocallyFreeOfRank_iff_pointwise f r).mp h
   exact (isFiniteLocallyFreeOfRank_iff_pointwise _ r).mpr
     ⟨IsZariskiLocalAtTarget.restrict (P := @IsAffineHom) hA V,
-      Scheme.Modules.IsFiniteLocallyFreeOfRank.of_iso
+      AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank.of_iso
         (restrictPushforwardStructureSheafIso f V) (hM.restrict V.ι)⟩
 
 /-- A morphism whose restriction over each member of an open cover of the target is finite
@@ -123,8 +123,8 @@ private theorem isFiniteLocallyFreeOfRank_of_iSup_eq_top {X S : Scheme.{u}} {r :
   refine (isFiniteLocallyFreeOfRank_iff_pointwise f r).mpr ⟨?_, ?_⟩
   · exact IsZariskiLocalAtTarget.of_iSup_eq_top (P := @IsAffineHom) U hU
       fun i ↦ ((isFiniteLocallyFreeOfRank_iff_pointwise _ r).mp (h i)).1
-  · exact Scheme.Modules.isFiniteLocallyFreeOfRank_of_iSup_eq_top U hU fun i ↦
-      Scheme.Modules.IsFiniteLocallyFreeOfRank.of_iso
+  · exact AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_of_iSup_eq_top U hU fun i ↦
+      AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank.of_iso
       (restrictPushforwardStructureSheafIso f (U i)).symm
       ((isFiniteLocallyFreeOfRank_iff_pointwise _ r).mp (h i)).2
 

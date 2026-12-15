@@ -61,16 +61,18 @@ records the identification; the invariance statements use the groupoid spelling.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S X : Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f)
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f)
 
 /-! ### The arrow scheme of the groupoid of a descent datum -/
 
@@ -153,7 +155,7 @@ lemma descentDatumGroupoid_target_left_apply
     (equivariantActionGroupoid (descentDatumToEquivariant D)).target.left.base r =
       pullback.fst (D.over.hom ≫ f) f ((descentDatumGroupoidArrowsIso D).hom r) := by
   rw [descentDatumGroupoid_target_left]
-  exact Scheme.Hom.comp_apply _ _ r
+  exact AlgebraicGeometry.Scheme.Hom.comp_apply _ _ r
 
 /-- The source of an arrow of the groupoid of a descent datum, on points: it is the point of
 `V` obtained by applying the gluing isomorphism to the corresponding point of `V ×_S X`. -/
@@ -163,7 +165,7 @@ lemma descentDatumGroupoid_source_left_apply
       pullback.snd f (D.over.hom ≫ f)
         (D.transitionPullbackIso.hom ((descentDatumGroupoidArrowsIso D).hom r)) := by
   rw [descentDatumGroupoid_source_left]
-  exact (Scheme.Hom.comp_apply _ _ r).trans (Scheme.Hom.comp_apply _ _ _)
+  exact (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ r).trans (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _)
 
 /-! ### Invariance of an open: the two notions agree -/
 
@@ -175,7 +177,7 @@ theorem isTransitionInvariant_of_isInvariantOpen (W : D.over.left.Opens)
   refine D.isTransitionInvariant_of_le W ?_
   rintro z ⟨y, hy, rfl⟩
   set r := (descentDatumGroupoidArrowsIso D).inv.base y
-  have hey : (descentDatumGroupoidArrowsIso D).hom r = y := Scheme.inv_hom_apply _ y
+  have hey : (descentDatumGroupoidArrowsIso D).hom r = y := AlgebraicGeometry.Scheme.inv_hom_apply _ y
   have hT : (equivariantActionGroupoid (descentDatumToEquivariant D)).target.left.base r ∈
       (W : Set D.over.left) := by
     rwa [descentDatumGroupoid_target_left_apply, hey]
@@ -198,7 +200,7 @@ private lemma mem_of_isTransitionInvariant_source (W : D.over.left.Opens)
   rw [descentDatumGroupoid_source_left_apply] at hr
   rw [descentDatumGroupoid_target_left_apply]
   have h := D.mem_of_isTransitionInvariant' W hW _ hr
-  rwa [Scheme.hom_inv_apply] at h
+  rwa [AlgebraicGeometry.Scheme.hom_inv_apply] at h
 
 /-- **An open invariant under the gluing isomorphism of a descent datum is invariant under the
 groupoid of the datum.**  The converse of
@@ -223,7 +225,7 @@ relative to `f` whose underlying scheme `V` is ind-quasi-affine over `X`.  Then 
 quasi-compact open of `V` is contained in an open invariant under the gluing isomorphism of
 `D`, which in turn is contained in a quasi-compact open. -/
 theorem exists_isTransitionInvariant_isCompact_between_descentDatum
-    [IsAffine X] [Flat f] [QuasiCompact f] [IsIndQuasiAffineHom D.over.hom]
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f] [IsIndQuasiAffineHom D.over.hom]
     (W : D.over.left.Opens) (hW : IsCompact (W : Set D.over.left)) :
     ∃ V W' : D.over.left.Opens, D.IsTransitionInvariant V ∧
       IsCompact (W' : Set D.over.left) ∧
@@ -236,3 +238,4 @@ theorem exists_isTransitionInvariant_isCompact_between_descentDatum
 end AlgebraicGeometry
 
 end
+end Stacks

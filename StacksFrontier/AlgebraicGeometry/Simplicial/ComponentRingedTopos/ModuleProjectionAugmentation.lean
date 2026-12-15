@@ -51,6 +51,7 @@ from the counit.
 * [Stacks Project, Tag 0D9S](https://stacks.math.columbia.edu/tag/0D9S)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive
 attribute [local instance]
@@ -62,7 +63,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.SheafOfModules.Tensor
 
 universe u
@@ -113,13 +114,13 @@ theorem componentRestrictionTensorIso_inv_naturality_left {A B : (S.totalRingedT
         ((S.componentModulesRestriction O n).obj M) := by
     change _ ≫ ((sheafTensor (S.componentRingedTopos O n).O).obj _).map
         ((S.componentModulesRestriction O n).map (𝟙 M)) = _
-    simp only [Functor.map_id, Category.comp_id]
+    simp only [CategoryTheory.Functor.map_id, Category.comp_id]
     rfl
   have e₂ : (Functor.uncurry.obj (sheafTensor (S.totalRingedTopos O).O)).map
         ((f, 𝟙 M) : (A, M) ⟶ (B, M)) =
       ((sheafTensor (S.totalRingedTopos O).O).map f).app M := by
     change _ ≫ ((sheafTensor (S.totalRingedTopos O).O).obj _).map (𝟙 M) = _
-    simp only [Functor.map_id, Category.comp_id]
+    simp only [CategoryTheory.Functor.map_id, Category.comp_id]
   have h := (S.componentRestrictionTensorIso O n).inv.naturality
     (X := (A, M)) (Y := (B, M)) (f, 𝟙 M)
   simpa only [Functor.comp_map, e₁, e₂] using h
@@ -381,9 +382,10 @@ theorem isIso_homEquiv_moduleProjection_comp_of_homEquiv_eq_id
       ((congrArg ((S.componentModuleLowerShriekAdjunction (S.totalRingSheaf O) n).homEquiv
         _ _).symm ha).trans
       (((S.componentModuleLowerShriekAdjunction (S.totalRingSheaf O) n).homEquiv_counit _ _ _).trans
-        ((congrArg (fun k => k ≫ _) (Functor.map_id _ _)).trans (Category.id_comp _))))
+        ((congrArg (fun k => k ≫ _) (CategoryTheory.Functor.map_id _ _)).trans (Category.id_comp _))))
   exact S.isIso_homEquiv_moduleProjection_comp_augmentation O n hflat K
 
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

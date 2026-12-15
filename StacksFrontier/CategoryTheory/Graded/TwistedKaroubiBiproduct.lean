@@ -24,15 +24,17 @@ orthogonal projectors `c₀`, `c₂` of Example 0FG6 split `h(P¹_k)` (Stacks 0F
   with the two idempotents given as degree-zero endomorphisms of `X`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.GradedCategory.TwistedKaroubi
+open scoped _root_.CategoryTheory
 
 open CategoryTheory.Limits
 
 universe w v u
 
-variable {R : Type w} [Ring R] {C : Type u} [Category.{v} C] [Preadditive C] [GradedCategory R C]
+variable {R : Type w} [Ring R] {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Preadditive C] [GradedCategory R C]
   (M : TwistedKaroubi R C) {a b : M ⟶ M} (ha : a ≫ a = a) (hb : b ≫ b = b)
 
 /-- The binary bicone with point `M = (X, p, m)` over the objects `(X, a, m)` and `(X, b, m)` cut
@@ -94,3 +96,4 @@ theorem ofObjBiproductData_bicone_pt (X : C) {a b : X ⟶ X} (ha : a ∈ grade (
 end CategoryTheory.GradedCategory.TwistedKaroubi
 
 end
+end Stacks

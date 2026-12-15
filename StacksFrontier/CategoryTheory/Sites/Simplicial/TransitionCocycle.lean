@@ -42,13 +42,15 @@ functors, and the comparisons are assembled with `Eq.trans` and `congrArg`.
 * [Stacks Project, Tag 09WF](https://stacks.math.columbia.edu/tag/09WF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Pseudofunctor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Pseudofunctor Opposite
 
 universe v₁ u₁ v₂ u₂ u
 
 namespace CategoryTheory.Grothendieck
+open scoped _root_.CategoryTheory.Grothendieck
 
 variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {G : 𝒞 ⥤ Cat.{v₂, u₂}}
 
@@ -56,37 +58,37 @@ attribute [local implicit_reducible] Grothendieck.ι
 
 /-- The identity arrow of a fibre of a Grothendieck construction, written out. -/
 theorem id_eq_mk (X : 𝒞) (d : G.obj X) :
-    𝟙 ((ι G X).obj d) =
+    𝟙 ((CategoryTheory.Grothendieck.ι G X).obj d) =
       ⟨𝟙 X, (eqToIso (congrArg Cat.Hom.toFunctor (G.map_id X))).hom.app d⟩ := by
-  refine Grothendieck.ext _ _ rfl ?_
-  simp only [ι, Cat.Hom.id_toFunctor, eqToIso.hom, id_base, id_fiber, eqToHom_app, id_obj]
+  refine CategoryTheory.Grothendieck.ext _ _ rfl ?_
+  simp only [CategoryTheory.Grothendieck.ι, Cat.Hom.id_toFunctor, eqToIso.hom, CategoryTheory.Grothendieck.id_base, CategoryTheory.Grothendieck.id_fiber, eqToHom_app, id_obj]
   exact eqToHom_trans _ _
 
 /-- The Cartesian lifts of two composable arrows compose to the Cartesian lift of the
 composite, up to the identification of `G(f ≫ g)` with `G(f) ⋙ G(g)`. -/
 theorem ιNatTrans_app_comp_ιNatTrans_app {X Y Z : 𝒞} (f : X ⟶ Y) (g : Y ⟶ Z) (d : G.obj X) :
-    (ιNatTrans (F := G) f).app d ≫ (ιNatTrans (F := G) g).app ((G.map f).toFunctor.obj d) =
+    (CategoryTheory.Grothendieck.ιNatTrans (F := G) f).app d ≫ (CategoryTheory.Grothendieck.ιNatTrans (F := G) g).app ((G.map f).toFunctor.obj d) =
       ⟨f ≫ g, (eqToIso (congrArg Cat.Hom.toFunctor (G.map_comp f g))).hom.app d⟩ := by
-  refine Grothendieck.ext _ _ rfl ?_
-  simp only [ι, comp_obj, Cat.Hom.comp_toFunctor, eqToIso.hom, ιNatTrans, comp_base, comp_fiber,
+  refine CategoryTheory.Grothendieck.ext _ _ rfl ?_
+  simp only [CategoryTheory.Grothendieck.ι, comp_obj, Cat.Hom.comp_toFunctor, eqToIso.hom, CategoryTheory.Grothendieck.ιNatTrans, CategoryTheory.Grothendieck.comp_base, CategoryTheory.Grothendieck.comp_fiber,
     map_id, Category.comp_id, eqToHom_app]
   exact eqToHom_trans _ _
 
 /-- The Cartesian lift of an identity arrow is the canonical identification of the fibre with
 its image under the identity transition functor. -/
 theorem ιNatTrans_id_app (X : 𝒞) (d : G.obj X) :
-    (ιNatTrans (F := G) (𝟙 X)).app d = eqToHom (by simp) := by
-  refine Grothendieck.ext _ _ ?_ ?_
-  · simp only [ιNatTrans_app_base, base_eqToHom]
+    (CategoryTheory.Grothendieck.ιNatTrans (F := G) (𝟙 X)).app d = eqToHom (by simp) := by
+  refine CategoryTheory.Grothendieck.ext _ _ ?_ ?_
+  · simp only [CategoryTheory.Grothendieck.ιNatTrans_app_base, CategoryTheory.Grothendieck.base_eqToHom]
     exact (eqToHom_refl X _).symm
-  · simp only [ιNatTrans_app_fiber, fiber_eqToHom]
+  · simp only [CategoryTheory.Grothendieck.ιNatTrans_app_fiber, CategoryTheory.Grothendieck.fiber_eqToHom]
     exact (Category.comp_id _).trans rfl
 
 /-- Restricting a presheaf on the total category along the Cartesian lifts of an identity arrow
 gives the canonical identification: the unit law for the Cartesian lifts, read on sections. -/
 theorem whiskerRight_op_ιNatTrans_id {E : Type*} [Category E] (X : 𝒞)
-    (P : (Grothendieck G)ᵒᵖ ⥤ E) :
-    Functor.whiskerRight (NatTrans.op (ιNatTrans (F := G) (𝟙 X))) P =
+    (P : (CategoryTheory.Grothendieck G)ᵒᵖ ⥤ E) :
+    Functor.whiskerRight (NatTrans.op (CategoryTheory.Grothendieck.ιNatTrans (F := G) (𝟙 X))) P =
       eqToHom (by simp [Functor.id_comp]) := by
   apply NatTrans.ext
   funext d
@@ -98,14 +100,14 @@ theorem whiskerRight_op_ιNatTrans_id {E : Type*} [Category E] (X : 𝒞)
 arrows is restricting along the Cartesian lifts of the composite, up to the identification of
 `G(a ≫ b)` with `G(a) ⋙ G(b)`: the cocycle law for the Cartesian lifts, read on sections. -/
 theorem whiskerRight_op_ιNatTrans_comp {E : Type*} [Category E] {X Y Z : 𝒞}
-    (a : X ⟶ Y) (b : Y ⟶ Z) (P : (Grothendieck G)ᵒᵖ ⥤ E) :
-    eqToHom (show (G.map (a ≫ b)).toFunctor.op ⋙ (ι G Z).op ⋙ P =
-        (G.map a).toFunctor.op ⋙ (G.map b).toFunctor.op ⋙ (ι G Z).op ⋙ P by
+    (a : X ⟶ Y) (b : Y ⟶ Z) (P : (CategoryTheory.Grothendieck G)ᵒᵖ ⥤ E) :
+    eqToHom (show (G.map (a ≫ b)).toFunctor.op ⋙ (CategoryTheory.Grothendieck.ι G Z).op ⋙ P =
+        (G.map a).toFunctor.op ⋙ (G.map b).toFunctor.op ⋙ (CategoryTheory.Grothendieck.ι G Z).op ⋙ P by
           rw [G.map_comp]; rfl) ≫
       (Functor.whiskerLeft (G.map a).toFunctor.op
-          (Functor.whiskerRight (NatTrans.op (ιNatTrans (F := G) b)) P) ≫
-        Functor.whiskerRight (NatTrans.op (ιNatTrans (F := G) a)) P) =
-      Functor.whiskerRight (NatTrans.op (ιNatTrans (F := G) (a ≫ b))) P := by
+          (Functor.whiskerRight (NatTrans.op (CategoryTheory.Grothendieck.ιNatTrans (F := G) b)) P) ≫
+        Functor.whiskerRight (NatTrans.op (CategoryTheory.Grothendieck.ιNatTrans (F := G) a)) P) =
+      Functor.whiskerRight (NatTrans.op (CategoryTheory.Grothendieck.ιNatTrans (F := G) (a ≫ b))) P := by
   apply NatTrans.ext
   funext d
   obtain ⟨d⟩ := d
@@ -119,11 +121,12 @@ theorem whiskerRight_op_ιNatTrans_comp {E : Type*} [Category E] {X Y Z : 𝒞}
 end CategoryTheory.Grothendieck
 
 namespace CategoryTheory.Pseudofunctor.CoGrothendieck
+open scoped _root_.CategoryTheory.Pseudofunctor.CoGrothendieck
 
 variable {𝒮 : Type u₁} [Category.{v₁} 𝒮]
   (F : Pseudofunctor (LocallyDiscrete 𝒮ᵒᵖ) Cat.{v₂, u₂})
 
-attribute [local implicit_reducible] ι Quiver.Hom.toLoc
+attribute [local implicit_reducible] CoGrothendieck.ι Quiver.Hom.toLoc
 
 /-- The Cartesian lifts of two composable arrows compose to the Cartesian lift of the composite,
 up to the compositor of the pseudofunctor.
@@ -132,14 +135,14 @@ This is the contravariant counterpart of
 `CategoryTheory.Grothendieck.ιNatTrans_app_comp_ιNatTrans_app`. -/
 theorem ιNatTrans_app_comp_ιNatTrans_app {R S T : 𝒮} (f : R ⟶ S) (g : S ⟶ T)
     (a : F.obj ⟨op T⟩) :
-    (ι F R).map ((F.mapComp g.op.toLoc f.op.toLoc).hom.toNatTrans.app a) ≫
+    (CoGrothendieck.ι F R).map ((F.mapComp g.op.toLoc f.op.toLoc).hom.toNatTrans.app a) ≫
         (ιNatTrans F f).app ((F.map g.op.toLoc).toFunctor.obj a) ≫
         (ιNatTrans F g).app a =
       (ιNatTrans F (f ≫ g)).app a := by
   rw [← Category.assoc, ι_map_comp_ιNatTrans_app]
-  refine Hom.ext _ _ ?_ ?_
+  refine CoGrothendieck.Hom.ext _ _ ?_ ?_
   · simp [ιNatTrans]
-  · simp only [ιNatTrans, ι, categoryStruct_comp_fiber, comp_obj, Functor.map_id,
+  · simp only [ιNatTrans, CoGrothendieck.ι, CoGrothendieck.categoryStruct_comp_fiber, comp_obj, map_id,
       Category.id_comp]
     simp [← Cat.Hom₂.comp_app]
 
@@ -351,30 +354,30 @@ private theorem restrictTransition_inl_comp {l m n : SimplexCategory} (ψ : l �
     simp [eC, SimplicialSite.totalPseudofunctor, Functor.toPseudofunctor'_mapComp,
       Cat.Hom₂.eqToHom_toNatTrans, eqToHom_app]
   have hcomp : (CoGrothendieck.ι C.totalPseudofunctor (op n)).map (eC.inv.app V) ≫
-      (CoGrothendieck.ιNatTrans C.totalPseudofunctor φ.op).app
+      (Pseudofunctor.CoGrothendieck.ιNatTrans C.totalPseudofunctor φ.op).app
         ((C.underlying.map ψ).toFunctor.obj V) ≫
-      (CoGrothendieck.ιNatTrans C.totalPseudofunctor ψ.op).app V =
-      (CoGrothendieck.ιNatTrans C.totalPseudofunctor (ψ ≫ φ).op).app V := by
+      (Pseudofunctor.CoGrothendieck.ιNatTrans C.totalPseudofunctor ψ.op).app V =
+      (Pseudofunctor.CoGrothendieck.ιNatTrans C.totalPseudofunctor (ψ ≫ φ).op).app V := by
     rw [he]
-    exact CoGrothendieck.ιNatTrans_app_comp_ιNatTrans_app C.totalPseudofunctor φ.op ψ.op V
+    exact Pseudofunctor.CoGrothendieck.ιNatTrans_app_comp_ιNatTrans_app C.totalPseudofunctor φ.op ψ.op V
   have hA : ((restrictTransition ⟨Sum.inl C⟩ ψ).app F).hom.app (op V) =
-      F.obj.map ((CoGrothendieck.ιNatTrans C.totalPseudofunctor ψ.op).app V).op := rfl
+      F.obj.map ((Pseudofunctor.CoGrothendieck.ιNatTrans C.totalPseudofunctor ψ.op).app V).op := rfl
   have h3 : F.obj.map (Quiver.Hom.op
-        ((CoGrothendieck.ιNatTrans C.totalPseudofunctor ψ.op).app V)) ≫
+        ((Pseudofunctor.CoGrothendieck.ιNatTrans C.totalPseudofunctor ψ.op).app V)) ≫
       F.obj.map (Quiver.Hom.op
         ((CoGrothendieck.ι C.totalPseudofunctor (op n)).map (eC.inv.app V) ≫
-          (CoGrothendieck.ιNatTrans C.totalPseudofunctor φ.op).app
+          (Pseudofunctor.CoGrothendieck.ιNatTrans C.totalPseudofunctor φ.op).app
             ((C.underlying.map ψ).toFunctor.obj V))) =
       F.obj.map (Quiver.Hom.op
         (((CoGrothendieck.ι C.totalPseudofunctor (op n)).map (eC.inv.app V) ≫
-            (CoGrothendieck.ιNatTrans C.totalPseudofunctor φ.op).app
+            (Pseudofunctor.CoGrothendieck.ιNatTrans C.totalPseudofunctor φ.op).app
               ((C.underlying.map ψ).toFunctor.obj V)) ≫
-          (CoGrothendieck.ιNatTrans C.totalPseudofunctor ψ.op).app V)) :=
+          (Pseudofunctor.CoGrothendieck.ιNatTrans C.totalPseudofunctor ψ.op).app V)) :=
     (F.obj.map_comp _ _).symm
   refine Eq.trans (congrArg (fun t =>
     ((restrictTransition ⟨Sum.inl C⟩ ψ).app F).hom.app (op V) ≫ t)
       (restrictTransition_inl_arrow C φ F (eC.inv.app V))) ?_
-  rw [hA, ← CoGrothendieck.ι_map_comp_ιNatTrans_app C.totalPseudofunctor φ.op (eC.inv.app V)]
+  rw [hA, ← Pseudofunctor.CoGrothendieck.ι_map_comp_ιNatTrans_app C.totalPseudofunctor φ.op (eC.inv.app V)]
   exact h3.trans (congrArg (fun k => F.obj.map (Quiver.Hom.op k))
     ((Category.assoc _ _ _).trans hcomp))
 
@@ -495,3 +498,4 @@ theorem fiberTransition_comp {l m n : SimplexCategory} (ψ : l ⟶ m) (φ : m �
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

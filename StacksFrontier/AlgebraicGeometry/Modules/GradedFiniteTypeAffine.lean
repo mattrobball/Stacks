@@ -59,15 +59,17 @@ applies.
 * [Stacks Project, Tag 0897](https://stacks.math.columbia.edu/tag/0897)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 
 universe u
 
 namespace SheafOfModules.GradedModule
+open scoped _root_.SheafOfModules
 
 variable {Y : Scheme.{u}} {A : SheafOfModules.GradedAlgebra.{u, u} Y.ringCatSheaf}
 
@@ -188,3 +190,4 @@ end SheafOfModules.GradedModule
 end
 
 end
+end Stacks

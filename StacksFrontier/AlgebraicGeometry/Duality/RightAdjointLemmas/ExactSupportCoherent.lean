@@ -95,9 +95,10 @@ an open subscheme *is* available ([Stacks, Tag 08DL]).
 * [Stacks Project, Tag 0A72](https://stacks.math.columbia.edu/tag/0A72)
 * [Stacks Project, Tag 01XZ](https://stacks.math.columbia.edu/tag/01XZ)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open RingedSpaceModuleAdjunction
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -107,6 +108,7 @@ universe u
 namespace AlgebraicGeometry
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- **Stacks Project, Tag 0A79, the bounded-below half.** Let `i : Z ⟶ X` be a closed immersion
 of schemes with `X` locally Noetherian. Then `R ℰom(𝒪_Z, -)` carries an object of `D⁺_Coh(𝒪_X)`
@@ -241,3 +243,4 @@ theorem affineDerivedSheafHomExactSupport_mem_derivedCategoryBPlus_coherent
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -37,6 +37,7 @@ the range of the coercion.
 * [Stacks Project, Tag 057I](https://stacks.math.columbia.edu/tag/057I)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Topology TopologicalSpace
@@ -112,3 +113,4 @@ theorem connectedSpace_of_isEmbedding_range_connected
 end AlgebraicGeometry.ConnectedComponentSection
 
 end
+end Stacks

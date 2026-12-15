@@ -75,7 +75,7 @@ instance : PreservesFiniteLimits (forgetZModSheaf X ℓ) := by
 
 /-- Passing to the underlying abelian sheaf preserves finite colimits. -/
 instance : PreservesFiniteColimits (forgetZModSheaf X ℓ) :=
-  ⟨fun K _ _ => preservesColimitsOfShape_sheafCompose _ _ K⟩
+  ⟨fun K _ _ => CategoryTheory.preservesColimitsOfShape_sheafCompose _ _ K⟩
 
 /-- Passing to the underlying abelian sheaf preserves zero morphisms. -/
 instance : (forgetZModSheaf X ℓ).PreservesZeroMorphisms := inferInstance
@@ -153,8 +153,8 @@ theorem nonempty_forgetZMod_pullback_iso {V U : Scheme.{u}} (g : V ⟶ U)
     (ModuleCat.{u + 1} (ZMod ℓ)) P
   let _ := fun P => hasPointwiseLeftKanExtension_op_smallEtaleBaseChange g
     AddCommGrpCat.{u + 1} P
-  let e₁ := Φ.sheafPullbackSheafComposeIso (ModuleCat.{u + 1} (ZMod ℓ)) (smallEtaleTopology U)
-    (smallEtaleTopology V) (forget₂ (ModuleCat.{u + 1} (ZMod ℓ)) AddCommGrpCat.{u + 1}) M
+  let e₁ := (CategoryTheory.Functor.sheafPullbackSheafComposeIso Φ (ModuleCat.{u + 1} (ZMod ℓ)) (smallEtaleTopology U)
+    (smallEtaleTopology V) (forget₂ (ModuleCat.{u + 1} (ZMod ℓ)) AddCommGrpCat.{u + 1}) M)
   let e₂ := (Adjunction.leftAdjointUniq (etaleAbelianInverseImageDirectImageAdj.{u, u + 1} g)
     (Φ.sheafAdjunctionContinuous AddCommGrpCat.{u + 1} (smallEtaleTopology U)
       (smallEtaleTopology V))).app ((forgetZModSheaf U ℓ).obj M)

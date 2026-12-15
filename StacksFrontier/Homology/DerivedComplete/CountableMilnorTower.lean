@@ -58,6 +58,7 @@ across `CountableMilnorTower.milnorDegreeIso` to a raw product of module-theoret
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated CategoryTheory.Preadditive
@@ -647,3 +648,4 @@ public theorem countableMilnorFunctor_map_shortExact
 end CountableMilnorTower
 
 end
+end Stacks

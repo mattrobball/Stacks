@@ -50,10 +50,11 @@ are used as homeomorphisms of the underlying space throughout.
 * [Stacks Project, Tag 0B7U](https://stacks.math.columbia.edu/tag/0B7U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CartesianMonoidalCategory
-open AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits CartesianMonoidalCategory
+open _root_.AlgebraicGeometry _root_.TopologicalSpace
 open scoped CategoryTheory.MonObj CategoryTheory.MonoidalCategory
 
 universe u
@@ -1042,7 +1043,7 @@ private theorem exists_affineOpen_cover_from_component_fibres
   let V (j : Fin n) : X.Opens :=
     U (index j) ⊓ ⟨π ⁻¹' (D j : Set Q), (D j).isClopen'.isOpen.preimage hπ⟩
   have hVaff (j : Fin n) : IsAffineOpen (V j) := hpiece (index j) (D j)
-  have hVdisj : Pairwise fun i j => Disjoint (V i) (V j) := by
+  have hVdisj : _root_.Pairwise fun i j => Disjoint (V i) (V j) := by
     intro i j hij
     rw [← Opens.coe_disjoint]
     apply Set.disjoint_left.mpr
@@ -1282,11 +1283,12 @@ end
 /-! ### Additional declarations -/
 
 @[expose] public section
-open CategoryTheory CategoryTheory.Limits CartesianMonoidalCategory
-open AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits CartesianMonoidalCategory
+open AlgebraicGeometry _root_.AlgebraicGeometry _root_.TopologicalSpace
 open scoped CategoryTheory.MonObj CategoryTheory.MonoidalCategory
 universe u
 namespace AlgebraicGeometry
 
 end AlgebraicGeometry
 end
+end Stacks

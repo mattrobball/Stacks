@@ -33,6 +33,7 @@ The second statement is the first applied twice; it is stated separately because
 application produces the two maps in a nested form, and consumers need the flat one.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -40,6 +41,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace CategoryTheory.Limits.Types
+open scoped _root_.CategoryTheory.Limits.Types
 
 /-- **Taking functions out of a fixed type preserves cartesian squares of types.** If a square
 of types is cartesian then so is the square obtained by applying `Θ → -` to it, with each map
@@ -73,3 +75,4 @@ theorem isPullback_matrix {X₁ X₂ X₃ X₄ : Type u} {t : X₁ ⟶ X₂} {l 
 end CategoryTheory.Limits.Types
 
 end
+end Stacks

@@ -81,6 +81,7 @@ from `dτ = 0`.
 * [Stacks Project, Tag 07IC](https://stacks.math.columbia.edu/tag/07IC)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -92,7 +93,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits DividedPowers Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.DividedPowers Opposite
 open Crystalline.DividedPowerScheme Crystalline.GlobalCrystallineSituation
 open Crystalline.GlobalCrystallineSituation.SmallSite
 
@@ -105,7 +106,7 @@ variable (p : ℕ) [Fact p.Prime]
 /-! ### `H⁰(Cris(X/S), 𝒪_{X/S})` as the ring of compatible families -/
 
 /-- **The crystalline structure sheaf `𝒪_{X/S}` as a module over itself.** -/
-abbrev structureModule : SheafOfModules.{0} (structureSheaf (situation p)) :=
+abbrev structureModule : SheafOfModules.{0} (SmallSite.structureSheaf (situation p)) :=
   SheafOfModules.unit _
 
 /-- `H⁰(Cris(X/S), 𝒪_{X/S})`. -/
@@ -660,3 +661,4 @@ end TorsionExample
 end Crystalline
 
 end
+end Stacks

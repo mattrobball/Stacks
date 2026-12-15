@@ -55,13 +55,15 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 07SI](https://stacks.math.columbia.edu/tag/07SI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The structure homomorphism of a presentation is the algebra map of the quotient. -/
 theorem algebraMap_eq_presentationStructureHom {A : Type u} [CommRing A] {m : ℕ}
@@ -117,12 +119,12 @@ include hm1 hm2 hm3 hn1 hn2 hn3 hψt hψl
 theorem exists_ge_presentationStageDescent
     {m : ℕ} (gl : Fin m → MvPolynomial (Fin m) Al) (hl : Fin m → Bl)
     (hrel : ∀ l, MvPolynomial.eval₂ ψl hl (gl l) = 0)
-    (hΔ : IsUnit (Ideal.Quotient.mk (Ideal.span (Set.range gl)) (detJacobian gl)))
+    (hΔ : IsUnit (Ideal.Quotient.mk (Ideal.span (Set.range gl)) (Stacks.MvPolynomial.detJacobian gl)))
     (hsurj : Function.Surjective (PrimeSpectrum.comap ψl)) (i₀ : ι) :
     ∃ (j : ι) (_ : i₀ ≤ j) (g : Fin m → MvPolynomial (Fin m) (M j)) (h : Fin m → N j)
       (_ : ∀ l, MvPolynomial.eval₂ (ψ j) h (g l) = 0),
       (∀ k, MvPolynomial.map (mπ j) (g k) = gl k) ∧ (∀ k, nπ j (h k) = hl k) ∧
-        IsUnit (Ideal.Quotient.mk (Ideal.span (Set.range g)) (detJacobian g)) ∧
+        IsUnit (Ideal.Quotient.mk (Ideal.span (Set.range g)) (Stacks.MvPolynomial.detJacobian g)) ∧
         Function.Surjective
           (PrimeSpectrum.comap (algebraMap (M j) (presentationAlgebra g))) := by
   classical
@@ -144,7 +146,7 @@ theorem exists_ge_presentationStageDescent
     intro l
     rw [MvPolynomial.eval₂_comp_left,
       show (nπ j2).comp (ψ j2) = ψl.comp (mπ j2) from RingHom.ext (hψl j2),
-      show (⇑(nπ j2) ∘ h2) = hl from funext hh2, ← MvPolynomial.eval₂_map, hg2 l, hrel l]
+      show (⇑(nπ j2) ∘ h2) = hl from _root_.funext hh2, ← MvPolynomial.eval₂_map, hg2 l, hrel l]
   obtain ⟨j3, hj23, hj3⟩ := Ring.exists_ge_forall_eq_zero_of_directed hn3
     (fun l => MvPolynomial.eval₂ (ψ j2) h2 (MvPolynomial.map (mt j1 j2 hj12) (g1 l))) hvan
   obtain ⟨g3, h3, hg3, hh3, hr3⟩ :
@@ -161,8 +163,8 @@ theorem exists_ge_presentationStageDescent
   -- the Jacobian determinant is invertible at a later stage
   have hΔ3 : IsUnit (Ideal.Quotient.mk
       (Ideal.span (Set.range fun k => MvPolynomial.map (mπ j3) (g3 k)))
-      (detJacobian fun k => MvPolynomial.map (mπ j3) (g3 k))) := by
-    rw [show (fun k => MvPolynomial.map (mπ j3) (g3 k)) = gl from funext hg3]
+      (Stacks.MvPolynomial.detJacobian fun k => MvPolynomial.map (mπ j3) (g3 k))) := by
+    rw [show (fun k => MvPolynomial.map (mπ j3) (g3 k)) = gl from _root_.funext hg3]
     exact hΔ
   obtain ⟨j4, hj34, hΔ4⟩ :=
     MvPolynomial.exists_ge_isUnit_detJacobian_of_directed hm1 hm2 hm3 g3 hΔ3
@@ -196,3 +198,4 @@ end Descent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -32,15 +32,17 @@ of the generic point.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private theorem irreducibleSpace_of_integral_genericFiber
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] [IsIntegral Y]
-    [IsIntegral (f.fiber (genericPoint Y))] : IrreducibleSpace X := by
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsIntegral Y]
+    [AlgebraicGeometry.IsIntegral (f.fiber (genericPoint Y))] : IrreducibleSpace X := by
   let η : Y := genericPoint Y
   let g : f.fiber η ⟶ X := f.fiberι η
   have hRange : IsIrreducible (Set.range g) := by
@@ -59,27 +61,28 @@ private theorem irreducibleSpace_of_integral_genericFiber
   exact { toPreirreducibleSpace := ⟨hX.2⟩, toNonempty := ⟨hX.1.some⟩ }
 
 private theorem isReduced_of_flat_of_isIntegral_genericFiber
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] [IsIntegral Y]
-    [IsIntegral (f.fiber (genericPoint Y))] : IsReduced X := by
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsIntegral Y]
+    [AlgebraicGeometry.IsIntegral (f.fiber (genericPoint Y))] : AlgebraicGeometry.IsReduced X := by
   let η := genericPoint Y
   let i := Y.fromSpecResidueField η
-  have : IsDominant i := by
-    simp [isDominant_iff, denseRange_iff_closure_range, Y.range_fromSpecResidueField, η, i]
-  have : IsSchemeTheoreticallyDominant i := .of_isDominant i
-  have : QuasiCompact i := ⟨fun U _ _ => (Set.toFinite (i ⁻¹' U)).isCompact⟩
-  have : IsReduced (pullback f i) := by
-    simpa [Scheme.Hom.fiber, η, i] using
-      (inferInstance : IsReduced (f.fiber (genericPoint Y)))
-  exact IsSchemeTheoreticallyDominant.isReduced (Limits.pullback.fst f i)
+  have : AlgebraicGeometry.IsDominant i := by
+    simp [AlgebraicGeometry.isDominant_iff, denseRange_iff_closure_range, Y.range_fromSpecResidueField, η, i]
+  have : AlgebraicGeometry.IsSchemeTheoreticallyDominant i := .of_isDominant i
+  have : AlgebraicGeometry.QuasiCompact i := ⟨fun U _ _ => (Set.toFinite (i ⁻¹' U)).isCompact⟩
+  have : AlgebraicGeometry.IsReduced (pullback f i) := by
+    simpa [AlgebraicGeometry.Scheme.Hom.fiber, η, i] using
+      (inferInstance : AlgebraicGeometry.IsReduced (f.fiber (genericPoint Y)))
+  exact AlgebraicGeometry.IsSchemeTheoreticallyDominant.isReduced (Limits.pullback.fst f i)
 
 /-- **Stacks Project, Tag 0BCM.** If a flat morphism has integral target and integral generic
 fibre, then its source is integral. -/
 @[stacks 0BCM]
 theorem isIntegral_of_flat_of_isIntegral_genericFiber
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] [IsIntegral Y]
-    [IsIntegral (f.fiber (genericPoint Y))] : IsIntegral X := by
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsIntegral Y]
+    [AlgebraicGeometry.IsIntegral (f.fiber (genericPoint Y))] : AlgebraicGeometry.IsIntegral X := by
   have : IrreducibleSpace X := irreducibleSpace_of_integral_genericFiber f
-  have : IsReduced X := isReduced_of_flat_of_isIntegral_genericFiber f
-  exact isIntegral_of_irreducibleSpace_of_isReduced X
+  have : AlgebraicGeometry.IsReduced X := isReduced_of_flat_of_isIntegral_genericFiber f
+  exact AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced X
 
 end AlgebraicGeometry
+end Stacks

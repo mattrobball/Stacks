@@ -107,14 +107,14 @@ isomorphism (`Stacks.ProductFamilyTwist.generatesStalks_congr`); and the morphis
 morphism), read on the integral model and then lifted back over `S` with
 `Stacks.AmpleProjectiveImmersion.liftOver_eq`. -/
 theorem exists_generatesStalks_eq_toProjectiveSpaceOver {X S : Scheme.{u}} (f : X ⟶ S) {r : ℕ}
-    (M : X.Modules) [IsInvertibleModule X M] (i : X ⟶ projectiveSpaceOver r S)
-    (hi : i ≫ (projectiveSpaceOver r S ↘ S) = f)
+    (M : X.Modules) [IsInvertibleModule X M] (i : X ⟶ AlgebraicGeometry.projectiveSpaceOver r S)
+    (hi : i ≫ (AlgebraicGeometry.projectiveSpaceOver r S ↘ S) = f)
     (e : M ≅ pullbackModule i (projectiveSpaceTwistingSheaf r S)) :
     ∃ (t : Fin (r + 1) → Γ(M, ⊤)) (ht : GeneratesStalks t),
       toProjectiveSpaceOver t ht f = i := by
-  have hlift : liftOver f (i ≫ projectiveSpaceOver.toIntegralAtUniverse r S) = i :=
+  have hlift : liftOver f (i ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse r S) = i :=
     liftOver_eq f i hi
-  let g : X ⟶ projectiveSpaceAtUniverse.{u} r := i ≫ projectiveSpaceOver.toIntegralAtUniverse r S
+  let g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} r := i ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse r S
   let β : pullbackModule g (twistingSheafAtUniverse.{u} r) ≅ M :=
     (liftOverTwistIso f g).symm ≪≫
       Stacks.RelativeAmpleBaseChange.pullbackModuleCongr hlift
@@ -276,7 +276,7 @@ theorem exists_mem_isRelativelyAmple_toProjectiveSpaceOver {X S : Scheme.{u}} (f
     [IsProper f] [IsLocallyNoetherian S] (L : X.Modules) [IsInvertibleModule X L]
     {n d : ℕ} (hd : 1 ≤ d)
     (s : Fin (n + 1) → Γ(tensorPowModule X L (d : ℤ), ⊤)) (hs : GeneratesStalks s) (y : S)
-    (hfin : ∀ z : projectiveSpaceOver n S, (projectiveSpaceOver n S ↘ S).base z = y →
+    (hfin : ∀ z : AlgebraicGeometry.projectiveSpaceOver n S, (AlgebraicGeometry.projectiveSpaceOver n S ↘ S).base z = y →
       (toProjectiveSpaceOver s hs f ⁻¹' {z}).Finite) :
     ∃ V : S.Opens, y ∈ V ∧
       Stacks.RelativeAmple.IsRelativelyAmple (f ∣_ V) (pullbackModule (f ⁻¹ᵁ V).ι L) := by
@@ -321,17 +321,17 @@ theorem exists_mem_isRelativelyAmple_of_isImmersion_fibre {X S : Scheme.{u}} (f 
   set ψ := toProjectiveSpaceOver
     (fun i => AlgebraicGeometry.pullbackGlobalSections (f.fiberι y)
       (tensorPowModule X L (d : ℤ)) (s i)) hs' (f.fiberToSpecResidueField y) with hψ
-  have : IsPreimmersion (projectiveSpaceOverMap n (S.fromSpecResidueField y)) :=
+  have : IsPreimmersion (AlgebraicGeometry.projectiveSpaceOverMap n (S.fromSpecResidueField y)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (isPullback_projectiveSpaceOverMap n (S.fromSpecResidueField y)).flip inferInstance
+      (AlgebraicGeometry.isPullback_projectiveSpaceOverMap n (S.fromSpecResidueField y)).flip inferInstance
   refine exists_mem_isRelativelyAmple_toProjectiveSpaceOver f L hd s hs y
     fun z hz => Set.Subsingleton.finite ?_
   exact subsingleton_preimage_of_fibreFactorization (toProjectiveSpaceOver s hs f)
     (toProjectiveSpaceOver_fst s hs f) y
     (f.fiberι y) (f.range_fiberι y) (f.fiberι y).isEmbedding.injective ψ
-    (projectiveSpaceOverMap n (S.fromSpecResidueField y))
+    (AlgebraicGeometry.projectiveSpaceOverMap n (S.fromSpecResidueField y))
     (comp_toProjectiveSpaceOver s hs f (f.fiber_fac y) hs')
-    (projectiveSpaceOverMap n (S.fromSpecResidueField y)).isEmbedding.injective
+    (AlgebraicGeometry.projectiveSpaceOverMap n (S.fromSpecResidueField y)).isEmbedding.injective
     ψ.isEmbedding.injective hz
 
 end Stacks.AmpleFibreNeighbourhood

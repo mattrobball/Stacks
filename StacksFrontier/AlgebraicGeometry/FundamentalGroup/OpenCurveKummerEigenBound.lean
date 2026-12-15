@@ -36,8 +36,8 @@ to `q`, by the Kummer sequence `𝒪^*(Y_K) →δ H¹(Y_K, μ_n) →ι Pic(Y_K)[
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -58,17 +58,17 @@ omit [DecidableEq K] in
 `id_X × Spec(τ)` of `X_K` sends the constant function `c` to `τ c`. -/
 theorem galoisTwist_appTop_baseRingMap (τ : K ≃ₐ[R] K) (c : K) :
     (Stacks.Picard.galoisTwist R K X τ).appTop.hom
-        (baseRingMap (pullback.snd X.hom (spectrumMap R K)) (𝟙 _) c) =
-      baseRingMap (pullback.snd X.hom (spectrumMap R K)) (𝟙 _) (τ c) := by
+        (baseRingMap (pullback.snd X.hom (AlgebraicGeometry.spectrumMap R K)) (𝟙 _) c) =
+      baseRingMap (pullback.snd X.hom (AlgebraicGeometry.spectrumMap R K)) (𝟙 _) (τ c) := by
   set σ := Stacks.Picard.galoisTwist R K X τ
-  set fS := pullback.snd X.hom (spectrumMap R K)
-  have hsnd : σ ≫ fS = fS ≫ specMapAlgAut R K τ := Stacks.Picard.galoisTwist_comp_snd R K X τ
+  set fS := pullback.snd X.hom (AlgebraicGeometry.spectrumMap R K)
+  have hsnd : σ ≫ fS = fS ≫ AlgebraicGeometry.specMapAlgAut R K τ := Stacks.Picard.galoisTwist_comp_snd R K X τ
   change ((Scheme.ΓSpecIso (.of K)).inv ≫ fS.appTop ≫
-      Scheme.Hom.appTop (𝟙 (pullback X.hom (spectrumMap R K))) ≫ σ.appTop).hom c =
+      Scheme.Hom.appTop (𝟙 (Limits.pullback X.hom (AlgebraicGeometry.spectrumMap R K))) ≫ σ.appTop).hom c =
     ((Scheme.ΓSpecIso (.of K)).inv ≫ fS.appTop ≫
-      Scheme.Hom.appTop (𝟙 (pullback X.hom (spectrumMap R K)))).hom (τ c)
+      Scheme.Hom.appTop (𝟙 (Limits.pullback X.hom (AlgebraicGeometry.spectrumMap R K)))).hom (τ c)
   simp only [Scheme.Hom.id_appTop, Category.id_comp, Category.comp_id]
-  rw [← Scheme.Hom.comp_appTop, hsnd, Scheme.Hom.comp_appTop, specMapAlgAut,
+  rw [← Scheme.Hom.comp_appTop, hsnd, Scheme.Hom.comp_appTop, AlgebraicGeometry.specMapAlgAut,
     ← Category.assoc, ← Scheme.ΓSpecIso_inv_naturality, Category.assoc, CommRingCat.hom_comp,
     RingHom.comp_apply]
   rfl
@@ -84,7 +84,7 @@ theorem isIso_galoisTwist_of_algEquiv (τ : K ≃ₐ[R] K) :
 variable {X} {Y : Over (Spec (.of R))} (j : X ⟶ Y)
 
 /-- The base change `X_K ⟶ Y_K` of a morphism over `Spec R`. -/
-abbrev baseChangeMap : pullback X.hom (spectrumMap R K) ⟶ pullback Y.hom (spectrumMap R K) :=
+abbrev baseChangeMap : Limits.pullback X.hom (AlgebraicGeometry.spectrumMap R K) ⟶ Limits.pullback Y.hom (AlgebraicGeometry.spectrumMap R K) :=
   pullback.map _ _ _ _ j.left (𝟙 _) (𝟙 _) (by simp) (by simp)
 
 omit [DecidableEq K] in
@@ -167,8 +167,8 @@ algebraically closed field**, for an automorphism `σ` of `C` restricting to `σ
 the points of `C ∖ S`: at most the `n`-torsion `Q`-eigenvectors of `σ^*` on `Pic(C)` times three
 factors which do not depend on `n`. -/
 theorem encard_eigen_h1RootsOfUnity_le_of_isOpenImmersion {K : Type u} [Field K] [IsAlgClosed K]
-    {C : Scheme.{u}} (gC : C ⟶ Spec (.of K)) (gS : S ⟶ Spec (.of K)) [IsCurve K gC] [Smooth gC]
-    [IsProper gC] [IsCurve K gS] [Smooth gS] (jK : S ⟶ C) [IsOpenImmersion jK]
+    {C : Scheme.{u}} (gC : C ⟶ Spec (.of K)) (gS : S ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K gC] [Smooth gC]
+    [IsProper gC] [AlgebraicGeometry.IsCurve K gS] [Smooth gS] (jK : S ⟶ C) [IsOpenImmersion jK]
     [IsLocallyNoetherian C] [AlgebraicGeometry.IsNoetherian C] [IsLocallyNoetherian S]
     [AlgebraicGeometry.IsNoetherian S] (σ' : C ⟶ C) [IsIso σ'] [IsIso σ]
     (hcomm : σ ≫ jK = jK ≫ σ')
@@ -184,7 +184,7 @@ theorem encard_eigen_h1RootsOfUnity_le_of_isOpenImmersion {K : Type u} [Field K]
           {w : Stacks.Picard.ofScheme C | (Q - 1) • w = 0}.encard) *
         (Set.univ : Set ((boundaryUnitDivisor jK).range ⧸
           (zsmulAddGroupHom (α := (boundaryUnitDivisor jK).range) (Q - 1)).range)).encard := by
-  have : IsNormal C := isNormal_of_isRegular C (isRegular_of_smooth_over_field gC)
+  have : AlgebraicGeometry.IsNormal C := AlgebraicGeometry.isNormal_of_isRegular C (AlgebraicGeometry.isRegular_of_smooth_over_field gC)
   have hS : IsUnit ((n : ℕ) : Γ(S, ⊤)) := isUnit_natCast_globalSections S n gS hnK
   have hφ : ∀ u : Γ(S, ⊤)ˣ, boundaryUnitDivisor jK (Additive.ofMul u) = 0 →
       ∃ v : Γ(S, ⊤)ˣ, v ^ n = u := by
@@ -207,18 +207,18 @@ variable {K₀ : Type u} [Field K₀] [Fintype K₀] {Ybar Y₀ : Scheme.{u}} (r
 
 /-- The base change `Y₀ ×_{k₀} K ⟶ Ȳ ×_{k₀} K` of an open immersion over `k₀`. -/
 abbrev openBaseChange (K : Type u) [Field K] [Algebra K₀ K] :
-    pullback (j ≫ r) (spectrumMap K₀ K) ⟶ pullback r (spectrumMap K₀ K) :=
+    Limits.pullback (j ≫ r) (AlgebraicGeometry.spectrumMap K₀ K) ⟶ Limits.pullback r (AlgebraicGeometry.spectrumMap K₀ K) :=
   baseChangeMap K₀ K (X := Over.mk (j ≫ r)) (Y := Over.mk r) (Over.homMk j rfl)
 
 omit [Fintype K₀] [IsOpenImmersion j] in
 /-- The base change of `j` along `Ȳ ×_{k₀} K ⟶ Ȳ` is `openBaseChange r j K`: the square with
 `Y₀ ×_{k₀} K ⟶ Y₀` and `Ȳ ×_{k₀} K ⟶ Ȳ` is cartesian. -/
 theorem isPullback_openBaseChange (K : Type u) [Field K] [Algebra K₀ K] :
-    IsPullback (pullback.fst (j ≫ r) (spectrumMap K₀ K)) (openBaseChange r j K) j
-      (pullback.fst r (spectrumMap K₀ K)) := by
+    IsPullback (pullback.fst (j ≫ r) (AlgebraicGeometry.spectrumMap K₀ K)) (openBaseChange r j K) j
+      (pullback.fst r (AlgebraicGeometry.spectrumMap K₀ K)) := by
   refine IsPullback.flip (IsPullback.of_right ?_ ?_ (IsPullback.of_hasPullback r _).flip)
-  · rw [show openBaseChange r j K ≫ pullback.snd r (spectrumMap K₀ K) =
-        pullback.snd (j ≫ r) (spectrumMap K₀ K) from by simp [openBaseChange, baseChangeMap]]
+  · rw [show openBaseChange r j K ≫ pullback.snd r (AlgebraicGeometry.spectrumMap K₀ K) =
+        pullback.snd (j ≫ r) (AlgebraicGeometry.spectrumMap K₀ K) from by simp [openBaseChange, baseChangeMap]]
     exact (IsPullback.of_hasPullback (j ≫ r) _).flip
   · simp [openBaseChange, baseChangeMap]
 
@@ -235,11 +235,11 @@ section Nonempty
 /-- The base change of a nonempty scheme over a field to an extension field is nonempty. -/
 theorem nonempty_pullback_spectrumMap {K₀ : Type u} [Field K₀] {Y : Scheme.{u}}
     (g : Y ⟶ Spec (.of K₀)) [Nonempty Y] (K : Type u) [Field K] [Algebra K₀ K] :
-    Nonempty ↥(pullback g (spectrumMap K₀ K) : Scheme.{u}) := by
-  have : Surjective (spectrumMap K₀ K) :=
+    Nonempty ↥(Limits.pullback g (AlgebraicGeometry.spectrumMap K₀ K) : Scheme.{u}) := by
+  have : Surjective (AlgebraicGeometry.spectrumMap K₀ K) :=
     ⟨fun _ => ⟨IsLocalRing.closedPoint K, Subsingleton.elim (α := PrimeSpectrum K₀) _ _⟩⟩
   obtain ⟨y⟩ : Nonempty Y := inferInstance
-  obtain ⟨z, -⟩ := (pullback.fst g (spectrumMap K₀ K)).surjective y
+  obtain ⟨z, -⟩ := (pullback.fst g (AlgebraicGeometry.spectrumMap K₀ K)).surjective y
   exact ⟨z⟩
 
 end Nonempty
@@ -247,8 +247,8 @@ end Nonempty
 section Main
 
 variable {K₀ : Type u} [Field K₀] [Fintype K₀] {Ybar Y₀ : Scheme.{u}} (r : Ybar ⟶ Spec (.of K₀))
-  [IsProper r] [Smooth r] [GeometricallyIrreducible r] [IsCurve K₀ r]
-  (j : Y₀ ⟶ Ybar) [IsOpenImmersion j] [IsCurve K₀ (j ≫ r)]
+  [IsProper r] [Smooth r] [AlgebraicGeometry.GeometricallyIrreducible r] [AlgebraicGeometry.IsCurve K₀ r]
+  (j : Y₀ ⟶ Ybar) [IsOpenImmersion j] [AlgebraicGeometry.IsCurve K₀ (j ≫ r)]
 
 omit [IsProper r] in
 /-- **A power of the Frobenius fixes the points at infinity.** For a smooth proper geometrically
@@ -256,7 +256,7 @@ irreducible curve `Ȳ` over a finite field and an open subcurve `Y₀`, there is
 the twist of `Ȳ_K` by `Fᵐ` fixes every closed point outside `Y₀,K`: the twist by `F` permutes
 these finitely many points. -/
 theorem exists_galoisTwist_frobenius_pow_fixed :
-    ∃ m : ℕ, 0 < m ∧ ∀ b : closedPoints ↥(pullback r (spectrumMap K₀ (AlgebraicClosure K₀)) :
+    ∃ m : ℕ, 0 < m ∧ ∀ b : closedPoints ↥(Limits.pullback r (AlgebraicGeometry.spectrumMap K₀ (AlgebraicClosure K₀)) :
       Scheme.{u}),
       b.val ∉ Set.range (openBaseChange r j (AlgebraicClosure K₀)).base →
         (Stacks.Picard.galoisTwist K₀ (AlgebraicClosure K₀) (Over.mk r)
@@ -265,11 +265,11 @@ theorem exists_galoisTwist_frobenius_pow_fixed :
   classical
   set K := AlgebraicClosure K₀
   set F := FiniteField.frobeniusAlgEquivOfAlgebraic K₀ K
-  set C := pullback r (spectrumMap K₀ K)
+  set C := Limits.pullback r (AlgebraicGeometry.spectrumMap K₀ K)
   set jK := openBaseChange r j K
   set σ : (K ≃ₐ[K₀] K) → (C ⟶ C) := fun τ => Stacks.Picard.galoisTwist K₀ K (Over.mk r) τ
   set σS : (K ≃ₐ[K₀] K) →
-      (pullback (j ≫ r) (spectrumMap K₀ K) ⟶ pullback (j ≫ r) (spectrumMap K₀ K)) :=
+      (Limits.pullback (j ≫ r) (AlgebraicGeometry.spectrumMap K₀ K) ⟶ Limits.pullback (j ≫ r) (AlgebraicGeometry.spectrumMap K₀ K)) :=
     fun τ => Stacks.Picard.galoisTwist K₀ K (Over.mk (j ≫ r)) τ
   have hcomm : ∀ τ, σS τ ≫ jK = jK ≫ σ τ := fun τ =>
     galoisTwist_comp_baseChangeMap K₀ K (X := Over.mk (j ≫ r)) (Y := Over.mk r) (Over.homMk j rfl) τ
@@ -280,14 +280,14 @@ theorem exists_galoisTwist_frobenius_pow_fixed :
     rfl
   -- the closed points at infinity
   set B := {b : closedPoints C | b.val ∉ Set.range jK.base}
-  have : IsCurve K₀ (Over.mk r).hom := ‹IsCurve K₀ r›
+  have : AlgebraicGeometry.IsCurve K₀ (Over.mk r).hom := ‹AlgebraicGeometry.IsCurve K₀ r›
   have : Smooth (Over.mk r).hom := ‹Smooth r›
-  have : GeometricallyIrreducible (Over.mk r).hom := ‹GeometricallyIrreducible r›
-  have : Nonempty Y₀ := (IsCurve.toIsVariety (k := K₀) (f := j ≫ r)).toIsIntegral.nonempty
-  have : IsCurve K (pullback.snd r (spectrumMap K₀ K)) :=
+  have : AlgebraicGeometry.GeometricallyIrreducible (Over.mk r).hom := ‹AlgebraicGeometry.GeometricallyIrreducible r›
+  have : Nonempty Y₀ := (AlgebraicGeometry.IsCurve.toIsVariety (k := K₀) (f := j ≫ r)).toIsIntegral.nonempty
+  have : AlgebraicGeometry.IsCurve K (pullback.snd r (AlgebraicGeometry.spectrumMap K₀ K)) :=
     Stacks.Picard.isCurve_baseChange_of_geometricallyIrreducible (Over.mk r) K
   have : IsLocallyNoetherian C :=
-    LocallyOfFiniteType.isLocallyNoetherian (pullback.snd r (spectrumMap K₀ K))
+    LocallyOfFiniteType.isLocallyNoetherian (pullback.snd r (AlgebraicGeometry.spectrumMap K₀ K))
   have : CompactSpace C := QuasiCompact.compactSpace_of_compactSpace (pullback.snd r _)
   have : AlgebraicGeometry.IsNoetherian C := {}
   have hBfin : B.Finite := by
@@ -296,11 +296,11 @@ theorem exists_galoisTwist_frobenius_pow_fixed :
       obtain ⟨y⟩ := nonempty_pullback_spectrumMap (j ≫ r) K
       exact not_not.2 (((genericPoint_spec C).mem_open_set_iff jK.isOpenMap.isOpen_range).2
         ⟨_, trivial, ⟨y, rfl⟩⟩)
-    refine ((finite_setOf_coheight_eq_one_of_isClosed hZ hgen).preimage
+    refine ((AlgebraicGeometry.finite_setOf_coheight_eq_one_of_isClosed hZ hgen).preimage
       Subtype.val_injective.injOn).subset ?_
     intro b hb
-    exact ⟨hb, IsCurve.coheight_eq_one (f := pullback.snd r (spectrumMap K₀ K))
-      (ne_genericPoint_of_mem_closedPoints_of_isCurve (pullback.snd r (spectrumMap K₀ K)) b)⟩
+    exact ⟨hb, AlgebraicGeometry.IsCurve.coheight_eq_one (f := pullback.snd r (AlgebraicGeometry.spectrumMap K₀ K))
+      (ne_genericPoint_of_mem_closedPoints_of_isCurve (pullback.snd r (AlgebraicGeometry.spectrumMap K₀ K)) b)⟩
   have : Finite B := hBfin.to_subtype
   have : ∀ τ, IsIso (σ τ) := fun τ => isIso_galoisTwist_of_algEquiv K₀ K (Over.mk r) τ
   -- `σ F` permutes `B`
@@ -348,17 +348,17 @@ of `e`. -/
 theorem exists_forall_encard_eigen_h1RootsOfUnity_le {ℓ : ℕ} (hℓ : ℓ.Prime)
     (hℓK₀ : IsUnit (ℓ : K₀))
     [HasExt.{u + 1}
-      (Sheaf (pullback (j ≫ r) (spectrumMap K₀ (AlgebraicClosure K₀))).smallEtaleTopology
+      (Sheaf (Limits.pullback (j ≫ r) (AlgebraicGeometry.spectrumMap K₀ (AlgebraicClosure K₀))).smallEtaleTopology
       AddCommGrpCat.{u + 1})]
     (m : ℕ) (hm : 0 < m)
-    (hfix : ∀ b : closedPoints ↥(pullback r (spectrumMap K₀ (AlgebraicClosure K₀)) : Scheme.{u}),
+    (hfix : ∀ b : closedPoints ↥(Limits.pullback r (AlgebraicGeometry.spectrumMap K₀ (AlgebraicClosure K₀)) : Scheme.{u}),
       b.val ∉ Set.range (openBaseChange r j (AlgebraicClosure K₀)).base →
         (Stacks.Picard.galoisTwist K₀ (AlgebraicClosure K₀) (Over.mk r)
           (FiniteField.frobeniusAlgEquivOfAlgebraic K₀ (AlgebraicClosure K₀) ^ m)).base b.val =
           b.val) :
     ∃ C : ℕ, ∀ e : ℕ,
       {c : Sheaf.H.{u + 1} (rootsOfUnitySheaf.{u, 0}
-          (pullback (j ≫ r) (spectrumMap K₀ (AlgebraicClosure K₀))) (ℓ ^ e)) 1 |
+          (Limits.pullback (j ≫ r) (AlgebraicGeometry.spectrumMap K₀ (AlgebraicClosure K₀))) (ℓ ^ e)) 1 |
         rootsOfUnityPullbackMap.{u, 0, u + 1}
           (Stacks.Picard.galoisTwist K₀ (AlgebraicClosure K₀) (Over.mk (j ≫ r))
             (FiniteField.frobeniusAlgEquivOfAlgebraic K₀ (AlgebraicClosure K₀) ^ m)) (ℓ ^ e) 1 c =
@@ -367,10 +367,10 @@ theorem exists_forall_encard_eigen_h1RootsOfUnity_le {ℓ : ℕ} (hℓ : ℓ.Pri
   let K := AlgebraicClosure K₀
   let F := FiniteField.frobeniusAlgEquivOfAlgebraic K₀ K
   let q : ℤ := (Fintype.card K₀ : ℤ)
-  let C := pullback r (spectrumMap K₀ K)
-  let S := pullback (j ≫ r) (spectrumMap K₀ K)
-  let gC := pullback.snd r (spectrumMap K₀ K)
-  let gS := pullback.snd (j ≫ r) (spectrumMap K₀ K)
+  let C := Limits.pullback r (AlgebraicGeometry.spectrumMap K₀ K)
+  let S := Limits.pullback (j ≫ r) (AlgebraicGeometry.spectrumMap K₀ K)
+  let gC := pullback.snd r (AlgebraicGeometry.spectrumMap K₀ K)
+  let gS := pullback.snd (j ≫ r) (AlgebraicGeometry.spectrumMap K₀ K)
   let jK := openBaseChange r j K
   let σ := Stacks.Picard.galoisTwist K₀ K (Over.mk r) (F ^ m)
   let σS := Stacks.Picard.galoisTwist K₀ K (Over.mk (j ≫ r)) (F ^ m)
@@ -379,31 +379,31 @@ theorem exists_forall_encard_eigen_h1RootsOfUnity_le {ℓ : ℕ} (hℓ : ℓ.Pri
   have hcomm : σS ≫ jK = jK ≫ σ :=
     galoisTwist_comp_baseChangeMap K₀ K (X := Over.mk (j ≫ r)) (Y := Over.mk r) (Over.homMk j rfl) _
   -- the curves `C = Ȳ_K` and `S = Y₀,K`
-  have : IsCurve K₀ (Over.mk r).hom := ‹IsCurve K₀ r›
+  have : AlgebraicGeometry.IsCurve K₀ (Over.mk r).hom := ‹AlgebraicGeometry.IsCurve K₀ r›
   have : Smooth (Over.mk r).hom := ‹Smooth r›
-  have : GeometricallyIrreducible (Over.mk r).hom := ‹GeometricallyIrreducible r›
+  have : AlgebraicGeometry.GeometricallyIrreducible (Over.mk r).hom := ‹AlgebraicGeometry.GeometricallyIrreducible r›
   have : IsProper (Over.mk r).hom := ‹IsProper r›
-  have : Nonempty Y₀ := (IsCurve.toIsVariety (k := K₀) (f := j ≫ r)).toIsIntegral.nonempty
-  have : IsCurve K gC := Stacks.Picard.isCurve_baseChange_of_geometricallyIrreducible (Over.mk r) K
+  have : Nonempty Y₀ := (AlgebraicGeometry.IsCurve.toIsVariety (k := K₀) (f := j ≫ r)).toIsIntegral.nonempty
+  have : AlgebraicGeometry.IsCurve K gC := Stacks.Picard.isCurve_baseChange_of_geometricallyIrreducible (Over.mk r) K
   have : IsLocallyNoetherian C := LocallyOfFiniteType.isLocallyNoetherian gC
   have : CompactSpace C := QuasiCompact.compactSpace_of_compactSpace gC
   have : AlgebraicGeometry.IsNoetherian C := {}
-  have : IsNormal C := isNormal_of_isRegular C (isRegular_of_smooth_over_field gC)
+  have : AlgebraicGeometry.IsNormal C := AlgebraicGeometry.isNormal_of_isRegular C (AlgebraicGeometry.isRegular_of_smooth_over_field gC)
   have : Nonempty S := nonempty_pullback_spectrumMap (j ≫ r) K
-  have : IsIntegral S := isIntegral_of_isOpenImmersion jK
-  have : QuasiCompact (j ≫ r) := (IsCurve.toIsVariety (k := K₀) (f := j ≫ r)).toQuasiCompact
-  have : IsSeparated (j ≫ r) := (IsCurve.toIsVariety (k := K₀) (f := j ≫ r)).toIsSeparated
+  have : AlgebraicGeometry.IsIntegral S := isIntegral_of_isOpenImmersion jK
+  have : QuasiCompact (j ≫ r) := (AlgebraicGeometry.IsCurve.toIsVariety (k := K₀) (f := j ≫ r)).toQuasiCompact
+  have : IsSeparated (j ≫ r) := (AlgebraicGeometry.IsCurve.toIsVariety (k := K₀) (f := j ≫ r)).toIsSeparated
   have : LocallyOfFiniteType (j ≫ r) :=
-    (IsCurve.toIsVariety (k := K₀) (f := j ≫ r)).toLocallyOfFiniteType
+    (AlgebraicGeometry.IsCurve.toIsVariety (k := K₀) (f := j ≫ r)).toLocallyOfFiniteType
   have : QuasiCompact gS := inferInstanceAs (QuasiCompact (pullback.snd (j ≫ r) _))
   have : IsSeparated gS := inferInstanceAs (IsSeparated (pullback.snd (j ≫ r) _))
   have : LocallyOfFiniteType gS := inferInstanceAs (LocallyOfFiniteType (pullback.snd (j ≫ r) _))
   have : Smooth gS := inferInstanceAs (Smooth (pullback.snd (j ≫ r) _))
-  have : IsCurve K gS :=
+  have : AlgebraicGeometry.IsCurve K gS :=
     { topologicalKrullDim_eq_one :=
-        (topologicalKrullDim_baseChange K₀ K (pullback.fst (j ≫ r) (spectrumMap K₀ K)) gS (j ≫ r)
-          (IsPullback.of_hasPullback (j ≫ r) (spectrumMap K₀ K))).trans
-          (IsCurve.topologicalKrullDim_eq_one (j ≫ r)) }
+        (AlgebraicGeometry.topologicalKrullDim_baseChange K₀ K (pullback.fst (j ≫ r) (AlgebraicGeometry.spectrumMap K₀ K)) gS (j ≫ r)
+          (IsPullback.of_hasPullback (j ≫ r) (AlgebraicGeometry.spectrumMap K₀ K))).trans
+          (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (j ≫ r)) }
   have : IsLocallyNoetherian S := LocallyOfFiniteType.isLocallyNoetherian gS
   have : CompactSpace S := QuasiCompact.compactSpace_of_compactSpace gS
   have : AlgebraicGeometry.IsNoetherian S := {}
@@ -414,10 +414,10 @@ theorem exists_forall_encard_eigen_h1RootsOfUnity_le {ℓ : ℕ} (hℓ : ℓ.Pri
       obtain ⟨y⟩ := nonempty_pullback_spectrumMap (j ≫ r) K
       exact not_not.2 (((genericPoint_spec C).mem_open_set_iff jK.isOpenMap.isOpen_range).2
         ⟨_, trivial, ⟨y, rfl⟩⟩)
-    refine ((finite_setOf_coheight_eq_one_of_isClosed hZ hgen).preimage
+    refine ((AlgebraicGeometry.finite_setOf_coheight_eq_one_of_isClosed hZ hgen).preimage
       Subtype.val_injective.injOn).subset ?_
     intro b hb
-    exact ⟨hb, IsCurve.coheight_eq_one (f := gC)
+    exact ⟨hb, AlgebraicGeometry.IsCurve.coheight_eq_one (f := gC)
       (ne_genericPoint_of_mem_closedPoints_of_isCurve gC b)⟩
   have : Finite {b : closedPoints C // b.val ∉ Set.range jK.base} := hBfin.to_subtype
   -- constants

@@ -12,10 +12,12 @@ the uniformiser.
 
 @[expose] public section
 
+namespace Stacks
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
-open Polynomial IntermediateField
-open scoped TensorProduct
+open _root_.Polynomial _root_.IntermediateField
+open scoped _root_.TensorProduct
 
 private theorem finite_integralClosure_of_finite_tensor_integralClosure
     (A B K L : Type*) [CommRing A] [IsDomain A] [CommRing B] [IsDomain B]
@@ -587,3 +589,4 @@ theorem exists_compatible_finite_extensions_of_linear_perturbation
     rw [quotAdjoinRootPowEquiv_mk]
 
 end IsDiscreteValuationRing
+end Stacks

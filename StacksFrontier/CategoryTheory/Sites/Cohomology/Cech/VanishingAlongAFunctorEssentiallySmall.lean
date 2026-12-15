@@ -92,7 +92,7 @@ universe x a t w v u u₂ v₂ r
 
 namespace Stacks.CechSite
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Abelian Opposite
 
 private lemma cechComplexFunctor_preservesFiniteLimitsAux
     {C : Type u} [Category.{v} C] {X : C} (E : PreZeroHypercover.{w} X)
@@ -249,7 +249,7 @@ theorem subsingleton_ext_of_cechCohomology_isZero
           exact ShortComplex.ShortExact.mk
             (hS.exact.map_of_mono_of_preservesKernel Eval hS.mono_f inferInstance)
         have hI : IsZero (SC.X₂.homology k) := by
-          have : Injective I.obj := I.injective_obj
+          have : Injective I.obj := (CategoryTheory.Sheaf.injective_obj I)
           exact injective_presheaf_cechCohomology_isZero.{w, v, u, a} E.val I.obj k hk
         have hF : IsZero (SC.X₁.homology (k + 1)) :=
           hG E hE (k + 1) (Nat.zero_lt_succ k)

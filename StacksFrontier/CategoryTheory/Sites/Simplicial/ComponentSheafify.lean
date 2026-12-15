@@ -16,9 +16,10 @@ it with
 `attribute [local instance] CategoryTheory.SimplicialSiteSituation.hasWeakSheafifyComponent`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -49,3 +50,4 @@ theorem wEqualsLocallyBijectiveComponent (S : SimplicialSiteSituation.{u})
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

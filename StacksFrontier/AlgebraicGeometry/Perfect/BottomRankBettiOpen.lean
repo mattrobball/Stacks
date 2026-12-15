@@ -50,9 +50,10 @@ image, hence `β_a ≤ r` there.  The source's reduction is stated for an `f` as
 * [The Stacks Project, Lemma 36.31.1 (0BDI)](https://stacks.math.columbia.edu/tag/0BDI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -94,3 +95,4 @@ public theorem factorsThrough_bettiLeOpen {Y : Scheme.{u}} {f : Y ⟶ X}
 end AlgebraicGeometry.BottomRankStratum
 
 end
+end Stacks

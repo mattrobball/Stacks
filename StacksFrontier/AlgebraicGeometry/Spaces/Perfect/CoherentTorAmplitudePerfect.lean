@@ -30,6 +30,7 @@ associated object, which is `E|_W`, has a strictly perfect model.
 * [Stacks Project, Tag 066E](https://stacks.math.columbia.edu/tag/066E)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -43,7 +44,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 -- `SheafOfModules.hasBinBiprod`, universe-polymorphic in the module universe, gives a second
 -- route to the biproducts of sheaves of modules, and the derived tensor product of the small étale
@@ -54,12 +55,13 @@ attribute [-instance] SheafOfModules.hasBinBiprod
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules (DerivedTensorProduct)
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Tor amplitude passes to the derived pullback along a separated étale morphism.** For
 `f : X ⟶ Y` separated and étale and `E ∈ D(𝒪_Y)` of Tor amplitude in `[a, b]`, the derived
@@ -85,7 +87,7 @@ pseudo-coherent, its cohomology being finite over the Noetherian ring `R` and va
 `b`; it has Tor amplitude in `[a, b]`, as `Lp^*E` has; so it is perfect (Stacks 0658), and its
 associated object `Lp^*E` has a strictly perfect model. -/
 theorem isPerfect_of_isCoherent_homology_of_hasTorAmplitude (X : AlgebraicSpaces B S hS)
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V))
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property)) (hE : QcohDerived B S hS X E)
     (hcoh : ∀ i : ℤ, IsCoherent B S hS X.obj X.property
       ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) i).obj E))
@@ -100,7 +102,7 @@ theorem isPerfect_of_isCoherent_homology_of_hasTorAmplitude (X : AlgebraicSpaces
   refine isPerfect_of_hasStrictlyPerfectModel_chart E fun U =>
     ⟨fun W _ => IsAffineChart B S hS X.obj W, generate_isAffineChart_mem_topology B S hS X U,
       fun W g hW => ?_⟩
-  have hWa : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hWa : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS X.obj).obj W)) :=
     hW
   let U₀ := (SmallEtale.toOver B S hS X.obj).obj W
@@ -139,3 +141,4 @@ theorem isPerfect_of_isCoherent_homology_of_hasTorAmplitude (X : AlgebraicSpaces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

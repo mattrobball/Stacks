@@ -28,9 +28,10 @@ isomorphism.
 * [Stacks Project, Tag 01D3](https://stacks.math.columbia.edu/tag/01D3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -55,3 +56,4 @@ instance isIso_localizationRingedToposHom_fSharpInverseImage :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

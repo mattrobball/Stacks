@@ -36,14 +36,15 @@ kernel (`kernelSectionEquiv`).
 * [Stacks Project, Tag 08MQ](https://stacks.math.columbia.edu/tag/08MQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory Opposite
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Stacks.Sheaves.LocalGeneration
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 open Stacks.SheafOfModules.FlatSquareZero (ringMap multiplicationMap multiplicationPresheafMap)
 
 universe v u v' u' w
@@ -398,7 +399,7 @@ theorem isFinitePresentationOnSite_of_pullbackModules_of_idealTensor
     {i : RingedToposHom X Y} (hi : FirstOrderThickening i)
     (F' : SheafOfModules.{w} (ringSheaf Y.O)) (hloc : IdealTensorLocallyVanishes i F')
     (hF : (i.toRingedToposModulesHom.pullbackModules.obj F').IsFinitePresentation) :
-    F'.IsFinitePresentationOnSite := by
+    (Stacks.SheafOfModules.IsFinitePresentationOnSite F') := by
   refine ⟨fun U => ?_⟩
   have hU := inhabitedSieve_mem_of_pullbackModules_of_idealTensor hi F' hloc hF U
   refine ⟨Σ V : Y.C, {g : V ⟶ U //
@@ -418,3 +419,4 @@ end Main
 end Deformation.ToposThickening
 
 end
+end Stacks

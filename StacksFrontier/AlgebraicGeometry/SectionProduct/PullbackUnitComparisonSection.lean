@@ -57,7 +57,7 @@ explicitly.
 
 open CategoryTheory Category MonoidalCategory Opposite TopologicalSpace
 open AlgebraicGeometry
-open RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.PullbackTensorCoherence
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.PullbackTensorCoherence
 open Stacks.AlgebraicGeometry.ProjTwistTensorPow (twistOver)
 open Stacks.AlgebraicGeometry.ProjectiveSpaceSectionMultiplication (sectionHom)
 open Stacks.AlgebraicGeometry.ProjectiveSpaceSectionMulShape (mulSection)
@@ -93,7 +93,7 @@ variable {Y Y' : Scheme.{u}} (j : Y' ⟶ Y)
 top open. -/
 theorem pullbackGlobalSections_eq_pullbackSectionHom (M : Y.Modules)
     (h : (⊤ : Y'.Opens) ≤ j ⁻¹ᵁ (⊤ : Y.Opens)) :
-    pullbackGlobalSections j M = pullbackSectionHom j M ⊤ ⊤ h :=
+    AlgebraicGeometry.pullbackGlobalSections j M = AlgebraicGeometry.pullbackSectionHom j M ⊤ ⊤ h :=
   congrArg
     (fun φ => ((Scheme.Modules.pullbackPushforwardAdjunction j).unit.app M).app ⊤ ≫
       ((Scheme.Modules.pullback j).obj M).presheaf.map φ)
@@ -101,7 +101,7 @@ theorem pullbackGlobalSections_eq_pullbackSectionHom (M : Y.Modules)
 
 /-- Pulling a global section back is the unit of the adjunction `j^* ⊣ j_*` at the top open. -/
 theorem pullbackGlobalSections_eq_pullbackUnit (M : Y.Modules) (x : Γ(M, ⊤)) :
-    pullbackGlobalSections j M x = pullbackUnit j.toLRSHom.toShHom M (op ⊤) x :=
+    AlgebraicGeometry.pullbackGlobalSections j M x = pullbackUnit j.toLRSHom.toShHom M (op ⊤) x :=
   (congrFun (congrArg (fun φ => (ConcreteCategory.hom φ : _ → _))
       (pullbackGlobalSections_eq_pullbackSectionHom j M (by simp))) x).trans
     (Stacks.PullbackUnitSection.pullbackSectionHom_top_eq j M (by simp) x)
@@ -112,7 +112,7 @@ precomposing with the inverse of the structure-sheaf comparison gives a global s
 whose value over the top open is `AlgebraicGeometry.pullbackGlobalSections` of the value of `s`
 over the top open. -/
 theorem pullbackGlobalSections_unitHomEquiv (M : Y.Modules) (s : M.sections) :
-    pullbackGlobalSections j M (s.eval (op ⊤)) =
+    AlgebraicGeometry.pullbackGlobalSections j M (s.eval (op ⊤)) =
       (((Scheme.Modules.pullback j).obj M).unitHomEquiv
           ((Stacks.PullbackAlgebra.pullbackUnitIso j.toLRSHom.toShHom).inv ≫
             (Scheme.Modules.pullback j).map (M.unitHomEquiv.symm s))).eval (op ⊤) :=
@@ -125,7 +125,7 @@ theorem unitHomEquiv_eval_comp (M : Y.Modules) (N : Y'.Modules) (s : M.sections)
     (θ : (Scheme.Modules.pullback j).obj M ⟶ N) :
     (N.unitHomEquiv ((Stacks.PullbackAlgebra.pullbackUnitIso j.toLRSHom.toShHom).inv ≫
           (Scheme.Modules.pullback j).map (M.unitHomEquiv.symm s) ≫ θ)).eval (op ⊤) =
-      θ.app ⊤ (pullbackGlobalSections j M (s.eval (op ⊤))) :=
+      θ.app ⊤ (AlgebraicGeometry.pullbackGlobalSections j M (s.eval (op ⊤))) :=
   congrArg (fun z => Scheme.Modules.Hom.app θ ⊤ z)
     (pullbackGlobalSections_unitHomEquiv j M s).symm
 
@@ -136,7 +136,7 @@ theorem inv_pullbackUnitComparison_eval_comp (M : Y.Modules) (N : Y'.Modules) (s
     (N.unitHomEquiv (@inv _ _ _ _ (pullbackUnitComparison j.toLRSHom.toShHom)
             (isIso_pullbackUnitComparison _) ≫
           (Scheme.Modules.pullback j).map (M.unitHomEquiv.symm s) ≫ θ)).eval (op ⊤) =
-      θ.app ⊤ (pullbackGlobalSections j M (s.eval (op ⊤))) :=
+      θ.app ⊤ (AlgebraicGeometry.pullbackGlobalSections j M (s.eval (op ⊤))) :=
   unitHomEquiv_eval_comp j M N s θ
 
 end Scheme
@@ -149,14 +149,14 @@ section Projective
 precomposed with the inverse of the structure-sheaf comparison and followed by `θ`, then the value
 of `t` over the top open is the image under `θ` of the geometric restriction of `s`. -/
 theorem eval_top_of_sectionHom_eq (n m : ℕ) (S : Scheme.{u})
-    (g : projectiveSpaceOver m S ⟶ projectiveSpaceOver n S)
+    (g : AlgebraicGeometry.projectiveSpaceOver m S ⟶ AlgebraicGeometry.projectiveSpaceOver n S)
     (θ : (Scheme.Modules.pullback g).obj (twistOver n S 1) ≅ twistOver m S 1)
     (s : (twistOver n S 1).sections) (t : (twistOver m S 1).sections)
     (hst : sectionHom (twistOver m S 1) t =
       (Stacks.PullbackAlgebra.pullbackUnitIso g.toLRSHom.toShHom).inv ≫
         (Scheme.Modules.pullback g).map (sectionHom (twistOver n S 1) s) ≫ θ.hom) :
     t.eval (op ⊤) =
-      θ.hom.app ⊤ (pullbackGlobalSections g (twistOver n S 1) (s.eval (op ⊤))) :=
+      θ.hom.app ⊤ (AlgebraicGeometry.pullbackGlobalSections g (twistOver n S 1) (s.eval (op ⊤))) :=
   (congrArg (fun r : (twistOver m S 1).sections => r.eval (op ⊤))
       (((twistOver m S 1).unitHomEquiv.apply_symm_apply t).symm.trans
         (congrArg (twistOver m S 1).unitHomEquiv hst))).trans
@@ -167,16 +167,16 @@ over the top open is the image under `θ` of `AlgebraicGeometry.pullbackGlobalSe
 and for every module `M`, pulling back multiplication by `s` and composing with the tensor
 comparisons is multiplication by `t`. -/
 theorem exists_pullback_mulSection_eval_top (n m : ℕ) (S : Scheme.{u})
-    (g : projectiveSpaceOver m S ⟶ projectiveSpaceOver n S)
+    (g : AlgebraicGeometry.projectiveSpaceOver m S ⟶ AlgebraicGeometry.projectiveSpaceOver n S)
     (θ : (Scheme.Modules.pullback g).obj (twistOver n S 1) ≅ twistOver m S 1)
     (s : (twistOver n S 1).sections) :
     ∃ t : (twistOver m S 1).sections,
       t.eval (op ⊤) =
-          θ.hom.app ⊤ (pullbackGlobalSections g (twistOver n S 1) (s.eval (op ⊤))) ∧
-        ∀ M : (projectiveSpaceOver n S).Modules,
+          θ.hom.app ⊤ (AlgebraicGeometry.pullbackGlobalSections g (twistOver n S 1) (s.eval (op ⊤))) ∧
+        ∀ M : (AlgebraicGeometry.projectiveSpaceOver n S).Modules,
           (Scheme.Modules.pullback g).map (mulSection n S M s) ≫
               (pullbackTensorModulesIso g M (twistOver n S 1)).hom ≫
-              (tensorModulesMapIso (projectiveSpaceOver m S)
+              (tensorModulesMapIso (AlgebraicGeometry.projectiveSpaceOver m S)
                 (Iso.refl ((Scheme.Modules.pullback g).obj M)) θ).hom =
             mulSection m S ((Scheme.Modules.pullback g).obj M) t :=
   ⟨(twistOver m S 1).unitHomEquiv

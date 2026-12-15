@@ -46,15 +46,16 @@ For a pointed Galois cover `A` of an irreducible, geometrically unibranch scheme
 * [Stacks Project, Tag 0GJ0](https://stacks.math.columbia.edu/tag/0GJ0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.PreGaloisCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.PreGaloisCategory
 
 universe u u₁ u₂ w
 
 namespace CategoryTheory.PreGaloisCategory
 
-variable {C : Type u₁} [Category.{u₂} C] [GaloisCategory C] (X : C) [IsConnected X]
+variable {C : Type u₁} [Category.{u₂} C] [GaloisCategory C] (X : C) [PreGaloisCategory.IsConnected X]
   (H : Subgroup (Aut X))
 
 /-- The action of a subgroup `H` of `Aut X` on `X`, as a diagram indexed by `H`. -/
@@ -126,7 +127,7 @@ theorem surjective_map_subgroupQuotientι :
   exact ⟨a, e.injective ((he a).trans ha)⟩
 
 /-- **The fibre of `X/H` has `[Aut X : H]` points when `X` is Galois.** -/
-theorem natCard_fiber_subgroupQuotient [IsGalois X] :
+theorem natCard_fiber_subgroupQuotient [PreGaloisCategory.IsGalois X] :
     Nat.card (F.obj (subgroupQuotient X H)) = H.index := by
   classical
   obtain ⟨a⟩ := nonempty_fiber_of_isConnected F X
@@ -163,67 +164,68 @@ theorem natCard_fiber_subgroupQuotient [IsGalois X] :
 end CategoryTheory.PreGaloisCategory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} [IrreducibleSpace S] (hS : IsGeometricallyUnibranch S)
+variable {S : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace S] (hS : IsGeometricallyUnibranch S)
   {s : GeometricPoint S} (A : PointedGaloisCover s) (H : Subgroup (Aut A.obj))
 
 /-- The quotient map of a pointed Galois cover by a subgroup of its automorphism group is étale. -/
-instance etale_subgroupQuotientι_left : Etale (subgroupQuotientι A.obj H).left :=
-  MorphismProperty.of_postcomp @Etale (W' := @Etale) (subgroupQuotientι A.obj H).left
-    (subgroupQuotient A.obj H).hom (subgroupQuotient A.obj H).prop.2
-    ((MorphismProperty.Over.w (subgroupQuotientι A.obj H)).symm ▸ A.obj.prop.2)
+instance etale_subgroupQuotientι_left : AlgebraicGeometry.Etale (CategoryTheory.PreGaloisCategory.subgroupQuotientι A.obj H).left :=
+  MorphismProperty.of_postcomp @AlgebraicGeometry.Etale (W' := @AlgebraicGeometry.Etale) (CategoryTheory.PreGaloisCategory.subgroupQuotientι A.obj H).left
+    (CategoryTheory.PreGaloisCategory.subgroupQuotient A.obj H).hom (CategoryTheory.PreGaloisCategory.subgroupQuotient A.obj H).prop.2
+    ((MorphismProperty.Over.w (CategoryTheory.PreGaloisCategory.subgroupQuotientι A.obj H)).symm ▸ A.obj.prop.2)
 
 /-- **The quotient map `A ⟶ A/H` is surjective.** -/
 theorem surjective_subgroupQuotientι_left :
-    Function.Surjective (subgroupQuotientι A.obj H).left.base := by
+    Function.Surjective (CategoryTheory.PreGaloisCategory.subgroupQuotientι A.obj H).left.base := by
   intro t
-  let x' := ((subgroupQuotient A.obj H).left.algClosedPoint t).map
-    (𝟙 _ ≫ (subgroupQuotient A.obj H).hom)
+  let x' := ((AlgebraicGeometry.Scheme.algClosedPoint (CategoryTheory.PreGaloisCategory.subgroupQuotient A.obj H).left t)).map
+    (𝟙 _ ≫ (CategoryTheory.PreGaloisCategory.subgroupQuotient A.obj H).hom)
   let F := finiteEtaleFiberFintypeFunctor S x'
-  obtain ⟨y, hy⟩ := surjective_map_subgroupQuotientι A.obj H F
-    (fiberPointOfComp t (𝟙 (subgroupQuotient A.obj H).left))
-  have hy' : y.val ≫ (subgroupQuotientι A.obj H).left =
-      ((subgroupQuotient A.obj H).left.algClosedPoint t).hom ≫ 𝟙 _ :=
+  obtain ⟨y, hy⟩ := CategoryTheory.PreGaloisCategory.surjective_map_subgroupQuotientι A.obj H F
+    (fiberPointOfComp t (𝟙 (CategoryTheory.PreGaloisCategory.subgroupQuotient A.obj H).left))
+  have hy' : y.val ≫ (CategoryTheory.PreGaloisCategory.subgroupQuotientι A.obj H).left =
+      ((AlgebraicGeometry.Scheme.algClosedPoint (CategoryTheory.PreGaloisCategory.subgroupQuotient A.obj H).left t)).hom ≫ 𝟙 _ :=
     congrArg Subtype.val hy
   refine ⟨y.val.base default, ?_⟩
-  rw [← Scheme.Hom.comp_apply, hy', Category.comp_id]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hy', Category.comp_id]
   exact Scheme.algClosedPointHom_apply _ t default
 
 /-- **Two morphisms into `A` with the same composite to `A/H` differ by an element of `H` near
 every point.** -/
-theorem exists_mem_agreeLocus_subgroupQuotientι {W : Scheme.{u}} (a b : W ⟶ A.obj.left)
-    (hab : a ≫ (subgroupQuotientι A.obj H).left = b ≫ (subgroupQuotientι A.obj H).left)
+theorem exists_mem_agreeLocus_subgroupQuotientι {W : AlgebraicGeometry.Scheme.{u}} (a b : W ⟶ A.obj.left)
+    (hab : a ≫ (CategoryTheory.PreGaloisCategory.subgroupQuotientι A.obj H).left = b ≫ (CategoryTheory.PreGaloisCategory.subgroupQuotientι A.obj H).left)
     (w : W) :
-    ∃ (h : H) (hw : (a ≫ (h : Aut A.obj).asIso.hom.left) ≫ (subgroupQuotientι A.obj H).left =
-        b ≫ (subgroupQuotientι A.obj H).left),
-      w ∈ Scheme.Hom.agreeLocus (subgroupQuotientι A.obj H).left _ _ hw := by
+    ∃ (h : H) (hw : (a ≫ (h : Aut A.obj).asIso.hom.left) ≫ (CategoryTheory.PreGaloisCategory.subgroupQuotientι A.obj H).left =
+        b ≫ (CategoryTheory.PreGaloisCategory.subgroupQuotientι A.obj H).left),
+      w ∈ Scheme.Hom.agreeLocus (CategoryTheory.PreGaloisCategory.subgroupQuotientι A.obj H).left _ _ hw := by
   have hab' : a ≫ A.obj.hom = b ≫ A.obj.hom := by
-    rw [← MorphismProperty.Over.w (subgroupQuotientι A.obj H), ← Category.assoc,
+    rw [← MorphismProperty.Over.w (CategoryTheory.PreGaloisCategory.subgroupQuotientι A.obj H), ← Category.assoc,
       ← Category.assoc]
-    exact congrArg (· ≫ (subgroupQuotient A.obj H).hom) hab
-  let x' := (W.algClosedPoint w).map (a ≫ A.obj.hom)
+    exact congrArg (· ≫ (CategoryTheory.PreGaloisCategory.subgroupQuotient A.obj H).hom) hab
+  let x' := ((AlgebraicGeometry.Scheme.algClosedPoint W w)).map (a ≫ A.obj.hom)
   let F := finiteEtaleFiberFintypeFunctor S x'
   let ea : F.obj A.obj := fiberPointOfComp (A := A.obj) w a
-  let eb : F.obj A.obj := (⟨(W.algClosedPoint w).hom ≫ b, by
+  let eb : F.obj A.obj := (⟨((AlgebraicGeometry.Scheme.algClosedPoint W w)).hom ≫ b, by
       rw [Category.assoc, ← hab']; rfl⟩ : finiteEtaleFiber x' A.obj)
-  have hq : F.map (subgroupQuotientι A.obj H) ea = F.map (subgroupQuotientι A.obj H) eb := by
+  have hq : F.map (CategoryTheory.PreGaloisCategory.subgroupQuotientι A.obj H) ea = F.map (CategoryTheory.PreGaloisCategory.subgroupQuotientι A.obj H) eb := by
     apply Subtype.ext
-    change ((W.algClosedPoint w).hom ≫ a) ≫ (subgroupQuotientι A.obj H).left =
-      ((W.algClosedPoint w).hom ≫ b) ≫ (subgroupQuotientι A.obj H).left
+    change (((AlgebraicGeometry.Scheme.algClosedPoint W w)).hom ≫ a) ≫ (CategoryTheory.PreGaloisCategory.subgroupQuotientι A.obj H).left =
+      (((AlgebraicGeometry.Scheme.algClosedPoint W w)).hom ≫ b) ≫ (CategoryTheory.PreGaloisCategory.subgroupQuotientι A.obj H).left
     rw [Category.assoc, Category.assoc]
-    exact congrArg ((W.algClosedPoint w).hom ≫ ·) hab
-  obtain ⟨h, hh⟩ := exists_eq_of_map_subgroupQuotientι_eq A.obj H F hq
-  have hτ' : (W.algClosedPoint w).hom ≫ a ≫ (h : Aut A.obj).asIso.hom.left =
-      (W.algClosedPoint w).hom ≫ b := by
+    exact congrArg (((AlgebraicGeometry.Scheme.algClosedPoint W w)).hom ≫ ·) hab
+  obtain ⟨h, hh⟩ := CategoryTheory.PreGaloisCategory.exists_eq_of_map_subgroupQuotientι_eq A.obj H F hq
+  have hτ' : ((AlgebraicGeometry.Scheme.algClosedPoint W w)).hom ≫ a ≫ (h : Aut A.obj).asIso.hom.left =
+      ((AlgebraicGeometry.Scheme.algClosedPoint W w)).hom ≫ b := by
     rw [← finiteEtaleFiberFintypeFunctor_map_fiberPointOfComp]
     exact congrArg Subtype.val hh
-  have hw : (a ≫ (h : Aut A.obj).asIso.hom.left) ≫ (subgroupQuotientι A.obj H).left =
-      b ≫ (subgroupQuotientι A.obj H).left := by
+  have hw : (a ≫ (h : Aut A.obj).asIso.hom.left) ≫ (CategoryTheory.PreGaloisCategory.subgroupQuotientι A.obj H).left =
+      b ≫ (CategoryTheory.PreGaloisCategory.subgroupQuotientι A.obj H).left := by
     rw [Category.assoc]
-    exact (congrArg (a ≫ ·) (congrArg (fun k : A.obj ⟶ subgroupQuotient A.obj H ↦ k.left)
-      (hom_comp_subgroupQuotientι A.obj H h))).trans hab
+    exact (congrArg (a ≫ ·) (congrArg (fun k : A.obj ⟶ CategoryTheory.PreGaloisCategory.subgroupQuotient A.obj H ↦ k.left)
+      (CategoryTheory.PreGaloisCategory.hom_comp_subgroupQuotientι A.obj H h))).trans hab
   refine ⟨h, hw, ?_⟩
-  have hpt : (W.algClosedPoint w).hom.base default = w :=
+  have hpt : ((AlgebraicGeometry.Scheme.algClosedPoint W w)).hom.base default = w :=
     Scheme.algClosedPointHom_apply W w default
   rw [← hpt]
   exact Scheme.Hom.mem_agreeLocus_of_comp_eq _ _ _ hw _ hτ' _
@@ -232,12 +234,12 @@ include hS in
 /-- **A pointed Galois cover `A` of an irreducible, geometrically unibranch scheme is a Galois
 covering of its quotient `A/H` with group `H`.** -/
 def PointedGaloisCover.subgroupQuotientCovering :
-    EtaleGaloisCovering (subgroupQuotient A.obj H).left H where
-  cover := Scheme.Etale.mk (subgroupQuotientι A.obj H).left
+    EtaleGaloisCovering (CategoryTheory.PreGaloisCategory.subgroupQuotient A.obj H).left H where
+  cover := AlgebraicGeometry.Scheme.Etale.mk (CategoryTheory.PreGaloisCategory.subgroupQuotientι A.obj H).left
   act h := (h : Aut A.obj).asIso.hom.left
   act_comp_hom h :=
-    congrArg (fun k : A.obj ⟶ subgroupQuotient A.obj H ↦ k.left)
-      (hom_comp_subgroupQuotientι A.obj H h)
+    congrArg (fun k : A.obj ⟶ CategoryTheory.PreGaloisCategory.subgroupQuotient A.obj H ↦ k.left)
+      (CategoryTheory.PreGaloisCategory.hom_comp_subgroupQuotientι A.obj H h)
   act_one := rfl
   act_mul _ _ := rfl
   surjective := surjective_subgroupQuotientι_left A H
@@ -259,3 +261,4 @@ instance PointedGaloisCover.connectedSpace_subgroupQuotientCovering_cover :
 end AlgebraicGeometry
 
 end
+end Stacks

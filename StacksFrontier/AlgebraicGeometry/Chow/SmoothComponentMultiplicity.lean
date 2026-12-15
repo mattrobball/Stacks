@@ -88,9 +88,9 @@ public theorem length_stalk_eq_length_stalk_of_smooth {X U : Scheme.{u}} (f : U 
   -- The fibre of `f` over `f ξ` is smooth over a field, hence reduced.
   have : Smooth (f.fiberToSpecResidueField (f.base ξ.val)) :=
     MorphismProperty.of_isPullback (P := @Smooth) (IsPullback.of_hasPullback _ _) inferInstance
-  have : GeometricallyReduced (f.fiberToSpecResidueField (f.base ξ.val)) :=
-    geometricallyReduced_of_smooth _
-  have : IsReduced (f.fiber (f.base ξ.val)) :=
+  have : AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField (f.base ξ.val)) :=
+    AlgebraicGeometry.geometricallyReduced_of_smooth _
+  have : AlgebraicGeometry.IsReduced (f.fiber (f.base ξ.val)) :=
     GeometricallyReduced.isReduced_of_flat_of_isLocallyNoetherian
       (f.fiberToSpecResidueField (f.base ξ.val))
   -- Hence `B / 𝔪_A B`, the local ring of that fibre at `ξ`, is a reduced artinian local ring.
@@ -99,7 +99,7 @@ public theorem length_stalk_eq_length_stalk_of_smooth {X U : Scheme.{u}} (f : U 
   have : IsLocalRing (B ⧸ extendedMaximalIdeal A B) :=
     IsLocalRing.of_surjective' _ Ideal.Quotient.mk_surjective
   have : _root_.IsReduced (B ⧸ extendedMaximalIdeal A B) :=
-    isReduced_of_ringEquiv (quotientStalkEquivFiberStalk f ξ.val) inferInstance
+    isReduced_of_ringEquiv (AlgebraicGeometry.quotientStalkEquivFiberStalk f ξ.val) inferInstance
   let : Field (B ⧸ extendedMaximalIdeal A B) :=
     (IsArtinianRing.isField_of_isReduced_of_isLocalRing _).toField
   have hfactor : Module.length B (B ⧸ extendedMaximalIdeal A B) = 1 := by

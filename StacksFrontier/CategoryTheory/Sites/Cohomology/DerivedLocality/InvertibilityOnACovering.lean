@@ -54,7 +54,7 @@ theorem isIso_of_isIso_mapDerivedCategory_overFunctor
   rw [DerivedCategory.isIso_iff]
   intro n
   refine Stacks.AlgebraicGeometry.QcohRestrictEquiv.isIso_of_isIso_over hY _ fun i ↦ ?_
-  exact ((SheafOfModules.overFunctor.{u} R (Y i)).isIso_mapDerivedCategory_map_iff f).mp (h i) n
+  exact ((CategoryTheory.Functor.isIso_mapDerivedCategory_map_iff (SheafOfModules.overFunctor.{u} R (Y i)) f)).mp (h i) n
 
 end Stacks.Cohomology
 

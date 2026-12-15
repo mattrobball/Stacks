@@ -86,22 +86,22 @@ universe u
 
 namespace AlgebraicGeometry
 
-attribute [local instance] AlgebraicGeometry.SmallEtale.zariskiPicardAddCommGroup
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.zariskiPicardAddCommGroup
 
 /-! ### The two degree homomorphisms on the two models of the Picard group -/
 
 section Models
 
 variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
-  [IsCurve k f] (hdim : topologicalKrullDim X ≤ 1)
+  [Stacks.AlgebraicGeometry.IsCurve k f] (hdim : topologicalKrullDim X ≤ 1)
 
 /-- **The two degree homomorphisms on the Picard group of a proper curve agree.**  Both are
 evaluated on a representative invertible module: `AlgebraicGeometry.picardDegree` on
 `AlgebraicGeometry.schemePicard`, and `AlgebraicGeometry.invertibleCurveDegreeHom` on
 `Stacks.Picard.ofScheme`, the model carrying the pullback homomorphism. -/
-theorem picardDegree_picardModelAddEquiv (y : Stacks.Picard.ofScheme X) :
-    picardDegree k f hdim (Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace y) =
-      invertibleCurveDegreeHom k f hdim y := by
+theorem _root_.Stacks.AlgebraicGeometry.picardDegree_picardModelAddEquiv (y : Stacks.Picard.ofScheme X) :
+    Stacks.AlgebraicGeometry.picardDegree k f hdim (Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace y) =
+      Stacks.AlgebraicGeometry.invertibleCurveDegreeHom k f hdim y := by
   have h : Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace y =
       Stacks.SheafOfModules.Picard.classOf X.presheaf
         (Stacks.RingedSpace.structureIsSheaf X.toRingedSpace)
@@ -110,7 +110,7 @@ theorem picardDegree_picardModelAddEquiv (y : Stacks.Picard.ofScheme X) :
     rw [← Stacks.GluePicard.picardModelAddEquiv_classOf]
     exact congrArg _ (Stacks.Picard.classOf_picardRepresentative X.toRingedSpace y).symm
   rw [h]
-  exact picardDegree_classOf k f hdim _ _
+  exact Stacks.AlgebraicGeometry.picardDegree_classOf k f hdim _ _
 
 end Models
 
@@ -119,7 +119,7 @@ end Models
 section Pullback
 
 variable (k : Type u) [Field k] {X Y : Scheme.{u}} (πX : X ⟶ Spec (.of k))
-  (πY : Y ⟶ Spec (.of k)) [IsCurve k πX] [IsCurve k πY] [IsProper πX] [IsProper πY]
+  (πY : Y ⟶ Spec (.of k)) [Stacks.AlgebraicGeometry.IsCurve k πX] [Stacks.AlgebraicGeometry.IsCurve k πY] [IsProper πX] [IsProper πY]
   (π : X ⟶ Y) (hπ : π ≫ πY = πX) (hnc : ¬ ∃ y : Y, ∀ x : X, π.base x = y)
 
 /-- **The degree of the pullback of a Picard class along a nonconstant morphism of proper
@@ -127,34 +127,34 @@ curves** is `deg(π)` times the degree of that class, in the model `Stacks.Picar
 carrying the pullback homomorphism.  This is the rank-one case of [Stacks, Tag 0AYZ] read on
 Picard classes: the representative of the pulled-back class is isomorphic to the pullback of the
 representative, and the degree of an invertible module is an isomorphism invariant. -/
-theorem invertibleCurveDegreeHom_schemePullbackClass_eq_degreeOver_mul
+theorem _root_.Stacks.AlgebraicGeometry.invertibleCurveDegreeHom_schemePullbackClass_eq_degreeOver_mul
     (y : Stacks.Picard.ofScheme Y) :
-    invertibleCurveDegreeHom k πX (le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := πX)))
+    Stacks.AlgebraicGeometry.invertibleCurveDegreeHom k πX (le_of_eq (Stacks.AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := πX)))
         (Stacks.Picard.schemePullbackClass π y) =
-      (@degreeOver X Y π _ _ (locallyOfFiniteType_of_isCurve_comp k πX πY π hπ)
-          (isDominant_of_not_constant k πX πY π hnc) : ℤ) *
-        invertibleCurveDegreeHom k πY
-          (le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := πY))) y := by
+      (@Stacks.AlgebraicGeometry.degreeOver X Y π _ _ (Stacks.AlgebraicGeometry.locallyOfFiniteType_of_isCurve_comp k πX πY π hπ)
+          (Stacks.AlgebraicGeometry.isDominant_of_not_constant k πX πY π hnc) : ℤ) *
+        Stacks.AlgebraicGeometry.invertibleCurveDegreeHom k πY
+          (le_of_eq (Stacks.AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := πY))) y := by
   obtain ⟨e⟩ := Stacks.PicardCurve.nonempty_rep_schemePullbackClass_iso π y
-  rw [invertibleCurveDegreeHom_apply, invertibleCurveDegreeHom_apply,
-    invertibleCurveDegreeOfClass, invertibleCurveDegreeOfClass,
-    invertibleCurveDegree_eq_of_iso k πX _ e]
-  exact invertibleCurveDegree_pullback_eq_degreeOver_mul k πX πY π hπ hnc _
+  rw [Stacks.AlgebraicGeometry.invertibleCurveDegreeHom_apply, Stacks.AlgebraicGeometry.invertibleCurveDegreeHom_apply,
+    Stacks.AlgebraicGeometry.invertibleCurveDegreeOfClass, Stacks.AlgebraicGeometry.invertibleCurveDegreeOfClass,
+    Stacks.AlgebraicGeometry.invertibleCurveDegree_eq_of_iso k πX _ e]
+  exact Stacks.AlgebraicGeometry.invertibleCurveDegree_pullback_eq_degreeOver_mul k πX πY π hπ hnc _
 
 /-- **The degree of the pullback of a Picard class along a nonconstant morphism of proper
 curves**, in the model `AlgebraicGeometry.schemePicard` carrying the degree homomorphism. -/
-theorem picardDegree_schemePicardPullbackHom_eq_degreeOver_mul (c : schemePicard Y) :
-    picardDegree k πX (le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := πX)))
-        (schemePicardPullbackHom π c) =
-      (@degreeOver X Y π _ _ (locallyOfFiniteType_of_isCurve_comp k πX πY π hπ)
-          (isDominant_of_not_constant k πX πY π hnc) : ℤ) *
-        picardDegree k πY (le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := πY))) c := by
+theorem _root_.Stacks.AlgebraicGeometry.picardDegree_schemePicardPullbackHom_eq_degreeOver_mul (c : Stacks.AlgebraicGeometry.schemePicard Y) :
+    Stacks.AlgebraicGeometry.picardDegree k πX (le_of_eq (Stacks.AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := πX)))
+        (Stacks.AlgebraicGeometry.schemePicardPullbackHom π c) =
+      (@Stacks.AlgebraicGeometry.degreeOver X Y π _ _ (Stacks.AlgebraicGeometry.locallyOfFiniteType_of_isCurve_comp k πX πY π hπ)
+          (Stacks.AlgebraicGeometry.isDominant_of_not_constant k πX πY π hnc) : ℤ) *
+        Stacks.AlgebraicGeometry.picardDegree k πY (le_of_eq (Stacks.AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := πY))) c := by
   obtain ⟨y, rfl⟩ : ∃ y, Stacks.GluePicard.picardModelAddEquiv Y.toRingedSpace y = c :=
     ⟨(Stacks.GluePicard.picardModelAddEquiv Y.toRingedSpace).symm c,
       (Stacks.GluePicard.picardModelAddEquiv Y.toRingedSpace).apply_symm_apply c⟩
-  rw [schemePicardPullbackHom_picardModelAddEquiv, picardDegree_picardModelAddEquiv,
-    picardDegree_picardModelAddEquiv]
-  exact invertibleCurveDegreeHom_schemePullbackClass_eq_degreeOver_mul k πX πY π hπ hnc y
+  rw [Stacks.AlgebraicGeometry.schemePicardPullbackHom_picardModelAddEquiv, Stacks.AlgebraicGeometry.picardDegree_picardModelAddEquiv,
+    Stacks.AlgebraicGeometry.picardDegree_picardModelAddEquiv]
+  exact Stacks.AlgebraicGeometry.invertibleCurveDegreeHom_schemePullbackClass_eq_degreeOver_mul k πX πY π hπ hnc y
 
 end Pullback
 
@@ -167,7 +167,7 @@ namespace Stacks.EtaleCohomology
 attribute [local instance] AlgebraicGeometry.SmallEtale.zariskiPicardAddCommGroup
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X Y : Scheme.{u}} (gX : X ⟶ Spec (.of k))
-  (gY : Y ⟶ Spec (.of k)) [IsCurve k gX] [IsCurve k gY] [Smooth gX] [Smooth gY]
+  (gY : Y ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k gX] [AlgebraicGeometry.IsCurve k gY] [Smooth gX] [Smooth gY]
 
 /-- **Pullback of divisor classes along a morphism of smooth curves over an algebraically closed
 field**, read through the identification `Cl(-) ≅ Pic(-)` of
@@ -175,7 +175,7 @@ field**, read through the identification `Cl(-) ≅ Pic(-)` of
 `AlgebraicGeometry.schemePicardPullbackHom`. -/
 def curveClassGroupPullback (π : X ⟶ Y) : curveClassGroup gY →+ curveClassGroup gX :=
   ((curveClassGroupAddEquivSchemePicard gX).symm.toAddMonoidHom.comp
-      (schemePicardPullbackHom π)).comp
+      (AlgebraicGeometry.schemePicardPullbackHom π)).comp
     (curveClassGroupAddEquivSchemePicard gY).toAddMonoidHom
 
 omit [IsAlgClosed k] in
@@ -185,7 +185,7 @@ corresponds to the pullback of its Picard class. -/
 theorem curveClassGroupAddEquivSchemePicard_curveClassGroupPullback (π : X ⟶ Y)
     (c : curveClassGroup gY) :
     curveClassGroupAddEquivSchemePicard gX (curveClassGroupPullback gX gY π c) =
-      schemePicardPullbackHom π (curveClassGroupAddEquivSchemePicard gY c) :=
+      AlgebraicGeometry.schemePicardPullbackHom π (curveClassGroupAddEquivSchemePicard gY c) :=
   (curveClassGroupAddEquivSchemePicard gX).apply_symm_apply _
 
 /-- **The degree of the pullback of a divisor class along a nonconstant morphism of smooth proper
@@ -196,14 +196,14 @@ rank-one case of [Stacks, Tag 0AYZ] read on divisor classes, the degree being
 theorem curveClassGroupDegree_curveClassGroupPullback [IsProper gX] [IsProper gY] (π : X ⟶ Y)
     (hπ : π ≫ gY = gX) (hnc : ¬ ∃ y : Y, ∀ x : X, π.base x = y) (c : curveClassGroup gY) :
     curveClassGroupDegree gX (curveClassGroupPullback gX gY π c) =
-      (@degreeOver X Y π _ _ (locallyOfFiniteType_of_isCurve_comp k gX gY π hπ)
-          (isDominant_of_not_constant k gX gY π hnc) : ℤ) * curveClassGroupDegree gY c := by
+      (@AlgebraicGeometry.degreeOver X Y π _ _ (AlgebraicGeometry.locallyOfFiniteType_of_isCurve_comp k gX gY π hπ)
+          (AlgebraicGeometry.isDominant_of_not_constant k gX gY π hnc) : ℤ) * curveClassGroupDegree gY c := by
   rw [← picardDegree_curveClassGroupAddEquivSchemePicard gX
-      (le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := gX))),
+      (le_of_eq (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := gX))),
     ← picardDegree_curveClassGroupAddEquivSchemePicard gY
-      (le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := gY))),
+      (le_of_eq (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := gY))),
     curveClassGroupAddEquivSchemePicard_curveClassGroupPullback]
-  exact picardDegree_schemePicardPullbackHom_eq_degreeOver_mul k gX gY π hπ hnc _
+  exact AlgebraicGeometry.picardDegree_schemePicardPullbackHom_eq_degreeOver_mul k gX gY π hπ hnc _
 
 end Stacks.EtaleCohomology
 

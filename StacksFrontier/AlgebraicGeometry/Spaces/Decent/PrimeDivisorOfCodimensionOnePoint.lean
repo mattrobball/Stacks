@@ -55,17 +55,19 @@ recording a choice of generic point as data.
 * [Stacks Project, Tag 0EPX](https://stacks.math.columbia.edu/tag/0EPX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X)
 
@@ -81,14 +83,14 @@ attached to a codimension-one point of `|X|` in order to read an order of vanish
 theorem exists_primeDivisor_genericPoint_eq_of_localRingDimension_eq_one
     (ξ : points B S hS X) (hξ : localRingDimension B S hS ξ = 1) :
     ∃ Z : PrimeDivisor B S hS X, Z.genericPoint B S hS X = ξ := by
-  have hξgen : IsGenericPoint ξ (IrreducibleCloseds.closureSingleton ξ : Set (points B S hS X)) :=
-    (IrreducibleCloseds.coe_closureSingleton ξ).symm
+  have hξgen : IsGenericPoint ξ (TopologicalSpace.IrreducibleCloseds.closureSingleton ξ : Set (points B S hS X)) :=
+    (TopologicalSpace.IrreducibleCloseds.coe_closureSingleton ξ).symm
   have hgen : IsGenericPoint ξ (subspacePointSet B S hS X
       (integralClosedSubspaceOfPoint B S hS hX hdec ξ).subspace) :=
     isGenericPoint_integralClosedSubspaceOfPoint B S hS hX hdec ξ
   have hsupp : integralClosedSubspaceSupport B S hS hX
       (integralClosedSubspaceOfPoint B S hS hX hdec ξ) =
-      IrreducibleCloseds.closureSingleton ξ :=
+      TopologicalSpace.IrreducibleCloseds.closureSingleton ξ :=
     IrreducibleCloseds.ext hgen.symm
   have hcod : codimension (integralClosedSubspaceSupport B S hS hX
       (integralClosedSubspaceOfPoint B S hS hX hdec ξ)) = 1 := by
@@ -132,7 +134,7 @@ on the chart is already the hypothesis on the space. -/
 theorem exists_primeDivisor_genericPoint_eq_of_coheight_chartPoint_eq_one
     (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X)
     (ha : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) a)
     (u : (BigFppfOver.toScheme B S hS).obj U) (ξ : points B S hS X)
     (hu : ChartPoint B S hS U a u ξ) (hcoh : Order.coheight u = 1) :
@@ -150,7 +152,7 @@ uniqueness being the injectivity of `ξ ↦ closure {ξ}` on a decent space. -/
 theorem existsUnique_primeDivisor_genericPoint_eq_of_coheight_chartPoint_eq_one
     (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X)
     (ha : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) a)
     (u : (BigFppfOver.toScheme B S hS).obj U) (ξ : points B S hS X)
     (hu : ChartPoint B S hS U a u ξ) (hcoh : Order.coheight u = 1) :
@@ -164,3 +166,4 @@ theorem existsUnique_primeDivisor_genericPoint_eq_of_coheight_chartPoint_eq_one
 end AlgebraicGeometry.Space
 
 end
+end Stacks

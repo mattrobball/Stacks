@@ -75,8 +75,8 @@ cokernels are killed by a power of `ℐ|_U`, then `(Pₙ)` is pro-isomorphic to 
 `Coh(X, ℐ)` compatibly with `τ` through a morphism `(ℱₙ) ⟶ (ℋₙ)` whose levelwise kernels and
 cokernels are killed by a power of `ℐ`. -/
 theorem exists_coherentAdicReplacement_isKernelCokernelAnnihilatedByPower {X : Scheme.{u}}
-    [IsNoetherian X] (I : X.IdealSheafData) (F : Stacks.Coherent.CoherentAdicSystems I)
-    (P : ℕᵒᵖ ⥤ X.Modules) [∀ n, (P.obj n).IsCoherent] (τ : F.obj ⟶ P)
+    [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData) (F : Stacks.Coherent.CoherentAdicSystems I)
+    (P : ℕᵒᵖ ⥤ X.Modules) [∀ n, (Root.SheafOfModules.IsCoherent (P.obj n))] (τ : F.obj ⟶ P)
     (hloc : ∀ x : X, ∃ (U : X.Opens) (_ : x ∈ U)
         (N : Stacks.Coherent.CoherentAdicSystems (I.comap U.ι))
         (e : InverseSequence.ProIso (P ⋙ Scheme.Modules.restrictFunctor U.ι) N.obj)
@@ -149,7 +149,7 @@ improvement along T' ⊆ T, has depth(ℱ''_{n,y}) ≥ 1 for y ∈ T and depth(�
 y' ∈ T', (ℱ''ₙ) is pro-isomorphic to an object (ℋₙ) of Coh(X, ℐ), and the induced \
 σ : (ℱₙ) ⟶ (ℋₙ) has kernel and cokernel annihilated by a power of ℐ: conclusions (1)-(4)"]
 theorem exists_proIso_coherentAdicSystem_canonicalImprovedSystem {X : Scheme.{u}}
-    [IsNoetherian X] {I : X.IdealSheafData} (hdual : HasDualizingComplexOnAffineCover X)
+    [AlgebraicGeometry.IsNoetherian X] {I : X.IdealSheafData} (hdual : AlgebraicGeometry.HasDualizingComplexOnAffineCover X)
     (F : Stacks.Coherent.CoherentAdicSystems I) {T T' : Set X}
     (hT : StableUnderSpecialization T) (hT' : StableUnderSpecialization T')
     (hTY : T ⊆ I.support) (hTT' : T' ⊆ T) (d : ℕ)
@@ -172,7 +172,7 @@ theorem exists_proIso_coherentAdicSystem_canonicalImprovedSystem {X : Scheme.{u}
       p.asIdeal ≠ completedMaximalIdeal I y →
       adicClosedFibreThrough I y p = {completedMaximalIdeal I y} →
       1 < completedStalkDepth I F y p)
-    (himm : ∀ x x' : X, x ∈ I.support → IsImmediateSpecialization x x' → x' ∈ T' → x ∈ T) :
+    (himm : ∀ x x' : X, x ∈ I.support → TopologicalSpace.IsImmediateSpecialization x x' → x' ∈ T' → x ∈ T) :
     (∀ (n : ℕᵒᵖ) (x : X),
       letI : Module (X.presheaf.stalk x)
           (TopCat.Presheaf.stalk (C := Ab.{u})
@@ -187,7 +187,7 @@ theorem exists_proIso_coherentAdicSystem_canonicalImprovedSystem {X : Scheme.{u}
           (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
           (TopCat.Presheaf.stalk (C := Ab.{u})
             ((canonicalImprovedSystem hdual F hT hT' hTY himm).obj n).val.presheaf x))) ∧
-    (∀ n : ℕᵒᵖ, IsNestedImprovement T T'
+    (∀ n : ℕᵒᵖ, AlgebraicGeometry.IsNestedImprovement T T'
       ((toCanonicalImprovedSystem hdual F hT hT' hTY himm).app n)) ∧
     ∃ (H : Stacks.Coherent.CoherentAdicSystems I)
       (e : InverseSequence.ProIso (canonicalImprovedSystem hdual F hT hT' hTY himm) H.obj)

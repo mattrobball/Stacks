@@ -20,8 +20,9 @@ in `F`, and is therefore a quasi-isomorphism.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace TopCat Opposite
-open SSet Simplicial AlgebraicTopology
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace _root_.TopCat Opposite
+open _root_.SSet Simplicial _root_.AlgebraicTopology
 
 universe u
 
@@ -155,7 +156,7 @@ variable (X : RingedSpace.{u, u})
 theorem godementSimplicial_δ (n : ℕ) (j : Fin (n + 2)) :
     (godementSimplicial X).left.δ j =
       eqToHom (godementSimplicial_left_obj X (n + 1)) ≫
-        Godement.face (godementComonad X).ε (n + 1) j ≫
+        CategoryTheory.Godement.face (godementComonad X).ε (n + 1) j ≫
           eqToHom (godementSimplicial_left_obj X n).symm :=
   (exists_standardResolution
     (godementComonad X)).choose_spec.choose_spec.choose_spec.1 n j
@@ -165,7 +166,7 @@ theorem godementSimplicial_δ (n : ℕ) (j : Fin (n + 2)) :
 theorem godementSimplicial_σ (n : ℕ) (j : Fin (n + 1)) :
     (godementSimplicial X).left.σ j =
       eqToHom (godementSimplicial_left_obj X n) ≫
-        Godement.degeneracy (godementComonad X).δ n j ≫
+        CategoryTheory.Godement.degeneracy (godementComonad X).δ n j ≫
           eqToHom (godementSimplicial_left_obj X (n + 1)).symm :=
   (exists_standardResolution
     (godementComonad X)).choose_spec.choose_spec.choose_spec.2.1 n j
@@ -174,7 +175,7 @@ theorem godementSimplicial_σ (n : ℕ) (j : Fin (n + 1)) :
 theorem godementSimplicial_hom_app_zero :
     (godementSimplicial X).hom.app (op ⦋0⦌) =
       eqToHom (godementSimplicial_left_obj X 0) ≫
-        Godement.face (godementComonad X).ε 0 0 ≫
+        CategoryTheory.Godement.face (godementComonad X).ε 0 0 ≫
           eqToHom (godementSimplicial_right X).symm :=
   (exists_standardResolution
     (godementComonad X)).choose_spec.choose_spec.choose_spec.2.2
@@ -264,31 +265,31 @@ theorem exists_homotopyInverse_godementAugWhiskerRight :
   let com := adjOpp.toComonad
   let Z : ℕ → ((SheafOfModules.{u} (structureSheafRing X))ᵒᵖ ⥤
       (SheafOfModules.{u} (structureSheafRing X))ᵒᵖ) :=
-    fun n => Functor.iterate adjOpp.toComonad.toFunctor n
+    fun n => CategoryTheory.Functor.iterate adjOpp.toComonad.toFunctor n
   let dd : adjOpp.toComonad.toFunctor ⟶ 𝟭 _ := adjOpp.toComonad.ε
   let ss : adjOpp.toComonad.toFunctor ⟶
     adjOpp.toComonad.toFunctor ⋙ adjOpp.toComonad.toFunctor := adjOpp.toComonad.δ
-  let d : (n : ℕ) → Fin (n + 1) → (Z (n + 1) ⟶ Z n) := fun n => Godement.face dd n
-  let s : (n : ℕ) → Fin (n + 1) → (Z (n + 1) ⟶ Z (n + 2)) := fun n => Godement.degeneracy ss n
+  let d : (n : ℕ) → Fin (n + 1) → (Z (n + 1) ⟶ Z n) := fun n => CategoryTheory.Godement.face dd n
+  let s : (n : ℕ) → Fin (n + 1) → (Z (n + 1) ⟶ Z (n + 2)) := fun n => CategoryTheory.Godement.degeneracy ss n
   exact (CategoryTheory.Adjunction.exists_homotopyInverse_whiskered_standardResolution
     adjOpp Z (fun _ => rfl) d s rfl
     (fun n => by
-      change Godement.face dd n 0 = _
-      rw [Godement.Prep.face_zero]
+      change CategoryTheory.Godement.face dd n 0 = _
+      rw [CategoryTheory.Godement.Prep.face_zero]
       simp [dd, Z])
     (fun n j => by
-      change Godement.face dd (n + 1) j.succ = _
-      rw [Godement.Prep.face_succ]
+      change CategoryTheory.Godement.face dd (n + 1) j.succ = _
+      rw [CategoryTheory.Godement.Prep.face_succ]
       simp [d, dd, Z])
     (fun n => by
-      change Godement.degeneracy ss n 0 = _
-      rw [Godement.Prep.degeneracy_zero]
+      change CategoryTheory.Godement.degeneracy ss n 0 = _
+      rw [CategoryTheory.Godement.Prep.degeneracy_zero]
       exact eq_id_comp_comp_whiskerRight_id
-        (K := Functor.iterate adjOpp.toComonad.toFunctor (n + 1))
+        (K := CategoryTheory.Functor.iterate adjOpp.toComonad.toFunctor (n + 1))
         adjOpp.toComonad.toFunctor _)
     (fun n j => by
-      change Godement.degeneracy ss (n + 1) j.succ = _
-      rw [Godement.Prep.degeneracy_succ]
+      change CategoryTheory.Godement.degeneracy ss (n + 1) j.succ = _
+      rw [CategoryTheory.Godement.Prep.degeneracy_succ]
       simp [s, ss, Z])
     (godementSimplicial X) (godementSimplicial_left_obj X) (godementSimplicial_right X)
     (godementSimplicial_δ X) (godementSimplicial_σ X) (godementSimplicial_hom_app_zero X)
@@ -565,3 +566,4 @@ theorem quasiIso_godementAugmentation (F : SheafOfModules.{u} (structureSheafRin
 end NaturalStalkHomotopy
 
 end AlgebraicGeometry.GodementResolution
+end Stacks

@@ -762,7 +762,7 @@ Noetherian local ring `(R, 𝔪, κ)`, the projective dimension of `κ` as an `R
 @[stacks 00OA "`dim_κ 𝔪/𝔪²` is the `finrank` of `IsLocalRing.CotangentSpace R` over
 `IsLocalRing.ResidueField R`, and `pd_R κ` is `CategoryTheory.projectiveDimension` of `κ` in
 `ModuleCat R`, valued in `WithBot ℕ∞`. See the module docstring."]
-public theorem finrank_cotangentSpace_le_projectiveDimension_residueField
+public theorem _root_.Stacks.IsLocalRing.finrank_cotangentSpace_le_projectiveDimension_residueField
     {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] :
     (Module.finrank (ResidueField R) (CotangentSpace R) : WithBot ℕ∞) ≤
       projectiveDimension (ModuleCat.of R (ResidueField R)) :=

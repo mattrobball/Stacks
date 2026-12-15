@@ -57,7 +57,7 @@ on objects.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -72,15 +72,15 @@ namespace CategoryTheory.Functor
 /-- A functor between categories with objects and morphisms in `Type v` has pointwise left Kan
 extensions of functors to `Type v`: `Type v` has the colimits over the comma categories
 involved. -/
-theorem hasPointwiseLeftKanExtension_of_type {C D : Type v} [Category.{v} C] [Category.{v} D]
+theorem _root_.Stacks.CategoryTheory.Functor.hasPointwiseLeftKanExtension_of_type {C D : Type v} [Category.{v} C] [Category.{v} D]
     (L : C ⥤ D) (A : C ⥤ Type v) : L.HasPointwiseLeftKanExtension A :=
   fun _ => inferInstance
 
 /-- A functor between categories with objects and morphisms in `Type v` has left Kan extensions of
 functors to `Type v`. -/
-theorem hasLeftKanExtension_of_type {C D : Type v} [Category.{v} C] [Category.{v} D]
+theorem _root_.Stacks.CategoryTheory.Functor.hasLeftKanExtension_of_type {C D : Type v} [Category.{v} C] [Category.{v} D]
     (L : C ⥤ D) (A : C ⥤ Type v) : L.HasLeftKanExtension A :=
-  have := hasPointwiseLeftKanExtension_of_type L A
+  have := Stacks.CategoryTheory.Functor.hasPointwiseLeftKanExtension_of_type L A
   inferInstance
 
 end CategoryTheory.Functor
@@ -96,31 +96,31 @@ variable {X : Scheme.{u}}
 /-- **`D^+_{Coh}` does not depend on the model**: an object of `D(𝒪_X)` is in `D^+_{Coh}` at the
 standard model if and only if it is at the locally small model. -/
 theorem plusCoh_iff (E : Std X) :
-    plusCoh X E ↔ DerivedCategoryB.derivedCategoryBPlus (fun M : X.Modules => M.IsCoherent)
+    plusCoh X E ↔ DerivedCategoryB.derivedCategoryBPlus (fun M : X.Modules => (Root.SheafOfModules.IsCoherent M))
       ((comparison X).functor.obj E) := by
-  have key (i : ℤ) : ((@DerivedCategory.homologyFunctor X.Modules _ _
-      (PerfectApproximation.standardModel X) i).obj E).IsCoherent ↔
-      ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsCoherent :=
+  have key (i : ℤ) : (Root.SheafOfModules.IsCoherent ((@DerivedCategory.homologyFunctor X.Modules _ _
+      (AlgebraicGeometry.PerfectApproximation.standardModel X) i).obj E)) ↔
+      (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj E)) :=
     ⟨fun h => Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso
-      (PerfectApproximation.homologyStandardIso E i), fun h =>
+      (AlgebraicGeometry.PerfectApproximation.homologyStandardIso E i), fun h =>
       Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso
-        (PerfectApproximation.homologyStandardIso E i).symm⟩
+        (AlgebraicGeometry.PerfectApproximation.homologyStandardIso E i).symm⟩
   exact and_congr (exists_congr fun n => forall_congr' fun i => forall_congr' fun hi =>
-    PerfectApproximation.isZero_homology_standard_iff E i) (forall_congr' key)
+    AlgebraicGeometry.PerfectApproximation.isZero_homology_standard_iff E i) (forall_congr' key)
 
 /-- **The right adjoint `f^!` of `Rf_*` preserves `D^+_{Coh}`** for a proper morphism of Noetherian
 schemes: this is [Stacks, Tag 0AU1] for `f` as a morphism of `FTS_Y`, compactified by itself. -/
-theorem plusCoh_rightAdjointStd_obj {Y : Scheme.{u}} (f : X ⟶ Y) [IsNoetherian X] [IsNoetherian Y]
+theorem plusCoh_rightAdjointStd_obj {Y : Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
     [IsProper f]
     (L : (plusCoh Y).FullSubcategory) :
     plusCoh X ((rightAdjointStd f).obj ((ObjectProperty.ιOfLE plusCoh_le_qcoh).obj L)) := by
-  let f' : FTS.mk f ⟶ FTS.mk (𝟙 Y) :=
+  let f' : AlgebraicGeometry.FTS.mk f ⟶ AlgebraicGeometry.FTS.mk (𝟙 Y) :=
     MorphismProperty.Over.homMk f (Category.comp_id f) trivial
   have : IsProper f'.left := ‹IsProper f›
   have h := derivedCategoryBPlus_upperShriek f' (properCompactification f')
     ⟨(comparison Y).functor.obj L.obj, plusCoh_le_qcoh _ L.property⟩
     ((plusCoh_iff L.obj).1 L.property)
-  have h₂ : DerivedCategoryB.derivedCategoryBPlus (fun M : X.Modules => M.IsCoherent)
+  have h₂ : DerivedCategoryB.derivedCategoryBPlus (fun M : X.Modules => (Root.SheafOfModules.IsCoherent M))
       ((twistedInverseImage f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).obj
         ⟨(comparison Y).functor.obj L.obj, plusCoh_le_qcoh _ L.property⟩).obj :=
     (DerivedCategoryB.derivedCategoryBPlus_isClosedUnderIsomorphisms _
@@ -138,7 +138,7 @@ section Pushforward
 
 /-- `D^b_{Coh}(𝒪_X) ⊆ D^+_{Coh}(𝒪_X)`. -/
 theorem boundedCoherentDerived_le_plusCoh (X : Scheme.{u}) :
-    boundedCoherentDerived X ≤ plusCoh X :=
+    AlgebraicGeometry.boundedCoherentDerived X ≤ plusCoh X :=
   fun _ h => ⟨h.1.1, h.2⟩
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
@@ -147,24 +147,24 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 lower bounds; and in degree `n` the truncation triangle `τ^{≤ n}E ⟶ E ⟶ τ^{> n}E` identifies
 `H^n(Rf_*E)` with `H^n(Rf_*τ^{≤ n}E)`, which is coherent by [Stacks, Tag 08E2], `τ^{≤ n}E`
 lying in `D^b_{Coh}`. -/
-theorem plusCoh_derivedPushforwardModules_obj [IsNoetherian Y] [IsProper f] (E : Std X)
-    (hE : plusCoh X E) : plusCoh Y ((derivedPushforwardModules f).obj E) := by
+theorem plusCoh_derivedPushforwardModules_obj [AlgebraicGeometry.IsNoetherian Y] [IsProper f] (E : Std X)
+    (hE : plusCoh X E) : plusCoh Y ((AlgebraicGeometry.derivedPushforwardModules f).obj E) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   obtain ⟨b, hb⟩ := (DerivedCategoryB.isBoundedBelow_iff_exists_isGE E).1 hE.1
   refine ⟨(DerivedCategoryB.isBoundedBelow_iff_exists_isGE _).2
     ⟨b, Stacks.AlgebraicGeometry.ProperSupportCoherent.isGE_derivedPushforward f E b hb⟩,
     fun n => ?_⟩
-  have hB := mem_boundedCoherentDerived_derivedPushforward f
-    ((DerivedCategory.TStructure.t.truncLE n).obj E) (boundedCoherentDerived_truncLE_obj n E hE)
-  have h₁ : ((DerivedCategory.homologyFunctor Y.Modules n).obj
-      ((derivedPushforwardModules f).obj
-        ((DerivedCategory.TStructure.t.truncLE n).obj E))).IsCoherent := hB.2 n
-  let T := (derivedPushforwardModules f).mapTriangle.obj
+  have hB := AlgebraicGeometry.mem_boundedCoherentDerived_derivedPushforward f
+    ((DerivedCategory.TStructure.t.truncLE n).obj E) (AlgebraicGeometry.boundedCoherentDerived_truncLE_obj n E hE)
+  have h₁ : (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor Y.Modules n).obj
+      ((AlgebraicGeometry.derivedPushforwardModules f).obj
+        ((DerivedCategory.TStructure.t.truncLE n).obj E)))) := hB.2 n
+  let T := (AlgebraicGeometry.derivedPushforwardModules f).mapTriangle.obj
     ((DerivedCategory.TStructure.t.triangleLEGT n).obj E)
   have hdist : T ∈ distTriang (DerivedCategory Y.Modules) :=
-    (derivedPushforwardModules f).map_distinguished _
+    (AlgebraicGeometry.derivedPushforwardModules f).map_distinguished _
       (DerivedCategory.TStructure.t.triangleLEGT_distinguished n E)
   have h₃ : T.obj₃.IsGE (n + 1) :=
     Stacks.AlgebraicGeometry.ProperSupportCoherent.isGE_derivedPushforward f
@@ -180,11 +180,11 @@ theorem plusCoh_derivedPushforwardModules_obj [IsNoetherian Y] [IsProper f] (E :
       T hdist (n - 1) n (by omega)).2 (hz'.eq_of_src _ _)
   have : IsIso ((DerivedCategory.homologyFunctor Y.Modules n).map T.mor₁) :=
     isIso_of_mono_of_epi _
-  have : ((DerivedCategory.homologyFunctor Y.Modules n).obj T.obj₁).IsCoherent := h₁
+  have : (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor Y.Modules n).obj T.obj₁)) := h₁
   exact Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso (R := Y.ringCatSheaf)
     (asIso ((DerivedCategory.homologyFunctor Y.Modules n).map T.mor₁)).symm
 
-variable [IsNoetherian X] [IsNoetherian Y] [IsProper f]
+variable [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] [IsProper f]
 
 /-- **`Rf_* : D^+_{Coh}(𝒪_X) ⥤ D^+_{Coh}(𝒪_Y)`** for a proper morphism of Noetherian schemes. -/
 abbrev pushPlusCoh : (plusCoh X).FullSubcategory ⥤ (plusCoh Y).FullSubcategory :=
@@ -201,7 +201,7 @@ attribute [local instance] Stacks.Cohomology.ProjectionFormulaPerfect.hasSheafif
   Stacks.Cohomology.ProjectionFormulaPerfect.wEqualsLocallyBijectiveOpens
 attribute [local instance] Stacks.AssociatedSheaf.abelianModulesRingSheaf
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsNoetherian X] [IsNoetherian Y] [IsProper f]
+variable {X Y : Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] [IsProper f]
 
 /-- **`f^! : D^+_{Coh}(𝒪_Y) ⥤ D^+_{Coh}(𝒪_X)`** for a proper morphism of Noetherian schemes: the
 right adjoint `a` of `Rf_* : D_{QCoh}(𝒪_X) ⥤ D_{QCoh}(𝒪_Y)` of [Stacks, Tag 0A9E], read at the
@@ -222,14 +222,14 @@ def pushPlusCohHomEquiv (K : (plusCoh X).FullSubcategory) (L : (plusCoh Y).FullS
 theorem adjunctionHomEquiv_naturality_left (M : (qcoh Y).FullSubcategory) {F F' : Std X}
     (hF : qcoh X F) (hF' : qcoh X F') (g : F' ⟶ F) (h : (push f).obj F ⟶ M.obj) :
     adjunctionHomEquiv f M F' hF' ((push f).map g ≫ h) = g ≫ adjunctionHomEquiv f M F hF h :=
-  DualityFormula.transportedHomEquiv_naturality_left M hF hF' g h
+  CategoryTheory.DualityFormula.transportedHomEquiv_naturality_left M hF hF' g h
 
 /-- The bijection `adjunctionHomEquiv f M F hF` is natural in `M`. -/
 theorem adjunctionHomEquiv_naturality_right {M M' : (qcoh Y).FullSubcategory} (φ : M ⟶ M')
     (F : Std X) (hF : qcoh X F) (h : (push f).obj F ⟶ M.obj) :
     adjunctionHomEquiv f M' F hF (h ≫ φ.hom) =
       adjunctionHomEquiv f M F hF h ≫ (rightAdjointStd f).map φ :=
-  DualityFormula.transportedHomEquiv_naturality_right φ F hF h
+  CategoryTheory.DualityFormula.transportedHomEquiv_naturality_right φ F hF h
 
 /-- The underlying morphism of `pushPlusCohHomEquiv f K L g` is the image of `g` under
 `adjunctionHomEquiv`. -/
@@ -278,28 +278,28 @@ namespace AlgebraicGeometry
 open Stacks.Duality Stacks.Duality.TwistedInverseImageDuality Stacks.Duality.UpperShriekDuality
 
 attribute [local instance 10000] HasDerivedCategory.standard
-attribute [local instance 10000] CategoryTheory.Functor.hasLeftKanExtension_of_type
+attribute [local instance 10000] Stacks.CategoryTheory.Functor.hasLeftKanExtension_of_type
 attribute [local instance] Stacks.Cohomology.ProjectionFormulaPerfect.hasSheafifyOpens
   Stacks.Cohomology.ProjectionFormulaPerfect.wEqualsLocallyBijectiveOpens
 attribute [local instance] Stacks.AssociatedSheaf.abelianModulesRingSheaf
 
 /-- The inclusion `D^b_{Coh}(𝒪_X) ⊆ D^+_{Coh}(𝒪_X)`. -/
-abbrev boundedCoherentToPlusCoh (X : Scheme.{u}) :
-    BoundedCoherentDerived X ⥤ (plusCoh X).FullSubcategory :=
+abbrev _root_.Stacks.AlgebraicGeometry.boundedCoherentToPlusCoh (X : Scheme.{u}) :
+    Stacks.AlgebraicGeometry.BoundedCoherentDerived X ⥤ (plusCoh X).FullSubcategory :=
   ObjectProperty.ιOfLE (boundedCoherentDerived_le_plusCoh X)
 
 /-- The inclusion `D^b_{Coh}(𝒪_X) ⊆ D^+_{Coh}(𝒪_X)` is full. -/
-theorem full_boundedCoherentToPlusCoh (X : Scheme.{u}) : (boundedCoherentToPlusCoh X).Full :=
+theorem _root_.Stacks.AlgebraicGeometry.full_boundedCoherentToPlusCoh (X : Scheme.{u}) : (Stacks.AlgebraicGeometry.boundedCoherentToPlusCoh X).Full :=
   ObjectProperty.full_ιOfLE (boundedCoherentDerived_le_plusCoh X)
 
-attribute [local instance] AlgebraicGeometry.full_boundedCoherentToPlusCoh
+attribute [local instance] Stacks.AlgebraicGeometry.full_boundedCoherentToPlusCoh
 
 /-- The inclusion `D^b_{Coh}(𝒪_X) ⊆ D^+_{Coh}(𝒪_X)` is faithful. -/
-theorem faithful_boundedCoherentToPlusCoh
-    (X : Scheme.{u}) : (boundedCoherentToPlusCoh X).Faithful :=
+theorem _root_.Stacks.AlgebraicGeometry.faithful_boundedCoherentToPlusCoh
+    (X : Scheme.{u}) : (Stacks.AlgebraicGeometry.boundedCoherentToPlusCoh X).Faithful :=
   ObjectProperty.faithful_ιOfLE (boundedCoherentDerived_le_plusCoh X)
 
-attribute [local instance] AlgebraicGeometry.faithful_boundedCoherentToPlusCoh
+attribute [local instance] Stacks.AlgebraicGeometry.faithful_boundedCoherentToPlusCoh
 
 section CompactificationData
 
@@ -307,74 +307,74 @@ variable {X X' Y : Scheme.{u}} (j : X ⟶ X') [IsOpenImmersion j] [IsNoetherian 
   (fbar : X' ⟶ Y) [IsProper fbar] [IsNoetherian Y]
 
 /-- `Rf̄_*` on `D^b_{Coh}` is the restriction of `Rf̄_*` on `D^+_{Coh}`. -/
-def properPushforwardPlusCohIso :
-    properPushforwardBoundedCoherent fbar ⋙ boundedCoherentToPlusCoh Y ≅
-      boundedCoherentToPlusCoh X' ⋙ pushPlusCoh fbar :=
+def _root_.Stacks.AlgebraicGeometry.properPushforwardPlusCohIso :
+    Stacks.AlgebraicGeometry.properPushforwardBoundedCoherent fbar ⋙ Stacks.AlgebraicGeometry.boundedCoherentToPlusCoh Y ≅
+      Stacks.AlgebraicGeometry.boundedCoherentToPlusCoh X' ⋙ pushPlusCoh fbar :=
   NatIso.ofComponents (fun _ => Iso.refl _)
     (fun _ => (Category.comp_id _).trans (Category.id_comp _).symm)
 
 /-- Restriction `j^*` on `D^b_{Coh}` is the restriction of `Lj^*` on `D^+_{Coh}`. -/
-def restrictPlusCohIso :
-    boundedCoherentToPlusCoh X' ⋙ (plusCoh X').ι ⋙ pull j ≅
-      restrictBoundedCoherentLift j ⋙ (boundedCoherentDerived X).ι :=
+def _root_.Stacks.AlgebraicGeometry.restrictPlusCohIso :
+    Stacks.AlgebraicGeometry.boundedCoherentToPlusCoh X' ⋙ (plusCoh X').ι ⋙ pull j ≅
+      Stacks.AlgebraicGeometry.restrictBoundedCoherentLift j ⋙ (Stacks.AlgebraicGeometry.boundedCoherentDerived X).ι :=
   NatIso.ofComponents
-    (fun K => ((Scheme.Modules.derivedRestrictIsoDerivedPullback j).app K.obj).symm)
-    (fun φ => ((Scheme.Modules.derivedRestrictIsoDerivedPullback j).inv.naturality φ.hom))
+    (fun K => ((Stacks.AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback j).app K.obj).symm)
+    (fun φ => ((Stacks.AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback j).inv.naturality φ.hom))
 
 /-- **[Stacks, Tag 0G4K] for the Deligne systems computing `Rj_!`**, read in `D^+_{Coh}` with
 restriction written as `Lj^*`. -/
-theorem restrictionLifting_values_plusCoh (K : BoundedCoherentDerived X)
+theorem _root_.Stacks.AlgebraicGeometry.restrictionLifting_values_plusCoh (K : Stacks.AlgebraicGeometry.BoundedCoherentDerived X)
     (N : (plusCoh X').FullSubcategory) :
-    RestrictionLifting ((DeligneSystem.values j).system K ⋙ boundedCoherentToPlusCoh X')
+    Stacks.CategoryTheory.RestrictionLifting ((Stacks.AlgebraicGeometry.DeligneSystem.values j).system K ⋙ Stacks.AlgebraicGeometry.boundedCoherentToPlusCoh X')
       ((plusCoh X').ι ⋙ pull j) N := by
-  have h₀ := (DeligneSystem.ofValue j K).restrictionLifting_of_derivedCategoryBPlus N.obj
+  have h₀ := (Stacks.AlgebraicGeometry.DeligneSystem.ofValue j K).restrictionLifting_of_derivedCategoryBPlus N.obj
     ⟨N.property.1, N.property.2⟩
-  exact RestrictionLifting.of_fullyFaithful_comp _ _ _ N
-    (RestrictionLifting.of_natIsoFunctor _ (Scheme.Modules.derivedRestrictIsoDerivedPullback j) h₀)
+  exact Stacks.CategoryTheory.RestrictionLifting.of_fullyFaithful_comp _ _ _ N
+    (Stacks.CategoryTheory.RestrictionLifting.of_natIsoFunctor _ (Stacks.AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback j) h₀)
 
 /-- **`Hom_{Pro-D^+_{Coh}(𝒪_Y)}(Rf̄_* Rj_! K, L) = Hom_X(K, j^* f̄^! L)`** for an open immersion
 `j : X ⟶ X̄` and a proper `f̄ : X̄ ⟶ Y` of Noetherian schemes. -/
-def shriekHomEquivOfOpenImmersion (K : BoundedCoherentDerived X)
+def _root_.Stacks.AlgebraicGeometry.shriekHomEquivOfOpenImmersion (K : Stacks.AlgebraicGeometry.BoundedCoherentDerived X)
     (L : (plusCoh Y).FullSubcategory) :
-    ((ProSeq.map (boundedCoherentToPlusCoh Y)).obj
-        ((CompactificationData.ofOpenImmersion j fbar).shriekImage.obj K) ⟶ ProSeq.const.obj L) ≃
-      ((boundedCoherentDerived X).ι.obj K ⟶ (pull j).obj ((upperShriekPlusCoh fbar).obj L).obj) :=
-  shriekHomEquiv (boundedCoherentToPlusCoh X') (properPushforwardBoundedCoherent fbar)
-    (boundedCoherentToPlusCoh Y) (pushPlusCoh fbar) (properPushforwardPlusCohIso fbar)
-    (pushPlusCohAdjunction fbar) (DeligneSystem.values j) (boundedCoherentDerived X).ι
-    ((plusCoh X').ι ⋙ pull j) (restrictPlusCohIso j) (restrictionLifting_values_plusCoh j) K L
+    ((Stacks.CategoryTheory.ProSeq.map (Stacks.AlgebraicGeometry.boundedCoherentToPlusCoh Y)).obj
+        ((Stacks.CategoryTheory.CompactificationData.ofOpenImmersion j fbar).shriekImage.obj K) ⟶ Stacks.CategoryTheory.ProSeq.const.obj L) ≃
+      ((Stacks.AlgebraicGeometry.boundedCoherentDerived X).ι.obj K ⟶ (pull j).obj ((upperShriekPlusCoh fbar).obj L).obj) :=
+  Stacks.CategoryTheory.shriekHomEquiv (Stacks.AlgebraicGeometry.boundedCoherentToPlusCoh X') (Stacks.AlgebraicGeometry.properPushforwardBoundedCoherent fbar)
+    (Stacks.AlgebraicGeometry.boundedCoherentToPlusCoh Y) (pushPlusCoh fbar) (Stacks.AlgebraicGeometry.properPushforwardPlusCohIso fbar)
+    (pushPlusCohAdjunction fbar) (Stacks.AlgebraicGeometry.DeligneSystem.values j) (Stacks.AlgebraicGeometry.boundedCoherentDerived X).ι
+    ((plusCoh X').ι ⋙ pull j) (Stacks.AlgebraicGeometry.restrictPlusCohIso j) (Stacks.AlgebraicGeometry.restrictionLifting_values_plusCoh j) K L
 
 /-- The bijection `shriekHomEquivOfOpenImmersion j fbar K L` is natural in `L`. -/
-theorem shriekHomEquivOfOpenImmersion_comp_const (K : BoundedCoherentDerived X)
+theorem _root_.Stacks.AlgebraicGeometry.shriekHomEquivOfOpenImmersion_comp_const (K : Stacks.AlgebraicGeometry.BoundedCoherentDerived X)
     {L L' : (plusCoh Y).FullSubcategory} (g : L ⟶ L')
-    (φ : (ProSeq.map (boundedCoherentToPlusCoh Y)).obj
-        ((CompactificationData.ofOpenImmersion j fbar).shriekImage.obj K) ⟶ ProSeq.const.obj L) :
-    shriekHomEquivOfOpenImmersion j fbar K L' (φ ≫ ProSeq.const.map g) =
-      shriekHomEquivOfOpenImmersion j fbar K L φ ≫
+    (φ : (Stacks.CategoryTheory.ProSeq.map (Stacks.AlgebraicGeometry.boundedCoherentToPlusCoh Y)).obj
+        ((Stacks.CategoryTheory.CompactificationData.ofOpenImmersion j fbar).shriekImage.obj K) ⟶ Stacks.CategoryTheory.ProSeq.const.obj L) :
+    Stacks.AlgebraicGeometry.shriekHomEquivOfOpenImmersion j fbar K L' (φ ≫ Stacks.CategoryTheory.ProSeq.const.map g) =
+      Stacks.AlgebraicGeometry.shriekHomEquivOfOpenImmersion j fbar K L φ ≫
         (pull j).map ((upperShriekPlusCoh fbar).map g).hom :=
-  shriekHomEquiv_comp_const _ _ _ _ _ _ _ _ _ _ _ K g φ
+  Stacks.CategoryTheory.shriekHomEquiv_comp_const _ _ _ _ _ _ _ _ _ _ _ K g φ
 
 /-- The bijection `shriekHomEquivOfOpenImmersion j fbar K L` is natural in `K`. -/
-theorem shriekHomEquivOfOpenImmersion_map_comp {K' K : BoundedCoherentDerived X} (k : K' ⟶ K)
+theorem _root_.Stacks.AlgebraicGeometry.shriekHomEquivOfOpenImmersion_map_comp {K' K : Stacks.AlgebraicGeometry.BoundedCoherentDerived X} (k : K' ⟶ K)
     (L : (plusCoh Y).FullSubcategory)
-    (φ : (ProSeq.map (boundedCoherentToPlusCoh Y)).obj
-        ((CompactificationData.ofOpenImmersion j fbar).shriekImage.obj K) ⟶ ProSeq.const.obj L) :
-    shriekHomEquivOfOpenImmersion j fbar K' L
-        ((ProSeq.map (boundedCoherentToPlusCoh Y)).map
-          ((CompactificationData.ofOpenImmersion j fbar).shriekImage.map k) ≫ φ) =
-      (boundedCoherentDerived X).ι.map k ≫ shriekHomEquivOfOpenImmersion j fbar K L φ :=
-  shriekHomEquiv_shriekProMap_comp _ _ _ _ _ _ _ _ _ _ _ k L φ
+    (φ : (Stacks.CategoryTheory.ProSeq.map (Stacks.AlgebraicGeometry.boundedCoherentToPlusCoh Y)).obj
+        ((Stacks.CategoryTheory.CompactificationData.ofOpenImmersion j fbar).shriekImage.obj K) ⟶ Stacks.CategoryTheory.ProSeq.const.obj L) :
+    Stacks.AlgebraicGeometry.shriekHomEquivOfOpenImmersion j fbar K' L
+        ((Stacks.CategoryTheory.ProSeq.map (Stacks.AlgebraicGeometry.boundedCoherentToPlusCoh Y)).map
+          ((Stacks.CategoryTheory.CompactificationData.ofOpenImmersion j fbar).shriekImage.map k) ≫ φ) =
+      (Stacks.AlgebraicGeometry.boundedCoherentDerived X).ι.map k ≫ Stacks.AlgebraicGeometry.shriekHomEquivOfOpenImmersion j fbar K L φ :=
+  Stacks.CategoryTheory.shriekHomEquiv_shriekProMap_comp _ _ _ _ _ _ _ _ _ _ _ k L φ
 
 end CompactificationData
 
 section FTS
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X₁ Y₁ : FTS S} (f : X₁ ⟶ Y₁)
-  (c : CompactificationOf (Over.mk f.left))
+variable {S : Scheme.{u}} [IsNoetherian S] {X₁ Y₁ : Stacks.AlgebraicGeometry.FTS S} (f : X₁ ⟶ Y₁)
+  (c : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f.left))
 
 /-- `j^* f̄^! = f^!` on `D^+_{Coh}(𝒪_Y)`, at the standard model: this is the construction of `f^!`
 ([Stacks, Section 0A9Y]). -/
-def pullUpperShriekPlusCohIso :
+def _root_.Stacks.AlgebraicGeometry.pullUpperShriekPlusCohIso :
     upperShriekPlusCoh c.toBase ⋙ (plusCoh c.space).ι ⋙ pull c.immersion ≅ upperShriekStd f c :=
   (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (ObjectProperty.liftCompιIso _ _ _) (pull c.immersion) ≪≫
@@ -383,53 +383,53 @@ def pullUpperShriekPlusCohIso :
 /-- **The bijection of [Stacks, Tag 0G51]**:
 `Hom_{Pro-D^+_{Coh}(𝒪_Y)}(Rf_! K, L) ≃ Hom_X(K, f^! L)` for `K` in `D^b_{Coh}(𝒪_X)` and `L` in
 `D^+_{Coh}(𝒪_Y)`, with `Rf_!` and `f^!` computed at the compactification `c`. -/
-def lowerShriekHomEquiv (K : BoundedCoherentDerived X₁.left)
+def _root_.Stacks.AlgebraicGeometry.lowerShriekHomEquiv (K : Stacks.AlgebraicGeometry.BoundedCoherentDerived X₁.left)
     (L : (plusCoh Y₁.left).FullSubcategory) :
-    ((ProSeq.map (boundedCoherentToPlusCoh Y₁.left)).obj ((lowerShriek f c).obj K) ⟶
-        ProSeq.const.obj L) ≃
-      ((boundedCoherentDerived X₁.left).ι.obj K ⟶ (upperShriekStd f c).obj L) :=
-  (shriekHomEquivOfOpenImmersion c.immersion c.toBase K L).trans
-    { toFun := fun x => x ≫ (pullUpperShriekPlusCohIso f c).hom.app L
-      invFun := fun y => y ≫ (pullUpperShriekPlusCohIso f c).inv.app L
+    ((Stacks.CategoryTheory.ProSeq.map (Stacks.AlgebraicGeometry.boundedCoherentToPlusCoh Y₁.left)).obj ((Stacks.AlgebraicGeometry.lowerShriek f c).obj K) ⟶
+        Stacks.CategoryTheory.ProSeq.const.obj L) ≃
+      ((Stacks.AlgebraicGeometry.boundedCoherentDerived X₁.left).ι.obj K ⟶ (upperShriekStd f c).obj L) :=
+  (Stacks.AlgebraicGeometry.shriekHomEquivOfOpenImmersion c.immersion c.toBase K L).trans
+    { toFun := fun x => x ≫ (Stacks.AlgebraicGeometry.pullUpperShriekPlusCohIso f c).hom.app L
+      invFun := fun y => y ≫ (Stacks.AlgebraicGeometry.pullUpperShriekPlusCohIso f c).inv.app L
       left_inv := fun x => (Category.assoc _ _ _).trans ((congrArg (x ≫ ·)
-        ((pullUpperShriekPlusCohIso f c).hom_inv_id_app L)).trans (Category.comp_id x))
+        ((Stacks.AlgebraicGeometry.pullUpperShriekPlusCohIso f c).hom_inv_id_app L)).trans (Category.comp_id x))
       right_inv := fun y => (Category.assoc _ _ _).trans ((congrArg (y ≫ ·)
-        ((pullUpperShriekPlusCohIso f c).inv_hom_id_app L)).trans (Category.comp_id y)) }
+        ((Stacks.AlgebraicGeometry.pullUpperShriekPlusCohIso f c).inv_hom_id_app L)).trans (Category.comp_id y)) }
 
 /-- `lowerShriekHomEquiv f c K L φ` is `shriekHomEquivOfOpenImmersion` applied to `φ`, followed by
 the identification `pullUpperShriekPlusCohIso f c` of `j^* f̄^! L` with `f^! L`. -/
-theorem lowerShriekHomEquiv_apply (K : BoundedCoherentDerived X₁.left)
+theorem _root_.Stacks.AlgebraicGeometry.lowerShriekHomEquiv_apply (K : Stacks.AlgebraicGeometry.BoundedCoherentDerived X₁.left)
     (L : (plusCoh Y₁.left).FullSubcategory)
-    (φ : (ProSeq.map (boundedCoherentToPlusCoh Y₁.left)).obj ((lowerShriek f c).obj K) ⟶
-        ProSeq.const.obj L) :
-    lowerShriekHomEquiv f c K L φ =
-      shriekHomEquivOfOpenImmersion c.immersion c.toBase K L φ ≫
-        (pullUpperShriekPlusCohIso f c).hom.app L :=
+    (φ : (Stacks.CategoryTheory.ProSeq.map (Stacks.AlgebraicGeometry.boundedCoherentToPlusCoh Y₁.left)).obj ((Stacks.AlgebraicGeometry.lowerShriek f c).obj K) ⟶
+        Stacks.CategoryTheory.ProSeq.const.obj L) :
+    Stacks.AlgebraicGeometry.lowerShriekHomEquiv f c K L φ =
+      Stacks.AlgebraicGeometry.shriekHomEquivOfOpenImmersion c.immersion c.toBase K L φ ≫
+        (Stacks.AlgebraicGeometry.pullUpperShriekPlusCohIso f c).hom.app L :=
   rfl
 
 /-- `AlgebraicGeometry.lowerShriekHomEquiv` is natural in `L`. -/
-theorem lowerShriekHomEquiv_comp_const (K : BoundedCoherentDerived X₁.left)
+theorem _root_.Stacks.AlgebraicGeometry.lowerShriekHomEquiv_comp_const (K : Stacks.AlgebraicGeometry.BoundedCoherentDerived X₁.left)
     {L L' : (plusCoh Y₁.left).FullSubcategory} (g : L ⟶ L')
-    (φ : (ProSeq.map (boundedCoherentToPlusCoh Y₁.left)).obj ((lowerShriek f c).obj K) ⟶
-        ProSeq.const.obj L) :
-    lowerShriekHomEquiv f c K L' (φ ≫ ProSeq.const.map g) =
-      lowerShriekHomEquiv f c K L φ ≫ (upperShriekStd f c).map g := by
-  rw [lowerShriekHomEquiv_apply, lowerShriekHomEquiv_apply,
-    shriekHomEquivOfOpenImmersion_comp_const]
-  exact (Category.assoc _ _ _).trans ((congrArg (shriekHomEquivOfOpenImmersion c.immersion c.toBase
-    K L φ ≫ ·) ((pullUpperShriekPlusCohIso f c).hom.naturality g)).trans
+    (φ : (Stacks.CategoryTheory.ProSeq.map (Stacks.AlgebraicGeometry.boundedCoherentToPlusCoh Y₁.left)).obj ((Stacks.AlgebraicGeometry.lowerShriek f c).obj K) ⟶
+        Stacks.CategoryTheory.ProSeq.const.obj L) :
+    Stacks.AlgebraicGeometry.lowerShriekHomEquiv f c K L' (φ ≫ Stacks.CategoryTheory.ProSeq.const.map g) =
+      Stacks.AlgebraicGeometry.lowerShriekHomEquiv f c K L φ ≫ (upperShriekStd f c).map g := by
+  rw [Stacks.AlgebraicGeometry.lowerShriekHomEquiv_apply, Stacks.AlgebraicGeometry.lowerShriekHomEquiv_apply,
+    Stacks.AlgebraicGeometry.shriekHomEquivOfOpenImmersion_comp_const]
+  exact (Category.assoc _ _ _).trans ((congrArg (Stacks.AlgebraicGeometry.shriekHomEquivOfOpenImmersion c.immersion c.toBase
+    K L φ ≫ ·) ((Stacks.AlgebraicGeometry.pullUpperShriekPlusCohIso f c).hom.naturality g)).trans
       (Category.assoc _ _ _).symm)
 
 /-- `AlgebraicGeometry.lowerShriekHomEquiv` is natural in `K`. -/
-theorem lowerShriekHomEquiv_map_comp {K' K : BoundedCoherentDerived X₁.left} (k : K' ⟶ K)
+theorem _root_.Stacks.AlgebraicGeometry.lowerShriekHomEquiv_map_comp {K' K : Stacks.AlgebraicGeometry.BoundedCoherentDerived X₁.left} (k : K' ⟶ K)
     (L : (plusCoh Y₁.left).FullSubcategory)
-    (φ : (ProSeq.map (boundedCoherentToPlusCoh Y₁.left)).obj ((lowerShriek f c).obj K) ⟶
-        ProSeq.const.obj L) :
-    lowerShriekHomEquiv f c K' L
-        ((ProSeq.map (boundedCoherentToPlusCoh Y₁.left)).map ((lowerShriek f c).map k) ≫ φ) =
-      (boundedCoherentDerived X₁.left).ι.map k ≫ lowerShriekHomEquiv f c K L φ := by
-  rw [lowerShriekHomEquiv_apply, lowerShriekHomEquiv_apply,
-    shriekHomEquivOfOpenImmersion_map_comp]
+    (φ : (Stacks.CategoryTheory.ProSeq.map (Stacks.AlgebraicGeometry.boundedCoherentToPlusCoh Y₁.left)).obj ((Stacks.AlgebraicGeometry.lowerShriek f c).obj K) ⟶
+        Stacks.CategoryTheory.ProSeq.const.obj L) :
+    Stacks.AlgebraicGeometry.lowerShriekHomEquiv f c K' L
+        ((Stacks.CategoryTheory.ProSeq.map (Stacks.AlgebraicGeometry.boundedCoherentToPlusCoh Y₁.left)).map ((Stacks.AlgebraicGeometry.lowerShriek f c).map k) ≫ φ) =
+      (Stacks.AlgebraicGeometry.boundedCoherentDerived X₁.left).ι.map k ≫ Stacks.AlgebraicGeometry.lowerShriekHomEquiv f c K L φ := by
+  rw [Stacks.AlgebraicGeometry.lowerShriekHomEquiv_apply, Stacks.AlgebraicGeometry.lowerShriekHomEquiv_apply,
+    Stacks.AlgebraicGeometry.shriekHomEquivOfOpenImmersion_map_comp]
   exact Category.assoc _ _ _
 
 /-- In Situation [Stacks, Tag 0F42] let `f : X ⟶ Y` be a morphism of `FTS_S`. Then `Rf_!` and
@@ -445,20 +445,20 @@ compactification `c` of `X` over `Y`, `Rf_! K` is viewed in `Pro-D^+_{Coh}(𝒪_
 `D^b_{Coh} ⊆ D^+_{Coh}`, and `f^! L` is read at the standard model of `D(𝒪_X)`
 (`Stacks.Duality.UpperShriekDuality.upperShriekStd`). -/
 @[stacks 0G51]
-def lowerShriekHomIso :
-    (lowerShriek f c ⋙ ProSeq.map (boundedCoherentToPlusCoh Y₁.left)).op ⋙ coyoneda ⋙
-        (Functor.whiskeringLeft _ _ _).obj ProSeq.const ≅
-      (boundedCoherentDerived X₁.left).ι.op ⋙ coyoneda ⋙
+def _root_.Stacks.AlgebraicGeometry.lowerShriekHomIso :
+    (Stacks.AlgebraicGeometry.lowerShriek f c ⋙ Stacks.CategoryTheory.ProSeq.map (Stacks.AlgebraicGeometry.boundedCoherentToPlusCoh Y₁.left)).op ⋙ coyoneda ⋙
+        (Functor.whiskeringLeft _ _ _).obj Stacks.CategoryTheory.ProSeq.const ≅
+      (Stacks.AlgebraicGeometry.boundedCoherentDerived X₁.left).ι.op ⋙ coyoneda ⋙
         (Functor.whiskeringLeft _ _ _).obj (upperShriekStd f c) :=
   NatIso.ofComponents
     (fun K => NatIso.ofComponents
-      (fun L => (lowerShriekHomEquiv f c K.unop L).toIso)
+      (fun L => (Stacks.AlgebraicGeometry.lowerShriekHomEquiv f c K.unop L).toIso)
       (fun {L L'} g => by
         ext φ
-        exact lowerShriekHomEquiv_comp_const f c K.unop g φ))
+        exact Stacks.AlgebraicGeometry.lowerShriekHomEquiv_comp_const f c K.unop g φ))
     (fun {K K'} k => by
       ext L φ
-      exact lowerShriekHomEquiv_map_comp f c k.unop L φ)
+      exact Stacks.AlgebraicGeometry.lowerShriekHomEquiv_map_comp f c k.unop L φ)
 
 end FTS
 

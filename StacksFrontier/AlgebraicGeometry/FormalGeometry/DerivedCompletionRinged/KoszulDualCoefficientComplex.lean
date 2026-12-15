@@ -144,9 +144,10 @@ complex live over the slice site, so the slice-only versions do not apply.
 * [Stacks Project, Tag 0A8Z](https://stacks.math.columbia.edu/tag/0A8Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -226,8 +227,9 @@ theorem dualSign_mul_cechSign (q : ℤ) {B : Finset (Fin r)} (hB : (B.card : ℤ
 end CategoryTheory.AlternatingCech
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
-open CochainComplex.HomComplex
+open _root_.CochainComplex.HomComplex
 
 universe w m
 
@@ -509,7 +511,7 @@ elements `i ∉ S` of the transition out of the factor indexed by `S ∪ \{i\}`.
 theorem internalHomPre_d_comp_termDualIso
     (F : Finset (Fin r) ⥤ SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (N : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (p : ℤ) (S : Idx r p) :
-    internalHomPre X (C := N) (AlternatingCech.d F p) ≫ (termDualIso X F p N).hom ≫
+    internalHomPre X (C := N) (d F p) ≫ (termDualIso X F p N).hom ≫
         Limits.Pi.π (fun T : Idx r p => internalHomSheaf X (F.obj T.val) N) S =
       (termDualIso X F (p + 1) N).hom ≫ ∑ i : {i : Fin r // i ∉ S.val},
         Cech.cechSign (insertIdx S i).val i.val •
@@ -575,7 +577,7 @@ open scoped IsMulCommutative
 
 
 variable [HasWeakSheafify X.J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasWeakSheafify X.J CommRingCat.{u}] in
@@ -644,7 +646,7 @@ attribute [local instance]
   hasFiniteBiproducts_sheafOfModules
 
 variable [HasWeakSheafify X.J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
   (ℱ : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (n : ℕ)
 
 /-- `Hom_𝒪(𝒪, ℱ)`, the sheaf of modules in which the `𝒪`-dual of the Koszul complex takes its
@@ -704,7 +706,7 @@ copies of that sheaf. This is the differential of
 def koszulDualDiff (q : ℤ) :
     (∏ᶜ fun _ : Idx r q => unitHomSheaf X ℱ) ⟶
       ∏ᶜ fun _ : Idx r (q + 1) => unitHomSheaf X ℱ :=
-  AlternatingCech.d (koszulPowerFunctorOn X f (unitHomSheaf X ℱ) n) q
+  d (koszulPowerFunctorOn X f (unitHomSheaf X ℱ) n) q
 
 omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasWeakSheafify X.J CommRingCat.{u}] in
@@ -726,7 +728,7 @@ contraction.** Out of the dual of the factor indexed by `S` it is the signed sum
 elements `i` not in `S`, of multiplication by `f_i^{n+1}` after the dual of the factor indexed
 by `S ∪ \{i\}`. -/
 theorem internalHomPre_d_comp_koszulDualFactor (j : ℤ) (S : Idx r j) :
-    internalHomPre X (C := ℱ) (AlternatingCech.d (koszulPowerFunctor X f n) j) ≫
+    internalHomPre X (C := ℱ) (d (koszulPowerFunctor X f n) j) ≫
         koszulDualFactor X f ℱ n j S =
       ∑ i : {i : Fin r // i ∉ S.val}, Cech.cechSign (insertIdx S i).val i.val •
         (koszulDualFactor X f ℱ n (j + 1) (insertIdx S i) ≫
@@ -747,7 +749,7 @@ omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrp
 /-- **The dual identification carries the dual of the Koszul differential to the Koszul
 differential with coefficients**, up to the sign `(-1)^{q+1}`. -/
 theorem koszulDualIsoAt_d (j q : ℤ) (hq : (j + 1) + q = (r : ℤ)) :
-    internalHomPre X (C := ℱ) (AlternatingCech.d (koszulPowerFunctor X f n) j) ≫
+    internalHomPre X (C := ℱ) (d (koszulPowerFunctor X f n) j) ≫
         (koszulDualIsoAt X f ℱ n j (q + 1) (by omega)).hom =
       ((q + 1).negOnePow : ℤ) • ((koszulDualIsoAt X f ℱ n (j + 1) q hq).hom ≫
         koszulDualDiff X f ℱ n q) := by
@@ -804,7 +806,7 @@ theorem koszulDualTermIso_d (j p q q' : ℤ) (hjp : j + 1 = p) (hq : p + q = (r 
   subst hjp
   obtain rfl : q' = q + 1 := by omega
   have hKd : (koszulPowerComplex X f n).d j (j + 1) =
-      AlternatingCech.d (koszulPowerFunctor X f n) j :=
+      d (koszulPowerFunctor X f n) j :=
     complex_d (koszulPowerFunctor X f n) j
   have hCd : koszulDualDiff X f ℱ n q =
       (koszulPowerComplexOn X f (unitHomSheaf X ℱ) n).d q (q + 1) :=
@@ -827,7 +829,7 @@ def koszulDualComplexIsoAt (m q : ℤ) (hq : -m + q = (r : ℤ)) :
 /-- The degreewise comparison is `homDegreeIsoSingle` followed by `koszulDualTermIso`. -/
 private theorem koszulDualComplexIsoAt_hom (X : RingedSite.{u, u, u})
     [HasWeakSheafify X.J CommRingCat.{u}] {r : ℕ}
-    (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+    (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     (ℱ : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (n : ℕ) (m q : ℤ)
     (hq : -m + q = (r : ℤ)) :
     (koszulDualComplexIsoAt X f ℱ n m q hq).hom =
@@ -893,7 +895,7 @@ coefficients.** -/
 def koszulPowerComplexOnMapIso
     {M M' : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)} (α : M ≅ M') :
     koszulPowerComplexOn X f M n ≅ koszulPowerComplexOn X f M' n :=
-  AlternatingCech.mapIso (koszulPowerFunctorOnMapIso X f n α)
+  mapIso (koszulPowerFunctorOnMapIso X f n α)
 
 
 
@@ -925,7 +927,7 @@ def koszulDualTransOn (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ring
 def koszulDualComplexOnMap (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (m : ℕ) :
     koszulPowerComplexOn X f M (m + 1) ⟶ koszulPowerComplexOn X f M m :=
-  AlternatingCech.map (koszulDualTransOn X f M m)
+  CategoryTheory.AlternatingCech.map (koszulDualTransOn X f M m)
 
 /-- **The dual Koszul tower with coefficients**, as an inverse system of complexes: the Koszul
 complexes with coefficients in `M` on the positive powers of `f_1, …, f_r`, with the transitions
@@ -963,7 +965,7 @@ omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrp
 /-- **The `𝒪`-dual of the transition of the Koszul tower is multiplication by the monomial
 indexed by the subset.** -/
 theorem internalHomPre_mapX_comp_koszulDualFactor (m : ℕ) (p : ℤ) (S : Idx r p) :
-    internalHomPre X (C := ℱ) (AlternatingCech.mapX (koszulPowerTrans X f m) p) ≫
+    internalHomPre X (C := ℱ) (mapX (koszulPowerTrans X f m) p) ≫
         koszulDualFactor X f ℱ m p S =
       koszulDualFactor X f ℱ (m + 1) p S ≫
         koszulScalarOn X f (fun i => if i ∈ S.val then 1 else 0) (unitHomSheaf X ℱ) := by
@@ -978,7 +980,7 @@ theorem internalHomPre_mapX_comp_koszulDualFactor (m : ℕ) (p : ℤ) (S : Idx r
 `Hom_𝒪(𝒪, ℱ)`. -/
 def koszulDualTransX (m : ℕ) (q : ℤ) :
     (∏ᶜ fun _ : Idx r q => unitHomSheaf X ℱ) ⟶ ∏ᶜ fun _ : Idx r q => unitHomSheaf X ℱ :=
-  AlternatingCech.mapX (koszulDualTransOn X f (unitHomSheaf X ℱ) m) q
+  mapX (koszulDualTransOn X f (unitHomSheaf X ℱ) m) q
 
 omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasWeakSheafify X.J CommRingCat.{u}] in
@@ -997,7 +999,7 @@ omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrp
 transition of the dual Koszul tower with coefficients.** No sign and no reindexing enter: both
 transitions multiply the factor indexed by `T` by `∏_{i ∉ T} f_i`. -/
 theorem koszulDualIsoAt_trans (m : ℕ) (p q : ℤ) (hpq : p + q = (r : ℤ)) :
-    internalHomPre X (C := ℱ) (AlternatingCech.mapX (koszulPowerTrans X f m) p) ≫
+    internalHomPre X (C := ℱ) (mapX (koszulPowerTrans X f m) p) ≫
         (koszulDualIsoAt X f ℱ m p q hpq).hom =
       (koszulDualIsoAt X f ℱ (m + 1) p q hpq).hom ≫ koszulDualTransX X f ℱ m q := by
   refine Pi.hom_ext _ _ fun T => ?_
@@ -1045,8 +1047,8 @@ theorem koszulPowerComplexOnMapIso_dualTrans
     (m : ℕ) :
     koszulDualComplexOnMap X f M m ≫ (koszulPowerComplexOnMapIso X f m α).hom =
       (koszulPowerComplexOnMapIso X f (m + 1) α).hom ≫ koszulDualComplexOnMap X f M' m := by
-  refine Eq.trans (AlternatingCech.map_comp _ _).symm ?_
-  refine Eq.trans (congrArg AlternatingCech.map ?_) (AlternatingCech.map_comp _ _)
+  refine Eq.trans (map_comp _ _).symm ?_
+  refine Eq.trans (congrArg CategoryTheory.AlternatingCech.map ?_) (map_comp _ _)
   refine NatTrans.ext (funext fun T => ?_)
   exact (Stacks.SheafOfModules.globalSectionToEnd ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (koszulFamily X f (fun i => if i ∈ Tᶜ then 1 else 0))).asHom.naturality α.hom |>.symm
@@ -1167,7 +1169,7 @@ variable (X : RingedSite.{u, u, u})
     HomologicalComplex.HasMapBifunctor K₁ K₂ (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
   [HasWeakSheafify X.J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
   (ℱ : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
 
 /-- **The tower of internal Hom complexes against the Koszul tower computes the tower of derived
@@ -1250,3 +1252,4 @@ end Derived
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

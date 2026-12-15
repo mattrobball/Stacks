@@ -37,24 +37,26 @@ henselization, of the local ring `𝒪_{X, x}` is the normalization morphism of 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open IsLocalRing
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A henselization transported along an isomorphism of algebras is again a henselization. -/
 private theorem isHenselization_of_algEquiv {A B C : Type u} [CommRing A] [IsLocalRing A]
     [CommRing B] [IsLocalRing B] [Algebra A B] [CommRing C] [IsLocalRing C] [Algebra A C]
-    (L : Type v) [Field L] [Algebra (ResidueField A) L] [IsHenselization A L B] (e : B ≃ₐ[A] C) :
-    IsHenselization A L C := by
-  let : HenselianLocalRing B := IsHenselization.henselian (R := A) (L := L) (Rh := B)
-  obtain ⟨a, ha⟩ := IsHenselization.exists_residueFieldEquiv (R := A) (L := L) (Rh := B)
-  apply IsHenselization.of_ind_etale.{u, v} (HenselianLocalRing.of_ringEquiv e.toRingEquiv)
+    (L : Type v) [Field L] [Algebra (ResidueField A) L] [Stacks.IsLocalRing.IsHenselization A L B] (e : B ≃ₐ[A] C) :
+    Stacks.IsLocalRing.IsHenselization A L C := by
+  let : HenselianLocalRing B := Stacks.IsLocalRing.IsHenselization.henselian (R := A) (L := L) (Rh := B)
+  obtain ⟨a, ha⟩ := Stacks.IsLocalRing.IsHenselization.exists_residueFieldEquiv (R := A) (L := L) (Rh := B)
+  apply Stacks.IsLocalRing.IsHenselization.of_ind_etale.{u, v} (HenselianLocalRing.of_ringEquiv e.toRingEquiv)
     ((CommAlgCat.etale A).ind.prop_of_iso (CommAlgCat.isoMk e)
-      (IsHenselization.ind_etale_of_universe_le.{u, v} L))
+      (Stacks.IsLocalRing.IsHenselization.ind_etale_of_universe_le.{u, v} L))
   refine ⟨a.trans (ResidueField.mapEquiv e.toRingEquiv), fun r => ?_⟩
   change ResidueField.map (e : B →+* C) (a _) = _
   rw [ha, ResidueField.map_residue]
@@ -63,27 +65,27 @@ private theorem isHenselization_of_algEquiv {A B C : Type u} [CommRing A] [IsLoc
 /-- Pulling back a morphism `ν` along `Spec B → Spec A → X`, where the base change of `ν` to
 `Spec A` is `Spec N` over `Spec A`, gives `Spec (B ⊗[A] N)` over `Spec B`. -/
 public theorem pullback_baseChange_spec {A B N : Type u} [CommRing A] [CommRing B] [CommRing N]
-    [Algebra A B] [Algebra A N] {X Y : Scheme.{u}} (ν : Y ⟶ X) (f : Spec (.of A) ⟶ X)
-    (e : pullback ν f ≅ Spec (.of N))
-    (he : e.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap A N)) = pullback.snd ν f) :
-    Nonempty (Over.mk (pullback.snd ν (Spec.map (CommRingCat.ofHom (algebraMap A B)) ≫ f)) ≅
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap B (B ⊗[A] N))))) := by
-  let g : Spec (.of B) ⟶ Spec (.of A) := Spec.map (CommRingCat.ofHom (algebraMap A B))
-  let e' : pullback f ν ≅ Spec (.of N) := (pullbackSymmetry f ν).trans e
-  have he' : e'.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap A N)) = pullback.fst f ν := by
+    [Algebra A B] [Algebra A N] {X Y : AlgebraicGeometry.Scheme.{u}} (ν : Y ⟶ X) (f : AlgebraicGeometry.Spec (.of A) ⟶ X)
+    (e : pullback ν f ≅ AlgebraicGeometry.Spec (.of N))
+    (he : e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A N)) = pullback.snd ν f) :
+    Nonempty (Over.mk (pullback.snd ν (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)) ≫ f)) ≅
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B (B ⊗[A] N))))) := by
+  let g : AlgebraicGeometry.Spec (.of B) ⟶ AlgebraicGeometry.Spec (.of A) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))
+  let e' : pullback f ν ≅ AlgebraicGeometry.Spec (.of N) := (pullbackSymmetry f ν).trans e
+  have he' : e'.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A N)) = pullback.fst f ν := by
     dsimp [e']
     rw [Category.assoc, he, pullbackSymmetry_hom_comp_snd]
   let m : pullback g (pullback.fst f ν) ⟶
-      pullback g (Spec.map (CommRingCat.ofHom (algebraMap A N))) :=
-    pullback.map g (pullback.fst f ν) g (Spec.map (CommRingCat.ofHom (algebraMap A N)))
+      pullback g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A N))) :=
+    pullback.map g (pullback.fst f ν) g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A N)))
       (𝟙 _) e'.hom (𝟙 _) (by simp) he'.symm
   have hm : IsIso m := by
     dsimp only [m]
     exact pullback.map_isIso ..
   let toTarget := pullbackRightPullbackFstIso f ν g ≪≫ pullbackSymmetry (g ≫ f) ν
-  let toTensor := asIso m ≪≫ pullbackSpecIso A B N
+  let toTensor := asIso m ≪≫ AlgebraicGeometry.pullbackSpecIso A B N
   let totalIso := toTarget.symm ≪≫ toTensor
-  have hm_fst : m ≫ pullback.fst g (Spec.map (CommRingCat.ofHom (algebraMap A N))) =
+  have hm_fst : m ≫ pullback.fst g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A N))) =
       pullback.fst g (pullback.fst f ν) := by
     dsimp [m, pullback.map]
     rw [pullback.lift_fst]
@@ -92,20 +94,20 @@ public theorem pullback_baseChange_spec {A B N : Type u} [CommRing A] [CommRing 
       pullback.fst g (pullback.fst f ν) := by
     dsimp [toTarget]
     simp [pullbackRightPullbackFstIso_hom_fst, pullbackSymmetry_hom_comp_snd]
-  have htensor : toTensor.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap B (B ⊗[A] N))) =
+  have htensor : toTensor.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B (B ⊗[A] N))) =
       toTarget.hom ≫ pullback.snd ν (g ≫ f) := by
-    change m ≫ (pullbackSpecIso A B N).hom ≫
-      Spec.map (CommRingCat.ofHom (algebraMap B (B ⊗[A] N))) = _
+    change m ≫ (AlgebraicGeometry.pullbackSpecIso A B N).hom ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B (B ⊗[A] N))) = _
     calc
-      _ = m ≫ pullback.fst g (Spec.map (CommRingCat.ofHom (algebraMap A N))) := by
-            rw [pullbackSpecIso_hom_fst]
+      _ = m ≫ pullback.fst g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A N))) := by
+            rw [AlgebraicGeometry.pullbackSpecIso_hom_fst]
       _ = pullback.fst g (pullback.fst f ν) := hm_fst
       _ = toTarget.hom ≫ pullback.snd ν (g ≫ f) := hright.symm
   refine ⟨Over.isoMk totalIso ?_⟩
   calc
-    totalIso.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap B (B ⊗[A] N))) =
+    totalIso.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B (B ⊗[A] N))) =
         toTarget.inv ≫ (toTensor.hom ≫
-          Spec.map (CommRingCat.ofHom (algebraMap B (B ⊗[A] N)))) := by
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B (B ⊗[A] N)))) := by
       simp [totalIso, Category.assoc]
     _ = toTarget.inv ≫ (toTarget.hom ≫ pullback.snd ν (g ≫ f)) := by rw [htensor]
     _ = pullback.snd ν (g ≫ f) := by simp
@@ -113,10 +115,10 @@ public theorem pullback_baseChange_spec {A B N : Type u} [CommRing A] [CommRing 
 /-- Base change to a henselization commutes with integral closure. -/
 public theorem toIntegralClosure_bijective_of_isHenselization {A B D : Type u} [CommRing A]
     [IsLocalRing A] [CommRing B] [IsLocalRing B] [Algebra A B] {L : Type v} [Field L]
-    [Algebra (ResidueField A) L] [IsHenselization A L B] [CommRing D] [Algebra A D] :
+    [Algebra (ResidueField A) L] [Stacks.IsLocalRing.IsHenselization A L B] [CommRing D] [Algebra A D] :
     Function.Bijective (TensorProduct.toIntegralClosure A B D) := by
   classical
-  obtain ⟨J, hsmall, hfiltered, pres, hetale⟩ := IsHenselization.ind_etale (R := A) (L := L)
+  obtain ⟨J, hsmall, hfiltered, pres, hetale⟩ := Stacks.IsLocalRing.IsHenselization.ind_etale (R := A) (L := L)
     (Rh := B)
   let : SmallCategory J := hsmall
   let : IsFiltered J := hfiltered
@@ -185,24 +187,24 @@ public theorem toIntegralClosure_bijective_of_isHenselization {A B D : Type u} [
 /-- For a locally Noetherian scheme `X` and a point `x`, the base change of the normalization
 morphism of `X` to the spectrum of a henselization `Ah` of the local ring of `X` at `x` is the
 normalization morphism of `Spec Ah`. -/
-public theorem normalization_baseChange_isHenselization (X : Scheme.{u}) [IsLocallyNoetherian X]
+public theorem normalization_baseChange_isHenselization (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X]
     (x : X) (Ah : Type u) [CommRing Ah] [IsLocalRing Ah] [Algebra (X.presheaf.stalk x) Ah]
     (L : Type v) [Field L] [Algebra (ResidueField (X.presheaf.stalk x)) L]
-    [IsHenselization (X.presheaf.stalk x) L Ah] :
+    [Stacks.IsLocalRing.IsHenselization (X.presheaf.stalk x) L Ah] :
     haveI : IsNoetherianRing Ah :=
       IsLocalRing.isNoetherianRing_of_isHenselization (A := X.presheaf.stalk x) (B := Ah) L
     Nonempty
       (Over.mk (pullback.snd
           (Scheme.normalization X (finite_irreducibleComponents_of_isCompact X))
-          (Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x) Ah)) ≫
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x) Ah)) ≫
             X.fromSpecStalk x)) ≅
-        Over.mk (Scheme.normalization (Spec (.of Ah))
-          (finite_irreducibleComponents_of_isCompact (Spec (.of Ah))))) := by
+        Over.mk (Scheme.normalization (AlgebraicGeometry.Spec (.of Ah))
+          (finite_irreducibleComponents_of_isCompact (AlgebraicGeometry.Spec (.of Ah))))) := by
   classical
   have : IsNoetherianRing Ah :=
     IsLocalRing.isNoetherianRing_of_isHenselization (A := X.presheaf.stalk x) (B := Ah) L
   let hX := finite_irreducibleComponents_of_isCompact X
-  let hAh := finite_irreducibleComponents_of_isCompact (Spec (.of Ah))
+  let hAh := finite_irreducibleComponents_of_isCompact (AlgebraicGeometry.Spec (.of Ah))
   let A := X.presheaf.stalk x
   let D := minimalPrimes.residueFieldProduct A
   let N := integralClosure A D
@@ -210,17 +212,17 @@ public theorem normalization_baseChange_isHenselization (X : Scheme.{u}) [IsLoca
   obtain ⟨eX, heX⟩ := exists_iso_pullback_normalization_fromSpecStalk X hX x
   obtain ⟨eSource⟩ := @pullback_baseChange_spec A Ah N inferInstance inferInstance inferInstance
     inferInstance inferInstance X _ νX (X.fromSpecStalk x) eX heX
-  let Y := Spec (.of Ah)
+  let Y := AlgebraicGeometry.Spec (.of Ah)
   let y : Y := closedPoint (↑(CommRingCat.of Ah))
   let νY := Scheme.normalization Y hAh
   obtain ⟨eY, heY⟩ := exists_iso_pullback_normalization_fromSpecStalk Y hAh y
   let A0 := Y.presheaf.stalk y
-  let i := stalkClosedPointIso (.of Ah)
+  let i := AlgebraicGeometry.stalkClosedPointIso (.of Ah)
   let iRing : Ah ≃+* A0 := i.symm.commRingCatIsoToRingEquiv
   let : IsLocalRing A0 := iRing.isLocalRing
   let : Algebra A A0 := ((i.inv.hom).comp (algebraMap A Ah)).toAlgebra
   let eAh0 : Ah ≃ₐ[A] A0 := AlgEquiv.ofCommutes iRing (fun _ => rfl)
-  let : IsHenselization A L A0 :=
+  let : Stacks.IsLocalRing.IsHenselization A L A0 :=
     isHenselization_of_algEquiv (A := A) (B := Ah) (C := A0) L eAh0
   let D0 := minimalPrimes.residueFieldProduct A0
   let N0 := integralClosure A0 D0
@@ -248,19 +250,19 @@ public theorem normalization_baseChange_isHenselization (X : Scheme.{u}) [IsLoca
       (A := Ah) (B := N) b)) = _
     simpa only [hTensorLeft] using eN0.commutes (eAh0 b)
   let eN : (Ah ⊗[A] N) ≃ₐ[Ah] N0 := AlgEquiv.ofCommutes eA.toRingEquiv hscalar
-  let eSpec := Scheme.Spec.mapIso eN.symm.toRingEquiv.toCommRingCatIso.op
-  have heSpec : eSpec.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap Ah N0)) =
-      Spec.map (CommRingCat.ofHom (algebraMap Ah (Ah ⊗[A] N))) := by
+  let eSpec := AlgebraicGeometry.Scheme.Spec.mapIso eN.symm.toRingEquiv.toCommRingCatIso.op
+  have heSpec : eSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Ah N0)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Ah (Ah ⊗[A] N))) := by
     dsimp [eSpec]
-    rw [← Spec.map_comp, Spec.map_injective.eq_iff]
+    rw [← AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_injective.eq_iff]
     apply CommRingCat.hom_ext
     ext b
     change eN.symm (algebraMap Ah N0 b) = algebraMap Ah (Ah ⊗[A] N) b
     rw [eN.symm.commutes]
-  let j := Spec.map i.inv
-  have hj : j = Y.fromSpecStalk y := Spec_stalkClosedPointIso (.of Ah)
-  let eY' : pullback νY j ≅ Spec (.of N0) := (pullback.congrHom (rfl : νY = νY) hj).trans eY
-  have heY' : eY'.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap A0 N0)) = pullback.snd νY j := by
+  let j := AlgebraicGeometry.Spec.map i.inv
+  have hj : j = Y.fromSpecStalk y := AlgebraicGeometry.Spec_stalkClosedPointIso (.of Ah)
+  let eY' : pullback νY j ≅ AlgebraicGeometry.Spec (.of N0) := (pullback.congrHom (rfl : νY = νY) hj).trans eY
+  have heY' : eY'.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A0 N0)) = pullback.snd νY j := by
     dsimp [eY']
     simp only [Category.assoc, heY]
     exact pullback.lift_snd _ _ _
@@ -269,21 +271,21 @@ public theorem normalization_baseChange_isHenselization (X : Scheme.{u}) [IsLoca
     infer_instance
   let fstIso : pullback νY j ≅ Scheme.normalizationScheme Y hAh := asIso (pullback.fst νY j)
   let eTarget := fstIso.symm.trans eY'
-  have heTarget : eTarget.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap A0 N0)) ≫ j = νY := by
+  have heTarget : eTarget.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A0 N0)) ≫ j = νY := by
     dsimp [eTarget]
     rw [Iso.trans_hom]
     calc
-      fstIso.inv ≫ eY'.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap A0 N0)) ≫ j =
-          fstIso.inv ≫ (eY'.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap A0 N0))) ≫ j := by
+      fstIso.inv ≫ eY'.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A0 N0)) ≫ j =
+          fstIso.inv ≫ (eY'.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A0 N0))) ≫ j := by
             simp [Category.assoc]
       _ = fstIso.inv ≫ pullback.snd νY j ≫ j := by rw [heY']
       _ = fstIso.inv ≫ pullback.fst νY j ≫ νY := by rw [← pullback.condition]
       _ = νY := by simp [fstIso]
-  have htargetMap : Spec.map (CommRingCat.ofHom (algebraMap Ah N0)) =
-      Spec.map (CommRingCat.ofHom (algebraMap A0 N0)) ≫ j := by rw [← Spec.map_comp]; rfl
-  have heTarget' : eTarget.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap Ah N0)) = νY := by
+  have htargetMap : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Ah N0)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A0 N0)) ≫ j := by rw [← AlgebraicGeometry.Spec.map_comp]; rfl
+  have heTarget' : eTarget.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Ah N0)) = νY := by
     rwa [htargetMap]
-  let eTargetOver : Over.mk νY ≅ Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Ah N0))) :=
+  let eTargetOver : Over.mk νY ≅ Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Ah N0))) :=
     Over.isoMk eTarget heTarget'
   exact ⟨eSource.trans ((Over.isoMk eSpec heSpec).trans eTargetOver.symm)⟩
 
@@ -291,40 +293,41 @@ public theorem normalization_baseChange_isHenselization (X : Scheme.{u}) [IsLoca
 spectrum of the henselization of the local ring of `X` at a point is the normalization morphism
 of that spectrum. -/
 @[stacks 0CBM "henselization"]
-public theorem normalization_baseChange_henselization (X : Scheme.{u}) [IsLocallyNoetherian X]
+public theorem normalization_baseChange_henselization (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X]
     (x : X) (Ah : Type u) [CommRing Ah] [IsLocalRing Ah] [Algebra (X.presheaf.stalk x) Ah]
-    [IsHenselization (X.presheaf.stalk x) (ResidueField (X.presheaf.stalk x)) Ah] :
+    [Stacks.IsLocalRing.IsHenselization (X.presheaf.stalk x) (ResidueField (X.presheaf.stalk x)) Ah] :
     haveI : IsNoetherianRing Ah :=
       IsLocalRing.isNoetherianRing_of_isHenselization (A := X.presheaf.stalk x) (B := Ah)
         (ResidueField (X.presheaf.stalk x))
     Nonempty
       (Over.mk (pullback.snd
           (Scheme.normalization X (finite_irreducibleComponents_of_isCompact X))
-          (Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x) Ah)) ≫
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x) Ah)) ≫
             X.fromSpecStalk x)) ≅
-        Over.mk (Scheme.normalization (Spec (.of Ah))
-          (finite_irreducibleComponents_of_isCompact (Spec (.of Ah))))) :=
+        Over.mk (Scheme.normalization (AlgebraicGeometry.Spec (.of Ah))
+          (finite_irreducibleComponents_of_isCompact (AlgebraicGeometry.Spec (.of Ah))))) :=
   normalization_baseChange_isHenselization X x Ah (ResidueField (X.presheaf.stalk x))
 
 /-- The base change of the normalization morphism of a locally Noetherian scheme `X` to the
 spectrum of a strict henselization of the local ring of `X` at a point is the normalization
 morphism of that spectrum. -/
 @[stacks 0CBM "strict_henselization"]
-public theorem normalization_baseChange_strictHenselization (X : Scheme.{u})
-    [IsLocallyNoetherian X] (x : X) (Ash : Type u) [CommRing Ash] [IsLocalRing Ash]
+public theorem normalization_baseChange_strictHenselization (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsLocallyNoetherian X] (x : X) (Ash : Type u) [CommRing Ash] [IsLocalRing Ash]
     [Algebra (X.presheaf.stalk x) Ash] (ksep : Type v) [Field ksep]
     [Algebra (ResidueField (X.presheaf.stalk x)) ksep]
     [IsSepClosure (ResidueField (X.presheaf.stalk x)) ksep]
-    [IsHenselization (X.presheaf.stalk x) ksep Ash] :
+    [Stacks.IsLocalRing.IsHenselization (X.presheaf.stalk x) ksep Ash] :
     haveI : IsNoetherianRing Ash :=
       IsLocalRing.isNoetherianRing_of_isHenselization (A := X.presheaf.stalk x) (B := Ash) ksep
     Nonempty
       (Over.mk (pullback.snd
           (Scheme.normalization X (finite_irreducibleComponents_of_isCompact X))
-          (Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x) Ash)) ≫
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x) Ash)) ≫
             X.fromSpecStalk x)) ≅
-        Over.mk (Scheme.normalization (Spec (.of Ash))
-          (finite_irreducibleComponents_of_isCompact (Spec (.of Ash))))) :=
+        Over.mk (Scheme.normalization (AlgebraicGeometry.Spec (.of Ash))
+          (finite_irreducibleComponents_of_isCompact (AlgebraicGeometry.Spec (.of Ash))))) :=
   normalization_baseChange_isHenselization X x Ash ksep
 
 end AlgebraicGeometry
+end Stacks

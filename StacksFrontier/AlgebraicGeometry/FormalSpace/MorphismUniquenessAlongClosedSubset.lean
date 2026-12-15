@@ -84,19 +84,21 @@ Stacks 0A43. The source assumes it of `Y` as well; that hypothesis is recorded a
 * [Stacks Project, Tag 0A43](https://stacks.math.columbia.edu/tag/0A43)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Monomorphisms of schemes with sections along a closed subset -/
 
 /-- A base change of a monomorphism which admits a section over the base is an isomorphism. -/
-theorem isIso_pullback_snd_of_section {V E A : Scheme.{u}} (f : E ⟶ V) [Mono f]
+theorem isIso_pullback_snd_of_section {V E A : AlgebraicGeometry.Scheme.{u}} (f : E ⟶ V) [Mono f]
     (q : A ⟶ V) (τ : A ⟶ E) (hτ : τ ≫ f = q) : IsIso (pullback.snd f q) := by
   have h : τ ≫ f = 𝟙 A ≫ q := by rwa [Category.id_comp]
   have : IsSplitEpi (pullback.snd f q) :=
@@ -105,7 +107,7 @@ theorem isIso_pullback_snd_of_section {V E A : Scheme.{u}} (f : E ⟶ V) [Mono f
 
 /-- An infinitesimal neighbourhood of a closed immersion has the same image as the closed
 immersion itself. -/
-theorem range_nthOrderToBase {V Z : Scheme.{u}} (i : Z ⟶ V) [IsClosedImmersion i]
+theorem range_nthOrderToBase {V Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ V) [AlgebraicGeometry.IsClosedImmersion i]
     (n : ℕ) :
     Set.range (Stacks.Thickenings.nthOrderToBase i n).base = Set.range i.base := by
   have hth := Stacks.Thickenings.nthOrderInclusion_isNthOrderThickening i n
@@ -125,16 +127,16 @@ theorem range_nthOrderToBase {V Z : Scheme.{u}} (i : Z ⟶ V) [IsClosedImmersion
 /-- **The scheme-theoretic heart of Stacks 0AR7.** A monomorphism locally of finite type onto a
 locally Noetherian scheme which has a section over the open complement of a closed subscheme and
 over every infinitesimal neighbourhood of that subscheme is an isomorphism. -/
-theorem isIso_of_mono_of_sections_along_closed {V E Z : Scheme.{u}}
-    [IsLocallyNoetherian V] (f : E ⟶ V) [Mono f] [LocallyOfFiniteType f]
-    (i : Z ⟶ V) [IsClosedImmersion i] (U : V.Opens)
+theorem isIso_of_mono_of_sections_along_closed {V E Z : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian V] (f : E ⟶ V) [Mono f] [AlgebraicGeometry.LocallyOfFiniteType f]
+    (i : Z ⟶ V) [AlgebraicGeometry.IsClosedImmersion i] (U : V.Opens)
     (hU : (U : Set V) = (Set.range i.base)ᶜ)
     (σ : U.toScheme ⟶ E) (hσ : σ ≫ f = U.ι)
     (τ : ∀ n : ℕ, Stacks.Thickenings.nthOrderInfinitesimalNeighbourhood i n ⟶ E)
     (hτ : ∀ n : ℕ, τ n ≫ f = Stacks.Thickenings.nthOrderToBase i n) :
     IsIso f := by
   have hopenIso := isIso_pullback_snd_of_section f U.ι σ hσ
-  have hetale : Etale f := by
+  have hetale : AlgebraicGeometry.Etale f := by
     rw [etale_iff_forall_etaleAt]
     intro x
     by_cases hx : f x ∈ Set.range i.base
@@ -142,10 +144,10 @@ theorem isIso_of_mono_of_sections_along_closed {V E Z : Scheme.{u}}
       have := isIso_pullback_snd_of_section f (Stacks.Thickenings.nthOrderToBase i n) (τ n) (hτ n)
       infer_instance
     · have hmem : f x ∈ Set.range U.ι.base :=
-        (Scheme.Opens.range_ι U).symm.subset (by rwa [hU])
+        (AlgebraicGeometry.Scheme.Opens.range_ι U).symm.subset (by rwa [hU])
       obtain ⟨x', hx'⟩ : x ∈ Set.range (pullback.fst f U.ι).base := by
-        rwa [Scheme.Pullback.range_fst]
-      have hEt : Etale (pullback.fst f U.ι ≫ f) := by
+        rwa [AlgebraicGeometry.Scheme.Pullback.range_fst]
+      have hEt : AlgebraicGeometry.Etale (pullback.fst f U.ι ≫ f) := by
         rw [pullback.condition]
         infer_instance
       have hat := (etale_iff_forall_etaleAt _).mp hEt x'
@@ -170,14 +172,14 @@ theorem isIso_of_mono_of_sections_along_closed {V E Z : Scheme.{u}}
         rfl
       rw [h1]
       rfl
-  rw [isIso_iff_isOpenImmersion_and_surjective]
-  exact ⟨IsOpenImmersion.of_flat_of_mono f, ⟨hsurj⟩⟩
+  rw [AlgebraicGeometry.isIso_iff_isOpenImmersion_and_surjective]
+  exact ⟨AlgebraicGeometry.IsOpenImmersion.of_flat_of_mono f, ⟨hsurj⟩⟩
 
 namespace Space
 
 /-! ### The completion of a morphism along a closed subset -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -257,16 +259,16 @@ theorem comp_eq_of_range_subset_compl
 /-! ### The equalizer of two morphisms out of a representable presheaf -/
 
 /-- The site object representing the source of a monomorphism of schemes into a site object. -/
-private def monoSiteObj {V : BigFppfOver B S hS} {A : Scheme.{u}}
+private def monoSiteObj {V : BigFppfOver B S hS} {A : AlgebraicGeometry.Scheme.{u}}
     (h : A ⟶ (BigFppfOver.toScheme B S hS).obj V) [Mono h] : BigFppfOver B S hS :=
   BigFppfOver.mk B S hS (B.contains_of_mono h V.left.property) (h ≫ B.inclusion.map V.hom)
 
 /-- The morphism of site objects underlying a monomorphism of schemes into a site object. -/
-private def monoSiteHom {V : BigFppfOver B S hS} {A : Scheme.{u}}
+private def monoSiteHom {V : BigFppfOver B S hS} {A : AlgebraicGeometry.Scheme.{u}}
     (h : A ⟶ (BigFppfOver.toScheme B S hS).obj V) [Mono h] : monoSiteObj B S hS h ⟶ V :=
   Over.homMk (ObjectProperty.homMk h) (by apply ObjectProperty.hom_ext; rfl)
 
-private theorem toScheme_map_monoSiteHom {V : BigFppfOver B S hS} {A : Scheme.{u}}
+private theorem toScheme_map_monoSiteHom {V : BigFppfOver B S hS} {A : AlgebraicGeometry.Scheme.{u}}
     (h : A ⟶ (BigFppfOver.toScheme B S hS).obj V) [Mono h] :
     (BigFppfOver.toScheme B S hS).map (monoSiteHom B S hS h) = h := rfl
 
@@ -276,7 +278,7 @@ closed subset and the two hypotheses say that the morphisms agree on every site 
 into `Ws`, respectively into its complement. -/
 theorem comp_eq_of_sections {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y) (V : BigFppfOver B S hS)
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
     (c d : yoneda.obj V ⟶ Y)
     (Ws : Set ((BigFppfOver.toScheme B S hS).obj V)) (hWs : IsClosed Ws)
     (hin : ∀ (Zo : BigFppfOver B S hS) (z : Zo ⟶ V),
@@ -289,7 +291,7 @@ theorem comp_eq_of_sections {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   obtain ⟨E, e, hmono, hlft, hdict, hfinish⟩ :
       ∃ (E : BigFppfOver B S hS) (e : E ⟶ V),
         Mono ((BigFppfOver.toScheme B S hS).map e) ∧
-        LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map e) ∧
+        AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map e) ∧
         (∀ (Zo : BigFppfOver B S hS) (z : Zo ⟶ V),
           yoneda.map z ≫ c = yoneda.map z ≫ d → ∃ w : Zo ⟶ E, w ≫ e = z) ∧
         (IsIso ((BigFppfOver.toScheme B S hS).map e) → c = d) := by
@@ -319,28 +321,28 @@ theorem comp_eq_of_sections {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   have := hmono
   have := hlft
   obtain ⟨Zs, i, hiCI, hirange⟩ :
-      ∃ (Zs : Scheme.{u}) (i : Zs ⟶ (BigFppfOver.toScheme B S hS).obj V),
+      ∃ (Zs : AlgebraicGeometry.Scheme.{u}) (i : Zs ⟶ (BigFppfOver.toScheme B S hS).obj V),
         AlgebraicGeometry.IsClosedImmersion i ∧ Set.range i.base = Ws :=
-    ⟨_, (Scheme.IdealSheafData.vanishingIdeal (⟨Ws, hWs⟩ :
+    ⟨_, (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨Ws, hWs⟩ :
       TopologicalSpace.Closeds ((BigFppfOver.toScheme B S hS).obj V))).subschemeι,
       inferInstance, by
-        rw [Scheme.IdealSheafData.range_subschemeι,
-          Scheme.IdealSheafData.coe_support_vanishingIdeal]
+        rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι,
+          AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
         rfl⟩
   have := hiCI
   obtain ⟨U, hU⟩ : ∃ U : ((BigFppfOver.toScheme B S hS).obj V).Opens,
       (U : Set ((BigFppfOver.toScheme B S hS).obj V)) = (Set.range i.base)ᶜ :=
     ⟨⟨(Set.range i.base)ᶜ, by rw [hirange]; exact hWs.isOpen_compl⟩, rfl⟩
   obtain ⟨wU, hwU⟩ := hdict (monoSiteObj B S hS U.ι) (monoSiteHom B S hS U.ι)
-    (hout _ _ ((Scheme.Opens.range_ι U).trans_subset (by rw [hU, hirange])))
+    (hout _ _ ((AlgebraicGeometry.Scheme.Opens.range_ι U).trans_subset (by rw [hU, hirange])))
   have hthick : ∀ n : ℕ, ∃ τ : Stacks.Thickenings.nthOrderInfinitesimalNeighbourhood i n ⟶
       (BigFppfOver.toScheme B S hS).obj E,
       τ ≫ (BigFppfOver.toScheme B S hS).map e = Stacks.Thickenings.nthOrderToBase i n := by
     intro n
     have hmn : Mono (Stacks.Thickenings.nthOrderToBase i n) := by
       have heq : Stacks.Thickenings.nthOrderToBase i n =
-          (Scheme.Hom.ker (Scheme.Hom.liftCoborder i) ^ (n + 1)).subschemeι ≫
-            (Scheme.Hom.coborderRange i).ι := rfl
+          (AlgebraicGeometry.Scheme.Hom.ker (AlgebraicGeometry.Scheme.Hom.liftCoborder i) ^ (n + 1)).subschemeι ≫
+            (AlgebraicGeometry.Scheme.Hom.coborderRange i).ι := rfl
       rw [heq]
       infer_instance
     obtain ⟨w, hw⟩ := hdict (monoSiteObj B S hS (Stacks.Thickenings.nthOrderToBase i n))
@@ -368,8 +370,8 @@ induced morphisms of completions `a_{/T}, b_{/T} : X_{/T} ⟶ Y_{/T'}` agree, th
 theorem eq_of_eq_on_compl_of_completionSubfunctorMap_eq
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
-    (hXnoeth : HasEtaleLocalProperty B S hS X (fun V : Scheme.{u} => IsLocallyNoetherian V))
-    (_hYnoeth : HasEtaleLocalProperty B S hS Y (fun V : Scheme.{u} => IsLocallyNoetherian V))
+    (hXnoeth : HasEtaleLocalProperty B S hS X (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
+    (_hYnoeth : HasEtaleLocalProperty B S hS Y (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     {T : Set (points B S hS X)} (hT : IsClosed T)
     {T' : Set (points B S hS Y)} (_hT' : IsClosed T')
     (a b : X ⟶ Y)
@@ -380,7 +382,7 @@ theorem eq_of_eq_on_compl_of_completionSubfunctorMap_eq
       completionSubfunctorMap B S hS b T T' hb) :
     a = b := by
   obtain ⟨V, p, hsurj, hetale, hVnoeth⟩ := hXnoeth
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) := hVnoeth
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) := hVnoeth
   refine hom_ext_of_etale_atlas B S hS hX.isSheaf hY.isSheaf p hsurj hetale ?_
   obtain ⟨Ws, hWsmem, hWsclosed⟩ :
       ∃ Ws : Set ((BigFppfOver.toScheme B S hS).obj V),
@@ -419,3 +421,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

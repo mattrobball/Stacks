@@ -75,17 +75,19 @@ of that theorem — which is why the uniqueness clause does not need it either.
 * [Stacks Project, Tag 04D0](https://stacks.math.columbia.edu/tag/04D0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.Space
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {Bas : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS Bas)
   (U₀ : ClosedSubspaces C S hS G.objects.obj)
   (hU₀ : IsFirstOrderThickening C S hS G.objects U₀.val)
@@ -136,3 +138,4 @@ theorem infinitesimalSectionDiff_eq_zero_iff (δ₁ δ₂ : InfinitesimalSection
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

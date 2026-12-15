@@ -51,15 +51,17 @@ the proof of Stacks 0DEL does:
   small étale site vanishes in positive degrees.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.CechSite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.CechSite
 
 universe x u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V : BigFppfOver B S hS} (e : F ≅ yoneda.obj V)
   (T : ThickeningTower ((BigFppfOver.toScheme B S hS).obj V))
 
@@ -99,7 +101,7 @@ theorem AffineEtale.jointlySurjective_of_isCovering {X : AffineEtale B S hS F}
     ∀ x : (AffineEtale.toScheme B S hS F).obj X, ∃ i,
       ∃ y : (AffineEtale.toScheme B S hS F).obj (E.X i),
         (AffineEtale.toScheme B S hS F).map (E.f i) y = x := by
-  have hcov := (Scheme.presieve₀_mem_precoverage_iff
+  have hcov := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff
     ((E.map (AffineEtale.toSchemes B S hS F)).map B.inclusion)).mp hE.1.2
   exact fun x ↦ hcov.1 x
 
@@ -150,7 +152,7 @@ end Coverings
 
 /-- The abelian presheaf `W ↦ Γ(Wₙ, 𝒪)`, read through the small étale site of the stage `Xₙ`. -/
 noncomputable abbrev towerSections (n : ℕ) : (AffineEtale B S hS F)ᵒᵖ ⥤ AddCommGrpCat.{u} :=
-  (towerLift e T n).op ⋙ ((Scheme.Etale.forget (T.stage.obj n)).op ⋙
+  (towerLift e T n).op ⋙ ((AlgebraicGeometry.Scheme.Etale.forget (T.stage.obj n)).op ⋙
     globalFunctionsAddPresheaf (T.stage.obj n))
 
 /-- **The lift of a finite covering is a standard étale covering.** -/
@@ -166,7 +168,7 @@ theorem isSmallEtaleStandardCovering_map_towerLift (n : ℕ) {W : AffineEtale B 
     obtain ⟨i, y, hy⟩ := T.lift_jointlySurjective n
       (fun i ↦ (representedAffineChartEtale e).map (E.f i)) (fun x ↦ hsurj x) x
     exact Set.mem_iUnion.mpr ⟨i, y, hy⟩
-  · exact inferInstanceAs (Etale ((towerLift e T n).map (E.f i)).left)
+  · exact inferInstanceAs (AlgebraicGeometry.Etale ((towerLift e T n).map (E.f i)).left)
 
 /-- Vanishing of Čech cohomology transports along an isomorphism of coefficient presheaves. -/
 private theorem isZero_cechCohomology_of_iso {C : Type*} [Category C] {A : Type*} [Category A]
@@ -191,12 +193,12 @@ theorem isZero_cechCohomology_towerSections (n : ℕ) {W : AffineEtale B S hS F}
     IsZero (cechCohomology E (towerSections e T n) p) := by
   let L := towerLift e T n
   let I : (T.stage.obj n).Etaleᵒᵖ ⥤ AddCommGrpCat.{u} :=
-    (Scheme.Etale.forget (T.stage.obj n)).op ⋙ globalFunctionsAddPresheaf (T.stage.obj n)
+    (AlgebraicGeometry.Scheme.Etale.forget (T.stage.obj n)).op ⋙ globalFunctionsAddPresheaf (T.stage.obj n)
   have h₀ := isZero_cechCohomology_succ_quasiCoherentPresheaf_smallEtale (T.stage.obj n)
     (Scheme.unitModule (T.stage.obj n)) (E.map L)
     (isSmallEtaleStandardCovering_map_towerLift e T n E hfin hsurj) p hp
   have h₁ : IsZero (cechCohomology (E.map L) I p) :=
-    isZero_cechCohomology_of_iso (Functor.isoWhiskerLeft (Scheme.Etale.forget (T.stage.obj n)).op
+    isZero_cechCohomology_of_iso (Functor.isoWhiskerLeft (AlgebraicGeometry.Scheme.Etale.forget (T.stage.obj n)).op
       (quasiCoherentPresheafUnitIso (T.stage.obj n))) h₀
   have hcomp : ∀ (q : ℕ) (i : Fin (q + 1) → E.I₀), IsIso (cechProductMapOfFunctor L E q i) := by
     intro q i
@@ -353,12 +355,12 @@ noncomputable def isTerminalRepresentedTerminalChart : IsTerminal (representedTe
 
 /-- The terminal chart, as an affine chart when `V` is affine. -/
 noncomputable def representedTerminalAffineChart
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) : AffineEtale B S hS F :=
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) : AffineEtale B S hS F :=
   ⟨representedTerminalChart e, hV⟩
 
 /-- The terminal chart is a terminal object of the affine étale site. -/
 noncomputable def isTerminalRepresentedTerminalAffineChart
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
     IsTerminal (representedTerminalAffineChart e hV) :=
   IsTerminal.ofUniqueHom
     (fun W ↦ ObjectProperty.homMk ((isTerminalRepresentedTerminalChart e).from W.obj))
@@ -372,7 +374,7 @@ cofinal and stable under fibre products, with the Čech vanishing of
 `AlgebraicGeometry.Space.isZero_cechCohomology_towerStructureSheafAffine`, read at the terminal
 chart. -/
 theorem subsingleton_sheafH_towerStructureSheafAffine (hF : IsAlgebraicSpace B S hS F)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     [HasExt.{x} (Sheaf (AffineEtale.topology B S hS F) AddCommGrpCat.{u + 1})]
     (p : ℕ) (hp : 0 < p) :
     Subsingleton (Sheaf.H
@@ -438,7 +440,7 @@ terminal object (Stacks 04JS), so the two have the same cohomology, and on the a
 the cohomology vanishes by
 `AlgebraicGeometry.Space.subsingleton_sheafH_towerStructureSheafAffine`. -/
 theorem subsingleton_sheafH_towerStructureSheaf (hF : IsAlgebraicSpace B S hS F)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     [HasExt.{x} (Sheaf (SmallEtale.topology B S hS F) AddCommGrpCat.{u + 1})]
     (p : ℕ) (hp : 0 < p) :
     Subsingleton (Sheaf.H
@@ -465,3 +467,4 @@ theorem subsingleton_sheafH_towerStructureSheaf (hF : IsAlgebraicSpace B S hS F)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

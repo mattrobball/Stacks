@@ -52,6 +52,7 @@ descend to a stage of the diagram.
 * [Stacks Project, Tag 0CN8](https://stacks.math.columbia.edu/tag/0CN8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -59,13 +60,14 @@ open CategoryTheory CategoryTheory.Limits
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A filtered colimit of commutative `A`-algebras is computed on the underlying rings. -/
 noncomputable def isColimit_forget₂_commRingCat
     (A : Type u) [CommRing A] {J : Type v} [Category.{w} J] [IsFiltered J]
-    (F : Functor J (CommAlgCat.{u} A)) (c : Cocone F) (hc : IsColimit c) :
+    (F : CategoryTheory.Functor J (CommAlgCat.{u} A)) (c : Cocone F) (hc : IsColimit c) :
     IsColimit ((forget₂ (CommAlgCat.{u} A) CommRingCat).mapCocone c) := by
-  have : IsConnected J := IsFiltered.isConnected J
+  have : CategoryTheory.IsConnected J := IsFiltered.isConnected J
   have : PreservesColimitsOfShape J (forget₂ (CommAlgCat.{u} A) CommRingCat) := by
     change PreservesColimitsOfShape J
       ((commAlgCatEquivUnder (CommRingCat.of A)).functor ⋙ Under.forget (CommRingCat.of A))
@@ -74,7 +76,7 @@ noncomputable def isColimit_forget₂_commRingCat
 
 /-- Every element of a filtered colimit of commutative `A`-algebras comes from some stage. -/
 lemma exists_rep_of_isColimit_commAlgCat (A : Type u) [CommRing A] {J : Type v}
-    [Category.{w} J] [IsFiltered J] {F : Functor J (CommAlgCat.{u} A)} {c : Cocone F}
+    [Category.{w} J] [IsFiltered J] {F : CategoryTheory.Functor J (CommAlgCat.{u} A)} {c : Cocone F}
     (hc : IsColimit c) (b : c.pt) : ∃ i y, (c.ι.app i).hom y = b := by
   have : Nonempty J := IsFiltered.nonempty
   have hw {i j : J} (g : i ⟶ j) (y : F.obj i) :
@@ -115,7 +117,7 @@ lemma exists_rep_of_isColimit_commAlgCat (A : Type u) [CommRing A] {J : Type v}
 closure of `A` in it, by the cocone into that integral closure. -/
 lemma colimit_algebra_isIntegral (A : Type u) [CommRing A]
     {J : Type v} [Category.{w} J] [IsFiltered J]
-    (F : Functor J (CommAlgCat.{u} A)) (c : Cocone F) (hc : IsColimit c)
+    (F : CategoryTheory.Functor J (CommAlgCat.{u} A)) (c : Cocone F) (hc : IsColimit c)
     (h : ∀ j, Algebra.IsIntegral A (F.obj j)) : Algebra.IsIntegral A c.pt :=
   Algebra.isIntegral_def.mpr fun x => by
     obtain ⟨j, y, rfl⟩ := exists_rep_of_isColimit_commAlgCat A hc x
@@ -126,28 +128,28 @@ lemma colimit_algebra_isIntegral (A : Type u) [CommRing A]
 @[stacks 0CN8 "universally_closed"]
 lemma universallyClosed_specMap_of_isColimit
     (A : Type u) [CommRing A] {J : Type v} [Category.{w} J] [IsFiltered J]
-    (F : Functor J (CommAlgCat.{u} A)) (c : Cocone F) (hc : IsColimit c)
-    (h : ∀ j, UniversallyClosed
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (F.obj j))).op)) :
-    UniversallyClosed
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A c.pt)).op) := by
+    (F : CategoryTheory.Functor J (CommAlgCat.{u} A)) (c : Cocone F) (hc : IsColimit c)
+    (h : ∀ j, AlgebraicGeometry.UniversallyClosed
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (F.obj j))).op)) :
+    AlgebraicGeometry.UniversallyClosed
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A c.pt)).op) := by
   have hstage (j : J) : Algebra.IsIntegral A (F.obj j) :=
-    algebraMap_isIntegral_iff.mp (IsIntegralHom.SpecMap_iff.mp
-      (IsIntegralHom.iff_universallyClosed_and_isAffineHom.mpr ⟨h j, inferInstance⟩))
-  exact (IsIntegralHom.iff_universallyClosed_and_isAffineHom.mp
-    (IsIntegralHom.SpecMap_iff.mpr (algebraMap_isIntegral_iff.mpr
+    algebraMap_isIntegral_iff.mp (AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mp
+      (AlgebraicGeometry.IsIntegralHom.iff_universallyClosed_and_isAffineHom.mpr ⟨h j, inferInstance⟩))
+  exact (AlgebraicGeometry.IsIntegralHom.iff_universallyClosed_and_isAffineHom.mp
+    (AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mpr (algebraMap_isIntegral_iff.mpr
       (colimit_algebra_isIntegral A F c hc hstage)))).1
 
 /-- The spectrum of an `A`-algebra map commutes with the structure maps to `Spec A`. -/
 private lemma specMap_algHom_comp_specMap_algebraMap {A R S : Type u} [CommRing A] [CommRing R]
     [CommRing S] [Algebra A R] [Algebra A S] (φ : R →ₐ[A] S) :
-    Scheme.Spec.map (CommRingCat.ofHom φ.toRingHom).op ≫
-        Scheme.Spec.map (CommRingCat.ofHom (algebraMap A R)).op =
-      Scheme.Spec.map (CommRingCat.ofHom (algebraMap A S)).op := by
-  change Spec.map (CommRingCat.ofHom φ.toRingHom) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap A R)) =
-    Spec.map (CommRingCat.ofHom (algebraMap A S))
-  rw [← Spec.map_comp]
+    AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom φ.toRingHom).op ≫
+        AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A R)).op =
+      AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A S)).op := by
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.toRingHom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A R)) =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A S))
+  rw [← AlgebraicGeometry.Spec.map_comp]
   congr 1
   ext a
   exact φ.commutes a
@@ -158,61 +160,61 @@ private lemma specMap_algHom_comp_specMap_algebraMap {A R S : Type u} [CommRing 
 @[stacks 0CN8 "closed_injective"]
 lemma universallyInjective_specMap_of_isColimit
     (A : Type u) [CommRing A] {J : Type v} [Category.{w} J] [IsFiltered J]
-    (F : Functor J (CommAlgCat.{u} A)) (c : Cocone F) (hc : IsColimit c)
-    (h : ∀ j, UniversallyInjective
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (F.obj j))).op)) :
-    UniversallyInjective
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A c.pt)).op) := by
-  apply ((tfae_universallyInjective
-    (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A c.pt)).op)).out 2 1).mp
+    (F : CategoryTheory.Functor J (CommAlgCat.{u} A)) (c : Cocone F) (hc : IsColimit c)
+    (h : ∀ j, AlgebraicGeometry.UniversallyInjective
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (F.obj j))).op)) :
+    AlgebraicGeometry.UniversallyInjective
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A c.pt)).op) := by
+  apply ((AlgebraicGeometry.tfae_universallyInjective
+    (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A c.pt)).op)).out 2 1).mp
   intro K _ g₁ g₂ hg
-  apply (Spec.homEquiv).injective
+  apply (AlgebraicGeometry.Spec.homEquiv).injective
   refine (isColimit_forget₂_commRingCat A F c hc).hom_ext fun j => ?_
-  apply (Spec.homEquiv).symm.injective
-  simp only [Spec.homEquiv_symm_apply, Spec.homEquiv_apply, Spec.map_comp,
-    Spec.map_preimage]
-  change g₁ ≫ Scheme.Spec.map (CommRingCat.ofHom (c.ι.app j).hom.toRingHom).op =
-    g₂ ≫ Scheme.Spec.map (CommRingCat.ofHom (c.ι.app j).hom.toRingHom).op
-  have hj := ((tfae_universallyInjective
-    (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (F.obj j))).op)).out 1 2).mp (h j)
+  apply (AlgebraicGeometry.Spec.homEquiv).symm.injective
+  simp only [AlgebraicGeometry.Spec.homEquiv_symm_apply, AlgebraicGeometry.Spec.homEquiv_apply, AlgebraicGeometry.Spec.map_comp,
+    AlgebraicGeometry.Spec.map_preimage]
+  change g₁ ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (c.ι.app j).hom.toRingHom).op =
+    g₂ ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (c.ι.app j).hom.toRingHom).op
+  have hj := ((AlgebraicGeometry.tfae_universallyInjective
+    (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (F.obj j))).op)).out 1 2).mp (h j)
   exact hj K (by simpa only [Category.assoc, specMap_algHom_comp_specMap_algebraMap] using hg)
 
 /-- If `Spec R → Spec A` is universally injective, any two `A`-algebra maps from `R` to a field
 agree. -/
 lemma algHom_eq_of_universallyInjective {A R K : Type u} [CommRing A] [CommRing R]
     [Algebra A R] [Field K] [Algebra A K]
-    (h : UniversallyInjective (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A R)).op))
+    (h : AlgebraicGeometry.UniversallyInjective (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A R)).op))
     (φ₁ φ₂ : R →ₐ[A] K) : φ₁ = φ₂ := by
-  have hinj := ((tfae_universallyInjective
-    (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A R)).op)).out 1 2).mp h
-  have hspec : Scheme.Spec.map ((CommRingCat.ofHom φ₁.toRingHom).op) =
-      Scheme.Spec.map ((CommRingCat.ofHom φ₂.toRingHom).op) :=
+  have hinj := ((AlgebraicGeometry.tfae_universallyInjective
+    (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A R)).op)).out 1 2).mp h
+  have hspec : AlgebraicGeometry.Scheme.Spec.map ((CommRingCat.ofHom φ₁.toRingHom).op) =
+      AlgebraicGeometry.Scheme.Spec.map ((CommRingCat.ofHom φ₂.toRingHom).op) :=
     hinj K <| (specMap_algHom_comp_specMap_algebraMap φ₁).trans
       (specMap_algHom_comp_specMap_algebraMap φ₂).symm
   exact AlgHom.toRingHom_injective
-    (congrArg CommRingCat.Hom.hom ((Spec.homEquiv).symm.injective hspec))
+    (congrArg CommRingCat.Hom.hom ((AlgebraicGeometry.Spec.homEquiv).symm.injective hspec))
 
 /-- If every stage of a filtered colimit of `A`-algebras has universally homeomorphic spectrum
 morphism to `Spec A`, then every prime of `A` contains the kernel of `A → colim`. -/
 lemma ker_algebraMap_le_of_isColimit
     (A : Type u) [CommRing A] {J : Type v} [Category.{w} J] [IsFiltered J]
-    (F : Functor J (CommAlgCat.{u} A)) (c : Cocone F) (hc : IsColimit c)
+    (F : CategoryTheory.Functor J (CommAlgCat.{u} A)) (c : Cocone F) (hc : IsColimit c)
     (h : ∀ j, UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (F.obj j))).op))
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (F.obj j))).op))
     (p : PrimeSpectrum A) : RingHom.ker (algebraMap A c.pt) ≤ p.asIdeal := by
   classical
   have hstage (j : J) := (universalHomeomorphism_iff_integral_universallyInjective_surjective
-    (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (F.obj j))).op)).mp (h j)
+    (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (F.obj j))).op)).mp (h j)
   let Ω := AlgebraicClosure p.asIdeal.ResidueField
   let q (j : J) : PrimeSpectrum (F.obj j) :=
-    Classical.choose ((surjective_iff _).mp (hstage j).2.2 p)
+    Classical.choose ((AlgebraicGeometry.surjective_iff _).mp (hstage j).2.2 p)
   have hq (j : J) : (q j).comap (algebraMap A (F.obj j)) = p :=
-    Classical.choose_spec ((surjective_iff _).mp (hstage j).2.2 p)
+    Classical.choose_spec ((AlgebraicGeometry.surjective_iff _).mp (hstage j).2.2 p)
   have hq' (j : J) : p.asIdeal = (q j).asIdeal.comap (algebraMap A (F.obj j)) := by
     rw [← hq j, PrimeSpectrum.comap_asIdeal]
   let μ (j : J) : F.obj j →ₐ[A] Ω := by
     have : Algebra.IsIntegral A (F.obj j) :=
-      algebraMap_isIntegral_iff.mp (IsIntegralHom.SpecMap_iff.mp (hstage j).1)
+      algebraMap_isIntegral_iff.mp (AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mp (hstage j).1)
     have : (q j).asIdeal.LiesOver p.asIdeal := (Ideal.liesOver_iff _ _).2 (hq' j)
     let : Algebra (Localization.AtPrime p.asIdeal)
         (Localization.AtPrime (q j).asIdeal) :=
@@ -255,39 +257,39 @@ lemma ker_algebraMap_le_of_isColimit
 @[stacks 0CN8 "universal_homeomorphism"]
 lemma universalHomeomorphism_specMap_of_isColimit
     (A : Type u) [CommRing A] {J : Type v} [Category.{w} J] [IsFiltered J]
-    (F : Functor J (CommAlgCat.{u} A)) (c : Cocone F) (hc : IsColimit c)
+    (F : CategoryTheory.Functor J (CommAlgCat.{u} A)) (c : Cocone F) (hc : IsColimit c)
     (h : ∀ j, UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (F.obj j))).op)) :
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (F.obj j))).op)) :
     UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A c.pt)).op) := by
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A c.pt)).op) := by
   classical
-  let f := Scheme.Spec.map (CommRingCat.ofHom (algebraMap A c.pt)).op
+  let f := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A c.pt)).op
   have hstage (j : J) := (universalHomeomorphism_iff_integral_universallyInjective_surjective
-    (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (F.obj j))).op)).mp (h j)
+    (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (F.obj j))).op)).mp (h j)
   have hcolim : Algebra.IsIntegral A c.pt := colimit_algebra_isIntegral A F c hc fun j =>
-    algebraMap_isIntegral_iff.mp (IsIntegralHom.SpecMap_iff.mp (hstage j).1)
-  have hsurj : Surjective f := by
-    rw [surjective_iff]
+    algebraMap_isIntegral_iff.mp (AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mp (hstage j).1)
+  have hsurj : AlgebraicGeometry.Surjective f := by
+    rw [AlgebraicGeometry.surjective_iff]
     change Function.Surjective (PrimeSpectrum.comap (algebraMap A c.pt))
     intro p
     obtain ⟨Q, _, hQ, hQcomap⟩ := Ideal.exists_ideal_over_prime_of_isIntegral p.asIdeal
       (⊥ : Ideal c.pt) (ker_algebraMap_le_of_isColimit A F c hc h p)
     exact ⟨⟨Q, hQ⟩, PrimeSpectrum.ext hQcomap⟩
   exact (universalHomeomorphism_iff_integral_universallyInjective_surjective f).mpr
-    ⟨IsIntegralHom.SpecMap_iff.mpr (algebraMap_isIntegral_iff.mpr hcolim),
+    ⟨AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mpr (algebraMap_isIntegral_iff.mpr hcolim),
       universallyInjective_specMap_of_isColimit A F c hc fun j => (hstage j).2.1, hsurj⟩
 
 /-- The residue-field map of `φ` at `y`, with source any prime equal to the contraction of `y`,
 is an isomorphism as soon as the residue-field map of `Spec.map φ` at `y` is. -/
-lemma isIso_idealResidueFieldMap_of_eq_comap {R S : CommRingCat.{u}} (φ : R ⟶ S) (y : Spec S)
+lemma isIso_idealResidueFieldMap_of_eq_comap {R S : CommRingCat.{u}} (φ : R ⟶ S) (y : AlgebraicGeometry.Spec S)
     (P : Ideal R) [P.IsPrime] (hP : P = y.asIdeal.comap φ.hom)
-    (h : IsIso ((Spec.map φ).residueFieldMap y)) :
+    (h : IsIso ((AlgebraicGeometry.Spec.map φ).residueFieldMap y)) :
     IsIso (CommRingCat.ofHom (Ideal.ResidueField.map P y.asIdeal φ.hom hP)) := by
-  have : (Spec.map φ y).asIdeal.IsPrime := (Spec.map φ y).isPrime
-  have hr : (Spec.map φ y).asIdeal = y.asIdeal.comap φ.hom := by
-    simpa only [Spec.map_apply] using PrimeSpectrum.comap_asIdeal φ.hom y
-  have hPr : P = (Spec.map φ y).asIdeal := hP.trans hr.symm
-  have hPr' : P = (Spec.map φ y).asIdeal.comap (RingHom.id R) := by simpa using hPr
+  have : (AlgebraicGeometry.Spec.map φ y).asIdeal.IsPrime := (AlgebraicGeometry.Spec.map φ y).isPrime
+  have hr : (AlgebraicGeometry.Spec.map φ y).asIdeal = y.asIdeal.comap φ.hom := by
+    simpa only [AlgebraicGeometry.Spec.map_apply] using PrimeSpectrum.comap_asIdeal φ.hom y
+  have hPr : P = (AlgebraicGeometry.Spec.map φ y).asIdeal := hP.trans hr.symm
+  have hPr' : P = (AlgebraicGeometry.Spec.map φ y).asIdeal.comap (RingHom.id R) := by simpa using hPr
   have hcomp : CommRingCat.ofHom (Ideal.ResidueField.map P y.asIdeal φ.hom hP) =
       CommRingCat.ofHom (Ideal.ResidueField.map P _ (RingHom.id R) hPr') ≫
         CommRingCat.ofHom (Ideal.ResidueField.map _ y.asIdeal φ.hom hr) := by
@@ -359,11 +361,11 @@ lemma isIso_residueFieldMap_specMap_of_colimitPresentation
     {A : Type u} [CommRing A] {J : Type v} [Category.{w} J] [IsFiltered J]
     {B : CommAlgCat.{u} A} (pres : ColimitPresentation J B)
     (hresidue : ∀ i x, IsIso
-      ((Scheme.Spec.map (CommRingCat.ofHom
+      ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom
         (algebraMap A ↥(pres.diag.obj i))).op).residueFieldMap x)) :
     ∀ x, IsIso
-      ((Scheme.Spec.map (CommRingCat.ofHom (algebraMap A ↥B)).op).residueFieldMap x) := by
-  rintro (q : Spec (CommRingCat.of ↥B))
+      ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A ↥B)).op).residueFieldMap x) := by
+  rintro (q : AlgebraicGeometry.Spec (CommRingCat.of ↥B))
   let F := pres.diag ⋙ forget₂ (CommAlgCat.{u} A) CommRingCat
   let c := (forget₂ (CommAlgCat.{u} A) CommRingCat).mapCocone pres.cocone
   let hc := isColimit_forget₂_commRingCat A pres.diag pres.cocone pres.isColimit
@@ -373,11 +375,11 @@ lemma isIso_residueFieldMap_specMap_of_colimitPresentation
     CommRingCat.ofHom (algebraMap A ↥(pres.diag.obj i))
   let ti (i : J) : F.obj i ⟶ CommRingCat.of ↥B :=
     (forget₂ (CommAlgCat.{u} A) CommRingCat).map (pres.ι.app i)
-  let qi (i : J) : Spec (F.obj i) := Spec.map (ti i) q
+  let qi (i : J) : AlgebraicGeometry.Spec (F.obj i) := AlgebraicGeometry.Spec.map (ti i) q
   have hfac (i : J) : (ti i).hom.comp (fi i).hom = f.hom :=
     RingHom.ext (pres.ι.app i).hom.commutes
-  let pI := (Spec.map f q).asIdeal
-  have : pI.IsPrime := (Spec.map f q).isPrime
+  let pI := (AlgebraicGeometry.Spec.map f q).asIdeal
+  have : pI.IsPrime := (AlgebraicGeometry.Spec.map f q).isPrime
   have hfI : pI = q.asIdeal.comap f.hom := PrimeSpectrum.comap_asIdeal f.hom q
   have htiI (i : J) : (qi i).asIdeal = q.asIdeal.comap (ti i).hom :=
     PrimeSpectrum.comap_asIdeal (ti i).hom q
@@ -411,7 +413,7 @@ lemma isIso_residueFieldMap_specMap_of_colimitPresentation
     change Ideal.ResidueField.map pI q.asIdeal f.hom hfI ((ti i ≫ L).hom y) = _
     rw [hL i]
     exact hℓ i y
-  change IsIso ((Spec.map f).residueFieldMap q)
+  change IsIso ((AlgebraicGeometry.Spec.map f).residueFieldMap q)
   exact specResidueFieldMap_isIso_of_idealResidueFieldMap f q
     ((ConcreteCategory.isIso_iff_bijective _).2
       (bijective_residueFieldMap_of_comp_eq f.hom pI q.asIdeal hfI L.hom hker hLm))
@@ -419,3 +421,4 @@ lemma isIso_residueFieldMap_specMap_of_colimitPresentation
 end AlgebraicGeometry
 
 end
+end Stacks

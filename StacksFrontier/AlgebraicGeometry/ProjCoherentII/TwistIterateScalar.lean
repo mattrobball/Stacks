@@ -69,7 +69,7 @@ reassociated, which is `mul_assoc` in the localized fibre at each point.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
-open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistSheafOfModules
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistSheafOfModules
   degreeSection multiplyTwistSections multiplyTwistSections_apply
   pureTensorSection pureTensorSection_hom_ext tensorSheafMap_pureTensorSection
   tensorProductBraiding_pureTensorSection twistSheafMultiplicationMap

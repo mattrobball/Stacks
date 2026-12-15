@@ -41,13 +41,15 @@ hypotheses; they are supplied in
 * [Stacks Project, Tag 0E6K](https://stacks.math.columbia.edu/tag/0E6K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -80,14 +82,14 @@ section OverField
 variable
     (hpush : ∀ X : CurveFamily B hZ, CurveFamily.HasBijectiveGlobalFunctionsOnFieldFibres B hZ X →
       HasUniversallyBijectiveGlobalFunctions B hZ X)
-    (hsch : ∀ (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-      [LocallyOfFiniteType (X ↘ Spec (.of k))],
-      IsAtWorstNodalOfRelativeDimensionOne (X ↘ Spec (.of k)) ↔
+    (hsch : ∀ (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+      [AlgebraicGeometry.LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))],
+      IsAtWorstNodalOfRelativeDimensionOne (X ↘ AlgebraicGeometry.Spec (.of k)) ↔
         (Stacks.Curves.HasAtWorstNodalSingularities k X ∧ TopologicalSpace.Equidimensional X ∧
           ∀ Z ∈ irreducibleComponents X, topologicalKrullDim Z = (1 : WithBot ℕ∞)))
     (hrk : ∀ (k : Type u) [Field k] {T W : BigFppfOver B integerBase hZ} (p : T ⟶ W)
-      (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-      (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map p))
+      (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+      (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map p))
       (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1),
       IsH01CurveFamily B hZ (curveFamilyOverFieldOfProper B hZ p k hW hproper hdim) →
       RingedSite.IsFiniteLocallyFreeOfRank
@@ -110,10 +112,10 @@ input `hrk` is that for a family in `Curves^{h0,1}` the module `R¹f_*𝒪_X` ov
 locally free of rank the genus `dim_k H¹(X, 𝒪_X)` (Stacks 0BY7). -/
 theorem isPrestableGenusCurveFamily_curveFamilyOverFieldOfProper_iff_of (g : ℕ)
     (k : Type u) [Field k] {T W : BigFppfOver B integerBase hZ} (p : T ⟶ W)
-    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map p))
+    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map p))
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1) :
-    letI : ((BigFppfOver.toScheme B integerBase hZ).obj T).Over (Spec (.of k)) :=
+    letI : ((BigFppfOver.toScheme B integerBase hZ).obj T).Over (AlgebraicGeometry.Spec (.of k)) :=
       ⟨(BigFppfOver.toScheme B integerBase hZ).map p ≫ eqToHom hW⟩
     IsPrestableGenusCurveFamily B hZ g (curveFamilyOverFieldOfProper B hZ p k hW hproper hdim) ↔
       (Stacks.Curves.HasAtWorstNodalSingularities k
@@ -148,3 +150,4 @@ end OverField
 end AlgebraicGeometry
 
 end
+end Stacks

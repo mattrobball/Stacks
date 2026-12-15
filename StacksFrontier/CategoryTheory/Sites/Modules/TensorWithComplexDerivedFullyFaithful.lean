@@ -77,16 +77,18 @@ Tag 0FQE.
   the dévissage.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open DifferentialGradedModule
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 universe w v₁ v₂ u₁ u₂
 
@@ -94,8 +96,8 @@ section Devissage
 
 variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
   [HasZeroObject C] [HasZeroObject D] [Preadditive C] [Preadditive D]
-  [HasShift C ℤ] [HasShift D ℤ] [∀ n : ℤ, (shiftFunctor C n).Additive]
-  [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated C] [Pretriangulated D]
+  [HasShift C ℤ] [HasShift D ℤ] [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [Pretriangulated C] [Pretriangulated D]
   [HasCoproducts.{w} D] {F : D ⥤ C} {G : C ⥤ D}
 
 /-- **The unit of an adjunction is invertible when the source admits a dévissage to the shifts of
@@ -113,7 +115,7 @@ Then the unit of the adjunction is an isomorphism. -/
 theorem isIso_unit_of_devissage (adj : F ⊣ G)
     [F.CommShift ℤ] [G.CommShift ℤ] [adj.CommShift ℤ] [F.IsTriangulated] [G.IsTriangulated]
     [∀ ι : Type w, PreservesColimitsOfShape (Discrete ι) G]
-    {E : D} (hgen : (ObjectProperty.singleton E).IsWeakTriangulatedGenerator)
+    {E : D} (hgen : (ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E)))
     (hbij : ∀ n : ℤ, Function.Bijective (fun f : E ⟶ E⟦n⟧ => F.map f))
     (hdev : ∀ T : D → Prop,
       (∀ {ι : Type w} (Z : ι → D), (∀ i, T (Z i)) → T (∐ Z)) →
@@ -123,9 +125,9 @@ theorem isIso_unit_of_devissage (adj : F ⊣ G)
       (∀ k : ℤ, T (E⟦k⟧)) → ∀ M : D, T M) :
     IsIso adj.unit := by
   have key : ∀ M : D, IsIso (adj.unit.app M) :=
-    hdev (fun M => IsIso (adj.unit.app M)) (fun {_} Z hZ => adj.isIso_unit_app_sigma Z hZ)
-      (fun Δ hΔ => adj.isIso_unit_app_of_mem_distTriang Δ hΔ)
-      (fun k => adj.isIso_unit_app_shift_of_bijective_map hgen hbij k)
+    hdev (fun M => IsIso (adj.unit.app M)) (fun {_} Z hZ => (isIso_unit_app_sigma adj Z hZ))
+      (fun Δ hΔ => (isIso_unit_app_of_mem_distTriang adj Δ hΔ))
+      (fun k => (isIso_unit_app_shift_of_bijective_map adj hgen hbij k))
   exact NatIso.isIso_of_isIso_app _
 
 /-- **A left adjoint is fully faithful when the source admits a dévissage to the shifts of a weak
@@ -134,7 +136,7 @@ generator on which it is bijective on morphisms.** Under the hypotheses of
 def fullyFaithfulL_of_devissage (adj : F ⊣ G)
     [F.CommShift ℤ] [G.CommShift ℤ] [adj.CommShift ℤ] [F.IsTriangulated] [G.IsTriangulated]
     [∀ ι : Type w, PreservesColimitsOfShape (Discrete ι) G]
-    {E : D} (hgen : (ObjectProperty.singleton E).IsWeakTriangulatedGenerator)
+    {E : D} (hgen : (ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E)))
     (hbij : ∀ n : ℤ, Function.Bijective (fun f : E ⟶ E⟦n⟧ => F.map f))
     (hdev : ∀ T : D → Prop,
       (∀ {ι : Type w} (Z : ι → D), (∀ i, T (Z i)) → T (∐ Z)) →
@@ -143,7 +145,7 @@ def fullyFaithfulL_of_devissage (adj : F ⊣ G)
           (T Δ.obj₂ → T Δ.obj₃ → T Δ.obj₁)) →
       (∀ k : ℤ, T (E⟦k⟧)) → ∀ M : D, T M) :
     F.FullyFaithful :=
-  haveI := adj.isIso_unit_of_devissage hgen hbij hdev
+  haveI := (Adjunction.isIso_unit_of_devissage adj hgen hbij hdev)
   adj.fullyFaithfulLOfIsIsoUnit
 
 end Devissage
@@ -187,8 +189,8 @@ def tensorWithComplexDerived_fullyFaithful
     [G.CommShift ℤ] [G.IsTriangulated]
     (adj : tensorWithComplexDerived.{u, v, w, t, s, 0} X ℤ K ⊣ G) [adj.CommShift ℤ]
     [∀ ι : Type (max u v w t s), PreservesColimitsOfShape (Discrete ι) G]
-    (hgen : (ObjectProperty.singleton
-      (repRegularDerived.{u, v, w, t, s} X K)).IsWeakTriangulatedGenerator)
+    (hgen : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton
+      (repRegularDerived.{u, v, w, t, s} X K))))
     (hExt : ∀ n : ℤ, Function.Bijective
       (fun f : repRegularDerived.{u, v, w, t, s} X K ⟶
           (repRegularDerived.{u, v, w, t, s} X K)⟦n⟧ =>
@@ -208,8 +210,9 @@ def tensorWithComplexDerived_fullyFaithful
       ∀ M, T M) :
     (tensorWithComplexDerived.{u, v, w, t, s, 0} X ℤ K).FullyFaithful :=
   haveI := adj.isTriangulated_leftAdjoint
-  adj.fullyFaithfulL_of_devissage hgen hExt hdev
+  (CategoryTheory.Adjunction.fullyFaithfulL_of_devissage adj hgen hExt hdev)
 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

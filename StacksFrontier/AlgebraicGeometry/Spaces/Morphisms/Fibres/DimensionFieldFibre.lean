@@ -52,15 +52,17 @@ and Stacks 0A3V bounds its dimension by a natural number.
 * [Stacks Project, Tag 0D4M](https://stacks.math.columbia.edu/tag/0D4M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -105,28 +107,28 @@ dimension over a field with the absolute dimension. -/
 private theorem fiberDimension_class_eq_dimension_pullback
     (hf : IsFiniteType B S hS f) (p : FieldValuedPoint B S hS Y) :
     fiberDimension B S hS f (p.class B S hS Y) =
-      dimension B S hS (pullback (yonedaEquiv.symm p.value) f)
+      dimension B S hS (Limits.pullback (yonedaEquiv.symm p.value) f)
         (isAlgebraicSpace_pullback B S hS (yonedaEquiv.symm p.value) f
           (isAlgebraicSpace_yoneda B S hS (p.siteObject B S hS Y)) hX hY) := by
   classical
   set T := p.siteObject B S hS Y with hTdef
   set a : yoneda.obj T ⟶ Y := yonedaEquiv.symm p.value with hadef
   have hT : IsAlgebraicSpace B S hS (yoneda.obj T) := isAlgebraicSpace_yoneda B S hS T
-  have hP : IsAlgebraicSpace B S hS (pullback a f) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback a f) :=
     isAlgebraicSpace_pullback B S hS a f hT hX hY
-  have hBaseChange (w : points B S hS (pullback a f)) (e : ℕ∞) :
+  have hBaseChange (w : points B S hS (Limits.pullback a f)) (e : ℕ∞) :
       HasRelativeDimensionAt e B S hS f
-          (pointsMap B S hS (pullback a f) (pullback.snd a f) w) ↔
+          (pointsMap B S hS (Limits.pullback a f) (pullback.snd a f) w) ↔
         HasRelativeDimensionAt e B S hS (pullback.fst a f) w :=
     hasRelativeDimensionAt_iff_of_isPullback B S hS
       (IsPullback.of_hasPullback a f).flip hX hT hY hf.1 w e
-  have hPointDim (w : points B S hS (pullback a f)) (e : ℕ∞) :
+  have hPointDim (w : points B S hS (Limits.pullback a f)) (e : ℕ∞) :
       HasRelativeDimensionAt e B S hS (pullback.fst a f) w ↔
-        dimensionAtPoint B S hS (pullback a f) hP w = (e : WithBot ℕ∞) :=
+        dimensionAtPoint B S hS (Limits.pullback a f) hP w = (e : WithBot ℕ∞) :=
     relativeDimensionAt_fieldTarget_iff_dimensionAtPoint B S hS hP
       (fieldPointOfYoneda B S hS p) (pullback.fst a f) w e
-  have hover (w : points B S hS (pullback a f)) :
-      pointsMap B S hS X f (pointsMap B S hS (pullback a f) (pullback.snd a f) w) =
+  have hover (w : points B S hS (Limits.pullback a f)) :
+      pointsMap B S hS X f (pointsMap B S hS (Limits.pullback a f) (pullback.snd a f) w) =
         p.class B S hS Y := by
     rw [← pointsMap_apply_comm B S hS (pullback.condition (f := a) (g := f)) w]
     exact FieldValuedPoint.pointsMap_eq_class B S hS p _
@@ -135,12 +137,12 @@ private theorem fiberDimension_class_eq_dimension_pullback
       (isPullback_homMk_fiberProduct B S hS a f hT hX hY)
       ((fieldPointOfYoneda B S hS p).class B S hS (yoneda.obj T)) x
       ((FieldValuedPoint.pointsMap_eq_class B S hS p _).trans hx.symm)
-    have hne := dimensionAtPoint_ne_bot B S hS (pullback a f) hP w
-    refine ⟨(dimensionAtPoint B S hS (pullback a f) hP w).unbot hne, ?_, ?_⟩
+    have hne := dimensionAtPoint_ne_bot B S hS (Limits.pullback a f) hP w
+    refine ⟨(dimensionAtPoint B S hS (Limits.pullback a f) hP w).unbot hne, ?_, ?_⟩
     · rw [← hwx]
       exact (hBaseChange w _).mpr ((hPointDim w _).2 (WithBot.coe_unbot _ hne).symm)
     · rw [WithBot.coe_unbot]
-      exact le_iSup (fun z ↦ dimensionAtPoint B S hS (pullback a f) hP z) w
+      exact le_iSup (fun z ↦ dimensionAtPoint B S hS (Limits.pullback a f) hP z) w
   · obtain ⟨e, he, hed⟩ := hd _ (hover w)
     rw [(hPointDim w e).mp ((hBaseChange w e).mp he)]
     exact hed
@@ -153,39 +155,39 @@ Krull dimension of the representing scheme; that scheme is the whole of a fibre 
 morphism to the one-point affine scheme `Spec k`, so Stacks 0A3V bounds its dimension. -/
 private theorem dimension_pullback_ne_top
     (hf : IsFiniteType B S hS f) (p : FieldValuedPoint B S hS Y) :
-    dimension B S hS (pullback (yonedaEquiv.symm p.value) f)
+    dimension B S hS (Limits.pullback (yonedaEquiv.symm p.value) f)
         (isAlgebraicSpace_pullback B S hS (yonedaEquiv.symm p.value) f
           (isAlgebraicSpace_yoneda B S hS (p.siteObject B S hS Y)) hX hY) ≠ ⊤ := by
   classical
   set T := p.siteObject B S hS Y with hTdef
   set a : yoneda.obj T ⟶ Y := yonedaEquiv.symm p.value with hadef
   have hT : IsAlgebraicSpace B S hS (yoneda.obj T) := isAlgebraicSpace_yoneda B S hS T
-  have hP : IsAlgebraicSpace B S hS (pullback a f) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback a f) :=
     isAlgebraicSpace_pullback B S hS a f hT hX hY
   have hTcompact : CompactSpace ((BigFppfOver.toScheme B S hS).obj T) :=
-    inferInstanceAs (CompactSpace (Spec (CommRingCat.of p.carrier)))
-  have hTaffine : IsAffine ((BigFppfOver.toScheme B S hS).obj T) :=
-    inferInstanceAs (IsAffine (Spec (CommRingCat.of p.carrier)))
+    inferInstanceAs (CompactSpace (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))
+  have hTaffine : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))
   have hTsub : Subsingleton ((BigFppfOver.toScheme B S hS).obj T) :=
-    inferInstanceAs (Subsingleton (Spec (CommRingCat.of p.carrier)))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))
   obtain ⟨t⟩ : Nonempty ((BigFppfOver.toScheme B S hS).obj T) :=
-    ⟨(IsLocalRing.closedPoint p.carrier : Spec (CommRingCat.of p.carrier))⟩
-  have hPqc : IsQuasiCompactSpace B S hS (pullback a f) :=
+    ⟨(IsLocalRing.closedPoint p.carrier : AlgebraicGeometry.Spec (CommRingCat.of p.carrier))⟩
+  have hPqc : IsQuasiCompactSpace B S hS (Limits.pullback a f) :=
     hf.2 (yoneda.obj T) hT (isQuasiCompactSpace_yoneda_obj B S hS hTcompact) a
   obtain ⟨U, q, hUaff, hqsurj, hqet⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS
-      (pullback a f) hP).mp hPqc
+      (Limits.pullback a f) hP).mp hPqc
   have hfst : IsFiniteType B S hS (pullback.fst a f) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (P := fun ⦃F G : AlgebraicSpaces B S hS⦄ (k : F ⟶ G) ↦ IsFiniteType B S hS k.hom)
       (isPullback_homMk_fiberProduct B S hS a f hT hX hY).flip hf
   set h : U ⟶ T := yoneda.preimage (q ≫ pullback.fst a f) with hhdef
   have hmap : yoneda.map h = q ≫ pullback.fst a f := yoneda.map_preimage _
-  have hUaffine : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hUaff
-  have hloc : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map h) :=
+  have hUaffine : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hUaff
+  have hloc : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map h) :=
     hfst.1 U T q (𝟙 (yoneda.obj T)) h (presheaf_etale_of_isEtale B S hS hqet)
       (presheaf_etale_id B S hS T) (by rw [hmap, Category.comp_id])
-  have hqc : QuasiCompact ((BigFppfOver.toScheme B S hS).map h) := inferInstance
+  have hqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map h) := inferInstance
   obtain ⟨n, hn⟩ :=
     exists_topologicalKrullDim_fiber_le ((BigFppfOver.toScheme B S hS).map h)
   have hfibre : topologicalKrullDim (((BigFppfOver.toScheme B S hS).map h).fiber t) =
@@ -198,9 +200,9 @@ private theorem dimension_pullback_ne_top
       (Homeomorph.isHomeomorph ((((BigFppfOver.toScheme B S hS).map h).fiberHomeo t).trans
         ((Homeomorph.setCongr hpre).trans
           (Homeomorph.Set.univ ((BigFppfOver.toScheme B S hS).obj U)))))
-  have hbound : dimension B S hS (pullback a f) hP ≤ (n : WithBot ℕ∞) := by
+  have hbound : dimension B S hS (Limits.pullback a f) hP ≤ (n : WithBot ℕ∞) := by
     rw [← dimension_eq_of_isEtale_of_isSurjective B S hS (isAlgebraicSpace_yoneda B S hS U) hP
-        q hqet ((surjective_iff_surjective_pointsMap B S hS (pullback a f) hP U q).mp hqsurj),
+        q hqet ((surjective_iff_surjective_pointsMap B S hS (Limits.pullback a f) hP U q).mp hqsurj),
       dimension_yoneda_eq_topologicalKrullDim B S hS U, ← hfibre]
     exact hn t
   exact ne_top_of_le_ne_top (WithBot.coe_lt_coe.mpr (ENat.natCast_lt_top n)).ne hbound
@@ -212,7 +214,7 @@ fibre of `f` over `p`, and it is not `⊤`. -/
 theorem fiberDimension_eq_dimension_pullback
     (hf : IsFiniteType B S hS f) (p : FieldValuedPoint B S hS Y) :
     fiberDimension B S hS f (p.class B S hS Y) =
-      dimension B S hS (pullback (yonedaEquiv.symm p.value) f)
+      dimension B S hS (Limits.pullback (yonedaEquiv.symm p.value) f)
         (isAlgebraicSpace_pullback B S hS (yonedaEquiv.symm p.value) f
           (isAlgebraicSpace_yoneda B S hS (p.siteObject B S hS Y)) hX hY) ∧
       fiberDimension B S hS f (p.class B S hS Y) ≠ ⊤ :=
@@ -234,3 +236,4 @@ theorem fiberDimension_ne_top {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

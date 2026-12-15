@@ -45,21 +45,21 @@ variable {Ω : Type u} [Field Ω] [IsSepClosed Ω] {Y : Scheme.{u}} (g : Y ⟶ S
 sections of `F` on `Y`**, for `g : Y ⟶ Spec Ω` and `Ω` separably closed. -/
 def etaleAbelianSheafFiberRightDerivedDirectImageIsoRightDerivedΓ
     (F : Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) (n : ℕ) :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (Spec (.of Ω))
-    (((pointSmallEtale (𝟙 (Spec (.of Ω)))).ulift.{max (u + 1) v}).sheafFiber
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (Spec (.of Ω))
+    (((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) v} (pointSmallEtale (𝟙 (Spec (.of Ω)))))).sheafFiber
         (A := AddCommGrpCat.{max (u + 1) v})).obj
       (((etaleAbelianDirectImage.{u, v} g).rightDerived n).obj F) ≅
     ((Sheaf.Γ Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).rightDerived n).obj F :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (Spec (.of Ω))
-  let S := ((pointSmallEtale (𝟙 (Spec (.of Ω)))).ulift.{max (u + 1) v}).sheafFiber
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (Spec (.of Ω))
+  let S := ((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) v} (pointSmallEtale (𝟙 (Spec (.of Ω)))))).sheafFiber
     (A := AddCommGrpCat.{max (u + 1) v})
   S.mapIso (Stacks.DerivedFunctor.homologyTotalRightDerivedSingleIso
       (etaleAbelianDirectImage.{u, v} g) (etaleAbelianDerivedDirectImage.{u, v} g)
       (etaleAbelianDerivedDirectImageUnit.{u, v} g)
       Stacks.DerivedFunctor.exists_quasiIso_isKInjective F n).symm ≪≫
-    ((S.mapDerivedCategoryHomologyIso (n : ℤ)).app _).symm ≪≫
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso S (n : ℤ))).app _).symm ≪≫
     (DerivedCategory.homologyFunctor _ (n : ℤ)).mapIso
       ((etaleAbelianSheafFiberMapDerivedCategoryDerivedDirectImageIso.{u, v} g).app _) ≪≫
     Stacks.DerivedFunctor.homologyTotalRightDerivedSingleIso
@@ -76,9 +76,9 @@ as soon as its stalk at the canonical point does: the stalk is global sections, 
 equivalence. -/
 theorem isZero_of_isZero_sheafFiber_of_isSepClosed
     (G : Sheaf (Spec (.of Ω)).smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
-    (hG : IsZero ((((pointSmallEtale (𝟙 (Spec (.of Ω)))).ulift.{max (u + 1) v}).sheafFiber
+    (hG : IsZero ((((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) v} (pointSmallEtale (𝟙 (Spec (.of Ω)))))).sheafFiber
       (A := AddCommGrpCat.{max (u + 1) v})).obj G)) : IsZero G :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (Spec (.of Ω))
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (Spec (.of Ω))
   by
   have := isEquivalence_globalSections_of_isSepClosed Ω AddCommGrpCat.{max (u + 1) v}
   let Γ := Sheaf.Γ (Spec (.of Ω)).smallEtaleTopology AddCommGrpCat.{max (u + 1) v}
@@ -97,22 +97,22 @@ variable {Ω : Type u} [Field Ω] [IsSepClosed Ω] {Y : Scheme.{u}} [CompactSpac
 
 /-- **The cohomological dimension of a morphism to the spectrum of a separably closed field is at
 most that of its source**: `cd(g) ≤ cd(Y)`. -/
-public theorem etaleCohomologicalDimension_le_of_isSepClosed :
-    g.etaleCohomologicalDimension ≤ Scheme.etaleCohomologicalDimension Y := by
-  refine etaleCohomologicalDimension_le g _ fun F hF i hi => ?_
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.etaleCohomologicalDimension_le_of_isSepClosed :
+    (Stacks.AlgebraicGeometry.Scheme.Hom.etaleCohomologicalDimension g) ≤ Stacks.AlgebraicGeometry.Scheme.etaleCohomologicalDimension Y := by
+  refine Stacks.AlgebraicGeometry.Scheme.Hom.etaleCohomologicalDimension_le g _ fun F hF i hi => ?_
   refine Stacks.EtaleCohomology.isZero_of_isZero_sheafFiber_of_isSepClosed.{u, 0} _ ?_
   refine IsZero.of_iso ?_
     (Stacks.EtaleCohomology.etaleAbelianSheafFiberRightDerivedDirectImageIsoRightDerivedΓ.{u, 0}
       g F i)
   exact (Stacks.Cohomology.GlobalSections.subsingleton_sheafH_iff_isZero_rightDerivedΓ.{0}
     Y.smallEtaleTopology F i).1
-    (Scheme.isEtaleCohomologyBound_etaleCohomologicalDimension Y F hF i hi)
+    (Stacks.AlgebraicGeometry.Scheme.isEtaleCohomologyBound_etaleCohomologicalDimension Y F hF i hi)
 
 /-- **A morphism to the spectrum of a separably closed field has finite cohomological dimension
 as soon as its source does.** -/
-public theorem etaleCohomologicalDimension_lt_top_of_isSepClosed
-    (h : Scheme.etaleCohomologicalDimension Y < ⊤) : g.etaleCohomologicalDimension < ⊤ :=
-  (etaleCohomologicalDimension_le_of_isSepClosed g).trans_lt h
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.etaleCohomologicalDimension_lt_top_of_isSepClosed
+    (h : Stacks.AlgebraicGeometry.Scheme.etaleCohomologicalDimension Y < ⊤) : (Stacks.AlgebraicGeometry.Scheme.Hom.etaleCohomologicalDimension g) < ⊤ :=
+  (Stacks.AlgebraicGeometry.Scheme.Hom.etaleCohomologicalDimension_le_of_isSepClosed g).trans_lt h
 
 end AlgebraicGeometry.Scheme.Hom
 

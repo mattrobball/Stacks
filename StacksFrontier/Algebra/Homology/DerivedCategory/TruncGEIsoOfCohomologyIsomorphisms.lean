@@ -46,6 +46,7 @@ Finally `X₃` is identified with `τ_{≥ a}P` by the quasi-isomorphism
 `CochainComplex.shortComplexTruncLEX₃ToTruncGE`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
@@ -53,6 +54,7 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 universe w v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 
@@ -115,3 +117,4 @@ theorem exists_iso_Q_truncGE_of_isIso_homologyMap {P F : CochainComplex C ℤ} (
 end CochainComplex
 
 end
+end Stacks

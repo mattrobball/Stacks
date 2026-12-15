@@ -39,6 +39,7 @@ universe in the statement.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Limits Stacks.PresheafOfModules.Pullback
 
 universe u
@@ -141,3 +142,4 @@ theorem exists_moduleStructure_inverseImage :
   ⟨inverseImageSheafOfModules f O G, rfl, PresheafOfModules.toSheafify _ _, rfl⟩
 
 end InverseImageModules
+end Stacks

@@ -136,17 +136,19 @@ the independent route of [Stacks, Tag 01SB], so it is used instead.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.QuasicoherentDerived
-open AlgebraicGeometry.AnyModel (derivedPushforward derivedPushforwardUnit)
+open _root_.Stacks.AlgebraicGeometry.AnyModel (derivedPushforward derivedPushforwardUnit)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -155,8 +157,8 @@ universe u
 /-- **Pushforward is left exact on quasi-coherent modules.** It is the right adjoint of
 `AlgebraicGeometry.quasicoherentPullback`, so it preserves all limits it can; no hypothesis beyond
 the quasi-compactness and quasi-separatedness that make it exist is needed. -/
-public instance quasicoherentPushforward_preservesFiniteLimits {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [QuasiCompact f] [QuasiSeparated f] : PreservesFiniteLimits (quasicoherentPushforward f) := by
+public instance quasicoherentPushforward_preservesFiniteLimits {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] : PreservesFiniteLimits (quasicoherentPushforward f) := by
   have : PreservesLimitsOfSize.{0, 0} (quasicoherentPushforward f) :=
     (quasicoherentPullbackPushforwardAdjunction f).rightAdjoint_preservesLimits
   infer_instance
@@ -166,14 +168,14 @@ epimorphism.** The inclusion of the quasi-coherent modules is fully faithful and
 epimorphism of `QCoh(𝒪_X)` is an epimorphism of `𝒪_X`-modules between quasi-coherent ones and
 conversely; in between, `AlgebraicGeometry.epi_pushforward_map_of_isAffineHom` is the assertion for
 all modules. -/
-public instance quasicoherentPushforward_preservesEpimorphisms {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsAffineHom f] : (quasicoherentPushforward f).PreservesEpimorphisms := by
+public instance quasicoherentPushforward_preservesEpimorphisms {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsAffineHom f] : (quasicoherentPushforward f).PreservesEpimorphisms := by
   refine ⟨fun {A B} g _ => ?_⟩
   have hA : A.obj.IsQuasicoherent := A.property
   have hB : B.obj.IsQuasicoherent := B.property
   have hg : @Epi X.Modules _ A.obj B.obj g.hom :=
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι.map_epi g
-  have hpf : Epi ((Scheme.Modules.pushforward f).map g.hom) :=
+  have hpf : Epi ((AlgebraicGeometry.Scheme.Modules.pushforward f).map g.hom) :=
     epi_pushforward_map_of_isAffineHom f (M := A.obj) (N := B.obj) g.hom
   exact (SheafOfModules.isQuasicoherent Y.ringCatSheaf).ι.epi_of_epi_map
     (f := (quasicoherentPushforward f).map g) hpf
@@ -181,8 +183,8 @@ public instance quasicoherentPushforward_preservesEpimorphisms {X Y : Scheme.{u}
 /-- **Stacks 08D7, exactness.** Pushforward along an affine morphism is right exact on
 quasi-coherent modules: it is left exact and preserves epimorphisms, hence preserves homology,
 hence preserves finite colimits. -/
-public instance quasicoherentPushforward_preservesFiniteColimits {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsAffineHom f] : PreservesFiniteColimits (quasicoherentPushforward f) := by
+public instance quasicoherentPushforward_preservesFiniteColimits {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsAffineHom f] : PreservesFiniteColimits (quasicoherentPushforward f) := by
   have : (quasicoherentPushforward f).PreservesHomology :=
     Functor.preservesHomology_of_preservesEpis_and_kernels _
   exact Functor.preservesFiniteColimits_of_preservesHomology _
@@ -201,7 +203,7 @@ inverts the quasi-isomorphisms is a right derived functor for the inverse of the
 isomorphism. -/
 @[stacks 08D7 "the derived functor"]
 public theorem isRightDerivedFunctor_quasicoherentPushforward_mapDerivedCategory
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsAffineHom f] :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsAffineHom f] :
     (quasicoherentPushforward f).mapDerivedCategory.IsRightDerivedFunctor
       (quasicoherentPushforward f).mapDerivedCategoryFactorsh.inv
       (HomotopyCategory.quasiIso (Scheme.QuasicoherentModules X) (ComplexShape.up ℤ)) :=
@@ -213,8 +215,8 @@ public theorem isRightDerivedFunctor_quasicoherentPushforward_mapDerivedCategory
 /-- **Direct image on quasi-coherent modules, followed by the inclusion, is the inclusion followed
 by direct image.** `AlgebraicGeometry.quasicoherentPushforward` is *defined* as the restriction of
 `f_*` to the quasi-coherent modules, so this is the defining property of that restriction. -/
-public def quasicoherentPushforwardCompιIso {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [QuasiCompact f] [QuasiSeparated f] :
+public def quasicoherentPushforwardCompιIso {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] :
     quasicoherentPushforward f ⋙ (SheafOfModules.isQuasicoherent Y.ringCatSheaf).ι ≅
       (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι ⋙ pushforwardSheafOfModules f :=
   ObjectProperty.liftCompιIso _ _ _
@@ -224,8 +226,8 @@ of `K(QCoh(𝒪_X))` is the homotopy class of a complex of quasi-coherent module
 carries it to a complex of quasi-coherent `𝒪_X`-modules, on which
 `AlgebraicGeometry.AnyModel.isIso_derivedPushforwardUnit_app_of_isAffineHom` — [Stacks, Tag 0G9N]
 for an affine morphism — applies. -/
-public theorem isIso_whiskerLeft_derivedPushforwardUnit {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsAffineHom f] :
+public theorem isIso_whiskerLeft_derivedPushforwardUnit {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsAffineHom f] :
     IsIso (Functor.whiskerLeft
       ((SheafOfModules.isQuasicoherent X.ringCatSheaf).ι.mapHomotopyCategory (ComplexShape.up ℤ))
       (derivedPushforwardUnit.{u} f)) := by
@@ -250,8 +252,8 @@ comparison map `f_* ⟶ Rf_*`, which is invertible there by
 `AlgebraicGeometry.isIso_whiskerLeft_derivedPushforwardUnit`; the remaining steps are the
 factorizations of `CategoryTheory.Functor.mapDerivedCategory` through the homotopy category and
 `AlgebraicGeometry.quasicoherentPushforwardCompιIso` read on homotopy categories. -/
-public def mapDerivedCategoryQuasicoherentPushforwardCompιIso {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsAffineHom f] :
+public def mapDerivedCategoryQuasicoherentPushforwardCompιIso {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsAffineHom f] :
     (quasicoherentPushforward f).mapDerivedCategory ⋙
         (SheafOfModules.isQuasicoherent Y.ringCatSheaf).ι.mapDerivedCategory ≅
       (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι.mapDerivedCategory ⋙
@@ -290,7 +292,7 @@ the square of [Stacks, Tag 08D7] and the whole of [Stacks, Tag 0DJK] are about.
 It exists because `Rf_*` carries quasi-coherent cohomology to quasi-coherent cohomology, which is
 part (1) of [Stacks, Tag 08D5] for an affine morphism,
 `AlgebraicGeometry.AnyModel.isQuasicoherent_homologyFunctor_derivedPushforward_of_isAffineHom`. -/
-public def derivedQuasicoherentPushforward {X Y : Scheme.{u}} (f : X ⟶ Y) [IsAffineHom f] :
+public def derivedQuasicoherentPushforward {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsAffineHom f] :
     (DerivedCategoryB.derivedCategoryB
         (SheafOfModules.isQuasicoherent X.ringCatSheaf)).FullSubcategory ⥤
       (DerivedCategoryB.derivedCategoryB
@@ -314,7 +316,7 @@ comparison functor becomes the derived inclusion
 square becomes `AlgebraicGeometry.mapDerivedCategoryQuasicoherentPushforwardCompιIso`, which is
 [Stacks, Tag 0G9N] for an affine morphism. -/
 @[stacks 08D7 "the commuting square"]
-public def derivedQuasicoherentComparisonSquare {X Y : Scheme.{u}} (f : X ⟶ Y) [IsAffineHom f] :
+public def derivedQuasicoherentComparisonSquare {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsAffineHom f] :
     derivedQuasicoherentComparison.{u} X ⋙ derivedQuasicoherentPushforward f ≅
       (quasicoherentPushforward f).mapDerivedCategory ⋙ derivedQuasicoherentComparison.{u} Y :=
   ((DerivedCategoryB.derivedCategoryB
@@ -346,14 +348,14 @@ This is `AlgebraicGeometry.pushforwardTildeIso` with both sides read inside the 
 modules: the inclusion of the quasi-coherent modules is fully faithful, and composing either side
 with it gives back the two sides of that isomorphism, so the isomorphism descends. -/
 public def affinePushforwardTildeEquivIso :
-    (tildeEquiv (R := S)).functor ⋙ quasicoherentPushforward (Spec.map φ) ≅
-      ModuleCat.restrictScalars φ.hom ⋙ (tildeEquiv (R := R)).functor :=
-  ((SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf).fullyFaithfulι.whiskeringRight
+    (AlgebraicGeometry.tildeEquiv (R := S)).functor ⋙ quasicoherentPushforward (AlgebraicGeometry.Spec.map φ) ≅
+      ModuleCat.restrictScalars φ.hom ⋙ (AlgebraicGeometry.tildeEquiv (R := R)).functor :=
+  ((SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf).fullyFaithfulι.whiskeringRight
       (ModuleCat.{u} S)).preimageIso
-    (show ((tildeEquiv (R := S)).functor ⋙ quasicoherentPushforward (Spec.map φ)) ⋙
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf).ι ≅
-      (ModuleCat.restrictScalars φ.hom ⋙ (tildeEquiv (R := R)).functor) ⋙
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf).ι from
+    (show ((AlgebraicGeometry.tildeEquiv (R := S)).functor ⋙ quasicoherentPushforward (AlgebraicGeometry.Spec.map φ)) ⋙
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf).ι ≅
+      (ModuleCat.restrictScalars φ.hom ⋙ (AlgebraicGeometry.tildeEquiv (R := R)).functor) ⋙
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf).ι from
       pushforwardTildeIso R S φ)
 
 /-- **Derived pushforward between affine schemes on the quasi-coherent derived categories is
@@ -366,12 +368,12 @@ the corresponding composite of abelian functors, and the square is
 `AlgebraicGeometry.affinePushforwardTildeEquivIso` derived. -/
 public def derivedAffinePushforwardTildeEquivIso :
     (Stacks.DerivedQCoh.derivedTildeEquiv.{u, u} S).functor ⋙
-        (quasicoherentPushforward (Spec.map φ)).mapDerivedCategory ≅
+        (quasicoherentPushforward (AlgebraicGeometry.Spec.map φ)).mapDerivedCategory ≅
       (ModuleCat.restrictScalars φ.hom).mapDerivedCategory ⋙
         (Stacks.DerivedQCoh.derivedTildeEquiv.{u, u} R).functor :=
-  Functor.mapDerivedCategoryCompIsoOfCompIso (affinePushforwardTildeEquivIso φ) ≪≫
-    (Functor.mapDerivedCategoryCompIsoOfCompIso
-      (Iso.refl (ModuleCat.restrictScalars φ.hom ⋙ (tildeEquiv (R := R)).functor))).symm
+  CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (affinePushforwardTildeEquivIso φ) ≪≫
+    (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
+      (Iso.refl (ModuleCat.restrictScalars φ.hom ⋙ (AlgebraicGeometry.tildeEquiv (R := R)).functor))).symm
 
 /-- **Derived sheafification carries a derived pushforward satisfying the square of
 [Stacks, Tag 08D7] to derived restriction of scalars.** Let `φ : R ⟶ S` and let
@@ -393,13 +395,13 @@ Note that the hypothesis is *not* that `P` is the restriction of a total right d
 pushforward of all modules — that is the assertion the square makes about it, and it is the half
 of [Stacks, Tag 08D7] which this file does not prove; see the implementation notes. -/
 public def derivedTildeCompIso_of_comparisonSquare
-    (P : (DerivedCategoryB.derivedCategoryB (A := (Spec S).Modules)
-        (SheafOfModules.isQuasicoherent (Spec S).ringCatSheaf)).FullSubcategory ⥤
-      (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory)
-    (hsq : derivedQuasicoherentComparison.{u} (Spec S) ⋙ P ≅
-      (quasicoherentPushforward (Spec.map φ)).mapDerivedCategory ⋙
-        derivedQuasicoherentComparison.{u} (Spec R)) :
+    (P : (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec S).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec S).ringCatSheaf)).FullSubcategory ⥤
+      (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).FullSubcategory)
+    (hsq : derivedQuasicoherentComparison.{u} (AlgebraicGeometry.Spec S) ⋙ P ≅
+      (quasicoherentPushforward (AlgebraicGeometry.Spec.map φ)).mapDerivedCategory ⋙
+        derivedQuasicoherentComparison.{u} (AlgebraicGeometry.Spec R)) :
     derivedTilde S ⋙ P ≅
       (ModuleCat.restrictScalars φ.hom).mapDerivedCategory ⋙ derivedTilde R :=
   Functor.isoWhiskerRight (Stacks.DerivedQCoh.derivedTildeEquivCompComparisonIso S).symm P ≪≫
@@ -407,7 +409,7 @@ public def derivedTildeCompIso_of_comparisonSquare
     Functor.isoWhiskerLeft (Stacks.DerivedQCoh.derivedTildeEquiv.{u, u} S).functor hsq ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (derivedAffinePushforwardTildeEquivIso φ)
-      (derivedQuasicoherentComparison.{u} (Spec R)) ≪≫
+      (derivedQuasicoherentComparison.{u} (AlgebraicGeometry.Spec R)) ≪≫
     Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft (ModuleCat.restrictScalars φ.hom).mapDerivedCategory
       (Stacks.DerivedQCoh.derivedTildeEquivCompComparisonIso R)
@@ -423,13 +425,14 @@ discharged by `AlgebraicGeometry.derivedQuasicoherentComparisonSquare`, the comm
 [Stacks, Tag 08D7]. It is also the first assertion of [Stacks, Tag 0A9F]. -/
 @[stacks 0DJK, stacks 0A9F "Rf_* is derived restriction of scalars"]
 public def derivedTildeCompDerivedQuasicoherentPushforwardIso :
-    derivedTilde S ⋙ derivedQuasicoherentPushforward (Spec.map φ) ≅
+    derivedTilde S ⋙ derivedQuasicoherentPushforward (AlgebraicGeometry.Spec.map φ) ≅
       (ModuleCat.restrictScalars φ.hom).mapDerivedCategory ⋙ derivedTilde R :=
-  derivedTildeCompIso_of_comparisonSquare φ (derivedQuasicoherentPushforward (Spec.map φ))
-    (derivedQuasicoherentComparisonSquare (Spec.map φ))
+  derivedTildeCompIso_of_comparisonSquare φ (derivedQuasicoherentPushforward (AlgebraicGeometry.Spec.map φ))
+    (derivedQuasicoherentComparisonSquare (AlgebraicGeometry.Spec.map φ))
 
 end Affine
 
 end AlgebraicGeometry
 
 end
+end Stacks

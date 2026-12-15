@@ -115,7 +115,7 @@ public theorem isPullback_laumonPlane_curve {U : Scheme.{u}} (f : U ⟶ Spec (.o
   have h := (isPullback_laumonPlane k k').flip.paste_horiz t
   rwa [Category.comp_id] at h
 
-variable {B : BigEtaleSite.{u}} {hL : schemeSizeBelow B.cutoff (Spec (.of (Polynomial k')))}
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {hL : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial k')))}
 
 /-- **Evaluation at a point of the `t`-line**: `Spec κ(y) → Spec k'[t] → Spec A` is the spectrum
 of `A → k'[t] → κ(y)` (`Stacks.EtaleCohomology.laumonPointRingHom`). -/
@@ -124,7 +124,7 @@ public theorem fromSpecResidueField_comp_SpecMap_laumonPointRingHom
     (ψ : A ⟶ CommRingCat.of (Polynomial k')) :
     (Stacks.ArtinSchreier.specObject (Polynomial k') B hL).obj.fromSpecResidueField y ≫ Spec.map ψ =
       Spec.map (ψ ≫ CommRingCat.ofHom (laumonPointRingHom (𝟙 _) y)) := by
-  have h₁ := Scheme.fromSpecResidueField_toSpecΓ
+  have h₁ := AlgebraicGeometry.Scheme.fromSpecResidueField_toSpecΓ
     (X := (Stacks.ArtinSchreier.specObject (Polynomial k') B hL).obj) y
   have h₂ := toSpecΓ_SpecMap_ΓSpecIso_inv (CommRingCat.of (Polynomial k'))
   have h₃ : ψ ≫ CommRingCat.ofHom (laumonPointRingHom (𝟙 _) y) =
@@ -140,7 +140,7 @@ public theorem fromSpecResidueField_comp_SpecMap_laumonPointRingHom
         rw [← Category.assoc, ← Category.assoc, h₁, h₃, Spec.map_comp, Spec.map_comp,
           Category.assoc]
 
-variable {hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k'))))}
+variable {hS : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k'))))}
 
 /-- **A fibre of `pr₂` over a point `y` of the `t`-line is `U ×_k κ(y)`**: pasting the fibre
 square with `𝔸²_{k'} = 𝔸¹_{k',t} ×_k U`, the fibre `Y` with `Y → 𝔸² → U` (`x ↦ x`) and

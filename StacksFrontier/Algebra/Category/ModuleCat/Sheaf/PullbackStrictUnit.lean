@@ -113,7 +113,7 @@ therefore goes through the lax unit, where no `inv` appears, and concludes with
 @[expose] public noncomputable section
 
 open CategoryTheory MonoidalCategory AlgebraicGeometry
-open Stacks.RingedSpace Stacks.PullbackMonoidalSheaf RingedSpaceModuleAdjunction
+open Stacks.RingedSpace Stacks.PullbackMonoidalSheaf _root_.Stacks.RingedSpaceModuleAdjunction
 open Functor.LaxMonoidal Functor.OplaxMonoidal
 
 universe u

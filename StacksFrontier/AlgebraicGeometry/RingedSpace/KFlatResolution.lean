@@ -52,17 +52,19 @@ is placed.
 * [Stacks Project, Tag 06YF](https://stacks.math.columbia.edu/tag/06YF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u
 
 /-- A ringed space, read as a ringed site: the underlying category is the poset of open sets,
 the topology is the open-cover topology, and the structure sheaf is unchanged. -/
-public abbrev ringedSite (X : RingedSpace.{u, u}) :
+public abbrev ringedSite (X : AlgebraicGeometry.RingedSpace.{u, u}) :
     AlgebraicGeometry.RingedSite.{u, u, u} where
   C := Opens X.carrier
   J := Opens.grothendieckTopology X.carrier
@@ -70,12 +72,12 @@ public abbrev ringedSite (X : RingedSpace.{u, u}) :
 
 /-- The sheaf of rings that the modules of a ringed space live over is the structure sheaf of
 the associated ringed site with commutativity forgotten. -/
-public theorem ringSheaf_ringedSite (X : RingedSpace.{u, u}) :
+public theorem ringSheaf_ringedSite (X : AlgebraicGeometry.RingedSpace.{u, u}) :
     (Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite X).O) =
       structureSheafRing X :=
   rfl
 
-variable (X : RingedSpace.{u, u})
+variable (X : AlgebraicGeometry.RingedSpace.{u, u})
   [HasWeakSheafify (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}]
   [(Opens.grothendieckTopology X.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).Additive]
@@ -96,3 +98,4 @@ public theorem exists_isKFlat_quasiIso
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

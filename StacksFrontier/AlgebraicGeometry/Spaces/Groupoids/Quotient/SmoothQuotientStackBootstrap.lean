@@ -63,15 +63,17 @@ their bootstrap hypothesis for the callers written against it, and no longer use
 * [Stacks Project, Tag 04WZ](https://stacks.math.columbia.edu/tag/04WZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- **Stacks 04TB in the packaged form its consumers take.** Every isomorphism sheaf of a fibre
@@ -104,3 +106,4 @@ theorem isAlgebraicStack_quotientStack_of_isSmooth_of_bootstrap
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

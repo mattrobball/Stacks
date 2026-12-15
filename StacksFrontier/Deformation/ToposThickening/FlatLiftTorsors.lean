@@ -143,10 +143,11 @@ statement once the argument is supplied.
 * [Stacks Project, Tag 08MB](https://stacks.math.columbia.edu/tag/08MB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
@@ -287,7 +288,7 @@ abbrev FlatLiftClass (i : RingedToposHom X X') (f' : RingedToposHom X' S')
       (Stacks.SheafOfModules.Tensor.ringSheaf
         ((pushforwardCommRingFunctor i.toToposHom).obj X.O))) :
     Type _ :=
-  Quotient (flatLiftSetoid i f' hi F)
+  _root_.Quotient (flatLiftSetoid i f' hi F)
 
 variable [HasSheafify X'.J AddCommGrpCat.{w}]
 
@@ -443,3 +444,4 @@ end ModuleMapLiftTorsor
 end Deformation.ToposThickening
 
 end
+end Stacks

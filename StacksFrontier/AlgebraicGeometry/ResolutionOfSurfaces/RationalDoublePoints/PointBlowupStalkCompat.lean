@@ -23,16 +23,18 @@ local ring at a point of the blowup.
   isomorphism and the extension of the maximal ideal, transported along such identifications.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing TopologicalSpace
+open _root_.CategoryTheory _root_.IsLocalRing _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Germs along two equal morphisms agree. -/
-theorem germ_stalkMap_apply_of_eq {Z Y : Scheme.{u}} (φ ψ : Z ⟶ Y) (h : φ = ψ) (z : Z)
+theorem germ_stalkMap_apply_of_eq {Z Y : AlgebraicGeometry.Scheme.{u}} (φ ψ : Z ⟶ Y) (h : φ = ψ) (z : Z)
     (U : Y.Opens) (hz : φ z ∈ U) (t : Γ(Y, U)) :
     (φ.stalkMap z).hom (Y.presheaf.germ U (φ z) hz t) =
       (ψ.stalkMap z).hom (Y.presheaf.germ U (ψ z) (h ▸ hz) t) := by
@@ -42,52 +44,52 @@ theorem germ_stalkMap_apply_of_eq {Z Y : Scheme.{u}} (φ ψ : Z ⟶ Y) (h : φ =
 `f : 𝒪_{Y,y} → A` be a local homomorphism and `k : Z → W` a morphism over
 `Spec(A) → Spec(𝒪_{Y,y}) → Y`. Then a germ at `y` and its image in `A` have the same image in the
 local ring of `Z` at any point. -/
-theorem stalkMap_stalkMap_germ_of_comm {Y Z W : Scheme.{u}} {A : Type u} [CommRing A]
+theorem stalkMap_stalkMap_germ_of_comm {Y Z W : AlgebraicGeometry.Scheme.{u}} {A : Type u} [CommRing A]
     [IsLocalRing A] {y : Y} (f : Y.presheaf.stalk y ⟶ CommRingCat.of A) [IsLocalHom f.hom]
-    (k : Z ⟶ W) (πZ : Z ⟶ Spec (.of A)) (πW : W ⟶ Y)
-    (h : k ≫ πW = πZ ≫ Spec.map f ≫ Y.fromSpecStalk y) (z : Z) (U : Y.Opens) (hU : y ∈ U)
+    (k : Z ⟶ W) (πZ : Z ⟶ AlgebraicGeometry.Spec (.of A)) (πW : W ⟶ Y)
+    (h : k ≫ πW = πZ ≫ AlgebraicGeometry.Spec.map f ≫ Y.fromSpecStalk y) (z : Z) (U : Y.Opens) (hU : y ∈ U)
     (t : Γ(Y, U)) (hz : πW (k z) ∈ U) :
     (k.stalkMap z).hom ((πW.stalkMap (k z)).hom (Y.presheaf.germ U _ hz t)) =
       stalkHomOfSpec πZ z (f.hom (Y.presheaf.germ U y hU t)) := by
-  have hgcp : (Spec.map f ≫ Y.fromSpecStalk y) (closedPoint A) = y :=
-    (Scheme.Hom.comp_apply _ _ _).trans
+  have hgcp : (AlgebraicGeometry.Spec.map f ≫ Y.fromSpecStalk y) (closedPoint A) = y :=
+    (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _).trans
       ((congrArg (fun t => (Y.fromSpecStalk y).base t)
-        AlgebraicGeometry.Spec_closedPoint).trans Scheme.fromSpecStalk_closedPoint)
-  have hU' : (Spec.map f ≫ Y.fromSpecStalk y) (closedPoint A) ∈ U := by rwa [hgcp]
-  have hpre : (Spec.map f ≫ Y.fromSpecStalk y) ⁻¹ᵁ U = ⊤ :=
-    Scheme.preimage_eq_top_of_closedPoint_mem _ hU'
-  have key := (Scheme.germ_stalkClosedPointTo (Spec.map f ≫ Y.fromSpecStalk y) U hU').symm.trans
-    (Scheme.germ_stalkClosedPointTo_Spec_fromSpecStalk f U hU')
+        AlgebraicGeometry.Spec_closedPoint).trans AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint)
+  have hU' : (AlgebraicGeometry.Spec.map f ≫ Y.fromSpecStalk y) (closedPoint A) ∈ U := by rwa [hgcp]
+  have hpre : (AlgebraicGeometry.Spec.map f ≫ Y.fromSpecStalk y) ⁻¹ᵁ U = ⊤ :=
+    AlgebraicGeometry.Scheme.preimage_eq_top_of_closedPoint_mem _ hU'
+  have key := (AlgebraicGeometry.Scheme.germ_stalkClosedPointTo (AlgebraicGeometry.Spec.map f ≫ Y.fromSpecStalk y) U hU').symm.trans
+    (AlgebraicGeometry.Scheme.germ_stalkClosedPointTo_Spec_fromSpecStalk f U hU')
   have key2 := congrArg (fun φ => φ.hom t) key
   simp only [CommRingCat.hom_comp, RingHom.comp_apply, Iso.trans_hom, Functor.mapIso_hom,
     Iso.op_hom, eqToIso.hom] at key2
   have e1 : (k.stalkMap z).hom ((πW.stalkMap (k z)).hom (Y.presheaf.germ U _ hz t)) =
       ((k ≫ πW).stalkMap z).hom (Y.presheaf.germ U ((k ≫ πW) z) hz t) := by
-    rw [Scheme.Hom.stalkMap_comp]; rfl
-  have e2 := germ_stalkMap_apply_of_eq (k ≫ πW) (πZ ≫ Spec.map f ≫ Y.fromSpecStalk y) h z U hz t
-  have e3 : ((πZ ≫ Spec.map f ≫ Y.fromSpecStalk y).stalkMap z).hom
-      (Y.presheaf.germ U ((πZ ≫ Spec.map f ≫ Y.fromSpecStalk y) z) (by rw [← h]; exact hz) t) =
-      (πZ.stalkMap z).hom ((Spec (.of A)).presheaf.germ ((Spec.map f ≫ Y.fromSpecStalk y) ⁻¹ᵁ U)
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]; rfl
+  have e2 := germ_stalkMap_apply_of_eq (k ≫ πW) (πZ ≫ AlgebraicGeometry.Spec.map f ≫ Y.fromSpecStalk y) h z U hz t
+  have e3 : ((πZ ≫ AlgebraicGeometry.Spec.map f ≫ Y.fromSpecStalk y).stalkMap z).hom
+      (Y.presheaf.germ U ((πZ ≫ AlgebraicGeometry.Spec.map f ≫ Y.fromSpecStalk y) z) (by rw [← h]; exact hz) t) =
+      (πZ.stalkMap z).hom ((AlgebraicGeometry.Spec (.of A)).presheaf.germ ((AlgebraicGeometry.Spec.map f ≫ Y.fromSpecStalk y) ⁻¹ᵁ U)
         (πZ z) (by rw [hpre]; exact TopologicalSpace.Opens.mem_top _)
-        ((Spec.map f ≫ Y.fromSpecStalk y).app U t)) := by
-    rw [Scheme.Hom.stalkMap_comp]
+        ((AlgebraicGeometry.Spec.map f ≫ Y.fromSpecStalk y).app U t)) := by
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
     exact congrArg (πZ.stalkMap z).hom
-      (Scheme.Hom.germ_stalkMap_apply (Spec.map f ≫ Y.fromSpecStalk y) U (πZ z) _ t)
+      (AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply (AlgebraicGeometry.Spec.map f ≫ Y.fromSpecStalk y) U (πZ z) _ t)
   rw [e1, e2, e3, stalkHomOfSpec_apply]
   congr 1
   rw [← key2]
-  have h1 : ∀ s, ((Scheme.ΓSpecIso (.of A)).inv ≫
-      (Spec (.of A)).presheaf.germ ⊤ (πZ z) trivial).hom ((Scheme.ΓSpecIso (.of A)).hom.hom s) =
-      (Spec (.of A)).presheaf.germ ⊤ (πZ z) trivial s := fun s => by simp
+  have h1 : ∀ s, ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫
+      (AlgebraicGeometry.Spec (.of A)).presheaf.germ ⊤ (πZ z) trivial).hom ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).hom.hom s) =
+      (AlgebraicGeometry.Spec (.of A)).presheaf.germ ⊤ (πZ z) trivial s := fun s => by simp
   rw [h1]
-  exact (TopCat.Presheaf.germ_res_apply (Spec (.of A)).presheaf _ _ _ _).symm
+  exact (TopCat.Presheaf.germ_res_apply (AlgebraicGeometry.Spec (.of A)).presheaf _ _ _ _).symm
 
 /-- The same compatibility for an arbitrary element of the local ring at `y`, read at a point of
 `Z` whose image in `Y` is `y`. -/
-theorem stalkMap_stalkMap_cast_of_comm {Y Z W : Scheme.{u}} {A : Type u} [CommRing A]
+theorem stalkMap_stalkMap_cast_of_comm {Y Z W : AlgebraicGeometry.Scheme.{u}} {A : Type u} [CommRing A]
     [IsLocalRing A] {y : Y} (f : Y.presheaf.stalk y ⟶ CommRingCat.of A) [IsLocalHom f.hom]
-    (k : Z ⟶ W) (πZ : Z ⟶ Spec (.of A)) (πW : W ⟶ Y)
-    (h : k ≫ πW = πZ ≫ Spec.map f ≫ Y.fromSpecStalk y) (z : Z) (hz : πW (k z) = y)
+    (k : Z ⟶ W) (πZ : Z ⟶ AlgebraicGeometry.Spec (.of A)) (πW : W ⟶ Y)
+    (h : k ≫ πW = πZ ≫ AlgebraicGeometry.Spec.map f ≫ Y.fromSpecStalk y) (z : Z) (hz : πW (k z) = y)
     (s : Y.presheaf.stalk y) :
     (k.stalkMap z).hom ((πW.stalkMap (k z)).hom (hz.symm ▸ s)) =
       stalkHomOfSpec πZ z (f.hom s) := by
@@ -100,7 +102,7 @@ rings.** Let `π : Z → Y` take `q` to `y`, let `A ≅ 𝒪_{Y,y}`, and let `�
 with a ring map `φ : A → C`. If `φ` extends the maximal ideal of `A` to the ideal of `φ(a)` and
 induces a surjection on residue fields, then the residue field map of `π` at `q` is an
 isomorphism and the maximal ideal of `𝒪_{Y,y}` extends to the ideal of the image of `a`. -/
-theorem isIso_residueFieldMap_and_map_maximalIdeal_of_compat {Z Y : Scheme.{u}} (π : Z ⟶ Y)
+theorem isIso_residueFieldMap_and_map_maximalIdeal_of_compat {Z Y : AlgebraicGeometry.Scheme.{u}} (π : Z ⟶ Y)
     (q : Z) (y : Y) (hq : π q = y) {A : Type u} [CommRing A] [IsLocalRing A]
     (f : A ≃+* Y.presheaf.stalk y) {C : Type u} [CommRing C] [IsLocalRing C]
     (α : Z.presheaf.stalk q ≃+* C) (φ : A →+* C)
@@ -139,3 +141,4 @@ theorem isIso_residueFieldMap_and_map_maximalIdeal_of_compat {Z Y : Scheme.{u}} 
 end AlgebraicGeometry
 
 end
+end Stacks

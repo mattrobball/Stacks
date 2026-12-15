@@ -19,6 +19,7 @@ Let `R` be an Artinian local ring.
 
 @[expose] public section
 
+namespace Stacks
 open IsLocalRing
 
 /-! ### `length_R : K'_0(R) → ℤ` is an isomorphism -/
@@ -51,7 +52,7 @@ lemma mkModule_prod (M N : Type u) [AddCommGroup M] [Module R M] [Module.Finite 
     LinearMap.inl_injective LinearMap.snd_surjective .inl_snd
 
 /-- A simple module over a local ring is isomorphic to the residue field. -/
-lemma _root_.IsLocalRing.nonempty_linearEquiv_residueField_of_isSimpleModule
+lemma _root_.Stacks.IsLocalRing.nonempty_linearEquiv_residueField_of_isSimpleModule
     [IsLocalRing R] (M : Type u) [AddCommGroup M] [Module R M] [IsSimpleModule R M] :
     Nonempty (M ≃ₗ[R] ResidueField R) := by
   obtain ⟨I, hI, ⟨e⟩⟩ := isSimpleModule_iff_quot_maximal.mp ‹IsSimpleModule R M›
@@ -202,3 +203,4 @@ theorem toK0prime_comm [IsLocalRing R] [IsArtinianRing R] :
     ring
 
 end K0
+end Stacks

@@ -66,13 +66,14 @@ sections is obtained from `ModuleGluingData.proj_isLocalizedModule`.
 
 /-! ### Compatible sections as a left quasi-inverse -/
 
+namespace Stacks
 section
 
 namespace FormalGlueing
 
 universe u v w
 
-open CategoryTheory Cech FormalGlueing TensorProduct
+open CategoryTheory Cech _root_.Stacks.Root.Cech FormalGlueing TensorProduct
 
 variable {R : Type u} [CommRing R] {r : ℕ} (f : Fin r → R)
 
@@ -324,7 +325,7 @@ namespace FormalGlueing
 
 universe u v w
 
-open CategoryTheory FormalGlueing TensorProduct Cech
+open CategoryTheory FormalGlueing TensorProduct Cech _root_.Stacks.Root.Cech
 
 private theorem quotientMap_bijective_of_eq_top
     {R : Type u} {S : Type v} [CommRing R] [CommRing S]
@@ -662,3 +663,4 @@ private theorem canonicalFunctor_sections_areQuasiInverse_of_isLocalized
 end FormalGlueing
 
 end
+end Stacks

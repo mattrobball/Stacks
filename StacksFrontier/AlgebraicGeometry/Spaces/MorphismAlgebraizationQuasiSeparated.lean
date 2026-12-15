@@ -81,21 +81,23 @@ The index `n` stands for the source's `n + 1`: `X 0 = X_1`, `S 0 = S_1`.
 * [Stacks Project, Tag 0DFY](https://stacks.math.columbia.edu/tag/0DFY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable {A : Type u} [CommRing A] {I : Ideal A} {B : BigFppfSite.{u}}
-  {hS : B.Contains (Spec (.of A))} {hSn : ∀ n, B.Contains (adicThickening A I n)}
-  {X Y : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+  {hS : B.Contains (AlgebraicGeometry.Spec (.of A))} {hSn : ∀ n, B.Contains (adicThickening A I n)}
+  {X Y : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
 
 /-- Two morphisms over the base which are equal have equal adic fibres, whatever the proofs that
 they lie over the base. -/
-private theorem adicFibreMap_congr {F G : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+private theorem adicFibreMap_congr {F G : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
     {fF : F ⟶ yoneda.obj (baseObject A B hS)} {fG : G ⟶ yoneda.obj (baseObject A B hS)}
     {u v : F ⟶ G} (huv : u = v) (hu : u ≫ fG = fF) (hv : v ≫ fG = fF) (n : ℕ) :
     adicFibreMap A I B hS hSn u hu n = adicFibreMap A I B hS hSn v hv n := by
@@ -105,7 +107,7 @@ private theorem adicFibreMap_congr {F G : (BigFppfOver B (Spec (.of A)) hS)ᵒ�
 /-- A surjective étale morphism of algebraic spaces can be cancelled on the left in morphisms
 into an fppf sheaf. -/
 private theorem hom_ext_of_isSurjective_of_isEtale
-    {F G Z : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B _ hS F)
+    {F G Z : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B _ hS F)
     (hG : IsAlgebraicSpace B _ hS G) (hZ : Presheaf.IsSheaf (BigFppfOver.topology B _ hS) Z)
     {e : F ⟶ G} (hes : IsSurjective B _ hS e) (hee : IsEtale B _ hS e) {a b : G ⟶ Z}
     (hab : e ≫ a = e ≫ b) : a = b :=
@@ -154,7 +156,7 @@ theorem exists_adicFibreMap_eq_of_isQuasiSeparated_of_isFiniteType [IsNoetherian
       (hasEtaleLocalProperty_isLocallyNoetherian_of_isProper A B hS X hX fX hpX) hY.isSheaf hπe
       hπqc ψ
   -- Step 4: the two composites `E ×_X E ⟶ Y` agree near the closed fibre.
-  have hP : IsAlgebraicSpace B _ hS (pullback π π) :=
+  have hP : IsAlgebraicSpace B _ hS (Limits.pullback π π) :=
     isAlgebraicSpace_pullback B _ hS π π hE hE hX
   have hlP : IsLocallyOfFiniteType B _ hS (pullback.fst π π ≫ π ≫ fX) := by
     rw [← Category.assoc]
@@ -168,7 +170,7 @@ theorem exists_adicFibreMap_eq_of_isQuasiSeparated_of_isFiniteType [IsNoetherian
   have hfst : pullback.fst π π ≫ π ≫ fX = pullback.fst π π ≫ π ≫ fX := rfl
   have hsnd : pullback.snd π π ≫ π ≫ fX = pullback.fst π π ≫ π ≫ fX := by
     rw [← Category.assoc, ← pullback.condition, Category.assoc]
-  have hcomp : ∀ (u : pullback π π ⟶ E) (hu : u ≫ π ≫ fX = pullback.fst π π ≫ π ≫ fX)
+  have hcomp : ∀ (u : Limits.pullback π π ⟶ E) (hu : u ≫ π ≫ fX = pullback.fst π π ≫ π ≫ fX)
       (hu' : (u ≫ ψ) ≫ fY = pullback.fst π π ≫ π ≫ fX) (n : ℕ),
       adicFibreMap A I B hS hSn (u ≫ ψ) hu' n =
         adicFibreMap A I B hS hSn (u ≫ π) (by rw [Category.assoc, hu]) n ≫ g n := by
@@ -190,7 +192,7 @@ theorem exists_adicFibreMap_eq_of_isQuasiSeparated_of_isFiniteType [IsNoetherian
     (hSn := hSn) hP hY hlP hqY hfY.1 hφ₁ hφ₂ hagr
   have hWK : W ≤ etaleAgreementLocus π ψ := le_agreementOpenSubspace hP hWo hWe
   -- The closed fibre of `X' ⟶ X` is an isomorphism.
-  have hcl : ∀ {T : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (a b : T ⟶ E),
+  have hcl : ∀ {T : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (a b : T ⟶ E),
       a ≫ π = b ≫ π → ∀ c : T ⟶ yoneda.obj (adicThickeningObject A I B hS hSn 0),
         a ≫ π ≫ fX = c ≫ yoneda.map (adicThickeningMap A I B hS hSn 0) → a ≫ ε = b ≫ ε := by
     intro T a b hab c hc
@@ -332,3 +334,4 @@ theorem existsUnique_adicFibreMap_eq_separated_and_quasiSeparated
 end AlgebraicGeometry.Space
 
 end
+end Stacks

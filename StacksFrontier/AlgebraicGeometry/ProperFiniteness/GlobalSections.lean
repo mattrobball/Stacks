@@ -61,15 +61,17 @@ can apply it without arranging instances for a ring it has built by hand.
 * [Stacks Project, Tag 02O5](https://stacks.math.columbia.edu/tag/02O5)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The degree-zero case of [Stacks, Tag 02O6] for the structure sheaf**: for every Noetherian
 ring `A` and every proper morphism `g : V ⟶ Spec A`, the ring map `Γ(Spec A, ⊤) ⟶ Γ(V, ⊤)` is
@@ -82,37 +84,38 @@ rather than there so that the consumers of [Stacks, Tag 02O6] name this input in
 the module documentation. -/
 def FiniteGlobalSectionsOfProper : Prop :=
   ∀ (A : Type u) [CommRing A], IsNoetherianRing A →
-    ∀ {V : Scheme.{u}} (g : V ⟶ Spec (.of A)), IsProper g → g.appTop.hom.Finite
+    ∀ {V : AlgebraicGeometry.Scheme.{u}} (g : V ⟶ AlgebraicGeometry.Spec (.of A)), AlgebraicGeometry.IsProper g → g.appTop.hom.Finite
 
 /-- **For a universally closed morphism to an affine scheme, finiteness of the map on global
 sections is finite generation as an algebra.** That map is always integral
 (`AlgebraicGeometry.isIntegral_appTop_of_universallyClosed`), and an integral ring map of finite
 type is finite. -/
-theorem finite_appTop_iff_finiteType (f : X ⟶ Y) [IsAffine Y] [UniversallyClosed f] :
+theorem finite_appTop_iff_finiteType (f : X ⟶ Y) [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.UniversallyClosed f] :
     f.appTop.hom.Finite ↔ f.appTop.hom.FiniteType := by
   refine ⟨RingHom.FiniteType.of_finite, fun h => ?_⟩
-  have hint := isIntegral_appTop_of_universallyClosed f
+  have hint := AlgebraicGeometry.isIntegral_appTop_of_universallyClosed f
   algebraize [f.appTop.hom]
   exact Algebra.IsIntegral.finite
 
 /-- An affine proper morphism is finite, so its map on global sections is finite. -/
-theorem finite_appTop_of_isAffineHom (f : X ⟶ Y) [IsAffine Y] [IsAffineHom f] [IsProper f] :
+theorem finite_appTop_of_isAffineHom (f : X ⟶ Y) [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffineHom f] [AlgebraicGeometry.IsProper f] :
     f.appTop.hom.Finite :=
-  have : IsFinite f := IsFinite.iff_isProper_and_isAffineHom.mpr ⟨‹_›, ‹_›⟩
+  have : AlgebraicGeometry.IsFinite f := AlgebraicGeometry.IsFinite.iff_isProper_and_isAffineHom.mpr ⟨‹_›, ‹_›⟩
   f.finite_appTop
 
 /-- The module form of finiteness of the global sections over the base ring: if the ring map
 `Γ(Spec A, ⊤) ⟶ Γ(V, ⊤)` is finite then `Γ(V, ⊤)` is a finite `A`-module for the algebra
 structure induced by that map through `AlgebraicGeometry.Scheme.ΓSpecIso`. -/
-theorem module_finite_globalSections {A : Type u} [CommRing A] {V : Scheme.{u}}
-    (g : V ⟶ Spec (.of A)) (hg : g.appTop.hom.Finite) :
-    letI := ((Scheme.ΓSpecIso (.of A)).inv ≫ g.appTop).hom.toAlgebra
+theorem module_finite_globalSections {A : Type u} [CommRing A] {V : AlgebraicGeometry.Scheme.{u}}
+    (g : V ⟶ AlgebraicGeometry.Spec (.of A)) (hg : g.appTop.hom.Finite) :
+    letI := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ g.appTop).hom.toAlgebra
     Module.Finite A Γ(V, ⊤) := by
-  let := ((Scheme.ΓSpecIso (.of A)).inv ≫ g.appTop).hom.toAlgebra
+  let := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ g.appTop).hom.toAlgebra
   rw [← RingHom.finite_algebraMap]
-  exact hg.comp (RingHom.Finite.of_surjective ((Scheme.ΓSpecIso (.of A)).inv.hom)
-    (fun x => ⟨(Scheme.ΓSpecIso (.of A)).hom.hom x, by simp⟩))
+  exact hg.comp (RingHom.Finite.of_surjective ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom)
+    (fun x => ⟨(AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).hom.hom x, by simp⟩))
 
 end AlgebraicGeometry
 
 end
+end Stacks

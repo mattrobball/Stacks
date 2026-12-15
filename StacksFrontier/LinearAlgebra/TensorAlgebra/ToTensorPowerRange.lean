@@ -60,6 +60,7 @@ transport once, as an equation between naturals, instead of inside a term.
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped DirectSum TensorProduct
@@ -71,31 +72,33 @@ universe uR uM
 variable {R : Type uR} {M : Type uM} [CommSemiring R] [AddCommMonoid M] [Module R M]
 
 namespace TensorAlgebra
+open scoped _root_.TensorAlgebra
 
 /-- Assembling a single tensor power into the direct sum and then into the tensor algebra is the
 canonical map out of that tensor power.  The `tprod` case of this is
 `TensorAlgebra.ofDirectSum_of_tprod`. -/
 theorem ofDirectSum_of {n : ℕ} (x : ⨂[R]^n M) :
-    ofDirectSum (DirectSum.of (fun i => ⨂[R]^i M) n x) = TensorPower.toTensorAlgebra x := by
+    _root_.TensorAlgebra.ofDirectSum (DirectSum.of (fun i => ⨂[R]^i M) n x) = TensorPower.toTensorAlgebra x := by
   refine PiTensorProduct.induction_on' x ?_ ?_
   · intro r f
     rw [PiTensorProduct.tprodCoeff_eq_smul_tprod, DirectSum.of_smul, map_smul,
-      ofDirectSum_of_tprod, map_smul, TensorPower.toTensorAlgebra_tprod]
+      _root_.TensorAlgebra.ofDirectSum_of_tprod, map_smul, TensorPower.toTensorAlgebra_tprod]
   · intro y z hy hz
     rw [map_add, map_add, hy, hz, map_add]
 
 /-- Decomposing the image of a tensor power returns that tensor power, in its own degree. -/
 theorem toDirectSum_toTensorAlgebra {n : ℕ} (x : ⨂[R]^n M) :
-    toDirectSum (TensorPower.toTensorAlgebra x) = DirectSum.of (fun i => ⨂[R]^i M) n x := by
-  rw [← ofDirectSum_of, toDirectSum_ofDirectSum]
+    _root_.TensorAlgebra.toDirectSum (TensorPower.toTensorAlgebra x) = DirectSum.of (fun i => ⨂[R]^i M) n x := by
+  rw [← ofDirectSum_of, _root_.TensorAlgebra.toDirectSum_ofDirectSum]
 
 end TensorAlgebra
 
 namespace TensorPower
+open scoped _root_.TensorPower
 
 /-- **Each tensor power embeds into the tensor algebra.** -/
 theorem toTensorAlgebra_injective (n : ℕ) :
-    Function.Injective (toTensorAlgebra (R := R) (M := M) (n := n)) := by
+    Function.Injective (TensorPower.toTensorAlgebra (R := R) (M := M) (n := n)) := by
   intro x y h
   refine DirectSum.of_injective (β := fun i => ⨂[R]^i M) n ?_
   rw [← TensorAlgebra.toDirectSum_toTensorAlgebra, ← TensorAlgebra.toDirectSum_toTensorAlgebra, h]
@@ -103,20 +106,20 @@ theorem toTensorAlgebra_injective (n : ℕ) :
 /-- The canonical maps out of the tensor powers turn the graded multiplication
 `TensorPower.mulEquiv` into multiplication in the tensor algebra. -/
 theorem toTensorAlgebra_mulEquiv {i j : ℕ} (a : ⨂[R]^i M) (b : ⨂[R]^j M) :
-    toTensorAlgebra (mulEquiv (a ⊗ₜ[R] b)) = toTensorAlgebra a * toTensorAlgebra b := by
-  rw [← gMul_def, toTensorAlgebra_gMul]
+    TensorPower.toTensorAlgebra (TensorPower.mulEquiv (a ⊗ₜ[R] b)) = TensorPower.toTensorAlgebra a * TensorPower.toTensorAlgebra b := by
+  rw [← TensorPower.gMul_def, TensorPower.toTensorAlgebra_gMul]
 
 /-- A submodule containing the images of all pure tensors contains the image of the tensor power. -/
 private theorem toTensorAlgebra_mem_of_tprod {n : ℕ} (N : Submodule R (TensorAlgebra R M))
     (h : ∀ f : Fin n → M, TensorAlgebra.tprod R M n f ∈ N) (x : ⨂[R]^n M) :
-    toTensorAlgebra x ∈ N := by
+    TensorPower.toTensorAlgebra x ∈ N := by
   induction x using PiTensorProduct.induction_on with
-  | smul_tprod r f => rw [map_smul, toTensorAlgebra_tprod]; exact N.smul_mem r (h f)
+  | smul_tprod r f => rw [map_smul, TensorPower.toTensorAlgebra_tprod]; exact N.smul_mem r (h f)
   | add x y hx hy => rw [map_add]; exact N.add_mem hx hy
 
 /-- The first tensor power maps onto the degree-one generators. -/
 theorem toTensorAlgebra_mem_range_ι (b : ⨂[R]^1 M) :
-    toTensorAlgebra b ∈ LinearMap.range (TensorAlgebra.ι R : M →ₗ[R] TensorAlgebra R M) := by
+    TensorPower.toTensorAlgebra b ∈ LinearMap.range (TensorAlgebra.ι R : M →ₗ[R] TensorAlgebra R M) := by
   refine toTensorAlgebra_mem_of_tprod _ (fun f => ?_) b
   rw [TensorAlgebra.tprod_apply]
   simp
@@ -124,11 +127,11 @@ theorem toTensorAlgebra_mem_range_ι (b : ⨂[R]^1 M) :
 /-- **The image of the `n`-th tensor power is the degree-`n` homogeneous piece.**  The right-hand
 side is the grading of `TensorAlgebra.gradedAlgebra`. -/
 theorem range_toTensorAlgebra (n : ℕ) :
-    LinearMap.range (toTensorAlgebra (R := R) (M := M) (n := n)) =
+    LinearMap.range (TensorPower.toTensorAlgebra (R := R) (M := M) (n := n)) =
       LinearMap.range (TensorAlgebra.ι R : M →ₗ[R] TensorAlgebra R M) ^ n := by
   induction n with
   | zero =>
-      refine le_antisymm ?_ (Submodule.one_le.mpr ⟨_, toTensorAlgebra_gOne⟩)
+      refine le_antisymm ?_ (Submodule.one_le.mpr ⟨_, TensorPower.toTensorAlgebra_gOne⟩)
       rintro _ ⟨x, rfl⟩
       refine toTensorAlgebra_mem_of_tprod _ (fun f => ?_) x
       rw [TensorAlgebra.tprod_apply]
@@ -137,7 +140,7 @@ theorem range_toTensorAlgebra (n : ℕ) :
   | succ n ih =>
       refine le_antisymm ?_ ?_
       · rintro _ ⟨z, rfl⟩
-        obtain ⟨w, rfl⟩ := (mulEquiv (R := R) (M := M) (n := n) (m := 1)).surjective z
+        obtain ⟨w, rfl⟩ := (TensorPower.mulEquiv (R := R) (M := M) (n := n) (m := 1)).surjective z
         induction w with
         | tmul a b =>
             rw [toTensorAlgebra_mulEquiv, pow_succ]
@@ -148,10 +151,10 @@ theorem range_toTensorAlgebra (n : ℕ) :
             exact Submodule.add_mem _ hx hy
       · rw [pow_succ]
         refine Submodule.mul_le.mpr fun x hx y hy => ?_
-        obtain ⟨a, rfl⟩ : ∃ a, toTensorAlgebra a = x := by rwa [← ih] at hx
+        obtain ⟨a, rfl⟩ : ∃ a, TensorPower.toTensorAlgebra a = x := by rwa [← ih] at hx
         obtain ⟨m, rfl⟩ := hy
-        exact ⟨mulEquiv (a ⊗ₜ[R] PiTensorProduct.tprod R fun _ : Fin 1 => m), by
-          rw [toTensorAlgebra_mulEquiv, toTensorAlgebra_tprod, TensorAlgebra.tprod_apply]
+        exact ⟨TensorPower.mulEquiv (a ⊗ₜ[R] PiTensorProduct.tprod R fun _ : Fin 1 => m), by
+          rw [toTensorAlgebra_mulEquiv, TensorPower.toTensorAlgebra_tprod, TensorAlgebra.tprod_apply]
           simp⟩
 
 /-- The canonical map identifies the `n`-th tensor power of `M` with the degree-`n` homogeneous
@@ -166,18 +169,19 @@ def toTensorAlgebraEquiv (n : ℕ) :
 `TensorPower.toTensorAlgebra x`. -/
 @[simp]
 theorem coe_toTensorAlgebraEquiv (n : ℕ) (x : ⨂[R]^n M) :
-    (toTensorAlgebraEquiv n x : TensorAlgebra R M) = toTensorAlgebra x := rfl
+    (toTensorAlgebraEquiv n x : TensorAlgebra R M) = TensorPower.toTensorAlgebra x := rfl
 
 end TensorPower
 
 namespace TensorAlgebra
+open scoped _root_.TensorAlgebra
 
 /-- Under `TensorPower.toTensorAlgebraEquiv`, multiplication of homogeneous pieces is the graded
 multiplication of tensor powers. This is the naturality that makes `powRangeMulEquiv` an
 isomorphism. -/
 theorem mulMap_congr_toTensorAlgebraEquiv (i j : ℕ) (w : (⨂[R]^i M) ⊗[R] (⨂[R]^j M)) :
-    Submodule.mulMap (LinearMap.range (ι R : M →ₗ[R] TensorAlgebra R M) ^ i)
-        (LinearMap.range (ι R : M →ₗ[R] TensorAlgebra R M) ^ j)
+    Submodule.mulMap (LinearMap.range (_root_.TensorAlgebra.ι R : M →ₗ[R] TensorAlgebra R M) ^ i)
+        (LinearMap.range (_root_.TensorAlgebra.ι R : M →ₗ[R] TensorAlgebra R M) ^ j)
         (TensorProduct.congr (TensorPower.toTensorAlgebraEquiv i)
           (TensorPower.toTensorAlgebraEquiv j) w) =
       TensorPower.toTensorAlgebra (TensorPower.mulEquiv w) := by
@@ -192,8 +196,8 @@ theorem mulMap_congr_toTensorAlgebraEquiv (i j : ℕ) (w : (⨂[R]^i M) ⊗[R] (
 product: there are no relations beyond the ones already present in the tensor product. -/
 theorem mulMap_pow_range_ι_injective (i j : ℕ) :
     Function.Injective
-      (Submodule.mulMap (LinearMap.range (ι R : M →ₗ[R] TensorAlgebra R M) ^ i)
-        (LinearMap.range (ι R : M →ₗ[R] TensorAlgebra R M) ^ j)) := by
+      (Submodule.mulMap (LinearMap.range (_root_.TensorAlgebra.ι R : M →ₗ[R] TensorAlgebra R M) ^ i)
+        (LinearMap.range (_root_.TensorAlgebra.ι R : M →ₗ[R] TensorAlgebra R M) ^ j)) := by
   intro x y h
   set e := TensorProduct.congr (TensorPower.toTensorAlgebraEquiv (R := R) (M := M) i)
     (TensorPower.toTensorAlgebraEquiv (R := R) (M := M) j) with he
@@ -206,16 +210,16 @@ theorem mulMap_pow_range_ι_injective (i j : ℕ) :
 /-- The corestriction of `Submodule.mulMap` to the product submodule is injective as well. -/
 theorem mulMap'_pow_range_ι_injective (i j : ℕ) :
     Function.Injective
-      (Submodule.mulMap' (LinearMap.range (ι R : M →ₗ[R] TensorAlgebra R M) ^ i)
-        (LinearMap.range (ι R : M →ₗ[R] TensorAlgebra R M) ^ j)) := fun _ _ h =>
+      (Submodule.mulMap' (LinearMap.range (_root_.TensorAlgebra.ι R : M →ₗ[R] TensorAlgebra R M) ^ i)
+        (LinearMap.range (_root_.TensorAlgebra.ι R : M →ₗ[R] TensorAlgebra R M) ^ j)) := fun _ _ h =>
   mulMap_pow_range_ι_injective i j (congrArg Subtype.val h)
 
 /-- **Multiplication identifies the tensor product of two homogeneous pieces of the tensor
 algebra with the piece in the sum of the degrees.** -/
 def powRangeMulEquiv (i j : ℕ) :
-    ↥(LinearMap.range (ι R : M →ₗ[R] TensorAlgebra R M) ^ i) ⊗[R]
-        ↥(LinearMap.range (ι R : M →ₗ[R] TensorAlgebra R M) ^ j) ≃ₗ[R]
-      ↥(LinearMap.range (ι R : M →ₗ[R] TensorAlgebra R M) ^ (i + j)) :=
+    ↥(LinearMap.range (_root_.TensorAlgebra.ι R : M →ₗ[R] TensorAlgebra R M) ^ i) ⊗[R]
+        ↥(LinearMap.range (_root_.TensorAlgebra.ι R : M →ₗ[R] TensorAlgebra R M) ^ j) ≃ₗ[R]
+      ↥(LinearMap.range (_root_.TensorAlgebra.ι R : M →ₗ[R] TensorAlgebra R M) ^ (i + j)) :=
   (LinearEquiv.ofBijective _
       ⟨mulMap'_pow_range_ι_injective i j, Submodule.mulMap'_surjective _ _⟩).trans
     (LinearEquiv.ofEq _ _ (pow_add _ i j).symm)
@@ -223,24 +227,24 @@ def powRangeMulEquiv (i j : ℕ) :
 /-- `TensorAlgebra.powRangeMulEquiv i j` sends `a ⊗ₜ b` to the product `a * b`. -/
 @[simp]
 theorem coe_powRangeMulEquiv_tmul (i j : ℕ)
-    (a : ↥(LinearMap.range (ι R : M →ₗ[R] TensorAlgebra R M) ^ i))
-    (b : ↥(LinearMap.range (ι R : M →ₗ[R] TensorAlgebra R M) ^ j)) :
+    (a : ↥(LinearMap.range (_root_.TensorAlgebra.ι R : M →ₗ[R] TensorAlgebra R M) ^ i))
+    (b : ↥(LinearMap.range (_root_.TensorAlgebra.ι R : M →ₗ[R] TensorAlgebra R M) ^ j)) :
     (powRangeMulEquiv i j (a ⊗ₜ[R] b) : TensorAlgebra R M) = (a : TensorAlgebra R M) * b := rfl
 
 /-- `TensorAlgebra.powRangeMulEquiv` with the target degree `k` supplied by an equation
 `i + j = k`, so that a consumer whose degrees are presented as `1 + (n + 1)` rather than `n + 2`
 pays the transport once and outside the term. -/
 def powRangeMulEquivOfEq {i j k : ℕ} (h : i + j = k) :
-    ↥(LinearMap.range (ι R : M →ₗ[R] TensorAlgebra R M) ^ i) ⊗[R]
-        ↥(LinearMap.range (ι R : M →ₗ[R] TensorAlgebra R M) ^ j) ≃ₗ[R]
-      ↥(LinearMap.range (ι R : M →ₗ[R] TensorAlgebra R M) ^ k) :=
+    ↥(LinearMap.range (_root_.TensorAlgebra.ι R : M →ₗ[R] TensorAlgebra R M) ^ i) ⊗[R]
+        ↥(LinearMap.range (_root_.TensorAlgebra.ι R : M →ₗ[R] TensorAlgebra R M) ^ j) ≃ₗ[R]
+      ↥(LinearMap.range (_root_.TensorAlgebra.ι R : M →ₗ[R] TensorAlgebra R M) ^ k) :=
   (powRangeMulEquiv i j).trans (LinearEquiv.ofEq _ _ (by rw [h]))
 
 /-- `TensorAlgebra.powRangeMulEquivOfEq h` sends `a ⊗ₜ b` to the product `a * b`. -/
 @[simp]
 theorem coe_powRangeMulEquivOfEq_tmul {i j k : ℕ} (h : i + j = k)
-    (a : ↥(LinearMap.range (ι R : M →ₗ[R] TensorAlgebra R M) ^ i))
-    (b : ↥(LinearMap.range (ι R : M →ₗ[R] TensorAlgebra R M) ^ j)) :
+    (a : ↥(LinearMap.range (_root_.TensorAlgebra.ι R : M →ₗ[R] TensorAlgebra R M) ^ i))
+    (b : ↥(LinearMap.range (_root_.TensorAlgebra.ι R : M →ₗ[R] TensorAlgebra R M) ^ j)) :
     (powRangeMulEquivOfEq h (a ⊗ₜ[R] b) : TensorAlgebra R M) = (a : TensorAlgebra R M) * b := rfl
 
 end TensorAlgebra
@@ -248,3 +252,4 @@ end TensorAlgebra
 end
 
 end
+end Stacks

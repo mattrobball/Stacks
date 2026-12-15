@@ -125,15 +125,17 @@ by `Lean.Meta.isLevelDefEqAux`, and in that proof the postponed constraints cost
 * [Stacks Project, Tag 0FRQ](https://stacks.math.columbia.edu/tag/0FRQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe t a w z s v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section Core
 
@@ -252,7 +254,7 @@ section Heq
 
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
   [HasWeakSheafify J AddCommGrpCat.{max u v}]
-  {A : GradedAlgebra.{t, max u v} (toRingCat J Osharp)}
+  {A : GradedAlgebra.{t, max u v} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   (P : GradedModule.{t, max u v, max u v} A) (N : LeftGradedModule.{t, max u v, max u v} A)
 
 /-- Local sections `x ⊗ y` of propositionally equal total degrees, with corresponding indices
@@ -270,7 +272,7 @@ theorem tmul_heq {n n' : ℤ} (hn : n = n') {p : TensorIndex n} {p' : TensorInde
 
 end Heq
 
-variable {A B : DifferentialGradedAlgebra.{t, max u v} (toRingCat J Osharp)}
+variable {A B : DifferentialGradedAlgebra.{t, max u v} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   (M : DifferentialGradedModule.{t, max u v, max u v} A)
   (N : DifferentialGradedBimodule.{t, max u v, max u v} A B)
   [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
@@ -299,7 +301,7 @@ theorem dgTmul_apply (i j : ℤ) (U : Cᵒᵖ) (x : (M.complex.X i).val.obj U)
 /-- The multiplication map of `M ⊗_A N` is linear over the sheaf of rings in the first
 variable. -/
 theorem dgTensorRight_tmul_smul_left (i j : ℤ) (U : Cᵒᵖ)
-    (r : (toRingCat J Osharp).obj.obj U) (x : (M.complex.X i).val.obj U)
+    (r : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) (x : (M.complex.X i).val.obj U)
     (y : (N.complex.X j).val.obj U) :
     dgTmul M N i j U (r • x) y = r • dgTmul M N i j U x y :=
   ((tmulBalanced (gP M) N.toGradedBimodule.toLeftGradedModule (i + j)).app
@@ -308,7 +310,7 @@ theorem dgTensorRight_tmul_smul_left (i j : ℤ) (U : Cᵒᵖ)
 /-- The multiplication map of `M ⊗_A N` is linear over the sheaf of rings in the second
 variable. -/
 theorem dgTensorRight_tmul_smul_right (i j : ℤ) (U : Cᵒᵖ)
-    (r : (toRingCat J Osharp).obj.obj U) (x : (M.complex.X i).val.obj U)
+    (r : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) (x : (M.complex.X i).val.obj U)
     (y : (N.complex.X j).val.obj U) :
     dgTmul M N i j U x (r • y) = r • dgTmul M N i j U x y :=
   ((tmulBalanced (gP M) N.toGradedBimodule.toLeftGradedModule (i + j)).app
@@ -443,7 +445,7 @@ omit [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
   [HasWeakSheafify J AddCommGrpCat.{max u v}] in
 /-- The slice family `balZApp α i j d hd W x y` is linear over the sheaf of rings in `x`. -/
 theorem balZApp_smul_left (α : LocalBalancedBilinear M N L n U) (i j d : ℤ)
-    (hd : i + j + n = d) (W : Cᵒᵖ) (r : (toRingCat J Osharp).obj.obj W)
+    (hd : i + j + n = d) (W : Cᵒᵖ) (r : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj W)
     (x : (M.complex.X i).val.obj W) (y : (N.complex.X j).val.obj W) :
     balZApp α i j d hd W (r • x) y = r • balZApp α i j d hd W x y :=
   zApp_ext fun X k g => by
@@ -453,7 +455,7 @@ omit [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
   [HasWeakSheafify J AddCommGrpCat.{max u v}] in
 /-- The slice family `balZApp α i j d hd W x y` is linear over the sheaf of rings in `y`. -/
 theorem balZApp_smul_right (α : LocalBalancedBilinear M N L n U) (i j d : ℤ)
-    (hd : i + j + n = d) (W : Cᵒᵖ) (r : (toRingCat J Osharp).obj.obj W)
+    (hd : i + j + n = d) (W : Cᵒᵖ) (r : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj W)
     (x : (M.complex.X i).val.obj W) (y : (N.complex.X j).val.obj W) :
     balZApp α i j d hd W x (r • y) = r • balZApp α i j d hd W x y :=
   zApp_ext fun X k g => by
@@ -532,14 +534,14 @@ noncomputable def balZ (α : LocalBalancedBilinear M N L n U) (m d : ℤ) (hd : 
 
 /-- Restriction of presheaves of modules to the slice site over `U`. -/
 noncomputable abbrev sliceRestrict (U : C) :
-    PresheafOfModules.{max u v} (toRingCat J Osharp).obj ⥤
-      PresheafOfModules.{max u v} ((toRingCat J Osharp).over U).obj :=
-  Stacks.SheafOfModules.SliceSheafification.presheafOverFunctor.{max u v} (toRingCat J Osharp) U
+    PresheafOfModules.{max u v} (CategoryTheory.Sheaf.toRingCat J Osharp).obj ⥤
+      PresheafOfModules.{max u v} ((CategoryTheory.Sheaf.toRingCat J Osharp).over U).obj :=
+  Stacks.SheafOfModules.SliceSheafification.presheafOverFunctor.{max u v} (CategoryTheory.Sheaf.toRingCat J Osharp) U
 
 /-- Evaluation of a slice family at the identity: the morphism of presheaves of modules on the
 slice site over `U` from the restriction of the presheaf of slice families of `Lp` to the
 restriction of `Lp`. -/
-noncomputable def evSlice (Lp : SheafOfModules.{max u v} (toRingCat J Osharp)) (U : C) :
+noncomputable def evSlice (Lp : SheafOfModules.{max u v} (CategoryTheory.Sheaf.toRingCat J Osharp)) (U : C) :
     (sliceRestrict U).obj (sliceFamily Lp.val U) ⟶ (sliceRestrict U).obj Lp.val where
   app V := ModuleCat.ofHom (X := ((sliceRestrict U).obj (sliceFamily Lp.val U)).obj V)
       (Y := ((sliceRestrict U).obj Lp.val).obj V)
@@ -670,7 +672,7 @@ theorem descSlice_tmul (α : LocalBalancedBilinear M N L n U) (m d : ℤ) (hd : 
   rfl
 
 /-- A bilinear map of presheaves of modules, restricted to the slice site over `U`. -/
-def bilOver {P₁ P₂ P₃ : PresheafOfModules.{max u v} (toRingCat J Osharp).obj}
+def bilOver {P₁ P₂ P₃ : PresheafOfModules.{max u v} (CategoryTheory.Sheaf.toRingCat J Osharp).obj}
     (β : Stacks.BilinearMap P₁ P₂ P₃) (U : C) :
     Stacks.BilinearMap ((sliceRestrict U).obj P₁) ((sliceRestrict U).obj P₂)
       ((sliceRestrict U).obj P₃) where
@@ -798,7 +800,7 @@ theorem compTmulApp_add_right (f : LocalHom (dgTensorRight M N) L n U) (i j k : 
 /-- The composition of a local homomorphism with the multiplication map is linear over the sheaf
 of rings in the first variable. -/
 theorem compTmulApp_smul_left (f : LocalHom (dgTensorRight M N) L n U) (i j k : ℤ)
-    (hijk : i + j + n = k) (V : Over U) (r : (toRingCat J Osharp).obj.obj (Opposite.op V.left))
+    (hijk : i + j + n = k) (V : Over U) (r : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj (Opposite.op V.left))
     (x : (M.complex.X i).val.obj (Opposite.op V.left))
     (y : (N.complex.X j).val.obj (Opposite.op V.left)) :
     compTmulApp f i j k hijk V (r • x) y = r • compTmulApp f i j k hijk V x y :=
@@ -809,7 +811,7 @@ theorem compTmulApp_smul_left (f : LocalHom (dgTensorRight M N) L n U) (i j k : 
 /-- The composition of a local homomorphism with the multiplication map is linear over the sheaf
 of rings in the second variable. -/
 theorem compTmulApp_smul_right (f : LocalHom (dgTensorRight M N) L n U) (i j k : ℤ)
-    (hijk : i + j + n = k) (V : Over U) (r : (toRingCat J Osharp).obj.obj (Opposite.op V.left))
+    (hijk : i + j + n = k) (V : Over U) (r : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj (Opposite.op V.left))
     (x : (M.complex.X i).val.obj (Opposite.op V.left))
     (y : (N.complex.X j).val.obj (Opposite.op V.left)) :
     compTmulApp f i j k hijk V x (r • y) = r • compTmulApp f i j k hijk V x y :=
@@ -936,7 +938,7 @@ theorem psiZApp_add (f : LocalHom (dgTensorRight M N) L n U) (i j : ℤ) (hij : 
 
 /-- The slice family `psiZApp f i j hij W w` is linear over the sheaf of rings in `w`. -/
 theorem psiZApp_smul (f : LocalHom (dgTensorRight M N) L n U) (i j : ℤ) (hij : i + n = j)
-    (W : Cᵒᵖ) (r : (toRingCat J Osharp).obj.obj W)
+    (W : Cᵒᵖ) (r : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj W)
     (w : (gradedTensorPre (gP M) N.toGradedBimodule.toLeftGradedModule i).obj W) :
     psiZApp f i j hij W (r • w) = r • psiZApp f i j hij W w :=
   zApp_ext fun X k g => by
@@ -1106,7 +1108,7 @@ theorem gradedTensorMapRight_unit (hh : gP M ⟶ gP M') (m : ℤ) (X : Cᵒᵖ)
         (gradedTensorUnit (gP M') N.toGradedBimodule.toLeftGradedModule m) X
         (PresheafOfModules.Hom.app
           (gradedTensorMapPreRight hh N.toGradedBimodule.toLeftGradedModule m) X w) :=
-  PresheafOfModules.unit_naturality_apply (α := 𝟙 (toRingCat J Osharp).obj)
+  PresheafOfModules.unit_naturality_apply (α := 𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
     (φ := gradedTensorMapPreRight hh N.toGradedBimodule.toLeftGradedModule m) X w
 
 /-- **The functoriality of `M ⊗_A N` commutes with the right action of `B`**. -/
@@ -1122,7 +1124,7 @@ theorem gradedTensorMapRight_smul (hh : gP M ⟶ gP M') (m i : ℤ) (X : Cᵒᵖ
   have hsurj : PresheafOfModules.IsLocallySurjective J
       (gradedTensorUnit (gP M) N.toGradedBimodule.toLeftGradedModule m) :=
     PresheafOfModules.isLocallySurjective_sheafificationAdjunction_unit_app
-      (α := 𝟙 (toRingCat J Osharp).obj) _
+      (α := 𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) _
   refine Stacks.BilinearMap.app_eq_of_isLocallySurjective
     (gradedTensor (gP M') N.toGradedBimodule.toLeftGradedModule (m + i)).isSheaf.isSeparated
     (gradedTensorUnit (gP M) N.toGradedBimodule.toLeftGradedModule m)
@@ -1198,3 +1200,4 @@ end RelativeTensor
 end SheafOfModules
 
 end
+end Stacks

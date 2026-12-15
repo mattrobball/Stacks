@@ -63,15 +63,15 @@ def rightDerivedFunctorPlusMap {G G' : A ⥤ B'} [G.Additive] [G'.Additive] (c :
     G.rightDerivedFunctorPlus ⟶ G'.rightDerivedFunctorPlus :=
   Functor.rightDerivedNatTrans _ _ G.rightDerivedFunctorPlusUnith G'.rightDerivedFunctorPlusUnith
     (HomotopyCategory.Plus.quasiIso A)
-    (Functor.whiskerRight (Functor.mapHomotopyCategoryPlusNatTrans c) DerivedCategory.Plus.Qh)
+    (Functor.whiskerRight (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans c) DerivedCategory.Plus.Qh)
 
 /-- The map `R(c) : RG ⟶ RG'` is an isomorphism when `c : G ⟶ G'` is. -/
 instance isIso_rightDerivedFunctorPlusMap {G G' : A ⥤ B'} [G.Additive] [G'.Additive]
     (c : G ⟶ G') [IsIso c] : IsIso (rightDerivedFunctorPlusMap c) := by
   let e : G ≅ G' := asIso c
   have : rightDerivedFunctorPlusMap c =
-      (Functor.rightDerivedFunctorPlusNatIso e).hom := by
-    unfold rightDerivedFunctorPlusMap Functor.rightDerivedFunctorPlusNatIso
+      (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso e).hom := by
+    unfold rightDerivedFunctorPlusMap CategoryTheory.Functor.rightDerivedFunctorPlusNatIso
     rfl
   rw [this]
   infer_instance
@@ -81,25 +81,25 @@ induced by the underived base change map `c : F ⋙ β ⟶ α ⋙ F'`: the ident
 `β ∘ RF = R(β ∘ F)` for the exact `β`, then `R(c)`, then the canonical comparison
 `R(F' ∘ α) ⟶ RF' ∘ Rα` of [Stacks, Tag 05T2], with `Rα = α` for the exact `α`. -/
 def baseChangeMapPlus (c : F ⋙ β ⟶ α ⋙ F') :
-    F.rightDerivedFunctorPlus ⋙ β.mapDerivedCategoryPlus ⟶
-      α.mapDerivedCategoryPlus ⋙ F'.rightDerivedFunctorPlus :=
-  haveI := Functor.isIso_rightDerivedFunctorPlusComp_of_rightAcyclic F β
-    (fun I _ ↦ Functor.rightAcyclic_of_exact β (F.obj I))
+    F.rightDerivedFunctorPlus ⋙ (CategoryTheory.Functor.mapDerivedCategoryPlus β) ⟶
+      (CategoryTheory.Functor.mapDerivedCategoryPlus α) ⋙ F'.rightDerivedFunctorPlus :=
+  haveI := CategoryTheory.Functor.isIso_rightDerivedFunctorPlusComp_of_rightAcyclic F β
+    (fun I _ ↦ CategoryTheory.Functor.rightAcyclic_of_exact β (F.obj I))
   Functor.whiskerLeft F.rightDerivedFunctorPlus
-      (Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus β).inv ≫
-    inv (Functor.rightDerivedFunctorPlusComp F β) ≫ rightDerivedFunctorPlusMap c ≫
-    Functor.rightDerivedFunctorPlusComp α F' ≫
-    Functor.whiskerRight (Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus α).hom
+      (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus β).inv ≫
+    inv (CategoryTheory.Functor.rightDerivedFunctorPlusComp F β) ≫ rightDerivedFunctorPlusMap c ≫
+    CategoryTheory.Functor.rightDerivedFunctorPlusComp α F' ≫
+    Functor.whiskerRight (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus α).hom
       F'.rightDerivedFunctorPlus
 
 /-- **The canonical base change map is an isomorphism** as soon as the underived base change map
 `c` is one and `α` carries every injective object to an object right acyclic for `F'`. -/
 theorem isIso_baseChangeMapPlus (c : F ⋙ β ⟶ α ⋙ F') [IsIso c]
-    (hacyclic : ∀ I : A, Injective I → F'.rightAcyclic (α.obj I)) :
+    (hacyclic : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic F' (α.obj I))) :
     IsIso (baseChangeMapPlus α β F F' c) := by
-  have := Functor.isIso_rightDerivedFunctorPlusComp_of_rightAcyclic F β
-    (fun I _ ↦ Functor.rightAcyclic_of_exact β (F.obj I))
-  have := Functor.isIso_rightDerivedFunctorPlusComp_of_rightAcyclic α F' hacyclic
+  have := CategoryTheory.Functor.isIso_rightDerivedFunctorPlusComp_of_rightAcyclic F β
+    (fun I _ ↦ CategoryTheory.Functor.rightAcyclic_of_exact β (F.obj I))
+  have := CategoryTheory.Functor.isIso_rightDerivedFunctorPlusComp_of_rightAcyclic α F' hacyclic
   unfold baseChangeMapPlus
   infer_instance
 

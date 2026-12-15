@@ -69,9 +69,10 @@ one site is produced from `S`, `U` and `R` by `AlgebraicGeometry.BigFppfSite.exi
 * [Stacks Project, Tag 07S6](https://stacks.math.columbia.edu/tag/07S6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 open Stacks.Groupoids Stacks.Morphisms AlgebraicGeometry.GroupoidScheme
 
 noncomputable section
@@ -107,7 +108,7 @@ theorem exists_isOpenImmersion_chart_quotientSheaf_of_isInvariantOpen {S : Schem
     ∃ (X Y : BigFppfOver B S hS) (π : Y ⟶ X) (gS : F.obj Y ⟶ G.objects)
       (k : yoneda.obj X ⟶ (quotientSheaf J F (groupoidPreRelation G)).obj),
       IsOpenImmersion B S hS k ∧
-      ((BigFppfOver.toScheme B S hS).obj X).size ≤ G.objects.left.size ∧
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj X)) ≤ (AlgebraicGeometry.Scheme.size G.objects.left) ∧
       AlgebraicGeometry.IsOpenImmersion gS.left ∧
       Set.range gS.left.base = (V : Set G.objects.left) ∧
       Function.Surjective ((BigFppfOver.toScheme B S hS).map π).base ∧
@@ -595,3 +596,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

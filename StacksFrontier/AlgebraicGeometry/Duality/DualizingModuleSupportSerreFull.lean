@@ -91,13 +91,13 @@ universe u w
 
 namespace Stacks.Duality
 
-variable {X : Scheme.{u}} [IsNoetherian X] [HasDerivedCategory.{w} X.Modules] {ω : X.Modules}
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [HasDerivedCategory.{w} X.Modules] {ω : X.Modules}
   {K : DerivedCategory X.Modules} {n : ℤ}
 
 /-- The dimension function attached to a dualizing complex, as a
 `TopologicalSpace.DimensionFunction` ([Stacks, Tag 0AWF]). -/
 theorem exists_dimensionFunction_eq_associatedShiftFunction (hK : IsDualizingComplex K) :
-    ∃ D : DimensionFunction X, ∀ x : X, D x = associatedShiftFunction K x :=
+    ∃ D : TopologicalSpace.DimensionFunction X, ∀ x : X, D x = associatedShiftFunction K x :=
   (isUniversallyCatenary_and_isDimensionFunction_associatedShiftFunction hK).2.2
 
 /-- At the generic point `ξ` of an irreducible component the stalk of `H^{-δ(ξ)}(K)` is nonzero,
@@ -105,10 +105,10 @@ so `n ≤ -δ(ξ)`. -/
 theorem IsDualizingModuleOf.le_neg_associatedShiftFunction (h : IsDualizingModuleOf ω K n)
     {ξ : X} (hξ : ξ ∈ genericPoints X) : n ≤ -associatedShiftFunction K ξ := by
   have hd : ringKrullDim (X.presheaf.stalk ξ) = ((0 : ℕ) : WithBot ℕ∞) :=
-    (ringKrullDim_stalk_eq_zero_iff_mem_genericPoints X ξ).mpr hξ
+    (AlgebraicGeometry.ringKrullDim_stalk_eq_zero_iff_mem_genericPoints X ξ).mpr hξ
   obtain ⟨-, L, hL, ⟨e⟩⟩ := stalk_homology_of_isDualizingComplex h.isDualizingComplex ξ
     (associatedShiftFunction K ξ) 0 hd (by simp)
-  have hnt := _root_.Dualizing.nontrivial_homology_neg_ringKrullDim L hL 0 hd
+  have hnt := Dualizing.nontrivial_homology_neg_ringKrullDim L hL 0 hd
   by_contra hlt
   have hzero := h.isZero_of_lt (-associatedShiftFunction K ξ) (by omega)
   have hsub := ModuleCat.isZero_iff_subsingleton.mp
@@ -125,7 +125,7 @@ private theorem exists_genericPoint_max_associatedShiftFunction (hK : IsDualizin
         (d : ℤ) = associatedShiftFunction K ξ - associatedShiftFunction K x := by
   obtain ⟨D, hD⟩ := exists_dimensionFunction_eq_associatedShiftFunction hK
   obtain ⟨ξ, hξ, hξx, hmax, d, hd, hdξ⟩ :=
-    DimensionFunction.exists_genericPoint_ringKrullDim_stalk_eq D x
+    AlgebraicGeometry.DimensionFunction.exists_genericPoint_ringKrullDim_stalk_eq D x
   rw [hD, hD] at hdξ
   exact ⟨ξ, hξ, hξx, fun η hη => by rw [← hD, ← hD]; exact hmax η hη, d, hd, hdξ⟩
 
@@ -153,7 +153,7 @@ theorem IsDualizingModuleOf.stalk_dichotomy (h : IsDualizingModuleOf ω K n) (x 
     (x ∈ {x : X | ∃ ξ ∈ genericPoints X, x ∈ closure {ξ} ∧
         ∀ η ∈ genericPoints X, associatedShiftFunction K η ≤ associatedShiftFunction K ξ} ∧
       ∃ (L : DerivedCategory (ModuleCat.{u} (X.presheaf.stalk x))) (d : ℕ),
-        _root_.Dualizing.IsNormalizedDualizingComplex.{u, u} L ∧
+        Dualizing.IsNormalizedDualizingComplex.{u, u} L ∧
           ringKrullDim (X.presheaf.stalk x) = (d : WithBot ℕ∞) ∧
             Nonempty ((modulesStalkFunctor x).obj ω ≅
               (DerivedCategory.homologyFunctor (ModuleCat.{u} (X.presheaf.stalk x))
@@ -185,29 +185,29 @@ theorem IsDualizingModuleOf.stalk_dichotomy (h : IsDualizingModuleOf ω K n) (x 
 /-- The support of the dualizing module, for the dimension function attached to `K`. -/
 theorem IsDualizingModuleOf.supp_eq_setOf_associatedShiftFunction
     (h : IsDualizingModuleOf ω K n) :
-    (⟨ω.val, ω.isSheaf⟩ : RingedSpace.ModuleSheaf.{u} X.toRingedSpace).supp =
+    (⟨ω.val, ω.isSheaf⟩ : AlgebraicGeometry.RingedSpace.ModuleSheaf.{u} X.toRingedSpace).supp =
       {x : X | ∃ ξ ∈ genericPoints X, x ∈ closure {ξ} ∧
         ∀ η ∈ genericPoints X, associatedShiftFunction K η ≤ associatedShiftFunction K ξ} := by
   ext x
   rw [AlgebraicGeometry.SheafOfModules.mem_supp_iff_nontrivial_stalkFunctor]
   rcases h.stalk_dichotomy x with ⟨hx, L, d, hL, hd, ⟨e⟩⟩ | ⟨hx, hsub⟩
   · exact iff_of_true (e.toLinearEquiv.toEquiv.nontrivial_congr.mpr
-      (_root_.Dualizing.nontrivial_homology_neg_ringKrullDim L hL d hd)) hx
+      (Dualizing.nontrivial_homology_neg_ringKrullDim L hL d hd)) hx
   · exact iff_of_false (not_nontrivial_iff_subsingleton.mpr hsub) hx
 
 /-- **The support of a dualizing module.** On a connected Noetherian scheme the support of the
 dualizing module of a dualizing complex is the union of the irreducible components of maximal
 dimension, for any dimension function `δ` on `X`. -/
 theorem IsDualizingModuleOf.supp_eq_maxDimensionalComponents_of_dimensionFunction [ConnectedSpace X]
-    (h : IsDualizingModuleOf ω K n) (δ : DimensionFunction X) :
-    (⟨ω.val, ω.isSheaf⟩ : RingedSpace.ModuleSheaf.{u} X.toRingedSpace).supp =
+    (h : IsDualizingModuleOf ω K n) (δ : TopologicalSpace.DimensionFunction X) :
+    (⟨ω.val, ω.isSheaf⟩ : AlgebraicGeometry.RingedSpace.ModuleSheaf.{u} X.toRingedSpace).supp =
       {x : X | ∃ ξ ∈ genericPoints X, x ∈ closure {ξ} ∧
         ∀ η ∈ genericPoints X, δ η ≤ δ ξ} := by
   obtain ⟨D, hD⟩ := exists_dimensionFunction_eq_associatedShiftFunction h.isDualizingComplex
   rw [h.supp_eq_setOf_associatedShiftFunction]
   simp_rw [← hD]
-  exact DimensionFunction.maximalComponents_eq
-    (isLocallyNoetherianSpace_of_isLocallyNoetherian X) D δ
+  exact TopologicalSpace.DimensionFunction.maximalComponents_eq
+    (AlgebraicGeometry.isLocallyNoetherianSpace_of_isLocallyNoetherian X) D δ
 
 /-- **Stacks Project, Tag 0AWK.** Let `X` be a connected Noetherian scheme and let `ω` be a
 dualizing module on `X`, the cohomology sheaf of a dualizing complex `K` in the leftmost degree
@@ -217,18 +217,18 @@ is a coherent `𝒪_X`-module having property `(S₂)`. -/
 @[stacks 0AWK]
 theorem IsDualizingModuleOf.supp_eq_and_isCoherent_and_sheafHasPropertySk_two
     [ConnectedSpace X] (h : IsDualizingModuleOf ω K n) :
-    (∀ δ : DimensionFunction X,
-      (⟨ω.val, ω.isSheaf⟩ : RingedSpace.ModuleSheaf.{u} X.toRingedSpace).supp =
+    (∀ δ : TopologicalSpace.DimensionFunction X,
+      (⟨ω.val, ω.isSheaf⟩ : AlgebraicGeometry.RingedSpace.ModuleSheaf.{u} X.toRingedSpace).supp =
         {x : X | ∃ ξ ∈ genericPoints X, x ∈ closure {ξ} ∧
           ∀ η ∈ genericPoints X, δ η ≤ δ ξ}) ∧
-      _root_.SheafOfModules.IsCoherent ω ∧ SheafHasPropertySk X ω 2 := by
+      Root.SheafOfModules.IsCoherent ω ∧ AlgebraicGeometry.SheafHasPropertySk X ω 2 := by
   refine ⟨h.supp_eq_maxDimensionalComponents_of_dimensionFunction, h.isCoherent, ?_⟩
   -- `(S₂)`: where the stalk of `ω` is the canonical module of the local ring the depth bound for
   -- canonical modules applies, and where it vanishes the condition is empty.
   intro x
   rcases h.stalk_dichotomy x with ⟨-, L, d, hL, hd, ⟨e⟩⟩ | ⟨-, hsub⟩
   · let φ := (stalkLinearEquivModulesStalkFunctor ω x).trans e.toLinearEquiv
-    have hdepth := _root_.Dualizing.min_two_le_depth_canonicalModule d L hL hd
+    have hdepth := Dualizing.min_two_le_depth_canonicalModule d L hL hd
     rw [← Module.depth_eq_depth_of_linearEquiv _ φ] at hdepth
     have hsupp := (Module.supportDim_eq_of_equiv φ).trans_le
       ((Module.supportDim_le_ringKrullDim _ _).trans (le_of_eq hd))

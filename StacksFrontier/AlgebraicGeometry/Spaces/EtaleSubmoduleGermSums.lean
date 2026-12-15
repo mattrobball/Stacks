@@ -40,13 +40,15 @@ groups preserving filtered colimits:
 * [Stacks Project, Tag 08GT](https://stacks.math.columbia.edu/tag/08GT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u
 
 namespace CategoryTheory.GrothendieckTopology.Point
+open scoped _root_.CategoryTheory.GrothendieckTopology _root_.CategoryTheory.GrothendieckTopology.Point
 
 variable {C : Type*} [Category C] [LocallySmall.{w} C] {J : GrothendieckTopology C}
   (Φ : J.Point.{w}) {R : Cᵒᵖ ⥤ RingCat.{w}} (M : PresheafOfModules.{w} R)
@@ -80,8 +82,9 @@ theorem toPresheafFiber_add {Y Z : C} (y : Φ.fiber.obj Y) (z : Φ.fiber.obj Z)
 end CategoryTheory.GrothendieckTopology.Point
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Transport
 
@@ -215,9 +218,9 @@ theorem toPresheafFiber_add_mem_etaleGermSet
       ((liftSitePoint B S hS g t).fiber.elementsMk V₂ w₂)
   exact ⟨V₀, w₀, _, add_mem_etaleSubmodule_obj B S hS g hg N _ _
       (N.map_mem a.hom.op hn₁) (N.map_mem b.hom.op hn₂),
-    (etaleSitePoint B S hS X.obj x X.property).toPresheafFiber_add M.val _ z _ _ s₁ s₂
+    (CategoryTheory.GrothendieckTopology.Point.toPresheafFiber_add (etaleSitePoint B S hS X.obj x X.property) M.val _ z _ _ s₁ s₂
       ((toPresheafFiber_pushLift_map B S hS g hg t a.hom a.map_val n₁).trans he₁)
-      ((toPresheafFiber_pushLift_map B S hS g hg t b.hom b.map_val n₂).trans he₂)⟩
+      ((toPresheafFiber_pushLift_map B S hS g hg t b.hom b.map_val n₂).trans he₂))⟩
 
 /-- The sum of two sections of the étale pullback `M|_Y` is their sum as sections of `M`. -/
 theorem etaleModulePullback_add_eq {V : SmallEtale B S hS Y.obj}
@@ -272,3 +275,4 @@ end Sums
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -105,7 +105,7 @@ through the comparison `RU₁ ⋙ RU₂ ≅ RU` of
 comparisons for `U₁` and for `U₂`, read through `c`. -/
 def HomologyCompatible (n : ℤ) : Prop :=
   (exactRightDerivedPlusHomologyIso U n).inv ≫
-      Functor.whiskerRight (Functor.rightDerivedFunctorPlusCompIsoOfExact U₁ U₂ U c).inv
+      Functor.whiskerRight (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact U₁ U₂ U c).inv
         (DerivedCategory.Plus.homologyFunctor C₂ n) =
     Functor.whiskerLeft (DerivedCategory.Plus.homologyFunctor C₀ n) c.inv ≫
       Functor.whiskerRight (exactRightDerivedPlusHomologyIso U₁ n).inv U₂ ≫
@@ -125,7 +125,7 @@ def SingleCompatible : Prop :=
       (exactSingleFunctorRightDerivedPlusIso U₂ 0).hom.app (U₁.obj Y) ≫
         U₂.rightDerivedFunctorPlus.map
             ((exactSingleFunctorRightDerivedPlusIso U₁ 0).hom.app Y) ≫
-          (Functor.rightDerivedFunctorPlusCompIsoOfExact U₁ U₂ U c).hom.app
+          (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact U₁ U₂ U c).hom.app
             ((DerivedCategory.Plus.singleFunctor C₀ 0).obj Y)
 
 /-- **The cohomology comparison of an exact functor is compatible with a composition.** -/
@@ -226,7 +226,7 @@ an isomorphism of exact functors, at the composition isomorphism of the inverse 
 public theorem smallEtaleDerivedPullbackAbPlusCompIso_eq {A B C : Scheme.{u}} (a : A ⟶ B)
     (b : B ⟶ C) :
     smallEtaleDerivedPullbackAbPlusCompIso a b =
-      Functor.rightDerivedFunctorPlusCompIsoOfExact (smallEtalePullbackAb b)
+      CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact (smallEtalePullbackAb b)
         (smallEtalePullbackAb a) (smallEtalePullbackAb (a ≫ b))
         (smallEtalePullbackAbCompIso a b) := rfl
 

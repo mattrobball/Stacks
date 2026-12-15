@@ -93,19 +93,19 @@ to the fibre at `V'`, reindexed along the chosen pullback functor `h^*`. -/
 def fiberCartesianRestriction (F : s.Cᵒᵖ ⥤ AddCommGrpCat.{max w uD vD uC})
     {V V' : s.base.C} (h : V' ⟶ V) :
     ((Functor.Fiber.fiberInclusion (p := s.p) (S := V)).op ⋙ F) ⟶
-      ((Functor.chosenPullbacks s.p).pullbackFunctor h).op ⋙
+      ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor h).op ⋙
         ((Functor.Fiber.fiberInclusion (p := s.p) (S := V')).op ⋙ F) where
-  app x := F.map (.op ((Functor.chosenPullbacks s.p).map h x.unop))
+  app x := F.map (.op ((CategoryTheory.Functor.chosenPullbacks s.p).map h x.unop))
   naturality := by
     intro X Y f
     change F.map ((Functor.Fiber.fiberInclusion.map f.unop).op) ≫
-        F.map (.op ((Functor.chosenPullbacks s.p).map h Y.unop)) =
-      F.map (.op ((Functor.chosenPullbacks s.p).map h X.unop)) ≫
+        F.map (.op ((CategoryTheory.Functor.chosenPullbacks s.p).map h Y.unop)) =
+      F.map (.op ((CategoryTheory.Functor.chosenPullbacks s.p).map h X.unop)) ≫
         F.map ((Functor.Fiber.fiberInclusion.map
-          ((Functor.chosenPullbacks s.p).homMap h f.unop)).op)
+          ((CategoryTheory.Functor.chosenPullbacks s.p).homMap h f.unop)).op)
     rw [← F.map_comp, ← F.map_comp]
     exact congrArg F.map
-      (congrArg (fun k => k.op) ((Functor.chosenPullbacks s.p).homMap_fac h f.unop).symm)
+      (congrArg (fun k => k.op) ((CategoryTheory.Functor.chosenPullbacks s.p).homMap_fac h f.unop).symm)
 
 /-- On an object of the fibre, `fiberCartesianRestriction` is restriction of `F` along the chosen
 cartesian lift. -/
@@ -113,7 +113,7 @@ cartesian lift. -/
 lemma fiberCartesianRestriction_app (F : s.Cᵒᵖ ⥤ AddCommGrpCat.{max w uD vD uC})
     {V V' : s.base.C} (h : V' ⟶ V) (x : s.p.Fiber V) :
     (fiberCartesianRestriction s F h).app (.op x) =
-      F.map (.op ((Functor.chosenPullbacks s.p).map h x)) :=
+      F.map (.op ((CategoryTheory.Functor.chosenPullbacks s.p).map h x)) :=
   rfl
 
 /-- **The presheaf of fibre homology.** The presheaf `L_{n,p}(F)` on the base whose value at `V` is
@@ -128,7 +128,7 @@ def fiberHomologyPresheafFunctor (n : ℕ) :
     { obj := fun V => CategoryHomology.categoryHomology.{uC, max w uD vD uC}
         ((Functor.Fiber.fiberInclusion (p := s.p) (S := V.unop)).op ⋙ F) n
       map := fun {_ _} h => CategoryHomology.categoryHomologyMap.{uC, uC, max w uD vD uC}
-        ((Functor.chosenPullbacks s.p).pullbackFunctor h.unop)
+        ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor h.unop)
         (fiberCartesianRestriction s F h.unop) n
       map_id := fun V =>
         CategoryHomology.categoryHomologyMap_pullbackFunctor_id.{uD, vD, uC, w}
@@ -152,29 +152,29 @@ def fiberHomologyPresheafFunctor (n : ℕ) :
         set αV' := Functor.whiskerLeft
           (Functor.Fiber.fiberInclusion (p := s.p) (S := V'.unop)).op α
         have hτ : αV ≫ τG = τF ≫
-            Functor.whiskerLeft ((Functor.chosenPullbacks s.p).pullbackFunctor h).op αV' := by
+            Functor.whiskerLeft ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor h).op αV' := by
           refine NatTrans.ext (funext fun x => ?_)
           change α.app (.op (Functor.Fiber.fiberInclusion.obj x.unop)) ≫
-              G.map (.op ((Functor.chosenPullbacks s.p).map h x.unop)) =
-            F.map (.op ((Functor.chosenPullbacks s.p).map h x.unop)) ≫
+              G.map (.op ((CategoryTheory.Functor.chosenPullbacks s.p).map h x.unop)) =
+            F.map (.op ((CategoryTheory.Functor.chosenPullbacks s.p).map h x.unop)) ≫
               α.app (.op (Functor.Fiber.fiberInclusion.obj
-                ((Functor.chosenPullbacks s.p).obj h x.unop)))
-          exact (α.naturality ((Functor.chosenPullbacks s.p).map h x.unop).op).symm
+                ((CategoryTheory.Functor.chosenPullbacks s.p).obj h x.unop)))
+          exact (α.naturality ((CategoryTheory.Functor.chosenPullbacks s.p).map h x.unop).op).symm
         have hid : (𝟭 (s.p.Fiber V.unop)).op.whiskerLeft τG = τG :=
           NatTrans.ext (funext fun _ => rfl)
         change CategoryHomology.categoryHomologyMap.{uC, uC, max w uD vD uC}
-              ((Functor.chosenPullbacks s.p).pullbackFunctor h) τF n ≫
+              ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor h) τF n ≫
             CategoryHomology.categoryHomologyMap.{uC, uC, max w uD vD uC}
               (𝟭 (s.p.Fiber V'.unop)) αV' n =
           CategoryHomology.categoryHomologyMap.{uC, uC, max w uD vD uC}
               (𝟭 (s.p.Fiber V.unop)) αV n ≫
             CategoryHomology.categoryHomologyMap.{uC, uC, max w uD vD uC}
-              ((Functor.chosenPullbacks s.p).pullbackFunctor h) τG n
+              ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor h) τG n
         rw [← CategoryHomology.categoryHomologyMap_comp.{uC, uC, uC, max w uD vD uC},
           ← CategoryHomology.categoryHomologyMap_comp.{uC, uC, uC, max w uD vD uC}, hid]
         simpa [Functor.comp_id, Functor.id_comp] using
           congrArg (fun θ => CategoryHomology.categoryHomologyMap
-            ((Functor.chosenPullbacks s.p).pullbackFunctor h) θ n) hτ.symm }
+            ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor h) θ n) hτ.symm }
   map_id F :=
     NatTrans.ext (funext fun V =>
       CategoryHomology.categoryHomologyMap_id.{uC, max w uD vD uC}
@@ -208,7 +208,7 @@ lemma fiberHomologyPresheaf_map (F : s.Cᵒᵖ ⥤ AddCommGrpCat.{max w uD vD uC
     {V V' : s.base.C} (h : V' ⟶ V) :
     (fiberHomologyPresheaf s F n).map h.op =
       CategoryHomology.categoryHomologyMap.{uC, uC, max w uD vD uC}
-        ((Functor.chosenPullbacks s.p).pullbackFunctor h) (fiberCartesianRestriction s F h) n :=
+        ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor h) (fiberCartesianRestriction s F h) n :=
   rfl
 
 /-- **Functoriality of the presheaf of fibre homology in the coefficients.** The map induced by

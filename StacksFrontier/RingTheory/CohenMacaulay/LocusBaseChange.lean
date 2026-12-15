@@ -42,9 +42,9 @@ Cohen–Macaulay if and only if the local ring of `K ⊗_k S` at a prime lying o
 
 namespace Stacks.CohenMacaulay.FiniteTypeBaseChange
 
-open IsLocalRing RingTheory.Sequence
+open _root_.IsLocalRing _root_.RingTheory.Sequence
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 attribute [local instance] Localization.AtPrime.algebraOfLiesOver
@@ -156,14 +156,14 @@ them. Then `S_𝔮` is Cohen–Macaulay if and only if `T_{𝔮K}` is Cohen–Ma
 square of `k`-algebras `Algebra.IsPushout k K S T`, as in the sibling 00P4; the two local rings
 are abstract `IsLocalization.AtPrime`s; and `𝔮_K` lying over `𝔮` is `Ideal.LiesOver`. See the
 module docstring.", ega "IV 6.7.1" "(i), CM, affine", sga "3 VIA 1.1.1" "special case"]
-public theorem isMaximalCohenMacaulay_iff (k K S T : Type*) [Field k] [Field K] [CommRing S]
+public theorem _root_.Stacks.Algebra.IsPushout.isMaximalCohenMacaulay_iff (k K S T : Type*) [Field k] [Field K] [CommRing S]
     [CommRing T] [Algebra k K] [Algebra k S] [Algebra k T] [Algebra K T] [Algebra S T]
     [IsScalarTower k K T] [IsScalarTower k S T] [Algebra.IsPushout k K S T]
     [Algebra.FiniteType k S] (𝔮 : Ideal S) [𝔮.IsPrime] (𝔮K : Ideal T) [𝔮K.IsPrime]
     [𝔮K.LiesOver 𝔮] (Sq : Type*) [CommRing Sq] [Algebra S Sq] [IsLocalization.AtPrime Sq 𝔮]
     [IsLocalRing Sq] (TqK : Type*) [CommRing TqK] [Algebra T TqK]
     [IsLocalization.AtPrime TqK 𝔮K] [IsLocalRing TqK] :
-    Module.IsMaximalCohenMacaulay Sq Sq ↔ Module.IsMaximalCohenMacaulay TqK TqK := by
+    Stacks.Module.IsMaximalCohenMacaulay Sq Sq ↔ Stacks.Module.IsMaximalCohenMacaulay TqK TqK := by
   rw [Stacks.CohenMacaulay.BaseFieldExtension.isMaximalCohenMacaulay_self_congr
       (IsLocalization.algEquiv 𝔮.primeCompl Sq (Localization.AtPrime 𝔮)).toRingEquiv,
     Stacks.CohenMacaulay.BaseFieldExtension.isMaximalCohenMacaulay_self_congr
@@ -201,7 +201,7 @@ end Stacks.CohenMacaulay.FiniteTypeBaseChange
 
 namespace Stacks.CohenMacaulay.LocusBaseChange
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-! ### The fibre ring is the local ring of the fibre -/
 
@@ -398,19 +398,19 @@ ring `S_𝔮 ⊗_R κ(𝔭)` is `Localization.AtPrime` of the image of `𝔮` in
 as in 00RH and 00RI, and Cohen-Macaulayness of a local ring (Definition 00N8) is
 `Module.IsMaximalCohenMacaulay A A` (tag 00NF). The conclusion is the source's equality of sets of
 primes; `Set.ext_iff` gives the pointwise form. See the module docstring."]
-public theorem setOf_isMaximalCohenMacaulay_fiber_eq_preimage_comap (R R' S S' : Type*)
+public theorem _root_.Stacks.Algebra.IsPushout.setOf_isMaximalCohenMacaulay_fiber_eq_preimage_comap (R R' S S' : Type*)
     [CommRing R] [CommRing R'] [CommRing S] [CommRing S'] [Algebra R R'] [Algebra R S]
     [Algebra R S'] [Algebra R' S'] [Algebra S S'] [IsScalarTower R R' S'] [IsScalarTower R S S']
     [Algebra.IsPushout R R' S S'] [Algebra.FiniteType R S] :
     {𝔮' : PrimeSpectrum S' |
-        Module.IsMaximalCohenMacaulay
+        Stacks.Module.IsMaximalCohenMacaulay
           (Localization.AtPrime (𝔮'.asIdeal.map (Ideal.Quotient.mk
             ((𝔮'.asIdeal.under R').map (algebraMap R' S')))))
           (Localization.AtPrime (𝔮'.asIdeal.map (Ideal.Quotient.mk
             ((𝔮'.asIdeal.under R').map (algebraMap R' S')))))} =
       PrimeSpectrum.comap (algebraMap S S') ⁻¹'
         {𝔮 : PrimeSpectrum S |
-          Module.IsMaximalCohenMacaulay
+          Stacks.Module.IsMaximalCohenMacaulay
             (Localization.AtPrime (𝔮.asIdeal.map (Ideal.Quotient.mk
               ((𝔮.asIdeal.under R).map (algebraMap R S)))))
             (Localization.AtPrime (𝔮.asIdeal.map (Ideal.Quotient.mk

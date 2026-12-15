@@ -38,6 +38,7 @@ syntomic.
 
 @[expose] public section
 
+namespace Stacks
 open AlgebraicGeometry CategoryTheory
 
 universe u
@@ -102,3 +103,4 @@ abbrev IsLocalCompleteIntersectionOverField {k : Type u} [Field k] {X : Scheme.{
   Syntomic f
 
 end AlgebraicGeometry
+end Stacks

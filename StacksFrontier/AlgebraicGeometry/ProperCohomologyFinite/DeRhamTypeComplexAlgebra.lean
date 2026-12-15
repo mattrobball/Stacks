@@ -34,9 +34,10 @@ with coherent terms.
   cohomology of the total complex above `b + m`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ComplexShape
+open _root_.CategoryTheory _root_.CategoryTheory.Limits ComplexShape
 
 universe v u
 
@@ -173,3 +174,4 @@ end Truncation
 end AlgebraicGeometry.DeRhamTypeComplex
 
 end
+end Stacks

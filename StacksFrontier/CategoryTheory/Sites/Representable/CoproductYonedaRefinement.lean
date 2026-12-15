@@ -33,6 +33,7 @@ for the comparison. The conclusion is then local surjectivity of a composite.
 * [Stacks Project, Tag 00WT](https://stacks.math.columbia.edu/tag/00WT)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -40,6 +41,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe v u
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 variable {C : Type u} [Category.{v} C]
 
@@ -63,19 +65,19 @@ theorem isLocallySurjective_sigmaDesc_refinement (J : GrothendieckTopology C) {I
     (U : I → C) {X : Cᵒᵖ ⥤ Type v} (f : ∀ i, yoneda.obj (U i) ⟶ X)
     {K : I → Type v} (V : ∀ i, K i → C) (q : ∀ i j, V i j ⟶ U i)
     (hcover : ∀ i, Sieve.generate (Presieve.ofArrows (V i) (q i)) ∈ J (U i))
-    (hlocal : IsLocallySurjective J (Sigma.desc f)) :
-    IsLocallySurjective J
+    (hlocal : CategoryTheory.Presheaf.IsLocallySurjective J (Sigma.desc f)) :
+    CategoryTheory.Presheaf.IsLocallySurjective J
       (Sigma.desc fun ij : Σ i, K i ↦ yoneda.map (q ij.1 ij.2) ≫ f ij.1) := by
   classical
   let F : I → Cᵒᵖ ⥤ Type v := fun i ↦ yoneda.obj (U i)
   let G : (Σ i, K i) → Cᵒᵖ ⥤ Type v := fun ij ↦ yoneda.obj (V ij.1 ij.2)
   let r : (∐ G) ⟶ (∐ F) := Sigma.desc fun ij ↦ yoneda.map (q ij.1 ij.2) ≫ Sigma.ι F ij.1
-  have hr : IsLocallySurjective J r := by
+  have hr : CategoryTheory.Presheaf.IsLocallySurjective J r := by
     refine ⟨fun {T} a ↦ ?_⟩
     obtain ⟨i, t, ht⟩ := exists_sigmaι_app_eq F (op T) a
     let ri : (∐ fun j ↦ yoneda.obj (V i j)) ⟶ yoneda.obj (U i) :=
       Sigma.desc fun j ↦ yoneda.map (q i j)
-    have hri : IsLocallySurjective J ri := by
+    have hri : CategoryTheory.Presheaf.IsLocallySurjective J ri := by
       simpa only [coprodYonedaDesc, ri] using
         isLocallySurjective_coprodYonedaDesc J (fun j ↦ V i j) (U i) (fun j ↦ q i j) (hcover i)
     refine J.superset_covering ?_ (hri.imageSieve_mem t)
@@ -103,3 +105,4 @@ theorem isLocallySurjective_sigmaDesc_refinement (J : GrothendieckTopology C) {I
 end CategoryTheory.Presheaf
 
 end
+end Stacks

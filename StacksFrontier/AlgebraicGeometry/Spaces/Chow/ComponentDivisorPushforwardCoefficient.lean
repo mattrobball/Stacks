@@ -35,13 +35,15 @@ closed subspace of `X'` that `Z` comes from, and zero when `Z` comes from none.
 * [Stacks Project, Tag 0EQ2](https://stacks.math.columbia.edu/tag/0EQ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -100,3 +102,4 @@ end EtaleComponentDivisorDataOfGood
 end AlgebraicGeometry.Space
 
 end
+end Stacks

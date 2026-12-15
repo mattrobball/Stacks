@@ -43,40 +43,42 @@ suffice to cover it.
 * [Stacks Project, Tag 045U](https://stacks.math.columbia.edu/tag/045U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.ConnectedComponentSection
+open scoped _root_.AlgebraicGeometry
 
 /-- An open subscheme of a geometrically reduced family is geometrically reduced. -/
-theorem geometricallyReduced_comp_opens {X Y : Scheme.{u}} (f : X ⟶ Y) (U : X.Opens)
-    [GeometricallyReduced f] : GeometricallyReduced (U.ι ≫ f) := by
+theorem geometricallyReduced_comp_opens {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (U : X.Opens)
+    [AlgebraicGeometry.GeometricallyReduced f] : AlgebraicGeometry.GeometricallyReduced (U.ι ≫ f) := by
   constructor
   intro K _ y Z fst snd h
-  have hP : IsReduced (pullback f y) :=
-    GeometricallyReduced.geometrically_isReduced (f := f) (K := K) y
+  have hP : AlgebraicGeometry.IsReduced (pullback f y) :=
+    AlgebraicGeometry.GeometricallyReduced.geometrically_isReduced (f := f) (K := K) y
       (pullback.fst f y) (pullback.snd f y) (IsPullback.of_hasPullback f y)
   let k : Z ⟶ pullback f y := h.isoPullback.hom ≫ (pullbackRightPullbackFstIso f y U.ι).inv ≫
     pullback.snd U.ι (pullback.fst f y)
-  have hk : IsOpenImmersion k := by
+  have hk : AlgebraicGeometry.IsOpenImmersion k := by
     dsimp [k]
     infer_instance
-  exact isReduced_of_isOpenImmersion k
+  exact AlgebraicGeometry.isReduced_of_isOpenImmersion k
 
 /-- A nonempty open of a fibre of a flat family locally of finite presentation contains a point
 which is closed in the fibre and at which the family is Cohen–Macaulay. -/
 @[sga "3 VIA 1.1.2" "special case"]
-theorem exists_closed_cohenMacaulay_point_mem_opens {X S : Scheme.{u}} (f : X ⟶ S) (s : S)
-    (T : (f.fiber s).Opens) [LocallyOfFinitePresentation f] [Flat f]
+theorem exists_closed_cohenMacaulay_point_mem_opens {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (s : S)
+    (T : (f.fiber s).Opens) [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.Flat f]
     (hT : (T : Set (f.fiber s)).Nonempty) :
     ∃ y : f.fiber s, y ∈ T ∧ y ∈ closedPoints (f.fiber s) ∧
       Scheme.Hom.IsCohenMacaulayAt f
         (fun y : S => isLocallyNoetherian_fiber_of_locallyOfFinitePresentation f y)
         (f.fiberι s y) := by
-  let hf : ∀ y : S, IsLocallyNoetherian (f.fiber y) := fun y =>
+  let hf : ∀ y : S, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y) := fun y =>
     isLocallyNoetherian_fiber_of_locallyOfFinitePresentation f y
   let C : Set (f.fiber s) := (f.fiberι s) ⁻¹' {x : X | Scheme.Hom.IsCohenMacaulayAt f hf x}
   have hC : IsOpen C := (isOpen_setOf_isCohenMacaulayAt f).preimage (f.fiberι s).continuous
@@ -88,14 +90,14 @@ theorem exists_closed_cohenMacaulay_point_mem_opens {X S : Scheme.{u}} (f : X �
 /-- An open of a fibre of a quasi-compact family locally of finite presentation is the trace on
 that fibre of a quasi-compact open of the total space, which may moreover be taken inside the
 preimage of any prescribed open neighbourhood of the base point. -/
-theorem exists_isCompact_opens_preimage_fiber_eq {X S : Scheme.{u}} (f : X ⟶ S) (s : S)
-    [LocallyOfFinitePresentation f] [QuasiCompact f] (T : (f.fiber s).Opens) (S₀ : S.Opens)
+theorem exists_isCompact_opens_preimage_fiber_eq {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (s : S)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.QuasiCompact f] (T : (f.fiber s).Opens) (S₀ : S.Opens)
     (hs₀ : s ∈ S₀) :
     ∃ W : X.Opens, IsCompact (W : Set X) ∧ (f.fiberι s) ⁻¹ᵁ W = T ∧ W ≤ f ⁻¹ᵁ S₀ := by
   classical
-  have : IsLocallyNoetherian (f.fiber s) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (f.fiber s) :=
     isLocallyNoetherian_fiber_of_locallyOfFinitePresentation f s
-  have : IsNoetherian (f.fiber s) := AlgebraicGeometry.IsNoetherian.mk
+  have : AlgebraicGeometry.IsNoetherian (f.fiber s) := AlgebraicGeometry.IsNoetherian.mk
   obtain ⟨O, hO, hpre⟩ := (f.fiberι s).isEmbedding.isInducing.isOpen_iff.mp T.is_open'
   let O₀ : X.Opens := ⟨O, hO⟩ ⊓ f ⁻¹ᵁ S₀
   have hmemO₀ (x : T) : (f.fiberι s) x.val ∈ O₀ := by
@@ -108,7 +110,7 @@ theorem exists_isCompact_opens_preimage_fiber_eq {X S : Scheme.{u}} (f : X ⟶ S
       rw [hbase]
       exact hs₀
   choose A hAaff hAcov hAsub using fun x : T =>
-    exists_isAffineOpen_mem_and_subset (U := O₀) (hmemO₀ x)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := O₀) (hmemO₀ x)
   let B (x : T) : (f.fiber s).Opens := (f.fiberι s) ⁻¹ᵁ A x
   have hcover : (T : Set (f.fiber s)) ⊆ ⋃ x : T, (B x : Set (f.fiber s)) := fun x hx =>
     Set.mem_iUnion.mpr ⟨⟨x, hx⟩, hAcov ⟨x, hx⟩⟩
@@ -132,13 +134,13 @@ theorem exists_isCompact_opens_preimage_fiber_eq {X S : Scheme.{u}} (f : X ⟶ S
 
 /-- Every elementary étale neighbourhood is refined by an affine elementary étale
 neighbourhood, by an open immersion. -/
-theorem exists_isAffine_elementary_refinement {S : Scheme.{u}} {s : S}
+theorem exists_isAffine_elementary_refinement {S : AlgebraicGeometry.Scheme.{u}} {s : S}
     (U : EtaleNeighborhood S s) (hU : U.IsElementary) :
     ∃ (U' : EtaleNeighborhood S s) (j : U'.scheme ⟶ U.scheme), U'.IsElementary ∧
-      IsAffine U'.scheme ∧ IsOpenImmersion j ∧ j ≫ U.toBase = U'.toBase ∧
+      AlgebraicGeometry.IsAffine U'.scheme ∧ AlgebraicGeometry.IsOpenImmersion j ∧ j ≫ U.toBase = U'.toBase ∧
         j U'.point = U.point := by
   obtain ⟨A, hAaff, hpoint, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (U := (⊤ : U.scheme.Opens)) (by simp)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := (⊤ : U.scheme.Opens)) (by simp)
   let p : A.toScheme := ⟨U.point, hpoint⟩
   have hp : A.ι p = U.point := rfl
   have hbase : IsIso (U.toBase.residueFieldMap (A.ι p)) := by
@@ -147,7 +149,7 @@ theorem exists_isAffine_elementary_refinement {S : Scheme.{u}} {s : S}
   refine ⟨{ scheme := A.toScheme
             point := p
             toBase := A.ι ≫ U.toBase
-            map_point := by rw [Scheme.Hom.comp_apply, hp]; exact U.map_point }, A.ι, ?_, hAaff,
+            map_point := by rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hp]; exact U.map_point }, A.ι, ?_, hAaff,
     inferInstance, rfl, hp⟩
   rw [EtaleNeighborhood.isElementary_iff]
   exact isIso_residueFieldMap_comp A.ι U.toBase p inferInstance hbase
@@ -155,3 +157,4 @@ theorem exists_isAffine_elementary_refinement {S : Scheme.{u}} {s : S}
 end AlgebraicGeometry.ConnectedComponentSection
 
 end
+end Stacks

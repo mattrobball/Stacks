@@ -42,9 +42,10 @@ Only `≤ 1` is assumed, so the results include the zero-dimensional case.
 * [Stacks Project, Tag 09NE](https://stacks.math.columbia.edu/tag/09NE)
 -/
 
+namespace Stacks
 public section
 
-open Set TopologicalSpace Stacks.Topology.Irreducible AlgebraicGeometry
+open Set _root_.TopologicalSpace Stacks.Topology.Irreducible AlgebraicGeometry
 
 universe u
 
@@ -136,7 +137,7 @@ end General
 
 section Scheme
 
-variable (X : Scheme.{u}) [IsNoetherian X]
+variable (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
 
 /-- **On a Noetherian scheme of dimension at most one the locus where the irreducible components
 fail to be disjoint is finite.** -/
@@ -202,3 +203,4 @@ end Scheme
 end StacksTag09NX
 
 end
+end Stacks

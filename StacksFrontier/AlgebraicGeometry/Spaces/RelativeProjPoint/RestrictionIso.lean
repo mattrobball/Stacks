@@ -31,13 +31,15 @@ Stacks 03DU are invertible at the quasi-coherent modules involved.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf (ringedSpaceHom)
 
@@ -52,7 +54,7 @@ def zariskiDirectImageNatTrans {T T' : BigFppfOver B S hS} (τ : T' ⟶ T) :
   app M := zariskiDirectImageModuleHom τ M
   naturality _ _ g := SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun O =>
     ModuleCat.hom_ext (LinearMap.ext fun x =>
-      directImageSelfOpensSection_map τ O.unop ((Sheaf.moduleSheafFunctor (testRing T')).map g) x))
+      directImageSelfOpensSection_map τ O.unop ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T')).map g) x))
 
 /-- The identification of sections is a natural isomorphism. -/
 theorem isIso_zariskiDirectImageNatTrans {T T' : BigFppfOver B S hS} (τ : T' ⟶ T) :
@@ -64,15 +66,15 @@ attribute [local instance] AlgebraicGeometry.Space.isIso_zariskiDirectImageNatTr
 /-- The pieces of a pulled-back quasi-coherent algebra are quasi-coherent. -/
 theorem isQuasicoherentOnSite_etalePointAlgebra_piece
     (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS X))
-    (hA : ∀ n, (A.piece n).IsQuasicoherentOnSite) {T : BigFppfOver B S hS}
+    (hA : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (A.piece n))) {T : BigFppfOver B S hS}
     (f : yoneda.obj T ⟶ X.obj) (n : ℤ) :
-    ((etalePointAlgebra A T f).piece n).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((etalePointAlgebra A T f).piece n)) :=
   isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS (pointHom f) _ (hA n)
 
 /-- The transpose along `τ^* ⊣ τ_*` of the restriction map is invertible in every degree. -/
 theorem isIso_pointRestriction_transpose
     (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS X))
-    (hA : ∀ n, (A.piece n).IsQuasicoherentOnSite)
+    (hA : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (A.piece n)))
     {T T' : BigFppfOver B S hS} (τ : T' ⟶ T) (f : yoneda.obj T ⟶ X.obj)
     (f' : yoneda.obj T' ⟶ X.obj) (hf : yoneda.map τ ≫ f = f') (n : ℤ) :
     IsIso (((Stacks.RingedSpace.pullbackAdjunction
@@ -107,7 +109,7 @@ theorem isIso_pointRestriction_transpose
 /-- **The comparison of restricted algebras is an isomorphism in every degree.** -/
 theorem isIso_pointComparison_app
     (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS X))
-    (hA : ∀ n, (A.piece n).IsQuasicoherentOnSite)
+    (hA : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (A.piece n)))
     {T T' : BigFppfOver B S hS} (τ : T' ⟶ T) (f : yoneda.obj T ⟶ X.obj)
     (f' : yoneda.obj T' ⟶ X.obj) (hf : yoneda.map τ ≫ f = f') (n : ℤ) :
     IsIso ((pointComparison A τ f f' hf).app n) := by
@@ -122,3 +124,4 @@ theorem isIso_pointComparison_app
 
 
 end AlgebraicGeometry.Space
+end Stacks

@@ -39,27 +39,29 @@ functors satisfy them.
 * [Stacks Project, Tag 01ZC](https://stacks.math.columbia.edu/tag/01ZC)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.ExtendingFunctors
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Gluing morphisms of schemes over an open cover -/
 
 /-- The open cover of a scheme by a family of opens whose supremum is everything. -/
 @[implicit_reducible]
-def opensCover {X : Scheme.{u}} {J : Type u} (V : J → X.Opens) (hV : ⨆ i, V i = ⊤) :
+def opensCover {X : AlgebraicGeometry.Scheme.{u}} {J : Type u} (V : J → X.Opens) (hV : ⨆ i, V i = ⊤) :
     X.OpenCover where
   I₀ := J
   X i := (V i).toScheme
   f i := (V i).ι
   mem₀ := by
-    rw [Scheme.presieve₀_mem_precoverage_iff]
+    rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
     refine ⟨fun x ↦ ?_, inferInstance⟩
     have hx : x ∈ ⨆ i, V i := by rw [hV]; trivial
     obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp hx
@@ -67,13 +69,13 @@ def opensCover {X : Scheme.{u}} {J : Type u} (V : J → X.Opens) (hV : ⨆ i, V 
 
 /-- The morphisms of `opensCover V hV` are the inclusions of the opens `V i`. -/
 @[simp]
-lemma opensCover_f {X : Scheme.{u}} {J : Type u} (V : J → X.Opens) (hV : ⨆ i, V i = ⊤) (i : J) :
+lemma opensCover_f {X : AlgebraicGeometry.Scheme.{u}} {J : Type u} (V : J → X.Opens) (hV : ⨆ i, V i = ⊤) (i : J) :
     (opensCover V hV).f i = (V i).ι := rfl
 
 /-- **Morphisms of schemes glue over an open cover.** A family of morphisms out of the members of
 an open cover of `X` which agree on the pairwise intersections is the restriction of a unique
 morphism out of `X`. -/
-theorem existsUnique_glue_opens {X Y : Scheme.{u}} {J : Type u} (V : J → X.Opens)
+theorem existsUnique_glue_opens {X Y : AlgebraicGeometry.Scheme.{u}} {J : Type u} (V : J → X.Opens)
     (hV : ⨆ i, V i = ⊤) (h : ∀ i, (V i).toScheme ⟶ Y)
     (hcompat : ∀ i j, X.homOfLE (inf_le_left : V i ⊓ V j ≤ V i) ≫ h i
       = X.homOfLE (inf_le_right : V i ⊓ V j ≤ V j) ≫ h j) :
@@ -82,7 +84,7 @@ theorem existsUnique_glue_opens {X Y : Scheme.{u}} {J : Type u} (V : J → X.Ope
     fun i => (opensCover V hV).ι_glueMorphisms h _ i, fun g hg => ?_⟩
   · intro i j
     change pullback.fst (V i).ι (V j).ι ≫ h i = pullback.snd (V i).ι (V j).ι ≫ h j
-    rw [← cancel_epi (isPullback_opens_inf (V i) (V j)).isoPullback.hom, ← Category.assoc,
+    rw [← cancel_epi (AlgebraicGeometry.isPullback_opens_inf (V i) (V j)).isoPullback.hom, ← Category.assoc,
       ← Category.assoc, IsPullback.isoPullback_hom_fst, IsPullback.isoPullback_hom_snd]
     exact hcompat i j
   · refine (opensCover V hV).hom_ext _ _ fun i => ?_
@@ -122,7 +124,7 @@ theorem isZariskiSheaf_uliftYoneda (X : Over S) :
 inverse limits of affine schemes over `S` to filtered colimits.** This is the implication
 (1) ⇒ (2) of Stacks 01ZC. -/
 @[ega "IV 17.3.2" "Forward implication", sga "3 XI 3.2" "partial"]
-theorem preservesAffineLimits_uliftYoneda (X : Over S) [LocallyOfFinitePresentation X.hom] :
+theorem preservesAffineLimits_uliftYoneda (X : Over S) [AlgebraicGeometry.LocallyOfFinitePresentation X.hom] :
     PreservesAffineLimits (uliftYoneda.{max w (u + 1)}.obj X) := by
   intro Λ _ _ _ D hD c hc
   obtain ⟨hcol⟩ :=
@@ -301,3 +303,4 @@ end SubcategoryPullback
 end AlgebraicGeometry.ExtendingFunctors
 
 end
+end Stacks

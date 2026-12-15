@@ -85,9 +85,10 @@ instance synthesis finds.
 * [Stacks Project, Tag 09LV](https://stacks.math.columbia.edu/tag/09LV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex.HomComplex
+open _root_.CategoryTheory CochainComplex.HomComplex
 
 namespace DifferentialGradedModule
 
@@ -295,3 +296,4 @@ end Homology
 end DifferentialGradedModule
 
 end
+end Stacks

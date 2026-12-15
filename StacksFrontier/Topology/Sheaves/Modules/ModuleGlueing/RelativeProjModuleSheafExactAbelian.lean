@@ -48,7 +48,7 @@ variable {C D : Type*} [Category C] [Category D]
 /-- A functor that carries every short exact sequence to a short exact sequence, the vanishing of
 the composite of the images being part of the conclusion, carries a zero object to a zero object:
 the image of `0 ⟶ 0 ⟶ 0` is a complex whose two maps are identities. -/
-theorem isZero_obj_of_exists_shortExact_map [HasZeroMorphisms C] [HasZeroMorphisms D]
+theorem _root_.Stacks.CategoryTheory.Functor.isZero_obj_of_exists_shortExact_map [HasZeroMorphisms C] [HasZeroMorphisms D]
     (F : C ⥤ D)
     (hF : ∀ S : ShortComplex C, S.ShortExact →
       ∃ w, (ShortComplex.mk (F.map S.f) (F.map S.g) w).ShortExact)
@@ -63,7 +63,7 @@ theorem isZero_obj_of_exists_shortExact_map [HasZeroMorphisms C] [HasZeroMorphis
 /-- A functor between preadditive categories that preserves zero morphisms and carries short exact
 sequences to short exact sequences preserves binary biproducts: a binary biproduct is the middle
 term of a split short exact sequence, and the image of its first inclusion is a kernel. -/
-theorem preservesBinaryBiproducts_of_map_shortExact [Preadditive C] [HasZeroObject C]
+theorem _root_.Stacks.CategoryTheory.Functor.preservesBinaryBiproducts_of_map_shortExact [Preadditive C] [HasZeroObject C]
     [Preadditive D] [Balanced D] (F : C ⥤ D) [F.PreservesZeroMorphisms]
     (hF : ∀ S : ShortComplex C, S.ShortExact → (S.map F).ShortExact) :
     PreservesBinaryBiproducts F where
@@ -201,8 +201,8 @@ theorem exists_shortExact_moduleSheafFunctor_map (S : ShortComplex (QcohGradedMo
 variable (s) in
 /-- `ℳ ↦ ℳ̃` takes the zero graded module to a zero module. -/
 theorem isZero_moduleSheafFunctor_obj_zero : IsZero ((moduleSheafFunctor s).obj 0) :=
-  (moduleSheafFunctor s).isZero_obj_of_exists_shortExact_map
-    exists_shortExact_moduleSheafFunctor_map (isZero_zero _)
+  (CategoryTheory.Functor.isZero_obj_of_exists_shortExact_map (moduleSheafFunctor s)
+    exists_shortExact_moduleSheafFunctor_map (isZero_zero _))
 
 variable (s) in
 /-- `ℳ ↦ ℳ̃` preserves zero morphisms. -/
@@ -221,8 +221,8 @@ variable (s) in
 /-- `ℳ ↦ ℳ̃` preserves binary biproducts. -/
 instance moduleSheafFunctor_preservesBinaryBiproducts :
     PreservesBinaryBiproducts (moduleSheafFunctor s) :=
-  (moduleSheafFunctor s).preservesBinaryBiproducts_of_map_shortExact
-    moduleSheafFunctor_map_shortExact
+  (CategoryTheory.Functor.preservesBinaryBiproducts_of_map_shortExact (moduleSheafFunctor s)
+    moduleSheafFunctor_map_shortExact)
 
 variable (s) in
 /-- `ℳ ↦ ℳ̃` is an additive functor. -/

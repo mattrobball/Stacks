@@ -155,30 +155,30 @@ def openImmersionStalkIso (U : X.Opens) (y : U.toScheme) (p : PrimeSpectrum R) (
 `Spec R`. -/
 theorem map_stalk_openImmersionStalkIso (𝒥 : X.IdealSheafData) (U : X.Opens) (y : U.toScheme)
     (p : PrimeSpectrum R) (h : g p = U.ι y) :
-    (IdealSheafData.stalk (𝒥.comap U.ι) y).map (openImmersionStalkIso g U y p h).hom.hom =
+    (AlgebraicGeometry.IdealSheafData.stalk (𝒥.comap U.ι) y).map (openImmersionStalkIso g U y p h).hom.hom =
       (((𝒥.comap g).ideal ⟨⊤, isAffineOpen_top _⟩).map (Scheme.ΓSpecIso R).hom.hom).map
         (algebraMap R (Localization.AtPrime p.asIdeal)) := by
   have : IsIso (g.stalkMap p) := (inferInstance : IsIso (g.stalkMap (show Spec R from p)))
-  rw [IdealSheafData.stalk_comap, Ideal.map_map, ← CommRingCat.hom_comp]
+  rw [AlgebraicGeometry.IdealSheafData.stalk_comap, Ideal.map_map, ← CommRingCat.hom_comp]
   simp only [openImmersionStalkIso, Iso.trans_hom, Iso.symm_hom, asIso_hom, asIso_inv,
     IsIso.hom_inv_id_assoc]
   have key : ∀ (x : X) (hx : g p = x),
-      (IdealSheafData.stalk 𝒥 x).map ((X.presheaf.stalkCongr (.of_eq hx.symm)).hom ≫
+      (AlgebraicGeometry.IdealSheafData.stalk 𝒥 x).map ((X.presheaf.stalkCongr (.of_eq hx.symm)).hom ≫
         g.stalkMap p ≫ (Spec.stalkIso R p).hom).hom =
       (((𝒥.comap g).ideal ⟨⊤, isAffineOpen_top _⟩).map (Scheme.ΓSpecIso R).hom.hom).map
         (algebraMap R (Localization.AtPrime p.asIdeal)) := by
     rintro x rfl
-    have hg : Ideal.map (g.stalkMap p).hom (IdealSheafData.stalk 𝒥 (g p)) =
-        IdealSheafData.stalk (𝒥.comap g) p := (IdealSheafData.stalk_comap 𝒥 g p).symm
-    calc (IdealSheafData.stalk 𝒥 (g p)).map ((X.presheaf.stalkCongr (.of_eq rfl)).hom ≫
+    have hg : Ideal.map (g.stalkMap p).hom (AlgebraicGeometry.IdealSheafData.stalk 𝒥 (g p)) =
+        AlgebraicGeometry.IdealSheafData.stalk (𝒥.comap g) p := (AlgebraicGeometry.IdealSheafData.stalk_comap 𝒥 g p).symm
+    calc (AlgebraicGeometry.IdealSheafData.stalk 𝒥 (g p)).map ((X.presheaf.stalkCongr (.of_eq rfl)).hom ≫
           g.stalkMap p ≫ (Spec.stalkIso R p).hom).hom
-        = ((IdealSheafData.stalk 𝒥 (g p)).map (g.stalkMap p).hom).map
+        = ((AlgebraicGeometry.IdealSheafData.stalk 𝒥 (g p)).map (g.stalkMap p).hom).map
             (Spec.stalkIso R p).hom.hom := by
           simp [TopCat.Presheaf.stalkCongr_hom, Ideal.map_map]
       _ = (((𝒥.comap g).ideal ⟨⊤, isAffineOpen_top _⟩).map
             ((Spec R).presheaf.germ ⊤ p trivial).hom).map (Spec.stalkIso R p).hom.hom := by
           rw [hg,
-            IdealSheafData.stalk_eq_map_germ (𝒥.comap g) p ⟨⊤, isAffineOpen_top _⟩ trivial]
+            AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ (𝒥.comap g) p ⟨⊤, isAffineOpen_top _⟩ trivial]
       _ = ((𝒥.comap g).ideal ⟨⊤, isAffineOpen_top _⟩).map
             ((Spec R).presheaf.germ ⊤ p trivial ≫ (Spec.stalkIso R p).hom).hom := by
           rw [Ideal.map_map]
@@ -305,7 +305,7 @@ theorem BlowupChartPoint.chartStalkEquiv_stalkMap
 
 /-- **The stalk of `I𝒪_U` at `y` is `I A_𝔮`.** -/
 theorem BlowupChartPoint.map_stalk_idealOnOpen :
-    (IdealSheafData.stalk (idealOnOpen S) (blowupRestrict S y')).map
+    (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) (blowupRestrict S y')).map
         (c.baseStalkEquiv : _ →+* Localization.AtPrime (c.Q.asIdeal.under Γ(S.X, ⊤))) =
       (blowupCentreIdeal S).map
         (algebraMap Γ(S.X, ⊤) (Localization.AtPrime (c.Q.asIdeal.under Γ(S.X, ⊤)))) := by
@@ -324,7 +324,7 @@ theorem BlowupChartPoint.map_stalk_idealOnOpen :
 
 /-- **The stalk of `I𝒪_{U'}` at `y'` is `I A[I/a]_Q`.** -/
 theorem BlowupChartPoint.map_stalk_blowupIdealU :
-    (IdealSheafData.stalk (blowupIdealU S) y').map
+    (AlgebraicGeometry.IdealSheafData.stalk (blowupIdealU S) y').map
         (c.chartStalkEquiv : _ →+* Localization.AtPrime c.Q.asIdeal) =
       (blowupCentreIdeal S).map (algebraMap Γ(S.X, ⊤) (Localization.AtPrime c.Q.asIdeal)) := by
   have hcomp : (c.chartStalkEquiv : _ →+* Localization.AtPrime c.Q.asIdeal).comp
@@ -340,11 +340,11 @@ theorem BlowupChartPoint.map_stalk_blowupIdealU :
     refine RingHom.ext fun x => ?_
     rw [RingHom.comp_apply, Localization.localRingHom_to_map]
     exact (IsScalarTower.algebraMap_apply Γ(S.X, ⊤) c.ring _ x).symm
-  have e1 : IdealSheafData.stalk (blowupIdealU S) y' =
-      (IdealSheafData.stalk (idealOnOpen S) (blowupRestrict S y')).map
+  have e1 : AlgebraicGeometry.IdealSheafData.stalk (blowupIdealU S) y' =
+      (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) (blowupRestrict S y')).map
         ((blowupRestrict S).stalkMap y').hom := by
     rw [← comap_idealOnOpen_blowupRestrict]
-    exact IdealSheafData.stalk_comap _ _ _
+    exact AlgebraicGeometry.IdealSheafData.stalk_comap _ _ _
   refine (congrArg (fun J => J.map (c.chartStalkEquiv : _ →+* Localization.AtPrime c.Q.asIdeal))
     e1).trans ?_
   simp only
@@ -435,9 +435,9 @@ theorem trdeg_residueField_eq_of_squares {E Y X' X Z' Z : Scheme.{u}} (q : E ⟶
     rw [← Scheme.Hom.comp_apply, w₁, Scheme.Hom.comp_apply, hz, ← Scheme.Hom.comp_apply, w₂,
       Scheme.Hom.comp_apply]
   have : IsIso (j.residueFieldMap (q e)) :=
-    (ConcreteCategory.isIso_iff_bijective _).mpr (j.bijective_residueFieldMap (q e))
+    (ConcreteCategory.isIso_iff_bijective _).mpr ((AlgebraicGeometry.Scheme.Hom.bijective_residueFieldMap j (q e)))
   have : IsIso (ι.residueFieldMap e) :=
-    (ConcreteCategory.isIso_iff_bijective _).mpr (ι.bijective_residueFieldMap e)
+    (ConcreteCategory.isIso_iff_bijective _).mpr ((AlgebraicGeometry.Scheme.Hom.bijective_residueFieldMap ι e))
   let eK : Y.residueField (q e) ≅ Z.residueField (h z) :=
     (asIso (j.residueFieldMap (q e))).symm ≪≫ X.residueFieldCongr pK ≪≫
       asIso (g.residueFieldMap (h z))
@@ -620,11 +620,11 @@ theorem isUniversallyCatenary_situationY
     (hdual : ∃ K : @DerivedCategory (ModuleCat.{u} S.A) _ _
       (HasDerivedCategory.standard (ModuleCat.{u} S.A)),
       @Dualizing.IsDualizingComplex S.A _ _ (HasDerivedCategory.standard (ModuleCat.{u} S.A)) K) :
-    Scheme.IsUniversallyCatenary S.Y := by
+    AlgebraicGeometry.Scheme.IsUniversallyCatenary S.Y := by
   obtain ⟨K, hK⟩ := hdual
   let := HasDerivedCategory.standard (ModuleCat.{u} S.A)
-  exact isUniversallyCatenary_of_locallyHasDualizingComplex _
-    (locallyHasDualizingComplex_of_locallyOfFiniteType S.Yι K hK)
+  exact AlgebraicGeometry.isUniversallyCatenary_of_locallyHasDualizingComplex _
+    (AlgebraicGeometry.locallyHasDualizingComplex_of_locallyOfFiniteType S.Yι K hK)
 
 end Fibre
 
@@ -757,9 +757,9 @@ theorem BlowupChartPoint.not_completedLocalIdeal_le_basePrime
   rw [Ideal.map_le_iff_le_comap]
   intro a ha
   have hst : c.baseStalkEquiv.symm (algebraMap Γ(S.X, ⊤) _ a) ∈
-      IdealSheafData.stalk (idealOnOpen S) (blowupRestrict S y') := by
+      AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) (blowupRestrict S y') := by
     have hmem : algebraMap Γ(S.X, ⊤) (Localization.AtPrime (c.Q.asIdeal.under Γ(S.X, ⊤))) a ∈
-        (IdealSheafData.stalk (idealOnOpen S) (blowupRestrict S y')).map
+        (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) (blowupRestrict S y')).map
           (c.baseStalkEquiv : _ →+* Localization.AtPrime (c.Q.asIdeal.under Γ(S.X, ⊤))) := by
       rw [c.map_stalk_idealOnOpen]
       exact Ideal.mem_map_of_mem _ ha
@@ -874,7 +874,7 @@ theorem exists_depthAddDimAddDistance_le_blowup_of_comparison (S : Algebraizatio
     obtain ⟨K, hK⟩ := hdual
     let := HasDerivedCategory.standard (ModuleCat.{u} S.A)
     obtain ⟨ω, hω⟩ :=
-      locallyHasDualizingComplex_of_locallyOfFiniteType (𝟙 S.X) K hK ⟨⊤, isAffineOpen_top _⟩
+      AlgebraicGeometry.locallyHasDualizingComplex_of_locallyOfFiniteType (𝟙 S.X) K hK ⟨⊤, isAffineOpen_top _⟩
     exact ⟨ω, hω⟩
   have hP'not : ¬ (blowupCentreIdeal S).map (algebraMap Γ(S.X, ⊤)
       (affineBlowupChartCompletion (blowupCentreIdeal S) c.a c.Q.asIdeal)) ≤ P' :=

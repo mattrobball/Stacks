@@ -27,15 +27,17 @@ passing to left adjoints gives `j_{U!} ∘ j_{V!} ≅ j_{(V∘U)!}` on sheaves o
 * [Stacks Project, Tag 03S3](https://stacks.math.columbia.edu/tag/03S3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
   (U : SmallEtale B X hX) (V : SmallEtale B U.obj.left.obj U.obj.left.property)
 
 /-- **An étale object of an étale object is an étale object.** The object of the small étale site
@@ -95,3 +97,4 @@ public def moduleExtensionByZeroCompIso :
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -109,7 +109,7 @@ degree by `Stacks.PowerFamilyBridge.tensorPowerModuleIso`, and
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample
 open Stacks.AmpleProjectiveImmersion
 open Stacks.RelativeVeryAmple
@@ -124,8 +124,8 @@ namespace Stacks.Tag01VT
 fibre product `S ×_{Spec ℤ} ℙⁿ_ℤ`, and its `CanonicallyOver` instance is the first projection;
 this is the spelling the clause "over `S`" of
 `Stacks.AmpleProjectiveImmersion.HasImmersionTwistOver` is written against. -/
-abbrev projectiveSpaceHom (n : ℕ) (S : Scheme.{u}) : projectiveSpaceOver n S ⟶ S :=
-  pullback.fst (terminal.from S) (terminal.from (projectiveSpaceAtUniverse.{u} n))
+abbrev projectiveSpaceHom (n : ℕ) (S : Scheme.{u}) : AlgebraicGeometry.projectiveSpaceOver n S ⟶ S :=
+  pullback.fst (terminal.from S) (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n))
 
 /-! ### Ampleness of `𝒪(1)` over an affine base as a named hypothesis -/
 
@@ -134,16 +134,16 @@ over an affine scheme, the hyperplane sheaf `𝒪(1)` is an invertible module an
 proved as `Stacks.ProjectiveSpace.twistAmpleOverAffine`. -/
 def TwistAmpleOverAffine : Prop :=
   ∀ (n : ℕ) (S : Scheme.{u}) [IsAffine S],
-    ∃ hM : IsInvertibleModule (projectiveSpaceOver n S) (projectiveSpaceTwistingSheaf n S),
-      letI : IsInvertibleModule (projectiveSpaceOver n S) (projectiveSpaceTwistingSheaf n S) := hM
-      IsAmple (projectiveSpaceOver n S) (projectiveSpaceTwistingSheaf n S)
+    ∃ hM : IsInvertibleModule (AlgebraicGeometry.projectiveSpaceOver n S) (projectiveSpaceTwistingSheaf n S),
+      letI : IsInvertibleModule (AlgebraicGeometry.projectiveSpaceOver n S) (projectiveSpaceTwistingSheaf n S) := hM
+      IsAmple (AlgebraicGeometry.projectiveSpaceOver n S) (projectiveSpaceTwistingSheaf n S)
 
 /-- **`𝒪(1)` is ample relative to `ℙⁿ_S ⟶ S` over an affine base**, given
 `Stacks.Tag01VT.TwistAmpleOverAffine`. -/
 theorem isRelativelyAmple_projectiveSpaceTwistingSheaf (h02NN : TwistAmpleOverAffine.{u})
     (n : ℕ) (S : Scheme.{u}) [IsAffine S] :
-    ∃ hM : IsInvertibleModule (projectiveSpaceOver n S) (projectiveSpaceTwistingSheaf n S),
-      letI : IsInvertibleModule (projectiveSpaceOver n S) (projectiveSpaceTwistingSheaf n S) := hM
+    ∃ hM : IsInvertibleModule (AlgebraicGeometry.projectiveSpaceOver n S) (projectiveSpaceTwistingSheaf n S),
+      letI : IsInvertibleModule (AlgebraicGeometry.projectiveSpaceOver n S) (projectiveSpaceTwistingSheaf n S) := hM
       Stacks.RelativeAmple.IsRelativelyAmple (projectiveSpaceHom n S)
         (projectiveSpaceTwistingSheaf n S) := by
   obtain ⟨hM, hample⟩ := h02NN n S
@@ -161,7 +161,7 @@ theorem hasRelativeTwistImmersion_of_hasImmersionTwistOver (h02NN : TwistAmpleOv
     Stacks.RelativeVeryAmple.HasRelativeTwistImmersion f M := by
   obtain ⟨n, i, hi, hover, ⟨e⟩⟩ := h
   obtain ⟨hM, hMample⟩ := isRelativelyAmple_projectiveSpaceTwistingSheaf h02NN n S
-  exact ⟨projectiveSpaceOver n S, projectiveSpaceHom n S, projectiveSpaceTwistingSheaf n S, hM,
+  exact ⟨AlgebraicGeometry.projectiveSpaceOver n S, projectiveSpaceHom n S, projectiveSpaceTwistingSheaf n S, hM,
     i, hi, hover, hMample, ⟨e⟩⟩
 
 /-! ### (5) ⟹ (2) -/

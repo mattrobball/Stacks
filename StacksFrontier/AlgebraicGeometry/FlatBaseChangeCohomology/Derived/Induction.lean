@@ -50,7 +50,7 @@ and the same induction on their number, now with the separated case as input, fi
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
-  RingedSpaceModuleAdjunction
+  _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

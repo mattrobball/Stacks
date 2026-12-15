@@ -32,15 +32,17 @@ field. H-projectivity is expressed by the data `i`, `IsClosedImmersion i` and
 * [Stacks Project, Tag 0BCL](https://stacks.math.columbia.edu/tag/0BCL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (n : ℕ) (S : Scheme.{u})
+variable (n : ℕ) (S : AlgebraicGeometry.Scheme.{u})
 
 /-- The two integral models `AlgebraicGeometry.projectiveSpaceAtUniverse` and
 `AlgebraicGeometry.ProjectiveSpaceZ` of projective space agree: both are `Proj` of the
@@ -63,27 +65,28 @@ public theorem projectiveSpaceOver_over_eq :
   rfl
 
 /-- Relative projective space `AlgebraicGeometry.projectiveSpaceOver n S` is proper over `S`. -/
-public instance projectiveSpaceOver_isProper : IsProper (projectiveSpaceOver n S ↘ S) :=
+public instance projectiveSpaceOver_isProper : AlgebraicGeometry.IsProper (projectiveSpaceOver n S ↘ S) :=
   ProjectiveSpace.instIsProperOver n S
 
 variable {n S}
 
 /-- If `f` factors as a closed immersion into relative projective space followed by its
 structure morphism, then `f` is proper. -/
-public theorem isProper_of_isClosedImmersion_projectiveSpaceOver {X : Scheme.{u}} {f : X ⟶ S}
-    (i : X ⟶ projectiveSpaceOver n S) [IsClosedImmersion i]
-    (h : i ≫ (projectiveSpaceOver n S ↘ S) = f) : IsProper f :=
+public theorem isProper_of_isClosedImmersion_projectiveSpaceOver {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
+    (i : X ⟶ projectiveSpaceOver n S) [AlgebraicGeometry.IsClosedImmersion i]
+    (h : i ≫ (projectiveSpaceOver n S ↘ S) = f) : AlgebraicGeometry.IsProper f :=
   h ▸ inferInstance
 
 /-- A curve over a field `k` which admits a closed immersion into relative projective space
 over `k`, compatibly with its structure morphism, is not affine. -/
 public theorem not_isAffine_of_isCurve_of_isClosedImmersion_projectiveSpaceOver (k : Type u)
-    [Field k] {X : Scheme.{u}} {f : X ⟶ Spec (.of k)} [IsCurve k f]
-    (i : X ⟶ projectiveSpaceOver n (Spec (.of k))) [IsClosedImmersion i]
-    (h : i ≫ (projectiveSpaceOver n (Spec (.of k)) ↘ Spec (.of k)) = f) : ¬ IsAffine X :=
-  have : IsProper f := isProper_of_isClosedImmersion_projectiveSpaceOver i h
+    [Field k] {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ AlgebraicGeometry.Spec (.of k)} [IsCurve k f]
+    (i : X ⟶ projectiveSpaceOver n (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsClosedImmersion i]
+    (h : i ≫ (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k)) = f) : ¬ AlgebraicGeometry.IsAffine X :=
+  have : AlgebraicGeometry.IsProper f := isProper_of_isClosedImmersion_projectiveSpaceOver i h
   not_isAffine_of_isCurve k f
 
 end AlgebraicGeometry
 
 end
+end Stacks

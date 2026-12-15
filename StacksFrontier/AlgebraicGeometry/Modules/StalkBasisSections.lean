@@ -49,7 +49,7 @@ theorem bijective_smul_of_isStalkBasis {W : X.Opens} (e : Γ(L, W))
     intro V' hV' c c' hcc'
     refine TopCat.Presheaf.section_ext X.sheaf V' c c' fun y hy => ?_
     have h1 := congrArg (L.presheaf.germ V' y hy) hcc'
-    rw [Scheme.Modules.germ_smul L hy, Scheme.Modules.germ_smul L hy,
+    rw [AlgebraicGeometry.Scheme.Modules.germ_smul L hy, AlgebraicGeometry.Scheme.Modules.germ_smul L hy,
       L.presheaf.germ_res_apply (homOfLE hV') y hy e] at h1
     exact (h y (hV' hy)).injective h1
   refine ⟨fun c c' hcc' => hinj V hV c c' hcc', fun s => ?_⟩
@@ -64,7 +64,7 @@ theorem bijective_smul_of_isStalkBasis {W : X.Opens} (e : Γ(L, W))
     have hgs : L.presheaf.germ (U₀ ⊓ V) y hyU₁
         (c₁ • L.presheaf.map (homOfLE (hU₁V.trans hV)).op e) =
         L.presheaf.germ (U₀ ⊓ V) y hyU₁ (L.presheaf.map (homOfLE hU₁V).op s) := by
-      rw [Scheme.Modules.germ_smul L hyU₁, L.presheaf.germ_res_apply, L.presheaf.germ_res_apply,
+      rw [AlgebraicGeometry.Scheme.Modules.germ_smul L hyU₁, L.presheaf.germ_res_apply, L.presheaf.germ_res_apply,
         hc₁, X.presheaf.germ_res_apply, hc₀]
       exact hr
     obtain ⟨U, hyU, i₁, i₂, hU⟩ := L.presheaf.germ_eq y hyU₁ hyU₁ _ _ hgs
@@ -88,14 +88,14 @@ theorem bijective_smul_of_isStalkBasis {W : X.Opens} (e : Γ(L, W))
   refine TopCat.Presheaf.section_ext ⟨L.presheaf, L.isSheaf⟩ V _ s fun y hy => ?_
   have hy' := hyU ⟨y, hy⟩
   have e1 := congrArg (L.presheaf.germ (U ⟨y, hy⟩) y hy') (hc ⟨y, hy⟩)
-  rw [L.presheaf.germ_res_apply, Scheme.Modules.germ_smul L hy', L.presheaf.germ_res_apply,
+  rw [L.presheaf.germ_res_apply, AlgebraicGeometry.Scheme.Modules.germ_smul L hy', L.presheaf.germ_res_apply,
     ← hg ⟨y, hy⟩] at e1
   have e2 : X.presheaf.germ (U ⟨y, hy⟩) y hy' (X.presheaf.map (homOfLE (hUV ⟨y, hy⟩)).op g) =
       X.presheaf.germ V y hy g := X.presheaf.germ_res_apply _ y hy' g
   rw [show X.sheaf.obj.map (homOfLE (hUV ⟨y, hy⟩)).op g =
     X.presheaf.map (homOfLE (hUV ⟨y, hy⟩)).op g from rfl, e2] at e1
   change L.presheaf.germ V y hy ((show Γ(X, V) from g) • L.presheaf.map (homOfLE hV).op e) = _
-  rw [Scheme.Modules.germ_smul L hy, hgerm]
+  rw [AlgebraicGeometry.Scheme.Modules.germ_smul L hy, hgerm]
   exact e1
 
 end Stacks.Divisors

@@ -72,7 +72,7 @@ open scoped TensorProduct
 
 universe u v w x
 
-attribute [local implicit_reducible] structureSheafRing
+attribute [local implicit_reducible] Stacks.structureSheafRing
 
 namespace Stacks.Duality
 
@@ -210,13 +210,13 @@ end LocalRing
 section Space
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {E₁ E₀ F : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {E₁ E₀ F : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
-variable (A₁ : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable (A₁ : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E₁)
-  (A₀ : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (A₀ : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E₀)
-  (AF : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (AF : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) F)
   (α : E₁ ⟶ E₀) (π : E₀ ⟶ F) (hαπ : α ≫ π = 0)
   (hS : (ShortComplex.mk α π hαπ).Exact) (r₁ r : ℕ)
@@ -330,12 +330,12 @@ sheaf of rings.** A basis of the stalk of `M` at `x` over the stalk of the `Comm
 sheaf of rings `Osharp`, transported along `SemilinearStalk.commStalkRingEquiv` to a basis over
 the stalk of the `RingCat`-valued sheaf of rings `(toRingCat _ Osharp).obj`. -/
 noncomputable def basisRingCatStalk
-    (M : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+    (M : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
     (x : ↥X) {ρ : Type u}
     (b : Module.Basis ρ ↑(TopCat.Presheaf.stalk Osharp.obj x)
       ↑(TopCat.Presheaf.stalk M.val.presheaf x)) :
     Module.Basis ρ (ToType (TopCat.Presheaf.stalk
-        (toRingCat (Opens.grothendieckTopology ↥X) Osharp).obj x))
+        (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).obj x))
       (ToType (TopCat.Presheaf.stalk M.val.presheaf x)) :=
   b.mapCoeffs (SemilinearStalk.commStalkRingEquiv Osharp.obj x).symm fun c m => by
     rw [← SemilinearStalk.comm_smul_eq Osharp.obj x M.val
@@ -359,7 +359,7 @@ theorem isFinitePresentation_of_exact [Epi π] (r₀ : ℕ)
   let : (CategoryTheory.Limits.cokernel α).IsFinitePresentation :=
     Stacks.SheafOfModules.isFinitePresentation_cokernel α
   exact (_root_.SheafOfModules.isFinitePresentation
-    (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).prop_of_iso e inferInstance
+    (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).prop_of_iso e inferInstance
 
 /-- **The converse half of the isomorphism criterion of [Stacks, Tag 0E9Y] on a neighbourhood:
 `F` is free of rank `r` on an open neighbourhood of `x`.** If the stalk of the
@@ -391,7 +391,7 @@ open _root_.Stacks.AlgebraicGeometry RingedSpaceModuleAdjunction
 
 variable (Y : AlgebraicGeometry.RingedSpace.{u, u})
   {E₁ E₀ F : _root_.SheafOfModules.{u}
-    (toRingCat (Opens.grothendieckTopology ↥Y.carrier) Y.sheaf)}
+    (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥Y.carrier) Y.sheaf)}
   (α : E₁ ⟶ E₀) (π : E₀ ⟶ F) (hαπ : α ≫ π = 0)
   (hS : (ShortComplex.mk α π hαπ).Exact) (r₁ r : ℕ)
 
@@ -408,9 +408,9 @@ theorem bijective_stalkMapL_ringedSpaceDetSheafPairing_iff [Epi π]
       Nonempty (Module.Basis (Fin r) ↑(TopCat.Presheaf.stalk Y.sheaf.obj x)
         ↑(TopCat.Presheaf.stalk F.val.presheaf x)) :=
   have : IsLocalRing ↑(TopCat.Presheaf.stalk Y.presheaf x) := hloc
-  bijective_stalkMapL_detSheafPairing_iff (_root_.SheafOfModules.ringedSpaceAlgebras Y E₁)
-    (_root_.SheafOfModules.ringedSpaceAlgebras Y E₀)
-    (_root_.SheafOfModules.ringedSpaceAlgebras Y F) α π hαπ hS r₁ r x
+  bijective_stalkMapL_detSheafPairing_iff (SheafOfModules.ringedSpaceAlgebras Y E₁)
+    (SheafOfModules.ringedSpaceAlgebras Y E₀)
+    (SheafOfModules.ringedSpaceAlgebras Y F) α π hαπ hS r₁ r x
 
 /-- **The converse half of the criterion of [Stacks, Tag 0E9Y] on a neighbourhood, for *the*
 exterior powers of a ringed space**: `F` is free of rank `r` on an open neighbourhood of `x`. -/
@@ -424,9 +424,9 @@ theorem exists_nhd_iso_free_of_bijective_stalkMapL_ringedSpaceDetSheafPairing [E
       Nonempty (F.over U ≅ _root_.SheafOfModules.free (ULift.{u} (Fin r))) :=
   have : IsLocalRing ↑(TopCat.Presheaf.stalk Y.presheaf x) := hloc
   exists_nhd_iso_free_of_bijective_stalkMapL_detSheafPairing
-    (_root_.SheafOfModules.ringedSpaceAlgebras Y E₁)
-    (_root_.SheafOfModules.ringedSpaceAlgebras Y E₀)
-    (_root_.SheafOfModules.ringedSpaceAlgebras Y F) α π hαπ hS r₁ r x hbij
+    (SheafOfModules.ringedSpaceAlgebras Y E₁)
+    (SheafOfModules.ringedSpaceAlgebras Y E₀)
+    (SheafOfModules.ringedSpaceAlgebras Y F) α π hαπ hS r₁ r x hbij
 
 end RingedSpace
 
@@ -436,7 +436,7 @@ open _root_.Stacks.AlgebraicGeometry RingedSpaceModuleAdjunction
 
 variable (Y : AlgebraicGeometry.LocallyRingedSpace.{u})
   {E₁ E₀ F : _root_.SheafOfModules.{u}
-    (toRingCat (Opens.grothendieckTopology ↥Y.toRingedSpace.carrier) Y.toRingedSpace.sheaf)}
+    (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥Y.toRingedSpace.carrier) Y.toRingedSpace.sheaf)}
   (α : E₁ ⟶ E₀) (π : E₀ ⟶ F) (hαπ : α ≫ π = 0)
   (hS : (ShortComplex.mk α π hαπ).Exact) (r₁ r : ℕ)
 

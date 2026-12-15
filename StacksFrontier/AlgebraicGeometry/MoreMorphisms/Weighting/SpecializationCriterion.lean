@@ -46,19 +46,22 @@ to avoid a loop in instance search, so the étale version is stated here as a th
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A function on a locally Noetherian scheme which takes the same value at every specialization
 of a point as at the point itself is locally constant. -/
-theorem isLocallyConstant_of_specializes_eq_of_isLocallyNoetherian {V : Scheme.{u}}
-    [IsLocallyNoetherian V] {β : Type*} {F : V → β}
+theorem isLocallyConstant_of_specializes_eq_of_isLocallyNoetherian {V : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian V] {β : Type*} {F : V → β}
     (hF : ∀ v v' : V, v' ⤳ v → F v' = F v) : IsLocallyConstant F :=
   Stacks.Chow.isLocallyConstant_of_specializes_eq
     (AlgebraicGeometry.isLocallyNoetherianSpace_of_isLocallyNoetherian V)
     fun x y hxy ↦ hF y x hxy
 
 end AlgebraicGeometry
+end Stacks

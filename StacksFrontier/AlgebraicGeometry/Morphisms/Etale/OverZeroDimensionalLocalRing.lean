@@ -47,6 +47,7 @@ algebra structure on the global sections is the one induced by the structure mor
 * [Stacks Project, Tag 06RS](https://stacks.math.columbia.edu/tag/06RS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TensorProduct
@@ -96,25 +97,26 @@ theorem Module.Finite.of_quasiFinite_of_krullDimLE_zero (A : Type u) [CommRing A
 /-! ### Affine schemes étale over a zero-dimensional local ring -/
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (A : Type u) [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+variable (A : Type u) [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-- The algebra structure on the global sections of a scheme over the spectrum of a commutative
 ring, induced by the structure morphism through the identification of the ring with the global
 sections of its spectrum. -/
 private noncomputable abbrev sectionsAlgebraOfSpecHom : Algebra A Γ(X, ⊤) :=
-  ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom.toAlgebra
+  ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom.toAlgebra
 
 /-- The global sections of an affine scheme étale over the spectrum of a commutative ring form an
 étale algebra over that ring. -/
-private theorem algebra_etale_sections [IsAffine X] [Etale f] :
+private theorem algebra_etale_sections [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.Etale f] :
     letI := sectionsAlgebraOfSpecHom A f
     Algebra.Etale A Γ(X, ⊤) := by
   let := sectionsAlgebraOfSpecHom A f
   have happ : RingHom.Etale f.appTop.hom :=
-    (HasRingHomProperty.iff_of_isAffine (P := @Etale)).mp inferInstance
-  have hφ : RingHom.Etale ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom :=
-    (RingHom.Etale.respectsIso.cancel_left_isIso (Scheme.ΓSpecIso (.of A)).inv f.appTop).2 happ
+    (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Etale)).mp inferInstance
+  have hφ : RingHom.Etale ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom :=
+    (RingHom.Etale.respectsIso.cancel_left_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv f.appTop).2 happ
   rw [← RingHom.etale_algebraMap]
   exact hφ
 
@@ -122,26 +124,27 @@ private theorem algebra_etale_sections [IsAffine X] [Etale f] :
 over it.** The global sections form an étale, hence quasi-finite, algebra over the ring, and over
 a local ring of dimension zero such an algebra is a finite module. -/
 theorem isFinite_of_isAffine_of_etale_over_krullDimLE_zero [IsLocalRing A] [Ring.KrullDimLE 0 A]
-    [IsAffine X] [Etale f] : IsFinite f := by
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.Etale f] : AlgebraicGeometry.IsFinite f := by
   let := sectionsAlgebraOfSpecHom A f
   let : Algebra.Etale A Γ(X, ⊤) := algebra_etale_sections A f
   have hmod : Module.Finite A Γ(X, ⊤) := Module.Finite.of_quasiFinite_of_krullDimLE_zero A Γ(X, ⊤)
-  have hspec : IsFinite (Spec.map ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop)) :=
-    (IsFinite.SpecMap_iff _).2 (RingHom.finite_algebraMap.2 hmod)
-  have hf : X.isoSpec.hom ≫ Spec.map ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop) = f := by
+  have hspec : AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop)) :=
+    (AlgebraicGeometry.IsFinite.SpecMap_iff _).2 (RingHom.finite_algebraMap.2 hmod)
+  have hf : X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop) = f := by
     calc
-      X.isoSpec.hom ≫ Spec.map ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop) =
-          X.isoSpec.hom ≫ Spec.map f.appTop ≫ Spec.map (Scheme.ΓSpecIso (.of A)).inv := by
-        rw [Spec.map_comp]
-      _ = (f ≫ (Spec (.of A)).isoSpec.hom) ≫ Spec.map (Scheme.ΓSpecIso (.of A)).inv := by
-        rw [← Category.assoc, Scheme.isoSpec_hom_naturality f]
+      X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop) =
+          X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map f.appTop ≫ AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv := by
+        rw [AlgebraicGeometry.Spec.map_comp]
+      _ = (f ≫ (AlgebraicGeometry.Spec (.of A)).isoSpec.hom) ≫ AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv := by
+        rw [← Category.assoc, AlgebraicGeometry.Scheme.isoSpec_hom_naturality f]
       _ = f := by
-        change (f ≫ (Spec (.of A)).toSpecΓ) ≫ Spec.map (Scheme.ΓSpecIso (.of A)).inv = f
-        rw [Category.assoc, toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
-  have : IsFinite (X.isoSpec.hom ≫ Spec.map ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop)) :=
+        change (f ≫ (AlgebraicGeometry.Spec (.of A)).toSpecΓ) ≫ AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv = f
+        rw [Category.assoc, AlgebraicGeometry.toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
+  have : AlgebraicGeometry.IsFinite (X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop)) :=
     inferInstance
   rwa [hf] at this
 
 end AlgebraicGeometry
 
 end
+end Stacks

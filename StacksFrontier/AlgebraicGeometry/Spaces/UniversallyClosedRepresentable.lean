@@ -66,13 +66,15 @@ its closedness on points is the hypothesis read through the same identification 
 * [Stacks Project, Tag 03H5](https://stacks.math.columbia.edu/tag/03H5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -133,7 +135,7 @@ theorem isClosedMap_of_isOpenMap_surjective_cartesian
     (fun _ ↦ v) (fun _ ↦ hcomm) (fun _ ↦ hcart) (fun _ ↦ hp) (fun _ ↦ hv)
     (fun c ↦ ⟨PUnit.unit, hvs c⟩) (fun _ ↦ hr)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 03XD**, the implication from the point-set condition. If every base change of a
@@ -145,12 +147,12 @@ used at represented presheaves, which are algebraic spaces. -/
 theorem presheaf_universallyClosed_of_universallyClosed {f : X ⟶ Y}
     (hf : yoneda.relativelyRepresentable f) (h : UniversallyClosed B S hS f) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.UniversallyClosed.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.UniversallyClosed.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f := by
   refine ⟨hf, fun U V g fst snd sq ↦ ?_⟩
   let T := BigFppfOver.toScheme B S hS
   -- every base change of `T.map snd` along a scheme inside the site is a closed map
-  have hclosedBounded : ∀ (W : Scheme.{u}) (_ : B.Contains W) (k : W ⟶ T.obj U),
+  have hclosedBounded : ∀ (W : AlgebraicGeometry.Scheme.{u}) (_ : B.Contains W) (k : W ⟶ T.obj U),
       IsClosedMap (pullback.snd (T.map snd) k) := by
     intro W hW k
     let k' : B.inclusion.obj (B.obj hW) ⟶ B.inclusion.obj U.left := k
@@ -179,7 +181,7 @@ theorem presheaf_universallyClosed_of_universallyClosed {f : X ⟶ Y}
         (T.map (hf.snd (yoneda.map kOver ≫ g))) (T.map snd) (T.map kOver) := hpbOver.map T
     rw [← hpbScheme.isoIsPullback_inv_snd _ _
       (IsPullback.of_hasPullback (T.map snd) (T.map kOver))]
-    exact hR.comp (Scheme.Hom.isClosedMap _)
+    exact hR.comp (AlgebraicGeometry.Scheme.Hom.isClosedMap _)
   exact universallyClosed_of_bounded_closed_baseChanges B (T.map snd)
     V.left.property U.left.property hclosedBounded
 
@@ -191,7 +193,7 @@ theorem universallyClosed_of_presheaf_universallyClosed
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
     (hf : yoneda.relativelyRepresentable f)
     (h : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.UniversallyClosed.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.UniversallyClosed.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     UniversallyClosed B S hS f := by
   intro Z hZ g
@@ -267,7 +269,7 @@ theorem presheaf_universallyClosed_iff
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
     (hf : yoneda.relativelyRepresentable f) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.UniversallyClosed.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.UniversallyClosed.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f ↔ UniversallyClosed B S hS f :=
   ⟨universallyClosed_of_presheaf_universallyClosed B S hS hX hY hf,
     presheaf_universallyClosed_of_universallyClosed B S hS hf⟩
@@ -276,7 +278,7 @@ theorem presheaf_universallyClosed_iff
 
 section Represented
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The Yoneda image of a universally closed morphism of the site is universally closed.**
 Universal closedness of morphisms of schemes is stable under base change, so every represented
@@ -298,3 +300,4 @@ end Represented
 end AlgebraicGeometry.Space
 
 end
+end Stacks

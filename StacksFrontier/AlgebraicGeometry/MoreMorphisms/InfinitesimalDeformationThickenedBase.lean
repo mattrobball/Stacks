@@ -96,7 +96,7 @@ heartbeat budget on that one definitional unfolding.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open RingedSpaceModuleAdjunction 
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open AlgebraicGeometry
 open Stacks.Immersion
 

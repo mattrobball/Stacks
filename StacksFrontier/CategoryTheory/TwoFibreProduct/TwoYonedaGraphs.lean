@@ -101,9 +101,10 @@ how `s ≫ g_a = s ≫ g_b` is obtained from `α ≫ a = α ≫ b`, with no comp
 * [Stacks Project, Tag 0GN4](https://stacks.math.columbia.edu/tag/0GN4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -116,7 +117,7 @@ attribute [local implicit_reducible] Functor.Fiber lift fst snd structureFunctor
 universe v₁ v₂ u₁ u₂
 
 variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳] {p : 𝒳 ⥤ 𝒞}
-  (hp : p.IsFiberedInGroupoids) {U U' : 𝒞} (x : p.Fiber U) (x' : p.Fiber U')
+  (hp : (Functor.IsFiberedInGroupoids p)) {U U' : 𝒞} (x : p.Fiber U) (x' : p.Fiber U')
 
 namespace TwoYonedaGraph
 
@@ -360,7 +361,7 @@ def compare (s : Over U) (hg : s.hom ≫ ga = s.hom ≫ gb)
     change (Functor.TwoYoneda.liftFunctor p hp U x).map (𝟙 s) ≫ (comparison hp x x' gb b s).hom =
       (comparison hp x x' ga a s).hom ≫
         (Functor.TwoYoneda.liftFunctor p hp U' x').map (overMapCompare s hg)
-    rw [Functor.map_id, Category.id_comp]
+    rw [CategoryTheory.Functor.map_id, Category.id_comp]
     refine (Functor.IsStronglyCartesian.ext p ((Over.map gb).obj s).hom
       (TwoYonedaPair.chosenHom hp x' ((Over.map gb).obj s)) (𝟙 s.left) ?_).symm
     rw [Category.assoc, TwoYonedaPair.map_comp_chosenHom hp x' (overMapCompare s hg),
@@ -506,3 +507,4 @@ end Equalizer
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

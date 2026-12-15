@@ -20,6 +20,7 @@ characterisation of projective objects (013C), which is assembled in
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 013B CategoryTheory.Projective
 add_to_sga "4 IV 2.6" "partial" CategoryTheory.Projective
 add_to_sga "4 IV 7.6" CategoryTheory.Projective
@@ -224,3 +225,4 @@ theorem enoughProjectives_of_hasFunctorialProjectiveSurjections
   exact ⟨.mk _ ((P.obj A).hom ≫ eqToHom eq_A)⟩
 
 end
+end Stacks

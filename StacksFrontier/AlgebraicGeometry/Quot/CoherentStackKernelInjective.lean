@@ -22,9 +22,10 @@ deformations through their extensions `0 ⟶ 𝒢₀ ⊗ M ⟶ r_*ℱ ⟶ 𝒢�
   `Coh_{X/Y}` from its base and its module comparison.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Deformation Deformation.Artin
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Deformation Deformation.Artin
 
 universe w' u
 
@@ -42,10 +43,11 @@ theorem CategoryTheory.eqToHom_comp_eqToHom_comp_eqToHom_eq {C : Type*} [Categor
   simp
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace CoherentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : CoherentSituation B S hS)
 
 attribute [local instance] cohCategory predefCategory
@@ -74,15 +76,15 @@ theorem schemesOver_eq_of {T T' T₀ : SchemesOver D.Y}
   subst hg
   rfl
 
-variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
+variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S)
   (x₀ : CoherentObject D)
-  (hx₀ : D.cohQ.obj x₀ = Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+  (hx₀ : D.cohQ.obj x₀ = Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
 
 /-- The structure morphism to `S` of the test scheme of a deformation. -/
 theorem inclusion_map_deformationPoint_hom (d : DeformationObject iΛ D.cohQ x₀ hx₀) :
     B.inclusion.map d.point.T.left.hom =
       eqToHom (D.toScheme_deformationPoint iΛ x₀ hx₀ d) ≫
-        (Spec.map (CommRingCat.ofHom (algebraMap Λ d.algebra)) ≫ iΛ) := by
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ d.algebra)) ≫ iΛ) := by
   have h := Over.w (eqToHom d.base)
   rw [Over.eqToHom_left] at h
   exact h.symm
@@ -96,12 +98,12 @@ theorem point_T_eq (a b : DeformationObject iΛ D.cohQ x₀ hx₀)
     (πa : a.point.T ⟶ x₀.T)
     (hπa : (BigFppfOver.toScheme B S hS).map πa.left =
       eqToHom (D.toScheme_defPoint iΛ x₀ hx₀ M a ha) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k M))) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k M))) ≫
           eqToHom (D.toScheme_basePoint (k := k) iΛ x₀ hx₀).symm)
     (πb : b.point.T ⟶ x₀.T)
     (hπb : (BigFppfOver.toScheme B S hS).map πb.left =
       eqToHom (D.toScheme_defPoint iΛ x₀ hx₀ M b hb) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k M))) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k M))) ≫
           eqToHom (D.toScheme_basePoint (k := k) iΛ x₀ hx₀).symm) :
     a.point.T = b.point.T := by
   refine D.schemesOver_eq_of ((D.toScheme_defPoint iΛ x₀ hx₀ M a ha).trans
@@ -199,12 +201,12 @@ theorem comp_mk_eq {A C C' : CoherentObject D} (m : CoherentHom A C') (nb : C'.T
     dsimp only [CoherentHom.comp]
     rfl
   refine CoherentHom.ext rfl ?_
-  exact (eqToHom_self_comp _ _).trans h0
+  exact (CategoryTheory.eqToHom_self_comp _ _).trans h0
 
 /-- The base change of `X` along a morphism of test schemes between affine ones is affine. -/
 theorem isAffineHom_relativeMap {T T' : SchemesOver D.Y} (g : T ⟶ T')
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T.left)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left)] :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left)] :
     IsAffineHom B S hS (D.relativeMap g).hom :=
   IsAffineHom.of_isPullback (AlgebraicSpaces.isPullback_hom _ _ _
     (isPullback_baseChangeMap D.f g).flip) (isAffineHom_yoneda_map B S hS g.left)
@@ -217,7 +219,7 @@ theorem homOf_arrow_base_eq (a b : DeformationObject iΛ D.cohQ x₀ hx₀)
     (D.homOf b.arrow).base = (D.homOf a.arrow).base ≫ eqToHom hT.symm := by
   have := D.isAffine_fiberPoint iΛ x₀ hx₀ M b hb
   refine CostructuredArrow.hom_ext _ _ ((BigFppfOver.toScheme B S hS).map_injective
-    (ext_of_isAffine ?_))
+    (AlgebraicGeometry.ext_of_isAffine ?_))
   change siteΓ (D.homOf b.arrow).base.left =
     siteΓ ((D.homOf a.arrow).base.left ≫ (eqToHom hT.symm : a.point.T ⟶ b.point.T).left)
   rw [siteΓ_comp]
@@ -238,3 +240,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

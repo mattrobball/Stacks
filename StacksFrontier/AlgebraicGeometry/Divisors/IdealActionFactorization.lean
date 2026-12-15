@@ -70,8 +70,8 @@ abbrev idealSheafInclusion (D : X.IdealSheafData) :
 tensored with `G`, followed by the left unit constraint, so
 `ℐ_D ⊗_{𝒪_X} G ⟶ 𝒪_X ⊗_{𝒪_X} G ≅ G`. Its image is the product `ℐ_D · G`. -/
 def idealAction (D : X.IdealSheafData) (G : X.Modules) :
-    Scheme.Modules.tensorObj (negativeTwist' D) G ⟶ G :=
-  Scheme.Modules.tensorRightMap (idealSheafInclusion D) G ≫
+    AlgebraicGeometry.Scheme.Modules.tensorObj (negativeTwist' D) G ⟶ G :=
+  AlgebraicGeometry.Scheme.Modules.tensorRightMap (idealSheafInclusion D) G ≫
     (Stacks.SheafOfModules.Invertible.tensorProductLeftUnitor X.sheaf.obj
       X.ringCatSheaf.property G).hom
 
@@ -84,7 +84,7 @@ The category `X.Modules` is abelian, so `λ` is the kernel of `cokernel.π λ`
 that kernel. -/
 def idealActionFactor (D : X.IdealSheafData) {F G : X.Modules} (lam : F ⟶ G) [Mono lam]
     (hlam : idealAction D G ≫ cokernel.π lam = 0) :
-    Scheme.Modules.tensorObj (negativeTwist' D) G ⟶ F :=
+    AlgebraicGeometry.Scheme.Modules.tensorObj (negativeTwist' D) G ⟶ F :=
   Abelian.monoLift lam (idealAction D G) hlam
 
 /-- **The factorisation of `Stacks.Divisors.idealActionFactor` does factor the action of

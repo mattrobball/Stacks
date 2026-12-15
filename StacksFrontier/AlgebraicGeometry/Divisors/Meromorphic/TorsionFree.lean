@@ -35,24 +35,26 @@ extensions, and every flat quasi-coherent module is torsion free.
 
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory Opposite TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveModules
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A nonzero element of the stalk of the structure sheaf killing an element of the stalk of `F`
 comes from sections `a ≠ 0`, `b` over an affine open with `a • b = 0` and `b` of the given germ. -/
 private theorem exists_affine_smul_eq_zero_of_stalk
-    {X : Scheme.{u}} [IsIntegral X] (F : X.Modules) (x : X)
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (F : X.Modules) (x : X)
     (r : X.presheaf.stalk x) (m : ↑(F.presheaf.stalk x)) (hr : r ≠ 0)
     (hkill :
       letI : Module (X.presheaf.stalk x) ↑(F.presheaf.stalk x) :=
         PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
           (R := X.presheaf) F.val x
       r • m = 0) :
-    ∃ (V : X.Opens) (hxV : x ∈ V), IsAffineOpen V ∧ ∃ (a : Γ(X, V)) (b : Γ(F, V)),
+    ∃ (V : X.Opens) (hxV : x ∈ V), AlgebraicGeometry.IsAffineOpen V ∧ ∃ (a : Γ(X, V)) (b : Γ(F, V)),
       a ≠ 0 ∧ a • b = 0 ∧ F.presheaf.germ V x hxV b = m := by
   let : Module (X.presheaf.stalk x) ↑(F.presheaf.stalk x) :=
     PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
@@ -104,7 +106,7 @@ private theorem exists_affine_smul_eq_zero_of_stalk
 stalk at every point is torsion free over the local ring at that point. -/
 @[stacks 0AXW]
 theorem isTorsionFree_iff_forall_stalk
-    {X : Scheme.{u}} [IsIntegral X] (F : X.Modules) [F.IsQuasicoherent] :
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [F.IsQuasicoherent] :
     IsTorsionFree F ↔
       ∀ x : X,
         letI : Module (X.presheaf.stalk x) ↑(F.presheaf.stalk x) :=
@@ -126,7 +128,7 @@ theorem isTorsionFree_iff_forall_stalk
         PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
           (R := X.presheaf) F.val y
       exact ⟨(X.presheaf.germ V y hy).hom aV,
-        fun hay => haV_ne (germ_injective_of_isIntegral X y hy (by simpa using hay)),
+        fun hay => haV_ne (AlgebraicGeometry.germ_injective_of_isIntegral X y hy (by simpa using hay)),
         calc
           _ = (F.presheaf.germ V y hy) (aV • bV) :=
             (PresheafOfModules.germ_smul F.val y V hy aV bV).symm
@@ -145,8 +147,8 @@ theorem isTorsionFree_iff_forall_stalk
     convert heq using 1 <;> congr 1
 
 private theorem germ_eq_zero_of_affine_sections_torsionFree
-    {X : Scheme.{u}} [IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
-    (hF : ∀ V : X.Opens, IsAffineOpen V →
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
+    (hF : ∀ V : X.Opens, AlgebraicGeometry.IsAffineOpen V →
       Module.IsTorsionFree Γ(X, V) Γ(F, V))
     {U : X.Opens} (s : Γ(F, U)) (x : X) (hx : x ∈ U)
     (hs : IsTorsionSection F s) :
@@ -158,7 +160,7 @@ private theorem germ_eq_zero_of_affine_sections_torsionFree
   obtain ⟨V, hxV, hV, aV, bV, haV_ne, hmul, hbV⟩ :=
     exists_affine_smul_eq_zero_of_stalk F x r _ hr hkill
   have : Nonempty V := ⟨⟨x, hxV⟩⟩
-  have : IsDomain Γ(X, V) := IsIntegral.component_integral V
+  have : IsDomain Γ(X, V) := AlgebraicGeometry.IsIntegral.component_integral V
   have hbVzero : bV = 0 := by
     apply (hF V hV).isSMulRegular ((isRegular_iff_ne_zero).2 haV_ne)
     simpa using hmul
@@ -168,20 +170,20 @@ private theorem germ_eq_zero_of_affine_sections_torsionFree
 sections on every affine open are torsion free over the ring of functions there. -/
 @[stacks 0AXS]
 theorem isTorsionFree_iff_forall_isAffineOpen
-    {X : Scheme.{u}} [IsIntegral X] (F : X.Modules) [F.IsQuasicoherent] :
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [F.IsQuasicoherent] :
     IsTorsionFree F ↔
-      ∀ U : X.Opens, IsAffineOpen U → Module.IsTorsionFree Γ(X, U) Γ(F, U) := by
+      ∀ U : X.Opens, AlgebraicGeometry.IsAffineOpen U → Module.IsTorsionFree Γ(X, U) Γ(F, U) := by
   constructor
   · intro hF U hU
     by_cases hne : Nonempty U
-    · have : IsDomain Γ(X, U) := IsIntegral.component_integral U
+    · have : IsDomain Γ(X, U) := AlgebraicGeometry.IsIntegral.component_integral U
       refine ⟨fun r hr s t hst => sub_eq_zero.mp (hF _ _ fun x hx => ?_)⟩
       let : Module (X.presheaf.stalk x) ↑(F.presheaf.stalk x) :=
         PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
           (R := X.presheaf) F.val x
       exact ⟨(X.presheaf.germ U x hx).hom r,
         fun hrx => (isRegular_iff_ne_zero).mp hr
-          (germ_injective_of_isIntegral X x hx (by simpa using hrx)),
+          (AlgebraicGeometry.germ_injective_of_isIntegral X x hx (by simpa using hrx)),
         calc
           _ = (F.presheaf.germ U x hx) (r • (s - t)) :=
             (PresheafOfModules.germ_smul F.val x U hx r (s - t)).symm
@@ -198,7 +200,7 @@ theorem isTorsionFree_iff_forall_isAffineOpen
 /-- A short exact extension of torsion-free quasi-coherent modules on an integral
 scheme is torsion free. -/
 @[stacks 0AXX]
-lemma isTorsionFree_middle_of_shortExact {X : Scheme.{u}} [IsIntegral X]
+lemma isTorsionFree_middle_of_shortExact {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     (S : ShortComplex X.Modules) (hS : S.ShortExact)
     [S.X₁.IsQuasicoherent] [S.X₂.IsQuasicoherent] [S.X₃.IsQuasicoherent]
     (h₁ : IsTorsionFree S.X₁)
@@ -219,7 +221,7 @@ lemma isTorsionFree_middle_of_shortExact {X : Scheme.{u}} [IsIntegral X]
 
 /-- A flat quasi-coherent module on an integral scheme is torsion free. -/
 @[stacks 0AXU]
-theorem isTorsionFree_of_isFlat {X : Scheme.{u}} [IsIntegral X]
+theorem isTorsionFree_of_isFlat {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     (F : X.Modules) [F.IsQuasicoherent]
     (hF : SheafOfModules.IsFlat.{u, u, u, u} (O := X.sheaf) F) :
     IsTorsionFree F := by
@@ -231,3 +233,4 @@ theorem isTorsionFree_of_isFlat {X : Scheme.{u}} [IsIntegral X]
   exact Module.Flat.isTorsionFree (R := X.presheaf.stalk x) (M := ↑(F.presheaf.stalk x))
 
 end AlgebraicGeometry
+end Stacks

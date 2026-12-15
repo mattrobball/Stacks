@@ -20,11 +20,13 @@ the fibre, and carried by the restriction maps of `𝒢` to the pullback of auto
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe w v₁ u₁ v₂ u₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒮 : Type u₂} [Category.{v₂} 𝒮] {p : 𝒮 ⥤ 𝒞} [p.IsFibered]
 
@@ -45,15 +47,15 @@ theorem morRestrict_homMk_eq {U V : 𝒞} (x : p.Fiber U) (g : V ⟶ U)
       pullbackFiberHom ((pullbackFiberIdIso x).inv ≫ m ≫ (pullbackFiberIdIso x).hom) g := by
   refine (morRestrict_uniq p x x (g₁ := Over.mk g) (g₂ := Over.mk (𝟙 U))
     (Over.homMk g (by simp)) m _ ?_).symm
-  have : IsIso (Fiber.fiberInclusion.map (pullbackFiberIdIso x).hom) :=
-    (Fiber.fiberInclusion.mapIso (pullbackFiberIdIso x)).isIso_hom
-  have hmono : Mono (IsPreFibered.pullbackMap x.property (𝟙 U)) := by
+  have : IsIso (Functor.Fiber.fiberInclusion.map (pullbackFiberIdIso x).hom) :=
+    (Functor.Fiber.fiberInclusion.mapIso (pullbackFiberIdIso x)).isIso_hom
+  have hmono : Mono (Functor.IsPreFibered.pullbackMap x.property (𝟙 U)) := by
     rw [← pullbackFiberIdIso_hom_fac]
     exact @IsIso.mono_of_iso _ _ _ _ _ this
   have hmap : pullbackFiberMap p x (g₁ := Over.mk g) (g₂ := Over.mk (𝟙 U))
       (Over.homMk g (by simp)) =
-      IsPreFibered.pullbackMap x.property g ≫ Fiber.fiberInclusion.map (pullbackFiberIdIso x).inv :=
-    (cancel_mono (IsPreFibered.pullbackMap x.property (𝟙 U))).1 ((pullbackFiberMap_fac p x _).trans
+      Functor.IsPreFibered.pullbackMap x.property g ≫ Functor.Fiber.fiberInclusion.map (pullbackFiberIdIso x).inv :=
+    (cancel_mono (Functor.IsPreFibered.pullbackMap x.property (𝟙 U))).1 ((pullbackFiberMap_fac p x _).trans
       ((Category.comp_id _).symm.trans ((congrArg (_ ≫ ·)
         (pullbackFiberIdIso_inv_fac x).symm).trans (Category.assoc _ _ _).symm)))
   refine (pullbackFiberHom_fac _ g).trans ?_
@@ -63,7 +65,7 @@ theorem morRestrict_homMk_eq {U V : 𝒞} (x : p.Fiber U) (g : V ⟶ U)
 variable {J : GrothendieckTopology 𝒞} {𝒢 : Sheaf J CommGrpCat.{max v₂ w}}
   (θ : ∀ (U : 𝒞) (x : p.Fiber U),
     (Over.forget U).op ⋙ 𝒢.obj ⋙ forget CommGrpCat.{max v₂ w} ≅
-      p.morPresheaf x x ⋙ uliftFunctor.{w, v₂})
+      (morPresheaf p x x) ⋙ uliftFunctor.{w, v₂})
 
 /-- **The banding of the fibres by `𝒢`**: `θ x` read on global sections, transported along the
 contraction `x|_{id} ≅ x`. -/
@@ -127,7 +129,7 @@ fibre. Every morphism of a category fibred in groupoids being strongly cartesian
 restrictions supplied by `CategoryTheory.Functor.LocallyConnected` are compared with the chosen
 pullbacks by `CategoryTheory.Functor.fiberIsoOfCartesian`. -/
 theorem nonempty_iso_pullbackFiber_of_locallyConnected {J : GrothendieckTopology 𝒞}
-    (hp : p.IsFiberedInGroupoids) (hlc : p.LocallyConnected J) (U : 𝒞) (x y : p.Fiber U) :
+    (hp : (IsFiberedInGroupoids p)) (hlc : (LocallyConnected p J)) (U : 𝒞) (x y : p.Fiber U) :
     ∃ S ∈ J U, ∀ ⦃V : 𝒞⦄ (f : V ⟶ U), S f →
       Nonempty (pullbackFiber p x f ≅ pullbackFiber p y f) := by
   obtain ⟨S, hS, hiso⟩ := hlc x.val y.val x.property y.property
@@ -139,14 +141,15 @@ theorem nonempty_iso_pullbackFiber_of_locallyConnected {J : GrothendieckTopology
   have : p.IsStronglyCartesian f υ := hp.isStronglyCartesian_homLift f υ
   have hξcart : p.IsCartesian f ξ := inferInstance
   have hυcart : p.IsCartesian f υ := inferInstance
-  have i₁ : pullbackFiber p x f ≅ (Fiber.mk (IsHomLift.domain_eq p f ξ) : p.Fiber V) :=
-    fiberIsoOfCartesian f (IsPreFibered.pullbackMap x.property f) ξ
-      (IsPreFibered.pullbackMap.IsCartesian _ _) hξcart
-  have i₂ : (Fiber.mk (IsHomLift.domain_eq p f υ) : p.Fiber V) ≅ pullbackFiber p y f :=
-    fiberIsoOfCartesian f υ (IsPreFibered.pullbackMap y.property f) hυcart
-      (IsPreFibered.pullbackMap.IsCartesian _ _)
-  have e' : (Fiber.mk (IsHomLift.domain_eq p f ξ) : p.Fiber V) ≅
-      (Fiber.mk (IsHomLift.domain_eq p f υ) : p.Fiber V) := Fiber.isoMk e he
+  have i₁ : pullbackFiber p x f ≅ (Functor.Fiber.mk (IsHomLift.domain_eq p f ξ) : p.Fiber V) :=
+    fiberIsoOfCartesian f (Functor.IsPreFibered.pullbackMap x.property f) ξ
+      (Functor.IsPreFibered.pullbackMap.IsCartesian _ _) hξcart
+  have i₂ : (Functor.Fiber.mk (IsHomLift.domain_eq p f υ) : p.Fiber V) ≅ pullbackFiber p y f :=
+    fiberIsoOfCartesian f υ (Functor.IsPreFibered.pullbackMap y.property f) hυcart
+      (Functor.IsPreFibered.pullbackMap.IsCartesian _ _)
+  have e' : (Functor.Fiber.mk (IsHomLift.domain_eq p f ξ) : p.Fiber V) ≅
+      (Functor.Fiber.mk (IsHomLift.domain_eq p f υ) : p.Fiber V) := Fiber.isoMk e he
   exact ⟨i₁ ≪≫ e' ≪≫ i₂⟩
 
 end CategoryTheory.Functor
+end Stacks

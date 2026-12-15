@@ -95,7 +95,7 @@ and the pinning of the first arrow of `i'`.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.RingedSpaceModuleAdjunction
 open TopologicalSpace
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 open Stacks.ClosedImmersion Stacks.Immersion
@@ -136,10 +136,10 @@ theorem conormalDifferential_conormalSheafBridge_inv_unit (V : Opens i.coborderR
         (((modulePullbackPushforwardAdjunction i.liftCoborder.toLRSHom.toShHom).unit.app
           (Stacks.Conormal.Sites.idealSheafLift i)).val.app (op V) s) =
       (((Scheme.Modules.pullbackPushforwardAdjunction i.liftCoborder).unit.app
-            (Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ p)) ≫
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ p)) ≫
           (Scheme.Modules.pushforward i.liftCoborder).map
             (coborderPullbackDifferentialsIso i p).hom).val.app (op V)).hom
-        ((Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d
           (Stacks.Conormal.idealSection i.liftCoborder V s)) := by
   have h1 := conormalSheafBridge_inv_unit i V s
   have h2 := congr($(conormalComparison_comp_conormalDifferential i p).val.app (op V)
@@ -151,15 +151,15 @@ theorem conormalDifferential_conormalSheafBridge_inv_unit (V : Opens i.coborderR
   refine h2.trans ?_
   refine (conormalDifferentialTranspose_val_app i p (op V) _).trans ?_
   exact congrArg (fun a => (((Scheme.Modules.pullbackPushforwardAdjunction i.liftCoborder).unit.app
-            (Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ p)) ≫
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ p)) ≫
           (Scheme.Modules.pushforward i.liftCoborder).map
             (coborderPullbackDifferentialsIso i p).hom).val.app (op V)).hom
-        ((Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d a)) h3
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d a)) h3
 
 /-- For a morphism `θ` out of the relative differentials of the coborder neighbourhood, the germ
 at `z` of `θ (d a)` only depends on the germ of `a` at the image of `z`. -/
 theorem germ_coborder_d_eq {N : Z.Modules}
-    (θ : Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ p) ⟶
+    (θ : AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ p) ⟶
       (Scheme.Modules.pushforward i.liftCoborder).obj N)
     (z : Z) {U₁ U₂ : Opens i.coborderRange.toScheme} (h₁ : i.liftCoborder.base z ∈ U₁)
     (h₂ : i.liftCoborder.base z ∈ U₂) (a₁ : Γ(i.coborderRange.toScheme, U₁))
@@ -168,21 +168,21 @@ theorem germ_coborder_d_eq {N : Z.Modules}
       i.coborderRange.toScheme.presheaf.germ U₂ _ h₂ a₂) :
     TopCat.Presheaf.germ (C := Ab.{u}) N.val.presheaf (i.liftCoborder ⁻¹ᵁ U₁) z h₁
         ((θ.val.app (op U₁)).hom
-          ((Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d a₁)) =
+          ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d a₁)) =
       TopCat.Presheaf.germ (C := Ab.{u}) N.val.presheaf (i.liftCoborder ⁻¹ᵁ U₂) z h₂
         ((θ.val.app (op U₂)).hom
-          ((Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d a₂)) := by
+          ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d a₂)) := by
   obtain ⟨V, hV, ι₁, ι₂, heq⟩ := i.coborderRange.toScheme.presheaf.germ_eq _ h₁ h₂ a₁ a₂ hgerm
   have key : ∀ {U : Opens i.coborderRange.toScheme} (ιU : V ⟶ U)
       (a : Γ(i.coborderRange.toScheme, U)),
       N.val.presheaf.map ((Opens.map i.liftCoborder.base).map ιU).op
           ((θ.val.app (op U)).hom
-            ((Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d a)) =
+            ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d a)) =
         (θ.val.app (op V)).hom
-          ((Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d
+          ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d
             (i.coborderRange.toScheme.presheaf.map ιU.op a)) := by
     intro U ιU a
-    have hd := (Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d_map ιU.op a
+    have hd := (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d_map ιU.op a
     have hn := θ.val.naturality ιU.op
     refine Eq.trans ?_ (congrArg (θ.val.app (op V)).hom hd).symm
     exact (ConcreteCategory.congr_hom hn _).symm
@@ -194,7 +194,7 @@ theorem germ_coborder_d_eq {N : Z.Modules}
   refine Eq.trans ?_ (congrArg _ (key ι₂ a₂)).symm
   exact congrArg (fun a => TopCat.Presheaf.germ (C := Ab.{u}) N.val.presheaf _ z hV
     ((θ.val.app (op V)).hom
-      ((Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d a))) heq
+      ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d a))) heq
 
 /-- **The first arrow on the conormal class of a section of the ideal sheaf of `i`**: it is
 `1 ⊗ d a`. The class is the image under `Stacks.Immersion.canonicalConormalQuotientMap` of a
@@ -206,12 +206,12 @@ theorem conormalDifferential_canonicalConormalQuotientMap (A : X.Opens)
         conormalDifferential i p).val.app (op (i ⁻¹ᵁ A))
         ((canonicalConormalQuotientMap i).val.app (op A) y) =
       (((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app
-          (Scheme.Hom.relativeDifferentials p)).val.app (op A)).hom
-        ((Scheme.Hom.universalRelativeDerivation p).d (Stacks.Conormal.idealSection i A y)) := by
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)).val.app (op A)).hom
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation p).d (Stacks.Conormal.idealSection i A y)) := by
   refine TopCat.Presheaf.section_ext
-    (⟨((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p)).val.presheaf,
+    (⟨((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)).val.presheaf,
       ((Scheme.Modules.pullback i).obj
-        (Scheme.Hom.relativeDifferentials p)).isSheaf⟩ : TopCat.Sheaf Ab.{u} Z)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)).isSheaf⟩ : TopCat.Sheaf Ab.{u} Z)
     (i ⁻¹ᵁ A) _ _ fun z hz => ?_
   have hw := Stacks.Conormal.coborderStalkEquiv_mem_ker i z _
     (Stacks.Conormal.germ_idealSection_mem_ker_stalkMap i z A hz y)
@@ -242,7 +242,7 @@ theorem conormalDifferential_canonicalConormalQuotientMap (A : X.Opens)
   refine Eq.trans (congrArg ((stalkAb Z z).map _) hq) ?_
   refine Eq.trans (stalkAb_map_germ _ z (i.liftCoborder ⁻¹ᵁ V) hzV _) ?_
   refine Eq.trans (congrArg (TopCat.Presheaf.germ (C := Ab.{u})
-    ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p)).val.presheaf
+    ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)).val.presheaf
     (i.liftCoborder ⁻¹ᵁ V) z hzV) (conormalDifferential_conormalSheafBridge_inv_unit i p V s')) ?_
   refine Eq.trans (germ_coborder_d_eq i p _ z hzV hmem _ _ hgermA) ?_
   exact coborderPullbackDifferentialsIso_germ i p A _ z hz hmem
@@ -401,12 +401,12 @@ variable {Z X Z' X' S S' : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i] (i' : Z' �
 immersions over a commutative square of bases. -/
 def pullbackSquareDifferentialsMap :
     (Scheme.Modules.pullback f).obj
-        ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p)) ⟶
-      (Scheme.Modules.pullback i').obj (Scheme.Hom.relativeDifferentials p') :=
+        ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)) ⟶
+      (Scheme.Modules.pullback i').obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p') :=
   (Scheme.Modules.pullbackComp f i).hom.app _ ≫
     (Scheme.Modules.pullbackCongr hcomm.symm).hom.app _ ≫
       (Scheme.Modules.pullbackComp i' k).inv.app _ ≫
-        (Scheme.Modules.pullback i').map (Scheme.Hom.relativeDifferentialsMap k p p' g hp)
+        (Scheme.Modules.pullback i').map (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap k p p' g hp)
 
 /-- **The first arrow of the conormal sequence is natural.** For a commutative square
 `i' ≫ k = f ≫ i` of immersions over a commutative square `k ≫ p = p' ≫ g`, the canonical map
@@ -461,20 +461,20 @@ theorem immersionConormalSheafMap_comp_conormalDifferential :
   have hL3 := conormalDifferential_canonicalConormalQuotientMap i' p' (k ⁻¹ᵁ A) E
   have hL : ((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _ (c ≫ h')).val.app
         (op (i ⁻¹ᵁ A)) ((canonicalConormalQuotientMap i).val.app (op A) y) =
-      ((Scheme.Modules.pullback i').obj (Scheme.Hom.relativeDifferentials p')).presheaf.map
+      ((Scheme.Modules.pullback i').obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p')).presheaf.map
         (homOfLE hC).op
         (((Scheme.Modules.pullbackPushforwardAdjunction i').unit.app
-          (Scheme.Hom.relativeDifferentials p')).app (k ⁻¹ᵁ A)
-          ((Scheme.Hom.universalRelativeDerivation p').d
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p')).app (k ⁻¹ᵁ A)
+          ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation p').d
             ((k.app A).hom (Stacks.Conormal.idealSection i A y)))) := by
     refine hL1.trans ?_
     refine Eq.trans (congrArg (h'.val.app (op (f ⁻¹ᵁ (i ⁻¹ᵁ A)))) ((hres _).symm.trans hL2)) ?_
     refine Eq.trans (PresheafOfModules.naturality_apply h'.val (homOfLE hC).op _) ?_
     refine congrArg (((Scheme.Modules.pullback i').obj
-      (Scheme.Hom.relativeDifferentials p')).presheaf.map (homOfLE hC).op) (hL3.trans ?_)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p')).presheaf.map (homOfLE hC).op) (hL3.trans ?_)
     exact congrArg (fun a => (((Scheme.Modules.pullbackPushforwardAdjunction i').unit.app
-          (Scheme.Hom.relativeDifferentials p')).val.app (op (k ⁻¹ᵁ A))).hom
-        ((Scheme.Hom.universalRelativeDerivation p').d a)) hE
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p')).val.app (op (k ⁻¹ᵁ A))).hom
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation p').d a)) hE
   -- the right-hand side
   let X₀ := pullbackSquareDifferentialsMap i i' f k hcomm p p' g hp
   have hR1 : ((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _
@@ -492,28 +492,28 @@ theorem immersionConormalSheafMap_comp_conormalDifferential :
     fun x => congr($(Adjunction.homEquiv_unit (Scheme.Modules.pullbackPushforwardAdjunction f) _ _
       X₀).val.app (op (i ⁻¹ᵁ A)) x)
   have hR4 := pullbackSquareMap_unit_unit i i' f k hcomm
-    (Scheme.Hom.relativeDifferentialsMap k p p' g hp) A
-    ((Scheme.Hom.universalRelativeDerivation p).d (Stacks.Conormal.idealSection i A y)) hC
-  have hR5 : (Scheme.Hom.relativeDifferentialsMap k p p' g hp).app (k ⁻¹ᵁ A)
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap k p p' g hp) A
+    ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation p).d (Stacks.Conormal.idealSection i A y)) hC
+  have hR5 : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap k p p' g hp).app (k ⁻¹ᵁ A)
         (((Scheme.Modules.pullbackPushforwardAdjunction k).unit.app
-          (Scheme.Hom.relativeDifferentials p)).app A
-          ((Scheme.Hom.universalRelativeDerivation p).d (Stacks.Conormal.idealSection i A y))) =
-      (Scheme.Hom.universalRelativeDerivation p').d
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)).app A
+          ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation p).d (Stacks.Conormal.idealSection i A y))) =
+      (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation p').d
         ((k.app A).hom (Stacks.Conormal.idealSection i A y)) :=
     (congrArg (fun φ => (φ.val.app (op A)).hom
-        ((Scheme.Hom.universalRelativeDerivation p).d (Stacks.Conormal.idealSection i A y)))
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation p).d (Stacks.Conormal.idealSection i A y)))
       (Adjunction.homEquiv_unit (Scheme.Modules.pullbackPushforwardAdjunction k) _ _
-        (Scheme.Hom.relativeDifferentialsMap k p p' g hp))).symm.trans
-      (Scheme.Hom.relativeDifferentialsMap_app_d (f := k) (p := p) (p' := p') g hp A _)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap k p p' g hp))).symm.trans
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap_app_d (f := k) (p := p) (p' := p') g hp A _)
   refine hL.trans (Eq.symm ?_)
   refine hR1.trans ?_
   refine Eq.trans (congrArg _ hR2) ?_
   refine (hR3 _).trans ?_
   refine hR4.trans ?_
   exact congrArg (fun a => ((Scheme.Modules.pullback i').obj
-    (Scheme.Hom.relativeDifferentials p')).presheaf.map (homOfLE hC).op
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p')).presheaf.map (homOfLE hC).op
       (((Scheme.Modules.pullbackPushforwardAdjunction i').unit.app
-        (Scheme.Hom.relativeDifferentials p')).app (k ⁻¹ᵁ A) a)) hR5
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p')).app (k ⁻¹ᵁ A) a)) hR5
 
 end Square
 
@@ -624,9 +624,9 @@ identification of `NL_{X/Y}` with its spelling over the iterated inverse image
 `presentationHomologyNegOneIso`. -/
 def naiveCotangentHomologyNegOneIso {f : X ⟶ Y} (hf : f = i ≫ h)
     (hg : Stacks.Smooth.FormallySmoothScheme h) :
-    (Scheme.naiveCotangentComplex f).homology (-1) ≅
+    (AlgebraicGeometry.Scheme.naiveCotangentComplex f).homology (-1) ≅
       kernel (Stacks.ConormalSequenceRight.conormalDifferential i h) :=
-  eqToIso (congrArg (fun m : X ⟶ Y ↦ (Scheme.naiveCotangentComplex m).homology (-1)) hf) ≪≫
+  eqToIso (congrArg (fun m : X ⟶ Y ↦ (AlgebraicGeometry.Scheme.naiveCotangentComplex m).homology (-1)) hf) ≪≫
     (HomologicalComplex.homologyFunctor _ _ (-1)).mapIso
       (Stacks.NaiveCotangentTower.schemePresentationIso i h) ≪≫
     presentationHomologyNegOneIso i h hg

@@ -44,6 +44,7 @@ throughout is `(J • ⊤ : Submodule R R) = J` for an ideal `J`, which turns `S
 `𝔪ⁿ • ⊤` into equality of residues modulo `𝔪ⁿ`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -97,3 +98,4 @@ theorem IsLocalRing.isAdicComplete_maximalIdeal_iff_forall_compatible_existsUniq
       exact ⟨L, fun n => (key _ _ _).mpr (hL n).symm⟩
 
 end
+end Stacks

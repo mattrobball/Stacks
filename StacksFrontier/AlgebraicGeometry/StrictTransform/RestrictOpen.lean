@@ -69,14 +69,14 @@ public def pullbackSheafIso (f : X ⟶ S) (b : S' ⟶ S) (E : S'.IdealSheafData)
     [IsAffineHom (Scheme.Opens.ι E.support.compl)] (F : X.Modules) [F.IsQuasicoherent]
     (j : Y ⟶ baseChange f b) [IsOpenImmersion j] :
     (Scheme.Modules.pullback j).obj (sheaf f b E F) ≅
-      cokernel (supportedSectionsι (j.base ⁻¹' exceptionalPreimage f b E)
+      cokernel (AlgebraicGeometry.Scheme.Modules.supportedSectionsι (j.base ⁻¹' exceptionalPreimage f b E)
         ((Scheme.Modules.pullback (j ≫ pullback.fst f b)).obj F)) := by
   have : IsAffineHom (exceptionalComplement f b E).ι :=
-    isAffineHom_preimage_ι (pullback.snd f b) E.support.compl
+    AlgebraicGeometry.isAffineHom_preimage_ι (pullback.snd f b) E.support.compl
   have : ((Scheme.Modules.pullback (pullback.fst f b)).obj F).IsQuasicoherent :=
     @AlgebraicGeometry.SheafOfModules.modulePullback_isQuasicoherent _ _
       (pullback.fst f b).toLRSHom.toShHom F ‹F.IsQuasicoherent›
-  change (Scheme.Modules.pullback j).obj (cokernel (supportedSectionsι
+  change (Scheme.Modules.pullback j).obj (cokernel (AlgebraicGeometry.Scheme.Modules.supportedSectionsι
       (exceptionalPreimage f b E)
       ((Scheme.Modules.pullback (pullback.fst f b)).obj F))) ≅ _
   rw [exceptionalPreimage_eq_compl f b E]
@@ -90,15 +90,15 @@ instance of `Stacks.StrictTransform.pullbackSheafIso` at `b` the blowup of `S` i
 exceptional ideal, where the affineness hypothesis is automatic: the exceptional ideal is an
 effective Cartier divisor, so the complement of its support is affine over the blowup. -/
 public def pullbackSheafBlowUpIso (f : X ⟶ S) (I : S.IdealSheafData) (F : X.Modules)
-    [F.IsQuasicoherent] (j : Y ⟶ baseChange f (blowUpToBase I)) [IsOpenImmersion j] :
-    (Scheme.Modules.pullback j).obj (sheaf f (blowUpToBase I) (exceptionalIdeal I) F) ≅
-      cokernel (supportedSectionsι
-        (j.base ⁻¹' exceptionalPreimage f (blowUpToBase I) (exceptionalIdeal I))
-        ((Scheme.Modules.pullback (j ≫ pullback.fst f (blowUpToBase I))).obj F)) :=
-  have : IsAffineHom (Scheme.Opens.ι (exceptionalIdeal I).support.compl) :=
+    [F.IsQuasicoherent] (j : Y ⟶ baseChange f (AlgebraicGeometry.blowUpToBase I)) [IsOpenImmersion j] :
+    (Scheme.Modules.pullback j).obj (sheaf f (AlgebraicGeometry.blowUpToBase I) (AlgebraicGeometry.exceptionalIdeal I) F) ≅
+      cokernel (AlgebraicGeometry.Scheme.Modules.supportedSectionsι
+        (j.base ⁻¹' exceptionalPreimage f (AlgebraicGeometry.blowUpToBase I) (AlgebraicGeometry.exceptionalIdeal I))
+        ((Scheme.Modules.pullback (j ≫ pullback.fst f (AlgebraicGeometry.blowUpToBase I))).obj F)) :=
+  have : IsAffineHom (Scheme.Opens.ι (AlgebraicGeometry.exceptionalIdeal I).support.compl) :=
     Stacks.Divisors.isAffineHom_compl_of_isEffectiveCartierDivisor _
       (Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal I)
-  pullbackSheafIso f (blowUpToBase I) (exceptionalIdeal I) F j
+  pullbackSheafIso f (AlgebraicGeometry.blowUpToBase I) (AlgebraicGeometry.exceptionalIdeal I) F j
 
 end Stacks.StrictTransform
 

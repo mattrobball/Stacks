@@ -67,7 +67,8 @@ recorded against.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace Deformation.Examples.FiniteProjectiveModule
 
@@ -578,3 +579,4 @@ public theorem finiteDimensional_tangentSpace
   exact Module.Finite.of_finite
 
 end Deformation.Examples.FiniteProjectiveModule
+end Stacks

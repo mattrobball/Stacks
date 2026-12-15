@@ -63,11 +63,12 @@ at a point where `Y ⟶ A` does.
 * [Stacks Project, Tag 05B8](https://stacks.math.columbia.edu/tag/05B8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -112,7 +113,7 @@ private theorem etale_pullbackLift_of_chart {S A T V Y : Scheme.{u}}
   have htfst : pullback.lift h q hc ≫ pullback.fst p bT = h := pullback.lift_fst _ _ _
   have htsnd : pullback.lift h q hc ≫ pullback.snd p bT = q := pullback.lift_snd _ _ _
   -- the base change of the chart along `i`, landing in `V ×_A (A ×_S T)`
-  set m : pullback i h ⟶ pullback i (pullback.fst p bT) :=
+  set m : Limits.pullback i h ⟶ Limits.pullback i (pullback.fst p bT) :=
     pullback.map i h i (pullback.fst p bT) (𝟙 V) (pullback.lift h q hc) (𝟙 A)
       ((Category.comp_id _).trans (Category.id_comp i).symm)
       ((Category.comp_id _).trans htfst.symm) with hm
@@ -124,7 +125,7 @@ private theorem etale_pullbackLift_of_chart {S A T V Y : Scheme.{u}}
       pullback.snd i h ≫ pullback.lift h q hc := by
     rw [hm, pullback.map, pullback.lift_snd]
   -- the identification `V ×_A (A ×_S T) ≅ V ×_S T`
-  set E : pullback i h ⟶ pullback (i ≫ p) bT :=
+  set E : Limits.pullback i h ⟶ Limits.pullback (i ≫ p) bT :=
     m ≫ (pullbackRightPullbackFstIso p bT i).hom with hE
   have hEEtale : Etale E := by
     rw [hE]
@@ -148,7 +149,7 @@ private theorem etale_pullbackLift_comp_of_isOpenImmersion {S X V W T : Scheme.{
     Etale (pullback.lift (a ≫ j) b hc') := by
   let : MorphismProperty.IsStableUnderComposition @Etale :=
     MorphismProperty.IsMultiplicative.toIsStableUnderComposition
-  set L : pullback fV bT ⟶ pullback f bT :=
+  set L : Limits.pullback fV bT ⟶ Limits.pullback f bT :=
     pullback.map fV bT f bT j (𝟙 _) (𝟙 S)
       ((Category.comp_id _).trans hj)
       ((Category.comp_id _).trans (Category.id_comp bT).symm) with hL
@@ -265,7 +266,7 @@ theorem exists_etale_neighborhood_with_free_globalSections_of_locallyOfFiniteTyp
   set bT : Spec (.of (N.scheme.presheaf.stalk N.point)) ⟶ S :=
     N.scheme.fromSpecStalk N.point ≫ N.toBase with hbT
   -- the chart `X' = V ×_A Y`
-  set X' : Scheme.{u} := pullback i h with hX'
+  set X' : Scheme.{u} := Limits.pullback i h with hX'
   set pr : X' ⟶ V.val.toScheme := pullback.fst i h with hpr
   set pY : X' ⟶ Y := pullback.snd i h with hpY
   have hAffX' : IsAffine X' := by
@@ -297,3 +298,4 @@ theorem exists_etale_neighborhood_with_free_globalSections_of_locallyOfFiniteTyp
 end AlgebraicGeometry
 
 end
+end Stacks

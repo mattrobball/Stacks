@@ -39,15 +39,17 @@ so is `g ∘ f`, and if `g ∘ f` and `g` are rig-étale then so is `f`.
 * [Stacks Project, Tag 0AN0](https://stacks.math.columbia.edu/tag/0AN0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalRing
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Composition and cancellation on charts -/
 
@@ -119,15 +121,15 @@ private theorem isAffineEtaleCover_sigma_comp_pullback_snd {Y Z : FppfSheaf B S 
     (hv : ∀ j, IsRepresentableEtale B S hS (v j))
     (hvsurj : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc v))
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc v))
     {K : J → Type (u + 1)} {W : ∀ j, K j → FppfSheaf B S hS}
-    (w : ∀ j k, W j k ⟶ pullback (v j) g) (hW : ∀ j, IsAffineEtaleCover B S hS (W j) (w j)) :
+    (w : ∀ j k, W j k ⟶ Limits.pullback (v j) g) (hW : ∀ j, IsAffineEtaleCover B S hS (W j) (w j)) :
     IsAffineEtaleCover B S hS (fun x : Σ j, K j ↦ W x.1 x.2)
       (fun x ↦ w x.1 x.2 ≫ pullback.snd (v x.1) g) :=
   ⟨fun x ↦ (hW x.1).1 x.2, fun x ↦ ((hW x.1).2.1 x.2).comp B S hS
     (isRepresentableEtale_pullback_snd B S hS (v x.1) g (hv x.1)),
     isLocallySurjective_sigmaDesc_comp_sigma B S hS (fun j ↦ pullback.snd (v j) g)
-      (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd g v hvsurj)
+      (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd g v hvsurj)
       (fun x : Σ j, K j ↦ w x.1 x.2) (fun j ↦ (hW j).2.2)⟩
 
 /-- A sheaf `P` with a representable étale morphism to a locally Noetherian formal algebraic space
@@ -139,7 +141,7 @@ theorem exists_isAffineEtaleCover_of_isRepresentableEtale {X P : FppfSheaf B S h
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   obtain ⟨-, IX, Xi, ui, -, hXet, hXsurj, hXnoeth⟩ := hX
   have hcharts : ∀ i : IX, ∃ (K : Type (u + 1)) (W : K → FppfSheaf B S hS)
-      (w : ∀ k, W k ⟶ pullback (ui i) φ), IsAffineEtaleCover B S hS W w := by
+      (w : ∀ k, W k ⟶ Limits.pullback (ui i) φ), IsAffineEtaleCover B S hS W w := by
     intro i
     obtain ⟨R, _, _, _, _, E, hCR, ⟨eXi⟩⟩ :=
       exists_iso_formalSpectrum_of_isNoetherian B S hS (hXnoeth i)
@@ -265,3 +267,4 @@ theorem isRigEtale_of_comp_of_isLocallyNoetherian {X Y Z : FppfSheaf B S hS} (f 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

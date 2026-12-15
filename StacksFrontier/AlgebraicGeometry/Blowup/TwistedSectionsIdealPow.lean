@@ -59,7 +59,7 @@ gives them, no `HSMul` instance is found for the action of `Stacks.Blowup.blowUp
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.TopDegreeBaseChange
 open Stacks.Cohomology.AffineBase
 open Stacks.Cohomology.DerivedPullbackOfATilde
@@ -96,17 +96,17 @@ and `b` homogeneous of degree `q` in the Rees algebra, the canonical global sect
 attached to `a • b` is `a` acting on the one attached to `b`, where `a` acts as the global function
 it pulls back to along the structure morphism `X ⟶ Spec A`. -/
 theorem degreeSection_smul (q : ℕ) (a : A) (b : reesGrading I q) :
-    degreeSection (reesGrading I) q (a • b)
-      = blowUpCoeffScalar I a • degreeSection (reesGrading I) q b := by
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (reesGrading I) q (a • b)
+      = blowUpCoeffScalar I a • AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (reesGrading I) q b := by
   refine Subtype.ext (funext fun x => ?_)
-  have hR : (blowUpCoeffScalar I a • degreeSection (reesGrading I) q b).val x =
+  have hR : (blowUpCoeffScalar I a • AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (reesGrading I) q b).val x =
       HomogeneousLocalization.val ((blowUpCoeffScalar I a).val x) •
-        (degreeSection (reesGrading I) q b).val x := rfl
-  have h1 : (degreeSection (reesGrading I) q (a • b)).val x
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (reesGrading I) q b).val x := rfl
+  have h1 : (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (reesGrading I) q (a • b)).val x
       = LocalizedModule.mk ((a • b : reesGrading I q) : reesAlgebra I)
           (1 : x.val.asHomogeneousIdeal.toIdeal.primeCompl) :=
     degreeSection_apply (reesGrading I) q (a • b) x
-  have h2 : (degreeSection (reesGrading I) q b).val x
+  have h2 : (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (reesGrading I) q b).val x
       = LocalizedModule.mk ((b : reesAlgebra I))
           (1 : x.val.asHomogeneousIdeal.toIdeal.primeCompl) :=
     degreeSection_apply (reesGrading I) q b x
@@ -127,12 +127,12 @@ theorem degreeSection_smul (q : ℕ) (a : A) (b : reesGrading I q) :
 `Stacks.LocalCohomology.UniformityIII.ambientSections`. -/
 def ambientSectionsLinear (n : ℕ) :
     (I ^ n : Ideal A) →ₗ[A]
-      ((globalSectionsOver (toSpec I)).obj (blowUpTwist I (n : ℤ)) : Type u) where
+      ((AlgebraicGeometry.globalSectionsOver (toSpec I)).obj (blowUpTwist I (n : ℤ)) : Type u) where
   toFun x := ambientSections I n x
   map_add' x y := map_add (ambientSections I n) x y
   map_smul' a x := by
-    change degreeSection (reesGrading I) n (reesGradingEquivPow I n (a • x))
-      = blowUpCoeffScalar I a • degreeSection (reesGrading I) n (reesGradingEquivPow I n x)
+    change AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (reesGrading I) n (reesGradingEquivPow I n (a • x))
+      = blowUpCoeffScalar I a • AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (reesGrading I) n (reesGradingEquivPow I n x)
     rw [map_smul]
     exact degreeSection_smul I n a (reesGradingEquivPow I n x)
 
@@ -140,7 +140,7 @@ def ambientSectionsLinear (n : ℕ) :
 This is the hypothesis `hsections` of
 `exists_forall_nonempty_derivedGlobalSectionsTwistedPullback_iso_derivedTensorIdealPow`. -/
 def sectionsIsoIdealPow (n : ℕ) (hbij : Function.Bijective (ambientSections I n)) :
-    (globalSectionsOver (toSpec I)).obj (blowUpTwist I (n : ℤ)) ≅
+    (AlgebraicGeometry.globalSectionsOver (toSpec I)).obj (blowUpTwist I (n : ℤ)) ≅
       ModuleCat.of A (I ^ n : Ideal A) :=
   (LinearEquiv.ofBijective (ambientSectionsLinear I n) hbij).symm.toModuleIso
 
@@ -149,7 +149,7 @@ Noetherian and `I ⊆ A` an ideal there is a `q₀` such that `Γ(X, 𝒪_X(n)) 
 every `n ≥ q₀`. -/
 theorem exists_forall_sectionsIsoIdealPow [IsNoetherianRing A] :
     ∃ q₀ : ℕ, ∀ n : ℕ, q₀ ≤ n →
-      Nonempty ((globalSectionsOver (toSpec I)).obj (blowUpTwist I (n : ℤ)) ≅
+      Nonempty ((AlgebraicGeometry.globalSectionsOver (toSpec I)).obj (blowUpTwist I (n : ℤ)) ≅
         ModuleCat.of A (I ^ n : Ideal A)) := by
   obtain ⟨q₀, hq₀⟩ := exists_forall_bijective_ambientSections I
   exact ⟨q₀, fun n hn => ⟨sectionsIsoIdealPow I n (hq₀ n hn)⟩⟩

@@ -91,9 +91,10 @@ quantified over all objects of the category.
 * [Elkik, III Theorem 7]
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Rig
 
@@ -140,7 +141,7 @@ public theorem ext_eq_zero_of_smul_id_eq_zero (K : CompletedNaiveCotangentComple
     (hb : b • 𝟙 ((DerivedCategory.Q (C := ModuleCat.{max u v} B.carrier)).obj
       K.cochainComplex) = 0)
     (N : ModuleCat.{max u v} B.carrier)
-    (ξ : DerivedCategory.Ext (DerivedCategory.Q.obj K.cochainComplex)
+    (ξ : CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj K.cochainComplex)
       ((DerivedCategory.singleFunctor (ModuleCat.{max u v} B.carrier) 0).obj N) 1) :
     b • ξ = 0 :=
   smul_eq_zero_of_smul_id_eq_zero b hb ξ
@@ -407,7 +408,7 @@ public theorem exists_algHom_lift_of_isRigEtale
   have hmem : a ^ c ∈ I ^ c :=
     Ideal.pow_mem_pow (hI ▸ Ideal.mem_span_singleton_self a) c
   have hExt : ∀ (N : ModuleCat.{max u v} B.carrier)
-      (ξ : DerivedCategory.Ext
+      (ξ : CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj (completedNaiveCotangentComplex B P).cochainComplex)
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} B.carrier) 0).obj N) 1),
       (algebraMap A B.carrier a) ^ c • ξ = 0 := by
@@ -500,3 +501,4 @@ end Algebraization
 end Rig
 
 end
+end Stacks

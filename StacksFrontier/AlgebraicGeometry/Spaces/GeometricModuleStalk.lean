@@ -123,31 +123,31 @@ end Stacks
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The comparison of the stalk of the structure sheaf at the point of the small étale site
 with the étale local ring, together with its normalisation on every germ of a regular
 function on a small étale neighbourhood. -/
-noncomputable def pointStalkRingEquivData (X : AlgebraicSpaces B S hS)
-    (x : GeometricPoint B S hS X.obj) :
-    { e : ((etaleSitePoint B S hS X.obj x X.property).presheafFiber (A := CommRingCat.{u})).obj
-        (smallEtaleRingedTopos B S hS X).O.obj ≃+* etaleLocalRing B S hS X.obj x //
-      ∀ (U : SmallEtaleNeighborhood x)
-        (a : (structurePresheaf B S hS X.obj).obj (Opposite.op U.chart)),
-        e ((etaleSitePoint B S hS X.obj x X.property).toPresheafFiber U.chart
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.pointStalkRingEquivData (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj) :
+    { e : ((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property).presheafFiber (A := CommRingCat.{u})).obj
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj ≃+* Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj x //
+      ∀ (U : Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood x)
+        (a : (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS X.obj).obj (Opposite.op U.chart)),
+        e ((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property).toPresheafFiber U.chart
             ⟨U.point, U.point_comp⟩
-            (smallEtaleRingedTopos B S hS X).O.obj a) =
-          etaleLocalRingGerm B S hS X.obj x (Opposite.op U) a } := by
-  let p := etaleSitePoint B S hS X.obj x X.property
-  let O := (smallEtaleRingedTopos B S hS X).O.obj
-  let D := SmallEtaleNeighborhood.sections (x := x) (liftedStructurePresheaf B S hS X.obj)
-  letI : IsCofiltered (SmallEtaleNeighborhood x) :=
-    isCofiltered_smallEtaleNeighborhood B S hS X.obj X.property x
-  letI : PreservesColimitsOfShape (SmallEtaleNeighborhood x)ᵒᵖ
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj a) =
+          Stacks.AlgebraicGeometry.Space.etaleLocalRingGerm B S hS X.obj x (Opposite.op U) a } := by
+  let p := Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property
+  let O := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj
+  let D := Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood.sections (x := x) (Stacks.AlgebraicGeometry.Space.liftedStructurePresheaf B S hS X.obj)
+  letI : IsCofiltered (Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood x) :=
+    Stacks.AlgebraicGeometry.Space.isCofiltered_smallEtaleNeighborhood B S hS X.obj X.property x
+  letI : PreservesColimitsOfShape (Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood x)ᵒᵖ
       (forget CommRingCat.{u + 1}) :=
     preservesColimitsOfShape_of_equiv
       (AsSmall.equiv.{u, u + 1, u + 1}
-        (C := (SmallEtaleNeighborhood x)ᵒᵖ)).symm _
+        (C := (Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood x)ᵒᵖ)).symm _
   let c : Cocone D :=
     { pt := CommRingCat.of
         (ULift.{u + 1} ((p.presheafFiber (A := CommRingCat.{u})).obj O))
@@ -171,7 +171,7 @@ noncomputable def pointStalkRingEquivData (X : AlgebraicSpaces B S hS)
             simpa only [hp] using p.toPresheafFiber_w_apply f.unop.hom
               ⟨V.unop.point, V.unop.point_comp⟩ O a.down } }
   let q := (colimit.desc D c).hom
-  have hq (U : (SmallEtaleNeighborhood x)ᵒᵖ) (a : D.obj U) :
+  have hq (U : (Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood x)ᵒᵖ) (a : D.obj U) :
       q (colimit.ι D U a) =
         ULift.up (p.toPresheafFiber U.unop.chart
           ⟨U.unop.point, U.unop.point_comp⟩ O a.down) :=
@@ -187,7 +187,7 @@ noncomputable def pointStalkRingEquivData (X : AlgebraicSpaces B S hS)
       obtain ⟨V, f, v, hv, hab''⟩ :=
         (p.toPresheafFiber_eq_iff' U.unop.chart
           ⟨U.unop.point, U.unop.point_comp⟩ a.down b.down).mp hab'
-      let W : SmallEtaleNeighborhood x := ⟨V, v.val, v.property⟩
+      let W : Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood x := ⟨V, v.val, v.property⟩
       let g : W ⟶ U.unop := ⟨f, congrArg Subtype.val hv⟩
       exact (ConcreteCategory.congr_hom (colimit.w D g.op) a).symm.trans
         ((congrArg (colimit.ι D (Opposite.op W))
@@ -207,47 +207,47 @@ noncomputable def pointStalkRingEquivData (X : AlgebraicSpaces B S hS)
 
 /-- The stalk of the structure sheaf at the point of the small étale site determined by a
 geometric point is the étale local ring at that geometric point. -/
-noncomputable def pointStalkRingEquiv (X : AlgebraicSpaces B S hS)
-    (x : GeometricPoint B S hS X.obj) :
-    ((etaleSitePoint B S hS X.obj x X.property).presheafFiber (A := CommRingCat.{u})).obj
-      (smallEtaleRingedTopos B S hS X).O.obj ≃+* etaleLocalRing B S hS X.obj x :=
-  (pointStalkRingEquivData B S hS X x).val
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj) :
+    ((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property).presheafFiber (A := CommRingCat.{u})).obj
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj ≃+* Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj x :=
+  (Stacks.AlgebraicGeometry.Space.pointStalkRingEquivData B S hS X x).val
 
 /-- The comparison with the étale local ring sends the germ at a lift of the geometric point
 of a regular function on an étale chart to the germ of that function on the corresponding
 small étale neighbourhood. -/
-theorem pointStalkRingEquiv_germ_neighborhood (X : AlgebraicSpaces B S hS)
-    (x : GeometricPoint B S hS X.obj) (U : SmallEtaleNeighborhood x)
-    (a : (structurePresheaf B S hS X.obj).obj (Opposite.op U.chart)) :
-    pointStalkRingEquiv B S hS X x
-        ((etaleSitePoint B S hS X.obj x X.property).toPresheafFiber U.chart ⟨U.point, U.point_comp⟩
-          (smallEtaleRingedTopos B S hS X).O.obj a) =
-      etaleLocalRingGerm B S hS X.obj x (Opposite.op U) a :=
-  (pointStalkRingEquivData B S hS X x).property U a
+theorem _root_.Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv_germ_neighborhood (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj) (U : Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood x)
+    (a : (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS X.obj).obj (Opposite.op U.chart)) :
+    Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X x
+        ((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property).toPresheafFiber U.chart ⟨U.point, U.point_comp⟩
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj a) =
+      Stacks.AlgebraicGeometry.Space.etaleLocalRingGerm B S hS X.obj x (Opposite.op U) a :=
+  (Stacks.AlgebraicGeometry.Space.pointStalkRingEquivData B S hS X x).property U a
 
 /-- The comparison with the étale local ring read off a lift of the geometric point into an
 étale chart rather than a small étale neighbourhood. -/
-theorem pointStalkRingEquiv_germ (X : AlgebraicSpaces B S hS)
-    (x : GeometricPoint B S hS X.obj) (U : SmallEtale B S hS X.obj)
-    (p : GeometricFiber B S hS X.obj x U)
-    (a : (structurePresheaf B S hS X.obj).obj (Opposite.op U)) :
-    pointStalkRingEquiv B S hS X x
-        ((etaleSitePoint B S hS X.obj x X.property).toPresheafFiber U p
-          (structurePresheaf B S hS X.obj) a) =
-      etaleLocalRingGerm B S hS X.obj x (Opposite.op ⟨U, p.val, p.property⟩) a :=
-  pointStalkRingEquiv_germ_neighborhood B S hS X x ⟨U, p.val, p.property⟩ a
+theorem _root_.Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv_germ (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj) (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (p : Stacks.AlgebraicGeometry.Space.GeometricFiber B S hS X.obj x U)
+    (a : (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS X.obj).obj (Opposite.op U)) :
+    Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X x
+        ((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property).toPresheafFiber U p
+          (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS X.obj) a) =
+      Stacks.AlgebraicGeometry.Space.etaleLocalRingGerm B S hS X.obj x (Opposite.op ⟨U, p.val, p.property⟩) a :=
+  Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv_germ_neighborhood B S hS X x ⟨U, p.val, p.property⟩ a
 
 /-- **Stacks 05VQ.** The stalk of an `𝒪_X`-module at a geometric point `x̄` of an algebraic
 space, as a module over the étale local ring `𝒪_{X, x̄}`: the stalk at the point of the small
 étale site determined by `x̄`, with its scalars extended along
 `AlgebraicGeometry.Space.pointStalkRingEquiv`. -/
 @[stacks 05VQ "the module stalk at a geometric point"]
-noncomputable def geometricModuleStalk (X : AlgebraicSpaces B S hS)
-    (x : GeometricPoint B S hS X.obj) (F : Modules.{u, m} B S hS X.obj X.property) :
-    ModuleCat (etaleLocalRing B S hS X.obj x) :=
-  (ModuleCat.extendScalars (pointStalkRingEquiv B S hS X x).toRingHom).obj
-    (Stacks.moduleStalkLarge (etaleSitePoint B S hS X.obj x X.property)
-      (smallEtaleRingedTopos B S hS X).O F)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.geometricModuleStalk (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj) (F : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS X.obj X.property) :
+    ModuleCat (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj x) :=
+  (ModuleCat.extendScalars (Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X x).toRingHom).obj
+    (Stacks.moduleStalkLarge (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O F)
 
 end AlgebraicGeometry.Space
 

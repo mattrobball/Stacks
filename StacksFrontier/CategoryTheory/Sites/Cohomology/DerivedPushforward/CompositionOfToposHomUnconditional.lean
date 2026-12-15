@@ -117,7 +117,7 @@ record why the two developments are not one.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.RingedToposHom
+open _root_.Stacks.AlgebraicGeometry.RingedToposHom
 open Stacks.Cohomology.DerivedPushforward
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 open Stacks.Cohomology.DerivedPullbackCompositionOfToposHom
@@ -132,8 +132,8 @@ noncomputable section
 
 section Degreewise
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
-  {Z : RingedSite.{u'', v'', w''}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
+  {Z : AlgebraicGeometry.RingedSite.{u'', v'', w''}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [Z.J.HasSheafCompose (forget RingCat.{w''})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -145,7 +145,7 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [HasSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasSheafify Y.J AddCommGrpCat.{w'}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w'}]
   [HasSheafify Z.J AddCommGrpCat.{w''}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{w''}]
-  (f : RingedToposHom X Y) (g : RingedToposHom Y Z)
+  (f : AlgebraicGeometry.RingedToposHom X Y) (g : AlgebraicGeometry.RingedToposHom Y Z)
 
 omit [HasSheafify Z.J AddCommGrpCat] [Z.J.WEqualsLocallyBijective AddCommGrpCat] in
 /-- **The mate of the inverse of the pullback compositor is the direct-image compositor.**
@@ -196,15 +196,15 @@ theorem mapHomologicalComplex_pullbackModulesComp_inv_app_comp_counit
           (((g.toModulesHom.pullbackModules).mapHomologicalComplex (ComplexShape.up ℤ)).map
               ((Functor.mapHomologicalComplexCompIso
                 (pushforwardModulesCompIso f g).symm (ComplexShape.up ℤ)).inv.app K) ≫
-            (Adjunction.mapHomologicalComplexAdjunction
+            (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
                 (pullbackAdjPushforwardModules g) (ComplexShape.up ℤ)).counit.app
               (((pushforwardModules f).mapHomologicalComplex (ComplexShape.up ℤ)).obj K)) ≫
-        (Adjunction.mapHomologicalComplexAdjunction
+        (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
             (pullbackAdjPushforwardModules f) (ComplexShape.up ℤ)).counit.app K =
       (Functor.mapHomologicalComplexCompIso
             (pullbackModulesCompIso f g).symm (ComplexShape.up ℤ)).hom.app
           ((((pushforwardModules (g.comp f))).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≫
-        (Adjunction.mapHomologicalComplexAdjunction
+        (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
             (pullbackAdjPushforwardModules (g.comp f)) (ComplexShape.up ℤ)).counit.app K := by
   refine HomologicalComplex.hom_ext _ _ fun n => ?_
   exact pullbackModulesCompIso_inv_app_comp_counit f g (K.X n)
@@ -255,7 +255,7 @@ end Degreewise
 
 section Resolution
 
-variable {Y : RingedSite.{u', v', w'}} {Z : RingedSite.{u'', v'', w''}}
+variable {Y : AlgebraicGeometry.RingedSite.{u', v', w'}} {Z : AlgebraicGeometry.RingedSite.{u'', v'', w''}}
   [Y.J.HasSheafCompose (forget RingCat.{w'})] [Z.J.HasSheafCompose (forget RingCat.{w''})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{w''} RingCat.{w''})]
@@ -265,7 +265,7 @@ variable {Y : RingedSite.{u', v', w'}} {Z : RingedSite.{u'', v'', w''}}
   [HasSheafify Z.J AddCommGrpCat.{w''}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{w''}]
   [IsGrothendieckAbelian.{w'} Y.Modules]
   [HasDerivedCategory.{dY} Y.Modules] [HasDerivedCategory.{dZ} Z.Modules]
-  (g : RingedToposHom Y Z)
+  (g : AlgebraicGeometry.RingedToposHom Y Z)
   (Rg : DerivedCategory Y.Modules ⥤ DerivedCategory Z.Modules)
   (αg : pushforwardToDerivedCategory g ⟶ DerivedCategory.Qh ⋙ Rg)
 
@@ -319,8 +319,8 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
-  {Z : RingedSite.{u'', v'', w''}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
+  {Z : AlgebraicGeometry.RingedSite.{u'', v'', w''}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [Z.J.HasSheafCompose (forget RingCat.{w''})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -334,7 +334,7 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [HasSheafify Z.J AddCommGrpCat.{w''}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{w''}]
   [HasSheafify X.J (Type w)] [HasSheafify Y.J (Type w')] [HasSheafify Z.J (Type w'')]
   [IsGrothendieckAbelian.{w} X.Modules] [IsGrothendieckAbelian.{w'} Y.Modules]
-  (f : RingedToposHom X Y) (g : RingedToposHom Y Z)
+  (f : AlgebraicGeometry.RingedToposHom X Y) (g : AlgebraicGeometry.RingedToposHom Y Z)
 
 /-- The canonical comparison `f_* ⟶ Rf_*` of Stacks 07A5, at the standard derived category. -/
 abbrev derivedPushforwardUnit :
@@ -486,8 +486,8 @@ end Canonical
 
 section General
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
-  {Z : RingedSite.{u'', v'', w''}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
+  {Z : AlgebraicGeometry.RingedSite.{u'', v'', w''}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [Z.J.HasSheafCompose (forget RingCat.{w''})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -503,7 +503,7 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [IsGrothendieckAbelian.{w} X.Modules] [IsGrothendieckAbelian.{w'} Y.Modules]
   [HasDerivedCategory.{dX} X.Modules] [HasDerivedCategory.{dY} Y.Modules]
   [HasDerivedCategory.{dZ} Z.Modules]
-  (f : RingedToposHom X Y) (g : RingedToposHom Y Z)
+  (f : AlgebraicGeometry.RingedToposHom X Y) (g : AlgebraicGeometry.RingedToposHom Y Z)
   (Rf : DerivedCategory X.Modules ⥤ DerivedCategory Y.Modules)
   (Rg : DerivedCategory Y.Modules ⥤ DerivedCategory Z.Modules)
   (Rh : DerivedCategory X.Modules ⥤ DerivedCategory Z.Modules)

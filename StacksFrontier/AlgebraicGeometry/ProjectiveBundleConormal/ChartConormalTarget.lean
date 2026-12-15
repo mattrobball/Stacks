@@ -57,7 +57,7 @@ target, nor — up to pullback — when an isomorphism is cancelled off its sour
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.ProjectiveBundleSplitting
 open Stacks.SymGraded
@@ -257,7 +257,7 @@ namespace Stacks.ProjectiveBundleConormal
 
 section ZeroSectionTarget
 
-open SymmetricAlgebra
+open _root_.SymmetricAlgebra
 
 /-- **The target computation of [Stacks, Tag 0B3V] clause 3, over an open on which the immersion
 is the zero section of an affine bundle, read on the conormal generator.** Let `i : Z ⟶ Y` be an
@@ -312,7 +312,7 @@ theorem restrictConormalIsoOfOpenFactor_trans_zeroSection_hom_unit_toOpen
       ((Scheme.Modules.pullbackPushforwardAdjunction α.hom).unit.app
           (tilde (ModuleCat.of (CommRingCat.of A) K))).val.app (op ⊤)
         (tilde.toOpen (ModuleCat.of (CommRingCat.of A) K) ⊤
-          (augDeriv (κ : SymmetricAlgebra A K))) := by
+          (SymmetricAlgebra.augDeriv (κ : SymmetricAlgebra A K))) := by
   refine Eq.trans (SheafOfModules.comp_val_app_apply
     (Stacks.Conormal.restrictConormalIsoOfOpenFactor i V hW α (zeroSection A K) j hfac).hom
     ((Scheme.Modules.pullback α.hom).mapIso

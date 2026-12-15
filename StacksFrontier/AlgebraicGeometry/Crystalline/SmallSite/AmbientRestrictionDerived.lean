@@ -52,6 +52,7 @@ Everything below lives in the namespace
 * [Stacks Project, Tag 07LP](https://stacks.math.columbia.edu/tag/07LP)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -64,7 +65,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
 
 universe w w' w'' u
 
@@ -155,7 +156,7 @@ def derivedAmbientRestriction :
         (Sheaf (Opens.grothendieckTopology A.obj.thickening.target.scheme)
           AddCommGrpCat.{u + 1}) :=
   haveI := instHasSheafifyOpensSpaceAddCommGrpCat A.obj.thickening.target.scheme
-  (abelianAmbientRestriction A).mapDerivedCategoryPlus
+  (CategoryTheory.Functor.mapDerivedCategoryPlus (abelianAmbientRestriction A))
 
 /-- `K ↦ K_T` on derived categories is induced by the termwise restriction of complexes. -/
 def derivedAmbientRestrictionFactorsh :
@@ -163,7 +164,7 @@ def derivedAmbientRestrictionFactorsh :
     DerivedCategory.Plus.Qh ⋙ derivedAmbientRestriction A ≅
       (abelianAmbientRestriction A).mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh :=
   haveI := instHasSheafifyOpensSpaceAddCommGrpCat A.obj.thickening.target.scheme
-  (abelianAmbientRestriction A).mapDerivedCategoryPlusFactorsh
+  (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (abelianAmbientRestriction A))
 
 /-- **The derived global sections `RΓ(T, -) : D⁺(Ab(T_Zar)) ⥤ D⁺(Ab)`** on the Zariski site of the
 ambient scheme `T` of an object of `Cris(X/S)`. -/
@@ -186,7 +187,7 @@ def globalSectionsToAmbientComparison :
         derivedAmbientGlobalSectionsFunctor A :=
   haveI := instHasSheafifyOpensSpaceAddCommGrpCat A.obj.thickening.target.scheme
   Functor.whiskerRight
-      (Functor.mapHomotopyCategoryPlusNatTrans (globalSectionsToAmbient A))
+      (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans (globalSectionsToAmbient A))
       DerivedCategory.Plus.Qh ≫
     Functor.whiskerRight
       (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl _)).inv DerivedCategory.Plus.Qh ≫
@@ -258,3 +259,5 @@ end CrystallineThickening
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end
+end Stacks

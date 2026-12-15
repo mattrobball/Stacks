@@ -25,13 +25,15 @@ This file proves it over an affine Noetherian base whose local ring at the point
 * `AlgebraicGeometry.CurveFamily.hasEtaleContraction_of_isGRing_localization`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CurveFamily
 
@@ -43,13 +45,13 @@ a morphism `h₀ : X₀ ⟶ Y₀` over `K`: there are an étale `e : U ⟶ S`, a
 `s`, a family of curves `G` over `U` and a morphism `h` over `U` from the total space of the base
 change `F_U` of `F` to that of `G`, with `X₀` and `Y₀` the fibres of `F_U` and of `G` over `t`
 (the first compatibly with `ι`) and `h` restricting to `h₀`. -/
-def HasEtaleContraction {S : Scheme.{u}} (hS : B.Contains S) (F : CurveFamily B hZ)
+def HasEtaleContraction {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (F : CurveFamily B hZ)
     (hF : F.base = integerSiteObject B hZ hS) {K : Type u} [Field K]
-    (hK : B.Contains (Spec (.of K))) (s : Spec (.of K) ⟶ S) {X₀ : Scheme.{u}}
-    (hX₀ : B.Contains X₀) (pX₀ : X₀ ⟶ Spec (.of K))
-    (ι : yoneda.obj (integerSiteObject B hZ hX₀) ⟶ F.total.obj) {Y₀ : Scheme.{u}}
-    (hY₀ : B.Contains Y₀) (pY₀ : Y₀ ⟶ Spec (.of K)) (h₀ : X₀ ⟶ Y₀) : Prop :=
-  ∃ (U : Scheme.{u}) (hU : B.Contains U) (e : U ⟶ S) (_ : Etale e) (t : Spec (.of K) ⟶ U),
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (s : AlgebraicGeometry.Spec (.of K) ⟶ S) {X₀ : AlgebraicGeometry.Scheme.{u}}
+    (hX₀ : B.Contains X₀) (pX₀ : X₀ ⟶ AlgebraicGeometry.Spec (.of K))
+    (ι : yoneda.obj (integerSiteObject B hZ hX₀) ⟶ F.total.obj) {Y₀ : AlgebraicGeometry.Scheme.{u}}
+    (hY₀ : B.Contains Y₀) (pY₀ : Y₀ ⟶ AlgebraicGeometry.Spec (.of K)) (h₀ : X₀ ⟶ Y₀) : Prop :=
+  ∃ (U : AlgebraicGeometry.Scheme.{u}) (hU : B.Contains U) (e : U ⟶ S) (_ : AlgebraicGeometry.Etale e) (t : AlgebraicGeometry.Spec (.of K) ⟶ U),
     t ≫ e = s ∧
     ∃ (G : CurveFamily B hZ) (hG : G.base = integerSiteObject B hZ hU)
       (h : ((F.ofBaseEq hF).pullback (integerSiteMap B hZ hU hS e)).total.obj ⟶ G.total.obj),
@@ -71,27 +73,27 @@ the form `AlgebraicGeometry.CurveFamily.HasEtaleContraction`. -/
 theorem hasEtaleContraction_of_isGRing_localization
     {R : Type u} [CommRing R] [IsNoetherianRing R] (p : Ideal R) [p.IsPrime]
     (hGR : IsGRing (Localization.AtPrime p))
-    (hR : B.Contains (Spec (.of R))) (hκ : B.Contains (Spec (.of p.ResidueField)))
+    (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (hκ : B.Contains (AlgebraicGeometry.Spec (.of p.ResidueField)))
     (F : CurveFamily B hZ) (hF : F.base = integerSiteObject B hZ hR)
-    {X₀ : Scheme.{u}} (hX₀ : B.Contains X₀) (pX₀ : X₀ ⟶ Spec (.of p.ResidueField))
+    {X₀ : AlgebraicGeometry.Scheme.{u}} (hX₀ : B.Contains X₀) (pX₀ : X₀ ⟶ AlgebraicGeometry.Spec (.of p.ResidueField))
     (ι : yoneda.obj (integerSiteObject B hZ hX₀) ⟶ F.total.obj)
     (hι : IsPullback ι (yoneda.map (integerSiteMap B hZ hX₀ hκ pX₀)) (F.toBaseYonedaOfEq hF)
       (yoneda.map (integerSiteMap B hZ hκ hR
-        (Spec.map (CommRingCat.ofHom (algebraMap R p.ResidueField))))))
-    {Y₀ : Scheme.{u}} (hY₀ : B.Contains Y₀) (pY₀ : Y₀ ⟶ Spec (.of p.ResidueField))
-    [IsProper pY₀] (h₀ : X₀ ⟶ Y₀) (hh₀ : h₀ ≫ pY₀ = pX₀)
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R p.ResidueField))))))
+    {Y₀ : AlgebraicGeometry.Scheme.{u}} (hY₀ : B.Contains Y₀) (pY₀ : Y₀ ⟶ AlgebraicGeometry.Spec (.of p.ResidueField))
+    [AlgebraicGeometry.IsProper pY₀] (h₀ : X₀ ⟶ Y₀) (hh₀ : h₀ ≫ pY₀ = pX₀)
     (h0 : IsIso (C := Y₀.Modules) (Scheme.Modules.unitToPushforwardUnit h₀))
-    (hR1 : IsZero (((Scheme.Modules.pushforward h₀).rightDerived 1).obj
+    (hR1 : IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward h₀).rightDerived 1).obj
       (SheafOfModules.unit X₀.ringCatSheaf))) :
-    HasEtaleContraction hR F hF hκ (Spec.map (CommRingCat.ofHom (algebraMap R p.ResidueField)))
+    HasEtaleContraction hR F hF hκ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R p.ResidueField)))
       hX₀ pX₀ ι hY₀ pY₀ h₀ := by
   obtain ⟨D, _, _, _, pD, _, hpD, -, hD, θ, ht, G, hG, h, hh, ιD, hιDe, hιD, j, hj, hιj⟩ :=
     exists_contraction_of_isGRing_localization p hGR hR hκ F hF hX₀ pX₀ ι hι hY₀ pY₀ h₀ hh₀
       h0 hR1
-  have : Etale (Spec.map (CommRingCat.ofHom (algebraMap R D))) :=
-    (HasRingHomProperty.Spec_iff (P := @Etale)).mpr (RingHom.etale_algebraMap.mpr inferInstance)
-  exact ⟨Spec (.of D), hD, Spec.map (CommRingCat.ofHom (algebraMap R D)), inferInstance,
-    Spec.map (CommRingCat.ofHom θ) ≫ Spec.map (CommRingCat.ofHom (algebraMap D pD.ResidueField)),
+  have : AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R D))) :=
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)).mpr (RingHom.etale_algebraMap.mpr inferInstance)
+  exact ⟨AlgebraicGeometry.Spec (.of D), hD, AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R D)), inferInstance,
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom θ) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D pD.ResidueField)),
     ht, G, hG, h, hh, ιD, hιDe, hιD, j, hj, hιj⟩
 
 /-- **Base change of the conclusion of Stacks 0E7C.** Let `F` over `S` be a base change of `F₀`
@@ -100,26 +102,26 @@ over `S₀` along `a : S ⟶ S₀` (through `φ`, compatible with the structure 
 `ι`, `ι₁`, `h₀`, `h₁`, the second exhibiting `Y₀` as the base change of `Y₁` along `k`. If the
 conclusion of Stacks 0E7C holds for `F₀`, `X₁`, `h₁`, then it holds for `F`, `X₀`, `h₀`: base
 change the étale neighbourhood, the family and the morphism along `a`. -/
-theorem HasEtaleContraction.baseChange {S₀ S : Scheme.{u}} {hS₀ : B.Contains S₀}
+theorem HasEtaleContraction.baseChange {S₀ S : AlgebraicGeometry.Scheme.{u}} {hS₀ : B.Contains S₀}
     {hS : B.Contains S} (a : S ⟶ S₀) {F₀ F : CurveFamily B hZ}
     {hF₀ : F₀.base = integerSiteObject B hZ hS₀} {hF : F.base = integerSiteObject B hZ hS}
     (φ : F.total.obj ⟶ F₀.total.obj)
     (hφ : φ ≫ F₀.toBaseYonedaOfEq hF₀ =
       F.toBaseYonedaOfEq hF ≫ yoneda.map (integerSiteMap B hZ hS hS₀ a))
-    {K₀ K : Type u} [Field K₀] [Field K] {hK₀ : B.Contains (Spec (.of K₀))}
-    {hK : B.Contains (Spec (.of K))} {s₀ : Spec (.of K₀) ⟶ S₀} {s : Spec (.of K) ⟶ S}
-    (k : Spec (.of K) ⟶ Spec (.of K₀)) (hk : s ≫ a = k ≫ s₀)
-    {X₁ : Scheme.{u}} {hX₁ : B.Contains X₁} {pX₁ : X₁ ⟶ Spec (.of K₀)}
-    {ι₁ : yoneda.obj (integerSiteObject B hZ hX₁) ⟶ F₀.total.obj} {Y₁ : Scheme.{u}}
-    {hY₁ : B.Contains Y₁} {pY₁ : Y₁ ⟶ Spec (.of K₀)} {h₁ : X₁ ⟶ Y₁}
+    {K₀ K : Type u} [Field K₀] [Field K] {hK₀ : B.Contains (AlgebraicGeometry.Spec (.of K₀))}
+    {hK : B.Contains (AlgebraicGeometry.Spec (.of K))} {s₀ : AlgebraicGeometry.Spec (.of K₀) ⟶ S₀} {s : AlgebraicGeometry.Spec (.of K) ⟶ S}
+    (k : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of K₀)) (hk : s ≫ a = k ≫ s₀)
+    {X₁ : AlgebraicGeometry.Scheme.{u}} {hX₁ : B.Contains X₁} {pX₁ : X₁ ⟶ AlgebraicGeometry.Spec (.of K₀)}
+    {ι₁ : yoneda.obj (integerSiteObject B hZ hX₁) ⟶ F₀.total.obj} {Y₁ : AlgebraicGeometry.Scheme.{u}}
+    {hY₁ : B.Contains Y₁} {pY₁ : Y₁ ⟶ AlgebraicGeometry.Spec (.of K₀)} {h₁ : X₁ ⟶ Y₁}
     (H : HasEtaleContraction hS₀ F₀ hF₀ hK₀ s₀ hX₁ pX₁ ι₁ hY₁ pY₁ h₁)
-    {X₀ : Scheme.{u}} (hX₀ : B.Contains X₀) (pX₀ : X₀ ⟶ Spec (.of K))
+    {X₀ : AlgebraicGeometry.Scheme.{u}} (hX₀ : B.Contains X₀) (pX₀ : X₀ ⟶ AlgebraicGeometry.Spec (.of K))
     (ι : yoneda.obj (integerSiteObject B hZ hX₀) ⟶ F.total.obj)
     (hι : IsPullback ι (yoneda.map (integerSiteMap B hZ hX₀ hK pX₀)) (F.toBaseYonedaOfEq hF)
       (yoneda.map (integerSiteMap B hZ hK hS s)))
     (x : X₀ ⟶ X₁) (hx : x ≫ pX₁ = pX₀ ≫ k)
     (hιx : ι ≫ φ = yoneda.map (integerSiteMap B hZ hX₀ hX₁ x) ≫ ι₁)
-    {Y₀ : Scheme.{u}} (hY₀ : B.Contains Y₀) (pY₀ : Y₀ ⟶ Spec (.of K)) (y₀ : Y₀ ⟶ Y₁)
+    {Y₀ : AlgebraicGeometry.Scheme.{u}} (hY₀ : B.Contains Y₀) (pY₀ : Y₀ ⟶ AlgebraicGeometry.Spec (.of K)) (y₀ : Y₀ ⟶ Y₁)
     (hy : IsPullback y₀ pY₀ pY₁ k) (h₀ : X₀ ⟶ Y₀) (hh₀ : h₀ ≫ pY₀ = pX₀)
     (hhx : h₀ ≫ y₀ = x ≫ h₁) :
     HasEtaleContraction hS F hF hK s hX₀ pX₀ ι hY₀ pY₀ h₀ := by
@@ -132,7 +134,7 @@ theorem HasEtaleContraction.baseChange {S₀ S : Scheme.{u}} {hS₀ : B.Contains
     subst hts
     exact ⟨_, sq.lift_fst _ _ _, IsPullback.of_right' hbig sq⟩
   have hU : B.Contains (Limits.pullback e₀ a) := Scheme.size_pullback_lt e₀ a hU₀ hS
-  let t : Spec (.of K) ⟶ Limits.pullback e₀ a := Limits.pullback.lift (k ≫ t₀) s (by
+  let t : AlgebraicGeometry.Spec (.of K) ⟶ Limits.pullback e₀ a := Limits.pullback.lift (k ≫ t₀) s (by
     rw [Category.assoc, ht₀, hk])
   have ht : t ≫ Limits.pullback.snd e₀ a = s := Limits.pullback.lift_snd _ _ _
   have htf : t ≫ Limits.pullback.fst e₀ a = k ≫ t₀ := Limits.pullback.lift_fst _ _ _
@@ -205,3 +207,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

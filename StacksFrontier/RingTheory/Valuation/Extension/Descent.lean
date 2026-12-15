@@ -38,7 +38,9 @@ unramifiedness of the resulting extension of discrete valuation rings.
 
 @[expose] public section
 
+namespace Stacks
 namespace ValuationRing
+open scoped _root_.ValuationRing
 
 /-- A height-one localization of a Noetherian normal domain is a discrete valuation ring. -/
 private theorem isDiscreteValuationRing_at_height_one
@@ -363,3 +365,4 @@ theorem exists_eq_unit_mul_pow_of_flat_local
   exact ⟨g, u, hu.symm.trans (mul_comm _ _)⟩
 
 end ValuationRing
+end Stacks

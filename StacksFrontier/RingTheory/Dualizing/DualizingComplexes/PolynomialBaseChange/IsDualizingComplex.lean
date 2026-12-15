@@ -57,7 +57,8 @@ the derived internal Hom along the flat map `A' → A'[X]` transports it.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory HomologicalComplex
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory _root_.HomologicalComplex
 open CochainComplex.DerivedTensor
 
 attribute [local instance] HasDerivedCategory.standard
@@ -313,3 +314,4 @@ public theorem polynomialBaseChange_isDualizingComplex {A : Type u} [CommRing A]
   exact homothetyQuasiIso_of_restrictScalars_general p.symm I hJ
 
 end Dualizing
+end Stacks

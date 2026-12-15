@@ -37,9 +37,10 @@ no argument beyond the generating family and fire by unification.
 * [Stacks Project, Tag 0920](https://stacks.math.columbia.edu/tag/0920)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
   Dualizing.hasProductsOfShape_nat_derivedCategory
@@ -99,3 +100,4 @@ instance isTriangulated_derivedCompletionFunctor :
 end DerivedCompletion
 
 end
+end Stacks

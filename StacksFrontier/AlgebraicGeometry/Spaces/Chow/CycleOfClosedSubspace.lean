@@ -50,13 +50,15 @@ component of the closed-subspace hypothesis.
 * [Stacks Project, Tag 03BX](https://stacks.math.columbia.edu/tag/03BX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -64,7 +66,7 @@ attribute [local instance] pointTopology
 subspace which is an integral algebraic space and whose set of points is an irreducible
 component of `|Y|`. -/
 @[stacks 0EE8 "the terminology: an irreducible component of Y"]
-abbrev IsIrreducibleComponent (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev IsIrreducibleComponent (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (_hY : IsAlgebraicSpace B S hS Y)
     (Z : Subfunctor Y) : Prop :=
   IsClosedSubspace B S hS Z ∧ IsIntegralSpace B S hS Z.toFunctor ∧
@@ -73,7 +75,7 @@ abbrev IsIrreducibleComponent (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Con
 /-- **Stacks 0EE8.** A point of an algebraic space `Y` over `S` is the *generic point* of a
 subspace `Z` when it is the generic point of the set of points of `Z`. -/
 @[stacks 0EE8 "the terminology: the generic point of an irreducible component"]
-abbrev IsGenericPointOf (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev IsGenericPointOf (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (_hY : IsAlgebraicSpace B S hS Y)
     (Z : Subfunctor Y) (ξ : points B S hS Y) : Prop :=
   IsGenericPoint ξ (Set.range (pointsMap B S hS Z.toFunctor Z.ι))
@@ -81,3 +83,4 @@ abbrev IsGenericPointOf (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

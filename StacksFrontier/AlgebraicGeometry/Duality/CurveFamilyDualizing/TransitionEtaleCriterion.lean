@@ -21,28 +21,29 @@ a map `𝒪_X[0] ⟶ R ℰom(𝒪_X, L pr₁^*K|_W)`, its adjunct
   to some isomorphism `R ℰom(𝒪_X, L pr₁^*K|_W) ≅ 𝒪_X[0]`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 /-- The adjunct of `δ⁻¹ ≫ δ ≫ x^♭` is `x`, with every object a variable. -/
-theorem _root_.CategoryTheory.Adjunction.homEquiv_inv_hom_symm_apply {C D : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Adjunction.homEquiv_inv_hom_symm_apply {C D : Type*} [Category C]
     [Category D] {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G) {A : C} {B P : D} (δ : P ≅ F.obj A)
     (x : A ⟶ G.obj B) : adj.homEquiv A B (δ.inv ≫ δ.hom ≫ (adj.homEquiv A B).symm x) = x := by
   rw [Iso.inv_hom_id_assoc, Equiv.apply_symm_apply]
 
 /-- `δ ≫ (δ⁻¹ ≫ ζ)^♭♭ = ζ`, with every object a variable. -/
-theorem _root_.CategoryTheory.Adjunction.hom_homEquiv_symm_homEquiv {C D : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Adjunction.hom_homEquiv_symm_homEquiv {C D : Type*} [Category C]
     [Category D] {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G) {A : C} {B P : D} (δ : P ≅ F.obj A)
     (ζ : P ⟶ B) : δ.hom ≫ (adj.homEquiv A B).symm (adj.homEquiv A B (δ.inv ≫ ζ)) = ζ := by
   rw [Equiv.symm_apply_apply, Iso.hom_inv_id_assoc]
 
 /-- Multiplication by `b`, an automorphism when `a * b = 1`, in a linear category. -/
-def _root_.CategoryTheory.Linear.smulIsoOfMulEqOne {R C : Type*} [CommRing R] [Category C]
+def _root_.Stacks.CategoryTheory.Linear.smulIsoOfMulEqOne {R C : Type*} [CommRing R] [Category C]
     [Preadditive C] [Linear R C] (A : C) (a b : R) (h : a * b = 1) : A ≅ A where
   hom := b • 𝟙 A
   inv := a • 𝟙 A
@@ -50,19 +51,20 @@ def _root_.CategoryTheory.Linear.smulIsoOfMulEqOne {R C : Type*} [CommRing R] [C
   inv_hom_id := by rw [Linear.smul_comp, Category.id_comp, smul_smul, h, one_smul]
 
 /-- `smulIsoOfMulEqOne A a b h` followed by `x` is `b • x`. -/
-theorem _root_.CategoryTheory.Linear.smulIsoOfMulEqOne_hom_comp {R C : Type*} [CommRing R]
+theorem _root_.Stacks.CategoryTheory.Linear.smulIsoOfMulEqOne_hom_comp {R C : Type*} [CommRing R]
     [Category C] [Preadditive C] [Linear R C] {A B : C} (a b : R) (h : a * b = 1) (x : A ⟶ B) :
-    (Linear.smulIsoOfMulEqOne A a b h).hom ≫ x = b • x := by
+    (CategoryTheory.Linear.smulIsoOfMulEqOne A a b h).hom ≫ x = b • x := by
   change (b • 𝟙 A) ≫ x = b • x
   rw [Linear.smul_comp, Category.id_comp]
 
 namespace AlgebraicGeometry.Scheme.Hom.DiagonalOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} (D : DiagonalOpen f)
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DiagonalOpen f)
 
 /-- The standard model of `D(𝒪_X)`. -/
-local notation "Dˢ(" X ")" => @DerivedCategory (Scheme.Modules X) _ _
-  (HasDerivedCategory.standard (Scheme.Modules X))
+local notation "Dˢ(" X ")" => @DerivedCategory (AlgebraicGeometry.Scheme.Modules X) _ _
+  (HasDerivedCategory.standard (AlgebraicGeometry.Scheme.Modules X))
 
 /-- **The adjunct of `ζ : Δ_*𝒪_X ⟶ L pr₁^*K|_W`**, the map
 `𝒪_X[0] ⟶ R ℰom(𝒪_X, L pr₁^*K|_W)` it corresponds to under `Δ_* ⊣ R ℰom(𝒪_X, -)`
@@ -78,7 +80,7 @@ theorem diagonalAdjunct_diagonalGenerator (K : Dˢ(X))
     (e : D.diagonalExactSupport K ≅ structureSingle X) :
     D.diagonalAdjunct K (D.diagonalGenerator K e) = e.inv := by
   unfold diagonalAdjunct diagonalGenerator
-  exact Adjunction.homEquiv_inv_hom_symm_apply _ _ _
+  exact CategoryTheory.Adjunction.homEquiv_inv_hom_symm_apply _ _ _
 
 /-- The adjunct of the generator attached to `e` is invertible. -/
 theorem isIso_diagonalAdjunct_diagonalGenerator (K : Dˢ(X))
@@ -92,7 +94,7 @@ theorem diagonalGenerator_diagonalAdjunct (K : Dˢ(X))
     (ζ : D.diagonalObject ⟶ D.derivedPullbackProj K) [IsIso (D.diagonalAdjunct K ζ)] :
     D.diagonalGenerator K (asIso (D.diagonalAdjunct K ζ)).symm = ζ := by
   unfold diagonalGenerator
-  exact Adjunction.hom_homEquiv_symm_homEquiv _ _ _
+  exact CategoryTheory.Adjunction.hom_homEquiv_symm_homEquiv _ _ _
 
 /-- **A map with invertible adjunct satisfies the diagonal condition** of Stacks 0E2T. -/
 theorem isIso_diagonalAction_of_isIso_diagonalAdjunct (K : Dˢ(X))
@@ -111,7 +113,7 @@ theorem exists_iso_comp_diagonalGenerator (K : Dˢ(X))
     ∃ (e : D.diagonalExactSupport K ≅ structureSingle X)
       (a : D.diagonalObject ≅ D.diagonalObject), ξ = a.hom ≫ D.diagonalGenerator K e := by
   obtain ⟨e⟩ := D.nonempty_diagonalExactSupport_iso K ξ h
-  let := D.proj.linearStructureSheafModules
+  let := (linearStructureSheafModules D.proj)
   have hG : IsIso (D.diagonalAction K (D.diagonalGenerator K e)) :=
     D.isIso_diagonalAction_of_isIso_diagonalAdjunct K _
       (D.isIso_diagonalAdjunct_diagonalGenerator K e)
@@ -121,9 +123,10 @@ theorem exists_iso_comp_diagonalGenerator (K : Dˢ(X))
     (D.diagonalGenerator K e)
   have hab : a * b = 1 :=
     (hc (a * b) (by dsimp only; rw [mul_smul, ← hb, ← ha])).trans (hc 1 (one_smul _ _).symm).symm
-  exact ⟨e, Linear.smulIsoOfMulEqOne _ a b hab,
-    hb.trans (Linear.smulIsoOfMulEqOne_hom_comp a b hab _).symm⟩
+  exact ⟨e, CategoryTheory.Linear.smulIsoOfMulEqOne _ a b hab,
+    hb.trans (CategoryTheory.Linear.smulIsoOfMulEqOne_hom_comp a b hab _).symm⟩
 
 end AlgebraicGeometry.Scheme.Hom.DiagonalOpen
 
 end
+end Stacks

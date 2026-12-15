@@ -72,15 +72,17 @@ as well.
 * [Stacks Project, Tag 0B8Q](https://stacks.math.columbia.edu/tag/0B8Q)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] chartMeromorphicAlgebra
 
@@ -106,7 +108,7 @@ over a chart `W₃` over `V₀` be a *unit* multiple of the member of the family
 Both the unit and the family restrict, so the same presentation holds over every chart below,
 and `AlgebraicGeometry.Space.bijective_smul_isUnit_smul` applies there. -/
 private theorem forall_bijective_smul_chartRestrictLinear_of_eq_smul
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
     (L : Modules.{u, u} B S hS X.obj X.property) {V₀ W₃ : SmallEtale B S hS X.obj}
     (e₀ : (W : SmallEtale B S hS X.obj) → (W ⟶ V₀) → L.val.obj (op W))
     (hcompat : ∀ (W W' : SmallEtale B S hS X.obj) (k : W ⟶ V₀) (g : W' ⟶ W),
@@ -132,7 +134,7 @@ section Coefficient
 
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **A regular meromorphic section whose coefficient on a section kills a meromorphic function
@@ -175,7 +177,7 @@ theorem eq_zero_of_mul_eq_zero_of_eval_eq_tmul
 
 end Coefficient
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **The coefficient of a regular meromorphic section on a section over an affine chart is a
 nonzerodivisor of the regular functions.**  Let `X` satisfy hypotheses (a) and (b) of
@@ -194,7 +196,7 @@ theorem mem_nonZeroDivisors_of_isRegularMeromorphicSection_of_eval_eq_smul
     (L : Modules.{u, u} B S hS X.obj X.property) (s : MeromorphicSection.{u, u} B S hS X.obj
         X.property L)
     (hs : IsRegularMeromorphicSection.{u, u} B S hS X.obj X.property L s)
-    (W : SmallEtale B S hS X.obj) (hW : IsAffine (chartScheme W))
+    (W : SmallEtale B S hS X.obj) (hW : AlgebraicGeometry.IsAffine (chartScheme W))
     (m : L.val.obj (op W)) (r : chartRing B S hS X.obj X.property W)
     (he : s.eval (op W) = toMeromorphicSectionValue B S hS X.obj X.property L W (r • m)) :
     r ∈ nonZeroDivisors (chartRing B S hS X.obj X.property W) := by
@@ -245,7 +247,7 @@ private theorem exists_nonempty_generating_chart_over_openChart
     (L : Modules.{u, u} B S hS X.obj X.property) (s : MeromorphicSection.{u, u} B S hS X.obj
         X.property L)
     (hs : IsRegularMeromorphicSection.{u, u} B S hS X.obj X.property L s)
-    (V₁ : SmallEtale B S hS X.obj) (O : (chartScheme V₁).Opens) (hOaff : IsAffineOpen O)
+    (V₁ : SmallEtale B S hS X.obj) (O : (chartScheme V₁).Opens) (hOaff : AlgebraicGeometry.IsAffineOpen O)
     (x₂ : chartScheme V₁) (hx₂O : x₂ ∈ O)
     (V₀ : SmallEtale B S hS X.obj) (q : V₁ ⟶ V₀)
     (e₀ : (W : SmallEtale B S hS X.obj) → (W ⟶ V₀) → L.val.obj (op W))
@@ -264,7 +266,7 @@ private theorem exists_nonempty_generating_chart_over_openChart
           Function.Bijective fun r : chartRing B S hS X.obj X.property W' ↦
             r • chartRestrictLinear L κ e₃ := by
   classical
-  have hW₂aff : IsAffine (chartScheme (openChart B S hS X.obj V₁ O)) := hOaff
+  have hW₂aff : AlgebraicGeometry.IsAffine (chartScheme (openChart B S hS X.obj V₁ O)) := hOaff
   obtain ⟨r₀, hr₀raw⟩ :=
     (hbij (openChart B S hS X.obj V₁ O) (openChartInclusion B S hS X.obj V₁ O ≫ q)).2 m
   have hr₀ : r₀ • e₀ (openChart B S hS X.obj V₁ O)
@@ -283,7 +285,7 @@ private theorem exists_nonempty_generating_chart_over_openChart
   have hσnzd : σ r₀ ∈ nonZeroDivisors Γ(chartScheme V₁, O) := by
     rw [← MulEquivClass.map_nonZeroDivisors σ]
     exact ⟨r₀, hr₀nzd, rfl⟩
-  have hDle : (chartScheme V₁).basicOpen (σ r₀) ≤ O := Scheme.basicOpen_le _ _
+  have hDle : (chartScheme V₁).basicOpen (σ r₀) ≤ O := AlgebraicGeometry.Scheme.basicOpen_le _ _
   set W₃ : SmallEtale B S hS X.obj :=
     openChart B S hS X.obj V₁ ((chartScheme V₁).basicOpen (σ r₀)) with hW₃def
   set j : W₃ ⟶ openChart B S hS X.obj V₁ O :=
@@ -366,10 +368,10 @@ theorem exists_nonempty_generating_chart_eval_eq_toMeromorphicSectionValue
     (SmallEtale.mem_topology_iff_exists_mem_range B S hS X.obj (Sieve.ofArrows V a)).1 hcov x₁
   obtain ⟨i, b, rfl⟩ := (Sieve.mem_ofArrows_iff V a g₁).1 hg₁
   obtain ⟨e₀, hcompat, hbij⟩ := hfree i
-  obtain ⟨O, hOaff, hx₂O⟩ : ∃ O : (chartScheme V₁).Opens, IsAffineOpen O ∧ x₂ ∈ O := by
+  obtain ⟨O, hOaff, hx₂O⟩ : ∃ O : (chartScheme V₁).Opens, AlgebraicGeometry.IsAffineOpen O ∧ x₂ ∈ O := by
     obtain ⟨O, hO⟩ := TopologicalSpace.Opens.mem_iSup.mp
       (show x₂ ∈ ⨆ O : (chartScheme V₁).affineOpens, (O : (chartScheme V₁).Opens) from
-        (iSup_affineOpens_eq_top (chartScheme V₁)).ge trivial)
+        (AlgebraicGeometry.iSup_affineOpens_eq_top (chartScheme V₁)).ge trivial)
     exact ⟨O.val, O.property, hO⟩
   -- Steps 3 and 4: regularity makes the coefficient a nonzerodivisor, and the chart is shrunk
   -- to the basic open where it becomes a unit.
@@ -384,3 +386,4 @@ theorem exists_nonempty_generating_chart_eval_eq_toMeromorphicSectionValue
 end AlgebraicGeometry.Space
 
 end
+end Stacks

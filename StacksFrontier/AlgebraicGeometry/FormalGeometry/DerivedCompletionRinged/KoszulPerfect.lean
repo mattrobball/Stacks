@@ -61,18 +61,20 @@ everywhere in this directory.
 * [Stacks Project, Tag 0A0E](https://stacks.math.columbia.edu/tag/0A0E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u}) {r : ℕ}
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 attribute [local instance] hasFiniteBiproducts_sheafOfModules
 
@@ -86,11 +88,11 @@ theorem isDirectSummandOfFiniteFree_koszulPowerComplex_X (n : ℕ) (p : ℤ) :
   classical
   refine InvertibleDerived.isDirectSummandOfFiniteFree_of_retract_biproduct
     (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
-    (n := Fintype.card (AlternatingCech.Idx r p)) (Retract.ofIso ?_)
-  exact (biproduct.isoProduct fun _ : AlternatingCech.Idx r p =>
+    (n := Fintype.card (CategoryTheory.AlternatingCech.Idx r p)) (Retract.ofIso ?_)
+  exact (biproduct.isoProduct fun _ : CategoryTheory.AlternatingCech.Idx r p =>
         SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).symm ≪≫
-    biproduct.reindex (Fintype.equivFin (AlternatingCech.Idx r p))
-      (fun _ : Fin (Fintype.card (AlternatingCech.Idx r p)) =>
+    biproduct.reindex (Fintype.equivFin (CategoryTheory.AlternatingCech.Idx r p))
+      (fun _ : Fin (Fintype.card (CategoryTheory.AlternatingCech.Idx r p)) =>
         SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
 
 /-- **The Koszul complex is strictly perfect** ([Stacks, Tag 08FL]): it is concentrated in
@@ -136,3 +138,4 @@ theorem isPerfect_koszulPowerComplex
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

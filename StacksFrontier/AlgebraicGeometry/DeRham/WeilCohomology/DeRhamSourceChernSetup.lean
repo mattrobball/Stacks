@@ -64,25 +64,25 @@ even-degree ring; and
 2. `c(f^*α) = f^*c(α)` for every morphism `f : X ⟶ Y` of `𝒞`, on all of `K₀(Vect(Y))`;
 3. `c([ℒ]) = 1 + c₁^{dR}(ℒ)` for every invertible module `ℒ`. -/
 structure IsDeRhamTotalChernClass
-    (c : ∀ X : C, VectorBundleKZero (T.obj X).left → ℕ → evenDeRhamRing (T.obj X).hom) :
+    (c : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (T.obj X).left → ℕ → evenDeRhamRing (T.obj X).hom) :
     Prop where
   /-- The `n`-th component lies in `H^{2n}_{dR}(X/S)`. -/
-  mem_grade : ∀ (X : C) (α : VectorBundleKZero (T.obj X).left) (n : ℕ),
+  mem_grade : ∀ (X : C) (α : AlgebraicGeometry.VectorBundleKZero (T.obj X).left) (n : ℕ),
     c X α n ∈ AlgebraicGeometry.SheafOfModules.evenDeRhamGrade _ _ n
   /-- **Property (1)**: `c(α + β) = c(α) c(β)`. -/
-  map_add : ∀ (X : C) (α β : VectorBundleKZero (T.obj X).left) (n : ℕ),
+  map_add : ∀ (X : C) (α β : AlgebraicGeometry.VectorBundleKZero (T.obj X).left) (n : ℕ),
     c X (α + β) n = ∑ p ∈ Finset.HasAntidiagonal.antidiagonal n, c X α p.1 * c X β p.2
   /-- **Property (1)**: `c(0) = 1`. -/
   map_zero : ∀ (X : C) (n : ℕ), c X 0 n = if n = 0 then 1 else 0
   /-- **Property (2)**: `c(f^*α) = f^*c(α)` on `K₀(Vect(Y))`, for the pullback homomorphism
   `AlgebraicGeometry.VectorBundleKZero.pullbackRingHom` of `K₀(Vect(-))`. -/
-  map_pull : ∀ {X Y : C} (f : X ⟶ Y) (α : VectorBundleKZero (T.obj Y).left) (n : ℕ),
-    pull T f (c Y α n) = c X (VectorBundleKZero.pullbackRingHom (T.map f).left α) n
+  map_pull : ∀ {X Y : C} (f : X ⟶ Y) (α : AlgebraicGeometry.VectorBundleKZero (T.obj Y).left) (n : ℕ),
+    pull T f (c Y α n) = c X (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (T.map f).left α) n
   /-- **Property (3)**: `c([ℒ]) = 1 + c₁^{dR}(ℒ)`. -/
   invertible : ∀ (X : C) (L : (T.obj X).left.Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (T.obj X).left.presheaf
       (T.obj X).left.ringCatSheaf.property L) (n : ℕ),
-    c X (VectorBundleKZero.classOf (T.obj X).left L) n =
+    c X (AlgebraicGeometry.VectorBundleKZero.classOf (T.obj X).left L) n =
       if n = 0 then 1 else if n = 1 then c₁ T X (picardClassOf (T.obj X).left L hL) else 0
 
 /-- **On the standing situation of even-degree de Rham cohomology, a total Chern class in the
@@ -100,7 +100,7 @@ theorem isTotalChernClassOnLocallyFree_chernSetup_iff
         ∑ i : Fin (r + 1),
           c₁ T (bundleDatum X E r hE).bundle (bundleDatum X E r hE).twistClass ^ (i : ℕ) *
             pull T (bundleDatum X E r hE).proj (a i))
-    (c : ∀ X : C, VectorBundleKZero (T.obj X).left → ℕ → evenDeRhamRing (T.obj X).hom) :
+    (c : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (T.obj X).left → ℕ → evenDeRhamRing (T.obj X).hom) :
     IsTotalChernClassOnLocallyFree (chernSetup T bundleDatum bijective_bundleFormula) c ↔
       IsDeRhamTotalChernClass T c :=
   ⟨fun h =>
@@ -108,22 +108,22 @@ theorem isTotalChernClassOnLocallyFree_chernSetup_iff
       map_add := h.map_add
       map_zero := h.map_zero
       map_pull := fun f α n => h.map_pull_kZero f
-        (VectorBundleKZero.pullbackRingHom (T.map f).left).toAddMonoidHom
-        (fun E => VectorBundleKZero.pullbackRingHom_classOf _ E) α n
+        (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (T.map f).left).toAddMonoidHom
+        (fun E => AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_classOf _ E) α n
       invertible := h.invertible },
    fun h =>
     { mem_grade := h.mem_grade
       map_add := h.map_add
       map_zero := h.map_zero
       map_pull := fun {X Y} f E hE n =>
-        (h.map_pull f (VectorBundleKZero.classOf _ E) n).trans
+        (h.map_pull f (AlgebraicGeometry.VectorBundleKZero.classOf _ E) n).trans
           (congrArg (fun α => c X α n)
-            (VectorBundleKZero.pullbackRingHom_classOf (T.map f).left E hE))
+            (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_classOf (T.map f).left E hE))
       map_pull_kZero := fun f κ hκ α n => by
-        have hκ' : κ = (VectorBundleKZero.pullbackRingHom (T.map f).left).toAddMonoidHom :=
-          VectorBundleKZero.addHom_ext fun E hE =>
+        have hκ' : κ = (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (T.map f).left).toAddMonoidHom :=
+          AlgebraicGeometry.VectorBundleKZero.addHom_ext fun E hE =>
             (hκ E hE).trans
-              (VectorBundleKZero.pullbackRingHom_classOf _ E hE).symm
+              (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_classOf _ E hE).symm
         rw [hκ']
         exact h.map_pull f α n
       invertible := h.invertible }⟩
@@ -196,7 +196,7 @@ situation): there is a unique rule with the three properties of
 `Stacks.DeRhamChern.IsDeRhamTotalChernClass`. -/
 theorem existsUnique_isDeRhamTotalChernClass_of_bundleFormula :
     ∃! c : ∀ X : (QCQSScheme B).FullSubcategory,
-        VectorBundleKZero ((QCQSScheme B).ι.obj X).left → ℕ →
+        AlgebraicGeometry.VectorBundleKZero ((QCQSScheme B).ι.obj X).left → ℕ →
           evenDeRhamRing ((QCQSScheme B).ι.obj X).hom,
       IsDeRhamTotalChernClass (QCQSScheme B).ι c :=
   (existsUnique_congr fun c => isTotalChernClassOnLocallyFree_chernSetup_iff (QCQSScheme B).ι

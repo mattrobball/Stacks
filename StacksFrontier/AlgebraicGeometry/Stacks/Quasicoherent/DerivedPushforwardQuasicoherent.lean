@@ -123,13 +123,15 @@ the unbounded `Rf_*` as its vertical arrow; the middle-to-right square is read h
 * [Stacks Project, Tag 07BC](https://stacks.math.columbia.edu/tag/07BC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u w
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C : Type*} [Category* C] [HasZeroObject C] [HasShift C ℤ]
   [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
@@ -153,12 +155,13 @@ theorem trW_map_of_mapsDistinguished (F : C ⥤ D) (P : ObjectProperty C) (Q : O
 end CategoryTheory.ObjectProperty
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
   wEqualsLocallyBijective_fppfAssociatedTopology_succ
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
 /-! ### The derived direct image on `D⁺` -/
 
@@ -168,7 +171,7 @@ abbrev fppfModuleSheafPushforwardOfStacks (f : 𝒳 ⟶ 𝒴) :
     fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒳 ⥤ fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒴 :=
   moduleSheafPushforward.{u, u + 1, u, u, u + 1, u} B S hS 𝒳.val.val.p 𝒴.val.val.p
     𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
     (B.baseTopology .fppf) (B.baseTopology_le_topology .fppf)
 
 /-- The direct image of **Stacks 06WE** on the fppf modules of an algebraic stack is
@@ -177,7 +180,7 @@ theorem additive_fppfModuleSheafPushforwardOfStacks (f : 𝒳 ⟶ 𝒴) :
     (fppfModuleSheafPushforwardOfStacks B S hS f).Additive :=
   additive_moduleSheafPushforward.{u, u + 1, u, u + 1, u} B S hS 𝒳.val.val.p 𝒴.val.val.p
     𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
     (B.baseTopology .fppf) (B.baseTopology_le_topology .fppf)
 
 /-- The fppf modules of an algebraic stack have enough injectives at module universe
@@ -265,7 +268,7 @@ abbrev HasPushforwardCohomologySpectralSequence (f : 𝒳 ⟶ 𝒴)
   ∀ K, Q K → ∃ (r₀ r : ℤ) (hr : r₀ ≤ r)
       (sp : CohomologicalSpectralSequence (fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒴) r₀),
     (∀ pq : ℤ × ℤ, P ((sp.page r hr).X pq)) ∧
-      SpectralSequence.AbutsTo sp fun n =>
+      CategoryTheory.SpectralSequence.AbutsTo sp fun n =>
         (DerivedCategory.homologyFunctor (fppfModulesUnivLE.{u, w, u + 1} B S hS 𝒴) n).obj
           (DerivedCategory.Plus.ι.obj ((fppfDerivedPushforwardPlusOfStacks B S hS f).obj K))
 
@@ -292,8 +295,8 @@ has a page in `LQCoh^fbc(𝒪_𝒴)`, then the total derived direct image `Rf_*`
   sequence Rⁱf_*Hʲ(E) ⇒ Rⁱ⁺ʲf_*E with a page in LQCoh^fbc (Stacks 0771) and the weak Serre \
   condition on LQCoh^fbc (Stacks 0771 part (2), fppf half), neither of which this library has"]
 theorem derivedLocallyQuasicoherentFlatBaseChangePlus_derivedPushforward
-    [(locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE.{u, w, u + 1} B E h S hS
-      𝒴).IsWeakSerreClass]
+    [(CategoryTheory.ObjectProperty.IsWeakSerreClass (locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE.{u, w, u + 1} B E h S hS
+      𝒴))]
     (f : 𝒳 ⟶ 𝒴)
     (hss : IsQuasiCompactMorphism B S hS f → AlgebraicStacks.IsQuasiSeparated B S hS f →
       HasPushforwardCohomologySpectralSequence B S hS f
@@ -318,9 +321,9 @@ theorem derivedLocallyQuasicoherentFlatBaseChangePlus_derivedPushforward
   with Stacks 0771) and the weak Serre condition on it (Stacks 0774 part (2), which this \
   library has, with Stacks 0771 part (2), which it does not)"]
 theorem derivedParasiticLocallyQuasicoherentFlatBaseChangePlus_derivedPushforward
-    [(parasiticModules.{u, w, u + 1} B S hS 𝒴 .fppf ⊓
+    [(CategoryTheory.ObjectProperty.IsWeakSerreClass (parasiticModules.{u, w, u + 1} B S hS 𝒴 .fppf ⊓
       locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE.{u, w, u + 1} B E h S hS
-        𝒴).IsWeakSerreClass]
+        𝒴))]
     (f : 𝒳 ⟶ 𝒴)
     (hss : IsQuasiCompactMorphism B S hS f → AlgebraicStacks.IsQuasiSeparated B S hS f →
       HasPushforwardCohomologySpectralSequence B S hS f
@@ -438,7 +441,7 @@ theorem trW_fppfDerivedPushforwardPlus (f : 𝒳 ⟶ 𝒴)
     (hs : (derivedParasiticLocallyQuasicoherentFlatBaseChangePlus B E h S hS 𝒳).trW s) :
     (derivedParasiticLocallyQuasicoherentFlatBaseChangePlus B E h S hS 𝒴).trW
       ((fppfDerivedPushforwardPlusOfStacks B S hS f).map s) :=
-  ObjectProperty.trW_map_of_mapsDistinguished _ _ _ hdist hpar s hs
+  CategoryTheory.ObjectProperty.trW_map_of_mapsDistinguished _ _ _ hdist hpar s hs
 
 /-- **The derived direct image followed by the quotient functor inverts the class the Verdier
 quotient of `𝒳` inverts.** -/
@@ -504,3 +507,4 @@ theorem toDerivedCategoryQuasicoherentPlus_comp_derivedPushforwardQuasicoherentP
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

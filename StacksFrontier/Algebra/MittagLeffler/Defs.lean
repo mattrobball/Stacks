@@ -37,6 +37,7 @@ public import Mathlib.Topology.Sheaves.Init
 # Mittag-Leffler systems of modules
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w w'
@@ -118,6 +119,7 @@ open CategoryTheory
 
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- **Stacks 059A.** A diagram `F : J ⥤ ModuleCat R` of `R`-modules, thought of as a directed
 system `(M i, f i j)`, is a *Mittag-Leffler system* if every `M i` is an `R`-module of finite
@@ -285,3 +287,4 @@ public theorem LinearMap.exists_comp_eq_of_ker_le {R : Type*} [CommRing R] {X P 
   simp [LinearMap.quotKerEquivOfSurjective_symm_apply]
 
 end
+end Stacks

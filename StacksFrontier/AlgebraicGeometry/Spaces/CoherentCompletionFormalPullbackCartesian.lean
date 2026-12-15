@@ -50,15 +50,17 @@ lies in the image of `β` by the two annihilation properties, and the image of `
 * [Stacks Project, Tag 00IP](https://stacks.math.columbia.edu/tag/00IP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
@@ -274,23 +276,23 @@ include hF in
 chart**: its scheme is locally Noetherian and affine, so its ring of global sections is
 Noetherian. -/
 theorem isNoetherianAffineChart_of_isAffine
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     {U : SmallEtale B S hS F}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     IsNoetherianAffineChart B S hS F U := by
   refine ⟨hU, ?_⟩
-  have : IsLocallyNoetherian
+  have : AlgebraicGeometry.IsLocallyNoetherian
       ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)) :=
-    (exists_atlas_iff_forall_etale B S hS F (fun T : Scheme.{u} => IsLocallyNoetherian T)
+    (exists_atlas_iff_forall_etale B S hS F (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)
       hF).1 Fact.out U.obj.left U.obj.hom U.property
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)) := hU
-  exact IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)) := hU
+  exact AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
 
 include hIcart hE hG in
 /-- **On a locally Noetherian algebraic space the formal pullback is cartesian on affine
 charts**, when the levelwise kernels and cokernels of `α` are annihilated by a power of `𝓘`. -/
 theorem isCartesianOnAffineCharts_formalPullback
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     (hα : IsSystemKernelCokernelAnnihilatedByPower B S hS F hF 𝓘 α) :
     IsCartesianOnAffineCharts (formalPullback B S hS F hF 𝓘 G α) :=
   fun _ _ hU hW f => bijective_sectionsBaseChange_formalPullback B S hS F hF 𝓘 hIcart hE G hG α
@@ -300,3 +302,4 @@ theorem isCartesianOnAffineCharts_formalPullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

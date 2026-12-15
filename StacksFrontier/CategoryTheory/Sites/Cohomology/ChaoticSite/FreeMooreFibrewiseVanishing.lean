@@ -100,14 +100,14 @@ in positive degrees**, with the sections lifted to any universe containing that 
 set. -/
 theorem isZero_homology_freeMooreComplex_of_homotopyEquivalences {X : SimplicialObject (Type v)}
     {f : X ⟶ (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{v + 1}}
-    (hf : SimplicialObject.homotopyEquivalences (Type v) f) (n : ℕ) (hn : 0 < n) :
+    (hf : CategoryTheory.SimplicialObject.homotopyEquivalences (Type v) f) (n : ℕ) (hn : 0 < n) :
     IsZero (((alternatingFaceMapComplex AddCommGrpCat.{max v t}).obj
       (X ⋙ uliftFunctor.{t} ⋙ AddCommGrpCat.free)).homology n) := by
   let e : (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{v + 1} ⋙ uliftFunctor.{t} ≅
       (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{max v t + 1} :=
     Functor.constComp _ _ _ ≪≫
       (Functor.const _).mapIso (Equiv.toIso (Equiv.ulift.trans Equiv.punitEquivPUnit))
-  have hf' : SimplicialObject.homotopyEquivalences (Type (max v t))
+  have hf' : CategoryTheory.SimplicialObject.homotopyEquivalences (Type (max v t))
       ((Iso.refl _).hom ≫ Functor.whiskerRight f uliftFunctor.{t} ≫ e.hom) :=
     CategoryTheory.SimplicialObject.homotopyEquivalences_iso_comp_iso _ _ _
       (CategoryTheory.SimplicialObject.homotopyEquivalences_whiskering_map uliftFunctor.{t} hf)
@@ -121,7 +121,7 @@ a type `K` such that every fibre `φ⁻¹(k)` is homotopy equivalent to a point.
 complex of the free simplicial abelian group on `S` is acyclic in positive degrees. -/
 theorem isZero_homology_freeMooreComplex_of_constFibre
     (hφ : ∀ k, ∃ f : constFibre φ k ⟶ (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{v + 1},
-      SimplicialObject.homotopyEquivalences (Type v) f) (n : ℕ) (hn : 0 < n) :
+      CategoryTheory.SimplicialObject.homotopyEquivalences (Type v) f) (n : ℕ) (hn : 0 < n) :
     IsZero (((alternatingFaceMapComplex AddCommGrpCat.{max v t}).obj
       (S ⋙ uliftFunctor.{t} ⋙ AddCommGrpCat.free)).homology n) := by
   have : AB4OfSize.{v} AddCommGrpCat.{max v t} := AB4OfSize_shrink.{v, t} _

@@ -31,13 +31,15 @@ finite-product-preserving functor are `CategoryTheory.Sheaf.compRingHom` and
 * [Stacks Project, Tag 00X1](https://stacks.math.columbia.edu/tag/00X1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe t w v u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget RingCat.{w})] [J.HasSheafCompose (forget AddCommGrpCat.{w})]
@@ -117,8 +119,9 @@ end Postcomposition
 end CategoryTheory.Sheaf
 
 namespace Stacks.Sheaves.ToposPullback
+open scoped _root_.Stacks.Sheaves _root_.Stacks.Sheaves.ToposPullback
 
-open CategoryTheory Limits Sheaf Functor Opposite
+open CategoryTheory _root_.CategoryTheory Limits Sheaf _root_.Functor _root_.CategoryTheory.Functor Opposite
 
 universe ww ww' vv uu vv' uu'
 
@@ -133,3 +136,4 @@ variable {C : Type uu} [Category.{vv} C] {D : Type uu'} [Category.{vv'} D]
 end Stacks.Sheaves.ToposPullback
 
 end
+end Stacks

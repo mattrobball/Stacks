@@ -50,6 +50,7 @@ way, in particular for `AlgebraicGeometry.Space.DerivedPullbackComposition.canon
 * [Stacks Project, Tag 0D5S](https://stacks.math.columbia.edu/tag/0D5S)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
@@ -59,11 +60,12 @@ attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtaleRin
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -72,9 +74,9 @@ attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preserves
 attribute [local instance 6000] preadditive_smallEtaleModules_model
 
 attribute [local instance]
-  _root_.AlgebraicGeometry.SmallEtale.preservesFiniteLimits_associatedModule
+  SmallEtale.preservesFiniteLimits_associatedModule
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The functors on modules -/
 
@@ -244,7 +246,7 @@ theorem isLeftDerivedFunctor_derivedPullback_comp_zariskiEtaleDerived
           (schemeDerivedPullbackComparison ((BigFppfOver.toScheme B S hS).map g))
           (zariskiEtaleDerived B S hS T'))
       (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ)) :=
-  Functor.isLeftDerivedFunctor_comp_of_inverts_on_resolutions
+  CategoryTheory.Functor.isLeftDerivedFunctor_comp_of_inverts_on_resolutions
     (schemeDerivedPullbackComparison ((BigFppfOver.toScheme B S hS).map g))
     (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ)) (zariskiKFlatFlatComplexes B S hS T)
     (zariskiKFlatFlatComplexes_resolves T) (zariskiKFlatFlatComplexes_inverts g)
@@ -259,7 +261,7 @@ def representedDerivedPullbackComparisonHom {T' T : BigFppfOver B S hS} (g : T' 
           ((BigFppfOver.toScheme B S hS).map g).toLRSHom.toShHom ⋙
         zariskiEtaleDerived B S hS T' :=
   haveI := isLeftDerivedFunctor_derivedPullback_comp_zariskiEtaleDerived g
-  Functor.exactDerivedComparison (zariskiEtaleDerivedFactors B S hS T)
+  CategoryTheory.Functor.exactDerivedComparison (zariskiEtaleDerivedFactors B S hS T)
     (zariskiEtaleDerivedFactors B S hS T')
     (schemeDerivedPullbackComparison ((BigFppfOver.toScheme B S hS).map g))
     (smallEtaleDerivedModulePullbackComparison' (representedSpaceMap B S hS g))
@@ -283,13 +285,13 @@ theorem representedDerivedPullbackComparisonHom_app_fac {T' T : BigFppfOver B S 
         (zariskiEtaleDerivedFactors B S hS T').inv.app
           ((schemeModulePullbackHomotopy ((BigFppfOver.toScheme B S hS).map g)).obj M) :=
   have := isLeftDerivedFunctor_derivedPullback_comp_zariskiEtaleDerived g
-  Functor.exactDerivedComparison_app_fac _ _ _ _ _ _ M
+  CategoryTheory.Functor.exactDerivedComparison_app_fac _ _ _ _ _ _ M
 
 /-- `AlgebraicGeometry.Space.representedDerivedPullbackComparisonHom` is invertible. -/
 theorem isIso_representedDerivedPullbackComparisonHom {T' T : BigFppfOver B S hS} (g : T' ⟶ T) :
     IsIso (representedDerivedPullbackComparisonHom g) :=
   have := isLeftDerivedFunctor_derivedPullback_comp_zariskiEtaleDerived g
-  Functor.isIso_exactDerivedComparison _ _ _ _ _ _ (zariskiKFlatFlatComplexes B S hS T)
+  CategoryTheory.Functor.isIso_exactDerivedComparison _ _ _ _ _ _ (zariskiKFlatFlatComplexes B S hS T)
     (zariskiKFlatFlatComplexes_resolves T) (zariskiKFlatFlatComplexes_inverts g)
     (isIso_smallEtaleDerivedModulePullbackComparison_representedAssociatedModuleHomotopy g)
 
@@ -316,7 +318,7 @@ identification `h_{f ≫ g}^* ∘ ε^* ≅ ε^* ∘ (f ≫ g)^*` is the identifi
 modules on the Zariski sites (`AlgebraicGeometry.Space.schemeFactorMapHomotopyIso`). -/
 def RepresentedHomotopyPullbackCoherence : Prop :=
   ∀ {T'' T' T : BigFppfOver B S hS} (f : T'' ⟶ T') (g : T' ⟶ T),
-    Functor.UnderivedCompCoherence (representedAssociatedModulePullbackHomotopyIso g)
+    CategoryTheory.Functor.UnderivedCompCoherence (representedAssociatedModulePullbackHomotopyIso g)
       (representedAssociatedModulePullbackHomotopyIso f)
       (representedAssociatedModulePullbackHomotopyIso (f ≫ g))
       (schemeFactorMapHomotopyIso ((BigFppfOver.toScheme B S hS).map f)
@@ -363,7 +365,7 @@ theorem representedDerivedPullbackComparisonIso_comp (P : DerivedPullbackComposi
             (toScheme_map_comp_eq B S hS f g k h)).hom.app M) := by
   subst h
   have := isLeftDerivedFunctor_derivedPullback_comp_zariskiEtaleDerived (f ≫ g)
-  exact Functor.exactDerivedComparison_comp (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ))
+  exact CategoryTheory.Functor.exactDerivedComparison_comp (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ))
     (fun X ↦ schemeFactorIso_hom_app_fac ((BigFppfOver.toScheme B S hS).map f)
       ((BigFppfOver.toScheme B S hS).map g) ((BigFppfOver.toScheme B S hS).map (f ≫ g))
       (toScheme_map_comp_eq B S hS f g (f ≫ g) rfl) X)
@@ -407,3 +409,4 @@ def representedDerivedPullbackComparisonCanonical
 end AlgebraicGeometry.Space
 
 end
+end Stacks

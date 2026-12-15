@@ -53,9 +53,11 @@ the source.
 * [Stacks Project, Tag 030Q](https://stacks.math.columbia.edu/tag/030Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- A finitely generated geometrically reduced field extension has a finite separating
 transcendence basis: for a prime exponential characteristic this is condition (2) of
@@ -138,3 +140,4 @@ theorem exists_trdeg_primitive_separating_transcendence_basis (K L : Type*) [Fie
 end Algebra
 
 end
+end Stacks

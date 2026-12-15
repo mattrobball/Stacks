@@ -55,14 +55,14 @@ variable {C : Type u} [Category.{v} C]
 /-- Precomposing a homotopy equivalence of simplicial objects with an isomorphism gives a
 homotopy equivalence: a homotopy inverse of `α.hom ≫ f` is `b ≫ α.inv` for `b` a homotopy
 inverse of `f`, conjugation by `α` carrying homotopies to homotopies. -/
-lemma homotopyEquivalences_iso_comp {U U' V : SimplicialObject C} (α : U ≅ U') {f : U' ⟶ V}
-    (hf : homotopyEquivalences C f) : homotopyEquivalences C (α.hom ≫ f) := by
+lemma _root_.Stacks.CategoryTheory.SimplicialObject.homotopyEquivalences_iso_comp {U U' V : SimplicialObject C} (α : U ≅ U') {f : U' ⟶ V}
+    (hf : Stacks.CategoryTheory.SimplicialObject.homotopyEquivalences C f) : Stacks.CategoryTheory.SimplicialObject.homotopyEquivalences C (α.hom ≫ f) := by
   obtain ⟨b, h₁, h₂⟩ := hf
   refine ⟨b ≫ α.inv, ?_, ?_⟩
   · have e₁ : (α.hom ≫ f) ≫ b ≫ α.inv = α.hom ≫ (f ≫ b) ≫ α.inv := by simp
     have e₂ : α.hom ≫ (𝟙 U' : U' ⟶ U') ≫ α.inv = 𝟙 U := by simp
     rw [e₁, ← e₂]
-    exact Relation.EqvGen.map (fun g : U' ⟶ U' => α.hom ≫ g ≫ α.inv)
+    exact Stacks.Relation.EqvGen.map (fun g : U' ⟶ U' => α.hom ≫ g ≫ α.inv)
       (fun _ _ ⟨H⟩ => ⟨(H.postcomp α.inv).precomp α.hom⟩) h₁
   · have e : (b ≫ α.inv) ≫ α.hom ≫ f = b ≫ f := by simp
     rw [e]
@@ -99,12 +99,12 @@ lemma isPointResolution_of_fullyFaithful {D : Type u₂} [Category.{u} D] {G : C
     (α : U ⋙ G ≅ V)
     (h : ∀ W : D, ∃ f : V.op ⋙ yoneda.obj W ⟶
         (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{u + 1},
-      SimplicialObject.homotopyEquivalences (Type u) f) :
+      CategoryTheory.SimplicialObject.homotopyEquivalences (Type u) f) :
     IsPointResolution U := fun W => by
   obtain ⟨f, hf⟩ := h (G.obj W)
   refine ⟨(yonedaCosimplicialFullyFaithfulIso hG U W ≪≫
     (Functor.isoWhiskerRight (NatIso.op α) (yoneda.obj (G.obj W))).symm).hom ≫ f,
-    SimplicialObject.homotopyEquivalences_iso_comp _ hf⟩
+    CategoryTheory.SimplicialObject.homotopyEquivalences_iso_comp _ hf⟩
 
 end Stacks.ChaoticSite
 

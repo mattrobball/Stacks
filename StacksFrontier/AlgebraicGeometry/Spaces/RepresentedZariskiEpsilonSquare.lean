@@ -179,16 +179,18 @@ the discipline the implementation notes of
   is needed for.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U V : BigFppfOver B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {U V : BigFppfOver B S hS}
   (φ : U ⟶ V)
 
 /-! ### The two branches of the square on sites -/
@@ -197,7 +199,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U V : BigFp
 that space: the site functor underlying `ε`. -/
 abbrev representedEpsilonFunctor (W : BigFppfOver B S hS) :
     ((BigFppfOver.toScheme B S hS).obj W).Opens ⥤ SmallEtale B S hS (yoneda.obj W) :=
-  _root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+  SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj W) W.left.property ⋙
     (representedSmallEtaleEquivalence B S hS W).inverse
 
@@ -244,9 +246,9 @@ That is why the continuity of each branch is restated below at this spelling. -/
 spelling of the topology that the morphisms of ringed topoi use. -/
 theorem isContinuous_opensMap_zariskiRingedTopos :
     (Opens.map ((BigFppfOver.toScheme B S hS).map φ).base).IsContinuous
-      ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.J
-      ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.J :=
-  _root_.AlgebraicGeometry.SmallEtale.isContinuous_opensMap (associatedBigEtaleSite B)
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).J
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).J :=
+  SmallEtale.isContinuous_opensMap (associatedBigEtaleSite B)
     (Over.Hom.left φ)
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_opensMap_zariskiRingedTopos
@@ -254,12 +256,12 @@ attribute [local instance] AlgebraicGeometry.Space.isContinuous_opensMap_zariski
 /-- The inclusion of the small Zariski site of the representing scheme into its small étale site
 is continuous, at the spelling of the topology that the morphisms of ringed topoi use. -/
 theorem isContinuous_opensToSmallEtale_zariskiRingedTopos (W : BigFppfOver B S hS) :
-    (_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+    (SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj W) W.left.property).IsContinuous
-      ((BigFppfOver.toScheme B S hS).obj W).zariskiRingedTopos.J
-      (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj W)).J
+      (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj W) W.left.property) :=
-  _root_.AlgebraicGeometry.SmallEtale.isContinuous_opensToSmallEtale (associatedBigEtaleSite B)
+  SmallEtale.isContinuous_opensToSmallEtale (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj W) W.left.property
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_opensToSmallEtale_zariskiRingedTopos
@@ -269,7 +271,7 @@ Zariski site into the small étale site of the representing scheme, followed by 
 of that site with the small étale site of the represented space. -/
 theorem isContinuous_representedEpsilonFunctor (W : BigFppfOver B S hS) :
     (representedEpsilonFunctor B S hS W).IsContinuous
-      ((BigFppfOver.toScheme B S hS).obj W).zariskiRingedTopos.J
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj W)).J
       (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS W)).J :=
   @Functor.isContinuous_comp _ _ _ _ _ _ _ _ _ _ _
     (isContinuous_opensToSmallEtale_zariskiRingedTopos B S hS W) inferInstance
@@ -279,10 +281,10 @@ attribute [local instance] AlgebraicGeometry.Space.isContinuous_representedEpsil
 /-- The left-and-down branch `representedEpsilonCharts` of the square of sites is continuous. -/
 theorem isContinuous_representedEpsilonCharts :
     (representedEpsilonCharts B S hS φ).IsContinuous
-      ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.J
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).J
       (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J :=
   @Functor.isContinuous_comp _ _ _ _ _ _ _ _ _
-    ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.J _
+    (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).J _
     (isContinuous_opensMap_zariskiRingedTopos B S hS φ)
     (isContinuous_representedEpsilonFunctor B S hS U)
 
@@ -292,7 +294,7 @@ attribute [local instance] AlgebraicGeometry.Space.isContinuous_representedEpsil
 continuous. -/
 theorem isContinuous_representedEpsilonChartsBaseChange :
     (representedEpsilonChartsBaseChange B S hS φ).IsContinuous
-      ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.J
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).J
       (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J :=
   @Functor.isContinuous_comp _ _ _ _ _ _ _ _ _
     (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).J _
@@ -313,7 +315,7 @@ two equivalences, which is the direction `ε` is built in: the unit of the sourc
 cancels the functor it is conjugated by and the counit of the target's cancels the other. -/
 def representedEpsilonChartBaseChangeIso :
     (representedSmallEtaleEquivalence B S hS V).inverse ⋙ representedChartBaseChange B S hS φ ≅
-      _root_.AlgebraicGeometry.smallEtaleBaseChange (associatedBigEtaleSite B)
+      smallEtaleBaseChange (associatedBigEtaleSite B)
           (Over.Hom.left φ) ⋙
         (representedSmallEtaleEquivalence B S hS U).inverse :=
   Functor.isoWhiskerLeft (representedSmallEtaleEquivalence B S hS V).inverse
@@ -325,7 +327,7 @@ def representedEpsilonChartBaseChangeIso :
             (relativelyRepresentable_yoneda_map B S hS φ))
           (representedSmallEtaleEquivalence B S hS U).inverse) ≪≫
     (representedSmallEtaleEquivalence B S hS V).invFunIdAssoc
-      (_root_.AlgebraicGeometry.smallEtaleBaseChange (associatedBigEtaleSite B)
+      (smallEtaleBaseChange (associatedBigEtaleSite B)
           (Over.Hom.left φ) ⋙
         (representedSmallEtaleEquivalence B S hS U).inverse)
 
@@ -342,10 +344,10 @@ morphism of algebraic spaces is base change of the underlying scheme charts
 def representedEpsilonSiteSquare :
     representedEpsilonCharts B S hS φ ≅ representedEpsilonChartsBaseChange B S hS φ :=
   Functor.isoWhiskerRight
-      (_root_.AlgebraicGeometry.SmallEtale.baseChangeOpensIso (associatedBigEtaleSite B)
+      (SmallEtale.baseChangeOpensIso (associatedBigEtaleSite B)
         (Over.Hom.left φ)) (representedSmallEtaleEquivalence B S hS U).inverse ≪≫
     Functor.isoWhiskerLeft
-      (_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+      (SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj V) V.left.property)
       (representedEpsilonChartBaseChangeIso B S hS φ).symm
 
@@ -365,7 +367,7 @@ morphisms of charts as well as of the charts. -/
 theorem representedSmallEtaleEquivalence_inverse_toScheme (W : BigFppfOver B S hS) :
     (representedSmallEtaleEquivalence B S hS W).inverse ⋙
         SmallEtale.toOver B S hS (yoneda.obj W) ⋙ BigFppfOver.toScheme B S hS =
-      _root_.AlgebraicGeometry.SmallEtale.toScheme (associatedBigEtaleSite B)
+      SmallEtale.toScheme (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj W) W.left.property :=
   rfl
 
@@ -377,7 +379,7 @@ projections of chart base change live. -/
 theorem representedSmallEtaleEquivalence_inverse_forget (W : BigFppfOver B S hS) :
     (representedSmallEtaleEquivalence B S hS W).inverse ⋙
         SmallEtale.toOver B S hS (yoneda.obj W) ⋙ BigFppfOver.forget B S hS =
-      _root_.AlgebraicGeometry.SmallEtale.inclusion (associatedBigEtaleSite B)
+      AlgebraicGeometry.SmallEtale.inclusion (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj W) W.left.property ⋙
         Over.forget _ :=
   rfl
@@ -386,7 +388,7 @@ theorem representedSmallEtaleEquivalence_inverse_forget (W : BigFppfOver B S hS)
 The chart morphism of the transported chart, read through the Yoneda correspondence, is the
 structure morphism of the étale `U`-scheme it came from. -/
 theorem representedSmallEtaleEquivalence_inverse_chartMap (W : BigFppfOver B S hS)
-    (Z : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+    (Z : AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj W) W.left.property) :
     (yonedaEquiv ((representedSmallEtaleEquivalence B S hS W).inverse.obj Z).obj.hom).left =
       Z.obj.hom :=
@@ -439,27 +441,27 @@ The open immersion of `W` is a monomorphism, so the two agree as soon as they ag
 which is what `hn` and `hc` say. -/
 theorem representedEpsilonChartTriangle (O : ((BigFppfOver.toScheme B S hS).obj V).Opens)
     {A : (associatedBigEtaleSite B).Scheme}
-    (n : A ⟶ _root_.AlgebraicGeometry.SmallEtale.preimageSchemeObj
+    (n : A ⟶ SmallEtale.preimageSchemeObj
       (associatedBigEtaleSite B) (Over.Hom.left φ) O)
-    (c : A ⟶ (associatedBigEtaleSite B).obj (O : Scheme.{u})
-      (_root_.AlgebraicGeometry.BigEtaleOver.contains_opens (associatedBigEtaleSite B)
+    (c : A ⟶ (associatedBigEtaleSite B).obj (O : AlgebraicGeometry.Scheme.{u})
+      (BigEtaleOver.contains_opens (associatedBigEtaleSite B)
         V.left.property O))
     (d : A ⟶ U.left)
     (hn : n ≫ ObjectProperty.homMk
         (((BigFppfOver.toScheme B S hS).map φ) ⁻¹ᵁ O).ι = d)
-    (hc : c ≫ _root_.AlgebraicGeometry.SmallEtale.opensSchemeι
+    (hc : c ≫ SmallEtale.opensSchemeι
         (associatedBigEtaleSite B) O = d ≫ Over.Hom.left φ) :
-    n ≫ (_root_.AlgebraicGeometry.SmallEtale.baseChangeOpensObjIso
+    n ≫ (SmallEtale.baseChangeOpensObjIso
           (associatedBigEtaleSite B) (Over.Hom.left φ) O).hom.hom.left ≫
-        pullback.fst (_root_.AlgebraicGeometry.SmallEtale.opensSchemeι
+        pullback.fst (SmallEtale.opensSchemeι
           (associatedBigEtaleSite B) O) (Over.Hom.left φ) = c := by
-  have := _root_.AlgebraicGeometry.SmallEtale.mono_opensSchemeι
+  have := SmallEtale.mono_opensSchemeι
     (associatedBigEtaleSite B) O
-  exact (cancel_mono (_root_.AlgebraicGeometry.SmallEtale.opensSchemeι
+  exact (cancel_mono (SmallEtale.opensSchemeι
       (associatedBigEtaleSite B) O)).1
     (representedEpsilonTriangleAux n _ (pullback.fst _ _) (pullback.snd _ _) _ _ _ d c
       pullback.condition
-      (_root_.AlgebraicGeometry.SmallEtale.openPullbackIso_hom_snd
+      (SmallEtale.openPullbackIso_hom_snd
         (associatedBigEtaleSite B) (Over.Hom.left φ) O)
       hn hc)
 
@@ -476,9 +478,9 @@ theorem representedEpsilonChartTriangle_apply
     (O : ((BigFppfOver.toScheme B S hS).obj V).Opens)
     (m : (representedEpsilonChartsBaseChange B S hS φ).obj O ⟶
       (representedEpsilonCharts B S hS φ).obj O) :
-    m.hom.left.left ≫ (_root_.AlgebraicGeometry.SmallEtale.baseChangeOpensObjIso
+    m.hom.left.left ≫ (SmallEtale.baseChangeOpensObjIso
           (associatedBigEtaleSite B) (Over.Hom.left φ) O).hom.hom.left ≫
-        pullback.fst (_root_.AlgebraicGeometry.SmallEtale.opensSchemeι
+        pullback.fst (SmallEtale.opensSchemeι
           (associatedBigEtaleSite B) O) (Over.Hom.left φ) =
       ((relativelyRepresentable_yoneda_map B S hS φ).snd
         ((representedEpsilonFunctor B S hS V).obj O).obj.hom).left :=
@@ -492,11 +494,11 @@ theorem representedEpsilonChartTriangle_apply
 /-- Global regular functions along a factored morphism of schemes, over abstract objects: if
 `n ≫ q = p` and `u` followed by `q` on global functions is `v`, then `u` followed by `p` is `v`
 followed by `n`. -/
-theorem representedEpsilonAppTopAux {A P Oc : Scheme.{u}} (n : A ⟶ P) (q : P ⟶ Oc) (p : A ⟶ Oc)
+theorem representedEpsilonAppTopAux {A P Oc : AlgebraicGeometry.Scheme.{u}} (n : A ⟶ P) (q : P ⟶ Oc) (p : A ⟶ Oc)
     (hp : n ≫ q = p) {R : CommRingCat.{u}} (v : R ⟶ Γ(P, ⊤)) (u : R ⟶ Γ(Oc, ⊤))
     (hu : u ≫ q.appTop = v) :
     u ≫ p.appTop = v ≫ n.appTop := by
-  rw [← hp, Scheme.Hom.comp_appTop, ← Category.assoc, hu]
+  rw [← hp, AlgebraicGeometry.Scheme.Hom.comp_appTop, ← Category.assoc, hu]
 
 /-- **The identification of regular functions that the structure-map half of the square of
 Stacks 08GH asks for.**  Over a Zariski open `W` of `Y₀`: a section of `𝒪_{Y₀}` over `W`, pulled
@@ -512,19 +514,19 @@ comparisons of direct images left; see the scope section of this file. -/
 theorem representedEpsilonGamma (O : ((BigFppfOver.toScheme B S hS).obj V).Opens)
     (m : (representedEpsilonChartsBaseChange B S hS φ).obj O ⟶
       (representedEpsilonCharts B S hS φ).obj O) :
-    (Scheme.Opens.topIso O).inv ≫
+    (AlgebraicGeometry.Scheme.Opens.topIso O).inv ≫
         ((BigFppfOver.toScheme B S hS).map
           ((relativelyRepresentable_yoneda_map B S hS φ).snd
             ((representedEpsilonFunctor B S hS V).obj O).obj.hom)).appTop =
       (((BigFppfOver.toScheme B S hS).map φ).app O ≫
-          (Scheme.Opens.topIso (((BigFppfOver.toScheme B S hS).map φ) ⁻¹ᵁ O)).inv) ≫
+          (AlgebraicGeometry.Scheme.Opens.topIso (((BigFppfOver.toScheme B S hS).map φ) ⁻¹ᵁ O)).inv) ≫
         (B.inclusion.map m.hom.left.left).appTop := by
   have hn := (B.inclusion.map_comp _ _).symm.trans
     (congrArg B.inclusion.map (representedEpsilonChartTriangle_apply B S hS φ O m))
   exact representedEpsilonAppTopAux _ _ _ hn _ _
-    ((congrArg (fun g => (Scheme.Opens.topIso O).inv ≫ Scheme.Hom.appTop g)
+    ((congrArg (fun g => (AlgebraicGeometry.Scheme.Opens.topIso O).inv ≫ AlgebraicGeometry.Scheme.Hom.appTop g)
       (B.inclusion.map_comp _ _)).trans
-      (_root_.AlgebraicGeometry.SmallEtale.topIso_inv_appTop_baseChangeOpens
+      (SmallEtale.topIso_inv_appTop_baseChangeOpens
         (associatedBigEtaleSite B) (Over.Hom.left φ) O))
 
 /-- **`ε^♯` on sections.**  Over a Zariski open `W` of the representing scheme, the structure map
@@ -536,15 +538,15 @@ identification (`AlgebraicGeometry.SmallEtale.commRingStructureMap`) and the one
 equivalence of small étale sites is the identity
 (`AlgebraicGeometry.Space.representedEtaleStructureMap`). -/
 theorem representedToSchemeZariskiRingedToposHom_forgetFSharp_app (W : BigFppfOver B S hS)
-    (Z : ((BigFppfOver.toScheme B S hS).obj W).zariskiRingedTopos.C)
-    (t : ((((BigFppfOver.toScheme B S hS).obj W).zariskiRingedTopos.forgetRing.obj
-      ((BigFppfOver.toScheme B S hS).obj W).zariskiRingedTopos.O)).obj.obj (op Z)) :
+    (Z : (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj W)).C)
+    (t : (((AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj W)).forgetRing.obj
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj W)).O)).obj.obj (op Z)) :
     (AlgebraicGeometry.RingedToposHom.forgetFSharp
         (representedToSchemeZariskiRingedToposHom B S hS W)).hom.app (op Z) t =
-      (forget CommRingCat.{u}).map (Scheme.Opens.topIso Z).inv t :=
+      (forget CommRingCat.{u}).map (AlgebraicGeometry.Scheme.Opens.topIso Z).inv t :=
   CategoryTheory.Sheaf.hom_congr_app_apply
     (AlgebraicGeometry.RingedToposHom.forgetFSharp_comp
-      (_root_.AlgebraicGeometry.SmallEtale.toZariskiAbstractRingedToposHom
+      (SmallEtale.toZariskiAbstractRingedToposHom
         (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj W) W.left.property)
       (representedEtaleRingedToposHom B S hS W)) (op Z) t
 
@@ -556,11 +558,11 @@ representing scheme `X₀`, followed by the morphism of Zariski ringed topoi of 
 abbrev representedZariskiEpsilonCompLeft :
     AlgebraicGeometry.RingedToposHom
       (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U))
-      ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos :=
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)) :=
   AlgebraicGeometry.RingedToposHom.comp
     (X := smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U))
-    (Y := ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos)
-    (Z := ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos)
+    (Y := (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)))
+    (Z := (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)))
     (representedZariskiSchemeHom B S hS φ)
     (representedToSchemeZariskiRingedToposHom B S hS U)
 
@@ -571,11 +573,11 @@ of the representing scheme `Y₀`. -/
 abbrev representedZariskiEpsilonCompRight :
     AlgebraicGeometry.RingedToposHom
       (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U))
-      ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos :=
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)) :=
   AlgebraicGeometry.RingedToposHom.comp
     (X := smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U))
     (Y := smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V))
-    (Z := ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos)
+    (Z := (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)))
     (representedToSchemeZariskiRingedToposHom B S hS V)
     (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS φ))
 
@@ -587,7 +589,7 @@ needed on this side, and the identification is the identity. -/
 def representedZariskiEpsilonCompLeftIso :
     (representedZariskiEpsilonCompLeft B S hS φ).toToposHom.pushforward ≅
       (representedEpsilonCharts B S hS φ).sheafPushforwardContinuous (Type u)
-        ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.J
+        (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).J
         (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J :=
   Iso.refl _
 
@@ -604,35 +606,35 @@ representable. -/
 def representedZariskiEpsilonCompRightIso :
     (representedZariskiEpsilonCompRight B S hS φ).toToposHom.pushforward ≅
       (representedEpsilonChartsBaseChange B S hS φ).sheafPushforwardContinuous (Type u)
-        ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.J
+        (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).J
         (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J :=
   Functor.isoWhiskerRight
       (chartComparison B S hS (representedSpaceMap B S hS φ)
         (relativelyRepresentable_yoneda_map B S hS φ))
       ((representedSmallEtaleEquivalence B S hS V).inverse.sheafPushforwardContinuous (Type u)
-          (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+          (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj V) V.left.property)
           (SmallEtale.topology B S hS (yoneda.obj V)) ⋙
-        (_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+        (SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj V) V.left.property).sheafPushforwardContinuous
-          (Type u) ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.J
-          (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+          (Type u) (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).J
+          (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj V) V.left.property)) ≪≫
     Functor.isoWhiskerLeft
       ((representedChartBaseChange B S hS φ).sheafPushforwardContinuous (Type u)
         (SmallEtale.topology B S hS (yoneda.obj V))
         (SmallEtale.topology B S hS (yoneda.obj U)))
       (Functor.sheafPushforwardContinuousComp
-        (_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+        (SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj V) V.left.property)
         (representedSmallEtaleEquivalence B S hS V).inverse (Type u)
-        ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.J
-        (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+        (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).J
+        (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj V) V.left.property)
         (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).J) ≪≫
     Functor.sheafPushforwardContinuousComp
       (representedEpsilonFunctor B S hS V) (representedChartBaseChange B S hS φ) (Type u)
-      ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.J
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).J
       (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).J
       (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J
 
@@ -642,7 +644,7 @@ a composite of functors of sites being the composite of the restrictions, so ove
 `W` of `Y₀` the comparison is `AlgebraicGeometry.Space.chartComparison` read at the étale chart of
 `Y` cut out by `W`. -/
 theorem representedZariskiEpsilonCompRightIso_hom_app_apply
-    (Oop : ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.Cᵒᵖ)
+    (Oop : (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).Cᵒᵖ)
     (x : ((representedZariskiEpsilonCompRight B S hS φ).toToposHom.pushforward.obj
       (structureSetSheaf B S hS (representedAlgebraicSpace B S hS U))).obj.obj Oop) :
     (((representedZariskiEpsilonCompRightIso B S hS φ).hom.app
@@ -662,11 +664,11 @@ instantiated before it is used: each of the four identities below is an equation
 of a `Type u`, so its motive is type-correct, whereas the same identities as general rewrite rules
 abstract an object of `(Y₀.zariskiRingedTopos).C` against one of `Y₀.Opens` and fail. -/
 theorem representedEpsilonSquare_key_app
-    (Oop : ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.Cᵒᵖ)
-    (s : ((((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.forgetRing.obj
-      ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O)).obj.obj Oop) :
+    (Oop : (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).Cᵒᵖ)
+    (s : (((AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).forgetRing.obj
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O)).obj.obj Oop) :
     ((Functor.sheafPushforwardContinuousIso (representedEpsilonSiteSquare B S hS φ) (Type u)
-        ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.J
+        (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).J
         (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J).hom.app
         (structureSetSheaf B S hS (representedAlgebraicSpace B S hS U))).hom.app Oop
       ((AlgebraicGeometry.RingedToposHom.forgetFSharp
@@ -702,12 +704,12 @@ theorem representedEpsilonSquare_key_app
       ((representedEpsilonSiteSquare B S hS φ).inv.app Oop.unop)) s
   exact (congrArg (fun z ↦
         ((Functor.sheafPushforwardContinuousIso (representedEpsilonSiteSquare B S hS φ) (Type u)
-            ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.J
+            (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).J
             (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J).hom.app
             (structureSetSheaf B S hS (representedAlgebraicSpace B S hS U))).hom.app Oop z)
       hU).trans
     (hG.symm.trans ((congrArg (fun z ↦ (forget CommRingCat.{u}).map
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
           ((relativelyRepresentable_yoneda_map B S hS φ).snd
             ((representedEpsilonFunctor B S hS V).obj Oop.unop).obj.hom)).op) z)
       hV).symm.trans (hP.symm.trans hC.symm)))
@@ -720,7 +722,7 @@ theorem representedEpsilonSquare_key :
     AlgebraicGeometry.RingedToposHom.forgetFSharp
           (representedZariskiEpsilonCompLeft B S hS φ) ≫
         (Functor.sheafPushforwardContinuousIso (representedEpsilonSiteSquare B S hS φ) (Type u)
-          ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.J
+          (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).J
           (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J).hom.app
           ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).forgetRing.obj
             (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O) =
@@ -748,7 +750,7 @@ def representedEpsilonPushforwardIso :
       (representedZariskiEpsilonCompRight B S hS φ).toToposHom.pushforward :=
   representedZariskiEpsilonCompLeftIso B S hS φ ≪≫
     Functor.sheafPushforwardContinuousIso (representedEpsilonSiteSquare B S hS φ) (Type u)
-      ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.J
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).J
       (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J ≪≫
     (representedZariskiEpsilonCompRightIso B S hS φ).symm
 
@@ -759,7 +761,7 @@ theorem representedEpsilonPushforwardIso_hom_app :
         ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).forgetRing.obj
           (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O) =
       (Functor.sheafPushforwardContinuousIso (representedEpsilonSiteSquare B S hS φ) (Type u)
-          ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.J
+          (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).J
           (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J).hom.app
           ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).forgetRing.obj
             (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O) ≫
@@ -804,7 +806,7 @@ Remark 75.6.3 whose details the source omits. -/
 noncomputable def representedEpsilonSquareTwoIso :
     AlgebraicGeometry.RingedToposHom.TwoIso.{u, u + 1, u, u, u, u}
       (A := smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U))
-      (B := ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos)
+      (B := (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)))
       (representedZariskiEpsilonCompLeft B S hS φ)
       (representedZariskiEpsilonCompRight B S hS φ) where
   e := representedEpsilonPushforwardIso B S hS φ
@@ -813,3 +815,4 @@ noncomputable def representedEpsilonSquareTwoIso :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

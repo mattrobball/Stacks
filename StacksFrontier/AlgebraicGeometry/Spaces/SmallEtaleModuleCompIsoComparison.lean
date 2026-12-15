@@ -71,13 +71,15 @@ it, since both comparisons carry the same two factors and only the middle factor
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules (hom_ext_moduleSheafFunctor)
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 universe v₁ u₁ w₁ v₂ u₂ w₂
 
@@ -131,13 +133,13 @@ theorem moduleSheafFunctor_map_pushforwardModulesIsoOfPushforwardIso_hom_app
       pullbackRingSheaf Y.J H.toToposHom.pushforward
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O))
     (hβ : (sheafCompose Y.J (forget RingCat.{w₂})).map β =
-      θ.hom.app (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)))
+      θ.hom.app (CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)))
     (hstruct : F.structureRingMap ≫ β = H.structureRingMap)
     (M : SheafOfModules.{w₁} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)) :
-    (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)).map
         ((pushforwardModulesIsoOfPushforwardIso F H θ β hβ hstruct).hom.app M) =
       θ.hom.app
-        (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) M) := by
+        (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) M) := by
   have h := restrictScalars_comp_eq_pushforwardModules F H β hstruct
   have hsplit : (pushforwardModulesIsoOfPushforwardIso F H θ β hβ hstruct).hom.app M =
       (Functor.isoWhiskerRight
@@ -146,18 +148,18 @@ theorem moduleSheafFunctor_map_pushforwardModulesIsoOfPushforwardIso_hom_app
           (SheafOfModules.restrictScalars F.structureRingMap)).hom.app M ≫
         (eqToIso h).hom.app M := NatTrans.comp_app _ _ M
   have hwhisker :
-      (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)).map
       ((Functor.isoWhiskerRight
           (pullbackModuleFunctorIsoOfNatIso Y.J
             ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) θ β hβ)
           (SheafOfModules.restrictScalars F.structureRingMap)).hom.app M) =
       θ.hom.app
-        (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) M) := rfl
+        (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) M) := rfl
   have heq :
-      (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)).map
       ((eqToIso h).hom.app M) =
       CategoryStruct.id
-        ((Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)).obj
+        ((CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)).obj
         (((pullbackModuleFunctor Y.J H.toToposHom.pushforward
             ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) ⋙
           SheafOfModules.restrictScalars β) ⋙
@@ -165,10 +167,10 @@ theorem moduleSheafFunctor_map_pushforwardModulesIsoOfPushforwardIso_hom_app
     rw [eqToIso.hom, CategoryTheory.eqToHom_app, CategoryTheory.eqToHom_map]
     exact eqToHom_refl _ _
   refine Eq.trans (congrArg
-    (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)).map
     hsplit) ?_
   refine Eq.trans
-    ((Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)).map_comp
+    ((CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)).map_comp
       _ _) ?_
   exact (congrArg₂ (fun p q ↦ p ≫ q) hwhisker heq).trans (Category.comp_id _)
 
@@ -199,10 +201,11 @@ theorem pushforwardModulesIsoOfNatIso_eq_pushforwardModulesIsoOfPushforwardIso
 end AlgebraicGeometry.RingedToposHom
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {W X Y Z : AlgebraicSpaces B S hS}
 
 /-- The transport of the direct image of modules along Stacks 03G8's comparison, read through the
@@ -238,3 +241,4 @@ theorem modulePushforwardCompIso_eq_modulePushforwardCompIso' (f : X ⟶ Y) (g :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

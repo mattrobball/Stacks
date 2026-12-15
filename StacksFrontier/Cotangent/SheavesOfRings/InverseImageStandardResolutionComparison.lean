@@ -82,9 +82,10 @@ independently, as in `CategoryTheory.Sheaf.cotangentComplex`.
 * [Stacks Project, Tag 08SR](https://stacks.math.columbia.edu/tag/08SR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 
 namespace CategoryTheory
@@ -99,8 +100,8 @@ variable {C : Type t₁} [Category.{s₁} C] {D : Type t₂} [Category.{s₂} D]
 /-- The `n`-fold iterated comparison of commuting endofunctors, read at an object `X` of the
 source whose image `H.obj X` is presented as a given object `Y` of the target. -/
 noncomputable def Functor.iterateCompIsoObj (e : G ⋙ H ≅ H ⋙ G') (n : ℕ) {X : C} {Y : D}
-    (h : H.obj X = Y) : H.obj ((G.iterate n).obj X) ≅ (G'.iterate n).obj Y :=
-  (Functor.iterateCompIso e n).app X ≪≫ eqToIso (congrArg (G'.iterate n).obj h)
+    (h : H.obj X = Y) : H.obj (((iterate G n)).obj X) ≅ ((iterate G' n)).obj Y :=
+  (Functor.iterateCompIso e n).app X ≪≫ eqToIso (congrArg ((iterate G' n)).obj h)
 
 /-- At the first iterate the transported comparison still commutes with the given counits. -/
 lemma Functor.iterateCompIsoObj_one_counit (e : G ⋙ H ≅ H ⋙ G') (ε : G ⟶ 𝟭 C) (ε' : G' ⟶ 𝟭 D)
@@ -138,7 +139,7 @@ augmentation to the counit presentation of the other. -/
 lemma Functor.transportObjIso_hom_comp_counit (e : G ⋙ H ≅ H ⋙ G') (ε : G ⟶ 𝟭 C) (ε' : G' ⟶ 𝟭 D)
     (hε : ∀ Z, e.hom.app Z ≫ ε'.app (H.obj Z) = H.map (ε.app Z))
     {X₁ : C} {Y₁ : D} {X : C} {Y : D}
-    (p : X₁ = (G.iterate 1).obj X) (q : Y₁ = (G'.iterate 1).obj Y) (h : H.obj X = Y)
+    (p : X₁ = ((iterate G 1)).obj X) (q : Y₁ = ((iterate G' 1)).obj Y) (h : H.obj X = Y)
     {m : X₁ ⟶ X} {k : Y₁ ⟶ Y} {c : H.obj X ⟶ Y}
     (hm : m = eqToHom p ≫ ε.app X) (hk : k = eqToHom q ≫ ε'.app Y) (hc : c = eqToHom h) :
     (Functor.transportObjIso H p q (Functor.iterateCompIsoObj e 1 h)).hom ≫ k =
@@ -182,6 +183,7 @@ end SimplicialTransport
 end CategoryTheory
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe u v w u' v' w'
 
@@ -355,3 +357,4 @@ end Resolution
 end CategoryTheory.Sheaf
 
 end
+end Stacks

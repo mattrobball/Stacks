@@ -115,7 +115,7 @@ theorem closedSubschemeCyclePushforward_zero (W : X.IdealSheafData) :
 /-- **Stacks 0BE3.** The principal divisor of the constant rational function `1` is the zero
 cycle, since the principal divisor turns products into sums. -/
 @[simp]
-theorem principalCycle_one (Y : Scheme.{u}) [IsIntegral Y] [IsLocallyNoetherian Y] :
+theorem principalCycle_one (Y : Scheme.{u}) [AlgebraicGeometry.IsIntegral Y] [IsLocallyNoetherian Y] :
     principalCycle Y 1 = 0 := by
   have h := principalCycle_mul Y (f := 1) (g := 1) one_ne_zero one_ne_zero
   rw [one_mul] at h
@@ -123,7 +123,7 @@ theorem principalCycle_one (Y : Scheme.{u}) [IsIntegral Y] [IsLocallyNoetherian 
 
 /-- A unit of the ring of rational functions on an integral scheme has nonzero image in the
 function field. -/
-theorem rationalFunctionsEquivFunctionField_ne_zero (Y : Scheme.{u}) [IsIntegral Y]
+theorem rationalFunctionsEquivFunctionField_ne_zero (Y : Scheme.{u}) [AlgebraicGeometry.IsIntegral Y]
     (g : (rationalFunctions Y)ˣ) :
     (rationalFunctionsEquivFunctionField Y).val (g : rationalFunctions Y) ≠ 0 :=
   fun h ↦ g.ne_zero ((rationalFunctionsEquivFunctionField Y).val.injective
@@ -136,7 +136,7 @@ variable [LocallyOfFiniteType p]
 /-- The pushforward of the principal divisor of the constant rational function `1` on an integral
 closed subscheme is the zero cycle. -/
 @[simp]
-theorem principalDivisorPushforward_one (V : X.IdealSheafData) (hV : IsIntegral V.subscheme) :
+theorem principalDivisorPushforward_one (V : X.IdealSheafData) (hV : AlgebraicGeometry.IsIntegral V.subscheme) :
     principalDivisorPushforward C p V hV 1 = 0 := by
   let _ := hV
   let _ : IsLocallyNoetherian V.subscheme :=
@@ -147,7 +147,7 @@ theorem principalDivisorPushforward_one (V : X.IdealSheafData) (hV : IsIntegral 
 
 /-- **Stacks 02RP.** The pushforward of the principal divisor of a product of nonzero rational
 functions on an integral closed subscheme is the sum of the two pushforwards. -/
-theorem principalDivisorPushforward_mul (V : X.IdealSheafData) (hV : IsIntegral V.subscheme)
+theorem principalDivisorPushforward_mul (V : X.IdealSheafData) (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     (g h : (rationalFunctions V.subscheme)ˣ) :
     principalDivisorPushforward C p V hV (g * h) =
       principalDivisorPushforward C p V hV g + principalDivisorPushforward C p V hV h := by
@@ -171,7 +171,7 @@ whose generic point is `x` is the residue field of `X` at `x`: the rational func
 integral scheme are the residue field at its generic point, and a closed immersion identifies the
 residue field at a point of the subscheme with the one at its image. -/
 def rationalFunctionsEquivResidueFieldOfGenericPoint (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme) {x : X} (hx : genericPointOf W hW = x) :
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme) {x : X} (hx : genericPointOf W hW = x) :
     rationalFunctions W.subscheme ≃+* X.residueField x :=
   letI := hW
   ((rationalFunctionsEquivResidueField W.subscheme).val.trans
@@ -182,7 +182,7 @@ def rationalFunctionsEquivResidueFieldOfGenericPoint (W : X.IdealSheafData)
 /-- **Stacks 01RV.** The nonzero rational functions on an integral closed subscheme `W` of `X`
 whose generic point is `x` are the units of the residue field of `X` at `x`. -/
 def rationalFunctionUnitsEquivOfGenericPoint (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme) {x : X} (hx : genericPointOf W hW = x) :
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme) {x : X} (hx : genericPointOf W hW = x) :
     (rationalFunctions W.subscheme)ˣ ≃* (X.residueField x)ˣ :=
   Units.mapEquiv (rationalFunctionsEquivResidueFieldOfGenericPoint W hW hx).toMulEquiv
 
@@ -221,7 +221,7 @@ theorem integralComponentFunction_mul (x : X) (u v : (X.residueField x)ˣ) :
 /-- **Stacks 0GU3.** The group of locally finite families of degree-one Milnor K-classes at the
 points of relative dimension `k + 1`: the source of the divisor differential. -/
 abbrev PointwiseKOneGroup (k : ℤ) : Type u :=
-  ↥(locallyFiniteDirectSum X (pointsOfDimension C p (k + 1))
+  ↥(AlgebraicGeometry.locallyFiniteDirectSum X (pointsOfDimension C p (k + 1))
     fun x ↦ MilnorKTheory (X.residueField x.val) 1)
 
 /-- The nonzero rational function on `closure {x}` attached to the degree-one Milnor K-class of a
@@ -409,7 +409,7 @@ value there. -/
 theorem principalDivisorFamilyCoefficient_eq_of_genericPointOf (k : ℤ)
     (a : PointwiseKOneGroup C p k)
     (W : {x : pointsOfDimension C p (k + 1) // a.val x ≠ 0} → X.IdealSheafData)
-    (hW : ∀ j, IsIntegral (W j).subscheme)
+    (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hGeneric : ∀ j, genericPointOf (W j) (hW j) = j.val.val)
     (g : ∀ j, (rationalFunctions (W j).subscheme)ˣ)
     (hCompat : ∀ j, rationalFunctionUnitsEquivOfGenericPoint (W j) (hW j) (hGeneric j) (g j) =
@@ -444,7 +444,7 @@ def IsPointwiseDivisorDifferential (k : ℤ)
     (d : PointwiseKOneGroup C p k →+ PointwiseCycleGroup C p k) : Prop :=
   ∀ (a : PointwiseKOneGroup C p k)
     (W : {x : pointsOfDimension C p (k + 1) // a.val x ≠ 0} → X.IdealSheafData)
-    (hW : ∀ j, IsIntegral (W j).subscheme)
+    (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hGeneric : ∀ j, genericPointOf (W j) (hW j) = j.val.val)
     (g : ∀ j, (rationalFunctions (W j).subscheme)ˣ),
     (∀ j, rationalFunctionUnitsEquivOfGenericPoint (W j) (hW j) (hGeneric j) (g j) =

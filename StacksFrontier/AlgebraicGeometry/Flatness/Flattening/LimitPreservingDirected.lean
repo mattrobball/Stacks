@@ -31,23 +31,25 @@ from (Stacks 04AK), be proved from them.
 * [Stacks Project, Tag 0032](https://stacks.math.columbia.edu/tag/0032)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w z z'
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Limit preservation is tested on directed inverse systems.** A presheaf which turns every
 inverse system of affine schemes indexed by the opposite of a directed partially ordered set, with
 affine limit, into a colimit of sets is limit preserving in the sense of Stacks 049J, part (1),
 for all small cofiltered index categories. -/
-theorem limitPreserving_of_directed {C : Type z} [Category.{z'} C] (toScheme : C ⥤ Scheme.{u})
+theorem limitPreserving_of_directed {C : Type z} [Category.{z'} C] (toScheme : C ⥤ AlgebraicGeometry.Scheme.{u})
     (F : Cᵒᵖ ⥤ Type v)
     (h : ∀ (Λ : Type w) [PartialOrder Λ] [IsDirected Λ (· ≤ ·)] [Nonempty Λ] (D : Λᵒᵖ ⥤ C)
-      (c : Cone D), IsLimit (toScheme.mapCone c) → (∀ i, IsAffine (toScheme.obj (D.obj i))) →
-        IsAffine (toScheme.obj c.pt) → Nonempty (IsColimit (F.mapCocone c.op))) :
+      (c : Cone D), IsLimit (toScheme.mapCone c) → (∀ i, AlgebraicGeometry.IsAffine (toScheme.obj (D.obj i))) →
+        AlgebraicGeometry.IsAffine (toScheme.obj c.pt) → Nonempty (IsColimit (F.mapCocone c.op))) :
     LimitPreserving.{u, v, w, w} toScheme F := by
   intro I _ _ D c hc hD hpt
   obtain ⟨α, _, _, _, G, _⟩ := IsFiltered.exists_directed Iᵒᵖ
@@ -60,13 +62,13 @@ theorem limitPreserving_of_directed {C : Type z} [Category.{z'} C] (toScheme : C
 presheaves on the big fppf site of `S` is relatively limit preserving (Stacks 049J, part (2)) as
 soon as, over every section of its target, the presheaf of lifts turns every directed inverse
 system of affine schemes with affine limit into a colimit of sets. -/
-theorem relativelyLimitPreserving_of_directed (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem relativelyLimitPreserving_of_directed (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v} (a : F ⟶ G)
     (h : ∀ (X : BigFppfOver B S hS) (y : G.obj (Opposite.op X)) (Λ : Type w) [PartialOrder Λ]
       [IsDirected Λ (· ≤ ·)] [Nonempty Λ] (D : Λᵒᵖ ⥤ Over X) (c : Cone D),
       IsLimit ((Over.forget X ⋙ BigFppfOver.toScheme B S hS).mapCone c) →
-      (∀ i, IsAffine ((Over.forget X ⋙ BigFppfOver.toScheme B S hS).obj (D.obj i))) →
-      IsAffine ((Over.forget X ⋙ BigFppfOver.toScheme B S hS).obj c.pt) →
+      (∀ i, AlgebraicGeometry.IsAffine ((Over.forget X ⋙ BigFppfOver.toScheme B S hS).obj (D.obj i))) →
+      AlgebraicGeometry.IsAffine ((Over.forget X ⋙ BigFppfOver.toScheme B S hS).obj c.pt) →
       Nonempty (IsColimit ((sectionFiber B S hS a X y).mapCocone c.op))) :
     RelativelyLimitPreserving.{u, v, w, w} B S hS a :=
   fun X y => limitPreserving_of_directed _ _ (h X y)
@@ -74,3 +76,4 @@ theorem relativelyLimitPreserving_of_directed (B : BigFppfSite.{u}) (S : Scheme.
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -22,13 +22,15 @@ the two structure maps.  So `g` is 2-isomorphic to `(f_small, f_small^♯)`.
 * [Stacks Project, Tag 04I6](https://stacks.math.columbia.edu/tag/04I6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Limits
+open _root_.CategoryTheory Opposite Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The pullback of global functions along the base-change projection is natural. -/
 theorem smallEtaleRestrict_baseChangeRingHom {B : BigEtaleSite.{u}} {X Y : B.Scheme} (f : X ⟶ Y)
@@ -51,17 +53,17 @@ theorem sheaf_hom_ext_goodChart {B : BigEtaleSite.{u}} {Y : B.Scheme}
 
 /-- The section-ring identification `smallEtaleSectionRingEquiv` and the Yoneda identification of
 sections of the structure sheaf send a function `b` on `U` to the same morphism `h_U ⟶ 𝒪`. -/
-theorem smallEtaleSectionRingEquiv_symm_eq_yonedaEquiv_symm {B : BigEtaleSite.{u}} {S : Scheme.{u}}
+theorem smallEtaleSectionRingEquiv_symm_eq_yonedaEquiv_symm {B : BigEtaleSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S}
     (U : SmallEtale B S hS) (b : ↥Γ((SmallEtale.toScheme B S hS).obj U, ⊤)) :
     (smallEtaleSectionRingEquiv B S hS U).symm b =
       ((SmallEtale.topology B S hS).yonedaEquiv
-        (F := Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS)) (X := U)).symm b := by
+        (F := CategoryTheory.Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS)) (X := U)).symm b := by
   apply (smallEtaleSectionRingEquiv B S hS U).injective
   rw [RingEquiv.apply_symm_apply]
   exact (Equiv.apply_symm_apply
     ((SmallEtale.topology B S hS).yonedaEquiv
-      (F := Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS)) (X := U)) b).symm
+      (F := CategoryTheory.Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS)) (X := U)) b).symm
 
 section Assembly
 
@@ -88,12 +90,12 @@ theorem exists_goodComparison (V' : SmallEtale B Y.obj Y.property)
               (baseChangeRingHom (glueHom g) V' b)) → φ = χ := by
   obtain ⟨haff, V, ⟨k⟩⟩ := hV'
   have := haff
-  have : Etale ((SmallEtale.toScheme B Y.obj Y.property).map k ≫ (V : Y.obj.Opens).ι) := by
+  have : AlgebraicGeometry.Etale ((SmallEtale.toScheme B Y.obj Y.property).map k ≫ (V : Y.obj.Opens).ι) := by
     rw [← smallEtaleMap_eq_comp k]
     exact V'.property
-  have : Etale ((SmallEtale.toScheme B Y.obj Y.property).map k) :=
-    MorphismProperty.of_postcomp (W := @Etale) (W' := @Etale) _ (V : Y.obj.Opens).ι
-      (inferInstanceAs (Etale (V : Y.obj.Opens).ι)) ‹_›
+  have : AlgebraicGeometry.Etale ((SmallEtale.toScheme B Y.obj Y.property).map k) :=
+    MorphismProperty.of_postcomp (W := @AlgebraicGeometry.Etale) (W' := @AlgebraicGeometry.Etale) _ (V : Y.obj.Opens).ι
+      (inferInstanceAs (AlgebraicGeometry.Etale (V : Y.obj.Opens).ι)) ‹_›
   obtain ⟨n, P, ⟨pres⟩, hEt⟩ :=
     Stacks.EtaleCohomology.exists_standardPresentationOver
       ((SmallEtale.toScheme B Y.obj Y.property).map k)
@@ -358,3 +360,4 @@ theorem existsUnique_schemeHom_twoIso_smallEtaleRingedToposHom (B : BigEtaleSite
 end AlgebraicGeometry
 
 end
+end Stacks

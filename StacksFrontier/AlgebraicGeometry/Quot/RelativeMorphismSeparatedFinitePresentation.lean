@@ -24,15 +24,17 @@ locally of finite presentation by Stacks 0D1C
 * [Stacks Project, Tag 0D1C](https://stacks.math.columbia.edu/tag/0D1C)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Z X Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {z : Z ⟶ Q} {x : X ⟶ Q}
     (hZ : IsAlgebraicSpace B S hS Z) (hX : IsAlgebraicSpace B S hS X)
     (hQ : IsAlgebraicSpace B S hS Q)
@@ -52,3 +54,4 @@ theorem isSeparated_and_isLocallyOfFinitePresentation_relativeHomProjection
 end AlgebraicGeometry.Space
 
 end
+end Stacks

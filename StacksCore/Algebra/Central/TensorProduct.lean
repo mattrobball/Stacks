@@ -17,9 +17,10 @@ Stacks tag 0753.
 
 @[expose] public section
 
+namespace Stacks
 variable {k A A' : Type*} [Field k] [Ring A] [Ring A'] [Algebra k A] [Algebra k A']
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 lemma Subtype.val_surjective {α : Type*} {p : α → Prop} (hp : ∀ a, p a) :
     Function.Surjective (Subtype.val : Subtype p → α) :=
@@ -51,8 +52,8 @@ instance Algebra.IsCentral.baseChange (L : Type*) [Field L] [Algebra k L] [Algeb
     | tmul x y =>
       obtain ⟨r, hr⟩ := (Algebra.IsCentral.center_eq_bot k A).le y.property
       use r • x.val
-      simp only [AlgHom.toRingHom_eq_coe, toRingHom_ofId] at hr
-      simp [-TensorProduct.tmul_smul, TensorProduct.smul_tmul, ← algebraMap_eq_smul_one, hr]
+      simp only [AlgHom.toRingHom_eq_coe, _root_.Algebra.toRingHom_ofId] at hr
+      simp [-TensorProduct.tmul_smul, TensorProduct.smul_tmul, ← _root_.Algebra.algebraMap_eq_smul_one, hr]
     | add x y h1 h2 => rw [map_add]; exact add_mem h1 h2
 
 /-- Centrality descends along a field base change: if `L ⊗[k] A` is a central `L`-algebra
@@ -81,8 +82,9 @@ theorem Algebra.IsCentral.of_baseChange (L : Type*) [Field L] [Algebra k L]
       (LinearMap.ker_eq_bot.mpr (FaithfulSMul.algebraMap_injective k L))
     have hg1 : g 1 = 1 := by simpa using LinearMap.congr_fun hg 1
     refine Algebra.mem_bot.mpr ⟨g c, ?_⟩
-    have h2 := congrArg (fun x => TensorProduct.lid k A (LinearMap.rTensor A g x)) hc
+    have h2 := congrArg (fun x => _root_.Algebra.TensorProduct.lid k A (LinearMap.rTensor A g x)) hc
     simp only [Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_self,
-      RingHom.id_apply, LinearMap.rTensor_tmul, TensorProduct.lid_tmul, hg1, one_smul] at h2
+      RingHom.id_apply, LinearMap.rTensor_tmul, _root_.Algebra.TensorProduct.lid_tmul, hg1, one_smul] at h2
     rw [Algebra.algebraMap_eq_smul_one]
     exact h2
+end Stacks

@@ -31,13 +31,15 @@ subspace of `P`
 * [Stacks Project, Tag 085L](https://stacks.math.columbia.edu/tag/085L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Space.C1359Bridge
+open scoped _root_.AlgebraicGeometry
 
 variable (s : RelativeProjSituation.{u, u})
   (Px : Presentation s.site s.base s.containsBase s.space.obj s.space.property)
@@ -74,3 +76,4 @@ theorem exists_iso_quotientProjHom_psiKernelGradedIdeal
 end AlgebraicGeometry.Space.C1359Bridge
 
 end
+end Stacks

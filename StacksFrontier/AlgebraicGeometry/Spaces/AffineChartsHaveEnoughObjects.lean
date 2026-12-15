@@ -54,15 +54,17 @@ is the index-universe form of one step of its proof, not a clause of the tag.
 * [Stacks Project, Tag 090L](https://stacks.math.columbia.edu/tag/090L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w w' u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- The étale chart of `F` obtained by composing an étale morphism `Y ⟶ T` of the big fppf site
@@ -146,7 +148,7 @@ sieve contained in it: each member of the chosen family is isomorphic over `T` t
 affine open cover, and `AlgebraicGeometry.Space.chartFamily_factor` lifts that isomorphism to the
 charts. -/
 theorem hasEnoughObjects_isAffineChart :
-    (SmallEtale.topology B S hS F).HasEnoughObjects (IsAffineChart B S hS F) := by
+    (CategoryTheory.GrothendieckTopology.HasEnoughObjects (SmallEtale.topology B S hS F) (IsAffineChart B S hS F)) := by
   intro X
   let T : B.Schemes := (SmallEtale.toSchemes B S hS F).obj X
   let A := (B.inclusion.obj T).affineOpenCover
@@ -170,25 +172,25 @@ theorem hasEnoughObjects_isAffineChart :
   -- its members are affine charts
   have haff : ∀ j, IsAffineChart B S hS F (Ea.X j) := by
     intro j
-    change IsAffine (A.openCover.X j)
-    exact Scheme.isAffine_affineOpenCover _ A j
+    change AlgebraicGeometry.IsAffine (A.openCover.X j)
+    exact AlgebraicGeometry.Scheme.isAffine_affineOpenCover _ A j
   -- the same family at index universe `u + 1`, as an open cover of `T`
   let Ul : (B.inclusion.obj T).OpenCover.{u + 1} :=
     { I₀ := ULift.{u + 1, u} A.I₀
       X i := A.openCover.X i.down
       f i := A.openCover.f i.down
       mem₀ := by
-        rw [Scheme.presieve₀_mem_precoverage_iff]
+        rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
         refine ⟨fun x => ?_, fun i => A.openCover.map_prop i.down⟩
         obtain ⟨i, y, hy⟩ := A.openCover.exists_eq x
         exact ⟨ULift.up i, y, hy⟩ }
   obtain ⟨V, hV, hEq⟩ :=
     exists_etaleCovering_tautologicallyEquivalent B T Ul.toPreZeroHypercover
-      (Scheme.precoverage_mono (P := @AlgebraicGeometry.IsOpenImmersion) (Q := @Etale)
+      (AlgebraicGeometry.Scheme.precoverage_mono (P := @AlgebraicGeometry.IsOpenImmersion) (Q := @AlgebraicGeometry.Etale)
         (fun _ _ f _ => inferInstance) (B.inclusion.obj T) Ul.mem₀)
       (fun i => Scheme.size_lt_of_isOpenImmersion (Ul.f i) T.property)
   have hetaleV : ∀ i, AlgebraicGeometry.Etale (B.inclusion.map (V.f i)) := fun i => by
-    have h := (Scheme.presieve₀_mem_precoverage_iff (V.map B.inclusion)).mp hV.2
+    have h := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (V.map B.inclusion)).mp hV.2
     exact h.2 i
   let Ev := chartFamily B S hS F (fun i => V.X i) (fun i => V.f i) hetaleV
   -- the chosen family is a covering family of charts
@@ -219,3 +221,4 @@ theorem hasEnoughObjects_isAffineChart :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

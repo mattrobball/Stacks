@@ -24,11 +24,13 @@ two say the same thing.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
-variable {𝒮 : Type u₁} {𝒳 : Type u₂} [Category.{v₁} 𝒮] [Category.{v₂} 𝒳]
+variable {𝒮 : Type u₁} {𝒳 : Type u₂} [CategoryTheory.Category.{v₁} 𝒮] [CategoryTheory.Category.{v₂} 𝒳]
 
 /-- **Stacks 04SA.** A functor `p : 𝒳 ⥤ 𝒮` is fibred in setoids if and only if it is fibred in
 groupoids (Stacks `003T`) and every fibre category `p.Fiber S` is a setoid in the sense of Stacks
@@ -36,11 +38,11 @@ groupoids (Stacks `003T`) and every fibre category `p.Fiber S` is a setoid in th
 @[stacks 04SA "Stacks' definition verbatim: fibred in groupoids, and every fibre category is a \
 setoid (`IsSetoidCategory`, Stacks 02XZ)."]
 theorem isFiberedInSetoids_iff (p : 𝒳 ⥤ 𝒮) :
-    p.IsFiberedInSetoids ↔
-      p.IsFiberedInGroupoids ∧ ∀ S : 𝒮, IsSetoidCategory (p.Fiber S) := by
+    (IsFiberedInSetoids p) ↔
+      (IsFiberedInGroupoids p) ∧ ∀ S : 𝒮, IsSetoidCategory (p.Fiber S) := by
   refine ⟨fun hp ↦ ⟨hp.isFiberedInGroupoids, fun S ↦ ⟨fun f ↦ ?_, fun X f ↦ ?_⟩⟩, ?_⟩
   · have := hp.isFiberedInGroupoids.fiber_isGroupoid S
-    exact IsGroupoid.all_isIso f
+    exact CategoryTheory.IsGroupoid.all_isIso f
   · have := hp.fiber_isThin S X X
     exact Subsingleton.elim _ _
   · rintro ⟨hg, hs⟩
@@ -50,3 +52,4 @@ theorem isFiberedInSetoids_iff (p : 𝒳 ⥤ 𝒮) :
     simpa using congrArg (· ≫ g) h
 
 end CategoryTheory.Functor
+end Stacks

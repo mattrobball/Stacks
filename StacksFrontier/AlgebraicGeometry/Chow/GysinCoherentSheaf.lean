@@ -93,12 +93,12 @@ universe u
 
 namespace Stacks.Chow
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe v w
-open CategoryTheory.Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 private lemma length_tensor_eq_length_quotSMulTop
     {R S M : Type*} [CommRing R] [CommRing S] [Algebra R S]
     [AddCommGroup M] [Module R M]
@@ -142,7 +142,7 @@ private lemma not_smulRegular_of_mem_maximalIdeal_of_finiteLength
     (hreg : IsSMulRegular M a) : False := by
   let := hfg
   have hfin := isFiniteLength_iff_isNoetherian_isArtinian.mp hM
-  let : IsNoetherian R M := hfin.1
+  let : _root_.IsNoetherian R M := hfin.1
   let : IsArtinian R M := hfin.2
   let f : M →ₗ[R] M := LinearMap.lsmul R M a
   have hlen : Module.length R f.range = Module.length R M :=
@@ -305,7 +305,7 @@ private lemma smulRegular_of_lTensor_injective
   have hmn'' := congrArg (TensorProduct.rid A M) hmn'
   simpa using hmn''
 
-open CategoryTheory.Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 /-! ### The frame coordinate of a section as a nonzerodivisor on a stalk
 
@@ -651,7 +651,7 @@ private lemma length_quotSMulTop_eq_sum_of_regular_of_finiteLength_quotient
 
 private lemma relativeDimension_le_of_mem_support
     (C : ChowSituation.{u}) {X : Scheme.{u}}
-    (p : X ⟶ C.S) [LocallyOfFiniteType p] (F : X.Modules) [F.IsCoherent]
+    (p : X ⟶ C.S) [LocallyOfFiniteType p] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (x : X) (hx : x ∈ SheafOfModules.supp F) :
     (relativeDimension C.dimensionFunction p x : EInt) ≤
       schemeDeltaDimension C
@@ -666,7 +666,7 @@ private lemma relativeDimension_le_of_mem_support
 delta-dimension at most `k + 1`. -/
 private lemma relativeDimension_le_succ_of_mem_support
     (C : ChowSituation.{u}) {X : Scheme.{u}}
-    (p : X ⟶ C.S) [LocallyOfFiniteType p] (k : ℤ) (F : X.Modules) [F.IsCoherent]
+    (p : X ⟶ C.S) [LocallyOfFiniteType p] (k : ℤ) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hF : schemeDeltaDimension C
       ((reducedSupport F).subschemeι ≫ p) ≤
         ((k + 1 : ℤ) : EInt))
@@ -678,7 +678,7 @@ private lemma relativeDimension_le_succ_of_mem_support
 /-- A point where the cycle of a coherent sheaf has nonzero coefficient lies in its support. -/
 private lemma mem_supp_of_cycleAssociatedToCoherentSheaf_ne_zero
     (C : ChowSituation.{u}) {X : Scheme.{u}}
-    (p : X ⟶ C.S) [LocallyOfFiniteType p] (k : ℤ) (F : X.Modules) [F.IsCoherent]
+    (p : X ⟶ C.S) [LocallyOfFiniteType p] (k : ℤ) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hF : schemeDeltaDimension C
       ((reducedSupport F).subschemeι ≫ p) ≤
         ((k + 1 : ℤ) : EInt))
@@ -692,8 +692,8 @@ private lemma mem_supp_of_cycleAssociatedToCoherentSheaf_ne_zero
 private lemma dimension_pullback_support_le_of_avoid
     (C : ChowSituation.{u}) {X Y : Scheme.{u}}
     (p : X ⟶ C.S) [LocallyOfFiniteType p] (i : Y ⟶ X) [IsClosedImmersion i]
-    (F : X.Modules) [F.IsCoherent]
-    (G : Y.Modules) [G.IsCoherent] (k : ℤ)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    (G : Y.Modules) [(Root.SheafOfModules.IsCoherent G)] (k : ℤ)
     (hG : SheafOfModules.supp G ⊆ i ⁻¹' SheafOfModules.supp F)
     (hF : schemeDeltaDimension C
       ((reducedSupport F).subschemeι ≫ p) ≤
@@ -728,7 +728,7 @@ private lemma not_mem_zeroScheme_support_of_top_dimension
     (p : X ⟶ C.S) [LocallyOfFiniteType p] (k : ℤ)
     (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
-    (s : L.sections) (F : X.Modules) [F.IsCoherent]
+    (s : L.sections) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hF : schemeDeltaDimension C
       ((reducedSupport F).subschemeι ≫ p) ≤
         ((k + 1 : ℤ) : EInt))
@@ -744,14 +744,14 @@ private lemma not_mem_zeroScheme_support_of_top_dimension
   intro hxD
   obtain ⟨Z, hZ⟩ := isGenericPoint_component_supp_of_relativeDimension_eq
     C p F (k + 1) x hF hx hδ
-  let : F.IsFiniteType := (inferInstance : F.IsCoherent).isFiniteType
+  let : F.IsFiniteType := (inferInstance : (Root.SheafOfModules.IsCoherent F)).isFiniteType
   have hfg : Module.Finite (X.presheaf.stalk x) (F.presheaf.stalk x) :=
-    _root_.SheafOfModules.finite_stalk X.sheaf F x
+    Stacks.SheafOfModules.finite_stalk X.sheaf F x
   let := hfg
   have hlength := isFiniteLength_stalk_of_isGenericPoint_component_supp F Z x hZ
   let : Nontrivial (F.presheaf.stalk x) :=
     (nontrivial_iff_exists_ne (0 : F.presheaf.stalk x)).mpr hx
-  let : IsNoetherian (X.presheaf.stalk x) (F.presheaf.stalk x) :=
+  let : _root_.IsNoetherian (X.presheaf.stalk x) (F.presheaf.stalk x) :=
     (isFiniteLength_iff_isNoetherian_isArtinian.mp hlength).1
   obtain ⟨U, eU, _, hxU, _⟩ := exists_affine_frame_subset X L x ⊤ trivial
   exact not_smulRegular_of_mem_maximalIdeal_of_finiteLength hfg hlength
@@ -763,12 +763,12 @@ attribute [local instance] Classical.propDecidable
 private lemma intersection_cycle_nonzero_mem_pullback_support
     (C : ChowSituation.{u}) {X : Scheme.{u}}
     (p : X ⟶ C.S) [LocallyOfFiniteType p] (k : ℤ)
-    (D : X.IdealSheafData) (F : X.Modules) [F.IsCoherent]
+    (D : X.IdealSheafData) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (y : X) (hy : y ∈ SheafOfModules.supp F) (x : D.subscheme)
     (h : (cycleAssociatedToClosedSubscheme C (D.subschemeι ≫ p)
       (((reducedPointClosure y).comap D.subschemeι).subschemeι) k).val x ≠ 0) :
     x ∈ SheafOfModules.supp ((Scheme.Modules.pullback D.subschemeι).obj F) := by
-  let : F.IsFiniteType := (inferInstance : F.IsCoherent).isFiniteType
+  let : F.IsFiniteType := (inferInstance : (Root.SheafOfModules.IsCoherent F)).isFiniteType
   have hx := closedSubscheme_cycle_nonzero_mem_support C (D.subschemeι ≫ p)
     (((reducedPointClosure y).comap D.subschemeι).subschemeι) k x h
   rw [Scheme.IdealSheafData.range_subschemeι] at hx
@@ -786,7 +786,7 @@ private lemma gysin_coherent_cycle_representative
     (p : X ⟶ C.S) [LocallyOfFiniteType p] (k : ℤ)
     (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
-    (s : L.sections) (F : X.Modules) [F.IsCoherent]
+    (s : L.sections) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hF : schemeDeltaDimension C
       ((reducedSupport F).subschemeι ≫ p) ≤
         ((k + 1 : ℤ) : EInt))
@@ -854,20 +854,20 @@ private lemma length_stalk_fromSpecStalk_eq_length_localized
   have : IsLocalization.AtPrime (X.presheaf.stalk (X.fromSpecStalk z q))
       (hU.primeIdealOf ⟨X.fromSpecStalk z q, hyU⟩).asIdeal :=
     hU.isLocalization_stalk ⟨X.fromSpecStalk z q, hyU⟩
-  let : Module Γ(X, U) (F.presheaf.stalk z) := affineStalkModule F U z hzU
+  let : Module Γ(X, U) (F.presheaf.stalk z) := AlgebraicGeometry.affineStalkModule F U z hzU
   let : Module Γ(X, U) (F.presheaf.stalk (X.fromSpecStalk z q)) :=
-    affineStalkModule F U (X.fromSpecStalk z q) hyU
+    AlgebraicGeometry.affineStalkModule F U (X.fromSpecStalk z q) hyU
   have : IsScalarTower Γ(X, U) (X.presheaf.stalk z) (F.presheaf.stalk z) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   have : IsScalarTower Γ(X, U) (X.presheaf.stalk (X.fromSpecStalk z q))
       (F.presheaf.stalk (X.fromSpecStalk z q)) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   have hz' : IsLocalizedModule (hU.primeIdealOf ⟨z, hzU⟩).asIdeal.primeCompl
-      (affineGerm F U z hzU) := affineGerm_isLocalized F U hU z hzU
+      (AlgebraicGeometry.affineGerm F U z hzU) := AlgebraicGeometry.affineGerm_isLocalized F U hU z hzU
   have hy' : IsLocalizedModule
       (hU.primeIdealOf ⟨X.fromSpecStalk z q, hyU⟩).asIdeal.primeCompl
-      (affineGerm F U (X.fromSpecStalk z q) hyU) :=
-    affineGerm_isLocalized F U hU (X.fromSpecStalk z q) hyU
+      (AlgebraicGeometry.affineGerm F U (X.fromSpecStalk z q) hyU) :=
+    AlgebraicGeometry.affineGerm_isLocalized F U hU (X.fromSpecStalk z q) hyU
   have hpy : (hU.primeIdealOf ⟨X.fromSpecStalk z q, hyU⟩).asIdeal =
       Ideal.comap (algebraMap Γ(X, U) (X.presheaf.stalk z)) q.asIdeal :=
     primeIdealOf_fromSpecStalk hU z hzU q hyU
@@ -879,10 +879,10 @@ private lemma length_stalk_fromSpecStalk_eq_length_localized
     rw [hpy]
     rfl
   exact length_eq_of_localized_at_prime (hU.primeIdealOf ⟨z, hzU⟩).asIdeal.primeCompl
-    (affineGerm F U z hzU) q.asIdeal
+    (AlgebraicGeometry.affineGerm F U z hzU) q.asIdeal
     (LocalizedModule.mkLinearMap q.asIdeal.primeCompl (F.presheaf.stalk z))
     (hU.primeIdealOf ⟨X.fromSpecStalk z q, hyU⟩).asIdeal.primeCompl hT
-    (affineGerm F U (X.fromSpecStalk z q) hyU)
+    (AlgebraicGeometry.affineGerm F U (X.fromSpecStalk z q) hyU)
 
 /- A point of the fibre of `Scheme.fromSpecStalk` at `z` lies in the support of `F`
 exactly when the corresponding prime lies in the support of the stalk of `F` at `z`. -/
@@ -911,7 +911,7 @@ dimension `k` has relative dimension `k + 1`, as the support has dimension at mo
 private lemma relativeDimension_eq_succ_of_specializes
     (C : ChowSituation.{u}) {X : Scheme.{u}}
     (p : X ⟶ C.S) [LocallyOfFiniteType p] (k : ℤ)
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hF : schemeDeltaDimension C
       ((reducedSupport F).subschemeι ≫ p) ≤
         ((k + 1 : ℤ) : EInt))
@@ -929,7 +929,7 @@ at `z` at the corresponding prime. -/
 private lemma cycleAssociatedToCoherentSheaf_fromSpecStalk
     (C : ChowSituation.{u}) {X : Scheme.{u}}
     (p : X ⟶ C.S) [LocallyOfFiniteType p] (k : ℤ)
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hF : schemeDeltaDimension C
       ((reducedSupport F).subschemeι ≫ p) ≤
         ((k + 1 : ℤ) : EInt))
@@ -969,7 +969,7 @@ indexings correspond under `Scheme.fromSpecStalk`. -/
 private lemma gysin_sum_eq_sum_minimalSupport
     (C : ChowSituation.{u}) {X : Scheme.{u}} [IsLocallyNoetherian X]
     (p : X ⟶ C.S) [LocallyOfFiniteType p] (k : ℤ)
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hF : schemeDeltaDimension C
       ((reducedSupport F).subschemeι ≫ p) ≤
         ((k + 1 : ℤ) : EInt))
@@ -999,10 +999,10 @@ private lemma gysin_sum_eq_sum_minimalSupport
               (F.presheaf.stalk (D.subschemeι x)))).toNat : ℤ)) := by
   classical
   let : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
-  let : F.IsFiniteType := (inferInstance : F.IsCoherent).isFiniteType
+  let : F.IsFiniteType := (inferInstance : (Root.SheafOfModules.IsCoherent F)).isFiniteType
   let : Module.Finite (X.presheaf.stalk (D.subschemeι x))
       (F.presheaf.stalk (D.subschemeι x)) :=
-        _root_.SheafOfModules.finite_stalk X.sheaf F (D.subschemeι x)
+        Stacks.SheafOfModules.finite_stalk X.sheaf F (D.subschemeι x)
   have hzrel : relativeDimension C.dimensionFunction p (D.subschemeι x) = k := by
     rw [← relativeDimension_comp_closedImmersion C.dimensionFunction D.subschemeι p x]
     exact hδ
@@ -1126,7 +1126,7 @@ theorem schemeDeltaDimension_pullback_support_le_of_mono_section
     (p : X ⟶ C.S) [LocallyOfFiniteType p] (k : ℤ)
     (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
-    (s : L.sections) (F : X.Modules) [F.IsCoherent]
+    (s : L.sections) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hF : schemeDeltaDimension C
       ((reducedSupport F).subschemeι ≫ p) ≤
         ((k + 1 : ℤ) : EInt))
@@ -1147,12 +1147,12 @@ theorem schemeDeltaDimension_pullback_support_le_of_mono_section
         (Stacks.Divisors.zeroScheme X L (s.eval (.op ⊤))).subschemeι ≫ p) ≤ (k : EInt) := by
   classical
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian p
-  let : F.IsFiniteType := (inferInstance : F.IsCoherent).isFiniteType
+  let : F.IsFiniteType := (inferInstance : (Root.SheafOfModules.IsCoherent F)).isFiniteType
   let D := Stacks.Divisors.zeroScheme X L (s.eval (.op ⊤))
   let G := (Scheme.Modules.pullback D.subschemeι).obj F
   let : IsLocallyNoetherian D.subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian (D.subschemeι ≫ p)
-  let : G.IsCoherent := AlgebraicGeometry.isCoherent_pullback D.subschemeι F
+  let : (Root.SheafOfModules.IsCoherent G) := AlgebraicGeometry.isCoherent_pullback D.subschemeι F
   apply dimension_pullback_support_le_of_avoid C p D.subschemeι F G k
     (le_of_eq (SheafOfModules.supp_pullback D.subschemeι F)) hF
   intro x hx hδ hxD
@@ -1169,7 +1169,7 @@ theorem gysinHomomorphismOfInvertible_cycleAssociatedToCoherentSheaf
     (p : X ⟶ C.S) [LocallyOfFiniteType p] (k : ℤ)
     (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
-    (s : L.sections) (F : X.Modules) [F.IsCoherent]
+    (s : L.sections) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hF : schemeDeltaDimension C
       ((reducedSupport F).subschemeι ≫ p) ≤
         ((k + 1 : ℤ) : EInt))
@@ -1210,7 +1210,7 @@ theorem gysinHomomorphismOfInvertible_cycleAssociatedToCoherentSheaf
     · rw [ite_eq_left ⟨hxG, hd⟩]
       let : IsLocallyNoetherian D.subscheme :=
         LocallyOfFiniteType.isLocallyNoetherian (D.subschemeι ≫ p)
-      let : G.IsCoherent := AlgebraicGeometry.isCoherent_pullback D.subschemeι F
+      let : (Root.SheafOfModules.IsCoherent G) := AlgebraicGeometry.isCoherent_pullback D.subschemeι F
       have hbound : schemeDeltaDimension C
           ((reducedSupport G).subschemeι ≫
             D.subschemeι ≫ p) ≤ (k : EInt) := by
@@ -1226,9 +1226,9 @@ theorem gysinHomomorphismOfInvertible_cycleAssociatedToCoherentSheaf
         isFiniteLength_stalk_of_isGenericPoint_component_supp G Z x hZ
       let z := D.subschemeι x
       let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian p
-      let : F.IsFiniteType := (inferInstance : F.IsCoherent).isFiniteType
+      let : F.IsFiniteType := (inferInstance : (Root.SheafOfModules.IsCoherent F)).isFiniteType
       let : Module.Finite (X.presheaf.stalk z) (F.presheaf.stalk z) :=
-        _root_.SheafOfModules.finite_stalk X.sheaf F z
+        Stacks.SheafOfModules.finite_stalk X.sheaf F z
       obtain ⟨U, eU, _, hzU, _⟩ := exists_affine_frame_subset X L z ⊤ trivial
       let a : X.presheaf.stalk z := (X.presheaf.germ U.val z hzU).hom
         (Stacks.Divisors.frameSections X L eU

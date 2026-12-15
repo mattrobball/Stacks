@@ -41,6 +41,7 @@ than that `R → A ⧸ p` is an isomorphism, since that is all the construction 
 * [Stacks Project, Tag 0C4C](https://stacks.math.columbia.edu/tag/0C4C)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open MvPolynomial
@@ -48,6 +49,7 @@ open MvPolynomial
 universe u v
 
 namespace Algebra.Presentation
+open scoped _root_.Algebra _root_.Algebra.Presentation
 
 variable {R : Type u} {A : Type v} [CommRing R] [CommRing A] [Algebra R A]
 
@@ -75,7 +77,7 @@ theorem aeval_shiftVars {n : ℕ} (v : Fin n → A) (c : Fin n → R)
   exact DFunLike.congr_fun hcomp q
 
 /-- The generators of `P` shifted by constants still generate. -/
-theorem surjective_aeval_sub_algebraMap {n m : ℕ} (P : Presentation R A (Fin n) (Fin m))
+theorem surjective_aeval_sub_algebraMap {n m : ℕ} (P : Algebra.Presentation R A (Fin n) (Fin m))
     (c : Fin n → R) :
     Function.Surjective (aeval (R := R) fun i => P.val i - algebraMap R A (c i)) := by
   intro a
@@ -84,9 +86,9 @@ theorem surjective_aeval_sub_algebraMap {n m : ℕ} (P : Presentation R A (Fin n
 
 /-- The presentation obtained from `P` by subtracting the constants `c_i` from its generators.
 Its relations are the relations of `P` substituted along `x_i ↦ x_i + c_i`. -/
-noncomputable def shift {n m : ℕ} (P : Presentation R A (Fin n) (Fin m)) (c : Fin n → R) :
-    Presentation R A (Fin n) (Fin m) where
-  __ := Generators.ofSurjective (fun i => P.val i - algebraMap R A (c i))
+noncomputable def shift {n m : ℕ} (P : Algebra.Presentation R A (Fin n) (Fin m)) (c : Fin n → R) :
+    Algebra.Presentation R A (Fin n) (Fin m) where
+  __ := Algebra.Generators.ofSurjective (fun i => P.val i - algebraMap R A (c i))
     (surjective_aeval_sub_algebraMap P c)
   relation j := shiftVars c (P.relation j)
   span_range_relation_eq_ker := by
@@ -107,28 +109,29 @@ noncomputable def shift {n m : ℕ} (P : Presentation R A (Fin n) (Fin m)) (c : 
         rw [Ideal.mem_comap, RingHom.mem_ker]
         change aeval (R := R) (fun i => P.val i - algebraMap R A (c i)) (shiftVars c q) = 0
         rw [aeval_shiftVars, hq]
-    have hval : (Generators.ofSurjective (fun i => P.val i - algebraMap R A (c i))
+    have hval : (Algebra.Generators.ofSurjective (fun i => P.val i - algebraMap R A (c i))
         (surjective_aeval_sub_algebraMap P c)).val =
         fun i => P.val i - algebraMap R A (c i) := rfl
-    rw [Generators.ker_eq_ker_aeval_val, hval, hker, ← Generators.ker_eq_ker_aeval_val,
+    rw [Algebra.Generators.ker_eq_ker_aeval_val, hval, hker, ← Algebra.Generators.ker_eq_ker_aeval_val,
       ← P.span_range_relation_eq_ker, Ideal.map_span, ← Set.range_comp]
     rfl
 
 /-- The generators of `P.shift c` are the generators of `P` minus the constants `c_i`. -/
 @[simp]
-theorem shift_val {n m : ℕ} (P : Presentation R A (Fin n) (Fin m)) (c : Fin n → R) (i : Fin n) :
-    (P.shift c).val i = P.val i - algebraMap R A (c i) := rfl
+theorem shift_val {n m : ℕ} (P : Algebra.Presentation R A (Fin n) (Fin m)) (c : Fin n → R) (i : Fin n) :
+    ((Algebra.Presentation.shift P c)).val i = P.val i - algebraMap R A (c i) := rfl
 
 /-- **A finitely presented algebra with a rational point has a presentation centred there.** If
 every element of `A` is congruent modulo `p` to an element of `R`, then `A` has a finite
 presentation over `R` all of whose generators lie in `p`. -/
 theorem exists_centred [Algebra.FinitePresentation R A] (p : Ideal A)
     (hp : ∀ a : A, ∃ r : R, a - algebraMap R A r ∈ p) :
-    ∃ (n m : ℕ) (P : Presentation R A (Fin n) (Fin m)), ∀ i, P.val i ∈ p := by
-  obtain ⟨n, m, ⟨P⟩⟩ := Presentation.exists_presentation_fin R A
+    ∃ (n m : ℕ) (P : Algebra.Presentation R A (Fin n) (Fin m)), ∀ i, P.val i ∈ p := by
+  obtain ⟨n, m, ⟨P⟩⟩ := Algebra.Presentation.exists_presentation_fin R A
   choose c hc using fun i : Fin n => hp (P.val i)
-  exact ⟨n, m, P.shift c, fun i => hc i⟩
+  exact ⟨n, m, (Algebra.Presentation.shift P c), fun i => hc i⟩
 
 end Algebra.Presentation
 
 end
+end Stacks

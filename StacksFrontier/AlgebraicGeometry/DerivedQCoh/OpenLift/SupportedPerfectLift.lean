@@ -68,8 +68,8 @@ proof opens with "say `X = Spec A`".
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -119,8 +119,8 @@ This is `Stacks.DerivedQCoh.OpenLift.cohomologySupportedOn_compl_derivedTensor` 
 [Stacks, Tag 08EH] states its conclusion with. -/
 theorem cohomologySupportedOn_derivedTensorProduct (X : Scheme.{u}) (T : Set X) (hT : IsClosed T)
     (I E : DerivedCategory X.Modules)
-    (hE : CohomologySupportedOn X.ringCatSheaf T E) :
-    CohomologySupportedOn X.ringCatSheaf T
+    (hE : AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T E) :
+    AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T
       (((Stacks.SheafOfModules.derivedTensorProductFunctor (ringedSite X.sheaf)).obj I).obj E) := by
   have hV : ((⟨Tᶜ, hT.isOpen_compl⟩ : X.Opens) : Set X)ᶜ = T := compl_compl T
   have h := cohomologySupportedOn_compl_derivedTensor X ⟨Tᶜ, hT.isOpen_compl⟩
@@ -138,9 +138,9 @@ objects vanish vanishes. -/
 theorem cohomologySupportedOn_obj₃_of_distinguished (X : Scheme.{u}) (T : Set X)
     (hT : IsClosed T) (Tri : Triangle (DerivedCategory X.Modules))
     (hTri : Tri ∈ distTriang (DerivedCategory X.Modules))
-    (h₁ : CohomologySupportedOn X.ringCatSheaf T Tri.obj₁)
-    (h₂ : CohomologySupportedOn X.ringCatSheaf T Tri.obj₂) :
-    CohomologySupportedOn X.ringCatSheaf T Tri.obj₃ := by
+    (h₁ : AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T Tri.obj₁)
+    (h₂ : AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T Tri.obj₂) :
+    AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf T Tri.obj₃ := by
   let V : X.Opens := ⟨Tᶜ, hT.isOpen_compl⟩
   let : (derivedRestrict V.ι).IsTriangulated := isTriangulated_derivedRestrict V.ι
   have hV : ((V : X.Opens) : Set X)ᶜ = T := compl_compl T
@@ -173,9 +173,9 @@ rewriting below in one spelling. -/
 theorem exists_isPerfect_cohomologySupportedOn_cone_of_lift (T : Set (Spec A)) (hT : IsClosed T)
     (U : (Spec A).Opens) (C E₁ : DerivedCategory (Spec A).Modules)
     (hCperf : IsPerfect (X := (Spec A).toRingedSpace) C)
-    (hCsupp : CohomologySupportedOn (Spec A).ringCatSheaf T C)
+    (hCsupp : AlgebraicGeometry.CohomologySupportedOn (Spec A).ringCatSheaf T C)
     (hE₁perf : IsPerfect (X := (Spec A).toRingedSpace) E₁)
-    (hE₁supp : CohomologySupportedOn (Spec A).ringCatSheaf T E₁)
+    (hE₁supp : AlgebraicGeometry.CohomologySupportedOn (Spec A).ringCatSheaf T E₁)
     (S F : DerivedCategory U.toScheme.Modules)
     (ε : S ⊞ F ≅ (derivedRestrict U.ι).obj C) (β γ : E₁ ⟶ C)
     (hβ : IsIso ((derivedRestrict U.ι).map β))
@@ -184,7 +184,7 @@ theorem exists_isPerfect_cohomologySupportedOn_cone_of_lift (T : Set (Spec A)) (
       (derivedRestrict U.ι).map γ) :
     ∃ E : DerivedCategory (Spec A).Modules,
       IsPerfect (X := (Spec A).toRingedSpace) E ∧
-      CohomologySupportedOn (Spec A).ringCatSheaf T E ∧
+      AlgebraicGeometry.CohomologySupportedOn (Spec A).ringCatSheaf T E ∧
       Nonempty (F ⊞ F⟦(1 : ℤ)⟧ ≅ (derivedRestrict U.ι).obj E) := by
   let : (derivedRestrict U.ι).CommShift ℤ := inferInstance
   let : (derivedRestrict U.ι).IsTriangulated := isTriangulated_derivedRestrict U.ι
@@ -273,10 +273,10 @@ theorem exists_isPerfect_cohomologySupportedOn_biprod_shift_iso_restrict (T : Se
     (hT : IsClosed T) (hTc : IsCompact (Tᶜ : Set (Spec A))) (U : (Spec A).Opens)
     (hU : IsCompact (U : Set (Spec A))) (F : DerivedCategory U.toScheme.Modules)
     (hF : IsPerfect (X := U.toScheme.toRingedSpace) F)
-    (hFT : CohomologySupportedOn U.toScheme.ringCatSheaf (Subtype.val ⁻¹' T) F) :
+    (hFT : AlgebraicGeometry.CohomologySupportedOn U.toScheme.ringCatSheaf (Subtype.val ⁻¹' T) F) :
     ∃ E : DerivedCategory (Spec A).Modules,
       IsPerfect (X := (Spec A).toRingedSpace) E ∧
-      CohomologySupportedOn (Spec A).ringCatSheaf T E ∧
+      AlgebraicGeometry.CohomologySupportedOn (Spec A).ringCatSheaf T E ∧
       Nonempty (F ⊞ F⟦(1 : ℤ)⟧ ≅ (derivedRestrict U.ι).obj E) := by
   classical
   obtain ⟨C, S, hCperf, hCsupp, ⟨ε⟩⟩ :=

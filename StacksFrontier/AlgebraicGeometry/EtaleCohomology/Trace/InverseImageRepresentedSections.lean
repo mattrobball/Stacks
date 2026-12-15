@@ -58,17 +58,17 @@ universe v' u'
 object.** For a section `e` of a sheaf of sets `G` over `V`, the map `h^#_V ⟶ G` corresponding to
 `e` is an isomorphism if and only if, for every sheaf of sets `K`, the morphisms `G ⟶ K` are
 determined by, and determine arbitrarily, the image of `e`. -/
-theorem isIso_sectionEquiv_symm_iff {C : Type u'} [Category.{v'} C] (J : GrothendieckTopology C)
+theorem _root_.Stacks.CategoryTheory.Sheaf.isIso_sectionEquiv_symm_iff {C : Type u'} [Category.{v'} C] (J : GrothendieckTopology C)
     [HasWeakSheafify J (Type max u' v')] (G : Sheaf J (Type max u' v')) {V : C}
     (e : G.obj.obj (op V)) :
-    IsIso ((sectionEquiv J).symm e) ↔
+    IsIso ((Stacks.CategoryTheory.Sheaf.sectionEquiv J).symm e) ↔
       ∀ K : Sheaf J (Type max u' v'), Function.Bijective (fun φ : G ⟶ K => φ.hom.app (op V) e) := by
   rw [isIso_iff_coyoneda_map_bijective]
   have key : ∀ K : Sheaf J (Type max u' v'), (fun φ : G ⟶ K => φ.hom.app (op V) e) =
-      (sectionEquiv J) ∘ (fun φ : G ⟶ K => (sectionEquiv J).symm e ≫ φ) := by
+      (Stacks.CategoryTheory.Sheaf.sectionEquiv J) ∘ (fun φ : G ⟶ K => (Stacks.CategoryTheory.Sheaf.sectionEquiv J).symm e ≫ φ) := by
     intro K
     funext φ
-    rw [Function.comp_apply, sectionEquiv_comp, Equiv.apply_symm_apply]
+    rw [Function.comp_apply, Stacks.CategoryTheory.Sheaf.sectionEquiv_comp, Equiv.apply_symm_apply]
   exact forall_congr' fun K => by
     rw [key K]
     exact (Function.Bijective.of_comp_iff' (Equiv.bijective _) _).symm
@@ -118,8 +118,8 @@ def etaleModuleInverseImageForgetIso (F : EtaleModules.{u, 0} Λ X) :
   haveI := Stacks.ConstantSheaf.preservesSheafification_forget_moduleCat.{u, u + 1, 0, 0}
     X'.smallEtaleTopology Λ
   haveI := preservesColimitsOfShape_costructuredArrow_forget Λ g
-  (smallEtaleBaseChange g).sheafPullbackSheafComposeIso (ModuleCat.{u + 1} Λ)
-    X.smallEtaleTopology X'.smallEtaleTopology (forget (ModuleCat.{u + 1} Λ)) F
+  (CategoryTheory.Functor.sheafPullbackSheafComposeIso (smallEtaleBaseChange g) (ModuleCat.{u + 1} Λ)
+    X.smallEtaleTopology X'.smallEtaleTopology (forget (ModuleCat.{u + 1} Λ)) F)
 
 /-- Inverse image of sheaves of sets along a morphism of schemes, for the small étale sites. -/
 abbrev etaleTypeInverseImage :
@@ -137,7 +137,7 @@ unit of `g⁻¹ ⊣ g_*`. -/
 abbrev typeUnitSection (G : Sheaf X.smallEtaleTopology (Type (u + 1))) {V : X.Etale}
     (e : G.obj.obj (op V)) :
     ((etaleTypeInverseImage g).obj G).obj.obj (op ((smallEtaleBaseChange g).obj V)) :=
-  Sheaf.pushforwardSectionsEquiv (smallEtaleBaseChange g) X.smallEtaleTopology
+  CategoryTheory.Sheaf.pushforwardSectionsEquiv (smallEtaleBaseChange g) X.smallEtaleTopology
     X'.smallEtaleTopology _ V (((etaleTypeInverseImageAdj g).unit.app G).hom.app (op V) e)
 
 /-- **The pulled back section, as a map out of a sheafified representable.** For a section `e` of
@@ -146,27 +146,27 @@ pulled back by the unit of `g⁻¹ ⊣ g_*` is `g⁻¹` of the map `h^#_V ⟶ G`
 through `g⁻¹ h^#_V ≅ h^#_{g⁻¹V}`. -/
 theorem sectionEquiv_symm_typeUnit (G : Sheaf X.smallEtaleTopology (Type (u + 1))) {V : X.Etale}
     (e : G.obj.obj (op V)) :
-    (Sheaf.sectionEquiv X'.smallEtaleTopology).symm (typeUnitSection g G e) =
-      (Sheaf.sheafPullbackSheafifiedYonedaIso (smallEtaleBaseChange g) X.smallEtaleTopology
+    (CategoryTheory.Sheaf.sectionEquiv X'.smallEtaleTopology).symm (typeUnitSection g G e) =
+      (CategoryTheory.Sheaf.sheafPullbackSheafifiedYonedaIso (smallEtaleBaseChange g) X.smallEtaleTopology
           X'.smallEtaleTopology V).inv ≫
-        (etaleTypeInverseImage g).map ((Sheaf.sectionEquiv X.smallEtaleTopology).symm e) := by
+        (etaleTypeInverseImage g).map ((CategoryTheory.Sheaf.sectionEquiv X.smallEtaleTopology).symm e) := by
   refine (Equiv.symm_apply_eq _).2 ?_
-  have h := Sheaf.sheafPullbackSheafifiedYonedaIso_hom_comp (smallEtaleBaseChange g)
+  have h := CategoryTheory.Sheaf.sheafPullbackSheafifiedYonedaIso_hom_comp (smallEtaleBaseChange g)
     X.smallEtaleTopology X'.smallEtaleTopology V ((etaleTypeInverseImage g).obj G)
-    ((Sheaf.sheafPullbackSheafifiedYonedaIso (smallEtaleBaseChange g) X.smallEtaleTopology
+    ((CategoryTheory.Sheaf.sheafPullbackSheafifiedYonedaIso (smallEtaleBaseChange g) X.smallEtaleTopology
           X'.smallEtaleTopology V).inv ≫
-        (etaleTypeInverseImage g).map ((Sheaf.sectionEquiv X.smallEtaleTopology).symm e))
+        (etaleTypeInverseImage g).map ((CategoryTheory.Sheaf.sectionEquiv X.smallEtaleTopology).symm e))
   rw [Iso.hom_inv_id_assoc] at h
   refine Eq.trans ?_ h
   have h1 : (etaleTypeInverseImageAdj g).homEquiv _ _
-      ((etaleTypeInverseImage g).map ((Sheaf.sectionEquiv X.smallEtaleTopology).symm e)) =
-      (Sheaf.sectionEquiv X.smallEtaleTopology).symm e ≫
+      ((etaleTypeInverseImage g).map ((CategoryTheory.Sheaf.sectionEquiv X.smallEtaleTopology).symm e)) =
+      (CategoryTheory.Sheaf.sectionEquiv X.smallEtaleTopology).symm e ≫
         (etaleTypeInverseImageAdj g).unit.app G := by
     rw [Adjunction.homEquiv_unit]
     exact ((etaleTypeInverseImageAdj g).unit.naturality _).symm
-  change _ = Sheaf.sectionEquiv X.smallEtaleTopology ((etaleTypeInverseImageAdj g).homEquiv _ _
-    ((etaleTypeInverseImage g).map ((Sheaf.sectionEquiv X.smallEtaleTopology).symm e)))
-  rw [h1, Sheaf.sectionEquiv_comp, Equiv.apply_symm_apply]
+  change _ = CategoryTheory.Sheaf.sectionEquiv X.smallEtaleTopology ((etaleTypeInverseImageAdj g).homEquiv _ _
+    ((etaleTypeInverseImage g).map ((CategoryTheory.Sheaf.sectionEquiv X.smallEtaleTopology).symm e)))
+  rw [h1, CategoryTheory.Sheaf.sectionEquiv_comp, Equiv.apply_symm_apply]
   rfl
 
 /-- A section of a sheaf of `Λ`-modules, read as a section of its underlying sheaf of sets. -/
@@ -191,9 +191,9 @@ theorem etaleModuleInverseImageForgetIso_hom_typeUnitSection (F : EtaleModules.{
     X'.smallEtaleTopology Λ
   have := preservesColimitsOfShape_costructuredArrow_forget Λ g
   exact congrArg (fun φ => φ.hom.app (op V) ε)
-    ((smallEtaleBaseChange g).unit_comp_pushforward_map_sheafPullbackSheafComposeHom
+    ((CategoryTheory.Functor.unit_comp_pushforward_map_sheafPullbackSheafComposeHom (smallEtaleBaseChange g)
       (ModuleCat.{u + 1} Λ) X.smallEtaleTopology X'.smallEtaleTopology
-      (forget (ModuleCat.{u + 1} Λ)) F)
+      (forget (ModuleCat.{u + 1} Λ)) F))
 
 /-- **Pulling back a representing section.** If a section `ε` of a sheaf of `Λ`-modules `F` over
 `V` represents the underlying sheaf of sets, in the sense that the corresponding map
@@ -201,13 +201,13 @@ theorem etaleModuleInverseImageForgetIso_hom_typeUnitSection (F : EtaleModules.{
 represents the underlying sheaf of sets of `g⁻¹F`. -/
 theorem isIso_sectionEquiv_symm_moduleUnitSection (F : EtaleModules.{u, 0} Λ X) {V : X.Etale}
     (ε : F.obj.obj (op V))
-    (hε : IsIso ((Sheaf.sectionEquiv X.smallEtaleTopology).symm (forgetSection Λ F ε))) :
-    IsIso ((Sheaf.sectionEquiv X'.smallEtaleTopology).symm
+    (hε : IsIso ((CategoryTheory.Sheaf.sectionEquiv X.smallEtaleTopology).symm (forgetSection Λ F ε))) :
+    IsIso ((CategoryTheory.Sheaf.sectionEquiv X'.smallEtaleTopology).symm
       (forgetSection Λ _ (moduleUnitSection Λ g F ε))) := by
-  rw [← etaleModuleInverseImageForgetIso_hom_typeUnitSection, Sheaf.sectionEquiv_symm_comp,
+  rw [← etaleModuleInverseImageForgetIso_hom_typeUnitSection, CategoryTheory.Sheaf.sectionEquiv_symm_comp,
     sectionEquiv_symm_typeUnit]
   have : IsIso ((etaleTypeInverseImage g).map
-      ((Sheaf.sectionEquiv X.smallEtaleTopology).symm (forgetSection Λ F ε))) :=
+      ((CategoryTheory.Sheaf.sectionEquiv X.smallEtaleTopology).symm (forgetSection Λ F ε))) :=
     Functor.map_isIso _ _
   exact IsIso.comp_isIso' (IsIso.comp_isIso' (Iso.isIso_inv _) this) (Iso.isIso_hom _)
 
@@ -217,18 +217,18 @@ isomorphism, then every section of `G` over any `W` is the restriction of `e` al
 morphism `W ⟶ V`. -/
 theorem bijective_map_of_isIso_sectionEquiv_symm {Y : Scheme.{u}}
     (G : Sheaf Y.smallEtaleTopology (Type (u + 1))) {V : Y.Etale} (e : G.obj.obj (op V))
-    (he : IsIso ((Sheaf.sectionEquiv Y.smallEtaleTopology).symm e)) (W : Y.Etale) :
+    (he : IsIso ((CategoryTheory.Sheaf.sectionEquiv Y.smallEtaleTopology).symm e)) (W : Y.Etale) :
     Function.Bijective (fun t : W ⟶ V => G.obj.map t.op e) := by
-  set φ := (Sheaf.sectionEquiv Y.smallEtaleTopology).symm e
+  set φ := (CategoryTheory.Sheaf.sectionEquiv Y.smallEtaleTopology).symm e
   have hf : (fun t : W ⟶ V => G.obj.map t.op e) =
-      (φ.hom.app (op W)) ∘ (Sheaf.sectionEquiv Y.smallEtaleTopology) ∘
-        (Sheaf.sheafifiedYoneda Y.smallEtaleTopology).map := by
+      (φ.hom.app (op W)) ∘ (CategoryTheory.Sheaf.sectionEquiv Y.smallEtaleTopology) ∘
+        (CategoryTheory.Sheaf.sheafifiedYoneda Y.smallEtaleTopology).map := by
     funext t
-    rw [Function.comp_apply, Function.comp_apply, ← Sheaf.sectionEquiv_comp,
-      Sheaf.sectionEquiv_map_comp, Equiv.apply_symm_apply]
+    rw [Function.comp_apply, Function.comp_apply, ← CategoryTheory.Sheaf.sectionEquiv_comp,
+      CategoryTheory.Sheaf.sectionEquiv_map_comp, Equiv.apply_symm_apply]
   rw [hf]
   refine Function.Bijective.comp ?_ (Function.Bijective.comp (Equiv.bijective _)
-    ((Sheaf.fullyFaithfulSheafifiedYoneda Y.smallEtaleTopology).map_bijective W V))
+    ((CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda Y.smallEtaleTopology).map_bijective W V))
   exact (isIso_iff_bijective _).mp inferInstance
 
 /-- **Sections of the inverse image of a represented sheaf.** If a section `ε` of a sheaf of
@@ -237,7 +237,7 @@ theorem bijective_map_of_isIso_sectionEquiv_symm {Y : Scheme.{u}}
 a unique morphism `W' ⟶ g⁻¹V`. -/
 theorem bijective_map_moduleUnitSection (F : EtaleModules.{u, 0} Λ X) {V : X.Etale}
     (ε : F.obj.obj (op V))
-    (hε : IsIso ((Sheaf.sectionEquiv X.smallEtaleTopology).symm (forgetSection Λ F ε)))
+    (hε : IsIso ((CategoryTheory.Sheaf.sectionEquiv X.smallEtaleTopology).symm (forgetSection Λ F ε)))
     (W' : X'.Etale) :
     Function.Bijective (fun t : W' ⟶ (smallEtaleBaseChange g).obj V =>
       ((etaleModuleInverseImage.{u, 0} Λ g).obj F).obj.map t.op (moduleUnitSection Λ g F ε)) :=

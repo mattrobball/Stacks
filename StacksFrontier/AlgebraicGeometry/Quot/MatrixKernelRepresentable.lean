@@ -28,15 +28,17 @@ presentation over `c`.  This is the last step of the proof of Stacks 08JX.
 * [Stacks Project, Tag 08JX](https://stacks.math.columbia.edu/tag/08JX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The section of the algebraic space of a scheme that a test scheme over it is, is the
 morphism of the site underlying the test scheme. -/
@@ -99,12 +101,12 @@ end Points
 
 section Representable
 
-variable {X Y : Scheme.{u}} (e : X ≅ Y) {C : Scheme.{u}} (p : X ⟶ C) (q : Y ⟶ C)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y) {C : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ C) (q : Y ⟶ C)
   (h : p = e.hom ≫ q)
 
 include h in
 /-- Morphisms over `C` into isomorphic schemes over `C`. -/
-def subtypeHomEquivOfIso {T : Scheme.{u}} (t : T ⟶ C) :
+def subtypeHomEquivOfIso {T : AlgebraicGeometry.Scheme.{u}} (t : T ⟶ C) :
     {y : T ⟶ X // y ≫ p = t} ≃ {y : T ⟶ Y // y ≫ q = t} where
   toFun y := ⟨y.val ≫ e.hom, by rw [Category.assoc, ← h, y.property]⟩
   invFun y := ⟨y.val ≫ e.inv, by rw [Category.assoc, h, e.inv_hom_id_assoc, y.property]⟩
@@ -134,8 +136,8 @@ theorem kerCoordEquiv_apply_coe (T : SchemesOver ((schemeSpaceFunctor B S hS).ob
   rfl
 
 /-- The coordinates of a solution depend only on the underlying morphism. -/
-theorem linEqHomEquiv_coe_congr {C : Scheme.{u}} {n m' : ℕ} (M : Matrix (Fin n) (Fin m') Γ(C, ⊤))
-    {T : Scheme.{u}} {t t' : T ⟶ C} (z : {x : T ⟶ linEqScheme M // x ≫ linEqProj M = t})
+theorem linEqHomEquiv_coe_congr {C : AlgebraicGeometry.Scheme.{u}} {n m' : ℕ} (M : Matrix (Fin n) (Fin m') Γ(C, ⊤))
+    {T : AlgebraicGeometry.Scheme.{u}} {t t' : T ⟶ C} (z : {x : T ⟶ linEqScheme M // x ≫ linEqProj M = t})
     (z' : {x : T ⟶ linEqScheme M // x ≫ linEqProj M = t'}) (h : z.val = z'.val) :
     (linEqHomEquiv M t z).val = (linEqHomEquiv M t' z').val := by
   funext j
@@ -214,7 +216,7 @@ the matrix. -/
 theorem exists_matKerFunctor_iso :
     ∃ (W : BigFppfOver B S hS) (w : W ⟶ c),
       _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map w) ∧
-        LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map w) ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map w) ∧
           Nonempty (spacePointsOver ((schemeSpaceFunctor B S hS).map w) ⋙ uliftFunctor.{u + 1, u} ≅
             matKerFunctor c N) := by
   obtain ⟨W, w, e, hw⟩ := exists_siteObject_toScheme_map_eq B S hS
@@ -228,3 +230,4 @@ end Kernel
 end AlgebraicGeometry.Space
 
 end
+end Stacks

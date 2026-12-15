@@ -26,15 +26,17 @@ of `s` and `t` by the two cartesian squares of
   squares and finite local freeness on underlying schemes.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace ChartBaseChange
 
@@ -51,7 +53,7 @@ theorem isPullback_toScheme_of_isPullback_yoneda {P X Y Z : BigFppfOver B S hS}
     (by rw [Functor.map_comp, Functor.map_comp]; exact h.w)) h).map _
 
 /-- A finite locally free morphism of schemes is stable under base change. -/
-theorem isFiniteLocallyFree_of_isPullback {P X Y Z : Scheme.{u}} {a : P ⟶ X} {b : P ⟶ Y}
+theorem isFiniteLocallyFree_of_isPullback {P X Y Z : AlgebraicGeometry.Scheme.{u}} {a : P ⟶ X} {b : P ⟶ Y}
     {c : X ⟶ Z} {d : Y ⟶ Z} (h : IsPullback a b c d)
     (hc : Stacks.Morphisms.IsFiniteLocallyFree c) : Stacks.Morphisms.IsFiniteLocallyFree b := by
   rw [Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation] at hc ⊢
@@ -69,43 +71,43 @@ source and target are finite locally free when those of `R` are, and which is af
 is. -/
 theorem exists_relation'_representation {V : BigFppfOver B S hS}
     (eR : StacksRepresentableCFG.EquivalenceOver (rel x).val.p
-      (presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (yoneda.obj V ⋙ typeToCat)).p)
     (s t : V ⟶ U)
     (hs : yoneda.map s = SelfIntersection.relationSourceMap
       (U := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
       (R := ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩)
-      (PresheafOfCategories.sliceElementsEquivalenceOver U) eR)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eR)
     (ht : yoneda.map t = SelfIntersection.relationTargetMap
       (U := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
       (R := ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩)
-      (PresheafOfCategories.sliceElementsEquivalenceOver U) eR)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eR)
     (hsF : Stacks.Morphisms.IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map s))
     (htF : Stacks.Morphisms.IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map t))
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W)) (fU : W ⟶ U)
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)) (fU : W ⟶ U)
     (hfU : yoneda.map fU = representingMap B S hS _ _ (yoneda.obj W) (yoneda.obj U)
-      (PresheafOfCategories.sliceElementsEquivalenceOver W)
-      (PresheafOfCategories.sliceElementsEquivalenceOver U) (chartMap h x eK)) :
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) (chartMap h x eK)) :
     ∃ (V' : BigFppfOver B S hS)
       (eR' : StacksRepresentableCFG.EquivalenceOver (rel' h x eK).val.p
-        (presheafOfCategories (yoneda.obj V' ⋙ typeToCat)).p)
+        (CategoryTheory.presheafOfCategories (yoneda.obj V' ⋙ typeToCat)).p)
       (s' t' : V' ⟶ W) (fV : V' ⟶ V),
       yoneda.map s' = SelfIntersection.relationSourceMap
         (U := ⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩)
         (R := ⟨yoneda.obj V', isAlgebraicSpace_yoneda B S hS V'⟩)
-        (PresheafOfCategories.sliceElementsEquivalenceOver W) eR' ∧
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W) eR' ∧
       yoneda.map t' = SelfIntersection.relationTargetMap
         (U := ⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩)
         (R := ⟨yoneda.obj V', isAlgebraicSpace_yoneda B S hS V'⟩)
-        (PresheafOfCategories.sliceElementsEquivalenceOver W) eR' ∧
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W) eR' ∧
       yoneda.map fV = representingMap B S hS _ _ (yoneda.obj V') (yoneda.obj V) eR' eR
         (relationMap h x eK) ∧
       IsPullback (yoneda.map fV) (yoneda.map s') (yoneda.map s) (yoneda.map fU) ∧
       IsPullback (yoneda.map fV) (yoneda.map t') (yoneda.map t) (yoneda.map fU) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V') ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V') ∧
       Stacks.Morphisms.IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map s') ∧
       Stacks.Morphisms.IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map t') := by
-  let eU := PresheafOfCategories.sliceElementsEquivalenceOver U
-  let eW := PresheafOfCategories.sliceElementsEquivalenceOver W
+  let eU := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U
+  let eW := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W
   -- the relation `R'` is represented by an algebraic space (Stacks 04T4 (1))
   obtain ⟨F, hF, ⟨eF⟩⟩ :=
     SelfIntersection.isRepresentableByAlgebraicSpace_relation_of_isAlgebraicStack
@@ -119,42 +121,43 @@ theorem exists_relation'_representation {V : BigFppfOver B S hS}
   rw [← hs, ← hfU] at hpb₀
   have hyP : IsPullback (yoneda.map (pullback.fst s fU)) (yoneda.map (pullback.snd s fU))
       (yoneda.map s) (yoneda.map fU) := (IsPullback.of_hasPullback s fU).map yoneda
-  let i : F ≅ yoneda.obj (pullback s fU) := hpb₀.isoIsPullback _ _ hyP
+  let i : F ≅ yoneda.obj (Limits.pullback s fU) := hpb₀.isoIsPullback _ _ hyP
   let eR' : StacksRepresentableCFG.EquivalenceOver (rel' h x eK).val.p
-      (presheafOfCategories (yoneda.obj (pullback s fU) ⋙ typeToCat)).p :=
-    eF.trans (PresheafOfCategories.equivalenceOverOfIso i)
+      (CategoryTheory.presheafOfCategories (yoneda.obj (Limits.pullback s fU) ⋙ typeToCat)).p :=
+    eF.trans (CategoryTheory.PresheafOfCategories.equivalenceOverOfIso i)
   -- the two squares for the new representation
   have hsq := isPullback_relationSource (U₀ := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
     (U₀' := ⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩)
     (R₀ := ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩)
-    (R₀' := ⟨yoneda.obj (pullback s fU), isAlgebraicSpace_yoneda B S hS _⟩) h x eK eU eW eR eR'
+    (R₀' := ⟨yoneda.obj (Limits.pullback s fU), isAlgebraicSpace_yoneda B S hS _⟩) h x eK eU eW eR eR'
   have htq := isPullback_relationTarget (U₀ := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
     (U₀' := ⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩)
     (R₀ := ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩)
-    (R₀' := ⟨yoneda.obj (pullback s fU), isAlgebraicSpace_yoneda B S hS _⟩) h x eK eU eW eR eR'
+    (R₀' := ⟨yoneda.obj (Limits.pullback s fU), isAlgebraicSpace_yoneda B S hS _⟩) h x eK eU eW eR eR'
   rw [← hs, ← hfU] at hsq
   rw [← ht, ← hfU] at htq
   obtain ⟨s', hs'⟩ := yoneda.map_surjective (SelfIntersection.relationSourceMap
     (U := ⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩)
-    (R := ⟨yoneda.obj (pullback s fU), isAlgebraicSpace_yoneda B S hS _⟩) eW eR')
+    (R := ⟨yoneda.obj (Limits.pullback s fU), isAlgebraicSpace_yoneda B S hS _⟩) eW eR')
   obtain ⟨t', ht'⟩ := yoneda.map_surjective (SelfIntersection.relationTargetMap
     (U := ⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩)
-    (R := ⟨yoneda.obj (pullback s fU), isAlgebraicSpace_yoneda B S hS _⟩) eW eR')
+    (R := ⟨yoneda.obj (Limits.pullback s fU), isAlgebraicSpace_yoneda B S hS _⟩) eW eR')
   obtain ⟨fV, hfV⟩ := yoneda.map_surjective (representingMap B S hS _ _
-    (yoneda.obj (pullback s fU)) (yoneda.obj V) eR' eR (relationMap h x eK))
+    (yoneda.obj (Limits.pullback s fU)) (yoneda.obj V) eR' eR (relationMap h x eK))
   rw [← hs', ← hfV] at hsq
   rw [← ht', ← hfV] at htq
   have hs'F := isFiniteLocallyFree_of_isPullback (isPullback_toScheme_of_isPullback_yoneda hsq) hsF
   have ht'F := isFiniteLocallyFree_of_isPullback (isPullback_toScheme_of_isPullback_yoneda htq) htF
-  have hV' : IsAffine ((BigFppfOver.toScheme B S hS).obj (pullback s fU)) := by
+  have hV' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Limits.pullback s fU)) := by
     have h₁ := hs'F
     rw [Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation] at h₁
     have := h₁.1
-    exact isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map s')
-  exact ⟨pullback s fU, eR', s', t', fV, hs', ht', hfV, hsq, htq, hV', hs'F, ht'F⟩
+    exact AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map s')
+  exact ⟨Limits.pullback s fU, eR', s', t', fV, hs', ht', hfV, hsq, htq, hV', hs'F, ht'F⟩
 
 end ChartBaseChange
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

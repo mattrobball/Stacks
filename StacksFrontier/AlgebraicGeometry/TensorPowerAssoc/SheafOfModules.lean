@@ -69,15 +69,17 @@ modules but is not a formal consequence of the symmetric monoidal axioms: the od
 vector spaces is invertible with self-braiding `-𝟙`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u w
 
-open CategoryTheory MonoidalCategory BraidedCategory Stacks.SheafOfModules.TensorSheafification
+open _root_.CategoryTheory MonoidalCategory BraidedCategory Stacks.SheafOfModules.TensorSheafification
   Stacks.TensorPowers
 open Stacks.GradedSections
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   (𝒪 : Cᵒᵖ ⥤ CommRingCat.{w})
@@ -168,3 +170,4 @@ theorem tensorPowAddIsoSheaf_natCast (a b : ℕ) :
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

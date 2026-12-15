@@ -57,7 +57,7 @@ counit square of the adjunction provides it directly.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.SupportedSections
 
 universe u
@@ -127,14 +127,14 @@ supported on `T`, then so are those of `E⟦n⟧`.
 Read off the derived stalks by
 `AlgebraicGeometry.cohomologySupportedOn_iff_forall_isZero_derivedStalk`: the derived stalk
 functor commutes with the translation, and the translation of a zero object is zero. -/
-theorem cohomologySupportedOn_shift {X : TopCat.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.cohomologySupportedOn_shift {X : TopCat.{u}}
     (O : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (T : Set X) (n : ℤ)
-    (E : DerivedCategory (SheafOfModules.{u} O)) (hE : CohomologySupportedOn O T E) :
-    CohomologySupportedOn O T (E⟦n⟧) := by
-  rw [cohomologySupportedOn_iff_forall_isZero_derivedStalk] at hE ⊢
+    (E : DerivedCategory (SheafOfModules.{u} O)) (hE : Stacks.AlgebraicGeometry.CohomologySupportedOn O T E) :
+    Stacks.AlgebraicGeometry.CohomologySupportedOn O T (E⟦n⟧) := by
+  rw [Stacks.AlgebraicGeometry.cohomologySupportedOn_iff_forall_isZero_derivedStalk] at hE ⊢
   intro y hy
   refine IsZero.of_iso ?_
-    (((SheafOfModules.stalkFunctor O y).mapDerivedCategory.commShiftIso n).app E)
+    (((Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor O y).mapDerivedCategory.commShiftIso n).app E)
   exact Functor.map_isZero (CategoryTheory.shiftFunctor _ n) (hE y hy)
 
 end AlgebraicGeometry

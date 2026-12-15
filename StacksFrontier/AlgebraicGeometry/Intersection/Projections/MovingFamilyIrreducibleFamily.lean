@@ -75,9 +75,10 @@ a fibre product over `Spec k` which is closed is determined by its two projectio
 * [Stacks Project, Tag 0B2W](https://stacks.math.columbia.edu/tag/0B2W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
 
@@ -92,17 +93,17 @@ and evaluating at the closed point identifies the original points. -/
 public theorem eq_of_isClosed_singleton_of_proj_eq {k : Type u} [Field k] [IsAlgClosed k]
     {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [LocallyOfFiniteType g]
-    {z z' : ↥(pullback f g)} (hz : IsClosed ({z} : Set ↥(pullback f g)))
-    (hz' : IsClosed ({z'} : Set ↥(pullback f g)))
+    {z z' : ↥(Limits.pullback f g)} (hz : IsClosed ({z} : Set ↥(Limits.pullback f g)))
+    (hz' : IsClosed ({z'} : Set ↥(Limits.pullback f g)))
     (h1 : (pullback.fst f g).base z = (pullback.fst f g).base z')
     (h2 : (pullback.snd f g).base z = (pullback.snd f g).base z') : z = z' := by
   have hlft : LocallyOfFiniteType (pullback.fst f g ≫ f) := inferInstance
-  obtain ⟨τ, hτ, hτval⟩ : ∃ τ : Spec (.of k) ⟶ pullback f g,
+  obtain ⟨τ, hτ, hτval⟩ : ∃ τ : Spec (.of k) ⟶ Limits.pullback f g,
       τ ≫ (pullback.fst f g ≫ f) = 𝟙 _ ∧ τ.base (IsLocalRing.closedPoint k) = z :=
     ⟨pointOfClosedPoint (pullback.fst f g ≫ f) z hz,
       pointOfClosedPoint_comp (pullback.fst f g ≫ f) z hz,
       pointOfClosedPoint_apply (pullback.fst f g ≫ f) z hz _⟩
-  obtain ⟨τ', hτ', hτ'val⟩ : ∃ τ' : Spec (.of k) ⟶ pullback f g,
+  obtain ⟨τ', hτ', hτ'val⟩ : ∃ τ' : Spec (.of k) ⟶ Limits.pullback f g,
       τ' ≫ (pullback.fst f g ≫ f) = 𝟙 _ ∧ τ'.base (IsLocalRing.closedPoint k) = z' :=
     ⟨pointOfClosedPoint (pullback.fst f g ≫ f) z' hz',
       pointOfClosedPoint_comp (pullback.fst f g ≫ f) z' hz',
@@ -475,3 +476,4 @@ end ProjectiveSpaceOfModule
 end AlgebraicGeometry
 
 end
+end Stacks

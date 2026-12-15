@@ -183,7 +183,7 @@ public theorem isGorenstein_iff_isInvertible_dualizingModel (K : DerivedCategory
           Γ(X, U)).choose
         ∃ ω : DerivedCategory (ModuleCat.{u} Γ(X, U)),
           Dualizing.IsDualizingComplex ω ∧
-            MonoidalCategory.IsInvertible ω ∧
+            CategoryTheory.MonoidalCategory.IsInvertible ω ∧
               Nonempty ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj K ≅
                 (tilde.functor Γ(X, U) ⋙
                   Scheme.Modules.restrictFunctor hU.isoSpec.hom).mapDerivedCategory.obj ω) := by

@@ -89,7 +89,7 @@ instance preservesFiniteLimits_forgetZMod : PreservesFiniteLimits (forgetZMod �
 /-- The transport preserves finite colimits: it commutes with sheafification and the forgetful
 functor of modules preserves colimits. -/
 instance preservesFiniteColimits_forgetZMod : PreservesFiniteColimits (forgetZMod ℓ X) :=
-  ⟨fun _ _ _ ↦ Sheaf.preservesColimitsOfShape_sheafCompose _ _⟩
+  ⟨fun _ _ _ ↦ CategoryTheory.Sheaf.preservesColimitsOfShape_sheafCompose _ _⟩
 
 /-- The transport is additive. -/
 instance additive_forgetZMod : (forgetZMod ℓ X).Additive :=
@@ -137,9 +137,9 @@ are sheaf pullbacks along the same functor of sites, read at two coefficient cat
 def forgetZModPullbackIso (G : Sheaf S.smallEtaleTopology (ModuleCat.{u + 1} (ZMod ℓ))) :
     (forgetZMod ℓ T).obj ((smallEtalePullbackZMod.{0} ℓ f).obj G) ≅
       (etaleAbelianInverseImage.{u, 0} f).obj ((forgetZMod ℓ S).obj G) :=
-  ((smallEtaleBaseChange f).sheafPullbackSheafComposeIso (ModuleCat.{u + 1} (ZMod ℓ))
+  ((CategoryTheory.Functor.sheafPullbackSheafComposeIso (smallEtaleBaseChange f) (ModuleCat.{u + 1} (ZMod ℓ))
       S.smallEtaleTopology T.smallEtaleTopology
-      (forget₂ (ModuleCat.{u + 1} (ZMod ℓ)) AddCommGrpCat.{u + 1}) G).symm ≪≫
+      (forget₂ (ModuleCat.{u + 1} (ZMod ℓ)) AddCommGrpCat.{u + 1}) G)).symm ≪≫
     (Adjunction.leftAdjointUniq
       ((smallEtaleBaseChange f).sheafAdjunctionContinuous AddCommGrpCat.{u + 1}
         S.smallEtaleTopology T.smallEtaleTopology)

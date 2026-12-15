@@ -79,20 +79,20 @@ private theorem exists_notMem_range_of_topologicalKrullDim_lt {X Y : Type*} [Top
 section SmoothProper
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {Y W : Scheme.{u}} (q : Y ⟶ Spec (.of k))
-  [IsCurve k q] [Smooth q] [IsProper q] (j : W ⟶ Y) [IsOpenImmersion j]
+  [AlgebraicGeometry.IsCurve k q] [Smooth q] [IsProper q] (j : W ⟶ Y) [IsOpenImmersion j]
 
 include q in
 /-- **`H²(Y, j_! Λ_W) ≠ 0`** for an open `j : W → Y` of a smooth proper curve over an algebraically
 closed field whose complement consists of closed points. -/
 theorem nontrivial_ext_two_extensionByZero_of_smoothProperCurve (hℓ : IsUnit (ℓ : k))
     (hcl : ∀ y : Y, y ∉ Set.range j.base → IsClosed ({y} : Set Y)) :
-    Nontrivial (Ext (unitSheaf (X := Y) ℓ)
+    Nontrivial (Abelian.Ext (unitSheaf (X := Y) ℓ)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) j).obj (unitSheaf (X := W) ℓ)) 2) := by
   have hp : ℓ.Prime := Fact.out
   have : NeZero ℓ := ⟨hp.ne_zero⟩
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian q
   have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace q
-  have : IsNoetherian Y := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian Y := ⟨⟩
   let Zc : TopologicalSpace.Closeds Y := ⟨(Set.range j.base)ᶜ,
     j.isOpenEmbedding.isOpen_range.isClosed_compl⟩
   let D := Scheme.IdealSheafData.vanishingIdeal Zc
@@ -100,41 +100,41 @@ theorem nontrivial_ext_two_extensionByZero_of_smoothProperCurve (hℓ : IsUnit (
   have hrange : Set.range ιZ.base = (Set.range j.base)ᶜ := by
     rw [Scheme.IdealSheafData.range_subschemeι, Scheme.IdealSheafData.coe_support_vanishingIdeal]
     rfl
-  have : TopologicalSpace.NoetherianSpace (CompactificationOf.ofProper q).space :=
+  have : TopologicalSpace.NoetherianSpace (AlgebraicGeometry.CompactificationOf.ofProper q).space :=
     (inferInstance : TopologicalSpace.NoetherianSpace Y)
   obtain ⟨h, hS⟩ := shortExact_etaleModuleExtensionByZero_directImage (ZMod ℓ) ιZ j
     (by rw [hrange, compl_compl]) (unitSheaf (X := Y) ℓ)
   have : T1Space D.subscheme := t1Space_of_injective_of_isClosed_singleton
     ιZ.isClosedEmbedding.injective ιZ.base.hom.continuous fun x => hcl _ (hrange.subset ⟨x, rfl⟩)
-  have hvan₀ : Subsingleton (Ext (unitSheaf (X := Y) ℓ)
+  have hvan₀ : Subsingleton (Abelian.Ext (unitSheaf (X := Y) ℓ)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) (𝟙 Y)).obj
         ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) ιZ).obj
           ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) ιZ).obj (unitSheaf (X := Y) ℓ)))) 2) :=
     subsingleton_ext_extensionByZero_directImage_of_closed (ℓ := ℓ)
-      (CompactificationOf.ofProper q) ιZ 0
+      (AlgebraicGeometry.CompactificationOf.ofProper q) ιZ 0
       (by exact_mod_cast Stacks.Chow.topologicalKrullDim_nonpos_of_t1Space D.subscheme)
       ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) ιZ).obj (unitSheaf (X := Y) ℓ)) 2 (by norm_num)
-  have hvan : Subsingleton (Ext (unitSheaf (X := Y) ℓ)
+  have hvan : Subsingleton (Abelian.Ext (unitSheaf (X := Y) ℓ)
       ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) ιZ).obj
         ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) ιZ).obj (unitSheaf (X := Y) ℓ))) 2) :=
     @Function.Surjective.subsingleton _ _ _ hvan₀
       (Stacks.ExtAdjunction.postcomp_mk₀_bijective_of_isIso
         ((etaleModuleExtensionByZeroIdIso (ZMod ℓ) Y).app _).hom 2).2
-  have hY2 : Nat.card (Ext (unitSheaf (X := Y) ℓ) (unitSheaf (X := Y) ℓ) 2) = ℓ :=
+  have hY2 : Nat.card (Abelian.Ext (unitSheaf (X := Y) ℓ) (unitSheaf (X := Y) ℓ) 2) = ℓ :=
     natCard_ext_two_unitSheaf q hℓ
-  have : Finite (Ext (unitSheaf (X := Y) ℓ) (unitSheaf (X := Y) ℓ) 2) :=
+  have : Finite (Abelian.Ext (unitSheaf (X := Y) ℓ) (unitSheaf (X := Y) ℓ) 2) :=
     Nat.finite_of_card_ne_zero (by rw [hY2]; exact hp.ne_zero)
-  have : Nontrivial (Ext (unitSheaf (X := Y) ℓ) (unitSheaf (X := Y) ℓ) 2) :=
+  have : Nontrivial (Abelian.Ext (unitSheaf (X := Y) ℓ) (unitSheaf (X := Y) ℓ) 2) :=
     Finite.one_lt_card_iff_nontrivial.mp (by rw [hY2]; exact hp.one_lt)
-  have hsurj : Function.Surjective (fun x₁ : Ext (unitSheaf (X := Y) ℓ)
+  have hsurj : Function.Surjective (fun x₁ : Abelian.Ext (unitSheaf (X := Y) ℓ)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) j).obj
         ((etaleModuleRestriction.{u, 0} (ZMod ℓ) j).obj (unitSheaf (X := Y) ℓ))) 2 =>
       x₁.comp (Ext.mk₀ ((etaleModuleExtensionByZeroAdj.{u, 0} (ZMod ℓ) j).counit.app
         (unitSheaf (X := Y) ℓ))) (add_zero 2)) := fun x₂ =>
     Ext.covariant_sequence_exact₂ (unitSheaf (X := Y) ℓ) hS x₂ (@Subsingleton.elim _ hvan _ _)
-  have : Nontrivial (Ext (unitSheaf (X := Y) ℓ) ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) j).obj
+  have : Nontrivial (Abelian.Ext (unitSheaf (X := Y) ℓ) ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) j).obj
       ((etaleModuleRestriction.{u, 0} (ZMod ℓ) j).obj (unitSheaf (X := Y) ℓ))) 2) := by
-    obtain ⟨a, b, hab⟩ := exists_pair_ne (Ext (unitSheaf (X := Y) ℓ) (unitSheaf (X := Y) ℓ) 2)
+    obtain ⟨a, b, hab⟩ := exists_pair_ne (Abelian.Ext (unitSheaf (X := Y) ℓ) (unitSheaf (X := Y) ℓ) 2)
     obtain ⟨a', rfl⟩ := hsurj a
     obtain ⟨b', rfl⟩ := hsurj b
     exact ⟨⟨a', b', fun h => hab (by rw [h])⟩⟩
@@ -180,18 +180,18 @@ section Closure
 attribute [local instance] moduleCat_hasLimitsOfSize
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {W : Scheme.{u}} {f : W ⟶ Spec (.of k)}
-  [LocallyOfFiniteType f] [QuasiCompact f] (jc : CompactificationOf (Over.mk f))
+  [LocallyOfFiniteType f] [QuasiCompact f] (jc : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 omit [IsAlgClosed k] [LocallyOfFiniteType f] in
 /-- **Transport of `Ext`-vanishing to `X̄`**: for an open `V ⊆ X̄`, the vanishing of
 `Ext^m_{V''}(Λ, (t_! Λ_W)|_{V''})` on `V'' = V ∩ W̄` gives `Ext^m_X̄(V_! Λ_V, j_! Λ_W) = 0`. -/
 private theorem subsingleton_ext_extensionByZeroOfRestriction_extensionByZero_of_closure
     (V : jc.space.Opens) (m : ℕ)
-    (h0 : Subsingleton (Ext (unitSheaf (X := (jc.closedSpaceι (𝟙 W) ⁻¹ᵁ V).toScheme) ℓ)
+    (h0 : Subsingleton (Abelian.Ext (unitSheaf (X := (jc.closedSpaceι (𝟙 W) ⁻¹ᵁ V).toScheme) ℓ)
       ((etaleModuleRestriction.{u, 0} (ZMod ℓ) (jc.closedSpaceι (𝟙 W) ⁻¹ᵁ V).ι).obj
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) (jc.closedImmersion (𝟙 W)).toImage).obj
           (unitSheaf (X := W) ℓ))) m)) :
-    Subsingleton (Ext ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) V.ι).obj
+    Subsingleton (Abelian.Ext ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) V.ι).obj
         (unitSheaf (X := jc.space) ℓ))
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj
         (unitSheaf (X := W) ℓ)) m) := by
@@ -225,7 +225,7 @@ private theorem subsingleton_ext_extensionByZeroOfRestriction_extensionByZero_of
       ((etaleModuleRestriction.{u, 0} (ZMod ℓ) V.ι).obj (unitSheaf (X := jc.space) ℓ))
   have h3 := @Function.Surjective.subsingleton _ _ _ h2
     (Stacks.ExtAdjunction.precomp_mk₀_bijective_of_isIso eA.inv m).2
-  have h4 : Subsingleton (Ext ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) V.ι).obj
+  have h4 : Subsingleton (Abelian.Ext ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) V.ι).obj
         (unitSheaf (X := jc.space) ℓ)) ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) ι).obj
           ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) t).obj (unitSheaf (X := W) ℓ))) m) :=
     ⟨fun a b => (Stacks.ExtAdjunction.extMap_bijective
@@ -245,13 +245,13 @@ one and the open `V ⊆ X̄` meets `W` but misses a point of `W`. -/
 theorem subsingleton_ext_extensionByZeroOfRestriction_extensionByZero [IrreducibleSpace W]
     (hdimW : topologicalKrullDim W ≤ 1) (V : jc.space.Opens) (x : W)
     (hx : jc.immersion.base x ∉ V) (w : W) (hw : jc.immersion.base w ∈ V) (m : ℕ) (hm : 1 < m) :
-    Subsingleton (Ext ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) V.ι).obj
+    Subsingleton (Abelian.Ext ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) V.ι).obj
         (unitSheaf (X := jc.space) ℓ))
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj
         (unitSheaf (X := W) ℓ)) m) := by
   have : IsLocallyNoetherian jc.space := LocallyOfFiniteType.isLocallyNoetherian jc.toBase
   have : CompactSpace jc.space := QuasiCompact.compactSpace_of_compactSpace jc.toBase
-  have : IsNoetherian jc.space := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian jc.space := ⟨⟩
   let t := (jc.closedImmersion (𝟙 W)).toImage
   let ι : jc.closedSpace (𝟙 W) ⟶ jc.space := jc.closedSpaceι (𝟙 W)
   have : @IsClosedImmersion _ jc.space ι :=
@@ -267,7 +267,7 @@ theorem subsingleton_ext_extensionByZeroOfRestriction_extensionByZero [Irreducib
   have hdimZ : topologicalKrullDim (jc.closedSpace (𝟙 W)) ≤ 1 := by
     have : TopologicalSpace.NoetherianSpace (jc.restrictClosed (𝟙 W)).space :=
       (inferInstance : TopologicalSpace.NoetherianSpace (jc.closedSpace (𝟙 W)))
-    have h1 := topologicalKrullDim_le_of_isOpen_of_dense k _ (jc.restrictClosed (𝟙 W)).toBase _
+    have h1 := AlgebraicGeometry.topologicalKrullDim_le_of_isOpen_of_dense k _ (jc.restrictClosed (𝟙 W)).toBase _
       t.isOpenEmbedding.isOpen_range hdense
     have h2 : topologicalKrullDim (Set.range t.base) = topologicalKrullDim W :=
       ((t.isOpenEmbedding.isEmbedding.toHomeomorph).isHomeomorph.topologicalKrullDim_eq).symm
@@ -300,28 +300,28 @@ section Curve
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {W : Scheme.{u}} (f : W ⟶ Spec (.of k))
   [SmoothOfRelativeDimension 1 f] [TopologicalSpace.NoetherianSpace W] [IrreducibleSpace W]
-  (jc : CompactificationOf (Over.mk f))
+  (jc : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 include jc in
 omit [IsAlgClosed k] in
 /-- A smooth irreducible noetherian scheme of relative dimension one over `k` with a
 compactification is a curve. -/
-theorem isCurve_of_compactification : IsCurve k f := by
+theorem isCurve_of_compactification : AlgebraicGeometry.IsCurve k f := by
   have : Smooth f := SmoothOfRelativeDimension.smooth 1 f
   have : ConnectedSpace W :=
     connectedSpace_iff_univ.2 (IrreducibleSpace.isIrreducible_univ W).isConnected
-  have : IsIntegral W := Stacks.Chow.isIntegral_of_connectedSpace_of_smooth f
+  have : AlgebraicGeometry.IsIntegral W := Stacks.Chow.isIntegral_of_connectedSpace_of_smooth f
   have : IsSeparated f := by
-    rw [← CompactificationOf.immersion_toBase jc]
+    rw [← AlgebraicGeometry.CompactificationOf.immersion_toBase jc]
     infer_instance
   have : QuasiCompact f := ⟨fun _ _ _ => TopologicalSpace.NoetherianSpace.isCompact _⟩
-  exact (isCurve_iff k f).2 ⟨IsVariety.mk,
-    by exact_mod_cast topologicalKrullDim_eq_of_smoothOfRelativeDimension f 1⟩
+  exact (AlgebraicGeometry.isCurve_iff k f).2 ⟨AlgebraicGeometry.IsVariety.mk,
+    by exact_mod_cast AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension f 1⟩
 
 /-- **`H²_c(W) ≠ 0`** for a smooth irreducible curve `W` over an algebraically closed field,
 computed through any compactification `j : W → X̄`. -/
 theorem nontrivial_ext_two_extensionByZero_of_curve (hℓ : IsUnit (ℓ : k)) :
-    Nontrivial (Ext (unitSheaf (X := jc.space) ℓ)
+    Nontrivial (Abelian.Ext (unitSheaf (X := jc.space) ℓ)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj
         (unitSheaf (X := W) ℓ)) 2) := by
   have hp : ℓ.Prime := Fact.out
@@ -329,18 +329,18 @@ theorem nontrivial_ext_two_extensionByZero_of_curve (hℓ : IsUnit (ℓ : k)) :
   have : Smooth f := SmoothOfRelativeDimension.smooth 1 f
   have : ConnectedSpace W :=
     connectedSpace_iff_univ.2 (IrreducibleSpace.isIrreducible_univ W).isConnected
-  have : IsCurve k f := isCurve_of_compactification f jc
-  have hjU : jc.immersion ≫ jc.toBase = f := CompactificationOf.immersion_toBase jc
-  obtain ⟨C⟩ := nonempty_coverCompactification k f jc.toBase jc.immersion hjU (𝟙 W)
+  have : AlgebraicGeometry.IsCurve k f := isCurve_of_compactification f jc
+  have hjU : jc.immersion ≫ jc.toBase = f := AlgebraicGeometry.CompactificationOf.immersion_toBase jc
+  obtain ⟨C⟩ := AlgebraicGeometry.nonempty_coverCompactification k f jc.toBase jc.immersion hjU (𝟙 W)
   have hjq : C.j ≫ C.q = f := by
     rw [← C.hq, ← Category.assoc, C.w, Category.id_comp, hjU]
-  let jc₂ : CompactificationOf (Over.mk f) :=
+  let jc₂ : AlgebraicGeometry.CompactificationOf (Over.mk f) :=
     ⟨StructuredArrow.mk (Y := Over.mk C.q)
       (Over.homMk (U := Over.mk f) (V := Over.mk C.q) C.j hjq),
       ⟨(inferInstance : IsOpenImmersion C.j), (inferInstance : IsProper C.q)⟩⟩
   have : IsOpenImmersion jc₂.immersion := (inferInstance : IsOpenImmersion C.j)
   obtain ⟨e⟩ := nonempty_ext_addEquiv_of_compactifications ℓ f jc jc₂ (unitSheaf (X := W) ℓ) 2
-  have : Nontrivial (Ext (unitSheaf (X := jc₂.space) ℓ)
+  have : Nontrivial (Abelian.Ext (unitSheaf (X := jc₂.space) ℓ)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc₂.immersion).obj (unitSheaf (X := W) ℓ)) 2) :=
     nontrivial_ext_two_extensionByZero_of_smoothProperCurve C.q C.j hℓ C.isClosed_compl
   exact e.symm.injective.nontrivial
@@ -354,7 +354,7 @@ covering `X̄` together with `n(N)`, meeting `W` but missing a point of `W`, yie
 `Stacks.EtaleCohomology.PointClassNonzeroAt`. -/
 private theorem pointClassNonzeroAt_of_opens {k : Type u} [Field k] [IsAlgClosed k]
     (hℓ : IsUnit (ℓ : k)) {W : Scheme.{u}} (f : W ⟶ Spec (.of k)) [SmoothOfRelativeDimension 1 f]
-    [TopologicalSpace.NoetherianSpace W] [IrreducibleSpace W] (jc : CompactificationOf (Over.mk f))
+    [TopologicalSpace.NoetherianSpace W] [IrreducibleSpace W] (jc : AlgebraicGeometry.CompactificationOf (Over.mk f))
     {N P : Scheme.{u}} (n : N ⟶ W) [IsOpenImmersion n] (i : P ⟶ N) [IsClosedImmersion i]
     (V : jc.space.Opens)
     (hi : Set.range (i ≫ n ≫ jc.immersion).base =
@@ -366,7 +366,7 @@ private theorem pointClassNonzeroAt_of_opens {k : Type u} [Field k] [IsAlgClosed
   have : NeZero ℓ := ⟨hp.ne_zero⟩
   have : QuasiCompact f := ⟨fun _ _ _ => TopologicalSpace.NoetherianSpace.isCompact _⟩
   have hW1 : topologicalKrullDim W ≤ 1 := by
-    rw [topologicalKrullDim_eq_of_smoothOfRelativeDimension f 1]
+    rw [AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension f 1]
     norm_num
   obtain ⟨S, hS, ⟨e₁'⟩, ⟨e₂'⟩, ⟨e₃'⟩⟩ := exists_shortExact_extensionByZero_sup_stratum (ZMod ℓ) V
     (n ≫ jc.immersion) i hi (unitSheaf (X := jc.space) ℓ)
@@ -385,7 +385,7 @@ private theorem pointClassNonzeroAt_of_opens {k : Type u} [Field k] [IsAlgClosed
   have h₁ := @Function.Surjective.subsingleton _ _ _ hvan
     (Stacks.ExtAdjunction.precomp_mk₀_bijective_of_isIso e₁'.hom 2).2
   have := nontrivial_ext_two_extensionByZero_of_curve (ℓ := ℓ) f jc hℓ
-  obtain ⟨zz, hzz⟩ := exists_ne (0 : Ext (unitSheaf (X := jc.space) ℓ)
+  obtain ⟨zz, hzz⟩ := exists_ne (0 : Abelian.Ext (unitSheaf (X := jc.space) ℓ)
     ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj (unitSheaf (X := W) ℓ)) 2)
   obtain ⟨x₂, hx₂⟩ := (Stacks.ExtAdjunction.precomp_mk₀_bijective_of_isIso eY.inv 2).2 zz
   obtain ⟨x₃, hx₃⟩ := Ext.contravariant_sequence_exact₂ hS _ x₂ (@Subsingleton.elim _ h₁ _ _)
@@ -416,10 +416,10 @@ theorem curvePointClassNonzero (k : Type u) [Field k] [IsAlgClosed k] (hℓ : Is
   have : QuasiCompact (n ≫ f) := ⟨fun _ _ _ => TopologicalSpace.NoetherianSpace.isCompact _⟩
   have : TopologicalSpace.NoetherianSpace P := (i ≫ n).isEmbedding.isInducing.noetherianSpace
   have : IsProper (i ≫ n ≫ f) :=
-    isProper_of_smoothOfRelativeDimension_zero (i ≫ n ≫ f) ((jc.restrictOpen n).restrictClosed i)
+    AlgebraicGeometry.isProper_of_smoothOfRelativeDimension_zero (i ≫ n ≫ f) ((jc.restrictOpen n).restrictClosed i)
   have hPcl : IsClosed (Set.range (i ≫ n ≫ jc.immersion).base) := by
     have : IsProper ((i ≫ n ≫ jc.immersion) ≫ jc.toBase) := by
-      rw [Category.assoc, Category.assoc, CompactificationOf.immersion_toBase]
+      rw [Category.assoc, Category.assoc, AlgebraicGeometry.CompactificationOf.immersion_toBase]
       infer_instance
     have : IsProper (i ≫ n ≫ jc.immersion) := IsProper.of_comp _ jc.toBase
     exact (i ≫ n ≫ jc.immersion).isClosedMap.isClosed_range
@@ -441,8 +441,8 @@ theorem curvePointClassNonzero (k : Type u) [Field k] [IsAlgClosed k] (hℓ : Is
   have hx : jc.immersion.base (n.base (i.base p₀)) ∉ V := fun h =>
     (hmemV _).1 h ⟨p₀, by simp only [Scheme.Hom.comp_apply]⟩
   obtain ⟨w, hw⟩ := exists_notMem_range_of_topologicalKrullDim_lt (i ≫ n).isEmbedding (by
-    rw [topologicalKrullDim_eq_of_smoothOfRelativeDimension (i ≫ n ≫ f) 0,
-      topologicalKrullDim_eq_of_smoothOfRelativeDimension f 1]
+    rw [AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension (i ≫ n ≫ f) 0,
+      AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension f 1]
     norm_num)
   refine pointClassNonzeroAt_of_opens (ℓ := ℓ) hℓ f jc n i V hi htop _ hx w ((hmemV _).2 ?_)
   rintro ⟨p, hp⟩

@@ -56,9 +56,10 @@ spellings in the main goal into that same form before the rewrites are applied.
 * [Stacks Project, Tag 0A76](https://stacks.math.columbia.edu/tag/0A76)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -99,7 +100,7 @@ private theorem qh_mapHomotopyCategoryFactors_comp_comparison_comp_counit
             (ComplexShape.up ℤ)).obj
               ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)) ≫
         DerivedCategory.Qh.map
-          ((Adjunction.mapHomotopyCategoryAdjunction
+          ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction
             S.modulePushforwardSheafHomExactSupportAdjunction (ComplexShape.up ℤ)).counit.app
               ((HomotopyCategory.quotient (SheafOfModules.{u} (structureSheafRing S.X))
                 (ComplexShape.up ℤ)).obj I)) := by
@@ -118,7 +119,7 @@ private theorem qh_mapHomotopyCategoryFactors_comp_counit_comp_quotientCompQhIso
           (((modulePushforward S.i).mapHomotopyCategoryFactors (ComplexShape.up ℤ)).inv.app
             ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)) ≫
         DerivedCategory.Qh.map
-            ((Adjunction.mapHomotopyCategoryAdjunction
+            ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction
               S.modulePushforwardSheafHomExactSupportAdjunction (ComplexShape.up ℤ)).counit.app
                 ((HomotopyCategory.quotient (SheafOfModules.{u} (structureSheafRing S.X))
                   (ComplexShape.up ℤ)).obj I)) ≫
@@ -129,7 +130,7 @@ private theorem qh_mapHomotopyCategoryFactors_comp_counit_comp_quotientCompQhIso
           (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj
             ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)) ≫
         DerivedCategory.Q.map
-          ((Adjunction.mapHomologicalComplexAdjunction
+          ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
             S.modulePushforwardSheafHomExactSupportAdjunction (ComplexShape.up ℤ)).counit.app
               I) := by
   rw [qh_map_mapHomotopyCategoryFactors_inv_app]
@@ -168,7 +169,7 @@ theorem derivedSheafHomExactSupportKInjectiveIso_inv_comp_counit
       (modulePushforward S.i).mapDerivedCategoryFactors.hom.app
           ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I) ≫
         DerivedCategory.Q.map
-          ((Adjunction.mapHomologicalComplexAdjunction
+          ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
             S.modulePushforwardSheafHomExactSupportAdjunction (ComplexShape.up ℤ)).counit.app
               I) := by
   have hcomparison := S.qh_mapHomotopyCategoryFactors_comp_comparison_comp_counit I
@@ -204,3 +205,4 @@ theorem derivedSheafHomExactSupportKInjectiveIso_inv_comp_counit
 end RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 
 end
+end Stacks

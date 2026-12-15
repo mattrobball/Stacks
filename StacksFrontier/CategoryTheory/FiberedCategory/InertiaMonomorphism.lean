@@ -40,9 +40,10 @@ faithfulness is used exactly twice: to take that preimage, and to check its natu
 * [Stacks Project, Tag 06R5](https://stacks.math.columbia.edu/tag/06R5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe uC vC uX vX uY vY
 
@@ -454,3 +455,4 @@ public theorem inertiaPullbackComparison_isEquivalenceOver
 end CategoryTheory
 
 end
+end Stacks

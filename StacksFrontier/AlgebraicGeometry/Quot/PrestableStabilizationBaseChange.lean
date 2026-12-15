@@ -36,11 +36,13 @@ composite `T ⟶ X.base = Y.base`.
 * [Stacks Project, Tag 0D51](https://stacks.math.columbia.edu/tag/0D51)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -123,3 +125,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -35,13 +35,13 @@ pseudo-coherent object into a locally bounded below one.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open Stacks.Cohomology.MixedDerivedTensor StacksPullbackFactorization
+open Stacks.Cohomology.MixedDerivedTensor _root_.Stacks.StacksPullbackFactorization
 open Stacks.Cohomology.MixedDerivedTensorOnARingedSpace
 
 namespace Stacks.Cohomology.DerivedInternalHomPullback
@@ -201,7 +201,7 @@ theorem hasDerivedPullbackAmplitude_of_hasTorAmplitudeGE {d : ℤ}
         ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback h).obj N) :=
     ((Stacks.SheafOfModules.DerivedMonoidal.interfaceTensorCanonicalIso
         (inverseImageRingedSite h)).app E').app _ ≪≫
-      ((derivedMixedTensorIso h).app
+      ((MixedDerivedTensorOnARingedSpace.derivedMixedTensorIso h).app
         (Stacks.DerivedTensor.RingedSite.unitObject (Stacks.SheafOfModules.ringedSite X.sheaf),
           N)).symm ≪≫
       (derivedRestrictTensor (ringedToposSiteHom h)).mapIso

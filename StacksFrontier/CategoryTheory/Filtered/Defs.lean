@@ -28,6 +28,7 @@ are determined by `M`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace CategoryTheory
@@ -58,9 +59,10 @@ condition (3) for `𝟭 I` reads `a ≫ c = b ≫ c` in `I`, so both directions 
 repackaging of the same data. -/
 @[stacks 002V]
 theorem Functor.isFiltered_id_iff (I : Type u₁) [Category.{v₁} I] :
-    (𝟭 I).IsFiltered ↔ _root_.CategoryTheory.IsFiltered I :=
+    (IsFiltered (𝟭 I)) ↔ _root_.CategoryTheory.IsFiltered I :=
   ⟨fun h =>
       @_root_.CategoryTheory.IsFiltered.mk _ _ ⟨h.cocone_objs, h.cocone_maps⟩ h.nonempty,
     fun h => ⟨h.nonempty, h.cocone_objs, h.cocone_maps⟩⟩
 
 end CategoryTheory
+end Stacks

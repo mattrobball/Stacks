@@ -37,6 +37,7 @@ identifies the completion over an adic base with the `IA`-adic completion of `A`
 * [Stacks Project, Tag 0316](https://stacks.math.columbia.edu/tag/0316)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -83,3 +84,4 @@ public theorem completionOver_isNoetherianAdic {B : Type u} {A : Type v}
 end TopologicalRing
 
 end
+end Stacks

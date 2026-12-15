@@ -62,9 +62,10 @@ quasi-separated, so the chart becomes a spectral map between spectral spaces.
 * [Stacks Project, Tag 0EMK](https://stacks.math.columbia.edu/tag/0EMK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.Topology
 
 universe u
 
@@ -75,11 +76,11 @@ private theorem isConstructible_preimage_of_isSpectralMap {X Y : Type*}
     [TopologicalSpace X] [TopologicalSpace Y] [SpectralSpace X] [SpectralSpace Y]
     {f : X → Y} (hf : IsSpectralMap f) {E : Set Y} (hE : IsConstructible E) :
     IsConstructible (f ⁻¹' E) :=
-  isConstructible_of_isClopen_constructibleTopology
+  Topology.isConstructible_of_isClopen_constructibleTopology
     ⟨@IsClosed.preimage X Y (constructibleTopology X) (constructibleTopology Y) f
-        hf.continuous_constructibleTopology E hE.isClosed_constructibleTopology,
+        (Stacks.IsSpectralMap.continuous_constructibleTopology hf) E (Topology.IsConstructible.isClosed_constructibleTopology hE),
       @IsOpen.preimage X Y (constructibleTopology X) (constructibleTopology Y) f
-        hf.continuous_constructibleTopology E hE.isOpen_constructibleTopology⟩
+        (Stacks.IsSpectralMap.continuous_constructibleTopology hf) E (Topology.IsConstructible.isOpen_constructibleTopology hE)⟩
 
 /-- Constructibility descends along a surjective spectral map of spectral spaces: the preimage
 is clopen for the constructible topology of the source and a spectral map of spectral spaces is
@@ -91,19 +92,20 @@ private theorem isConstructible_of_isSpectralMap_surjective {X Y : Type*}
     (hE : IsConstructible (f ⁻¹' E)) : IsConstructible E := by
   have hclosed : IsClosed[constructibleTopology Y] E := by
     rw [← Set.image_preimage_eq E hsurj]
-    exact hf.isClosedMap_constructibleTopology _ hE.isClosed_constructibleTopology
+    exact (Stacks.IsSpectralMap.isClosedMap_constructibleTopology hf _ (Topology.IsConstructible.isClosed_constructibleTopology hE))
   have hcompl : IsClosed[constructibleTopology Y] Eᶜ := by
     rw [← Set.image_preimage_eq Eᶜ hsurj, Set.preimage_compl]
-    exact hf.isClosedMap_constructibleTopology _
-      (@IsOpen.isClosed_compl X (constructibleTopology X) _ hE.isOpen_constructibleTopology)
-  exact isConstructible_of_isClopen_constructibleTopology
+    exact (Stacks.IsSpectralMap.isClosedMap_constructibleTopology hf _
+      (@IsOpen.isClosed_compl X (constructibleTopology X) _ (Topology.IsConstructible.isOpen_constructibleTopology hE)))
+  exact Topology.isConstructible_of_isClopen_constructibleTopology
     ⟨hclosed, by simpa using hcompl.isOpen_compl⟩
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An open subspace of a quasi-separated algebraic space over `S` is quasi-separated: the
 inclusion of a subfunctor is a monomorphism, hence a quasi-separated morphism. -/
@@ -117,9 +119,9 @@ private theorem isAbsolutelyQuasiSeparated_toFunctor_of_isOpenSubspace
 
 /-- The point space of an affine object of the site over `S` is spectral. -/
 private theorem spectralSpace_points_yoneda_of_isAffine (U : BigFppfOver B S hS)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)) :
     SpectralSpace (points B S hS (yoneda.obj U)) :=
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
   spectralSpace_points_of_isQuasiCompactSpace_isAbsolutelyQuasiSeparated B S hS (yoneda.obj U)
     (isAlgebraicSpace_yoneda B S hS U) (isQuasiCompactSpace_yoneda_of_isAffine B S hS U hU)
     (isAbsolutelyQuasiSeparated_of_isQuasiSeparatedScheme B S hS (yoneda.obj U)
@@ -145,7 +147,7 @@ the site which is surjective on points is quasi-compact. -/
 private theorem isQuasiCompactSpace_of_affine_chart
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     {A : Subfunctor X} (hA : IsOpenSubspace B S hS A) (U : BigFppfOver B S hS)
-    (hUaff : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hUaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     {f : yoneda.obj U ⟶ A.toFunctor}
     (hfsurj : Function.Surjective (pointsMap B S hS (yoneda.obj U) f)) :
     IsQuasiCompactSpace B S hS A.toFunctor := by
@@ -187,10 +189,10 @@ private theorem isConstructible_preimage_ι_of_isEtaleLocallyConstructible
     (hXqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X)
     {A : Subfunctor X} (hA : IsOpenSubspace B S hS A) (U : BigFppfOver B S hS)
     (f : yoneda.obj U ⟶ A.toFunctor)
-    (hUaff : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hfsurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hUaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hfsurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f)
-    (hfetale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hfetale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f)
     {E : Set (points B S hS X)} (hE : IsEtaleLocallyConstructible B S hS X E) :
     IsConstructible (pointsMap B S hS A.toFunctor A.ι ⁻¹' E) := by
@@ -226,7 +228,7 @@ private theorem isConstructible_preimage_of_isLocallyConstructible
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X)
     {E : Set (points B S hS X)} (hE : IsLocallyConstructible E)
-    (U : BigFppfOver B S hS) (hUaff : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (U : BigFppfOver B S hS) (hUaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (f : yoneda.obj U ⟶ X) (hf : IsEtale B S hS f) :
     IsConstructible (pointsMap B S hS (yoneda.obj U) f ⁻¹' E) := by
   classical
@@ -329,3 +331,4 @@ theorem isEtaleLocallyConstructible_iff_isLocallyConstructible
 end AlgebraicGeometry.Space
 
 end
+end Stacks

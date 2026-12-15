@@ -40,14 +40,16 @@ goes through the source's group of triples `(L̄, D, ᾱ)`.
 * [Stacks Project, Tag 03RP](https://stacks.math.columbia.edu/tag/03RP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite AlgebraicGeometry.AffineCurveRankCount
+open _root_.CategoryTheory Opposite AlgebraicGeometry.AffineCurveRankCount
   AlgebraicGeometry.AffineCurveRankData
 
 universe t u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.SmallEtale.zariskiPicardAddCommGroup
 
@@ -67,24 +69,24 @@ theorem subsingleton_primeSpectrum_of_isField {R : Type u} [CommRing R] (hR : Is
     exact p.isPrime.ne_top (p.asIdeal.eq_top_of_isUnit_mem ha (IsUnit.of_mul_eq_one b hb))
   exact ⟨fun p q => PrimeSpectrum.ext ((key p).trans (key q).symm)⟩
 
-variable (k : Type u) [Field k] {X Xbar : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  (fbar : Xbar ⟶ Spec (.of k)) [IsCurve k f] [IsProper fbar] (j : X ⟶ Xbar) [IsOpenImmersion j]
+variable (k : Type u) [Field k] {X Xbar : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+  (fbar : Xbar ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.IsProper fbar] (j : X ⟶ Xbar) [AlgebraicGeometry.IsOpenImmersion j]
 
 include fbar in
 /-- **An affine curve has at least one puncture**: if `j` were onto, `X` would be affine and
 proper, so a point. -/
-theorem nonempty_compl_range [IsAffine X] (hj : j ≫ fbar = f) :
+theorem nonempty_compl_range [AlgebraicGeometry.IsAffine X] (hj : j ≫ fbar = f) :
     (Set.range j.base)ᶜ.Nonempty := by
   by_contra hne
   rw [Set.not_nonempty_iff_eq_empty, Set.compl_empty_iff] at hne
-  have : IsIso j := (isIso_iff_isOpenImmersion_and_epi_base j).2
+  have : IsIso j := (AlgebraicGeometry.isIso_iff_isOpenImmersion_and_epi_base j).2
     ⟨inferInstance, (TopCat.epi_iff_surjective _).2 (Set.range_eq_univ.1 hne)⟩
-  have : UniversallyClosed f := by
+  have : AlgebraicGeometry.UniversallyClosed f := by
     rw [← hj]
     infer_instance
   have : Subsingleton X := by
-    have : Subsingleton ↥(Spec Γ(X, ⊤)) :=
-      subsingleton_primeSpectrum_of_isField (isField_of_universallyClosed k f)
+    have : Subsingleton ↥(AlgebraicGeometry.Spec Γ(X, ⊤)) :=
+      subsingleton_primeSpectrum_of_isField (AlgebraicGeometry.isField_of_universallyClosed k f)
     exact ⟨fun a b => X.isoSpec.hom.isOpenEmbedding.injective (Subsingleton.elim _ _)⟩
   have h₁ : topologicalKrullDim X = 1 := IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)
   rw [topologicalKrullDim, Order.krullDim_eq_of_orderIso (irreducibleSetEquivPoints (α := X)),
@@ -97,24 +99,24 @@ end NotProper
 
 section Punctures
 
-variable (k : Type u) [Field k] [IsAlgClosed k] {X Xbar : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  (fbar : Xbar ⟶ Spec (.of k)) [IsCurve k f] [Smooth f] [IsCurve k fbar] [Smooth fbar]
-  [IsProjectiveVariety k fbar] [IsNoetherian Xbar] (j : X ⟶ Xbar) [IsOpenImmersion j]
+variable (k : Type u) [Field k] [IsAlgClosed k] {X Xbar : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+  (fbar : Xbar ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.Smooth f] [IsCurve k fbar] [AlgebraicGeometry.Smooth fbar]
+  [IsProjectiveVariety k fbar] [AlgebraicGeometry.IsNoetherian Xbar] (j : X ⟶ Xbar) [AlgebraicGeometry.IsOpenImmersion j]
 
-omit [IsAlgClosed k] [Smooth f] [Smooth fbar] in
+omit [IsAlgClosed k] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.Smooth fbar] in
 include f in
 /-- **The punctures of an affine curve**: `X̄ ∖ X` is a nonempty finite set of closed points of
 coheight one, enumerated by `Fin r` when it has `r` elements. -/
-theorem exists_punctures [IsAffine X] (hj : j ≫ fbar = f) (r : ℕ)
+theorem exists_punctures [AlgebraicGeometry.IsAffine X] (hj : j ≫ fbar = f) (r : ℕ)
     (hr : Nat.card ↥(Set.range j.base)ᶜ = r) :
     ∃ r' : ℕ, r = r' + 1 ∧ ∃ x : Fin (r' + 1) → Xbar, Function.Injective x ∧
       (∀ y, y ∉ Set.range j.base ↔ y ∈ Set.range x) ∧ ∀ i, x i ≠ genericPoint Xbar := by
-  have : IsNoetherian X := AffineCurveRankData.isNoetherian k f
+  have : AlgebraicGeometry.IsNoetherian X := AffineCurveRankData.isNoetherian k f
   have hgen : ∀ y, y ∉ Set.range j.base → y ≠ genericPoint Xbar := fun y hy h =>
     hy (h ▸ genericPoint_mem_range k f fbar j)
   have hfin : (Set.range j.base)ᶜ.Finite :=
     (Stacks.AlgebraicGeometry.UnitsBoundaryValuations.finite_coheight_one_notMem
-      (fun _ _ => Scheme.le_iff_specializes) j.isOpenEmbedding.isOpen_range
+      (fun _ _ => AlgebraicGeometry.Scheme.le_iff_specializes) j.isOpenEmbedding.isOpen_range
       (genericPoint_mem_range k f fbar j)).subset fun y hy =>
         ⟨(coheight_eq_one_and_isClosed k fbar (hgen y hy)).1, hy⟩
   have : Finite ↥(Set.range j.base)ᶜ := hfin.to_subtype
@@ -129,11 +131,11 @@ theorem exists_punctures [IsAffine X] (hj : j ≫ fbar = f) (r : ℕ)
 include f in
 /-- **`Pic(X)` is `n`-divisible** when `Pic⁰(X̄)` is: `Pic(X)` is a quotient of `Pic(X̄)` in
 which the class of a puncture, of degree one, dies, so it is a quotient of `Pic⁰(X̄)`. -/
-theorem exists_nsmul_eq_schemePicard_of_picardDegreeZero [IsAffine X] [IsNoetherian X]
+theorem exists_nsmul_eq_schemePicard_of_picardDegreeZero [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsNoetherian X]
     (hj : j ≫ fbar = f) (n : ℕ)
     (hdvd₀ : ∀ x ∈ curvePicardDegreeZero k Xbar fbar, ∃ y, n • y = x) :
     ∀ q : schemePicard X, ∃ y, q = n • y := by
-  have : IsDominant j := isDominant_of_isOpenImmersion_of_isIntegral j
+  have : AlgebraicGeometry.IsDominant j := isDominant_of_isOpenImmersion_of_isIntegral j
   obtain ⟨r', -, x, hxinj, hxS, hxg⟩ := exists_punctures k f fbar j hj _ rfl
   set deg := picardDegree k fbar (AffineCurveRankData.topologicalKrullDim_le_one k fbar)
   set c0 := cls k fbar x hxg 0
@@ -154,11 +156,11 @@ end Punctures
 
 section AffineCurve
 
-variable (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] (B : BigEtaleSite.{u}) (hX : B.Contains X) (n : ℕ)
+variable (k : Type u) [Field k] [IsAlgClosed k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] (B : BigEtaleSite.{u}) (hX : B.Contains X) (n : ℕ)
   [HasExt.{t} (Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u})]
 
-omit [IsAlgClosed k] [IsCurve k f] [Smooth f] in
+omit [IsAlgClosed k] [IsCurve k f] [AlgebraicGeometry.Smooth f] in
 include f in
 /-- **The kernel of `H¹_ét(X, μ_n) ⟶ Pic(X)[n]` is `Γ(X, 𝒪_X)^*/n`.** -/
 theorem nonempty_ker_etaleH1RootsOfUnityToPicardNTorsion_addEquiv (hn : IsUnit (n : k)) :
@@ -189,7 +191,7 @@ theorem nonempty_ker_etaleH1RootsOfUnityToPicardNTorsion_addEquiv (hn : IsUnit (
       (QuotientAddGroup.quotientAddEquivOfEq hκ))⟩
 
 /-- `Pic(X̄)[n] = Pic⁰(X̄)[n]` on a projective curve: torsion has degree zero. -/
-def torsionEquivCurvePicardDegreeZeroTorsion {Xbar : Scheme.{u}} (fbar : Xbar ⟶ Spec (.of k))
+def torsionEquivCurvePicardDegreeZeroTorsion {Xbar : AlgebraicGeometry.Scheme.{u}} (fbar : Xbar ⟶ AlgebraicGeometry.Spec (.of k))
     [IsCurve k fbar] [IsProjectiveVariety k fbar] (hn : n ≠ 0) :
     ↥(torsion n (schemePicard Xbar)) ≃+ ↥(curvePicardDegreeZeroTorsion k Xbar fbar n) where
   toFun t := ⟨⟨t.val, by
@@ -206,9 +208,9 @@ def torsionEquivCurvePicardDegreeZeroTorsion {Xbar : Scheme.{u}} (fbar : Xbar �
 include f in
 /-- **Clause (2) of [Stacks, Tag 03RR]: `H¹_ét(X, μ_n) ≅ (𝐙/n𝐙)^{2g + r - 1}`**, for an affine
 smooth curve over exactly the two inputs about `X̄` that [Stacks, Tag 03RQ] carries. -/
-theorem nonempty_etaleH1RootsOfUnity_affineCurve_of_jacobian (hn : IsUnit (n : k)) [IsAffine X]
-    {Xbar : Scheme.{u}} (fbar : Xbar ⟶ Spec (.of k)) [IsCurve k fbar] [Smooth fbar]
-    [IsProjectiveVariety k fbar] (j : X ⟶ Xbar) [IsOpenImmersion j] (hj : j ≫ fbar = f)
+theorem nonempty_etaleH1RootsOfUnity_affineCurve_of_jacobian (hn : IsUnit (n : k)) [AlgebraicGeometry.IsAffine X]
+    {Xbar : AlgebraicGeometry.Scheme.{u}} (fbar : Xbar ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k fbar] [AlgebraicGeometry.Smooth fbar]
+    [IsProjectiveVariety k fbar] (j : X ⟶ Xbar) [AlgebraicGeometry.IsOpenImmersion j] (hj : j ≫ fbar = f)
     (r : ℕ) (hr : Nat.card ↥(Set.range j.base)ᶜ = r)
     (hdvd₀ : ∀ x ∈ curvePicardDegreeZero k Xbar fbar, ∃ y, n • y = x)
     (hgenus : Nonempty (↥(curvePicardDegreeZeroTorsion k Xbar fbar n) ≃+
@@ -217,9 +219,9 @@ theorem nonempty_etaleH1RootsOfUnity_affineCurve_of_jacobian (hn : IsUnit (n : k
       (Fin (2 * genus fbar + r - 1) → ZMod n)) := by
   have hn0 : n ≠ 0 := ne_zero_of_isUnit_natCast k n hn
   have : NeZero n := ⟨hn0⟩
-  have : IsNoetherian X := AffineCurveRankData.isNoetherian k f
-  have : IsNoetherian Xbar := AffineCurveRankData.isNoetherian k fbar
-  have : IsDominant j := isDominant_of_isOpenImmersion_of_isIntegral j
+  have : AlgebraicGeometry.IsNoetherian X := AffineCurveRankData.isNoetherian k f
+  have : AlgebraicGeometry.IsNoetherian Xbar := AffineCurveRankData.isNoetherian k fbar
+  have : AlgebraicGeometry.IsDominant j := isDominant_of_isOpenImmersion_of_isIntegral j
   obtain ⟨r', rfl, x, hxinj, hxS, hxg⟩ := exists_punctures k f fbar j hj r hr
   -- the rank count
   obtain ⟨eπ⟩ := nonempty_ker_etaleH1RootsOfUnityToPicardNTorsion_addEquiv k X f B hX n hn
@@ -250,8 +252,8 @@ as well, `Pic⁰(X̄)` divisible by `n` and `Pic⁰(X̄)[n] ≅ (𝐙/n𝐙)^{2g
 * `H¹_ét(X, μ_n) ≅ (𝐙/n𝐙)^{2g + r - 1}`;
 * `H^q_ét(X, μ_n) = 0` for `q ≥ 2`. -/
 theorem etaleCohomology_rootsOfUnity_affineSmoothCurve_of_picardDegreeZero (hn : IsUnit (n : k))
-    [IsAffine X] {Xbar : Scheme.{u}} (fbar : Xbar ⟶ Spec (.of k)) [IsCurve k fbar] [Smooth fbar]
-    [IsProjectiveVariety k fbar] (j : X ⟶ Xbar) [IsOpenImmersion j] (hj : j ≫ fbar = f)
+    [AlgebraicGeometry.IsAffine X] {Xbar : AlgebraicGeometry.Scheme.{u}} (fbar : Xbar ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k fbar] [AlgebraicGeometry.Smooth fbar]
+    [IsProjectiveVariety k fbar] (j : X ⟶ Xbar) [AlgebraicGeometry.IsOpenImmersion j] (hj : j ≫ fbar = f)
     (r : ℕ) (hr : Nat.card ↥(Set.range j.base)ᶜ = r)
     (hdvd₀ : ∀ x ∈ curvePicardDegreeZero k Xbar fbar, ∃ y, n • y = x)
     (hgenus : Nonempty (↥(curvePicardDegreeZeroTorsion k Xbar fbar n) ≃+
@@ -260,8 +262,8 @@ theorem etaleCohomology_rootsOfUnity_affineSmoothCurve_of_picardDegreeZero (hn :
       Nonempty (Sheaf.H (kummerSmallEtale B X hX n).X₁ 1 ≃+
         (Fin (2 * genus fbar + r - 1) → ZMod n)) ∧
       ∀ q, 2 ≤ q → Subsingleton (Sheaf.H (kummerSmallEtale B X hX n).X₁ q) := by
-  have : IsNoetherian X := AffineCurveRankData.isNoetherian k f
-  have : IsNoetherian Xbar := AffineCurveRankData.isNoetherian k fbar
+  have : AlgebraicGeometry.IsNoetherian X := AffineCurveRankData.isNoetherian k f
+  have : AlgebraicGeometry.IsNoetherian Xbar := AffineCurveRankData.isNoetherian k fbar
   obtain ⟨h0, h3⟩ := etaleCohomology_rootsOfUnity_affineSmoothCurve_clauses_one_three_of_gm
     k X f B hX n hn (exists_nsmul_eq_schemePicard_of_picardDegreeZero k f fbar j hj n hdvd₀)
   exact ⟨h0, nonempty_etaleH1RootsOfUnity_affineCurve_of_jacobian k X f B hX n hn fbar j hj r hr
@@ -272,3 +274,4 @@ end AffineCurve
 end AlgebraicGeometry
 
 end
+end Stacks

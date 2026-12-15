@@ -209,7 +209,7 @@ comparison is the unbounded one, transported across the three presentations of t
 involved as lifts. -/
 instance natTransCommShiftPlusQuotientCompQhIso :
     NatTrans.CommShift (DerivedCategory.Plus.quotientCompQhIso A).hom ℤ := by
-  refine NatTrans.commShift_of_whiskerRight _ DerivedCategory.Plus.ι ?_
+  refine CategoryTheory.NatTrans.commShift_of_whiskerRight _ DerivedCategory.Plus.ι ?_
   let eQh : DerivedCategory.Plus.Qh ⋙ DerivedCategory.Plus.ι ≅
       HomotopyCategory.Plus.ι A ⋙ DerivedCategory.Qh := ObjectProperty.liftCompιIso ..
   let eQuot : HomotopyCategory.Plus.quotient A ⋙ HomotopyCategory.Plus.ι A ≅
@@ -220,7 +220,7 @@ instance natTransCommShiftPlusQuotientCompQhIso :
   have : NatTrans.CommShift eQh.hom ℤ := Functor.CommShift.ofComp_compatibility _ _
   have : NatTrans.CommShift eQuot.hom ℤ := Functor.CommShift.ofComp_compatibility _ _
   have : NatTrans.CommShift eQ.hom ℤ := Functor.CommShift.ofComp_compatibility _ _
-  refine NatTrans.commShift_of_eq (θ :=
+  refine CategoryTheory.NatTrans.commShift_of_eq (θ :=
     (Functor.associator (HomotopyCategory.Plus.quotient A) DerivedCategory.Plus.Qh
         DerivedCategory.Plus.ι).hom ≫
       Functor.whiskerLeft (HomotopyCategory.Plus.quotient A) eQh.hom ≫
@@ -254,7 +254,7 @@ and commutes with the shift, and after whiskering with it the comparison is the 
 categories, transported across the four presentations of the functors involved as lifts. -/
 instance natTransCommShift_mapCochainComplexPlusQuotientIso (P : A ⥤ B) [P.Additive] :
     NatTrans.CommShift (mapCochainComplexPlusQuotientIso P).hom ℤ := by
-  refine NatTrans.commShift_of_whiskerRight _ (HomotopyCategory.Plus.ι B) ?_
+  refine CategoryTheory.NatTrans.commShift_of_whiskerRight _ (HomotopyCategory.Plus.ι B) ?_
   let eQuotB : HomotopyCategory.Plus.quotient B ⋙ HomotopyCategory.Plus.ι B ≅
       CochainComplex.Plus.ι B ⋙ HomotopyCategory.quotient B (ComplexShape.up ℤ) :=
     ObjectProperty.liftCompιIso ..
@@ -271,7 +271,7 @@ instance natTransCommShift_mapCochainComplexPlusQuotientIso (P : A ⥤ B) [P.Add
   have : NatTrans.CommShift eMcp.hom ℤ := Functor.CommShift.ofComp_compatibility _ _
   have : NatTrans.CommShift eQuotA.hom ℤ := Functor.CommShift.ofComp_compatibility _ _
   have : NatTrans.CommShift eMapHCP.hom ℤ := Functor.CommShift.ofComp_compatibility _ _
-  refine NatTrans.commShift_of_eq (θ :=
+  refine CategoryTheory.NatTrans.commShift_of_eq (θ :=
     (Functor.associator P.mapCochainComplexPlus (HomotopyCategory.Plus.quotient B)
         (HomotopyCategory.Plus.ι B)).hom ≫
       Functor.whiskerLeft P.mapCochainComplexPlus eQuotB.hom ≫
@@ -316,8 +316,8 @@ commutes with the shift; the composite is rebracketed by associators so that ins
 put the three together. -/
 lemma natTransCommShift_mapCochainComplexPlusDerivedUnit (P : A ⥤ B) [P.Additive]
     [EnoughInjectives A] :
-    NatTrans.CommShift (Functor.mapCochainComplexPlusDerivedUnit P) ℤ := by
-  refine NatTrans.commShift_of_eq (θ :=
+    NatTrans.CommShift (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit P) ℤ := by
+  refine CategoryTheory.NatTrans.commShift_of_eq (θ :=
     Functor.whiskerLeft P.mapCochainComplexPlus (DerivedCategory.Plus.quotientCompQhIso B).inv ≫
       (Functor.associator P.mapCochainComplexPlus (HomotopyCategory.Plus.quotient B)
         DerivedCategory.Plus.Qh).inv ≫
@@ -332,7 +332,7 @@ lemma natTransCommShift_mapCochainComplexPlusDerivedUnit (P : A ⥤ B) [P.Additi
   refine NatTrans.ext (funext fun K => ?_)
   simp only [NatTrans.comp_app, Functor.associator_hom_app, Functor.associator_inv_app,
     Functor.whiskerRight_app, Functor.whiskerLeft_app, Category.id_comp]
-  refine Eq.trans (Functor.mapCochainComplexPlusDerivedUnit_app P K) ?_
+  refine Eq.trans (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_app P K) ?_
   exact eq_of_mid_id _ _ (DerivedCategory.Plus.Qh.map_id _) _ _
 
 end Unit
@@ -598,7 +598,7 @@ theorem singleDerivedUnit_comm (n a a' : ℤ) (h : n + a = a') (Z : A) :
           ((DerivedCategory.Plus.singleFunctor A a').obj Z) ≫
         P.rightDerivedFunctorPlus.map
           (((DerivedCategory.Plus.singleFunctors A).shiftIso n a a' h).hom.app Z) := by
-  have hu : NatTrans.CommShift (Functor.mapCochainComplexPlusDerivedUnit P) ℤ :=
+  have hu : NatTrans.CommShift (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit P) ℤ :=
     natTransCommShift_mapCochainComplexPlusDerivedUnit P
   have hD : DerivedCategory.Plus.Q.map
           (((cplusSingleFunctors B).shiftIso n a a' h).hom.app (P.obj Z)) ≫
@@ -617,10 +617,10 @@ theorem singleDerivedUnit_comm (n a a' : ℤ) (h : n + a = a') (Z : A) :
         (DerivedCategory.Plus.Q.map_comp _ _))
   have hCS : ((P.mapCochainComplexPlus ⋙ DerivedCategory.Plus.Q).commShiftIso n).inv.app
           ((singlePlusFunctor A a').obj Z) ≫
-        (Functor.mapCochainComplexPlusDerivedUnit P).app
+        (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit P).app
           ((shiftFunctor (CochainComplex.Plus A) n).obj ((singlePlusFunctor A a').obj Z)) =
       (shiftFunctor (DerivedCategory.Plus B) n).map
-          ((Functor.mapCochainComplexPlusDerivedUnit P).app
+          ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit P).app
             ((singlePlusFunctor A a').obj Z)) ≫
         ((DerivedCategory.Plus.Q ⋙ P.rightDerivedFunctorPlus).commShiftIso n).inv.app
           ((singlePlusFunctor A a').obj Z) := by
@@ -641,7 +641,7 @@ theorem singleDerivedUnit_comm (n a a' : ℤ) (h : n + a = a') (Z : A) :
       ((mapSinglePlus P a').app Z) n).symm
     (Functor.commShiftIso_comp_inv_app P.mapCochainComplexPlus DerivedCategory.Plus.Q n
       ((singlePlusFunctor A a').obj Z)).symm
-    ((Functor.mapCochainComplexPlusDerivedUnit P).naturality
+    ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit P).naturality
       (((cplusSingleFunctors A).shiftIso n a a' h).hom.app Z))
     hCS
     (((shiftFunctor (DerivedCategory.Plus B) n).map_comp _ _).symm)

@@ -41,7 +41,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 complexes.** If `u : M ⟶ K` is a quasi-isomorphism of bounded above complexes of flat
 `A`-modules and `φ : A →+* A'` is a ring map, then applying `ModuleCat.extendScalars φ` termwise
 to `u` gives a quasi-isomorphism. -/
-theorem quasiIso_extendScalars_map_of_flat {A A' : Type u} [CommRing A] [CommRing A']
+theorem _root_.Stacks.StacksDraft.PseudoCoherence.quasiIso_extendScalars_map_of_flat {A A' : Type u} [CommRing A] [CommRing A']
     (φ : A →+* A') {M K : CochainComplex (ModuleCat.{u} A) ℤ} (b c : ℤ)
     [M.IsStrictlyLE b] [K.IsStrictlyLE c]
     [∀ n : ℤ, Module.Flat A (M.X n)] [∀ n : ℤ, Module.Flat A (K.X n)]
@@ -50,20 +50,20 @@ theorem quasiIso_extendScalars_map_of_flat {A A' : Type u} [CommRing A] [CommRin
       (ComplexShape.up ℤ)).map u) := by
   have hQu : IsIso (DerivedCategory.Q.map u) :=
     (DerivedCategory.isIso_Q_map_iff_quasiIso _ _).2 inferInstance
-  have hM : IsIso ((extendScalarsDerivedCounit φ).app M) :=
-    isIso_extendScalarsDerivedCounit_app_of_flat φ M b
-  have hK : IsIso ((extendScalarsDerivedCounit φ).app K) :=
-    isIso_extendScalarsDerivedCounit_app_of_flat φ K c
-  have hFu : IsIso ((DerivedCategory.Q ⋙ extendScalarsDerived φ).map u) := by
-    change IsIso ((extendScalarsDerived φ).map (DerivedCategory.Q.map u))
+  have hM : IsIso ((Stacks.StacksDraft.PseudoCoherence.extendScalarsDerivedCounit φ).app M) :=
+    Stacks.StacksDraft.PseudoCoherence.isIso_extendScalarsDerivedCounit_app_of_flat φ M b
+  have hK : IsIso ((Stacks.StacksDraft.PseudoCoherence.extendScalarsDerivedCounit φ).app K) :=
+    Stacks.StacksDraft.PseudoCoherence.isIso_extendScalarsDerivedCounit_app_of_flat φ K c
+  have hFu : IsIso ((DerivedCategory.Q ⋙ Stacks.StacksDraft.PseudoCoherence.extendScalarsDerived φ).map u) := by
+    change IsIso ((Stacks.StacksDraft.PseudoCoherence.extendScalarsDerived φ).map (DerivedCategory.Q.map u))
     infer_instance
   have h : ((ModuleCat.extendScalars.{u, u, u} φ).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
         DerivedCategory.Q).map u =
-      inv ((extendScalarsDerivedCounit φ).app M) ≫
-        ((DerivedCategory.Q ⋙ extendScalarsDerived φ).map u ≫
-          (extendScalarsDerivedCounit φ).app K) := by
+      inv ((Stacks.StacksDraft.PseudoCoherence.extendScalarsDerivedCounit φ).app M) ≫
+        ((DerivedCategory.Q ⋙ Stacks.StacksDraft.PseudoCoherence.extendScalarsDerived φ).map u ≫
+          (Stacks.StacksDraft.PseudoCoherence.extendScalarsDerivedCounit φ).app K) := by
     rw [IsIso.eq_inv_comp]
-    exact ((extendScalarsDerivedCounit φ).naturality u).symm
+    exact ((Stacks.StacksDraft.PseudoCoherence.extendScalarsDerivedCounit φ).naturality u).symm
   have hiso : IsIso (((ModuleCat.extendScalars.{u, u, u} φ).mapHomologicalComplex
       (ComplexShape.up ℤ) ⋙ DerivedCategory.Q).map u) := by
     rw [h]
@@ -85,7 +85,7 @@ affine open cover `U` of `X` whose finite intersections are affine, there is a b
 `M` of finite projective `A`-modules and a **morphism of complexes** `M ⟶ K` to the `A`-linear
 alternating Čech model `K` of `U` which is a quasi-isomorphism. -/
 theorem exists_finiteProjectiveModel_quasiIso [IsNoetherianRing A] [IsProper f]
-    [F.IsCoherent] [LinearOrder I]
+    [(Root.SheafOfModules.IsCoherent F)] [LinearOrder I]
     (haff : ∀ (r : ℕ) (s : Fin (r + 1) → I), IsAffineOpen (⨅ k, U (s k)))
     (hflat : IsFlatOver f.toLRSHom.toShHom F) :
     ∃ (M : CochainComplex (ModuleCat.{u} A) ℤ) (a b : ℤ),

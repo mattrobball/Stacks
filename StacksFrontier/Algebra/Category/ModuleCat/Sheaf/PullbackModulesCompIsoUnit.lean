@@ -77,7 +77,7 @@ never compares the two sheaves of modules themselves.
 @[expose] public noncomputable section
 
 open CategoryTheory Limits AlgebraicGeometry CategoryTheory.Sheaf
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
 
 namespace Stacks.SheafOfModules
 
@@ -124,8 +124,8 @@ private lemma unit_comp_map_comp_map_eq_comp_unit_app_comp_map
 
 section Unit
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
-  {Z : RingedSite.{u'', v'', w''}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
+  {Z : AlgebraicGeometry.RingedSite.{u'', v'', w''}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{w''} RingCat.{w''})]
@@ -204,29 +204,29 @@ private lemma moduleSheafFunctor_map_comp_unit_app
       SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
     (aψ : Lψ ⊣ pushforwardModules ψ.toModulesHom) (aφ : Lφ ⊣ pushforwardModules φ.toModulesHom)
     (ηψ : ψ.toModulesHom.toToposHom.inverseImage.obj
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) A) ⟶
-      Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) (Lψ.obj A))
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) A) ⟶
+      CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) (Lψ.obj A))
     (ηφ : φ.toModulesHom.toToposHom.inverseImage.obj
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) (Lψ.obj A)) ⟶
-      Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (Lφ.obj (Lψ.obj A)))
-    (hψ : (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) (Lψ.obj A)) ⟶
+      CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (Lφ.obj (Lψ.obj A)))
+    (hψ : (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
         (aψ.unit.app A) =
       ψ.toModulesHom.toToposHom.adj.unit.app
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) A) ≫
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) A) ≫
         ψ.toModulesHom.toToposHom.pushforward.map ηψ)
-    (hφ : (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+    (hφ : (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
         (aφ.unit.app (Lψ.obj A)) =
       φ.toModulesHom.toToposHom.adj.unit.app
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) (Lψ.obj A)) ≫
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) (Lψ.obj A)) ≫
         φ.toModulesHom.toToposHom.pushforward.map ηφ) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
         ((aψ.comp aφ).unit.app A) =
       (ψ.toToposHom.comp φ.toToposHom).adj.unit.app
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) A) ≫
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) A) ≫
         (ψ.toToposHom.comp φ.toToposHom).pushforward.map
           (φ.toToposHom.inverseImage.map ηψ ≫ ηφ) := by
   rw [Adjunction.comp_unit_app,
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map_comp, hψ,
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map_comp, hψ,
     moduleSheafFunctor_map_pushforwardModules_map ψ.toModulesHom (aφ.unit.app (Lψ.obj A)), hφ]
   exact unit_comp_map_comp_map_eq_comp_unit_app_comp_map ψ.toToposHom.adj
     φ.toToposHom.adj ηψ ηφ
@@ -245,8 +245,8 @@ first if `f` were typed at either of them. -/
 private lemma comp_moduleSheafFunctor_map_pushforwardModulesCompIso_hom_app
     {T : Sheaf Z.J (Type w'')} (M : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (f : T ⟶ (ψ.toToposHom.comp φ.toToposHom).pushforward.obj
-      (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)) :
-    f ≫ (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+      (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)) :
+    f ≫ (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
         ((pushforwardModulesCompIso φ.toModulesHom ψ.toModulesHom (ψ.comp φ).toModulesHom
           (compPushforwardToposIso φ ψ) (compPushforwardToposIso_fSharpSet φ ψ)).hom.app M) =
       f :=
@@ -254,7 +254,7 @@ private lemma comp_moduleSheafFunctor_map_pushforwardModulesCompIso_hom_app
     ψ.toModulesHom (ψ.comp φ).toModulesHom (compPushforwardToposIso φ ψ)
     (compPushforwardToposIso_fSharpSet φ ψ) M)).trans
   ((whisker_eq f (compPushforwardToposIso_hom_app φ ψ
-    (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))).trans
+    (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))).trans
     (Category.comp_id f))
 
 omit [HasWeakSheafify X.J AddCommGrpCat] [X.J.WEqualsLocallyBijective AddCommGrpCat]
@@ -289,36 +289,36 @@ private lemma homEquiv_extendScalarsUnitSheafHom_comp_pullbackModulesCompAdjIso
           (compPushforwardToposIso φ ψ) (compPushforwardToposIso_fSharpSet φ ψ)).hom.app
           (Lφ.obj (Lψ.obj A)))
     (ηψ : ψ.toModulesHom.toToposHom.inverseImage.obj
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) A) ⟶
-      Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) (Lψ.obj A))
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) A) ⟶
+      CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) (Lψ.obj A))
     (ηφ : φ.toModulesHom.toToposHom.inverseImage.obj
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) (Lψ.obj A)) ⟶
-      Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (Lφ.obj (Lψ.obj A)))
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) (Lψ.obj A)) ⟶
+      CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (Lφ.obj (Lψ.obj A)))
     (ηχ : (ψ.comp φ).toModulesHom.toToposHom.inverseImage.obj
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) A) ⟶
-      Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (Lχ.obj A))
-    (hψ : (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) A) ⟶
+      CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (Lχ.obj A))
+    (hψ : (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
         (aψ.unit.app A) =
       ψ.toModulesHom.toToposHom.adj.unit.app
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) A) ≫
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) A) ≫
         ψ.toModulesHom.toToposHom.pushforward.map ηψ)
-    (hφ : (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+    (hφ : (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
         (aφ.unit.app (Lψ.obj A)) =
       φ.toModulesHom.toToposHom.adj.unit.app
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) (Lψ.obj A)) ≫
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) (Lψ.obj A)) ≫
         φ.toModulesHom.toToposHom.pushforward.map ηφ)
-    (hχ : (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+    (hχ : (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
         (aχ.unit.app A) =
       (ψ.comp φ).toModulesHom.toToposHom.adj.unit.app
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) A) ≫
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) A) ≫
         (ψ.comp φ).toModulesHom.toToposHom.pushforward.map ηχ) :
     (ψ.toToposHom.comp φ.toToposHom).adj.homEquiv
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) A)
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (Lφ.obj (Lψ.obj A)))
-        (ηχ ≫ (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) A)
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (Lφ.obj (Lψ.obj A)))
+        (ηχ ≫ (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
           (c.app A)) =
       (ψ.toToposHom.comp φ.toToposHom).adj.unit.app
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) A) ≫
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) A) ≫
         (ψ.toToposHom.comp φ.toToposHom).pushforward.map
           (φ.toToposHom.inverseImage.map ηψ ≫ ηφ) := by
   refine Eq.trans (Adjunction.homEquiv_unit _ _ _ _) ?_
@@ -329,16 +329,16 @@ private lemma homEquiv_extendScalarsUnitSheafHom_comp_pullbackModulesCompAdjIso
   refine Eq.trans (whisker_eq _
     (moduleSheafFunctor_map_pushforwardModules_map (ψ.comp φ).toModulesHom (c.app A)).symm) ?_
   refine Eq.trans
-    ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map_comp _ _).symm ?_
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map_comp _ _).symm ?_
   refine Eq.trans (congrArg
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map hc) ?_
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map hc) ?_
   refine Eq.trans
-    ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map_comp _ _) ?_
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map_comp _ _) ?_
   refine Eq.trans (eq_whisker
     (moduleSheafFunctor_map_comp_unit_app φ ψ A aψ aφ ηψ ηφ hψ hφ) _) ?_
   exact comp_moduleSheafFunctor_map_pushforwardModulesCompIso_hom_app φ ψ (Lφ.obj (Lψ.obj A))
     ((ψ.toToposHom.comp φ.toToposHom).adj.unit.app
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) A) ≫
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) A) ≫
       (ψ.toToposHom.comp φ.toToposHom).pushforward.map
         (φ.toToposHom.inverseImage.map ηψ ≫ ηφ))
 
@@ -359,14 +359,14 @@ with that unit in front, and that one is the unit identity the compositor is def
 underlying sheaves of sets. -/
 theorem extendScalarsUnitSheafHom_comp_pullbackModulesCompAdjIso :
     extendScalarsUnitSheafHom (ψ.comp φ).toModulesHom A ≫
-        (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
           ((pullbackModulesCompAdjIso φ ψ).hom.app A) =
       φ.toToposHom.inverseImage.map (extendScalarsUnitSheafHom ψ.toModulesHom A) ≫
         extendScalarsUnitSheafHom φ.toModulesHom
           ((ψ.toModulesHom.pullbackModules).obj A) := by
   refine ((ψ.toToposHom.comp φ.toToposHom).adj.homEquiv
-    (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) A)
-    (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+    (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) A)
+    (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
       ((φ.toModulesHom.pullbackModules).obj
         ((ψ.toModulesHom.pullbackModules).obj A)))).injective ?_
   exact (homEquiv_extendScalarsUnitSheafHom_comp_pullbackModulesCompAdjIso φ ψ A

@@ -32,6 +32,7 @@ model `AlgebraicGeometry.SmallEtale.modelSite` of the small étale ringed site o
 * [Stacks Project, Tag 08JP](https://stacks.math.columbia.edu/tag/08JP)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -41,7 +42,7 @@ attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocally
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -49,7 +50,7 @@ namespace AlgebraicGeometry.SmallEtale
 
 /-- In a distinguished triangle whose first vertex has vanishing cohomology in degrees `n` and
 `n + 1`, the second morphism is an isomorphism on cohomology in degree `n`. -/
-theorem _root_.DerivedCategory.isIso_homologyMap_mor₂_of_isZero {C : Type*} [Category C]
+theorem _root_.Stacks.DerivedCategory.isIso_homologyMap_mor₂_of_isZero {C : Type*} [Category C]
     [Abelian C] [HasDerivedCategory C] (Tr : Pretriangulated.Triangle (DerivedCategory C))
     (hT : Tr ∈ distTriang _) (n : ℤ)
     (h₀ : IsZero ((DerivedCategory.homologyFunctor C n).obj Tr.obj₁))
@@ -156,7 +157,7 @@ abbrev chartFunctor : RingedSite.ChartFunctor (modelSite E T hT) where
 
 /-- On a quasi-coherent module, coherence is finite presentation of its pullback to the model. -/
 theorem isCoherent_iff_chartFunctor (M : T.Modules) (hM : M.IsQuasicoherent) :
-    M.IsCoherent ↔ ((chartFunctor E T hT).Φ.obj M).IsFinitePresentation := by
+    (Root.SheafOfModules.IsCoherent M) ↔ ((chartFunctor E T hT).Φ.obj M).IsFinitePresentation := by
   refine (Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_iff_isFinitePresentation
     M).trans ?_
   refine (isFinitePresentation_associatedModule_iff E T hT M hM).trans ?_
@@ -279,7 +280,7 @@ theorem chartFunctor_exists_iso (L : RingedSite.StdDerived (modelSite E T hT))
     let N := (DerivedCategory.homologyFunctor _ n).obj L₀
     have e : (modelModulesEquiv E T hT).functor.obj N ≅
         (RingedSite.stdHomology (modelSite E T hT) n).obj L :=
-      (((modelModulesEquiv E T hT).functor.mapDerivedCategoryHomologyIso n).app L₀).symm ≪≫
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (modelModulesEquiv E T hT).functor n)).app L₀).symm ≪≫
         (DerivedCategory.homologyFunctor _ n).mapIso ((modelDerived E T hT).counitIso.app L)
     have hN : N.IsFinitePresentation :=
       (isFinitePresentation_modelModulesEquiv_functor_obj_iff E T hT N).1
@@ -361,10 +362,10 @@ theorem isIso_homComparisonMonoidal_of_bound (ω : RingedSite.SchemeStdDerived T
             (op ((chartFunctor E T hT).derived.obj Y))).obj ((chartFunctor E T hT).derived.obj ω))))
     (X : RingedSite.SchemeStdDerived T) (hX : RingedSite.SchemeCoherent T X) :
     letI := HasDerivedCategory.standard
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf T.zariskiRingedTopos.O))
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedTopos T).O))
     letI := HasDerivedCategory.standard
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (smallModelRingedTopos E T hT).O))
-    letI := Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal T.zariskiRingedTopos.O
+    letI := Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal (AlgebraicGeometry.Scheme.zariskiRingedTopos T).O
     letI := Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal (smallModelRingedTopos E T hT).O
     letI : (Stacks.Sheaves.DerivedPullback.pullbackToposMapDerived
       (toZariskiSmallModelHom E T hT)).Monoidal := derivedPullbackSmallModelMonoidal E T hT
@@ -375,15 +376,15 @@ theorem isIso_homComparisonMonoidal_of_bound (ω : RingedSite.SchemeStdDerived T
       X ω) := by
   let : HasDerivedCategory T.Modules := HasDerivedCategory.standard _
   let := HasDerivedCategory.standard
-    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf T.zariskiRingedTopos.O))
+    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedTopos T).O))
   let := HasDerivedCategory.standard
     (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (smallModelRingedTopos E T hT).O))
-  let := Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal T.zariskiRingedTopos.O
+  let := Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal (AlgebraicGeometry.Scheme.zariskiRingedTopos T).O
   let := Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal (smallModelRingedTopos E T hT).O
   let : (Stacks.Sheaves.DerivedPullback.pullbackToposMapDerived
     (toZariskiSmallModelHom E T hT)).Monoidal := derivedPullbackSmallModelMonoidal E T hT
   let := HasDerivedCategory.standard
-    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf T.zariskiRingedSite.O))
+    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite T).O))
   obtain ⟨bT, hbT⟩ := RingedSite.exists_bound_schemeDual T ω hω
   obtain ⟨n₀, hn₀⟩ := Stacks.Duality.isBoundedBelow_of_isDualizingComplex ω hω
   have hge : ω.IsGE n₀ := (DerivedCategory.isGE_iff ω n₀).2 hn₀
@@ -402,22 +403,22 @@ theorem isIso_homComparisonMonoidal_of_bound (ω : RingedSite.SchemeStdDerived T
   have hX'c : RingedSite.SchemeCoherent T X' := schemeCoherent_truncLT T hX m
   have hX'b : ∀ j : ℤ, m - 1 < j → IsZero ((RingedSite.schemeStdHomology T j).obj X') :=
     fun j hj => DerivedCategory.isZero_of_isLE X' (m - 1) j hj
-  have hc' : IsIso (RingedSite.homComparisonMonoidal (X := T.zariskiRingedSite)
+  have hc' : IsIso (RingedSite.homComparisonMonoidal (X := (AlgebraicGeometry.Scheme.zariskiRingedSite T))
       (Y := smallModelRingedTopos E T hT) P X' ω) :=
     isIso_homComparisonMonoidal_derivedPullbackSmallModel_of_isPseudoCoherent E T hT X' ω
       (Scheme.zariskiRingedSite_isPseudoCoherent T X' hX'c (m - 1) hX'b) n₀ hge
   have nat := RingedSite.homComparisonMonoidal_naturality_source
-    (X := T.zariskiRingedSite) (Y := smallModelRingedTopos E T hT) P i ω
+    (X := (AlgebraicGeometry.Scheme.zariskiRingedSite T)) (Y := smallModelRingedTopos E T hT) P i ω
   obtain ⟨δ, hδ⟩ := RingedSite.exists_distinguished_derivedSheafHom (modelSite E T hT) (P.obj ω)
     (P.mapTriangle.obj Tr) (P.map_distinguished _ hTr)
   have hB := DerivedCategory.isIso_homologyMap_mor₂_of_isZero _ hδ n
     (hEt m Y hYc hYge n (by omega)) (hEt m Y hYc hYge (n + 1) (by omega))
-  obtain ⟨δ', hδ'⟩ := RingedSite.exists_distinguished_derivedSheafHom T.zariskiRingedSite ω Tr hTr
+  obtain ⟨δ', hδ'⟩ := RingedSite.exists_distinguished_derivedSheafHom (AlgebraicGeometry.Scheme.zariskiRingedSite T) ω Tr hTr
   have hA₀ := DerivedCategory.isIso_homologyMap_mor₂_of_isZero _ hδ' n
     (hbT m Y hYc hYge n (by omega)) (hbT m Y hYc hYge (n + 1) (by omega))
   have hA : IsIso ((DerivedCategory.homologyFunctor _ n).map
-      (P.map (((RingedSite.derivedSheafHomBifunctor T.zariskiRingedSite).map i.op).app ω))) :=
-    (toZariskiSmallModelHom E T hT).pullbackTopos.isIso_homologyMap_mapDerivedCategory_map _ n hA₀
+      (P.map (((RingedSite.derivedSheafHomBifunctor (AlgebraicGeometry.Scheme.zariskiRingedSite T)).map i.op).app ω))) :=
+    (CategoryTheory.Functor.isIso_homologyMap_mapDerivedCategory_map (toZariskiSmallModelHom E T hT).pullbackTopos _ n hA₀)
   have hfac := congrArg (DerivedCategory.homologyFunctor _ n).map nat
   simp only [Functor.map_comp] at hfac
   have : IsIso ((DerivedCategory.homologyFunctor _ n).map
@@ -471,3 +472,5 @@ def boundedBaseDualityChart (ω : RingedSite.SchemeStdDerived T)
     exact chartFunctor_dualIso_of_isBoundedAbove E T hT ω hω X hX b fun i hi => hab i (Or.inr hi)
 
 end AlgebraicGeometry.SmallEtale
+end
+end Stacks

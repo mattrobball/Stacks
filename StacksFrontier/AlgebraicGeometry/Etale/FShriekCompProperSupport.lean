@@ -42,18 +42,20 @@ presheaves `(f ≫ g)_{p!} F ⟶ g_!(f_! F)`, and sheafifying gives `c'`.
 * [Stacks Project, Tag 0F79](https://stacks.math.columbia.edu/tag/0F79)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Transport
 
 variable (B : BigEtaleSite.{u}) {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
-  [IsSeparated (B.inclusion.map g)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map g)]
 
 /-- The support attached to a support finite over `W` is monotone in it. -/
 public theorem sepCompSupport_mono (W : SmallEtale B Z.obj Z.property)
@@ -107,8 +109,8 @@ end Transport
 section Generator
 
 variable (B : BigEtaleSite.{u}) {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
-  [IsSeparated (B.inclusion.map g)]
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map g)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
 
 /-- **The map `c` of Stacks 0F79 on a generator.** A section supported on a support finite over
@@ -170,7 +172,7 @@ public def sepCompCocone (W : SmallEtale B Z.obj Z.property) :
             (sepCompSection B f g F W E) ≫ ·) ((Category.assoc _ _ _).symm.trans
               (congrArg (· ≫ ts) hw))))) }
 
-variable [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map (f ≫ g))]
+variable [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map (f ≫ g))]
 
 /-- **The transported generators**, as a map from the finite-support sections of `F` along
 `f ≫ g` over `W` to the sections of `f_! F` over `W ×_Z Y`. -/
@@ -217,7 +219,7 @@ public theorem sepCompApp_naturality {W W' : SmallEtale B Z.obj Z.property} (φ 
         ((smallEtaleBaseChange B f).map ψ)).base x) ∈ E.val ↔
       ((SmallEtale.toScheme B X.obj X.property).map
         ((smallEtaleBaseChange B (f ≫ g)).map φ)).base ((sepCompMap B f g W').base x) ∈ E.val
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, hnat]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hnat]
   have hs : AddCommGrpCat.ofHom d.sectionsMap ≫
       AddCommGrpCat.ofHom (sepCompGenMap B f g F W' d.support dE.support hE') =
       AddCommGrpCat.ofHom (sepCompSection B f g F W E) ≫ AddCommGrpCat.ofHom dE.sectionsMap := by
@@ -262,7 +264,7 @@ end Generator
 section Support
 
 variable (B : BigEtaleSite.{u}) {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
-  [IsSeparated (B.inclusion.map g)] [LocallyOfFiniteType (B.inclusion.map g)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map g)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)]
 
 /-- The image in `W ×_Z Y` of the support attached to a support `E ⊆ X_W` finite over `W`. -/
 public abbrev sepCompImage (W : SmallEtale B Z.obj Z.property) (E : FiniteSupport B (f ≫ g) W) :
@@ -278,42 +280,42 @@ public theorem exists_isProperOver_sepCompImage (W : SmallEtale B Z.obj Z.proper
       haveI := locallyOfFiniteType_baseChangeProjection B g W
       IsProperOver (B.inclusion.map (pullback.fst W.obj.hom g)) ⟨sepCompImage B f g W E, hC⟩ := by
   obtain ⟨Zs, i, hi, hfin, hrange⟩ := E.property
-  have : IsImmersion i := hi
+  have : AlgebraicGeometry.IsImmersion i := hi
   let p := i ≫ B.inclusion.map (pullback.fst W.obj.hom (f ≫ g))
   let r := i ≫ sepCompInv B f g W ≫
     B.inclusion.map (baseChangeObjProjection B f (baseChange B g W))
   let q := B.inclusion.map (pullback.fst W.obj.hom g)
-  have : IsFinite p := hfin
-  have : IsSeparated q := MorphismProperty.of_isPullback
+  have : AlgebraicGeometry.IsFinite p := hfin
+  have : AlgebraicGeometry.IsSeparated q := MorphismProperty.of_isPullback
     ((IsPullback.of_hasPullback W.obj.hom g).map B.inclusion).flip inferInstance
-  have : LocallyOfFiniteType q := locallyOfFiniteType_baseChangeProjection B g W
+  have : AlgebraicGeometry.LocallyOfFiniteType q := locallyOfFiniteType_baseChangeProjection B g W
   have hfg : r ≫ q = p := by
     have h := congrArg (sepCompInv B f g W ≫ ·) (sepCompMap_fst B f g W)
     simp only [← Category.assoc, sepCompInv_sepCompMap, Category.id_comp] at h
     simp only [r, q, p]
     exact congrArg (i ≫ ·) ((Category.assoc _ _ _).symm.trans h.symm)
   have hZ : IsProperOver p ⊤ := by
-    change IsProper ((Scheme.IdealSheafData.vanishingIdeal ⊤).subschemeι ≫ p)
+    change AlgebraicGeometry.IsProper ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⊤).subschemeι ≫ p)
     infer_instance
   have hrange' : Set.range (i ≫ sepCompInv B f g W).base = (sepCompSupport B f g W E).val := by
-    rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, hrange]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, hrange]
     ext x
     constructor
     · rintro ⟨y, hy, rfl⟩
       change (sepCompMap B f g W).base ((sepCompInv B f g W).base y) ∈ E.val
-      rw [← Scheme.Hom.comp_apply, sepCompInv_sepCompMap]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, sepCompInv_sepCompMap]
       exact hy
     · intro hx
       refine ⟨_, hx, ?_⟩
       change (sepCompInv B f g W).base ((sepCompMap B f g W).base x) = x
-      rw [← Scheme.Hom.comp_apply, sepCompMap_sepCompInv]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, sepCompMap_sepCompInv]
       rfl
   have hset : r.base '' ((⊤ : Closeds Zs) : Set Zs) = sepCompImage B f g W E := by
     change r.base '' Set.univ = _
     rw [Set.image_univ]
     change Set.range ((i ≫ sepCompInv B f g W) ≫
       B.inclusion.map (baseChangeObjProjection B f (baseChange B g W))).base = _
-    rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, hrange']
+    rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, hrange']
   have hC : IsClosed (sepCompImage B f g W E) :=
     hset ▸ isClosed_image_of_isProperOver p q r hfg ⊤ hZ
   refine ⟨hC, ?_⟩
@@ -322,7 +324,7 @@ public theorem exists_isProperOver_sepCompImage (W : SmallEtale B Z.obj Z.proper
         isClosed_image_of_isProperOver p q r hfg ⊤ hZ⟩ := Closeds.ext hset.symm
   exact he ▸ isProperOver_image p q r hfg ⊤ hZ
 
-variable [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+variable [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
 
 /-- The transported generator of a supported section is supported in the image of the
@@ -345,7 +347,7 @@ public theorem properSupportSections_sepCompGenerator (W : SmallEtale B Z.obj Z.
   exact isProperOver_of_le (B.inclusion.map (pullback.fst W.obj.hom g))
     (supportSection_sepCompGenerator_subset B f g F W E a) hP
 
-variable [LocallyQuasiFinite (B.inclusion.map (f ≫ g))]
+variable [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map (f ≫ g))]
 
 /-- Every transported section has support proper over `W`. -/
 public theorem properSupportSections_sepCompApp (W : SmallEtale B Z.obj Z.property)
@@ -440,3 +442,4 @@ end Support
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

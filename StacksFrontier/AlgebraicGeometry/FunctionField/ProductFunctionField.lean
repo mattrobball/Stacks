@@ -43,6 +43,7 @@ maximal ideal of the field `K(W)`, i.e. at the kernel of the canonical map; a lo
 domain at a prime is injective, so the kernel is `⊥` and the localization is the fraction field.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -51,17 +52,18 @@ open scoped TensorProduct
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- The fibre product of two integral schemes over an algebraically closed field is integral. -/
-instance IsIntegral.pullback_of_isAlgClosed [IsAlgClosed k] [IsIntegral X] [IsIntegral Y] :
-    IsIntegral (pullback f g) :=
+instance IsIntegral.pullback_of_isAlgClosed [IsAlgClosed k] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] :
+    AlgebraicGeometry.IsIntegral (pullback f g) :=
   GenericQuotientFlat.isIntegral_pullback_of_isAlgClosed f g
 
 /-- The tensor product over an algebraically closed field `k` of the function fields of two
 integral `k`-schemes is a domain. -/
-theorem isDomain_functionField_tensorProduct [IsAlgClosed k] [IsIntegral X] [IsIntegral Y] :
+theorem isDomain_functionField_tensorProduct [IsAlgClosed k] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] :
     letI := stalkAlgebraOver k f (genericPoint X)
     letI := stalkAlgebraOver k g (genericPoint Y)
     IsDomain (X.functionField ⊗[k] Y.functionField) := by
@@ -90,25 +92,25 @@ private theorem tensorProduct_coe_ext {R A B S F G : Type*} [CommSemiring R] [Ad
   | tmul a b => exact h a b
   | add x y hx hy => simp only [map_add, hx, hy]
 
-variable [IsIntegral X] [IsIntegral Y]
+variable [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
 
 /-- The pullback of rational functions along a dominant morphism `h : Z ⟶ X` of integral
 `k`-schemes is compatible with the `k`-algebra structures coming from the structure morphisms. -/
-theorem functionFieldMap_stalkAlgebraOver_algebraMap {Z : Scheme.{u}} [IsIntegral Z] (h : Z ⟶ X)
-    [IsDominant h] (s : Z ⟶ Spec (.of k)) (hs : h ≫ f = s) (r : k) :
+theorem functionFieldMap_stalkAlgebraOver_algebraMap {Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Z] (h : Z ⟶ X)
+    [AlgebraicGeometry.IsDominant h] (s : Z ⟶ AlgebraicGeometry.Spec (.of k)) (hs : h ≫ f = s) (r : k) :
     functionFieldMap h ((stalkAlgebraOver k f (genericPoint X)).algebraMap r) =
       (stalkAlgebraOver k s (genericPoint Z)).algebraMap r := by
   subst hs
-  change ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ _ trivial ≫
-    h.stalkMapOfEq _ _ (map_genericPoint_of_isDominant h)).hom r = _
-  rw [Scheme.Hom.germ_stalkMapOfEq, ← Scheme.Hom.comp_appTop_assoc]
+  change ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ _ trivial ≫
+    (AlgebraicGeometry.Scheme.Hom.stalkMapOfEq h _ _ (map_genericPoint_of_isDominant h))).hom r = _
+  rw [Scheme.Hom.germ_stalkMapOfEq, ← AlgebraicGeometry.Scheme.Hom.comp_appTop_assoc]
   rfl
 
 /-- The pullback of rational functions along a dominant morphism `h : Z ⟶ X` of integral
 `k`-schemes, as a map of `k`-algebras. -/
 @[ega "I 8.2.7", ega "II 6.4.9" "partial"]
-def functionFieldMapAlgHom {Z : Scheme.{u}} [IsIntegral Z] (h : Z ⟶ X) [IsDominant h]
-    (s : Z ⟶ Spec (.of k)) (hs : h ≫ f = s) :
+def functionFieldMapAlgHom {Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Z] (h : Z ⟶ X) [AlgebraicGeometry.IsDominant h]
+    (s : Z ⟶ AlgebraicGeometry.Spec (.of k)) (hs : h ≫ f = s) :
     letI := stalkAlgebraOver k f (genericPoint X)
     letI := stalkAlgebraOver k s (genericPoint Z)
     X.functionField →ₐ[k] Z.functionField :=
@@ -119,8 +121,8 @@ def functionFieldMapAlgHom {Z : Scheme.{u}} [IsIntegral Z] (h : Z ⟶ X) [IsDomi
 
 /-- The underlying map of `AlgebraicGeometry.functionFieldMapAlgHom` is
 `AlgebraicGeometry.functionFieldMap`. -/
-theorem functionFieldMapAlgHom_apply {Z : Scheme.{u}} [IsIntegral Z] (h : Z ⟶ X) [IsDominant h]
-    (s : Z ⟶ Spec (.of k)) (hs : h ≫ f = s) (a : X.functionField) :
+theorem functionFieldMapAlgHom_apply {Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Z] (h : Z ⟶ X) [AlgebraicGeometry.IsDominant h]
+    (s : Z ⟶ AlgebraicGeometry.Spec (.of k)) (hs : h ≫ f = s) (a : X.functionField) :
     functionFieldMapAlgHom k f h s hs a = functionFieldMap h a := rfl
 
 variable [IsAlgClosed k]
@@ -132,7 +134,7 @@ def functionFieldTensorToPullback :
     X.functionField ⊗[k] Y.functionField →+* (pullback f g).functionField :=
   letI := stalkAlgebraOver k f (genericPoint X)
   letI := stalkAlgebraOver k g (genericPoint Y)
-  letI := stalkAlgebraOver k (pullback.fst f g ≫ f) (genericPoint (pullback f g : Scheme.{u}))
+  letI := stalkAlgebraOver k (pullback.fst f g ≫ f) (genericPoint (pullback f g : AlgebraicGeometry.Scheme.{u}))
   Algebra.TensorProduct.lift (functionFieldMapAlgHom k f (pullback.fst f g) _ rfl)
     (functionFieldMapAlgHom k g (pullback.snd f g) _ pullback.condition.symm)
     (fun _ _ => Commute.all _ _) |>.toRingHom
@@ -155,13 +157,13 @@ theorem isFractionRing_functionFieldTensorToPullback :
     IsFractionRing (X.functionField ⊗[k] Y.functionField) (pullback f g).functionField := by
   let := stalkAlgebraOver k f (genericPoint X)
   let := stalkAlgebraOver k g (genericPoint Y)
-  have hx : pullback.fst f g (genericPoint (pullback f g : Scheme.{u})) = genericPoint X :=
+  have hx : pullback.fst f g (genericPoint (pullback f g : AlgebraicGeometry.Scheme.{u})) = genericPoint X :=
     map_genericPoint_of_isDominant _
-  have hy : pullback.snd f g (genericPoint (pullback f g : Scheme.{u})) = genericPoint Y :=
+  have hy : pullback.snd f g (genericPoint (pullback f g : AlgebraicGeometry.Scheme.{u})) = genericPoint Y :=
     map_genericPoint_of_isDominant _
   obtain ⟨ψ₀, h₁, h₂, hloc₀⟩ :=
     exists_isLocalization_atPrime_stalk_pullback_tensorProduct k f g
-      (genericPoint (pullback f g : Scheme.{u}))
+      (genericPoint (pullback f g : AlgebraicGeometry.Scheme.{u}))
   obtain ⟨ψ, hψ, hloc⟩ := exists_tensor_stalk_transport₂ k f g _ _ _ _ hx hy ψ₀ hloc₀
   have hψψ : ψ = (functionFieldTensorToPullback k f g) := by
     refine DFunLike.ext' (tensorProduct_coe_ext _ _ fun a b => ?_)
@@ -236,7 +238,7 @@ theorem pullbackFunctionFieldEquiv_algebraMap (r : k) :
     letI := stalkAlgebraOver k g (genericPoint Y)
     pullbackFunctionFieldEquiv k f g
         ((stalkAlgebraOver k (pullback.fst f g ≫ f)
-          (genericPoint (pullback f g : Scheme.{u}))).algebraMap r) =
+          (genericPoint (pullback f g : AlgebraicGeometry.Scheme.{u}))).algebraMap r) =
       algebraMap _ (FractionRing (X.functionField ⊗[k] Y.functionField))
         (algebraMap k (X.functionField ⊗[k] Y.functionField) r) := by
   let := stalkAlgebraOver k f (genericPoint X)
@@ -251,11 +253,11 @@ theorem pullbackFunctionFieldEquiv_algebraMap (r : k) :
 def pullbackFunctionFieldAlgEquiv :
     letI := stalkAlgebraOver k f (genericPoint X)
     letI := stalkAlgebraOver k g (genericPoint Y)
-    letI := stalkAlgebraOver k (pullback.fst f g ≫ f) (genericPoint (pullback f g : Scheme.{u}))
+    letI := stalkAlgebraOver k (pullback.fst f g ≫ f) (genericPoint (pullback f g : AlgebraicGeometry.Scheme.{u}))
     (pullback f g).functionField ≃ₐ[k] FractionRing (X.functionField ⊗[k] Y.functionField) :=
   letI := stalkAlgebraOver k f (genericPoint X)
   letI := stalkAlgebraOver k g (genericPoint Y)
-  letI := stalkAlgebraOver k (pullback.fst f g ≫ f) (genericPoint (pullback f g : Scheme.{u}))
+  letI := stalkAlgebraOver k (pullback.fst f g ≫ f) (genericPoint (pullback f g : AlgebraicGeometry.Scheme.{u}))
   AlgEquiv.ofCommutes (pullbackFunctionFieldEquiv k f g) fun r => by
     rw [pullbackFunctionFieldEquiv_algebraMap]
     exact (IsScalarTower.algebraMap_apply k (X.functionField ⊗[k] Y.functionField) _ r).symm
@@ -268,22 +270,22 @@ theorem pullbackFunctionFieldAlgEquiv_apply (z : (pullback f g).functionField) :
 
 section Naturality
 
-variable {Y' : Scheme.{u}} [IsIntegral Y'] (g' : Y' ⟶ Spec (.of k)) (π : Y' ⟶ Y) (hπ : π ≫ g = g')
+variable {Y' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y'] (g' : Y' ⟶ AlgebraicGeometry.Spec (.of k)) (π : Y' ⟶ Y) (hπ : π ≫ g = g')
 
-omit [IsIntegral X] [IsIntegral Y] [IsAlgClosed k] [IsIntegral Y'] in
+omit [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [IsAlgClosed k] [AlgebraicGeometry.IsIntegral Y'] in
 /-- For a dominant morphism `π : Y' ⟶ Y` over `k`, the morphism `1 × π : X ×_k Y' ⟶ X ×_k Y` is
 dominant: its range is the preimage of the range of `π` under the open map `pr₂`. -/
-theorem isDominant_pullback_map_id [IsDominant π] :
-    IsDominant (pullback.map f g' f g (𝟙 X) π (𝟙 _) (by simp) (by simp [hπ])) := by
+theorem isDominant_pullback_map_id [AlgebraicGeometry.IsDominant π] :
+    AlgebraicGeometry.IsDominant (pullback.map f g' f g (𝟙 X) π (𝟙 _) (by simp) (by simp [hπ])) := by
   have := universallyOpen_of_field k f
-  have : UniversallyOpen (pullback.snd f g) := inferInstance
+  have : AlgebraicGeometry.UniversallyOpen (pullback.snd f g) := inferInstance
   have hopen : IsOpenMap (pullback.snd f g) := (pullback.snd f g).isOpenMap
-  rw [isDominant_iff, DenseRange, Scheme.Pullback.range_map]
-  simpa using Dense.preimage (IsDominant.denseRange (f := π)) hopen
+  rw [AlgebraicGeometry.isDominant_iff, DenseRange, AlgebraicGeometry.Scheme.Pullback.range_map]
+  simpa using Dense.preimage (AlgebraicGeometry.IsDominant.denseRange (f := π)) hopen
 
 omit [IsAlgClosed k] in
 /-- For a dominant morphism `π : Y' ⟶ Y` of integral `k`-schemes, `id ⊗ π^*` is injective. -/
-theorem injective_tensorProductMap_functionFieldMapAlgHom [IsDominant π] :
+theorem injective_tensorProductMap_functionFieldMapAlgHom [AlgebraicGeometry.IsDominant π] :
     letI := stalkAlgebraOver k f (genericPoint X)
     letI := stalkAlgebraOver k g (genericPoint Y)
     letI := stalkAlgebraOver k g' (genericPoint Y')
@@ -302,7 +304,7 @@ theorem injective_tensorProductMap_functionFieldMapAlgHom [IsDominant π] :
 morphism `π : Y' ⟶ Y` of integral `k`-schemes, the isomorphisms
 `AlgebraicGeometry.pullbackFunctionFieldEquiv` intertwine the pullback along `1 × π` with the map
 of fraction fields induced by `id ⊗ π^*`. -/
-theorem pullbackFunctionFieldEquiv_naturality [IsDominant π] (z : (pullback f g).functionField) :
+theorem pullbackFunctionFieldEquiv_naturality [AlgebraicGeometry.IsDominant π] (z : (pullback f g).functionField) :
     letI := stalkAlgebraOver k f (genericPoint X)
     letI := stalkAlgebraOver k g (genericPoint Y)
     letI := stalkAlgebraOver k g' (genericPoint Y')
@@ -318,15 +320,15 @@ theorem pullbackFunctionFieldEquiv_naturality [IsDominant π] (z : (pullback f g
   let := stalkAlgebraOver k g (genericPoint Y)
   let := stalkAlgebraOver k g' (genericPoint Y')
   let m := pullback.map f g' f g (𝟙 X) π (𝟙 _) (by simp) (by simp [hπ])
-  have : IsDominant m := isDominant_pullback_map_id k f g g' π hπ
+  have : AlgebraicGeometry.IsDominant m := isDominant_pullback_map_id k f g g' π hπ
   have := isDomain_functionField_tensorProduct k f g
   have := isDomain_functionField_tensorProduct k f g'
   have hm₁ : m ≫ pullback.fst f g = pullback.fst f g' :=
     (pullback.lift_fst _ _ _).trans (Category.comp_id _)
   have hm₂ : m ≫ pullback.snd f g = pullback.snd f g' ≫ π := pullback.lift_snd _ _ _
   -- functoriality of the maps of function fields
-  have hcomp : ∀ {A B C : Scheme.{u}} [IsIntegral A] [IsIntegral B] [IsIntegral C]
-      (a : A ⟶ B) (b : B ⟶ C) [IsDominant a] [IsDominant b] (c : A ⟶ C) [IsDominant c]
+  have hcomp : ∀ {A B C : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral A] [AlgebraicGeometry.IsIntegral B] [AlgebraicGeometry.IsIntegral C]
+      (a : A ⟶ B) (b : B ⟶ C) [AlgebraicGeometry.IsDominant a] [AlgebraicGeometry.IsDominant b] (c : A ⟶ C) [AlgebraicGeometry.IsDominant c]
       (_ : a ≫ b = c) (t : C.functionField),
       functionFieldMap a (functionFieldMap b t) = functionFieldMap c t := by
     intro A B C _ _ _ a b _ _ c _ hc t
@@ -363,3 +365,4 @@ end Naturality
 end AlgebraicGeometry
 
 end
+end Stacks

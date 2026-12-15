@@ -99,7 +99,7 @@ end
 `R`-module and `N` a finitely presented `R`-module. Then the set of primes `p` of `R` such that
 the localized map `φ_p : M_p → N_p` is an isomorphism is an open subset of `Spec(R)`. -/
 @[stacks 05GF]
-public theorem LinearMap.isOpen_setOf_localizedMap_atPrime_bijective
+public theorem _root_.Stacks.LinearMap.isOpen_setOf_localizedMap_atPrime_bijective
     {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
     (φ : M →ₗ[R] N) [Module.Finite R M] [Module.FinitePresentation R N] :
     IsOpen {p : PrimeSpectrum R |

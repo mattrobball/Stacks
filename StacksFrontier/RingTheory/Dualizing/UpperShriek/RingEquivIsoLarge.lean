@@ -25,7 +25,8 @@ along the induced equivalences of derived categories.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open Dualizing
 
 attribute [local instance] HasDerivedCategory.standard
@@ -188,3 +189,4 @@ noncomputable def derivedExtensionRingEquivIsoRightLarge
     Functor.isoWhiskerRight (mapDerivedCategoryIdIsoLarge.{u, v} (B := B)).symm G ≪≫ h
 
 end StacksDraft.DerivedRingEquivIso
+end Stacks

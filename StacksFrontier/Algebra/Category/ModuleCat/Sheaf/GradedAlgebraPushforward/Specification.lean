@@ -26,7 +26,7 @@ morphism out of the inverse image of a sheafified Yoneda object.
 
 open CategoryTheory CategoryTheory.Limits
 
-open AlgebraicGeometry Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
+open _root_.Stacks.AlgebraicGeometry Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 namespace Stacks.Sheaves.GradedAlgebraPushforward
 
@@ -60,7 +60,7 @@ public noncomputable def pieceComparison
       f.pushforwardModules.obj
         (A.piece n)) (n : ℤ) :
     underlyingPiece B n ≅ f.toToposHom.pushforward.obj (underlyingPiece A n) :=
-  (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)).mapIso
+  (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)).mapIso
       (eqToIso (h n)) ≪≫
     f.pushforwardModulesUnderlyingIso.app
       (A.piece n)

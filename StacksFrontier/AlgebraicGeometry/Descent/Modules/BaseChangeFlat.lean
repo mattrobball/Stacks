@@ -43,6 +43,7 @@ the elaborator's unfolding behaviour.
 * [Stacks Project, Tag 08XD](https://stacks.math.columbia.edu/tag/08XD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -50,6 +51,7 @@ universe u v
 open scoped TensorProduct
 
 namespace Module
+open scoped _root_.Module
 
 /-- Evaluating the character-module dual of `f` at `χ` and `a` applies `χ` to `f a`. -/
 private lemma characterModule_dual_apply_apply
@@ -220,7 +222,7 @@ theorem flat_iff_baseChange_of_universallyInjective
   simpa [LinearMap.comp_apply] using LinearMap.congr_fun hr (φ ⟨x, hx⟩)
 
 /-- Along a universally injective ring map, a proper ideal extends to a proper ideal. -/
-theorem _root_.Ideal.map_ne_top_of_universallyInjective
+theorem _root_.Stacks.Ideal.map_ne_top_of_universallyInjective
     {R : Type u} [CommRing R] {S : Type u} [CommRing S] [Algebra R S]
     (hRS : Algebra.UniversallyInjective R S) {I : Ideal R} (hI : I ≠ ⊤) :
     I.map (algebraMap R S) ≠ ⊤ := by
@@ -254,3 +256,4 @@ theorem faithfullyFlat_iff_baseChange_of_universallyInjective
 end Module
 
 end
+end Stacks

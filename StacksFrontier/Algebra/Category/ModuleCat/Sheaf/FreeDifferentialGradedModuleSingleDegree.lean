@@ -35,14 +35,16 @@ Tag 0FSF's universal property `SheafOfModules.freeDGModuleHomEquiv`.
 * [Stacks Project, Tag 0FSF](https://stacks.math.columbia.edu/tag/0FSF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
 open Stacks Stacks.SheafOfGradedSets
 
 universe t m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open DifferentialGradedModule
 
@@ -128,3 +130,4 @@ end SingleDegree
 end SheafOfModules
 
 end
+end Stacks

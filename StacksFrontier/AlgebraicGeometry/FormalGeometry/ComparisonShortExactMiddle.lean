@@ -553,7 +553,7 @@ term and corrected by its own lift to the middle term, dies in the limit of the 
 third term, so it comes from a formal section of the first term. -/
 private theorem exists_formal_correction (A : Type u) [CommRing A] [IsNoetherianRing A]
     (I a : Ideal A) (S : ShortComplex (complementZeroLocus A a : Scheme).Modules)
-    (hS : S.ShortExact) [S.X₁.IsCoherent] [S.X₂.IsCoherent] [S.X₃.IsCoherent]
+    (hS : S.ShortExact) [(Root.SheafOfModules.IsCoherent S.X₁)] [(Root.SheafOfModules.IsCoherent S.X₂)] [(Root.SheafOfModules.IsCoherent S.X₃)]
     (w : ToType (limit (formalSections A I a S.X₂))) (V : OpensNearVanishing A I a)
     (t : Γ(S.X₃, V.openSet))
     (ht : ConcreteCategory.hom (comparisonMap A I a S.X₃)
@@ -844,13 +844,13 @@ coherent, and each of them holds for the family after shrinking, because the com
 injective; the family then factors through the ideal-power multiple, which is the structure sheaf
 on the smaller neighbourhood. -/
 private theorem exists_section_of_finite_lift (A : Type u) [CommRing A] [IsNoetherianRing A]
-    (I a : Ideal A) (F : (complementZeroLocus A a : Scheme).Modules) [F.IsCoherent]
+    (I a : Ideal A) (F : (complementZeroLocus A a : Scheme).Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hF : Function.Injective (ConcreteCategory.hom (comparisonMap A I a F)))
     (w : ToType (limit (formalSections A I a F))) (V : OpensNearVanishing A I a)
     {ι : Type u} [Finite ι]
     (N : (complementZeroLocus A a : Scheme).Modules)
     (p : SheafOfModules.free (R := (complementZeroLocus A a : Scheme).ringCatSheaf) ι ⟶ N)
-    (hp : Epi p) (hker : (kernel p).IsCoherent)
+    (hp : Epi p) (hker : (Root.SheafOfModules.IsCoherent (kernel p)))
     (j : N ⟶ unitModule (complementZeroLocus A a : Scheme))
     (hj : ∀ Z : OpensNearVanishing A I a, Z.openSet ≤ V.openSet →
       IsIso ((Scheme.Modules.restrictFunctor Z.openSet.ι).map j))
@@ -865,7 +865,7 @@ private theorem exists_section_of_finite_lift (A : Type u) [CommRing A] [IsNoeth
   classical
   have : Fintype ι := Fintype.ofFinite ι
   have : Epi p := hp
-  have : (kernel p).IsCoherent := hker
+  have : (Root.SheafOfModules.IsCoherent (kernel p)) := hker
   have ht' : ∀ i : ι, formalSectionHom A I a F (ConcreteCategory.hom (comparisonMap A I a F)
       (ConcreteCategory.hom (colimit.ι (sectionsNearVanishing A I a F) V) (t i))) =
       (SheafOfModules.ιFree i ≫ p ≫ j) ≫ formalSectionHom A I a F w := fun i =>
@@ -1036,7 +1036,7 @@ coherent modules on `U = Spec(A) ∖ V(𝔞)` with `A` Noetherian, if the compar
 @[stacks 0H48 "middle comparison"]
 theorem isIso_comparisonMap_middle_of_ends (A : Type u) [CommRing A] [IsNoetherianRing A]
     (I a : Ideal A) (S : ShortComplex (complementZeroLocus A a : Scheme).Modules)
-    (hS : S.ShortExact) [S.X₁.IsCoherent] [S.X₂.IsCoherent] [S.X₃.IsCoherent]
+    (hS : S.ShortExact) [(Root.SheafOfModules.IsCoherent S.X₁)] [(Root.SheafOfModules.IsCoherent S.X₂)] [(Root.SheafOfModules.IsCoherent S.X₃)]
     (h₁ : IsIso (comparisonMap A I a S.X₁)) (h₃ : IsIso (comparisonMap A I a S.X₃)) :
     IsIso (comparisonMap A I a S.X₂) := by
   classical

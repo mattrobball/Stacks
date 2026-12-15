@@ -21,14 +21,14 @@ universe u
 namespace Stacks.DenominatorCokernel
 
 variable (X : Scheme.{u}) (L : SheafOfModules.{u} (O X))
-  (s : MeromorphicSection.{u, u} X.sheaf L)
+  (s : AlgebraicGeometry.MeromorphicSection.{u, u} X.sheaf L)
 
 /-- **The numerator of a local ratio is a nonzerodivisor**, for a *regular* meromorphic section.
 If `c · a = 0`, where `a` is the image of the numerator `t` under a trivialization, then `c · t`
 vanishes, hence so does `c · b · s`; regularity of `s` and injectivity of `𝒪_X ⟶ K_X` on sections
 then force `c · b = 0`, and `b` is a nonzerodivisor. -/
 lemma mem_nonZeroDivisors_of_trivialization
-    (hs : IsRegularMeromorphicSection X.sheaf L s) {V : Opens X}
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) {V : Opens X}
     (e : (L.val.obj (op V) : Type u) ≃ₗ[Stacks.DenominatorLocalRatio.oScalar X V]
       (Stacks.DenominatorLocalRatio.oScalar X V))
     (b : Stacks.DenominatorLocalRatio.oScalar X V) (hb : b ∈ nonZeroDivisors Γ(X, V))
@@ -54,14 +54,14 @@ lemma mem_nonZeroDivisors_of_trivialization
     have h3 : (sectionMap X L s).val.app (op V) (c' * b) = 0 := by
       rw [h2, ← hbt, h5, hct, map_zero]
     have h6 : ((K X L).unitHomEquiv.symm s).val.app (op V)
-        ((toTotalQuotientSheaf X.sheaf).hom.app (op V) (c' * b)) =
+        ((AlgebraicGeometry.toTotalQuotientSheaf X.sheaf).hom.app (op V) (c' * b)) =
         ((K X L).unitHomEquiv.symm s).val.app (op V)
-          ((toTotalQuotientSheaf X.sheaf).hom.app (op V) (0 : Γ(X, V))) := by
+          ((AlgebraicGeometry.toTotalQuotientSheaf X.sheaf).hom.app (op V) (0 : Γ(X, V))) := by
       rw [← sectionMap_app_apply X L s (op V) (c' * b),
         ← sectionMap_app_apply X L s (op V) (0 : Γ(X, V)), h3]
       exact (map_zero ((sectionMap X L s).val.app (op V)).hom).symm
     have h4 : (c' * b : Γ(X, V)) = 0 :=
-      toTotalQuotientSheaf_app_injective X V (injective_regularSection_app X L s hs (op V) h6)
+      AlgebraicGeometry.toTotalQuotientSheaf_app_injective X V (injective_regularSection_app X L s hs (op V) h6)
     rw [hc']
     exact (mem_nonZeroDivisors_iff.mp hb).2 c' h4
   exact mem_nonZeroDivisors_iff.mpr
@@ -111,7 +111,7 @@ cokernel". -/
 @[stacks 02P0 "support of the second cokernel"]
 theorem denominatorIdeal_section_support
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf (O X).property L)
-    (hs : IsRegularMeromorphicSection X.sheaf L s) :
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) :
     ∃ T : Set X, IsClosed T ∧ IsNowhereDense T ∧
       (asModuleSheaf X (cokernel (denominatorIdealMul X L s))).supp ⊆ T := by
   choose V _ hxV hVaff htriv b hb t hbt using fun x : X =>

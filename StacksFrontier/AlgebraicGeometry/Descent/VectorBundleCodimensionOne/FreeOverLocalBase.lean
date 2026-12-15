@@ -31,13 +31,15 @@ irreducible components of `S` that contain no point of codimension one. This is
 * [Stacks Project, Tag 0AVM](https://stacks.math.columbia.edu/tag/0AVM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.VectorBundleCodimensionOne
+open scoped _root_.AlgebraicGeometry
 
 /-- Let `f : X ⟶ S` be flat and proper with `𝒪_S = f_*𝒪_X`, let `S` be a normal Noetherian
 scheme, and let `ℰ` be a finite locally free `𝒪_X`-module whose pullback to `X ×_S Spec 𝒪_{S,s}`
@@ -58,53 +60,53 @@ being arbitrary. The hypothesis `𝒪_S = f_*𝒪_X` is invertibility of the com
 `f.toLRSHom.toHom.c`. -/
 @[stacks 0EXG "corrected: freeness is also required at generic points of S with no \
 codimension-1 specialization; as stated the lemma fails for X = ℙ¹_k over Spec k with ℰ = 𝒪(1)"]
-public theorem exists_isFiniteLocallyFree_pullback_iso {X S : Scheme.{u}} (f : X ⟶ S) [Flat f]
-    [IsProper f] [IsNoetherian S] [IsNormal S] (E : X.Modules)
+public theorem exists_isFiniteLocallyFree_pullback_iso {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsNoetherian S] [IsNormal S] (E : X.Modules)
     [SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] (hO : IsIso f.toLRSHom.toHom.c)
     (hfree : ∀ s : S, ringKrullDim (S.presheaf.stalk s) = 1 →
       ∃ I : Type u, Nonempty
-        ((Scheme.Modules.pullback (pullback.fst f (S.fromSpecStalk s))).obj E ≅
-          SheafOfModules.free (R := (pullback f (S.fromSpecStalk s)).ringCatSheaf) I))
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (S.fromSpecStalk s))).obj E ≅
+          SheafOfModules.free (R := (Limits.pullback f (S.fromSpecStalk s)).ringCatSheaf) I))
     (hfree₀ : ∀ s : S, ringKrullDim (S.presheaf.stalk s) = 0 →
       (∀ t : S, s ⤳ t → ringKrullDim (S.presheaf.stalk t) ≠ 1) →
       ∃ I : Type u, Nonempty
-        ((Scheme.Modules.pullback (pullback.fst f (S.fromSpecStalk s))).obj E ≅
-          SheafOfModules.free (R := (pullback f (S.fromSpecStalk s)).ringCatSheaf) I)) :
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (S.fromSpecStalk s))).obj E ≅
+          SheafOfModules.free (R := (Limits.pullback f (S.fromSpecStalk s)).ringCatSheaf) I)) :
     ∃ M : S.Modules, SheafOfModules.IsFiniteLocallyFree.{u, u, u} M ∧
-      Nonempty ((Scheme.Modules.pullback f).obj M ≅ E) := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+      Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M ≅ E) := by
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have : E.IsQuasicoherent :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isQuasicoherent_of_isFiniteLocallyFree E
-  have : E.IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent E) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isFiniteLocallyFree X E
-  let M := (Scheme.Modules.pushforward f).obj E
-  have : M.IsCoherent := ProperCoherenceWitness.isCoherent_pushforward f E
+  let M := (AlgebraicGeometry.Scheme.Modules.pushforward f).obj E
+  have : (Root.SheafOfModules.IsCoherent M) := ProperCoherenceWitness.isCoherent_pushforward f E
   have hMqc : M.IsQuasicoherent := AlgebraicGeometry.pushforward_isQuasicoherent f E
-  have : ((Scheme.Modules.pushforward f ⋙ Scheme.Modules.pullback f).obj E).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward f ⋙ AlgebraicGeometry.Scheme.Modules.pullback f).obj E)) :=
     isCoherent_pullback f M
-  have : ((Scheme.Modules.pushforward f ⋙ Scheme.Modules.pullback f).obj E).IsQuasicoherent :=
+  have : ((AlgebraicGeometry.Scheme.Modules.pushforward f ⋙ AlgebraicGeometry.Scheme.Modules.pullback f).obj E).IsQuasicoherent :=
     @SheafOfModules.modulePullback_isQuasicoherent _ _ f.toLRSHom.toShHom M hMqc
   have : ((𝟭 X.Modules).obj E).IsQuasicoherent := inferInstanceAs E.IsQuasicoherent
-  have : M.IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
+  have : M.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   have hstalkFinite : ∀ s : S, Module.Finite (S.presheaf.stalk s)
       (TopCat.Presheaf.stalk (C := Ab.{u}) M.val.presheaf s) :=
     SheafOfModules.finite_stalk S.sheaf M
   have hlocal : ∀ (x : X) (s : S), f x ⤳ s →
       (∃ I : Type u, Nonempty
-        ((Scheme.Modules.pullback (pullback.fst f (S.fromSpecStalk s))).obj E ≅
-          SheafOfModules.free (R := (pullback f (S.fromSpecStalk s)).ringCatSheaf) I)) →
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (S.fromSpecStalk s))).obj E ≅
+          SheafOfModules.free (R := (Limits.pullback f (S.fromSpecStalk s)).ringCatSheaf) I)) →
       IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
         ((PresheafOfModules.toPresheaf X.ringCatSheaf.obj).map
-          ((Scheme.Modules.pullbackPushforwardAdjunction f).counit.app E).val)) := by
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).counit.app E).val)) := by
     rintro x s hxs ⟨I, ⟨e⟩⟩
-    have : IsLocallyNoetherian (pullback f (S.fromSpecStalk s)) :=
-      LocallyOfFiniteType.isLocallyNoetherian (pullback.snd f _)
+    have : AlgebraicGeometry.IsLocallyNoetherian (Limits.pullback f (S.fromSpecStalk s)) :=
+      AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (pullback.snd f _)
     exact isIso_stalk_counit_of_iso_free f hO E s I e
       (isCoherent_pullback (pullback.fst f (S.fromSpecStalk s)) E).isFiniteType x hxs
   have hcodim : ∀ x : X, ringKrullDim (S.presheaf.stalk (f x)) ≤ 1 →
       IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
         ((PresheafOfModules.toPresheaf X.ringCatSheaf.obj).map
-          ((Scheme.Modules.pullbackPushforwardAdjunction f).counit.app E).val)) := by
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).counit.app E).val)) := by
     intro x hx
     by_cases h1 : ringKrullDim (S.presheaf.stalk (f x)) = 1
     · exact hlocal x (f x) specializes_rfl (hfree (f x) h1)
@@ -118,10 +120,11 @@ public theorem exists_isFiniteLocallyFree_pullback_iso {X S : Scheme.{u}} (f : X
       exact hlocal x t hxt (hfree t ht)
     · exact hlocal x (f x) specializes_rfl
         (hfree₀ (f x) h0 fun t hxt ht => hspec ⟨t, hxt, ht⟩)
-  have : Surjective f := surjective_of_isIso_cMap f hO
+  have : AlgebraicGeometry.Surjective f := surjective_of_isIso_cMap f hO
   exact exists_isFiniteLocallyFree_pullback_iso_of_isIso_counit f E
     (isIso_counit_of_isIso_stalk_of_codim_le_one f E hstalkFinite hcodim)
 
 end AlgebraicGeometry.VectorBundleCodimensionOne
 
 end
+end Stacks

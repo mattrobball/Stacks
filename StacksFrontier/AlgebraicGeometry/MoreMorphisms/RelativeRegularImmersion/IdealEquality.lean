@@ -56,7 +56,7 @@ elements over a finite generating set of `I` is the `g` sought.
 
 namespace Stacks.RingTheory.SpreadingOut
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 section Quotient
 
@@ -153,7 +153,7 @@ theorem map_eq_map_atPrime_of_le_sup_map_comap
   let : Algebra P T := Localization.AtPrime.algebraOfLiesOver p q
   have : IsLocalHom (algebraMap P T) :=
     Localization.isLocalHom_localRingHom p q (algebraMap A B) rfl
-  have hess : (algebraMap P T).EssentiallyOfFinitePresentation :=
+  have hess : (RingHom.EssentiallyOfFinitePresentation (algebraMap P T)) :=
     Koszul.essentiallyOfFinitePresentation_localization (S := B) p.primeCompl q.primeCompl
       (by rintro _ ⟨x, hx, rfl⟩; exact hx)
   have hJI' : J.map (algebraMap B T) ≤ I.map (algebraMap B T) := Ideal.map_mono hJI

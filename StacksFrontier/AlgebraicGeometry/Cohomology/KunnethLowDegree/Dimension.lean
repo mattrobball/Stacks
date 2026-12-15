@@ -78,8 +78,8 @@ theorem finrank_globalSections_kOf [IsAlgClosed k] {T : Scheme.{u}} (p : T ⟶ S
     [IsProper p] [GeometricallyIntegral p] :
     letI : Module k Γ(T, ⊤) := Module.compHom _ (kOf p)
     Module.finrank k Γ(T, ⊤) = 1 := by
-  have : IsIntegral T := GeometricallyIntegral.isIntegral_of_subsingleton p
-  exact finrank_globalSections_eq_one k p
+  have : AlgebraicGeometry.IsIntegral T := GeometricallyIntegral.isIntegral_of_subsingleton p
+  exact AlgebraicGeometry.finrank_globalSections_eq_one k p
 
 /-- The dimension of a product of copies of the global functions. -/
 theorem finrank_pi_globalSections [IsAlgClosed k] {T : Scheme.{u}} (p : T ⟶ Spec (.of k))
@@ -105,9 +105,9 @@ def sectionsRightDerivedLinearEquiv {X : Scheme.{u}} (fX : X ⟶ Spec (.of k)) [
     [QuasiSeparated fX] :
     moduleSpecΓFunctor.obj (((Scheme.Modules.pushforward fX).rightDerived 1).obj
         (SheafOfModules.unit X.ringCatSheaf)) ≃ₗ[k]
-      cohomologyOverField k fX (SheafOfModules.unit X.ringCatSheaf) 1 :=
+      AlgebraicGeometry.cohomologyOverField k fX (SheafOfModules.unit X.ringCatSheaf) 1 :=
   ((ModuleCat.restrictScalars (Scheme.ΓSpecIso (.of k)).inv.hom).mapIso
-      ((moduleGlobalSections (Spec (.of k))).mapIso
+      ((AlgebraicGeometry.moduleGlobalSections (Spec (.of k))).mapIso
         (@Stacks.AlgebraicGeometry.HigherDirectImageQcoh.derivedPlusIsoNat _ _ _ _ _ _
           (HasDerivedCategory.standard _) (HasDerivedCategory.standard _) _
           (Scheme.Modules.pushforward fX) _ (SheafOfModules.unit X.ringCatSheaf) 1).symm) ≪≫
@@ -117,10 +117,10 @@ def sectionsRightDerivedLinearEquiv {X : Scheme.{u}} (fX : X ⟶ Spec (.of k)) [
     (ModuleCat.restrictScalarsComp'App _ _ (kOf fX) rfl _).symm ≪≫
     (ModuleCat.restrictScalars (kOf fX)).mapIso
       (@Stacks.AlgebraicGeometry.HigherDirectImageQcoh.derivedPlusIsoNat _ _ _ _ _ _
-        (HasDerivedCategory.standard _) (HasDerivedCategory.standard _) _ (moduleGlobalSections X)
+        (HasDerivedCategory.standard _) (HasDerivedCategory.standard _) _ (AlgebraicGeometry.moduleGlobalSections X)
         _ (SheafOfModules.unit X.ringCatSheaf) 1) ≪≫
     eqToIso (congrArg (fun φ => (ModuleCat.restrictScalars φ).obj
-      (((moduleGlobalSections X).rightDerived 1).obj (SheafOfModules.unit X.ringCatSheaf)))
+      (((AlgebraicGeometry.moduleGlobalSections X).rightDerived 1).obj (SheafOfModules.unit X.ringCatSheaf)))
       (kOf_eq fX).symm)).toLinearEquiv
 
 /-- **`Γ(Y, R¹π₂_* 𝒪)` has dimension `h¹(X, 𝒪_X)`** for `π₂ : X ×_k Y ⟶ Y`, `X` proper and
@@ -128,15 +128,15 @@ def sectionsRightDerivedLinearEquiv {X : Scheme.{u}} (fX : X ⟶ Spec (.of k)) [
 theorem finrank_globalSections_rightDerived_snd [IsAlgClosed k] {X Y : Scheme.{u}}
     (fX : X ⟶ Spec (.of k)) (fY : Y ⟶ Spec (.of k)) [IsProper fX] [IsProper fY]
     [GeometricallyIntegral fY] :
-    FiniteDimensional k ((ModuleCat.restrictScalars (kOf fY)).obj ((moduleGlobalSections Y).obj
+    FiniteDimensional k ((ModuleCat.restrictScalars (kOf fY)).obj ((AlgebraicGeometry.moduleGlobalSections Y).obj
       (((Scheme.Modules.pushforward (pullback.snd fX fY)).rightDerived 1).obj
-        (SheafOfModules.unit (pullback fX fY).ringCatSheaf)))) ∧
-    Module.finrank k ((ModuleCat.restrictScalars (kOf fY)).obj ((moduleGlobalSections Y).obj
+        (SheafOfModules.unit (Limits.pullback fX fY).ringCatSheaf)))) ∧
+    Module.finrank k ((ModuleCat.restrictScalars (kOf fY)).obj ((AlgebraicGeometry.moduleGlobalSections Y).obj
       (((Scheme.Modules.pushforward (pullback.snd fX fY)).rightDerived 1).obj
-        (SheafOfModules.unit (pullback fX fY).ringCatSheaf)))) =
-      Module.finrank k (cohomologyOverField k fX (SheafOfModules.unit X.ringCatSheaf) 1) := by
+        (SheafOfModules.unit (Limits.pullback fX fY).ringCatSheaf)))) =
+      Module.finrank k (AlgebraicGeometry.cohomologyOverField k fX (SheafOfModules.unit X.ringCatSheaf) 1) := by
   classical
-  have := forall_finiteDimensional_cohomologyOverField_unit k fX 1
+  have := AlgebraicGeometry.forall_finiteDimensional_cohomologyOverField_unit k fX 1
   let N := ((Scheme.Modules.pushforward fX).rightDerived 1).obj
     (SheafOfModules.unit X.ringCatSheaf)
   have : N.IsQuasicoherent :=
@@ -151,13 +151,13 @@ theorem finrank_globalSections_rightDerived_snd [IsAlgClosed k] {X Y : Scheme.{u
   let r := Module.finrank k V
   have hr : Fintype.card ι = r := (Module.finrank_eq_card_basis b).symm
   let eι : ι ≃ ULift.{u} (Fin r) := (Fintype.equivFinOfCardEq hr).trans Equiv.ulift.symm
-  let E : (moduleGlobalSections Y).obj
+  let E : (AlgebraicGeometry.moduleGlobalSections Y).obj
       (((Scheme.Modules.pushforward (pullback.snd fX fY)).rightDerived 1).obj
-        (SheafOfModules.unit (pullback fX fY).ringCatSheaf)) ≅
+        (SheafOfModules.unit (Limits.pullback fX fY).ringCatSheaf)) ≅
       ModuleCat.of Γ(Y, ⊤) (Fin r → Γ(Y, ⊤)) :=
-    (moduleGlobalSections Y).mapIso (rightDerivedSndUnitIso fX fY ≪≫
+    (AlgebraicGeometry.moduleGlobalSections Y).mapIso (rightDerivedSndUnitIso fX fY ≪≫
       (Scheme.Modules.pullback fY).mapIso (isoFreeOfSpecField N) ≪≫
-      Scheme.Modules.pullbackFreeIso fY ι ≪≫
+      AlgebraicGeometry.Scheme.Modules.pullbackFreeIso fY ι ≪≫
       (SheafOfModules.freeFunctor (R := Y.ringCatSheaf)).mapIso eι.toIso) ≪≫
     Stacks.AlgebraicGeometry.FreenessOverDVR.moduleGlobalSectionsFreeIso Y r
   let Ek := ((ModuleCat.restrictScalars (kOf fY)).mapIso E).toLinearEquiv

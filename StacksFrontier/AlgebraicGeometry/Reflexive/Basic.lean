@@ -191,7 +191,7 @@ public theorem exists_annihilator_of_isTorsionSection {F : X.Modules} {U : X.Ope
 
 /-- **Dual modules are torsion free.**  On an integral scheme, a local section `t` of a dual
 module `F^∨` which is locally annihilated by a function with nonzero germ is zero. -/
-public theorem dualSheaf_section_eq_zero [IsIntegral X] (F : X.Modules) {U : X.Opens}
+public theorem dualSheaf_section_eq_zero [AlgebraicGeometry.IsIntegral X] (F : X.Modules) {U : X.Opens}
     (t : Γ(dualSheaf F, U))
     (h : ∀ (x : X), x ∈ U → ∃ (W : X.Opens) (hWU : W ≤ U) (hxW : x ∈ W) (a : Γ(X, W)),
       X.presheaf.germ W x hxW a ≠ 0 ∧
@@ -240,7 +240,7 @@ public theorem dualSheaf_section_eq_zero [IsIntegral X] (F : X.Modules) {U : X.O
 
 /-- **Stacks, Tag 0AY2 (1), key step.**  On an integral scheme, a module with a map into
 a dual module which is injective on sections is torsion free. -/
-public theorem isTorsionFree_of_injective_toDual [IsIntegral X] {F G : X.Modules}
+public theorem isTorsionFree_of_injective_toDual [AlgebraicGeometry.IsIntegral X] {F G : X.Modules}
     (j : F ⟶ dualSheaf G)
     (hj : ∀ U : X.Opens, Function.Injective (Scheme.Modules.Hom.app j U)) :
     IsTorsionFree F := by

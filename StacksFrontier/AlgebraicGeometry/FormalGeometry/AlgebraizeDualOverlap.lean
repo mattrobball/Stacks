@@ -163,7 +163,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -699,7 +699,7 @@ public def restrictCoherentPushforwardCompIso {X Y V : Scheme.{u}} (g : V ⟶ Y)
 public theorem isQuasicoherent_restrict_coherentModulesPushforward {X V : Scheme.{u}} (f : V ⟶ X)
     [IsOpenImmersion f] (M : AlgebraicGeometry.SheafOfModules.CoherentModules V.ringCatSheaf) :
     ((coherentModulesPushforward f M).restrict f).IsQuasicoherent :=
-  have : M.obj.IsCoherent := M.property
+  have : (Root.SheafOfModules.IsCoherent M.obj) := M.property
   Stacks.Descent.isQuasicoherent_of_iso
     ((Scheme.Modules.restrictFunctorAdjCounitIso f).app M.obj).symm
     (isQuasicoherent_of_isCoherent M.obj)

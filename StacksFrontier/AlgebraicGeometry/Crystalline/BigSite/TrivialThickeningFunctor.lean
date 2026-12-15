@@ -41,7 +41,8 @@ intersection.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -139,3 +140,4 @@ theorem trivialThickeningFunctor_target (V : AffineOpens S.X) :
   rfl
 
 end Crystalline.GlobalCrystallineSituation
+end Stacks

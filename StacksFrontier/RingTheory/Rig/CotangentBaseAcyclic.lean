@@ -48,6 +48,7 @@ survive base change and the former is what the étale case supplies.
 * [Stacks Project, Tag 0GCK](https://stacks.math.columbia.edu/tag/0GCK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Rig
@@ -201,3 +202,4 @@ end CompletedPolynomialPresentation
 end Rig
 
 end
+end Stacks

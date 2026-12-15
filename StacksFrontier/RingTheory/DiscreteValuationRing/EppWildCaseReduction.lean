@@ -66,43 +66,43 @@ variable (K L : Type*) [Field K] [Field L] [Algebra K L] (p : ℕ) [ExpChar L p]
 
 /-- The compositum `K(perfectCore L p)` of `K` with the perfect core of `L`, as an intermediate
 field of `L / K`. -/
-def perfectCoreCompositum : IntermediateField K L :=
-  IntermediateField.adjoin K (perfectCore L p : Set L)
+def _root_.Stacks.perfectCoreCompositum : IntermediateField K L :=
+  IntermediateField.adjoin K (Stacks.perfectCore L p : Set L)
 
 variable {K L p}
 
 /-- The perfect core is contained in the compositum. -/
-theorem mem_perfectCoreCompositum_of_mem_perfectCore {x : L} (hx : x ∈ perfectCore L p) :
-    x ∈ perfectCoreCompositum K L p :=
+theorem _root_.Stacks.mem_perfectCoreCompositum_of_mem_perfectCore {x : L} (hx : x ∈ Stacks.perfectCore L p) :
+    x ∈ Stacks.perfectCoreCompositum K L p :=
   IntermediateField.subset_adjoin K _ hx
 
 /-- The compositum is the smallest intermediate field of `L / K` containing the perfect core. -/
-theorem perfectCoreCompositum_le_iff {E : IntermediateField K L} :
-    perfectCoreCompositum K L p ≤ E ↔ ∀ x : L, x ∈ perfectCore L p → x ∈ E :=
+theorem _root_.Stacks.perfectCoreCompositum_le_iff {E : IntermediateField K L} :
+    Stacks.perfectCoreCompositum K L p ≤ E ↔ ∀ x : L, x ∈ Stacks.perfectCore L p → x ∈ E :=
   IntermediateField.adjoin_le_iff
 
 /-- If every element of the perfect core of `L` is separable algebraic over `K`, then
 `K(perfectCore L p) / K` is a separable extension. -/
-theorem isSeparable_perfectCoreCompositum
-    (h : ∀ x : L, x ∈ perfectCore L p → IsSeparable K x) :
-    Algebra.IsSeparable K (perfectCoreCompositum K L p) :=
+theorem _root_.Stacks.isSeparable_perfectCoreCompositum
+    (h : ∀ x : L, x ∈ Stacks.perfectCore L p → IsSeparable K x) :
+    Algebra.IsSeparable K (Stacks.perfectCoreCompositum K L p) :=
   (le_separableClosure_iff _ _ _).mp <| IntermediateField.adjoin_le_iff.mpr fun x hx =>
     mem_separableClosure_iff.mpr (h x hx)
 
 /-- The compositum `K(perfectCore L p)` is separable over `K` if and only if every element of the
 perfect core of `L` is separable over `K`. -/
-theorem isSeparable_perfectCoreCompositum_iff :
-    (∀ x : L, x ∈ perfectCore L p → IsSeparable K x) ↔
-      Algebra.IsSeparable K (perfectCoreCompositum K L p) :=
-  ⟨isSeparable_perfectCoreCompositum, fun hsep _x hx =>
+theorem _root_.Stacks.isSeparable_perfectCoreCompositum_iff :
+    (∀ x : L, x ∈ Stacks.perfectCore L p → IsSeparable K x) ↔
+      Algebra.IsSeparable K (Stacks.perfectCoreCompositum K L p) :=
+  ⟨Stacks.isSeparable_perfectCoreCompositum, fun hsep _x hx =>
     mem_separableClosure_iff.mp <|
       (le_separableClosure_iff _ _ _).mpr hsep (IntermediateField.subset_adjoin _ _ hx)⟩
 
 /-- Over a perfect base the compositum is the perfect core. -/
-theorem perfectCoreCompositum_eq_perfectCoreIntermediateField [ExpChar K p] [PerfectRing K p] :
-    perfectCoreCompositum K L p = perfectCoreIntermediateField K L p :=
-  le_antisymm (perfectCoreCompositum_le_iff.mpr fun _ hx => hx)
-    fun _ hx => mem_perfectCoreCompositum_of_mem_perfectCore hx
+theorem _root_.Stacks.perfectCoreCompositum_eq_perfectCoreIntermediateField [ExpChar K p] [PerfectRing K p] :
+    Stacks.perfectCoreCompositum K L p = Stacks.perfectCoreIntermediateField K L p :=
+  le_antisymm (Stacks.perfectCoreCompositum_le_iff.mpr fun _ hx => hx)
+    fun _ hx => Stacks.mem_perfectCoreCompositum_of_mem_perfectCore hx
 
 end Compositum
 
@@ -120,7 +120,7 @@ a separable extension of `κ_A`. -/
 theorem EppCondition.isSeparable_perfectCoreCompositum (h : EppCondition A B p) :
     Algebra.IsSeparable (ResidueField A)
       (perfectCoreCompositum (ResidueField A) (ResidueField B) p) :=
-  _root_.isSeparable_perfectCoreCompositum h
+  Stacks.isSeparable_perfectCoreCompositum h
 
 end EppConditionCompositum
 
@@ -337,12 +337,12 @@ namespace AdjoinRoot
 
 /-- Let `A` be a discrete valuation ring with fraction field `K` and let `P ∈ A[X]` be monic with
 `P̄ ∈ κ_A[X]` irreducible and separable. Then `P` is separable over `K`. -/
-theorem separable_map_algebraMap_of_separable_map_residue {A : Type*} [CommRing A] [IsDomain A]
+theorem _root_.Stacks.AdjoinRoot.separable_map_algebraMap_of_separable_map_residue {A : Type*} [CommRing A] [IsDomain A]
     [IsDiscreteValuationRing A] {K : Type*} [Field K] [Algebra A K] [IsFractionRing A K]
     {P : A[X]} (hP : P.Monic) (hirr : Irreducible (P.map (residue A)))
     (hsep : (P.map (residue A)).Separable) : (P.map (algebraMap A K)).Separable := by
   have hKirr : Irreducible (P.map (algebraMap A K)) :=
-    irreducible_map_algebraMap_of_irreducible_map_residue hP hirr
+    Stacks.AdjoinRoot.irreducible_map_algebraMap_of_irreducible_map_residue hP hirr
   rw [Polynomial.separable_iff_derivative_ne_zero hKirr, Polynomial.derivative_map]
   intro h
   refine (Polynomial.separable_iff_derivative_ne_zero hirr).mp hsep ?_
@@ -350,7 +350,7 @@ theorem separable_map_algebraMap_of_separable_map_residue {A : Type*} [CommRing 
     Polynomial.map_zero]
 
 /-- `K[X] ⧸ (q)` for `q` monic, irreducible and separable is a separable extension of `K`. -/
-theorem isSeparable_of_separable {K : Type*} [Field K] {q : K[X]} [Fact (Irreducible q)]
+theorem _root_.Stacks.AdjoinRoot.isSeparable_of_separable {K : Type*} [Field K] {q : K[X]} [Fact (Irreducible q)]
     (hq : q.Monic) (hsep : q.Separable) : Algebra.IsSeparable K (AdjoinRoot q) := by
   have hfin : Module.Finite K (AdjoinRoot q) := hq.finite_adjoinRoot
   have hint : IsIntegral K (AdjoinRoot.root q) := IsIntegral.of_finite K _

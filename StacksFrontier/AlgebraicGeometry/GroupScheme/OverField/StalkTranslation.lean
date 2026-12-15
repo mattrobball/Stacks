@@ -22,12 +22,14 @@ local rings which descend along flat local homomorphisms reduce to the identity.
   that local ring at the identity is.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -36,27 +38,27 @@ homomorphism to the local ring, at its identity, of a group scheme over a field 
 of `k`: base change to the residue field `K = κ(g)` and translate the tautological `K`-point
 above `g` to the identity. -/
 theorem exists_flat_localHom_stalk_identity (k : Type u) [Field k]
-    (G : Grp (Over (Spec (CommRingCat.of k)))) (g : G.X.left) :
-    ∃ (K : Type u) (_ : Field K) (_ : Algebra k K) (H : Over (Spec (CommRingCat.of K)))
+    (G : Grp (Over (AlgebraicGeometry.Spec (CommRingCat.of k)))) (g : G.X.left) :
+    ∃ (K : Type u) (_ : Field K) (_ : Algebra k K) (H : Over (AlgebraicGeometry.Spec (CommRingCat.of K)))
       (_ : GrpObj H) (φ : G.X.left.presheaf.stalk g ⟶
         H.left.presheaf.stalk ((η[H]).left (IsLocalRing.closedPoint K))),
       IsLocalHom φ.hom ∧ φ.hom.Flat := by
   classical
   let f := G.X.hom
   let K := G.X.left.residueField g
-  let b : Spec K ⟶ Spec (.of k) := G.X.left.fromSpecResidueField g ≫ f
-  let Y : Scheme := Limits.pullback f b
-  let t : Spec K ⟶ Y :=
+  let b : AlgebraicGeometry.Spec K ⟶ AlgebraicGeometry.Spec (.of k) := G.X.left.fromSpecResidueField g ≫ f
+  let Y : AlgebraicGeometry.Scheme := Limits.pullback f b
+  let t : AlgebraicGeometry.Spec K ⟶ Y :=
     Limits.pullback.lift (G.X.left.fromSpecResidueField g) (𝟙 _) (by simp [b])
   let y : Y := t (IsLocalRing.closedPoint K)
   have hy : (Limits.pullback.fst f b) y = g := by
     change (t ≫ Limits.pullback.fst f b) (IsLocalRing.closedPoint K) = g
     rw [Limits.pullback.lift_fst]
-    exact Scheme.fromSpecResidueField_apply g _
+    exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply g _
   let : GrpObj (Over.mk f) := G.grp
-  let H : Over (Spec (.of K)) := Over.mk (Limits.pullback.snd f b)
+  let H : Over (AlgebraicGeometry.Spec (.of K)) := Over.mk (Limits.pullback.snd f b)
   let : GrpObj H := Over.grpObjMkPullbackSnd
-  let x' : MonoidalCategoryStruct.tensorUnit (Over (Spec (.of K))) ⟶ H :=
+  let x' : MonoidalCategoryStruct.tensorUnit (Over (AlgebraicGeometry.Spec (.of K))) ⟶ H :=
     Over.homMk t (by dsimp [t, H]; rw [Limits.pullback.lift_snd]; rfl)
   let α := (GrpObj.mulRight x').symm ≪≫ (GrpObj.mulRight (η[H]))
   have hα : x' ≫ α.hom = η[H] := by
@@ -64,15 +66,15 @@ theorem exists_flat_localHom_stalk_identity (k : Type u) [Field k]
     rw [← Category.assoc, ← Iso.eq_comp_inv]
     simp [comp_lift_assoc]
   have hα' : α.hom.left y = (η[H]).left (IsLocalRing.closedPoint K) := by
-    let s : Spec K := IsLocalRing.closedPoint K
+    let s : AlgebraicGeometry.Spec K := IsLocalRing.closedPoint K
     have h := congrArg
-      (fun z : MonoidalCategoryStruct.tensorUnit (Over (Spec (.of K))) ⟶ H =>
+      (fun z : MonoidalCategoryStruct.tensorUnit (Over (AlgebraicGeometry.Spec (.of K))) ⟶ H =>
         z.left s) hα
     change (t ≫ α.hom.left) s = _ at h
-    rw [Scheme.Hom.comp_apply] at h
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply] at h
     simpa [y, s] using h
   have : IsIso α.hom.left := inferInstanceAs (IsIso ((Over.forget _).map α.hom))
-  let algK : Algebra k K := (Spec.preimage b).hom.toAlgebra
+  let algK : Algebra k K := (AlgebraicGeometry.Spec.preimage b).hom.toAlgebra
   -- the flat local map `O_{G,g} → O_{Y,y}`
   let φ₁ : G.X.left.presheaf.stalk g ⟶ Y.presheaf.stalk y :=
     (G.X.left.presheaf.stalkCongr (.of_eq hy.symm)).hom ≫
@@ -86,9 +88,10 @@ theorem exists_flat_localHom_stalk_identity (k : Type u) [Field k]
   · infer_instance
   · refine RingHom.Flat.comp (RingHom.Flat.comp ?_ ?_) (RingHom.Flat.comp ?_ ?_) <;>
       first
-      | exact Flat.stalkMap _ _
+      | exact AlgebraicGeometry.Flat.stalkMap _ _
       | exact RingHom.Flat.of_bijective (ConcreteCategory.bijective_of_isIso _)
 
 end AlgebraicGeometry
 
 end
+end Stacks

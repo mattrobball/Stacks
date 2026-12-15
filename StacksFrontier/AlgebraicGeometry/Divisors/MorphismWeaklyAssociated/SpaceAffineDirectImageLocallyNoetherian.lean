@@ -30,15 +30,17 @@ The module universe is the universe `u` of the structure rings, which is the onl
 * [Stacks Project, Tag 05EY](https://stacks.math.columbia.edu/tag/05EY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -57,8 +59,8 @@ quasi-coherent `𝒪_X`-module. If `X` is locally Noetherian, then the weakly as
 theorem weaklyAssociatedPoints_modulePushforward_eq_image_of_isAffineHom_locallyNoetherian
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsAffineHom B S hS f.hom)
     (hX : HasEtaleLocalProperty B S hS X.obj
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T))
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) :
+      (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T))
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     weaklyAssociatedPoints B S hS Y ((modulePushforward B S hS f).obj F) =
       pointsMap B S hS X.obj f.hom '' weaklyAssociatedPoints B S hS X F := by
   refine Set.Subset.antisymm
@@ -75,9 +77,9 @@ theorem weaklyAssociatedPoints_modulePushforward_eq_image_of_isAffineHom_locally
   have hf' : IsAffineHom B S hS f'.hom :=
     isAffineHom_of_isPullback ((IsPullback.of_hasPullback g.hom f.hom).flip) hf
   have hX' : HasEtaleLocalProperty B S hS X'.obj
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian T) :=
     hasEtaleLocalProperty_of_isEtale B S hS X'.property X.property hiEt hX
-  have hFi : ((etaleModulePullback B S hS i hiEt).obj F).IsQuasicoherentOnSite :=
+  have hFi : (SheafOfModules.IsQuasicoherentOnSite ((etaleModulePullback B S hS i hiEt).obj F)) :=
     isQuasicoherentOnSite_etaleModulePullback B S hS i hiEt F hF
   have hchart := weaklyAssociatedPoints_modulePushforward_schemeTargetAffine_eq_image B S hS V f'
     hV hf' hX' _ hFi
@@ -102,3 +104,4 @@ theorem weaklyAssociatedPoints_modulePushforward_eq_image_of_isAffineHom_locally
 end AlgebraicGeometry.Space
 
 end
+end Stacks

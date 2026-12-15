@@ -50,10 +50,10 @@ theorem exists_mem_forall_pullbackSection_fiberι_eq {X S : Scheme.{u}} (f : X �
     (M : X.Modules) (y : S) {ι : Type*} [Finite ι]
     (t : ι → Γ((Scheme.Modules.pullback (f.fiberι y)).obj M, ⊤))
     (h : ∀ i, ∃ (U : S.Opens) (hy : y ∈ U) (a : Γ(M, f ⁻¹ᵁ U)),
-      Scheme.Modules.pullbackSection (f.fiberι y) M (f ⁻¹ᵁ U) ⊤
+      AlgebraicGeometry.Scheme.Modules.pullbackSection (f.fiberι y) M (f ⁻¹ᵁ U) ⊤
         (Stacks.FormalFunctions.top_le_preimage_fiberι f y U hy) a = t i) :
     ∃ (U : S.Opens) (hy : y ∈ U) (a : ι → Γ(M, f ⁻¹ᵁ U)),
-      ∀ i, Scheme.Modules.pullbackSection (f.fiberι y) M (f ⁻¹ᵁ U) ⊤
+      ∀ i, AlgebraicGeometry.Scheme.Modules.pullbackSection (f.fiberι y) M (f ⁻¹ᵁ U) ⊤
         (Stacks.FormalFunctions.top_le_preimage_fiberι f y U hy) (a i) = t i := by
   choose U hy a ha using h
   let W : S.Opens :=

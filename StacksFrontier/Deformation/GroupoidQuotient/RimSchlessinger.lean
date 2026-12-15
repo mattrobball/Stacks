@@ -40,12 +40,13 @@ unique.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Condition (RS) for quotients of smooth groupoids in functors -/
 
 section
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w u₁
 
@@ -590,3 +591,4 @@ public theorem quotient_satisfiesRS
 end
 
 end Deformation
+end Stacks

@@ -88,40 +88,42 @@ moves between them.
 * [Stacks Project, Tag 01OE](https://stacks.math.columbia.edu/tag/01OE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.Ample (IsInvertibleModule)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The base field acting on sections -/
 
 /-- The ring map `k ⟶ Γ(X, 𝒪_X)` attached to a `k`-scheme, through which the base field acts on
 the sections of every module on `X`. -/
-abbrev baseRingMap {k : Type u} [Field k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) :
-    k →+* Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop).hom
+abbrev baseRingMap {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) :
+    k →+* Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop).hom
 
 /-- **Pulling back a global section is semilinear**: the pullback of `a • s` is the pullback of
 `a` as a function acting on the pullback of `s`. This is linearity of the component of the unit
 of the pullback--pushforward adjunction, the scalars on the pushforward being restricted along
 `f` on the nose. -/
-theorem pullbackSectionTop_smul {X Y : Scheme.{u}} (f : X ⟶ Y) (M : Y.Modules)
+theorem pullbackSectionTop_smul {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (M : Y.Modules)
     (a : Γ(Y, ⊤)) (s : Γ(M, ⊤)) :
     pullbackSectionTop f M (a • s) =
       f.appTop a •
-        (show Γ((Scheme.Modules.pullback f).obj M, ⊤) from pullbackSectionTop f M s) :=
-  Scheme.Modules.Hom.app_smul ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app M) a s
+        (show Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M, ⊤) from pullbackSectionTop f M s) :=
+  AlgebraicGeometry.Scheme.Modules.Hom.app_smul ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app M) a s
 
 /-- Pulling back the zero section gives the zero section. -/
-theorem pullbackSectionTop_zero {X Y : Scheme.{u}} (f : X ⟶ Y) (M : Y.Modules) :
+theorem pullbackSectionTop_zero {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (M : Y.Modules) :
     pullbackSectionTop f M 0 = 0 :=
   map_zero _
 
 /-- Pulling back global sections is additive. -/
-theorem pullbackSectionTop_add {X Y : Scheme.{u}} (f : X ⟶ Y) (M : Y.Modules)
+theorem pullbackSectionTop_add {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (M : Y.Modules)
     (s t : M.val.obj (op ⊤)) :
     pullbackSectionTop f M (s + t) =
       pullbackSectionTop f M s + pullbackSectionTop f M t :=
@@ -129,12 +131,12 @@ theorem pullbackSectionTop_add {X Y : Scheme.{u}} (f : X ⟶ Y) (M : Y.Modules)
 
 /-- The base field acts on the sections of a module over a `k`-scheme through
 `AlgebraicGeometry.baseRingMap`. -/
-theorem baseRingMap_comp {k : Type u} [Field k] {X P : Scheme.{u}}
-    (p : X ⟶ Spec (.of k)) (q : P ⟶ Spec (.of k)) (φ : X ⟶ P) (hφ : φ ≫ q = p) (c : k) :
+theorem baseRingMap_comp {k : Type u} [Field k] {X P : AlgebraicGeometry.Scheme.{u}}
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) (q : P ⟶ AlgebraicGeometry.Spec (.of k)) (φ : X ⟶ P) (hφ : φ ≫ q = p) (c : k) :
     φ.appTop (baseRingMap q c) = baseRingMap p c := by
-  have h : ((Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop ≫ φ.appTop) = (Scheme.ΓSpecIso (.of k)).inv ≫
+  have h : ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop ≫ φ.appTop) = (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
       (φ ≫ q).appTop := by
-    rw [Scheme.Hom.comp_appTop]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop]
   exact congrArg (fun g : CommRingCat.of k ⟶ Γ(X, ⊤) => g.hom c) (h.trans (by rw [hφ]))
 
 /-! ### Finite-dimensionality of the space of global sections -/
@@ -143,25 +145,25 @@ theorem baseRingMap_comp {k : Type u} [Field k] {X P : Scheme.{u}}
 global sections is finite-dimensional over the base field. An invertible module on a locally
 Noetherian scheme is coherent, Tag 02O6 makes the degree-zero cohomology a finite module over
 `Γ(Spec k, ⊤)`, and that ring is the base field. -/
-theorem moduleFinite_sections_of_isProper {k : Type u} [Field k] {X : Scheme.{u}}
-    (p : X ⟶ Spec (.of k)) [IsProper p] (L : X.Modules) [IsInvertibleModule X L] :
+theorem moduleFinite_sections_of_isProper {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p] (L : X.Modules) [IsInvertibleModule X L] :
     @Module.Finite k Γ(L, ⊤) _ _ (Module.compHom _ (baseRingMap p)) := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian p
-  have : IsLocallyNoetherian (Spec (CommRingCat.of k)) :=
-    isLocallyNoetherian_Spec.mpr inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian p
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (CommRingCat.of k)) :=
+    AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
   have : Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L :=
     (Stacks.InvertibleRankOneScheme.stacksIsInvertible_iff_isFiniteLocallyFreeOfRank_one X L).mpr
       (Stacks.InvertibleRankOneScheme.isFiniteLocallyFreeOfRank_one_of_isInvertibleModule X L)
-  have : L.IsCoherent := Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isInvertible X L
+  have : (Root.SheafOfModules.IsCoherent L) := Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isInvertible X L
   have h := AlgebraicGeometry.ProperCoherenceWitness.moduleFinite_cohomology p L 0
-  let : Module Γ(Spec (CommRingCat.of k), ⊤) Γ(L, ⊤) := Module.compHom _ p.appTop.hom
-  have : Module.Finite Γ(Spec (CommRingCat.of k), ⊤) Γ(L, ⊤) :=
+  let : Module Γ(AlgebraicGeometry.Spec (CommRingCat.of k), ⊤) Γ(L, ⊤) := Module.compHom _ p.appTop.hom
+  have : Module.Finite Γ(AlgebraicGeometry.Spec (CommRingCat.of k), ⊤) Γ(L, ⊤) :=
     Module.Finite.equiv ((ModuleCat.restrictScalars p.appTop.hom).mapIso
       ((Functor.rightDerivedZeroIsoSelf
         (Stacks.Cohomology.AffineBase.moduleGlobalSections X)).app L)).toLinearEquiv
   exact Stacks.AlgebraicGeometry.ProperCohomologyFinite.moduleFinite_compHom_of_surjective
-    (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom
-    (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of k)).inv).2 Γ(L, ⊤)
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom
+    (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv).2 Γ(L, ⊤)
 
 /-! ### A spanning family generates -/
 
@@ -169,8 +171,8 @@ theorem moduleFinite_sections_of_isProper {k : Type u} [Field k] {X : Scheme.{u}
 complete system does.** Vanishing at a point is a `k`-linear condition: the sections whose germ
 at `x` lies in `𝔪ₓ · ℒₓ` form a submodule, because the germ map is semilinear and the base
 field acts through `Γ(X, 𝒪_X)`. -/
-theorem generatesStalks_of_span_eq_top {k : Type u} [Field k] {X : Scheme.{u}}
-    (p : X ⟶ Spec (.of k)) (L : X.Modules) [IsInvertibleModule X L] {ι : Type u}
+theorem generatesStalks_of_span_eq_top {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) (L : X.Modules) [IsInvertibleModule X L] {ι : Type u}
     (t : ι → Γ(L, ⊤))
     (hspan : letI : Module k Γ(L, ⊤) := Module.compHom _ (baseRingMap p)
       ∀ σ : Γ(L, ⊤), σ ∈ Submodule.span k (Set.range t))
@@ -205,9 +207,9 @@ theorem generatesStalks_of_span_eq_top {k : Type u} [Field k] {X : Scheme.{u}}
 system.** Pulling back along `φ` and transporting along `θ` is additive and carries the action
 of `k` on the sections upstairs to its action downstairs, so its image is a `k`-submodule; if it
 contains a spanning family it is everything. -/
-theorem exists_eq_pullbackSectionTop_of_span {k : Type u} [Field k] {X P : Scheme.{u}}
-    (p : X ⟶ Spec (.of k)) (q : P ⟶ Spec (.of k)) (φ : X ⟶ P) (hφ : φ ≫ q = p)
-    (M : P.Modules) {L : X.Modules} (θ : (Scheme.Modules.pullback φ).obj M ≅ L)
+theorem exists_eq_pullbackSectionTop_of_span {k : Type u} [Field k] {X P : AlgebraicGeometry.Scheme.{u}}
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) (q : P ⟶ AlgebraicGeometry.Spec (.of k)) (φ : X ⟶ P) (hφ : φ ≫ q = p)
+    (M : P.Modules) {L : X.Modules} (θ : (AlgebraicGeometry.Scheme.Modules.pullback φ).obj M ≅ L)
     {ι : Type u} (T : ι → Γ(M, ⊤)) (t : ι → Γ(L, ⊤))
     (hpin : ∀ i, θ.hom.app ⊤ (pullbackSectionTop φ M (T i)) = t i)
     (hspan : letI : Module k Γ(L, ⊤) := Module.compHom _ (baseRingMap p)
@@ -220,7 +222,7 @@ theorem exists_eq_pullbackSectionTop_of_span {k : Type u} [Field k] {X P : Schem
         c • θ.hom.app ⊤ (pullbackSectionTop φ M u) := by
     intro c u
     rw [show (c • u : Γ(M, ⊤)) = baseRingMap q c • u from rfl, pullbackSectionTop_smul,
-      Scheme.Modules.Hom.app_smul, baseRingMap_comp p q φ hφ]
+      AlgebraicGeometry.Scheme.Modules.Hom.app_smul, baseRingMap_comp p q φ hφ]
     rfl
   have hmem : ∀ σ ∈ Submodule.span k (Set.range t),
       ∃ u : Γ(M, ⊤), θ.hom.app ⊤ (pullbackSectionTop φ M u) = σ := by
@@ -249,8 +251,8 @@ This is the family the morphism to `ℙⁿ_k` of
 `AlgebraicGeometry.exists_hom_projectiveSpaceOver_of_surjectsOnDegreeTwo` should be built from:
 being a basis, it makes the realized linear system complete, which is what the criterion of
 [Stacks, Tag 0E8S](https://stacks.math.columbia.edu/tag/0E8S) asks. -/
-theorem exists_fin_basis_generatesStalks {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}}
-    (p : X ⟶ Spec (.of k)) [IsProper p] (L : X.Modules) [IsInvertibleModule X L]
+theorem exists_fin_basis_generatesStalks {k : Type u} [Field k] [IsAlgClosed k] {X : AlgebraicGeometry.Scheme.{u}}
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p] (L : X.Modules) [IsInvertibleModule X L]
     (hsurj : SurjectsOnDegreeTwo p L) :
     letI : Module k Γ(L, ⊤) := Module.compHom _ (baseRingMap p)
     ∃ (n : ℕ) (t : Fin (n + 1) → Γ(L, ⊤)),
@@ -281,15 +283,15 @@ is the identity.
 The proof of `Stacks.TwistPullbackPinned.mem_nonvanishingLocus_pullbackGlobalSections` is where
 this argument appears; what makes it cheap is writing the equality of opens as `rfl` inside the
 `eqToHom`, so that the comparison reduces instead of being checked against an opaque proof. -/
-theorem pullbackGlobalSections_eq_pullbackSectionTop {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem pullbackGlobalSections_eq_pullbackSectionTop {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (M : Y.Modules) (s : Γ(M, ⊤)) :
     pullbackGlobalSections f M s = pullbackSectionTop f M s := by
-  change ((Scheme.Modules.pullback f).obj M).presheaf.map
+  change ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M).presheaf.map
       (eqToHom (show f ⁻¹ᵁ (⊤ : Y.Opens) = ⊤ from rfl)).op (pullbackSectionTop f M s) = _
   exact Functor.map_id_apply _ _ _
 
 /-- The pulled-back homogeneous coordinate is the pullback of the homogeneous coordinate. -/
-theorem pullbackCoordSection_eq {X : Scheme.{u}} {n : ℕ}
+theorem pullbackCoordSection_eq {X : AlgebraicGeometry.Scheme.{u}} {n : ℕ}
     (g : X ⟶ projectiveSpaceAtUniverse.{u} n) (i : Fin (n + 1)) :
     Stacks.TwistPullbackPinned.pullbackCoordSection g i =
       pullbackSectionTop g (Stacks.AmpleProjectiveImmersion.twistingSheafAtUniverse.{u} n)
@@ -303,13 +305,13 @@ immersion**, under the degree-two hypothesis. The family being spanning makes th
 system complete, which is what the criterion of
 [Stacks, Tag 0E8S](https://stacks.math.columbia.edu/tag/0E8S) asks of it. -/
 theorem isClosedImmersion_of_pinned_of_span {k : Type u} [Field k] [IsAlgClosed k]
-    {X Y : Scheme.{u}} (p : X ⟶ Spec (.of k)) [IsProper p] (q : Y ⟶ Spec (.of k)) [IsSeparated q]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p] (q : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsSeparated q]
     (φ : X ⟶ Y) (hφ : φ ≫ q = p) (M : Y.Modules) (L : X.Modules) [IsInvertibleModule X L]
-    (θ : (Scheme.Modules.pullback φ).obj M ≅ L) {ι : Type u} (T : ι → Γ(M, ⊤)) (t : ι → Γ(L, ⊤))
+    (θ : (AlgebraicGeometry.Scheme.Modules.pullback φ).obj M ≅ L) {ι : Type u} (T : ι → Γ(M, ⊤)) (t : ι → Γ(L, ⊤))
     (hpin : ∀ i, θ.hom.app ⊤ (pullbackSectionTop φ M (T i)) = t i)
     (hspan : letI : Module k Γ(L, ⊤) := Module.compHom _ (baseRingMap p)
       ∀ σ : Γ(L, ⊤), σ ∈ Submodule.span k (Set.range t))
-    (hsurj : SurjectsOnDegreeTwo p L) : IsClosedImmersion φ := by
+    (hsurj : SurjectsOnDegreeTwo p L) : AlgebraicGeometry.IsClosedImmersion φ := by
   classical
   choose U hU using fun σ : Γ(L, ⊤) =>
     exists_eq_pullbackSectionTop_of_span p q φ hφ M θ T t hpin hspan σ
@@ -325,35 +327,35 @@ to the basis; being a basis, it makes the realized linear system complete, and t
 [Stacks, Tag 0E8S](https://stacks.math.columbia.edu/tag/0E8S) — whose two separation hypotheses
 the degree-two hypothesis supplies — makes `φ` a closed immersion. -/
 theorem exists_isClosedImmersion_of_surjectsOnDegreeTwo {k : Type u} [Field k] [IsAlgClosed k]
-    {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [IsProper p] (L : X.Modules)
+    {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p] (L : X.Modules)
     [IsInvertibleModule X L] (hsurj : SurjectsOnDegreeTwo p L) :
-    ∃ (n : ℕ) (φ : X ⟶ projectiveSpaceOver n (Spec (.of k))),
-      IsClosedImmersion φ ∧
-      φ ≫ Stacks.Tag01VT.projectiveSpaceHom n (Spec (.of k)) = p ∧
-      Nonempty ((Scheme.Modules.pullback φ).obj
-        (Stacks.AmpleProjectiveImmersion.projectiveSpaceTwistingSheaf n (Spec (.of k))) ≅ L) := by
+    ∃ (n : ℕ) (φ : X ⟶ projectiveSpaceOver n (AlgebraicGeometry.Spec (.of k))),
+      AlgebraicGeometry.IsClosedImmersion φ ∧
+      φ ≫ Stacks.Tag01VT.projectiveSpaceHom n (AlgebraicGeometry.Spec (.of k)) = p ∧
+      Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback φ).obj
+        (Stacks.AmpleProjectiveImmersion.projectiveSpaceTwistingSheaf n (AlgebraicGeometry.Spec (.of k))) ≅ L) := by
   classical
   let : Module k Γ(L, ⊤) := Module.compHom _ (baseRingMap p)
   obtain ⟨n, t, hgen, hspan⟩ := exists_fin_basis_generatesStalks p L hsurj
   obtain ⟨φ, hφ, α, hiso, hα⟩ :=
     Stacks.TwistPullbackPinned.exists_hom_over_and_iso_pullback_twistingSheafAtUniverse t hgen p
   let := hiso
-  have : IsProper (Stacks.Tag01VT.projectiveSpaceHom n (Spec (.of k))) :=
-    projectiveSpaceOver_isProper n (Spec (.of k))
-  let g := projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of k))
-  let e := (Scheme.Modules.pullbackComp φ g).app
+  have : AlgebraicGeometry.IsProper (Stacks.Tag01VT.projectiveSpaceHom n (AlgebraicGeometry.Spec (.of k))) :=
+    projectiveSpaceOver_isProper n (AlgebraicGeometry.Spec (.of k))
+  let g := projectiveSpaceOver.toIntegralAtUniverse n (AlgebraicGeometry.Spec (.of k))
+  let e := (AlgebraicGeometry.Scheme.Modules.pullbackComp φ g).app
     (Stacks.AmpleProjectiveImmersion.twistingSheafAtUniverse n) ≪≫ asIso α
   refine ⟨n, φ, ?_, hφ, ⟨e⟩⟩
   refine isClosedImmersion_of_pinned_of_span p
-    (Stacks.Tag01VT.projectiveSpaceHom n (Spec (.of k))) φ hφ _ L e
+    (Stacks.Tag01VT.projectiveSpaceHom n (AlgebraicGeometry.Spec (.of k))) φ hφ _ L e
     (fun i : ULift.{u} (Fin (n + 1)) =>
       Stacks.TwistPullbackPinned.pullbackCoordSection g i.down)
     (fun i : ULift.{u} (Fin (n + 1)) => t i.down) (fun i => ?_) (fun σ => ?_) hsurj
   · rw [← hα i.down, pullbackCoordSection_eq, pullbackCoordSection_eq,
       ← pullbackSectionTop_comp φ g (Stacks.AmpleProjectiveImmersion.twistingSheafAtUniverse n)
         (Stacks.TwistPullbackPinned.coordGlobalSection n i.down)]
-    exact congrArg (fun y => (Scheme.Modules.Hom.app α ⊤) y)
-      (Scheme.Modules.hom_app_inv_app ((Scheme.Modules.pullbackComp φ g).app
+    exact congrArg (fun y => (AlgebraicGeometry.Scheme.Modules.Hom.app α ⊤) y)
+      (Scheme.Modules.hom_app_inv_app ((AlgebraicGeometry.Scheme.Modules.pullbackComp φ g).app
         (Stacks.AmpleProjectiveImmersion.twistingSheafAtUniverse n)) (op ⊤) _)
   · exact Submodule.span_mono (by rintro _ ⟨i, rfl⟩; exact ⟨ULift.up i, rfl⟩) (hspan σ)
 
@@ -372,15 +374,16 @@ module, which turns the immersion into the datum relative very ampleness asks fo
 zero-dimensional closed subscheme is the topological Krull dimension of its space and \
 its degree is the dimension over k of its ring of global sections"]
 theorem isRelativelyVeryAmple_of_surjectsOnDegreeTwo' {k : Type u} [Field k] [IsAlgClosed k]
-    {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [IsProper p] (L : X.Modules)
+    {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p] (L : X.Modules)
     [IsInvertibleModule X L] (hsurj : SurjectsOnDegreeTwo p L) :
     Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple p L := by
   obtain ⟨n, φ, hci, hφ, ⟨e⟩⟩ := exists_isClosedImmersion_of_surjectsOnDegreeTwo p L hsurj
   have := hci
   exact Stacks.AmpleRelativeFiniteType.isRelativelyVeryAmple_of_hasImmersionTwistOver
-    (fun m => Stacks.SymGraded.hasFreeBundleTwistOne (Spec (.of k)) m) p L
+    (fun m => Stacks.SymGraded.hasFreeBundleTwistOne (AlgebraicGeometry.Spec (.of k)) m) p L
     ⟨n, φ, inferInstance, hφ, ⟨e.symm⟩⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

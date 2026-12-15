@@ -61,13 +61,15 @@ in this library; they are the two undischarged inputs of Stacks 0265 here, docum
 * [Stacks Project, Tag 088W](https://stacks.math.columbia.edu/tag/088W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The statement of Stacks 088M, reached through Stacks 088L: the hypothesis of Stacks
 088L that `X` be locally separated cannot be dropped.  Stacks 088M itself is the primed
@@ -89,32 +91,33 @@ That is an open question, not a result, and nothing here formalizes it. -/
 theorem exists_not_isAbsolutelyLocallySeparated_not_isImmersion
     (k : Type u) [Field k] (hchar : (2 : k) ≠ 0)
     (B : BigFppfSite.{u}) (hreg : B.cutoff.IsRegular)
-    (hS : B.Contains (Spec (.of k))) (hZ : B.Contains (⊤_ Scheme.{u}))
-    [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)]
-    (_hdiag : IsEffectiveDescentAlongCoveringSieve B (Spec (.of k)) hS
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType))
-    (_hchart : IsEffectiveDescentAlongCoveringSieve B (Spec (.of k)) hS
-      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓
-        @LocallyOfFiniteType ⊓ @Surjective ⊓ @Etale : MorphismProperty Scheme.{u})) :
-    ∃ (Y : BigFppfOver B (Spec (.of k)) hS)
-      (X : (BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u)
+    (hS : B.Contains (AlgebraicGeometry.Spec (.of k))) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hS) (Type u)]
+    (_hdiag : IsEffectiveDescentAlongCoveringSieve B (AlgebraicGeometry.Spec (.of k)) hS
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType))
+    (_hchart : IsEffectiveDescentAlongCoveringSieve B (AlgebraicGeometry.Spec (.of k)) hS
+      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite ⊓
+        @AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})) :
+    ∃ (Y : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS)
+      (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS)ᵒᵖ ⥤ Type u)
       (f : yoneda.obj Y ⟶ X),
-      IsAffine ((BigFppfOver.toScheme B (Spec (.of k)) hS).obj Y) ∧
-      IsAlgebraicSpace B (Spec (.of k)) hS X ∧
-      IsFiniteType B (Spec (.of k)) hS f ∧
-      IsAbsolutelyQuasiSeparated B (Spec (.of k)) hS hZ X ∧
-      ¬ IsAbsolutelyLocallySeparated B (Spec (.of k)) hS hZ X ∧
-      ∀ (n : ℕ) (j : yoneda.obj Y ⟶ affineSpaceOver B (Spec (.of k)) hS X n),
-        j ≫ prod.fst = f → ¬ IsImmersion B (Spec (.of k)) hS j := by
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hS).obj Y) ∧
+      IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hS X ∧
+      IsFiniteType B (AlgebraicGeometry.Spec (.of k)) hS f ∧
+      IsAbsolutelyQuasiSeparated B (AlgebraicGeometry.Spec (.of k)) hS hZ X ∧
+      ¬ IsAbsolutelyLocallySeparated B (AlgebraicGeometry.Spec (.of k)) hS hZ X ∧
+      ∀ (n : ℕ) (j : yoneda.obj Y ⟶ affineSpaceOver B (AlgebraicGeometry.Spec (.of k)) hS X n),
+        j ≫ prod.fst = f → ¬ IsImmersion B (AlgebraicGeometry.Spec (.of k)) hS j := by
   obtain ⟨Y, X, f, hY, -, hX, hft, hqs, hno⟩ :=
     Stacks.Examples.exists_finiteType_affine_not_immersion_into_affineSpace
       k hchar B hS hZ
   refine ⟨Y, X, f, hY, hX, hft, hqs, ?_, hno⟩
   intro hls
   obtain ⟨n, j, hjf, hjim⟩ := exists_isImmersion_affineSpaceOver_of_isRegular
-    B (Spec (.of k)) hS hZ hreg Y X f hY hX hft.1 hls
+    B (AlgebraicGeometry.Spec (.of k)) hS hZ hreg Y X f hY hX hft.1 hls
   exact hno n j hjf hjim
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

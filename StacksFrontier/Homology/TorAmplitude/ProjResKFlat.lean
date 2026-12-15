@@ -14,7 +14,8 @@ projective, hence flat, modules, so it is K-flat.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace StacksDraft.TorAmplitude.FaithfullyFlat
 
@@ -23,7 +24,7 @@ universe u
 /-- The chosen projective resolution of a module, read as a cochain complex in nonpositive
 degrees, is K-flat: it is a bounded-above complex of projective, hence flat, modules. -/
 theorem projResComplex_kFlat {R : Type u} [CommRing R] (M : ModuleCat.{u} R) :
-    (projResComplex M).KFlat := by
+    CochainComplex.KFlat.{u, u} (projResComplex M) := by
   let P := projResComplex M
   have : P.IsStrictlyLE 0 := by
     change CochainComplex.IsStrictlyLE
@@ -50,3 +51,4 @@ theorem projResComplex_flat_X {R : Type u} [CommRing R] (M : ModuleCat.{u} R) (i
   infer_instance
 
 end StacksDraft.TorAmplitude.FaithfullyFlat
+end Stacks

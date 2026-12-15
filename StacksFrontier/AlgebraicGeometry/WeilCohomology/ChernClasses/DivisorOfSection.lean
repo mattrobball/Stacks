@@ -46,7 +46,7 @@ section `σ` of `ℒ` with `σ(X) ≠ 0`, the zero scheme `D = Z(σ)` is an effe
 `[𝒪_X(D)] = [ℒ]` in `Pic(X)` ([Stacks, Tag 01X0]), and `D` is the empty divisor `⊤` only when
 `ℒ ≅ 𝒪_X`, as `𝒪_X(∅) ≅ 𝒪_X`. -/
 theorem isEffectiveCartierDivisor_zeroScheme_and_picardClassOf_eq {X : Scheme.{u}}
-    [IsIntegral X] (ℒ : X.Modules)
+    [AlgebraicGeometry.IsIntegral X] (ℒ : X.Modules)
     [hℒ : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property ℒ]
     (σ : ℒ.sections) (hσ : σ.eval (op ⊤) ≠ 0) :
     ∃ (_ : IsEffectiveCartierDivisor (zeroScheme X ℒ (σ.eval (op ⊤)))),
@@ -56,8 +56,8 @@ theorem isEffectiveCartierDivisor_zeroScheme_and_picardClassOf_eq {X : Scheme.{u
             (isInvertible_divisorSheaf _) =
           Stacks.WeilCohomology.picardClassOf X ℒ hℒ := by
   have hD := isEffectiveCartierDivisor_zeroScheme_of_eval_top_ne_zero X ℒ σ hσ
-  have hreg := (isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection X ℒ σ).mp hD
-  let e := invertibleSheafIsoZeroSchemeOfIsRegularSection ℒ σ hreg
+  have hreg := (AlgebraicGeometry.isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection X ℒ σ).mp hD
+  let e := AlgebraicGeometry.invertibleSheafIsoZeroSchemeOfIsRegularSection ℒ σ hreg
   refine ⟨hD, fun htop => ?_, ?_⟩
   · have e' : invertibleSheaf' (zeroScheme X ℒ (σ.eval (op ⊤))) ≅
         invertibleSheaf' (⊤ : X.IdealSheafData) := eqToIso (congrArg invertibleSheaf' htop)
@@ -69,7 +69,7 @@ is an effective Cartier divisor whose invertible sheaf is the module**: for `t �
 `D = Z(t)` is an effective Cartier divisor with `[𝒪_X(D)] = [ℒ]` in `Pic(X)`
 ([Stacks, Tag 01X0]), and `D = ⊤` only when `ℒ ≅ 𝒪_X`. -/
 theorem isEffectiveCartierDivisor_zeroScheme_and_picardClassOf_eq_of_ne_zero {X : Scheme.{u}}
-    [IsIntegral X] (ℒ : X.Modules)
+    [AlgebraicGeometry.IsIntegral X] (ℒ : X.Modules)
     [hℒ : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property ℒ]
     (t : Γ(ℒ, ⊤)) (ht : t ≠ 0) :
     ∃ (_ : IsEffectiveCartierDivisor (zeroScheme X ℒ t)),
@@ -88,7 +88,7 @@ theorem isEffectiveCartierDivisor_zeroScheme_and_picardClassOf_eq_of_ne_zero {X 
 invertible sheaf of a nonempty effective Cartier divisor** ([Stacks, Tag 01X0]): there is an
 effective Cartier divisor `D ≠ ⊤` with `[𝒪_X(D)] = [ℒ]` in `Pic(X)`, namely the zero scheme of the
 section. -/
-theorem exists_isEffectiveCartierDivisor_picardClassOf_eq {X : Scheme.{u}} [IsIntegral X]
+theorem exists_isEffectiveCartierDivisor_picardClassOf_eq {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     (ℒ : X.Modules)
     (hℒ : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property ℒ)
     (s : Γ(ℒ, ⊤)) (hs : s ≠ 0)
@@ -108,7 +108,7 @@ sheaf of an effective Cartier divisor, empty exactly when the module is trivial*
 and `D = ⊤ ↔ ℒ ≅ 𝒪_X`. For nontrivial `ℒ` it is the zero scheme of the section, for trivial `ℒ`
 the empty divisor. -/
 theorem exists_isEffectiveCartierDivisor_picardClassOf_eq_and_eq_top_iff {X : Scheme.{u}}
-    [IsIntegral X] (ℒ : X.Modules)
+    [AlgebraicGeometry.IsIntegral X] (ℒ : X.Modules)
     (hℒ : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property ℒ)
     (s : Γ(ℒ, ⊤)) (hs : s ≠ 0) :
     ∃ (D : X.IdealSheafData) (_ : IsEffectiveCartierDivisor D),

@@ -49,6 +49,7 @@ term.
 * [Stacks Project, Tag 01JD](https://stacks.math.columbia.edu/tag/01JD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -58,20 +59,21 @@ universe u
 add_to_stacks 01JD "affine_open_charts" AlgebraicGeometry.isAffineOpen_opensRange
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The complement of the origin in affine `n`-space, expressed as the union of the standard
 opens of its coordinate functions. -/
 noncomputable abbrev puncturedAffineSpace (k : Type u) [Field k] (n : ℕ) :
-    (Spec (.of (MvPolynomial (Fin n) k))).Opens :=
+    (AlgebraicGeometry.Spec (.of (MvPolynomial (Fin n) k))).Opens :=
   ⨆ i, PrimeSpectrum.basicOpen (MvPolynomial.X i : MvPolynomial (Fin n) k)
 
 /-- Auxiliary gluing data in which only the off-diagonal intersections of the two affine charts
 are specified. -/
 @[implicit_reducible] noncomputable def doubledZeroPreGlueData
     (k : Type u) [Field k] (n : ℕ) :
-    CategoryTheory.GlueData' Scheme.{u} where
+    CategoryTheory.GlueData' AlgebraicGeometry.Scheme.{u} where
   J := ULift.{u} (Fin 2)
-  U _ := Spec (.of (MvPolynomial (Fin n) k))
+  U _ := AlgebraicGeometry.Spec (.of (MvPolynomial (Fin n) k))
   V _ _ _ := (puncturedAffineSpace k n).toScheme
   f _ _ _ := (puncturedAffineSpace k n).ι
   f_hasPullback := by intros; infer_instance
@@ -92,7 +94,7 @@ identity on their coordinates. -/
 @[implicit_reducible,
   ega "II 1.3.3", sga "3 VIB 5.6.4" "partial", sga "6 II 2.2.7.2" "more general"]
 noncomputable def doubledZeroGlueData (k : Type u) [Field k] (n : ℕ) :
-    Scheme.GlueData.{u} where
+    AlgebraicGeometry.Scheme.GlueData.{u} where
   toGlueData := CategoryTheory.GlueData.ofGlueData' (doubledZeroPreGlueData k n)
   f_open i j := by
     dsimp [CategoryTheory.GlueData.ofGlueData', CategoryTheory.GlueData'.f',
@@ -103,19 +105,19 @@ noncomputable def doubledZeroGlueData (k : Type u) [Field k] (n : ℕ) :
 complements of their origins via the coordinate identification. -/
 @[stacks 01JD "doubled_zero_construction", ega "I 5.5.11" "doubled origin constr."]
 noncomputable abbrev affineSpaceWithDoubledZero (k : Type u) [Field k] (n : ℕ) :
-    Scheme.{u} :=
+    AlgebraicGeometry.Scheme.{u} :=
   (doubledZeroGlueData k n).glued
 
 /-- Either canonical affine chart in affine space with doubled origin. -/
 @[implicit_reducible] noncomputable def chartInclusion (k : Type u) [Field k] (n : ℕ)
     (i : Fin 2) :
-    Spec (.of (MvPolynomial (Fin n) k)) ⟶ affineSpaceWithDoubledZero k n :=
+    AlgebraicGeometry.Spec (.of (MvPolynomial (Fin n) k)) ⟶ affineSpaceWithDoubledZero k n :=
   (doubledZeroGlueData k n).ι ⟨i⟩
 
 /-- The canonical charts of affine space with doubled origin are open immersions. -/
 instance chartInclusion_isOpenImmersion (k : Type u) [Field k] (n : ℕ)
-    (i : Fin 2) : IsOpenImmersion (chartInclusion k n i) :=
-  Scheme.GlueData.ι_isOpenImmersion (doubledZeroGlueData k n) ⟨i⟩
+    (i : Fin 2) : AlgebraicGeometry.IsOpenImmersion (chartInclusion k n i) :=
+  AlgebraicGeometry.Scheme.GlueData.ι_isOpenImmersion (doubledZeroGlueData k n) ⟨i⟩
 
 /-- The coordinate maps on the two charts of affine space with doubled origin glue to a scheme
 morphism to affine space, restricting to the identity on each chart. -/
@@ -124,7 +126,7 @@ morphism to affine space, restricting to the identity on each chart. -/
   sga "6 II 2.2.7.2" "more general"]
 noncomputable def coordinateMorphismData (k : Type u) [Field k] (n : ℕ) :
     { f : affineSpaceWithDoubledZero k n ⟶
-        Spec (.of (MvPolynomial (Fin n) k)) //
+        AlgebraicGeometry.Spec (.of (MvPolynomial (Fin n) k)) //
       ∀ i : Fin 2,
         chartInclusion k n i ≫ f = 𝟙 _ } := by
   classical
@@ -145,13 +147,13 @@ noncomputable def coordinateMorphismData (k : Type u) [Field k] (n : ℕ) :
 coordinates on either chart. -/
 noncomputable abbrev coordinateMorphism (k : Type u) [Field k] (n : ℕ) :
     affineSpaceWithDoubledZero k n ⟶
-      Spec (.of (MvPolynomial (Fin n) k)) :=
+      AlgebraicGeometry.Spec (.of (MvPolynomial (Fin n) k)) :=
   (coordinateMorphismData k n).val
 
 /-- The origin of affine space, corresponding to the ideal of polynomials with
 zero constant coefficient. -/
 noncomputable def affineOrigin (k : Type u) [Field k] (n : ℕ) :
-    Spec (.of (MvPolynomial (Fin n) k)) :=
+    AlgebraicGeometry.Spec (.of (MvPolynomial (Fin n) k)) :=
   ⟨RingHom.ker (MvPolynomial.constantCoeff : MvPolynomial (Fin n) k →+* k),
     RingHom.ker_isPrime _⟩
 
@@ -169,3 +171,4 @@ theorem coordinateMorphism_map_origin (k : Type u) [Field k] (n : ℕ)
 end AlgebraicGeometry
 
 end
+end Stacks

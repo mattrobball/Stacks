@@ -50,15 +50,18 @@ available, and the three laws are the identity, cocycle and base-change axioms o
 * [Stacks Project, Tag 023T](https://stacks.math.columbia.edu/tag/023T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open CategoryTheory.Functor (Fiber IsPreFibered pullbackFiber)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.CategoryTheory.Functor (Fiber IsPreFibered)
+open _root_.Stacks.CategoryTheory.Functor (pullbackFiber)
 open CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat (pullHom)
 
 universe w u
 
 namespace CategoryTheory.Functor.SieveDescentDatum
+open scoped _root_.CategoryTheory.Functor
 
 attribute [local implicit_reducible] Fiber Fiber.fiberInclusion
 
@@ -86,16 +89,17 @@ lemma pullbackFiberCompIso_inv_glue {U : 𝒞} {R : Sieve U} (D : SieveDescentDa
 end CategoryTheory.Functor.SieveDescentDatum
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- `pullHom` for the pseudofunctor of sheaves of modules, along `g`, at the composites with
 `g`, is the conjugate of the pullback along `g` by the composition comparisons. -/
-theorem pullHom_modulePullback_comp {Y Z₁ Z₂ Y' : Scheme.{u}} {f₁ : Y ⟶ Z₁} {f₂ : Y ⟶ Z₂}
+theorem pullHom_modulePullback_comp {Y Z₁ Z₂ Y' : AlgebraicGeometry.Scheme.{u}} {f₁ : Y ⟶ Z₁} {f₂ : Y ⟶ Z₂}
     {M : Z₁.Modules} {N : Z₂.Modules}
-    (φ : (Scheme.Modules.pullback f₁).obj M ⟶ (Scheme.Modules.pullback f₂).obj N)
+    (φ : (AlgebraicGeometry.Scheme.Modules.pullback f₁).obj M ⟶ (AlgebraicGeometry.Scheme.Modules.pullback f₂).obj N)
     (g : Y' ⟶ Y) :
     pullHom (F := modulePullbackPseudofunctor) φ g (g ≫ f₁) (g ≫ f₂) rfl rfl =
-      (Scheme.Modules.pullbackComp g f₁).inv.app M ≫ (Scheme.Modules.pullback g).map φ ≫
-        (Scheme.Modules.pullbackComp g f₂).hom.app N :=
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp g f₁).inv.app M ≫ (AlgebraicGeometry.Scheme.Modules.pullback g).map φ ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp g f₂).hom.app N :=
   rfl
 
 variable {B : BigFppfSite.{u}}
@@ -106,8 +110,8 @@ namespace PolarizedFamily
 `n : w ⟶ y` of polarized families, the pullbacks of the polarizations of `x` and `y` to the
 total space of `w` are both identified with the polarization of `w`. -/
 def lineBundleTransfer {w x y : PolarizedFamily B} (m : w ⟶ x) (n : w ⟶ y) :
-    (Scheme.Modules.pullback m.totalMap).obj x.lineBundle ≅
-      (Scheme.Modules.pullback n.totalMap).obj y.lineBundle :=
+    (AlgebraicGeometry.Scheme.Modules.pullback m.totalMap).obj x.lineBundle ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback n.totalMap).obj y.lineBundle :=
   m.lineBundleIso ≪≫ n.lineBundleIso.symm
 
 /-- The transfer from a morphism to itself is the identity. -/
@@ -135,9 +139,9 @@ theorem pullHom_lineBundleTransfer {w w' x y : PolarizedFamily B} (m : w ⟶ x) 
       a ≫ (b ≫ c) ≫ d = (a ≫ b ≫ e.hom) ≫ e.inv ≫ c ≫ d := by
     intros; simp
   have h1 := pullHom_modulePullback_comp (lineBundleTransfer m n).hom k.totalMap
-  have h2 : (Scheme.Modules.pullback k.totalMap).map (lineBundleTransfer m n).hom =
-      (Scheme.Modules.pullback k.totalMap).map m.lineBundleIso.hom ≫
-        (Scheme.Modules.pullback k.totalMap).map n.lineBundleIso.inv :=
+  have h2 : (AlgebraicGeometry.Scheme.Modules.pullback k.totalMap).map (lineBundleTransfer m n).hom =
+      (AlgebraicGeometry.Scheme.Modules.pullback k.totalMap).map m.lineBundleIso.hom ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback k.totalMap).map n.lineBundleIso.inv :=
     Functor.map_comp _ _ _
   rw [h2] at h1
   exact h1.trans (aux _ _ k.lineBundleIso _ _)
@@ -184,7 +188,7 @@ theorem fiberHom_totalMap_w {W : B.Schemes} {y y' : (polarizedProjection B).Fibe
 
 /-- `pullHom` of a transfer only depends on the two morphisms, not on how they are written. -/
 theorem pullHom_lineBundleTransfer_congr {w x y : PolarizedFamily B} {m m' : w ⟶ x}
-    {n n' : w ⟶ y} (hm : m = m') (hn : n = n') {Y : Scheme.{u}} (c : Y ⟶ w.total)
+    {n n' : w ⟶ y} (hm : m = m') (hn : n = n') {Y : AlgebraicGeometry.Scheme.{u}} (c : Y ⟶ w.total)
     (a : Y ⟶ x.total) (b : Y ⟶ y.total) (ha : c ≫ m.totalMap = a) (hb : c ≫ n.totalMap = b)
     (ha' : c ≫ m'.totalMap = a) (hb' : c ≫ n'.totalMap = b) :
     pullHom (F := modulePullbackPseudofunctor) (lineBundleTransfer m n).hom c a b ha hb =
@@ -195,7 +199,7 @@ theorem pullHom_lineBundleTransfer_congr {w x y : PolarizedFamily B} {m m' : w �
 /-- The restriction of a transfer along a morphism of total spaces of a morphism `k` of
 polarized families, read at a further morphism `c`. -/
 theorem pullHom_lineBundleTransfer_comp {w w' x y : PolarizedFamily B} (m : w ⟶ x) (n : w ⟶ y)
-    (k : w' ⟶ w) {Y : Scheme.{u}} (c : Y ⟶ w'.total) (a : Y ⟶ x.total) (b : Y ⟶ y.total)
+    (k : w' ⟶ w) {Y : AlgebraicGeometry.Scheme.{u}} (c : Y ⟶ w'.total) (a : Y ⟶ x.total) (b : Y ⟶ y.total)
     (ha : c ≫ (k ≫ m).totalMap = a) (hb : c ≫ (k ≫ n).totalMap = b) :
     pullHom (F := modulePullbackPseudofunctor) (lineBundleTransfer (k ≫ m) (k ≫ n)).hom c a b
         ha hb =
@@ -216,7 +220,7 @@ variable {C : Type*} [Category C] {C' : Type*} [Category C'] {R : C' ⥤ C}
 
 /-- The structure morphism of the componentwise fibre product in `Comma (𝟭 C) R`. -/
 def commaPullbackHom {X Y T : Comma (𝟭 C) R} (a : X ⟶ T) (b : Y ⟶ T) :
-    pullback a.left b.left ⟶ R.obj (pullback a.right b.right) :=
+    Limits.pullback a.left b.left ⟶ R.obj (Limits.pullback a.right b.right) :=
   ((IsPullback.of_hasPullback a.right b.right).map R).lift
     (pullback.fst a.left b.left ≫ X.hom) (pullback.snd a.left b.left ≫ Y.hom) (by
       rw [Category.assoc, Category.assoc, ← a.w, ← b.w]
@@ -225,7 +229,7 @@ def commaPullbackHom {X Y T : Comma (𝟭 C) R} (a : X ⟶ T) (b : Y ⟶ T) :
 
 /-- The componentwise fibre product in `Comma (𝟭 C) R`, as an object. -/
 def commaPullbackObj {X Y T : Comma (𝟭 C) R} (a : X ⟶ T) (b : Y ⟶ T) : Comma (𝟭 C) R :=
-  ⟨pullback a.left b.left, pullback a.right b.right, commaPullbackHom a b⟩
+  ⟨Limits.pullback a.left b.left, Limits.pullback a.right b.right, commaPullbackHom a b⟩
 
 /-- The first projection of the componentwise fibre product. -/
 def commaPullbackFst {X Y T : Comma (𝟭 C) R} (a : X ⟶ T) (b : Y ⟶ T) :
@@ -280,25 +284,25 @@ variable {U : B.Schemes} {I : Type w} {V : I → B.Schemes} {f : ∀ i, V i ⟶ 
 
 /-- The object of a descent datum of polarized families at the `i`-th member of the generating
 family. -/
-abbrev member (D : (polarizedProjection B).SieveDescentDatum (Sieve.ofArrows V f)) (i : I) :
+abbrev member (D : (CategoryTheory.Functor.SieveDescentDatum (polarizedProjection B) (Sieve.ofArrows V f))) (i : I) :
     (polarizedProjection B).Fiber (V i) :=
   D.obj (f i) (Sieve.ofArrows_mk V f i)
 
-variable {D : (polarizedProjection B).SieveDescentDatum (Sieve.ofArrows V f)}
+variable {D : (CategoryTheory.Functor.SieveDescentDatum (polarizedProjection B) (Sieve.ofArrows V f))}
 
 /-- The chosen pullback of the `i`-th member along a morphism `α` of the site. -/
-abbrev pullbackMember (D : (polarizedProjection B).SieveDescentDatum (Sieve.ofArrows V f))
+abbrev pullbackMember (D : (CategoryTheory.Functor.SieveDescentDatum (polarizedProjection B) (Sieve.ofArrows V f)))
     (i : I) {W : B.Schemes} (α : W ⟶ V i) : (polarizedProjection B).Fiber W :=
   pullbackFiber (polarizedProjection B) (member D i) α
 
 /-- The chosen cartesian morphism from the pullback of the `i`-th member along `α`. -/
-abbrev pullbackMemberMap (D : (polarizedProjection B).SieveDescentDatum (Sieve.ofArrows V f))
+abbrev pullbackMemberMap (D : (CategoryTheory.Functor.SieveDescentDatum (polarizedProjection B) (Sieve.ofArrows V f)))
     (i : I) {W : B.Schemes} (α : W ⟶ V i) : (pullbackMember D i α).val ⟶ (member D i).val :=
   IsPreFibered.pullbackMap (member D i).property α
 
 /-- The morphism from the pullback of the `i`-th member along `α` to the `j`-th member through
 the gluing isomorphism of `D` at `(α, β)`. -/
-abbrev glueMap (D : (polarizedProjection B).SieveDescentDatum (Sieve.ofArrows V f))
+abbrev glueMap (D : (CategoryTheory.Functor.SieveDescentDatum (polarizedProjection B) (Sieve.ofArrows V f)))
     (i j : I) {W : B.Schemes} (α : W ⟶ V i) (β : W ⟶ V j) (h : α ≫ f i = β ≫ f j) :
     (pullbackMember D i α).val ⟶ (member D j).val :=
   Fiber.fiberInclusion.map
@@ -307,7 +311,7 @@ abbrev glueMap (D : (polarizedProjection B).SieveDescentDatum (Sieve.ofArrows V 
 
 /-- The cartesian square of the chosen pullback of a member. -/
 theorem isPullback_pullbackMemberMap
-    (D : (polarizedProjection B).SieveDescentDatum (Sieve.ofArrows V f)) (i : I) {W : B.Schemes}
+    (D : (CategoryTheory.Functor.SieveDescentDatum (polarizedProjection B) (Sieve.ofArrows V f))) (i : I) {W : B.Schemes}
     (α : W ⟶ V i) :
     IsPullback (pullbackMemberMap D i α).totalMap
       ((pullbackMember D i α).val.toBase ≫
@@ -317,7 +321,7 @@ theorem isPullback_pullbackMemberMap
   PolarizedFamily.isPullback_pullbackMap (member D i) α
 
 /-- The square of the gluing isomorphism of `D`, over the identity. -/
-theorem gluingIso_w (D : (polarizedProjection B).SieveDescentDatum (Sieve.ofArrows V f))
+theorem gluingIso_w (D : (CategoryTheory.Functor.SieveDescentDatum (polarizedProjection B) (Sieve.ofArrows V f)))
     (i j : I) {W : B.Schemes} (α : W ⟶ V i) (β : W ⟶ V j) (h : α ≫ f i = β ≫ f j) :
     (Fiber.fiberInclusion.map
         (D.iso (Sieve.ofArrows_mk V f i) (Sieve.ofArrows_mk V f j) α β h).hom).totalMap ≫
@@ -330,13 +334,13 @@ theorem gluingIso_w (D : (polarizedProjection B).SieveDescentDatum (Sieve.ofArro
 variable (S : PolarizedDescentScheme D)
 
 /-- The family of schemes over the site underlying the `i`-th member. -/
-def memberFamily (D : (polarizedProjection B).SieveDescentDatum (Sieve.ofArrows V f)) (i : I) :
-    Comma (𝟭 Scheme.{u}) B.inclusion :=
+def memberFamily (D : (CategoryTheory.Functor.SieveDescentDatum (polarizedProjection B) (Sieve.ofArrows V f))) (i : I) :
+    Comma (𝟭 AlgebraicGeometry.Scheme.{u}) B.inclusion :=
   ⟨(member D i).val.total, V i,
       (member D i).val.toBase ≫ B.inclusion.map (eqToHom (member D i).property)⟩
 
 /-- The descended family of schemes. -/
-def targetFamily : Comma (𝟭 Scheme.{u}) B.inclusion := ⟨S.total, U, S.toBase⟩
+def targetFamily : Comma (𝟭 AlgebraicGeometry.Scheme.{u}) B.inclusion := ⟨S.total, U, S.toBase⟩
 
 /-- The morphism from the family of the `i`-th member to the descended family. -/
 def memberFamilyMap (i : I) : memberFamily D i ⟶ S.targetFamily :=
@@ -344,20 +348,20 @@ def memberFamilyMap (i : I) : memberFamily D i ⟶ S.targetFamily :=
 
 /-- The morphism into the chosen pullback of the `i`-th member along the base map of a morphism
 `a` of families into the `i`-th member. -/
-def liftToPullback {Y : Comma (𝟭 Scheme.{u}) B.inclusion} {i : I} (a : Y ⟶ memberFamily D i) :
+def liftToPullback {Y : Comma (𝟭 AlgebraicGeometry.Scheme.{u}) B.inclusion} {i : I} (a : Y ⟶ memberFamily D i) :
     Y.left ⟶ (pullbackMember D i a.right).val.total :=
   (isPullback_pullbackMemberMap D i a.right).lift a.left Y.hom a.w
 
 /-- The morphism into the chosen pullback of the `i`-th member, followed by the projection to the
 member, is the morphism of total spaces of `a`. -/
-theorem liftToPullback_fst {Y : Comma (𝟭 Scheme.{u}) B.inclusion} {i : I}
+theorem liftToPullback_fst {Y : Comma (𝟭 AlgebraicGeometry.Scheme.{u}) B.inclusion} {i : I}
     (a : Y ⟶ memberFamily D i) :
     liftToPullback a ≫ (pullbackMemberMap D i a.right).totalMap = a.left :=
   IsPullback.lift_fst _ _ _ _
 
 /-- The morphism into the chosen pullback of the `i`-th member, followed by the structure morphism
 of the pullback, is the structure morphism of `Y`. -/
-theorem liftToPullback_snd {Y : Comma (𝟭 Scheme.{u}) B.inclusion} {i : I}
+theorem liftToPullback_snd {Y : Comma (𝟭 AlgebraicGeometry.Scheme.{u}) B.inclusion} {i : I}
     (a : Y ⟶ memberFamily D i) :
     liftToPullback a ≫ ((pullbackMember D i a.right).val.toBase ≫
       B.inclusion.map (eqToHom (pullbackMember D i a.right).property)) = Y.hom :=
@@ -367,7 +371,7 @@ theorem liftToPullback_snd {Y : Comma (𝟭 Scheme.{u}) B.inclusion} {i : I}
 `i`-th and the `j`-th member agreeing over the descended family, the morphism into the pullback
 of the `i`-th member followed by the gluing map at the two base maps is the morphism of total
 spaces of `b`. -/
-theorem liftToPullback_glueMap {Y : Comma (𝟭 Scheme.{u}) B.inclusion} {i j : I}
+theorem liftToPullback_glueMap {Y : Comma (𝟭 AlgebraicGeometry.Scheme.{u}) B.inclusion} {i j : I}
     (a : Y ⟶ memberFamily D i) (b : Y ⟶ memberFamily D j)
     (hab : a ≫ S.memberFamilyMap i = b ≫ S.memberFamilyMap j) :
     liftToPullback a ≫ (glueMap D i j a.right b.right
@@ -386,7 +390,7 @@ theorem liftToPullback_glueMap {Y : Comma (𝟭 Scheme.{u}) B.inclusion} {i j : 
 
 /-- The morphism into the pullback of the `j`-th member is the morphism into the pullback of the
 `i`-th member followed by the gluing isomorphism. -/
-theorem liftToPullback_eq {Y : Comma (𝟭 Scheme.{u}) B.inclusion} {i j : I}
+theorem liftToPullback_eq {Y : Comma (𝟭 AlgebraicGeometry.Scheme.{u}) B.inclusion} {i j : I}
     (a : Y ⟶ memberFamily D i) (b : Y ⟶ memberFamily D j)
     (hab : a ≫ S.memberFamilyMap i = b ≫ S.memberFamilyMap j) :
     liftToPullback b = liftToPullback a ≫ (Fiber.fiberInclusion.map
@@ -404,7 +408,7 @@ theorem liftToPullback_eq {Y : Comma (𝟭 Scheme.{u}) B.inclusion} {i j : I}
 transfer of polarizations between the chosen pullback of the `i`-th member along the base map
 of `a` and the `j`-th member through the gluing isomorphism of `D`, restricted along the
 morphism into that pullback. -/
-def transition {Y : Comma (𝟭 Scheme.{u}) B.inclusion} (q : Y ⟶ S.targetFamily) {i j : I}
+def transition {Y : Comma (𝟭 AlgebraicGeometry.Scheme.{u}) B.inclusion} (q : Y ⟶ S.targetFamily) {i j : I}
     (a : Y ⟶ memberFamily D i) (b : Y ⟶ memberFamily D j)
     (ha : a ≫ S.memberFamilyMap i = q) (hb : b ≫ S.memberFamilyMap j = q) :
     (modulePullbackPseudofunctor.map a.left.op.toLoc).toFunctor.obj (member D i).val.lineBundle ⟶
@@ -417,7 +421,7 @@ def transition {Y : Comma (𝟭 Scheme.{u}) B.inclusion} (q : Y ⟶ S.targetFami
 
 /-- The transition from a morphism to itself is the identity (the gluing isomorphism of `D` of
 an arrow with itself is the identity). -/
-theorem transition_self {Y : Comma (𝟭 Scheme.{u}) B.inclusion} (q : Y ⟶ S.targetFamily) {i : I}
+theorem transition_self {Y : Comma (𝟭 AlgebraicGeometry.Scheme.{u}) B.inclusion} (q : Y ⟶ S.targetFamily) {i : I}
     (a : Y ⟶ memberFamily D i) (ha : a ≫ S.memberFamilyMap i = q) :
     S.transition q a a ha ha = 𝟙 _ := by
   have hg : glueMap D i i a.right a.right (congrArg CommaMorphism.right (ha.trans ha.symm)) =
@@ -432,7 +436,7 @@ theorem transition_self {Y : Comma (𝟭 Scheme.{u}) B.inclusion} (q : Y ⟶ S.t
   exact pullHom_one _ _ _
 
 /-- **The cocycle condition of the transitions**, from the cocycle condition of `D`. -/
-theorem transition_comp {Y : Comma (𝟭 Scheme.{u}) B.inclusion} (q : Y ⟶ S.targetFamily)
+theorem transition_comp {Y : Comma (𝟭 AlgebraicGeometry.Scheme.{u}) B.inclusion} (q : Y ⟶ S.targetFamily)
     {i j k : I} (a : Y ⟶ memberFamily D i) (b : Y ⟶ memberFamily D j)
     (c : Y ⟶ memberFamily D k) (ha : a ≫ S.memberFamilyMap i = q)
     (hb : b ≫ S.memberFamilyMap j = q) (hc : c ≫ S.memberFamilyMap k = q) :
@@ -477,24 +481,24 @@ theorem transition_comp {Y : Comma (𝟭 Scheme.{u}) B.inclusion} (q : Y ⟶ S.t
 /-- The comparison from the chosen pullback of the `i`-th member along a composite `ρ ≫ α` to
 its chosen pullback along `α`: the inverse of the comparison with the iterated pullback, followed
 by the chosen cartesian lift of `ρ`. -/
-abbrev pullbackCompMap (D : (polarizedProjection B).SieveDescentDatum (Sieve.ofArrows V f))
+abbrev pullbackCompMap (D : (CategoryTheory.Functor.SieveDescentDatum (polarizedProjection B) (Sieve.ofArrows V f)))
     (i : I) {W W' : B.Schemes} (α : W ⟶ V i) (ρ : W' ⟶ W) :
     (pullbackMember D i (ρ ≫ α)).val ⟶ (pullbackMember D i α).val :=
-  Fiber.fiberInclusion.map (Functor.pullbackFiberCompIso (member D i) α ρ).inv ≫
+  Fiber.fiberInclusion.map (CategoryTheory.Functor.pullbackFiberCompIso (member D i) α ρ).inv ≫
     IsPreFibered.pullbackMap (pullbackMember D i α).property ρ
 
 /-- The comparison `AlgebraicGeometry.PolarizedDescentScheme.pullbackCompMap` followed by the
 chosen cartesian morphism along `α` is the chosen cartesian morphism along `ρ ≫ α`. -/
 theorem pullbackCompMap_comp_pullbackMemberMap
-    (D : (polarizedProjection B).SieveDescentDatum (Sieve.ofArrows V f)) (i : I)
+    (D : (CategoryTheory.Functor.SieveDescentDatum (polarizedProjection B) (Sieve.ofArrows V f))) (i : I)
     {W W' : B.Schemes} (α : W ⟶ V i) (ρ : W' ⟶ W) :
     pullbackCompMap D i α ρ ≫ pullbackMemberMap D i α = pullbackMemberMap D i (ρ ≫ α) :=
-  (Category.assoc _ _ _).trans (Functor.pullbackFiberCompIso_inv_fac (member D i) α ρ)
+  (Category.assoc _ _ _).trans (CategoryTheory.Functor.pullbackFiberCompIso_inv_fac (member D i) α ρ)
 
 /-- The comparison `AlgebraicGeometry.PolarizedDescentScheme.pullbackCompMap` followed by the
 gluing map at `(α, β)` is the gluing map at `(ρ ≫ α, ρ ≫ β)`. -/
 theorem pullbackCompMap_comp_glueMap
-    (D : (polarizedProjection B).SieveDescentDatum (Sieve.ofArrows V f)) (i j : I)
+    (D : (CategoryTheory.Functor.SieveDescentDatum (polarizedProjection B) (Sieve.ofArrows V f))) (i j : I)
     {W W' : B.Schemes} (α : W ⟶ V i) (β : W ⟶ V j) (h : α ≫ f i = β ≫ f j) (ρ : W' ⟶ W) :
     pullbackCompMap D i α ρ ≫ glueMap D i j α β h = glueMap D i j (ρ ≫ α) (ρ ≫ β)
       ((Category.assoc _ _ _).trans ((congrArg (fun k => ρ ≫ k) h).trans
@@ -505,7 +509,7 @@ theorem pullbackCompMap_comp_glueMap
 /-- The morphism into the pullback of a member along a composite base map, followed by the
 comparison with the pullback along the second factor, is the composite of the two morphisms into
 pullbacks. -/
-theorem liftToPullback_comp {Y Y' : Comma (𝟭 Scheme.{u}) B.inclusion} (r : Y' ⟶ Y) {i : I}
+theorem liftToPullback_comp {Y Y' : Comma (𝟭 AlgebraicGeometry.Scheme.{u}) B.inclusion} (r : Y' ⟶ Y) {i : I}
     (a : Y ⟶ memberFamily D i) :
     liftToPullback (r ≫ a) ≫ (pullbackCompMap D i a.right r.right).totalMap =
       r.left ≫ liftToPullback a := by
@@ -525,7 +529,7 @@ theorem liftToPullback_comp {Y Y' : Comma (𝟭 Scheme.{u}) B.inclusion} (r : Y'
 
 /-- The restriction of a transition along a morphism of families, read on the morphism into the
 pullback of the first member. -/
-theorem pullHom_transition {Y Y' : Comma (𝟭 Scheme.{u}) B.inclusion} (r : Y' ⟶ Y)
+theorem pullHom_transition {Y Y' : Comma (𝟭 AlgebraicGeometry.Scheme.{u}) B.inclusion} (r : Y' ⟶ Y)
     (q : Y ⟶ S.targetFamily) {i j : I} (a : Y ⟶ memberFamily D i) (b : Y ⟶ memberFamily D j)
     (ha : a ≫ S.memberFamilyMap i = q) (hb : b ≫ S.memberFamilyMap j = q) :
     pullHom (F := modulePullbackPseudofunctor) (S.transition q a b ha hb) r.left
@@ -547,7 +551,7 @@ theorem pullHom_transition {Y Y' : Comma (𝟭 Scheme.{u}) B.inclusion} (r : Y' 
 
 /-- The transition at the restricted morphisms, read on the morphism into the pullback of the
 first member. -/
-theorem transition_comp_eq {Y Y' : Comma (𝟭 Scheme.{u}) B.inclusion} (r : Y' ⟶ Y)
+theorem transition_comp_eq {Y Y' : Comma (𝟭 AlgebraicGeometry.Scheme.{u}) B.inclusion} (r : Y' ⟶ Y)
     (q : Y ⟶ S.targetFamily) {i j : I} (a : Y ⟶ memberFamily D i) (b : Y ⟶ memberFamily D j)
     (ha : a ≫ S.memberFamilyMap i = q) (hb : b ≫ S.memberFamilyMap j = q)
     (hab : a.right ≫ f i = b.right ≫ f j)
@@ -571,7 +575,7 @@ theorem transition_comp_eq {Y Y' : Comma (𝟭 Scheme.{u}) B.inclusion} (r : Y' 
 
 /-- **The transitions are compatible with restriction**, from the compatibility of the gluing
 isomorphisms of `D` with base change. -/
-theorem transition_pull {Y Y' : Comma (𝟭 Scheme.{u}) B.inclusion} (r : Y' ⟶ Y)
+theorem transition_pull {Y Y' : Comma (𝟭 AlgebraicGeometry.Scheme.{u}) B.inclusion} (r : Y' ⟶ Y)
     (q : Y ⟶ S.targetFamily) {i j : I} (a : Y ⟶ memberFamily D i) (b : Y ⟶ memberFamily D j)
     (ha : a ≫ S.memberFamilyMap i = q) (hb : b ≫ S.memberFamilyMap j = q) :
     pullHom (F := modulePullbackPseudofunctor) (S.transition q a b ha hb) r.left
@@ -603,13 +607,13 @@ to the descended scheme, with components the polarizations of the members and tr
 `AlgebraicGeometry.PolarizedDescentScheme.transition`. -/
 noncomputable def lineBundleDescentData' :
     modulePullbackPseudofunctor.DescentData'
-      (fun i j => Stacks.Picard.mapChosenPullback (Comma.fst (𝟭 Scheme.{u}) B.inclusion)
+      (fun i j => Stacks.Picard.mapChosenPullback (Comma.fst (𝟭 AlgebraicGeometry.Scheme.{u}) B.inclusion)
         (S.memberSq i j) (isPullback_fst_commaChosenPullback _ _))
-      (Stacks.Picard.mapChosenPullback₃ (Comma.fst (𝟭 Scheme.{u}) B.inclusion) S.memberSq
+      (Stacks.Picard.mapChosenPullback₃ (Comma.fst (𝟭 AlgebraicGeometry.Scheme.{u}) B.inclusion) S.memberSq
         S.memberSq₃ (fun _ _ => isPullback_fst_commaChosenPullback _ _)
         (fun _ _ _ => isPullback_fst_commaChosenPullback _ _)) :=
   Stacks.Picard.diagramDescentData (F := modulePullbackPseudofunctor)
-    (Comma.fst (𝟭 Scheme.{u}) B.inclusion) S.memberSq S.memberSq₃
+    (Comma.fst (𝟭 AlgebraicGeometry.Scheme.{u}) B.inclusion) S.memberSq S.memberSq₃
     (fun _ _ => isPullback_fst_commaChosenPullback _ _)
     (fun _ _ _ => isPullback_fst_commaChosenPullback _ _)
     (fun i => (member D i).val.lineBundle)
@@ -626,7 +630,7 @@ noncomputable def lineBundleDescentData : QuasicoherentDescentData S.totalMap :=
 
 /-- The transitions of the quasi-coherent descent datum of the polarizations are those of its
 presentation over chosen fibre products, read through the lifts into them. -/
-theorem lineBundleDescentData_obj_hom {Y : Scheme.{u}} (q : Y ⟶ S.total) {i₁ i₂ : I}
+theorem lineBundleDescentData_obj_hom {Y : AlgebraicGeometry.Scheme.{u}} (q : Y ⟶ S.total) {i₁ i₂ : I}
     (f₁ : Y ⟶ (member D i₁).val.total) (f₂ : Y ⟶ (member D i₂).val.total)
     (hf₁ : f₁ ≫ S.totalMap i₁ = q) (hf₂ : f₂ ≫ S.totalMap i₂ = q) :
     S.lineBundleDescentData.obj.hom q f₁ f₂ hf₁ hf₂ =
@@ -637,13 +641,13 @@ theorem lineBundleDescentData_obj_hom {Y : Scheme.{u}} (q : Y ⟶ S.total) {i₁
 covering family: they are the base changes of the covering family of the site. -/
 theorem ofArrows_totalMap_mem_fpqcPrecoverage
     (hf : Presieve.ofArrows (fun i => B.inclusion.obj (V i)) (fun i => B.inclusion.map (f i)) ∈
-      Scheme.fpqcPrecoverage (B.inclusion.obj U)) :
+      AlgebraicGeometry.Scheme.fpqcPrecoverage (B.inclusion.obj U)) :
     Presieve.ofArrows (fun i => (member D i).val.total) S.totalMap ∈
-      Scheme.fpqcPrecoverage S.total :=
+      AlgebraicGeometry.Scheme.fpqcPrecoverage S.total :=
   Precoverage.mem_coverings_of_isPullback _ hf S.toBase _ _ S.isPullback
 
 /-- The square of a gluing map. -/
-theorem glueMap_w (D : (polarizedProjection B).SieveDescentDatum (Sieve.ofArrows V f))
+theorem glueMap_w (D : (CategoryTheory.Functor.SieveDescentDatum (polarizedProjection B) (Sieve.ofArrows V f)))
     (i j : I) {W : B.Schemes} (α : W ⟶ V i) (β : W ⟶ V j) (h : α ≫ f i = β ≫ f j) :
     (glueMap D i j α β h).totalMap ≫
         ((member D j).val.toBase ≫ B.inclusion.map (eqToHom (member D j).property)) =
@@ -657,7 +661,7 @@ theorem glueMap_w (D : (polarizedProjection B).SieveDescentDatum (Sieve.ofArrows
 
 /-- The transition, restricted along a morphism of families, at morphisms equal to the
 composites. -/
-theorem pullHom_transition_of_eq {Y Y' : Comma (𝟭 Scheme.{u}) B.inclusion} (r : Y' ⟶ Y)
+theorem pullHom_transition_of_eq {Y Y' : Comma (𝟭 AlgebraicGeometry.Scheme.{u}) B.inclusion} (r : Y' ⟶ Y)
     (q : Y ⟶ S.targetFamily) {i j : I} (a : Y ⟶ memberFamily D i) (b : Y ⟶ memberFamily D j)
     (ha : a ≫ S.memberFamilyMap i = q) (hb : b ≫ S.memberFamilyMap j = q)
     (a' : Y' ⟶ memberFamily D i) (b' : Y' ⟶ memberFamily D j) (hra : r ≫ a = a')
@@ -678,7 +682,7 @@ theorem lineBundleDescentData_hom_glue (i j : I) {W : B.Schemes} (α : W ⟶ V i
         (pullbackMemberMap D i α).totalMap (glueMap D i j α β h).totalMap rfl
         (S.totalMap_glue i j α β h) =
       (PolarizedFamily.lineBundleTransfer (pullbackMemberMap D i α) (glueMap D i j α β h)).hom := by
-  let Wc : Comma (𝟭 Scheme.{u}) B.inclusion := ⟨(pullbackMember D i α).val.total, W,
+  let Wc : Comma (𝟭 AlgebraicGeometry.Scheme.{u}) B.inclusion := ⟨(pullbackMember D i α).val.total, W,
     (pullbackMember D i α).val.toBase ≫ B.inclusion.map (eqToHom (pullbackMember D i α).property)⟩
   let a' : Wc ⟶ memberFamily D i :=
     ⟨(pullbackMemberMap D i α).totalMap, α, (isPullback_pullbackMemberMap D i α).w⟩
@@ -717,7 +721,7 @@ effective, so it is isomorphic to the canonical datum of a quasi-coherent module
 scheme. -/
 theorem exists_iso_lineBundleDescentData
     (hf : Presieve.ofArrows (fun i => B.inclusion.obj (V i)) (fun i => B.inclusion.map (f i)) ∈
-      Scheme.fpqcPrecoverage (B.inclusion.obj U)) :
+      AlgebraicGeometry.Scheme.fpqcPrecoverage (B.inclusion.obj U)) :
     ∃ M : (SheafOfModules.isQuasicoherent S.total.ringCatSheaf).FullSubcategory,
       Nonempty ((canonicalDescentFunctor S.totalMap).obj M ≅ S.lineBundleDescentData) :=
   QuasicoherentDescentData.isEffective_fpqcPrecoverage S.memberCover
@@ -728,3 +732,4 @@ end PolarizedDescentScheme
 end AlgebraicGeometry
 
 end
+end Stacks

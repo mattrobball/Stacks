@@ -92,20 +92,23 @@ below are read.
 * [The Stacks Project, Definition 37.59.2 (09UI)](https://stacks.math.columbia.edu/tag/09UI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.PseudoCoherence.FlatDescent
   (flat_of_mem_fppfPrecoverage locallyOfFinitePresentation_of_mem_fppfPrecoverage)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe v u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- **Stacks 09US** as a proposition: if `p : X ⟶ Y` is a pseudo-coherent morphism of schemes,
 `q : Y ⟶ S` is locally of finite type and `E` is an object of `D(𝒪_Y)` which is
@@ -116,10 +119,10 @@ the footnote of the source is pseudo-coherence of `p` in the sense of Stacks 067
 `AlgebraicGeometry.PseudoCoherent`. The instance `LocallyOfFiniteType (p ≫ q)` needed to state the
 conclusion is found from `[PseudoCoherent p]` through Stacks 0682. -/
 public abbrev RelativePseudoCoherencePullbackAlongPseudoCoherent : Prop :=
-  ∀ {X Y S : Scheme.{u}} (p : X ⟶ Y) (q : Y ⟶ S) [LocallyOfFiniteType q] [PseudoCoherent p]
+  ∀ {X Y S : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ Y) (q : Y ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType q] [PseudoCoherent p]
       (E : DerivedCategory Y.Modules) (m : ℤ),
-    q.IsPseudoCoherentFrom E m →
-      (p ≫ q).IsPseudoCoherentFrom ((derivedPullback p.toLRSHom.toShHom).obj E) m
+    (IsPseudoCoherentFrom q E m) →
+      (IsPseudoCoherentFrom (p ≫ q) ((derivedPullback p.toLRSHom.toShHom).obj E) m)
 
 /-- **The first paragraph of Stacks 0CSN, for a single morphism.** Let `f : X ⟶ S` be locally of
 finite type, let `p : X' ⟶ X` be flat and locally of finite presentation and let `E` be an object
@@ -130,11 +133,11 @@ Such a `p` is a pseudo-coherent morphism by Stacks 0695,
 `AlgebraicGeometry.pseudoCoherent_of_flat_of_locallyOfFinitePresentation`, so the carried
 Stacks 09US applies. -/
 public theorem isPseudoCoherentFrom_derivedPullback_of_flat_of_locallyOfFinitePresentation
-    {X' X S : Scheme.{u}} (p : X' ⟶ X) (f : X ⟶ S) [LocallyOfFiniteType f] [Flat p]
-    [LocallyOfFinitePresentation p]
+    {X' X S : AlgebraicGeometry.Scheme.{u}} (p : X' ⟶ X) (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.Flat p]
+    [AlgebraicGeometry.LocallyOfFinitePresentation p]
     (h09US : RelativePseudoCoherencePullbackAlongPseudoCoherent.{u})
-    (E : DerivedCategory X.Modules) (m : ℤ) (hE : f.IsPseudoCoherentFrom E m) :
-    (p ≫ f).IsPseudoCoherentFrom ((derivedPullback p.toLRSHom.toShHom).obj E) m :=
+    (E : DerivedCategory X.Modules) (m : ℤ) (hE : (IsPseudoCoherentFrom f E m)) :
+    (IsPseudoCoherentFrom (p ≫ f) ((derivedPullback p.toLRSHom.toShHom).obj E) m) :=
   h09US p f E m hE
 
 /-- **Stacks 0CSN, the forward implication.** Let `f : X ⟶ S` be locally of finite type, let
@@ -151,15 +154,15 @@ precoverage, hence pseudo-coherent by Stacks 0695. Joint
 surjectivity of the covering is not used, and no hypothesis on the cohomology sheaves of `E` is
 needed: both enter only in the converse implication. -/
 public theorem isPseudoCoherentFrom_derivedPullback_of_mem_fppfPrecoverage
-    {X S : Scheme.{u}} {ι : Type v} (Y : ι → Scheme.{u}) (g : ∀ i, Y i ⟶ X) (f : X ⟶ S)
-    [LocallyOfFiniteType f] (hg : Presieve.ofArrows Y g ∈ Scheme.fppfPrecoverage X)
-    (E : DerivedCategory X.Modules) (m : ℤ) (hE : f.IsPseudoCoherentFrom E m) (i : ι) :
-    letI : LocallyOfFinitePresentation (g i) :=
+    {X S : AlgebraicGeometry.Scheme.{u}} {ι : Type v} (Y : ι → AlgebraicGeometry.Scheme.{u}) (g : ∀ i, Y i ⟶ X) (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (hg : Presieve.ofArrows Y g ∈ AlgebraicGeometry.Scheme.fppfPrecoverage X)
+    (E : DerivedCategory X.Modules) (m : ℤ) (hE : (IsPseudoCoherentFrom f E m)) (i : ι) :
+    letI : AlgebraicGeometry.LocallyOfFinitePresentation (g i) :=
       locallyOfFinitePresentation_of_mem_fppfPrecoverage Y g hg i
-    (g i ≫ f).IsPseudoCoherentFrom ((derivedPullback (g i).toLRSHom.toShHom).obj E) m :=
-  letI : LocallyOfFinitePresentation (g i) :=
+    (IsPseudoCoherentFrom (g i ≫ f)) ((derivedPullback (g i).toLRSHom.toShHom).obj E) m :=
+  letI : AlgebraicGeometry.LocallyOfFinitePresentation (g i) :=
     locallyOfFinitePresentation_of_mem_fppfPrecoverage Y g hg i
-  haveI : Flat (g i) := flat_of_mem_fppfPrecoverage Y g hg i
+  haveI : AlgebraicGeometry.Flat (g i) := flat_of_mem_fppfPrecoverage Y g hg i
   isPseudoCoherentFrom_comp_derivedPullback (g i) f E m hE
 
 end Scheme.Hom
@@ -167,3 +170,4 @@ end Scheme.Hom
 end AlgebraicGeometry
 
 end
+end Stacks

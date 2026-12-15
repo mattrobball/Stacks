@@ -59,9 +59,11 @@ functoriality of `E` in `ComposableArrows ι 3` and with the differentials.
 * [Jean-Louis Verdier, *Des catégories dérivées des catégories abéliennes*, II.4]
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 open CategoryTheory Limits
 
@@ -74,28 +76,31 @@ variable {C : Type*} [Category* C] [Abelian C]
 @[reassoc]
 lemma homologyMap_homologyIsoSc'_hom (ψ : K ⟶ L) (i j k : ιc)
     (hi : cc.prev j = i) (hk : cc.next j = k) :
-    homologyMap ψ j ≫ (L.homologyIsoSc' i j k hi hk).hom =
+    HomologicalComplex.homologyMap ψ j ≫ (L.homologyIsoSc' i j k hi hk).hom =
       (K.homologyIsoSc' i j k hi hk).hom ≫
-        ShortComplex.homologyMap ((shortComplexFunctor' C cc i j k).map ψ) :=
+        ShortComplex.homologyMap ((HomologicalComplex.shortComplexFunctor' C cc i j k).map ψ) :=
   Eq.trans (ShortComplex.homologyMap_comp _ _).symm
     (Eq.trans (congrArg (fun α ↦ ShortComplex.homologyMap α)
-      ((natIsoSc' C cc i j k hi hk).hom.naturality ψ)) (ShortComplex.homologyMap_comp _ _))
+      ((HomologicalComplex.natIsoSc' C cc i j k hi hk).hom.naturality ψ)) (ShortComplex.homologyMap_comp _ _))
 
 end HomologicalComplex
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Category Limits ComposableArrows
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits _root_.CategoryTheory.ComposableArrows
 
 namespace Abelian
+open scoped _root_.CategoryTheory.Abelian
 
 namespace SpectralObject
+open scoped _root_.CategoryTheory.Abelian.SpectralObject
 
-variable {C : Type*} [Category* C] [Abelian C]
+variable {C : Type*} [Category* C] [CategoryTheory.Abelian C]
 
 section EFunctoriality
 
-variable {ι : Type*} [Category* ι] {X Y Z : SpectralObject C ι}
+variable {ι : Type*} [Category* ι] {X Y Z : CategoryTheory.Abelian.SpectralObject C ι}
 
 section
 
@@ -114,11 +119,11 @@ noncomputable def EMap (φ : X ⟶ Y)
     ((φ.hom n₁).app (mk₁ (f₁ ≫ f₂)) ≫
       Y.toCycles f₁ f₂ (f₁ ≫ f₂) rfl n₁ ≫ Y.πE f₁ f₂ f₃ n₀ n₁ n₂ hn₁ hn₂)
     (by
-      rw [← Category.assoc, (φ.hom n₁).naturality]
+      rw [← assoc, (φ.hom n₁).naturality]
       simp)
     hn₁
     (by
-      rw [← Category.assoc, φ.comm n₀ n₁ hn₁ (f₁ ≫ f₂) f₃]
+      rw [← assoc, φ.comm n₀ n₁ hn₁ (f₁ ≫ f₂) f₃]
       simp)
     hn₂
 
@@ -136,10 +141,10 @@ lemma toCycles_πE_EMap (φ : X ⟶ Y) (f₁₂ : i ⟶ k) (h₁₂ : f₁ ≫ f
 
 /-- Two maps out of `X.E f₁ f₂ f₃` agree if they agree after `toCycles ≫ πE`. -/
 private lemma E_hom_ext_of_toCycles_πE {T : C} (hn₁ : n₀ + 1 = n₁) (hn₂ : n₁ + 1 = n₂)
-    {X : SpectralObject C ι} {u v : X.E f₁ f₂ f₃ n₀ n₁ n₂ hn₁ hn₂ ⟶ T}
+    {X : CategoryTheory.Abelian.SpectralObject C ι} {u v : X.E f₁ f₂ f₃ n₀ n₁ n₂ hn₁ hn₂ ⟶ T}
     (h : X.toCycles f₁ f₂ _ rfl n₁ ≫ X.πE f₁ f₂ f₃ n₀ n₁ n₂ hn₁ hn₂ ≫ u =
       X.toCycles f₁ f₂ _ rfl n₁ ≫ X.πE f₁ f₂ f₃ n₀ n₁ n₂ hn₁ hn₂ ≫ v) : u = v :=
-  (cancel_epi (X.toCycles f₁ f₂ _ rfl n₁ ≫ X.πE f₁ f₂ f₃ n₀ n₁ n₂ hn₁ hn₂)).1 (by simpa using h)
+  (CategoryTheory.cancel_epi (X.toCycles f₁ f₂ _ rfl n₁ ≫ X.πE f₁ f₂ f₃ n₀ n₁ n₂ hn₁ hn₂)).1 (by simpa using h)
 
 /-- `EMap` sends the identity to the identity. -/
 @[simp]
@@ -225,8 +230,8 @@ lemma EMap_EIsoH_hom (φ : X ⟶ Y)
     (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
     EMap (𝟙 i) f (𝟙 j) n₀ n₁ n₂ φ hn₁ hn₂ ≫ (Y.EIsoH f n₀ n₁ n₂ hn₁ hn₂).hom =
       (X.EIsoH f n₀ n₁ n₂ hn₁ hn₂).hom ≫ (φ.hom n₁).app (mk₁ f) := by
-  rw [← cancel_epi (X.toCycles (𝟙 i) f f (by simp) n₁ ≫ X.πE (𝟙 i) f (𝟙 j) n₀ n₁ n₂ hn₁ hn₂),
-    Category.assoc, Category.assoc,
+  rw [← CategoryTheory.cancel_epi (X.toCycles (𝟙 i) f f (by simp) n₁ ≫ X.πE (𝟙 i) f (𝟙 j) n₀ n₁ n₂ hn₁ hn₂),
+    assoc, assoc,
     toCycles_πE_EMap_assoc (𝟙 i) f (𝟙 j) n₀ n₁ n₂ φ f (by simp) hn₁ hn₂,
     Y.πE_EIsoH_hom f n₀ n₁ n₂ hn₁ hn₂, Y.cyclesIsoH_inv_hom_id f n₁ n₂ hn₂,
     X.πE_EIsoH_hom_assoc f n₀ n₁ n₂ hn₁ hn₂, X.cyclesIsoH_inv_hom_id_assoc f n₁ n₂ hn₂]
@@ -240,8 +245,8 @@ variable {ι : Type*} [Category* ι]
 
 /-- **Evaluating `H^n` at a fixed arrow is a functor in the spectral object.** -/
 @[simps]
-noncomputable def HObjFunctor (n : ℤ) (D : ComposableArrows ι 1) :
-    SpectralObject C ι ⥤ C where
+noncomputable def HObjFunctor (n : ℤ) (D : CategoryTheory.ComposableArrows ι 1) :
+    CategoryTheory.Abelian.SpectralObject C ι ⥤ C where
   obj X := (X.H n).obj D
   map φ := (φ.hom n).app D
 
@@ -250,15 +255,16 @@ end HObj
 end EFunctoriality
 
 namespace SpectralSequence
+open scoped _root_.CategoryTheory.Abelian.SpectralObject.SpectralSequence
 
-variable {ι κ : Type*} [Preorder ι] {X Y Z : SpectralObject C ι}
-  {c : ℤ → ComplexShape κ} {r₀ : ℤ} (data : SpectralSequenceDataCore ι c r₀)
+variable {ι κ : Type*} [Preorder ι] {X Y Z : CategoryTheory.Abelian.SpectralObject C ι}
+  {c : ℤ → ComplexShape κ} {r₀ : ℤ} (data : CategoryTheory.Abelian.SpectralObject.SpectralSequenceDataCore ι c r₀)
 
 /-- **The map induced on the object of the `r`-th page in position `pq`.**  It is `EMap` at the
 four indices `data` assigns to `(r, pq)`. -/
 noncomputable def pageXMap (φ : X ⟶ Y) (r : ℤ) (pq : κ) (hr : r₀ ≤ r) :
-    pageX X data r pq hr ⟶ pageX Y data r pq hr :=
-  EMap (homOfLE (data.le₀₁ r pq)) (homOfLE (data.le₁₂ pq)) (homOfLE (data.le₂₃ r pq))
+    CategoryTheory.Abelian.SpectralObject.SpectralSequence.pageX X data r pq hr ⟶ CategoryTheory.Abelian.SpectralObject.SpectralSequence.pageX Y data r pq hr :=
+  EMap (CategoryTheory.homOfLE (data.le₀₁ r pq)) (CategoryTheory.homOfLE (data.le₁₂ pq)) (CategoryTheory.homOfLE (data.le₂₃ r pq))
     (data.deg pq - 1) (data.deg pq) (data.deg pq + 1) φ (by lia) (by lia)
 
 /-- **`pageXMap` is `EMap` across the reindexing isomorphism `pageXIso`.** -/
@@ -269,13 +275,13 @@ lemma pageXIso_hom_EMap (φ : X ⟶ Y) (r : ℤ) (hr : r₀ ≤ r) (pq : κ)
     (h₂ : i₂ = data.i₂ pq) (h₃ : i₃ = data.i₃ r pq)
     (n₀ n₁ n₂ : ℤ) (h : n₁ = data.deg pq)
     (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
-    (pageXIso X data r hr pq i₀ i₁ i₂ i₃ h₀ h₁ h₂ h₃ n₀ n₁ n₂ h hn₁ hn₂).hom ≫
-      EMap (homOfLE le₀₁) (homOfLE le₁₂) (homOfLE le₂₃) n₀ n₁ n₂ φ hn₁ hn₂ =
+    (CategoryTheory.Abelian.SpectralObject.SpectralSequence.pageXIso X data r hr pq i₀ i₁ i₂ i₃ h₀ h₁ h₂ h₃ n₀ n₁ n₂ h hn₁ hn₂).hom ≫
+      EMap (CategoryTheory.homOfLE le₀₁) (CategoryTheory.homOfLE le₁₂) (CategoryTheory.homOfLE le₂₃) n₀ n₁ n₂ φ hn₁ hn₂ =
       pageXMap data φ r pq hr ≫
-        (pageXIso Y data r hr pq i₀ i₁ i₂ i₃ h₀ h₁ h₂ h₃ n₀ n₁ n₂ h hn₁ hn₂).hom := by
+        (CategoryTheory.Abelian.SpectralObject.SpectralSequence.pageXIso Y data r hr pq i₀ i₁ i₂ i₃ h₀ h₁ h₂ h₃ n₀ n₁ n₂ h hn₁ hn₂).hom := by
   obtain rfl : n₀ = n₁ - 1 := by lia
   subst h hn₂ h₀ h₁ h₂ h₃
-  exact (Category.id_comp _).trans (Category.comp_id _).symm
+  exact (id_comp _).trans (comp_id _).symm
 
 /-- The inverse form of `pageXIso_hom_EMap`. -/
 @[reassoc]
@@ -285,32 +291,32 @@ lemma EMap_pageXIso_inv (φ : X ⟶ Y) (r : ℤ) (hr : r₀ ≤ r) (pq : κ)
     (h₂ : i₂ = data.i₂ pq) (h₃ : i₃ = data.i₃ r pq)
     (n₀ n₁ n₂ : ℤ) (h : n₁ = data.deg pq)
     (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
-    EMap (homOfLE le₀₁) (homOfLE le₁₂) (homOfLE le₂₃) n₀ n₁ n₂ φ hn₁ hn₂ ≫
-      (pageXIso Y data r hr pq i₀ i₁ i₂ i₃ h₀ h₁ h₂ h₃ n₀ n₁ n₂ h hn₁ hn₂).inv =
-      (pageXIso X data r hr pq i₀ i₁ i₂ i₃ h₀ h₁ h₂ h₃ n₀ n₁ n₂ h hn₁ hn₂).inv ≫
+    EMap (CategoryTheory.homOfLE le₀₁) (CategoryTheory.homOfLE le₁₂) (CategoryTheory.homOfLE le₂₃) n₀ n₁ n₂ φ hn₁ hn₂ ≫
+      (CategoryTheory.Abelian.SpectralObject.SpectralSequence.pageXIso Y data r hr pq i₀ i₁ i₂ i₃ h₀ h₁ h₂ h₃ n₀ n₁ n₂ h hn₁ hn₂).inv =
+      (CategoryTheory.Abelian.SpectralObject.SpectralSequence.pageXIso X data r hr pq i₀ i₁ i₂ i₃ h₀ h₁ h₂ h₃ n₀ n₁ n₂ h hn₁ hn₂).inv ≫
         pageXMap data φ r pq hr := by
   obtain rfl : n₀ = n₁ - 1 := by lia
   subst h hn₂ h₀ h₁ h₂ h₃
-  exact (Category.comp_id _).trans (Category.id_comp _).symm
+  exact (comp_id _).trans (id_comp _).symm
 
 /-- **The morphism of `r`-th pages induced by a morphism of spectral objects.** -/
 noncomputable def pageMap (φ : X ⟶ Y) (r : ℤ) (hr : r₀ ≤ r) :
-    page X data r hr ⟶ page Y data r hr where
+    CategoryTheory.Abelian.SpectralObject.SpectralSequence.page X data r hr ⟶ CategoryTheory.Abelian.SpectralObject.SpectralSequence.page Y data r hr where
   f pq := pageXMap data φ r pq hr
   comm' pq pq' hpq := by
-    change pageXMap data φ r pq hr ≫ pageD Y data r pq pq' hr =
-      pageD X data r pq pq' hr ≫ pageXMap data φ r pq' hr
-    rw [pageD_eq X data r hr pq pq' hpq
-        (homOfLE (data.le₀₁ r pq')) (homOfLE (data.le₁₂' pq' rfl (data.hc₀₂ r pq pq' hpq)))
-        (homOfLE (data.le₀₁ r pq)) (homOfLE (data.le₁₂ pq)) (homOfLE (data.le₂₃ r pq))
+    change pageXMap data φ r pq hr ≫ CategoryTheory.Abelian.SpectralObject.SpectralSequence.pageD Y data r pq pq' hr =
+      CategoryTheory.Abelian.SpectralObject.SpectralSequence.pageD X data r pq pq' hr ≫ pageXMap data φ r pq' hr
+    rw [CategoryTheory.Abelian.SpectralObject.SpectralSequence.pageD_eq X data r hr pq pq' hpq
+        (CategoryTheory.homOfLE (data.le₀₁ r pq')) (CategoryTheory.homOfLE (data.le₁₂' pq' rfl (data.hc₀₂ r pq pq' hpq)))
+        (CategoryTheory.homOfLE (data.le₀₁ r pq)) (CategoryTheory.homOfLE (data.le₁₂ pq)) (CategoryTheory.homOfLE (data.le₂₃ r pq))
         rfl rfl rfl rfl rfl rfl (data.deg pq - 1) (data.deg pq) (data.deg pq + 1)
         (data.deg pq + 2) rfl,
-      pageD_eq Y data r hr pq pq' hpq
-        (homOfLE (data.le₀₁ r pq')) (homOfLE (data.le₁₂' pq' rfl (data.hc₀₂ r pq pq' hpq)))
-        (homOfLE (data.le₀₁ r pq)) (homOfLE (data.le₁₂ pq)) (homOfLE (data.le₂₃ r pq))
+      CategoryTheory.Abelian.SpectralObject.SpectralSequence.pageD_eq Y data r hr pq pq' hpq
+        (CategoryTheory.homOfLE (data.le₀₁ r pq')) (CategoryTheory.homOfLE (data.le₁₂' pq' rfl (data.hc₀₂ r pq pq' hpq)))
+        (CategoryTheory.homOfLE (data.le₀₁ r pq)) (CategoryTheory.homOfLE (data.le₁₂ pq)) (CategoryTheory.homOfLE (data.le₂₃ r pq))
         rfl rfl rfl rfl rfl rfl (data.deg pq - 1) (data.deg pq) (data.deg pq + 1)
         (data.deg pq + 2) rfl,
-      Category.assoc, Category.assoc,
+      assoc, assoc,
       ← EMap_pageXIso_inv data φ r hr pq' (data.le₀₁ r pq')
         (data.le₁₂' pq' rfl (data.hc₀₂ r pq pq' hpq)) (data.le₀₁ r pq)
         _ _ _ _ _ _ _ _ _ _,
@@ -336,7 +342,7 @@ variable [X.HasSpectralSequence data] [Y.HasSpectralSequence data]
 
 section
 
-variable (W : SpectralObject C ι) [W.HasSpectralSequence data]
+variable (W : CategoryTheory.Abelian.SpectralObject C ι) [W.HasSpectralSequence data]
     (r r' : ℤ) (hrr' : r + 1 = r') (hr : r₀ ≤ r)
     (pq pq' pq'' : κ) (hpq : (c r).prev pq' = pq) (hpq' : (c r).next pq' = pq'')
     (i₀' i₀ i₁ i₂ i₃ i₃' : ι)
@@ -348,18 +354,18 @@ variable (W : SpectralObject C ι) [W.HasSpectralSequence data]
 /-- The monomorphism of the left homology datum of a page of the spectral sequence of a
 spectral object, written out: it is `mapFourδ₁Toδ₀'` followed by a reindexing. -/
 lemma homologyData_left_i_eq (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
-    (homologyData W data r r' hrr' hr pq pq' pq'' hpq hpq'
+    (CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData W data r r' hrr' hr pq pq' pq'' hpq hpq'
         i₀' i₀ i₁ i₂ i₃ i₃' hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁' hn₁ hn₂).left.i =
       W.mapFourδ₁Toδ₀' i₀' i₀ i₁ i₂ i₃ (data.i₀_le' hrr' hr pq' hi₀' hi₀)
         (data.le₀₁' r hr pq' hi₀ hi₁) (data.le₁₂' pq' hi₁ hi₂)
         (data.le₂₃' r hr pq' hi₂ hi₃) n₀ n₁ n₂ hn₁ hn₂ ≫
-      (pageXIso W data r hr pq' i₀ i₁ i₂ i₃ hi₀ hi₁ hi₂ hi₃ n₀ n₁ n₂ hn₁' hn₁ hn₂).inv :=
+      (CategoryTheory.Abelian.SpectralObject.SpectralSequence.pageXIso W data r hr pq' i₀ i₁ i₂ i₃ hi₀ hi₁ hi₂ hi₃ n₀ n₁ n₂ hn₁' hn₁ hn₂).inv :=
   rfl
 
 /-- The epimorphism of the left homology datum of a page of the spectral sequence of a spectral
 object, written out: it is `mapFourδ₄Toδ₃'`. -/
 lemma homologyData_left_π_eq (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
-    (homologyData W data r r' hrr' hr pq pq' pq'' hpq hpq'
+    (CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData W data r r' hrr' hr pq pq' pq'' hpq hpq'
         i₀' i₀ i₁ i₂ i₃ i₃' hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁' hn₁ hn₂).left.π =
       W.mapFourδ₄Toδ₃' i₀' i₁ i₂ i₃ i₃'
         ((data.i₀_le' hrr' hr pq' hi₀' hi₀).trans (data.le₀₁' r hr pq' hi₀ hi₁))
@@ -383,17 +389,17 @@ variable (φ : X ⟶ Y)
 /-- **`EMap` commutes with the monomorphism of the left homology datum of a page.** -/
 lemma EMap_homologyData_left_i (le₀₁ : i₀' ≤ i₁) (le₁₂ : i₁ ≤ i₂) (le₂₃ : i₂ ≤ i₃)
     (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
-    EMap (homOfLE le₀₁) (homOfLE le₁₂) (homOfLE le₂₃) n₀ n₁ n₂ φ hn₁ hn₂ ≫
-      (homologyData Y data r r' hrr' hr pq pq' pq'' hpq hpq'
+    EMap (CategoryTheory.homOfLE le₀₁) (CategoryTheory.homOfLE le₁₂) (CategoryTheory.homOfLE le₂₃) n₀ n₁ n₂ φ hn₁ hn₂ ≫
+      (CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData Y data r r' hrr' hr pq pq' pq'' hpq hpq'
         i₀' i₀ i₁ i₂ i₃ i₃' hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁' hn₁ hn₂).left.i =
-      (homologyData X data r r' hrr' hr pq pq' pq'' hpq hpq'
+      (CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData X data r r' hrr' hr pq pq' pq'' hpq hpq'
         i₀' i₀ i₁ i₂ i₃ i₃' hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁' hn₁ hn₂).left.i ≫
       pageXMap data φ r pq' hr := by
   rw [homologyData_left_i_eq (data := data) (n₀ := n₀) (n₁ := n₁) (n₂ := n₂)
       (hn₁ := hn₁) (hn₂ := hn₂) (W := Y),
     homologyData_left_i_eq (data := data) (n₀ := n₀) (n₁ := n₁) (n₂ := n₂)
       (hn₁ := hn₁) (hn₂ := hn₂) (W := X)]
-  refine Eq.trans ?_ (Category.assoc _ _ _).symm
+  refine Eq.trans ?_ (assoc _ _ _).symm
   exact (map_EMap_assoc ..).symm.trans (_ ≫= EMap_pageXIso_inv data φ r hr pq'
     (data.le₀₁' r hr pq' hi₀ hi₁) (data.le₁₂' pq' hi₁ hi₂)
     (data.le₂₃' r hr pq' hi₂ hi₃) hi₀ hi₁ hi₂ hi₃ n₀ n₁ n₂ hn₁' hn₁ hn₂)
@@ -401,11 +407,11 @@ lemma EMap_homologyData_left_i (le₀₁ : i₀' ≤ i₁) (le₁₂ : i₁ ≤ 
 /-- **`EMap` commutes with the epimorphism of the left homology datum of a page.** -/
 lemma homologyData_left_π_EMap (le₀₁ : i₀' ≤ i₁) (le₁₂ : i₁ ≤ i₂) (le₂₃ : i₂ ≤ i₃)
     (le₂₃' : i₂ ≤ i₃') (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
-      (homologyData X data r r' hrr' hr pq pq' pq'' hpq hpq'
+      (CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData X data r r' hrr' hr pq pq' pq'' hpq hpq'
         i₀' i₀ i₁ i₂ i₃ i₃' hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁' hn₁ hn₂).left.π ≫
-      EMap (homOfLE le₀₁) (homOfLE le₁₂) (homOfLE le₂₃') n₀ n₁ n₂ φ hn₁ hn₂ =
-      EMap (homOfLE le₀₁) (homOfLE le₁₂) (homOfLE le₂₃) n₀ n₁ n₂ φ hn₁ hn₂ ≫
-      (homologyData Y data r r' hrr' hr pq pq' pq'' hpq hpq'
+      EMap (CategoryTheory.homOfLE le₀₁) (CategoryTheory.homOfLE le₁₂) (CategoryTheory.homOfLE le₂₃') n₀ n₁ n₂ φ hn₁ hn₂ =
+      EMap (CategoryTheory.homOfLE le₀₁) (CategoryTheory.homOfLE le₁₂) (CategoryTheory.homOfLE le₂₃) n₀ n₁ n₂ φ hn₁ hn₂ ≫
+      (CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData Y data r r' hrr' hr pq pq' pq'' hpq hpq'
         i₀' i₀ i₁ i₂ i₃ i₃' hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁' hn₁ hn₂).left.π := by
   rw [homologyData_left_π_eq (data := data) (n₀ := n₀) (n₁ := n₁) (n₂ := n₂)
       (hn₁ := hn₁) (hn₂ := hn₂) (W := X),
@@ -417,16 +423,16 @@ lemma homologyData_left_π_EMap (le₀₁ : i₀' ≤ i₁) (le₁₂ : i₁ ≤
 the cycles of the left homology data of a page is `EMap`. -/
 lemma cyclesMap'_eq_EMap (le₀₁ : i₀' ≤ i₁) (le₁₂ : i₁ ≤ i₂) (le₂₃ : i₂ ≤ i₃)
     (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
-    ShortComplex.cyclesMap'
+    CategoryTheory.ShortComplex.cyclesMap'
       ((HomologicalComplex.shortComplexFunctor' C (c r) pq pq' pq'').map (pageMap data φ r hr))
-      (homologyData X data r r' hrr' hr pq pq' pq'' hpq hpq'
+      (CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData X data r r' hrr' hr pq pq' pq'' hpq hpq'
         i₀' i₀ i₁ i₂ i₃ i₃' hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁' hn₁ hn₂).left
-      (homologyData Y data r r' hrr' hr pq pq' pq'' hpq hpq'
+      (CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData Y data r r' hrr' hr pq pq' pq'' hpq hpq'
         i₀' i₀ i₁ i₂ i₃ i₃' hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁' hn₁ hn₂).left =
-      EMap (homOfLE le₀₁) (homOfLE le₁₂) (homOfLE le₂₃) n₀ n₁ n₂ φ hn₁ hn₂ := by
-  refine (cancel_mono (homologyData Y data r r' hrr' hr pq pq' pq'' hpq hpq'
+      EMap (CategoryTheory.homOfLE le₀₁) (CategoryTheory.homOfLE le₁₂) (CategoryTheory.homOfLE le₂₃) n₀ n₁ n₂ φ hn₁ hn₂ := by
+  refine (CategoryTheory.cancel_mono (CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData Y data r r' hrr' hr pq pq' pq'' hpq hpq'
         i₀' i₀ i₁ i₂ i₃ i₃' hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁' hn₁ hn₂).left.i).1 ?_
-  rw [ShortComplex.cyclesMap'_i]
+  rw [CategoryTheory.ShortComplex.cyclesMap'_i]
   exact (EMap_homologyData_left_i data φ r r' hrr' hr pq pq' pq'' hpq hpq'
     i₀' i₀ i₁ i₂ i₃ i₃' hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁' le₀₁ le₁₂ le₂₃ hn₁ hn₂).symm
 
@@ -434,16 +440,16 @@ lemma cyclesMap'_eq_EMap (le₀₁ : i₀' ≤ i₁) (le₁₂ : i₁ ≤ i₂) 
 `pageMap` on the left homology of the left homology data of a page is `EMap`. -/
 lemma leftHomologyMap'_eq_EMap (le₀₁ : i₀' ≤ i₁) (le₁₂ : i₁ ≤ i₂) (le₂₃ : i₂ ≤ i₃)
     (le₂₃' : i₂ ≤ i₃') (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
-    ShortComplex.leftHomologyMap'
+    CategoryTheory.ShortComplex.leftHomologyMap'
       ((HomologicalComplex.shortComplexFunctor' C (c r) pq pq' pq'').map (pageMap data φ r hr))
-      (homologyData X data r r' hrr' hr pq pq' pq'' hpq hpq'
+      (CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData X data r r' hrr' hr pq pq' pq'' hpq hpq'
         i₀' i₀ i₁ i₂ i₃ i₃' hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁' hn₁ hn₂).left
-      (homologyData Y data r r' hrr' hr pq pq' pq'' hpq hpq'
+      (CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData Y data r r' hrr' hr pq pq' pq'' hpq hpq'
         i₀' i₀ i₁ i₂ i₃ i₃' hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁' hn₁ hn₂).left =
-      EMap (homOfLE le₀₁) (homOfLE le₁₂) (homOfLE le₂₃') n₀ n₁ n₂ φ hn₁ hn₂ := by
-  refine (cancel_epi (homologyData X data r r' hrr' hr pq pq' pq'' hpq hpq'
+      EMap (CategoryTheory.homOfLE le₀₁) (CategoryTheory.homOfLE le₁₂) (CategoryTheory.homOfLE le₂₃') n₀ n₁ n₂ φ hn₁ hn₂ := by
+  refine (CategoryTheory.cancel_epi (CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData X data r r' hrr' hr pq pq' pq'' hpq hpq'
         i₀' i₀ i₁ i₂ i₃ i₃' hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁' hn₁ hn₂).left.π).1 ?_
-  rw [ShortComplex.leftHomologyπ_naturality',
+  rw [CategoryTheory.ShortComplex.leftHomologyπ_naturality',
     cyclesMap'_eq_EMap data φ r r' hrr' hr pq pq' pq'' hpq hpq'
     i₀' i₀ i₁ i₂ i₃ i₃' hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁' le₀₁ le₁₂ le₂₃ hn₁ hn₂]
   exact (homologyData_left_π_EMap data φ r r' hrr' hr pq pq' pq'' hpq hpq'
@@ -456,12 +462,12 @@ end SpectralSequence
 section Functor
 
 variable {ι κ : Type*} [Preorder ι] {c : ℤ → ComplexShape κ} {r₀ : ℤ}
-  (data : SpectralSequenceDataCore ι c r₀)
-  {X Y : SpectralObject C ι} [X.HasSpectralSequence data] [Y.HasSpectralSequence data]
+  (data : CategoryTheory.Abelian.SpectralObject.SpectralSequenceDataCore ι c r₀)
+  {X Y : CategoryTheory.Abelian.SpectralObject C ι} [X.HasSpectralSequence data] [Y.HasSpectralSequence data]
 
-variable (W : SpectralObject C ι) [W.HasSpectralSequence data]
+variable (W : CategoryTheory.Abelian.SpectralObject C ι) [W.HasSpectralSequence data]
 
-unseal spectralSequence in
+unseal CategoryTheory.Abelian.SpectralObject.spectralSequence in
 /-- **Mathlib's `spectralSequence_iso`, with the composite written out.**  The page-to-page
 isomorphism of the spectral sequence of a spectral object is the composite of
 `HomologicalComplex.homologyIsoSc'`, the `homologyIso` of the left homology datum, and the
@@ -475,17 +481,17 @@ lemma spectralSequence_iso_hom (r r' : ℤ) (hrr' : r + 1 = r') (hr : r₀ ≤ r
     (n₀ n₁ n₂ : ℤ) (hn₁' : n₁ = data.deg pq')
     (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
     ((W.spectralSequence data).iso r r' pq').hom =
-      ((SpectralSequence.page W data r hr).homologyIsoSc' pq pq' pq'' hpq hpq').hom ≫
-        (SpectralSequence.homologyData W data r r' hrr' hr pq pq' pq'' hpq hpq'
+      ((CategoryTheory.Abelian.SpectralObject.SpectralSequence.page W data r hr).homologyIsoSc' pq pq' pq'' hpq hpq').hom ≫
+        (CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData W data r r' hrr' hr pq pq' pq'' hpq hpq'
           i₀' i₀ i₁ i₂ i₃ i₃' hi₀' hi₀ hi₁ hi₂ hi₃ hi₃'
           n₀ n₁ n₂ hn₁' hn₁ hn₂).left.homologyIso.hom ≫
-          (SpectralSequence.pageXIso W data r' (by lia) pq' i₀' i₁ i₂ i₃'
+          (CategoryTheory.Abelian.SpectralObject.SpectralSequence.pageXIso W data r' (by lia) pq' i₀' i₁ i₂ i₃'
             hi₀' hi₁ hi₂ hi₃' n₀ n₁ n₂ hn₁' hn₁ hn₂).inv := by
   rw [W.spectralSequence_iso data r r' hrr' hr pq pq' pq'' hpq hpq'
     i₀' i₀ i₁ i₂ i₃ i₃' hi₀' hi₀ hi₁ hi₂ hi₃ hi₃' n₀ n₁ n₂ hn₁' hn₁ hn₂]
   rfl
 
-unseal spectralSequence in
+unseal CategoryTheory.Abelian.SpectralObject.spectralSequence in
 /-- **The morphism of spectral sequences induced by a morphism of spectral objects.**  Its
 morphisms of pages are `SpectralSequence.pageMap`. -/
 noncomputable def spectralSequenceMap (φ : X ⟶ Y) :
@@ -497,16 +503,16 @@ noncomputable def spectralSequenceMap (φ : X ⟶ Y) :
         rfl rfl rfl rfl rfl rfl (data.deg pq - 1) (data.deg pq) (data.deg pq + 1) rfl,
       spectralSequence_iso_hom data Y r r' hrr' hr _ pq _ rfl rfl _ _ _ _ _ _
         rfl rfl rfl rfl rfl rfl (data.deg pq - 1) (data.deg pq) (data.deg pq + 1) rfl]
-    refine Eq.trans ?_ (Category.assoc _ _ _).symm
-    refine Eq.trans ?_ (_ ≫= (Category.assoc _ _ _).symm)
+    refine Eq.trans ?_ (assoc _ _ _).symm
+    refine Eq.trans ?_ (_ ≫= (assoc _ _ _).symm)
     refine Eq.trans (HomologicalComplex.homologyMap_homologyIsoSc'_hom_assoc
       (SpectralSequence.pageMap data φ r hr) ((c r).prev pq) pq ((c r).next pq) rfl rfl _) ?_
-    refine whisker_eq _ ?_
-    refine Eq.trans (ShortComplex.LeftHomologyData.leftHomologyIso_hom_naturality_assoc
-      _ (SpectralSequence.homologyData X data r r' hrr' hr _ pq _ rfl rfl
+    refine CategoryTheory.whisker_eq _ ?_
+    refine Eq.trans (CategoryTheory.ShortComplex.LeftHomologyData.leftHomologyIso_hom_naturality_assoc
+      _ (CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData X data r r' hrr' hr _ pq _ rfl rfl
         _ _ _ _ _ _ rfl rfl rfl rfl rfl rfl
         (data.deg pq - 1) (data.deg pq) (data.deg pq + 1) rfl (by lia) (by lia)).left _ _).symm ?_
-    refine whisker_eq ((SpectralSequence.homologyData X data r r' hrr' hr _ pq _ rfl rfl
+    refine CategoryTheory.whisker_eq ((CategoryTheory.Abelian.SpectralObject.SpectralSequence.homologyData X data r r' hrr' hr _ pq _ rfl rfl
         _ _ _ _ _ _ rfl rfl rfl rfl rfl rfl (data.deg pq - 1) (data.deg pq)
         (data.deg pq + 1) rfl (by lia) (by lia)).left).homologyIso.hom ?_
     rw [SpectralSequence.leftHomologyMap'_eq_EMap data φ r r' hrr' hr _ pq _ rfl rfl
@@ -518,12 +524,12 @@ noncomputable def spectralSequenceMap (φ : X ⟶ Y) :
       (data.le₂₃' r' hr' pq rfl rfl) rfl rfl rfl rfl
       (data.deg pq - 1) (data.deg pq) (data.deg pq + 1) rfl
 
-unseal spectralSequence in
+unseal CategoryTheory.Abelian.SpectralObject.spectralSequence in
 /-- **The spectral sequence of a spectral object, as a functor.**  The hypothesis is that every
 spectral object of `C` indexed by `ι` has the spectral sequence of `data`. -/
 noncomputable def spectralSequenceFunctor
-    [∀ (W : SpectralObject C ι), W.HasSpectralSequence data] :
-    SpectralObject C ι ⥤ SpectralSequence C c r₀ where
+    [∀ (W : CategoryTheory.Abelian.SpectralObject C ι), W.HasSpectralSequence data] :
+    CategoryTheory.Abelian.SpectralObject C ι ⥤ CategoryTheory.SpectralSequence C c r₀ where
   obj W := W.spectralSequence data
   map φ := spectralSequenceMap data φ
   map_id _W :=
@@ -535,11 +541,11 @@ noncomputable def spectralSequenceFunctor
 
 /-- **The `E₂`-cohomological spectral sequence of a spectral object indexed by `EInt`, as a
 functor.** -/
-noncomputable abbrev E₂SpectralSequenceFunctor (D : Type*) [Category* D] [Abelian D] :
-    SpectralObject D EInt ⥤ E₂CohomologicalSpectralSequence D :=
-  spectralSequenceFunctor coreE₂Cohomological
+noncomputable abbrev E₂SpectralSequenceFunctor (D : Type*) [Category* D] [CategoryTheory.Abelian D] :
+    CategoryTheory.Abelian.SpectralObject D EInt ⥤ CategoryTheory.E₂CohomologicalSpectralSequence D :=
+  spectralSequenceFunctor CategoryTheory.Abelian.SpectralObject.coreE₂Cohomological
 
-unseal spectralSequence in
+unseal CategoryTheory.Abelian.SpectralObject.spectralSequence in
 /-- **The first-page identification is natural in the spectral object.**  When `data` has a
 first-page computation, the isomorphism
 `((X.spectralSequence data).page r₀).X pq ≅ (X.H n).obj (mk₁ _)` of
@@ -550,14 +556,14 @@ lemma spectralSequenceFirstPageXIso_hom_naturality [data.HasFirstPageComputation
     ((spectralSequenceMap data φ).hom r₀).f pq ≫
         (Y.spectralSequenceFirstPageXIso data pq i₁ i₂ hi₁ hi₂ n hn).hom =
       (X.spectralSequenceFirstPageXIso data pq i₁ i₂ hi₁ hi₂ n hn).hom ≫
-        (φ.hom n).app (mk₁ (homOfLE (data.le₁₂' pq hi₁ hi₂))) := by
+        (φ.hom n).app (mk₁ (CategoryTheory.homOfLE (data.le₁₂' pq hi₁ hi₂))) := by
   rw [X.spectralSequenceFirstPageXIso_hom data pq i₁ i₂ hi₁ hi₂ (n - 1) n (n + 1) hn,
     Y.spectralSequenceFirstPageXIso_hom data pq i₁ i₂ hi₁ hi₂ (n - 1) n (n + 1) hn]
-  refine Eq.trans ?_ (Category.assoc _ _ _).symm
+  refine Eq.trans ?_ (assoc _ _ _).symm
   exact (SpectralSequence.pageXIso_hom_EMap_assoc data φ r₀ (by rfl) pq
     le_rfl (data.le₁₂' pq hi₁ hi₂) le_rfl (by rw [hi₁, ← data.hi₀₁]) hi₁ hi₂
     (by rw [hi₂, data.hi₂₃]) (n - 1) n (n + 1) hn (by lia) (by lia) _).symm.trans
-      (_ ≫= EMap_EIsoH_hom (homOfLE (data.le₁₂' pq hi₁ hi₂)) (n - 1) n (n + 1) φ
+      (_ ≫= EMap_EIsoH_hom (CategoryTheory.homOfLE (data.le₁₂' pq hi₁ hi₂)) (n - 1) n (n + 1) φ
         (by lia) (by lia))
 
 /-- **The objects of the starting page, as a natural isomorphism of functors.**  Composing the
@@ -565,14 +571,14 @@ functor `spectralSequenceFunctor` with "take the `r₀`-th page at `pq`" is natu
 to "take `H^n` at the arrow `data.i₁ pq ≤ data.i₂ pq`", with components
 `spectralSequenceFirstPageXIso`. -/
 noncomputable def spectralSequenceFirstPageXNatIso [data.HasFirstPageComputation]
-    [∀ (W : SpectralObject C ι), W.HasSpectralSequence data]
+    [∀ (W : CategoryTheory.Abelian.SpectralObject C ι), W.HasSpectralSequence data]
     (pq : κ) (i₁ i₂ : ι) (hi₁ : i₁ = data.i₁ pq) (hi₂ : i₂ = data.i₂ pq)
     (n : ℤ) (hn : n = data.deg pq) :
     spectralSequenceFunctor data ⋙
         _root_.CategoryTheory.SpectralSequence.pageFunctor C c r₀ r₀ (le_refl r₀) ⋙
           HomologicalComplex.eval C (c r₀) pq ≅
-      HObjFunctor n (mk₁ (homOfLE (data.le₁₂' pq hi₁ hi₂))) :=
-  NatIso.ofComponents
+      HObjFunctor n (mk₁ (CategoryTheory.homOfLE (data.le₁₂' pq hi₁ hi₂))) :=
+  CategoryTheory.NatIso.ofComponents
     (fun W ↦ W.spectralSequenceFirstPageXIso data pq i₁ i₂ hi₁ hi₂ n hn)
     (fun φ ↦ spectralSequenceFirstPageXIso_hom_naturality data φ pq i₁ i₂ hi₁ hi₂ n hn)
 
@@ -585,3 +591,4 @@ end Abelian
 end CategoryTheory
 
 end
+end Stacks

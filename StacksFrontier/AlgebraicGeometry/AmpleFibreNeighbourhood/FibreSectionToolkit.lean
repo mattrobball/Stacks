@@ -35,17 +35,17 @@ namespace Stacks.AmpleFibreNeighbourhood
 sections `AlgebraicGeometry.pullbackGlobalSections i N : Γ(N, ⊤) ⟶ Γ(i^*N, ⊤)` is injective. -/
 theorem injective_pullbackGlobalSections_of_isIso {P Q : Scheme.{u}} (i : P ⟶ Q) [IsIso i]
     (N : Q.Modules) :
-    Function.Injective fun x : Γ(N, ⊤) => pullbackGlobalSections i N x := by
+    Function.Injective fun x : Γ(N, ⊤) => AlgebraicGeometry.pullbackGlobalSections i N x := by
   intro s t h
   have hcomp := congrArg (fun z => Scheme.Modules.Hom.app
       ((Scheme.Modules.pullbackComp (inv i) i).hom.app N) ⊤
-      (pullbackGlobalSections (inv i) ((Scheme.Modules.pullback i).obj N) z)) h
-  rw [SectionsEqualizer.pullbackGlobalSections_comp,
-    SectionsEqualizer.pullbackGlobalSections_comp] at hcomp
+      (AlgebraicGeometry.pullbackGlobalSections (inv i) ((Scheme.Modules.pullback i).obj N) z)) h
+  rw [AlgebraicGeometry.SectionsEqualizer.pullbackGlobalSections_comp,
+    AlgebraicGeometry.SectionsEqualizer.pullbackGlobalSections_comp] at hcomp
   have hcongr := congrArg (fun z => Scheme.Modules.Hom.app
       ((Scheme.Modules.pullbackCongr (IsIso.inv_hom_id i)).hom.app N) ⊤ z) hcomp
-  rw [SectionsEqualizer.pullbackGlobalSections_congr,
-    SectionsEqualizer.pullbackGlobalSections_congr] at hcongr
+  rw [AlgebraicGeometry.SectionsEqualizer.pullbackGlobalSections_congr,
+    AlgebraicGeometry.SectionsEqualizer.pullbackGlobalSections_congr] at hcongr
   have hid := congrArg
     (fun z => Scheme.Modules.Hom.app ((Scheme.Modules.pullbackId Q).hom.app N) ⊤ z) hcongr
   simpa only [Stacks.Chow.FreeTower.pullbackGlobalSections_id] using hid
@@ -54,9 +54,9 @@ theorem injective_pullbackGlobalSections_of_isIso {P Q : Scheme.{u}} (i : P ⟶ 
 sections `AlgebraicGeometry.pullbackGlobalSections i N : Γ(N, ⊤) ⟶ Γ(i^*N, ⊤)` is bijective. -/
 theorem bijective_pullbackGlobalSections_of_isIso {P Q : Scheme.{u}} (i : P ⟶ Q) [IsIso i]
     (N : Q.Modules) :
-    Function.Bijective fun x : Γ(N, ⊤) => pullbackGlobalSections i N x :=
+    Function.Bijective fun x : Γ(N, ⊤) => AlgebraicGeometry.pullbackGlobalSections i N x :=
   ⟨injective_pullbackGlobalSections_of_isIso i N,
-    surjective_pullbackGlobalSections_of_isIso i N⟩
+    AlgebraicGeometry.surjective_pullbackGlobalSections_of_isIso i N⟩
 
 end Stacks.AmpleFibreNeighbourhood
 

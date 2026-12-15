@@ -96,11 +96,13 @@ condition quantifies already provides adicness and Noetherianity of every chart 
 * [Stacks Project, Tag 0ANG](https://stacks.math.columbia.edu/tag/0ANG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -109,7 +111,7 @@ rig-étale exactly when rig-étaleness as a property of arrows of `WAdm^{Noeth}`
 affine étale diagram over it: the two conditions are the same, which is what Definition 0AQM
 says. -/
 theorem isRigEtale_iff_hasPropertyOnEveryAffineEtaleDiagram (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {X Y : FppfSheaf B S hS} (f : X ⟶ Y) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : FppfSheaf B S hS} (f : X ⟶ Y) :
     IsRigEtale B S hS f ↔
       HasPropertyOnEveryAffineEtaleDiagram B S hS
         (fun R ↦ TopologicalRing.IsAdic R ∧ IsNoetherianRing R)
@@ -130,7 +132,7 @@ theorem isRigEtale_iff_hasPropertyOnEveryAffineEtaleDiagram (B : BigFppfSite.{u}
 /-- The transfer to formal algebraic spaces drawn in **Stacks 0GBP**: whenever a local property
 `P` of arrows of `WAdm^{Noeth}` has the cancellation property, condition (1) of Stacks 0ANG
 passes from a composite with `P` and a second factor with `P` to the first factor. -/
-abbrev TransfersCancellationOnAffineEtaleDiagrams (B : BigFppfSite.{u}) (S : Scheme.{u})
+abbrev TransfersCancellationOnAffineEtaleDiagrams (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : Prop :=
   ∀ (P : ∀ {R₁ R₂ : Type u} [CommRing R₁] [TopologicalSpace R₁] [IsTopologicalRing R₁]
       [CommRing R₂] [TopologicalSpace R₂] [IsTopologicalRing R₂], (R₁ →+* R₂) → Prop),
@@ -151,7 +153,7 @@ on the right, derived from the ring-level cancellation of Stacks 0GCY through a 
 0GD3 itself is `AlgebraicGeometry.FormalSpace.isRigEtale_of_comp_of_isLocallyNoetherian`, which
 takes exactly the hypotheses of the source. The hypothesis `hcond` here can never be supplied:
 `Rig.not_propertyIsLocalNoetherian_rigEtaleCondition` refutes it. -/
-theorem isRigEtale_of_comp (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem isRigEtale_of_comp (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (hcond : TopologicalRing.PropertyIsLocalNoetherian.{u}
       (fun {B A : Type u} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B]
         [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] (φ : B →+* A) ↦
@@ -177,7 +179,7 @@ Stacks 0GD1 itself is
 `AlgebraicGeometry.FormalSpace.isRigEtale_pullback_snd_of_isLocallyNoetherian`, which takes
 exactly the hypotheses of the source. The hypothesis `hcond` here can never be supplied:
 `Rig.not_propertyIsLocalNoetherian_rigEtaleCondition` refutes it. -/
-theorem isRigEtale_pullback_snd_of_isAdicMorphism (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isRigEtale_pullback_snd_of_isAdicMorphism (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S)
     (hcond : TopologicalRing.PropertyIsLocalNoetherian.{u}
       (fun {B A : Type u} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B]
@@ -209,3 +211,4 @@ theorem isRigEtale_pullback_snd_of_isAdicMorphism (B : BigFppfSite.{u}) (S : Sch
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

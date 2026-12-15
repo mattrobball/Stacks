@@ -187,7 +187,7 @@ theorem stalkLength_unit_eq_componentMultiplicity (k : Type u) [Field k] {X : Sc
 fibre rank there.** The local ring at the generic point is the function field, so the length of a
 finitely generated stalk over it is its dimension, and the base change defining the fibre rank
 changes nothing. -/
-theorem stalkLength_eq_fiberRank_genericPoint {Z : Scheme.{u}} [IsIntegral Z] (F : Z.Modules)
+theorem stalkLength_eq_fiberRank_genericPoint {Z : Scheme.{u}} [AlgebraicGeometry.IsIntegral Z] (F : Z.Modules)
     [F.IsFiniteType] :
     stalkLength F (genericPoint (Z : Type u)) =
       (Scheme.Modules.fiberRank F (genericPoint (Z : Type u)) : ℕ∞) := by
@@ -199,7 +199,7 @@ theorem stalkLength_eq_fiberRank_genericPoint {Z : Scheme.{u}} [IsIntegral Z] (F
     inferInstanceAs (Field Z.functionField)
   let : Module.Finite (Z.presheaf.stalk (genericPoint (Z : Type u)))
       (grpStalk Z.toRingedSpace F.val (genericPoint (Z : Type u))) :=
-    _root_.SheafOfModules.finite_stalk Z.sheaf F (genericPoint (Z : Type u))
+    SheafOfModules.finite_stalk Z.sheaf F (genericPoint (Z : Type u))
   refine (stalkLength_eq_length_flatStalk F (genericPoint (Z : Type u))).trans ?_
   refine (Module.length_eq_finrank _ _).trans ?_
   exact congrArg _ (Scheme.Modules.fiberRank_genericPoint_eq_finrank_stalk F).symm

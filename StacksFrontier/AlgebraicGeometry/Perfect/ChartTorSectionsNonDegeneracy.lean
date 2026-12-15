@@ -44,12 +44,13 @@ the ringed-space reading, and joining it to the stalkwise reading is
 * [The Stacks Project, Lemma 36.21.3 (0DHY)](https://stacks.math.columbia.edu/tag/0DHY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open StacksDraft.TorAmplitude
 open AlgebraicGeometry.BaseChangeTorAmplitude
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry
 
@@ -62,18 +63,18 @@ sheafification of a module placed in degree zero, so its cohomology is that shea
 and zero elsewhere, and the sheafification of a module is quasi-coherent. -/
 public theorem isQuasicoherent_homology_dualNumberResidueComplex (k : Type u) [Field k] (i : ℤ) :
     ((DerivedCategory.homologyFunctor
-        (Spec (CommRingCat.of (DualNumber k))).Modules i).obj
+        (AlgebraicGeometry.Spec (CommRingCat.of (DualNumber k))).Modules i).obj
       (dualNumberResidueComplex k)).IsQuasicoherent := by
-  have e := (((tilde.functor (CommRingCat.of (DualNumber k))).mapDerivedCategorySingleFunctor
+  have e := (((AlgebraicGeometry.tilde.functor (CommRingCat.of (DualNumber k))).mapDerivedCategorySingleFunctor
     0).app (ModuleCat.of _ (IsLocalRing.ResidueField (DualNumber k)))).symm
   refine ObjectProperty.prop_of_iso
-    (SheafOfModules.isQuasicoherent (Spec (CommRingCat.of (DualNumber k))).ringCatSheaf)
+    (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec (CommRingCat.of (DualNumber k))).ringCatSheaf)
     ((DerivedCategory.homologyFunctor
-      (Spec (CommRingCat.of (DualNumber k))).Modules i).mapIso e) ?_
+      (AlgebraicGeometry.Spec (CommRingCat.of (DualNumber k))).Modules i).mapIso e) ?_
   exact (DerivedCategoryB.derivedCategoryBPlus_singleFunctor_obj
-    (SheafOfModules.isQuasicoherent (Spec (CommRingCat.of (DualNumber k))).ringCatSheaf)
+    (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec (CommRingCat.of (DualNumber k))).ringCatSheaf)
     (isQuasicoherent_isWeakSerre (CommRingCat.of (DualNumber k)))
-    ((tilde.functor (CommRingCat.of (DualNumber k))).obj
+    ((AlgebraicGeometry.tilde.functor (CommRingCat.of (DualNumber k))).obj
       (ModuleCat.of _ (IsLocalRing.ResidueField (DualNumber k)))) inferInstance).2 i
 
 /-- **The chart crossing of Stacks 0DI2 at a nonzero object, with no binder left.** Over the
@@ -93,30 +94,31 @@ public theorem not_isZero_and_exists_hasTorAmplitudeOver_iff_dualNumberResidueCo
     ¬ IsZero (dualNumberResidueComplex k) ∧
       ((∃ a b : ℤ, HasTorAmplitudeOver
           ((dualNumberStructureMap k).resLE ⊤ ⊤ le_top)
-          ((Scheme.Modules.restrictFunctor
-            (⊤ : (Spec (CommRingCat.of (DualNumber k))).Opens).ι).mapDerivedCategory.obj
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctor
+            (⊤ : (AlgebraicGeometry.Spec (CommRingCat.of (DualNumber k))).Opens).ι).mapDerivedCategory.obj
               (dualNumberResidueComplex k)) a b) ↔
-        (letI : Algebra Γ(Spec (CommRingCat.of k), ⊤)
-            Γ(Spec (CommRingCat.of (DualNumber k)), ⊤) :=
+        (letI : Algebra Γ(AlgebraicGeometry.Spec (CommRingCat.of k), ⊤)
+            Γ(AlgebraicGeometry.Spec (CommRingCat.of (DualNumber k)), ⊤) :=
           ((dualNumberStructureMap k).appLE ⊤ ⊤ le_top).hom.toAlgebra
          HasFiniteTorDimension
            (PseudoCoherence.canonicalDerivedTensoringDatum
-             Γ(Spec (CommRingCat.of k), ⊤)).tensor
+             Γ(AlgebraicGeometry.Spec (CommRingCat.of k), ⊤)).tensor
            (PseudoCoherence.canonicalDerivedTensoringDatum
-             Γ(Spec (CommRingCat.of k), ⊤)).comparison
+             Γ(AlgebraicGeometry.Spec (CommRingCat.of k), ⊤)).comparison
            (PseudoCoherence.canonicalDerivedTensoringDatum
-             Γ(Spec (CommRingCat.of k), ⊤)).isLeftDerived
-           ((ModuleCat.restrictScalars (algebraMap Γ(Spec (CommRingCat.of k), ⊤)
-               Γ(Spec (CommRingCat.of (DualNumber k)), ⊤))).mapDerivedCategory.obj
-             ((derivedSectionsUnbounded (Spec (CommRingCat.of (DualNumber k))) ⊤).obj
+             Γ(AlgebraicGeometry.Spec (CommRingCat.of k), ⊤)).isLeftDerived
+           ((ModuleCat.restrictScalars (algebraMap Γ(AlgebraicGeometry.Spec (CommRingCat.of k), ⊤)
+               Γ(AlgebraicGeometry.Spec (CommRingCat.of (DualNumber k)), ⊤))).mapDerivedCategory.obj
+             ((derivedSectionsUnbounded (AlgebraicGeometry.Spec (CommRingCat.of (DualNumber k))) ⊤).obj
                (dualNumberResidueComplex k))))) :=
   ⟨not_isZero_dualNumberResidueComplex k,
     Scheme.Hom.exists_hasTorAmplitudeOver_resLE_iff_hasFiniteTorDimension_derivedSections
       (dualNumberStructureMap k) (dualNumberResidueComplex k)
       (isQuasicoherent_homology_dualNumberResidueComplex k)
-      (isAffineOpen_top (Spec (CommRingCat.of k)))
-      (isAffineOpen_top (Spec (CommRingCat.of (DualNumber k)))) le_top⟩
+      (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (CommRingCat.of k)))
+      (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (CommRingCat.of (DualNumber k)))) le_top⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

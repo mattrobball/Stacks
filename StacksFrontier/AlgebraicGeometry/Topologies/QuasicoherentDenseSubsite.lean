@@ -88,8 +88,8 @@ theorem hasGlobalPresentation_pushforward
     (M : SheafOfModules.{m} R)
     [PreservesColimitsOfSize.{max u v r m, max u v r m}
       (SheafOfModules.pushforward.{max u v r m} φ)]
-    (hM : M.HasGlobalPresentation) :
-    ((SheafOfModules.pushforward.{m} φ).obj M).HasGlobalPresentation := by
+    (hM : (HasGlobalPresentation M)) :
+    (HasGlobalPresentation ((SheafOfModules.pushforward.{m} φ).obj M)) := by
   have hunit : IsIso (SheafOfModules.unitToPushforwardObjUnit φ) := by
     have : IsIso ((sheafToPresheaf K AddCommGrpCat.{r}).map
         ((SheafOfModules.toSheaf S).map (SheafOfModules.unitToPushforwardObjUnit φ))) := by
@@ -126,8 +126,8 @@ theorem isQuasicoherentOnSite_pushforward
         (SheafOfModules.pushforward.{max u v r m}
           (R := R.over Y) (F := Over.post (X := X) G ⋙ Over.map f)
           (((Over.forget X).sheafPushforwardContinuous RingCat.{r} (K.over X) K).map φ)))
-    (M : SheafOfModules.{m} R) (hM : M.IsQuasicoherentOnSite) :
-    ((SheafOfModules.pushforward.{m} φ).obj M).IsQuasicoherentOnSite := by
+    (M : SheafOfModules.{m} R) (hM : (IsQuasicoherentOnSite M)) :
+    (IsQuasicoherentOnSite ((SheafOfModules.pushforward.{m} φ).obj M)) := by
   constructor
   intro X
   obtain ⟨I, V, f, hcover, hV⟩ := hM.locally_hasGlobalPresentation (G.obj X)
@@ -246,10 +246,10 @@ theorem isQuasicoherentOnSite_restriction
     (G : D ⥤ C) [G.IsContinuous K J] [G.IsCocontinuous K J]
     [∀ X, (Over.post (X := X) G).IsContinuous (K.over X) (J.over (G.obj X))]
     (R : Sheaf J RingCat.{r}) (M : SheafOfModules.{m} R)
-    (hM : M.IsQuasicoherentOnSite) :
-    ((SheafOfModules.pushforward.{m} (F := G)
+    (hM : (IsQuasicoherentOnSite M)) :
+    (IsQuasicoherentOnSite ((SheafOfModules.pushforward.{m} (F := G)
       (S := (G.sheafPushforwardContinuous RingCat.{r} K J).obj R)
-      (𝟙 _)).obj M).IsQuasicoherentOnSite := by
+      (𝟙 _)).obj M)) := by
   apply isQuasicoherentOnSite_pushforward G (𝟙 _) ?_ M hM
   intro X Y f
   let G' := Over.post (X := X) G ⋙ Over.map f
@@ -258,7 +258,7 @@ theorem isQuasicoherentOnSite_restriction
   have sheafify : ∀ {E : Type (max u v)} [Category.{v} E] (T : GrothendieckTopology E),
       HasSheafify T AddCommGrpCat.{max u v r m} ∧
         T.WEqualsLocallyBijective AddCommGrpCat.{max u v r m} := fun T =>
-    ⟨GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r m, v, max u v} T,
+    ⟨CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r m, v, max u v} T,
       AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v r m,
         max u v, v} T⟩
   obtain ⟨_, _⟩ := sheafify (K.over X)

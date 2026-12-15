@@ -71,20 +71,20 @@ variable (F : S.Obj ⥤ 𝒞) [F.Braided]
 Karoubian target: a motive `(X, p, m)` is sent to the image of the projector `F(p)` on `F(X)`,
 which exists because the target is Karoubian. -/
 noncomputable def motiveExtension : S.Motive ⥤ 𝒞 :=
-  Karoubi.mapFunctor F ⋙ (toKaroubiEquivalence 𝒞).inverse
+  CategoryTheory.Idempotents.Karoubi.mapFunctor F ⋙ (toKaroubiEquivalence 𝒞).inverse
 
 /-- The monoidal structure on the extension: the Karoubi envelope of a monoidal category is
 monoidal, the extension of a monoidal functor is monoidal, and Karoubi completion does not
 change a monoidal category that is already idempotent complete. -/
 noncomputable instance motiveExtensionMonoidal : (motiveExtension S F).Monoidal :=
   letI : (toKaroubiEquivalence 𝒞).inverse.Monoidal := (toKaroubiEquivalence 𝒞).inverseMonoidal
-  inferInstanceAs (Karoubi.mapFunctor F ⋙ (toKaroubiEquivalence 𝒞).inverse).Monoidal
+  inferInstanceAs (CategoryTheory.Idempotents.Karoubi.mapFunctor F ⋙ (toKaroubiEquivalence 𝒞).inverse).Monoidal
 
 /-- The extension is a functor of symmetric monoidal categories: both factors are braided. -/
 noncomputable instance motiveExtensionBraided : (motiveExtension S F).Braided :=
   letI : (toKaroubiEquivalence 𝒞).functor.Braided := inferInstanceAs (toKaroubi 𝒞).Braided
-  letI : (toKaroubiEquivalence 𝒞).inverse.Braided := (toKaroubiEquivalence 𝒞).inverseBraided
-  inferInstanceAs (Karoubi.mapFunctor F ⋙ (toKaroubiEquivalence 𝒞).inverse).Braided
+  letI : (toKaroubiEquivalence 𝒞).inverse.Braided := (CategoryTheory.Equivalence.inverseBraided (toKaroubiEquivalence 𝒞))
+  inferInstanceAs (CategoryTheory.Idempotents.Karoubi.mapFunctor F ⋙ (toKaroubiEquivalence 𝒞).inverse).Braided
 
 /-- The extension restricts along `toKaroubi S.Obj` to the functor one started with: `F` factors
 through the Karoubi envelope `S.Motive`. An auxiliary step towards Stacks 0FGH, whose statement is
@@ -92,7 +92,7 @@ through the Karoubi envelope `S.Motive`. An auxiliary step towards Stacks 0FGH, 
 noncomputable def motiveExtensionCompToKaroubi :
     toKaroubi S.Obj ⋙ motiveExtension S F ≅ F :=
   (Functor.associator _ _ _).symm ≪≫
-    isoWhiskerRight (Karoubi.toKaroubiCompMapFunctorIso F) (toKaroubiEquivalence 𝒞).inverse ≪≫
+    isoWhiskerRight (CategoryTheory.Idempotents.Karoubi.toKaroubiCompMapFunctorIso F) (toKaroubiEquivalence 𝒞).inverse ≪≫
       Functor.associator _ _ _ ≪≫
         (isoWhiskerLeft F (toKaroubiEquivalence 𝒞).unitIso).symm ≪≫ F.rightUnitor
 
@@ -106,7 +106,7 @@ unique up to a unique isomorphism. An auxiliary step towards Stacks 0FGH, whose 
 `Stacks.WeilCohomology.ChowMotiveCat.universalProperty`. -/
 theorem existsUnique_natTrans_of_restriction {G₁ G₂ : S.Motive ⥤ 𝒞}
     (τ : toKaroubi S.Obj ⋙ G₁ ⟶ toKaroubi S.Obj ⋙ G₂) :
-    ∃! α : G₁ ⟶ G₂, whiskerLeft (toKaroubi S.Obj) α = τ := by
+    ∃! α : G₁ ⟶ G₂, Functor.whiskerLeft (toKaroubi S.Obj) α = τ := by
   have hff := whiskeringLeftObjToKaroubiFullyFaithful (C := S.Obj) (D := 𝒞)
   exact ⟨hff.preimage τ, hff.map_preimage τ,
     fun β hβ => hff.map_injective (hβ.trans (hff.map_preimage τ).symm)⟩
@@ -118,12 +118,12 @@ Karoubi envelope's universal property, an auxiliary step towards Stacks 0FGH, wh
 `Stacks.WeilCohomology.ChowMotiveCat.universalProperty`. Uniqueness of the factorisation up to a
 unique isomorphism is
 `Stacks.WeilCohomology.CorrespondenceStructure.existsUnique_natTrans_of_restriction`. -/
-theorem exists_symmetricMonoidal_factorisation [Preadditive S.Obj] [Linear ℚ S.Obj]
-    [Preadditive 𝒞] [Linear ℚ 𝒞] (F : S.Obj ⥤ 𝒞) [F.Braided] [F.Additive]
+theorem exists_symmetricMonoidal_factorisation [Preadditive S.Obj] [CategoryTheory.Linear ℚ S.Obj]
+    [Preadditive 𝒞] [CategoryTheory.Linear ℚ 𝒞] (F : S.Obj ⥤ 𝒞) [F.Braided] [F.Additive]
     [Functor.Linear ℚ F]
     (X : S.Obj) (c : X ⟶ X) (_hc : c ≫ c = c)
     (_hinv : ∃ (U : 𝒞) (i : U ⟶ F.obj X) (e : F.obj X ⟶ U),
-      i ≫ e = 𝟙 U ∧ e ≫ i = F.map c ∧ IsInvertible U) :
+      i ≫ e = 𝟙 U ∧ e ≫ i = F.map c ∧ CategoryTheory.MonoidalCategory.IsInvertible U) :
     ∃ (G : S.Motive ⥤ 𝒞) (_ : G.Braided), Nonempty (toKaroubi S.Obj ⋙ G ≅ F) :=
   ⟨motiveExtension S F, motiveExtensionBraided S F, ⟨motiveExtensionCompToKaroubi S F⟩⟩
 

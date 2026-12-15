@@ -58,7 +58,8 @@ isomorphism.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.GenericPointDecomposition
   (genericPointStalkModuleOf meromorphicSections)
 open Stacks.AlgebraicGeometry.MeromorphicQuasicoherent
@@ -69,6 +70,7 @@ universe u
 noncomputable section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Part (6) of [Stacks, Tag 0EMF], with a compatible isomorphism.** For a scheme whose weakly
 associated points are generic points of irreducible components and whose quasi-compact opens
@@ -78,58 +80,58 @@ isomorphism from the rational functions to the global meromorphic functions send
 function of a section `s` over a dense open `U` to the global meromorphic function whose
 restriction to `U` is the image of `s`. -/
 theorem exists_commRing_rationalFunctions_ringEquiv_totalQuotientSheaf_top_compat
-    (X : Scheme.{u})
+    (X : AlgebraicGeometry.Scheme.{u})
     (hass : Stacks.Divisors.schemeWeaklyAssociatedPoints X ⊆ genericPoints X)
     (hfinite : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite) :
-    ∃ _ : CommRing X.rationalFunctions,
+    ∃ _ : CommRing (AlgebraicGeometry.Scheme.rationalFunctions X),
       (∀ (U : X.Opens) (hU : Dense (U : Set X)),
-          ∃ ψ : Γ(X, U) →+* X.rationalFunctions,
-            ∀ s, ψ s = X.rationalFunctionOfSection U hU s) ∧
-        ∃ e : X.rationalFunctions ≃+* X.totalQuotientSheaf.presheaf.obj (op ⊤),
+          ∃ ψ : Γ(X, U) →+* (AlgebraicGeometry.Scheme.rationalFunctions X),
+            ∀ s, ψ s = (AlgebraicGeometry.Scheme.rationalFunctionOfSection X U hU s)) ∧
+        ∃ e : (AlgebraicGeometry.Scheme.rationalFunctions X) ≃+* (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op ⊤),
           ∀ (U : X.Opens) (hU : Dense (U : Set X)) (s : Γ(X, U)),
-            resTotalQuotientSheaf (e (X.rationalFunctionOfSection U hU s)) U =
-              (X.toTotalQuotientSheaf.hom.app (op U)).hom s := by
+            resTotalQuotientSheaf (e ((AlgebraicGeometry.Scheme.rationalFunctionOfSection X U hU s))) U =
+              ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom s := by
   classical
-  obtain ⟨e, he⟩ := exists_equiv_totalQuotientSheaf_top hass hfinite X.rationalFunctions
-    (fun P hP f => X.rationalFunctionOfSection P hP f)
-    (fun P Q hP hQ hQP f => X.rationalFunctionOfSection_res hP hQ hQP f)
-    (fun r => X.exists_rationalFunctionOfSection_eq r)
-    (fun P hP f f' h => X.exists_dense_res_eq_of_rationalFunctionOfSection_eq hP f f' h)
-  let _ : CommRing X.rationalFunctions := Equiv.commRing e.symm
-  let hring : X.rationalFunctions ≃+* X.totalQuotientSheaf.presheaf.obj (op ⊤) :=
+  obtain ⟨e, he⟩ := exists_equiv_totalQuotientSheaf_top hass hfinite (AlgebraicGeometry.Scheme.rationalFunctions X)
+    (fun P hP f => (AlgebraicGeometry.Scheme.rationalFunctionOfSection X P hP f))
+    (fun P Q hP hQ hQP f => (AlgebraicGeometry.Scheme.rationalFunctionOfSection_res X hP hQ hQP f))
+    (fun r => (AlgebraicGeometry.Scheme.exists_rationalFunctionOfSection_eq X r))
+    (fun P hP f f' h => (AlgebraicGeometry.Scheme.exists_dense_res_eq_of_rationalFunctionOfSection_eq X hP f f' h))
+  let _ : CommRing (AlgebraicGeometry.Scheme.rationalFunctions X) := Equiv.commRing e.symm
+  let hring : (AlgebraicGeometry.Scheme.rationalFunctions X) ≃+* (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op ⊤) :=
     e.symm.ringEquiv
   -- The global meromorphic function attached to a section over a dense open.
   have hcompat : ∀ (U : X.Opens) (hU : Dense (U : Set X)) (s : Γ(X, U)),
-      resTotalQuotientSheaf (hring (X.rationalFunctionOfSection U hU s)) U =
-        (X.toTotalQuotientSheaf.hom.app (op U)).hom s := by
+      resTotalQuotientSheaf (hring ((AlgebraicGeometry.Scheme.rationalFunctionOfSection X U hU s))) U =
+        ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom s := by
     intro U hU s
     obtain ⟨t, ht⟩ := (bijective_totalQuotientSheaf_presheaf_map_of_genericPoints_mem hass hfinite
       (mem_of_dense_of_mem_genericPoints hfinite hU)).2
-      ((X.toTotalQuotientSheaf.hom.app (op U)).hom s)
-    have het : e t = X.rationalFunctionOfSection U hU s := he t U hU s ht.symm
-    have hts : hring (X.rationalFunctionOfSection U hU s) = t := by
-      change e.symm (X.rationalFunctionOfSection U hU s) = t
+      (((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom s)
+    have het : e t = (AlgebraicGeometry.Scheme.rationalFunctionOfSection X U hU s) := he t U hU s ht.symm
+    have hts : hring ((AlgebraicGeometry.Scheme.rationalFunctionOfSection X U hU s)) = t := by
+      change e.symm ((AlgebraicGeometry.Scheme.rationalFunctionOfSection X U hU s)) = t
       rw [← het, Equiv.symm_apply_apply]
     rw [hts]
     exact ht
   refine ⟨inferInstance, fun U hU => ?_, hring, hcompat⟩
   have hbij := bijective_totalQuotientSheaf_presheaf_map_of_genericPoints_mem hass hfinite
     (mem_of_dense_of_mem_genericPoints hfinite hU)
-  let ρ : X.totalQuotientSheaf.presheaf.obj (op ⊤) ≃+*
-      X.totalQuotientSheaf.presheaf.obj (op U) :=
+  let ρ : (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op ⊤) ≃+*
+      (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op U) :=
     RingEquiv.ofBijective
-      (X.totalQuotientSheaf.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op).hom hbij
+      ((AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.map (homOfLE (le_top : U ≤ ⊤)).op).hom hbij
   refine ⟨(hring.symm.toRingHom.comp ρ.symm.toRingHom).comp
-    (X.toTotalQuotientSheaf.hom.app (op U)).hom, fun s => ?_⟩
-  change hring.symm (ρ.symm ((X.toTotalQuotientSheaf.hom.app (op U)).hom s)) = _
+    ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom, fun s => ?_⟩
+  change hring.symm (ρ.symm (((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom s)) = _
   rw [RingEquiv.symm_apply_eq, RingEquiv.symm_apply_eq]
   exact (hcompat U hU s).symm
 
 /-- The canonical map of sheaves of rings from the sheaf of meromorphic functions to the product
 of the pushforwards `j_{η,*} 𝒪_{X,η}` is a map of `𝒪_X`-algebras: composed with the canonical map
 `𝒪_X ⟶ 𝒦_X` it is the product of the canonical maps `𝒪_X ⟶ j_{η,*} 𝒪_{X,η}`. -/
-theorem toTotalQuotientSheaf_comp_toGenericPointStalkProduct (X : Scheme.{u}) :
-    X.toTotalQuotientSheaf ≫ toGenericPointStalkProduct X =
+theorem toTotalQuotientSheaf_comp_toGenericPointStalkProduct (X : AlgebraicGeometry.Scheme.{u}) :
+    (AlgebraicGeometry.Scheme.toTotalQuotientSheaf X) ≫ toGenericPointStalkProduct X =
       Pi.lift fun η : genericPoints X ↦ toStalkSpecPushforwardStructure X η.val := by
   refine Pi.hom_ext _ _ fun η ↦ ?_
   rw [Category.assoc, toGenericPointStalkProduct, Pi.lift_comp_π, Pi.lift_comp_π,
@@ -155,26 +157,26 @@ points, and let `η` range over the generic points of the irreducible components
   global meromorphic functions sending the rational function of a section `s` over a dense open
   `U` to the meromorphic function restricting on `U` to the image of `s`. -/
 @[stacks 0EMH "canonical decompositions of K_X and K_X(F), (1), (2) and (3)"]
-theorem genericPointDecomposition_of_hasNoEmbeddedPoints (X : Scheme.{u})
-    [IsLocallyNoetherian X] (hX : HasNoEmbeddedPoints X) :
+theorem genericPointDecomposition_of_hasNoEmbeddedPoints (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsLocallyNoetherian X] (hX : HasNoEmbeddedPoints X) :
     (IsIso (toGenericPointStalkProduct X) ∧
-      X.toTotalQuotientSheaf ≫ toGenericPointStalkProduct X =
+      (AlgebraicGeometry.Scheme.toTotalQuotientSheaf X) ≫ toGenericPointStalkProduct X =
         Pi.lift fun η : genericPoints X ↦ toStalkSpecPushforwardStructure X η.val) ∧
     (IsIso (toGenericPointStalkModulePi X) ∧
-      IsIso (sigmaPiComparison fun η : genericPoints X ↦ genericPointStalkModule X η)) ∧
+      IsIso (CategoryTheory.Limits.sigmaPiComparison fun η : genericPoints X ↦ genericPointStalkModule X η)) ∧
     (meromorphicFunctions X).IsQuasicoherent ∧
     (∀ (F : X.Modules) [F.IsQuasicoherent],
       IsIso (genericPointComparisonPi F) ∧
-        IsIso (sigmaPiComparison fun η : genericPoints X ↦ genericPointStalkModuleOf X F η) ∧
+        IsIso (CategoryTheory.Limits.sigmaPiComparison fun η : genericPoints X ↦ genericPointStalkModuleOf X F η) ∧
         (meromorphicSections X F).IsQuasicoherent) ∧
-    ∃ _ : CommRing X.rationalFunctions,
+    ∃ _ : CommRing (AlgebraicGeometry.Scheme.rationalFunctions X),
       (∀ (U : X.Opens) (hU : Dense (U : Set X)),
-          ∃ ψ : Γ(X, U) →+* X.rationalFunctions,
-            ∀ s, ψ s = X.rationalFunctionOfSection U hU s) ∧
-        ∃ e : X.rationalFunctions ≃+* X.totalQuotientSheaf.presheaf.obj (op ⊤),
+          ∃ ψ : Γ(X, U) →+* (AlgebraicGeometry.Scheme.rationalFunctions X),
+            ∀ s, ψ s = (AlgebraicGeometry.Scheme.rationalFunctionOfSection X U hU s)) ∧
+        ∃ e : (AlgebraicGeometry.Scheme.rationalFunctions X) ≃+* (AlgebraicGeometry.Scheme.totalQuotientSheaf X).presheaf.obj (op ⊤),
           ∀ (U : X.Opens) (hU : Dense (U : Set X)) (s : Γ(X, U)),
-            resTotalQuotientSheaf (e (X.rationalFunctionOfSection U hU s)) U =
-              (X.toTotalQuotientSheaf.hom.app (op U)).hom s := by
+            resTotalQuotientSheaf (e ((AlgebraicGeometry.Scheme.rationalFunctionOfSection X U hU s))) U =
+              ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom.app (op U)).hom s := by
   have hass : Stacks.Divisors.schemeWeaklyAssociatedPoints X ⊆ genericPoints X :=
     (schemeWeaklyAssociatedPoints_eq_genericPoints_of_hasNoEmbeddedPoints X hX).le
   have hfinite : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite :=
@@ -187,14 +189,16 @@ theorem genericPointDecomposition_of_hasNoEmbeddedPoints (X : Scheme.{u})
       meromorphicSections_isQuasicoherent_of_genericHypotheses hass hfinite F⟩,
     exists_commRing_rationalFunctions_ringEquiv_totalQuotientSheaf_top_compat X hass hfinite⟩
   · exact isIso_sigmaPiComparison_of_locallyFinite _ (fun V : X.affineOpens ↦ (V : X.Opens))
-      (IsOpenCover.mk (iSup_affineOpens_eq_top X))
+      (IsOpenCover.mk (AlgebraicGeometry.iSup_affineOpens_eq_top X))
       (fun V η ↦ (η : X) ∈ (V : X.Opens))
       (fun V ↦ finite_genericPoints_mem_of_isCompact X _ V.property.isCompact hfinite)
       (fun _ η hη ↦ isZero_restrict_genericPointStalkModule η hη)
   · exact isIso_sigmaPiComparison_of_locallyFinite _ (fun V : X.affineOpens ↦ (V : X.Opens))
-      (IsOpenCover.mk (iSup_affineOpens_eq_top X))
+      (IsOpenCover.mk (AlgebraicGeometry.iSup_affineOpens_eq_top X))
       (fun V η ↦ (η : X) ∈ (V : X.Opens))
       (fun V ↦ finite_genericPoints_mem_of_isCompact X _ V.property.isCompact hfinite)
       (fun _ η hη ↦ isZero_restrict_genericPointStalkModuleOf F η hη)
 
 end AlgebraicGeometry
+end
+end Stacks

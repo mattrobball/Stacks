@@ -15,13 +15,14 @@ and truncations, assembles the solution of the comparison diagram, and proves
 and derived completion at `(f)`.
 -/
 
+namespace Stacks
 section
 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-  CategoryTheory.Preadditive CategoryTheory.Linear DerivedCategory PrincipalTorsionTower
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+  CategoryTheory.Preadditive CategoryTheory.Linear _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory PrincipalTorsionTower
 
 universe u v
 
@@ -593,7 +594,7 @@ private theorem principalCompletionDiagramSolution
     change lim.map termIn ≫ lim.map termOut = 0
     rw [← Functor.map_comp, htermZero, Functor.map_zero]
   have htopExact : (ShortComplex.mk topIn topOut htop).ShortExact :=
-    ShortComplex.shortExact_map_lim_of_isMittagLeffler
+    CategoryTheory.ShortComplex.shortExact_map_lim_of_isMittagLeffler
       (ShortComplex.mk termIn termOut htermZero) htermExact
       (powerQuotientSystem_isMittagLeffler A ((H p).obj K) f)
   let columnIn := milnorIn ≫ (H p).map e.inv
@@ -727,8 +728,8 @@ section
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-  CategoryTheory.Preadditive CategoryTheory.Linear DerivedCategory PrincipalTorsionTower
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+  CategoryTheory.Preadditive CategoryTheory.Linear _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory PrincipalTorsionTower
 
 universe u v w x
 
@@ -841,3 +842,4 @@ end PrincipalCompletionDiagram
 end
 
 end
+end Stacks

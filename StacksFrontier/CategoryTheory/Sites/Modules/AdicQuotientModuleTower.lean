@@ -65,7 +65,7 @@ to write the type of a sheaf of ideals down, not to use any result below.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry
 
 universe u v w u₁ v₁
 

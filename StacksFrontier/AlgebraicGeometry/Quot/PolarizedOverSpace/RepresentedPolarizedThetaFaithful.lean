@@ -20,13 +20,15 @@ quasi-coherent modules (its counit is an isomorphism there,
 * `AlgebraicGeometry.PolarizedOverSpace.toPolarized_faithful`: `Θ` is faithful.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- **A right adjoint is injective on morphisms out of an object at which the counit is an
 isomorphism**: `χ = ε⁻¹ ≫ L(R χ) ≫ ε`. -/
@@ -40,9 +42,10 @@ theorem map_injective_of_isIso_counit_app {C D : Type*} [Category C] [Category D
 end CategoryTheory.Adjunction
 
 namespace AlgebraicGeometry.PolarizedOverSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local irreducible] Space.modulePullback Space.modulePullbackCompIso
-        Scheme.Modules.pullback
+        AlgebraicGeometry.Scheme.Modules.pullback
   Space.representedSmallEtaleModuleEquivalence SmallEtale.restrictModule
 
 variable {B : BigFppfSite.{u}}
@@ -59,11 +62,11 @@ theorem zariskiRestriction_map_injective {A : Arrow (Site B)}
   have hQ := Space.isQuasicoherentOnSite_representedSmallEtaleInverse B integerBase (hZ B) A.left
     M hM
   (etaleInverse A).map_injective
-    (Adjunction.map_injective_of_isIso_counit_app
-      (_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
+    (CategoryTheory.Adjunction.map_injective_of_isIso_counit_app
+      (SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B integerBase (hZ B)).obj A.left) A.left.left.property)
-      (_root_.AlgebraicGeometry.SmallEtale.isIso_counit _ _ _ _ hQ
-        (_root_.AlgebraicGeometry.SmallEtale.isQuasicoherent_restrictModule _ _ _ _ hQ))
+      (SmallEtale.isIso_counit _ _ _ _ hQ
+        (SmallEtale.isQuasicoherent_restrictModule _ _ _ _ hQ))
       h)
 
 variable (B) in
@@ -98,3 +101,4 @@ instance toPolarized_faithful : (toPolarized B).Faithful where
 end AlgebraicGeometry.PolarizedOverSpace
 
 end
+end Stacks

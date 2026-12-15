@@ -54,11 +54,13 @@ sheafification hypotheses `SheafOfModules.instAbelian` supplies it.
 * [Stacks Project, Tag 0774](https://stacks.math.columbia.edu/tag/0774)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w t v₁ u₁ u₂
 
@@ -72,7 +74,7 @@ variable {R : Sheaf J RingCat.{u₂}}
 vanishing modules of sections at an object has a vanishing module of sections there, in a
 balanced category of sheaves of modules. -/
 private theorem subsingleton_obj_X₂_of_shortExact_of_balanced
-    [Balanced (SheafOfModules.{t} R)]
+    [CategoryTheory.Balanced (SheafOfModules.{t} R)]
     {Sq : ShortComplex (SheafOfModules.{t} R)} (hSq : Sq.ShortExact) (X : Cᵒᵖ)
     (h₁ : Subsingleton (Sq.X₁.val.obj X)) (h₃ : Subsingleton (Sq.X₃.val.obj X)) :
     Subsingleton (Sq.X₂.val.obj X) := by
@@ -89,7 +91,7 @@ private theorem subsingleton_obj_X₂_of_shortExact_of_balanced
 
 end Sections
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS) (τ : SiteKind)
 
 section Balanced
@@ -113,7 +115,7 @@ associated with an algebraic stack, with `F₁` and `F₃` parasitic, is parasit
 `AlgebraicGeometry.Stack.isParasitic_X₂_of_shortExact` with its hypothesis `UnivLE.{u + 1, t}`
 replaced by `CategoryTheory.Balanced` of the category of modules. -/
 theorem isParasitic_X₂_of_shortExact_of_balanced
-    [Balanced (SheafOfModules.{t}
+    [CategoryTheory.Balanced (SheafOfModules.{t}
       (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids τ))]
     {Sq : ShortComplex (SheafOfModules.{t}
       (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
@@ -126,7 +128,7 @@ theorem isParasitic_X₂_of_shortExact_of_balanced
 /-- The parasitic modules are closed under extensions in a balanced category of modules, by
 `AlgebraicGeometry.Stack.isParasitic_X₂_of_shortExact_of_balanced`. -/
 instance isClosedUnderExtensions_parasiticModules_of_balanced
-    [Balanced (SheafOfModules.{t}
+    [CategoryTheory.Balanced (SheafOfModules.{t}
       (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids τ))] :
     (parasiticModules.{u, w, t} B S hS 𝒳 τ).IsClosedUnderExtensions where
   prop_X₂_of_shortExact hSq h₁ h₃ :=
@@ -152,7 +154,7 @@ theorem isParasitic_sheafification'
         (J := BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ) (𝟙 _)).obj M).val := by
   have hls := (GrothendieckTopology.W_toSheafify
     (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ) M.presheaf).isLocallySurjective
-  exact fun x hx => Presheaf.subsingleton_obj_of_isLocallySurjective
+  exact fun x hx => CategoryTheory.Presheaf.subsingleton_obj_of_isLocallySurjective
     (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ)
     (CategoryTheory.toSheafify
       (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ) M.presheaf)
@@ -169,7 +171,7 @@ theorem isParasitic_of_epi'
     (f : F ⟶ G) [Epi f] (hF : IsParasitic B S hS 𝒳 τ F.val) :
     IsParasitic B S hS 𝒳 τ G.val := by
   have := Stacks.SheafOfModules.EpiMono.isLocallySurjective_of_epi f
-  exact fun x hx => Presheaf.subsingleton_obj_of_isLocallySurjective _
+  exact fun x hx => CategoryTheory.Presheaf.subsingleton_obj_of_isLocallySurjective _
     ((PresheafOfModules.toPresheaf _).map f.val) G.isSheaf.isSeparated
     (isCoveringRefinable_flatObject B S hS 𝒳 τ) hF hx
 
@@ -191,3 +193,4 @@ end Sheafify
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

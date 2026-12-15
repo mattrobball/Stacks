@@ -38,9 +38,10 @@ the ideal of each layer with its module.
 * [Stacks Project, Tag 08KZ](https://stacks.math.columbia.edu/tag/08KZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -94,3 +95,4 @@ end DeformationIdealDiagram
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

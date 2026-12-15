@@ -39,6 +39,7 @@ morphism `q`, because `Hom(Lq^*L, Lq^*𝒪) = Hom(L, Rq_* Lq^*𝒪)` and `Rq_* L
 * [Stacks Project, Tag 08JA](https://stacks.math.columbia.edu/tag/08JA)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.pretriangulated_spaceDerivedCategory
@@ -46,7 +47,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleDerivedPullbackData
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
@@ -70,8 +71,9 @@ attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWea
   AlgebraicGeometry.Space.instModulesHasDerivedCategory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Morphisms as sections, naturally -/
 
@@ -83,7 +85,7 @@ theorem homEquivStructureHomSheafHom_comp {X : AlgebraicSpaces B S hS}
     homEquivStructureHomSheafHom B S hS K' G (u ≫ x) =
       homEquivStructureHomSheafHom B S hS K G x ≫
         ((smallEtaleDerivedSheafHom B S hS X).map u.op).app G :=
-  Adjunction.homEquiv_comp_naturality_of_dinat (smallEtaleDerivedTensor B S hS X)
+  CategoryTheory.Adjunction.homEquiv_comp_naturality_of_dinat (smallEtaleDerivedTensor B S hS X)
     (smallEtaleDerivedSheafHom B S hS X) (smallEtaleDerivedTensorSheafHomAdjunction B S hS X)
     (smallEtaleDerivedTensorSheafHomAdjunction_dinaturality' X) (structureObject B S hS X)
     (smallEtaleDerivedLeftUnitIso B S hS) (smallEtaleDerivedLeftUnitIso_naturality X) u x
@@ -154,7 +156,7 @@ theorem bijective_comp_of_isIso_homology_pushforward_sheafHom {X Y : AlgebraicSp
           (((smallEtaleDerivedSheafHom B S hS X).map u.op).app E)))) :
     Function.Bijective (fun x : A' ⟶ E => u ≫ x) ∧
       Function.Bijective (fun x : A'⟦(1 : ℤ)⟧ ⟶ E => u⟦(1 : ℤ)⟧' ≫ x) :=
-  Pretriangulated.bijective_comp_of_isIso_homology_sections (spaceDerivedPushforward B S hS f)
+  CategoryTheory.Pretriangulated.bijective_comp_of_isIso_homology_sections (spaceDerivedPushforward B S hS f)
     (hR := spaceDerivedPushforwardCommShift f) ((smallEtaleDerivedSheafHom B S hS X).flip.obj E)
     E (structureObject B S hS Y) (fun A => structureHomSheafHomPushEquiv f A E)
     (fun u x => structureHomSheafHomPushEquiv_comp f u E x)
@@ -169,7 +171,7 @@ cohomology in degrees `≤ a + n`.  Then for `a + N ≥ 1`, composing with `L(g'
 bijection `Hom(L(g')^*K, E') ≃ Hom(L(g')^*K_N, E')`. -/
 theorem bijective_pull_coprojection_comp {X X' Y' : AlgebraicSpaces B S hS} (g' : X' ⟶ X)
     (f' : X' ⟶ Y') (F : ℕ ⥤ derivedModules B S hS X) (K : derivedModules B S hS X)
-    (c : ∀ n, F.obj n ⟶ K) [HasCoproduct F.obj] (hFK : IsHomotopyColimitWith F K c)
+    (c : ∀ n, F.obj n ⟶ K) [HasCoproduct F.obj] (hFK : CategoryTheory.Pretriangulated.IsHomotopyColimitWith F K c)
     (E' : derivedModules B S hS X') (a : ℤ)
     (hwin : ∀ (n : ℕ) (i : ℤ), i ≤ a + n →
       IsIso ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS Y'.obj Y'.property) i).map
@@ -224,3 +226,4 @@ theorem bijective_pull_coprojection_comp_structureObject {T Y : AlgebraicSpaces 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

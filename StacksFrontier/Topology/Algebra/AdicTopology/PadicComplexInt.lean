@@ -40,12 +40,14 @@ still lies in the maximal ideal, yet has strictly larger valuation than the gene
 * [Stacks Project, Tag 0CB8](https://stacks.math.columbia.edu/tag/0CB8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open IsLocalRing Valuation
 open scoped NNReal Topology
 
 namespace PadicComplexInt
+open scoped _root_.PadicComplexInt
 
 variable (p : ℕ) [Fact (Nat.Prime p)]
 
@@ -242,3 +244,4 @@ theorem not_fg_maximalIdeal : ¬ (maximalIdeal (PadicComplexInt p)).FG := by
 end PadicComplexInt
 
 end
+end Stacks

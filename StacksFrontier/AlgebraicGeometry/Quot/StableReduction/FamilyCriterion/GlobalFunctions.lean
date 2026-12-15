@@ -23,39 +23,41 @@ factoring through the base change of a scheme chart of `Y`
 * `CurveFamily.hasUniversallyBijectiveGlobalFunctions_curveFamilyOfFiberDimensionLE`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.CurveFamily
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
 /-- **Universally bijective global functions from base change of `𝒪 = g_*𝒪` along schemes.** -/
 theorem hasUniversallyBijectiveGlobalFunctions_curveFamilyOfFiberDimensionLE
     {T U : BigFppfOver B integerBase hZ} (g : T ⟶ U)
-    (hflat : Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hfib : ∀ x, topologicalKrullDimAt
       (((BigFppfOver.toScheme B integerBase hZ).map g).fiber
         (((BigFppfOver.toScheme B integerBase hZ).map g) x))
       (((BigFppfOver.toScheme B integerBase hZ).map g).asFiber x) ≤ 1)
-    (hc : ∀ {X' S' : Scheme.{u}} {b : S' ⟶ (BigFppfOver.toScheme B integerBase hZ).obj U}
+    (hc : ∀ {X' S' : AlgebraicGeometry.Scheme.{u}} {b : S' ⟶ (BigFppfOver.toScheme B integerBase hZ).obj U}
       {b' : X' ⟶ (BigFppfOver.toScheme B integerBase hZ).obj T} {f' : X' ⟶ S'},
       IsPullback b' f' ((BigFppfOver.toScheme B integerBase hZ).map g) b → IsIso f'.c) :
     HasUniversallyBijectiveGlobalFunctions B hZ
       (curveFamilyOfFiberDimensionLE B hZ g hflat hproper hlfp hfib) := by
   have hΓ : ∀ {W : BigFppfOver B integerBase hZ} (w : W ⟶ U), Function.Bijective
-      (Scheme.Γ.map ((BigFppfOver.toScheme B integerBase hZ).map (pullback.snd g w)).op).hom := by
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B integerBase hZ).map (pullback.snd g w)).op).hom := by
     intro W w
     have : IsIso ((BigFppfOver.toScheme B integerBase hZ).map (pullback.snd g w)).c :=
       hc ((IsPullback.of_hasPullback g w).map (BigFppfOver.toScheme B integerBase hZ))
-    have : IsIso (Scheme.Γ.map ((BigFppfOver.toScheme B integerBase hZ).map
+    have : IsIso (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B integerBase hZ).map
         (pullback.snd g w)).op) := by
-      rw [Scheme.Γ_map_op]
+      rw [AlgebraicGeometry.Scheme.Γ_map_op]
       exact (inferInstance : IsIso (((BigFppfOver.toScheme B integerBase hZ).map
         (pullback.snd g w)).c.app (Opposite.op ⊤)))
     exact ConcreteCategory.bijective_of_isIso _
@@ -66,3 +68,4 @@ theorem hasUniversallyBijectiveGlobalFunctions_curveFamilyOfFiberDimensionLE
 end AlgebraicGeometry.CurveFamily
 
 end
+end Stacks

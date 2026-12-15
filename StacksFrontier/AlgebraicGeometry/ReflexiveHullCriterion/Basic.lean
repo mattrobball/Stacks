@@ -96,8 +96,8 @@ The hypothesis is applied twice: once to `F` and once to `F^∨`, which is coher
 application.  That discharges both hypotheses of
 `Stacks.AlgebraicGeometry.ReflexiveHull.reflexiveHullAdjunction`, which concern `F^∨∨`. -/
 noncomputable def reflexiveHullAdjunction_of_dualSheaf (X : Scheme.{u})
-    (H : ∀ F : X.Modules, F.IsCoherent →
-      (dualSheaf F).IsCoherent ∧ IsReflexive (dualSheaf F)) :
+    (H : ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) →
+      (Root.SheafOfModules.IsCoherent (dualSheaf F)) ∧ IsReflexive (dualSheaf F)) :
     { p : (Σ L : CoherentModules X ⥤ CoherentReflexiveModules X, L ⊣ inclusion X) //
       ∀ F : CoherentModules X,
         ∃ h : (p.1.obj F).obj.obj = reflexiveHull F.obj,
@@ -109,8 +109,8 @@ noncomputable def reflexiveHullAdjunction_of_dualSheaf (X : Scheme.{u})
 `reflexiveHullAdjunction_of_dualSheaf`, with reflexivity of the dual replaced by the weaker
 requirement that its canonical map to the double dual be an epimorphism. -/
 noncomputable def reflexiveHullAdjunction_of_epi (X : Scheme.{u})
-    (H : ∀ F : X.Modules, F.IsCoherent →
-      (dualSheaf F).IsCoherent ∧ Epi (toDoubleDual (dualSheaf F))) :
+    (H : ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) →
+      (Root.SheafOfModules.IsCoherent (dualSheaf F)) ∧ Epi (toDoubleDual (dualSheaf F))) :
     { p : (Σ L : CoherentModules X ⥤ CoherentReflexiveModules X, L ⊣ inclusion X) //
       ∀ F : CoherentModules X,
         ∃ h : (p.1.obj F).obj.obj = reflexiveHull F.obj,

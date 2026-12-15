@@ -39,13 +39,15 @@ Here `Y ⟶ B` is `z : Z ⟶ Q` and `X ⟶ B` is `x : X ⟶ Q`.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Z X Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (z : Z ⟶ Q) (x : X ⟶ Q)
     (hZ : IsAlgebraicSpace B S hS Z) (hX : IsAlgebraicSpace B S hS X)
     (hQ : IsAlgebraicSpace B S hS Q)
@@ -65,3 +67,4 @@ theorem isOpenSubspace_isomSubfunctor_of_isFinitePresentation
     hz_proper
 
 end AlgebraicGeometry.Space
+end Stacks

@@ -74,9 +74,10 @@ local finite presentation, which it inherits from `R` because `P ⟶ R` is an op
 * [Stacks Project, Tag 04RK](https://stacks.math.columbia.edu/tag/04RK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 open Stacks.Groupoids.GroupoidScheme
 
 universe u
@@ -241,9 +242,9 @@ private theorem flat_and_locallyOfFinitePresentation_target {S : Scheme.{u}}
   have _ : MorphismProperty.RespectsIso
       (@LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  exact ⟨_root_.AlgebraicGeometry.GroupoidScheme.property_target_of_property_source
+  exact ⟨AlgebraicGeometry.GroupoidScheme.property_target_of_property_source
       (@Flat.{u}) G inferInstance,
-    _root_.AlgebraicGeometry.GroupoidScheme.property_target_of_property_source
+    AlgebraicGeometry.GroupoidScheme.property_target_of_property_source
       (@LocallyOfFinitePresentation.{u}) G inferInstance⟩
 
 /-- **The quotient of a groupoid scheme on an affine object divided by a finite locally free
@@ -265,7 +266,7 @@ theorem isAlgebraicSpaceAtlasSizeLE_quotientSheaf_of_openFiniteSubgroupoid
     (P : OpenFiniteSubgroupoid G) :
     Space.IsAlgebraicSpaceAtlasSizeLE B S hS
       (Stacks.Groupoids.quotientSheaf (BigFppfOver.topology B S hS)
-        (Over.post B.inclusion) (groupoidPreRelation G)).obj G.objects.left.size := by
+        (Over.post B.inclusion) (groupoidPreRelation G)).obj (AlgebraicGeometry.Scheme.size G.objects.left) := by
   classical
   have _ : JointlyMono₂ G.target G.source := jointlyMono₂_of_isEquivalenceRelation G
   have _ : Mono (groupoidPreRelation G) := mono_groupoidPreRelation_of_jointlyMono₂ G
@@ -308,7 +309,7 @@ theorem isAlgebraicSpaceAtlasSizeLE_quotientSheaf_of_openFiniteSubgroupoid
       (P.subgroupoid.source ≫ P.inclusion.mapObjects)
       P.inclusion.map_target P.inclusion.map_source hkp
   obtain ⟨_, _⟩ := flat_and_locallyOfFinitePresentation_source_of_isPullback_arrows Fh hFpb
-  have hKsize : K.objects.left.size ≤ G.objects.left.size := by
+  have hKsize : (AlgebraicGeometry.Scheme.size K.objects.left) ≤ (AlgebraicGeometry.Scheme.size G.objects.left) := by
     have : Epi Fh.mapObjects.left := Flat.epi_of_flat_of_surjective Fh.mapObjects.left
     rw [Scheme.size_of_isAffine G.objects.left, Scheme.size_of_isAffine K.objects.left]
     exact max_le_max_left _ (Cardinal.mk_le_of_injective
@@ -322,3 +323,4 @@ theorem isAlgebraicSpaceAtlasSizeLE_quotientSheaf_of_openFiniteSubgroupoid
 end AlgebraicGeometry
 
 end
+end Stacks

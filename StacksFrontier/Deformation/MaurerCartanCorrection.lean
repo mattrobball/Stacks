@@ -153,10 +153,11 @@ never pinned to one branch of the quadric. See
 * [Stacks Project, Tag 05EC](https://stacks.math.columbia.edu/tag/05EC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -575,3 +576,4 @@ theorem exists_correction_step_of_local {P' Q' : Type u} [CommRing P'] [CommRing
 end Deformation.Obligation
 
 end
+end Stacks

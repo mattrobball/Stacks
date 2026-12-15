@@ -50,6 +50,7 @@ general quasi-coherent crystal.
 * [Stacks Project, Proposition 60.20.1, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -61,11 +62,11 @@ attribute [local instance high]
 
 universe u uI
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicTopology Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.AlgebraicTopology Opposite Simplicial
 
 namespace Crystalline
 
-open DividedPowers
+open _root_.DividedPowers
 
 namespace GlobalCrystallineSituation.SmallSite
 
@@ -81,7 +82,7 @@ variable (S : GlobalCrystallineSituation.{u}) (A : Type u) [CommRing A]
   [IsAffine S.X] [IsAffine S.S.scheme] (hp : IsNilpotent (S.p : Γ(S.X, ⊤)))
   (R : Reduction07JG S A Dr g (Om 1) der p dx hp)
   (h07IT : ∀ F : SheafOfModules.{u} (structureSheaf S),
-    F.IsQuasicoherentOnSite → IsSheafCrystal F)
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F) → IsSheafCrystal F)
 
 /-- **[Stacks, Proposition 60.21.3, Tag 07LG] from the per-degree connections and the rows.**
 
@@ -98,34 +99,34 @@ square-zero family `...SmallSite.squareZero07JG`, as in the reduction this one c
 public theorem computes07LG_of_connections_of_rows
     (hext : CompletedDeRham.IsGradedExterior (Dr : Type u) Om wedge deRham)
     (hdx : ∀ j, deRham 1 (dx j) = 0)
-    (nabla : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite)
+    (nabla : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
       (b : ℕ), CompletedConnection S.p ((wholeSpaceDPAlgebra hp).completedRing S.p b)
         ((wholeSpaceDPAlgebra hp).forms S.p 1 b) ((wholeSpaceDPAlgebra hp).differential S.p b)
         ((wholeSpaceCosimplicialModule hp (toQuasiCoherentCrystal S h07IT F hF)).carrier b))
-    (hnabla : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite)
+    (hnabla : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
       {m n : SimplexCategory} (φ : m ⟶ n)
       (x : (wholeSpaceCosimplicialModule hp (toQuasiCoherentCrystal S h07IT F hF)).carrier m.len),
       nabla F hF n.len
           ((wholeSpaceCosimplicialModule hp (toQuasiCoherentCrystal S h07IT F hF)).map φ x) =
         (wholeSpaceCosimplicialModule hp (toQuasiCoherentCrystal S h07IT F hF)).tensorMap φ 1
           (nabla F hF m.len x))
-    (hsqz : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite) (b : ℕ),
+    (hsqz : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (b : ℕ),
       CompletedDeRham.IsSquareZero S.p ((wholeSpaceDPAlgebra hp).completedRing S.p b)
         (fun a => (wholeSpaceDPAlgebra hp).forms S.p a b) ((wholeSpaceDPAlgebra hp).wedge S.p b)
         ((wholeSpaceDPAlgebra hp).deRham S.p b)
         ((wholeSpaceCosimplicialModule hp (toQuasiCoherentCrystal S h07IT F hF)).carrier b)
         (nabla F hF b) ((wholeSpaceDPAlgebra hp).isGradedLeibniz S.p b))
-    (rowTarget : ∀ F : SheafOfModules.{u} (structureSheaf S), F.IsQuasicoherentOnSite →
+    (rowTarget : ∀ F : SheafOfModules.{u} (structureSheaf S), (Stacks.SheafOfModules.IsQuasicoherentOnSite F) →
       CochainComplex AddCommGrpCat.{u} ℕ)
     (rowComparison : ∀ (F : SheafOfModules.{u} (structureSheaf S))
-      (hF : F.IsQuasicoherentOnSite),
+      (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)),
       wholeSpaceDoubleComplex hp (toQuasiCoherentCrystal S h07IT F hF) (nabla F hF)
           (hnabla F hF) (hsqz F hF) ⟶
         AlgebraicTopology.constantCosimplicialCochainComplex.obj (rowTarget F hF))
-    (hrows : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite)
+    (hrows : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
       (b : ℤ), QuasiIso ((StacksDraft.TotalRowComparison.flipMap
         (cosimplicialDoubleComplexFunctor.map (rowComparison F hF))).f b))
-    (hrow0 : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite)
+    (hrow0 : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
       (j : ℕ), Nonempty (AddCommGrpCat.uliftFunctor.{u + 1, u}.obj
           ((crystalDeRhamComplex S A Dr g Om der p dx wedge deRham hleib R h07IT F hF
             (squareZero07JG S A Dr g Om der p dx wedge deRham hleib hp R h07IT hext hdx
@@ -151,3 +152,4 @@ end GlobalCrystallineSituation.SmallSite
 end Crystalline
 
 end
+end Stacks

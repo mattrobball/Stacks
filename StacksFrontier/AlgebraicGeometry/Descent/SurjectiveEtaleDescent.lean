@@ -64,7 +64,7 @@ universe u
 
 namespace Stacks.Etale
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 /-- **Stacks 02KM**, étale case. If `f : X ⟶ Y` is surjective and étale and the composite
 `f ≫ q` is étale, then `q : Y ⟶ S` is étale.
@@ -76,7 +76,7 @@ of finite presentation because it is étale. -/
 theorem etale_of_comp_surjective_etale {X Y S : Scheme.{u}}
     (f : X ⟶ Y) (q : Y ⟶ S) [Surjective f] [Etale f] [Etale (f ≫ q)] :
     Etale q :=
-  have : LocallyOfFinitePresentation q := locallyOfFinitePresentation_of_comp_of_fppf f q
+  have : LocallyOfFinitePresentation q := AlgebraicGeometry.locallyOfFinitePresentation_of_comp_of_fppf f q
   etale_of_comp_surjective_etale_of_locallyOfFinitePresentation f q
 
 end Stacks.Etale
@@ -86,30 +86,30 @@ namespace AlgebraicGeometry
 /-- Local finite type of a morphism of schemes descends along a surjective étale morphism of
 sources: it is `AlgebraicGeometry.locallyOfFiniteType_of_comp_of_fppf`, an étale morphism
 being flat and locally of finite presentation. -/
-theorem locallyOfFiniteType_of_comp_surjective_etale {T₁ T₂ T₃ : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.locallyOfFiniteType_of_comp_surjective_etale {T₁ T₂ T₃ : Scheme.{u}}
     (α : T₁ ⟶ T₂) (k : T₂ ⟶ T₃) (hs : Surjective α) (het : Etale α)
     (hαk : LocallyOfFiniteType (α ≫ k)) :
     LocallyOfFiniteType k :=
   have : Surjective α := hs
   have : Etale α := het
   have : LocallyOfFiniteType (α ≫ k) := hαk
-  locallyOfFiniteType_of_comp_of_fppf α k
+  Stacks.AlgebraicGeometry.locallyOfFiniteType_of_comp_of_fppf α k
 
 /-- Local quasi-finiteness of a morphism of schemes, in the sense of the Stacks Project,
 descends along a surjective étale morphism of sources: the finite-type factor is
 `AlgebraicGeometry.locallyOfFiniteType_of_comp_of_fppf` and the fibrewise factor is Tag
 0GWS, `AlgebraicGeometry.locallyQuasiFinite_of_comp_surjective`, whose finite-type hypothesis
 on the descended morphism the first factor supplies. -/
-theorem locallyQuasiFinite_of_comp_surjective_etale {T₁ T₂ T₃ : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.locallyQuasiFinite_of_comp_surjective_etale {T₁ T₂ T₃ : Scheme.{u}}
     (α : T₁ ⟶ T₂) (k : T₂ ⟶ T₃) (hs : Surjective α) (het : Etale α)
     (hαk : ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
       (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u})) (α ≫ k)) :
     ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
       (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u})) k :=
-  have hft : LocallyOfFiniteType k := locallyOfFiniteType_of_comp_surjective_etale α k hs het hαk.1
+  have hft : LocallyOfFiniteType k := Stacks.AlgebraicGeometry.locallyOfFiniteType_of_comp_surjective_etale α k hs het hαk.1
   have : Surjective α := hs
   have : LocallyQuasiFinite (α ≫ k) := hαk.2
-  ⟨hft, locallyQuasiFinite_of_comp_surjective α k⟩
+  ⟨hft, Stacks.AlgebraicGeometry.locallyQuasiFinite_of_comp_surjective α k⟩
 
 end AlgebraicGeometry
 

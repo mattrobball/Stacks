@@ -39,11 +39,13 @@ functions.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u} [Category.{v} C] {D : Type u} [Category.{v} D] (G : C ⥤ D)
   [G.Full] [G.Faithful] (J : GrothendieckTopology C) (K : GrothendieckTopology D)
@@ -54,8 +56,8 @@ of a covering family of `x` covers `G x`, is refined by a covering family throug
 of its members, and the corresponding finite subfamily covers `x` because its image does and `G`
 is cocontinuous. -/
 theorem isQuasiCompactObject_of_isCocontinuous (hG : CoverPreserving J K G)
-    [G.IsCocontinuous J K] (x : C) (hx : K.IsQuasiCompactObject (G.obj x)) :
-    J.IsQuasiCompactObject x := by
+    [G.IsCocontinuous J K] (x : C) (hx : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject K (G.obj x))) :
+    (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J x) := by
   intro 𝒰 h𝒰
   have h₁ : (𝒰.map G).sieve₀ ∈ K (G.obj x) := by
     refine K.superset_covering ?_ (hG.cover_preserve h𝒰)
@@ -82,16 +84,17 @@ theorem isQuasiCompactObject_of_isCocontinuous (hG : CoverPreserving J K G)
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 universe w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- The fppf site of the stack of a scheme `U` is the big fppf site of `S` localized at `U`. -/
 theorem associatedTopology_schemeStack :
     associatedTopology B S hS (schemeStack.{u, w} B S hS U).val.val.p B.topology =
       (BigFppfOver.topology B S hS).over U :=
-  Over.forget_inheritedTopology (B.topology.over (B.obj hS)) U
+  CategoryTheory.Over.forget_inheritedTopology (B.topology.over (B.obj hS)) U
 
 /-- **The terminal object `U/U` of the flat-fppf site of the stack of a quasi-compact scheme `U`
 is a quasi-compact object** (Stacks 090H). It is quasi-compact in the fppf site of the stack, the
@@ -99,19 +102,19 @@ big fppf site localized at `U`, and quasi-compactness descends to the flat-fppf 
 inclusion, which is fully faithful, continuous and cocontinuous (Stacks 0788 (2)). -/
 theorem isQuasiCompactObject_schemeStack_id
     (hU : CompactSpace ((BigFppfOver.toScheme B S hS).obj U)) :
-    (topology B S hS (schemeStack.{u, w} B S hS U)).IsQuasiCompactObject
-      ⟨Over.mk (𝟙 U), flatObject_schemeStack_id.{u, w} B S hS U⟩ := by
+    (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (topology B S hS (schemeStack.{u, w} B S hS U))
+      ⟨Over.mk (𝟙 U), flatObject_schemeStack_id.{u, w} B S hS U⟩) := by
   have := isContinuous_inclusion_topology B S hS (schemeStack.{u, w} B S hS U)
   have := isCocontinuous_inclusion_topology B S hS (schemeStack.{u, w} B S hS U)
   refine
-    (objectProperty B S hS (schemeStack.{u, w} B S hS U)).ι.isQuasiCompactObject_of_isCocontinuous
+    (CategoryTheory.Functor.isQuasiCompactObject_of_isCocontinuous (objectProperty B S hS (schemeStack.{u, w} B S hS U)).ι)
     (topology B S hS (schemeStack.{u, w} B S hS U))
     (associatedTopology B S hS (schemeStack.{u, w} B S hS U).val.val.p B.topology)
     (CoverPreserving.of_isContinuous _ _ _) _ ?_
-  change (associatedTopology B S hS (schemeStack.{u, w} B S hS U).val.val.p
-    B.topology).IsQuasiCompactObject (Over.mk (𝟙 U))
+  change (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (associatedTopology B S hS (schemeStack.{u, w} B S hS U).val.val.p
+    B.topology) (Over.mk (𝟙 U)))
   rw [associatedTopology_schemeStack]
-  exact GrothendieckTopology.isQuasiCompactObject_over _ (Over.mk (𝟙 U))
+  exact CategoryTheory.GrothendieckTopology.isQuasiCompactObject_over _ (Over.mk (𝟙 U))
     (BigFppfOver.isQuasiCompactObject_of_compactSpace B S hS U hU)
 
 /-- **Every object of the flat-fppf site of the stack of a scheme is covered by objects with affine
@@ -121,7 +124,7 @@ inclusion of the flat-fppf site is cocontinuous, so they cover `x` in the flat-f
 theorem generate_isAffine_mem_topology_schemeStack
     (x : FlatFppf B S hS (schemeStack.{u, w} B S hS U)) :
     Sieve.generate (fun (Z : FlatFppf B S hS (schemeStack.{u, w} B S hS U)) (_ : Z ⟶ x) =>
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Z.obj.left)) ∈
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z.obj.left)) ∈
         topology B S hS (schemeStack.{u, w} B S hS U) x := by
   have := isCocontinuous_inclusion_topology B S hS (schemeStack.{u, w} B S hS U)
   choose Vi ui hu hrange hVaff using
@@ -132,7 +135,7 @@ theorem generate_isAffine_mem_topology_schemeStack
   have hW : ∀ V, flatObject B S hS (schemeStack.{u, w} B S hS U).val (W V) := fun V => by
     have : _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (ui V)) :=
       hu V
-    exact flatObject_of_flat B S hS _ (w V) (show Flat ((BigFppfOver.toScheme B S hS).map (ui V))
+    exact flatObject_of_flat B S hS _ (w V) (show AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (ui V))
       from inferInstance) x.property
   have hR' : Sieve.ofArrows W w ∈ ((BigFppfOver.topology B S hS).over U) x' := by
     rw [GrothendieckTopology.mem_over_iff, Sieve.overEquiv_ofArrows]
@@ -140,12 +143,12 @@ theorem generate_isAffine_mem_topology_schemeStack
     rw [GrothendieckTopology.mem_over_iff, Sieve.overEquiv_ofArrows]
     apply Precoverage.generate_mem_toGrothendieck
     rw [bigFppfPrecoverage_eq_comap, Precoverage.mem_comap_iff, Presieve.map_ofArrows]
-    refine (Scheme.ofArrows_mem_precoverage_iff _).mpr ⟨fun y => ?_, fun V => ?_⟩
+    refine (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).mpr ⟨fun y => ?_, fun V => ?_⟩
     swap
     · have : _root_.AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (ui V).left) := hu V
       exact ⟨inferInstance, inferInstance⟩
     have hy : y ∈ (⊤ : ((BigFppfOver.toScheme B S hS).obj x'.left).Opens) := trivial
-    rw [← iSup_affineOpens_eq_top] at hy
+    rw [← AlgebraicGeometry.iSup_affineOpens_eq_top] at hy
     obtain ⟨V, hV⟩ := TopologicalSpace.Opens.mem_iSup.1 hy
     refine ⟨V, ?_⟩
     change y ∈ Set.range ((BigFppfOver.toScheme B S hS).map (ui V))
@@ -165,22 +168,22 @@ The structure sheaf of the flat-fppf site is `Z ↦ Γ(Z)` (Stacks 06TV, 0788 (2
 `Z ⟶ U/U` lies over the structure morphism of `Z`, which is flat (Stacks 0787), and a flat
 morphism of affine schemes induces a flat map on global functions. -/
 theorem flat_structureSheaf_map_schemeStack
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (Z : FlatFppf B S hS (schemeStack.{u, w} B S hS U))
-    (hZ : IsAffine ((BigFppfOver.toScheme B S hS).obj Z.obj.left)) :
+    (hZ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z.obj.left)) :
     ((structureSheaf B S hS (schemeStack.{u, w} B S hS U)).obj.map
       ((isTerminalFlatObjectSchemeStackId.{u, w} B S hS U).from Z).op).hom.Flat := by
-  have hflat : Flat ((BigFppfOver.toScheme B S hS).map Z.obj.hom) :=
+  have hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map Z.obj.hom) :=
     (flatObject_schemeStack_iff.{u, w} B S hS U Z.obj).1 Z.property
   have hleft : ((isTerminalFlatObjectSchemeStackId.{u, w} B S hS U).from Z).hom.left =
       Z.obj.hom := by
     simpa using Over.w ((isTerminalFlatObjectSchemeStackId.{u, w} B S hS U).from Z).hom
-  change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
     ((isTerminalFlatObjectSchemeStackId.{u, w} B S hS U).from Z).hom.left).op).hom.Flat
-  rw [hleft, Scheme.Γ_map_op]
+  rw [hleft, AlgebraicGeometry.Scheme.Γ_map_op]
   have := hU
   have := hZ
-  exact (HasRingHomProperty.iff_of_isAffine (P := @Flat)
+  exact (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Flat)
     (f := (BigFppfOver.toScheme B S hS).map Z.obj.hom)).1 hflat
 
 section FreeResolution
@@ -205,20 +208,20 @@ and `H` is a sheaf of modules on the flat-fppf site of `(Sch/U)_{fppf}` with a g
 presentation (Stacks 03DE), there are a bounded above complex `F` whose terms are direct sums of
 copies of the structure sheaf and a quasi-isomorphism `F ⟶ H[0]`. -/
 theorem exists_quasiIso_isFree_schemeStack
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (H : SheafOfModules.{u} (Stacks.TensorByBaseModule.ringSheaf
       (topology B S hS (schemeStack.{u, w} B S hS U))
       (structureSheaf B S hS (schemeStack.{u, w} B S hS U))))
-    (hH : H.IsPresentedByGlobalSections) :
+    (hH : (SheafOfModules.IsPresentedByGlobalSections H)) :
     ∃ (F : CochainComplex (SheafOfModules.{u} (Stacks.TensorByBaseModule.ringSheaf
         (topology B S hS (schemeStack.{u, w} B S hS U))
         (structureSheaf B S hS (schemeStack.{u, w} B S hS U)))) ℤ)
       (π : F ⟶ (CochainComplex.singleFunctor _ 0).obj H),
-      F.IsStrictlyLE 0 ∧ QuasiIso π ∧ ∀ n, (F.X n).IsFree :=
+      F.IsStrictlyLE 0 ∧ QuasiIso π ∧ ∀ n, (SheafOfModules.IsFree (F.X n)) :=
   Stacks.TerminalFreeResolution.exists_quasiIso_isFree_of_isPresentedByGlobalSections
     (structureSheaf B S hS (schemeStack.{u, w} B S hS U))
     (isTerminalFlatObjectSchemeStackId.{u, w} B S hS U)
-    (fun Z => IsAffine ((BigFppfOver.toScheme B S hS).obj Z.obj.left))
+    (fun Z => AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z.obj.left))
     (generate_isAffine_mem_topology_schemeStack B S hS U)
     (fun Z hZ => flat_structureSheaf_map_schemeStack B S hS U hU Z hZ)
     (isQuasiCompactObject_schemeStack_id B S hS U (by
@@ -228,3 +231,4 @@ theorem exists_quasiIso_isFree_schemeStack
 end FreeResolution
 
 end AlgebraicGeometry.Stack.FlatFppf
+end Stacks

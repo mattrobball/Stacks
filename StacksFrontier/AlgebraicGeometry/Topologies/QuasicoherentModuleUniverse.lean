@@ -82,8 +82,8 @@ This is `Stacks.SheafOfModules.hasGlobalPresentation_of_reindex` with the module
 free; the proof is the same, the inverse of `Stacks.SheafOfModules.reindexEquivalence` carrying
 the presentation back through `Stacks.SheafOfModules.hasGlobalPresentation_map`. -/
 theorem hasGlobalPresentation_of_reindex' (M : SheafOfModules.{m} R)
-    (h : ((SheafOfModules.pushforward.{m} (𝟙 (reindexRing J' e R))).obj
-      M).HasGlobalPresentation) : M.HasGlobalPresentation := by
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation ((SheafOfModules.pushforward.{m} (𝟙 (reindexRing J' e R))).obj
+      M))) : (Stacks.SheafOfModules.HasGlobalPresentation M) := by
   let S := reindexRing J' e R
   let ψ : R ⟶ (e.inverse.sheafPushforwardContinuous RingCat.{w} J J').obj S :=
     reindexBackSharp e R
@@ -130,8 +130,8 @@ omit [e.inverse.IsContinuous J J'] in
 presentation of the restriction of the reindexing to `V` comes from one of the restriction to
 `e.functor.obj V`. -/
 theorem hasGlobalPresentation_of_over_reindex' (M : SheafOfModules.{m} R) (V : C')
-    (h : (((SheafOfModules.pushforward.{m} (𝟙 (reindexRing J' e R))).obj M).over
-      V).HasGlobalPresentation) : (M.over (e.functor.obj V)).HasGlobalPresentation := by
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation (((SheafOfModules.pushforward.{m} (𝟙 (reindexRing J' e R))).obj M).over
+      V))) : (Stacks.SheafOfModules.HasGlobalPresentation (M.over (e.functor.obj V))) := by
   rw [over_reindex_eq'] at h
   exact hasGlobalPresentation_of_reindex' (overSiteEquivalence e V)
     (R.over (e.functor.obj V)) (M.over (e.functor.obj V)) h
@@ -145,8 +145,8 @@ free; the proof is the same, a covering of `e.inverse.obj U` lifting to a coveri
 `e.inverse` is cocontinuous and the presentations travelling by
 `Stacks.SheafOfModules.hasGlobalPresentation_of_over_reindex'`. -/
 theorem isQuasicoherentOnSite_of_reindex' (M : SheafOfModules.{m} R)
-    (hN : ((SheafOfModules.pushforward.{m} (𝟙 (reindexRing J' e R))).obj
-      M).IsQuasicoherentOnSite) : M.IsQuasicoherentOnSite := by
+    (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{m} (𝟙 (reindexRing J' e R))).obj
+      M))) : (Stacks.SheafOfModules.IsQuasicoherentOnSite M) := by
   refine ⟨fun U => ?_⟩
   obtain ⟨I, V, f, hcov, hpres⟩ := hN.locally_hasGlobalPresentation (e.inverse.obj U)
   refine ⟨I, fun i => e.functor.obj (V i),
@@ -176,8 +176,8 @@ equivalence of sites matching the two structure sheaves on the nose; so
 `Stacks.SheafOfModules.hasGlobalPresentation_of_reindex'` applies. -/
 theorem hasGlobalPresentation_iteratedSlice' {C : Type u} [Category.{v} C]
     {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}} (M : SheafOfModules.{m} R)
-    (U : C) (f : Over U) (h : ((M.over U).over f).HasGlobalPresentation) :
-    (M.over f.left).HasGlobalPresentation :=
+    (U : C) (f : Over U) (h : (Stacks.SheafOfModules.HasGlobalPresentation ((M.over U).over f))) :
+    (Stacks.SheafOfModules.HasGlobalPresentation (M.over f.left)) :=
   hasGlobalPresentation_of_reindex' (J' := (J.over U).over f)
     (Over.iteratedSliceEquiv f) (R.over f.left) (M.over f.left) h
 
@@ -185,9 +185,9 @@ theorem hasGlobalPresentation_iteratedSlice' {C : Type u} [Category.{v} C]
 members. -/
 private theorem exists_cover_hasGlobalPresentation_over_aux {C : Type u} [Category.{v} C]
     {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
-    (M : SheafOfModules.{m} R) (U : C) (h : (M.over U).IsQuasicoherentOnSite) :
+    (M : SheafOfModules.{m} R) (U : C) (h : (Stacks.SheafOfModules.IsQuasicoherentOnSite (M.over U))) :
     ∃ (I : Type (max u v)) (V : I → C) (g : ∀ i, V i ⟶ U),
-      Sieve.ofArrows V g ∈ J U ∧ ∀ i, (M.over (V i)).HasGlobalPresentation := by
+      Sieve.ofArrows V g ∈ J U ∧ ∀ i, (Stacks.SheafOfModules.HasGlobalPresentation (M.over (V i))) := by
   obtain ⟨I, V, g, hcov, hpres⟩ := h.locally_hasGlobalPresentation (Over.mk (𝟙 U))
   refine ⟨I, fun i => (V i).left, fun i => (g i).left, ?_,
     fun i => hasGlobalPresentation_iteratedSlice' M U (V i) (hpres i)⟩
@@ -206,7 +206,7 @@ and the global presentations travel by
 `Stacks.SheafOfModules.hasGlobalPresentation_iteratedSlice'`. -/
 theorem isQuasicoherentOnSite_of_forall_over {C : Type u} [Category.{v} C]
     {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}} (M : SheafOfModules.{m} R)
-    (h : ∀ U : C, (M.over U).IsQuasicoherentOnSite) : M.IsQuasicoherentOnSite := by
+    (h : ∀ U : C, (Stacks.SheafOfModules.IsQuasicoherentOnSite (M.over U))) : (Stacks.SheafOfModules.IsQuasicoherentOnSite M) := by
   refine ⟨fun U => ?_⟩
   exact exists_cover_hasGlobalPresentation_over_aux M U (h U)
 
@@ -219,9 +219,9 @@ This is the body of `Stacks.SheafOfModules.isQuasicoherentOnSite_of_forall_over`
 object, isolated so that it can be iterated over a covering family. -/
 theorem exists_cover_hasGlobalPresentation_of_isQuasicoherentOnSite_over {C : Type u}
     [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
-    (M : SheafOfModules.{m} R) (U : C) (h : (M.over U).IsQuasicoherentOnSite) :
+    (M : SheafOfModules.{m} R) (U : C) (h : (Stacks.SheafOfModules.IsQuasicoherentOnSite (M.over U))) :
     ∃ (I : Type (max u v)) (V : I → C) (g : ∀ i, V i ⟶ U),
-      Sieve.ofArrows V g ∈ J U ∧ ∀ i, (M.over (V i)).HasGlobalPresentation := by
+      Sieve.ofArrows V g ∈ J U ∧ ∀ i, (Stacks.SheafOfModules.HasGlobalPresentation (M.over (V i))) := by
   exact exists_cover_hasGlobalPresentation_over_aux M U h
 
 /-- **Quasi-coherence is local on a covering of each object.**  If every object of the site has a
@@ -240,8 +240,8 @@ stays in `Type (max u v)`. -/
 theorem isQuasicoherentOnSite_of_locally_over {C : Type u} [Category.{v} C]
     {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}} (M : SheafOfModules.{m} R)
     (h : ∀ U : C, ∃ (I : Type (max u v)) (V : I → C) (g : ∀ i, V i ⟶ U),
-      Sieve.ofArrows V g ∈ J U ∧ ∀ i, (M.over (V i)).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite := by
+      Sieve.ofArrows V g ∈ J U ∧ ∀ i, (Stacks.SheafOfModules.IsQuasicoherentOnSite (M.over (V i)))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) := by
   refine ⟨fun U => ?_⟩
   obtain ⟨I, V, g, hcov, hQC⟩ := h U
   choose K W k hWcov hWpres using fun i =>

@@ -47,17 +47,17 @@ abbrev zeroSecUnit : (space 𝒞).Modules :=
 
 /-- The degree-one differential of the Koszul complex is contraction `𝒦 ⟶ 𝒪_E` by `φ`. -/
 theorem koszulChain_d_one_zero :
-    (Scheme.Modules.koszulChain (kernelModule 𝒞) (koszulMap 𝒞)).d 1 0 =
-      Scheme.Modules.koszulContraction (kernelModule 𝒞) (koszulMap 𝒞) 0 := by
-  unfold Scheme.Modules.koszulChain
+    (AlgebraicGeometry.Scheme.Modules.koszulChain (kernelModule 𝒞) (koszulMap 𝒞)).d 1 0 =
+      AlgebraicGeometry.Scheme.Modules.koszulContraction (kernelModule 𝒞) (koszulMap 𝒞) 0 := by
+  unfold AlgebraicGeometry.Scheme.Modules.koszulChain
   exact ChainComplex.of_d
-    (fun n : ℕ => Scheme.Modules.exteriorPower (kernelModule 𝒞) ((n : ℕ) : ℤ))
-    (Scheme.Modules.koszulContraction (kernelModule 𝒞) (koszulMap 𝒞)) 0
+    (fun n : ℕ => AlgebraicGeometry.Scheme.Modules.exteriorPower (kernelModule 𝒞) ((n : ℕ) : ℤ))
+    (AlgebraicGeometry.Scheme.Modules.koszulContraction (kernelModule 𝒞) (koszulMap 𝒞)) 0
 
 /-- The degree-one differential of the Koszul complex followed by the augmentation `𝒪_E ⟶ i_* 𝒪_X`
 is zero. -/
 theorem koszulChain_d_one_zero_comp_koszulAug :
-    (Scheme.Modules.koszulChain (kernelModule 𝒞) (koszulMap 𝒞)).d 1 0 ≫ koszulAug 𝒞 r = 0 :=
+    (AlgebraicGeometry.Scheme.Modules.koszulChain (kernelModule 𝒞) (koszulMap 𝒞)).d 1 0 ≫ koszulAug 𝒞 r = 0 :=
   (congrArg (· ≫ koszulAug 𝒞 r) (koszulChain_d_one_zero 𝒞)).trans
     (koszulContraction_zero_comp_koszulAug 𝒞 r)
 
@@ -69,7 +69,7 @@ theorem exact_mk_of_eq {C : Type*} [Category C] [HasZeroMorphisms C] {A B D : C}
   exact h
 
 /-- **The augmentation of the Koszul complex**, the chain map to `i_* 𝒪_X` in degree zero. -/
-def koszulChainAug : Scheme.Modules.koszulChain (kernelModule 𝒞) (koszulMap 𝒞) ⟶
+def koszulChainAug : AlgebraicGeometry.Scheme.Modules.koszulChain (kernelModule 𝒞) (koszulMap 𝒞) ⟶
     (ChainComplex.single₀ (space 𝒞).Modules).obj (zeroSecUnit 𝒞 r) :=
   (ChainComplex.toSingle₀Equiv _ _).symm
     ⟨koszulAug 𝒞 r, koszulChain_d_one_zero_comp_koszulAug 𝒞 r⟩
@@ -97,7 +97,7 @@ def zeroSecSingleIso :
   HomologicalComplex.extendSingleIso _ _ _ _ (by simp)
 
 /-- The augmentation of the Koszul complex in cohomological degrees `≤ 0`. -/
-def koszulComplexAug : Scheme.Modules.koszulComplex (kernelModule 𝒞) (koszulMap 𝒞) ⟶
+def koszulComplexAug : AlgebraicGeometry.Scheme.Modules.koszulComplex (kernelModule 𝒞) (koszulMap 𝒞) ⟶
     (CochainComplex.singleFunctor (space 𝒞).Modules 0).obj (zeroSecUnit 𝒞 r) :=
   HomologicalComplex.extendMap (koszulChainAug 𝒞 r) ComplexShape.embeddingDownNat ≫
     (zeroSecSingleIso 𝒞 r).hom
@@ -113,7 +113,7 @@ theorem quasiIso_koszulComplexAug : QuasiIso (koszulComplexAug 𝒞 r) := by
 /-- **The Koszul complex is `i_* 𝒪_X` in the derived category**: in `D(𝒪_E)` the Koszul complex
 of `φ`, in cohomological degrees `≤ 0`, is isomorphic to `i_* 𝒪_X` placed in degree zero. -/
 def koszulComplexIso :
-    DerivedCategory.Q.obj (Scheme.Modules.koszulComplex (kernelModule 𝒞) (koszulMap 𝒞)) ≅
+    DerivedCategory.Q.obj (AlgebraicGeometry.Scheme.Modules.koszulComplex (kernelModule 𝒞) (koszulMap 𝒞)) ≅
       (DerivedCategory.singleFunctor (space 𝒞).Modules 0).obj (zeroSecUnit 𝒞 r) :=
   haveI := (DerivedCategory.isIso_Q_map_iff_quasiIso _ (koszulComplexAug 𝒞 r)).2
     (quasiIso_koszulComplexAug 𝒞 r)

@@ -39,15 +39,17 @@ of the choices made in it.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.GroupCohomology Stacks.Frobenius Stacks.EtaleCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar]
   (Λ : Type) [Ring Λ] [Fintype Λ]
   (y : GeometricPoint (fieldBaseChange (Over.mk f) kbar))
@@ -88,7 +90,7 @@ abbrev geometricFundamentalGroupRange :
   (etaleFundamentalGroupMap (fieldBaseChangeObjProj B X f kbar
     (contains_fieldBaseChange_of_isCurve B X f kbar)).hom y).toMonoidHom.range
 
-omit [Fintype Λ] [Smooth f] in
+omit [Fintype Λ] [AlgebraicGeometry.Smooth f] in
 /-- **Restricted to `π₁(X_k̄)`, the inclusion `M^N ⟶ M` is a bijection on invariants**: the
 `π₁(X_k̄)`-invariants of `M` are `M^N`, all of which are `N`-invariant. -/
 theorem bijective_invariants_res_normalInvariantsι [Finite Λ]
@@ -112,7 +114,7 @@ theorem bijective_invariants_res_normalInvariantsι [Finite Λ]
     rintro n ⟨g, rfl⟩
     exact z.property g
 
-omit [Fintype Λ] [Smooth f] in
+omit [Fintype Λ] [AlgebraicGeometry.Smooth f] in
 /-- **The inclusion `M^N ⟶ M` induces a bijection `Γ(X_k̄, ℱ_{ρ^N}|) ⟶ Γ(X_k̄, ℱ_ρ|)`.** Through
 the identification of both sides with `π₁(X_k̄)`-invariants (natural in the representation, for
 whichever choices it is built with), this is `bijective_invariants_res_normalInvariantsι`. -/
@@ -135,7 +137,7 @@ theorem bijective_globalSections_normalInvariantsι [Finite Λ]
 
 section Canonical
 
-omit [Fintype Λ] [Smooth f] in
+omit [Fintype Λ] [AlgebraicGeometry.Smooth f] in
 /-- The `π₁(X_k̄)`-action on `M^N` is trivial. -/
 theorem normalInvariants_geometric_trivial [Finite Λ]
     (ρ : letI := connectedSpace_of_isCurve B X f
@@ -154,7 +156,7 @@ theorem normalInvariants_geometric_trivial [Finite Λ]
   intro g
   exact finiteTypeContinuousModuleNormalInvariants_rho_eq_one Λ _ ρ _ ⟨g, rfl⟩
 
-omit [Smooth f] in
+omit [AlgebraicGeometry.Smooth f] in
 /-- **The evaluation at `η̄` of a global section of `ℱ_ρ|_{X_k̄}` factors through `M^N`**: it is
 the evaluation for `ρ^N` followed by the inclusion, along the bijection
 `Γ(X_k̄, ℱ_{ρ^N}|) ⟶ Γ(X_k̄, ℱ_ρ|)`. -/
@@ -181,7 +183,7 @@ theorem geometricGlobalSectionsEval_normalInvariantsι
         geometricGlobalSectionsEval B X f kbar Λ y _ w).val :=
   geometricGlobalSectionsEval_naturality B X f kbar Λ y _ w
 
-omit [Smooth f] in
+omit [AlgebraicGeometry.Smooth f] in
 /-- **Every global section of `ℱ_ρ|_{X_k̄}` comes from `ℱ_{ρ^N}|_{X_k̄}`.** -/
 theorem exists_globalSections_normalInvariantsι (ρ : letI := connectedSpace_of_isCurve B X f
       FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
@@ -203,7 +205,7 @@ theorem exists_globalSections_normalInvariantsι (ρ : letI := connectedSpace_of
                   (geometricFundamentalGroupRange B X f kbar y)).app ρ))) w = z :=
   (bijective_globalSections_normalInvariantsι B X f kbar Λ y ρ).2 z
 
-omit [Smooth f] in
+omit [AlgebraicGeometry.Smooth f] in
 /-- The evaluation at `η̄` of a global section of `ℱ_ρ|_{X_k̄}` is `π₁(X_k̄)`-invariant. -/
 theorem geometricGlobalSectionsEval_mem_invariants (ρ : letI := connectedSpace_of_isCurve B X f
       FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
@@ -252,7 +254,7 @@ def geometricGlobalSectionsInvariantsMap
       map_smul' := geometricGlobalSectionsEval_smul B X f kbar Λ y ρ }
     (geometricGlobalSectionsEval_mem_invariants B X f kbar Λ y ρ)
 
-omit [Smooth f] in
+omit [AlgebraicGeometry.Smooth f] in
 /-- **The evaluation at `η̄` identifies `Γ(X_k̄, ℱ_ρ|)` with the `π₁(X_k̄)`-invariants.** Through
 the bijection `Γ(X_k̄, ℱ_{ρ^N}|) ⟶ Γ(X_k̄, ℱ_ρ|)` it is the evaluation for the representation
 `ρ^N`, trivial on `π₁(X_k̄)`, which is bijective onto `M^N`. -/
@@ -310,7 +312,7 @@ def geometricGlobalSectionsInvariantsEquiv (ρ : letI := connectedSpace_of_isCur
               y)).obj ρ)) :=
   LinearEquiv.ofBijective _ (bijective_geometricGlobalSectionsInvariantsMap B X f kbar Λ y ρ)
 
-omit [Smooth f] in
+omit [AlgebraicGeometry.Smooth f] in
 /-- The identification is the evaluation at `η̄`. -/
 theorem geometricGlobalSectionsInvariantsEquiv_apply (ρ : letI := connectedSpace_of_isCurve B X f
       FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
@@ -325,7 +327,7 @@ theorem geometricGlobalSectionsInvariantsEquiv_apply (ρ : letI := connectedSpac
       geometricGlobalSectionsEval B X f kbar Λ y ρ z :=
   rfl
 
-omit [Smooth f] in
+omit [AlgebraicGeometry.Smooth f] in
 /-- **Stacks Project, Tag 03VL, degree zero: the identification is natural in `ρ`.** For
 `φ : ρ ⟶ ρ'`, it carries the map induced by `φ` on global sections to `φ` on invariants. -/
 @[stacks 03VL "H⁰(X_k̄, ℱ_ρ) = M^{π₁(X_k̄,η̄)} functorially in ρ"]
@@ -348,7 +350,7 @@ theorem geometricGlobalSectionsInvariantsEquiv_naturality
   rw [geometricGlobalSectionsInvariantsEquiv_apply, geometricGlobalSectionsInvariantsEquiv_apply]
   exact geometricGlobalSectionsEval_naturality B X f kbar Λ y φ z
 
-omit [Smooth f] in
+omit [AlgebraicGeometry.Smooth f] in
 /-- **Stacks Project, Tag 03VL, degree zero: the identification is Galois-equivariant.** For
 `γ ∈ π₁(X, η̄)` with image `σ ∈ Aut(k̄/k) = π₁(X, η̄)/π₁(X_k̄, η̄)`, it carries the action of `σ`
 on `H⁰(X_k̄, ℱ_ρ)` (through `id × Spec σ` on `X_k̄`) to the action of `ρ(γ)` on
@@ -405,3 +407,4 @@ theorem geometricGlobalSectionsInvariantsEquiv_galois (ρ : letI := connectedSpa
 end Canonical
 
 end AlgebraicGeometry
+end Stacks

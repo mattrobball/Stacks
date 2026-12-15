@@ -55,11 +55,13 @@ and over the zero ring every statement below is vacuous or trivial.
   `y₁ = ⋯ = yₙ = 0` with `n ≥ 2` is extended across it
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 variable {R : Type u} [CommRing R] {σ : Type v}
 
@@ -68,36 +70,36 @@ variable {R : Type u} [CommRing R] {σ : Type v}
 /-- **Divisibility by a monic monomial is a condition on the support.** A polynomial is divisible
 by `monomial d 1` exactly when every monomial of its support dominates `d`. -/
 theorem monomial_one_dvd_iff_forall_le {d : σ →₀ ℕ} {f : MvPolynomial σ R} :
-    monomial d (1 : R) ∣ f ↔ ∀ n ∈ f.support, d ≤ n := by
-  rw [monomial_one_dvd_iff_modMonomial_eq_zero]
+    _root_.MvPolynomial.monomial d (1 : R) ∣ f ↔ ∀ n ∈ f.support, d ≤ n := by
+  rw [_root_.MvPolynomial.monomial_one_dvd_iff_modMonomial_eq_zero]
   constructor
   · intro h n hn
     by_contra hle
-    exact mem_support_iff.mp hn (by
-      rw [← coeff_modMonomial_of_not_le f hle, h, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply])
+    exact _root_.MvPolynomial.mem_support_iff.mp hn (by
+      rw [← _root_.MvPolynomial.coeff_modMonomial_of_not_le f hle, h, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply])
   · intro h
     ext n
     rw [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
     by_cases hle : d ≤ n
-    · exact coeff_modMonomial_of_le f hle
-    · rw [coeff_modMonomial_of_not_le f hle]
-      exact notMem_support_iff.mp fun hn => hle (h n hn)
+    · exact _root_.MvPolynomial.coeff_modMonomial_of_le f hle
+    · rw [_root_.MvPolynomial.coeff_modMonomial_of_not_le f hle]
+      exact _root_.MvPolynomial.notMem_support_iff.mp fun hn => hle (h n hn)
 
 /-- **Divisibility by a power of a variable is a condition on the support.** A polynomial is
 divisible by `Tᵢ ^ k` exactly when every monomial of its support has exponent at least `k` at the
 variable `Tᵢ`. -/
 theorem X_pow_dvd_iff_forall_le {i : σ} {k : ℕ} {f : MvPolynomial σ R} :
-    (X i : MvPolynomial σ R) ^ k ∣ f ↔ ∀ n ∈ f.support, k ≤ n i := by
-  rw [X_pow_eq_monomial, monomial_one_dvd_iff_forall_le]
+    (_root_.MvPolynomial.X i : MvPolynomial σ R) ^ k ∣ f ↔ ∀ n ∈ f.support, k ≤ n i := by
+  rw [_root_.MvPolynomial.X_pow_eq_monomial, monomial_one_dvd_iff_forall_le]
   exact forall₂_congr fun n _ => Finsupp.single_le_iff
 
 /-- **A power of a variable is a non-zero-divisor**: multiplication by `Tᵢ ^ k` shifts the
 exponent of `Tᵢ` in every monomial by `k`, hence is injective on coefficients. -/
 theorem X_pow_mul_left_injective (i : σ) (k : ℕ) :
-    Function.Injective fun f : MvPolynomial σ R => (X i : MvPolynomial σ R) ^ k * f := by
+    Function.Injective fun f : MvPolynomial σ R => (_root_.MvPolynomial.X i : MvPolynomial σ R) ^ k * f := by
   intro f g h
   ext n
-  simpa [X_pow_eq_monomial, coeff_monomial_mul] using
+  simpa [_root_.MvPolynomial.X_pow_eq_monomial, _root_.MvPolynomial.coeff_monomial_mul] using
     congrArg (fun p : MvPolynomial σ R => p.coeff (Finsupp.single i k + n)) h
 
 /-! ### Denominators at distinct variables -/
@@ -109,16 +111,16 @@ Multiplying by `Tⱼ ^ l` leaves the exponent at `Tᵢ` of every monomial unchan
 condition of `MvPolynomial.X_pow_dvd_iff_forall_le` for the right-hand side, which holds
 trivially, transfers to `f`. -/
 theorem X_pow_dvd_of_mul_X_pow_eq_mul_X_pow {i j : σ} (hij : i ≠ j)
-    {f g : MvPolynomial σ R} {k l : ℕ} (h : f * X j ^ l = g * X i ^ k) :
-    (X i : MvPolynomial σ R) ^ k ∣ f := by
+    {f g : MvPolynomial σ R} {k l : ℕ} (h : f * _root_.MvPolynomial.X j ^ l = g * _root_.MvPolynomial.X i ^ k) :
+    (_root_.MvPolynomial.X i : MvPolynomial σ R) ^ k ∣ f := by
   rw [X_pow_dvd_iff_forall_le]
   intro n hn
-  have h1 : (f * X j ^ l).coeff (n + Finsupp.single j l) = f.coeff n := by
-    simp [X_pow_eq_monomial, coeff_mul_monomial]
-  have h2 : (g * X i ^ k).coeff (n + Finsupp.single j l) ≠ 0 := by
-    rwa [← h, h1, ← mem_support_iff]
+  have h1 : (f * _root_.MvPolynomial.X j ^ l).coeff (n + Finsupp.single j l) = f.coeff n := by
+    simp [_root_.MvPolynomial.X_pow_eq_monomial, _root_.MvPolynomial.coeff_mul_monomial]
+  have h2 : (g * _root_.MvPolynomial.X i ^ k).coeff (n + Finsupp.single j l) ≠ 0 := by
+    rwa [← h, h1, ← _root_.MvPolynomial.mem_support_iff]
   simpa [Finsupp.single_apply, hij] using X_pow_dvd_iff_forall_le.mp
-    (dvd_mul_left ((X i : MvPolynomial σ R) ^ k) g) _ (mem_support_iff.mpr h2)
+    (dvd_mul_left ((_root_.MvPolynomial.X i : MvPolynomial σ R) ^ k) g) _ (_root_.MvPolynomial.mem_support_iff.mpr h2)
 
 /-- **Two denominators at distinct variables are cleared by a single common cofactor.** If
 `f · Tⱼ ^ l = g · Tᵢ ^ k` with `i ≠ j`, there is `w` with `f = Tᵢ ^ k · w` and `g = Tⱼ ^ l · w`.
@@ -126,22 +128,23 @@ theorem X_pow_dvd_of_mul_X_pow_eq_mul_X_pow {i j : σ} (hij : i ≠ j)
 In the localizations this says that `A[1/Tᵢ] ∩ A[1/Tⱼ] = A` inside `A[1/(Tᵢ Tⱼ)]`, the fraction
 in question being `w`. -/
 theorem exists_eq_mul_X_pow_of_mul_X_pow_eq_mul_X_pow {i j : σ} (hij : i ≠ j)
-    {f g : MvPolynomial σ R} {k l : ℕ} (h : f * X j ^ l = g * X i ^ k) :
-    ∃ w : MvPolynomial σ R, f = X i ^ k * w ∧ g = X j ^ l * w := by
+    {f g : MvPolynomial σ R} {k l : ℕ} (h : f * _root_.MvPolynomial.X j ^ l = g * _root_.MvPolynomial.X i ^ k) :
+    ∃ w : MvPolynomial σ R, f = _root_.MvPolynomial.X i ^ k * w ∧ g = _root_.MvPolynomial.X j ^ l * w := by
   obtain ⟨w, hw⟩ := X_pow_dvd_of_mul_X_pow_eq_mul_X_pow hij h
   refine ⟨w, hw, X_pow_mul_left_injective i k ?_⟩
-  change (X i : MvPolynomial σ R) ^ k * g = X i ^ k * (X j ^ l * w)
-  rw [mul_comm ((X i : MvPolynomial σ R) ^ k) g, ← h, hw, mul_assoc,
-    mul_comm w ((X j : MvPolynomial σ R) ^ l)]
+  change (_root_.MvPolynomial.X i : MvPolynomial σ R) ^ k * g = _root_.MvPolynomial.X i ^ k * (_root_.MvPolynomial.X j ^ l * w)
+  rw [mul_comm ((_root_.MvPolynomial.X i : MvPolynomial σ R) ^ k) g, ← h, hw, mul_assoc,
+    mul_comm w ((_root_.MvPolynomial.X j : MvPolynomial σ R) ^ l)]
 
 /-- The companion divisibility of `MvPolynomial.X_pow_dvd_of_mul_X_pow_eq_mul_X_pow`: the
 right-hand numerator is divisible by the left-hand denominator. -/
 theorem X_pow_dvd_of_mul_X_pow_eq_mul_X_pow' {i j : σ} (hij : i ≠ j)
-    {f g : MvPolynomial σ R} {k l : ℕ} (h : f * X j ^ l = g * X i ^ k) :
-    (X j : MvPolynomial σ R) ^ l ∣ g :=
+    {f g : MvPolynomial σ R} {k l : ℕ} (h : f * _root_.MvPolynomial.X j ^ l = g * _root_.MvPolynomial.X i ^ k) :
+    (_root_.MvPolynomial.X j : MvPolynomial σ R) ^ l ∣ g :=
   let ⟨w, _, hg⟩ := exists_eq_mul_X_pow_of_mul_X_pow_eq_mul_X_pow hij h
   ⟨w, hg⟩
 
 end MvPolynomial
 
 end
+end Stacks

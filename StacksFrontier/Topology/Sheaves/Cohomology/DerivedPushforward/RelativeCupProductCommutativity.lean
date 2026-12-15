@@ -164,7 +164,7 @@ bifunctor the relative cup product is stated over. -/
 def derivedBraiding (Z : RingedSpace.{u, u})
     [HasSheafify (Opens.grothendieckTopology Z.carrier) AddCommGrpCat.{u}]
     [(Opens.grothendieckTopology Z.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}]
-    (G G' : DerivedCategory (Mod Z.sheaf)) :
+    (G G' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) :
     (Functor.uncurry.obj
         (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Z.sheaf)).obj (G, G') ⟶
       (Functor.uncurry.obj
@@ -178,7 +178,7 @@ structure of Stacks 0FPB whose tensor product is the derived tensor product. -/
 theorem derivedBraiding_eq (Z : RingedSpace.{u, u})
     [HasSheafify (Opens.grothendieckTopology Z.carrier) AddCommGrpCat.{u}]
     [(Opens.grothendieckTopology Z.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}]
-    (G G' : DerivedCategory (Mod Z.sheaf)) :
+    (G G' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)) :
     letI := canonicalDerivedMonoidal Z.sheaf
     letI := canonicalDerivedSymmetric Z.sheaf
     derivedBraiding Z G G' = (β_ G G').hom :=
@@ -188,7 +188,7 @@ theorem derivedBraiding_eq (Z : RingedSpace.{u, u})
 theorem derivedBraiding_naturality (Z : RingedSpace.{u, u})
     [HasSheafify (Opens.grothendieckTopology Z.carrier) AddCommGrpCat.{u}]
     [(Opens.grothendieckTopology Z.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}]
-    {G G' H H' : DerivedCategory (Mod Z.sheaf)} (g : G ⟶ H) (g' : G' ⟶ H') :
+    {G G' H H' : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Z.sheaf)} (g : G ⟶ H) (g' : G' ⟶ H') :
     (Functor.uncurry.obj
           (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Z.sheaf)).map
         (g ×ₘ g') ≫ derivedBraiding Z H H' =
@@ -205,7 +205,7 @@ commutativity constraints** of `D(𝒪_Y)` and `D(𝒪_X)`: `Lf^*` carries the c
 constraint of Stacks 0FPB on `D(𝒪_Y)` to the one on `D(𝒪_X)` through the comparison.  It is
 proved by `pullbackTensorComparisonBraided`. -/
 def PullbackTensorComparisonBraided : Prop :=
-  ∀ M N : DerivedCategory (Mod Y.sheaf),
+  ∀ M N : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod Y.sheaf),
     (derivedPullback f).map (derivedBraiding Y M N) ≫
         (Stacks.Cohomology.DerivedProjectionFormula.pullbackTensorComparison f).app (N, M) =
       (Stacks.Cohomology.DerivedProjectionFormula.pullbackTensorComparison f).app (M, N) ≫
@@ -239,7 +239,7 @@ Stacks 079U with those constraints is `pullbackTensorComparisonBraided`. -/
 commutativity square of the relative cup product commutes.  The commutativity constraints are \
 derivedBraiding of Stacks 0FPB, and their compatibility with the Stacks 079U comparison is \
 pullbackTensorComparisonBraided"]
-theorem relativeCupProduct_braiding (K L : DerivedCategory (Mod X.sheaf)) :
+theorem relativeCupProduct_braiding (K L : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod X.sheaf)) :
     derivedBraiding Y ((derivedPushforward f).obj K) ((derivedPushforward f).obj L) ≫
         relativeCupProduct f L K =
       relativeCupProduct f K L ≫ (derivedPushforward f).map (derivedBraiding X K L) :=

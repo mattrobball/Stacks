@@ -119,7 +119,7 @@ is reduced. -/
 @[stacks 034N "Stated with Mathlib's `Algebra.IsGeometricallyReduced` in place of the source's
   Definition 030S, the two being equivalent by Lemma 030V; as an instance, since both hypotheses
   are classes."]
-public instance Algebra.IsGeometricallyReduced.isReduced_tensorProduct
+public instance _root_.Stacks.Algebra.IsGeometricallyReduced.isReduced_tensorProduct
     (k R S : Type*) [Field k] [CommRing R] [Algebra k R] [IsReduced R]
     [CommRing S] [Algebra k S] [Algebra.IsGeometricallyReduced k S] :
     IsReduced (R ⊗[k] S) := Stacks.GeometricallyReduced.TensorReduced.solution k R S
@@ -131,22 +131,22 @@ public instance Algebra.IsGeometricallyReduced.isReduced_tensorProduct
   reduced, stated with Mathlib's `Algebra.IsGeometricallyReduced` (equivalent to the source's
   Definition 030S by Lemma 030V); the source's form, reducedness of `K ⊗[k] S` for every field
   extension `K/k`, is `PerfectField.isReduced_tensorProduct_field`."]
-public theorem Algebra.IsGeometricallyReduced.of_perfectField (k S : Type*) [Field k]
+public theorem _root_.Stacks.Algebra.IsGeometricallyReduced.of_perfectField (k S : Type*) [Field k]
     [PerfectField k] [CommRing S] [Algebra k S] [IsReduced S] :
     Algebra.IsGeometricallyReduced k S := by
   have : IsPerfectClosure (algebraMap k k) (ringExpChar k) :=
     IsPRadical.of_id (K := k) (p := ringExpChar k)
-  refine ((Algebra.isGeometricallyReduced_tfae k (ringExpChar k) S k
+  refine ((Stacks.Algebra.isGeometricallyReduced_tfae k (ringExpChar k) S k
     (AlgebraicClosure k)).out 3 6).mp ?_
   exact isReduced_of_injective (Algebra.TensorProduct.lid k S) (AlgEquiv.injective _)
 
 /-- Over a perfect field `k`, the tensor product of two reduced `k`-algebras is reduced. -/
 @[stacks 00I4 "Clause (2): over a perfect field `k` the tensor product `R ⊗[k] S` of two reduced
   `k`-algebras is reduced."]
-public theorem PerfectField.isReduced_tensorProduct (k R S : Type*) [Field k] [PerfectField k]
+public theorem _root_.Stacks.PerfectField.isReduced_tensorProduct (k R S : Type*) [Field k] [PerfectField k]
     [CommRing R] [Algebra k R] [IsReduced R] [CommRing S] [Algebra k S] [IsReduced S] :
     IsReduced (R ⊗[k] S) :=
-  have := Algebra.IsGeometricallyReduced.of_perfectField k S
+  have := Stacks.Algebra.IsGeometricallyReduced.of_perfectField k S
   inferInstance
 
 /-- Over a perfect field `k`, a reduced `k`-algebra `S` is geometrically reduced in the sense of
@@ -154,10 +154,10 @@ Definition 030S: `K ⊗[k] S` is reduced for every field extension `K/k`. -/
 @[stacks 00I4 "Clause (1) in the source's Definition 030S of geometric reducedness: over a perfect
   field `k`, for a reduced `k`-algebra `S`, the ring `K ⊗[k] S` is reduced for every field extension
   `K/k`."]
-public theorem PerfectField.isReduced_tensorProduct_field (k S : Type*) [Field k] [PerfectField k]
+public theorem _root_.Stacks.PerfectField.isReduced_tensorProduct_field (k S : Type*) [Field k] [PerfectField k]
     [CommRing S] [Algebra k S] [IsReduced S] (K : Type*) [Field K] [Algebra k K] :
     IsReduced (K ⊗[k] S) :=
-  PerfectField.isReduced_tensorProduct k K S
+  Stacks.PerfectField.isReduced_tensorProduct k K S
 
 end
 
@@ -188,7 +188,7 @@ private theorem isGeometricallyReduced_of_essFiniteType (F K : Type*) [Field F] 
   exact Algebra.FormallyUnramified.isReduced_of_field (AlgebraicClosure F) _
 
 /-- A separable algebraic extension is geometrically reduced. -/
-public theorem _root_.Algebra.IsGeometricallyReduced.of_isSeparable (F K : Type*) [Field F]
+public theorem _root_.Stacks.Algebra.IsGeometricallyReduced.of_isSeparable (F K : Type*) [Field F]
     [Field K] [Algebra F K] [Algebra.IsSeparable F K] : Algebra.IsGeometricallyReduced F K :=
   Stacks.FormallySmooth.SeparableTFAE.isGeometricallyReduced_of_forall_essFiniteType F K fun K' =>
     isGeometricallyReduced_of_essFiniteType F K'
@@ -235,7 +235,7 @@ is either separable or separably generated. Then `K ⊗[k] S` is reduced. -/
   ega "0 23.1.7" "partial",
   ega "IV 4.3.5" "more general",
   ega "IV 4.3.6" "special case"]
-public theorem Algebra.isReduced_tensorProduct_of_isTranscendentalSeparable_or_isSeparablyGenerated
+public theorem _root_.Stacks.Algebra.isReduced_tensorProduct_of_isTranscendentalSeparable_or_isSeparablyGenerated
     {k K S : Type*} [Field k] [Field K] [Algebra k K] [CommRing S] [Algebra k S] [IsReduced S]
     (hK : Algebra.IsTranscendentalSeparable k K ∨ Algebra.IsSeparablyGenerated k K) :
     IsReduced (K ⊗[k] S) := Stacks.GeometricallyReduced.Separability.solution hK

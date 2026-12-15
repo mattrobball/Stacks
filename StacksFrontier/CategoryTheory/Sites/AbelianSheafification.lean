@@ -62,7 +62,7 @@ The braiding on a composite of functors obtained from instance search and the on
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
-open CategoryTheory.Sites CategoryTheory.Sites.AbelianSheaf Opposite
+open _root_.Stacks.CategoryTheory.Sites _root_.Stacks.CategoryTheory.Sites.AbelianSheaf Opposite
 
 universe u v w u' v'
 

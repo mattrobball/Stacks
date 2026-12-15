@@ -104,9 +104,9 @@ theorem exists_small_isColimit_finite_finitePresentation (X : Scheme.{u}) [Compa
   have : Nonempty P.indexType := P.indexNonempty
   have : IsDirected P.indexType (· ≤ ·) := P.indexDirected
   have : Small.{u} P.indexType := small_indexType_finiteLimitPresentationOfIsFinite Y.obj.hom
-  have : IsConnected P.indexTypeᵒᵖ := IsCofiltered.isConnected _
-  let D : P.indexTypeᵒᵖ ⥤ AffineOver X :=
-    (IsAffineHomOver X).lift
+  have : CategoryTheory.IsConnected P.indexTypeᵒᵖ := IsCofiltered.isConnected _
+  let D : P.indexTypeᵒᵖ ⥤ AlgebraicGeometry.AffineOver X :=
+    (AlgebraicGeometry.IsAffineHomOver X).lift
       (Over.lift P.diagram P.structureMap)
       (fun i => (P.stageFinite i).toIsAffineHom)
   let p (i : P.indexTypeᵒᵖ) : Y ⟶ D.obj i :=
@@ -118,7 +118,7 @@ theorem exists_small_isColimit_finite_finitePresentation (X : Scheme.{u}) [Compa
   let c : Cone D := Cone.mk Y
     { app := p
       naturality := fun _ _ g => by simpa using (hp g).symm }
-  have hcOver : IsLimit ((IsAffineHomOver X).ι.mapCone c) :=
+  have hcOver : IsLimit ((AlgebraicGeometry.IsAffineHomOver X).ι.mapCone c) :=
     Over.isLimitLiftCone P.diagram P.structureMap (Cone.mk Y.obj.left P.limitCone) Y.obj.hom
       (fun i => (P.compatible i).symm) P.isLimit
   let i : (IsQuasicoherentAlgebra X).ι.obj ((E.equivalence X).functor.obj (.op c.pt)) ⟶ A :=

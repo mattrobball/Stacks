@@ -36,7 +36,7 @@ All names are in the namespace `Stacks.EtaleCohomology`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.SmallEtale Stacks.Frobenius
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.Frobenius
 
 universe u
 
@@ -58,11 +58,11 @@ private theorem det_ne_zero_of_isUnit {R M : Type*} [CommRing R] [Nontrivial R] 
 theorem residueDegree_id_spec (κ : Type u) [Field κ] (x : Spec (.of κ)) :
     residueDegree (𝟙 (Spec (.of κ))) x = 1 := by
   let : Algebra κ ((Spec (.of κ)).residueField x) :=
-    (fieldToResidue (𝟙 (Spec (.of κ))) x).hom.toAlgebra
+    (AlgebraicGeometry.fieldToResidue (𝟙 (Spec (.of κ))) x).hom.toAlgebra
   have hx := isClosed_singleton_spec κ x
   have hsurj : Function.Surjective (algebraMap κ ((Spec (.of κ)).residueField x)) := by
     have h := fieldToResidue_eq_appLE_comp_evaluation (𝟙 (Spec (.of κ))) (U := ⊤) le_top x trivial
-    change Function.Surjective (fieldToResidue (𝟙 (Spec (.of κ))) x).hom
+    change Function.Surjective (AlgebraicGeometry.fieldToResidue (𝟙 (Spec (.of κ))) x).hom
     have hid : Function.Bijective (Scheme.Hom.appLE (𝟙 (Spec (.of κ))) ⊤ ⊤ le_top).hom := by
       have : Scheme.Hom.appLE (𝟙 (Spec (.of κ))) ⊤ ⊤ le_top = 𝟙 _ := by
         simp [Scheme.Hom.appLE]
@@ -78,26 +78,26 @@ theorem residueDegree_id_spec (κ : Type u) [Field κ] (x : Spec (.of κ)) :
   have := residueDegree_pos (𝟙 (Spec (.of κ))) x hx
   omega
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [Fact ℓ.Prime] {W : B.Scheme} [IsNoetherian W.obj]
+  [Fact ℓ.Prime] {W : B.Scheme} [AlgebraicGeometry.IsNoetherian W.obj]
 
 /-- **`Hⁱ_c(X_k̄, F ⊗ ℚ_ℓ)` is finite dimensional for `X` finite étale over `k`.** -/
 @[sga "4½ Rapport 2.10" "special case"]
 theorem LAdicSheaf.finiteDimensional_rationalGeometricCompactlySupportedCohomology_of_etale
-    (X : B.Scheme) [IsNoetherian X.obj] {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶
+    (X : B.Scheme) [AlgebraicGeometry.IsNoetherian X.obj] {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶
         Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [Etale f] [IsFinite f]
-    (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
     [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
     (F : LAdicSheaf.{u, u + 1} B X ℓ) (i : ℤ) :
     FiniteDimensional ℚ_[ℓ]
@@ -109,7 +109,7 @@ theorem LAdicSheaf.finiteDimensional_rationalGeometricCompactlySupportedCohomolo
 /-- The canonical morphism `Spec κ(w) ⟶ W` of the big étale site, for a point `w` of `W` with
 finite residue field. -/
 abbrev residueFieldPointHom (w : W.obj) [Finite (W.obj.residueField w)] :
-    BigEtaleSite.specField B W (W.obj.residueField w) ⟶ W :=
+    AlgebraicGeometry.BigEtaleSite.specField B W (W.obj.residueField w) ⟶ W :=
   ObjectProperty.homMk (W.obj.fromSpecResidueField w)
 
 /-- **The geometric Frobenius at a point `w` with finite residue field `κ` is the geometric
@@ -122,24 +122,24 @@ theorem LAdicSheaf.charpoly_rationalStalkFrobenius_eq_residueField (M : LAdicShe
     (p n : ℕ) [Fact p.Prime] [CharP (W.obj.residueField w) p]
     (hcard : Fintype.card (W.obj.residueField w) = p ^ n)
     [FiniteDimensional ℚ_[ℓ] (LAdicSheaf.rationalGeometricCompactlySupportedCohomology
-      (k := W.obj.residueField w) B (BigEtaleSite.specField B W (W.obj.residueField w)) ℓ (𝟙 _)
-      (CompactificationOf.ofProper (𝟙 _)) kbar
+      (k := W.obj.residueField w) B (AlgebraicGeometry.BigEtaleSite.specField B W (W.obj.residueField w)) ℓ (𝟙 _)
+      (AlgebraicGeometry.CompactificationOf.ofProper (𝟙 _)) kbar
       (LAdicSheaf.inverseImage (residueFieldPointHom B w) M) 0)] :
     (LAdicSheaf.rationalStalkFrobenius B W ℓ M w hw).charpoly =
       (LAdicSheaf.rationalGeometricCompactlySupportedFrobenius (k := W.obj.residueField w) B
-        (BigEtaleSite.specField B W (W.obj.residueField w)) ℓ (𝟙 _)
-        (CompactificationOf.ofProper (𝟙 _)) kbar p n hcard
+        (AlgebraicGeometry.BigEtaleSite.specField B W (W.obj.residueField w)) ℓ (𝟙 _)
+        (AlgebraicGeometry.CompactificationOf.ofProper (𝟙 _)) kbar p n hcard
         (LAdicSheaf.inverseImage (residueFieldPointHom B w) M) 0).hom.charpoly := by
-  let P := BigEtaleSite.specField B W (W.obj.residueField w)
+  let P := AlgebraicGeometry.BigEtaleSite.specField B W (W.obj.residueField w)
   let i := residueFieldPointHom B w
   let : Fintype (closedPoints P.obj) := Fintype.ofFinite _
   let x₀ : closedPoints P.obj := ⟨default, isClosed_singleton_spec _ _⟩
   have h := LAdicSheaf.charPowerSeries_rationalGeometricCompactlySupportedFrobenius_eq_prod B P ℓ
-    (𝟙 _) (CompactificationOf.ofProper (𝟙 _)) kbar p n hcard (LAdicSheaf.inverseImage i M)
+    (𝟙 _) (AlgebraicGeometry.CompactificationOf.ofProper (𝟙 _)) kbar p n hcard (LAdicSheaf.inverseImage i M)
   rw [Fintype.prod_subsingleton _ x₀, residueDegree_id_spec] at h
   have : Finite (P.obj.residueField x₀.val) := finite_residueField (𝟙 _) x₀.val x₀.property
   let π := LAdicSheaf.rationalGeometricCompactlySupportedFrobenius (k := W.obj.residueField w) B P ℓ
-    (𝟙 _) (CompactificationOf.ofProper (𝟙 _)) kbar p n hcard (LAdicSheaf.inverseImage i M) 0
+    (𝟙 _) (AlgebraicGeometry.CompactificationOf.ofProper (𝟙 _)) kbar p n hcard (LAdicSheaf.inverseImage i M) 0
   have hπ : LinearMap.det π.hom ≠ 0 :=
     det_ne_zero_of_isUnit ((Module.End.isUnit_iff _).2 (ConcreteCategory.bijective_of_isIso π))
   have hσ : LinearMap.det (LAdicSheaf.rationalStalkFrobenius B P ℓ (LAdicSheaf.inverseImage i M)

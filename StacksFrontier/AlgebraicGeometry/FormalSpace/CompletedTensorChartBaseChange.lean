@@ -60,16 +60,18 @@ class is therefore required here to consist of weakly admissible rings, `hCwa`; 
 * [Stacks Project, Tag 0AIC](https://stacks.math.columbia.edu/tag/0AIC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section
 
@@ -157,7 +159,7 @@ theorem isChartBaseChangeOf_pullback_snd_of_chartPresentations
       (formalSpectrumMap h₀ c₁) (formalSpectrumMap h₀ c) :=
     (IsPullback.of_hasPullback tX tZ).of_iso (Iso.refl _) eUX eW eV (by simp)
       (by simp) (by simp [hsq1]) (by simp [hsq2])
-  set epres : pullback (formalSpectrumMap h₀ c₁) (formalSpectrumMap h₀ c) ≅ formalSpectrum E :=
+  set epres : Limits.pullback (formalSpectrumMap h₀ c₁) (formalSpectrumMap h₀ c) ≅ formalSpectrum E :=
     hpb.isoPullback.symm ≪≫ eP with hepres
   obtain ⟨ε, hεc, hεsc, hcompat⟩ :=
     exists_continuous_ringEquiv_completedTensorProduct_pullback
@@ -216,9 +218,9 @@ theorem isChartBaseChangeOf_chartPullback
     {J : Type (u + 1)} (V : J → FppfSheaf B S hS) (v : ∀ j, V j ⟶ Y)
     (hV : IsAffineEtaleCover B S hS V v)
     {I : J → Type (u + 1)} (U : ∀ j, I j → FppfSheaf B S hS)
-    (a : ∀ j i, U j i ⟶ pullback (v j) f) (hU : ∀ j, IsAffineEtaleCover B S hS (U j) (a j))
+    (a : ∀ j i, U j i ⟶ Limits.pullback (v j) f) (hU : ∀ j, IsAffineEtaleCover B S hS (U j) (a j))
     {K : J → Type (u + 1)} (W : ∀ j, K j → FppfSheaf B S hS)
-    (b : ∀ j k, W j k ⟶ pullback (v j) g) (hW : ∀ j, IsAffineEtaleCover B S hS (W j) (b j))
+    (b : ∀ j k, W j k ⟶ Limits.pullback (v j) g) (hW : ∀ j, IsAffineEtaleCover B S hS (W j) (b j))
     (hVch : ∀ j, IsChartOfClass B S hS C (V j))
     (hUch : ∀ j i, IsChartOfClass B S hS C (U j i))
     (j : J) (i : I j) (k : K j) :
@@ -250,9 +252,9 @@ theorem hasBaseChangeCoverOverPullbackSnd_of_chartPresentations
     {J : Type (u + 1)} (V : J → FppfSheaf B S hS) (v : ∀ j, V j ⟶ Y)
     (hV : IsAffineEtaleCover B S hS V v)
     {I : J → Type (u + 1)} (U : ∀ j, I j → FppfSheaf B S hS)
-    (a : ∀ j i, U j i ⟶ pullback (v j) f) (hU : ∀ j, IsAffineEtaleCover B S hS (U j) (a j))
+    (a : ∀ j i, U j i ⟶ Limits.pullback (v j) f) (hU : ∀ j, IsAffineEtaleCover B S hS (U j) (a j))
     {K : J → Type (u + 1)} (W : ∀ j, K j → FppfSheaf B S hS)
-    (b : ∀ j k, W j k ⟶ pullback (v j) g) (hW : ∀ j, IsAffineEtaleCover B S hS (W j) (b j))
+    (b : ∀ j k, W j k ⟶ Limits.pullback (v j) g) (hW : ∀ j, IsAffineEtaleCover B S hS (W j) (b j))
     (hVch : ∀ j, IsChartOfClass B S hS C (V j))
     (hUch : ∀ j i, IsChartOfClass B S hS C (U j i)) :
     HasBaseChangeCoverOverPullbackSndOn B S hS C f g :=
@@ -282,9 +284,9 @@ theorem hasPropertyAfterSourceCover_pullback_snd_countablyIndexed_of_charts
     {J : Type (u + 1)} (V : J → FppfSheaf B S hS) (v : ∀ j, V j ⟶ Y)
     (hV : IsAffineEtaleCover B S hS V v)
     {I : J → Type (u + 1)} (U : ∀ j, I j → FppfSheaf B S hS)
-    (a : ∀ j i, U j i ⟶ pullback (v j) f) (hU : ∀ j, IsAffineEtaleCover B S hS (U j) (a j))
+    (a : ∀ j i, U j i ⟶ Limits.pullback (v j) f) (hU : ∀ j, IsAffineEtaleCover B S hS (U j) (a j))
     {K : J → Type (u + 1)} (W : ∀ j, K j → FppfSheaf B S hS)
-    (b : ∀ j k, W j k ⟶ pullback (v j) g) (hW : ∀ j, IsAffineEtaleCover B S hS (W j) (b j))
+    (b : ∀ j k, W j k ⟶ Limits.pullback (v j) g) (hW : ∀ j, IsAffineEtaleCover B S hS (W j) (b j))
     (hVch : ∀ j, IsChartOfClass B S hS TopologicalRing.IsCountablyWeaklyAdmissible (V j))
     (hUch : ∀ j i, IsChartOfClass B S hS TopologicalRing.IsCountablyWeaklyAdmissible (U j i))
     (hf : HasPropertyOnEveryAffineEtaleDiagram B S hS
@@ -313,9 +315,9 @@ theorem hasPropertyOnEveryAffineEtaleDiagram_pullback_snd_adicStar_of_charts
     {J : Type (u + 1)} (V : J → FppfSheaf B S hS) (v : ∀ j, V j ⟶ Y)
     (hV : IsAffineEtaleCover B S hS V v)
     {I : J → Type (u + 1)} (U : ∀ j, I j → FppfSheaf B S hS)
-    (a : ∀ j i, U j i ⟶ pullback (v j) f) (hU : ∀ j, IsAffineEtaleCover B S hS (U j) (a j))
+    (a : ∀ j i, U j i ⟶ Limits.pullback (v j) f) (hU : ∀ j, IsAffineEtaleCover B S hS (U j) (a j))
     {K : J → Type (u + 1)} (W : ∀ j, K j → FppfSheaf B S hS)
-    (b : ∀ j k, W j k ⟶ pullback (v j) g) (hW : ∀ j, IsAffineEtaleCover B S hS (W j) (b j))
+    (b : ∀ j k, W j k ⟶ Limits.pullback (v j) g) (hW : ∀ j, IsAffineEtaleCover B S hS (W j) (b j))
     (hVch : ∀ j, IsChartOfClass B S hS TopologicalRing.IsAdicStar (V j))
     (hUch : ∀ j i, IsChartOfClass B S hS TopologicalRing.IsAdicStar (U j i))
     (hf : HasPropertyOnEveryAffineEtaleDiagram B S hS TopologicalRing.IsAdicStar P f) :
@@ -347,9 +349,9 @@ theorem hasPropertyOnEveryAffineEtaleDiagram_pullback_snd_of_charts_stableBaseCh
     {J : Type (u + 1)} (V : J → FppfSheaf B S hS) (v : ∀ j, V j ⟶ Y)
     (hV : IsAffineEtaleCover B S hS V v)
     {I : J → Type (u + 1)} (U : ∀ j, I j → FppfSheaf B S hS)
-    (a : ∀ j i, U j i ⟶ pullback (v j) f) (hU : ∀ j, IsAffineEtaleCover B S hS (U j) (a j))
+    (a : ∀ j i, U j i ⟶ Limits.pullback (v j) f) (hU : ∀ j, IsAffineEtaleCover B S hS (U j) (a j))
     {K : J → Type (u + 1)} (W : ∀ j, K j → FppfSheaf B S hS)
-    (b : ∀ j k, W j k ⟶ pullback (v j) g) (hW : ∀ j, IsAffineEtaleCover B S hS (W j) (b j))
+    (b : ∀ j k, W j k ⟶ Limits.pullback (v j) g) (hW : ∀ j, IsAffineEtaleCover B S hS (W j) (b j))
     (hVch : ∀ j, IsChartOfClass B S hS TopologicalRing.IsAdicStar (V j))
     (hUch : ∀ j i, IsChartOfClass B S hS TopologicalRing.IsAdicStar (U j i))
     (hf : HasPropertyOnEveryAffineEtaleDiagram B S hS TopologicalRing.IsAdicStar P f) :
@@ -366,3 +368,4 @@ end
 
 end AlgebraicGeometry.FormalSpace
 end
+end Stacks

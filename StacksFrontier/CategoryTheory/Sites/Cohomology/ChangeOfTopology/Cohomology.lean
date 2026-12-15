@@ -239,7 +239,7 @@ private lemma comparisonValue_naturality (i : ℕ) {F F' : A} (f : F ⟶ F')
   have : ∀ i, Injective (((T.mapHomologicalComplex (.up ℕ)).obj I'.cocomplex).X i) :=
     fun i => T.injective_obj _
   have h : Homotopy (b ≫ φ') (φ ≫ (T.mapHomologicalComplex _).map a) := by
-    refine InjectiveResolution.descHomotopy' _ _ (InjectiveResolution.ι_comp_ext _ _ ?_)
+    refine CategoryTheory.InjectiveResolution.descHomotopy' _ _ (CategoryTheory.InjectiveResolution.ι_comp_ext _ _ ?_)
     dsimp
     rw (transparency := .default) [← Category.assoc, hb, Category.assoc, hφ',
       ← Category.assoc, hφ, ← T.map_comp, ← T.map_comp, ha]

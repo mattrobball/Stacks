@@ -27,52 +27,54 @@ base change of the inertia projection of `𝒳`. In particular, if `I_𝒳 ⟶ �
   same along an étale one.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section InertiaComparison
 
 variable {𝒳' 𝒳 : AlgebraicStacks.{u, w} B S hS} (h : 𝒳' ⟶ 𝒳)
-  (E : IsEquivalenceOver
-      (RelativeInertia.toBase 𝒳'.val.val.p)
-      (TwoFibreProductOver.structureFunctor (RelativeInertia.toBase 𝒳.val.val.p)
-        𝒳'.val.val.p 𝒳.val.val.p (RelativeInertia.π 𝒳.val.val.p)
-        (CatFiberedInGroupoids.homFunctor h.hom))
-      (inertiaPullbackComparison 𝒳'.val.val.p 𝒳.val.val.p
-        (CatFiberedInGroupoids.homFunctor h.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p h.hom)))
+  (E : CategoryTheory.IsEquivalenceOver
+      (CategoryTheory.RelativeInertia.toBase 𝒳'.val.val.p)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (CategoryTheory.RelativeInertia.toBase 𝒳.val.val.p)
+        𝒳'.val.val.p 𝒳.val.val.p (CategoryTheory.RelativeInertia.π 𝒳.val.val.p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor h.hom))
+      (CategoryTheory.inertiaPullbackComparison 𝒳'.val.val.p 𝒳.val.val.p
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor h.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p h.hom)))
 
 /-- The comparison `I_𝒳' ⟶ I_𝒳 ×_𝒳 𝒳'` of Stacks 06R5 for a 1-morphism of algebraic stacks whose
 comparison is an equivalence over the site, as a 1-morphism of categories fibred in groupoids
 into the canonical 2-fibre product. -/
 noncomputable def inertiaComparisonAlgebraicStacks :
     (inertiaAlgebraicStack B S hS 𝒳').val ⟶
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (inertiaProjectionAlgebraicStacks B S hS 𝒳).hom h.hom).pt :=
   Bicategory.InducedBicategory.mkHom
-    { toFunctor := inertiaPullbackComparison 𝒳'.val.val.p 𝒳.val.val.p h.hom.hom.toFunctor
+    { toFunctor := CategoryTheory.inertiaPullbackComparison 𝒳'.val.val.p 𝒳.val.val.p h.hom.hom.toFunctor
         h.hom.hom.w
       w := E.functor_over }
 
 /-- The inertia square of `h`, as a square of categories fibred in groupoids: the canonical
 2-fibre product square of `I_𝒳 ⟶ 𝒳 ⟵ 𝒳'` reindexed along the comparison of Stacks 06R5. -/
 noncomputable def inertiaComparisonCatSquare :
-    Bicategory.TwoCommSq (inertiaProjectionAlgebraicStacks B S hS 𝒳).hom h.hom :=
-  (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    CategoryTheory.Bicategory.TwoCommSq (inertiaProjectionAlgebraicStacks B S hS 𝒳).hom h.hom :=
+  (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
     (inertiaProjectionAlgebraicStacks B S hS 𝒳).hom h.hom).precompose
     (inertiaComparisonAlgebraicStacks B S hS h E)
 
 /-- **The inertia square of `h` in the 2-category of algebraic stacks**, with apex `I_𝒳'`, first
 leg `I_𝒳' ⟶ I_𝒳` and second leg the inertia projection of `𝒳'`. -/
 noncomputable def inertiaComparisonSquareAlgebraicStacks :
-    Bicategory.TwoCommSq (inertiaProjectionAlgebraicStacks B S hS 𝒳) h where
+    CategoryTheory.Bicategory.TwoCommSq (inertiaProjectionAlgebraicStacks B S hS 𝒳) h where
   pt := inertiaAlgebraicStack B S hS 𝒳'
   fst := Bicategory.InducedBicategory.mkHom (inertiaComparisonCatSquare B S hS h E).fst
   snd := Bicategory.InducedBicategory.mkHom (inertiaComparisonCatSquare B S hS h E).snd
@@ -88,11 +90,11 @@ theorem inertiaComparisonSquareAlgebraicStacks_snd :
 an equivalence over the site, the inertia square of `h` is a 2-fibre product: the inertia of `𝒳'`
 is the base change of the inertia of `𝒳` along `h`. -/
 noncomputable def isTwoFibreProduct_inertiaComparisonSquareAlgebraicStacks :
-    Bicategory.IsTwoFibreProduct (inertiaComparisonSquareAlgebraicStacks B S hS h E) :=
-  Bicategory.isTwoFibreProduct_of_underlying
-    (Bicategory.isTwoFibreProduct_of_isEquivalence_to
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
-      (Bicategory.TwoCommSq.PreHom.ofPrecompose _ _) E.isEquivalence)
+    CategoryTheory.Bicategory.IsTwoFibreProduct (inertiaComparisonSquareAlgebraicStacks B S hS h E) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying
+    (CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
+      (CategoryTheory.Bicategory.TwoCommSq.PreHom.ofPrecompose _ _) E.isEquivalence)
 
 end InertiaComparison
 
@@ -109,7 +111,7 @@ theorem isFinite_inertiaProjection_of_isUnramified_of_inducesIsomorphismAt
     hauto
   exact AlgebraicStacks.isFinite_baseChange B S hS h (inertiaProjectionAlgebraicStacks B S hS 𝒳)
     (inertiaComparisonSquareAlgebraicStacks B S hS h E).swap
-    (Bicategory.isTwoFibreProduct_swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
       (isTwoFibreProduct_inertiaComparisonSquareAlgebraicStacks B S hS h E)) hI
 
 /-- **Finite inertia along an étale stabilizer preserving 1-morphism.** Let `h : 𝒳' ⟶ 𝒳` be
@@ -127,3 +129,4 @@ theorem isFinite_inertiaProjection_of_isEtale_of_inducesIsomorphismAt
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

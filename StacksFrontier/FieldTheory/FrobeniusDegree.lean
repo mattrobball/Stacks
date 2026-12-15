@@ -27,6 +27,7 @@ raised to the number of elements of a `p`-basis.
 * [Stacks Project, Tag 07P2](https://stacks.math.columbia.edu/tag/07P2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-- For a formally smooth, essentially finitely generated extension of fields of characteristic
@@ -60,3 +61,4 @@ theorem finrank_compositumFrobenius_eq_pow_trdeg
     (Module.finrank_eq_card_basis bdiff).symm, hdim]
 
 end
+end Stacks

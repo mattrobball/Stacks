@@ -43,17 +43,19 @@ coverings.
 * [Stacks Project, Tag 0CZJ](https://stacks.math.columbia.edu/tag/0CZJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Proper support descends along a flat one-member fppf covering of the base.** In a cartesian
 square of algebraic spaces over `S` whose right vertical morphism `f : X ⟶ Y` is locally of finite
@@ -65,7 +67,7 @@ theorem hasProperSupport_of_isPullback_of_mem_fppf {X' X Y' Y : AlgebraicSpaces 
     (sq : IsPullback g' f' f g) (hf : IsLocallyOfFiniteType B S hS f.hom)
     (hcov : Presieve.singleton g ∈ (Topology.fppf.precoverage.{u, v} B S hS).coverings Y)
     (hg : IsFlat B S hS g.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hqc : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hqc : (SheafOfModules.IsQuasicoherentOnSite F))
     (hft : SheafOfModules.IsFiniteTypeOnSite F)
     (hF' : HasProperSupport B S hS X'.property Y'.property f'.hom
       ((isLocallyOfFiniteType_isStableUnderBaseChange B S hS).of_isPullback sq hf)
@@ -103,7 +105,7 @@ theorem hasProperSupport_of_isPullback_of_mem_fppf {X' X Y' Y : AlgebraicSpaces 
       (ObjectProperty.homMk (Z'.ι ≫ f'.hom) : ZA' ⟶ Y')
       (ObjectProperty.homMk (Z.ι ≫ f.hom) : ZA ⟶ Y) g :=
     IsPullback.of_map_of_faithful (ObjectProperty.ι _)
-      ((Subfunctor.isPullback_preimage g'.hom Z).paste_vert
+      ((CategoryTheory.Subfunctor.isPullback_preimage g'.hom Z).paste_vert
         (AlgebraicSpaces.isPullback_hom B S hS sq))
   change properProperty B S hS (ObjectProperty.homMk (Z.ι ≫ f.hom) : ZA ⟶ Y)
   refine MorphismProperty.IsLocalAtTarget.of_forall_pullbackSnd
@@ -118,3 +120,4 @@ theorem hasProperSupport_of_isPullback_of_mem_fppf {X' X Y' Y : AlgebraicSpaces 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

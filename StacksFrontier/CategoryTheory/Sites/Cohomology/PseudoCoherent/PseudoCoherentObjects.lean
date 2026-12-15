@@ -56,9 +56,10 @@ them available to instance search inside the statements.
 * [Stacks Project, Tag 08FT](https://stacks.math.columbia.edu/tag/08FT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w m d
 
@@ -122,3 +123,4 @@ noncomputable def IsPseudoCoherent
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

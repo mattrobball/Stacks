@@ -53,11 +53,13 @@ module *is* the internal hom. The first identity is therefore the construction o
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe t a m s v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -302,3 +304,4 @@ def isInternalHomRestrictionObjOfTensor {M : DifferentialGradedModule.{t, a, m} 
 end DifferentialGradedModule
 
 end SheafOfModules
+end Stacks

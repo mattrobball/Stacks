@@ -70,10 +70,10 @@ locally quasi-compact space is a qc covering: a point `x` lies in the image of s
 is open, so `x` has a quasi-compact neighbourhood `K` inside that image, and `K` is the image of
 the quasi-compact set `fᵢ⁻¹(K)`. -/
 @[stacks 09WY "an open covering of an object of LC is a qc covering"]
-theorem IsQcCovering.of_isOpenEmbedding {ι : Type*} {X : ι → Type*} {Y : Type*}
+theorem _root_.Stacks.IsQcCovering.of_isOpenEmbedding {ι : Type*} {X : ι → Type*} {Y : Type*}
     [∀ i, TopologicalSpace (X i)] [TopologicalSpace Y] [LocallyCompactSpace Y]
     {f : ∀ i, X i → Y} (hf : ∀ i, IsOpenEmbedding (f i))
-    (hsurj : ∀ y, ∃ i, y ∈ Set.range (f i)) : IsQcCovering f := by
+    (hsurj : ∀ y, ∃ i, y ∈ Set.range (f i)) : Stacks.IsQcCovering f := by
   classical
   intro y
   obtain ⟨i, hi⟩ := hsurj y
@@ -89,10 +89,10 @@ theorem IsQcCovering.of_isOpenEmbedding {ι : Type*} {X : ι → Type*} {Y : Typ
 /-- **An open covering `X = ⋃ Uᵢ` gives a qc covering `{Uᵢ → X}`**, for a locally quasi-compact
 space `X`. -/
 @[stacks 09WY "an open covering of an object of LC is a qc covering"]
-theorem IsQcCovering.of_iSup_eq_top {ι : Type*} {X : Type*} [TopologicalSpace X]
+theorem _root_.Stacks.IsQcCovering.of_iSup_eq_top {ι : Type*} {X : Type*} [TopologicalSpace X]
     [LocallyCompactSpace X] (U : ι → TopologicalSpace.Opens X) (hU : iSup U = ⊤) :
-    IsQcCovering (fun i => (Subtype.val : U i → X)) :=
-  IsQcCovering.of_isOpenEmbedding (fun i => (U i).isOpen.isOpenEmbedding_subtypeVal)
+    Stacks.IsQcCovering (fun i => (Subtype.val : U i → X)) :=
+  Stacks.IsQcCovering.of_isOpenEmbedding (fun i => (U i).isOpen.isOpenEmbedding_subtypeVal)
     fun x => by
       obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.1 (hU.symm ▸ trivial : x ∈ iSup U)
       exact ⟨i, ⟨x, hi⟩, rfl⟩

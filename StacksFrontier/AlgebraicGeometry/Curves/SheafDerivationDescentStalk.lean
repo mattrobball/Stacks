@@ -122,17 +122,17 @@ The injectivity hypothesis is discharged by
 `Stacks.Curves.app_normalization_injective`. The remaining condition is exactly what
 `Stacks.Curves.mem_range_algebraMap_of_fixes` establishes at a node, once a vector field on
 `X^ν` is known to induce a derivation of that integral closure fixing the two branch points. -/
-theorem preserves_normalization_of_germ_mem_range [IsReduced X]
+theorem preserves_normalization_of_germ_mem_range [AlgebraicGeometry.IsReduced X]
     (hfin : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
-    (D' : SheafDerivationOf (Scheme.normalization X hfin ≫ hX))
+    (D' : SheafDerivationOf (AlgebraicGeometry.Scheme.normalization X hfin ≫ hX))
     (hgerm : ∀ (U : X.Opens) (s : Γ(X, U)) (x : X) (hx : x ∈ U),
       normalizationStalkAlgEquivIntegralClosureSelf X hfin x
-          (((Scheme.normalization X hfin).base _*
-            (Scheme.normalizationScheme X hfin).presheaf).germ U x hx
-            (D'.onSections (((Scheme.normalization X hfin).app U).hom s))) ∈
+          (((AlgebraicGeometry.Scheme.normalization X hfin).base _*
+            (AlgebraicGeometry.Scheme.normalizationScheme X hfin).presheaf).germ U x hx
+            (D'.onSections (((AlgebraicGeometry.Scheme.normalization X hfin).app U).hom s))) ∈
         Set.range (algebraMap (X.presheaf.stalk x)
           ↥(integralClosure (X.presheaf.stalk x) (FractionRing (X.presheaf.stalk x))))) :
-    Preserves (Scheme.normalization X hfin) D' := by
+    Preserves (AlgebraicGeometry.Scheme.normalization X hfin) D' := by
   refine preserves_of_germ_mem_range D' (app_normalization_injective X hfin) fun U s x hx => ?_
   let := NormalizationStalkAmbient.normalizationPushforwardStalkAlgebra X hfin x
   obtain ⟨a, ha⟩ := hgerm U s x hx

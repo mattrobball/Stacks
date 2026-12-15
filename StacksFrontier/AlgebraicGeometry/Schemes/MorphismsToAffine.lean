@@ -79,11 +79,13 @@ square `AlgebraicGeometry.LocallyRingedSpace.stalkMap_germ` and the locality of 
 * [Stacks Project, Tag 01HY](https://stacks.math.columbia.edu/tag/01HY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -95,29 +97,29 @@ noncomputable section
 the `Γ`-`Spec` adjunction for locally ringed spaces at `R`, read in `CommRingCat` rather than in
 its opposite. It is definitionally the inverse of `AlgebraicGeometry.Scheme.ΓSpecIso`. -/
 def specGlobalSections (R : CommRingCat.{u}) :
-    R ⟶ LocallyRingedSpace.Γ.obj (op (Spec.toLocallyRingedSpace.obj (op R))) :=
-  (ΓSpec.locallyRingedSpaceAdjunction.counit.app (op R)).unop
+    R ⟶ AlgebraicGeometry.LocallyRingedSpace.Γ.obj (op (AlgebraicGeometry.Spec.toLocallyRingedSpace.obj (op R))) :=
+  (AlgebraicGeometry.ΓSpec.locallyRingedSpaceAdjunction.counit.app (op R)).unop
 
 /-- `AlgebraicGeometry.specGlobalSections` is an isomorphism: it is the inverse of
 `AlgebraicGeometry.Scheme.ΓSpecIso`. -/
 instance isIso_specGlobalSections (R : CommRingCat.{u}) : IsIso (specGlobalSections R) := by
-  change IsIso (Scheme.ΓSpecIso R).inv
+  change IsIso (AlgebraicGeometry.Scheme.ΓSpecIso R).inv
   infer_instance
 
 /-- **Morphisms from a locally ringed space to `Spec R` are the ring maps out of `R`.** This is
 the hom-equivalence of `AlgebraicGeometry.ΓSpec.locallyRingedSpaceAdjunction` with the
 opposite-category bookkeeping discharged. -/
 @[ega "I 1.7.3" "more general"]
-def homEquivΓSpec (X : LocallyRingedSpace.{u}) (R : CommRingCat.{u}) :
-    (X ⟶ Spec.toLocallyRingedSpace.obj (op R)) ≃ (R ⟶ LocallyRingedSpace.Γ.obj (op X)) :=
-  (ΓSpec.locallyRingedSpaceAdjunction.homEquiv X (op R)).symm.trans (opEquiv _ _)
+def homEquivΓSpec (X : AlgebraicGeometry.LocallyRingedSpace.{u}) (R : CommRingCat.{u}) :
+    (X ⟶ AlgebraicGeometry.Spec.toLocallyRingedSpace.obj (op R)) ≃ (R ⟶ AlgebraicGeometry.LocallyRingedSpace.Γ.obj (op X)) :=
+  (AlgebraicGeometry.ΓSpec.locallyRingedSpaceAdjunction.homEquiv X (op R)).symm.trans (opEquiv _ _)
 
 /-- `AlgebraicGeometry.homEquivΓSpec` is taking global sections, after the canonical map from `R`
 to the global sections of `Spec R`. -/
-theorem homEquivΓSpec_apply (X : LocallyRingedSpace.{u}) (R : CommRingCat.{u})
-    (f : X ⟶ Spec.toLocallyRingedSpace.obj (op R)) :
-    homEquivΓSpec X R f = specGlobalSections R ≫ LocallyRingedSpace.Γ.map f.op := by
-  change ((ΓSpec.locallyRingedSpaceAdjunction.homEquiv X (op R)).symm f).unop = _
+theorem homEquivΓSpec_apply (X : AlgebraicGeometry.LocallyRingedSpace.{u}) (R : CommRingCat.{u})
+    (f : X ⟶ AlgebraicGeometry.Spec.toLocallyRingedSpace.obj (op R)) :
+    homEquivΓSpec X R f = specGlobalSections R ≫ AlgebraicGeometry.LocallyRingedSpace.Γ.map f.op := by
+  change ((AlgebraicGeometry.ΓSpec.locallyRingedSpaceAdjunction.homEquiv X (op R)).symm f).unop = _
   rw [Adjunction.homEquiv_counit]
   rfl
 
@@ -127,9 +129,9 @@ theorem homEquivΓSpec_apply (X : LocallyRingedSpace.{u}) (R : CommRingCat.{u})
 global sections is a bijection from the morphisms `X ⟶ Spec R` of locally ringed spaces onto the
 ring maps `Γ(Spec R, 𝒪) ⟶ Γ(X, 𝒪_X)`. -/
 @[ega "I 1.8.1", sga "3 I 4.3.3" "more general"]
-theorem bijective_Γ_map_op_spec (X : LocallyRingedSpace.{u}) (R : CommRingCat.{u}) :
-    Function.Bijective (fun f : X ⟶ Spec.toLocallyRingedSpace.obj (op R) =>
-      LocallyRingedSpace.Γ.map f.op) := by
+theorem bijective_Γ_map_op_spec (X : AlgebraicGeometry.LocallyRingedSpace.{u}) (R : CommRingCat.{u}) :
+    Function.Bijective (fun f : X ⟶ AlgebraicGeometry.Spec.toLocallyRingedSpace.obj (op R) =>
+      AlgebraicGeometry.LocallyRingedSpace.Γ.map f.op) := by
   refine (((isIso_iff_coyoneda_map_bijective _).1 (isIso_specGlobalSections R) _).of_comp_iff'
     _).1 ?_
   rw [show _ ∘ _ = ⇑(homEquivΓSpec X R) from funext fun f => (homEquivΓSpec_apply X R f).symm]
@@ -143,26 +145,26 @@ sending a morphism to the ring map it induces on global sections is bijective.
 
 The target is read as a locally ringed space, which is where the morphisms of the source live. -/
 @[stacks 01I1, ega "I 1.7.3" "more general"]
-theorem bijective_Γ_map_op_of_isAffine (X : LocallyRingedSpace.{u}) (Y : Scheme.{u}) [IsAffine Y] :
+theorem bijective_Γ_map_op_of_isAffine (X : AlgebraicGeometry.LocallyRingedSpace.{u}) (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine Y] :
     Function.Bijective (fun f : X ⟶ Y.toLocallyRingedSpace =>
-      LocallyRingedSpace.Γ.map f.op) := by
-  let u : Y.toLocallyRingedSpace ≅ Spec.toLocallyRingedSpace.obj (op Γ(Y, ⊤)) :=
-    Scheme.forgetToLocallyRingedSpace.mapIso Y.isoSpec
+      AlgebraicGeometry.LocallyRingedSpace.Γ.map f.op) := by
+  let u : Y.toLocallyRingedSpace ≅ AlgebraicGeometry.Spec.toLocallyRingedSpace.obj (op Γ(Y, ⊤)) :=
+    AlgebraicGeometry.Scheme.forgetToLocallyRingedSpace.mapIso Y.isoSpec
   have h1 := bijective_Γ_map_op_spec X Γ(Y, ⊤)
   have he : Function.Bijective (fun f : X ⟶ Y.toLocallyRingedSpace => f ≫ u.hom) := by
     refine ⟨fun a b hab => ?_, fun g => ⟨g ≫ u.inv, ?_⟩⟩
     · simpa using congrArg (fun k => k ≫ u.inv) hab
     · simp
-  have hpre := (isIso_iff_coyoneda_map_bijective (LocallyRingedSpace.Γ.map u.hom.op)).1
-    inferInstance (LocallyRingedSpace.Γ.obj (op X))
+  have hpre := (isIso_iff_coyoneda_map_bijective (AlgebraicGeometry.LocallyRingedSpace.Γ.map u.hom.op)).1
+    inferInstance (AlgebraicGeometry.LocallyRingedSpace.Γ.obj (op X))
   refine (hpre.of_comp_iff' _).1 ?_
-  have hEq : ((fun h : LocallyRingedSpace.Γ.obj (op Y.toLocallyRingedSpace) ⟶
-        LocallyRingedSpace.Γ.obj (op X) => LocallyRingedSpace.Γ.map u.hom.op ≫ h) ∘
-      (fun f : X ⟶ Y.toLocallyRingedSpace => LocallyRingedSpace.Γ.map f.op)) =
-      ((fun g : X ⟶ Spec.toLocallyRingedSpace.obj (op Γ(Y, ⊤)) =>
-        LocallyRingedSpace.Γ.map g.op) ∘ (fun f => f ≫ u.hom)) := by
+  have hEq : ((fun h : AlgebraicGeometry.LocallyRingedSpace.Γ.obj (op Y.toLocallyRingedSpace) ⟶
+        AlgebraicGeometry.LocallyRingedSpace.Γ.obj (op X) => AlgebraicGeometry.LocallyRingedSpace.Γ.map u.hom.op ≫ h) ∘
+      (fun f : X ⟶ Y.toLocallyRingedSpace => AlgebraicGeometry.LocallyRingedSpace.Γ.map f.op)) =
+      ((fun g : X ⟶ AlgebraicGeometry.Spec.toLocallyRingedSpace.obj (op Γ(Y, ⊤)) =>
+        AlgebraicGeometry.LocallyRingedSpace.Γ.map g.op) ∘ (fun f => f ≫ u.hom)) := by
     funext f
-    exact (LocallyRingedSpace.Γ.map_comp u.hom.op f.op).symm
+    exact (AlgebraicGeometry.LocallyRingedSpace.Γ.map_comp u.hom.op f.op).symm
   rw [hEq]
   exact h1.comp he
 
@@ -190,12 +192,12 @@ maximal ideal of the stalk. So the statement says that the prime of `Γ(Y, 𝒪_
 point `f x` is the preimage along `f^♯` of the prime attached to `x`, which is Stacks 01HY with
 the target left as an arbitrary locally ringed space rather than specialized to an affine
 scheme. -/
-theorem toΓSpecFun_base_apply {X Y : LocallyRingedSpace.{u}} (f : X ⟶ Y) (x : X) :
+theorem toΓSpecFun_base_apply {X Y : AlgebraicGeometry.LocallyRingedSpace.{u}} (f : X ⟶ Y) (x : X) :
     Y.toΓSpecFun (f.base x) =
-      PrimeSpectrum.comap (LocallyRingedSpace.Γ.map f.op).hom (X.toΓSpecFun x) :=
+      PrimeSpectrum.comap (AlgebraicGeometry.LocallyRingedSpace.Γ.map f.op).hom (X.toΓSpecFun x) :=
   comap_closedPoint_eq_comap_comap (Y.presheaf.Γgerm (f.base x)) (f.stalkMap x)
-    (LocallyRingedSpace.Γ.map f.op) (X.presheaf.Γgerm x)
-    (LocallyRingedSpace.stalkMap_germ f ⊤ x trivial)
+    (AlgebraicGeometry.LocallyRingedSpace.Γ.map f.op) (X.presheaf.Γgerm x)
+    (AlgebraicGeometry.LocallyRingedSpace.stalkMap_germ f ⊤ x trivial)
 
 /-- Let `X` be a locally ringed space, let `Y` be an affine scheme and let
 `f : X ⟶ Y` be a morphism of locally ringed spaces. Given `x : X`, consider the ring maps
@@ -212,10 +214,10 @@ transporting along `AlgebraicGeometry.Scheme.isoSpec`, the identification of `Y`
 The prime `p` is spelled as the inverse image along `f^♯` of the inverse image along
 `Γ(X, 𝒪_X) ⟶ 𝒪_{X,x}` of the maximal ideal, which is the inverse image along the composite. -/
 @[stacks 01HY]
-theorem isoSpec_hom_base_apply_of_isAffine (X : LocallyRingedSpace.{u}) (Y : Scheme.{u})
-    [IsAffine Y] (f : X ⟶ Y.toLocallyRingedSpace) (x : X) :
+theorem isoSpec_hom_base_apply_of_isAffine (X : AlgebraicGeometry.LocallyRingedSpace.{u}) (Y : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y.toLocallyRingedSpace) (x : X) :
     Y.isoSpec.hom.base (f.base x) =
-      PrimeSpectrum.comap (LocallyRingedSpace.Γ.map f.op).hom
+      PrimeSpectrum.comap (AlgebraicGeometry.LocallyRingedSpace.Γ.map f.op).hom
         (PrimeSpectrum.comap (X.presheaf.Γgerm x).hom
           (IsLocalRing.closedPoint (X.presheaf.stalk x))) :=
   toΓSpecFun_base_apply f x
@@ -226,10 +228,10 @@ scheme `Y` corresponding to the inverse image in `Γ(Y, 𝒪_Y)` of the maximal 
 This is `AlgebraicGeometry.isoSpec_hom_base_apply_of_isAffine` with the identification
 `Y ≅ Spec Γ(Y, 𝒪_Y)` applied in the other direction, so that the conclusion is an equality of
 points of `Y` rather than of `Spec Γ(Y, 𝒪_Y)`. -/
-theorem base_eq_isoSpec_inv_base_of_isAffine (X : LocallyRingedSpace.{u}) (Y : Scheme.{u})
-    [IsAffine Y] (f : X ⟶ Y.toLocallyRingedSpace) (x : X) :
+theorem base_eq_isoSpec_inv_base_of_isAffine (X : AlgebraicGeometry.LocallyRingedSpace.{u}) (Y : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y.toLocallyRingedSpace) (x : X) :
     f.base x = Y.isoSpec.inv.base
-      (PrimeSpectrum.comap (LocallyRingedSpace.Γ.map f.op).hom
+      (PrimeSpectrum.comap (AlgebraicGeometry.LocallyRingedSpace.Γ.map f.op).hom
         (PrimeSpectrum.comap (X.presheaf.Γgerm x).hom
           (IsLocalRing.closedPoint (X.presheaf.stalk x)))) := by
   refine Eq.trans ?_
@@ -241,3 +243,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

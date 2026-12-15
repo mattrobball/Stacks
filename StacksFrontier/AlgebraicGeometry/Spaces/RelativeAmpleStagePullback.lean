@@ -40,15 +40,17 @@ ample over `Y''` because `g ≫ a` factors through `Vᵢ`. Stacks 0892 for algeb
 * [Stacks Project, Tag 0893](https://stacks.math.columbia.edu/tag/0893)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -132,3 +134,4 @@ theorem isAffineHom_lift_of_isAffineHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

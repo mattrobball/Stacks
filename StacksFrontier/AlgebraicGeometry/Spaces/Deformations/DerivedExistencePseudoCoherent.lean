@@ -44,6 +44,7 @@ In Situation [Stacks, Tag 0DIK] let `K = R lim_{D_QCoh(𝒪_X)}(Kₙ)` be the ob
 * [Stacks Project, Tag 0DIN](https://stacks.math.columbia.edu/tag/0DIN)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.SeparatedDerivedExistenceSystem.hasProduct_spaceTower
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
@@ -62,12 +63,13 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry.GrothendieckExistence (limitBase)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [-instance] Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules_hasDerivedCategory
 
@@ -84,7 +86,7 @@ theorem isPseudoCoherentOnLimit_of_isPseudoCoherent_tensorSections
     [HasProduct fun n : ℕ => D.quasicoherentTower.obj ⟨n⟩]
     (K : (spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase
       D.X.left).FullSubcategory)
-    (hK : IsDerivedLimit D.quasicoherentTower K)
+    (hK : CategoryTheory.Pretriangulated.IsDerivedLimit D.quasicoherentTower K)
     (h : ∀ E : spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left,
       spaceIsPerfect D.B (limitBase D.system) D.containsLimitBase D.X.left E →
         StacksDraft.PseudoCoherence.IsPseudoCoherent
@@ -93,7 +95,7 @@ theorem isPseudoCoherentOnLimit_of_isPseudoCoherent_tensorSections
               D.X.left).ι.obj K))) :
     D.IsPseudoCoherentOnLimit
       ((spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase D.X.left).ι.obj K) := by
-  have : IsAffine ((BigFppfOver.toScheme D.B (limitBase D.system) D.containsLimitBase).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme D.B (limitBase D.system) D.containsLimitBase).obj
       (baseSiteObj D.B (limitBase D.system) D.containsLimitBase)) := D.isAffine_limitBaseObject
   obtain ⟨c, hc⟩ := D.derivedLimit_isBoundedAbove.2.2.2 ‹_› K hK
   have hX : D.X.hom = DerivedChow.toBase D.B (limitBase D.system) D.containsLimitBase D.X.left :=
@@ -134,9 +136,9 @@ theorem isPseudoCoherentOnLimit_of_isPseudoCoherent_tensorSections
     (U := baseSiteObj D.B (limitBase D.system) D.containsLimitBase)
     (DerivedChow.toBase D.B (limitBase D.system) D.containsLimitBase D.X.left)
     D.isQuasiCompactSpace_X D.isAbsolutelyQuasiSeparated K.obj K.property hKb hperf E hE
-  have h0CTT' : ∀ (R : CommRingCat.{u}) (hR : D.B.Contains (Spec R))
-      [IsAffine ((BigFppfOver.toScheme D.B (Spec R) hR).obj (baseSiteObj D.B (Spec R) hR))]
-      (X : AlgebraicSpaces D.B (Spec R) hR)
+  have h0CTT' : ∀ (R : CommRingCat.{u}) (hR : D.B.Contains (AlgebraicGeometry.Spec R))
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme D.B (AlgebraicGeometry.Spec R) hR).obj (baseSiteObj D.B (AlgebraicGeometry.Spec R) hR))]
+      (X : AlgebraicSpaces D.B (AlgebraicGeometry.Spec R) hR)
       (_ : IsSeparated D.B _ hR (DerivedChow.toBase D.B _ hR X).hom)
       (hfp : IsFinitePresentation D.B _ hR (DerivedChow.toBase D.B _ hR X).hom)
       (K : DerivedCategory (Modules.{u, u} D.B _ hR X.obj X.property)) (hK : QcohDerived D.B
@@ -167,7 +169,7 @@ theorem isPseudoCoherentOnLimit_of_forall_isDerivedLimit
     (h0DIM : ∀ (_ : HasProduct fun n : ℕ => D.quasicoherentTower.obj ⟨n⟩)
       (K : (spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase
         D.X.left).FullSubcategory),
-      IsDerivedLimit D.quasicoherentTower K →
+      CategoryTheory.Pretriangulated.IsDerivedLimit D.quasicoherentTower K →
       ∀ E : spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left,
       spaceIsPerfect D.B (limitBase D.system) D.containsLimitBase D.X.left E →
         StacksDraft.PseudoCoherence.IsPseudoCoherent
@@ -177,7 +179,7 @@ theorem isPseudoCoherentOnLimit_of_forall_isDerivedLimit
     (_ : HasProduct fun n : ℕ => D.quasicoherentTower.obj ⟨n⟩)
     (K : (spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase
       D.X.left).FullSubcategory)
-    (hK : IsDerivedLimit D.quasicoherentTower K) :
+    (hK : CategoryTheory.Pretriangulated.IsDerivedLimit D.quasicoherentTower K) :
     D.IsPseudoCoherentOnLimit
       ((spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase D.X.left).ι.obj K) :=
   D.isPseudoCoherentOnLimit_of_isPseudoCoherent_tensorSections K hK (h0DIM ‹_› K hK)
@@ -192,7 +194,7 @@ theorem isPseudoCoherentOnLimit_coheratorObj_of_forall_isDerivedLimit
     (h0DIM : ∀ (_ : HasProduct fun n : ℕ => D.quasicoherentTower.obj ⟨n⟩)
       (K : (spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase
         D.X.left).FullSubcategory),
-      IsDerivedLimit D.quasicoherentTower K →
+      CategoryTheory.Pretriangulated.IsDerivedLimit D.quasicoherentTower K →
       ∀ E : spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left,
       spaceIsPerfect D.B (limitBase D.system) D.containsLimitBase D.X.left E →
         StacksDraft.PseudoCoherence.IsPseudoCoherent
@@ -204,7 +206,7 @@ theorem isPseudoCoherentOnLimit_coheratorObj_of_forall_isDerivedLimit
         D.X.left).FullSubcategory)
     (adj : (spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase D.X.left).ι ⊣ DQ)
     (L : spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left)
-    (hL : IsDerivedLimit D.spaceTower L) :
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit D.spaceTower L) :
     D.IsPseudoCoherentOnLimit
       ((spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase D.X.left).ι.obj
         (DQ.obj L)) := by
@@ -221,7 +223,7 @@ theorem isPseudoCoherentOnLimit_coheratorObj (hpc : D.StageSectionsPseudoCoheren
         D.X.left).FullSubcategory)
     (adj : (spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase D.X.left).ι ⊣ DQ)
     (L : spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left)
-    (hL : IsDerivedLimit D.spaceTower L) :
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit D.spaceTower L) :
     D.IsPseudoCoherentOnLimit
       ((spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase D.X.left).ι.obj
         (DQ.obj L)) :=
@@ -241,7 +243,7 @@ theorem isPseudoCoherentOnLimit_coheratorObj (D : DerivedExistenceSystem.{u})
         D.X.left).FullSubcategory)
     (adj : (spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase D.X.left).ι ⊣ DQ)
     (L : spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left)
-    (hL : IsDerivedLimit D.toSeparated.spaceTower L) :
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit D.toSeparated.spaceTower L) :
     D.toSeparated.IsPseudoCoherentOnLimit
       ((spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase D.X.left).ι.obj
         (DQ.obj L)) :=
@@ -257,22 +259,22 @@ derived limit of the tower in `D_QCoh(𝒪_X)` is pseudo-coherent on `X`. -/
   is pseudo-coherent on X; every derived limit of the tower in D_QCoh(O_X) is pseudo-coherent on X"]
 theorem isPseudoCoherentOnLimit_quasicoherentDerivedLimit (D : DerivedExistenceSystem.{u}) :
     (spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase D.X.left).ι.IsLeftAdjoint ∧
-    (∃ L, IsDerivedLimit D.toSeparated.spaceTower L) ∧
+    (∃ L, CategoryTheory.Pretriangulated.IsDerivedLimit D.toSeparated.spaceTower L) ∧
     (∀ (DQ : spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left ⥤
         (spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase
           D.X.left).FullSubcategory)
       (_ : (spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase D.X.left).ι ⊣ DQ)
       (L : spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left),
-      IsDerivedLimit D.toSeparated.spaceTower L →
+      CategoryTheory.Pretriangulated.IsDerivedLimit D.toSeparated.spaceTower L →
         (∃ _ : HasProduct fun n : ℕ => D.toSeparated.quasicoherentTower.obj ⟨n⟩,
-          IsDerivedLimit D.toSeparated.quasicoherentTower (DQ.obj L)) ∧
+          CategoryTheory.Pretriangulated.IsDerivedLimit D.toSeparated.quasicoherentTower (DQ.obj L)) ∧
         D.IsPseudoCoherentOnLimit
           ((spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase D.X.left).ι.obj
             (DQ.obj L))) ∧
     ∀ (_ : HasProduct fun n : ℕ => D.toSeparated.quasicoherentTower.obj ⟨n⟩)
       (K : (spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase
         D.X.left).FullSubcategory),
-      IsDerivedLimit D.toSeparated.quasicoherentTower K →
+      CategoryTheory.Pretriangulated.IsDerivedLimit D.toSeparated.quasicoherentTower K →
         D.IsPseudoCoherentOnLimit
           ((spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase D.X.left).ι.obj
             K) :=
@@ -291,7 +293,7 @@ theorem isPseudoCoherentOnLimit_of_isDerivedLimit (D : DerivedExistenceSystem.{u
     (hp : HasProduct fun n : ℕ => D.toSeparated.quasicoherentTower.obj ⟨n⟩)
     (K : (spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase
       D.X.left).FullSubcategory)
-    (hK : IsDerivedLimit D.toSeparated.quasicoherentTower K) :
+    (hK : CategoryTheory.Pretriangulated.IsDerivedLimit D.toSeparated.quasicoherentTower K) :
     D.IsPseudoCoherentOnLimit
       ((spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase D.X.left).ι.obj K) :=
   D.toSeparated.isPseudoCoherentOnLimit_of_forall_isDerivedLimit
@@ -303,3 +305,4 @@ end DerivedExistenceSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

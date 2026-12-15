@@ -127,7 +127,7 @@ end Stacks.Picard
 
 namespace Stacks.PicardFunctor
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 (Spec (.of k)))
 
@@ -135,7 +135,7 @@ variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.C
 
 /-- `Spec k` itself, as an object of the big fppf site over `Spec k`: the test scheme at which
 the values of the Picard functor are its `k`-points. -/
-abbrev baseOver : BigFppfOver B (Spec (.of k)) hk := Over.mk (𝟙 (B.obj hk))
+abbrev baseOver : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk := Over.mk (𝟙 (B.obj hk))
 
 /-- The base object is terminal, so the morphisms into any object of the site from it are that
 object's `k`-points. -/
@@ -143,14 +143,14 @@ def isTerminalBaseOver : IsTerminal (baseOver B hk) := Over.mkIdTerminal
 
 /-- The scheme underlying the base object is `Spec k`. -/
 theorem toScheme_obj_baseOver :
-    (BigFppfOver.toScheme B (Spec (.of k)) hk).obj (baseOver B hk) = Spec (.of k) := rfl
+    (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj (baseOver B hk) = Spec (.of k) := rfl
 
 /-! ### `Pic(X ×_k Spec k) = Pic(X)` -/
 
 /-- **`X ≅ X ×_k Spec k`**: the base change of `X ⟶ Spec k` along the base object is `X`, the
 structure morphism of that object being an identity. -/
 def baseChangeBaseOverIso : X ≅ baseChange B hX hk f (baseOver B hk) :=
-  pullbackRightIdIso (B.inclusion.map f)
+  CategoryTheory.Limits.pullbackRightIdIso (B.inclusion.map f)
 
 /-- **`Pic(X) ≅ Pic(X ×_k Spec k)`**, pullback along `Stacks.PicardFunctor.baseChangeBaseOverIso`.
 -/
@@ -166,11 +166,11 @@ By exactness in the middle of the sequence of [Stacks, Tag 0B9N] the kernel of
 `Pic(X_T) ⟶ Pic_{X/k}(T)` is the image of `Pic(T)`; at `T = Spec k` that group is trivial, the
 Picard group of the spectrum of a field vanishing ([Stacks, Tag 03QV]). -/
 theorem injective_toPicardFunctorHom_baseOver
-    (hOiso : ∀ U : BigFppfOver B (Spec (.of k)) hk,
+    (hOiso : ∀ U : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk,
       IsIso (baseChangeProj B hX hk f U).toLRSHom.toHom.c) :
     Function.Injective (toPicardFunctorHom B hX hk f (baseOver B hk)) := by
   have : Subsingleton (Stacks.Picard.ofScheme
-      ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj (baseOver B hk))) :=
+      ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj (baseOver B hk))) :=
     AlgebraicGeometry.subsingleton_picardGroup_spec_field k
   intro a b hab
   have hz : toPicardFunctorHom B hX hk f (baseOver B hk) (a - b) = 0 := by
@@ -188,7 +188,7 @@ include σ hσ in
 [Stacks, Tag 0B9N] at the base object, which is where fppf descent of invertible modules enters;
 injectivity is `Stacks.PicardFunctor.injective_toPicardFunctorHom_baseOver`. -/
 theorem bijective_toPicardFunctorHom_baseOver
-    (hOiso : ∀ U : BigFppfOver B (Spec (.of k)) hk,
+    (hOiso : ∀ U : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk,
       IsIso (baseChangeProj B hX hk f U).toLRSHom.toHom.c) :
     Function.Bijective (toPicardFunctorHom B hX hk f (baseOver B hk)) :=
   ⟨injective_toPicardFunctorHom_baseOver B hX hk f σ hσ hOiso,
@@ -199,7 +199,7 @@ include σ hσ in
 `Stacks.PicardFunctor.picardAtBaseOverAddEquiv` with the sheafification unit at the base, which
 is bijective by `Stacks.PicardFunctor.bijective_toPicardFunctorHom_baseOver`. -/
 def picardBaseAddEquiv
-    (hOiso : ∀ U : BigFppfOver B (Spec (.of k)) hk,
+    (hOiso : ∀ U : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk,
       IsIso (baseChangeProj B hX hk f U).toLRSHom.toHom.c) :
     Stacks.Picard.ofScheme X ≃+ (picardFunctor B hX hk f).obj (op (baseOver B hk)) :=
   (picardAtBaseOverAddEquiv B hX hk f).trans
@@ -217,7 +217,7 @@ include σ hσ in
 them with `Pic_{X/k}(Spec k)` (`Stacks.PicardFunctor.picardHomEquiv`), and
 `Stacks.PicardFunctor.picardBaseAddEquiv` identifies that with `Pic(X)`. -/
 def picardPointsEquiv
-    (hOiso : ∀ U : BigFppfOver B (Spec (.of k)) hk,
+    (hOiso : ∀ U : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk,
       IsIso (baseChangeProj B hX hk f U).toLRSHom.toHom.c) :
     (baseOver B hk ⟶ picardSchemeOver B hX hk f) ≃ Stacks.Picard.ofScheme X :=
   (picardHomEquiv B hX hk f).trans
@@ -235,19 +235,19 @@ identifies the `k`-points of the whole Picard scheme with `Pic(X)`; `hdeg` then 
 degree-`d` component on each side, and `j d` being a monomorphism makes the factorisation
 through it unique. -/
 def degreePointsEquiv
-    (hOiso : ∀ U : BigFppfOver B (Spec (.of k)) hk,
+    (hOiso : ∀ U : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk,
       IsIso (baseChangeProj B hX hk f U).toLRSHom.toHom.c)
-    [IsProper (B.inclusion.map f)] [IsCurve k (B.inclusion.map f)]
+    [IsProper (B.inclusion.map f)] [AlgebraicGeometry.IsCurve k (B.inclusion.map f)]
     (hdim : topologicalKrullDim X ≤ 1)
-    {P : ℤ → BigFppfOver B (Spec (.of k)) hk}
+    {P : ℤ → AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
     (j : ∀ d : ℤ, P d ⟶ picardSchemeOver B hX hk f) (d : ℤ) [Mono (j d)]
     (hdeg : ∀ p : baseOver B hk ⟶ picardSchemeOver B hX hk f,
       (∃ q : baseOver B hk ⟶ P d, q ≫ j d = p) ↔
-        picardDegree k (B.inclusion.map f) hdim (Stacks.GluePicard.picardModelAddEquiv
+        AlgebraicGeometry.picardDegree k (B.inclusion.map f) hdim (Stacks.GluePicard.picardModelAddEquiv
           X.toRingedSpace (picardPointsEquiv B hX hk f σ hσ hOiso p)) = d) :
     (baseOver B hk ⟶ P d) ≃
       {L : Stacks.Picard.ofScheme X //
-        picardDegree k (B.inclusion.map f) hdim
+        AlgebraicGeometry.picardDegree k (B.inclusion.map f) hdim
           (Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace L) = d} :=
   Equiv.ofBijective
     (fun q => ⟨picardPointsEquiv B hX hk f σ hσ hOiso (q ≫ j d), (hdeg _).1 ⟨q, rfl⟩⟩)

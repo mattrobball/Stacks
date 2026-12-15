@@ -52,13 +52,13 @@ universe u r
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
   etaleModules_ab5OfSize
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [Ring Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [Ring Λ]
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [Ring Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [Ring Λ]
 
 /-- Projectivity of a module is invariant under linear equivalence. -/
 private theorem module_projective_iff_of_linearEquiv {R M N : Type*} [Ring R] [AddCommGroup M]
@@ -77,7 +77,7 @@ closure of the residue field there. -/
 theorem isRepresentedByConstructibleFlatEtaleComplex_of_isPerfect
     [CompactSpace X.obj] [QuasiSeparatedSpace X.obj] [IsNoetherianRing Λ]
     (K : DerivedCategory (EtaleModules.{u, r} Λ X.obj))
-    (hc : ∀ i : ℤ, IsConstructibleModuleSheaf B X Λ ((etaleModulesToSmallEtale B X Λ).obj
+    (hc : ∀ i : ℤ, AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ ((etaleModulesToSmallEtale B X Λ).obj
       ((DerivedCategory.homologyFunctor (EtaleModules.{u, r} Λ X.obj) i).obj K)))
     (a b : ℤ)
     (hge : ∀ i < a,
@@ -85,18 +85,18 @@ theorem isRepresentedByConstructibleFlatEtaleComplex_of_isPerfect
     (hle : ∀ i, b < i →
       IsZero ((DerivedCategory.homologyFunctor (EtaleModules.{u, r} Λ X.obj) i).obj K))
     (hperf : ∀ x : X.obj, StacksDraft.Perfect.IsPerfect
-      ((derivedEtaleModuleStalk.{u, r} B X Λ (GeometricPoint.ofPoint X.obj x)).obj K)) :
+      ((derivedEtaleModuleStalk.{u, r} B X Λ (AlgebraicGeometry.GeometricPoint.ofPoint X.obj x)).obj K)) :
     IsRepresentedByConstructibleFlatEtaleComplex B X Λ K := by
   classical
-  let := SmallEtale.hasSheafify_moduleCat.{u, r, r} B X Λ
+  let := AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, r, r} B X Λ
   have : HasLimitsOfSize.{u, u} (ModuleCat.{max (u + 1) r} Λ) :=
     ModuleCat.hasLimitsOfSize.{u, u, max (u + 1) r, r}
   let ρ := etaleModulesToSmallEtale B X Λ
-  let e := SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) r} Λ)
-  let P₀ := isConstructibleModuleSheafProperty.{u, max (u + 1) r, r} B X Λ
-  have : P₀.IsWeakSerreClass := isWeakSerreClass_isConstructibleModuleSheafProperty B X Λ
+  let e := AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) r} Λ)
+  let P₀ := AlgebraicGeometry.isConstructibleModuleSheafProperty.{u, max (u + 1) r, r} B X Λ
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass P₀) := AlgebraicGeometry.isWeakSerreClass_isConstructibleModuleSheafProperty B X Λ
   let R : ObjectProperty (EtaleModules.{u, r} Λ X.obj) := P₀.inverseImage ρ
-  have : R.IsWeakSerreClass := inferInstance
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass R) := inferInstance
   let G : EtaleModules.{u, r} Λ X.obj → Prop := IsConstructibleFlatEtaleModule B X Λ
   have : PreservesBinaryBiproducts ρ := preservesBinaryBiproducts_of_preservesBinaryProducts ρ
   have hKle : K.IsLE b := by rw [DerivedCategory.isLE_iff]; exact hle
@@ -108,9 +108,9 @@ theorem isRepresentedByConstructibleFlatEtaleComplex_of_isPerfect
     intro V W f hf hW
     have := hf
     obtain ⟨V₁, g, hG, hR, hepi⟩ :=
-      coversEpis_isConstructibleFlatModuleSheaf B X Λ (ρ.map f) inferInstance hW
+      AlgebraicGeometry.coversEpis_isConstructibleFlatModuleSheaf B X Λ (ρ.map f) inferInstance hW
     refine ⟨e.functor.obj V₁, e.functor.map g ≫ e.counitIso.hom.app V, ?_, ?_, ?_⟩
-    · exact isConstructibleFlatModuleSheaf_congr B X Λ (e.unitIso.app V₁) hG
+    · exact AlgebraicGeometry.isConstructibleFlatModuleSheaf_congr B X Λ (e.unitIso.app V₁) hG
     · exact P₀.prop_of_iso (e.unitIso.app V₁) hR
     · have hmap : ρ.map (e.functor.map g ≫ e.counitIso.hom.app V) =
           e.unitIso.inv.app V₁ ≫ g := by
@@ -123,8 +123,8 @@ theorem isRepresentedByConstructibleFlatEtaleComplex_of_isPerfect
       infer_instance
   have hQzero : G 0 := isConstructibleFlatEtaleModule_of_isZero B Λ X (isZero_zero _)
   have hQbiprod : ∀ ⦃C E : EtaleModules.{u, r} Λ X.obj⦄, G C → G E → G (C ⊞ E) :=
-    fun C E hC hE => isConstructibleFlatModuleSheaf_congr B X Λ (ρ.mapBiprod C E).symm
-      (isConstructibleFlatModuleSheaf_biprod B X Λ hC hE)
+    fun C E hC hE => AlgebraicGeometry.isConstructibleFlatModuleSheaf_congr B X Λ (ρ.mapBiprod C E).symm
+      (AlgebraicGeometry.isConstructibleFlatModuleSheaf_biprod B X Λ hC hE)
   have hQiso : ∀ ⦃V W : EtaleModules.{u, r} Λ X.obj⦄ (f : V ⟶ W), IsIso f → G V → G W :=
     fun V W f hf hV => IsConstructibleFlatEtaleModule.of_iso B X Λ (asIso f) hV
   obtain ⟨Y, hY, φ, hφ, hGY⟩ :=
@@ -135,18 +135,18 @@ theorem isRepresentedByConstructibleFlatEtaleComplex_of_isPerfect
     (hge i hi).of_iso (((DerivedCategory.homologyFunctorFactors _ i).app Y).symm ≪≫
       (DerivedCategory.homologyFunctor _ i).mapIso eY)
   have hYR : ∀ i, R (Y.X i) := fun i =>
-    isConstructibleModuleSheaf_of_isConstructibleFlatModuleSheaf B X Λ (hGY i)
+    AlgebraicGeometry.isConstructibleModuleSheaf_of_isConstructibleFlatModuleSheaf B X Λ (hGY i)
   have hRop : ∀ m, R (Y.opcycles m) := fun m =>
     R.prop_of_iso (IsColimit.coconePointUniqueUpToIso (colimit.isColimit _)
       (Y.opcyclesIsCokernel (m - 1) m (by simp)))
       (R.prop_cokernel (Y.d (m - 1) m) (hYR _) (hYR _))
-  let st := fun s : GeometricPoint X.obj => etaleModuleStalk.{u, r} B X Λ s
-  let Ys : GeometricPoint X.obj → CochainComplex (ModuleCat.{max (u + 1) r} Λ) ℤ := fun s =>
+  let st := fun s : AlgebraicGeometry.GeometricPoint X.obj => etaleModuleStalk.{u, r} B X Λ s
+  let Ys : AlgebraicGeometry.GeometricPoint X.obj → CochainComplex (ModuleCat.{max (u + 1) r} Λ) ℤ := fun s =>
     ((st s).mapHomologicalComplex (ComplexShape.up ℤ)).obj Y
-  let stB := fun (t : GeometricPoint X.obj)
-      (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)) =>
-    (etaleModuleStalkFunctor.{u, max (u + 1) r, r} B X Λ t).obj F
-  let eT : ∀ (t : GeometricPoint X.obj) (F : EtaleModules.{u, r} Λ X.obj),
+  let stB := fun (t : AlgebraicGeometry.GeometricPoint X.obj)
+      (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)) =>
+    (AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) r, r} B X Λ t).obj F
+  let eT : ∀ (t : AlgebraicGeometry.GeometricPoint X.obj) (F : EtaleModules.{u, r} Λ X.obj),
       (st t).obj F ≅ stB t (ρ.obj F) := fun t F =>
     (etaleModuleStalkIsoTransport.{u, r} B X Λ t).app F
   have hYsLE : ∀ s, CochainComplex.IsStrictlyLE (Ys s) b := fun s => by
@@ -156,7 +156,7 @@ theorem isRepresentedByConstructibleFlatEtaleComplex_of_isPerfect
   have hYsProj : ∀ s i, Projective ((Ys s).X i) := fun s i => by
     have : Module.Projective Λ ((Ys s).X i) :=
       (module_projective_iff_of_linearEquiv (eT s (Y.X i)).toLinearEquiv).2
-      (etaleModuleStalk_projective_of_isConstructibleFlatModuleSheaf B X Λ (ρ.obj (Y.X i))
+      (AlgebraicGeometry.etaleModuleStalk_projective_of_isConstructibleFlatModuleSheaf B X Λ (ρ.obj (Y.X i))
         (hGY i) s)
     exact ModuleCat.projective_of_categoryTheory_projective _
   have hYsGE : ∀ s m, m ≤ a → CochainComplex.IsGE (Ys s) m := fun s m hm => by
@@ -164,7 +164,7 @@ theorem isRepresentedByConstructibleFlatEtaleComplex_of_isPerfect
     intro i hi
     rw [HomologicalComplex.exactAt_iff_isZero_homology]
     exact (st s).map_isZero (hYhom i (by omega)) |>.of_iso ((Y.sc i).mapHomologyIso (st s))
-  have hiff : ∀ (s : GeometricPoint X.obj) (m : ℤ),
+  have hiff : ∀ (s : AlgebraicGeometry.GeometricPoint X.obj) (m : ℤ),
       Module.Projective Λ (stB s (ρ.obj (Y.opcycles m))) ↔
         Projective ((Ys s).opcycles m) := fun s m => by
     let i₁ : (Ys s).opcycles m ≅ stB s (ρ.obj (Y.opcycles m)) :=
@@ -172,9 +172,9 @@ theorem isRepresentedByConstructibleFlatEtaleComplex_of_isPerfect
     refine (module_projective_iff_of_linearEquiv i₁.symm.toLinearEquiv).trans
       ⟨fun _ => inferInstance, fun _ => ModuleCat.projective_of_module_projective _⟩
   have hbound : ∀ x : X.obj, ∃ c : ℤ, ∀ n ≤ c,
-      Projective ((Ys (GeometricPoint.ofPoint X.obj x)).opcycles n) := by
+      Projective ((Ys (AlgebraicGeometry.GeometricPoint.ofPoint X.obj x)).opcycles n) := by
     intro x
-    let s := GeometricPoint.ofPoint X.obj x
+    let s := AlgebraicGeometry.GeometricPoint.ofPoint X.obj x
     obtain ⟨P, c, d, hPc, hPd, hPfin, hPproj, ⟨eP⟩⟩ := hperf x
     have : ∀ i, Projective (P.X i) := fun i => ModuleCat.projective_of_categoryTheory_projective _
     have : CochainComplex.IsStrictlyLE (Ys s) b := hYsLE s
@@ -183,16 +183,16 @@ theorem isRepresentedByConstructibleFlatEtaleComplex_of_isPerfect
       ((st s).mapDerivedCategoryFactors.app Y).symm ≪≫
         (derivedEtaleModuleStalk.{u, r} B X Λ s).mapIso eY ≪≫ eP
     exact ⟨c, fun n hn => CochainComplex.projective_opcycles_of_iso_Q_obj (Ys s) b P c d es n hn⟩
-  let T : ℤ → Set X.obj := fun m => {x : X.obj | ∃ t : GeometricPoint X.obj, t.LiesOver x ∧
+  let T : ℤ → Set X.obj := fun m => {x : X.obj | ∃ t : AlgebraicGeometry.GeometricPoint X.obj, t.LiesOver x ∧
     ¬ Module.Projective Λ (stB t (ρ.obj (Y.opcycles m)))}
-  have hwlb : ∀ (Z : B.Scheme) (V : SmallEtale B Z.obj Z.property),
-      ((SmallEtale.topology B Z.obj Z.property).over V).WEqualsLocallyBijective
+  have hwlb : ∀ (Z : B.Scheme) (V : AlgebraicGeometry.SmallEtale B Z.obj Z.property),
+      ((AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property).over V).WEqualsLocallyBijective
         (ModuleCat.{max (u + 1) r} Λ) := fun Z V =>
     Stacks.ConstantSheaf.wEqualsLocallyBijective_moduleCat.{u, u + 1, r, r}
-      ((SmallEtale.topology B Z.obj Z.property).over V) Λ
-  have := preservesFilteredColimits_forget_moduleCatMax_of_ring.{u, r} Λ
+      ((AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property).over V) Λ
+  have := AlgebraicGeometry.preservesFilteredColimits_forget_moduleCatMax_of_ring.{u, r} Λ
   have hTcons : ∀ m, Topology.IsConstructible (T m) := fun m =>
-    isConstructible_setOf_exists_geometricPoint_etaleStalk_of_ring.{u, r, max (u + 1) r} B X Λ
+    AlgebraicGeometry.isConstructible_setOf_exists_geometricPoint_etaleStalk_of_ring.{u, r, max (u + 1) r} B X Λ
       (ρ.obj (Y.opcycles m)) (hRop m) (fun E => ¬ Module.Projective Λ E)
       (fun {E E'} f => not_congr (module_projective_iff_of_linearEquiv f.toLinearEquiv))
   have hTstep : ∀ m, m ≤ a → T (m - 1) ⊆ T m := by
@@ -218,10 +218,10 @@ theorem isRepresentedByConstructibleFlatEtaleComplex_of_isPerfect
     let k : ℕ := (a - c).toNat
     obtain ⟨t, ht, hnp⟩ := Set.mem_iInter.1 hx k
     apply hnp
-    have h0 := (hiff (GeometricPoint.ofPoint X.obj x) (a - k)).2 (hc (a - k) (by omega))
-    have hbase : t.hom default = (GeometricPoint.ofPoint X.obj x).hom default :=
-      ht.trans (GeometricPoint.ofPoint_liesOver X.obj x).symm
-    exact (module_projective_iff_of_linearEquiv ((etaleStalkPresheafFunctorIsoOfEqBase B X.obj
+    have h0 := (hiff (AlgebraicGeometry.GeometricPoint.ofPoint X.obj x) (a - k)).2 (hc (a - k) (by omega))
+    have hbase : t.hom default = (AlgebraicGeometry.GeometricPoint.ofPoint X.obj x).hom default :=
+      ht.trans (AlgebraicGeometry.GeometricPoint.ofPoint_liesOver X.obj x).symm
+    exact (module_projective_iff_of_linearEquiv ((AlgebraicGeometry.etaleStalkPresheafFunctorIsoOfEqBase B X.obj
       X.property hbase (ModuleCat.{max (u + 1) r} Λ)).app
         (ρ.obj (Y.opcycles (a - k))).obj).symm.toLinearEquiv).1 h0
   obtain ⟨k, hk⟩ : ∃ k : ℕ, T (a - k) = ∅ := by
@@ -253,7 +253,7 @@ theorem isRepresentedByConstructibleFlatEtaleComplex_of_isPerfect
     rw [HomologicalComplex.exactAt_iff_isZero_homology]
     exact hYhom i (by omega)
   have hflat_n : G (Y.opcycles n) := by
-    refine isConstructibleFlatModuleSheaf_of_projective_etaleModuleStalk B X Λ
+    refine AlgebraicGeometry.isConstructibleFlatModuleSheaf_of_projective_etaleModuleStalk B X Λ
       (ρ.obj (Y.opcycles n)) (hRop n) fun t => ?_
     by_contra h
     have hx : t.hom default ∈ T n := ⟨t, rfl, h⟩
@@ -285,7 +285,7 @@ all geometric points lies in `D_ctf(X_étale, Λ)`. -/
 theorem isCtf_of_isPerfect_derivedEtaleModuleStalk
     [CompactSpace X.obj] [QuasiSeparatedSpace X.obj] [IsNoetherianRing Λ]
     (K : DerivedCategory (EtaleModules.{u, r} Λ X.obj))
-    (hc : ∀ i : ℤ, IsConstructibleModuleSheaf B X Λ ((etaleModulesToSmallEtale B X Λ).obj
+    (hc : ∀ i : ℤ, AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ ((etaleModulesToSmallEtale B X Λ).obj
       ((DerivedCategory.homologyFunctor (EtaleModules.{u, r} Λ X.obj) i).obj K)))
     (a b : ℤ)
     (hge : ∀ i < a,
@@ -293,7 +293,7 @@ theorem isCtf_of_isPerfect_derivedEtaleModuleStalk
     (hle : ∀ i, b < i →
       IsZero ((DerivedCategory.homologyFunctor (EtaleModules.{u, r} Λ X.obj) i).obj K))
     (hperf : ∀ x : X.obj, StacksDraft.Perfect.IsPerfect
-      ((derivedEtaleModuleStalk.{u, r} B X Λ (GeometricPoint.ofPoint X.obj x)).obj K)) :
+      ((derivedEtaleModuleStalk.{u, r} B X Λ (AlgebraicGeometry.GeometricPoint.ofPoint X.obj x)).obj K)) :
     IsCtf B X Λ K :=
   (isCtf_iff_of_qcqs B Λ K).2
     (isRepresentedByConstructibleFlatEtaleComplex_of_isPerfect B X Λ K hc a b hge hle hperf)

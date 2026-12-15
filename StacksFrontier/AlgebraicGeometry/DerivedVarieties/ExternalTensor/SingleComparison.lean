@@ -124,9 +124,10 @@ product would each synthesize the locally small model afresh and the binder woul
 * [Stacks Project, Tag 01U8](https://stacks.math.columbia.edu/tag/01U8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
@@ -381,13 +382,13 @@ the resolution into a quasi-isomorphism after applying that functor. -/
 def derivedExternalTensorSingleIso (k : Type u) [Field k] {X Y : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
     [HasDerivedCategory.{w₁} X.Modules] [HasDerivedCategory.{w₂} Y.Modules]
-    [HasDerivedCategory.{w₃} (pullback f g).Modules] (F : X.Modules) (G : Y.Modules)
+    [HasDerivedCategory.{w₃} (Limits.pullback f g).Modules] (F : X.Modules) (G : Y.Modules)
     [G.IsQuasicoherent] :
     derivedExternalTensorAt f g ((DerivedCategory.singleFunctor X.Modules 0).obj F)
         ((DerivedCategory.singleFunctor Y.Modules 0).obj G) ≅
-      (DerivedCategory.singleFunctor (pullback f g).Modules 0).obj
+      (DerivedCategory.singleFunctor (Limits.pullback f g).Modules 0).obj
         (externalTensorProduct f g F G) :=
-  letI N : TensorModules (pullback f g) :=
+  letI N : TensorModules (Limits.pullback f g) :=
     (Scheme.Modules.pullback (pullback.snd f g)).obj G
   letI hGqc : SheafOfModules.IsQuasicoherent
       (R := structureSheafRing Y.toRingedSpace) G :=
@@ -401,26 +402,27 @@ def derivedExternalTensorSingleIso (k : Type u) [Field k] {X Y : Scheme.{u}}
     @HomologicalComplex.quasiIso_map_of_preservesHomology _ _ _ _ _ _ _ _ _ _
       (TorFormula.flatResHom X F) (boxTensorFunctor (pullback.fst f g) N)
       (boxTensorFunctorAdditive (pullback.fst f g) N) hPH _ _ _ _ inferInstance
-  ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor (pullback f g).sheaf).mapIso
+  ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor (Limits.pullback f g).sheaf).mapIso
       (derivedPullbackSingleFlatResIso (pullback.fst f g) F)).app _ ≪≫
     ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor
-        (pullback f g).sheaf).obj _).mapIso
+        (Limits.pullback f g).sheaf).obj _).mapIso
       (derivedPullbackSingleIsoOfFlat (pullback.snd f g) G ≪≫
-        (DerivedCategory.singleFunctorIsoCompQ (pullback f g).Modules 0).app N) ≪≫
+        (DerivedCategory.singleFunctorIsoCompQ (Limits.pullback f g).Modules 0).app N) ≪≫
     (Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct
-        (pullback f g).sheaf).comparisonLeft (pulledBackFlatRes (pullback.fst f g) F)
-      ((CochainComplex.singleFunctor (TensorModules (pullback f g)) 0).obj N)
+        (Limits.pullback f g).sheaf).comparisonLeft (pulledBackFlatRes (pullback.fst f g) F)
+      ((CochainComplex.singleFunctor (TensorModules (Limits.pullback f g)) 0).obj N)
       (kFlat_pulledBackFlatRes (pullback.fst f g) F) ≪≫
     DerivedCategory.Q.mapIso (boxTotalSingleIso (pullback.fst f g) F N) ≪≫
     @asIso _ _ _ _ (DerivedCategory.Q.map
         (((boxTensorFunctor (pullback.fst f g) N).mapHomologicalComplex
           (ComplexShape.up ℤ)).map (TorFormula.flatResHom X F)))
       ((DerivedCategory.isIso_Q_map_iff_quasiIso
-        (C := TensorModules (pullback f g)) _).2 hq) ≪≫
+        (C := TensorModules (Limits.pullback f g)) _).2 hq) ≪≫
     DerivedCategory.Q.mapIso ((HomologicalComplex.singleMapHomologicalComplex
       (boxTensorFunctor (pullback.fst f g) N) (ComplexShape.up ℤ) 0).app F) ≪≫
-    ((DerivedCategory.singleFunctorIsoCompQ (pullback f g).Modules 0).app _).symm
+    ((DerivedCategory.singleFunctorIsoCompQ (Limits.pullback f g).Modules 0).app _).symm
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -83,6 +83,7 @@ derivation, which one small extension built from `u` and Artin–Rees provides.
   `Ideal.exists_pow_inf_eq_pow_smul`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -253,7 +254,7 @@ private theorem exists_algHom_comp_eq_of_lift_smallExtension
   set g : S →ₐ[R] B := π.comp (IsScalarTower.toAlgHom R S A)
   have hgring : (g : S →+* B) = (π : A →+* B).comp (algebraMap S A) := rfl
   have hq : (maximalIdeal B).comap (g : S →+* B) = q := by
-    rw [hgring, ← Ideal.comap_comap, maximalIdeal_comap_of_surjective (π : A →+* B) hπ]
+    rw [hgring, ← Ideal.comap_comap, Stacks.IsLocalRing.maximalIdeal_comap_of_surjective (π : A →+* B) hπ]
     simpa [Ideal.under_def] using IsLocalization.AtPrime.under_maximalIdeal (R := S) A q
   have hres : Function.Surjective (Ideal.ResidueField.mapₐ q (maximalIdeal B) g hq.symm) := by
     have hstalk : (g : S →+* B).SurjectiveOnStalks := by
@@ -301,7 +302,7 @@ private theorem exists_derivation_restrict_eq_of_lift_smallExtension
       (S := ResidueField A) (M := ResidueField A) hkPsurj).2 inferInstance
   have hnk : ∀ x ∈ maximalIdeal P, algebraMap P (ResidueField A) x = 0 := fun x hx => by
     rw [hPk, residue_eq_zero_iff]
-    exact (maximalIdeal_comap_of_surjective (algebraMap P A) hsurj).ge hx
+    exact (Stacks.IsLocalRing.maximalIdeal_comap_of_surjective (algebraMap P A) hsurj).ge hx
   have hJn : J ≤ maximalIdeal P := IsLocalRing.le_maximalIdeal (RingHom.ker_ne_top _)
   by_cases hu : u = 0
   · exact ⟨0, fun x => by simp [hu]⟩
@@ -458,6 +459,7 @@ private theorem isSmoothAt_of_lift_smallExtension_residueField
   exact injective_cotangentComplexBaseChange_residueField_of_lift_smallExtension q hf₁ h
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- Let `R` be a Noetherian ring, let `S` be an `R`-algebra of finite type and let `q` be a prime
 of `S`. The following are equivalent:
@@ -519,3 +521,4 @@ theorem isSmoothAt_tfae {R : Type u} {S : Type v} [CommRing R] [IsNoetherianRing
 end Algebra
 
 end
+end Stacks

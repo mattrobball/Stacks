@@ -36,9 +36,10 @@ of generators used to present it, and it is unchanged by isomorphisms of extensi
 * [Stacks Project, Tag 08TL](https://stacks.math.columbia.edu/tag/08TL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open Opposite TopologicalSpace
 open Stacks.Sites.Conormal (IdealRestriction conormalDesc conormalSheaf conormalPresheaf
   conormal_hom_ext conormalDesc_toAssociatedModule kernelIdeal kernelIdeal_le_comap
@@ -54,7 +55,7 @@ namespace AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension
 variable {X S : RingedSpace.{u, u}} {f : X ⟶ S}
   {G : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
     (J := Opens.grothendieckTopology X.carrier) X.sheaf)}
-  {E E' : Functor (Opens X.carrier)ᵒᵖ (Type u)}
+  {E E' : CategoryTheory.Functor (Opens X.carrier)ᵒᵖ (Type u)}
   {α : E ⟶ underlyingPresheaf (Opens.grothendieckTopology X.carrier) X.sheaf}
   {α' : E' ⟶ underlyingPresheaf (Opens.grothendieckTopology X.carrier) X.sheaf}
   (P : PresentedSquareZeroExtension f G E α) (P' : PresentedSquareZeroExtension f G E' α')
@@ -203,3 +204,4 @@ end Derived
 end AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension
 
 end
+end Stacks

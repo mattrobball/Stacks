@@ -21,9 +21,11 @@ component.
 
 @[expose] public section
 
+namespace Stacks
 open scoped BigOperators
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 def BoundaryAt {t : ℕ} (T : NumericalType)
     (I : Finset (Fin T.componentCount)) (v : Fin t → Fin T.componentCount)
@@ -578,3 +580,4 @@ private theorem exists_D_boundary_control {t : ℕ} (T : NumericalType)
   exact ⟨b, hb, by simpa [m] using hcontrol⟩
 
 end AlgebraicGeometry.NumericalType
+end Stacks

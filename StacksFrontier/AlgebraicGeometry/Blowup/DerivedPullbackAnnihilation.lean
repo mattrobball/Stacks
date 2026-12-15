@@ -82,7 +82,7 @@ instance search find additivity of the composites.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open Polynomial RingedSpaceModuleAdjunction TopologicalSpace Opposite
+open Polynomial _root_.Stacks.RingedSpaceModuleAdjunction TopologicalSpace Opposite
 open Stacks.Cohomology.DerivedPullbackOfATilde
 
 attribute [local instance 10000] HasDerivedCategory.standard

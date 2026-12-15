@@ -41,7 +41,7 @@ Stacks 04J3.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.RingedToposHom
+open _root_.Stacks.AlgebraicGeometry.RingedToposHom
 
 universe u
 
@@ -120,10 +120,10 @@ namespace AlgebraicGeometry.RingedToposHom
 
 section Pieces
 
-attribute [local instance] AlgebraicGeometry.RingedSite.isContinuous_elementPostcomp
-  AlgebraicGeometry.RingedSite.isCocontinuous_elementPostcomp
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.isContinuous_elementPostcomp
+  Stacks.AlgebraicGeometry.RingedSite.isCocontinuous_elementPostcomp
 
-variable {P Q R S : RingedSite.{u, u, u}}
+variable {P Q R S : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}}
   [P.J.HasSheafCompose (forget RingCat.{u})] [Q.J.HasSheafCompose (forget RingCat.{u})]
   [R.J.HasSheafCompose (forget RingCat.{u})] [S.J.HasSheafCompose (forget RingCat.{u})]
   [P.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -133,7 +133,7 @@ variable {P Q R S : RingedSite.{u, u, u}}
 
 /-- The inverse of a 2-isomorphism built from a comparison of inverse images is the conjugate of
 the inverted comparison. -/
-theorem conjugateEquiv_ofInverseImageIso_symm_e_hom {p q : RingedToposHom P Q}
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.conjugateEquiv_ofInverseImageIso_symm_e_hom {p q : Stacks.AlgebraicGeometry.RingedToposHom P Q}
     (α : q.toToposHom.inverseImage ≅ p.toToposHom.inverseImage)
     (h : α.hom.app (Q.forgetRing.obj Q.O) ≫ P.forgetRing.map p.fSharpInverseImage =
       P.forgetRing.map q.fSharpInverseImage) :
@@ -143,8 +143,8 @@ theorem conjugateEquiv_ofInverseImageIso_symm_e_hom {p q : RingedToposHom P Q}
 omit [Q.J.HasSheafCompose (forget RingCat.{u})]
   [Q.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 /-- **The relocalization triangle of Stacks 04J4, whiskered, as a conjugate.** -/
-theorem conjugateEquiv_whiskerLeft_toposRelocalizationTriangle {H K : Q.Topos} (a : H ⟶ K)
-    (Φ : RingedToposHom P (Q.localizedRingedTopos H)) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.conjugateEquiv_whiskerLeft_toposRelocalizationTriangle {H K : Q.Topos} (a : H ⟶ K)
+    (Φ : Stacks.AlgebraicGeometry.RingedToposHom P (Q.localizedRingedTopos H)) :
     conjugateEquiv
         ((Q.sheafLocalizationMorphism H).toToposHom.adj.comp Φ.toToposHom.adj)
         (((Q.sheafLocalizationMorphism K).toToposHom.adj.comp
@@ -157,8 +157,8 @@ theorem conjugateEquiv_whiskerLeft_toposRelocalizationTriangle {H K : Q.Topos} (
 
 /-- `conjugateEquiv_twoIso_whiskerLeft` for a 2-isomorphism out of a composite, with that
 composite adjunction split. -/
-theorem conjugateEquiv_twoIso_whiskerLeft_comp_source (g : RingedToposHom P Q)
-    {p₁ : RingedToposHom Q R} {q₁ : RingedToposHom R S} {q : RingedToposHom Q S}
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.conjugateEquiv_twoIso_whiskerLeft_comp_source (g : Stacks.AlgebraicGeometry.RingedToposHom P Q)
+    {p₁ : Stacks.AlgebraicGeometry.RingedToposHom Q R} {q₁ : Stacks.AlgebraicGeometry.RingedToposHom R S} {q : Stacks.AlgebraicGeometry.RingedToposHom Q S}
     (s : TwoIso (comp q₁ p₁) q)
     {τ : q.toToposHom.inverseImage ⟶
       q₁.toToposHom.inverseImage ⋙ p₁.toToposHom.inverseImage}
@@ -177,39 +177,39 @@ end AlgebraicGeometry.RingedToposHom
 
 namespace AlgebraicGeometry.RingedSite
 
-attribute [local instance] AlgebraicGeometry.RingedSite.isContinuous_elementPostcomp
-  AlgebraicGeometry.RingedSite.isCocontinuous_elementPostcomp
-  CategoryTheory.Functor.isContinuous_overPost_of_isContinuous
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.isContinuous_elementPostcomp
+  Stacks.AlgebraicGeometry.RingedSite.isCocontinuous_elementPostcomp
+  Stacks.CategoryTheory.Functor.isContinuous_overPost_of_isContinuous
 
-attribute [local implicit_reducible] AlgebraicGeometry.RingedToposHom.comp
-  MorphismOfTopoi.comp
+attribute [local implicit_reducible] comp
+  Stacks.MorphismOfTopoi.comp
 
-variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y) {V : Y.C} {U : X.C}
+variable {X Y : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}} (f : Stacks.AlgebraicGeometry.RingedSite.Hom X Y) {V : Y.C} {U : X.C}
   (c : U ⟶ f.u.obj V)
 
 /-- **Stacks 04J5's comparison at the map Stacks 04J9 relocalizes at, as it is built**: Stacks
 04J5's comparison at the representable map `h_c^#`, whiskered by the relocalization along Stacks
 04D3's isomorphism and transported across two equalities of functors. -/
-theorem Hom.relocCompareInverseImageIso_eq :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Hom.relocCompareInverseImageIso_eq :
     f.relocCompareInverseImageIso c =
       eqToIso (f.compareMid_relocalization_inverseImage_eq c) ≪≫
         Functor.isoWhiskerLeft
           (X.ringedTopos.sheafRelocalizationMorphism
             (f.inverseImageRepresentableSheafIso V).inv).toToposHom.inverseImage
-          (representableRelocalizationSheafMapCompInverseImageIso X c).symm ≪≫
+          (Stacks.AlgebraicGeometry.RingedSite.representableRelocalizationSheafMapCompInverseImageIso X c).symm ≪≫
         eqToIso (f.relocalizationSheafMap_inverseImage_eq c).symm :=
   rfl
 
 /-- **Restricting a sheaf to `f^{-1}h_V^#` and relocalizing along Stacks 04D3's isomorphism is
 restricting it to `h_{u(V)}^#`.** The two localizations differ by that isomorphism, and
 relocalizing a restriction along it is the restriction to the other object on the nose. -/
-theorem Hom.relocalization_localization_inverseImage_obj (A : Sheaf X.J (Type u)) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Hom.relocalization_localization_inverseImage_obj (A : Sheaf X.J (Type u)) :
     (X.ringedTopos.sheafRelocalizationMorphism
         (f.inverseImageRepresentableSheafIso V).inv).toToposHom.inverseImage.obj
-      ((RingedSite.sheafLocalizationMorphism X.ringedTopos
+      ((Stacks.AlgebraicGeometry.RingedSite.sheafLocalizationMorphism X.ringedTopos
         (f.inverseImageRepresentableSheaf V)).toToposHom.inverseImage.obj A) =
-      (RingedSite.sheafLocalizationMorphism X.ringedTopos
-        (representableSheaf X (f.u.obj V))).toToposHom.inverseImage.obj A :=
+      (Stacks.AlgebraicGeometry.RingedSite.sheafLocalizationMorphism X.ringedTopos
+        (Stacks.AlgebraicGeometry.RingedSite.representableSheaf X (f.u.obj V))).toToposHom.inverseImage.obj A :=
   rfl
 
 /-- **The component of the inverse of Stacks 04J5's comparison, transported.** The comparison is
@@ -217,14 +217,14 @@ Stacks 04J5's comparison at the representable map `h_c^#`, whiskered by the relo
 Stacks 04D3's isomorphism and transported across two equalities of towers of localization data;
 this reads its component as the component of Stacks 04J5's comparison between the two transports.
 -/
-theorem Hom.relocCompareInverseImageIso_inv_app_transport (A : Sheaf X.J (Type u)) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Hom.relocCompareInverseImageIso_inv_app_transport (A : Sheaf X.J (Type u)) :
     (f.relocCompareInverseImageIso c).inv.app
-        ((RingedSite.sheafLocalizationMorphism X.ringedTopos
+        ((Stacks.AlgebraicGeometry.RingedSite.sheafLocalizationMorphism X.ringedTopos
           (f.inverseImageRepresentableSheaf V)).toToposHom.inverseImage.obj A) =
       eqToHom (Stacks.CategoryTheory.obj_eq_of_comp_eq _
           (f.relocalizationSheafMap_inverseImage_eq c).symm _ _
           (f.relocalization_localization_inverseImage_obj A)) ≫
-        (representableRelocalizationSheafMapCompInverseImageIso X c).symm.inv.app _ ≫
+        (Stacks.AlgebraicGeometry.RingedSite.representableRelocalizationSheafMapCompInverseImageIso X c).symm.inv.app _ ≫
         eqToHom (Stacks.CategoryTheory.obj_eq_of_eq_comp _
           (f.compareMid_relocalization_inverseImage_eq c) _ _
           (f.relocalization_localization_inverseImage_obj A)) :=
@@ -236,17 +236,17 @@ theorem Hom.relocCompareInverseImageIso_inv_app_transport (A : Sheaf X.J (Type u
 /-- **The two transports of `Hom.relocCompareInverseImageIso_inv_app_transport` are identities.**
 Both equalities of towers of localization data are the identity at the object in question, so the
 flanking morphisms are. -/
-theorem Hom.relocCompareInverseImageIso_inv_app_eqToHom (A : Sheaf X.J (Type u)) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Hom.relocCompareInverseImageIso_inv_app_eqToHom (A : Sheaf X.J (Type u)) :
     eqToHom (Stacks.CategoryTheory.obj_eq_of_comp_eq _
           (f.relocalizationSheafMap_inverseImage_eq c).symm _ _
           (f.relocalization_localization_inverseImage_obj A)) ≫
-        (representableRelocalizationSheafMapCompInverseImageIso X c).symm.inv.app _ ≫
+        (Stacks.AlgebraicGeometry.RingedSite.representableRelocalizationSheafMapCompInverseImageIso X c).symm.inv.app _ ≫
         eqToHom (Stacks.CategoryTheory.obj_eq_of_eq_comp _
           (f.compareMid_relocalization_inverseImage_eq c) _ _
           (f.relocalization_localization_inverseImage_obj A)) =
-      (representableRelocalizationSheafMapCompInverseImageIso X c).hom.app
-        ((RingedSite.sheafLocalizationMorphism X.ringedTopos
-          (representableSheaf X (f.u.obj V))).toToposHom.inverseImage.obj A) :=
+      (Stacks.AlgebraicGeometry.RingedSite.representableRelocalizationSheafMapCompInverseImageIso X c).hom.app
+        ((Stacks.AlgebraicGeometry.RingedSite.sheafLocalizationMorphism X.ringedTopos
+          (Stacks.AlgebraicGeometry.RingedSite.representableSheaf X (f.u.obj V))).toToposHom.inverseImage.obj A) :=
   Stacks.CategoryTheory.eqToHom_comp_comp_eqToHom _ rfl rfl
 
 /-- **The component of the inverse of Stacks 04J5's comparison at the map Stacks 04J9
@@ -254,13 +254,13 @@ relocalizes at.** The comparison is Stacks 04J5's comparison at the representabl
 whiskered by the relocalization along Stacks 04D3's isomorphism and transported across two
 equalities of towers of localization data; the two transports are the identity at every object,
 so the component is the component of Stacks 04J5's comparison alone. -/
-theorem Hom.relocCompareInverseImageIso_inv_app (A : Sheaf X.J (Type u)) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Hom.relocCompareInverseImageIso_inv_app (A : Sheaf X.J (Type u)) :
     (f.relocCompareInverseImageIso c).inv.app
-        ((RingedSite.sheafLocalizationMorphism X.ringedTopos
+        ((Stacks.AlgebraicGeometry.RingedSite.sheafLocalizationMorphism X.ringedTopos
           (f.inverseImageRepresentableSheaf V)).toToposHom.inverseImage.obj A) =
-      (representableRelocalizationSheafMapCompInverseImageIso X c).hom.app
-        ((RingedSite.sheafLocalizationMorphism X.ringedTopos
-          (representableSheaf X (f.u.obj V))).toToposHom.inverseImage.obj A) :=
+      (Stacks.AlgebraicGeometry.RingedSite.representableRelocalizationSheafMapCompInverseImageIso X c).hom.app
+        ((Stacks.AlgebraicGeometry.RingedSite.sheafLocalizationMorphism X.ringedTopos
+          (Stacks.AlgebraicGeometry.RingedSite.representableSheaf X (f.u.obj V))).toToposHom.inverseImage.obj A) :=
   Eq.trans (f.relocCompareInverseImageIso_inv_app_transport c A)
     (f.relocCompareInverseImageIso_inv_app_eqToHom c A)
 
@@ -269,15 +269,15 @@ comparison of the two relocalizations, inverted, followed by Stacks 04J3's ident
 `u(V)` restricted along the relocalization of the ringed site, is Stacks 04J3's identification at
 `U`. It is the coherence of the three identifications of Stacks 04IE, at `h_U^#`, at `h_{u(V)}^#`
 and at `h_U^#/h_{u(V)}^#`. -/
-theorem Hom.relocKeyNat (A : Sheaf X.J (Type u)) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Hom.relocKeyNat (A : Sheaf X.J (Type u)) :
     (f.relocCompareInverseImageIso c).inv.app
-          ((RingedSite.sheafLocalizationMorphism X.ringedTopos
+          ((Stacks.AlgebraicGeometry.RingedSite.sheafLocalizationMorphism X.ringedTopos
             (f.inverseImageRepresentableSheaf V)).toToposHom.inverseImage.obj A) ≫
         (X.relocalizationRingedToposHom c).toToposHom.inverseImage.map
           ((X.representableLocalizationInverseImageIso (f.u.obj V)).hom.app A) =
       (X.representableLocalizationInverseImageIso U).hom.app A :=
   Eq.trans
-    (CategoryTheory.comp_right_of_eq (f.relocCompareInverseImageIso_inv_app c A) _)
+    (Stacks.CategoryTheory.comp_right_of_eq (f.relocCompareInverseImageIso_inv_app c A) _)
     (X.representableRelocalizationSheafMapCompInverseImageIso_hom_app_comp c A)
 
 /-! ### The structure maps of the two composites -/
@@ -286,25 +286,25 @@ theorem Hom.relocKeyNat (A : Sheaf X.J (Type u)) :
 sets.** The middle identification of Stacks 04J3 preceded by the relocalization of the ringed
 site along `c` has for structure map the relocalization applied to Stacks 04J3's identification
 at `u(V)`: the relocalization of a ringed site contributes the identity. -/
-theorem Hom.forgetRing_relocSiteComp_fSharpInverseImage :
-    (ringedTopos (X.over U)).forgetRing.map
-        (AlgebraicGeometry.RingedToposHom.comp (X := ringedTopos (X.over U))
-          (Y := ringedTopos (X.over (f.u.obj V)))
-          (Z := RingedSite.localizedRingedTopos X.ringedTopos
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Hom.forgetRing_relocSiteComp_fSharpInverseImage :
+    (Stacks.AlgebraicGeometry.RingedSite.ringedTopos (X.over U)).forgetRing.map
+        (comp (X := Stacks.AlgebraicGeometry.RingedSite.ringedTopos (X.over U))
+          (Y := Stacks.AlgebraicGeometry.RingedSite.ringedTopos (X.over (f.u.obj V)))
+          (Z := Stacks.AlgebraicGeometry.RingedSite.localizedRingedTopos X.ringedTopos
             (f.inverseImageRepresentableSheaf V))
           (f.compareMid V) (X.relocalizationRingedToposHom c)).fSharpInverseImage =
       (X.relocalizationRingedToposHom c).toToposHom.inverseImage.map
         ((X.representableLocalizationInverseImageIso (f.u.obj V)).hom.app
-          ((ringedTopos X).forgetRing.obj X.O)) := by
+          ((Stacks.AlgebraicGeometry.RingedSite.ringedTopos X).forgetRing.obj X.O)) := by
   refine Eq.trans (comp_fSharpInverseImage_forget
-    (X := ringedTopos (X.over U)) (Y := ringedTopos (X.over (f.u.obj V)))
-    (Z := RingedSite.localizedRingedTopos X.ringedTopos
+    (X := Stacks.AlgebraicGeometry.RingedSite.ringedTopos (X.over U)) (Y := Stacks.AlgebraicGeometry.RingedSite.ringedTopos (X.over (f.u.obj V)))
+    (Z := Stacks.AlgebraicGeometry.RingedSite.localizedRingedTopos X.ringedTopos
       (f.inverseImageRepresentableSheaf V))
     (f.compareMid V) (X.relocalizationRingedToposHom c)) ?_
-  refine Eq.trans (CategoryTheory.comp_left_of_eq _
+  refine Eq.trans (Stacks.CategoryTheory.comp_left_of_eq _
     (X.forgetRing_relocalizationRingedToposHom_fSharpInverseImage c)) ?_
   refine (Category.comp_id _).trans ?_
-  exact CategoryTheory.map_of_eq
+  exact Stacks.CategoryTheory.map_of_eq
     (X.relocalizationRingedToposHom c).toToposHom.inverseImage
     (f.forgetRing_compareMid_fSharpInverseImage V)
 
@@ -312,128 +312,128 @@ theorem Hom.forgetRing_relocSiteComp_fSharpInverseImage :
 sets.** The relocalization of the ringed topos along `s` preceded by Stacks 04J3's identification
 at `U` has for structure map Stacks 04J3's identification at `U`: the relocalization of a ringed
 topos contributes the identity. -/
-theorem Hom.forgetRing_relocToposComp_fSharpInverseImage :
-    (ringedTopos (X.over U)).forgetRing.map
-        (AlgebraicGeometry.RingedToposHom.comp (X := ringedTopos (X.over U))
-          (Y := RingedSite.localizedRingedTopos X.ringedTopos (representableSheaf X U))
-          (Z := RingedSite.localizedRingedTopos X.ringedTopos
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Hom.forgetRing_relocToposComp_fSharpInverseImage :
+    (Stacks.AlgebraicGeometry.RingedSite.ringedTopos (X.over U)).forgetRing.map
+        (comp (X := Stacks.AlgebraicGeometry.RingedSite.ringedTopos (X.over U))
+          (Y := Stacks.AlgebraicGeometry.RingedSite.localizedRingedTopos X.ringedTopos (Stacks.AlgebraicGeometry.RingedSite.representableSheaf X U))
+          (Z := Stacks.AlgebraicGeometry.RingedSite.localizedRingedTopos X.ringedTopos
             (f.inverseImageRepresentableSheaf V))
           (X.ringedTopos.sheafRelocalizationMorphism (f.relocalizationSheafMap c))
-          (representableLocalizationRingedMorphism X U)).fSharpInverseImage =
+          (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationRingedMorphism X U)).fSharpInverseImage =
       (X.representableLocalizationInverseImageIso U).hom.app
-        ((ringedTopos X).forgetRing.obj X.O) := by
+        ((Stacks.AlgebraicGeometry.RingedSite.ringedTopos X).forgetRing.obj X.O) := by
   refine Eq.trans (comp_fSharpInverseImage_forget
-    (X := ringedTopos (X.over U))
-    (Y := RingedSite.localizedRingedTopos X.ringedTopos (representableSheaf X U))
-    (Z := RingedSite.localizedRingedTopos X.ringedTopos
+    (X := Stacks.AlgebraicGeometry.RingedSite.ringedTopos (X.over U))
+    (Y := Stacks.AlgebraicGeometry.RingedSite.localizedRingedTopos X.ringedTopos (Stacks.AlgebraicGeometry.RingedSite.representableSheaf X U))
+    (Z := Stacks.AlgebraicGeometry.RingedSite.localizedRingedTopos X.ringedTopos
       (f.inverseImageRepresentableSheaf V))
     (X.ringedTopos.sheafRelocalizationMorphism (f.relocalizationSheafMap c))
-    (representableLocalizationRingedMorphism X U)) ?_
+    (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationRingedMorphism X U)) ?_
   refine Eq.trans (congrArg (fun z =>
-      (representableLocalizationRingedMorphism X U).toToposHom.inverseImage.map z ≫
-        (ringedTopos (X.over U)).forgetRing.map
-          (representableLocalizationRingedMorphism X U).fSharpInverseImage)
+      (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationRingedMorphism X U).toToposHom.inverseImage.map z ≫
+        (Stacks.AlgebraicGeometry.RingedSite.ringedTopos (X.over U)).forgetRing.map
+          (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationRingedMorphism X U).fSharpInverseImage)
     (forgetRing_sheafRelocalizationMorphism_fSharpInverseImage X.ringedTopos
       (f.relocalizationSheafMap c))) ?_
   refine Eq.trans (congrArg (fun z => z ≫
-      (ringedTopos (X.over U)).forgetRing.map
-        (representableLocalizationRingedMorphism X U).fSharpInverseImage)
-    ((representableLocalizationRingedMorphism X U).toToposHom.inverseImage.map_id _)) ?_
+      (Stacks.AlgebraicGeometry.RingedSite.ringedTopos (X.over U)).forgetRing.map
+        (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationRingedMorphism X U).fSharpInverseImage)
+    ((Stacks.AlgebraicGeometry.RingedSite.representableLocalizationRingedMorphism X U).toToposHom.inverseImage.map_id _)) ?_
   exact (Category.id_comp _).trans
-    (forgetRing_representableLocalizationRingedMorphism_fSharpInverseImage X U)
+    (Stacks.AlgebraicGeometry.RingedSite.forgetRing_representableLocalizationRingedMorphism_fSharpInverseImage X U)
 
 /-! ### Stacks 04J5 as a 2-isomorphism of ringed topoi
 
 Below this point Stacks 04J5's comparison of inverse images is an atom. -/
 
 attribute [local irreducible]
-  AlgebraicGeometry.RingedSite.Hom.relocCompareInverseImageIso
+  Stacks.AlgebraicGeometry.RingedSite.Hom.relocCompareInverseImageIso
 
 /-- **Stacks 04J5 in the sheaf-morphism description, as a 2-isomorphism of morphisms of ringed
 topoi.** The middle identification of Stacks 04J3 preceded by the relocalization of the ringed
 site along `c` *is* the relocalization of the ringed topos along `s : h_U^# ⟶ f^{-1}h_V^#`
 preceded by Stacks 04J3's identification at `U`. -/
-noncomputable def Hom.relocCompareTwoIso :
-    AlgebraicGeometry.RingedToposHom.TwoIso
-      (A := ringedTopos (X.over U))
-      (B := RingedSite.localizedRingedTopos X.ringedTopos
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSite.Hom.relocCompareTwoIso :
+    TwoIso
+      (A := Stacks.AlgebraicGeometry.RingedSite.ringedTopos (X.over U))
+      (B := Stacks.AlgebraicGeometry.RingedSite.localizedRingedTopos X.ringedTopos
         (f.inverseImageRepresentableSheaf V))
-      (AlgebraicGeometry.RingedToposHom.comp (X := ringedTopos (X.over U))
-        (Y := ringedTopos (X.over (f.u.obj V)))
-        (Z := RingedSite.localizedRingedTopos X.ringedTopos
+      (comp (X := Stacks.AlgebraicGeometry.RingedSite.ringedTopos (X.over U))
+        (Y := Stacks.AlgebraicGeometry.RingedSite.ringedTopos (X.over (f.u.obj V)))
+        (Z := Stacks.AlgebraicGeometry.RingedSite.localizedRingedTopos X.ringedTopos
           (f.inverseImageRepresentableSheaf V))
         (f.compareMid V) (X.relocalizationRingedToposHom c))
-      (AlgebraicGeometry.RingedToposHom.comp (X := ringedTopos (X.over U))
-        (Y := RingedSite.localizedRingedTopos X.ringedTopos (representableSheaf X U))
-        (Z := RingedSite.localizedRingedTopos X.ringedTopos
+      (comp (X := Stacks.AlgebraicGeometry.RingedSite.ringedTopos (X.over U))
+        (Y := Stacks.AlgebraicGeometry.RingedSite.localizedRingedTopos X.ringedTopos (Stacks.AlgebraicGeometry.RingedSite.representableSheaf X U))
+        (Z := Stacks.AlgebraicGeometry.RingedSite.localizedRingedTopos X.ringedTopos
           (f.inverseImageRepresentableSheaf V))
         (X.ringedTopos.sheafRelocalizationMorphism (f.relocalizationSheafMap c))
-        (representableLocalizationRingedMorphism X U)) :=
+        (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationRingedMorphism X U)) :=
   TwoIso.ofInverseImageIso
-    (A := ringedTopos (X.over U))
-    (B := RingedSite.localizedRingedTopos X.ringedTopos
+    (A := Stacks.AlgebraicGeometry.RingedSite.ringedTopos (X.over U))
+    (B := Stacks.AlgebraicGeometry.RingedSite.localizedRingedTopos X.ringedTopos
       (f.inverseImageRepresentableSheaf V))
-    (p := AlgebraicGeometry.RingedToposHom.comp (X := ringedTopos (X.over U))
-      (Y := ringedTopos (X.over (f.u.obj V)))
-      (Z := RingedSite.localizedRingedTopos X.ringedTopos
+    (p := comp (X := Stacks.AlgebraicGeometry.RingedSite.ringedTopos (X.over U))
+      (Y := Stacks.AlgebraicGeometry.RingedSite.ringedTopos (X.over (f.u.obj V)))
+      (Z := Stacks.AlgebraicGeometry.RingedSite.localizedRingedTopos X.ringedTopos
         (f.inverseImageRepresentableSheaf V))
       (f.compareMid V) (X.relocalizationRingedToposHom c))
-    (q := AlgebraicGeometry.RingedToposHom.comp (X := ringedTopos (X.over U))
-      (Y := RingedSite.localizedRingedTopos X.ringedTopos (representableSheaf X U))
-      (Z := RingedSite.localizedRingedTopos X.ringedTopos
+    (q := comp (X := Stacks.AlgebraicGeometry.RingedSite.ringedTopos (X.over U))
+      (Y := Stacks.AlgebraicGeometry.RingedSite.localizedRingedTopos X.ringedTopos (Stacks.AlgebraicGeometry.RingedSite.representableSheaf X U))
+      (Z := Stacks.AlgebraicGeometry.RingedSite.localizedRingedTopos X.ringedTopos
         (f.inverseImageRepresentableSheaf V))
       (X.ringedTopos.sheafRelocalizationMorphism (f.relocalizationSheafMap c))
-      (representableLocalizationRingedMorphism X U))
+      (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationRingedMorphism X U))
     (f.relocCompareInverseImageIso c).symm (by
       rw [f.forgetRing_relocSiteComp_fSharpInverseImage c,
         f.forgetRing_relocToposComp_fSharpInverseImage c]
-      exact f.relocKeyNat c ((ringedTopos X).forgetRing.obj X.O))
+      exact f.relocKeyNat c ((Stacks.AlgebraicGeometry.RingedSite.ringedTopos X).forgetRing.obj X.O))
 
 /-! ### The two relocalization triangles, as conjugates -/
 
 /-- The 2-isomorphism of Stacks 04IY's relocalization triangle is, by construction, the canonical
 comparison of two right adjoints of the same functor. -/
-theorem relocalizationTriangle_e_hom_rightAdjointUniq (Z : RingedSite.{u, u, u}) {W W' : Z.C}
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.relocalizationTriangle_e_hom_rightAdjointUniq (Z : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) {W W' : Z.C}
     (a : W ⟶ W') :
-    (relocalizationTriangle Z a).e.hom =
+    (Stacks.AlgebraicGeometry.RingedSite.relocalizationTriangle Z a).e.hom =
       (Adjunction.rightAdjointUniq
         ((Z.localizationRingedToposHom W).toToposHom.adj.ofNatIsoLeft
-          (eqToIso (inverseImage_eq Z.J a (Type u))))
+          (eqToIso (Stacks.inverseImage_eq Z.J a (Type u))))
         ((Z.localizationRingedToposHom W').toToposHom.adj.comp
           (Z.relocalizationRingedToposHom a).toToposHom.adj)).hom := rfl
 
 /-- **The relocalization triangle of Stacks 04IY, as a conjugate.** -/
-theorem relocalizationTriangle_e_hom_eq (Z : RingedSite.{u, u, u}) {W W' : Z.C} (a : W ⟶ W') :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.relocalizationTriangle_e_hom_eq (Z : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) {W W' : Z.C} (a : W ⟶ W') :
     conjugateEquiv (Z.localizationRingedToposHom W).toToposHom.adj
         ((Z.localizationRingedToposHom W').toToposHom.adj.comp
           (Z.relocalizationRingedToposHom a).toToposHom.adj)
-        (eqToIso (inverseImage_eq Z.J a (Type u))).inv =
-      (relocalizationTriangle Z a).e.hom :=
+        (eqToIso (Stacks.inverseImage_eq Z.J a (Type u))).inv =
+      (Stacks.AlgebraicGeometry.RingedSite.relocalizationTriangle Z a).e.hom :=
   (Stacks.CategoryTheory.rightAdjointUniq_ofNatIsoLeft_left_hom _ _ _).symm.trans
-    (relocalizationTriangle_e_hom_rightAdjointUniq Z a).symm
+    (Stacks.AlgebraicGeometry.RingedSite.relocalizationTriangle_e_hom_rightAdjointUniq Z a).symm
 
 /-- The 04IY side of Stacks 04J9's compatibility of the two relocalization triangles, unfolded:
 Stacks 04J3's identification at `U` followed by the relocalization triangle of Stacks 04IY. -/
-theorem Hom.relocTriangleCompareSite_e_hom_comp :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Hom.relocTriangleCompareSite_e_hom_comp :
     (f.relocTriangleCompareSite c).e.hom =
-      (localizationTwoIso X U).e.hom ≫ (relocalizationTriangle X c).e.hom := rfl
+      (Stacks.AlgebraicGeometry.RingedSite.localizationTwoIso X U).e.hom ≫ (Stacks.AlgebraicGeometry.RingedSite.relocalizationTriangle X c).e.hom := rfl
 
 /-- **The 04IY side of Stacks 04J9's compatibility of the two relocalization triangles, as a
 conjugate.** -/
-theorem Hom.relocTriangleCompareSite_e_hom_eq :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Hom.relocTriangleCompareSite_e_hom_eq :
     conjugateEquiv
-        ((RingedSite.sheafLocalizationMorphism X.ringedTopos
-            (representableSheaf X U)).toToposHom.adj.comp
-          (representableLocalizationRingedMorphism X U).toToposHom.adj)
+        ((Stacks.AlgebraicGeometry.RingedSite.sheafLocalizationMorphism X.ringedTopos
+            (Stacks.AlgebraicGeometry.RingedSite.representableSheaf X U)).toToposHom.adj.comp
+          (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationRingedMorphism X U).toToposHom.adj)
         ((X.localizationRingedToposHom (f.u.obj V)).toToposHom.adj.comp
           (X.relocalizationRingedToposHom c).toToposHom.adj)
-        ((eqToIso (inverseImage_eq X.J c (Type u))).inv ≫
+        ((eqToIso (Stacks.inverseImage_eq X.J c (Type u))).inv ≫
           (X.representableLocalizationInverseImageIso U).inv) =
       (f.relocTriangleCompareSite c).e.hom :=
   Eq.trans
     (Stacks.CategoryTheory.conjugateEquiv_comp₂_eq _ _ _ _ _
-      (localizationTwoIso_e_hom_eq X U)
-      (relocalizationTriangle_e_hom_eq X c))
+      (Stacks.AlgebraicGeometry.RingedSite.localizationTwoIso_e_hom_eq X U)
+      (Stacks.AlgebraicGeometry.RingedSite.relocalizationTriangle_e_hom_eq X c))
     (f.relocTriangleCompareSite_e_hom_comp c).symm
 
 /-- The 04J4 side of Stacks 04J9's compatibility of the two relocalization triangles, unfolded
@@ -441,20 +441,20 @@ into its five factors: Stacks 04J4's relocalization triangle whiskered by Stacks
 identification at `U`, an associator, `Hom.relocCompareTwoIso` inverted and whiskered by the
 localization at `f^{-1}h_V^#`, the opposite associator, and the middle identification whiskered
 by the relocalization of the ringed site. -/
-theorem Hom.relocTriangleCompareTopos_e_hom_comp :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Hom.relocTriangleCompareTopos_e_hom_comp :
     (f.relocTriangleCompareTopos c (f.relocCompareTwoIso c)).e.hom =
-      (TwoIso.whiskerLeft (representableLocalizationRingedMorphism X U)
+      (TwoIso.whiskerLeft (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationRingedMorphism X U)
             (toposRelocalizationTriangle X.ringedTopos
               (f.relocalizationSheafMap c))).e.hom ≫
-        (TwoIso.associator (representableLocalizationRingedMorphism X U)
+        (TwoIso.associator (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationRingedMorphism X U)
               (X.ringedTopos.sheafRelocalizationMorphism (f.relocalizationSheafMap c))
-              (RingedSite.sheafLocalizationMorphism X.ringedTopos
+              (Stacks.AlgebraicGeometry.RingedSite.sheafLocalizationMorphism X.ringedTopos
                 (f.inverseImageRepresentableSheaf V))).symm.e.hom ≫
           ((f.relocCompareTwoIso c).symm.whiskerRight
-                (RingedSite.sheafLocalizationMorphism X.ringedTopos
+                (Stacks.AlgebraicGeometry.RingedSite.sheafLocalizationMorphism X.ringedTopos
                   (f.inverseImageRepresentableSheaf V))).e.hom ≫
             (TwoIso.associator (X.relocalizationRingedToposHom c) (f.compareMid V)
-                  (RingedSite.sheafLocalizationMorphism X.ringedTopos
+                  (Stacks.AlgebraicGeometry.RingedSite.sheafLocalizationMorphism X.ringedTopos
                     (f.inverseImageRepresentableSheaf V))).e.hom ≫
               (TwoIso.whiskerLeft (X.relocalizationRingedToposHom c)
                 (f.kapMid V)).e.hom := rfl
@@ -462,9 +462,9 @@ theorem Hom.relocTriangleCompareTopos_e_hom_comp :
 
 /-- `Hom.kapMid_e_hom_eq'` with the relocalization triangle's identity contracted away: the
 middle identification is the conjugate of Stacks 04J3's comparison at `u(V)` alone. -/
-theorem Hom.kapMid_e_hom_eq'' :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Hom.kapMid_e_hom_eq'' :
     conjugateEquiv
-        ((RingedSite.sheafLocalizationMorphism X.ringedTopos
+        ((Stacks.AlgebraicGeometry.RingedSite.sheafLocalizationMorphism X.ringedTopos
             (f.inverseImageRepresentableSheaf V)).toToposHom.adj.comp
           (f.compareMid V).toToposHom.adj)
         (X.localizationRingedToposHom (f.u.obj V)).toToposHom.adj
@@ -480,35 +480,35 @@ triangles.** Read on inverse images, the 04J4 side — Stacks 04J3's identificat
 restricted along the relocalization of Stacks 04IY, followed by Stacks 04J5's comparison
 restricted along `j_{f^{-1}h_V^#}` — is the 04IY side: the strict identity of Stacks 03EH
 followed by Stacks 04J3's identification at `U`. -/
-theorem Hom.relocTriangleInverseImageIdentity :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Hom.relocTriangleInverseImageIdentity :
     Functor.whiskerRight (X.representableLocalizationInverseImageIso (f.u.obj V)).inv
           (X.relocalizationRingedToposHom c).toToposHom.inverseImage ≫
         Functor.whiskerLeft
-            (RingedSite.sheafLocalizationMorphism X.ringedTopos
+            (Stacks.AlgebraicGeometry.RingedSite.sheafLocalizationMorphism X.ringedTopos
               (f.inverseImageRepresentableSheaf V)).toToposHom.inverseImage
             (f.relocCompareInverseImageIso c).hom ≫
           Functor.whiskerRight
-            (𝟙 (RingedSite.sheafLocalizationMorphism X.ringedTopos
-              (representableSheaf X U)).toToposHom.inverseImage)
-            (representableLocalizationRingedMorphism X U).toToposHom.inverseImage =
-      (eqToIso (inverseImage_eq X.J c (Type u))).inv ≫
+            (𝟙 (Stacks.AlgebraicGeometry.RingedSite.sheafLocalizationMorphism X.ringedTopos
+              (Stacks.AlgebraicGeometry.RingedSite.representableSheaf X U)).toToposHom.inverseImage)
+            (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationRingedMorphism X U).toToposHom.inverseImage =
+      (eqToIso (Stacks.inverseImage_eq X.J c (Type u))).inv ≫
         (X.representableLocalizationInverseImageIso U).inv := by
   refine NatTrans.ext (funext fun A ↦ ?_)
   refine Eq.trans (NatTrans.comp_app _ _ A) ?_
-  refine Eq.trans (CategoryTheory.comp_left_of_eq _ (NatTrans.comp_app _ _ A)) ?_
-  refine Eq.trans (CategoryTheory.comp_left_of_eq _ (CategoryTheory.comp_left_of_eq _
+  refine Eq.trans (Stacks.CategoryTheory.comp_left_of_eq _ (NatTrans.comp_app _ _ A)) ?_
+  refine Eq.trans (Stacks.CategoryTheory.comp_left_of_eq _ (Stacks.CategoryTheory.comp_left_of_eq _
     (Eq.trans (Functor.whiskerRight_app _ _ _)
-      (Eq.trans (CategoryTheory.map_of_eq _ (NatTrans.id_app _ _))
-        ((representableLocalizationRingedMorphism X
+      (Eq.trans (Stacks.CategoryTheory.map_of_eq _ (NatTrans.id_app _ _))
+        ((Stacks.AlgebraicGeometry.RingedSite.representableLocalizationRingedMorphism X
           U).toToposHom.inverseImage.map_id _))))) ?_
-  refine Eq.trans (CategoryTheory.comp_left_of_eq _ (Category.comp_id _)) ?_
+  refine Eq.trans (Stacks.CategoryTheory.comp_left_of_eq _ (Category.comp_id _)) ?_
   refine Eq.trans ?_ (Eq.trans (NatTrans.comp_app _ _ A)
-    (Eq.trans (CategoryTheory.comp_right_of_eq
-        (show (eqToIso (inverseImage_eq X.J c (Type u))).inv.app A = 𝟙 _ from rfl) _)
+    (Eq.trans (Stacks.CategoryTheory.comp_right_of_eq
+        (show (eqToIso (Stacks.inverseImage_eq X.J c (Type u))).inv.app A = 𝟙 _ from rfl) _)
       (Category.id_comp _))).symm
   exact (Stacks.CategoryTheory.inv_comp_eq_of_comp₂
     ((f.relocCompareInverseImageIso c).app
-      ((RingedSite.sheafLocalizationMorphism X.ringedTopos
+      ((Stacks.AlgebraicGeometry.RingedSite.sheafLocalizationMorphism X.ringedTopos
         (f.inverseImageRepresentableSheaf V)).toToposHom.inverseImage.obj A)).symm
     ((X.relocalizationRingedToposHom c).toToposHom.inverseImage.mapIso
       ((X.representableLocalizationInverseImageIso (f.u.obj V)).app A))
@@ -516,24 +516,24 @@ theorem Hom.relocTriangleInverseImageIdentity :
     (f.relocKeyNat c A)).symm
 
 /-- **Stacks 04J9's compatibility of the two relocalization triangles.** -/
-theorem Hom.relocTriangleCompareSite_eq_relocTriangleCompareTopos :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Hom.relocTriangleCompareSite_eq_relocTriangleCompareTopos :
     f.relocTriangleCompareSite c =
       f.relocTriangleCompareTopos c (f.relocCompareTwoIso c) := by
-  apply AlgebraicGeometry.RingedToposHom.TwoIso.ext_hom
+  apply TwoIso.ext_hom
   have hT := Stacks.CategoryTheory.conjugateEquiv_comp₅_eq _ _ _ _ _ _ _ _ _ _ _
     (conjugateEquiv_whiskerLeft_toposRelocalizationTriangle (f.relocalizationSheafMap c)
-      (representableLocalizationRingedMorphism X U))
-    (conjugateEquiv_associator_symm_e_hom (representableLocalizationRingedMorphism X U)
+      (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationRingedMorphism X U))
+    (conjugateEquiv_associator_symm_e_hom (Stacks.AlgebraicGeometry.RingedSite.representableLocalizationRingedMorphism X U)
       (X.ringedTopos.sheafRelocalizationMorphism (f.relocalizationSheafMap c))
-      (RingedSite.sheafLocalizationMorphism X.ringedTopos
+      (Stacks.AlgebraicGeometry.RingedSite.sheafLocalizationMorphism X.ringedTopos
         (f.inverseImageRepresentableSheaf V)))
     (conjugateEquiv_twoIso_whiskerRight_comp (f.relocCompareTwoIso c).symm
-      (RingedSite.sheafLocalizationMorphism X.ringedTopos
+      (Stacks.AlgebraicGeometry.RingedSite.sheafLocalizationMorphism X.ringedTopos
         (f.inverseImageRepresentableSheaf V))
       (conjugateEquiv_ofInverseImageIso_symm_e_hom
         (f.relocCompareInverseImageIso c).symm _))
     (conjugateEquiv_associator_e_hom (X.relocalizationRingedToposHom c) (f.compareMid V)
-      (RingedSite.sheafLocalizationMorphism X.ringedTopos
+      (Stacks.AlgebraicGeometry.RingedSite.sheafLocalizationMorphism X.ringedTopos
         (f.inverseImageRepresentableSheaf V)))
     (conjugateEquiv_twoIso_whiskerLeft_comp_source (X.relocalizationRingedToposHom c)
       (f.kapMid V) f.kapMid_e_hom_eq'')
@@ -552,7 +552,7 @@ Stacks 04J8 agree via the identifications of Stacks 04J3: there is a 2-isomorphi
 Stacks 04J1 *is* the localization square of Stacks 04J8. -/
 @[stacks 04J9 "the commutative diagrams of 04J1 and of 04J8 agree via the identifications of
   04J3"]
-theorem Hom.relocalizedComparison : f.RelocalizedComparisonStatement c :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Hom.relocalizedComparison : f.RelocalizedComparisonStatement c :=
   f.exists_relocalizedComparison_of_relocTriangles V c (f.relocCompareTwoIso c)
     (f.relocTriangleCompareSite_eq_relocTriangleCompareTopos c)
 

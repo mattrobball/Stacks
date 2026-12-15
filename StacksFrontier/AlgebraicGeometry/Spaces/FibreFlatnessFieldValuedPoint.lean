@@ -74,11 +74,12 @@ tautological lift of `x̄`.
 * [Stacks Project, Tag 02X2](https://stacks.math.columbia.edu/tag/02X2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -319,20 +320,21 @@ theorem RingHom.flat_quotient_lift_congr {A T : Type*} [CommRing A] [CommRing T]
   rfl
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Shortcut instance: instance search for products of presheaves on the big fppf site times
 out in Lean v4.35.0. -/
 local instance (priority := high) hasLimitsOfShape_discrete_presheaf_fibreFlatnessFieldValuedPoint
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (J : Type) : HasLimitsOfShape (Discrete J) ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   functorCategoryHasLimitsOfShape
 
 /-- Shortcut instance: pullbacks of presheaves on the big fppf site (instance search times out
 in Lean v4.35.0). -/
 local instance (priority := high) hasPullback_presheaf_fibreFlatnessFieldValuedPoint
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -655,7 +657,7 @@ theorem exists_geometricPoint_fieldPointFibre_of_dominates (xbar : GeometricPoin
 `F` and a geometric point `x̄'` of `X_z` above the `K`-rational point determined by `x`,
 condition (2) at `x` is condition (1) of Stacks 05WY at the image of `x̄'` in `X`. -/
 theorem isFlatOnFibreAtFieldValuedPoint_iff_of_image (F : Modules.{u, u} B S hS X.obj X.property)
-    [F.IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite F)]
     (x' : GeometricPoint B S hS (fieldPointFibreSource B S hS f h p).obj)
     (hx' : x'.image = fieldPointFibrePoint B S hS f h p) :
     IsFlatOnFibreAtFieldValuedPoint B S hS f h p F ↔
@@ -672,7 +674,7 @@ quasi-coherent `F` and two geometric points `x̄₁`, `x̄₂` of `X` over the s
 the fibre `F_{x̄}/𝔪_{z̄} F_{x̄}` is flat over `𝒪_{Y, ȳ}/𝔪_{z̄} 𝒪_{Y, ȳ}` at `x̄₁` exactly when it
 is at `x̄₂`. -/
 theorem isFibreFlatOverAtGeometricPoint_iff_of_image_eq (F : Modules.{u, u} B S hS X.obj X.property)
-    [F.IsQuasicoherentOnSite] (x₁ x₂ : GeometricPoint B S hS X.obj) (hx : x₁.image = x₂.image) :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] (x₁ x₂ : GeometricPoint B S hS X.obj) (hx : x₁.image = x₂.image) :
     IsFibreFlatOverAtGeometricPoint B S hS f h F x₁ ↔
       IsFibreFlatOverAtGeometricPoint B S hS f h F x₂ := by
   obtain ⟨x₃, h₃₁, h₃₂⟩ := GeometricPoint.exists_common_extension x₁ x₂ rfl hx.symm
@@ -704,7 +706,7 @@ In particular neither condition depends on the choices made. -/
 @[stacks 05WY "(1) iff (2), for every geometric point over x and every field-valued \
   representative of x"]
 theorem isFlatOnFibreAtFieldValuedPoint_iff_isFibreFlatOverAtGeometricPoint
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] (x : points B S hS X.obj)
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] (x : points B S hS X.obj)
     (xbar : GeometricPoint B S hS X.obj) (hxbar : xbar.LiesOver x)
     (hp : p.class B S hS X.obj = x) :
     IsFlatOnFibreAtFieldValuedPoint B S hS f h p F ↔
@@ -720,3 +722,4 @@ end Fibre
 end AlgebraicGeometry.Space
 
 end
+end Stacks

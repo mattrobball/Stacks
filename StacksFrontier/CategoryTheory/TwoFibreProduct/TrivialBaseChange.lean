@@ -38,11 +38,13 @@ This square is a 2-fibre product: *the base change of `f` along the identity of 
 * [Stacks Project, Tag 003Q](https://stacks.math.columbia.edu/tag/003Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Bicategory
+open scoped _root_.CategoryTheory.Bicategory
 
 universe w v u
 
@@ -81,3 +83,4 @@ noncomputable def isTwoFibreProduct_trivialBaseChangeSquare {x z : B} (f : x ⟶
 end CategoryTheory.Bicategory
 
 end
+end Stacks

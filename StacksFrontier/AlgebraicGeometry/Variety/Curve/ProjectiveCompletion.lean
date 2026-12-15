@@ -72,15 +72,15 @@ namespace Stacks.CurveProjectiveCompletion
 subsets. -/
 theorem closureSingleton_lt_of_specializes {Z : Type*} [TopologicalSpace Z] [T0Space Z] {x y : Z}
     (hxy : x ⤳ y) (hne : x ≠ y) :
-    IrreducibleCloseds.closureSingleton y < IrreducibleCloseds.closureSingleton x := by
+    Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton y < Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton x := by
   refine lt_of_le_of_ne ?_ ?_
-  · rw [← SetLike.coe_subset_coe, IrreducibleCloseds.coe_closureSingleton,
-      IrreducibleCloseds.coe_closureSingleton]
+  · rw [← SetLike.coe_subset_coe, Stacks.TopologicalSpace.IrreducibleCloseds.coe_closureSingleton,
+      Stacks.TopologicalSpace.IrreducibleCloseds.coe_closureSingleton]
     exact closure_minimal
       (Set.singleton_subset_iff.mpr (specializes_iff_mem_closure.mp hxy)) isClosed_closure
   · intro heq
     have hclosures : closure ({y} : Set Z) = closure {x} := by
-      simpa only [IrreducibleCloseds.coe_closureSingleton] using
+      simpa only [Stacks.TopologicalSpace.IrreducibleCloseds.coe_closureSingleton] using
         congrArg (fun C : IrreducibleCloseds Z => (C : Set Z)) heq
     have hyx : y ⤳ x := by
       rw [specializes_iff_mem_closure, hclosures]
@@ -125,9 +125,9 @@ theorem finite_compl_of_genericPoints_subset {Z : Type*} [TopologicalSpace Z] [T
       have hchain : (2 : WithBot ℕ∞) ≤ topologicalKrullDim Z := by
         unfold topologicalKrullDim Order.krullDim
         refine le_iSup_of_le
-          (((RelSeries.singleton _ (IrreducibleCloseds.closureSingleton ξ)).cons
-            (IrreducibleCloseds.closureSingleton η) h12).cons
-              (IrreducibleCloseds.closureSingleton z) (by exact h01)) le_rfl
+          (((RelSeries.singleton _ (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton ξ)).cons
+            (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton η) h12).cons
+              (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton z) (by exact h01)) le_rfl
       exact absurd (hchain.trans hdim) (by norm_num)
     exact ⟨η, Set.eq_singleton_iff_unique_mem.mpr ⟨hηC.mem, hEq⟩⟩
   refine ⟨?_, ?_⟩
@@ -178,15 +178,15 @@ theorem topologicalKrullDim_le_of_dense_isOpenImmersion (k : Type u) [Field k]
     (q : Y ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType f] [LocallyOfFiniteType q]
     [NoetherianSpace Y] (hq : j ≫ q = f) (hdense : Dense (Set.range j.base)) :
     topologicalKrullDim (Y : Type u) ≤ topologicalKrullDim (X : Type u) := by
-  rw [topologicalKrullDim_eq_iSup_trdeg_residueField k Y q]
+  rw [AlgebraicGeometry.topologicalKrullDim_eq_iSup_trdeg_residueField k Y q]
   refine iSup_le fun y => ?_
   obtain ⟨y, hygen⟩ := y
-  obtain ⟨x, rfl⟩ := NoetherianSpace.mem_of_mem_genericPoints_of_dense
+  obtain ⟨x, rfl⟩ := Stacks.TopologicalSpace.NoetherianSpace.mem_of_mem_genericPoints_of_dense
     j.isOpenEmbedding.isOpen_range hdense hygen
-  have hxgen : x ∈ genericPoints X := genericPoints_preimage_of_isOpenImmersion j hygen
+  have hxgen : x ∈ genericPoints X := AlgebraicGeometry.genericPoints_preimage_of_isOpenImmersion j hygen
   have h := trdeg_residueField_of_isOpenImmersion k j f q hq x
   refine (congrArg (fun d : Cardinal => (Cardinal.toENat d : WithBot ℕ∞)) h.symm).trans_le ?_
-  rw [topologicalKrullDim_eq_iSup_trdeg_residueField k X f]
+  rw [AlgebraicGeometry.topologicalKrullDim_eq_iSup_trdeg_residueField k X f]
   exact le_iSup_of_le (⟨x, hxgen⟩ : genericPoints X) le_rfl
 
 /-! ### Stacks Tag 0BXV -/
@@ -202,34 +202,34 @@ theorem exists_projective_completion_aux_of_isHQuasiProjective
     (hdim : topologicalKrullDim (X : Type u) ≤ 1) :
     ∃ (Y : Scheme.{u}) (q : Y ⟶ Spec (CommRingCat.of k)) (j : X ⟶ Y) (hj : IsOpenImmersion j),
       letI : IsOpenImmersion j := hj
-      j ≫ q = f ∧ IsProjectiveMorphism q ∧ LocallyOfFiniteType q ∧
+      j ≫ q = f ∧ AlgebraicGeometry.IsProjectiveMorphism q ∧ LocallyOfFiniteType q ∧
         topologicalKrullDim (Y : Type u) ≤ 1 ∧ IsDominant j ∧
-        Scheme.Opens.IsSchemeTheoreticallyDense j.opensRange ∧
+        AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense j.opensRange ∧
         ((Set.range j.base)ᶜ).Finite ∧
         ∀ y : Y, y ∉ Set.range j.base → IsClosed ({y} : Set Y) := by
   obtain ⟨n, g, hg, hgqc, hgf⟩ := hqp
   have : IsImmersion g := hg
   have : QuasiCompact g := hgqc
-  have hj : IsOpenImmersion g.toImage := isOpenImmersion_toImage g (Or.inl hgqc)
+  have hj : IsOpenImmersion g.toImage := AlgebraicGeometry.isOpenImmersion_toImage g (Or.inl hgqc)
   have : IsOpenImmersion g.toImage := hj
-  set q := g.imageι ≫ (projectiveSpaceOver n (Spec (CommRingCat.of k)) ↘ Spec (CommRingCat.of k))
+  set q := g.imageι ≫ (AlgebraicGeometry.projectiveSpaceOver n (Spec (CommRingCat.of k)) ↘ Spec (CommRingCat.of k))
   have hjq : g.toImage ≫ q = f := by
     rw [← Category.assoc, Scheme.Hom.toImage_imageι]
     exact hgf
-  have hproj : IsProjectiveMorphism q := ⟨n, g.imageι, inferInstance, rfl⟩
-  have := isProper_projectiveSpaceOver n (Spec (CommRingCat.of k))
+  have hproj : AlgebraicGeometry.IsProjectiveMorphism q := ⟨n, g.imageι, inferInstance, rfl⟩
+  have := AlgebraicGeometry.isProper_projectiveSpaceOver n (Spec (CommRingCat.of k))
   have hqft : LocallyOfFiniteType q := inferInstance
   have : IsLocallyNoetherian g.image := LocallyOfFiniteType.isLocallyNoetherian q
   have : CompactSpace g.image := QuasiCompact.compactSpace_of_compactSpace q
-  have : IsNoetherian g.image := AlgebraicGeometry.IsNoetherian.mk
-  have hdom : IsDominant g.toImage := isDominant_toImage g (Or.inl hgqc)
-  have hstd : Scheme.Opens.IsSchemeTheoreticallyDense g.toImage.opensRange :=
-    isSchemeTheoreticallyDense_toImage g (Or.inl hgqc)
+  have : AlgebraicGeometry.IsNoetherian g.image := AlgebraicGeometry.IsNoetherian.mk
+  have hdom : IsDominant g.toImage := AlgebraicGeometry.isDominant_toImage g (Or.inl hgqc)
+  have hstd : AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense g.toImage.opensRange :=
+    AlgebraicGeometry.isSchemeTheoreticallyDense_toImage g (Or.inl hgqc)
   have hdimY : topologicalKrullDim (g.image : Type u) ≤ 1 :=
     (topologicalKrullDim_le_of_dense_isOpenImmersion k g.toImage f q hjq hdom.denseRange).trans hdim
   obtain ⟨hfin, hclosed⟩ :=
     finite_compl_of_genericPoints_subset g.toImage.isOpenEmbedding.isOpen_range hdimY
-      ((isDominant_iff_genericPoints_subset_range g.toImage).mp hdom)
+      ((AlgebraicGeometry.isDominant_iff_genericPoints_subset_range g.toImage).mp hdom)
   exact ⟨g.image, _, g.toImage, hj, hjq, hproj, hqft, hdimY, hdom, hstd, hfin, hclosed⟩
 
 /-- Assuming `h09NZ`, the statement of [Stacks, Tag 09NZ], a separated scheme `X` of finite type
@@ -243,9 +243,9 @@ theorem exists_projective_completion_aux
     (hdim : topologicalKrullDim (X : Type u) ≤ 1) :
     ∃ (Y : Scheme.{u}) (q : Y ⟶ Spec (CommRingCat.of k)) (j : X ⟶ Y) (hj : IsOpenImmersion j),
       letI : IsOpenImmersion j := hj
-      j ≫ q = f ∧ IsProjectiveMorphism q ∧ LocallyOfFiniteType q ∧
+      j ≫ q = f ∧ AlgebraicGeometry.IsProjectiveMorphism q ∧ LocallyOfFiniteType q ∧
         topologicalKrullDim (Y : Type u) ≤ 1 ∧ IsDominant j ∧
-        Scheme.Opens.IsSchemeTheoreticallyDense j.opensRange ∧
+        AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense j.opensRange ∧
         ((Set.range j.base)ᶜ).Finite ∧
         ∀ y : Y, y ∉ Set.range j.base → IsClosed ({y} : Set Y) :=
   exists_projective_completion_aux_of_isHQuasiProjective k f
@@ -266,8 +266,8 @@ theorem exists_projective_completion
     (hdim : topologicalKrullDim (X : Type u) ≤ 1) :
     ∃ (Y : Scheme.{u}) (q : Y ⟶ Spec (CommRingCat.of k)) (j : X ⟶ Y) (hj : IsOpenImmersion j),
       letI : IsOpenImmersion j := hj
-      j ≫ q = f ∧ IsProjectiveMorphism q ∧ IsDominant j ∧
-        Scheme.Opens.IsSchemeTheoreticallyDense j.opensRange ∧
+      j ≫ q = f ∧ AlgebraicGeometry.IsProjectiveMorphism q ∧ IsDominant j ∧
+        AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense j.opensRange ∧
         ((Set.range j.base)ᶜ).Finite ∧
         ∀ y : Y, y ∉ Set.range j.base → IsClosed ({y} : Set Y) := by
   obtain ⟨Y, q, j, hj, hjq, hproj, -, -, hdom, hstd, hfin, hclosed⟩ :=
@@ -288,8 +288,8 @@ theorem exists_projective_completion_of_dimension_le_one
     (hdim : topologicalKrullDim (X : Type u) ≤ 1) :
     ∃ (Y : Scheme.{u}) (q : Y ⟶ Spec (CommRingCat.of k)) (j : X ⟶ Y) (hj : IsOpenImmersion j),
       letI : IsOpenImmersion j := hj
-      j ≫ q = f ∧ IsProjectiveMorphism q ∧ IsDominant j ∧
-        Scheme.Opens.IsSchemeTheoreticallyDense j.opensRange ∧
+      j ≫ q = f ∧ AlgebraicGeometry.IsProjectiveMorphism q ∧ IsDominant j ∧
+        AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense j.opensRange ∧
         ((Set.range j.base)ᶜ).Finite ∧
         ∀ y : Y, y ∉ Set.range j.base → IsClosed ({y} : Set Y) :=
   exists_projective_completion (fun Y _ _ hdimY =>

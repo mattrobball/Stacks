@@ -51,7 +51,7 @@ only being claimed to be computed degreewise in the flat case.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe w w' v v' u u'
 

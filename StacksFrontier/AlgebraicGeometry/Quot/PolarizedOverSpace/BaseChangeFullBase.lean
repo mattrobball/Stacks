@@ -23,16 +23,18 @@ by the component of `η`.
   `η` are the morphisms of fibre products induced by `fullBaseMap η`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.PolarizedOverSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] Stack.fibredCategory BasedCategory.ofFunctor schemeSpace
-  AlgebraicSpaces.fiberProduct Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete typeToGrpd
+  AlgebraicSpaces.fiberProduct Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete CategoryTheory.typeToGrpd
   Grpd.forgetToCat MorphismProperty
 
 attribute [local instance] Space.isFlat_isStableUnderBaseChange
@@ -91,3 +93,4 @@ theorem yoneda_map_comp_fibreFst_fullBaseMap (a : (Points T).obj) :
 end AlgebraicGeometry.PolarizedOverSpace
 
 end
+end Stacks

@@ -89,13 +89,15 @@ now along the three projections `c ×_a c ×_a c ⟶ c`, which all agree after `
 * [Stacks Project, Tag 02W8](https://stacks.math.columbia.edu/tag/02W8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits TensorProduct CommRingCat
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TensorProduct _root_.CommRingCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The transition isomorphism of an algebra descent datum -/
 
@@ -170,11 +172,11 @@ theorem exists_transition_of_isPushout
   simp
 
 /-- The isomorphism of rings of global sections induced by an isomorphism of schemes. -/
-noncomputable def Scheme.appTopIso {X Y : Scheme.{u}} (e : X ≅ Y) : Γ(X, ⊤) ≅ Γ(Y, ⊤) where
+noncomputable def Scheme.appTopIso {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y) : Γ(X, ⊤) ≅ Γ(Y, ⊤) where
   hom := e.inv.appTop
   inv := e.hom.appTop
-  hom_inv_id := by rw [← Scheme.Hom.comp_appTop, e.hom_inv_id]; simp
-  inv_hom_id := by rw [← Scheme.Hom.comp_appTop, e.inv_hom_id]; simp
+  hom_inv_id := by rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, e.hom_inv_id]; simp
+  inv_hom_id := by rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, e.inv_hom_id]; simp
 
 /-- **The transition isomorphism of a scheme-level descent datum of affine schemes.** Let
 `Q : Sc ⟶ Sa` and `W : Sv ⟶ Sc` be morphisms of affine schemes, presented on global sections as a
@@ -187,7 +189,7 @@ sections is a transition isomorphism `Γ(Sv) ⊗ Γ(Sc) ≃ Γ(Sc) ⊗ Γ(Sv)` i
 This is the step of the proof of Stacks 0245 which reads the isomorphism `φ` of the descent datum
 as an isomorphism of rings `φ^♯` over `Γ(Sc) ⊗ Γ(Sc)`. -/
 theorem exists_transition_of_isPullback
-    {Sa Sc Sv P₁ P₂ : Scheme.{u}} [IsAffine Sa] [IsAffine Sc] [IsAffine Sv]
+    {Sa Sc Sv P₁ P₂ : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Sa] [AlgebraicGeometry.IsAffine Sc] [AlgebraicGeometry.IsAffine Sv]
     {Q : Sc ⟶ Sa} {W : Sv ⟶ Sc}
     [Algebra ↥Γ(Sa, ⊤) ↥Γ(Sc, ⊤)] [Algebra ↥Γ(Sc, ⊤) ↥Γ(Sv, ⊤)]
     [Algebra ↥Γ(Sa, ⊤) ↥Γ(Sv, ⊤)] [IsScalarTower ↥Γ(Sa, ⊤) ↥Γ(Sc, ⊤) ↥Γ(Sv, ⊤)]
@@ -206,29 +208,29 @@ theorem exists_transition_of_isPullback
   have hW' : (ofHom (algebraMap ↥Γ(Sc, ⊤) ↥Γ(Sv, ⊤)) : Γ(Sc, ⊤) ⟶ Γ(Sv, ⊤)) = W.appTop := by
     rw [hW]; rfl
   have hRT : (ofHom (algebraMap ↥Γ(Sa, ⊤) ↥Γ(Sv, ⊤)) : Γ(Sa, ⊤) ⟶ Γ(Sv, ⊤)) = (W ≫ Q).appTop := by
-    rw [Scheme.Hom.comp_appTop, ← hQ', ← hW', ← ofHom_comp]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, ← hQ', ← hW', ← ofHom_comp]
     congr 1
     ext x
     exact IsScalarTower.algebraMap_apply _ _ _ x
-  have po₁ := isPushout_appTop_of_isPullback sq₁
-  have po₂ := isPushout_appTop_of_isPullback sq₂
+  have po₁ := AlgebraicGeometry.isPushout_appTop_of_isPullback sq₁
+  have po₂ := AlgebraicGeometry.isPushout_appTop_of_isPullback sq₂
   rw [← hRT, ← hQ'] at po₁
   rw [← hRT, ← hQ'] at po₂
   refine exists_transition_of_isPushout po₁ po₂ (Scheme.appTopIso φ) ?_ ?_
   · have hr : ρ₁ = φ.inv ≫ π₁ ≫ W := by rw [← h1, Iso.inv_hom_id_assoc]
     rw [hW']
     change W.appTop ≫ π₁.appTop ≫ φ.inv.appTop = ρ₁.appTop
-    rw [hr, Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop, Category.assoc]
+    rw [hr, AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.Hom.comp_appTop, Category.assoc]
   · have hr : ρ₂ ≫ W = φ.inv ≫ π₂ := by rw [← h2, Iso.inv_hom_id_assoc]
     rw [hW']
     change π₂.appTop ≫ φ.inv.appTop = W.appTop ≫ ρ₂.appTop
-    rw [← Scheme.Hom.comp_appTop, ← Scheme.Hom.comp_appTop, hr]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, hr]
 
 /-! ### The scheme-level descent datum of a presheaf-level one -/
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
     {a c : BigFppfOver B S hS} {h : yoneda.obj a ⟶ Y} {q : c ⟶ a}
     {A₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {m : A₀ ⟶ X} {r : A₀ ⟶ yoneda.obj c}
@@ -316,7 +318,7 @@ isomorphism `AlgebraicGeometry.Space.exists_descentIso_of_isPullback`. The affin
 affine scheme, and the quasi-affine case
 `AlgebraicGeometry.Space.exists_quasiAffineDescentAction_of_isPullback` of
 `StacksDraft.AlgebraicGeometry.Descent.QuasiAffineHomDescentCocycle` adds nothing at all. -/
-theorem exists_descentDatum_of_isPullback {P : MorphismProperty Scheme.{u}}
+theorem exists_descentDatum_of_isPullback {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (sq : IsPullback m r f (yoneda.map q ≫ h))
     (hr : (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf r) :
     ∃ (v : BigFppfOver B S hS) (w : v ⟶ c) (e : A₀ ≅ yoneda.obj v),
@@ -356,9 +358,9 @@ theorem exists_affineDescentDatum_of_isPullback
     (sq : IsPullback m r f (yoneda.map q ≫ h))
     (hr : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.IsAffineHom.{u})
       (BigFppfOver.toScheme B S hS)).presheaf r)
-    (hc : IsAffine ((BigFppfOver.toScheme B S hS).obj c)) :
+    (hc : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c)) :
     ∃ (v : BigFppfOver B S hS) (w : v ⟶ c) (e : A₀ ≅ yoneda.obj v),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj v) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj v) ∧
       _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map w) ∧
       e.hom ≫ yoneda.map w = r ∧
       ∃ (P₁ P₂ : BigFppfOver B S hS) (π₁ : P₁ ⟶ v) (π₂ : P₁ ⟶ c)
@@ -368,7 +370,7 @@ theorem exists_affineDescentDatum_of_isPullback
   obtain ⟨v, w, e, hwaff, hew, rest⟩ := exists_descentDatum_of_isPullback sq hr
   have _ := hc
   have _ := hwaff
-  exact ⟨v, w, e, isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map w), hwaff, hew,
+  exact ⟨v, w, e, AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map w), hwaff, hew,
     rest⟩
 
 end Space
@@ -376,3 +378,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

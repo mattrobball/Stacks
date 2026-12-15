@@ -255,7 +255,7 @@ include hVU
 
 /-- Over every affine open inside `U` the immersion restricts to a closed immersion. -/
 lemma closedImmersion_chart : IsClosedImmersion (i.resLE V.val (i ⁻¹ᵁ V.val) le_rfl) :=
-  isClosedImmersion_resLE_of_le_coborderRange i V.val
+  AlgebraicGeometry.isClosedImmersion_resLE_of_le_coborderRange i V.val
     (le_trans hVU (le_coborderRange_of_closed i U hsub hcl))
 
 /-- The kernel ideal of `i` over an affine chart corresponds to the ideal sheaf of
@@ -807,7 +807,7 @@ theorem conormalIsoReesPullback_hom_app_app (n : ℤ) (V : InnerChart U) :
 def openChartAssociatedGradedEquiv (V : X.affineOpens) (hVU : V.val ≤ U) (n : ℕ) :
     AssociatedGraded.piece (M := Γ(X, V)) (chartIdeal i V) n ≃+
       ((openReesPullback i U hsub).piece (n : ℤ)).val.obj (op (i ⁻¹ᵁ V.val)) :=
-  ((affineSectionsEquiv i V (closedImmersion_chart i U hsub hcl V hVU)).equiv n).trans
+  ((AlgebraicGeometry.affineSectionsEquiv i V (closedImmersion_chart i U hsub hcl V hVU)).equiv n).trans
     (chartCompare i U (conormalChartPresentation i U hsub hcl)
       (openReesChartPresentation i U hsub hcl) V hVU n)
 
@@ -818,7 +818,7 @@ private theorem openChartAssociatedGradedEquiv_eq (V : X.affineOpens) (hVU : V.v
     openChartAssociatedGradedEquiv i U hsub hcl V hVU n x =
       chartCompare i U (conormalChartPresentation i U hsub hcl)
         (openReesChartPresentation i U hsub hcl) V hVU n
-        ((affineSectionsEquiv i V (closedImmersion_chart i U hsub hcl V hVU)).equiv n x) :=
+        ((AlgebraicGeometry.affineSectionsEquiv i V (closedImmersion_chart i U hsub hcl V hVU)).equiv n x) :=
   rfl
 
 /-- The class of an element of `I(V)ⁿ` maps to its image under `openChartMap`. -/
@@ -828,7 +828,7 @@ theorem openChartAssociatedGradedEquiv_mk (V : X.affineOpens) (hVU : V.val ≤ U
         (AssociatedGraded.mk (chartIdeal i V) n a) =
       openChartMap i U hsub hcl V hVU n ⟨(a : Γ(X, V)), by simpa using a.property⟩ := by
   rw [openChartAssociatedGradedEquiv_eq,
-    (affineSectionsEquiv i V (closedImmersion_chart i U hsub hcl V hVU)).map_mk]
+    (AlgebraicGeometry.affineSectionsEquiv i V (closedImmersion_chart i U hsub hcl V hVU)).map_mk]
   exact chartCompare_map i U _ _ V hVU n _
 
 /-- Products of homogeneous classes correspond to products of sections. -/
@@ -841,7 +841,7 @@ theorem openChartAssociatedGradedEquiv_mul (V : X.affineOpens) (hVU : V.val ≤ 
         (openChartAssociatedGradedEquiv i U hsub hcl V hVU n x)
         (openChartAssociatedGradedEquiv i U hsub hcl V hVU m y) := by
   rw [openChartAssociatedGradedEquiv_eq,
-    (affineSectionsEquiv i V (closedImmersion_chart i U hsub hcl V hVU)).map_mul n m x y,
+    (AlgebraicGeometry.affineSectionsEquiv i V (closedImmersion_chart i U hsub hcl V hVU)).map_mul n m x y,
     chartCompare_mul i U _ _]
   rfl
 
@@ -853,7 +853,7 @@ theorem openChartAssociatedGradedEquiv_one (V : X.affineOpens) (hVU : V.val ≤ 
             AssociatedGraded.power (M := Γ(X, V)) (chartIdeal i V) 0)) =
       (openReesPullback i U hsub).one.eval (op (i ⁻¹ᵁ V.val)) := by
   rw [openChartAssociatedGradedEquiv_eq,
-    (affineSectionsEquiv i V (closedImmersion_chart i U hsub hcl V hVU)).map_one]
+    (AlgebraicGeometry.affineSectionsEquiv i V (closedImmersion_chart i U hsub hcl V hVU)).map_one]
   exact chartCompare_one i U _ _ V hVU
 
 /-- The identification is linear over the quotient map on chart sections. -/
@@ -863,7 +863,7 @@ theorem openChartAssociatedGradedEquiv_smul (V : X.affineOpens) (hVU : V.val ≤
       (show Z.ringCatSheaf.obj.obj (op (i ⁻¹ᵁ V.val)) from (i.app V).hom r) •
         openChartAssociatedGradedEquiv i U hsub hcl V hVU n x := by
   rw [openChartAssociatedGradedEquiv_eq,
-    (affineSectionsEquiv i V (closedImmersion_chart i U hsub hcl V hVU)).map_smul n r x,
+    (AlgebraicGeometry.affineSectionsEquiv i V (closedImmersion_chart i U hsub hcl V hVU)).map_smul n r x,
     chartCompare_smul i U _ _]
   rfl
 

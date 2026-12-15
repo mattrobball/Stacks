@@ -124,7 +124,7 @@ canonical spelling, `structureSheafRing`.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -141,7 +141,7 @@ of another one, is the inclusion of `Z` into that other one; passing to underlyi
 preserves composition on the nose. -/
 theorem toShHom_inclusion_canonicalIso (t : UniversalFirstOrderThickening h) :
     (universalFirstOrderThickening h).inclusion.toLRSHom.toShHom ≫
-        (RingedSpace.ringedSpaceIso
+        (AlgebraicGeometry.RingedSpace.ringedSpaceIso
           (UniversalFirstOrderThickening.canonicalIso
             (universalFirstOrderThickening h) t)).hom =
       (Iso.refl Z.toLocallyRingedSpace.toRingedSpace).hom ≫ t.inclusion.toLRSHom.toShHom := by
@@ -165,7 +165,7 @@ noncomputable def universalConormalSheafIsoThickening (t : UniversalFirstOrderTh
   (Stacks.Immersion.conormalSheafSelfIso (universalFirstOrderThickening h).inclusion).symm ≪≫
     Stacks.ClosedImmersion.conormalSheafIsoOfSquare
       (Iso.refl Z.toLocallyRingedSpace.toRingedSpace)
-      (RingedSpace.ringedSpaceIso (UniversalFirstOrderThickening.canonicalIso
+      (AlgebraicGeometry.RingedSpace.ringedSpaceIso (UniversalFirstOrderThickening.canonicalIso
         (universalFirstOrderThickening h) t))
       (universalFirstOrderThickening h).inclusion.toLRSHom.toShHom
       t.inclusion.toLRSHom.toShHom
@@ -183,10 +183,10 @@ is `Stacks.ClosedImmersion.pushforwardConormalSheafIsoOfSquare` at the square wi
 horizontal arrow `j`, left vertical arrow `e` and right vertical arrow the identity. -/
 noncomputable def pushforwardSchemeConormalSheafIso {A R X' : Scheme.{u}} (e : A ≅ R)
     (j : R ⟶ X') (k : A ⟶ X') (hk : e.hom ≫ j = k) :
-    (modulePushforward (RingedSpace.ringedSpaceIso e).hom).obj (schemeConormalSheaf k) ≅
+    (modulePushforward (AlgebraicGeometry.RingedSpace.ringedSpaceIso e).hom).obj (schemeConormalSheaf k) ≅
       schemeConormalSheaf j :=
   Stacks.ClosedImmersion.pushforwardConormalSheafIsoOfSquare
-    (RingedSpace.ringedSpaceIso e) (Iso.refl X'.toLocallyRingedSpace.toRingedSpace)
+    (AlgebraicGeometry.RingedSpace.ringedSpaceIso e) (Iso.refl X'.toLocallyRingedSpace.toRingedSpace)
     k.toLRSHom.toShHom j.toLRSHom.toShHom
     (by subst hk; exact Category.comp_id _)
 
@@ -225,31 +225,31 @@ isomorphism of the source by
 theorem isFiniteLocallyFree_pullback_definingIdealOfHom
     (t : UniversalFirstOrderThickening h) {R : Scheme.{u}} (e : Z ≅ R) (j : R ⟶ t.ambient)
     (hfac : e.hom ≫ j = t.inclusion)
-    (hflf : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (universalConormalSheaf h)) :
-    SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+    (hflf : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (universalConormalSheaf h)) :
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       ((Scheme.Modules.pullback j).obj
         (Stacks.AlgebraicGeometry.RegularIdealSheaf.definingIdealOfHom j).toSheafOfModules) := by
-  have h1 : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (schemeConormalSheaf t.inclusion) :=
-    SheafOfModules.IsFiniteLocallyFree.of_iso (h := hflf) (universalConormalSheafIsoThickening h t)
-  have h2 : Scheme.Modules.IsFiniteLocallyFree (X := R)
-      ((modulePushforward (RingedSpace.ringedSpaceIso e).hom).obj
+  have h1 : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (schemeConormalSheaf t.inclusion) :=
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.of_iso (h := hflf) (universalConormalSheafIsoThickening h t)
+  have h2 : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree (X := R)
+      ((modulePushforward (AlgebraicGeometry.RingedSpace.ringedSpaceIso e).hom).obj
         (schemeConormalSheaf t.inclusion)) :=
-    Scheme.Modules.IsFiniteLocallyFree.pushforward_of_iso e
-      ((Scheme.Modules.isFiniteLocallyFree_iff (X := Z) (schemeConormalSheaf t.inclusion)).2 h1)
-  have h3 : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (schemeConormalSheaf j) :=
-    SheafOfModules.IsFiniteLocallyFree.of_iso
-      (h := (Scheme.Modules.isFiniteLocallyFree_iff (X := R)
-        ((modulePushforward (RingedSpace.ringedSpaceIso e).hom).obj
+    AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree.pushforward_of_iso e
+      ((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff (X := Z) (schemeConormalSheaf t.inclusion)).2 h1)
+  have h3 : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (schemeConormalSheaf j) :=
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.of_iso
+      (h := (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff (X := R)
+        ((modulePushforward (AlgebraicGeometry.RingedSpace.ringedSpaceIso e).hom).obj
           (schemeConormalSheaf t.inclusion))).1 h2)
       (pushforwardSchemeConormalSheafIso e j t.inclusion hfac)
-  exact SheafOfModules.IsFiniteLocallyFree.of_iso (h := h3)
+  exact AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.of_iso (h := h3)
     (schemeConormalSheafIsoPullbackDefiningIdealOfHom j).symm
 
 end Stacks.Thickenings
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The representing object of the subspace cut out by a closed immersion of the site -/
 
@@ -261,9 +261,9 @@ chart.
 This is the underlying morphism of presheaves of
 `AlgebraicGeometry.Space.representedSpaceMap_representingHom`, in the form in which full
 faithfulness of `CategoryTheory.yoneda` can be used on it. -/
-theorem yoneda_map_representingHom (T : BigFppfOver B S hS)
-    (Z : ClosedSubspaces B S hS (yoneda.obj T)) :
-    yoneda.map (representingHom B S hS T Z) = (representingIso B S hS T Z).hom ≫ Z.val.ι :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.yoneda_map_representingHom (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS (yoneda.obj T)) :
+    yoneda.map (Stacks.AlgebraicGeometry.Space.representingHom B S hS T Z) = (Stacks.AlgebraicGeometry.Space.representingIso B S hS T Z).hom ≫ Z.val.ι :=
   ((Z.property.2.rep.w (𝟙 (yoneda.obj T))).trans (Category.comp_id _)).symm
 
 /-- **The source of a closed immersion of the site represents the closed subspace its Yoneda
@@ -277,40 +277,40 @@ is invertible because `yoneda.map i` is a monomorphism
 `AlgebraicGeometry.Space.representingIso`; it descends to the site because `CategoryTheory.yoneda`
 is fully faithful.  That it is an isomorphism *over* `W` is
 `AlgebraicGeometry.Space.representingObjIso_hom_comp_representingHom`. -/
-noncomputable def representingObjIso {V₀ W : BigFppfOver B S hS} (i : V₀ ⟶ W)
-    (hci : _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map i))
-    (hcs : IsClosedSubspace B S hS (Subfunctor.range (yoneda.map i))) :
-    V₀ ≅ representingObj B S hS W ⟨Subfunctor.range (yoneda.map i), hcs⟩ :=
-  haveI : Mono (yoneda.map i) := mono_of_isClosedImmersion B S hS (yoneda.map i)
-    ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.representingObjIso {V₀ W : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (i : V₀ ⟶ W)
+    (hci : _root_.AlgebraicGeometry.IsClosedImmersion ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i))
+    (hcs : Stacks.AlgebraicGeometry.Space.IsClosedSubspace B S hS (Subfunctor.range (yoneda.map i))) :
+    V₀ ≅ Stacks.AlgebraicGeometry.Space.representingObj B S hS W ⟨Subfunctor.range (yoneda.map i), hcs⟩ :=
+  haveI : Mono (yoneda.map i) := Stacks.AlgebraicGeometry.Space.mono_of_isClosedImmersion B S hS (yoneda.map i)
+    ((Stacks.AlgebraicGeometry.BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
       (@_root_.AlgebraicGeometry.IsClosedImmersion.{u}) i).2 hci)
   yoneda.preimageIso (asIso (Subfunctor.toRange (yoneda.map i)) ≪≫
-    (representingIso B S hS W ⟨Subfunctor.range (yoneda.map i), hcs⟩).symm)
+    (Stacks.AlgebraicGeometry.Space.representingIso B S hS W ⟨Subfunctor.range (yoneda.map i), hcs⟩).symm)
 
 /-- The Yoneda image of a closed immersion of the site is a monomorphism. -/
-private theorem mono_yoneda_map_of_isClosedImmersion {V₀ W : BigFppfOver B S hS} (i : V₀ ⟶ W)
-    (hci : _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map i)) :
+private theorem _root_.Stacks.AlgebraicGeometry.Space.mono_yoneda_map_of_isClosedImmersion {V₀ W : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (i : V₀ ⟶ W)
+    (hci : _root_.AlgebraicGeometry.IsClosedImmersion ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i)) :
     Mono (yoneda.map i) :=
-  mono_of_isClosedImmersion B S hS (yoneda.map i)
-    ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
+  Stacks.AlgebraicGeometry.Space.mono_of_isClosedImmersion B S hS (yoneda.map i)
+    ((Stacks.AlgebraicGeometry.BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
       (@_root_.AlgebraicGeometry.IsClosedImmersion.{u}) i).2 hci)
 
 /-- **`AlgebraicGeometry.Space.representingObjIso` is an isomorphism over the target**: composed
 with the representing morphism of the subspace it is the closed immersion itself.  So the two
 closed immersions into `W` — the given one and the representing one — differ by an isomorphism of
 their sources, which is what carries the conormal sheaf from one to the other. -/
-theorem representingObjIso_hom_comp_representingHom {V₀ W : BigFppfOver B S hS} (i : V₀ ⟶ W)
-    (hci : _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map i))
-    (hcs : IsClosedSubspace B S hS (Subfunctor.range (yoneda.map i))) :
-    (representingObjIso B S hS i hci hcs).hom ≫
-        representingHom B S hS W ⟨Subfunctor.range (yoneda.map i), hcs⟩ = i := by
-  have := mono_yoneda_map_of_isClosedImmersion B S hS i hci
+theorem _root_.Stacks.AlgebraicGeometry.Space.representingObjIso_hom_comp_representingHom {V₀ W : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (i : V₀ ⟶ W)
+    (hci : _root_.AlgebraicGeometry.IsClosedImmersion ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i))
+    (hcs : Stacks.AlgebraicGeometry.Space.IsClosedSubspace B S hS (Subfunctor.range (yoneda.map i))) :
+    (Stacks.AlgebraicGeometry.Space.representingObjIso B S hS i hci hcs).hom ≫
+        Stacks.AlgebraicGeometry.Space.representingHom B S hS W ⟨Subfunctor.range (yoneda.map i), hcs⟩ = i := by
+  have := Stacks.AlgebraicGeometry.Space.mono_yoneda_map_of_isClosedImmersion B S hS i hci
   refine yoneda.map_injective ?_
-  rw [Functor.map_comp, yoneda_map_representingHom B S hS W
+  rw [Functor.map_comp, Stacks.AlgebraicGeometry.Space.yoneda_map_representingHom B S hS W
     ⟨Subfunctor.range (yoneda.map i), hcs⟩]
   change yoneda.map (yoneda.preimage (asIso (Subfunctor.toRange (yoneda.map i)) ≪≫
-      (representingIso B S hS W ⟨Subfunctor.range (yoneda.map i), hcs⟩).symm).hom) ≫
-      (representingIso B S hS W ⟨Subfunctor.range (yoneda.map i), hcs⟩).hom ≫
+      (Stacks.AlgebraicGeometry.Space.representingIso B S hS W ⟨Subfunctor.range (yoneda.map i), hcs⟩).symm).hom) ≫
+      (Stacks.AlgebraicGeometry.Space.representingIso B S hS W ⟨Subfunctor.range (yoneda.map i), hcs⟩).hom ≫
         (Subfunctor.range (yoneda.map i)).ι = _
   rw [Functor.map_preimage, Iso.trans_hom, Iso.symm_hom, Category.assoc, Iso.inv_hom_id_assoc]
   exact Subfunctor.toRange_ι (yoneda.map i)
@@ -338,42 +338,42 @@ closed immersion, the factorisation it needs being
 `AlgebraicGeometry.Space.representingObjIso_hom_comp_representingHom`; and
 `AlgebraicGeometry.Space.isFiniteLocallyFreeOnSite_conormalModule_representable` carries that onto
 the conormal module. -/
-theorem isFiniteLocallyFreeOnSite_conormalSheaf_representable
-    {V U : AlgebraicSpaces B S hS} [V.obj.IsRepresentable] [U.obj.IsRepresentable]
-    {g : V ⟶ U} (s : UniversalFirstOrderThickening B S hS g)
-    [_root_.AlgebraicGeometry.FormallyUnramified ((BigFppfOver.toScheme B S hS).map
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFiniteLocallyFreeOnSite_conormalSheaf_representable
+    {V U : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} [V.obj.IsRepresentable] [U.obj.IsRepresentable]
+    {g : V ⟶ U} (s : Stacks.AlgebraicGeometry.Space.UniversalFirstOrderThickening B S hS g)
+    [_root_.AlgebraicGeometry.FormallyUnramified ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
       (yoneda.preimage (V.obj.reprW.hom ≫ g.hom ≫ U.obj.reprW.inv)))]
-    (hflf : _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-      (Stacks.Thickenings.universalConormalSheaf ((BigFppfOver.toScheme B S hS).map
+    (hflf : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+      (Stacks.Thickenings.universalConormalSheaf ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
         (yoneda.preimage (V.obj.reprW.hom ≫ g.hom ≫ U.obj.reprW.inv))))) :
-    SheafOfModules.IsFiniteLocallyFreeOnSite (conormalSheaf B S hS s) := by
+    Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite (Stacks.AlgebraicGeometry.Space.conormalSheaf B S hS s) := by
   obtain ⟨W, i, p, hcs, -, huS, ⟨eiso⟩⟩ :=
-    exists_schemeThickening_conormalSheafIso_of_isRepresentable B S hS s
-  have hci : _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map i) :=
+    Stacks.AlgebraicGeometry.Space.exists_schemeThickening_conormalSheafIso_of_isRepresentable B S hS s
+  have hci : _root_.AlgebraicGeometry.IsClosedImmersion ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i) :=
     huS.isFirstOrderThickening.1
-  have := mono_yoneda_map_of_isClosedImmersion B S hS i hci
+  have := Stacks.AlgebraicGeometry.Space.mono_yoneda_map_of_isClosedImmersion B S hS i hci
   have hrep := Stacks.Thickenings.isFiniteLocallyFree_pullback_definingIdealOfHom
-      ((BigFppfOver.toScheme B S hS).map
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
         (yoneda.preimage (V.obj.reprW.hom ≫ g.hom ≫ U.obj.reprW.inv)))
-      { ambient := (BigFppfOver.toScheme B S hS).obj W
-        inclusion := (BigFppfOver.toScheme B S hS).map i
-        toBase := (BigFppfOver.toScheme B S hS).map p
+      { ambient := (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W
+        inclusion := (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i
+        toBase := (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map p
         isUniversal := huS }
-      ((BigFppfOver.toScheme B S hS).mapIso (representingObjIso B S hS i hci hcs))
-      ((BigFppfOver.toScheme B S hS).map
-        (representingHom B S hS W ⟨Subfunctor.range (yoneda.map i), hcs⟩))
-      (((BigFppfOver.toScheme B S hS).map_comp _ _).symm.trans
-        (congrArg (BigFppfOver.toScheme B S hS).map
-          (representingObjIso_hom_comp_representingHom B S hS i hci hcs)))
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).mapIso (Stacks.AlgebraicGeometry.Space.representingObjIso B S hS i hci hcs))
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+        (Stacks.AlgebraicGeometry.Space.representingHom B S hS W ⟨Subfunctor.range (yoneda.map i), hcs⟩))
+      (((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_comp _ _).symm.trans
+        (congrArg (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+          (Stacks.AlgebraicGeometry.Space.representingObjIso_hom_comp_representingHom B S hS i hci hcs)))
       hflf
-  have hmod := isFiniteLocallyFreeOnSite_conormalModule_representable B S hS W
+  have hmod := Stacks.AlgebraicGeometry.Space.isFiniteLocallyFreeOnSite_conormalModule_representable B S hS W
     ⟨Subfunctor.range (yoneda.map i), hcs⟩ hrep
-  refine SheafOfModules.IsFiniteLocallyFreeOnSite.of_iso eiso.symm ?_
-  exact (isFiniteLocallyFreeOnSite_modulePullback_iff B S hS
+  refine Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite.of_iso eiso.symm ?_
+  exact (Stacks.AlgebraicGeometry.Space.isFiniteLocallyFreeOnSite_modulePullback_iff B S hS
     (ObjectProperty.homMk (V.obj.reprW.inv ≫ Subfunctor.toRange (yoneda.map i)) :
-      V ⟶ (⟨(Subfunctor.range (yoneda.map i)).toFunctor, hcs.1⟩ : AlgebraicSpaces B S hS))
-    (isEtale_of_isIso B S hS (V.obj.reprW.inv ≫ Subfunctor.toRange (yoneda.map i)))
-    (isSurjective_of_isIso B S hS (V.obj.reprW.inv ≫ Subfunctor.toRange (yoneda.map i)))
+      V ⟶ (⟨(Subfunctor.range (yoneda.map i)).toFunctor, hcs.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS))
+    (Stacks.AlgebraicGeometry.Space.isEtale_of_isIso B S hS (V.obj.reprW.inv ≫ Subfunctor.toRange (yoneda.map i)))
+    (Stacks.AlgebraicGeometry.Space.isSurjective_of_isIso B S hS (V.obj.reprW.inv ≫ Subfunctor.toRange (yoneda.map i)))
     _).1 hmod
 
 end AlgebraicGeometry.Space

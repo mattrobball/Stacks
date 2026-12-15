@@ -36,9 +36,10 @@ inverse at that stage.
 * [Stacks Project, Tag 004A](https://stacks.math.columbia.edu/tag/004A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -70,18 +71,20 @@ instance isGroupoid_catOf (C : Type u₁) [Category.{v₁} C] [IsGroupoid C] :
   inferInstanceAs (IsGroupoid C)
 
 namespace Functor.SplitFiber
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
 
 /-- **The fibre over `V` of the split model of Stacks 004A is a groupoid** when the fibres of `p`
 are: a morphism of `CategoryTheory.Functor.SplitFiber p V` *is* a morphism of the fibre `𝒳_V`. -/
 instance instIsGroupoid (p : 𝒳 ⥤ 𝒞) [p.IsFibered] (V : 𝒞) [IsGroupoid (p.Fiber V)] :
-    IsGroupoid (p.SplitFiber V) :=
+    IsGroupoid ((SplitFiber p V)) :=
   isGroupoid_of_fullyFaithful (evaluation p V)
 
 end Functor.SplitFiber
 
 namespace Cat
+open scoped _root_.CategoryTheory.Cat
 
 section Colimit
 
@@ -113,3 +116,4 @@ end Cat
 end CategoryTheory
 
 end
+end Stacks

@@ -27,14 +27,16 @@ cubic of `C` onto `A`, and hence an isomorphism of `Proj A` with the plane cubic
   `Proj A ⟶ Proj (k[x, y, z]/(F))` is an isomorphism.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory HomogeneousIdeal MvPolynomial
+open CategoryTheory _root_.HomogeneousIdeal MvPolynomial
 open AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
 
 universe u
 
 namespace AlgebraicGeometry.GenusOne
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -119,7 +121,7 @@ def weierstrassGradedInv (hk : ∀ c : k, algebraMap k A c ∈ ℬ 0)
 /-- **The induced morphism `Proj A ⟶ Proj (k[x, y, z]/(F))` is an isomorphism.** -/
 theorem isIso_map_weierstrassGradedHom (hk : ∀ c : k, algebraMap k A c ∈ ℬ 0)
     (hv : ∀ i, φ (X i) ∈ ℬ 1) (hsurj : Function.Surjective φ) :
-    IsIso (Proj.map (weierstrassGradedHom ℬ C φ hker hk hv)
+    IsIso (AlgebraicGeometry.Proj.map (weierstrassGradedHom ℬ C φ hker hk hv)
       (Proj.irrelevant_le_map_of_surjective _
         (bijective_weierstrassRingHom C φ hker hsurj).2)) := by
   set e := RingEquiv.ofBijective _ (bijective_weierstrassRingHom C φ hker hsurj)
@@ -133,3 +135,4 @@ theorem isIso_map_weierstrassGradedHom (hk : ∀ c : k, algebraMap k A c ∈ ℬ
 end AlgebraicGeometry.GenusOne
 
 end
+end Stacks

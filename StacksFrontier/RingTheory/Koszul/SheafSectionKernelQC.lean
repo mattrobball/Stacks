@@ -26,9 +26,10 @@ proregularity is assumed.
 * [Stacks Project, Remark 24.35.5 (Tag 0H1E)](https://stacks.math.columbia.edu/tag/0H1E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -67,3 +68,4 @@ theorem isIso_of_qc_of_isIso_derivedGlobalSections_map
 end Koszul
 
 end
+end Stacks

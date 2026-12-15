@@ -28,6 +28,7 @@ faithful-flatness argument: the trivialization of the relation `t ^ m • 1 = 0`
 multiple of the image of `t`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -129,3 +130,4 @@ theorem thickeningResidue_comp_thickeningCoordinates (n m : ℕ) :
 end Thickening
 
 end
+end Stacks

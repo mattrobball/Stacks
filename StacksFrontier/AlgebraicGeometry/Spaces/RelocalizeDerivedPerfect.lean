@@ -21,6 +21,7 @@ small étale sites, along which perfectness is invariant.
   the inverse equivalence.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.relocalizeModulesEquivalence_functor_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -30,15 +31,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) {T S : Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {T S : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
   (g : B.obj hT ⟶ B.obj hS) (X : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u)
   (hX : IsAlgebraicSpace B T hT X)
 
@@ -57,7 +59,7 @@ theorem isIso_reindexBackSharp_relocalize :
 /-- The direct image along the inverse of the equivalence of small étale sites carries perfect
 objects of `D(𝒪_{Λ X})` to perfect objects of `D(𝒪_X)`. -/
 theorem isPerfect_relocalizeModulesEquivalence_inverse_mapDerivedCategory_obj
-    (L : DerivedCategory (Modules.{u, u} B S hS ((OverShriek.relocalizePresheafFunctor g).obj X)
+    (L : DerivedCategory (Modules.{u, u} B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X)
       (isAlgebraicSpace_relocalize' B hT hS g X hX)))
     (hL : RingedSite.IsPerfect (smallEtaleRingedSite B S hS _
       (isAlgebraicSpace_relocalize' B hT hS g X hX)) L) :
@@ -119,7 +121,7 @@ theorem isPerfect_relocalizeDerivedFunctor_obj_iff
 /-- **The inverse of the relocalization of derived categories preserves and reflects perfect
 objects.** -/
 theorem isPerfect_relocalizeDerivedEquivalence_inverse_obj_iff
-    (L : DerivedCategory (Modules.{u, u} B S hS ((OverShriek.relocalizePresheafFunctor g).obj X)
+    (L : DerivedCategory (Modules.{u, u} B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X)
       (isAlgebraicSpace_relocalize' B hT hS g X hX))) :
     RingedSite.IsPerfect (smallEtaleRingedSite B T hT X hX)
         ((relocalizeDerivedEquivalence B hT hS g X hX).inverse.obj L) ↔
@@ -134,3 +136,4 @@ theorem isPerfect_relocalizeDerivedEquivalence_inverse_obj_iff
 end AlgebraicGeometry.Space
 
 end
+end Stacks

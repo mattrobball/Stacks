@@ -54,11 +54,13 @@ the spectrum of a product is therefore stated for an equivalence `ε : K ≃ I` 
 and the family of rings is indexed by `K`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
@@ -86,17 +88,17 @@ noncomputable def Cofan.isColimitOfIsoSummands {C : Type*} [Category C] {J : Typ
 /-- The spectrum of a finite product of rings is the coproduct of the spectra of the factors:
 for summands `X k ≅ Spec (R k)`, the cofan on `Spec (∏ k, R k)` whose injections are the spectra
 of the projections is colimiting. -/
-noncomputable def isColimitSpecPiCofan {K : Type u} [Finite K] {X : K → Scheme.{u}}
-    (R : K → CommRingCat.{u}) (e : ∀ k, X k ≅ Spec (R k)) :
-    IsColimit (Cofan.mk (Spec (.of <| Π k, R k)) fun k ↦ (e k).hom ≫
-      Spec.map (CommRingCat.ofHom (Pi.evalRingHom (fun k ↦ (R k : Type u)) k))) :=
+noncomputable def isColimitSpecPiCofan {K : Type u} [Finite K] {X : K → AlgebraicGeometry.Scheme.{u}}
+    (R : K → CommRingCat.{u}) (e : ∀ k, X k ≅ AlgebraicGeometry.Spec (R k)) :
+    IsColimit (Cofan.mk (AlgebraicGeometry.Spec (.of <| Π k, R k)) fun k ↦ (e k).hom ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Pi.evalRingHom (fun k ↦ (R k : Type u)) k))) :=
   Cofan.isColimitOfIso (Cofan.isColimitOfIsoSummands (coproductIsCoproduct _) e)
-    (asIso (sigmaSpec R)) fun k ↦ by
-      rw [Category.assoc, asIso_hom, ι_sigmaSpec]
+    (asIso (AlgebraicGeometry.sigmaSpec R)) fun k ↦ by
+      rw [Category.assoc, asIso_hom, AlgebraicGeometry.ι_sigmaSpec]
 
 namespace BigAffineFppf
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {I : Type w} [Finite I] [Small.{u} I]
 
 /-! ### Morphisms out of a finite coproduct -/
@@ -164,8 +166,8 @@ theorem toScheme_map_sigmaIncl_comp_sigmaMap (f : ∀ i, A i ⟶ A' i) (i : I) :
 
 /-- A property of scheme morphisms local at the target holds for the underlying scheme morphism
 of an induced morphism of coproducts as soon as it holds for every summand. -/
-theorem property_toScheme_map_sigmaMap (P : MorphismProperty Scheme.{u})
-    [IsZariskiLocalAtTarget P] (f : ∀ i, A i ⟶ A' i)
+theorem property_toScheme_map_sigmaMap (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsZariskiLocalAtTarget P] (f : ∀ i, A i ⟶ A' i)
     (hf : ∀ i, P ((toScheme B S hS).map (f i))) :
     P ((toScheme B S hS).map (sigmaMap B S hS f)) :=
   IsZariskiLocalAtTarget.of_cofan (isColimitToSchemeSigmaCofan B S hS A)
@@ -239,8 +241,8 @@ variable {A A' : I → BigAffineFppf B S hS} {K : Type u} (ε : K ≃ I)
 affine fppf category over `S`, identified with the spectrum of the product of a family of rings
 presenting the summands, indexed through an equivalence `ε : K ≃ I`. -/
 noncomputable def sigmaObjIsoSpecPi (R : K → CommRingCat.{u})
-    (e : ∀ k, (toScheme B S hS).obj (A (ε k)) ≅ Spec (R k)) :
-    (toScheme B S hS).obj (sigmaObj B S hS A) ≅ Spec (.of <| Π k, R k) :=
+    (e : ∀ k, (toScheme B S hS).obj (A (ε k)) ≅ AlgebraicGeometry.Spec (R k)) :
+    (toScheme B S hS).obj (sigmaObj B S hS A) ≅ AlgebraicGeometry.Spec (.of <| Π k, R k) :=
   haveI : Finite K := ε.finite_iff.mpr ‹_›
   IsColimit.coconePointUniqueUpToIso
     (Cofan.isColimitEquivOfEquiv ε _ (isColimitToSchemeSigmaCofan B S hS A))
@@ -250,10 +252,10 @@ noncomputable def sigmaObjIsoSpecPi (R : K → CommRingCat.{u})
 `ε k` becomes `e k` followed by the spectrum of the `k`-th projection. -/
 @[simp]
 theorem toScheme_map_sigmaIncl_sigmaObjIsoSpecPi_hom (R : K → CommRingCat.{u})
-    (e : ∀ k, (toScheme B S hS).obj (A (ε k)) ≅ Spec (R k)) (k : K) :
+    (e : ∀ k, (toScheme B S hS).obj (A (ε k)) ≅ AlgebraicGeometry.Spec (R k)) (k : K) :
     (toScheme B S hS).map (sigmaIncl B S hS A (ε k)) ≫
         (sigmaObjIsoSpecPi B S hS ε R e).hom =
-      (e k).hom ≫ Spec.map (CommRingCat.ofHom (Pi.evalRingHom (fun k ↦ (R k : Type u)) k)) :=
+      (e k).hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Pi.evalRingHom (fun k ↦ (R k : Type u)) k)) :=
   have : Finite K := ε.finite_iff.mpr ‹_›
   IsColimit.comp_coconePointUniqueUpToIso_hom
     (Cofan.isColimitEquivOfEquiv ε _ (isColimitToSchemeSigmaCofan B S hS A))
@@ -264,13 +266,13 @@ product of rings is natural: a family of morphisms of the summands realised on t
 rings by ring maps `ψ k : R' k ⟶ R k` induces on the products the ring map assembled from the
 composites `∏ R' ⟶ R' k ⟶ R k`. -/
 theorem sigmaObjIsoSpecPi_hom_naturality (R R' : K → CommRingCat.{u})
-    (e : ∀ k, (toScheme B S hS).obj (A (ε k)) ≅ Spec (R k))
-    (e' : ∀ k, (toScheme B S hS).obj (A' (ε k)) ≅ Spec (R' k))
+    (e : ∀ k, (toScheme B S hS).obj (A (ε k)) ≅ AlgebraicGeometry.Spec (R k))
+    (e' : ∀ k, (toScheme B S hS).obj (A' (ε k)) ≅ AlgebraicGeometry.Spec (R' k))
     (f : ∀ i, A i ⟶ A' i) (ψ : ∀ k, R' k ⟶ R k)
     (hψ : ∀ k, (toScheme B S hS).map (f (ε k)) ≫ (e' k).hom =
-      (e k).hom ≫ Spec.map (ψ k)) :
+      (e k).hom ≫ AlgebraicGeometry.Spec.map (ψ k)) :
     (toScheme B S hS).map (sigmaMap B S hS f) ≫ (sigmaObjIsoSpecPi B S hS ε R' e').hom =
-      (sigmaObjIsoSpecPi B S hS ε R e).hom ≫ Spec.map (CommRingCat.ofHom
+      (sigmaObjIsoSpecPi B S hS ε R e).hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (RingHom.pi fun k ↦ (ψ k).hom.comp
           (Pi.evalRingHom (fun k ↦ (R' k : Type u)) k))) := by
   have : Finite K := ε.finite_iff.mpr ‹_›
@@ -279,18 +281,18 @@ theorem sigmaObjIsoSpecPi_hom_naturality (R R' : K → CommRingCat.{u})
   simp only [cofan_mk_inj]
   have hl : (toScheme B S hS).map (sigmaIncl B S hS A (ε k)) ≫
       (toScheme B S hS).map (sigmaMap B S hS f) ≫ (sigmaObjIsoSpecPi B S hS ε R' e').hom =
-      (e k).hom ≫ Spec.map (ψ k) ≫
-        Spec.map (CommRingCat.ofHom (Pi.evalRingHom (fun k ↦ (R' k : Type u)) k)) := by
+      (e k).hom ≫ AlgebraicGeometry.Spec.map (ψ k) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Pi.evalRingHom (fun k ↦ (R' k : Type u)) k)) := by
     rw [← Functor.map_comp_assoc, sigmaIncl_sigmaMap, Functor.map_comp_assoc,
       toScheme_map_sigmaIncl_sigmaObjIsoSpecPi_hom, ← Category.assoc, hψ k, Category.assoc]
   have hr : (toScheme B S hS).map (sigmaIncl B S hS A (ε k)) ≫
-      (sigmaObjIsoSpecPi B S hS ε R e).hom ≫ Spec.map (CommRingCat.ofHom
+      (sigmaObjIsoSpecPi B S hS ε R e).hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (RingHom.pi fun k ↦ (ψ k).hom.comp (Pi.evalRingHom (fun k ↦ (R' k : Type u)) k))) =
-      (e k).hom ≫ Spec.map (CommRingCat.ofHom (Pi.evalRingHom (fun k ↦ (R k : Type u)) k)) ≫
-        Spec.map (CommRingCat.ofHom (RingHom.pi fun k ↦ (ψ k).hom.comp
+      (e k).hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Pi.evalRingHom (fun k ↦ (R k : Type u)) k)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingHom.pi fun k ↦ (ψ k).hom.comp
           (Pi.evalRingHom (fun k ↦ (R' k : Type u)) k))) := by
     rw [← Category.assoc, toScheme_map_sigmaIncl_sigmaObjIsoSpecPi_hom, Category.assoc]
-  rw [hl, hr, ← Spec.map_comp, ← Spec.map_comp]
+  rw [hl, hr, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
   rfl
 
 end SpecPi
@@ -300,3 +302,4 @@ end BigAffineFppf
 end AlgebraicGeometry
 
 end
+end Stacks

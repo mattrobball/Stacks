@@ -114,13 +114,14 @@ with `Koszul.DerivedSystem.cohomologyComparison` below — for which
 * [Stacks Project, Tag 08DL](https://stacks.math.columbia.edu/tag/08DL)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 open ExtensionByZeroModules Stacks.Cohomology.OpenSubspace
 open Stacks.SheafOfModules (StructureSheafModules ringedSite derivedRestrict sliceToSubspaceFunctor
   derivedRestrictToSubspaceIso derivedSheafHomSectionsEquiv)
@@ -211,7 +212,7 @@ This is Stacks 08DK for `RSheafHom(O_X, E) = E`, read in the open-subspace model
 `O_U`-modules. -/
 public def sectionsEquiv (E : DerivedCategory (StructureSheafModules Rc)) :
     ((derivedRestriction (structureSheaf Rc) U).obj
-          (RingedSite.derivedStructureSheaf (ringedSite Rc)) ⟶
+          (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) ⟶
         (derivedRestriction (structureSheaf Rc) U).obj E) ≃+
       ↥((sectionsDegreeZero Rc U).obj E) :=
   (homCongrAddEquiv ((derivedRestrictToSubspaceIso Rc U).app _).symm
@@ -219,7 +220,7 @@ public def sectionsEquiv (E : DerivedCategory (StructureSheafModules Rc)) :
     ((mapHomAddEquiv (sliceToSubspaceFunctor Rc U).mapDerivedCategory _ _).symm.trans
       ((derivedSheafHomSectionsEquiv Rc U _ E).symm.trans
         ((sectionsDegreeZero Rc U).mapIso
-          ((RingedSite.derivedStructureSheafHomNatIso
+          ((AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso
             (ringedSite Rc)).app E)).addCommGroupIsoToAddEquiv))
 
 end Sections
@@ -396,3 +397,4 @@ public lemma cohomologyComparisonHom_naturality (f : Fin r → A) (E E' : derive
 end Koszul.DerivedSystem
 
 end
+end Stacks

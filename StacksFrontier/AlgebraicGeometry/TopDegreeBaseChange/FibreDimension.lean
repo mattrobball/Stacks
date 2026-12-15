@@ -72,14 +72,14 @@ namespace AlgebraicGeometry
 
 /-- The fibre of `f` at a point of its source, transported to the fibre over any point with the
 same image. -/
-private noncomputable def fiberHomeoOfEq {X Y : Scheme.{u}} (f : X ⟶ Y) {s : Y} {x : X}
+private noncomputable def _root_.Stacks.AlgebraicGeometry.fiberHomeoOfEq {X Y : Scheme.{u}} (f : X ⟶ Y) {s : Y} {x : X}
     (hx : f x = s) : f.fiber (f x) ≃ₜ f.fiber s :=
   (f.fiberHomeo (f x)).trans <|
     (Homeomorph.setCongr (by rw [hx])).trans (f.fiberHomeo s).symm
 
-private lemma fiberHomeoOfEq_asFiber {X Y : Scheme.{u}} (f : X ⟶ Y) {s : Y} {x : X}
+private lemma _root_.Stacks.AlgebraicGeometry.fiberHomeoOfEq_asFiber {X Y : Scheme.{u}} (f : X ⟶ Y) {s : Y} {x : X}
     (hx : f x = s) (z : f.fiber s) (hz : (f.fiberHomeo s z).val = x) :
-    fiberHomeoOfEq f hx (f.asFiber x) = z := by
+    Stacks.AlgebraicGeometry.fiberHomeoOfEq f hx (f.asFiber x) = z := by
   apply (f.fiberHomeo s).injective
   apply Subtype.ext
   change f.fiberι s ((f.fiberHomeo s).symm ((Homeomorph.setCongr (by rw [hx]))
@@ -92,18 +92,18 @@ private lemma fiberHomeoOfEq_asFiber {X Y : Scheme.{u}} (f : X ⟶ Y) {s : Y} {x
 
 /-- A fibre of `f` has dimension at most `d` as soon as every one of its points `x` satisfies
 `dim_x X_{f x} ≤ d`. -/
-private lemma topologicalKrullDim_fiber_le_of_forall_fiberDimensionAt_le
+private lemma _root_.Stacks.AlgebraicGeometry.topologicalKrullDim_fiber_le_of_forall_fiberDimensionAt_le
     {X Y : Scheme.{u}} (f : X ⟶ Y) (s : Y) (d : ℕ)
     (h : ∀ x : X, f x = s →
-      topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) ≤ (d : WithBot ℕ∞)) :
+      Stacks.topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) ≤ (d : WithBot ℕ∞)) :
     topologicalKrullDim (f.fiber s) ≤ (d : WithBot ℕ∞) := by
-  rw [TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
+  rw [Stacks.TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
   refine iSup_le fun z ↦ ?_
-  rw [← topologicalKrullDimAt_eq_localKrullDim]
+  rw [← Stacks.TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim]
   have hx : f (f.fiberHomeo s z).val = s := Set.mem_singleton_iff.mp (f.fiberHomeo s z).property
-  have he := topologicalKrullDimAt_eq_of_homeomorph (fiberHomeoOfEq f hx)
+  have he := Stacks.topologicalKrullDimAt_eq_of_homeomorph (Stacks.AlgebraicGeometry.fiberHomeoOfEq f hx)
     (f.asFiber (f.fiberHomeo s z).val)
-  rw [fiberHomeoOfEq_asFiber f hx z rfl] at he
+  rw [Stacks.AlgebraicGeometry.fiberHomeoOfEq_asFiber f hx z rfl] at he
   exact he ▸ h _ hx
 
 /-- **The opening move of the proof of [Stacks, Tag 0E7D].** If `f` is locally of finite type and
@@ -113,32 +113,32 @@ neighbourhood of that point have dimension at most `d`.
 The locus in `X` where the fibre has local dimension at most `d` is open ([Stacks, Tag 02FZ]);
 its complement is closed, hence has closed image, and that image misses `y` precisely because
 `X_y` has dimension at most `d`. -/
-theorem exists_isOpen_forall_topologicalKrullDim_fiber_le
+theorem _root_.Stacks.AlgebraicGeometry.exists_isOpen_forall_topologicalKrullDim_fiber_le
     {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] (hf : IsClosedMap f.base)
     (y : Y) (d : ℕ) (hdim : topologicalKrullDim (f.fiber y) ≤ (d : WithBot ℕ∞)) :
     ∃ W : Y.Opens, y ∈ W ∧
       ∀ s : Y, s ∈ W → topologicalKrullDim (f.fiber s) ≤ (d : WithBot ℕ∞) := by
   set U : Set X :=
-    {x | topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) ≤ (d : WithBot ℕ∞)} with hU
-  have hUopen : IsOpen U := isOpen_setOf_fiberDimensionAt_le f d
+    {x | Stacks.topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) ≤ (d : WithBot ℕ∞)} with hU
+  have hUopen : IsOpen U := Stacks.AlgebraicGeometry.isOpen_setOf_fiberDimensionAt_le f d
   have hy : y ∉ f.base '' Uᶜ := by
     rintro ⟨x, hx, hxy⟩
     subst hxy
-    exact hx ((topologicalKrullDimAt_le_topologicalKrullDim (f.asFiber x)).trans hdim)
+    exact hx ((Stacks.topologicalKrullDimAt_le_topologicalKrullDim (f.asFiber x)).trans hdim)
   refine ⟨⟨(f.base '' Uᶜ)ᶜ, (hf Uᶜ hUopen.isClosed_compl).isOpen_compl⟩, hy, fun s hs ↦ ?_⟩
-  refine topologicalKrullDim_fiber_le_of_forall_fiberDimensionAt_le f s d fun x hx ↦ ?_
+  refine Stacks.AlgebraicGeometry.topologicalKrullDim_fiber_le_of_forall_fiberDimensionAt_le f s d fun x hx ↦ ?_
   by_contra hxU
   exact hs ⟨x, hxU, hx⟩
 
 /-- **[Stacks, Tag 0E7D]**, the opening move with the neighbourhood taken affine: the affine opens
 form a basis, so the open neighbourhood produced by
 `exists_isOpen_forall_topologicalKrullDim_fiber_le` can be shrunk to an affine one. -/
-theorem exists_isAffineOpen_forall_topologicalKrullDim_fiber_le
+theorem _root_.Stacks.AlgebraicGeometry.exists_isAffineOpen_forall_topologicalKrullDim_fiber_le
     {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] (hf : IsClosedMap f.base)
     (y : Y) (d : ℕ) (hdim : topologicalKrullDim (f.fiber y) ≤ (d : WithBot ℕ∞)) :
     ∃ V : Y.Opens, y ∈ V ∧ IsAffineOpen V ∧
       ∀ s : Y, s ∈ V → topologicalKrullDim (f.fiber s) ≤ (d : WithBot ℕ∞) := by
-  obtain ⟨W, hyW, hW⟩ := exists_isOpen_forall_topologicalKrullDim_fiber_le f hf y d hdim
+  obtain ⟨W, hyW, hW⟩ := Stacks.AlgebraicGeometry.exists_isOpen_forall_topologicalKrullDim_fiber_le f hf y d hdim
   obtain ⟨_, ⟨V, hV, rfl⟩, hyV, hVW⟩ :=
     Y.isBasis_affineOpens.exists_subset_of_mem_open hyW W.isOpen
   exact ⟨V, hyV, hV, fun s hs ↦ hW s (hVW hs)⟩
@@ -146,14 +146,14 @@ theorem exists_isAffineOpen_forall_topologicalKrullDim_fiber_le
 /-- The fibres of the restriction `f ∣_ V` are the fibres of `f` over the points of `V`, so a
 bound on the latter bounds the former. The restriction square is cartesian
 (`AlgebraicGeometry.isPullback_morphismRestrict`), so this is [Stacks, Tag 02FY] part (1). -/
-theorem topologicalKrullDim_fiber_morphismRestrict_le
+theorem _root_.Stacks.AlgebraicGeometry.topologicalKrullDim_fiber_morphismRestrict_le
     {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] (V : Y.Opens) (d : ℕ)
     (hdim : ∀ y : Y, y ∈ V → topologicalKrullDim (f.fiber y) ≤ (d : WithBot ℕ∞))
     (s : V.toScheme) :
     topologicalKrullDim ((f ∣_ V).fiber s) ≤ (d : WithBot ℕ∞) := by
-  refine topologicalKrullDim_fiber_le_of_forall_fiberDimensionAt_le (f ∣_ V) s d fun x _ ↦ ?_
-  rw [topologicalKrullDimAt_fiber_eq_of_isPullback (isPullback_morphismRestrict f V).flip x]
-  exact (topologicalKrullDimAt_le_topologicalKrullDim _).trans (hdim _ x.property)
+  refine Stacks.AlgebraicGeometry.topologicalKrullDim_fiber_le_of_forall_fiberDimensionAt_le (f ∣_ V) s d fun x _ ↦ ?_
+  rw [Stacks.AlgebraicGeometry.topologicalKrullDimAt_fiber_eq_of_isPullback (isPullback_morphismRestrict f V).flip x]
+  exact (Stacks.topologicalKrullDimAt_le_topologicalKrullDim _).trans (hdim _ x.property)
 
 end AlgebraicGeometry
 
@@ -179,7 +179,7 @@ theorem exists_isAffineOpen_vanishing_of_affine_base
     (hvan : ∀ {X₀ Y₀ : Scheme.{u}} (g : X₀ ⟶ Y₀), IsProper g → IsAffine Y₀ →
       (∀ s : Y₀, topologicalKrullDim (g.fiber s) ≤ (d : WithBot ℕ∞)) →
       ∀ i : ℤ, (d : ℤ) < i → ∀ F : X₀.Modules, F.IsQuasicoherent →
-        IsZero (((Scheme.Modules.pushforward g).rightDerivedPlus i).obj F)) :
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) i)).obj F)) :
     ∃ V : Y.Opens,
       y ∈ V ∧ IsAffineOpen V ∧
       CompactSpace (f ⁻¹ᵁ V).toScheme ∧
@@ -187,7 +187,7 @@ theorem exists_isAffineOpen_vanishing_of_affine_base
       CompactSpace V.toScheme ∧ QuasiSeparatedSpace V.toScheme ∧
       (∀ (i : ℤ), (d : ℤ) < i →
         ∀ (F : (f ⁻¹ᵁ V).toScheme.Modules), F.IsQuasicoherent →
-          IsZero (((Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus i).obj F)) := by
+          IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) i)).obj F)) := by
   obtain ⟨V, hyV, hVaff, hVdim⟩ :=
     exists_isAffineOpen_forall_topologicalKrullDim_fiber_le f f.isClosedMap y d hdim
   have hVcompact : IsCompact (V : Set Y) := hVaff.isCompact

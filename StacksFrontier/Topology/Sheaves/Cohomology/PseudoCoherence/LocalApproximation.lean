@@ -37,15 +37,17 @@ together. All universes coincide, as they must for `StrictlyPerfect.OXMod` to be
 * [Stacks Project, Lemma 20.46.5 (08C7)](https://stacks.math.columbia.edu/tag/08C7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u d
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- The inclusion of the stupid truncation in degrees `≥ a` is an isomorphism in every degree
 at least `a`. -/
@@ -65,7 +67,7 @@ theorem isIso_stupidTruncGEInclusion_f
   exact Iso.isIso_hom _
 
 /-- Restriction to an open subspace preserves the vanishing of homology above a degree. -/
-private theorem isZero_homology_restrictComplex {Y : RingedSpace.{u, u}} (W : Opens Y.carrier)
+private theorem isZero_homology_restrictComplex {Y : AlgebraicGeometry.RingedSpace.{u, u}} (W : Opens Y.carrier)
     (E : CochainComplex (OXMod.{u, u} Y) ℤ) (r i : ℤ) (hi : r < i)
     (h : ∀ j : ℤ, r < j → IsZero (E.homology j)) :
     IsZero ((restrictComplex E W).homology i) := by
@@ -152,3 +154,4 @@ theorem exists_strictlyPerfect_approximation_boundedAbove
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

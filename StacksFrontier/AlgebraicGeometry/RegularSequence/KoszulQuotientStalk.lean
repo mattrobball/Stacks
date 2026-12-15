@@ -97,7 +97,7 @@ variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
   [(Opens.grothendieckTopology X).WEqualsLocallyBijective AddCommGrpCat.{u}]
   {r : ℕ}
   (φ : koszulFreeSheaf Rc r ⟶
-    SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Rc))
+    SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc))
 
 /-- **The ideal of germs at `x` of the sections generating `I`.** It is the image of the map
 induced on stalks by `φ`, carried into the stalk of the sheaf of rings along the identification
@@ -115,10 +115,10 @@ theorem range_stalkLin_eq_ker_stalkLin (x : X) :
       = LinearMap.ker (stalkLin (koszulQuotientπ φ).val x) := by
   have _hz :=
     AlgebraicGeometry.SheafOfModules.stalkFunctor_toRingCat_preservesZeroMorphisms Rc x
-  set S : ShortComplex (SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Rc)) :=
+  set S : ShortComplex (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc)) :=
     ShortComplex.mk φ (cokernel.π φ) (cokernel.condition φ) with hS
   set F := AlgebraicGeometry.SheafOfModules.stalkFunctor
-    (toRingCat (Opens.grothendieckTopology ↥X) Rc) x with hF
+    (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc) x with hF
   have hex : (S.map F).Exact :=
     (AlgebraicGeometry.SheafOfModules.exact_iff_stalkFunctor_map_exact S).mp
       (ShortComplex.exact_cokernel φ) x

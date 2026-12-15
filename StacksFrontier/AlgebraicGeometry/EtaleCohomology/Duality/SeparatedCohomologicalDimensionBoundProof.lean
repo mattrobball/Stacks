@@ -34,7 +34,7 @@ namespace Stacks.EtaleCohomology
 @[sga "4 X 5.2" "special case"]
 theorem separatedCohomologicalDimensionBound_of_isSepClosed (k : Type u) [Field k]
     [IsSepClosed k] : SeparatedCohomologicalDimensionBound k :=
-  fun X p _ _ _ n hn => isEtaleCohomologyBound_two_mul_of_isSepClosed k n X p hn
+  fun X p _ _ _ n hn => AlgebraicGeometry.isEtaleCohomologyBound_two_mul_of_isSepClosed k n X p hn
 
 /-- **The input `CohomologicalDimensionInput` over an algebraically closed field**: for `X`
 separated, quasi-compact and locally of finite type over `k` with `dim X ≤ n`, `F` locally

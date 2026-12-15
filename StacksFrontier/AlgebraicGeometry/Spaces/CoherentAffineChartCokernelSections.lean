@@ -64,17 +64,19 @@ second time at the level of subobjects would require transporting cartesianness 
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **Sections over an affine étale chart carry a morphism of `𝒪_F`-modules cartesian on affine
@@ -85,7 +87,7 @@ by `AlgebraicGeometry.Space.surjective_val_app_factorThruImage_of_cartesian`, th
 form of Descent, Proposition 03DW. -/
 theorem exact_val_app_cokernel_π_of_cartesian {M N : Modules.{u, u} B S hS F hF} (φ : M ⟶ N)
     (hM : IsCartesianOnAffineCharts M) (hN : IsCartesianOnAffineCharts N)
-    {V : SmallEtale B S hS F} (hV : IsAffine (chartScheme V)) :
+    {V : SmallEtale B S hS F} (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     Function.Exact (φ.val.app (op V)) ((cokernel.π φ).val.app (op V)) :=
   SheafOfModules.exact_val_app_cokernel_π φ (op V)
     (surjective_val_app_factorThruImage_of_cartesian φ hM hN V hV)
@@ -98,7 +100,7 @@ This is `AlgebraicGeometry.Space.exact_val_app_cokernel_π_of_cartesian` read as
 submodules of `N(V)`. -/
 theorem ker_val_app_cokernel_π_of_cartesian {M N : Modules.{u, u} B S hS F hF} (φ : M ⟶ N)
     (hM : IsCartesianOnAffineCharts M) (hN : IsCartesianOnAffineCharts N)
-    {V : SmallEtale B S hS F} (hV : IsAffine (chartScheme V)) :
+    {V : SmallEtale B S hS F} (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     LinearMap.ker ((cokernel.π φ).val.app (op V)).hom =
       LinearMap.range (φ.val.app (op V)).hom := by
   exact (exact_val_app_cokernel_π_of_cartesian B S hS F hF φ hM hN hV).linearMap_ker_eq
@@ -116,7 +118,7 @@ cartesianness on affine charts comes from coherence, through the quasi-coherence
 `AlgebraicGeometry.Space.IsCoherent` carries and Descent, Proposition 03DX (2). -/
 theorem surjective_val_app_cokernel_π {M N : Modules.{u, u} B S hS F hF} (φ : M ⟶ N)
     (hM : IsCoherent B S hS F hF M) (hN : IsCoherent B S hS F hF N)
-    {V : SmallEtale B S hS F} (hV : IsAffine (chartScheme V)) :
+    {V : SmallEtale B S hS F} (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     Function.Surjective ((cokernel.π φ).val.app (op V)) :=
   surjective_val_app_cokernel_π_of_cartesian φ
     (isCartesianOnAffineCharts_of_isCoherent B S hS F hF hM)
@@ -130,7 +132,7 @@ cartesianness on affine charts comes from coherence, through the quasi-coherence
 `AlgebraicGeometry.Space.IsCoherent` carries and Descent, Proposition 03DX (2). -/
 theorem ker_val_app_cokernel_π {M N : Modules.{u, u} B S hS F hF} (φ : M ⟶ N)
     (hM : IsCoherent B S hS F hF M) (hN : IsCoherent B S hS F hF N)
-    {V : SmallEtale B S hS F} (hV : IsAffine (chartScheme V)) :
+    {V : SmallEtale B S hS F} (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     LinearMap.ker ((cokernel.π φ).val.app (op V)).hom =
       LinearMap.range (φ.val.app (op V)).hom :=
   ker_val_app_cokernel_π_of_cartesian B S hS F hF φ
@@ -140,3 +142,4 @@ theorem ker_val_app_cokernel_π {M N : Modules.{u, u} B S hS F hF} (φ : M ⟶ N
 end AlgebraicGeometry.Space
 
 end
+end Stacks

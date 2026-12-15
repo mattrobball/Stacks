@@ -44,24 +44,26 @@ local rings `𝒪_{Y,y}` and `𝒪_{X,x}` are localizations of `Γ(Y, U)` and `�
 * [Stacks Project, Tag 07N9](https://stacks.math.columbia.edu/tag/07N9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CompleteCaseStep
 
 variable {B A : Type u} [CommRing B] [CommRing A] [IsNoetherianRing B] [IsLocalRing B]
   [IsDomain B] [IsNoetherianRing A] [IsLocalRing A] [IsDomain A]
   [IsAdicComplete (maximalIdeal A) A] [Algebra B A] [Module.Finite B A] [FaithfulSMul B A]
-  {Y : Scheme.{u}} [IsIntegral Y] {g : Y ⟶ Spec (.of B)}
+  {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] {g : Y ⟶ AlgebraicGeometry.Spec (.of B)}
 
 /-- The point of the spectrum of the sections over an affine open corresponding to a point of
 the open is the given prime, when the point is the image of that prime. -/
-private theorem primeIdealOf_fromSpec {Z : Scheme.{u}} {V : Z.Opens} (hV : IsAffineOpen V)
+private theorem primeIdealOf_fromSpec {Z : AlgebraicGeometry.Scheme.{u}} {V : Z.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
     (q : PrimeSpectrum Γ(Z, V)) (hq : hV.fromSpec q ∈ V) :
     hV.primeIdealOf ⟨hV.fromSpec q, hq⟩ = q :=
   hV.fromSpec.isOpenEmbedding.injective (hV.fromSpec_primeIdealOf ⟨hV.fromSpec q, hq⟩)
@@ -73,8 +75,8 @@ Noetherian domain, and `z` a point of `Z` over `U`, with image `w`. Suppose the 
 domain of dimension two. Then `𝒪_{W,w}^` has dimension two and `𝒪_{Z,z}^` is a finite
 `𝒪_{W,w}^`-algebra with injective structure map, of rank at most that of `Γ(Z, π⁻¹U)` over
 `Γ(W, U)`. -/
-theorem exists_algebra_adicCompletion_stalk_of_isFinite {Z W : Scheme.{u}} (π : Z ⟶ W)
-    [IsFinite π] {U : W.Opens} (hU : IsAffineOpen U) [IsDomain Γ(W, U)]
+theorem exists_algebra_adicCompletion_stalk_of_isFinite {Z W : AlgebraicGeometry.Scheme.{u}} (π : Z ⟶ W)
+    [AlgebraicGeometry.IsFinite π] {U : W.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) [IsDomain Γ(W, U)]
     [IsNoetherianRing Γ(W, U)] (z : Z) (hz : π z ∈ U)
     [IsDomain (AdicCompletion (maximalIdeal (W.presheaf.stalk (π z))) (W.presheaf.stalk (π z)))]
     [IsDomain (AdicCompletion (maximalIdeal (Z.presheaf.stalk z)) (Z.presheaf.stalk z))]
@@ -97,11 +99,11 @@ theorem exists_algebra_adicCompletion_stalk_of_isFinite {Z W : Scheme.{u}} (π :
             (AdicCompletion (maximalIdeal (Z.presheaf.stalk z)) (Z.presheaf.stalk z)) ≤
           Module.finrank Γ(W, U) Γ(Z, π ⁻¹ᵁ U) := by
   let := (π.appLE U (π ⁻¹ᵁ U) le_rfl).hom.toAlgebra
-  have hV : IsAffineOpen (π ⁻¹ᵁ U) := hU.preimage π
+  have hV : AlgebraicGeometry.IsAffineOpen (π ⁻¹ᵁ U) := hU.preimage π
   have hzV : z ∈ π ⁻¹ᵁ U := hz
   have : Module.Finite Γ(W, U) Γ(Z, π ⁻¹ᵁ U) := by
     have h : (π.appLE U (π ⁻¹ᵁ U) le_rfl).hom.Finite := by
-      rw [Scheme.Hom.appLE_eq_app]
+      rw [AlgebraicGeometry.Scheme.Hom.appLE_eq_app]
       exact π.finite_app U hU
     exact h
   -- `z` is the image of a prime of `Γ(Z, π⁻¹U)`
@@ -118,7 +120,7 @@ theorem exists_algebra_adicCompletion_stalk_of_isFinite {Z W : Scheme.{u}} (π :
   -- the point lies over its image
   have hlies : q'.asIdeal.LiesOver p := by
     refine ⟨?_⟩
-    have h := congrArg PrimeSpectrum.asIdeal (IsAffineOpen.comap_primeIdealOf_appLE
+    have h := congrArg PrimeSpectrum.asIdeal (AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE
       (f := π) (x := hV.fromSpec q') U hU (π ⁻¹ᵁ U) hV le_rfl hzV)
     rw [primeIdealOf_fromSpec hV q' hzV] at h
     rw [← hp, ← h]
@@ -169,16 +171,16 @@ theorem exists_finite_adicCompletion_stalk (hg : IsResolution g) (x : _)
         ((liftToFibreProduct B A hg.1.1).normalization.presheaf.stalk x))
         ((liftToFibreProduct B A hg.1.1).normalization.presheaf.stalk x)) ≤
         Module.finrank B A := by
-  have : IsProper g := hg.1.2.1
-  have : IsFinite (toResolution B A hg.1.1) := isFinite_toResolution hg.1.1
-  have : IsLocallyNoetherian (Spec (.of B)) := isLocallyNoetherian_Spec.mpr inferInstance
-  have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian g
+  have : AlgebraicGeometry.IsProper g := hg.1.2.1
+  have : AlgebraicGeometry.IsFinite (toResolution B A hg.1.1) := isFinite_toResolution hg.1.1
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of B)) := AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian Y := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
   -- an affine open around the image of `x`
   obtain ⟨_, ⟨U, hU, rfl⟩, hyU, -⟩ := Y.isBasis_affineOpens.exists_subset_of_mem_open
     (Set.mem_univ (toResolution B A hg.1.1 x)) isOpen_univ
   have : Nonempty U := ⟨⟨_, hyU⟩⟩
   have : Nonempty (toResolution B A hg.1.1 ⁻¹ᵁ U) := ⟨⟨x, hyU⟩⟩
-  have : IsNoetherianRing Γ(Y, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+  have : IsNoetherianRing Γ(Y, U) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   -- the local ring of `Y` and its completion
   have : IsRegularLocalRing (Y.presheaf.stalk (toResolution B A hg.1.1 x)) :=
     IsRegular.isRegularLocalRing_stalk hg.2 _
@@ -217,9 +219,9 @@ theorem exists_normal_modification_completedStalk_finite_of_isResolution
     (B A : Type u) [CommRing B] [CommRing A] [IsNoetherianRing B] [IsLocalRing B]
     [IsNormalDomain B] [IsAdicComplete (maximalIdeal B) B] [IsNoetherianRing A] [IsLocalRing A]
     [IsNormalDomain A] [IsAdicComplete (maximalIdeal A) A] (hdimA : ringKrullDim A = 2)
-    [Algebra B A] [Module.Finite B A] [FaithfulSMul B A] {Y : Scheme.{u}}
-    (g : Y ⟶ Spec (.of B)) (hg : IsResolution g) :
-    ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)), IsNormal X ∧ IsModification f ∧
+    [Algebra B A] [Module.Finite B A] [FaithfulSMul B A] {Y : AlgebraicGeometry.Scheme.{u}}
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of B)) (hg : IsResolution g) :
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsNormal X ∧ IsModification f ∧
       (singularLocus X).Finite ∧
       ∀ x ∈ singularLocus X,
         IsNormalDomain (AdicCompletion (maximalIdeal (X.presheaf.stalk x))
@@ -237,16 +239,16 @@ theorem exists_normal_modification_completedStalk_finite_of_isResolution
           ringKrullDim R = 2 ∧
           Module.finrank R (AdicCompletion (maximalIdeal (X.presheaf.stalk x))
             (X.presheaf.stalk x)) ≤ Module.finrank B A := by
-  have : IsIntegral Y := hg.1.2.2
-  have : IsProper g := hg.1.2.1
+  have : AlgebraicGeometry.IsIntegral Y := hg.1.2.2
+  have : AlgebraicGeometry.IsProper g := hg.1.2.1
   set X := (liftToFibreProduct B A hg.1.1).normalization
   set f := toBase B A hg.1.1
   have hnormal : IsNormal X := isNormal_normalization hg.1.1
   have hmod : IsModification f := isModification_toBase hg.1.1
-  have : IsProper f := hmod.isProper
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian X := {}
+  have : AlgebraicGeometry.IsProper f := hmod.isProper
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : AlgebraicGeometry.IsNoetherian X := {}
   have hdimX : topologicalKrullDim X = 2 := by
     rw [topologicalKrullDim_eq_of_isModification_spec A f hmod, hdimA]
   refine ⟨X, f, hnormal, hmod,
@@ -260,7 +262,7 @@ theorem exists_normal_modification_completedStalk_finite_of_isResolution
       (IsNormalRing.of_isIntegrallyClosed _)
   have hdim : ringKrullDim
       (AdicCompletion (maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x)) = 2 :=
-    (_root_.ringKrullDim_adicCompletion_maximalIdeal (A := X.presheaf.stalk x)).symm.trans
+    (ringKrullDim_adicCompletion_maximalIdeal (A := X.presheaf.stalk x)).symm.trans
       (ringKrullDim_stalk_eq_two_of_mem_singularLocus X hdimX.le x hx)
   obtain ⟨R, _, hR, hc, alg, hfin, hfaith, hdimR, hrank⟩ :=
     exists_finite_adicCompletion_stalk hg x hnd.isDomain hdim hdimA
@@ -269,3 +271,4 @@ theorem exists_normal_modification_completedStalk_finite_of_isResolution
 end AlgebraicGeometry
 
 end
+end Stacks

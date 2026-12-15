@@ -20,6 +20,7 @@ theorems below state the properties themselves.
 * `AlgHom.exists_algEquiv_extending_of_normal`: part (2).
 -/
 
+namespace Stacks
 @[expose] public section
 
 variable {K M L : Type*} [Field K] [Field M] [Field L] [Algebra K M] [Algebra K L]
@@ -46,3 +47,4 @@ theorem AlgHom.exists_algEquiv_extending_of_normal [Normal K L] (σ : M →ₐ[K
     fun m => σ.liftNormal_commutes L m⟩
 
 end
+end Stacks

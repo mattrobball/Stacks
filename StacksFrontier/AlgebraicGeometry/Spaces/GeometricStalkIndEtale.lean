@@ -26,15 +26,17 @@ to an affine chart over `V` is étale.
   point in the small étale site is refined by one with affine chart.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Affine refinements of neighbourhoods of a geometric point.**  Every lift of a geometric
 point of an algebraic space to an étale chart comes from a lift to an étale chart whose
@@ -45,7 +47,7 @@ theorem exists_affine_fiber_refinement (Z : AlgebraicSpaces B S hS)
     ∃ (Y : SmallEtale B S hS Z.obj) (g : Y ⟶
         X) (q : (etaleSitePoint B S hS Z.obj x Z.property).fiber.obj Y),
       (etaleSitePoint B S hS Z.obj x Z.property).fiber.map g q = p ∧
-        IsAffine ((SmallEtale.toOver B S hS Z.obj ⋙ BigFppfOver.toScheme B S hS).obj Y) := by
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Z.obj ⋙ BigFppfOver.toScheme B S hS).obj Y) := by
   let N : SmallEtaleNeighborhood x := ⟨X, p.val, p.property⟩
   obtain ⟨W, j, hW, -, hj, hpt, -⟩ := exists_affine_refinement B S hS N ⊤ trivial
   let g : W.chart ⟶ X := ObjectProperty.homMk (CostructuredArrow.homMk j hj.symm)
@@ -53,7 +55,7 @@ theorem exists_affine_fiber_refinement (Z : AlgebraicSpaces B S hS)
 
 /-- **The geometric stalks of an algebraic space are ind-étale over its affine charts.** -/
 theorem geometricStalk_ind_etale (Z : AlgebraicSpaces B S hS) (V : SmallEtale B S hS Z.obj)
-    (hV : IsAffine ((SmallEtale.toOver B S hS Z.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Z.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
     (x : GeometricPoint B S hS Z.obj) (v : (etaleSitePoint B S hS Z.obj x Z.property).fiber.obj V) :
     letI := ((etaleSitePoint B S hS Z.obj x Z.property).toPresheafFiber V v
       (smallEtaleRingedTopos B S hS Z).O.obj).hom.toAlgebra
@@ -61,7 +63,7 @@ theorem geometricStalk_ind_etale (Z : AlgebraicSpaces B S hS) (V : SmallEtale B 
       (CommAlgCat.of ((smallEtaleRingedTopos B S hS Z).O.obj.obj (op V))
         (((etaleSitePoint B S hS Z.obj x Z.property).presheafFiber (A := CommRingCat.{u})).obj
           (smallEtaleRingedTopos B S hS Z).O.obj)) := by
-  refine (etaleSitePoint B S hS Z.obj x Z.property).ind_etale_presheafFiber _ v ?_
+  refine (CategoryTheory.GrothendieckTopology.Point.ind_etale_presheafFiber (etaleSitePoint B S hS Z.obj x Z.property) _ v) ?_
   intro X k p hp
   obtain ⟨Y, g, q, hq, hY⟩ := exists_affine_fiber_refinement B S hS Z x X p
   exact ⟨Y, g, q, hq, etale_chartRestrict B S hS (g ≫ k) hV hY⟩
@@ -69,3 +71,4 @@ theorem geometricStalk_ind_etale (Z : AlgebraicSpaces B S hS) (V : SmallEtale B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

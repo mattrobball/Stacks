@@ -24,14 +24,16 @@ Stacks 0DKI (1).
 * [Stacks Project, Tag 0DKI](https://stacks.math.columbia.edu/tag/0DKI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open CochainComplex.ExtendScalars CochainComplex.DerivedTensor
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -40,8 +42,8 @@ section Projection
 variable {A A' : Type u} [CommRing A] [CommRing A'] (h : A →+* A')
 
 /-- Extension of scalars of a K-flat complex is K-flat. -/
-theorem kFlat_mapCochainComplex (E : CochainComplex (ModuleCat.{u} A) ℤ) (hE : E.KFlat) :
-    ((mapCochainComplex h).obj E).KFlat :=
+theorem kFlat_mapCochainComplex (E : CochainComplex (ModuleCat.{u} A) ℤ) (hE : (Stacks.CochainComplex.KFlat E)) :
+    (Stacks.CochainComplex.KFlat ((mapCochainComplex h).obj E)) :=
   CochainComplex.KFlat.ScalarBaseChange.kFlat_extendScalars.{u, u, u} h E hE
 
 /-- The chain-level projection formula as a natural isomorphism in the complex of
@@ -72,7 +74,7 @@ theorem map_square {C D : Type*} [Category C] [Category D] (G : C ⥤ D) {w x y 
   rw [← G.map_comp, e, G.map_comp]
 
 /-- The projection formula on complexes, read in the derived category. -/
-def derivedProjectionIsoQ (E : CochainComplex (ModuleCat.{u} A) ℤ) (hE : E.KFlat) :
+def derivedProjectionIsoQ (E : CochainComplex (ModuleCat.{u} A) ℤ) (hE : (Stacks.CochainComplex.KFlat E)) :
     DerivedCategory.Q ⋙ ((ModuleCat.restrictScalars.{u} h).mapDerivedCategory ⋙
         (canonicalDerivedTensorProduct A).tensor.obj (DerivedCategory.Q.obj E)) ≅
       DerivedCategory.Q ⋙ ((canonicalDerivedTensorProduct A').tensor.obj
@@ -116,7 +118,7 @@ def derivedProjectionIsoQ (E : CochainComplex (ModuleCat.{u} A) ℤ) (hE : E.KFl
 
 /-- **The derived projection formula** `E ⊗ᴸ_A N|_A ≅ ((E ⊗ᴸ_A A') ⊗ᴸ_{A'} N)|_A`, natural in
 `N`, for a K-flat complex `E` of `A`-modules. -/
-def derivedProjectionIso (E : CochainComplex (ModuleCat.{u} A) ℤ) (hE : E.KFlat) :
+def derivedProjectionIso (E : CochainComplex (ModuleCat.{u} A) ℤ) (hE : (Stacks.CochainComplex.KFlat E)) :
     (ModuleCat.restrictScalars.{u} h).mapDerivedCategory ⋙
         (canonicalDerivedTensorProduct A).tensor.obj (DerivedCategory.Q.obj E) ≅
       (canonicalDerivedTensorProduct A').tensor.obj
@@ -129,7 +131,7 @@ def derivedProjectionIso (E : CochainComplex (ModuleCat.{u} A) ℤ) (hE : E.KFla
 
 /-- The component of `derivedProjectionIso` at the image of a complex `L` under
 `DerivedCategory.Q` is the component of `derivedProjectionIsoQ` at `L`. -/
-theorem derivedProjectionIso_hom_app_Q (E : CochainComplex (ModuleCat.{u} A) ℤ) (hE : E.KFlat)
+theorem derivedProjectionIso_hom_app_Q (E : CochainComplex (ModuleCat.{u} A) ℤ) (hE : (Stacks.CochainComplex.KFlat E))
     (L : CochainComplex (ModuleCat.{u} A') ℤ) :
     (derivedProjectionIso h E hE).hom.app (DerivedCategory.Q.obj L) =
       (derivedProjectionIsoQ h E hE).hom.app L := by
@@ -199,7 +201,7 @@ abbrev extensionTensorIso :=
 theorem isIso_model_tensor (F : CochainComplex (ModuleCat.{u} R) ℤ)
     (q : F ⟶ (CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj
       ((ModuleCat.restrictScalars.{u} g).obj (ModuleCat.of R' R')))
-    (E P : CochainComplex (ModuleCat.{u} A) ℤ) (hE : E.KFlat) (hP : P.KFlat)
+    (E P : CochainComplex (ModuleCat.{u} A) ℤ) (hE : (Stacks.CochainComplex.KFlat E)) (hP : (Stacks.CochainComplex.KFlat P))
     {N : DerivedCategory (ModuleCat.{u} A')}
     (φ : (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
       h).functor.obj (DerivedCategory.Q.obj P) ⟶ N)
@@ -340,7 +342,7 @@ variable {R A R' A' : Type u} [CommRing R] [CommRing A] [CommRing R'] [CommRing 
 
 /-- **Stacks 0DKI (1), ring level, on K-flat models.** -/
 theorem isIso_ringHomSquareComparison_derivedTensor_kFlat
-    (E P : CochainComplex (ModuleCat.{u} A) ℤ) (hE : E.KFlat) (hP : P.KFlat)
+    (E P : CochainComplex (ModuleCat.{u} A) ℤ) (hE : (Stacks.CochainComplex.KFlat E)) (hP : (Stacks.CochainComplex.KFlat P))
     {N : DerivedCategory (ModuleCat.{u} A')}
     (φ : (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
       h).functor.obj (DerivedCategory.Q.obj P) ⟶ N)
@@ -466,3 +468,4 @@ end Final
 end RingTheory.TorIndependence
 
 end
+end Stacks

@@ -69,16 +69,18 @@ Quasi-compactness of `f` is not assumed: it follows from universal closedness.
 * [Stacks Project, Tag 035H](https://stacks.math.columbia.edu/tag/035H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 open Stacks.RelativeSpec
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) [UniversallyClosed f] [QuasiSeparated f]
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.UniversallyClosed f] [AlgebraicGeometry.QuasiSeparated f]
 
 /-! ### Integrality of the pushed-forward structure sheaf -/
 
@@ -86,13 +88,13 @@ variable {X S : Scheme.{u}} (f : X ⟶ S) [UniversallyClosed f] [QuasiSeparated 
 relative spectrum of `f_* 𝒪_X` at `U` is integral over `U`: it is the spectrum of the integral
 ring map `Γ(S, U) ⟶ Γ(X, f⁻¹U)`, followed by the identification of `Spec Γ(S, U)` with `U`. -/
 theorem isIntegralHom_specSectionsToOpen (U : S.affineOpens) :
-    IsIntegralHom (specSectionsToOpen (pushforwardSituation f) U) :=
+    AlgebraicGeometry.IsIntegralHom (specSectionsToOpen (pushforwardSituation f) U) :=
   have h : ((pushforwardSituation f).algebra.hom.hom.app (op U.val)).hom.IsIntegral :=
     Stacks.AlgebraicGeometry.isIntegral_app_of_universallyClosed f U.property
-  have h₁ : IsIntegralHom (Spec.map ((pushforwardSituation f).algebra.hom.hom.app (op U.val))) :=
-    IsIntegralHom.SpecMap_iff.mpr h
-  have h₂ : IsIntegralHom U.property.isoSpec.inv := inferInstance
-  MorphismProperty.comp_mem @IsIntegralHom _ _ h₁ h₂
+  have h₁ : AlgebraicGeometry.IsIntegralHom (AlgebraicGeometry.Spec.map ((pushforwardSituation f).algebra.hom.hom.app (op U.val))) :=
+    AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mpr h
+  have h₂ : AlgebraicGeometry.IsIntegralHom U.property.isoSpec.inv := inferInstance
+  MorphismProperty.comp_mem @AlgebraicGeometry.IsIntegralHom _ _ h₁ h₂
 
 /-- The chart of the relative spectrum at an affine open `U` of the base, followed by the
 restriction of the structure morphism over `U`, is the structure map of the algebra at `U`
@@ -111,11 +113,11 @@ checked on the affine opens of `S`, where the structure morphism is the spectrum
 ring map `Γ(S, U) ⟶ Γ(X, f⁻¹U)`. -/
 @[stacks 03GQ "integral"]
 theorem isIntegralHom_toBase_pushforwardSpectrum :
-    IsIntegralHom (pushforwardSpectrum f).toBase := by
-  rw [IsIntegralHom.iff_universallyClosed_and_isAffineHom]
+    AlgebraicGeometry.IsIntegralHom (pushforwardSpectrum f).toBase := by
+  rw [AlgebraicGeometry.IsIntegralHom.iff_universallyClosed_and_isAffineHom]
   refine ⟨?_, inferInstance⟩
-  rw [IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := @UniversallyClosed)
-    (fun U : S.affineOpens ↦ U.val) (iSup_affineOpens_eq_top S)]
+  rw [AlgebraicGeometry.IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := @AlgebraicGeometry.UniversallyClosed)
+    (fun U : S.affineOpens ↦ U.val) (AlgebraicGeometry.iSup_affineOpens_eq_top S)]
   intro U
   rw [← (Iso.inv_comp_eq _).mpr (chartIsoPreimage_hom_comp_morphismRestrict f U).symm]
   have := isIntegralHom_specSectionsToOpen f U
@@ -152,9 +154,9 @@ theorem toPushforwardSpectrum_comp_toBase :
 
 /-- The comparison morphism from the normalization of `S` in `X` to `Spec_S(f_* 𝒪_X)` is
 integral. -/
-instance isIntegralHom_toPushforwardSpectrum : IsIntegralHom (toPushforwardSpectrum f) :=
+instance isIntegralHom_toPushforwardSpectrum : AlgebraicGeometry.IsIntegralHom (toPushforwardSpectrum f) :=
   have := isIntegralHom_toBase_pushforwardSpectrum f
-  inferInstanceAs (IsIntegralHom (f.normalizationDesc (canonicalMorphism f)
+  inferInstanceAs (AlgebraicGeometry.IsIntegralHom (f.normalizationDesc (canonicalMorphism f)
     (pushforwardSpectrum f).toBase (canonicalMorphism_comp_toBase f).symm))
 
 /-- For an open `U ⊆ S`, the preimage of `π⁻¹(U)` under the comparison morphism is the preimage
@@ -162,7 +164,7 @@ of `U` in the normalization of `S` in `X`. -/
 theorem toPushforwardSpectrum_preimage (U : S.Opens) :
     toPushforwardSpectrum f ⁻¹ᵁ ((pushforwardSpectrum f).toBase ⁻¹ᵁ U) =
       f.fromNormalization ⁻¹ᵁ U := by
-  rw [← Scheme.Hom.comp_preimage, toPushforwardSpectrum_comp_toBase]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, toPushforwardSpectrum_comp_toBase]
 
 /-- The comparison morphism `toPushforwardSpectrum f` is an isomorphism on the sections over
 `π⁻¹(U)` for each affine open `U ⊆ S`: composed with the sections of `X ⟶ f.normalization`,
@@ -175,7 +177,7 @@ instance isIso_toPushforwardSpectrum_app (U : S.affineOpens) :
       (toPushforwardSpectrum f ⁻¹ᵁ ((pushforwardSpectrum f).toBase ⁻¹ᵁ U.val))) := by
     rw [toPushforwardSpectrum_preimage]
     exact Stacks.SteinFactorization.isIso_app_toNormalization f U.property
-  have e := Scheme.Hom.congr_app (toNormalization_toPushforwardSpectrum f)
+  have e := AlgebraicGeometry.Scheme.Hom.congr_app (toNormalization_toPushforwardSpectrum f)
     ((pushforwardSpectrum f).toBase ⁻¹ᵁ U.val)
   have hcomp : IsIso ((toPushforwardSpectrum f).app ((pushforwardSpectrum f).toBase ⁻¹ᵁ U.val) ≫
       f.toNormalization.app
@@ -194,12 +196,12 @@ instance isIso_toPushforwardSpectrum_app (U : S.affineOpens) :
 isomorphism. -/
 instance isIso_toPushforwardSpectrum : IsIso (toPushforwardSpectrum f) := by
   have hcov : ⨆ U : S.affineOpens, (pushforwardSpectrum f).toBase ⁻¹ᵁ U.val = ⊤ :=
-    (pushforwardSpectrum f).toBase.iSup_preimage_eq_top (iSup_affineOpens_eq_top S)
-  have h : MorphismProperty.isomorphisms Scheme.{u} (toPushforwardSpectrum f) := by
-    rw [IsZariskiLocalAtTarget.iff_of_iSup_eq_top
-      (P := MorphismProperty.isomorphisms Scheme.{u}) _ hcov]
+    (pushforwardSpectrum f).toBase.iSup_preimage_eq_top (AlgebraicGeometry.iSup_affineOpens_eq_top S)
+  have h : MorphismProperty.isomorphisms AlgebraicGeometry.Scheme.{u} (toPushforwardSpectrum f) := by
+    rw [AlgebraicGeometry.IsZariskiLocalAtTarget.iff_of_iSup_eq_top
+      (P := MorphismProperty.isomorphisms AlgebraicGeometry.Scheme.{u}) _ hcov]
     intro U
-    exact (isIso_morphismRestrict_iff_isIso_app (toPushforwardSpectrum f)
+    exact (AlgebraicGeometry.isIso_morphismRestrict_iff_isIso_app (toPushforwardSpectrum f)
       (U.property.preimage
           (pushforwardSpectrum f).toBase)).mpr (isIso_toPushforwardSpectrum_app f U)
   exact h
@@ -229,3 +231,4 @@ theorem normalizationIsoPushforwardSpectrum_hom_comp_toBase :
 end AlgebraicGeometry
 
 end
+end Stacks

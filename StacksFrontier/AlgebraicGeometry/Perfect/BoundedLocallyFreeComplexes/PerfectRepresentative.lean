@@ -58,7 +58,7 @@ quasi-separated scheme with the resolution property and affine diagonal, every p
 `D(𝒪_X)` is isomorphic to the image of a bounded complex of finite locally free
 `𝒪_X`-modules. -/
 theorem exists_boundedFiniteLocallyFree_iso_of_affineDiagonal (X : Scheme.{u})
-    [CompactSpace X] [QuasiSeparatedSpace X] [HasResolutionProperty X]
+    [CompactSpace X] [QuasiSeparatedSpace X] [AlgebraicGeometry.HasResolutionProperty X]
     [IsAffineHom (pullback.diagonal (terminal.from X))]
     (K : DerivedCategory X.Modules) (hK : IsPerfect (X := X.toRingedSpace) K) :
     ∃ E : CochainComplex X.Modules ℤ, boundedFiniteLocallyFreeComplex X E ∧
@@ -79,11 +79,11 @@ comes
 from [Stacks, Tag 0F8C], `AlgebraicGeometry.HasResolutionProperty.isAffineHom_diagonal`. -/
 @[stacks 0F8F]
 theorem exists_boundedFiniteLocallyFree_iso_of_hasResolutionProperty (X : Scheme.{u})
-    [CompactSpace X] [QuasiSeparatedSpace X] [HasResolutionProperty X]
+    [CompactSpace X] [QuasiSeparatedSpace X] [AlgebraicGeometry.HasResolutionProperty X]
     (K : DerivedCategory X.Modules) (hK : IsPerfect (X := X.toRingedSpace) K) :
     ∃ E : CochainComplex X.Modules ℤ, boundedFiniteLocallyFreeComplex X E ∧
       Nonempty (DerivedCategory.Q.obj E ≅ K) :=
-  have := HasResolutionProperty.isAffineHom_diagonal X
+  have := AlgebraicGeometry.HasResolutionProperty.isAffineHom_diagonal X
   exists_boundedFiniteLocallyFree_iso_of_affineDiagonal X K hK
 
 /-- **[Stacks, Tag 0F8F], with an additional assumption `hstage`.**  Let
@@ -94,16 +94,16 @@ object of `D(𝒪_X)` is isomorphic to the image of a bounded complex of finite 
 `exists_boundedFiniteLocallyFree_iso_of_hasResolutionProperty`
 states the conclusion without it. -/
 theorem exists_boundedFiniteLocallyFree_iso (X : Scheme.{u})
-    [CompactSpace X] [QuasiSeparatedSpace X] [HasResolutionProperty X]
+    [CompactSpace X] [QuasiSeparatedSpace X] [AlgebraicGeometry.HasResolutionProperty X]
     (hstage : ∀ {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
       (D : Iᵒᵈ ⥤ Scheme.{u}) (c : Cone D), IsLimit c →
       (∀ {i j : Iᵒᵈ} (g : i ⟶ j), IsAffineHom (D.map g)) →
       (∀ i, CompactSpace (D.obj i)) → (∀ i, QuasiSeparatedSpace (D.obj i)) →
-      HasResolutionProperty c.pt → ∃ i, HasResolutionProperty (D.obj i))
+      AlgebraicGeometry.HasResolutionProperty c.pt → ∃ i, AlgebraicGeometry.HasResolutionProperty (D.obj i))
     (K : DerivedCategory X.Modules) (hK : IsPerfect (X := X.toRingedSpace) K) :
     ∃ E : CochainComplex X.Modules ℤ, boundedFiniteLocallyFreeComplex X E ∧
       Nonempty (DerivedCategory.Q.obj E ≅ K) :=
-  have := isAffineHom_diagonal_of_hasResolutionProperty X hstage
+  have := AlgebraicGeometry.isAffineHom_diagonal_of_hasResolutionProperty X hstage
   exists_boundedFiniteLocallyFree_iso_of_affineDiagonal X K hK
 
 end Stacks.Perfect.BoundedLocallyFreeComplexes

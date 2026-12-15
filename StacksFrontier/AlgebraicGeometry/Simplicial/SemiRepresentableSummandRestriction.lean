@@ -59,7 +59,8 @@ sectionwise identity ring map, and composites of such are identities on sections
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
 open CategoryTheory.SemiRepresentable
 
 universe u
@@ -313,3 +314,4 @@ attribute [local instance]
 attribute [local instance] HasDerivedCategory.standard
 
 end CategoryTheory.SimplicialSemiRepresentable
+end Stacks

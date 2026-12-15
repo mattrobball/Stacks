@@ -75,15 +75,17 @@ quasi-compact source with no product over the final stack formed.
 * [Stacks Project, Tag 075S](https://stacks.math.columbia.edu/tag/075S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The terminal object of the big fppf site over `S` has underlying scheme `S`**, so its
 underlying space is quasi-separated as soon as `S` is. -/
@@ -92,7 +94,7 @@ theorem quasiSeparatedSpace_toScheme_terminal (hqs : QuasiSeparatedSpace S) :
   have e : (BigFppfOver.toScheme B S hS).obj (⊤_ (BigFppfOver B S hS)) ≅ S :=
     (BigFppfOver.toScheme B S hS).mapIso
       (terminalIsTerminal.uniqueUpToIso (Over.mkIdTerminal (X := B.obj hS)))
-  exact (quasiSeparatedSpace_congr (Scheme.homeoOfIso e)).2 hqs
+  exact (quasiSeparatedSpace_congr (AlgebraicGeometry.Scheme.homeoOfIso e)).2 hqs
 
 /-- **The product in the big fppf site over a quasi-separated base of two objects with compact
 underlying space has compact underlying space.** The product is a fibre product over the terminal
@@ -110,14 +112,14 @@ theorem compactSpace_prod_of_quasiSeparatedSpace (V T : BigFppfOver B S hS)
       (terminal.from V) (terminal.from T) := IsPullback.of_hasBinaryProduct' V T
   have hterm := quasiSeparatedSpace_toScheme_terminal B S hS hqs
   have _ := hT
-  have hqcT : QuasiCompact ((BigFppfOver.toScheme B S hS).map (terminal.from T)) :=
+  have hqcT : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map (terminal.from T)) :=
     inferInstance
-  have hqcfst : QuasiCompact ((BigFppfOver.toScheme B S hS).map
+  have hqcfst : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map
       (Limits.prod.fst : V ⨯ T ⟶ V)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (hPB.flip.map (BigFppfOver.toScheme B S hS)) hqcT
   have _ := hV
-  exact QuasiCompact.compactSpace_of_compactSpace
+  exact AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace
     ((BigFppfOver.toScheme B S hS).map (Limits.prod.fst : V ⨯ T ⟶ V))
 
 /-- **The structure morphism of a quasi-compact algebraic stack over a quasi-separated base is
@@ -135,11 +137,11 @@ theorem isQuasiCompactMorphism_structureMorphism (hqs : QuasiSeparatedSpace S)
     IsQuasiCompactMorphism.{u, w} B S hS (structureMorphism.{u, w} B S hS 𝒳) := by
   obtain ⟨V, hV, a, hasurj, -⟩ :=
     (isQuasiCompactStack_iff_hasAffineSmoothPresentation.{u, w} B S hS 𝒳).1 h𝒳
-  have hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hV
+  have hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hV
   have hV' : IsQuasiCompactMorphism.{u, w} B S hS
       (structureMorphism.{u, w} B S hS (schemeStack.{u, w} B S hS V)) := by
     refine isQuasiCompactMorphism_structureMorphism_schemeStack.{u, w} B S hS V fun W hW => ?_
-    have hWaff : IsAffine ((BigFppfOver.toScheme B S hS).obj W) := hW
+    have hWaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) := hW
     exact compactSpace_prod_of_quasiSeparatedSpace B S hS W V hqs inferInstance inferInstance
   exact isQuasiCompactMorphism_of_comp_of_isSurjective B S hS a
     (structureMorphism.{u, w} B S hS (schemeStack.{u, w} B S hS V))
@@ -233,7 +235,7 @@ theorem isQuasiCompactStack_and_isQuasiSeparatedOver_twoFibreProduct
       (twoFibreProductSquareAlgebraicStacks B S hS f g).snd :=
     isQuasiCompactMorphism_baseChange B S hS f g
       (twoFibreProductSquareAlgebraicStacks B S hS f g).swap
-      (Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap
         (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS f g)) hfqc
   have hprojqs : AlgebraicStacks.IsQuasiSeparated.{u, w} B S hS
       (twoFibreProductSquareAlgebraicStacks B S hS f g).snd :=
@@ -246,3 +248,4 @@ theorem isQuasiCompactStack_and_isQuasiSeparatedOver_twoFibreProduct
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

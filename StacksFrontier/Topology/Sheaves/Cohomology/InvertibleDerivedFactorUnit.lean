@@ -60,7 +60,7 @@ namespace LocallyFiniteIdempotents
 variable (E : LocallyFiniteIdempotents X) (n : ℤ)
 
 /-- The `n`-th factor of `𝒪_X`, as an `𝒪_X`-module along `s ↦ e_n s`. -/
-public abbrev factorUnit : Mod X.sheaf :=
+public abbrev factorUnit : SheafOfModules.DerivedMonoidal.Mod X.sheaf :=
   (SheafOfModules.restrictScalars
     ((sheafCompose _ (forget₂ CommRingCat.{u} RingCat.{u})).map (E.proj n))).obj
       (SheafOfModules.unit _)

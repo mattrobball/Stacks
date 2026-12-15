@@ -11,6 +11,7 @@ data that constructibility of a sheaf quantifies over, both for the étale and f
 topology, so it is stated once here, free of either site.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -18,17 +19,18 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A finite partition of an open subscheme into constructible locally closed subschemes. -/
-public structure Scheme.ConstructibleStratification (X : Scheme.{u}) (U : X.Opens) where
+public structure Scheme.ConstructibleStratification (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens) where
   /-- The number of strata. -/
   n : ℕ
   /-- The strata. -/
-  piece : Fin n → Scheme.{u}
+  piece : Fin n → AlgebraicGeometry.Scheme.{u}
   /-- The immersion of each stratum into `X`. -/
   inclusion : ∀ i, piece i ⟶ X
   /-- Each stratum is locally closed in `X`. -/
-  isImmersion : ∀ i, IsImmersion (inclusion i)
+  isImmersion : ∀ i, AlgebraicGeometry.IsImmersion (inclusion i)
   /-- Each stratum lies inside `U`. -/
   contained : ∀ i, Set.range (inclusion i).base ⊆ (U : Set X)
   /-- Each stratum is constructible as a subset of `U`. -/
@@ -43,3 +45,4 @@ public structure Scheme.ConstructibleStratification (X : Scheme.{u}) (U : X.Open
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -35,25 +35,27 @@ over `U` may be computed on `X'` ([Stacks, Tag 0D5V]).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange
 open scoped Stacks.StandardDerivedModel
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X Y S S' : Scheme.{u}}
+variable {X Y S S' : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Pulling back forms along an open immersion over an étale change of base is bijective over
 every open inside its image** ([Stacks, Tag 0FLV]). -/
 theorem bijective_relativeDifferentialFormsPullback_of_isOpenImmersion_of_etale (ι : Y ⟶ X)
-    [IsOpenImmersion ι] (π : X ⟶ S) (π' : Y ⟶ S') (t : S' ⟶ S) [Etale t]
+    [AlgebraicGeometry.IsOpenImmersion ι] (π : X ⟶ S) (π' : Y ⟶ S') (t : S' ⟶ S) [AlgebraicGeometry.Etale t]
     (h : ι ≫ π = π' ≫ t) (d : ℤ) (W : X.Opens) (hW : W ≤ ι.opensRange) :
     Function.Bijective (relativeDifferentialFormsPullback ι π π' t h d W) := by
   have hmap : IsIso (relativeDifferentialFormsMap ι π π' t h d) :=
     isIso_relativeDifferentialFormsMap_of_etale ι π π' t h d
-  have h1 : Function.Bijective (Scheme.Modules.Hom.app
+  have h1 : Function.Bijective (AlgebraicGeometry.Scheme.Modules.Hom.app
       (relativeDifferentialFormsMap ι π π' t h d) (ι ⁻¹ᵁ W)) :=
     ConcreteCategory.bijective_of_isIso _
   have himg : ι ''ᵁ ι ⁻¹ᵁ W = W := by
@@ -64,13 +66,13 @@ theorem bijective_relativeDifferentialFormsPullback_of_isOpenImmersion_of_etale 
     have : homOfLE (ι.image_preimage_le W) = eqToHom himg := Subsingleton.elim _ _
     rw [this, eqToHom_op]
     exact ConcreteCategory.bijective_of_isIso _
-  have he : Function.Bijective (Scheme.Modules.Hom.app
-      ((Scheme.Modules.restrictFunctorIsoPullback ι).inv.app
+  have he : Function.Bijective (AlgebraicGeometry.Scheme.Modules.Hom.app
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback ι).inv.app
         (relativeDifferentialForms π d)) (ι ⁻¹ᵁ W)) :=
     ConcreteCategory.bijective_of_isIso _
   have hunit : Function.Bijective
       (Stacks.Tag01VSPullbackTensor.modulesPullbackUnit ι (relativeDifferentialForms π d) W) := by
-    have hcomp : (Scheme.Modules.Hom.app ((Scheme.Modules.restrictFunctorIsoPullback ι).inv.app
+    have hcomp : (AlgebraicGeometry.Scheme.Modules.Hom.app ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback ι).inv.app
         (relativeDifferentialForms π d)) (ι ⁻¹ᵁ W)) ∘
           Stacks.Tag01VSPullbackTensor.modulesPullbackUnit ι (relativeDifferentialForms π d) W =
         (relativeDifferentialForms π d).presheaf.map (homOfLE (ι.image_preimage_le W)).op := by
@@ -82,8 +84,9 @@ theorem bijective_relativeDifferentialFormsPullback_of_isOpenImmersion_of_etale 
 end AlgebraicGeometry.Scheme.Hom
 
 namespace AlgebraicGeometry.DeRhamLerayHirsch
+open scoped _root_.AlgebraicGeometry
 
-variable {X X' S S' : Scheme.{u}} (ι : X' ⟶ X) (p' : X' ⟶ S') (p : X ⟶ S) (h₀ : S' ⟶ S)
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} (ι : X' ⟶ X) (p' : X' ⟶ S') (p : X ⟶ S) (h₀ : S' ⟶ S)
   (w : ι ≫ p = p' ≫ h₀)
 
 /-- The underlying continuous map of the morphism of inverse-image ringed spaces of a square is
@@ -94,8 +97,8 @@ theorem inverseImageBaseMap_base : (inverseImageBaseMap ι p' p h₀ w).hom.base
 /-- **The morphism of inverse-image ringed spaces of a square of open immersions is an open
 immersion of ringed spaces**: its stalk maps are those of `h₀`, read through the identifications
 of the stalks of inverse images. -/
-theorem isOpenImmersion_inverseImageBaseMap [IsOpenImmersion ι] [IsOpenImmersion h₀] :
-    SheafedSpace.IsOpenImmersion (inverseImageBaseMap ι p' p h₀ w) := by
+theorem isOpenImmersion_inverseImageBaseMap [AlgebraicGeometry.IsOpenImmersion ι] [AlgebraicGeometry.IsOpenImmersion h₀] :
+    AlgebraicGeometry.SheafedSpace.IsOpenImmersion (inverseImageBaseMap ι p' p h₀ w) := by
   have hemb : Topology.IsOpenEmbedding (inverseImageBaseMap ι p' p h₀ w).hom.base := by
     rw [inverseImageBaseMap_base]
     exact ι.isOpenEmbedding
@@ -103,18 +106,18 @@ theorem isOpenImmersion_inverseImageBaseMap [IsOpenImmersion ι] [IsOpenImmersio
     intro x
     have e := congrArg (fun φ => φ.hom)
       (inverseImageBaseMap_comp_inverseImageBaseProjection ι p' p h₀ w)
-    have e₁ := PresheafedSpace.stalkMap.comp (inverseImageBaseMap ι p' p h₀ w).hom
+    have e₁ := AlgebraicGeometry.PresheafedSpace.stalkMap.comp (inverseImageBaseMap ι p' p h₀ w).hom
       (inverseImageBaseProjection p).hom x
-    have e₂ := PresheafedSpace.stalkMap.congr_hom _ _ e x
-    have e₃ := PresheafedSpace.stalkMap.comp (inverseImageBaseProjection p').hom
+    have e₂ := AlgebraicGeometry.PresheafedSpace.stalkMap.congr_hom _ _ e x
+    have e₃ := AlgebraicGeometry.PresheafedSpace.stalkMap.comp (inverseImageBaseProjection p').hom
       h₀.toLRSHom.toShHom.hom x
     have i₁ := AlgebraicGeometry.RingedSpace.isIso_stalkMap_inverseImageProjection
       S.toRingedSpace p.base ((inverseImageBaseMap ι p' p h₀ w).hom.base x)
     have i₂ := AlgebraicGeometry.RingedSpace.isIso_stalkMap_inverseImageProjection
       S'.toRingedSpace p'.base x
     have i₃ : IsIso (h₀.stalkMap (p'.base x)) :=
-      (IsOpenImmersion.iff_isIso_stalkMap.mp inferInstance).2 _
-    have h₄ : IsIso (PresheafedSpace.Hom.stalkMap
+      (AlgebraicGeometry.IsOpenImmersion.iff_isIso_stalkMap.mp inferInstance).2 _
+    have h₄ : IsIso (AlgebraicGeometry.PresheafedSpace.Hom.stalkMap
         (inverseImageBaseMap ι p' p h₀ w ≫ inverseImageBaseProjection p).hom x) := by
       rw [e₂]
       refine @IsIso.comp_isIso _ _ _ _ _ _ _ inferInstance ?_
@@ -122,7 +125,7 @@ theorem isOpenImmersion_inverseImageBaseMap [IsOpenImmersion ι] [IsOpenImmersio
       exact @IsIso.comp_isIso _ _ _ _ _ _ _ i₃ i₂
     have h₅ := (congrArg IsIso e₁).mp h₄
     exact @IsIso.of_isIso_comp_left _ _ _ _ _ _ _ i₁ h₅
-  exact SheafedSpace.IsOpenImmersion.of_stalk_iso _ hemb (H := H)
+  exact AlgebraicGeometry.SheafedSpace.IsOpenImmersion.of_stalk_iso _ hemb (H := H)
 
 /-- Bijectivity transported along equalities of types and a heterogeneous equality of maps. -/
 theorem bijective_of_heq {α β α' β' : Type u} (hα : α = α') (hβ : β = β') (f : α → β)
@@ -134,7 +137,7 @@ theorem bijective_of_heq {α β α' β' : Type u} (hα : α = α') (hβ : β = �
 
 /-- **On sections over an open inside the image of `ι`, the canonical map of de Rham complexes
 of a square of open immersions is bijective** in every degree. -/
-theorem isIso_deRhamPushforwardInt_f_app [IsOpenImmersion ι] [IsOpenImmersion h₀] (n : ℤ)
+theorem isIso_deRhamPushforwardInt_f_app [AlgebraicGeometry.IsOpenImmersion ι] [AlgebraicGeometry.IsOpenImmersion h₀] (n : ℤ)
     (V : X.Opens) (hV : V ≤ ι.opensRange) :
     IsIso (((deRhamPushforwardInt ι p' p h₀ w).f n).val.app (op V)) := by
   rw [ConcreteCategory.isIso_iff_bijective]
@@ -163,14 +166,14 @@ theorem isIso_deRhamPushforwardInt_f_app [IsOpenImmersion ι] [IsOpenImmersion h
       (dga_section_eq_zero p' n (by omega) _ y).symm
 
 /-- The image of an open of `X'` lies in the image of `ι`. -/
-theorem functor_obj_le_opensRange [IsOpenImmersion ι] [IsOpenImmersion h₀] (W : X'.Opens) :
+theorem functor_obj_le_opensRange [AlgebraicGeometry.IsOpenImmersion ι] [AlgebraicGeometry.IsOpenImmersion h₀] (W : X'.Opens) :
     (isOpenImmersion_inverseImageBaseMap ι p' p h₀ w).base_open.functor.obj W ≤ ι.opensRange := by
   rintro x ⟨y, -, rfl⟩
   exact ⟨y, rfl⟩
 
 /-- **The canonical map `h^*Ω^•_{X/S} ⟶ Ω^•_{X'/S'}` of a square of open immersions is an
 isomorphism** ([Stacks, Tag 0FLV]). -/
-theorem isIso_deRhamPullbackInt [IsOpenImmersion ι] [IsOpenImmersion h₀] :
+theorem isIso_deRhamPullbackInt [AlgebraicGeometry.IsOpenImmersion ι] [AlgebraicGeometry.IsOpenImmersion h₀] :
     IsIso (ProperSmoothDeRham.deRhamPullbackInt ι p' p h₀ w) := by
   have := isOpenImmersion_inverseImageBaseMap ι p' p h₀ w
   have : ∀ n, IsIso ((ProperSmoothDeRham.deRhamPullbackInt ι p' p h₀ w).f n) := by
@@ -180,9 +183,9 @@ theorem isIso_deRhamPullbackInt [IsOpenImmersion ι] [IsOpenImmersion h₀] :
           ((deRhamPushforwardInt ι p' p h₀ w).f n) ≫
         (modulePullbackPushforwardAdjunction (inverseImageBaseMap ι p' p h₀ w)).counit.app _ := by
       have e₀ := congrArg (fun φ => HomologicalComplex.Hom.f φ n)
-        ((((modulePullbackPushforwardAdjunction
-          (inverseImageBaseMap ι p' p h₀ w)).mapHomologicalComplex
-          (ComplexShape.up ℤ)).homEquiv _ _).symm_apply_apply
+        ((((CategoryTheory.Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction
+          (inverseImageBaseMap ι p' p h₀ w))
+          (ComplexShape.up ℤ))).homEquiv _ _).symm_apply_apply
             (ProperSmoothDeRham.deRhamPullbackInt ι p' p h₀ w))
       refine e₀.symm.trans ?_
       rw [Adjunction.homEquiv_counit]
@@ -222,8 +225,8 @@ theorem deRhamComparisonQ_eq_pullbackUnitQ :
 /-- **The canonical map of a square of open immersions induces isomorphisms on derived sections
 over every open inside the image of `ι`**: `RΓ(U, Ω^•_{X/S}) ≅ RΓ(U, Rh_*Ω^•_{X'/S'})` for
 `U ⊆ ι(X')` ([Stacks, Tags 0FLV and 0D5V]). -/
-theorem isIso_derivedSectionsOverOpen_map_deRhamComparisonQ [IsOpenImmersion ι]
-    [IsOpenImmersion h₀] (U : X.Opens) (hU : U ≤ ι.opensRange) :
+theorem isIso_derivedSectionsOverOpen_map_deRhamComparisonQ [AlgebraicGeometry.IsOpenImmersion ι]
+    [AlgebraicGeometry.IsOpenImmersion h₀] (U : X.Opens) (hU : U ≤ ι.opensRange) :
     IsIso ((Stacks.Cohomology.DerivedSectionsLeray.derivedSectionsOverOpen
         (inverseImageBase p) U).map
       (deRhamComparisonQ ι p' p h₀ w)) := by
@@ -240,3 +243,4 @@ theorem isIso_derivedSectionsOverOpen_map_deRhamComparisonQ [IsOpenImmersion ι]
   exact @IsIso.comp_isIso _ _ _ _ _ _ _ h₁ (Functor.map_isIso _ _)
 
 end AlgebraicGeometry.DeRhamLerayHirsch
+end Stacks

@@ -57,37 +57,39 @@ so `AlgebraicGeometry.isProper_sigmaDesc` applies to it. Only the two component 
 * [Stacks Project, Tag 01W6](https://stacks.math.columbia.edu/tag/01W6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe w v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Coprod
 
-variable {T X Y : Scheme.{u}} (a : X ⟶ T) (b : Y ⟶ T)
+variable {T X Y : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ T) (b : Y ⟶ T)
 
 /-- The two morphisms `a : X ⟶ T` and `b : Y ⟶ T` as a family indexed by the two-element type
 `ULift WalkingPair` over which `AlgebraicGeometry.coprodIsoSigma` presents `X ⨿ Y`. -/
 abbrev coprodDescFamily :
-    ∀ i : ULift.{u} WalkingPair, (WalkingPair.casesOn i.down X Y : Scheme.{u}) ⟶ T :=
+    ∀ i : ULift.{u} WalkingPair, (WalkingPair.casesOn i.down X Y : AlgebraicGeometry.Scheme.{u}) ⟶ T :=
   fun i => i.down.casesOn a b
 
 /-- A morphism out of a binary coproduct, read through `AlgebraicGeometry.coprodIsoSigma` as a
 morphism out of the coproduct of a two-element family. -/
 theorem coprodIsoSigma_inv_comp_coprodDesc :
-    (coprodIsoSigma X Y).inv ≫ coprod.desc a b = Sigma.desc (coprodDescFamily a b) := by
+    (AlgebraicGeometry.coprodIsoSigma X Y).inv ≫ coprod.desc a b = Sigma.desc (coprodDescFamily a b) := by
   refine Sigma.hom_ext _ _ fun i => ?_
   obtain ⟨i⟩ := i
   rw [← Category.assoc]
   cases i
-  · rw [ι_left_coprodIsoSigma_inv, coprod.inl_desc, Sigma.ι_comp_desc]
-  · rw [ι_right_coprodIsoSigma_inv, coprod.inr_desc, Sigma.ι_comp_desc]
+  · rw [AlgebraicGeometry.ι_left_coprodIsoSigma_inv, coprod.inl_desc, Sigma.ι_comp_desc]
+  · rw [AlgebraicGeometry.ι_right_coprodIsoSigma_inv, coprod.inr_desc, Sigma.ι_comp_desc]
 
 /-- A property holding for `a` and `b` holds for every member of `coprodDescFamily a b`. -/
-private theorem prop_coprodDescFamily (P : MorphismProperty Scheme.{u}) (ha : P a) (hb : P b)
+private theorem prop_coprodDescFamily (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) (ha : P a) (hb : P b)
     (i : ULift.{u} WalkingPair) : P (coprodDescFamily a b i) := by
   obtain ⟨i⟩ := i
   cases i
@@ -95,13 +97,13 @@ private theorem prop_coprodDescFamily (P : MorphismProperty Scheme.{u}) (ha : P 
 
 /-- `coprod.desc a b` is `coprodIsoSigma X Y` followed by `Sigma.desc` of the family. -/
 private theorem coprodDesc_eq_hom_comp_sigmaDesc :
-    coprod.desc a b = (coprodIsoSigma X Y).hom ≫ Sigma.desc (coprodDescFamily a b) := by
+    coprod.desc a b = (AlgebraicGeometry.coprodIsoSigma X Y).hom ≫ Sigma.desc (coprodDescFamily a b) := by
   rw [← coprodIsoSigma_inv_comp_coprodDesc, Iso.hom_inv_id_assoc]
 
 /-- **A binary coproduct of proper morphisms with a common target is proper.** -/
-theorem isProper_coprodDesc [IsProper a] [IsProper b] : IsProper (coprod.desc a b) := by
-  have h := prop_coprodDescFamily a b (P := @IsProper) inferInstance inferInstance
-  rw [← MorphismProperty.cancel_left_of_respectsIso @IsProper (coprodIsoSigma X Y).inv,
+theorem isProper_coprodDesc [AlgebraicGeometry.IsProper a] [AlgebraicGeometry.IsProper b] : AlgebraicGeometry.IsProper (coprod.desc a b) := by
+  have h := prop_coprodDescFamily a b (P := @AlgebraicGeometry.IsProper) inferInstance inferInstance
+  rw [← MorphismProperty.cancel_left_of_respectsIso @AlgebraicGeometry.IsProper (AlgebraicGeometry.coprodIsoSigma X Y).inv,
     coprodIsoSigma_inv_comp_coprodDesc]
   exact isProper_sigmaDesc _
 
@@ -110,8 +112,8 @@ rewritten as `(coprodIsoSigma X Y).hom ≫ Sigma.desc _` (rather than cancelled 
 inverse, which would need `MorphismProperty.RespectsIso @Flat` as a bare typeclass-search goal)
 so that `Flat` of the composite follows from `Flat.comp`, with the already-registered instance
 `Flat (Sigma.desc _)` on the second factor and `IsOpenImmersion → Flat` on the isomorphism. -/
-theorem flat_coprodDesc [Flat a] [Flat b] : Flat (coprod.desc a b) := by
-  have h := prop_coprodDescFamily a b (P := @Flat) inferInstance inferInstance
+theorem flat_coprodDesc [AlgebraicGeometry.Flat a] [AlgebraicGeometry.Flat b] : AlgebraicGeometry.Flat (coprod.desc a b) := by
+  have h := prop_coprodDescFamily a b (P := @AlgebraicGeometry.Flat) inferInstance inferInstance
   have heq := coprodDesc_eq_hom_comp_sigmaDesc a b
   rw [heq]
   infer_instance
@@ -126,22 +128,22 @@ witness for the second factor is built from `IsZariskiLocalAtSource.sigmaDesc`, 
 `HasRingHomProperty.instIsZariskiLocalAtSource` instead of through typeclass search: search
 would need to unify that instance's generic conclusion against the concrete property
 `@LocallyOfFinitePresentation`, which only succeeds at a transparency setting unavailable here. -/
-theorem locallyOfFinitePresentation_coprodDesc [LocallyOfFinitePresentation a]
-    [LocallyOfFinitePresentation b] : LocallyOfFinitePresentation (coprod.desc a b) := by
-  have h := prop_coprodDescFamily a b (P := @LocallyOfFinitePresentation) inferInstance
+theorem locallyOfFinitePresentation_coprodDesc [AlgebraicGeometry.LocallyOfFinitePresentation a]
+    [AlgebraicGeometry.LocallyOfFinitePresentation b] : AlgebraicGeometry.LocallyOfFinitePresentation (coprod.desc a b) := by
+  have h := prop_coprodDescFamily a b (P := @AlgebraicGeometry.LocallyOfFinitePresentation) inferInstance
     inferInstance
   have heq := coprodDesc_eq_hom_comp_sigmaDesc a b
   rw [heq]
-  have hz : IsZariskiLocalAtSource (@LocallyOfFinitePresentation : MorphismProperty Scheme.{u}) :=
-    @HasRingHomProperty.instIsZariskiLocalAtSource (@LocallyOfFinitePresentation) _ _
-  have : LocallyOfFinitePresentation (Sigma.desc (coprodDescFamily a b)) :=
-    @IsZariskiLocalAtSource.sigmaDesc _ hz _ _ _ _ _ h
+  have hz : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    @AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFinitePresentation) _ _
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (Sigma.desc (coprodDescFamily a b)) :=
+    @AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc _ hz _ _ _ _ _ h
   infer_instance
 
 /-- The two summands of a binary coproduct of schemes cover it. -/
-theorem union_range_coprod_inl_inr (X Y : Scheme.{u}) :
+theorem union_range_coprod_inl_inr (X Y : AlgebraicGeometry.Scheme.{u}) :
     Set.range (coprod.inl : X ⟶ X ⨿ Y) ∪ Set.range (coprod.inr : Y ⟶ X ⨿ Y) = Set.univ := by
-  simpa using (isCompl_range_inl_inr X Y).sup_eq_top
+  simpa using (AlgebraicGeometry.isCompl_range_inl_inr X Y).sup_eq_top
 
 /-- The image of a morphism out of a binary coproduct is the union of the images of its two
 restrictions. -/
@@ -150,17 +152,17 @@ theorem range_coprodDesc :
   refine Set.eq_of_subset_of_subset ?_ (Set.union_subset ?_ ?_)
   · rintro _ ⟨x, rfl⟩
     rcases Set.eq_univ_iff_forall.mp (union_range_coprod_inl_inr X Y) x with ⟨y, hy⟩ | ⟨y, hy⟩
-    · exact Or.inl ⟨y, by rw [← hy, ← Scheme.Hom.comp_apply, coprod.inl_desc]⟩
-    · exact Or.inr ⟨y, by rw [← hy, ← Scheme.Hom.comp_apply, coprod.inr_desc]⟩
+    · exact Or.inl ⟨y, by rw [← hy, ← AlgebraicGeometry.Scheme.Hom.comp_apply, coprod.inl_desc]⟩
+    · exact Or.inr ⟨y, by rw [← hy, ← AlgebraicGeometry.Scheme.Hom.comp_apply, coprod.inr_desc]⟩
   · rintro _ ⟨y, rfl⟩
-    exact ⟨(coprod.inl : X ⟶ X ⨿ Y) y, by rw [← Scheme.Hom.comp_apply, coprod.inl_desc]⟩
+    exact ⟨(coprod.inl : X ⟶ X ⨿ Y) y, by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, coprod.inl_desc]⟩
   · rintro _ ⟨y, rfl⟩
-    exact ⟨(coprod.inr : Y ⟶ X ⨿ Y) y, by rw [← Scheme.Hom.comp_apply, coprod.inr_desc]⟩
+    exact ⟨(coprod.inr : Y ⟶ X ⨿ Y) y, by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, coprod.inr_desc]⟩
 
 /-- A morphism out of a binary coproduct is surjective as soon as the images of its two
 restrictions cover the target. -/
 theorem surjective_coprodDesc (h : Set.range a ∪ Set.range b = Set.univ) :
-    Surjective (coprod.desc a b) :=
+    AlgebraicGeometry.Surjective (coprod.desc a b) :=
   ⟨Set.range_eq_univ.mp ((range_coprodDesc a b).trans h)⟩
 
 end Coprod
@@ -168,10 +170,10 @@ end Coprod
 /-- **Every closed subset of a scheme is the image of a closed immersion.** The subscheme cut
 out by the vanishing ideal sheaf of the closed set does the job; the reduced induced structure
 is not needed, since only the support of the ideal sheaf is being prescribed. -/
-theorem exists_isClosedImmersion_range_eq {X : Scheme.{u}} (Z : Set X) (hZ : IsClosed Z) :
-    ∃ (C : Scheme.{u}) (c : C ⟶ X), IsClosedImmersion c ∧ Set.range c = Z := by
-  refine ⟨(Scheme.IdealSheafData.vanishingIdeal ⟨Z, hZ⟩).subscheme,
-    (Scheme.IdealSheafData.vanishingIdeal ⟨Z, hZ⟩).subschemeι, inferInstance, ?_⟩
+theorem exists_isClosedImmersion_range_eq {X : AlgebraicGeometry.Scheme.{u}} (Z : Set X) (hZ : IsClosed Z) :
+    ∃ (C : AlgebraicGeometry.Scheme.{u}) (c : C ⟶ X), AlgebraicGeometry.IsClosedImmersion c ∧ Set.range c = Z := by
+  refine ⟨(AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨Z, hZ⟩).subscheme,
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨Z, hZ⟩).subschemeι, inferInstance, ?_⟩
   simp
 
 /-- **A proper morphism whose image contains an open `O` extends to a proper surjection whose
@@ -180,12 +182,12 @@ on the complement of `O`; it is proper because closed immersions are, and a bina
 of proper morphisms is proper by `AlgebraicGeometry.isProper_coprodDesc`.
 
 This is the glueing step at the end of stage 1 of the proof of Stacks 0DBF part (2). -/
-theorem exists_isProper_surjective_of_subset_range {U V₀ : Scheme.{u}} (π₀ : V₀ ⟶ U)
-    [IsProper π₀] {O : Set U} (hO : IsOpen O) (hsub : O ⊆ Set.range π₀) :
-    ∃ (V : Scheme.{u}) (ι₀ : V₀ ⟶ V) (π : V ⟶ U), IsOpenImmersion ι₀ ∧ IsProper π ∧
-      Surjective π ∧ ι₀ ≫ π = π₀ ∧ π ⁻¹' O ⊆ Set.range ι₀ := by
+theorem exists_isProper_surjective_of_subset_range {U V₀ : AlgebraicGeometry.Scheme.{u}} (π₀ : V₀ ⟶ U)
+    [AlgebraicGeometry.IsProper π₀] {O : Set U} (hO : IsOpen O) (hsub : O ⊆ Set.range π₀) :
+    ∃ (V : AlgebraicGeometry.Scheme.{u}) (ι₀ : V₀ ⟶ V) (π : V ⟶ U), AlgebraicGeometry.IsOpenImmersion ι₀ ∧ AlgebraicGeometry.IsProper π ∧
+      AlgebraicGeometry.Surjective π ∧ ι₀ ≫ π = π₀ ∧ π ⁻¹' O ⊆ Set.range ι₀ := by
   obtain ⟨C, c, hc, hcrange⟩ := exists_isClosedImmersion_range_eq Oᶜ hO.isClosed_compl
-  have hcp : IsProper c := inferInstance
+  have hcp : AlgebraicGeometry.IsProper c := inferInstance
   refine ⟨V₀ ⨿ C, coprod.inl, coprod.desc π₀ c, inferInstance, isProper_coprodDesc π₀ c,
     surjective_coprodDesc π₀ c ?_, coprod.inl_desc _ _, ?_⟩
   · rw [hcrange, Set.eq_univ_iff_forall]
@@ -198,7 +200,7 @@ theorem exists_isProper_surjective_of_subset_range {U V₀ : Scheme.{u}} (π₀ 
     · exact hl
     · refine absurd hx ?_
       have hmem : (coprod.desc π₀ c) ((coprod.inr : C ⟶ V₀ ⨿ C) y) ∈ Oᶜ := by
-        rw [← hcrange, ← Scheme.Hom.comp_apply, coprod.inr_desc]
+        rw [← hcrange, ← AlgebraicGeometry.Scheme.Hom.comp_apply, coprod.inr_desc]
         exact Set.mem_range_self y
       exact hmem
 
@@ -212,14 +214,14 @@ of `V` over `O` and still mapping into `Z`.
 Only surjectivity is gained; nothing else about the morphism changes. The scheme glued on over
 the complement of `O` carries no affine open of the family, which is exactly why the covering
 condition survives. -/
-theorem exists_isProper_surjective_affine_cover_of_isProper {U : Scheme.{u}} {S : Type w}
-    {Z : S → Scheme.{u}} (zz : ∀ s, Z s ⟶ U) {O : Set U} (hO : IsOpen O) {V₀ : Scheme.{u}}
-    (π₀ : V₀ ⟶ U) [IsProper π₀] (hsub : O ⊆ Set.range π₀) {n : ℕ} {A : Fin n → Scheme.{u}}
+theorem exists_isProper_surjective_affine_cover_of_isProper {U : AlgebraicGeometry.Scheme.{u}} {S : Type w}
+    {Z : S → AlgebraicGeometry.Scheme.{u}} (zz : ∀ s, Z s ⟶ U) {O : Set U} (hO : IsOpen O) {V₀ : AlgebraicGeometry.Scheme.{u}}
+    (π₀ : V₀ ⟶ U) [AlgebraicGeometry.IsProper π₀] (hsub : O ⊆ Set.range π₀) {n : ℕ} {A : Fin n → AlgebraicGeometry.Scheme.{u}}
     (α : ∀ k, A k ⟶ V₀) {σ : Fin n → S} (b : ∀ k, A k ⟶ Z (σ k))
-    (hopen : ∀ k, IsOpenImmersion (α k)) (hfac : ∀ k, α k ≫ π₀ = b k ≫ zz (σ k))
+    (hopen : ∀ k, AlgebraicGeometry.IsOpenImmersion (α k)) (hfac : ∀ k, α k ≫ π₀ = b k ≫ zz (σ k))
     (hcov : π₀ ⁻¹' O ⊆ ⋃ k, Set.range (α k)) :
-    ∃ (V : Scheme.{u}) (π : V ⟶ U), IsProper π ∧ Surjective π ∧
-      ∃ α' : ∀ k, A k ⟶ V, (∀ k, IsOpenImmersion (α' k)) ∧
+    ∃ (V : AlgebraicGeometry.Scheme.{u}) (π : V ⟶ U), AlgebraicGeometry.IsProper π ∧ AlgebraicGeometry.Surjective π ∧
+      ∃ α' : ∀ k, A k ⟶ V, (∀ k, AlgebraicGeometry.IsOpenImmersion (α' k)) ∧
         (∀ k, α' k ≫ π = b k ≫ zz (σ k)) ∧ π ⁻¹' O ⊆ ⋃ k, Set.range (α' k) := by
   obtain ⟨V, ι₀, π, hι₀, hπ, hπs, hfacι, hpre⟩ :=
     exists_isProper_surjective_of_subset_range π₀ hO hsub
@@ -230,10 +232,10 @@ theorem exists_isProper_surjective_affine_cover_of_isProper {U : Scheme.{u}} {S 
   · intro x hx
     obtain ⟨y, rfl⟩ := hpre hx
     have hy : y ∈ π₀ ⁻¹' O := by
-      rw [Set.mem_preimage, ← hfacι, Scheme.Hom.comp_apply]
+      rw [Set.mem_preimage, ← hfacι, AlgebraicGeometry.Scheme.Hom.comp_apply]
       exact hx
     obtain ⟨k, z, hz⟩ := Set.mem_iUnion.mp (hcov hy)
-    exact Set.mem_iUnion.mpr ⟨k, z, by rw [Scheme.Hom.comp_apply, hz]⟩
+    exact Set.mem_iUnion.mpr ⟨k, z, by rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hz]⟩
 
 /-- **Stage 1 of the proof of Stacks 0DBF part (2), after Chow's lemma.** Let `p : P ⟶ U` be
 proper, let `j : Q ⟶ P` be the part of `P` lying over an open `O ⊆ U`, and let `w : W ⟶ Q` be
@@ -250,40 +252,41 @@ supported on `U ∖ O` glued on; the two steps are
 `AlgebraicGeometry.range_toImage_comp_isOpenImmersion`, which says that the part of the
 closure over `O` is again `W` (Stacks 01R8), and
 `AlgebraicGeometry.exists_isProper_surjective_of_subset_range`, which supplies surjectivity. -/
-theorem exists_isProper_surjective_affine_cover_of_isClosedImmersion {U P Q W : Scheme.{u}}
-    {S : Type w} {Z : S → Scheme.{u}} (zz : ∀ s, Z s ⟶ U) (p : P ⟶ U) [IsProper p] (j : Q ⟶ P)
-    [IsOpenImmersion j] (w : W ⟶ Q) [IsClosedImmersion w] [QuasiCompact (w ≫ j)] {O : Set U}
+theorem exists_isProper_surjective_affine_cover_of_isClosedImmersion {U P Q W : AlgebraicGeometry.Scheme.{u}}
+    {S : Type w} {Z : S → AlgebraicGeometry.Scheme.{u}} (zz : ∀ s, Z s ⟶ U) (p : P ⟶ U) [AlgebraicGeometry.IsProper p] (j : Q ⟶ P)
+    [AlgebraicGeometry.IsOpenImmersion j] (w : W ⟶ Q) [AlgebraicGeometry.IsClosedImmersion w] [AlgebraicGeometry.QuasiCompact (w ≫ j)] {O : Set U}
     (hO : IsOpen O) (hj : Set.range j = p ⁻¹' O) (hsurj : O ⊆ Set.range (w ≫ j ≫ p))
-    {n : ℕ} {A : Fin n → Scheme.{u}} (α : ∀ k, A k ⟶ W) {σ : Fin n → S}
-    (b : ∀ k, A k ⟶ Z (σ k)) (hopen : ∀ k, IsOpenImmersion (α k))
+    {n : ℕ} {A : Fin n → AlgebraicGeometry.Scheme.{u}} (α : ∀ k, A k ⟶ W) {σ : Fin n → S}
+    (b : ∀ k, A k ⟶ Z (σ k)) (hopen : ∀ k, AlgebraicGeometry.IsOpenImmersion (α k))
     (hfac : ∀ k, α k ≫ w ≫ j ≫ p = b k ≫ zz (σ k))
     (hcov : (⋃ k, Set.range (α k)) = Set.univ) :
-    ∃ (V : Scheme.{u}) (π : V ⟶ U), IsProper π ∧ Surjective π ∧
-      ∃ α' : ∀ k, A k ⟶ V, (∀ k, IsOpenImmersion (α' k)) ∧
+    ∃ (V : AlgebraicGeometry.Scheme.{u}) (π : V ⟶ U), AlgebraicGeometry.IsProper π ∧ AlgebraicGeometry.Surjective π ∧
+      ∃ α' : ∀ k, A k ⟶ V, (∀ k, AlgebraicGeometry.IsOpenImmersion (α' k)) ∧
         (∀ k, α' k ≫ π = b k ≫ zz (σ k)) ∧ π ⁻¹' O ⊆ ⋃ k, Set.range (α' k) := by
-  have himm : IsImmersion (w ≫ j) := inferInstance
-  have hoi : IsOpenImmersion (w ≫ j).toImage := inferInstance
-  have hπ₀ : IsProper ((w ≫ j).imageι ≫ p) := inferInstance
+  have himm : AlgebraicGeometry.IsImmersion (w ≫ j) := inferInstance
+  have hoi : AlgebraicGeometry.IsOpenImmersion (w ≫ j).toImage := inferInstance
+  have hπ₀ : AlgebraicGeometry.IsProper ((w ≫ j).imageι ≫ p) := inferInstance
   have hcomp : (w ≫ j).toImage ≫ (w ≫ j).imageι ≫ p = w ≫ j ≫ p := by
     rw [← Category.assoc, (w ≫ j).toImage_imageι, Category.assoc]
   have hrange : Set.range (w ≫ j).toImage = ((w ≫ j).imageι ≫ p) ⁻¹' O := by
     rw [range_toImage_comp_isOpenImmersion, hj]
     ext x
-    rw [Set.mem_preimage, Set.mem_preimage, Set.mem_preimage, Scheme.Hom.comp_apply]
+    rw [Set.mem_preimage, Set.mem_preimage, Set.mem_preimage, AlgebraicGeometry.Scheme.Hom.comp_apply]
   refine exists_isProper_surjective_affine_cover_of_isProper zz hO ((w ≫ j).imageι ≫ p)
     (fun x hx => ?_) (fun k => α k ≫ (w ≫ j).toImage) b (fun k => inferInstance)
     (fun k => ?_) ?_
   · obtain ⟨y, hy⟩ := hsurj hx
     refine ⟨(w ≫ j).toImage y, ?_⟩
     rw [← hy, ← hcomp]
-    simp only [Scheme.Hom.comp_apply]
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_apply]
   · rw [Category.assoc, hcomp]
     exact hfac k
   · rw [← hrange]
     rintro _ ⟨y, rfl⟩
     obtain ⟨k, z, hz⟩ := Set.mem_iUnion.mp (hcov ▸ Set.mem_univ y)
-    exact Set.mem_iUnion.mpr ⟨k, z, by rw [Scheme.Hom.comp_apply, hz]⟩
+    exact Set.mem_iUnion.mpr ⟨k, z, by rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hz]⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

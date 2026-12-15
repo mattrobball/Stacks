@@ -74,20 +74,22 @@ transport.
 * [Stacks Project, Tag 08IQ](https://stacks.math.columbia.edu/tag/08IQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing Opposite
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The scheme underlying an object of the big fppf category over `S`. -/
-abbrev siteScheme (X₀ : BigFppfOver B S hS) : Scheme.{u} :=
+abbrev siteScheme (X₀ : BigFppfOver B S hS) : AlgebraicGeometry.Scheme.{u} :=
   (BigFppfOver.toScheme B S hS).obj X₀
 
 /-- The local ring of the identity chart of a representable algebraic space at the point under a
@@ -274,8 +276,8 @@ The primes the two localizations are taken at are the primes of the two rings of
 corresponding to the two points, and they lie over one another by
 `AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE`, which is the only thing this adds to
 `IsLocalRing.IsHenselization.flat_tensorProduct_lift_atPrime`. -/
-theorem flat_tensorProduct_lift_chart {X Y : Scheme.{u}} (f : X ⟶ Y)
-    {W' : Y.Opens} (hW' : IsAffineOpen W') {U' : X.Opens} (hU' : IsAffineOpen U')
+theorem flat_tensorProduct_lift_chart {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    {W' : Y.Opens} (hW' : AlgebraicGeometry.IsAffineOpen W') {U' : X.Opens} (hU' : AlgebraicGeometry.IsAffineOpen U')
     (hUW : U' ≤ f ⁻¹ᵁ W') {u : X} (hu : u ∈ U')
     (Rp Sq Rsh Ssh : Type u)
     [CommRing Rp] [IsLocalRing Rp] [CommRing Sq] [IsLocalRing Sq]
@@ -295,9 +297,9 @@ theorem flat_tensorProduct_lift_chart {X Y : Scheme.{u}} (f : X ⟶ Y)
     (halg : ∀ r, algebraMap ↥Γ(Y, W') ↥Γ(X, U') r = (f.appLE W' U' hUW).hom r)
     (LR LS : Type u)
     [Field LR] [Algebra (ResidueField Rp) LR] [IsSepClosure (ResidueField Rp) LR]
-    [IsHenselization Rp LR Rsh]
+    [IsLocalRing.IsHenselization Rp LR Rsh]
     [Field LS] [Algebra (ResidueField Sq) LS] [IsSepClosure (ResidueField Sq) LS]
-    [IsHenselization Sq LS Ssh] :
+    [IsLocalRing.IsHenselization Sq LS Ssh] :
     RingHom.Flat (Algebra.TensorProduct.lift
       (IsScalarTower.toAlgHom ↥Γ(Y, W') ↥Γ(X, U') Ssh)
       (IsScalarTower.toAlgHom ↥Γ(Y, W') Rsh Ssh) fun _ _ => Commute.all _ _).toRingHom := by
@@ -305,7 +307,7 @@ theorem flat_tensorProduct_lift_chart {X Y : Scheme.{u}} (f : X ⟶ Y)
       (hW'.primeIdealOf ⟨f.base u, hUW hu⟩).asIdeal := by
     refine ⟨?_⟩
     have hc := congrArg PrimeSpectrum.asIdeal
-      (IsAffineOpen.comap_primeIdealOf_appLE (f := f) (x := u) W' hW' U' hU' hUW hu)
+      (AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE (f := f) (x := u) W' hW' U' hU' hUW hu)
     have hmap : algebraMap ↥Γ(Y, W') ↥Γ(X, U') = (f.appLE W' U' hUW).hom :=
       RingHom.ext halg
     change (hW'.primeIdealOf ⟨f.base u, hUW hu⟩).asIdeal =
@@ -323,8 +325,8 @@ fppf site of `S`, a geometric point `x̄` of the algebraic space `U` represents,
 `Γ(U, U') ⊗_{Γ(W, W')} 𝒪^{sh}_{W, w̄} → 𝒪^{sh}_{U, x̄}` of the two models is flat. -/
 theorem flat_tensorProduct_lift_yonedaChart {U₀ W₀ : BigFppfOver B S hS} (g : U₀ ⟶ W₀)
     (x : GeometricPoint B S hS (yoneda.obj U₀))
-    {U' : (siteScheme B S hS U₀).Opens} (hU' : IsAffineOpen U')
-    {W' : (siteScheme B S hS W₀).Opens} (hW' : IsAffineOpen W')
+    {U' : (siteScheme B S hS U₀).Opens} (hU' : AlgebraicGeometry.IsAffineOpen U')
+    {W' : (siteScheme B S hS W₀).Opens} (hW' : AlgebraicGeometry.IsAffineOpen W')
     (hUW : U' ≤ (BigFppfOver.toScheme B S hS).map g ⁻¹ᵁ W')
     (hx : chartPoint B S hS (yoneda.obj U₀) (yonedaIdentityNeighborhood U₀ x) ∈ U')
     [Algebra ↥Γ(siteScheme B S hS W₀, W') ↥Γ(siteScheme B S hS U₀, U')]
@@ -444,7 +446,7 @@ theorem flat_tensorProduct_lift_yonedaChart {U₀ W₀ : BigFppfOver B S hS} (g 
 of the chart followed by a strict henselization, and both are flat. -/
 theorem flat_algebraMap_yonedaChartSH (W₀ : BigFppfOver B S hS)
     (z : GeometricPoint B S hS (yoneda.obj W₀))
-    {W' : (siteScheme B S hS W₀).Opens} (hW' : IsAffineOpen W')
+    {W' : (siteScheme B S hS W₀).Opens} (hW' : AlgebraicGeometry.IsAffineOpen W')
     (hz : chartPoint B S hS (yoneda.obj W₀) (yonedaIdentityNeighborhood W₀ z) ∈ W')
     [Algebra ↥Γ(siteScheme B S hS W₀, W') (yonedaChartSH B S hS W₀ z)]
     (hRsh : ∀ r, algebraMap ↥Γ(siteScheme B S hS W₀, W') (yonedaChartSH B S hS W₀ z) r =
@@ -478,3 +480,4 @@ theorem flat_algebraMap_yonedaChartSH (W₀ : BigFppfOver B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

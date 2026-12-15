@@ -78,15 +78,17 @@ and the equality `F_n = F'_n` is that this monomorphism is an isomorphism.
 * [Stacks Project, Tag 06RU](https://stacks.math.columbia.edu/tag/06RU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Flatness and transcendence degree along an étale morphism of sources -/
 
@@ -98,18 +100,18 @@ variable {Xs' Xs Ys : AlgebraicSpaces B S hS} {a : Xs' ⟶ Xs}
 quasi-coherent `𝒪_X`-module `F`, the module `a^* F` is flat over `Y` at a point `x'` of `|X'|`
 along `f ∘ a` exactly when `F` is flat over `Y` at `a(x')`. -/
 theorem pointsMap_mem_flatLocus_iff_of_isEtale (ha : IsEtale B S hS a.hom) (f : Xs ⟶ Ys)
-    (F : Modules.{u, u} B S hS Xs.obj Xs.property) [hF : F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS Xs.obj Xs.property) [hF : (SheafOfModules.IsQuasicoherentOnSite F)]
     (x' : points B S hS Xs'.obj) :
     pointsMap B S hS Xs'.obj a.hom x' ∈ flatLocus B S hS Xs.property f.hom F ↔
       x' ∈ flatLocus B S hS Xs'.property (a.hom ≫ f.hom) ((modulePullback B S hS a).obj F) := by
-  have : ((modulePullback B S hS a).obj F).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS a).obj F)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS a F hF
   obtain ⟨d, w, rfl⟩ :=
     exists_chartDiagram_pointOfEtaleChart B S hS Xs'.property Ys.property (a.hom ≫ f.hom) x'
   rw [← pointOfEtaleChart_chartOfEtaleSource B S hS ha d.U w]
   exact (isFlatOverAtOnChartDiagram_iff_mem_flatLocus B S hS f F
       (chartDiagramOfEtaleSource B S hS ha f d) w).symm.trans
-    ((_root_.AlgebraicGeometry.isFlatOverAt_iff_of_moduleIso _
+    ((isFlatOverAt_iff_of_moduleIso _
       (restrictToChartEtaleSourceIso B S hS ha F hF d.U) w).trans
       (isFlatOverAtOnChartDiagram_iff_mem_flatLocus B S hS (a ≫ f)
         ((modulePullback B S hS a).obj F) d w))
@@ -131,7 +133,7 @@ theorem hasTranscendenceDegreeAt_comp_iff_of_isEtale (ha : IsEtale B S hS a.hom)
 /-- **The first half of Stacks 0CX0 over one base.** If `F` satisfies condition (3) of
 Stacks 0CWS for `f`, then `a^* F` satisfies it for `f ∘ a`, for every étale `a : X' ⟶ X`. -/
 theorem hasTrdegLtAtNonflatPoints_comp_of_isEtale (ha : IsEtale B S hS a.hom) (f : Xs ⟶ Ys)
-    (F : Modules.{u, u} B S hS Xs.obj Xs.property) [F.IsQuasicoherentOnSite] {n : ℕ}
+    (F : Modules.{u, u} B S hS Xs.obj Xs.property) [(SheafOfModules.IsQuasicoherentOnSite F)] {n : ℕ}
     (h : HasTrdegLtAtNonflatPoints B S hS Xs.property f.hom F n) :
     HasTrdegLtAtNonflatPoints B S hS Xs'.property (a.hom ≫ f.hom) ((modulePullback B S hS a).obj F)
       n := by
@@ -146,7 +148,7 @@ let `F` be a quasi-coherent `𝒪_X`-module of finite type and let `a : X' ⟶ X
 satisfies it for `f`. -/
 theorem hasTrdegLtAtNonflatPoints_of_comp_of_isEtale (ha : IsEtale B S hS a.hom) (f : Xs ⟶ Ys)
     (hf : IsLocallyOfFiniteType B S hS f.hom) (F : Modules.{u, u} B S hS Xs.obj Xs.property)
-    [hF : F.IsQuasicoherentOnSite] (hFft : SheafOfModules.IsFiniteTypeOnSite F)
+    [hF : (SheafOfModules.IsQuasicoherentOnSite F)] (hFft : SheafOfModules.IsFiniteTypeOnSite F)
     (hAss : relativeWeaklyAssociatedPoints B S hS f F ⊆
       Set.range (pointsMap B S hS Xs'.obj a.hom)) {n : ℕ}
     (h : HasTrdegLtAtNonflatPoints B S hS Xs'.property (a.hom ≫ f.hom)
@@ -155,7 +157,7 @@ theorem hasTrdegLtAtNonflatPoints_of_comp_of_isEtale (ha : IsEtale B S hS a.hom)
   intro x hx
   obtain ⟨d, u, rfl⟩ := exists_chartDiagram_pointOfEtaleChart B S hS Xs.property Ys.property f.hom x
   set q := chartDiagramSchemeMap B S hS f d
-  have : LocallyOfFiniteType q := locallyOfFiniteType_chartDiagramSchemeMap B S hS f hf d
+  have : AlgebraicGeometry.LocallyOfFiniteType q := locallyOfFiniteType_chartDiagramSchemeMap B S hS f hf d
   have : SheafOfModules.IsQuasicoherent (chartDiagramRestrictSource B S hS f F d) :=
     isQuasicoherent_restrictToChart B S hS Xs F hF d.U
   have : SheafOfModules.IsFiniteType (chartDiagramRestrictSource B S hS f F d) :=
@@ -301,7 +303,7 @@ def etalePullbackBaseChangeModuleIso (T : SchemesOver D.Y) :
 
 /-- The base change `F_T` of `F` to a test scheme `T` is quasi-coherent. -/
 private theorem isQuasicoherentOnSite_baseChangeModule (T : SchemesOver D.Y) :
-    (D.toFlatnessSituation.baseChangeModule T).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (D.toFlatnessSituation.baseChangeModule T)) :=
   isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
     (baseChangeProjection D.f T) D.F D.quasicoherent
 
@@ -329,8 +331,8 @@ theorem etalePullback_isFlatInDimensionsGEAfterBaseChange_iff (T : SchemesOver D
         ((modulePullback B S hS (D.etalePullbackBaseChangeMap h T)).obj
           (D.toFlatnessSituation.baseChangeModule T)) n := by
   have hqcT := D.isQuasicoherentOnSite_baseChangeModule T
-  have hqc : ((modulePullback B S hS (D.etalePullbackBaseChangeMap h T)).obj
-      (D.toFlatnessSituation.baseChangeModule T)).IsQuasicoherentOnSite :=
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (D.etalePullbackBaseChangeMap h T)).obj
+      (D.toFlatnessSituation.baseChangeModule T))) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ _ hqcT
   have hft : SheafOfModules.IsFiniteTypeOnSite
       ((modulePullback B S hS (D.etalePullbackBaseChangeMap h T)).obj
@@ -437,3 +439,4 @@ end FlatDimensionSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

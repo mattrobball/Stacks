@@ -67,9 +67,10 @@ isomorphism the tag asserts, so an attribute here would wrongly mark the whole t
 * [Stacks Project, Tag 064Q](https://stacks.math.columbia.edu/tag/064Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory HomologicalComplex
+open _root_.CategoryTheory CategoryTheory.MonoidalCategory _root_.HomologicalComplex
 
 namespace Dualizing
 
@@ -203,7 +204,7 @@ section Coherence
 
 universe u₂ u₃ v₂
 
-open StacksDraft.PseudoCoherence CategoryTheory.Pretriangulated
+open StacksDraft.PseudoCoherence _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance 5000] HasDerivedCategory.standard
 attribute [local instance] RingHomInvPair.of_ringEquiv RingHomInvPair.of_ringEquiv_symm
@@ -214,8 +215,8 @@ abbrev restrictScalarsSemilinearEquiv {T : Type u₂} {S : Type u₃} [Ring T] [
     (e : S ≃+* T) (M : ModuleCat.{v₂} T) :
     LinearEquiv (σ' := (e : S →+* T)) (e.symm : T →+* S) M
       ((ModuleCat.restrictScalars.{v₂} e.toRingHom).obj M) where
-  toFun := id
-  invFun := id
+  toFun := _root_.id
+  invFun := _root_.id
   left_inv _ := rfl
   right_inv _ := rfl
   map_add' _ _ := rfl
@@ -357,3 +358,4 @@ end Capstone
 end Dualizing
 
 end
+end Stacks

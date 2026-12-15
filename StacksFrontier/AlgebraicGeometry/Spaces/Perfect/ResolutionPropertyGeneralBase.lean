@@ -42,19 +42,21 @@ over `Spec ℤ` along the lower-shriek extension of Stacks 03I5 part (2).
 * [Stacks Project, Tag 03I5](https://stacks.math.columbia.edu/tag/03I5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Reflecting a morphism and its source along the lower-shriek extension -/
 
 section Reflect
 
-variable (B : BigFppfSite.{u}) {T S : Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {T S : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
   (g : B.obj hT ⟶ B.obj hS)
 
 /-- **A morphism of presheaves into a lower-shriek extension is the extension of a morphism.**
@@ -62,19 +64,19 @@ The source is the extension of a presheaf on the big fppf site of `T`, by an iso
 carrying the given morphism to the extension of a morphism of presheaves there. -/
 theorem exists_relocalize_map_iso {G : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u}
     {Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (p : Q ⟶ (OverShriek.relocalizePresheafFunctor g).obj G) :
+    (p : Q ⟶ (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj G) :
     ∃ (F : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u)
-      (e : (OverShriek.relocalizePresheafFunctor g).obj F ≅ Q) (q : F ⟶ G),
-      e.hom ≫ p = (OverShriek.relocalizePresheafFunctor g).map q := by
+      (e : (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F ≅ Q) (q : F ⟶ G),
+      e.hom ≫ p = (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map q := by
   set E := smallerBasePresheafEquivalence B T S hT hS g
   set Φ := smallerBasePresheafForgetIso B T S hT hS g
   set Qπ : Over (yoneda.obj (Over.mk g) : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
-    Over.mk (p ≫ OverShriek.viewStructureMap g G)
+    Over.mk (p ≫ CategoryTheory.OverShriek.viewStructureMap g G)
   set c := E.counitIso.app Qπ
   refine ⟨E.inverse.obj Qπ,
     (Φ.app (E.inverse.obj Qπ)).symm ≪≫ (Over.forget (yoneda.obj (Over.mk g))).mapIso c, ?_⟩
   have hw : (p ≫ Φ.inv.app G) ≫ (E.functor.obj G).hom =
-      p ≫ OverShriek.viewStructureMap g G := by
+      p ≫ CategoryTheory.OverShriek.viewStructureMap g G := by
     rw [Category.assoc]
     exact congrArg (fun z => p ≫ z)
       (smallerBasePresheafForgetIso_inv_app_comp_hom B hT hS g G)
@@ -84,7 +86,7 @@ theorem exists_relocalize_map_iso {G : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u}
   rw [Functor.comp_map, E.functor.map_preimage] at hnat
   have key : (Over.forget (yoneda.obj (Over.mk g))).map c.hom ≫ p =
       Φ.hom.app (E.inverse.obj Qπ) ≫
-        (OverShriek.relocalizePresheafFunctor g).map (E.functor.preimage (c.hom ≫ φ)) := by
+        (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map (E.functor.preimage (c.hom ≫ φ)) := by
     rw [← hnat]
     simp [hφ]
   simp only [Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, Category.assoc]
@@ -112,7 +114,7 @@ theorem le_of_relocalizeSubfunctor_le {X : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u
     (h : relocalizeSubfunctor B hT hS g Z ≤ relocalizeSubfunctor B hT hS g Z₂) : Z ≤ Z₂ := by
   intro W s hs
   have hx : (⟨⟨W.unop.hom, s⟩, rfl⟩ :
-      ((OverShriek.relocalizePresheafFunctor g).obj X).obj (op (Over.mk (W.unop.hom ≫ g)))) ∈
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X).obj (op (Over.mk (W.unop.hom ≫ g)))) ∈
       (relocalizeSubfunctor B hT hS g Z).obj (op (Over.mk (W.unop.hom ≫ g))) :=
     (mem_relocalizeSubfunctor_iff B hT hS g Z _ _).2 hs
   exact (mem_relocalizeSubfunctor_iff B hT hS g Z₂ _ _).1 (h _ hx)
@@ -123,14 +125,14 @@ end Reflect
 
 section Transport
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
   {P Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **The comparison morphism of the preimage of a subfunctor along an isomorphism is an
 isomorphism.** -/
 theorem isIso_fromPreimage_of_iso (ε : P ≅ Q) (V : Subfunctor Q) :
     IsIso (V.fromPreimage ε.hom) := by
-  have hpb := Subfunctor.isPullback_preimage ε.hom V
+  have hpb := CategoryTheory.Subfunctor.isPullback_preimage ε.hom V
   refine ⟨⟨hpb.lift (𝟙 V.toFunctor) (V.ι ≫ ε.inv) (by simp), ?_, hpb.lift_fst _ _ _⟩⟩
   refine hpb.hom_ext ?_ ?_
   · rw [Category.assoc, hpb.lift_fst, Category.comp_id, Category.id_comp]
@@ -143,7 +145,7 @@ theorem isOpenSubspace_preimage_of_iso (ε : P ≅ Q) {V : Subfunctor Q}
     (hV : IsOpenSubspace B S hS V) : IsOpenSubspace B S hS (V.preimage ε.hom) := by
   have _ := isIso_fromPreimage_of_iso B hS ε V
   exact ⟨hV.1.of_iso (asIso (V.fromPreimage ε.hom)).symm,
-    presheaf_of_isPullback B S hS (Subfunctor.isPullback_preimage ε.hom V) hV.2⟩
+    presheaf_of_isPullback B S hS (CategoryTheory.Subfunctor.isPullback_preimage ε.hom V) hV.2⟩
 
 /-- Precomposing with an isomorphism does not change the set of points in the image of a
 morphism. -/
@@ -161,23 +163,23 @@ theorem range_pointsMap_isIso_comp {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
 theorem isFiniteLocallyFree_of_isIso {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     [IsIso f.hom] : IsFiniteLocallyFree B S hS f := by
   have _ : MorphismProperty.RespectsIso
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u}) :=
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have _ : MorphismProperty.ContainsIdentities
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u}) :=
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     ⟨fun W => by
       have _ := Stacks.Morphisms.isFiniteLocallyFreeOfRank_one_of_isIso (𝟙 W)
       exact Stacks.Morphisms.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree (𝟙 W) 1⟩
   have _ : MorphismProperty.ContainsIdentities (MorphismProperty.inverseImage
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) :=
     MorphismProperty.ContainsIdentities.inverseImage _
   have _ : MorphismProperty.RespectsIso (MorphismProperty.inverseImage
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) :=
     MorphismProperty.RespectsIso.inverseImage _ _
   exact (isFiniteLocallyFree_presheaf_iff_isFiniteLocallyFree B S hS f).1
-    (MorphismProperty.presheaf_of_isIso _ f.hom)
+    (CategoryTheory.MorphismProperty.presheaf_of_isIso _ f.hom)
 
 /-- **The resolution property of Stacks 0GUS is invariant under an isomorphism of algebraic
 spaces.** -/
@@ -194,7 +196,7 @@ end Transport
 
 section Points
 
-variable (B : BigFppfSite.{u}) {T S : Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {T S : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
   (g : B.obj hT ⟶ B.obj hS)
 
 attribute [local instance] pointTopology
@@ -205,12 +207,12 @@ through `AlgebraicGeometry.Space.pointsRelocalize`. -/
 theorem image_pointsRelocalize_range_pointsMap
     {F H : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u} (k : F ⟶ H) :
     pointsRelocalize B T S hT hS g H '' Set.range (pointsMap B T hT F k) =
-      Set.range (pointsMap B S hS ((OverShriek.relocalizePresheafFunctor g).obj F)
-        ((OverShriek.relocalizePresheafFunctor g).map k)) := by
+      Set.range (pointsMap B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F)
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map k)) := by
   rw [← Set.range_comp,
     show pointsRelocalize B T S hT hS g H ∘ pointsMap B T hT F k =
-        pointsMap B S hS ((OverShriek.relocalizePresheafFunctor g).obj F)
-            ((OverShriek.relocalizePresheafFunctor g).map k) ∘
+        pointsMap B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F)
+            ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map k) ∘
           pointsRelocalize B T S hT hS g F from
       funext fun x => pointsRelocalize_naturality B T S hT hS g k x]
   exact (pointsRelocalize_surjective B T S hT hS g F).range_comp _
@@ -221,7 +223,7 @@ end Points
 
 section GeneralBase
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -235,16 +237,16 @@ every `i < t`.
 The hypothesis `h0GV5` is the conclusion of Stacks 0GV5 over the terminal scheme, for every
 algebraic space. -/
 theorem exists_closedFiltration_admissibleBlowups_resolutionProperty
-    (h0GV5 : ∀ X : AlgebraicSpaces B (⊤_ Scheme.{u}) B.contains_terminal,
-      IsQuasiCompactSpace B (⊤_ Scheme.{u}) B.contains_terminal X.obj →
-      IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) B.contains_terminal B.contains_terminal X.obj →
-      (irreducibleComponents (points B (⊤_ Scheme.{u}) B.contains_terminal X.obj)).Finite →
-      ∃ U : OpenSubspaces B (⊤_ Scheme.{u}) B.contains_terminal X.obj,
-        IsQuasiCompactSpace B (⊤_ Scheme.{u}) B.contains_terminal U.val.toFunctor ∧
-        Dense (subspacePointSet B (⊤_ Scheme.{u}) B.contains_terminal X.obj U.val) ∧
-          ∃ (X' : AlgebraicSpaces B (⊤_ Scheme.{u}) B.contains_terminal) (b : X' ⟶ X),
-            IsAdmissibleBlowup B (⊤_ Scheme.{u}) B.contains_terminal U b ∧
-            HasResolutionProperty.{u, u} B (⊤_ Scheme.{u}) B.contains_terminal X'.obj X'.property)
+    (h0GV5 : ∀ X : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal,
+      IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal X.obj →
+      IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal B.contains_terminal X.obj →
+      (irreducibleComponents (points B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal X.obj)).Finite →
+      ∃ U : OpenSubspaces B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal X.obj,
+        IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal U.val.toFunctor ∧
+        Dense (subspacePointSet B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal X.obj U.val) ∧
+          ∃ (X' : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal) (b : X' ⟶ X),
+            IsAdmissibleBlowup B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal U b ∧
+            HasResolutionProperty.{u, u} B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal X'.obj X'.property)
     (X : AlgebraicSpaces B S hS)
     (hqc : IsQuasiCompactSpace B S hS X.obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X.obj) :
@@ -259,15 +261,15 @@ theorem exists_closedFiltration_admissibleBlowups_resolutionProperty
             subspacePointSet B S hS X.obj (Z i) \ subspacePointSet B S hS X.obj (Z (i + 1)) ∧
           IsAdmissibleBlowup B S hS U f ∧
           HasResolutionProperty.{u, u} B S hS Y.obj Y.property := by
-  have hblowiso : ∀ (P P' Y : AlgebraicSpaces B (⊤_ Scheme.{u}) B.contains_terminal)
-      (α : P ≅ P') (U : OpenSubspaces B (⊤_ Scheme.{u}) B.contains_terminal P.obj)
-      (U' : OpenSubspaces B (⊤_ Scheme.{u}) B.contains_terminal P'.obj) (f : Y ⟶ P'),
+  have hblowiso : ∀ (P P' Y : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)
+      (α : P ≅ P') (U : OpenSubspaces B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal P.obj)
+      (U' : OpenSubspaces B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal P'.obj) (f : Y ⟶ P'),
       U.val = U'.val.preimage α.hom.hom →
-      IsAdmissibleBlowup B (⊤_ Scheme.{u}) B.contains_terminal U' f →
-      IsAdmissibleBlowup B (⊤_ Scheme.{u}) B.contains_terminal U (f ≫ α.inv) := by
+      IsAdmissibleBlowup B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal U' f →
+      IsAdmissibleBlowup B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal U (f ≫ α.inv) := by
     intro P P' Y α U U' f hU h
     obtain rfl : U = ⟨U'.val.preimage α.hom.hom,
-        isOpenSubspace_preimage B (⊤_ Scheme.{u}) B.contains_terminal α.hom.hom U'.val P'.property
+        isOpenSubspace_preimage B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal α.hom.hom U'.val P'.property
           P.property
           U'.property⟩ := Subtype.ext hU
     exact IsAdmissibleBlowup.comp_inv α U' h
@@ -275,14 +277,14 @@ theorem exists_closedFiltration_admissibleBlowups_resolutionProperty
   obtain ⟨t, Z', hZ'c, hfp', hmono', hthick', hempty', hblow'⟩ :=
     exists_closedFiltration_admissibleBlowups_resolutionProperty_overIntegers B h0GV5
       (relocalizeSpace B hS B.contains_terminal g X)
-      ((isQuasiCompactSpace_relocalize_iff B S hS (⊤_ Scheme.{u}) B.contains_terminal g X.obj).2
+      ((isQuasiCompactSpace_relocalize_iff B S hS (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal g X.obj).2
         hqc)
       ((isAbsolutelyQuasiSeparated_viewOverIntegers_iff B S hS B.contains_terminal X.obj).2 hqs)
   obtain ⟨Z, rfl⟩ : ∃ Z : ℕ → Subfunctor X.obj,
       Z' = fun i => relocalizeSubfunctor B hS B.contains_terminal g (Z i) :=
-    ⟨fun i => OverShriek.relocalizeSubfunctorPreimage g (Z' i),
+    ⟨fun i => CategoryTheory.OverShriek.relocalizeSubfunctorPreimage g (Z' i),
       funext fun i =>
-        (OverShriek.range_map_ι_relocalizeSubfunctorPreimage g (Z' i)).symm⟩
+        (CategoryTheory.OverShriek.range_map_ι_relocalizeSubfunctorPreimage g (Z' i)).symm⟩
   have hZc : ∀ i, IsClosedSubspace B S hS (Z i) := fun i =>
     (isClosedSubspace_relocalizeSubfunctor_iff B hS B.contains_terminal g (Z i)).1 (hZ'c i)
   refine ⟨t, Z, hZc, fun i =>
@@ -292,25 +294,25 @@ theorem exists_closedFiltration_admissibleBlowups_resolutionProperty
   · exact (isThickening_viewOverIntegers_iff B S hS B.contains_terminal X (Z 0)).1 hthick'
   · have _ := hempty'
     exact Function.isEmpty
-      (fun x => pointsMap B (⊤_ Scheme.{u}) B.contains_terminal _
+      (fun x => pointsMap B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal _
         (relocalizeSubfunctorIso B hS B.contains_terminal g (Z t)).hom
-        (pointsRelocalize B S (⊤_ Scheme.{u}) hS B.contains_terminal g (Z t).toFunctor x))
+        (pointsRelocalize B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS B.contains_terminal g (Z t).toFunctor x))
   · intro i hi
     obtain ⟨U', Y', f', hrange', hadm', hres'⟩ := hblow' i hi
     set εp := relocalizeSubfunctorIso B hS B.contains_terminal g (Z i)
     set A : AlgebraicSpaces B S hS := ⟨(Z i).toFunctor, (hZc i).1⟩
     set α : relocalizeSpace B hS B.contains_terminal g A ≅
         (⟨(relocalizeSubfunctor B hS B.contains_terminal g (Z i)).toFunctor,
-          (hZ'c i).1⟩ : AlgebraicSpaces B (⊤_ Scheme.{u}) B.contains_terminal) :=
+          (hZ'c i).1⟩ : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal) :=
       ObjectProperty.isoMk _ εp
     obtain ⟨U0, hU0⟩ : ∃ U0 : Subfunctor A.obj,
         relocalizeSubfunctor B hS B.contains_terminal g U0 = U'.val.preimage εp.hom :=
-      ⟨OverShriek.relocalizeSubfunctorPreimage g (U'.val.preimage εp.hom),
-        OverShriek.range_map_ι_relocalizeSubfunctorPreimage g _⟩
+      ⟨CategoryTheory.OverShriek.relocalizeSubfunctorPreimage g (U'.val.preimage εp.hom),
+        CategoryTheory.OverShriek.range_map_ι_relocalizeSubfunctorPreimage g _⟩
     have hU0open : IsOpenSubspace B S hS U0 :=
       (isOpenSubspace_relocalizeSubfunctor_iff B hS B.contains_terminal g U0).1
         (by rw [hU0]; exact isOpenSubspace_preimage_of_iso B B.contains_terminal εp U'.property)
-    have hadm'' : IsAdmissibleBlowup B (⊤_ Scheme.{u}) B.contains_terminal
+    have hadm'' : IsAdmissibleBlowup B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal
         (openSubspacesRelocalizeEquiv B hS B.contains_terminal g A.obj ⟨U0, hU0open⟩)
         (f' ≫ α.inv) :=
       hblowiso _ _ _ α _ U' f' hU0 hadm'
@@ -321,7 +323,7 @@ theorem exists_closedFiltration_admissibleBlowups_resolutionProperty
         (f' ≫ α.inv) e he hadm'',
       (hasResolutionProperty_relocalize_iff B hS B.contains_terminal g Y₀.obj Y₀.property).1
         (hasResolutionProperty_of_iso B B.contains_terminal e.symm hres')⟩
-    have hbij := pointsRelocalize_bijective B S (⊤_ Scheme.{u}) hS B.contains_terminal g X.obj
+    have hbij := pointsRelocalize_bijective B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS B.contains_terminal g X.obj
     refine hbij.1.image_injective ?_
     simp only [subspacePointSet] at hrange' ⊢
     rw [Set.image_sdiff hbij.1,
@@ -345,3 +347,4 @@ end GeneralBase
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -26,13 +26,15 @@ stage.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe t v u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Over an empty scheme the empty sieve covers every object** of the small étale site: an
 object maps to the scheme, so it has no points, and the empty family is jointly surjective. -/
@@ -49,3 +51,4 @@ public theorem sheaf_hom_ext_of_isEmpty [IsEmpty S] {A : Type t} [Category.{v} A
   exact (G.isTerminalOfBotCover V.unop (bot_mem_topology_of_isEmpty B S hS V.unop)).hom_ext _ _
 
 end AlgebraicGeometry.SmallEtale
+end Stacks

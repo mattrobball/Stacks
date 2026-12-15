@@ -32,13 +32,15 @@ With `F` a direct image and `G` the global sections over the base field this is 
 * [Stacks Project, Tag 015C](https://stacks.math.columbia.edu/tag/015C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
@@ -75,7 +77,7 @@ part (1)). -/
 private theorem isZero_rightDerivedPlus_obj_of_neg {𝒞 𝒟 : Type*} [Category 𝒞] [Category 𝒟]
     [Abelian 𝒞] [Abelian 𝒟] [EnoughInjectives 𝒞] [HasDerivedCategory 𝒞] [HasDerivedCategory 𝒟]
     (Φ : 𝒞 ⥤ 𝒟) [Φ.Additive] (i : ℤ) (hi : i < 0) (Y : 𝒞) :
-    IsZero ((Φ.rightDerivedPlus i).obj Y) :=
+    IsZero (((rightDerivedPlus Φ i)).obj Y) :=
   (Functor.isZero_iff _).1 ((isZero_and_preservesFiniteLimits_and_isIso_iff_preservesFiniteLimits
     Φ Φ.rightDerivedFunctorPlus Φ.rightDerivedFunctorPlusUnith).1 i hi) Y
 
@@ -101,7 +103,7 @@ theorem finsum_finrank_rightDerived_comp_eq (F : 𝒜 ⥤ ℬ) (G : ℬ ⥤ Modu
   let := HasDerivedCategory.standard 𝒜
   let := HasDerivedCategory.standard ℬ
   let := HasDerivedCategory.standard (ModuleCat.{v} k)
-  have hFG' (I : 𝒜) (hI : Injective I) : G.rightAcyclic (F.obj I) := by
+  have hFG' (I : 𝒜) (hI : Injective I) : (rightAcyclic G (F.obj I)) := by
     refine ((rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus G (F.obj I)).2
       inferInstance).2 fun i hi => ?_
     lift i to ℕ using hi.le
@@ -120,7 +122,7 @@ theorem finsum_finrank_rightDerived_comp_eq (F : 𝒜 ⥤ ℬ) (G : ℬ ⥤ Modu
     (fun _ _ _ => rfl)
   have e₂ (a b : ℕ) : Nonempty ((E.page 2 zero_le_two).X ((a : ℤ), (b : ℤ)) ≅
       (G.rightDerived a).obj ((F.rightDerived b).obj X)) :=
-    ⟨(hE₂ a b).some ≪≫ (G.rightDerivedPlus a).mapIso
+    ⟨(hE₂ a b).some ≪≫ ((rightDerivedPlus G a)).mapIso
       ((Stacks.DerivedIndexing.rightDerivedIso F b).app X).symm ≪≫
         ((Stacks.DerivedIndexing.rightDerivedIso G a).app _).symm⟩
   have hnat (pq : ℤ × ℤ) (h : ¬ (pq.1 < 0 ∨ pq.2 < 0)) : ∃ a b : ℕ, pq = ((a : ℤ), (b : ℤ)) := by
@@ -181,3 +183,4 @@ theorem finsum_finrank_rightDerived_comp_eq (F : 𝒜 ⥤ ℬ) (G : ℬ ⥤ Modu
 end CategoryTheory.Functor
 
 end
+end Stacks

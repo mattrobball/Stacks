@@ -508,9 +508,9 @@ Precomposition with the canonical comparison, which is invertible in `D(Bʰ)`, i
 groups for every coefficient object `M`. -/
 public def naiveCotangentExtOneHenselizationSourceEquiv
     (M : DerivedCategory (ModuleCat.{max uk uB v} Bh)) :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj (naiveCotangentBaseChangeCochainComplex.{uk, uB, v} k B Bh)) M 1 ≃+
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj (naiveCotangentCochainComplex.{uk, uB, v} k Bh)) M 1 :=
   extOneSourceIso (naiveCotangentHenselizationDerivedIso.{uk, uB, v} k B Bh J hhens huniv)
 

@@ -33,29 +33,31 @@ finite, then so are those of the scheme of every étale chart of `Y`; the latter
 * [Stacks Project, Tag 02NH](https://stacks.math.columbia.edu/tag/02NH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Let `f : X ⟶ Y` be a morphism of schemes, locally of finite type and locally quasi-finite, and
 let `Z` be a set of points of `Y` such that every point of `Y` has an open neighbourhood meeting
 `Z` in a finite set. Then every point of `X` has an open neighbourhood meeting `f⁻¹ Z` in a
 finite set. -/
 @[stacks 02NH "the preimage of a locally finite set under a locally quasi-finite morphism"]
-theorem exists_isOpen_finite_preimage_inter_of_locallyQuasiFinite {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f] {Z : Set Y}
+theorem exists_isOpen_finite_preimage_inter_of_locallyQuasiFinite {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f] {Z : Set Y}
     (hZ : ∀ y : Y, ∃ W : Y.Opens, y ∈ W ∧ (Z ∩ (W : Set Y)).Finite) (x : X) :
     ∃ Ω : X.Opens, x ∈ Ω ∧ (f.base ⁻¹' Z ∩ (Ω : Set X)).Finite := by
   obtain ⟨W, hxW, hWfin⟩ := hZ (f.base x)
-  obtain ⟨W₀, hW₀aff, hxW₀, hW₀W⟩ := exists_isAffineOpen_mem_and_subset hxW
-  obtain ⟨Ω, hΩaff, hxΩ, hΩW₀⟩ := exists_isAffineOpen_mem_and_subset (U := f ⁻¹ᵁ W₀) hxW₀
+  obtain ⟨W₀, hW₀aff, hxW₀, hW₀W⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset hxW
+  obtain ⟨Ω, hΩaff, hxΩ, hΩW₀⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := f ⁻¹ᵁ W₀) hxW₀
   refine ⟨Ω, hxΩ, ?_⟩
-  let : IsAffine W₀.toScheme := hW₀aff
-  let : IsAffine Ω.toScheme := hΩaff
+  let : AlgebraicGeometry.IsAffine W₀.toScheme := hW₀aff
+  let : AlgebraicGeometry.IsAffine Ω.toScheme := hΩaff
   have he : Ω ≤ f ⁻¹ᵁ W₀ := hΩW₀
   have hfib : ∀ w : W₀.toScheme, ((f.resLE W₀ Ω he).base ⁻¹' {w}).Finite :=
     ((quasiFinite_conditions_iff_finite_fibers (f.resLE W₀ Ω he)).mp
@@ -68,21 +70,21 @@ theorem exists_isOpen_finite_preimage_inter_of_locallyQuasiFinite {X Y : Scheme.
     ((hWfin.subset (Set.inter_subset_inter_right _ hW₀W)).biUnion fun y hy => ?_) hcover
   refine Set.Finite.subset ((hfib ⟨y, hy.2⟩).image Subtype.val) ?_
   rintro p ⟨hp, hpΩ⟩
-  exact ⟨⟨p, hpΩ⟩, Subtype.ext ((Scheme.Hom.coe_resLE_apply f he ⟨p, hpΩ⟩).trans hp), rfl⟩
+  exact ⟨⟨p, hpΩ⟩, Subtype.ext ((AlgebraicGeometry.Scheme.Hom.coe_resLE_apply f he ⟨p, hpΩ⟩).trans hp), rfl⟩
 
 /-- For an étale morphism of schemes `f : X ⟶ Y`, the weakly associated points of `X` are the
 preimage under `f` of the weakly associated points of `Y`. -/
 @[stacks 05FP "the weakly associated points of a scheme etale over another, at the structure
 sheaf"]
-theorem schemeWeaklyAssociatedPoints_eq_preimage_of_etale {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [Etale f] :
+theorem schemeWeaklyAssociatedPoints_eq_preimage_of_etale {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.Etale f] :
     Stacks.Divisors.schemeWeaklyAssociatedPoints X =
       f.base ⁻¹' Stacks.Divisors.schemeWeaklyAssociatedPoints Y := by
   have : (TopologicalSpace.Opens.map f.base).Final :=
     CategoryTheory.final_of_representablyFlat _
-  have : (SheafOfModules.pushforward.{u} (Scheme.Hom.toRingCatSheafHom f)).IsRightAdjoint :=
-    ⟨_, ⟨Scheme.Modules.pullbackPushforwardAdjunction f⟩⟩
-  let e : (Scheme.Modules.pullback f).obj (SheafOfModules.unit Y.ringCatSheaf) ≅
+  have : (SheafOfModules.pushforward.{u} (AlgebraicGeometry.Scheme.Hom.toRingCatSheafHom f)).IsRightAdjoint :=
+    ⟨_, ⟨AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f⟩⟩
+  let e : (AlgebraicGeometry.Scheme.Modules.pullback f).obj (SheafOfModules.unit Y.ringCatSheaf) ≅
       SheafOfModules.unit X.ringCatSheaf :=
     @asIso _ _ _ _ (SheafOfModules.pullbackObjUnitToUnit f.toRingCatSheafHom)
       (SheafOfModules.instIsIsoPullbackObjUnitToUnitOfFinal f.toRingCatSheafHom)
@@ -96,7 +98,7 @@ neighbourhood containing only finitely many weakly associated points, then the s
 scheme of every étale chart of `Y`, i.e.
 `AlgebraicGeometry.Space.HasLocallyFiniteWeaklyAssociatedPointsOnCharts` holds. -/
 theorem hasLocallyFiniteWeaklyAssociatedPointsOnCharts_of_isSurjectiveChart
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (V₀ : SmallEtale B S hS Y)
     (hV₀ : IsSurjectiveChart B S hS V₀)
     (h₀ : ∀ v : etaleChartScheme B S hS V₀,
@@ -108,18 +110,18 @@ theorem hasLocallyFiniteWeaklyAssociatedPointsOnCharts_of_isSurjectiveChart
   set P := SmallEtale.prodObj B S hS Y V V₀ with hP
   set pS := (BigFppfOver.toScheme B S hS).map (V.property.rep.fst' V₀.obj.hom) with hpS
   set qS := (BigFppfOver.toScheme B S hS).map (V.property.rep.snd V₀.obj.hom) with hqS
-  have : Etale pS := etale_of_comp_etale_chart B S hS P.property V.property
+  have : AlgebraicGeometry.Etale pS := etale_of_comp_etale_chart B S hS P.property V.property
     (V.property.rep.isPullback' V₀.obj.hom).w
-  have : Etale qS := etale_of_comp_etale_chart B S hS P.property V₀.property rfl
+  have : AlgebraicGeometry.Etale qS := etale_of_comp_etale_chart B S hS P.property V₀.property rfl
   have hpsurj : Function.Surjective pS.base := by
-    have hR : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    have hR : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf
         (yoneda.map (V.property.rep.fst' V₀.obj.hom)) := by
       rw [Functor.relativelyRepresentable.map_fst']
       exact (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
         (V.property.rep.isPullback V₀.obj.hom).flip hV₀
     have h1 := MorphismProperty.of_relative_map (F := yoneda) hR
-    exact (show Surjective pS from h1).surj
+    exact (show AlgebraicGeometry.Surjective pS from h1).surj
   obtain ⟨p, hp⟩ := hpsurj v
   obtain ⟨Ω, hpΩ, hfin⟩ :=
     exists_isOpen_finite_preimage_inter_of_locallyQuasiFinite qS h₀ p
@@ -135,3 +137,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

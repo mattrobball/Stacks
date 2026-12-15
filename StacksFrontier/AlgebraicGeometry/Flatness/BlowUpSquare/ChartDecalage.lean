@@ -45,9 +45,10 @@ The chart comparison composes four identifications: `Lη` commutes with restrict
 * [Stacks Project, Tag 0GTV](https://stacks.math.columbia.edu/tag/0GTV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -200,3 +201,4 @@ theorem isPerfect_derivedEtaData_obj (S : ComplexAndDivisorSituation.{u, d})
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

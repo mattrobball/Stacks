@@ -102,21 +102,21 @@ theorem coe_support_pointDivisor :
 
 /-- For reduced `W` the divisor at `a` is the whole of `W` exactly when `W` is contained in the
 image of the section at `a`. -/
-theorem pointDivisor_eq_bot_iff [IsReduced W.subscheme] :
+theorem pointDivisor_eq_bot_iff [AlgebraicGeometry.IsReduced W.subscheme] :
     pointDivisor f t W = ⊥ ↔ Set.range W.subschemeι ⊆ Set.range (pointSection f t) := by
   rw [← Scheme.IdealSheafData.support_eq_top_iff, ← Closeds.coe_eq_univ,
     coe_support_pointDivisor, Set.preimage_eq_univ_iff]
 
 /-- **The first step of part (1) of Tag 02S4 at an arbitrary point.** Under the tag's
 nondegeneracy hypothesis the divisor at `a` is a proper closed subscheme of `W`. -/
-theorem pointDivisor_ne_bot [IsReduced W.subscheme]
+theorem pointDivisor_ne_bot [AlgebraicGeometry.IsReduced W.subscheme]
     (h : ¬ Set.range W.subschemeι ⊆ Set.range (pointSection f t)) :
     pointDivisor f t W ≠ ⊥ :=
   fun hb => h ((pointDivisor_eq_bot_iff f t W).mp hb)
 
 /-- An integral `W` not contained in the image of the section at `a` has its generic point off
 the divisor at `a`. -/
-theorem notMem_support_pointDivisor_genericPoint [IsIntegral W.subscheme]
+theorem notMem_support_pointDivisor_genericPoint [AlgebraicGeometry.IsIntegral W.subscheme]
     (h : ¬ Set.range W.subschemeι ⊆ Set.range (pointSection f t)) :
     genericPoint W.subscheme ∉ ((pointDivisor f t W).support : Set W.subscheme) :=
   notMem_support_genericPoint_of_ne_bot (pointDivisor_ne_bot f t W h)
@@ -152,7 +152,7 @@ end Divisor
 section Principal
 
 variable (C : ChowSituation.{u}) {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f]
-  (W : (projectiveLineProduct f).IdealSheafData) [IsIntegral W.subscheme] (t : Γ(C.S, ⊤))
+  (W : (projectiveLineProduct f).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme] (t : Γ(C.S, ⊤))
 
 /-- **The rational function `z - t` on `W`**, the coordinate of the first chart of `ℙ¹_S` read
 along the second projection and shifted by `t`. At `t = 0` it is
@@ -171,7 +171,7 @@ private instance isLocallyNoetherian_subscheme {Y : Scheme.{u}} (g : Y ⟶ C.S)
 /-- The generic point of an integral `V` not contained in the section at `a` is not in the
 preimage of the divisor of the section. -/
 private theorem genericPoint_notMem_range_comap_lineSection {Y : Scheme.{u}} (g : Y ⟶ C.S)
-    (V : (projectiveLineProduct g).IdealSheafData) [IsIntegral V.subscheme]
+    (V : (projectiveLineProduct g).IdealSheafData) [AlgebraicGeometry.IsIntegral V.subscheme]
     (hT : ¬ Set.range V.subschemeι ⊆ Set.range (pointSection g t)) :
     genericPoint V.subscheme ∉
       Set.range ((lineSection C.S t).ker.comap (fibreLineProjection g V)).subschemeι.base := by
@@ -320,7 +320,7 @@ The difference is the proper pushforward of the principal divisor of `z - t`, by
 `Stacks.Chow.pointFibreDifference_eq_properPushforward`, and the two-branch argument of part (2)
 of Tag 02S4 applies to it verbatim: when the projection `W ⟶ X` keeps the delta-dimension it is
 Stacks 02RT, and when it drops it the pushforward of every principal divisor is zero. -/
-theorem pointFiberCycle_rationallyEquivalent_infinityFiberCycle [IsIntegral W.subscheme]
+theorem pointFiberCycle_rationallyEquivalent_infinityFiberCycle [AlgebraicGeometry.IsIntegral W.subscheme]
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase f W) ξ.val = k + 1)
     (hT : ¬ Set.range W.subschemeι ⊆ Set.range (pointSection f t))
@@ -360,7 +360,7 @@ If `W` meets the infinity section properly the two differences `[W_a]_k - [W_∞
 `[W_b]_k - [W_∞]_k` are each rationally equivalent to zero and their difference is
 `[W_a]_k - [W_b]_k`. Otherwise `W` is contained in the infinity section, and then both fibre
 cycles vanish because the section at a point of the affine chart misses the infinity section. -/
-theorem pointFiberCycles_rationallyEquivalent [IsIntegral W.subscheme] (t' : Γ(C.S, ⊤))
+theorem pointFiberCycles_rationallyEquivalent [AlgebraicGeometry.IsIntegral W.subscheme] (t' : Γ(C.S, ⊤))
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase f W) ξ.val = k + 1)
     (hT : ¬ Set.range W.subschemeι ⊆ Set.range (pointSection f t))
@@ -388,7 +388,7 @@ open AlgebraicGeometry.TorFormula
 attribute [local instance 100000] HasDerivedCategory.standard
 
 variable (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p]
-  (W : (projectiveLineProduct p).IdealSheafData) [IsIntegral W.subscheme] (k : ℤ) (d : ℕ)
+  (W : (projectiveLineProduct p).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme] (k : ℤ) (d : ℕ)
   (t t' : Γ(C.S, ⊤))
 
 /-- **Stacks 0B07 part (2) for a prime cycle, at an arbitrary pair of closed points of the
@@ -399,7 +399,7 @@ rationally equivalent to zero: by part (1)(b) at an arbitrary point it is the di
 `Stacks.Chow.pointFiberCycles_rationallyEquivalent` writes that difference as the proper
 pushforward of a principal divisor on `W`. -/
 theorem sub_properPushforward_intersectionProductCycle_pointSection_mem_rationalEquivalences
-    (_hne : t ≠ t') (hY : IsRegular (projectiveLineProduct p))
+    (_hne : t ≠ t') (hY : AlgebraicGeometry.IsRegular (projectiveLineProduct p))
     (hd : topologicalKrullDim (projectiveLineProduct p) ≤ (d : WithBot ℕ∞))
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1)
@@ -448,7 +448,7 @@ theorem sub_properPushforward_intersectionProductCycle_pointSection_mem_rational
 point at infinity.** Together with the two-chart-points statement this covers an arbitrary pair
 of closed points of `ℙ¹` over an algebraically closed field. -/
 theorem sub_properPushforward_intersectionProductCycle_pointInfinity_mem_rationalEquivalences
-    (hY : IsRegular (projectiveLineProduct p))
+    (hY : AlgebraicGeometry.IsRegular (projectiveLineProduct p))
     (hd : topologicalKrullDim (projectiveLineProduct p) ≤ (d : WithBot ℕ∞))
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1)
@@ -506,8 +506,8 @@ attribute [local instance 100000] HasDerivedCategory.standard
 variable (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p]
   (Kf : Type u) [Field Kf] [IsAlgClosed Kf]
   (hC : C.S = AlgebraicGeometry.Spec (CommRingCat.of Kf))
-  [AlgebraicGeometry.IsVariety Kf (p ≫ eqToHom hC)] (hX : IsRegular X)
-  (W : (projectiveLineProduct p).IdealSheafData) [IsIntegral W.subscheme] (k : ℤ)
+  [AlgebraicGeometry.IsVariety Kf (p ≫ eqToHom hC)] (hX : AlgebraicGeometry.IsRegular X)
+  (W : (projectiveLineProduct p).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme] (k : ℤ)
   (t t' : Γ(C.S, ⊤))
 
 /-- **Stacks 0B07 part (2) for a prime cycle at an arbitrary pair of closed points of the affine

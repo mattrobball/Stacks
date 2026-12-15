@@ -47,18 +47,20 @@ point `AlgebraicGeometry.geometricPointSitePoint` of the small étale site.
 * [Stacks Project, Tag 04FM](https://stacks.math.columbia.edu/tag/04FM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Sum
 
 variable (B : BigEtaleSite.{u}) {S T : B.Scheme} (g : S ⟶ T)
-  [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)]
   (G : Sheaf (SmallEtale.topology B S.obj S.property) AddCommGrpCat.{max (u + 1) v})
   (t : GeometricPoint T.obj)
 
@@ -84,8 +86,8 @@ end Sum
 section Stalk
 
 variable (B : BigEtaleSite.{u}) {X' X Y : B.Scheme} (j : X' ⟶ X) (f : X ⟶ Y)
-  [IsOpenImmersion (B.inclusion.map j)]
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
   (s : GeometricPoint Y.obj)
 
@@ -207,8 +209,8 @@ end Stalk
 section Sheafification
 
 variable (B : BigEtaleSite.{u}) {X' X Y : B.Scheme} (j : X' ⟶ X) (f : X ⟶ Y)
-  [IsOpenImmersion (B.inclusion.map j)]
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
 
 /-- The map induced by the covariance map of finite-support direct-image presheaves on the fibre
@@ -288,3 +290,4 @@ end Sheafification
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -71,15 +71,17 @@ the single conjunct property the reduction runs on.
 * [Stacks Project, Tag 025Y](https://stacks.math.columbia.edu/tag/025Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -99,7 +101,7 @@ space is, and the fibre product of a representable morphism with a representable
 represented by an object of the site. -/
 theorem isRepresentable_pullback_of_yoneda {Y : AlgebraicSpaces B S hS}
     {T T' : BigFppfOver B S hS} (a : yoneda.obj T ⟶ Y.obj) (b : yoneda.obj T' ⟶ Y.obj) :
-    (pullback a b).IsRepresentable := by
+    (Limits.pullback a b).IsRepresentable := by
   have : HasBinaryProducts (BigFppfOver B S hS) :=
     hasBinaryProducts_of_hasTerminal_and_pullbacks _
   have hrep : yoneda.relativelyRepresentable a :=
@@ -159,7 +161,7 @@ variable {X Y : AlgebraicSpaces B S hS}
 /-- A representable morphism of presheaves on the big fppf site of `S` all of whose represented
 base changes have `P` and all of whose represented base changes have `P'` has the conjunction of
 the two properties after every represented base change. -/
-private theorem presheaf_inf_of {P P' : MorphismProperty Scheme.{u}}
+private theorem presheaf_inf_of {P P' : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : F ⟶ G}
     (h : (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf f)
     (h' : (MorphismProperty.inverseImage P' (BigFppfOver.toScheme B S hS)).presheaf f) :
@@ -169,7 +171,7 @@ private theorem presheaf_inf_of {P P' : MorphismProperty Scheme.{u}}
 /-- The reduction of `isEquivalence_toDescentData_singleton_of_descentOverRepresentable` for the
 presheaf version of a property `P` of schemes, which is stable under base change for free. -/
 private theorem isEquivalence_toDescentData_singleton_of_inverseImage
-    {P : MorphismProperty Scheme.{u}}
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (hsch : SpacesEtaleDescentOverRepresentable B S hS
       (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf)
     (f : X ⟶ Y)
@@ -249,3 +251,4 @@ end Cases
 end AlgebraicGeometry.Space
 
 end
+end Stacks

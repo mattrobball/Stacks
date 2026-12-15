@@ -38,19 +38,21 @@ the topology sees. To pass between the site and its slice, the sieve is transpor
 `CategoryTheory.Sieve.overEquiv`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u})
 
 /-- A jointly surjective family of open immersions into an object of a big fppf site
 generates a covering sieve: it is a Zariski, hence fppf, covering. -/
-theorem open_cover_mem_bigFppf_topology {X : Scheme.{u}} (hX : B.Contains X)
+theorem open_cover_mem_bigFppf_topology {X : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X)
     {I : Type u} (Y : I → B.Schemes) (f : ∀ i, Y i ⟶ B.obj hX)
     (hopen : ∀ i, AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (f i)))
     (hsurj : ∀ x : B.inclusion.obj (B.obj hX),
@@ -60,25 +62,25 @@ theorem open_cover_mem_bigFppf_topology {X : Scheme.{u}} (hX : B.Contains X)
   let E : Covering.{u + 1, u, u + 1} B.Schemes :=
     ⟨B.obj hX, E₀.reindex Equiv.ulift.{u + 1, u}⟩
   have hz : (E.2.map B.inclusion).presieve₀ ∈
-      Scheme.zariskiPrecoverage (B.inclusion.obj E.1) := by
-    rw [Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.IsOpenImmersion)]
+      AlgebraicGeometry.Scheme.zariskiPrecoverage (B.inclusion.obj E.1) := by
+    rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.IsOpenImmersion)]
     refine ⟨fun x => ?_, fun i => hopen i.down⟩
     obtain ⟨i, y, hy⟩ := hsurj x
     exact ⟨ULift.up i, y, hy⟩
   have hfp : IsFppfCovering E := by
     rw [IsFppfCovering, Precoverage.mem_comap_iff, ← PreZeroHypercover.presieve₀_map]
-    exact Scheme.zariskiPrecoverage_le_fppfPrecoverage _ hz
+    exact AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fppfPrecoverage _ hz
   obtain ⟨⟨X', E'⟩, hE', hEquiv⟩ := B.fppf_has_representative E hfp
   have hpre : E.2.presieve₀ ∈ B.precoverage E.1 := by
     obtain ⟨hX', hComb⟩ := hEquiv
     dsimp only at hX'
     subst X'
-    rw [PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb]
+    rw [CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb]
     exact ⟨E', rfl, hE'⟩
   simpa only [E, PreZeroHypercover.presieve₀_reindex] using
     (Precoverage.generate_mem_toGrothendieck hpre)
 
-variable (S : Scheme.{u}) (hS : B.Contains S)
+variable (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A jointly surjective family of open immersions into an object of the big fppf category over
 `S` generates a covering sieve for the localized topology. -/
@@ -105,13 +107,13 @@ theorem exists_preimage_of_covering_sieve
       x ∈ Set.range ((BigFppfOver.toScheme B S hS).map a) := by
   obtain ⟨E, hE, hle⟩ := exists_covering_refining_sieve B ((B.topology.mem_over_iff R).1 hR)
   have hEfp : (E.map B.inclusion).presieve₀ ∈
-      Scheme.fppfPrecoverage (B.inclusion.obj T.left) := by
+      AlgebraicGeometry.Scheme.fppfPrecoverage (B.inclusion.obj T.left) := by
     simpa [IsFppfCovering, PreZeroHypercover.presieve₀_map] using
       B.isFppfCovering_of_isCovering hE
-  have _ : Scheme.JointlySurjective Scheme.fppfPrecoverage := by
-    unfold Scheme.fppfPrecoverage
+  have _ : AlgebraicGeometry.Scheme.JointlySurjective AlgebraicGeometry.Scheme.fppfPrecoverage := by
+    unfold AlgebraicGeometry.Scheme.fppfPrecoverage
     infer_instance
-  obtain ⟨V, a, ⟨i⟩, hx⟩ := Scheme.JointlySurjective.exists_eq _ hEfp x
+  obtain ⟨V, a, ⟨i⟩, hx⟩ := AlgebraicGeometry.Scheme.JointlySurjective.exists_eq _ hEfp x
   let W : BigFppfOver B S hS := Over.mk (E.f i ≫ T.hom)
   let b : W ⟶ T := Over.homMk (E.f i)
   exact ⟨W, b, (Sieve.overEquiv_iff R (E.f i)).1 (hle _ _ ⟨i⟩), hx⟩
@@ -130,7 +132,7 @@ private theorem mem_range_snd_of_app_eq
     apply yonedaEquiv.injective
     simpa [b, yonedaEquiv_comp, yonedaEquiv_naturality] using hz
   refine ⟨((BigFppfOver.toScheme B S hS).map (hrep.lift b a hb)) v, ?_⟩
-  rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, hrep.lift_snd]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hrep.lift_snd]
 
 /-- A representable transformation of presheaves on the big fppf site over `S` which is
 locally surjective is surjective after every representable base change. -/
@@ -139,11 +141,11 @@ theorem surjective_of_representable_locallySurjective
     (hrep : yoneda.relativelyRepresentable f)
     (hloc : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) f) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f := by
   have _ := hloc
   let P := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   have _ : P.RespectsIso := MorphismProperty.RespectsIso.inverseImage _ _
   apply MorphismProperty.relative_of_snd (P := P) hrep
@@ -158,10 +160,10 @@ theorem surjective_of_representable_locallySurjective
 theorem isLocallySurjective_of_surjective_etale
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f)
     (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f) :
     Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) f := by
   refine ⟨fun {T} y => ?_⟩
@@ -240,3 +242,4 @@ theorem open_cover_indexed_by_points
 end AlgebraicGeometry.Space
 
 end
+end Stacks

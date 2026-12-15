@@ -84,18 +84,18 @@ theorem germ_pullRes_openW (ξ : space 𝒞) (hξ : ξ ∈ openW 𝒞 hV) (x : �
     ((Scheme.Modules.pullback (proj 𝒞)).obj (module 𝒞)).presheaf.germ (openW 𝒞 hV) ξ hξ
         (pullRes 𝒞 (openW_le 𝒞 hV) x) =
       ((Scheme.Modules.pullback (proj 𝒞)).obj (module 𝒞)).presheaf.germ (proj 𝒞 ⁻¹ᵁ V) ξ
-        (openW_le 𝒞 hV hξ) (unitSection (proj 𝒞) (module 𝒞) V x) :=
+        (openW_le 𝒞 hV hξ) (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (proj 𝒞) (module 𝒞) V x) :=
   TopCat.Presheaf.germ_res_apply _ (homOfLE (openW_le 𝒞 hV)) ξ hξ _
 
 /-- `u_ξ` on the germ of `π^*x` at a point of `W`. -/
 theorem stalkMapL_taut_germ (ξ : space 𝒞) (hξ : ξ ∈ openW 𝒞 hV) (x : Γ(module 𝒞, V)) :
     PresheafOfModules.stalkMapL ξ (taut 𝒞).val
         (((Scheme.Modules.pullback (proj 𝒞)).obj (module 𝒞)).presheaf.germ (proj 𝒞 ⁻¹ᵁ V) ξ
-          (openW_le 𝒞 hV hξ) (unitSection (proj 𝒞) (module 𝒞) V x)) =
+          (openW_le 𝒞 hV hξ) (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (proj 𝒞) (module 𝒞) V x)) =
       (twist 𝒞).presheaf.germ (openW 𝒞 hV) ξ hξ
         ((twist 𝒞).presheaf.map (homOfLE (openW_le 𝒞 hV)).op
           (((twistData 𝒞).ψ 1).val.app (op V)
-            ((Scheme.Modules.symmetricAlgebraGen X (module 𝒞)).val.app (op V) x))) := by
+            ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X (module 𝒞)).val.app (op V) x))) := by
   refine (PresheafOfModules.stalkMapL_germ ξ (taut 𝒞).val (proj 𝒞 ⁻¹ᵁ V) (openW_le 𝒞 hV hξ)
     _).trans ?_
   refine (congrArg _ (taut_unitSection 𝒞 V x)).trans ?_
@@ -106,7 +106,7 @@ theorem stalkDual_sndUnit_germ (ξ : space 𝒞) (hξ : (proj 𝒞).base ξ ∈ 
     (x : Γ(module 𝒞, V)) :
     Stacks.KoszulStalk.stalkDual (Osharp := (space 𝒞).sheaf) (sndUnit 𝒞) ξ
         (((Scheme.Modules.pullback (proj 𝒞)).obj (module 𝒞)).presheaf.germ (proj 𝒞 ⁻¹ᵁ V) ξ
-          hξ (unitSection (proj 𝒞) (module 𝒞) V x)) =
+          hξ (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (proj 𝒞) (module 𝒞) V x)) =
       (space 𝒞).presheaf.germ (proj 𝒞 ⁻¹ᵁ V) ξ hξ
         ((proj 𝒞).app V (Scheme.Modules.Hom.app (snd 𝒞) V x)) :=
   (Stacks.KoszulStalk.stalkDual_germ (Osharp := (space 𝒞).sheaf) (sndUnit 𝒞) ξ _ hξ _).trans
@@ -118,7 +118,7 @@ def germT (ξ : space 𝒞) (hξ : ξ ∈ openW 𝒞 hV) :
   (twist 𝒞).presheaf.germ (openW 𝒞 hV) ξ hξ
     ((twist 𝒞).presheaf.map (homOfLE (openW_le 𝒞 hV)).op
       (((twistData 𝒞).ψ 1).val.app (op V)
-        ((Scheme.Modules.symmetricAlgebraGen X (module 𝒞)).val.app (op V)
+        ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X (module 𝒞)).val.app (op V)
           ((module 𝒞).presheaf.map (homOfLE le_top).op (sectionT 𝒞)))))
 
 /-- **The stalk of `π^*(𝒞 ⊕ 𝒪_X)` at a point of `W`** has the basis of germs of `π^*b_j` and
@@ -129,7 +129,7 @@ theorem exists_basis_taut {r : ℕ} (b : Module.Basis (Fin r) Γ(X, V) Γ(𝒞, 
       ↑(TopCat.Presheaf.stalk ((Scheme.Modules.pullback (proj 𝒞)).obj (module 𝒞)).val.presheaf ξ),
       (∀ i, f i = ((Scheme.Modules.pullback (proj 𝒞)).obj (module 𝒞)).presheaf.germ
         (proj 𝒞 ⁻¹ᵁ V) ξ (openW_le 𝒞 hV hξ)
-          (unitSection (proj 𝒞) (module 𝒞) V (sectionsBasis 𝒞 b i))) ∧
+          (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (proj 𝒞) (module 𝒞) V (sectionsBasis 𝒞 b i))) ∧
       PresheafOfModules.stalkMapL (R := (space 𝒞).sheaf.obj) ξ (taut 𝒞).val (f (.inr ())) =
         germT 𝒞 hV ξ hξ ∧
       ∀ j, PresheafOfModules.stalkMapL (R := (space 𝒞).sheaf.obj) ξ (taut 𝒞).val (f (.inl j)) =
@@ -139,7 +139,7 @@ theorem exists_basis_taut {r : ℕ} (b : Module.Basis (Fin r) Γ(X, V) Γ(𝒞, 
       ↑(TopCat.Presheaf.stalk (space 𝒞).sheaf.obj ξ)
       ↑(TopCat.Presheaf.stalk ((Scheme.Modules.pullback (proj 𝒞)).obj (module 𝒞)).val.presheaf ξ),
       ∀ i, f i = ((Scheme.Modules.pullback (proj 𝒞)).obj (module 𝒞)).presheaf.germ
-        (proj 𝒞 ⁻¹ᵁ V) ξ hξV (unitSection (proj 𝒞) (module 𝒞) V (sectionsBasis 𝒞 b i)) from
+        (proj 𝒞 ⁻¹ᵁ V) ξ hξV (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (proj 𝒞) (module 𝒞) V (sectionsBasis 𝒞 b i)) from
     ⟨Stacks.ModuleStalkSpecialization.pullbackStalkBasis (module 𝒞) hV (sectionsBasis 𝒞 b)
       (proj 𝒞) hξV, Stacks.ModuleStalkSpecialization.pullbackStalkBasis_apply (module 𝒞) hV
       (sectionsBasis 𝒞 b) (proj 𝒞) hξV⟩).elim fun f hfx => ⟨f, hfx, ?_, fun j => ?_⟩
@@ -211,7 +211,7 @@ theorem exists_basis_stalkDual {r : ℕ} (b : Module.Basis (Fin r) Γ(X, V) Γ(�
     (he j)
   have key : ∀ (i) (x : Γ(module 𝒞, V)), f i =
       ((Scheme.Modules.pullback (proj 𝒞)).obj (module 𝒞)).presheaf.germ (proj 𝒞 ⁻¹ᵁ V) ξ hξV
-        (unitSection (proj 𝒞) (module 𝒞) V x) →
+        (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (proj 𝒞) (module 𝒞) V x) →
       Stacks.KoszulStalk.stalkDual (Osharp := (space 𝒞).sheaf) (sndUnit 𝒞) ξ (f i) =
         (space 𝒞).presheaf.germ (proj 𝒞 ⁻¹ᵁ V) ξ hξV
           ((proj 𝒞).app V (Scheme.Modules.Hom.app (snd 𝒞) V x)) := fun i x h =>
@@ -315,8 +315,8 @@ theorem exists_contraction_stalkDual_eq {r : ℕ}
 /-- **The Koszul complex of `φ : 𝒦 ⟶ 𝒪_E` is exact in positive homological degrees.** -/
 theorem exactAt_koszulChain {r : ℕ}
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒞 r] (n : ℕ) :
-    (Scheme.Modules.koszulChain (kernelModule 𝒞) (koszulMap 𝒞)).ExactAt (n + 1) :=
-  Scheme.Modules.exactAt_koszulChain_of_stalk (kernelModule 𝒞) (koszulMap 𝒞) n
+    (AlgebraicGeometry.Scheme.Modules.koszulChain (kernelModule 𝒞) (koszulMap 𝒞)).ExactAt (n + 1) :=
+  AlgebraicGeometry.Scheme.Modules.exactAt_koszulChain_of_stalk (kernelModule 𝒞) (koszulMap 𝒞) n
     fun ξ z hz => exists_contraction_stalkDual_eq 𝒞 (r := r) ξ n z hz
 
 

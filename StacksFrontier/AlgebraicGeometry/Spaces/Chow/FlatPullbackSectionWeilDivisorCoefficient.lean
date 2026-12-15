@@ -39,14 +39,16 @@ point `f(ξ)` contributes, with multiplicity the colength `m` of `𝔪_v 𝒪_{U
 * [Stacks Project, Tag 0EQQ](https://stacks.math.columbia.edu/tag/0EQQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace IsLocalRing
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace _root_.IsLocalRing
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] chartMeromorphicFunctionAlgebra
@@ -84,7 +86,7 @@ theorem chartSchemeToPoints_fromSpecStalk_specializes
       chartSchemeToPoints D.site D.base D.base_mem X U u := by
   have h : (chartScheme U).fromSpecStalk u p ∈ Set.range ((chartScheme U).fromSpecStalk u) :=
     ⟨p, rfl⟩
-  rw [Scheme.range_fromSpecStalk] at h
+  rw [AlgebraicGeometry.Scheme.range_fromSpecStalk] at h
   exact h.map (continuous_chartSchemeToPoints D.site D.base D.base_mem U)
 
 include hX in
@@ -127,7 +129,7 @@ theorem integralClosedSubspacePushforward_componentDivisor_apply
     (Zw : IntegralClosedSubspace D.site D.base D.base_mem W.subspace.toFunctor)
     (hZwd : deltaDimension D (W.subspace.ι ≫ sX) Zw = n + r - 1)
     (d : ChartDiagram D.site D.base D.base_mem X Y f)
-    (hU : IsAffine (chartScheme d.U)) (hV : IsAffine (chartScheme d.V))
+    (hU : AlgebraicGeometry.IsAffine (chartScheme d.U)) (hV : AlgebraicGeometry.IsAffine (chartScheme d.V))
     (e : (W : SmallEtale D.site D.base D.base_mem Y) → (W ⟶ d.V) → L.val.obj (op W))
     (hecompat : ∀ (W W' : SmallEtale D.site D.base D.base_mem Y) (k : W ⟶ d.V) (g : W' ⟶ W),
       (L.val.map g.op).hom (e W k) = e W' (g ≫ k))
@@ -177,7 +179,7 @@ theorem componentDivisorSum_apply_eq_ordTotalFracInt
     (Z : IntegralClosedSubspace D.site D.base D.base_mem X)
     (hZ : deltaDimension D sX Z = n + r - 1)
     (d : ChartDiagram D.site D.base D.base_mem X Y f)
-    (hU : IsAffine (chartScheme d.U)) (hV : IsAffine (chartScheme d.V))
+    (hU : AlgebraicGeometry.IsAffine (chartScheme d.U)) (hV : AlgebraicGeometry.IsAffine (chartScheme d.V))
     (e : (W : SmallEtale D.site D.base D.base_mem Y) → (W ⟶ d.V) → L.val.obj (op W))
     (hecompat : ∀ (W W' : SmallEtale D.site D.base D.base_mem Y) (k : W ⟶ d.V) (g : W' ⟶ W),
       (L.val.map g.op).hom (e W k) = e W' (g ≫ k))
@@ -281,10 +283,10 @@ theorem componentDivisorSum_apply_eq_ordTotalFracInt
       D.base_mem hX.1 j.val.val.subspace j.val.val.isClosedSubspace d.U)).presheaf.stalk
           (q j)) := by
     intro j
-    have : IsReduced (chartScheme (closedSubspaceBaseChangeChart D.site D.base D.base_mem hX.1
+    have : AlgebraicGeometry.IsReduced (chartScheme (closedSubspaceBaseChangeChart D.site D.base D.base_mem hX.1
         j.val.val.subspace j.val.val.isClosedSubspace d.U)) :=
       (exists_atlas_iff_forall_etale D.site D.base D.base_mem j.val.val.subspace.toFunctor
-        (fun Y : Scheme.{u} => IsReduced Y) j.val.val.isClosedSubspace.1).mp
+        (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) j.val.val.isClosedSubspace.1).mp
         j.val.val.isIntegralSpace.1 _ _
         (closedSubspaceBaseChangeChart D.site D.base D.base_mem hX.1 j.val.val.subspace
           j.val.val.isClosedSubspace d.U).property
@@ -397,7 +399,7 @@ theorem flatPullbackMap_sectionWeilDivisor_apply_eq_ordTotalFracInt
     (Z : IntegralClosedSubspace D.site D.base D.base_mem X)
     (hZ : deltaDimension D sX Z = n + r - 1)
     (d : ChartDiagram D.site D.base D.base_mem X Y f)
-    (hV : IsAffine (chartScheme d.V))
+    (hV : AlgebraicGeometry.IsAffine (chartScheme d.V))
     (e : (W : SmallEtale D.site D.base D.base_mem Y) → (W ⟶ d.V) → L.val.obj (op W))
     (hecompat : ∀ (W W' : SmallEtale D.site D.base D.base_mem Y) (k : W ⟶ d.V) (g : W' ⟶ W),
       (L.val.map g.op).hom (e W k) = e W' (g ≫ k))
@@ -432,7 +434,7 @@ theorem flatPullbackMap_sectionWeilDivisor_apply_eq_ordTotalFracInt
     rw [chartSchemeToPoints_map_chartDiagram, hu]
   -- the integral closed subspace of `Y` with generic point `y`
   set Zy := integralClosedSubspaceOfPoints D.site D.base D.base_mem hY.1 hYdec
-    (IrreducibleCloseds.closureSingleton y) with hZy
+    (TopologicalSpace.IrreducibleCloseds.closureSingleton y) with hZy
   have hZypts : subspacePointSet D.site D.base D.base_mem Y Zy.subspace = closure {y} :=
     subspacePointSet_integralClosedSubspaceOfPoints D.site D.base D.base_mem _ _ _
   have hZygen : IsGenericPoint y (subspacePointSet D.site D.base D.base_mem Y Zy.subspace) := by
@@ -572,7 +574,7 @@ theorem flatPullbackMap_sectionWeilDivisor_apply_eq_ordTotalFracInt
     have hVsZ : closedSubspaceComponentImage D sX hX (Zy.subspace.preimage f) hpre Vs = Z := hVs
     rw [hVsZ] at hmult
     rw [hαZy, hmult]
-    have : Flat ((BigFppfOver.toScheme D.site D.base D.base_mem).map d.g) :=
+    have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme D.site D.base D.base_mem).map d.g) :=
       hflat d.U.obj.left d.V.obj.left d.U.obj.hom d.V.obj.hom d.g d.U.property d.V.property
         d.comm.symm
     have key := Ring.ordTotalFracInt_map_of_flatHom_toNat
@@ -585,3 +587,4 @@ theorem flatPullbackMap_sectionWeilDivisor_apply_eq_ordTotalFracInt
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -32,6 +32,7 @@ that covering whose structure morphisms are affine is effective.
 * [Stacks Project, Tag 02W3](https://stacks.math.columbia.edu/tag/02W3)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -39,15 +40,16 @@ noncomputable section
 universe u v
 
 namespace AlgebraicGeometry.DescentData
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 section Universal
 
 variable {I : Type v} [Small.{u} I]
 
 /-- A cofan of schemes which is a colimit is a universal colimit. -/
-private lemma cofanIsUniversalColimit {Y : I → Scheme.{u}} {c : Cofan Y} (hc : IsColimit c) :
+private lemma cofanIsUniversalColimit {Y : I → AlgebraicGeometry.Scheme.{u}} {c : Cofan Y} (hc : IsColimit c) :
     IsUniversalColimit c :=
   (sigma_universal Y).of_iso ((coproductIsCoproduct Y).uniqueUpToIso hc)
 
@@ -55,7 +57,7 @@ end Universal
 
 section Comparison
 
-variable {I : Type v} [Small.{u} I] {S : Scheme.{u}} {X : I → Scheme.{u}}
+variable {I : Type v} [Small.{u} I] {S : AlgebraicGeometry.Scheme.{u}} {X : I → AlgebraicGeometry.Scheme.{u}}
 
 /-- The canonical map `U ×_S X i ⟶ U ×_S (∐ i, X i)` attached to the inclusion of a summand. -/
 private def sigmaSummandLift (f : ∀ i, X i ⟶ S) (U : Over S) (i : I) :
@@ -135,7 +137,7 @@ private def sigmaPullbackIso (f : ∀ i, X i ⟶ S) (U : Over S) :
 for the disjoint union lives agree as soon as they agree on each pairwise fibre product of the
 original family. -/
 private lemma sourceHomExt {f : ∀ i, X i ⟶ S} (T : FamilyCoproductEquivalence f)
-    (D : DescentData f) {Z : Scheme.{u}}
+    (D : DescentData f) {Z : AlgebraicGeometry.Scheme.{u}}
     {p q : pullback (((T.equivalence.functor.obj D).obj ()).hom ≫ Sigma.desc f)
       (Sigma.desc f) ⟶ Z}
     (h : ∀ i j, T.sourceMap D i j ≫ p = T.sourceMap D i j ≫ q) : p = q := by
@@ -205,8 +207,8 @@ end Comparison
 family of morphisms of schemes and let `D` be a descent datum relative to it. If the descent
 datum relative to the single morphism `(∐ i, X i) ⟶ S` corresponding to `D` under the
 family–coproduct equivalence is effective, then `D` is effective. -/
-theorem isFamilyEffective_of_isEffective_coproduct {I : Type v} [Small.{u} I] {S : Scheme.{u}}
-    {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ S) (T : FamilyCoproductEquivalence f)
+theorem isFamilyEffective_of_isEffective_coproduct {I : Type v} [Small.{u} I] {S : AlgebraicGeometry.Scheme.{u}}
+    {X : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S) (T : FamilyCoproductEquivalence f)
     (D : DescentData f) (h : IsEffective (T.equivalence.functor.obj D)) :
     D.IsFamilyEffective := by
   obtain ⟨U, ⟨φ⟩⟩ := isFamilyEffective_of_isEffective h
@@ -221,28 +223,28 @@ whose structure morphisms are affine. Then `D` is effective. -/
   sga "3 X 5.4" "special case",
   sga "3 XXIV 3.11.2" "special case"]
 theorem isFamilyEffective_of_isAffineHom_of_finiteAffineFlat {I : Type u} [Finite I]
-    {S : Scheme.{u}} [IsAffine S] {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ S)
-    (hX : ∀ i, IsAffine (X i)) (hflat : ∀ i, Flat (f i))
-    (hcov : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage S)
-    (D : DescentData f) (hD : ∀ i, IsAffineHom (D.obj i).hom) :
+    {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] {X : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S)
+    (hX : ∀ i, AlgebraicGeometry.IsAffine (X i)) (hflat : ∀ i, AlgebraicGeometry.Flat (f i))
+    (hcov : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S)
+    (D : DescentData f) (hD : ∀ i, AlgebraicGeometry.IsAffineHom (D.obj i).hom) :
     D.IsFamilyEffective := by
-  have : ∀ i, IsAffine (X i) := hX
-  have : ∀ i, Flat (f i) := hflat
-  have : ∀ i, IsAffineHom (D.obj i).hom := hD
-  have (i : I) : IsAffine (D.obj i).left := isAffine_of_isAffineHom (f := (D.obj i).hom)
+  have : ∀ i, AlgebraicGeometry.IsAffine (X i) := hX
+  have : ∀ i, AlgebraicGeometry.Flat (f i) := hflat
+  have : ∀ i, AlgebraicGeometry.IsAffineHom (D.obj i).hom := hD
+  have (i : I) : AlgebraicGeometry.IsAffine (D.obj i).left := AlgebraicGeometry.isAffine_of_isAffineHom (f := (D.obj i).hom)
   have hjs : ∀ x : S, ∃ i, x ∈ Set.range (f i) :=
-    ((Scheme.ofArrows_mem_precoverage_iff
-      (P := (@Flat : MorphismProperty Scheme.{u}))).mp hcov.2).1
-  have hsurj : Surjective (Sigma.desc f) := by
+    ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+      (P := (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}))).mp hcov.2).1
+  have hsurj : AlgebraicGeometry.Surjective (Sigma.desc f) := by
     refine ⟨fun y ↦ ?_⟩
     obtain ⟨i, z, hzy⟩ := hjs y
     refine ⟨Sigma.ι X i z, ?_⟩
-    rwa [← Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
+    rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
   let T := familyCoproductEquivalence f
   let F := T.equivalence.functor.obj D
   have hobj : (F.obj ()).left ≅ (∐ fun i ↦ (D.obj i).left) :=
     (Over.forget (∐ X)).mapIso (T.objIso D)
-  have : IsAffine (F.obj ()).left := IsAffine.of_isIso hobj.hom
+  have : AlgebraicGeometry.IsAffine (F.obj ()).left := AlgebraicGeometry.IsAffine.of_isIso hobj.hom
   exact isFamilyEffective_of_isEffective_coproduct f T D
     (DescentDatum.isEffective_of_isAffineHom_of_surjective_of_flat hsurj inferInstance F
       inferInstance)
@@ -255,12 +257,12 @@ a scheme over `S`. -/
   sga "3 IX 2.3" "partial",
   sga "3 VIII 1.7.2" "(ii), special case",
   sga "3 XXIV 3.11.2" "special case"]
-theorem isFamilyEffective_of_isAffineHom_of_affineBase {I : Type u} {S : Scheme.{u}} [IsAffine S]
-    {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ S)
-    (hcov : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage S)
-    (D : DescentData f) (hD : ∀ i, IsAffineHom (D.obj i).hom) :
+theorem isFamilyEffective_of_isAffineHom_of_affineBase {I : Type u} {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S]
+    {X : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S)
+    (hcov : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S)
+    (D : DescentData f) (hD : ∀ i, AlgebraicGeometry.IsAffineHom (D.obj i).hom) :
     D.IsFamilyEffective :=
-  isFamilyEffective_of_finiteAffineFlat (P := @IsAffineHom)
+  isFamilyEffective_of_finiteAffineFlat (P := @AlgebraicGeometry.IsAffineHom)
     (V := { I₀ := I, X := X, f := f }) hcov
     (fun 𝒱 hfin haff hfl hcov' E hE ↦
       have := hfin
@@ -272,3 +274,4 @@ end AlgebraicGeometry.DescentData
 end
 
 end
+end Stacks

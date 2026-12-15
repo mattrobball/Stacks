@@ -26,14 +26,14 @@ comparisons of the two models `StacksDraft.DerivedModel.derivedPullbackModelIso`
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry TopologicalSpace
-open CochainComplex.KFlatBifunctor RingedSpaceModuleAdjunction
+open _root_.Stacks.CochainComplex.KFlatBifunctor _root_.Stacks.RingedSpaceModuleAdjunction
 open scoped CategoryTheory.Prod
 
 universe u
@@ -88,7 +88,7 @@ private lemma derivedPullbackCanonicalMonoidal_δ_model_kFlat
         ((@DerivedCategory.Q _ _ _
           (Stacks.Injectives.hasDerivedCategory_of_isGrothendieckAbelian.{u}
             (SheafOfModules.{u} (structureSheafRing Y)))).obj L) =
-      Functor.transportBifunctorComparison
+      CategoryTheory.Functor.transportBifunctorComparison
         (Stacks.Injectives.grothendieckModelEquiv
           (SheafOfModules.{u} (structureSheafRing Y))).functor
         (Stacks.Injectives.grothendieckModelEquiv
@@ -109,20 +109,20 @@ private lemma derivedPullbackCanonicalMonoidal_δ_model_kFlat
   have hB2 := derivedPullbackCanonicalMonoidal_δ_eq_derivedPullbackTensorIso f
     ((@DerivedCategory.Q _ _ _ (HasDerivedCategory.standard _)).obj K)
     ((@DerivedCategory.Q _ _ _ (HasDerivedCategory.standard _)).obj L)
-  have f₃ := Functor.map_comp_eq_of_eq
+  have f₃ := CategoryTheory.Functor.map_comp_eq_of_eq
     (Stacks.Injectives.grothendieckModelEquiv (SheafOfModules.{u} (structureSheafRing X))).functor
     ((congrArg (· ≫ _) hB2).symm.trans hst)
   have pK := derivedPullbackModelIso_hom_app_comp_derivedFunctorQComparison f K hK
   have pL := derivedPullbackModelIso_hom_app_comp_derivedFunctorQComparison f L hL
   have pKL := derivedPullbackModelIso_hom_app_comp_derivedFunctorQComparison f _
     (CochainComplex.KFlatMonoidal.kFlat_tensor _ hK hL)
-  have f₁ := (Functor.bifunctor_map_comp_map
+  have f₁ := (CategoryTheory.Functor.bifunctor_map_comp_map
     (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.sheaf) _ _ _ _).trans
     (congrArg₂ (fun a b => ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor
       X.sheaf).map a).app _ ≫ ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor
       X.sheaf).obj _).map b) pK pL)
   open Stacks.DerivedTensor.RingedSite in
-  have f₂ := (Functor.whiskering_iso_inv_naturality_assoc _
+  have f₂ := (CategoryTheory.Functor.whiskering_iso_inv_naturality_assoc _
       (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctorModelIso X.sheaf)
       ((derivedPullbackNatTrans f).app K) ((derivedPullbackNatTrans f).app L) _).symm.trans
     (congrArg (_ ≫ ·)
@@ -153,7 +153,7 @@ private lemma derivedPullbackCanonicalMonoidal_δ_model_kFlat
       (StacksDraft.KFlat.modulePullback f) (kFlat_pullbackComplex f)
       (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback f)
       (derivedPullbackKFlatIso f) hM
-  refine Functor.eq_comp_of_squares ?_ hls f₁ f₂ f₃ f₄ f₅ f₆
+  refine CategoryTheory.Functor.eq_comp_of_squares ?_ hls f₁ f₂ f₃ f₄ f₅ f₆
   exact @IsIso.mono_of_iso _ _ _ _ _ (Iso.isIso_hom
     (((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.sheaf).mapIso
         (@asIso _ _ _ _ _ (iso hK))).app _ ≪≫
@@ -183,7 +183,7 @@ theorem derivedPullbackCanonicalMonoidal_δ_model
           (SheafOfModules.{u} (structureSheafRing Y))).functor.obj K)
         ((Stacks.Injectives.grothendieckModelEquiv
           (SheafOfModules.{u} (structureSheafRing Y))).functor.obj L) =
-      Functor.transportBifunctorComparison
+      CategoryTheory.Functor.transportBifunctorComparison
         (Stacks.Injectives.grothendieckModelEquiv
           (SheafOfModules.{u} (structureSheafRing Y))).functor
         (Stacks.Injectives.grothendieckModelEquiv
@@ -192,7 +192,7 @@ theorem derivedPullbackCanonicalMonoidal_δ_model
         (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctorModelIso Y.sheaf)
         (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctorModelIso X.sheaf)
         (Stacks.Cohomology.DerivedProjectionFormula.pullbackTensorComparison f) K L := by
-  refine Functor.eq_transportBifunctorComparison _ _ _ _ _ _
+  refine CategoryTheory.Functor.eq_transportBifunctorComparison _ _ _ _ _ _
     (fun K L => @Functor.OplaxMonoidal.δ _ _
         (Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal Y.sheaf) _ _
         (Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal X.sheaf)

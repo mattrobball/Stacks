@@ -19,15 +19,17 @@ under.
 * `AlgebraicGeometry.Space.HasContainedChartLimits.siteContainsBaseChangeLimits`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Contained chart limits give the convention of tag 07SD.** If over every stage and every
 scheme-valued point of a cofiltered inverse system the diagram of affine fibre products has a
@@ -56,9 +58,10 @@ theorem HasContainedChartLimits.siteContainsBaseChangeLimits {I : Type u} [Categ
   obtain ⟨c', ⟨hc'⟩, hcont⟩ := h i ((BigAffineFppf.inclusion B S hS).obj Z) g
     (W ⋙ BigAffineFppf.inclusion B S hS) π b
     (fun k => (W.obj k).property) hpb
-  change c.pt.size < B.cutoff
-  rwa [show c.pt.size = c'.pt.size from Scheme.size_congr (hc.conePointUniqueUpToIso hc')]
+  change (AlgebraicGeometry.Scheme.size c.pt) < B.cutoff
+  rwa [show (AlgebraicGeometry.Scheme.size c.pt) = (AlgebraicGeometry.Scheme.size c'.pt) from Scheme.size_congr (hc.conePointUniqueUpToIso hc')]
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -93,7 +93,7 @@ section VanishingExcess
 variable (C : ChowSituation.{u}) (G : GysinSystem C) {Z X : Scheme.{u}} (sZ : Z ⟶ C.S)
   [LocallyOfFiniteType sZ] (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (i : Z ⟶ X)
   [IsClosedImmersion i] (hi : i ≫ sX = sZ) (𝒩 : VirtualNormalBundle i) (r : ℕ)
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
 
 /-- **A class satisfying the relation of Stacks 0FBK satisfies the formula over regular base
 changes.** Let `c ∈ A^r(Z ⟶ X)` satisfy `p^* ∘ c = ι_* ∘ j^* ∘ C` for a virtual normal sheaf `𝒩` of
@@ -133,9 +133,9 @@ private theorem isPullback_congr {𝒞 : Type*} [Category 𝒞] {P X Y W : 𝒞}
 /-- The comparison `Y ×_U V' ⟶ Y ×_P V` is an open immersion, a base change of `V' ⟶ V`. -/
 private theorem exists_isOpenImmersion_pullback_diagonal_coborder {Y Z : Scheme.{u}}
     (g : Y ⟶ Z) {V : Scheme.{u}}
-    (gV : V ⟶ pullback g g) :
-    ∃ a : pullback (pullback.diagonal g).liftCoborder
-        (pullback.fst (pullback.diagonal g).coborderRange.ι gV) ⟶ pullback (pullback.diagonal g) gV,
+    (gV : V ⟶ Limits.pullback g g) :
+    ∃ a : Limits.pullback (pullback.diagonal g).liftCoborder
+        (pullback.fst (pullback.diagonal g).coborderRange.ι gV) ⟶ Limits.pullback (pullback.diagonal g) gV,
       a ≫ pullback.fst _ _ = pullback.fst _ _ ∧
       a ≫ pullback.snd _ _ =
         pullback.snd _ _ ≫ pullback.snd (pullback.diagonal g).coborderRange.ι gV ∧
@@ -146,9 +146,9 @@ private theorem exists_isOpenImmersion_pullback_diagonal_coborder {Y Z : Scheme.
   have hcond : pullback.fst (pullback.diagonal g).coborderRange.ι gV ≫
       (pullback.diagonal g).coborderRange.ι =
         pullback.snd (pullback.diagonal g).coborderRange.ι gV ≫ gV := pullback.condition
-  let a : pullback (pullback.diagonal g).liftCoborder
+  let a : Limits.pullback (pullback.diagonal g).liftCoborder
         (pullback.fst (pullback.diagonal g).coborderRange.ι gV) ⟶
-      pullback (pullback.diagonal g) gV :=
+      Limits.pullback (pullback.diagonal g) gV :=
     pullback.lift (pullback.fst _ _)
       (pullback.snd _ _ ≫ pullback.snd (pullback.diagonal g).coborderRange.ι gV)
       (calc pullback.fst _ _ ≫ pullback.diagonal g
@@ -179,27 +179,27 @@ private theorem exists_isOpenImmersion_pullback_diagonal_coborder {Y Z : Scheme.
 
 /-- The two routes `V' ⟶ V ⟶ S` and `V' ⟶ U ⟶ S` from `V' = U ×_P V` agree. -/
 private theorem snd_coborder_comp_eq (C : ChowSituation.{u}) {Y Z : Scheme.{u}}
-    (sY : Y ⟶ C.S) (g : Y ⟶ Z) {V : Scheme.{u}} (gV : V ⟶ pullback g g) :
+    (sY : Y ⟶ C.S) (g : Y ⟶ Z) {V : Scheme.{u}} (gV : V ⟶ Limits.pullback g g) :
     pullback.snd (pullback.diagonal g).coborderRange.ι gV ≫ (gV ≫ (pullback.fst g g ≫ sY)) =
       pullback.fst (pullback.diagonal g).coborderRange.ι gV ≫
         ((pullback.diagonal g).coborderRange.ι ≫ (pullback.fst g g ≫ sY)) := by
   rw [← Category.assoc, ← pullback.condition, Category.assoc]
 
 variable (C : ChowSituation.{u}) {Y Z : Scheme.{u}} (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
-  (g : Y ⟶ Z) [Smooth g] {d : ℕ} (hd : RelativeDimension g d)
+  (g : Y ⟶ Z) [Smooth g] {d : ℕ} (hd : AlgebraicGeometry.RelativeDimension g d)
 
 
 /-- Purity of dimension passes from `V` to the open `V' = U ×_P V`. -/
 private theorem forall_deltaDimension_pullback_coborder_eq {V : Scheme.{u}}
-    (gV : V ⟶ pullback g g) [LocallyOfFiniteType gV] {n : ℤ}
+    (gV : V ⟶ Limits.pullback g g) [LocallyOfFiniteType gV] {n : ℤ}
     (hV : ∀ T : irreducibleComponents V, deltaDimension C (gV ≫ (pullback.fst g g ≫ sY))
       ⟨T, T.property.1, isClosed_of_mem_irreducibleComponents (T : Set V) T.property⟩ = n) :
     ∀ T : irreducibleComponents
-        (pullback (pullback.diagonal g).coborderRange.ι gV : Scheme.{u}),
+        (Limits.pullback (pullback.diagonal g).coborderRange.ι gV : Scheme.{u}),
       deltaDimension C (pullback.fst (pullback.diagonal g).coborderRange.ι gV ≫
           ((pullback.diagonal g).coborderRange.ι ≫ (pullback.fst g g ≫ sY)))
         ⟨T, T.property.1, isClosed_of_mem_irreducibleComponents
-          (T : Set (pullback (pullback.diagonal g).coborderRange.ι gV : Scheme.{u})) T.property⟩ =
+          (T : Set (Limits.pullback (pullback.diagonal g).coborderRange.ι gV : Scheme.{u})) T.property⟩ =
         n := fun T => by
   have h := deltaDimension_irreducibleComponents_of_isOpenImmersion C
     (gV ≫ (pullback.fst g g ≫ sY)) hV (pullback.snd (pullback.diagonal g).coborderRange.ι gV) T
@@ -207,7 +207,7 @@ private theorem forall_deltaDimension_pullback_coborder_eq {V : Scheme.{u}}
 
 /-- The dimension bound passes from `Y ×_P V` to the open `Y ×_U V'`. -/
 private theorem schemeDeltaDimension_pullback_liftCoborder_le {V : Scheme.{u}}
-    (gV : V ⟶ pullback g g) [LocallyOfFiniteType gV] {n : ℤ}
+    (gV : V ⟶ Limits.pullback g g) [LocallyOfFiniteType gV] {n : ℤ}
     (hZV : schemeDeltaDimension C (pullback.fst (pullback.diagonal g) gV ≫
       (pullback.diagonal g ≫ (pullback.fst g g ≫ sY))) ≤ ((n - d : ℤ) : EInt)) :
     schemeDeltaDimension C (pullback.fst (pullback.diagonal g).liftCoborder
@@ -236,7 +236,7 @@ private theorem schemeDeltaDimension_pullback_liftCoborder_le {V : Scheme.{u}}
 
 /-- The cap product of `Δ^!` follows from the formula for the closed factor over `V' = U ×_P V`. -/
 private theorem diagonalGysinClass_cap_eq_of_closedFactor_cap_eq {V : Scheme.{u}}
-    (gV : V ⟶ pullback g g) [LocallyOfFiniteType gV] {n : ℤ}
+    (gV : V ⟶ Limits.pullback g g) [LocallyOfFiniteType gV] {n : ℤ}
     (hdimV : schemeDeltaDimension C (gV ≫ (pullback.fst g g ≫ sY)) ≤ (n : EInt))
     (hform : (diagonalClosedFactorClass C sY g hd).cap
         (pullback.fst (pullback.diagonal g).coborderRange.ι gV) n
@@ -350,18 +350,18 @@ theorem diagonalGysinClass_capCohenMacaulayFormula_of_closedFactor {n : ℤ}
     simpa only [pullback.condition_assoc] using
       schemeDeltaDimension_pullback_liftCoborder_le C sY g gV
         (by simpa only [pullback.condition_assoc] using hZV)
-  have hCM' : ∀ ξ : (pullback (pullback.diagonal g).liftCoborder
+  have hCM' : ∀ ξ : (Limits.pullback (pullback.diagonal g).liftCoborder
         (pullback.fst (pullback.diagonal g).coborderRange.ι gV) : Scheme.{u}),
       relativeDimension C.dimensionFunction
           (pullback.fst (pullback.diagonal g).coborderRange.ι gV ≫
             ((pullback.diagonal g).coborderRange.ι ≫ (pullback.fst g g ≫ sY)))
           ((pullback.snd (pullback.diagonal g).liftCoborder
             (pullback.fst (pullback.diagonal g).coborderRange.ι gV)).base ξ) = n - d →
-      let : IsLocallyNoetherian (pullback (pullback.diagonal g).coborderRange.ι gV) :=
+      let : IsLocallyNoetherian (Limits.pullback (pullback.diagonal g).coborderRange.ι gV) :=
         LocallyOfFiniteType.isLocallyNoetherian
           (pullback.fst (pullback.diagonal g).coborderRange.ι gV ≫
             ((pullback.diagonal g).coborderRange.ι ≫ (pullback.fst g g ≫ sY)))
-      IsCohenMacaulayLocalRing ((pullback (pullback.diagonal g).coborderRange.ι gV).presheaf.stalk
+      IsCohenMacaulayLocalRing ((Limits.pullback (pullback.diagonal g).coborderRange.ι gV).presheaf.stalk
         ((pullback.snd (pullback.diagonal g).liftCoborder
           (pullback.fst (pullback.diagonal g).coborderRange.ι gV)).base ξ)) := by
     intro ξ hξ
@@ -381,7 +381,7 @@ theorem diagonalGysinClass_capCohenMacaulayFormula_of_closedFactor {n : ℤ}
       rintro x _ rfl hx
       exact hx
     have h := key _ _ hpt (hCM (a.base ξ) hrel)
-    let : IsLocallyNoetherian (pullback (pullback.diagonal g).coborderRange.ι gV) :=
+    let : IsLocallyNoetherian (Limits.pullback (pullback.diagonal g).coborderRange.ι gV) :=
       LocallyOfFiniteType.isLocallyNoetherian
         (pullback.fst (pullback.diagonal g).coborderRange.ι gV ≫
           ((pullback.diagonal g).coborderRange.ι ≫ (pullback.fst g g ≫ sY)))

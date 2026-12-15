@@ -54,13 +54,15 @@ The family of curves of a proper scheme `X` of dimension at most one over a fiel
 * [Stacks Project, Tag 0BY5](https://stacks.math.columbia.edu/tag/0BY5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
@@ -92,8 +94,8 @@ through `Curves^{prestable}` exactly when the singularities of `X` are at-worst-
 `dim(X) = 1` and `k = H⁰(X, 𝒪_X)`. -/
 @[stacks 0E6U "part (2)"]
 theorem factors_curvesPrestable_over_field_iff
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-    (X : Over (Spec (.of k))) [IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1)
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1)
     (U : BigFppfOver B integerBase hZ)
     (y : BigFppfOver B U.left.obj U.left.property ⥤ CurveFamily B hZ)
     (hy : y ⋙ curvesProjectionOver B hZ = Over.map U.hom)
@@ -101,9 +103,9 @@ theorem factors_curvesPrestable_over_field_iff
     (∃ z : BigFppfOver B U.left.obj U.left.property ⥤
         ObjectProperty.FullSubcategory (IsPrestableCurveFamily B hZ),
         z ⋙ ObjectProperty.ι (IsPrestableCurveFamily B hZ) = y) ↔
-      ((letI : X.left.Over (Spec (.of k)) := ⟨X.hom⟩;
+      ((letI : X.left.Over (AlgebraicGeometry.Spec (.of k)) := ⟨X.hom⟩;
         Stacks.Curves.HasAtWorstNodalSingularities k X.left) ∧
-        topologicalKrullDim X.left = 1 ∧ IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop)) :=
+        topologicalKrullDim X.left = 1 ∧ IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop)) :=
   ((factors_curvesPrestable_iff B hZ U y hy).trans
     ⟨fun h => CurveFamily.isPrestableCurveFamily_of_hom e.inv h,
       fun h => CurveFamily.isPrestableCurveFamily_of_hom e.hom h⟩).trans
@@ -175,8 +177,8 @@ theorem curvesPrestable_isOpenSubstack_and_factors_iff :
           ObjectProperty.FullSubcategory (IsPrestableCurveFamily B hZ),
           z ⋙ ObjectProperty.ι (IsPrestableCurveFamily B hZ) = y) ↔
         IsPrestableCurveFamily B hZ (y.obj (Over.mk (𝟙 U.left))))) ∧
-    (∀ (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-      (X : Over (Spec (.of k))) [IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1)
+    (∀ (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+      (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1)
       (U : BigFppfOver B integerBase hZ)
       (y : BigFppfOver B U.left.obj U.left.property ⥤ CurveFamily B hZ),
       y ⋙ curvesProjectionOver B hZ = Over.map U.hom →
@@ -184,13 +186,14 @@ theorem curvesPrestable_isOpenSubstack_and_factors_iff :
       ((∃ z : BigFppfOver B U.left.obj U.left.property ⥤
           ObjectProperty.FullSubcategory (IsPrestableCurveFamily B hZ),
           z ⋙ ObjectProperty.ι (IsPrestableCurveFamily B hZ) = y) ↔
-        ((letI : X.left.Over (Spec (.of k)) := ⟨X.hom⟩;
+        ((letI : X.left.Over (AlgebraicGeometry.Spec (.of k)) := ⟨X.hom⟩;
           Stacks.Curves.HasAtWorstNodalSingularities k X.left) ∧
           topologicalKrullDim X.left = 1 ∧
-          IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop)))) :=
+          IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop)))) :=
   ⟨curvesPrestable_isOpenSubstack B hZ, factors_curvesPrestable_iff B hZ,
     factors_curvesPrestable_over_field_iff B hZ⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

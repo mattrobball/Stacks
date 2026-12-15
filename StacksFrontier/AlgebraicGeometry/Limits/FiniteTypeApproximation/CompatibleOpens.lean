@@ -29,24 +29,26 @@ quasi-compact quasi-separated schemes.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe v w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {J : Type w} [Category.{v} J] (D : J ⥤ Scheme.{u})
+variable {J : Type w} [Category.{v} J] (D : J ⥤ AlgebraicGeometry.Scheme.{u})
 
 /-- The subdiagram of a diagram of schemes `D` cut out by a family of opens `V j ≤ D.obj j`
 which is compatible, i.e. satisfies `D.map f ⁻¹ᵁ V k = V j` for all `f : j ⟶ k`. -/
 @[reducible] noncomputable def compatibleOpensDiagram (V : ∀ j, (D.obj j).Opens)
-    (hV : ∀ ⦃j k : J⦄ (f : j ⟶ k), D.map f ⁻¹ᵁ V k = V j) : J ⥤ Scheme.{u} where
+    (hV : ∀ ⦃j k : J⦄ (f : j ⟶ k), D.map f ⁻¹ᵁ V k = V j) : J ⥤ AlgebraicGeometry.Scheme.{u} where
   obj j := V j
   map {_ _} f := (D.map f).resLE _ _ (hV f).ge
-  map_id j := by simp [← cancel_mono (Scheme.Opens.ι (V j))]
+  map_id j := by simp [← cancel_mono (AlgebraicGeometry.Scheme.Opens.ι (V j))]
   map_comp {_ _ l} f g := by
-    rw [← cancel_mono (Scheme.Opens.ι (V l)), Category.assoc,
-      Scheme.Hom.resLE_comp_resLE_assoc, Scheme.Hom.resLE_comp_ι, Scheme.Hom.resLE_comp_ι,
+    rw [← cancel_mono (AlgebraicGeometry.Scheme.Opens.ι (V l)), Category.assoc,
+      AlgebraicGeometry.Scheme.Hom.resLE_comp_resLE_assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι,
       Functor.map_comp]
 
 /-- A cone over a diagram of schemes `D` restricts to a cone over the subdiagram cut out by a
@@ -60,8 +62,8 @@ compatible family of opens `V`.  The vertex is any open `U` of the vertex of the
   π.app j := (c.π.app j).resLE _ _ (hU j).ge
   π.naturality {_ k} f := by
     refine (Category.id_comp _).trans ?_
-    rw [← cancel_mono (Scheme.Opens.ι (V k)), Category.assoc,
-      Scheme.Hom.resLE_comp_resLE_assoc, Scheme.Hom.resLE_comp_ι, Scheme.Hom.resLE_comp_ι,
+    rw [← cancel_mono (AlgebraicGeometry.Scheme.Opens.ι (V k)), Category.assoc,
+      AlgebraicGeometry.Scheme.Hom.resLE_comp_resLE_assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι,
       c.w f]
 
 variable {D}
@@ -79,13 +81,13 @@ lemma preimage_compatibleOpens_eq [IsCofiltered J] (s : Cone D) (a : ι) (j j' :
     s.π.app j ⁻¹ᵁ V a j = s.π.app j' ⁻¹ᵁ V a j' := by
   obtain ⟨k, f, g, -⟩ := IsCofilteredOrEmpty.cone_objs j j'
   have e (l : J) (h : k ⟶ l) : s.π.app k ⁻¹ᵁ V a k = s.π.app l ⁻¹ᵁ V a l := by
-    rw [← hV a h, ← Scheme.Hom.comp_preimage, s.w h]
+    rw [← hV a h, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, s.w h]
   rw [← e j f, e j' g]
 
 /-- Hom extensionality for a limiting restricted cone, phrased through `Scheme.Hom.resLE`. -/
 lemma hom_ext_resLE (d : ι)
     (hlim : IsLimit (compatibleOpensCone D c (V d) (hV d) (U d) (hU d)))
-    {Z : Scheme.{u}} (p q : Z ⟶ (U d).toScheme)
+    {Z : AlgebraicGeometry.Scheme.{u}} (p q : Z ⟶ (U d).toScheme)
     (h : ∀ j : J, p ≫ (c.π.app j).resLE (V d j) (U d) (hU d j).ge =
       q ≫ (c.π.app j).resLE (V d j) (U d) (hU d j).ge) :
     p = q :=
@@ -120,16 +122,16 @@ lemma hom_ext_of_le_compatibleOpens [IsCofiltered J] {s : Cone D} (d : ι)
     refine ⟨⟨_, ?_⟩, rfl⟩
     rw [← hU d j₀]
     change (c.π.app j₀).base (γ.base x) ∈ V d j₀
-    rw [← Scheme.Hom.comp_apply, hγ j₀, Scheme.Hom.comp_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hγ j₀, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact hWj x.property
   have hfac : ∀ (γ : W.toScheme ⟶ c.pt) (hγ : ∀ j, γ ≫ c.π.app j = W.ι ≫ s.π.app j),
-      IsOpenImmersion.lift (U d).ι γ (hrange γ hγ) ≫ (U d).ι = γ := fun _ _ ↦
-    IsOpenImmersion.lift_fac _ _ _
+      AlgebraicGeometry.IsOpenImmersion.lift (U d).ι γ (hrange γ hγ) ≫ (U d).ι = γ := fun _ _ ↦
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   rw [← hfac α hα, ← hfac β hβ]
   congr 1
   refine hom_ext_resLE hV hU d hlim _ _ fun j ↦ ?_
-  rw [← cancel_mono (Scheme.Opens.ι (V d j))]
-  simp only [Category.assoc, Scheme.Hom.resLE_comp_ι]
+  rw [← cancel_mono (AlgebraicGeometry.Scheme.Opens.ι (V d j))]
+  simp only [Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
   rw [← Category.assoc, ← Category.assoc, hfac α hα, hfac β hβ, hα j, hβ j]
 
 include hU in
@@ -148,15 +150,15 @@ noncomputable def isLimitOfCompatibleOpensCover [IsCofiltered J]
     preimage_compatibleOpens_eq hV s a j j₀
   have hTcover : IsOpenCover fun a ↦ s.π.app j₀ ⁻¹ᵁ V a j₀ :=
     IsOpenCover.mk (by
-      rw [← Scheme.Hom.preimage_iSup, hcover.iSup_eq_top, Scheme.Hom.preimage_top])
+      rw [← AlgebraicGeometry.Scheme.Hom.preimage_iSup, hcover.iSup_eq_top, AlgebraicGeometry.Scheme.Hom.preimage_top])
   choose g hg using fun a : ι ↦ exists_hom_comp_resLE_eq hV hU a (hlim a) s _ (hT a)
   -- the morphism `s.π.app j₀ ⁻¹ᵁ V a j₀ ⟶ c.pt` supplied by the `a`-th limit
   obtain ⟨φ, hφ⟩ : ∃ φ : ∀ a : ι, (s.π.app j₀ ⁻¹ᵁ V a j₀ : s.pt.Opens).toScheme ⟶ c.pt,
       ∀ (a : ι) (j : J), φ a ≫ c.π.app j =
         (s.π.app j₀ ⁻¹ᵁ V a j₀ : s.pt.Opens).ι ≫ s.π.app j := by
     refine ⟨fun a ↦ g a ≫ (U a).ι, fun a j ↦ ?_⟩
-    rw [Category.assoc, ← Scheme.Hom.resLE_comp_ι (c.π.app j) (hU a j).ge, ← Category.assoc,
-      hg a j, Scheme.Hom.resLE_comp_ι]
+    rw [Category.assoc, ← AlgebraicGeometry.Scheme.Hom.resLE_comp_ι (c.π.app j) (hU a j).ge, ← Category.assoc,
+      hg a j, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
   -- the `φ a` agree on the overlaps, hence glue
   have hglue : ∀ a b : ι,
       pullback.fst (s.π.app j₀ ⁻¹ᵁ V a j₀ : s.pt.Opens).ι
@@ -165,24 +167,24 @@ noncomputable def isLimitOfCompatibleOpensCover [IsCofiltered J]
           (s.π.app j₀ ⁻¹ᵁ V b j₀ : s.pt.Opens).ι ≫ φ b := by
     intro a b
     obtain ⟨d, hd⟩ := hinf a b
-    rw [← cancel_epi (isPullback_opens_inf (s.π.app j₀ ⁻¹ᵁ V a j₀)
+    rw [← cancel_epi (AlgebraicGeometry.isPullback_opens_inf (s.π.app j₀ ⁻¹ᵁ V a j₀)
       (s.π.app j₀ ⁻¹ᵁ V b j₀)).isoPullback.hom, ← Category.assoc, ← Category.assoc,
       IsPullback.isoPullback_hom_fst, IsPullback.isoPullback_hom_snd]
     refine hom_ext_of_le_compatibleOpens hV hU d (hlim d) (j₁ := j₀) ?_ _ _ ?_ ?_
-    · rw [hd j₀, Scheme.Hom.preimage_inf]
+    · rw [hd j₀, AlgebraicGeometry.Scheme.Hom.preimage_inf]
     · intro j
       rw [Category.assoc, hφ a, ← Category.assoc]
       congr 1
-      exact Scheme.homOfLE_ι _ _
+      exact AlgebraicGeometry.Scheme.homOfLE_ι _ _
     · intro j
       rw [Category.assoc, hφ b, ← Category.assoc]
       congr 1
-      exact Scheme.homOfLE_ι _ _
+      exact AlgebraicGeometry.Scheme.homOfLE_ι _ _
   obtain ⟨Θ, hΘ⟩ : ∃ Θ : s.pt ⟶ c.pt, ∀ a : ι,
       (s.π.app j₀ ⁻¹ᵁ V a j₀ : s.pt.Opens).ι ≫ Θ = φ a :=
     ⟨(s.pt.openCoverOfIsOpenCover _ hTcover).glueMorphisms (fun a ↦ φ a) hglue,
       fun a ↦ (s.pt.openCoverOfIsOpenCover _ hTcover).ι_glueMorphisms (fun a ↦ φ a) hglue a⟩
-  have hext : ∀ {Z : Scheme.{u}} (f₁ f₂ : s.pt ⟶ Z),
+  have hext : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (f₁ f₂ : s.pt ⟶ Z),
       (∀ a : ι, (s.π.app j₀ ⁻¹ᵁ V a j₀ : s.pt.Opens).ι ≫ f₁ =
         (s.π.app j₀ ⁻¹ᵁ V a j₀ : s.pt.Opens).ι ≫ f₂) → f₁ = f₂ := fun f₁ f₂ h ↦
     (s.pt.openCoverOfIsOpenCover _ hTcover).hom_ext f₁ f₂ fun a ↦ h a
@@ -198,3 +200,4 @@ noncomputable def isLimitOfCompatibleOpensCover [IsCofiltered J]
 end Cover
 
 end AlgebraicGeometry
+end Stacks

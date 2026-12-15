@@ -23,7 +23,9 @@ intersection graph is at most its genus.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 /-- The components meeting a given component: the neighbours of a vertex of the
 intersection graph. -/
@@ -437,3 +439,4 @@ public lemma one_sub_componentCount_add_edgeCount_le_genus_of_isMinimal
   exact_mod_cast hcastMain
 
 end AlgebraicGeometry.NumericalType
+end Stacks

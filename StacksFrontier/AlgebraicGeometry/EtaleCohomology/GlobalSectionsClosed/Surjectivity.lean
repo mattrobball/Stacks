@@ -365,7 +365,7 @@ end Stacks.EtaleCohomology
 
 namespace Stacks.EtaleCohomology
 variable {X Z : Scheme.{u}} (i : Z ⟶ X)
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open CategoryTheory.GrothendieckTopology.Plus
 open TopologicalSpace
 

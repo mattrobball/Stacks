@@ -101,9 +101,10 @@ is proved object by object.
 * [Stacks Project, Tag 03EE](https://stacks.math.columbia.edu/tag/03EE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CartesianMonoidalCategory MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.Limits CartesianMonoidalCategory MonoidalCategory
   Opposite
 
 universe u
@@ -797,3 +798,4 @@ end Naturality
 end CategoryTheory.SemiRepresentable
 
 end
+end Stacks

@@ -83,7 +83,7 @@ open Stacks.NaiveCotangentAffineStalkLegs
 open Stacks.NaiveCotangentStalkBaseChange
 open Stacks.NaiveCotangentTowerStalk
 open Stacks.RelativeDifferentialStalk (algebraStalk)
-open AlgebraicGeometry.SheafOfModules (stalkFunctor)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (stalkFunctor)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Sites.Conormal (stalkIsScalarTowerSquareTarget)
 
@@ -100,16 +100,16 @@ section StalkwiseMono
 variable {X : TopCat.{u}}
   (𝒪 : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u})
 
-private theorem mono_map_iff_of_natIso {C : Type*} [Category* C] {D : Type*} [Category* D]
+private theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.mono_map_iff_of_natIso {C : Type*} [Category* C] {D : Type*} [Category* D]
     {F G : C ⥤ D} (α : F ≅ G) {A B : C} (h : A ⟶ B) : Mono (F.map h) ↔ Mono (G.map h) := by
   rw [← mono_comp_iff_of_mono (f := α.hom.app B) (g := F.map h), α.hom.naturality,
     mono_comp_iff_of_isIso]
 
 /-- **Monomorphy is stalkwise, over the stalk ring.**  A morphism of sheaves of `𝒪`-modules is a
 monomorphism if and only if every induced map of stalks is. -/
-theorem mono_iff_forall_mono_stalkFunctor_map {M N : _root_.SheafOfModules.{u} 𝒪} (g : M ⟶ N) :
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.mono_iff_forall_mono_stalkFunctor_map {M N : _root_.SheafOfModules.{u} 𝒪} (g : M ⟶ N) :
     Mono g ↔ ∀ x : X, Mono ((stalkFunctor 𝒪 x).map g) := by
-  rw [mono_iff_injective_stalkMap]
+  rw [Stacks.AlgebraicGeometry.SheafOfModules.mono_iff_injective_stalkMap]
   exact forall_congr' fun x => (ModuleCat.mono_iff_injective _).symm
 
 /-- The map induced in degree `i` on cohomology by a morphism of cochain complexes of sheaves of
@@ -118,13 +118,13 @@ degree `i` on cohomology by the corresponding morphism of complexes of stalks is
 
 The stalk functor is exact, so it commutes with cohomology; monomorphy is then detected on
 stalks. -/
-theorem mono_homologyMap_iff_forall_stalk
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.mono_homologyMap_iff_forall_stalk
     {K L : CochainComplex (_root_.SheafOfModules.{u} 𝒪) ℤ} (f : K ⟶ L) (i : ℤ) :
     Mono (HomologicalComplex.homologyMap f i) ↔ ∀ x : X,
       Mono (HomologicalComplex.homologyMap
         (((stalkFunctor 𝒪 x).mapHomologicalComplex (ComplexShape.up ℤ)).map f) i) := by
-  rw [mono_iff_forall_mono_stalkFunctor_map]
-  exact forall_congr' fun x => (mono_map_iff_of_natIso
+  rw [Stacks.AlgebraicGeometry.SheafOfModules.mono_iff_forall_mono_stalkFunctor_map]
+  exact forall_congr' fun x => (Stacks.AlgebraicGeometry.SheafOfModules.mono_map_iff_of_natIso
     (ShortComplex.homologyFunctorIso (stalkFunctor 𝒪 x))
     ((HomologicalComplex.shortComplexFunctor _ (ComplexShape.up ℤ) i).map f)).symm
 
@@ -138,7 +138,7 @@ namespace Stacks.SheafOfModules
 
 section Space
 
-attribute [local instance 1] Sheaf.hasWeakSheafifyCommRingCat
+attribute [local instance 1] CategoryTheory.Sheaf.hasWeakSheafifyCommRingCat
 
 variable {T : TopCat.{u}}
   (A B C : CategoryTheory.Sheaf (Opens.grothendieckTopology T) CommRingCat.{u})

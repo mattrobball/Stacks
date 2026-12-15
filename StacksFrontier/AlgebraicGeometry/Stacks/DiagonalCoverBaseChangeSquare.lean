@@ -80,15 +80,17 @@ whose tags are on the absolute forms `CategoryTheory.Limits.CategoricalPullback.
 * [Stacks Project, Tag 06TZ](https://stacks.math.columbia.edu/tag/06TZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {𝒳 𝒴 𝒴' : AlgebraicStacks.{u, w} B S hS}
 
 /-- The first projection `pr₁ : 𝒳 ×_𝒴 𝒳 ⟶ 𝒳`, read in the 2-category of categories fibred in
@@ -96,7 +98,7 @@ groupoids over the big fppf site of `S`: the first leg of the cospan of which `r
 change. -/
 noncomputable abbrev diagonalProdFst (f : 𝒳 ⟶ 𝒴) :
     twoFibreProduct B S hS 𝒴.val 𝒳.val 𝒳.val f.hom.hom f.hom.hom ⟶ 𝒳.val :=
-  (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom f.hom).fst
+  (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom f.hom).fst
 
 /-- The first projection `pr₁ : 𝒰 ×_{𝒴'} 𝒰 ⟶ 𝒰` of the self-product of the base change over
 `𝒴'`, read in the 2-category of categories fibred in groupoids. -/
@@ -107,7 +109,7 @@ noncomputable abbrev diagonalSelfProdFst (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴
         (twoFibreProductSquareAlgebraicStacks B S hS f g).snd.hom.hom
         (twoFibreProductSquareAlgebraicStacks B S hS f g).snd.hom.hom ⟶
       (twoFibreProductAlgebraicStack B S hS f g).val :=
-  (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+  (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
     (twoFibreProductSquareAlgebraicStacks B S hS f g).snd.hom
     (twoFibreProductSquareAlgebraicStacks B S hS f g).snd.hom).fst
 
@@ -120,15 +122,15 @@ noncomputable def diagonalCoverMor (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴) :
         (twoFibreProductAlgebraicStack B S hS f g).val
         (twoFibreProductSquareAlgebraicStacks B S hS f g).snd.hom.hom
         (twoFibreProductSquareAlgebraicStacks B S hS f g).snd.hom.hom ⟶
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (diagonalProdFst B S hS f)
         (twoFibreProductSquareAlgebraicStacks B S hS f g).fst.hom).pt :=
   Bicategory.InducedBicategory.mkHom
-    { toFunctor := TwoFibreProductOver.coverComparison
+    { toFunctor := CategoryTheory.TwoFibreProductOver.coverComparison
         (p𝒳 := 𝒳.val.val.p) (p𝒱 := 𝒴'.val.val.p) (p𝒴 := 𝒴.val.val.p)
         (h := f.hom.hom.toFunctor) (s := g.hom.hom.toFunctor)
-        (CatFiberedInGroupoids.homFunctor_comp_p g.hom)
-      w := TwoFibreProductOver.coverComparison_comp_structureFunctor .. }
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom)
+      w := CategoryTheory.TwoFibreProductOver.coverComparison_comp_structureFunctor .. }
 
 /-- **The square exhibiting `r × r` as a base change of `r`.** With `𝒰 = 𝒳 ×_{f, 𝒴, g} 𝒴'` and
 `r : 𝒰 ⟶ 𝒳` its first projection, this is the 2-commutative square whose apex is
@@ -139,7 +141,7 @@ The filler is the filler of the canonical square of that cospan read through
 `AlgebraicGeometry.Stack.diagonalCoverMor`, so that the two legs it compares are definitionally
 the composites of the comparison with the legs of the canonical square. -/
 noncomputable def diagonalCoverSquare (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴) :
-    Bicategory.TwoCommSq (diagonalProdFst B S hS f)
+    CategoryTheory.Bicategory.TwoCommSq (diagonalProdFst B S hS f)
       (twoFibreProductSquareAlgebraicStacks B S hS f g).fst.hom where
   pt := twoFibreProduct B S hS 𝒴'.val
     (twoFibreProductAlgebraicStack B S hS f g).val
@@ -149,7 +151,7 @@ noncomputable def diagonalCoverSquare (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴) :
   fst := diagonalMapDiag B S hS f g
   snd := diagonalSelfProdFst B S hS f g
   iso := Bicategory.whiskerLeftIso (diagonalCoverMor B S hS f g)
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
       (diagonalProdFst B S hS f)
       (twoFibreProductSquareAlgebraicStacks B S hS f g).fst.hom).iso
 
@@ -157,8 +159,8 @@ noncomputable def diagonalCoverSquare (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴) :
 comparison 2-cells are identities, by
 `CategoryTheory.TwoFibreProductOver.coverComparison_comp_fst` and `_comp_snd`. -/
 noncomputable def diagonalCoverPreHom (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴) :
-    Bicategory.TwoCommSq.PreHom (diagonalCoverSquare B S hS f g)
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    CategoryTheory.Bicategory.TwoCommSq.PreHom (diagonalCoverSquare B S hS f g)
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (diagonalProdFst B S hS f)
         (twoFibreProductSquareAlgebraicStacks B S hS f g).fst.hom) where
   hom := diagonalCoverMor B S hS f g
@@ -173,7 +175,7 @@ noncomputable def diagonalCoverPreHom (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴) :
           𝟙 _ =
       (diagonalProdFst B S hS f).hom.toFunctor.map (𝟙 _) ≫ 𝟙 _ ≫
         (diagonalCoverSquare B S hS f g).iso.hom.hom.toNatTrans.app P
-    exact CatFiberedInGroupoids.map_id_comp_id_eq
+    exact CategoryTheory.CatFiberedInGroupoids.map_id_comp_id_eq
       (diagonalProdFst B S hS f).hom.toFunctor
       (twoFibreProductSquareAlgebraicStacks B S hS f g).fst.hom.hom.toFunctor
       ((diagonalCoverSquare B S hS f g).iso.hom.hom.toNatTrans.app P)
@@ -184,18 +186,19 @@ canonical square of that cospan is one unconditionally, the pre-morphism into it
 comparison of `CategoryTheory.TwoFibreProductOver.coverComparison`, and that comparison is an
 equivalence of categories. -/
 noncomputable def isTwoFibreProduct_diagonalCoverSquare (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴) :
-    Bicategory.IsTwoFibreProduct (diagonalCoverSquare B S hS f g) :=
-  Bicategory.isTwoFibreProduct_of_isEquivalence_to
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    CategoryTheory.Bicategory.IsTwoFibreProduct (diagonalCoverSquare B S hS f g) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       (diagonalProdFst B S hS f)
       (twoFibreProductSquareAlgebraicStacks B S hS f g).fst.hom)
     (diagonalCoverPreHom B S hS f g)
-    (TwoFibreProductOver.isEquivalence_coverComparison
+    (CategoryTheory.TwoFibreProductOver.isEquivalence_coverComparison
       (p𝒳 := 𝒳.val.val.p) (p𝒱 := 𝒴'.val.val.p) (p𝒴 := 𝒴.val.val.p)
       (h := f.hom.hom.toFunctor) (s := g.hom.hom.toFunctor)
-      (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p g.hom))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom))
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -166,8 +166,8 @@ theorem isFiniteType_glue {ι : Type u} (W : ι → X.Opens) (N : ι → F.Submo
 /-- **The glue of coherent pieces over a covering family is coherent.** -/
 theorem isCoherent_glue {ι : Type u} (W : ι → X.Opens) (N : ι → F.Submodule)
     (hagree : Agree W N) (hcov : iSup W = ⊤)
-    (h : ∀ i, (restrictTo (W i).ι (N i)).toSheafOfModules.IsCoherent) :
-    ((glue W N).toSheafOfModules).IsCoherent :=
+    (h : ∀ i, (Root.SheafOfModules.IsCoherent (restrictTo (W i).ι (N i)).toSheafOfModules)) :
+    (Root.SheafOfModules.IsCoherent ((glue W N).toSheafOfModules)) :=
   isCoherent_toSheafOfModules_of_restrict (glue W N) W hcov fun i =>
     restrictTo_glue_of_le W N hagree i ▸ h i
 

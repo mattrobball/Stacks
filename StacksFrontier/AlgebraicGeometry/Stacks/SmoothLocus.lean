@@ -109,15 +109,17 @@ has exactly the objects carried into the smooth locus of `f`.
 * [Stacks Project, Tag 0DZR](https://stacks.math.columbia.edu/tag/0DZR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -162,7 +164,7 @@ theorem AlgebraicStacks.isSmooth_of_twoIso {𝒳 𝒴 : AlgebraicStacks.{u, w} B
     {f g : 𝒳 ⟶ 𝒴} (e : f ≅ g) (hf : AlgebraicStacks.IsSmooth B S hS f) :
     AlgebraicStacks.IsSmooth B S hS g :=
   hasPropertyOnSomeSmoothDiagram_of_twoIso B S hS (fun _ _ h => Space.IsSmooth B S hS h)
-    (Bicategory.InducedBicategory.isoHom e) hf
+    (CategoryTheory.Bicategory.InducedBicategory.isoHom e) hf
 
 /-- **The inverse image of an open substack along a 1-morphism of algebraic stacks over `S`.**
 For `g : 𝒳' ⟶ 𝒳` and an open substack `W` of `𝒳`, the objects of `𝒳'` carried by `g` into `W`
@@ -184,12 +186,12 @@ theorem exists_openSubstack_comap
             (fullSubcategoryInclusion 𝒳' W'.property W'.isAlgebraic ≫ q) := by
   have := W.strictlyFull
   set j := fullSubcategoryInclusion 𝒳 W.property W.isAlgebraic
-  set Qc := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom j.hom
-  have hQc : Bicategory.IsTwoFibreProduct Qc :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  set Qc := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom j.hom
+  have hQc : CategoryTheory.Bicategory.IsTwoFibreProduct Qc :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       g.hom j.hom
   set Q := twoFibreProductSquareAlgebraicStacks B S hS g j
-  have hQ : Bicategory.IsTwoFibreProduct Q :=
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS g j
   have hrepr : IsRepresentableByAlgebraicSpaces B S hS Qc.fst.hom :=
     isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS _ _ _ j.hom g.hom Qc hQc
@@ -201,7 +203,7 @@ theorem exists_openSubstack_comap
     ⟨hrepr, fun U y hy F hF he =>
       Space.isImmersion_of_isOpenImmersion B S hS (hoi U y hy F hF he)⟩
   have hPalg := AlgebraicStacks.isAlgebraicStack_essImage Q.fst himm
-  refine ⟨⟨(CatFiberedInGroupoids.homFunctor Q.fst.hom).essImage, inferInstance, hPalg,
+  refine ⟨⟨(CategoryTheory.CatFiberedInGroupoids.homFunctor Q.fst.hom).essImage, inferInstance, hPalg,
     AlgebraicStacks.isOpenImmersion_essImageInclusion Q.fst ⟨hrepr, hoi⟩ himm hPalg⟩,
     fun x => ?_, ?_⟩
   · constructor
@@ -220,17 +222,17 @@ theorem exists_openSubstack_comap
     intro 𝒵 q hq
     exact hasPropertyOnSomeSmoothDiagram_of_isEquivalence B S hS
       (fun _ _ h => Space.IsSmooth B S hS h) _ _ e.hom he
-      (Bicategory.InducedBicategory.isoHom
+      (CategoryTheory.Bicategory.InducedBicategory.isoHom
         (Bicategory.whiskerRightIso θ.symm q ≪≫
           Bicategory.associator e (fullSubcategoryInclusion 𝒳'
-            (CatFiberedInGroupoids.homFunctor Q.fst.hom).essImage hPalg) q)) hq
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor Q.fst.hom).essImage hPalg) q)) hq
 
 /-- The projection to the source of a 2-fibre product is smooth when the other leg is. -/
 private theorem isSmooth_snd_of_isTwoFibreProduct
     {𝒳 𝒴 𝒴' : AlgebraicStacks.{u, w} B S hS} {f : 𝒳 ⟶ 𝒴} {g : 𝒴' ⟶ 𝒴}
-    {P : Bicategory.TwoCommSq g f} (hP : Bicategory.IsTwoFibreProduct P)
+    {P : CategoryTheory.Bicategory.TwoCommSq g f} (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hg : AlgebraicStacks.IsSmooth B S hS g) : AlgebraicStacks.IsSmooth B S hS P.snd :=
-  AlgebraicStacks.isSmooth_baseChange B S hS g f P.swap (Bicategory.isTwoFibreProduct_swap hP) hg
+  AlgebraicStacks.isSmooth_baseChange B S hS g f P.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) hg
 
 /-- **The inverse image of an open substack along a smooth 1-morphism carries the composite
 smoothly.** For `g : 𝒳' ⟶ 𝒳` smooth and `f : 𝒳 ⟶ 𝒴` smooth on an open substack `W` of `𝒳`, the
@@ -249,7 +251,7 @@ theorem exists_openSubstack_comap_isSmooth_comp
         (fullSubcategoryInclusion 𝒳' W'.property W'.isAlgebraic ≫ g ≫ f) := by
   set j := fullSubcategoryInclusion 𝒳 W.property W.isAlgebraic
   set Q := twoFibreProductSquareAlgebraicStacks B S hS g j
-  have hQ : Bicategory.IsTwoFibreProduct Q :=
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS g j
   obtain ⟨W', hprop, htransfer⟩ := exists_openSubstack_comap B S hS g W
   refine ⟨W', hprop, htransfer (g ≫ f) ?_⟩
@@ -291,19 +293,19 @@ down and equally free of hypotheses. The reverse inclusion is
 `AlgebraicGeometry.Stack.isSmoothLocus_baseChange_apply_of_isFlat`. -/
 theorem isSmoothLocus_baseChange_apply
     {𝒳 𝒴 𝒴' : AlgebraicStacks.{u, w} B S hS} {f : 𝒳 ⟶ 𝒴} {g : 𝒴' ⟶ 𝒴}
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     {W : OpenSubstack 𝒳} {W' : OpenSubstack P.pt}
     (hW : IsSmoothLocus B S hS f W) (hW' : IsSmoothLocus B S hS P.fst W')
     {x : P.pt.val.val.obj} (hx : W.property (P.snd.hom.hom.toFunctor.obj x)) :
     W'.property x := by
   set j := fullSubcategoryInclusion 𝒳 W.property W.isAlgebraic
   set R := twoFibreProductSquareAlgebraicStacks B S hS P.snd j
-  have hR : Bicategory.IsTwoFibreProduct R :=
+  have hR : CategoryTheory.Bicategory.IsTwoFibreProduct R :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS P.snd j
   obtain ⟨V, hprop, htransfer⟩ := exists_openSubstack_comap B S hS P.snd W
   refine hW'.2 V (htransfer P.fst ?_) x ((hprop x).2 hx)
   exact AlgebraicStacks.isSmooth_baseChange B S hS (j ≫ f) g (P.pasteSnd R)
-    (Bicategory.isTwoFibreProduct_pasteSnd P hP R hR) hW.1
+    (CategoryTheory.Bicategory.isTwoFibreProduct_pasteSnd P hP R hR) hW.1
 
 /-- **An open immersion of algebraic stacks is smooth.** -/
 theorem AlgebraicStacks.isSmooth_of_isOpenImmersion {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
@@ -321,7 +323,7 @@ noncomputable def OpenSubstack.factor {𝒱 𝒳 : AlgebraicStacks.{u, w} B S hS
     (g : 𝒱 ⟶ 𝒳) (hg : ∀ x, W.property (g.hom.hom.toFunctor.obj x)) :
     𝒱 ⟶ W.toAlgebraicStack :=
   Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
-    { toFunctor := W.property.lift (CatFiberedInGroupoids.homFunctor g.hom) hg
+    { toFunctor := W.property.lift (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) hg
       w := g.hom.hom.w })
 
 /-- The factorization through an open substack composed with its inclusion is the original
@@ -467,19 +469,19 @@ equivalence (**Stacks 003Z**), and a square receiving an equivalence into a 2-fi
 2-fibre product. -/
 noncomputable def isTwoFibreProduct_of_isTwoFibreProduct_paste
     {𝒳 𝒴 𝒵 𝒯 : AlgebraicStacks.{u, w} B S hS} {f : 𝒳 ⟶ 𝒵} {g : 𝒴 ⟶ 𝒵} {k : 𝒯 ⟶ 𝒴}
-    {Q : Bicategory.TwoCommSq f g} (hQ : Bicategory.IsTwoFibreProduct Q)
-    (T : Bicategory.TwoCommSq Q.snd k) (hQT : Bicategory.IsTwoFibreProduct (Q.paste T)) :
-    Bicategory.IsTwoFibreProduct T := by
+    {Q : CategoryTheory.Bicategory.TwoCommSq f g} (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
+    (T : CategoryTheory.Bicategory.TwoCommSq Q.snd k) (hQT : CategoryTheory.Bicategory.IsTwoFibreProduct (Q.paste T)) :
+    CategoryTheory.Bicategory.IsTwoFibreProduct T := by
   let C := twoFibreProductSquareAlgebraicStacks B S hS Q.snd k
-  have hC : Bicategory.IsTwoFibreProduct C :=
+  have hC : CategoryTheory.Bicategory.IsTwoFibreProduct C :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS Q.snd k
-  let ρ : Bicategory.TwoCommSq.PreHom T C := Quotient.out (hC.from T)
+  let ρ : CategoryTheory.Bicategory.TwoCommSq.PreHom T C := Quotient.out (hC.from T)
   have hρ : ρ.hom.hom.hom.toFunctor.IsEquivalence :=
     isEquivalence_of_isTwoFibreProductAlgebraicStacks B S hS hQT
-      (Bicategory.isTwoFibreProduct_paste hQ hC) (ρ.paste Q)
-  exact Bicategory.isTwoFibreProduct_of_underlying
-    (Bicategory.isTwoFibreProduct_of_isEquivalence_to
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.Bicategory.isTwoFibreProduct_paste hQ hC) (ρ.paste Q)
+  exact CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying
+    (CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         Q.snd.hom k.hom) ρ.underlying hρ)
 
 /-- Two 2-isomorphic 1-morphisms of algebraic stacks induce the same map on points. -/
@@ -617,7 +619,7 @@ theorem range_pointsMap_subset_maximalSmoothOpen {U V : (BigFppfOver B S hS)ᵒ�
 smooth chart of the source composed with it is a smooth chart of the target, over which the
 identity of the chart's algebraic space witnesses the existential test of **Stacks 06FM**. -/
 theorem AlgebraicStacks.isSmooth_of_isEquivalence {𝒦 𝒲 : AlgebraicStacks.{u, w} B S hS}
-    (e : 𝒦 ⟶ 𝒲) (he : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor e.hom)) :
+    (e : 𝒦 ⟶ 𝒲) (he : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom)) :
     AlgebraicStacks.IsSmooth B S hS e := by
   obtain ⟨G, hG, a, hasm, hasu⟩ :=
     exists_isAlgebraicSpace_smooth_surjectiveOnObjects_presentation.{u, w} B S hS 𝒦.property
@@ -632,16 +634,16 @@ theorem AlgebraicStacks.isSmooth_of_isEquivalence {𝒦 𝒲 : AlgebraicStacks.{
 003Z**), which is smooth, and `φ` is 2-isomorphic to `φ ≫ e` followed by it. -/
 theorem AlgebraicStacks.isSmooth_of_comp_isEquivalence {𝒜 𝒦 𝒲 : AlgebraicStacks.{u, w} B S hS}
     (φ : 𝒜 ⟶ 𝒦) (e : 𝒦 ⟶ 𝒲)
-    (he : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor e.hom))
+    (he : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom))
     (hφe : AlgebraicStacks.IsSmooth B S hS (φ ≫ e)) : AlgebraicStacks.IsSmooth B S hS φ := by
   obtain ⟨F, hF, η, ε, hη, hε⟩ :=
-    Functor.IsFiberedInGroupoids.isEquivalence_over 𝒦.val.val.p 𝒲.val.val.p
+    CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_over 𝒦.val.val.p 𝒲.val.val.p
       𝒦.val.isFiberedInGroupoids 𝒲.val.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor e.hom) (CatFiberedInGroupoids.homFunctor_comp_p e.hom) he
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p e.hom) he
   let j : 𝒲 ⟶ 𝒦 :=
     Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom ⟨F, hF⟩)
-  have hj : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor j.hom) :=
-    (CategoryTheory.Equivalence.mk (CatFiberedInGroupoids.homFunctor e.hom) F η.symm
+  have hj : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor j.hom) :=
+    (CategoryTheory.Equivalence.mk (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom) F η.symm
       ε).isEquivalence_inverse
   have hej : e ≫ j ≅ 𝟙 𝒦 :=
     Bicategory.InducedBicategory.isoMk (Bicategory.InducedBicategory.isoMk
@@ -687,7 +689,7 @@ theorem isSmooth_maximalSmoothOpenInclusion_comp :
     (Space.isSmooth_maximalSmoothOpen B S hS hU hV h)
 
 variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} {f : 𝒳 ⟶ 𝒴}
-  {bb : algebraicSpaceStack.{u, w} B S hS V hV ⟶ 𝒴} {Q : Bicategory.TwoCommSq bb f}
+  {bb : algebraicSpaceStack.{u, w} B S hS V hV ⟶ 𝒴} {Q : CategoryTheory.Bicategory.TwoCommSq bb f}
   (cc : algebraicSpaceStack.{u, w} B S hS U hU ⟶ Q.pt)
   (e : algebraicSpaceStackMap.{u, w} B S hS hU hV h ≅ cc ≫ Q.fst)
 
@@ -720,8 +722,8 @@ end Chart
 private theorem isSmooth_chartSmoothPart {U V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hU : IsAlgebraicSpace B S hS U) (hV : IsAlgebraicSpace B S hS V) (h : U ⟶ V)
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} {f : 𝒳 ⟶ 𝒴}
-    {bb : algebraicSpaceStack.{u, w} B S hS V hV ⟶ 𝒴} {Q : Bicategory.TwoCommSq bb f}
-    (hQ : Bicategory.IsTwoFibreProduct Q) (cc : algebraicSpaceStack.{u, w} B S hS U hU ⟶ Q.pt)
+    {bb : algebraicSpaceStack.{u, w} B S hS V hV ⟶ 𝒴} {Q : CategoryTheory.Bicategory.TwoCommSq bb f}
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q) (cc : algebraicSpaceStack.{u, w} B S hS U hU ⟶ Q.pt)
     (hbbsm : AlgebraicStacks.IsSmooth B S hS bb) (hccsm : AlgebraicStacks.IsSmooth B S hS cc) :
     AlgebraicStacks.IsSmooth B S hS (chartSmoothPart B S hS hU hV h cc) :=
   AlgebraicStacks.isSmooth_comp B S hS _ _
@@ -744,10 +746,10 @@ the point being lifted to the inverse image by **Stacks 04XH** twice. -/
 theorem mem_range_maximalSmoothOpenInclusion {U V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hU : IsAlgebraicSpace B S hS U) (hV : IsAlgebraicSpace B S hS V) (h : U ⟶ V)
     {𝒳 𝒴 𝒱 : AlgebraicStacks.{u, w} B S hS} {f : 𝒳 ⟶ 𝒴} {bb : 𝒱 ⟶ 𝒴}
-    {Q : Bicategory.TwoCommSq bb f} (hQ : Bicategory.IsTwoFibreProduct Q)
+    {Q : CategoryTheory.Bicategory.TwoCommSq bb f} (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (cc : algebraicSpaceStack.{u, w} B S hS U hU ⟶ Q.pt)
     (iV : algebraicSpaceStack.{u, w} B S hS V hV ⟶ 𝒱)
-    (hiV : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor iV.hom))
+    (hiV : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor iV.hom))
     (e : algebraicSpaceStackMap.{u, w} B S hS hU hV h ≫ iV ≅ cc ≫ Q.fst)
     (hcc : AlgebraicStacks.IsSmooth B S hS cc) (Z : OpenSubstack 𝒳)
     (hZ : AlgebraicStacks.IsSmooth B S hS (Z.inclusion ≫ f))
@@ -757,16 +759,16 @@ theorem mem_range_maximalSmoothOpenInclusion {U V : (BigFppfOver B S hS)ᵒᵖ �
       (maximalSmoothOpenInclusion.{u, w} B S hS hU hV h)) := by
   set j := Z.inclusion
   set R := twoFibreProductSquareAlgebraicStacks B S hS Q.snd j
-  have hR : Bicategory.IsTwoFibreProduct R :=
+  have hR : CategoryTheory.Bicategory.IsTwoFibreProduct R :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS Q.snd j
   have hRsm : AlgebraicStacks.IsSmooth B S hS (R.fst ≫ Q.fst) :=
     AlgebraicStacks.isSmooth_baseChange B S hS (j ≫ f) bb (Q.pasteSnd R)
-      (Bicategory.isTwoFibreProduct_pasteSnd Q hQ R hR) hZ
+      (CategoryTheory.Bicategory.isTwoFibreProduct_pasteSnd Q hQ R hR) hZ
   have hRfst : AlgebraicStacks.IsSmooth B S hS R.fst :=
     AlgebraicStacks.isSmooth_baseChange B S hS j Q.snd R hR
       (AlgebraicStacks.isSmooth_of_isOpenImmersion B S hS j Z.isOpenImmersion)
   set E := twoFibreProductSquareAlgebraicStacks B S hS cc R.fst
-  have hE : Bicategory.IsTwoFibreProduct E :=
+  have hE : CategoryTheory.Bicategory.IsTwoFibreProduct E :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS cc R.fst
   have hEfst : AlgebraicStacks.IsSmooth B S hS E.fst :=
     AlgebraicStacks.isSmooth_baseChange B S hS R.fst cc E hE hRfst
@@ -803,8 +805,8 @@ smooth surjection `cc` from `U` onto its apex, and a morphism `h : U ⟶ V` whos
 composite of `cc` with the projection to `V`. -/
 theorem exists_smoothChart {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) :
     ∃ (V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hV : IsAlgebraicSpace B S hS V)
-      (bb : algebraicSpaceStack.{u, w} B S hS V hV ⟶ 𝒴) (Q : Bicategory.TwoCommSq bb f)
-      (_ : Bicategory.IsTwoFibreProduct Q)
+      (bb : algebraicSpaceStack.{u, w} B S hS V hV ⟶ 𝒴) (Q : CategoryTheory.Bicategory.TwoCommSq bb f)
+      (_ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
       (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
       (cc : algebraicSpaceStack.{u, w} B S hS U hU ⟶ Q.pt) (h : U ⟶ V),
       AlgebraicStacks.IsSmooth B S hS bb ∧ IsSurjective B S hS bb ∧
@@ -826,8 +828,8 @@ projection to `V`. Then the open image in `𝒳` of the smooth locus of `h` is t
 theorem isSmoothLocus_openImage_chartSmoothPart {U V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hU : IsAlgebraicSpace B S hS U) (hV : IsAlgebraicSpace B S hS V) (h : U ⟶ V)
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} {f : 𝒳 ⟶ 𝒴}
-    {bb : algebraicSpaceStack.{u, w} B S hS V hV ⟶ 𝒴} {Q : Bicategory.TwoCommSq bb f}
-    (hQ : Bicategory.IsTwoFibreProduct Q)
+    {bb : algebraicSpaceStack.{u, w} B S hS V hV ⟶ 𝒴} {Q : CategoryTheory.Bicategory.TwoCommSq bb f}
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (cc : algebraicSpaceStack.{u, w} B S hS U hU ⟶ Q.pt)
     (e : algebraicSpaceStackMap.{u, w} B S hS hU hV h ≅ cc ≫ Q.fst)
     (hbbsm : AlgebraicStacks.IsSmooth B S hS bb) (hbbsu : IsSurjective B S hS bb)
@@ -902,7 +904,7 @@ composite with `f` restricted to `W'` is `P.fst` restricted to `W'` followed by 
 image of `W'` carries `f` smoothly. -/
 theorem isSmoothLocus_baseChange_apply_of_isSmooth
     {𝒳 𝒴 𝒴' : AlgebraicStacks.{u, w} B S hS} {f : 𝒳 ⟶ 𝒴} {g : 𝒴' ⟶ 𝒴}
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hg : AlgebraicStacks.IsSmooth B S hS g)
     {W : OpenSubstack 𝒳} {W' : OpenSubstack P.pt}
     (hW : IsSmoothLocus B S hS f W) (hW' : IsSmoothLocus B S hS P.fst W')
@@ -920,11 +922,11 @@ over `(Sq.snd, k)` that the universal property of `Sq` cuts out of `Z` is a 2-fi
 pasting with `Sq` compares to `Z` by the identity, and the pasting lemma reverses. -/
 noncomputable def isTwoFibreProduct_innerSq
     {𝒳 𝒴 𝒵 𝒯 : AlgebraicStacks.{u, w} B S hS} {f : 𝒳 ⟶ 𝒵} {g : 𝒴 ⟶ 𝒵} {k : 𝒯 ⟶ 𝒴}
-    {Sq : Bicategory.TwoCommSq f g} (hSq : Bicategory.IsTwoFibreProduct Sq)
-    {Z : Bicategory.TwoCommSq f (k ≫ g)} (hZ : Bicategory.IsTwoFibreProduct Z) :
-    Bicategory.IsTwoFibreProduct (Bicategory.innerSq hSq Z) :=
+    {Sq : CategoryTheory.Bicategory.TwoCommSq f g} (hSq : CategoryTheory.Bicategory.IsTwoFibreProduct Sq)
+    {Z : CategoryTheory.Bicategory.TwoCommSq f (k ≫ g)} (hZ : CategoryTheory.Bicategory.IsTwoFibreProduct Z) :
+    CategoryTheory.Bicategory.IsTwoFibreProduct (CategoryTheory.Bicategory.innerSq hSq Z) :=
   isTwoFibreProduct_of_isTwoFibreProduct_paste B S hS hSq _
-    (Bicategory.isTwoFibreProduct_of_section hZ (Bicategory.toPasteInner hSq Z) (𝟙 _)
+    (CategoryTheory.Bicategory.isTwoFibreProduct_of_section hZ (CategoryTheory.Bicategory.toPasteInner hSq Z) (𝟙 _)
       (Bicategory.leftUnitor _))
 
 /-- The 2-commutative square of algebraic stacks attached to a pullback square of algebraic
@@ -933,7 +935,7 @@ noncomputable def algebraicSpaceStackSquare {F G H T : (BigFppfOver B S hS)ᵒ�
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (hH : IsAlgebraicSpace B S hS H) (hT : IsAlgebraicSpace B S hS T)
     {p : T ⟶ F} {q : T ⟶ G} {a : F ⟶ H} {b : G ⟶ H} (hcomm : p ≫ a = q ≫ b) :
-    Bicategory.TwoCommSq (algebraicSpaceStackMap.{u, w} B S hS hF hH a)
+    CategoryTheory.Bicategory.TwoCommSq (algebraicSpaceStackMap.{u, w} B S hS hF hH a)
       (algebraicSpaceStackMap.{u, w} B S hS hG hH b) where
   pt := algebraicSpaceStack.{u, w} B S hS T hT
   fst := algebraicSpaceStackMap.{u, w} B S hS hT hF p
@@ -946,9 +948,9 @@ noncomputable def isTwoFibreProduct_algebraicSpaceStackSquare
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (hH : IsAlgebraicSpace B S hS H) (hT : IsAlgebraicSpace B S hS T)
     {p : T ⟶ F} {q : T ⟶ G} {a : F ⟶ H} {b : G ⟶ H} (h : IsPullback p q a b) :
-    Bicategory.IsTwoFibreProduct
+    CategoryTheory.Bicategory.IsTwoFibreProduct
       (algebraicSpaceStackSquare.{u, w} B S hS hF hG hH hT h.w) :=
-  Bicategory.isTwoFibreProduct_of_underlying (isTwoFibreProduct_fibredCategorySquare h)
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying (isTwoFibreProduct_fibredCategorySquare h)
 
 /-- **The image of a smooth 1-morphism along which `f` becomes smooth lies in the smooth locus.**
 If `c : 𝒜 ⟶ 𝒳` is smooth and `c ≫ f` is smooth, the points of `|𝒳|` in the image of `c` lie in
@@ -965,7 +967,7 @@ theorem range_pointsMap_subset_pointSet_of_isSmoothLocus {𝒜 𝒳 𝒴 : Algeb
 1-morphism, followed by the projection, is locally of finite presentation. -/
 private theorem isLocallyOfFinitePresentation_comp_fst_of_isSmooth
     {𝒜 𝒳 𝒴 𝒴' : AlgebraicStacks.{u, w} B S hS} {f : 𝒳 ⟶ 𝒴} {g : 𝒴' ⟶ 𝒴}
-    {P : Bicategory.TwoCommSq g f} (hP : Bicategory.IsTwoFibreProduct P) {a : 𝒜 ⟶ P.pt}
+    {P : CategoryTheory.Bicategory.TwoCommSq g f} (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) {a : 𝒜 ⟶ P.pt}
     (ha : AlgebraicStacks.IsSmooth B S hS a)
     (hf : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS f) :
     AlgebraicStacks.IsLocallyOfFinitePresentation B S hS (a ≫ P.fst) :=
@@ -987,7 +989,7 @@ the smooth locus of `P.fst` lifts to `U''` into the smooth locus of `h''`, which
 @[ega "IV 17.7.2" "(ii)"]
 theorem pointSet_subset_preimage_of_isSmoothLocus_baseChange
     {𝒳 𝒴 𝒴' : AlgebraicStacks.{u, w} B S hS} {f : 𝒳 ⟶ 𝒴} {g : 𝒴' ⟶ 𝒴}
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hflat : AlgebraicStacks.IsFlat B S hS g)
     (hlfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS f ∨
       AlgebraicStacks.IsLocallyOfFinitePresentation B S hS g)
@@ -999,7 +1001,7 @@ theorem pointSet_subset_preimage_of_isSmoothLocus_baseChange
     exists_smoothChart B S hS f
   -- a chart of `𝒴'` over `V`
   set E := twoFibreProductSquareAlgebraicStacks B S hS bb g
-  have hE : Bicategory.IsTwoFibreProduct E :=
+  have hE : CategoryTheory.Bicategory.IsTwoFibreProduct E :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS bb g
   obtain ⟨V'', hV'', cE, hcEsm, hcEsu⟩ := exists_isSmooth_isSurjective_chart B S hS E.pt
   set b'' := cE ≫ E.snd
@@ -1011,27 +1013,27 @@ theorem pointSet_subset_preimage_of_isSmoothLocus_baseChange
       (Bicategory.associator cE E.fst bb).symm ≪≫ Bicategory.whiskerRightIso et.symm bb
   -- the chart of `P.fst`
   set Q'' := twoFibreProductSquareAlgebraicStacks B S hS b'' P.fst
-  have hQ'' : Bicategory.IsTwoFibreProduct Q'' :=
+  have hQ'' : CategoryTheory.Bicategory.IsTwoFibreProduct Q'' :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS b'' P.fst
   -- `Q''.pt` is a 2-fibre product over `V''` and `Q.pt`
-  have hZ₁ := Bicategory.isTwoFibreProduct_reindexSnd θ (Bicategory.isTwoFibreProduct_paste
-    (Bicategory.isTwoFibreProduct_swap hP) (Bicategory.isTwoFibreProduct_swap hQ''))
-  have hT₁ := isTwoFibreProduct_innerSq B S hS (Bicategory.isTwoFibreProduct_swap hQ) hZ₁
-  set T₁ := Bicategory.innerSq (Bicategory.isTwoFibreProduct_swap hQ)
+  have hZ₁ := CategoryTheory.Bicategory.isTwoFibreProduct_reindexSnd θ (CategoryTheory.Bicategory.isTwoFibreProduct_paste
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ''))
+  have hT₁ := isTwoFibreProduct_innerSq B S hS (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ) hZ₁
+  set T₁ := CategoryTheory.Bicategory.innerSq (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ)
     ((P.swap.paste Q''.swap).reindexSnd θ)
   -- the pullback of algebraic spaces
   have sq := IsPullback.of_hasPullback h t
   have hU'' : IsAlgebraicSpace B S hS (Limits.pullback h t) :=
     isAlgebraicSpace_of_isPullback hU hV'' hV.isSheaf hV.diagonal_representable sq
   have hFsq := isTwoFibreProduct_algebraicSpaceStackSquare.{u, w} B S hS hU hV'' hV hU'' sq
-  have hZ₂ := Bicategory.isTwoFibreProduct_reindexSnd e (Bicategory.isTwoFibreProduct_swap hFsq)
-  have hT₂ := isTwoFibreProduct_innerSq B S hS (Bicategory.isTwoFibreProduct_swap hT₁) hZ₂
-  set T₂ := Bicategory.innerSq (Bicategory.isTwoFibreProduct_swap hT₁)
+  have hZ₂ := CategoryTheory.Bicategory.isTwoFibreProduct_reindexSnd e (CategoryTheory.Bicategory.isTwoFibreProduct_swap hFsq)
+  have hT₂ := isTwoFibreProduct_innerSq B S hS (CategoryTheory.Bicategory.isTwoFibreProduct_swap hT₁) hZ₂
+  set T₂ := CategoryTheory.Bicategory.innerSq (CategoryTheory.Bicategory.isTwoFibreProduct_swap hT₁)
     ((algebraicSpaceStackSquare.{u, w} B S hS hU hV'' hV hU'' sq.w).swap.reindexSnd e)
   have hcc''sm : AlgebraicStacks.IsSmooth B S hS T₂.fst :=
     AlgebraicStacks.isSmooth_baseChange B S hS cc T₁.fst T₂ hT₂ hccsm
   have hcc''su : IsSurjective B S hS T₂.fst :=
-    isSurjective_of_isTwoFibreProduct B S hS T₂.swap (Bicategory.isTwoFibreProduct_swap hT₂) hccsu
+    isSurjective_of_isTwoFibreProduct B S hS T₂.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hT₂) hccsu
   intro x' hx'
   have hQ''su : IsSurjective B S hS Q''.snd :=
     isSurjective_of_isTwoFibreProduct B S hS Q'' hQ'' hb''su
@@ -1040,7 +1042,7 @@ theorem pointSet_subset_preimage_of_isSmoothLocus_baseChange
   set pr := Limits.pullback.fst h t
   let e'' : algebraicSpaceStackMap.{u, w} B S hS hU'' hV'' h'' ≫ 𝟙 _ ≅ T₂.fst ≫ Q''.fst :=
     Bicategory.rightUnitor _ ≪≫
-      (Bicategory.canLower (Bicategory.isTwoFibreProduct_swap hT₁)
+      (CategoryTheory.Bicategory.canLower (CategoryTheory.Bicategory.isTwoFibreProduct_swap hT₁)
         ((algebraicSpaceStackSquare.{u, w} B S hS hU hV'' hV hU'' sq.w).swap.reindexSnd e)).isoFst
   obtain ⟨m'', rfl⟩ := mem_range_maximalSmoothOpenInclusion B S hS hU'' hV'' h'' hQ'' T₂.fst (𝟙 _)
     (inferInstanceAs (𝟭 _).IsEquivalence) e'' hcc''sm W' hW'.1 u'' hx'
@@ -1054,7 +1056,7 @@ theorem pointSet_subset_preimage_of_isSmoothLocus_baseChange
       AlgebraicStacks.IsFlat B S hS a → AlgebraicStacks.IsFlat B S hS b := fun ε ha =>
     (AlgebraicStacks.isFlat_iff_hasPropertyOnSomeSmoothDiagram B S hS _).2
       (hasPropertyOnSomeSmoothDiagram_of_twoIso B S hS (fun _ _ k => Space.IsFlat B S hS k)
-        (Bicategory.InducedBicategory.isoHom ε)
+        (CategoryTheory.Bicategory.InducedBicategory.isoHom ε)
         ((AlgebraicStacks.isFlat_iff_hasPropertyOnSomeSmoothDiagram B S hS _).1 ha))
   have hlfpIso : ∀ {𝒜 𝒞 : AlgebraicStacks.{u, w} B S hS} {a b : 𝒜 ⟶ 𝒞}, (a ≅ b) →
       AlgebraicStacks.IsLocallyOfFinitePresentation B S hS a →
@@ -1063,7 +1065,7 @@ theorem pointSet_subset_preimage_of_isSmoothLocus_baseChange
       (Space.isSmoothLocalOnSourceAndTarget_locallyOfFinitePresentation B S hS) 𝒜.property
       𝒞.property b.hom).2
       (hasPropertyOnSomeSmoothDiagram_of_twoIso B S hS _
-        (Bicategory.InducedBicategory.isoHom ε)
+        (CategoryTheory.Bicategory.InducedBicategory.isoHom ε)
         ((hasPropertyOnEverySmoothDiagram_iff_some.{u, w} B S hS _
           (Space.isSmoothLocalOnSourceAndTarget_locallyOfFinitePresentation B S hS) 𝒜.property
           𝒞.property a.hom).1 ha))
@@ -1106,9 +1108,9 @@ theorem pointSet_subset_preimage_of_isSmoothLocus_baseChange
     simp only [associatedMap_comp] at h₂
     exact congrArg Bicategory.InducedBicategory.mkHom h₂
   -- the two routes from the chart of `P.fst` to `𝒳`
-  set c₁ := Bicategory.canLower (Bicategory.isTwoFibreProduct_swap hQ)
+  set c₁ := CategoryTheory.Bicategory.canLower (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ)
     ((P.swap.paste Q''.swap).reindexSnd θ)
-  set c₂ := Bicategory.canLower (Bicategory.isTwoFibreProduct_swap hT₁)
+  set c₂ := CategoryTheory.Bicategory.canLower (CategoryTheory.Bicategory.isTwoFibreProduct_swap hT₁)
     ((algebraicSpaceStackSquare.{u, w} B S hS hU hV'' hV hU'' sq.w).swap.reindexSnd e)
   refine ⟨AlgebraicStacks.pointsMap B S hS (algebraicSpaceStackMap.{u, w} B S hS hN''alg hNalg
     (Subfunctor.homOfLe hM ≫ N.fromPreimage pr)) m'', ?_⟩
@@ -1151,7 +1153,7 @@ theorem IsSmoothLocus.property_eq {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} {f
 /-- **Stacks 0DZR, clauses (2) and (3), the inclusion `𝒰' ⊆ g'^{-1}𝒰`.** -/
 theorem isSmoothLocus_baseChange_apply_of_isFlat
     {𝒳 𝒴 𝒴' : AlgebraicStacks.{u, w} B S hS} {f : 𝒳 ⟶ 𝒴} {g : 𝒴' ⟶ 𝒴}
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hflat : AlgebraicStacks.IsFlat B S hS g)
     (hlfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS f ∨
       AlgebraicStacks.IsLocallyOfFinitePresentation B S hS g)
@@ -1184,7 +1186,7 @@ theorem isSmoothLocus_comp_of_isSmooth
 the base change `P.fst` is the inverse image along `P.snd` of the smooth locus of `f`. -/
 theorem isSmoothLocus_baseChange_of_isFlat
     {𝒳 𝒴 𝒴' : AlgebraicStacks.{u, w} B S hS} {f : 𝒳 ⟶ 𝒴} {g : 𝒴' ⟶ 𝒴}
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hflat : AlgebraicStacks.IsFlat B S hS g)
     (hlfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS f ∨
       AlgebraicStacks.IsLocallyOfFinitePresentation B S hS g)
@@ -1224,15 +1226,15 @@ theorem smoothLocus {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ �
       ∀ (W : OpenSubstack 𝒳) (W' : OpenSubstack 𝒳'),
         IsSmoothLocus B S hS f W → IsSmoothLocus B S hS (g ≫ f) W' →
           W'.property = fun x => W.property (g.hom.hom.toFunctor.obj x)) ∧
-    (∀ (𝒴' : AlgebraicStacks.{u, w} B S hS) (g : 𝒴' ⟶ 𝒴) (P : Bicategory.TwoCommSq g f),
-      Bicategory.IsTwoFibreProduct P →
+    (∀ (𝒴' : AlgebraicStacks.{u, w} B S hS) (g : 𝒴' ⟶ 𝒴) (P : CategoryTheory.Bicategory.TwoCommSq g f),
+      CategoryTheory.Bicategory.IsTwoFibreProduct P →
       AlgebraicStacks.IsFlat B S hS g → AlgebraicStacks.IsLocallyOfFinitePresentation B S hS g →
       ∀ (W : OpenSubstack 𝒳) (W' : OpenSubstack P.pt),
         IsSmoothLocus B S hS f W → IsSmoothLocus B S hS P.fst W' →
           W'.property = fun x => W.property (P.snd.hom.hom.toFunctor.obj x)) ∧
     (AlgebraicStacks.IsLocallyOfFinitePresentation B S hS f →
-      ∀ (𝒴' : AlgebraicStacks.{u, w} B S hS) (g : 𝒴' ⟶ 𝒴) (P : Bicategory.TwoCommSq g f),
-        Bicategory.IsTwoFibreProduct P → AlgebraicStacks.IsFlat B S hS g →
+      ∀ (𝒴' : AlgebraicStacks.{u, w} B S hS) (g : 𝒴' ⟶ 𝒴) (P : CategoryTheory.Bicategory.TwoCommSq g f),
+        CategoryTheory.Bicategory.IsTwoFibreProduct P → AlgebraicStacks.IsFlat B S hS g →
         ∀ (W : OpenSubstack 𝒳) (W' : OpenSubstack P.pt),
           IsSmoothLocus B S hS f W → IsSmoothLocus B S hS P.fst W' →
             W'.property = fun x => W.property (P.snd.hom.hom.toFunctor.obj x)) := by
@@ -1247,3 +1249,4 @@ theorem smoothLocus {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ �
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -45,7 +45,8 @@ quasi-isomorphism of the two-step filtered complexes.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -121,7 +122,7 @@ end Conj
 
 section Representative
 
-open CochainComplex HomComplex
+open _root_.CochainComplex _root_.CochainComplex.HomComplex
 
 variable {R : Type u} [Ring R] {S : ShortComplex (CochainComplex (ModuleCat.{max u v} R) ℤ)}
   (hS : S.ShortExact) {P₁ P₃ : CochainComplex (ModuleCat.{max u v} R) ℤ}
@@ -286,25 +287,25 @@ variable [∀ n, Mono (S.f.f n)]
 
 /-- The comparison is a **filtered quasi-isomorphism** of the two-step filtered complexes. -/
 lemma filteredQuasiIsoC_twoStepComplexMap_repMap [QuasiIso q₃] :
-    filteredQuasiIsoC (twoStepComplexMap (repMap hS p₁ q₃)) := by
+    Stacks.CochainComplex.filteredQuasiIsoC (Stacks.CochainComplex.twoStepComplexMap (repMap hS p₁ q₃)) := by
   intro p
   by_cases hp1 : p = 1
   · subst hp1
-    have h := twoStepComplexGrOneIso_hom_naturality (repShortComplex hS p₁ q₃) (repMap hS p₁ q₃)
+    have h := Stacks.CochainComplex.twoStepComplexGrOneIso_hom_naturality (repShortComplex hS p₁ q₃) (repMap hS p₁ q₃)
     rw [repMap_τ₁] at h
     exact (quasiIso_iff_of_arrow_mk_iso _ _
-      (Arrow.isoMk (twoStepComplexGrOneIso (repShortComplex hS p₁ q₃))
-        (twoStepComplexGrOneIso S) h.symm)).2 (inferInstanceAs (QuasiIso p₁))
+      (Arrow.isoMk (Stacks.CochainComplex.twoStepComplexGrOneIso (repShortComplex hS p₁ q₃))
+        (Stacks.CochainComplex.twoStepComplexGrOneIso S) h.symm)).2 (inferInstanceAs (QuasiIso p₁))
   by_cases hp0 : p = 0
   · subst hp0
-    have h := twoStepComplexGrZeroIso_hom_naturality (repShortComplex hS p₁ q₃)
+    have h := Stacks.CochainComplex.twoStepComplexGrZeroIso_hom_naturality (repShortComplex hS p₁ q₃)
       (repShortComplex_shortExact hS p₁ q₃) hS (repMap hS p₁ q₃)
     rw [repMap_τ₃] at h
     exact (quasiIso_iff_of_arrow_mk_iso _ _
-      (Arrow.isoMk (twoStepComplexGrZeroIso _ (repShortComplex_shortExact hS p₁ q₃))
-        (twoStepComplexGrZeroIso S hS) h.symm)).2 (inferInstanceAs (QuasiIso (repτ₃ q₃)))
-  · exact quasiIso_of_isZero _ (isZero_twoStepComplex_grP _ hp0 hp1)
-      (isZero_twoStepComplex_grP S hp0 hp1)
+      (Arrow.isoMk (Stacks.CochainComplex.twoStepComplexGrZeroIso _ (repShortComplex_shortExact hS p₁ q₃))
+        (Stacks.CochainComplex.twoStepComplexGrZeroIso S hS) h.symm)).2 (inferInstanceAs (QuasiIso (repτ₃ q₃)))
+  · exact quasiIso_of_isZero _ (Stacks.CochainComplex.isZero_twoStepComplex_grP _ hp0 hp1)
+      (Stacks.CochainComplex.isZero_twoStepComplex_grP S hp0 hp1)
 
 end Representative
 
@@ -312,13 +313,13 @@ end Representative
 
 section Bounds
 
-open CochainComplex
+open _root_.CochainComplex
 
 variable {R : Type u} [Ring R]
 
 /-- The two-step filtered object of `S` in degree `i` is zero when `X₂` is zero in degree `i`. -/
 lemma isZero_twoStepX (S : ShortComplex (CochainComplex (ModuleCat.{max u v} R) ℤ))
-    [∀ n, Mono (S.f.f n)] (i : ℤ) (h : IsZero (S.X₂.X i)) : IsZero (twoStepX S i) := by
+    [∀ n, Mono (S.f.f n)] (i : ℤ) (h : IsZero (S.X₂.X i)) : IsZero (Stacks.CochainComplex.twoStepX S i) := by
   rw [IsZero.iff_id_eq_zero]
   ext1
   exact FilteredObject.hom_ext (h.eq_of_src _ _)
@@ -327,7 +328,7 @@ lemma isZero_twoStepX (S : ShortComplex (CochainComplex (ModuleCat.{max u v} R) 
 lemma twoStepComplex_bounded (S : ShortComplex (CochainComplex (ModuleCat.{max u v} R) ℤ))
     [∀ n, Mono (S.f.f n)] (a b : ℤ) (ha : ∀ i < a, IsZero (S.X₂.X i))
     (hb : ∀ i > b, IsZero (S.X₂.X i)) :
-    CochainComplex.plus _ (twoStepComplex S) ∧ CochainComplex.minus _ (twoStepComplex S) :=
+    CochainComplex.plus _ (Stacks.CochainComplex.twoStepComplex S) ∧ CochainComplex.minus _ (Stacks.CochainComplex.twoStepComplex S) :=
   ⟨⟨a, (isStrictlyGE_iff _ _).2 fun i hi => isZero_twoStepX S i (ha i hi)⟩,
     ⟨b, (isStrictlyLE_iff _ _).2 fun i hi => isZero_twoStepX S i (hb i hi)⟩⟩
 
@@ -337,7 +338,7 @@ end Bounds
 
 section Additivity
 
-open CochainComplex Stacks.EtaleCohomology
+open _root_.CochainComplex Stacks.EtaleCohomology
 
 variable (R : Type u) [Ring R]
 
@@ -346,10 +347,10 @@ variable (R : Type u) [Ring R]
 def liftDFQIso (G : FiniteFilteredObject (ModuleCat.{max u v} R) ⥤ ModuleCat.{max u v} R)
     [G.Additive] (hG : (HomotopyCategory.filteredQuasiIso _).IsInvertedBy
       (G.mapHomotopyCategory _ ⋙ DerivedCategory.Qh)) :
-    HomotopyCategory.quotient _ _ ⋙ FilteredDerivedCategory.Qh ⋙
-        FilteredDerivedCategory.liftDF G hG ≅
+    HomotopyCategory.quotient _ _ ⋙ Stacks.CochainComplex.FilteredDerivedCategory.Qh ⋙
+        Stacks.CochainComplex.FilteredDerivedCategory.liftDF G hG ≅
       G.mapHomologicalComplex (ComplexShape.up ℤ) ⋙ DerivedCategory.Q :=
-  Functor.isoWhiskerLeft _ (Localization.fac _ hG FilteredDerivedCategory.Qh) ≪≫
+  Functor.isoWhiskerLeft _ (Localization.fac _ hG Stacks.CochainComplex.FilteredDerivedCategory.Qh) ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (G.mapHomotopyCategoryFactors (ComplexShape.up ℤ))
       DerivedCategory.Qh ≪≫
@@ -361,8 +362,8 @@ def liftDFQIsoApp (G : FiniteFilteredObject (ModuleCat.{max u v} R) ⥤ ModuleCa
     [G.Additive] (hG : (HomotopyCategory.filteredQuasiIso _).IsInvertedBy
       (G.mapHomotopyCategory _ ⋙ DerivedCategory.Qh))
     (X : CochainComplex (FiniteFilteredObject (ModuleCat.{max u v} R)) ℤ) :
-    (FilteredDerivedCategory.liftDF G hG).obj
-        (FilteredDerivedCategory.Qh.obj ((HomotopyCategory.quotient _ _).obj X)) ≅
+    (Stacks.CochainComplex.FilteredDerivedCategory.liftDF G hG).obj
+        (Stacks.CochainComplex.FilteredDerivedCategory.Qh.obj ((HomotopyCategory.quotient _ _).obj X)) ≅
       DerivedCategory.Q.obj ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj X) :=
   (liftDFQIso R G hG).app X
 
@@ -372,8 +373,8 @@ lemma liftDFQIsoApp_naturality
     [G.Additive] (hG : (HomotopyCategory.filteredQuasiIso _).IsInvertedBy
       (G.mapHomotopyCategory _ ⋙ DerivedCategory.Qh))
     {X Y : CochainComplex (FiniteFilteredObject (ModuleCat.{max u v} R)) ℤ} (x : X ⟶ Y) :
-    (FilteredDerivedCategory.liftDF G hG).map
-        (FilteredDerivedCategory.Qh.map ((HomotopyCategory.quotient _ _).map x)) ≫
+    (Stacks.CochainComplex.FilteredDerivedCategory.liftDF G hG).map
+        (Stacks.CochainComplex.FilteredDerivedCategory.Qh.map ((HomotopyCategory.quotient _ _).map x)) ≫
       (liftDFQIsoApp R G hG Y).hom =
     (liftDFQIsoApp R G hG X).hom ≫
       DerivedCategory.Q.map ((G.mapHomologicalComplex (ComplexShape.up ℤ)).map x) :=
@@ -405,8 +406,8 @@ omit [∀ n, Mono (S.f.f n)] [QuasiIso q₃] in
 include hP₁ hP₃ in
 /-- The two-step filtered complex of the mapping-cone sequence is bounded. -/
 lemma repShortComplex_bounded :
-    CochainComplex.plus _ (twoStepComplex (repShortComplex hS p₁ q₃)) ∧
-      CochainComplex.minus _ (twoStepComplex (repShortComplex hS p₁ q₃)) := by
+    CochainComplex.plus _ (Stacks.CochainComplex.twoStepComplex (repShortComplex hS p₁ q₃)) ∧
+      CochainComplex.minus _ (Stacks.CochainComplex.twoStepComplex (repShortComplex hS p₁ q₃)) := by
   obtain ⟨⟨⟨a₁, ha₁⟩, ⟨b₁, hb₁⟩⟩, -⟩ := hP₁
   obtain ⟨⟨⟨a₃, ha₃⟩, ⟨b₃, hb₃⟩⟩, -⟩ := hP₃
   refine twoStepComplex_bounded _ (min a₁ a₃) (max b₁ b₃) (fun i hi => ?_) (fun i hi => ?_)
@@ -422,7 +423,7 @@ include hP₁ hP₃ in
 /-- The two-step filtered complex of the mapping-cone sequence is filtered finite projective in
 each degree. -/
 lemma repShortComplex_finiteProjective (i : ℤ) :
-    IsFilteredFiniteProjective ((twoStepComplex (repShortComplex hS p₁ q₃)).X i) := by
+    IsFilteredFiniteProjective ((Stacks.CochainComplex.twoStepComplex (repShortComplex hS p₁ q₃)).X i) := by
   intro p
   by_cases hp1 : p = 1
   · subst hp1
@@ -435,7 +436,7 @@ lemma repShortComplex_finiteProjective (i : ℤ) :
     have := (hP₃.2 (i + 1 + -1)).1
     exact GradedWitness.finiteProjective_of_iso.{u, v} R
       (FilteredObject.twoStepGrZeroIso _
-        (degreeShortComplex_shortExact _ (repShortComplex_shortExact hS p₁ q₃) i)).symm
+        (Stacks.CochainComplex.degreeShortComplex_shortExact _ (repShortComplex_shortExact hS p₁ q₃) i)).symm
       ⟨(hP₃.2 (i + 1 + -1)).2, inferInstanceAs (Projective (P₃.X (i + 1 + -1)))⟩
   · refine GradedWitness.finiteProjective_of_isZero.{u, v} R ?_
     rcases lt_or_gt_of_ne hp0 with h | h
@@ -444,24 +445,24 @@ lemma repShortComplex_finiteProjective (i : ℤ) :
 
 /-- The comparison morphism becomes an isomorphism in the filtered derived category. -/
 lemma isIso_Qh_map_repMap :
-    IsIso (FilteredDerivedCategory.Qh.map ((HomotopyCategory.quotient _ _).map
-      (twoStepComplexMap (repMap hS p₁ q₃)))) := by
+    IsIso (Stacks.CochainComplex.FilteredDerivedCategory.Qh.map ((HomotopyCategory.quotient _ _).map
+      (Stacks.CochainComplex.twoStepComplexMap (repMap hS p₁ q₃)))) := by
   have hf : HomotopyCategory.filteredQuasiIso (ModuleCat.{max u v} R)
-      ((HomotopyCategory.quotient _ _).map (twoStepComplexMap (repMap hS p₁ q₃))) :=
-    (filteredQuasiIso_quotient_map_iff _).2 (filteredQuasiIsoC_twoStepComplexMap_repMap hS p₁ q₃)
+      ((HomotopyCategory.quotient _ _).map (Stacks.CochainComplex.twoStepComplexMap (repMap hS p₁ q₃))) :=
+    (Stacks.CochainComplex.filteredQuasiIso_quotient_map_iff _).2 (filteredQuasiIsoC_twoStepComplexMap_repMap hS p₁ q₃)
   exact Localization.inverts _ _ _ hf
 
 /-- **The filtered perfect complex** attached to a short exact sequence with perfect ends: the
 two-step filtered complex of `S` in `DF(R)`, with the representative built from the mapping
 cone. -/
 def repFilteredPerfectData : FilteredPerfectData.{u, v} R where
-  obj := FilteredDerivedCategory.Qh.obj ((HomotopyCategory.quotient _ _).obj (twoStepComplex S))
-  representative := twoStepComplex (repShortComplex hS p₁ q₃)
+  obj := Stacks.CochainComplex.FilteredDerivedCategory.Qh.obj ((HomotopyCategory.quotient _ _).obj (Stacks.CochainComplex.twoStepComplex S))
+  representative := Stacks.CochainComplex.twoStepComplex (repShortComplex hS p₁ q₃)
   bounded := repShortComplex_bounded hS hP₁ hP₃ p₁ q₃
   finiteProjective := repShortComplex_finiteProjective hS hP₁ hP₃ p₁ q₃
   iso := ⟨haveI := isIso_Qh_map_repMap hS p₁ q₃
-    asIso (FilteredDerivedCategory.Qh.map ((HomotopyCategory.quotient _ _).map
-      (twoStepComplexMap (repMap hS p₁ q₃))))⟩
+    asIso (Stacks.CochainComplex.FilteredDerivedCategory.Qh.map ((HomotopyCategory.quotient _ _).map
+      (Stacks.CochainComplex.twoStepComplexMap (repMap hS p₁ q₃))))⟩
 
 end Data
 
@@ -479,8 +480,8 @@ lemma liftDF_map_comm (G : FiniteFilteredObject (ModuleCat.{max u v} R) ⥤ Modu
     {Y : CochainComplex (ModuleCat.{max u v} R) ℤ} (y : Y ⟶ Y)
     (e : (G.mapHomologicalComplex _).obj X ≅ Y)
     (he : (G.mapHomologicalComplex _).map x ≫ e.hom = e.hom ≫ y) :
-    (FilteredDerivedCategory.liftDF G hG).map
-        (FilteredDerivedCategory.Qh.map ((HomotopyCategory.quotient _ _).map x)) ≫
+    (Stacks.CochainComplex.FilteredDerivedCategory.liftDF G hG).map
+        (Stacks.CochainComplex.FilteredDerivedCategory.Qh.map ((HomotopyCategory.quotient _ _).map x)) ≫
       (liftDFQIsoApp R G hG X ≪≫ DerivedCategory.Q.mapIso e).hom =
     (liftDFQIsoApp R G hG X ≪≫ DerivedCategory.Q.mapIso e).hom ≫ DerivedCategory.Q.map y := by
   simp only [Iso.trans_hom, Functor.mapIso_hom]
@@ -497,11 +498,11 @@ lemma perfectDerivedTrace_liftDF_eq
     {Y : CochainComplex (ModuleCat.{max u v} R) ℤ} (y : Y ⟶ Y)
     (e : (G.mapHomologicalComplex _).obj X ≅ Y)
     (he : (G.mapHomologicalComplex _).map x ≫ e.hom = e.hom ≫ y)
-    (hX : StacksDraft.Perfect.IsPerfect ((FilteredDerivedCategory.liftDF G hG).obj
-      (FilteredDerivedCategory.Qh.obj ((HomotopyCategory.quotient _ _).obj X))))
+    (hX : StacksDraft.Perfect.IsPerfect ((Stacks.CochainComplex.FilteredDerivedCategory.liftDF G hG).obj
+      (Stacks.CochainComplex.FilteredDerivedCategory.Qh.obj ((HomotopyCategory.quotient _ _).obj X))))
     (hY : StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj Y)) :
-    perfectDerivedTrace R ⟨_, hX⟩ ((FilteredDerivedCategory.liftDF G hG).map
-        (FilteredDerivedCategory.Qh.map ((HomotopyCategory.quotient _ _).map x))) =
+    perfectDerivedTrace R ⟨_, hX⟩ ((Stacks.CochainComplex.FilteredDerivedCategory.liftDF G hG).map
+        (Stacks.CochainComplex.FilteredDerivedCategory.Qh.map ((HomotopyCategory.quotient _ _).map x))) =
       perfectDerivedTrace R ⟨_, hY⟩ (DerivedCategory.Q.map y) :=
   perfectDerivedTrace_congr R _ _ _ _ _ (liftDF_map_comm G hG x y e he)
 
@@ -531,7 +532,7 @@ pieces in indices `1` and `0` with complexes `Y₂`, `Y₁`, `Y₀` intertwining
 lemma perfectDerivedTrace_eq_add_of_twoStep
     {X : CochainComplex (FiniteFilteredObject (ModuleCat.{max u v} R)) ℤ}
     (F : FilteredPerfectData.{u, v} R)
-    (hF : F.obj = FilteredDerivedCategory.Qh.obj ((HomotopyCategory.quotient _ _).obj X))
+    (hF : F.obj = Stacks.CochainComplex.FilteredDerivedCategory.Qh.obj ((HomotopyCategory.quotient _ _).obj X))
     (x : X ⟶ X) {Y₂ Y₁ Y₀ : CochainComplex (ModuleCat.{max u v} R) ℤ}
     (y₂ : Y₂ ⟶ Y₂) (y₁ : Y₁ ⟶ Y₁) (y₀ : Y₀ ⟶ Y₀)
     (e₂ : (FiniteFilteredObject.forget.mapHomologicalComplex _).obj X ≅ Y₂)
@@ -552,21 +553,21 @@ lemma perfectDerivedTrace_eq_add_of_twoStep
   subst hF
   let F : FilteredPerfectData.{u, v} R := ⟨_, representative, bounded, finiteProjective, iso⟩
   let f : F.obj ⟶ F.obj :=
-    FilteredDerivedCategory.Qh.map ((HomotopyCategory.quotient _ _).map x)
+    Stacks.CochainComplex.FilteredDerivedCategory.Qh.map ((HomotopyCategory.quotient _ _).map x)
   have key := perfectDerivedTrace_eq_sum_grDF.{u, v} R F f
   have hL := perfectDerivedTrace_liftDF_eq.{u, v} FiniteFilteredObject.forget
-    FilteredDerivedCategory.forget_inverts x y₂ e₂ he₂ (F.forgetPerfect R) h₂
+    Stacks.CochainComplex.FilteredDerivedCategory.forget_inverts x y₂ e₂ he₂ (F.forgetPerfect R) h₂
   have k1 := perfectDerivedTrace_liftDF_eq.{u, v} (FiniteFilteredObject.grP 1)
-    (FilteredDerivedCategory.grP_inverts 1)
+    (Stacks.CochainComplex.FilteredDerivedCategory.grP_inverts 1)
     x y₁ e₁ he₁ (F.gradedPerfect R 1) h₁
   have k0 := perfectDerivedTrace_liftDF_eq.{u, v} (FiniteFilteredObject.grP 0)
-    (FilteredDerivedCategory.grP_inverts 0)
+    (Stacks.CochainComplex.FilteredDerivedCategory.grP_inverts 0)
     x y₀ e₀ he₀ (F.gradedPerfect R 0) h₀
   have kz : ∀ p : ℤ, p ≠ 0 → p ≠ 1 → perfectDerivedTrace R ⟨_, F.gradedPerfect R p⟩
       ((CochainComplex.FilteredDerivedCategory.grDF p).map f) = 0 := fun p hp0 hp1 =>
     perfectDerivedTrace_eq_zero_of_isZero R _
       ((DerivedCategory.Q.map_isZero (hz p hp0 hp1)).of_iso
-        (liftDFQIsoApp.{u, v} R (FiniteFilteredObject.grP p) (FilteredDerivedCategory.grP_inverts p)
+        (liftDFQIsoApp.{u, v} R (FiniteFilteredObject.grP p) (Stacks.CochainComplex.FilteredDerivedCategory.grP_inverts p)
           X)) _
   rw [← hL, key, finsum_eq_sum_of_support_subset (s := {0, 1}), Finset.sum_pair (by norm_num),
     ← k1, ← k0, add_comm]
@@ -589,11 +590,11 @@ theorem perfectDerivedTrace_X₂_eq_add (hS : S.ShortExact) (φ : S ⟶ S)
         perfectDerivedTrace R ⟨_, h₃⟩ (DerivedCategory.Q.map φ.τ₃) := by
   obtain ⟨P₁, P₃, hP₁, hP₃, p₁, q₃, hp₁, hq₃, _, _, _⟩ := exists_representatives hS h₁ h₃
   exact perfectDerivedTrace_eq_add_of_twoStep.{u, v} (repFilteredPerfectData hS hP₁ hP₃ p₁ q₃) rfl
-    (twoStepComplexMap φ) φ.τ₂ φ.τ₁ φ.τ₃
-    (twoStepComplexForgetIso S) (twoStepComplexForgetIso_hom_naturality S φ)
-    (twoStepComplexGrOneIso S) (twoStepComplexGrOneIso_hom_naturality S φ)
-    (twoStepComplexGrZeroIso S hS) (twoStepComplexGrZeroIso_hom_naturality S hS hS φ)
-    (fun _ hp0 hp1 => isZero_twoStepComplex_grP S hp0 hp1) h₂ h₁ h₃
+    (Stacks.CochainComplex.twoStepComplexMap φ) φ.τ₂ φ.τ₁ φ.τ₃
+    (Stacks.CochainComplex.twoStepComplexForgetIso S) (Stacks.CochainComplex.twoStepComplexForgetIso_hom_naturality S φ)
+    (Stacks.CochainComplex.twoStepComplexGrOneIso S) (Stacks.CochainComplex.twoStepComplexGrOneIso_hom_naturality S φ)
+    (Stacks.CochainComplex.twoStepComplexGrZeroIso S hS) (Stacks.CochainComplex.twoStepComplexGrZeroIso_hom_naturality S hS hS φ)
+    (fun _ hp0 hp1 => Stacks.CochainComplex.isZero_twoStepComplex_grP S hp0 hp1) h₂ h₁ h₃
 
 /-- **The middle term of a short exact sequence with perfect ends is perfect.** -/
 theorem isPerfect_X₂_of_shortExact (hS : S.ShortExact)
@@ -602,8 +603,8 @@ theorem isPerfect_X₂_of_shortExact (hS : S.ShortExact)
     StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj S.X₂) := by
   obtain ⟨P₁, P₃, hP₁, hP₃, p₁, q₃, hp₁, hq₃, _, _, _⟩ := exists_representatives hS h₁ h₃
   exact StacksDraft.Perfect.isPerfect_of_iso
-    (liftDFQIsoApp.{u, v} R FiniteFilteredObject.forget FilteredDerivedCategory.forget_inverts
-      (twoStepComplex S) ≪≫ DerivedCategory.Q.mapIso (twoStepComplexForgetIso S)).symm
+    (liftDFQIsoApp.{u, v} R FiniteFilteredObject.forget Stacks.CochainComplex.FilteredDerivedCategory.forget_inverts
+      (Stacks.CochainComplex.twoStepComplex S) ≪≫ DerivedCategory.Q.mapIso (Stacks.CochainComplex.twoStepComplexForgetIso S)).symm
     ((repFilteredPerfectData.{u, v} hS hP₁ hP₃ p₁ q₃).forgetPerfect R)
 
 end Main
@@ -611,3 +612,4 @@ end Main
 end Additivity
 
 end CategoryTheory.FilteredDerived
+end Stacks

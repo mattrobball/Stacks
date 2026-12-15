@@ -36,15 +36,17 @@ This is the space `X₁₂` of the proof of Stacks 0F4B.
 * [Stacks Project, Tag 0F4B](https://stacks.math.columbia.edu/tag/0F4B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -94,7 +96,7 @@ theorem isImmersion_pullbackMap_of_isSeparated {ψ₁ : V₁ ⟶ U} {ψ₂ : V�
         (Category.id_comp _).symm) :=
     (MorphismProperty.relative_isStableUnderBaseChange
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))).of_isPullback
       (pullback_map_diagonal_isPullback ψ₁ ψ₂ q) hq
   have ho := isOpenImmersion_pullbackMap_of_isOpenImmersion_of_isOpenImmersion hι₁ hι₂ π₁ π₂ h₁ h₂
@@ -131,7 +133,7 @@ theorem exists_isOpenImmersion_denseRange_closure_pullback (hY : IsAlgebraicSpac
     (hπ₁ : IsProper B S hS π₁) (hπ₂ : IsSeparated B S hS π₂)
     (hι₁ : IsOpenImmersion B S hS ι₁) (hι₂ : IsOpenImmersion B S hS ι₂)
     (h₁ : ψ₁ ≫ q = ι₁ ≫ π₁) (h₂ : ψ₂ ≫ q = ι₂ ≫ π₂) :
-    ∃ (P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (k : pullback ψ₁ ψ₂ ⟶ P) (p₁ : P ⟶ X₁)
+    ∃ (P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (k : Limits.pullback ψ₁ ψ₂ ⟶ P) (p₁ : P ⟶ X₁)
       (p₂ : P ⟶ X₂),
       IsAlgebraicSpace B S hS P ∧ IsOpenImmersion B S hS k ∧
       DenseRange (pointsMap B S hS _ k) ∧
@@ -139,9 +141,9 @@ theorem exists_isOpenImmersion_denseRange_closure_pullback (hY : IsAlgebraicSpac
       p₁ ≫ π₁ = p₂ ≫ π₂ ∧ IsProper B S hS p₂ ∧
       pointsMap B S hS P p₂ ⁻¹' Set.range (pointsMap B S hS V₂ ι₂) ⊆
         Set.range (pointsMap B S hS _ k) := by
-  have hV₁₂ : IsAlgebraicSpace B S hS (pullback ψ₁ ψ₂) :=
+  have hV₁₂ : IsAlgebraicSpace B S hS (Limits.pullback ψ₁ ψ₂) :=
     isAlgebraicSpace_pullback B S hS ψ₁ ψ₂ hV₁ hV₂ hU
-  have hX₁₂ : IsAlgebraicSpace B S hS (pullback π₁ π₂) :=
+  have hX₁₂ : IsAlgebraicSpace B S hS (Limits.pullback π₁ π₂) :=
     isAlgebraicSpace_pullback B S hS π₁ π₂ hX₁ hX₂ hY
   set k₀ := pullback.map ψ₁ ψ₂ π₁ π₂ ι₁ ι₂ q h₁ h₂ with hk₀
   have himm : IsImmersion B S hS k₀ := isImmersion_pullbackMap_of_isSeparated hq hι₁ hι₂ h₁ h₂
@@ -181,3 +183,4 @@ theorem exists_isOpenImmersion_denseRange_closure_pullback (hY : IsAlgebraicSpac
 end AlgebraicGeometry.Space
 
 end
+end Stacks

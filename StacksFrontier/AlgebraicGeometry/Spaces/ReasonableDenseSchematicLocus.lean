@@ -128,17 +128,19 @@ its own; Tag 03JI is not proved.
 * [Stacks Project, Tag 01ZY](https://stacks.math.columbia.edu/tag/01ZY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Reasonableness of an open subspace -/
 
@@ -157,7 +159,7 @@ theorem hasUniversallyBoundedFibers_of_comp_mono
   obtain ⟨n, hn⟩ := h
   refine ⟨n, fun k _ T e ξ => ?_⟩
   obtain ⟨V, p, i, r, hr, hflf, hpb⟩ := hn k T e (ξ ≫ G.ι)
-  exact ⟨V, p, i, r, hr, hflf, isPullback_of_comp_mono G.ι hpb⟩
+  exact ⟨V, p, i, r, hr, hflf, CategoryTheory.isPullback_of_comp_mono G.ι hpb⟩
 
 /-- An open subspace of a reasonable algebraic space over `S` is reasonable.
 
@@ -200,7 +202,7 @@ theorem exists_isRepresentable_isOpenSubspace_le_of_isOpenSubspace
     ∃ H : Subfunctor X, H ≤ G ∧ IsOpenSubspace B S hS H ∧ H.toFunctor.IsRepresentable ∧
       (Set.range (pointsMap B S hS H.toFunctor H.ι)).Nonempty := by
   set P := MorphismProperty.inverseImage
-    (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+    (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS) with hP
   have _hP1 : P.IsStableUnderComposition :=
     MorphismProperty.IsStableUnderComposition.inverseImage (BigFppfOver.toScheme B S hS)
@@ -293,8 +295,8 @@ resulting subspace is transported upwards by
 theorem exists_isRepresentable_isOpenSubspace_of_chartCore
     (hchart : ∀ (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (V : BigFppfOver B S hS)
       (b : yoneda.obj V ⟶ Y), IsAlgebraicSpace B S hS Y →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf b →
       Function.Surjective (pointsMap B S hS (yoneda.obj V) b) →
       HasUniversallyBoundedFibers B S hS V b → Nonempty (points B S hS Y) →
@@ -308,10 +310,10 @@ theorem exists_isRepresentable_isOpenSubspace_of_chartCore
   obtain ⟨V, b, hVaffine, hbetale, v, hv⟩ :=
     exists_affine_etale_chart_at_point B S hS X hX x
   -- The open subspace of `X` swept out by the chart.
-  have _hE : MorphismProperty.RespectsIso (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+  have _hE : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-      (P := (@Etale.{u} : MorphismProperty Scheme.{u}))
-  have _hQ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
+  have _hQ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   have hbEtale : IsEtale B S hS b := isEtale_of_presheaf_etale B S hS hbetale
@@ -327,9 +329,9 @@ theorem exists_isRepresentable_isOpenSubspace_of_chartCore
   -- The chart lifts to `G` and is surjective on its points.
   set b' := Subfunctor.lift b (range_le_openSubspaceOfPoints_range_pointsMap b) with hb'def
   have hb'ι : b' ≫ G.ι = b := Subfunctor.lift_ι _ _
-  have hb'etale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hb'etale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b' :=
-    MorphismProperty.presheaf_of_comp_mono _ (m := G.ι) (by rw [hb'ι]; exact hbetale)
+    CategoryTheory.MorphismProperty.presheaf_of_comp_mono _ (m := G.ι) (by rw [hb'ι]; exact hbetale)
   have hιinj : Function.Injective (pointsMap B S hS G.toFunctor G.ι) :=
     pointsMap_injective_of_mono B S hS G.ι
   have hb'surj : Function.Surjective (pointsMap B S hS (yoneda.obj V) b') := by
@@ -365,8 +367,8 @@ proof of Tag 03JI is proved. See the implementation notes of this file. -/
 theorem exists_denseRange_isRepresentable_isOpenSubspace_of_chartCore
     (hchart : ∀ (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (V : BigFppfOver B S hS)
       (b : yoneda.obj V ⟶ Y), IsAlgebraicSpace B S hS Y →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf b →
       Function.Surjective (pointsMap B S hS (yoneda.obj V) b) →
       HasUniversallyBoundedFibers B S hS V b → Nonempty (points B S hS Y) →
@@ -383,3 +385,4 @@ theorem exists_denseRange_isRepresentable_isOpenSubspace_of_chartCore
 end AlgebraicGeometry.Space
 
 end
+end Stacks

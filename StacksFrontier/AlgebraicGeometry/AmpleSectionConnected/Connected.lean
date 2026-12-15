@@ -95,12 +95,12 @@ theorem connectedSpace_zeroScheme_of_isAmple (k : Type u) [Field k] {X : Scheme.
     (hdepth : ∀ x : X, IsClosed ({x} : Set X) → (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
       (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x))
     [ConnectedSpace X] :
-    ConnectedSpace (zeroScheme X L (s.eval (op ⊤))).subscheme := by
+    ConnectedSpace (AlgebraicGeometry.zeroScheme X L (s.eval (op ⊤))).subscheme := by
   let : Stacks.Ample.IsInvertibleModule X L :=
     Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ _ inst
   have hL' : Stacks.Ample.IsAmple X L :=
     (Stacks.PowerFamilyBridge.modulesIsAmple_iff_isAmple X L).1 hL
-  have : (Stacks.Ample.unitModule X).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (Stacks.Ample.unitModule X)) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit k f
   obtain ⟨n₀, hn₀⟩ :=
     EnriquesSeveriZariski.exists_forall_le_isZero_cohomologyOverField_zero_twistedGradedModuleTwist
@@ -113,9 +113,9 @@ theorem connectedSpace_zeroScheme_of_isAmple (k : Type u) [Field k] {X : Scheme.
   refine connectedSpace_zeroScheme_of_isZero_negative_twists L s hs
     ⟨n₀, fun m hm => ?_⟩ ⟨m₀, fun m hm => ?_⟩
   · exact (isZero_secF_of_isZero_hgroup_zero X ⊤ _
-      ((isZero_cohomologyOverField_iff_isZero_hgroup k f _ 0).1 (hn₀ m hm))).of_iso
+      ((AlgebraicGeometry.isZero_cohomologyOverField_iff_isZero_hgroup k f _ 0).1 (hn₀ m hm))).of_iso
       (((secF X.ringCatSheaf ⊤).mapIso (twistedGradedUnitIso X L m)).symm)
-  · exact ((isZero_cohomologyOverField_iff_isZero_hgroup k f _ 1).1 (hm₀ m hm)).of_iso
+  · exact ((AlgebraicGeometry.isZero_cohomologyOverField_iff_isZero_hgroup k f _ 1).1 (hm₀ m hm)).of_iso
       (((Hfunctor X.ringCatSheaf ⊤ 1).mapIso (twistedGradedUnitIso X L m)).symm)
 
 end Stacks.AmpleSectionConnected

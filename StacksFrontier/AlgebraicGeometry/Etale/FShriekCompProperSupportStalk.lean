@@ -38,20 +38,22 @@ determines `c'`, and it gives the naturality of `c'` in the abelian sheaf.
 * [Stacks Project, Tag 0F78](https://stacks.math.columbia.edu/tag/0F78)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
-open scoped DirectSum
+open scoped _root_.DirectSum
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Eval
 
 variable (B : BigEtaleSite.{u}) {Y Z : B.Scheme} (g : Y ⟶ Z)
-  [LocallyOfFiniteType (B.inclusion.map g)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)]
   (G : Sheaf (SmallEtale.topology B Y.obj Y.property) AddCommGrpCat.{max (u + 1) v})
   (s : GeometricPoint Z.obj) (y : GeometricFiberPoint B g s)
 
@@ -131,9 +133,9 @@ end Eval
 section Formula
 
 variable (B : BigEtaleSite.{u}) {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
-  [IsSeparated (B.inclusion.map g)] [LocallyOfFiniteType (B.inclusion.map g)]
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyQuasiFinite (B.inclusion.map (f ≫ g))]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map g)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map (f ≫ g))]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
 
 /-- **The germ formula of Stacks 0F79** for a morphism `c : (f ≫ g)_! F ⟶ g_!(f_! F)`: for a
@@ -162,7 +164,7 @@ public def IsSepCompMap
 /-- Two elements of a stalk of `f'_! F'` are equal if all components of their images under the
 stalk decomposition agree. -/
 private theorem eq_of_fShriekStalkIso_hom_apply_eq {X' Y' : B.Scheme} (f' : X' ⟶ Y')
-    [LocallyOfFiniteType (B.inclusion.map f')] [LocallyQuasiFinite (B.inclusion.map f')]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f')] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f')]
     (t : GeometricPoint Y'.obj)
     {F' : Sheaf (SmallEtale.topology B X'.obj X'.property) AddCommGrpCat.{max (u + 1) v}}
     {a b : ↑(etaleStalk B Y'.obj Y'.property t ((fShriekFunctor.{u, v} B f').obj F').obj)}
@@ -174,7 +176,7 @@ private theorem eq_of_fShriekStalkIso_hom_apply_eq {X' Y' : B.Scheme} (f' : X' �
   (AddCommGrpCat.mono_iff_injective (fShriekStalkIso.{u, v} B f' t F').hom).1 inferInstance
     (DFinsupp.ext h)
 
-omit [IsSeparated (B.inclusion.map g)] in
+omit [AlgebraicGeometry.IsSeparated (B.inclusion.map g)] in
 /-- **Uniqueness.** A morphism `(f ≫ g)_! F ⟶ g_!(f_! F)` is determined by the germ formula. -/
 public theorem eq_of_isSepCompMap
     {c₁ c₂ : (fShriekFunctor.{u, v} B (f ≫ g)).obj F ⟶
@@ -283,7 +285,7 @@ public theorem isSepCompMap_sepCompShriekMap :
 
 /-- The stalk decomposition of Stacks 0F5F commutes with a morphism of sheaves, on germs. -/
 public theorem fShriekStalkIso_hom_germ_map {X' Y' : B.Scheme} (f' : X' ⟶ Y')
-    [LocallyOfFiniteType (B.inclusion.map f')] [LocallyQuasiFinite (B.inclusion.map f')]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f')] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f')]
     (t : GeometricPoint Y'.obj)
     {F₁ F₂ : Sheaf (SmallEtale.topology B X'.obj X'.property) AddCommGrpCat.{max (u + 1) v}}
     (φ : F₁ ⟶ F₂) (V : SmallEtale B Y'.obj Y'.property)
@@ -349,3 +351,4 @@ end Formula
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

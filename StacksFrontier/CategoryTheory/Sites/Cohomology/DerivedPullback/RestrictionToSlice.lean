@@ -61,9 +61,10 @@ and the resolution is built without binary products on the site.
 * [Stacks Project, Tag 06YS](https://stacks.math.columbia.edu/tag/06YS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 open Stacks.Cohomology.DerivedPullbackOnRingedTopoi
 open Stacks.Cohomology.DerivedPullbackCompositionOnTopoi
@@ -142,7 +143,7 @@ private def derivedPullbackObjIsoOfKFlat {A B : RingedSite.{u, u, u}}
     [B.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
     [HasSheafify A.J AddCommGrpCat.{u}] [A.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     [HasSheafify B.J AddCommGrpCat.{u}] [B.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-    (g : RingedToposSiteHom A B) (hmos : g.u.IsMorphismOfSites B.J A.J)
+    (g : RingedToposSiteHom A B) (hmos : (CategoryTheory.Functor.IsMorphismOfSites g.u B.J A.J))
     [(pullbackOnHomotopy g).HasLeftDerivedFunctor
       (HomotopyCategory.quasiIso
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf B.O))
@@ -233,3 +234,4 @@ theorem Hom.nonempty_derivedPullbackLocalizedIso
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

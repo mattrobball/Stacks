@@ -82,28 +82,28 @@ namespace AlgebraicGeometry
 /-- A morphism of relative dimension `d` has local fibre dimension `d` at every point of every
 fibre: the fibre is equidimensional of dimension `d` and locally of finite type over the residue
 field of its base point, so its local dimension is `d` everywhere. -/
-theorem RelativeDimension.topologicalKrullDimAt_fiber_eq {X S : Scheme.{u}}
-    (f : X ⟶ S) [LocallyOfFiniteType f] {d : ℕ} (hf : RelativeDimension f d) (s : S)
-    (x : f.fiber s) : topologicalKrullDimAt (f.fiber s) x = (d : WithBot ℕ∞) :=
-  have _ := Scheme.Hom.locallyOfFiniteType_fiberToSpecResidueField f s
-  topologicalKrullDimAt_eq_of_equidimensional (S.residueField s) (f.fiber s)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDimension.topologicalKrullDimAt_fiber_eq {X S : Scheme.{u}}
+    (f : X ⟶ S) [LocallyOfFiniteType f] {d : ℕ} (hf : Stacks.AlgebraicGeometry.RelativeDimension f d) (s : S)
+    (x : f.fiber s) : Stacks.topologicalKrullDimAt (f.fiber s) x = (d : WithBot ℕ∞) :=
+  have _ := Stacks.AlgebraicGeometry.Scheme.Hom.locallyOfFiniteType_fiberToSpecResidueField f s
+  Stacks.AlgebraicGeometry.topologicalKrullDimAt_eq_of_equidimensional (S.residueField s) (f.fiber s)
     (f.fiberToSpecResidueField s) (hf s ⟨x⟩).1 (hf s ⟨x⟩).2 x
 
 /-- **The generic dimension formula**, the scheme-level step of Stacks 0DS4. For a dominant
 morphism `g : W ⟶ V` of finite type between locally Noetherian schemes with `V` integral, there
 is a nonempty open subset of `W` on which `dim_w(W) = dim_{g(w)}(V) + dim_w(W_{g(w)})`. -/
 @[sga "3 VIB 1.2" "special case"]
-theorem exists_isOpen_nonempty_topologicalKrullDimAt_eq_add_fiber
+theorem _root_.Stacks.AlgebraicGeometry.exists_isOpen_nonempty_topologicalKrullDimAt_eq_add_fiber
     {W V : Scheme.{u}} (g : W ⟶ V) [IsIntegral V]
     [IsLocallyNoetherian W] [IsLocallyNoetherian V]
     [LocallyOfFiniteType g] [QuasiCompact g] [IsDominant g] :
     ∃ O : Set W, IsOpen O ∧ O.Nonempty ∧
-      ∀ w ∈ O, topologicalKrullDimAt W w =
-        topologicalKrullDimAt V (g w) +
-          topologicalKrullDimAt (g.fiber (g w)) (g.asFiber w) := by
+      ∀ w ∈ O, Stacks.topologicalKrullDimAt W w =
+        Stacks.topologicalKrullDimAt V (g w) +
+          Stacks.topologicalKrullDimAt (g.fiber (g w)) (g.asFiber w) := by
   classical
   -- Generic flatness: `g` is flat and of finite presentation over a dense open `V₁ ⊆ V`.
-  obtain ⟨V₁, hV₁dense, hflat, hfp⟩ := exists_dense_open_flat_finitePresentation_structureSheaf g
+  obtain ⟨V₁, hV₁dense, hflat, hfp⟩ := Stacks.AlgebraicGeometry.exists_dense_open_flat_finitePresentation_structureSheaf g
   have _ : LocallyOfFinitePresentation (g.resLE V₁ (g ⁻¹ᵁ V₁) le_rfl) :=
     hfp.locallyOfFinitePresentation
   set W₁ : W.Opens := g ⁻¹ᵁ V₁
@@ -113,7 +113,7 @@ theorem exists_isOpen_nonempty_topologicalKrullDimAt_eq_add_fiber
   have _ : Flat (W₁.ι ≫ g) := by rw [hjfact]; infer_instance
   have _ : LocallyOfFinitePresentation (W₁.ι ≫ g) := by rw [hjfact]; infer_instance
   -- Stacks 054T: open pieces of pure relative dimension, fibrewise dense.
-  obtain ⟨U, hUdense, hrel⟩ := exists_open_relativeDimension_fiberwise_dense (W₁.ι ≫ g)
+  obtain ⟨U, hUdense, hrel⟩ := Stacks.AlgebraicGeometry.exists_open_relativeDimension_fiberwise_dense (W₁.ι ≫ g)
   -- `W₁` is nonempty: the dense image of `g` meets the nonempty open `V₁`.
   obtain ⟨x₀⟩ : Nonempty W₁.toScheme := by
     obtain ⟨v, hvV₁, w, hw⟩ := (IsDominant.denseRange (f := g)).inter_open_nonempty
@@ -125,32 +125,32 @@ theorem exists_isOpen_nonempty_topologicalKrullDimAt_eq_add_fiber
   obtain ⟨d, hd⟩ := Opens.mem_iSup.mp hy
   -- The piece of pure relative dimension `d`, as an open of `W`.
   set k : (U d).toScheme ⟶ W := (U d).ι ≫ W₁.ι with hkdef
-  have hrd : RelativeDimension ((U d).ι ≫ W₁.ι ≫ g) d := hrel d
+  have hrd : Stacks.AlgebraicGeometry.RelativeDimension ((U d).ι ≫ W₁.ι ≫ g) d := hrel d
   refine ⟨Set.range k, k.isOpenEmbedding.isOpen_range, ⟨k ⟨_, hd⟩, _, rfl⟩, ?_⟩
   rintro w ⟨x, rfl⟩
   have hkx : k x = W₁.ι ((U d).ι x) := by simp [hkdef]
   -- Stacks 0AFE on the piece, which has relative dimension `d` over `V`.
-  have h0AFE := topologicalKrullDimAt_eq_add_of_relativeDimension ((U d).ι ≫ W₁.ι ≫ g) hrd x
+  have h0AFE := Stacks.AlgebraicGeometry.topologicalKrullDimAt_eq_add_of_relativeDimension ((U d).ι ≫ W₁.ι ≫ g) hrd x
   have hpt : ((U d).ι ≫ W₁.ι ≫ g) x = g (W₁.ι ((U d).ι x)) := by simp
   rw [hpt] at h0AFE
   -- `d` is the local fibre dimension of the piece, carried down the two open immersions.
-  have hval : topologicalKrullDimAt (((U d).ι ≫ W₁.ι ≫ g).fiber (((U d).ι ≫ W₁.ι ≫ g) x))
+  have hval : Stacks.topologicalKrullDimAt (((U d).ι ≫ W₁.ι ≫ g).fiber (((U d).ι ≫ W₁.ι ≫ g) x))
       (((U d).ι ≫ W₁.ι ≫ g).asFiber x) = (d : WithBot ℕ∞) :=
-    RelativeDimension.topologicalKrullDimAt_fiber_eq _ hrd _ _
+    Stacks.AlgebraicGeometry.RelativeDimension.topologicalKrullDimAt_fiber_eq _ hrd _ _
   -- The absolute local dimension is unchanged along each of them as well.
-  rwa [hkx, W₁.ι.isOpenEmbedding.topologicalKrullDimAt_eq ((U d).ι x),
-    (U d).ι.isOpenEmbedding.topologicalKrullDimAt_eq x,
-    ← fiberDimensionAt_comp_openImmersion W₁.ι g ((U d).ι x),
-    ← fiberDimensionAt_comp_openImmersion (U d).ι (W₁.ι ≫ g) x, hval]
+  rwa [hkx, (Stacks.Topology.IsOpenEmbedding.topologicalKrullDimAt_eq W₁.ι.isOpenEmbedding ((U d).ι x)),
+    (Stacks.Topology.IsOpenEmbedding.topologicalKrullDimAt_eq (U d).ι.isOpenEmbedding x),
+    ← Stacks.AlgebraicGeometry.fiberDimensionAt_comp_openImmersion W₁.ι g ((U d).ι x),
+    ← Stacks.AlgebraicGeometry.fiberDimensionAt_comp_openImmersion (U d).ι (W₁.ι ≫ g) x, hval]
 
 /-- Quasi-compactness passes to the induced morphism of reductions, as local finite type does in
 `AlgebraicGeometry.Scheme.locallyOfFiniteType_reductionMap`. -/
 @[ega "I 6.3.4" "clause (vi)"]
-instance quasiCompact_reductionMap {X S : Scheme.{u}} (f : X ⟶ S) [QuasiCompact f] :
-    QuasiCompact (Scheme.reductionMap f) :=
-  have : QuasiCompact (Scheme.reductionMap f ≫ S.reductionι) := by
-    rw [Scheme.reductionMap_comp_reductionι]; infer_instance
-  QuasiCompact.of_comp (Scheme.reductionMap f) S.reductionι
+instance _root_.Stacks.AlgebraicGeometry.quasiCompact_reductionMap {X S : Scheme.{u}} (f : X ⟶ S) [QuasiCompact f] :
+    QuasiCompact (Stacks.AlgebraicGeometry.Scheme.reductionMap f) :=
+  have : QuasiCompact (Stacks.AlgebraicGeometry.Scheme.reductionMap f ≫ (Stacks.AlgebraicGeometry.Scheme.reductionι S)) := by
+    rw [Stacks.AlgebraicGeometry.Scheme.reductionMap_comp_reductionι]; infer_instance
+  QuasiCompact.of_comp (Stacks.AlgebraicGeometry.Scheme.reductionMap f) (Stacks.AlgebraicGeometry.Scheme.reductionι S)
 
 /-- **The generic dimension formula without a reducedness hypothesis**, the scheme-level step of
 Stacks 0DS4 in the form its proof uses it: for a dominant morphism `g : W ⟶ V` of finite type
@@ -163,45 +163,45 @@ quantities are unchanged: `X_red ⟶ X` is a homeomorphism on points, so the two
 dimensions transport, and the fibres of `g` and of `W_red ⟶ V_red` are homeomorphic by
 `Stacks.Divisors.fiberReductionHomeo`, so the local fibre dimension transports too. -/
 @[sga "3 VIB 1.2" "more general"]
-theorem exists_isOpen_nonempty_topologicalKrullDimAt_eq_add_fiber_of_irreducibleSpace
+theorem _root_.Stacks.AlgebraicGeometry.exists_isOpen_nonempty_topologicalKrullDimAt_eq_add_fiber_of_irreducibleSpace
     {W V : Scheme.{u}} (g : W ⟶ V) [IrreducibleSpace V]
     [IsLocallyNoetherian W] [IsLocallyNoetherian V]
     [LocallyOfFiniteType g] [QuasiCompact g] [IsDominant g] :
     ∃ O : Set W, IsOpen O ∧ O.Nonempty ∧
-      ∀ w ∈ O, topologicalKrullDimAt W w =
-        topologicalKrullDimAt V (g w) +
-          topologicalKrullDimAt (g.fiber (g w)) (g.asFiber w) := by
+      ∀ w ∈ O, Stacks.topologicalKrullDimAt W w =
+        Stacks.topologicalKrullDimAt V (g w) +
+          Stacks.topologicalKrullDimAt (g.fiber (g w)) (g.asFiber w) := by
   -- The reduction of a locally Noetherian scheme is locally Noetherian, `X_red ⟶ X` being a
   -- closed immersion and so locally of finite type.
-  have _ : IsLocallyNoetherian W.reduction := LocallyOfFiniteType.isLocallyNoetherian W.reductionι
-  have _ : IsLocallyNoetherian V.reduction := LocallyOfFiniteType.isLocallyNoetherian V.reductionι
+  have _ : IsLocallyNoetherian (Stacks.AlgebraicGeometry.Scheme.reduction W) := LocallyOfFiniteType.isLocallyNoetherian (Stacks.AlgebraicGeometry.Scheme.reductionι W)
+  have _ : IsLocallyNoetherian (Stacks.AlgebraicGeometry.Scheme.reduction V) := LocallyOfFiniteType.isLocallyNoetherian (Stacks.AlgebraicGeometry.Scheme.reductionι V)
   obtain ⟨O', hO'open, hO'ne, hO'⟩ :=
-    exists_isOpen_nonempty_topologicalKrullDimAt_eq_add_fiber (Scheme.reductionMap g)
-  refine ⟨Scheme.reductionHomeo W '' O', (Scheme.reductionHomeo W).isOpenMap _ hO'open,
+    Stacks.AlgebraicGeometry.exists_isOpen_nonempty_topologicalKrullDimAt_eq_add_fiber (Stacks.AlgebraicGeometry.Scheme.reductionMap g)
+  refine ⟨Stacks.AlgebraicGeometry.Scheme.reductionHomeo W '' O', (Stacks.AlgebraicGeometry.Scheme.reductionHomeo W).isOpenMap _ hO'open,
     hO'ne.image _, ?_⟩
   rintro w ⟨w', hw', rfl⟩
-  set s' := Scheme.reductionMap g w'
-  set y' := (Scheme.reductionMap g).asFiber w'
-  have hbase : g (Scheme.reductionHomeo W w') = V.reductionι s' :=
+  set s' := Stacks.AlgebraicGeometry.Scheme.reductionMap g w'
+  set y' := (Stacks.AlgebraicGeometry.Scheme.reductionMap g).asFiber w'
+  have hbase : g (Stacks.AlgebraicGeometry.Scheme.reductionHomeo W w') = (Stacks.AlgebraicGeometry.Scheme.reductionι V s') :=
     Stacks.Divisors.apply_reductionHomeo g w'
   -- The fibre comparison carries the chosen point of the fibre of `W_red ⟶ V_red` to the
   -- chosen point of the fibre of `g`.
-  have hz : g.fiberι (V.reductionι s') (Stacks.Divisors.fiberReductionHomeo g s' y') =
-      Scheme.reductionHomeo W w' := by
+  have hz : g.fiberι ((Stacks.AlgebraicGeometry.Scheme.reductionι V s')) (Stacks.Divisors.fiberReductionHomeo g s' y') =
+      Stacks.AlgebraicGeometry.Scheme.reductionHomeo W w' := by
     rw [Stacks.Divisors.fiberReductionHomeo,
-      fiberι_fiberHomeoOfSquare g (Scheme.reductionMap g) (Scheme.reductionHomeo W) V.reductionι
-        V.injective_reductionι (Stacks.Divisors.apply_reductionHomeo g) s' y']
-    exact congrArg (Scheme.reductionHomeo W)
-      (Scheme.Hom.fiberι_asFiber (Scheme.reductionMap g) w')
-  have hfib : topologicalKrullDimAt (g.fiber (g (Scheme.reductionHomeo W w')))
-        (g.asFiber (Scheme.reductionHomeo W w')) =
-      topologicalKrullDimAt ((Scheme.reductionMap g).fiber s') y' := by
-    rw [← hz, Scheme.Hom.topologicalKrullDimAt_fiber_fiberι]
-    exact (topologicalKrullDimAt_eq_of_homeomorph
+      Stacks.AlgebraicGeometry.fiberι_fiberHomeoOfSquare g (Stacks.AlgebraicGeometry.Scheme.reductionMap g) (Stacks.AlgebraicGeometry.Scheme.reductionHomeo W) (Stacks.AlgebraicGeometry.Scheme.reductionι V)
+        (Stacks.AlgebraicGeometry.Scheme.injective_reductionι V) (Stacks.Divisors.apply_reductionHomeo g) s' y']
+    exact congrArg (Stacks.AlgebraicGeometry.Scheme.reductionHomeo W)
+      (Scheme.Hom.fiberι_asFiber (Stacks.AlgebraicGeometry.Scheme.reductionMap g) w')
+  have hfib : Stacks.topologicalKrullDimAt (g.fiber (g (Stacks.AlgebraicGeometry.Scheme.reductionHomeo W w')))
+        (g.asFiber (Stacks.AlgebraicGeometry.Scheme.reductionHomeo W w')) =
+      Stacks.topologicalKrullDimAt ((Stacks.AlgebraicGeometry.Scheme.reductionMap g).fiber s') y' := by
+    rw [← hz, Stacks.AlgebraicGeometry.Scheme.Hom.topologicalKrullDimAt_fiber_fiberι]
+    exact (Stacks.topologicalKrullDimAt_eq_of_homeomorph
       (Stacks.Divisors.fiberReductionHomeo g s') y').symm
-  rw [hfib, hbase, ← topologicalKrullDimAt_eq_of_homeomorph (Scheme.reductionHomeo W) w',
-    show V.reductionι s' = Scheme.reductionHomeo V s' from rfl,
-    ← topologicalKrullDimAt_eq_of_homeomorph (Scheme.reductionHomeo V) s']
+  rw [hfib, hbase, ← Stacks.topologicalKrullDimAt_eq_of_homeomorph (Stacks.AlgebraicGeometry.Scheme.reductionHomeo W) w',
+    show (Stacks.AlgebraicGeometry.Scheme.reductionι V) s' = Stacks.AlgebraicGeometry.Scheme.reductionHomeo V s' from rfl,
+    ← Stacks.topologicalKrullDimAt_eq_of_homeomorph (Stacks.AlgebraicGeometry.Scheme.reductionHomeo V) s']
   exact hO' w' hw'
 
 end AlgebraicGeometry

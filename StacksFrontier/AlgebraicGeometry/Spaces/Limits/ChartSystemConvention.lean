@@ -61,7 +61,8 @@ This file proves two things about that convention.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -104,7 +105,7 @@ is, stage by stage, the base change of `F` along `p : Y ⟶ T`, then the base ch
 limit of `F` is a limit of `G`. This is `CategoryTheory.Limits.isLimitOfIsPullbackOfIsConnected`
 applied to the cone of `CategoryTheory.Limits.coneOfIsPullbackStages`, the squares it asks for
 being obtained by cancelling the stage-wise squares from the square of `P`. -/
-noncomputable def isLimitConeOfIsPullbackStages [IsConnected K] (hcF : IsLimit cF) :
+noncomputable def isLimitConeOfIsPullbackStages [CategoryTheory.IsConnected K] (hcF : IsLimit cF) :
     IsLimit (coneOfIsPullbackStages α hα w p γ hγ h cF t ht fst snd hP) :=
   isLimitOfIsPullbackOfIsConnected { app := α, naturality := fun _ _ f => hα f } _ cF
     { hom := fst, w := fun k => ((h k).lift_fst _ _ _).symm }
@@ -145,8 +146,9 @@ end Cartesian
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Scheme-valued points of a limit in the site -/
 
@@ -158,7 +160,7 @@ variable {J : Type u} [Category.{u} J] [IsCofiltered J] {E : J ⥤ BigFppfOver B
 projections.** The limit is only a limit in the site, but a scheme of the site becomes an object
 of the site over `S` through either of the two morphisms, which agree over `S` because they agree
 after a projection. -/
-theorem BigFppfOver.toScheme_hom_ext_of_isLimit {c : Cone E} (hc : IsLimit c) {X : Scheme.{u}}
+theorem BigFppfOver.toScheme_hom_ext_of_isLimit {c : Cone E} (hc : IsLimit c) {X : AlgebraicGeometry.Scheme.{u}}
     (hX : B.Contains X) {a b : X ⟶ (BigFppfOver.toScheme B S hS).obj c.pt}
     (h : ∀ j, a ≫ (BigFppfOver.toScheme B S hS).map (c.π.app j) =
       b ≫ (BigFppfOver.toScheme B S hS).map (c.π.app j)) : a = b := by
@@ -176,7 +178,7 @@ theorem BigFppfOver.toScheme_hom_ext_of_isLimit {c : Cone E} (hc : IsLimit c) {X
 limit of the site.** The family makes the scheme an object of the site over `S`, and a cone of the
 site over the diagram. -/
 theorem BigFppfOver.exists_toScheme_lift_of_isLimit {c : Cone E} (hc : IsLimit c)
-    {X : Scheme.{u}} (hX : B.Contains X) (x : ∀ j, X ⟶ (BigFppfOver.toScheme B S hS).obj (E.obj j))
+    {X : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (x : ∀ j, X ⟶ (BigFppfOver.toScheme B S hS).obj (E.obj j))
     (hx : ∀ {i j : J} (f : i ⟶ j), x i ≫ (BigFppfOver.toScheme B S hS).map (E.map f) = x j) :
     ∃ s : X ⟶ (BigFppfOver.toScheme B S hS).obj c.pt,
       ∀ j, s ≫ (BigFppfOver.toScheme B S hS).map (c.π.app j) = x j := by
@@ -220,24 +222,24 @@ end SiteLimit
 /-- **A monomorphism of schemes which has a section over every member of an open cover of its
 target is an isomorphism.** Over each member the restriction is a monomorphism with a right
 inverse, and being an isomorphism is local on the target. -/
-theorem Scheme.isIso_of_mono_of_iSup_eq_top {X Y : Scheme.{u}} (f : X ⟶ Y) [Mono f] {ι : Type*}
-    (U : ι → Y.Opens) (hU : iSup U = ⊤) (s : ∀ i, (U i : Scheme) ⟶ X)
+theorem Scheme.isIso_of_mono_of_iSup_eq_top {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [Mono f] {ι : Type*}
+    (U : ι → Y.Opens) (hU : iSup U = ⊤) (s : ∀ i, (U i : AlgebraicGeometry.Scheme) ⟶ X)
     (hs : ∀ i, s i ≫ f = (U i).ι) : IsIso f := by
   rw [← MorphismProperty.isomorphisms.iff,
-    IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := MorphismProperty.isomorphisms Scheme) U hU]
+    AlgebraicGeometry.IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := MorphismProperty.isomorphisms AlgebraicGeometry.Scheme) U hU]
   intro i
   have hle : Set.range (s i) ⊆ Set.range (f ⁻¹ᵁ U i).ι := by
     rintro _ ⟨y, rfl⟩
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     change f ((s i) y) ∈ U i
-    rw [← Scheme.Hom.comp_apply, hs]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hs]
     exact y.property
-  let t := IsOpenImmersion.lift (f ⁻¹ᵁ U i).ι (s i) hle
+  let t := AlgebraicGeometry.IsOpenImmersion.lift (f ⁻¹ᵁ U i).ι (s i) hle
   have ht : t ≫ f ∣_ U i = 𝟙 _ := by
-    rw [← cancel_mono (U i).ι, Category.assoc, morphismRestrict_ι, IsOpenImmersion.lift_fac_assoc,
+    rw [← cancel_mono (U i).ι, Category.assoc, AlgebraicGeometry.morphismRestrict_ι, AlgebraicGeometry.IsOpenImmersion.lift_fac_assoc,
       hs, Category.id_comp]
   have : IsSplitEpi (f ∣_ U i) := IsSplitEpi.mk' ⟨t, ht⟩
-  have : Mono (f ∣_ U i) := mono_of_mono_fac (morphismRestrict_ι f (U i))
+  have : Mono (f ∣_ U i) := mono_of_mono_fac (AlgebraicGeometry.morphismRestrict_ι f (U i))
   exact isIso_of_mono_of_isSplitEpi _
 
 /-- **The base change of a limit of the site along an affine point of a stage lies in the site,
@@ -252,7 +254,7 @@ theorem BigFppfOver.contains_of_isPullback_of_limitInSite {J : Type u} [Category
     {ιs : (BigAffineFppf.inclusion B S hS).obj Zs ⟶ E.obj i₀}
     (C : Space.AffineChartSystem B S hS i₀ (E ⋙ yoneda) Zs (yoneda.map ιs))
     (hL : BigFppfOver.LimitInSite C.siteDiagram)
-    {d : Cone (E ⋙ BigFppfOver.toScheme B S hS)} (hd : IsLimit d) {P : Scheme.{u}}
+    {d : Cone (E ⋙ BigFppfOver.toScheme B S hS)} (hd : IsLimit d) {P : AlgebraicGeometry.Scheme.{u}}
     (fst : P ⟶ d.pt) (snd : P ⟶ (BigFppfOver.toScheme B S hS).obj
       ((BigAffineFppf.inclusion B S hS).obj Zs))
     (hP : IsPullback fst snd (d.π.app i₀) ((BigFppfOver.toScheme B S hS).map ιs)) :
@@ -291,12 +293,12 @@ theorem BigFppfOver.contains_of_isPullback_of_limitInSite {J : Type u} [Category
     congr 1
     apply yoneda.map_injective
     simpa only [Functor.map_comp, Functor.map_preimage] using C.baseMap_naturality f
-  have _ : IsConnected (Over i₀) := IsCofiltered.isConnected _
-  have hlim := isLimitConeOfIsPullbackStages (G := underlyingDiagram C.siteDiagram)
+  have _ : CategoryTheory.IsConnected (Over i₀) := IsCofiltered.isConnected _
+  have hlim := CategoryTheory.Limits.isLimitConeOfIsPullbackStages (G := underlyingDiagram C.siteDiagram)
     (F := Over.forget i₀ ⋙ D') a ha (fun k => D'.map k.hom) _ b hb hsq
     (d.whisker (Over.forget i₀)) (d.π.app i₀) (fun k => d.w k.hom) fst snd hP
     ((Functor.Initial.isLimitWhiskerEquiv (Over.forget i₀) _).symm hd)
-  simpa only [coneOfIsPullbackStages_pt] using hL _ hlim
+  simpa only [CategoryTheory.Limits.coneOfIsPullbackStages_pt] using hL _ hlim
 
 /-! ### Limits of the site whose limit of underlying schemes is formed in the site -/
 
@@ -333,9 +335,9 @@ noncomputable def isLimitMapConeToSchemeOfIsLimitMapConeYoneda
       fun f => Space.isAffineHom_of_presheaf
         ((Space.presheaf_yoneda_map_iff B S hS (P := @_root_.AlgebraicGeometry.IsAffineHom)
           inferInstance (E.map f)).mpr (hAffine f))
-    have key : ∀ U : (D'.obj i₀).affineOpens, B.Contains (limit.π D' i₀ ⁻¹ᵁ U.val : Scheme) := by
+    have key : ∀ U : (D'.obj i₀).affineOpens, B.Contains (limit.π D' i₀ ⁻¹ᵁ U.val : AlgebraicGeometry.Scheme) := by
       intro U
-      have hU : B.Contains (U.val : Scheme) :=
+      have hU : B.Contains (U.val : AlgebraicGeometry.Scheme) :=
         Scheme.size_lt_of_isOpenImmersion U.val.ι (E.obj i₀).left.property
       let Zs : BigAffineFppf B S hS :=
         ⟨siteObject B S hS hU (U.val.ι ≫ B.inclusion.map (E.obj i₀).hom), U.property⟩
@@ -344,8 +346,8 @@ noncomputable def isLimitMapConeToSchemeOfIsLimitMapConeYoneda
       let Ch := Space.affineChartSystem B S hS i₀ (E ⋙ yoneda) Zs (yoneda.map ιs) hAffSp
       exact BigFppfOver.contains_of_isPullback_of_limitInSite Ch
         (hconv i₀ Zs (yoneda.map ιs) Ch.diagram Ch.iso) (limit.isLimit D')
-        (limit.π D' i₀ ⁻¹ᵁ U.val).ι (limit.π D' i₀ ∣_ U.val) (isPullback_morphismRestrict _ _).flip
-    have hsec : ∀ U : (D'.obj i₀).affineOpens, ∃ s : (limit.π D' i₀ ⁻¹ᵁ U.val : Scheme) ⟶
+        (limit.π D' i₀ ⁻¹ᵁ U.val).ι (limit.π D' i₀ ∣_ U.val) (AlgebraicGeometry.isPullback_morphismRestrict _ _).flip
+    have hsec : ∀ U : (D'.obj i₀).affineOpens, ∃ s : (limit.π D' i₀ ⁻¹ᵁ U.val : AlgebraicGeometry.Scheme) ⟶
         (BigFppfOver.toScheme B S hS).obj c.pt, s ≫ φ = (limit.π D' i₀ ⁻¹ᵁ U.val).ι := by
       intro U
       obtain ⟨s, hs⟩ := BigFppfOver.exists_toScheme_lift_of_isLimit hcs (key U)
@@ -358,7 +360,7 @@ noncomputable def isLimitMapConeToSchemeOfIsLimitMapConeYoneda
       exact hs j
     exact Scheme.isIso_of_mono_of_iSup_eq_top φ
       (fun U : (D'.obj i₀).affineOpens => limit.π D' i₀ ⁻¹ᵁ U.val)
-      ((limit.π D' i₀).iSup_preimage_eq_top (iSup_affineOpens_eq_top _))
+      ((limit.π D' i₀).iSup_preimage_eq_top (AlgebraicGeometry.iSup_affineOpens_eq_top _))
       (fun U => (hsec U).choose) (fun U => (hsec U).choose_spec)
   have : IsIso ((limit.isLimit D').lift ((BigFppfOver.toScheme B S hS).mapCone c)) := this
   exact IsLimit.ofPointIso (limit.isLimit D')
@@ -385,11 +387,11 @@ theorem Space.AffineChartSystem.exists_isPullback_pullbackDiagramAlong
     (wk : ∀ k, C.siteDiagram.obj k ⟶ (BigAffineFppf.inclusion B S hS).obj Z)
     (hwk : ∀ k, yoneda.map (wk k) = C.baseMap k)
     (hw : ∀ {k l : Over i} (f : k ⟶ l), C.siteDiagram.map f ≫ wk l = wk k) :
-    ∃ β : ∀ k : Over i, (pullbackDiagramAlong C.siteDiagram wk hw p).obj k ⟶ V.obj k.left,
+    ∃ β : ∀ k : Over i, (CategoryTheory.Limits.pullbackDiagramAlong C.siteDiagram wk hw p).obj k ⟶ V.obj k.left,
       (∀ k, IsPullback (β k) (pullback.snd (wk k) p) (V.map k.hom) q) ∧
       ∀ {k l : Over i} (f : k ⟶ l),
-        (pullbackDiagramAlong C.siteDiagram wk hw p).map f ≫ β l = β k ≫ V.map f.left := by
-  let Q : Over i ⥤ BigFppfOver B S hS := pullbackDiagramAlong C.siteDiagram wk hw p
+        (CategoryTheory.Limits.pullbackDiagramAlong C.siteDiagram wk hw p).map f ≫ β l = β k ≫ V.map f.left := by
+  let Q : Over i ⥤ BigFppfOver B S hS := CategoryTheory.Limits.pullbackDiagramAlong C.siteDiagram wk hw p
   have hout : ∀ k, IsPullback (yoneda.map (pullback.fst (wk k) p) ≫ C.stageMap k)
       (yoneda.map (pullback.snd (wk k) p)) (D.map k.hom) (yoneda.map p ≫ g) := fun k => by
     have h1 := (IsPullback.of_hasPullback (wk k) p).map yoneda
@@ -419,11 +421,11 @@ theorem Space.AffineChartSystem.exists_isPullback_pullbackDiagramAlong
         rw [← Functor.map_comp, ← V.map_comp, Over.w f]
       have h2 : yoneda.map (Q.map f) ≫ yoneda.map (pullback.snd (wk l) p) =
           yoneda.map (pullback.snd (wk k) p) := by
-        rw [← Functor.map_comp, pullbackDiagramAlong_map_snd]
+        rw [← Functor.map_comp, CategoryTheory.Limits.pullbackDiagramAlong_map_snd]
       simp only [Category.assoc, IsPullback.lift_fst, h1, reassoc_of% h2]
     · have h3 : yoneda.map (Q.map f) ≫ yoneda.map (pullback.fst (wk l) p) =
           yoneda.map (pullback.fst (wk k) p) ≫ yoneda.map (C.siteDiagram.map f) := by
-        rw [← Functor.map_comp, pullbackDiagramAlong_map_fst, Functor.map_comp]
+        rw [← Functor.map_comp, CategoryTheory.Limits.pullbackDiagramAlong_map_fst, Functor.map_comp]
       have h4 : yoneda.map (V.map f.left) ≫ v.app l.left = v.app k.left ≫ D.map f.left :=
         v.naturality f.left
       simp only [Category.assoc, IsPullback.lift_snd, h4, IsPullback.lift_snd_assoc,
@@ -440,20 +442,20 @@ theorem Space.AffineChartSystem.limitInSite_of_isPullback_pullbackDiagramAlong
     {g : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj Z) ⟶ D.obj i}
     (C : Space.AffineChartSystem B S hS i D Z g) (V : J ⥤ BigFppfOver B S hS)
     {Z' : BigFppfOver B S hS} (p : Z' ⟶ (BigAffineFppf.inclusion B S hS).obj Z)
-    (q : Z' ⟶ V.obj i) [Surjective ((BigFppfOver.toScheme B S hS).map p)]
-    [Flat ((BigFppfOver.toScheme B S hS).map p)]
+    (q : Z' ⟶ V.obj i) [AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map p)]
+    [AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map p)]
     (c : Cone (V ⋙ BigFppfOver.toScheme B S hS)) (hc : IsLimit c) (hsize : B.Contains c.pt)
     (wk : ∀ k, C.siteDiagram.obj k ⟶ (BigAffineFppf.inclusion B S hS).obj Z)
     (hw : ∀ {k l : Over i} (f : k ⟶ l), C.siteDiagram.map f ≫ wk l = wk k)
-    (β : ∀ k : Over i, (pullbackDiagramAlong C.siteDiagram wk hw p).obj k ⟶ V.obj k.left)
+    (β : ∀ k : Over i, (CategoryTheory.Limits.pullbackDiagramAlong C.siteDiagram wk hw p).obj k ⟶ V.obj k.left)
     (hβpb : ∀ k, IsPullback (β k) (pullback.snd (wk k) p) (V.map k.hom) q)
     (hβnat : ∀ {k l : Over i} (f : k ⟶ l),
-      (pullbackDiagramAlong C.siteDiagram wk hw p).map f ≫ β l = β k ≫ V.map f.left) :
+      (CategoryTheory.Limits.pullbackDiagramAlong C.siteDiagram wk hw p).map f ≫ β l = β k ≫ V.map f.left) :
     BigFppfOver.LimitInSite C.siteDiagram := by
   intro e he
   have _ : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) :=
     comp_preservesLimitsOfShape _ _
-  let Q : Over i ⥤ BigFppfOver B S hS := pullbackDiagramAlong C.siteDiagram wk hw p
+  let Q : Over i ⥤ BigFppfOver B S hS := CategoryTheory.Limits.pullbackDiagramAlong C.siteDiagram wk hw p
   let T := BigFppfOver.toScheme B S hS
   let k₀ : Over i := Over.mk (𝟙 i)
   let t₁ : e.pt ⟶ T.obj ((BigAffineFppf.inclusion B S hS).obj Z) := e.π.app k₀ ≫ T.map (wk k₀)
@@ -464,17 +466,17 @@ theorem Space.AffineChartSystem.limitInSite_of_isPullback_pullbackDiagramAlong
     rw [← hw h₀, T.map_comp, ← Category.assoc, h]
   have hγ : ∀ {k l : Over i} (f : k ⟶ l),
       (Q ⋙ T).map f ≫ T.map (pullback.snd (wk l) p) = T.map (pullback.snd (wk k) p) :=
-    fun f => by rw [Functor.comp_map, ← T.map_comp, pullbackDiagramAlong_map_snd]
-  have _ : IsConnected (Over i) := IsCofiltered.isConnected _
-  have lim₁ := isLimitConeOfIsPullbackStages (G := Q ⋙ T)
+    fun f => by rw [Functor.comp_map, ← T.map_comp, CategoryTheory.Limits.pullbackDiagramAlong_map_snd]
+  have _ : CategoryTheory.IsConnected (Over i) := IsCofiltered.isConnected _
+  have lim₁ := CategoryTheory.Limits.isLimitConeOfIsPullbackStages (G := Q ⋙ T)
     (F := underlyingDiagram C.siteDiagram) (fun k => T.map (pullback.fst (wk k) p))
     (fun f => by
       change T.map (Q.map f) ≫ _ = _ ≫ T.map (C.siteDiagram.map f)
-      rw [← T.map_comp, pullbackDiagramAlong_map_fst, T.map_comp])
+      rw [← T.map_comp, CategoryTheory.Limits.pullbackDiagramAlong_map_fst, T.map_comp])
     (fun k => T.map (wk k)) (T.map p) (fun k => T.map (pullback.snd (wk k) p)) hγ
     (fun k => (IsPullback.of_hasPullback (wk k) p).map T) e t₁ ht₁
     (pullback.fst t₁ (T.map p)) (pullback.snd _ _) (IsPullback.of_hasPullback _ _) he
-  have lim₂ := isLimitConeOfIsPullbackStages (G := Q ⋙ T)
+  have lim₂ := CategoryTheory.Limits.isLimitConeOfIsPullbackStages (G := Q ⋙ T)
     (F := Over.forget i ⋙ V ⋙ T) (fun k => T.map (β k))
     (fun f => by
       change T.map (Q.map f) ≫ _ = _ ≫ T.map (V.map f.left)
@@ -484,7 +486,7 @@ theorem Space.AffineChartSystem.limitInSite_of_isPullback_pullbackDiagramAlong
     (pullback.fst (c.π.app i) (T.map q)) (pullback.snd _ _) (IsPullback.of_hasPullback _ _)
     ((Functor.Initial.isLimitWhiskerEquiv (Over.forget i) c).symm hc)
   have hsz := Scheme.size_congr (lim₁.conePointUniqueUpToIso lim₂)
-  rw [coneOfIsPullbackStages_pt, coneOfIsPullbackStages_pt] at hsz
+  rw [CategoryTheory.Limits.coneOfIsPullbackStages_pt, CategoryTheory.Limits.coneOfIsPullbackStages_pt] at hsz
   have hsz₁ : B.Contains (pullback t₁ (T.map p)) := by
     change Scheme.size _ < _
     rw [hsz]
@@ -515,8 +517,8 @@ theorem Space.AffineChartSystem.limitInSite_of_isPullback
       IsPullback (yoneda.map (V.map k.hom)) (v.app k.left) (v.app i) (D.map k.hom))
     {Z' : BigFppfOver B S hS} (p : Z' ⟶ (BigAffineFppf.inclusion B S hS).obj Z)
     (q : Z' ⟶ V.obj i) (hZ' : IsPullback (yoneda.map q) (yoneda.map p) (v.app i) g)
-    [Surjective ((BigFppfOver.toScheme B S hS).map p)]
-    [Flat ((BigFppfOver.toScheme B S hS).map p)]
+    [AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map p)]
+    [AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map p)]
     (c : Cone (V ⋙ BigFppfOver.toScheme B S hS)) (hc : IsLimit c) (hsize : B.Contains c.pt) :
     BigFppfOver.LimitInSite C.siteDiagram := by
   obtain ⟨wk, hwk⟩ : ∃ wk : ∀ k, C.siteDiagram.obj k ⟶ (BigAffineFppf.inclusion B S hS).obj Z,
@@ -545,20 +547,21 @@ theorem Space.siteContainsBaseChangeLimits_of_chartSystem
     (D : J ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (V : J ⥤ BigFppfOver B S hS) (v : V ⋙ yoneda ⟶ D)
     (hvs : ∀ j, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) (v.app j))
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) (v.app j))
     (hve : ∀ j, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) (v.app j))
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) (v.app j))
     (hcart : ∀ {i j : J} (f : i ⟶ j),
       IsPullback (yoneda.map (V.map f)) (v.app i) (v.app j) (D.map f))
     (c : Cone (V ⋙ BigFppfOver.toScheme B S hS)) (hc : IsLimit c) (hsize : B.Contains c.pt) :
     Space.SiteContainsBaseChangeLimits B S hS D := by
   intro i Z g W hW
   obtain ⟨Z', p, q₀, hZ'⟩ := (hvs i).1 g
-  have _ : Etale ((BigFppfOver.toScheme B S hS).map p) := (hve i).2 g q₀ p hZ'
-  have _ : Surjective ((BigFppfOver.toScheme B S hS).map p) := (hvs i).2 g q₀ p hZ'
+  have _ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) := (hve i).2 g q₀ p hZ'
+  have _ : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map p) := (hvs i).2 g q₀ p hZ'
   exact Space.AffineChartSystem.limitInSite_of_isPullback ⟨W, hW⟩ V v (fun k => hcart k.hom) p
     (yoneda.preimage q₀) (by rwa [Functor.map_preimage]) c hc hsize
 
 end ChartSystem
 
 end AlgebraicGeometry
+end Stacks

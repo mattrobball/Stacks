@@ -19,6 +19,7 @@ Every open immersion of schemes is G-unramified.
 * [Stacks Project, Tag 02GB](https://stacks.math.columbia.edu/tag/02GB)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -26,11 +27,12 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An open immersion of schemes is G-unramified. -/
 @[stacks 02GB]
-public instance gUnramified_of_isOpenImmersion {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsOpenImmersion f] : GUnramified f := by
+public instance gUnramified_of_isOpenImmersion {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsOpenImmersion f] : GUnramified f := by
   refine ⟨fun x => ?_⟩
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
@@ -39,7 +41,7 @@ public instance gUnramified_of_isOpenImmersion {X S : Scheme.{u}} (f : X ⟶ S)
   let : Algebra Γ(S, f ''ᵁ U) Γ(X, U) :=
     (f.appLE (f ''ᵁ U) U (f.preimage_image_eq U).ge).hom.toAlgebra
   have : IsIso (f.appLE (f ''ᵁ U) U (f.preimage_image_eq U).ge) := by
-    rw [← Scheme.Hom.appIso_hom' f U]; infer_instance
+    rw [← AlgebraicGeometry.Scheme.Hom.appIso_hom' f U]; infer_instance
   let algIso := AlgEquiv.ofBijective (Algebra.ofId Γ(S, f ''ᵁ U) Γ(X, U))
     (ConcreteCategory.bijective_of_isIso
       (f.appLE (f ''ᵁ U) U (f.preimage_image_eq U).ge))
@@ -49,3 +51,4 @@ public instance gUnramified_of_isOpenImmersion {X S : Scheme.{u}} (f : X ⟶ S)
 end AlgebraicGeometry
 
 end
+end Stacks

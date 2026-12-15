@@ -32,6 +32,7 @@ distinguished triangles, is shown in
 * `AlgebraicGeometry.Space.tensorPullbackComplexComparison`: `𝒢^• ⊗^L Lf^*M ⟶ 𝒢^• ⊗ f^*M`.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtale_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -40,13 +41,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS}
 
 attribute [local instance] HasDerivedCategory.standard
@@ -105,7 +107,7 @@ instance : NatTrans.CommShift (smallEtaleDerivedModulePullbackComplexComparison 
       (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y))).inv ℤ :=
     NatTrans.CommShift.of_iso_inv _ _
   let : NatTrans.CommShift (smallEtaleDerivedModulePullbackComparison B S hS f) ℤ :=
-    Functor.IsLeftDerivedFunctor.natTrans_commShift (smallEtaleDerivedModulePullback B S hS f)
+    CategoryTheory.Functor.IsLeftDerivedFunctor.natTrans_commShift (smallEtaleDerivedModulePullback B S hS f)
       (smallEtaleDerivedModulePullbackComparison B S hS f) (smallEtaleModuleQuasiIso B S hS Y) ℤ
   unfold smallEtaleDerivedModulePullbackComplexComparison
   infer_instance
@@ -326,7 +328,7 @@ theorem quasiIso_tensorPullbackComplex_map (a b : ℤ)
             (X := smallEtaleRingedTopos B S hS X) (Y := smallEtaleRingedTopos B S hS Y)
             (smallEtaleRingedToposHom B S hS f) (G.X n)
         intro i
-        exact (hC i).map ((tensorPullbackBifunctor f).obj (G.X n))
+        exact (HomologicalComplex.ExactAt.map (hC i) ((tensorPullbackBifunctor f).obj (G.X n)))
   exact CochainComplex.KFlatBifunctor.quasiIso_of_kFlatLeft (tensorPullbackBifunctor f) G
     ((CochainComplex.KFlatBifunctor.kFlatLeft_iff_kFlat_flip _ G).2 hK) q hq
 
@@ -396,3 +398,4 @@ theorem isIso_tensorPullbackComplexNatTrans_app_single (a b : ℤ)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

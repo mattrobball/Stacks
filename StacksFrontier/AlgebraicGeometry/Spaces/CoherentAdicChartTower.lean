@@ -54,18 +54,20 @@ over the completion of `A`.
 * [Stacks Project, Tag 0316](https://stacks.math.columbia.edu/tag/0316)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
@@ -76,7 +78,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 inverse system `n ↦ E_n(V)` of modules over the ring `𝒪_F(V)` of the chart. -/
 def chartSectionsSystem (E : ℕᵒᵖ ⥤ Modules.{u, u} B S hS F hF) (V : SmallEtale B S hS F) :
     ℕᵒᵖ ⥤ ModuleCat.{u} (chartRing B S hS F hF V) :=
-  E ⋙ SheafOfModules.evaluation
+  E ⋙ _root_.SheafOfModules.evaluation
     ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)) (op V)
 
 /-- The term at level `n` of the tower of sections is the sections at that level. -/
@@ -106,7 +108,7 @@ theorem isCartesianOnAffineCharts_of_isCoherentAdicSystem
 are surjective. -/
 theorem surjective_chartSectionsSystem_map
     {E : ℕᵒᵖ ⥤ Modules.{u, u} B S hS F hF} (hE : IsCoherentAdicSystem B S hS F hF 𝓘 E)
-    {V : SmallEtale B S hS F} (hV : IsAffine (chartScheme V)) (n : ℕ) :
+    {V : SmallEtale B S hS F} (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (n : ℕ) :
     Function.Surjective
       (((chartSectionsSystem B S hS F hF E V).map (homOfLE (Nat.le_succ n)).op).hom) := by
   have hepi : Epi (E.map (homOfLE (Nat.le_succ n)).op) :=
@@ -154,7 +156,7 @@ the sections above. -/
 theorem ker_chartSectionsSystem_map_eq_pow_smul
     {E : ℕᵒᵖ ⥤ Modules.{u, u} B S hS F hF} (hE : IsCoherentAdicSystem B S hS F hF 𝓘 E)
     (hIcart : IsCartesianOnAffineCharts 𝓘.toSheafOfModules)
-    {V : SmallEtale B S hS F} (hV : IsAffine (chartScheme V)) (n : ℕ) :
+    {V : SmallEtale B S hS F} (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (n : ℕ) :
     LinearMap.ker
         (((chartSectionsSystem B S hS F hF E V).map (homOfLE (Nat.le_succ n)).op).hom) =
       chartSectionIdeal B S hS F hF 𝓘 V ^ (n + 1) •
@@ -172,7 +174,7 @@ theorem ker_chartSectionsSystem_map_eq_pow_smul
 module over the ring of the chart. -/
 theorem moduleFinite_chartSectionsSystem_obj
     {E : ℕᵒᵖ ⥤ Modules.{u, u} B S hS F hF} (hE : IsCoherentAdicSystem B S hS F hF 𝓘 E)
-    {V : SmallEtale B S hS F} (hV : IsAffine (chartScheme V)) (n : ℕ) :
+    {V : SmallEtale B S hS F} (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (n : ℕ) :
     Module.Finite (chartRing B S hS F hF V)
       ((chartSectionsSystem B S hS F hF E V).obj (op n)) :=
   moduleFinite_sections_of_isCoherent B S hS F hF (E.obj (op n)) (hE.1 n) hV
@@ -184,7 +186,7 @@ theorem moduleFinite_chartSectionsSystem_obj
 def chartSectionsSystemMap {E E' : ℕᵒᵖ ⥤ Modules.{u, u} B S hS F hF} (τ : E ⟶ E')
     (V : SmallEtale B S hS F) :
     chartSectionsSystem B S hS F hF E V ⟶ chartSectionsSystem B S hS F hF E' V :=
-  Functor.whiskerRight τ (SheafOfModules.evaluation
+  Functor.whiskerRight τ (_root_.SheafOfModules.evaluation
     ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)) (op V))
 
 /-- The inverse limit of the tower of sections of an inverse system of `𝒪_F`-modules over an
@@ -219,7 +221,7 @@ theorem chartSectionsLimitMap_chartSectionsLevel
 surjective. -/
 theorem surjective_chartSectionsLevel
     {E : ℕᵒᵖ ⥤ Modules.{u, u} B S hS F hF} (hE : IsCoherentAdicSystem B S hS F hF 𝓘 E)
-    {V : SmallEtale B S hS F} (hV : IsAffine (chartScheme V)) (n : ℕ) :
+    {V : SmallEtale B S hS F} (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (n : ℕ) :
     Function.Surjective ((chartSectionsLevel B S hS F hF E V n).hom) :=
   Stacks.Coherent.moduleLimit_projection_surjective _
     (surjective_chartSectionsSystem_map B S hS F hF 𝓘 hE hV) n
@@ -296,3 +298,4 @@ theorem moduleFinite_chartCompletedSections
 end AlgebraicGeometry.Space
 
 end
+end Stacks

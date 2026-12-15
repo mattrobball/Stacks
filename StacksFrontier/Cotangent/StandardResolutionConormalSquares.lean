@@ -40,13 +40,15 @@ These are the simplicial inputs of the computation of `H^{-2}` in [Stacks, Tag 0
 
 @[expose] public section
 
-open CategoryTheory Opposite Simplicial TensorProduct Stacks.Cotangent
+namespace Stacks
+open _root_.CategoryTheory Opposite Simplicial TensorProduct Stacks.Cotangent
 
 universe u v w
 
 noncomputable section
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{max u v} A)
 
@@ -470,3 +472,4 @@ theorem standardResolution_exists_of_faceSumTwo_eq_zero
 end CommAlgCat
 
 end
+end Stacks

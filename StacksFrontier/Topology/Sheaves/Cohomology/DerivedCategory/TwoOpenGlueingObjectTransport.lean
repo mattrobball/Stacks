@@ -95,7 +95,7 @@ proved by `CategoryTheory.InducedCategory.hom_ext`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open ExtensionByZeroModules RingedSpaceModuleAdjunction
+open _root_.Stacks.ExtensionByZeroModules _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.DerivedGlueing
 
@@ -137,7 +137,7 @@ to `U` is the identity on modules over the open subspace. -/
 def jShriekUnitIso (U : Opens X.carrier) :
     𝟭 (SheafOfModules.{u} (restrictedRingSheaf X U)) ≅
       jShriek U (underlyingRingSheaf X) ⋙ jStar U (underlyingRingSheaf X) :=
-  @asIso _ _ _ _ (jShriekAdjunction U (underlyingRingSheaf X)).unit
+  @asIso _ _ _ _ (ExtensionByZeroModules.jShriekAdjunction U (underlyingRingSheaf X)).unit
     (isIso_jShriekAdjunction_unit U (underlyingRingSheaf X))
 
 open Stacks.Cohomology.DerivedOpenImmersion in
@@ -183,9 +183,9 @@ def derivedRestrictJShriekIso (U : Opens X.carrier) :
 the stalk of a sheaf of modules would have to vanish, so
 `ExtensionByZeroModules.counit_isIso_of_stalk_isZero` applies to every sheaf of modules. -/
 theorem isIso_topJShriekAdjunction_counit :
-    IsIso (jShriekAdjunction (⊤ : Opens X.carrier) (underlyingRingSheaf X)).counit := by
+    IsIso (ExtensionByZeroModules.jShriekAdjunction (⊤ : Opens X.carrier) (underlyingRingSheaf X)).counit := by
   have h : ∀ G : SheafOfModules.{u} (underlyingRingSheaf X),
-      IsIso ((jShriekAdjunction (⊤ : Opens X.carrier)
+      IsIso ((ExtensionByZeroModules.jShriekAdjunction (⊤ : Opens X.carrier)
         (underlyingRingSheaf X)).counit.app G) := by
     intro G
     refine counit_isIso_of_stalk_isZero _ _ G fun x hx => ?_
@@ -202,7 +202,7 @@ def topExtensionModuleEquivalence :
     SheafOfModules.{u} (restrictedRingSheaf X ⊤) ≌ SheafOfModules.{u} (underlyingRingSheaf X) :=
   haveI := isIso_topJShriekAdjunction_counit (X := X)
   haveI := isIso_jShriekAdjunction_unit (⊤ : Opens X.carrier) (underlyingRingSheaf X)
-  (jShriekAdjunction (⊤ : Opens X.carrier) (underlyingRingSheaf X)).toEquivalence
+  (ExtensionByZeroModules.jShriekAdjunction (⊤ : Opens X.carrier) (underlyingRingSheaf X)).toEquivalence
 
 /-- Restriction to `⊤` followed by extension by zero along `⊤` is the identity, on unbounded
 derived categories: the derived category of the counit isomorphism. -/
@@ -213,7 +213,7 @@ def topJShriekCounitDerivedIso :
   mapDerivedCategoryCompIso (jStar (⊤ : Opens X.carrier) (underlyingRingSheaf X))
       (jShriek (⊤ : Opens X.carrier) (underlyingRingSheaf X)) ≪≫
     mapDerivedCategoryCongr
-      (@asIso _ _ _ _ (jShriekAdjunction (⊤ : Opens X.carrier) (underlyingRingSheaf X)).counit
+      (@asIso _ _ _ _ (ExtensionByZeroModules.jShriekAdjunction (⊤ : Opens X.carrier) (underlyingRingSheaf X)).counit
         isIso_topJShriekAdjunction_counit) ≪≫
     Stacks.Homology.mapDerivedCategoryIdIso
 

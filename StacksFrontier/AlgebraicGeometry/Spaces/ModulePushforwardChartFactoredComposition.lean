@@ -80,7 +80,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
+attribute [local instance] Stacks.AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 namespace Stacks.CategoryTheory
 
@@ -105,8 +105,8 @@ end Stacks.CategoryTheory
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X Y Z : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {X Y Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-! ### The chart-base-change direct image at a factorised composite -/
 
@@ -118,95 +118,95 @@ structure map of base change along the composite.
 This is `AlgebraicGeometry.Space.smallBaseChangeSharp_comp` with
 `CategoryTheory.Functor.sheafPushforwardContinuousComp'` evaluated to the natural transformation
 of restriction functors it is, and with the composite presented by a separate morphism. -/
-theorem smallBaseChangeSharp_factoredCompInv (f : X ⟶ Y) (g : Y ⟶ Z) (fg : X ⟶ Z)
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp_factoredCompInv (f : X ⟶ Y) (g : Y ⟶ Z) (fg : X ⟶ Z)
     (hf : yoneda.relativelyRepresentable f.hom) (hg : yoneda.relativelyRepresentable g.hom)
     (hfg : yoneda.relativelyRepresentable fg.hom) (w : f ≫ g = fg) :
-    SheafOfModules.comparisonComp (smallBaseChangeSharp B S hS g hg)
-          (smallBaseChangeSharp B S hS f hf) ≫
+    Stacks.SheafOfModules.comparisonComp (Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp B S hS g hg)
+          (Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp B S hS f hf) ≫
         (Functor.sheafPushforwardContinuousNatTrans
-          (smallBaseChange_factoredComp B S hS f g fg hf hg hfg w).inv RingCat.{u}
-          (SmallEtale.topology B S hS Z.obj) (SmallEtale.topology B S hS X.obj)).app
-          (smallEtaleRingSheaf B S hS X.obj X.property) =
-      smallBaseChangeSharp B S hS fg hfg := by
+          (Stacks.AlgebraicGeometry.Space.smallBaseChange_factoredComp B S hS f g fg hf hg hfg w).inv RingCat.{u}
+          (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Z.obj) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)).app
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingSheaf B S hS X.obj X.property) =
+      Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp B S hS fg hfg := by
   subst w
-  have h := smallBaseChangeSharp_comp B S hS f g hf hg hfg
-  rw [Functor.sheafPushforwardContinuousComp'_hom_eq] at h
+  have h := Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp_comp B S hS f g hf hg hfg
+  rw [Stacks.CategoryTheory.Functor.sheafPushforwardContinuousComp'_hom_eq] at h
   exact (Category.assoc _ _ _).trans h.symm
 
 /-- `AlgebraicGeometry.Space.smallBaseChangeModulePushforwardCompIsoOfRepresentable` at a composite
 presented by
 a separate morphism together with a factorisation. -/
-noncomputable def smallBaseChangeModulePushforwardFactoredCompIso (f : X ⟶ Y) (g : Y ⟶ Z)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforwardFactoredCompIso (f : X ⟶ Y) (g : Y ⟶ Z)
     (fg : X ⟶ Z) (hf : yoneda.relativelyRepresentable f.hom)
     (hg : yoneda.relativelyRepresentable g.hom)
     (hfg : yoneda.relativelyRepresentable fg.hom) (w : f ≫ g = fg) :
-    smallBaseChangeModulePushforward.{u, u} B S hS f hf ⋙
-        smallBaseChangeModulePushforward.{u, u} B S hS g hg ≅
-      smallBaseChangeModulePushforward.{u, u} B S hS fg hfg :=
-  SheafOfModules.pushforwardComp.{u} (smallBaseChangeSharp B S hS g hg)
-      (smallBaseChangeSharp B S hS f hf) ≪≫
+    Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS f hf ⋙
+        Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS g hg ≅
+      Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS fg hfg :=
+  SheafOfModules.pushforwardComp.{u} (Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp B S hS g hg)
+      (Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp B S hS f hf) ≪≫
     SheafOfModules.pushforwardCongr₂.{u} _
-      (smallBaseChange_factoredComp B S hS f g fg hf hg hfg w).symm
-      (smallBaseChangeSharp_factoredCompInv B S hS f g fg hf hg hfg w)
+      (Stacks.AlgebraicGeometry.Space.smallBaseChange_factoredComp B S hS f g fg hf hg hfg w).symm
+      (Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp_factoredCompInv B S hS f g fg hf hg hfg w)
 
 /-- At the literal composite the factorised comparison is
 `AlgebraicGeometry.Space.smallBaseChangeModulePushforwardCompIsoOfRepresentable`. -/
-theorem smallBaseChangeModulePushforwardFactoredCompIso_rfl (f : X ⟶ Y) (g : Y ⟶ Z)
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforwardFactoredCompIso_rfl (f : X ⟶ Y) (g : Y ⟶ Z)
     (hf : yoneda.relativelyRepresentable f.hom) (hg : yoneda.relativelyRepresentable g.hom)
     (hfg : yoneda.relativelyRepresentable (f ≫ g).hom) :
-    smallBaseChangeModulePushforwardFactoredCompIso B S hS f g (f ≫ g) hf hg hfg rfl =
-      smallBaseChangeModulePushforwardCompIsoOfRepresentable.{u, u} B S hS f g hf hg hfg :=
+    Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforwardFactoredCompIso B S hS f g (f ≫ g) hf hg hfg rfl =
+      Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforwardCompIsoOfRepresentable.{u, u} B S hS f g hf hg hfg :=
   rfl
 
 /-- `AlgebraicGeometry.Space.modulePushforwardCompIso` at a composite presented by a separate
 morphism together with a factorisation. -/
-noncomputable def modulePushforwardFactoredCompIso (f : X ⟶ Y) (g : Y ⟶ Z) (fg : X ⟶ Z)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.modulePushforwardFactoredCompIso (f : X ⟶ Y) (g : Y ⟶ Z) (fg : X ⟶ Z)
     (w : f ≫ g = fg) :
-    modulePushforward B S hS f ⋙ modulePushforward B S hS g ≅
-      modulePushforward B S hS fg := by
+    Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f ⋙ Stacks.AlgebraicGeometry.Space.modulePushforward B S hS g ≅
+      Stacks.AlgebraicGeometry.Space.modulePushforward B S hS fg := by
   subst w
-  exact modulePushforwardCompIso B S hS f g
+  exact Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS f g
 
 /-- At the literal composite the factorised comparison is
 `AlgebraicGeometry.Space.modulePushforwardCompIso`. -/
-theorem modulePushforwardFactoredCompIso_rfl (f : X ⟶ Y) (g : Y ⟶ Z) :
-    modulePushforwardFactoredCompIso B S hS f g (f ≫ g) rfl =
-      modulePushforwardCompIso B S hS f g :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePushforwardFactoredCompIso_rfl (f : X ⟶ Y) (g : Y ⟶ Z) :
+    Stacks.AlgebraicGeometry.Space.modulePushforwardFactoredCompIso B S hS f g (f ≫ g) rfl =
+      Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS f g :=
   rfl
 
 /-! ### The composition law of the chart identification -/
 
 /-- `AlgebraicGeometry.Space.modulePushforwardChartIso_hom_comp` as an equality of isomorphisms of
 functors.  Its two sides are the forward natural transformations of these isomorphisms. -/
-theorem modulePushforwardChartIso_compIso (f : X ⟶ Y) (g : Y ⟶ Z)
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso_compIso (f : X ⟶ Y) (g : Y ⟶ Z)
     (hf : yoneda.relativelyRepresentable f.hom) (hg : yoneda.relativelyRepresentable g.hom)
     (hfg : yoneda.relativelyRepresentable (f ≫ g).hom) :
-    Functor.isoWhiskerRight (modulePushforwardChartIso B S hS f hf)
-            (modulePushforward B S hS g) ≪≫
-          Functor.isoWhiskerLeft (smallBaseChangeModulePushforward.{u, u} B S hS f hf)
-            (modulePushforwardChartIso B S hS g hg) ≪≫
-        smallBaseChangeModulePushforwardCompIsoOfRepresentable.{u, u} B S hS f g hf hg hfg =
-      modulePushforwardCompIso B S hS f g ≪≫
-        modulePushforwardChartIso B S hS (f ≫ g) hfg :=
-  Iso.ext (modulePushforwardChartIso_hom_comp B S hS f g hf hg hfg)
+    Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS f hf)
+            (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS g) ≪≫
+          Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS f hf)
+            (Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS g hg) ≪≫
+        Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforwardCompIsoOfRepresentable.{u, u} B S hS f g hf hg hfg =
+      Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS f g ≪≫
+        Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS (f ≫ g) hfg :=
+  Iso.ext (Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso_hom_comp B S hS f g hf hg hfg)
 
 /-- **The composition law of the chart identification, at a factorised composite and in the
 direction a comparison of direct images consumes it.**  Reading the chart-base-change direct
 image along `g` and then along `f` as the direct images of Stacks 03LU, and composing those,
 is composing the chart-base-change direct images and reading the result along `fg`. -/
-theorem modulePushforwardChartIso_symm_factoredComp (f : X ⟶ Y) (g : Y ⟶ Z) (fg : X ⟶ Z)
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso_symm_factoredComp (f : X ⟶ Y) (g : Y ⟶ Z) (fg : X ⟶ Z)
     (hf : yoneda.relativelyRepresentable f.hom) (hg : yoneda.relativelyRepresentable g.hom)
     (hfg : yoneda.relativelyRepresentable fg.hom) (w : f ≫ g = fg) :
-    (Functor.isoWhiskerLeft (smallBaseChangeModulePushforward.{u, u} B S hS f hf)
-            (modulePushforwardChartIso B S hS g hg)).symm ≪≫
-          (Functor.isoWhiskerRight (modulePushforwardChartIso B S hS f hf)
-            (modulePushforward B S hS g)).symm ≪≫
-        modulePushforwardFactoredCompIso B S hS f g fg w =
-      smallBaseChangeModulePushforwardFactoredCompIso B S hS f g fg hf hg hfg w ≪≫
-        (modulePushforwardChartIso B S hS fg hfg).symm := by
+    (Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS f hf)
+            (Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS g hg)).symm ≪≫
+          (Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS f hf)
+            (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS g)).symm ≪≫
+        Stacks.AlgebraicGeometry.Space.modulePushforwardFactoredCompIso B S hS f g fg w =
+      Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforwardFactoredCompIso B S hS f g fg hf hg hfg w ≪≫
+        (Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS fg hfg).symm := by
   subst w
   exact Stacks.CategoryTheory.isoSymmTrans_of_trans_eq
-    (modulePushforwardChartIso_compIso B S hS f g hf hg hfg)
+    (Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso_compIso B S hS f g hf hg hfg)
 
 end AlgebraicGeometry.Space
 

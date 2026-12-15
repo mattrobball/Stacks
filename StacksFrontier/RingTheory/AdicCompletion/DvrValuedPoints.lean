@@ -53,13 +53,15 @@ passing to adic completions.
 * [Stacks Project, Tag 0523](https://stacks.math.columbia.edu/tag/0523)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal
+open _root_.Cardinal
 
 universe u v
 
 namespace Module.Flat
+open scoped _root_.Module _root_.Module.Flat
 
 /-- If every reduction `M/IⁿM` of an adically complete algebra is flat over `A/Iⁿ`, then the
 algebra is flat. The local criterion of Stacks 0523 applies at every maximal ideal, all of
@@ -89,6 +91,7 @@ theorem of_flat_adic_reductions {A C : Type*} [CommRing A] [CommRing C] [Algebra
 end Module.Flat
 
 namespace Module.FaithfullyFlat
+open scoped _root_.Module _root_.Module.FaithfullyFlat
 
 /-- A flat algebra is faithfully flat as soon as its reduction modulo an ideal contained in
 the Jacobson radical is faithfully flat: every maximal ideal of the base contains that ideal,
@@ -127,6 +130,7 @@ theorem quotient_map {A C : Type*} [CommRing A] [CommRing C] [Algebra A C]
 end Module.FaithfullyFlat
 
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 /-- The reductions of the `IP`-adic completion of an `R`-algebra `P` modulo the powers of `I`
 agree with those of `P` itself. -/
@@ -186,6 +190,7 @@ private theorem mk_lt_of_isStrongPrelimit {P : Type u} [CommRing P] (J : Ideal P
 end AdicCompletion
 
 namespace Module.FaithfullyFlat
+open scoped _root_.Module _root_.Module.FaithfullyFlat
 
 /-- The `IP`-adic completion of a faithfully flat algebra `P` over a Noetherian ring is
 faithfully flat, provided `I` lies in the Jacobson radical and the completion is
@@ -410,3 +415,4 @@ theorem exists_isAdicComplete_isDiscreteValuationRing_ringHom
   exact g.commutes _
 
 end
+end Stacks

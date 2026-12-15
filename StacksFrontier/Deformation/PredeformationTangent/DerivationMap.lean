@@ -50,10 +50,11 @@ because for `Λ = k` the resulting `Module Λ V` is not the ambient one.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w z u₁ v₁
 
@@ -152,7 +153,7 @@ end Maps
 /-! ### Coordinates on a square-zero object of `𝒞_Λ` -/
 
 section Coordinates
-open CategoryTheory
+open _root_.CategoryTheory
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
 
@@ -478,3 +479,4 @@ end Action
 end
 
 end Deformation
+end Stacks

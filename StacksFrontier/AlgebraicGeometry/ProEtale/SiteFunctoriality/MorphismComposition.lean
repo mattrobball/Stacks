@@ -48,13 +48,15 @@ objects, so the comparison is obtained by cancelling the fully faithful inclusio
 * [Stacks Project, Tag 098U](https://stacks.math.columbia.edu/tag/098U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigProetaleSite.{u}) {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
 
@@ -65,9 +67,9 @@ public noncomputable def bigProetalePushforwardIsoRestriction {T S : B.Scheme} (
       (Over.pullback f).sheafPushforwardContinuous (Type (u + 1))
         (BigProetaleOver.topology B S.obj S.property)
         (BigProetaleOver.topology B T.obj T.property) :=
-  (Over.mapPullbackAdj f).sheafPushforwardCocontinuousIso
+  (CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj f))
     (J := BigProetaleOver.topology B T.obj T.property)
-    (K := BigProetaleOver.topology B S.obj S.property) (Type (u + 1))
+    (K := BigProetaleOver.topology B S.obj S.property) (Type (u + 1)))
 
 /-- The direct image of the big pro-étale morphism attached to `f ≫ g` is canonically
 isomorphic to the composite of the direct images attached to `f` and to `g`. -/
@@ -115,3 +117,4 @@ public noncomputable def proetaleMorphismCompPushforwardIso :
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

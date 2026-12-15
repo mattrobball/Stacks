@@ -60,6 +60,7 @@ rather than constructed from a chosen one, so that no choice enters the statemen
 * [Knudsen--Mumford, *The projectivity of the moduli space of stable curves, I*][determinant]
 -/
 
+namespace Stacks
 namespace TwoTermDeterminant
 
 /-! ### The determinant functor and its canonical element -/
@@ -68,7 +69,7 @@ section
 
 universe u
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -148,7 +149,7 @@ public def IsRankZero {R : Type u} [CommRing R]
 
 end
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -1080,7 +1081,7 @@ public theorem exists_determinantFunctor_natural_delta {R : Type u} [CommRing R]
     rw [presentationTransport_comp_apply, presentationTransport_comp_apply]
     exact presentationTransport_apply_delta _ _ _ hK.choose_spec hL.choose_spec
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -1212,3 +1213,4 @@ end
 end
 
 end TwoTermDeterminant
+end Stacks

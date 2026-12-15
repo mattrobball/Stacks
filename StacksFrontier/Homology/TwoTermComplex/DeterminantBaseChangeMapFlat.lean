@@ -45,10 +45,11 @@ determinant line of a single two-term complex of `R`-modules.
 * [Stacks Project, Section 15.124 (Tag 0FJI)](https://stacks.math.columbia.edu/tag/0FJI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex.DerivedExtensionScalars
-open scoped TensorProduct
+open _root_.CategoryTheory CochainComplex.DerivedExtensionScalars
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -220,3 +221,4 @@ theorem baseChangeMap_eq_detIsoEquiv_detBaseChange
 end TwoTermDeterminant
 
 end
+end Stacks

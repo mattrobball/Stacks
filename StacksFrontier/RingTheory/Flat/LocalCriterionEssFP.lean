@@ -66,7 +66,7 @@ injectivity of `I ⊗_R M → M` stated elementwise. -/
 private theorem solution_aux {R S M : Type u} [CommRing R] [CommRing S] [IsLocalRing R]
     [IsLocalRing S] [Algebra R S] [IsLocalHom (algebraMap R S)] [AddCommGroup M] [Module R M]
     [Module S M] [IsScalarTower R S M] [Module.FinitePresentation S M]
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation) (I : Ideal R) (hI : I ≠ ⊤)
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S))) (I : Ideal R) (hI : I ≠ ⊤)
     (hTor : ∀ {n : ℕ} (p : Fin n → ↥I) (u : Fin n → M),
       (∑ k, HSMul.hSMul (α := R) (β := M) (p k : R) (u k) = 0) →
       ∑ k, (p k) ⊗ₜ[R] (u k) = (0 : ↥I ⊗[R] M))
@@ -237,7 +237,7 @@ an `S`-module `M` of finite presentation, with `R`, `S` and `M` in independent u
 private theorem solution {R : Type u} (S : Type v) (M : Type w) [CommRing R] [CommRing S]
     [IsLocalRing R] [IsLocalRing S] [Algebra R S] [IsLocalHom (algebraMap R S)] [AddCommGroup M]
     [Module R M] [Module S M] [IsScalarTower R S M] [Module.FinitePresentation S M]
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation) (I : Ideal R) (hI : I ≠ ⊤)
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S))) (I : Ideal R) (hI : I ≠ ⊤)
     (hTor : Function.Injective (I.subtype.rTensor M))
     (hflat : Module.Flat (R ⧸ I) (M ⧸ (I • (⊤ : Submodule R M)))) :
     Module.Flat R M := by
@@ -287,7 +287,7 @@ private theorem solution {R : Type u} (S : Type v) (M : Type w) [CommRing R] [Co
       (ULift.{max u v} M ⧸ (I' • (⊤ : Submodule (ULift.{max v w} R) (ULift.{max u v} M)))) :=
     flat_quotient_of_equiv eR eM.toAddEquiv (fun _ _ => rfl) I hflat
   have hS' :
-      (algebraMap (ULift.{max v w} R) (ULift.{max u w} S)).EssentiallyOfFinitePresentation := by
+      (RingHom.EssentiallyOfFinitePresentation (algebraMap (ULift.{max v w} R) (ULift.{max u w} S))) := by
     let algRS : Algebra R S := (algebraMap R S).toAlgebra
     obtain ⟨A, instA, instRA, instAS, instTow, instFP, T, instLoc⟩ := hS
     let eA : ULift.{max u v w} A ≃+* A := ULift.ringEquiv
@@ -348,11 +348,11 @@ the source's proof produces and the form 00ML consumes, and unlike `Tor_1` it pu
 no common universe. Hypothesis (1) is `RingHom.EssentiallyOfFinitePresentation` (Definition
 00QM (2)), Mathlib having no such predicate. See the module docstring.",
   ega "IV 11.3.12" "b⇒a, b⇒a for arbitrary A", sga "1 IV 5.6" "(ii)⇒(i), special case"]
-public theorem of_rTensor_subtype_injective_of_flat_quotient_of_essentiallyOfFinitePresentation
+public theorem _root_.Stacks.Module.Flat.of_rTensor_subtype_injective_of_flat_quotient_of_essentiallyOfFinitePresentation
     {R : Type u} (S : Type v) (M : Type w) [CommRing R] [CommRing S] [IsLocalRing R]
     [IsLocalRing S] [Algebra R S] [IsLocalHom (algebraMap R S)] [AddCommGroup M] [Module R M]
     [Module S M] [IsScalarTower R S M] [Module.FinitePresentation S M]
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation) (I : Ideal R) (hI : I ≠ ⊤)
+    (hS : (Stacks.RingHom.EssentiallyOfFinitePresentation (algebraMap R S))) (I : Ideal R) (hI : I ≠ ⊤)
     (hTor : Function.Injective (I.subtype.rTensor M))
     (hflat : Module.Flat (R ⧸ I) (M ⧸ (I • (⊤ : Submodule R M)))) :
     Module.Flat R M :=

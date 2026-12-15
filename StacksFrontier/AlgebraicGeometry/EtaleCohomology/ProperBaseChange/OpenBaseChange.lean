@@ -52,7 +52,7 @@ variable {A B C D : Type*} [Category* A] [Category* B] [Category* C] [Category* 
 Let `adj₁ : L₁ ⊣ R₁` and `adj₂ : L₂ ⊣ R₂` have invertible counits and let
 `α : R₁ ⋙ G ⟶ H ⋙ R₂` be invertible. If `G ⋙ L₂` and `L₁ ⋙ H` are isomorphic by any natural
 isomorphism, then the mate `G ⋙ L₂ ⟶ L₁ ⋙ H` of `α` is invertible. -/
-public theorem isIso_mateEquiv_symm_of_isIso_counit (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂)
+public theorem _root_.Stacks.CategoryTheory.isIso_mateEquiv_symm_of_isIso_counit (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂)
     [IsIso adj₁.counit] [IsIso adj₂.counit] (α : TwoSquare R₁ H G R₂) [IsIso α]
     (ρ : G ⋙ L₂ ≅ L₁ ⋙ H) :
     IsIso ((mateEquiv adj₁ adj₂).symm α) := by
@@ -93,11 +93,11 @@ public def etaleAbelianDirectImageFullyFaithfulOfIsOpenImmersion {U X : Scheme.{
 immersion is invertible. -/
 public instance isIso_etaleAbelianInverseImageDirectImageAdj_counit {U X : Scheme.{u}}
     (j : U ⟶ X) [IsOpenImmersion j] :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} U
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} U
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
     IsIso (etaleAbelianInverseImageDirectImageAdj.{u, v} j).counit :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} U
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} U
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
   by
   have := (etaleAbelianDirectImageFullyFaithfulOfIsOpenImmersion.{u, v} j).full
   have := (etaleAbelianDirectImageFullyFaithfulOfIsOpenImmersion.{u, v} j).faithful
@@ -109,10 +109,10 @@ cartesian square with `g` and `g'` étale. -/
 public def etaleAbelianDirectImageInverseImageIsoOfIsPullback {X X' Y Y' : Scheme.{u}}
     {f : X ⟶ Y} {g : Y' ⟶ Y} {g' : X' ⟶ X} {f' : X' ⟶ Y'} (sq : IsPullback g' f' f g)
     [Etale g] [Etale g'] :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y'
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y'
     etaleAbelianDirectImage.{u, v} f ⋙ etaleAbelianInverseImage.{u, v} g ≅
       etaleAbelianInverseImage.{u, v} g' ⋙ etaleAbelianDirectImage.{u, v} f' :=
   Functor.isoWhiskerLeft _ (etaleAbelianInverseImageRestrictionIso.{u, v} g) ≪≫
@@ -136,7 +136,7 @@ public theorem isIso_etaleAbelianBaseChange_of_isOpenImmersion {X X' Y Y' : Sche
     (g' ≫ f) rfl sq.w]
   have : IsIso ((etaleAbelianDirectImageCompIso'.{u, v} g' f (g' ≫ f) rfl).hom ≫
       (etaleAbelianDirectImageCompIso'.{u, v} f' g (g' ≫ f) sq.w).inv) := inferInstance
-  exact isIso_mateEquiv_symm_of_isIso_counit _ _ _
+  exact CategoryTheory.isIso_mateEquiv_symm_of_isIso_counit _ _ _
     (etaleAbelianDirectImageInverseImageIsoOfIsPullback.{u, v} sq)
 
 /-- **The derived base change map along an open immersion is invertible.** For a cartesian

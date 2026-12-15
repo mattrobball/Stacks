@@ -58,13 +58,15 @@ of `δ_natTrans` is a rewrite chain in a single spelling, exactly as `δ_natural
 * [Stacks Project, Tag 08PG](https://stacks.math.columbia.edu/tag/08PG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits
+open _root_.CategoryTheory Category Limits
 
 universe v u v₂ u₂
 
 namespace CategoryTheory.ShortComplex.Horseshoe
+open scoped _root_.CategoryTheory.ShortComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {S : ShortComplex C} (H : Horseshoe S)
   [HasProjectiveResolutions C] {D : Type u₂} [Category.{v₂} D] [Abelian D]
@@ -105,6 +107,7 @@ lemma δ_natTrans (n : ℕ) :
 end CategoryTheory.ShortComplex.Horseshoe
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [EnoughProjectives C]
   {D : Type u₂} [Category.{v₂} D] [Abelian D]
@@ -114,13 +117,14 @@ open ShortComplex
 /-- **The connecting morphism of the left derived functors is natural in the functor.** -/
 lemma leftDerivedδ_natTrans {S : ShortComplex C} (hS : S.ShortExact) {F G : C ⥤ D}
     [F.Additive] [G.Additive] (α : F ⟶ G) (n : ℕ) :
-    F.leftDerivedδ hS n ≫ (NatTrans.leftDerived α n).app S.X₁ =
-      (NatTrans.leftDerived α (n + 1)).app S.X₃ ≫ G.leftDerivedδ hS n :=
+    (leftDerivedδ F hS n) ≫ (NatTrans.leftDerived α n).app S.X₁ =
+      (NatTrans.leftDerived α (n + 1)).app S.X₃ ≫ (leftDerivedδ G hS n) :=
   Horseshoe.δ_natTrans (horseshoe hS) α n
 
 end CategoryTheory.Functor
 
 namespace CategoryTheory.NatTrans
+open scoped _root_.CategoryTheory.NatTrans
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [EnoughProjectives C]
   {D : Type u₂} [Category.{v₂} D] [Abelian D]
@@ -130,7 +134,7 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [EnoughProjectives C]
 `CategoryTheory.NatTrans.leftDerived` and the compatibility with the connecting morphisms is
 `CategoryTheory.Functor.leftDerivedδ_natTrans`. -/
 def leftDerivedDeltaFunctorHom {F G : C ⥤ D} [F.Additive] [G.Additive] (α : F ⟶ G) :
-    F.leftDerivedHomologicalDeltaFunctor ⟶ G.leftDerivedHomologicalDeltaFunctor where
+    (Functor.leftDerivedHomologicalDeltaFunctor F) ⟶ (Functor.leftDerivedHomologicalDeltaFunctor G) where
   app n := NatTrans.leftDerived α n
   comm hS n := Functor.leftDerivedδ_natTrans hS α n
 
@@ -144,3 +148,4 @@ lemma leftDerivedDeltaFunctorHom_app {F G : C ⥤ D} [F.Additive] [G.Additive] (
 end CategoryTheory.NatTrans
 
 end
+end Stacks

@@ -73,15 +73,17 @@ is imposed by clients, exactly as in the source definitions.
 * [Stacks Project, Tag 04RD](https://stacks.math.columbia.edu/tag/04RD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 03XP, part (1).** A morphism of algebraic spaces over `S` is *locally of
@@ -90,7 +92,7 @@ morphism which is locally of finite presentation. -/
 @[stacks 03XP "part (1): locally of finite presentation"]
 abbrev IsLocallyOfFinitePresentation (f : X ⟶ Y) : Prop :=
   HoldsOnEveryEtaleChart B S hS
-    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u}) f
+    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f
 
 /-- **Stacks 03XP, part (2).** A morphism of algebraic spaces over `S` is *of finite
 presentation at* a point `x` of its source when it is locally of finite presentation on an
@@ -124,3 +126,4 @@ add_to_stacks 04RD AlgebraicGeometry.Space.HoldsOnEveryEtaleChart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

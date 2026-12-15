@@ -269,17 +269,17 @@ morphism of `X.Modules` for no scheme `X`; `AlgebraicGeometry.Scheme.Hom.deRhamD
 is the passage to the underlying abelian sheaves, which is what lets the local cohomology sheaf act
 on it.  The second factor is the degree bookkeeping `p + c + 1 = p + 1 + c`. -/
 def ambientDeRhamShiftAbHom (π : X ⟶ S) (c p : ℕ) :
-    (abelianSheaf X).obj (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) ⟶
-      (abelianSheaf X).obj (relativeDifferentialForms π (((p + 1 : ℕ) : ℤ) + (c : ℤ))) :=
-  deRhamDifferentialAbHom π (p + c) ≫
-    abHom (deRhamReindexPresheafHom π (show p + c + 1 = p + 1 + c by omega))
+    (abelianSheaf X).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) ⟶
+      (abelianSheaf X).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((p + 1 : ℕ) : ℤ) + (c : ℤ))) :=
+  AlgebraicGeometry.Scheme.Hom.deRhamDifferentialAbHom π (p + c) ≫
+    abHom (AlgebraicGeometry.Scheme.Hom.deRhamReindexPresheafHom π (show p + c + 1 = p + 1 + c by omega))
 
 /-- **The morphism of abelian sheaves fed to [Stacks, Tag 0G74] part (2) is the differential the
 square of [Stacks, Tag 0G87] is about:** on sections it is `Stacks.Gysin.ambientDeRhamShift`, the
 relative de Rham differential of `X/S` with the degree transport absorbed, which is what the field
 `Stacks.Gysin.GysinDeRhamData.tgt_cls` speaks about. -/
 theorem abSectionsHom_ambientDeRhamShiftAbHom (π : X ⟶ S) (c p : ℕ) (V : X.Opens)
-    (y : Γ(relativeDifferentialForms π ((p : ℤ) + (c : ℤ)), V)) :
+    (y : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)), V)) :
     abSectionsHom (ambientDeRhamShiftAbHom π c p) V y = ambientDeRhamShift π c p V y := rfl
 
 /-! ### The right vertical arrow of the square, at the concrete target -/
@@ -382,7 +382,7 @@ def ClsCommutesWithDeRham {i : Z ⟶ X} {π : X ⟶ S} {c p : ℕ}
     (chart : D.Chart → D'.Chart)
     (chart_ambient : ∀ a, D.ambient a ≤ D'.ambient (chart a)) : Prop :=
   ∀ (a : D.Chart) (V : X.Opens) (hV : V ≤ D.ambient a)
-    (ω : Γ(relativeDifferentialForms π (p : ℤ), V)),
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)),
     abSectionsHom ψ V (D.cls a V hV (gysinWedgeOn π (D.equations a) (p : ℤ) hV ω))
       = D'.cls (chart a) V (hV.trans (chart_ambient a))
           (ambientDeRhamShift π c p V (gysinWedgeOn π (D.equations a) (p : ℤ) hV ω))

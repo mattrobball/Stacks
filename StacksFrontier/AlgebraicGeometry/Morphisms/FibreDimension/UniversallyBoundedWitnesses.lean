@@ -55,9 +55,10 @@ identifies that base change with `κ[X]`, which `Polynomial.not_finite` rules ou
 * [Stacks Project, Tag 03J4](https://stacks.math.columbia.edu/tag/03J4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Polynomial TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.Polynomial _root_.TensorProduct
 
 universe u v
 
@@ -120,3 +121,4 @@ public theorem not_hasUniversallyBoundedFibers_specMap_polynomial (k : Type u) [
 end AlgebraicGeometry
 
 end
+end Stacks

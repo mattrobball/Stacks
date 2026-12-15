@@ -30,9 +30,10 @@ and over an infinite field a general property holds for some vector
 * `AlgebraicGeometry.GoodNeighbourhood.GeneralIn.exists`: a general property has a witness.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -143,3 +144,4 @@ theorem GeneralIn.exists [Infinite k] {P : V â†’ Prop} (h : GeneralIn k V P) : â
 end AlgebraicGeometry.GoodNeighbourhood
 
 end
+end Stacks

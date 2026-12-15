@@ -30,34 +30,37 @@ morphisms.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 universe v₁ v₂ u₁ u₂
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
-variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
+variable {𝒮 : Type u₁} [CategoryTheory.Category.{v₁} 𝒮] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
 
 /-- A morphism of `P.FullSubcategory` lifts `f` for `P.ι ⋙ p` exactly when its image lifts `f`
 for `p`. -/
-theorem isHomLift_restrict_iff (p : 𝒳 ⥤ 𝒮) (P : ObjectProperty 𝒳)
+theorem isHomLift_restrict_iff (p : 𝒳 ⥤ 𝒮) (P : CategoryTheory.ObjectProperty 𝒳)
     {V U : 𝒮} {a b : P.FullSubcategory} (f : V ⟶ U) (φ : a ⟶ b) :
     (restrict p P).IsHomLift f φ ↔ p.IsHomLift f (P.ι.map φ) := by
   constructor
   · intro h
-    refine IsHomLift.of_fac p f (P.ι.map φ) (IsHomLift.domain_eq (restrict p P) f φ)
-      (IsHomLift.codomain_eq (restrict p P) f φ) ?_
-    simpa using IsHomLift.fac (restrict p P) f φ
+    refine CategoryTheory.IsHomLift.of_fac p f (P.ι.map φ) (CategoryTheory.IsHomLift.domain_eq (restrict p P) f φ)
+      (CategoryTheory.IsHomLift.codomain_eq (restrict p P) f φ) ?_
+    simpa using CategoryTheory.IsHomLift.fac (restrict p P) f φ
   · intro h
-    refine IsHomLift.of_fac (restrict p P) f φ (IsHomLift.domain_eq p f (P.ι.map φ))
-      (IsHomLift.codomain_eq p f (P.ι.map φ)) ?_
-    simpa using IsHomLift.fac p f (P.ι.map φ)
+    refine CategoryTheory.IsHomLift.of_fac (restrict p P) f φ (CategoryTheory.IsHomLift.domain_eq p f (P.ι.map φ))
+      (CategoryTheory.IsHomLift.codomain_eq p f (P.ι.map φ)) ?_
+    simpa using CategoryTheory.IsHomLift.fac p f (P.ι.map φ)
 
 /-- Unique factorisations through `P.ι.map φ` over `g` in `𝒳` yield unique factorisations through
 `φ` over `g` in `P.FullSubcategory`. -/
-private theorem existsUnique_restrict_of_existsUnique_map_ι (p : 𝒳 ⥤ 𝒮) (P : ObjectProperty 𝒳)
+private theorem existsUnique_restrict_of_existsUnique_map_ι (p : 𝒳 ⥤ 𝒮) (P : CategoryTheory.ObjectProperty 𝒳)
     {V' V : 𝒮} {a b a' : P.FullSubcategory} (g : V' ⟶ V) (φ : a ⟶ b) (φ' : a' ⟶ b)
     (H : ∃! χ : P.ι.obj a' ⟶ P.ι.obj a, p.IsHomLift g χ ∧ χ ≫ P.ι.map φ = P.ι.map φ') :
     ∃! χ : a' ⟶ a, (restrict p P).IsHomLift g χ ∧ χ ≫ φ = φ' := by
@@ -65,19 +68,19 @@ private theorem existsUnique_restrict_of_existsUnique_map_ι (p : 𝒳 ⥤ 𝒮)
   obtain ⟨χ₀, hχ₀⟩ := P.ι.map_surjective χ
   refine ⟨χ₀, ⟨?_, ?_⟩, ?_⟩
   · exact (isHomLift_restrict_iff p P g χ₀).2 (hχ₀ ▸ hχlift)
-  · apply P.ι.map_injective; rw [Functor.map_comp, hχ₀, hχfac]
+  · apply P.ι.map_injective; rw [CategoryTheory.Functor.map_comp, hχ₀, hχfac]
   · intro y ⟨hy1, hy2⟩
     apply P.ι.map_injective; rw [hχ₀]
     exact huniq (P.ι.map y)
-      ⟨(isHomLift_restrict_iff p P g y).1 hy1, by rw [← Functor.map_comp, hy2]⟩
+      ⟨(isHomLift_restrict_iff p P g y).1 hy1, by rw [← CategoryTheory.Functor.map_comp, hy2]⟩
 
 /-- A morphism of `P.FullSubcategory` whose image under `P.ι` is `p`-cartesian is
 `P.ι ⋙ p`-cartesian. -/
-theorem isCartesian_of_isCartesian_map_ι (p : 𝒳 ⥤ 𝒮) (P : ObjectProperty 𝒳)
+theorem isCartesian_of_isCartesian_map_ι (p : 𝒳 ⥤ 𝒮) (P : CategoryTheory.ObjectProperty 𝒳)
     {V U : 𝒮} {a b : P.FullSubcategory} (f : V ⟶ U) (φ : a ⟶ b)
     (h : p.IsCartesian f (P.ι.map φ)) : (restrict p P).IsCartesian f φ := by
   have : (restrict p P).IsHomLift f φ := (isHomLift_restrict_iff p P f φ).2 h.toIsHomLift
-  apply IsCartesian.mk
+  apply CategoryTheory.Functor.IsCartesian.mk
   intro a' φ' hlift
   have hp' : p.IsHomLift f (P.ι.map φ') := (isHomLift_restrict_iff p P f φ').1 hlift
   exact existsUnique_restrict_of_existsUnique_map_ι p P (𝟙 V) φ φ'
@@ -85,11 +88,11 @@ theorem isCartesian_of_isCartesian_map_ι (p : 𝒳 ⥤ 𝒮) (P : ObjectPropert
 
 /-- A morphism of `P.FullSubcategory` whose image under `P.ι` is strongly `p`-cartesian is
 strongly `P.ι ⋙ p`-cartesian. -/
-theorem isStronglyCartesian_of_isStronglyCartesian_map_ι (p : 𝒳 ⥤ 𝒮) (P : ObjectProperty 𝒳)
+theorem isStronglyCartesian_of_isStronglyCartesian_map_ι (p : 𝒳 ⥤ 𝒮) (P : CategoryTheory.ObjectProperty 𝒳)
     {V U : 𝒮} {a b : P.FullSubcategory} (f : V ⟶ U) (φ : a ⟶ b)
     (h : p.IsStronglyCartesian f (P.ι.map φ)) : (restrict p P).IsStronglyCartesian f φ := by
   have : (restrict p P).IsHomLift f φ := (isHomLift_restrict_iff p P f φ).2 h.toIsHomLift
-  apply IsStronglyCartesian.mk
+  apply CategoryTheory.Functor.IsStronglyCartesian.mk
   intro a' g φ' hlift
   have hp' : p.IsHomLift (g ≫ f) (P.ι.map φ') := (isHomLift_restrict_iff p P (g ≫ f) φ').1 hlift
   exact existsUnique_restrict_of_existsUnique_map_ι p P g φ φ'
@@ -97,26 +100,26 @@ theorem isStronglyCartesian_of_isStronglyCartesian_map_ι (p : 𝒳 ⥤ 𝒮) (P
 
 /-- An object of the fibre of `P.ι ⋙ p` over `U`, viewed in the fibre of `p` over `U`. -/
 @[implicit_reducible]
-def fiberι (p : 𝒳 ⥤ 𝒮) (P : ObjectProperty 𝒳) {U : 𝒮}
+def fiberι (p : 𝒳 ⥤ 𝒮) (P : CategoryTheory.ObjectProperty 𝒳) {U : 𝒮}
     (x : (restrict p P).Fiber U) : p.Fiber U := ⟨P.ι.obj x.val, x.property⟩
 
 /-- The inclusion of the fibre of `P.ι ⋙ p` over `U` into the fibre of `p` over `U`, given by
 `P.ι`; on objects it is `CategoryTheory.Functor.fiberι`. -/
 @[implicit_reducible]
-def fiberιFunctor (p : 𝒳 ⥤ 𝒮) (P : ObjectProperty 𝒳) (U : 𝒮) :
+def fiberιFunctor (p : 𝒳 ⥤ 𝒮) (P : CategoryTheory.ObjectProperty 𝒳) (U : 𝒮) :
     (restrict p P).Fiber U ⥤ p.Fiber U where
   obj x := fiberι p P x
-  map φ := ⟨P.ι.map (Fiber.fiberInclusion.map φ),
+  map φ := ⟨P.ι.map (CategoryTheory.Functor.Fiber.fiberInclusion.map φ),
     (isHomLift_restrict_iff p P (𝟙 U) _).1 φ.property⟩
-  map_id _ := Fiber.hom_ext (P.ι.map_id _)
-  map_comp _ _ := Fiber.hom_ext (P.ι.map_comp _ _)
+  map_id _ := CategoryTheory.Functor.Fiber.hom_ext (P.ι.map_id _)
+  map_comp _ _ := CategoryTheory.Functor.Fiber.hom_ext (P.ι.map_comp _ _)
 
 /-- `fiberιFunctor` acts on morphisms of the fibre by `P.ι`. -/
 @[simp]
-lemma fiberInclusion_map_fiberιFunctor_map (p : 𝒳 ⥤ 𝒮) (P : ObjectProperty 𝒳) {U : 𝒮}
+lemma fiberInclusion_map_fiberιFunctor_map (p : 𝒳 ⥤ 𝒮) (P : CategoryTheory.ObjectProperty 𝒳) {U : 𝒮}
     {x y : (restrict p P).Fiber U} (φ : x ⟶ y) :
-    Fiber.fiberInclusion.map ((fiberιFunctor p P U).map φ) =
-      P.ι.map (Fiber.fiberInclusion.map φ) := rfl
+    CategoryTheory.Functor.Fiber.fiberInclusion.map ((fiberιFunctor p P U).map φ) =
+      P.ι.map (CategoryTheory.Functor.Fiber.fiberInclusion.map φ) := rfl
 
 /-- Two composable morphisms in the fibre over `V` compose to a morphism in the fibre over `V`. -/
 theorem isHomLift_id_comp (p : 𝒳 ⥤ 𝒮) {V : 𝒮} {a b c : 𝒳} (φ : a ⟶ b) (ψ : b ⟶ c)
@@ -130,38 +133,39 @@ theorem isHomLift_id_comp (p : 𝒳 ⥤ 𝒮) {V : 𝒮} {a b c : 𝒳} (φ : a 
 isomorphic over the identity to an object with property `P`, then every morphism `f` of the base
 with target `p.obj b`, for `b` in the full subcategory, has a lift with target `b` inside the
 subcategory which is cartesian both for `P.ι ⋙ p` and for `p`. -/
-theorem exists_isCartesian_restrict (p : 𝒳 ⥤ 𝒮) (P : ObjectProperty 𝒳) [p.IsFibered]
+theorem exists_isCartesian_restrict (p : 𝒳 ⥤ 𝒮) (P : CategoryTheory.ObjectProperty 𝒳) [p.IsFibered]
     (h1 : ClosedUnderStronglyCartesian p P) {V U : 𝒮} {b : P.FullSubcategory}
     (hb : p.obj (P.ι.obj b) = U) (f : V ⟶ U) :
     ∃ (a₀ : P.FullSubcategory) (θ' : a₀ ⟶ b),
       (restrict p P).IsCartesian f θ' ∧ p.IsCartesian f (P.ι.map θ') := by
-  obtain ⟨w, ψ, hψ⟩ := IsPreFibered.exists_isCartesian p hb f
+  obtain ⟨w, ψ, hψ⟩ := CategoryTheory.IsPreFibered.exists_isCartesian p hb f
   obtain ⟨y', hy', e, he⟩ := h1 f ψ inferInstance b.property
-  obtain rfl : p.obj w = V := IsHomLift.domain_eq p f ψ
+  obtain rfl : p.obj w = V := CategoryTheory.IsHomLift.domain_eq p f ψ
   obtain ⟨θ', hθ'⟩ := P.ι.map_surjective (X := ⟨y', hy'⟩) (Y := b) (e.symm.hom ≫ ψ)
-  have : p.IsHomLift (𝟙 (p.obj w)) e.symm.hom := IsHomLift.lift_id_inv p _ e
+  have : p.IsHomLift (𝟙 (p.obj w)) e.symm.hom := CategoryTheory.IsHomLift.lift_id_inv p _ e
   have : p.IsCartesian f (P.ι.map θ') := hθ' ▸ inferInstance
   exact ⟨⟨y', hy'⟩, θ', isCartesian_of_isCartesian_map_ι p P f θ' this, this⟩
 
 /-- If the source of every strongly cartesian morphism into an object with property `P` is
 isomorphic over the identity to an object with property `P`, then the image under `P.ι` of a
 `P.ι ⋙ p`-cartesian morphism is `p`-cartesian. -/
-theorem isCartesian_map_ι (p : 𝒳 ⥤ 𝒮) (P : ObjectProperty 𝒳) [p.IsFibered]
+theorem isCartesian_map_ι (p : 𝒳 ⥤ 𝒮) (P : CategoryTheory.ObjectProperty 𝒳) [p.IsFibered]
     (h1 : ClosedUnderStronglyCartesian p P) {V U : 𝒮} {a b : P.FullSubcategory}
     (f : V ⟶ U) (φ : a ⟶ b) (h : (restrict p P).IsCartesian f φ) :
     p.IsCartesian f (P.ι.map φ) := by
   have := h
   have : p.IsHomLift f (P.ι.map φ) := (isHomLift_restrict_iff p P f φ).1 inferInstance
   obtain ⟨a₀, θ', _, _⟩ :=
-    exists_isCartesian_restrict p P h1 (IsHomLift.codomain_eq p f (P.ι.map φ)) f
-  let e := IsCartesian.domainUniqueUpToIso (restrict p P) f θ' φ
+    exists_isCartesian_restrict p P h1 (CategoryTheory.IsHomLift.codomain_eq p f (P.ι.map φ)) f
+  let e := CategoryTheory.Functor.IsCartesian.domainUniqueUpToIso (restrict p P) f θ' φ
   have : p.IsHomLift (𝟙 V) (P.ι.mapIso e).hom :=
     (isHomLift_restrict_iff p P (𝟙 V) e.hom).1 inferInstance
   have key : p.IsCartesian f ((P.ι.mapIso e).hom ≫ P.ι.map θ') := inferInstance
-  rwa [Functor.mapIso_hom, ← Functor.map_comp, show e.hom ≫ θ' = φ by
-    simpa only [e, IsCartesian.domainUniqueUpToIso_hom] using
-      IsCartesian.fac (restrict p P) f θ' φ] at key
+  rwa [CategoryTheory.Functor.mapIso_hom, ← CategoryTheory.Functor.map_comp, show e.hom ≫ θ' = φ by
+    simpa only [e, CategoryTheory.Functor.IsCartesian.domainUniqueUpToIso_hom] using
+      CategoryTheory.Functor.IsCartesian.fac (restrict p P) f θ' φ] at key
 
 end Functor
 
 end CategoryTheory
+end Stacks

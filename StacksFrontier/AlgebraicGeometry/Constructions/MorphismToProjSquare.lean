@@ -52,7 +52,7 @@ A pair `(φ, α)` makes the square commute exactly when `α` is a strict equival
 
 open CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry
-open AlgebraicGeometry.Proj (degreeOpen)
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open Stacks.AlgebraicGeometry.MorphismsIntoProj (toProj)
 open Stacks.AlgebraicGeometry.MorphismToProjUniversal (psiSection unitorPow)
 open Stacks.AlgebraicGeometry.ProjChartFromRatios (VeroneseSections)

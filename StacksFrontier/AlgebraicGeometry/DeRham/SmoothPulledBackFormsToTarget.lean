@@ -35,7 +35,7 @@ two comparisons into `f^*Ω^k_{Y/S}`: followed by
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry TopologicalSpace RingedSpaceModuleAdjunction
+open CategoryTheory AlgebraicGeometry TopologicalSpace _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -43,9 +43,9 @@ namespace AlgebraicGeometry.RingedSpace
 
 /-- **A morphism into an inverse-image ringed space is determined by its underlying map and its
 composite with the projection.** -/
-theorem inverseImage_hom_ext (X : RingedSpace.{u, u}) {Z : TopCat.{u}} (i : Z ⟶ X.carrier)
-    {W : RingedSpace.{u, u}} (a b : W ⟶ inverseImage X i) (hbase : a.hom.base = b.hom.base)
-    (hcomp : a ≫ inverseImageProjection X i = b ≫ inverseImageProjection X i) : a = b := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.inverseImage_hom_ext (X : RingedSpace.{u, u}) {Z : TopCat.{u}} (i : Z ⟶ X.carrier)
+    {W : RingedSpace.{u, u}} (a b : W ⟶ Stacks.AlgebraicGeometry.RingedSpace.inverseImage X i) (hbase : a.hom.base = b.hom.base)
+    (hcomp : a ≫ Stacks.AlgebraicGeometry.RingedSpace.inverseImageProjection X i = b ≫ Stacks.AlgebraicGeometry.RingedSpace.inverseImageProjection X i) : a = b := by
   rcases a with ⟨⟨ka, ca⟩⟩
   rcases b with ⟨⟨kb, cb⟩⟩
   change ka = kb at hbase

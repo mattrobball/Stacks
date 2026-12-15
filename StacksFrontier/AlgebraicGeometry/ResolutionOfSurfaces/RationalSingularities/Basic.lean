@@ -39,11 +39,13 @@ is obtained from the Nagata hypothesis rather than included as separate data.
 
 @[expose] public noncomputable section
 
-open TopologicalSpace
+namespace Stacks
+open _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0B4W.** A local normal Nagata domain of dimension two defining a
 rational singularity, a normal modification of its spectrum, and an enumeration of the
@@ -65,9 +67,9 @@ structure RationalSingularitySituation where
   /-- The ring `A` defines a rational singularity. -/
   definesRationalSingularity : DefinesRationalSingularity A
   /-- The source of the modification. -/
-  X : Scheme.{u}
+  X : AlgebraicGeometry.Scheme.{u}
   /-- The morphism from `X` to the spectrum of `A`. -/
-  f : X ⟶ Spec (.of A)
+  f : X ⟶ AlgebraicGeometry.Spec (.of A)
   /-- The source `X` is normal. -/
   [normalSource : IsNormal X]
   /-- The morphism `f` is a modification. -/
@@ -99,8 +101,8 @@ abbrev residueField (S : RationalSingularitySituation) : Type u :=
   IsLocalRing.ResidueField S.A
 
 /-- The affine base `Spec(A)`. -/
-abbrev base (S : RationalSingularitySituation) : Scheme.{u} :=
-  Spec (.of S.A)
+abbrev base (S : RationalSingularitySituation) : AlgebraicGeometry.Scheme.{u} :=
+  AlgebraicGeometry.Spec (.of S.A)
 
 /-- The closed point of the affine local scheme `Spec(A)`. -/
 abbrev closedPoint (S : RationalSingularitySituation) : S.base :=
@@ -111,11 +113,11 @@ def puncturedSpectrumOpen (S : RationalSingularitySituation) : S.base.Opens :=
   ⟨{S.closedPoint}ᶜ, (IsLocalRing.isClosed_singleton_closedPoint S.A).isOpen_compl⟩
 
 /-- The punctured spectrum `Spec(A) ∖ {s}`. -/
-abbrev puncturedSpectrum (S : RationalSingularitySituation) : Scheme.{u} :=
+abbrev puncturedSpectrum (S : RationalSingularitySituation) : AlgebraicGeometry.Scheme.{u} :=
   S.puncturedSpectrumOpen.toScheme
 
 /-- The special fibre of the modification over the closed point. -/
-abbrev specialFiber (S : RationalSingularitySituation) : Scheme.{u} :=
+abbrev specialFiber (S : RationalSingularitySituation) : AlgebraicGeometry.Scheme.{u} :=
   S.f.fiber S.closedPoint
 
 /-- The `i`-th irreducible component of the special fibre. -/
@@ -140,13 +142,14 @@ theorem exists_component_eq (S : RationalSingularitySituation)
   (S.components.surjective ⟨Z, hZ⟩).imp fun _ h => congrArg Subtype.val h
 
 /-- The source of the modification is integral. -/
-instance source_isIntegral (S : RationalSingularitySituation) : IsIntegral S.X :=
+instance source_isIntegral (S : RationalSingularitySituation) : AlgebraicGeometry.IsIntegral S.X :=
   S.modification.source_isIntegral
 
 /-- The modification is proper. -/
-instance isProper (S : RationalSingularitySituation) : IsProper S.f :=
+instance isProper (S : RationalSingularitySituation) : AlgebraicGeometry.IsProper S.f :=
   S.modification.isProper
 
 end RationalSingularitySituation
 
 end AlgebraicGeometry
+end Stacks

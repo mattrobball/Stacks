@@ -71,13 +71,13 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   (R : Sheaf J CommRingCat.{max u v}) [HasWeakSheafify J AddCommGrpCat.{max u v}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 
-attribute [local instance] monoidalCategory
+attribute [local instance] Stacks.Root.SheafOfModules.monoidalCategory
 
 /-! ### The localized unitors at a sheafified presheaf of modules -/
 
 /-- The right unitor of the localized structure at `𝒫^#`: the unit comparison of sheafification
 is the identity, so only the tensorator and the sheafified presheaf unitor are left. -/
-theorem rightUnitor_sheafifyMod
+theorem _root_.Stacks.SheafOfModules.rightUnitor_sheafifyMod
     (P : PresheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf R).obj) :
     (ρ_ ((PresheafOfModules.sheafification
         (R₀ := (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)
@@ -96,7 +96,7 @@ theorem rightUnitor_sheafifyMod
 
 /-- `SheafOfModules.rightUnitor_sheafifyMod` with a morphism appended, in the bracketing a
 rewrite inside a longer composite needs. -/
-theorem rightUnitor_sheafifyMod_comp
+theorem _root_.Stacks.SheafOfModules.rightUnitor_sheafifyMod_comp
     (P : PresheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)
     {W : SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf R)}
     (g : (PresheafOfModules.sheafification
@@ -115,10 +115,10 @@ theorem rightUnitor_sheafifyMod_comp
             (R₀ := (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)
             (R := Stacks.SheafOfModules.Tensor.ringSheaf R)
             (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)).map (ρ_ P).hom ≫ g :=
-  by rw [rightUnitor_sheafifyMod, Category.assoc]
+  by rw [Stacks.SheafOfModules.rightUnitor_sheafifyMod, Category.assoc]
 
 /-- The left unitor of the localized structure at `𝒫^#`, obtained the same way. -/
-theorem leftUnitor_sheafifyMod
+theorem _root_.Stacks.SheafOfModules.leftUnitor_sheafifyMod
     (P : PresheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf R).obj) :
     (λ_ ((PresheafOfModules.sheafification
         (R₀ := (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)
@@ -136,7 +136,7 @@ theorem leftUnitor_sheafifyMod
     (by rw [show ε _ ▷ _ = 𝟙 _ from MonoidalCategory.id_whiskerRight _ _, Category.id_comp])
 
 /-- `SheafOfModules.leftUnitor_sheafifyMod` with a morphism appended. -/
-theorem leftUnitor_sheafifyMod_comp
+theorem _root_.Stacks.SheafOfModules.leftUnitor_sheafifyMod_comp
     (P : PresheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)
     {W : SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf R)}
     (g : (PresheafOfModules.sheafification
@@ -155,7 +155,7 @@ theorem leftUnitor_sheafifyMod_comp
             (R₀ := (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)
             (R := Stacks.SheafOfModules.Tensor.ringSheaf R)
             (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)).map (λ_ P).hom ≫ g :=
-  by rw [leftUnitor_sheafifyMod, Category.assoc]
+  by rw [Stacks.SheafOfModules.leftUnitor_sheafifyMod, Category.assoc]
 
 /-! ### The comparison isomorphism at the unit -/
 
@@ -163,14 +163,14 @@ variable (A : SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf R
 
 /-- `SheafOfModules.sheafTensorIso` at the unit in the second variable, written out: the two
 counits whiskered one after the other, followed by the tensorator of sheafification. -/
-theorem sheafTensorIso_unitRight_hom :
-    (sheafTensorIso R A (unit (Stacks.SheafOfModules.Tensor.ringSheaf R))).hom =
-      (counitIso R A).inv ▷ unit (Stacks.SheafOfModules.Tensor.ringSheaf R) ≫
+theorem _root_.Stacks.SheafOfModules.sheafTensorIso_unitRight_hom :
+    (Stacks.SheafOfModules.sheafTensorIso R A (unit (Stacks.SheafOfModules.Tensor.ringSheaf R))).hom =
+      (Stacks.SheafOfModules.counitIso R A).inv ▷ unit (Stacks.SheafOfModules.Tensor.ringSheaf R) ≫
           (PresheafOfModules.sheafification
               (R₀ := (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)
               (R := Stacks.SheafOfModules.Tensor.ringSheaf R)
               (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)).obj
-              ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj A) ◁ (unitIso R).inv ≫
+              ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj A) ◁ (Stacks.SheafOfModules.unitIso R).inv ≫
         μ (PresheafOfModules.sheafification
             (R₀ := (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)
             (R := Stacks.SheafOfModules.Tensor.ringSheaf R)
@@ -181,15 +181,15 @@ theorem sheafTensorIso_unitRight_hom :
   rfl
 
 /-- `SheafOfModules.sheafTensorIso` at the unit in the first variable, written out. -/
-theorem sheafTensorIso_unitLeft_hom :
-    (sheafTensorIso R (unit (Stacks.SheafOfModules.Tensor.ringSheaf R)) A).hom =
-      (counitIso R (unit (Stacks.SheafOfModules.Tensor.ringSheaf R))).inv ▷ A ≫
+theorem _root_.Stacks.SheafOfModules.sheafTensorIso_unitLeft_hom :
+    (Stacks.SheafOfModules.sheafTensorIso R (unit (Stacks.SheafOfModules.Tensor.ringSheaf R)) A).hom =
+      (Stacks.SheafOfModules.counitIso R (unit (Stacks.SheafOfModules.Tensor.ringSheaf R))).inv ▷ A ≫
           (PresheafOfModules.sheafification
               (R₀ := (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)
               (R := Stacks.SheafOfModules.Tensor.ringSheaf R)
               (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)).obj
               ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj
-                (unit (Stacks.SheafOfModules.Tensor.ringSheaf R))) ◁ (counitIso R A).inv ≫
+                (unit (Stacks.SheafOfModules.Tensor.ringSheaf R))) ◁ (Stacks.SheafOfModules.counitIso R A).inv ≫
         μ (PresheafOfModules.sheafification
             (R₀ := (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)
             (R := Stacks.SheafOfModules.Tensor.ringSheaf R)
@@ -202,14 +202,14 @@ theorem sheafTensorIso_unitLeft_hom :
 /-- The counit at `ℱ`, whiskered with the unit and followed by the comparison isomorphism, is
 the counit at the unit whiskered with `ℱ^#` followed by the tensorator: the two copies of the
 counit at `ℱ` cancel. -/
-theorem counit_whiskerRight_comp_sheafTensorIso :
-    (counitIso R A).hom ▷ unit (Stacks.SheafOfModules.Tensor.ringSheaf R) ≫
-        (sheafTensorIso R A (unit (Stacks.SheafOfModules.Tensor.ringSheaf R))).hom =
+theorem _root_.Stacks.SheafOfModules.counit_whiskerRight_comp_sheafTensorIso :
+    (Stacks.SheafOfModules.counitIso R A).hom ▷ unit (Stacks.SheafOfModules.Tensor.ringSheaf R) ≫
+        (Stacks.SheafOfModules.sheafTensorIso R A (unit (Stacks.SheafOfModules.Tensor.ringSheaf R))).hom =
       (PresheafOfModules.sheafification
           (R₀ := (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)
           (R := Stacks.SheafOfModules.Tensor.ringSheaf R)
           (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)).obj
-            ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj A) ◁ (unitIso R).inv ≫
+            ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj A) ◁ (Stacks.SheafOfModules.unitIso R).inv ≫
         μ (PresheafOfModules.sheafification
             (R₀ := (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)
             (R := Stacks.SheafOfModules.Tensor.ringSheaf R)
@@ -217,11 +217,11 @@ theorem counit_whiskerRight_comp_sheafTensorIso :
           ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj A)
           ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj
             (unit (Stacks.SheafOfModules.Tensor.ringSheaf R))) := by
-  rw [sheafTensorIso_unitRight_hom, ← comp_whiskerRight_assoc, Iso.hom_inv_id, id_whiskerRight,
+  rw [Stacks.SheafOfModules.sheafTensorIso_unitRight_hom, ← comp_whiskerRight_assoc, Iso.hom_inv_id, id_whiskerRight,
     Category.id_comp]
 
 /-- `SheafOfModules.counit_whiskerRight_comp_sheafTensorIso` with a morphism appended. -/
-theorem counit_whiskerRight_comp_sheafTensorIso_comp
+theorem _root_.Stacks.SheafOfModules.counit_whiskerRight_comp_sheafTensorIso_comp
     {W : SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf R)}
     (g : (PresheafOfModules.sheafification
         (R₀ := (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)
@@ -230,13 +230,13 @@ theorem counit_whiskerRight_comp_sheafTensorIso_comp
       ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj A ⊗
         (forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj
           (unit (Stacks.SheafOfModules.Tensor.ringSheaf R))) ⟶ W) :
-    (counitIso R A).hom ▷ unit (Stacks.SheafOfModules.Tensor.ringSheaf R) ≫
-        (sheafTensorIso R A (unit (Stacks.SheafOfModules.Tensor.ringSheaf R))).hom ≫ g =
+    (Stacks.SheafOfModules.counitIso R A).hom ▷ unit (Stacks.SheafOfModules.Tensor.ringSheaf R) ≫
+        (Stacks.SheafOfModules.sheafTensorIso R A (unit (Stacks.SheafOfModules.Tensor.ringSheaf R))).hom ≫ g =
       (PresheafOfModules.sheafification
           (R₀ := (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)
           (R := Stacks.SheafOfModules.Tensor.ringSheaf R)
           (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)).obj
-            ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj A) ◁ (unitIso R).inv ≫
+            ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj A) ◁ (Stacks.SheafOfModules.unitIso R).inv ≫
         μ (PresheafOfModules.sheafification
             (R₀ := (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)
             (R := Stacks.SheafOfModules.Tensor.ringSheaf R)
@@ -245,14 +245,14 @@ theorem counit_whiskerRight_comp_sheafTensorIso_comp
             ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj
               (unit (Stacks.SheafOfModules.Tensor.ringSheaf R))) ≫ g :=
   (Category.assoc _ _ _).symm.trans
-    ((congrArg (· ≫ g) (counit_whiskerRight_comp_sheafTensorIso R A)).trans (Category.assoc _ _ _))
+    ((congrArg (· ≫ g) (Stacks.SheafOfModules.counit_whiskerRight_comp_sheafTensorIso R A)).trans (Category.assoc _ _ _))
 
 /-- The left-handed counterpart of
 `SheafOfModules.counit_whiskerRight_comp_sheafTensorIso`. -/
-theorem counit_whiskerLeft_comp_sheafTensorIso :
-    unit (Stacks.SheafOfModules.Tensor.ringSheaf R) ◁ (counitIso R A).hom ≫
-        (sheafTensorIso R (unit (Stacks.SheafOfModules.Tensor.ringSheaf R)) A).hom =
-      (counitIso R (unit (Stacks.SheafOfModules.Tensor.ringSheaf R))).inv ▷
+theorem _root_.Stacks.SheafOfModules.counit_whiskerLeft_comp_sheafTensorIso :
+    unit (Stacks.SheafOfModules.Tensor.ringSheaf R) ◁ (Stacks.SheafOfModules.counitIso R A).hom ≫
+        (Stacks.SheafOfModules.sheafTensorIso R (unit (Stacks.SheafOfModules.Tensor.ringSheaf R)) A).hom =
+      (Stacks.SheafOfModules.counitIso R (unit (Stacks.SheafOfModules.Tensor.ringSheaf R))).inv ▷
             (PresheafOfModules.sheafification
                 (R₀ := (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)
                 (R := Stacks.SheafOfModules.Tensor.ringSheaf R)
@@ -265,11 +265,11 @@ theorem counit_whiskerLeft_comp_sheafTensorIso :
           ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj
             (unit (Stacks.SheafOfModules.Tensor.ringSheaf R)))
           ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj A) := by
-  rw [sheafTensorIso_unitLeft_hom, whisker_exchange_assoc, ← whiskerLeft_comp_assoc,
+  rw [Stacks.SheafOfModules.sheafTensorIso_unitLeft_hom, whisker_exchange_assoc, ← whiskerLeft_comp_assoc,
     Iso.hom_inv_id, whiskerLeft_id, Category.id_comp]
 
 /-- `SheafOfModules.counit_whiskerLeft_comp_sheafTensorIso` with a morphism appended. -/
-theorem counit_whiskerLeft_comp_sheafTensorIso_comp
+theorem _root_.Stacks.SheafOfModules.counit_whiskerLeft_comp_sheafTensorIso_comp
     {W : SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf R)}
     (g : (PresheafOfModules.sheafification
         (R₀ := (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)
@@ -278,9 +278,9 @@ theorem counit_whiskerLeft_comp_sheafTensorIso_comp
       ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj
           (unit (Stacks.SheafOfModules.Tensor.ringSheaf R)) ⊗
         (forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj A) ⟶ W) :
-    unit (Stacks.SheafOfModules.Tensor.ringSheaf R) ◁ (counitIso R A).hom ≫
-        (sheafTensorIso R (unit (Stacks.SheafOfModules.Tensor.ringSheaf R)) A).hom ≫ g =
-      (counitIso R (unit (Stacks.SheafOfModules.Tensor.ringSheaf R))).inv ▷
+    unit (Stacks.SheafOfModules.Tensor.ringSheaf R) ◁ (Stacks.SheafOfModules.counitIso R A).hom ≫
+        (Stacks.SheafOfModules.sheafTensorIso R (unit (Stacks.SheafOfModules.Tensor.ringSheaf R)) A).hom ≫ g =
+      (Stacks.SheafOfModules.counitIso R (unit (Stacks.SheafOfModules.Tensor.ringSheaf R))).inv ▷
             (PresheafOfModules.sheafification
                 (R₀ := (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)
                 (R := Stacks.SheafOfModules.Tensor.ringSheaf R)
@@ -294,14 +294,14 @@ theorem counit_whiskerLeft_comp_sheafTensorIso_comp
               (unit (Stacks.SheafOfModules.Tensor.ringSheaf R)))
             ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj A) ≫ g :=
   (Category.assoc _ _ _).symm.trans
-    ((congrArg (· ≫ g) (counit_whiskerLeft_comp_sheafTensorIso R A)).trans (Category.assoc _ _ _))
+    ((congrArg (· ≫ g) (Stacks.SheafOfModules.counit_whiskerLeft_comp_sheafTensorIso R A)).trans (Category.assoc _ _ _))
 
 /-! ### The counit of the sealed sheafification -/
 
 omit [HasWeakSheafify J AddCommGrpCat] [J.WEqualsLocallyBijective AddCommGrpCat] in
 /-- `Stacks.SheafOfModules.Tensor.forgetCompRestrictScalarsIdIso` is the identity at each sheaf
 of modules. -/
-private lemma forgetCompRestrictScalarsIdIso_inv_app :
+private lemma _root_.Stacks.SheafOfModules.forgetCompRestrictScalarsIdIso_inv_app :
     (Stacks.SheafOfModules.Tensor.forgetCompRestrictScalarsIdIso R).inv.app A =
       𝟙 ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj A) :=
   rfl
@@ -309,7 +309,7 @@ private lemma forgetCompRestrictScalarsIdIso_inv_app :
 /-- The counit of `Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction` at `ℱ` is that
 of `Stacks.SheafOfModules.Tensor.sheafificationAdjunction`, after
 `Stacks.SheafOfModules.Tensor.forgetCompRestrictScalarsIdIso`. -/
-private lemma sheafificationForgetAdjunction_counit_app :
+private lemma _root_.Stacks.SheafOfModules.sheafificationForgetAdjunction_counit_app :
     (Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction R).counit.app A =
       (Stacks.SheafOfModules.Tensor.sheafification R).map
           ((Stacks.SheafOfModules.Tensor.forgetCompRestrictScalarsIdIso R).inv.app A) ≫
@@ -320,21 +320,21 @@ private lemma sheafificationForgetAdjunction_counit_app :
 /-- The counit `Stacks.SheafOfModules.sheafificationCounitIso` of the sealed sheafification at
 `ℱ`, preceded by `Stacks.SheafOfModules.Tensor.sheafificationIso`, is the counit
 `SheafOfModules.counitIso` of Mathlib's sheafification. -/
-theorem sheafificationIso_hom_app_comp_sheafificationCounitIso_hom :
+theorem _root_.Stacks.SheafOfModules.sheafificationIso_hom_app_comp_sheafificationCounitIso_hom :
     (Stacks.SheafOfModules.Tensor.sheafificationIso R).hom.app
           ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj A) ≫
         (Stacks.SheafOfModules.sheafificationCounitIso R A).hom =
-      (counitIso R A).hom := by
+      (Stacks.SheafOfModules.counitIso R A).hom := by
   rw [Stacks.SheafOfModules.sheafificationCounitIso, Iso.app_hom, asIso_hom,
-    sheafificationForgetAdjunction_counit_app, ← NatTrans.naturality_assoc,
+    Stacks.SheafOfModules.sheafificationForgetAdjunction_counit_app, ← NatTrans.naturality_assoc,
     Stacks.SheafOfModules.Tensor.sheafificationIso_def,
-    Adjunction.leftAdjointUniq_hom_app_counit, forgetCompRestrictScalarsIdIso_inv_app]
+    Adjunction.leftAdjointUniq_hom_app_counit, Stacks.SheafOfModules.forgetCompRestrictScalarsIdIso_inv_app]
   exact (congrArg (· ≫ _) (CategoryTheory.Functor.map_id _ _)).trans (Category.id_comp _)
 
 /-- `Stacks.SheafOfModules.tensorSheafUnitRightIso`, read through
 `Stacks.SheafOfModules.Tensor.sheafTensorObjIso` on Mathlib's sheafification, is the sheafified
 presheaf unitor followed by the counit. -/
-theorem sheafTensorObjIso_inv_comp_tensorSheafUnitRightIso_hom :
+theorem _root_.Stacks.SheafOfModules.sheafTensorObjIso_inv_comp_tensorSheafUnitRightIso_hom :
     (Stacks.SheafOfModules.Tensor.sheafTensorObjIso R A
           (unit (Stacks.SheafOfModules.Tensor.ringSheaf R))).inv ≫
         (Stacks.SheafOfModules.tensorSheafUnitRightIso R.obj
@@ -344,14 +344,14 @@ theorem sheafTensorObjIso_inv_comp_tensorSheafUnitRightIso_hom :
           (R := Stacks.SheafOfModules.Tensor.ringSheaf R)
           (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)).map
           (ρ_ ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj A)).hom ≫
-        (counitIso R A).hom :=
+        (Stacks.SheafOfModules.counitIso R A).hom :=
   (NatTrans.naturality_assoc (Stacks.SheafOfModules.Tensor.sheafificationIso R).hom
       (ρ_ ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj A)).hom _).symm.trans
-    (congrArg (_ ≫ ·) (sheafificationIso_hom_app_comp_sheafificationCounitIso_hom R A))
+    (congrArg (_ ≫ ·) (Stacks.SheafOfModules.sheafificationIso_hom_app_comp_sheafificationCounitIso_hom R A))
 
 /-- The left-handed counterpart of
 `SheafOfModules.sheafTensorObjIso_inv_comp_tensorSheafUnitRightIso_hom`. -/
-theorem sheafTensorObjIso_inv_comp_tensorSheafUnitLeftIso_hom :
+theorem _root_.Stacks.SheafOfModules.sheafTensorObjIso_inv_comp_tensorSheafUnitLeftIso_hom :
     (Stacks.SheafOfModules.Tensor.sheafTensorObjIso R
           (unit (Stacks.SheafOfModules.Tensor.ringSheaf R)) A).inv ≫
         (Stacks.SheafOfModules.tensorSheafUnitLeftIso R.obj
@@ -361,23 +361,23 @@ theorem sheafTensorObjIso_inv_comp_tensorSheafUnitLeftIso_hom :
           (R := Stacks.SheafOfModules.Tensor.ringSheaf R)
           (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)).map
           (λ_ ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj A)).hom ≫
-        (counitIso R A).hom :=
+        (Stacks.SheafOfModules.counitIso R A).hom :=
   (NatTrans.naturality_assoc (Stacks.SheafOfModules.Tensor.sheafificationIso R).hom
       (λ_ ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj A)).hom _).symm.trans
-    (congrArg (_ ≫ ·) (sheafificationIso_hom_app_comp_sheafificationCounitIso_hom R A))
+    (congrArg (_ ≫ ·) (Stacks.SheafOfModules.sheafificationIso_hom_app_comp_sheafificationCounitIso_hom R A))
 
 /-! ### The re-seated unitors -/
 
 /-- The localized right unitor at `ℱ`, precomposed with the counit, is the tensorator of
 sheafification followed by the sheafified presheaf unitor and the counit. -/
-theorem counit_whiskerRight_comp_rightUnitor :
-    (counitIso R A).hom ▷ unit (Stacks.SheafOfModules.Tensor.ringSheaf R) ≫
-        (𝟙 A ⊗ₘ (unitIso R).inv) ≫ (ρ_ A).hom =
+theorem _root_.Stacks.SheafOfModules.counit_whiskerRight_comp_rightUnitor :
+    (Stacks.SheafOfModules.counitIso R A).hom ▷ unit (Stacks.SheafOfModules.Tensor.ringSheaf R) ≫
+        (𝟙 A ⊗ₘ (Stacks.SheafOfModules.unitIso R).inv) ≫ (ρ_ A).hom =
       (PresheafOfModules.sheafification
           (R₀ := (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)
           (R := Stacks.SheafOfModules.Tensor.ringSheaf R)
           (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)).obj
-            ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj A) ◁ (unitIso R).inv ≫
+            ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj A) ◁ (Stacks.SheafOfModules.unitIso R).inv ≫
         μ (PresheafOfModules.sheafification
             (R₀ := (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)
             (R := Stacks.SheafOfModules.Tensor.ringSheaf R)
@@ -388,16 +388,16 @@ theorem counit_whiskerRight_comp_rightUnitor :
               (R := Stacks.SheafOfModules.Tensor.ringSheaf R)
               (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)).map
               (ρ_ ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj A)).hom ≫
-            (counitIso R A).hom := by
+            (Stacks.SheafOfModules.counitIso R A).hom := by
   rw [MonoidalCategory.id_tensorHom, ← whisker_exchange_assoc,
-    MonoidalCategory.rightUnitor_naturality, rightUnitor_sheafifyMod_comp]
+    MonoidalCategory.rightUnitor_naturality, Stacks.SheafOfModules.rightUnitor_sheafifyMod_comp]
 
 /-- The left-handed counterpart of
 `SheafOfModules.counit_whiskerRight_comp_rightUnitor`. -/
-theorem counit_whiskerLeft_comp_leftUnitor :
-    unit (Stacks.SheafOfModules.Tensor.ringSheaf R) ◁ (counitIso R A).hom ≫
-        ((unitIso R).inv ⊗ₘ 𝟙 A) ≫ (λ_ A).hom =
-      (unitIso R).inv ▷
+theorem _root_.Stacks.SheafOfModules.counit_whiskerLeft_comp_leftUnitor :
+    unit (Stacks.SheafOfModules.Tensor.ringSheaf R) ◁ (Stacks.SheafOfModules.counitIso R A).hom ≫
+        ((Stacks.SheafOfModules.unitIso R).inv ⊗ₘ 𝟙 A) ≫ (λ_ A).hom =
+      (Stacks.SheafOfModules.unitIso R).inv ▷
             (PresheafOfModules.sheafification
                 (R₀ := (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)
                 (R := Stacks.SheafOfModules.Tensor.ringSheaf R)
@@ -413,61 +413,61 @@ theorem counit_whiskerLeft_comp_leftUnitor :
               (R := Stacks.SheafOfModules.Tensor.ringSheaf R)
               (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)).map
               (λ_ ((forget (Stacks.SheafOfModules.Tensor.ringSheaf R)).obj A)).hom ≫
-            (counitIso R A).hom := by
+            (Stacks.SheafOfModules.counitIso R A).hom := by
   rw [MonoidalCategory.tensorHom_id, whisker_exchange_assoc,
-    MonoidalCategory.leftUnitor_naturality, leftUnitor_sheafifyMod_comp]
+    MonoidalCategory.leftUnitor_naturality, Stacks.SheafOfModules.leftUnitor_sheafifyMod_comp]
 
 /-- **The right unitor of the re-seated monoidal structure is the right unitor
 `ℱ ⊗_𝒪 𝒪 ≅ ℱ` of the tensor product sheaf**, whose action on local sections is `x ⊗ r ↦ r • x`. -/
-theorem rightUnitor_sheafTensor_eq :
+theorem _root_.Stacks.SheafOfModules.rightUnitor_sheafTensor_eq :
     (@MonoidalCategoryStruct.rightUnitor _ _
-        (monoidalCategorySheafTensor R).toMonoidalCategoryStruct A).hom =
+        (Stacks.SheafOfModules.monoidalCategorySheafTensor R).toMonoidalCategoryStruct A).hom =
       (Stacks.SheafOfModules.tensorSheafUnitRightIso R.obj
         (Stacks.SheafOfModules.Tensor.ringSheaf R).property A).hom :=
   (Iso.inv_comp_eq _).mpr
-    (((cancel_epi ((counitIso R A).hom ▷ unit (Stacks.SheafOfModules.Tensor.ringSheaf R))).mp
-      ((counit_whiskerRight_comp_rightUnitor R A).trans
-        (counit_whiskerRight_comp_sheafTensorIso_comp R A _).symm)).trans
-      ((congrArg ((sheafTensorIso R A (unit (Stacks.SheafOfModules.Tensor.ringSheaf R))).hom ≫ ·)
-          (sheafTensorObjIso_inv_comp_tensorSheafUnitRightIso_hom R A).symm).trans
+    (((cancel_epi ((Stacks.SheafOfModules.counitIso R A).hom ▷ unit (Stacks.SheafOfModules.Tensor.ringSheaf R))).mp
+      ((Stacks.SheafOfModules.counit_whiskerRight_comp_rightUnitor R A).trans
+        (Stacks.SheafOfModules.counit_whiskerRight_comp_sheafTensorIso_comp R A _).symm)).trans
+      ((congrArg ((Stacks.SheafOfModules.sheafTensorIso R A (unit (Stacks.SheafOfModules.Tensor.ringSheaf R))).hom ≫ ·)
+          (Stacks.SheafOfModules.sheafTensorObjIso_inv_comp_tensorSheafUnitRightIso_hom R A).symm).trans
         (Category.assoc _ _ _).symm))
 
 /-- **The left unitor of the re-seated monoidal structure is the left unitor
 `𝒪 ⊗_𝒪 ℱ ≅ ℱ` of the tensor product sheaf.** -/
-theorem leftUnitor_sheafTensor_eq :
+theorem _root_.Stacks.SheafOfModules.leftUnitor_sheafTensor_eq :
     (@MonoidalCategoryStruct.leftUnitor _ _
-        (monoidalCategorySheafTensor R).toMonoidalCategoryStruct A).hom =
+        (Stacks.SheafOfModules.monoidalCategorySheafTensor R).toMonoidalCategoryStruct A).hom =
       (Stacks.SheafOfModules.tensorSheafUnitLeftIso R.obj
         (Stacks.SheafOfModules.Tensor.ringSheaf R).property A).hom :=
   (Iso.inv_comp_eq _).mpr
-    (((cancel_epi (unit (Stacks.SheafOfModules.Tensor.ringSheaf R) ◁ (counitIso R A).hom)).mp
-      ((counit_whiskerLeft_comp_leftUnitor R A).trans
-        (counit_whiskerLeft_comp_sheafTensorIso_comp R A _).symm)).trans
-      ((congrArg ((sheafTensorIso R (unit (Stacks.SheafOfModules.Tensor.ringSheaf R)) A).hom ≫ ·)
-          (sheafTensorObjIso_inv_comp_tensorSheafUnitLeftIso_hom R A).symm).trans
+    (((cancel_epi (unit (Stacks.SheafOfModules.Tensor.ringSheaf R) ◁ (Stacks.SheafOfModules.counitIso R A).hom)).mp
+      ((Stacks.SheafOfModules.counit_whiskerLeft_comp_leftUnitor R A).trans
+        (Stacks.SheafOfModules.counit_whiskerLeft_comp_sheafTensorIso_comp R A _).symm)).trans
+      ((congrArg ((Stacks.SheafOfModules.sheafTensorIso R (unit (Stacks.SheafOfModules.Tensor.ringSheaf R)) A).hom ≫ ·)
+          (Stacks.SheafOfModules.sheafTensorObjIso_inv_comp_tensorSheafUnitLeftIso_hom R A).symm).trans
         (Category.assoc _ _ _).symm))
 
 /-- `SheafOfModules.rightUnitor_sheafTensor_eq`, as an equality of isomorphisms. -/
-theorem rightUnitor_sheafTensor_eq_iso :
+theorem _root_.Stacks.SheafOfModules.rightUnitor_sheafTensor_eq_iso :
     (@MonoidalCategoryStruct.rightUnitor _ _
-        (monoidalCategorySheafTensor R).toMonoidalCategoryStruct A) =
+        (Stacks.SheafOfModules.monoidalCategorySheafTensor R).toMonoidalCategoryStruct A) =
       Stacks.SheafOfModules.tensorSheafUnitRightIso R.obj
         (Stacks.SheafOfModules.Tensor.ringSheaf R).property A :=
-  Iso.ext (rightUnitor_sheafTensor_eq R A)
+  Iso.ext (Stacks.SheafOfModules.rightUnitor_sheafTensor_eq R A)
 
 /-- `SheafOfModules.leftUnitor_sheafTensor_eq`, as an equality of isomorphisms. -/
-theorem leftUnitor_sheafTensor_eq_iso :
+theorem _root_.Stacks.SheafOfModules.leftUnitor_sheafTensor_eq_iso :
     (@MonoidalCategoryStruct.leftUnitor _ _
-        (monoidalCategorySheafTensor R).toMonoidalCategoryStruct A) =
+        (Stacks.SheafOfModules.monoidalCategorySheafTensor R).toMonoidalCategoryStruct A) =
       Stacks.SheafOfModules.tensorSheafUnitLeftIso R.obj
         (Stacks.SheafOfModules.Tensor.ringSheaf R).property A :=
-  Iso.ext (leftUnitor_sheafTensor_eq R A)
+  Iso.ext (Stacks.SheafOfModules.leftUnitor_sheafTensor_eq R A)
 
 end SheafOfModules
 
 namespace Stacks.RingedSpace
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 universe w
 
@@ -478,21 +478,21 @@ variable (Z : RingedSpace.{w, w})
 `Stacks.RingedSpace.tensorSheafUnitRightIso`.** -/
 theorem rightUnitor_sheafTensor_eq :
     (@MonoidalCategoryStruct.rightUnitor _ _
-        (_root_.SheafOfModules.monoidalCategorySheafTensor
+        (SheafOfModules.monoidalCategorySheafTensor
           ⟨Z.presheaf, Z.IsSheaf⟩).toMonoidalCategoryStruct
         A).hom =
       (tensorSheafUnitRightIso Z A).hom :=
-  _root_.SheafOfModules.rightUnitor_sheafTensor_eq ⟨Z.presheaf, Z.IsSheaf⟩ A
+  SheafOfModules.rightUnitor_sheafTensor_eq ⟨Z.presheaf, Z.IsSheaf⟩ A
 
 /-- **On a ringed space, the left unitor of the re-seated monoidal structure is
 `Stacks.RingedSpace.tensorSheafUnitLeftIso`.** -/
 theorem leftUnitor_sheafTensor_eq :
     (@MonoidalCategoryStruct.leftUnitor _ _
-        (_root_.SheafOfModules.monoidalCategorySheafTensor
+        (SheafOfModules.monoidalCategorySheafTensor
           ⟨Z.presheaf, Z.IsSheaf⟩).toMonoidalCategoryStruct
         A).hom =
       (tensorSheafUnitLeftIso Z A).hom :=
-  _root_.SheafOfModules.leftUnitor_sheafTensor_eq ⟨Z.presheaf, Z.IsSheaf⟩ A
+  SheafOfModules.leftUnitor_sheafTensor_eq ⟨Z.presheaf, Z.IsSheaf⟩ A
 
 end Stacks.RingedSpace
 

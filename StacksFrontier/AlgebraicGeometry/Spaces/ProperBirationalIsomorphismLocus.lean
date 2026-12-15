@@ -84,13 +84,15 @@ makes `f` finite over a neighbourhood and part (3)'s argument applies.
 * [Stacks Project, Tag 0BFP](https://stacks.math.columbia.edu/tag/0BFP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -98,7 +100,7 @@ attribute [local instance] pointTopology
 
 /-- A containment of subfunctors is a containment of the images of their inclusions on
 points. -/
-private theorem range_pointsMap_le (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+private theorem range_pointsMap_le (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V U : Subfunctor X} (hVU : V ≤ U) :
     Set.range (pointsMap B S hS V.toFunctor V.ι) ⊆
       Set.range (pointsMap B S hS U.toFunctor U.ι) := by
@@ -107,7 +109,7 @@ private theorem range_pointsMap_le (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : 
     rw [← pointsMap_comp_apply, Subfunctor.homOfLe_ι]⟩
 
 /-- The point set of an open subspace is open. -/
-private theorem isOpen_range_pointsMap_ι (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem isOpen_range_pointsMap_ι (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (V : Subfunctor X) (hV : IsOpenSubspace B S hS V) :
     IsOpen (Set.range (pointsMap B S hS V.toFunctor V.ι)) := by
@@ -125,7 +127,7 @@ private theorem isIso_pullback_snd_iff {C : Type*} [Category C] {W X Y Z : C}
 /-- The restriction of a morphism of algebraic spaces over an open subspace of its target is an
 isomorphism of algebraic spaces exactly when it is an isomorphism of presheaves: fibre products
 of algebraic spaces are computed in presheaves. -/
-private theorem isIso_pullback_snd_iff_hom (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem isIso_pullback_snd_iff_hom (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Z) (g : Y ⟶ Z) :
     IsIso (pullback.snd f g) ↔ IsIso (pullback.snd f.hom g.hom) := by
   rw [isIso_pullback_snd_iff (AlgebraicSpaces.isPullback_fiberProduct B S hS f g)]
@@ -135,7 +137,7 @@ private theorem isIso_pullback_snd_iff_hom (B : BigFppfSite.{u}) (S : Scheme.{u}
 
 /-- Being an isomorphism is local on the target for the étale topology of Stacks 03YH: it is
 local for the fpqc topology, and an étale covering family is an fpqc covering family. -/
-private theorem isomorphisms_isLocalAtTarget_etale (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem isomorphisms_isLocalAtTarget_etale (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     (MorphismProperty.isomorphisms (AlgebraicSpaces B S hS)).IsLocalAtTarget
       (Topology.precoverage.{u, u + 1} .etale B S hS) := by
@@ -149,7 +151,7 @@ private theorem etale_ne_fpqc : (Topology.etale : Topology) ≠ .fpqc := by deci
 /-- **Stacks 06R2 for isomorphisms.** Every morphism of algebraic spaces over `S` has a
 greatest open subspace of its target over which it becomes an isomorphism, so the hypothesis
 `hU` of the three parts of Stacks 0BBQ below is satisfiable. -/
-theorem exists_isGreatest_isIso_pullback_snd (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem exists_isGreatest_isIso_pullback_snd (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {Y X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y) (hX : IsAlgebraicSpace B S hS X) (f : Y ⟶ X) :
     ∃ U : Subfunctor X, IsGreatest {V : Subfunctor X | IsOpenSubspace B S hS V ∧
@@ -173,7 +175,7 @@ the maximal open subspace over which `f` is an isomorphism.
 Stacks 06R2 provides the largest open subspace over which `f` is an isomorphism, which is
 contained in `U` by maximality of `U`, and part (1) of that tag factors `a` through it. -/
 private theorem mem_isomorphismLocus_of_isEtale_isIso_pullback
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y X T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y) (hX : IsAlgebraicSpace B S hS X)
     (hT : IsAlgebraicSpace B S hS T)
@@ -210,7 +212,7 @@ The point is the image of a geometric point by Stacks 0488, and for decent space
 set-theoretic fibre forces the geometric fibre to be finite as well, by Stacks 0ACK. -/
 @[ega "III 4.4.11" "partial"]
 private theorem exists_isOpenSubspace_isFinite_pullback_snd_of_finite_fibre
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y) (hX : IsAlgebraicSpace B S hS X)
     (hDY : IsDecentSpace B S hS Y) (hDX : IsDecentSpace B S hS X)
@@ -232,7 +234,7 @@ private theorem exists_isOpenSubspace_isFinite_pullback_snd_of_finite_fibre
   exact ⟨V, hV, hp ▸ hxV, hfin⟩
 
 /-- The inverse of the comparison homeomorphism of Stacks 03BX is natural in the site object. -/
-theorem schemePointsHomeomorph_symm_map (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem schemePointsHomeomorph_symm_map (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {A C : BigFppfOver B S hS} (q : A ⟶ C)
     (y : (BigFppfOver.toScheme B S hS).obj A) :
     (schemePointsHomeomorph B S hS C).symm ((BigFppfOver.toScheme B S hS).map q y) =
@@ -245,7 +247,7 @@ theorem schemePointsHomeomorph_symm_map (B : BigFppfSite.{u}) (S : Scheme.{u})
 
 /-- The inverse of the comparison homeomorphism of Stacks 03BX sends the scheme point of a
 field-valued point to its class. -/
-private theorem schemePointsHomeomorph_symm_schemePoint (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem schemePointsHomeomorph_symm_schemePoint (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (A : BigFppfOver B S hS) (p : FieldValuedPoint B S hS (yoneda.obj A)) :
     (schemePointsHomeomorph B S hS A).symm (schemePoint B S hS A p) =
       p.class B S hS (yoneda.obj A) := by
@@ -254,7 +256,7 @@ private theorem schemePointsHomeomorph_symm_schemePoint (B : BigFppfSite.{u}) (S
 
 /-- An open immersion of schemes carries a normal-domain stalk at the image of a point back to
 the stalk at that point. -/
-theorem isDomain_and_isIntegrallyClosed_stalk_of_isOpenImmersion {X Y : Scheme.{u}}
+theorem isDomain_and_isIntegrallyClosed_stalk_of_isOpenImmersion {X Y : AlgebraicGeometry.Scheme.{u}}
     (g : Y ⟶ X) [AlgebraicGeometry.IsOpenImmersion g] (y : Y)
     (hn : IsNormalDomain (X.presheaf.stalk (g y))) :
     IsDomain (Y.presheaf.stalk y) ∧ IsIntegrallyClosed (Y.presheaf.stalk y) := by
@@ -272,7 +274,7 @@ theorem isDomain_and_isIntegrallyClosed_stalk_of_isOpenImmersion {X Y : Scheme.{
 /-- A representable model of a birational morphism of algebraic spaces is bijective on generic
 points. -/
 private theorem bijOn_genericPoints_map_of_isBirational
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (hDF : IsDecentSpace B S hS F) (hDG : IsDecentSpace B S hS G)
@@ -301,12 +303,12 @@ private theorem bijOn_genericPoints_map_of_isBirational
   have hb := hf.bijOn B S hS hF hG hDF hDG hCF hCG
   change Set.BijOn qS (genericPoints (T.obj A)) (genericPoints (T.obj C))
   refine ⟨fun y hy => ?_, fun y hy z hz hyz => ?_, fun z hz => ?_⟩
-  · have hh := c.symm.mem_genericPoints (hb.mapsTo (a.mem_genericPoints hy))
+  · have hh := (Homeomorph.mem_genericPoints c.symm (hb.mapsTo ((Homeomorph.mem_genericPoints a hy))))
     rwa [← hcompat, c.symm_apply_apply] at hh
-  · refine a.injective (hb.injOn (a.mem_genericPoints hy) (a.mem_genericPoints hz) ?_)
+  · refine a.injective (hb.injOn ((Homeomorph.mem_genericPoints a hy)) ((Homeomorph.mem_genericPoints a hz)) ?_)
     rw [← hcompat, ← hcompat, hyz]
-  · obtain ⟨w, hw, hwz⟩ := hb.surjOn (c.mem_genericPoints hz)
-    refine ⟨a.symm w, a.symm.mem_genericPoints hw, c.injective ?_⟩
+  · obtain ⟨w, hw, hwz⟩ := hb.surjOn ((Homeomorph.mem_genericPoints c hz))
+    refine ⟨a.symm w, (Homeomorph.mem_genericPoints a.symm hw), c.injective ?_⟩
     rw [hcompat, a.apply_symm_apply, hwz]
 
 /-- **A representable model of a birational morphism of algebraic spaces is birational as a
@@ -315,7 +317,7 @@ the two schemes, by Stacks 03BX, so bijectivity on generic points transports; th
 map of Stacks 0ACV at a generic point is, by its characterisation on compatible generic charts,
 the stalk map of the morphism of schemes there. -/
 private theorem isBirational_map_of_isBirational
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (hDF : IsDecentSpace B S hS F) (hDG : IsDecentSpace B S hS G)
@@ -324,13 +326,13 @@ private theorem isBirational_map_of_isBirational
     (f : F ⟶ G) (hf : IsBirational B S hS hF hG hDF hDG hCF hCG f)
     (A C : BigFppfOver B S hS) (eA : yoneda.obj A ≅ F) (eC : yoneda.obj C ≅ G)
     (q : A ⟶ C) (hq : eA.hom ≫ f = yoneda.map q ≫ eC.hom) :
-    _root_.AlgebraicGeometry.IsBirational ((BigFppfOver.toScheme B S hS).map q) := by
+    AlgebraicGeometry.IsBirational ((BigFppfOver.toScheme B S hS).map q) := by
   classical
   let T := BigFppfOver.toScheme B S hS
   let qS := T.map q
   let a := (schemePointsHomeomorph B S hS A).symm.trans (pointsHomeomorphOfIso B S hS eA)
   have hb := hf.bijOn B S hS hF hG hDF hDG hCF hCG
-  refine _root_.AlgebraicGeometry.isBirational_of_bijOn_of_isIso_stalkMap qS
+  refine isBirational_of_bijOn_of_isIso_stalkMap qS
     (bijOn_genericPoints_map_of_isBirational B S hS hF hG hDF hDG hCF hCG f hf A C eA eC q hq)
     fun y hy => ?_
   obtain ⟨p, hp⟩ := exists_fieldValuedPoint_schemePoint_eq B S hS A y
@@ -338,7 +340,7 @@ private theorem isBirational_map_of_isBirational
     hp ▸ schemePointsHomeomorph_symm_schemePoint B S hS A p
   let r := FieldValuedPoint.map B S hS (yoneda.obj A) (yoneda.map q) p
   let z := a y
-  have hz : z ∈ genericPoints (points B S hS F) := a.mem_genericPoints hy
+  have hz : z ∈ genericPoints (points B S hS F) := (Homeomorph.mem_genericPoints a hy)
   have hw : pointsMap B S hS F f z ∈ genericPoints (points B S hS G) := hb.mapsTo hz
   let ca : GenericChart B S hS z :=
     { U := A
@@ -380,7 +382,7 @@ private theorem isBirational_map_of_isBirational
 /-- The restriction of a morphism of the site to an open subscheme of its target becomes, after
 Yoneda, an isomorphism over the open subspace cut out by that open subscheme. -/
 private theorem isIso_yoneda_pullback_snd_of_isIso_morphismRestrict
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {A C : BigFppfOver B S hS} (q : C ⟶ A)
     (W : ((BigFppfOver.toScheme B S hS).obj A).Opens)
     (hW : IsIso (((BigFppfOver.toScheme B S hS).map q) ∣_ W)) :
@@ -391,7 +393,7 @@ private theorem isIso_yoneda_pullback_snd_of_isIso_morphismRestrict
   have hi : IsIso (pullback.snd (T.map q) (T.map j)) := by
     rw [map_openSiteObjectHom]
     rwa [show (T.map q) ∣_ W =
-      (pullbackRestrictIsoRestrict (T.map q) W).inv ≫ pullback.snd (T.map q) W.ι from rfl,
+      (AlgebraicGeometry.pullbackRestrictIsoRestrict (T.map q) W).inv ≫ pullback.snd (T.map q) W.ι from rfl,
       isIso_comp_left_iff] at hW
   have : IsIso (T.map (pullback.snd q j)) :=
     (isIso_pullback_snd_iff ((IsPullback.of_hasPullback q j).map T)).mp hi
@@ -402,11 +404,11 @@ private theorem isIso_yoneda_pullback_snd_of_isIso_morphismRestrict
 /-- Composing the Yoneda image of the inclusion of an open subscheme with an étale morphism gives
 an étale morphism. -/
 private theorem presheaf_etale_yoneda_map_openSiteObjectHom_comp (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {T : BigFppfOver B S hS} (W : ((BigFppfOver.toScheme B S hS).obj T).Opens)
     (a : yoneda.obj T ⟶ X)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u}) (BigFppfOver.toScheme B S hS)).presheaf a) :
-    (MorphismProperty.inverseImage (@Etale.{u}) (BigFppfOver.toScheme B S hS)).presheaf
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u}) (BigFppfOver.toScheme B S hS)).presheaf a) :
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u}) (BigFppfOver.toScheme B S hS)).presheaf
       (yoneda.map (openSiteObjectHom B S hS T W) ≫ a) := by
   have := isMultiplicative_presheaf_etale B S hS
   have hWι : AlgebraicGeometry.IsOpenImmersion W.ι := inferInstance
@@ -430,18 +432,18 @@ schemes; `q` is finite, so proper, and Stacks 0BFP gives an open neighbourhood o
 neighbourhood gives an étale morphism over which `f` becomes an isomorphism, and the descent
 step concludes. -/
 private theorem mem_isomorphismLocus_of_finite_affine_chart
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y) (hX : IsAlgebraicSpace B S hS X)
     (hDY : IsDecentSpace B S hS Y) (hDX : IsDecentSpace B S hS X)
     (hCY : (irreducibleComponents (points B S hS Y)).Finite)
     (hCX : (irreducibleComponents (points B S hS X)).Finite)
     (f : Y ⟶ X) (hf : IsBirational B S hS hY hX hDY hDX hCY hCX f)
-    (hN : HasEtaleLocalProperty B S hS X (fun Z : Scheme.{u} => IsLocallyNoetherian Z))
-    (hR : HasEtaleLocalProperty B S hS Y (fun Z : Scheme.{u} => IsReduced Z))
-    (A C : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj A)]
+    (hN : HasEtaleLocalProperty B S hS X (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z))
+    (hR : HasEtaleLocalProperty B S hS Y (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Z))
+    (A C : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A)]
     (a : yoneda.obj A ⟶ X)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (q : C ⟶ A) (i : yoneda.obj C ⟶ Y) (hp : IsPullback i (yoneda.map q) f a)
     [AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map q)]
@@ -456,15 +458,15 @@ private theorem mem_isomorphismLocus_of_finite_affine_chart
   classical
   let T := BigFppfOver.toScheme B S hS
   have he := isEtale_of_presheaf_etale B S hS ha
-  have : (MorphismProperty.inverseImage (@Etale.{u}) T).presheaf.IsStableUnderBaseChange :=
+  have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u}) T).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
-  have hi : (MorphismProperty.inverseImage (@Etale.{u}) T).presheaf i :=
+  have hi : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u}) T).presheaf i :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hp.flip ha
-  have : IsLocallyNoetherian (T.obj A) :=
-    (exists_atlas_iff_forall_etale B S hS X (fun Z : Scheme.{u} => IsLocallyNoetherian Z)
+  have : AlgebraicGeometry.IsLocallyNoetherian (T.obj A) :=
+    (exists_atlas_iff_forall_etale B S hS X (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z)
       hX).mp hN A a ha
-  have : IsReduced (T.obj C) :=
-    (exists_atlas_iff_forall_etale B S hS Y (fun Z : Scheme.{u} => IsReduced Z) hY).mp hR C i hi
+  have : AlgebraicGeometry.IsReduced (T.obj C) :=
+    (exists_atlas_iff_forall_etale B S hS Y (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Z) hY).mp hR C i hi
   have hbir := isBirational_pullback_snd_of_isEtale B S hS hY hX hDY hDX hCY hCX f hf A a he
   have hqbir := isBirational_map_of_isBirational B S hS
     (isAlgebraicSpace_pullback B S hS f a hY (isAlgebraicSpace_yoneda B S hS A) hX)
@@ -496,7 +498,7 @@ preimage of the open subspace is an open subspace containing the point, and its 
 composed with the morphism is an open immersion, hence étale, hence locally quasi-finite by
 Stacks 03XU. -/
 private theorem isQuasiFiniteAt_of_mem_isomorphismLocus
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y) (hX : IsAlgebraicSpace B S hS X)
     (f : Y ⟶ X) (V : Subfunctor X) (hV : IsOpenSubspace B S hS V)
@@ -509,7 +511,7 @@ private theorem isQuasiFiniteAt_of_mem_isomorphismLocus
     rwa [range_pointsMap_preimage_ι]
   refine ⟨V.preimage f, hP, p, hp, ?_⟩
   have : IsIso (V.fromPreimage f) :=
-    (isIso_pullback_snd_iff (Subfunctor.isPullback_preimage f V).flip).mp hiso
+    (isIso_pullback_snd_iff (CategoryTheory.Subfunctor.isPullback_preimage f V).flip).mp hiso
   have hopen : IsOpenImmersion B S hS ((V.preimage f).ι ≫ f) := by
     rw [← Subfunctor.fromPreimage_ι]
     exact MorphismProperty.RespectsIso.precomp _ (V.fromPreimage f) V.ι hV.2
@@ -532,7 +534,7 @@ theorem isNormalDomain_localization_etale_invariant :
 
 /-- **Stacks 0BBL, normal**, as a property of the local ring of an algebraic space over `S` at
 a point: some étale scheme chart has a point above it whose stalk is a normal domain. -/
-abbrev HasNormalLocalRingAtPoint (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev HasNormalLocalRingAtPoint (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
     (x : points B S hS X) : Prop :=
   HasLocalRingPropertyAtPoint B S hS X hX x
@@ -551,15 +553,15 @@ maps into `V`, so finiteness of `f` over `V` represents the base change of `f` a
 finite morphism of affine schemes, and
 `AlgebraicGeometry.Space.mem_isomorphismLocus_of_finite_affine_chart` applies. -/
 private theorem mem_isomorphismLocus_of_isFinite_over_neighbourhood
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y) (hX : IsAlgebraicSpace B S hS X)
     (hDY : IsDecentSpace B S hS Y) (hDX : IsDecentSpace B S hS X)
     (hCY : (irreducibleComponents (points B S hS Y)).Finite)
     (hCX : (irreducibleComponents (points B S hS X)).Finite)
     (f : Y ⟶ X) (hf : IsBirational B S hS hY hX hDY hDX hCY hCX f)
-    (hN : HasEtaleLocalProperty B S hS X (fun Z : Scheme.{u} => IsLocallyNoetherian Z))
-    (hR : HasEtaleLocalProperty B S hS Y (fun Z : Scheme.{u} => IsReduced Z))
+    (hN : HasEtaleLocalProperty B S hS X (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z))
+    (hR : HasEtaleLocalProperty B S hS Y (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Z))
     (U : Subfunctor X)
     (hU : IsGreatest {V : Subfunctor X | IsOpenSubspace B S hS V ∧
       IsIso (pullback.snd f V.ι)} U)
@@ -584,11 +586,11 @@ private theorem mem_isomorphismLocus_of_isFinite_over_neighbourhood
     change pointsMap B S hS (yoneda.obj T) a (e t) ∈
       Set.range (pointsMap B S hS V.toFunctor V.ι)
     rwa [het, hp]
-  obtain ⟨W, hWaff, htW, hWD⟩ := exists_isAffineOpen_mem_and_subset htD
+  obtain ⟨W, hWaff, htW, hWD⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset htD
   let A := openSiteObject B S hS T W
   let j := openSiteObjectHom B S hS T W
   have hjK : K.map j = W.ι := map_openSiteObjectHom B S hS T W
-  have : IsAffine (K.obj A) := hWaff
+  have : AlgebraicGeometry.IsAffine (K.obj A) := hWaff
   have hg := presheaf_etale_yoneda_map_openSiteObjectHom_comp B S hS W a ha
   obtain ⟨d, hd⟩ := (factorsThrough_openSubspace_iff_points B S hS hX
     (isAlgebraicSpace_yoneda B S hS A) V hV (yoneda.map j ≫ a)).mpr (by
@@ -616,8 +618,8 @@ private theorem mem_isomorphismLocus_of_isFinite_over_neighbourhood
 
 /-! ### Stacks 0BBQ -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
   (hNoeth : IsNoetherian B S hS hZ X) (f : Y ⟶ X)
@@ -626,7 +628,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (hCX : (irreducibleComponents (points B S hS X)).Finite),
     IsBirational B S hS hY hX hDY hDX hCY hCX f)
   (hProper : IsProper B S hS f)
-  (hReduced : HasEtaleLocalProperty B S hS Y (fun Z : Scheme.{u} => IsReduced Z))
+  (hReduced : HasEtaleLocalProperty B S hS Y (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Z))
   (U : Subfunctor X)
   (hU : IsGreatest {V : Subfunctor X | IsOpenSubspace B S hS V ∧
     IsIso (pullback.snd f V.ι)} U)
@@ -715,3 +717,4 @@ theorem mem_isomorphismLocus_of_localRingDimension_eq_one_of_normal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -329,7 +329,7 @@ private theorem cohomologicalDimension_completedLocalIdeal_le
     (algebraMap (S.U.toScheme.presheaf.stalk y)
       (completedLocalRing (idealOnOpen S) y)).comp (baseToPointStalk S y)
   have hmap : completedLocalIdeal (idealOnOpen S) y = S.I.map φ := by
-    change (IdealSheafData.stalk (idealOnOpen S) y).map
+    change (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y).map
         (algebraMap (S.U.toScheme.presheaf.stalk y)
           (completedLocalRing (idealOnOpen S) y)) = S.I.map φ
     rw [show S.I.map φ = (S.I.map (baseToPointStalk S y)).map

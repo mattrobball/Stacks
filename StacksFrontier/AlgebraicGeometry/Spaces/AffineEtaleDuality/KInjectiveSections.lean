@@ -26,32 +26,34 @@ preserve K-injectivity by the adjoint criterion of Stacks 08BJ.
   étale site carry K-injective complexes to K-injective complexes.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.AffineEtaleDuality
+open scoped _root_.AlgebraicGeometry
 
-variable (A : CommRingCat.{u}) (B : BigEtaleSite.{u}) (hX : B.Contains (Spec A))
+variable (A : CommRingCat.{u}) (B : BigEtaleSite.{u}) (hX : B.Contains (AlgebraicGeometry.Spec A))
 
 /-- The functor `M ↦ ε^* M̃` from `A`-modules to `𝒪_étale`-modules preserves finite limits. -/
 instance epsT_preservesFiniteLimits : PreservesFiniteLimits (epsT A B hX) := by
-  have : PreservesFiniteLimits (tilde.functor A) := AlgebraicGeometry.tilde.preservesFiniteLimits A
-  have : PreservesFiniteLimits (SmallEtale.associatedModule B (Spec A) hX) :=
-    SmallEtale.preservesFiniteLimits_associatedModuleOfSheaf B (Spec A) hX
-  exact comp_preservesFiniteLimits (tilde.functor A) (SmallEtale.associatedModule B (Spec A) hX)
+  have : PreservesFiniteLimits (AlgebraicGeometry.tilde.functor A) := AlgebraicGeometry.tilde.preservesFiniteLimits A
+  have : PreservesFiniteLimits (SmallEtale.associatedModule B (AlgebraicGeometry.Spec A) hX) :=
+    SmallEtale.preservesFiniteLimits_associatedModuleOfSheaf B (AlgebraicGeometry.Spec A) hX
+  exact comp_preservesFiniteLimits (AlgebraicGeometry.tilde.functor A) (SmallEtale.associatedModule B (AlgebraicGeometry.Spec A) hX)
 
 /-- The functor `M ↦ ε^* M̃` from `A`-modules to `𝒪_étale`-modules preserves finite colimits. -/
 instance epsT_preservesFiniteColimits : PreservesFiniteColimits (epsT A B hX) := by
-  have : PreservesFiniteColimits (tilde.functor A) :=
+  have : PreservesFiniteColimits (AlgebraicGeometry.tilde.functor A) :=
     Stacks.AffineTilde.preservesFiniteColimits_tildeFunctor A
-  have : PreservesColimitsOfSize.{0, 0} (SmallEtale.associatedModule B (Spec A) hX) :=
-    (SmallEtale.associatedModuleAdjunction B (Spec A) hX).leftAdjoint_preservesColimits
-  have : PreservesFiniteColimits (SmallEtale.associatedModule B (Spec A) hX) :=
+  have : PreservesColimitsOfSize.{0, 0} (SmallEtale.associatedModule B (AlgebraicGeometry.Spec A) hX) :=
+    (SmallEtale.associatedModuleAdjunction B (AlgebraicGeometry.Spec A) hX).leftAdjoint_preservesColimits
+  have : PreservesFiniteColimits (SmallEtale.associatedModule B (AlgebraicGeometry.Spec A) hX) :=
     PreservesColimitsOfSize.preservesFiniteColimits _
-  exact comp_preservesFiniteColimits (tilde.functor A) (SmallEtale.associatedModule B (Spec A) hX)
+  exact comp_preservesFiniteColimits (AlgebraicGeometry.tilde.functor A) (SmallEtale.associatedModule B (AlgebraicGeometry.Spec A) hX)
 
 /-- The functor `M ↦ ε^* M̃` from `A`-modules to `𝒪_étale`-modules is additive. -/
 theorem epsT_additive : (epsT A B hX).Additive :=
@@ -103,3 +105,4 @@ theorem isKInjective_secA (V : Site A B hX)
 end AlgebraicGeometry.AffineEtaleDuality
 
 end
+end Stacks

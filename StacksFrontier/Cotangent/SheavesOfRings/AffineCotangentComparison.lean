@@ -108,14 +108,16 @@ takes values in `CommRingCat.{u}`, which pins the third universe of
 * [Stacks Project, Tag 008H](https://stacks.math.columbia.edu/tag/008H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.AlgebraicGeometry Opposite
 open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
@@ -134,7 +136,7 @@ abbrev zariskiRestriction :
 /-- `f⁻¹𝒪_Y`, the inverse image of the structure sheaf of `Y` as a sheaf of commutative rings
 on the small Zariski site of `X`; the cotangent complex of `f` is `L_{X/Y} = L_{𝒪_X/f⁻¹𝒪_Y}`. -/
 abbrev zariskiInverseImageStructureSheaf : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u} :=
-  (inverseImageCommRingFunctor f.zariskiRingedToposHom.toToposHom).obj Y.zariskiRingedTopos.O
+  (inverseImageCommRingFunctor (zariskiRingedToposHom f).toToposHom).obj (zariskiRingedTopos Y).O
 
 /-- The comparison of the inverse image along restriction with restriction itself, taken at
 `𝒪_X`. This is the isomorphism that the structure map of `f` as a morphism of ringed topoi is
@@ -148,8 +150,8 @@ commutative rings, read through the identification of the direct image with rest
 the inverse image of opens. Its sections over `V` are a ring map
 `𝒪_Y(V) ⟶ (f⁻¹𝒪_Y)(f⁻¹V)`. -/
 def inverseImageUnit : Y.sheaf ⟶ (zariskiRestriction f).obj (zariskiInverseImageStructureSheaf f) :=
-  (commRingImageAdjunction f.zariskiRingedToposHom.toToposHom).unit.app
-      Y.zariskiRingedTopos.O ≫
+  (commRingImageAdjunction (zariskiRingedToposHom f).toToposHom).unit.app
+      (zariskiRingedTopos Y).O ≫
     (restrictionCommRingIso (Opens.grothendieckTopology ↥Y) (Opens.grothendieckTopology ↥X)
       (Opens.map f.base) (zariskiInverseImageStructureSheaf f)).hom
 
@@ -157,15 +159,15 @@ def inverseImageUnit : Y.sheaf ⟶ (zariskiRestriction f).obj (zariskiInverseIma
 image of its inverse-image form: this is the triangle identity of the adjunction, written out
 for the adjunct. -/
 theorem fSharp_eq :
-    f.zariskiRingedToposHom.fSharp =
-      (commRingImageAdjunction f.zariskiRingedToposHom.toToposHom).unit.app
-          Y.zariskiRingedTopos.O ≫
-        (pushforwardCommRingFunctor f.zariskiRingedToposHom.toToposHom).map
-          (RingedToposHom.fSharpInverseImage f.zariskiRingedToposHom) :=
+    (zariskiRingedToposHom f).fSharp =
+      (commRingImageAdjunction (zariskiRingedToposHom f).toToposHom).unit.app
+          (zariskiRingedTopos Y).O ≫
+        (pushforwardCommRingFunctor (zariskiRingedToposHom f).toToposHom).map
+          (RingedToposHom.fSharpInverseImage (zariskiRingedToposHom f)) :=
   (Equiv.apply_symm_apply
-      ((commRingImageAdjunction f.zariskiRingedToposHom.toToposHom).homEquiv
-        Y.zariskiRingedTopos.O X.zariskiRingedTopos.O)
-      f.zariskiRingedToposHom.fSharp).symm.trans
+      ((commRingImageAdjunction (zariskiRingedToposHom f).toToposHom).homEquiv
+        (zariskiRingedTopos Y).O (zariskiRingedTopos X).O)
+      (zariskiRingedToposHom f).fSharp).symm.trans
     (Adjunction.homEquiv_unit _ _ _ _)
 
 /-- The unit `𝒪_Y ⟶ f_*f⁻¹𝒪_Y`, followed by the restriction along the inverse image of opens of
@@ -173,15 +175,15 @@ the inverse-image form `f⁻¹𝒪_Y ⟶ 𝒪_X` of the structure map, is the st
 itself. -/
 theorem inverseImageUnit_comp :
     inverseImageUnit f ≫ (zariskiRestriction f).map
-        (RingedToposHom.fSharpInverseImage f.zariskiRingedToposHom) =
+        (RingedToposHom.fSharpInverseImage (zariskiRingedToposHom f)) =
       zariskiSharp f :=
   (Category.assoc _ _ _).trans
     ((congrArg
-        (fun z => (commRingImageAdjunction f.zariskiRingedToposHom.toToposHom).unit.app
-          Y.zariskiRingedTopos.O ≫ z)
+        (fun z => (commRingImageAdjunction (zariskiRingedToposHom f).toToposHom).unit.app
+          (zariskiRingedTopos Y).O ≫ z)
         (restrictionCommRingIso_naturality (Opens.grothendieckTopology ↥Y)
             (Opens.grothendieckTopology ↥X) (Opens.map f.base)
-            (RingedToposHom.fSharpInverseImage f.zariskiRingedToposHom)).symm).trans
+            (RingedToposHom.fSharpInverseImage (zariskiRingedToposHom f))).symm).trans
       (((Category.assoc _ _ _).symm.trans
           (congrArg (fun z => z ≫ (structureRestrictionIso f).hom) (fSharp_eq f).symm)).trans
         ((Category.assoc _ _ _).trans
@@ -199,7 +201,7 @@ def inverseImageSections {U : X.Opens} {V : Y.Opens} (e : U ≤ f ⁻¹ᵁ V) :
 the map `f.app V : 𝒪_Y(V) ⟶ 𝒪_X(f⁻¹V)`. -/
 theorem inverseImageUnit_app_comp (V : Y.Opens) :
     (inverseImageUnit f).hom.app (op V) ≫
-        (RingedToposHom.fSharpInverseImage f.zariskiRingedToposHom).hom.app
+        (RingedToposHom.fSharpInverseImage (zariskiRingedToposHom f)).hom.app
           (op (f ⁻¹ᵁ V)) = f.app V :=
   congrArg (fun k : Y.sheaf ⟶ (zariskiRestriction f).obj X.sheaf => k.hom.app (op V))
     (inverseImageUnit_comp f)
@@ -209,11 +211,11 @@ theorem inverseImageUnit_app_comp (V : Y.Opens) :
 by `f` factors through the `(f⁻¹𝒪_Y)(U)`-algebra structure. -/
 theorem inverseImageSections_comp {U : X.Opens} {V : Y.Opens} (e : U ≤ f ⁻¹ᵁ V) :
     inverseImageSections f e ≫
-        (RingedToposHom.fSharpInverseImage f.zariskiRingedToposHom).hom.app (op U) =
+        (RingedToposHom.fSharpInverseImage (zariskiRingedToposHom f)).hom.app (op U) =
       f.appLE V U e :=
   (Category.assoc _ _ _).trans
     ((congrArg (fun z => (inverseImageUnit f).hom.app (op V) ≫ z)
-        ((RingedToposHom.fSharpInverseImage f.zariskiRingedToposHom).hom.naturality
+        ((RingedToposHom.fSharpInverseImage (zariskiRingedToposHom f)).hom.naturality
           (homOfLE e).op)).trans
       ((Category.assoc _ _ _).symm.trans
         (congrArg (fun z => z ≫ X.presheaf.map (homOfLE e).op)
@@ -236,7 +238,7 @@ Remark 08SX for the homomorphism `f⁻¹𝒪_Y ⟶ 𝒪_X`. -/
 abbrev inverseImageSectionsAlgebra (U : X.Opens) :
     CommAlgCat.{u} ((zariskiInverseImageStructureSheaf f).obj.obj (op U)) :=
   CategoryTheory.Sheaf.sectionsAlgebra (Opens.grothendieckTopology ↥X)
-    (RingedToposHom.fSharpInverseImage f.zariskiRingedToposHom) (op U)
+    (RingedToposHom.fSharpInverseImage (zariskiRingedToposHom f)) (op U)
 
 /-- The commutative square of ring maps whose base map is the canonical
 `𝒪_Y(V) ⟶ (f⁻¹𝒪_Y)(U)` and whose top map is the identity of `𝒪_X(U)`. It commutes by
@@ -261,7 +263,7 @@ variable {U : X.Opens} {V : Y.Opens} (hU : IsAffineOpen U)
 /-- The ring map by which `𝒪_X(U)` acts on the global sections over `Spec 𝒪_X(U)` of a
 restriction along `IsAffineOpen.fromSpec` is restriction along `fromSpec ''ᵁ ⊤ = U`. -/
 theorem map_eqToHom_fromSpec_image_top :
-    X.presheaf.map (eqToHom (hU.fromSpec_image_top)).op =
+    X.presheaf.map (eqToHom ((AlgebraicGeometry.IsAffineOpen.fromSpec_image_top hU))).op =
       (Scheme.ΓSpecIso Γ(X, U)).inv ≫
         (Spec Γ(X, U)).presheaf.map (Opens.leTop ⊤).op ≫
           (hU.fromSpec.appIso ⊤).inv := by
@@ -275,7 +277,7 @@ theorem map_eqToHom_fromSpec_image_top :
 functor of Remark 08SX, with its target respelled so that the ring is `Γ(X, U)` reducibly. -/
 abbrev sectionsOver (U : X.Opens) : X.Modules ⥤ ModuleCat.{u} Γ(X, U) :=
   CategoryTheory.Sheaf.moduleSections (Opens.grothendieckTopology ↥X)
-    (RingedToposHom.fSharpInverseImage f.zariskiRingedToposHom) (op U)
+    (RingedToposHom.fSharpInverseImage (zariskiRingedToposHom f)) (op U)
 
 /-- Global sections over `Spec 𝒪_X(U)` of the restriction along `IsAffineOpen.fromSpec`, as a
 module over `𝒪_X(U)`. -/
@@ -290,13 +292,13 @@ def affineSectionsApp (M : X.Modules) :
     (sectionsOver f U).obj M ⟶ (globalSectionsRestrict hU).obj M :=
   ModuleCat.ofHom (R := Γ(X, U))
       (X := (sectionsOver f U).obj M) (Y := (globalSectionsRestrict hU).obj M)
-    { toFun := fun x => M.presheaf.map (eqToHom (hU.fromSpec_image_top)).op x
+    { toFun := fun x => M.presheaf.map (eqToHom ((AlgebraicGeometry.IsAffineOpen.fromSpec_image_top hU))).op x
       map_add' := fun x y => map_add _ x y
       map_smul' := fun r x =>
-        (M.map_smul (eqToHom (hU.fromSpec_image_top)) r x).trans
+        (M.map_smul (eqToHom ((AlgebraicGeometry.IsAffineOpen.fromSpec_image_top hU))) r x).trans
           (congrArg
             (fun s : Γ(X, hU.fromSpec ''ᵁ ⊤) =>
-              s • (M.presheaf.map (eqToHom (hU.fromSpec_image_top)).op x))
+              s • (M.presheaf.map (eqToHom ((AlgebraicGeometry.IsAffineOpen.fromSpec_image_top hU))).op x))
             (congrArg (fun k : Γ(X, U) ⟶ Γ(X, hU.fromSpec ''ᵁ ⊤) => k.hom r)
               (map_eqToHom_fromSpec_image_top hU))) }
 
@@ -307,7 +309,7 @@ def affineSections : sectionsOver f U ⟶ globalSectionsRestrict hU where
   naturality M N φ := by
     ext x
     exact (ConcreteCategory.congr_hom
-      (φ.val.naturality (eqToHom (hU.fromSpec_image_top)).op) x).symm
+      (φ.val.naturality (eqToHom ((AlgebraicGeometry.IsAffineOpen.fromSpec_image_top hU))).op) x).symm
 
 /-- Taking global sections of `𝒪_{Spec 𝒪_X(U)}`-modules is additive: it is the right adjoint of
 the associated-sheaf functor of Tag 01I7, which is additive. -/
@@ -335,20 +337,20 @@ functoriality of the cotangent complex of a ring map along
 Remark 08SX on sections over `U`. -/
 def cotangentSectionsComparison (e : U ≤ f ⁻¹ᵁ V) :
     CommAlgCat.cotangentComplex.{u, u} Γ(Y, V) (affineAlgebra f e) ⟶
-      ((sectionsOver f U).mapHomologicalComplex (ComplexShape.up ℤ)).obj f.cotangentComplex :=
+      ((sectionsOver f U).mapHomologicalComplex (ComplexShape.up ℤ)).obj (cotangentComplex f) :=
   CommAlgCat.squareCotangentComplexMap.{u, u, u} (affineAlgebraSquare f e) ≫
     ((ModuleCat.restrictScalars (affineAlgebraSquare f e).map).mapHomologicalComplex
           (ComplexShape.up ℤ)).map
         (CategoryTheory.Sheaf.sectionsCotangentComplexComparison.{u, u, u}
           (Opens.grothendieckTopology ↥X)
-          (RingedToposHom.fSharpInverseImage f.zariskiRingedToposHom) (op U))
+          (RingedToposHom.fSharpInverseImage (zariskiRingedToposHom f)) (op U))
 
 /-- `L_{X/Y}|_U`, the cotangent complex of `f` restricted to `U` along the identification of `U`
 with `Spec 𝒪_X(U)`. -/
 abbrev restrictedCotangentComplex :
     CochainComplex (Spec Γ(X, U)).Modules ℤ :=
   ((Scheme.Modules.restrictFunctor hU.fromSpec).mapHomologicalComplex
-    (ComplexShape.up ℤ)).obj f.cotangentComplex
+    (ComplexShape.up ℤ)).obj (cotangentComplex f)
 
 /-- The canonical map `L_{𝒪_X(U)/𝒪_Y(V)} ⟶ Γ(L_{X/Y}|_U)` of complexes of `𝒪_X(U)`-modules:
 the comparison on sections over `U`, read through
@@ -359,7 +361,7 @@ def gammaCotangentComparison (e : U ≤ f ⁻¹ᵁ V) :
         (ComplexShape.up ℤ)).obj (restrictedCotangentComplex f hU) :=
   cotangentSectionsComparison f e ≫
     (NatTrans.mapHomologicalComplex (affineSections f hU) (ComplexShape.up ℤ)).app
-      f.cotangentComplex
+      (cotangentComplex f)
 
 /-- **The canonical map of Tag 08T3.** For a morphism of schemes `f : X ⟶ Y`, an affine open
 `U ⊂ X` with `B = 𝒪_X(U)` and an open `V ⊂ Y` with `f(U) ⊂ V` and `A = 𝒪_Y(V)`, the canonical
@@ -381,3 +383,4 @@ end AffineOpen
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

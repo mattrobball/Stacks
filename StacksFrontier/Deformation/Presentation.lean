@@ -28,12 +28,13 @@ without unfolding a separate presentation structure.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Presentations by groupoids in functors -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w u₁ v₁
 
@@ -48,3 +49,4 @@ public abbrev Presentation {C : Type u} [Category.{v} C] (G : GroupoidInFunctors
 end
 
 end Deformation
+end Stacks

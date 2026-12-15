@@ -41,13 +41,15 @@ applies to it.
 * [Stacks Project, Tag 0BLS](https://stacks.math.columbia.edu/tag/0BLS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace LocalLefschetzSituation
 
@@ -64,12 +66,12 @@ of `Y₀` to `Spec (Â / fÂ)` witnesses hypothesis (2) for the base change of `
 @[stacks 0BLM]
 theorem exists_finiteEtale_lift_of_three_le_depth
     (hdepth : 3 ≤ Module.depth S.A (maximalIdeal S.A) S.A)
-    (V : Scheme.{u}) (pi : V ⟶ S.U) [IsFinite pi] [Etale pi]
-    (Y₀ : Scheme.{u}) (f₀ : Y₀ ⟶ S.X₀) [IsFinite f₀] [Etale f₀]
-    (g₀ : pullback pi S.U₀ToU ⟶ Y₀)
+    (V : AlgebraicGeometry.Scheme.{u}) (pi : V ⟶ S.U) [AlgebraicGeometry.IsFinite pi] [AlgebraicGeometry.Etale pi]
+    (Y₀ : AlgebraicGeometry.Scheme.{u}) (f₀ : Y₀ ⟶ S.X₀) [AlgebraicGeometry.IsFinite f₀] [AlgebraicGeometry.Etale f₀]
+    (g₀ : Limits.pullback pi S.U₀ToU ⟶ Y₀)
     (h₀ : IsPullback (pullback.snd pi S.U₀ToU) g₀ S.U₀Open.ι f₀) :
-    ∃ (Y : Scheme.{u}) (p : Y ⟶ S.X) (g : V ⟶ Y),
-      IsFinite p ∧ Etale p ∧ IsPullback pi g S.UOpen.ι p := by
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (p : Y ⟶ S.X) (g : V ⟶ Y),
+      AlgebraicGeometry.IsFinite p ∧ AlgebraicGeometry.Etale p ∧ IsPullback pi g S.UOpen.ι p := by
   refine S.exists_finiteEtale_extension_of_isAdicCompleteCase
     (fun T => 3 ≤ Module.depth T.A (maximalIdeal T.A) T.A) hdepth
     (fun h => h.trans_eq (depth_adicCompletion_maximalIdeal (A := S.A))) ?_ V pi Y₀ f₀ g₀ h₀
@@ -81,3 +83,4 @@ end LocalLefschetzSituation
 end AlgebraicGeometry
 
 end
+end Stacks

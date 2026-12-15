@@ -26,10 +26,11 @@ fractions is the integral closure of `B` in its own total ring of fractions.**
 * [Stacks Project, Tag 0C3V](https://stacks.math.columbia.edu/tag/0C3V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
-open scoped TensorProduct
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -142,3 +143,4 @@ public lemma exists_fractionRing_map_and_tensorProduct_range_eq_integralClosure_
 end IsLocalRing
 
 end
+end Stacks

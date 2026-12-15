@@ -56,15 +56,17 @@ discharged directly, which is what the above does.
 * [Stacks Project, Tag 03MJ](https://stacks.math.columbia.edu/tag/03MJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 0CHK.** A Koszul-regular immersion of algebraic spaces over `S` is a local complete
@@ -75,13 +77,13 @@ theorem isLocalCompleteIntersection_of_isKoszulRegularImmersion (i : X ⟶ Y)
     IsLocalCompleteIntersection B S hS i := by
   obtain ⟨hrep, hkoszul⟩ := hi
   intro U V a b h ha hb hcomm
-  have hchart : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hchart : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (hrep.fst b) :=
     presheaf_of_isPullback B S hS (hrep.isPullback b).flip hb
   have hsquare : a ≫ i = yoneda.map h ≫ b := hcomm.symm
   have hfst := hrep.lift_fst (g := b) a h hsquare
   have hsnd := hrep.lift_snd (g := b) a h hsquare
-  have hlift : Etale ((BigFppfOver.toScheme B S hS).map (hrep.lift (g := b) a h hsquare)) :=
+  have hlift : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (hrep.lift (g := b) a h hsquare)) :=
     etale_of_comp_etale_chart B S hS ha hchart hfst
   obtain ⟨himmersion, hregular⟩ := hkoszul V b hb
   let _ : _root_.AlgebraicGeometry.IsImmersion
@@ -93,3 +95,4 @@ theorem isLocalCompleteIntersection_of_isKoszulRegularImmersion (i : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -10,6 +10,7 @@ public import StacksFrontier.RingTheory.Koszul.Localization
 public import StacksFrontier.RingTheory.Koszul.Regular
 public import StacksFrontier.RingTheory.MvPolynomial.VariablesRegular
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -386,3 +387,4 @@ theorem exists_pow_smul_ker_le_range {A : Type u} [CommRing A] [IsNoetherianRing
 end Koszul
 
 end
+end Stacks

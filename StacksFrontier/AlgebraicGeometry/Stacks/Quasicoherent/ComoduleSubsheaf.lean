@@ -37,16 +37,18 @@ this is the module `ℱ ∩ s_*t^*ℋ` of the proof of Stacks 0GPS, built here w
 * [Stacks Project, Tag 0GRF](https://stacks.math.columbia.edu/tag/0GRF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver B S hS} {hp : p.IsFiberedInGroupoids}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver B S hS} {hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)}
 
 attribute [local instance] objModule
 
@@ -122,7 +124,7 @@ include hp in
 /-- **A single condition suffices over an object with a universal pair.**  If `pr₁ : w ⟶ y`,
 `pr₂ : w ⟶ u` is a universal pair and `pr₁^*g` lies in the span of `pr₂^*H`, then
 `g ∈ ℱ ∩ u_*H`. -/
-theorem mem_comoduleSubmodule_of_isUniversalPair (hF : F.IsQuasicoherentOnSite) {y w : 𝒳}
+theorem mem_comoduleSubmodule_of_isUniversalPair (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) {y w : 𝒳}
     {pr₁ : w ⟶ y} {pr₂ : w ⟶ u} (hpr : IsUniversalPair B S hS p pr₁ pr₂)
     {g : F.val.obj (op y)} (hg : F.val.restrictₛₗ pr₁.op g ∈ restrictedSpan F pr₂ H) :
     g ∈ comoduleSubmodule F H y := by
@@ -137,7 +139,7 @@ variable {F H} in
 include hp in
 /-- If `pr₁ : w ⟶ y`, `pr₂ : w ⟶ u` is a universal pair with `w` over an affine scheme, then
 `g ∈ ℱ ∩ u_*H` if and only if `pr₁^*g` lies in the `Γ(w)`-span of `pr₂^*H`. -/
-theorem mem_comoduleSubmodule_iff_of_isUniversalPair (hF : F.IsQuasicoherentOnSite) {y w : 𝒳}
+theorem mem_comoduleSubmodule_iff_of_isUniversalPair (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) {y w : 𝒳}
     {pr₁ : w ⟶ y} {pr₂ : w ⟶ u} (hpr : IsUniversalPair B S hS p pr₁ pr₂)
     (hw : IsAffineOver B S hS (p.obj w)) {g : F.val.obj (op y)} :
     g ∈ comoduleSubmodule F H y ↔ F.val.restrictₛₗ pr₁.op g ∈ restrictedSpan F pr₂ H :=
@@ -146,7 +148,7 @@ theorem mem_comoduleSubmodule_iff_of_isUniversalPair (hF : F.IsQuasicoherentOnSi
 
 include hp in
 /-- **`ℱ ∩ u_*H` is a sheaf**: membership is fppf local. -/
-theorem mem_comoduleSubmodule_of_locally (hF : F.IsQuasicoherentOnSite) {y : 𝒳}
+theorem mem_comoduleSubmodule_of_locally (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) {y : 𝒳}
     (g : F.val.obj (op y)) {T : Sieve y}
     (hT : T ∈ BigFppfOver.associatedTopology B S hS p .fppf y)
     (hg : ∀ ⦃y' : 𝒳⦄ (k : y' ⟶ y), T k → F.val.restrictₛₗ k.op g ∈ comoduleSubmodule F H y') :
@@ -158,7 +160,7 @@ theorem mem_comoduleSubmodule_of_locally (hF : F.IsQuasicoherentOnSite) {y : �
   exact mem_restrictedSpan_of_mem_comoduleSubmodule F H hz' _ (hg (g' ≫ c) hg')
 
 /-- **The subsheaf `ℱ ∩ u_*H`** of `ℱ`. -/
-def comoduleSubsheaf (hF : F.IsQuasicoherentOnSite) : F.Submodule where
+def comoduleSubsheaf (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) : F.Submodule where
   obj Y := comoduleSubmodule F H Y.unop
   map {Y Y'} k g hg := by
     have h := map_mem_comoduleSubmodule (F := F) (H := H) k.unop hg
@@ -171,7 +173,7 @@ variable {F H} in
 include hp in
 /-- **Every section over `u` lies in `ℱ ∩ u_*H` for some finitely generated `H`**, given a
 universal pair `pr₁, pr₂ : w ⟶ u` with `w` over an affine scheme and `u` over an affine scheme. -/
-theorem exists_fg_mem_comoduleSubmodule (hF : F.IsQuasicoherentOnSite)
+theorem exists_fg_mem_comoduleSubmodule (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
     (hu : IsAffineOver B S hS (p.obj u)) {w : 𝒳} (hw : IsAffineOver B S hS (p.obj w))
     {pr₁ pr₂ : w ⟶ u} (hpr : IsUniversalPair B S hS p pr₁ pr₂) (f : F.val.obj (op u)) :
     ∃ H : Submodule (objRing B S hS p u) (F.val.obj (op u)), H.FG ∧
@@ -207,3 +209,4 @@ theorem exists_fg_mem_comoduleSubmodule (hF : F.IsQuasicoherentOnSite)
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

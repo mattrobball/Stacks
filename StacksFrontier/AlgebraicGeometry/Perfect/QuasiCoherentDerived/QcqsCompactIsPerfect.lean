@@ -49,8 +49,8 @@ isomorphism `V ≅ Spec Γ(X, V)` carries this back to `K|_V`.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -67,7 +67,7 @@ which commutes with direct sums by [Stacks, Tag 08DZ]. -/
 theorem isCompactObject_restrictedDerivedRestrict_of_isCompactObject {X : Scheme.{u}}
     [CompactSpace X] [QuasiSeparatedSpace X] {A : CommRingCat.{u}} (j : Spec A ⟶ X)
     [IsOpenImmersion j] (K : Stacks.Duality.quasiCoherentDerivedCategory X)
-    (hK : IsCompactObject.{u} K) : IsCompactObject.{u} ((restrictedDerivedRestrict j).obj K) := by
+    (hK : CategoryTheory.IsCompactObject.{u} K) : CategoryTheory.IsCompactObject.{u} ((restrictedDerivedRestrict j).obj K) := by
   have : ∀ α : Type u, PreservesColimitsOfShape (Discrete α)
       (Stacks.Duality.quasiCoherentDerivedPushforward j
         (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs j)) :=
@@ -75,7 +75,7 @@ theorem isCompactObject_restrictedDerivedRestrict_of_isCompactObject {X : Scheme
   have : (Stacks.Duality.quasiCoherentDerivedPushforward j
       (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs j)).Additive :=
     (restrictedDerivedRestrictAdjunction j).right_adjoint_additive
-  exact isCompactObject_map_of_adjunction (restrictedDerivedRestrictAdjunction j) hK
+  exact CategoryTheory.isCompactObject_map_of_adjunction (restrictedDerivedRestrictAdjunction j) hK
 
 /-- Restricting along `a : W ⟶ V` after restricting along `b : V ⟶ X` is restricting along
 `a ≫ b`, on unbounded derived categories. -/
@@ -92,7 +92,7 @@ def derivedRestrictCompIso {W V X : Scheme.{u}} (a : W ⟶ V) (b : V ⟶ X) [IsO
 AlgebraicGeometry.Scheme.Modules.hasDerivedCategory"]
 theorem isCompactObject_iff_isPerfect (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X]
     (K : Stacks.Duality.quasiCoherentDerivedCategory X) :
-    IsCompactObject.{u} K ↔
+    CategoryTheory.IsCompactObject.{u} K ↔
       Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) K.obj :=
   ⟨isPerfect_of_isCompactObject_of_qcqs X K, isCompactObject_of_isPerfect X K⟩
 

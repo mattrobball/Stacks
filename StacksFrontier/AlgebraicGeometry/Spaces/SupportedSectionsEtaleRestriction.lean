@@ -90,21 +90,23 @@ tag — no quasi-coherence, no finitely generated ideal and no ideal-power torsi
 * [Stacks Project, Tag 03LW](https://stacks.math.columbia.edu/tag/03LW)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Functoriality of the supported-section subsheaf in the module -/
 
 section Functoriality
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (T : Set (points B S hS F)) {G₁ G₂ G₃ : Modules.{u, m} B S hS F hF}
 
@@ -167,7 +169,7 @@ end Functoriality
 
 section QuotientFunctoriality
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (T : Set (points B S hS F)) {G₁ G₂ : Modules.{u, u} B S hS F hF}
 
@@ -187,7 +189,7 @@ end QuotientFunctoriality
 
 section EtaleRestriction
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- Étale restriction of modules is additive: it is restriction of sections, and addition of
@@ -338,3 +340,4 @@ end EtaleRestriction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

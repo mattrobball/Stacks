@@ -3,6 +3,7 @@ module
 public import StacksFrontier.RingTheory.Coherent.Basic
 public import StacksFrontier.RingTheory.Module.FinitePresentation.TensorProductPi
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -98,6 +99,7 @@ where `R^A` is free, so it is the infinite sets that carry the theorem.
 -/
 
 namespace TensorProduct
+open scoped _root_.TensorProduct
 
 section Naturality
 
@@ -109,7 +111,7 @@ variable {R : Type*} [CommRing R] {N₁ N₂ : Type*} [AddCommGroup N₁] [Modul
 /-- `TensorProduct.piRightHom` is natural in the left tensor factor. -/
 lemma piRightHom_rTensor_apply {A : Type*} (Q : A → Type*) [∀ α, AddCommGroup (Q α)]
     [∀ α, Module R (Q α)] (h : N₁ →ₗ[R] N₂) (x : N₁ ⊗[R] (∀ α, Q α)) (α : A) :
-    piRightHom R R N₂ Q (rTensor (∀ α, Q α) h x) α = rTensor (Q α) h (piRightHom R R N₁ Q x α) := by
+    TensorProduct.piRightHom R R N₂ Q (rTensor (∀ α, Q α) h x) α = rTensor (Q α) h (TensorProduct.piRightHom R R N₁ Q x α) := by
   induction x using TensorProduct.inductionOn with
   | tmul n q => simp
   | add x y hx hy => simp [hx, hy]
@@ -117,7 +119,7 @@ lemma piRightHom_rTensor_apply {A : Type*} (Q : A → Type*) [∀ α, AddCommGro
 /-- `TensorProduct.piScalarRightHom` is natural in the left tensor factor. -/
 lemma piScalarRightHom_rTensor_apply (A : Type*) (h : N₁ →ₗ[R] N₂)
     (x : N₁ ⊗[R] (A → R)) (α : A) :
-    piScalarRightHom R R N₂ A (rTensor (A → R) h x) α = h (piScalarRightHom R R N₁ A x α) := by
+    TensorProduct.piScalarRightHom R R N₂ A (rTensor (A → R) h x) α = h (TensorProduct.piScalarRightHom R R N₁ A x α) := by
   induction x using TensorProduct.inductionOn with
   | tmul n q => simp
   | add x y hx hy => simp [hx, hy]
@@ -128,7 +130,7 @@ end TensorProduct
 
 section Chase
 
-open Function LinearMap TensorProduct
+open Function LinearMap TensorProduct _root_.TensorProduct
 
 /-- **Stacks 05CZ** (Chase's theorem). Let `R` be a commutative ring. The following are
 equivalent: (1) `R` is coherent; (2) any product of flat `R`-modules is flat; (3) for every set
@@ -172,3 +174,4 @@ theorem IsCoherentRing.tfae_flat_pi (R : Type u) [CommRing R] :
 end Chase
 
 end
+end Stacks

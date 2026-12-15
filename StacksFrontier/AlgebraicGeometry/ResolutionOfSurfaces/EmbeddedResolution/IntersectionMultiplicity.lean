@@ -44,6 +44,7 @@ to `ℕ∞` is exactly that length. The hypotheses in the context ensure this le
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 open TopologicalSpace
@@ -51,20 +52,21 @@ open TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The standing situation for the intersection multiplicity of two closed subschemes at a
 closed point, when the first subscheme is an integral curve not contained in the second. -/
 structure IntersectionMultiplicityContext where
   /-- The ambient locally Noetherian scheme. -/
-  X : Scheme.{u}
+  X : AlgebraicGeometry.Scheme.{u}
   /-- The ambient scheme is locally Noetherian. -/
-  locallyNoetherian : IsLocallyNoetherian X
+  locallyNoetherian : AlgebraicGeometry.IsLocallyNoetherian X
   /-- The ideal sheaf defining the integral curve `Y`. -/
   y : X.IdealSheafData
   /-- The ideal sheaf defining the closed subscheme `Z`. -/
   z : X.IdealSheafData
   /-- The closed subscheme `Y` is integral. -/
-  integralY : IsIntegral y.subscheme
+  integralY : AlgebraicGeometry.IsIntegral y.subscheme
   /-- The integral closed subscheme `Y` has dimension one. -/
   dimensionY : topologicalKrullDim y.subscheme = 1
   /-- The point at which the intersection multiplicity is taken. -/
@@ -138,7 +140,7 @@ noncomputable instance (S : IntersectionMultiplicityContext) :
 private lemma mem_support_of_mem_support_sup (S : IntersectionMultiplicityContext) {x : S.X}
     (h : x ∈ (S.y ⊔ S.z).support) : x ∈ S.y.support ∧ x ∈ S.z.support := by
   have h' : x ∈ S.y.support ⊓ S.z.support := by
-    simpa [Scheme.IdealSheafData.support_sup] using h
+    simpa [AlgebraicGeometry.Scheme.IdealSheafData.support_sup] using h
   exact h'
 
 /-- The point `p` is a closed point of the scheme-theoretic intersection. -/
@@ -150,14 +152,14 @@ private lemma isMax_intersectionPoint (S : IntersectionMultiplicityContext) :
   have hrYZ := S.mem_support_of_mem_support_sup r.property
   have hbase : r.val ⤳ S.p := by
     have h := i.isClosedEmbedding.isInducing.specializes_iff.mpr
-      (Scheme.le_iff_specializes.mp hr)
+      (AlgebraicGeometry.Scheme.le_iff_specializes.mp hr)
     change r.val ⤳ S.p at h
     exact h
   let rY : S.y.subscheme := ⟨r.val, hrYZ.1⟩
   let qY : S.y.subscheme := ⟨S.p, (S.mem_support_of_mem_support_sup S.p_mem_intersection).1⟩
   have hYspec : rY ⤳ qY := S.y.subschemeι.isClosedEmbedding.isInducing.specializes_iff.mp hbase
   have hrYz : S.y.subschemeι rY ∈ S.z.support := by
-    rw [Scheme.IdealSheafData.subschemeι_apply]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.subschemeι_apply]
     exact hrYZ.2
   have hEq : qY = rY := Set.mem_singleton_iff.mp <| hYspec.mem_closed
     (closed_singleton_of_not_in_generic_intersection S rY hrYz) (Set.mem_singleton rY)
@@ -165,7 +167,7 @@ private lemma isMax_intersectionPoint (S : IntersectionMultiplicityContext) :
     apply i.isClosedEmbedding.isInducing.specializes_iff.mp
     change S.p ⤳ r.val
     exact specializes_of_eq (congrArg Subtype.val hEq)
-  exact Scheme.le_iff_specializes.mpr hspec
+  exact AlgebraicGeometry.Scheme.le_iff_specializes.mpr hspec
 
 /-- The local ring of the scheme-theoretic intersection has finite length over the local ring
 of the ambient scheme at `p`. -/
@@ -174,7 +176,7 @@ private lemma isFiniteLength_intersectionLocalRing (S : IntersectionMultiplicity
   let T := (S.y ⊔ S.z).subscheme
   let i := (S.y ⊔ S.z).subschemeι
   let q : T := S.intersectionPoint
-  have : IsLocallyNoetherian S.X := S.locallyNoetherian
+  have : AlgebraicGeometry.IsLocallyNoetherian S.X := S.locallyNoetherian
   let : Module (S.X.presheaf.stalk S.p) (T.presheaf.stalk q) :=
     Module.compHom (T.presheaf.stalk q) (i.stalkMap q).hom
   have hsurj : Function.Surjective (i.stalkMap q).hom := i.stalkMap_surjective q
@@ -209,3 +211,4 @@ end IntersectionMultiplicityContext
 end AlgebraicGeometry
 
 end
+end Stacks

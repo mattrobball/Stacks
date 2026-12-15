@@ -201,7 +201,7 @@ variable [HasPullbacks E] [HasPullbacks E'] [PreservesLimitsOfShape WalkingCospa
 preserving the powers and the fibre products.** -/
 noncomputable def refinementByCoveringCompIso :
     refinementByCovering.{w} K k u ⋙ G ≅ refinementByCovering.{w} (K ⋙ G) k (G.map u) :=
-  ((isPullback_pointwisePullback (constSimplexPowerUnit.{w} K k)
+  ((Limits.isPullback_pointwisePullback (constSimplexPowerUnit.{w} K k)
         (constSimplexPowerMap.{w} u k)).map ((Functor.whiskeringRight _ _ _).obj G)).of_iso
       (Iso.refl _) (Iso.refl _) (constSimplexPowerCompIso.{w} G Z k)
       (constSimplexPowerCompIso.{w} G (K.obj (Opposite.op (SimplexCategory.mk k))) k)
@@ -209,7 +209,7 @@ noncomputable def refinementByCoveringCompIso :
       ((whiskerRight_constSimplexPowerUnit_comp.{w} G K k).trans (Category.id_comp _).symm)
       (whiskerRight_constSimplexPowerMap_comp.{w} G u k)
     |>.isoIsPullback _ _
-      (isPullback_pointwisePullback (constSimplexPowerUnit.{w} (K ⋙ G) k)
+      (Limits.isPullback_pointwisePullback (constSimplexPowerUnit.{w} (K ⋙ G) k)
         (constSimplexPowerMap.{w} (G.map u) k))
 
 end Transfer

@@ -87,23 +87,25 @@ than assumed.
 * [Stacks Project, Tag 05DC](https://stacks.math.columbia.edu/tag/05DC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasPullbacks_presheaf_PurityFlatDescent
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_PurityFlatDescent
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit (cospan f g)
@@ -112,26 +114,26 @@ local instance (priority := high) hasPullback_presheaf_PurityFlatDescent
 
 /-- **Stacks 03XL at a point.** A base change of a morphism quasi-finite at `t` is
 quasi-finite at every point of the base change lying over `t`. -/
-theorem isQuasiFiniteAt_pullback_fst_of_isQuasiFiniteAt (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isQuasiFiniteAt_pullback_fst_of_isQuasiFiniteAt (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {Y₁ Y T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY₁ : IsAlgebraicSpace B S hS Y₁) (hY : IsAlgebraicSpace B S hS Y)
     (hT : IsAlgebraicSpace B S hS T) (c : Y₁ ⟶ Y) (g : T ⟶ Y) {t : points B S hS T}
-    (hg : IsQuasiFiniteAt B S hS g t) (z : points B S hS (pullback c g))
-    (hz : pointsMap B S hS (pullback c g) (pullback.snd c g) z = t) :
+    (hg : IsQuasiFiniteAt B S hS g t) (z : points B S hS (Limits.pullback c g))
+    (hz : pointsMap B S hS (Limits.pullback c g) (pullback.snd c g) z = t) :
     IsQuasiFiniteAt B S hS (pullback.fst c g) z := by
   obtain ⟨U, hU, t', ht', hUg⟩ := hg
-  have hP : IsAlgebraicSpace B S hS (pullback c g) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback c g) :=
     isAlgebraicSpace_pullback B S hS c g hY₁ hT hY
   have hW : IsOpenSubspace B S hS (U.preimage (pullback.snd c g)) :=
     isOpenSubspace_preimage B S hS (pullback.snd c g) U hT hP hU
   have hsq : IsPullback (U.fromPreimage (pullback.snd c g))
       (U.preimage (pullback.snd c g)).ι U.ι (pullback.snd c g) :=
-    Subfunctor.isPullback_preimage _ U
+    CategoryTheory.Subfunctor.isPullback_preimage _ U
   obtain ⟨w, _, hw⟩ := exists_points_of_isPullback B S hS hsq t' z (by rw [ht', hz])
   exact ⟨_, hW, w, hw, IsLocallyQuasiFinite.of_isPullback B S hS
     (hsq.flip.paste_horiz (IsPullback.of_hasPullback c g)) hU.1 hY hUg⟩
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -162,7 +164,7 @@ structure FlatImpurityAscentData {P : PrePureSituation.{u, u} B S hS} (c : Point
   /-- The scheme carrying the étale chart of `Y₁ ×_Y T`. -/
   T₁ : BigFppfOver B S hS
   /-- The chart of `Y₁ ×_Y T`. -/
-  e : yoneda.obj T₁ ⟶ pullback c.g D.g
+  e : yoneda.obj T₁ ⟶ Limits.pullback c.g D.g
   /-- The chart is étale. -/
   etale : IsEtale B S hS e
   /-- The point of the chart above `y₁` and `t`. -/
@@ -176,10 +178,10 @@ structure FlatImpurityAscentData {P : PrePureSituation.{u, u} B S hS} (c : Point
   /-- The distinguished point of the chart lies above the point `t` of `T`. -/
   mapsToT : pointsMap B S hS (yoneda.obj T₁) (e ≫ pullback.snd c.g D.g) t₁ = D.t
   /-- The distinguished point of the total space `X_{T₁} = T₁ ×_{Y₁} X₁`. -/
-  xi : points B S hS (pullback (e ≫ pullback.fst c.g D.g) (pullback.fst c.g P.f))
+  xi : points B S hS (Limits.pullback (e ≫ pullback.fst c.g D.g) (pullback.fst c.g P.f))
   /-- It lies above the generalization `t₁'`. -/
   xi_liesOver :
-    pointsMap B S hS (pullback (e ≫ pullback.fst c.g D.g) (pullback.fst c.g P.f))
+    pointsMap B S hS (Limits.pullback (e ≫ pullback.fst c.g D.g) (pullback.fst c.g P.f))
       (pullback.fst (e ≫ pullback.fst c.g D.g) (pullback.fst c.g P.f)) xi = t₁'
 
 namespace FlatImpurityAscentData
@@ -193,11 +195,11 @@ noncomputable abbrev structureMap : yoneda.obj d.T₁ ⟶ c.Y' := d.e ≫ pullba
 
 /-- The total space `X_{T₁} = T₁ ×_{Y₁} X₁` of the ascended diagram. -/
 noncomputable abbrev total : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
-  pullback d.structureMap (pullback.fst c.g P.f)
+  Limits.pullback d.structureMap (pullback.fst c.g P.f)
 
 /-- The comparison `X_{T₁} ⟶ X_T` of total spaces, induced by `T₁ ⟶ T` and by the projection
 `X₁ ⟶ X`. -/
-noncomputable def compare : d.total ⟶ pullback D.g P.f :=
+noncomputable def compare : d.total ⟶ Limits.pullback D.g P.f :=
   pullback.lift
     (pullback.fst d.structureMap (pullback.fst c.g P.f) ≫ d.e ≫ pullback.snd c.g D.g)
     (pullback.snd d.structureMap (pullback.fst c.g P.f) ≫ pullback.snd c.g P.f)
@@ -253,13 +255,13 @@ quasi-finiteness at a point composes by Stacks 03XK. -/
 theorem isQuasiFiniteAt_structureMap (hD : IsQuasiFiniteAt B S hS D.g D.t) :
     IsQuasiFiniteAt B S hS d.structureMap d.t₁ := by
   have hT : IsAlgebraicSpace B S hS (yoneda.obj D.T) := isAlgebraicSpace_yoneda B S hS D.T
-  have hPB : IsAlgebraicSpace B S hS (pullback c.g D.g) :=
+  have hPB : IsAlgebraicSpace B S hS (Limits.pullback c.g D.g) :=
     isAlgebraicSpace_pullback B S hS c.g D.g c.hY' hT P.hY
   refine isQuasiFiniteAt_comp B S hS hPB c.hY' d.e (pullback.fst c.g D.g) d.t₁
     (isQuasiFiniteAt_of_isLocallyQuasiFinite B S hS (isAlgebraicSpace_yoneda B S hS d.T₁)
       (isLocallyQuasiFinite_of_isEtale B S hS hPB d.etale) d.t₁) ?_
   refine isQuasiFiniteAt_pullback_fst_of_isQuasiFiniteAt B S hS c.hY' P.hY hT c.g D.g hD _ ?_
-  rw [← Function.comp_apply (f := pointsMap B S hS (pullback c.g D.g) (pullback.snd c.g D.g)),
+  rw [← Function.comp_apply (f := pointsMap B S hS (Limits.pullback c.g D.g) (pullback.snd c.g D.g)),
     ← pointsMap_comp]
   exact d.mapsToT
 
@@ -279,24 +281,24 @@ def HasFlatImpurityAscentData {P : PrePureSituation.{u, u} B S hS} (c : PointedO
 /-! ### The ascent data exists along a flat pointed base change -/
 
 /-- Flatness at a point passes to the other leg of a cartesian square of schemes. -/
-theorem isFlatAt_snd_of_isPullback {X Y Z W : Scheme.{u}} {p : W ⟶ X} {q : W ⟶ Y}
+theorem isFlatAt_snd_of_isPullback {X Y Z W : AlgebraicGeometry.Scheme.{u}} {p : W ⟶ X} {q : W ⟶ Y}
     {f : X ⟶ Z} {g : Y ⟶ Z} (sq : IsPullback p q f g) (w : W)
-    (hf : _root_.AlgebraicGeometry.IsFlatAt f.toLRSHom.toShHom (p.base w)) :
-    _root_.AlgebraicGeometry.IsFlatAt q.toLRSHom.toShHom w := by
+    (hf : AlgebraicGeometry.IsFlatAt f.toLRSHom.toShHom (p.base w)) :
+    AlgebraicGeometry.IsFlatAt q.toLRSHom.toShHom w := by
   have hfst : sq.flip.isoPullback.hom ≫ Limits.pullback.fst g f = q :=
     sq.flip.isoPullback_hom_fst
   have hsnd : sq.flip.isoPullback.hom ≫ Limits.pullback.snd g f = p :=
     sq.flip.isoPullback_hom_snd
   have hbase : (Limits.pullback.snd g f).base (sq.flip.isoPullback.hom.base w) = p.base w :=
     congrArg (fun m : W ⟶ X => m.base w) hsnd
-  have hflat : _root_.AlgebraicGeometry.IsFlatAt (Limits.pullback.fst g f).toLRSHom.toShHom
+  have hflat : AlgebraicGeometry.IsFlatAt (Limits.pullback.fst g f).toLRSHom.toShHom
       (sq.flip.isoPullback.hom.base w) :=
-    _root_.AlgebraicGeometry.isFlatAt_pullback_fst_of_isFlatAt g f
+    isFlatAt_pullback_fst_of_isFlatAt g f
       (sq.flip.isoPullback.hom.base w) (by rw [hbase]; exact hf)
-  have key : _root_.AlgebraicGeometry.IsFlatAt
+  have key : AlgebraicGeometry.IsFlatAt
       (sq.flip.isoPullback.hom ≫ Limits.pullback.fst g f).toLRSHom.toShHom w := by
     change ((sq.flip.isoPullback.hom ≫ Limits.pullback.fst g f).stalkMap w).hom.Flat
-    rw [Scheme.Hom.stalkMap_comp]
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
     exact (RingHom.Flat.comp_iff_of_bijective_left
       (ConcreteCategory.bijective_of_isIso (sq.flip.isoPullback.hom.stalkMap w))).mpr hflat
   exact hfst ▸ key
@@ -317,7 +319,7 @@ theorem exists_flatAscentChart_of_isFlatAt
     {t t' : points B S hS (yoneda.obj T)}
     (ht : pointsMap B S hS (yoneda.obj T) d t = pointsMap B S hS Y₁ g y₁)
     (hs : pointsToScheme B S hS T t' ⤳ pointsToScheme B S hS T t) :
-    ∃ (T₁ : BigFppfOver B S hS) (e : yoneda.obj T₁ ⟶ pullback g d)
+    ∃ (T₁ : BigFppfOver B S hS) (e : yoneda.obj T₁ ⟶ Limits.pullback g d)
       (t₁ t₁' : points B S hS (yoneda.obj T₁)),
       IsEtale B S hS e ∧
         pointsToScheme B S hS T₁ t₁' ⤳ pointsToScheme B S hS T₁ t₁ ∧
@@ -333,7 +335,7 @@ theorem exists_flatAscentChart_of_isFlatAt
   set wV : c.b_etale.rep.pullback d ⟶ c.V := c.b_etale.rep.fst' d with hwV
   set wT : c.b_etale.rep.pullback d ⟶ T := c.b_etale.rep.snd d with hwT
   have hW : IsPullback (yoneda.map wV) (yoneda.map wT) c.b d := c.b_etale.rep.isPullback' d
-  set T₁ := pullback c.h wV with hT₁
+  set T₁ := Limits.pullback c.h wV with hT₁
   set a : T₁ ⟶ c.U := pullback.fst c.h wV with ha
   set b : T₁ ⟶ c.b_etale.rep.pullback d := pullback.snd c.h wV with hb
   set kk : T₁ ⟶ T := b ≫ wT with hkk
@@ -341,7 +343,7 @@ theorem exists_flatAscentChart_of_isFlatAt
     (IsPullback.of_hasPullback c.h wV).map yoneda
   have houter : IsPullback (yoneda.map a) (yoneda.map kk) (c.a ≫ g) d := by
     simpa only [hkk, ← Functor.map_comp, c.comm] using hQ.paste_vert hW
-  set e : yoneda.obj T₁ ⟶ pullback g d :=
+  set e : yoneda.obj T₁ ⟶ Limits.pullback g d :=
     pullback.lift (yoneda.map a ≫ c.a) (yoneda.map kk)
       (by simpa only [Category.assoc] using houter.w) with he
   have heY : e ≫ pullback.fst g d = yoneda.map a ≫ c.a := pullback.lift_fst _ _ _
@@ -349,7 +351,7 @@ theorem exists_flatAscentChart_of_isFlatAt
   have hecart : IsPullback (yoneda.map a) e c.a (pullback.fst g d) := by
     have ho : IsPullback (yoneda.map a) (e ≫ pullback.snd g d) (c.a ≫ g) d := by rwa [heT]
     exact ho.of_bot heY.symm (IsPullback.of_hasPullback g d)
-  have : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have heEtale : IsEtale B S hS e := isEtale_of_presheaf_etale B S hS
@@ -370,25 +372,25 @@ theorem exists_flatAscentChart_of_isFlatAt
       (BigFppfOver.toScheme B S hS).map c.representative.value c.point
     rw [hpt]
     rfl
-  have hcflat : _root_.AlgebraicGeometry.IsFlatAt
+  have hcflat : AlgebraicGeometry.IsFlatAt
       ((BigFppfOver.toScheme B S hS).map c.h).toLRSHom.toShHom (c.sourcePoint B S hS) :=
     (MorphismOfGerms.isFlat_ofSchemeHom_iff ((BigFppfOver.toScheme B S hS).map c.h)
       (c.sourcePoint B S hS)).mp hc
-  have hbflat : _root_.AlgebraicGeometry.IsFlatAt
+  have hbflat : AlgebraicGeometry.IsFlatAt
       ((BigFppfOver.toScheme B S hS).map b).toLRSHom.toShHom
       (pointsToScheme B S hS T₁ t₁) :=
     isFlatAt_snd_of_isPullback
       ((IsPullback.of_hasPullback c.h wV).map (BigFppfOver.toScheme B S hS)) _
       (by rw [hxU]; exact hcflat)
-  have hwEtale : Etale ((BigFppfOver.toScheme B S hS).map wT) := c.b_etale.property_snd d
-  have hkflat : _root_.AlgebraicGeometry.IsFlatAt
+  have hwEtale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map wT) := c.b_etale.property_snd d
+  have hkflat : AlgebraicGeometry.IsFlatAt
       ((BigFppfOver.toScheme B S hS).map kk).toLRSHom.toShHom
       (pointsToScheme B S hS T₁ t₁) := by
-    change (Scheme.Hom.stalkMap ((BigFppfOver.toScheme B S hS).map kk)
+    change (AlgebraicGeometry.Scheme.Hom.stalkMap ((BigFppfOver.toScheme B S hS).map kk)
       (pointsToScheme B S hS T₁ t₁)).hom.Flat
-    rw [hkk, Functor.map_comp, Scheme.Hom.stalkMap_comp]
+    rw [hkk, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
     exact RingHom.Flat.comp
-      (Flat.stalkMap ((BigFppfOver.toScheme B S hS).map wT)
+      (AlgebraicGeometry.Flat.stalkMap ((BigFppfOver.toScheme B S hS).map wT)
         ((BigFppfOver.toScheme B S hS).map b (pointsToScheme B S hS T₁ t₁))) hbflat
   -- Lifting the specialization.
   have hkx : (BigFppfOver.toScheme B S hS).map kk (pointsToScheme B S hS T₁ t₁) =
@@ -397,7 +399,7 @@ theorem exists_flatAscentChart_of_isFlatAt
   have hgen : pointsToScheme B S hS T t' ⤳
       (BigFppfOver.toScheme B S hS).map kk (pointsToScheme B S hS T₁ t₁) := by
     rw [hkx]; exact hs
-  obtain ⟨x', hxx', hx'⟩ := _root_.AlgebraicGeometry.exists_specializes_of_isFlatAt
+  obtain ⟨x', hxx', hx'⟩ := exists_specializes_of_isFlatAt
     ((BigFppfOver.toScheme B S hS).map kk) (pointsToScheme B S hS T₁ t₁) hkflat hgen
   have hval : pointsToScheme B S hS T₁ ((pointsEquivScheme B S hS T₁).symm x') = x' :=
     (pointsEquivScheme B S hS T₁).apply_symm_apply x'
@@ -453,10 +455,10 @@ theorem FlatImpurityAscentData.exists_of_isFlatAt (P : PrePureSituation.{u, u} B
   have hΨX : Ψ ≫ D.toX = pullback.snd (gE ≫ c.g) P.f := tD.lift_fst _ _ _
   have hΨT : Ψ ≫ D.toT = pullback.fst (gE ≫ c.g) P.f ≫ k := tD.lift_snd _ _ _
   have sq : IsPullback Ψ (pullback.fst (gE ≫ c.g) P.f) D.toT k := IsPullback.of_right' sN tD
-  have hN : IsAlgebraicSpace B S hS (pullback (gE ≫ c.g) P.f) :=
+  have hN : IsAlgebraicSpace B S hS (Limits.pullback (gE ≫ c.g) P.f) :=
     isAlgebraicSpace_pullback B S hS (gE ≫ c.g) P.f
       (isAlgebraicSpace_yoneda B S hS T₁) P.hX P.hY
-  set Nspace : AlgebraicSpaces B S hS := ⟨pullback (gE ≫ c.g) P.f, hN⟩ with hNspace
+  set Nspace : AlgebraicSpaces B S hS := ⟨Limits.pullback (gE ≫ c.g) P.f, hN⟩ with hNspace
   set T₁space : AlgebraicSpaces B S hS :=
     ⟨yoneda.obj T₁, isAlgebraicSpace_yoneda B S hS T₁⟩ with hT₁space
   set NtoT : Nspace ⟶ T₁space := ObjectProperty.homMk (pullback.fst (gE ≫ c.g) P.f)
@@ -483,9 +485,9 @@ theorem FlatImpurityAscentData.exists_of_isFlatAt (P : PrePureSituation.{u, u} B
   obtain ⟨xi₁, hxi₁ass, hxi₁X, hxi₁T⟩ :=
     exists_isRelativeWeaklyAssociatedPoint_baseChange B S hS (f := τ)
       (g := kSpace) (f' := NtoT) (g' := ΨSpace) sq D.baseChangeModule q hqwit
-  have hxi₁X' : pointsMap B S hS (pullback (gE ≫ c.g) P.f) Ψ xi₁ = D.xi := hxi₁X
+  have hxi₁X' : pointsMap B S hS (Limits.pullback (gE ≫ c.g) P.f) Ψ xi₁ = D.xi := hxi₁X
   have hxi₁T' :
-      pointsMap B S hS (pullback (gE ≫ c.g) P.f) (pullback.fst (gE ≫ c.g) P.f) xi₁ =
+      pointsMap B S hS (Limits.pullback (gE ≫ c.g) P.f) (pullback.fst (gE ≫ c.g) P.f) xi₁ =
         q.class B S hS (yoneda.obj T₁) := hxi₁T
   -- The pulled-back module on `T₁ ×_Y X` is the base change of `F`.
   have hpath : ΨSpace ≫ D.toXSpace = NtoX := ObjectProperty.hom_ext _ hΨX
@@ -505,14 +507,14 @@ theorem FlatImpurityAscentData.exists_of_isFlatAt (P : PrePureSituation.{u, u} B
   set E : ImpurityDiagram c.baseChange :=
     { T := T₁, g := gE, t' := t₁', t := t₁, specializes := hspec,
       mapsToChosenPoint := hgEt₁
-      xi := pointsMap B S hS (pullback (gE ≫ c.g) P.f) φ.inv xi₁
+      xi := pointsMap B S hS (Limits.pullback (gE ≫ c.g) P.f) φ.inv xi₁
       xi_liesOver := by
         rw [← Function.comp_apply
             (f := pointsMap B S hS _ (pullback.fst gE (pullback.fst c.g P.f))),
           ← pointsMap_comp, hinv, hxi₁T', hqclass] } with hEdef
   have hxieq : (c.alongBaseChange E).xi = xi₁ := by
-    change pointsMap B S hS (pullback gE (pullback.fst c.g P.f)) φ.hom
-      (pointsMap B S hS (pullback (gE ≫ c.g) P.f) φ.inv xi₁) = xi₁
+    change pointsMap B S hS (Limits.pullback gE (pullback.fst c.g P.f)) φ.hom
+      (pointsMap B S hS (Limits.pullback (gE ≫ c.g) P.f) φ.inv xi₁) = xi₁
     rw [← Function.comp_apply (f := pointsMap B S hS _ φ.hom), ← pointsMap_comp,
       Iso.inv_hom_id, pointsMap_id, id_eq]
   have hEimp : E.IsImpurity := by
@@ -569,3 +571,4 @@ theorem isUniversallyPureAbove_of_isUniversallyPureAbove_baseChange_of_isFlatAt
 end AlgebraicGeometry.Space
 
 end
+end Stacks

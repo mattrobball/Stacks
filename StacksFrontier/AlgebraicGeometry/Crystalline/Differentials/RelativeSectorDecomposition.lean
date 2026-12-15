@@ -56,9 +56,10 @@ argument the sector of a generator is determined by the generator, `K` being `L 
 * [Stacks Project, Lemma 60.20.2, Tag 07LD](https://stacks.math.columbia.edu/tag/07LD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open DividedPowers
+open _root_.DividedPowers
 open scoped TensorProduct
 
 universe uA uB uW
@@ -78,21 +79,21 @@ theorem coefficientFormsMap_ιMulti (i : ℕ) (b : Fin i → (B : Type uB)) :
     coefficientFormsMap A B W i
         (exteriorPower.ιMulti (B : Type uB) i fun k ↦
           dividedPowerDifferential (A := A) B.dividedPowers (b k)) =
-      exteriorPower.ιMulti (setIndexedDividedPowerPolynomialAlgebra B W) i fun k ↦
-        dividedPowerDifferential (A := A) (setIndexedDividedPowerPolynomialDividedPowers B W)
-          (algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W) (b k)) :=
+      exteriorPower.ιMulti (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) i fun k ↦
+        dividedPowerDifferential (A := A) (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
+          (algebraMap (B : Type uB) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) (b k)) :=
   mapDifferentialFormsOfDPMorphism_ιMulti_d (A := A) B.ideal B.dividedPowers
-    (setIndexedDividedPowerPolynomialDividedPowers B W) (coefficientAlgHom A B W)
+    (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (coefficientAlgHom A B W)
     (coefficientAlgHom_isDPMorphism A B W) i b
 
 /-- The base change of a wedge of coefficient differentials, on a pure tensor with scalar `1`. -/
 theorem polynomialCoefficientFormsBaseChangeEquiv_one_tmul_ιMulti (i : ℕ)
     (a : Fin i → dividedPowerDifferentials (A := A) B.dividedPowers) :
     polynomialCoefficientFormsBaseChangeEquiv A B W i
-        ((1 : setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type uB)]
+        ((1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type uB)]
           exteriorPower.ιMulti (B : Type uB) i a) =
-      exteriorPower.ιMulti (setIndexedDividedPowerPolynomialAlgebra B W) i fun k ↦
-        (1 : setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type uB)] a k := by
+      exteriorPower.ιMulti (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) i fun k ↦
+        (1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type uB)] a k := by
   rw [polynomialCoefficientFormsBaseChangeEquiv,
     exteriorPower.baseChangeEquiv_tmul_ιMulti, one_smul]
 
@@ -108,14 +109,14 @@ theorem dividedPowerPolynomialFormsEquiv_wedgeMul_coefficientFormsMap (i j : ℕ
     dividedPowerPolynomialFormsEquiv A B W (i + j)
         (exteriorPower.wedgeMul i j (coefficientFormsMap A B W i omega)
           (variableWedge A B W j v)) =
-      DirectSum.lof (setIndexedDividedPowerPolynomialAlgebra B W)
+      DirectSum.lof (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
           {ij : ℕ × ℕ // ij.1 + ij.2 = i + j}
           (fun ij ↦ polynomialBidegreeForms A B W ij.val.1 ij.val.2) ⟨(i, j), rfl⟩
         (polynomialCoefficientFormsBaseChangeEquiv A B W i
-              ((1 : setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type uB)] omega) ⊗ₜ[
-            setIndexedDividedPowerPolynomialAlgebra B W]
-          exteriorPower.ιMulti (setIndexedDividedPowerPolynomialAlgebra B W) j fun k ↦
-            Finsupp.single (v k) (1 : setIndexedDividedPowerPolynomialAlgebra B W)) := by
+              ((1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type uB)] omega) ⊗ₜ[
+            DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W]
+          exteriorPower.ιMulti (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) j fun k ↦
+            Finsupp.single (v k) (1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)) := by
   have hspan : Submodule.span (B : Type uB)
       (⇑(exteriorPower.ιMulti (B : Type uB) i) ''
         {a : Fin i → dividedPowerDifferentials (A := A) B.dividedPowers |
@@ -128,19 +129,19 @@ theorem dividedPowerPolynomialFormsEquiv_wedgeMul_coefficientFormsMap (i j : ℕ
         (((exteriorPower.wedgeMul i j).flip (variableWedge A B W j v)).restrictScalars
           (B : Type uB)) ∘ₗ
         coefficientFormsMap A B W i =
-      ((DirectSum.lof (setIndexedDividedPowerPolynomialAlgebra B W)
+      ((DirectSum.lof (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
             {ij : ℕ × ℕ // ij.1 + ij.2 = i + j}
             (fun ij ↦ polynomialBidegreeForms A B W ij.val.1 ij.val.2)
             ⟨(i, j), rfl⟩).restrictScalars (B : Type uB)) ∘ₗ
-        (((TensorProduct.mk (setIndexedDividedPowerPolynomialAlgebra B W)
+        (((TensorProduct.mk (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
               (polynomialCoefficientForms A B W i) (polynomialVariableForms B W j)).flip
-            (exteriorPower.ιMulti (setIndexedDividedPowerPolynomialAlgebra B W) j fun k ↦
+            (exteriorPower.ιMulti (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) j fun k ↦
               Finsupp.single (v k)
-                (1 : setIndexedDividedPowerPolynomialAlgebra B W))).restrictScalars
+                (1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W))).restrictScalars
           (B : Type uB)) ∘ₗ
         ((polynomialCoefficientFormsBaseChangeEquiv A B W i).toLinearMap.restrictScalars
           (B : Type uB)) ∘ₗ
-        TensorProduct.mk (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W)
+        TensorProduct.mk (B : Type uB) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
           (dividedPowerDifferentialForms (A := A) B.dividedPowers i) 1 := by
     refine LinearMap.ext_on hspan ?_
     rintro x ⟨a, ha, rfl⟩
@@ -154,31 +155,31 @@ theorem dividedPowerPolynomialFormsEquiv_wedgeMul_coefficientFormsMap (i j : ℕ
           (coefficientFormsMap A B W i (exteriorPower.ιMulti (B : Type uB) i fun k ↦
             dividedPowerDifferential (A := A) B.dividedPowers (b k)))
           (variableWedge A B W j v) =
-        exteriorPower.ιMulti (setIndexedDividedPowerPolynomialAlgebra B W) (i + j)
+        exteriorPower.ιMulti (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) (i + j)
           (Fin.append
             (fun k ↦ dividedPowerDifferential (A := A)
-              (setIndexedDividedPowerPolynomialDividedPowers B W)
-              (algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W) (b k)))
+              (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
+              (algebraMap (B : Type uB) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) (b k)))
             fun k ↦ dividedPowerDifferential (A := A)
-              (setIndexedDividedPowerPolynomialDividedPowers B W)
-              (dividedPowerPolynomialVariable (B : Type uB) (v k))) :=
+              (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
+              (DividedPowers.dividedPowerPolynomialVariable (B : Type uB) (v k))) :=
       Eq.trans
         (congrArg (fun z : dividedPowerPolynomialForms A B W i ↦
             exteriorPower.wedgeMul i j z (variableWedge A B W j v))
           (coefficientFormsMap_ιMulti A B W i b))
         (exteriorPower.wedgeMul_ιMulti i j
           (fun k ↦ dividedPowerDifferential (A := A)
-            (setIndexedDividedPowerPolynomialDividedPowers B W)
-            (algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W) (b k)))
+            (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
+            (algebraMap (B : Type uB) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) (b k)))
           fun k ↦ dividedPowerDifferential (A := A)
-            (setIndexedDividedPowerPolynomialDividedPowers B W)
-            (dividedPowerPolynomialVariable (B : Type uB) (v k)))
+            (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
+            (DividedPowers.dividedPowerPolynomialVariable (B : Type uB) (v k)))
     have hbc : polynomialCoefficientFormsBaseChangeEquiv A B W i
-          ((1 : setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type uB)]
+          ((1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type uB)]
             exteriorPower.ιMulti (B : Type uB) i fun k ↦
               dividedPowerDifferential (A := A) B.dividedPowers (b k)) =
-        exteriorPower.ιMulti (setIndexedDividedPowerPolynomialAlgebra B W) i fun k ↦
-          (1 : setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type uB)]
+        exteriorPower.ιMulti (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) i fun k ↦
+          (1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type uB)]
             dividedPowerDifferential (A := A) B.dividedPowers (b k) :=
       polynomialCoefficientFormsBaseChangeEquiv_one_tmul_ιMulti A B W i
         (fun k ↦ dividedPowerDifferential (A := A) B.dividedPowers (b k))
@@ -186,12 +187,12 @@ theorem dividedPowerPolynomialFormsEquiv_wedgeMul_coefficientFormsMap (i j : ℕ
       dividedPowerPolynomialFormsEquiv A B W (i + j) z) hw) ?_
     refine Eq.trans (dividedPowerPolynomialFormsEquiv_wedge A B W i j b v) ?_
     exact congrArg (fun z : polynomialCoefficientForms A B W i ↦
-        DirectSum.lof (setIndexedDividedPowerPolynomialAlgebra B W)
+        DirectSum.lof (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
           {ij : ℕ × ℕ // ij.1 + ij.2 = i + j}
           (fun ij ↦ polynomialBidegreeForms A B W ij.val.1 ij.val.2) ⟨(i, j), rfl⟩
-          (z ⊗ₜ[setIndexedDividedPowerPolynomialAlgebra B W]
-            exteriorPower.ιMulti (setIndexedDividedPowerPolynomialAlgebra B W) j fun k ↦
-              Finsupp.single (v k) (1 : setIndexedDividedPowerPolynomialAlgebra B W)))
+          (z ⊗ₜ[DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W]
+            exteriorPower.ιMulti (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) j fun k ↦
+              Finsupp.single (v k) (1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)))
       hbc.symm
   simpa only [LinearMap.coe_comp, Function.comp_apply, LinearMap.coe_restrictScalars,
     LinearEquiv.coe_toLinearMap, LinearMap.flip_apply, TensorProduct.mk_apply] using
@@ -203,34 +204,34 @@ in the single bidegree-`(i, j)` summand, as the pure tensor whose coefficient fa
 theorem dividedPowerPolynomialFormsEquiv_sectorGenerator (L : W →₀ ℕ) (i j : ℕ)
     (omega : dividedPowerDifferentialForms (A := A) B.dividedPowers i) (v : Fin j → W) :
     dividedPowerPolynomialFormsEquiv A B W (i + j) (sectorGenerator A B W L i omega j v) =
-      DirectSum.lof (setIndexedDividedPowerPolynomialAlgebra B W)
+      DirectSum.lof (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
           {ij : ℕ × ℕ // ij.1 + ij.2 = i + j}
           (fun ij ↦ polynomialBidegreeForms A B W ij.val.1 ij.val.2) ⟨(i, j), rfl⟩
         (polynomialCoefficientFormsBaseChangeEquiv A B W i
-              (dividedPowerPolynomialMonomial (B : Type uB) L ⊗ₜ[(B : Type uB)] omega) ⊗ₜ[
-            setIndexedDividedPowerPolynomialAlgebra B W]
-          exteriorPower.ιMulti (setIndexedDividedPowerPolynomialAlgebra B W) j fun k ↦
-            Finsupp.single (v k) (1 : setIndexedDividedPowerPolynomialAlgebra B W)) := by
-  have hmonomial : dividedPowerPolynomialMonomial (B : Type uB) L •
-        ((1 : setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type uB)] omega) =
-      dividedPowerPolynomialMonomial (B : Type uB) L ⊗ₜ[(B : Type uB)] omega := by
+              (DividedPowers.dividedPowerPolynomialMonomial (B : Type uB) L ⊗ₜ[(B : Type uB)] omega) ⊗ₜ[
+            DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W]
+          exteriorPower.ιMulti (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) j fun k ↦
+            Finsupp.single (v k) (1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)) := by
+  have hmonomial : DividedPowers.dividedPowerPolynomialMonomial (B : Type uB) L •
+        ((1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type uB)] omega) =
+      DividedPowers.dividedPowerPolynomialMonomial (B : Type uB) L ⊗ₜ[(B : Type uB)] omega := by
     rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
   refine Eq.trans (map_smul (dividedPowerPolynomialFormsEquiv A B W (i + j))
-    (dividedPowerPolynomialMonomial (B : Type uB) L) _) ?_
-  refine Eq.trans (congrArg (fun z ↦ dividedPowerPolynomialMonomial (B : Type uB) L • z)
+    (DividedPowers.dividedPowerPolynomialMonomial (B : Type uB) L) _) ?_
+  refine Eq.trans (congrArg (fun z ↦ DividedPowers.dividedPowerPolynomialMonomial (B : Type uB) L • z)
     (dividedPowerPolynomialFormsEquiv_wedgeMul_coefficientFormsMap A B W i j omega v)) ?_
-  refine Eq.trans (map_smul (DirectSum.lof (setIndexedDividedPowerPolynomialAlgebra B W)
+  refine Eq.trans (map_smul (DirectSum.lof (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
     {ij : ℕ × ℕ // ij.1 + ij.2 = i + j}
     (fun ij ↦ polynomialBidegreeForms A B W ij.val.1 ij.val.2) ⟨(i, j), rfl⟩)
-    (dividedPowerPolynomialMonomial (B : Type uB) L) _).symm ?_
-  refine congrArg (DirectSum.lof (setIndexedDividedPowerPolynomialAlgebra B W)
+    (DividedPowers.dividedPowerPolynomialMonomial (B : Type uB) L) _).symm ?_
+  refine congrArg (DirectSum.lof (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
     {ij : ℕ × ℕ // ij.1 + ij.2 = i + j}
     (fun ij ↦ polynomialBidegreeForms A B W ij.val.1 ij.val.2) ⟨(i, j), rfl⟩) ?_
   refine Eq.trans (TensorProduct.smul_tmul' _ _ _).symm ?_
   exact congrArg (fun z : polynomialCoefficientForms A B W i ↦
-      z ⊗ₜ[setIndexedDividedPowerPolynomialAlgebra B W]
-        exteriorPower.ιMulti (setIndexedDividedPowerPolynomialAlgebra B W) j fun k ↦
-          Finsupp.single (v k) (1 : setIndexedDividedPowerPolynomialAlgebra B W))
+      z ⊗ₜ[DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W]
+        exteriorPower.ιMulti (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) j fun k ↦
+          Finsupp.single (v k) (1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W))
     (Eq.trans (map_smul (polynomialCoefficientFormsBaseChangeEquiv A B W i) _ _).symm
       (congrArg (polynomialCoefficientFormsBaseChangeEquiv A B W i) hmonomial))
 
@@ -258,16 +259,16 @@ theorem polynomialBidegreeFormsMonomialEquiv_symm_single (i j : ℕ)
     (polynomialBidegreeFormsMonomialEquiv A B W i j).symm
         (Finsupp.single J (Finsupp.single L omega)) =
       polynomialCoefficientFormsBaseChangeEquiv A B W i
-          (dividedPowerPolynomialMonomial (B : Type uB) L ⊗ₜ[(B : Type uB)] omega) ⊗ₜ[
-        setIndexedDividedPowerPolynomialAlgebra B W] polynomialVariableFormsBasis B W j J := by
+          (DividedPowers.dividedPowerPolynomialMonomial (B : Type uB) L ⊗ₜ[(B : Type uB)] omega) ⊗ₜ[
+        DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W] polynomialVariableFormsBasis B W j J := by
   classical
   refine (LinearEquiv.symm_apply_eq _).mpr (Eq.symm ?_)
   have hfree : polynomialBidegreeFormsFreeEquiv A B W i j
         (polynomialCoefficientFormsBaseChangeEquiv A B W i
-            (dividedPowerPolynomialMonomial (B : Type uB) L ⊗ₜ[(B : Type uB)] omega) ⊗ₜ[
-          setIndexedDividedPowerPolynomialAlgebra B W]
+            (DividedPowers.dividedPowerPolynomialMonomial (B : Type uB) L ⊗ₜ[(B : Type uB)] omega) ⊗ₜ[
+          DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W]
           polynomialVariableFormsBasis B W j J) =
-      Finsupp.single J (dividedPowerPolynomialMonomial (B : Type uB) L ⊗ₜ[(B : Type uB)]
+      Finsupp.single J (DividedPowers.dividedPowerPolynomialMonomial (B : Type uB) L ⊗ₜ[(B : Type uB)]
         omega) :=
     Eq.trans (polynomialBidegreeFormsFreeEquiv_tmul_basis A B W i j _ J)
       (congrArg (Finsupp.single J)
@@ -275,8 +276,8 @@ theorem polynomialBidegreeFormsMonomialEquiv_symm_single (i j : ℕ)
   change Finsupp.mapRange.linearEquiv (polynomialCoefficientMonomialEquiv A B W i)
       (polynomialBidegreeFormsFreeEquiv A B W i j
         (polynomialCoefficientFormsBaseChangeEquiv A B W i
-            (dividedPowerPolynomialMonomial (B : Type uB) L ⊗ₜ[(B : Type uB)] omega) ⊗ₜ[
-          setIndexedDividedPowerPolynomialAlgebra B W]
+            (DividedPowers.dividedPowerPolynomialMonomial (B : Type uB) L ⊗ₜ[(B : Type uB)] omega) ⊗ₜ[
+          DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W]
           polynomialVariableFormsBasis B W j J)) = _
   rw [hfree, Finsupp.mapRange.linearEquiv_apply,
     Finsupp.mapRange_single (hf := (polynomialCoefficientMonomialEquiv A B W i).map_zero),
@@ -286,9 +287,9 @@ theorem polynomialBidegreeFormsMonomialEquiv_symm_single (i j : ℕ)
 by the increasing enumeration of the subset. -/
 theorem polynomialVariableFormsBasis_eq_ιMulti (j : ℕ) (J : Set.powersetCard W j) :
     polynomialVariableFormsBasis B W j J =
-      exteriorPower.ιMulti (setIndexedDividedPowerPolynomialAlgebra B W) j fun k ↦
+      exteriorPower.ιMulti (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) j fun k ↦
         Finsupp.single (Set.powersetCard.ofFinEmbEquiv.symm J k)
-          (1 : setIndexedDividedPowerPolynomialAlgebra B W) :=
+          (1 : DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) :=
   polynomialVariableFormsBasis_apply B W j J
 
 /-- **The decomposition, read backwards, on a single slot**: the summand indexed by
@@ -299,7 +300,7 @@ theorem dividedPowerPolynomialFormsEquiv_symm_lof_single (i j : ℕ) (L : W →�
     (J : Set.powersetCard W j)
     (omega : dividedPowerDifferentialForms (A := A) B.dividedPowers i) :
     (dividedPowerPolynomialFormsEquiv A B W (i + j)).symm
-        (DirectSum.lof (setIndexedDividedPowerPolynomialAlgebra B W)
+        (DirectSum.lof (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
           {ij : ℕ × ℕ // ij.1 + ij.2 = i + j}
           (fun ij ↦ polynomialBidegreeForms A B W ij.val.1 ij.val.2) ⟨(i, j), rfl⟩
           ((polynomialBidegreeFormsMonomialEquiv A B W i j).symm
@@ -308,14 +309,14 @@ theorem dividedPowerPolynomialFormsEquiv_symm_lof_single (i j : ℕ) (L : W →�
   refine (LinearEquiv.symm_apply_eq _).mpr (Eq.symm ?_)
   refine Eq.trans (dividedPowerPolynomialFormsEquiv_sectorGenerator A B W L i j omega
     (fun k ↦ Set.powersetCard.ofFinEmbEquiv.symm J k)) ?_
-  refine congrArg (DirectSum.lof (setIndexedDividedPowerPolynomialAlgebra B W)
+  refine congrArg (DirectSum.lof (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
     {ij : ℕ × ℕ // ij.1 + ij.2 = i + j}
     (fun ij ↦ polynomialBidegreeForms A B W ij.val.1 ij.val.2) ⟨(i, j), rfl⟩) ?_
   refine Eq.trans ?_ (polynomialBidegreeFormsMonomialEquiv_symm_single A B W i j J L omega).symm
   exact congrArg (fun z : polynomialVariableForms B W j ↦
       polynomialCoefficientFormsBaseChangeEquiv A B W i
-          (dividedPowerPolynomialMonomial (B : Type uB) L ⊗ₜ[(B : Type uB)] omega) ⊗ₜ[
-        setIndexedDividedPowerPolynomialAlgebra B W] z)
+          (DividedPowers.dividedPowerPolynomialMonomial (B : Type uB) L ⊗ₜ[(B : Type uB)] omega) ⊗ₜ[
+        DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W] z)
     (polynomialVariableFormsBasis_eq_ιMulti B W j J).symm
 
 /-! ### The sector of a generator -/
@@ -395,3 +396,4 @@ end DividedPowerPolynomial
 end Crystalline
 
 end
+end Stacks

@@ -105,92 +105,92 @@ end Stacks.EtaleCohomology
 
 namespace AlgebraicGeometry
 
-attribute [local instance] compactSpace_etaleFundamentalGroup
+attribute [local instance] Stacks.AlgebraicGeometry.compactSpace_etaleFundamentalGroup
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
+  [Stacks.AlgebraicGeometry.IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar] [IsAlgClosure k kbar]
   (Λ : Type) [Ring Λ] [Fintype Λ]
-  (y : GeometricPoint (fieldBaseChange (Over.mk f) kbar)) (j : CompactificationOf (Over.mk f))
+  (y : Stacks.AlgebraicGeometry.GeometricPoint (fieldBaseChange (Over.mk f) kbar)) (j : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f))
   [CompactSpace X.obj] [QuasiSeparatedSpace X.obj] (hn : IsUnit ((Fintype.card Λ : ℕ) : kbar))
 
 include hn in
 /-- **The twisted homology `M ↦ H_i(π₁(X_k̄, η̄), M)(-1)`**, `(-1) = Hom(μ_{#Λ}(k̄), -)`. -/
-def geometricGroupHomologyTwist :
-    letI := connectedSpace_of_isCurve B X f
-    letI := connectedSpace_fieldBaseChange f kbar
+def _root_.Stacks.AlgebraicGeometry.geometricGroupHomologyTwist :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
     Stacks.CategoryHomology.HomologicalDeltaFunctor
-      (FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
-        (y.map (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))
+      (FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj
+        (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))
       (ModuleCat.{u + 1} Λ) :=
-  letI := connectedSpace_of_isCurve B X f
-  letI := connectedSpace_fieldBaseChange f kbar
+  letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+  letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
   haveI : NeZero (Fintype.card Λ) := ⟨Fintype.card_ne_zero⟩
   haveI := preservesFiniteLimits_rootsOfUnityHomFunctor Λ kbar (Fintype.card Λ)
     (exists_isPrimitiveRoot_of_isUnit hn).choose_spec rfl
   haveI := preservesFiniteColimits_rootsOfUnityHomFunctor Λ kbar (Fintype.card Λ)
     (exists_isPrimitiveRoot_of_isUnit hn).choose_spec rfl
-  (geometricGroupHomology B X f kbar Λ y).postcomp
+  (Stacks.AlgebraicGeometry.geometricGroupHomology B X f kbar Λ y).postcomp
     (rootsOfUnityHomFunctor Λ kbar (Fintype.card Λ))
 
 omit [Smooth f] [IsAlgClosure k kbar] [CompactSpace X.obj] [QuasiSeparatedSpace X.obj] in
 /-- In degree `i`, the twisted homology is `H_i(π₁(X_k̄, η̄), -)` followed by
 `Hom(μ_{#Λ}(k̄), -)`. -/
-lemma geometricGroupHomologyTwist_functor (i : ℕ) :
-    letI := connectedSpace_of_isCurve B X f
-    letI := connectedSpace_fieldBaseChange f kbar
-    (geometricGroupHomologyTwist B X f kbar Λ y hn).functor i =
-      (geometricGroupHomology B X f kbar Λ y).functor i ⋙
+lemma _root_.Stacks.AlgebraicGeometry.geometricGroupHomologyTwist_functor (i : ℕ) :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
+    (Stacks.AlgebraicGeometry.geometricGroupHomologyTwist B X f kbar Λ y hn).functor i =
+      (Stacks.AlgebraicGeometry.geometricGroupHomology B X f kbar Λ y).functor i ⋙
         rootsOfUnityHomFunctor Λ kbar (Fintype.card Λ) :=
   rfl
 
-variable (hcomp : letI := connectedSpace_of_isCurve B X f
-    letI := connectedSpace_fieldBaseChange f kbar
-    IsIso (geometricComparison B X Λ f kbar (contains_fieldBaseChange_of_isCurve B X f kbar) y))
-  (hcompOp : letI := connectedSpace_of_isCurve B X f
-    letI := connectedSpace_fieldBaseChange f kbar
-    IsIso (geometricComparison B X Λᵐᵒᵖ f kbar (contains_fieldBaseChange_of_isCurve B X f kbar) y))
+variable (hcomp : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
+    IsIso (Stacks.AlgebraicGeometry.geometricComparison B X Λ f kbar (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar) y))
+  (hcompOp : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
+    IsIso (Stacks.AlgebraicGeometry.geometricComparison B X Λᵐᵒᵖ f kbar (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar) y))
 
 include hn hcompOp j in
 /-- **`M ↦ H_i(π₁(X_k̄), M)(-1)` is a universal homological δ-functor.** -/
-theorem isUniversal_geometricGroupHomologyTwist :
-    letI := connectedSpace_of_isCurve B X f
-    letI := connectedSpace_fieldBaseChange f kbar
-    (geometricGroupHomologyTwist B X f kbar Λ y hn).IsUniversal := by
-  let := connectedSpace_of_isCurve B X f
-  let := connectedSpace_fieldBaseChange f kbar
+theorem _root_.Stacks.AlgebraicGeometry.isUniversal_geometricGroupHomologyTwist :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
+    (Stacks.AlgebraicGeometry.geometricGroupHomologyTwist B X f kbar Λ y hn).IsUniversal := by
+  let := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+  let := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
   have : NeZero (Fintype.card Λ) := ⟨Fintype.card_ne_zero⟩
   have := preservesFiniteLimits_rootsOfUnityHomFunctor Λ kbar (Fintype.card Λ)
     (exists_isPrimitiveRoot_of_isUnit hn).choose_spec rfl
   have := preservesFiniteColimits_rootsOfUnityHomFunctor Λ kbar (Fintype.card Λ)
     (exists_isPrimitiveRoot_of_isUnit hn).choose_spec rfl
-  have := coeffaceable_geometricGroupHomology B X f kbar Λ y j hn hcompOp
-  have : (geometricGroupHomologyTwist B X f kbar Λ y hn).Coeffaceable :=
+  have := Stacks.AlgebraicGeometry.coeffaceable_geometricGroupHomology B X f kbar Λ y j hn hcompOp
+  have : (Stacks.AlgebraicGeometry.geometricGroupHomologyTwist B X f kbar Λ y hn).Coeffaceable :=
     Stacks.CategoryHomology.HomologicalDeltaFunctor.Coeffaceable.postcomp
-      (rootsOfUnityHomFunctor Λ kbar (Fintype.card Λ)) (geometricGroupHomology B X f kbar Λ y)
+      (rootsOfUnityHomFunctor Λ kbar (Fintype.card Λ)) (Stacks.AlgebraicGeometry.geometricGroupHomology B X f kbar Λ y)
   exact Stacks.CategoryHomology.HomologicalDeltaFunctor.isUniversal_of_coeffaceable _
 
 include hn hcomp hcompOp j in
 /-- **`H_c^{2-i}(X_k̄, ℱ_ρ) ≅ H_i(π₁(X_k̄, η̄), M)(-1)`** as homological δ-functors, extending any
 degree-zero isomorphism `H²_c(X_k̄, ℱ_ρ) ≅ (M_{π₁(X_k̄)})(-1)` (Tag 03VK). -/
-def compactSupportGroupHomologyTwistIsoOfZero {ζ : kbar} (hζ : IsPrimitiveRoot ζ (Fintype.card Λ))
-    (e₀ : letI := connectedSpace_of_isCurve B X f
-      letI := connectedSpace_fieldBaseChange f kbar
-      (compactSupportRepresentationHomology B X
-        (y.map (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)
-        Λ f j kbar).functor 0 ≅ (geometricGroupHomologyTwist B X f kbar Λ y hn).functor 0) :
-    letI := connectedSpace_of_isCurve B X f
-    letI := connectedSpace_fieldBaseChange f kbar
-    compactSupportRepresentationHomology B X
-        (y.map (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)
-        Λ f j kbar ≅ geometricGroupHomologyTwist B X f kbar Λ y hn :=
-  letI := connectedSpace_of_isCurve B X f
-  letI := connectedSpace_fieldBaseChange f kbar
-  haveI := isUniversal_compactSupportRepresentationHomology B X f kbar Λ y j hn hζ hcomp hcompOp
-  haveI := isUniversal_geometricGroupHomologyTwist B X f kbar Λ y j hn hcompOp
+def _root_.Stacks.AlgebraicGeometry.compactSupportGroupHomologyTwistIsoOfZero {ζ : kbar} (hζ : IsPrimitiveRoot ζ (Fintype.card Λ))
+    (e₀ : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
+      (Stacks.AlgebraicGeometry.compactSupportRepresentationHomology B X
+        (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom)
+        Λ f j kbar).functor 0 ≅ (Stacks.AlgebraicGeometry.geometricGroupHomologyTwist B X f kbar Λ y hn).functor 0) :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
+    Stacks.AlgebraicGeometry.compactSupportRepresentationHomology B X
+        (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom)
+        Λ f j kbar ≅ Stacks.AlgebraicGeometry.geometricGroupHomologyTwist B X f kbar Λ y hn :=
+  letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+  letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
+  haveI := Stacks.AlgebraicGeometry.isUniversal_compactSupportRepresentationHomology B X f kbar Λ y j hn hζ hcomp hcompOp
+  haveI := Stacks.AlgebraicGeometry.isUniversal_geometricGroupHomologyTwist B X f kbar Λ y j hn hcompOp
   Stacks.CategoryHomology.HomologicalDeltaFunctor.IsUniversal.isoOfIso e₀
 
 end AlgebraicGeometry

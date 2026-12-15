@@ -49,9 +49,10 @@ the unit of `i^* ⊣ i_*`. Comparing the two sides needs the pullback along the 
 * [Stacks Project, Tag 08KZ](https://stacks.math.columbia.edu/tag/08KZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -188,3 +189,4 @@ noncomputable abbrev IsShortExact (S : FirstOrderThickeningSequence.{u}) : Prop 
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

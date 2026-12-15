@@ -72,9 +72,10 @@ parameters without changing the content.
   distinguished triangle is [Tag 0149](https://stacks.math.columbia.edu/tag/0149).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 /- This file is stated against the admissible-sequence pretriangulated structure of Tag 09KH,
 which is not an instance; it is activated here explicitly. -/
@@ -199,14 +200,15 @@ theorem rightOrthogonal_acyclic_stage_of_admissibleFiltration
 orthogonal on the left to them. -/
 theorem leftOrthogonal_acyclic_sigma {ι : Type u} (X : ι → HomotopyCategory A)
     (hX : ∀ i, (acyclic' A).leftOrthogonal (X i)) : (acyclic' A).leftOrthogonal (∐ X) :=
-  (acyclic' A).leftOrthogonal_sigma X hX
+  (CategoryTheory.ObjectProperty.leftOrthogonal_sigma (acyclic' A) X hX)
 
 /-- A product in `K(A)` of modules orthogonal on the right to the acyclic modules is orthogonal
 on the right to them. -/
 theorem rightOrthogonal_acyclic_pi {ι : Type u} (X : ι → HomotopyCategory A)
     (hX : ∀ i, (acyclic' A).rightOrthogonal (X i)) : (acyclic' A).rightOrthogonal (∏ᶜ X) :=
-  (acyclic' A).rightOrthogonal_pi X hX
+  (CategoryTheory.ObjectProperty.rightOrthogonal_pi (acyclic' A) X hX)
 
 end DifferentialGradedModule
 
 end
+end Stacks

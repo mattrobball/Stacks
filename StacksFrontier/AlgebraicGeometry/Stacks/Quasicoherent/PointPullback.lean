@@ -57,12 +57,14 @@ an isomorphism of tensor functors `f_x^* ≅ f_y^*`: on `M` it is restriction `M
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite Functor.LaxMonoidal
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Opposite Functor.LaxMonoidal
+open scoped _root_.TensorProduct
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafCompose_forget_ringCat
   hasSheafCompose_forget_commRingCat Stacks.hasSheafCompose_forget₂_commRingCat
@@ -73,7 +75,7 @@ attribute [local instance] hasSheafCompose_forget_ringCat
 attribute [local instance] fppfModulesMonoidal fppfModulesBraided fppfModulesSymmetric
 attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS) (x : 𝒳.val.val.obj)
 
 /-- The structure presheaf of commutative rings of the fppf site of `𝒳`. -/
@@ -96,11 +98,11 @@ abbrev fppfStructureCommRingSheaf :
     (forget₂ CommRingCat RingCat) (fppfStructurePresheaf_isSheaf B S hS 𝒳)⟩
 
 variable {R : Type u} [CommRing R]
-  (e : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x) ≅ Spec (CommRingCat.of R))
+  (e : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x) ≅ AlgebraicGeometry.Spec (CommRingCat.of R))
 
 /-- The ring isomorphism `R ≅ Γ(x, 𝒪)` induced by `x ↦ Spec R`. -/
 def pointRingIso : CommRingCat.of R ≅ (fppfStructurePresheaf B S hS 𝒳).obj (op x) :=
-  (Scheme.ΓSpecIso (CommRingCat.of R)).symm ≪≫ Scheme.Γ.mapIso e.op
+  (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).symm ≪≫ AlgebraicGeometry.Scheme.Γ.mapIso e.op
 
 /-- The ring map `R → Γ(x, 𝒪)` induced by `x ↦ Spec R`. -/
 def pointRingHom : R →+* (fppfStructurePresheaf B S hS 𝒳).obj (op x) :=
@@ -269,8 +271,8 @@ theorem bijective_pointRingHom : Function.Bijective (pointRingHom B S hS 𝒳 x 
 
 include e in
 /-- A point over `Spec R` lies over an affine scheme. -/
-theorem isAffine_point : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) :=
-  IsAffine.of_isIso e.hom
+theorem isAffine_point : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) :=
+  AlgebraicGeometry.IsAffine.of_isIso e.hom
 
 include e in
 /-- **Sections at a point over an affine scheme commute with tensor products** of
@@ -344,7 +346,7 @@ instance pointPullbackAdditive : (pointPullback B S hS 𝒳 x e).Additive where
 section Transport
 
 variable {x} {y : 𝒳.val.val.obj}
-  (ey : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y) ≅ Spec (CommRingCat.of R))
+  (ey : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y) ≅ AlgebraicGeometry.Spec (CommRingCat.of R))
   (a : x ≅ y)
   (ha : (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map a.hom) ≫ ey.hom = e.hom)
 
@@ -360,9 +362,9 @@ include ha in
 theorem fppfStructurePresheaf_map_pointRingHom (r : R) :
     (fppfStructurePresheaf B S hS 𝒳).map a.inv.op (pointRingHom B S hS 𝒳 x e r) =
       pointRingHom B S hS 𝒳 y ey r := by
-  change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map a.inv)).op)
-      ((Scheme.Γ.map e.hom.op) ((Scheme.ΓSpecIso (CommRingCat.of R)).inv r)) =
-    (Scheme.Γ.map ey.hom.op) ((Scheme.ΓSpecIso (CommRingCat.of R)).inv r)
+  change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map a.inv)).op)
+      ((AlgebraicGeometry.Scheme.Γ.map e.hom.op) ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv r)) =
+    (AlgebraicGeometry.Scheme.Γ.map ey.hom.op) ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv r)
   rw [← toScheme_map_inv_comp B S hS 𝒳 e ey a ha, op_comp, Functor.map_comp]
   rfl
 
@@ -460,7 +462,7 @@ include e in
 /-- The sections of a module of finite presentation at a point over `Spec R` form a finitely
 generated `R`-module. -/
 theorem finite_pointPullback_obj (M : quasicoherentModules B S hS 𝒳)
-    [M.obj.IsFinitePresentationOnSite] : Module.Finite R ((pointPullback B S hS 𝒳 x e).obj M) := by
+    [(SheafOfModules.IsFinitePresentationOnSite M.obj)] : Module.Finite R ((pointPullback B S hS 𝒳 x e).obj M) := by
   have hfp : Module.FinitePresentation ((fppfStructurePresheaf B S hS 𝒳).obj (op x))
       ((modulesPresheaf B S hS 𝒳 M).obj (op x)) :=
     FibredSite.finitePresentation_obj_of_isFinitePresentationOnSite B S hS
@@ -481,11 +483,11 @@ theorem finite_pointPullback_obj (M : quasicoherentModules B S hS 𝒳)
 
 section OverSpec
 
-variable {x} {hR : B.Contains (Spec (CommRingCat.of R))} {q : B.obj hR ⟶ B.obj hS}
+variable {x} {hR : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of R))} {q : B.obj hR ⟶ B.obj hS}
 
 /-- The identification `X_x ≅ Spec R` of the scheme under a point `x` with `p x = (Spec R → S)`. -/
 def overSpecIso (hx : 𝒳.val.val.p.obj x = Over.mk q) :
-    (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x) ≅ Spec (CommRingCat.of R) :=
+    (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x) ≅ AlgebraicGeometry.Spec (CommRingCat.of R) :=
   eqToIso (congrArg (BigFppfOver.toScheme B S hS).obj hx)
 
 /-- A 2-arrow between two points over `Spec R`, i.e. an isomorphism lying over the identity,
@@ -500,3 +502,4 @@ theorem toScheme_map_comp_overSpecIso {y : 𝒳.val.val.obj} (hx : 𝒳.val.val.
 end OverSpec
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

@@ -51,9 +51,10 @@ stand, a ringed topos being the ringed site presenting it.
 * [Stacks Project, Tag 01D3](https://stacks.math.columbia.edu/tag/01D3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 
 universe u
@@ -123,3 +124,4 @@ def derivedPullbackSheafHomMap :
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

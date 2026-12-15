@@ -32,13 +32,15 @@ normalization of Stacks 0822 has them.
 * [Stacks Project, Tag 0823](https://stacks.math.columbia.edu/tag/0823)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0BB0.** Let `f : Y ⟶ X` be a morphism of algebraic spaces over `S` such that `X`
 is Nagata, `f` is quasi-separated of finite type, and `Y` is reduced. Then the normalization
@@ -50,8 +52,8 @@ quasi-compactness that the normalization of Stacks 0822 requires of `f` is the s
 @[stacks 0BB0 "for f : Y ⟶ X quasi-separated of finite type, X Nagata and Y reduced, the \
 normalization of X in Y (Stacks 0822) is finite over X"]
 theorem isFinite_normalizationInQcqsHom_of_isNagata {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
-    (hXnagata : HasEtaleLocalProperty B S hS X.obj fun Z : Scheme.{u} => IsNagataScheme Z)
-    (hYred : HasEtaleLocalProperty B S hS Y.obj fun Z : Scheme.{u} => IsReduced Z)
+    (hXnagata : HasEtaleLocalProperty B S hS X.obj fun Z : AlgebraicGeometry.Scheme.{u} => IsNagataScheme Z)
+    (hYred : HasEtaleLocalProperty B S hS Y.obj fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Z)
     (hft : IsFiniteType B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom) :
     IsFinite B S hS (normalizationInQcqsHom B S hS f hft.2 hfqs).hom :=
   (isRelativeNormalization_normalizationInQcqs f hft.2 hfqs).isFinite_of_isNagata_of_isReduced
@@ -60,3 +62,4 @@ theorem isFinite_normalizationInQcqsHom_of_isNagata {X Y : AlgebraicSpaces B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

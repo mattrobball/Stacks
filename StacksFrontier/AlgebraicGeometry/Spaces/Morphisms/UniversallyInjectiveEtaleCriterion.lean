@@ -46,17 +46,19 @@ base change along `Spec ℂ ⟶ Spec ℝ` detects this.
 * [Stacks Project, Tag 0389](https://stacks.math.columbia.edu/tag/0389)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -88,17 +90,17 @@ theorem isDecentSpace_of_isLocallyQuasiFinite_to_subsingleton
   let T := BigFppfOver.toScheme B S hS
   rw [isDecentSpace_iff_hasFiniteChartAndRelationFibersAtEveryPoint B S hS F hF]
   intro x U hU φ hφ
-  have : IsAffine (T.obj U) := hU
+  have : AlgebraicGeometry.IsAffine (T.obj U) := hU
   let h : U ⟶ K := yoneda.preimage (φ ≫ q)
   have hh : yoneda.map h = φ ≫ q := yoneda.map_preimage _
-  have hlqf : LocallyQuasiFinite (T.map h) :=
+  have hlqf : AlgebraicGeometry.LocallyQuasiFinite (T.map h) :=
     (hq U K φ (𝟙 _) h hφ (presheaf_yoneda_map_id_etale B S hS K)
       (by rw [Category.comp_id, hh])).2
   have hUfin : Finite (T.obj U) := by
     rcases isEmpty_or_nonempty (T.obj U) with hE | ⟨⟨u⟩⟩
     · infer_instance
     · have : Nonempty (T.obj K) := ⟨T.map h u⟩
-      have : IsAffine (T.obj K) := inferInstance
+      have : AlgebraicGeometry.IsAffine (T.obj K) := inferInstance
       have hfin := (T.map h).finite_preimage_singleton (T.map h u)
       rw [show (T.map h) ⁻¹' {T.map h u} = Set.univ from
         Set.eq_univ_of_forall fun _ => Subsingleton.elim _ _] at hfin
@@ -106,25 +108,25 @@ theorem isDecentSpace_of_isLocallyQuasiFinite_to_subsingleton
   have hptsU : Finite (points B S hS (yoneda.obj U)) :=
     Finite.of_equiv _ (schemePointsHomeomorph B S hS U).toEquiv.symm
   refine ⟨Set.toFinite _, ?_⟩
-  have hPfin : Finite (T.obj (pullback h h)) := by
+  have hPfin : Finite (T.obj (Limits.pullback h h)) := by
     have e := PreservesPullback.iso T h h
-    have : LocallyQuasiFinite (pullback.fst (T.map h) (T.map h)) := inferInstance
+    have : AlgebraicGeometry.LocallyQuasiFinite (pullback.fst (T.map h) (T.map h)) := inferInstance
     rcases isEmpty_or_nonempty (T.obj U) with hE | ⟨⟨u⟩⟩
-    · have : IsEmpty (T.obj (pullback h h)) := ⟨fun a => hE.false (T.map (pullback.fst h h) a)⟩
+    · have : IsEmpty (T.obj (Limits.pullback h h)) := ⟨fun a => hE.false (T.map (pullback.fst h h) a)⟩
       infer_instance
     · have : Nonempty (T.obj K) := ⟨T.map h u⟩
-      have : IsAffine (T.obj K) := inferInstance
-      have : QuasiCompact (T.map h) := inferInstance
-      have : QuasiCompact (pullback.fst (T.map h) (T.map h)) := inferInstance
+      have : AlgebraicGeometry.IsAffine (T.obj K) := inferInstance
+      have : AlgebraicGeometry.QuasiCompact (T.map h) := inferInstance
+      have : AlgebraicGeometry.QuasiCompact (pullback.fst (T.map h) (T.map h)) := inferInstance
       have hfin := (pullback.fst (T.map h) (T.map h)).finite_preimage
         (Set.finite_univ (α := T.obj U))
       rw [Set.preimage_univ] at hfin
-      have : Finite (pullback (T.map h) (T.map h) : Scheme) := Set.finite_univ_iff.mp hfin
-      exact Finite.of_equiv _ (Scheme.homeoOfIso e).toEquiv.symm
-  have hpts : Finite (points B S hS (pullback (yoneda.map h) (yoneda.map h))) :=
-    Finite.of_equiv _ ((schemePointsHomeomorph B S hS (pullback h h)).toEquiv.symm.trans
+      have : Finite (Limits.pullback (T.map h) (T.map h) : AlgebraicGeometry.Scheme) := Set.finite_univ_iff.mp hfin
+      exact Finite.of_equiv _ (AlgebraicGeometry.Scheme.homeoOfIso e).toEquiv.symm
+  have hpts : Finite (points B S hS (Limits.pullback (yoneda.map h) (yoneda.map h))) :=
+    Finite.of_equiv _ ((schemePointsHomeomorph B S hS (Limits.pullback h h)).toEquiv.symm.trans
       (pointsEquivOfIso B S hS (PreservesPullback.iso yoneda h h)))
-  let m : pullback φ φ ⟶ pullback (yoneda.map h) (yoneda.map h) :=
+  let m : Limits.pullback φ φ ⟶ Limits.pullback (yoneda.map h) (yoneda.map h) :=
     pullback.lift (pullback.fst φ φ) (pullback.snd φ φ) (by
       rw [hh, ← Category.assoc, pullback.condition, Category.assoc])
   have h1 : m ≫ pullback.fst _ _ = pullback.fst φ φ := pullback.lift_fst _ _ _
@@ -132,18 +134,18 @@ theorem isDecentSpace_of_isLocallyQuasiFinite_to_subsingleton
   have : Mono m := ⟨fun a b hab => pullback.hom_ext
     (by simpa only [Category.assoc, h1] using congrArg (· ≫ pullback.fst _ _) hab)
     (by simpa only [Category.assoc, h2] using congrArg (· ≫ pullback.snd _ _) hab)⟩
-  have : Finite (points B S hS (pullback φ φ)) :=
+  have : Finite (points B S hS (Limits.pullback φ φ)) :=
     Finite.of_injective _ (pointsMap_injective_of_mono B S hS m)
   exact Set.toFinite _
 
 /-- A morphism of schemes which is locally quasi-finite and geometrically connected is
 universally injective. -/
 theorem
-    _root_.AlgebraicGeometry.universallyInjective_of_locallyQuasiFinite_of_geometricallyConnected
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyQuasiFinite f] [GeometricallyConnected f] :
+    _root_.Stacks.AlgebraicGeometry.universallyInjective_of_locallyQuasiFinite_of_geometricallyConnected
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyQuasiFinite f] [AlgebraicGeometry.GeometricallyConnected f] :
     _root_.AlgebraicGeometry.UniversallyInjective f := by
-  have key : ∀ {X' Y' : Scheme.{u}} (f' : X' ⟶ Y') [LocallyQuasiFinite f']
-      [GeometricallyConnected f'], Function.Injective f' := by
+  have key : ∀ {X' Y' : AlgebraicGeometry.Scheme.{u}} (f' : X' ⟶ Y') [AlgebraicGeometry.LocallyQuasiFinite f']
+      [AlgebraicGeometry.GeometricallyConnected f'], Function.Injective f' := by
     intro X' Y' f' _ _ x₁ x₂ he
     have hc := (f'.isConnected_preimage_singleton (f' x₁)).isPreconnected
     have hs := (IsPreconnected.isDiscrete_iff_subsingleton hc).mp
@@ -151,10 +153,10 @@ theorem
     exact hs (by simp) (by simpa using he.symm)
   constructor
   intro X' Y' i₁ i₂ f' h
-  have : LocallyQuasiFinite f' :=
-    MorphismProperty.of_isPullback h.flip (inferInstance : LocallyQuasiFinite f)
-  have : GeometricallyConnected f' :=
-    MorphismProperty.of_isPullback h.flip (inferInstance : GeometricallyConnected f)
+  have : AlgebraicGeometry.LocallyQuasiFinite f' :=
+    MorphismProperty.of_isPullback h.flip (inferInstance : AlgebraicGeometry.LocallyQuasiFinite f)
+  have : AlgebraicGeometry.GeometricallyConnected f' :=
+    MorphismProperty.of_isPullback h.flip (inferInstance : AlgebraicGeometry.GeometricallyConnected f)
   exact key f'
 
 section RepresentableTarget
@@ -163,18 +165,18 @@ variable {U : BigFppfOver B S hS} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   (hX : IsAlgebraicSpace B S hS X) (f : X ⟶ yoneda.obj U)
   (hf : IsLocallyOfFiniteType B S hS f)
   (hinj : ∀ (V : BigFppfOver B S hS) (v : V ⟶ U),
-    Etale ((BigFppfOver.toScheme B S hS).map v) →
-      Function.Injective (pointsMap B S hS (pullback f (yoneda.map v))
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map v) →
+      Function.Injective (pointsMap B S hS (Limits.pullback f (yoneda.map v))
         (pullback.snd f (yoneda.map v))))
 
 include hinj in
 /-- Under the étale hypothesis, the morphism itself is injective on points. -/
 private theorem injective_pointsMap_of_etale_tests :
     Function.Injective (pointsMap B S hS X f) := by
-  have hid : Etale ((BigFppfOver.toScheme B S hS).map (𝟙 U)) := by
+  have hid : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (𝟙 U)) := by
     rw [show (BigFppfOver.toScheme B S hS).map (𝟙 U) = 𝟙 _ from CategoryTheory.Functor.map_id _ _]
     infer_instance
-  let e : X ⟶ pullback f (yoneda.map (𝟙 U)) :=
+  let e : X ⟶ Limits.pullback f (yoneda.map (𝟙 U)) :=
     pullback.lift (𝟙 X) f (by simp)
   have he : e ≫ pullback.fst _ _ = 𝟙 X := pullback.lift_fst _ _ _
   have : Mono e := mono_of_mono_fac he
@@ -230,16 +232,16 @@ private theorem universallyInjective_of_isIso_fieldFibre
   let k := (T.obj U).residueField x₀
   have hcval : T.map c.value = (T.obj U).fromSpecResidueField x₀ :=
     map_siteFieldPointOfSchemeMap_value_left B S hS U _ _
-  have hEt : (MorphismProperty.inverseImage (@Etale.{u}) T).presheaf e.hom := by
+  have hEt : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u}) T).presheaf e.hom := by
     have h0 := presheaf_yoneda_map_id_etale B S hS Z
     rw [CategoryTheory.Functor.map_id] at h0
     have := (MorphismProperty.cancel_right_of_respectsIso _ (𝟙 _) e.hom).2 h0
     simpa using this
-  have hlqf : LocallyQuasiFinite (T.map φ) :=
+  have hlqf : AlgebraicGeometry.LocallyQuasiFinite (T.map φ) :=
     (isLocallyQuasiFinite_snd_fieldFibre_of_etale_tests B S hS hX f hf hinj c Z c.siteObject
       e.hom (𝟙 _) φ hEt (presheaf_yoneda_map_id_etale B S hS _)
       (by rw [Category.comp_id, hφ])).2
-  have hgc : GeometricallyConnected (T.map φ) := by
+  have hgc : AlgebraicGeometry.GeometricallyConnected (T.map φ) := by
     refine (geometricallyConnected_iff_forall_finite_separable (k := k) (X := T.obj Z)
       (T.map φ)).2 fun k' _ _ _ _ => ?_
     obtain ⟨N, ⟨eN⟩, hNaff⟩ :=
@@ -252,32 +254,32 @@ private theorem universallyInjective_of_isIso_fieldFibre
       Over.mk ((⟨N.toBase⟩ : B.obj hV ⟶ U.left) ≫ U.hom)
     let v : V ⟶ U := Over.homMk (⟨N.toBase⟩ : B.obj hV ⟶ U.left) rfl
     have hTv : T.map v = N.toBase := rfl
-    have hvet : Etale (T.map v) := by rw [hTv]; infer_instance
+    have hvet : AlgebraicGeometry.Etale (T.map v) := by rw [hTv]; infer_instance
     let aI : CommRingCat.of (N.scheme.residueField N.point) ≅ CommRingCat.of k' :=
       eN.toRingEquiv.toCommRingCatIso
-    let m : Spec (.of k') ⟶ N.scheme := Spec.map aI.hom ≫ N.scheme.fromSpecResidueField N.point
-    have : QuasiCompact m := inferInstance
-    have hK' : B.Contains (Spec (.of k')) := (Scheme.size_le_of_mono_quasiCompact m).trans_lt hV
+    let m : AlgebraicGeometry.Spec (.of k') ⟶ N.scheme := AlgebraicGeometry.Spec.map aI.hom ≫ N.scheme.fromSpecResidueField N.point
+    have : AlgebraicGeometry.QuasiCompact m := inferInstance
+    have hK' : B.Contains (AlgebraicGeometry.Spec (.of k')) := (Scheme.size_le_of_mono_quasiCompact m).trans_lt hV
     let r := siteFieldPointOfSchemeMap B S hS c.siteObject hK'
-      (Spec.map (CommRingCat.ofHom (algebraMap k k')))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k')))
     let R' := r.siteObject
     let ι : R' ⟶ c.siteObject := r.value
-    have hι : T.map ι = Spec.map (CommRingCat.ofHom (algebraMap k k')) :=
+    have hι : T.map ι = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k')) :=
       map_siteFieldPointOfSchemeMap_value_left B S hS _ _ _
     have hNq : N.scheme.fromSpecResidueField N.point ≫ N.toBase =
-        Spec.map N.residueFieldMap ≫ (T.obj U).fromSpecResidueField x₀ := by
-      simp only [AlgebraicGeometry.EtaleNeighborhood.residueFieldMap, Spec.map_comp,
-        Category.assoc, Scheme.residueFieldCongr_inv,
-        Scheme.residueFieldCongr_fromSpecResidueField,
-        Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
+        AlgebraicGeometry.Spec.map N.residueFieldMap ≫ (T.obj U).fromSpecResidueField x₀ := by
+      simp only [AlgebraicGeometry.EtaleNeighborhood.residueFieldMap, AlgebraicGeometry.Spec.map_comp,
+        Category.assoc, AlgebraicGeometry.Scheme.residueFieldCongr_inv,
+        AlgebraicGeometry.Scheme.residueFieldCongr_fromSpecResidueField,
+        AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
     have ha : N.residueFieldMap ≫ aI.hom = CommRingCat.ofHom (algebraMap k k') := by
       ext z
       exact eN.commutes z
     have hkey : m ≫ N.toBase =
-        Spec.map (CommRingCat.ofHom (algebraMap k k')) ≫ (T.obj U).fromSpecResidueField x₀ := by
-      rw [Category.assoc, hNq, ← Category.assoc, ← Spec.map_comp, ha]
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k')) ≫ (T.obj U).fromSpecResidueField x₀ := by
+      rw [Category.assoc, hNq, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ha]
     have e1 : B.inclusion.map R'.hom =
-        Spec.map (CommRingCat.ofHom (algebraMap k k')) ≫ B.inclusion.map c.siteObject.hom := by
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k')) ≫ B.inclusion.map c.siteObject.hom := by
       change B.inclusion.map (siteMapOfSchemeMap B S hS c.siteObject hK' _ ≫ _) = _
       rw [Functor.map_comp, map_siteMapOfSchemeMap]
       rfl
@@ -303,7 +305,7 @@ private theorem universallyInjective_of_isIso_fieldFibre
       exact hkey.symm
     have : Mono (T.map κ') := by rw [hκ']; exact inferInstanceAs (Mono m)
     have : Mono κ' := Functor.mono_of_mono_map T this
-    let G := pullback (yoneda.map φ) (yoneda.map ι)
+    let G := Limits.pullback (yoneda.map φ) (yoneda.map ι)
     have hcond : (pullback.fst (yoneda.map φ) (yoneda.map ι) ≫ e.hom ≫
         pullback.fst f (yonedaEquiv.symm c.value)) ≫ f =
         (pullback.snd (yoneda.map φ) (yoneda.map ι) ≫ yoneda.map κ') ≫ yoneda.map v := by
@@ -314,7 +316,7 @@ private theorem universallyInjective_of_isIso_fieldFibre
             rw [← hφ, ← Category.assoc, pullback.condition, Category.assoc,
               ← Functor.map_comp]
         _ = _ := by rw [hιj, Functor.map_comp, Category.assoc]
-    let μ : G ⟶ pullback f (yoneda.map v) := pullback.lift _ _ hcond
+    let μ : G ⟶ Limits.pullback f (yoneda.map v) := pullback.lift _ _ hcond
     have hμ₁ : μ ≫ pullback.fst _ _ = pullback.fst (yoneda.map φ) (yoneda.map ι) ≫ e.hom ≫
         pullback.fst f (yonedaEquiv.symm c.value) := pullback.lift_fst _ _ _
     have hμ₂ : μ ≫ pullback.snd _ _ =
@@ -344,15 +346,15 @@ private theorem universallyInjective_of_isIso_fieldFibre
           (pointsMap B S hS G (pullback.snd (yoneda.map φ) (yoneda.map ι)) g₁)
           (pointsMap B S hS G (pullback.snd (yoneda.map φ) (yoneda.map ι)) g₂)]
     rw [← hι]
-    have hP : Subsingleton (pullback (T.map φ) (T.map ι) : Scheme) := by
-      have e₁ := (Scheme.homeoOfIso (PreservesPullback.iso T φ ι)).toEquiv
-      have e₂ := (schemePointsHomeomorph B S hS (pullback φ ι)).toEquiv.symm.trans
+    have hP : Subsingleton (Limits.pullback (T.map φ) (T.map ι) : AlgebraicGeometry.Scheme) := by
+      have e₁ := (AlgebraicGeometry.Scheme.homeoOfIso (PreservesPullback.iso T φ ι)).toEquiv
+      have e₂ := (schemePointsHomeomorph B S hS (Limits.pullback φ ι)).toEquiv.symm.trans
         (pointsEquivOfIso B S hS (PreservesPullback.iso yoneda φ ι))
       exact (e₁.symm.trans e₂).subsingleton
-    have : Surjective (T.map ι) := by
+    have : AlgebraicGeometry.Surjective (T.map ι) := by
       have := subsingleton_toScheme_siteObject B S hS _ c
       exact ⟨fun _ => ⟨IsLocalRing.closedPoint k', Subsingleton.elim _ _⟩⟩
-    have hPne : Nonempty (pullback (T.map φ) (T.map ι) : Scheme) := by
+    have hPne : Nonempty (Limits.pullback (T.map φ) (T.map ι) : AlgebraicGeometry.Scheme) := by
       obtain ⟨z⟩ := hne
       obtain ⟨w, -⟩ := (pullback.fst (T.map φ) (T.map ι)).surjective z
       exact ⟨w⟩
@@ -415,8 +417,8 @@ theorem universallyInjective_of_injective_pointsMap_pullback_yoneda :
     exact ⟨schemePointsHomeomorph B S hS Z ((pointsEquivOfIso B S hS e).symm w)⟩
   have hui := universallyInjective_of_isIso_fieldFibre B S hS hX f hf hinj x₀ e φ hφ hZne
   have hfield : ∀ (K : Type u) [Field K], Function.Injective
-      (fun g : Spec (.of K) ⟶ T.obj Z => g ≫ T.map φ) :=
-    ((tfae_universallyInjective (T.map φ)).out 1 2).mp hui
+      (fun g : AlgebraicGeometry.Spec (.of K) ⟶ T.obj Z => g ≫ T.map φ) :=
+    ((AlgebraicGeometry.tfae_universallyInjective (T.map φ)).out 1 2).mp hui
   have hz : ∀ z z' : yoneda.obj p.siteObject ⟶ F, z ≫ pullback.snd _ _ = yoneda.map d →
       z' ≫ pullback.snd _ _ = yoneda.map d → z = z' := fun z z' hz hz' => by
     have ha : ∀ z : yoneda.obj p.siteObject ⟶ F, z ≫ pullback.snd _ _ = yoneda.map d →
@@ -449,7 +451,7 @@ theorem universallyInjective_of_injective_pointsMap_pullback_of_isEtale_yoneda
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f)
     (hinj : ∀ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y), IsEtale B S hS g →
-      Function.Injective (pointsMap B S hS (pullback g f) (pullback.fst g f))) :
+      Function.Injective (pointsMap B S hS (Limits.pullback g f) (pullback.fst g f))) :
     UniversallyInjective B S hS f := by
   obtain ⟨Z, g, hgs, hge⟩ := hY.exists_atlas
   have htfae := (universallyInjective_tfae B S hS hX hY f).out 4 1
@@ -478,7 +480,7 @@ theorem universallyInjective_of_injective_pointsMap_pullback_of_isEtale
     (hf : IsLocallyOfFiniteType B S hS f)
     (hinj : ∀ (V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u), IsAlgebraicSpace B S hS V →
       ∀ g : V ⟶ Y, IsEtale B S hS g →
-        Function.Injective (pointsMap B S hS (pullback g f) (pullback.fst g f))) :
+        Function.Injective (pointsMap B S hS (Limits.pullback g f) (pullback.fst g f))) :
     UniversallyInjective B S hS f :=
   universallyInjective_of_injective_pointsMap_pullback_of_isEtale_yoneda B S hS hX hY f hf
     fun V g hg => hinj (yoneda.obj V) (isAlgebraicSpace_yoneda B S hS V) g hg
@@ -486,3 +488,4 @@ theorem universallyInjective_of_injective_pointsMap_pullback_of_isEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

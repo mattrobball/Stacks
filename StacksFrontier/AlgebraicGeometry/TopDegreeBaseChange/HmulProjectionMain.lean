@@ -61,7 +61,7 @@ in `…TopDegreeBaseChange.HmulProjectionUpstairs`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open AlgebraicGeometry.IntegralTransformQcoh
+open _root_.Stacks.AlgebraicGeometry.IntegralTransformQcoh
 open Stacks.Cohomology.AffineBase
 open Stacks.RingedSpace
 open scoped CategoryTheory.Prod ChangeOfRings
@@ -116,8 +116,8 @@ theorem mulUpstairs (a : Γ(Y'', W)) (c : Γ((f'' ⁻¹ᵁ W : Scheme), ⊤))
                 (preimage_le_preimage_of_isPullback hsq hWV)).appTop.hom.comp
               (algebraMap (S.restrictBase V).affineBaseRing
                 Γ((((S.restrictBase V).affineBaseOver)).left, ⊤)))).map
-          (c • 𝟙 (((moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)).rightDerivedPlus
-            (S.d : ℤ)).obj
+          (c • 𝟙 (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme))
+            (S.d : ℤ))).obj
               ((Scheme.Modules.restrictFunctor (f'' ⁻¹ᵁ W).ι).obj
                 ((Scheme.Modules.pullback h').obj F')))) :=
   comp_two_squares
@@ -128,7 +128,7 @@ theorem mulUpstairs (a : Γ(Y'', W)) (c : Γ((f'' ⁻¹ᵁ W : Scheme), ⊤))
         (algebraMap (S.restrictBase V).affineBaseRing
           Γ((((S.restrictBase V).affineBaseOver)).left, ⊤)))
       (comp_two_squares
-        (map_comp_square ((moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived S.d)
+        (map_comp_square ((Cohomology.AffineBase.moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived S.d)
           (bifunctor_square_right
             (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨(S.f' ⁻¹ᵁ V : Scheme).toRingedSpace.presheaf,
@@ -166,7 +166,7 @@ theorem hmul_topDegreeFunctorObjIsoTargetSections (a : Γ(Y'', W)) :
         (ModuleCat.restrictScalars ((h.appLE V W hWV).hom.comp
             (Scheme.Opens.topIso V).hom.hom)).map
           (a • 𝟙 (ModuleCat.of Γ(Y'', W)
-            Γ(((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+            Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
               ((Scheme.Modules.pullback h').obj F'), W))) :=
   hmul_of_mulUpstairs S F' h' f'' h hsq hWV a _ rfl
     (mulUpstairs S F' h' f'' h hsq hWV a _ rfl)

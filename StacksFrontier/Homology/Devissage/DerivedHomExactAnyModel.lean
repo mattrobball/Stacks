@@ -3,6 +3,7 @@ module
 public import Mathlib.CategoryTheory.Triangulated.Adjunction
 public import StacksFrontier.RingTheory.Dualizing.DerivedHomAnyModel
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -37,8 +38,8 @@ destructuring with `obtain` avoids the instance searches that a dot-projection w
 * [The Stacks Project, Tag 0A70](https://stacks.math.columbia.edu/tag/0A70)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Functor
 
 namespace StacksDraft.CompactDevissage
 
@@ -73,3 +74,4 @@ theorem exists_commShift_isTriangulated_derivedHom {A : Type u} {B : Type u'}
 end StacksDraft.CompactDevissage
 
 end
+end Stacks

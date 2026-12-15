@@ -37,17 +37,19 @@ normalization, and then projecting to the first normalization.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {Y₁ Y₂ X₁ X₂ : Scheme.{u}}
+variable {Y₁ Y₂ X₁ X₂ : AlgebraicGeometry.Scheme.{u}}
   (f₁ : Y₁ ⟶ X₁) (f₂ : Y₂ ⟶ X₂)
   (gY : Y₂ ⟶ Y₁) (gX : X₂ ⟶ X₁)
-  [QuasiCompact f₁] [QuasiSeparated f₁]
-  [QuasiCompact f₂] [QuasiSeparated f₂]
+  [AlgebraicGeometry.QuasiCompact f₁] [AlgebraicGeometry.QuasiSeparated f₁]
+  [AlgebraicGeometry.QuasiCompact f₂] [AlgebraicGeometry.QuasiSeparated f₂]
   (sq : gY ≫ f₁ = f₂ ≫ gX)
 
 /-- The canonical morphism between relative normalizations induced by a commutative square. -/
@@ -91,7 +93,7 @@ lemma normalizationMap_unique (h : f₂.normalization ⟶ f₁.normalization)
       (pullback.lift f₂ (gY ≫ f₁.toNormalization) (by
         rw [Category.assoc, f₁.toNormalization_fromNormalization, sq]))
       (pullback.fst gX f₁.fromNormalization) (by rw [pullback.lift_fst]) := by
-    apply normalization.hom_ext (f := f₂) k _ (pullback.fst gX f₁.fromNormalization)
+    apply AlgebraicGeometry.Scheme.Hom.normalization.hom_ext (f := f₂) k _ (pullback.fst gX f₁.fromNormalization)
     · apply pullback.hom_ext
       · rw [Category.assoc, show k ≫ pullback.fst gX f₁.fromNormalization =
           f₂.fromNormalization from pullback.lift_fst _ _ _,
@@ -107,3 +109,4 @@ lemma normalizationMap_unique (h : f₂.normalization ⟶ f₁.normalization)
     _ = normalizationMap f₁ f₂ gY gX sq := by rw [hk]; rfl
 
 end AlgebraicGeometry.Scheme.Hom
+end Stacks

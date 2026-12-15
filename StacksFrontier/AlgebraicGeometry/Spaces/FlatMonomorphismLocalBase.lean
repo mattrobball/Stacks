@@ -59,17 +59,19 @@ replaced by the data producing it.
 * [Stacks Project, Tag 0B8C](https://stacks.math.columbia.edu/tag/0B8C)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /- Instance search for pullbacks of presheaves on `BigFppfOver B S hS` times out under Lean
 v4.35.0; supply the functor-category instance. -/
@@ -87,7 +89,7 @@ above a point `t` of `T` which is a specialization of every point of `T`.
 The hypothesis on `t` is the one the spectrum of a local ring satisfies at its closed point. -/
 theorem isSurjective_of_isFlat_of_isQuasiCompact_of_forall_specializes
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
-    (T : BigFppfOver B S hS) (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (T : BigFppfOver B S hS) (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (f : X ⟶ yoneda.obj T) (hqc : IsQuasiCompact B S hS f) (hf : IsFlat B S hS f)
     (t : (BigFppfOver.toScheme B S hS).obj T)
     (ht : ∀ t' : (BigFppfOver.toScheme B S hS).obj T, t' ⤳ t)
@@ -97,8 +99,8 @@ theorem isSurjective_of_isFlat_of_isQuasiCompact_of_forall_specializes
   have hTalg : IsAlgebraicSpace B S hS (yoneda.obj T) := isAlgebraicSpace_yoneda B S hS T
   -- `X` is quasi-compact, being the base change of `f` along the identity of the affine `h_T`.
   have hbase : ∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ yoneda.obj T),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
-        IsQuasiCompactSpace B S hS (pullback g f) :=
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+        IsQuasiCompactSpace B S hS (Limits.pullback g f) :=
     ((isQuasiCompact_tfae B S hS hX hTalg f).out 1 3).mp hqc
   have hXqc : IsQuasiCompactSpace B S hS X :=
     isQuasiCompactSpace_of_iso B S hS (asIso (pullback.snd (𝟙 (yoneda.obj T)) f))
@@ -107,7 +109,7 @@ theorem isSurjective_of_isFlat_of_isQuasiCompact_of_forall_specializes
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS X hX).mp hXqc
   -- The chart's structure morphism to `T`, a flat morphism of schemes.
   have heq : yoneda.map (yoneda.preimage (a ≫ f)) = a ≫ f := yoneda.map_preimage _
-  have hflat : Flat ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (a ≫ f))) :=
+  have hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (a ≫ f))) :=
     hf U T a (𝟙 _) (yoneda.preimage (a ≫ f))
       ((isEtale_iff_presheaf_of_yoneda B S hS a).1 haEt)
       ((isEtale_iff_presheaf_of_yoneda B S hS (𝟙 (yoneda.obj T))).1
@@ -124,7 +126,7 @@ theorem isSurjective_of_isFlat_of_isQuasiCompact_of_forall_specializes
     rw [← schemePointsHomeomorph_symm_naturality, husymm, heq, pointsMap_comp_apply, hu, hx]
   intro y
   obtain ⟨v, -, hv⟩ :=
-    Flat.generalizingMap ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (a ≫ f)))
+    AlgebraicGeometry.Flat.generalizingMap ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (a ≫ f)))
       (a := schemePointsHomeomorph B S hS U u) (b := schemePointsHomeomorph B S hS T y)
       (by rw [hut]; exact ht _)
   refine ⟨pointsMap B S hS (yoneda.obj U) a ((schemePointsHomeomorph B S hS U).symm v), ?_⟩
@@ -141,7 +143,7 @@ The morphism is surjective by
 a quasi-compact flat surjective monomorphism is an isomorphism by **Stacks 0B8C**. -/
 theorem isIso_of_mono_of_isFlat_of_isQuasiCompact_of_forall_specializes
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
-    (T : BigFppfOver B S hS) (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (T : BigFppfOver B S hS) (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (f : X ⟶ yoneda.obj T) (hmono : Mono f)
     (hqc : IsQuasiCompact B S hS f) (hf : IsFlat B S hS f)
     (t : (BigFppfOver.toScheme B S hS).obj T)
@@ -161,3 +163,4 @@ theorem isIso_of_mono_of_isFlat_of_isQuasiCompact_of_forall_specializes
 end AlgebraicGeometry.Space
 
 end
+end Stacks

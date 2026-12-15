@@ -31,11 +31,12 @@ components `∂_z` and `d₁` of the differential given by a decomposition
 * [Stacks Project, Tag 07N1](https://stacks.math.columbia.edu/tag/07N1)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open DividedPowers Stacks.DeRham.DifferentialDescent
+open _root_.DividedPowers Stacks.DeRham.DifferentialDescent
 
 open scoped TensorProduct
 
@@ -312,3 +313,4 @@ end Crystalline
 end
 
 end
+end Stacks

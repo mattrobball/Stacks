@@ -164,12 +164,12 @@ theorem essentiallyOfFinitePresentation_and_flat_and_flat_of_ker
     {ρ : R →+* T} {τ : T →+* A} {β : T →+* T₀} {β₀ : T₀ →+* A₀} {α : A →+* A₀} (γ : R →+* S₀)
     [IsLocalHom ρ] [IsLocalHom τ]
     (hρ : ρ.EssFiniteType) (hflatRA : (τ.comp ρ).Flat)
-    (hefpRA : (τ.comp ρ).EssentiallyOfFinitePresentation)
+    (hefpRA : (RingHom.EssentiallyOfFinitePresentation (τ.comp ρ)))
     (hβ : Function.Surjective β) (hα : Function.Surjective α)
     (hcomp : ∀ t : T, α (τ t) = β₀ (β t)) (hflat₀ : β₀.Flat)
     (hkβ : RingHom.ker β = (RingHom.ker γ).map ρ)
     (hkα : RingHom.ker α = (RingHom.ker γ).map (τ.comp ρ)) :
-    ρ.EssentiallyOfFinitePresentation ∧ ρ.Flat ∧ τ.Flat := by
+    (RingHom.EssentiallyOfFinitePresentation ρ) ∧ ρ.Flat ∧ τ.Flat := by
   let algRT : Algebra R T := ρ.toAlgebra
   let algTA : Algebra T A := τ.toAlgebra
   let algRA : Algebra R A := (τ.comp ρ).toAlgebra
@@ -216,7 +216,7 @@ theorem flat_and_essentiallyOfFinitePresentation_stalkMap_of_isPullback
     (hX : IsPullback iX (f ≫ gY) (f' ≫ gY') iS) (hY : IsPullback iY gY gY' iS)
     [LocallyOfFiniteType gY'] [Flat (f' ≫ gY')] [LocallyOfFinitePresentation (f' ≫ gY')]
     [Flat f] (x : X) :
-    (gY'.stalkMap (f' (iX x))).hom.EssentiallyOfFinitePresentation ∧
+    (RingHom.EssentiallyOfFinitePresentation (gY'.stalkMap (f' (iX x))).hom) ∧
       (gY'.stalkMap (f' (iX x))).hom.Flat ∧ (f'.stalkMap (iX x)).hom.Flat := by
   have hiX : IsClosedImmersion iX := MorphismProperty.of_isPullback hX.flip inferInstance
   have hiY : IsClosedImmersion iY := MorphismProperty.of_isPullback hY.flip inferInstance
@@ -254,7 +254,7 @@ theorem flat_and_essentiallyOfFinitePresentation_stalkMap_of_isPullback
     (iX.stalkMap_surjective x) ?_ (Flat.stalkMap f x) ?_ ?_
   · have h := Flat.stalkMap (f' ≫ gY') (iX x)
     rwa [Scheme.Hom.stalkMap_comp] at h
-  · have h := LocallyOfFinitePresentation.essentiallyOfFinitePresentation_stalkMap
+  · have h := AlgebraicGeometry.LocallyOfFinitePresentation.essentiallyOfFinitePresentation_stalkMap
       (f' ≫ gY') (iX x)
     rwa [Scheme.Hom.stalkMap_comp] at h
   · exact (iY.stalkMap_surjective (f x)).comp (ConcreteCategory.bijective_of_isIso
@@ -298,7 +298,7 @@ private theorem stalkMap_properties_of_flat_baseChange_thickening
     (hX : IsPullback iX gX gX' iS) (hY : IsPullback iY gY gY' iS)
     [LocallyOfFiniteType gY'] [Flat gX'] [LocallyOfFinitePresentation gX'] (hf : Flat f)
     (x' : X') :
-    (gY'.stalkMap (f' x')).hom.EssentiallyOfFinitePresentation ∧
+    (RingHom.EssentiallyOfFinitePresentation (gY'.stalkMap (f' x')).hom) ∧
       (gY'.stalkMap (f' x')).hom.Flat ∧ (f'.stalkMap x').hom.Flat := by
   subst hover hover'
   have instS : IsClosedImmersion iS := hiS.1

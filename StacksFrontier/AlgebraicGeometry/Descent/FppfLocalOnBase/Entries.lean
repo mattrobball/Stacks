@@ -229,11 +229,11 @@ public theorem surjective_isStableUnderBaseChange_and_isLocalAtTarget_fpqc_fppf 
 local on the base, and a fortiori fppf local on the base. -/
 @[stacks 02WH "entry (7): universally injective"]
 public theorem universallyInjective_isStableUnderBaseChange_and_isLocalAtTarget_fpqc_fppf :
-    MorphismProperty.IsStableUnderBaseChange (@UniversallyInjective : MorphismProperty Scheme.{u}) ∧
+    MorphismProperty.IsStableUnderBaseChange (@AlgebraicGeometry.UniversallyInjective : MorphismProperty Scheme.{u}) ∧
       MorphismProperty.IsLocalAtTarget
-          (@UniversallyInjective : MorphismProperty Scheme.{u}) Scheme.fpqcPrecoverage ∧
+          (@AlgebraicGeometry.UniversallyInjective : MorphismProperty Scheme.{u}) Scheme.fpqcPrecoverage ∧
       MorphismProperty.IsLocalAtTarget
-          (@UniversallyInjective : MorphismProperty Scheme.{u}) Scheme.fppfPrecoverage :=
+          (@AlgebraicGeometry.UniversallyInjective : MorphismProperty Scheme.{u}) Scheme.fppfPrecoverage :=
   ⟨AlgebraicGeometry.UniversallyInjective.isStableUnderBaseChange,
     AlgebraicGeometry.universallyInjective_isLocalAtTarget_fpqc,
     AlgebraicGeometry.universallyInjective_isLocalAtTarget_fppf⟩
@@ -259,11 +259,11 @@ public theorem isAffineHom_isStableUnderBaseChange_and_isLocalAtTarget_fpqc_fppf
 base, and a fortiori fppf local on the base. -/
 @[stacks 02WH "entry (9): quasi-affine"]
 public theorem isQuasiAffineHom_isStableUnderBaseChange_and_isLocalAtTarget_fpqc_fppf :
-    MorphismProperty.IsStableUnderBaseChange (@IsQuasiAffineHom : MorphismProperty Scheme.{u}) ∧
+    MorphismProperty.IsStableUnderBaseChange (@AlgebraicGeometry.IsQuasiAffineHom : MorphismProperty Scheme.{u}) ∧
       MorphismProperty.IsLocalAtTarget
-          (@IsQuasiAffineHom : MorphismProperty Scheme.{u}) Scheme.fpqcPrecoverage ∧
+          (@AlgebraicGeometry.IsQuasiAffineHom : MorphismProperty Scheme.{u}) Scheme.fpqcPrecoverage ∧
       MorphismProperty.IsLocalAtTarget
-          (@IsQuasiAffineHom : MorphismProperty Scheme.{u}) Scheme.fppfPrecoverage :=
+          (@AlgebraicGeometry.IsQuasiAffineHom : MorphismProperty Scheme.{u}) Scheme.fppfPrecoverage :=
   ⟨AlgebraicGeometry.isQuasiAffineHom_isStableUnderBaseChange,
     Stacks.Descent.isQuasiAffineHom_isLocalAtTarget_fpqc,
     Stacks.Descent.isQuasiAffineHom_isLocalAtTarget_fppf⟩
@@ -357,11 +357,11 @@ public theorem locallyOfFinitePresentation_isStableUnderBaseChange_and_isLocalAt
 under base change, fpqc local on the base, and a fortiori fppf local on the base. -/
 @[stacks 02WH "entry (12): of finite presentation", sga "4 IV 8.5.5"]
 public theorem finitePresentation_isStableUnderBaseChange_and_isLocalAtTarget_fpqc_fppf :
-    MorphismProperty.IsStableUnderBaseChange (@FinitePresentation : MorphismProperty Scheme.{u}) ∧
+    MorphismProperty.IsStableUnderBaseChange (@AlgebraicGeometry.FinitePresentation : MorphismProperty Scheme.{u}) ∧
       MorphismProperty.IsLocalAtTarget
-          (@FinitePresentation : MorphismProperty Scheme.{u}) Scheme.fpqcPrecoverage ∧
+          (@AlgebraicGeometry.FinitePresentation : MorphismProperty Scheme.{u}) Scheme.fpqcPrecoverage ∧
       MorphismProperty.IsLocalAtTarget
-          (@FinitePresentation : MorphismProperty Scheme.{u}) Scheme.fppfPrecoverage :=
+          (@AlgebraicGeometry.FinitePresentation : MorphismProperty Scheme.{u}) Scheme.fppfPrecoverage :=
   ⟨AlgebraicGeometry.Space.finitePresentation_isStableUnderBaseChange,
     AlgebraicGeometry.finitePresentation_isLocalAtTarget,
     Stacks.Descent.finitePresentation_isLocalAtTarget_fppf⟩
@@ -374,11 +374,11 @@ under base change, fpqc local on the base, and a fortiori fppf local on the base
 public theorem
     locallyOfFiniteTypeRelativeDimension_isStableUnderBaseChange_and_isLocalAtTarget_fpqc_fppf
     (d : ℕ) :
-    MorphismProperty.IsStableUnderBaseChange (locallyOfFiniteTypeRelativeDimension.{u} d) ∧
+    MorphismProperty.IsStableUnderBaseChange (AlgebraicGeometry.locallyOfFiniteTypeRelativeDimension.{u} d) ∧
       MorphismProperty.IsLocalAtTarget
-          (locallyOfFiniteTypeRelativeDimension.{u} d) Scheme.fpqcPrecoverage ∧
+          (AlgebraicGeometry.locallyOfFiniteTypeRelativeDimension.{u} d) Scheme.fpqcPrecoverage ∧
       MorphismProperty.IsLocalAtTarget
-          (locallyOfFiniteTypeRelativeDimension.{u} d) Scheme.fppfPrecoverage :=
+          (AlgebraicGeometry.locallyOfFiniteTypeRelativeDimension.{u} d) Scheme.fppfPrecoverage :=
   ⟨AlgebraicGeometry.locallyOfFiniteTypeRelativeDimension_isStableUnderBaseChange d,
     AlgebraicGeometry.locallyOfFiniteTypeRelativeDimension_isLocalAtTarget_fpqc d,
     Stacks.Descent.locallyOfFiniteTypeRelativeDimension_isLocalAtTarget_fppf d⟩
@@ -419,11 +419,11 @@ public theorem flat_isStableUnderBaseChange_and_isLocalAtTarget_fpqc_fppf :
 base, and a fortiori fppf local on the base. -/
 @[stacks 02WH "entry (16): syntomic"]
 public theorem syntomic_isStableUnderBaseChange_and_isLocalAtTarget_fpqc_fppf :
-    MorphismProperty.IsStableUnderBaseChange (@Syntomic : MorphismProperty Scheme.{u}) ∧
+    MorphismProperty.IsStableUnderBaseChange (@AlgebraicGeometry.Syntomic : MorphismProperty Scheme.{u}) ∧
       MorphismProperty.IsLocalAtTarget
-          (@Syntomic : MorphismProperty Scheme.{u}) Scheme.fpqcPrecoverage ∧
+          (@AlgebraicGeometry.Syntomic : MorphismProperty Scheme.{u}) Scheme.fpqcPrecoverage ∧
       MorphismProperty.IsLocalAtTarget
-          (@Syntomic : MorphismProperty Scheme.{u}) Scheme.fppfPrecoverage :=
+          (@AlgebraicGeometry.Syntomic : MorphismProperty Scheme.{u}) Scheme.fppfPrecoverage :=
   ⟨AlgebraicGeometry.syntomic_isStableUnderBaseChange,
     AlgebraicGeometry.syntomic_isLocalAtTarget,
     Stacks.Descent.syntomic_isLocalAtTarget_fppf⟩
@@ -449,11 +449,11 @@ public theorem smooth_isStableUnderBaseChange_and_isLocalAtTarget_fpqc_fppf :
 fpqc local on the base, and a fortiori fppf local on the base. -/
 @[stacks 02WH "entry (18): unramified"]
 public theorem unramified_isStableUnderBaseChange_and_isLocalAtTarget_fpqc_fppf :
-    MorphismProperty.IsStableUnderBaseChange (@Unramified : MorphismProperty Scheme.{u}) ∧
+    MorphismProperty.IsStableUnderBaseChange (@AlgebraicGeometry.Unramified : MorphismProperty Scheme.{u}) ∧
       MorphismProperty.IsLocalAtTarget
-          (@Unramified : MorphismProperty Scheme.{u}) Scheme.fpqcPrecoverage ∧
+          (@AlgebraicGeometry.Unramified : MorphismProperty Scheme.{u}) Scheme.fpqcPrecoverage ∧
       MorphismProperty.IsLocalAtTarget
-          (@Unramified : MorphismProperty Scheme.{u}) Scheme.fppfPrecoverage :=
+          (@AlgebraicGeometry.Unramified : MorphismProperty Scheme.{u}) Scheme.fppfPrecoverage :=
   ⟨AlgebraicGeometry.unramified_isStableUnderBaseChange,
     AlgebraicGeometry.unramified_isLocalAtTarget_fpqc,
     Stacks.Descent.unramified_isLocalAtTarget_fppf⟩
@@ -462,11 +462,11 @@ public theorem unramified_isStableUnderBaseChange_and_isLocalAtTarget_fpqc_fppf 
 change, fpqc local on the base, and a fortiori fppf local on the base. -/
 @[stacks 02WH "entry (18): G-unramified"]
 public theorem gUnramified_isStableUnderBaseChange_and_isLocalAtTarget_fpqc_fppf :
-    MorphismProperty.IsStableUnderBaseChange (@GUnramified : MorphismProperty Scheme.{u}) ∧
+    MorphismProperty.IsStableUnderBaseChange (@AlgebraicGeometry.GUnramified : MorphismProperty Scheme.{u}) ∧
       MorphismProperty.IsLocalAtTarget
-          (@GUnramified : MorphismProperty Scheme.{u}) Scheme.fpqcPrecoverage ∧
+          (@AlgebraicGeometry.GUnramified : MorphismProperty Scheme.{u}) Scheme.fpqcPrecoverage ∧
       MorphismProperty.IsLocalAtTarget
-          (@GUnramified : MorphismProperty Scheme.{u}) Scheme.fppfPrecoverage :=
+          (@AlgebraicGeometry.GUnramified : MorphismProperty Scheme.{u}) Scheme.fppfPrecoverage :=
   ⟨AlgebraicGeometry.gUnramified_isStableUnderBaseChange,
     AlgebraicGeometry.gUnramified_isLocalAtTarget_fpqc,
     Stacks.Descent.gUnramified_isLocalAtTarget_fppf⟩
@@ -604,14 +604,14 @@ and a fortiori fppf local on the base. -/
   ega "IV 2.6.4" "more general", sga "1 VIII 4.7" "more general", sga "4 IV 8.5.5"]
 public theorem universalHomeomorphism_isStableUnderBaseChange_and_isLocalAtTarget_fpqc_fppf :
     MorphismProperty.IsStableUnderBaseChange
-        (@UniversalHomeomorphism : MorphismProperty Scheme.{u}) ∧
+        (@AlgebraicGeometry.UniversalHomeomorphism : MorphismProperty Scheme.{u}) ∧
       MorphismProperty.IsLocalAtTarget
-          (@UniversalHomeomorphism : MorphismProperty Scheme.{u}) Scheme.fpqcPrecoverage ∧
+          (@AlgebraicGeometry.UniversalHomeomorphism : MorphismProperty Scheme.{u}) Scheme.fpqcPrecoverage ∧
       MorphismProperty.IsLocalAtTarget
-          (@UniversalHomeomorphism : MorphismProperty Scheme.{u}) Scheme.fppfPrecoverage :=
+          (@AlgebraicGeometry.UniversalHomeomorphism : MorphismProperty Scheme.{u}) Scheme.fppfPrecoverage :=
   ⟨by
     have : MorphismProperty.IsStableUnderBaseChange
-        (@Surjective ⊓ @UniversallyInjective : MorphismProperty Scheme.{u}) := .inf
+        (@Surjective ⊓ @AlgebraicGeometry.UniversallyInjective : MorphismProperty Scheme.{u}) := .inf
     rw [AlgebraicGeometry.universalHomeomorphism_eq_inf]
     exact .inf,
    AlgebraicGeometry.universalHomeomorphism_isLocalAtTarget_fpqc,

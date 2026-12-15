@@ -35,7 +35,7 @@ hence Tor independent from `f`.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -75,7 +75,7 @@ theorem restrictionSupport_and_isIso_twistedInverseImageRestrictionMap_of_flat
         (isQuasicoherent_homology_derivedPushforward_of_qcqs f')
         (isQuasicoherent_homology_derivedPushforward_of_qcqs j) sq) :=
       isIso_twistedInverseImagePushforwardBaseChange_of_torIndependent sq
-        (torIndependent_of_flat_right f j)
+        (AlgebraicGeometry.torIndependent_of_flat_right f j)
     let a := twistedInverseImage f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
     let φ := twistedInverseImageRestrictionMap j' f' f j
       (isQuasicoherent_homology_derivedPushforward_of_qcqs j')
@@ -97,7 +97,7 @@ end Flat
 section Noetherian
 
 variable {U X V Y : Scheme.{u}} (j' : U ⟶ X) (f' : U ⟶ V) (f : X ⟶ Y) (j : V ⟶ Y)
-  [IsOpenImmersion j] [IsNoetherian Y] [IsProper f]
+  [IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian Y] [IsProper f]
 
 /-- **[Stacks, Tag 0A9P] (2).** Let `Y` be a Noetherian scheme, `f : X ⟶ Y` a proper morphism,
 `j : V ⟶ Y` the inclusion of an open (quasi-compact, as `Y` is Noetherian) and `j' : U ⟶ X` its
@@ -120,7 +120,7 @@ theorem restrictionSupport_and_isIso_twistedInverseImageRestrictionMap_of_isNoet
         (isQuasicoherent_homology_derivedPushforward_of_qcqs f')
         (isQuasicoherent_homology_derivedPushforward_of_qcqs j) sq) :=
       isIso_twistedInverseImagePushforwardBaseChange_of_torIndependent sq
-        (torIndependent_of_flat_right f j)
+        (AlgebraicGeometry.torIndependent_of_flat_right f j)
     let a := twistedInverseImage f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
     let φ := twistedInverseImageRestrictionMap j' f' f j
       (isQuasicoherent_homology_derivedPushforward_of_qcqs j')

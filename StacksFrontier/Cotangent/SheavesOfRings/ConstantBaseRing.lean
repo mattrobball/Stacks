@@ -107,13 +107,14 @@ actually occurs in the triangle.
   triangle of a tower of sheaves of rings.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat
   CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 universe v u w v' u' w' t
 
@@ -153,13 +154,13 @@ variable {Λs : Sheaf X.J CommRingCat.{max u v w}}
 
 /-- **The middle vertex.** `L_{𝒪_X/Λ̲}`, the cotangent complex of the composite
 `Λ̲ ⟶ G⁻¹𝒪_Y ⟶ 𝒪_X` of the tower, a complex of sheaves of `𝒪_X`-modules. -/
-def cotangentComplexOverBase : CochainComplex (Sheaf.targetModules.{u, v, w} X.J X.O) ℤ :=
-  Sheaf.cotangentComplex.{u, v, w} X.J (b ≫ G.fSharpInverseImage)
+def cotangentComplexOverBase : CochainComplex (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O) ℤ :=
+  CategoryTheory.Sheaf.cotangentComplex.{u, v, w} X.J (b ≫ G.fSharpInverseImage)
 
 /-- **The first vertex.** `L_{G⁻¹𝒪_Y/Λ̲} ⊗_{G⁻¹𝒪_Y} 𝒪_X`, the first vertex of the fundamental
 triangle of the tower. The extension of scalars is the degreewise one of Tag 08V1. -/
-def firstVertexOverBase : CochainComplex (Sheaf.targetModules.{u, v, w} X.J X.O) ℤ :=
-  (fSharpExtendComplexes G).obj (Sheaf.cotangentComplex.{u, v, w} X.J b)
+def firstVertexOverBase : CochainComplex (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O) ℤ :=
+  (fSharpExtendComplexes G).obj (CategoryTheory.Sheaf.cotangentComplex.{u, v, w} X.J b)
 
 end Base
 
@@ -177,20 +178,20 @@ morphism of ringed topoi to an arbitrary sheaf of rings over `𝒪_Y`. -/
 def firstVertexOverInverseImageBaseIso {ΛY : Sheaf Y.J CommRingCat.{max u' v' w'}}
     (bY : ΛY ⟶ Y.O) :
     (fSharpExtendComplexes G).obj
-        (((Sheaf.inverseImageTargetModules.{u, v, w, u', v', w'} X.J Y.J G.toToposHom
+        (((CategoryTheory.Sheaf.inverseImageTargetModules.{u, v, w, u', v', w'} X.J Y.J G.toToposHom
               (B := Y.O)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-          (Sheaf.cotangentComplex.{u', v', w'} Y.J bY)) ≅
+          (CategoryTheory.Sheaf.cotangentComplex.{u', v', w'} Y.J bY)) ≅
       firstVertexOverBase G (G.toToposHom.inverseImageRing.map bY) :=
   (fSharpExtendComplexes G).mapIso
-    (Sheaf.inverseImageCotangentComplexIso.{u, v, w, u', v', w'} X.J Y.J G.toToposHom bY)
+    (CategoryTheory.Sheaf.inverseImageCotangentComplexIso.{u, v, w, u', v', w'} X.J Y.J G.toToposHom bY)
 
 /-! ## The degeneration of the triangle -/
 
 section Iso
 
-variable [haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-    haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
-    HasDerivedCategory.{t} (Sheaf.targetModules.{u, v, w} X.J X.O)]
+variable [haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+    haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+    HasDerivedCategory.{t} (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O)]
   {Λs : Sheaf X.J CommRingCat.{max u v w}}
   (b : Λs ⟶ G.toToposHom.inverseImageRing.obj Y.O)
 
@@ -205,19 +206,19 @@ This is the step the source performs with Tag 08V1: the short exact sequence giv
 distinguished triangle on the three vertices, and a distinguished triangle whose first object
 vanishes has its second map invertible. -/
 def cotangentComplexOverBaseIso
-    (S : ShortComplex (CochainComplex (Sheaf.targetModules.{u, v, w} X.J X.O) ℤ))
+    (S : ShortComplex (CochainComplex (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O) ℤ))
     (hS : S.ShortExact)
     (e₁ : S.X₁ ≅ firstVertexOverBase G b)
     (e₂ : S.X₂ ≅ cotangentComplexOverBase G b)
     (e₃ : S.X₃ ≅ G.cotangentComplex)
-    (hv : haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-      haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+    (hv : haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+      haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
       IsZero (DerivedCategory.Q.obj (firstVertexOverBase (X := X) G b))) :
-    haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-    haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+    haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+    haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
     G.cotangentComplexDerived ≅ DerivedCategory.Q.obj (cotangentComplexOverBase G b) :=
-  haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-  haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+  haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+  haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
   have hz : IsZero (DerivedCategory.Q.obj S.X₁) := hv.of_iso (DerivedCategory.Q.mapIso e₁)
   haveI : IsIso (DerivedCategory.Q.map S.g) :=
     ((DerivedCategory.triangleOfSES hS).isZero₁_iff_isIso₂
@@ -231,9 +232,9 @@ end Iso
 
 section Constant
 
-variable [haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-    haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
-    HasDerivedCategory.{t} (Sheaf.targetModules.{u, v, w} X.J X.O)]
+variable [haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+    haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+    HasDerivedCategory.{t} (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O)]
   {Λ : CommRingCat.{max u v w}}
 
 /-- **Stacks 08VG.** Let `Λ` be a commutative ring and let `X` be a space over `Λ`, with
@@ -268,19 +269,19 @@ inverse-image base through Tag 08SV, and the degeneration of the triangle. The f
 carries the DEGREEWISE extension of scalars, as in Tag 08V1"]
 def cotangentComplexOverConstantRingIso
     (b : X.constantRing Λ ⟶ G.toToposHom.inverseImageRing.obj Y.O)
-    (S : ShortComplex (CochainComplex (Sheaf.targetModules.{u, v, w} X.J X.O) ℤ))
+    (S : ShortComplex (CochainComplex (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O) ℤ))
     (hS : S.ShortExact)
     (e₁ : S.X₁ ≅ firstVertexOverBase G b)
     (e₂ : S.X₂ ≅ cotangentComplexOverBase G b)
     (e₃ : S.X₃ ≅ G.cotangentComplex)
-    (hv : haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-      haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+    (hv : haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+      haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
       IsZero (DerivedCategory.Q.obj (firstVertexOverBase (X := X) G b))) :
-    haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-    haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+    haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+    haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
     G.cotangentComplexDerived ≅ DerivedCategory.Q.obj (cotangentComplexOverBase G b) :=
-  haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-  haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+  haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+  haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
   cotangentComplexOverBaseIso G b S hS e₁ e₂ e₃ hv
 
 end Constant
@@ -290,3 +291,4 @@ end RingedToposHom
 end AlgebraicGeometry
 
 end
+end Stacks

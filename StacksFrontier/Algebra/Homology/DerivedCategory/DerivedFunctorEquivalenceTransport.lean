@@ -26,11 +26,13 @@ Let `F₁ : K(A₁) ⥤ T₁` and `F₂ : K(A₂) ⥤ T₂` be functors having t
   equivalence of homotopy categories.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {A₁ A₂ : Type*} [Category* A₁] [Category* A₂] [Abelian A₁] [Abelian A₂]
 
@@ -61,7 +63,7 @@ abbrev mapHomotopyCategoryQuasiIsoLocalizerMorphism :
     exact HomologicalComplex.quasiIso_map_of_preservesHomology _ _
 
 /-- The functor of homotopy categories induced by an additive equivalence is an equivalence. -/
-instance : (G.mapHomotopyCategoryQuasiIsoLocalizerMorphism).functor.IsEquivalence :=
+instance : ((Functor.mapHomotopyCategoryQuasiIsoLocalizerMorphism G)).functor.IsEquivalence :=
   isEquivalence_mapHomotopyCategory _ G
 
 /-- The functor of derived categories induced by an additive equivalence is an equivalence. -/
@@ -71,8 +73,8 @@ instance : G.mapDerivedCategory.IsEquivalence :=
 
 /-- The localizer morphism of quasi-isomorphisms induced by an additive equivalence is a
 localized equivalence. -/
-instance : (G.mapHomotopyCategoryQuasiIsoLocalizerMorphism).IsLocalizedEquivalence :=
-  have : CatCommSq (G.mapHomotopyCategoryQuasiIsoLocalizerMorphism).functor DerivedCategory.Qh
+instance : ((Functor.mapHomotopyCategoryQuasiIsoLocalizerMorphism G)).IsLocalizedEquivalence :=
+  have : CatCommSq ((Functor.mapHomotopyCategoryQuasiIsoLocalizerMorphism G)).functor DerivedCategory.Qh
       DerivedCategory.Qh G.mapDerivedCategory := ⟨G.mapDerivedCategoryFactorsh.symm⟩
   LocalizerMorphism.IsLocalizedEquivalence.mk' _ DerivedCategory.Qh DerivedCategory.Qh
     G.mapDerivedCategory
@@ -97,21 +99,21 @@ def totalLeftDerivedCompIsoOfEquivalence :
         F₂.totalLeftDerived DerivedCategory.Qh (HomotopyCategory.quasiIso A₂ (ComplexShape.up ℤ)) :=
   let W₁ := HomotopyCategory.quasiIso A₁ (ComplexShape.up ℤ)
   let W₂ := HomotopyCategory.quasiIso A₂ (ComplexShape.up ℤ)
-  let Φ := G.mapHomotopyCategoryQuasiIsoLocalizerMorphism
+  let Φ := (Functor.mapHomotopyCategoryQuasiIsoLocalizerMorphism G)
   let iso : Φ.functor ⋙ DerivedCategory.Qh ≅ DerivedCategory.Qh ⋙ G.mapDerivedCategory :=
     G.mapDerivedCategoryFactorsh.symm
   let α₂ := F₂.totalLeftDerivedCounit DerivedCategory.Qh W₂
   let α : DerivedCategory.Qh ⋙ (G.mapDerivedCategory ⋙ F₂.totalLeftDerived DerivedCategory.Qh W₂)
       ⟶ Φ.functor ⋙ F₂ :=
-    whiskerLeft DerivedCategory.Qh (Iso.refl _).inv ≫ (associator _ _ _).inv ≫
-      whiskerRight iso.inv _ ≫ (associator _ _ _).hom ≫ whiskerLeft Φ.functor α₂ ≫
+    Functor.whiskerLeft DerivedCategory.Qh (Iso.refl _).inv ≫ (Functor.associator _ _ _).inv ≫
+      Functor.whiskerRight iso.inv _ ≫ (Functor.associator _ _ _).hom ≫ Functor.whiskerLeft Φ.functor α₂ ≫
         (Iso.refl _).hom
   have : (G.mapDerivedCategory ⋙ F₂.totalLeftDerived DerivedCategory.Qh W₂).IsLeftDerivedFunctor
       α W₁ :=
     (Φ.isLeftDerivedFunctor_iff_precomp DerivedCategory.Qh DerivedCategory.Qh
       G.mapDerivedCategory iso α α₂ (Iso.refl _) (Iso.refl _) rfl).1 inferInstance
-  leftDerivedNatIso _ _
-    ((associator _ _ _).inv ≫ whiskerRight (F₁.totalLeftDerivedCounit DerivedCategory.Qh W₁) κ)
+  Functor.leftDerivedNatIso _ _
+    ((Functor.associator _ _ _).inv ≫ Functor.whiskerRight (F₁.totalLeftDerivedCounit DerivedCategory.Qh W₁) κ)
     α W₁ τ
 
 end Left
@@ -132,21 +134,21 @@ def totalRightDerivedCompIsoOfEquivalence :
           (HomotopyCategory.quasiIso A₂ (ComplexShape.up ℤ)) :=
   let W₁ := HomotopyCategory.quasiIso A₁ (ComplexShape.up ℤ)
   let W₂ := HomotopyCategory.quasiIso A₂ (ComplexShape.up ℤ)
-  let Φ := G.mapHomotopyCategoryQuasiIsoLocalizerMorphism
+  let Φ := (Functor.mapHomotopyCategoryQuasiIsoLocalizerMorphism G)
   let iso : Φ.functor ⋙ DerivedCategory.Qh ≅ DerivedCategory.Qh ⋙ G.mapDerivedCategory :=
     G.mapDerivedCategoryFactorsh.symm
   let α₂ := F₂.totalRightDerivedUnit DerivedCategory.Qh W₂
   let α : Φ.functor ⋙ F₂ ⟶
       DerivedCategory.Qh ⋙ (G.mapDerivedCategory ⋙ F₂.totalRightDerived DerivedCategory.Qh W₂) :=
-    (Iso.refl _).inv ≫ whiskerLeft Φ.functor α₂ ≫ (associator _ _ _).inv ≫
-      whiskerRight iso.hom _ ≫ (associator _ _ _).hom ≫
-        whiskerLeft DerivedCategory.Qh (Iso.refl _).hom
+    (Iso.refl _).inv ≫ Functor.whiskerLeft Φ.functor α₂ ≫ (Functor.associator _ _ _).inv ≫
+      Functor.whiskerRight iso.hom _ ≫ (Functor.associator _ _ _).hom ≫
+        Functor.whiskerLeft DerivedCategory.Qh (Iso.refl _).hom
   have : (G.mapDerivedCategory ⋙ F₂.totalRightDerived DerivedCategory.Qh W₂).IsRightDerivedFunctor
       α W₁ :=
     (Φ.isRightDerivedFunctor_iff_precomp DerivedCategory.Qh DerivedCategory.Qh
       G.mapDerivedCategory iso α α₂ (Iso.refl _) (Iso.refl _) rfl).1 inferInstance
-  rightDerivedNatIso _ _
-    (whiskerRight (F₁.totalRightDerivedUnit DerivedCategory.Qh W₁) κ ≫ (associator _ _ _).hom)
+  Functor.rightDerivedNatIso _ _
+    (Functor.whiskerRight (F₁.totalRightDerivedUnit DerivedCategory.Qh W₁) κ ≫ (Functor.associator _ _ _).hom)
     α W₁ τ
 
 end Right
@@ -165,15 +167,15 @@ def mapHomotopyCategoryQhCompIso :
     (P₁.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh) ⋙ H.mapDerivedCategory ≅
       G.mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         (P₂.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh) :=
-  associator _ _ _ ≪≫ isoWhiskerLeft _ H.mapDerivedCategoryFactorsh ≪≫
-    (associator _ _ _).symm ≪≫
-    isoWhiskerRight (mapHomotopyCategoryCompIso (Iso.refl (P₁ ⋙ H)) (ComplexShape.up ℤ) ≪≫
+  Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ H.mapDerivedCategoryFactorsh ≪≫
+    (Functor.associator _ _ _).symm ≪≫
+    Functor.isoWhiskerRight (Functor.mapHomotopyCategoryCompIso (Iso.refl (P₁ ⋙ H)) (ComplexShape.up ℤ) ≪≫
       { hom := NatTrans.mapHomotopyCategory τm.hom (ComplexShape.up ℤ)
         inv := NatTrans.mapHomotopyCategory τm.inv (ComplexShape.up ℤ)
         hom_inv_id := by rw [← NatTrans.mapHomotopyCategory_comp]; simp
         inv_hom_id := by rw [← NatTrans.mapHomotopyCategory_comp]; simp } ≪≫
-      (mapHomotopyCategoryCompIso (Iso.refl (G ⋙ P₂)) (ComplexShape.up ℤ)).symm) _ ≪≫
-    associator _ _ _
+      (Functor.mapHomotopyCategoryCompIso (Iso.refl (G ⋙ P₂)) (ComplexShape.up ℤ)).symm) _ ≪≫
+    Functor.associator _ _ _
 
 variable [hHe : H.IsEquivalence]
 
@@ -214,3 +216,4 @@ end Underived
 end CategoryTheory.Functor
 
 end
+end Stacks

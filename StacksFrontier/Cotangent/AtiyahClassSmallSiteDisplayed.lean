@@ -64,13 +64,15 @@ their proofs are unchanged; only the tag attributes have come off them.
 * [Stacks Project, Tag 08QE](https://stacks.math.columbia.edu/tag/08QE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
@@ -159,3 +161,4 @@ theorem exists_smallAtiyahDisplayedClass_mem_distinguished :
 end CommAlgCat
 
 end
+end Stacks

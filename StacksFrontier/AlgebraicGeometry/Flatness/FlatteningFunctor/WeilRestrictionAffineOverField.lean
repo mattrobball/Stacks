@@ -70,28 +70,28 @@ universe u v
 namespace AlgebraicGeometry
 
 /-- Every module over a commutative ring which is a field is projective, because it is free. -/
-private lemma projective_of_isField {R : Type u} [CommRing R] (hR : IsField R)
+private lemma _root_.Stacks.AlgebraicGeometry.projective_of_isField {R : Type u} [CommRing R] (hR : IsField R)
     (M : Type v) [AddCommGroup M] [Module R M] : Module.Projective R M := by
   let : Field R := hR.toField
   exact Module.Projective.of_basis (Module.Basis.ofVectorSpace R M)
 
 /-- The ring of functions on the spectrum of a field is a field. -/
-private lemma isField_sections_spec (k : Type u) [Field k] :
+private lemma _root_.Stacks.AlgebraicGeometry.isField_sections_spec (k : Type u) [Field k] :
     IsField (Γ(Spec (CommRingCat.of k), ⊤)) :=
   MulEquiv.isField (Field.toIsField k)
     (Scheme.ΓSpecIso (CommRingCat.of k)).commRingCatIsoToRingEquiv.toMulEquiv
 
 /-- The inverse image of the structure sheaf is the structure sheaf, at the ascription to
 `AlgebraicGeometry.Scheme.Modules` in which the consumers below need it. -/
-private def pullbackStructureSheafIso {X Y : Scheme.{u}} (g : X ⟶ Y) :
+private def _root_.Stacks.AlgebraicGeometry.pullbackStructureSheafIso {X Y : Scheme.{u}} (g : X ⟶ Y) :
     (Scheme.Modules.pullback g).obj
         (show Y.Modules from SheafOfModules.unit.{u} Y.ringCatSheaf) ≅
       (show X.Modules from SheafOfModules.unit.{u} X.ringCatSheaf) :=
-  RingedSpaceModuleAdjunction.modulePullbackUnitIso g.toLRSHom.toShHom
+  Stacks.RingedSpaceModuleAdjunction.modulePullbackUnitIso g.toLRSHom.toShHom
 
 /-- The direct image of the structure sheaf of an affine scheme along an affine morphism is
 quasi-coherent. -/
-private lemma isQuasicoherent_pushforward_structureSheaf {A Y : Scheme.{u}} [IsAffine A]
+private lemma _root_.Stacks.AlgebraicGeometry.isQuasicoherent_pushforward_structureSheaf {A Y : Scheme.{u}} [IsAffine A]
     (a : A ⟶ Y) [IsAffineHom a] :
     ((Scheme.Modules.pushforward a).obj
       (show A.Modules from SheafOfModules.unit.{u} A.ringCatSheaf)).IsQuasicoherent :=
@@ -105,19 +105,19 @@ the spectrum of a field is locally projective.
 The spectrum of a field is covered by its single affine open `⊤`, over which the sections of the
 direct image are `Γ(A, ⊤)`; the ring of functions on the base is a field, so that module is a
 vector space and hence projective. -/
-theorem isLocallyProjective_pushforwardStructureSheaf_of_isAffine_over_field
+theorem _root_.Stacks.AlgebraicGeometry.isLocallyProjective_pushforwardStructureSheaf_of_isAffine_over_field
     {k : Type u} [Field k] {A : Scheme.{u}} [IsAffine A] (a : A ⟶ Spec (CommRingCat.of k)) :
-    Scheme.Modules.IsLocallyProjective
+    Stacks.AlgebraicGeometry.Scheme.Modules.IsLocallyProjective
       ((Scheme.Modules.pushforward a).obj
         (show A.Modules from SheafOfModules.unit.{u} A.ringCatSheaf)) := by
   have : IsAffineHom a := isAffineHom_of_isAffine a
-  have := isQuasicoherent_pushforward_structureSheaf a
-  refine (isLocallyProjective_iff_exists_affineOpen_cover
+  have := Stacks.AlgebraicGeometry.isQuasicoherent_pushforward_structureSheaf a
+  refine (Stacks.AlgebraicGeometry.isLocallyProjective_iff_exists_affineOpen_cover
       ((Scheme.Modules.pushforward a).obj
         (show A.Modules from SheafOfModules.unit.{u} A.ringCatSheaf))).2
     ⟨PUnit, fun _ => ⊤, TopologicalSpace.IsOpenCover.mk (by simp),
       fun _ => isAffineOpen_top _, fun _ => ?_⟩
-  exact projective_of_isField (isField_sections_spec k) _
+  exact Stacks.AlgebraicGeometry.projective_of_isField (Stacks.AlgebraicGeometry.isField_sections_spec k) _
 
 /-- The direct image of the structure sheaf along the base change of an affine morphism of an
 affine scheme over a field is locally projective.
@@ -125,23 +125,23 @@ affine scheme over a field is locally projective.
 Tag 060M makes the pullback along `b` of the direct image over the field locally projective, and
 Tag 02KG identifies that pullback with the direct image along the base-changed morphism of the
 inverse image of the structure sheaf, which is the structure sheaf. -/
-theorem isLocallyProjective_pushforwardStructureSheaf_of_isPullback
+theorem _root_.Stacks.AlgebraicGeometry.isLocallyProjective_pushforwardStructureSheaf_of_isPullback
     {k : Type u} [Field k] {A X B : Scheme.{u}} [IsAffine A]
     (a : A ⟶ Spec (CommRingCat.of k)) (b : B ⟶ Spec (CommRingCat.of k))
     (q : X ⟶ A) (p : X ⟶ B) (h : IsPullback q p a b) :
-    Scheme.Modules.IsLocallyProjective
+    Stacks.AlgebraicGeometry.Scheme.Modules.IsLocallyProjective
       ((Scheme.Modules.pushforward p).obj
         (show X.Modules from SheafOfModules.unit.{u} X.ringCatSheaf)) := by
   have haff : IsAffineHom a := isAffineHom_of_isAffine a
   have hqc : (show A.Modules from SheafOfModules.unit.{u} A.ringCatSheaf).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit A
-  have := isQuasicoherent_pushforward_structureSheaf a
-  have h₁ := pullback_isLocallyProjective b _
-    (isLocallyProjective_pushforwardStructureSheaf_of_isAffine_over_field a)
-  have h₂ := Scheme.Modules.isLocallyProjective_of_iso
+  have := Stacks.AlgebraicGeometry.isQuasicoherent_pushforward_structureSheaf a
+  have h₁ := Stacks.AlgebraicGeometry.pullback_isLocallyProjective b _
+    (Stacks.AlgebraicGeometry.isLocallyProjective_pushforwardStructureSheaf_of_isAffine_over_field a)
+  have h₂ := Stacks.AlgebraicGeometry.Scheme.Modules.isLocallyProjective_of_iso
     (Stacks.AlgebraicGeometry.AffineBaseChangeLocality.baseChangeIso q p a b h haff _ hqc) h₁
-  exact Scheme.Modules.isLocallyProjective_of_iso
-    ((Scheme.Modules.pushforward p).mapIso (pullbackStructureSheafIso q)) h₂
+  exact Stacks.AlgebraicGeometry.Scheme.Modules.isLocallyProjective_of_iso
+    ((Scheme.Modules.pushforward p).mapIso (Stacks.AlgebraicGeometry.pullbackStructureSheafIso q)) h₂
 
 /-- **The base change of an affine morphism of finite type over a field is pure relative to its
 base.**
@@ -149,23 +149,23 @@ base.**
 This is the implication of Tag 05MD from local projectivity of the direct image to relative
 purity, applied to the structure sheaf, whose direct image is locally projective by
 `AlgebraicGeometry.isLocallyProjective_pushforwardStructureSheaf_of_isPullback`. -/
-theorem isSchemePureRelative_of_isPullback_of_isAffine_over_field
+theorem _root_.Stacks.AlgebraicGeometry.isSchemePureRelative_of_isPullback_of_isAffine_over_field
     {k : Type u} [Field k] {A X B : Scheme.{u}} [IsAffine A]
     (a : A ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType a]
     (b : B ⟶ Spec (CommRingCat.of k))
     (q : X ⟶ A) (p : X ⟶ B) (h : IsPullback q p a b) :
     letI : LocallyOfFiniteType p := MorphismProperty.of_isPullback h inferInstance
     letI : QuasiCompact p := MorphismProperty.of_isPullback h inferInstance
-    IsSchemePureRelative p := by
+    Stacks.AlgebraicGeometry.IsSchemePureRelative p := by
   have : IsAffineHom p := MorphismProperty.of_isPullback h inferInstance
   have : LocallyOfFiniteType p := MorphismProperty.of_isPullback h inferInstance
   have : QuasiCompact p := MorphismProperty.of_isPullback h inferInstance
   have : (show X.Modules from SheafOfModules.unit.{u} X.ringCatSheaf).IsFiniteType :=
-    structureSheaf_isFiniteType X
+    Stacks.AlgebraicGeometry.structureSheaf_isFiniteType X
   have : (show X.Modules from SheafOfModules.unit.{u} X.ringCatSheaf).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit X
-  exact isPureRelative_of_isLocallyProjective_pushforward p _
-    (isLocallyProjective_pushforwardStructureSheaf_of_isPullback a b q p h)
+  exact Stacks.AlgebraicGeometry.isPureRelative_of_isLocallyProjective_pushforward p _
+    (Stacks.AlgebraicGeometry.isLocallyProjective_pushforwardStructureSheaf_of_isPullback a b q p h)
 
 end AlgebraicGeometry
 
@@ -200,7 +200,7 @@ theorem exists_closedImmersion_weilRestriction_of_isAffine_over_field
   have : LocallyOfFinitePresentation p := MorphismProperty.of_isPullback h inferInstance
   obtain ⟨W, hW, ⟨e⟩⟩ :=
     weilRestriction_representableBy_closedImmersion_of_affineTests i p
-      (isSchemePureRelative_of_isPullback_of_isAffine_over_field a b q p h)
+      (AlgebraicGeometry.isSchemePureRelative_of_isPullback_of_isAffine_over_field a b q p h)
   exact ⟨W, hW, fun T => ⟨e.homEquiv⟩⟩
 
 end Stacks.Flatness

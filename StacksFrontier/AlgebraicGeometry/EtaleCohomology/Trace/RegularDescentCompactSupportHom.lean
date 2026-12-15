@@ -68,9 +68,9 @@ lemma epi_homSheafPrecomp_of_coefficientMate {S T : Scheme.{u}} (uf : S.Etale �
 section RegularDescent
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} {f : X ⟶ Spec (.of k)}
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   {ℓ : ℕ} [Fact ℓ.Prime] {n : ℕ} [NeZero n] {H : Type} [Group H] [Finite H]
-  (G : EtaleGaloisCovering X H)
+  (G : AlgebraicGeometry.EtaleGaloisCovering X H)
 
 omit [NeZero n] in
 /-- **`(j_! D(A[H]))|_{X̄_k̄}` is locally injective**: `Hom(N₂, -) → Hom(N₁, -)` is an epimorphism
@@ -90,7 +90,7 @@ theorem epi_homSheafPrecomp_fieldBaseChange_extensionByZero_regularDescentSheaf
   have : Finite R := Module.finite_of_finite (ZMod (ℓ ^ n))
   have : IsNoetherianRing R := isNoetherian_of_finite R R
   let D := G.regularDescentSheaf (A := ZMod (ℓ ^ n))
-  have hj := epi_homSheafPrecomp_of_coefficientMate (Scheme.Etale.smallEtaleCompose j.immersion)
+  have hj := epi_homSheafPrecomp_of_coefficientMate (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j.immersion)
     (etaleModuleExtensionByZeroAdj.{u, 0} R j.immersion)
     (etaleModuleExtensionByZeroAdj.{u, 0} (ZMod (ℓ ^ n)) j.immersion) v D
     (G.epi_etaleModuleHomPrecomp_regularDescentSheaf v)

@@ -38,15 +38,17 @@ base.
 * [Stacks Project, Tag 0AQM](https://stacks.math.columbia.edu/tag/0AQM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (V S : Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (V S : AlgebraicGeometry.Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
   (g : B.obj hV ‚ü∂ B.obj hS)
 
 attribute [local instance] bigFppfOver_subcanonical
@@ -225,3 +227,4 @@ theorem isRigEtale_of_smallerBaseSheafFunctor {G G' : FppfSheaf B V hV} (f : G ‚
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

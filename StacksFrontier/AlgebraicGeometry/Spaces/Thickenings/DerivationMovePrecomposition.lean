@@ -42,16 +42,18 @@ at variables
 * [Stacks Project, Tag 061C](https://stacks.math.columbia.edu/tag/061C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X₂ X W T : AlgebraicSpaces B S hS} (Z₂ : ClosedSubspaces B S hS X₂.obj)
   (Z : ClosedSubspaces B S hS X.obj) (W₀ : ClosedSubspaces B S hS W.obj) (h' : X₂ ⟶ X)
   (h : (⟨Z₂.val.toFunctor, Z₂.property.1⟩ : AlgebraicSpaces B S hS) ⟶
@@ -282,3 +284,4 @@ end Move
 end AlgebraicGeometry.Space
 
 end
+end Stacks

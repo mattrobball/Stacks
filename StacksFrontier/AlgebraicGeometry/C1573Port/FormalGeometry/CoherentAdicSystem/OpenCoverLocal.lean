@@ -29,7 +29,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -44,7 +44,7 @@ theorem C1573.isCoherentAdicSystem_of_restrict {X : Scheme.{u}} [IsLocallyNoethe
     (h : ∀ i, IsCoherentAdicSystem (J.comap (U i).ι)
       (F ⋙ Scheme.Modules.restrictFunctor (U i).ι)) :
     IsCoherentAdicSystem J F := by
-  have hcoh : ∀ n, _root_.SheafOfModules.IsCoherent.{u} (F.obj (op n)) := fun n =>
+  have hcoh : ∀ n, Root.SheafOfModules.IsCoherent.{u} (F.obj (op n)) := fun n =>
     AlgebraicGeometry.Modules.isCoherent_of_restrict (F.obj (op n)) U hU fun i => (h i).1 n
   have hann : ∀ n, idealPowerMultiple J (n + 1) (F.obj (op n)) = ⊥ := fun n =>
     idealPowerMultiple_eq_bot_of_restrict J (n + 1) (F.obj (op n)) U hU fun i => (h i).2.1 n

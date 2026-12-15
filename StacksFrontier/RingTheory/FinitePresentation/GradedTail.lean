@@ -34,6 +34,7 @@ Two pieces of commutative algebra used by steps (a)–(i) of the proof of [Stack
 * [Stacks Project, Tag 00F4](https://stacks.math.columbia.edu/tag/00F4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open DirectSum TensorProduct
@@ -314,3 +315,4 @@ end BaseChange
 end GradedTailFinitePresentation
 
 end
+end Stacks

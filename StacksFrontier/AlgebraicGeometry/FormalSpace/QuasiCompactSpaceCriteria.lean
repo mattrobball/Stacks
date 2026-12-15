@@ -121,15 +121,17 @@ since the sheaves carrying formal algebraic spaces take values in `Type (u + 1)`
 * [Stacks Project, Tag 0GB8](https://stacks.math.columbia.edu/tag/0GB8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Condition (2) of Stacks 0AJ9 -/
 
@@ -148,7 +150,7 @@ abbrev HasFiniteFormalAtlas (X : FppfSheaf B S hS) : Prop :=
       (∀ i, ∃ hfi : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (f i).hom,
         Space.HasPropertyULift.{u + 1} B S hS
           (fun _ _ g ↦ Space.IsEtaleULift.{u + 1} B S hS g.hom) (f i).hom hfi) ∧
-      Sheaf.IsLocallySurjective (Sigma.desc f)
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc f)
 
 /-- A sheaf with a finite formal atlas is a formal algebraic space over `S`: forgetting the
 finiteness of the index type leaves exactly the data of Definition 0AIM. -/
@@ -179,7 +181,7 @@ abbrev ReductionsOfEtaleSurjectionsEtaleSurjective : Prop :=
         (fun _ _ k ↦ Space.IsEtaleULift.{u + 1} B S hS k.hom) c.hom hc) →
     Sheaf.IsLocallySurjective c → g ≫ iZ = iY ≫ c →
     Space.HasSchemePropertyULift.{u + 1} B S hS
-        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u}) g.hom ∧
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) g.hom ∧
       Space.IsEtaleULift.{u + 1} B S hS g.hom
 
 /-- The assertion that a coproduct of finitely many affine formal algebraic spaces over `S` is
@@ -209,9 +211,9 @@ abbrev CoproductsRepresentableEtale : Prop :=
     (∀ i, ∃ hgi : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (g i).hom,
       Space.HasPropertyULift.{u + 1} B S hS
         (fun _ _ k ↦ Space.IsEtaleULift.{u + 1} B S hS k.hom) (g i).hom hgi) →
-    ∃ hg : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (Sigma.desc g).hom,
+    ∃ hg : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (Limits.Sigma.desc g).hom,
       Space.HasPropertyULift.{u + 1} B S hS
-        (fun _ _ k ↦ Space.IsEtaleULift.{u + 1} B S hS k.hom) (Sigma.desc g).hom hg
+        (fun _ _ k ↦ Space.IsEtaleULift.{u + 1} B S hS k.hom) (Limits.Sigma.desc g).hom hg
 
 /-! ### The implication (3) ⇒ (2) -/
 
@@ -228,7 +230,7 @@ theorem IsQuasiCompactSpace.hasFiniteFormalAtlas {X : FppfSheaf B S hS}
     fun _ ↦ hetale, ?_⟩
   have hc : Epi c := (Sheaf.isLocallySurjective_iff_epi c).mp hsurjective
   have hcomp : Epi (Sigma.ι (fun _ : PUnit.{u + 2} ↦ Z) PUnit.unit ≫
-      Sigma.desc (fun _ : PUnit.{u + 2} ↦ c)) := by
+      Limits.Sigma.desc (fun _ : PUnit.{u + 2} ↦ c)) := by
     rw [Sigma.ι_comp_desc]
     exact hc
   exact (Sheaf.isLocallySurjective_iff_epi _).mpr
@@ -246,7 +248,7 @@ theorem HasFiniteFormalAtlas.isQuasiCompactSpace
     IsQuasiCompactSpace B S hS X := by
   let _ : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   obtain ⟨hset, I, Xi, f, hfinite, haffine, hetale, hsurjective⟩ := h
-  exact ⟨hset, ∐ Xi, Sigma.desc f, finiteCoproductsAffineFormal B S hS I Xi hfinite haffine,
+  exact ⟨hset, ∐ Xi, Limits.Sigma.desc f, finiteCoproductsAffineFormal B S hS I Xi hfinite haffine,
     hCoproductEtale I Xi X f hfinite hetale, hsurjective⟩
 
 /-! ### The implication (3) ⇒ (1) -/
@@ -316,3 +318,4 @@ the two hypotheses standing for the steps of the omitted proof of Stacks 0AJ9"
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

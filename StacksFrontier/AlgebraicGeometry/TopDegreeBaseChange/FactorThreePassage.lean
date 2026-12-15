@@ -73,18 +73,18 @@ by a route that does not use this file, and [Stacks, Tag 0D5W] carries its own w
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction (opensMap)
+open _root_.Stacks.RingedSpaceModuleAdjunction (opensMap)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward)
 open Stacks.Cohomology.DerivedSectionsLeray (lerayComparison isIso_lerayComparison
   derivedPreimageSections derivedSectionsOverOpen derivedPreimageSectionsCompModel
   derivedPreimageSectionsCompIso)
 open Stacks.EdgeCompat (preimageRestrictScalars preimageSectionsModelComparison)
-open StacksDraft.DerivedCategoryHomology
+open _root_.Stacks.StacksDraft.DerivedCategoryHomology
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
-attribute [local instance] RingedSpaceModuleAdjunction.preservesLimits_modulePushforward
+attribute [local instance] Stacks.RingedSpaceModuleAdjunction.preservesLimits_modulePushforward
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
 namespace Stacks.AlgebraicGeometry.TopDegreeBaseChange

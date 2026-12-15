@@ -68,27 +68,27 @@ end Stacks.ConstantSheaf
 
 namespace AlgebraicGeometry
 
-attribute [local instance] SmallEtale.isRightAdjointPushforward_moduleCat
-  SmallEtale.hasWeakSheafifyOver_moduleCat
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_moduleCat
+  Stacks.AlgebraicGeometry.SmallEtale.hasWeakSheafifyOver_moduleCat
 
-variable (B : BigEtaleSite.{u}) (n : ℕ) [NeZero n]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (n : ℕ) [NeZero n]
 
 /-- **The underlying abelian sheaf of a constructible sheaf of `ℤ/nℤ`-modules is constructible**
 ([Stacks, Tag 03RW], parts (3) and (2)), on the small étale site of Tag 021B, for `n > 0`. -/
-theorem isConstructibleAbelianSheaf_of_isConstructibleModuleSheaf_zmod (X : B.Scheme)
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} (ZMod n)))
-    (hF : IsConstructibleModuleSheaf B X (ZMod n) F) :
-    haveI := SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, r} B
-    haveI := SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, r} B
-    IsConstructibleAbelianSheaf B X
+theorem _root_.Stacks.AlgebraicGeometry.isConstructibleAbelianSheaf_of_isConstructibleModuleSheaf_zmod (X : B.Scheme)
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} (ZMod n)))
+    (hF : Stacks.AlgebraicGeometry.IsConstructibleModuleSheaf B X (ZMod n) F) :
+    haveI := Stacks.AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, r} B
+    haveI := Stacks.AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, r} B
+    Stacks.AlgebraicGeometry.IsConstructibleAbelianSheaf B X
       ((sheafCompose _
         (forget₂ (ModuleCat.{max (u + 1) r} (ZMod n)) AddCommGrpCat.{max (u + 1) r})).obj F) := by
-  have := SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, r} B
-  have := SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, r} B
+  have := Stacks.AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, r} B
+  have := Stacks.AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, r} B
   intro U
   obtain ⟨s, hs⟩ := hF U
   exact ⟨s, fun i ↦ Stacks.ConstantSheaf.IsFiniteLocallyConstant.of_iso _
-    (smallEtaleZModPullbackForgetIso B n (s.inclusion i) F).symm
+    (Stacks.AlgebraicGeometry.smallEtaleZModPullbackForgetIso B n (s.inclusion i) F).symm
     (Stacks.ConstantSheaf.isFiniteLocallyConstant_forget_of_isFiniteTypeLocallyConstant.{
       max (u + 1) r} _ n _ (hs i))⟩
 

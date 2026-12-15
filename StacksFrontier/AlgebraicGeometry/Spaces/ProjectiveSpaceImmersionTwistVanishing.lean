@@ -47,13 +47,14 @@ composite of `D` with the projection.
 * [Stacks Project, Tag 071Z](https://stacks.math.columbia.edu/tag/071Z)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Ample Stacks.RelativeVeryAmple Stacks.AmpleProjectiveImmersion
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -61,14 +62,15 @@ attribute [local instance 10000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry.Space.ProjectiveSpaceImmersion
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {n : ℕ}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {n : ℕ}
   {hP : B.Contains (projectiveSpaceOver n S)} {X : AlgebraicSpaces B S hS} {Z : BigFppfOver B S hS}
 
 /-- The twist `ℒ = k^* 𝒪_{P^n_S}(1)` on the scheme underlying `Z`. -/
 def schemeTwist (k : Z ⟶ projectiveSpaceSiteObj B S hS n hP) :
     ((BigFppfOver.toScheme B S hS).obj Z).Modules :=
-  (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map k)).obj
+  (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map k)).obj
     (projectiveSpaceTwistingSheaf n S)
 
 /-- The twist `schemeTwist k` is an invertible module. -/
@@ -86,11 +88,11 @@ def twistPow (k : Z ⟶ projectiveSpaceSiteObj B S hS n hP) (d : ℕ) :
 
 /-- The pullback of the twist along a morphism `π : W ⟶ Z` of schemes, in the spelling of
 Stacks 02O1 on `W`. -/
-def pullbackTwistPowIso (k : Z ⟶ projectiveSpaceSiteObj B S hS n hP) {W : Scheme.{u}}
+def pullbackTwistPowIso (k : Z ⟶ projectiveSpaceSiteObj B S hS n hP) {W : AlgebraicGeometry.Scheme.{u}}
     (π : W ⟶ (BigFppfOver.toScheme B S hS).obj Z) (d : ℕ) :
-    (Scheme.Modules.pullback π).obj (twistPow k d) ≅
+    (AlgebraicGeometry.Scheme.Modules.pullback π).obj (twistPow k d) ≅
       Stacks.RelativeVeryAmple.tensorModules W (unitModule W)
-        (tensorPowModule W ((Scheme.Modules.pullback π).obj (schemeTwist k)) (d : ℤ)) :=
+        (tensorPowModule W ((AlgebraicGeometry.Scheme.Modules.pullback π).obj (schemeTwist k)) (d : ℤ)) :=
   pullbackTensorModulesIso π _ _ ≪≫
     tensorModulesMapIso W (Stacks.RelativeAmple.pullbackUnitModuleIso π)
       (pullbackTensorPowModuleIso π (schemeTwist k) d)
@@ -101,14 +103,14 @@ scheme, the base change `ψ_V : W ⟶ V` of `q` is H-projective, and the pullbac
 theorem exists_chart_isRelativelyAmple
     (D : ProjectiveSpaceImmersion B S hS n hP ⟨yoneda.obj Z, isAlgebraicSpace_yoneda B S hS Z⟩ X)
     (k : Z ⟶ projectiveSpaceSiteObj B S hS n hP) (hk : (D.imm ≫ D.coord).hom = yoneda.map k)
-    (V : SmallEtale B S hS X.obj) [IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)] :
+    (V : SmallEtale B S hS X.obj) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)] :
     ∃ π : D.relativelyRepresentable_hom.pullback V.obj.hom ⟶ Z,
       yoneda.map π = D.relativelyRepresentable_hom.fst V.obj.hom ∧
       IsProjectiveMorphism
         ((BigFppfOver.toScheme B S hS).map (D.relativelyRepresentable_hom.snd V.obj.hom)) ∧
       Stacks.RelativeAmple.IsRelativelyAmple
         ((BigFppfOver.toScheme B S hS).map (D.relativelyRepresentable_hom.snd V.obj.hom))
-        ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map π)).obj (schemeTwist k)) := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map π)).obj (schemeTwist k)) := by
   obtain ⟨π, ι, hπ, hι, hι1, hι2⟩ := exists_chart_isClosedImmersion D k hk V
   let T := BigFppfOver.toScheme B S hS
   let V₀ := T.obj V.obj.left
@@ -117,23 +119,23 @@ theorem exists_chart_isRelativelyAmple
   have hprop := isProper_of_isProjectiveMorphism _ hproj
   refine ⟨π, hπ, hproj, ?_⟩
   -- `π^* ℒ ≅ ι^* 𝒪_{P^n_V}(1)`
-  let E : (Scheme.Modules.pullback (projectiveSpaceOverMap n V.obj.left.hom.hom)).obj
+  let E : (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n V.obj.left.hom.hom)).obj
       (projectiveSpaceTwistingSheaf n S) ≅ projectiveSpaceTwistingSheaf n V₀ :=
-    (Scheme.Modules.pullbackComp (projectiveSpaceOverMap n V.obj.left.hom.hom)
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp (projectiveSpaceOverMap n V.obj.left.hom.hom)
         (projectiveSpaceOver.toIntegralAtUniverse n S)).app _ ≪≫
-      (Scheme.Modules.pullbackCongr (projectiveSpaceOverMap_snd n V.obj.left.hom.hom)).app _
-  let e : (Scheme.Modules.pullback (T.map π)).obj (schemeTwist k) ≅
-      (Scheme.Modules.pullback ι).obj (projectiveSpaceTwistingSheaf n V₀) :=
-    (Scheme.Modules.pullbackComp (T.map π) (T.map k)).app _ ≪≫
-      (Scheme.Modules.pullbackCongr hι2.symm).app _ ≪≫
-      ((Scheme.Modules.pullbackComp ι (projectiveSpaceOverMap n V.obj.left.hom.hom)).app _).symm ≪≫
-      (Scheme.Modules.pullback ι).mapIso E
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr (projectiveSpaceOverMap_snd n V.obj.left.hom.hom)).app _
+  let e : (AlgebraicGeometry.Scheme.Modules.pullback (T.map π)).obj (schemeTwist k) ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback ι).obj (projectiveSpaceTwistingSheaf n V₀) :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp (T.map π) (T.map k)).app _ ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr hι2.symm).app _ ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp ι (projectiveSpaceOverMap n V.obj.left.hom.hom)).app _).symm ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullback ι).mapIso E
   exact Stacks.ProjectiveSpace.isRelativelyAmple_of_exists_hasImmersionTwistOver _ _
     inferInstance ⟨1, le_rfl, n, ι, inferInstance, hι1, ⟨tensorPowModuleOneIso _ _ ≪≫ e⟩⟩
 
 /-- A faithful functor between preadditive categories preserving zero morphisms reflects zero
 objects. -/
-theorem _root_.CategoryTheory.Functor.isZero_of_isZero_obj_of_faithful_of_preservesZeroMorphisms
+theorem _root_.Stacks.CategoryTheory.Functor.isZero_of_isZero_obj_of_faithful_of_preservesZeroMorphisms
     {C D : Type*} [Category C] [Category D] [Preadditive C] [Preadditive D] [HasZeroObject C]
     (F : C ⥤ D) [F.Faithful] [F.PreservesZeroMorphisms] {A : C} (h : IsZero (F.obj A)) :
     IsZero A :=
@@ -154,7 +156,7 @@ theorem exists_isZero_rightDerived_twistPow
     (D : ProjectiveSpaceImmersion B S hS n hP ⟨yoneda.obj Z, isAlgebraicSpace_yoneda B S hS Z⟩ X)
     (k : Z ⟶ projectiveSpaceSiteObj B S hS n hP) (hk : (D.imm ≫ D.coord).hom = yoneda.map k)
     (hX : IsQuasiCompactSpace B S hS X.obj)
-    (hXN : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V)) :
+    (hXN : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V)) :
     have := hasInjectiveResolutions_modules B S hS (yoneda.obj Z) (isAlgebraicSpace_yoneda B S hS Z)
     have := modulePushforward_additive B S hS D.hom
     ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d → ∀ j : ℕ, 0 < j →
@@ -167,17 +169,17 @@ theorem exists_isZero_rightDerived_twistPow
   obtain ⟨U, f, hU, hsurj, het⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS X.obj X.property).1 hX
   let V : SmallEtale B S hS X.obj := ⟨CostructuredArrow.mk f, isEtaleChart_of_isEtale B S hS f het⟩
-  have : IsAffine (T.obj V.obj.left) := hU
-  have : IsLocallyNoetherian (T.obj V.obj.left) :=
-    (exists_atlas_iff_forall_etale B S hS X.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T)
+  have : AlgebraicGeometry.IsAffine (T.obj V.obj.left) := hU
+  have : AlgebraicGeometry.IsLocallyNoetherian (T.obj V.obj.left) :=
+    (exists_atlas_iff_forall_etale B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T)
       X.property).1 hXN U f (presheaf_etale_of_isEtale B S hS het)
   have : _root_.AlgebraicGeometry.IsNoetherian (T.obj V.obj.left) := ⟨⟩
   obtain ⟨π, hπ, hproj, hample⟩ := exists_chart_isRelativelyAmple D k hk V
   let ψ := hq.snd V.obj.hom
   have hψp : _root_.AlgebraicGeometry.IsProper (T.map ψ) := isProper_of_isProjectiveMorphism _ hproj
-  have : IsLocallyNoetherian (T.obj (hq.pullback V.obj.hom)) :=
-    LocallyOfFiniteType.isLocallyNoetherian (T.map ψ)
-  have : (unitModule (T.obj (hq.pullback V.obj.hom))).IsCoherent :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (T.obj (hq.pullback V.obj.hom)) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (T.map ψ)
+  have : (Root.SheafOfModules.IsCoherent (unitModule (T.obj (hq.pullback V.obj.hom)))) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent _
   open Stacks.AlgebraicGeometry in
   obtain ⟨d₀, hd₀⟩ :=
@@ -204,13 +206,13 @@ theorem exists_isZero_rightDerived_twistPow
       rw [hπ]
       exact hq.isPullback V.obj.hom
   -- the restriction of `(𝒪_Z ⊗ ℒ^{⊗ d})^a` to the chart is `(𝒪_W ⊗ (π^*ℒ)^{⊗ d})^a`
-  let L' := (Scheme.Modules.pullback (T.map π)).obj (schemeTwist k)
+  let L' := (AlgebraicGeometry.Scheme.Modules.pullback (T.map π)).obj (schemeTwist k)
   let FW := Stacks.RelativeVeryAmple.tensorModules (T.obj W) (unitModule (T.obj W))
     (tensorPowModule (T.obj W) L' (d : ℤ))
   have hpow : AlgebraicGeometry.SheafOfModules.IsInvertible (T.obj W).presheaf
       (T.obj W).ringCatSheaf.property (tensorPowModule (T.obj W) L' (d : ℤ)) :=
     isInvertibleModule_tensorPowModule (T.obj W) L' (d : ℤ)
-  have hFWcoh : FW.IsCoherent :=
+  have hFWcoh : (Root.SheafOfModules.IsCoherent FW) :=
     AlgebraicGeometry.SheafOfModules.isCoherent_tensorSheaf_of_isInvertible (T.obj W)
       (unitModule (T.obj W)) (tensorPowModule (T.obj W) L' (d : ℤ))
   have hz : IsZero (((modulePushforward B S hS (representedSpaceMap B S hS ψ)).rightDerived j).obj
@@ -250,8 +252,8 @@ is the direct image along the base change `h_{ψ_V}` of the restriction `(π^*(�
 theorem isCoherent_modulePushforward_twistPow
     (D : ProjectiveSpaceImmersion B S hS n hP ⟨yoneda.obj Z, isAlgebraicSpace_yoneda B S hS Z⟩ X)
     (k : Z ⟶ projectiveSpaceSiteObj B S hS n hP) (hk : (D.imm ≫ D.coord).hom = yoneda.map k)
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj Z)]
-    (hXN : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj Z)]
+    (hXN : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V))
     (hqc : IsQuasiCompact B S hS D.hom.hom) (hqs : IsQuasiSeparated B S hS D.hom.hom) (d : ℕ) :
     IsCoherent B S hS X.obj X.property ((modulePushforward B S hS D.hom).obj
       ((representedAssociatedModule B S hS Z (isAlgebraicSpace_yoneda B S hS Z)).obj
@@ -261,22 +263,22 @@ theorem isCoherent_modulePushforward_twistPow
   have hpowZ : AlgebraicGeometry.SheafOfModules.IsInvertible (T.obj Z).presheaf
       (T.obj Z).ringCatSheaf.property (tensorPowModule (T.obj Z) (schemeTwist k) (d : ℤ)) :=
     isInvertibleModule_tensorPowModule (T.obj Z) (schemeTwist k) (d : ℤ)
-  have hMcoh : (twistPow k d).IsCoherent :=
+  have hMcoh : (Root.SheafOfModules.IsCoherent (twistPow k d)) :=
     AlgebraicGeometry.SheafOfModules.isCoherent_tensorSheaf_of_isInvertible (T.obj Z)
       (unitModule (T.obj Z)) (tensorPowModule (T.obj Z) (schemeTwist k) (d : ℤ))
   refine isCoherent_of_forall_affine_chart B S hS X hXN _
     (isQuasicoherentOnSite_modulePushforward_of_qcqs B S hS D.hom hqc hqs _
       (isQuasicoherentOnSite_representedAssociatedModule B S hS Z _ _
         (GroupoidScheme.isQuasicoherent_of_isCoherent _ hMcoh))) fun V hV ↦ ?_
-  have : IsAffine (T.obj V.obj.left) := hV
-  have : IsLocallyNoetherian (T.obj V.obj.left) :=
-    (exists_atlas_iff_forall_etale B S hS X.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T)
+  have : AlgebraicGeometry.IsAffine (T.obj V.obj.left) := hV
+  have : AlgebraicGeometry.IsLocallyNoetherian (T.obj V.obj.left) :=
+    (exists_atlas_iff_forall_etale B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T)
       X.property).1 hXN V.obj.left V.obj.hom V.property
   obtain ⟨π, hπ, hproj, -⟩ := exists_chart_isRelativelyAmple D k hk V
   let ψ := hq.snd V.obj.hom
   have hψp : _root_.AlgebraicGeometry.IsProper (T.map ψ) := isProper_of_isProjectiveMorphism _ hproj
   let W := hq.pullback V.obj.hom
-  have : IsLocallyNoetherian (T.obj W) := LocallyOfFiniteType.isLocallyNoetherian (T.map ψ)
+  have : AlgebraicGeometry.IsLocallyNoetherian (T.obj W) := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (T.map ψ)
   have := hasInjectiveResolutions_modules B S hS (yoneda.obj W) (isAlgebraicSpace_yoneda B S hS W)
   have := hasInjectiveResolutions_modules B S hS (yoneda.obj Z) (isAlgebraicSpace_yoneda B S hS Z)
   have := modulePushforward_additive B S hS (representedSpaceMap B S hS ψ)
@@ -293,13 +295,13 @@ theorem isCoherent_modulePushforward_twistPow
       exact hq.isPullback V.obj.hom
   have hφ : IsEtale B S hS (representedSpaceMap B S hS π).hom :=
     isEtale_of_isPullback B S hS _ _ _ D.hom sq.flip (isEtale_chartToSpace B S hS X V)
-  let L' := (Scheme.Modules.pullback (T.map π)).obj (schemeTwist k)
+  let L' := (AlgebraicGeometry.Scheme.Modules.pullback (T.map π)).obj (schemeTwist k)
   let FW := Stacks.RelativeVeryAmple.tensorModules (T.obj W) (unitModule (T.obj W))
     (tensorPowModule (T.obj W) L' (d : ℤ))
   have hpow : AlgebraicGeometry.SheafOfModules.IsInvertible (T.obj W).presheaf
       (T.obj W).ringCatSheaf.property (tensorPowModule (T.obj W) L' (d : ℤ)) :=
     isInvertibleModule_tensorPowModule (T.obj W) L' (d : ℤ)
-  have hFWcoh : FW.IsCoherent :=
+  have hFWcoh : (Root.SheafOfModules.IsCoherent FW) :=
     AlgebraicGeometry.SheafOfModules.isCoherent_tensorSheaf_of_isInvertible (T.obj W)
       (unitModule (T.obj W)) (tensorPowModule (T.obj W) L' (d : ℤ))
   have hc := hasCoherentHigherDirectImages_representedSpaceMap B S hS ψ hproj FW hFWcoh 0
@@ -327,3 +329,4 @@ theorem isCoherent_modulePushforward_twistPow
 end AlgebraicGeometry.Space.ProjectiveSpaceImmersion
 
 end
+end Stacks

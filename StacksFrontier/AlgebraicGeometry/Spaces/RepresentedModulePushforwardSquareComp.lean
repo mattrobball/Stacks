@@ -292,17 +292,17 @@ end Stacks.ChartPushforwardSquare
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
+attribute [local instance] Stacks.AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The chart comparison at a factorisation of the composite -/
 
 section Factored
 
-variable {A C D : AlgebraicSpaces B S hS} (h : D ⟶ A) (g : A ⟶ C) (k : D ⟶ C)
+variable {A C D : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (h : D ⟶ A) (g : A ⟶ C) (k : D ⟶ C)
     (hk : h ≫ g = k)
     (hreph : yoneda.relativelyRepresentable h.hom)
     (hrepg : yoneda.relativelyRepresentable g.hom)
@@ -311,38 +311,38 @@ variable {A C D : AlgebraicSpaces B S hS} (h : D ⟶ A) (g : A ⟶ C) (k : D ⟶
 /- The two spellings of the category of `𝒪`-modules are definitionally equal through
 `AlgebraicGeometry.Space.smallEtaleRingedSite`; collapsing them is what lets the two direct
 images be composed.  See the implementation notes. -/
-attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
+attribute [local implicit_reducible] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite
 
 /-- The contraction of the two base-change direct images at a chosen factorisation `h ≫ g = k`
 of the composite.  This is
 `AlgebraicGeometry.Space.smallBaseChangeChartPushforwardCompIso` with the comparison of the
 charts and the compatibility of the structure maps taken at the factorisation. -/
-noncomputable abbrev smallBaseChangeChartPushforwardFactoredCompIso :
-    smallBaseChangeModulePushforward.{u, u} B S hS h hreph ⋙
-        smallBaseChangeModulePushforward.{u, u} B S hS g hrepg ≅
-      smallBaseChangeModulePushforward.{u, u} B S hS k hrepk :=
-  SheafOfModules.pushforwardComp.{u} (smallBaseChangeSharp B S hS g hrepg)
-      (smallBaseChangeSharp B S hS h hreph) ≪≫
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.smallBaseChangeChartPushforwardFactoredCompIso :
+    Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS h hreph ⋙
+        Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS g hrepg ≅
+      Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS k hrepk :=
+  SheafOfModules.pushforwardComp.{u} (Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp B S hS g hrepg)
+      (Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp B S hS h hreph) ≪≫
     SheafOfModules.pushforwardCongr₂.{u} _
-      (smallBaseChangeChartFactoredCompIso B S hS h g k hk hreph hrepg hrepk)
-      (smallBaseChangeSharp_factoredComparisonComp B S hS h g k hk hreph hrepg hrepk)
+      (Stacks.AlgebraicGeometry.Space.smallBaseChangeChartFactoredCompIso B S hS h g k hk hreph hrepg hrepk)
+      (Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp_factoredComparisonComp B S hS h g k hk hreph hrepg hrepk)
 
 /-- **The chart comparison of the direct image of modules is compatible with composition**, at a
 chosen factorisation `h ≫ g = k` of the composite: this is
 `AlgebraicGeometry.Space.modulePushforwardChartIso_comp` transported along the factorisation,
 and the transport is carried by the contraction of the two direct images of Stacks 03LU. -/
-theorem modulePushforwardChartIso_factoredComp :
-    Functor.isoWhiskerRight (modulePushforwardChartIso B S hS h hreph)
-          (modulePushforward B S hS g) ≪≫
-        Functor.isoWhiskerLeft (smallBaseChangeModulePushforward.{u, u} B S hS h hreph)
-          (modulePushforwardChartIso B S hS g hrepg) ≪≫
-        smallBaseChangeChartPushforwardFactoredCompIso B S hS h g k hk hreph hrepg hrepk =
-      (modulePushforwardCompIso B S hS h g ≪≫
-          eqToIso (congrArg (modulePushforward B S hS) hk)) ≪≫
-        modulePushforwardChartIso B S hS k hrepk := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso_factoredComp :
+    Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS h hreph)
+          (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS g) ≪≫
+        Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS h hreph)
+          (Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS g hrepg) ≪≫
+        Stacks.AlgebraicGeometry.Space.smallBaseChangeChartPushforwardFactoredCompIso B S hS h g k hk hreph hrepg hrepk =
+      (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS h g ≪≫
+          eqToIso (congrArg (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS) hk)) ≪≫
+        Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS k hrepk := by
   subst hk
-  exact (modulePushforwardChartIso_comp B S hS h g hreph hrepg hrepk).trans
-    (congrArg (fun z => z ≪≫ modulePushforwardChartIso B S hS (h ≫ g) hrepk)
+  exact (Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso_comp B S hS h g hreph hrepg hrepk).trans
+    (congrArg (fun z => z ≪≫ Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS (h ≫ g) hrepk)
       (Iso.trans_refl _).symm)
 
 end Factored
@@ -351,7 +351,7 @@ end Factored
 
 section Represented
 
-variable {T'' T' T : BigFppfOver B S hS} (h : T'' ⟶ T') (g : T' ⟶ T)
+variable {T'' T' T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (h : T'' ⟶ T') (g : T' ⟶ T)
   (hh : yoneda.relativelyRepresentable (yoneda.map h))
   (hg : yoneda.relativelyRepresentable (yoneda.map g))
   (hhg : yoneda.relativelyRepresentable (yoneda.map (h ≫ g)))
@@ -360,28 +360,28 @@ variable {T'' T' T : BigFppfOver B S hS} (h : T'' ⟶ T') (g : T' ⟶ T)
 morphism underlying `h` is continuous.  `CategoryTheory.Functor.isContinuous_comp` is a lemma and
 not an instance — the intermediate topology cannot be read off the goal — so the composite that
 the pasting of the structural squares runs along has to be supplied by hand. -/
-instance isContinuous_representedSchemeBaseChange_comp :
-    (representedSchemeBaseChange B S hS g ⋙
-        representedSchemeBaseChange B S hS h).IsContinuous
-      (representedSchemeSmallEtaleTopology B S hS T)
-      (representedSchemeSmallEtaleTopology B S hS T'') :=
+instance _root_.Stacks.AlgebraicGeometry.Space.isContinuous_representedSchemeBaseChange_comp :
+    (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS g ⋙
+        Stacks.AlgebraicGeometry.Space.representedSchemeBaseChange B S hS h).IsContinuous
+      (Stacks.AlgebraicGeometry.Space.representedSchemeSmallEtaleTopology B S hS T)
+      (Stacks.AlgebraicGeometry.Space.representedSchemeSmallEtaleTopology B S hS T'') :=
   @Functor.isContinuous_comp _ _ _ _ _ _ _ _ _ _ _
-    (isContinuous_representedSchemeBaseChange B S hS g)
-    (isContinuous_representedSchemeBaseChange B S hS h)
+    (Stacks.AlgebraicGeometry.Space.isContinuous_representedSchemeBaseChange B S hS g)
+    (Stacks.AlgebraicGeometry.Space.isContinuous_representedSchemeBaseChange B S hS h)
 
 /-- Base change of étale scheme charts along the morphism represented by `g` followed by base
 change along the morphism represented by `h` is continuous; as above, the composite has to be
 supplied by hand. -/
-instance isContinuous_representedSmallBaseChange_comp :
-    (smallBaseChange B S hS (representedSpaceMap B S hS g) hg ⋙
-        smallBaseChange B S hS (representedSpaceMap B S hS h) hh).IsContinuous
-      (SmallEtale.topology B S hS (yoneda.obj T))
-      (SmallEtale.topology B S hS (yoneda.obj T'')) :=
+instance _root_.Stacks.AlgebraicGeometry.Space.isContinuous_representedSmallBaseChange_comp :
+    (Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) hg ⋙
+        Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS h) hh).IsContinuous
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj T))
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj T'')) :=
   @Functor.isContinuous_comp _ _ _ _ _ _ _ _ _ _ _
-    (isContinuous_representedSmallBaseChange B S hS g hg)
-    (isContinuous_representedSmallBaseChange B S hS h hh)
+    (Stacks.AlgebraicGeometry.Space.isContinuous_representedSmallBaseChange B S hS g hg)
+    (Stacks.AlgebraicGeometry.Space.isContinuous_representedSmallBaseChange B S hS h hh)
 
-attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
+attribute [local implicit_reducible] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite
 
 /-- **The square of direct images of a representable morphism with the chart comparison
 removed.**  The three structural factors of
@@ -389,55 +389,55 @@ removed.**  The three structural factors of
 change of schemes read on the small étale site of `yoneda.obj T` is the direct image along base
 change of charts read there, by
 `AlgebraicGeometry.Space.representedStructureMapRing_square`. -/
-noncomputable abbrev representedModuleStructuralSquareIso :
-    SheafOfModules.pushforward.{u} (representedSchemeStructureMapRing B S hS g) ⋙
-        SheafOfModules.pushforward.{u} (representedEquivSharp B S hS T) ≅
-      SheafOfModules.pushforward.{u} (representedEquivSharp B S hS T') ⋙
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.representedModuleStructuralSquareIso :
+    SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS g) ⋙
+        SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.representedEquivSharp B S hS T) ≅
+      SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.representedEquivSharp B S hS T') ⋙
         SheafOfModules.pushforward.{u}
-          (smallBaseChangeSharp B S hS (representedSpaceMap B S hS g) hg) :=
-  Stacks.ChartPushforwardSquare.squareIso (representedEquivSharp B S hS T)
-    (representedSchemeStructureMapRing B S hS g)
-    (smallBaseChangeSharp B S hS (representedSpaceMap B S hS g) hg)
-    (representedEquivSharp B S hS T')
-    (representedSmallEtaleBaseChangeIso B S hS g hg)
-    (representedStructureMapRing_square B S hS g hg)
+          (Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) hg) :=
+  Stacks.ChartPushforwardSquare.squareIso (Stacks.AlgebraicGeometry.Space.representedEquivSharp B S hS T)
+    (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS g)
+    (Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) hg)
+    (Stacks.AlgebraicGeometry.Space.representedEquivSharp B S hS T')
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso B S hS g hg)
+    (Stacks.AlgebraicGeometry.Space.representedStructureMapRing_square B S hS g hg)
 
 /-- **The square of direct images is its structural part followed by the chart comparison.**
 This is the definition of `AlgebraicGeometry.Space.representedModulePushforwardSquareIso`,
 reassociated so that the three structural factors are grouped. -/
-theorem representedModulePushforwardSquareIso_eq :
-    representedModulePushforwardSquareIso B S hS g hg =
-      representedModuleStructuralSquareIso B S hS g hg ≪≫
-        Functor.isoWhiskerLeft ((representedSmallEtaleModuleEquivalence B S hS T').functor)
-          (modulePushforwardChartIso B S hS (representedSpaceMap B S hS g) hg).symm :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedModulePushforwardSquareIso_eq :
+    Stacks.AlgebraicGeometry.Space.representedModulePushforwardSquareIso B S hS g hg =
+      Stacks.AlgebraicGeometry.Space.representedModuleStructuralSquareIso B S hS g hg ≪≫
+        Functor.isoWhiskerLeft ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS T').functor)
+          (Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) hg).symm :=
   ((Iso.trans_assoc _ _ _).trans
-    (congrArg (fun z => SheafOfModules.pushforwardComp.{u} (representedEquivSharp B S hS T)
-        (representedSchemeStructureMapRing B S hS g) ≪≫ z)
+    (congrArg (fun z => SheafOfModules.pushforwardComp.{u} (Stacks.AlgebraicGeometry.Space.representedEquivSharp B S hS T)
+        (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS g) ≪≫ z)
       (Iso.trans_assoc _ _ _))).symm
 
 /-- The contraction of the two direct images of Stacks 03LU along the represented morphisms, at
 the morphism represented by the composite.  The transport is
 `AlgebraicGeometry.Space.representedSpaceMap_comp`. -/
-noncomputable abbrev representedModulePushforwardCompIso :
-    modulePushforward B S hS (representedSpaceMap B S hS h) ⋙
-        modulePushforward B S hS (representedSpaceMap B S hS g) ≅
-      modulePushforward B S hS (representedSpaceMap B S hS (h ≫ g)) :=
-  modulePushforwardCompIso B S hS (representedSpaceMap B S hS h)
-      (representedSpaceMap B S hS g) ≪≫
-    eqToIso (congrArg (modulePushforward B S hS) (representedSpaceMap_comp B S hS h g))
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.representedModulePushforwardCompIso :
+    Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS h) ⋙
+        Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) ≅
+      Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS (h ≫ g)) :=
+  Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS h)
+      (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) ≪≫
+    eqToIso (congrArg (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS) (Stacks.AlgebraicGeometry.Space.representedSpaceMap_comp B S hS h g))
 
 /-- The contraction of the two direct images along base change of schemes: Mathlib's contraction
 of an iterated direct image, followed by the reindexing
 `AlgebraicGeometry.SmallEtale.smallEtalePushforwardCompIso` of the two successive base changes
 with the base change along the composite. -/
-noncomputable abbrev representedSchemeModulePushforwardCompIso :
-    SheafOfModules.pushforward.{u} (representedSchemeStructureMapRing B S hS h) ⋙
-        SheafOfModules.pushforward.{u} (representedSchemeStructureMapRing B S hS g) ≅
-      SheafOfModules.pushforward.{u} (representedSchemeStructureMapRing B S hS (h ≫ g)) :=
-  SheafOfModules.pushforwardComp.{u} (representedSchemeStructureMapRing B S hS g)
-      (representedSchemeStructureMapRing B S hS h) ≪≫
-    (_root_.AlgebraicGeometry.SmallEtale.smallEtalePushforwardCompIso
-      (associatedBigEtaleSite B) h.left g.left).symm
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.representedSchemeModulePushforwardCompIso :
+    SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS h) ⋙
+        SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS g) ≅
+      SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS (h ≫ g)) :=
+  SheafOfModules.pushforwardComp.{u} (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS g)
+      (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS h) ≪≫
+    (Stacks.AlgebraicGeometry.SmallEtale.smallEtalePushforwardCompIso
+      (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) h.left g.left).symm
 
 /-! ### The pasting coherence -/
 
@@ -448,52 +448,52 @@ images along base change of schemes and then taking the structural square of `h 
 This is `Stacks.ChartPushforwardSquare.pastedSquare_eq` at the represented site; the identity of
 the comparison arrows it asks for is
 `AlgebraicGeometry.Space.representedSmallEtaleBaseChange_comp_component`. -/
-theorem representedModuleStructuralSquareIso_comp :
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedModuleStructuralSquareIso_comp :
     Functor.isoWhiskerLeft
-          (SheafOfModules.pushforward.{u} (representedSchemeStructureMapRing B S hS h))
-          (representedModuleStructuralSquareIso B S hS g hg) ≪≫
-        Functor.isoWhiskerRight (representedModuleStructuralSquareIso B S hS h hh)
-          (smallBaseChangeModulePushforward.{u, u} B S hS
-            (representedSpaceMap B S hS g) hg) ≪≫
+          (SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS h))
+          (Stacks.AlgebraicGeometry.Space.representedModuleStructuralSquareIso B S hS g hg) ≪≫
+        Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Space.representedModuleStructuralSquareIso B S hS h hh)
+          (Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward.{u, u} B S hS
+            (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) hg) ≪≫
         Functor.isoWhiskerLeft
-          (SheafOfModules.pushforward.{u} (representedEquivSharp B S hS T''))
-          (smallBaseChangeChartPushforwardFactoredCompIso B S hS
-            (representedSpaceMap B S hS h) (representedSpaceMap B S hS g)
-            (representedSpaceMap B S hS (h ≫ g)) (representedSpaceMap_comp B S hS h g)
+          (SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.representedEquivSharp B S hS T''))
+          (Stacks.AlgebraicGeometry.Space.smallBaseChangeChartPushforwardFactoredCompIso B S hS
+            (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS h) (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)
+            (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS (h ≫ g)) (Stacks.AlgebraicGeometry.Space.representedSpaceMap_comp B S hS h g)
             hh hg hhg) =
-      Functor.isoWhiskerRight (representedSchemeModulePushforwardCompIso B S hS h g)
-          (SheafOfModules.pushforward.{u} (representedEquivSharp B S hS T)) ≪≫
-        representedModuleStructuralSquareIso B S hS (h ≫ g) hhg :=
-  Stacks.ChartPushforwardSquare.pastedSquare_eq (representedEquivSharp B S hS T)
-    (representedEquivSharp B S hS T') (representedEquivSharp B S hS T'')
-    (representedSchemeStructureMapRing B S hS g) (representedSchemeStructureMapRing B S hS h)
-    (representedSchemeStructureMapRing B S hS (h ≫ g))
-    (smallBaseChangeSharp B S hS (representedSpaceMap B S hS g) hg)
-    (smallBaseChangeSharp B S hS (representedSpaceMap B S hS h) hh)
-    (smallBaseChangeSharp B S hS (representedSpaceMap B S hS (h ≫ g)) hhg)
-    (representedSmallEtaleBaseChangeIso B S hS g hg)
-    (representedSmallEtaleBaseChangeIso B S hS h hh)
-    (representedSmallEtaleBaseChangeIso B S hS (h ≫ g) hhg)
-    (smallBaseChangeChartFactoredCompIso B S hS (representedSpaceMap B S hS h)
-      (representedSpaceMap B S hS g) (representedSpaceMap B S hS (h ≫ g))
-      (representedSpaceMap_comp B S hS h g) hh hg hhg)
-    (_root_.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso (associatedBigEtaleSite B)
+      Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Space.representedSchemeModulePushforwardCompIso B S hS h g)
+          (SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.representedEquivSharp B S hS T)) ≪≫
+        Stacks.AlgebraicGeometry.Space.representedModuleStructuralSquareIso B S hS (h ≫ g) hhg :=
+  Stacks.ChartPushforwardSquare.pastedSquare_eq (Stacks.AlgebraicGeometry.Space.representedEquivSharp B S hS T)
+    (Stacks.AlgebraicGeometry.Space.representedEquivSharp B S hS T') (Stacks.AlgebraicGeometry.Space.representedEquivSharp B S hS T'')
+    (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS g) (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS h)
+    (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS (h ≫ g))
+    (Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) hg)
+    (Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS h) hh)
+    (Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS (h ≫ g)) hhg)
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso B S hS g hg)
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso B S hS h hh)
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso B S hS (h ≫ g) hhg)
+    (Stacks.AlgebraicGeometry.Space.smallBaseChangeChartFactoredCompIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS h)
+      (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS (h ≫ g))
+      (Stacks.AlgebraicGeometry.Space.representedSpaceMap_comp B S hS h g) hh hg hhg)
+    (Stacks.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
       T''.left T'.left T.left h.left g.left (h ≫ g).left rfl)
-    (representedStructureMapRing_square B S hS g hg)
-    (representedStructureMapRing_square B S hS h hh)
-    (representedStructureMapRing_square B S hS (h ≫ g) hhg)
-    (smallBaseChangeSharp_factoredComparisonComp B S hS (representedSpaceMap B S hS h)
-      (representedSpaceMap B S hS g) (representedSpaceMap B S hS (h ≫ g))
-      (representedSpaceMap_comp B S hS h g) hh hg hhg)
-    (_root_.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing_comparisonComp
-      (associatedBigEtaleSite B) h.left g.left)
+    (Stacks.AlgebraicGeometry.Space.representedStructureMapRing_square B S hS g hg)
+    (Stacks.AlgebraicGeometry.Space.representedStructureMapRing_square B S hS h hh)
+    (Stacks.AlgebraicGeometry.Space.representedStructureMapRing_square B S hS (h ≫ g) hhg)
+    (Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp_factoredComparisonComp B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS h)
+      (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS (h ≫ g))
+      (Stacks.AlgebraicGeometry.Space.representedSpaceMap_comp B S hS h g) hh hg hhg)
+    (Stacks.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing_comparisonComp
+      (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) h.left g.left)
     fun V => (Iso.eq_comp_inv (Iso.app
-      (_root_.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso (associatedBigEtaleSite B)
+      (Stacks.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
         T''.left T'.left T.left h.left g.left (h ≫ g).left rfl)
-      ((representedSmallEtaleEquivalence B S hS T).functor.obj V))).mpr
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T).functor.obj V))).mpr
         (((Category.assoc _ _ _).trans
           (congrArg (fun z => _ ≫ z) (Category.assoc _ _ _))).trans
-          (representedSmallEtaleBaseChange_comp_component B S hS h g hh hg hhg V))
+          (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChange_comp_component B S hS h g hh hg hhg V))
 
 /-- **The square of direct images of a representable morphism satisfies the pasting
 coherence.**  For `h : T'' ⟶ T'` and `g : T' ⟶ T` of the big fppf category over `S`, pasting the
@@ -506,34 +506,34 @@ Stacks 03LU, so the coherence is
 `AlgebraicGeometry.Space.representedModuleStructuralSquareIso_comp` for the structural parts and
 `AlgebraicGeometry.Space.modulePushforwardChartIso_factoredComp` for the chart comparisons, put
 together by `Stacks.ChartPushforwardSquare.pasteWithCorrection`. -/
-theorem representedModulePushforwardSquareIso_comp :
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedModulePushforwardSquareIso_comp :
     Functor.isoWhiskerLeft
-          (SheafOfModules.pushforward.{u} (representedSchemeStructureMapRing B S hS h))
-          (representedModulePushforwardSquareIso B S hS g hg) ≪≫
-        Functor.isoWhiskerRight (representedModulePushforwardSquareIso B S hS h hh)
-          (modulePushforward B S hS (representedSpaceMap B S hS g)) ≪≫
+          (SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.representedSchemeStructureMapRing B S hS h))
+          (Stacks.AlgebraicGeometry.Space.representedModulePushforwardSquareIso B S hS g hg) ≪≫
+        Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Space.representedModulePushforwardSquareIso B S hS h hh)
+          (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)) ≪≫
         Functor.isoWhiskerLeft
-          ((representedSmallEtaleModuleEquivalence B S hS T'').functor)
-          (representedModulePushforwardCompIso B S hS h g) =
-      Functor.isoWhiskerRight (representedSchemeModulePushforwardCompIso B S hS h g)
-          ((representedSmallEtaleModuleEquivalence B S hS T).functor) ≪≫
-        representedModulePushforwardSquareIso B S hS (h ≫ g) hhg := by
-  rw [representedModulePushforwardSquareIso_eq B S hS g hg,
-    representedModulePushforwardSquareIso_eq B S hS h hh,
-    representedModulePushforwardSquareIso_eq B S hS (h ≫ g) hhg]
+          ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS T'').functor)
+          (Stacks.AlgebraicGeometry.Space.representedModulePushforwardCompIso B S hS h g) =
+      Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Space.representedSchemeModulePushforwardCompIso B S hS h g)
+          ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS T).functor) ≪≫
+        Stacks.AlgebraicGeometry.Space.representedModulePushforwardSquareIso B S hS (h ≫ g) hhg := by
+  rw [Stacks.AlgebraicGeometry.Space.representedModulePushforwardSquareIso_eq B S hS g hg,
+    Stacks.AlgebraicGeometry.Space.representedModulePushforwardSquareIso_eq B S hS h hh,
+    Stacks.AlgebraicGeometry.Space.representedModulePushforwardSquareIso_eq B S hS (h ≫ g) hhg]
   exact Stacks.ChartPushforwardSquare.pasteWithCorrection
-    (representedModuleStructuralSquareIso B S hS g hg)
-    (representedModuleStructuralSquareIso B S hS h hh)
-    (representedModuleStructuralSquareIso B S hS (h ≫ g) hhg)
-    (modulePushforwardChartIso B S hS (representedSpaceMap B S hS g) hg)
-    (modulePushforwardChartIso B S hS (representedSpaceMap B S hS h) hh)
-    (modulePushforwardChartIso B S hS (representedSpaceMap B S hS (h ≫ g)) hhg)
-    (representedSchemeModulePushforwardCompIso B S hS h g)
+    (Stacks.AlgebraicGeometry.Space.representedModuleStructuralSquareIso B S hS g hg)
+    (Stacks.AlgebraicGeometry.Space.representedModuleStructuralSquareIso B S hS h hh)
+    (Stacks.AlgebraicGeometry.Space.representedModuleStructuralSquareIso B S hS (h ≫ g) hhg)
+    (Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) hg)
+    (Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS h) hh)
+    (Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS (h ≫ g)) hhg)
+    (Stacks.AlgebraicGeometry.Space.representedSchemeModulePushforwardCompIso B S hS h g)
     _
-    (representedModulePushforwardCompIso B S hS h g)
-    (representedModuleStructuralSquareIso_comp B S hS h g hh hg hhg)
-    (modulePushforwardChartIso_factoredComp B S hS _ _ _
-      (representedSpaceMap_comp B S hS h g) hh hg hhg)
+    (Stacks.AlgebraicGeometry.Space.representedModulePushforwardCompIso B S hS h g)
+    (Stacks.AlgebraicGeometry.Space.representedModuleStructuralSquareIso_comp B S hS h g hh hg hhg)
+    (Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso_factoredComp B S hS _ _ _
+      (Stacks.AlgebraicGeometry.Space.representedSpaceMap_comp B S hS h g) hh hg hhg)
 
 end Represented
 

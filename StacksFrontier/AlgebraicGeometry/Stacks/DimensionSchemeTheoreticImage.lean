@@ -138,15 +138,17 @@ the subtraction of Stacks 0DS4 is written as an addition because `EInt` has no t
 * [Stacks Project, Tag 0DS6](https://stacks.math.columbia.edu/tag/0DS6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A closed immersion of algebraic stacks over `S` is an immersion, a closed immersion of
 algebraic spaces being one. -/
@@ -378,9 +380,10 @@ that irreducibility back to `|𝒵|`.
 * [Stacks Project, Tag 0DS4](https://stacks.math.columbia.edu/tag/0DS4)
 -/
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -398,7 +401,7 @@ theorem le_add_of_exists_isOpen_eq_of_irreducibleSpace {α : Type*} [Topological
     (hg (g x)) ⟨x, show g x ≤ g x from le_rfl⟩
   exact (hVeq y hyV).trans_le (add_le_add_right hyx D)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Stacks 0DRX: the dimension of an irreducible Jacobson pseudo-catenary locally Noetherian
 algebraic stack is its dimension at any point. -/
@@ -537,13 +540,14 @@ underlying it by `AlgebraicGeometry.Stack.pointsHomeomorphScheme_pointsMap`.
 * [Stacks Project, Tag 0H20](https://stacks.math.columbia.edu/tag/0H20)
 -/
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The factorization of a quasi-compact 1-morphism through its scheme theoretic image is
 dominant on points.** For `f : 𝒯 ⟶ 𝒳` quasi-compact and `P` cutting out the scheme theoretic
@@ -593,7 +597,7 @@ of `|g|`; a point of the open subset and a point of `|𝒯|` with the same image
 `|Q|` by Stacks 04XH, and the lift maps into the given open subset. -/
 theorem dense_range_pointsMap_fst_of_isTwoFibreProduct
     {𝒯 𝒱 𝒵 : AlgebraicStacks.{u, w} B S hS} {a : 𝒱 ⟶ 𝒵} {g : 𝒯 ⟶ 𝒵}
-    (Q : Bicategory.TwoCommSq a g) (hQ : Bicategory.IsTwoFibreProduct Q)
+    (Q : CategoryTheory.Bicategory.TwoCommSq a g) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (haopen : @IsOpenMap _ _ (pointTopology B S hS 𝒱.val) (pointTopology B S hS 𝒵.val)
       (AlgebraicStacks.pointsMap B S hS a))
     (hgdense : @Dense _ (pointTopology B S hS 𝒵.val)
@@ -621,7 +625,7 @@ theorem isDominant_siteMap_of_dense_range {A V : BigFppfOver B S hS}
     (c : schemeStack.{u, w} B S hS A ⟶ schemeStack.{u, w} B S hS V)
     (hc : @Dense _ (pointTopology B S hS (schemeStack.{u, w} B S hS V).val)
       (Set.range (AlgebraicStacks.pointsMap B S hS c))) :
-    IsDominant ((BigFppfOver.toScheme B S hS).map (siteMap B S hS c)) := by
+    AlgebraicGeometry.IsDominant ((BigFppfOver.toScheme B S hS).map (siteMap B S hS c)) := by
   let := pointTopology B S hS (schemeStack.{u, w} B S hS A).val
   let := pointTopology B S hS (schemeStack.{u, w} B S hS V).val
   refine ⟨?_⟩
@@ -738,13 +742,14 @@ The proof is the source's:
 * [Stacks Project, Tag 0DS4](https://stacks.math.columbia.edu/tag/0DS4)
 -/
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The point of `|schemeStack U|` named by a point `x` of the scheme `U` through the chart of
 Stacks 04SW is the one named by `x` through the homeomorphism of Stacks 04XL. -/
@@ -828,20 +833,20 @@ theorem
       (isQuasiCompactStack_schemeStack_of_compactSpace.{u, w} B S hS V inferInstance)
   have hsnd : AlgebraicStacks.IsLocallyOfFiniteType B S hS Q.snd :=
     AlgebraicStacks.isLocallyOfFiniteType_baseChange B S hS a g Q.swap
-      (Bicategory.isTwoFibreProduct_swap hQ) haft
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ) haft
   have hsndsm : AlgebraicStacks.IsSmooth B S hS Q.snd :=
     AlgebraicStacks.isSmooth_baseChange B S hS a g Q.swap
-      (Bicategory.isTwoFibreProduct_swap hQ) hasm
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ) hasm
   have h𝒫 : IsLocallyNoetherianStack.{u, w} B S hS Q.pt :=
     AlgebraicStacks.isLocallyNoetherian_of_isLocallyOfFiniteType B S hS Q.snd hsnd h𝒯
   obtain ⟨A, hAaff, ρ, hρsurj, hρsm⟩ := exists_affineAtlas_of_isQuasiCompactStack B S hS Q.pt hQqc
   have hρft : AlgebraicStacks.IsLocallyOfFiniteType B S hS ρ :=
     AlgebraicStacks.isLocallyOfFiniteType_of_isSmooth B S hS ρ hρsm
   have := hAaff
-  have hAN : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj A) :=
+  have hAN : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj A) :=
     AlgebraicStacks.isLocallyNoetherian_of_isSmooth B S hS A Q.pt h𝒫 ρ hρsm
   have := hAN
-  have : IsNoetherian ((BigFppfOver.toScheme B S hS).obj A) := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B S hS).obj A) := ⟨⟩
   have h𝒲 : IsLocallyNoetherianStack.{u, w} B S hS (schemeStack.{u, w} B S hS A) :=
     AlgebraicStacks.isLocallyNoetherian_of_isLocallyOfFiniteType B S hS ρ hρft h𝒫
   -- the composite chart over `V`, and the morphism of schemes it induces
@@ -850,10 +855,10 @@ theorem
     AlgebraicStacks.isLocallyOfFiniteType_comp B S hS ρ Q.fst hρft
       (AlgebraicStacks.isLocallyOfFiniteType_baseChange B S hS g a Q hQ hg)
   set γ := siteMap B S hS h with hγdef
-  have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map γ) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map γ) :=
     locallyOfFiniteType_siteMap B S hS h hhft
   -- Step 4: `A ⟶ V` is dominant.
-  have : IsDominant ((BigFppfOver.toScheme B S hS).map γ) := by
+  have : AlgebraicGeometry.IsDominant ((BigFppfOver.toScheme B S hS).map γ) := by
     refine isDominant_siteMap_of_dense_range B S hS h ?_
     rw [hhdef, AlgebraicStacks.pointsMap_comp B S hS ρ Q.fst, Set.range_comp,
       hρsurj.range_eq, Set.image_univ]
@@ -1108,9 +1113,10 @@ dimension is `AlgebraicGeometry.Stack.closedSubstackDimension`, at the proof
 * [Stacks Project, Tag 0DS6](https://stacks.math.columbia.edu/tag/0DS6)
 -/
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -1132,7 +1138,7 @@ theorem lt_of_eq_add_intCast_of_ne_top_of_ne_bot {D E : EInt} {c : ℤ} (hc : 0 
       rw [← WithBot.coe_add, ← WithTop.coe_add, WithBot.coe_lt_coe, WithTop.coe_lt_coe]
       omega
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The dimension of Stacks 0AFN of a locally Noetherian algebraic stack at a point is never
 `-∞`: by the formula of Stacks 0DRJ along a smooth chart by an algebraic space through the point,
@@ -1384,3 +1390,4 @@ theorem closedSubstackDimension_le_dimension_and_xor_relativeDimension_pos_of_ne
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

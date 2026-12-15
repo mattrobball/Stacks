@@ -26,19 +26,21 @@ is.
 * [Stacks Project, Tag 045J](https://stacks.math.columbia.edu/tag/045J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For a smooth morphism `f : X ⟶ Y` of locally Noetherian schemes and `x ∈ X`, if the local
 ring `𝒪_{Y, f x}` is Cohen–Macaulay then so is `𝒪_{X, x}`. -/
 @[ega "IV 6.3.5" "(ii), special case", ega "IV 7.3.11" "(ii), special case"]
-theorem isCohenMacaulayLocalRing_stalk_of_smooth {X Y : Scheme.{u}} (f : X ⟶ Y) [Smooth f]
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (x : X)
+theorem isCohenMacaulayLocalRing_stalk_of_smooth {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Smooth f]
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y] (x : X)
     (h : IsCohenMacaulayLocalRing (Y.presheaf.stalk (f x))) :
     IsCohenMacaulayLocalRing (X.presheaf.stalk x) := by
   let A := Y.presheaf.stalk (f x)
@@ -47,10 +49,10 @@ theorem isCohenMacaulayLocalRing_stalk_of_smooth {X Y : Scheme.{u}} (f : X ⟶ Y
   have : IsLocalHom (algebraMap A B) := by
     rw [RingHom.algebraMap_toAlgebra]
     infer_instance
-  have : Module.Flat A B := Flat.stalkMap f x
-  have := isLocallyNoetherian_fiber f (f x)
-  have hsmooth : Smooth (f.fiberToSpecResidueField (f x)) :=
-    inferInstanceAs (Smooth (pullback.snd f (Y.fromSpecResidueField (f x))))
+  have : Module.Flat A B := AlgebraicGeometry.Flat.stalkMap f x
+  have := Root.AlgebraicGeometry.isLocallyNoetherian_fiber f (f x)
+  have hsmooth : AlgebraicGeometry.Smooth (f.fiberToSpecResidueField (f x)) :=
+    inferInstanceAs (AlgebraicGeometry.Smooth (pullback.snd f (Y.fromSpecResidueField (f x))))
   have : IsRegularLocalRing ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) :=
     IsRegular.isRegularLocalRing_stalk
       (@isRegular_of_smooth_over_field (IsLocalRing.ResidueField (Y.presheaf.stalk (f x)))
@@ -74,3 +76,4 @@ theorem isCohenMacaulayLocalRing_stalk_of_smooth {X Y : Scheme.{u}} (f : X ⟶ Y
 end AlgebraicGeometry
 
 end
+end Stacks

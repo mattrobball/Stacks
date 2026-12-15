@@ -149,40 +149,40 @@ attribute [local instance] HasDerivedCategory.standard
 
 section Fibre
 
-variable (B : BigEtaleSite.{u}) {X S : Scheme.{u}} (hS : B.Contains S) (f : X ⟶ S)
-  (s : GeometricPoint S) (t : GeometricPoint (strictHenselization B S hS s))
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X S : Scheme.{u}} (hS : B.Contains S) (f : X ⟶ S)
+  (s : Stacks.AlgebraicGeometry.GeometricPoint S) (t : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.strictHenselization B S hS s))
 
 /-- The fibre `X_t = Y ×_{Spec 𝒪^{sh}_{S,s}} t` of the base change
 `Y = X ×_S Spec 𝒪^{sh}_{S,s}` of `f : X ⟶ S` over a geometric point `t` of the strict
 henselization of `S` at a geometric point `s`. -/
 @[sga "4½ Arcata 5.1.6"]
-abbrev cospecializationFibre : Scheme.{u} :=
-  pullback (strictHenselizationBaseChangeToStrictHenselization B hS f s) t.hom
+abbrev _root_.Stacks.AlgebraicGeometry.cospecializationFibre : Scheme.{u} :=
+  pullback (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToStrictHenselization B hS f s) t.hom
 
 /-- The morphism `h : X_t ⟶ Y`: the projection of the fibre `X_t` to the base change
 `Y = X ×_S Spec 𝒪^{sh}_{S,s}`. -/
-abbrev cospecializationFibreToBaseChange :
-    cospecializationFibre B hS f s t ⟶ strictHenselizationBaseChange B hS f s :=
-  pullback.fst (strictHenselizationBaseChangeToStrictHenselization B hS f s) t.hom
+abbrev _root_.Stacks.AlgebraicGeometry.cospecializationFibreToBaseChange :
+    Stacks.AlgebraicGeometry.cospecializationFibre B hS f s t ⟶ Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f s :=
+  pullback.fst (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToStrictHenselization B hS f s) t.hom
 
 /-- The structure morphism `X_t ⟶ t` of the fibre over the geometric point `t`. -/
-abbrev cospecializationFibreToPoint : cospecializationFibre B hS f s t ⟶ t.source :=
-  pullback.snd (strictHenselizationBaseChangeToStrictHenselization B hS f s) t.hom
+abbrev _root_.Stacks.AlgebraicGeometry.cospecializationFibreToPoint : Stacks.AlgebraicGeometry.cospecializationFibre B hS f s t ⟶ t.source :=
+  pullback.snd (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToStrictHenselization B hS f s) t.hom
 
 /-- The morphism `X_t ⟶ X`: the projection to the base change followed by the projection to
 `X`. -/
-abbrev cospecializationFibreToSource : cospecializationFibre B hS f s t ⟶ X :=
-  cospecializationFibreToBaseChange B hS f s t ≫
-    strictHenselizationBaseChangeToSource B hS f s
+abbrev _root_.Stacks.AlgebraicGeometry.cospecializationFibreToSource : Stacks.AlgebraicGeometry.cospecializationFibre B hS f s t ⟶ X :=
+  Stacks.AlgebraicGeometry.cospecializationFibreToBaseChange B hS f s t ≫
+    Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s
 
 /-- Unbounded derived direct image of abelian sheaves exists along the morphism
 `h : X_t ⟶ Y` from the fibre over `t` to the base change to the strict henselization. -/
-abbrev HasDerivedDirectImageOnCospecializationFibre : Prop :=
+abbrev _root_.Stacks.AlgebraicGeometry.HasDerivedDirectImageOnCospecializationFibre : Prop :=
   ((smallEtalePushforwardAb
-        (cospecializationFibreToBaseChange B hS f s t)).mapHomotopyCategory (.up ℤ) ⋙
+        (Stacks.AlgebraicGeometry.cospecializationFibreToBaseChange B hS f s t)).mapHomotopyCategory (.up ℤ) ⋙
       DerivedCategory.Qh).HasRightDerivedFunctor
     (HomotopyCategory.quasiIso
-      (Sheaf (smallEtaleTopology (cospecializationFibre B hS f s t)) Ab.{u + 1}) (.up ℤ))
+      (Sheaf (smallEtaleTopology (Stacks.AlgebraicGeometry.cospecializationFibre B hS f s t)) Ab.{u + 1}) (.up ℤ))
 
 end Fibre
 
@@ -190,9 +190,9 @@ end Fibre
 
 section Unit
 
-variable (B : BigEtaleSite.{u}) {X S : Scheme.{u}} (hS : B.Contains S) (f : X ⟶ S)
-  (s : GeometricPoint S) (t : GeometricPoint (strictHenselization B S hS s))
-  [HasDerivedDirectImageOnCospecializationFibre B hS f s t]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X S : Scheme.{u}} (hS : B.Contains S) (f : X ⟶ S)
+  (s : Stacks.AlgebraicGeometry.GeometricPoint S) (t : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.strictHenselization B S hS s))
+  [Stacks.AlgebraicGeometry.HasDerivedDirectImageOnCospecializationFibre B hS f s t]
 
 /-- The comparison
 
@@ -202,13 +202,13 @@ the unit of the adjunction between inverse image and derived direct image along 
 `h : X_t ⟶ Y` from the fibre over a geometric point `t` of `Spec 𝒪^{sh}_{S,s}` to the base change
 `Y = X ×_S Spec 𝒪^{sh}_{S,s}`, evaluated on the restriction of an object `K` of `D(X_étale)`
 to `Y`. -/
-def cospecializationUnit (K : smallEtaleDerivedCategory X) :
-    (smallEtaleDerivedPullbackAb (strictHenselizationBaseChangeToSource B hS f s)).obj K ⟶
-      (smallEtaleDerivedPushforwardAb (cospecializationFibreToBaseChange B hS f s t)).obj
-        ((smallEtaleDerivedPullbackAb (cospecializationFibreToSource B hS f s t)).obj K) :=
+def _root_.Stacks.AlgebraicGeometry.cospecializationUnit (K : smallEtaleDerivedCategory X) :
+    (smallEtaleDerivedPullbackAb (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s)).obj K ⟶
+      (smallEtaleDerivedPushforwardAb (Stacks.AlgebraicGeometry.cospecializationFibreToBaseChange B hS f s t)).obj
+        ((smallEtaleDerivedPullbackAb (Stacks.AlgebraicGeometry.cospecializationFibreToSource B hS f s t)).obj K) :=
   (smallEtaleDerivedPushforwardAbPullbackUnit
-    (strictHenselizationBaseChangeToSource B hS f s)
-    (cospecializationFibreToBaseChange B hS f s t)).app K
+    (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s)
+    (Stacks.AlgebraicGeometry.cospecializationFibreToBaseChange B hS f s t)).app K
 
 end Unit
 
@@ -216,34 +216,34 @@ end Unit
 
 /-- Isomorphy in the unbounded derived category of abelian sheaves on a small étale site is
 detected on the stalks at the geometric points. -/
-def HasDerivedStalkConservativity : Prop :=
+def _root_.Stacks.AlgebraicGeometry.HasDerivedStalkConservativity : Prop :=
   ∀ {Z : Scheme.{u}} {M N : smallEtaleDerivedCategory Z} (φ : M ⟶ N),
-    (∀ z : GeometricPoint Z, IsIso ((smallEtaleDerivedStalkAb z.hom).map φ)) → IsIso φ
+    (∀ z : Stacks.AlgebraicGeometry.GeometricPoint Z, IsIso ((smallEtaleDerivedStalkAb z.hom).map φ)) → IsIso φ
 
 /-- The stalk of the inverse image `i⁻¹β_{K,s,t}` of the comparison `β_{K,s,t}` on the closed
 geometric fibre `X_s` at a geometric point `x` of `X_s` is, as an arrow, a canonical map
 `α_{K,y,τ}` of Tag 0GJN at some geometric point `y` of `X` and some geometric point `τ` of
 `Spec 𝒪^{sh}_{S,f(y)}`. -/
-def HasCospecializationStalkComparison (B : BigEtaleSite.{u}) : Prop :=
+def _root_.Stacks.AlgebraicGeometry.HasCospecializationStalkComparison (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) : Prop :=
   ∀ {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S) (f : X ⟶ S)
-      (s : GeometricPoint S) (t : GeometricPoint (strictHenselization B S hS s))
-      [HasDerivedDirectImageOnCospecializationFibre B hS f s t]
-      (K : smallEtaleDerivedCategory X) (x : GeometricPoint (geometricFibre f s)),
-    ∃ (y : GeometricPoint X) (τ : GeometricPoint (strictHenselization B S hS (y.map f))),
+      (s : Stacks.AlgebraicGeometry.GeometricPoint S) (t : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.strictHenselization B S hS s))
+      [Stacks.AlgebraicGeometry.HasDerivedDirectImageOnCospecializationFibre B hS f s t]
+      (K : smallEtaleDerivedCategory X) (x : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.geometricFibre f s)),
+    ∃ (y : Stacks.AlgebraicGeometry.GeometricPoint X) (τ : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.strictHenselization B S hS (y.map f))),
       Nonempty (Arrow.mk ((smallEtaleDerivedStalkAb x.hom).map
             ((smallEtaleDerivedPullbackAb
-              (geometricFibreToStrictHenselizationBaseChange B hS f s)).map
-                (cospecializationUnit B hS f s t K))) ≅
-          Arrow.mk ((vanishingCyclesFibreMap B hX hS f y τ).app K))
+              (Stacks.AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS f s)).map
+                (Stacks.AlgebraicGeometry.cospecializationUnit B hS f s t K))) ≅
+          Arrow.mk ((Stacks.AlgebraicGeometry.vanishingCyclesFibreMap B hX hS f y τ).app K))
 
 /-! ### Invertibility of the comparison on the closed geometric fibre -/
 
 section Main
 
-variable (B : BigEtaleSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
   (f : X ⟶ S)
-  (s : GeometricPoint S) (t : GeometricPoint (strictHenselization B S hS s))
-  [HasDerivedDirectImageOnCospecializationFibre B hS f s t]
+  (s : Stacks.AlgebraicGeometry.GeometricPoint S) (t : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.strictHenselization B S hS s))
+  [Stacks.AlgebraicGeometry.HasDerivedDirectImageOnCospecializationFibre B hS f s t]
   (K : smallEtaleDerivedCategory X)
 
 /-- Assume that isomorphy in unbounded derived categories of abelian sheaves on small étale sites
@@ -252,13 +252,13 @@ Tag 0GJN (`hcomp`). For a morphism of schemes `f : X ⟶ S` which is locally acy
 object `K` of `D(X_étale)`, the inverse image on the closed geometric fibre `X_s` of the
 comparison `β_{K,s,t} : K|_Y ⟶ Rh_*(K|_{X_t})` is an isomorphism. -/
 @[stacks 0GJU "modulo derived-stalk conservativity and the stalk computation"]
-theorem isIso_pullback_cospecializationUnit
-    (hla : IsLocallyAcyclicRelative B hX hS f K)
-    (hcons : HasDerivedStalkConservativity.{u})
-    (hcomp : HasCospecializationStalkComparison B) :
+theorem _root_.Stacks.AlgebraicGeometry.isIso_pullback_cospecializationUnit
+    (hla : Stacks.AlgebraicGeometry.IsLocallyAcyclicRelative B hX hS f K)
+    (hcons : Stacks.AlgebraicGeometry.HasDerivedStalkConservativity.{u})
+    (hcomp : Stacks.AlgebraicGeometry.HasCospecializationStalkComparison B) :
     IsIso ((smallEtaleDerivedPullbackAb
-      (geometricFibreToStrictHenselizationBaseChange B hS f s)).map
-        (cospecializationUnit B hS f s t K)) := by
+      (Stacks.AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS f s)).map
+        (Stacks.AlgebraicGeometry.cospecializationUnit B hS f s t K)) := by
   refine hcons _ fun x => ?_
   obtain ⟨y, τ, ⟨e⟩⟩ := hcomp hX hS f s t K x
   exact (Arrow.isIso_iff_isIso_of_isIso e.hom).2 (hla y τ)

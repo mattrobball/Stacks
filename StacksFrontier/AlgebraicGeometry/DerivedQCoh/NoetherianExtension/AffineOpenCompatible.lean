@@ -81,8 +81,8 @@ derived functor for the quasi-isomorphisms of `K(Mod(𝒪_U))` — is transporte
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open Stacks.AlgebraicGeometry.QuasicoherentDerived (derivedQuasicoherentComparison
   derivedQuasicoherentComparisonCompι)
-open AlgebraicGeometry.AnyModel (derivedPushforward derivedPushforwardUnit)
-open StacksDraft.DerivedModel (modelEquiv modelCompQIso)
+open _root_.Stacks.AlgebraicGeometry.AnyModel (derivedPushforward derivedPushforwardUnit)
+open _root_.Stacks.StacksDraft.DerivedModel (modelEquiv modelCompQIso)
 
 universe u
 
@@ -105,13 +105,13 @@ private abbrev standardModulesModel :
 /-- The standard model of the derived category of the quasi-coherent `𝒪_Y`-modules, named so that
 it remains available in a context carrying a second, arbitrary model of it. -/
 private abbrev standardQuasicoherentModel :
-    HasDerivedCategory.{u + 1} (Scheme.QuasicoherentModules Y) :=
+    HasDerivedCategory.{u + 1} (AlgebraicGeometry.Scheme.QuasicoherentModules Y) :=
   HasDerivedCategory.standard _
 
 /-- The derived functor of the exact inclusion `QCoh(𝒪_Y) ⥤ Mod(𝒪_Y)`, at the standard model of
 both derived categories. -/
 private abbrev standardInclusionDerived :
-    DerivedCategory (Scheme.QuasicoherentModules Y) ⥤
+    DerivedCategory (AlgebraicGeometry.Scheme.QuasicoherentModules Y) ⥤
       DerivedCategory (SheafOfModules.{u} Y.ringCatSheaf) :=
   (SheafOfModules.isQuasicoherent Y.ringCatSheaf).ι.mapDerivedCategory
 
@@ -119,7 +119,7 @@ private abbrev standardInclusionDerived :
 composing it with the localization of the cochain complexes of quasi-coherent modules gives back
 degreewise inclusion followed by the localization of the cochain complexes of all modules. -/
 private abbrev standardInclusionFactors :
-    DerivedCategory.Q (C := Scheme.QuasicoherentModules Y) ⋙ standardInclusionDerived Y ≅
+    DerivedCategory.Q (C := AlgebraicGeometry.Scheme.QuasicoherentModules Y) ⋙ standardInclusionDerived Y ≅
       (SheafOfModules.isQuasicoherent Y.ringCatSheaf).ι.mapHomologicalComplex
           (ComplexShape.up ℤ) ⋙
         DerivedCategory.Q (C := SheafOfModules.{u} Y.ringCatSheaf) :=
@@ -184,24 +184,24 @@ private theorem isIso_standardDerivedPushforwardUnit_app
     IsIso ((standardDerivedPushforwardUnit f).app K) :=
   isIso_derivedPushforwardCochainUnit_app_of_isKInjective.{u + 1} f K hK
 
-variable [IsNoetherian Y] [IsNoetherian Z]
+variable [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsNoetherian Z]
 
 /-- The right derived extension `Φ : D(QCoh(𝒪_Y)) ⥤ D(QCoh(𝒪_Z))` of direct image on
 quasi-coherent modules of [Stacks, Tag 09T3], at the standard model of both derived categories. -/
 private abbrev standardQuasicoherentExtension :
-    DerivedCategory (Scheme.QuasicoherentModules Y) ⥤
-      DerivedCategory (Scheme.QuasicoherentModules Z) :=
-  noetherianPushforwardExtension f
+    DerivedCategory (AlgebraicGeometry.Scheme.QuasicoherentModules Y) ⥤
+      DerivedCategory (AlgebraicGeometry.Scheme.QuasicoherentModules Z) :=
+  AlgebraicGeometry.noetherianPushforwardExtension f
 
 /-- The derivation unit of `Stacks.DerivedQCoh.standardQuasicoherentExtension`, read on the
 cochain complexes of quasi-coherent modules rather than on their homotopy category. -/
 private abbrev standardQuasicoherentExtensionUnit :
-    (quasicoherentPushforward f).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
-        DerivedCategory.Q (C := Scheme.QuasicoherentModules Z) ⟶
-      DerivedCategory.Q (C := Scheme.QuasicoherentModules Y) ⋙
+    (AlgebraicGeometry.quasicoherentPushforward f).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+        DerivedCategory.Q (C := AlgebraicGeometry.Scheme.QuasicoherentModules Z) ⟶
+      DerivedCategory.Q (C := AlgebraicGeometry.Scheme.QuasicoherentModules Y) ⋙
         standardQuasicoherentExtension f :=
-  cochainUnitOfHomotopyUnit (quasicoherentPushforward f) (noetherianPushforwardExtension f)
-    (noetherianPushforwardExtensionUnit f)
+  cochainUnitOfHomotopyUnit (AlgebraicGeometry.quasicoherentPushforward f) (AlgebraicGeometry.noetherianPushforwardExtension f)
+    (AlgebraicGeometry.noetherianPushforwardExtensionUnit f)
 
 /-- The derived extension of [Stacks, Tag 09T3] is a total right derived functor of direct image
 on quasi-coherent modules for the quasi-isomorphisms of cochain complexes, and not only for those
@@ -209,21 +209,21 @@ of the homotopy category: both are detected at the K-injective complexes. -/
 private theorem standardQuasicoherentExtension_isRightDerivedFunctor :
     (standardQuasicoherentExtension f).IsRightDerivedFunctor
       (standardQuasicoherentExtensionUnit f)
-      (HomologicalComplex.quasiIso (Scheme.QuasicoherentModules Y) (ComplexShape.up ℤ)) :=
-  isRightDerivedFunctor_cochainUnitOfHomotopyUnit (quasicoherentPushforward f)
-    (noetherianPushforwardExtension f) (noetherianPushforwardExtensionUnit f)
+      (HomologicalComplex.quasiIso (AlgebraicGeometry.Scheme.QuasicoherentModules Y) (ComplexShape.up ℤ)) :=
+  isRightDerivedFunctor_cochainUnitOfHomotopyUnit (AlgebraicGeometry.quasicoherentPushforward f)
+    (AlgebraicGeometry.noetherianPushforwardExtension f) (AlgebraicGeometry.noetherianPushforwardExtensionUnit f)
     (AlgebraicGeometry.exists_quasiIso_isKInjective_quasicoherentModules Y)
 
 /-- The derivation unit of the derived extension of [Stacks, Tag 09T3] is invertible at every
 K-injective complex of quasi-coherent `𝒪_Y`-modules. -/
 private theorem isIso_standardQuasicoherentExtensionUnit_app
-    (K : CochainComplex (Scheme.QuasicoherentModules Y) ℤ) (hK : K.IsKInjective) :
+    (K : CochainComplex (AlgebraicGeometry.Scheme.QuasicoherentModules Y) ℤ) (hK : K.IsKInjective) :
     IsIso ((standardQuasicoherentExtensionUnit f).app K) :=
   let := standardQuasicoherentExtension_isRightDerivedFunctor f
   Stacks.Injectives.KInjectiveResolution.isIso_app_of_isKInjective
-    (DerivedCategory.Q (C := Scheme.QuasicoherentModules Y))
+    (DerivedCategory.Q (C := AlgebraicGeometry.Scheme.QuasicoherentModules Y))
     (standardQuasicoherentExtension f) (standardQuasicoherentExtensionUnit f)
-    (invertsQuasiIsoOfIsKInjective_mapHomologicalComplex (quasicoherentPushforward f)) K hK
+    (invertsQuasiIsoOfIsKInjective_mapHomologicalComplex (AlgebraicGeometry.quasicoherentPushforward f)) K hK
 
 variable [QuasiCompact f] [QuasiSeparated f]
 
@@ -243,7 +243,7 @@ private def standardComparisonSquare :
       (HomotopyCategory.quasiIso (SheafOfModules.{u} Y.ringCatSheaf) (ComplexShape.up ℤ)))
   Functor.isoWhiskerRight (derivedQuasicoherentComparisonCompι.{u + 1} Y).symm
       (standardDerivedPushforward f) ≪≫
-    noetherianPushforwardExtensionComparison f (standardModulesDerivedPushforward f)
+    AlgebraicGeometry.noetherianPushforwardExtensionComparison f (standardModulesDerivedPushforward f)
       (standardModulesDerivedPushforwardUnit f)
 
 end Standard
@@ -254,7 +254,7 @@ section AtModel
 
 variable {Y Z : Scheme.{u}} (f : Y ⟶ Z)
   (h₁ : HasDerivedCategory.{u + 1} (SheafOfModules.{u} Y.ringCatSheaf))
-  (h₂ : HasDerivedCategory.{u + 1} (Scheme.QuasicoherentModules Y))
+  (h₂ : HasDerivedCategory.{u + 1} (AlgebraicGeometry.Scheme.QuasicoherentModules Y))
 
 /-- **The derived inclusion of the quasi-coherent modules is compatible with a change of model.**
 Comparing a chosen model of `D(QCoh(𝒪_Y))` and of `D(𝒪_Y)` with the standard one carries the
@@ -268,8 +268,8 @@ private def inclusionDerivedModelIso :
     (SheafOfModules.isQuasicoherent Y.ringCatSheaf).ι.mapDerivedCategory ⋙
         (modelEquiv h₁ (standardModulesModel Y)).functor ≅
       (modelEquiv h₂ (standardQuasicoherentModel Y)).functor ⋙ standardInclusionDerived Y := by
-  letI : Localization.Lifting (DerivedCategory.Q (C := Scheme.QuasicoherentModules Y))
-      (HomologicalComplex.quasiIso (Scheme.QuasicoherentModules Y) (ComplexShape.up ℤ))
+  letI : Localization.Lifting (DerivedCategory.Q (C := AlgebraicGeometry.Scheme.QuasicoherentModules Y))
+      (HomologicalComplex.quasiIso (AlgebraicGeometry.Scheme.QuasicoherentModules Y) (ComplexShape.up ℤ))
       ((SheafOfModules.isQuasicoherent Y.ringCatSheaf).ι.mapHomologicalComplex
           (ComplexShape.up ℤ) ⋙
         @DerivedCategory.Q (SheafOfModules.{u} Y.ringCatSheaf) _ _ (standardModulesModel Y))
@@ -281,8 +281,8 @@ private def inclusionDerivedModelIso :
         (modelEquiv h₁ (standardModulesModel Y)).functor ≪≫
       Functor.associator _ _ _ ≪≫
       Functor.isoWhiskerLeft _ (modelCompQIso h₁ (standardModulesModel Y))⟩
-  letI : Localization.Lifting (DerivedCategory.Q (C := Scheme.QuasicoherentModules Y))
-      (HomologicalComplex.quasiIso (Scheme.QuasicoherentModules Y) (ComplexShape.up ℤ))
+  letI : Localization.Lifting (DerivedCategory.Q (C := AlgebraicGeometry.Scheme.QuasicoherentModules Y))
+      (HomologicalComplex.quasiIso (AlgebraicGeometry.Scheme.QuasicoherentModules Y) (ComplexShape.up ℤ))
       ((SheafOfModules.isQuasicoherent Y.ringCatSheaf).ι.mapHomologicalComplex
           (ComplexShape.up ℤ) ⋙
         @DerivedCategory.Q (SheafOfModules.{u} Y.ringCatSheaf) _ _ (standardModulesModel Y))
@@ -292,8 +292,8 @@ private def inclusionDerivedModelIso :
       Functor.isoWhiskerRight (modelCompQIso h₂ (standardQuasicoherentModel Y))
         (standardInclusionDerived Y) ≪≫
       standardInclusionFactors Y⟩
-  exact Localization.liftNatIso (DerivedCategory.Q (C := Scheme.QuasicoherentModules Y))
-    (HomologicalComplex.quasiIso (Scheme.QuasicoherentModules Y) (ComplexShape.up ℤ))
+  exact Localization.liftNatIso (DerivedCategory.Q (C := AlgebraicGeometry.Scheme.QuasicoherentModules Y))
+    (HomologicalComplex.quasiIso (AlgebraicGeometry.Scheme.QuasicoherentModules Y) (ComplexShape.up ℤ))
     ((SheafOfModules.isQuasicoherent Y.ringCatSheaf).ι.mapHomologicalComplex
         (ComplexShape.up ℤ) ⋙
       @DerivedCategory.Q (SheafOfModules.{u} Y.ringCatSheaf) _ _ (standardModulesModel Y))
@@ -336,23 +336,23 @@ private theorem derivedPushforwardAt_isRightDerivedFunctor :
     (modelEquiv h₁ (standardModulesModel Y)).functor (modelCompQIso h₁ (standardModulesModel Y))
     (standardDerivedPushforward f) _ (isIso_standardDerivedPushforwardUnit_app f)
 
-variable [IsNoetherian Y] [IsNoetherian Z] [QuasiCompact f] [QuasiSeparated f]
+variable [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsNoetherian Z] [QuasiCompact f] [QuasiSeparated f]
 
 /-- **The derived extension of [Stacks, Tag 09T3] with its source read at a chosen model of
 `D(QCoh(𝒪_Y))`.** The comparison of that model with the standard one is followed by the derived
 extension at the standard model. -/
 private abbrev quasicoherentExtensionAt :
-    DerivedCategory (Scheme.QuasicoherentModules Y) ⥤
-      DerivedCategory (Scheme.QuasicoherentModules Z) :=
+    DerivedCategory (AlgebraicGeometry.Scheme.QuasicoherentModules Y) ⥤
+      DerivedCategory (AlgebraicGeometry.Scheme.QuasicoherentModules Z) :=
   (modelEquiv h₂ (standardQuasicoherentModel Y)).functor ⋙ standardQuasicoherentExtension f
 
 /-- The derivation unit of `Stacks.DerivedQCoh.quasicoherentExtensionAt`: the unit at the standard
 model, rewritten along the identification of the two localizations of the cochain complexes of
 quasi-coherent `𝒪_Y`-modules. -/
 private def quasicoherentExtensionUnitAt :
-    (quasicoherentPushforward f).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
-        DerivedCategory.Q (C := Scheme.QuasicoherentModules Z) ⟶
-      DerivedCategory.Q (C := Scheme.QuasicoherentModules Y) ⋙
+    (AlgebraicGeometry.quasicoherentPushforward f).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+        DerivedCategory.Q (C := AlgebraicGeometry.Scheme.QuasicoherentModules Z) ⟶
+      DerivedCategory.Q (C := AlgebraicGeometry.Scheme.QuasicoherentModules Y) ⋙
         quasicoherentExtensionAt f h₂ :=
   standardQuasicoherentExtensionUnit f ≫
     Functor.whiskerRight (modelCompQIso h₂ (standardQuasicoherentModel Y)).inv
@@ -363,10 +363,10 @@ image on quasi-coherent modules at the chosen model.** As for all modules, Spalt
 criterion reduces this to the invertibility of the unit at the K-injective complexes. -/
 private theorem quasicoherentExtensionAt_isRightDerivedFunctor :
     (quasicoherentExtensionAt f h₂).IsRightDerivedFunctor (quasicoherentExtensionUnitAt f h₂)
-      (HomologicalComplex.quasiIso (Scheme.QuasicoherentModules Y) (ComplexShape.up ℤ)) :=
+      (HomologicalComplex.quasiIso (AlgebraicGeometry.Scheme.QuasicoherentModules Y) (ComplexShape.up ℤ)) :=
   isRightDerivedFunctor_comp_whiskerRight_inv_of_isIso_app
-    (invertsQuasiIsoOfIsKInjective_mapHomologicalComplex (quasicoherentPushforward f))
-    (DerivedCategory.Q (C := Scheme.QuasicoherentModules Y))
+    (invertsQuasiIsoOfIsKInjective_mapHomologicalComplex (AlgebraicGeometry.quasicoherentPushforward f))
+    (DerivedCategory.Q (C := AlgebraicGeometry.Scheme.QuasicoherentModules Y))
     (modelEquiv h₂ (standardQuasicoherentModel Y)).functor
     (modelCompQIso h₂ (standardQuasicoherentModel Y)) (standardQuasicoherentExtension f) _
     (isIso_standardQuasicoherentExtensionUnit_app f)
@@ -414,14 +414,14 @@ read with `AlgebraicGeometry.AnyModel.derivedPushforward` for the derived direct
 here asks `j` to be an affine morphism; the exactness of `j_*` on quasi-coherent modules, which
 discharges the hypothesis for a scheme with affine diagonal, is replaced by the flasqueness of the
 injective quasi-coherent modules on a Noetherian scheme. -/
-theorem noetherianAffineOpenPushforwardCompatible (X : Scheme.{u}) [IsNoetherian X] :
+theorem noetherianAffineOpenPushforwardCompatible (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] :
     AffineOpenPushforwardCompatible.{u + 1} X := by
   intro U hU _ _ h₁ h₂
   have : IsAffine U.toScheme := hU
   have : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   have : TopologicalSpace.NoetherianSpace U := noetherianSpace_of_isAffineOpen U hU
   have : CompactSpace U := TopologicalSpace.NoetherianSpace.compactSpace U
-  have : IsNoetherian U.toScheme := {}
+  have : AlgebraicGeometry.IsNoetherian U.toScheme := {}
   exact ⟨derivedPushforwardAt U.ι h₁, derivedPushforwardUnitAt U.ι h₁,
     quasicoherentExtensionAt U.ι h₂, quasicoherentExtensionUnitAt U.ι h₂,
     derivedPushforwardAt_isRightDerivedFunctor U.ι h₁,

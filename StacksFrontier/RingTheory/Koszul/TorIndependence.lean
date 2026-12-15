@@ -58,15 +58,17 @@ identification intertwines the two contraction differentials — the computation
 * [Stacks Project, Tag 00M3](https://stacks.math.columbia.edu/tag/00M3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 open scoped TensorProduct
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 /-- **Tor independence is symmetric.** For rings in a common universe this is the balancing of
 Tag 00M3, `Stacks.Tor.DoubleComplex.tor_symm_canonically_iso`: the two bifunctors
@@ -155,3 +157,4 @@ theorem torIndependent_of_isKoszulRegular_map
 end Koszul
 
 end
+end Stacks

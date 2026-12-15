@@ -12,20 +12,22 @@ hence the comparison of fibres `𝐏(g^*ℰ)_{T'} ⟶ 𝐏(ℰ)_T` is the base c
 along `h` (Tags 01O3, 01O4).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable (X : AlgebraicSpaces B S hS) (E : SheafOfModules.{u} (structureRingSheaf B S hS X))
 variable {T : BigFppfOver B S hS} (u : yoneda.obj T ⟶ X.obj)
 variable {X' : AlgebraicSpaces B S hS} (g : X' ⟶ X) {T' : BigFppfOver B S hS}
 variable (v : yoneda.obj T' ⟶ X'.obj) (h : T' ⟶ T) (hvh : v ≫ g.hom = yoneda.map h ≫ u)
-variable (hE : E.IsQuasicoherentOnSite) (hb : SymmetricAlgebraBounded X E)
+variable (hE : (SheafOfModules.IsQuasicoherentOnSite E)) (hb : SymmetricAlgebraBounded X E)
 variable (hb' : SymmetricAlgebraBounded X' ((modulePullback B S hS g).obj E))
 
 /-- The Zariski readings of `u`, `v`, and of `u` and `v` pulled back to the fibre are
@@ -448,3 +450,4 @@ theorem pointFibreProjectiveBundleIso_hom_comp_projectiveBundleBaseChange_twoSpa
 end AlgebraicGeometry.Space
 
 end
+end Stacks

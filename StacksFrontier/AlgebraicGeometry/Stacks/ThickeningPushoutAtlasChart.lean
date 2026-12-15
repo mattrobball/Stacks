@@ -32,66 +32,68 @@ space `Y ×_𝒵 W` of the proof of Stacks 07WN.
 * [Stacks Project, Tag 07WN](https://stacks.math.columbia.edu/tag/07WN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Functor Opposite
 
 namespace AlgebraicGeometry.Stack.ThickeningPushout
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  (𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
   {U₀ : BigFppfOver B S hS} (f₀ : schemeFibredCategory B S hS U₀ ⟶ 𝒵)
 
 /-- The point of `𝒵` named by an object `w` over `A`: the 2-Yoneda 1-morphism `A ⟶ 𝒵`. -/
 noncomputable def pointHom {A : BigFppfOver B S hS} (w : 𝒵.val.p.Fiber A) :
     schemeFibredCategory B S hS A ⟶ 𝒵 :=
   Bicategory.InducedBicategory.mkHom
-    (TwoYoneda.liftBased 𝒵.val.p 𝒵.isFiberedInGroupoids A w)
+    (CategoryTheory.Functor.TwoYoneda.liftBased 𝒵.val.p 𝒵.isFiberedInGroupoids A w)
 
 /-- The 2-fibre product of the point named by `w` with `f₀`. -/
 noncomputable abbrev chartSquare {A : BigFppfOver B S hS} (w : 𝒵.val.p.Fiber A) :=
-  CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} (pointHom 𝒵 w) f₀
+  CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} (pointHom 𝒵 w) f₀
 
 /-- **The base change of an atlas along a point is an algebraic space.** -/
 theorem exists_chartSpace (hf₀ : IsRepresentableByAlgebraicSpaces B S hS f₀.hom)
     {A : BigFppfOver B S hS} (w : 𝒵.val.p.Fiber A) :
     ∃ F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u, IsAlgebraicSpace B S hS F ∧
       Nonempty (StacksRepresentableCFG.EquivalenceOver (chartSquare 𝒵 f₀ w).pt.val.p
-        (presheafOfCategories (F ⋙ typeToCat)).p) :=
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :=
   isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1} B S hS
     (schemeFibredCategory B S hS U₀) 𝒵 (schemeFibredCategory B S hS A) f₀ (pointHom 𝒵 w)
     (chartSquare 𝒵 f₀ w)
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _) hf₀
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _) hf₀
     (isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS A)
 
 variable {𝒵 f₀} {A : BigFppfOver B S hS} {w : 𝒵.val.p.Fiber A}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   (e : StacksRepresentableCFG.EquivalenceOver (chartSquare 𝒵 f₀ w).pt.val.p
-    (presheafOfCategories (F ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
 
 /-- The first projection, on representing presheaves. -/
 noncomputable abbrev chartFst : F ⟶ yoneda.obj A :=
   representingMap B S hS (chartSquare 𝒵 f₀ w).pt (schemeFibredCategory B S hS A) F (yoneda.obj A)
-    e (PresheafOfCategories.sliceElementsEquivalenceOver A) (chartSquare 𝒵 f₀ w).fst
+    e (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver A) (chartSquare 𝒵 f₀ w).fst
 
 /-- The second projection, on representing presheaves. -/
 noncomputable abbrev chartSnd : F ⟶ yoneda.obj U₀ :=
   representingMap B S hS (chartSquare 𝒵 f₀ w).pt (schemeFibredCategory B S hS U₀) F
-    (yoneda.obj U₀) e (PresheafOfCategories.sliceElementsEquivalenceOver U₀)
+    (yoneda.obj U₀) e (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U₀)
     (chartSquare 𝒵 f₀ w).snd
 
 /-- The first projection reads off the first morphism of a triple. -/
 lemma chartFst_app_tripSection {T : BigFppfOver B S hS}
-    (τ : Trip 𝒵.val.p f₀.hom.toFunctor (TwoYoneda.liftFunctor 𝒵.val.p 𝒵.isFiberedInGroupoids A w)
+    (τ : Trip 𝒵.val.p f₀.hom.toFunctor (CategoryTheory.Functor.TwoYoneda.liftFunctor 𝒵.val.p 𝒵.isFiberedInGroupoids A w)
       T) :
     (chartFst e).app (op T) (tripSection e τ) = τ.1 :=
   morphismSpaceEquiv_app_sectionOfObj B S hS _ _ F (yoneda.obj A) e _ _ τ.obj rfl
 
 /-- The second projection reads off the second morphism of a triple. -/
 lemma chartSnd_app_tripSection {T : BigFppfOver B S hS}
-    (τ : Trip 𝒵.val.p f₀.hom.toFunctor (TwoYoneda.liftFunctor 𝒵.val.p 𝒵.isFiberedInGroupoids A w)
+    (τ : Trip 𝒵.val.p f₀.hom.toFunctor (CategoryTheory.Functor.TwoYoneda.liftFunctor 𝒵.val.p 𝒵.isFiberedInGroupoids A w)
       T) :
     (chartSnd e).app (op T) (tripSection e τ) = τ.2.1 :=
   morphismSpaceEquiv_app_sectionOfObj B S hS _ _ F (yoneda.obj U₀) e _ _ τ.obj rfl
@@ -104,7 +106,7 @@ and smooth in the sense of Stacks 03YK. -/
 theorem exists_atlas_of_isAlgebraicStack.{w'} (𝒵 : BasedCategory.{u, u + 1} (BigFppfOver B S hS))
     (h𝒵 : IsAlgebraicStack.{u, w'} B S hS 𝒵) :
     ∃ (U₀ : BigFppfOver B S hS)
-      (f₀ : schemeFibredCategory B S hS U₀ ⟶ CatFiberedInGroupoids.mk 𝒵 (Classical.choose h𝒵))
+      (f₀ : schemeFibredCategory B S hS U₀ ⟶ CategoryTheory.CatFiberedInGroupoids.mk 𝒵 (Classical.choose h𝒵))
       (hf₀ : IsRepresentableByAlgebraicSpaces B S hS f₀.hom),
       HasRelativeProperty.{u, u, u + 1, u} B S hS (Space.smoothMorphismProperty B S hS) f₀ hf₀ ∧
       HasRelativeProperty.{u, u, u + 1, u} B S hS (Space.surjectiveMorphismProperty B S hS)
@@ -123,18 +125,18 @@ theorem chartFst_smooth_surjective (hf₀ : IsRepresentableByAlgebraicSpaces B S
     {A : BigFppfOver B S hS} (w : 𝒵.val.p.Fiber A) {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F)
     (e : StacksRepresentableCFG.EquivalenceOver (chartSquare 𝒵 f₀ w).pt.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     Space.IsSmooth B S hS (chartFst e) ∧ Space.IsSurjective B S hS (chartFst e) :=
   ⟨prop_representingMap_of_hasRelativeProperty B S hS (Space.smoothMorphismProperty B S hS) f₀
       hf₀ hsm (schemeFibredCategory B S hS A) (pointHom 𝒵 w) (chartSquare 𝒵 f₀ w)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
       F (yoneda.obj A) hF (isAlgebraicSpace_yoneda B S hS A) e
-      (PresheafOfCategories.sliceElementsEquivalenceOver A),
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver A),
     prop_representingMap_of_hasRelativeProperty B S hS (Space.surjectiveMorphismProperty B S hS)
       f₀ hf₀ hsu (schemeFibredCategory B S hS A) (pointHom 𝒵 w) (chartSquare 𝒵 f₀ w)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
       F (yoneda.obj A) hF (isAlgebraicSpace_yoneda B S hS A) e
-      (PresheafOfCategories.sliceElementsEquivalenceOver A)⟩
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver A)⟩
 
 /-- **An étale chart of the base change of the atlas, read as a triple.** An étale surjective
 scheme chart `a : V₁ ⟶ V` of the algebraic space representing the base change of `f₀` along the
@@ -148,14 +150,14 @@ theorem exists_chartTriple (hf₀ : IsRepresentableByAlgebraicSpaces B S hS f₀
     {A : BigFppfOver B S hS} (w : 𝒵.val.p.Fiber A) {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F)
     (e : StacksRepresentableCFG.EquivalenceOver (chartSquare 𝒵 f₀ w).pt.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     ∃ (V₁ : BigFppfOver B S hS) (a : yoneda.obj V₁ ⟶ F)
       (τ : Trip 𝒵.val.p f₀.hom.toFunctor
-        (TwoYoneda.liftFunctor 𝒵.val.p 𝒵.isFiberedInGroupoids A w) V₁),
+        (CategoryTheory.Functor.TwoYoneda.liftFunctor 𝒵.val.p 𝒵.isFiberedInGroupoids A w) V₁),
       Space.IsEtale B S hS a ∧ a.app (op V₁) (𝟙 V₁) = tripSection e τ ∧
       yoneda.map τ.1 = a ≫ chartFst e ∧
-      Smooth ((BigFppfOver.toScheme B S hS).map τ.1) ∧
-      Surjective ((BigFppfOver.toScheme B S hS).map τ.1) := by
+      AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map τ.1) ∧
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map τ.1) := by
   obtain ⟨hsmF, hsuF⟩ := chartFst_smooth_surjective hf₀ hsm hsu w hF e
   obtain ⟨V₁, a, hasurj, haetale⟩ := hF.exists_atlas
   have hae : Space.IsEtale B S hS a := (Space.isEtale_iff_presheaf_of_yoneda B S hS a).2 haetale
@@ -171,7 +173,7 @@ theorem exists_chartTriple (hf₀ : IsRepresentableByAlgebraicSpaces B S hS f₀
       (isAlgebraicSpace_yoneda B S hS A) a _ (Space.isSmooth_of_isEtale B S hS hF hae) hsmF
   · refine (Space.presheaf_yoneda_map_iff B S hS
       (inferInstance : MorphismProperty.IsStableUnderBaseChange
-        (@Surjective.{u} : MorphismProperty Scheme.{u})) τ.1).1 ?_
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) τ.1).1 ?_
     refine (Space.surjective_yonedaMap_iff_surjective_pointsMap B S hS _).2 ?_
     rw [hmap]
     exact Space.isSurjective_comp B S hS
@@ -180,3 +182,4 @@ theorem exists_chartTriple (hf₀ : IsRepresentableByAlgebraicSpaces B S hS f₀
 end AlgebraicGeometry.Stack.ThickeningPushout
 
 end
+end Stacks

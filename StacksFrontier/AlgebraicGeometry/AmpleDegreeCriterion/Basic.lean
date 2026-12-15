@@ -94,9 +94,10 @@ cross between them.
 * [Stacks Project, Tag 005E](https://stacks.math.columbia.edu/tag/005E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.SheafOfModules Stacks.SheafOfModules.Invertible
 open RingedSpaceModuleAdjunction
 -- (open removed: its only name was the merged moduleGlobalSections)
@@ -104,6 +105,7 @@ open RingedSpaceModuleAdjunction
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- **The section that the criterion for ampleness produces at a closed point.**
 
@@ -255,3 +257,4 @@ public theorem isAmple_of_forall_exists_isZero_h1_idealSheaf {X : Scheme.{u}} [C
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

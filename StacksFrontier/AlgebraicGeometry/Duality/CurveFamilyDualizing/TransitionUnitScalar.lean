@@ -21,19 +21,21 @@ immersion), so the map `𝒪_{W'} ⟶ Δ'_*𝒪_{X'}` above is an epimorphism of
 multiplication by `c` on `Δ'_*𝒪_{X'}`, and `c` is then locally, hence globally, invertible.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Duality.TwistedInverseImageDuality
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open RingedSpaceModuleAdjunction
-open DerivedCategory (homologyFunctor)
+open _root_.DerivedCategory (homologyFunctor)
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom.DiagonalOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S X' S' : Scheme.{u}} {f : X ⟶ S} {f' : X' ⟶ S'}
+variable {X S X' S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {f' : X' ⟶ S'}
 
 /-- A morphism isomorphic, in the arrow category, to an epimorphism is an epimorphism. -/
 theorem epi_of_comp_eq_comp_epi {C : Type*} [Category C] {A B A' B' : C} (x : A ⟶ B)
@@ -44,13 +46,13 @@ theorem epi_of_comp_eq_comp_epi {C : Type*} [Category C] {A B A' B' : C} (x : A 
 
 /-- **`H⁰ ∘ Lw^* ∘ (-)[0]` preserves epimorphisms**: `H⁰(Lw^*(M[0])) = w^*M` naturally in `M`,
 and `w^*` is a left adjoint. -/
-theorem epi_homology_derivedPullback_single_map {Y Z : RingedSpace.{u, u}} (w : Y ⟶ Z)
+theorem epi_homology_derivedPullback_single_map {Y Z : AlgebraicGeometry.RingedSpace.{u, u}} (w : Y ⟶ Z)
     {M N : SheafOfModules.{u} (structureSheafRing Z)} (φ : M ⟶ N) (hφ : Epi φ) :
     letI := HasDerivedCategory.standard (SheafOfModules (structureSheafRing Y))
     letI := HasDerivedCategory.standard (SheafOfModules (structureSheafRing Z))
     Epi ((homologyFunctor (SheafOfModules.{u} (structureSheafRing Y)) 0).map
       ((derivedPullback w).map ((DerivedCategory.singleFunctor _ 0).map φ))) := by
-  let (Z : RingedSpace.{u, u}) (A : Abelian (SheafOfModules (structureSheafRing Z))) :=
+  let (Z : AlgebraicGeometry.RingedSpace.{u, u}) (A : Abelian (SheafOfModules (structureSheafRing Z))) :=
     @HasDerivedCategory.standard (SheafOfModules (structureSheafRing Z)) _ A
   have hn := derivedToOrdinaryPullbackSingle_naturality w φ 0
   have hs := Stacks.AlgebraicGeometry.TopDegreeBaseChange.homologySingleIso_hom_naturality
@@ -72,7 +74,7 @@ theorem epi_homology_derivedPullback_single_map {Y Z : RingedSpace.{u, u}} (w : 
 
 /-- A morphism of sheaves of modules out of the structure sheaf of a scheme is determined by the
 image of the section `1` over the whole scheme. -/
-theorem unit_hom_ext {Y : Scheme.{u}} {M : SheafOfModules.{u} Y.ringCatSheaf}
+theorem unit_hom_ext {Y : AlgebraicGeometry.Scheme.{u}} {M : SheafOfModules.{u} Y.ringCatSheaf}
     {φ ψ : SheafOfModules.unit Y.ringCatSheaf ⟶ M}
     (h : (φ.val.app (op ⊤)).hom (1 : Γ(Y, ⊤)) = (ψ.val.app (op ⊤)).hom (1 : Γ(Y, ⊤))) :
     φ = ψ := by
@@ -127,7 +129,7 @@ theorem epi_unitModuleMap_diagonalAlgebra (D : DiagonalOpen f) :
   rw [TopCat.Presheaf.isLocallySurjective_iff]
   intro U t x hx
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
-    (isBasis_affineOpens D.W).exists_subset_of_mem_open hx U.isOpen
+    (AlgebraicGeometry.Scheme.isBasis_affineOpens D.W).exists_subset_of_mem_open hx U.isOpen
   obtain ⟨s, hs⟩ := D.diag.app_surjective V hV (TopCat.Presheaf.restrictOpen t V hVU)
   exact ⟨V, hVU, ⟨s, hs⟩, hxV⟩
 
@@ -150,12 +152,12 @@ theorem epi_of_comp_eq_comp_epi' {C : Type*} [Category C] {A B A' B' : C} (x : A
 
 /-- A morphism of sheaves of modules whose image under `H⁰ ∘ (-)[0]` is an epimorphism is an
 epimorphism. -/
-theorem epi_of_epi_homology_single {Y : RingedSpace.{u, u}}
+theorem epi_of_epi_homology_single {Y : AlgebraicGeometry.RingedSpace.{u, u}}
     {M N : SheafOfModules.{u} (structureSheafRing Y)} (φ : M ⟶ N)
     (h : letI := HasDerivedCategory.standard (SheafOfModules (structureSheafRing Y))
       Epi ((homologyFunctor (SheafOfModules.{u} (structureSheafRing Y)) 0).map
         ((DerivedCategory.singleFunctor _ 0).map φ))) : Epi φ :=
-  let (Z : RingedSpace.{u, u}) (A : Abelian (SheafOfModules (structureSheafRing Z))) :=
+  let (Z : AlgebraicGeometry.RingedSpace.{u, u}) (A : Abelian (SheafOfModules (structureSheafRing Z))) :=
     @HasDerivedCategory.standard (SheafOfModules (structureSheafRing Z)) _ A
   epi_of_comp_eq_comp_epi' _ _ _ φ
     (Stacks.AlgebraicGeometry.TopDegreeBaseChange.homologySingleIso_hom_naturality φ 0)
@@ -166,13 +168,13 @@ and `𝒪_{W'} ≅ Lw^*𝒪_W` is the unit of `Δ'_*𝒪_{X'}` followed by multi
 `Γ(X', 𝒪_{X'})`. -/
 theorem exists_isUnit_unitMap_comp (D : DiagonalOpen f) (D' : DiagonalOpen f') (w : D'.W ⟶ D.W)
     (e : (pull w).obj D.diagonalObject ≅ D'.diagonalObject) :
-    let := D'.proj.linearStructureSheafModules
+    let := (linearStructureSheafModules D'.proj)
     ∃ c : Γ(X', ⊤), IsUnit c ∧
       (unitPullIso w).inv ≫ (pull w).map D.diagonalUnitMap ≫ e.hom =
         D'.diagonalUnitMap ≫ (c • 𝟙 D'.diagonalObject) := by
-  let := D'.proj.linearStructureSheafModules
+  let := (linearStructureSheafModules D'.proj)
   let := HasDerivedCategory.standard (Stacks.SheafOfModules.StructureSheafModules D'.W.sheaf)
-  let (Z : RingedSpace.{u, u}) (A : Abelian (SheafOfModules (structureSheafRing Z))) :=
+  let (Z : AlgebraicGeometry.RingedSpace.{u, u}) (A : Abelian (SheafOfModules (structureSheafRing Z))) :=
     @HasDerivedCategory.standard (SheafOfModules (structureSheafRing Z)) _ A
   let m : Stacks.DerivedTensor.RingedSite.unitObject (Stacks.SheafOfModules.ringedSite D'.W.sheaf)
       ⟶ D'.diagonalObject := (unitPullIso w).inv ≫ (pull w).map D.diagonalUnitMap ≫ e.hom
@@ -237,7 +239,7 @@ theorem normalize_chase {C : Type*} [Category C] {L A T U : C} (Lu : L ⟶ A) (�
 theorem exists_isUnitNormalized (D : DiagonalOpen f) (D' : DiagonalOpen f') (w : D'.W ⟶ D.W)
     (e : (pull w).obj D.diagonalObject ≅ D'.diagonalObject) :
     ∃ e' : (pull w).obj D.diagonalObject ≅ D'.diagonalObject, IsUnitNormalized D D' w e' := by
-  let := D'.proj.linearStructureSheafModules
+  let := (linearStructureSheafModules D'.proj)
   obtain ⟨c, ⟨c', rfl⟩, hc⟩ := exists_isUnit_unitMap_comp D D' w e
   let s : D'.diagonalObject ≅ D'.diagonalObject := unitSmulIso D'.diagonalObject c'
   exact ⟨e ≪≫ s, normalize_chase _ (unitPullIso w) D'.diagonalUnitMap e s hc⟩
@@ -245,3 +247,4 @@ theorem exists_isUnitNormalized (D : DiagonalOpen f) (D' : DiagonalOpen f') (w :
 end AlgebraicGeometry.Scheme.Hom.DiagonalOpen
 
 end
+end Stacks

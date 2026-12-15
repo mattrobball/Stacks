@@ -69,7 +69,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance]
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {X' X Y' Y : RingedSite.{u, u, u}}
+variable {X' X Y' Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X'.J.HasSheafCompose (forget RingCat.{u})] [X.J.HasSheafCompose (forget RingCat.{u})]
   [Y'.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -84,8 +84,8 @@ variable {X' X Y' Y : RingedSite.{u, u, u}}
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X'.J (Type u)] [HasSheafify X.J (Type u)]
   [HasSheafify Y'.J (Type u)] [HasSheafify Y.J (Type u)]
-  (f : RingedToposHom X Y) (g' : RingedToposHom X' X)
-  (f' : RingedToposHom X' Y') (g : RingedToposHom Y' Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y) (g' : AlgebraicGeometry.RingedToposHom X' X)
+  (f' : AlgebraicGeometry.RingedToposHom X' Y') (g : AlgebraicGeometry.RingedToposHom Y' Y)
 
 /-- **[Stacks, Tag 0E48].**  For a commutative square of morphisms of ringed topoi
 
@@ -111,13 +111,13 @@ theorem projectionFormulaMap_baseChange_square (h : g.comp f' = f.comp g')
     (derivedPullbackTensorIso g).hom.app ((derivedPushforward f).obj E, K) ≫
         (Functor.uncurry.obj (derivedTensorProductFunctor Y'.O)).map
             (derivedBaseChangeMap f g' f' g h E ×ₘ 𝟙 ((derivedPullback g).obj K)) ≫
-          adjunctionTensorMap (derivedAdjunction f')
+          CategoryTheory.adjunctionTensorMap (derivedAdjunction f')
             (Functor.uncurry.obj (derivedTensorProductFunctor Y'.O))
             (Functor.uncurry.obj (derivedTensorProductFunctor X'.O))
             (derivedPullbackTensorIso f').hom
             ((derivedPullback g').obj E) ((derivedPullback g).obj K) =
       (derivedPullback g).map
-          (adjunctionTensorMap (derivedAdjunction f)
+          (CategoryTheory.adjunctionTensorMap (derivedAdjunction f)
             (Functor.uncurry.obj (derivedTensorProductFunctor Y.O))
             (Functor.uncurry.obj (derivedTensorProductFunctor X.O))
             (derivedPullbackTensorIso f).hom E K) ≫

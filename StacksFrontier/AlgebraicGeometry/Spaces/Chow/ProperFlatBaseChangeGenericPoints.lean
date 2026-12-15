@@ -108,21 +108,21 @@ end Stacks.Length
 
 namespace AlgebraicGeometry.Space
 
-attribute [local instance] pointTopology
+attribute [local instance] Stacks.AlgebraicGeometry.Space.pointTopology
 
 section GenericPoints
 
-variable (D : BaseSpaceDimensionSituation.{u})
-    {X' X Y' Y : (BigFppfOver D.site D.base D.base_mem)ᵒᵖ ⥤ Type u}
+variable (D : Stacks.AlgebraicGeometry.Space.BaseSpaceDimensionSituation.{u})
+    {X' X Y' Y : (Stacks.AlgebraicGeometry.BigFppfOver D.site D.base D.base_mem)ᵒᵖ ⥤ Type u}
     (sX' : X' ⟶ D.space) (hX' : D.IsGood sX') (sX : X ⟶ D.space) (hX : D.IsGood sX)
     (sY' : Y' ⟶ D.space) (hY' : D.IsGood sY') (sY : Y ⟶ D.space) (hY : D.IsGood sY)
     {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y} {g : Y' ⟶ Y}
     (hg'base : g' ≫ sX = sX') (hf'base : f' ≫ sY' = sX') (hfbase : f ≫ sY = sX)
     (hgbase : g ≫ sY = sY') (r : ℕ)
-    (hgflat : IsFlat D.site D.base D.base_mem g)
-    (hgr : HasRelativeDimension r D.site D.base D.base_mem g)
-    (hg'flat : IsFlat D.site D.base D.base_mem g')
-    (hg'r : HasRelativeDimension r D.site D.base D.base_mem g')
+    (hgflat : Stacks.AlgebraicGeometry.Space.IsFlat D.site D.base D.base_mem g)
+    (hgr : Stacks.AlgebraicGeometry.Space.HasRelativeDimension r D.site D.base D.base_mem g)
+    (hg'flat : Stacks.AlgebraicGeometry.Space.IsFlat D.site D.base D.base_mem g')
+    (hg'r : Stacks.AlgebraicGeometry.Space.HasRelativeDimension r D.site D.base D.base_mem g')
 
 /-- Comparison data at the generic points for the degree count of Stacks 0EPD. Fix an integral
 closed subspace `Z ⊆ X`, write `Z'` for the closure of its image under `f`, and fix an integral
@@ -139,9 +139,9 @@ of `base`, and `componentMult_eq` and `componentDegree_eq` read the multiplicity
 `m_T((g')^{-1}(Z))` and the degree `deg(T/T')` at the subspace `component 𝔮` attached to a
 maximal ideal `𝔮` of `fibre` as the length of the localization and as the residue degree
 `[κ(𝔮) : κ(base)]`. -/
-structure GenericPointComparisonDatum
-    (Z : IntegralClosedSubspace D.site D.base D.base_mem X)
-    (T' : IntegralClosedSubspace D.site D.base D.base_mem Y') where
+structure _root_.Stacks.AlgebraicGeometry.Space.GenericPointComparisonDatum
+    (Z : Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace D.site D.base D.base_mem X)
+    (T' : Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace D.site D.base D.base_mem Y') where
   /-- The local ring of `g^{-1}(Z')` at the generic point of `T'`. -/
   base : Type v
   [commRingBase : CommRing base]
@@ -157,7 +157,7 @@ structure GenericPointComparisonDatum
   [isLocalHomLocalization : ∀ q : MaximalSpectrum fibre,
     IsLocalHom (algebraMap base (Localization.AtPrime q.asIdeal))]
   /-- The integral closed subspace of `X'` at the maximal ideal `q` of `fibre`. -/
-  component : MaximalSpectrum fibre → IntegralClosedSubspace D.site D.base D.base_mem X'
+  component : MaximalSpectrum fibre → Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace D.site D.base D.base_mem X'
   /-- Distinct maximal ideals name distinct subspaces. -/
   injective_component : Function.Injective component
   /-- The multiplicity `m_{T'}(g^{-1}(Z'))`, as a natural number. -/
@@ -171,26 +171,26 @@ structure GenericPointComparisonDatum
     Module.length (Localization.AtPrime q.asIdeal)
       (LocalizedModule q.asIdeal.primeCompl fibre) = componentMult q
   /-- The degree `deg(Z/Z')` of Stacks 0EP1 is the rank of `fibre` over `base`. -/
-  degree_eq : properCycleDegree D sX hX sY hY f Z = (Module.finrank base fibre : ℤ)
+  degree_eq : Stacks.AlgebraicGeometry.Space.properCycleDegree D sX hX sY hY f Z = (Module.finrank base fibre : ℤ)
   /-- The multiplicity `m_{T'}(g^{-1}(Z'))` of Stacks 0EP8 is `mult`. -/
-  mult_eq : flatPullbackMult D sY' hY' sY hY g hgbase r hgflat hgr
-      (IntegralClosedSubspace.closureImage D.site D.base D.base_mem hY.1
+  mult_eq : Stacks.AlgebraicGeometry.Space.flatPullbackMult D sY' hY' sY hY g hgbase r hgflat hgr
+      (Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace.closureImage D.site D.base D.base_mem hY.1
         (D.isDecentSpace_of_isGood sY hY) f Z) T' = (mult : ℤ)
   /-- The multiplicity of `component q` in `(g')^{-1}(Z)` is `componentMult q`. -/
   componentMult_eq : ∀ q : MaximalSpectrum fibre,
-    flatPullbackMult D sX' hX' sX hX g' hg'base r hg'flat hg'r Z (component q) =
+    Stacks.AlgebraicGeometry.Space.flatPullbackMult D sX' hX' sX hX g' hg'base r hg'flat hg'r Z (component q) =
       (componentMult q : ℤ)
   /-- The degree of `component q` over `T'` is the residue degree at `q`. -/
   componentDegree_eq : ∀ q : MaximalSpectrum fibre,
-    properCycleMult D sX' hX' sY' hY' f' (component q) T' =
+    Stacks.AlgebraicGeometry.Space.properCycleMult D sX' hX' sY' hY' f' (component q) T' =
       (Module.finrank (IsLocalRing.ResidueField base)
         (IsLocalRing.ResidueField (Localization.AtPrime q.asIdeal)) : ℤ)
   /-- An integral closed subspace of `X'` which is not one of the `component q` contributes
   nothing to the right-hand side of the degree count. -/
-  vanishing : ∀ T : IntegralClosedSubspace D.site D.base D.base_mem X',
+  vanishing : ∀ T : Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace D.site D.base D.base_mem X',
     (∀ q : MaximalSpectrum fibre, component q ≠ T) →
-      flatPullbackMult D sX' hX' sX hX g' hg'base r hg'flat hg'r Z T *
-        properCycleMult D sX' hX' sY' hY' f' T T' = 0
+      Stacks.AlgebraicGeometry.Space.flatPullbackMult D sX' hX' sX hX g' hg'base r hg'flat hg'r Z T *
+        Stacks.AlgebraicGeometry.Space.properCycleMult D sX' hX' sY' hY' f' T T' = 0
 
 /-- The degree count of Stacks 0EPD at one pair of generic points. For an integral closed
 subspace `Z ⊆ X` with `f`-image closure `Z'`, and an integral closed subspace `T' ⊆ Y'`, given an
@@ -199,25 +199,25 @@ subspace `Z ⊆ X` with `f`-image closure `Z'`, and an integral closed subspace 
 `deg(Z/Z') · m_{T'}(g^{-1}(Z')) = ∑_{T ⊆ X'} m_T((g')^{-1}(Z)) · deg(T/T')`,
 
 the sum on the right being over all integral closed subspaces of `X'`. -/
-theorem properCycleDegree_mul_flatPullbackMult_eq_finsum
-    (Z : IntegralClosedSubspace D.site D.base D.base_mem X)
-    (T' : IntegralClosedSubspace D.site D.base D.base_mem Y')
-    (data : GenericPointComparisonDatum.{u, v} D sX' hX' sX hX sY' hY' sY hY (f := f) (f' := f')
+theorem _root_.Stacks.AlgebraicGeometry.Space.properCycleDegree_mul_flatPullbackMult_eq_finsum
+    (Z : Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace D.site D.base D.base_mem X)
+    (T' : Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace D.site D.base D.base_mem Y')
+    (data : Stacks.AlgebraicGeometry.Space.GenericPointComparisonDatum.{u, v} D sX' hX' sX hX sY' hY' sY hY (f := f) (f' := f')
       hg'base hgbase r hgflat hgr hg'flat hg'r Z T') :
-    properCycleDegree D sX hX sY hY f Z *
-        flatPullbackMult D sY' hY' sY hY g hgbase r hgflat hgr
-          (IntegralClosedSubspace.closureImage D.site D.base D.base_mem hY.1
+    Stacks.AlgebraicGeometry.Space.properCycleDegree D sX hX sY hY f Z *
+        Stacks.AlgebraicGeometry.Space.flatPullbackMult D sY' hY' sY hY g hgbase r hgflat hgr
+          (Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace.closureImage D.site D.base D.base_mem hY.1
             (D.isDecentSpace_of_isGood sY hY) f Z) T' =
-      ∑ᶠ T : IntegralClosedSubspace D.site D.base D.base_mem X',
-        flatPullbackMult D sX' hX' sX hX g' hg'base r hg'flat hg'r Z T *
-          properCycleMult D sX' hX' sY' hY' f' T T' := by
+      ∑ᶠ T : Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace D.site D.base D.base_mem X',
+        Stacks.AlgebraicGeometry.Space.flatPullbackMult D sX' hX' sX hX g' hg'base r hg'flat hg'r Z T *
+          Stacks.AlgebraicGeometry.Space.properCycleMult D sX' hX' sY' hY' f' T T' := by
   classical
   obtain ⟨A, B, comp, hcomp, m, hlenA, cm, hlenB, hdeg, hmult, hcm, hcd, hvan⟩ := data
-  have hsub : (Function.support fun T : IntegralClosedSubspace D.site D.base D.base_mem X' =>
-      flatPullbackMult D sX' hX' sX hX g' hg'base r hg'flat hg'r Z T *
-        properCycleMult D sX' hX' sY' hY' f' T T') ⊆
+  have hsub : (Function.support fun T : Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace D.site D.base D.base_mem X' =>
+      Stacks.AlgebraicGeometry.Space.flatPullbackMult D sX' hX' sX hX g' hg'base r hg'flat hg'r Z T *
+        Stacks.AlgebraicGeometry.Space.properCycleMult D sX' hX' sY' hY' f' T T') ⊆
       ((Finset.univ.image comp :
-        Finset (IntegralClosedSubspace D.site D.base D.base_mem X')) : Set _) := by
+        Finset (Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace D.site D.base D.base_mem X')) : Set _) := by
     intro T hT
     simp only [Finset.coe_image, Finset.coe_univ, Set.image_univ, Set.mem_range]
     by_contra hc
@@ -237,15 +237,15 @@ theorem properCycleDegree_mul_flatPullbackMult_eq_finsum
 /-- A comparison datum at every pair of an integral closed subspace of `X` and an integral
 closed subspace of `Y'` gives an inhabitant of
 `AlgebraicGeometry.Space.ProperFlatBaseChangeComparison`. -/
-theorem properFlatBaseChangeComparison_of_genericPointData
-    (hdata : ∀ (Z : IntegralClosedSubspace D.site D.base D.base_mem X)
-        (T' : IntegralClosedSubspace D.site D.base D.base_mem Y'),
-      Nonempty (GenericPointComparisonDatum.{u, v} D sX' hX' sX hX sY' hY' sY hY (f := f)
+theorem _root_.Stacks.AlgebraicGeometry.Space.properFlatBaseChangeComparison_of_genericPointData
+    (hdata : ∀ (Z : Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace D.site D.base D.base_mem X)
+        (T' : Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace D.site D.base D.base_mem Y'),
+      Nonempty (Stacks.AlgebraicGeometry.Space.GenericPointComparisonDatum.{u, v} D sX' hX' sX hX sY' hY' sY hY (f := f)
         (f' := f') hg'base hgbase r hgflat hgr hg'flat hg'r Z T')) :
-    ProperFlatBaseChangeComparison D sX' hX' sX hX sY' hY' sY hY (f := f) (f' := f')
+    Stacks.AlgebraicGeometry.Space.ProperFlatBaseChangeComparison D sX' hX' sX hX sY' hY' sY hY (f := f) (f' := f')
       hg'base hgbase r hgflat hgr hg'flat hg'r :=
   ⟨fun Z T' => (hdata Z T').elim fun data =>
-    properCycleDegree_mul_flatPullbackMult_eq_finsum D sX' hX' sX hX sY' hY' sY hY hg'base
+    Stacks.AlgebraicGeometry.Space.properCycleDegree_mul_flatPullbackMult_eq_finsum D sX' hX' sX hX sY' hY' sY hY hg'base
       hgbase r hgflat hgr hg'flat hg'r Z T' data⟩
 
 include hf'base hfbase in
@@ -257,21 +257,21 @@ Then for every `k`-cycle `α` on `X`
 
 in `Z_{k+r}(Y')`, provided there is an `AlgebraicGeometry.Space.GenericPointComparisonDatum` at
 every pair of an integral closed subspace of `X` and an integral closed subspace of `Y'`. -/
-theorem flatPullback_properPushforward_of_genericPointData (sq : IsPullback g' f' f g)
-    (hfproper : IsProper D.site D.base D.base_mem f)
-    (hdata : ∀ (Z : IntegralClosedSubspace D.site D.base D.base_mem X)
-        (T' : IntegralClosedSubspace D.site D.base D.base_mem Y'),
-      Nonempty (GenericPointComparisonDatum.{u, v} D sX' hX' sX hX sY' hY' sY hY (f := f)
+theorem _root_.Stacks.AlgebraicGeometry.Space.flatPullback_properPushforward_of_genericPointData (sq : IsPullback g' f' f g)
+    (hfproper : Stacks.AlgebraicGeometry.Space.IsProper D.site D.base D.base_mem f)
+    (hdata : ∀ (Z : Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace D.site D.base D.base_mem X)
+        (T' : Stacks.AlgebraicGeometry.Space.IntegralClosedSubspace D.site D.base D.base_mem Y'),
+      Nonempty (Stacks.AlgebraicGeometry.Space.GenericPointComparisonDatum.{u, v} D sX' hX' sX hX sY' hY' sY hY (f := f)
         (f' := f') hg'base hgbase r hgflat hgr hg'flat hg'r Z T'))
-    (k n : ℤ) (hkn : k + (r : ℤ) = n) (α : CycleGroup D sX k) :
-    flatPullbackMap D sY' hY' sY hY g hgbase r hgflat hgr k n hkn
-        (properCyclePushforward D sX hX sY hY hfbase hfproper.2.1.2 k α) =
-      properCyclePushforward D sX' hX' sY' hY' hf'base
-        (isProper_of_isPullback D.site D.base D.base_mem hX'.1 hX.1 hY'.1 hY.1 sq hfproper).2.1.2
-        n (flatPullbackMap D sX' hX' sX hX g' hg'base r hg'flat hg'r k n hkn α) :=
-  flatPullback_properPushforward D sX' hX' sX hX sY' hY' sY hY hg'base hf'base hfbase hgbase r
+    (k n : ℤ) (hkn : k + (r : ℤ) = n) (α : Stacks.AlgebraicGeometry.Space.CycleGroup D sX k) :
+    Stacks.AlgebraicGeometry.Space.flatPullbackMap D sY' hY' sY hY g hgbase r hgflat hgr k n hkn
+        (Stacks.AlgebraicGeometry.Space.properCyclePushforward D sX hX sY hY hfbase hfproper.2.1.2 k α) =
+      Stacks.AlgebraicGeometry.Space.properCyclePushforward D sX' hX' sY' hY' hf'base
+        (Stacks.AlgebraicGeometry.Space.isProper_of_isPullback D.site D.base D.base_mem hX'.1 hX.1 hY'.1 hY.1 sq hfproper).2.1.2
+        n (Stacks.AlgebraicGeometry.Space.flatPullbackMap D sX' hX' sX hX g' hg'base r hg'flat hg'r k n hkn α) :=
+  Stacks.AlgebraicGeometry.Space.flatPullback_properPushforward D sX' hX' sX hX sY' hY' sY hY hg'base hf'base hfbase hgbase r
     hgflat hgr hg'flat hg'r sq hfproper
-    (properFlatBaseChangeComparison_of_genericPointData D sX' hX' sX hX sY' hY' sY hY hg'base
+    (Stacks.AlgebraicGeometry.Space.properFlatBaseChangeComparison_of_genericPointData D sX' hX' sX hX sY' hY' sY hY hg'base
       hgbase r hgflat hgr hg'flat hg'r hdata) k n hkn α
 
 /-- The identity `g^*f_*α = f'_*(g')^*α` in `Z_{k+r}(Y')`, for a cartesian square of good
@@ -279,7 +279,7 @@ algebraic spaces over `B` with `f` proper and `g` flat of relative dimension `r`
 arbitrary `k`-cycle `α` on `X`. -/
 @[stacks 0EPD "third assertion: the identity g^* f_* α = f'_* (g')^* α in Z_{k+r}(Y') for an
   arbitrary k-cycle α, with no comparison datum and no numerical identity carried"]
-alias flatPullback_properPushforward' := flatPullback_properPushforward_of_isPullback
+alias _root_.Stacks.AlgebraicGeometry.Space.flatPullback_properPushforward' := Stacks.AlgebraicGeometry.Space.flatPullback_properPushforward_of_isPullback
 
 end GenericPoints
 

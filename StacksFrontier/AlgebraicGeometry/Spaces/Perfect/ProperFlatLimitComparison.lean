@@ -29,6 +29,7 @@ surjectivity half of Stacks 09RJ). This file feeds it into the two forms of Stac
 * [Stacks Project, Tag 09RJ](https://stacks.math.columbia.edu/tag/09RJ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -41,19 +42,20 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 attribute [local instance] HasDerivedCategory.standard
 attribute [-instance] SheafOfModules.hasCoproducts_derivedCategory
 attribute [-instance] Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules_hasDerivedCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : AlgebraicSpaces B S hS} {T : BigFppfOver B S hS}
 
 /-- **The canonical map of Stacks 0D3F, for `f` proper, flat and of finite presentation, given
@@ -64,9 +66,9 @@ surjective transition maps. If perfect objects descend along approximating syste
 map `𝒪_X ⊗_R lim M_n ⟶ lim 𝒪_X ⊗_R M_n`, placed in degree zero, is bijective on maps out of every
 object of `D_QCoh(𝒪_X)`. -/
 theorem bijective_comp_single_limitComparison_baseRingTensorModule_of_isProper
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hdescent : ∀ (I : Type u) [Preorder I] [IsDirected I (· ≤ ·)]
-      (D : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I), ChartsBounded B _ hZ D.system →
+      (D : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I), ChartsBounded B _ hZ D.system →
       ∀ E : DerivedCategory (spacesEtaleModelRingedTopos B _ hZ
           ⟨D.limitCone.pt, D.limitAlgebraicSpace⟩).Modules,
         (spacesEtaleModelRingedTopos B _ hZ
@@ -81,7 +83,7 @@ theorem bijective_comp_single_limitComparison_baseRingTensorModule_of_isProper
                 ⟨D.system.obj (op i), D.algebraicSpace i⟩))).obj Eᵢ ≅ E))
     (f : X ⟶ schemeSpace T) (hf : IsProper B S hS f.hom) (hflat : IsFlat B S hS f.hom)
     (hfp : IsFinitePresentation B S hS f.hom)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (Msys : ℕᵒᵖ ⥤ ModuleCat.{u} (baseRing B S hS T))
     (hsurj : ∀ n : ℕ, Function.Surjective (Msys.map (homOfLE (Nat.le_succ n)).op))
     [HasProduct fun n : ℕ =>
@@ -109,9 +111,9 @@ and `φ : 𝒢 ⟶ 𝒩` is, up to isomorphisms `𝒢 ≅ 𝒪_X ⊗ lim M_n` an
 canonical map `𝒪_X ⊗ lim M_n ⟶ lim 𝒪_X ⊗ M_n`, then `DQ_X` applied to `φ` in degree zero is an
 isomorphism. -/
 theorem isIso_coherator_map_single_limitComparison_of_isProper
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hdescent : ∀ (I : Type u) [Preorder I] [IsDirected I (· ≤ ·)]
-      (D : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I), ChartsBounded B _ hZ D.system →
+      (D : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I), ChartsBounded B _ hZ D.system →
       ∀ E : DerivedCategory (spacesEtaleModelRingedTopos B _ hZ
           ⟨D.limitCone.pt, D.limitAlgebraicSpace⟩).Modules,
         (spacesEtaleModelRingedTopos B _ hZ
@@ -126,7 +128,7 @@ theorem isIso_coherator_map_single_limitComparison_of_isProper
                 ⟨D.system.obj (op i), D.algebraicSpace i⟩))).obj Eᵢ ≅ E))
     (f : X ⟶ schemeSpace T) (hf : IsProper B S hS f.hom) (hflat : IsFlat B S hS f.hom)
     (hfp : IsFinitePresentation B S hS f.hom)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (Msys : ℕᵒᵖ ⥤ ModuleCat.{u} (baseRing B S hS T))
     (hsurj : ∀ n : ℕ, Function.Surjective (Msys.map (homOfLE (Nat.le_succ n)).op))
     [HasProduct fun n : ℕ =>
@@ -151,3 +153,4 @@ theorem isIso_coherator_map_single_limitComparison_of_isProper
 end AlgebraicGeometry.Space
 
 end
+end Stacks

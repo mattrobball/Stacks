@@ -57,10 +57,11 @@ being only definitionally equal.
   presheaf.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory Opposite TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -69,29 +70,29 @@ namespace AlgebraicGeometry
 /-- The map on global sections induced by a morphism `c : g^*M ⟶ M'`: its transpose across the
 pullback--pushforward adjunction, read on global sections.  The target is `Γ(M', ⊤)` rather than
 `Γ(M', g^{-1}⊤)` because the two are definitionally equal. -/
-noncomputable def topAdjunctSectionsMap {T' T : Scheme.{u}} (g : T' ⟶ T) {M : T.Modules}
-    {M' : T'.Modules} (c : (Scheme.Modules.pullback g).obj M ⟶ M') :
+noncomputable def topAdjunctSectionsMap {T' T : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T) {M : T.Modules}
+    {M' : T'.Modules} (c : (AlgebraicGeometry.Scheme.Modules.pullback g).obj M ⟶ M') :
     Γ(M, ⊤) ⟶ Γ(M', ⊤) :=
-  ((Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv M M' c).app ⊤
+  ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv M M' c).app ⊤
 
 /-- **A commuting square of pullback comparisons induces a commuting square on global
 sections.** -/
-theorem topAdjunctSectionsMap_comm {T' T : Scheme.{u}} (g : T' ⟶ T) {M N : T.Modules}
-    {M' N' : T'.Modules} (c : (Scheme.Modules.pullback g).obj M ⟶ M')
-    (c' : (Scheme.Modules.pullback g).obj N ⟶ N') (u : M ⟶ N) (u' : M' ⟶ N')
-    (h : (Scheme.Modules.pullback g).map u ≫ c' = c ≫ u') :
+theorem topAdjunctSectionsMap_comm {T' T : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T) {M N : T.Modules}
+    {M' N' : T'.Modules} (c : (AlgebraicGeometry.Scheme.Modules.pullback g).obj M ⟶ M')
+    (c' : (AlgebraicGeometry.Scheme.Modules.pullback g).obj N ⟶ N') (u : M ⟶ N) (u' : M' ⟶ N')
+    (h : (AlgebraicGeometry.Scheme.Modules.pullback g).map u ≫ c' = c ≫ u') :
     topAdjunctSectionsMap g c ≫ u'.app ⊤ = u.app ⊤ ≫ topAdjunctSectionsMap g c' := by
-  have key : u ≫ (Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv N N' c' =
-      (Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv M M' c ≫
-        (Scheme.Modules.pushforward g).map u' := by
-    rw [← (Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv_naturality_left,
-      ← (Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv_naturality_right, h]
-  exact (congrArg (fun z : M ⟶ (Scheme.Modules.pushforward g).obj N' =>
-    Scheme.Modules.Hom.app z ⊤) key).symm
+  have key : u ≫ (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv N N' c' =
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv M M' c ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforward g).map u' := by
+    rw [← (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv_naturality_left,
+      ← (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv_naturality_right, h]
+  exact (congrArg (fun z : M ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward g).obj N' =>
+    AlgebraicGeometry.Scheme.Modules.Hom.app z ⊤) key).symm
 
 /-- Composing with the `eqToHom` restriction from the preimage of the top open to the top open
 changes nothing: the two opens are definitionally equal, so the restriction is the identity. -/
-private theorem comp_presheaf_map_top {T' T : Scheme.{u}} (g : T' ⟶ T) {M' : T'.Modules}
+private theorem comp_presheaf_map_top {T' T : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T) {M' : T'.Modules}
     {A : Ab.{u}} (a : A ⟶ Γ(M', g ⁻¹ᵁ ⊤)) (h : (⊤ : T'.Opens) = g ⁻¹ᵁ ⊤) :
     a ≫ M'.presheaf.map (eqToHom h).op = a :=
   Eq.trans
@@ -101,7 +102,7 @@ private theorem comp_presheaf_map_top {T' T : Scheme.{u}} (g : T' ⟶ T) {M' : T
 
 /-- The restriction map of the pullback-sections presheaf of Stacks 03DS is the map on global
 sections induced by the canonical factorization comparison. -/
-theorem pullbackSectionsMap_eq {S : Scheme.{u}} (F : S.Modules) {X Y : Over S} (g : X ⟶ Y) :
+theorem pullbackSectionsMap_eq {S : AlgebraicGeometry.Scheme.{u}} (F : S.Modules) {X Y : Over S} (g : X ⟶ Y) :
     pullbackSectionsMap F g =
       topAdjunctSectionsMap g.left
         (Scheme.Modules.pullbackFactorIso g.left Y.hom (Over.w g) F).hom :=
@@ -111,7 +112,7 @@ theorem pullbackSectionsMap_eq {S : Scheme.{u}} (F : S.Modules) {X Y : Over S} (
 
 /-- The restriction map of the relative-differentials presheaf is the map on global sections
 induced by the canonical map on relative differentials. -/
-theorem differentialSectionsMap_eq {S : Scheme.{u}} {X Y : Over S} (g : X ⟶ Y) :
+theorem differentialSectionsMap_eq {S : AlgebraicGeometry.Scheme.{u}} {X Y : Over S} (g : X ⟶ Y) :
     differentialSectionsMap g =
       topAdjunctSectionsMap g.left
         (Scheme.Hom.relativeDifferentialsMap g.left Y.hom X.hom (𝟙 S)
@@ -123,7 +124,7 @@ theorem differentialSectionsMap_eq {S : Scheme.{u}} {X Y : Over S} (g : X ⟶ Y)
 /-- **The canonical map on relative differentials carries universal derivations to universal
 derivations on global sections.**  This is the defining property of Stacks 01UV at the top
 open. -/
-theorem topAdjunctSectionsMap_universalRelativeDerivation {T T' Y : Scheme.{u}} (h : T' ⟶ T)
+theorem topAdjunctSectionsMap_universalRelativeDerivation {T T' Y : AlgebraicGeometry.Scheme.{u}} (h : T' ⟶ T)
     (p : T ⟶ Y) (p' : T' ⟶ Y) (hcomm : h ≫ p = p' ≫ 𝟙 Y) (a : Γ(T, ⊤)) :
     topAdjunctSectionsMap h (Scheme.Hom.relativeDifferentialsMap h p p' (𝟙 Y) hcomm)
         ((Scheme.Hom.universalRelativeDerivation p).d a) =
@@ -134,7 +135,7 @@ theorem topAdjunctSectionsMap_universalRelativeDerivation {T T' Y : Scheme.{u}} 
 schemes over `X` and `f : X ⟶ Y`, the canonical maps `t^*Ω_{X/Y} ⟶ Ω_{T/Y}` of Stacks 01UV
 commute, on global sections, with the restriction map of the pullback-sections presheaf of
 `Ω_{X/Y}` and the canonical map of the triangle under `g`. -/
-theorem triangleDifferentialsMap_comp_sections {X Y : Scheme.{u}} (f : X ⟶ Y) {T T' : Over X}
+theorem triangleDifferentialsMap_comp_sections {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {T T' : Over X}
     (g : T' ⟶ T) (hr : g.left ≫ T.hom ≫ f = T'.hom ≫ f) :
     pullbackSectionsMap (Scheme.Hom.relativeDifferentials f) g ≫
         (Scheme.Hom.triangleDifferentialsMap T'.hom f (T'.hom ≫ f) rfl).app ⊤ =
@@ -143,7 +144,7 @@ theorem triangleDifferentialsMap_comp_sections {X Y : Scheme.{u}} (f : X ⟶ Y) 
           (Scheme.Hom.triangleDifferentialsMap g.left (T.hom ≫ f) (T'.hom ≫ f) hr) := by
   have h0 := Scheme.Hom.pullbackFactorIso_inv_comp_triangleDifferentialsMap f T.hom
     (T.hom ≫ f) rfl g.left (T'.hom ≫ f) (Over.w g) rfl hr
-  have hsq : (Scheme.Modules.pullback g.left).map
+  have hsq : (AlgebraicGeometry.Scheme.Modules.pullback g.left).map
         (Scheme.Hom.triangleDifferentialsMap T.hom f (T.hom ≫ f) rfl) ≫
         Scheme.Hom.triangleDifferentialsMap g.left (T.hom ≫ f) (T'.hom ≫ f) hr =
       (Scheme.Modules.pullbackFactorIso g.left T.hom (Over.w g)
@@ -160,3 +161,4 @@ theorem triangleDifferentialsMap_comp_sections {X Y : Scheme.{u}} (f : X ⟶ Y) 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -66,17 +66,19 @@ small étale site, and they hold in every universe at least `u + 1` by
 * [Stacks Project, Tag 03G6](https://stacks.math.columbia.edu/tag/03G6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u m n
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules.TensorSheafification (structureRingPresheaf)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- The structure sheaf of the algebraic space `F`, read as a presheaf of (not necessarily
@@ -121,7 +123,7 @@ noncomputable def tensorModule (M : Modules.{u, m} B S hS F hF)
     (R := Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)
   (PresheafOfModules.sheafification
       (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O).obj)).obj
-    ((PresheafOfModules.tensorObj M.val N.val).uliftSections.{u})
+    ((PresheafOfModules.uliftSections.{u} (PresheafOfModules.tensorObj M.val N.val)))
 
 /-- **Stacks 03M1, tensor products.**  The tensor product of two quasi-coherent `𝒪_F`-modules on
 an algebraic space is quasi-coherent.
@@ -130,9 +132,9 @@ The tensor product is `AlgebraicGeometry.Space.tensorModule`, formed on the smal
 site of `F`; the sections of the two factors may lie in independent universes. -/
 @[stacks 03M1 "(5) tensor products"]
 theorem isQuasicoherentOnSite_tensorModule (M : Modules.{u, m} B S hS F hF)
-    (N : Modules.{u, n} B S hS F hF) (hM : M.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite) :
-    (tensorModule B S hS F hF M N).IsQuasicoherentOnSite :=
+    (N : Modules.{u, n} B S hS F hF) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
+    (SheafOfModules.IsQuasicoherentOnSite (tensorModule B S hS F hF M N)) :=
   Stacks.Modules.isQuasicoherentOnSite_sheafificationTensorObjUlift
     (isSheaf_structureRingPresheaf B S hS F hF)
     (isSheaf_structureRingPresheaf_forget B S hS F hF) M N hM hN
@@ -142,3 +144,4 @@ end Tensor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

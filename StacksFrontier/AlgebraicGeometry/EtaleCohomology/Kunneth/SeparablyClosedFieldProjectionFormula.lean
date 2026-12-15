@@ -78,8 +78,8 @@ attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.sheafTensor_
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -178,7 +178,7 @@ theorem isIso_projectionFormulaMap_unitShift (E : DerivedModules Λ X) (m : ℤ)
     (Stacks.SheafOfModules.Tensor.ringSheaf (ringedTopos Λ Y).O))
   have hY := Stacks.Cohomology.ProjectionFormulaOfToposHom.isEquivalence_tensorRight_unitShift
     (ringedTopos Λ Y) m
-  have hX := Functor.isEquivalence_tensorRightOf_of_iso
+  have hX := CategoryTheory.Functor.isEquivalence_tensorRightOf_of_iso
     (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor (ringedTopos Λ X).O)
     (pullbackUnitShiftIso Λ f m)
     (Stacks.Cohomology.ProjectionFormulaOfToposHom.isEquivalence_tensorRight_unitShift
@@ -214,7 +214,7 @@ separably closed field, `f : X ⟶ Spec k` a quasi-compact and quasi-separated m
 `D((Spec k)_étale, Λ)`. -/
 @[sga "4 XVIII 2.13" "special case"]
 theorem isIso_projectionFormulaMap_of_isSepClosed (f : X ⟶ Spec (.of k)) [QuasiCompact f]
-    [QuasiSeparated f] (hcd : f.etaleCohomologicalDimension < ⊤) (hΛ : IsAddTorsion Λ)
+    [QuasiSeparated f] (hcd : (AlgebraicGeometry.Scheme.Hom.etaleCohomologicalDimension f) < ⊤) (hΛ : IsAddTorsion Λ)
     (E : DerivedModules Λ X) (K : DerivedModules Λ (Spec (.of k))) :
     IsIso (projectionFormulaMap Λ f E K) := by
   let := HasDerivedCategory.standard (SheafOfModules.{u + 1}

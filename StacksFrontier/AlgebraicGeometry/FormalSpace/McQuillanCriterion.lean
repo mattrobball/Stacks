@@ -122,11 +122,13 @@ condition (4) into conditions (2) and (3) is not taken. What is recorded here is
 * [Stacks Project, Tag 06AD](https://stacks.math.columbia.edu/tag/06AD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -134,30 +136,30 @@ universe u
 immersion `T ⟶ X`, together with both properties it carries: the projection to `T` is a
 thickening because the stage map is one (**Stacks 0AI9**), and the projection to the stage is a
 closed immersion because `T ⟶ X` is one. -/
-private theorem exists_pullback_stage (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem exists_pullback_stage (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {I : Type (u + 1)} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (D : I ⥤ BigAffineFppf B S hS)
     (hD : ∀ ⦃i j : I⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D.map f)))
     (X : FppfSheaf B S hS)
     (e : X ≅ colimit (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
     {T : BigFppfOver B S hS}
-    (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X)
+    (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X)
     (hg : IsClosedImmersionInto B S hS g) (i : I) :
     ∃ (P : BigFppfOver B S hS) (p : P ⟶ T)
       (c : P ⟶ (BigAffineFppf.inclusion B S hS).obj (D.obj i)),
       Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map p) ∧
-        IsClosedImmersion ((BigFppfOver.toScheme B S hS).map c) ∧
-        IsPullback ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map c)
-          ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p)
+        AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map c) ∧
+        IsPullback ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map c)
+          ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p)
           (colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-            Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e.inv) g := by
+            CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e.inv) g := by
   let J := BigFppfOver.topology B S hS
-  let F := Sheaf.sheafifiedYoneda J
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda J
   let _ : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  let _ : F.Full := (Sheaf.fullyFaithfulSheafifiedYoneda J).full
-  let _ : F.Faithful := (Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
+  let _ : F.Full := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).full
+  let _ : F.Faithful := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
   have hthick := isThickening_colimitι B S hS D hD X e.symm i
   have hrep := hthick.rep
   have hpb := hrep.isPullback' g
@@ -167,42 +169,42 @@ private theorem exists_pullback_stage (B : BigFppfSite.{u}) (S : Scheme.{u})
 
 /-- If a morphism of the site is a closed immersion of schemes into an affine scheme, its source
 is affine. -/
-private theorem isAffine_of_isClosedImmersion_map (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem isAffine_of_isClosedImmersion_map (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {T T' : BigFppfOver B S hS} (h : T ⟶ T')
-    (hh : IsClosedImmersion ((BigFppfOver.toScheme B S hS).map h))
-    (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T')) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj T) :=
-  (IsClosedImmersion.isAffine_surjective_of_isAffine ((BigFppfOver.toScheme B S hS).map h)).1
+    (hh : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map h))
+    (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')) :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) :=
+  (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine ((BigFppfOver.toScheme B S hS).map h)).1
 
 /-- A closed immersion of a scheme of the site into an affine formal algebraic space factors
 through a single stage of any presentation of it by affine thickenings, by a closed immersion of
 schemes. This is the geometric content of the implication (4) ⇒ (3) of **Stacks 0AIC**. -/
 theorem exists_stage_isClosedImmersion_of_isClosedImmersionInto (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {I : Type (u + 1)} [Preorder I] [Nonempty I]
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {I : Type (u + 1)} [Preorder I] [Nonempty I]
     [IsDirected I (· ≤ ·)] (D : I ⥤ BigAffineFppf B S hS)
     (hD : ∀ ⦃i j : I⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D.map f)))
     {X : FppfSheaf B S hS}
     (e : X ≅ colimit (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
     {T : BigFppfOver B S hS}
-    (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X)
+    (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X)
     (hg : IsClosedImmersionInto B S hS g) :
     ∃ (i : I) (h : T ⟶ (BigAffineFppf.inclusion B S hS).obj (D.obj i)),
-      IsClosedImmersion ((BigFppfOver.toScheme B S hS).map h) ∧
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map h ≫
+      AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map h) ∧
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map h ≫
           (colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-            Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e.inv) = g := by
+            CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e.inv) = g := by
   let J := BigFppfOver.topology B S hS
-  let F := Sheaf.sheafifiedYoneda J
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda J
   let q := BigFppfOver.toScheme B S hS
   have _ : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  have _ : F.Full := (Sheaf.fullyFaithfulSheafifiedYoneda J).full
-  have _ : F.Faithful := (Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
+  have _ : F.Full := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).full
+  have _ : F.Faithful := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
   -- Any stage exhibits `T` as a thickening of an affine scheme, hence makes `T` quasi-compact.
   obtain ⟨i₀⟩ := ‹Nonempty I›
   obtain ⟨P₀, p₀, c₀, hth₀, hci₀, -⟩ := exists_pullback_stage B S hS D hD X e g hg i₀
-  have : IsAffine (q.obj P₀) :=
+  have : AlgebraicGeometry.IsAffine (q.obj P₀) :=
     isAffine_of_isClosedImmersion_map B S hS c₀ hci₀ (D.obj i₀).property
   have hTc : CompactSpace (q.obj T) :=
     Stacks.Thickenings.IsThickening.compactSpace hth₀
@@ -230,14 +232,14 @@ theorem exists_stage_isClosedImmersion_of_isClosedImmersionInto (B : BigFppfSite
   have hsc : F.map (s ≫ c) = g' := by
     rw [F.map_comp, hmaps]
     exact hpb.lift_fst _ _ _
-  have : IsClosedImmersion (q.map p) := hth.1
+  have : AlgebraicGeometry.IsClosedImmersion (q.map p) := hth.1
   have : Mono p := q.mono_of_mono_map (f := p) inferInstance
   have hps : p ≫ s = 𝟙 P := by
     rw [← cancel_mono p, Category.assoc, hsp, Category.comp_id, Category.id_comp]
   have : IsIso s := ⟨⟨p, hsp, hps⟩⟩
   have : IsIso (q.map s) := inferInstance
-  have : IsClosedImmersion (q.map c) := hci
-  have hcih : IsClosedImmersion (q.map (s ≫ c)) := by
+  have : AlgebraicGeometry.IsClosedImmersion (q.map c) := hci
+  have hcih : AlgebraicGeometry.IsClosedImmersion (q.map (s ≫ c)) := by
     rw [q.map_comp]
     infer_instance
   refine ⟨i, s ≫ c, hcih, ?_⟩
@@ -246,12 +248,12 @@ theorem exists_stage_isClosedImmersion_of_isClosedImmersionInto (B : BigFppfSite
 
 /-- **A scheme of the site closed-immersed in an affine formal algebraic space is affine.** It
 is a closed subscheme of a stage of any presentation of the space by affine thickenings. -/
-theorem isAffine_of_isClosedImmersionInto (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isAffine_of_isClosedImmersionInto (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X : FppfSheaf B S hS} (hX : IsAffineFormalAlgebraicSpace B S hS X)
     {T : BigFppfOver B S hS}
-    (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X)
+    (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X)
     (hg : IsClosedImmersionInto B S hS g) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj T) := by
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := by
   obtain ⟨-, I, pre, hne, hdir, D, hD, ⟨e⟩⟩ := id hX
   let _ : Preorder I := pre
   let _ : Nonempty I := hne
@@ -266,7 +268,7 @@ immersion of schemes, then it does so for every *scheme* of the site: a scheme c
 an affine formal algebraic space is already affine. -/
 @[stacks 0AIC "part (2) implies part (3)"]
 theorem HasAffineClosedImmersionCriterion.hasSchemeClosedImmersionCriterion
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X : FppfSheaf B S hS}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X : FppfSheaf B S hS}
     (hX : HasAffineClosedImmersionCriterion B S hS X) :
     HasSchemeClosedImmersionCriterion B S hS X := by
   obtain ⟨hA, A, f, hf⟩ := hX
@@ -276,16 +278,16 @@ theorem HasAffineClosedImmersionCriterion.hasSchemeClosedImmersionCriterion
 /-- A closed immersion of fppf sheaves between sheaves represented by objects of the site is a
 closed immersion of the underlying schemes: the identity square exhibits the morphism as one of
 its own represented base changes. -/
-theorem isClosedImmersion_of_isClosedImmersionInto_map (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isClosedImmersion_of_isClosedImmersionInto_map (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {T T' : BigFppfOver B S hS} (h : T ⟶ T')
     (hh : IsClosedImmersionInto B S hS
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map h)) :
-    IsClosedImmersion ((BigFppfOver.toScheme B S hS).map h) :=
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map h)) :
+    AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map h) :=
   MorphismProperty.of_relative_map
     (P := MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
-    (F := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) hh
+    (F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) hh
 
 /-- The engine of the implications (2) ⇒ (5) and (2) ⇒ (4) of **Stacks 0AIC**. If some morphism
 `f : X ⟶ Spec A` to an affine scheme over `S` turns every closed immersion of an affine scheme
@@ -298,23 +300,23 @@ of affine schemes and `Γ(A) ⟶ Γ(X_i)` surjective. These surjections are comp
 diagram, because the factorizations `X_i ⟶ Spec A` are, so the image in the inverse system of a
 preimage in `Γ(A)` is a compatible family projecting onto the given section. -/
 theorem HasAffineClosedImmersionCriterion.hasSurjectiveSectionProjections
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X : FppfSheaf B S hS}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X : FppfSheaf B S hS}
     (hX : HasAffineClosedImmersionCriterion B S hS X)
     {I : Type (u + 1)} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (D : I ⥤ BigAffineFppf B S hS)
     (hD : ∀ ⦃i j : I⦄ (g : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D.map g)))
     (e : X ≅ colimit (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :
     HasSurjectiveSectionProjections B S hS D := by
   classical
   obtain ⟨-, A, f, hf⟩ := hX
   let J := BigFppfOver.topology B S hS
-  let F := Sheaf.sheafifiedYoneda J
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda J
   let F' := BigAffineFppf.inclusion B S hS ⋙ F
   have _ : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  have _ : F.Full := (Sheaf.fullyFaithfulSheafifiedYoneda J).full
-  have _ : F.Faithful := (Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
+  have _ : F.Full := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).full
+  have _ : F.Faithful := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
   have _ : F'.Full := inferInstanceAs (Functor.Full (_ ⋙ _))
   have _ : F'.Faithful := inferInstanceAs (Functor.Faithful (_ ⋙ _))
   -- Each stage maps to `X` by a closed immersion, the stage map being a thickening.
@@ -327,7 +329,7 @@ theorem HasAffineClosedImmersionCriterion.hasSurjectiveSectionProjections
   let c : ∀ i : I, D.obj i ⟶ A := fun i => F'.preimage (colimit.ι (D ⋙ F') i ≫ e.inv ≫ f)
   have hc : ∀ i : I, F'.map (c i) = colimit.ι (D ⋙ F') i ≫ e.inv ≫ f :=
     fun i => F'.map_preimage _
-  have hci : ∀ i : I, IsClosedImmersion ((BigAffineFppf.toScheme B S hS).map (c i)) := by
+  have hci : ∀ i : I, AlgebraicGeometry.IsClosedImmersion ((BigAffineFppf.toScheme B S hS).map (c i)) := by
     intro i
     refine isClosedImmersion_of_isClosedImmersionInto_map B S hS
       ((BigAffineFppf.inclusion B S hS).map (c i)) ?_
@@ -346,17 +348,17 @@ theorem HasAffineClosedImmersionCriterion.hasSurjectiveSectionProjections
     rw [← hwι, Category.assoc]
   -- A preimage in `Γ(A)` of a given section spreads out to a compatible family.
   intro i₀ a
-  have hAaff : IsAffine ((BigAffineFppf.toScheme B S hS).obj A) := A.property
-  have _ : IsClosedImmersion ((BigAffineFppf.toScheme B S hS).map (c i₀)) := hci i₀
+  have hAaff : AlgebraicGeometry.IsAffine ((BigAffineFppf.toScheme B S hS).obj A) := A.property
+  have _ : AlgebraicGeometry.IsClosedImmersion ((BigAffineFppf.toScheme B S hS).map (c i₀)) := hci i₀
   obtain ⟨b, hb⟩ :=
-    (IsClosedImmersion.isAffine_surjective_of_isAffine
+    (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine
       ((BigAffineFppf.toScheme B S hS).map (c i₀))).2 a
   refine ⟨⟨fun jo => ((BigAffineFppf.toScheme B S hS).map (c jo.unop)).appTop b, ?_⟩, hb⟩
   intro jo ko ψ
-  change Scheme.Γ.map ((BigAffineFppf.toScheme B S hS).map (D.map ψ.unop)).op
+  change AlgebraicGeometry.Scheme.Γ.map ((BigAffineFppf.toScheme B S hS).map (D.map ψ.unop)).op
       (((BigAffineFppf.toScheme B S hS).map (c jo.unop)).appTop b) =
     ((BigAffineFppf.toScheme B S hS).map (c ko.unop)).appTop b
-  rw [Scheme.Γ_map_op, hw ψ.unop, Functor.map_comp, Scheme.Hom.comp_appTop]
+  rw [AlgebraicGeometry.Scheme.Γ_map_op, hw ψ.unop, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]
   rfl
 
 /-- **Stacks 0AIC, condition (2) implies condition (5).** Condition (2) is read on every
@@ -372,7 +374,7 @@ for the reason recorded in the implementation notes above: conditions (2) and (3
 affine scheme over S, and the ring of a presentation carries structure morphisms only on its \
 quotients"]
 theorem HasAffineClosedImmersionCriterion.hasAllSurjectivePresentations
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X : FppfSheaf B S hS}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X : FppfSheaf B S hS}
     (hX : HasAffineClosedImmersionCriterion B S hS X) :
     HasAllSurjectivePresentations B S hS X := by
   refine ⟨hX.1, ?_⟩
@@ -385,7 +387,7 @@ theorem HasAffineClosedImmersionCriterion.hasAllSurjectivePresentations
 that affineness of `X` supplies has surjective section-ring projections. -/
 @[stacks 0AIC "part (2) implies part (4)"]
 theorem HasAffineClosedImmersionCriterion.hasSomeSurjectivePresentation
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X : FppfSheaf B S hS}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X : FppfSheaf B S hS}
     (hX : HasAffineClosedImmersionCriterion B S hS X) :
     HasSomeSurjectivePresentation B S hS X :=
   (hX.hasAllSurjectivePresentations B S hS).hasSomeSurjectivePresentation B S hS
@@ -394,7 +396,7 @@ theorem HasAffineClosedImmersionCriterion.hasSomeSurjectivePresentation
 of the site restricts to the affine ones, which is already enough. -/
 @[stacks 0AIC "part (3) implies part (4)"]
 theorem HasSchemeClosedImmersionCriterion.hasSomeSurjectivePresentation
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X : FppfSheaf B S hS}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X : FppfSheaf B S hS}
     (hX : HasSchemeClosedImmersionCriterion B S hS X) :
     HasSomeSurjectivePresentation B S hS X :=
   (hX.hasAffineClosedImmersionCriterion B S hS).hasSomeSurjectivePresentation B S hS
@@ -402,3 +404,4 @@ theorem HasSchemeClosedImmersionCriterion.hasSomeSurjectivePresentation
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

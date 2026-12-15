@@ -163,15 +163,15 @@ open Stacks.AlgebraicGeometry.RegularIdealSheaf
 /-- **The Koszul case of Stacks 0693.** In a commutative triangle `Y ⟶ X ⟶ T` of schemes with
 `X ⟶ T` smooth and both `Y ⟶ X` and `Y ⟶ T` immersions, a Koszul-regular `Y ⟶ X` has
 Koszul-regular composite `Y ⟶ T`. It is the converse of Stacks 067S. -/
-def KoszulRegularCompSmooth : Prop :=
+def _root_.Stacks.AlgebraicGeometry.KoszulRegularCompSmooth : Prop :=
   ∀ {Y X T : Scheme.{u}} (a : Y ⟶ X) (p : X ⟶ T) [IsImmersion a] [Smooth p]
     [IsImmersion (a ≫ p)], IsKoszulRegularImmersion a → IsKoszulRegularImmersion (a ≫ p)
 
 /-- Near each point of the source, an immersion over `S` of an open of the source of a local
 complete intersection morphism into a scheme smooth over `S` is Koszul-regular. -/
-private theorem exists_nhd_isKoszulRegularImmersion (hcompSmooth : KoszulRegularCompSmooth.{u})
+private theorem _root_.Stacks.AlgebraicGeometry.exists_nhd_isKoszulRegularImmersion (hcompSmooth : Stacks.AlgebraicGeometry.KoszulRegularCompSmooth.{u})
     {X S Q : Scheme.{u}} {f : X ⟶ S} {ρ : Q ⟶ S} [Smooth ρ] {U : X.Opens}
-    (j : U.toScheme ⟶ Q) [IsImmersion j] (hf : IsLocalCompleteIntersectionMorphism f)
+    (j : U.toScheme ⟶ Q) [IsImmersion j] (hf : Stacks.AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f)
     (hj : U.ι ≫ f = j ≫ ρ) (x : U.toScheme) :
     ∃ V : U.toScheme.Opens, x ∈ V ∧ IsKoszulRegularImmersion (V.ι ≫ j) := by
   obtain ⟨-, W, hxW, P', i', π', hi', hkos, hπ', hfac⟩ := hf (U.ι x)
@@ -224,16 +224,16 @@ case of Stacks 0693,
 `Stacks.AlgebraicGeometry.RegularIdealSheaf.isKoszulRegularImmersion_comp_of_smooth` in
 `StacksFrontier.AlgebraicGeometry.MoreMorphisms.RegularImmersion.SmoothTargetPermanence`, imports
 this module. -/
-theorem isKoszulRegularImmersion_of_isLocalCompleteIntersectionMorphism
-    (hcompSmooth : KoszulRegularCompSmooth.{u}) {X S P : Scheme.{u}} (f : X ⟶ S) (π : P ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.isKoszulRegularImmersion_of_isLocalCompleteIntersectionMorphism
+    (hcompSmooth : Stacks.AlgebraicGeometry.KoszulRegularCompSmooth.{u}) {X S P : Scheme.{u}} (f : X ⟶ S) (π : P ⟶ S)
     [Smooth π] (U : X.Opens) (i : U.toScheme ⟶ P) [IsImmersion i]
-    (hf : IsLocalCompleteIntersectionMorphism f) (hi : U.ι ≫ f = i ≫ π) :
+    (hf : Stacks.AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) (hi : U.ι ≫ f = i ≫ π) :
     IsKoszulRegularImmersion i := by
   have hjf : U.ι ≫ f = i.liftCoborder ≫ (i.coborderRange.ι ≫ π) := by
     rw [← Category.assoc, i.liftCoborder_ι]; exact hi
   have hj : IsKoszulRegularImmersion i.liftCoborder :=
     isKoszulRegularImmersion_of_nhds i.liftCoborder fun x =>
-      exists_nhd_isKoszulRegularImmersion hcompSmooth i.liftCoborder hf hjf x
+      Stacks.AlgebraicGeometry.exists_nhd_isKoszulRegularImmersion hcompSmooth i.liftCoborder hf hjf x
   exact isKoszulRegularImmersion_of_eq i.liftCoborder_ι
     (Stacks.AlgebraicGeometry.isKoszulRegularImmersion_comp i.liftCoborder i.coborderRange.ι hj
       (isKoszulRegularImmersion_of_isOpenImmersion i.coborderRange.ι))

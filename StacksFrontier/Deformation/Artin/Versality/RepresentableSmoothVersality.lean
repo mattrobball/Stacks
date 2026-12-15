@@ -40,9 +40,10 @@ followed by case (1) of Stacks 07WK along them
 * [Stacks Project, Tag 07XW](https://stacks.math.columbia.edu/tag/07XW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
@@ -55,20 +56,21 @@ type field-valued point of the source; that is, it satisfies the condition of St
 @[stacks 07XW "the representable-and-smooth clause: representable by algebraic spaces and smooth \
 implies smooth on predeformation categories"]
 public theorem isSmoothOnPredeformationCategories_of_isRelativelySmooth'
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsLocallyNoetherian S]
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (p : 𝒳 ⟶ 𝒴)
-    (hsmooth : Stack.IsRelativelySmooth B S hS p) :
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsLocallyNoetherian S]
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS)} (p : 𝒳 ⟶ 𝒴)
+    (hsmooth : AlgebraicGeometry.Stack.IsRelativelySmooth B S hS p) :
     IsSmoothOnPredeformationCategories B S hS 𝒳.val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor p)
-      (CatFiberedInGroupoids.homFunctor_comp_p p) := by
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p) := by
   obtain ⟨hrep, hP⟩ := hsmooth
   refine isSmoothOnPredeformationCategories_of_isFormallySmoothOnObjectsAlong B S hS p
-    (BigFppfOver.isFormallySmoothOnObjectsAlong_of_isRelativelyFormallySmoothAlong B S hS _ p
+    (AlgebraicGeometry.BigFppfOver.isFormallySmoothOnObjectsAlong_of_isRelativelyFormallySmoothAlong B S hS _ p
       hrep ?_)
   intro U y hy F hF hE
-  exact Space.formallySmoothAlong_isSpecArtinianLocal_of_isSmooth B S hS
+  exact AlgebraicGeometry.Space.formallySmoothAlong_isSpecArtinianLocal_of_isSmooth B S hS
     (ObjectProperty.FullSubcategory.property _) _ (hP U y hy F hF hE)
 
 end Deformation.Artin
 
 end
+end Stacks

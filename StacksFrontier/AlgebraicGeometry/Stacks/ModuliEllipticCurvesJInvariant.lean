@@ -49,25 +49,27 @@ two morphisms to `W` are the action and the projection.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Gluing functions on an open cover -/
 
 /-- Restricting a function along `V ≤ U`, read on the open subschemes, as a commutative square
 of ring homomorphisms. The intermediate objects `Γ(U, ⊤)` and `Γ(S, U.ι ''ᵁ ⊤)` are
 definitionally but not syntactically equal, so the identity is proved as a term. -/
-theorem Scheme.homOfLE_appTop_comp_topIso_hom {S : Scheme.{u}} {V U : S.Opens} (h : V ≤ U) :
+theorem Scheme.homOfLE_appTop_comp_topIso_hom {S : AlgebraicGeometry.Scheme.{u}} {V U : S.Opens} (h : V ≤ U) :
     (S.homOfLE h).appTop ≫ V.topIso.hom = U.topIso.hom ≫ S.presheaf.map (homOfLE h).op := by
-  rw [Scheme.homOfLE_appTop]
+  rw [AlgebraicGeometry.Scheme.homOfLE_appTop]
   exact (S.presheaf.map_comp _ _).symm.trans
     ((congrArg S.presheaf.map (Subsingleton.elim _ _)).trans (S.presheaf.map_comp _ _))
 
 /-- The pullback of a function along the inclusion of an open subscheme is its restriction. -/
-theorem Scheme.ι_appTop_comp_topIso_hom {S : Scheme.{u}} (U : S.Opens) :
+theorem Scheme.ι_appTop_comp_topIso_hom {S : AlgebraicGeometry.Scheme.{u}} (U : S.Opens) :
     U.ι.appTop ≫ U.topIso.hom = S.presheaf.map (homOfLE le_top).op :=
   (S.presheaf.map_comp (homOfLE (x := U.ι ''ᵁ ⊤) le_top).op
       (eqToIso U.ι_image_top.symm).op.hom).symm.trans
@@ -75,7 +77,7 @@ theorem Scheme.ι_appTop_comp_topIso_hom {S : Scheme.{u}} (U : S.Opens) :
 
 /-- **Gluing functions.** Functions on the members of an open cover of a scheme which agree on the
 pairwise intersections are the restrictions of a global function. -/
-theorem Scheme.exists_ι_appTop_eq_of_compatible {S : Scheme.{u}} {ι : Type u} (U : ι → S.Opens)
+theorem Scheme.exists_ι_appTop_eq_of_compatible {S : AlgebraicGeometry.Scheme.{u}} {ι : Type u} (U : ι → S.Opens)
     (hU : ⨆ i, U i = ⊤) (s : ∀ i, Γ((U i).toScheme, ⊤))
     (h : ∀ i j, (S.homOfLE (inf_le_left : U i ⊓ U j ≤ U i)).appTop (s i) =
       (S.homOfLE (inf_le_right : U i ⊓ U j ≤ U j)).appTop (s j)) :
@@ -96,7 +98,7 @@ theorem Scheme.exists_ι_appTop_eq_of_compatible {S : Scheme.{u}} {ι : Type u} 
 
 /-- Two global functions which agree after restriction to the members of an open cover are
 equal. -/
-theorem Scheme.eq_of_ι_appTop_eq {S : Scheme.{u}} {ι : Type*} (U : ι → S.Opens)
+theorem Scheme.eq_of_ι_appTop_eq {S : AlgebraicGeometry.Scheme.{u}} {ι : Type*} (U : ι → S.Opens)
     (hU : ⨆ i, U i = ⊤) {a b : Γ(S, ⊤)} (h : ∀ i, (U i).ι.appTop a = (U i).ι.appTop b) :
     a = b := by
   refine TopCat.Sheaf.eq_of_locally_eq' S.sheaf U ⊤ (fun i ↦ homOfLE le_top) hU.ge a b
@@ -110,7 +112,7 @@ namespace ModuliEllipticCurves
 namespace Weierstrass
 
 /-- The `j`-invariant of the classified equation is compatible with base change. -/
-theorem j_curveAt_comp {T T' : Scheme.{u}} (h : T' ⟶ T) (b : T ⟶ base.{u}) :
+theorem j_curveAt_comp {T T' : AlgebraicGeometry.Scheme.{u}} (h : T' ⟶ T) (b : T ⟶ base.{u}) :
     (curveAt (h ≫ b)).j = h.appTop (curveAt b).j := by
   rw [← WeierstrassCurve.map_j]
   congr 1
@@ -125,7 +127,7 @@ theorem j_curveAt_actionMap : (curveAt actionMap.{u}).j = (curveAt productToBase
 /-- **Isomorphic Weierstrass curves have the same `j`-invariant.** For a triple comparing the
 Weierstrass family with itself along `b, b' : T ⟶ W`, the equations classified by `b` and `b'`
 have the same `j`-invariant. -/
-theorem j_curveAt_fst_eq_snd {T : Scheme.{u}} (z : Comparison family.{u} family.{u} T) :
+theorem j_curveAt_fst_eq_snd {T : AlgebraicGeometry.Scheme.{u}} (z : Comparison family.{u} family.{u} T) :
     (curveAt z.fst).j = (curveAt z.snd).j := by
   obtain ⟨g, rfl⟩ := (representsComparisons_coordinateChange.{u}.homEquiv T).surjective z
   rw [RepresentsComparisons.fst_homEquiv, RepresentsComparisons.snd_homEquiv,
@@ -136,14 +138,14 @@ theorem j_curveAt_fst_eq_snd {T : Scheme.{u}} (z : Comparison family.{u} family.
 end Weierstrass
 
 /-- Equal morphisms to the base pull a pointed family back to isomorphic pointed families. -/
-def PointedFamily.pullbackFamilyIsoOfEq {S T : Scheme.{u}} (E : PointedFamily S) {a b : T ⟶ S}
+def PointedFamily.pullbackFamilyIsoOfEq {S T : AlgebraicGeometry.Scheme.{u}} (E : PointedFamily S) {a b : T ⟶ S}
     (h : a = b) : FamilyIso (E.pullback a) (E.pullback b) :=
   ⟨E.pullbackIsoOfEq h, E.pullbackIsoOfEq_hom_map h, E.zero_pullbackIsoOfEq_hom h⟩
 
 /-- **Two presentations of an elliptic curve have the same `j`-invariant.** If two triples compare
 the Weierstrass family with `E` over `T` along the same morphism to the base of `E`, the
 Weierstrass equations they classify have the same `j`-invariant. -/
-theorem Comparison.j_curveAt_fst_eq {S T : Scheme.{u}} {E : PointedFamily S}
+theorem Comparison.j_curveAt_fst_eq {S T : AlgebraicGeometry.Scheme.{u}} {E : PointedFamily S}
     (x y : Comparison Weierstrass.family.{u} E T) (h : x.snd = y.snd) :
     (Weierstrass.curveAt x.fst).j = (Weierstrass.curveAt y.fst).j :=
   Weierstrass.j_curveAt_fst_eq_snd (Comparison.ofFamilyIso x.fst y.fst
@@ -153,9 +155,9 @@ theorem Comparison.j_curveAt_fst_eq {S T : Scheme.{u}} {E : PointedFamily S}
 `E` over `S` there is a function `j_E` on `S` such that for every triple `(b, a', α)` comparing the
 Weierstrass family with `E` over a scheme `T`, the `j`-invariant of the Weierstrass equation
 classified by `b : T ⟶ W` is the pullback of `j_E` along `a' : T ⟶ S`. -/
-theorem PointedFamily.exists_jInvariant {S : Scheme.{u}} (E : PointedFamily S)
+theorem PointedFamily.exists_jInvariant {S : AlgebraicGeometry.Scheme.{u}} (E : PointedFamily S)
     (hE : E.IsElliptic) :
-    ∃ J : Γ(S, ⊤), ∀ {T : Scheme.{u}} (y : Comparison Weierstrass.family.{u} E T),
+    ∃ J : Γ(S, ⊤), ∀ {T : AlgebraicGeometry.Scheme.{u}} (y : Comparison Weierstrass.family.{u} E T),
       (Weierstrass.curveAt y.fst).j = y.snd.appTop J := by
   choose U hU x hx using
     Weierstrass.localWeierstrassAt_of_noetherian Weierstrass.localWeierstrassNoetherian E hE
@@ -167,13 +169,13 @@ theorem PointedFamily.exists_jInvariant {S : Scheme.{u}} (E : PointedFamily S)
       refine Comparison.j_curveAt_fst_eq ((x s).baseChange (S.homOfLE inf_le_left))
         ((x t).baseChange (S.homOfLE inf_le_right)) ?_
       change S.homOfLE _ ≫ (x s).snd = S.homOfLE _ ≫ (x t).snd
-      rw [hx s, hx t, Scheme.homOfLE_ι, Scheme.homOfLE_ι])
+      rw [hx s, hx t, AlgebraicGeometry.Scheme.homOfLE_ι, AlgebraicGeometry.Scheme.homOfLE_ι])
   refine ⟨J, fun {T} y ↦ ?_⟩
   let V (s : S) : T.Opens := y.snd ⁻¹ᵁ U s
   have hV : ⨆ s, V s = ⊤ :=
     eq_top_iff.2 fun t _ ↦ TopologicalSpace.Opens.mem_iSup.2 ⟨y.snd t, hU (y.snd t)⟩
   refine Scheme.eq_of_ι_appTop_eq V hV fun s ↦ ?_
-  have hr := morphismRestrict_ι y.snd (U s)
+  have hr := AlgebraicGeometry.morphismRestrict_ι y.snd (U s)
   have key := Comparison.j_curveAt_fst_eq (y.baseChange (V s).ι)
     ((x s).baseChange (y.snd ∣_ U s)) (by
       change (V s).ι ≫ y.snd = (y.snd ∣_ U s) ≫ (x s).snd
@@ -189,3 +191,4 @@ theorem PointedFamily.exists_jInvariant {S : Scheme.{u}} (E : PointedFamily S)
 end ModuliEllipticCurves
 
 end AlgebraicGeometry
+end Stacks

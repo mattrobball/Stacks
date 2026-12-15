@@ -112,13 +112,15 @@ hypotheses. All five are available in the tree, so the assembled statement disch
 * [Stacks Project, Tag 0E3P](https://stacks.math.columbia.edu/tag/0E3P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -234,58 +236,58 @@ two auxiliary terms their statements name and this tree does not yet have — th
 `ω_X` and of its restriction, and the dimension of `C` — quantified over instead. Both are
 propositions, so the statements of those tags specialize to these exactly. -/
 theorem forall_not_isRationalTail_and_not_isRationalBridge_of_isAmple_of
-    (h0E63 : ∀ (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-      [IsProper (X ↘ Spec (.of k))], topologicalKrullDim X = 1 →
-      ∀ [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)],
+    (h0E63 : ∀ (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+      [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))], topologicalKrullDim X = 1 →
+      ∀ [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop)],
       Stacks.Curves.HasAtWorstNodalSingularities k X →
       ∀ C : X.IdealSheafData, IsRationalTail k X C →
       ∀ (hCdim : topologicalKrullDim C.subscheme ≤ 1)
       [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
-        ((Scheme.Modules.pullback C.subschemeι).obj
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))))],
-      invertibleCurveDegree k (C.subschemeι ≫ (X ↘ Spec (.of k))) hCdim
-        ((Scheme.Modules.pullback C.subschemeι).obj
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)))) < 0)
-    (h0E64 : ∀ (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-      [IsProper (X ↘ Spec (.of k))], topologicalKrullDim X = 1 →
-      ∀ [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)],
+        ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))))],
+      invertibleCurveDegree k (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))) hCdim
+        ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k)))) < 0)
+    (h0E64 : ∀ (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+      [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))], topologicalKrullDim X = 1 →
+      ∀ [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop)],
       Stacks.Curves.HasAtWorstNodalSingularities k X →
       ∀ C : X.IdealSheafData, IsRationalBridge k X C →
       ∀ (hCdim : topologicalKrullDim C.subscheme ≤ 1)
       [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
-        ((Scheme.Modules.pullback C.subschemeι).obj
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))))],
-      invertibleCurveDegree k (C.subschemeι ≫ (X ↘ Spec (.of k))) hCdim
-        ((Scheme.Modules.pullback C.subschemeι).obj
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)))) = 0)
-    (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-    [IsProper (X ↘ Spec (.of k))] (hdim : topologicalKrullDim X = 1)
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
+        ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))))],
+      invertibleCurveDegree k (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))) hCdim
+        ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k)))) = 0)
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+    [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))] (hdim : topologicalKrullDim X = 1)
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop)]
     (hnodal : Stacks.Curves.HasAtWorstNodalSingularities k X)
     (hω : ∃ _ : SheafOfModules.IsInvertible X.toRingedSpace.presheaf
           (structureSheafRing X.toRingedSpace).property
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))),
-        Scheme.Modules.IsAmple X (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)))) :
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))),
+        Scheme.Modules.IsAmple X (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k)))) :
     (∀ C : X.IdealSheafData, ¬ IsRationalTail k X C) ∧
       ∀ C : X.IdealSheafData, ¬ IsRationalBridge k X C := by
   obtain ⟨hinv, hL⟩ := hω
   have hpos := (isAmple_iff_forall_invertibleCurveDegree_reducedComponent_pos k
-    (X ↘ Spec (.of k)) hdim.le (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)))).1 hL
+    (X ↘ AlgebraicGeometry.Spec (.of k)) hdim.le (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k)))).1 hL
   have : ConnectedSpace X :=
-    connectedSpace_of_isIso_globalSections k (X ↘ Spec (.of k))
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian (X ↘ Spec (.of k))
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace (X ↘ Spec (.of k))
-  have : IsNoetherian X := {}
+    connectedSpace_of_isIso_globalSections k (X ↘ AlgebraicGeometry.Spec (.of k))
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (X ↘ AlgebraicGeometry.Spec (.of k))
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (X ↘ AlgebraicGeometry.Spec (.of k))
+  have : AlgebraicGeometry.IsNoetherian X := {}
   -- an integral component of dimension one has positive degree
-  have key : ∀ C : X.IdealSheafData, IsIntegral C.subscheme →
+  have key : ∀ C : X.IdealSheafData, AlgebraicGeometry.IsIntegral C.subscheme →
       (C.support : Set X) ∈ irreducibleComponents X →
       ∀ hCdim : topologicalKrullDim C.subscheme = 1,
       ∀ _ : SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
-        ((Scheme.Modules.pullback C.subschemeι).obj
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)))),
-      0 < invertibleCurveDegree k (C.subschemeι ≫ (X ↘ Spec (.of k))) hCdim.le
-        ((Scheme.Modules.pullback C.subschemeι).obj
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)))) := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k)))),
+      0 < invertibleCurveDegree k (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))) hCdim.le
+        ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k)))) := by
     intro C hint hirr hCdim _
     obtain ⟨ζ, rfl⟩ := exists_genericPointsOne_eq_vanishingIdeal_of_isIntegral C hirr hCdim
     exact hpos ζ
@@ -295,11 +297,11 @@ theorem forall_not_isRationalTail_and_not_isRationalBridge_of_isAmple_of
     exact topologicalKrullDim_eq_one_of_mem_irreducibleComponents hdim hirr
   have hinvC : ∀ C : X.IdealSheafData,
       SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
-        ((Scheme.Modules.pullback C.subschemeι).obj
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)))) := fun C =>
+        ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k)))) := fun C =>
     SheafOfModules.isInvertible_pullback C.subschemeι _
   refine ⟨fun C hC => ?_, fun C hC => ?_⟩
-  · have : IsIntegral C.subscheme := hC.1
+  · have : AlgebraicGeometry.IsIntegral C.subscheme := hC.1
     have := hinvC C
     have hd := hdimC C hC.2.1
     exact lt_asymm (h0E63 k X hdim hnodal C hC hd.le) (key C hC.1 hC.2.1 hd _)
@@ -321,30 +323,30 @@ with the two instances its statement names and this tree does not yet have — c
 invertibility of `ω_X` — quantified over; both are propositions, so the statement of 0C19
 specializes to this one exactly. -/
 theorem two_le_genus_of_isAmple_dualizingSheafOverField_of
-    (h0C19 : ∀ (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
-      [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] [IsGorenstein X]
+    (h0C19 : ∀ (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
+      [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] [IsGorenstein X]
       (hdim : topologicalKrullDim X = 1) [ConnectedSpace X]
       [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
         (Stacks.Duality.dualizingSheafOverField f)],
       invertibleCurveDegree k f hdim.le (Stacks.Duality.dualizingSheafOverField f) =
         2 * (genus f : ℤ) - 2)
-    (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-    [IsProper (X ↘ Spec (.of k))] (hdim : topologicalKrullDim X = 1)
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+    [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))] (hdim : topologicalKrullDim X = 1)
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop)]
     (hnodal : Stacks.Curves.HasAtWorstNodalSingularities k X)
     (hω : ∃ _ : SheafOfModules.IsInvertible X.toRingedSpace.presheaf
           (structureSheafRing X.toRingedSpace).property
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))),
-        Scheme.Modules.IsAmple X (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)))) :
-    2 ≤ genus (X ↘ Spec (.of k)) := by
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))),
+        Scheme.Modules.IsAmple X (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k)))) :
+    2 ≤ genus (X ↘ AlgebraicGeometry.Spec (.of k)) := by
   obtain ⟨hinv, hL⟩ := hω
-  have : ConnectedSpace X := connectedSpace_of_isIso_globalSections k (X ↘ Spec (.of k))
+  have : ConnectedSpace X := connectedSpace_of_isIso_globalSections k (X ↘ AlgebraicGeometry.Spec (.of k))
   have : IsGorenstein X := Stacks.Curves.isGorenstein_of_hasAtWorstNodalSingularities k X
-    (equidimensional_of_isIso_globalSections_of_dimension_one k (X ↘ Spec (.of k)) hdim) hdim
+    (equidimensional_of_isIso_globalSections_of_dimension_one k (X ↘ AlgebraicGeometry.Spec (.of k)) hdim) hdim
     hnodal
-  have hpos := invertibleCurveDegree_pos_of_isAmple_of_isConnected k (X ↘ Spec (.of k)) hdim
+  have hpos := invertibleCurveDegree_pos_of_isAmple_of_isConnected k (X ↘ AlgebraicGeometry.Spec (.of k)) hdim
     _ hL
-  rw [h0C19 k (X ↘ Spec (.of k)) hdim] at hpos
+  rw [h0C19 k (X ↘ AlgebraicGeometry.Spec (.of k)) hdim] at hpos
   omega
 
 /-- **Conditions (b) and (c) of part (2) of Stacks 0E76 agree, from Stacks 0E3P and its
@@ -357,63 +359,63 @@ Stacks 0E63 and 0E64 (`h0E63`, `h0E64`) and Stacks 0B5Y, and the genus bound is
 `AlgebraicGeometry.two_le_genus_of_isAmple_dualizingSheafOverField_of` from Stacks 0C19
 (`h0C19`). -/
 theorem hasGenusTwoNoRationalTailNoRationalBridge_iff_isAmple_dualizingSheafOverField_of
-    (h0E3P : ∀ (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-      [IsProper (X ↘ Spec (.of k))], topologicalKrullDim X = 1 →
-      ∀ [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)],
+    (h0E3P : ∀ (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+      [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))], topologicalKrullDim X = 1 →
+      ∀ [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop)],
       Stacks.Curves.HasAtWorstNodalSingularities k X →
       (∀ C : X.IdealSheafData, ¬ IsRationalTail k X C) →
       (∀ C : X.IdealSheafData, ¬ IsRationalBridge k X C) →
-      2 ≤ genus (X ↘ Spec (.of k)) →
+      2 ≤ genus (X ↘ AlgebraicGeometry.Spec (.of k)) →
       ∃ _ : SheafOfModules.IsInvertible X.toRingedSpace.presheaf
           (structureSheafRing X.toRingedSpace).property
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))),
-        Scheme.Modules.IsAmple X (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))))
-    (h0E63 : ∀ (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-      [IsProper (X ↘ Spec (.of k))], topologicalKrullDim X = 1 →
-      ∀ [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)],
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))),
+        Scheme.Modules.IsAmple X (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))))
+    (h0E63 : ∀ (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+      [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))], topologicalKrullDim X = 1 →
+      ∀ [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop)],
       Stacks.Curves.HasAtWorstNodalSingularities k X →
       ∀ C : X.IdealSheafData, IsRationalTail k X C →
       ∀ (hCdim : topologicalKrullDim C.subscheme ≤ 1)
       [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
-        ((Scheme.Modules.pullback C.subschemeι).obj
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))))],
-      invertibleCurveDegree k (C.subschemeι ≫ (X ↘ Spec (.of k))) hCdim
-        ((Scheme.Modules.pullback C.subschemeι).obj
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)))) < 0)
-    (h0E64 : ∀ (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-      [IsProper (X ↘ Spec (.of k))], topologicalKrullDim X = 1 →
-      ∀ [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)],
+        ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))))],
+      invertibleCurveDegree k (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))) hCdim
+        ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k)))) < 0)
+    (h0E64 : ∀ (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+      [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))], topologicalKrullDim X = 1 →
+      ∀ [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop)],
       Stacks.Curves.HasAtWorstNodalSingularities k X →
       ∀ C : X.IdealSheafData, IsRationalBridge k X C →
       ∀ (hCdim : topologicalKrullDim C.subscheme ≤ 1)
       [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
-        ((Scheme.Modules.pullback C.subschemeι).obj
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))))],
-      invertibleCurveDegree k (C.subschemeι ≫ (X ↘ Spec (.of k))) hCdim
-        ((Scheme.Modules.pullback C.subschemeι).obj
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)))) = 0)
-    (h0C19 : ∀ (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
-      [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] [IsGorenstein X]
+        ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))))],
+      invertibleCurveDegree k (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))) hCdim
+        ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k)))) = 0)
+    (h0C19 : ∀ (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
+      [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] [IsGorenstein X]
       (hdim : topologicalKrullDim X = 1) [ConnectedSpace X]
       [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
         (Stacks.Duality.dualizingSheafOverField f)],
       invertibleCurveDegree k f hdim.le (Stacks.Duality.dualizingSheafOverField f) =
         2 * (genus f : ℤ) - 2)
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X = 1)
     (hglob : Function.Bijective f.appTop)
-    (hnodal : letI : X.Over (Spec (.of k)) := ⟨f⟩
+    (hnodal : letI : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨f⟩
       Stacks.Curves.HasAtWorstNodalSingularities k X) :
     HasGenusTwoNoRationalTailNoRationalBridge k f ↔
       ∃ _ : SheafOfModules.IsInvertible X.toRingedSpace.presheaf
           (structureSheafRing X.toRingedSpace).property
           (Stacks.Duality.dualizingSheafOverField f),
         Scheme.Modules.IsAmple X (Stacks.Duality.dualizingSheafOverField f) := by
-  let : X.Over (Spec (.of k)) := ⟨f⟩
-  have : IsProper (X ↘ Spec (.of k)) := inferInstanceAs (IsProper f)
+  let : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨f⟩
+  have : AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k)) := inferInstanceAs (AlgebraicGeometry.IsProper f)
   have : IsIso f.appTop := (ConcreteCategory.isIso_iff_bijective f.appTop).2 hglob
-  have : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop) :=
-    inferInstanceAs (IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop))
+  have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop) :=
+    inferInstanceAs (IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop))
   refine ⟨fun ⟨hg, htail, hbridge⟩ => h0E3P k X hdim hnodal htail hbridge.snd hg, fun hω => ?_⟩
   obtain ⟨htail, hbridge⟩ :=
     forall_not_isRationalTail_and_not_isRationalBridge_of_isAmple_of h0E63 h0E64 k X hdim hnodal hω
@@ -429,29 +431,29 @@ singularities, and any presentation `X'` of the base change `X ×_k K` along a f
 `Stacks.Curves.hasAtWorstNodalSingularities_baseChange`, and the dichotomy "smooth or a node" is
 carried across the isomorphism with `X'` by `Stacks.Curves.smoothAt_or_isNode_of_etale_of_comm`. -/
 theorem hasAtWorstNodalSingularities_of_isPullback_of_isProper (k K : Type u) [Field k] [Field K]
-    [Algebra k K] {X X' : Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ Spec (.of K))
-    (f : X ⟶ Spec (.of k)) (h : IsPullback g' f' f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
-    [IsProper f] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
+    [Algebra k K] {X X' : AlgebraicGeometry.Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ AlgebraicGeometry.Spec (.of K))
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (h : IsPullback g' f' f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
+    [AlgebraicGeometry.IsProper f] [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
     (hdim : topologicalKrullDim X = 1)
-    (hnodal : letI : X.Over (Spec (.of k)) := ⟨f⟩
+    (hnodal : letI : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨f⟩
       Stacks.Curves.HasAtWorstNodalSingularities k X) :
-    letI : X'.Over (Spec (.of K)) := ⟨f'⟩
+    letI : X'.Over (AlgebraicGeometry.Spec (.of K)) := ⟨f'⟩
     Stacks.Curves.HasAtWorstNodalSingularities K X' := by
-  let : X.Over (Spec (.of k)) := ⟨f⟩
-  let : X'.Over (Spec (.of K)) := ⟨f'⟩
-  let γ : Spec (.of K) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k K))
-  have : LocallyOfFiniteType (X ↘ Spec (.of k)) := inferInstanceAs (LocallyOfFiniteType f)
+  let : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨f⟩
+  let : X'.Over (AlgebraicGeometry.Spec (.of K)) := ⟨f'⟩
+  let γ : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
+  have : AlgebraicGeometry.LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k)) := inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType f)
   have hP := Stacks.Curves.hasAtWorstNodalSingularities_baseChange k K X
     (equidimensional_of_isIso_globalSections_of_dimension_one k f hdim) hdim hnodal
-  have : LocallyOfFiniteType f' := MorphismProperty.of_isPullback h inferInstance
-  have hdimP : topologicalKrullDim (pullback f γ : Scheme.{u}) = 1 :=
+  have : AlgebraicGeometry.LocallyOfFiniteType f' := MorphismProperty.of_isPullback h inferInstance
+  have hdimP : topologicalKrullDim (Limits.pullback f γ : AlgebraicGeometry.Scheme.{u}) = 1 :=
     (topologicalKrullDim_baseChange k K _ _ f (IsPullback.of_hasPullback f γ)).trans hdim
   have hdimX' : topologicalKrullDim X' = 1 :=
     (topologicalKrullDim_baseChange k K g' f' f h).trans hdim
   intro x hx
   have hcomm : 𝟙 X' ≫ f' = h.isoPullback.hom ≫ pullback.snd f γ := by
     rw [Category.id_comp, IsPullback.isoPullback_hom_snd]
-  have hxc : IsClosed ({h.isoPullback.hom.base x} : Set (pullback f γ : Scheme.{u})) := by
+  have hxc : IsClosed ({h.isoPullback.hom.base x} : Set (Limits.pullback f γ : AlgebraicGeometry.Scheme.{u})) := by
     rw [← Set.image_singleton]
     exact h.isoPullback.hom.isClosedEmbedding.isClosedMap _ hx
   exact Stacks.Curves.smoothAt_or_isNode_of_etale_of_comm K (pullback.snd f γ) f' hdimP hdimX'
@@ -462,14 +464,14 @@ and bridges, pass to every base change along a field extension**: properness, `d
 `H⁰ = K` (Stacks 0BY9) and at-worst-nodal singularities
 (`AlgebraicGeometry.hasAtWorstNodalSingularities_of_isPullback_of_isProper`). -/
 theorem isProper_and_isIso_globalSections_and_dim_and_nodal_of_isPullback (k K : Type u)
-    [Field k] [Field K] [Algebra k K] {X X' : Scheme.{u}} (g' : X' ⟶ X)
-    (f' : X' ⟶ Spec (.of K)) (f : X ⟶ Spec (.of k))
-    (h : IsPullback g' f' f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
-    [IsProper f] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
+    [Field k] [Field K] [Algebra k K] {X X' : AlgebraicGeometry.Scheme.{u}} (g' : X' ⟶ X)
+    (f' : X' ⟶ AlgebraicGeometry.Spec (.of K)) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (h : IsPullback g' f' f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
+    [AlgebraicGeometry.IsProper f] [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
     (hdim : topologicalKrullDim X = 1)
-    (hnodal : letI : X.Over (Spec (.of k)) := ⟨f⟩
+    (hnodal : letI : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨f⟩
       Stacks.Curves.HasAtWorstNodalSingularities k X) :
-    IsProper f' ∧ IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ f'.appTop) ∧
+    AlgebraicGeometry.IsProper f' ∧ IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ f'.appTop) ∧
       topologicalKrullDim X' = 1 ∧
       @Stacks.Curves.HasAtWorstNodalSingularities K _ X' ⟨f'⟩ :=
   ⟨isProper_of_isPullback_specMapAlgebraMap k K g' f' f h,
@@ -491,66 +493,66 @@ rational tail nor a rational bridge by
 `AlgebraicGeometry.forall_not_isRationalTail_and_not_isRationalBridge_of_isAmple_of`. This is the
 source's "ampleness is insensitive to base field extensions". -/
 theorem hasGenusTwoNoRationalTailNoRationalBridge_of_isPullback_of
-    (h0E3P : ∀ (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-      [IsProper (X ↘ Spec (.of k))], topologicalKrullDim X = 1 →
-      ∀ [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)],
+    (h0E3P : ∀ (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+      [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))], topologicalKrullDim X = 1 →
+      ∀ [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop)],
       Stacks.Curves.HasAtWorstNodalSingularities k X →
       (∀ C : X.IdealSheafData, ¬ IsRationalTail k X C) →
       (∀ C : X.IdealSheafData, ¬ IsRationalBridge k X C) →
-      2 ≤ genus (X ↘ Spec (.of k)) →
+      2 ≤ genus (X ↘ AlgebraicGeometry.Spec (.of k)) →
       ∃ _ : SheafOfModules.IsInvertible X.toRingedSpace.presheaf
           (structureSheafRing X.toRingedSpace).property
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))),
-        Scheme.Modules.IsAmple X (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))))
-    (h0E63 : ∀ (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-      [IsProper (X ↘ Spec (.of k))], topologicalKrullDim X = 1 →
-      ∀ [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)],
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))),
+        Scheme.Modules.IsAmple X (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))))
+    (h0E63 : ∀ (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+      [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))], topologicalKrullDim X = 1 →
+      ∀ [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop)],
       Stacks.Curves.HasAtWorstNodalSingularities k X →
       ∀ C : X.IdealSheafData, IsRationalTail k X C →
       ∀ (hCdim : topologicalKrullDim C.subscheme ≤ 1)
       [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
-        ((Scheme.Modules.pullback C.subschemeι).obj
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))))],
-      invertibleCurveDegree k (C.subschemeι ≫ (X ↘ Spec (.of k))) hCdim
-        ((Scheme.Modules.pullback C.subschemeι).obj
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)))) < 0)
-    (h0E64 : ∀ (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-      [IsProper (X ↘ Spec (.of k))], topologicalKrullDim X = 1 →
-      ∀ [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)],
+        ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))))],
+      invertibleCurveDegree k (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))) hCdim
+        ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k)))) < 0)
+    (h0E64 : ∀ (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+      [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))], topologicalKrullDim X = 1 →
+      ∀ [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop)],
       Stacks.Curves.HasAtWorstNodalSingularities k X →
       ∀ C : X.IdealSheafData, IsRationalBridge k X C →
       ∀ (hCdim : topologicalKrullDim C.subscheme ≤ 1)
       [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
-        ((Scheme.Modules.pullback C.subschemeι).obj
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))))],
-      invertibleCurveDegree k (C.subschemeι ≫ (X ↘ Spec (.of k))) hCdim
-        ((Scheme.Modules.pullback C.subschemeι).obj
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)))) = 0)
-    (hbc : ∀ {k K : Type u} [Field k] [Field K] [Algebra k K] {X X' : Scheme.{u}}
-      (f : X ⟶ Spec (.of k)) [IsProper f] (g' : X' ⟶ X) (f' : X' ⟶ Spec (.of K))
-      (h : IsPullback g' f' f (Spec.map (CommRingCat.ofHom (algebraMap k K)))),
+        ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))))],
+      invertibleCurveDegree k (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))) hCdim
+        ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k)))) = 0)
+    (hbc : ∀ {k K : Type u} [Field k] [Field K] [Algebra k K] {X X' : AlgebraicGeometry.Scheme.{u}}
+      (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (g' : X' ⟶ X) (f' : X' ⟶ AlgebraicGeometry.Spec (.of K))
+      (h : IsPullback g' f' f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))),
       haveI := isProper_of_isPullback_specMapAlgebraMap k K g' f' f h
-      Nonempty ((Scheme.Modules.pullback g').obj (Stacks.Duality.dualizingSheafOverField f) ≅
+      Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback g').obj (Stacks.Duality.dualizingSheafOverField f) ≅
         Stacks.Duality.dualizingSheafOverField f'))
-    (k K : Type u) [Field k] [Field K] [Algebra k K] {X X' : Scheme.{u}} (g' : X' ⟶ X)
-    (f' : X' ⟶ Spec (.of K)) (f : X ⟶ Spec (.of k))
-    (h : IsPullback g' f' f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
-    [IsProper f] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
+    (k K : Type u) [Field k] [Field K] [Algebra k K] {X X' : AlgebraicGeometry.Scheme.{u}} (g' : X' ⟶ X)
+    (f' : X' ⟶ AlgebraicGeometry.Spec (.of K)) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (h : IsPullback g' f' f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
+    [AlgebraicGeometry.IsProper f] [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
     (hdim : topologicalKrullDim X = 1)
-    (hnodal : letI : X.Over (Spec (.of k)) := ⟨f⟩
+    (hnodal : letI : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨f⟩
       Stacks.Curves.HasAtWorstNodalSingularities k X)
     (hst : HasGenusTwoNoRationalTailNoRationalBridge k f) :
     HasGenusTwoNoRationalTailNoRationalBridge K f' := by
   obtain ⟨hp', hgl', hdim', hnodal'⟩ :=
     isProper_and_isIso_globalSections_and_dim_and_nodal_of_isPullback k K g' f' f h hdim hnodal
-  let : X.Over (Spec (.of k)) := ⟨f⟩
-  let : X'.Over (Spec (.of K)) := ⟨f'⟩
-  have : IsProper (X ↘ Spec (.of k)) := inferInstanceAs (IsProper f)
-  have : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop) :=
-    inferInstanceAs (IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop))
+  let : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨f⟩
+  let : X'.Over (AlgebraicGeometry.Spec (.of K)) := ⟨f'⟩
+  have : AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k)) := inferInstanceAs (AlgebraicGeometry.IsProper f)
+  have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop) :=
+    inferInstanceAs (IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop))
   have := hp'
-  have : IsProper (X' ↘ Spec (.of K)) := inferInstanceAs (IsProper f')
-  have : IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ (X' ↘ Spec (.of K)).appTop) := hgl'
+  have : AlgebraicGeometry.IsProper (X' ↘ AlgebraicGeometry.Spec (.of K)) := inferInstanceAs (AlgebraicGeometry.IsProper f')
+  have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ (X' ↘ AlgebraicGeometry.Spec (.of K)).appTop) := hgl'
   obtain ⟨hg, htail, hbridge⟩ := hst
   obtain ⟨hinv, hamp⟩ := h0E3P k X hdim hnodal htail hbridge.snd hg
   have : SheafOfModules.IsInvertible X.toRingedSpace.presheaf
@@ -558,11 +560,11 @@ theorem hasGenusTwoNoRationalTailNoRationalBridge_of_isPullback_of
     hinv
   have hamp₀ : Scheme.Modules.IsAmple X (Stacks.Duality.dualizingSheafOverField f) := hamp
   obtain ⟨φ⟩ := hbc f g' f' h
-  have : IsAffineHom g' := MorphismProperty.of_isPullback h.flip inferInstance
-  have : CompactSpace X' := QuasiCompact.compactSpace_of_compactSpace f'
+  have : AlgebraicGeometry.IsAffineHom g' := MorphismProperty.of_isPullback h.flip inferInstance
+  have : CompactSpace X' := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f'
   have hinvP : SheafOfModules.IsInvertible X'.toRingedSpace.presheaf
       (structureSheafRing X'.toRingedSpace).property
-      ((Scheme.Modules.pullback g').obj (Stacks.Duality.dualizingSheafOverField f)) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback g').obj (Stacks.Duality.dualizingSheafOverField f)) :=
     SheafOfModules.isInvertible_pullback g' _
   have hinv' : SheafOfModules.IsInvertible X'.toRingedSpace.presheaf
       (structureSheafRing X'.toRingedSpace).property (Stacks.Duality.dualizingSheafOverField f') :=
@@ -580,62 +582,62 @@ rational bridge, so has `T`: `V` is the base change of `T` along the identity of
 nodal of dimension one with `H⁰ = k`, and `T` is in turn the base change of `V`, so
 `AlgebraicGeometry.hasGenusTwoNoRationalTailNoRationalBridge_of_isPullback_of` applies. -/
 theorem hasGenusTwoNoRationalTailNoRationalBridge_of_iso_of
-    (h0E3P : ∀ (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-      [IsProper (X ↘ Spec (.of k))], topologicalKrullDim X = 1 →
-      ∀ [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)],
+    (h0E3P : ∀ (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+      [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))], topologicalKrullDim X = 1 →
+      ∀ [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop)],
       Stacks.Curves.HasAtWorstNodalSingularities k X →
       (∀ C : X.IdealSheafData, ¬ IsRationalTail k X C) →
       (∀ C : X.IdealSheafData, ¬ IsRationalBridge k X C) →
-      2 ≤ genus (X ↘ Spec (.of k)) →
+      2 ≤ genus (X ↘ AlgebraicGeometry.Spec (.of k)) →
       ∃ _ : SheafOfModules.IsInvertible X.toRingedSpace.presheaf
           (structureSheafRing X.toRingedSpace).property
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))),
-        Scheme.Modules.IsAmple X (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))))
-    (h0E63 : ∀ (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-      [IsProper (X ↘ Spec (.of k))], topologicalKrullDim X = 1 →
-      ∀ [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)],
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))),
+        Scheme.Modules.IsAmple X (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))))
+    (h0E63 : ∀ (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+      [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))], topologicalKrullDim X = 1 →
+      ∀ [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop)],
       Stacks.Curves.HasAtWorstNodalSingularities k X →
       ∀ C : X.IdealSheafData, IsRationalTail k X C →
       ∀ (hCdim : topologicalKrullDim C.subscheme ≤ 1)
       [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
-        ((Scheme.Modules.pullback C.subschemeι).obj
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))))],
-      invertibleCurveDegree k (C.subschemeι ≫ (X ↘ Spec (.of k))) hCdim
-        ((Scheme.Modules.pullback C.subschemeι).obj
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)))) < 0)
-    (h0E64 : ∀ (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-      [IsProper (X ↘ Spec (.of k))], topologicalKrullDim X = 1 →
-      ∀ [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)],
+        ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))))],
+      invertibleCurveDegree k (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))) hCdim
+        ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k)))) < 0)
+    (h0E64 : ∀ (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+      [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))], topologicalKrullDim X = 1 →
+      ∀ [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop)],
       Stacks.Curves.HasAtWorstNodalSingularities k X →
       ∀ C : X.IdealSheafData, IsRationalBridge k X C →
       ∀ (hCdim : topologicalKrullDim C.subscheme ≤ 1)
       [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
-        ((Scheme.Modules.pullback C.subschemeι).obj
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))))],
-      invertibleCurveDegree k (C.subschemeι ≫ (X ↘ Spec (.of k))) hCdim
-        ((Scheme.Modules.pullback C.subschemeι).obj
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)))) = 0)
-    (hbc : ∀ {k K : Type u} [Field k] [Field K] [Algebra k K] {X X' : Scheme.{u}}
-      (f : X ⟶ Spec (.of k)) [IsProper f] (g' : X' ⟶ X) (f' : X' ⟶ Spec (.of K))
-      (h : IsPullback g' f' f (Spec.map (CommRingCat.ofHom (algebraMap k K)))),
+        ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))))],
+      invertibleCurveDegree k (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))) hCdim
+        ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k)))) = 0)
+    (hbc : ∀ {k K : Type u} [Field k] [Field K] [Algebra k K] {X X' : AlgebraicGeometry.Scheme.{u}}
+      (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (g' : X' ⟶ X) (f' : X' ⟶ AlgebraicGeometry.Spec (.of K))
+      (h : IsPullback g' f' f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))),
       haveI := isProper_of_isPullback_specMapAlgebraMap k K g' f' f h
-      Nonempty ((Scheme.Modules.pullback g').obj (Stacks.Duality.dualizingSheafOverField f) ≅
+      Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback g').obj (Stacks.Duality.dualizingSheafOverField f) ≅
         Stacks.Duality.dualizingSheafOverField f'))
-    (k : Type u) [Field k] {V T : Scheme.{u}} (fV : V ⟶ Spec (.of k)) (fT : T ⟶ Spec (.of k))
+    (k : Type u) [Field k] {V T : AlgebraicGeometry.Scheme.{u}} (fV : V ⟶ AlgebraicGeometry.Spec (.of k)) (fT : T ⟶ AlgebraicGeometry.Spec (.of k))
     (e : V ≅ T) (he : e.hom ≫ fT = fV)
-    [IsProper fT] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ fT.appTop)]
+    [AlgebraicGeometry.IsProper fT] [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ fT.appTop)]
     (hdim : topologicalKrullDim T = 1)
-    (hnodal : letI : T.Over (Spec (.of k)) := ⟨fT⟩
+    (hnodal : letI : T.Over (AlgebraicGeometry.Spec (.of k)) := ⟨fT⟩
       Stacks.Curves.HasAtWorstNodalSingularities k T)
     (hst : HasGenusTwoNoRationalTailNoRationalBridge k fV) :
     HasGenusTwoNoRationalTailNoRationalBridge k fT := by
-  have : IsIso (Spec.map (CommRingCat.ofHom (algebraMap k k))) :=
-    inferInstanceAs (IsIso (Spec.map (𝟙 (CommRingCat.of k))))
-  have hγ : Spec.map (CommRingCat.ofHom (algebraMap k k)) = 𝟙 (Spec (.of k)) :=
-    Spec.map_id _
-  have hV : IsPullback e.hom fV fT (Spec.map (CommRingCat.ofHom (algebraMap k k))) :=
+  have : IsIso (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k))) :=
+    inferInstanceAs (IsIso (AlgebraicGeometry.Spec.map (𝟙 (CommRingCat.of k))))
+  have hγ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k)) = 𝟙 (AlgebraicGeometry.Spec (.of k)) :=
+    AlgebraicGeometry.Spec.map_id _
+  have hV : IsPullback e.hom fV fT (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k))) :=
     IsPullback.of_horiz_isIso ⟨by rw [he, hγ, Category.comp_id]⟩
-  have hT : IsPullback e.inv fT fV (Spec.map (CommRingCat.ofHom (algebraMap k k))) :=
+  have hT : IsPullback e.inv fT fV (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k))) :=
     IsPullback.of_horiz_isIso ⟨by rw [← he, Iso.inv_hom_id_assoc, hγ, Category.comp_id]⟩
   obtain ⟨hpV, hglV, hdimV, hnodalV⟩ :=
     isProper_and_isIso_globalSections_and_dim_and_nodal_of_isPullback k k e.hom fV fT hV hdim
@@ -659,52 +661,52 @@ Conversely, a presentation of the fibre over the tautological point `Spec k = W`
 Stacks 0E3P (`h0E3P`), Stacks 0E63 and 0E64 (`h0E63`, `h0E64`) and part (2) of Stacks 0E32 for the
 dualizing sheaf (`hbc`), each in the shape of its statement. -/
 theorem hasStableFibres_curveFamilyOverFieldOfProper_iff_of
-    (h0E3P : ∀ (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-      [IsProper (X ↘ Spec (.of k))], topologicalKrullDim X = 1 →
-      ∀ [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)],
+    (h0E3P : ∀ (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+      [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))], topologicalKrullDim X = 1 →
+      ∀ [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop)],
       Stacks.Curves.HasAtWorstNodalSingularities k X →
       (∀ C : X.IdealSheafData, ¬ IsRationalTail k X C) →
       (∀ C : X.IdealSheafData, ¬ IsRationalBridge k X C) →
-      2 ≤ genus (X ↘ Spec (.of k)) →
+      2 ≤ genus (X ↘ AlgebraicGeometry.Spec (.of k)) →
       ∃ _ : SheafOfModules.IsInvertible X.toRingedSpace.presheaf
           (structureSheafRing X.toRingedSpace).property
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))),
-        Scheme.Modules.IsAmple X (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))))
-    (h0E63 : ∀ (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-      [IsProper (X ↘ Spec (.of k))], topologicalKrullDim X = 1 →
-      ∀ [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)],
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))),
+        Scheme.Modules.IsAmple X (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))))
+    (h0E63 : ∀ (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+      [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))], topologicalKrullDim X = 1 →
+      ∀ [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop)],
       Stacks.Curves.HasAtWorstNodalSingularities k X →
       ∀ C : X.IdealSheafData, IsRationalTail k X C →
       ∀ (hCdim : topologicalKrullDim C.subscheme ≤ 1)
       [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
-        ((Scheme.Modules.pullback C.subschemeι).obj
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))))],
-      invertibleCurveDegree k (C.subschemeι ≫ (X ↘ Spec (.of k))) hCdim
-        ((Scheme.Modules.pullback C.subschemeι).obj
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)))) < 0)
-    (h0E64 : ∀ (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-      [IsProper (X ↘ Spec (.of k))], topologicalKrullDim X = 1 →
-      ∀ [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)],
+        ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))))],
+      invertibleCurveDegree k (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))) hCdim
+        ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k)))) < 0)
+    (h0E64 : ∀ (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+      [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))], topologicalKrullDim X = 1 →
+      ∀ [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop)],
       Stacks.Curves.HasAtWorstNodalSingularities k X →
       ∀ C : X.IdealSheafData, IsRationalBridge k X C →
       ∀ (hCdim : topologicalKrullDim C.subscheme ≤ 1)
       [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
-        ((Scheme.Modules.pullback C.subschemeι).obj
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))))],
-      invertibleCurveDegree k (C.subschemeι ≫ (X ↘ Spec (.of k))) hCdim
-        ((Scheme.Modules.pullback C.subschemeι).obj
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)))) = 0)
-    (hbc : ∀ {k K : Type u} [Field k] [Field K] [Algebra k K] {X X' : Scheme.{u}}
-      (f : X ⟶ Spec (.of k)) [IsProper f] (g' : X' ⟶ X) (f' : X' ⟶ Spec (.of K))
-      (h : IsPullback g' f' f (Spec.map (CommRingCat.ofHom (algebraMap k K)))),
+        ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))))],
+      invertibleCurveDegree k (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))) hCdim
+        ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k)))) = 0)
+    (hbc : ∀ {k K : Type u} [Field k] [Field K] [Algebra k K] {X X' : AlgebraicGeometry.Scheme.{u}}
+      (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (g' : X' ⟶ X) (f' : X' ⟶ AlgebraicGeometry.Spec (.of K))
+      (h : IsPullback g' f' f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))),
       haveI := isProper_of_isPullback_specMapAlgebraMap k K g' f' f h
-      Nonempty ((Scheme.Modules.pullback g').obj (Stacks.Duality.dualizingSheafOverField f) ≅
+      Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback g').obj (Stacks.Duality.dualizingSheafOverField f) ≅
         Stacks.Duality.dualizingSheafOverField f'))
     (k : Type u) [Field k] {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W)
-    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1) :
-    letI : ((BigFppfOver.toScheme B integerBase hZ).obj T).Over (Spec (.of k)) :=
+    letI : ((BigFppfOver.toScheme B integerBase hZ).obj T).Over (AlgebraicGeometry.Spec (.of k)) :=
       ⟨(BigFppfOver.toScheme B integerBase hZ).map g ≫ eqToHom hW⟩
     (Stacks.Curves.HasAtWorstNodalSingularities k
         ((BigFppfOver.toScheme B integerBase hZ).obj T) ∧
@@ -716,7 +718,7 @@ theorem hasStableFibres_curveFamilyOverFieldOfProper_iff_of
         ((BigFppfOver.toScheme B integerBase hZ).map g ≫ eqToHom hW)) := by
   rintro ⟨hnodal, hdim1, hglob⟩
   rcases W with ⟨⟨W0, hW0⟩, ⟨⟨⟩⟩, Wh⟩
-  change W0 = Spec (.of k) at hW
+  change W0 = AlgebraicGeometry.Spec (.of k) at hW
   subst hW
   simp only [eqToHom_refl, Category.comp_id] at hnodal hglob ⊢
   have := hproper
@@ -760,20 +762,20 @@ theorem hasStableFibres_curveFamilyOverFieldOfProper_iff_of
       ((BigFppfOver.toScheme B integerBase hZ).map v) _ e he hdim1 hnodal hV
   · intro hT p
     let v : p.siteObject ⟶ (Over.mk Wh : BigFppfOver B integerBase hZ) := p.value
-    refine ⟨pullback g v, pullback.snd g v, yoneda.map (pullback.fst g v), ?_, ?_⟩
+    refine ⟨Limits.pullback g v, pullback.snd g v, yoneda.map (pullback.fst g v), ?_, ?_⟩
     · change IsPullback (yoneda.map (pullback.fst g v)) (yoneda.map (pullback.snd g v))
         (yoneda.map g) (yonedaEquiv.symm v)
       rw [hσ]
       exact (IsPullback.of_hasPullback g v).map yoneda
-    · let γ : Spec (.of p.carrier) ⟶ Spec (.of k) := (BigFppfOver.toScheme B integerBase hZ).map v
-      let : Algebra k p.carrier := (Spec.preimage γ).hom.toAlgebra
-      have hγ : Spec.map (CommRingCat.ofHom (algebraMap k p.carrier)) = γ := by
-        change Spec.map (CommRingCat.ofHom (Spec.preimage γ).hom) = γ
-        rw [CommRingCat.ofHom_hom, Spec.map_preimage]
+    · let γ : AlgebraicGeometry.Spec (.of p.carrier) ⟶ AlgebraicGeometry.Spec (.of k) := (BigFppfOver.toScheme B integerBase hZ).map v
+      let : Algebra k p.carrier := (AlgebraicGeometry.Spec.preimage γ).hom.toAlgebra
+      have hγ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k p.carrier)) = γ := by
+        change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (AlgebraicGeometry.Spec.preimage γ).hom) = γ
+        rw [CommRingCat.ofHom_hom, AlgebraicGeometry.Spec.map_preimage]
       have h' : IsPullback ((BigFppfOver.toScheme B integerBase hZ).map (pullback.fst g v))
           ((BigFppfOver.toScheme B integerBase hZ).map (pullback.snd g v))
           ((BigFppfOver.toScheme B integerBase hZ).map g)
-          (Spec.map (CommRingCat.ofHom (algebraMap k p.carrier))) := by
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k p.carrier))) := by
         rw [hγ]
         exact (IsPullback.of_hasPullback g v).map (BigFppfOver.toScheme B integerBase hZ)
       exact hasGenusTwoNoRationalTailNoRationalBridge_of_isPullback_of h0E3P h0E63 h0E64 hbc k
@@ -793,57 +795,57 @@ point `Spec K → Spec k` is `X_K`. -/
 theorem isStableCurveFamily_curveFamilyOverFieldOfProper_iff_of
     (hpush : ∀ X : CurveFamily B hZ, CurveFamily.HasBijectiveGlobalFunctionsOnFieldFibres B hZ X →
       HasUniversallyBijectiveGlobalFunctions B hZ X)
-    (hsch : ∀ (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-      [LocallyOfFiniteType (X ↘ Spec (.of k))],
-      IsAtWorstNodalOfRelativeDimensionOne (X ↘ Spec (.of k)) ↔
+    (hsch : ∀ (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+      [AlgebraicGeometry.LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))],
+      IsAtWorstNodalOfRelativeDimensionOne (X ↘ AlgebraicGeometry.Spec (.of k)) ↔
         (Stacks.Curves.HasAtWorstNodalSingularities k X ∧ TopologicalSpace.Equidimensional X ∧
           ∀ Z ∈ irreducibleComponents X, topologicalKrullDim Z = (1 : WithBot ℕ∞)))
-    (h0E3P : ∀ (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-      [IsProper (X ↘ Spec (.of k))], topologicalKrullDim X = 1 →
-      ∀ [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)],
+    (h0E3P : ∀ (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+      [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))], topologicalKrullDim X = 1 →
+      ∀ [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop)],
       Stacks.Curves.HasAtWorstNodalSingularities k X →
       (∀ C : X.IdealSheafData, ¬ IsRationalTail k X C) →
       (∀ C : X.IdealSheafData, ¬ IsRationalBridge k X C) →
-      2 ≤ genus (X ↘ Spec (.of k)) →
+      2 ≤ genus (X ↘ AlgebraicGeometry.Spec (.of k)) →
       ∃ _ : SheafOfModules.IsInvertible X.toRingedSpace.presheaf
           (structureSheafRing X.toRingedSpace).property
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))),
-        Scheme.Modules.IsAmple X (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))))
-    (h0E63 : ∀ (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-      [IsProper (X ↘ Spec (.of k))], topologicalKrullDim X = 1 →
-      ∀ [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)],
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))),
+        Scheme.Modules.IsAmple X (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))))
+    (h0E63 : ∀ (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+      [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))], topologicalKrullDim X = 1 →
+      ∀ [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop)],
       Stacks.Curves.HasAtWorstNodalSingularities k X →
       ∀ C : X.IdealSheafData, IsRationalTail k X C →
       ∀ (hCdim : topologicalKrullDim C.subscheme ≤ 1)
       [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
-        ((Scheme.Modules.pullback C.subschemeι).obj
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))))],
-      invertibleCurveDegree k (C.subschemeι ≫ (X ↘ Spec (.of k))) hCdim
-        ((Scheme.Modules.pullback C.subschemeι).obj
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)))) < 0)
-    (h0E64 : ∀ (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-      [IsProper (X ↘ Spec (.of k))], topologicalKrullDim X = 1 →
-      ∀ [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)],
+        ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))))],
+      invertibleCurveDegree k (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))) hCdim
+        ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k)))) < 0)
+    (h0E64 : ∀ (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+      [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))], topologicalKrullDim X = 1 →
+      ∀ [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop)],
       Stacks.Curves.HasAtWorstNodalSingularities k X →
       ∀ C : X.IdealSheafData, IsRationalBridge k X C →
       ∀ (hCdim : topologicalKrullDim C.subscheme ≤ 1)
       [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
-        ((Scheme.Modules.pullback C.subschemeι).obj
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))))],
-      invertibleCurveDegree k (C.subschemeι ≫ (X ↘ Spec (.of k))) hCdim
-        ((Scheme.Modules.pullback C.subschemeι).obj
-          (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)))) = 0)
-    (hbc : ∀ {k K : Type u} [Field k] [Field K] [Algebra k K] {X X' : Scheme.{u}}
-      (f : X ⟶ Spec (.of k)) [IsProper f] (g' : X' ⟶ X) (f' : X' ⟶ Spec (.of K))
-      (h : IsPullback g' f' f (Spec.map (CommRingCat.ofHom (algebraMap k K)))),
+        ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k))))],
+      invertibleCurveDegree k (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))) hCdim
+        ((AlgebraicGeometry.Scheme.Modules.pullback C.subschemeι).obj
+          (Stacks.Duality.dualizingSheafOverField (X ↘ AlgebraicGeometry.Spec (.of k)))) = 0)
+    (hbc : ∀ {k K : Type u} [Field k] [Field K] [Algebra k K] {X X' : AlgebraicGeometry.Scheme.{u}}
+      (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (g' : X' ⟶ X) (f' : X' ⟶ AlgebraicGeometry.Spec (.of K))
+      (h : IsPullback g' f' f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))),
       haveI := isProper_of_isPullback_specMapAlgebraMap k K g' f' f h
-      Nonempty ((Scheme.Modules.pullback g').obj (Stacks.Duality.dualizingSheafOverField f) ≅
+      Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback g').obj (Stacks.Duality.dualizingSheafOverField f) ≅
         Stacks.Duality.dualizingSheafOverField f'))
     (k : Type u) [Field k] {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W)
-    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1) :
-    letI : ((BigFppfOver.toScheme B integerBase hZ).obj T).Over (Spec (.of k)) :=
+    letI : ((BigFppfOver.toScheme B integerBase hZ).obj T).Over (AlgebraicGeometry.Spec (.of k)) :=
       ⟨(BigFppfOver.toScheme B integerBase hZ).map g ≫ eqToHom hW⟩
     IsStableCurveFamily B hZ (curveFamilyOverFieldOfProper B hZ g k hW hproper hdim) ↔
       ((Stacks.Curves.HasAtWorstNodalSingularities k
@@ -891,9 +893,9 @@ theorem curvesStable_isOpenSubstack_and_factors_iff_of_inputs
     (hopen : IsOpenCurvesLocus B hZ (CurveFamily.HasBijectiveGlobalFunctionsOnFieldFibres B hZ))
     (hpush : ∀ X : CurveFamily B hZ, CurveFamily.HasBijectiveGlobalFunctionsOnFieldFibres B hZ X →
       HasUniversallyBijectiveGlobalFunctions B hZ X)
-    (hsch : ∀ (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-      [LocallyOfFiniteType (X ↘ Spec (.of k))],
-      IsAtWorstNodalOfRelativeDimensionOne (X ↘ Spec (.of k)) ↔
+    (hsch : ∀ (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+      [AlgebraicGeometry.LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))],
+      IsAtWorstNodalOfRelativeDimensionOne (X ↘ AlgebraicGeometry.Spec (.of k)) ↔
         (Stacks.Curves.HasAtWorstNodalSingularities k X ∧ TopologicalSpace.Equidimensional X ∧
           ∀ Z ∈ irreducibleComponents X, topologicalKrullDim Z = (1 : WithBot ℕ∞)))
     (hrel : IsOpenCurvesLocusWithin B hZ (IsPrestableCurveFamily B hZ)
@@ -917,14 +919,14 @@ theorem curvesStable_isOpenSubstack_and_factors_iff_of_inputs
           z ⋙ ObjectProperty.ι (IsStableCurveFamily B hZ) = y) ↔
         IsStableCurveFamily B hZ (y.obj (Over.mk (𝟙 U.left))))) ∧
     (∀ (k : Type u) [Field k] {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W)
-      (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-      (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+      (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+      (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
       (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1)
       (U : BigFppfOver B integerBase hZ)
       (y : BigFppfOver B U.left.obj U.left.property ⥤ CurveFamily B hZ),
       y ⋙ curvesProjectionOver B hZ = Over.map U.hom →
       (y.obj (Over.mk (𝟙 U.left)) ≅ curveFamilyOverFieldOfProper B hZ g k hW hproper hdim) →
-      letI : ((BigFppfOver.toScheme B integerBase hZ).obj T).Over (Spec (.of k)) :=
+      letI : ((BigFppfOver.toScheme B integerBase hZ).obj T).Over (AlgebraicGeometry.Spec (.of k)) :=
         ⟨(BigFppfOver.toScheme B integerBase hZ).map g ≫ eqToHom hW⟩
       (((∃ z : BigFppfOver B U.left.obj U.left.property ⥤
           ObjectProperty.FullSubcategory (IsStableCurveFamily B hZ),
@@ -982,3 +984,4 @@ theorem curvesStable_isOpenSubstack_and_factors_iff_of_inputs
 end AlgebraicGeometry
 
 end
+end Stacks

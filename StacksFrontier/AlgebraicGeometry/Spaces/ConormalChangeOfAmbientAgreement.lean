@@ -107,15 +107,17 @@ is introduced by an `Iso`-level `rfl` and read out by a generic lemma.
 * [Stacks Project, Tag 09RR](https://stacks.math.columbia.edu/tag/09RR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Represented
 
@@ -194,7 +196,7 @@ theorem representedConormalTail_comp :
         modulePullbackKernelIdealSheafDefiningIdealSheafIso B S hS k hk ≪≫
           representedDefiningIdealPullbackConormalSheafIso B S hS k ≪≫
             (representedSmallEtaleModuleEquivalence B S hS T').functor.mapIso
-              ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+              ((SmallEtale.associatedModule (associatedBigEtaleSite B)
                   ((BigFppfOver.toScheme B S hS).obj T') T'.left.property).mapIso
                 (Stacks.CartierConormal.conormalSheafIsoPullbackSelf
                   ((BigFppfOver.toScheme B S hS).map k)))).hom ≫
@@ -259,7 +261,7 @@ noncomputable abbrev coborderComparisonTailIso :
         (representedSpaceMap B S hS (immersionCoborderLift B S hS j))
         (isImmersion_representedSpaceMap_immersionCoborderLift B S hS j) ≅
       (representedSmallEtaleModuleEquivalence B S hS R).functor.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj R) R.left.property).obj
           (Stacks.ClosedImmersion.conormalSheaf
             ((BigFppfOver.toScheme B S hS).map
@@ -273,7 +275,7 @@ noncomputable abbrev coborderComparisonTailIso :
       representedDefiningIdealPullbackConormalSheafIso B S hS
           (immersionCoborderLift B S hS j) ≪≫
         (representedSmallEtaleModuleEquivalence B S hS R).functor.mapIso
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj R) R.left.property).mapIso
             (Stacks.CartierConormal.conormalSheafIsoPullbackSelf
               ((BigFppfOver.toScheme B S hS).map (immersionCoborderLift B S hS j))))
@@ -303,7 +305,7 @@ theorem coborderComparisonTailIso_hom :
           (representedDefiningIdealPullbackConormalSheafIso B S hS
                 (immersionCoborderLift B S hS j)).hom ≫
             ((representedSmallEtaleModuleEquivalence B S hS R).functor.mapIso
-              ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+              ((SmallEtale.associatedModule (associatedBigEtaleSite B)
                   ((BigFppfOver.toScheme B S hS).obj R) R.left.property).mapIso
                 (Stacks.CartierConormal.conormalSheafIsoPullbackSelf
                   ((BigFppfOver.toScheme B S hS).map
@@ -318,7 +320,7 @@ theorem coborderComparisonTailIso_hom :
     (representedDefiningIdealPullbackConormalSheafIso B S hS
       (immersionCoborderLift B S hS j))
     ((representedSmallEtaleModuleEquivalence B S hS R).functor.mapIso
-      ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj R) R.left.property).mapIso
         (Stacks.CartierConormal.conormalSheafIsoPullbackSelf
           ((BigFppfOver.toScheme B S hS).map (immersionCoborderLift B S hS j)))))
@@ -425,12 +427,12 @@ theorem conormalChangeOfAmbientAgreement :
             (⟨yoneda.obj R, isAlgebraicSpace_yoneda B S hS R⟩ :
               AlgebraicSpaces B S hS)).hom.app
           ((representedSmallEtaleModuleEquivalence B S hS R).functor.obj
-            ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+            ((SmallEtale.associatedModule (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj R) R.left.property).obj
               (Stacks.ClosedImmersion.conormalSheaf
                 ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom))) ≫
         ((representedSmallEtaleModuleEquivalence B S hS R).functor.mapIso
-              ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+              ((SmallEtale.associatedModule (associatedBigEtaleSite B)
                   ((BigFppfOver.toScheme B S hS).obj R) R.left.property).mapIso
                 (Stacks.Immersion.conormalSheafSelfIso
                   ((BigFppfOver.toScheme B S hS).map j)))).hom ≫
@@ -451,3 +453,4 @@ end Coborder
 end AlgebraicGeometry.Space
 
 end
+end Stacks

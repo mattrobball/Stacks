@@ -106,11 +106,11 @@ public theorem exists_generator_map_maximalIdeal_of_deltaInvariant_eq_one (A : T
   have hgspan' : J = Ideal.span {g} := hgspan
   have hgJ : g ∈ J := hgspan' ▸ Ideal.mem_span_singleton_self g
   obtain ⟨θ, hθ⟩ : ∃ θ : A, algebraMap A C θ = g := hJle hgJ
-  obtain ⟨f, hfm, hfrad⟩ := exists_radical_span_eq_maximalIdeal (A := A) hdim
+  obtain ⟨f, hfm, hfrad⟩ := IsLocalRing.exists_radical_span_eq_maximalIdeal (A := A) hdim
   have hfnzd : f ∈ nonZeroDivisors A :=
-    (notMem_minimalPrimes_iff_mem_nonZeroDivisors_of_depth_eq_one hdim
-      (depth_eq_one_of_isReduced hdim) f).mp
-      ((radical_span_eq_maximalIdeal_iff_notMem_minimalPrimes hdim hfm).mp hfrad)
+    (IsLocalRing.notMem_minimalPrimes_iff_mem_nonZeroDivisors_of_depth_eq_one hdim
+      (IsLocalRing.depth_eq_one_of_isReduced hdim) f).mp
+      ((IsLocalRing.radical_span_eq_maximalIdeal_iff_notMem_minimalPrimes hdim hfm).mp hfrad)
   have hfnzdC : algebraMap A C f ∈ nonZeroDivisors C :=
     algebraMap_mem_nonZeroDivisors_integralClosure hfnzd
   have hfJ : algebraMap A C f ∈ J := Ideal.mem_map_of_mem (algebraMap A C) hfm

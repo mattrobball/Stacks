@@ -35,13 +35,14 @@ polynomial algebra on `W` over the divided power envelope of `J` itself.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 universe u
 
 namespace Crystalline
 
-open DividedPowers
+open _root_.DividedPowers
 
 variable {A : DividedPowerRing.{u}} {B : Type u} [CommRing B]
 
@@ -78,44 +79,44 @@ public theorem dividedPowerEnvelopeAddVariables (f : A →+* B) (J : Ideal B)
     (D : DividedPowerEnvelope A f J hJ)
     (E : DividedPowerEnvelope A (MvPolynomial.C.comp f)
       (polynomialEnvelopeIdeal J W) (baseIdeal_le_polynomialEnvelopeIdeal f J hJ W)) :
-    ∃ e : E.object ≃+* setIndexedDividedPowerPolynomialAlgebra D.object W,
+    ∃ e : E.object ≃+* DividedPowers.setIndexedDividedPowerPolynomialAlgebra D.object W,
       DividedPowers.IsDPMorphism E.object.dividedPowers
-        (setIndexedDividedPowerPolynomialDividedPowers D.object W) e.toRingHom ∧
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers D.object W) e.toRingHom ∧
       DividedPowers.IsDPMorphism
-        (setIndexedDividedPowerPolynomialDividedPowers D.object W)
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers D.object W)
         E.object.dividedPowers e.symm.toRingHom ∧
       (∀ b : B, e (E.algebraMap.toRingHom (MvPolynomial.C b)) =
-        algebraMap D.object (setIndexedDividedPowerPolynomialAlgebra D.object W)
+        algebraMap D.object (DividedPowers.setIndexedDividedPowerPolynomialAlgebra D.object W)
           (D.algebraMap.toRingHom b)) ∧
       (∀ i : W, e (E.algebraMap.toRingHom (MvPolynomial.X i)) =
-        dividedPowerPolynomialVariable D.object i) := by
+        DividedPowers.dividedPowerPolynomialVariable D.object i) := by
   classical
-  let P := setIndexedDividedPowerPolynomialAlgebra D.object W
-  let Pdp : DividedPowerRing := .of P (dividedPowerPolynomialIdeal D.object.ideal W)
-    (setIndexedDividedPowerPolynomialDividedPowers D.object W)
-  let coeff := setIndexedDividedPowerPolynomialCoefficientDPMorphism D.object W
-  let xvar (i : W) := dividedPowerPolynomialVariable D.object i
+  let P := DividedPowers.setIndexedDividedPowerPolynomialAlgebra D.object W
+  let Pdp : DividedPowerRing := .of P (DividedPowers.dividedPowerPolynomialIdeal D.object.ideal W)
+    (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers D.object W)
+  let coeff := DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism D.object W
+  let xvar (i : W) := DividedPowers.dividedPowerPolynomialVariable D.object i
   let coeffB : B →+* P := coeff.toRingHom.comp D.algebraMap.toRingHom
   let polyToP : MvPolynomial W B →+* P := MvPolynomial.eval₂Hom coeffB xvar
   have hPolyIdeal :
       Ideal.map polyToP (polynomialEnvelopeIdeal J W) ≤
-        dividedPowerPolynomialIdeal D.object.ideal W := by
+        DividedPowers.dividedPowerPolynomialIdeal D.object.ideal W := by
     change Ideal.map polyToP
       (J.map MvPolynomial.C + Ideal.span (Set.range MvPolynomial.X)) ≤
-        dividedPowerPolynomialIdeal D.object.ideal W
+        DividedPowers.dividedPowerPolynomialIdeal D.object.ideal W
     rw [Ideal.add_eq_sup, Ideal.map_sup, Ideal.map_map]
     refine sup_le (Ideal.map_le_iff_le_comap.mpr fun b hb => ?_)
       (Ideal.map_le_iff_le_comap.mpr (Ideal.span_le.2 ?_))
-    · change polyToP (MvPolynomial.C b) ∈ dividedPowerPolynomialIdeal D.object.ideal W
+    · change polyToP (MvPolynomial.C b) ∈ DividedPowers.dividedPowerPolynomialIdeal D.object.ideal W
       rw [MvPolynomial.eval₂Hom_C]
       exact coeff.ideal_comp (Ideal.mem_map_of_mem _
         (D.algebraMap.ideal_comp (Ideal.mem_map_of_mem _ hb)))
     · rintro _ ⟨i, rfl⟩
-      change polyToP (MvPolynomial.X i) ∈ dividedPowerPolynomialIdeal D.object.ideal W
+      change polyToP (MvPolynomial.X i) ∈ DividedPowers.dividedPowerPolynomialIdeal D.object.ideal W
       rw [MvPolynomial.eval₂Hom_X']
-      exact variable_mem_polynomialIdeal D.object i
+      exact DividedPowers.variable_mem_polynomialIdeal D.object i
   let polyPair : IdealPair.Hom (polynomialEnvelopeIdeal J W)
-      (dividedPowerPolynomialIdeal D.object.ideal W) :=
+      (DividedPowers.dividedPowerPolynomialIdeal D.object.ideal W) :=
     IdealPair.Hom.ofRingHom polyToP hPolyIdeal
   let baseToP := coeff.comp D.structureMap
   have hPolyBase :
@@ -157,7 +158,7 @@ public theorem dividedPowerEnvelopeAddVariables (f : A →+* B) (J : Ideal B)
     E.algebraMap.ideal_comp (Ideal.mem_map_of_mem _
       (Ideal.mem_sup_right (Ideal.subset_span ⟨i, rfl⟩)))
   let varToE : W → E.object.ideal := fun i => ⟨_, hVarE i⟩
-  let u := existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial
+  let u := DividedPowers.existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial
     D.object W E.object dToE varToE
   let pDP := Classical.choose u.exists
   have hp : pDP.comp coeff = dToE ∧ ∀ i : W, pDP (xvar i) = varToE i :=
@@ -174,9 +175,9 @@ public theorem dividedPowerEnvelopeAddVariables (f : A →+* B) (J : Ideal B)
         RingHom.congr_fun hDAlg b, show eDP (E.algebraMap.toRingHom (MvPolynomial.C b)) =
         polyToP (MvPolynomial.C b) from RingHom.congr_fun hEPoly _]
       simp [polyToP, coeffB]
-  let coeffP : W → dividedPowerPolynomialIdeal D.object.ideal W := fun i =>
-    ⟨xvar i, variable_mem_polynomialIdeal D.object i⟩
-  let uP := existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial
+  let coeffP : W → DividedPowers.dividedPowerPolynomialIdeal D.object.ideal W := fun i =>
+    ⟨xvar i, DividedPowers.variable_mem_polynomialIdeal D.object i⟩
+  let uP := DividedPowers.existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial
     D.object W Pdp coeff coeffP
   have hCompVar (i : W) : (eDP.comp pDP) (xvar i) = xvar i := by
     change eDP (pDP (xvar i)) = xvar i
@@ -185,10 +186,10 @@ public theorem dividedPowerEnvelopeAddVariables (f : A →+* B) (J : Ideal B)
       _ = polyToP (MvPolynomial.X i) := RingHom.congr_fun hEPoly (MvPolynomial.X i)
       _ = xvar i := by simp [polyToP]
   have hCompP : eDP.comp pDP = DividedPowers.DPMorphism.id
-      (setIndexedDividedPowerPolynomialDividedPowers D.object W) :=
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers D.object W) :=
     uP.unique (y₁ := eDP.comp pDP)
       (y₂ := DividedPowers.DPMorphism.id
-        (setIndexedDividedPowerPolynomialDividedPowers D.object W))
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers D.object W))
       ⟨(congrArg eDP.comp hp.1).trans hDComp, hCompVar⟩ ⟨rfl, fun _ => rfl⟩
   have hCoeffComp : pDP.toRingHom.comp coeffB = coeffToE := by
     ext b
@@ -240,3 +241,4 @@ public theorem dividedPowerEnvelopeAddVariables (f : A →+* B) (J : Ideal B)
 end Crystalline
 
 end
+end Stacks

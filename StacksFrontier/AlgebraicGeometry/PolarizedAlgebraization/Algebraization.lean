@@ -164,7 +164,7 @@ theorem flat_limitProjToBase : Flat (T.limitProjToBase d₀ hd₀) := by
 include hT in
 /-- **`Proj B ⟶ Spec R` is of finite presentation.** -/
 theorem finitePresentation_limitProjToBase :
-    _root_.AlgebraicGeometry.FinitePresentation (T.limitProjToBase d₀ hd₀) := by
+    AlgebraicGeometry.FinitePresentation (T.limitProjToBase d₀ hd₀) := by
   have := (T.tow d₀ hd₀).finitePresentation_lim hT
   exact AlgebraicGeometry.Proj.finitePresentation_toSpecZero_comp_algebraMap _
 
@@ -185,7 +185,7 @@ theorem flat_toBase : Flat (relativeProj (T.limitAlgebra d₀ hd₀)).toBase := 
 include hT in
 /-- **`X = Proj_{Spec R}(B̃) ⟶ Spec R` is of finite presentation.** -/
 theorem finitePresentation_toBase :
-    _root_.AlgebraicGeometry.FinitePresentation (relativeProj (T.limitAlgebra d₀ hd₀)).toBase := by
+    AlgebraicGeometry.FinitePresentation (relativeProj (T.limitAlgebra d₀ hd₀)).toBase := by
   obtain ⟨h1, h2, h3⟩ := T.finitePresentation_limitProjToBase d₀ hd₀ hT
   rw [toBase_eq]
   exact ⟨inferInstance, inferInstance, inferInstance⟩
@@ -298,7 +298,7 @@ include hθ in
 /-- **`𝒪_{Proj B}(1)|_{X_0} ≅ ℒ_0`.** -/
 def levelZeroTwistIso :
     (Scheme.Modules.pullback (T.levelZeroInclusion d₀ hd₀ hT)).obj
-        (twistingSheaf (T.tow d₀ hd₀).limGrading 1) ≅ T.L 0 :=
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (T.tow d₀ hd₀).limGrading 1) ≅ T.L 0 :=
   ((Scheme.Modules.pullbackComp (T.levelInclusion d₀ hd₀ hT 0)
       (inv (projComparison (T.tow d₀ hd₀).limGrading))).app _).symm ≪≫
     (Scheme.Modules.pullback (T.levelInclusion d₀ hd₀ hT 0)).mapIso
@@ -309,7 +309,7 @@ include hT in
 /-- `𝒪_{Proj B}(1)` is of finite presentation. -/
 theorem isFinitePresentation_limitTwist :
     _root_.SheafOfModules.IsFinitePresentation.{u, u, u}
-      (twistingSheaf (T.tow d₀ hd₀).limGrading 1) := by
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (T.tow d₀ hd₀).limGrading 1) := by
   have := (T.tow d₀ hd₀).finitePresentation_lim hT
   exact Stacks.ProjTwistFinitePresentation.isFinitePresentation_twistingSheaf _
     (fun r => SetLike.algebraMap_mem_graded _ r) 1
@@ -318,7 +318,7 @@ include hT hθ in
 /-- **`𝒪_{Proj B}(1)` is invertible.** -/
 theorem isInvertibleModule_limitTwist :
     IsInvertibleModule (AlgebraicGeometry.Proj (T.tow d₀ hd₀).limGrading)
-      (twistingSheaf (T.tow d₀ hd₀).limGrading 1) := by
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (T.tow d₀ hd₀).limGrading 1) := by
   have := T.isClosedImmersion_levelBase_zero d₀ hd₀ hT
   have := T.isProper_limitProjToBase d₀ hd₀ hT
   have := T.isFinitePresentation_limitTwist d₀ hd₀ hT
@@ -326,7 +326,7 @@ theorem isInvertibleModule_limitTwist :
   exact @isInvertibleModule_of_isPullback _ _ _ _ _ _ _ _
     (T.isPullback_levelZeroInclusion d₀ hd₀ hT) _
     (T.mem_range_levelBase_zero d₀ hd₀ hT) _ _ (T.finitePresentation_limitProjToBase d₀ hd₀ hT)
-    (twistingSheaf (T.tow d₀ hd₀).limGrading 1) (T.isFinitePresentation_limitTwist d₀ hd₀ hT)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (T.tow d₀ hd₀).limGrading 1) (T.isFinitePresentation_limitTwist d₀ hd₀ hT)
     (AlgebraicGeometry.Proj.isFlatOver_twistingSheaf _ (fun d => inferInstance) 1) (T.L 0) _
     (T.levelZeroTwistIso d₀ hd₀ hT hθ)
 
@@ -335,12 +335,12 @@ include hT hθ in
 theorem isAmple_limitTwist :
     haveI := T.isInvertibleModule_limitTwist d₀ hd₀ hT hθ
     IsAmple (AlgebraicGeometry.Proj (T.tow d₀ hd₀).limGrading)
-      (twistingSheaf (T.tow d₀ hd₀).limGrading 1) := by
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (T.tow d₀ hd₀).limGrading 1) := by
   have := T.isInvertibleModule_limitTwist d₀ hd₀ hT hθ
   have := T.isClosedImmersion_levelBase_zero d₀ hd₀ hT
   have := T.isProper_limitProjToBase d₀ hd₀ hT
   exact isAmple_of_isPullback (T.isPullback_levelZeroInclusion d₀ hd₀ hT)
-    (T.mem_range_levelBase_zero d₀ hd₀ hT) (twistingSheaf (T.tow d₀ hd₀).limGrading 1) (T.L 0)
+    (T.mem_range_levelBase_zero d₀ hd₀ hT) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (T.tow d₀ hd₀).limGrading 1) (T.L 0)
     T.isAmple
     (T.levelZeroTwistIso d₀ hd₀ hT hθ)
 

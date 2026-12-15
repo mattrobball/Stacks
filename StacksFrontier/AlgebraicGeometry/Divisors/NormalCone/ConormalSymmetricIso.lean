@@ -251,7 +251,7 @@ theorem isIso_conormalSymmetricHom_app_of_hasPrincipalChartBasis (i : Z ⟶ X) [
     IsIso ((conormalSymmetricHom i).app n) := by
   rcases lt_or_ge n 0 with hn | hn
   · refine ⟨0, ?_, ?_⟩
-    · exact (Scheme.Modules.isZero_symmetricAlgebra_piece Z
+    · exact (AlgebraicGeometry.Scheme.Modules.isZero_symmetricAlgebra_piece Z
         ((conormalAlgebra i).algebra.piece 1) n hn).eq_of_src _ _
     · exact ((conormalAlgebra i).negative_isZero n hn).eq_of_src _ _
   obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le hn
@@ -283,7 +283,7 @@ theorem hasPrincipalChartBasis_of_isEffectiveCartierDivisor (D : X.IdealSheafDat
   have hUU₀ : (⟨U, hUaff⟩ : X.affineOpens).val ≤ U₀.val := fun y hy => (hUle hy).1
   have hUU₁ : (⟨U, hUaff⟩ : X.affineOpens).val ≤ U₁.val := fun y hy => (hUle hy).2
   refine ⟨⟨U, hUaff⟩,
-    isClosedImmersion_resLE_of_le_coborderRange D.subschemeι U (hUU₀.trans hU₀cob),
+    AlgebraicGeometry.isClosedImmersion_resLE_of_le_coborderRange D.subschemeι U (hUU₀.trans hU₀cob),
     (X.presheaf.map (homOfLE hUU₁).op).hom f₁, hxU, ?_, ?_, ?_⟩
   · exact fun y hy => hU₀V (hUU₀ hy)
   · exact Stacks.Divisors.ker_app_eq_span_res D U₁.property

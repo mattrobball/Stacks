@@ -79,14 +79,16 @@ the sections; that is `AlgebraicGeometry.hasResolutionProperty_of_isAmpleFamily`
 * [Stacks Project, Tag 0FXR](https://stacks.math.columbia.edu/tag/0FXR)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory AlgebraicGeometry TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.TopologicalSpace Opposite
 open Stacks.SheafOfModules
 
 universe u v
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- The `n`th tensor power `L^{⊗ n}` of a module on a scheme, for `n : ℕ`. This is the
 site-level tensor power taken for the open-cover topology on `X`. -/
@@ -102,7 +104,7 @@ def nonvanishingSet (X : Scheme.{u}) (M : X.Modules) (s : M.sections) : Set X.ca
 /-- The nonvanishing locus of a global section on a scheme is the ringed-space nonvanishing
 locus of Stacks Tag 01CY, read on the underlying ringed space. -/
 theorem nonvanishingSet_eq (X : Scheme.{u}) (M : X.Modules) (s : M.sections) :
-    X.nonvanishingSet M s =
+    (AlgebraicGeometry.Scheme.nonvanishingSet X M s) =
       Stacks.SheafOfModules.nonvanishingLocus (X := X.toLocallyRingedSpace.toRingedSpace) M s :=
   rfl
 
@@ -117,8 +119,8 @@ structure IsAmpleFamily {I : Type v} (X : Scheme.{u}) (L : I → X.Modules) : Pr
   /-- Every point lies in an affine nonvanishing locus of a global section of a positive tensor
   power of some member of the family. -/
   exists_affine_nonvanishing (x : X.carrier) :
-    ∃ (i : I) (n : ℕ) (_ : 1 ≤ n) (s : (X.tensorPow (L i) n).sections) (U : X.Opens),
-      (U : Set X.carrier) = X.nonvanishingSet (X.tensorPow (L i) n) s ∧
+    ∃ (i : I) (n : ℕ) (_ : 1 ≤ n) (s : ((AlgebraicGeometry.Scheme.tensorPow X (L i) n)).sections) (U : X.Opens),
+      (U : Set X.carrier) = (AlgebraicGeometry.Scheme.nonvanishingSet X ((AlgebraicGeometry.Scheme.tensorPow X (L i) n)) s) ∧
         x ∈ U ∧ IsAffineOpen U
 
 namespace IsAmpleFamily
@@ -126,7 +128,7 @@ namespace IsAmpleFamily
 variable {I : Type v} {X : Scheme.{u}} {L : I → X.Modules}
 
 /-- The underlying space of a scheme carrying an ample family is quasi-compact. -/
-theorem compactSpace_carrier (hL : X.IsAmpleFamily L) : CompactSpace X.carrier :=
+theorem compactSpace_carrier (hL : (AlgebraicGeometry.Scheme.IsAmpleFamily X L)) : CompactSpace X.carrier :=
   hL.compactSpace
 
 end IsAmpleFamily
@@ -138,11 +140,11 @@ nonvanishing locus of a global section of a positive tensor power of a member of
 Quasi-compactness is what makes the cover finite: the nonvanishing loci supplied pointwise by
 `IsAmpleFamily.exists_affine_nonvanishing` already cover `X`, and a finite subfamily suffices. -/
 theorem exists_finite_affine_nonvanishing_cover {I : Type v} (X : Scheme.{u})
-    (L : I → X.Modules) (hL : X.IsAmpleFamily L) :
+    (L : I → X.Modules) (hL : (AlgebraicGeometry.Scheme.IsAmpleFamily X L)) :
     ∃ (m : ℕ) (i : Fin m → I) (n : Fin m → ℕ) (U : Fin m → X.Opens)
-      (s : ∀ k, (X.tensorPow (L (i k)) (n k)).sections),
+      (s : ∀ k, ((AlgebraicGeometry.Scheme.tensorPow X (L (i k)) (n k))).sections),
       IsOpenCover U ∧ ∀ k, 1 ≤ n k ∧ IsAffineOpen (U k) ∧
-        (U k : Set X.carrier) = X.nonvanishingSet (X.tensorPow (L (i k)) (n k)) (s k) := by
+        (U k : Set X.carrier) = (AlgebraicGeometry.Scheme.nonvanishingSet X ((AlgebraicGeometry.Scheme.tensorPow X (L (i k)) (n k))) (s k)) := by
   have : CompactSpace X.carrier := hL.compactSpace
   choose i n hn s U hEq hx hAff using hL.exists_affine_nonvanishing
   -- the pointwise nonvanishing loci already cover `X`
@@ -166,3 +168,4 @@ add_to_sga "6 II 2.2.4" AlgebraicGeometry.Scheme.IsAmpleFamily
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

@@ -26,6 +26,7 @@ operations built from them, `φ ∘ c_n = c'_n ∘ φ`.
 * [Stacks Project, Tag 0ESD](https://stacks.math.columbia.edu/tag/0ESD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry.Space.PrivateChern
@@ -72,3 +73,4 @@ theorem map_chernSeq_of_intertwines (h : ∀ i x, φ (t i x) = t' i (φ x)) (n :
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

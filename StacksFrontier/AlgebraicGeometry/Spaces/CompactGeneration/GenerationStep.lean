@@ -27,6 +27,7 @@ This is the induction step of the proof of [Stacks, Tag 09IY].
 * `AlgebraicGeometry.Space.exists_compact_generator_of_eds`: the induction step.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.commShift_quasicoherentDerivedEtalePullback
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance] AlgebraicGeometry.Space.isClosedUnderIsomorphisms_qcohDerived
@@ -41,11 +42,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
@@ -53,7 +55,7 @@ attribute [local instance] HasDerivedCategory.standard etaleModulePullback_addit
 attribute [local instance] smallEtaleRingedSite_hasSheafify_addCommGrpCat
   smallEtaleRingedSite_wEqualsLocallyBijective_addCommGrpCat
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {W : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {Uo : Subfunctor W.obj} {fV : V ⟶ W.obj}
 
@@ -70,8 +72,8 @@ theorem isZero_restrictSnd_koszul (hsq : IsElementaryDistinguishedSquare B S hS 
   intro q
   refine IsZero.of_iso (isZero_of_forall_exists_sieve (edsInter B S hS hsq) _
     fun U' => ⟨_, hb U', fun Y g hg => ?_⟩)
-    (((etaleModulePullback.{u, u} B S hS (edsSnd B S hS hsq)
-      (isEtale_edsSnd B S hS hsq)).mapDerivedCategoryHomologyIso q).app _)
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS (edsSnd B S hS hsq)
+      (isEtale_edsSnd B S hS hsq)) q)).app _)
   obtain ⟨a, ha, hu⟩ := hg
   exact subsingleton_homology_koszul_sections l _ ⟨a, ha, hu⟩ q
 
@@ -151,14 +153,14 @@ end Square
 distinguished square with `W` quasi-separated, `U` quasi-compact and `V` affine. For every compact
 object `G` of `D_QCoh(𝒪_U)` there is a compact object `E` of `D_QCoh(𝒪_W)` with
 `E|_U ≅ G ⊕ G[1]`. -/
-theorem exists_isCompactObject_restrictOpen_iso_biprod_shift (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_isCompactObject_restrictOpen_iso_biprod_shift (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hsq : IsElementaryDistinguishedSquare B S hS W.property Uo fV) (hVa : IsAffineSpace B S hS V)
     (hUqc : IsQuasiCompactSpace B S hS Uo.toFunctor)
     (hWqs : IsAbsolutelyQuasiSeparated B S hS hZ W.obj)
     (G : QuasicoherentDerivedCategory.{u, u} B S hS (edsOpen B S hS hsq).obj
         (edsOpen B S hS hsq).property)
-    (hGc : IsCompactObject.{u} G) :
-    ∃ E : QuasicoherentDerivedCategory.{u, u} B S hS W.obj W.property, IsCompactObject.{u} E ∧
+    (hGc : CategoryTheory.IsCompactObject.{u} G) :
+    ∃ E : QuasicoherentDerivedCategory.{u, u} B S hS W.obj W.property, CategoryTheory.IsCompactObject.{u} E ∧
       Nonempty ((quasicoherentDerivedEtalePullback B S hS (edsOpenHom B S hS hsq)
         (isEtale_edsOpenHom B S hS hsq)).obj E ≅ G ⊞ G⟦(1 : ℤ)⟧) := by
   have hVqc : IsQuasiCompactSpace B S hS V := hVa.isQuasiCompactSpace
@@ -202,7 +204,7 @@ theorem exists_isCompactObject_restrictOpen_iso_biprod_shift (hZ : B.Contains (�
       (isQuasiSeparated_edsFst B S hS hZ (hsq := hsq) hVqs) hGc)
   -- the glued object
   let A := G ⊞ G⟦(1 : ℤ)⟧
-  have hA : IsCompactObject.{u} A := isCompactObject_biprod hGc (isCompactObject_shift hGc 1)
+  have hA : CategoryTheory.IsCompactObject.{u} A := CategoryTheory.isCompactObject_biprod hGc (CategoryTheory.isCompactObject_shift hGc 1)
   have : bU.Additive := inferInstance
   have := preservesBinaryBiproducts_of_preservesBiproducts bU
   let eA : bU.obj A ≅ bV.obj c :=
@@ -217,14 +219,14 @@ theorem exists_isCompactObject_restrictOpen_iso_biprod_shift (hZ : B.Contains (�
     isIso_quasicoherentDerivedEtaleAdjunction_counit_app B S hS _ _ hVq hVs N
       (isIso_etaleDerivedModuleAdjunction_counit_edsEtale B S hS hsq N.obj
         ((QcohDerived B S hS _).ι.map_isZero hN))
-  obtain ⟨E₁, ⟨eU⟩, ⟨eV⟩⟩ := exists_glue_of_excision adjU adjV adjι
+  obtain ⟨E₁, ⟨eU⟩, ⟨eV⟩⟩ := CategoryTheory.Pretriangulated.exists_glue_of_excision adjU adjV adjι
     (qcohEdsBaseChangeIso hsq hUq hUs hSq hSs) hUV hexc A c eA
-  have hE₁ : IsCompactObject.{u} E₁ := by
+  have hE₁ : CategoryTheory.IsCompactObject.{u} E₁ := by
     refine isCompactObject_of_isQcohCompact_restrict_eds hsq E₁
-      (isQcohCompact_of_isCompactObject B S hS _ (aU.obj E₁) (isCompactObject_of_iso eU hA))
-      (isQcohCompact_of_isCompactObject B S hS _ (aV.obj E₁) (isCompactObject_of_iso eV hc)) ?_
+      (isQcohCompact_of_isCompactObject B S hS _ (aU.obj E₁) (CategoryTheory.isCompactObject_of_iso eU hA))
+      (isQcohCompact_of_isCompactObject B S hS _ (aV.obj E₁) (CategoryTheory.isCompactObject_of_iso eV hc)) ?_
     have hP := isQcohCompact_of_isCompactObject B S hS _ (bV.obj (aV.obj E₁))
-      (isCompactObject_of_iso (bV.mapIso eV)
+      (CategoryTheory.isCompactObject_of_iso (bV.mapIso eV)
         (isCompactObject_quasicoherentDerivedEtalePullback_obj B S hS _ _ hSq hSs hc))
     exact hP.of_iso ((Dualizing.mapDerivedCategoryCompNatIso _ _ _
       (edsFactorIsoEtale B S hS hsq)).app E₁.obj)
@@ -234,15 +236,15 @@ theorem exists_isCompactObject_restrictOpen_iso_biprod_shift (hZ : B.Contains (�
 elementary distinguished square with `W` quasi-separated, `U` quasi-compact and `V` affine. If
 `D_QCoh(𝒪_U)` has a compact object which is a weak triangulated generator, so has
 `D_QCoh(𝒪_W)`. -/
-theorem exists_compact_generator_of_eds (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_compact_generator_of_eds (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hsq : IsElementaryDistinguishedSquare B S hS W.property Uo fV) (hVa : IsAffineSpace B S hS V)
     (hUqc : IsQuasiCompactSpace B S hS Uo.toFunctor)
     (hWqs : IsAbsolutelyQuasiSeparated B S hS hZ W.obj)
     (G : QuasicoherentDerivedCategory.{u, u} B S hS (edsOpen B S hS hsq).obj
         (edsOpen B S hS hsq).property)
-    (hGc : IsCompactObject.{u} G) (hG : (ObjectProperty.singleton G).IsWeakTriangulatedGenerator) :
+    (hGc : CategoryTheory.IsCompactObject.{u} G) (hG : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton G))) :
     ∃ E : QuasicoherentDerivedCategory.{u, u} B S hS W.obj W.property,
-      IsCompactObject.{u} E ∧ (ObjectProperty.singleton E).IsWeakTriangulatedGenerator := by
+      CategoryTheory.IsCompactObject.{u} E ∧ (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E)) := by
   obtain ⟨E₁, hE₁, ⟨eU⟩⟩ :=
     exists_isCompactObject_restrictOpen_iso_biprod_shift hZ hsq hVa hUqc hWqs G hGc
   have hVqc : IsQuasiCompactSpace B S hS V := hVa.isQuasiCompactSpace
@@ -278,12 +280,12 @@ theorem exists_compact_generator_of_eds (hZ : B.Contains (⊤_ Scheme.{u}))
       (qcohDerived_derivedModulePushforward_obj B S hS _ hVq hVs Kd (qcohDerived_koszul l))
   let K' : QuasicoherentDerivedCategory.{u, u} B S hS W.obj W.property := ⟨_, hK'qc⟩
   -- compactness
-  have hK' : IsCompactObject.{u} K' :=
+  have hK' : CategoryTheory.IsCompactObject.{u} K' :=
     isCompactObject_of_isQcohCompact B S hS W K' (isQcohCompact_lowerShriek _ _
       (isQcohCompact_of_isCompactObject B S hS (edsEtale B S hS hsq)
         (koszulQuasicoherent (edsEtale B S hS hsq).property l)
         (isCompactObject_koszulQuasicoherent _ hT hTa l)))
-  refine ⟨E₁ ⊞ K', isCompactObject_biprod hE₁ hK', fun M hM => ?_⟩
+  refine ⟨E₁ ⊞ K', CategoryTheory.isCompactObject_biprod hE₁ hK', fun M hM => ?_⟩
   -- generation
   have hEn : ∀ (n : ℤ) (y : (E₁ ⊞ K')⟦n⟧ ⟶ M), y = 0 := fun n y =>
     hM y ⟨E₁ ⊞ K', n, Iso.refl _, (ObjectProperty.singleton_iff _ _).2 rfl⟩
@@ -299,8 +301,8 @@ theorem exists_compact_generator_of_eds (hZ : B.Contains (⊤_ Scheme.{u}))
     intro n y
     let ιV := (QcohDerived B S hS (edsEtale B S hS hsq)).ι
     let ιW := (QcohDerived B S hS W).ι
-    let adjS := (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
-      (isEtale_edsEtaleHom B S hS hsq)).mapDerivedCategory
+    let adjS := (CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
+      (isEtale_edsEtaleHom B S hS hsq)))
     let y₁ : (ιV.obj (koszulQuasicoherent (edsEtale B S hS hsq).property l))⟦n⟧ ⟶
         ιV.obj (aV.obj M) :=
       (ιV.commShiftIso n).inv.app (koszulQuasicoherent (edsEtale B S hS hsq).property l) ≫ ιV.map y
@@ -328,7 +330,7 @@ theorem exists_compact_generator_of_eds (hZ : B.Contains (⊤_ Scheme.{u}))
     rw [ObjectProperty.singleton_iff] at hY
     subst hY
     rw [← Category.id_comp f, ← e.hom_inv_id, Category.assoc, h a (e.inv ≫ f), comp_zero]
-  exact isZero_of_orthogonal_glue adjU adjι (qcohEdsRestrictInterIso hsq)
+  exact CategoryTheory.Pretriangulated.isZero_of_orthogonal_glue adjU adjι (qcohEdsRestrictInterIso hsq)
     (qcohEdsBaseChangeIso hsq hUq hUs hSq hSs) (isZero_of_isZero_qcohRestrict_eds hsq)
     (koszulQuasicoherent (edsEtale B S hS hsq).property l)
     (IsZero.of_full_of_faithful_of_isZero (QcohDerived B S hS _).ι _ hKP)
@@ -340,3 +342,4 @@ theorem exists_compact_generator_of_eds (hZ : B.Contains (⊤_ Scheme.{u}))
 end AlgebraicGeometry.Space
 
 end
+end Stacks

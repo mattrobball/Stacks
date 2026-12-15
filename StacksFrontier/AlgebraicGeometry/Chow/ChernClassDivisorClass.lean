@@ -245,7 +245,7 @@ end Relation
 section Divisor
 
 variable (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p]
-  [IsIntegral X] (n : ℤ) (hn : schemeDeltaDimension C p = (n : EInt)) (L : X.Modules)
+  [AlgebraicGeometry.IsIntegral X] (n : ℤ) (hn : schemeDeltaDimension C p = (n : EInt)) (L : X.Modules)
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
 
 /-- **The cap product of Stacks 02SO on the fundamental cycle is the Weil divisor class of
@@ -281,7 +281,7 @@ private theorem firstChernClassCap_fundamentalCycle_eq_cast {d : ℤ} (hd : d = 
 
 /-! ### Stacks 02U2 -/
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 /-- Stacks 02TI for `L` in every degree: the cap product with the first Chern class of `L`
 factors through rational equivalence (`Stacks.Chow.firstChernCapFactorsEverywhere`). -/
 theorem firstChernClassCap_factors :

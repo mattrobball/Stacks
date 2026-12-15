@@ -36,6 +36,7 @@ public import Mathlib.Topology.Sheaves.Init
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 
@@ -129,3 +130,4 @@ public noncomputable abbrev ringGlobalDimension (R : Type u) [Ring R] : WithBot 
   ⨆ M : ModuleCat.{u} R, projectiveDimension M
 
 end
+end Stacks

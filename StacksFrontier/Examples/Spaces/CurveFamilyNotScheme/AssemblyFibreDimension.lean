@@ -102,7 +102,7 @@ theorem topologicalKrullDimAt_fiber_cubicToLine_le_one (z : cubicBlowup k h3) :
       ((cubicToLine k h3).asFiber z) ≤ 1 := by
   have : CompactSpace (cubicBlowup k h3) :=
     QuasiCompact.compactSpace_of_compactSpace (cubicToLine k h3)
-  have : IsNoetherian (cubicBlowup k h3) := {}
+  have : AlgebraicGeometry.IsNoetherian (cubicBlowup k h3) := {}
   have : JacobsonSpace (affineLine k) := inferInstanceAs (JacobsonSpace (PrimeSpectrum _))
   have h := topologicalKrullDimAt_fiber_le_of_isDominant (cubicToLine k h3)
     (not_subsingleton_affineLine k) (n := 1)

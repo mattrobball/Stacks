@@ -47,9 +47,10 @@ limit of the situation restricted along `U₀ ⟶ X₀`.
 * [Stacks Project, Situation 0DKU](https://stacks.math.columbia.edu/tag/0DKU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe w u
 
@@ -63,8 +64,9 @@ theorem CategoryTheory.PullbackData.bijective_factorHom_of_fullyFaithful {A : Ty
     (hf.map_bijective _ _)
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace DescentSituation
 
@@ -72,7 +74,7 @@ namespace DescentSituation
 
 section Relative
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type w} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type w} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : DescentSituation B S hS hZ I)
 
 /-- **Situation 09RH as Situation 0DKU**: the inverse system, its limit and its chosen index are
@@ -118,9 +120,9 @@ end Relative
 
 section Affine
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   {D : DescentSituation B S hS hZ I} {T : BigFppfOver B S hS}
-  (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+  (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
   (u : yoneda.obj T ⟶ (stagesSystem D).obj (op (baseStage D)))
   (hconv : SiteContainsBaseChangeLimits B S hS D.system)
 
@@ -228,11 +230,11 @@ end Affine
 
 section Transport
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   {D : DescentSituation B S hS hZ I} {U₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   (hU₀ : IsAlgebraicSpace B S hS U₀) (g : U₀ ⟶ D.toRelative.X₀)
   (hgflat : IsFlat B S hS g) (hgfp : IsFinitePresentation B S hS g)
-  {T : BigFppfOver B S hS} (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+  {T : BigFppfOver B S hS} (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
   (e : U₀ ≅ yoneda.obj T) (u : yoneda.obj T ⟶ (stagesSystem D).obj (op (baseStage D)))
   (hu : e.inv ≫ g = u) (hconv : SiteContainsBaseChangeLimits B S hS D.system)
 
@@ -325,3 +327,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

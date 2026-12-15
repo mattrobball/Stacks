@@ -34,13 +34,15 @@ their intersection `W''` through the conclusion of Stacks 0GD6 for the two proje
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- One inclusion of kernels between two chart presentations of the same fibre product. -/
 private theorem ker_le_ker_of_isPullback_presentation {X Y V : FppfSheaf B S hS}
@@ -102,7 +104,7 @@ theorem ker_eq_ker_of_isPullback_presentation {X Y V : FppfSheaf B S hS} {f : X 
     (ker_le_ker_of_isPullback_presentation hA eV sq₁ hC₁ eU₁ g₁ hg₁ sq₂ hC₂ eU₂ g₂ hg₂)
 
 /-- If `I * ker g = ⊥`, then `I.comap f` multiplies `ker (g ∘ f)` into `ker f`. -/
-private theorem _root_.Ideal.comap_mul_ker_comp_le_ker {R R' T : Type*} [CommRing R] [CommRing R']
+private theorem _root_.Stacks.Ideal.comap_mul_ker_comp_le_ker {R R' T : Type*} [CommRing R] [CommRing R']
     [CommRing T] (f : R →+* R') (g : R' →+* T) {I : Ideal R'} (hI : I * RingHom.ker g = ⊥) :
     I.comap f * RingHom.ker (g.comp f) ≤ RingHom.ker f := by
   rw [Ideal.mul_le]
@@ -124,12 +126,12 @@ private theorem exists_isOpen_mul_ker_le_of_isPullback_presentation {W' W Q V : 
     {D : QuotientSystem B S hS A} (eV : V ≅ formalSpectrum D)
     {C : Type u} [CommRing C] [TopologicalSpace C] [IsTopologicalRing C]
     [IsLinearTopology C C] [IsNoetherianRing C] (hCa : TopologicalRing.IsAdic C)
-    {E : QuotientSystem B S hS C} (e : pullback w b ≅ formalSpectrum E) (φ : ContinuousHom D E)
+    {E : QuotientSystem B S hS C} (e : Limits.pullback w b ≅ formalSpectrum E) (φ : ContinuousHom D E)
     (hφ : pullback.snd w b = e.hom ≫ formalSpectrumMap hAw φ ≫ eV.inv) :
     ∃ J : Ideal A, IsOpen (J : Set A) ∧ ∃ (R : Type u) (_ : CommRing R) (_ : TopologicalSpace R)
       (_ : IsTopologicalRing R) (_ : IsLinearTopology R R)
       (_ : TopologicalRing.IsWeaklyAdmissible R) (E' : QuotientSystem B S hS R)
-      (e' : pullback p (pullback.fst w b) ≅ formalSpectrum E') (g : ContinuousHom D E'),
+      (e' : Limits.pullback p (pullback.fst w b) ≅ formalSpectrum E') (g : ContinuousHom D E'),
       IsPullback (pullback.fst p (pullback.fst w b))
         (pullback.snd p (pullback.fst w b) ≫ pullback.snd w b) (p ≫ w) b ∧
       pullback.snd p (pullback.fst w b) ≫ pullback.snd w b =
@@ -169,12 +171,12 @@ theorem exists_isOpen_mul_ker_le_of_hasAnnihilatedKer {W Yc Q V : FppfSheaf B S 
     {D : QuotientSystem B S hS A} (eV : V ≅ formalSpectrum D)
     {CW : Type u} [CommRing CW] [TopologicalSpace CW] [IsTopologicalRing CW]
     [IsLinearTopology CW CW] [IsNoetherianRing CW] (hCWa : TopologicalRing.IsAdic CW)
-    {EW : QuotientSystem B S hS CW} (eW : pullback w b ≅ formalSpectrum EW)
+    {EW : QuotientSystem B S hS CW} (eW : Limits.pullback w b ≅ formalSpectrum EW)
     (φW : ContinuousHom D EW)
     (hφW : pullback.snd w b = eW.hom ≫ formalSpectrumMap hAw φW ≫ eV.inv)
     {CY : Type u} [CommRing CY] [TopologicalSpace CY] [IsTopologicalRing CY]
     [IsLinearTopology CY CY] [IsNoetherianRing CY] (hCYa : TopologicalRing.IsAdic CY)
-    {EY : QuotientSystem B S hS CY} (eY : pullback y b ≅ formalSpectrum EY)
+    {EY : QuotientSystem B S hS CY} (eY : Limits.pullback y b ≅ formalSpectrum EY)
     (φY : ContinuousHom D EY)
     (hφY : pullback.snd y b = eY.hom ≫ formalSpectrumMap hAw φY ≫ eV.inv) :
     ∃ L : Ideal A, IsOpen (L : Set A) ∧ L * RingHom.ker φY.toRingHom ≤ RingHom.ker φW.toRingHom ∧
@@ -190,3 +192,4 @@ theorem exists_isOpen_mul_ker_le_of_hasAnnihilatedKer {W Yc Q V : FppfSheaf B S 
     (Ideal.mul_mono inf_le_right (hKW.trans hK.le)).trans hL₂K⟩
 
 end AlgebraicGeometry.FormalSpace
+end Stacks

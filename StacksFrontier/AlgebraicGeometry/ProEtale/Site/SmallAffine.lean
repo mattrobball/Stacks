@@ -36,19 +36,21 @@ of `S_{affine, proétale}` is quasi-compact.
 * [Stacks Project, Tag 090H](https://stacks.math.columbia.edu/tag/090H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigProetaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An object of the small pro-étale site of `S` is *affine* when its underlying scheme is. -/
 abbrev IsAffineSmallProetale : ObjectProperty (SmallProetale B S hS) :=
-  fun U ↦ IsAffine U.obj.left.obj
+  fun U ↦ AlgebraicGeometry.IsAffine U.obj.left.obj
 
 /-- The category `S_{affine, proétale}`: the full subcategory of the small pro-étale site of `S`
 on its affine objects. -/
@@ -61,11 +63,11 @@ abbrev inclusion : SmallAffineProetale B S hS ⥤ SmallProetale B S hS :=
   (IsAffineSmallProetale B S hS).ι
 
 /-- The underlying scheme of an affine object of the small pro-étale site. -/
-abbrev toScheme : SmallAffineProetale B S hS ⥤ Scheme.{u} :=
+abbrev toScheme : SmallAffineProetale B S hS ⥤ AlgebraicGeometry.Scheme.{u} :=
   inclusion B S hS ⋙ SmallProetale.toScheme B S hS
 
 /-- Every object of the affine small pro-étale site has affine underlying scheme. -/
-instance isAffine_left (U : SmallAffineProetale B S hS) : IsAffine U.obj.obj.left.obj :=
+instance isAffine_left (U : SmallAffineProetale B S hS) : AlgebraicGeometry.IsAffine U.obj.obj.left.obj :=
   U.property
 
 /-- The coverings of `S_{affine, proétale}`: the standard pro-étale coverings, that is the finite
@@ -113,21 +115,21 @@ theorem isSite_isCovering : IsSite (IsCovering B S hS) := by
   · intro E hE V g
     obtain ⟨P, a, b, hpb, hcov⟩ := B.covering_isSite.2.2
       ⟨K.obj E.1, E.2.map K⟩ hE.1 (K.obj V) (K.map g)
-    have hPaff (i : E.2.I₀) : IsAffine (B.inclusion.obj (P i)) := by
-      have h₁ : IsAffine (B.inclusion.obj (K.obj (E.2.X i))) := (E.2.X i).property
-      have h₂ : IsAffine (B.inclusion.obj (K.obj V)) := V.property
-      have h₃ : IsAffine (B.inclusion.obj (K.obj E.1)) := E.1.property
-      have h₄ : IsAffine (B.inclusion.obj ((E.2.map K).X i)) := (E.2.X i).property
-      exact IsAffine.of_isPullback ((hpb i).map B.inclusion)
-    have hweak (i : E.2.I₀) : WeaklyEtale (B.inclusion.map (b i ≫ V.obj.obj.hom)) := by
-      have hEf : WeaklyEtale (B.inclusion.map (K.map (E.2.f i))) := by
+    have hPaff (i : E.2.I₀) : AlgebraicGeometry.IsAffine (B.inclusion.obj (P i)) := by
+      have h₁ : AlgebraicGeometry.IsAffine (B.inclusion.obj (K.obj (E.2.X i))) := (E.2.X i).property
+      have h₂ : AlgebraicGeometry.IsAffine (B.inclusion.obj (K.obj V)) := V.property
+      have h₃ : AlgebraicGeometry.IsAffine (B.inclusion.obj (K.obj E.1)) := E.1.property
+      have h₄ : AlgebraicGeometry.IsAffine (B.inclusion.obj ((E.2.map K).X i)) := (E.2.X i).property
+      exact AlgebraicGeometry.IsAffine.of_isPullback ((hpb i).map B.inclusion)
+    have hweak (i : E.2.I₀) : AlgebraicGeometry.WeaklyEtale (B.inclusion.map (b i ≫ V.obj.obj.hom)) := by
+      have hEf : AlgebraicGeometry.WeaklyEtale (B.inclusion.map (K.map (E.2.f i))) := by
         have hm := hE.1.1
         change ((E.2.map K).map B.inclusion).presieve₀ ∈
-          Scheme.proetalePrecoverage _ at hm
-        exact ((Scheme.presieve₀_mem_precoverage_iff _).mp hm.2).2 i
-      have hbi : WeaklyEtale (B.inclusion.map (b i)) :=
+          AlgebraicGeometry.Scheme.proetalePrecoverage _ at hm
+        exact ((AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).mp hm.2).2 i
+      have hbi : AlgebraicGeometry.WeaklyEtale (B.inclusion.map (b i)) :=
         MorphismProperty.IsStableUnderBaseChange.of_isPullback ((hpb i).map B.inclusion) hEf
-      have hV : WeaklyEtale (B.inclusion.map V.obj.obj.hom) := V.obj.property
+      have hV : AlgebraicGeometry.WeaklyEtale (B.inclusion.map V.obj.obj.hom) := V.obj.property
       rw [B.inclusion.map_comp]
       infer_instance
     let Q (i : E.2.I₀) : SmallAffineProetale B S hS :=
@@ -151,8 +153,8 @@ theorem isSite_isCovering : IsSite (IsCovering B S hS) := by
 /-- Every object of the affine small pro-étale site is a quasi-compact object for its
 topology. -/
 theorem isQuasiCompactObject (U : SmallAffineProetale B S hS) :
-    (topology B S hS).IsQuasiCompactObject U :=
-  GrothendieckTopology.isQuasiCompactObject_of_isSite _ (isSite_isCovering B S hS)
+    (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (topology B S hS) U) :=
+  CategoryTheory.GrothendieckTopology.isQuasiCompactObject_of_isSite _ (isSite_isCovering B S hS)
     (fun _ h ↦ h.2) _ (fun _ _ ↦ Iff.rfl) U
 
 end SmallAffineProetale
@@ -160,3 +162,4 @@ end SmallAffineProetale
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

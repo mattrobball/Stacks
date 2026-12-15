@@ -242,12 +242,12 @@ public theorem exists_systemMap_isKernelCokernelAnnihilatedByPower_of_isAdicComp
     (K : (Spec (.of A)).IdealSheafData)
     (hf : IsIso (f ∣_ K.support.compl))
     (G : CoherentAdicSystems (baseIdealSheafOnSpec A I))
-    (F : X.Modules) [F.IsCoherent] :
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-    letI : IsNoetherian X :=
+    letI : AlgebraicGeometry.IsNoetherian X :=
       { toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian f
         toCompactSpace := QuasiCompact.compactSpace_of_compactSpace f }
-    letI : ((Scheme.Modules.pushforward f).obj F).IsCoherent :=
+    letI : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) :=
       AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f F
     ∀ β : (coherentAdicPullback f (baseIdealSheafOnSpec A I)).obj G ≅
       (Stacks.Algebraization.completionFunctor X
@@ -260,10 +260,10 @@ public theorem exists_systemMap_isKernelCokernelAnnihilatedByPower_of_isAdicComp
           directImageComparison f (baseIdealSheafOnSpec A I) G ⟨F, inferInstance⟩ β := by
   intro β
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  let : IsNoetherian X :=
+  let : AlgebraicGeometry.IsNoetherian X :=
     { toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian f
       toCompactSpace := QuasiCompact.compactSpace_of_compactSpace f }
-  let : ((Scheme.Modules.pushforward f).obj F).IsCoherent :=
+  let : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) :=
     AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f F
   have := hf
   obtain ⟨Gc, ⟨e⟩⟩ := essImage_completionFunctor_baseIdealSheafOnSpec A I G
@@ -499,12 +499,12 @@ public theorem systemMap_unique_pushforwardCompletionComparison_of_isAdicComplet
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [IsProper f]
     (G : CoherentAdicSystems (baseIdealSheafOnSpec A I))
-    (F : X.Modules) [F.IsCoherent] :
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-    letI : IsNoetherian X :=
+    letI : AlgebraicGeometry.IsNoetherian X :=
       { toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian f
         toCompactSpace := QuasiCompact.compactSpace_of_compactSpace f }
-    letI : ((Scheme.Modules.pushforward f).obj F).IsCoherent :=
+    letI : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) :=
       AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f F
     ∀ a b : G ⟶ (Stacks.Algebraization.completionFunctor (Spec (.of A))
         (baseIdealSheafOnSpec A I)).obj
@@ -513,10 +513,10 @@ public theorem systemMap_unique_pushforwardCompletionComparison_of_isAdicComplet
         b.hom ≫ pushforwardCompletionComparison f (baseIdealSheafOnSpec A I) F → a = b := by
   intro a b hab
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  let : IsNoetherian X :=
+  let : AlgebraicGeometry.IsNoetherian X :=
     { toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian f
       toCompactSpace := QuasiCompact.compactSpace_of_compactSpace f }
-  let : ((Scheme.Modules.pushforward f).obj F).IsCoherent :=
+  let : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) :=
     AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f F
   obtain ⟨Gc, ⟨e⟩⟩ := essImage_completionFunctor_baseIdealSheafOnSpec A I G
   have := Gc.property
@@ -652,12 +652,12 @@ public theorem isKernelCokernelAnnihilatedByPower_of_isAdicComplete
     (K : (Spec (.of A)).IdealSheafData)
     (hf : IsIso (f ∣_ K.support.compl))
     (G : CoherentAdicSystems (baseIdealSheafOnSpec A I))
-    (F : X.Modules) [F.IsCoherent] :
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-    letI : IsNoetherian X :=
+    letI : AlgebraicGeometry.IsNoetherian X :=
       { toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian f
         toCompactSpace := QuasiCompact.compactSpace_of_compactSpace f }
-    letI : ((Scheme.Modules.pushforward f).obj F).IsCoherent :=
+    letI : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) :=
       AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f F
     ∀ (β : (coherentAdicPullback f (baseIdealSheafOnSpec A I)).obj G ≅
         (Stacks.Algebraization.completionFunctor X

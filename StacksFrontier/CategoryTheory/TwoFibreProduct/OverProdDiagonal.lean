@@ -58,9 +58,10 @@ in the relative one, and the two notions are inequivalent.
 * [Stacks Project, Tag 0040](https://stacks.math.columbia.edu/tag/0040)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -461,7 +462,7 @@ lemma coneCompat (w : 𝒯) :
         F.map (𝟙 ((A.obj w).x)) ≫ ((t.hom.app w).a ≫ (t.inv.app w).b) by simp)
     (show (t.hom.app w).b ≫ (t.inv.app w).b =
         G.map (𝟙 ((A.obj w).y)) ≫ 𝟙 (G.obj ((A.obj w).y)) by
-      simp only [Functor.map_id, Category.id_comp]
+      simp only [CategoryTheory.Functor.map_id, Category.id_comp]
       exact h)
 
 /-- `coneCompat` with the identities that a strict bicategory's unitors and associator leave
@@ -584,3 +585,4 @@ end Cone
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

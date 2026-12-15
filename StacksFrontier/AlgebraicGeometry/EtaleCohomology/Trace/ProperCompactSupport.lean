@@ -39,9 +39,9 @@ variable (Λ : Type r) [Ring Λ]
 
 /-- Composition with the identity of `X`, on the small étale site of `X`, is the identity. -/
 def smallEtaleComposeIdFunctorIso (X : Scheme.{u}) :
-    Scheme.Etale.smallEtaleCompose (𝟙 X) ≅ 𝟭 X.Etale :=
+    AlgebraicGeometry.Scheme.Etale.smallEtaleCompose (𝟙 X) ≅ 𝟭 X.Etale :=
   NatIso.ofComponents (fun W ↦ MorphismProperty.Over.isoMk (Iso.refl _) (by
-    simp [Scheme.Etale.smallEtaleCompose_obj_hom]))
+    simp [AlgebraicGeometry.Scheme.Etale.smallEtaleCompose_obj_hom]))
     (fun _ ↦ by apply MorphismProperty.Over.Hom.ext; simp; rfl)
 
 attribute [local instance] HasDerivedCategory.standard
@@ -61,7 +61,7 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsPro
 compactification of `X` by itself, `RΓ_c(X_k̄, K) = RΓ(X_k̄, K|_{X_k̄})`. -/
 def galoisCompactSupportCohomologyOfIsProperIso
     (K : CochainComplex.Plus (EtaleModules.{u, r} Λ X)) :
-    galoisCompactSupportCohomology.{u, r} Λ f (CompactificationOf.ofProper f) kbar K ≅
+    galoisCompactSupportCohomology.{u, r} Λ f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar K ≅
       (etaleModuleDerivedGlobalSections.{u, r} Λ (fieldBaseChange (Over.mk f) kbar)).obj
         (fieldBaseChangeRestriction.{u, r} Λ (Over.mk f) kbar K) :=
   (etaleModuleDerivedGlobalSections.{u, r} Λ (fieldBaseChange (Over.mk f) kbar)).mapIso
@@ -74,7 +74,7 @@ def galoisCompactSupportCohomologyOfIsProperIso
 by itself. -/
 def galoisCompactSupportCohomologyGroupOfIsProperIso
     (K : CochainComplex.Plus (EtaleModules.{u, r} Λ X)) (i : ℤ) :
-    galoisCompactSupportCohomologyGroup.{u, r} Λ f (CompactificationOf.ofProper f) kbar K i ≅
+    galoisCompactSupportCohomologyGroup.{u, r} Λ f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar K i ≅
       (DerivedCategory.Plus.homologyFunctor (ModuleCat.{max (u + 1) r} Λ) i).obj
         ((etaleModuleDerivedGlobalSections.{u, r} Λ (fieldBaseChange (Over.mk f) kbar)).obj
           (fieldBaseChangeRestriction.{u, r} Λ (Over.mk f) kbar K)) :=

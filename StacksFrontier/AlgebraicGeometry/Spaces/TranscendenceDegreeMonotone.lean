@@ -48,13 +48,15 @@ except where the induced value has to be computed.
 * [Stacks Project, Tag 0EDN](https://stacks.math.columbia.edu/tag/0EDN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The scheme-level step.** Let `p : U ⟶ V`, `q : V ⟶ W` and let `h : U ⟶ W` be their
 composite. The transcendence degree of the residue field of `V` at `p u` over the residue field
@@ -62,7 +64,7 @@ of `W` at the image of `u` is at most the transcendence degree of the residue fi
 `u` over the same field: the two differ by the transcendence degree of `κ(p u) ⊂ κ(u)`, by
 additivity of transcendence degree in a tower. -/
 @[sga "6 X 1.5" "partial"]
-private theorem toENat_trdeg_residueField_le_comp {U V W : Scheme.{u}}
+private theorem toENat_trdeg_residueField_le_comp {U V W : AlgebraicGeometry.Scheme.{u}}
     (p : U ⟶ V) (q : V ⟶ W) (h : U ⟶ W) (hh : h = p ≫ q) (u : U) :
     letI : Algebra (W.residueField (h u)) (U.residueField u) :=
       (h.residueFieldMap u).hom.toAlgebra
@@ -82,14 +84,14 @@ private theorem toENat_trdeg_residueField_le_comp {U V W : Scheme.{u}}
     IsScalarTower.of_algebraMap_eq fun z ↦ by
       change ((p ≫ q).residueFieldMap u).hom z =
         (p.residueFieldMap u).hom ((q.residueFieldMap (p u)).hom z)
-      rw [Scheme.residueFieldMap_comp]
+      rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
       rfl
   exact Cardinal.enat_gc.monotone_u <| le_self_add.trans_eq <|
     _root_.trdeg_add_eq (W.residueField (q (p u))) (V.residueField (p u)) (A := U.residueField u)
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Let `X → Y → Z` be morphisms of algebraic spaces over `S` and let `x` be a point of `X`
 with image `y` in `Y`. The transcendence degree of `y` over its image in `Z` is at most the
@@ -167,3 +169,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

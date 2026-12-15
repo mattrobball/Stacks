@@ -86,13 +86,13 @@ a scheme over a field `k`. If in each positive degree below `N` the cohomology o
 vanishes from some degree `d₀ i` on, and from degree `N` on it vanishes for every member of the
 family, then there is a single `d₀` beyond which every positive-degree cohomology group of `T d`
 vanishes: the supremum of the finitely many `d₀ i`. -/
-public theorem exists_forall_isZero_cohomologyOverField_of_lt (k : Type u) [Field k]
+public theorem _root_.Stacks.AlgebraicGeometry.exists_forall_isZero_cohomologyOverField_of_lt (k : Type u) [Field k]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (T : ℤ → X.Modules) (N : ℕ)
     (hlt : ∀ i : ℕ, 0 < i → i < N → ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d →
-      IsZero (cohomologyOverField k f (T d) i))
-    (hge : ∀ i : ℕ, N ≤ i → ∀ d : ℤ, IsZero (cohomologyOverField k f (T d) i)) :
+      IsZero (Stacks.AlgebraicGeometry.cohomologyOverField k f (T d) i))
+    (hge : ∀ i : ℕ, N ≤ i → ∀ d : ℤ, IsZero (Stacks.AlgebraicGeometry.cohomologyOverField k f (T d) i)) :
     ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d → ∀ i : ℕ, 0 < i →
-      IsZero (cohomologyOverField k f (T d) i) := by
+      IsZero (Stacks.AlgebraicGeometry.cohomologyOverField k f (T d) i) := by
   choose! b hb using hlt
   refine ⟨((Finset.Ico 1 N).sup fun i => (b i).toNat : ℕ), fun d hd i hi => ?_⟩
   by_cases hiN : i < N
@@ -125,29 +125,29 @@ docstring for why it is written out here rather than cited as
 @[stacks 08AE]
 public theorem exists_eval_eq_finrank_cohomologyOverField_zero (k : Type u) [Field k] (n : ℕ)
     (F : (AlgebraicGeometry.Proj (polyGrading k n)).Modules)
-    (hF : _root_.SheafOfModules.IsCoherent F) (P : Polynomial ℚ)
+    (hF : Root.SheafOfModules.IsCoherent F) (P : Polynomial ℚ)
     (hP : ∀ d : ℤ, P.eval (d : ℚ) = (((∑ᶠ i : ℕ, (-1 : ℤ) ^ i *
-      (Module.finrank k (cohomologyOverField k (projModelToSpec k n)
-        (twistSheafOfModules (polyGrading k n) F d) i) : ℤ) : ℤ)) : ℚ)) :
+      (Module.finrank k (AlgebraicGeometry.cohomologyOverField k (projModelToSpec k n)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules (polyGrading k n) F d) i) : ℤ) : ℤ)) : ℚ)) :
     ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d →
-      P.eval (d : ℚ) = (Module.finrank k (cohomologyOverField k (projModelToSpec k n)
-        (twistSheafOfModules (polyGrading k n) F d) 0) : ℚ) := by
+      P.eval (d : ℚ) = (Module.finrank k (AlgebraicGeometry.cohomologyOverField k (projModelToSpec k n)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules (polyGrading k n) F d) 0) : ℚ) := by
   obtain ⟨d₀, hd₀⟩ := AlgebraicGeometry.exists_forall_isZero_cohomologyOverField_of_lt k
-    (projModelToSpec k n) (fun d => twistSheafOfModules (polyGrading k n) F d) (n + 1)
+    (projModelToSpec k n) (fun d => AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules (polyGrading k n) F d) (n + 1)
     (fun i hi _ => by
       obtain ⟨e, he⟩ :=
         Stacks.ProjectiveSpace.SerreVanishing.exists_isZero_Hgroup_twist_of_isCoherent k n i hi
           F hF
       exact ⟨e, fun d hd =>
-        (isZero_cohomologyOverField_iff_isZero_hgroup k _ _ i).2 (he d hd)⟩)
+        (AlgebraicGeometry.isZero_cohomologyOverField_iff_isZero_hgroup k _ _ i).2 (he d hd)⟩)
     (fun i hi d =>
-      (isZero_cohomologyOverField_iff_isZero_hgroup k _ _ i).2
-        (@isZero_Hgroup_proj_of_lt k _ n (twistSheafOfModules (polyGrading k n) F d)
+      (AlgebraicGeometry.isZero_cohomologyOverField_iff_isZero_hgroup k _ _ i).2
+        (@isZero_Hgroup_proj_of_lt k _ n (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules (polyGrading k n) F d)
           (Stacks.AlgebraicGeometry.Tag0B5QUniformTwistBound.isQuasicoherent_twistSheafOfModules
             (polyGrading k n) F (isQuasicoherent_of_isCoherent F) d) i (by omega)))
   refine ⟨d₀, fun d hd => ?_⟩
   rw [hP d, AlgebraicGeometry.finsum_alternating_finrank_cohomologyOverField_eq_finrank_zero k
-    (projModelToSpec k n) (twistSheafOfModules (polyGrading k n) F d) (hd₀ d hd)]
+    (projModelToSpec k n) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules (polyGrading k n) F d) (hd₀ d hd)]
   norm_cast
 
 end Stacks.ProjectiveSpace.Cohomology

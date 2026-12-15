@@ -135,13 +135,15 @@ source. Stacks 03Q8 remains carried where it is proved, in
 * [Stacks Project, Tag 0GR3](https://stacks.math.columbia.edu/tag/0GR3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme)
 
@@ -285,7 +287,7 @@ public def rightDerivedToEtaleSitePushforwardBaseChangeIso (q : ℕ) :
       AddCommGrpCat.{max (u + 1) v} (topology B T.obj T.property)
       T.obj.smallEtaleTopology).PreservesInjectiveObjects :=
     preservesInjectiveObjects_toEtaleSiteRestrictionAb B T
-  exact Functor.rightDerivedSquareIsoOfExact _ _ _ _
+  exact CategoryTheory.Functor.rightDerivedSquareIsoOfExact _ _ _ _
     (toEtaleSitePushforwardBaseChangeIso B f AddCommGrpCat.{max (u + 1) v}) q
 
 /-- **The mainstream higher direct image is the bounded site's, transported along the equivalence
@@ -322,3 +324,4 @@ end
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

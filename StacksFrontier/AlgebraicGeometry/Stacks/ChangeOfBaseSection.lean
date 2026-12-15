@@ -66,11 +66,13 @@ stack over `S` is the one Construction B proves from the algebraicity criterion 
 * [Stacks Project, Tag 04T2](https://stacks.math.columbia.edu/tag/04T2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -79,7 +81,7 @@ add_to_stacks 04X4 "the introduction's upshot: given a morphism S → S' of base
   the 2-category of algebraic stacks)"
   AlgebraicGeometry.Stack.changeBaseAlgebraicStack
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
 
 /-- **The 2-fibre product `𝒳'_S = (Sch/S)_fppf ×_{(Sch/S')_fppf} 𝒳'` of Section 04X4.** For an
@@ -151,3 +153,4 @@ lemma changeOfBaseFibreProductOverBase_p (𝒳' : AlgebraicStacks.{u, w} B S' hS
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

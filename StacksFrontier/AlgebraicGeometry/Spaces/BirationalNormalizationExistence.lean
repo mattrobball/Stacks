@@ -32,17 +32,19 @@ rather than assumed.
 * [Stacks Project, Tag 0BBG](https://stacks.math.columbia.edu/tag/0BBG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **A decent algebraic space over `S` with finitely many irreducible components satisfies the
@@ -133,3 +135,4 @@ theorem exists_normalizationData_isBirational_lift_of_isBirational
 end AlgebraicGeometry.Space
 
 end
+end Stacks

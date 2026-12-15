@@ -21,22 +21,24 @@ and on the generators `1 ⊗ m` of a flat localization:
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars
   totalDerivedExtensionScalarsComp totalDerivedExtensionScalarsComp_comparison
   derivedExtensionScalarsAdjunction)
-open scoped TensorProduct ChangeOfRings
+open scoped _root_.TensorProduct ChangeOfRings
 
 universe u w v₁ v₂ v₃ u₁ u₂ u₃
 
 /-! ### The comparison of a pasted square, on the generators of a flat localization -/
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 section Composite
 
@@ -183,7 +185,7 @@ private theorem flatDerivedHomologyIso_hom_app {R₁ R₂ : Type u} [CommRing R�
     (flatDerivedHomologyIso.{u, u} k hk n).hom.app W =
       (DerivedCategory.homologyFunctor (ModuleCat.{u} R₂) n).map
           ((flatDerivedExtensionScalarsIso.{u, u} k hk).hom.app W) ≫
-        ((ModuleCat.extendScalars.{u, u, u} k).mapDerivedCategoryHomologyIso n).hom.app W :=
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.extendScalars.{u, u, u} k) n)).hom.app W :=
   rfl
 
 /-- **The flat homology comparison along a composite.** For `b` and `e` flat the comparison
@@ -209,7 +211,7 @@ private theorem flatDerivedHomologyIso_comp_app (hb : b.Flat) (he : e.Flat)
   have hnatDES := (flatDerivedExtensionScalarsIso.{u, u} e he).hom.naturality
     ((flatDerivedExtensionScalarsIso.{u, u} b hb).hom.app W)
   have hnatHI := NatTrans.naturality
-    ((ModuleCat.extendScalars.{u, u, u} e).mapDerivedCategoryHomologyIso n).hom
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.extendScalars.{u, u, u} e) n)).hom
     ((flatDerivedExtensionScalarsIso.{u, u} b hb).hom.app W)
   dsimp only [Functor.comp_map, Functor.comp_obj] at hnatHI
   dsimp only [Iso.symm_hom] at hcnat
@@ -279,7 +281,7 @@ public theorem unit_comp_restrictHomologyIso_apply (p : B₁ →+* B₂) (ε : B
     (ξ : (totalDerivedExtensionScalars.{u, u, u} (ε.comp p)).functor.obj V ⟶ Y)
     (z : (DerivedCategory.homologyFunctor (ModuleCat.{u} B₁) n).obj V) :
     ((DerivedCategory.homologyFunctor (ModuleCat.{u} B₃) n).map ξ).hom
-        ((((ModuleCat.restrictScalars.{u} (ε.comp p)).mapDerivedCategoryHomologyIso n).hom.app
+        ((((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} (ε.comp p)) n)).hom.app
             ((totalDerivedExtensionScalars.{u, u, u} (ε.comp p)).functor.obj V)).hom
           (((DerivedCategory.homologyFunctor (ModuleCat.{u} B₁) n).map
             ((@derivedExtensionScalarsAdjunction.{u, u, u, u, u} B₁ B₃ _ _ (ε.comp p) _ _
@@ -287,7 +289,7 @@ public theorem unit_comp_restrictHomologyIso_apply (p : B₁ →+* B₂) (ε : B
               (totalDerivedExtensionScalars.{u, u, u} (ε.comp p)).comparison
               (totalDerivedExtensionScalars.{u, u, u} (ε.comp p)).isLeftDerived).unit.app V)).hom
             z)) =
-      (((ModuleCat.restrictScalars.{u} ε).mapDerivedCategoryHomologyIso n).hom.app Y).hom
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} ε) n)).hom.app Y).hom
         (((DerivedCategory.homologyFunctor (ModuleCat.{u} B₂) n).map
             ((@derivedExtensionScalarsAdjunction.{u, u, u, u, u} B₂ B₃ _ _ ε _ _
                   (totalDerivedExtensionScalars.{u, u, u} ε).functor
@@ -296,7 +298,7 @@ public theorem unit_comp_restrictHomologyIso_apply (p : B₁ →+* B₂) (ε : B
                 ((totalDerivedExtensionScalars.{u, u, u} p).functor.obj V) ≫
               (ModuleCat.restrictScalars.{u} ε).mapDerivedCategory.map
                 ((totalDerivedExtensionScalarsComp.{u, u} p ε).hom.app V ≫ ξ))).hom
-          ((((ModuleCat.restrictScalars.{u} p).mapDerivedCategoryHomologyIso n).hom.app
+          ((((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} p) n)).hom.app
                 ((totalDerivedExtensionScalars.{u, u, u} p).functor.obj V)).hom
             (((DerivedCategory.homologyFunctor (ModuleCat.{u} B₁) n).map
               ((@derivedExtensionScalarsAdjunction.{u, u, u, u, u} B₁ B₂ _ _ p _ _
@@ -305,7 +307,7 @@ public theorem unit_comp_restrictHomologyIso_apply (p : B₁ →+* B₂) (ε : B
                 (totalDerivedExtensionScalars.{u, u, u} p).isLeftDerived).unit.app V)).hom
               z))) := by
   have hnat := NatTrans.naturality
-    ((ModuleCat.restrictScalars.{u} ε).mapDerivedCategoryHomologyIso n).hom
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} ε) n)).hom
     ((totalDerivedExtensionScalarsComp.{u, u} p ε).hom.app V ≫ ξ)
   dsimp only [Functor.comp_map, Functor.comp_obj] at hnat
   refine Eq.trans (congrArg
@@ -327,7 +329,7 @@ public theorem unit_comp_restrictHomologyIso_apply (p : B₁ →+* B₂) (ε : B
       ((totalDerivedExtensionScalarsComp.{u, u} p ε).hom.app V) ξ).symm _) ?_
   refine Eq.trans (ConcreteCategory.congr_hom hnat.symm _) ?_
   refine Eq.trans (congrArg
-    (fun q => (((ModuleCat.restrictScalars.{u} ε).mapDerivedCategoryHomologyIso n).hom.app Y).hom q)
+    (fun q => (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} ε) n)).hom.app Y).hom q)
     (ConcreteCategory.congr_hom
       (CategoryTheory.Functor.map_comp (DerivedCategory.homologyFunctor (ModuleCat.{u} B₂) n)
         ((@derivedExtensionScalarsAdjunction.{u, u, u, u, u} B₂ B₃ _ _ ε _ _
@@ -338,7 +340,7 @@ public theorem unit_comp_restrictHomologyIso_apply (p : B₁ →+* B₂) (ε : B
         ((ModuleCat.restrictScalars.{u} ε).mapDerivedCategory.map
           ((totalDerivedExtensionScalarsComp.{u, u} p ε).hom.app V ≫ ξ))).symm _)) ?_
   refine congrArg
-    (fun q => (((ModuleCat.restrictScalars.{u} ε).mapDerivedCategoryHomologyIso n).hom.app Y).hom
+    (fun q => (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} ε) n)).hom.app Y).hom
       (((DerivedCategory.homologyFunctor (ModuleCat.{u} B₂) n).map
           ((@derivedExtensionScalarsAdjunction.{u, u, u, u, u} B₂ B₃ _ _ ε _ _
                 (totalDerivedExtensionScalars.{u, u, u} ε).functor
@@ -361,7 +363,7 @@ public theorem flatDerivedHomologyIso_inv_app_one_tmul_map (p : B₁ →+* B₂)
           (((DerivedCategory.homologyFunctor (ModuleCat.{u} B₁) n).map Φ).hom z)) =
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} B₂) n).map
           ((totalDerivedExtensionScalars.{u, u, u} p).functor.map Φ)).hom
-        ((((ModuleCat.restrictScalars.{u} p).mapDerivedCategoryHomologyIso n).hom.app
+        ((((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} p) n)).hom.app
               ((totalDerivedExtensionScalars.{u, u, u} p).functor.obj V)).hom
           (((DerivedCategory.homologyFunctor (ModuleCat.{u} B₁) n).map
             ((@derivedExtensionScalarsAdjunction.{u, u, u, u, u} B₁ B₂ _ _ p _ _
@@ -421,8 +423,8 @@ theorem cohomologyComparisonMap_eq {R₁ A₁ R₂ A₂ : Type u} [CommRing R₁
       (DerivedCategory.homologyFunctor (ModuleCat.{u} R₂) n).map
           ((squareDerivedComparisonGeneral (R := R₁) (A := A₁) (R' := R₂) (A' := A₂)).app K ≫
             (ModuleCat.restrictScalars.{u} (algebraMap R₂ A₂)).mapDerivedCategory.map ψ) ≫
-        (((ModuleCat.restrictScalars.{u} (algebraMap R₂ A₂)).mapDerivedCategoryHomologyIso
-          n).hom.app K') :=
+        (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} (algebraMap R₂ A₂))
+          n)).hom.app K') :=
   rfl
 
 include sq sqb in
@@ -495,13 +497,13 @@ public theorem derivedRestrictScalarsSquareIso_homologyIso_apply (n : ℤ)
     (z : (DerivedCategory.homologyFunctor (ModuleCat.{u} R') n).obj
       ((ModuleCat.restrictScalars.{u} d).mapDerivedCategory.obj
         ((ModuleCat.restrictScalars.{u} v).mapDerivedCategory.obj X))) :
-    (((ModuleCat.restrictScalars.{u} t).mapDerivedCategoryHomologyIso n).hom.app X).hom
-        ((((ModuleCat.restrictScalars.{u} e).mapDerivedCategoryHomologyIso n).hom.app
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} t) n)).hom.app X).hom
+        ((((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} e) n)).hom.app
             ((ModuleCat.restrictScalars.{u} t).mapDerivedCategory.obj X)).hom
           (((DerivedCategory.homologyFunctor (ModuleCat.{u} R') n).map
             ((derivedRestrictScalarsSquareIso.{u, u} d v e t sqb).hom.app X)).hom z)) =
-      (((ModuleCat.restrictScalars.{u} v).mapDerivedCategoryHomologyIso n).hom.app X).hom
-        ((((ModuleCat.restrictScalars.{u} d).mapDerivedCategoryHomologyIso n).hom.app
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} v) n)).hom.app X).hom
+        ((((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} d) n)).hom.app
             ((ModuleCat.restrictScalars.{u} v).mapDerivedCategory.obj X)).hom z) := by
   have hl := mapDerivedCategoryCompNatIso_homologyIso_hom_app
     (ModuleCat.restrictScalars.{u} v) (ModuleCat.restrictScalars.{u} d)
@@ -520,16 +522,16 @@ public theorem derivedRestrictScalarsSquareIso_homologyIso_apply (n : ℤ)
             (ModuleCat.restrictScalarsComp'.{u} e t (v.comp d) sqb).symm).inv.app X := rfl
   have hmor : (DerivedCategory.homologyFunctor (ModuleCat.{u} R') n).map
           ((derivedRestrictScalarsSquareIso.{u, u} d v e t sqb).hom.app X) ≫
-        ((ModuleCat.restrictScalars.{u} e).mapDerivedCategoryHomologyIso n).hom.app
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} e) n)).hom.app
             ((ModuleCat.restrictScalars.{u} t).mapDerivedCategory.obj X) ≫
           (ModuleCat.restrictScalars.{u} e).map
-              (((ModuleCat.restrictScalars.{u} t).mapDerivedCategoryHomologyIso n).hom.app X) ≫
+              (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} t) n)).hom.app X) ≫
             (ModuleCat.restrictScalarsComp'.{u} e t (v.comp d) sqb).symm.hom.app
               ((DerivedCategory.homologyFunctor (ModuleCat.{u} A₃) n).obj X) =
-      ((ModuleCat.restrictScalars.{u} d).mapDerivedCategoryHomologyIso n).hom.app
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} d) n)).hom.app
             ((ModuleCat.restrictScalars.{u} v).mapDerivedCategory.obj X) ≫
           (ModuleCat.restrictScalars.{u} d).map
-              (((ModuleCat.restrictScalars.{u} v).mapDerivedCategoryHomologyIso n).hom.app X) ≫
+              (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} v) n)).hom.app X) ≫
             (ModuleCat.restrictScalarsComp'.{u} d v (v.comp d) rfl).symm.hom.app
               ((DerivedCategory.homologyFunctor (ModuleCat.{u} A₃) n).obj X) := by
     have hcancel : (DerivedCategory.homologyFunctor (ModuleCat.{u} R') n).map
@@ -556,28 +558,28 @@ public theorem squareComparison_unit_one_tmul (he : e.Flat) (n : ℤ)
     (V : DerivedCategory (ModuleCat.{u} A'))
     (z : (DerivedCategory.homologyFunctor (ModuleCat.{u} R') n).obj
       ((ModuleCat.restrictScalars.{u} d).mapDerivedCategory.obj V)) :
-    (((ModuleCat.restrictScalars.{u} t).mapDerivedCategoryHomologyIso n).hom.app
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} t) n)).hom.app
           ((totalDerivedExtensionScalars.{u, u, u} v).functor.obj V)).hom
         (((DerivedCategory.homologyFunctor (ModuleCat.{u} R₃) n).map
           ((squareComparison.{u, u} d e v t sqb).app V)).hom
           (((flatDerivedHomologyIso.{u, u} e he n).app
               ((ModuleCat.restrictScalars.{u} d).mapDerivedCategory.obj V)).inv.hom
             ((1 : R₃) ⊗ₜ[R', e] z))) =
-      (((ModuleCat.restrictScalars.{u} v).mapDerivedCategoryHomologyIso n).hom.app
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} v) n)).hom.app
             ((totalDerivedExtensionScalars.{u, u, u} v).functor.obj V)).hom
         (((DerivedCategory.homologyFunctor (ModuleCat.{u} A') n).map
           ((@derivedExtensionScalarsAdjunction.{u, u, u, u, u} A' A₃ _ _ v _ _
             (totalDerivedExtensionScalars.{u, u, u} v).functor
             (totalDerivedExtensionScalars.{u, u, u} v).comparison
             (totalDerivedExtensionScalars.{u, u, u} v).isLeftDerived).unit.app V)).hom
-          ((((ModuleCat.restrictScalars.{u} d).mapDerivedCategoryHomologyIso n).hom.app V).hom
+          ((((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} d) n)).hom.app V).hom
             z)) := by
   have h1 := flatDerivedHomologyIso_inv_app_one_tmul.{u, u} e he n
     ((ModuleCat.restrictScalars.{u} d).mapDerivedCategory.obj V) z
-  have h2 := ((ModuleCat.restrictScalars.{u} e).mapDerivedCategoryHomologyIso n).hom.naturality
+  have h2 := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} e) n)).hom.naturality
     ((squareComparison.{u, u} d e v t sqb).app V)
   dsimp only [Functor.comp_map, Functor.comp_obj] at h2
-  have h4 := ((ModuleCat.restrictScalars.{u} d).mapDerivedCategoryHomologyIso n).hom.naturality
+  have h4 := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} d) n)).hom.naturality
     ((@derivedExtensionScalarsAdjunction.{u, u, u, u, u} A' A₃ _ _ v _ _
       (totalDerivedExtensionScalars.{u, u, u} v).functor
       (totalDerivedExtensionScalars.{u, u, u} v).comparison
@@ -589,7 +591,7 @@ public theorem squareComparison_unit_one_tmul (he : e.Flat) (n : ℤ)
             (totalDerivedExtensionScalars.{u, u, u} e).comparison
             (totalDerivedExtensionScalars.{u, u, u} e).isLeftDerived).unit.app
             ((ModuleCat.restrictScalars.{u} d).mapDerivedCategory.obj V)) ≫
-        ((ModuleCat.restrictScalars.{u} e).mapDerivedCategoryHomologyIso n).hom.app
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} e) n)).hom.app
             ((totalDerivedExtensionScalars.{u, u, u} e).functor.obj
               ((ModuleCat.restrictScalars.{u} d).mapDerivedCategory.obj V)) ≫
           (ModuleCat.restrictScalars.{u} e).map
@@ -604,15 +606,15 @@ public theorem squareComparison_unit_one_tmul (he : e.Flat) (n : ℤ)
         (DerivedCategory.homologyFunctor (ModuleCat.{u} R') n).map
             ((derivedRestrictScalarsSquareIso.{u, u} d v e t sqb).hom.app
               ((totalDerivedExtensionScalars.{u, u, u} v).functor.obj V)) ≫
-          ((ModuleCat.restrictScalars.{u} e).mapDerivedCategoryHomologyIso n).hom.app
+          ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} e) n)).hom.app
             ((ModuleCat.restrictScalars.{u} t).mapDerivedCategory.obj
               ((totalDerivedExtensionScalars.{u, u, u} v).functor.obj V)) := by
     rw [← h2, ← Category.assoc, ← CategoryTheory.Functor.map_comp,
       squareComparison_unit.{u, u} d e v t sqb V, CategoryTheory.Functor.map_comp,
       Category.assoc]
   rw [h1]
-  refine Eq.trans (congrArg (fun q => (((ModuleCat.restrictScalars.{u} t
-      ).mapDerivedCategoryHomologyIso n).hom.app
+  refine Eq.trans (congrArg (fun q => (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} t
+      ) n)).hom.app
       ((totalDerivedExtensionScalars.{u, u, u} v).functor.obj V)).hom q)
     (ConcreteCategory.congr_hom key z)) ?_
   refine Eq.trans (derivedRestrictScalarsSquareIso_homologyIso_apply d e v t sqb n
@@ -623,8 +625,8 @@ public theorem squareComparison_unit_one_tmul (he : e.Flat) (n : ℤ)
           (totalDerivedExtensionScalars.{u, u, u} v).functor
           (totalDerivedExtensionScalars.{u, u, u} v).comparison
           (totalDerivedExtensionScalars.{u, u, u} v).isLeftDerived).unit.app V))).hom z)) ?_
-  exact congrArg (fun q => (((ModuleCat.restrictScalars.{u} v
-      ).mapDerivedCategoryHomologyIso n).hom.app
+  exact congrArg (fun q => (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} v
+      ) n)).hom.app
       ((totalDerivedExtensionScalars.{u, u, u} v).functor.obj V)).hom q)
     (ConcreteCategory.congr_hom h4 z)
 
@@ -640,7 +642,7 @@ public theorem squareComparison_pasted_unit_one_tmul (he : e.Flat) (n : ℤ)
     (m₀ : (DerivedCategory.homologyFunctor (ModuleCat.{u} R') n).obj
       ((totalDerivedExtensionScalars.{u, u, u} b).functor.obj
         ((ModuleCat.restrictScalars.{u} a).mapDerivedCategory.obj N₀))) :
-    (((ModuleCat.restrictScalars.{u} t).mapDerivedCategoryHomologyIso n).hom.app Y).hom
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} t) n)).hom.app Y).hom
         (((DerivedCategory.homologyFunctor (ModuleCat.{u} R₃) n).map
           ((squareComparison.{u, u} a (e.comp b) (v.comp c) t
                 (pastedSquare_comm a b c d e v t sq sqb)).app N₀ ≫
@@ -650,7 +652,7 @@ public theorem squareComparison_pasted_unit_one_tmul (he : e.Flat) (n : ℤ)
             ((1 : R₃) ⊗ₜ[R', e] m₀))) =
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} A₃) n).map
           ((totalDerivedExtensionScalarsComp.{u, u} c v).hom.app N₀ ≫ Θ)).hom
-        ((((ModuleCat.restrictScalars.{u} v).mapDerivedCategoryHomologyIso n).hom.app
+        ((((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} v) n)).hom.app
               ((totalDerivedExtensionScalars.{u, u, u} v).functor.obj
                 ((totalDerivedExtensionScalars.{u, u, u} c).functor.obj N₀))).hom
           (((DerivedCategory.homologyFunctor (ModuleCat.{u} A') n).map
@@ -659,12 +661,12 @@ public theorem squareComparison_pasted_unit_one_tmul (he : e.Flat) (n : ℤ)
               (totalDerivedExtensionScalars.{u, u, u} v).comparison
               (totalDerivedExtensionScalars.{u, u, u} v).isLeftDerived).unit.app
               ((totalDerivedExtensionScalars.{u, u, u} c).functor.obj N₀))).hom
-            ((((ModuleCat.restrictScalars.{u} d).mapDerivedCategoryHomologyIso n).hom.app
+            ((((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} d) n)).hom.app
                   ((totalDerivedExtensionScalars.{u, u, u} c).functor.obj N₀)).hom
               (((DerivedCategory.homologyFunctor (ModuleCat.{u} R') n).map
                 ((squareComparison.{u, u} a b c d sq).app N₀)).hom m₀)))) := by
   have hnat_t := NatTrans.naturality
-    ((ModuleCat.restrictScalars.{u} t).mapDerivedCategoryHomologyIso n).hom
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} t) n)).hom
     ((totalDerivedExtensionScalarsComp.{u, u} c v).hom.app N₀ ≫ Θ)
   dsimp only [Functor.comp_map, Functor.comp_obj] at hnat_t
   have hmor : ((flatCompDerivedHomologyIso.{u, u} b e he n).app
@@ -673,7 +675,7 @@ public theorem squareComparison_pasted_unit_one_tmul (he : e.Flat) (n : ℤ)
             ((squareComparison.{u, u} a (e.comp b) (v.comp c) t
                   (pastedSquare_comm a b c d e v t sq sqb)).app N₀ ≫
               (ModuleCat.restrictScalars.{u} t).mapDerivedCategory.map Θ) ≫
-          ((ModuleCat.restrictScalars.{u} t).mapDerivedCategoryHomologyIso n).hom.app Y =
+          ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} t) n)).hom.app Y =
       (ModuleCat.extendScalars.{u, u, u} e).map
             ((DerivedCategory.homologyFunctor (ModuleCat.{u} R') n).map
               ((squareComparison.{u, u} a b c d sq).app N₀)) ≫
@@ -683,7 +685,7 @@ public theorem squareComparison_pasted_unit_one_tmul (he : e.Flat) (n : ℤ)
             (DerivedCategory.homologyFunctor (ModuleCat.{u} R₃) n).map
                 ((squareComparison.{u, u} d e v t sqb).app
                   ((totalDerivedExtensionScalars.{u, u, u} c).functor.obj N₀)) ≫
-              ((ModuleCat.restrictScalars.{u} t).mapDerivedCategoryHomologyIso n).hom.app
+              ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} t) n)).hom.app
                   ((totalDerivedExtensionScalars.{u, u, u} v).functor.obj
                     ((totalDerivedExtensionScalars.{u, u, u} c).functor.obj N₀)) ≫
                 (ModuleCat.restrictScalars.{u} t).map
@@ -717,7 +719,7 @@ public theorem squareComparison_pasted_unit_one_tmul (he : e.Flat) (n : ℤ)
     (fun q => ((ModuleCat.restrictScalars.{u} t).map
         ((DerivedCategory.homologyFunctor (ModuleCat.{u} A₃) n).map
           ((totalDerivedExtensionScalarsComp.{u, u} c v).hom.app N₀ ≫ Θ))).hom
-      ((((ModuleCat.restrictScalars.{u} t).mapDerivedCategoryHomologyIso n).hom.app
+      ((((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} t) n)).hom.app
             ((totalDerivedExtensionScalars.{u, u, u} v).functor.obj
               ((totalDerivedExtensionScalars.{u, u, u} c).functor.obj N₀))).hom
         (((DerivedCategory.homologyFunctor (ModuleCat.{u} R₃) n).map
@@ -741,3 +743,4 @@ public theorem squareComparison_pasted_unit_one_tmul (he : e.Flat) (n : ℤ)
 end RingTheory.TorIndependence
 
 end
+end Stacks

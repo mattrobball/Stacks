@@ -84,28 +84,30 @@ No hypothesis is carried: every input is an unconditional result of the library.
 * [Stacks Project, Tag 05XR](https://stacks.math.columbia.edu/tag/05XR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on `BigFppfOver B U hU`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_SectionSpaceSeparated
-    (B : BigFppfSite.{u}) (U : Scheme.{u}) (hU : B.Contains U) :
+    (B : BigFppfSite.{u}) (U : AlgebraicGeometry.Scheme.{u}) (hU : B.Contains U) :
     HasPullbacks ((BigFppfOver B U hU)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_SectionSpaceSeparated
-    {B : BigFppfSite.{u}} {U : Scheme.{u}} {hU : B.Contains U}
+    {B : BigFppfSite.{u}} {U : AlgebraicGeometry.Scheme.{u}} {hU : B.Contains U}
     {X Y Z : (BigFppfOver B U hU)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   (hasPullbacks_presheaf_SectionSpaceSeparated B U hU).has_limit _
 
-variable {B : BigFppfSite.{u}} {U : Scheme.{u}} {hU : B.Contains U}
+variable {B : BigFppfSite.{u}} {U : AlgebraicGeometry.Scheme.{u}} {hU : B.Contains U}
   {Z : BigFppfOver B U hU} {W : (BigFppfOver B U hU)ᵒᵖ ⥤ Type u}
 
 /-- Restriction in `AlgebraicGeometry.Space.sectionSpace` is restriction of sections. -/
@@ -227,7 +229,7 @@ theorem finitePairComparison_sectionPair (hW : IsAlgebraicSpace B U hU W) {w : W
 image of a section.** The inverse of the comparison, followed by the projection to `W`, is the
 section, and the image of its lift is the given subspace. -/
 theorem exists_sectionLift_range_eq {w : W ⟶ yoneda.obj Z} {T : BigFppfOver B U hU}
-    (S : Subfunctor (pullback (terminal.from (yoneda.obj T)) (terminal.from W)))
+    (S : Subfunctor (Limits.pullback (terminal.from (yoneda.obj T)) (terminal.from W)))
     (hiso : IsIso (S.ι ≫ sectionAmbientProjection T w)) :
     ∃ σ : SectionsOver B U hU Z T W w, Subfunctor.range (sectionLift σ) = S := by
   have hsec : (inv (S.ι ≫ sectionAmbientProjection T w) ≫ S.ι ≫
@@ -291,10 +293,10 @@ theorem exists_sectionPair_eq_iff (hW : IsAlgebraicSpace B U hU W) {w : W ⟶ yo
 
 /-- Étaleness of a morphism of presheaves follows from the relatively representable étale
 property, étaleness of morphisms of schemes being multiplicative. -/
-theorem isEtale_of_presheafEtaleProperty (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem isEtale_of_presheafEtaleProperty (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
     (hf : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     IsEtale B S hS f :=
   fun _ _ hφ => (isMultiplicative_presheaf_etale B S hS).comp_mem _ _ hφ hf
@@ -304,7 +306,7 @@ fibre product of two arbitrary morphisms to the terminal presheaf. -/
 noncomputable def terminalAmbientProjection {A : (BigFppfOver B U hU)ᵒᵖ ⥤ Type u}
     (a : A ⟶ ⊤_ ((BigFppfOver B U hU)ᵒᵖ ⥤ Type u))
     (b : W ⟶ ⊤_ ((BigFppfOver B U hU)ᵒᵖ ⥤ Type u)) (w : W ⟶ yoneda.obj Z) :
-    pullback a b ⟶ A ⨯ yoneda.obj Z :=
+    Limits.pullback a b ⟶ A ⨯ yoneda.obj Z :=
   prod.lift (pullback.fst a b) (pullback.snd a b ≫ w)
 
 /-- The first component of `terminalAmbientProjection` is the first projection. -/
@@ -612,3 +614,4 @@ theorem isEtale_sectionSpace_of_isSeparated (hW : IsAlgebraicSpace B U hU W)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

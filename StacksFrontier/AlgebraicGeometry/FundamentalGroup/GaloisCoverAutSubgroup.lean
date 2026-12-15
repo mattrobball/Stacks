@@ -55,28 +55,30 @@ is irreducible and geometrically unibranch.
 * [Stacks Project, Tag 0BN2](https://stacks.math.columbia.edu/tag/0BN2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.PreGaloisCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.PreGaloisCategory
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A nonempty scheme carries a geometric point: the algebraically closed point above any one of
 its points. -/
-private theorem nonempty_geometricPoint (X : Scheme.{u}) [Nonempty X] :
+private theorem nonempty_geometricPoint (X : AlgebraicGeometry.Scheme.{u}) [Nonempty X] :
     Nonempty (GeometricPoint X) :=
-  ⟨X.algClosedPoint (Classical.arbitrary X)⟩
+  ⟨(AlgebraicGeometry.Scheme.algClosedPoint X (Classical.arbitrary X))⟩
 
 namespace FiniteEtaleGaloisCover
 
-variable {X : Scheme.{u}} [ConnectedSpace X] {G : Type v} [Group G] [Finite G]
+variable {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X] {G : Type v} [Group G] [Finite G]
   (Z : FiniteEtaleGaloisCover X G)
 
 /-- The total space of a finite étale Galois cover is a connected object of `FÉt_X`: it is
 connected as a topological space, and the two notions agree. -/
-instance isConnected_obj : IsConnected Z.obj :=
+instance isConnected_obj : PreGaloisCategory.IsConnected Z.obj :=
   isConnected_of_connectedSpace_left Z.obj
 
 /-- **The lifts of a geometric point to a Galois cover form a `G`-torsor.** The source of a
@@ -99,7 +101,7 @@ theorem existsUnique_action_smul_eq (x : GeometricPoint X)
 /-- **The total space of a finite étale Galois cover is a Galois object of `FÉt_X`.** It is
 connected, and its automorphism group already contains the simply transitive action of `G` on a
 geometric fibre. -/
-instance isGalois_obj : IsGalois Z.obj := by
+instance isGalois_obj : PreGaloisCategory.IsGalois Z.obj := by
   obtain ⟨x⟩ := nonempty_geometricPoint X
   rw [isGalois_iff_pretransitive (finiteEtaleFiberFintypeFunctor X x) Z.obj]
   refine ⟨fun a b ↦ ?_⟩
@@ -224,3 +226,4 @@ end FiniteEtaleGaloisCover
 end AlgebraicGeometry
 
 end
+end Stacks

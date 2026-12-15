@@ -33,15 +33,17 @@ the implication needs.
 * [Stacks Project, Tag 0BGR](https://stacks.math.columbia.edu/tag/0BGR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace Space
 
@@ -93,7 +95,7 @@ theorem isAlgebraicSpace_of_etale_familyImage_cover
     {G : Sheaf (BigFppfOver.topology B S hS) (Type u)}
     (ι : ∀ i, Fi i ⟶ G) (hcoprod : IsColimit (Cofan.mk G ι)) (g : G.obj ⟶ F)
     (hetale : ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)))
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)))
       ((ι i).hom ≫ g))
     (hcover : ∀ (Z : BigFppfOver B S hS) (x : F.obj (op Z)),
       (Space.familyImage fun i => (ι i).hom ≫ g).sieveOfSection x
@@ -106,3 +108,4 @@ theorem isAlgebraicSpace_of_etale_familyImage_cover
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -99,8 +99,8 @@ read on vanishing.** For `X` over `Spec R` with `H²(X, -) = 0` on quasi-coheren
 `H¹(X, 𝒪_X) ⊗_R B = 0`. -/
 theorem isZero_cohomologyOne_pullback_iff [QuasiCompact W.hom] [QuasiSeparated W.hom]
     (hvan : ∀ G : W.left.Modules, G.IsQuasicoherent →
-      IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections W.left).rightDerivedPlus
-        (((1 : ℕ) : ℤ) + 1)).obj G))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections W.left)
+        (((1 : ℕ) : ℤ) + 1))).obj G))
     {B : CommRingCat.{u}} (φ : CommRingCat.of R ⟶ B) {X' : Scheme.{u}} (q : X' ⟶ Spec B)
     (h' : X' ⟶ W.left) (sq : IsPullback q h' (Spec.map φ) W.hom) :
     IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections X').rightDerived 1).obj
@@ -159,7 +159,7 @@ along a morphism `u : S' ⟶ S` from an affine scheme. Then `H¹(X', 𝒪_{X'}) 
 theorem isZero_cohomologyOne_pullback_iff_of_isAffine {X S : Scheme.{u}} (f : X ⟶ S)
     [IsAffine S] [QuasiCompact f] [QuasiSeparated f]
     (hvan : ∀ G : X.Modules, G.IsQuasicoherent →
-      IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerivedPlus 2).obj G))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections X) 2)).obj G))
     {S' X' : Scheme.{u}} [IsAffine S'] (u : S' ⟶ S) (q : X' ⟶ S') (h' : X' ⟶ X)
     (sq : IsPullback q h' u f) :
     IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections X').rightDerived 1).obj
@@ -176,8 +176,8 @@ theorem isZero_cohomologyOne_pullback_iff_of_isAffine {X S : Scheme.{u}} (f : X 
     sq.of_iso (Iso.refl _) S'.isoSpec (Iso.refl _) S.isoSpec (by simp) (by simp)
       (Scheme.isoSpec_hom_naturality u).symm (by simp [W])
   have hvan' : ∀ G : W.left.Modules, G.IsQuasicoherent →
-      IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections W.left).rightDerivedPlus
-        (((1 : ℕ) : ℤ) + 1)).obj G) := by
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections W.left)
+        (((1 : ℕ) : ℤ) + 1))).obj G) := by
     rw [show (((1 : ℕ) : ℤ) + 1) = 2 by norm_num]
     exact hvan
   refine (isZero_cohomologyOne_pullback_iff W hvan' u.appTop (q ≫ S'.isoSpec.hom) h' sq').trans ?_
@@ -216,7 +216,7 @@ scheme. -/
 theorem isZero_pullback_firstDirectImage_iff_of_isAffine {X S : Scheme.{u}} (f : X ⟶ S)
     [IsAffine S] [QuasiCompact f] [QuasiSeparated f]
     (hvan : ∀ G : X.Modules, G.IsQuasicoherent →
-      IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections X).rightDerivedPlus 2).obj G))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections X) 2)).obj G))
     {S' X' : Scheme.{u}} [IsAffine S'] (u : S' ⟶ S) (q : X' ⟶ S') (h' : X' ⟶ X)
     (sq : IsPullback q h' u f) :
     IsZero ((Scheme.Modules.pullback u).obj (firstDirectImageStructureSheaf f)) ↔
@@ -273,7 +273,7 @@ theorem isZero_pullback_firstDirectImage_iff_of_isAffine {X S : Scheme.{u}} (f :
 def firstDirectImageRestrictIso {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) :
     firstDirectImageStructureSheaf (f ∣_ V) ≅
       (Scheme.Modules.restrictFunctor V.ι).obj (firstDirectImageStructureSheaf f) :=
-  (((Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus 1).mapIso
+  (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) 1)).mapIso
       (Scheme.Modules.restrictUnitIso (f ⁻¹ᵁ V).ι)).symm ≪≫
     SchemeHigherDirectImage.rightDerivedPlusRestrictObjIso f V 1
       (SheafOfModules.unit X.ringCatSheaf)
@@ -287,8 +287,8 @@ private theorem isZero_restrict_pullback_firstDirectImage_iff_of_isAffineOpen
     [QuasiCompact f] [QuasiSeparated f] {U : Y.Opens} (hU : IsAffineOpen U) {V : Y'.Opens}
     (hV : IsAffineOpen V) (hVU : V ≤ g ⁻¹ᵁ U)
     (hvan : ∀ G : (f ⁻¹ᵁ U).toScheme.Modules, G.IsQuasicoherent →
-      IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections
-        (f ⁻¹ᵁ U).toScheme).rightDerivedPlus 2).obj G)) :
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections
+        (f ⁻¹ᵁ U).toScheme) 2)).obj G)) :
     IsZero ((Scheme.Modules.restrictFunctor V.ι).obj
         ((Scheme.Modules.pullback g).obj (firstDirectImageStructureSheaf f))) ↔
       IsZero ((Scheme.Modules.restrictFunctor V.ι).obj (firstDirectImageStructureSheaf f')) := by
@@ -337,8 +337,8 @@ theorem isZero_pullback_firstDirectImage_iff_of_isPullback {X Y X' Y' : Scheme.{
     [QuasiCompact f] [QuasiSeparated f]
     (hvan : ∀ U : Y.Opens, IsAffineOpen U → ∀ G : (f ⁻¹ᵁ U).toScheme.Modules,
       G.IsQuasicoherent →
-        IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections
-          (f ⁻¹ᵁ U).toScheme).rightDerivedPlus 2).obj G)) :
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections
+          (f ⁻¹ᵁ U).toScheme) 2)).obj G)) :
     IsZero ((Scheme.Modules.pullback g).obj (firstDirectImageStructureSheaf f)) ↔
       IsZero (firstDirectImageStructureSheaf f') := by
   choose U hU hgU _ using fun y' : Y' =>

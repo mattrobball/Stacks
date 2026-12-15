@@ -96,18 +96,20 @@ used.
   the counit, which is what the general route spends.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.faithful_thickeningToposHom_pushforward
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 open Stacks.Sites Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Bb : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj) (b : X ⟶ Bb)
   (M : Modules.{u, u} B S hS Z.val.toFunctor Z.property.1)
   (D : PresheafOfModulesOfCommRing.Derivation'
@@ -126,13 +128,13 @@ sheaves of sets on the nose, so reading the equation on sections over an object 
 theorem pushforwardSections_inverseImageDerivationHom_thickeningRingUnit
     (U : (SmallEtale B S hS X.obj)ᵒᵖ) (r : (structureRingSheaf B S hS X).obj.obj U) :
     ((thickeningToposHom B S hS Z).pushforward ⋙
-        sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
+        CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
         (inverseImageDerivationHom B S hS b (subspaceInclusion B S hS X Z) M D)
         (((thickeningRingUnit B S hS Z).hom.app U) r) =
       D.d r := by
   have h : (smallEtaleRingedToposHom B S hS
           (subspaceInclusion B S hS X Z)).toToposHom.adj.unit.app
-        (Sheaf.ringSheaf.{u, u, u + 1} (structureRingSheaf B S hS X)) ≫
+        (CategoryTheory.Sheaf.ringSheaf.{u, u, u + 1} (structureRingSheaf B S hS X)) ≫
       (smallEtaleRingedToposHom B S hS
           (subspaceInclusion B S hS X Z)).toToposHom.pushforward.map
         (inverseImageDerivationHom B S hS b (subspaceInclusion B S hS X Z) M D) =
@@ -141,25 +143,25 @@ theorem pushforwardSections_inverseImageDerivationHom_thickeningRingUnit
     (Adjunction.homEquiv_unit
       (adj := (smallEtaleRingedToposHom B S hS
         (subspaceInclusion B S hS X Z)).toToposHom.adj)
-      (X := Sheaf.ringSheaf.{u, u, u + 1} (structureRingSheaf B S hS X))
-      (Y := Sheaf.moduleSheaf.{u, u, u + 1}
+      (X := CategoryTheory.Sheaf.ringSheaf.{u, u, u + 1} (structureRingSheaf B S hS X))
+      (Y := CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1}
         (structureRingSheaf B S hS (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)) M)
       (f := inverseImageDerivationHom B S hS b
         (subspaceInclusion B S hS X Z) M D)).symm.trans
       (homEquiv_inverseImageDerivationHom B S hS b (subspaceInclusion B S hS X Z) M D)
-  have h2 : (sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
+  have h2 : (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
       (derivationHom B S hS b
         ((modulePushforward B S hS (subspaceInclusion B S hS X Z)).obj M) D) r = D.d r :=
-    sectionsFunctor_map_unaryOpHom (A := Sheaf.ringSheaf.{u, u, u + 1}
+    CategoryTheory.Sheaf.sectionsFunctor_map_unaryOpHom (A := CategoryTheory.Sheaf.ringSheaf.{u, u, u + 1}
         (structureRingSheaf B S hS X))
-      (E := Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X)
+      (E := CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X)
         ((modulePushforward B S hS (subspaceInclusion B S hS X Z)).obj M))
       (fun _ a ↦ D.d a) (fun g a ↦ (D.d_map g a).symm) U r
   refine Eq.trans ?_ (Eq.trans
-    (congrArg (fun m ↦ (sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map m r) h) h2)
-  exact ((sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map_comp_apply
+    (congrArg (fun m ↦ (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map m r) h) h2)
+  exact ((CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map_comp_apply
     ((smallEtaleRingedToposHom B S hS (subspaceInclusion B S hS X Z)).toToposHom.adj.unit.app
-      (Sheaf.ringSheaf.{u, u, u + 1} (structureRingSheaf B S hS X)))
+      (CategoryTheory.Sheaf.ringSheaf.{u, u, u + 1} (structureRingSheaf B S hS X)))
     ((smallEtaleRingedToposHom B S hS
         (subspaceInclusion B S hS X Z)).toToposHom.pushforward.map
       (inverseImageDerivationHom B S hS b (subspaceInclusion B S hS X Z) M D)) r).symm
@@ -173,14 +175,14 @@ variable (hZ : IsFirstOrderThickening B S hS X Z.val)
 /-- The inclusion of the conormal module into `i^{-1}𝒪_X`, followed by the transpose of `D`, as a
 morphism of the underlying sheaves of sets on the small étale site of `Z`. -/
 noncomputable abbrev conormalInverseImageDerivationHom :
-    Sheaf.moduleSheaf.{u, u, u + 1}
+    CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1}
         (structureRingSheafInverseImage B S hS (subspaceInclusion B S hS X Z))
         ((SheafOfModules.restrictScalars
           (structureSharpRingInverseImage B S hS
             (subspaceInclusion B S hS X Z))).obj (conormalModule B S hS X Z)) ⟶
-      Sheaf.moduleSheaf.{u, u, u + 1}
+      CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1}
         (structureRingSheaf B S hS (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)) M :=
-  (Sheaf.moduleSheafFunctor
+  (CategoryTheory.Sheaf.moduleSheafFunctor
       (structureRingSheafInverseImage B S hS (subspaceInclusion B S hS X Z))).map
       (conormalInverseImageι B S hS Z hZ) ≫
     inverseImageDerivationHom B S hS b (subspaceInclusion B S hS X Z) M D
@@ -189,14 +191,14 @@ noncomputable abbrev conormalInverseImageDerivationHom :
 underlying sheaves of sets.  This is what
 `AlgebraicGeometry.Space.conormalInverseImageDerivationHom` is compared with. -/
 noncomputable abbrev conormalInverseImageZeroHom :
-    Sheaf.moduleSheaf.{u, u, u + 1}
+    CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1}
         (structureRingSheafInverseImage B S hS (subspaceInclusion B S hS X Z))
         ((SheafOfModules.restrictScalars
           (structureSharpRingInverseImage B S hS
             (subspaceInclusion B S hS X Z))).obj (conormalModule B S hS X Z)) ⟶
-      Sheaf.moduleSheaf.{u, u, u + 1}
+      CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1}
         (structureRingSheaf B S hS (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)) M :=
-  (Sheaf.moduleSheafFunctor
+  (CategoryTheory.Sheaf.moduleSheafFunctor
       (structureRingSheafInverseImage B S hS (subspaceInclusion B S hS X Z))).map
     (0 : (SheafOfModules.restrictScalars
           (structureSharpRingInverseImage B S hS
@@ -217,11 +219,11 @@ theorem pushforward_conormalInverseImageDerivationHom_eq :
         (conormalInverseImageDerivationHom B S hS Z b M D hZ) =
       (thickeningToposHom B S hS Z).pushforward.map
         (conormalInverseImageZeroHom B S hS Z M) := by
-  refine hom_ext_sections fun U t ↦ ?_
+  refine CategoryTheory.Sheaf.hom_ext_sections fun U t ↦ ?_
   obtain ⟨r, hr0, hrq⟩ :=
     exists_structureSharp_eq_zero_map_conormalInverseImageι_val_app B S hS Z hZ U t
   have hzero : ((thickeningToposHom B S hS Z).pushforward ⋙
-      sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
+      CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
       (conormalInverseImageZeroHom B S hS Z M) t =
         (0 : ((modulePushforward B S hS
           (subspaceInclusion B S hS X Z)).obj M).val.obj U) := by
@@ -233,10 +235,10 @@ theorem pushforward_conormalInverseImageDerivationHom_eq :
     erw [Functor.map_zero]
     rfl
   refine Eq.trans (((thickeningToposHom B S hS Z).pushforward ⋙
-      sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map_comp_apply _ _ t)
+      CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map_comp_apply _ _ t)
     (Eq.trans ?_ hzero.symm)
   refine Eq.trans (congrArg (((thickeningToposHom B S hS Z).pushforward ⋙
-      sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
+      CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
         (inverseImageDerivationHom B S hS b (subspaceInclusion B S hS X Z) M D)) hrq) ?_
   refine Eq.trans
     (pushforwardSections_inverseImageDerivationHom_thickeningRingUnit B S hS Z b M D U r) ?_
@@ -256,7 +258,7 @@ theorem inverseImageDerivationFun_conormalInverseImageι_eq_zero
   have h := (thickeningToposHom B S hS Z).pushforward.map_injective
     (pushforward_conormalInverseImageDerivationHom_eq B S hS Z b M D hZ hvanish)
   exact congrArg
-    (fun g ↦ (sectionsFunctor (SmallEtale.topology B S hS
+    (fun g ↦ (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS
       (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS).obj) W).map g m) h
 
 end Vanishing
@@ -281,16 +283,16 @@ theorem submoduleInclSheafSets_comp_derivationHom :
         derivationHom B S hS b
           ((modulePushforward B S hS (subspaceInclusion B S hS X Z)).obj M) D =
       zeroModuleHom
-        (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X)
+        (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X)
           (definingIdealSheaf B S hS X Z).toSheafOfModules)
         (structureRingSheaf B S hS X)
         ((modulePushforward B S hS (subspaceInclusion B S hS X Z)).obj M) := by
-  refine hom_ext_sections fun U x ↦ ?_
-  refine Eq.trans ((sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map_comp_apply _ _ x) ?_
+  refine CategoryTheory.Sheaf.hom_ext_sections fun U x ↦ ?_
+  refine Eq.trans ((CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map_comp_apply _ _ x) ?_
   refine Eq.trans (hvanish U x) ?_
   exact (map_zeroModuleHom _ (structureRingSheaf B S hS X)
     ((modulePushforward B S hS (subspaceInclusion B S hS X Z)).obj M)
-    (sectionsFunctor (SmallEtale.topology B S hS X.obj) U) x).symm
+    (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U) x).symm
 
 /-- **The transpose of `D` kills the image of `i^{-1}𝓘`.**
 
@@ -308,7 +310,7 @@ no closed immersion enter here; they enter in
 theorem inverseImageDerivationFun_map_submoduleInclSheafSets_eq_zero
     (W : (SmallEtale B S hS (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS).obj)ᵒᵖ)
     (m : (inverseImageSections B S hS (subspaceInclusion B S hS X Z) W).obj
-      (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X)
+      (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X)
         (definingIdealSheaf B S hS X Z).toSheafOfModules)) :
     inverseImageDerivationFun B S hS b (subspaceInclusion B S hS X Z) M D W
         ((inverseImageSections B S hS (subspaceInclusion B S hS X Z) W).map
@@ -383,3 +385,4 @@ end GeneralVanishing
 end AlgebraicGeometry.Space
 
 end
+end Stacks

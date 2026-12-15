@@ -119,7 +119,7 @@ theorem mem_smul_top_of_mono_pullback_fiberι (q : Y ⟶ S) (s : S) {M N : Y.Mod
       Functor.comp_map, hab])
   exact mem_smul_top_of_injective_baseChange (C := (q.fiber s).presheaf.stalk y')
     ((q.fiberι s).stalkMap_surjective y') _
-    (q.ker_stalkMap_fiberι s y')
+    ((AlgebraicGeometry.Scheme.Hom.ker_stalkMap_fiberι q s y'))
     ((Stacks.ModuleSkyscraper.modulesStalkFunctor Y (q.fiberι s y')).map ψ).hom hinj m
 
 /-- Exactness of a kernel sequence on stalks: an element of the stalk of `M` killed by `ψ` comes
@@ -239,9 +239,9 @@ theorem exists_isOpen_bijective_stalk_unitToPushforwardUnit_of_isLocallyNoetheri
   have : (Scheme.unitModule Y).IsFiniteType :=
     inferInstanceAs (SheafOfModules.unit Y.ringCatSheaf).IsFiniteType
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : (Scheme.unitModule X).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (Scheme.unitModule X)) :=
     Stacks.AlgebraicGeometry.CoherentKernel.structureSheaf_isCoherent X
-  have : (directImageStructureSheaf f).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (directImageStructureSheaf f)) :=
     AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f (Scheme.unitModule X)
   have : (kernel (Scheme.Modules.unitToPushforwardUnit f)).IsFiniteType :=
     AlgebraicGeometry.CoherentAbelian.isFiniteType_kernel_of_isCoherent _

@@ -26,13 +26,15 @@ Stacks 084B over `X` (Stacks 084C). Its base change along a scheme point `g : Z 
 * [Stacks Project, Tag 084C](https://stacks.math.columbia.edu/tag/084C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u m
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace RelativeProjSituation
 
@@ -77,7 +79,7 @@ local instance hasPullback_relativeProjπ (Z : BigFppfOver s.site s.base s.conta
 @[stacks 084C "the canonical isomorphism gamma : Proj_U(phi^*A) -> Proj_X(A) x_X U over U"]
 def baseChangeIso (Z : BigFppfOver s.site s.base s.containsBase)
     (g : yoneda.obj Z ⟶ s.space.obj) :
-    yoneda.obj (s.relativeProjPoints.fibre Z g) ≅ pullback s.π.hom g :=
+    yoneda.obj (s.relativeProjPoints.fibre Z g) ≅ Limits.pullback s.π.hom g :=
   (s.relativeProjPoints.isPullback Z g).isoPullback
 
 /-- The isomorphism `γ` followed by the projection `Proj_X(𝒜) ×_X Z ⟶ Proj_X(𝒜)` is the map
@@ -266,7 +268,7 @@ theorem chartPresentation_toSpace_comp :
 /-- The chart `P_U = Proj_X(𝒜) ×_X U ⟶ Proj_X(𝒜)` is étale: it is the base change of the
 étale chart `U ⟶ X`. -/
 theorem chartProj_etale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@Etale.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme s.site s.base s.containsBase)))
     (s.relativeProjPoints.fibreToSpace P.U P.toSpace) :=
   (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
@@ -275,7 +277,7 @@ theorem chartProj_etale : (MorphismProperty.presheaf (MorphismProperty.inverseIm
 /-- The chart `P_U = Proj_X(𝒜) ×_X U ⟶ Proj_X(𝒜)` is surjective: it is the base change of the
 surjective chart `U ⟶ X`. -/
 theorem chartProj_surjective : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme s.site s.base s.containsBase)))
     (s.relativeProjPoints.fibreToSpace P.U P.toSpace) :=
   (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
@@ -290,9 +292,9 @@ theorem isEtaleEquivalenceRelation_relationProj :
   have hEt := chartProj_etale P
   have hRel := isEquivalenceRelation_of_isPullback s.site s.base s.containsBase
     (s.relativeProjPoints.fibreToSpace P.U P.toSpace) _ _ hP
-  have hSe : Etale ((BigFppfOver.toScheme s.site s.base s.containsBase).map
+  have hSe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme s.site s.base s.containsBase).map
       (relationProjSource P)) := hEt.property _ _ _ hP
-  have hTe : Etale ((BigFppfOver.toScheme s.site s.base s.containsBase).map
+  have hTe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme s.site s.base s.containsBase).map
       (relationProjTarget P)) := hEt.property _ _ _ hP.flip
   refine { isEquivalenceRelation := ?_, etale_source := ?_, etale_target := ?_ }
   · simpa only [Stacks.Groupoids.PreRelation.target, Stacks.Groupoids.PreRelation.source,
@@ -340,3 +342,4 @@ end RelativeProjSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

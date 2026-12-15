@@ -129,7 +129,7 @@ universe u
 
 namespace Stacks.EtaleCohomology.BaseChangeAlgebraSystem
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 /-! ### Stacks 04HR on cohomology
 
@@ -336,7 +336,7 @@ def rightDerivedSectionsFinalIso (p : ℕ) :
           AddCommGrpCat.{u + 1}).obj
         (op (AlgebraicGeometry.SmallAffineEtale.final B S hS))).rightDerived p) ≅
       affineEtaleCohomologyFunctor B S hS p :=
-  (Functor.rightDerivedIsoOfNatIso (sheafΓIsoSectionsFinal B S hS) p).symm ≪≫
+  (CategoryTheory.Functor.rightDerivedIsoOfNatIso (sheafΓIsoSectionsFinal B S hS) p).symm ≪≫
     Stacks.Cohomology.GlobalSections.rightDerivedΓIsoFunctorH.{u + 1, u, u + 1}
       (AlgebraicGeometry.SmallAffineEtale.topology B S hS) p
 
@@ -418,7 +418,7 @@ instance isAffineHom_baseChange_map {i j : Iᵒᵖ} (a : i ⟶ j) :
 omit [Nonempty I] [IsDirected I (· ≤ ·)] in
 /-- The system of base changes has a limit: it is a diagram of affine schemes (Stacks 01YW). -/
 theorem hasLimit_baseChange : HasLimit (baseChange T X Z) :=
-  Scheme.hasLimit_of_isAffine _
+  AlgebraicGeometry.Scheme.hasLimit_of_isAffine _
 
 /-- **Base change carries a limit of the system to the limit of the system of base changes.** If
 `cZ` is a limit cone of the diagram `Z` of schemes over `T`, then
@@ -441,7 +441,7 @@ the limit cone of Stacks 01YW: the diagram of affine schemes underlying `Z` has 
 `Spec (colim_i Γ(Z_i))`, and `CategoryTheory.Over.forget` creates that limit because the index is
 connected. With `Z_i = Spec B_i` the apex is `Spec (colim_i B_i) = Spec B`. -/
 def overLimitCone : Cone Z :=
-  liftLimit (K := Z) (F := Over.forget T) (Scheme.affineLimitCone (Z ⋙ Over.forget T)).isLimit
+  liftLimit (K := Z) (F := Over.forget T) (AlgebraicGeometry.Scheme.affineLimitCone (Z ⋙ Over.forget T)).isLimit
 
 omit [IsAffine X.left] in
 /-- `overLimitCone` is a limit cone. -/
@@ -453,10 +453,10 @@ omit [IsAffine X.left] in
 01YW, that is `Spec` of the colimit of the rings of global sections of the `Z_i`. -/
 def overLimitCone_pt_iso :
     (Over.forget T).obj (overLimitCone T Z).pt ≅
-      (Scheme.affineLimitCone (Z ⋙ Over.forget T)).cone.pt :=
-  haveI : HasLimit (Z ⋙ Over.forget T) := Scheme.hasLimit_of_isAffine _
+      (AlgebraicGeometry.Scheme.affineLimitCone (Z ⋙ Over.forget T)).cone.pt :=
+  haveI : HasLimit (Z ⋙ Over.forget T) := AlgebraicGeometry.Scheme.hasLimit_of_isAffine _
   (isLimitOfPreserves (Over.forget T) (isLimitOverLimitCone T Z)).conePointUniqueUpToIso
-    (Scheme.affineLimitCone (Z ⋙ Over.forget T)).isLimit
+    (AlgebraicGeometry.Scheme.affineLimitCone (Z ⋙ Over.forget T)).isLimit
 
 /-- **The limit of the system of base changes.** Its apex is `(lim_i Z_i) ×_T X`; with
 `T = Spec A`, `Z_i = Spec B_i` and `B = colim_i B_i` this is `Y = Spec B ×_{Spec A} X`. -/

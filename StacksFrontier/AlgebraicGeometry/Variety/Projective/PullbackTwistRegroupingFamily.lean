@@ -138,7 +138,7 @@ theorem exists_pullbackTwistIso_pred (d : ℤ)
     ((Scheme.Modules.pullback g).obj (twistOver n S 1))
     (A := (Scheme.Modules.pullback g).obj (twistOver n S d)) (C := twistOver m S d) Ξ
   have h1 : θd.hom ⊗ₘ θ1.hom = Ξ.hom ≫ twistOver m S d ◁ θ1.hom := by
-    rw [tensorHom_def, hθd]
+    rw [MonoidalCategory.tensorHom_def, hθd]
     rfl
   refine ⟨θd, Eq.trans ?_ (congrArg (fun z =>
     (pullbackTensorModulesIso g (twistOver n S d) (twistOver n S 1)).hom ≫ z ≫

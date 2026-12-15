@@ -46,14 +46,16 @@ range, the reading of "nonconstant" used throughout this development.
 * [Stacks Project, Tag 0CCZ](https://stacks.math.columbia.edu/tag/0CCZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **[Stacks, Tag 030K] for a morphism of proper curves, through [Stacks, Tag 0BY1].** A
 nonconstant morphism `f : X ⟶ Y` of proper curves over `k` with `X` normal factors as
@@ -61,10 +63,10 @@ nonconstant morphism `f : X ⟶ Y` of proper curves over `k` with `X` normal fac
 fields of `X ⟶ Z` is purely inseparable and that of `Z ⟶ Y` is separable: take for `Z` a proper
 nonsingular model of the separable closure of `k(Y)` in `k(X)`. -/
 private theorem exists_curve_separable_purelyInseparable_factorization {k : Type u} [Field k]
-    {X Y : Scheme.{u}} (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
-    [IsCurve k pX] [IsCurve k pY] [IsNormal X] [IsProper pX] [IsProper pY]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsCurve k pX] [IsCurve k pY] [IsNormal X] [AlgebraicGeometry.IsProper pX] [AlgebraicGeometry.IsProper pY]
     (f : X ⟶ Y) (hf : f ≫ pY = pX) (hn : (Set.range f).Nontrivial) :
-    ∃ (Z : Scheme.{u}) (pZ : Z ⟶ Spec (.of k)) (_ : IsCurve k pZ) (_ : IsProper pZ)
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (pZ : Z ⟶ AlgebraicGeometry.Spec (.of k)) (_ : IsCurve k pZ) (_ : AlgebraicGeometry.IsProper pZ)
       (_ : IsRegular Z) (a : X ⟶ Z) (b : Z ⟶ Y),
       a ≫ pZ = pX ∧ b ≫ pY = pZ ∧ a ≫ b = f ∧
         (Set.range a).Nontrivial ∧ (Set.range b).Nontrivial ∧
@@ -77,9 +79,9 @@ private theorem exists_curve_separable_purelyInseparable_factorization {k : Type
   let VY : Variety k := { toScheme := Y, structureMap := pY }
   let _ : Algebra k X.functionField := varietyFunctionFieldAlgebra VX
   let _ : Algebra k Y.functionField := varietyFunctionFieldAlgebra VY
-  have _ : IsDominant f := isDominant_of_nontrivial_range_of_isCurve pX pY f hn
+  have _ : AlgebraicGeometry.IsDominant f := isDominant_of_nontrivial_range_of_isCurve pX pY f hn
   let F : Over.mk pX ⟶ Over.mk pY := Over.homMk f hf
-  have _ : IsDominant F.left := inferInstanceAs (IsDominant f)
+  have _ : AlgebraicGeometry.IsDominant F.left := inferInstanceAs (AlgebraicGeometry.IsDominant f)
   let φ : Y.functionField →ₐ[k] X.functionField :=
     { (functionFieldMap f) with commutes' := fun a => functionFieldMap_algebraMap VX VY F a }
   let _ : Algebra Y.functionField X.functionField := (functionFieldMap f).toAlgebra
@@ -106,7 +108,7 @@ private theorem exists_curve_separable_purelyInseparable_factorization {k : Type
   obtain ⟨M⟩ := nonempty_functionFieldModel (k := k) E htrE
   let VZ : Variety k := M.variety
   have hZcurve : IsCurve k VZ.structureMap := M.isCurve
-  have hZproper : IsProper VZ.structureMap := M.isProper
+  have hZproper : AlgebraicGeometry.IsProper VZ.structureMap := M.isProper
   have hZnormal : IsNormal VZ.toScheme := isNormal_of_isRegular _ M.isRegular
   let _ : Algebra k VZ.toScheme.functionField := varietyFunctionFieldAlgebra VZ
   let ι : E →ₐ[k] X.functionField := E.val.restrictScalars k
@@ -115,11 +117,11 @@ private theorem exists_curve_separable_purelyInseparable_factorization {k : Type
     exists_hom_functionFieldMap_eq VX VZ (ι.comp M.equiv.toAlgHom)
   obtain ⟨B, -, -, -, hBdom, hBff⟩ :=
     exists_hom_functionFieldMap_eq VZ VY (M.equiv.symm.toAlgHom.comp ψ)
-  have _ : IsDominant A.left := hAdom
-  have _ : IsDominant B.left := hBdom
+  have _ : AlgebraicGeometry.IsDominant A.left := hAdom
+  have _ : AlgebraicGeometry.IsDominant B.left := hBdom
   -- the composition is `f`
   have hAB : A.left ≫ B.left = f := by
-    have _ : IsDominant (A ≫ B).left :=
+    have _ : AlgebraicGeometry.IsDominant (A ≫ B).left :=
       ⟨B.left.denseRange.comp A.left.denseRange B.left.continuous⟩
     have hcomp : functionFieldMap (A ≫ B).left = functionFieldMap F.left := by
       change functionFieldMap (A.left ≫ B.left) = functionFieldMap f
@@ -164,24 +166,24 @@ change of `X` along the `n`-fold absolute Frobenius of `Spec k`, the first morph
 curves over `k` inducing a separable extension of function fields. -/
 @[stacks 0CD2]
 theorem exists_nFoldRelativeFrobenius_comp_isSeparable {k : Type u} [Field k] (p : ℕ)
-    [Fact p.Prime] (hk : IsInCharacteristic (Spec (.of k)) p)
-    {X Y : Scheme.{u}} (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
-    [IsCurve k pX] [IsCurve k pY] [Smooth pX] [Smooth pY] [IsProper pX] [IsProper pY]
+    [Fact p.Prime] (hk : IsInCharacteristic (AlgebraicGeometry.Spec (.of k)) p)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsCurve k pX] [IsCurve k pY] [AlgebraicGeometry.Smooth pX] [AlgebraicGeometry.Smooth pY] [AlgebraicGeometry.IsProper pX] [AlgebraicGeometry.IsProper pY]
     (f : X ⟶ Y) (hf : f ≫ pY = pX) (hnonconstant : (Set.range f).Nontrivial) :
     ∃ n : ℕ,
-      let T := nFoldFrobeniusTwist (Spec (.of k)) p hk n (Over.mk pX)
-      ∃ (g : T.left ⟶ Y) (hcurve : IsCurve k T.hom) (hdom : IsDominant g),
+      let T := nFoldFrobeniusTwist (AlgebraicGeometry.Spec (.of k)) p hk n (Over.mk pX)
+      ∃ (g : T.left ⟶ Y) (hcurve : IsCurve k T.hom) (hdom : AlgebraicGeometry.IsDominant g),
         letI := hcurve
         letI := hdom
-        Smooth T.hom ∧ IsProper T.hom ∧ g ≫ pY = T.hom ∧
-          f = (nFoldRelativeFrobenius (Spec (.of k)) p hk n (Over.mk pX)).left ≫ g ∧
+        AlgebraicGeometry.Smooth T.hom ∧ AlgebraicGeometry.IsProper T.hom ∧ g ≫ pY = T.hom ∧
+          f = (nFoldRelativeFrobenius (AlgebraicGeometry.Spec (.of k)) p hk n (Over.mk pX)).left ≫ g ∧
           (Set.range g).Nontrivial ∧ g (genericPoint T.left) = genericPoint Y ∧
           @Algebra.IsSeparable Y.functionField T.left.functionField _ _
             (functionFieldMap g).toAlgebra := by
   classical
   have _ : CharP k p := by
     refine (CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)).mpr ?_
-    simpa only [map_natCast, map_zero] using congrArg (Scheme.ΓSpecIso (.of k)).hom hk
+    simpa only [map_natCast, map_zero] using congrArg (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom hk
   have hXreg : IsRegular X := isRegular_of_smooth_over_field pX
   have _ : IsNormal X := isNormal_of_isRegular X hXreg
   obtain ⟨Z, pZ, hZcurve, hZproper, hZreg, a, b, ha, hb, hab, hna, hnb, hapure, hbsep⟩ :=
@@ -190,30 +192,30 @@ theorem exists_nFoldRelativeFrobenius_comp_isSeparable {k : Type u} [Field k] (p
     hXreg hZreg a ha hna hapure
   refine ⟨n, ?_⟩
   intro T
-  have hTsmooth : Smooth T.hom :=
-    InseparableFrobeniusIteration.smooth_nFoldFrobeniusTwist (Spec (.of k)) p hk n
-      (Over.mk pX) (show Smooth (Over.mk pX).hom from inferInstanceAs (Smooth pX))
-  have hTproper : IsProper T.hom := by
-    change IsProper (pullback.snd pX (absoluteFrobeniusPow (Spec (.of k)) p hk n))
+  have hTsmooth : AlgebraicGeometry.Smooth T.hom :=
+    InseparableFrobeniusIteration.smooth_nFoldFrobeniusTwist (AlgebraicGeometry.Spec (.of k)) p hk n
+      (Over.mk pX) (show AlgebraicGeometry.Smooth (Over.mk pX).hom from inferInstanceAs (AlgebraicGeometry.Smooth pX))
+  have hTproper : AlgebraicGeometry.IsProper T.hom := by
+    change AlgebraicGeometry.IsProper (pullback.snd pX (absoluteFrobeniusPow (AlgebraicGeometry.Spec (.of k)) p hk n))
     infer_instance
   have hTcurve : IsCurve k T.hom :=
     InseparableFrobeniusIteration.isCurve_nFoldFrobeniusTwist p hk n (Over.mk pX)
       (show IsCurve k (Over.mk pX).hom from inferInstanceAs (IsCurve k pX))
-      (show Smooth (Over.mk pX).hom from inferInstanceAs (Smooth pX))
-  have _ : IsIso e.hom.left := Functor.map_isIso (Over.forget (Spec (.of k))) e.hom
-  have hgfactor : (nFoldRelativeFrobenius (Spec (.of k)) p hk n (Over.mk pX)).left ≫
+      (show AlgebraicGeometry.Smooth (Over.mk pX).hom from inferInstanceAs (AlgebraicGeometry.Smooth pX))
+  have _ : IsIso e.hom.left := Functor.map_isIso (Over.forget (AlgebraicGeometry.Spec (.of k))) e.hom
+  have hgfactor : (nFoldRelativeFrobenius (AlgebraicGeometry.Spec (.of k)) p hk n (Over.mk pX)).left ≫
       e.hom.left = a := by
     rw [← Over.comp_left, he]
     rfl
-  have _ : IsDominant b := isDominant_of_nontrivial_range_of_isCurve pZ pY b hnb
-  have hgdom : IsDominant (e.hom.left ≫ b) :=
+  have _ : AlgebraicGeometry.IsDominant b := isDominant_of_nontrivial_range_of_isCurve pZ pY b hnb
+  have hgdom : AlgebraicGeometry.IsDominant (e.hom.left ≫ b) :=
     ⟨b.denseRange.comp e.hom.left.denseRange b.continuous⟩
   have hgw : (e.hom.left ≫ b) ≫ pY = T.hom := by
     rw [Category.assoc, hb]
     exact e.hom.w
   refine ⟨e.hom.left ≫ b, hTcurve, hgdom, hTsmooth, hTproper, hgw, ?_,
     nontrivial_range_of_isDominant_of_isCurve T.hom pY (e.hom.left ≫ b) hgw,
-    (congrArg b (genericPoint_eq_of_isOpenImmersion e.hom.left)).trans
+    (congrArg b (AlgebraicGeometry.genericPoint_eq_of_isOpenImmersion e.hom.left)).trans
       (map_genericPoint_of_isDominant b), ?_⟩
   · rw [← hab, ← hgfactor, Category.assoc]
   · let _ : Algebra Y.functionField (Over.mk pZ).left.functionField :=
@@ -236,3 +238,4 @@ theorem exists_nFoldRelativeFrobenius_comp_isSeparable {k : Type u} [Field k] (p
 end AlgebraicGeometry
 
 end
+end Stacks

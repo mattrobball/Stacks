@@ -154,7 +154,7 @@ which is catenary and satisfies Serre's condition `(S₂)`. Then `Spec(A)` is eq
 theorem equidimensional_of_isCatenary_of_propertySkRing_two (A : Type u) [CommRing A]
     [IsNoetherianRing A] [IsLocalRing A] (hcat : Ring.IsCatenary A)
     (hS₂ : PropertySkRing A 2) :
-    Equidimensional (PrimeSpectrum A) := by
+    TopologicalSpace.Equidimensional (PrimeSpectrum A) := by
   classical
   refine specEquidimensional_iff_equidimensional.mp ?_
   by_contra hne
@@ -221,7 +221,7 @@ theorem equidimensional_of_isCatenary_of_propertySkRing_two (A : Type u) [CommRi
   -- Catenarity: `P ⋖ z` and `Q ⋖ z` cannot both hold, since the coheights of `P` and `Q` differ.
   have hnotcov : ¬ (P ⋖ z ∧ Q ⋖ z) := by
     rintro ⟨hPcov, hQcov⟩
-    have hsat := _root_.isCatenaryRingSaturated_of_isCatenary hcat
+    have hsat := isCatenaryRingSaturated_of_isCatenary hcat
     have hco : Order.coheight P = Order.coheight Q := by
       rw [coheight_covby_of_catenary hsat P z hPcov, coheight_covby_of_catenary hsat Q z hQcov]
     exact hdiff (by rw [← coheight_eq_ringKrullDim_quotient P,

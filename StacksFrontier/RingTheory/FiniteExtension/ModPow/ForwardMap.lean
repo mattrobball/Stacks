@@ -20,6 +20,7 @@ of `φ'(a')`, and shows that `a ↦ g^{-t} c` induces a ring homomorphism `φ : 
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 /-- A chosen inverse of `G^t = (algebraMap B' (Localization.Away g) g)^t` in
@@ -515,3 +516,4 @@ noncomputable def bSubalg_phiHom
     map_add' := by
       refine Quotient.ind₂ (fun a₁ a₂ => ?_)
       exact bSubalg_phiFun_add A' A f t n B' g φ' hinj ht0 ht hn2t hφ' a₁ a₂ }
+end Stacks

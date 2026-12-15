@@ -105,7 +105,7 @@ omit [EnoughInjectives A₀] in
 part. -/
 public theorem mapPlus_eq_mapHomotopyCategoryPlusNatTrans {F G : A₀ ⥤ B₁} [F.Additive]
     [G.Additive] (σ : F ⟶ G) :
-    mapPlus σ = Functor.mapHomotopyCategoryPlusNatTrans σ :=
+    mapPlus σ = CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans σ :=
   rfl
 
 /-- **The unit of `RU₂` cancels the comparison `e`, leaving the two units of the target leg.**
@@ -115,7 +115,7 @@ public theorem unit_comp_onHomotopy_app (he : e.hom = U₂.rightDerivedFunctorPl
     (K : HomotopyCategory.Plus A₀) :
     U₂.rightDerivedFunctorPlusUnith.app (P.mapHomotopyCategoryPlus.obj K) ≫
         (onHomotopy P P' U₂ U₀ τ e).app K =
-      DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusNatTrans τ).app K) ≫
+      DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans τ).app K) ≫
         P'.rightDerivedFunctorPlusUnith.app (U₀.mapHomotopyCategoryPlus.obj K) ≫
           P'.rightDerivedFunctorPlus.map (U₀.rightDerivedFunctorPlusUnith.app K) := by
   rw [onHomotopy_app, ← Category.assoc, ← he, Iso.hom_inv_id_app, Category.id_comp,
@@ -133,7 +133,7 @@ public theorem unit_comp_compTrans_comp_derived_app
         (Stacks.DerivedIndexing.rightDerivedPlusCompTrans P U₂).app
             (DerivedCategory.Plus.Qh.obj K) ≫
           (derived P P' U₂ U₀ τ e).app (DerivedCategory.Plus.Qh.obj K) =
-      DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusNatTrans τ).app K) ≫
+      DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans τ).app K) ≫
         P'.rightDerivedFunctorPlusUnith.app (U₀.mapHomotopyCategoryPlus.obj K) ≫
           P'.rightDerivedFunctorPlus.map (U₀.rightDerivedFunctorPlusUnith.app K) := by
   refine Eq.trans (Category.assoc _ _ _).symm ?_
@@ -153,7 +153,7 @@ public theorem unit_comp_natTrans_comp_compTrans_app (K : HomotopyCategory.Plus 
             (DerivedCategory.Plus.Qh.obj K) ≫
           (Stacks.DerivedIndexing.rightDerivedPlusCompTrans U₀ P').app
             (DerivedCategory.Plus.Qh.obj K) =
-      DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusNatTrans τ).app K) ≫
+      DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans τ).app K) ≫
         P'.rightDerivedFunctorPlusUnith.app (U₀.mapHomotopyCategoryPlus.obj K) ≫
           P'.rightDerivedFunctorPlus.map (U₀.rightDerivedFunctorPlusUnith.app K) := by
   refine Eq.trans (Category.assoc _ _ _).symm ?_

@@ -57,10 +57,10 @@ ideals `J(X)~` attached to its ideal of global sections. -/
 theorem eq_unitSubmodule_ofIdealTop
     (J : (SheafOfModules.unit X.ringCatSheaf).Submodule)
     [(J.toSheafOfModules : X.Modules).IsQuasicoherent] :
-    J = (Scheme.IdealSheafData.ofIdealTop
-      (show Ideal Γ(X, ⊤) from J.obj (op ⊤))).unitSubmodule := by
-  refine Scheme.Modules.submodule_eq_of_obj_affineOpens_eq _ _ fun U ↦ ?_
-  rw [Scheme.IdealSheafData.unitSubmodule_obj_affine, ← idealSheafDataOfSubmodule_eq_ofIdealTop]
+    J = (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (Scheme.IdealSheafData.ofIdealTop
+      (show Ideal Γ(X, ⊤) from J.obj (op ⊤)))) := by
+  refine AlgebraicGeometry.Scheme.Modules.submodule_eq_of_obj_affineOpens_eq _ _ fun U ↦ ?_
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule_obj_affine, ← idealSheafDataOfSubmodule_eq_ofIdealTop]
   rfl
 
 /-- **Two quasi-coherent sheaves of ideals on an affine scheme with the same global sections
@@ -72,7 +72,7 @@ theorem submodule_eq_of_obj_top_eq
     (h : J₁.obj (op ⊤) = J₂.obj (op ⊤)) : J₁ = J₂ := by
   have key : idealSheafDataOfSubmodule J₁ = idealSheafDataOfSubmodule J₂ := by
     rw [idealSheafDataOfSubmodule_eq_ofIdealTop, idealSheafDataOfSubmodule_eq_ofIdealTop, h]
-  exact Scheme.Modules.submodule_eq_of_obj_affineOpens_eq J₁ J₂ fun U ↦
+  exact AlgebraicGeometry.Scheme.Modules.submodule_eq_of_obj_affineOpens_eq J₁ J₂ fun U ↦
     congrArg (fun I : X.IdealSheafData ↦ I.ideal U) key
 
 end Stacks.Divisors

@@ -40,9 +40,10 @@ In the namespace `CategoryTheory.SimplicialSite`:
 * [Stacks Project, Tag 08H2](https://stacks.math.columbia.edu/tag/08H2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Stacks.Sheaves.ToposPullback Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Stacks.Sheaves.ToposPullback Opposite
 
 universe u
 
@@ -81,10 +82,10 @@ theorem isIso_siteTransitionPullback_app_unit_quasicoherentCartesianInl
 Stacks 0D7M in case (A). -/
 theorem isIso_fiberTransitionModules_of_isQuasicoherentOnSite_quasicoherentCartesianInl
     (F : SheafOfModules.{u} ((⟨Sum.inl C⟩ : SimplicialSiteSituation.{u}).totalRingSheaf O))
-    (hF : F.IsQuasicoherentOnSite) {m n : SimplexCategory} (φ : m ⟶ n) :
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) {m n : SimplexCategory} (φ : m ⟶ n) :
     IsIso ((⟨Sum.inl C⟩ : SimplicialSiteSituation.{u}).fiberTransitionModules O φ F) := by
   refine (C.isIso_siteTransitionPullback_app_iff_localizedTransition O φ F).mp ?_
-  refine RingedSite.Hom.isIso_siteTransitionPullback_app_of_locally
+  refine AlgebraicGeometry.RingedSite.Hom.isIso_siteTransitionPullback_app_of_locally
     (hG := C.isContinuous_componentFunctor_componentRingedSite_localizedTransition O n)
     (hG' := C.isContinuous_componentFunctor_componentRingedSite_localizedTransition O m)
     (hGc := C.isCocontinuous_componentFunctor_componentRingedSite_quasicoherentCartesianInl O n)
@@ -114,11 +115,11 @@ theorem hasGlobalPresentation_over_componentFunctor_quasicoherentCartesianInl
     (hF : (⟨Sum.inl C⟩ : SimplicialSiteSituation.{u}).IsCartesianModule O F) {n : SimplexCategory}
     (V : ((⟨Sum.inl C⟩ : SimplicialSiteSituation.{u}).componentRingedSiteTransitionRingedSite
       O n).C)
-    (hV : (((⟨Sum.inl C⟩ : SimplicialSiteSituation.{u}).componentModule O F n).over
-      V).HasGlobalPresentation) :
-    (F.over ((SimplicialSiteSituation.componentFunctor (⟨Sum.inl C⟩ : SimplicialSiteSituation.{u})
-      n).obj V)).HasGlobalPresentation := by
-  obtain ⟨P, c, hP, hc⟩ := RingedSite.exists_hasGlobalPresentation_isIso_sliceLeft_map
+    (hV : (Stacks.SheafOfModules.HasGlobalPresentation (((⟨Sum.inl C⟩ : SimplicialSiteSituation.{u}).componentModule O F n).over
+      V))) :
+    (Stacks.SheafOfModules.HasGlobalPresentation (F.over ((SimplicialSiteSituation.componentFunctor (⟨Sum.inl C⟩ : SimplicialSiteSituation.{u})
+      n).obj V))) := by
+  obtain ⟨P, c, hP, hc⟩ := AlgebraicGeometry.RingedSite.exists_hasGlobalPresentation_isIso_sliceLeft_map
     (hG' := C.isContinuous_componentFunctor_componentRingedSite_localizedTransition O n)
     (hG'c := C.isCocontinuous_componentFunctor_componentRingedSite_quasicoherentCartesianInl O n)
     _ (C.componentRingMapLocalizedTransition O n)
@@ -179,8 +180,8 @@ theorem isQuasicoherentOnSite_of_isCartesianModule_quasicoherentCartesianInl
     (F : SheafOfModules.{u} ((⟨Sum.inl C⟩ : SimplicialSiteSituation.{u}).totalRingSheaf O))
     (hF : (⟨Sum.inl C⟩ : SimplicialSiteSituation.{u}).IsCartesianModule O F)
     (hn : ∀ n : SimplexCategory,
-      ((⟨Sum.inl C⟩ : SimplicialSiteSituation.{u}).componentModule O F n).IsQuasicoherentOnSite) :
-    F.IsQuasicoherentOnSite := by
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite ((⟨Sum.inl C⟩ : SimplicialSiteSituation.{u}).componentModule O F n))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F) := by
   refine ⟨fun X ↦ ?_⟩
   let X' : Pseudofunctor.CoGrothendieck C.totalPseudofunctor := X
   obtain ⟨I, V, f, hcov, hpres⟩ := (hn X'.base.unop).locally_hasGlobalPresentation X'.fiber
@@ -206,3 +207,4 @@ theorem isQuasicoherentOnSite_of_isCartesianModule_quasicoherentCartesianInl
 end CategoryTheory.SimplicialSite
 
 end
+end Stacks

@@ -5,7 +5,9 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.ProperSmallerBase
 public import StacksFrontier.AlgebraicGeometry.Spaces.LocallyNoetherianFiniteType
 public import StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.FinitePresentation
 
+namespace Stacks
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 /-!
@@ -31,14 +33,14 @@ Theorem 3.1).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.TopologicalSpace AlgebraicGeometry _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Space
 
-open _root_.C1573 _root_.AlgebraicGeometry.C1573 _root_.AlgebraicGeometry.Space.C1573
-  _root_.CategoryTheory.Limits.C1573
+open _root_.Stacks.C1573 _root_.Stacks.AlgebraicGeometry.C1573 _root_.Stacks.AlgebraicGeometry.Space.C1573
+  _root_.Stacks.CategoryTheory.Limits.C1573
 /-- **An étale-local property survives the lower-shriek extension.** If an algebraic space over
 `S` has a surjective étale atlas by a scheme with an étale-local property `P`, so has its
 extension along `g : S ⟶ S'`. -/
@@ -46,7 +48,7 @@ theorem C1573.hasEtaleLocalProperty_relocalize {B : BigFppfSite.{u}} {S S' : Sch
     {hS : B.Contains S} {hS' : B.Contains S'} (g : B.obj hS ⟶ B.obj hS')
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (P : ObjectProperty Scheme.{u})
     [P.IsLocal Scheme.etalePrecoverage] (hF : HasEtaleLocalProperty B S hS F P) :
-    HasEtaleLocalProperty B S' hS' ((OverShriek.relocalizePresheafFunctor g).obj F) P := by
+    HasEtaleLocalProperty B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F) P := by
   have := MorphismProperty.RespectsIso.inverseImage
     (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S' hS')
   have := MorphismProperty.RespectsIso.inverseImage
@@ -55,16 +57,16 @@ theorem C1573.hasEtaleLocalProperty_relocalize {B : BigFppfSite.{u}} {S S' : Sch
   have hpre : ∀ {Q : MorphismProperty Scheme.{u}} [Q.RespectsIso],
       MorphismProperty.presheaf (Q.inverseImage (BigFppfOver.toScheme B S hS)) a →
         MorphismProperty.presheaf (Q.inverseImage (BigFppfOver.toScheme B S' hS'))
-          ((OverShriek.relocalizeYonedaIso g).inv.app A ≫
-            (OverShriek.relocalizePresheafFunctor g).map a) := by
+          ((CategoryTheory.OverShriek.relocalizeYonedaIso g).inv.app A ≫
+            (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map a) := by
     intro Q _ hQ
     have := MorphismProperty.RespectsIso.inverseImage Q (BigFppfOver.toScheme B S' hS')
-    have h := OverShriek.presheaf_map_relocalize g
+    have h := CategoryTheory.OverShriek.presheaf_map_relocalize g
       (P₂ := Q.inverseImage (BigFppfOver.toScheme B S' hS')) (fun _ hk => hk) hQ
-    have sq : IsPullback ((OverShriek.relocalizeYonedaIso g).inv.app A)
-        ((OverShriek.relocalizeYonedaIso g).inv.app A ≫
-          (OverShriek.relocalizePresheafFunctor g).map a)
-        ((OverShriek.relocalizePresheafFunctor g).map a) (𝟙 _) :=
+    have sq : IsPullback ((CategoryTheory.OverShriek.relocalizeYonedaIso g).inv.app A)
+        ((CategoryTheory.OverShriek.relocalizeYonedaIso g).inv.app A ≫
+          (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map a)
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map a) (𝟙 _) :=
       IsPullback.of_horiz_isIso ⟨by simp⟩
     exact (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback sq h
   exact ⟨(Over.map g).obj A, _, hpre hsurj, hpre hetale, hP⟩
@@ -87,7 +89,7 @@ theorem C1573.exists_isAdmissibleBlowup_isImmersion_projectiveSpace
     letI := pointTopology B S hS X.obj
     ∃ (U : OpenSubspaces B S hS X.obj), DenseRange (pointsMap B S hS U.val.toFunctor U.val.ι) ∧
       ∃ (n : ℕ) (X' : AlgebraicSpaces B S hS) (π : X' ⟶ X)
-        (i : X'.obj ⟶ pullback (terminal.from Y.obj)
+        (i : X'.obj ⟶ Limits.pullback (terminal.from Y.obj)
           (terminal.from ((Over.post B.inclusion).op ⋙
             yoneda.obj (Over.mk (projectiveSpaceOver n S ↘ S))))),
         IsAdmissibleBlowup B S hS U π ∧ IsImmersion B S hS i ∧
@@ -97,16 +99,16 @@ theorem C1573.exists_isAdmissibleBlowup_isImmersion_projectiveSpace
   set ΛX := viewOverIntegersSpace B S hS hZ X with hΛX
   set ΛY := viewOverIntegersSpace B S hS hZ Y with hΛY
   have hft' : IsFiniteType B (⊤_ Scheme.{u}) hZ
-      ((OverShriek.relocalizePresheafFunctor g).map f.hom) :=
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom) :=
     (isFiniteType_relocalize_iff B S hS (⊤_ Scheme.{u}) hZ g f.hom).2 hft
   have hsep' : IsSeparated B (⊤_ Scheme.{u}) hZ
-      ((OverShriek.relocalizePresheafFunctor g).map f.hom) :=
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom) :=
     isSeparated_relocalize B S hS hZ g hsep
   have hYN : HasEtaleLocalProperty B (⊤_ Scheme.{u}) hZ ΛY.obj
       (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
     hasEtaleLocalProperty_relocalize g _ hYnoeth.2.2
   have hfp' : IsFinitePresentation B (⊤_ Scheme.{u}) hZ
-      ((OverShriek.relocalizePresheafFunctor g).map f.hom) :=
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom) :=
     isFinitePresentation_of_isFiniteType B (⊤_ Scheme.{u}) hZ ΛX.property ΛY.property _ hYN hft'
       (isQuasiSeparated_of_isSeparated B (⊤_ Scheme.{u}) hZ hsep')
   have hYqc : IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ ΛY.obj :=
@@ -129,7 +131,7 @@ theorem C1573.exists_isAdmissibleBlowup_isImmersion_projectiveSpace
   have hT : IsIso (terminal.from (yoneda.obj (Over.mk (𝟙 (B.obj hS))) :
       (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)) :=
     isIso_of_isTerminal (isTerminal_yoneda_obj_base B S hS) terminalIsTerminal _
-  let ψ : projectiveSpacePresheaf B S hS Y.obj N ⟶ pullback (terminal.from Y.obj)
+  let ψ : projectiveSpacePresheaf B S hS Y.obj N ⟶ Limits.pullback (terminal.from Y.obj)
       (terminal.from ((Over.post B.inclusion).op ⋙
         yoneda.obj (Over.mk (projectiveSpaceOver N S ↘ S)))) :=
     pullback.map _ _ _ _ (𝟙 _) (projectiveSpaceFunctorIso B S hS N).inv
@@ -147,3 +149,4 @@ theorem C1573.exists_isAdmissibleBlowup_isImmersion_projectiveSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

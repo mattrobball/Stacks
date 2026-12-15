@@ -85,13 +85,15 @@ structure sheaf of rings by different routes.
 * [Stacks Project, Tag 06YC](https://stacks.math.columbia.edu/tag/06YC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TopologicalSpace
 open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback
 open StrictlyPerfect
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 universe d u
 
@@ -127,9 +129,9 @@ theorem isPerfectComplex_tensorComplex {X : RingedSpace.{u, u}}
       ((Stacks.SheafOfModules.Tensor.tensorComplex
         (X.restrict (U₁ ⊓ U₂).isOpenEmbedding).sheaf).map p).app _ ≫
       (Stacks.Cohomology.RestrictionTensor.restrictComplexTensorIso X (U₁ ⊓ U₂) A B).inv, ?_⟩
-  exact (quasiIso_iff_isIso_homologyMap _).2 fun j => isIso_homologyMap_comp _ _ j
-    ((quasiIso_iff_isIso_homologyMap _).1 hq' j) (isIso_homologyMap_comp _ _ j
-      ((quasiIso_iff_isIso_homologyMap _).1 hp' j) (isIso_homologyMap_iso_hom
+  exact (quasiIso_iff_isIso_homologyMap _).2 fun j => CategoryTheory.isIso_homologyMap_comp _ _ j
+    ((quasiIso_iff_isIso_homologyMap _).1 hq' j) (CategoryTheory.isIso_homologyMap_comp _ _ j
+      ((quasiIso_iff_isIso_homologyMap _).1 hp' j) (CategoryTheory.isIso_homologyMap_iso_hom
         (Stacks.Cohomology.RestrictionTensor.restrictComplexTensorIso X (U₁ ⊓ U₂) A B).symm j))
 
 /-! ### The derived tensor product of perfect objects -/
@@ -171,7 +173,7 @@ theorem isPerfect_derivedTensorProduct
       (((Stacks.SheafOfModules.Tensor.tensorComplex X.sheaf).obj E).obj B) ≅
       (T.tensor.obj K).obj L :=
     (T.comparisonRight E B hB).symm ≪≫ (T.tensor.mapIso eK).app _ ≪≫
-      (T.tensor.obj K).mapIso (_root_.CochainComplex.derivedIsoOfQuasiIso q hq ≪≫ eL)
+      (T.tensor.obj K).mapIso (Stacks.CochainComplex.derivedIsoOfQuasiIso q hq ≪≫ eL)
   exact ⟨_, isPerfectComplex_tensorComplex hE ((isPerfectComplex_iff_of_quasiIso q hq).2 hF) hB,
     ⟨eG⟩⟩
 
@@ -190,3 +192,4 @@ end Main
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

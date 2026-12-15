@@ -40,15 +40,17 @@ the problem of [Stacks, Tag 0CQ7] for `V`, and section covers are stable under f
 * [Stacks Project, Tag 0CQ7](https://stacks.math.columbia.edu/tag/0CQ7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.PresheafOfCategories
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CategoryTheory.PresheafOfCategories
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks.ChowGerbeSectionCover
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
   {𝒳 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS Y hY)
   (W : Subfunctor Y)
@@ -184,7 +186,7 @@ theorem SectionCover.iUnion (hW : Space.IsOpenSubspace B S hS W) {K : Type u} [F
     Space.isAlgebraicSpace_finiteCoproduct B S hS Y' hY' P ι hP
   let Ysh : Sheaf (BigFppfOver.topology B S hS) (Type u) := ⟨Y, hY.isSheaf⟩
   let pk : ∀ k, F k ⟶ Ysh := fun k => ⟨p k⟩
-  let pS : P ⟶ Ysh := Sigma.desc pk
+  let pS : P ⟶ Ysh := Limits.Sigma.desc pk
   let pp : P.obj ⟶ Y := pS.hom
   have hιp : ∀ k, (ι k).hom ≫ pp = p k := fun k =>
     Sheaf.hom_ext_iff.mp (Sigma.ι_comp_desc pk k)
@@ -220,9 +222,9 @@ theorem SectionCover.iUnion (hW : Space.IsOpenSubspace B S hS W) {K : Type u} [F
   have hOI : ∀ k, Space.IsOpenImmersion B S hS (e k).hom := fun k =>
     (MorphismProperty.relative_isStableUnderBaseChange
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))).of_isPullback
-      (Subfunctor.isPullback_fromPreimage (W.preimage pp) (ι k).hom).flip
+      (CategoryTheory.Subfunctor.isPullback_fromPreimage (W.preimage pp) (ι k).hom).flip
       (coproductIncl_isOpenImmersion B S hS F P ι hP k)
   have hSurj : ∀ t : Space.points B S hS (W.preimage pp).toFunctor, ∃ k,
       ∃ r : Space.points B S hS (T' k).obj, Space.pointsMap B S hS (T' k).obj (e k).hom r = t := by
@@ -240,7 +242,7 @@ theorem SectionCover.iUnion (hW : Space.IsOpenSubspace B S hS W) {K : Type u} [F
       (Subfunctor.toRange (ι k).hom) inferInstance r
     rw [← Space.pointsMap_comp_apply, Subfunctor.toRange_ι] at hr
     obtain ⟨w', hw', -⟩ := Space.exists_point_of_isPullback_presheaf B S hS
-      (Subfunctor.isPullback_fromPreimage (W.preimage pp) (ι k).hom) t y hr.symm
+      (CategoryTheory.Subfunctor.isPullback_fromPreimage (W.preimage pp) (ι k).hom) t y hr.symm
     exact ⟨k, w', hw'⟩
   have he : Space.IsEtaleCovering B S hS (fun k => (T' k).obj) (fun k => (e k).hom) :=
     Space.isEtaleCovering_of_isZariskiCovering B S hS hTW.1 hT'alg ⟨hOI, hSurj⟩
@@ -257,7 +259,7 @@ theorem SectionCover.iUnion (hW : Space.IsOpenSubspace B S hS W) {K : Type u} [F
         Sheaf (BigFppfOver.topology B S hS) (Type u)) ⟶ F k))
       (fun k => IsPullback.of_map (sheafToPresheaf _ _)
         (Sheaf.hom_ext (Subfunctor.fromPreimage_ι _ _))
-        (Subfunctor.isPullback_fromPreimage (W.preimage pp) (ι k).hom))).some
+        (CategoryTheory.Subfunctor.isPullback_fromPreimage (W.preimage pp) (ι k).hom))).some
   refine ⟨P.obj, hPalg, pp, hpp, hTW.1, G, ?_, ?_⟩
   · refine nonempty_iso_algebraicSpaceStackMap_of_isColimit hTW.1 hY (fun k => (T' k).obj)
       hT'alg (fun k => (e k).hom) hcolim (G ≫ f) _ (fun k => ?_)
@@ -281,3 +283,4 @@ end Union
 end AlgebraicGeometry.Stack.AlgebraicStacks.ChowGerbeSectionCover
 
 end
+end Stacks

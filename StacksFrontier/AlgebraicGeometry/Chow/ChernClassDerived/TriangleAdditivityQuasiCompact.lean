@@ -106,12 +106,12 @@ scheme and so needs the substantial direction of [Stacks, Tag 0F89] for every sc
 needs only its Noetherian case, which this development proves. -/
 theorem hasResolutionProperty_of_isAmpleFamily_of_isNoetherian
     {ι : Type v} {X : Scheme.{u}}
-    [IsNoetherian X] {L : ι → X.Modules} (hL : X.IsAmpleFamily L) :
-    HasResolutionProperty X := by
+    [AlgebraicGeometry.IsNoetherian X] {L : ι → X.Modules} (hL : (AlgebraicGeometry.Scheme.IsAmpleFamily X L)) :
+    AlgebraicGeometry.HasResolutionProperty X := by
   obtain ⟨m, i, n, U, s, hcover, hdata⟩ :=
     AlgebraicGeometry.Scheme.exists_finite_affine_nonvanishing_cover X L hL
   choose J hJsupport _hJft hJquot using fun k : Fin m =>
-    AlgebraicGeometry.existsSectionImageIdeal X (X.tensorPow (L (i k)) (n k))
+    AlgebraicGeometry.existsSectionImageIdeal X ((AlgebraicGeometry.Scheme.tensorPow X (L (i k)) (n k)))
       (hL.isInvertibleModule_tensorPow (i k) (n k)) (s k)
   choose E hE q hq using hJquot
   refine AlgebraicGeometry.hasResolutionProperty_of_epi_idealPow_of_isNoetherian U J
@@ -152,15 +152,15 @@ theorem triangleChernAdditive_of_compactSpace
     (h₂ : IsPerfect (X := X.toRingedSpace) T.obj₂) :
     TriangleChernAdditive C sX T := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   have : QuasiSeparatedSpace X := inferInstance
   obtain ⟨Y, f, _hfp, hproper, hcd, _J, N, hN⟩ :=
     Stacks.BlowupAmpleFamily.exists_finitePresentation_proper_completelyDecomposed_isAmpleFamily X
   have : IsProper f := hproper
-  have : IsNoetherian Y := AlgebraicGeometry.isNoetherian_source_of_isProper f
+  have : AlgebraicGeometry.IsNoetherian Y := AlgebraicGeometry.isNoetherian_source_of_isProper f
   have : CompactSpace Y := hN.compactSpace
   have : QuasiSeparatedSpace Y := hN.quasiSeparatedSpace
-  have : HasResolutionProperty Y :=
+  have : AlgebraicGeometry.HasResolutionProperty Y :=
     hasResolutionProperty_of_isAmpleFamily_of_isNoetherian hN
   have : IsAffineHom (pullback.diagonal (terminal.from Y)) :=
     AlgebraicGeometry.isAffineHom_diagonal_of_hasResolutionProperty_of_isNoetherian Y

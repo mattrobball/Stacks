@@ -22,7 +22,8 @@ presentation and the family is a ph covering.
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u v
 
@@ -36,3 +37,4 @@ public abbrev IsHCovering {T : Scheme.{u}} {I : Type v} (X : I → Scheme.{u})
   (∀ i, LocallyOfFinitePresentation (f i)) ∧ IsPHCovering X f
 
 end AlgebraicGeometry
+end Stacks

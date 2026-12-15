@@ -49,15 +49,18 @@ an initial object, so every functor preserves limits of that shape, and the step
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 universe t v v' u u'
 
-variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
+variable {C : Type u} [CategoryTheory.Category.{v} C] {D : Type u'} [CategoryTheory.Category.{v'} D]
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable (F : C ⥤ D) {ι : Type t} {X : C} {Y : ι → C} {f : ∀ i, Y i ⟶ X}
 
@@ -72,12 +75,12 @@ def mapWidePullbackCone (s : WidePullbackCone f) : WidePullbackCone (fun i ↦ F
 /-- The base of `F.mapWidePullbackCone s` is the image under `F` of the base of `s`. -/
 @[simp]
 lemma mapWidePullbackCone_base (s : WidePullbackCone f) :
-    (F.mapWidePullbackCone s).base = F.map s.base := rfl
+    ((Functor.mapWidePullbackCone F s)).base = F.map s.base := rfl
 
 /-- The leg at `i` of `F.mapWidePullbackCone s` is the image under `F` of the leg of `s` at `i`. -/
 @[simp]
 lemma mapWidePullbackCone_π (s : WidePullbackCone f) (i : ι) :
-    (F.mapWidePullbackCone s).π i = F.map (s.π i) := rfl
+    ((Functor.mapWidePullbackCone F s)).π i = F.map (s.π i) := rfl
 
 end Functor
 
@@ -86,6 +89,7 @@ namespace Limits
 /-! ### Reading the image of a wide pullback cone -/
 
 namespace WidePullbackCone
+open scoped _root_.CategoryTheory.Limits.WidePullbackCone
 
 variable (F : C ⥤ D) {ι : Type t} {X : C} {Y : ι → C} {f : ∀ i, Y i ⟶ X}
 
@@ -99,7 +103,7 @@ def ofMapCone (t : Cone (WidePullbackShape.wideCospan X Y f ⋙ F)) :
 /-- If `F.mapCone s` is a limit cone then so is its reading as a wide pullback cone on the
 family of images. -/
 def isLimitMapOfIsLimitMapCone {s : WidePullbackCone f} (h : IsLimit (F.mapCone s)) :
-    IsLimit (F.mapWidePullbackCone s) :=
+    IsLimit ((Functor.mapWidePullbackCone F s)) :=
   WidePullbackCone.IsLimit.mk _
     (fun t ↦ h.lift (WidePullbackShape.mkCone t.base t.π (fun j ↦ t.condition j)))
     (fun _ ↦ h.fac _ none) (fun _ i ↦ h.fac _ (some i))
@@ -109,7 +113,7 @@ def isLimitMapOfIsLimitMapCone {s : WidePullbackCone f} (h : IsLimit (F.mapCone 
 /-- The converse reading: if the image of `s` is a limiting wide pullback cone on the family of
 images, then `F.mapCone s` is a limit cone. -/
 def isLimitMapConeOfIsLimitMap {s : WidePullbackCone f}
-    (h : IsLimit (F.mapWidePullbackCone s)) : IsLimit (F.mapCone s) where
+    (h : IsLimit ((Functor.mapWidePullbackCone F s))) : IsLimit (F.mapCone s) where
   lift t := h.lift (ofMapCone F t)
   fac t j := by rcases j with _ | i; exacts [h.fac _ none, h.fac _ (some i)]
   uniq t m hm := h.uniq (ofMapCone F t) m (by rintro (_ | i); exacts [hm none, hm (some i)])
@@ -119,6 +123,7 @@ end WidePullbackCone
 /-! ### Gluing on one more leg -/
 
 namespace WidePullbackCone
+open scoped _root_.CategoryTheory.Limits.WidePullbackCone
 
 variable {α : Type t} {B : C} {objs : Option α → C} {arrows : ∀ j, objs j ⟶ B}
   (s : WidePullbackCone (fun a : α ↦ arrows (some a))) (p : PullbackCone s.base (arrows none))
@@ -132,7 +137,7 @@ def glueOption : WidePullbackCone arrows :=
     (fun j ↦ Option.rec (motive := fun j ↦ p.pt ⟶ objs j) p.snd (fun a ↦ p.fst ≫ s.π a) j)
     (by rintro (_ | a)
         · rfl
-        · rw [Category.assoc, s.condition a, p.condition])
+        · rw [CategoryTheory.Category.assoc, s.condition a, p.condition])
 
 /-- The base of `glueOption s p` is the second projection of `p` followed by `arrows none`. -/
 @[simp]
@@ -162,20 +167,20 @@ def isLimitGlueOption (hs : IsLimit s) (hp : IsLimit p) : IsLimit (glueOption s 
       ((WidePullbackCone.IsLimit.lift_base hs _ _ _).trans (t.condition none).symm))
     (fun t ↦ ?_) (fun t ↦ ?_) (fun t m hbase hπ ↦ ?_)
   · change _ ≫ p.snd ≫ arrows none = _
-    rw [← Category.assoc, PullbackCone.IsLimit.lift_snd]
+    rw [← CategoryTheory.Category.assoc, PullbackCone.IsLimit.lift_snd]
     exact t.condition none
   · rintro (_ | a)
     · exact PullbackCone.IsLimit.lift_snd hp _ _ _
     · change _ ≫ p.fst ≫ s.π a = _
-      rw [← Category.assoc, PullbackCone.IsLimit.lift_fst]
+      rw [← CategoryTheory.Category.assoc, PullbackCone.IsLimit.lift_fst]
       exact WidePullbackCone.IsLimit.lift_π hs _ _ _ a
   · refine PullbackCone.IsLimit.hom_ext hp ?_ ?_
     · rw [PullbackCone.IsLimit.lift_fst]
       refine WidePullbackCone.IsLimit.hom_ext hs ?_ (fun a ↦ ?_)
-      · exact (Category.assoc m p.fst s.base).trans
+      · exact (CategoryTheory.Category.assoc m p.fst s.base).trans
           (((congrArg (fun x ↦ m ≫ x) p.condition).trans hbase).trans
             (WidePullbackCone.IsLimit.lift_base hs _ _ _).symm)
-      · refine (Category.assoc m p.fst (s.π a)).trans ((hπ (some a)).trans ?_)
+      · refine (CategoryTheory.Category.assoc m p.fst (s.π a)).trans ((hπ (some a)).trans ?_)
         exact (WidePullbackCone.IsLimit.lift_π hs t.base (fun a ↦ t.π (some a))
           (fun a ↦ t.condition (some a)) a).symm
     · rw [PullbackCone.IsLimit.lift_snd]
@@ -188,13 +193,13 @@ end WidePullbackCone
 /-- A diagram over a shape with an initial object `X` has its value at `X` as a limit, with legs
 the images of the unique arrows out of `X`. Those legs are produced by the diagram itself, so
 every functor carries this limit cone to a limit cone. -/
-lemma preservesLimit_of_isInitial {J : Type*} [Category J] {X : J} (hX : IsInitial X)
+lemma preservesLimit_of_isInitial {J : Type*} [CategoryTheory.Category J] {X : J} (hX : IsInitial X)
     (K : J ⥤ C) (F : C ⥤ D) : PreservesLimit K F :=
   preservesLimit_of_preserves_limit_cone (limitOfDiagramInitial hX K)
-    (IsLimit.ofIsoLimit (limitOfDiagramInitial hX (K ⋙ F)) (Cone.ext (Iso.refl _) (by simp)))
+    (IsLimit.ofIsoLimit (limitOfDiagramInitial hX (K ⋙ F)) (Cone.ext (CategoryTheory.Iso.refl _) (by simp)))
 
 /-- Every functor preserves limits of a shape having an initial object. -/
-lemma preservesLimitsOfShape_of_isInitial {J : Type*} [Category J] {X : J} (hX : IsInitial X)
+lemma preservesLimitsOfShape_of_isInitial {J : Type*} [CategoryTheory.Category J] {X : J} (hX : IsInitial X)
     (F : C ⥤ D) : PreservesLimitsOfShape J F :=
   ⟨fun {K} ↦ preservesLimit_of_isInitial hX K F⟩
 
@@ -230,14 +235,14 @@ private lemma preservesLimitsOfShape_widePullbackShape_option (F : C ⥤ D)
     refine WidePullbackCone.isLimitMapConeOfIsLimitMap F ?_
     refine IsLimit.ofIsoLimit (WidePullbackCone.isLimitGlueOption
       (objs := fun j ↦ F.obj (objs j)) (arrows := fun j ↦ F.map (arrows j))
-      (F.mapWidePullbackCone sC) _
+      ((Functor.mapWidePullbackCone F sC)) _
       (WidePullbackCone.isLimitMapOfIsLimitMapCone F (isLimitOfPreserves F hsC))
       (isLimitOfHasPullbackOfPreservesLimit F sC.base (arrows none)))
-      (WidePullbackCone.ext (Iso.refl _) ((Category.id_comp _).trans (F.map_comp _ _))
+      (WidePullbackCone.ext (CategoryTheory.Iso.refl _) ((CategoryTheory.Category.id_comp _).trans (F.map_comp _ _))
         (fun i ↦ ?_))
     rcases i with _ | a
-    · exact Category.id_comp _
-    · exact (Category.id_comp _).trans (F.map_comp _ _)
+    · exact CategoryTheory.Category.id_comp _
+    · exact (CategoryTheory.Category.id_comp _).trans (F.map_comp _ _)
   constructor
   intro K
   have := key (K.obj none) (fun j ↦ K.obj (some j)) (fun j ↦ K.map (WidePullbackShape.Hom.term j))
@@ -265,3 +270,4 @@ theorem preservesLimitsOfShape_widePullbackShape (F : C ⥤ D) [HasPullbacks C]
 end Limits
 
 end CategoryTheory
+end Stacks

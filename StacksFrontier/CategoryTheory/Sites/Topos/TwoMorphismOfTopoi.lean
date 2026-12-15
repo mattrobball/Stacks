@@ -45,7 +45,8 @@ constraints (Stacks 00XB) prevent the formation of a 2-category of all topoi.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe v u v' u' v'' u''
 
@@ -227,3 +228,4 @@ theorem hcomp_vcomp (s : TwoMorphismOfTopoi f' g') (s' : TwoMorphismOfTopoi g' h
 end Horizontal
 
 end TwoMorphismOfTopoi
+end Stacks

@@ -89,7 +89,7 @@ theorem mem_nonvanishingLocus_coordSection
     (hgen : Algebra.adjoin (𝒜 0) ((𝒜 1 : Set A)) = ⊤) (y : 𝒜 1) {x : X}
     (hx : α.base x ∈ AlgebraicGeometry.Proj.basicOpen 𝒜 (y : A)) :
     x ∈ Stacks.Ample.nonvanishingLocus (pullbackTwistOne 𝒜 α) (coordSection 𝒜 α y) :=
-  mem_nonvanishingLocus_pullbackSectionHom α (O1 𝒜) (by simp) (degreeSection 𝒜 1 y)
+  mem_nonvanishingLocus_pullbackSectionHom α (O1 𝒜) (by simp) (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 1 y)
     (mem_nonvanishingLocus_degreeSection 𝒜 (one_mul 1).symm y
       ((Stacks.AlgebraicGeometry.ProjTwistPowers.whereInvertible_one_eq_top 𝒜 hgen).ge trivial)
       hx)
@@ -107,15 +107,15 @@ theorem mem_nonvanishingLocus_coordSection_iff
     x ∈ Stacks.Ample.nonvanishingLocus (pullbackTwistOne 𝒜 α) (coordSection 𝒜 α y) ↔
       α.base x ∈ AlgebraicGeometry.Proj.basicOpen 𝒜 (y : A) := by
   have hsec : coordSection 𝒜 α y =
-      Stacks.NonvanishingPullback.pullbackGlobalSection α (O1 𝒜) (degreeSection 𝒜 1 y) := by
+      Stacks.NonvanishingPullback.pullbackGlobalSection α (O1 𝒜) (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 1 y) := by
     change ((Scheme.Modules.pullback α).obj (O1 𝒜)).presheaf.map
         (eqToHom (show α ⁻¹ᵁ (⊤ : (AlgebraicGeometry.Proj 𝒜).Opens) = ⊤ from rfl)).op
         (Stacks.NonvanishingPullback.pullbackGlobalSection α (O1 𝒜)
-          (degreeSection 𝒜 1 y)) = _
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 1 y)) = _
     exact Functor.map_id_apply _ _ _
   rw [hsec]
   refine (Stacks.NonvanishingPullback.mem_nonvanishingLocus_pullback_iff α (O1 𝒜)
-    (degreeSection 𝒜 1 y) x).trans ?_
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 1 y) x).trans ?_
   exact Stacks.AlgebraicGeometry.CommonDegreeTwist.mem_nonvanishingLocus_degreeSection_iff'
     𝒜 1 1 y ((Stacks.AlgebraicGeometry.ProjTwistPowers.whereInvertible_one_eq_top 𝒜 hgen).ge
       trivial)

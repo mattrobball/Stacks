@@ -27,7 +27,8 @@ obstruction (**Stacks 08VR**) to lifting `ℱ` to an `𝒪'₃`-module flat over
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 open AlgebraicGeometry.RingedSpaceThickening.FlatModuleDeformation
@@ -132,3 +133,4 @@ theorem boundary_difference_trivialLift_pulledLift_eq_flatDeformationObstruction
 end FlatShortExactThickeningDiagram
 
 end AlgebraicGeometry.RingedSpaceThickening
+end Stacks

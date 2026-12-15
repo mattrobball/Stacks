@@ -73,19 +73,21 @@ consumes it in that shape.
 * [Stacks Project, Tag 03WF](https://stacks.math.columbia.edu/tag/03WF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe m u
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X Y : AlgebraicSpaces B S hS}
 
 section
@@ -153,9 +155,9 @@ implementation notes of `StacksFrontier.AlgebraicGeometry.Spaces.IdealPullbackGe
 the comparison of generators coming from two charts of `X` which proves it. -/
 def IsChartGeneratedPullbackIdeal : Prop :=
   ∀ Q : SmallEtale B S hS X.obj,
-    IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj Q) →
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj Q) →
       ∀ (V : SmallEtale B S hS Y.obj) (v : V ⟶ (smallBaseChange B S hS f hf).obj Q),
-      IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj V) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj V) →
         pullbackChartIdeal B S hS f hf I V ≤
           Ideal.map (chartSectionsRestrict B S hS Y v)
             (Ideal.map (chartIdealPullbackHom B S hS f hf Q)
@@ -253,7 +255,7 @@ This is `AlgebraicGeometry.Space.idealSmul_pushforward_eq` with quasi-coherence,
 the equivalent cartesian condition on affine charts, as the hypothesis of the source. -/
 @[stacks 0GF8]
 theorem idealSmul_pushforward_eq_of_isQuasicoherentOnSite
-    (hI : I.toSheafOfModules.IsQuasicoherentOnSite) (hF : F.IsQuasicoherentOnSite) :
+    (hI : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules)) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     Stacks.Sites.idealSmul (O := structureSheaf B S hS X.obj X.property)
         I (⊤ : ((smallBaseChangeModulePushforward B S hS f
           (relativelyRepresentable_hom_of_isAffineHom B S hS f haff)).obj F).Submodule) =
@@ -274,3 +276,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

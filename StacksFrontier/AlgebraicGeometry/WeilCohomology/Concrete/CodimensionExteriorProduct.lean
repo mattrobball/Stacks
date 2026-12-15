@@ -56,7 +56,7 @@ open Stacks.WeilCohomology (partProdMap range_partProdMap_subset partProdMap_fst
 /-- The open and closed immersion `X_d ×_k Y_{n-d} ⟶ (X ×_k Y)_n` of the product of two parts into
 the part of `X ×_k Y` of dimension `n`, for `d ≤ n`. -/
 def partProdIncl (n : ℕ) (d : Fin (n + 1)) :
-    (pullback (partBase sX d) (partBase sY (n - d)) : Scheme.{u}) ⟶
+    (Limits.pullback (partBase sX d) (partBase sY (n - d)) : Scheme.{u}) ⟶
       (dimPart (prodBase sX sY) n).toScheme :=
   IsOpenImmersion.lift (dimPart (prodBase sX sY) n).ι (partProdMap sX sY d (n - d)) (by
     have h := range_partProdMap_subset k sX sY d (n - d)

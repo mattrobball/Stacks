@@ -29,21 +29,23 @@ must be all of `X`.
 * [Stacks Project, Tag 0F4D](https://stacks.math.columbia.edu/tag/0F4D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Noetherian induction for compactifiable open subspaces.** Let `X` be a Noetherian
 algebraic space and `f : X ⟶ Y`. If an open subspace `U₀` of `X` has a compactification over
 `Y`, then there is an open subspace `U ⊇ U₀` with a compactification over `Y` such that no open
 subspace strictly containing `U` has one. -/
-theorem exists_maximal_isOpenSubspace_hasCompactification (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_maximal_isOpenSubspace_hasCompactification (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hN : IsNoetherian B S hS hZ X) (f : X ⟶ Y) (U₀ : Subfunctor X)
     (hU₀ : IsOpenSubspace B S hS U₀) (hU₀f : HasCompactification B S hS (U₀.ι ≫ f)) :
@@ -66,3 +68,4 @@ theorem exists_maximal_isOpenSubspace_hasCompactification (hZ : B.Contains (⊤_
 end AlgebraicGeometry.Space
 
 end
+end Stacks

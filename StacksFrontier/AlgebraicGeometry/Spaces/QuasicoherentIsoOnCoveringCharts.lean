@@ -25,15 +25,17 @@ bijective over `A` too; and such charts `A` generate a covering sieve of every c
   isomorphism criterion** for quasi-coherent modules and a covering family of affine charts.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 
 /-- **Bijectivity on sections passes along a morphism of affine charts** for modules cartesian
@@ -42,8 +44,8 @@ with `φ`. -/
 theorem bijective_app_of_isCartesianOnAffineCharts {M N : Modules.{u, u} B S hS X hX}
     (hM : IsCartesianOnAffineCharts M) (hN : IsCartesianOnAffineCharts N) (φ : M ⟶ N)
     {A Z : SmallEtale B S hS X}
-    (hA : IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj A))
-    (hZ : IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj Z))
+    (hA : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj A))
+    (hZ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj Z))
     (κ : A ⟶ Z) (hφ : Function.Bijective (φ.val.app (op Z))) :
     Function.Bijective (φ.val.app (op A)) := by
   let := chartAlgebra (hF := hX) κ
@@ -70,7 +72,7 @@ some member of a family `T`. -/
 def affineOverFamilySieve {ι : Type*} (T : ι → SmallEtale B S hS X) (U : SmallEtale B S hS X) :
     Sieve U where
   arrows W g := ∃ (A : SmallEtale B S hS X) (a : W ⟶ A) (b : A ⟶ U),
-    IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj A) ∧
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj A) ∧
       (∃ i, Nonempty (A ⟶ T i)) ∧ a ≫ b = g
   downward_closed := by
     rintro W W' g ⟨A, a, b, hA, hT, rfl⟩ h
@@ -96,7 +98,7 @@ theorem isIso_of_bijective_app_of_coversTop_family {ι : Type*} {T : ι → Smal
     (hT : (SmallEtale.topology B S hS X).CoversTop T)
     {M N : Modules.{u, u} B S hS X hX} (φ : M ⟶ N)
     (h : ∀ A : SmallEtale B S hS X,
-      IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj A) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj A) →
         (∃ i, Nonempty (A ⟶ T i)) → Function.Bijective (φ.val.app (op A))) :
     IsIso φ := by
   have hinj : PresheafOfModules.IsLocallyInjective (smallEtaleRingedSite B S hS X hX).J
@@ -130,9 +132,9 @@ affine charts is an isomorphism.** -/
 theorem isIso_of_bijective_app_of_coversTop_of_isQuasicoherentOnSite {ι : Type*}
     {T : ι → SmallEtale B S hS X} (hT : (SmallEtale.topology B S hS X).CoversTop T)
     (hTaff : ∀ i,
-      IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj (T i)))
-    {M N : Modules.{u, u} B S hS X hX} (hM : M.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite) (φ : M ⟶ N)
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj (T i)))
+    {M N : Modules.{u, u} B S hS X hX} (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (φ : M ⟶ N)
     (h : ∀ i, Function.Bijective (φ.val.app (op (T i)))) : IsIso φ :=
   isIso_of_bijective_app_of_coversTop_family B S hS hX hT φ fun _ hA ⟨i, ⟨κ⟩⟩ =>
     bijective_app_of_isCartesianOnAffineCharts B S hS hX
@@ -143,3 +145,4 @@ theorem isIso_of_bijective_app_of_coversTop_of_isQuasicoherentOnSite {ι : Type*
 end AlgebraicGeometry.Space
 
 end
+end Stacks

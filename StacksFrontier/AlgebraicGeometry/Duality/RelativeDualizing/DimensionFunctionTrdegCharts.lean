@@ -45,7 +45,7 @@ do not change under restriction to `U`.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -56,7 +56,7 @@ universe u
 namespace Stacks.Duality
 
 open ChartCompactification _root_.Stacks.Duality.ProjectiveSpace
-  _root_.AlgebraicGeometry.ProjectiveSpace Stacks.AlgebraicGeometry.ProjPolyChart
+  _root_.Stacks.AlgebraicGeometry.ProjectiveSpace Stacks.AlgebraicGeometry.ProjPolyChart
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -70,7 +70,7 @@ type with `X` locally Noetherian, and let `δ_S` and `δ_X` be dimension functio
 every point specializes to a closed point, where the transcendence degree vanishes. -/
 theorem dimensionFunction_sub_eq_trdeg_of_eq_at_closedPoints {X S : Scheme.{u}}
     [IsLocallyNoetherian S] [IsLocallyNoetherian X]
-    (hS : Scheme.IsUniversallyCatenary S) (f : X ⟶ S) [LocallyOfFiniteType f]
+    (hS : AlgebraicGeometry.Scheme.IsUniversallyCatenary S) (f : X ⟶ S) [LocallyOfFiniteType f]
     (δS : TopologicalSpace.DimensionFunction S) (δX : TopologicalSpace.DimensionFunction X)
     (hClosedPoint : ∀ y : X, IsClosed ({y} : Set X) → δX y = δS (f y))
     (x : X) :
@@ -99,7 +99,7 @@ is the relative dimension function `Stacks.Chow.relativeDimension δ_S f` of [St
 Same hypotheses as `Stacks.Duality.dimensionFunction_sub_eq_trdeg_of_eq_at_closedPoints`. -/
 theorem dimensionFunction_eq_relativeDimension_of_eq_at_closedPoints {X S : Scheme.{u}}
     [IsLocallyNoetherian S] [IsLocallyNoetherian X]
-    (hS : Scheme.IsUniversallyCatenary S) (f : X ⟶ S) [LocallyOfFiniteType f]
+    (hS : AlgebraicGeometry.Scheme.IsUniversallyCatenary S) (f : X ⟶ S) [LocallyOfFiniteType f]
     (δS : TopologicalSpace.DimensionFunction S) (δX : TopologicalSpace.DimensionFunction X)
     (hClosedPoint : ∀ y : X, IsClosed ({y} : Set X) → δX y = δS (f y))
     (x : X) : δX x = Stacks.Chow.relativeDimension δS f x := by
@@ -119,7 +119,7 @@ theorem associatedShiftFunction_sub_eq_trdeg_of_upperShriek
     (ωS : quasiCoherentDerivedCategory S) (hωS : IsDualizingComplex ωS.obj)
     (ωX : DerivedCategory X.Modules)
     (hωX : ∀ x : X, ∃ (U : X.Opens) (_ : IsAffine U.toScheme) (_ : x ∈ U)
-      (j : CompactificationOf (Over.mk (ftsHomToBase (U.ι ≫ p)).left)),
+      (j : AlgebraicGeometry.CompactificationOf (Over.mk (ftsHomToBase (U.ι ≫ p)).left)),
       Nonempty ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj ωX ≅
         ((upperShriek (ftsHomToBase (U.ι ≫ p)) j).obj ωS).obj))
     (x : X) :
@@ -149,7 +149,7 @@ theorem associatedShiftFunction_sub_eq_trdeg_of_upperShriek
   have hδ : dL x' = associatedShiftFunction ωX x :=
     (hdL x').trans ((congrFun (associatedShiftFunction_congr e) x').symm.trans
       (associatedShiftFunction_restrict_of_isOpenImmersion U.ι ωX x'))
-  have htr := trdeg_residueField_comp_of_surjectiveOnStalks U.ι p x'
+  have htr := AlgebraicGeometry.trdeg_residueField_comp_of_surjectiveOnStalks U.ι p x'
   rw [hδ, hdS] at key
   refine key.trans ?_
   exact congrArg (fun c => (Cardinal.toNat c : ℤ)) htr

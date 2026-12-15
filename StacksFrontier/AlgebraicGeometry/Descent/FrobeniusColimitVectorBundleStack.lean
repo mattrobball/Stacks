@@ -48,11 +48,13 @@ The final assertion of Stacks Tag 0EXE, that for `U` quasi-compact and quasi-sep
 * [Stacks Project, Tag 0EX9](https://stacks.math.columbia.edu/tag/0EX9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Frobenius
+open _root_.CategoryTheory Stacks.Frobenius
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -65,10 +67,10 @@ Here `(Sch/S)_h` is the big h site `AlgebraicGeometry.BigHOver B S hS` of an arb
 `B` containing `S`, and "stack in groupoids" is Stacks 02ZI for its h topology. -/
 @[stacks 0EXE "stack in groupoids"]
 theorem frobeniusVectorBundleGroupoidFibration_isStackInGroupoids
-    (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (p : ℕ) [Fact p.Prime]
+    (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (p : ℕ) [Fact p.Prime]
     (hpS : IsInCharacteristic S p) :
-    (frobeniusVectorBundleGroupoidFibration B S hS p hpS).IsStackInGroupoids.{u + 1}
-      (BigHOver.topology B S hS) :=
+    (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} (frobeniusVectorBundleGroupoidFibration B S hS p hpS)
+      (BigHOver.topology B S hS)) :=
   isStackInGroupoids_frobeniusVectorBundleGroupoidFibration_of_conditions B S hS p hpS
     (frobeniusVectorBundleGroupoidFibration_isZariskiStackInGroupoids B S hS p hpS)
     (isAffineFlatProperFinitePresentationDescent_frobeniusVectorBundleGroupoidFibration
@@ -79,3 +81,4 @@ theorem frobeniusVectorBundleGroupoidFibration_isStackInGroupoids
 end AlgebraicGeometry
 
 end
+end Stacks

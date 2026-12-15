@@ -62,7 +62,7 @@ The last assertion of Stacks 0F8V is `AlgebraicGeometry.ComplexAndDivisorSituati
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u d₁ d₂
@@ -71,7 +71,7 @@ namespace AlgebraicGeometry.ComplexAndDivisorSituation
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (S₁ : ComplexAndDivisorSituation.{u, d₁}) (S₂ : ComplexAndDivisorSituation.{u, d₂})
+variable (S₁ : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.{u, d₁}) (S₂ : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.{u, d₂})
   {Y : Scheme.{u}} (h₁ : Y ⟶ S₁.X) (h₂ : Y ⟶ S₂.X)
   (hD₁ : Stacks.Divisors.IsPullbackDefined h₁ S₁.D)
   (hD₂ : Stacks.Divisors.IsPullbackDefined h₂ S₂.D)
@@ -81,7 +81,7 @@ back.** If `h₁ : Y ⟶ X₁` and `h₂ : Y ⟶ X₂` pull the divisors of two 
 divisor of `Y`, and pull their objects back to isomorphic objects, then the triple `h₁` pulls
 back is good exactly when the one `h₂` pulls back is: an affine chart of the one is an affine
 chart of the other, with the same complex and the same determinantal ideals. -/
-theorem isGoodTriple_pullback_of_comap_eq (hD : S₁.D.comap h₁ = S₂.D.comap h₂)
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.isGoodTriple_pullback_of_comap_eq (hD : S₁.D.comap h₁ = S₂.D.comap h₂)
     (e : S₁.derivedPullbackObject h₁ ≅ S₂.derivedPullbackObject h₂)
     (hgood : (S₁.pullback h₁ hD₁).IsGoodTriple) : (S₂.pullback h₂ hD₂).IsGoodTriple := by
   intro y hy
@@ -94,7 +94,7 @@ theorem isGoodTriple_pullback_of_comap_eq (hD : S₁.D.comap h₁ = S₂.D.comap
 back.** If `h₁ : Y ⟶ X₁` and `h₂ : Y ⟶ X₂` pull the divisors of two triples back to the same
 divisor of `Y`, and pull their objects back to isomorphic objects, then the two décalages
 `Lη Lh₁^*M₁` and `Lη Lh₂^*M₂` are isomorphic. -/
-theorem nonempty_etaDerivedPullbackObject_iso_of_comap_eq (hD : S₁.D.comap h₁ = S₂.D.comap h₂)
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.nonempty_etaDerivedPullbackObject_iso_of_comap_eq (hD : S₁.D.comap h₁ = S₂.D.comap h₂)
     (e : S₁.derivedPullbackObject h₁ ≅ S₂.derivedPullbackObject h₂) :
     Nonempty (S₁.etaDerivedPullbackObject h₁ hD₁ ≅ S₂.etaDerivedPullbackObject h₂ hD₂) := by
   have H : ∀ (A B : Y.IdealSheafData) (_ : A = B)
@@ -128,7 +128,7 @@ the morphism `𝐏¹_Y ⟶ 𝐏¹_X` induced by any `i : Y ⟶ X`. -/
 theorem comap_familyBaseChange_ker_infinitySection {X Y S : Scheme.{u}} (f : X ⟶ S)
     (i : Y ⟶ X) :
     (infinitySection f).ker.comap (familyBaseChange f i) = (infinitySection (i ≫ f)).ker :=
-  (ker_eq_comap_ker_of_isPullback (isPullback_infinitySection_familyBaseChange f i)).symm
+  (AlgebraicGeometry.ker_eq_comap_ker_of_isPullback (isPullback_infinitySection_familyBaseChange f i)).symm
 
 /-- **The Chern classes of the graph construction of a pulled-back object are defined.** Let
 `g : X ⟶ X'` be a morphism over the base of chapter 42, with `X'` locally of finite type over it
@@ -141,8 +141,8 @@ are defined (Stacks 0GUE (3)), hence so are those of `Q` (Stacks 0GUE (5)). -/
 theorem hasDefinedChernClasses_graphObject_of_derivedPullback_of_etaBaseChange
     (C : ChowSituation.{u}) {X X' : Scheme.{u}} (a : X ⟶ C.S) (a' : X' ⟶ C.S)
     [LocallyOfFiniteType a'] (g : X ⟶ X') (hg : g ≫ a' = a) (E : DerivedCategory X.Modules)
-    (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E) (E' : DerivedCategory X'.Modules)
-    (hE' : RingedSpace.IsPerfect (X := X'.toRingedSpace) E')
+    (hE : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E) (E' : DerivedCategory X'.Modules)
+    (hE' : AlgebraicGeometry.RingedSpace.IsPerfect (X := X'.toRingedSpace) E')
     (e : (derivedPullback g.toLRSHom.toShHom).obj E' ≅ E)
     (hX' : ∀ Z ∈ irreducibleComponents X', IsCompact Z) :
     HasDefinedChernClasses (graphObject a E hE) := by
@@ -187,13 +187,13 @@ theorem hasDefinedChernClasses_graphObject_of_derivedPullback_of_etaBaseChange
   -- hence `φ ∘ b` is good for the triple of `E'`, and Stacks 0F8V applies
   have hgood : (graphTriple a' E' hE').IsGoodOver (b ≫ φ) :=
     { pullbackDefined := hpd
-      isGoodTriple := ComplexAndDivisorSituation.isGoodTriple_pullback_of_comap_eq
+      isGoodTriple := AlgebraicGeometry.ComplexAndDivisorSituation.isGoodTriple_pullback_of_comap_eq
         (graphTriple (g ≫ a') E hE) (graphTriple a' E' hE') b (b ≫ φ)
         hb.isGoodOver.pullbackDefined hpd hD.symm eM hb.isGoodOver.isGoodTriple }
   obtain ⟨k, -, ⟨e₂⟩⟩ :=
-    ComplexAndDivisorSituation.exists_lift_and_nonempty_etaDerivedPullbackObject_iso_of_isGoodOver
+    AlgebraicGeometry.ComplexAndDivisorSituation.exists_lift_and_nonempty_etaDerivedPullbackObject_iso_of_isGoodOver
       (graphTriple a' E' hE') (graphBlowupToBase a' E' hE') hb' (b ≫ φ) hgood
-  obtain ⟨e₃⟩ := ComplexAndDivisorSituation.nonempty_etaDerivedPullbackObject_iso_of_comap_eq
+  obtain ⟨e₃⟩ := AlgebraicGeometry.ComplexAndDivisorSituation.nonempty_etaDerivedPullbackObject_iso_of_comap_eq
     (graphTriple a' E' hE') (graphTriple (g ≫ a') E hE) (b ≫ φ) b hpd
     hb.isGoodOver.pullbackDefined hD eM.symm
   exact hasDefinedChernClasses_of_derivedPullback k _ _
@@ -226,7 +226,7 @@ assertion of Stacks 0F8V pulls `Q'` back to `Q`:
 `Stacks.Chow.hasDefinedChernClasses_graphObject_of_derivedPullback_of_etaBaseChange` applies. -/
 theorem hasDefinedChernClasses_graphObject_of_localizedChernFiniteness (C : ChowSituation.{u})
     {X : Scheme.{u}} (a : X ⟶ C.S) [LocallyOfFiniteType a] (E : DerivedCategory X.Modules)
-    (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E) (hfin : LocalizedChernFiniteness C a E) :
+    (hE : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E) (hfin : LocalizedChernFiniteness C a E) :
     HasDefinedChernClasses (graphObject a E hE) := by
   rcases hfin with h | h | h | ⟨X', a', g, E', ha', hg, hE', ⟨eE⟩, hX'⟩
   · exact hasDefinedChernClasses_graphObject_of_compactSpace C a E hE
@@ -240,7 +240,7 @@ theorem hasDefinedChernClasses_graphObject_of_localizedChernFiniteness (C : Chow
 are**: `E` is isomorphic to `Q|_{X × {0}}` (Stacks 0F90 (2)), and the Chern classes of a derived
 pullback are defined (Stacks 0GUE). -/
 theorem hasDefinedChernClasses_of_graphObject {X S : Scheme.{u}} (f : X ⟶ S)
-    (E : DerivedCategory X.Modules) (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E)
+    (E : DerivedCategory X.Modules) (hE : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E)
     (hQ : HasDefinedChernClasses (graphObject f E hE)) : HasDefinedChernClasses E :=
   hasDefinedChernClasses_of_iso (hQ.derivedPullback _)
     (nonempty_derivedPullback_modificationSectionAtZero_graphObject f E hE).some
@@ -251,7 +251,7 @@ defined**: those of the object `Q` of its graph construction are
 `Q|_{X × {0}}` (`Stacks.Chow.hasDefinedChernClasses_of_graphObject`). -/
 theorem hasDefinedChernClasses_of_localizedChernFiniteness (C : ChowSituation.{u})
     {X : Scheme.{u}} (a : X ⟶ C.S) [LocallyOfFiniteType a] (E : DerivedCategory X.Modules)
-    (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E) (hfin : LocalizedChernFiniteness C a E) :
+    (hE : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E) (hfin : LocalizedChernFiniteness C a E) :
     HasDefinedChernClasses E :=
   hasDefinedChernClasses_of_graphObject a E hE
     (hasDefinedChernClasses_graphObject_of_localizedChernFiniteness C a E hE hfin)

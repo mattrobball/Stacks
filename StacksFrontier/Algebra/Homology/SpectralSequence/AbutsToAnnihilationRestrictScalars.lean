@@ -107,7 +107,7 @@ theorem le_annihilator_restrictScalars {M : ModuleCat.{u} R} {J : Ideal A}
 
 /-! ### The filtration of the abutment over the base ring -/
 
-open CategoryTheory.SpectralSequence in
+open _root_.CategoryTheory.SpectralSequence in
 /-- **The annihilated filtration of the abutment, on a module over a base ring.**
 `Stacks.SpectralSequence.Annihilation.AbutsTo.exists_filtration_of_mem_annihilator_of_iso` for a
 spectral sequence of `R`-modules whose abutment is identified, *after restriction of scalars
@@ -124,7 +124,7 @@ of `A`-modules; the hypothesis `hfilt` of
 by `A`-submodules. -/
 theorem AbutsTo.exists_filtration_of_mem_annihilator_of_restrictScalars_iso {r₀ : ℤ}
     {E : CohomologicalSpectralSequence (ModuleCat.{u} R) r₀} {H : ℤ → ModuleCat.{u} R}
-    (hE : AbutsTo E H) {s : ℤ} (hs : r₀ ≤ s) (J : Ideal A) (n : ℤ) (N : ℕ)
+    (hE : CategoryTheory.SpectralSequence.AbutsTo E H) {s : ℤ} (hs : r₀ ≤ s) (J : Ideal A) (n : ℤ) (N : ℕ)
     (hvanish : ∀ p : ℤ, p < 0 ∨ (N : ℤ) ≤ p → IsZero ((E.page s hs).X (p, n - p)))
     (hann : ∀ p : ℤ, J.map ρ ≤ Module.annihilator R ((E.page s hs).X (p, n - p)))
     {T : ModuleCat.{u} A} (e : (ModuleCat.restrictScalars ρ).obj (H n) ≅ T) :

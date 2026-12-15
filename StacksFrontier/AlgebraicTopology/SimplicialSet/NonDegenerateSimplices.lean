@@ -34,9 +34,11 @@ conclusions are all stated levelwise.
 * [Stacks, Tag 017S](https://stacks.math.columbia.edu/tag/017S)
 -/
 
+namespace Stacks
 open Simplicial CategoryTheory
 
 namespace SSet
+open scoped _root_.SSet
 
 /-- The morphism `f` sends nondegenerate `n`-simplices to nondegenerate `n`-simplices, for every
 `n`. -/
@@ -120,3 +122,4 @@ theorem bijective_of_bijective_on_nonDegenerate
     surjective_of_surjective_on_nonDegenerate f hbsurj n⟩
 
 end SSet
+end Stacks

@@ -61,7 +61,8 @@ degenerates to `⋀^0 Ω[A[T;T⁻¹]⁄R] ≅ A[T;T⁻¹] ⊗_A ⋀^0 Ω[A⁄R]`
   for the de Rham complex of a Laurent polynomial algebra
 -/
 
-open Function KaehlerDifferential LaurentPolynomial
+namespace Stacks
+open Function _root_.KaehlerDifferential LaurentPolynomial
 
 open scoped TensorProduct
 
@@ -211,17 +212,17 @@ theorem map_incl_D (a : A) :
 `Ω[A[T;T⁻¹]⁄R] → A[T;T⁻¹]` sending `d g` to `T ∂g/∂T`.  It splits off the free rank-one summand
 `A[T;T⁻¹] dlog T` of `Ω[A[T;T⁻¹]⁄R]`. -/
 def dlogProj : Ω[A[T;T⁻¹]⁄R] →ₗ[A[T;T⁻¹]] A[T;T⁻¹] :=
-  ((eulerDerivation A).restrictScalars R).liftKaehlerDifferential
+  ((LaurentPolynomial.eulerDerivation A).restrictScalars R).liftKaehlerDifferential
 
 /-- The `dlog T`-component of the differential of `g` is `T ∂g/∂T`. -/
 @[simp]
-theorem dlogProj_D (q : A[T;T⁻¹]) : dlogProj R A (D R A[T;T⁻¹] q) = eulerDerivation A q :=
+theorem dlogProj_D (q : A[T;T⁻¹]) : dlogProj R A (D R A[T;T⁻¹] q) = LaurentPolynomial.eulerDerivation A q :=
   Derivation.congr_fun (Derivation.liftKaehlerDifferential_comp _) q
 
 /-- The `dlog T`-component of `dlog T` itself is `1`. -/
 @[simp]
 theorem dlogProj_dlogT : dlogProj R A (dlogT R A) = 1 := by
-  rw [dlogT, map_smul, dlogProj_D, eulerDerivation_T, smul_eq_mul, one_smul, ← T_add]
+  rw [dlogT, map_smul, dlogProj_D, LaurentPolynomial.eulerDerivation_T, smul_eq_mul, one_smul, ← T_add]
   norm_num
 
 /-- The `dlog T`-component of a form pulled back from `Ω[A⁄R]` vanishes. -/
@@ -279,7 +280,7 @@ def coeffDerivation : Derivation R A[T;T⁻¹] (A[T;T⁻¹] ⊗[A] Ω[A⁄R]) wh
           rw [mul_add, map_add, hq, hq', map_add, smul_add, add_smul]
           abel
       | C_mul_T n b =>
-          rw [C_mul_T_mul_C_mul_T, coeffDerivationMap_C_mul_T, coeffDerivationMap_C_mul_T,
+          rw [LaurentPolynomial.C_mul_T_mul_C_mul_T, coeffDerivationMap_C_mul_T, coeffDerivationMap_C_mul_T,
             coeffDerivationMap_C_mul_T, Derivation.leibniz, TensorProduct.tmul_add,
             TensorProduct.tmul_smul, TensorProduct.tmul_smul, TensorProduct.smul_tmul',
             TensorProduct.smul_tmul', TensorProduct.smul_tmul', TensorProduct.smul_tmul',
@@ -367,14 +368,14 @@ theorem dlogProj_mapBaseChange (ξ : A[T;T⁻¹] ⊗[A] Ω[A⁄R]) :
 /-- The splitting identity on the generators `d q` of `Ω[A[T;T⁻¹]⁄R]`. -/
 private theorem mapBaseChange_coeffDerivation (q : A[T;T⁻¹]) :
     mapBaseChange R A A[T;T⁻¹] (coeffDerivation R A q) +
-        eulerDerivation A q • dlogT R A = D R A[T;T⁻¹] q := by
+        LaurentPolynomial.eulerDerivation A q • dlogT R A = D R A[T;T⁻¹] q := by
   induction q using LaurentPolynomial.induction_on' with
   | add p q hp hq =>
       rw [map_add (D R A[T;T⁻¹]) p q, ← hp, ← hq]
       simp only [map_add, add_smul]
       abel
   | C_mul_T n a =>
-      rw [← single_eq_C_mul_T, coeffDerivation_single, eulerDerivation_single,
+      rw [← single_eq_C_mul_T, coeffDerivation_single, LaurentPolynomial.eulerDerivation_single,
         mapBaseChange_tmul, map_incl_D, smul_assoc, single_eq_C_mul_T, Derivation.leibniz, D_T,
         smul_comm (C a : A[T;T⁻¹]) ((n : ℤ)), smul_smul, ← single_eq_C_mul_T]
       exact add_comm _ _
@@ -624,3 +625,4 @@ end LaurentDeRham
 end
 
 end
+end Stacks

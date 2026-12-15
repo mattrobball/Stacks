@@ -37,6 +37,7 @@ and do not collide during elaboration. The two mutually inverse algebra maps bet
 * [Stacks Project, Tag 02ER](https://stacks.math.columbia.edu/tag/02ER)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Polynomial
@@ -165,3 +166,4 @@ theorem monic_aeval_isFiniteLocallyFreeOfRank_zmod (h : Polynomial ℤ)
 end Polynomial
 
 end
+end Stacks

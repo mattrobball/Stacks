@@ -53,15 +53,17 @@ rather than subspaces.
 * [Stacks Project, Tag 08GW](https://stacks.math.columbia.edu/tag/08GW)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_restrictPushGlobalSectionsAb
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -71,7 +73,7 @@ attribute [local instance] hasInjectiveResolutions_modules enoughInjectives_modu
   smallEtaleRingedSite_hasSheafify_addCommGrpCat
   smallEtaleRingedSite_wEqualsLocallyBijective_addCommGrpCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The affine case.**  On an affine algebraic space `V` with `dim V ≤ d`, `d ≥ 1`,
 restriction along an open immersion `Z ⟶ V` from a quasi-compact space is onto on `H^d`, because
@@ -81,7 +83,7 @@ theorem epi_rightDerived_globalSectionsAbRestriction_of_isAffineSpace
     {V Z : AlgebraicSpaces B S hS} (hV : IsAffineSpace B S hS V.obj) (d : ℕ) (hd : 0 < d)
     (hdim : dimension B S hS V.obj V.property ≤ d) (j : Z ⟶ V) (hj : IsOpenImmersion B S hS j.hom)
     (hje : IsEtale B S hS j.hom) (hZ : IsQuasiCompactSpace B S hS Z.obj)
-    (F : Modules.{u, u} B S hS V.obj V.property) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS V.obj V.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     Epi ((NatTrans.rightDerived (globalSectionsAbRestriction B S hS j hje) d).app F) :=
   epi_rightDerived_globalSectionsAbRestriction_of_isZero B S hS j hje F d
     (isZero_rightDerived_globalSectionsAb_of_isOpenImmersion_of_isAffineSpace B S hS j hj hV d d
@@ -144,7 +146,7 @@ theorem epi_rightDerived_globalSectionsAbRestriction_edsOpenHom_of_isAffineSpace
     (hWqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal W.obj)
     (hUqc : IsQuasiCompactSpace B S hS U.toFunctor) (hVaff : IsAffineSpace B S hS V)
     (hdimV : dimension B S hS V hsq.isAlgebraicSpace ≤ d)
-    (F : Modules.{u, u} B S hS W.obj W.property) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS W.obj W.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     Epi ((NatTrans.rightDerived (globalSectionsAbRestriction B S hS
       (edsOpenHom B S hS hsq) (isEtale_edsOpenHom B S hS hsq)) d).app F) := by
   refine epi_rightDerived_globalSectionsAbRestriction_edsOpenHom_of_isZero B S hS hsq F d ?_
@@ -172,11 +174,11 @@ theorem epi_rightDerived_globalSectionsAbRestriction_of_eds (d : ℕ) (hd : 0 < 
     (hU : ∀ U₀' : AlgebraicSpaces B S hS, U₀'.obj = U₀.toFunctor →
       ∀ {Z : AlgebraicSpaces B S hS} (j : Z ⟶ U₀') (_ : IsOpenImmersion B S hS j.hom)
         (hje : IsEtale B S hS j.hom), IsQuasiCompactSpace B S hS Z.obj →
-        ∀ F : Modules.{u, u} B S hS U₀'.obj U₀'.property, F.IsQuasicoherentOnSite →
+        ∀ F : Modules.{u, u} B S hS U₀'.obj U₀'.property, (SheafOfModules.IsQuasicoherentOnSite F) →
           Epi ((NatTrans.rightDerived (globalSectionsAbRestriction B S hS j hje) d).app F))
     {Z : AlgebraicSpaces B S hS} (j : Z ⟶ W) (hj : IsOpenImmersion B S hS j.hom)
     (hje : IsEtale B S hS j.hom) (hZqc : IsQuasiCompactSpace B S hS Z.obj)
-    (F : Modules.{u, u} B S hS W.obj W.property) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS W.obj W.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     Epi ((NatTrans.rightDerived (globalSectionsAbRestriction B S hS j hje) d).app F) := by
   have hU₀o := hsq.isOpenSubspace
   -- The open subspace `U''` with point set `|Z| ∪ |U₀|`.
@@ -274,13 +276,13 @@ theorem epi_rightDerived_globalSectionsAbRestriction_of_dimension_le_of_pos (d :
     (hdim : dimension B S hS X.obj X.property ≤ d) {Z : AlgebraicSpaces B S hS} (j : Z ⟶ X)
     (hj : IsOpenImmersion B S hS j.hom) (hje : IsEtale B S hS j.hom)
     (hZqc : IsQuasiCompactSpace B S hS Z.obj) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     Epi ((NatTrans.rightDerived (globalSectionsAbRestriction B S hS j hje) d).app F) := by
   refine qcqs_induction_on_self B S hS B.contains_terminal X hXqc hXqs
     (fun Y _ => ∀ W : AlgebraicSpaces B S hS, W.obj = Y → ∀ {Z : AlgebraicSpaces B S hS}
       (j : Z ⟶ W) (_ : IsOpenImmersion B S hS j.hom) (hje : IsEtale B S hS j.hom),
         IsQuasiCompactSpace B S hS Z.obj → ∀ F : Modules.{u, u} B S hS W.obj W.property,
-          F.IsQuasicoherentOnSite →
+          (SheafOfModules.IsQuasicoherentOnSite F) →
             Epi ((NatTrans.rightDerived (globalSectionsAbRestriction B S hS j hje) d).app F))
     ?_ ?_ X rfl j hj hje hZqc F hF
   · intro V hVaff W hW Z j hj hje hZ F hF
@@ -349,7 +351,7 @@ theorem epi_rightDerived_globalSectionsAbRestriction_of_dimension_le (d : ℕ)
     (hdim : dimension B S hS X.obj X.property ≤ d) {Z : AlgebraicSpaces B S hS} (j : Z ⟶ X)
     (hj : IsOpenImmersion B S hS j.hom) (hje : IsEtale B S hS j.hom)
     (hZqc : IsQuasiCompactSpace B S hS Z.obj) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     Epi ((NatTrans.rightDerived (globalSectionsAbRestriction B S hS j hje) d).app F) := by
   rcases Nat.eq_zero_or_pos d with rfl | hd
   · exact epi_rightDerived_globalSectionsAbRestriction_zero_of_dimension_le_zero B S hS X hXqc
@@ -360,3 +362,4 @@ theorem epi_rightDerived_globalSectionsAbRestriction_of_dimension_le (d : ℕ)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

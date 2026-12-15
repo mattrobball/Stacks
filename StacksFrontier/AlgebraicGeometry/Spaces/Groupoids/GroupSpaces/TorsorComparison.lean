@@ -49,22 +49,24 @@ a morphism of either category is the same tuple.
 * [Stacks Project, Tag 04UR](https://stacks.math.columbia.edu/tag/04UR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped MonoidalCategory MonObj
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open TorsorsFor hiding projection
+open _root_.Stacks.AlgebraicGeometry.Space.TorsorsFor hiding projection
 
 /-- An object over a representable algebraic space whose structure morphism has a section after
 an fppf covering of the base has sections locally on the base: its structure morphism is
 locally surjective for the fppf topology. -/
 @[sga "3 IV 6.7.3" "(i)(2), special case"]
-theorem isLocallySurjective_of_fppfCovering_sections (𝒞 : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isLocallySurjective_of_fppfCovering_sections (𝒞 : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : 𝒞.Contains S) (U : BigFppfOver 𝒞 S hS) (X : Over (yoneda.obj U))
     {I : Type (u + 1)} (Bi : I → (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u)
     (f : ∀ i, Bi i ⟶ yoneda.obj U) (hcover : IsFppfCovering 𝒞 S hS Bi f)
@@ -124,7 +126,7 @@ theorem isLocallySurjective_of_fppfCovering_sections (𝒞 : BigFppfSite.{u}) (S
   rw [hfac, hg, ← Functor.map_comp, ← Functor.map_comp, yonedaEquiv_yoneda_map, he]
   simp
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S}
   {B : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u} {hB : IsAlgebraicSpace 𝒞 S hS B}
   {G : GroupAlgebraicSpace 𝒞 S hS B hB}
 
@@ -217,3 +219,4 @@ end FppfTorsors
 end AlgebraicGeometry.Space
 
 end
+end Stacks

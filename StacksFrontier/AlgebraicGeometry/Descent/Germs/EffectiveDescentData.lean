@@ -39,16 +39,18 @@ their inherited object and morphism APIs remain available to clients.
 
 noncomputable section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry.DescentData
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 /-- The functor sending a scheme over `S` to its trivial descent datum relative to the
 singleton family consisting of `𝟙 S`. -/
 @[stacks 023Z "part (1)", implicit_reducible]
-def trivialFunctor (S : Scheme.{u}) :
+def trivialFunctor (S : AlgebraicGeometry.Scheme.{u}) :
     Over S ⥤ DescentData (S := S) (X := fun _ : Unit ↦ S) (fun _ ↦ 𝟙 S) where
   obj U :=
     { obj := fun _ ↦ U
@@ -58,7 +60,7 @@ def trivialFunctor (S : Scheme.{u}) :
         intros
         apply prod.hom_ext
         · apply prod.hom_ext <;> apply Over.mkIdTerminal.hom_ext
-        · simp [prodMapLastTwo, prodMapFirstThird] }
+        · simp [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird] }
   map g :=
     { hom := fun _ ↦ g
       comm := by intros; simp }
@@ -68,11 +70,11 @@ def trivialFunctor (S : Scheme.{u}) :
 /-- The functor sending a scheme over `S` to its canonical descent datum relative to
 `f : X ⟶ S`, obtained by pulling back its trivial descent datum. -/
 @[stacks 023Z "part (2)", implicit_reducible]
-def canonicalFunctor {S X : Scheme.{u}} (f : X ⟶ S) :
+def canonicalFunctor {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
     Over S ⥤ DescentData (S := S) (X := fun _ : Unit ↦ X) (fun _ ↦ f) :=
   trivialFunctor S ⋙ (pullbackFunctor (𝟙 S) f (𝟙 S) f (by simp)).functor
 
-variable {S X : Scheme.{u}} {f : X ⟶ S}
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
 
 /-- A descent datum relative to `f : X ⟶ S` is effective if it is isomorphic to the
 canonical descent datum of a scheme over `S`. -/
@@ -82,3 +84,4 @@ abbrev IsEffective
   (canonicalFunctor f).essImage D
 
 end AlgebraicGeometry.DescentData
+end Stacks

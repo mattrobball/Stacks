@@ -20,9 +20,11 @@ negative definite on a proper subgraph.
 
 @[expose] public section
 
-open Matrix
+namespace Stacks
+open _root_.Matrix
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 -- The long finite case split combines the local-chain classification with
 -- five row-balance bounds.
@@ -552,3 +554,4 @@ public lemma five_chain_is_A5_or_C5_or_B5 (T : NumericalType)
     exact ⟨reverseFive, w, hw, Or.inr (Or.inr hcfg)⟩
 
 end AlgebraicGeometry.NumericalType
+end Stacks

@@ -26,13 +26,15 @@ point of the Grassmannian classifying `K` is the twist of `𝒬` itself.
 * [Stacks Project, Tag 0DPA](https://stacks.math.columbia.edu/tag/0DPA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProjectiveQuot
+open scoped _root_.AlgebraicGeometry
 
 /-- A composite through a factorization of a morphism killed by `c` is killed by `c`. -/
 theorem comp_eq_zero_of_fac {C : Type*} [Category* C] [HasZeroMorphisms C] {A B D E : C}
@@ -47,7 +49,7 @@ isomorphism `ℱ^{(m)} = coker(u_m) ≅ 𝒬(m)` under which the quotient map `�
 becomes the twist `𝒪^{⊕ r}(m) ⟶ 𝒬(m)` of the quotient map of `K`. -/
 theorem exists_presentationCokernel_iso_twist_quotient
     (hp : quotRank.{u} n r P ≤ freeRank.{u} n r (regularityIndex.{u} n r P))
-    {T : Scheme.{u}} {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T) :
+    {T : AlgebraicGeometry.Scheme.{u}} {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T) :
     ∃ e : presentationCokernel (regularityIndex.{u} n r P) (grassmannianPresentation hp hK) ≅
         twist (regularityIndex.{u} n r P : ℤ) (quotient K),
       presentationCokernelπ _ _ ≫ e.hom =
@@ -79,3 +81,4 @@ theorem exists_presentationCokernel_iso_twist_quotient
 end AlgebraicGeometry.ProjectiveQuot
 
 end
+end Stacks

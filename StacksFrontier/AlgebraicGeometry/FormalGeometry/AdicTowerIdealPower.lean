@@ -64,7 +64,7 @@ abbrev basePowHom (m k : ℕ) (h : k ≤ m + 1) :
 
 /-- **`Iᵏ 𝒪_{Sₘ}`**: the ideal sheaf of the closed subscheme `Spec (A / Iᵏ)` of the `m`-th adic
 thickening `Sₘ = Spec (A / I^{m+1})`. -/
-def baseIdealPow (m k : ℕ) (h : k ≤ m + 1) : (adicThickening A I m).IdealSheafData :=
+def baseIdealPow (m k : ℕ) (h : k ≤ m + 1) : (AlgebraicGeometry.adicThickening A I m).IdealSheafData :=
   (Spec.map (basePowHom A I m k h)).ker
 
 /-- The global-sections isomorphism of an affine scheme kills exactly zero. -/
@@ -89,7 +89,7 @@ lemma ideal_baseIdealPow_top (m k : ℕ) (h : k ≤ m + 1) :
 
 /-- **The ideal powers on the affine base multiply.** -/
 lemma mul_mem_ker_appTop_basePowHom (m k₁ k₂ : ℕ) (h₁ : k₁ ≤ m + 1) (h₂ : k₂ ≤ m + 1)
-    (h : k₁ + k₂ ≤ m + 1) (a b : Γ(adicThickening A I m, ⊤))
+    (h : k₁ + k₂ ≤ m + 1) (a b : Γ(AlgebraicGeometry.adicThickening A I m, ⊤))
     (ha : a ∈ RingHom.ker (Spec.map (basePowHom A I m k₁ h₁)).appTop.hom)
     (hb : b ∈ RingHom.ker (Spec.map (basePowHom A I m k₂ h₂)).appTop.hom) :
     a * b ∈ RingHom.ker (Spec.map (basePowHom A I m (k₁ + k₂) h)).appTop.hom := by
@@ -108,14 +108,14 @@ lemma baseIdealPow_one (m : ℕ) (h : 1 ≤ m + 1) :
 
 /-- **`I^{n+1} 𝒪_{S_{n+1}}` is the ideal sheaf of `Sₙ` in `S_{n+1}`.** -/
 lemma baseIdealPow_self (n : ℕ) (h : n + 1 ≤ n + 1 + 1) :
-    baseIdealPow A I (n + 1) (n + 1) h = (adicThickeningSucc A I n).ker := rfl
+    baseIdealPow A I (n + 1) (n + 1) h = (AlgebraicGeometry.adicThickeningSucc A I n).ker := rfl
 
 /-! ### Ideal powers on the tower -/
 
 variable {A I}
-variable {Xn : ℕ → Scheme.{u}} (q : ∀ n, Xn n ⟶ adicThickening A I n)
+variable {Xn : ℕ → Scheme.{u}} (q : ∀ n, Xn n ⟶ AlgebraicGeometry.adicThickening A I n)
   (t : ∀ n, Xn n ⟶ Xn (n + 1))
-  (hcart : ∀ n, IsPullback (t n) (q n) (q (n + 1)) (adicThickeningSucc A I n))
+  (hcart : ∀ n, IsPullback (t n) (q n) (q (n + 1)) (AlgebraicGeometry.adicThickeningSucc A I n))
 
 /-- **`Iᵏ 𝒪_{Xₘ}`**: the inverse image along `qₘ : Xₘ ⟶ Sₘ` of the ideal sheaf `Iᵏ 𝒪_{Sₘ}`.
 Because the squares of the tower are cartesian this is the ideal sheaf of the closed subscheme
@@ -126,8 +126,8 @@ def towerIdealPow (m k : ℕ) (h : k ≤ m + 1) : (Xn m).IdealSheafData :=
 /-- The comparison map on sections from the whole of the affine base `Sₘ` to an affine open of
 `Xₘ`, along which the ideal powers of `Xₘ` are extended from `A / I ^ (m + 1)`. -/
 abbrev baseAppLEAt (m : ℕ) (U : (Xn m).affineOpens) :
-    Γ(adicThickening A I m, ⊤) ⟶ Γ(Xn m, (U : (Xn m).Opens)) :=
-  (q m).appLE (⊤ : (adicThickening A I m).Opens) (U : (Xn m).Opens) le_top
+    Γ(AlgebraicGeometry.adicThickening A I m, ⊤) ⟶ Γ(Xn m, (U : (Xn m).Opens)) :=
+  (q m).appLE (⊤ : (AlgebraicGeometry.adicThickening A I m).Opens) (U : (Xn m).Opens) le_top
 
 /-- **On an affine open of `Xₘ` the ideal `Iᵏ 𝒪_{Xₘ}` is extended from `A / I^{m+1}`.** -/
 lemma ideal_towerIdealPow (m k : ℕ) (h : k ≤ m + 1) (U : (Xn m).affineOpens) :

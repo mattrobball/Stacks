@@ -55,15 +55,17 @@ Stacks 061J, which is independent of this file.
 * [Stacks Project, Tag 04AM](https://stacks.math.columbia.edu/tag/04AM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Finite local freeness of an inverse image -/
 
@@ -104,7 +106,7 @@ inherited by the inverse image along `a` by Stacks 03DO for the clause 03DL(2). 
 theorem isQuasicoherentOnSite_liftActionSheaf_of_isSmooth
     (Z : ClosedSubspaces B S hS X'.obj) (q : Y ⟶ T) (hq : IsSmooth B S hS q.hom)
     (a : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS) ⟶ Y) :
-    (liftActionSheaf B S hS Z q a).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (liftActionSheaf B S hS Z q a)) :=
   isQuasicoherentOnSite_liftActionSheaf_of_isFiniteLocallyFreeOnSite B S hS Z q a
     (isFiniteLocallyFreeOnSite_modulePullback_of_isFiniteLocallyFreeOnSite B S hS a _
       (isFiniteLocallyFreeOnSite_sheafOfDifferentials_of_isSmooth B S hS q hq))
@@ -112,3 +114,4 @@ theorem isQuasicoherentOnSite_liftActionSheaf_of_isSmooth
 end AlgebraicGeometry.Space
 
 end
+end Stacks

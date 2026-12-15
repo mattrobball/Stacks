@@ -59,7 +59,7 @@ contractions of exceptional curves:
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
 open Stacks.AlgebraicGeometry.TopDegreeBaseChange Stacks.Models.SpecialFibreIso
-open ContractionUniquenessComplete
+open _root_.Stacks.AlgebraicGeometry.ContractionUniquenessComplete
 
 universe u
 
@@ -132,7 +132,7 @@ theorem exists_eq_chartHom_mul {W : X.Opens} (s : Γ(X, W))
       rw [RingHom.mem_ker]
       refine (congrArg (fun φ => φ.hom s)
         ((pullback.fst q (closedPoint R)).naturality (homOfLE hVW).op)).trans ?_
-      change (pullback q (closedPoint R)).presheaf.map _
+      change (Limits.pullback q (closedPoint R)).presheaf.map _
         ((pullback.fst q (closedPoint R)).app W s) = 0
       rw [hs, map_zero]
     rw [← Scheme.Hom.ker_apply] at hker
@@ -213,7 +213,7 @@ theorem injective_app_specialMap {Y : Scheme.{u}} (pY : Y ⟶ Spec (.of R)) (c :
   have hι : (pullback.fst q (closedPoint R)).app (c ⁻¹ᵁ U) (c.app U a) = 0 := by
     refine (congrArg (fun φ => φ.hom a)
       (Scheme.Hom.congr_app (specialMap_fst q pY c hc).symm U)).trans ?_
-    change (pullback q (closedPoint R)).presheaf.map _
+    change (Limits.pullback q (closedPoint R)).presheaf.map _
       ((specialMap q pY c hc).app (j ⁻¹ᵁ U) (j.app U a)) = 0
     rw [hx, map_zero]
   obtain ⟨b, hb⟩ := exists_eq_chartHom_mul q hπ (c.app U a) hι
@@ -232,7 +232,7 @@ theorem injective_app_specialMap {Y : Scheme.{u}} (pY : Y ⟶ Spec (.of R)) (c :
 theorem mono_unitToPushforwardUnit_specialMap {Y : Scheme.{u}} (pY : Y ⟶ Spec (.of R))
     (c : X ⟶ Y) (hc : c ≫ pY = q)
     (hO : IsIso (SheafOfModules.unitToPushforwardObjUnit c.toRingCatSheafHom)) :
-    Mono (Scheme.Modules.unitToPushforwardUnit (specialMap q pY c hc)) := by
+    Mono (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit (specialMap q pY c hc)) := by
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible R
   have := isClosedImmersion_closedPoint (R := R)
   set j := pullback.fst pY (closedPoint R)
@@ -269,7 +269,7 @@ theorem closedPoint_base_apply (w : Spec (.of (IsLocalRing.ResidueField R))) :
 at most one.** -/
 theorem topologicalKrullDim_pullback_closedPoint_le {X : Scheme.{u}} (q : X ⟶ Spec (.of R))
     (hq : ∀ s, topologicalKrullDim (q.fiber s) ≤ ((1 : ℕ) : WithBot ℕ∞)) :
-    topologicalKrullDim (pullback q (closedPoint R) : Scheme.{u}) ≤ ((1 : ℕ) : WithBot ℕ∞) := by
+    topologicalKrullDim (Limits.pullback q (closedPoint R) : Scheme.{u}) ≤ ((1 : ℕ) : WithBot ℕ∞) := by
   have := isClosedImmersion_closedPoint (R := R)
   have hsub : Set.range (pullback.fst q (closedPoint R)) ⊆
       q ⁻¹' {IsLocalRing.closedPoint R} := by
@@ -297,7 +297,7 @@ lie in the curve `X_κ` ([Stacks, Tag 0E7D]). -/
 theorem isStructurallyAcyclic_specialMap_of_flat {X Y : Scheme.{u}} (q : X ⟶ Spec (.of R))
     (pY : Y ⟶ Spec (.of R)) (c : X ⟶ Y) (hc : c ≫ pY = q) [IsProper c] [Flat q]
     (hq : ∀ s, topologicalKrullDim (q.fiber s) ≤ ((1 : ℕ) : WithBot ℕ∞))
-    (hac : c.IsStructurallyAcyclic) : (specialMap q pY c hc).IsStructurallyAcyclic := by
+    (hac : (AlgebraicGeometry.Scheme.Hom.IsStructurallyAcyclic c)) : (AlgebraicGeometry.Scheme.Hom.IsStructurallyAcyclic (specialMap q pY c hc)) := by
   set j := pullback.fst pY (closedPoint R)
   set cs := specialMap q pY c hc
   have sq : IsPullback (pullback.fst q (closedPoint R)) cs c j :=
@@ -309,14 +309,14 @@ theorem isStructurallyAcyclic_specialMap_of_flat {X Y : Scheme.{u}} (q : X ⟶ S
     isZero_firstCohomologyStructureSheaf_fiber_of_isZero_firstDirectImage c y (hdim y)
       ((isZero_firstDirectImageStructureSheaf_iff c).2 (hR 1 one_pos))
   -- `𝒪_{Y_κ} ⟶ c_κ*𝒪_{X_κ}` is an isomorphism
-  have : IsIso (C := Y.Modules) (Scheme.Modules.unitToPushforwardUnit c) := hO
-  have hepi : Epi (Scheme.Modules.unitToPushforwardUnit cs) := by
+  have : IsIso (C := Y.Modules) (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit c) := hO
+  have hepi : Epi (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit cs) := by
     rw [← sq.isoPullback_hom_snd]
     exact epi_unitToPushforwardUnit_iso_comp _ _
       (epi_unitToPushforwardUnit_of_baseChange c hdim hfib inferInstance j)
-  have hmono : Mono (Scheme.Modules.unitToPushforwardUnit cs) :=
+  have hmono : Mono (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit cs) :=
     mono_unitToPushforwardUnit_specialMap q pY c hc hO
-  have hiso : IsIso (Scheme.Modules.unitToPushforwardUnit cs) := isIso_of_mono_of_epi _
+  have hiso : IsIso (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit cs) := isIso_of_mono_of_epi _
   -- the special fibre is proper, with fibres of dimension at most one
   have : IsProper cs := MorphismProperty.of_isPullback sq ‹IsProper c›
   have hdims : ∀ y, topologicalKrullDim (cs.fiber y) ≤ ((1 : ℕ) : WithBot ℕ∞) := fun y =>
@@ -324,7 +324,7 @@ theorem isStructurallyAcyclic_specialMap_of_flat {X Y : Scheme.{u}} (q : X ⟶ S
       (topologicalKrullDim_pullback_closedPoint_le q hq)
   -- `R¹c_κ*𝒪 = 0`, stalk by stalk
   have h1 : IsZero (firstDirectImageStructureSheaf cs) := by
-    refine isZero_of_forall_isZero_stalk _ fun y => ?_
+    refine AlgebraicGeometry.isZero_of_forall_isZero_stalk _ fun y => ?_
     obtain ⟨V, hyV, -, huniv⟩ :=
       exists_isOpen_isZero_restrict_firstDirectImage_of_isPullback_of_isZero_cohomologyOne_fiber
         c (j y) (hdim _) (hfib _)
@@ -337,8 +337,8 @@ theorem isStructurallyAcyclic_specialMap_of_flat {X Y : Scheme.{u}} (q : X ⟶ S
     exact isZero_stalk_of_isZero_rightDerivedPlus_restrict
       cs W y hyV _ (p := 1) zero_le_one (IsZero.of_iso hz (Functor.mapIso _
         ((Scheme.Modules.restrictFunctorIsoPullback (cs ⁻¹ᵁ W).ι).app _ ≪≫
-          Scheme.Modules.pullbackUnitIso (cs ⁻¹ᵁ W).ι)))
-  exact Scheme.Hom.isStructurallyAcyclic_of_isZero_rightDerived_one cs hdims hiso
+          AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (cs ⁻¹ᵁ W).ι)))
+  exact AlgebraicGeometry.Scheme.Hom.isStructurallyAcyclic_of_isZero_rightDerived_one cs hdims hiso
     ((isZero_firstDirectImageStructureSheaf_iff cs).1 h1)
 
 end SpecialFibre
@@ -350,11 +350,11 @@ section Chain
 /-- If the generic fibre of `f` is smooth, `X` is regular at every point not over the closed
 point. -/
 theorem base_eq_closedPoint_of_not_isRegularLocalRing {X : Scheme.{u}} (f : X ⟶ Spec (.of R))
-    (hf : IsAtWorstNodalOfRelativeDimensionOne f)
+    (hf : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f)
     (hsm : Smooth (f.fiberToSpecResidueField (⊥ : PrimeSpectrum R))) (y : X)
     (hy : ¬ IsRegularLocalRing (X.presheaf.stalk y)) :
     f.base y = IsLocalRing.closedPoint R := by
-  have hlfp : LocallyOfFinitePresentation f := locallyOfFinitePresentation hf.1.1
+  have hlfp : LocallyOfFinitePresentation f := AlgebraicGeometry.locallyOfFinitePresentation hf.1.1
   by_contra hne
   apply hy
   have h0 : (f.base y).asIdeal = ⊥ := by
@@ -362,39 +362,39 @@ theorem base_eq_closedPoint_of_not_isRegularLocalRing {X : Scheme.{u}} (f : X �
     exact hne (PrimeSpectrum.ext (IsLocalRing.eq_maximalIdeal
       (Ring.DimensionLEOne.maximalOfPrime h0 (f.base y).isPrime)))
   refine isRegularLocalRing_stalk_of_smoothAt f y
-    (smoothAt_of_flat_of_smoothAt_fiber f
-      ((isAtWorstNodalOfRelativeDimensionOne_iff_fibres f).mp hf).1 y ?_)
+    (AlgebraicGeometry.smoothAt_of_flat_of_smoothAt_fiber f
+      ((AlgebraicGeometry.isAtWorstNodalOfRelativeDimensionOne_iff_fibres f).mp hf).1 y ?_)
   rw [← (PrimeSpectrum.ext h0 : f.base y = (⊥ : PrimeSpectrum R))] at hsm
   exact (InfinitesimalLifting.smooth_iff_forall_smoothAt _).mp hsm _
 
 /-- **The composite of a chain of blowups at singular points is structurally acyclic**, and
 every singular point of its source lies over the closed point. -/
 theorem NodalBlowupChain.isStructurallyAcyclic_and {X : Scheme.{u}} {f : X ⟶ Spec (.of R)}
-    [IsProper f] (hf : IsAtWorstNodalOfRelativeDimensionOne f)
+    [IsProper f] (hf : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f)
     (hgen : ∀ y : X, ¬ IsRegularLocalRing (X.presheaf.stalk y) →
       f.base y = IsLocalRing.closedPoint R)
     {Y : Scheme.{u}} {h : Y ⟶ X} (hc : NodalBlowupChain f Y h) :
-    h.IsStructurallyAcyclic ∧ ∀ y : Y, ¬ IsRegularLocalRing (Y.presheaf.stalk y) →
+    (AlgebraicGeometry.Scheme.Hom.IsStructurallyAcyclic h) ∧ ∀ y : Y, ¬ IsRegularLocalRing (Y.presheaf.stalk y) →
       (h ≫ f).base y = IsLocalRing.closedPoint R := by
-  have : LocallyOfFinitePresentation f := locallyOfFinitePresentation hf.1.1
+  have : LocallyOfFinitePresentation f := AlgebraicGeometry.locallyOfFinitePresentation hf.1.1
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   induction hc with
   | refl =>
-    refine ⟨Scheme.Hom.isStructurallyAcyclic_of_isIso _, fun y hy => ?_⟩
+    refine ⟨AlgebraicGeometry.Scheme.Hom.isStructurallyAcyclic_of_isIso _, fun y hy => ?_⟩
     simpa using hgen y hy
   | @step W h hh w hw hsing hnodal ih =>
     obtain ⟨hac, hgenW⟩ := ih
-    have hfW : IsAtWorstNodalOfRelativeDimensionOne (h ≫ f) :=
+    have hfW : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne (h ≫ f) :=
       hh.isAtWorstNodalOfRelativeDimensionOne hf
     obtain ⟨n, ⟨ch⟩⟩ := nonempty_nodalChartAt_of_not_isRegularLocalRing (h ≫ f) hfW hgenW w hsing
     have hb := isStructurallyAcyclic_blowUpToBase_of_nodalChartAt hfW hw ch
       (ch.two_le_of_not_isRegularLocalRing hsing)
     have : IsProper h := hh.isProper
-    have : LocallyOfFinitePresentation (h ≫ f) := locallyOfFinitePresentation hfW.1.1
+    have : LocallyOfFinitePresentation (h ≫ f) := AlgebraicGeometry.locallyOfFinitePresentation hfW.1.1
     have : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian (h ≫ f)
     have : CompactSpace W := QuasiCompact.compactSpace_of_compactSpace (h ≫ f)
     refine ⟨hb.comp hac, fun y hy => ?_⟩
-    set b := blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))
+    set b := AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))
     rw [Category.assoc, Scheme.Hom.comp_apply]
     by_cases hyw : b.base y = w
     · rw [hyw]
@@ -407,13 +407,13 @@ fibre, and `h : Y ⟶ X` a chain of blowups in singular closed points through at
 families (Stacks 0CDE). Then the special fibre `h_κ : Y_κ ⟶ X_κ` satisfies
 `𝒪_{X_κ} = h_{κ*}𝒪_{Y_κ}` and `Rⁱh_{κ*}𝒪_{Y_κ} = 0` for every `i > 0`. -/
 theorem NodalBlowupChain.isStructurallyAcyclic_specialMap {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of R)) [IsProper f] (hf : IsAtWorstNodalOfRelativeDimensionOne f)
+    (f : X ⟶ Spec (.of R)) [IsProper f] (hf : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f)
     (hsm : Smooth (f.fiberToSpecResidueField (⊥ : PrimeSpectrum R))) {Y : Scheme.{u}}
     {h : Y ⟶ X} (hc : NodalBlowupChain f Y h) :
-    (specialMap (h ≫ f) f h rfl).IsStructurallyAcyclic := by
+    (AlgebraicGeometry.Scheme.Hom.IsStructurallyAcyclic (specialMap (h ≫ f) f h rfl)) := by
   have hfY := hc.isAtWorstNodalOfRelativeDimensionOne hf
-  have : Flat (h ≫ f) := ((isAtWorstNodalOfRelativeDimensionOne_iff_fibres _).mp hfY).1
-  have : LocallyOfFinitePresentation f := locallyOfFinitePresentation hf.1.1
+  have : Flat (h ≫ f) := ((AlgebraicGeometry.isAtWorstNodalOfRelativeDimensionOne_iff_fibres _).mp hfY).1
+  have : LocallyOfFinitePresentation f := AlgebraicGeometry.locallyOfFinitePresentation hf.1.1
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : IsProper h := hc.isProper
   exact isStructurallyAcyclic_specialMap_of_flat (h ≫ f) f h rfl
@@ -424,13 +424,13 @@ theorem NodalBlowupChain.isStructurallyAcyclic_specialMap {X : Scheme.{u}}
 special fibre `h_κ : Y_κ ⟶ X_κ` of a chain of blowups `h` of a proper at-worst-nodal family with
 smooth generic fibre, `𝒪_{X_κ} = h_{κ*}𝒪_{Y_κ}` and `R¹h_{κ*}𝒪_{Y_κ} = 0`. -/
 theorem NodalBlowupChain.acyc_specialMap {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) [IsProper f]
-    (hf : IsAtWorstNodalOfRelativeDimensionOne f)
+    (hf : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f)
     (hsm : Smooth (f.fiberToSpecResidueField (⊥ : PrimeSpectrum R))) {Y : Scheme.{u}}
     {h : Y ⟶ X} (hc : NodalBlowupChain f Y h) :
     IsIso (SheafOfModules.unitToPushforwardObjUnit
         (specialMap (h ≫ f) f h rfl).toRingCatSheafHom) ∧
       IsZero (((Scheme.Modules.pushforward (specialMap (h ≫ f) f h rfl)).rightDerived 1).obj
-        (SheafOfModules.unit (pullback (h ≫ f) (closedPoint R)).ringCatSheaf)) :=
+        (SheafOfModules.unit (Limits.pullback (h ≫ f) (closedPoint R)).ringCatSheaf)) :=
   have hs := hc.isStructurallyAcyclic_specialMap f hf hsm
   ⟨hs.1, hs.2 1 one_pos⟩
 

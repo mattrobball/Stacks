@@ -29,15 +29,17 @@ The pieces are in the library:
 * [Stacks Project, Tag 04YY](https://stacks.math.columbia.edu/tag/04YY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
 
 /-- **Stacks 04YY.** For a 1-morphism `f : 𝒳 ⟶ 𝒴` of algebraic stacks over `S` the following are
@@ -58,7 +60,7 @@ theorem isRepresentableByAlgebraicSpaces_tfae (f : 𝒳 ⟶ 𝒴) :
         Functor.IsEquivalence
           (relativeInertiaStackNeutralSection B S hS f).hom.hom.toFunctor,
         ∀ (x : 𝒳.val.val.obj) (a : x ⟶ x),
-          (CatFiberedInGroupoids.homFunctor f.hom).map a = 𝟙 _ → a = 𝟙 x] := by
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map a = 𝟙 _ → a = 𝟙 x] := by
   tfae_have 1 → 2 :=
     isEquivalence_secondRelativeDiagonal_of_isRepresentableByAlgebraicSpaces B S hS f
   tfae_have 2 → 1 :=
@@ -71,3 +73,4 @@ theorem isRepresentableByAlgebraicSpaces_tfae (f : 𝒳 ⟶ 𝒴) :
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

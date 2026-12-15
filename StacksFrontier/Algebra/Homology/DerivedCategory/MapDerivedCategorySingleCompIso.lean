@@ -66,15 +66,17 @@ canonical isomorphisms of Mathlib's and this library's making; they state no res
 source.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe w₃ w₂ w₁ v₃ v₂ v₁ u₃ u₂ u₁
 
-open CategoryTheory Category Limits
+open _root_.CategoryTheory Category Limits
 
 /-! ### The laws at the level of complexes -/
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {ι : Type*} [DecidableEq ι] (c : ComplexShape ι)
   {W₁ : Type u₁} [Category.{v₁} W₁] [Preadditive W₁] [HasZeroObject W₁]
@@ -86,10 +88,10 @@ complex supported in degree `j` and then applying `F` and `G` degreewise is iden
 applying `F ⋙ G` and then forming the complex, either in one step or in two. -/
 theorem singleMapHomologicalComplex_comp (F : W₁ ⥤ W₂) [F.PreservesZeroMorphisms]
     (G : W₂ ⥤ W₃) [G.PreservesZeroMorphisms] (j : ι) (A : W₁) :
-    (G.mapHomologicalComplex c).map ((singleMapHomologicalComplex F c j).hom.app A) ≫
-        (singleMapHomologicalComplex G c j).hom.app (F.obj A) =
-      (singleMapHomologicalComplex (F ⋙ G) c j).hom.app A := by
-  apply to_single_hom_ext
+    (G.mapHomologicalComplex c).map ((HomologicalComplex.singleMapHomologicalComplex F c j).hom.app A) ≫
+        (HomologicalComplex.singleMapHomologicalComplex G c j).hom.app (F.obj A) =
+      (HomologicalComplex.singleMapHomologicalComplex (F ⋙ G) c j).hom.app A := by
+  apply HomologicalComplex.to_single_hom_ext
   simp [← G.map_comp_assoc]
 
 /-- **The degreewise single-complex comparison is natural in the functor.**  A natural
@@ -97,17 +99,18 @@ transformation `α : F ⟶ G` acts degreewise on complexes, and the two comparis
 action with the complex supported in degree `j` on `α` itself. -/
 theorem singleMapHomologicalComplex_natTrans {F G : W₁ ⥤ W₂} [F.PreservesZeroMorphisms]
     [G.PreservesZeroMorphisms] (α : F ⟶ G) (j : ι) (A : W₁) :
-    (NatTrans.mapHomologicalComplex α c).app ((single W₁ c j).obj A) ≫
-        (singleMapHomologicalComplex G c j).hom.app A =
-      (singleMapHomologicalComplex F c j).hom.app A ≫ (single W₂ c j).map (α.app A) := by
-  apply to_single_hom_ext
-  simp [single_map_f_self, α.naturality_assoc]
+    (NatTrans.mapHomologicalComplex α c).app ((HomologicalComplex.single W₁ c j).obj A) ≫
+        (HomologicalComplex.singleMapHomologicalComplex G c j).hom.app A =
+      (HomologicalComplex.singleMapHomologicalComplex F c j).hom.app A ≫ (HomologicalComplex.single W₂ c j).map (α.app A) := by
+  apply HomologicalComplex.to_single_hom_ext
+  simp [HomologicalComplex.single_map_f_self, α.naturality_assoc]
 
 end HomologicalComplex
 
 /-! ### The laws on the derived category -/
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C₁ : Type u₁} [Category.{v₁} C₁] [Abelian C₁] [HasDerivedCategory.{w₁} C₁]
   {C₂ : Type u₂} [Category.{v₂} C₂] [Abelian C₂] [HasDerivedCategory.{w₂} C₂]
@@ -126,11 +129,11 @@ private theorem singleFunctor_hom_app (F : C₁ ⥤ C₂)
         DerivedCategory.Q.map
           ((HomologicalComplex.singleMapHomologicalComplex F
             (ComplexShape.up ℤ) n).hom.app A) := by
-  simp only [comp_obj, mapDerivedCategorySingleFunctor, DerivedCategory.singleFunctorIsoCompQ,
-    isoWhiskerRight_refl, isoWhiskerLeft_refl, Iso.refl_symm, Iso.refl_trans, Iso.trans_hom,
-    isoWhiskerLeft_hom, Iso.symm_hom, isoWhiskerRight_hom, Iso.refl_hom, NatTrans.comp_app,
-    associator_hom_app, whiskerLeft_app, associator_inv_app, DerivedCategory.Q_obj_single_obj,
-    whiskerRight_app, NatTrans.id_app, comp_id, id_comp]
+  simp only [Functor.comp_obj, Functor.mapDerivedCategorySingleFunctor, DerivedCategory.singleFunctorIsoCompQ,
+    Functor.isoWhiskerRight_refl, Functor.isoWhiskerLeft_refl, Iso.refl_symm, Iso.refl_trans, Iso.trans_hom,
+    Functor.isoWhiskerLeft_hom, Iso.symm_hom, Functor.isoWhiskerRight_hom, Iso.refl_hom, NatTrans.comp_app,
+    Functor.associator_hom_app, Functor.whiskerLeft_app, Functor.associator_inv_app, DerivedCategory.Q_obj_single_obj,
+    Functor.whiskerRight_app, NatTrans.id_app, comp_id, id_comp]
   exact Category.id_comp _
 
 /-- `DerivedCategory.singleFunctor` is by construction the complex supported in degree `n`
@@ -273,3 +276,4 @@ end NatIso
 end CategoryTheory.Functor
 
 end
+end Stacks

@@ -35,6 +35,7 @@ topology.
 * [Stacks Project, Tag 01AK](https://stacks.math.columbia.edu/tag/01AK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -122,3 +123,4 @@ theorem jExt_exactFunctor {X : TopCat.{u}} (U : Opens X) :
 end ExtensionByZero
 
 end
+end Stacks

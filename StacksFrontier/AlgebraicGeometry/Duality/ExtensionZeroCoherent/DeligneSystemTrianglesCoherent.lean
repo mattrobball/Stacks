@@ -26,17 +26,19 @@ which sends `K` to a Deligne system with value `K` (Stacks 0G4L (2)) and satisfi
 * [Stacks Project, Tag 0G4Q](https://stacks.math.columbia.edu/tag/0G4Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry.DeligneSystem
+open scoped _root_.AlgebraicGeometry
 
-variable {U X : Scheme.{u}} {j : U ⟶ X} [IsOpenImmersion j] [IsNoetherian X]
+variable {U X : AlgebraicGeometry.Scheme.{u}} {j : U ⟶ X} [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian X]
 
 /-- Let `j : U ⟶ X` be an open immersion of Noetherian schemes and let
 `K_n ⟶ L_n ⟶ M_n ⟶ K_n[1]` be an inverse system of distinguished triangles in `D^b_{Coh}(𝒪_X)`. If
@@ -53,3 +55,4 @@ public theorem proIsoDeligneSystem_π₂ (T : ℕᵒᵖ ⥤ Triangle (BoundedCoh
 end AlgebraicGeometry.DeligneSystem
 
 end
+end Stacks

@@ -51,9 +51,10 @@ site's own by a condition on the morphisms, for which the inequality is proved t
 * [Stacks Project, Tag 06TV](https://stacks.math.columbia.edu/tag/06TV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry CategoryTheory.Limits
+open _root_.CategoryTheory _root_.AlgebraicGeometry CategoryTheory.Limits
 
 universe u v w r
 
@@ -106,19 +107,19 @@ theorem baseStructureSheaf_obj (τ : GrothendieckTopology B.Schemes) (hτ : τ �
 commutative ring sheaf of the big site of schemes. -/
 @[stacks 06TV]
 noncomputable def structureSheaf {X : Type v} [Category.{w} X]
-    (p : X ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    (p : X ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology) :
     Sheaf (associatedTopology B S hS p τ) CommRingCat.{u} := by
   let J := τ.over (B.obj hS)
-  have hId : (𝟭 (BigFppfOver B S hS)).inheritedTopology J ≤ J :=
+  have hId : (CategoryTheory.Functor.inheritedTopology (𝟭 (BigFppfOver B S hS)) J) ≤ J :=
     Precoverage.toGrothendieck_le_iff_le_toPrecoverage.2 fun _ _ hR => by simpa using hR.2
-  let Oid : Sheaf ((𝟭 (BigFppfOver B S hS)).inheritedTopology J) CommRingCat.{u} :=
+  let Oid : Sheaf ((CategoryTheory.Functor.inheritedTopology (𝟭 (BigFppfOver B S hS)) J)) CommRingCat.{u} :=
     ⟨(baseStructureSheaf B S hS τ hτ).obj,
       (baseStructureSheaf B S hS τ hτ).property.of_le hId⟩
   letI : p.IsFibered := hp.isFibered
   letI : (𝟭 (BigFppfOver B S hS)).IsFibered :=
-    Functor.isFiberedInGroupoids_id.isFibered
-  letI := ((Functor.isFibredOneMorphism_id p).isContinuous_and_isCocontinuous_inheritedTopology
+    CategoryTheory.Functor.isFiberedInGroupoids_id.isFibered
+  letI := ((CategoryTheory.Functor.isFibredOneMorphism_id p).isContinuous_and_isCocontinuous_inheritedTopology
     J).1
   exact ⟨p.op ⋙ Oid.obj, p.op_comp_isSheaf _ _ Oid⟩
 
@@ -126,7 +127,7 @@ noncomputable def structureSheaf {X : Type v} [Category.{w} X]
 of the underlying scheme of its image under `p`. -/
 @[simp]
 theorem structureSheaf_obj {X : Type v} [Category.{w} X]
-    (p : X ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    (p : X ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology) :
     (structureSheaf B S hS p hp τ hτ).obj =
       p.op ⋙ (BigFppfOver.toScheme B S hS).op ⋙ Scheme.Γ := rfl
@@ -148,26 +149,26 @@ theorem baseRingStructureSheaf_obj (τ : GrothendieckTopology B.Schemes)
 /-- The underlying sheaf of rings of `AlgebraicGeometry.Stack.structureSheaf`. Its presheaf is
 definitionally the commutative structure presheaf followed by `forget₂ CommRingCat RingCat`. -/
 noncomputable def ringStructureSheafCore {X : Type v} [Category.{w} X]
-    (p : X ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    (p : X ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology) :
     Sheaf (associatedTopology B S hS p τ) RingCat.{u} := by
   let J := τ.over (B.obj hS)
-  have hId : (𝟭 (BigFppfOver B S hS)).inheritedTopology J ≤ J :=
+  have hId : (CategoryTheory.Functor.inheritedTopology (𝟭 (BigFppfOver B S hS)) J) ≤ J :=
     Precoverage.toGrothendieck_le_iff_le_toPrecoverage.2 fun _ _ hR => by simpa using hR.2
-  let Oid : Sheaf ((𝟭 (BigFppfOver B S hS)).inheritedTopology J) RingCat.{u} :=
+  let Oid : Sheaf ((CategoryTheory.Functor.inheritedTopology (𝟭 (BigFppfOver B S hS)) J)) RingCat.{u} :=
     ⟨(baseRingStructureSheaf B S hS τ hτ).obj,
       (baseRingStructureSheaf B S hS τ hτ).property.of_le hId⟩
   letI : p.IsFibered := hp.isFibered
   letI : (𝟭 (BigFppfOver B S hS)).IsFibered :=
-    Functor.isFiberedInGroupoids_id.isFibered
-  letI := ((Functor.isFibredOneMorphism_id p).isContinuous_and_isCocontinuous_inheritedTopology
+    CategoryTheory.Functor.isFiberedInGroupoids_id.isFibered
+  letI := ((CategoryTheory.Functor.isFibredOneMorphism_id p).isContinuous_and_isCocontinuous_inheritedTopology
     J).1
   exact ⟨p.op ⋙ Oid.obj, p.op_comp_isSheaf _ _ Oid⟩
 
 /-- The presheaf of `ringStructureSheafCore` is the fppf structure presheaf composed with `p`. -/
 @[simp]
 theorem ringStructureSheafCore_obj {X : Type v} [Category.{w} X]
-    (p : X ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    (p : X ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology) :
     (ringStructureSheafCore B S hS p hp τ hτ).obj =
       p.op ⋙ (BigFppfOver.structureSheaf B S hS).obj := rfl
@@ -175,7 +176,7 @@ theorem ringStructureSheafCore_obj {X : Type v} [Category.{w} X]
 /-- The structure sheaf with its rings lifted to a universe containing the site. This realizes
 the same ring of sections, transported through `ULift`. -/
 noncomputable def ringStructureSheaf {X : Type v} [Category.{w} X]
-    (p : X ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    (p : X ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology) :
     Sheaf (associatedTopology B S hS p τ) RingCat.{max u v w r} := by
   let F : RingCat.{u} ⥤ RingCat.{max u v w r} :=
@@ -199,3 +200,4 @@ noncomputable def ringStructureSheaf {X : Type v} [Category.{w} X]
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

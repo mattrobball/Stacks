@@ -102,11 +102,13 @@ invisible at the transparency a rewrite uses.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -466,3 +468,4 @@ end OfIso
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

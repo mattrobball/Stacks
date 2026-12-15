@@ -95,17 +95,17 @@ theorem supp_coproduct_subset_of_finite {X : Scheme.{u}} {J : Type*} [Finite J]
     SheafOfModules.supp (∐ F) ⊆ ⋃ j, SheafOfModules.supp (F j) := by
   intro x hx
   by_contra hn
-  have hz : ∀ j, IsZero ((SheafOfModules.stalkFunctor X.ringCatSheaf x).obj (F j)) := by
+  have hz : ∀ j, IsZero ((AlgebraicGeometry.SheafOfModules.stalkFunctor X.ringCatSheaf x).obj (F j)) := by
     intro j
     refine ModuleCat.isZero_iff_subsingleton.mpr ⟨fun a b ↦ ?_⟩
     have hj : x ∉ SheafOfModules.supp (F j) := fun h ↦ hn (Set.mem_iUnion.2 ⟨j, h⟩)
-    have h0 : ∀ a : (SheafOfModules.stalkFunctor X.ringCatSheaf x).obj (F j), a = 0 := fun a ↦ by
+    have h0 : ∀ a : (AlgebraicGeometry.SheafOfModules.stalkFunctor X.ringCatSheaf x).obj (F j), a = 0 := fun a ↦ by
       by_contra ha
       exact hj ⟨a, ha⟩
     exact (h0 a).trans (h0 b).symm
-  have hzero : IsZero (∐ fun j ↦ (SheafOfModules.stalkFunctor X.ringCatSheaf x).obj (F j)) :=
+  have hzero : IsZero (∐ fun j ↦ (AlgebraicGeometry.SheafOfModules.stalkFunctor X.ringCatSheaf x).obj (F j)) :=
     (IsZero.iff_id_eq_zero _).2 (Sigma.hom_ext _ _ fun j ↦ (hz j).eq_of_src _ _)
-  have hs := (PreservesCoproduct.iso (SheafOfModules.stalkFunctor X.ringCatSheaf x) F).isZero_iff
+  have hs := (PreservesCoproduct.iso (AlgebraicGeometry.SheafOfModules.stalkFunctor X.ringCatSheaf x) F).isZero_iff
   obtain ⟨a, ha⟩ := hx
   exact ha ((ModuleCat.isZero_iff_subsingleton.mp (hs.mpr hzero)).elim _ _)
 

@@ -57,6 +57,7 @@ canonical gluing, and so are not assumed for the uniqueness statement itself.
 * [Stacks Project, Tag 01LI](https://stacks.math.columbia.edu/tag/01LI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -64,16 +65,17 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry.Scheme.Cover.RelativeGluingData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Cover _root_.AlgebraicGeometry.Scheme.Cover.RelativeGluingData
 
-variable {S : Scheme.{u}} {𝒰 : S.OpenCover} [Category 𝒰.I₀] [𝒰.LocallyDirected]
-  {d : RelativeGluingData 𝒰}
+variable {S : AlgebraicGeometry.Scheme.{u}} {𝒰 : S.OpenCover} [Category 𝒰.I₀] [𝒰.LocallyDirected]
+  {d : AlgebraicGeometry.Scheme.Cover.RelativeGluingData 𝒰}
 
 /-- A **gluing** of a relative gluing datum `d` over a locally directed open cover `𝒰` of `S`: a
 scheme over `S` whose part over the `i`-th member of `𝒰` is the `i`-th scheme of `d`, compatibly
 with the transition maps. This is the conclusion of [Stacks, Tag 01LH]. -/
-structure Gluing (d : RelativeGluingData 𝒰) where
+structure Gluing (d : AlgebraicGeometry.Scheme.Cover.RelativeGluingData 𝒰) where
   /-- The total space. -/
-  pt : Scheme.{u}
+  pt : AlgebraicGeometry.Scheme.{u}
   /-- The structure morphism to the base. -/
   toBase : pt ⟶ S
   /-- The morphism from the `i`-th scheme of the datum to the total space. -/
@@ -89,14 +91,14 @@ namespace Gluing
 variable (G : Gluing d)
 
 /-- Each chart of a gluing is an open immersion. -/
-instance (i : 𝒰.I₀) : IsOpenImmersion (G.chart i) :=
+instance (i : 𝒰.I₀) : AlgebraicGeometry.IsOpenImmersion (G.chart i) :=
   MorphismProperty.of_isPullback (G.isPullback_chart i) (𝒰.map_prop i)
 
 /-- The charts of a gluing cover its total space: a point of the total space lies over a member
 of `𝒰`, and the cartesian square over that member produces a preimage. -/
 lemma exists_chart_eq (x : G.pt) : ∃ (i : 𝒰.I₀) (y : d.functor.obj i), G.chart i y = x := by
   obtain ⟨i, u, hu⟩ := 𝒰.isOpenCover_opensRange.exists_mem (G.toBase.base x)
-  obtain ⟨y, -, hy⟩ := exists_preimage_of_isPullback (G.isPullback_chart i) u x hu
+  obtain ⟨y, -, hy⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback (G.isPullback_chart i) u x hu
   exact ⟨i, y, hy⟩
 
 /-- Two charts of a gluing meet over the base: the two projections of their intersection agree
@@ -117,14 +119,14 @@ lemma exists_lift_eq {i j : 𝒰.I₀}
         (by rw [G.chart_trans, G.chart_trans]) y = x := by
   have hbase := congrArg (fun φ : pullback (G.chart i) (G.chart j) ⟶ S => φ.base x)
     (G.fst_natTrans_f_eq i j)
-  simp only [Scheme.Hom.comp_apply] at hbase
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_apply] at hbase
   obtain ⟨k, fi, fj, uk, -, h2⟩ := 𝒰.exists_of_f_eq_f
     ((d.natTrans.app i).base ((pullback.fst (G.chart i) (G.chart j)).base x))
     ((d.natTrans.app j).base ((pullback.snd (G.chart i) (G.chart j)).base x)) hbase
-  obtain ⟨xk, hk1, -⟩ := exists_preimage_of_isPullback (d.equifibered fj) _ uk h2.symm
+  obtain ⟨xk, hk1, -⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback (d.equifibered fj) _ uk h2.symm
   refine ⟨k, fi, fj, xk, ?_⟩
   apply (pullback.snd (G.chart i) (G.chart j)).injective
-  rw [← Scheme.Hom.comp_apply, pullback.lift_snd, hk1]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.lift_snd, hk1]
 
 /-- The open cover of the total space of a gluing by its charts. -/
 def cover : G.pt.OpenCover where
@@ -132,7 +134,7 @@ def cover : G.pt.OpenCover where
   X i := d.functor.obj i
   f := G.chart
   mem₀ := by
-    rw [presieve₀_mem_precoverage_iff]
+    rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
     exact ⟨fun x => by simpa using G.exists_chart_eq x, inferInstance⟩
 
 /-- The index category of the chart cover of a gluing is that of `𝒰`. -/
@@ -149,7 +151,7 @@ instance : G.cover.LocallyDirected where
     MorphismProperty.of_isPullback (d.equifibered hij).flip (𝒰.property_trans hij)
 
 /-- **A morphism out of the total space of a gluing is determined by its charts.** -/
-lemma hom_ext {Y : Scheme.{u}} (a b : G.pt ⟶ Y)
+lemma hom_ext {Y : AlgebraicGeometry.Scheme.{u}} (a b : G.pt ⟶ Y)
     (h : ∀ i : 𝒰.I₀, G.chart i ≫ a = G.chart i ≫ b) : a = b :=
   G.cover.hom_ext a b h
 
@@ -161,7 +163,7 @@ variable [Small.{u} 𝒰.I₀] [Quiver.IsThin 𝒰.I₀]
 
 /-- **The canonical gluing of a relative gluing datum**, on the colimit of its schemes: the
 existence half of [Stacks, Tag 01LH], assembled from Mathlib's relative gluing. -/
-def gluingGlued (d : RelativeGluingData 𝒰) : Gluing d where
+def gluingGlued (d : AlgebraicGeometry.Scheme.Cover.RelativeGluingData 𝒰) : Gluing d where
   pt := d.glued
   toBase := d.toBase
   chart i := colimit.ι d.functor i
@@ -223,3 +225,4 @@ theorem existsUnique_iso (G G' : Gluing d) :
 end AlgebraicGeometry.Scheme.Cover.RelativeGluingData
 
 end
+end Stacks

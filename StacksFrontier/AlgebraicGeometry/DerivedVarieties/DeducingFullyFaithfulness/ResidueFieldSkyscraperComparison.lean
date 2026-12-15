@@ -46,9 +46,10 @@ The comparison is built at the level of presheaves of modules, as
 * [Stacks Project, Tag 0GWZ](https://stacks.math.columbia.edu/tag/0GWZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open StacksDraft.StalkRingComparison
 
 attribute [local instance 100000] HasDerivedCategory.standard
@@ -56,16 +57,17 @@ attribute [local instance 100000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The residue map makes the residue field `κ(x)` an algebra over the stalk `𝒪_{X,x}`. -/
 @[instance_reducible]
-def residueFieldAlgebra (X : Scheme.{u}) (x : X) :
+def residueFieldAlgebra (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     Algebra (X.presheaf.stalk x) (X.residueField x) :=
   (X.residue x).hom.toAlgebra
 
 attribute [local instance] residueFieldAlgebra Classical.propDecidable
 
-variable (X : Scheme.{u}) (x : X)
+variable (X : AlgebraicGeometry.Scheme.{u}) (x : X)
 
 /-- `κ(x)`, as a module over the `CommRingCat`-valued stalk `𝒪_{X,x}` acting through the residue
 map: the value of the skyscraper `AlgebraicGeometry.residueFieldSkyscraper`. -/
@@ -269,7 +271,7 @@ field is), x any point and K perfect, with 𝒪_x read as residueFieldSkyscraper
 parts (1), (2), (3), (5) and (6) use: if Hom_{D(𝒪_X)}(K, 𝒪_x[i]) = 0 for all i then every \
 cohomology sheaf of K has vanishing stalk at every point of an open neighbourhood of x"]
 theorem exists_mem_forall_isZero_stalkHomology_of_subsingleton_hom_to_residueFieldSkyscraperSheaf
-    [IsNoetherian X] (K : DerivedCategory X.Modules)
+    [AlgebraicGeometry.IsNoetherian X] (K : DerivedCategory X.Modules)
     (hK : RingedSpace.IsPerfect (X := X.toRingedSpace) K)
     (h : ∀ i : ℤ, Subsingleton (K ⟶ ((DerivedCategory.singleFunctor X.Modules 0).obj
       (residueFieldSkyscraperSheaf X x))⟦i⟧)) :
@@ -285,3 +287,4 @@ theorem exists_mem_forall_isZero_stalkHomology_of_subsingleton_hom_to_residueFie
 end AlgebraicGeometry
 
 end
+end Stacks

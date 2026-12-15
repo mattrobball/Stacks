@@ -38,8 +38,8 @@ instance search and `rw` do not cross the `nonrec def` between them, and it is t
 `CategoryTheory.Sheaf.cohomologyPresheaf`, `HasExt` and
 `Stacks.Cohomology.FreeYonedaUnivLE.freeYoneda` are stated in. -/
 abbrev siteRestrictionUnivLE (X : TopCat.{s}) (Z : Set X) :
-    Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t} ⥤
-      Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t} :=
+    CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t} ⥤
+      CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t} :=
   (Opens.map (Stacks.subsetInclusion X Z)).sheafPullback AddCommGrpCat.{max s t}
     (Opens.grothendieckTopology X) (Opens.grothendieckTopology (TopCat.of Z))
 
@@ -84,7 +84,7 @@ instance additive_siteRestrictionUnivLE :
 
 section Naturality
 
-variable {F G : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t}} (β : F ⟶ G)
+variable {F G : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t}} (β : F ⟶ G)
 
 /-- Applying the direct image to a map of restrictions and evaluating at an open `U` of `X` is
 evaluating the map of restrictions at `i^{-1} U`. -/
@@ -216,10 +216,10 @@ theorem freeRestrictionMapUnivLE_comp {U V : OpenNhdsSet Z} (h : V.obj ⟶ U.obj
 
 section Map
 
-variable [HasExt.{max s t} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t})]
+variable [HasExt.{max s t} (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t})]
   [HasExt.{max s t}
-    (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})]
-  (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t})
+    (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})]
+  (F : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t})
 
 /-- The diagram `U ↦ H^p(U, F)` over the open neighbourhoods of `Z`, at a coefficient universe
 independent of the space. -/
@@ -291,7 +291,7 @@ private theorem preservesFilteredColimitsOfSize_forget_addCommGrp :
   preservesFilteredColimitsOfSize_of_univLE.{max s t, max s t, s, s} _
 
 omit [HasExt.{max s t}
-  (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})] in
+  (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})] in
 /-- Every element of the colimit over the open neighbourhoods of `Z` is represented by a class on
 one of them. -/
 theorem exists_colimit_ι_openNeighborhoodCohomologyUnivLE (p : ℕ)
@@ -400,16 +400,16 @@ end Map
 
 section DimensionShift
 
-variable [HasExt.{max s t} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t})]
+variable [HasExt.{max s t} (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t})]
   [HasExt.{max s t}
-    (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})]
+    (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})]
 
 /-- **The comparison map is compatible with postcomposition by an `Ext`-class**, at a coefficient
 universe independent of the space. With `β` the class of a morphism of sheaves this is naturality
 in the sheaf; with `β` the class of a short exact sequence it is compatibility with the connecting
 map of the long exact sequence, which is what the dimension shift needs. -/
 theorem cohomologyOfClosedMapUnivLE_ι_comp
-    {F G : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t}} {m : ℕ}
+    {F G : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t}} {m : ℕ}
     (β : Ext.{max s t} F G m) (p q : ℕ) (hpq : p + m = q) (U : (OpenNhdsSet Z)ᵒᵖ)
     (x : Ext.{max s t}
       ((freeYoneda.{max s t} (Opens.grothendieckTopology X)).obj U.unop.obj) F p) :
@@ -442,8 +442,8 @@ abbrev freeNhdsMapUnivLE {U V : (OpenNhdsSet Z)ᵒᵖ} (a : U ⟶ V) :
 
 section Diagram
 
-variable [HasExt.{max s t} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t})]
-  (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t})
+variable [HasExt.{max s t} (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t})]
+  (F : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t})
 
 /-- The restriction maps of the neighbourhood-cohomology diagram are precomposition with the
 induced map of free abelian sheaves. -/
@@ -505,14 +505,14 @@ end Diagram
 section Vanishing
 
 variable [HasExt.{max s t}
-    (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})]
+    (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})]
   [HasDerivedCategory.{w}
-    (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})]
+    (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})]
   [HasDerivedCategory.{w'} AddCommGrpCat.{max s t}]
   [((restrictionSectionsFunctor.{t} (TopCat.of Z)).mapHomotopyCategoryPlus ⋙
     DerivedCategory.Plus.Qh).HasRightDerivedFunctor
     (HomotopyCategory.Plus.quasiIso
-      (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t}))]
+      (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t}))]
 
 /-- **The positive-degree `Ext`-groups out of the free abelian sheaf on `Z` into the restriction
 of an injective abelian sheaf vanish**, at a coefficient universe independent of the space. This
@@ -527,7 +527,7 @@ concrete space and at an abstract one. It is not a pinning — it carries no uni
 and it is inhabited; the pinned `Stacks.Topology.rightAcyclic_sections_of_isSoft` and
 `CompactSubset/RestrictionVanishingUnivLE.lean` carry it the same way. -/
 theorem ext_eq_zero_of_injective_restrictionUnivLE
-    (I : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t}) [Injective I]
+    (I : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t}) [Injective I]
     (hZ : IsCompact Z)
     (hSep : ∀ x ∈ Z, ∀ y ∈ Z, x ≠ y →
       ∃ A B : Set X, IsOpen A ∧ IsOpen B ∧ x ∈ A ∧ y ∈ B ∧ Disjoint A B)
@@ -537,7 +537,7 @@ theorem ext_eq_zero_of_injective_restrictionUnivLE
       ((siteRestrictionUnivLE.{t} X Z).obj I) p) :
     y = 0 := by
   have _hir : HasInjectiveResolutions
-      (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t}) :=
+      (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t}) :=
     hasInjectiveResolutions_sheafOpens.{max s t} (TopCat.of Z)
   have _hinj : Injective (C := TopCat.Sheaf AddCommGrpCat.{max s t} X) I := ‹Injective I›
   have _hfl : TopCat.Sheaf.IsFlasque
@@ -551,23 +551,23 @@ end Vanishing
 
 section DimensionShift
 
-variable [HasExt.{max s t} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t})]
+variable [HasExt.{max s t} (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t})]
   [HasExt.{max s t}
-    (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})]
+    (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})]
   [HasDerivedCategory.{w}
-    (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})]
+    (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})]
   [HasDerivedCategory.{w'} AddCommGrpCat.{max s t}]
   [((restrictionSectionsFunctor.{t} (TopCat.of Z)).mapHomotopyCategoryPlus ⋙
     DerivedCategory.Plus.Qh).HasRightDerivedFunctor
     (HomotopyCategory.Plus.quasiIso
-      (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t}))]
+      (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t}))]
   (hZ : IsCompact Z)
   (hSep : ∀ x ∈ Z, ∀ y ∈ Z, x ≠ y →
     ∃ A B : Set X, IsOpen A ∧ IsOpen B ∧ x ∈ A ∧ y ∈ B ∧ Disjoint A B)
   (p : ℕ)
-  (ih : ∀ G : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t},
+  (ih : ∀ G : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t},
     Function.Bijective (cohomologyOfClosedMapUnivLE.{t} Z G p))
-  (S : ShortComplex (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t}))
+  (S : ShortComplex (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t}))
   (hS : S.ShortExact) (hinj : Injective S.X₂)
 
 include hZ hSep ih hS hinj in
@@ -593,12 +593,12 @@ theorem surjective_cohomologyOfClosedMapUnivLE_succ :
   exact hx₃
 
 omit [HasDerivedCategory.{w}
-    (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})]
+    (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})]
   [HasDerivedCategory.{w'} AddCommGrpCat.{max s t}]
   [((restrictionSectionsFunctor.{t} (TopCat.of Z)).mapHomotopyCategoryPlus ⋙
     DerivedCategory.Plus.Qh).HasRightDerivedFunctor
     (HomotopyCategory.Plus.quasiIso
-      (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t}))] in
+      (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t}))] in
 include ih hS hinj in
 /-- **The injectivity half of the dimension shift**, at a coefficient universe independent of the
 space. -/
@@ -671,17 +671,17 @@ end DimensionShift
 
 section Induction
 
-variable [HasExt.{max s t} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t})]
+variable [HasExt.{max s t} (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t})]
   [HasExt.{max s t}
-    (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})]
-  [EnoughInjectives (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t})]
+    (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})]
+  [EnoughInjectives (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t})]
   [HasDerivedCategory.{w}
-    (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})]
+    (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})]
   [HasDerivedCategory.{w'} AddCommGrpCat.{max s t}]
   [((restrictionSectionsFunctor.{t} (TopCat.of Z)).mapHomotopyCategoryPlus ⋙
     DerivedCategory.Plus.Qh).HasRightDerivedFunctor
     (HomotopyCategory.Plus.quasiIso
-      (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t}))]
+      (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t}))]
   (hZ : IsCompact Z)
   (hSep : ∀ x ∈ Z, ∀ y ∈ Z, x ≠ y →
     ∃ A B : Set X, IsOpen A ∧ IsOpen B ∧ x ∈ A ∧ y ∈ B ∧ Disjoint A B)
@@ -691,7 +691,7 @@ include hZ hSep in
 universe independent of the space, by induction on the degree with the statement taken for every
 abelian sheaf at once. -/
 theorem bijective_cohomologyOfClosedMapUnivLE (p : ℕ) :
-    ∀ F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t},
+    ∀ F : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t},
       Function.Bijective (cohomologyOfClosedMapUnivLE.{t} Z F p) := by
   induction p with
   | zero =>
@@ -702,7 +702,7 @@ theorem bijective_cohomologyOfClosedMapUnivLE (p : ℕ) :
     intro F
     obtain ⟨S, hS, hinjF, rfl⟩ :
         ∃ (S : ShortComplex
-            (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t}))
+            (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t}))
           (_ : S.ShortExact) (_ : Injective S.X₂), S.X₁ = F :=
       ⟨ShortComplex.mk (Injective.ι F) (cokernel.π (Injective.ι F))
           (cokernel.condition (Injective.ι F)),
@@ -718,7 +718,7 @@ disjoint open neighbourhoods in `X`, the canonical map from the colimit of the c
 abelian sheaf `F` over the open neighbourhoods of `Z` to the cohomology of the restriction of `F`
 to `Z` is an isomorphism in every degree. -/
 theorem isIso_cohomologyOfClosedMapUnivLE
-    (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t}) (p : ℕ) :
+    (F : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max s t}) (p : ℕ) :
     IsIso (cohomologyOfClosedMapUnivLE.{t} Z F p) := by
   rw [ConcreteCategory.isIso_iff_bijective]
   exact bijective_cohomologyOfClosedMapUnivLE.{w, w', t} Z hZ hSep p F
@@ -746,7 +746,7 @@ freed cohomology back to one about the pinned cohomology: `freeYoneda.{v}` is bu
 the isomorphism between them is inserted. -/
 theorem sectionsEquiv_freeYonedaIso_hom_comp {C : Type uC} [Category.{vC} C]
     {J : GrothendieckTopology C} [HasSheafify J AddCommGrpCat.{vC}] (U : C)
-    (F : Sheaf J AddCommGrpCat.{vC})
+    (F : CategoryTheory.Sheaf J AddCommGrpCat.{vC})
     (g : (Stacks.Cohomology.FreeYoneda.freeYoneda J).obj U ⟶ F) :
     sectionsEquiv.{vC} U F (((freeYonedaIso.{vC} J).app U).hom ≫ g) =
       Stacks.Cohomology.FreeYoneda.sectionsEquiv U F g := by
@@ -838,9 +838,9 @@ private theorem mk₀_inv_mk₀_hom_comp {C : Type uC} [Category.{vC} C] [Abelia
     (Ext.mk₀ i.inv).comp ((Ext.mk₀ i.hom).comp z (zero_add p)) (zero_add p) = z := by
   rw [Ext.mk₀_comp_mk₀_assoc, i.inv_hom_id, Ext.mk₀_id_comp]
 
-variable [HasExt.{s} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{s})]
-  [HasExt.{s} (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{s})]
-  (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{s})
+variable [HasExt.{s} (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{s})]
+  [HasExt.{s} (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{s})]
+  (F : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{s})
 
 /-- **The leg-level no-weakening identity.** At `t := s` the comparison of this file at a single
 open neighbourhood is the library's `Stacks.Topology.cohomologyOfClosedMapComp`, conjugated by

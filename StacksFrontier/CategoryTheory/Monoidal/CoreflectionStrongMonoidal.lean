@@ -28,6 +28,7 @@ a functor of symmetric monoidal categories, its comparison maps being the ones t
 * `CategoryTheory.Adjunction.rightAdjointBraided`: `Q` as a braided monoidal functor.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
@@ -35,6 +36,7 @@ open CategoryTheory MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
 universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 section Monoidal
 
@@ -70,7 +72,7 @@ theorem isIso_rightAdjointLaxMonoidal_μ (X Y : D)
     letI := adj.rightAdjointLaxMonoidal
     IsIso (μ Q X Y) := by
   let := adj.rightAdjointLaxMonoidal
-  rw [adj.rightAdjointLaxMonoidal_μ_eq, Q.map_comp]
+  rw [(Adjunction.rightAdjointLaxMonoidal_μ_eq adj), Q.map_comp]
   infer_instance
 
 variable (h : ∀ X Y : D, IsIso (Q.map (adj.counit.app X ⊗ₘ adj.counit.app Y)))
@@ -82,14 +84,14 @@ the tensor products of counits. Its lax structure is
 @[instance_reducible]
 def rightAdjointMonoidal : Q.Monoidal :=
   letI := adj.rightAdjointLaxMonoidal
-  haveI := adj.isIso_rightAdjointLaxMonoidal_ε
-  haveI := fun X Y => adj.isIso_rightAdjointLaxMonoidal_μ X Y (h X Y)
+  haveI := (Adjunction.isIso_rightAdjointLaxMonoidal_ε adj)
+  haveI := fun X Y => (Adjunction.isIso_rightAdjointLaxMonoidal_μ adj X Y (h X Y))
   (Functor.CoreMonoidal.ofLaxMonoidal Q).toMonoidal
 
 /-- The lax structure underlying `CategoryTheory.Adjunction.rightAdjointMonoidal` is the one of
 the adjunction. -/
 theorem rightAdjointMonoidal_toLaxMonoidal :
-    (adj.rightAdjointMonoidal h).toLaxMonoidal = adj.rightAdjointLaxMonoidal :=
+    ((Adjunction.rightAdjointMonoidal adj h)).toLaxMonoidal = adj.rightAdjointLaxMonoidal :=
   rfl
 
 end Monoidal
@@ -108,7 +110,7 @@ theorem rightAdjointLaxMonoidal_braided (X Y : D) :
     letI := adj.rightAdjointLaxMonoidal
     μ Q X Y ≫ Q.map (β_ X Y).hom = (β_ (Q.obj X) (Q.obj Y)).hom ≫ μ Q Y X := by
   let := adj.rightAdjointLaxMonoidal
-  rw [adj.rightAdjointLaxMonoidal_μ_eq, adj.rightAdjointLaxMonoidal_μ_eq, Category.assoc,
+  rw [(Adjunction.rightAdjointLaxMonoidal_μ_eq adj), (Adjunction.rightAdjointLaxMonoidal_μ_eq adj), Category.assoc,
     ← Q.map_comp, ← adj.unit_naturality_assoc]
   rw [← Q.map_comp]
   congr 2
@@ -122,11 +124,12 @@ theorem rightAdjointLaxMonoidal_braided (X Y : D) :
 tensor products of counits. -/
 @[instance_reducible]
 def rightAdjointBraided : Q.Braided :=
-  letI := adj.rightAdjointMonoidal h
-  { braided := adj.rightAdjointLaxMonoidal_braided }
+  letI := (Adjunction.rightAdjointMonoidal adj h)
+  { braided := (Adjunction.rightAdjointLaxMonoidal_braided adj) }
 
 end Braided
 
 end CategoryTheory.Adjunction
 
 end
+end Stacks

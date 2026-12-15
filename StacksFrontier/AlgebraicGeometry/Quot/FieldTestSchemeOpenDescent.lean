@@ -53,15 +53,17 @@ union of the images of those opens, which are open because an étale morphism is
 * [Stacks Project, Tag 03BZ](https://stacks.math.columbia.edu/tag/03BZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -96,7 +98,7 @@ theorem subsingleton_points_yoneda_of_isFieldObject {U : BigFppfOver B S hS}
   have hinj : Function.Injective e.hom.base := by
     intro x y hxy
     have := congrArg e.inv.base hxy
-    simp only [← Scheme.Hom.comp_apply, e.hom_inv_id] at this
+    simp only [← AlgebraicGeometry.Scheme.Hom.comp_apply, e.hom_inv_id] at this
     exact this
   exact hinj (Subsingleton.elim _ _)
 
@@ -231,7 +233,7 @@ points, and every point of `|Y|` lies in the image of an affine étale chart. -/
 theorem exists_isOpen_forall_isFieldObject_iff (P : SchemesOver Y → Prop)
     (hP : ∀ {T₁ T₀ : SchemesOver Y}, (T₁ ⟶ T₀) → Stack.IsFieldObject B S hS T₁.left →
       Stack.IsFieldObject B S hS T₀.left → (P T₀ ↔ P T₁))
-    (hloc : ∀ {A : Type u} [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
+    (hloc : ∀ {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
       (gA : B.obj hA ⟶ B.obj hS) (φ : schemeSpace (specFppfOver B S hS hA gA) ⟶ Y),
       IsEtale B S hS φ.hom →
       ∃ Wc : Set (points B S hS (yoneda.obj (specFppfOver B S hS hA gA))), IsOpen Wc ∧
@@ -259,9 +261,9 @@ theorem exists_isOpen_forall_isFieldObject_iff (P : SchemesOver Y → Prop)
   obtain ⟨Z, b, hZ, hb, hz⟩ :=
     exists_affine_etale_chart_at_finite_points B S hS Y.obj Y.property (n := 1) (fun _ => x)
   obtain ⟨z, hzx⟩ := hz 0
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj Z) := hZ
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) := hZ
   let e := ((BigFppfOver.toScheme B S hS).obj Z).isoSpec
-  have hA : B.Contains (Spec (CommRingCat.of Γ((BigFppfOver.toScheme B S hS).obj Z, ⊤))) :=
+  have hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Γ((BigFppfOver.toScheme B S hS).obj Z, ⊤))) :=
     lt_of_le_of_lt (Scheme.size_le_of_mono_quasiCompact e.inv) Z.left.property
   let gA : B.obj hA ⟶ B.obj hS := ObjectProperty.homMk e.inv ≫ Z.hom
   let eV : specFppfOver B S hS hA gA ≅ Z :=
@@ -270,7 +272,7 @@ theorem exists_isOpen_forall_isFieldObject_iff (P : SchemesOver Y → Prop)
       rfl))
   let φ : schemeSpace (specFppfOver B S hS hA gA) ⟶ Y :=
     ObjectProperty.homMk (yoneda.map eV.hom ≫ b)
-  have hφ' : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hφ' : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ.hom := by
     have := isMultiplicative_presheaf_etale B S hS
     exact MorphismProperty.comp_mem _ _ _
@@ -304,7 +306,7 @@ subspace `W` of `Y` such that a test scheme `T₀` over `Y` with values in a fie
 theorem exists_openSubspace_forall_isFieldObject_iff (P : SchemesOver Y → Prop)
     (hP : ∀ {T₁ T₀ : SchemesOver Y}, (T₁ ⟶ T₀) → Stack.IsFieldObject B S hS T₁.left →
       Stack.IsFieldObject B S hS T₀.left → (P T₀ ↔ P T₁))
-    (hloc : ∀ {A : Type u} [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
+    (hloc : ∀ {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
       (gA : B.obj hA ⟶ B.obj hS) (φ : schemeSpace (specFppfOver B S hS hA gA) ⟶ Y),
       IsEtale B S hS φ.hom →
       ∃ Wc : Set (points B S hS (yoneda.obj (specFppfOver B S hS hA gA))), IsOpen Wc ∧
@@ -338,3 +340,4 @@ end Descent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

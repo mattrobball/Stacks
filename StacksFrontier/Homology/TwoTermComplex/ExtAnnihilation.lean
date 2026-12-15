@@ -37,7 +37,8 @@ source factors through the cone by Yoneda exactness, and a map from an object in
 * [The Stacks Project, Lemma 15.85.10 (0G9J)](https://stacks.math.columbia.edu/tag/0G9J)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 namespace TwoTermComplexExt
 
@@ -61,11 +62,11 @@ public theorem ext_one_annihilated_of_homology_iso_epi
     [IsIso ((DerivedCategory.homologyFunctor (ModuleCat.{v} R) 0).map α)]
     [Epi ((DerivedCategory.homologyFunctor (ModuleCat.{v} R) (-1)).map α)]
     (h : ∀ (N : ModuleCat.{v} R) (a : R), a ∈ I →
-      ∀ ξ : DerivedCategory.Ext K
+      ∀ ξ : CategoryTheory.DerivedCategory.Ext K
         ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) 1,
         a • ξ = 0) :
     ∀ (N : ModuleCat.{v} R) (a : R), a ∈ I →
-      ∀ ξ : DerivedCategory.Ext K'
+      ∀ ξ : CategoryTheory.DerivedCategory.Ext K'
         ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) 1,
         a • ξ = 0 := by
   obtain ⟨C, g, δ, hT⟩ := distinguished_cocone_triangle α
@@ -113,3 +114,4 @@ public theorem ext_one_annihilated_of_homology_iso_epi
   rw [hq0, comp_zero]
 
 end TwoTermComplexExt
+end Stacks

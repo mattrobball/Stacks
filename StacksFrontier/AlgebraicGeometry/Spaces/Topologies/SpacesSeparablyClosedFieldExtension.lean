@@ -57,16 +57,18 @@ The base change map `spacesEtaleDerivedBaseChange` and the derived adjunctions
 * [Stacks Project, Tag 0DDG](https://stacks.math.columbia.edu/tag/0DDG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry.Space
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite AlgebraicGeometry.Space
 open Stacks.Homology.DerivedSquare (derivedTwoSquare)
 
 universe u w
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S)
 
 attribute [local instance] HasDerivedCategory.standard smallEtaleAbelianInverseImage_additive
 
@@ -98,19 +100,19 @@ theorem spacesEtaleCohomologyRestrictionMap_bijective_iff_isBijectiveOnExt {X Y 
 section SeparablyClosed
 
 variable (k K : Type u) [Field k] [IsSepClosed k] [Field K] [IsSepClosed K] [Algebra k K]
-  (hk : T.fppfSite.Contains (Spec (.of k))) (hK : T.fppfSite.Contains (Spec (.of K)))
-  (s : Spec (.of k) ⟶ S)
+  (hk : T.fppfSite.Contains (AlgebraicGeometry.Spec (.of k))) (hK : T.fppfSite.Contains (AlgebraicGeometry.Spec (.of K)))
+  (s : AlgebraicGeometry.Spec (.of k) ⟶ S)
 
 /-- The morphism `h_{Spec K} ⟶ h_{Spec k}` of represented algebraic spaces induced by an
 extension of fields `K/k`, with `Spec k` over `S` by `s` and `Spec K` over `S` through it. -/
 abbrev fieldExtensionSpaceHom :
     yonedaSpace T.fppfSite S T.fppf_mem (BigFppfOver.mk T.fppfSite S T.fppf_mem hK
-        (Spec.map (CommRingCat.ofHom (algebraMap k K)) ≫ s)) ⟶
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)) ≫ s)) ⟶
       yonedaSpace T.fppfSite S T.fppf_mem (BigFppfOver.mk T.fppfSite S T.fppf_mem hk s) :=
   yonedaSpaceHom (BigFppfOver.homMk T.fppfSite S T.fppf_mem hk s
     (T := BigFppfOver.mk T.fppfSite S T.fppf_mem hK
-      (Spec.map (CommRingCat.ofHom (algebraMap k K)) ≫ s))
-    (Spec.map (CommRingCat.ofHom (algebraMap k K))) rfl)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)) ≫ s))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) rfl)
 
 /-- **Étale cohomology of a proper algebraic space does not change under an extension of
 separably closed ground fields**. Let `K/k` be an extension of separably closed fields and
@@ -128,7 +130,7 @@ theorem spacesEtaleCohomologyRestrictionMap_bijective_of_isSepClosed {X : T.Spac
     (hp : Space.IsProper T.fppfSite S T.fppf_mem p.hom)
     [HasExt.{w} (Sheaf (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem X) Ab.{u + 1})]
     [HasExt.{w} (Sheaf (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem
-      (pullback p (fieldExtensionSpaceHom T k K hk hK s))) Ab.{u + 1})]
+      (Limits.pullback p (fieldExtensionSpaceHom T k K hk hK s))) Ab.{u + 1})]
     (F : Sheaf (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem X) Ab.{u + 1})
     (hF : Stacks.Torsion.torsionSheafProperty
       (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem X) F) (q : ℕ) :
@@ -176,3 +178,4 @@ end SeparablyClosed
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

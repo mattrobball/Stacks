@@ -73,9 +73,11 @@ The passage between a ring homomorphism and the algebra structure it induces is 
 * [The Stacks Project, Definition 29.14.1 (01SR)](https://stacks.math.columbia.edu/tag/01SR)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace RingHom
+open scoped _root_.RingHom
 
 universe u v
 
@@ -86,7 +88,7 @@ attribute [local instance] HasDerivedCategory.standard
 /-- **The algebra content of Stacks 0681.** A composition of pseudo-coherent ring maps is
 pseudo-coherent. -/
 @[sga "6 III 1.14" "special case"]
-public theorem _root_.Algebra.PseudoCoherent.trans
+public theorem _root_.Stacks.Algebra.PseudoCoherent.trans
     {R A B : Type u} [CommRing R] [CommRing A] [CommRing B]
     [Algebra R A] [Algebra A B] [Algebra R B] [IsScalarTower R A B]
     (hRA : Algebra.PseudoCoherent R A) (hAB : Algebra.PseudoCoherent A B) :
@@ -101,7 +103,7 @@ public theorem _root_.Algebra.PseudoCoherent.trans
 
 /-- **The algebra content of Stacks 0683.** If two algebras over `R` are pseudo-coherent over
 `R`, then any `R`-algebra map between them is pseudo-coherent. -/
-public theorem _root_.Algebra.PseudoCoherent.of_restrictScalars
+public theorem _root_.Stacks.Algebra.PseudoCoherent.of_restrictScalars
     {R A B : Type u} [CommRing R] [CommRing A] [CommRing B]
     [Algebra R A] [Algebra A B] [Algebra R B] [IsScalarTower R A B]
     (hRA : Algebra.PseudoCoherent R A) (hRB : Algebra.PseudoCoherent R B) :
@@ -112,17 +114,17 @@ public theorem _root_.Algebra.PseudoCoherent.of_restrictScalars
     Algebra.pseudoCoherent_iff_exists_isModuleRelativelyPseudoCoherent.mp hRB
   have hcomp : (algebraMap A B).comp (algebraMap R A) = algebraMap R B := by
     ext r; exact (IsScalarTower.algebraMap_apply R A B r).symm
-  let : Algebra.FiniteType A B := finiteType_algebraMap.mp <|
-    FiniteType.of_comp_finiteType (f := algebraMap R A) (by
+  let : Algebra.FiniteType A B := RingHom.finiteType_algebraMap.mp <|
+    RingHom.FiniteType.of_comp_finiteType (f := algebraMap R A) (by
       rw [hcomp]
-      exact finiteType_algebraMap.mpr hRBft)
+      exact RingHom.finiteType_algebraMap.mpr hRBft)
   exact Algebra.pseudoCoherent_iff_isModuleRelativelyPseudoCoherent.mpr
     ((PseudoCoherence.relativelyPseudoCoherent_iff_of_comp (R := R) (A := A) (B := B) hRApc
       ((DerivedCategory.singleFunctor (ModuleCat.{u} B) 0).obj (ModuleCat.of B B)) 0).2.mpr hRBpc)
 
 /-- `RingHom.PseudoCoherent` is stable under composition. -/
 public theorem pseudoCoherent_stableUnderComposition :
-    StableUnderComposition @PseudoCoherent := by
+    RingHom.StableUnderComposition @PseudoCoherent := by
   intro R A B _ _ _ f g hf hg
   algebraize_only [f, g, g.comp f]
   exact hf.trans hg
@@ -132,7 +134,7 @@ public theorem pseudoCoherent_stableUnderComposition :
 /-- A localization away from an element is a pseudo-coherent ring map: the localization
 `Localization.Away r` is flat and of finite presentation, hence pseudo-coherent by Stacks 067J,
 and `S` is isomorphic to it as an `R`-algebra. -/
-public theorem _root_.Algebra.PseudoCoherent.of_isLocalizationAway {R : Type u} [CommRing R]
+public theorem _root_.Stacks.Algebra.PseudoCoherent.of_isLocalizationAway {R : Type u} [CommRing R]
     (S : Type v) [CommRing S] [Algebra R S] (r : R) [IsLocalization.Away r S] :
     Algebra.PseudoCoherent R S := by
   have : Algebra.FinitePresentation R (Localization.Away r) :=
@@ -142,7 +144,7 @@ public theorem _root_.Algebra.PseudoCoherent.of_isLocalizationAway {R : Type u} 
 
 /-- An isomorphism of rings is a pseudo-coherent ring map: `R` is pseudo-coherent over itself by
 Stacks 067J, and `e` is an isomorphism of `R`-algebras. -/
-public theorem _root_.Algebra.PseudoCoherent.of_ringEquiv {R : Type u} {S : Type v} [CommRing R]
+public theorem _root_.Stacks.Algebra.PseudoCoherent.of_ringEquiv {R : Type u} {S : Type v} [CommRing R]
     [CommRing S] (e : R ≃+* S) : @Algebra.PseudoCoherent R S _ _ e.toRingHom.toAlgebra := by
   algebraize [e.toRingHom]
   exact (Algebra.PseudoCoherent.of_flat_of_finitePresentation R R).equiv
@@ -150,14 +152,14 @@ public theorem _root_.Algebra.PseudoCoherent.of_ringEquiv {R : Type u} {S : Type
 
 /-- `RingHom.PseudoCoherent` holds for every localization away from an element. -/
 public theorem pseudoCoherent_holdsForLocalizationAway :
-    HoldsForLocalizationAway @PseudoCoherent := by
+    RingHom.HoldsForLocalizationAway @PseudoCoherent := by
   intro R S _ _ _ r _
   exact pseudoCoherent_algebraMap.mpr (Algebra.PseudoCoherent.of_isLocalizationAway S r)
 
 /-- `RingHom.PseudoCoherent` is stable under composition with a localization away from an
 element, on the source and on the target. -/
 public theorem pseudoCoherent_stableUnderCompositionWithLocalizationAway :
-    StableUnderCompositionWithLocalizationAway @PseudoCoherent :=
+    RingHom.StableUnderCompositionWithLocalizationAway @PseudoCoherent :=
   pseudoCoherent_stableUnderComposition.stableUnderCompositionWithLocalizationAway
     pseudoCoherent_holdsForLocalizationAway
 
@@ -187,7 +189,7 @@ private noncomputable def localizationAwaySingleIso {A : Type u} [CommRing A] (r
   letI : F.Additive := extendScalars_additive.{u, u} _
   letI : PreservesFiniteLimits F :=
     extendScalars_preservesFiniteLimits_of_flat'.{u, u} _
-      (flat_algebraMap_iff.mpr (IsLocalization.flat (Localization.Away r) (Submonoid.powers r)))
+      (RingHom.flat_algebraMap_iff.mpr (IsLocalization.flat (Localization.Away r) (Submonoid.powers r)))
   exact (F.mapDerivedCategorySingleFunctor 0).app (ModuleCat.of A A) ≪≫
     (DerivedCategory.singleFunctor (ModuleCat.{u} (Localization.Away r)) 0).mapIso
       (extendScalarsRingIso (algebraMap A (Localization.Away r)))
@@ -196,7 +198,7 @@ private noncomputable def localizationAwaySingleIso {A : Type u} [CommRing A] (r
 ring maps.** If finitely many elements generate the unit ideal of `C` and each localization of
 `C` away from one of them is pseudo-coherent over `R`, then `C` is pseudo-coherent over `R`.
 This is Stacks 067E applied to `C` as a module over itself. -/
-public theorem _root_.Algebra.PseudoCoherent.of_span_eq_top_target
+public theorem _root_.Stacks.Algebra.PseudoCoherent.of_span_eq_top_target
     {R C : Type u} [CommRing R] [CommRing C] [Algebra R C]
     {ι : Type u} [_root_.Finite ι] (s : ι → C) (hs : Ideal.span (Set.range s) = ⊤)
     (hlocal : ∀ i, Algebra.PseudoCoherent R (Localization.Away (s i))) :
@@ -219,8 +221,8 @@ public theorem _root_.Algebra.PseudoCoherent.of_span_eq_top_target
 
 /-- `RingHom.PseudoCoherent` descends along a cover of the target by standard opens. -/
 public theorem pseudoCoherent_ofLocalizationSpanTarget :
-    OfLocalizationSpanTarget @PseudoCoherent := by
-  rw [ofLocalizationSpanTarget_iff_finite]
+    RingHom.OfLocalizationSpanTarget @PseudoCoherent := by
+  rw [RingHom.ofLocalizationSpanTarget_iff_finite]
   intro R S _ _ f s hs hlocal
   let : Algebra R S := f.toAlgebra
   refine pseudoCoherent_algebraMap.mpr
@@ -248,7 +250,7 @@ public noncomputable def localizationAwayIsoDerivedExtensionScalars
   letI : F.Additive := extendScalars_additive.{u, u} _
   letI : PreservesFiniteLimits F :=
     extendScalars_preservesFiniteLimits_of_flat'.{u, u} _
-      (flat_algebraMap_iff.mpr (IsLocalization.flat (Localization.Away r) (Submonoid.powers r)))
+      (RingHom.flat_algebraMap_iff.mpr (IsLocalization.flat (Localization.Away r) (Submonoid.powers r)))
   letI : PreservesColimitsOfSize.{u, u} F :=
     (ModuleCat.extendRestrictScalarsAdj.{u, u, u}
       (algebraMap A (Localization.Away r))).leftAdjoint_preservesColimits
@@ -288,7 +290,7 @@ private lemma relativelyPseudoCoherent_localizationAway_target
 
 /-- The canonical model of the localization of a pseudo-coherent ring map away from an element
 of the source is pseudo-coherent. -/
-private lemma _root_.Algebra.PseudoCoherent.awayMap
+private lemma _root_.Stacks.Algebra.PseudoCoherent.awayMap
     {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S) (r : R)
     (h : @Algebra.PseudoCoherent R S _ _ f.toAlgebra) :
     @Algebra.PseudoCoherent (Localization.Away r) (Localization.Away (f r)) _ _
@@ -303,10 +305,10 @@ private lemma _root_.Algebra.PseudoCoherent.awayMap
   have hmap : (Localization.awayMap f r).comp (algebraMap R Rr) = (algebraMap S Sr).comp f := by
     change (IsLocalization.map Sr f hy).comp (algebraMap R Rr) = _
     exact IsLocalization.map_comp (Q := Sr) hy
-  have hfmap : algebraMap R S = f := algebraMap_toAlgebra f
+  have hfmap : algebraMap R S = f := RingHom.algebraMap_toAlgebra f
   let : IsScalarTower R Rr Sr := IsScalarTower.of_algebraMap_eq' (by
     rw [IsScalarTower.algebraMap_eq R S Sr, hfmap, ← hmap]
-    simp [algebraMap_toAlgebra])
+    simp [RingHom.algebraMap_toAlgebra])
   let : Algebra.FiniteType S Sr :=
     IsLocalization.finiteType_of_monoid_fg (Submonoid.powers (f r)) Sr
   let : Algebra.FiniteType R Sr :=
@@ -322,7 +324,7 @@ private lemma _root_.Algebra.PseudoCoherent.awayMap
 /-- `RingHom.PseudoCoherent` is preserved by localization away from an element of the
 source. -/
 public theorem pseudoCoherent_localizationAwayPreserves :
-    LocalizationAwayPreserves @PseudoCoherent := by
+    RingHom.LocalizationAwayPreserves @PseudoCoherent := by
   intro R S _ _ f r R' S' _ _ _ _ _ _ hf
   let : Algebra R S := f.toAlgebra
   let Rr := Localization.Away r
@@ -364,7 +366,7 @@ public theorem pseudoCoherent_localizationAwayPreserves :
       _ = eS.toRingEquiv.symm.toRingHom.comp
             ((Localization.awayMap f r).comp
               (eR.toRingEquiv.toRingHom.comp (algebraMap R R'))) := by
-          rw [hRcomm, hcancomp, ← comp_assoc, hScomm]
+          rw [hRcomm, hcancomp, ← RingHom.comp_assoc, hScomm]
   change @Algebra.PseudoCoherent R' S' _ _ (IsLocalization.Away.map R' S' f r).toAlgebra
   rw [congrArg (fun g : R' →+* S' ↦ g.toAlgebra) hmap]
   exact hcomp'
@@ -372,7 +374,7 @@ public theorem pseudoCoherent_localizationAwayPreserves :
 /-! ### Locality -/
 
 /-- `RingHom.PseudoCoherent` descends along a cover of the source by standard opens. -/
-public theorem pseudoCoherent_ofLocalizationSpan : OfLocalizationSpan @PseudoCoherent :=
+public theorem pseudoCoherent_ofLocalizationSpan : RingHom.OfLocalizationSpan @PseudoCoherent :=
   pseudoCoherent_ofLocalizationSpanTarget.ofLocalizationSpan
     pseudoCoherent_stableUnderCompositionWithLocalizationAway.left
 
@@ -381,9 +383,10 @@ Pseudo-coherence of ring maps is a local property: it is preserved by localizati
 element of the source, it descends along a cover of the source or of the target by standard
 opens, and it is stable under composition with a localization of the target away from an
 element. -/
-public theorem pseudoCoherent_isLocal : PropertyIsLocal @PseudoCoherent :=
+public theorem pseudoCoherent_isLocal : RingHom.PropertyIsLocal @PseudoCoherent :=
   ⟨pseudoCoherent_localizationAwayPreserves, pseudoCoherent_ofLocalizationSpanTarget,
     pseudoCoherent_ofLocalizationSpan,
     pseudoCoherent_stableUnderCompositionWithLocalizationAway.right⟩
 
 end RingHom
+end Stacks

@@ -37,8 +37,8 @@ bounded fibre dimension.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -93,9 +93,9 @@ theorem isZero_rightDerived_etaleModuleDirectImage_of_abelian (Λ : Type r) [Com
     change n • (F.obj.map f.op x : F.obj.obj (Opposite.op V)) = 0
     rw [← Nat.cast_smul_eq_nsmul Λ, ← mul_one (n : Λ), hn1, zero_smul]
   have hac : ∀ I : EtaleModules.{u, r} Λ S, Injective I →
-      (etaleAbelianDirectImage.{u, r} p).rightAcyclic
-        ((etaleModuleForgetToAbelian.{u, r} Λ S).obj I) := fun I _ ↦
-    (rightAcyclic_iff_isZero_rightDerived _ _).2 fun k hk ↦
+      (CategoryTheory.Functor.rightAcyclic (etaleAbelianDirectImage.{u, r} p)
+        ((etaleModuleForgetToAbelian.{u, r} Λ S).obj I)) := fun I _ ↦
+    (CategoryTheory.rightAcyclic_iff_isZero_rightDerived _ _).2 fun k hk ↦
       isZero_rightDerived_etaleAbelianDirectImage_forgetToAbelian_of_injective Λ p I k hk
   have e₁ := ((Stacks.Cohomology.AcyclicCollapse.rightDerivedCompIsoOfAcyclic
     (etaleModuleForgetToAbelian.{u, r} Λ S) (etaleAbelianDirectImage.{u, r} p) hac q).app F)

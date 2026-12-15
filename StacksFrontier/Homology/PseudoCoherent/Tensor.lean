@@ -53,7 +53,8 @@ that uses it; at `v := u` its tensor product is Mathlib's.
 * [Stacks Project, Tag 0DJE](https://stacks.math.columbia.edu/tag/0DJE)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
   CategoryTheory.Pretriangulated
 
 open scoped ZeroObject
@@ -178,7 +179,7 @@ their termwise tensor product, transported along representatives. This is verbat
 private abbrev KFlatPairComparison : Prop :=
   ∀ (K L : DerivedCategory (ModuleCat.{max u v} R))
     (P Y : CochainComplex (ModuleCat.{max u v} R) ℤ),
-    (K ≅ DerivedCategory.Q.obj P) → (L ≅ DerivedCategory.Q.obj Y) → P.KFlat → Y.KFlat →
+    (K ≅ DerivedCategory.Q.obj P) → (L ≅ DerivedCategory.Q.obj Y) → (Stacks.CochainComplex.KFlat P) → (Stacks.CochainComplex.KFlat Y) →
     Nonempty ((derivedTensor L).obj K ≅
       DerivedCategory.Q.obj (HomologicalComplex.tensorObj P Y))
 
@@ -215,7 +216,7 @@ private lemma pseudoCoherent_tensor (cert : KFlatPairComparison derivedTensor)
   have := ha
   have := hb
   have kflat (X : CochainComplex (ModuleCat.{max u v} R) ℤ) (c : ℤ) [X.IsStrictlyLE c]
-      (hX : IsBoundedAboveFiniteFree X) : X.KFlat := by
+      (hX : IsBoundedAboveFiniteFree X) : (Stacks.CochainComplex.KFlat X) := by
     have : ∀ i : ℤ, Module.Flat R (X.X i) := fun i => by
       have := (hX.finiteFree i).2
       infer_instance
@@ -448,7 +449,7 @@ complexes certifies the family `L ↦ - ⊗ᴸ L` it induces. -/
 private lemma kFlatPairComparison_of_bifunctor
     (derivedTensor : DerivedCategory (ModuleCat.{max u v} R) ⥤
       DerivedCategory (ModuleCat.{max u v} R) ⥤ DerivedCategory (ModuleCat.{max u v} R))
-    (cert : ∀ P Y : CochainComplex (ModuleCat.{max u v} R) ℤ, P.KFlat → Y.KFlat →
+    (cert : ∀ P Y : CochainComplex (ModuleCat.{max u v} R) ℤ, (Stacks.CochainComplex.KFlat P) → (Stacks.CochainComplex.KFlat Y) →
       ((derivedTensor.obj (DerivedCategory.Q.obj P)).obj (DerivedCategory.Q.obj Y) ≅
         DerivedCategory.Q.obj (HomologicalComplex.tensorObj P Y))) :
     KFlatPairComparison (fun M => derivedTensor.flip.obj M) := by
@@ -460,7 +461,7 @@ private lemma kFlatPairComparison_of_bifunctor
 resolution is certified. -/
 private lemma kFlatPairComparison_of_resolutionComparison
     (hcomp : ∀ (M : DerivedCategory (ModuleCat.{max u v} R))
-      (P Y : CochainComplex (ModuleCat.{max u v} R) ℤ) (f : Y ⟶ P), QuasiIso f → Y.KFlat →
+      (P Y : CochainComplex (ModuleCat.{max u v} R) ℤ) (f : Y ⟶ P), QuasiIso f → (Stacks.CochainComplex.KFlat Y) →
       ((DerivedCategory.Qh (C := ModuleCat.{max u v} R)).obj
         ((HomotopyCategory.quotient (ModuleCat.{max u v} R) (ComplexShape.up ℤ)).obj P) ≅ M) →
       Nonempty (DerivedCategory.Qh ⋙ derivedTensor M ≅ Tright Y ⋙ DerivedCategory.Qh)) :
@@ -517,7 +518,7 @@ public theorem pseudoCoherent_derivedTensorProduct
       DerivedCategory (ModuleCat.{u} R) ⥤ DerivedCategory (ModuleCat.{u} R))
     [∀ M : DerivedCategory (ModuleCat.{u} R), (derivedTensor.flip.obj M).CommShift ℤ]
     [∀ M : DerivedCategory (ModuleCat.{u} R), (derivedTensor.flip.obj M).IsTriangulated]
-    (cert : ∀ Y : CochainComplex (ModuleCat.{u} R) ℤ, Y.KFlat →
+    (cert : ∀ Y : CochainComplex (ModuleCat.{u} R) ℤ, (Stacks.CochainComplex.KFlat Y) →
       (DerivedCategory.Q ⋙ derivedTensor.flip.obj (DerivedCategory.Q.obj Y) ≅
         MonoidalCategory.tensorRight Y ⋙ DerivedCategory.Q))
     (K L : DerivedCategory (ModuleCat.{u} R)) :
@@ -558,3 +559,4 @@ public theorem pseudoCoherent_canonicalDerivedTensorProduct
       (CochainComplex.DerivedTensor.canonicalDerivedTensorProduct R).comparison) K L
 
 end StacksDraft.PseudoCoherence
+end Stacks

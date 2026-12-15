@@ -52,9 +52,10 @@ such properties of it.
 * [Stacks Project, Tag 07S6](https://stacks.math.columbia.edu/tag/07S6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Groupoids Stacks.Morphisms
 
 universe u
@@ -119,7 +120,7 @@ theorem exists_affineQuotient_of_isInvariantOpen (G : GroupoidScheme S)
     (g : Over.mk (V.ι ≫ G.objects.hom) ⟶ G.objects) (hg : g.left = V.ι) :
     ∃ (A : Type u) (_ : CommRing A) (q : Spec (.of A) ⟶ S)
       (π : (restrict G g).groupoid.objects ⟶ Over.mk q),
-      (Spec (CommRingCat.of A)).size ≤ V.toScheme.size ∧
+      (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A))) ≤ (AlgebraicGeometry.Scheme.size V.toScheme) ∧
         IsFiniteLocallyFree π.left ∧ Surjective π.left ∧
         IsPullback (restrict G g).groupoid.target (restrict G g).groupoid.source π π := by
   have hoL : (restrict G g).groupoid.objects.left = V.toScheme :=
@@ -266,3 +267,4 @@ theorem isPullback_restrictionArrowsToArrows_of_isInvariantSet (G : GroupoidSche
 end AlgebraicGeometry.GroupoidScheme
 
 end
+end Stacks

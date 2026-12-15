@@ -347,11 +347,11 @@ the hypothesis fails at `Q = ℤ/3ℤ` and so does the conclusion.
 @[expose] public section
 
 /-- A ring is its own localization at the trivial submonoid. -/
-private instance isLocalization_bot (A : Type*) [CommRing A] : IsLocalization (⊥ : Submonoid A) A :=
+private instance _root_.Stacks.isLocalization_bot (A : Type*) [CommRing A] : IsLocalization (⊥ : Submonoid A) A :=
   IsLocalization.self bot_le
 
 /-- Localizing at the trivial submonoid is the identity. -/
-private instance isLocalizedModule_bot_id (A : Type*) [CommRing A] (P : Type*) [AddCommGroup P]
+private instance _root_.Stacks.isLocalizedModule_bot_id (A : Type*) [CommRing A] (P : Type*) [AddCommGroup P]
     [Module A P] : IsLocalizedModule (⊥ : Submonoid A) (LinearMap.id : P →ₗ[A] P) :=
   isLocalizedModule_id _ _ A
 
@@ -369,7 +369,7 @@ other and each is stated separately, over its own data alone, as
 `LinearMap.rTensor_injective_iff_extendScalarsOfIsLocalization`; those are the forms to cite. -/
 @[stacks 05CM "Items (1) and (2) together, for one test module `Q`; the source's form is the
 closure over `Q`."]
-public theorem IsLocalizedModule.rTensor_injective_of_rTensor_injective_and_iff_extendScalars
+public theorem _root_.Stacks.IsLocalizedModule.rTensor_injective_of_rTensor_injective_and_iff_extendScalars
     {A B : Type*} [CommRing A] [CommRing B] [Algebra A B] (S : Submonoid A) (S' : Submonoid B)
     (Aₛ : Type*) [CommRing Aₛ] [Algebra A Aₛ] [IsLocalization S Aₛ] {M M' N N' Q Qₛ : Type*}
     [AddCommGroup M] [Module A M] [Module B M] [IsScalarTower A B M]
@@ -400,7 +400,7 @@ localization at `S'`. Composed with
 injectivity of the localization as a map of `S⁻¹A`-modules as well, for any `S ⊆ A` with
 `φ(S) ⊆ S'`. -/
 @[stacks 05CM "Item (1), for one test module `Q`; the source's form is the closure over `Q`."]
-public theorem IsLocalizedModule.rTensor_injective_of_rTensor_injective
+public theorem _root_.Stacks.IsLocalizedModule.rTensor_injective_of_rTensor_injective
     {A B : Type*} [CommRing A] [CommRing B] [Algebra A B] (S' : Submonoid B)
     {M M' N N' : Type*}
     [AddCommGroup M] [Module A M] [Module B M] [IsScalarTower A B M]
@@ -411,7 +411,7 @@ public theorem IsLocalizedModule.rTensor_injective_of_rTensor_injective
     (f : M →ₗ[B] M') (fₛ : N →ₗ[B] N') (hf : fₛ ∘ₗ g = g' ∘ₗ f) (Q : Type*) [AddCommGroup Q]
     [Module A Q] (h : Function.Injective ((f.restrictScalars A).rTensor Q)) :
     Function.Injective ((fₛ.restrictScalars A).rTensor Q) :=
-  (IsLocalizedModule.rTensor_injective_of_rTensor_injective_and_iff_extendScalars
+  (Stacks.IsLocalizedModule.rTensor_injective_of_rTensor_injective_and_iff_extendScalars
     ⊥ S' A g g' .id f fₛ hf).1 h
 
 /-- **Stacks 05CM, item (2).** Let `S ⊆ A` be a multiplicative subset, let `fₛ : N → N'` be a map
@@ -425,7 +425,7 @@ same condition. -/
 @[stacks 05CM "Item (2), for one test module `Q` and one localization `S⁻¹Q` of it; stated for an
 `A`-linear map between `S⁻¹A`-modules, of which the source's `B`-linear map between
 `(S')⁻¹B`-modules is a case."]
-public theorem LinearMap.rTensor_injective_iff_extendScalarsOfIsLocalization
+public theorem _root_.Stacks.LinearMap.rTensor_injective_iff_extendScalarsOfIsLocalization
     {A : Type*} [CommRing A] (S : Submonoid A) (Aₛ : Type*) [CommRing Aₛ] [Algebra A Aₛ]
     [IsLocalization S Aₛ] {N N' Q Qₛ : Type*}
     [AddCommGroup N] [Module A N] [Module Aₛ N] [IsScalarTower A Aₛ N]
@@ -434,7 +434,7 @@ public theorem LinearMap.rTensor_injective_iff_extendScalarsOfIsLocalization
     [IsScalarTower A Aₛ Qₛ] (q : Q →ₗ[A] Qₛ) [IsLocalizedModule S q] (fₛ : N →ₗ[A] N') :
     Function.Injective (fₛ.rTensor Q) ↔
       Function.Injective ((LinearMap.extendScalarsOfIsLocalization S Aₛ fₛ).rTensor Qₛ) :=
-  (IsLocalizedModule.rTensor_injective_of_rTensor_injective_and_iff_extendScalars
+  (Stacks.IsLocalizedModule.rTensor_injective_of_rTensor_injective_and_iff_extendScalars
     S ⊥ Aₛ .id .id q fₛ fₛ rfl).2
 
 end

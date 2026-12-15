@@ -58,13 +58,15 @@ coefficient and site universes are independent there.
 * [Stacks Project, Tag 095P](https://stacks.math.columbia.edu/tag/095P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Subobject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Subobject
 
 universe u w r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Presheaves of sets on the small étale site of a scheme admit a sheafification: the site is
 essentially small, and on a small site sheafification exists. -/
@@ -82,14 +84,14 @@ and that chains of constructible sheaves of sets with constructible colimit are 
 constant (`hess`, Stacks 095P), a constructible sheaf of sets is a Noetherian object. Both inputs
 are supplied in `AlgebraicGeometry.isNoetherianObject_of_isConstructibleSetSheaf'`. -/
 public theorem isNoetherianObject_of_isConstructibleSetSheaf
-    (B : BigEtaleSite.{u}) (X : B.Scheme) [IsNoetherian X.obj]
+    (B : BigEtaleSite.{u}) (X : B.Scheme) [AlgebraicGeometry.IsNoetherian X.obj]
     (hsub : ∀ {G H : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1))}
       (i : G ⟶ H), Mono i → IsConstructibleSetSheaf B X H → IsConstructibleSetSheaf B X G)
     (hess : ∀ (M : ℕ ⥤ Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1)))
       (c : Cocone M), IsColimit c →
       (∀ n, IsConstructibleSetSheaf B X (M.obj n)) → IsConstructibleSetSheaf B X c.pt →
       ∃ (n : ℕ) (r : c.pt ⟶ M.obj n),
-        EssentiallyConstantInd.IsEssentiallyConstantWith M c n r)
+        CategoryTheory.EssentiallyConstantInd.IsEssentiallyConstantWith M c n r)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1)))
     (hF : IsConstructibleSetSheaf B X F) :
     IsNoetherianObject F := by
@@ -104,7 +106,7 @@ scheme, given Stacks 09BH (`hsub`) and Stacks 095P (`hess`) for abelian sheaves,
 abelian sheaf is a Noetherian object. Both inputs are supplied in
 `AlgebraicGeometry.isNoetherianObject_of_isConstructibleAbelianSheaf'`. -/
 public theorem isNoetherianObject_of_isConstructibleAbelianSheaf
-    (B : BigEtaleSite.{u}) (X : B.Scheme) [IsNoetherian X.obj]
+    (B : BigEtaleSite.{u}) (X : B.Scheme) [AlgebraicGeometry.IsNoetherian X.obj]
     [∀ (S T : B.Scheme) (f : T ⟶ S),
       ((smallEtaleBaseChange B f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
         (SmallEtale.topology B S.obj S.property)
@@ -119,7 +121,7 @@ public theorem isNoetherianObject_of_isConstructibleAbelianSheaf
       (∀ n, IsConstructibleAbelianSheaf B X (M.obj n)) →
       IsConstructibleAbelianSheaf B X c.pt →
       ∃ (n : ℕ) (r : c.pt ⟶ M.obj n),
-        EssentiallyConstantInd.IsEssentiallyConstantWith M c n r)
+        CategoryTheory.EssentiallyConstantInd.IsEssentiallyConstantWith M c n r)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
     (hF : IsConstructibleAbelianSheaf B X F) :
     IsNoetherianObject F := by
@@ -133,7 +135,7 @@ and over a Noetherian coefficient ring, given Stacks 09BH (`hsub`) and Stacks 09
 sheaves of modules, a constructible sheaf of modules is a Noetherian object. Both inputs are
 supplied in `AlgebraicGeometry.isNoetherianObject_of_isConstructibleModuleSheaf'`. -/
 public theorem isNoetherianObject_of_isConstructibleModuleSheaf
-    (B : BigEtaleSite.{u}) (X : B.Scheme) [IsNoetherian X.obj]
+    (B : BigEtaleSite.{u}) (X : B.Scheme) [AlgebraicGeometry.IsNoetherian X.obj]
     (R : Type r) [CommRing R] [IsNoetherianRing R]
     [∀ (S T : B.Scheme) (f : T ⟶ S),
       ((smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{w} R)
@@ -150,7 +152,7 @@ public theorem isNoetherianObject_of_isConstructibleModuleSheaf
       (∀ n, IsConstructibleModuleSheaf B X R (M.obj n)) →
       IsConstructibleModuleSheaf B X R c.pt →
       ∃ (n : ℕ) (r : c.pt ⟶ M.obj n),
-        EssentiallyConstantInd.IsEssentiallyConstantWith M c n r)
+        CategoryTheory.EssentiallyConstantInd.IsEssentiallyConstantWith M c n r)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} R))
     (hF : IsConstructibleModuleSheaf B X R F) :
     IsNoetherianObject F := by
@@ -165,3 +167,4 @@ public theorem isNoetherianObject_of_isConstructibleModuleSheaf
 end AlgebraicGeometry
 
 end
+end Stacks

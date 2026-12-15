@@ -283,8 +283,8 @@ private lemma isSMulRegular_self_iff (f : R) :
 /-- A one-term sequence `[f]` is `R`-regular exactly when `f` is a nonzerodivisor generating a
 proper ideal, the latter being the requirement `R/fR ≠ 0`. -/
 private lemma isRegular_singleton_iff (f : R) :
-    IsRegular R [f] ↔ (f ∈ nonZeroDivisors R ∧ Ideal.span {f} ≠ (⊤ : Ideal R)) := by
-  rw [isRegular_iff, isWeaklyRegular_cons_iff, isSMulRegular_self_iff,
+    RingTheory.Sequence.IsRegular R [f] ↔ (f ∈ nonZeroDivisors R ∧ Ideal.span {f} ≠ (⊤ : Ideal R)) := by
+  rw [RingTheory.Sequence.isRegular_iff, isWeaklyRegular_cons_iff, isSMulRegular_self_iff,
     show Ideal.ofList [f] = Ideal.span {f} from by simp [Ideal.ofList],
     Ideal.smul_top_eq_self, ne_comm]
   simp only [and_true, IsWeaklyRegular.nil R (QuotSMulTop f R)]
@@ -300,22 +300,22 @@ lemma one_le_depth_self_iff (I : Ideal R) :
   · refine ⟨fun hd => Or.inr ?_, ?_⟩
     · by_contra hc
       push Not at hc
-      have hzero : (⨆ rs ∈ {rs : List R | (∀ r ∈ rs, r ∈ I) ∧ IsRegular R rs},
+      have hzero : (⨆ rs ∈ {rs : List R | (∀ r ∈ rs, r ∈ I) ∧ RingTheory.Sequence.IsRegular R rs},
           ((rs.length : ℕ) : ℕ∞)) ≤ 0 := by
         refine iSup₂_le ?_
         rintro (_ | ⟨f, t⟩) ⟨hmem, hreg⟩
         · simp
         · exact absurd (hmem f (by simp)) (hc f
             ((isSMulRegular_self_iff f).mp
-              ((isWeaklyRegular_cons_iff R f t).mp ((isRegular_iff R _).mp hreg).1).1))
+              ((isWeaklyRegular_cons_iff R f t).mp ((RingTheory.Sequence.isRegular_iff R _).mp hreg).1).1))
       exact absurd (hd.trans hzero) (by simp)
     · rintro (rfl | ⟨f, hf, hfI⟩)
       · exact absurd rfl h
-      · have hreg : IsRegular R [f] := (isRegular_singleton_iff f).mpr
+      · have hreg : RingTheory.Sequence.IsRegular R [f] := (isRegular_singleton_iff f).mpr
           ⟨hf, fun hc => h (top_le_iff.mp (hc ▸ Ideal.span_le.mpr (by simpa using hfI)))⟩
         calc (1 : ℕ∞) = ((([f] : List R).length : ℕ) : ℕ∞) := by simp
         _ ≤ _ := le_biSup (fun rs : List R => ((rs.length : ℕ) : ℕ∞))
-              (show [f] ∈ {rs : List R | (∀ r ∈ rs, r ∈ I) ∧ IsRegular R rs} from
+              (show [f] ∈ {rs : List R | (∀ r ∈ rs, r ∈ I) ∧ RingTheory.Sequence.IsRegular R rs} from
                 ⟨by simpa using hfI, hreg⟩)
 
 /-- Depth along the unit ideal is `∞`: the unit ideal already generates the whole module, so no
@@ -336,7 +336,7 @@ lemma depth_mono_ideal {I J : Ideal R} (hIJ : I ≤ J)
   · exact le_top
   · refine iSup₂_le fun rs hrs => ?_
     exact le_biSup (fun rs : List R => ((rs.length : ℕ) : ℕ∞))
-      (show rs ∈ {rs : List R | (∀ r ∈ rs, r ∈ J) ∧ IsRegular M rs} from
+      (show rs ∈ {rs : List R | (∀ r ∈ rs, r ∈ J) ∧ RingTheory.Sequence.IsRegular M rs} from
         ⟨fun r hr => hIJ (hrs.1 r hr), hrs.2⟩)
 
 /-- A module whose whole submodule is not produced by acting with `I` is nonzero. -/
@@ -356,7 +356,7 @@ supremum would be at most `c - 1`). -/
 lemma exists_length_ge_of_le_depth {I : Ideal R} {M : Type*} [AddCommGroup M]
     [Module R M] (hI : I • (⊤ : Submodule R M) ≠ ⊤) {c : ℕ}
     (hc : (c : ℕ∞) ≤ Module.depth R I M) :
-    ∃ rs : List R, (∀ r ∈ rs, r ∈ I) ∧ IsRegular M rs ∧ c ≤ rs.length := by
+    ∃ rs : List R, (∀ r ∈ rs, r ∈ I) ∧ RingTheory.Sequence.IsRegular M rs ∧ c ≤ rs.length := by
   classical
   have := nontrivial_of_smul_top_ne_top hI
   rw [Module.depth, ite_eq_right_of_eq_false _ _ (eq_false hI)] at hc
@@ -366,7 +366,7 @@ lemma exists_length_ge_of_le_depth {I : Ideal R} {M : Type*} [AddCommGroup M]
     rcases Nat.eq_zero_or_pos c with h | h
     · exact absurd (hn [] (by simp) (IsRegular.nil R M)) (by simp [h])
     · exact h
-  have hle : (⨆ rs ∈ {rs : List R | (∀ r ∈ rs, r ∈ I) ∧ IsRegular M rs},
+  have hle : (⨆ rs ∈ {rs : List R | (∀ r ∈ rs, r ∈ I) ∧ RingTheory.Sequence.IsRegular M rs},
       ((rs.length : ℕ) : ℕ∞)) ≤ ((c - 1 : ℕ) : ℕ∞) := by
     refine iSup₂_le fun rs hrs => ?_
     exact Nat.cast_le.mpr (by have := hn rs hrs.1 hrs.2; omega)
@@ -377,9 +377,9 @@ sequence with terms in `I` gives an `R`-regular sequence one longer with terms i
 length-`c` regular sequence over `R/xR` produces the bound `c + 1 ≤ depth_I(R)`. -/
 private lemma succ_le_depth_of_isRegular_quotSMulTop {I : Ideal R} {x : R} (hxI : x ∈ I)
     (hx : x ∈ nonZeroDivisors R) {rs : List R} (hrsI : ∀ r ∈ rs, r ∈ I)
-    (hrs : IsRegular (QuotSMulTop x R) rs) :
+    (hrs : RingTheory.Sequence.IsRegular (QuotSMulTop x R) rs) :
     ((rs.length + 1 : ℕ) : ℕ∞) ≤ Module.depth R I R := by
-  have hcons : IsRegular R (x :: rs) :=
+  have hcons : RingTheory.Sequence.IsRegular R (x :: rs) :=
     (isRegular_cons_iff R x rs).mpr ⟨(isSMulRegular_self_iff x).mpr hx, hrs⟩
   simpa [Nat.add_comm] using Module.le_depth_of_isRegular (I := I) (M := R)
     (List.forall_mem_cons.mpr ⟨hxI, hrsI⟩) hcons
@@ -461,7 +461,7 @@ lemma succ_le_depth_of_isRegular_quotient [IsNoetherianRing R] [IsLocalRing R]
     {I : Ideal R} {x : R} (hxI : x ∈ I) (hx : x ∈ nonZeroDivisors R) (hI : I ≠ ⊤)
     {rs : List (R ⧸ Ideal.span {x})}
     (hrsI : ∀ r ∈ rs, r ∈ I.map (Ideal.Quotient.mk (Ideal.span {x})))
-    (hrs : IsRegular (R ⧸ Ideal.span {x}) rs) :
+    (hrs : RingTheory.Sequence.IsRegular (R ⧸ Ideal.span {x}) rs) :
     ((rs.length + 1 : ℕ) : ℕ∞) ≤ Module.depth R I R := by
   classical
   have hIm : I ≤ IsLocalRing.maximalIdeal R := IsLocalRing.le_maximalIdeal hI
@@ -490,7 +490,7 @@ lemma succ_le_depth_of_isRegular_quotient [IsNoetherianRing R] [IsLocalRing R]
     rw [show (algebraMap R (R ⧸ Ideal.span {x}) : R → R ⧸ Ideal.span {x})
       = Ideal.Quotient.mk (Ideal.span {x}) from rfl, hgmap]
     exact hrs.toIsWeaklyRegular
-  have hreg : IsRegular R (x :: rs.map g) :=
+  have hreg : RingTheory.Sequence.IsRegular R (x :: rs.map g) :=
     IsRegular.of_isWeaklyRegular_of_mem_maximalIdeal
       (mem := fun r hr => hIm (hmem r hr)) (reg := hw)
   simpa using Module.le_depth_of_isRegular (I := I) (M := R) hmem hreg

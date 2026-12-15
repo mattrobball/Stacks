@@ -67,13 +67,15 @@ over `𝒞_Λ` is smooth" lemma, of which the repository has only private instan
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u w v₁ u₁ v₂ u₂
 
 /-! ### Slices along an isomorphism -/
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 variable {T : Type u₂} [Category.{v₂} T] {X Y : T} (h : X ≅ Y)
 
@@ -241,9 +243,9 @@ private theorem isHomLift_id_mapIsoSectionIso {B : ArtinianLocalAlgCat.{u, w, w}
     (z : (ringDeformationBasedCategory Λ k S).obj)
     (hz : (ringDeformationBasedCategory Λ k S).p.obj z = B) :
     (ringDeformationBasedCategory Λ k S).p.IsHomLift (𝟙 B)
-      (Over.mapIsoSectionIso (transportIso (Λ := Λ) e he) z).hom ∧
+      (CategoryTheory.Over.mapIsoSectionIso (transportIso (Λ := Λ) e he) z).hom ∧
     (ringDeformationBasedCategory Λ k S).p.IsHomLift (𝟙 B)
-      (Over.mapIsoSectionIso (transportIso (Λ := Λ) e he) z).inv :=
+      (CategoryTheory.Over.mapIsoSectionIso (transportIso (Λ := Λ) e he) z).inv :=
   by
   subst hz
   exact ⟨IsHomLift.of_fac' _ _ _ rfl rfl (by simp; rfl),
@@ -256,13 +258,13 @@ private theorem isHomLift_mapIsoPreimage {B B' : ArtinianLocalAlgCat.{u, w, w} �
       (ringDeformationTransport (Λ := Λ) e he).obj y)
     (hm : (ringDeformationBasedCategory Λ k S).p.IsHomLift f m) :
     (ringDeformationBasedCategory Λ k R).p.IsHomLift f
-      (Over.mapIsoPreimage (transportIso (Λ := Λ) e he) m) := by
+      (CategoryTheory.Over.mapIsoPreimage (transportIso (Λ := Λ) e he) m) := by
   have : (ringDeformationBasedCategory Λ k S).p.IsHomLift f
       ((ringDeformationTransport (Λ := Λ) e he).map
-        (Over.mapIsoPreimage (transportIso (Λ := Λ) e he) m)) := by
+        (CategoryTheory.Over.mapIsoPreimage (transportIso (Λ := Λ) e he) m)) := by
     rw [show (ringDeformationTransport (Λ := Λ) e he).map
-        (Over.mapIsoPreimage (transportIso (Λ := Λ) e he) m) = m from
-      Over.map_mapIsoPreimage _ _]
+        (CategoryTheory.Over.mapIsoPreimage (transportIso (Λ := Λ) e he) m) = m from
+      CategoryTheory.Over.map_mapIsoPreimage _ _]
     exact hm
   exact BasedFunctor.isHomLift_map (ringDeformationTransport (Λ := Λ) e he) f _
 
@@ -279,16 +281,16 @@ public theorem isSmooth_ringDeformationTransport :
   have hyB : y.left.base = B :=
     IsHomLift.domain_eq (ringDeformationBasedCategory Λ k S).p f g
   obtain ⟨ha, -⟩ := isHomLift_id_mapIsoSectionIso e he y hyB
-  refine ⟨Over.mapIsoSection (transportIso (Λ := Λ) e he) y,
-    Over.mapIsoPreimage (transportIso (Λ := Λ) e he)
-      ((Over.mapIsoSectionIso (transportIso (Λ := Λ) e he) y).hom ≫ g),
-    (Over.mapIsoSectionIso (transportIso (Λ := Λ) e he) y).hom, ?_,
+  refine ⟨CategoryTheory.Over.mapIsoSection (transportIso (Λ := Λ) e he) y,
+    CategoryTheory.Over.mapIsoPreimage (transportIso (Λ := Λ) e he)
+      ((CategoryTheory.Over.mapIsoSectionIso (transportIso (Λ := Λ) e he) y).hom ≫ g),
+    (CategoryTheory.Over.mapIsoSectionIso (transportIso (Λ := Λ) e he) y).hom, ?_,
     ha, ?_⟩
   · have h₁ : (ringDeformationBasedCategory Λ k S).p.IsHomLift f
-        ((Over.mapIsoSectionIso (transportIso (Λ := Λ) e he) y).hom ≫ g) :=
+        ((CategoryTheory.Over.mapIsoSectionIso (transportIso (Λ := Λ) e he) y).hom ≫ g) :=
       IsHomLift.comp_lift_id_left' (ringDeformationBasedCategory Λ k S).p B _ f g
     exact isHomLift_mapIsoPreimage e he f _ h₁
-  · exact Over.map_mapIsoPreimage _ _
+  · exact CategoryTheory.Over.map_mapIsoPreimage _ _
 
 /-! #### The differential -/
 
@@ -306,21 +308,21 @@ public theorem bijective_mapIsomorphismClasses_ringDeformationTransport
   classical
   refine bijective_mapIsomorphismClasses_of_fiberwise _ _ _ A ?_ ?_
   · rintro x y ⟨i⟩
-    refine ⟨⟨⟨Over.mapIsoPreimage (transportIso (Λ := Λ) e he) i.hom.val,
+    refine ⟨⟨⟨CategoryTheory.Over.mapIsoPreimage (transportIso (Λ := Λ) e he) i.hom.val,
       isHomLift_mapIsoPreimage e he (𝟙 A) _ i.hom.property⟩,
-      ⟨Over.mapIsoPreimage (transportIso (Λ := Λ) e he) i.inv.val,
+      ⟨CategoryTheory.Over.mapIsoPreimage (transportIso (Λ := Λ) e he) i.inv.val,
       isHomLift_mapIsoPreimage e he (𝟙 A) _ i.inv.property⟩, ?_, ?_⟩⟩
     · exact Subtype.ext (Over.OverMorphism.ext
         (congrArg (fun m => (Subtype.val m).left) i.hom_inv_id))
     · exact Subtype.ext (Over.OverMorphism.ext
         (congrArg (fun m => (Subtype.val m).left) i.inv_hom_id))
   · intro z
-    refine ⟨⟨Over.mapIsoSection (transportIso (Λ := Λ) e he) z.val, z.property⟩, ⟨?_⟩⟩
+    refine ⟨⟨CategoryTheory.Over.mapIsoSection (transportIso (Λ := Λ) e he) z.val, z.property⟩, ⟨?_⟩⟩
     have hz := isHomLift_id_mapIsoSectionIso e he z.val z.property
-    refine ⟨⟨(Over.mapIsoSectionIso (transportIso (Λ := Λ) e he) z.val).hom, hz.1⟩,
-      ⟨(Over.mapIsoSectionIso (transportIso (Λ := Λ) e he) z.val).inv, hz.2⟩, ?_, ?_⟩
-    · exact Subtype.ext (Over.mapIsoSectionIso (transportIso (Λ := Λ) e he) z.val).hom_inv_id
-    · exact Subtype.ext (Over.mapIsoSectionIso (transportIso (Λ := Λ) e he) z.val).inv_hom_id
+    refine ⟨⟨(CategoryTheory.Over.mapIsoSectionIso (transportIso (Λ := Λ) e he) z.val).hom, hz.1⟩,
+      ⟨(CategoryTheory.Over.mapIsoSectionIso (transportIso (Λ := Λ) e he) z.val).inv, hz.2⟩, ?_, ?_⟩
+    · exact Subtype.ext (CategoryTheory.Over.mapIsoSectionIso (transportIso (Λ := Λ) e he) z.val).hom_inv_id
+    · exact Subtype.ext (CategoryTheory.Over.mapIsoSectionIso (transportIso (Λ := Λ) e he) z.val).inv_hom_id
 
 /-- **The transport of deformations along an isomorphism of algebras is an isomorphism on tangent
 spaces.** This is `Deformation.Examples.bijective_mapIsomorphismClasses_ringDeformationTransport`
@@ -373,3 +375,4 @@ end Comp
 end Transport
 
 end Deformation.Examples
+end Stacks

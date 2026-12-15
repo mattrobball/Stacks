@@ -71,13 +71,15 @@ proved outright, so no descent hypothesis survives into the statements below.
 * [Stacks Project, Tag 0ABT](https://stacks.math.columbia.edu/tag/0ABT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -110,54 +112,54 @@ private theorem isIso_of_isIso_comp {R : CommRingCat.{u}} {K L : Type u} [Field 
 
 /-- A morphism of spectra is the spectrum of the ring map it determines. -/
 private theorem spec_map_preimage_unop_eq {K L : Type u} [Field K] [Field L]
-    (f : Spec (.of L) ⟶ Spec (.of K)) : Spec.map (Scheme.Spec.preimage f).unop = f := by
-  simpa using Scheme.Spec.map_preimage f
+    (f : AlgebraicGeometry.Spec (.of L) ⟶ AlgebraicGeometry.Spec (.of K)) : AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Spec.preimage f).unop = f := by
+  simpa using AlgebraicGeometry.Scheme.Spec.map_preimage f
 
 /-- A morphism of spectra of fields over `S` factors the residue field embedding read off the
 composite structure morphism: if `f ≫ b = g` with `f : Spec L ⟶ Spec K`, then the embedding
 `κ(s) ⟶ L` determined by `g` is the embedding `κ(s) ⟶ K` determined by `b` followed by the ring
 map presenting `f`, where `s` is the common image point. -/
-private theorem exists_residueField_factor {K L : Type u} [Field K] [Field L] {S : Scheme.{u}}
-    (f : Spec (.of L) ⟶ Spec (.of K)) (b : Spec (.of K) ⟶ S) (g : Spec (.of L) ⟶ S)
+private theorem exists_residueField_factor {K L : Type u} [Field K] [Field L] {S : AlgebraicGeometry.Scheme.{u}}
+    (f : AlgebraicGeometry.Spec (.of L) ⟶ AlgebraicGeometry.Spec (.of K)) (b : AlgebraicGeometry.Spec (.of K) ⟶ S) (g : AlgebraicGeometry.Spec (.of L) ⟶ S)
     (hbase : f ≫ b = g) :
     ∃ e : S.residueField (S.SpecToEquivOfField L g).1 ⟶ CommRingCat.of K,
-      (S.SpecToEquivOfField L g).2 = e ≫ (Scheme.Spec.preimage f).unop := by
+      (S.SpecToEquivOfField L g).2 = e ≫ (AlgebraicGeometry.Scheme.Spec.preimage f).unop := by
   classical
-  let φ : CommRingCat.of K ⟶ CommRingCat.of L := (Scheme.Spec.preimage f).unop
-  have hspec : Spec.map φ = f := spec_map_preimage_unop_eq f
+  let φ : CommRingCat.of K ⟶ CommRingCat.of L := (AlgebraicGeometry.Scheme.Spec.preimage f).unop
+  have hspec : AlgebraicGeometry.Spec.map φ = f := spec_map_preimage_unop_eq f
   have hpt : (S.SpecToEquivOfField K b).1 = (S.SpecToEquivOfField L g).1 := by
-    rw [Scheme.SpecToEquivOfField_apply_fst, Scheme.SpecToEquivOfField_apply_fst, ← hbase]
+    rw [AlgebraicGeometry.Scheme.SpecToEquivOfField_apply_fst, AlgebraicGeometry.Scheme.SpecToEquivOfField_apply_fst, ← hbase]
     exact congrArg b.base (Subsingleton.elim _ _)
   set e : S.residueField (S.SpecToEquivOfField L g).1 ⟶ CommRingCat.of K :=
     (S.residueFieldCongr hpt).inv ≫ (S.SpecToEquivOfField K b).2 with he
   refine ⟨e, ?_⟩
-  have hb : Spec.map (S.SpecToEquivOfField K b).2 ≫
+  have hb : AlgebraicGeometry.Spec.map (S.SpecToEquivOfField K b).2 ≫
       S.fromSpecResidueField (S.SpecToEquivOfField K b).1 = b := by
-    simpa only [Scheme.SpecToEquivOfField_symm_apply] using
-      (Scheme.SpecToEquivOfField K S).symm_apply_apply b
-  have hcongr : Spec.map (S.residueFieldCongr hpt).inv ≫
+    simpa only [AlgebraicGeometry.Scheme.SpecToEquivOfField_symm_apply] using
+      (AlgebraicGeometry.Scheme.SpecToEquivOfField K S).symm_apply_apply b
+  have hcongr : AlgebraicGeometry.Spec.map (S.residueFieldCongr hpt).inv ≫
       S.fromSpecResidueField (S.SpecToEquivOfField L g).1 =
         S.fromSpecResidueField (S.SpecToEquivOfField K b).1 := by
-    change Spec.map (S.residueFieldCongr hpt.symm).hom ≫ _ = _
-    exact Scheme.residueFieldCongr_fromSpecResidueField hpt.symm
-  have hfactor : Spec.map (e ≫ φ) ≫
+    change AlgebraicGeometry.Spec.map (S.residueFieldCongr hpt.symm).hom ≫ _ = _
+    exact AlgebraicGeometry.Scheme.residueFieldCongr_fromSpecResidueField hpt.symm
+  have hfactor : AlgebraicGeometry.Spec.map (e ≫ φ) ≫
       S.fromSpecResidueField (S.SpecToEquivOfField L g).1 = g := by
-    simp only [he, Spec.map_comp, Category.assoc]
+    simp only [he, AlgebraicGeometry.Spec.map_comp, Category.assoc]
     rw [hcongr, hb, hspec, hbase]
   have hpair : (S.SpecToEquivOfField L g) =
       ⟨(S.SpecToEquivOfField L g).1, e ≫ φ⟩ := by
-    have hfun : (Scheme.SpecToEquivOfField L S).symm
+    have hfun : (AlgebraicGeometry.Scheme.SpecToEquivOfField L S).symm
         ⟨(S.SpecToEquivOfField L g).1, e ≫ φ⟩ = g := by
-      simpa only [Scheme.SpecToEquivOfField_symm_apply] using hfactor
-    exact ((Scheme.SpecToEquivOfField L S).symm_apply_eq.mp hfun).symm
-  obtain ⟨hfst, hsnd⟩ := Scheme.SpecToEquivOfField_eq_iff.mp hpair
+      simpa only [AlgebraicGeometry.Scheme.SpecToEquivOfField_symm_apply] using hfactor
+    exact ((AlgebraicGeometry.Scheme.SpecToEquivOfField L S).symm_apply_eq.mp hfun).symm
+  obtain ⟨hfst, hsnd⟩ := AlgebraicGeometry.Scheme.SpecToEquivOfField_eq_iff.mp hpair
   have hfst' : hfst = rfl := Subsingleton.elim _ _
   rw [hfst'] at hsnd
   simpa using hsnd
 
 /-! ### Finiteness of a representable morphism of algebraic spaces -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of the big fppf site whose underlying morphism of schemes is finite induces a
 finite morphism of algebraic spaces. -/
@@ -179,13 +181,13 @@ private theorem isFinite_yoneda_map {M N : BigFppfOver B S hS} (q : M ⟶ N)
   have hfst : _root_.AlgebraicGeometry.IsFinite
       ((BigFppfOver.toScheme B S hS).map (pullback.fst g q)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hpbScheme.flip hq
-  have hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj (pullback g q)) := by
+  have hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Limits.pullback g q)) := by
     have _ : _root_.AlgebraicGeometry.IsAffineHom
         ((BigFppfOver.toScheme B S hS).map (pullback.fst g q)) := hfst.toIsAffineHom
-    have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+    have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
     exact _root_.AlgebraicGeometry.isAffine_of_isAffineHom
       ((BigFppfOver.toScheme B S hS).map (pullback.fst g q))
-  exact ⟨pullback g q, pullback.fst g q, yoneda.map (pullback.snd g q), hVaff, hfst, by
+  exact ⟨Limits.pullback g q, pullback.fst g q, yoneda.map (pullback.snd g q), hVaff, hfst, by
     simpa only [hξ] using (hpbSite.map yoneda).flip⟩
 
 /-! ### The reduced closed point subspace of a field-valued point -/
@@ -203,13 +205,13 @@ private theorem exists_closedSubspace_fieldFactor (hX : IsAlgebraicSpace B S hS 
     (hdec : IsDecentSpace B S hS X) (p : FieldValuedPoint B S hS X)
     (hclosed : IsClosed ({p.class B S hS X} : Set (points B S hS X))) :
     ∃ (Z : Subfunctor X) (g : yoneda.obj p.siteObject ⟶ Z.toFunctor) (K : Type u) (_ : Field K)
-      (b : Spec (.of K) ⟶ S) (f : Spec (.of p.carrier) ⟶ Spec (.of K)),
+      (b : AlgebraicGeometry.Spec (.of K) ⟶ S) (f : AlgebraicGeometry.Spec (.of p.carrier) ⟶ AlgebraicGeometry.Spec (.of K)),
       IsClosedSubspace B S hS Z ∧ g ≫ Z.ι = fieldMorphism B S hS X p ∧ f ≫ b = p.toBase ∧
         (_root_.AlgebraicGeometry.IsFinite f → IsFinite B S hS g) ∧ (IsIso f → IsIso g) := by
   classical
   have hcarrier : Subsingleton
       ((BigFppfOver.toScheme B S hS).obj (p.siteObject B S hS X)) := by
-    change Subsingleton (Spec (.of p.carrier))
+    change Subsingleton (AlgebraicGeometry.Spec (.of p.carrier))
     infer_instance
   -- the reduced closed subspace supported on the image point
   let Z : Subfunctor X := reducedClosedSubspace B S hS X hX {p.class B S hS X} hclosed
@@ -218,16 +220,16 @@ private theorem exists_closedSubspace_fieldFactor (hX : IsAlgebraicSpace B S hS 
       (isEffectiveDescentAlongSurjectiveEtale_isClosedImmersion B S hS)
   have hZrange : Set.range (pointsMap B S hS Z.toFunctor Z.ι) = {p.class B S hS X} :=
     range_pointsMap_ι_reducedClosedSubspace B S hS X hX _ hclosed
-  have hZred : HasEtaleLocalProperty B S hS Z.toFunctor (fun Y : Scheme.{u} ↦ IsReduced Y) :=
+  have hZred : HasEtaleLocalProperty B S hS Z.toFunctor (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced Y) :=
     hasEtaleLocalProperty_isReduced_reducedClosedSubspace B S hS X hX _ hclosed
   -- the point factors through it, its source being reduced with image in `|Z|`
   have hTalg : IsAlgebraicSpace B S hS (yoneda.obj p.siteObject) :=
     isAlgebraicSpace_yoneda B S hS p.siteObject
   have hTred : HasEtaleLocalProperty B S hS (yoneda.obj p.siteObject)
-      (fun V : Scheme.{u} ↦ IsReduced V) := by
+      (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced V) := by
     refine (exists_atlas_iff_of_representable B S hS (yoneda.obj p.siteObject)
-      (fun V : Scheme.{u} ↦ IsReduced V) p.siteObject (Iso.refl _)).mpr ?_
-    change IsReduced (Spec (.of p.carrier))
+      (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced V) p.siteObject (Iso.refl _)).mpr ?_
+    change AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of p.carrier))
     infer_instance
   have hrange : Set.range (pointsMap B S hS (yoneda.obj p.siteObject)
       (fieldMorphism B S hS X p)) ⊆ Set.range (pointsMap B S hS Z.toFunctor Z.ι) := by
@@ -274,7 +276,7 @@ private theorem exists_closedSubspace_fieldFactor (hX : IsAlgebraicSpace B S hS 
       _ = p.toBase := congrArg B.inclusion.map q.w
   · intro hf
     have _hri : MorphismProperty.RespectsIso
-        (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u}) :=
+        (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       MorphismProperty.IsStableUnderBaseChange.respectsIso
     have hqf : _root_.AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map q) := by
       rw [hfq]
@@ -321,12 +323,12 @@ theorem isFinite_fieldMorphism_of_moduleFinite_residueField (hX : IsAlgebraicSpa
   obtain ⟨Z, g, K, hK, b, f, hZci, hg, hfb, hfinite, -⟩ :=
     exists_closedSubspace_fieldFactor B S hS hX hdec p hclosed
   obtain ⟨e, he⟩ := exists_residueField_factor f b p.toBase hfb
-  have hmod : let := ((Scheme.Spec.preimage f).unop).hom.toAlgebra
+  have hmod : let := ((AlgebraicGeometry.Scheme.Spec.preimage f).unop).hom.toAlgebra
       Module.Finite K p.carrier :=
-    moduleFinite_of_comp_eq e.hom ((Scheme.Spec.preimage f).unop).hom
+    moduleFinite_of_comp_eq e.hom ((AlgebraicGeometry.Scheme.Spec.preimage f).unop).hom
       (S.SpecToEquivOfField p.carrier p.toBase).2.hom (by rw [he]; rfl) hfin
   have hff : _root_.AlgebraicGeometry.IsFinite f := by
-    let : Algebra K p.carrier := ((Scheme.Spec.preimage f).unop).hom.toAlgebra
+    let : Algebra K p.carrier := ((AlgebraicGeometry.Scheme.Spec.preimage f).unop).hom.toAlgebra
     rw [← spec_map_preimage_unop_eq f, _root_.AlgebraicGeometry.IsFinite.SpecMap_iff]
     exact RingHom.finite_algebraMap.mpr hmod
   rw [← hg]
@@ -353,7 +355,7 @@ theorem isClosedImmersion_fieldMorphism_of_isIso_residueField (hX : IsAlgebraicS
   obtain ⟨Z, g, K, hK, b, f, hZci, hg, hfb, -, hiso⟩ :=
     exists_closedSubspace_fieldFactor B S hS hX hdec p hclosed
   obtain ⟨e, he⟩ := exists_residueField_factor f b p.toBase hfb
-  have hφ : IsIso ((Scheme.Spec.preimage f).unop) :=
+  have hφ : IsIso ((AlgebraicGeometry.Scheme.Spec.preimage f).unop) :=
     isIso_of_isIso_comp e _ (by rw [← he]; exact hrat)
   have hfiso : IsIso f := by rw [← spec_map_preimage_unop_eq f]; infer_instance
   have : IsIso g := hiso hfiso
@@ -363,3 +365,4 @@ theorem isClosedImmersion_fieldMorphism_of_isIso_residueField (hX : IsAlgebraicS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -80,13 +80,15 @@ clause needs nothing beyond those two.
 * [Stacks Project, Tag 077V](https://stacks.math.columbia.edu/tag/077V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Preadditive
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Preadditive
 
 universe u v r m w w'
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCokernels C] (P : ObjectProperty C)
   [P.IsClosedUnderIsomorphisms] [P.IsClosedUnderCokernels]
@@ -105,7 +107,7 @@ theorem isClosedUnderColimitsOfShape_of_small (K : Type w) [SmallCategory K]
     [P.IsClosedUnderColimitsOfShape (Discrete (Σ p : K × K, p.1 ⟶ p.2))] :
     P.IsClosedUnderColimitsOfShape K := by
   have : HasCoequalizers C := hasCoequalizers_of_hasCokernels
-  refine IsClosedUnderColimitsOfShape.mk' ?_
+  refine ObjectProperty.IsClosedUnderColimitsOfShape.mk' ?_
   rintro _ ⟨D, hD⟩
   have h1 : P (∐ fun f : Σ p : K × K, p.1 ⟶ p.2 => D.obj f.1.1) :=
     P.prop_colimit (Discrete.functor _) fun _ ↦ hD _
@@ -135,11 +137,12 @@ theorem isClosedUnderColimitsOfShape_of_coproducts (K : Type w) [Category.{w'} K
   have h1 := hsum (AsSmall.{w} K)
   have h2 := hsum (Σ p : AsSmall.{w} K × AsSmall.{w} K, p.1 ⟶ p.2)
   have h3 := isClosedUnderColimitsOfShape_of_small P (AsSmall.{w} K)
-  exact IsClosedUnderColimitsOfShape.of_equivalence (AsSmall.equiv.symm (C := K))
+  exact ObjectProperty.IsClosedUnderColimitsOfShape.of_equivalence (AsSmall.equiv.symm (C := K))
 
 end CategoryTheory.ObjectProperty
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
   [HasWeakSheafify J AddCommGrpCat.{m}] [J.WEqualsLocallyBijective AddCommGrpCat.{m}]
@@ -162,7 +165,7 @@ theorem isClosedUnderColimitsOfShape_isQuasicoherentOnSite_of_coproducts
     (hcoker : (isQuasicoherentOnSite.{u, v, r, m} R).IsClosedUnderCokernels) :
     (isQuasicoherentOnSite.{u, v, r, m} R).IsClosedUnderColimitsOfShape K :=
   have := hcoker
-  ObjectProperty.isClosedUnderColimitsOfShape_of_coproducts _ K hsum
+  CategoryTheory.ObjectProperty.isClosedUnderColimitsOfShape_of_coproducts _ K hsum
 
 /-- **The colimit clause of Stacks 03M1 on a site, for one diagram.**  A colimit of
 quasi-coherent sheaves of modules on a site is quasi-coherent, as soon as quasi-coherence is
@@ -173,16 +176,17 @@ theorem IsQuasicoherentOnSite.colimit {K : Type w} [Category.{w'} K]
       (isQuasicoherentOnSite.{u, v, r, m} R).IsClosedUnderColimitsOfShape (Discrete I))
     (hcoker : (isQuasicoherentOnSite.{u, v, r, m} R).IsClosedUnderCokernels)
     (D : K ⥤ SheafOfModules.{m} R) [HasColimit D]
-    (hD : ∀ k, (D.obj k).IsQuasicoherentOnSite) :
-    (Limits.colimit D).IsQuasicoherentOnSite :=
+    (hD : ∀ k, (SheafOfModules.IsQuasicoherentOnSite (D.obj k))) :
+    (SheafOfModules.IsQuasicoherentOnSite (Limits.colimit D)) :=
   have := isClosedUnderColimitsOfShape_isQuasicoherentOnSite_of_coproducts R K hsum hcoker
   ObjectProperty.prop_colimit _ D hD
 
 end SheafOfModules
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 section Colimits
@@ -228,8 +232,8 @@ theorem isQuasicoherent_colimit {K : Type w} [Category.{w'} K]
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS F hF).O))).IsClosedUnderCokernels)
     (D : K ⥤ Modules.{u, m} B S hS F hF) [HasColimit D]
-    (hD : ∀ k, (D.obj k).IsQuasicoherentOnSite) :
-    (Limits.colimit D).IsQuasicoherentOnSite :=
+    (hD : ∀ k, (SheafOfModules.IsQuasicoherentOnSite (D.obj k))) :
+    (SheafOfModules.IsQuasicoherentOnSite (Limits.colimit D)) :=
   SheafOfModules.IsQuasicoherentOnSite.colimit hsum hcoker D hD
 
 end Colimits
@@ -237,3 +241,4 @@ end Colimits
 end AlgebraicGeometry.Space
 
 end
+end Stacks

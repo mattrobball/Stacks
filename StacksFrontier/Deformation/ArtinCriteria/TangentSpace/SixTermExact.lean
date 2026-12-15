@@ -20,6 +20,7 @@ groupoids satisfying (RS) and its exactness
 Stacks 07X2 (`Deformation.Artin.sixTermExact_twoFibreProduct`).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Deformation.Artin
@@ -27,7 +28,7 @@ namespace Deformation.Artin
 /-! ### Tangent spaces of a 2-fibre product -/
 
 section TangentSpace
-open AlgebraicGeometry CategoryTheory CategoryTheory.Functor
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe u u₁ v₁ u₂ v₂ u₃ v₃
 
 variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
@@ -66,12 +67,12 @@ proved, as `sixTermExact_twoFibreProduct` below; that theorem carries the `@[sta
 tag. -/
 public theorem exact_tangentRow_twoFibreProduct
     (hΦ : Φ ⋙ p𝒴 = p𝒳) (hΨ : Ψ ⋙ p𝒴 = p𝒵)
-    (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒴 : p𝒴.IsFiberedInGroupoids)
-    (h𝒵 : p𝒵.IsFiberedInGroupoids)
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒳)) (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴))
+    (h𝒵 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒵))
     (hRS𝒳 : SatisfiesRS B S hS p𝒳 h𝒳) (hRS𝒴 : SatisfiesRS B S hS p𝒴 h𝒴)
     (hRS𝒵 : SatisfiesRS B S hS p𝒵 h𝒵)
-    (w₀ : TwoFibreProductOver p𝒳 p𝒵 p𝒴 Φ Ψ)
-    (hw₀ : (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙
+    (w₀ : CategoryTheory.TwoFibreProductOver p𝒳 p𝒵 p𝒴 Φ Ψ)
+    (hw₀ : (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙
       Over.post B.inclusion).obj w₀ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (hfinite : LocallyOfFiniteType
@@ -85,54 +86,54 @@ public theorem exact_tangentRow_twoFibreProduct
     let hG : Ψ ⋙ p𝒴 ⋙ Over.post B.inclusion = p𝒵 ⋙ Over.post B.inclusion :=
       congrArg (fun H => H ⋙ Over.post B.inclusion) hΨ
     let hX := imageBasePoint (qY := p𝒳 ⋙ Over.post B.inclusion) iΛ
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ Over.post B.inclusion)
-      (TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ) hA w₀ hw₀
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ Over.post B.inclusion)
+      (CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ) hA w₀ hw₀
     let hZ := imageBasePoint (qY := p𝒵 ⋙ Over.post B.inclusion) iΛ
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ Over.post B.inclusion)
-      (TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 Φ Ψ) hB w₀ hw₀
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ Over.post B.inclusion)
+      (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 Φ Ψ) hB w₀ hw₀
     let hY := imageBasePoint (qY := p𝒴 ⋙ Over.post B.inclusion) iΛ
-      (p𝒳 ⋙ Over.post B.inclusion) Φ hF ((TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ).obj w₀) hX
+      (p𝒳 ⋙ Over.post B.inclusion) Φ hF ((CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ).obj w₀) hX
     let D𝒲 := predeformationCategory iΛ
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ Over.post B.inclusion) w₀ hw₀
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ Over.post B.inclusion) w₀ hw₀
     let D𝒳 := predeformationCategory iΛ (p𝒳 ⋙ Over.post B.inclusion)
-      ((TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ).obj w₀) hX
+      ((CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ).obj w₀) hX
     let D𝒵 := predeformationCategory iΛ (p𝒵 ⋙ Over.post B.inclusion)
-      ((TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 Φ Ψ).obj w₀) hZ
+      ((CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 Φ Ψ).obj w₀) hZ
     let D𝒴 := predeformationCategory iΛ (p𝒴 ⋙ Over.post B.inclusion)
-      (Φ.obj ((TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ).obj w₀)) hY
+      (Φ.obj ((CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ).obj w₀)) hY
     letI := D𝒲.category
     letI := D𝒳.category
     letI := D𝒵.category
     letI := D𝒴.category
     let mA := mapPredeformationCategory iΛ
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ Over.post B.inclusion)
-      (p𝒳 ⋙ Over.post B.inclusion) (TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ) hA w₀ hw₀
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ Over.post B.inclusion)
+      (p𝒳 ⋙ Over.post B.inclusion) (CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ) hA w₀ hw₀
     let mB := mapPredeformationCategory iΛ
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ Over.post B.inclusion)
-      (p𝒵 ⋙ Over.post B.inclusion) (TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 Φ Ψ) hB w₀ hw₀
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ Over.post B.inclusion)
+      (p𝒵 ⋙ Over.post B.inclusion) (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 Φ Ψ) hB w₀ hw₀
     let mF := mapPredeformationCategory iΛ (p𝒳 ⋙ Over.post B.inclusion)
       (p𝒴 ⋙ Over.post B.inclusion) Φ hF
-      ((TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ).obj w₀) hX
+      ((CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ).obj w₀) hX
     let data := fibreProductOfPredeformationCategoriesOfEssSurj iΛ
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ Over.post B.inclusion)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ Over.post B.inclusion)
       (p𝒳 ⋙ Over.post B.inclusion) (p𝒵 ⋙ Over.post B.inclusion)
-      (p𝒴 ⋙ Over.post B.inclusion) (TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ)
-      (TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 Φ Ψ) Φ Ψ hA hB hF
-      (TwoFibreProductOver.psiIso p𝒳 p𝒵 p𝒴 Φ Ψ) w₀ hw₀ hG
+      (p𝒴 ⋙ Over.post B.inclusion) (CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ)
+      (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 Φ Ψ) Φ Ψ hA hB hF
+      (CategoryTheory.TwoFibreProductOver.psiIso p𝒳 p𝒵 p𝒴 Φ Ψ) w₀ hw₀ hG
       (isHomLift_psiIso_post B S hS p𝒳 p𝒴 p𝒵 Φ Ψ)
       (exists_liftPost_iso_over_base B S hS p𝒳 p𝒴 p𝒵 Φ Ψ)
       (isEquivalence_liftPost B S hS p𝒳 p𝒴 p𝒵 Φ Ψ)
     let hD𝒲 := isDeformationCategory_predeformationCategory B S hS
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ)
-      (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒵 p𝒴 Φ Ψ h𝒳 h𝒵 h𝒴 hΦ hΨ)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ)
+      (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒵 p𝒴 Φ Ψ h𝒳 h𝒵 h𝒴 hΦ hΨ)
       (satisfiesRS_twoFibreProductOver B S hS p𝒳 p𝒴 p𝒵 Φ Ψ h𝒳 h𝒴 h𝒵 hΦ hΨ
         hRS𝒳 hRS𝒴 hRS𝒵) iΛ w₀ hw₀ hfinite hqc
     let hD𝒳 := isDeformationCategory_predeformationCategory B S hS p𝒳 h𝒳 hRS𝒳 iΛ
-      ((TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ).obj w₀) hX hfinite hqc
+      ((CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ).obj w₀) hX hfinite hqc
     let hD𝒵 := isDeformationCategory_predeformationCategory B S hS p𝒵 h𝒵 hRS𝒵 iΛ
-      ((TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 Φ Ψ).obj w₀) hZ hfinite hqc
+      ((CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 Φ Ψ).obj w₀) hZ hfinite hqc
     let hD𝒴 := isDeformationCategory_predeformationCategory B S hS p𝒴 h𝒴 hRS𝒴 iΛ
-      (Φ.obj ((TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ).obj w₀)) hY hfinite hqc
+      (Φ.obj ((CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ).obj w₀)) hY hfinite hqc
     Function.Exact
       (LinearMap.prod
         (Deformation.tangentMapAt.{u, u, u} hD𝒲 hD𝒳
@@ -201,12 +202,12 @@ equivalence, respectively by `Deformation.injective_infProjPairOfLift`,
 @[stacks 07X2]
 public theorem sixTermExact_twoFibreProduct
     (hΦ : Φ ⋙ p𝒴 = p𝒳) (hΨ : Ψ ⋙ p𝒴 = p𝒵)
-    (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒴 : p𝒴.IsFiberedInGroupoids)
-    (h𝒵 : p𝒵.IsFiberedInGroupoids)
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒳)) (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴))
+    (h𝒵 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒵))
     (hRS𝒳 : SatisfiesRS B S hS p𝒳 h𝒳) (hRS𝒴 : SatisfiesRS B S hS p𝒴 h𝒴)
     (hRS𝒵 : SatisfiesRS B S hS p𝒵 h𝒵)
-    (w₀ : TwoFibreProductOver p𝒳 p𝒵 p𝒴 Φ Ψ)
-    (hw₀base : (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙
+    (w₀ : CategoryTheory.TwoFibreProductOver p𝒳 p𝒵 p𝒴 Φ Ψ)
+    (hw₀base : (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙
       Over.post B.inclusion).obj w₀ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (hfinite : LocallyOfFiniteType
@@ -219,54 +220,54 @@ public theorem sixTermExact_twoFibreProduct
     let hG : Ψ ⋙ p𝒴 ⋙ Over.post B.inclusion = p𝒵 ⋙ Over.post B.inclusion :=
       congrArg (fun H => H ⋙ Over.post B.inclusion) hΨ
     let hX := imageBasePoint (qY := p𝒳 ⋙ Over.post B.inclusion) iΛ
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ Over.post B.inclusion)
-      (TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ) hA w₀ hw₀base
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ Over.post B.inclusion)
+      (CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ) hA w₀ hw₀base
     let hZ := imageBasePoint (qY := p𝒵 ⋙ Over.post B.inclusion) iΛ
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ Over.post B.inclusion)
-      (TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 Φ Ψ) hB w₀ hw₀base
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ Over.post B.inclusion)
+      (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 Φ Ψ) hB w₀ hw₀base
     let hY := imageBasePoint (qY := p𝒴 ⋙ Over.post B.inclusion) iΛ
-      (p𝒳 ⋙ Over.post B.inclusion) Φ hF ((TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ).obj w₀) hX
+      (p𝒳 ⋙ Over.post B.inclusion) Φ hF ((CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ).obj w₀) hX
     let D𝒲 := predeformationCategory iΛ
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ Over.post B.inclusion) w₀ hw₀base
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ Over.post B.inclusion) w₀ hw₀base
     let D𝒳 := predeformationCategory iΛ (p𝒳 ⋙ Over.post B.inclusion)
-      ((TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ).obj w₀) hX
+      ((CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ).obj w₀) hX
     let D𝒵 := predeformationCategory iΛ (p𝒵 ⋙ Over.post B.inclusion)
-      ((TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 Φ Ψ).obj w₀) hZ
+      ((CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 Φ Ψ).obj w₀) hZ
     let D𝒴 := predeformationCategory iΛ (p𝒴 ⋙ Over.post B.inclusion)
-      (Φ.obj ((TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ).obj w₀)) hY
+      (Φ.obj ((CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ).obj w₀)) hY
     letI := D𝒲.category
     letI := D𝒳.category
     letI := D𝒵.category
     letI := D𝒴.category
     let mA := mapPredeformationCategory iΛ
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ Over.post B.inclusion)
-      (p𝒳 ⋙ Over.post B.inclusion) (TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ) hA w₀ hw₀base
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ Over.post B.inclusion)
+      (p𝒳 ⋙ Over.post B.inclusion) (CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ) hA w₀ hw₀base
     let mB := mapPredeformationCategory iΛ
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ Over.post B.inclusion)
-      (p𝒵 ⋙ Over.post B.inclusion) (TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 Φ Ψ) hB w₀ hw₀base
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ Over.post B.inclusion)
+      (p𝒵 ⋙ Over.post B.inclusion) (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 Φ Ψ) hB w₀ hw₀base
     let mF := mapPredeformationCategory iΛ (p𝒳 ⋙ Over.post B.inclusion)
       (p𝒴 ⋙ Over.post B.inclusion) Φ hF
-      ((TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ).obj w₀) hX
+      ((CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ).obj w₀) hX
     let data := fibreProductOfPredeformationCategoriesOfEssSurj iΛ
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ Over.post B.inclusion)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ ⋙ Over.post B.inclusion)
       (p𝒳 ⋙ Over.post B.inclusion) (p𝒵 ⋙ Over.post B.inclusion)
-      (p𝒴 ⋙ Over.post B.inclusion) (TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ)
-      (TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 Φ Ψ) Φ Ψ hA hB hF
-      (TwoFibreProductOver.psiIso p𝒳 p𝒵 p𝒴 Φ Ψ) w₀ hw₀base hG
+      (p𝒴 ⋙ Over.post B.inclusion) (CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ)
+      (CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 Φ Ψ) Φ Ψ hA hB hF
+      (CategoryTheory.TwoFibreProductOver.psiIso p𝒳 p𝒵 p𝒴 Φ Ψ) w₀ hw₀base hG
       (isHomLift_psiIso_post B S hS p𝒳 p𝒴 p𝒵 Φ Ψ)
       (exists_liftPost_iso_over_base B S hS p𝒳 p𝒴 p𝒵 Φ Ψ)
       (isEquivalence_liftPost B S hS p𝒳 p𝒴 p𝒵 Φ Ψ)
     let hD𝒲 := isDeformationCategory_predeformationCategory B S hS
-      (TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ)
-      (TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒵 p𝒴 Φ Ψ h𝒳 h𝒵 h𝒴 hΦ hΨ)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor p𝒳 p𝒵 p𝒴 Φ Ψ)
+      (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids p𝒳 p𝒵 p𝒴 Φ Ψ h𝒳 h𝒵 h𝒴 hΦ hΨ)
       (satisfiesRS_twoFibreProductOver B S hS p𝒳 p𝒴 p𝒵 Φ Ψ h𝒳 h𝒴 h𝒵 hΦ hΨ
         hRS𝒳 hRS𝒴 hRS𝒵) iΛ w₀ hw₀base hfinite hqc
     let hD𝒳 := isDeformationCategory_predeformationCategory B S hS p𝒳 h𝒳 hRS𝒳 iΛ
-      ((TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ).obj w₀) hX hfinite hqc
+      ((CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ).obj w₀) hX hfinite hqc
     let hD𝒵 := isDeformationCategory_predeformationCategory B S hS p𝒵 h𝒵 hRS𝒵 iΛ
-      ((TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 Φ Ψ).obj w₀) hZ hfinite hqc
+      ((CategoryTheory.TwoFibreProductOver.snd p𝒳 p𝒵 p𝒴 Φ Ψ).obj w₀) hZ hfinite hqc
     let hD𝒴 := isDeformationCategory_predeformationCategory B S hS p𝒴 h𝒴 hRS𝒴 iΛ
-      (Φ.obj ((TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ).obj w₀)) hY hfinite hqc
+      (Φ.obj ((CategoryTheory.TwoFibreProductOver.fst p𝒳 p𝒵 p𝒴 Φ Ψ).obj w₀)) hY hfinite hqc
     let hA' : mA.toFunctor ⋙ (mF.toFunctor ⋙ D𝒴.projection) = D𝒲.projection :=
       (congrArg (mA.toFunctor ⋙ ·) mF.projection_comm).trans mA.projection_comm
     let hB' : mB.toFunctor ⋙ (data.rightFunctor ⋙ D𝒴.projection) = D𝒲.projection :=
@@ -274,7 +275,7 @@ public theorem sixTermExact_twoFibreProduct
     let hH' : IsDeformationCategory (mF.toFunctor ⋙ D𝒴.projection) := mF.projection_comm ▸ hD𝒳
     let hG' : IsDeformationCategory (data.rightFunctor ⋙ D𝒴.projection) :=
       data.rightFunctor_projection ▸ hD𝒵
-    let hlift' : (TwoFibreProductOver.lift (mF.toFunctor ⋙ D𝒴.projection)
+    let hlift' : (CategoryTheory.TwoFibreProductOver.lift (mF.toFunctor ⋙ D𝒴.projection)
         (data.rightFunctor ⋙ D𝒴.projection) D𝒴.projection mF.toFunctor data.rightFunctor
         D𝒲.projection mA.toFunctor mB.toFunctor hA' hB' data.filler
         data.filler_vertical).IsEquivalence :=
@@ -326,7 +327,7 @@ public theorem sixTermExact_twoFibreProduct
           (⟨D𝒲.projection.obj w₀'.val, mA.toFunctor.obj w₀'.val, mB.toFunctor.obj w₀'.val,
               Functor.congr_obj hA' w₀'.val, Functor.congr_obj hB' w₀'.val,
               data.filler.app w₀'.val, data.filler_vertical w₀'.val⟩ :
-            TwoFibreProductOver (mF.toFunctor ⋙ D𝒴.projection)
+            CategoryTheory.TwoFibreProductOver (mF.toFunctor ⋙ D𝒴.projection)
               (data.rightFunctor ⋙ D𝒴.projection) D𝒴.projection mF.toFunctor
               data.rightFunctor))
         QH QG PF PF' hw₀) ∧
@@ -336,7 +337,7 @@ public theorem sixTermExact_twoFibreProduct
           (⟨D𝒲.projection.obj w₀'.val, mA.toFunctor.obj w₀'.val, mB.toFunctor.obj w₀'.val,
               Functor.congr_obj hA' w₀'.val, Functor.congr_obj hB' w₀'.val,
               data.filler.app w₀'.val, data.filler_vertical w₀'.val⟩ :
-            TwoFibreProductOver (mF.toFunctor ⋙ D𝒴.projection)
+            CategoryTheory.TwoFibreProductOver (mF.toFunctor ⋙ D𝒴.projection)
               (data.rightFunctor ⋙ D𝒴.projection) D𝒴.projection mF.toFunctor
               data.rightFunctor))
         QH QG PF PF' hw₀)
@@ -402,10 +403,10 @@ public theorem sixTermExact_twoFibreProduct
   let := D𝒴.category
   let := hlift'
   let PL := Deformation.transportChosenPushforwardsAt
-    (TwoFibreProductOver.lift (mF.toFunctor ⋙ D𝒴.projection)
+    (CategoryTheory.TwoFibreProductOver.lift (mF.toFunctor ⋙ D𝒴.projection)
       (data.rightFunctor ⋙ D𝒴.projection) D𝒴.projection mF.toFunctor data.rightFunctor
       D𝒲.projection mA.toFunctor mB.toFunctor hA' hB' data.filler data.filler_vertical)
-    (TwoFibreProductOver.lift_comp_structureFunctor ..) w₀'.val PW
+    (CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor ..) w₀'.val PW
   let := Deformation.naturalLocalizedTangentAddCommGroup PW hD𝒲.satisfiesRS
   let := Deformation.naturalLocalizedTangentModule PW hD𝒲.satisfiesRS
   let := Deformation.naturalLocalizedTangentAddCommGroup QH hH'.satisfiesRS
@@ -439,3 +440,4 @@ end TangentSpace
 end Deformation.Artin
 
 end
+end Stacks

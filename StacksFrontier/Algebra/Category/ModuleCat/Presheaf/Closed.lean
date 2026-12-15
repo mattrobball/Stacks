@@ -38,11 +38,11 @@ variable {C : Type u} [Category.{v} C] {R₀ : Cᵒᵖ ⥤ CommRingCat.{max u v 
 
 /-- **Presheaves of modules are monoidal closed**: the internal hom `ihom M` is right adjoint
 to `M ⊗ -`, by `ihomHomEquiv` and its naturality in the second variable. -/
-instance monoidalClosed :
+instance _root_.Stacks.PresheafOfModules.monoidalClosed :
     MonoidalClosed (PresheafOfModules.{max u v w} (R₀ ⋙ forget₂ CommRingCat RingCat)) where
   closed M :=
     { rightAdj := Adjunction.rightAdjointOfEquiv (F := tensorLeft M)
-        (fun _ N ↦ ihomHomEquiv (M := M) (N := N)) (fun _ _ _ f g ↦ curry_naturality_left f g)
+        (fun _ N ↦ Stacks.PresheafOfModules.ihomHomEquiv (M := M) (N := N)) (fun _ _ _ f g ↦ Stacks.PresheafOfModules.curry_naturality_left f g)
       adj := Adjunction.adjunctionOfEquivRight _ _ }
 
 end PresheafOfModules

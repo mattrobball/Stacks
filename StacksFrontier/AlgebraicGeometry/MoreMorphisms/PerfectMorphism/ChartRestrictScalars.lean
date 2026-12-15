@@ -62,7 +62,8 @@ sections of structure sheaves of schemes in the same universe.
 * [Stacks Project, Tag 0A9F](https://stacks.math.columbia.edu/tag/0A9F)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace StacksDraft.TorAmplitude
 
@@ -172,6 +173,7 @@ end
 end StacksDraft.TorAmplitude
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open StacksDraft.TorAmplitude
 
@@ -195,9 +197,9 @@ Tor clause of perfectness is used; the pseudo-coherence clause is not.
 Over affine charts the derived direct image is derived restriction of scalars
 ([Stacks, Tag 0A9F]), so this is the ring-level content of the affine case of the Tor-dimension
 half of [Stacks, Tag 08EV]. -/
-theorem hasFiniteTorDimensionCanonical_restrictScalars_appLE {X S : Scheme.{u}} (f : X ⟶ S)
-    [AlgebraicGeometry.Perfect f] (U : X.Opens) (hU : IsAffineOpen U) (V : S.Opens)
-    (hV : IsAffineOpen V) (hUV : U ≤ f ⁻¹ᵁ V) :
+theorem hasFiniteTorDimensionCanonical_restrictScalars_appLE {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.Perfect f] (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (V : S.Opens)
+    (hV : AlgebraicGeometry.IsAffineOpen V) (hUV : U ≤ f ⁻¹ᵁ V) :
     letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
     ∀ K : CochainComplex (ModuleCat.{u} Γ(X, U)) ℤ,
       (∃ a b : ℤ, HasTorAmplitudeCanonical Γ(X, U) (DerivedCategory.Q.obj K) a b) →
@@ -209,7 +211,7 @@ theorem hasFiniteTorDimensionCanonical_restrictScalars_appLE {X S : Scheme.{u}} 
   intro K hK
   refine hasFiniteTorDimensionCanonical_restrictScalars Γ(S, V) Γ(X, U) K ?_ hK
   have : Algebra.Perfect Γ(S, V) Γ(X, U) :=
-    RingHom.perfect_algebraMap.mp (HasRingHomProperty.appLE @Perfect f ‹_› ⟨V, hV⟩ ⟨U, hU⟩ hUV)
+    RingHom.perfect_algebraMap.mp (AlgebraicGeometry.HasRingHomProperty.appLE @Perfect f ‹_› ⟨V, hV⟩ ⟨U, hU⟩ hUV)
   let D := canonicalCertifiedDerivedTensoring Γ(S, V)
   obtain ⟨c, d, hcd⟩ :=
     Algebra.Perfect.moduleHasFiniteTorDimension (B := Γ(X, U)) D.comparison D.isLeftDerived
@@ -218,3 +220,4 @@ theorem hasFiniteTorDimensionCanonical_restrictScalars_appLE {X S : Scheme.{u}} 
 end
 
 end AlgebraicGeometry
+end Stacks

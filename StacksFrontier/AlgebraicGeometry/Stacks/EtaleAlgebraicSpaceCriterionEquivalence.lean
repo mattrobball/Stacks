@@ -34,15 +34,17 @@ scheme, which every big fppf site contains (`AlgebraicGeometry.BigFppfSite.conta
 * [Stacks Project, Tag 0CIQ](https://stacks.math.columbia.edu/tag/0CIQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CIQ.** For a 1-morphism `f : 𝒳 ⟶ 𝒴` of algebraic stacks over `S` the following are
 equivalent:
@@ -65,3 +67,4 @@ theorem isEtale_tfae_algebraicSpaceCharts
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -39,21 +39,23 @@ case it is not an isomorphism in general). Its further mate under the localizati
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u} [SmallCategory C] {D : Type u} [SmallCategory D] (v : C ⥤ D) (V : C)
 
 /-- The identity of the restrictions along the two composites of the square
 `v' ⋙ j_{v(V)} = j_V ⋙ v`. -/
 def overPostRestrictionSquareCocontinuousBaseChange :
-    TwoSquare ((whiskeringLeft (Over (v.obj V))ᵒᵖ Dᵒᵖ (Type u)).obj (Over.forget (v.obj V)).op)
-      ((whiskeringLeft Cᵒᵖ Dᵒᵖ (Type u)).obj v.op)
-      ((whiskeringLeft (Over V)ᵒᵖ (Over (v.obj V))ᵒᵖ (Type u)).obj (Over.post (X := V) v).op)
-      ((whiskeringLeft (Over V)ᵒᵖ Cᵒᵖ (Type u)).obj (Over.forget V).op) where
+    TwoSquare ((Functor.whiskeringLeft (Over (v.obj V))ᵒᵖ Dᵒᵖ (Type u)).obj (Over.forget (v.obj V)).op)
+      ((Functor.whiskeringLeft Cᵒᵖ Dᵒᵖ (Type u)).obj v.op)
+      ((Functor.whiskeringLeft (Over V)ᵒᵖ (Over (v.obj V))ᵒᵖ (Type u)).obj (Over.post (X := V) v).op)
+      ((Functor.whiskeringLeft (Over V)ᵒᵖ Cᵒᵖ (Type u)).obj (Over.forget V).op) where
   app P := 𝟙 ((Over.forget V).op ⋙ v.op ⋙ P)
   naturality _ _ _ := rfl
 
@@ -68,8 +70,8 @@ right Kan extension adjunctions of `v` and of `v' = Over.post v`, of the equalit
 restrictions along `v' ⋙ j_{v(V)} = j_V ⋙ v`. -/
 noncomputable def overPostRanBaseChangeCocontinuousBaseChange :
     TwoSquare (v.op.ran (H := Type u))
-      ((whiskeringLeft (Over V)ᵒᵖ Cᵒᵖ (Type u)).obj (Over.forget V).op)
-      ((whiskeringLeft (Over (v.obj V))ᵒᵖ Dᵒᵖ (Type u)).obj (Over.forget (v.obj V)).op)
+      ((Functor.whiskeringLeft (Over V)ᵒᵖ Cᵒᵖ (Type u)).obj (Over.forget V).op)
+      ((Functor.whiskeringLeft (Over (v.obj V))ᵒᵖ Dᵒᵖ (Type u)).obj (Over.forget (v.obj V)).op)
       ((Over.post (X := V) v).op.ran (H := Type u)) :=
   mateEquiv (v.op.ranAdjunction (Type u)) ((Over.post (X := V) v).op.ranAdjunction (Type u))
     (overPostRestrictionSquareCocontinuousBaseChange v V)
@@ -77,11 +79,11 @@ noncomputable def overPostRanBaseChangeCocontinuousBaseChange :
 /-- The transpose of the base change map along `v'` is the counit of the right Kan extension
 along `v`, restricted to `C/V`. -/
 theorem overPostRanBaseChange_counit_cocontinuousBaseChange (P : Cᵒᵖ ⥤ Type u) :
-    ((whiskeringLeft (Over V)ᵒᵖ (Over (v.obj V))ᵒᵖ (Type u)).obj (Over.post (X := V) v).op).map
+    ((Functor.whiskeringLeft (Over V)ᵒᵖ (Over (v.obj V))ᵒᵖ (Type u)).obj (Over.post (X := V) v).op).map
         ((overPostRanBaseChangeCocontinuousBaseChange v V).app P) ≫
         ((Over.post (X := V) v).op.ranAdjunction (Type u)).counit.app
           ((Over.forget V).op ⋙ P) =
-      ((whiskeringLeft (Over V)ᵒᵖ Cᵒᵖ (Type u)).obj (Over.forget V).op).map
+      ((Functor.whiskeringLeft (Over V)ᵒᵖ Cᵒᵖ (Type u)).obj (Over.forget V).op).map
         ((v.op.ranAdjunction (Type u)).counit.app P) :=
   (mateEquiv_counit (v.op.ranAdjunction (Type u))
     ((Over.post (X := V) v).op.ranAdjunction (Type u))
@@ -93,7 +95,7 @@ right Kan extension along `v`, restricted to `C/V`. -/
 theorem overPostRanBaseChange_app_cocontinuousBaseChange (P : Cᵒᵖ ⥤ Type u) :
     (overPostRanBaseChangeCocontinuousBaseChange v V).app P =
       ((Over.post (X := V) v).op.ranAdjunction (Type u)).homEquiv _ _
-        (((whiskeringLeft (Over V)ᵒᵖ Cᵒᵖ (Type u)).obj (Over.forget V).op).map
+        (((Functor.whiskeringLeft (Over V)ᵒᵖ Cᵒᵖ (Type u)).obj (Over.forget V).op).map
           ((v.op.ranAdjunction (Type u)).counit.app P)) := by
   refine (Equiv.symm_apply_eq _).mp ?_
   rw [Adjunction.homEquiv_counit]
@@ -106,9 +108,9 @@ theorem overPostRanBaseChange_homEquiv_symm_cocontinuousBaseChange {A : Dᵒᵖ 
     {B : Cᵒᵖ ⥤ Type u}
     (β : A ⟶ (v.op.ran (H := Type u)).obj B) :
     (((Over.post (X := V) v).op.ranAdjunction (Type u)).homEquiv _ _).symm
-        (((whiskeringLeft (Over (v.obj V))ᵒᵖ Dᵒᵖ (Type u)).obj (Over.forget (v.obj V)).op).map β ≫
+        (((Functor.whiskeringLeft (Over (v.obj V))ᵒᵖ Dᵒᵖ (Type u)).obj (Over.forget (v.obj V)).op).map β ≫
           (overPostRanBaseChangeCocontinuousBaseChange v V).app B) =
-      ((whiskeringLeft (Over V)ᵒᵖ Cᵒᵖ (Type u)).obj (Over.forget V).op).map
+      ((Functor.whiskeringLeft (Over V)ᵒᵖ Cᵒᵖ (Type u)).obj (Over.forget V).op).map
         (((v.op.ranAdjunction (Type u)).homEquiv _ _).symm β) := by
   rw [overPostRanBaseChange_app_cocontinuousBaseChange, Adjunction.homEquiv_naturality_left_symm]
   refine (congrArg (_ ≫ ·) (Equiv.symm_apply_apply _ _)).trans ?_
@@ -184,3 +186,4 @@ theorem isIso_mateEquiv_overPostSheafBaseChange_cocontinuousBaseChange :
   exact h'
 
 end CategoryTheory.Functor
+end Stacks

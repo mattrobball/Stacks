@@ -194,43 +194,43 @@ variable {R : Type u} [CommRing R] {A B : CosimplicialObject (CommAlgCat.{v, u} 
 /-- A cosimplicial module is cartesian exactly when it is cartesian as a presheaf of modules on
 `SimplexCategoryᵒᵖ`: the base-change map of a cosimplicial transition map is the base-change
 comparison of the corresponding restriction map. -/
-theorem cartesian_iff (M : CosimplicialModule.{u, v, max w v} A) :
-    M.Cartesian ↔ cartesianModules (cosimplicialRingPresheaf A) M :=
+theorem _root_.Stacks.CategoryTheory.CosimplicialModule.cartesian_iff (M : Stacks.CategoryTheory.CosimplicialModule.{u, v, max w v} A) :
+    M.Cartesian ↔ cartesianModules (Stacks.CategoryTheory.cosimplicialRingPresheaf A) M :=
   ⟨fun h _ _ g => h g.unop.unop, fun h _ _ g => h g.op.op⟩
 
 /-- The category of cartesian cosimplicial modules over a cosimplicial commutative algebra: the
 full subcategory of the cosimplicial `A`-modules on those that are cartesian. -/
-abbrev CartesianCosimplicialModule (A : CosimplicialObject (CommAlgCat.{v, u} R)) :=
-  (cartesianModules.{0, 0, v, max w v} (cosimplicialRingPresheaf A)).FullSubcategory
+abbrev _root_.Stacks.CategoryTheory.CosimplicialModule.CartesianCosimplicialModule (A : CosimplicialObject (CommAlgCat.{v, u} R)) :=
+  (cartesianModules.{0, 0, v, max w v} (Stacks.CategoryTheory.cosimplicialRingPresheaf A)).FullSubcategory
 
 /-- The morphism of presheaves of commutative rings on `SimplexCategoryᵒᵖ` attached to a morphism
 of cosimplicial commutative `R`-algebras. -/
-def ringPresheafMap (α : A ⟶ B) : cosimplicialRingPresheaf A ⟶ cosimplicialRingPresheaf B :=
+def _root_.Stacks.CategoryTheory.CosimplicialModule.ringPresheafMap (α : A ⟶ B) : Stacks.CategoryTheory.cosimplicialRingPresheaf A ⟶ Stacks.CategoryTheory.cosimplicialRingPresheaf B :=
   Functor.whiskerLeft (unopUnop SimplexCategory)
     (Functor.whiskerRight α (forget₂ (CommAlgCat R) CommRingCat))
 
 /-- **The base-change functor `M ↦ M ⊗_{A} B` on cartesian cosimplicial modules**, attached to a
 morphism `A ⟶ B` of cosimplicial commutative `R`-algebras.  This is the functor of
 Stacks 039Y (4). -/
-noncomputable def cartesianBaseChange (α : A ⟶ B) :
-    CartesianCosimplicialModule.{u, v, w} A ⥤ CartesianCosimplicialModule.{u, v, w} B :=
-  Stacks.PresheafOfModules.ChangeOfRings.cartesianChangeOfRings (ringPresheafMap α)
+noncomputable def _root_.Stacks.CategoryTheory.CosimplicialModule.cartesianBaseChange (α : A ⟶ B) :
+    Stacks.CategoryTheory.CosimplicialModule.CartesianCosimplicialModule.{u, v, w} A ⥤ Stacks.CategoryTheory.CosimplicialModule.CartesianCosimplicialModule.{u, v, w} B :=
+  Stacks.PresheafOfModules.ChangeOfRings.cartesianChangeOfRings (Stacks.CategoryTheory.CosimplicialModule.ringPresheafMap α)
 
 /-- Base change on cartesian cosimplicial modules is functorial in the morphism of cosimplicial
 algebras, up to isomorphism: `M ⊗_A D` is `(M ⊗_A B) ⊗_B D`. -/
-noncomputable def cartesianBaseChangeCompIso {D : CosimplicialObject (CommAlgCat.{v, u} R)}
+noncomputable def _root_.Stacks.CategoryTheory.CosimplicialModule.cartesianBaseChangeCompIso {D : CosimplicialObject (CommAlgCat.{v, u} R)}
     (α : A ⟶ B) (α' : B ⟶ D) :
-    cartesianBaseChange.{u, v, w} α ⋙ cartesianBaseChange.{u, v, w} α' ≅
-      cartesianBaseChange.{u, v, w} (α ≫ α') :=
+    Stacks.CategoryTheory.CosimplicialModule.cartesianBaseChange.{u, v, w} α ⋙ Stacks.CategoryTheory.CosimplicialModule.cartesianBaseChange.{u, v, w} α' ≅
+      Stacks.CategoryTheory.CosimplicialModule.cartesianBaseChange.{u, v, w} (α ≫ α') :=
   Stacks.PresheafOfModules.ChangeOfRings.cartesianChangeOfRingsCompIso
-    (ringPresheafMap α) (ringPresheafMap α')
+    (Stacks.CategoryTheory.CosimplicialModule.ringPresheafMap α) (Stacks.CategoryTheory.CosimplicialModule.ringPresheafMap α')
 
 /-- Base change along the identity of a cosimplicial algebra is the identity, up to
 isomorphism. -/
-noncomputable def cartesianBaseChangeIdIso (A : CosimplicialObject (CommAlgCat.{v, u} R)) :
-    cartesianBaseChange.{u, v, w} (𝟙 A) ≅
-      Functor.id (CartesianCosimplicialModule.{u, v, w} A) :=
-  Stacks.PresheafOfModules.ChangeOfRings.cartesianChangeOfRingsIdIso (cosimplicialRingPresheaf A)
+noncomputable def _root_.Stacks.CategoryTheory.CosimplicialModule.cartesianBaseChangeIdIso (A : CosimplicialObject (CommAlgCat.{v, u} R)) :
+    Stacks.CategoryTheory.CosimplicialModule.cartesianBaseChange.{u, v, w} (𝟙 A) ≅
+      Functor.id (Stacks.CategoryTheory.CosimplicialModule.CartesianCosimplicialModule.{u, v, w} A) :=
+  Stacks.PresheafOfModules.ChangeOfRings.cartesianChangeOfRingsIdIso (Stacks.CategoryTheory.cosimplicialRingPresheaf A)
 
 section HomotopyInvariance
 
@@ -240,323 +240,323 @@ variable {f g : A ⟶ B} (H : SimplicialObject.Homotopy (NatTrans.op f) (NatTran
 
 /-- The ring maps `A_{n+1} ⟶ B_n` of a cosimplicial homotopy, read as the components of the
 simplicial homotopy between the opposite morphisms. -/
-abbrev homotopyRingMap (n : ℕ) (i : Fin (n + 1)) :
-    (cosimplicialRingPresheaf A).obj (op (op ⦋n + 1⦌)) →+*
-      (cosimplicialRingPresheaf B).obj (op (op ⦋n⦌)) :=
+abbrev _root_.Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap (n : ℕ) (i : Fin (n + 1)) :
+    (Stacks.CategoryTheory.cosimplicialRingPresheaf A).obj (op (op ⦋n + 1⦌)) →+*
+      (Stacks.CategoryTheory.cosimplicialRingPresheaf B).obj (op (op ⦋n⦌)) :=
   ((forget₂ (CommAlgCat.{v, u} R) CommRingCat).map (H.h i).unop).hom
 
 /-- The ring map `A_n ⟶ B_n` of a morphism of cosimplicial algebras. -/
-abbrev componentRingMap (α : A ⟶ B) (n : SimplexCategory) :
-    (cosimplicialRingPresheaf A).obj (op (op n)) →+*
-      (cosimplicialRingPresheaf B).obj (op (op n)) :=
-  ((ringPresheafMap α).app (op (op n))).hom
+abbrev _root_.Stacks.CategoryTheory.CosimplicialModule.componentRingMap (α : A ⟶ B) (n : SimplexCategory) :
+    (Stacks.CategoryTheory.cosimplicialRingPresheaf A).obj (op (op n)) →+*
+      (Stacks.CategoryTheory.cosimplicialRingPresheaf B).obj (op (op n)) :=
+  ((Stacks.CategoryTheory.CosimplicialModule.ringPresheafMap α).app (op (op n))).hom
 
 /-- Naturality of the ring maps `A_n ⟶ B_n` of a morphism of cosimplicial algebras with respect
 to the transition maps. -/
-theorem componentRingMap_naturality (α : A ⟶ B) {X Y : SimplexCategoryᵒᵖᵒᵖ} (φ : X ⟶ Y) :
-    ((cosimplicialRingPresheaf B).map φ).hom.comp ((ringPresheafMap α).app X).hom =
-      ((ringPresheafMap α).app Y).hom.comp ((cosimplicialRingPresheaf A).map φ).hom :=
-  (congrArg CommRingCat.Hom.hom ((ringPresheafMap α).naturality φ)).symm
+theorem _root_.Stacks.CategoryTheory.CosimplicialModule.componentRingMap_naturality (α : A ⟶ B) {X Y : SimplexCategoryᵒᵖᵒᵖ} (φ : X ⟶ Y) :
+    ((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map φ).hom.comp ((Stacks.CategoryTheory.CosimplicialModule.ringPresheafMap α).app X).hom =
+      ((Stacks.CategoryTheory.CosimplicialModule.ringPresheafMap α).app Y).hom.comp ((Stacks.CategoryTheory.cosimplicialRingPresheaf A).map φ).hom :=
+  (congrArg CommRingCat.Hom.hom ((Stacks.CategoryTheory.CosimplicialModule.ringPresheafMap α).naturality φ)).symm
 
 /-- The degree-zero component of `f` is the homotopy map `h_0 : A_1 ⟶ B_0` composed with the
 coface `δ 1`. -/
-theorem homotopyRingMap_zero_cof_one :
-    componentRingMap f ⦋0⦌ =
-      (homotopyRingMap H 0 0).comp ((cosimplicialRingPresheaf A).map (cof₀ 1)).hom :=
+theorem _root_.Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap_zero_cof_one :
+    Stacks.CategoryTheory.CosimplicialModule.componentRingMap f ⦋0⦌ =
+      (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap H 0 0).comp ((Stacks.CategoryTheory.cosimplicialRingPresheaf A).map (cof₀ 1)).hom :=
   (congrArg (fun φ => ((forget₂ (CommAlgCat.{v, u} R) CommRingCat).map φ.unop).hom)
     (H.h_last_comp_δ_last 0)).symm
 
 /-- The degree-zero component of `g` is the homotopy map `h_0 : A_1 ⟶ B_0` composed with the
 coface `δ 0`. -/
-theorem homotopyRingMap_zero_cof_zero :
-    componentRingMap g ⦋0⦌ =
-      (homotopyRingMap H 0 0).comp ((cosimplicialRingPresheaf A).map (cof₀ 0)).hom :=
+theorem _root_.Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap_zero_cof_zero :
+    Stacks.CategoryTheory.CosimplicialModule.componentRingMap g ⦋0⦌ =
+      (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap H 0 0).comp ((Stacks.CategoryTheory.cosimplicialRingPresheaf A).map (cof₀ 0)).hom :=
   (congrArg (fun φ => ((forget₂ (CommAlgCat.{v, u} R) CommRingCat).map φ.unop).hom)
     (H.h_zero_comp_δ_zero 0)).symm
 
 /-- The degree-one component of `f` is the homotopy map `h_1 : A_2 ⟶ B_1` composed with the
 coface `δ 2`. -/
-theorem homotopyRingMap_one_cof_two :
-    componentRingMap f ⦋1⦌ =
-      (homotopyRingMap H 1 1).comp ((cosimplicialRingPresheaf A).map (cof₁ 2)).hom :=
+theorem _root_.Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap_one_cof_two :
+    Stacks.CategoryTheory.CosimplicialModule.componentRingMap f ⦋1⦌ =
+      (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap H 1 1).comp ((Stacks.CategoryTheory.cosimplicialRingPresheaf A).map (cof₁ 2)).hom :=
   (congrArg (fun φ => ((forget₂ (CommAlgCat.{v, u} R) CommRingCat).map φ.unop).hom)
     (H.h_last_comp_δ_last 1)).symm
 
 /-- The degree-one component of `g` is the homotopy map `h_0 : A_2 ⟶ B_1` composed with the
 coface `δ 0`. -/
-theorem homotopyRingMap_zero_cof₁_zero :
-    componentRingMap g ⦋1⦌ =
-      (homotopyRingMap H 1 0).comp ((cosimplicialRingPresheaf A).map (cof₁ 0)).hom :=
+theorem _root_.Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap_zero_cof₁_zero :
+    Stacks.CategoryTheory.CosimplicialModule.componentRingMap g ⦋1⦌ =
+      (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap H 1 0).comp ((Stacks.CategoryTheory.cosimplicialRingPresheaf A).map (cof₁ 0)).hom :=
   (congrArg (fun φ => ((forget₂ (CommAlgCat.{v, u} R) CommRingCat).map φ.unop).hom)
     (H.h_zero_comp_δ_zero 1)).symm
 
 /-- The two homotopy maps `h_0, h_1 : A_2 ⟶ B_1` agree after composition with the coface
 `δ 1 : A_1 ⟶ A_2`. -/
-theorem homotopyRingMap_cof₁_one :
-    (homotopyRingMap H 1 0).comp ((cosimplicialRingPresheaf A).map (cof₁ 1)).hom =
-      (homotopyRingMap H 1 1).comp ((cosimplicialRingPresheaf A).map (cof₁ 1)).hom :=
+theorem _root_.Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap_cof₁_one :
+    (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap H 1 0).comp ((Stacks.CategoryTheory.cosimplicialRingPresheaf A).map (cof₁ 1)).hom =
+      (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap H 1 1).comp ((Stacks.CategoryTheory.cosimplicialRingPresheaf A).map (cof₁ 1)).hom :=
   (congrArg (fun φ => ((forget₂ (CommAlgCat.{v, u} R) CommRingCat).map φ.unop).hom)
     (H.h_succ_comp_δ_castSucc_succ (n := 0) 0)).symm
 
 /-- The homotopy map `h_0 : A_1 ⟶ B_0` followed by the coface `δ 0` of `B` is the homotopy map
 `h_1 : A_2 ⟶ B_1` composed with the coface `δ 0` of `A`. -/
-theorem homotopyRingMap_face_zero :
-    ((cosimplicialRingPresheaf B).map (cof₀ 0)).hom.comp (homotopyRingMap H 0 0) =
-      (homotopyRingMap H 1 1).comp ((cosimplicialRingPresheaf A).map (cof₁ 0)).hom :=
+theorem _root_.Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap_face_zero :
+    ((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ 0)).hom.comp (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap H 0 0) =
+      (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap H 1 1).comp ((Stacks.CategoryTheory.cosimplicialRingPresheaf A).map (cof₁ 0)).hom :=
   (congrArg (fun φ => ((forget₂ (CommAlgCat.{v, u} R) CommRingCat).map φ.unop).hom)
     (H.h_succ_comp_δ_castSucc_of_lt (n := 0) 0 0 le_rfl)).symm
 
 /-- The homotopy map `h_0 : A_1 ⟶ B_0` followed by the coface `δ 1` of `B` is the homotopy map
 `h_0 : A_2 ⟶ B_1` composed with the coface `δ 2` of `A`. -/
-theorem homotopyRingMap_face_one :
-    ((cosimplicialRingPresheaf B).map (cof₀ 1)).hom.comp (homotopyRingMap H 0 0) =
-      (homotopyRingMap H 1 0).comp ((cosimplicialRingPresheaf A).map (cof₁ 2)).hom :=
+theorem _root_.Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap_face_one :
+    ((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ 1)).hom.comp (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap H 0 0) =
+      (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap H 1 0).comp ((Stacks.CategoryTheory.cosimplicialRingPresheaf A).map (cof₁ 2)).hom :=
   (congrArg (fun φ => ((forget₂ (CommAlgCat.{v, u} R) CommRingCat).map φ.unop).hom)
     (H.h_castSucc_comp_δ_succ_of_lt (n := 0) 1 0 (by decide))).symm
 
 
-variable (M : PresheafOfModules.{max w v} (ringPresheaf (cosimplicialRingPresheaf A)))
-  (hM : cartesianModules (cosimplicialRingPresheaf A) M)
+variable (M : PresheafOfModules.{max w v} (ringPresheaf (Stacks.CategoryTheory.cosimplicialRingPresheaf A)))
+  (hM : cartesianModules (Stacks.CategoryTheory.cosimplicialRingPresheaf A) M)
 
 include hM in
 /-- The degree-zero component `B_0 ⊗_{f_0} M_0 ⟶ B_0 ⊗_{g_0} M_0` of the isomorphism of base
 changes defined by a cosimplicial homotopy `h` from `f` to `g`: with `h_0 : A_1 ⟶ B_0` the
 homotopy in degree `0`, so that `f_0 = h_0 ∘ δ¹` and `g_0 = h_0 ∘ δ⁰`, it is
 `B_0 ⊗_{f_0} M_0 ≅ B_0 ⊗_{h_0} M_1 ≅ B_0 ⊗_{g_0} M_0`, both steps being transport maps. -/
-noncomputable def homotopyBaseChangeZero :
-    (ModuleCat.extendScalars (componentRingMap f ⦋0⦌)).obj (M.obj (op (op ⦋0⦌))) ⟶
-      (ModuleCat.extendScalars (componentRingMap g ⦋0⦌)).obj (M.obj (op (op ⦋0⦌))) :=
+noncomputable def _root_.Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeZero :
+    (ModuleCat.extendScalars (Stacks.CategoryTheory.CosimplicialModule.componentRingMap f ⦋0⦌)).obj (M.obj (op (op ⦋0⦌))) ⟶
+      (ModuleCat.extendScalars (Stacks.CategoryTheory.CosimplicialModule.componentRingMap g ⦋0⦌)).obj (M.obj (op (op ⦋0⦌))) :=
   haveI := hM (cof₀ 0)
-  transport M (cof₀ 1) (homotopyRingMap H 0 0) (componentRingMap f ⦋0⦌)
-      (homotopyRingMap_zero_cof_one H) ≫
-    inv (transport M (cof₀ 0) (homotopyRingMap H 0 0) (componentRingMap g ⦋0⦌)
-      (homotopyRingMap_zero_cof_zero H))
+  transport M (cof₀ 1) (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap H 0 0) (Stacks.CategoryTheory.CosimplicialModule.componentRingMap f ⦋0⦌)
+      (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap_zero_cof_one H) ≫
+    inv (transport M (cof₀ 0) (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap H 0 0) (Stacks.CategoryTheory.CosimplicialModule.componentRingMap g ⦋0⦌)
+      (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap_zero_cof_zero H))
 
 /-- The degree-zero component of the morphism of base changes of a homotopy is an isomorphism. -/
-instance : IsIso (homotopyBaseChangeZero H M hM) := by
+instance _root_.Stacks.CategoryTheory.CosimplicialModule.instIsIsoModuleCatCarrierObjOppositeSimplexCategoryCommRingCatCosimplicialRingPresheafOpMkOfNatNatHomotopyBaseChangeZero : IsIso (Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeZero H M hM) := by
   have := hM (cof₀ 0); have := hM (cof₀ 1)
-  unfold homotopyBaseChangeZero
+  unfold Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeZero
   infer_instance
 
 include hM in
 /-- The degree-one component of the base-change isomorphism of a homotopy: the two homotopy maps
 `A_2 ⟶ B_1` connect `f_1` and `g_1` in two steps of transport maps. -/
-noncomputable def homotopyBaseChangeOne :
-    (ModuleCat.extendScalars (componentRingMap f ⦋1⦌)).obj (M.obj (op (op ⦋1⦌))) ⟶
-      (ModuleCat.extendScalars (componentRingMap g ⦋1⦌)).obj (M.obj (op (op ⦋1⦌))) :=
+noncomputable def _root_.Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeOne :
+    (ModuleCat.extendScalars (Stacks.CategoryTheory.CosimplicialModule.componentRingMap f ⦋1⦌)).obj (M.obj (op (op ⦋1⦌))) ⟶
+      (ModuleCat.extendScalars (Stacks.CategoryTheory.CosimplicialModule.componentRingMap g ⦋1⦌)).obj (M.obj (op (op ⦋1⦌))) :=
   haveI := hM (cof₁ 0); haveI := hM (cof₁ 1)
-  transport M (cof₁ 2) (homotopyRingMap H 1 1) (componentRingMap f ⦋1⦌)
-      (homotopyRingMap_one_cof_two H) ≫
-    inv (transport M (cof₁ 1) (homotopyRingMap H 1 1)
-      ((homotopyRingMap H 1 0).comp ((cosimplicialRingPresheaf A).map (cof₁ 1)).hom)
-      (homotopyRingMap_cof₁_one H)) ≫
-    transport M (cof₁ 1) (homotopyRingMap H 1 0)
-      ((homotopyRingMap H 1 0).comp ((cosimplicialRingPresheaf A).map (cof₁ 1)).hom) rfl ≫
-    inv (transport M (cof₁ 0) (homotopyRingMap H 1 0) (componentRingMap g ⦋1⦌)
-      (homotopyRingMap_zero_cof₁_zero H))
+  transport M (cof₁ 2) (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap H 1 1) (Stacks.CategoryTheory.CosimplicialModule.componentRingMap f ⦋1⦌)
+      (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap_one_cof_two H) ≫
+    inv (transport M (cof₁ 1) (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap H 1 1)
+      ((Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap H 1 0).comp ((Stacks.CategoryTheory.cosimplicialRingPresheaf A).map (cof₁ 1)).hom)
+      (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap_cof₁_one H)) ≫
+    transport M (cof₁ 1) (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap H 1 0)
+      ((Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap H 1 0).comp ((Stacks.CategoryTheory.cosimplicialRingPresheaf A).map (cof₁ 1)).hom) rfl ≫
+    inv (transport M (cof₁ 0) (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap H 1 0) (Stacks.CategoryTheory.CosimplicialModule.componentRingMap g ⦋1⦌)
+      (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap_zero_cof₁_zero H))
 
 /-- The compatibility of `homotopyBaseChangeZero` and `homotopyBaseChangeOne` with a coface
 `δ i : ⦋0⦌ ⟶ ⦋1⦌`, reduced to the identity `key` between transport maps. -/
-private theorem homotopyBaseChange_cof_aux_of (i : Fin 2)
+private theorem _root_.Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChange_cof_aux_of (i : Fin 2)
     [IsIso (restrictionBaseChange M (cof₀ 0))] [IsIso (restrictionBaseChange M (cof₀ 1))]
-    (key : transport M (cof₀ i) (componentRingMap f ⦋1⦌)
-        (((cosimplicialRingPresheaf B).map (cof₀ i)).hom.comp (componentRingMap f ⦋0⦌))
-        (componentRingMap_naturality f _) ≫ homotopyBaseChangeOne H M hM =
-      transport M (cof₀ 1) (((cosimplicialRingPresheaf B).map (cof₀ i)).hom.comp
-          (homotopyRingMap H 0 0))
-        (((cosimplicialRingPresheaf B).map (cof₀ i)).hom.comp (componentRingMap f ⦋0⦌))
-        (congrArg (RingHom.comp _) (homotopyRingMap_zero_cof_one H)) ≫
-      inv (transport M (cof₀ 0) (((cosimplicialRingPresheaf B).map (cof₀ i)).hom.comp
-          (homotopyRingMap H 0 0))
-        (((cosimplicialRingPresheaf B).map (cof₀ i)).hom.comp (componentRingMap g ⦋0⦌))
-        (congrArg (RingHom.comp _) (homotopyRingMap_zero_cof_zero H))) ≫
-        transport M (cof₀ i) (componentRingMap g ⦋1⦌)
-          (((cosimplicialRingPresheaf B).map (cof₀ i)).hom.comp (componentRingMap g ⦋0⦌))
-          (componentRingMap_naturality g _)) :
-    (ModuleCat.extendScalarsSemilinear (componentRingMap f ⦋0⦌)
-        ((cosimplicialRingPresheaf B).map (cof₀ i)).hom
-        (((cosimplicialRingPresheaf B).map (cof₀ i)).hom.comp (componentRingMap f ⦋0⦌)) rfl
+    (key : transport M (cof₀ i) (Stacks.CategoryTheory.CosimplicialModule.componentRingMap f ⦋1⦌)
+        (((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ i)).hom.comp (Stacks.CategoryTheory.CosimplicialModule.componentRingMap f ⦋0⦌))
+        (Stacks.CategoryTheory.CosimplicialModule.componentRingMap_naturality f _) ≫ Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeOne H M hM =
+      transport M (cof₀ 1) (((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ i)).hom.comp
+          (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap H 0 0))
+        (((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ i)).hom.comp (Stacks.CategoryTheory.CosimplicialModule.componentRingMap f ⦋0⦌))
+        (congrArg (RingHom.comp _) (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap_zero_cof_one H)) ≫
+      inv (transport M (cof₀ 0) (((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ i)).hom.comp
+          (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap H 0 0))
+        (((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ i)).hom.comp (Stacks.CategoryTheory.CosimplicialModule.componentRingMap g ⦋0⦌))
+        (congrArg (RingHom.comp _) (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap_zero_cof_zero H))) ≫
+        transport M (cof₀ i) (Stacks.CategoryTheory.CosimplicialModule.componentRingMap g ⦋1⦌)
+          (((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ i)).hom.comp (Stacks.CategoryTheory.CosimplicialModule.componentRingMap g ⦋0⦌))
+          (Stacks.CategoryTheory.CosimplicialModule.componentRingMap_naturality g _)) :
+    (Stacks.ModuleCat.extendScalarsSemilinear (Stacks.CategoryTheory.CosimplicialModule.componentRingMap f ⦋0⦌)
+        ((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ i)).hom
+        (((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ i)).hom.comp (Stacks.CategoryTheory.CosimplicialModule.componentRingMap f ⦋0⦌)) rfl
           (M.obj (op (op ⦋0⦌))) ≫
-        (ModuleCat.restrictScalars ((cosimplicialRingPresheaf B).map (cof₀ i)).hom).map
-          (transport M (cof₀ i) (componentRingMap f ⦋1⦌) _
-            (componentRingMap_naturality f (cof₀ i)))) ≫
-        (ModuleCat.restrictScalars ((cosimplicialRingPresheaf B).map (cof₀ i)).hom).map
-          (homotopyBaseChangeOne H M hM) =
-      homotopyBaseChangeZero H M hM ≫
-        (ModuleCat.extendScalarsSemilinear (componentRingMap g ⦋0⦌)
-          ((cosimplicialRingPresheaf B).map (cof₀ i)).hom
-          (((cosimplicialRingPresheaf B).map (cof₀ i)).hom.comp (componentRingMap g ⦋0⦌)) rfl
+        (ModuleCat.restrictScalars ((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ i)).hom).map
+          (transport M (cof₀ i) (Stacks.CategoryTheory.CosimplicialModule.componentRingMap f ⦋1⦌) _
+            (Stacks.CategoryTheory.CosimplicialModule.componentRingMap_naturality f (cof₀ i)))) ≫
+        (ModuleCat.restrictScalars ((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ i)).hom).map
+          (Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeOne H M hM) =
+      Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeZero H M hM ≫
+        (Stacks.ModuleCat.extendScalarsSemilinear (Stacks.CategoryTheory.CosimplicialModule.componentRingMap g ⦋0⦌)
+          ((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ i)).hom
+          (((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ i)).hom.comp (Stacks.CategoryTheory.CosimplicialModule.componentRingMap g ⦋0⦌)) rfl
             (M.obj (op (op ⦋0⦌))) ≫
-          (ModuleCat.restrictScalars ((cosimplicialRingPresheaf B).map (cof₀ i)).hom).map
-            (transport M (cof₀ i) (componentRingMap g ⦋1⦌) _
-              (componentRingMap_naturality g (cof₀ i)))) := by
-  rw [homotopyBaseChangeZero, Category.assoc, Category.assoc,
+          (ModuleCat.restrictScalars ((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ i)).hom).map
+            (transport M (cof₀ i) (Stacks.CategoryTheory.CosimplicialModule.componentRingMap g ⦋1⦌) _
+              (Stacks.CategoryTheory.CosimplicialModule.componentRingMap_naturality g (cof₀ i)))) := by
+  rw [Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeZero, Category.assoc, Category.assoc,
     inv_transport_comp_extendScalarsSemilinear_assoc M (cof₀ 0)
-      ((cosimplicialRingPresheaf B).map (cof₀ i)).hom (homotopyRingMap H 0 0)
-      (componentRingMap g ⦋0⦌) (homotopyRingMap_zero_cof_zero H)
-      (((cosimplicialRingPresheaf B).map (cof₀ i)).hom.comp (homotopyRingMap H 0 0)) rfl _ rfl
-      (congrArg (((cosimplicialRingPresheaf B).map (cof₀ i)).hom.comp ·)
-        (homotopyRingMap_zero_cof_zero H)),
+      ((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ i)).hom (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap H 0 0)
+      (Stacks.CategoryTheory.CosimplicialModule.componentRingMap g ⦋0⦌) (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap_zero_cof_zero H)
+      (((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ i)).hom.comp (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap H 0 0)) rfl _ rfl
+      (congrArg (((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ i)).hom.comp ·)
+        (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap_zero_cof_zero H)),
     transport_comp_extendScalarsSemilinear_assoc M (cof₀ 1)
-      ((cosimplicialRingPresheaf B).map (cof₀ i)).hom (homotopyRingMap H 0 0)
-      (componentRingMap f ⦋0⦌) (homotopyRingMap_zero_cof_one H)
-      (((cosimplicialRingPresheaf B).map (cof₀ i)).hom.comp (homotopyRingMap H 0 0)) rfl _ rfl
-      (congrArg (((cosimplicialRingPresheaf B).map (cof₀ i)).hom.comp ·)
-        (homotopyRingMap_zero_cof_one H)),
+      ((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ i)).hom (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap H 0 0)
+      (Stacks.CategoryTheory.CosimplicialModule.componentRingMap f ⦋0⦌) (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap_zero_cof_one H)
+      (((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ i)).hom.comp (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap H 0 0)) rfl _ rfl
+      (congrArg (((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ i)).hom.comp ·)
+        (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap_zero_cof_one H)),
     ← Functor.map_comp, ← Functor.map_comp, ← Functor.map_comp]
-  exact congrArg (fun φ => ModuleCat.extendScalarsSemilinear (componentRingMap f ⦋0⦌)
-      ((cosimplicialRingPresheaf B).map (cof₀ i)).hom _ rfl (M.obj (op (op ⦋0⦌))) ≫
-        (ModuleCat.restrictScalars ((cosimplicialRingPresheaf B).map (cof₀ i)).hom).map φ) key
+  exact congrArg (fun φ => Stacks.ModuleCat.extendScalarsSemilinear (Stacks.CategoryTheory.CosimplicialModule.componentRingMap f ⦋0⦌)
+      ((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ i)).hom _ rfl (M.obj (op (op ⦋0⦌))) ≫
+        (ModuleCat.restrictScalars ((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ i)).hom).map φ) key
 
 include hM in
 /-- The compatibility of `homotopyBaseChangeZero` and `homotopyBaseChangeOne` with the coface
 `δ 1 : ⦋0⦌ ⟶ ⦋1⦌`, with the transition maps of the base changes written out as extension of
 scalars followed by transport. -/
-theorem homotopyBaseChange_cof_1_aux :
-    (ModuleCat.extendScalarsSemilinear (componentRingMap f ⦋0⦌)
-        ((cosimplicialRingPresheaf B).map (cof₀ 1)).hom
-        (((cosimplicialRingPresheaf B).map (cof₀ 1)).hom.comp (componentRingMap f ⦋0⦌)) rfl
+theorem _root_.Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChange_cof_1_aux :
+    (Stacks.ModuleCat.extendScalarsSemilinear (Stacks.CategoryTheory.CosimplicialModule.componentRingMap f ⦋0⦌)
+        ((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ 1)).hom
+        (((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ 1)).hom.comp (Stacks.CategoryTheory.CosimplicialModule.componentRingMap f ⦋0⦌)) rfl
           (M.obj (op (op ⦋0⦌))) ≫
-        (ModuleCat.restrictScalars ((cosimplicialRingPresheaf B).map (cof₀ 1)).hom).map
-          (transport M (cof₀ 1) (componentRingMap f ⦋1⦌) _
-            (componentRingMap_naturality f (cof₀ 1)))) ≫
-        (ModuleCat.restrictScalars ((cosimplicialRingPresheaf B).map (cof₀ 1)).hom).map
-          (homotopyBaseChangeOne H M hM) =
-      homotopyBaseChangeZero H M hM ≫
-        (ModuleCat.extendScalarsSemilinear (componentRingMap g ⦋0⦌)
-          ((cosimplicialRingPresheaf B).map (cof₀ 1)).hom
-          (((cosimplicialRingPresheaf B).map (cof₀ 1)).hom.comp (componentRingMap g ⦋0⦌)) rfl
+        (ModuleCat.restrictScalars ((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ 1)).hom).map
+          (transport M (cof₀ 1) (Stacks.CategoryTheory.CosimplicialModule.componentRingMap f ⦋1⦌) _
+            (Stacks.CategoryTheory.CosimplicialModule.componentRingMap_naturality f (cof₀ 1)))) ≫
+        (ModuleCat.restrictScalars ((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ 1)).hom).map
+          (Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeOne H M hM) =
+      Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeZero H M hM ≫
+        (Stacks.ModuleCat.extendScalarsSemilinear (Stacks.CategoryTheory.CosimplicialModule.componentRingMap g ⦋0⦌)
+          ((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ 1)).hom
+          (((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ 1)).hom.comp (Stacks.CategoryTheory.CosimplicialModule.componentRingMap g ⦋0⦌)) rfl
             (M.obj (op (op ⦋0⦌))) ≫
-          (ModuleCat.restrictScalars ((cosimplicialRingPresheaf B).map (cof₀ 1)).hom).map
-            (transport M (cof₀ 1) (componentRingMap g ⦋1⦌) _
-              (componentRingMap_naturality g (cof₀ 1)))) := by
+          (ModuleCat.restrictScalars ((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ 1)).hom).map
+            (transport M (cof₀ 1) (Stacks.CategoryTheory.CosimplicialModule.componentRingMap g ⦋1⦌) _
+              (Stacks.CategoryTheory.CosimplicialModule.componentRingMap_naturality g (cof₀ 1)))) := by
   have := hM (cof₀ 0); have := hM (cof₀ 1); have := hM (cof₁ 0); have := hM (cof₁ 1)
   have := hM (cof₁ 2); have := hM (vert₂ 0); have := hM (vert₂ 1); have := hM (vert₂ 2)
-  refine homotopyBaseChange_cof_aux_of H M hM 1 ?_
-  rw [homotopyBaseChangeOne]
-  exact homotopyTransport_one (homotopyRingMap H 1 0) (homotopyRingMap H 1 1)
-    (componentRingMap f ⦋1⦌)
-    (componentRingMap g ⦋1⦌)
-    (((cosimplicialRingPresheaf B).map (cof₀ 1)).hom.comp (homotopyRingMap H 0 0))
-    ((homotopyRingMap H 1 0).comp ((cosimplicialRingPresheaf A).map (cof₁ 1)).hom)
-    (((cosimplicialRingPresheaf B).map (cof₀ 1)).hom.comp (componentRingMap f ⦋0⦌))
-    (((cosimplicialRingPresheaf B).map (cof₀ 1)).hom.comp (componentRingMap g ⦋0⦌))
-    (homotopyRingMap_one_cof_two H) (homotopyRingMap_zero_cof₁_zero H) rfl
-    (homotopyRingMap_cof₁_one H) (homotopyRingMap_face_one H)
-    (congrArg (RingHom.comp _) (homotopyRingMap_zero_cof_one H)) (componentRingMap_naturality f _)
-    (congrArg (RingHom.comp _) (homotopyRingMap_zero_cof_zero H)) (componentRingMap_naturality g _)
+  refine Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChange_cof_aux_of H M hM 1 ?_
+  rw [Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeOne]
+  exact homotopyTransport_one (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap H 1 0) (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap H 1 1)
+    (Stacks.CategoryTheory.CosimplicialModule.componentRingMap f ⦋1⦌)
+    (Stacks.CategoryTheory.CosimplicialModule.componentRingMap g ⦋1⦌)
+    (((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ 1)).hom.comp (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap H 0 0))
+    ((Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap H 1 0).comp ((Stacks.CategoryTheory.cosimplicialRingPresheaf A).map (cof₁ 1)).hom)
+    (((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ 1)).hom.comp (Stacks.CategoryTheory.CosimplicialModule.componentRingMap f ⦋0⦌))
+    (((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ 1)).hom.comp (Stacks.CategoryTheory.CosimplicialModule.componentRingMap g ⦋0⦌))
+    (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap_one_cof_two H) (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap_zero_cof₁_zero H) rfl
+    (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap_cof₁_one H) (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap_face_one H)
+    (congrArg (RingHom.comp _) (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap_zero_cof_one H)) (Stacks.CategoryTheory.CosimplicialModule.componentRingMap_naturality f _)
+    (congrArg (RingHom.comp _) (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap_zero_cof_zero H)) (Stacks.CategoryTheory.CosimplicialModule.componentRingMap_naturality g _)
 
 include hM in
 /-- The components `homotopyBaseChangeZero` and `homotopyBaseChangeOne` commute with the
 transition maps of the base changes along the coface `δ 1 : ⦋0⦌ ⟶ ⦋1⦌`. -/
-theorem homotopyBaseChange_cof_1 :
-    ((changeOfRings (ringPresheafMap f)).obj M).map (cof₀ 1) ≫
-        (ModuleCat.restrictScalars ((cosimplicialRingPresheaf B).map (cof₀ 1)).hom).map
-          (homotopyBaseChangeOne H M hM) =
-      homotopyBaseChangeZero H M hM ≫ ((changeOfRings (ringPresheafMap g)).obj M).map (cof₀ 1) := by
-  rw [changeOfRings_map_eq (ringPresheafMap f) M (cof₀ 1) (componentRingMap_naturality f _),
-    changeOfRings_map_eq (ringPresheafMap g) M (cof₀ 1) (componentRingMap_naturality g _)]
-  exact homotopyBaseChange_cof_1_aux H M hM
+theorem _root_.Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChange_cof_1 :
+    ((changeOfRings (Stacks.CategoryTheory.CosimplicialModule.ringPresheafMap f)).obj M).map (cof₀ 1) ≫
+        (ModuleCat.restrictScalars ((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ 1)).hom).map
+          (Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeOne H M hM) =
+      Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeZero H M hM ≫ ((changeOfRings (Stacks.CategoryTheory.CosimplicialModule.ringPresheafMap g)).obj M).map (cof₀ 1) := by
+  rw [changeOfRings_map_eq (Stacks.CategoryTheory.CosimplicialModule.ringPresheafMap f) M (cof₀ 1) (Stacks.CategoryTheory.CosimplicialModule.componentRingMap_naturality f _),
+    changeOfRings_map_eq (Stacks.CategoryTheory.CosimplicialModule.ringPresheafMap g) M (cof₀ 1) (Stacks.CategoryTheory.CosimplicialModule.componentRingMap_naturality g _)]
+  exact Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChange_cof_1_aux H M hM
 
 include hM in
 /-- The compatibility of `homotopyBaseChangeZero` and `homotopyBaseChangeOne` with the coface
 `δ 0 : ⦋0⦌ ⟶ ⦋1⦌`, with the transition maps of the base changes written out as extension of
 scalars followed by transport. -/
-theorem homotopyBaseChange_cof_0_aux :
-    (ModuleCat.extendScalarsSemilinear (componentRingMap f ⦋0⦌)
-        ((cosimplicialRingPresheaf B).map (cof₀ 0)).hom
-        (((cosimplicialRingPresheaf B).map (cof₀ 0)).hom.comp (componentRingMap f ⦋0⦌)) rfl
+theorem _root_.Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChange_cof_0_aux :
+    (Stacks.ModuleCat.extendScalarsSemilinear (Stacks.CategoryTheory.CosimplicialModule.componentRingMap f ⦋0⦌)
+        ((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ 0)).hom
+        (((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ 0)).hom.comp (Stacks.CategoryTheory.CosimplicialModule.componentRingMap f ⦋0⦌)) rfl
           (M.obj (op (op ⦋0⦌))) ≫
-        (ModuleCat.restrictScalars ((cosimplicialRingPresheaf B).map (cof₀ 0)).hom).map
-          (transport M (cof₀ 0) (componentRingMap f ⦋1⦌) _
-            (componentRingMap_naturality f (cof₀ 0)))) ≫
-        (ModuleCat.restrictScalars ((cosimplicialRingPresheaf B).map (cof₀ 0)).hom).map
-          (homotopyBaseChangeOne H M hM) =
-      homotopyBaseChangeZero H M hM ≫
-        (ModuleCat.extendScalarsSemilinear (componentRingMap g ⦋0⦌)
-          ((cosimplicialRingPresheaf B).map (cof₀ 0)).hom
-          (((cosimplicialRingPresheaf B).map (cof₀ 0)).hom.comp (componentRingMap g ⦋0⦌)) rfl
+        (ModuleCat.restrictScalars ((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ 0)).hom).map
+          (transport M (cof₀ 0) (Stacks.CategoryTheory.CosimplicialModule.componentRingMap f ⦋1⦌) _
+            (Stacks.CategoryTheory.CosimplicialModule.componentRingMap_naturality f (cof₀ 0)))) ≫
+        (ModuleCat.restrictScalars ((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ 0)).hom).map
+          (Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeOne H M hM) =
+      Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeZero H M hM ≫
+        (Stacks.ModuleCat.extendScalarsSemilinear (Stacks.CategoryTheory.CosimplicialModule.componentRingMap g ⦋0⦌)
+          ((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ 0)).hom
+          (((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ 0)).hom.comp (Stacks.CategoryTheory.CosimplicialModule.componentRingMap g ⦋0⦌)) rfl
             (M.obj (op (op ⦋0⦌))) ≫
-          (ModuleCat.restrictScalars ((cosimplicialRingPresheaf B).map (cof₀ 0)).hom).map
-            (transport M (cof₀ 0) (componentRingMap g ⦋1⦌) _
-              (componentRingMap_naturality g (cof₀ 0)))) := by
+          (ModuleCat.restrictScalars ((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ 0)).hom).map
+            (transport M (cof₀ 0) (Stacks.CategoryTheory.CosimplicialModule.componentRingMap g ⦋1⦌) _
+              (Stacks.CategoryTheory.CosimplicialModule.componentRingMap_naturality g (cof₀ 0)))) := by
   have := hM (cof₀ 0); have := hM (cof₀ 1); have := hM (cof₁ 0); have := hM (cof₁ 1)
   have := hM (cof₁ 2); have := hM (vert₂ 0); have := hM (vert₂ 1); have := hM (vert₂ 2)
-  refine homotopyBaseChange_cof_aux_of H M hM 0 ?_
-  rw [homotopyBaseChangeOne]
-  exact homotopyTransport_zero (homotopyRingMap H 1 0) (homotopyRingMap H 1 1)
-    (componentRingMap f ⦋1⦌)
-    (componentRingMap g ⦋1⦌)
-    (((cosimplicialRingPresheaf B).map (cof₀ 0)).hom.comp (homotopyRingMap H 0 0))
-    ((homotopyRingMap H 1 0).comp ((cosimplicialRingPresheaf A).map (cof₁ 1)).hom)
-    (((cosimplicialRingPresheaf B).map (cof₀ 0)).hom.comp (componentRingMap f ⦋0⦌))
-    (((cosimplicialRingPresheaf B).map (cof₀ 0)).hom.comp (componentRingMap g ⦋0⦌))
-    (homotopyRingMap_one_cof_two H) (homotopyRingMap_zero_cof₁_zero H) rfl
-    (homotopyRingMap_cof₁_one H) (homotopyRingMap_face_zero H)
-    (congrArg (RingHom.comp _) (homotopyRingMap_zero_cof_one H)) (componentRingMap_naturality f _)
-    (congrArg (RingHom.comp _) (homotopyRingMap_zero_cof_zero H)) (componentRingMap_naturality g _)
+  refine Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChange_cof_aux_of H M hM 0 ?_
+  rw [Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeOne]
+  exact homotopyTransport_zero (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap H 1 0) (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap H 1 1)
+    (Stacks.CategoryTheory.CosimplicialModule.componentRingMap f ⦋1⦌)
+    (Stacks.CategoryTheory.CosimplicialModule.componentRingMap g ⦋1⦌)
+    (((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ 0)).hom.comp (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap H 0 0))
+    ((Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap H 1 0).comp ((Stacks.CategoryTheory.cosimplicialRingPresheaf A).map (cof₁ 1)).hom)
+    (((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ 0)).hom.comp (Stacks.CategoryTheory.CosimplicialModule.componentRingMap f ⦋0⦌))
+    (((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ 0)).hom.comp (Stacks.CategoryTheory.CosimplicialModule.componentRingMap g ⦋0⦌))
+    (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap_one_cof_two H) (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap_zero_cof₁_zero H) rfl
+    (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap_cof₁_one H) (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap_face_zero H)
+    (congrArg (RingHom.comp _) (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap_zero_cof_one H)) (Stacks.CategoryTheory.CosimplicialModule.componentRingMap_naturality f _)
+    (congrArg (RingHom.comp _) (Stacks.CategoryTheory.CosimplicialModule.homotopyRingMap_zero_cof_zero H)) (Stacks.CategoryTheory.CosimplicialModule.componentRingMap_naturality g _)
 
 include hM in
 /-- The components `homotopyBaseChangeZero` and `homotopyBaseChangeOne` commute with the
 transition maps of the base changes along the coface `δ 0 : ⦋0⦌ ⟶ ⦋1⦌`. -/
-theorem homotopyBaseChange_cof_0 :
-    ((changeOfRings (ringPresheafMap f)).obj M).map (cof₀ 0) ≫
-        (ModuleCat.restrictScalars ((cosimplicialRingPresheaf B).map (cof₀ 0)).hom).map
-          (homotopyBaseChangeOne H M hM) =
-      homotopyBaseChangeZero H M hM ≫ ((changeOfRings (ringPresheafMap g)).obj M).map (cof₀ 0) := by
-  rw [changeOfRings_map_eq (ringPresheafMap f) M (cof₀ 0) (componentRingMap_naturality f _),
-    changeOfRings_map_eq (ringPresheafMap g) M (cof₀ 0) (componentRingMap_naturality g _)]
-  exact homotopyBaseChange_cof_0_aux H M hM
+theorem _root_.Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChange_cof_0 :
+    ((changeOfRings (Stacks.CategoryTheory.CosimplicialModule.ringPresheafMap f)).obj M).map (cof₀ 0) ≫
+        (ModuleCat.restrictScalars ((Stacks.CategoryTheory.cosimplicialRingPresheaf B).map (cof₀ 0)).hom).map
+          (Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeOne H M hM) =
+      Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeZero H M hM ≫ ((changeOfRings (Stacks.CategoryTheory.CosimplicialModule.ringPresheafMap g)).obj M).map (cof₀ 0) := by
+  rw [changeOfRings_map_eq (Stacks.CategoryTheory.CosimplicialModule.ringPresheafMap f) M (cof₀ 0) (Stacks.CategoryTheory.CosimplicialModule.componentRingMap_naturality f _),
+    changeOfRings_map_eq (Stacks.CategoryTheory.CosimplicialModule.ringPresheafMap g) M (cof₀ 0) (Stacks.CategoryTheory.CosimplicialModule.componentRingMap_naturality g _)]
+  exact Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChange_cof_0_aux H M hM
 
 
 /-- **The morphism of base changes defined by a cosimplicial homotopy.**  It is the morphism of
 cartesian `B`-modules `B ⊗_f M ⟶ B ⊗_g M` determined in degree zero by
 `CategoryTheory.CosimplicialModule.homotopyBaseChangeZero`. -/
-noncomputable def homotopyBaseChangeHom :
-    (changeOfRings (ringPresheafMap f)).obj M ⟶ (changeOfRings (ringPresheafMap g)).obj M :=
-  homOfDegreeZero (cartesianModules_changeOfRings (ringPresheafMap f) M hM)
-    (homotopyBaseChangeZero H M hM) (homotopyBaseChangeOne H M hM)
-    (fun x => ConcreteCategory.congr_hom (homotopyBaseChange_cof_1 H M hM) x)
-    (fun x => ConcreteCategory.congr_hom (homotopyBaseChange_cof_0 H M hM) x)
+noncomputable def _root_.Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeHom :
+    (changeOfRings (Stacks.CategoryTheory.CosimplicialModule.ringPresheafMap f)).obj M ⟶ (changeOfRings (Stacks.CategoryTheory.CosimplicialModule.ringPresheafMap g)).obj M :=
+  homOfDegreeZero (cartesianModules_changeOfRings (Stacks.CategoryTheory.CosimplicialModule.ringPresheafMap f) M hM)
+    (Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeZero H M hM) (Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeOne H M hM)
+    (fun x => ConcreteCategory.congr_hom (Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChange_cof_1 H M hM) x)
+    (fun x => ConcreteCategory.congr_hom (Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChange_cof_0 H M hM) x)
 
 /-- The degree-zero component of `homotopyBaseChangeHom` is `homotopyBaseChangeZero`. -/
-theorem homotopyBaseChangeHom_app_zero :
-    (homotopyBaseChangeHom H M hM).app (op (op ⦋0⦌)) = homotopyBaseChangeZero H M hM :=
+theorem _root_.Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeHom_app_zero :
+    (Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeHom H M hM).app (op (op ⦋0⦌)) = Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeZero H M hM :=
   homOfDegreeZero_app_zero _ _ _ _ _
 
 /-- The morphism of base changes defined by a cosimplicial homotopy is an isomorphism. -/
-instance isIso_homotopyBaseChangeHom : IsIso (homotopyBaseChangeHom H M hM) := by
-  have : IsIso ((homotopyBaseChangeHom H M hM).app (op (op ⦋0⦌))) := by
-    rw [homotopyBaseChangeHom_app_zero]
-    exact inferInstanceAs (IsIso (homotopyBaseChangeZero H M hM))
+instance _root_.Stacks.CategoryTheory.CosimplicialModule.isIso_homotopyBaseChangeHom : IsIso (Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeHom H M hM) := by
+  have : IsIso ((Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeHom H M hM).app (op (op ⦋0⦌))) := by
+    rw [Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeHom_app_zero]
+    exact inferInstanceAs (IsIso (Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeZero H M hM))
   exact isIso_of_cartesian_of_isIso_app_zero
-    (cartesianModules_changeOfRings (ringPresheafMap f) M hM)
-    (cartesianModules_changeOfRings (ringPresheafMap g) M hM) _
+    (cartesianModules_changeOfRings (Stacks.CategoryTheory.CosimplicialModule.ringPresheafMap f) M hM)
+    (cartesianModules_changeOfRings (Stacks.CategoryTheory.CosimplicialModule.ringPresheafMap g) M hM) _
 
 /-- The degree-zero component of the morphism of base changes of a homotopy is natural in the
 cartesian module. -/
-theorem homotopyBaseChangeZero_naturality
-    {M' : PresheafOfModules.{max w v} (ringPresheaf (cosimplicialRingPresheaf A))}
-    (hM' : cartesianModules (cosimplicialRingPresheaf A) M') (a : M ⟶ M') :
-    (ModuleCat.extendScalars (componentRingMap f ⦋0⦌)).map (a.app (op (op ⦋0⦌))) ≫
-        homotopyBaseChangeZero H M' hM' =
-      homotopyBaseChangeZero H M hM ≫
-        (ModuleCat.extendScalars (componentRingMap g ⦋0⦌)).map (a.app (op (op ⦋0⦌))) := by
+theorem _root_.Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeZero_naturality
+    {M' : PresheafOfModules.{max w v} (ringPresheaf (Stacks.CategoryTheory.cosimplicialRingPresheaf A))}
+    (hM' : cartesianModules (Stacks.CategoryTheory.cosimplicialRingPresheaf A) M') (a : M ⟶ M') :
+    (ModuleCat.extendScalars (Stacks.CategoryTheory.CosimplicialModule.componentRingMap f ⦋0⦌)).map (a.app (op (op ⦋0⦌))) ≫
+        Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeZero H M' hM' =
+      Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeZero H M hM ≫
+        (ModuleCat.extendScalars (Stacks.CategoryTheory.CosimplicialModule.componentRingMap g ⦋0⦌)).map (a.app (op (op ⦋0⦌))) := by
   have := hM (cof₀ 0); have := hM' (cof₀ 0)
-  rw [homotopyBaseChangeZero, homotopyBaseChangeZero, ← Category.assoc, transport_naturality,
+  rw [Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeZero, Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeZero, ← Category.assoc, transport_naturality,
     Category.assoc, Category.assoc, inv_transport_naturality]
 
 /-- The morphism of base changes of a homotopy is natural in the cartesian module. -/
-theorem homotopyBaseChangeHom_naturality
-    {M' : PresheafOfModules.{max w v} (ringPresheaf (cosimplicialRingPresheaf A))}
-    (hM' : cartesianModules (cosimplicialRingPresheaf A) M') (a : M ⟶ M') :
-    (changeOfRings (ringPresheafMap f)).map a ≫ homotopyBaseChangeHom H M' hM' =
-      homotopyBaseChangeHom H M hM ≫ (changeOfRings (ringPresheafMap g)).map a := by
-  refine hom_ext_of_cartesian_app_zero (cartesianModules_changeOfRings (ringPresheafMap f) M hM)
+theorem _root_.Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeHom_naturality
+    {M' : PresheafOfModules.{max w v} (ringPresheaf (Stacks.CategoryTheory.cosimplicialRingPresheaf A))}
+    (hM' : cartesianModules (Stacks.CategoryTheory.cosimplicialRingPresheaf A) M') (a : M ⟶ M') :
+    (changeOfRings (Stacks.CategoryTheory.CosimplicialModule.ringPresheafMap f)).map a ≫ Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeHom H M' hM' =
+      Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeHom H M hM ≫ (changeOfRings (Stacks.CategoryTheory.CosimplicialModule.ringPresheafMap g)).map a := by
+  refine hom_ext_of_cartesian_app_zero (cartesianModules_changeOfRings (Stacks.CategoryTheory.CosimplicialModule.ringPresheafMap f) M hM)
     ?_
-  rw [PresheafOfModules.comp_app, PresheafOfModules.comp_app, homotopyBaseChangeHom_app_zero,
-    homotopyBaseChangeHom_app_zero, changeOfRings_map_app, changeOfRings_map_app]
-  exact homotopyBaseChangeZero_naturality H M hM hM' a
+  rw [PresheafOfModules.comp_app, PresheafOfModules.comp_app, Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeHom_app_zero,
+    Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeHom_app_zero, changeOfRings_map_app, changeOfRings_map_app]
+  exact Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeZero_naturality H M hM hM' a
 
 end HomotopyInvariance
 
@@ -569,14 +569,14 @@ variable {f g : A ⟶ B} (H : SimplicialObject.Homotopy (NatTrans.op f) (NatTran
 /-- **Base change along homotopic morphisms gives isomorphic functors on cartesian modules.**
 A cosimplicial homotopy from `f` to `g` gives an isomorphism `M ⊗_f B ≅ M ⊗_g B` of cartesian
 `B`-modules, natural in the cartesian `A`-module `M`. -/
-noncomputable def homotopyBaseChangeIso :
-    cartesianBaseChange.{u, v, w} f ≅ cartesianBaseChange.{u, v, w} g :=
+noncomputable def _root_.Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeIso :
+    Stacks.CategoryTheory.CosimplicialModule.cartesianBaseChange.{u, v, w} f ≅ Stacks.CategoryTheory.CosimplicialModule.cartesianBaseChange.{u, v, w} g :=
   NatIso.ofComponents
     (fun M => (cartesianModules _).fullyFaithfulι.preimageIso
-      (@asIso _ _ _ _ (homotopyBaseChangeHom H M.obj M.property)
-        (isIso_homotopyBaseChangeHom H M.obj M.property)))
+      (@asIso _ _ _ _ (Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeHom H M.obj M.property)
+        (Stacks.CategoryTheory.CosimplicialModule.isIso_homotopyBaseChangeHom H M.obj M.property)))
     (fun {M M'} a => (cartesianModules _).ι.map_injective
-      (homotopyBaseChangeHom_naturality H M.obj M.property M'.property a.hom))
+      (Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeHom_naturality H M.obj M.property M'.property a.hom))
 
 end HomotopyInvarianceFunctor
 
@@ -587,36 +587,36 @@ isomorphic to the identity functors on cartesian modules, then base change along
 equivalence of categories between the cartesian `A`-modules and the cartesian `B`-modules.  This
 is the formal content of Stacks 039Y (4), with the homotopies replaced by what they are used
 for. -/
-theorem isEquivalence_cartesianBaseChange_of_iso (α : A ⟶ B) (β : B ⟶ A)
-    (eA : cartesianBaseChange.{u, v, w} (α ≫ β) ≅
-      Functor.id (CartesianCosimplicialModule.{u, v, w} A))
-    (eB : cartesianBaseChange.{u, v, w} (β ≫ α) ≅
-      Functor.id (CartesianCosimplicialModule.{u, v, w} B)) :
-    (cartesianBaseChange.{u, v, w} α).IsEquivalence :=
-  (Equivalence.mk (cartesianBaseChange.{u, v, w} α) (cartesianBaseChange.{u, v, w} β)
-    (eA.symm ≪≫ (cartesianBaseChangeCompIso.{u, v, w} α β).symm)
-    (cartesianBaseChangeCompIso.{u, v, w} β α ≪≫ eB)).isEquivalence_functor
+theorem _root_.Stacks.CategoryTheory.CosimplicialModule.isEquivalence_cartesianBaseChange_of_iso (α : A ⟶ B) (β : B ⟶ A)
+    (eA : Stacks.CategoryTheory.CosimplicialModule.cartesianBaseChange.{u, v, w} (α ≫ β) ≅
+      Functor.id (Stacks.CategoryTheory.CosimplicialModule.CartesianCosimplicialModule.{u, v, w} A))
+    (eB : Stacks.CategoryTheory.CosimplicialModule.cartesianBaseChange.{u, v, w} (β ≫ α) ≅
+      Functor.id (Stacks.CategoryTheory.CosimplicialModule.CartesianCosimplicialModule.{u, v, w} B)) :
+    (Stacks.CategoryTheory.CosimplicialModule.cartesianBaseChange.{u, v, w} α).IsEquivalence :=
+  (Equivalence.mk (Stacks.CategoryTheory.CosimplicialModule.cartesianBaseChange.{u, v, w} α) (Stacks.CategoryTheory.CosimplicialModule.cartesianBaseChange.{u, v, w} β)
+    (eA.symm ≪≫ (Stacks.CategoryTheory.CosimplicialModule.cartesianBaseChangeCompIso.{u, v, w} α β).symm)
+    (Stacks.CategoryTheory.CosimplicialModule.cartesianBaseChangeCompIso.{u, v, w} β α ≪≫ eB)).isEquivalence_functor
 
 /-- **Base change along homotopic morphisms gives isomorphic functors on cartesian modules**, for
 *homotopic* in the sense of Simplicial, Definition 019K/019M through the opposite category: the
 equivalence relation generated by the existence of a cosimplicial homotopy. -/
-theorem nonempty_iso_cartesianBaseChange_of_homotopic {f g : A ⟶ B}
+theorem _root_.Stacks.CategoryTheory.CosimplicialModule.nonempty_iso_cartesianBaseChange_of_homotopic {f g : A ⟶ B}
     (h : Relation.EqvGen (fun p q : B.op ⟶ A.op => Nonempty (SimplicialObject.Homotopy p q))
       (NatTrans.op f) (NatTrans.op g)) :
-    Nonempty (cartesianBaseChange.{u, v, w} f ≅ cartesianBaseChange.{u, v, w} g) := by
+    Nonempty (Stacks.CategoryTheory.CosimplicialModule.cartesianBaseChange.{u, v, w} f ≅ Stacks.CategoryTheory.CosimplicialModule.cartesianBaseChange.{u, v, w} g) := by
   have op_removeOp : ∀ p : B.op ⟶ A.op, NatTrans.op (NatTrans.removeOp p) = p := fun p => by
     ext
     rfl
   have key : ∀ p q : B.op ⟶ A.op,
       Relation.EqvGen (fun p q : B.op ⟶ A.op => Nonempty (SimplicialObject.Homotopy p q)) p q →
       ∀ f g : A ⟶ B, NatTrans.op f = p → NatTrans.op g = q →
-        Nonempty (cartesianBaseChange.{u, v, w} f ≅ cartesianBaseChange.{u, v, w} g) := by
+        Nonempty (Stacks.CategoryTheory.CosimplicialModule.cartesianBaseChange.{u, v, w} f ≅ Stacks.CategoryTheory.CosimplicialModule.cartesianBaseChange.{u, v, w} g) := by
     intro p q h
     induction h with
     | rel p q h =>
       rintro f g rfl rfl
       obtain ⟨H⟩ := h
-      exact ⟨homotopyBaseChangeIso H⟩
+      exact ⟨Stacks.CategoryTheory.CosimplicialModule.homotopyBaseChangeIso H⟩
     | refl p =>
       rintro f g hf hg
       obtain rfl : f = g := by
@@ -648,16 +648,16 @@ inverse `β` makes base change along `α ≫ β` and along `β ≫ α` isomorphi
 base change is functorial (`CategoryTheory.CosimplicialModule.cartesianBaseChangeCompIso`). -/
 @[stacks 039Y "(4): base change along a homotopy equivalence of cosimplicial algebras is an \
   equivalence of the categories of cartesian modules"]
-theorem isEquivalence_cartesianBaseChange_of_homotopyEquivalence (α : A ⟶ B)
-    (hα : SimplicialObject.homotopyEquivalences (CommAlgCat.{v, u} R)ᵒᵖ (NatTrans.op α)) :
-    (cartesianBaseChange.{u, v, w} α).IsEquivalence := by
+theorem _root_.Stacks.CategoryTheory.CosimplicialModule.isEquivalence_cartesianBaseChange_of_homotopyEquivalence (α : A ⟶ B)
+    (hα : Stacks.CategoryTheory.SimplicialObject.homotopyEquivalences (CommAlgCat.{v, u} R)ᵒᵖ (NatTrans.op α)) :
+    (Stacks.CategoryTheory.CosimplicialModule.cartesianBaseChange.{u, v, w} α).IsEquivalence := by
   obtain ⟨b, h₁, h₂⟩ := hα
-  obtain ⟨eB⟩ := nonempty_iso_cartesianBaseChange_of_homotopic.{u, v, w}
+  obtain ⟨eB⟩ := Stacks.CategoryTheory.CosimplicialModule.nonempty_iso_cartesianBaseChange_of_homotopic.{u, v, w}
     (f := NatTrans.removeOp b ≫ α) (g := 𝟙 B) h₁
-  obtain ⟨eA⟩ := nonempty_iso_cartesianBaseChange_of_homotopic.{u, v, w}
+  obtain ⟨eA⟩ := Stacks.CategoryTheory.CosimplicialModule.nonempty_iso_cartesianBaseChange_of_homotopic.{u, v, w}
     (f := α ≫ NatTrans.removeOp b) (g := 𝟙 A) h₂
-  exact isEquivalence_cartesianBaseChange_of_iso.{u, v, w} α (NatTrans.removeOp b)
-    (eA ≪≫ cartesianBaseChangeIdIso.{u, v, w} A) (eB ≪≫ cartesianBaseChangeIdIso.{u, v, w} B)
+  exact Stacks.CategoryTheory.CosimplicialModule.isEquivalence_cartesianBaseChange_of_iso.{u, v, w} α (NatTrans.removeOp b)
+    (eA ≪≫ Stacks.CategoryTheory.CosimplicialModule.cartesianBaseChangeIdIso.{u, v, w} A) (eB ≪≫ Stacks.CategoryTheory.CosimplicialModule.cartesianBaseChangeIdIso.{u, v, w} B)
 
 end CategoryTheory.CosimplicialModule
 

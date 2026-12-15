@@ -76,21 +76,21 @@ variable {C₁ : Type*} {C₂ : Type*} {D : Type*} [Category C₁] [Category C�
     HasMapBifunctor K₁ K₂ F (ComplexShape.up ℤ)]
 
 /-- **Naturality of `HomologicalComplex.singleLeftIsoMapBifunctor` in the second variable.** -/
-theorem singleLeftIsoMapBifunctor_hom_naturality {K K' : CochainComplex C₂ ℤ} (g : K ⟶ K') :
+theorem _root_.Stacks.HomologicalComplex.singleLeftIsoMapBifunctor_hom_naturality {K K' : CochainComplex C₂ ℤ} (g : K ⟶ K') :
     ((F.obj N).mapHomologicalComplex (ComplexShape.up ℤ)).map g ≫
-        (singleLeftIsoMapBifunctor F N K').hom =
-      (singleLeftIsoMapBifunctor F N K).hom ≫
+        (Stacks.HomologicalComplex.singleLeftIsoMapBifunctor F N K').hom =
+      (Stacks.HomologicalComplex.singleLeftIsoMapBifunctor F N K).hom ≫
         mapBifunctorMap (𝟙 ((CochainComplex.singleFunctor C₁ 0).obj N)) g F
           (ComplexShape.up ℤ) := by
   refine HomologicalComplex.hom_ext _ _ fun i => ?_
-  have h : ∀ (L : CochainComplex C₂ ℤ), (singleLeftIsoMapBifunctor F N L).hom.f i =
+  have h : ∀ (L : CochainComplex C₂ ℤ), (Stacks.HomologicalComplex.singleLeftIsoMapBifunctor F N L).hom.f i =
       (F.map (singleObjXSelf (ComplexShape.up ℤ) 0 N).inv).app (L.X i) ≫
-        singleLeftι F N L i := fun _ => rfl
-  have hι : singleLeftι F N K i ≫
+        Stacks.HomologicalComplex.singleLeftι F N L i := fun _ => rfl
+  have hι : Stacks.HomologicalComplex.singleLeftι F N K i ≫
         (mapBifunctorMap (𝟙 ((CochainComplex.singleFunctor C₁ 0).obj N)) g F
           (ComplexShape.up ℤ)).f i =
       (F.obj (((CochainComplex.singleFunctor C₁ 0).obj N).X 0)).map (g.f i) ≫
-        singleLeftι F N K' i := by
+        Stacks.HomologicalComplex.singleLeftι F N K' i := by
     refine Eq.trans (ι_mapBifunctorMap (𝟙 ((CochainComplex.singleFunctor C₁ 0).obj N)) g F
       (ComplexShape.up ℤ) 0 i i (by simp)) ?_
     rw [HomologicalComplex.id_f, CategoryTheory.Functor.map_id, NatTrans.id_app,
@@ -98,13 +98,13 @@ theorem singleLeftIsoMapBifunctor_hom_naturality {K K' : CochainComplex C₂ ℤ
     rfl
   rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f, h, h, Category.assoc, hι,
     ← Category.assoc, ← Category.assoc]
-  exact congrArg (fun k => k ≫ singleLeftι F N K' i)
+  exact congrArg (fun k => k ≫ Stacks.HomologicalComplex.singleLeftι F N K' i)
     ((F.map (singleObjXSelf (ComplexShape.up ℤ) 0 N).inv).naturality (g.f i))
 
 omit [HasZeroObject C₁] in
 /-- The action of the bifunctor of cochain complexes on a morphism of the second variable alone
 is the total map of a pair with the identity in the first variable. -/
-theorem map₂HomologicalComplex_obj_map (X : CochainComplex C₁ ℤ)
+theorem _root_.Stacks.HomologicalComplex.map₂HomologicalComplex_obj_map (X : CochainComplex C₁ ℤ)
     {K K' : CochainComplex C₂ ℤ} (g : K ⟶ K') :
     ((F.map₂HomologicalComplex (ComplexShape.up ℤ) (ComplexShape.up ℤ)
         (ComplexShape.up ℤ)).obj X).map g =
@@ -112,13 +112,13 @@ theorem map₂HomologicalComplex_obj_map (X : CochainComplex C₁ ℤ)
 
 /-- **`Tot(F(N[0], -))` is `F(N, -)` applied degreewise**, as an isomorphism of functors on
 cochain complexes. -/
-def mapBifunctorSingleLeftNatIso :
+def _root_.Stacks.HomologicalComplex.mapBifunctorSingleLeftNatIso :
     (F.map₂HomologicalComplex (ComplexShape.up ℤ) (ComplexShape.up ℤ)
           (ComplexShape.up ℤ)).obj ((CochainComplex.singleFunctor C₁ 0).obj N) ≅
       (F.obj N).mapHomologicalComplex (ComplexShape.up ℤ) :=
-  (NatIso.ofComponents (fun K => singleLeftIsoMapBifunctor F N K) (fun {_ _} g => by
-    rw [map₂HomologicalComplex_obj_map]
-    exact singleLeftIsoMapBifunctor_hom_naturality F N g)).symm
+  (NatIso.ofComponents (fun K => Stacks.HomologicalComplex.singleLeftIsoMapBifunctor F N K) (fun {_ _} g => by
+    rw [Stacks.HomologicalComplex.map₂HomologicalComplex_obj_map]
+    exact Stacks.HomologicalComplex.singleLeftIsoMapBifunctor_hom_naturality F N g)).symm
 
 end SingleLeft
 

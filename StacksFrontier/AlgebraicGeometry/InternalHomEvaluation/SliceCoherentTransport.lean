@@ -103,8 +103,8 @@ theorem isCoherent_homology_sliceSpecFunctor_Q_of_isStrictlyPerfect [IsLocallyNo
     (W : X.Opens) (hW : IsAffineOpen W)
     {P : CochainComplex (SheafOfModules.{u} (X.ringCatSheaf.over W)) ℤ}
     (hP : IsStrictlyPerfect (X.ringCatSheaf.over W) P) (n : ℤ) :
-    ((DerivedCategory.homologyFunctor (Spec Γ(X, W)).Modules n).obj
-      ((sliceSpecFunctor W hW).obj (DerivedCategory.Q.obj P))).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (Spec Γ(X, W)).Modules n).obj
+      ((sliceSpecFunctor W hW).obj (DerivedCategory.Q.obj P)))) := by
   let : IsNoetherianRing Γ(X, W) := IsLocallyNoetherian.component_noetherian ⟨W, hW⟩
   have : IsLocallyNoetherian (Spec Γ(X, W)) := isLocallyNoetherian_Spec.mpr ‹_›
   have hAdd : ((Scheme.Modules.overEquiv W).functor).Additive :=
@@ -118,7 +118,7 @@ theorem isCoherent_homology_sliceSpecFunctor_Q_of_isStrictlyPerfect [IsLocallyNo
         (ComplexShape.up ℤ)).obj P) :=
     (AlgebraicGeometry.RingedSpace.PseudoCoherence.isStrictlyPerfect_iff
       W.toScheme.toRingedSpace _).2 hP₁
-  have hP₂ := Scheme.Modules.isStrictlyPerfect_restrictFunctor hW.isoSpec.inv hP₁'
+  have hP₂ := AlgebraicGeometry.Scheme.Modules.isStrictlyPerfect_restrictFunctor hW.isoSpec.inv hP₁'
   have hcoh := Stacks.AlgebraicGeometry.PerfectCohomology.isCoherent_homology_of_isStrictlyPerfect
     (Spec Γ(X, W)) _ hP₂ n
   have eQ : (sliceSpecFunctor W hW).obj (DerivedCategory.Q.obj P) ≅
@@ -143,14 +143,14 @@ the third vertex.** In particular the cone of a morphism of `D(𝒪_Y)` between 
 shift of the first vertex third, and coherent `𝒪_Y`-modules are a weak Serre subcategory. -/
 theorem isCoherent_homology_obj₃_of_distinguished {Y : Scheme.{u}}
     (T : Triangle (DerivedCategory Y.Modules)) (hT : T ∈ distTriang _)
-    (h₁ : ∀ n : ℤ, ((DerivedCategory.homologyFunctor Y.Modules n).obj T.obj₁).IsCoherent)
-    (h₂ : ∀ n : ℤ, ((DerivedCategory.homologyFunctor Y.Modules n).obj T.obj₂).IsCoherent)
-    (n : ℤ) : ((DerivedCategory.homologyFunctor Y.Modules n).obj T.obj₃).IsCoherent :=
+    (h₁ : ∀ n : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor Y.Modules n).obj T.obj₁)))
+    (h₂ : ∀ n : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor Y.Modules n).obj T.obj₂)))
+    (n : ℤ) : (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor Y.Modules n).obj T.obj₃)) :=
   DerivedCategoryB.derivedCategoryB_mem_obj₂_of_distinguished
-    (fun M : Y.Modules => M.IsCoherent)
+    (fun M : Y.Modules => (Root.SheafOfModules.IsCoherent M))
     (Stacks.AlgebraicGeometry.ProperSupportCoherent.isCoherent_isWeakSerre Y)
     T.rotate (rot_of_distTriang T hT) h₂
-    (DerivedCategoryB.derivedCategoryB_shift_mem (fun M : Y.Modules => M.IsCoherent)
+    (DerivedCategoryB.derivedCategoryB_shift_mem (fun M : Y.Modules => (Root.SheafOfModules.IsCoherent M))
       (Stacks.AlgebraicGeometry.ProperSupportCoherent.isCoherent_isWeakSerre Y) 1 h₁) n
 
 /-- **Coherence of the transport is two out of three in a distinguished triangle of the slice
@@ -166,12 +166,12 @@ theorem isCoherent_homology_sliceSpecFunctor_obj₃_of_distinguished [IsLocallyN
     (W : X.Opens) (hW : IsAffineOpen W)
     (T : Triangle (DerivedCategory (SheafOfModules.{u} (X.ringCatSheaf.over W))))
     (hT : T ∈ distTriang _)
-    (h₁ : ∀ i : ℤ, ((DerivedCategory.homologyFunctor (Spec Γ(X, W)).Modules i).obj
-      ((sliceSpecFunctor W hW).obj T.obj₁)).IsCoherent)
-    (h₂ : ∀ i : ℤ, ((DerivedCategory.homologyFunctor (Spec Γ(X, W)).Modules i).obj
-      ((sliceSpecFunctor W hW).obj T.obj₂)).IsCoherent) (i : ℤ) :
-    ((DerivedCategory.homologyFunctor (Spec Γ(X, W)).Modules i).obj
-      ((sliceSpecFunctor W hW).obj T.obj₃)).IsCoherent :=
+    (h₁ : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (Spec Γ(X, W)).Modules i).obj
+      ((sliceSpecFunctor W hW).obj T.obj₁))))
+    (h₂ : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (Spec Γ(X, W)).Modules i).obj
+      ((sliceSpecFunctor W hW).obj T.obj₂)))) (i : ℤ) :
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (Spec Γ(X, W)).Modules i).obj
+      ((sliceSpecFunctor W hW).obj T.obj₃))) :=
   isCoherent_homology_obj₃_of_distinguished _
     ((Scheme.Modules.restrictFunctor hW.isoSpec.inv).mapDerivedCategory.map_distinguished
       _ (((Scheme.Modules.overEquiv W).functor).mapDerivedCategory.map_distinguished T hT))

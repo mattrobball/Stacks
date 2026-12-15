@@ -93,15 +93,17 @@ of one half of Stacks 0578 and Stacks 055A, and Stacks 05FT conditional on the r
 * [Stacks Project, Tag 051Z](https://stacks.math.columbia.edu/tag/051Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open PrimeSpectrum Topology
+open _root_.PrimeSpectrum _root_.Topology
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 variable {P : ∀ (R : Type u) [CommRing R], Prop}
 
@@ -310,3 +312,4 @@ end Free
 end Algebra
 
 end
+end Stacks

@@ -57,9 +57,10 @@ spelling.
 * [Stacks Project, Tag 0E23](https://stacks.math.columbia.edu/tag/0E23)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
@@ -68,12 +69,13 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 section
 
-variable {Z X : Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (z : Z)
+variable {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (z : Z)
 
 /-- The comparison of the model of total derived extension of scalars along the germ map with
 termwise extension of scalars. -/
@@ -209,3 +211,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

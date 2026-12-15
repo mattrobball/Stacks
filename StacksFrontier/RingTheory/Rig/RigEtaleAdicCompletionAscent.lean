@@ -22,6 +22,7 @@ the naive cotangent complexes of `B / IⁿB` over `A / Iⁿ = Â / IⁿÂ`.
 * [Stacks Project, Tag 0AJU](https://stacks.math.columbia.edu/tag/0AJU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v
@@ -148,3 +149,4 @@ theorem isRigEtaleOver_adicCompletion_of_isRigEtaleOver {R : Type v} [CommRing R
 end Rig
 
 end
+end Stacks

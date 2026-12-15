@@ -27,8 +27,8 @@ sheaf `F` on `X_étale` and every `q` the restriction map `H^q(X, F) → H^q(Z, 
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -78,13 +78,13 @@ theorem exists_isColimit_isConstructibleOnEveryBigSite {X : Scheme.{u}} [Compact
       (D : I ⥤ Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
       (ι : D ⟶ (Functor.const I).obj F), Nonempty (IsColimit (Cocone.mk F ι)) ∧
         ∀ j, IsConstructibleOnEveryBigSite (D.obj j) := by
-  let B := BigEtaleSite.containing X
-  have hX : B.Contains X := BigEtaleSite.contains_containing X
-  let e := SmallEtale.sheafEquiv B X hX AddCommGrpCat.{u + 1}
+  let B := AlgebraicGeometry.BigEtaleSite.containing X
+  have hX : B.Contains X := AlgebraicGeometry.BigEtaleSite.contains_containing X
+  let e := AlgebraicGeometry.SmallEtale.sheafEquiv B X hX AddCommGrpCat.{u + 1}
   have : CompactSpace (B.obj X hX).obj := inferInstanceAs (CompactSpace X)
   have : QuasiSeparatedSpace (B.obj X hX).obj := inferInstanceAs (QuasiSeparatedSpace X)
   obtain ⟨I, hI, hfilt, D', ι', ⟨hc'⟩, hD'⟩ :=
-    exists_isFilteredColimit_isConstructibleAbelianSheaf_of_qcqs B (B.obj X hX) (e.inverse.obj F)
+    AlgebraicGeometry.exists_isFilteredColimit_isConstructibleAbelianSheaf_of_qcqs B (B.obj X hX) (e.inverse.obj F)
       (torsionSheafProperty_sheafEquiv_inverse B X hX F hF)
   let c₂ : Cocone (D' ⋙ e.functor) :=
     { pt := F
@@ -93,7 +93,7 @@ theorem exists_isColimit_isConstructibleOnEveryBigSite {X : Scheme.{u}} [Compact
     (Cocone.ext (e.counitIso.app F) (fun _ ↦ rfl))
   exact ⟨I, hI, hfilt, D' ⋙ e.functor, c₂.ι, ⟨hc₂⟩, fun j ↦
     IsConstructibleOnEveryBigSite.of_contains hX
-      (isConstructibleAbelianSheaf_congr B (B.obj X hX) (e.unitIso.app (D'.obj j)) (hD' j))⟩
+      (AlgebraicGeometry.isConstructibleAbelianSheaf_congr B (B.obj X hX) (e.unitIso.app (D'.obj j)) (hD' j))⟩
 
 section Gabber
 

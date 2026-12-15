@@ -49,7 +49,7 @@ no glueing is needed.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -61,7 +61,7 @@ namespace Stacks.Duality
 
 namespace NormalizedOnOpens
 
-variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → CompactificationOf (Over.mk f))
+variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → AlgebraicGeometry.CompactificationOf (Over.mk f))
   {X Y S : Scheme.{u}} {f : X ⟶ Y} {q : Y ⟶ S} {p : X ⟶ S}
   {hp : IsFiniteTypeOverNoetherian p} {hq : IsFiniteTypeOverNoetherian q}
   {ωS : quasiCoherentDerivedCategoryPlusOfModel S}
@@ -101,14 +101,14 @@ include hpe hωS in
 /-- **The cohomology sheaves of `f_new^! 𝒪_Y` are coherent.** On an affine open `V ⊆ X` they are
 those of `(V → Y)^! 𝒪_Y`, which are coherent by [Stacks, Tag 0AU1]. -/
 theorem isCoherent_homology_newShriek (i : ℤ) :
-    ((@DerivedCategory.homologyFunctor X.Modules _ _ (PerfectApproximation.standardModel X)
-      i).obj (newShriekStructureSheaf c f 𝒦X 𝒦Y)).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((@DerivedCategory.homologyFunctor X.Modules _ _ (AlgebraicGeometry.PerfectApproximation.standardModel X)
+      i).obj (newShriekStructureSheaf c f 𝒦X 𝒦Y))) := by
   have := hq.source_noetherian
   refine AlgebraicGeometry.Modules.isCoherent_of_restrict _ (fun V : X.affineOpens => V.val)
     (AlgebraicGeometry.iSup_affineOpens_eq_top X) fun V => ?_
   have hsh := hp.isShriekable_ι_comp_of_isAffineOpen hq hpe V.property
   have hE : DerivedCategoryB.derivedCategoryBPlus
-      (fun M : Y.Modules ↦ _root_.SheafOfModules.IsCoherent M)
+      (fun M : Y.Modules ↦ Root.SheafOfModules.IsCoherent M)
       (DerivedPushforward.derivedStructureSheaf Y).obj :=
     DerivedCategoryB.derivedCategoryBPlus_singleFunctor_obj _
       (Stacks.AlgebraicGeometry.ProperSupportCoherent.isCoherent_isWeakSerre Y)
@@ -146,12 +146,12 @@ morphism of schemes of finite type over the base of [Stacks, Tag 0AU4], not nece
 separated. Then `f_new^! 𝒪_Y = ω_{X/Y}[0]` for some coherent `𝒪_X`-module `ω_{X/Y}` flat over
 `Y`. -/
 theorem exists_isCoherent_isFlatOver_iso_single_newShriek [Flat f] [LocallyQuasiFinite f] :
-    letI := PerfectApproximation.standardModel X
-    ∃ ω : X.Modules, ω.IsCoherent ∧ IsFlatOver f.toLRSHom.toShHom ω ∧
+    letI := AlgebraicGeometry.PerfectApproximation.standardModel X
+    ∃ ω : X.Modules, (Root.SheafOfModules.IsCoherent ω) ∧ AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom ω ∧
       Nonempty ((newShriekStructureSheaf c f 𝒦X 𝒦Y : DerivedCategory X.Modules) ≅
         (DerivedCategory.singleFunctor X.Modules 0).obj ω) := by
   have := hq.source_noetherian
-  let := PerfectApproximation.standardModel X
+  let := AlgebraicGeometry.PerfectApproximation.standardModel X
   let K : DerivedCategory X.Modules := newShriekStructureSheaf c f 𝒦X 𝒦Y
   -- `f_new^! 𝒪_Y` is concentrated in degree `0`, by the flat bound with fibres of dimension `0`.
   have hzero : ∀ i : ℤ, i ≠ 0 → IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj K) :=
@@ -182,20 +182,20 @@ theorem exists_isCoherent_isFlatOver_iso_single_newShriek [Flat f] [LocallyQuasi
       newShriekHomologyRestrictIso c 𝒦X 𝒦Y hpe hωS V hsh 0 ≪≫
       (DerivedCategory.homologyFunctor W.Modules 0).mapIso eV ≪≫
       (DerivedCategory.singleFunctorCompHomologyFunctorIso W.Modules 0).app ωV
-  exact (isFlatOverAt_pullback_ι_iff f V ω ⟨x, hxV⟩).1
-    ((flatOverAt_iff_of_iso (V.ι ≫ f) eω ⟨x, hxV⟩).2 (hflV ⟨x, hxV⟩))
+  exact (AlgebraicGeometry.isFlatOverAt_pullback_ι_iff f V ω ⟨x, hxV⟩).1
+    ((AlgebraicGeometry.flatOverAt_iff_of_iso (V.ι ≫ f) eω ⟨x, hxV⟩).2 (hflV ⟨x, hxV⟩))
 
 /-! ### Tag 0BV8 for `f_new^!` -/
 
 /-- The restriction of a Cohen–Macaulay morphism to an open of the source is Cohen–Macaulay. -/
 private theorem isCohenMacaulay_ftsHomSelf_left
-    (hCM : f.IsCohenMacaulay (isLocallyNoetherian_fiber_of_isFiniteTypeOverNoetherian
-      (hp := hp) hpe)) {V : X.Opens} (hsh : IsShriekable (V.ι ≫ f)) :
-    (ftsHomSelf hsh).left.IsCohenMacaulay (isLocallyNoetherian_fiber_left (ftsHomSelf hsh)) :=
-  isCohenMacaulay_comp V.ι f (isLocallyNoetherian_fiber_of_isOpenImmersion V.ι)
+    (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f (isLocallyNoetherian_fiber_of_isFiniteTypeOverNoetherian
+      (hp := hp) hpe))) {V : X.Opens} (hsh : IsShriekable (V.ι ≫ f)) :
+    (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay (ftsHomSelf hsh).left (isLocallyNoetherian_fiber_left (ftsHomSelf hsh))) :=
+  AlgebraicGeometry.isCohenMacaulay_comp V.ι f (isLocallyNoetherian_fiber_of_isOpenImmersion V.ι)
     (isLocallyNoetherian_fiber_of_isFiniteTypeOverNoetherian (hp := hp) hpe)
     (isLocallyNoetherian_fiber_left (ftsHomSelf hsh))
-    (Scheme.Hom.isCohenMacaulay_of_isOpenImmersion V.ι _) hCM
+    (AlgebraicGeometry.Scheme.Hom.isCohenMacaulay_of_isOpenImmersion V.ι _) hCM
 
 include hpe hωS in
 /-- **The cohomology of `f_new^! 𝒪_Y` for a Cohen–Macaulay `f` sits in degree minus the
@@ -203,12 +203,12 @@ relative dimension**: at a point `x` where the relative dimension of `X` over `Y
 stalk of `H^i(f_new^! 𝒪_Y)` vanishes for `i ≠ -d`. On an affine open through `x` this is the
 known computation for the morphism `V → Y` of `FTS_Y`. -/
 theorem isZero_stalk_homology_newShriek_of_isCohenMacaulay
-    (hCM : f.IsCohenMacaulay (isLocallyNoetherian_fiber_of_isFiniteTypeOverNoetherian
-      (hp := hp) hpe))
-    (hfib : ∀ y : Y, IsCohenMacaulay (f.fiber y)) [Flat f] [LocallyOfFinitePresentation f]
-    (x : X) (i : ℤ) (hi : i ≠ -(relativeDimensionFunction f hfib x : ℤ)) :
+    (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f (isLocallyNoetherian_fiber_of_isFiniteTypeOverNoetherian
+      (hp := hp) hpe)))
+    (hfib : ∀ y : Y, AlgebraicGeometry.IsCohenMacaulay (f.fiber y)) [Flat f] [LocallyOfFinitePresentation f]
+    (x : X) (i : ℤ) (hi : i ≠ -(AlgebraicGeometry.relativeDimensionFunction f hfib x : ℤ)) :
     IsZero (((@DerivedCategory.homologyFunctor X.Modules _ _
-      (PerfectApproximation.standardModel X) i).obj
+      (AlgebraicGeometry.PerfectApproximation.standardModel X) i).obj
         (newShriekStructureSheaf c f 𝒦X 𝒦Y)).presheaf.stalk x) := by
   have := hq.source_noetherian
   obtain ⟨V, hV, hxV, -⟩ :=
@@ -218,19 +218,19 @@ theorem isZero_stalk_homology_newShriek_of_isCohenMacaulay
   have : Flat g.left := inferInstanceAs (Flat (V.ι ≫ f))
   have := locallyOfFinitePresentation_left g
   have hCMg := isCohenMacaulay_ftsHomSelf_left (hp := hp) hpe hCM hsh
-  have hfibg := ((isCohenMacaulay_iff_flat_and_fibers g.left
+  have hfibg := ((AlgebraicGeometry.isCohenMacaulay_iff_flat_and_fibers g.left
     (isLocallyNoetherian_fiber_left g)).mp hCMg).2
-  have hrd : relativeDimensionFunction g.left hfibg ⟨x, hxV⟩ =
-      relativeDimensionFunction f hfib x := by
-    exact_mod_cast (relativeDimensionFunction_apply g.left hfibg ⟨x, hxV⟩).symm.trans
-      ((fiberDimensionAt_comp_openImmersion V.ι f ⟨x, hxV⟩).trans
-        (relativeDimensionFunction_apply f hfib x))
+  have hrd : AlgebraicGeometry.relativeDimensionFunction g.left hfibg ⟨x, hxV⟩ =
+      AlgebraicGeometry.relativeDimensionFunction f hfib x := by
+    exact_mod_cast (AlgebraicGeometry.relativeDimensionFunction_apply g.left hfibg ⟨x, hxV⟩).symm.trans
+      ((AlgebraicGeometry.fiberDimensionAt_comp_openImmersion V.ι f ⟨x, hxV⟩).trans
+        (AlgebraicGeometry.relativeDimensionFunction_apply f hfib x))
   have hz := isZero_restrict_homology_relativeDimensionOpen
     (upperShriekStructureSheafCharts g (c _ hsh)) hCMg hfibg
-    (relativeDimensionFunction f hfib x) i hi
+    (AlgebraicGeometry.relativeDimensionFunction f hfib x) i hi
   have hx' : (⟨x, hxV⟩ : V.toScheme) ∈
-      relativeDimensionOpen g.left hfibg (relativeDimensionFunction f hfib x) :=
-    (mem_relativeDimensionOpen g.left hfibg _ _).2 hrd
+      AlgebraicGeometry.relativeDimensionOpen g.left hfibg (AlgebraicGeometry.relativeDimensionFunction f hfib x) :=
+    (AlgebraicGeometry.mem_relativeDimensionOpen g.left hfibg _ _).2 hrd
   exact (isZero_iff_not_nontrivial _).2 fun hnt => (isZero_iff_not_nontrivial _).1
     (Stacks.AlgebraicGeometry.SchemeHigherDirectImage.isZero_stalk_of_isZero_restrict
       _ _ _ hx' hz)
@@ -240,32 +240,32 @@ include hpe hωS in
 /-- **On the locus where the relative dimension of a Cohen–Macaulay `f` is `d`, the cohomology of
 `f_new^! 𝒪_Y` sits in degree `-d`.** -/
 theorem isZero_restrict_homology_newShriek_of_isCohenMacaulay
-    (hCM : f.IsCohenMacaulay (isLocallyNoetherian_fiber_of_isFiniteTypeOverNoetherian
-      (hp := hp) hpe))
-    (hfib : ∀ y : Y, IsCohenMacaulay (f.fiber y)) [Flat f] [LocallyOfFinitePresentation f]
+    (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f (isLocallyNoetherian_fiber_of_isFiniteTypeOverNoetherian
+      (hp := hp) hpe)))
+    (hfib : ∀ y : Y, AlgebraicGeometry.IsCohenMacaulay (f.fiber y)) [Flat f] [LocallyOfFinitePresentation f]
     (d : ℕ) (i : ℤ) (hi : i ≠ -(d : ℤ)) :
-    IsZero ((Scheme.Modules.restrictFunctor (relativeDimensionOpen f hfib d).ι).obj
-      ((@DerivedCategory.homologyFunctor X.Modules _ _ (PerfectApproximation.standardModel X)
+    IsZero ((Scheme.Modules.restrictFunctor (AlgebraicGeometry.relativeDimensionOpen f hfib d).ι).obj
+      ((@DerivedCategory.homologyFunctor X.Modules _ _ (AlgebraicGeometry.PerfectApproximation.standardModel X)
         i).obj (newShriekStructureSheaf c f 𝒦X 𝒦Y))) :=
   AlgebraicGeometry.isZero_of_forall_isZero_stalk _ fun y =>
     (isZero_stalk_homology_newShriek_of_isCohenMacaulay c 𝒦X 𝒦Y hpe hωS hCM hfib
-      ((relativeDimensionOpen f hfib d).ι y) i
-        (by rwa [show relativeDimensionFunction f hfib ((relativeDimensionOpen f hfib d).ι y) = d
-          from (mem_relativeDimensionOpen f hfib d _).1 y.property])
-      ).of_iso ((Scheme.Modules.restrictStalkNatIso (relativeDimensionOpen f hfib d).ι y).app _)
+      ((AlgebraicGeometry.relativeDimensionOpen f hfib d).ι y) i
+        (by rwa [show AlgebraicGeometry.relativeDimensionFunction f hfib ((AlgebraicGeometry.relativeDimensionOpen f hfib d).ι y) = d
+          from (AlgebraicGeometry.mem_relativeDimensionOpen f hfib d _).1 y.property])
+      ).of_iso ((Scheme.Modules.restrictStalkNatIso (AlgebraicGeometry.relativeDimensionOpen f hfib d).ι y).app _)
 
 include hpe hωS in
 /-- **The cohomology sheaves of `f_new^! 𝒪_Y` for a Cohen–Macaulay `f` are flat over `Y`.** On an
 affine open `V ⊆ X` they are those of `(V → Y)^! 𝒪_Y`, which are flat over `Y` by
 [Stacks, Tag 0BV8]. -/
 theorem isFlatOver_homology_newShriek_of_isCohenMacaulay
-    (hCM : f.IsCohenMacaulay (isLocallyNoetherian_fiber_of_isFiniteTypeOverNoetherian
-      (hp := hp) hpe)) [Flat f] (i : ℤ) :
-    IsFlatOver f.toLRSHom.toShHom ((@DerivedCategory.homologyFunctor X.Modules _ _
-      (PerfectApproximation.standardModel X) i).obj (newShriekStructureSheaf c f 𝒦X 𝒦Y)) := by
+    (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f (isLocallyNoetherian_fiber_of_isFiniteTypeOverNoetherian
+      (hp := hp) hpe))) [Flat f] (i : ℤ) :
+    AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom ((@DerivedCategory.homologyFunctor X.Modules _ _
+      (AlgebraicGeometry.PerfectApproximation.standardModel X) i).obj (newShriekStructureSheaf c f 𝒦X 𝒦Y)) := by
   intro x
   have := hq.source_noetherian
-  let := PerfectApproximation.standardModel X
+  let := AlgebraicGeometry.PerfectApproximation.standardModel X
   obtain ⟨V, hV, hxV, -⟩ :=
     exists_isAffineOpen_mem_and_subset (X := X) (x := x) (U := ⊤) (by simp)
   have hsh := hp.isShriekable_ι_comp_of_isAffineOpen hq hpe hV
@@ -278,8 +278,8 @@ theorem isFlatOver_homology_newShriek_of_isCohenMacaulay
         i).obj (relativeDualizingComplexObj g (c _ hsh)) :=
     ((Scheme.Modules.restrictFunctorIsoPullback V.ι).app _).symm ≪≫
       newShriekHomologyRestrictIso c 𝒦X 𝒦Y hpe hωS V hsh i
-  exact (isFlatOverAt_pullback_ι_iff f V _ ⟨x, hxV⟩).1
-    ((flatOverAt_iff_of_iso (V.ι ≫ f) eG ⟨x, hxV⟩).2
+  exact (AlgebraicGeometry.isFlatOverAt_pullback_ι_iff f V _ ⟨x, hxV⟩).1
+    ((AlgebraicGeometry.flatOverAt_iff_of_iso (V.ι ≫ f) eG ⟨x, hxV⟩).2
       (isFlatOver_homology_of_isCohenMacaulay (upperShriekStructureSheafCharts g (c _ hsh)) hCMg
         i ⟨x, hxV⟩))
 
@@ -296,7 +296,7 @@ theorem isIso_biproduct_π_of_isZero {C : Type*} [Category C] [Preadditive C] {J
 
 /-- A finite direct sum of coherent sheaves of modules on a scheme is coherent. -/
 theorem isCoherent_biproduct {X : Scheme.{u}} {n : ℕ} (F : Fin n → X.Modules)
-    (hF : ∀ k, (F k).IsCoherent) : (⨁ F).IsCoherent :=
+    (hF : ∀ k, (Root.SheafOfModules.IsCoherent (F k))) : (Root.SheafOfModules.IsCoherent (⨁ F : X.Modules)) :=
   AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent
     ((Stacks.SheafOfModules.coherentModules X.ringCatSheaf).prop_of_iso
       (Limits.biproduct.isoCoproduct F).symm
@@ -328,36 +328,36 @@ schemes of finite type over the base of [Stacks, Tag 0AU4], not necessarily sepa
 the locally constant relative dimension of `X` over `Y`: on the open and closed locus where the
 relative dimension is `d`, `f_new^! 𝒪_Y` is `ω_{X/Y}` placed in degree `-d`. -/
 theorem exists_isCoherent_isFlatOver_iso_shift_newShriek
-    (hCM : f.IsCohenMacaulay (isLocallyNoetherian_fiber_of_isFiniteTypeOverNoetherian
-      (hp := hp) hpe)) :
-    letI h := (isCohenMacaulay_iff_flat_and_fibers f
+    (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f (isLocallyNoetherian_fiber_of_isFiniteTypeOverNoetherian
+      (hp := hp) hpe))) :
+    letI h := (AlgebraicGeometry.isCohenMacaulay_iff_flat_and_fibers f
       (isLocallyNoetherian_fiber_of_isFiniteTypeOverNoetherian (hp := hp) hpe)).mp hCM
     letI : Flat f := h.1
     letI := locallyOfFinitePresentation_of_isFiniteTypeOverNoetherian (hp := hp) (hq := hq) hpe
-    letI := PerfectApproximation.standardModel X
-    ∃ ω : X.Modules, ω.IsCoherent ∧ IsFlatOver f.toLRSHom.toShHom ω ∧
+    letI := AlgebraicGeometry.PerfectApproximation.standardModel X
+    ∃ ω : X.Modules, (Root.SheafOfModules.IsCoherent ω) ∧ AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom ω ∧
       ∀ d : ℕ,
-        letI := PerfectApproximation.standardModel (relativeDimensionOpen f h.2 d).toScheme
-        Nonempty ((Scheme.Modules.restrictFunctor (relativeDimensionOpen f h.2 d).ι
+        letI := AlgebraicGeometry.PerfectApproximation.standardModel (AlgebraicGeometry.relativeDimensionOpen f h.2 d).toScheme
+        Nonempty ((Scheme.Modules.restrictFunctor (AlgebraicGeometry.relativeDimensionOpen f h.2 d).ι
             ).mapDerivedCategory.obj
               (newShriekStructureSheaf c f 𝒦X 𝒦Y : DerivedCategory X.Modules) ≅
           ((DerivedCategory.singleFunctor _ 0).obj
-            ((Scheme.Modules.restrictFunctor (relativeDimensionOpen f h.2 d).ι).obj ω))⟦
+            ((Scheme.Modules.restrictFunctor (AlgebraicGeometry.relativeDimensionOpen f h.2 d).ι).obj ω))⟦
               (d : ℤ)⟧) := by
-  let h := (isCohenMacaulay_iff_flat_and_fibers f
+  let h := (AlgebraicGeometry.isCohenMacaulay_iff_flat_and_fibers f
     (isLocallyNoetherian_fiber_of_isFiniteTypeOverNoetherian (hp := hp) hpe)).mp hCM
   let : Flat f := h.1
   let := locallyOfFinitePresentation_of_isFiniteTypeOverNoetherian (hp := hp) (hq := hq) hpe
-  let := PerfectApproximation.standardModel X
+  let := AlgebraicGeometry.PerfectApproximation.standardModel X
   have := hp.source_noetherian
   have := hq.source_noetherian
   let K : DerivedCategory X.Modules := newShriekStructureSheaf c f 𝒦X 𝒦Y
-  let rd := relativeDimensionFunction f h.2
+  let rd := AlgebraicGeometry.relativeDimensionFunction f h.2
   obtain ⟨N, hN⟩ := rd.range_finite.bddAbove
   let G : ℕ → X.Modules := fun k => (DerivedCategory.homologyFunctor X.Modules (-(k : ℤ))).obj K
   let G' : Fin (N + 1) → X.Modules := fun k => G k
   let ω : X.Modules := ⨁ G'
-  let Ud := fun d : ℕ => relativeDimensionOpen f h.2 d
+  let Ud := fun d : ℕ => AlgebraicGeometry.relativeDimensionOpen f h.2 d
   have hzU := isZero_restrict_homology_newShriek_of_isCohenMacaulay c 𝒦X 𝒦Y hpe hωS hCM h.2
   have hres : ∀ d : ℕ, Nonempty ((Scheme.Modules.restrictFunctor (Ud d).ι).obj ω ≅
       (Scheme.Modules.restrictFunctor (Ud d).ι).obj (G d)) := by
@@ -370,23 +370,23 @@ theorem exists_isCoherent_isFlatOver_iso_shift_newShriek
       exact ⟨R.mapBiproduct _ ≪≫ asIso (biproduct.π (fun k : Fin (N + 1) => R.obj (G k)) k₀)⟩
     · have hempty : ∀ M : (Ud d).toScheme.Modules, IsZero M := fun M =>
         AlgebraicGeometry.isZero_of_forall_isZero_stalk M fun y =>
-          absurd ((mem_relativeDimensionOpen f h.2 d _).1 y.property ▸ hN ⟨_, rfl⟩) hd
+          absurd ((AlgebraicGeometry.mem_relativeDimensionOpen f h.2 d _).1 y.property ▸ hN ⟨_, rfl⟩) hd
       exact ⟨(hempty _).iso (hempty _)⟩
   refine ⟨ω, isCoherent_biproduct G' fun k => isCoherent_homology_newShriek c 𝒦X 𝒦Y hpe hωS _,
     fun x => ?_, fun d => ?_⟩
   · let d := rd x
-    have hx : x ∈ Ud d := (mem_relativeDimensionOpen f h.2 d x).2 rfl
+    have hx : x ∈ Ud d := (AlgebraicGeometry.mem_relativeDimensionOpen f h.2 d x).2 rfl
     let e : (Scheme.Modules.pullback (Ud d).ι).obj ω ≅
         (Scheme.Modules.pullback (Ud d).ι).obj (G d) :=
       (Scheme.Modules.restrictFunctorIsoPullback (Ud d).ι).symm.app _ ≪≫ (hres d).some ≪≫
         (Scheme.Modules.restrictFunctorIsoPullback (Ud d).ι).app _
-    exact (isFlatOverAt_pullback_ι_iff f (Ud d) ω ⟨x, hx⟩).1
-      ((flatOverAt_iff_of_iso ((Ud d).ι ≫ f) e ⟨x, hx⟩).2
-        ((isFlatOverAt_pullback_ι_iff f (Ud d) (G d) ⟨x, hx⟩).2
+    exact (AlgebraicGeometry.isFlatOverAt_pullback_ι_iff f (Ud d) ω ⟨x, hx⟩).1
+      ((AlgebraicGeometry.flatOverAt_iff_of_iso ((Ud d).ι ≫ f) e ⟨x, hx⟩).2
+        ((AlgebraicGeometry.isFlatOverAt_pullback_ι_iff f (Ud d) (G d) ⟨x, hx⟩).2
           (isFlatOver_homology_newShriek_of_isCohenMacaulay c 𝒦X 𝒦Y hpe hωS hCM _ x)))
-  · let := PerfectApproximation.standardModel (Ud d).toScheme
+  · let := AlgebraicGeometry.PerfectApproximation.standardModel (Ud d).toScheme
     let R := Scheme.Modules.restrictFunctor (Ud d).ι
-    let eH := fun i : ℤ => (R.mapDerivedCategoryHomologyIso i).app K
+    let eH := fun i : ℤ => ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso R i)).app K
     obtain ⟨e⟩ := nonempty_iso_shift_singleFunctor_homology_of_isZero (R.mapDerivedCategory.obj K)
       d fun i hi => (hzU d i hi).of_iso (eH i)
     exact ⟨e ≪≫ (shiftFunctor _ (d : ℤ)).mapIso

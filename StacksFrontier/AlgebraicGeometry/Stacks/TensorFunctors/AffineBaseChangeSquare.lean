@@ -35,7 +35,8 @@ This is applied to the right adjoint of an affine 1-morphism from a scheme to an
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Functor
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Functor
 
 namespace CategoryTheory.Functor
 
@@ -66,7 +67,7 @@ theorem counitBase_naturality {x x' : 𝒳} (φ : x' ⟶ x) :
 
 section Lift
 
-variable (hp : p.IsFiberedInGroupoids) {x x' : 𝒳} (φ : x' ⟶ x) {Z : 𝒞}
+variable (hp : (IsFiberedInGroupoids p)) {x x' : 𝒳} (φ : x' ⟶ x) {Z : 𝒞}
   (a : Z ⟶ (r.obj x).left) (b : Z ⟶ p.obj x')
   (hab : a ≫ counitBase p G hG adj x = b ≫ p.map φ)
 
@@ -90,7 +91,7 @@ noncomputable def baseChangeLiftψ : G.obj (baseChangeLiftObj a) ⟶ x' :=
   @IsStronglyCartesian.map _ _ _ _ p _ _ _ _ (p.map φ) φ
     (hp.isStronglyCartesian_homLift (p.map φ) φ) _ _
     (eqToHom (Functor.congr_obj hG (baseChangeLiftObj a)) ≫ b) _
-    (map_baseChangeLiftδ p G hG adj φ a b hab) (baseChangeLiftδ G adj a) (IsHomLift.map _)
+    (map_baseChangeLiftδ p G hG adj φ a b hab) (baseChangeLiftδ G adj a) (Functor.IsHomLift.map _)
 
 /-- `baseChangeLiftψ` lies over `b`, up to the identification `p (G (Z → U)) = Z`. -/
 theorem baseChangeLiftψ_isHomLift :
@@ -166,7 +167,7 @@ end Lift
 include hG in
 /-- **The formation of `U ×_𝒳 x` commutes with base change**: the counit squares of `G ⊣ r` are
 cartesian in `𝒞`. -/
-theorem isPullback_counitBase (hp : p.IsFiberedInGroupoids) {x x' : 𝒳} (φ : x' ⟶ x) :
+theorem isPullback_counitBase (hp : (IsFiberedInGroupoids p)) {x x' : 𝒳} (φ : x' ⟶ x) :
     IsPullback (r.map φ).left (counitBase p G hG adj x') (counitBase p G hG adj x) (p.map φ) :=
   ⟨⟨counitBase_naturality p G hG adj φ⟩, ⟨PullbackCone.IsLimit.mk _
     (fun s => (baseChangeLiftHom p G hG adj hp φ s.fst s.snd s.condition).left)
@@ -176,3 +177,4 @@ theorem isPullback_counitBase (hp : p.IsFiberedInGroupoids) {x x' : 𝒳} (φ : 
     (fun s m h₁ h₂ => baseChangeLift_uniq p G hG adj hp φ s.fst s.snd s.condition m h₁ h₂)⟩⟩
 
 end CategoryTheory.Functor
+end Stacks

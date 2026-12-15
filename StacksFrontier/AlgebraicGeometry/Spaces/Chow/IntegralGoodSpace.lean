@@ -60,13 +60,15 @@ the bijection returns for it is the asserted one, since `IsGenericPoint ξ T` is
 * [Stacks Project, Tag 0ENF](https://stacks.math.columbia.edu/tag/0ENF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -97,7 +99,7 @@ holds for every good algebraic space. -/
 theorem isIntegralSpace_iff_isReduced_and_irreducibleSpace_of_isGood (f : X ⟶ D.space)
     (hf : D.IsGood f) :
     IsIntegralSpace D.site D.base D.base_mem X ↔
-      HasEtaleLocalProperty D.site D.base D.base_mem X (fun Y : Scheme.{u} => IsReduced Y) ∧
+      HasEtaleLocalProperty D.site D.base D.base_mem X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) ∧
         IrreducibleSpace (points D.site D.base D.base_mem X) :=
   ⟨fun h => ⟨h.1, h.2.2⟩, fun h => ⟨h.1, isDecentSpace_of_isGood D f hf, h.2⟩⟩
 
@@ -111,7 +113,7 @@ theorem existsUnique_integralClosedSubspace_isGenericPoint_of_isGood (f : X ⟶ 
         (Set.range (pointsMap D.site D.base D.base_mem Z.subspace.toFunctor Z.subspace.ι)) := by
   have hbij := bijective_integralClosedSubspaceSupport D.site D.base D.base_mem (X := X) hf.1
     (isDecentSpace_of_isGood D f hf)
-  obtain ⟨Z, hZ⟩ := hbij.2 (IrreducibleCloseds.closureSingleton ξ)
+  obtain ⟨Z, hZ⟩ := hbij.2 (TopologicalSpace.IrreducibleCloseds.closureSingleton ξ)
   have hZset := congrArg IrreducibleCloseds.carrier hZ
   change Set.range (pointsMap D.site D.base D.base_mem Z.subspace.toFunctor Z.subspace.ι) =
     closure ({ξ} : Set (points D.site D.base D.base_mem X)) at hZset
@@ -120,3 +122,4 @@ theorem existsUnique_integralClosedSubspace_isGenericPoint_of_isGood (f : X ⟶ 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

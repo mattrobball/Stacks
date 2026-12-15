@@ -49,7 +49,7 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 of an equivalence of sheaf categories. -/
 noncomputable def overPullbackFullyFaithfulOfIsTerminal (hT : IsTerminal T) :
     (J.overPullback A T).FullyFaithful :=
-  (J.sheafOverTerminalEquivalence A hT).fullyFaithfulFunctor
+  ((CategoryTheory.GrothendieckTopology.sheafOverTerminalEquivalence J A hT)).fullyFaithfulFunctor
 
 /-- An isomorphism in a category is the same thing as a morphism which is invertible. -/
 noncomputable def isoEquivSubtypeIsIso {D : Type*} [Category D] (P Q : D) :

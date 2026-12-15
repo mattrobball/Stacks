@@ -56,7 +56,7 @@ pairing `M ⊣ N` (Categories, Definition 0FFP). Then `M` is perfect (Tag 08CM).
 The derived category of `X` is arbitrary; those of the open subspaces of `X`, which occur only in
 the proof, are the standard ones. -/
 theorem isPerfect_of_exactPairing (X : RingedSpace.{u, u})
-    [inst : HasDerivedCategory.{d} (Mod X.sheaf)] (M N : DerivedModules X.sheaf)
+    [inst : HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.sheaf)] (M N : DerivedModules X.sheaf)
     (pair : letI := derivedCategoryMonoidalCategory X; ExactPairing M N) :
     @Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, d} X inst M := by
   let : HasDerivedCategory.{d} (StrictlyPerfect.OXMod X) := inst

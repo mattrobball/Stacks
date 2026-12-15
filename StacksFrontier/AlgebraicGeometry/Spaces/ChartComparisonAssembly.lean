@@ -103,17 +103,19 @@ to the structure sheaf on the nose, exactly as `SheafOfModules.overFunctorUnitIs
 * [Stacks Project, Tag 05YD](https://stacks.math.columbia.edu/tag/05YD)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_chartSchemeIdentification_functor
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Finite local freeness across the chart-scheme identification -/
 
@@ -191,7 +193,7 @@ noncomputable def chartSchemePushforwardStructureModuleIso (f : X ⟶ Y)
     (V : (smallEtaleRingedSite B S hS Y.obj Y.property).C) :
     chartSchemeSiteModule B S hS Y V ((pushforwardStructureModule B S hS f).over V) ≅
       (SheafOfModules.pushforward.{u}
-        (_root_.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing (associatedBigEtaleSite B)
+        (AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing (associatedBigEtaleSite B)
           (baseChangeChartHom B S hS f hrep V).left)).obj
         (SheafOfModules.unit (chartSchemeSiteStructureSheaf B S hS X
           (baseChangeChart B S hS f hrep V))) :=
@@ -204,7 +206,7 @@ noncomputable def chartSchemePushforwardStructureModuleIso (f : X ⟶ Y)
         eqToIso (over_smallBaseChangeModulePushforward_obj B S hS f hrep V _)) ≪≫
     chartSchemeSiteModulePushforwardIso B S hS f hrep V _ ≪≫
     (SheafOfModules.pushforward.{u}
-      (_root_.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing (associatedBigEtaleSite B)
+      (AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing (associatedBigEtaleSite B)
         (baseChangeChartHom B S hS f hrep V).left)).mapIso
       (chartSchemeSiteModuleUnitIso B S hS X (baseChangeChart B S hS f hrep V))
 
@@ -230,7 +232,7 @@ theorem isFiniteLocallyFree_baseChangeChartHom_of_isFiniteLocallyFreeOnSite (f :
     Stacks.Morphisms.IsFiniteLocallyFree
       ((BigFppfOver.toScheme B S hS).map (baseChangeChartHom B S hS f hrep V)) := by
   have : _root_.AlgebraicGeometry.IsAffineHom
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+      (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
         (baseChangeChartHom B S hS f hrep V).left) :=
     isAffineHom_baseChangeChartHom B S hS f hrep haff V
   exact AlgebraicGeometry.SmallEtale.isFiniteLocallyFree_of_isFiniteLocallyFreeOnSite_pushforward
@@ -257,7 +259,7 @@ represented base change is a finite locally free morphism of schemes"]
 theorem presheaf_of_isFiniteLocallyFree (f : X ⟶ Y)
     (hrep : yoneda.relativelyRepresentable f.hom) (h : IsFiniteLocallyFree B S hS f) :
     (MorphismProperty.inverseImage
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f.hom := by
   obtain ⟨V, hV⟩ := exists_surjective_smallEtale_chart B S hS Y.obj Y.property
   exact presheaf_of_isFiniteLocallyFree_of_chartComparison_at B S hS f hrep V hV
@@ -348,8 +350,8 @@ theorem isSurjective_restrictionOfScalars_projection_of_isPullback
     ⟨(PreservesPullback.iso yoneda τ (hrep.snd a)).inv ≫ σ, by
       rw [Category.assoc, hσ, ← PreservesPullback.iso_hom_snd yoneda τ (hrep.snd a),
         Iso.inv_hom_id_assoc]⟩
-  let c : pullback (yoneda.map τ) ζ.hom ⟶
-      pullback (yoneda.map τ) (yoneda.map (hrep.snd a)) :=
+  let c : Limits.pullback (yoneda.map τ) ζ.hom ⟶
+      Limits.pullback (yoneda.map τ) (yoneda.map (hrep.snd a)) :=
     pullback.map (yoneda.map τ) ζ.hom (yoneda.map τ) (yoneda.map (hrep.snd a))
       (𝟙 _) e.hom (𝟙 _) (by simp) (by rw [Category.comp_id, he])
   have hliftover : (c ≫ σ') ≫ w.hom = pullback.snd (yoneda.map τ) ζ.hom := by
@@ -460,3 +462,4 @@ end SectionSpaces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

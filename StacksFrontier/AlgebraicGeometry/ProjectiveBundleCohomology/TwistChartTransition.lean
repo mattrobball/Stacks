@@ -81,14 +81,14 @@ public instance isOpenImmersion_chartTrans : IsOpenImmersion (chartTrans A h hW 
 /-- **The comparison of the twists along a chart transition**: the pointwise localization of the
 restriction map, `𝒪_{Proj Γ(U, A)}(n)|_{Proj Γ(W, A)} ⟶ 𝒪_{Proj Γ(W, A)}(n)`. -/
 public def transTwist (n : ℤ) :
-    (Scheme.Modules.restrictFunctor (chartTrans A h hW hU)).obj (twistingSheaf (A.grading U) n) ⟶
-      twistingSheaf (A.grading W) n :=
+    (Scheme.Modules.restrictFunctor (chartTrans A h hW hU)).obj (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) ⟶
+      ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n :=
   ((Scheme.Modules.restrictAdjunction (chartTrans A h hW hU)).homEquiv _ _).symm
     (Stacks.ProjTwistComparison.pushforwardTwistMap (A.res h) (irrelevant_le_res A h hW hU) n)
 
 /-- The comparison of the twists along a chart transition, at a point. -/
 public theorem transTwist_app_apply (n : ℤ) (V : (AlgebraicGeometry.Proj (A.grading W)).Opens)
-    (x : (twistingSheaf (A.grading U) n).val.obj (op (chartTrans A h hW hU ''ᵁ V))) (y : V) :
+    (x : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val.obj (op (chartTrans A h hW hU ''ᵁ V))) (y : V) :
     ((transTwist A h hW hU n).val.app (op V) x).val y =
       Stacks.ProjTwistComparison.fibreMap (A.res h) (irrelevant_le_res A h hW hU) y.val
         (x.val ⟨_, ⟨y.val, y.property, rfl⟩⟩) := by
@@ -103,8 +103,8 @@ public theorem transTwist_app_apply (n : ℤ) (V : (AlgebraicGeometry.Proj (A.gr
 /-- The comparison of the twists along a chart transition is multiplicative. -/
 public theorem transTwist_absoluteTwistProduct (i j : ℤ)
     (V : (AlgebraicGeometry.Proj (A.grading W)).Opens)
-    (a : (twistingSheaf (A.grading U) i).val.obj (op (chartTrans A h hW hU ''ᵁ V)))
-    (b : (twistingSheaf (A.grading U) j).val.obj (op (chartTrans A h hW hU ''ᵁ V))) :
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) i).val.obj (op (chartTrans A h hW hU ''ᵁ V)))
+    (b : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) j).val.obj (op (chartTrans A h hW hU ''ᵁ V))) :
     (transTwist A h hW hU (i + j)).val.app (op V)
         (absoluteTwistProduct (A.grading U) i j _ a b) =
       absoluteTwistProduct (A.grading W) i j V ((transTwist A h hW hU i).val.app (op V) a)
@@ -125,7 +125,7 @@ public theorem transTwist_absoluteTwistProduct (i j : ℤ)
 element to the homogeneous section of its restriction. -/
 public theorem transTwist_degreeSection (k : ℕ) (c : (A.grading U) k) :
     (transTwist A h hW hU (k : ℤ)).val.app (op ⊤)
-        ((twistingSheaf (A.grading U) (k : ℤ)).val.map
+        ((ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ)).val.map
           (homOfLE (le_top : chartTrans A h hW hU ''ᵁ ⊤ ≤ ⊤)).op
           (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (A.grading U) k c)) =
       AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (A.grading W) k
@@ -155,7 +155,7 @@ variable (D : TwistData A)
 identification over `W` inverted, then the one over `U` restricted along the chart transition,
 then the comparison of the twists. -/
 public def transEndo (n : ℤ) :
-    twistingSheaf (A.grading W) n ⟶ twistingSheaf (A.grading W) n :=
+    ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n ⟶ ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n :=
   (D.chartData.chartIso W hW n).inv ≫
     (Scheme.Modules.restrictFunctorCongr (chartTrans_comp_chart A h hW hU).symm).hom.app _ ≫
     (Scheme.Modules.restrictFunctorComp (chartTrans A h hW hU)
@@ -166,7 +166,7 @@ public def transEndo (n : ℤ) :
 
 /-- The discrepancy on sections. -/
 public theorem transEndo_app (n : ℤ) (V : (AlgebraicGeometry.Proj (A.grading W)).Opens)
-    (y : (twistingSheaf (A.grading W) n).val.obj (op V)) :
+    (y : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n).val.obj (op V)) :
     (transEndo A h hW hU D n).val.app (op V) y =
       (transTwist A h hW hU n).val.app (op V)
         ((D.chartData.chartIso U hU n).hom.val.app (op (chartTrans A h hW hU ''ᵁ V))
@@ -253,7 +253,7 @@ public theorem fixesResDegreeSections_transEndo :
     hC).trans ?_
   refine (congrArg (fun z => (transTwist A h hW hU (k : ℤ)).val.app (op ⊤) z) hnat).trans ?_
   refine (congrArg (fun z => (transTwist A h hW hU (k : ℤ)).val.app (op ⊤)
-    ((twistingSheaf (A.grading U) (k : ℤ)).val.map
+    ((ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (k : ℤ)).val.map
       (homOfLE (le_top : chartTrans A h hW hU ''ᵁ ⊤ ≤ ⊤)).op z))
     (chartIso_hom_psi D U hU k b)).trans ?_
   exact transTwist_degreeSection A h hW hU k _
@@ -272,7 +272,7 @@ public theorem chartIso_transition (n : ℤ) (V : (AlgebraicGeometry.Proj (A.gra
       (transTwist A h hW hU n).val.app (op V)
         ((D.chartData.chartIso U hU n).hom.val.app (op (chartTrans A h hW hU ''ᵁ V))
           ((D.algebra.piece n).val.map (eqToHom (image_chartTrans A h hW hU V)).op x)) := by
-  have h1 := congrArg (fun α : twistingSheaf (A.grading W) n ⟶ twistingSheaf (A.grading W) n =>
+  have h1 := congrArg (fun α : ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n ⟶ ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n =>
     α.val.app (op V) ((D.chartData.chartIso W hW n).hom.val.app (op V) x))
     (transEndo_eq_id A h hW hU D n)
   refine (h1.symm.trans (transEndo_app A h hW hU D n V _)).trans ?_
@@ -316,7 +316,7 @@ public theorem chartPush_apply_of_le (n : ℤ) (V : (relativeProj A).scheme.Open
       ((D.algebra.piece n).val.map (eqToHom (image_chartTrans A h hW hU _)).op
         ((D.algebra.piece n).val.map
           (homOfLE (((relativeProj A).chart W hW).image_preimage_le V)).op x)) =
-      (twistingSheaf (A.grading U) n).val.map (homOfLE hle).op
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val.map (homOfLE hle).op
         ((TwistExistence.chartPush D U hU n).val.app (op V) x) := by
     refine Eq.trans ?_ hnat
     refine congrArg ((D.chartData.chartIso U hU n).hom.val.app _) ?_

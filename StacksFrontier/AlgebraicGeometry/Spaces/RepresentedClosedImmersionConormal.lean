@@ -44,15 +44,17 @@ gives `R_Z(φ^*𝓘) ≅ j^*(R_T 𝓘) ≅ j^*𝓘_j`, which is the conormal she
 * [Stacks Project, Tag 082Z](https://stacks.math.columbia.edu/tag/082Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Kernel
 
@@ -153,8 +155,8 @@ theorem zariskiReadingKernelIdealIso_hom_comp_ι :
 /-- The kernel ideal sheaf of `yonedaSpaceMap j` is quasi-coherent when `j` is quasi-compact
 (Stacks 082Z). -/
 theorem isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap
-    [QuasiCompact ((BigFppfOver.toScheme B S hS).map j)] :
-    (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules.IsQuasicoherentOnSite :=
+    [AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map j)] :
+    (SheafOfModules.IsQuasicoherentOnSite (kernelIdealSheaf B S hS (yonedaSpaceMap j)).toSheafOfModules) :=
   isQuasicoherentOnSite_kernelIdealSheaf B S hS _
     (isQuasiCompact_yoneda_map B S hS j inferInstance)
 
@@ -162,7 +164,7 @@ theorem isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap
 a closed immersion `j`: it is the inverse image of the quasi-coherent kernel ideal sheaf. -/
 theorem isQuasicoherentOnSite_conormalAlgebra_piece_one_yonedaSpaceMap
     [AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map j)] :
-    ((conormalAlgebra B S hS (yonedaSpaceMap j)).piece 1).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite ((conormalAlgebra B S hS (yonedaSpaceMap j)).piece 1)) := by
   rw [conormalAlgebra_piece_one]
   exact isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ _
     (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)
@@ -190,7 +192,7 @@ def zariskiReadingConormalIso
   (zariskiReadingFunctor Z).mapIso (conormalAlgebraPieceOneIso j) ≪≫
     (zariskiReadingPullbackIso j _
       (isQuasicoherentOnSite_kernelIdealSheaf_yonedaSpaceMap j)).symm ≪≫
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j)).mapIso
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map j)).mapIso
       (zariskiReadingKernelIdealIso j) ≪≫
     (Stacks.CartierConormal.conormalSheafIsoPullbackSelf _).symm
 
@@ -199,3 +201,4 @@ end Conormal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

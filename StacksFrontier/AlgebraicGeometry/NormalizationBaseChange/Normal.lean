@@ -68,52 +68,55 @@ isomorphism locally on the target.
 * [Stacks Project, Tag 0H7D](https://stacks.math.columbia.edu/tag/0H7D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Transport of normality -/
 
 /-- The spectrum of a normal ring is a normal scheme. -/
 theorem isNormal_spec_of_isNormalRing {R : Type u} [CommRing R] (hR : IsNormalRing R) :
-    IsNormal (Spec (.of R)) := by
-  have h : IsNormal (Spec (CommRingCat.of R)) ↔
-      ∃ (I : Type u) (U : I → (Spec (CommRingCat.of R)).affineOpens),
-        IsOpenCover (fun i ↦ (U i : (Spec (CommRingCat.of R)).Opens)) ∧
-          ∀ i, IsNormalRing Γ(Spec (CommRingCat.of R), U i) :=
+    IsNormal (AlgebraicGeometry.Spec (.of R)) := by
+  have h : IsNormal (AlgebraicGeometry.Spec (CommRingCat.of R)) ↔
+      ∃ (I : Type u) (U : I → (AlgebraicGeometry.Spec (CommRingCat.of R)).affineOpens),
+        IsOpenCover (fun i ↦ (U i : (AlgebraicGeometry.Spec (CommRingCat.of R)).Opens)) ∧
+          ∀ i, IsNormalRing Γ(AlgebraicGeometry.Spec (CommRingCat.of R), U i) :=
     (isNormal_tfae _).out 1 3
-  refine h.mpr ⟨PUnit, fun _ ↦ ⟨⊤, isAffineOpen_top _⟩, IsOpenCover.mk (by simp), fun _ ↦ ?_⟩
+  refine h.mpr ⟨PUnit, fun _ ↦ ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩, IsOpenCover.mk (by simp), fun _ ↦ ?_⟩
   exact IsNormalRing.congr
-    (Scheme.ΓSpecIso (CommRingCat.of R)).symm.commRingCatIsoToRingEquiv hR
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).symm.commRingCatIsoToRingEquiv hR
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-! ### Normality of the normalization -/
 
 /-- The normalization of a reduced scheme whose quasi-compact opens have finitely many
 irreducible components is normal. -/
 @[ega "II 6.3.8" "partial"]
-theorem isNormal_normalizationScheme_of_isReduced (X : Scheme.{u}) [IsReduced X]
+theorem isNormal_normalizationScheme_of_isReduced (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
-    IsNormal (X.normalizationScheme hX) := by
-  have h : IsNormal (X.normalizationScheme hX) ↔
-      ∃ (I : Type u) (U : I → (X.normalizationScheme hX).Opens),
+    IsNormal ((normalizationScheme X hX)) := by
+  have h : IsNormal ((normalizationScheme X hX)) ↔
+      ∃ (I : Type u) (U : I → ((normalizationScheme X hX)).Opens),
         IsOpenCover U ∧ ∀ i, IsNormal (U i).toScheme :=
     (isNormal_tfae _).out 1 4
   refine h.mpr
-    ⟨X.affineOpens, fun V ↦ X.normalization hX ⁻¹ᵁ V.val, IsOpenCover.mk ?_, fun V ↦ ?_⟩
+    ⟨X.affineOpens, fun V ↦ (normalization X hX) ⁻¹ᵁ V.val, IsOpenCover.mk ?_, fun V ↦ ?_⟩
   · refine top_unique fun z _ ↦ ?_
     obtain ⟨_, ⟨U, hU, rfl⟩, hzU, -⟩ :=
       X.isBasis_affineOpens.exists_subset_of_mem_open
-        (Set.mem_univ (X.normalization hX z)) isOpen_univ
+        (Set.mem_univ ((normalization X hX z))) isOpen_univ
     exact Opens.mem_iSup.2 ⟨⟨U, hU⟩, hzU⟩
-  · have hV : IsAffineOpen V.val := V.property
-    let : _root_.IsReduced Γ(X, V.val) := IsReduced.component_reduced V.val
+  · have hV : AlgebraicGeometry.IsAffineOpen V.val := V.property
+    let : _root_.IsReduced Γ(X, V.val) := AlgebraicGeometry.IsReduced.component_reduced V.val
     let := isNormal_spec_of_isNormalRing
       (isNormalRing_integralClosure_fractionRing_of_finite_minimalPrimes
         (A := Γ(X, V.val)) (finite_minimalPrimes_of_affine_open hX V.val hV.isoSpec.symm))
@@ -124,15 +127,15 @@ theorem isNormal_normalizationScheme_of_isReduced (X : Scheme.{u}) [IsReduced X]
 components is a normal scheme.  This is half of **Stacks Project, Tag 035Q** part (1); the tag
 is withheld because the disjoint-union statement of part (1) is not proved here. -/
 @[ega "II 6.3.6" "special case"]
-theorem isNormal_normalizationScheme (X : Scheme.{u})
+theorem isNormal_normalizationScheme (X : AlgebraicGeometry.Scheme.{u})
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
-    IsNormal (X.normalizationScheme hX) := by
-  obtain ⟨e, -⟩ := X.exists_normalizationScheme_iso_reduction hX
-  have : IsReduced X.nilradical.subscheme := by
-    simpa only [Scheme.IdealSheafData.vanishingIdeal_top] using
+    IsNormal ((normalizationScheme X hX)) := by
+  obtain ⟨e, -⟩ := (exists_normalizationScheme_iso_reduction X hX)
+  have : AlgebraicGeometry.IsReduced X.nilradical.subscheme := by
+    simpa only [AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_top] using
       Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal (X := X) ⊤
-  have := X.nilradical.subscheme.isNormal_normalizationScheme_of_isReduced
-    (X.finite_irreducibleComponents_reduction hX)
+  have := (AlgebraicGeometry.Scheme.isNormal_normalizationScheme_of_isReduced X.nilradical.subscheme
+    ((finite_irreducibleComponents_reduction X hX)))
   exact AlgebraicGeometry.isNormal_of_iso e
 
 end Scheme
@@ -142,8 +145,8 @@ end Scheme
 /-- A morphism of schemes carries generic points to generic points as soon as it does so, at the
 level of minimal primes, on affine charts around every point of the source.  This is the converse
 of the chart-level reading of the generic-point hypothesis used for Tag 035Q part (4). -/
-theorem mem_genericPoints_of_forall_comap_minimalPrimes {X Z : Scheme.{u}} (f : Z ⟶ X)
-    (h : ∀ z : Z, ∃ (U : X.Opens) (V : Z.Opens) (_hU : IsAffineOpen U) (_hV : IsAffineOpen V)
+theorem mem_genericPoints_of_forall_comap_minimalPrimes {X Z : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ X)
+    (h : ∀ z : Z, ∃ (U : X.Opens) (V : Z.Opens) (_hU : AlgebraicGeometry.IsAffineOpen U) (_hV : AlgebraicGeometry.IsAffineOpen V)
       (hVU : V ≤ f ⁻¹ᵁ U), z ∈ V ∧
         ∀ q ∈ minimalPrimes Γ(Z, V),
           Ideal.comap (f.appLE U V hVU).hom q ∈ minimalPrimes Γ(X, U))
@@ -156,7 +159,7 @@ theorem mem_genericPoints_of_forall_comap_minimalPrimes {X Z : Scheme.{u}} (f : 
   have hcomap : Ideal.comap (f.appLE U V hVU).hom (hV.primeIdealOf ⟨z, hzV⟩).asIdeal =
       (hU.primeIdealOf ⟨f z, hfzU⟩).asIdeal :=
     congrArg PrimeSpectrum.asIdeal
-      (IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hzV)
+      (AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hzV)
   have hpmin : (hU.primeIdealOf ⟨f z, hfzU⟩).asIdeal ∈ minimalPrimes Γ(X, U) :=
     hcomap ▸ hmin _ hq
   set ξ := (genericPointsInOpenEquivMinimalPrimes hU).symm
@@ -205,8 +208,8 @@ theorem comap_mem_minimalPrimes_of_map_nonZeroDivisors {A C : Type u} [CommRing 
 `Γ(Y, g ⁻¹ᵁ U)`, then the relative normalization of `X` in `Y` carries non-zerodivisors to
 non-zerodivisors over `U`: on that chart the normalization is the inclusion of `Γ(X, U)` into its
 integral closure inside `Γ(Y, g ⁻¹ᵁ U)`. -/
-theorem fromNormalization_app_mem_nonZeroDivisors {Y X : Scheme.{u}} (g : Y ⟶ X)
-    [QuasiCompact g] [QuasiSeparated g] (U : X.Opens) (hU : IsAffineOpen U)
+theorem fromNormalization_app_mem_nonZeroDivisors {Y X : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X)
+    [AlgebraicGeometry.QuasiCompact g] [AlgebraicGeometry.QuasiSeparated g] (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U)
     (hunit : ∀ t ∈ nonZeroDivisors Γ(X, U), IsUnit ((g.app U).hom t))
     {s : Γ(X, U)} (hs : s ∈ nonZeroDivisors Γ(X, U)) :
     (g.fromNormalization.app U).hom s ∈
@@ -220,7 +223,7 @@ theorem fromNormalization_app_mem_nonZeroDivisors {Y X : Scheme.{u}} (g : Y ⟶ 
     refine mem_nonZeroDivisors_of_injective (f := (Subalgebra.val C).toRingHom)
       (fun a b hab ↦ Subtype.ext hab) ?_
     simpa using h0
-  have happ := Scheme.Hom.fromNormalization_app g hU
+  have happ := AlgebraicGeometry.Scheme.Hom.fromNormalization_app g hU
   have hval : (g.fromNormalization.app U).hom s =
       (g.normalizationObjIso hU).inv.hom (algebraMap Γ(X, U) C s) :=
     congrArg (fun φ : Γ(X, U) ⟶ Γ(g.normalization, g.fromNormalization ⁻¹ᵁ U) ↦ φ.hom s) happ
@@ -241,9 +244,9 @@ theorem fromNormalization_app_mem_nonZeroDivisors {Y X : Scheme.{u}} (g : Y ⟶ 
 /-- Over an affine open of a reduced scheme, every non-zerodivisor of the ring of sections becomes
 a unit in the sections of the generic-point residue spectrum: those sections are the total ring of
 fractions. -/
-theorem isUnit_app_fromGenericPointResidueFields {X : Scheme.{u}} [IsReduced X]
+theorem isUnit_app_fromGenericPointResidueFields {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced X]
     (hX : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
-    (U : X.Opens) (hU : IsAffineOpen U) {s : Γ(X, U)} (hs : s ∈ nonZeroDivisors Γ(X, U)) :
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) {s : Γ(X, U)} (hs : s ∈ nonZeroDivisors Γ(X, U)) :
     IsUnit (((Scheme.fromGenericPointResidueFields X).app U).hom s) := by
   classical
   have : Finite (genericPoints (U : Set X)) :=
@@ -262,73 +265,75 @@ theorem isUnit_app_fromGenericPointResidueFields {X : Scheme.{u}} [IsReduced X]
   rwa [e.symm.commutes] at h2
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- For a reduced scheme, the normalization morphism carries generic points of irreducible
 components to generic points of irreducible components. -/
-theorem normalization_mem_genericPoints_of_isReduced {X : Scheme.{u}} [IsReduced X]
+theorem normalization_mem_genericPoints_of_isReduced {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
-    {z : X.normalizationScheme hX} (hz : z ∈ genericPoints (X.normalizationScheme hX)) :
-    X.normalization hX z ∈ genericPoints X := by
+    {z : (normalizationScheme X hX)} (hz : z ∈ genericPoints ((normalizationScheme X hX))) :
+    (normalization X hX z) ∈ genericPoints X := by
   classical
   let := quasiCompactFromGenericPointResidueFields X hX
   let := quasiSeparatedFromGenericPointResidueFields X
-  have : IsReduced (X.normalizationScheme hX) := isReduced_normalizationScheme X hX
-  refine mem_genericPoints_of_forall_comap_minimalPrimes (X.normalization hX) ?_ hz
+  have : AlgebraicGeometry.IsReduced ((normalizationScheme X hX)) := isReduced_normalizationScheme X hX
+  refine mem_genericPoints_of_forall_comap_minimalPrimes ((normalization X hX)) ?_ hz
   intro w
   obtain ⟨_, ⟨U, hU, rfl⟩, hwU, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open
-      (Set.mem_univ (X.normalization hX w)) isOpen_univ
-  refine ⟨U, X.normalization hX ⁻¹ᵁ U, hU, hU.preimage (X.normalization hX), le_rfl, hwU, ?_⟩
-  have hredU : _root_.IsReduced Γ(X, U) := IsReduced.component_reduced U
-  have hredV : _root_.IsReduced Γ(X.normalizationScheme hX, X.normalization hX ⁻¹ᵁ U) :=
-    IsReduced.component_reduced _
+      (Set.mem_univ ((normalization X hX w))) isOpen_univ
+  refine ⟨U, (normalization X hX) ⁻¹ᵁ U, hU, hU.preimage ((normalization X hX)), le_rfl, hwU, ?_⟩
+  have hredU : _root_.IsReduced Γ(X, U) := AlgebraicGeometry.IsReduced.component_reduced U
+  have hredV : _root_.IsReduced Γ((normalizationScheme X hX), (normalization X hX) ⁻¹ᵁ U) :=
+    AlgebraicGeometry.IsReduced.component_reduced _
   intro q hq
   refine comap_mem_minimalPrimes_of_map_nonZeroDivisors
-    ((X.normalization hX).appLE U (X.normalization hX ⁻¹ᵁ U) le_rfl).hom
+    (((normalization X hX)).appLE U ((normalization X hX) ⁻¹ᵁ U) le_rfl).hom
     (finite_minimalPrimes_of_affine_open hX U hU.isoSpec.symm) ?_ hq
   intro s hs
-  rw [Scheme.Hom.appLE_eq_app]
+  rw [AlgebraicGeometry.Scheme.Hom.appLE_eq_app]
   exact fromNormalization_app_mem_nonZeroDivisors (Scheme.fromGenericPointResidueFields X) U hU
     (fun t ht ↦ isUnit_app_fromGenericPointResidueFields hX U hU ht) hs
 
 end Scheme
 
 /-- Generic points of irreducible components transfer along an isomorphism of schemes. -/
-theorem mem_genericPoints_of_iso {A B : Scheme.{u}} (e : A ≅ B) {a : A}
+theorem mem_genericPoints_of_iso {A B : AlgebraicGeometry.Scheme.{u}} (e : A ≅ B) {a : A}
     (ha : a ∈ genericPoints A) : e.hom a ∈ genericPoints B :=
   mem_genericPoints_of_generalizingMap e.hom.isOpenEmbedding.generalizingMap ha
 
 /-- The closed immersion of the reduction is a homeomorphism, so it carries generic points of
 irreducible components to generic points of irreducible components. -/
-theorem mem_genericPoints_subschemeι_nilradical (X : Scheme.{u})
+theorem mem_genericPoints_subschemeι_nilradical (X : AlgebraicGeometry.Scheme.{u})
     {x : X.nilradical.subscheme} (hx : x ∈ genericPoints X.nilradical.subscheme) :
     X.nilradical.subschemeι x ∈ genericPoints X := by
   have hsurj : Function.Surjective X.nilradical.subschemeι := fun y ↦
     Set.mem_range.mp
-      (by rw [X.nilradical.range_subschemeι, Scheme.support_nilradical]; trivial)
+      (by rw [X.nilradical.range_subschemeι, AlgebraicGeometry.Scheme.support_nilradical]; trivial)
   let eX : X.nilradical.subscheme ≃ₜ X :=
     X.nilradical.subschemeι.isClosedEmbedding.isEmbedding.toHomeomorphOfSurjective hsurj
   exact mem_genericPoints_of_generalizingMap eX.isOpenEmbedding.generalizingMap hx
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- The normalization morphism carries generic points of irreducible components to generic points
 of irreducible components.  This is the hypothesis under which Tag 035Q part (4) applies to the
 normalization morphism itself. -/
-theorem normalization_mem_genericPoints (X : Scheme.{u})
+theorem normalization_mem_genericPoints (X : AlgebraicGeometry.Scheme.{u})
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
-    {z : X.normalizationScheme hX} (hz : z ∈ genericPoints (X.normalizationScheme hX)) :
-    X.normalization hX z ∈ genericPoints X := by
-  obtain ⟨e, he⟩ := X.exists_normalizationScheme_iso_reduction hX
-  have : IsReduced X.nilradical.subscheme := by
-    simpa only [Scheme.IdealSheafData.vanishingIdeal_top] using
+    {z : (normalizationScheme X hX)} (hz : z ∈ genericPoints ((normalizationScheme X hX))) :
+    (normalization X hX z) ∈ genericPoints X := by
+  obtain ⟨e, he⟩ := (exists_normalizationScheme_iso_reduction X hX)
+  have : AlgebraicGeometry.IsReduced X.nilradical.subscheme := by
+    simpa only [AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_top] using
       Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal (X := X) ⊤
   have h1 := normalization_mem_genericPoints_of_isReduced
-    (X.finite_irreducibleComponents_reduction hX) (mem_genericPoints_of_iso e hz)
+    ((finite_irreducibleComponents_reduction X hX)) (mem_genericPoints_of_iso e hz)
   have h2 := mem_genericPoints_subschemeι_nilradical X h1
-  have hval : X.normalization hX z = X.nilradical.subschemeι
-      (X.nilradical.subscheme.normalization
-        (X.finite_irreducibleComponents_reduction hX) (e.hom z)) := by
+  have hval : (normalization X hX z) = X.nilradical.subschemeι
+      ((normalization X.nilradical.subscheme
+        ((finite_irreducibleComponents_reduction X hX)) (e.hom z))) := by
     rw [← he]
     simp
   rw [hval]
@@ -337,17 +342,17 @@ theorem normalization_mem_genericPoints (X : Scheme.{u})
 /-- The normalization morphism of a normal scheme is an isomorphism: on an affine chart it is the
 inclusion of a normal ring into its integral closure in its total ring of fractions, which is the
 identity by Tag 034M. -/
-theorem isIso_normalization_of_isNormal (X : Scheme.{u}) [IsNormal X]
+theorem isIso_normalization_of_isNormal (X : AlgebraicGeometry.Scheme.{u}) [IsNormal X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
-    IsIso (X.normalization hX) := by
+    IsIso ((normalization X hX)) := by
   have hnormalAffines : IsNormal X ↔ ∀ J : X.affineOpens, IsNormalRing Γ(X, J) :=
     (isNormal_tfae X).out 1 2
-  refine IsZariskiLocalAtTarget.of_forall_exists_morphismRestrict
-    (P := .isomorphisms Scheme) (f := X.normalization hX) fun x ↦ ?_
+  refine AlgebraicGeometry.IsZariskiLocalAtTarget.of_forall_exists_morphismRestrict
+    (P := .isomorphisms AlgebraicGeometry.Scheme) (f := (normalization X hX)) fun x ↦ ?_
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
   refine ⟨U, hxU, ?_⟩
-  have hredU : _root_.IsReduced Γ(X, U) := IsReduced.component_reduced U
+  have hredU : _root_.IsReduced Γ(X, U) := AlgebraicGeometry.IsReduced.component_reduced U
   have hnormU : IsNormalRing Γ(X, U) := hnormalAffines.mp inferInstance ⟨U, hU⟩
   have hbij : Function.Bijective
       (algebraMap Γ(X, U) (integralClosure Γ(X, U) (FractionRing Γ(X, U)))) := by
@@ -360,14 +365,14 @@ theorem isIso_normalization_of_isNormal (X : Scheme.{u}) [IsNormal X]
       (algebraMap Γ(X, U) (integralClosure Γ(X, U) (FractionRing Γ(X, U))))) :=
     (ConcreteCategory.isIso_iff_bijective _).mpr hbij
   have hchart := preimageNormalizationIsoSpecIntegralClosure_hom_comp hX U hU.isoSpec.symm
-  have heq : (X.normalization hX ∣_ U) =
+  have heq : ((normalization X hX) ∣_ U) =
       ((preimageNormalizationIsoSpecIntegralClosure hX U hU.isoSpec.symm).hom ≫
-        Spec.map (CommRingCat.ofHom
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap Γ(X, U) (integralClosure Γ(X, U) (FractionRing Γ(X, U)))))) ≫
         hU.isoSpec.inv := by
     rw [hchart]
     simp
-  change IsIso (X.normalization hX ∣_ U)
+  change IsIso ((normalization X hX) ∣_ U)
   rw [heq]
   infer_instance
 
@@ -375,12 +380,12 @@ theorem isIso_normalization_of_isNormal (X : Scheme.{u}) [IsNormal X]
 opens have finitely many irreducible components is an isomorphism if and only if the scheme is
 normal. -/
 @[stacks 0H7D]
-theorem isIso_normalization_iff_isNormal (X : Scheme.{u})
+theorem isIso_normalization_iff_isNormal (X : AlgebraicGeometry.Scheme.{u})
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
-    IsIso (X.normalization hX) ↔ IsNormal X := by
-  refine ⟨fun h ↦ ?_, fun h ↦ have := h; X.isIso_normalization_of_isNormal hX⟩
-  have := X.isNormal_normalizationScheme hX
-  exact AlgebraicGeometry.isNormal_of_iso (asIso (X.normalization hX)).symm
+    IsIso ((normalization X hX)) ↔ IsNormal X := by
+  refine ⟨fun h ↦ ?_, fun h ↦ have := h; (AlgebraicGeometry.Scheme.isIso_normalization_of_isNormal X hX)⟩
+  have := (AlgebraicGeometry.Scheme.isNormal_normalizationScheme X hX)
+  exact AlgebraicGeometry.isNormal_of_iso (asIso ((normalization X hX))).symm
 
 end Scheme
 
@@ -398,27 +403,27 @@ Affine-locally the base change is `Spec (Γ(N, U) ⊗[k] K)`, and the ring-level
   ega "IV 6.7.4" "c), special case"]
 theorem isNormal_pullback_of_isTranscendentalSeparable
     (k K : Type u) [Field k] [Field K] [Algebra k K] [Algebra.IsTranscendentalSeparable k K]
-    {N : Scheme.{u}} (p : N ⟶ Spec (.of k)) [IsNormal N] :
-    IsNormal (pullback p (Spec.map (CommRingCat.ofHom (algebraMap k K)))) := by
+    {N : AlgebraicGeometry.Scheme.{u}} (p : N ⟶ AlgebraicGeometry.Spec (.of k)) [IsNormal N] :
+    IsNormal (pullback p (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) := by
   classical
   have hnormalAffines : IsNormal N ↔ ∀ J : N.affineOpens, IsNormalRing Γ(N, J) :=
     (isNormal_tfae N).out 1 2
-  set σ := Spec.map (CommRingCat.ofHom (algebraMap k K)) with hσ
+  set σ := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)) with hσ
   set π := pullback.fst p σ with hπ
-  have hAff : ∀ z : (pullback p σ : Scheme.{u}), ∃ U : N.Opens, IsAffineOpen U ∧ π z ∈ U := by
+  have hAff : ∀ z : (pullback p σ : AlgebraicGeometry.Scheme.{u}), ∃ U : N.Opens, AlgebraicGeometry.IsAffineOpen U ∧ π z ∈ U := by
     intro z
     obtain ⟨_, ⟨U, hU, rfl⟩, hzU, -⟩ :=
       N.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (π z)) isOpen_univ
     exact ⟨U, hU, hzU⟩
-  have h : IsNormal (pullback p σ : Scheme.{u}) ↔
-      ∃ (I : Type u) (U : I → (pullback p σ : Scheme.{u}).Opens),
+  have h : IsNormal (pullback p σ : AlgebraicGeometry.Scheme.{u}) ↔
+      ∃ (I : Type u) (U : I → (pullback p σ : AlgebraicGeometry.Scheme.{u}).Opens),
         IsOpenCover U ∧ ∀ i, IsNormal (U i).toScheme :=
     (isNormal_tfae _).out 1 4
-  refine h.mpr ⟨(pullback p σ : Scheme.{u}), fun z ↦ π ⁻¹ᵁ (hAff z).choose,
+  refine h.mpr ⟨(pullback p σ : AlgebraicGeometry.Scheme.{u}), fun z ↦ π ⁻¹ᵁ (hAff z).choose,
     IsOpenCover.mk ?_, fun z ↦ ?_⟩
   · exact top_unique fun z _ ↦ Opens.mem_iSup.2 ⟨z, (hAff z).choose_spec.2⟩
   · let : Algebra k Γ(N, (hAff z).choose) :=
-      (CommRingCat.ofHom (Scheme.ΓSpecIso (.of k)).inv.hom ≫
+      (CommRingCat.ofHom (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom ≫
         p.appLE ⊤ (hAff z).choose (by simp)).hom.toAlgebra
     obtain ⟨hV, e, -, -⟩ := affineBaseChangeLocalModel k K N p z (hAff z).choose
       (hAff z).choose_spec.1 (hAff z).choose_spec.2
@@ -432,3 +437,4 @@ theorem isNormal_pullback_of_isTranscendentalSeparable
 end AlgebraicGeometry
 
 end
+end Stacks

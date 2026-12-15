@@ -83,9 +83,9 @@ theorem coherentDerivedComparison_mem
     letI : Preadditive (_root_.SheafOfModules.{u} R) := Abelian.toPreadditive
     let I : P.FullSubcategory ⥤ _root_.SheafOfModules.{u} R := P.ι
     letI : PreservesFiniteLimits I :=
-      ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
+      CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
     letI : PreservesFiniteColimits I :=
-      ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
+      CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
     letI : I.Additive := I.additive_of_preserves_binary_products
     ∀ K : DerivedCategory (CoherentModules R),
       (DerivedCategoryB.derivedCategoryB P) (I.mapDerivedCategory.obj K) := by
@@ -94,9 +94,9 @@ theorem coherentDerivedComparison_mem
   let : Preadditive (_root_.SheafOfModules.{u} R) := Abelian.toPreadditive
   let I : P.FullSubcategory ⥤ _root_.SheafOfModules.{u} R := P.ι
   let : PreservesFiniteLimits I :=
-    ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
+    CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
   let : PreservesFiniteColimits I :=
-    ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
+    CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
   let : I.Additive := I.additive_of_preserves_binary_products
   change ∀ K : DerivedCategory P.FullSubcategory, ∀ i : ℤ,
     P ((DerivedCategory.homologyFunctor (_root_.SheafOfModules R) i).obj
@@ -119,9 +119,9 @@ noncomputable def coherentDerivedComparison
   letI : Preadditive (_root_.SheafOfModules.{u} R) := Abelian.toPreadditive
   let I : P.FullSubcategory ⥤ _root_.SheafOfModules.{u} R := P.ι
   letI : PreservesFiniteLimits I :=
-    ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
+    CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
   letI : PreservesFiniteColimits I :=
-    ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
+    CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
   letI : I.Additive := I.additive_of_preserves_binary_products
   exact (DerivedCategoryB.derivedCategoryB P).lift I.mapDerivedCategory
     (coherentDerivedComparison_mem R)
@@ -137,9 +137,9 @@ noncomputable def coherentDerivedComparison_comp_inclusion
     letI : Preadditive (_root_.SheafOfModules.{u} R) := Abelian.toPreadditive
     let I : P.FullSubcategory ⥤ _root_.SheafOfModules.{u} R := P.ι
     letI : PreservesFiniteLimits I :=
-      ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
+      CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
     letI : PreservesFiniteColimits I :=
-      ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
+      CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
     letI : I.Additive := I.additive_of_preserves_binary_products
     coherentDerivedComparison R ⋙ (DerivedCategoryB.derivedCategoryB P).ι ≅
       I.mapDerivedCategory := by
@@ -148,9 +148,9 @@ noncomputable def coherentDerivedComparison_comp_inclusion
   letI : Preadditive (_root_.SheafOfModules.{u} R) := Abelian.toPreadditive
   let I : P.FullSubcategory ⥤ _root_.SheafOfModules.{u} R := P.ι
   letI : PreservesFiniteLimits I :=
-    ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
+    CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
   letI : PreservesFiniteColimits I :=
-    ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
+    CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
   letI : I.Additive := I.additive_of_preserves_binary_products
   exact ObjectProperty.liftCompιIso _ _ _
 

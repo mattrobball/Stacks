@@ -36,31 +36,34 @@ object (`CategoryTheory.Sheaf.ΓNatIsoSheafSections`).
 * [Stacks Project, Tag 04JM](https://stacks.math.columbia.edu/tag/04JM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] GeometricPoint.residueFieldAlgebra
 
-variable (B : BigEtaleSite.{u}) (K : Type u) [Field K] (hK : B.Contains (Spec (.of K)))
-  (sbar : GeometricPoint (Spec (.of K)))
+variable (B : BigEtaleSite.{u}) (K : Type u) [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+  (sbar : GeometricPoint (AlgebraicGeometry.Spec (.of K)))
 
 /-- **Tag 04JM on Mathlib's small étale site.** The global sections of a sheaf of sets on
 Mathlib's small étale site of the spectrum of a field are the Galois-fixed elements of its stalk
 at a geometric point, the stalk being that of its restriction to the bounded small étale site. -/
-def sheafΓEquivGaloisFixedPoints (G : Sheaf (Spec (.of K)).smallEtaleTopology (Type (u + 1))) :
-    (Sheaf.Γ (Spec (.of K)).smallEtaleTopology (Type (u + 1))).obj G ≃
+def sheafΓEquivGaloisFixedPoints (G : Sheaf (AlgebraicGeometry.Spec (.of K)).smallEtaleTopology (Type (u + 1))) :
+    (Sheaf.Γ (AlgebraicGeometry.Spec (.of K)).smallEtaleTopology (Type (u + 1))).obj G ≃
       etaleStalkGaloisFixedPoints.{u, u + 1} B K hK sbar
-        ((SmallEtale.sheafEquiv B (Spec (.of K)) hK (Type (u + 1))).inverse.obj G) :=
+        ((SmallEtale.sheafEquiv B (AlgebraicGeometry.Spec (.of K)) hK (Type (u + 1))).inverse.obj G) :=
   ((Sheaf.ΓNatIsoSheafSections _ _
-      (isTerminalToEtaleSiteFinal B (Spec (.of K)) hK)).app G).toEquiv.trans
+      (isTerminalToEtaleSiteFinal B (AlgebraicGeometry.Spec (.of K)) hK)).app G).toEquiv.trans
     (etaleGlobalSectionsEquivGaloisFixedPoints.{u, u + 1} B K hK sbar
-      ((SmallEtale.sheafEquiv B (Spec (.of K)) hK (Type (u + 1))).inverse.obj G))
+      ((SmallEtale.sheafEquiv B (AlgebraicGeometry.Spec (.of K)) hK (Type (u + 1))).inverse.obj G))
 
 end AlgebraicGeometry
 
 end
+end Stacks

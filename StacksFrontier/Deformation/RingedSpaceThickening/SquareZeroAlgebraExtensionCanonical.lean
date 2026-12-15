@@ -33,12 +33,13 @@ ties `SquareZeroAlgebraExtension.isomorphismClassesEquivExt` to that description
 * [Stacks Project, Tag 08UC](https://stacks.math.columbia.edu/tag/08UC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Sites.Conormal (IdealRestriction kernelIdeal)
 open Stacks.Sites.FreeAlgebra (underlyingPresheaf freeAlgebraSheaf)
-open _root_.PresheafOfModules (sqZeroExtMk sqZeroExtFst sqZeroExtSnd sqZeroExt_ext)
+open _root_.Stacks.PresheafOfModules (sqZeroExtMk sqZeroExtFst sqZeroExtSnd sqZeroExt_ext)
 open _root_.Stacks.Sheaves.Differentials (sqZeroExtSheaf sqZeroExtSheafInl sqZeroExtSheafProj)
 
 universe u
@@ -246,3 +247,4 @@ theorem isomorphismClassesEquivExt_symm_apply (E : (Opens X.carrier)ᵒᵖ ⥤ T
 end AlgebraicGeometry.RingedSpaceThickening.SquareZeroAlgebraExtension
 
 end
+end Stacks

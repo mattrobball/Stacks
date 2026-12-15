@@ -29,7 +29,7 @@ is flat over `R` and `M` is flat over `S`.
 
 namespace Stacks.Flatness.EssFPFibrewiseCriterion
 
-open TensorProduct
+open _root_.TensorProduct
 open Stacks.Flatness.NilpotentFibreCriterion
 
 open NoetherianFibreCriterion (injective_rTensor_subtype_map faithfullyFlat_of_flat)
@@ -179,9 +179,9 @@ end BaseChangeLocalization
 @[ega "IV 1.3.10" "partial"]
 private theorem essentiallyOfFinitePresentation_of_tower {R : Type u} {S : Type v} {S' : Type w}
     [CommRing R] [CommRing S] [CommRing S'] [Algebra R S] [Algebra S S'] [Algebra R S']
-    [IsScalarTower R S S'] (hS : (algebraMap R S).EssentiallyOfFinitePresentation)
-    (hS' : (algebraMap R S').EssentiallyOfFinitePresentation) :
-    (algebraMap S S').EssentiallyOfFinitePresentation := by
+    [IsScalarTower R S S'] (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S)))
+    (hS' : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S'))) :
+    (RingHom.EssentiallyOfFinitePresentation (algebraMap S S')) := by
   classical
   obtain ⟨A, instA, algRA, algAS, towerRAS₀, fpRA, T, locTS⟩ := hS
   let := instA; let := algRA; let := algAS; let := fpRA
@@ -279,7 +279,7 @@ private theorem essentiallyOfFinitePresentation_of_tower {R : Type u} {S : Type 
       ((algebraMap S S').toAlgebra) ?_, fpSA', V, locV⟩
   exact @IsScalarTower.algebraMap_eq S A' S' _ _ _ algSA' algA'S' _ towerSA'S'
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 /-- Let `R → S → S'` be local homomorphisms of local rings with `R → S` and `R → S'` essentially of
 finite presentation, and let `M` be a finitely presented `S'`-module, flat over `R`, whose fibre
 `M/𝔪M` over the maximal ideal `𝔪` of `R` is flat over `S/𝔪S`. Then `M` is flat over `S`. -/
@@ -294,8 +294,8 @@ private theorem flat_of_flat_quotient_maximalIdeal
     [Module.Flat (S ⧸ (maximalIdeal R).map (algebraMap R S))
       (M ⧸ ((maximalIdeal R).map (algebraMap R S) • (⊤ : Submodule S M)))]
     [Module.Flat R M]
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation)
-    (hS' : (algebraMap R S').EssentiallyOfFinitePresentation) :
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S)))
+    (hS' : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S'))) :
     Module.Flat S M :=
   Module.Flat.of_rTensor_subtype_injective_of_flat_quotient_of_essentiallyOfFinitePresentation
     S' M (essentiallyOfFinitePresentation_of_tower hS hS')
@@ -303,7 +303,7 @@ private theorem flat_of_flat_quotient_maximalIdeal
     (map_maximalIdeal_lt_top (algebraMap R S)).ne
     (injective_rTensor_subtype_map R S M (maximalIdeal R)) inferInstance
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 /-- Let `R → S → S'` be local homomorphisms of local rings with `R → S` and `R → S'` essentially of
 finite presentation, and let `M` be a nonzero finitely presented `S'`-module, flat over `R`, whose
 fibre `M/𝔪M` over the maximal ideal `𝔪` of `R` is flat over `S/𝔪S`. Then `S` is flat over `R` and
@@ -319,8 +319,8 @@ public theorem solution
     [Module.Flat (S ⧸ (maximalIdeal R).map (algebraMap R S))
       (M ⧸ ((maximalIdeal R).map (algebraMap R S) • (⊤ : Submodule S M)))]
     [Module.Flat R M]
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation)
-    (hS' : (algebraMap R S').EssentiallyOfFinitePresentation) :
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S)))
+    (hS' : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S'))) :
     Module.Flat R S ∧ Module.Flat S M := by
   have hMS : Module.Flat S M := flat_of_flat_quotient_maximalIdeal hS hS'
   have : Module.FaithfullyFlat S M := faithfullyFlat_of_flat S S' M
@@ -348,7 +348,7 @@ conjoined; see the module docstring.",
   sga "3 VIB 12.7" "special case",
   sga "3 VIB 2.5" "flatness clause",
   sga "3 X 3.5" "Flat case"]
-public theorem Module.flat_algebra_and_flat_of_flat_quotient_maximalIdeal
+public theorem _root_.Stacks.Module.flat_algebra_and_flat_of_flat_quotient_maximalIdeal
     {R S S' M : Type*} [CommRing R] [CommRing S] [CommRing S']
     [IsLocalRing R] [IsLocalRing S] [IsLocalRing S']
     [Algebra R S] [Algebra S S'] [Algebra R S'] [IsScalarTower R S S']
@@ -359,7 +359,7 @@ public theorem Module.flat_algebra_and_flat_of_flat_quotient_maximalIdeal
     [Module.Flat (S ⧸ (maximalIdeal R).map (algebraMap R S))
       (M ⧸ ((maximalIdeal R).map (algebraMap R S) • (⊤ : Submodule S M)))]
     [Module.Flat R M]
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation)
-    (hS' : (algebraMap R S').EssentiallyOfFinitePresentation) :
+    (hS : (Stacks.RingHom.EssentiallyOfFinitePresentation (algebraMap R S)))
+    (hS' : (Stacks.RingHom.EssentiallyOfFinitePresentation (algebraMap R S'))) :
     Module.Flat R S ∧ Module.Flat S M :=
   Stacks.Flatness.EssFPFibrewiseCriterion.solution hS hS'

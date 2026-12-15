@@ -16,9 +16,10 @@ inputs that are carried there as hypotheses discharged, together with the new re
 them.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry CategoryTheory.Limits
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.CategoryTheory.Limits
 
 universe u v' u'
 
@@ -46,3 +47,4 @@ public theorem isEquivalence_smallEtaleSheafDescentFunctor_iff_general
 end AlgebraicGeometry
 
 end
+end Stacks

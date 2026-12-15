@@ -74,23 +74,23 @@ variable {𝒞 : Type (v₂ + 1)} [Category.{v₂} 𝒞] {𝒜 ℬ 𝒮 : Type (
 with the pullback of the presheaf of components of the second leg.** The class of
 `φ : a ⟶ ξ.x` goes to the class of `eA(φ) ≫ ξ.iso`. -/
 def componentPresheafFstHom :
-    componentPresheaf (TwoFibreProductOver.fst pA pB pS eA eB) ⟶
+    componentPresheaf (CategoryTheory.TwoFibreProductOver.fst pA pB pS eA eB) ⟶
       eA.op ⋙ componentPresheaf eB :=
-  componentPresheafPost (TwoFibreProductOver.fst pA pB pS eA eB) eA ≫
+  componentPresheafPost (CategoryTheory.TwoFibreProductOver.fst pA pB pS eA eB) eA ≫
     Functor.whiskerLeft eA.op (componentPresheafMapOfNatTrans
-      (TwoFibreProductOver.snd pA pB pS eA eB) eB (TwoFibreProductOver.psi pA pB pS eA eB))
+      (CategoryTheory.TwoFibreProductOver.snd pA pB pS eA eB) eB (CategoryTheory.TwoFibreProductOver.psi pA pB pS eA eB))
 
 /-- The comparison `componentPresheafFstHom` sends the class of `φ : a ⟶ ξ.x` to the class of
 `eA(φ) ≫ ξ.iso`. -/
-lemma componentPresheafFstHom_mk {a : 𝒜} (ξ : TwoFibreProductOver pA pB pS eA eB)
+lemma componentPresheafFstHom_mk {a : 𝒜} (ξ : CategoryTheory.TwoFibreProductOver pA pB pS eA eB)
     (φ : a ⟶ ξ.x) :
     (componentPresheafFstHom pA pB pS eA eB).app (op a)
-        (componentMk (TwoFibreProductOver.fst pA pB pS eA eB) φ) =
+        (componentMk (CategoryTheory.TwoFibreProductOver.fst pA pB pS eA eB) φ) =
       componentMk eB (eA.map φ ≫ ξ.iso.hom) := rfl
 
 /-- An arrow of a category fibred in groupoids lying over an identity is an isomorphism. -/
 private theorem isIso_of_isHomLift_id {𝒳 𝒴 : Type (v₂ + 1)} [Category.{v₂} 𝒳] [Category.{v₂} 𝒴]
-    (p : 𝒳 ⥤ 𝒴) (hp : p.IsFiberedInGroupoids) {x x' : 𝒳} (φ : x ⟶ x')
+    (p : 𝒳 ⥤ 𝒴) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x x' : 𝒳} (φ : x ⟶ x')
     [p.IsHomLift (𝟙 (p.obj x)) φ] : IsIso φ := by
   have : p.IsStronglyCartesian (𝟙 (p.obj x)) φ := hp.isStronglyCartesian_homLift _ _
   exact Functor.IsStronglyCartesian.isIso_of_base_isIso p (𝟙 (p.obj x)) φ
@@ -98,29 +98,29 @@ private theorem isIso_of_isHomLift_id {𝒳 𝒴 : Type (v₂ + 1)} [Category.{v
 /-- **The presheaf of components of the first projection of a 2-fibre product of categories
 fibred in groupoids is the pullback of the presheaf of components of the second leg**: each
 component of the comparison `componentPresheafFstHom` is bijective. -/
-lemma bijective_componentPresheafFstHom (hA : pA.IsFiberedInGroupoids)
-    (hB : pB.IsFiberedInGroupoids) (hS : pS.IsFiberedInGroupoids)
+lemma bijective_componentPresheafFstHom (hA : (CategoryTheory.Functor.IsFiberedInGroupoids pA))
+    (hB : (CategoryTheory.Functor.IsFiberedInGroupoids pB)) (hS : (CategoryTheory.Functor.IsFiberedInGroupoids pS))
     (hpA : eA ⋙ pS = pA) (hpB : eB ⋙ pS = pB) (a : 𝒜ᵒᵖ) :
     Function.Bijective ((componentPresheafFstHom pA pB pS eA eB).app a) := by
   subst hpA hpB
   obtain ⟨a⟩ := a
-  have hP : (TwoFibreProductOver.fst (eA ⋙ pS) (eB ⋙ pS) pS eA eB ⋙ eA ⋙ pS).IsFiberedInGroupoids
+  have hP : (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.fst (eA ⋙ pS) (eB ⋙ pS) pS eA eB ⋙ eA ⋙ pS))
       := by
-    have := TwoFibreProductOver.isFiberedInGroupoids (eA ⋙ pS) (eB ⋙ pS) pS eA eB hA hB hS rfl rfl
-    rwa [← TwoFibreProductOver.fst_comp_eq] at this
-  have hex : ∀ c, ∃ (ξ : TwoFibreProductOver (eA ⋙ pS) (eB ⋙ pS) pS eA eB)
+    have := CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids (eA ⋙ pS) (eB ⋙ pS) pS eA eB hA hB hS rfl rfl
+    rwa [← CategoryTheory.TwoFibreProductOver.fst_comp_eq] at this
+  have hex : ∀ c, ∃ (ξ : CategoryTheory.TwoFibreProductOver (eA ⋙ pS) (eB ⋙ pS) pS eA eB)
       (φ : a ⟶ ξ.x), (eA ⋙ pS).IsHomLift (𝟙 ((eA ⋙ pS).obj a)) φ ∧
-      componentMk (TwoFibreProductOver.fst (eA ⋙ pS) (eB ⋙ pS) pS eA eB) φ = c :=
+      componentMk (CategoryTheory.TwoFibreProductOver.fst (eA ⋙ pS) (eB ⋙ pS) pS eA eB) φ = c :=
     exists_vertical_componentMk _ (eA ⋙ pS) hA hP
   refine ⟨fun c₁ c₂ h => ?_, fun c => ?_⟩
   · obtain ⟨ξ₁, φ₁, hφ₁, rfl⟩ := hex c₁
     obtain ⟨ξ₂, φ₂, hφ₂, rfl⟩ := hex c₂
-    have hv : ∀ (ξ : TwoFibreProductOver (eA ⋙ pS) (eB ⋙ pS) pS eA eB) (φ : a ⟶ ξ.x),
+    have hv : ∀ (ξ : CategoryTheory.TwoFibreProductOver (eA ⋙ pS) (eB ⋙ pS) pS eA eB) (φ : a ⟶ ξ.x),
         (eA ⋙ pS).IsHomLift (𝟙 ((eA ⋙ pS).obj a)) φ →
         pS.IsHomLift (𝟙 (pS.obj (eA.obj a))) (eA.map φ ≫ ξ.iso.hom) := by
       intro ξ φ hφ
       have : pS.IsHomLift (𝟙 (pS.obj (eA.obj a))) (eA.map φ) :=
-        PresheafOfCategories.isHomLift_map_of_comp rfl _ _ hφ
+        CategoryTheory.PresheafOfCategories.isHomLift_map_of_comp rfl _ _ hφ
       have := ξ.vertical
       exact IsHomLift.comp_lift_id_right' pS (𝟙 (pS.obj (eA.obj a))) (eA.map φ) ξ.base _
     have := hv ξ₁ φ₁ hφ₁
@@ -135,7 +135,7 @@ lemma bijective_componentPresheafFstHom (hA : pA.IsFiberedInGroupoids)
       rw [← Category.assoc, ← eA.map_comp, hα, ← hβ, Category.assoc]
     have hbase : eqToHom ξ₁.hy.symm ≫ (eB ⋙ pS).map β ≫ eqToHom ξ₂.hy =
         eqToHom ξ₁.hx.symm ≫ (eA ⋙ pS).map α ≫ eqToHom ξ₂.hx := by
-      have hι : ∀ ξ : TwoFibreProductOver (eA ⋙ pS) (eB ⋙ pS) pS eA eB,
+      have hι : ∀ ξ : CategoryTheory.TwoFibreProductOver (eA ⋙ pS) (eB ⋙ pS) pS eA eB,
           pS.map ξ.iso.hom = eqToHom (ξ.hx.trans ξ.hy.symm) := fun ξ => by
         have := ξ.vertical
         simp [IsHomLift.fac' pS (𝟙 ξ.base) ξ.iso.hom]
@@ -147,10 +147,10 @@ lemma bijective_componentPresheafFstHom (hA : pA.IsFiberedInGroupoids)
         simp [k]
       simp [key]
     exact Quot.sound (Zigzag.of_hom
-      (StructuredArrow.homMk (TwoFibreProductOver.Hom.mk' α β hbase hw) hα))
+      (StructuredArrow.homMk (CategoryTheory.TwoFibreProductOver.Hom.mk' α β hbase hw) hα))
   · obtain ⟨b, χ, hχ, rfl⟩ := exists_vertical_componentMk eB pS hS hB c
     have : IsIso χ := isIso_of_isHomLift_id pS hS χ
-    let ξ : TwoFibreProductOver (eA ⋙ pS) (eB ⋙ pS) pS eA eB :=
+    let ξ : CategoryTheory.TwoFibreProductOver (eA ⋙ pS) (eB ⋙ pS) pS eA eB :=
       { base := (eA ⋙ pS).obj a
         x := a
         y := b
@@ -158,7 +158,7 @@ lemma bijective_componentPresheafFstHom (hA : pA.IsFiberedInGroupoids)
         hy := IsHomLift.codomain_eq pS (𝟙 (pS.obj (eA.obj a))) χ
         iso := asIso χ
         vertical := hχ }
-    refine ⟨componentMk (TwoFibreProductOver.fst (eA ⋙ pS) (eB ⋙ pS) pS eA eB) (ζ := ξ) (𝟙 a), ?_⟩
+    refine ⟨componentMk (CategoryTheory.TwoFibreProductOver.fst (eA ⋙ pS) (eB ⋙ pS) pS eA eB) (ζ := ξ) (𝟙 a), ?_⟩
     change componentMk eB (eA.map (𝟙 a) ≫ χ) = componentMk eB χ
     rw [eA.map_id, Category.id_comp]
 

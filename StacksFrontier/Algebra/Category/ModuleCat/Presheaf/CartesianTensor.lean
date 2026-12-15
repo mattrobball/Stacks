@@ -49,7 +49,7 @@ theorem isIso_restrictionBaseChange_tensorObj
     (F G : PresheafOfModules.{max m r} (R ⋙ forget₂ CommRingCat RingCat))
     {X Y : Cᵒᵖ} (f : X ⟶ Y) [IsIso (restrictionBaseChange F f)]
     [IsIso (restrictionBaseChange G f)] :
-    IsIso (restrictionBaseChange (_root_.PresheafOfModules.tensorObj F G) f) := by
+    IsIso (restrictionBaseChange (tensorObj F G) f) := by
   rw [ConcreteCategory.isIso_iff_bijective]
   let : Algebra (R.obj X) (R.obj Y) := (R.map f).hom.toAlgebra
   let eF : TensorProduct (R.obj X) (R.obj Y) (F.obj X) ≃ₗ[R.obj Y] F.obj Y :=
@@ -66,20 +66,20 @@ theorem isIso_restrictionBaseChange_tensorObj
   have hG : ∀ (c : R.obj Y) (y : G.obj X), eG (c ⊗ₜ y) = c • G.map f y :=
     restrictionBaseChange_tmul G f
   let φ : R.obj Y ⊗[R.obj X] (F.obj X ⊗[R.obj X] G.obj X) →+ F.obj Y ⊗[R.obj Y] G.obj Y :=
-    (restrictionBaseChange (_root_.PresheafOfModules.tensorObj F G) f).hom.toAddMonoidHom
+    (restrictionBaseChange (tensorObj F G) f).hom.toAddMonoidHom
   have hT : ∀ (c : R.obj Y) (w : TensorProduct (R.obj X) (F.obj X) (G.obj X)),
       φ (c ⊗ₜ w) = E (c ⊗ₜ w) := by
     intro c w
     refine addMonoidHom_apply_eq_of_tmul_eq (φ.comp (AddMonoidHom.mk' (c ⊗ₜ ·) (tmul_add c)))
       (E.toAddMonoidHom.comp (AddMonoidHom.mk' (c ⊗ₜ ·) (tmul_add c))) (fun x y => ?_) w
-    change restrictionBaseChange (_root_.PresheafOfModules.tensorObj F G) f (c ⊗ₜ (x ⊗ₜ y)) =
+    change restrictionBaseChange (tensorObj F G) f (c ⊗ₜ (x ⊗ₜ y)) =
       E (c ⊗ₜ (x ⊗ₜ y))
     let c'' : (R ⋙ forget₂ CommRingCat RingCat).obj Y := c
-    have h0 := restrictionBaseChange_tmul (_root_.PresheafOfModules.tensorObj F G) f c
+    have h0 := restrictionBaseChange_tmul (tensorObj F G) f c
       (x ⊗ₜ y)
-    have h2 : (_root_.PresheafOfModules.tensorObj F G).map f (x ⊗ₜ y) =
+    have h2 : (tensorObj F G).map f (x ⊗ₜ y) =
         F.map f x ⊗ₜ G.map f y :=
-      _root_.PresheafOfModules.tensorObj_restrictₛₗ_tmul f x y
+      tensorObj_restrictₛₗ_tmul f x y
     have h4 : c'' • (F.map f x ⊗ₜ[(R ⋙ forget₂ CommRingCat RingCat).obj Y] G.map f y) =
         (c'' • F.map f x) ⊗ₜ[(R ⋙ forget₂ CommRingCat RingCat).obj Y] G.map f y :=
       TensorProduct.smul_tmul' c'' _ _
@@ -90,7 +90,7 @@ theorem isIso_restrictionBaseChange_tensorObj
       rfl
     exact h0.trans ((congrArg (c'' • ·) h2).trans (h4.trans (h3.symm.trans h1.symm)))
   have key := addMonoidHom_apply_eq_of_tmul_eq φ E.toAddMonoidHom hT
-  rw [show ⇑(restrictionBaseChange (_root_.PresheafOfModules.tensorObj F G) f) = ⇑E from
+  rw [show ⇑(restrictionBaseChange (tensorObj F G) f) = ⇑E from
     funext key]
   exact E.bijective
 

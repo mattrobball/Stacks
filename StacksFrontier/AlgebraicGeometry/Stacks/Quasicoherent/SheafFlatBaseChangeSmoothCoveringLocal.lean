@@ -69,9 +69,10 @@ Let `φ : x ⟶ y` lie over a flat morphism `U ⟶ V`, and write `θ_ψ` for the
 * [Stacks Project, Tag 07AQ](https://stacks.math.columbia.edu/tag/07AQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
@@ -96,11 +97,11 @@ theorem isIso_sheafifiedRestrictComparison_of_flat_of_image
       𝒳.val.isFiberedInGroupoids (etaleTopology B) (etaleTopology_le_topology B)).obj)
     (hF : Presheaf.IsSheaf (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B)) F.presheaf)
     (hfbc : HasSheafFlatBaseChangeProperty B E h S hS
-      (CatFiberedInGroupoids.homFunctor g.hom ⋙ 𝒳.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom ⋙ 𝒳.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS g.hom) (etaleTopology B)
       (etaleTopology_le_topology B) ((stackModulePresheafPullback.{u, w, u} B S hS g).obj F))
     {z : 𝒳.val.val.obj} {w₀ : 𝒵.val.val.obj}
-    (ψ : z ⟶ (CatFiberedInGroupoids.homFunctor g.hom).obj w₀)
+    (ψ : z ⟶ (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).obj w₀)
     (hflat : Flat (B.inclusion.map (𝒳.val.val.p.map ψ).left)) :
     IsIso (sheafifiedRestrictComparison B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids F ψ
       (restrictModuleToSmallEtale_isSheaf B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids z
@@ -113,7 +114,7 @@ theorem isIso_sheafifiedRestrictComparison_of_flat_of_image
       (restrictModuleToSmallEtale B E h S hS p hfib a (etaleTopology B)
         (etaleTopology_le_topology B) F).presheaf := fun a =>
     restrictModuleToSmallEtale_isSheaf B E h S hS p hfib a F hF
-  let G := CatFiberedInGroupoids.homFunctor g.hom
+  let G := CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom
   let q := G ⋙ p
   have : q.IsFibered := (isFiberedInGroupoids_homFunctor_comp B S hS g.hom).isFibered
   let k := p.map ψ
@@ -153,12 +154,12 @@ private theorem isIso_sheafifiedRestrictComparison_comp_of_flat_of_image_of_etal
       𝒳.val.isFiberedInGroupoids (etaleTopology B) (etaleTopology_le_topology B)).obj)
     (hF : Presheaf.IsSheaf (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B)) F.presheaf)
     (hfbc : HasSheafFlatBaseChangeProperty B E h S hS
-      (CatFiberedInGroupoids.homFunctor g.hom ⋙ 𝒳.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom ⋙ 𝒳.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS g.hom) (etaleTopology B)
       (etaleTopology_le_topology B) ((stackModulePresheafPullback.{u, w, u} B S hS g).obj F))
     {x y : 𝒳.val.val.obj} {w₀ : 𝒵.val.val.obj}
-    (ν : x ⟶ (CatFiberedInGroupoids.homFunctor g.hom).obj w₀)
-    (α : (CatFiberedInGroupoids.homFunctor g.hom).obj w₀ ⟶ y)
+    (ν : x ⟶ (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).obj w₀)
+    (α : (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).obj w₀ ⟶ y)
     (hν : Flat (B.inclusion.map (𝒳.val.val.p.map ν).left))
     (hα : Etale (B.inclusion.map (𝒳.val.val.p.map α).left)) :
     IsIso (sheafifiedRestrictComparison B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids F
@@ -179,11 +180,11 @@ private theorem isIso_sheafifiedPullbackComparison_map_of_comm_flat_etale
       𝒳.val.isFiberedInGroupoids (etaleTopology B) (etaleTopology_le_topology B)).obj)
     (hF : Presheaf.IsSheaf (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B)) F.presheaf)
     (hfbc : HasSheafFlatBaseChangeProperty B E h S hS
-      (CatFiberedInGroupoids.homFunctor g.hom ⋙ 𝒳.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom ⋙ 𝒳.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS g.hom) (etaleTopology B)
       (etaleTopology_le_topology B) ((stackModulePresheafPullback.{u, w, u} B S hS g).obj F))
     {x y x' : 𝒳.val.val.obj} {w₀ : 𝒵.val.val.obj} (φ : x ⟶ y) (μ : x' ⟶ x)
-    (α : (CatFiberedInGroupoids.homFunctor g.hom).obj w₀ ⟶ y)
+    (α : (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).obj w₀ ⟶ y)
     {P T : BigFppfOver B S hS} {fst : P ⟶ 𝒳.val.val.p.obj x} {snd : P ⟶ T}
     {k : T ⟶ 𝒳.val.val.p.obj y} (hcond : fst ≫ 𝒳.val.val.p.map φ = snd ≫ k)
     [𝒳.val.val.p.IsHomLift fst μ] [𝒳.val.val.p.IsStronglyCartesian k α]
@@ -198,7 +199,7 @@ private theorem isIso_sheafifiedPullbackComparison_map_of_comm_flat_etale
     𝒳.val.isFiberedInGroupoids z F hF
   have : 𝒳.val.val.p.IsHomLift (fst ≫ 𝒳.val.val.p.map φ) (μ ≫ φ) :=
     IsHomLift.comp (p := 𝒳.val.val.p) fst (𝒳.val.val.p.map φ) μ φ
-  let ν : x' ⟶ (CatFiberedInGroupoids.homFunctor g.hom).obj w₀ :=
+  let ν : x' ⟶ (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).obj w₀ :=
     Functor.IsStronglyCartesian.map 𝒳.val.val.p k α hcond (μ ≫ φ)
   have hνα : ν ≫ α = μ ≫ φ := Functor.IsStronglyCartesian.fac 𝒳.val.val.p k α hcond (μ ≫ φ)
   have hνlift : 𝒳.val.val.p.IsHomLift snd ν :=
@@ -230,7 +231,7 @@ theorem isIso_sheafifiedRestrictComparison_of_isSmooth_jointlySurjective
       𝒳.val.isFiberedInGroupoids (etaleTopology B) (etaleTopology_le_topology B)).obj)
     (hF : Presheaf.IsSheaf (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B)) F.presheaf)
     (hfbc : ∀ j, HasSheafFlatBaseChangeProperty B E h S hS
-      (CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS (f j).hom) (etaleTopology B)
       (etaleTopology_le_topology B) ((stackModulePresheafPullback.{u, w, u} B S hS (f j)).obj F))
     {x y : 𝒳.val.val.obj} (φ : x ⟶ y)
@@ -245,15 +246,15 @@ theorem isIso_sheafifiedRestrictComparison_of_isSmooth_jointlySurjective
   obtain ⟨I, W, e, a, hetale, hcov, hlift⟩ :=
     exists_etaleCovering_family_fibre_lift B S hS f hsmooth hjs (p.obj y) (Functor.Fiber.mk rfl)
   choose zz α₀ hα₀ using hlift
-  let α : ∀ i, (CatFiberedInGroupoids.homFunctor (f (a i)).hom).obj (zz i) ⟶ y := α₀
+  let α : ∀ i, (CategoryTheory.CatFiberedInGroupoids.homFunctor (f (a i)).hom).obj (zz i) ⟶ y := α₀
   have hα : ∀ i, p.IsHomLift (Over.homMk (e i) rfl :
       (Over.mk (e i ≫ (p.obj y).hom) : BigFppfOver B S hS) ⟶ p.obj y) (α i) := hα₀
   have := hasPullbacks_bigFppfOver B S hS
   have := preservesPullbacks_bigFppfOverToScheme B S hS
   let k : ∀ i, (Over.mk (e i ≫ (p.obj y).hom) : BigFppfOver B S hS) ⟶ p.obj y :=
     fun i => Over.homMk (e i) rfl
-  let fst : ∀ i, pullback (p.map φ) (k i) ⟶ p.obj x := fun i => pullback.fst _ _
-  let snd : ∀ i, pullback (p.map φ) (k i) ⟶ Over.mk (e i ≫ (p.obj y).hom) :=
+  let fst : ∀ i, Limits.pullback (p.map φ) (k i) ⟶ p.obj x := fun i => pullback.fst _ _
+  let snd : ∀ i, Limits.pullback (p.map φ) (k i) ⟶ Over.mk (e i ≫ (p.obj y).hom) :=
     fun i => pullback.snd _ _
   have hsq : ∀ i, IsPullback ((BigFppfOver.toScheme B S hS).map (fst i))
       ((BigFppfOver.toScheme B S hS).map (snd i)) ((BigFppfOver.toScheme B S hS).map (p.map φ))
@@ -302,7 +303,7 @@ theorem isLocallyQuasicoherentWithSheafFlatBaseChange_of_isSmooth_jointlySurject
       𝒳.val.isFiberedInGroupoids (etaleTopology B) (etaleTopology_le_topology B)).obj)
     (hF : Presheaf.IsSheaf (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B)) F.presheaf)
     (hlqc : ∀ j, IsLocallyQuasicoherentWithSheafFlatBaseChange.{u, _, _, u} B E h S hS
-      (CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS (f j).hom)
       ((stackModulePresheafPullback.{u, w, u} B S hS (f j)).obj F)) :
     IsLocallyQuasicoherentWithSheafFlatBaseChange.{u, _, _, u} B E h S hS 𝒳.val.val.p
@@ -324,7 +325,7 @@ theorem locallyQuasicoherentSheafFlatBaseChangeFppfModules_of_isSmooth_jointlySu
       ⋃ j, Set.range (AlgebraicStacks.pointsMap B S hS (f j)))
     (F : fppfModules B S hS 𝒳)
     (hlqc : ∀ j, IsLocallyQuasicoherentWithSheafFlatBaseChange.{u, _, _, u} B E h S hS
-      (CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS (f j).hom)
       ((stackModulePresheafPullback.{u, w, u} B S hS (f j)).obj F.val)) :
     lqcohSheafFbcFppfModules.{u, _, u} B E h S hS 𝒳 F :=
@@ -335,3 +336,4 @@ theorem locallyQuasicoherentSheafFlatBaseChangeFppfModules_of_isSmooth_jointlySu
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

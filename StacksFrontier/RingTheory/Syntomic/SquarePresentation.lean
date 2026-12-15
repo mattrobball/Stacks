@@ -25,6 +25,7 @@ variables.
 * [Stacks Project, Tag 00SP](https://stacks.math.columbia.edu/tag/00SP)
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- **The fibres of a quasi-finite algebra are zero-dimensional.** For a quasi-finite algebra
@@ -45,7 +46,7 @@ quasi-finite over `R`, zero-dimensional. -/
 theorem Algebra.Presentation.IsRelativeGlobalCompleteIntersection.card_eq
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] [Algebra.QuasiFinite R S] {n c : ℕ}
     {P : Algebra.Presentation R S (Fin n) (Fin c)}
-    (hP : P.IsRelativeGlobalCompleteIntersection) (q : Ideal S) [q.IsPrime] : c = n := by
+    (hP : (IsRelativeGlobalCompleteIntersection P)) (q : Ideal S) [q.IsPrime] : c = n := by
   have hfib : Nontrivial ((q.under R).Fiber S) :=
     (PrimeSpectrum.primesOverOrderIsoFiber R S (q.under R) ⟨q, ⟨‹_›, inferInstance⟩⟩).nontrivial
   have hdim := hP.ringKrullDim_fiber_add_card_eq_card (q.under R) hfib
@@ -59,10 +60,11 @@ theorem Algebra.exists_square_presentation {R S : Type*} [CommRing R] [CommRing 
     [Algebra R S] [Algebra.QuasiFinite R S] [Algebra.IsRelativeGlobalCompleteIntersection R S]
     (q : Ideal S) [q.IsPrime] :
     ∃ (n : ℕ) (P : Algebra.Presentation R S (Fin n) (Fin n)),
-      P.IsRelativeGlobalCompleteIntersection := by
+      (Presentation.IsRelativeGlobalCompleteIntersection P) := by
   obtain ⟨n, c, P, hP⟩ := ‹Algebra.IsRelativeGlobalCompleteIntersection R S›.out
   have hnc : c = n := hP.card_eq q
   subst hnc
   exact ⟨c, P, hP⟩
 
 end
+end Stacks

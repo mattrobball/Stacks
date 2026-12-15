@@ -67,18 +67,20 @@ sheaf, and a statement mixing the two descriptions of one term is beyond the rea
 * [Stacks Project, Tag 0F6S](https://stacks.math.columbia.edu/tag/0F6S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicTopology
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale.OpenCoverShriek
+open scoped _root_.AlgebraicGeometry
 
 section Terms
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   {I : Type (max (u + 1) v)} (U : I → (B.inclusion.obj X).Opens)
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
 
@@ -167,7 +169,7 @@ end Terms
 section SignRule
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   {I : Type (max (u + 1) v)} (U : I → (B.inclusion.obj X).Opens)
 
 /-- **The Čech sign rule on stalks.** Let the stalk at `s` of the degree-`n` term of the Čech
@@ -305,3 +307,4 @@ end SignRule
 end AlgebraicGeometry.SmallEtale.OpenCoverShriek
 
 end
+end Stacks

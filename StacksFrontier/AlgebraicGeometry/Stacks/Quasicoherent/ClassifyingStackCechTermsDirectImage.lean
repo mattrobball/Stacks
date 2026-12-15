@@ -37,23 +37,25 @@ sheaf of `𝒳` over `π(T ×_S Gⁿ)` vanishes, hence so do the higher right de
 * `AlgebraicGeometry.Stack.ClassifyingZModTwo.isZero_rightDerived_cechDirectImage_uliftUnit`.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 open AlgebraicGeometry.Stack.ClassifyingAtlasCech Stacks.Examples
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.ClassifyingZModTwo
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
   wEqualsLocallyBijective_fppfAssociatedTopology_succ additive_fppfModuleSheafPushforwardOfStacks
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} (hS : C.Contains S)
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} (hS : C.Contains S)
 
 /-- `(ℤ/2)_S ⟶ S` is smooth. -/
 theorem isSmooth_constantZModTwoGroup :
@@ -129,7 +131,7 @@ abbrev cechDirectImageProjection (n : ℕ) :=
 universal points of `G` on `y.left ×_S Gⁿ`. -/
 abbrev cechTerminal (y : (base.{u, w} hS).val.val.obj) (n : ℕ) :
     CostructuredArrow (cechProjection.{u, w} hS n ⋙
-      CatFiberedInGroupoids.homFunctor (structureMap.{u, w} hS).hom) y :=
+      CategoryTheory.CatFiberedInGroupoids.homFunctor (structureMap.{u, w} hS).hom) y :=
   baseSliceCostructuredArrow (tupleProj.{u, w} _ (isSmooth_constantZModTwoGroup hS) n) y
     (terminalObj.{u, w} _ (isSmooth_constantZModTwoGroup hS) (powerObjProj y.left n)
       (powerObjPoint y.left n))
@@ -179,22 +181,22 @@ and the direct image along the structure morphism. -/
 abbrev cechCompositeDirectImage (n : ℕ) :=
   compositeDirectImage C S hS (stack.{u, w} hS).val.val.p (base.{u, w} hS).val.val.p
     (stack.{u, w} hS).val.isFiberedInGroupoids (base.{u, w} hS).val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor (structureMap.{u, w} hS).hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p (structureMap.{u, w} hS).hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (structureMap.{u, w} hS).hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (structureMap.{u, w} hS).hom)
     (cechProjection.{u, w} hS n) (cechTopology.{u, w} hS n)
 
 /-- The component at `(a, φ)` of a section of `f_* cₙ,* N` over `y`. -/
 abbrev cechEval (n : ℕ) (N : SheafOfModules.{u + 1} (cechRing.{u, w} hS n))
     {y : (base.{u, w} hS).val.val.obj}
     (a : CechTuple.{u, w} (constantZModTwoGroup hS) (isSmooth_constantZModTwoGroup hS) n)
-    (φ : (CatFiberedInGroupoids.homFunctor (structureMap.{u, w} hS).hom).obj
+    (φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor (structureMap.{u, w} hS).hom).obj
       ((cechProjection.{u, w} hS n).obj a) ⟶ y)
     (s : ((cechCompositeDirectImage.{u, w} hS n).obj N).val.presheaf.obj (op y)) :
     N.val.presheaf.obj (op a) :=
   compositeSectionsEval C S hS (stack.{u, w} hS).val.val.p (base.{u, w} hS).val.val.p
     (stack.{u, w} hS).val.isFiberedInGroupoids (base.{u, w} hS).val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor (structureMap.{u, w} hS).hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p (structureMap.{u, w} hS).hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (structureMap.{u, w} hS).hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (structureMap.{u, w} hS).hom)
     (cechProjection.{u, w} hS n) (cechTopology.{u, w} hS n) N a φ s
 
 /-- The components of a section of `f_* cₙ,* N` are compatible with the morphisms of the Čech
@@ -203,17 +205,17 @@ theorem cechEval_comp (n : ℕ) (N : SheafOfModules.{u + 1} (cechRing.{u, w} hS 
     {y : (base.{u, w} hS).val.val.obj}
     {a a' : CechTuple.{u, w} (constantZModTwoGroup hS) (isSmooth_constantZModTwoGroup hS) n}
     (k : a ⟶ a')
-    (φ' : (CatFiberedInGroupoids.homFunctor (structureMap.{u, w} hS).hom).obj
+    (φ' : (CategoryTheory.CatFiberedInGroupoids.homFunctor (structureMap.{u, w} hS).hom).obj
       ((cechProjection.{u, w} hS n).obj a') ⟶ y)
     (s : ((cechCompositeDirectImage.{u, w} hS n).obj N).val.presheaf.obj (op y)) :
     ConcreteCategory.hom (N.val.presheaf.map k.op) (cechEval.{u, w} hS n N a' φ' s) =
-      cechEval.{u, w} hS n N a ((CatFiberedInGroupoids.homFunctor (structureMap.{u, w} hS).hom).map
+      cechEval.{u, w} hS n N a ((CategoryTheory.CatFiberedInGroupoids.homFunctor (structureMap.{u, w} hS).hom).map
         ((cechProjection.{u, w} hS n).map k) ≫ φ') s :=
   compositeSectionsEval_comp (B := C) (S := S) (hS := hS) (q := (stack.{u, w} hS).val.val.p)
     (r := (base.{u, w} hS).val.val.p) (hq := (stack.{u, w} hS).val.isFiberedInGroupoids)
     (hr := (base.{u, w} hS).val.isFiberedInGroupoids)
-    (F := CatFiberedInGroupoids.homFunctor (structureMap.{u, w} hS).hom)
-    (hF := CatFiberedInGroupoids.homFunctor_comp_p (structureMap.{u, w} hS).hom)
+    (F := CategoryTheory.CatFiberedInGroupoids.homFunctor (structureMap.{u, w} hS).hom)
+    (hF := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (structureMap.{u, w} hS).hom)
     (c := cechProjection.{u, w} hS n) (J := cechTopology.{u, w} hS n) N k φ' s
 
 /-- The structure sheaf of rings of the stack of the base. -/
@@ -226,7 +228,7 @@ composites. -/
 theorem cechEval_map (n : ℕ) (N : SheafOfModules.{u + 1} (cechRing.{u, w} hS n))
     {y y' : (base.{u, w} hS).val.val.obj} (g : y' ⟶ y)
     (a : CechTuple.{u, w} (constantZModTwoGroup hS) (isSmooth_constantZModTwoGroup hS) n)
-    (φ : (CatFiberedInGroupoids.homFunctor (structureMap.{u, w} hS).hom).obj
+    (φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor (structureMap.{u, w} hS).hom).obj
       ((cechProjection.{u, w} hS n).obj a) ⟶ y')
     (s : ((cechCompositeDirectImage.{u, w} hS n).obj N).val.presheaf.obj (op y)) :
     cechEval.{u, w} hS n N a φ
@@ -236,12 +238,12 @@ theorem cechEval_map (n : ℕ) (N : SheafOfModules.{u + 1} (cechRing.{u, w} hS n
   compositeSectionsEval_map (B := C) (S := S) (hS := hS) (q := (stack.{u, w} hS).val.val.p)
     (r := (base.{u, w} hS).val.val.p) (hq := (stack.{u, w} hS).val.isFiberedInGroupoids)
     (hr := (base.{u, w} hS).val.isFiberedInGroupoids)
-    (F := CatFiberedInGroupoids.homFunctor (structureMap.{u, w} hS).hom)
-    (hF := CatFiberedInGroupoids.homFunctor_comp_p (structureMap.{u, w} hS).hom)
+    (F := CategoryTheory.CatFiberedInGroupoids.homFunctor (structureMap.{u, w} hS).hom)
+    (hF := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (structureMap.{u, w} hS).hom)
     (c := cechProjection.{u, w} hS n) (J := cechTopology.{u, w} hS n) N g a φ s
 
 /-- The functor underlying the structure morphism `B(ℤ/2)_S ⟶ S`. -/
-abbrev structureFunctor := CatFiberedInGroupoids.homFunctor (structureMap.{u, w} hS).hom
+abbrev structureFunctor := CategoryTheory.CatFiberedInGroupoids.homFunctor (structureMap.{u, w} hS).hom
 
 /-- The direct image along the structure morphism, on sheaves of modules over the structure
 sheaf of `B(ℤ/2)_S` in the form used by `cechCompositeDirectImage`. -/
@@ -249,7 +251,7 @@ abbrev cechOuterDirectImage :=
   moduleSheafPushforward.{u, u + 1, u, u, u + 1, u} C S hS (stack.{u, w} hS).val.val.p
     (base.{u, w} hS).val.val.p (stack.{u, w} hS).val.isFiberedInGroupoids
     (base.{u, w} hS).val.isFiberedInGroupoids (structureFunctor.{u, w} hS)
-    (CatFiberedInGroupoids.homFunctor_comp_p (structureMap.{u, w} hS).hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (structureMap.{u, w} hS).hom)
     (C.baseTopology .fppf) (C.baseTopology_le_topology .fppf)
 
 /-- The structure modules of `B(ℤ/2)_S` in the form used by `cechCompositeDirectImage`. -/
@@ -263,7 +265,7 @@ abbrev cechOuterIso (X : StackModule.{u, w} hS) (y : (base.{u, w} hS).val.val.ob
   outerSectionsIso C S hS (stack.{u, w} hS).val.val.p (base.{u, w} hS).val.val.p
     (stack.{u, w} hS).val.isFiberedInGroupoids (base.{u, w} hS).val.isFiberedInGroupoids
     (structureFunctor.{u, w} hS)
-    (CatFiberedInGroupoids.homFunctor_comp_p (structureMap.{u, w} hS).hom) X y
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (structureMap.{u, w} hS).hom) X y
 
 /-- Restriction along the structure functor is left adjoint to compatible families. -/
 abbrev structureSectionsAdjunction :=
@@ -356,7 +358,7 @@ abbrev cechEvalHom (n : ℕ) (N : SheafOfModules.{u + 1} (cechRing.{u, w} hS n))
   compositeSectionsEvalHom C S hS (stack.{u, w} hS).val.val.p (base.{u, w} hS).val.val.p
     (stack.{u, w} hS).val.isFiberedInGroupoids (base.{u, w} hS).val.isFiberedInGroupoids
     (structureFunctor.{u, w} hS)
-    (CatFiberedInGroupoids.homFunctor_comp_p (structureMap.{u, w} hS).hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (structureMap.{u, w} hS).hom)
     (cechProjection.{u, w} hS n) (cechTopology.{u, w} hS n) N a φ
 
 /-- The reindexing `c_{m,*} c_m⁻¹ M ⟶ c_{n,*} c_n⁻¹ M` along `θ : [m] ⟶ [n]` of the relative Čech
@@ -422,8 +424,8 @@ def cechSectionsIsoApp (y : (base.{u, w} hS).val.val.obj) (n : ℕ)
     (q := (stack.{u, w} hS).val.val.p) (r := (base.{u, w} hS).val.val.p)
     (hq := (stack.{u, w} hS).val.isFiberedInGroupoids)
     (hr := (base.{u, w} hS).val.isFiberedInGroupoids)
-    (F := CatFiberedInGroupoids.homFunctor (structureMap.{u, w} hS).hom)
-    (hF := CatFiberedInGroupoids.homFunctor_comp_p (structureMap.{u, w} hS).hom)
+    (F := CategoryTheory.CatFiberedInGroupoids.homFunctor (structureMap.{u, w} hS).hom)
+    (hF := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (structureMap.{u, w} hS).hom)
     (c := cechProjection.{u, w} hS n) (J := cechTopology.{u, w} hS n) N
     (isTerminalCechTerminal.{u, w} hS y n)
 
@@ -498,8 +500,8 @@ theorem cechSectionsIsoApp_naturality_aux (y : (base.{u, w} hS).val.val.obj) (n 
     (q := (stack.{u, w} hS).val.val.p) (r := (base.{u, w} hS).val.val.p)
     (hq := (stack.{u, w} hS).val.isFiberedInGroupoids)
     (hr := (base.{u, w} hS).val.isFiberedInGroupoids)
-    (F := CatFiberedInGroupoids.homFunctor (structureMap.{u, w} hS).hom)
-    (hF := CatFiberedInGroupoids.homFunctor_comp_p (structureMap.{u, w} hS).hom)
+    (F := CategoryTheory.CatFiberedInGroupoids.homFunctor (structureMap.{u, w} hS).hom)
+    (hF := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (structureMap.{u, w} hS).hom)
     (c := cechProjection.{u, w} hS n) (J := cechTopology.{u, w} hS n)
     (isTerminalCechTerminal.{u, w} hS y n) ((cechInverseImage.{u, w} hS n).map ψ)
 
@@ -530,7 +532,7 @@ def cechCompositeSectionsIso (y : (base.{u, w} hS).val.val.obj) (n : ℕ) :
 
 /-- The object computing the sections over `y` lies over an affine scheme when `y` does. -/
 theorem isAffineOver_cechSectionsObj (y : (base.{u, w} hS).val.val.obj) (n : ℕ)
-    (hy : IsAffine (FibredSite.schemeOf C S hS (base.{u, w} hS).val.val.p y)) :
+    (hy : AlgebraicGeometry.IsAffine (FibredSite.schemeOf C S hS (base.{u, w} hS).val.val.p y)) :
     IsAffineOver C S hS ((stack.{u, w} hS).val.val.p.obj (cechSectionsObj.{u, w} hS y n)) := by
   rw [stackProj_atlasFunctor_obj]
   exact isAffineOver_powerObj y.left n hy
@@ -595,7 +597,7 @@ theorem isZero_rightDerived_cechCompositeFunctor_uliftUnit (n q : ℕ) (hq : 0 <
       (Stacks.SheafOfModules.uliftUnit.{u + 1} _)) := by
   have := enoughInjectives_fppfModulesUnivLESucc C S hS (stack.{u, w} hS)
   exact SheafOfModules.isZero_rightDerived_of_sectionsFormula (cechCompositeFunctor.{u, w} hS n)
-    (fun y => IsAffine (FibredSite.schemeOf C S hS (base.{u, w} hS).val.val.p y))
+    (fun y => AlgebraicGeometry.IsAffine (FibredSite.schemeOf C S hS (base.{u, w} hS).val.val.p y))
     (FibredSite.mem_of_forall_isAffine C S hS (base.{u, w} hS).val.val.p
       (base.{u, w} hS).val.isFiberedInGroupoids)
     (fun y _ => cechSectionsObj.{u, w} hS y n)
@@ -623,3 +625,4 @@ theorem isZero_rightDerived_cechDirectImage_uliftUnit (n q : ℕ) (hq : 0 < q) :
 end AlgebraicGeometry.Stack.ClassifyingZModTwo
 
 end
+end Stacks

@@ -53,7 +53,7 @@ open scoped Stacks.SheafLimitsProd
 
 namespace Stacks.Topos
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sites
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Sites
 
 universe w v u v' u'
 

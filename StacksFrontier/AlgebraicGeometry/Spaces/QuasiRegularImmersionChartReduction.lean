@@ -49,48 +49,50 @@ chart.
 * [Stacks Project, Tag 04CE](https://stacks.math.columbia.edu/tag/04CE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 
 /-- Being a quasi-regular immersion, as a property of morphisms of schemes. -/
-abbrev quasiRegularImmersionProperty : MorphismProperty Scheme.{u} :=
-  fun _ _ f => ∃ hf : IsImmersion f, @IsQuasiRegularImmersion _ _ f hf
+abbrev quasiRegularImmersionProperty : MorphismProperty AlgebraicGeometry.Scheme.{u} :=
+  fun _ _ f => ∃ hf : AlgebraicGeometry.IsImmersion f, @IsQuasiRegularImmersion _ _ f hf
 
 /-- Being a quasi-regular immersion of schemes is invariant under isomorphisms. -/
 instance : (quasiRegularImmersionProperty.{u}).RespectsIso :=
   (isLocalAtTarget_quasiRegularImmersion_etale.{u}).toRespects
 
 /-- For an immersion, the morphism property is quasi-regularity. -/
-theorem quasiRegularImmersionProperty_iff {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i] :
+theorem quasiRegularImmersionProperty_iff {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i] :
     quasiRegularImmersionProperty i ↔ IsQuasiRegularImmersion i :=
   ⟨fun ⟨_, h⟩ => h, fun h => ⟨inferInstance, h⟩⟩
 
 /-- Quasi-regularity of an immersion through an open in which it is closed, in the
 affine-generator form of Stacks 063G. -/
-theorem isQuasiRegularImmersion_iff_kerGeneratedBy {Z X : Scheme.{u}} (i : Z ⟶ X)
-    [IsImmersion i] (V : X.Opens) (j : Z ⟶ V.toScheme) [IsClosedImmersion j]
+theorem isQuasiRegularImmersion_iff_kerGeneratedBy {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.IsImmersion i] (V : X.Opens) (j : Z ⟶ V.toScheme) [AlgebraicGeometry.IsClosedImmersion j]
     (hij : j ≫ V.ι = i) :
     IsQuasiRegularImmersion i ↔
       KerGeneratedBy (fun {A} _ _ f => RingTheory.Sequence.IsQuasiRegular A (List.ofFn f)) j :=
-  (isQuasiRegularImmersion_iff_of_open i V j hij).trans
+  (RegularIdealSheaf.isQuasiRegularImmersion_iff_of_open i V j hij).trans
     (isQuasiRegularIdealSheaf_iff_kerGeneratedBy j)
 
 /-- **A quasi-regular closed immersion followed by an open immersion is a quasi-regular
 immersion.**  The composite is closed in the image of the open immersion, and quasi-regularity is
 read there (Stacks 063J, independence of the open), after transporting the closed immersion along
 the identification of the target with that image. -/
-theorem quasiRegularImmersionProperty_comp_isOpenImmersion {A Y W : Scheme.{u}} (j : A ⟶ Y)
-    [IsClosedImmersion j] (o : Y ⟶ W) [IsOpenImmersion o]
+theorem quasiRegularImmersionProperty_comp_isOpenImmersion {A Y W : AlgebraicGeometry.Scheme.{u}} (j : A ⟶ Y)
+    [AlgebraicGeometry.IsClosedImmersion j] (o : Y ⟶ W) [AlgebraicGeometry.IsOpenImmersion o]
     (h : quasiRegularImmersionProperty j) : quasiRegularImmersionProperty (j ≫ o) := by
   obtain ⟨_, hj⟩ := h
-  have : IsIso (⊤ : Y.Opens).ι := by rw [← Scheme.topIso_hom]; infer_instance
+  have : IsIso (⊤ : Y.Opens).ι := by rw [← AlgebraicGeometry.Scheme.topIso_hom]; infer_instance
   let jT : A ⟶ (⊤ : Y.Opens).toScheme := j ≫ inv (⊤ : Y.Opens).ι
   have hjT : jT ≫ (⊤ : Y.Opens).ι = j := by simp [jT]
   have hKG := (isQuasiRegularImmersion_iff_kerGeneratedBy j ⊤ jT hjT).mp hj
@@ -107,14 +109,14 @@ theorem quasiRegularImmersionProperty_comp_isOpenImmersion {A Y W : Scheme.{u}} 
 /-- **The kernel of a restricted morphism on global functions.**  The functions on the open
 subscheme `O` killed by `j ∣_ O` are, read along `O.topIso`, the sections over `O` killed by
 `j`. -/
-theorem ker_morphismRestrict_appTop {Z Y : Scheme.{u}} (j : Z ⟶ Y) (O : Y.Opens) :
+theorem ker_morphismRestrict_appTop {Z Y : AlgebraicGeometry.Scheme.{u}} (j : Z ⟶ Y) (O : Y.Opens) :
     RingHom.ker (j ∣_ O).appTop.hom =
       Ideal.comap O.topIso.hom.hom (RingHom.ker (j.app O).hom) := by
   have h : (j ∣_ O).appTop ≫ (j ⁻¹ᵁ O).topIso.hom = O.topIso.hom ≫ j.app O := by
     have h0 : (j.resLE O (j ⁻¹ᵁ O) le_rfl).appTop ≫ (j ⁻¹ᵁ O).topIso.hom =
         O.topIso.hom ≫ j.appLE O (j ⁻¹ᵁ O) le_rfl :=
-      (arrowResLEAppIso j O (j ⁻¹ᵁ O) le_rfl).hom.w.symm
-    rwa [j.resLE_eq_morphismRestrict, Scheme.Hom.appLE_eq_app] at h0
+      (AlgebraicGeometry.arrowResLEAppIso j O (j ⁻¹ᵁ O) le_rfl).hom.w.symm
+    rwa [j.resLE_eq_morphismRestrict, AlgebraicGeometry.Scheme.Hom.appLE_eq_app] at h0
   ext x
   rw [RingHom.mem_ker, Ideal.mem_comap, RingHom.mem_ker]
   have hinj : Function.Injective (j ⁻¹ᵁ O).topIso.hom.hom :=
@@ -126,8 +128,9 @@ theorem ker_morphismRestrict_appTop {Z Y : Scheme.{u}} (j : Z ⟶ Y) (O : Y.Open
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The kernel ideal sheaf over an open sub-chart -/
 
@@ -168,7 +171,7 @@ theorem chartSectionIdeal_kernelIdealSheaf_openChart (k : Z ⟶ X)
     refine Function.LeftInverse.injective (g := ((BigFppfOver.toScheme B S hS).map
       (openChartBaseChangeIso B S hS k hk V O).inv).appTop.hom) fun y => ?_
     have h := congrArg (fun g => g.appTop.hom y) hc
-    simp only [Scheme.Hom.comp_appTop, Scheme.Hom.id_appTop] at h
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.Hom.id_appTop] at h
     exact h
   have hker := ker_morphismRestrict_appTop
     ((BigFppfOver.toScheme B S hS).map (hk.snd V.obj.hom)) O
@@ -177,7 +180,7 @@ theorem chartSectionIdeal_kernelIdealSheaf_openChart (k : Z ⟶ X)
       ((((BigFppfOver.toScheme B S hS).map (hk.snd V.obj.hom)) ∣_ O).appTop) ≫
         ((BigFppfOver.toScheme B S hS).map
           (openChartBaseChangeIso B S hS k hk V O).hom).appTop := by
-    rw [h2, Functor.map_comp, Scheme.Hom.comp_appTop]
+    rw [h2, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]
     rfl
   ext x
   have hx := congrArg (fun g => g.hom x) key
@@ -222,13 +225,13 @@ private theorem exists_iso_comp_snd_eq {C : Type*} [Category C] {X Y : Cᵒᵖ �
 private theorem presheaf_etale_fst_of_isPullback {A P R X₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {a : A ⟶ P} {b : A ⟶ R} {f : P ⟶ X₀} {g : R ⟶ X₀} (hsq : IsPullback a b f g)
     (hg : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g) :
-    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a := by
   have : MorphismProperty.IsStableUnderBaseChange
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf :=
     MorphismProperty.relative_isStableUnderBaseChange _
   exact MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq.flip hg
@@ -240,7 +243,7 @@ include hX hZ hi in
 /-- The inclusion of the complement of the boundary of an immersion is étale after every
 representable base change. -/
 theorem presheaf_etale_ι_immersionAmbient :
-    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
       (boundaryComplement B S hS X₀ (Set.range (pointsMap B S hS Z₀ i))).ι :=
   presheaf_etale_of_isOpenImmersion B S hS
@@ -251,7 +254,7 @@ theorem presheaf_etale_ι_immersionAmbient :
 `X`. -/
 theorem presheaf_etale_comp_ι_immersionAmbient
     (V : SmallEtale B S hS (immersionAmbient B S hS hX hZ i hi).obj) :
-    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
       (V.obj.hom ≫ (boundaryComplement B S hS X₀ (Set.range (pointsMap B S hS Z₀ i))).ι) :=
   (isMultiplicative_presheaf_etale B S hS).comp_mem _ _ V.property
@@ -342,7 +345,7 @@ the base change of its closed factor `Z ⟶ X ∖ ∂Z` along every étale schem
 theorem locallyOfFinitePresentation_closedFactor_baseChange
     (h : IsLocallyOfFinitePresentation B S hS i)
     (V : SmallEtale B S hS (immersionAmbient B S hS hX hZ i hi).obj) :
-    LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map
+    AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map
       ((isClosedImmersion_immersionClosedFactorization B S hS hX hZ i hi).1.snd V.obj.hom)) := by
   set hk := (isClosedImmersion_immersionClosedFactorization B S hS hX hZ i hi).1
   have hfst := presheaf_etale_fst_of_isPullback B S hS (hk.isPullback V.obj.hom) V.property
@@ -366,3 +369,4 @@ end ClosedFactor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

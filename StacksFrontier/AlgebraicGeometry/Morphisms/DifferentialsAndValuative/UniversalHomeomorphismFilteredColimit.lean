@@ -44,6 +44,7 @@ morphism of affine spectra.
 * [Stacks Project, Tag 0EUJ](https://stacks.math.columbia.edu/tag/0EUJ)
 -/
 
+namespace Stacks
 public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -51,6 +52,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace DirectedPresentation
 
@@ -152,11 +154,11 @@ presented ring maps which induce universal homeomorphisms on spectra. -/
 public theorem isFilteredColimit_finitePresentation_universalHomeomorphism
     {A B : Type u} [CommRing A] [CommRing B] (f : A →+* B)
     (hf : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom f).op)) :
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom f).op)) :
     ObjectProperty.ind.{u}
       (fun C : Under (CommRingCat.of A) ↦
         C.hom.hom.FinitePresentation ∧
-          UniversalHomeomorphism (Scheme.Spec.map C.hom.op))
+          UniversalHomeomorphism (AlgebraicGeometry.Scheme.Spec.map C.hom.op))
       (Under.mk (CommRingCat.ofHom f)) := by
   rw [CommRingCat.ind_under_iff_exists_factorization _ (fun _ h ↦ h.1)]
   intro C hC φ
@@ -171,7 +173,7 @@ public theorem isFilteredColimit_finitePresentation_universalHomeomorphism
   let : Algebra.FiniteType A B' :=
     Algebra.FiniteType.of_surjective q ψ.rangeRestrict_surjective
   let : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B')).op) :=
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B')).op) :=
     universalHomeomorphism_specMap_subalgebra B'
   obtain ⟨Λ, _, _, _, G, _, _, t, _, g, hg, hfp, hsurj, hbij⟩ :=
     Algebra.exists_directedSystem_finitePresentation_lift_bijective A B'
@@ -222,7 +224,7 @@ public theorem isFilteredColimit_finitePresentation_universalHomeomorphism
   obtain ⟨j, hlj, hij⟩ := exists_ge_ge l (eI.inverse.obj i)
   have hU := hi (eI.functor.map (homOfLE hij))
   change UniversalHomeomorphism
-    (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (G j))).op) at hU
+    (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (G j))).op) at hU
   refine ⟨Under.mk (CommRingCat.ofHom (algebraMap A (G j))),
     Under.homMk (CommRingCat.ofHom ((t l j hlj).comp σ').toRingHom)
       (by ext x; exact ((t l j hlj).comp σ').commutes x),
@@ -261,16 +263,16 @@ residue fields is a filtered colimit of finitely presented ring maps with both p
 @[stacks 0EUJ "residue_field_isomorphism_filtered_colimit"]
 public theorem ind_finitePresentation_residueFieldMap_isIso_universalHomeomorphism
     {A B : Type u} [CommRing A] [CommRing B] (f : A →+* B)
-    (hres : ∀ x : Spec (.of B),
-      IsIso ((Scheme.Spec.map (CommRingCat.ofHom f).op).residueFieldMap x))
+    (hres : ∀ x : AlgebraicGeometry.Spec (.of B),
+      IsIso ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom f).op).residueFieldMap x))
     (huh : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom f).op)) :
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom f).op)) :
     ObjectProperty.ind.{u}
       (fun C : Under (CommRingCat.of A) ↦
         C.hom.hom.FinitePresentation ∧
-          (UniversalHomeomorphism (Scheme.Spec.map C.hom.op) ∧
-            ∀ x : Spec C.right,
-              IsIso ((Scheme.Spec.map C.hom.op).residueFieldMap x)))
+          (UniversalHomeomorphism (AlgebraicGeometry.Scheme.Spec.map C.hom.op) ∧
+            ∀ x : AlgebraicGeometry.Spec C.right,
+              IsIso ((AlgebraicGeometry.Scheme.Spec.map C.hom.op).residueFieldMap x)))
       (Under.mk (CommRingCat.ofHom f)) := by
   let : Algebra A B := f.toAlgebra
   rw [CommRingCat.ind_under_iff_exists_factorization _ (fun _ h ↦ h.1)]
@@ -288,9 +290,9 @@ public theorem ind_finitePresentation_residueFieldMap_isIso_universalHomeomorphi
   let : Algebra.FiniteType A B' :=
     Algebra.FiniteType.of_surjective φ.rangeRestrict φ.rangeRestrict_surjective
   have : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op) := huh
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op) := huh
   have : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B')).op) :=
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B')).op) :=
     universalHomeomorphism_specMap_subalgebra B'
   obtain ⟨Λ, _, _, _, G, _, _, d, _, g, hg, hfp, hsurj, hbij⟩ :=
     Algebra.exists_directedSystem_finitePresentation_lift_bijective A B'
@@ -363,3 +365,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

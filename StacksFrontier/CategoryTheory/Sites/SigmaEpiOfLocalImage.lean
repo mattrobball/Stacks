@@ -54,6 +54,7 @@ no abelian structure, no sheafification, no colimits beyond the coproduct that i
 statement.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -61,6 +62,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe w w' v₂ u₂ v u v₁ u₁
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {A : Type u₂}
   [Category.{v₂} A] {FA : A → A → Type*} {CA : A → Type w'}
@@ -79,16 +81,17 @@ the pullback of an image sieve with the image sieve of the restricted section. -
 @[sga "3 IV 4.2.3" "special case"]
 theorem imageSieve_mem_of_isCoverDense {C' : Type u₁} [Category.{v₁} C'] (H : C' ⥤ C)
     [H.IsCoverDense J] {F G : Cᵒᵖ ⥤ A} (f : F ⟶ G) {U : C} (s : ToType (G.obj (op U)))
-    (h : ∀ (V : C') (g : H.obj V ⟶ U), imageSieve f (G.map g.op s) ∈ J (H.obj V)) :
-    imageSieve f s ∈ J U := by
+    (h : ∀ (V : C') (g : H.obj V ⟶ U), CategoryTheory.Presheaf.imageSieve f (G.map g.op s) ∈ J (H.obj V)) :
+    CategoryTheory.Presheaf.imageSieve f s ∈ J U := by
   refine J.transitive (H.is_cover_of_isCoverDense J U) _ fun W k hk => ?_
   obtain ⟨⟨V, lift, map, fac⟩⟩ := hk
-  rw [← fac, Sieve.pullback_comp, pullback_imageSieve]
+  rw [← fac, Sieve.pullback_comp, CategoryTheory.Presheaf.pullback_imageSieve]
   exact J.pullback_stable lift (h V map)
 
 end CategoryTheory.Presheaf
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {A : Type u₂}
   [Category.{v₂} A] {FA : A → A → Type*} {CA : A → Type w'}
@@ -145,3 +148,4 @@ theorem epi_of_forall_imageSieve_ι_mem_of_isCoverDense {C' : Type u₁} [Catego
 end CategoryTheory.Sheaf
 
 end
+end Stacks

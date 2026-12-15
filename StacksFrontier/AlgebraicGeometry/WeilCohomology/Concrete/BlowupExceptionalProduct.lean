@@ -53,8 +53,8 @@ By Stacks 0FFE for the regular immersion `j` with `E` of dimension `n - 1`
 (`Stacks.WeilCohomology.codimensionIntersectionProduct_closedSubschemeClass`), `[E] · θ` is
 `j_*(j^!θ)`, and `j^!θ = c_{r-1}(𝓕^∨) ∩ [E]` (`regularImmersionGysin_blowupTheta`). -/
 theorem codimensionIntersectionProduct_exceptional_blowupTheta {n : ℕ}
-    (hX : RelativeDimension X.obj.hom n) (α : VectorBundleKZero X.obj.left)
-    (hα : VectorBundleKZero.pullback i.hom.left α = classOf _ (centreConormal i)) (r : ℕ) :
+    (hX : AlgebraicGeometry.RelativeDimension X.obj.hom n) (α : AlgebraicGeometry.VectorBundleKZero X.obj.left)
+    (hα : AlgebraicGeometry.VectorBundleKZero.pullback i.hom.left α = classOf _ (centreConormal i)) (r : ℕ) :
     codimensionIntersectionProduct k (blowupObj i).obj.hom 1 ((r - 1 : ℕ) : ℤ)
         (closedSubschemeClass (blowupObj i).obj.hom (exceptionalHom i).hom.left 1)
         (blowupTheta i α r) =
@@ -66,9 +66,9 @@ theorem codimensionIntersectionProduct_exceptional_blowupTheta {n : ℕ}
           (excessChernCap i r ((n - 1 : ℕ) : ℤ))) := by
   have hw : (exceptionalHom i).hom.left ≫ (blowupObj i).obj.hom = (exceptionalObj i).obj.hom :=
     Over.w (exceptionalHom i).hom
-  have hY : RelativeDimension ((exceptionalHom i).hom.left ≫ (blowupObj i).obj.hom) (n - 1) := by
+  have hY : AlgebraicGeometry.RelativeDimension ((exceptionalHom i).hom.left ≫ (blowupObj i).obj.hom) (n - 1) := by
     have key : ∀ (q : (exceptionalObj i).obj.left ⟶ Spec (.of k)) [LocallyOfFiniteType q],
-        q = (exceptionalObj i).obj.hom → RelativeDimension q (n - 1) := by
+        q = (exceptionalObj i).obj.hom → AlgebraicGeometry.RelativeDimension q (n - 1) := by
       rintro q _ rfl; exact relativeDimension_exceptionalObj i hX
     exact key _ hw
   rw [codimensionIntersectionProduct_closedSubschemeClass (blowupObj i).obj.hom

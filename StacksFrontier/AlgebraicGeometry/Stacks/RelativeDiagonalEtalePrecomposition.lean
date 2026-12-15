@@ -70,9 +70,10 @@ is.
 * [Stacks Project, Tag 0CJ0](https://stacks.math.columbia.edu/tag/0CJ0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -134,28 +135,29 @@ def precompSnd (k : 𝒳 ⥤ 𝒳') (hk : k ⋙ p𝒳' = p𝒳) (G : 𝒴 ⥤ �
 end CategoryTheory.TwoFibreProductOver
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-variable {𝒲 𝒰 𝒱 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+variable {𝒲 𝒰 𝒱 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   (k : 𝒲 ⟶ 𝒰) (f : 𝒰 ⟶ 𝒱)
 
 /-- `𝒲 ×_𝒱 𝒲 ⟶ 𝒰 ×_𝒱 𝒲`, applying `k` to the first factor. -/
 def diagPrecompFst :
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} (k ≫ f) (k ≫ f)).pt ⟶
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f (k ≫ f)).pt :=
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} (k ≫ f) (k ≫ f)).pt ⟶
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f (k ≫ f)).pt :=
   Bicategory.InducedBicategory.mkHom
-    { toFunctor := TwoFibreProductOver.precompFst k.hom.toFunctor k.hom.w f.hom.toFunctor
+    { toFunctor := CategoryTheory.TwoFibreProductOver.precompFst k.hom.toFunctor k.hom.w f.hom.toFunctor
         (k ≫ f).hom.toFunctor
       w := rfl }
 
 /-- `𝒰 ×_𝒱 𝒲 ⟶ 𝒰 ×_𝒱 𝒰`, applying `k` to the second factor. -/
 def diagPrecompSnd :
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f (k ≫ f)).pt ⟶
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f f).pt :=
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f (k ≫ f)).pt ⟶
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f f).pt :=
   Bicategory.InducedBicategory.mkHom
-    { toFunctor := TwoFibreProductOver.precompSnd k.hom.toFunctor k.hom.w f.hom.toFunctor
+    { toFunctor := CategoryTheory.TwoFibreProductOver.precompSnd k.hom.toFunctor k.hom.w f.hom.toFunctor
         f.hom.toFunctor
       w := rfl }
 
@@ -169,44 +171,44 @@ theorem comp_eq_of_maps_id {A : Type*} [Category A] {a b : A} (g : a ⟶ b) (i :
 /-- The converse of the pasting law for categories fibred in groupoids: if `Q` and the pasted
 rectangle `Q.paste T` are 2-fibre products, so is `T`. -/
 noncomputable def isTwoFibreProduct_of_isTwoFibreProduct_paste_cat
-    {𝒳 𝒴 𝒵 𝒯 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 𝒵 𝒯 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     {f : 𝒳 ⟶ 𝒵} {g : 𝒴 ⟶ 𝒵} {k : 𝒯 ⟶ 𝒴}
-    {Q : Bicategory.TwoCommSq f g} (hQ : Bicategory.IsTwoFibreProduct Q)
-    (T : Bicategory.TwoCommSq Q.snd k) (hQT : Bicategory.IsTwoFibreProduct (Q.paste T)) :
-    Bicategory.IsTwoFibreProduct T := by
-  let C := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} Q.snd k
-  have hC : Bicategory.IsTwoFibreProduct C :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} Q.snd k
-  let ρ : Bicategory.TwoCommSq.PreHom T C := Quotient.out (hC.from T)
-  exact Bicategory.isTwoFibreProduct_of_isEquivalence_to hC ρ
-    (Bicategory.isEquivalence_of_isTwoFibreProduct hQT (Bicategory.isTwoFibreProduct_paste hQ hC)
-      (Bicategory.TwoCommSq.PreHom.paste Q ρ))
+    {Q : CategoryTheory.Bicategory.TwoCommSq f g} (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
+    (T : CategoryTheory.Bicategory.TwoCommSq Q.snd k) (hQT : CategoryTheory.Bicategory.IsTwoFibreProduct (Q.paste T)) :
+    CategoryTheory.Bicategory.IsTwoFibreProduct T := by
+  let C := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} Q.snd k
+  have hC : CategoryTheory.Bicategory.IsTwoFibreProduct C :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} Q.snd k
+  let ρ : CategoryTheory.Bicategory.TwoCommSq.PreHom T C := Quotient.out (hC.from T)
+  exact CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to hC ρ
+    (CategoryTheory.Bicategory.isEquivalence_of_isTwoFibreProduct hQT (CategoryTheory.Bicategory.isTwoFibreProduct_paste hQ hC)
+      (CategoryTheory.Bicategory.TwoCommSq.PreHom.paste Q ρ))
 
 /-- The square exhibiting `diagPrecompFst` as a base change of `k`. -/
 def diagPrecompFstSquare :
-    Bicategory.TwoCommSq
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f (k ≫ f)).fst k where
-  pt := (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} (k ≫ f) (k ≫ f)).pt
+    CategoryTheory.Bicategory.TwoCommSq
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f (k ≫ f)).fst k where
+  pt := (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} (k ≫ f) (k ≫ f)).pt
   fst := diagPrecompFst B S hS k f
-  snd := (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} (k ≫ f) (k ≫ f)).fst
+  snd := (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} (k ≫ f) (k ≫ f)).fst
   iso := Iso.refl _
 
 /-- The square exhibiting `diagPrecompSnd` as a base change of `k`. -/
 def diagPrecompSndSquare :
-    Bicategory.TwoCommSq
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f f).snd k where
-  pt := (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f (k ≫ f)).pt
+    CategoryTheory.Bicategory.TwoCommSq
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f f).snd k where
+  pt := (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f (k ≫ f)).pt
   fst := diagPrecompSnd B S hS k f
-  snd := (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f (k ≫ f)).snd
+  snd := (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f (k ≫ f)).snd
   iso := Iso.refl _
 
 /-- Comparison of the swapped canonical square of `(k ≫ f, k ≫ f)` with the pasted rectangle. -/
 def diagPrecompFstPasteHom :
-    Bicategory.TwoCommSq.PreHom
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} (k ≫ f) (k ≫ f)).swap
-      ((CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f (k ≫ f)).swap.paste
+    CategoryTheory.Bicategory.TwoCommSq.PreHom
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} (k ≫ f) (k ≫ f)).swap
+      ((CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f (k ≫ f)).swap.paste
         (diagPrecompFstSquare B S hS k f)) :=
-  CatFiberedInGroupoids.preHomOfStrict.{u, u, u + 1, u + 1} (𝟙 _) (Iso.refl _) (Iso.refl _) (by
+  CategoryTheory.CatFiberedInGroupoids.preHomOfStrict.{u, u, u + 1, u + 1} (𝟙 _) (Iso.refl _) (Iso.refl _) (by
     apply Bicategory.InducedBicategory.hom₂_ext
     apply BasedNatTrans.ext
     ext x
@@ -218,11 +220,11 @@ def diagPrecompFstPasteHom :
 
 /-- Comparison of the canonical square of `(f, k ≫ f)` with the pasted rectangle. -/
 def diagPrecompSndPasteHom :
-    Bicategory.TwoCommSq.PreHom
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f (k ≫ f))
-      ((CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f f).paste
+    CategoryTheory.Bicategory.TwoCommSq.PreHom
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f (k ≫ f))
+      ((CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f f).paste
         (diagPrecompSndSquare B S hS k f)) :=
-  CatFiberedInGroupoids.preHomOfStrict.{u, u, u + 1, u + 1} (𝟙 _) (Iso.refl _) (Iso.refl _) (by
+  CategoryTheory.CatFiberedInGroupoids.preHomOfStrict.{u, u, u + 1, u + 1} (𝟙 _) (Iso.refl _) (Iso.refl _) (by
     apply Bicategory.InducedBicategory.hom₂_ext
     apply BasedNatTrans.ext
     ext x
@@ -234,27 +236,27 @@ def diagPrecompSndPasteHom :
 
 /-- `diagPrecompFst` is a base change of `k`. -/
 noncomputable def isTwoFibreProduct_diagPrecompFstSquare :
-    Bicategory.IsTwoFibreProduct (diagPrecompFstSquare B S hS k f) :=
+    CategoryTheory.Bicategory.IsTwoFibreProduct (diagPrecompFstSquare B S hS k f) :=
   isTwoFibreProduct_of_isTwoFibreProduct_paste_cat B S hS
-    (Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         f (k ≫ f)))
     (diagPrecompFstSquare B S hS k f)
-    (Bicategory.isTwoFibreProduct_of_isEquivalence_from
-      (Bicategory.isTwoFibreProduct_swap
-        (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_from
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+        (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
           (k ≫ f) (k ≫ f)))
       (diagPrecompFstPasteHom B S hS k f)
       (inferInstanceAs (Functor.IsEquivalence (𝟭 _))))
 
 /-- `diagPrecompSnd` is a base change of `k`. -/
 noncomputable def isTwoFibreProduct_diagPrecompSndSquare :
-    Bicategory.IsTwoFibreProduct (diagPrecompSndSquare B S hS k f) :=
+    CategoryTheory.Bicategory.IsTwoFibreProduct (diagPrecompSndSquare B S hS k f) :=
   isTwoFibreProduct_of_isTwoFibreProduct_paste_cat B S hS
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f f)
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f f)
     (diagPrecompSndSquare B S hS k f)
-    (Bicategory.isTwoFibreProduct_of_isEquivalence_from
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_from
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         f (k ≫ f))
       (diagPrecompSndPasteHom B S hS k f)
       (inferInstanceAs (Functor.IsEquivalence (𝟭 _))))
@@ -276,15 +278,15 @@ noncomputable def diagPrecompDiagonalIso :
       k ≫ relativeDiagonal.{u, u, u + 1} B S hS 𝒰 𝒱 f :=
   Bicategory.InducedBicategory.isoMk (BasedNatIso.mkNatIso
     (NatIso.ofComponents (fun x =>
-      TwoFibreProductOver.isoMkVertical (U := 𝒲.val.p.obj x) (Iso.refl _) (Iso.refl _)
+      CategoryTheory.TwoFibreProductOver.isoMkVertical (U := 𝒲.val.p.obj x) (Iso.refl _) (Iso.refl _)
         (IsHomLift.id (Functor.congr_obj k.hom.w x))
         (IsHomLift.id (Functor.congr_obj k.hom.w x)) (by
           change f.hom.toFunctor.map (𝟙 _) ≫ 𝟙 _ = 𝟙 _ ≫ f.hom.toFunctor.map (𝟙 _)
           simp))
       (fun {x y} φ => by
-        refine TwoFibreProductOver.Hom.ext' ?_ ?_ <;>
+        refine CategoryTheory.TwoFibreProductOver.Hom.ext' ?_ ?_ <;>
           change k.hom.toFunctor.map φ ≫ 𝟙 _ = 𝟙 _ ≫ k.hom.toFunctor.map φ <;> simp))
-    (fun x => TwoFibreProductOver.structureFunctor_isHomLift _ (𝟙 (𝒲.val.p.obj x))
+    (fun x => CategoryTheory.TwoFibreProductOver.structureFunctor_isHomLift _ (𝟙 (𝒲.val.p.obj x))
       (IsHomLift.id (Functor.congr_obj k.hom.w x))))
 
 /-- For `k : 𝒲 ⟶ 𝒰` relatively étale and `f : 𝒰 ⟶ 𝒱`, the composite `k ≫ Δ_f : 𝒲 ⟶ 𝒰 ×_𝒱 𝒰` is
@@ -337,7 +339,7 @@ theorem isRelativelyEtale_relativeDiagonal_iff_isEtale_diagonal
       hUrep _
   let _hfib : (twoFibreProductStructureFunctor B S hS (fibredCategory B S hS U)
       (fibredCategory B S hS U) (fibredCategory B S hS V) F F).IsFibered :=
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} F F).pt.property.isFibered
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} F F).pt.property.isFibered
   let : (Space.etaleMorphisms B S hS).RespectsIso :=
     (Space.etaleMorphisms_isStableUnderBaseChange B S hS).respectsIso
   exact (isRelativelyEtale_iff_isEtale_representingMap B S hS _ hΔ U T hU hT
@@ -365,3 +367,4 @@ theorem isRelativelyEtale_relativeDiagonal_of_comp (hk : IsRelativelyEtale B S h
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

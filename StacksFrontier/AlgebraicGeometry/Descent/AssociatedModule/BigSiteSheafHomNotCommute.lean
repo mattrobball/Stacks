@@ -111,15 +111,17 @@ presentation" and the reader has to supply the identification.
 * [Stacks Project, Tag 0GNC](https://stacks.math.columbia.edu/tag/0GNC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 noncomputable section
 
 universe t w v₁ u₁ u
 
 namespace AlgebraicGeometry.AssociatedModuleSheafHomNotCommute
+open scoped _root_.AlgebraicGeometry
 
 open AssociatedModuleNotExact
 open Stacks.AlgebraicGeometry.InternalHomModules (sheafHomModules)
@@ -146,11 +148,11 @@ private theorem isZero_of_sections {C : Type u₁} [Category.{v₁} C] {J : Grot
 private theorem eq_zero_of_isZero {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
     {R : Sheaf J RingCat.{w}} {M : SheafOfModules.{t} R} (h : IsZero M) (W : Cᵒᵖ)
     (s : M.val.obj W) : s = 0 := by
-  have : (SheafOfModules.evaluation R W).Additive := ⟨rfl⟩
-  have h2 := congrArg (SheafOfModules.evaluation R W).map ((IsZero.iff_id_eq_zero M).1 h)
+  have : (_root_.SheafOfModules.evaluation R W).Additive := ⟨rfl⟩
+  have h2 := congrArg (_root_.SheafOfModules.evaluation R W).map ((IsZero.iff_id_eq_zero M).1 h)
   rw [CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_zero] at h2
   have h3 := congrArg
-    (fun g : (SheafOfModules.evaluation R W).obj M ⟶ (SheafOfModules.evaluation R W).obj M =>
+    (fun g : (_root_.SheafOfModules.evaluation R W).obj M ⟶ (_root_.SheafOfModules.evaluation R W).obj M =>
       ModuleCat.Hom.hom g s) h2
   simp only [ModuleCat.hom_id, ModuleCat.hom_zero, LinearMap.id_coe] at h3
   exact h3
@@ -416,3 +418,4 @@ end AlgebraicGeometry.AssociatedModuleSheafHomNotCommute
 end
 
 end
+end Stacks

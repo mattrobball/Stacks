@@ -66,21 +66,23 @@ being left adjoint to global sections and the trivial module functor left adjoin
 * [Stacks Project, Tag 04JQ](https://stacks.math.columbia.edu/tag/04JQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (F : Type u) [Field F] (E : Type u) [Field E] [Algebra F E] [IsSepClosure F E]
 
 /-- The residue field of `Spec F` at the image of the geometric point given by an algebraic
 closure, identified with `F`. -/
 def fieldResidueRingEquiv :
-    F ≃+* (Spec (.of F)).residueField ((GeometricPoint.ofAlgebraicClosure F).hom default) :=
-  (Scheme.Spec.preimageIso
+    F ≃+* (AlgebraicGeometry.Spec (.of F)).residueField ((GeometricPoint.ofAlgebraicClosure F).hom default) :=
+  (AlgebraicGeometry.Scheme.Spec.preimageIso
     (residuePointIso F (GeometricPoint.ofAlgebraicClosure F))).unop.commRingCatIsoToRingEquiv
 
 /-- The absolute Galois group at the geometric point of `Spec F` given by an algebraic closure
@@ -89,7 +91,7 @@ def fieldGaloisContinuousMulEquiv :
     Gal(E/F) ≃ₜ* GeometricPoint.absoluteGaloisGroup (GeometricPoint.ofAlgebraicClosure F) :=
   letI := GeometricPoint.residueFieldAlgebra (GeometricPoint.ofAlgebraicClosure F)
   haveI := separableClosure.isSepClosure
-    ((Spec (.of F)).residueField ((GeometricPoint.ofAlgebraicClosure F).hom default))
+    ((AlgebraicGeometry.Spec (.of F)).residueField ((GeometricPoint.ofAlgebraicClosure F).hom default))
     (GeometricPoint.ofAlgebraicClosure F).residueField
   IsSepClosure.galContinuousMulEquiv E (GeometricPoint.separableClosure
     (GeometricPoint.ofAlgebraicClosure F)) (fieldResidueRingEquiv F)
@@ -98,12 +100,12 @@ def fieldGaloisContinuousMulEquiv :
 modules.** -/
 @[sga "4 VIII 2.2" "partial"]
 def fieldEtaleSheafEquiv :
-    Sheaf (Spec (.of F)).smallEtaleTopology AddCommGrpCat.{max (u + 1) v} ≌
+    Sheaf (AlgebraicGeometry.Spec (.of F)).smallEtaleTopology AddCommGrpCat.{max (u + 1) v} ≌
       ContinuousGModule.{u, max (u + 1) v} Gal(E/F) :=
-  (Scheme.smallEtaleSheafEquiv (Spec (.of F)) AddCommGrpCat.{max (u + 1) v}).symm.trans
-    ((abelianEtaleStalkEquivalence.{u, max (u + 1) v} (BigEtaleSite.containing (Spec (.of F))) F
+  (Scheme.smallEtaleSheafEquiv (AlgebraicGeometry.Spec (.of F)) AddCommGrpCat.{max (u + 1) v}).symm.trans
+    ((abelianEtaleStalkEquivalence.{u, max (u + 1) v} (BigEtaleSite.containing (AlgebraicGeometry.Spec (.of F))) F
       (BigEtaleSite.contains_containing _) (GeometricPoint.ofAlgebraicClosure F)).trans
-      ((continuousGModuleEquivContinuousGAddCommGrp _).symm.trans
+      ((CategoryTheory.continuousGModuleEquivContinuousGAddCommGrp _).symm.trans
         (Stacks.GroupCohomology.continuousModuleResEquiv ℤ (fieldGaloisContinuousMulEquiv F E))))
 
 section Restriction
@@ -164,33 +166,33 @@ section GlobalSections
 
 /-- The invariants of an abelian group with a continuous action, as a functor. -/
 def continuousGAddCommGrpInvariants (G : Type u) [Group G] [TopologicalSpace G] :
-    ContinuousGAddCommGrp.{u, max (u + 1) v} G ⥤ AddCommGrpCat.{max (u + 1) v} where
-  obj M := AddCommGrpCat.of M.obj.obj.addInvariants
+    CategoryTheory.ContinuousGAddCommGrp.{u, max (u + 1) v} G ⥤ AddCommGrpCat.{max (u + 1) v} where
+  obj M := AddCommGrpCat.of (_root_.Stacks.CategoryTheory.Action.addInvariants M.obj.obj)
   map {M _} f := AddCommGrpCat.ofHom
-    ((f.hom.hom.hom.hom.comp M.obj.obj.addInvariants.subtype).codRestrict _ fun x σ ↦
+    ((f.hom.hom.hom.hom.comp (_root_.Stacks.CategoryTheory.Action.addInvariants M.obj.obj).subtype).codRestrict _ fun x σ ↦
       (ConcreteCategory.congr_hom (f.hom.hom.comm σ) (x : M.obj.obj.V)).symm.trans
         (congrArg f.hom.hom.hom.hom (x.property σ)))
   map_id _ := rfl
   map_comp _ _ := rfl
 
-variable (B : BigEtaleSite.{u}) (K : Type u) [Field K] (hK : B.Contains (Spec (.of K)))
-  (sbar : GeometricPoint (Spec (.of K)))
+variable (B : BigEtaleSite.{u}) (K : Type u) [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+  (sbar : GeometricPoint (AlgebraicGeometry.Spec (.of K)))
 
 /-- The germ of a global section is natural in the sheaf. -/
 lemma etaleGlobalSectionAbelianGerm_naturality
-    {F₁ F₂ : Sheaf (SmallEtale.topology B (Spec (.of K)) hK) AddCommGrpCat.{max (u + 1) v}}
-    (f : F₁ ⟶ F₂) (t : F₁.obj.obj (op (SmallEtale.final B (Spec (.of K)) hK))) :
+    {F₁ F₂ : Sheaf (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK) AddCommGrpCat.{max (u + 1) v}}
+    (f : F₁ ⟶ F₂) (t : F₁.obj.obj (op (SmallEtale.final B (AlgebraicGeometry.Spec (.of K)) hK))) :
     etaleGlobalSectionAbelianGerm.{u, max (u + 1) v} B K hK sbar F₂ (f.hom.app _ t) =
       ((abelianEtaleStalkEquivalence.{u, max (u + 1) v} B K hK sbar).functor.map f).hom.hom.hom
         (etaleGlobalSectionAbelianGerm.{u, max (u + 1) v} B K hK sbar F₁ t) := by
   have hnat := ConcreteCategory.congr_hom
     ((abelianEtaleStalkEquivalenceIso.{u, max (u + 1) v} B K hK sbar).inv.naturality f)
     (ConcreteCategory.hom (colimit.ι
-      ((Functor.Elements.π (geometricPointFiber B (Spec (.of K)) hK sbar)).op ⋙
+      ((Functor.Elements.π (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar)).op ⋙
         (sheafToPresheaf _ _).obj F₁) (op (finalPointedNeighborhood B K hK sbar))) t)
   refine Eq.trans ?_ hnat
   have hι := ConcreteCategory.congr_hom (colimit.ι_map (Functor.whiskerLeft
-    (Functor.Elements.π (geometricPointFiber B (Spec (.of K)) hK sbar)).op f.hom)
+    (Functor.Elements.π (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar)).op f.hom)
     (op (finalPointedNeighborhood B K hK sbar))) t
   exact congrArg (fun y ↦ ConcreteCategory.hom
     ((abelianEtaleStalkEquivalenceIso.{u, max (u + 1) v} B K hK sbar).inv.app F₂) y) hι.symm
@@ -198,8 +200,8 @@ lemma etaleGlobalSectionAbelianGerm_naturality
 /-- **Global sections of an abelian sheaf on the small étale site of a field are the invariants of
 the associated Galois module**, naturally in the sheaf. -/
 def globalSectionsIsoInvariants :
-    (sheafSections (SmallEtale.topology B (Spec (.of K)) hK) AddCommGrpCat.{max (u + 1) v}).obj
-        (op (SmallEtale.final B (Spec (.of K)) hK)) ≅
+    (sheafSections (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK) AddCommGrpCat.{max (u + 1) v}).obj
+        (op (SmallEtale.final B (AlgebraicGeometry.Spec (.of K)) hK)) ≅
       (abelianEtaleStalkEquivalence.{u, max (u + 1) v} B K hK sbar).functor ⋙
         continuousGAddCommGrpInvariants.{v, u} (GeometricPoint.absoluteGaloisGroup sbar) :=
   NatIso.ofComponents
@@ -211,7 +213,7 @@ def globalSectionsIsoInvariants :
 
 /-- Forgetting the `ℤ`-module structure does not change invariants. -/
 def continuousGAddCommGrpInvariantsIso (G : Type u) [Group G] [TopologicalSpace G] :
-    (continuousGModuleEquivContinuousGAddCommGrp.{u, max (u + 1) v} G).functor ⋙
+    (CategoryTheory.continuousGModuleEquivContinuousGAddCommGrp.{u, max (u + 1) v} G).functor ⋙
         continuousGAddCommGrpInvariants.{v, u} G ≅
       continuousGModuleInvariants.{u, max (u + 1) v} G :=
   NatIso.ofComponents (fun _ ↦ AddEquiv.toAddCommGrpIso
@@ -245,31 +247,31 @@ variable (F : Type u) [Field F] (E : Type u) [Field E] [Algebra F E] [IsSepClosu
 
 /-- The image of the final object of the small étale site of Stacks 021B in Mathlib's small
 étale site is final. -/
-def SmallEtale.toEtaleSiteFinalIsTerminal (B : BigEtaleSite.{u}) (S : Scheme.{u})
+def SmallEtale.toEtaleSiteFinalIsTerminal (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     IsTerminal ((SmallEtale.toEtaleSite B S hS).obj (SmallEtale.final B S hS)) :=
-  haveI := (inferInstance : MorphismProperty.IsMultiplicative @Etale).toContainsIdentities
-  (show IsTerminal (Scheme.Etale.mk (𝟙 S)) from MorphismProperty.Over.mkIdTerminal _ _).ofIso
+  haveI := (inferInstance : MorphismProperty.IsMultiplicative @AlgebraicGeometry.Etale).toContainsIdentities
+  (show IsTerminal (AlgebraicGeometry.Scheme.Etale.mk (𝟙 S)) from MorphismProperty.Over.mkIdTerminal _ _).ofIso
     (MorphismProperty.Over.isoMk (Iso.refl _) (by simp [SmallEtale.toEtaleSite,
       SmallEtale.final]))
 
 /-- **Global sections of an abelian sheaf on the small étale site of a field are the Galois
 invariants of the associated module**, naturally in the sheaf. -/
 def fieldEtaleSheafEquivΓIso :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (Spec (.of F))
-    Sheaf.Γ (Spec (.of F)).smallEtaleTopology AddCommGrpCat.{max (u + 1) v} ≅
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (AlgebraicGeometry.Spec (.of F))
+    Sheaf.Γ (AlgebraicGeometry.Spec (.of F)).smallEtaleTopology AddCommGrpCat.{max (u + 1) v} ≅
       (fieldEtaleSheafEquiv.{v} F E).functor ⋙
         continuousGModuleInvariants.{u, max (u + 1) v} Gal(E/F) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (Spec (.of F))
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (AlgebraicGeometry.Spec (.of F))
   Sheaf.ΓNatIsoSheafSections _ _ (SmallEtale.toEtaleSiteFinalIsTerminal _ _ _) ≪≫
     NatIso.ofComponents (fun _ ↦ Iso.refl _) (fun _ ↦ rfl) ≪≫
     Functor.isoWhiskerLeft
-      (Scheme.smallEtaleSheafEquiv (Spec (.of F)) AddCommGrpCat.{max (u + 1) v}).inverse
+      (Scheme.smallEtaleSheafEquiv (AlgebraicGeometry.Spec (.of F)) AddCommGrpCat.{max (u + 1) v}).inverse
       (globalSectionsIsoInvariants.{v} _ F _ (GeometricPoint.ofAlgebraicClosure F) ≪≫
         Functor.isoWhiskerLeft _
           ((Functor.leftUnitor _).symm ≪≫
             Functor.isoWhiskerRight
-              (continuousGModuleEquivContinuousGAddCommGrp.{u, max (u + 1) v} _).counitIso.symm
+              (CategoryTheory.continuousGModuleEquivContinuousGAddCommGrp.{u, max (u + 1) v} _).counitIso.symm
               _ ≪≫
             Functor.associator _ _ _ ≪≫
             Functor.isoWhiskerLeft _ (continuousGAddCommGrpInvariantsIso.{v} _) ≪≫
@@ -278,11 +280,11 @@ def fieldEtaleSheafEquivΓIso :
 
 /-- **Constant sheaves on the small étale site of a field are the trivial Galois modules.** -/
 def fieldEtaleSheafEquivConstantIso :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (Spec (.of F))
-    constantSheaf (Spec (.of F)).smallEtaleTopology AddCommGrpCat.{max (u + 1) v} ⋙
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (AlgebraicGeometry.Spec (.of F))
+    constantSheaf (AlgebraicGeometry.Spec (.of F)).smallEtaleTopology AddCommGrpCat.{max (u + 1) v} ⋙
         (fieldEtaleSheafEquiv.{v} F E).functor ≅
       Stacks.GroupCohomology.trivialFunctor.{u, max (u + 1) v} Gal(E/F) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (Spec (.of F))
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (AlgebraicGeometry.Spec (.of F))
   (((constantSheafΓAdj _ _).comp (fieldEtaleSheafEquiv.{v} F E).toAdjunction).ofNatIsoRight
     (Functor.isoWhiskerLeft _ (fieldEtaleSheafEquivΓIso.{v} F E) ≪≫
       (Functor.associator _ _ _).symm ≪≫
@@ -292,18 +294,18 @@ def fieldEtaleSheafEquivConstantIso :
 
 /-- The sheaf corresponding to a trivial Galois module is the constant sheaf. -/
 def fieldEtaleSheafEquivInverseTrivialIso (A : AddCommGrpCat.{max (u + 1) v}) :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (Spec (.of F))
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (AlgebraicGeometry.Spec (.of F))
     (fieldEtaleSheafEquiv.{v} F E).inverse.obj
         ((Stacks.GroupCohomology.trivialFunctor.{u, max (u + 1) v} Gal(E/F)).obj A) ≅
-      (constantSheaf (Spec (.of F)).smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).obj A :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (Spec (.of F))
+      (constantSheaf (AlgebraicGeometry.Spec (.of F)).smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).obj A :=
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (AlgebraicGeometry.Spec (.of F))
   (fieldEtaleSheafEquiv.{v} F E).inverse.mapIso
       ((fieldEtaleSheafEquivConstantIso.{v} F E).app A).symm ≪≫
     (fieldEtaleSheafEquiv.{v} F E).unitIso.symm.app _
 
 /-- The restriction of an `ℓ`-power torsion sheaf on Mathlib's small étale site to the small étale
 site of Stacks 021B is `ℓ`-power torsion. -/
-theorem SmallEtale.isPrimePowerTorsion_sheafEquiv_inverse (B : BigEtaleSite.{u}) (S : Scheme.{u})
+theorem SmallEtale.isPrimePowerTorsion_sheafEquiv_inverse (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {ℓ : ℕ} (G : Sheaf S.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
     (hG : Stacks.Torsion.IsPrimePowerTorsion _ ℓ G) :
     Stacks.Torsion.IsPrimePowerTorsion _ ℓ
@@ -316,7 +318,7 @@ theorem SmallEtale.isPrimePowerTorsion_sheafEquiv_inverse (B : BigEtaleSite.{u})
     fun V f hf ↦ hann _ _ hf⟩
 
 /-- **The stalks of an `ℓ`-power torsion abelian sheaf are `ℓ`-power torsion.** -/
-theorem exists_pow_smul_abelianEtaleStalk_eq_zero (B : BigEtaleSite.{u}) (S : Scheme.{u})
+theorem exists_pow_smul_abelianEtaleStalk_eq_zero (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (s : GeometricPoint S) {ℓ : ℕ}
     (G : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{max (u + 1) v})
     (hG : Stacks.Torsion.IsPrimePowerTorsion _ ℓ G)
@@ -352,8 +354,8 @@ private theorem exists_pow_smul_eq_zero_of_addEquiv {A B : Type*} [AddCommGroup 
 
 /-- The Galois module of an `ℓ`-power torsion sheaf of Stacks 021B is `ℓ`-power torsion. -/
 theorem exists_pow_smul_abelianEtaleStalkEquivalence_eq_zero (B : BigEtaleSite.{u})
-    (hK : B.Contains (Spec (.of F))) (sbar : GeometricPoint (Spec (.of F))) {ℓ : ℕ}
-    (G : Sheaf (SmallEtale.topology B (Spec (.of F)) hK) AddCommGrpCat.{max (u + 1) v})
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of F))) (sbar : GeometricPoint (AlgebraicGeometry.Spec (.of F))) {ℓ : ℕ}
+    (G : Sheaf (SmallEtale.topology B (AlgebraicGeometry.Spec (.of F)) hK) AddCommGrpCat.{max (u + 1) v})
     (hG : Stacks.Torsion.IsPrimePowerTorsion _ ℓ G)
     (x : ((abelianEtaleStalkEquivalence.{u, max (u + 1) v} B F hK sbar).functor.obj G).obj.obj.V) :
     ∃ k : ℕ, ℓ ^ k • x = 0 := by
@@ -363,19 +365,19 @@ theorem exists_pow_smul_abelianEtaleStalkEquivalence_eq_zero (B : BigEtaleSite.{
 
 /-- Changing the encoding of a discrete module preserves `ℓ`-power torsion. -/
 theorem exists_pow_smul_continuousGModuleEquiv_inverse_eq_zero {G : Type u} [Group G]
-    [TopologicalSpace G] {ℓ : ℕ} (Y : ContinuousGAddCommGrp.{u, max (u + 1) v} G)
+    [TopologicalSpace G] {ℓ : ℕ} (Y : CategoryTheory.ContinuousGAddCommGrp.{u, max (u + 1) v} G)
     (hY : ∀ y : Y.obj.obj.V, ∃ k : ℕ, ℓ ^ k • y = 0)
-    (x : ((continuousGModuleEquivContinuousGAddCommGrp.{u, max (u + 1) v} G).inverse.obj
+    (x : ((CategoryTheory.continuousGModuleEquivContinuousGAddCommGrp.{u, max (u + 1) v} G).inverse.obj
       Y).obj.obj.V) : ∃ k : ℕ, ℓ ^ k • x = 0 := by
-  let ψ := ((ContinuousGAddCommGrp.forget G).mapIso
-    ((continuousGModuleEquivContinuousGAddCommGrp.{u, max (u + 1) v} G).counitIso.app
+  let ψ := ((CategoryTheory.ContinuousGAddCommGrp.forget G).mapIso
+    ((CategoryTheory.continuousGModuleEquivContinuousGAddCommGrp.{u, max (u + 1) v} G).counitIso.app
       Y)).addCommGroupIsoToAddEquiv
   exact exists_pow_smul_eq_zero_of_addEquiv ψ x (hY _)
 
 /-- **An `ℓ`-power torsion abelian sheaf on the small étale site of a field corresponds to an
 `ℓ`-power torsion Galois module.** -/
 theorem exists_pow_smul_fieldEtaleSheafEquiv_eq_zero {ℓ : ℕ}
-    (G : Sheaf (Spec (.of F)).smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
+    (G : Sheaf (AlgebraicGeometry.Spec (.of F)).smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
     (hG : Stacks.Torsion.IsPrimePowerTorsion _ ℓ G)
     (x : ((fieldEtaleSheafEquiv.{v} F E).functor.obj G).obj.obj.V) :
     ∃ k : ℕ, ℓ ^ k • x = 0 :=
@@ -401,22 +403,22 @@ theorem isPrimePowerTorsion_fieldEtaleSheafEquiv_inverse {ℓ : ℕ}
 
 section Ext
 
-variable [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (Spec (.of F));
+variable [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (AlgebraicGeometry.Spec (.of F));
     HasExt.{max (u + 1) v}
-      (Sheaf (Spec (.of F)).smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
+      (Sheaf (AlgebraicGeometry.Spec (.of F)).smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
   [HasExt.{max (u + 1) v} (ContinuousGModule.{u, max (u + 1) v} Gal(E/F))]
 
 /-- **Étale cohomology of the spectrum of a field is Galois cohomology**, in the form of `Ext`
 out of the constant sheaf `ℤ`, respectively out of the trivial module `ℤ`, naturally in the
 sheaf. -/
 def fieldEtaleExtIso (n : ℕ) :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (Spec (.of F))
-    Abelian.extFunctorObj ((constantSheaf (Spec (.of F)).smallEtaleTopology
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (AlgebraicGeometry.Spec (.of F))
+    Abelian.extFunctorObj ((constantSheaf (AlgebraicGeometry.Spec (.of F)).smallEtaleTopology
         AddCommGrpCat.{max (u + 1) v}).obj (AddCommGrpCat.of (ULift.{max (u + 1) v} ℤ))) n ≅
       (fieldEtaleSheafEquiv.{v} F E).functor ⋙
         Abelian.extFunctorObj (Stacks.GroupCohomology.trivialGModule.{u, max (u + 1) v} Gal(E/F)
           (ULift.{max (u + 1) v} ℤ)) n :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (Spec (.of F))
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (AlgebraicGeometry.Spec (.of F))
   haveI : EnoughInjectives (ContinuousGModule.{u, max (u + 1) v} Gal(E/F)) :=
     continuousGModuleEnoughInjectives.{u, max (u + 1) v} _
   haveI : (fieldEtaleSheafEquiv.{v} F E).functor.Additive :=
@@ -433,17 +435,17 @@ end Ext
 cohomology** of the associated module, for any choice of `Ext` groups of étale sheaves. -/
 theorem subsingleton_sheafH_iff
     [HasExt.{max (u + 1) v} (ContinuousGModule.{u, max (u + 1) v} Gal(E/F))]
-    [h : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (Spec (.of F));
-      HasExt (Sheaf (Spec (.of F)).smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
-    (G : Sheaf (Spec (.of F)).smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) (n : ℕ) :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (Spec (.of F))
+    [h : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (AlgebraicGeometry.Spec (.of F));
+      HasExt (Sheaf (AlgebraicGeometry.Spec (.of F)).smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
+    (G : Sheaf (AlgebraicGeometry.Spec (.of F)).smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) (n : ℕ) :
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (AlgebraicGeometry.Spec (.of F))
     Subsingleton (Sheaf.H G n) ↔
       Subsingleton (Abelian.Ext (Stacks.GroupCohomology.trivialGModule.{u, max (u + 1) v}
         Gal(E/F) (ULift.{max (u + 1) v} ℤ)) ((fieldEtaleSheafEquiv.{v} F E).functor.obj G) n) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (Spec (.of F))
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (AlgebraicGeometry.Spec (.of F))
   by
   let h' : HasExt.{max (u + 1) v}
-      (Sheaf (Spec (.of F)).smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) :=
+      (Sheaf (AlgebraicGeometry.Spec (.of F)).smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) :=
     hasExt_of_enoughInjectives _
   exact ((@Abelian.Ext.chgUniv _ _ _ h h' _ _ n).trans
     ((fieldEtaleExtIso.{v} F E n).app G).addCommGroupIsoToAddEquiv.toEquiv).subsingleton_congr
@@ -453,3 +455,4 @@ end Assembly
 end AlgebraicGeometry
 
 end
+end Stacks

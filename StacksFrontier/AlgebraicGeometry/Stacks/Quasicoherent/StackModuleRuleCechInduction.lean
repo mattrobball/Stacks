@@ -39,9 +39,10 @@ affine scheme preserve `M`.
 * [Stacks Project, Tag 0132](https://stacks.math.columbia.edu/tag/0132)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u t
 
@@ -68,7 +69,7 @@ def HasCechSpectralSequence {𝒱 𝒵 𝒴 : AlgebraicStacks.{u, t} B S hS} (g 
       (D.higherDirectImage (cechNerveProjection B S hS g p ≫ h) q).obj
         ((stackModuleInverseImage B S hS τ (cechNerveProjection B S hS g p)).obj F))) ∧
     (∀ p q : ℤ, p < 0 ∨ q < 0 → IsZero ((E.page 1 le_rfl).X (p, q))) ∧
-    ∃ H : ℤ → StackModules B S hS τ 𝒴, SpectralSequence.AbutsTo E H ∧
+    ∃ H : ℤ → StackModules B S hS τ 𝒴, CategoryTheory.SpectralSequence.AbutsTo E H ∧
       ∀ n : ℕ, Nonempty (H (n : ℤ) ≅ (D.higherDirectImage h n).obj F)
 
 /-- Let `M` satisfy clauses (1) and (2) of Stacks 076Z and Stacks 0770, let `g : 𝒱 ⟶ 𝒵` be smooth
@@ -122,3 +123,4 @@ end StackModuleRule
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

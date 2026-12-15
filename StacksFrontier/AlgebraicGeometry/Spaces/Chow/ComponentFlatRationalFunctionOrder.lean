@@ -56,14 +56,16 @@ pushforward of cycles, neither of which is done here.
 * [Stacks Project, Tag 0EQQ](https://stacks.math.columbia.edu/tag/0EQQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -127,10 +129,10 @@ private theorem mem_nonZeroDivisors_of_isUnit_mk' {A : Type*} [CommRing A] {K : 
 
 section Reading
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hN : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (Z : PrimeDivisor B S hS X)
 
 /-- **The embedding of Stacks 0ENK as a fraction of the images of two global sections of a
@@ -146,7 +148,7 @@ then
 theorem PrimeDivisor.rationalFunctionsToGenericTotalFractionRing_eq_mk'_neighborhoodSections
     [IsLocalRing ↥(Z.genericHenselianLocalRing B S hS hX hdec)]
     (U : ElementaryEtaleNeighborhood B S hS X hX (Z.genericPoint B S hS X))
-    [IsAffine U.scheme.left.obj] [IsReduced U.scheme.left.obj] [IsLocallyNoetherian
+    [AlgebraicGeometry.IsAffine U.scheme.left.obj] [AlgebraicGeometry.IsReduced U.scheme.left.obj] [AlgebraicGeometry.IsLocallyNoetherian
         U.scheme.left.obj]
     (a : Γ(U.scheme.left.obj, ⊤)) (b : (Γ(U.scheme.left.obj, ⊤))⁰)
     (r : rationalFunctions B S hS hX)
@@ -175,7 +177,7 @@ vanishing of Stacks 0ENL. -/
 theorem PrimeDivisor.ord_eq_sub_natCast_ord_neighborhoodSections
     [IsLocalRing ↥(Z.genericHenselianLocalRing B S hS hX hdec)]
     (U : ElementaryEtaleNeighborhood B S hS X hX (Z.genericPoint B S hS X))
-    [IsAffine U.scheme.left.obj] [IsReduced U.scheme.left.obj] [IsLocallyNoetherian
+    [AlgebraicGeometry.IsAffine U.scheme.left.obj] [AlgebraicGeometry.IsReduced U.scheme.left.obj] [AlgebraicGeometry.IsLocallyNoetherian
         U.scheme.left.obj]
     (a : Γ(U.scheme.left.obj, ⊤)) (b : (Γ(U.scheme.left.obj, ⊤))⁰)
     (r : rationalFunctions B S hS hX)
@@ -215,10 +217,10 @@ end Reading
 
 section FlatReading
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
     (hYdec : IsDecentSpace B S hS Y)
-    (hYN : HasEtaleLocalProperty B S hS Y (fun W : Scheme.{u} => IsLocallyNoetherian W))
+    (hYN : HasEtaleLocalProperty B S hS Y (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian W))
     (hT : IsAlgebraicSpace B S hS T) (hintT : IsIntegralSpace B S hS T)
     (Z : PrimeDivisor B S hS Y)
 
@@ -281,11 +283,11 @@ end FlatReading
 
 section ComponentReading
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
     (hYdec : IsDecentSpace B S hS Y) {y : points B S hS Y}
-    (V : ElementaryEtaleNeighborhood B S hS Y hY y) [IsAffine V.scheme.left.obj]
-    [IsLocallyNoetherian V.scheme.left.obj]
+    (V : ElementaryEtaleNeighborhood B S hS Y hY y) [AlgebraicGeometry.IsAffine V.scheme.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian V.scheme.left.obj]
     (hT : IsAlgebraicSpace B S hS T) (hintT : IsIntegralSpace B S hS T)
 
 include hY hYdec in
@@ -315,15 +317,15 @@ theorem rationalFunctionsToGenericTotalFractionRing_rationalFunctionMap_eq_mk'_s
     (W : IntegralClosedSubspace B S hS Y)
     (hWcomp : subspacePointSet B S hS Y W.subspace ∈ irreducibleComponents (points B S hS Y))
     (hWN : HasEtaleLocalProperty B S hS W.subspace.toFunctor
-      (fun P : Scheme.{u} => IsLocallyNoetherian P))
+      (fun P : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian P))
     (Z' : PrimeDivisor B S hS W.subspace.toFunctor)
     (hgen : pointsMap B S hS W.subspace.toFunctor (W.subspace.ι ≫ f)
-        (_root_.AlgebraicGeometry.Space.genericPoint B S hS W.isClosedSubspace.1
+        (genericPoint B S hS W.isClosedSubspace.1
           W.isIntegralSpace) =
-      _root_.AlgebraicGeometry.Space.genericPoint B S hS hT hintT)
+      genericPoint B S hS hT hintT)
     (U : ElementaryEtaleNeighborhood B S hS W.subspace.toFunctor W.isClosedSubspace.1
       (Z'.genericPoint B S hS W.subspace.toFunctor))
-    (hUaff : IsAffine U.scheme.left.obj) (j : U.scheme ⟶ V.scheme)
+    (hUaff : AlgebraicGeometry.IsAffine U.scheme.left.obj) (j : U.scheme ⟶ V.scheme)
     (hsq : yoneda.map j ≫ V.toSpace = U.toSpace ≫ W.subspace.ι)
     (ht : Z'.neighborhoodSectionsToGenericHenselianLocalRing B S hS W.isClosedSubspace.1
         W.isIntegralSpace.isDecentSpace U
@@ -525,3 +527,4 @@ end Components
 end AlgebraicGeometry.Space
 
 end
+end Stacks

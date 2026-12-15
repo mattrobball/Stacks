@@ -47,7 +47,8 @@ the covering by the identity.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u v w uC vC uD vD uA vA
 
@@ -96,7 +97,7 @@ private lemma modelsIso_of_commonPoint
   let r {Z : C} (k : W ⟶ Z) {P : A} (e : F.over Z ≅ (constantSheaf (J.over Z) A).obj P) :=
     q.sheafFiber.mapIso ((F.pushforwardOverMapIso k).symm ≪≫ (J.overMapPullback A k).mapIso e ≪≫
       overMapPullbackConstantIso J A k _) ≪≫
-        GrothendieckTopology.Point.constantFiberIso (J.over W) A q _
+        CategoryTheory.GrothendieckTopology.Point.constantFiberIso (J.over W) A q _
   exact ⟨(r g eU).symm ≪≫ r h eV⟩
 
 private lemma sections_subsingleton_of_isEmpty
@@ -275,3 +276,4 @@ public theorem exists_etaleCover_constant
       fun _ => ⟨(X.smallEtaleTopology.overPullback (ModuleCat.{v} Λ) T).mapIso e⟩⟩
 
 end AlgebraicGeometry
+end Stacks

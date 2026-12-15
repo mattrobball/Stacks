@@ -40,13 +40,15 @@ presheaves.
 * [Stacks Project, Tag 04M3](https://stacks.math.columbia.edu/tag/04M3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The small étale ringed site of an étale scheme chart `X → Y` of an
 algebraic space is the localization of the ringed small étale site of `Y` at that chart: the
@@ -54,7 +56,7 @@ localization equivalence of Tag 04M0 matches the two structure presheaves, natur
 chart. -/
 @[stacks 04M1]
 theorem smallEtaleRingedEquivalenceOverChart
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_hY : IsAlgebraicSpace B S hS Y)
     (X : SmallEtale B S hS Y) :
     ∃ e : SmallEtale B S hS (yoneda.obj ((SmallEtale.toOver B S hS Y).obj X)) ≌ Over X,
@@ -67,16 +69,16 @@ theorem smallEtaleRingedEquivalenceOverChart
   obtain ⟨e, htop, htover, _hchart⟩ := smallEtaleEquivalenceOverChart B S hS Y _hY X
   refine ⟨e, htop, htover, ?_⟩
   change (((e.functor ⋙ Over.forget X ⋙ SmallEtale.toOver B S hS Y) ⋙
-      BigFppfOver.toScheme B S hS).op ⋙ Scheme.Γ) =
+      BigFppfOver.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ) =
     ((SmallEtale.toOver B S hS (yoneda.obj ((SmallEtale.toOver B S hS Y).obj X)) ⋙
-      BigFppfOver.toScheme B S hS).op ⋙ Scheme.Γ)
-  exact congrArg (fun F ↦ F.op ⋙ Scheme.Γ)
+      BigFppfOver.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ)
+  exact congrArg (fun F ↦ F.op ⋙ AlgebraicGeometry.Scheme.Γ)
     (congrArg (fun F ↦ F ⋙ BigFppfOver.toScheme B S hS) htover)
 
 /-- The inclusion of the affine charts of an algebraic space is cover dense for the small
 étale topology. -/
 private theorem isCoverDense_affineEtale_inclusion
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F) :
     (AffineEtale.inclusion B S hS F).IsCoverDense (SmallEtale.topology B S hS F) :=
   have := (AffineEtale.inclusion_isSpecialCocontinuous B S hS F hF).2
@@ -86,7 +88,7 @@ private theorem isCoverDense_affineEtale_inclusion
 /-- The affine étale topology of an algebraic space is the topology induced on the affine
 charts by the small étale topology; this is the topological half of Tag 04JS. -/
 theorem AffineEtale.topology_eq_inducedTopology
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F) :
     AffineEtale.topology B S hS F =
       (AffineEtale.inclusion B S hS F).inducedTopology (SmallEtale.topology B S hS F) := by
@@ -101,7 +103,7 @@ space is the localization of the affine étale site of `Y` at that chart, by an 
 preserving both the topology and the underlying objects of the big fppf site. -/
 @[stacks 04M2]
 theorem affineEtaleEquivalenceOverChart
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_hY : IsAlgebraicSpace B S hS Y)
     (X : AffineEtale B S hS Y) :
     ∃ e : AffineEtale B S hS (yoneda.obj ((AffineEtale.toOver B S hS Y).obj X)) ≌ Over X,
@@ -116,7 +118,7 @@ theorem affineEtaleEquivalenceOverChart
       (SmallEtale B S hS (yoneda.obj ((SmallEtale.toOver B S hS Y).obj Xs))) :=
     IsAffineChart B S hS (yoneda.obj ((SmallEtale.toOver B S hS Y).obj Xs))
   let Ptgt : ObjectProperty (SmallEtale B S hS Y) := IsAffineChart B S hS Y
-  let Q := Ptgt.overLeft Xs
+  let Q := (CategoryTheory.ObjectProperty.overLeft Ptgt Xs)
   have hProperty : Q.inverseImage eSmall.functor = Psrc := by
     funext A
     apply propext
@@ -129,16 +131,16 @@ theorem affineEtaleEquivalenceOverChart
             ((SmallEtale.toOver B S hS
               (yoneda.obj ((SmallEtale.toOver B S hS Y).obj Xs))).obj A) := by
       simpa using hScheme
-    change IsAffine ((BigFppfOver.toScheme B S hS).obj
+    change AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS Y).obj (eSmall.functor.obj A).left)) ↔
-      IsAffine ((BigFppfOver.toScheme B S hS).obj
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS
           (yoneda.obj ((SmallEtale.toOver B S hS Y).obj Xs))).obj A))
     rw [hScheme']
   have : Q.IsClosedUnderIsomorphisms := by
     constructor
     intro Z W i hZ
-    dsimp [Q, ObjectProperty.overLeft, Ptgt, IsAffineChart] at hZ ⊢
+    dsimp [Q, CategoryTheory.ObjectProperty.overLeft, Ptgt, IsAffineChart] at hZ ⊢
     have hi : IsIso i.hom.left := by
       change IsIso ((Over.forget Xs).map i.hom)
       infer_instance
@@ -146,9 +148,9 @@ theorem affineEtaleEquivalenceOverChart
     have : IsIso f := by
       dsimp [f]
       infer_instance
-    exact (IsAffine.iff_of_isIso ((BigFppfOver.toScheme B S hS).map f)).mp hZ
+    exact (AlgebraicGeometry.IsAffine.iff_of_isIso ((BigFppfOver.toScheme B S hS).map f)).mp hZ
   let eRest := eSmall.congrFullSubcategory hProperty
-  let eAffine := eRest.trans (ObjectProperty.overLeftEquivalence Ptgt X)
+  let eAffine := eRest.trans (CategoryTheory.ObjectProperty.overLeftEquivalence Ptgt X)
   have hSmallTopology' :
       eSmall.functor.inducedTopology ((SmallEtale.topology B S hS Y).over Xs) =
         SmallEtale.topology B S hS (yoneda.obj ((AffineEtale.toOver B S hS Y).obj X)) := by
@@ -218,7 +220,7 @@ algebraic space is the localization of the ringed affine étale site of `Y` at t
 equivalence of Tag 04M2 matches the two structure presheaves, naturally under restriction. -/
 @[stacks 04M3]
 theorem affineEtaleRingedEquivalenceOverChart
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_hY : IsAlgebraicSpace B S hS Y)
     (X : AffineEtale B S hS Y) :
     ∃ e : AffineEtale B S hS (yoneda.obj ((AffineEtale.toOver B S hS Y).obj X)) ≌ Over X,
@@ -235,7 +237,7 @@ theorem affineEtaleRingedEquivalenceOverChart
   obtain ⟨e, htop, hfun⟩ := affineEtaleEquivalenceOverChart B S hS Y _hY X
   refine ⟨e, htop, hfun, ?_⟩
   have hstruct :=
-    congrArg (fun F ↦ F.op ⋙ (BigFppfOver.toScheme B S hS).op ⋙ Scheme.Γ) hfun
+    congrArg (fun F ↦ F.op ⋙ (BigFppfOver.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ) hfun
   refine CategoryTheory.Functor.ext (fun U ↦ ?_) (fun U V f ↦ ?_)
   · simpa [structurePresheaf, AffineEtale.toOver, AffineEtale.inclusion] using
       congrArg (fun F ↦ F.obj U) hstruct
@@ -245,3 +247,4 @@ theorem affineEtaleRingedEquivalenceOverChart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

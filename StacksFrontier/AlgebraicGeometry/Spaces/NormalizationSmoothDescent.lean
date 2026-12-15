@@ -46,15 +46,17 @@ universal property.
 * [Stacks Project, Tag 0GMJ](https://stacks.math.columbia.edu/tag/0GMJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Normality of algebraic spaces descends along flat surjective morphisms.** Every étale
 chart `V ⟶ Y` of the target is covered, by Stacks 02X1, by an étale chart `U ⟶ X` of the source
@@ -69,9 +71,9 @@ theorem isNormal_of_isFlat_of_isSurjective {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤
   refine (isNormal_iff_forall_etale B S hS Y hY).mpr fun V b hb => ?_
   obtain ⟨U, a, h, haE, hcomm, -, hhsurj⟩ :=
     exists_etale_chart_square_over B S hS hX hY f V b hb
-  have : Surjective (T.map h) := hhsurj hsurj
-  have : Flat (T.map h) := hflat U V a b h haE hb hcomm
-  have : _root_.AlgebraicGeometry.IsNormal (T.obj U) := hXall U a haE
+  have : AlgebraicGeometry.Surjective (T.map h) := hhsurj hsurj
+  have : AlgebraicGeometry.Flat (T.map h) := hflat U V a b h haE hb hcomm
+  have : AlgebraicGeometry.IsNormal (T.obj U) := hXall U a haE
   exact isNormal_of_flat_surjective (T.map h)
 
 /-- **Points of codimension zero lift along flat surjective morphisms of algebraic spaces.** A
@@ -94,7 +96,7 @@ theorem exists_localRingDimension_eq_zero_of_isFlat_of_isSurjective
       (hv ▸ chartPoint_pointsToScheme B S hS V b v)
   obtain ⟨U, a, h, haE, hcomm, -, hhsurj⟩ :=
     exists_etale_chart_square_over B S hS hX hY f V b hbE
-  have : Surjective (T.map h) := hhsurj hsurj
+  have : AlgebraicGeometry.Surjective (T.map h) := hhsurj hsurj
   obtain ⟨u, hu⟩ := (T.map h).surjective (pointsToScheme B S hS V v)
   let η : genericPoints (T.obj U) :=
     genericPoints.ofComponent
@@ -217,3 +219,4 @@ end NormalizationData
 end AlgebraicGeometry.Space
 
 end
+end Stacks

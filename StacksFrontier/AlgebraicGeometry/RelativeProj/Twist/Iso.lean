@@ -101,8 +101,8 @@ end Stacks.SheafOfModulesIso
 
 namespace Stacks.ProjTwistComparison
 
-open AlgebraicGeometry TopologicalSpace Opposite HomogeneousIdeal
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.AlgebraicGeometry TopologicalSpace Opposite HomogeneousIdeal
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 variable {A B : Type u} {σ τ : Type u}
   [CommRing A] [CommRing B] [SetLike σ A] [AddSubgroupClass σ A]
@@ -127,14 +127,14 @@ theorem isIso_twistMap_of_bijective
     rw [ConcreteCategory.isIso_iff_bijective]
     exact h V
   have hcounit : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictAdjunction
-      (AlgebraicGeometry.Proj.map φ hφ)).counit.app (twistingSheaf ℬ n)) :=
+      (AlgebraicGeometry.Proj.map φ hφ)).counit.app (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ℬ n)) :=
     NatIso.isIso_app_of_isIso _ _
   have hrestrict : IsIso (((AlgebraicGeometry.Scheme.Modules.restrictAdjunction
       (AlgebraicGeometry.Proj.map φ hφ)).homEquiv _ _).symm (pushforwardTwistMap φ hφ n)) := by
     have hcomp : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor
           (AlgebraicGeometry.Proj.map φ hφ)).map (pushforwardTwistMap φ hφ n) ≫
         (AlgebraicGeometry.Scheme.Modules.restrictAdjunction
-          (AlgebraicGeometry.Proj.map φ hφ)).counit.app (twistingSheaf ℬ n)) := inferInstance
+          (AlgebraicGeometry.Proj.map φ hφ)).counit.app (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ℬ n)) := inferInstance
     exact (Adjunction.homEquiv_counit
       (adj := AlgebraicGeometry.Scheme.Modules.restrictAdjunction
         (AlgebraicGeometry.Proj.map φ hφ))

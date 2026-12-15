@@ -90,22 +90,22 @@ variable {A : Type u} [CommRing A] {M : Type u} [AddCommGroup M] [Module A M]
 /-- The chart identification `(Sym_A M)_{(ι s)} ≅ Sym_A(K)` of
 `SymmetricAlgebra.splitAwayEquiv`, read as an isomorphism of `CommRingCat`. -/
 def splitChartRingIso :
-    CommRingCat.of (Away (grading A M) (ι A M s)) ≅ symRing A (LinearMap.ker p) where
-  hom := CommRingCat.ofHom (splitAwayEquiv p s hps).toRingHom
-  inv := CommRingCat.ofHom (splitAwayEquiv p s hps).symm.toRingHom
+    CommRingCat.of (Away (Stacks.SymmetricAlgebra.grading A M) (ι A M s)) ≅ symRing A (LinearMap.ker p) where
+  hom := CommRingCat.ofHom (Stacks.SymmetricAlgebra.splitAwayEquiv p s hps).toRingHom
+  inv := CommRingCat.ofHom (Stacks.SymmetricAlgebra.splitAwayEquiv p s hps).symm.toRingHom
   hom_inv_id := CommRingCat.hom_ext (RingHom.ext fun x =>
-    (splitAwayEquiv p s hps).symm_apply_apply x)
+    (Stacks.SymmetricAlgebra.splitAwayEquiv p s hps).symm_apply_apply x)
   inv_hom_id := CommRingCat.hom_ext (RingHom.ext fun x =>
-    (splitAwayEquiv p s hps).apply_symm_apply x)
+    (Stacks.SymmetricAlgebra.splitAwayEquiv p s hps).apply_symm_apply x)
 
 /-! ### The chart as an open immersion into `Proj` -/
 
 /-- **The standard chart of `𝐏(M) = Proj(Sym_A M)` at the split degree-one element `s`.** It is
 the affine bundle `𝐀(K) = Spec (Sym_A K)` on `K = ker p`, embedded as the standard open
 `D₊(ι s)`. -/
-def splitChartMap : Spec (symRing A (LinearMap.ker p)) ⟶ Proj (grading A M) :=
+def splitChartMap : Spec (symRing A (LinearMap.ker p)) ⟶ AlgebraicGeometry.Proj (Stacks.SymmetricAlgebra.grading A M) :=
   Spec.map (splitChartRingIso p s hps).hom ≫
-    Proj.awayι (grading A M) (ι A M s) (ι_mem_grading_one s) Nat.one_pos
+    Proj.awayι (Stacks.SymmetricAlgebra.grading A M) (ι A M s) (Stacks.SymmetricAlgebra.ι_mem_grading_one s) Nat.one_pos
 
 /-- The chart is an open immersion: `AlgebraicGeometry.Proj.awayι` is one, and the chart
 identification is an isomorphism. -/
@@ -115,43 +115,43 @@ instance isOpenImmersion_splitChartMap : IsOpenImmersion (splitChartMap p s hps)
 
 /-- **The chart covers exactly `D₊(ι s)`.** -/
 theorem opensRange_splitChartMap :
-    (splitChartMap p s hps).opensRange = Proj.basicOpen (grading A M) (ι A M s) :=
+    (splitChartMap p s hps).opensRange = Proj.basicOpen (Stacks.SymmetricAlgebra.grading A M) (ι A M s) :=
   (Scheme.Hom.opensRange_comp_of_isIso _ _).trans
-    (Proj.opensRange_awayι (grading A M) (ι A M s) (ι_mem_grading_one s) Nat.one_pos)
+    (Proj.opensRange_awayι (Stacks.SymmetricAlgebra.grading A M) (ι A M s) (Stacks.SymmetricAlgebra.ι_mem_grading_one s) Nat.one_pos)
 
 /-- **The chart lies over the base**: composing with `AlgebraicGeometry.Proj.toSpecZero` is the
 spectrum of a ring map out of the degree-zero part. -/
 theorem splitChartMap_comp_toSpecZero :
-    splitChartMap p s hps ≫ Proj.toSpecZero (grading A M) =
+    splitChartMap p s hps ≫ Proj.toSpecZero (Stacks.SymmetricAlgebra.grading A M) =
       Spec.map (CommRingCat.ofHom
-          (fromZeroRingHom (grading A M) (Submonoid.powers (ι A M s))) ≫
+          (fromZeroRingHom (Stacks.SymmetricAlgebra.grading A M) (Submonoid.powers (ι A M s))) ≫
         (splitChartRingIso p s hps).hom) := by
   rw [splitChartMap, Category.assoc,
-    Proj.awayι_toSpecZero (grading A M) (ι A M s) (ι_mem_grading_one s) Nat.one_pos,
+    Proj.awayι_toSpecZero (Stacks.SymmetricAlgebra.grading A M) (ι A M s) (Stacks.SymmetricAlgebra.ι_mem_grading_one s) Nat.one_pos,
     ← Spec.map_comp]
 
 /-! ### Factoring a morphism that lands in the chart -/
 
 /-- **A morphism into `Proj(Sym_A M)` landing in `D₊(ι s)` is a morphism into the affine bundle**
 `Spec (Sym_A K)`: its factorization through the chart. -/
-def liftSplitChart {Y : Scheme.{u}} (g : Y ⟶ Proj (grading A M))
-    (hg : g ⁻¹ᵁ Proj.basicOpen (grading A M) (ι A M s) = ⊤) :
+def liftSplitChart {Y : Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Proj (Stacks.SymmetricAlgebra.grading A M))
+    (hg : g ⁻¹ᵁ Proj.basicOpen (Stacks.SymmetricAlgebra.grading A M) (ι A M s) = ⊤) :
     Y ⟶ Spec (symRing A (LinearMap.ker p)) :=
   IsOpenImmersion.lift (f := splitChartMap p s hps) (g := g) (by
     rintro _ ⟨y, rfl⟩
-    have hy : y ∈ g ⁻¹ᵁ Proj.basicOpen (grading A M) (ι A M s) := by rw [hg]; trivial
+    have hy : y ∈ g ⁻¹ᵁ Proj.basicOpen (Stacks.SymmetricAlgebra.grading A M) (ι A M s) := by rw [hg]; trivial
     exact (opensRange_splitChartMap p s hps).ge hy)
 
 /-- `Stacks.ProjectiveBundleConormal.liftSplitChart` followed by the chart is the given
 morphism. -/
-@[simp] theorem liftSplitChart_comp_splitChartMap {Y : Scheme.{u}} (g : Y ⟶ Proj (grading A M))
-    (hg : g ⁻¹ᵁ Proj.basicOpen (grading A M) (ι A M s) = ⊤) :
+@[simp] theorem liftSplitChart_comp_splitChartMap {Y : Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Proj (Stacks.SymmetricAlgebra.grading A M))
+    (hg : g ⁻¹ᵁ Proj.basicOpen (Stacks.SymmetricAlgebra.grading A M) (ι A M s) = ⊤) :
     liftSplitChart p s hps g hg ≫ splitChartMap p s hps = g :=
   IsOpenImmersion.lift_fac _ _ _
 
 /-- **The factorization is the only one**, the chart being an open immersion. -/
-theorem liftSplitChart_unique {Y : Scheme.{u}} (g : Y ⟶ Proj (grading A M))
-    (hg : g ⁻¹ᵁ Proj.basicOpen (grading A M) (ι A M s) = ⊤)
+theorem liftSplitChart_unique {Y : Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Proj (Stacks.SymmetricAlgebra.grading A M))
+    (hg : g ⁻¹ᵁ Proj.basicOpen (Stacks.SymmetricAlgebra.grading A M) (ι A M s) = ⊤)
     (l : Y ⟶ Spec (symRing A (LinearMap.ker p)))
     (hl : l ≫ splitChartMap p s hps = g) :
     l = liftSplitChart p s hps g hg :=
@@ -171,23 +171,23 @@ theorem eq_of_comp_splitChartMap_eq {Y : Scheme.{u}}
 /-- **The `A`-point of the chart at which every affine coordinate vanishes**, as a ring map
 `(Sym_A M)_{(ι s)} ⟶ A`: the chart identification followed by the augmentation of `Sym_A(K)`.
 Its spectrum is the zero section of the affine bundle, read in the chart. -/
-def splitChartOrigin : CommRingCat.of (Away (grading A M) (ι A M s)) ⟶ CommRingCat.of A :=
+def splitChartOrigin : CommRingCat.of (Away (Stacks.SymmetricAlgebra.grading A M) (ι A M s)) ⟶ CommRingCat.of A :=
   (splitChartRingIso p s hps).hom ≫ augRingHom A (LinearMap.ker p)
 
 /-- **The normalisation of the origin**: it sends the class of `a / (ι s)^n`, for `a` homogeneous
 of degree `n`, to `SymmetricAlgebra.lift p a`. -/
-theorem splitChartOrigin_mk (n : ℕ) (a : SymmetricAlgebra A M) (ha : a ∈ grading A M (n • 1)) :
+theorem splitChartOrigin_mk (n : ℕ) (a : SymmetricAlgebra A M) (ha : a ∈ Stacks.SymmetricAlgebra.grading A M (n • 1)) :
     (splitChartOrigin p s hps).hom
-        (Away.mk (grading A M) (ι_mem_grading_one s) n a ha) =
+        (Away.mk (Stacks.SymmetricAlgebra.grading A M) (Stacks.SymmetricAlgebra.ι_mem_grading_one s) n a ha) =
       SymmetricAlgebra.lift p a :=
-  algebraMapInv_comp_splitAwayEquiv p s hps n a ha
+  Stacks.SymmetricAlgebra.algebraMapInv_comp_splitAwayEquiv p s hps n a ha
 
 /-- **Every affine coordinate of the chart vanishes at the origin**: the class `ι k / ι s`, for
 `k ∈ K`, goes to `0`. -/
 theorem splitChartOrigin_mk_ι (k : LinearMap.ker p) :
     (splitChartOrigin p s hps).hom
-        (Away.mk (grading A M) (ι_mem_grading_one s) 1 (ι A M (k : M))
-          (ι_mem_grading_smul _)) = 0 := by
+        (Away.mk (Stacks.SymmetricAlgebra.grading A M) (Stacks.SymmetricAlgebra.ι_mem_grading_one s) 1 (ι A M (k : M))
+          (Stacks.SymmetricAlgebra.ι_mem_grading_smul _)) = 0 := by
   rw [splitChartOrigin_mk, SymmetricAlgebra.lift_ι_apply]
   exact k.property
 
@@ -197,7 +197,7 @@ open `D₊(ι s)`. -/
 theorem zeroSection_comp_splitChartMap :
     zeroSection A (LinearMap.ker p) ≫ splitChartMap p s hps =
       Spec.map (splitChartOrigin p s hps) ≫
-        Proj.awayι (grading A M) (ι A M s) (ι_mem_grading_one s) Nat.one_pos := by
+        Proj.awayι (Stacks.SymmetricAlgebra.grading A M) (ι A M s) (Stacks.SymmetricAlgebra.ι_mem_grading_one s) Nat.one_pos := by
   rw [splitChartMap, splitChartOrigin, Spec.map_comp, Category.assoc]
 
 end Stacks.ProjectiveBundleConormal

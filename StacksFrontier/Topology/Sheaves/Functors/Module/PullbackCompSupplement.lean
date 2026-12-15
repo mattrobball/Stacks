@@ -11,6 +11,7 @@ import all StacksFrontier.Topology.Sheaves.Functors.Module.PullbackComp
 Further declarations supplementing the module above, kept in their own module.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace Functor
@@ -53,3 +54,4 @@ end RingedSpaceModuleAdjunction
 
 end
 
+end Stacks

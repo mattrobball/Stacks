@@ -104,15 +104,17 @@ sites `(X_étale, 𝒪) ⟶ (X_Zar, 𝒪_X)` of Stacks 070R; using it rather tha
   differentials of a morphism of schemes and its universal property.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) {X Y : Scheme.{u}} (hX : B.Contains X) (f : X ⟶ Y)
+variable (B : BigEtaleSite.{u}) {X Y : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (f : X ⟶ Y)
 
 /-- `(Ω_{X/Y})^a`, the sheaf of modules on the small étale site of `X` associated to the
 quasi-coherent module `Ω_{X/Y}` of relative differentials by the associated-module functor of
@@ -207,7 +209,7 @@ of `D` exactly when the morphism is the comparison map. -/
 private theorem postcomp_adjunct_eq_iff
     (hD : ∀ (W : Y.Opens) (b : Γ(Y, W)), D.d (pullbackSection B hX f W b) = 0)
     (g : associatedRelativeDifferentials B hX f ⟶ F) :
-    (f.universalRelativeDerivation).postcomp
+    ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f)).postcomp
         ((((associatedModuleAdjunction B X hX).homEquiv
           (Scheme.Hom.relativeDifferentials f) F) g)).val =
       zariskiRestriction B hX f D hD ↔ g = differentialsComparison B hX f D hD := by
@@ -224,7 +226,7 @@ The adjunct `c' : Ω_{X/Y} ⟶ ε_* 𝓕` of the comparison map carries the univ
   the small Zariski site"]
 public theorem differentialsComparison_adjunct
     (hD : ∀ (W : Y.Opens) (b : Γ(Y, W)), D.d (pullbackSection B hX f W b) = 0) :
-    (f.universalRelativeDerivation).postcomp
+    ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f)).postcomp
         ((((associatedModuleAdjunction B X hX).homEquiv
           (Scheme.Hom.relativeDifferentials f) F)
             (differentialsComparison B hX f D hD))).val =
@@ -239,7 +241,7 @@ restriction of `D`. -/
 public theorem eq_differentialsComparison
     (hD : ∀ (W : Y.Opens) (b : Γ(Y, W)), D.d (pullbackSection B hX f W b) = 0)
     (g : associatedRelativeDifferentials B hX f ⟶ F)
-    (hg : (f.universalRelativeDerivation).postcomp
+    (hg : ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f)).postcomp
         ((((associatedModuleAdjunction B X hX).homEquiv
           (Scheme.Hom.relativeDifferentials f) F) g)).val =
       zariskiRestriction B hX f D hD) :
@@ -283,7 +285,7 @@ public theorem differentialsComparison_postcomp
     (postcomp_pullbackSection_eq_zero B hX f D hD α) _ ?_).symm
   refine Eq.trans (congrArg
     (fun g : Scheme.Hom.relativeDifferentials f ⟶ (restrictModule B X hX).obj G =>
-      (f.universalRelativeDerivation).postcomp g.val)
+      ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f)).postcomp g.val)
     ((associatedModuleAdjunction B X hX).homEquiv_naturality_right
       (differentialsComparison B hX f D hD) α)) ?_
   refine Eq.trans (SheafOfModules.postcomp_comp_val _ _ _).symm ?_
@@ -296,3 +298,4 @@ end Naturality
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

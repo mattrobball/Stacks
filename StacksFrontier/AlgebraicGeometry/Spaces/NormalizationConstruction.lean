@@ -73,9 +73,10 @@ carries `@[stacks 07U4]`.
 * [Stacks Project, Tag 035Q](https://stacks.math.columbia.edu/tag/035Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -111,7 +112,7 @@ is the one with two identities down its verticals.
 This is an *unconditional* instance of `AlgebraicGeometry.Space.NormalizationData`, so the
 results proved for arbitrary normalization data are not vacuous. -/
 def ofIsNormal (X : BigFppfOver B S hS)
-    [_root_.AlgebraicGeometry.IsNormal ((BigFppfOver.toScheme B S hS).obj X)]
+    [IsNormal ((BigFppfOver.toScheme B S hS).obj X)]
     (hX : ∀ V : ((BigFppfOver.toScheme B S hS).obj X).Opens,
       IsCompact (V : Set ((BigFppfOver.toScheme B S hS).obj X)) →
         (irreducibleComponents V).Finite) :
@@ -128,7 +129,7 @@ def ofIsNormal (X : BigFppfOver B S hS)
     have hsmooth : Smooth ((BigFppfOver.toScheme B S hS).map φ) := inferInstance
     have hU := finite_irreducibleComponents_of_smooth
       ((BigFppfOver.toScheme B S hS).map φ) hX
-    have hUnormal : _root_.AlgebraicGeometry.IsNormal
+    have hUnormal : IsNormal
         ((BigFppfOver.toScheme B S hS).obj U) :=
       isNormal_of_etale ((BigFppfOver.toScheme B S hS).map φ)
     have hiso : IsIso (Scheme.normalization ((BigFppfOver.toScheme B S hS).obj U) hU) :=
@@ -193,3 +194,4 @@ end NormalizationData
 end AlgebraicGeometry.Space
 
 end
+end Stacks

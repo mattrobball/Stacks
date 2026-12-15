@@ -38,13 +38,15 @@ exactness results for Serre functors.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory.Limits
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe u v w
 
-variable (k : Type u) [Field k] {C : Type v} [Category.{w} C] [Preadditive C] [Linear k C]
+variable (k : Type u) [Field k] {C : Type v} [CategoryTheory.Category.{w} C] [CategoryTheory.Preadditive C] [CategoryTheory.Linear k C]
 
 /-- The trace functional of a Serre equivalence at `X`: the Serre pairing of the identity
 of `X`, viewed as a linear functional on `X ⟶ S X`. -/
@@ -57,7 +59,7 @@ lemma serreTrace_comp (S : SerreEquivalence k (C := C)) {X Y : C} (f : X ⟶ Y)
     (g : Y ⟶ S.equivalence.functor.obj X) :
     serreTrace k S X (f ≫ g) = S.pairing X Y f g := by
   have h := congrArg (fun ψ => ψ g) (S.pairing_naturality_right (𝟙 X) f)
-  simpa [serreTrace, LinearMap.dualMap_apply, Linear.leftComp_apply] using h.symm
+  simpa [serreTrace, LinearMap.dualMap_apply, CategoryTheory.Linear.leftComp_apply] using h.symm
 
 /-- Cyclic invariance of the Serre trace. -/
 lemma serreTrace_cyclic (S : SerreEquivalence k (C := C)) {X Y : C} (f : X ⟶ Y)
@@ -66,7 +68,7 @@ lemma serreTrace_cyclic (S : SerreEquivalence k (C := C)) {X Y : C} (f : X ⟶ Y
       serreTrace k S X (f ≫ g) := by
   rw [serreTrace_comp k S f g]
   have h := congrArg (fun ψ => ψ g) (S.pairing_naturality_left f (𝟙 Y))
-  simpa [serreTrace, LinearMap.dualMap_apply, Linear.rightComp_apply] using h.symm
+  simpa [serreTrace, LinearMap.dualMap_apply, CategoryTheory.Linear.rightComp_apply] using h.symm
 
 /-- Two morphisms into a Serre image agree as soon as all their Serre pairings agree. -/
 lemma serrePairing_hom_ext (S : SerreEquivalence k (C := C))
@@ -79,3 +81,4 @@ lemma serrePairing_hom_ext (S : SerreEquivalence k (C := C))
   simp only [map_sub, h a, sub_self]
 
 end CategoryTheory
+end Stacks

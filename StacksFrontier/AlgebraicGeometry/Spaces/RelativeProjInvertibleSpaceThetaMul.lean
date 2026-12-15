@@ -56,9 +56,10 @@ unital; and three multiplicative factors give the pointwise hypothesis.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 universe u m
@@ -67,6 +68,7 @@ attribute [local instance 5000] AlgebraicGeometry.Space.SmallEtale.instHasSheafi
   AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
@@ -135,9 +137,9 @@ end Abstract
 
 section CompTransport
 
-open RelativeProjSituation.InvertibleTwistingRestriction (modulePullbackCompTransportIso)
+open _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction (modulePullbackCompTransportIso)
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A Y Z P : AlgebraicSpaces B S hS} (a : A ⟶ Y) (b : Y ⟶ P) (a' : A ⟶ Z) (b' : Z ⟶ P)
   (h : a ≫ b = a' ≫ b')
 
@@ -262,7 +264,7 @@ end CompTransport
 
 section Represented
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {V U : BigFppfOver B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {V U : BigFppfOver B S hS}
   (g : V ⟶ U)
 
 /-- `AlgebraicGeometry.Space.modulePullbackRepresentedQuasicoherentIso_hom_mul`, reassociated. -/
@@ -302,7 +304,7 @@ section Target
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf (laurent unitalHom_mulSheaf_comp
   oneHom_comp_app_zero)
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X U : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X U : AlgebraicSpaces B S hS}
   (L : SheafOfModules.{u}
     (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O))
   [hL : Stacks.SheafOfModules.IsInvertible (smallEtaleRingedTopos B S hS X).O.obj
@@ -354,7 +356,7 @@ quasi-coherent modules on `T` carrying the multiplication of the Zariski reading
 morphism attached to `m_Q` (Stacks 03DX (2)). -/
 theorem zariskiReadingQuasicoherentIso_trans_hom_mul {T : BigFppfOver B S hS}
     (G : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS (yonedaSpace B S hS T)))
-    (hG : ∀ n, (G.piece n).IsQuasicoherentOnSite)
+    (hG : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (G.piece n)))
     {Q : ℤ → (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B S hS).obj T).ringCatSheaf).FullSubcategory}
     (φ : ∀ n, zariskiReadingQcoh T (G.piece n) (hG n) ≅ Q n)
@@ -817,3 +819,4 @@ end RelativeProjSituation.InvertibleTwistingRestriction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

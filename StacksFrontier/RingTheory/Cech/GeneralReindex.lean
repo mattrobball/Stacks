@@ -74,10 +74,11 @@ the action the sign is written with, and it is only definitionally the one insta
 * [Stacks Project, Tag 0A6R](https://stacks.math.columbia.edu/tag/0A6R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
-open ExtendedAlternatingCech (Idx)
+open _root_.Stacks.ExtendedAlternatingCech (Idx)
 
 namespace Cech
 
@@ -614,7 +615,7 @@ theorem cechι_locLift {U : Finset (Fin r)} {V V' : Finset (Fin s)} (hU : U ⊆ 
 index set `V` for `g` is the component of the source at the image `α(V)`, carried over by the
 localization lift and weighted by the inversion sign — unless `α` fails to be injective on `V`,
 in which case the image has fewer than `p` elements and the component is zero. -/
-def genTerm (p : ℕ) : cechTerm f M p →ₗ[R] cechTerm g M p :=
+def genTerm (p : ℕ) : Root.Cech.cechTerm f M p →ₗ[R] Root.Cech.cechTerm g M p :=
   (DirectSum.linearEquivFunOnFintype R _ _).symm.toLinearMap.comp
     (LinearMap.pi fun V : Idx s p =>
       if h : (V.val.image α).card = p then
@@ -623,7 +624,7 @@ def genTerm (p : ℕ) : cechTerm f M p →ₗ[R] cechTerm g M p :=
       else 0)
 
 /-- The components of the comparison map. -/
-@[simp] theorem genTerm_apply (p : ℕ) (x : cechTerm f M p) (V : Idx s p) :
+@[simp] theorem genTerm_apply (p : ℕ) (x : Root.Cech.cechTerm f M p) (V : Idx s p) :
     genTerm f g α hα M p x V =
       if h : (V.val.image α).card = p then
         invSign α V.val •
@@ -644,7 +645,7 @@ theorem genTerm_congr_proof (hα' : ∀ j : Fin s, ∃ n : ℕ, f (α j) ∣ g j
 /-- The summand of the Čech differential of the comparison map belonging to an index `k` of `T`
 at which `α` is injective off `k`: it is the component of `x` at the image of `T ∖ k`, carried
 over by the localization lift. -/
-theorem genTerm_summand (p : ℕ) (x : cechTerm f M p) (T : Idx s (p + 1)) (k : T.val)
+theorem genTerm_summand (p : ℕ) (x : Root.Cech.cechTerm f M p) (T : Idx s (p + 1)) (k : T.val)
     (A : Finset (Fin r)) (hA : (T.val.erase k.val).image α = A) (hAcard : A.card = p)
     (hAsub : A ⊆ T.val.image α) :
     cechSign T.val k.val • cechι g M (Finset.erase_subset k.val T.val)
@@ -656,7 +657,7 @@ theorem genTerm_summand (p : ℕ) (x : cechTerm f M p) (T : Idx s (p + 1)) (k : 
 
 /-- A summand of the Čech differential of the comparison map vanishes at an index `k` of `T` at
 which `α` is not injective off `k`. -/
-theorem genTerm_summand_zero (p : ℕ) (x : cechTerm f M p) (T : Idx s (p + 1)) (k : T.val)
+theorem genTerm_summand_zero (p : ℕ) (x : Root.Cech.cechTerm f M p) (T : Idx s (p + 1)) (k : T.val)
     (hk : ¬ ((T.val.erase k.val).image α).card = p) :
     cechSign T.val k.val • cechι g M (Finset.erase_subset k.val T.val)
       (genTerm f g α hα M p x (idxErase T k)) = 0 := by
@@ -667,7 +668,7 @@ theorem genTerm_summand_zero (p : ℕ) (x : cechTerm f M p) (T : Idx s (p + 1)) 
 `α` is injective the two sums match term by term through `k ↦ α k`, by the injective sign
 identity; where `α` is not injective on `T` the comparison vanishes in degree `p + 1`, and the
 surviving summands of the differential cancel in pairs, by the degenerate sign identity. -/
-theorem genTerm_comm (p : ℕ) (x : cechTerm f M p) :
+theorem genTerm_comm (p : ℕ) (x : Root.Cech.cechTerm f M p) :
     genTerm f g α hα M (p + 1) (cechD f M p x) = cechD g M p (genTerm f g α hα M p x) := by
   refine DirectSum.ext_component R fun T => ?_
   change genTerm f g α hα M (p + 1) (cechD f M p x) T
@@ -742,13 +743,13 @@ theorem genTerm_comm (p : ℕ) (x : cechTerm f M p) :
 
 /-- **The comparison map of the alternating Čech complexes** `C^•(f; M) ⟶ C^•(g; M)` attached to
 a map `α` of index sets along which each `f (α j)` divides a power of `g j`. -/
-def cechGenMap : cechComplex f M ⟶ cechComplex g M where
+def cechGenMap : Root.Cech.cechComplex f M ⟶ Root.Cech.cechComplex g M where
   f p := ModuleCat.ofHom (genTerm f g α hα M p)
   comm' p q hpq := by
     change p + 1 = q at hpq
     subst q
     ext y
-    simp only [ModuleCat.hom_comp, ModuleCat.hom_ofHom, cechComplex, CochainComplex.of_d]
+    simp only [ModuleCat.hom_comp, ModuleCat.hom_ofHom, Root.Cech.cechComplex, CochainComplex.of_d]
     exact (genTerm_comm f g α hα M p y).symm
 
 /-- The degreewise components of the comparison map of complexes. -/
@@ -758,7 +759,7 @@ def cechGenMap : cechComplex f M ⟶ cechComplex g M where
 /-- The component of the comparison map depends on the index set only through its value, not
 through the proof that the value has the right cardinality. -/
 theorem locLift_component_congr {p : ℕ} {U U' : Idx r p} (hUU : U = U') (V : Finset (Fin s))
-    (hU : U.val ⊆ V.image α) (hU' : U'.val ⊆ V.image α) (x : cechTerm f M p) :
+    (hU : U.val ⊆ V.image α) (hU' : U'.val ⊆ V.image α) (x : Root.Cech.cechTerm f M p) :
     locLift f g α hα M U.val V hU (x U) = locLift f g α hα M U'.val V hU' (x U') := by
   subst hUU
   rfl
@@ -890,7 +891,7 @@ theorem genTerm_id (hf : ∀ j : Fin r, ∃ n : ℕ, f (id j) ∣ f j ^ n) (p : 
 
 /-- **Along the identity reindexing the comparison map of complexes is the identity.** -/
 theorem cechGenMap_id (hf : ∀ j : Fin r, ∃ n : ℕ, f (id j) ∣ f j ^ n) :
-    cechGenMap f f id hf M = 𝟙 (cechComplex f M) := by
+    cechGenMap f f id hf M = 𝟙 (Root.Cech.cechComplex f M) := by
   refine HomologicalComplex.hom_ext _ _ fun p => ModuleCat.hom_ext ?_
   rw [cechGenMap_f, HomologicalComplex.id_f, ModuleCat.hom_id, genTerm_id]
   rfl
@@ -900,3 +901,4 @@ end Identity
 end Cech
 
 end
+end Stacks

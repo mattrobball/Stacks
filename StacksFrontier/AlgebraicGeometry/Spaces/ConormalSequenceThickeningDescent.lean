@@ -130,16 +130,18 @@ one of which is stated at a universal first-order thickening — no longer carry
   structure map, whose adjunction is what identifies the descent with `D`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 open Stacks.Sites Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X X' Bb : AlgebraicSpaces B S hS} (b : X ⟶ Bb)
 
 /-! ### The spelling bridge for the vanishing on the base -/
@@ -276,8 +278,8 @@ theorem structureSharpInverseImageSet_comp_derivationHom_descendedDerivation :
             (inverseImageQuotientDerivation B S hS Z b M D hvanish)
             (descend_inverseImageQuotientDerivation_eq_zero B S hS b Z M D hvanish)) =
       inverseImageDerivationHom B S hS b (subspaceInclusion B S hS X Z) M D := by
-  refine hom_ext_sections fun W a ↦ ?_
-  refine Eq.trans ((sectionsFunctor (SmallEtale.topology B S hS
+  refine CategoryTheory.Sheaf.hom_ext_sections fun W a ↦ ?_
+  refine Eq.trans ((CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS
       (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS).obj) W).map_comp_apply
     (structureSharpInverseImageSet B S hS (subspaceInclusion B S hS X Z))
     (derivationHom B S hS (subspaceInclusion B S hS X Z ≫ b) M _) a) ?_
@@ -354,8 +356,8 @@ theorem conormalPushforwardDerivation_conormalDescendedDerivation :
   apply PresheafOfModulesOfCommRing.Derivation.ext
   ext U t
   exact congrArg
-    (fun m : Sheaf.ringSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) ⟶
-        Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X)
+    (fun m : CategoryTheory.Sheaf.ringSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) ⟶
+        CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X)
           ((modulePushforward B S hS (subspaceInclusion B S hS X Z)).obj M) ↦
       m.hom.app U t)
     (pushforwardDerivationHom_descendedDerivation B S hS b Z M D hvanish)
@@ -419,3 +421,4 @@ end Middle
 end AlgebraicGeometry.Space
 
 end
+end Stacks

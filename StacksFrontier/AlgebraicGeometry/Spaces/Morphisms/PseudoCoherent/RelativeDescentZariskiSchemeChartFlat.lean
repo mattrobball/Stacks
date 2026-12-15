@@ -39,26 +39,28 @@ such square (Stacks 03MJ), hold for the morphism `t'` of affine schemes underlyi
 * [Stacks Project, Tag 03XP](https://stacks.math.columbia.edu/tag/03XP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- An étale morphism of presheaves precomposed with an isomorphism from a representable
 presheaf is an étale chart: étale after every representable base change. -/
 theorem presheaf_etale_iso_comp_of_isEtale {T : BigFppfOver B S hS}
     {U F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : yoneda.obj T ≅ U) {g : U ⟶ F}
     (hg : IsEtale B S hS g) :
-    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (e.hom ≫ g) := by
   have := isMultiplicative_presheaf_etale B S hS
   have he : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf e.hom := by
     refine ⟨Functor.relativelyRepresentable.of_isIso yoneda e.hom, fun A D k fst snd hpb => ?_⟩
     have : IsIso (yoneda.map snd) := hpb.isIso_snd_of_isIso
@@ -78,7 +80,7 @@ If `P` holds on every étale chart of `f : F ⟶ G` (Stacks 03MJ), `g : U ⟶ F`
 étale, `t ≫ w = g ≫ f`, and `t' : Z ⟶ V'` reads `t` through isomorphisms `h_Z ≅ U` and
 `h_{V'} ≅ V`, then the scheme morphism underlying `t'` has `P`: the square is itself a square of
 étale charts of `f`. -/
-theorem holdsOnEveryEtaleChart_apply_of_isEtale {P : MorphismProperty Scheme.{u}}
+theorem holdsOnEveryEtaleChart_apply_of_isEtale {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     {F G U V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : F ⟶ G}
     (hf : HoldsOnEveryEtaleChart B S hS P f) {g : U ⟶ F} (hg : IsEtale B S hS g) {w : V ⟶ G}
     (hw : IsEtale B S hS w) {t : U ⟶ V} (ht : t ≫ w = g ≫ f) {Z V' : BigFppfOver B S hS}
@@ -91,7 +93,7 @@ theorem holdsOnEveryEtaleChart_apply_of_isEtale {P : MorphismProperty Scheme.{u}
 
 namespace RelativeDescentSituation
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type*} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type*} [Preorder I] [IsDirected I (· ≤ ·)]
   {D : RelativeDescentSituation B S hS hZ I}
 
 /-- Let `g : U₀ ⟶ X₀` be étale, `w : V ⟶ Y₀` étale from an affine algebraic space, and
@@ -108,8 +110,8 @@ theorem exists_affineChart_of_etale_factorization {U₀ : (BigFppfOver B S hS)�
       (w' : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj V') ⟶ D.Y.obj (op D.i₀))
       (t' : (BigAffineFppf.inclusion B S hS).obj Z' ⟶ (BigAffineFppf.inclusion B S hS).obj V'),
       yoneda.map t' ≫ w' = e₀.hom ≫ g ≫ D.p₀ ∧ IsEtale B S hS w' ∧
-      Flat ((BigFppfOver.toScheme B S hS).map t') ∧
-      LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map t') := by
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map t') ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map t') := by
   obtain ⟨T, hT, ⟨eV⟩⟩ := hV
   let V' : BigAffineFppf B S hS := ⟨T, hT⟩
   let t' : (BigAffineFppf.inclusion B S hS).obj Z' ⟶ (BigAffineFppf.inclusion B S hS).obj V' :=
@@ -130,7 +132,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] isDirected_laterIndex
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   {D : RelativeDescentSituation B S hS hZ I}
 
 /-- Let `g : U₀ ⟶ X₀` and `w : V ⟶ Y₀` be étale and `t : U₀ ⟶ V` with `t ≫ w = g ≫ p₀`; read
@@ -183,3 +185,4 @@ end RelativeDescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

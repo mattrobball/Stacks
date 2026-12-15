@@ -41,7 +41,7 @@ map `𝒪_X|_U ⟶ E|_U` into the restriction of an object of `D_QCoh(𝒪_X)` i
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open Koszul.DerivedSystem Stacks.Cohomology.OpenSubspace
+open _root_.Stacks.Koszul.DerivedSystem Stacks.Cohomology.OpenSubspace
 
 namespace Stacks.DerivedQCoh.OpenLift
 

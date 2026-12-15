@@ -43,13 +43,15 @@ makes the sections subsingleton, while a point of the fibre makes them nontrivia
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Discriminant
+open _root_.CategoryTheory Stacks.Discriminant
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Inverting one coordinate of `1` in a basis of a free algebra produces a basis whose first
 vector is the unit: that coordinate becomes invertible in the localization, while the basis
@@ -67,11 +69,11 @@ theorem exists_basis_one_of_isLocalization (R A R' A' : Type v) [CommRing R] [Co
     exact IsLocalization.map_units R' (⟨a, Submonoid.mem_powers a⟩ : Submonoid.powers a)
   exact ⟨_, FiniteFreeAlgebra.basisOne_zero c i hunit⟩
 
-variable {Y X : Scheme.{u}} (f : Y ⟶ X) [Stacks.Morphisms.IsFiniteLocallyFree f]
+variable {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [Stacks.Morphisms.IsFiniteLocallyFree f]
 
 /-- A property of the algebra of sections over the principal open of `a`, which holds for every
 pair of localizations of the sections over `V` at the powers of `a`. -/
-private theorem property_basicOpen_sections {V : X.Opens} (hV : IsAffineOpen V) (a : Γ(X, V))
+private theorem property_basicOpen_sections {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (a : Γ(X, V))
     (P : ∀ (R S : Type u) [CommRing R] [CommRing S] [Algebra R S], Prop)
     (h : letI := (f.app V).hom.toAlgebra
       ∀ (R' A' : Type u) [CommRing R'] [CommRing A'] [Algebra R' A'] [Algebra Γ(X, V) R']
@@ -94,7 +96,7 @@ private theorem property_basicOpen_sections {V : X.Opens} (hV : IsAffineOpen V) 
     IsScalarTower.of_algebraMap_eq' (by ext r; rfl)
   let : Algebra Γ(X, X.basicOpen a) Γ(Y, Y.basicOpen (f.app V a)) :=
     (f.appLE (X.basicOpen a) (Y.basicOpen (f.app V a))
-      (Scheme.preimage_basicOpen f a).ge).hom.toAlgebra
+      (AlgebraicGeometry.Scheme.preimage_basicOpen f a).ge).hom.toAlgebra
   let : IsScalarTower Γ(X, V) Γ(X, X.basicOpen a) Γ(Y, Y.basicOpen (f.app V a)) := by
     refine IsScalarTower.of_algebraMap_eq' ?_
     have hX : f.app V ≫ Y.presheaf.map (homOfLE (Y.basicOpen_le (f.app V a))).op =
@@ -102,7 +104,7 @@ private theorem property_basicOpen_sections {V : X.Opens} (hV : IsAffineOpen V) 
       rw [f.app_eq_appLE, f.appLE_map]
     have hY : X.presheaf.map (homOfLE (X.basicOpen_le a)).op ≫
         f.appLE (X.basicOpen a) (Y.basicOpen (f.app V a))
-          (Scheme.preimage_basicOpen f a).ge =
+          (AlgebraicGeometry.Scheme.preimage_basicOpen f a).ge =
         f.appLE V (Y.basicOpen (f.app V a)) (Y.basicOpen_le (f.app V a)) := by
       rw [f.map_appLE]
     have h := congrArg CommRingCat.Hom.hom (hX.trans hY.symm)
@@ -111,26 +113,26 @@ private theorem property_basicOpen_sections {V : X.Opens} (hV : IsAffineOpen V) 
   let : IsLocalization.Away (algebraMap Γ(X, V) Γ(Y, f ⁻¹ᵁ V) a)
       Γ(Y, Y.basicOpen (f.app V a)) := by
     rw [← hb]
-    exact (IsAffineHom.isAffine_preimage V hV).isLocalization_basicOpen (f.app V a)
+    exact (AlgebraicGeometry.IsAffineHom.isAffine_preimage V hV).isLocalization_basicOpen (f.app V a)
   let : IsLocalization (Algebra.algebraMapSubmonoid Γ(Y, f ⁻¹ᵁ V) (.powers a))
       Γ(Y, Y.basicOpen (f.app V a)) := inferInstance
-  have hh := (f.appLE_congr le_rfl rfl (Scheme.preimage_basicOpen f a)
+  have hh := (f.appLE_congr le_rfl rfl (AlgebraicGeometry.Scheme.preimage_basicOpen f a)
     (fun {R S} g ↦ let := g.hom.toAlgebra; P R S)).mpr
     (h Γ(X, X.basicOpen a) Γ(Y, Y.basicOpen (f.app V a)))
-  rwa [Scheme.Hom.appLE_eq_app] at hh
+  rwa [AlgebraicGeometry.Scheme.Hom.appLE_eq_app] at hh
 
 /-- **A finite locally free morphism is, over a small enough affine open, free on a basis whose
 first vector is the unit.** Every point `x` of the target lying in the image of `f` has an affine
 open neighbourhood `U` over which `Γ(Y, f⁻¹(U))` is free of positive rank `d` over `Γ(X, U)` on a
 basis `b` with `b 0 = 1`. -/
 theorem exists_isAffineOpen_basis_one (x : X) (hx : ∃ y : Y, f.base y = x) :
-    ∃ (U : X.Opens) (_ : IsAffineOpen U) (_ : x ∈ U) (d : ℕ) (_ : NeZero d),
+    ∃ (U : X.Opens) (_ : AlgebraicGeometry.IsAffineOpen U) (_ : x ∈ U) (d : ℕ) (_ : NeZero d),
       letI := (f.app U).hom.toAlgebra
       ∃ b : Module.Basis (Fin d) Γ(X, U) Γ(Y, f ⁻¹ᵁ U), b 0 = 1 := by
   classical
   obtain ⟨y, rfl⟩ := hx
   obtain ⟨V, hV, hxV, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (show f.base y ∈ (⊤ : X.Opens) from trivial)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (show f.base y ∈ (⊤ : X.Opens) from trivial)
   let : Algebra Γ(X, V) Γ(Y, f ⁻¹ᵁ V) := (f.app V).hom.toAlgebra
   let : Module.Finite Γ(X, V) Γ(Y, f ⁻¹ᵁ V) :=
     (Stacks.Norm.module_finite_and_projective_sections f ⟨V, hV⟩).1
@@ -141,7 +143,7 @@ theorem exists_isAffineOpen_basis_one (x : X) (hx : ∃ y : Y, f.base y = x) :
   have hxa : f.base y ∈ X.basicOpen a := by
     rw [← hV.fromSpec_image_basicOpen]
     exact ⟨hV.primeIdealOf ⟨_, hxV⟩, haV, hV.fromSpec_primeIdealOf ⟨_, hxV⟩⟩
-  have hVa : IsAffineOpen (X.basicOpen a) := hV.basicOpen a
+  have hVa : AlgebraicGeometry.IsAffineOpen (X.basicOpen a) := hV.basicOpen a
   -- the first shrinking: over `X.basicOpen a` the sections are free
   have hfreeAway : let := (f.app (X.basicOpen a)).hom.toAlgebra
       Module.Free Γ(X, X.basicOpen a) Γ(Y, f ⁻¹ᵁ X.basicOpen a) :=
@@ -160,7 +162,7 @@ theorem exists_isAffineOpen_basis_one (x : X) (hx : ∃ y : Y, f.base y = x) :
       (Fintype.equivFin _)
   -- the rank is positive, since the fibre over `x` is nonempty
   have hntY : Nontrivial Γ(Y, f ⁻¹ᵁ X.basicOpen a) :=
-    ((IsAffineHom.isAffine_preimage (X.basicOpen a) hVa).primeIdealOf ⟨y, hxa⟩).nontrivial
+    ((AlgebraicGeometry.IsAffineHom.isAffine_preimage (X.basicOpen a) hVa).primeIdealOf ⟨y, hxa⟩).nontrivial
   have hdne : NeZero d := by
     refine ⟨fun h => ?_⟩
     have : IsEmpty (Fin d) := h ▸ inferInstance
@@ -187,3 +189,4 @@ theorem exists_isAffineOpen_basis_one (x : X) (hx : ∃ y : Y, f.base y = x) :
 end AlgebraicGeometry
 
 end
+end Stacks

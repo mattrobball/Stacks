@@ -32,11 +32,13 @@ functors, so it includes naturality in the input `A`-module. Together with
 
 @[expose] public section
 
+namespace Stacks
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 universe u
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped ModuleCat.Algebra TensorProduct
 
 variable (R A B C : Type u) [CommRing R] [CommRing A] [CommRing B] [CommRing C]
@@ -330,3 +332,4 @@ public lemma moduleTensorFunctor_comp
     Functor.isoWhiskerRight iK.symm ((moduleTensorFunctor R B C).obj K')⟩
 
 end ModuleCat
+end Stacks

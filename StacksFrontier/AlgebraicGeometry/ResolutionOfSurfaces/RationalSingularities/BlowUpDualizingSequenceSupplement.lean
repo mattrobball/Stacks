@@ -34,9 +34,10 @@ that need imports beyond those of that module.
   of `H¹(E, (ω_X|_E)(n))` on the exceptional curve `E`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Opposite
 open Stacks.Ample
 open Stacks.AlgebraicGeometry.HyperplaneTwistSequence
 open Stacks.Cohomology.FormalFunctions (cohomologyDeltaFunctor cohomologyDeltaFunctor_functor)
@@ -44,6 +45,7 @@ open Stacks.Cohomology.FormalFunctions (cohomologyDeltaFunctor cohomologyDeltaFu
 universe u
 
 namespace AlgebraicGeometry.BlowUpDualizing
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.schemeModulesMonoidal
   AlgebraicGeometry.schemeModulesSymmetric
@@ -63,15 +65,15 @@ No `@[stacks 0B64]` attribute is attached: the hypothesis `hcurve` on `E` is not
 source's statement. -/
 theorem isZero_firstCohomology_dualizingTwist_of_normalized (S : RationalSingularitySituation.{u})
     (ωA : ModuleCat.{u} S.A) (ωX : (blowUpScheme S.A).Modules)
-    (N : letI : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+    (N : letI : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
         isLocallyNoetherian_blowUpScheme S.A
       (rationalSingularitySituationBlowUp S).NormalizedDualizingModule ωA ωX)
     (hcurve : ∀ n : ℕ, IsZero (((cohomologyDeltaFunctor (exceptionalCurve S.A)).functor 1).obj
-      (curveTwist S.A ((Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX) (n : ℤ))))
+      (curveTwist S.A ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX) (n : ℤ))))
     (n : ℕ) :
     IsZero (((cohomologyDeltaFunctor (blowUpScheme S.A)).functor 1).obj
       (schemeTwist S.A ωX n)) := by
-  let : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+  let : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
     isLocallyNoetherian_blowUpScheme S.A
   exact isZero_firstCohomology_dualizingTwist_of_restrictionVanishing S.A ωX N.isDualizing
     hcurve n
@@ -79,3 +81,4 @@ theorem isZero_firstCohomology_dualizingTwist_of_normalized (S : RationalSingula
 end AlgebraicGeometry.BlowUpDualizing
 
 end
+end Stacks

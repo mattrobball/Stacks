@@ -4,6 +4,7 @@ public import StacksFrontier.CategoryTheory.Sites.Modules.Localization.Localized
 public import StacksFrontier.CategoryTheory.Sites.Modules.Localization.SliceBeckChevalley
 public import StacksFrontier.CategoryTheory.Sites.Modules.Localization.LocalizedRepresentableKey.ShriekCounitCrossing
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -14,7 +15,7 @@ The 04J0 and 04IF sides of the comparison of Stacks 04J7 carried across the bije
 sheaf, and the 2-isomorphism `Hom.localizedComparisonTwoIso` of Stacks 04J7.
 -/
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open AlgebraicGeometry.RingedToposHom
 
 universe u
@@ -433,7 +434,7 @@ theorem Hom.homEquiv_comp_toOverCompPullbackIso_inv_comp_pullbackIsoMap
         (CategoryTheory.toOverCompPullbackIso
             (f.inverseImageRepresentableSheafIso V).inv).inv.app
             ((f.u.sheafPullback (Type u) Y.J X.J).obj A) ≫
-          (Over.pullbackIsoMap (f.inverseImageRepresentableSheafIso V)).hom.app
+          (CategoryTheory.Over.pullbackIsoMap (f.inverseImageRepresentableSheafIso V)).hom.app
             ((CategoryTheory.toOver (f.inverseImageRepresentableSheaf V)).obj
               ((f.u.sheafPullback (Type u) Y.J X.J).obj A)) =
       (Over.map (f.inverseImageRepresentableSheafIso V).hom).map
@@ -448,7 +449,7 @@ theorem Hom.homEquiv_comp_toOverCompPullbackIso_inv_comp_pullbackIsoMap
     refine Eq.trans (Category.assoc _ _ _) ?_
     refine Eq.trans (CategoryTheory.comp_left_of_eq _ (Category.assoc _ _ _)) ?_
     refine Eq.trans (CategoryTheory.comp_left_of_eq _ (CategoryTheory.comp_left_of_eq _
-      (CategoryTheory.comp_right_of_eq (Over.forget_map_pullbackIsoMap_hom_app
+      (CategoryTheory.comp_right_of_eq (CategoryTheory.Over.forget_map_pullbackIsoMap_hom_app
         (f.inverseImageRepresentableSheafIso V) _) _))) ?_
     refine Eq.trans (CategoryTheory.comp_left_of_eq _ (CategoryTheory.comp_left_of_eq _
       (CategoryTheory.forget_map_toOverCompPullbackIso_hom_app
@@ -607,12 +608,12 @@ theorem Hom.keyNat (A : Sheaf Y.J (Type u)) :
   refine Eq.trans (CategoryTheory.comp₅_comp_assoc _ _ _ _ _ _) ?_
   refine CategoryTheory.comp_right_of_eq ?_ _
   rw [← CategoryTheory.NatIso.naturality_2
-    (Over.pullbackIsoMap (f.inverseImageRepresentableSheafIso V))
+    (CategoryTheory.Over.pullbackIsoMap (f.inverseImageRepresentableSheafIso V))
     ((RingedSite.localizationInverseImageIso X.ringedTopos
       (f.inverseImageRepresentableSheaf V)).inv.app
         ((f.u.sheafPullback (Type u) Y.J X.J).obj A))]
   refine Eq.trans ?_ (CategoryTheory.NatIso.naturality_2
-    (Over.pullbackIsoMap (f.inverseImageRepresentableSheafIso V))
+    (CategoryTheory.Over.pullbackIsoMap (f.inverseImageRepresentableSheafIso V))
     ((RingedSite.localizationEquivalence X.ringedTopos
         (f.inverseImageRepresentableSheaf V)).functor.map
       ((f.ringedToposHom.inverseImageCompLocalizationIso (representableSheaf Y V)).inv.app A)))
@@ -795,3 +796,4 @@ noncomputable def Hom.localizedComparisonTwoIso :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -39,27 +39,29 @@ finishes.
 * [Stacks Project, Tag 0CEW](https://stacks.math.columbia.edu/tag/0CEW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Limits MorphismProperty
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- Submersiveness of morphisms of schemes is invariant under isomorphism. -/
 private lemma quotientMap_respectsIso :
-    (topologically @Topology.IsQuotientMap : MorphismProperty Scheme.{u}).RespectsIso := by
-  apply topologically_respectsIso
+    (AlgebraicGeometry.topologically @Topology.IsQuotientMap : MorphismProperty AlgebraicGeometry.Scheme.{u}).RespectsIso := by
+  apply AlgebraicGeometry.topologically_respectsIso
   · exact fun e ↦ e.isQuotientMap
   · exact fun _ _ hf hg ↦ hg.comp hf
 
 /-- Submersiveness of morphisms of schemes is Zariski local on the target. -/
 private lemma quotientMap_isZariskiLocalAtTarget :
-    IsZariskiLocalAtTarget
-      (topologically @Topology.IsQuotientMap : MorphismProperty Scheme.{u}) := by
+    AlgebraicGeometry.IsZariskiLocalAtTarget
+      (AlgebraicGeometry.topologically @Topology.IsQuotientMap : MorphismProperty AlgebraicGeometry.Scheme.{u}) := by
   have := quotientMap_respectsIso.{u}
-  apply topologically_isZariskiLocalAtTarget'
+  apply AlgebraicGeometry.topologically_isZariskiLocalAtTarget'
   intro α β _ _ f ι U hU hf
   refine ⟨fun h i ↦ h.restrictPreimage_isOpen (U i).is_open', fun h ↦ ?_⟩
   rw [Topology.isQuotientMap_iff]
@@ -74,13 +76,13 @@ private lemma quotientMap_isZariskiLocalAtTarget :
 
 /-- Universal submersiveness of morphisms of schemes is Zariski local on the target. -/
 private lemma universallyQuotientMap_isZariskiLocalAtTarget :
-    IsZariskiLocalAtTarget
-      ((topologically @Topology.IsQuotientMap : MorphismProperty Scheme.{u}).universally) := by
+    AlgebraicGeometry.IsZariskiLocalAtTarget
+      ((AlgebraicGeometry.topologically @Topology.IsQuotientMap : MorphismProperty AlgebraicGeometry.Scheme.{u}).universally) := by
   have := quotientMap_isZariskiLocalAtTarget.{u}
-  apply universally_isZariskiLocalAtTarget
+  apply AlgebraicGeometry.universally_isZariskiLocalAtTarget
   intro X Y f ι U hU hf
-  exact IsZariskiLocalAtTarget.of_iSup_eq_top
-    (P := (topologically @Topology.IsQuotientMap : MorphismProperty Scheme.{u}))
+  exact AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top
+    (P := (AlgebraicGeometry.topologically @Topology.IsQuotientMap : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     U hU.iSup_eq_top hf
 
 /-- Universal submersiveness descends along surjective flat quasi-compact morphisms: if the base
@@ -88,18 +90,18 @@ change of `g` along such a morphism is universally submersive, then so is `g`. -
 @[ega "IV 15.7.11.1" "partial"]
 instance universallyQuotientMap_descendsAlong_surjective_inf_flat_inf_quasiCompact :
     MorphismProperty.DescendsAlong
-      ((topologically @Topology.IsQuotientMap : MorphismProperty Scheme.{u}).universally)
-      (@Surjective ⊓ @Flat ⊓ @QuasiCompact) := by
+      ((AlgebraicGeometry.topologically @Topology.IsQuotientMap : MorphismProperty AlgebraicGeometry.Scheme.{u}).universally)
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact) := by
   have := quotientMap_respectsIso.{u}
   apply MorphismProperty.DescendsAlong.mk'
   intro X Y Z f g _ hf hfst
   apply MorphismProperty.universally_mk'
-    (topologically @Topology.IsQuotientMap : MorphismProperty Scheme.{u}) g
+    (AlgebraicGeometry.topologically @Topology.IsQuotientMap : MorphismProperty AlgebraicGeometry.Scheme.{u}) g
   intro T t _
   obtain ⟨⟨hsurj, hflat⟩, hqc⟩ := hf
-  have _ : Surjective f := hsurj
-  have _ : Flat f := hflat
-  have _ : QuasiCompact f := hqc
+  have _ : AlgebraicGeometry.Surjective f := hsurj
+  have _ : AlgebraicGeometry.Flat f := hflat
+  have _ : AlgebraicGeometry.QuasiCompact f := hqc
   let e : pullback (pullback.snd f t) (pullback.snd g t) ≅
       pullback (pullback.fst f g) (pullback.fst f t) :=
     pullbackLeftPullbackSndIso f t (pullback.snd g t) ≪≫
@@ -127,17 +129,17 @@ instance universallyQuotientMap_descendsAlong_surjective_inf_flat_inf_quasiCompa
   have he : Topology.IsQuotientMap e.hom.base :=
     (TopCat.homeoOfIso (asIso e.hom.base)).isQuotientMap
   have hright : Topology.IsQuotientMap (pullback.snd f t).base :=
-    Flat.isQuotientMap_of_surjective _
+    AlgebraicGeometry.Flat.isQuotientMap_of_surjective _
   have hcomp : Topology.IsQuotientMap
       (pullback.snd (pullback.snd f t) (pullback.snd g t) ≫ pullback.snd g t).base := by
     rw [show pullback.snd (pullback.snd f t) (pullback.snd g t) ≫ pullback.snd g t =
       pullback.fst (pullback.snd f t) (pullback.snd g t) ≫ pullback.snd f t from
-      pullback.condition.symm, Scheme.Hom.comp_base, ← heq, Scheme.Hom.comp_base, TopCat.coe_comp]
+      pullback.condition.symm, AlgebraicGeometry.Scheme.Hom.comp_base, ← heq, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp]
     exact hright.comp (htop.comp he)
   have hsnd : Topology.IsQuotientMap (pullback.snd g t).base :=
     Topology.IsQuotientMap.of_comp
-      (Scheme.Hom.continuous (pullback.snd (pullback.snd f t) (pullback.snd g t)))
-      (Scheme.Hom.continuous _) hcomp
+      (AlgebraicGeometry.Scheme.Hom.continuous (pullback.snd (pullback.snd f t) (pullback.snd g t)))
+      (AlgebraicGeometry.Scheme.Hom.continuous _) hcomp
   have hsymm : Topology.IsQuotientMap (pullbackSymmetry g t).hom.base :=
     (TopCat.homeoOfIso (asIso (pullbackSymmetry g t).hom.base)).isQuotientMap
   refine Topology.IsQuotientMap.of_comp_isQuotientMap hsymm ?_
@@ -150,13 +152,14 @@ on the base. -/
 @[stacks 0CEW, ega "IV 15.7.11.1" "partial"]
 instance universallyQuotientMap_isLocalAtTarget_fpqc :
     MorphismProperty.IsLocalAtTarget
-      ((topologically @Topology.IsQuotientMap : MorphismProperty Scheme.{u}).universally)
-      Scheme.fpqcPrecoverage :=
+      ((AlgebraicGeometry.topologically @Topology.IsQuotientMap : MorphismProperty AlgebraicGeometry.Scheme.{u}).universally)
+      AlgebraicGeometry.Scheme.fpqcPrecoverage :=
   have := universallyQuotientMap_isZariskiLocalAtTarget.{u}
   have := Stacks.Descent.isStableUnderFlatBaseChange_of_isStableUnderBaseChange
-    ((topologically @Topology.IsQuotientMap : MorphismProperty Scheme.{u}).universally)
+    ((AlgebraicGeometry.topologically @Topology.IsQuotientMap : MorphismProperty AlgebraicGeometry.Scheme.{u}).universally)
   Stacks.Descent.isLocalAtTarget_fpqcPrecoverage _
 
 end AlgebraicGeometry
 
 end
+end Stacks

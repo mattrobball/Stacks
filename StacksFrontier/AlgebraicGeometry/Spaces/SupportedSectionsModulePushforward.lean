@@ -32,10 +32,11 @@ between them is `AlgebraicGeometry.Space.range_modulePushforward_map_val_app_eq`
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Opposite
-open CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite
+open _root_.CategoryTheory.Limits
 
 universe u
 
@@ -130,3 +131,4 @@ theorem modulePushforward_supportedSectionsSubmodule_range_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

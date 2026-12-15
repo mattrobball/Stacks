@@ -41,13 +41,13 @@ open AlgebraicGeometry TopologicalSpace
 
 universe u
 
-open TopologicalSpace.IrreducibleCloseds (closureSingleton coe_closureSingleton)
+open _root_.Stacks.TopologicalSpace.IrreducibleCloseds (closureSingleton coe_closureSingleton)
 
 namespace Stacks.Algebraization
 
 /-- A dimension function does not increase along a specialization. -/
 private theorem dimensionFunction_le_of_specializes {X : Type*} [TopologicalSpace X]
-    (δ : DimensionFunction X) {a b : X} (hab : a ⤳ b) : δ b ≤ δ a := by
+    (δ : TopologicalSpace.DimensionFunction X) {a b : X} (hab : a ⤳ b) : δ b ≤ δ a := by
   by_cases h : a = b
   · simp [h]
   · exact (δ.strictAnti_specializes hab h).le
@@ -56,8 +56,8 @@ private theorem dimensionFunction_le_of_specializes {X : Type*} [TopologicalSpac
 subset of a Noetherian scheme. -/
 @[stacks 0EIY "dimension_function_lower_bound"]
 public theorem exists_max_dimensionFunction_on_closed
-    (Y : Scheme.{u}) [IsNoetherian Y] (Z : Closeds Y)
-    (hZ : (Z : Set Y).Nonempty) (δ : DimensionFunction Y) :
+    (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y] (Z : Closeds Y)
+    (hZ : (Z : Set Y).Nonempty) (δ : TopologicalSpace.DimensionFunction Y) :
     ∃ m : ℤ, IsGreatest (δ '' (Z : Set Y)) m := by
   classical
   obtain ⟨S, hSf, hSclosed, hSirreducible, hSunion⟩ :=
@@ -99,7 +99,7 @@ public theorem exists_max_dimensionFunction_on_closed
 /-- The weight of a single system is at least the drop of the dimension function from `y`
 down to the maximum attained on `Z`. -/
 private lemma distanceSystem_weight_ge_dimensionFunction_sub
-    (Y : Scheme.{u}) [IsNoetherian Y] (Z : Closeds Y) (δ : DimensionFunction Y)
+    (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y] (Z : Closeds Y) (δ : TopologicalSpace.DimensionFunction Y)
     (m : ℤ) (hm : IsGreatest (δ '' (Z : Set Y)) m) (y : Y)
     (s : DistanceSystem Y Z y) :
     (δ y - m).toNat ≤ s.weight := by
@@ -188,8 +188,8 @@ private lemma distanceSystem_weight_ge_dimensionFunction_sub
 function minus its maximum value on `Z`. -/
 @[stacks 0EIY "dimension_function_lower_bound"]
 public theorem distanceFunction_ge_dimensionFunction_sub_max
-    (Y : Scheme.{u}) [IsNoetherian Y] (Z : Closeds Y)
-    (δ : DimensionFunction Y) (m : ℤ)
+    (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y] (Z : Closeds Y)
+    (δ : TopologicalSpace.DimensionFunction Y) (m : ℤ)
     (hm : IsGreatest (δ '' (Z : Set Y)) m) (y : Y) :
     ((δ y - m).toNat : ℕ∞) ≤ distanceFunction Y Z y := by
   classical

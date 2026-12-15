@@ -77,10 +77,11 @@ no such hypothesis, is
 * [Stacks Project, Tag 0E2A](https://stacks.math.columbia.edu/tag/0E2A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
+open scoped _root_.TensorProduct
 open CochainComplex.DerivedExtensionScalars
 open RingTheory.TorIndependence
 
@@ -564,3 +565,4 @@ end Construction
 end Dualizing
 
 end
+end Stacks

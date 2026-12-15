@@ -46,13 +46,13 @@ comparison equivalence of the models, which is monoidal for the derived tensor p
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.MonoidalCategory StacksDraft.DerivedModel
+open AlgebraicGeometry CategoryTheory CategoryTheory.MonoidalCategory _root_.Stacks.StacksDraft.DerivedModel
 
 universe w w' u
 
@@ -102,7 +102,7 @@ theorem exists_isPerfect_exactPairing_derivedMonoidal (X : RingedSpace.{u, u})
           (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal X.sheaf) K D) :=
   ⟨Stacks.SheafOfModules.derivedDual X.sheaf K,
     Stacks.SheafOfModules.isPerfect_derivedDual_of_isPerfectSpace X K hK,
-    ⟨@MonoidalCategory.exactPairingOfReseat _ _
+    ⟨@CategoryTheory.MonoidalCategory.exactPairingOfReseat _ _
       (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal X.sheaf) _ _
       (Stacks.SheafOfModules.derivedTensorMonoidalIso X.sheaf)
       (Stacks.SheafOfModules.DerivedMonoidal.canonicalUnitIso X.sheaf) K _
@@ -121,10 +121,10 @@ the monoidal structure `Stacks.Duality.quasiCoherentDerivedMonoidal Y` of `D_QCo
 small model, where `K^∨`, being perfect, has quasi-coherent cohomology ([Stacks, Tag 08E5]) and the
 pairing restricts to the full monoidal subcategory `D_QCoh(𝒪_Y)`. -/
 theorem nonempty_hasRightDual_of_isCompactObject (Y : Scheme.{u}) [CompactSpace Y]
-    [QuasiSeparatedSpace Y] (K : quasiCoherentDerivedCategory Y) (hK : IsCompactObject.{u} K) :
+    [QuasiSeparatedSpace Y] (K : quasiCoherentDerivedCategory Y) (hK : CategoryTheory.IsCompactObject.{u} K) :
     Nonempty (@HasRightDual _ _ (quasiCoherentDerivedMonoidal Y) K) := by
   let hstd := HasDerivedCategory.standard Y.Modules
-  let hls := Scheme.Modules.hasDerivedCategory Y
+  let hls := AlgebraicGeometry.Scheme.Modules.hasDerivedCategory Y
   let M := modelEquiv hstd hls
   -- `K`, read at the standard model, is perfect.
   let Kstd : @DerivedCategory Y.Modules _ _ hstd := M.inverse.obj K.obj
@@ -136,16 +136,16 @@ theorem nonempty_hasRightDual_of_isCompactObject (Y : Scheme.{u}) [CompactSpace 
   obtain ⟨Dstd, hDstd, ⟨pstd⟩⟩ :=
     exists_isPerfect_exactPairing_derivedMonoidal Y.toRingedSpace Kstd hKstd
   -- moved to the locally small model along the monoidal comparison
-  let pmap := @ExactPairing.map (@DerivedCategory Y.Modules _ _ hstd)
+  let pmap := @CategoryTheory.ExactPairing.map (@DerivedCategory Y.Modules _ _ hstd)
     (@DerivedCategory Y.Modules _ _ hls) _ _
     (@Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal _ _ _ Y.sheaf _ _ hstd)
-    (Scheme.Modules.derivedMonoidal Y) M.functor
+    (AlgebraicGeometry.Scheme.Modules.derivedMonoidal Y) M.functor
     (Stacks.SheafOfModules.DerivedMonoidal.modelEquivMonoidal Y.sheaf hstd hls) Kstd Dstd pstd
-  let pls := @MonoidalCategory.exactPairingReseat _ _ (Scheme.Modules.derivedMonoidal Y) _ _
+  let pls := @CategoryTheory.MonoidalCategory.exactPairingReseat _ _ (AlgebraicGeometry.Scheme.Modules.derivedMonoidal Y) _ _
     (@Stacks.SheafOfModules.DerivedMonoidal.monoidalTensorCanonicalIso _ _ _ Y.sheaf _ _ hls)
     (@Stacks.SheafOfModules.DerivedMonoidal.canonicalUnitIso _ _ _ Y.sheaf _ _ hls)
     (M.functor.obj Kstd) (M.functor.obj Dstd) pmap
-  let pK := @exactPairingCongrLeft _ _ (Scheme.Modules.canonicalDerivedMonoidal Y) _ _ _ pls
+  let pK := @exactPairingCongrLeft _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y) _ _ _ pls
     (M.counitIso.app K.obj).symm
   -- the dual lies in `D_QCoh(𝒪_Y)`
   have hDperf : @Stacks.Cohomology.PerfectComplexes.IsPerfect Y.toRingedSpace hls
@@ -153,18 +153,18 @@ theorem nonempty_hasRightDual_of_isCompactObject (Y : Scheme.{u}) [CompactSpace 
     (isPerfect_modelEquiv_functor_obj_iff Y.toRingedSpace hstd hls Dstd).2 hDstd
   have hDqc : DerivedCategoryB.derivedCategoryB (A := Y.Modules)
       (SheafOfModules.isQuasicoherent Y.ringCatSheaf) (M.functor.obj Dstd) :=
-    isQuasicoherentDerived_of_isPseudoCoherent Y _
+    AlgebraicGeometry.isQuasicoherentDerived_of_isPseudoCoherent Y _
       ((Stacks.Cohomology.PerfectComplexes.isPerfect_iff_ringedSpace _).1 hDperf).isPseudoCoherent
   let Kd : quasiCoherentDerivedCategory Y := ⟨M.functor.obj Dstd, hDqc⟩
   let psub := @ExactPairing.ofFullyFaithful _ _ _ _
-    (@ObjectProperty.fullMonoidalSubcategory _ _ (Scheme.Modules.canonicalDerivedMonoidal Y) _
+    (@ObjectProperty.fullMonoidalSubcategory _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y) _
       (quasiCoherent_isMonoidal Y))
-    (Scheme.Modules.canonicalDerivedMonoidal Y) (ObjectProperty.ι _)
-    (@ObjectProperty.monoidalι _ _ (Scheme.Modules.canonicalDerivedMonoidal Y) _
+    (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y) (ObjectProperty.ι _)
+    (@ObjectProperty.monoidalι _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y) _
       (quasiCoherent_isMonoidal Y)) _ _ K Kd pK
   exact ⟨@HasRightDual.mk _ _ (quasiCoherentDerivedMonoidal Y) K Kd
-    (@MonoidalCategory.exactPairingReseat _ _
-      (@ObjectProperty.fullMonoidalSubcategory _ _ (Scheme.Modules.canonicalDerivedMonoidal Y) _
+    (@CategoryTheory.MonoidalCategory.exactPairingReseat _ _
+      (@ObjectProperty.fullMonoidalSubcategory _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y) _
         (quasiCoherent_isMonoidal Y))
       _ _ (quasiCoherentCurriedTensorIso Y) (Iso.refl _) K Kd psub)⟩
 

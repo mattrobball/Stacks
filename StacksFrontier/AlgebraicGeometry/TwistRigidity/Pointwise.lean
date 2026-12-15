@@ -88,13 +88,13 @@ variable (𝒜 : ℕ → σ) [GradedRing 𝒜]
 /-- The value at a point of the canonical product of two local sections of the absolute twists
 is the product of the two local values. -/
 public theorem absoluteTwistProduct_apply (i j : ℤ) (V : (AlgebraicGeometry.Proj 𝒜).Opens)
-    (a : (twistingSheaf 𝒜 i).val.obj (op V)) (b : (twistingSheaf 𝒜 j).val.obj (op V)) (x : V) :
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 i).val.obj (op V)) (b : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 j).val.obj (op V)) (x : V) :
     (absoluteTwistProduct 𝒜 i j V a b).val x = a.val x * b.val x :=
   Stacks.AlgebraicGeometry.TwistTensor.twistMultiplicationMap_tmul 𝒜 i j V a b x
 
 /-- Two equal sections of a twist have equal values at every point. -/
 public theorem twist_val_congr {n : ℤ} {V : Opens (ProjectiveSpectrum.top 𝒜)}
-    {s s' : (twistingSheaf 𝒜 n).val.obj (op V)} (h : s = s') (y : V) : s.val y = s'.val y := by
+    {s s' : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op V)} (h : s = s') (y : V) : s.val y = s'.val y := by
   rw [h]
 
 /-! ### The homogeneous sections, restricted to an open -/
@@ -102,9 +102,9 @@ public theorem twist_val_congr {n : ℤ} {V : Opens (ProjectiveSpectrum.top 𝒜
 /-- The restriction to an open of the global section of `𝒪(k)` attached to a homogeneous
 element of degree `k`. -/
 public def degreeSectionOn (k : ℕ) {c : S} (hc : c ∈ 𝒜 k)
-    (V : Opens (ProjectiveSpectrum.top 𝒜)) : (twistingSheaf 𝒜 (k : ℤ)).val.obj (op V) :=
-  (twistingSheaf 𝒜 (k : ℤ)).val.map (homOfLE (le_top : V ≤ ⊤)).op
-    (degreeSection 𝒜 k ⟨c, hc⟩)
+    (V : Opens (ProjectiveSpectrum.top 𝒜)) : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (k : ℤ)).val.obj (op V) :=
+  (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (k : ℤ)).val.map (homOfLE (le_top : V ≤ ⊤)).op
+    (ProjectiveSpectrum.Proj.degreeSection 𝒜 k ⟨c, hc⟩)
 
 /-- The value of `degreeSectionOn 𝒜 k hc V` at every point is `c / 1`. -/
 public theorem degreeSectionOn_apply (k : ℕ) {c : S} (hc : c ∈ 𝒜 k)
@@ -116,7 +116,7 @@ public theorem degreeSectionOn_apply (k : ℕ) {c : S} (hc : c ∈ 𝒜 k)
 /-- Multiplying a section all of whose values are the fraction `β / c` by the homogeneous section
 of `c` produces a section all of whose values are `β / 1`. -/
 public theorem degreeSectionOn_mul_apply (k : ℕ) {c : S} (hc : c ∈ 𝒜 k) (n : ℤ)
-    (V : Opens (ProjectiveSpectrum.top 𝒜)) (t : (twistingSheaf 𝒜 n).val.obj (op V)) {β : S}
+    (V : Opens (ProjectiveSpectrum.top 𝒜)) (t : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op V)) {β : S}
     (hnv : ∀ y : V, c ∉ y.val.asHomogeneousIdeal)
     (hval : ∀ y : V, t.val y = LocalizedModule.mk β ⟨c, hnv y⟩) (y : V) :
     (absoluteTwistProduct 𝒜 (k : ℤ) n V (degreeSectionOn 𝒜 k hc V) t).val y =

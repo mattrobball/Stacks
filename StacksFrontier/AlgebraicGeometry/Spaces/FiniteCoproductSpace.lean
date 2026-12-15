@@ -72,13 +72,15 @@ all the colimit arguments live in sheaves.
 * [Stacks Project, Tag 02WQ](https://stacks.math.columbia.edu/tag/02WQ)
 * [Stacks Project, Tag 0F15](https://stacks.math.columbia.edu/tag/0F15)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Cartesian squares of sheaves of sets -/
 
@@ -105,7 +107,7 @@ end SheafSquares
 
 section Instances
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Sheaves of sets on the big fppf site of `S` admit sheafification, the site being
 essentially small.
@@ -121,7 +123,7 @@ theorem bigFppfOver_hasSheafify :
 end Instances
 
 /-- A family of morphisms `R i ⟶ T` factors through the coproduct of the `R i` in the site. -/
-private theorem exists_sigmaObj_hom (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+private theorem exists_sigmaObj_hom (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} [Small.{u} I] [B.AdmitsCoproductIndex I] (R : I → BigFppfOver B S hS)
     {T : BigFppfOver B S hS} (f : ∀ i, R i ⟶ T) :
     ∃ σ : BigFppfOver.sigmaObj B S hS R ⟶ T, ∀ i, BigFppfOver.sigmaIncl B S hS R i ≫ σ = f i :=
@@ -132,7 +134,7 @@ private theorem exists_sigmaObj_hom (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS :
 
 section Decomposition
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   [(BigFppfOver.topology B S hS).Subcanonical]
   {I : Type v} {Fi : I → Sheaf (BigFppfOver.topology B S hS) (Type u)}
   {G : Sheaf (BigFppfOver.topology B S hS) (Type u)} (ι : ∀ i, Fi i ⟶ G)
@@ -146,8 +148,8 @@ theorem coproductIncl_pullback_rep (hc : IsColimit (Cofan.mk G ι)) (i : I)
     {A : BigFppfOver B S hS} (γ : yoneda.obj A ⟶ G.obj) :
     ∃ (P : BigFppfOver B S hS) (m : P ⟶ A) (f : yoneda.obj P ⟶ (Fi i).obj),
       IsPullback f (yoneda.map m) (ι i).hom γ ∧
-        IsOpenImmersion ((BigFppfOver.toScheme B S hS).map m) ∧
-        IsClosedImmersion ((BigFppfOver.toScheme B S hS).map m) :=
+        AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map m) ∧
+        AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map m) :=
   coproductInl_pullback_rep B S hS (Fi i)
     (coproductComplement (fun j => (ι j).hom) i) G (ι i)
     (coproductComplementIncl (fun j => (ι j).hom) i)
@@ -162,8 +164,8 @@ theorem coproductIncl_sheafPullback_rep (hc : IsColimit (Cofan.mk G ι)) (i : I)
     ∃ (P : BigFppfOver B S hS) (m : P ⟶ A)
       (f : (BigFppfOver.topology B S hS).yoneda.obj P ⟶ Fi i),
       IsPullback f ((BigFppfOver.topology B S hS).yoneda.map m) (ι i) γ ∧
-        IsOpenImmersion ((BigFppfOver.toScheme B S hS).map m) ∧
-        IsClosedImmersion ((BigFppfOver.toScheme B S hS).map m) := by
+        AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map m) ∧
+        AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map m) := by
   obtain ⟨P, m, f, hpb, hopen, hclosed⟩ :=
     coproductIncl_pullback_rep B S hS ι hc i (A := A) γ.hom
   exact ⟨P, m, ⟨f⟩, isPullback_sheaf_of_hom hpb, hopen, hclosed⟩
@@ -183,14 +185,14 @@ theorem exists_coproductDecomposition [Small.{u} I] [B.AdmitsCoproductIndex I]
       (∀ i, IsPullback (s i) ((BigFppfOver.topology B S hS).yoneda.map (α i)) (ι i) g) ∧
         Nonempty (IsColimit (Cofan.mk ((BigFppfOver.topology B S hS).yoneda.obj T)
           fun i => (BigFppfOver.topology B S hS).yoneda.map (α i))) ∧
-        (∀ i, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (α i))) ∧
-        ∀ i, IsClosedImmersion ((BigFppfOver.toScheme B S hS).map (α i)) := by
+        (∀ i, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (α i))) ∧
+        ∀ i, AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map (α i)) := by
   classical
   have := AlgebraicGeometry.BigFppfOver.hasSheafify_type B S hS
   choose A α s hpb hopen hclosed using fun i =>
     coproductIncl_sheafPullback_rep B S hS ι hc i T g
   refine ⟨A, α, s, hpb, ?_, hopen, hclosed⟩
-  refine isUniversalColimit_of_isColimit_sheafOfTypes _ hc
+  refine CategoryTheory.isUniversalColimit_of_isColimit_sheafOfTypes _ hc
     (Cofan.mk ((BigFppfOver.topology B S hS).yoneda.obj T)
       fun i => (BigFppfOver.topology B S hS).yoneda.map (α i))
     (Discrete.natTrans fun k => s k.as) g ?_ (.of_discrete _) ?_
@@ -226,7 +228,7 @@ theorem exists_isPullback_of_decomposition [Small.{u} I] [B.AdmitsCoproductIndex
       (∀ i, BigFppfOver.sigmaIncl B S hS R i ≫ σ = ρ i ≫ α i) ∧
         IsPullback fst ((BigFppfOver.topology B S hS).yoneda.map σ) v u := by
   have := AlgebraicGeometry.BigFppfOver.hasSheafify_type B S hS
-  have key := (isUniversalColimit_of_isColimit_sheafOfTypes _ hT).isPullback_of_isColimit_left
+  have key := (CategoryTheory.isUniversalColimit_of_isColimit_sheafOfTypes _ hT).isPullback_of_isColimit_left
     (fun i => (BigFppfOver.topology B S hS).yoneda.map (α i) ≫ u) u v r
     (fun i => (BigFppfOver.topology B S hS).yoneda.map (ρ i)) hR
     (BigFppfOver.isColimit_yoneda_sigmaCofan B S hS R) (fun i => rfl)
@@ -250,14 +252,14 @@ end Decomposition
 
 section Properties
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {I : Type v}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {I : Type v}
   [Small.{u} I] [B.AdmitsCoproductIndex I]
 
 /-- The summands of a coproduct of the big fppf site of `S` form an open cover of its
 underlying scheme. -/
 noncomputable def BigFppfOver.sigmaObjOpenCover (U : I → BigFppfOver B S hS) :
     ((BigFppfOver.toScheme B S hS).obj (BigFppfOver.sigmaObj B S hS U)).OpenCover :=
-  (sigmaOpenCover fun i => (BigFppfOver.toScheme B S hS).obj (U i)).copy I
+  (AlgebraicGeometry.sigmaOpenCover fun i => (BigFppfOver.toScheme B S hS).obj (U i)).copy I
     (fun i => (BigFppfOver.toScheme B S hS).obj (U i))
     (fun i => (BigFppfOver.toScheme B S hS).map (BigFppfOver.sigmaIncl B S hS U i))
     (Equiv.refl I) (fun _ => Iso.refl _)
@@ -283,12 +285,12 @@ theorem BigFppfOver.exists_apply_eq_sigmaIncl (U : I → BigFppfOver B S hS)
 summand by summand: étaleness is local on the source, and the summands cover. -/
 theorem etale_toScheme_of_sigmaIncl {T : BigFppfOver B S hS} (R : I → BigFppfOver B S hS)
     (σ : BigFppfOver.sigmaObj B S hS R ⟶ T)
-    (h : ∀ i, Etale ((BigFppfOver.toScheme B S hS).map
+    (h : ∀ i, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map
       (BigFppfOver.sigmaIncl B S hS R i ≫ σ))) :
-    Etale ((BigFppfOver.toScheme B S hS).map σ) := by
-  have : IsZariskiLocalAtSource (@Etale.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale.{u}) (Q := RingHom.Etale)
-  refine IsZariskiLocalAtSource.of_openCover (BigFppfOver.sigmaObjOpenCover B S hS R) ?_
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map σ) := by
+  have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Etale.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale.{u}) (Q := RingHom.Etale)
+  refine AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover (BigFppfOver.sigmaObjOpenCover B S hS R) ?_
   intro i
   have key : (BigFppfOver.sigmaObjOpenCover B S hS R).f i ≫
         (BigFppfOver.toScheme B S hS).map σ =
@@ -332,16 +334,16 @@ theorem surjective_toScheme_of_sigmaIncl {T : BigFppfOver B S hS} (A : I → Big
     (R : I → BigFppfOver B S hS) (ρ : ∀ i, R i ⟶ A i)
     (σ : BigFppfOver.sigmaObj B S hS R ⟶ T)
     (hσ : ∀ i, BigFppfOver.sigmaIncl B S hS R i ≫ σ = ρ i ≫ α i)
-    (hρ : ∀ i, Surjective ((BigFppfOver.toScheme B S hS).map (ρ i))) :
-    Surjective ((BigFppfOver.toScheme B S hS).map σ) := by
-  rw [surjective_iff]
+    (hρ : ∀ i, AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (ρ i))) :
+    AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map σ) := by
+  rw [AlgebraicGeometry.surjective_iff]
   intro t
-  obtain ⟨z, hz⟩ := (surjective_iff ((BigFppfOver.toScheme B S hS).map σA)).mp inferInstance t
+  obtain ⟨z, hz⟩ := (AlgebraicGeometry.surjective_iff ((BigFppfOver.toScheme B S hS).map σA)).mp inferInstance t
   obtain ⟨i, y, hy⟩ := BigFppfOver.exists_apply_eq_sigmaIncl B S hS A z
-  obtain ⟨x, hx⟩ := (surjective_iff _).mp (hρ i) y
+  obtain ⟨x, hx⟩ := (AlgebraicGeometry.surjective_iff _).mp (hρ i) y
   refine ⟨(BigFppfOver.toScheme B S hS).map (BigFppfOver.sigmaIncl B S hS R i) x, ?_⟩
-  rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, hσ, Functor.map_comp, Scheme.Hom.comp_apply,
-    hx, ← hσA, Functor.map_comp, Scheme.Hom.comp_apply, hy, hz]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hσ, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply,
+    hx, ← hσA, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hy, hz]
 
 end Properties
 
@@ -349,7 +351,7 @@ end Properties
 
 section Main
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   [(BigFppfOver.topology B S hS).Subcanonical]
   {I : Type v} [Small.{u} I] [B.AdmitsCoproductIndex I]
   {Fi : I → Sheaf (BigFppfOver.topology B S hS) (Type u)}
@@ -377,7 +379,7 @@ theorem isPullback_coproductIncl_atlas (hc : IsColimit (Cofan.mk G ι))
     funext k
     obtain ⟨m⟩ := k
     simpa using (hq m).symm
-  have H := isVanKampenColimit_of_isColimit_sheafOfTypes _ hc
+  have H := CategoryTheory.isVanKampenColimit_of_isColimit_sheafOfTypes _ hc
     (Cofan.mk ((BigFppfOver.topology B S hS).yoneda.obj V)
       fun k => (BigFppfOver.topology B S hS).yoneda.map (j k))
     (Discrete.natTrans fun k => fU k.as) q hcomp (.of_discrete _)
@@ -412,7 +414,7 @@ theorem exists_isPullback_coproduct (hc : IsColimit (Cofan.mk G ι))
         (∀ i, BigFppfOver.sigmaIncl B S hS R i ≫ σ = ρ i ≫ α i) ∧
         IsPullback fst ((BigFppfOver.topology B S hS).yoneda.map σ) v u ∧
         (∀ i, IsPullback (yoneda.map (ζ i)) (yoneda.map (ρ i)) (c i).hom (s i).hom) ∧
-        ∀ i, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (α i)) := by
+        ∀ i, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (α i)) := by
   classical
   obtain ⟨A, α, s, hsq, ⟨hT⟩, hopen, -⟩ := exists_coproductDecomposition B S hS ι hc T u
   choose R ρ fst0 hinner using fun i => hrep i ((s i).hom)
@@ -444,3 +446,4 @@ end Main
 end AlgebraicGeometry
 
 end
+end Stacks

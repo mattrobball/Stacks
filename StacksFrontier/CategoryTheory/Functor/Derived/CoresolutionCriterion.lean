@@ -53,13 +53,15 @@ because it is the image of an invertible map under a functor, which is a propert
 particular candidate `RF ⋙ G` rather than a hypothesis.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {H : Type u₃} [Category.{v₃} H] {H' : Type u₄} [Category.{v₄} H']
@@ -114,8 +116,8 @@ theorem isRightDerivedFunctor_of_coresolutions {F : C ⥤ H} {G : D ⥤ H} (β :
   have hb := hbij I hI
   have h1 : IsIso (β.app I) := hiso I hI
   have h2 : IsIso ((F.totalRightDerivedUnit L W).app I) :=
-    (LeftExtension.mk _ (F.totalRightDerivedUnit L W)).isIso_hom_app_of_bijective
-      (isPointwiseLeftKanExtensionOfHasPointwiseRightDerivedFunctor _ _ W (L.obj I)) hb
+    (LeftExtension.isIso_hom_app_of_bijective (Functor.LeftExtension.mk _ (F.totalRightDerivedUnit L W))
+      (Functor.isPointwiseLeftKanExtensionOfHasPointwiseRightDerivedFunctor _ _ W (L.obj I)) hb)
   have h3 : IsIso ((F.totalRightDerivedUnit L W).app I ≫
       ((F.totalRightDerived L W).rightDerivedDesc
         (F.totalRightDerivedUnit L W) W G β).app (L.obj I)) := by
@@ -144,3 +146,4 @@ theorem rightDerivedIso_fac {F : C ⥤ H} {G G' : D ⥤ H} (β : F ⟶ L ⋙ G) 
 end CategoryTheory.Functor
 
 end
+end Stacks

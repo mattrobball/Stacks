@@ -48,20 +48,22 @@ not automatic, and the functions of `T` are what supply it here.
 * [Stacks Project, Tag 05Z1](https://stacks.math.columbia.edu/tag/05Z1)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isEquivalence_inverse_pushforward
 attribute [local instance] AlgebraicGeometry.Space.isIso_inverse_fSharp
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.Sheaf
 
 attribute [local instance] MorphismOfTopoi.preservesFiniteLimits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] smallEtaleTopology_subcanonical
 
@@ -97,8 +99,8 @@ section followed by multiplication by the function `p^♯a`, for `p : X ⟶ T` a
 abbrev functionGlobalSection (p : X ⟶ schemeSpace T) (a : baseRing B S hS T) :
     ⊤_ _ ⟶ (sheafCompose (SmallEtale.topology B S hS X.obj) (forget CommRingCat.{u})).obj
       (smallEtaleRingedTopos B S hS X).O :=
-  ringOneHom (structureRingSheaf B S hS X) ≫
-    (moduleSheafFunctor (structureRingSheaf B S hS X)).map
+  CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B S hS X) ≫
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
       (unitModuleMul B S hS X (globalFunctionsOfMap p a))
 
 /-- The global section `p^♯a` on a chart is the function `p^♯a` on that chart. -/
@@ -106,14 +108,14 @@ theorem functionGlobalSection_app (p : X ⟶ schemeSpace T) (a : baseRing B S hS
     (W : SmallEtale B S hS X.obj)
     (q : (⊤_ Sheaf (SmallEtale.topology B S hS X.obj) (Type u)).obj.obj (op W)) :
     (functionGlobalSection p a).hom.app (op W) q = (globalFunctionsOfMap p a).val (op W) := by
-  rw [eq_terminalSheafSection q]
+  rw [CategoryTheory.Sheaf.eq_terminalSheafSection q]
   exact unitModuleMul_val_app_one B S hS X _ W
 
 /-- The global section `p^♯a` on a chart, read through the sections functor. -/
 theorem sectionsFunctor_map_functionGlobalSection (p : X ⟶ schemeSpace T) (a : baseRing B S hS T)
     (W : SmallEtale B S hS X.obj) :
-    (sectionsFunctor (SmallEtale.topology B S hS X.obj) (op W)).map (functionGlobalSection p a)
-        (terminalSheafSection _ (op W)) = (globalFunctionsOfMap p a).val (op W) :=
+    (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) (op W)).map (functionGlobalSection p a)
+        (CategoryTheory.Sheaf.terminalSheafSection _ (op W)) = (globalFunctionsOfMap p a).val (op W) :=
   unitModuleMul_val_app_one B S hS X _ W
 
 /-- **Functions are determined by their global sections.** -/
@@ -122,9 +124,9 @@ theorem globalFunctionsOfMap_eq_of_functionGlobalSection_eq {T' : BigFppfOver B 
     (a' : baseRing B S hS T') (h : functionGlobalSection p a = functionGlobalSection p' a') :
     globalFunctionsOfMap p a = globalFunctionsOfMap p' a' :=
   Subtype.ext (funext fun W =>
-    (functionGlobalSection_app p a W.unop (terminalSheafSection _ W)).symm.trans
-      ((congrArg (fun m => m.hom.app W (terminalSheafSection _ W)) h).trans
-        (functionGlobalSection_app p' a' W.unop (terminalSheafSection _ W))))
+    (functionGlobalSection_app p a W.unop (CategoryTheory.Sheaf.terminalSheafSection _ W)).symm.trans
+      ((congrArg (fun m => m.hom.app W (CategoryTheory.Sheaf.terminalSheafSection _ W)) h).trans
+        (functionGlobalSection_app p' a' W.unop (CategoryTheory.Sheaf.terminalSheafSection _ W))))
 
 /-- **The pullback along `(p_small, p♯)` of the function `a` of `T` is the function `p^♯a`.** -/
 theorem globalSectionPullback_functionGlobalSection_id (p : X ⟶ schemeSpace T)
@@ -154,17 +156,17 @@ sheaf, as the pullback along `g` of that global section. -/
 theorem invCoord_app_terminalSheafSection
     (t : ⊤_ _ ⟶ (sheafCompose (SmallEtale.topology B S hS Y.obj) (forget CommRingCat.{u})).obj
       (smallEtaleRingedTopos B S hS Y).O) (V : SmallEtale B S hS Y.obj) :
-    invCoord g V ((sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).map t
-        (terminalSheafSection _ (op V))) =
+    invCoord g V ((CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).map t
+        (CategoryTheory.Sheaf.terminalSheafSection _ (op V))) =
       terminal.from _ ≫ g.globalSectionPullback t := by
   have hy :=
     GrothendieckTopology.yonedaEquiv_symm_naturality_right (SmallEtale.topology B S hS Y.obj)
-      V t (terminalSheafSection _ (op V))
+      V t (CategoryTheory.Sheaf.terminalSheafSection _ (op V))
   have hterm : IsTerminal (g.toToposHom.inverseImage.obj
       (⊤_ Sheaf (SmallEtale.topology B S hS Y.obj) (Type u))) :=
     IsTerminal.ofIso terminalIsTerminal (asIso (terminalComparison g.toToposHom.inverseImage)).symm
   have h1 : g.toToposHom.inverseImage.map
-      ((SmallEtale.topology B S hS Y.obj).yonedaEquiv.symm (terminalSheafSection _ (op V))) =
+      ((SmallEtale.topology B S hS Y.obj).yonedaEquiv.symm (CategoryTheory.Sheaf.terminalSheafSection _ (op V))) =
       terminal.from _ ≫ CategoryTheory.inv (terminalComparison g.toToposHom.inverseImage) :=
     hterm.hom_ext _ _
   have h2 : g.fSharpSet = (smallEtaleRingedTopos B S hS X).forgetRing.map g.fSharpInverseImage :=
@@ -181,14 +183,14 @@ theorem chartRingHom_apply_terminalSheafSection
     (t : ⊤_ _ ⟶ (sheafCompose (SmallEtale.topology B S hS Y.obj) (forget CommRingCat.{u})).obj
       (smallEtaleRingedTopos B S hS Y).O) (V : SmallEtale B S hS Y.obj)
     (U : SmallEtale B S hS X.obj) (s : (invRep g V).obj.obj (op U)) :
-    (chartRingHom g V U s).hom ((sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).map t
-        (terminalSheafSection _ (op V))) =
-      (sectionsFunctor (SmallEtale.topology B S hS X.obj) (op U)).map (g.globalSectionPullback t)
-        (terminalSheafSection _ (op U)) := by
+    (chartRingHom g V U s).hom ((CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).map t
+        (CategoryTheory.Sheaf.terminalSheafSection _ (op V))) =
+      (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) (op U)).map (g.globalSectionPullback t)
+        (CategoryTheory.Sheaf.terminalSheafSection _ (op U)) := by
   refine (chartRingHom_apply g V U s _).trans ?_
   rw [invCoord_app_terminalSheafSection]
-  exact congrArg (fun q => (sectionsFunctor (SmallEtale.topology B S hS X.obj) (op U)).map
-    (g.globalSectionPullback t) q) (eq_terminalSheafSection _)
+  exact congrArg (fun q => (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) (op U)).map
+    (g.globalSectionPullback t) q) (CategoryTheory.Sheaf.eq_terminalSheafSection _)
 
 /-- **The chart ring maps of `(g, g♯)` on functions of `T`**: if `g` pulls back `p_Y^♯a` to
 `p_X^♯a`, then every chart ring map `Γ(V, 𝒪_V) ⟶ Γ(U, 𝒪_U)` of `g` carries `p_Y^♯a` to
@@ -201,24 +203,24 @@ theorem chartRingHom_globalFunctionsOfMap (a : baseRing B S hS T)
   (congrArg (chartRingHom g V U s).hom
       (sectionsFunctor_map_functionGlobalSection pY a V).symm).trans
     ((chartRingHom_apply_terminalSheafSection g _ V U s).trans
-      ((congrArg (fun m => (sectionsFunctor (SmallEtale.topology B S hS X.obj) (op U)).map m
-        (terminalSheafSection _ (op U))) h).trans
+      ((congrArg (fun m => (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) (op U)).map m
+        (CategoryTheory.Sheaf.terminalSheafSection _ (op U))) h).trans
         (sectionsFunctor_map_functionGlobalSection pX a U)))
 
 /-- **The chart morphisms are over `S` when they are over an affine `T`**, in ring-theoretic form:
 if every chart ring map of `g` is compatible with the pullbacks of functions of `T` along `p_X` and
 `p_Y`, then `g` satisfies `AlgebraicGeometry.Space.IsChartOverBase`. -/
-theorem isChartOverBase_of_comp_chartRingHom [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    (h : ∀ (V : SmallEtale B S hS Y.obj) [IsAffine (chartSch V)] (U : SmallEtale B S hS X.obj)
+theorem isChartOverBase_of_comp_chartRingHom [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    (h : ∀ (V : SmallEtale B S hS Y.obj) [AlgebraicGeometry.IsAffine (chartSch V)] (U : SmallEtale B S hS X.obj)
       (s : (invRep g V).obj.obj (op U)),
-      Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (chartToBaseOfMap pY V)).op ≫
+      AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (chartToBaseOfMap pY V)).op ≫
           chartRingHom g V U s =
-        Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (chartToBaseOfMap pX U)).op) :
+        AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (chartToBaseOfMap pX U)).op) :
     IsChartOverBase g := by
   intro V _ U s
   have key : chartSchemeHom g V U s ≫ (BigFppfOver.toScheme B S hS).map (chartToBaseOfMap pY V) =
       (BigFppfOver.toScheme B S hS).map (chartToBaseOfMap pX U) :=
-    ext_of_isAffine (by rw [Scheme.Hom.comp_appTop, chartSchemeHom_appTop]; exact h V U s)
+    AlgebraicGeometry.ext_of_isAffine (by rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, chartSchemeHom_appTop]; exact h V U s)
   have hw : ∀ {Z : AlgebraicSpaces B S hS} (p : Z ⟶ schemeSpace T) (W : SmallEtale B S hS Z.obj),
       (BigFppfOver.toScheme B S hS).map (chartToBaseOfMap p W) ≫ B.inclusion.map T.hom =
         B.inclusion.map W.obj.left.hom := fun p W =>
@@ -228,7 +230,7 @@ theorem isChartOverBase_of_comp_chartRingHom [IsAffine ((BigFppfOver.toScheme B 
 /-- **The chart morphisms of a morphism pulling back functions are over the base.** If `g` pulls
 back `p_Y^♯a` to `p_X^♯a` for every `a` of a set generating the ring `Γ(T, 𝒪_T)`, `T` affine, then
 the chart morphisms of `g` are over `S`. -/
-theorem isChartOverBase_of_globalSectionPullback [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+theorem isChartOverBase_of_globalSectionPullback [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (s : Set (baseRing B S hS T)) (hs : Subring.closure s = ⊤)
     (h : ∀ a ∈ s,
       g.globalSectionPullback (functionGlobalSection pY a) = functionGlobalSection pX a) :
@@ -250,7 +252,7 @@ theorem inverse_globalSectionPullback_functionGlobalSection
 /-- **A morphism 2-isomorphic to one pulling back functions lies over `T`** (Stacks 05Z1 over an
 arbitrary base): if `g` pulls back `p_Y^♯a` to `p_X^♯a` for `a` in a set generating `Γ(T, 𝒪_T)`,
 `T` affine, and `g` is 2-isomorphic to `(f_small, f♯)`, then `f ≫ p_Y = p_X`. -/
-theorem comp_eq_of_twoIso_of_globalSectionPullback [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+theorem comp_eq_of_twoIso_of_globalSectionPullback [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (s : Set (baseRing B S hS T)) (hs : Subring.closure s = ⊤)
     (h : ∀ a ∈ s, g.globalSectionPullback (functionGlobalSection pY a) = functionGlobalSection pX a)
     (f : X ⟶ Y)
@@ -292,7 +294,7 @@ theorem existsUnique_spaceHom_twoIso_of_isChartOverBase_inverse
       (isLocallyRinged_of_smallEtaleRingedToposIso B S hS g),
     fun _ ⟨s⟩ ↦ isIso_of_twoIso_of_inverse B S hS g s s' s''⟩
 
-variable {T : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+variable {T : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
   (pX : X ⟶ schemeSpace T) (pY : Y ⟶ schemeSpace T)
   (s : Set (baseRing B S hS T)) (hs : Subring.closure s = ⊤)
 
@@ -330,7 +332,7 @@ variable {X X'₁ X'₂ : AlgebraicSpaces B S hS}
   [(smallEtaleRingedToposHom B S hS i₁).toToposHom.pushforward.IsEquivalence]
   [(smallEtaleRingedToposHom B S hS i₂).toToposHom.pushforward.IsEquivalence]
   (d : inverseImageStructureSheaf B S hS i₁ ≅ inverseImageStructureSheaf B S hS i₂)
-  {T : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+  {T : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
   (p₁ : X'₁ ⟶ schemeSpace T) (p₂ : X'₂ ⟶ schemeSpace T)
   (s : Set (baseRing B S hS T)) (hs : Subring.closure s = ⊤)
 
@@ -343,10 +345,10 @@ Then there is an isomorphism `f : X'₁ ≅ X'₂` with `i₁ ≫ f = i₂` and 
 isomorphism of small étale ringed topoi determined by `d`. -/
 theorem exists_iso_comp_eq_of_inverseImageStructureSheafIso_of_functions
     (hd : d.hom ≫ structureSharpInverseImage B S hS i₂ = structureSharpInverseImage B S hS i₁)
-    (hfun : ∀ a ∈ s, (smallEtaleRingedToposHom B S hS i₂).toToposHom.inverseImage.globalSectionMap
-        (functionGlobalSection p₂ a) =
-      (smallEtaleRingedToposHom B S hS i₁).toToposHom.inverseImage.globalSectionMap
-          (functionGlobalSection p₁ a) ≫
+    (hfun : ∀ a ∈ s, (CategoryTheory.Functor.globalSectionMap (smallEtaleRingedToposHom B S hS i₂).toToposHom.inverseImage
+        (functionGlobalSection p₂ a)) =
+      (CategoryTheory.Functor.globalSectionMap (smallEtaleRingedToposHom B S hS i₁).toToposHom.inverseImage
+          (functionGlobalSection p₁ a)) ≫
         (sheafCompose (SmallEtale.topology B S hS X.obj) (forget CommRingCat.{u})).map d.hom) :
     ∃ f : X'₁ ≅ X'₂, i₁ ≫ f.hom = i₂ ∧ f.hom ≫ p₂ = p₁ ∧
       InducesSmallEtaleRingedToposHom B S hS f.hom
@@ -377,3 +379,4 @@ end Thickening
 end AlgebraicGeometry.Space
 
 end
+end Stacks

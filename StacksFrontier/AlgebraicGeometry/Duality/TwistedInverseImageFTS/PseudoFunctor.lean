@@ -13,7 +13,7 @@ Draft.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -688,11 +688,11 @@ end OpenBaseChangeCongr
 
 section Alpha
 
-variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] {X Y : FTS S} (f : X ⟶ Y)
+variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
 
 /-- `α_g` through the base change map `Stacks.Duality.openBaseChange`. -/
 theorem upperShriekCompactificationMap_app_eq_openBaseChange
-    (c₁ c₂ : CompactificationOf (Over.mk f.left)) (g : c₁.space ⟶ c₂.space)
+    (c₁ c₂ : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) (g : c₁.space ⟶ c₂.space)
     (hg : g ≫ c₂.toBase = c₁.toBase) (sq : IsPullback c₁.immersion (𝟙 X.left) g c₂.immersion)
     (K : quasiCoherentDerivedCategory Y.left) :
     (upperShriekCompactificationMap f c₁ c₂ g hg sq).app K =
@@ -710,7 +710,7 @@ theorem upperShriekCompactificationMap_app_eq_openBaseChange
   upperShriekCompactificationMap_app_eq f c₁ c₂ g hg sq K
 
 /-- `α_g` depends on the morphism `g` alone. -/
-theorem upperShriekCompactificationMap_congr {c₁ c₂ : CompactificationOf (Over.mk f.left)}
+theorem upperShriekCompactificationMap_congr {c₁ c₂ : AlgebraicGeometry.CompactificationOf (Over.mk f.left)}
     {g g' : c₁.space ⟶ c₂.space} (e : g = g') (hg : g ≫ c₂.toBase = c₁.toBase)
     (sq : IsPullback c₁.immersion (𝟙 X.left) g c₂.immersion)
     (hg' : g' ≫ c₂.toBase = c₁.toBase)
@@ -781,7 +781,7 @@ private lemma alpha_comp_chase {C D₀ D₁ : Type*} [Category C] [Category D₀
 
 /-- **`α` is functorial in the morphism of compactifications**: for `h : X̄₀ ⟶ X̄₁` and
 `g : X̄₁ ⟶ X̄₂`, `α_{h ≫ g} = α_h ≫ α_g`. -/
-theorem upperShriekCompactificationMap_comp (c₀ c₁ c₂ : CompactificationOf (Over.mk f.left))
+theorem upperShriekCompactificationMap_comp (c₀ c₁ c₂ : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
     (h : c₀.space ⟶ c₁.space) (g : c₁.space ⟶ c₂.space) (hh : h ≫ c₁.toBase = c₀.toBase)
     (hg : g ≫ c₂.toBase = c₁.toBase) (sq₀₁ : IsPullback c₀.immersion (𝟙 X.left) h c₁.immersion)
     (sq₁₂ : IsPullback c₁.immersion (𝟙 X.left) g c₂.immersion)
@@ -819,11 +819,11 @@ end Alpha
 
 section Dominating
 
-variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] [IsNoetherian S] {X Y : FTS S}
+variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S}
   (f : X ⟶ Y)
 
 /-- `α_{h ≫ g} = α_h ≫ α_g` on `D⁺_QCoh`. -/
-theorem upperShriekCompactificationIso_trans (c₀ c₁ c₂ : CompactificationOf (Over.mk f.left))
+theorem upperShriekCompactificationIso_trans (c₀ c₁ c₂ : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
     (h : c₀.space ⟶ c₁.space) (g : c₁.space ⟶ c₂.space) [IsProper h] [IsProper g]
     [IsProper (h ≫ g)] (hh : h ≫ c₁.toBase = c₀.toBase) (hg : g ≫ c₂.toBase = c₁.toBase)
     (sq₀₁ : IsPullback c₀.immersion (𝟙 X.left) h c₁.immersion)
@@ -839,7 +839,7 @@ theorem upperShriekCompactificationIso_trans (c₀ c₁ c₂ : CompactificationO
     (upperShriekCompactificationMap_comp f c₀ c₁ c₂ h g hh hg sq₀₁ sq₁₂ hhg sq₀₂)
 
 /-- `α_g` on `D⁺_QCoh` depends on the morphism `g` alone. -/
-theorem upperShriekCompactificationIso_congr {c₁ c₂ : CompactificationOf (Over.mk f.left)}
+theorem upperShriekCompactificationIso_congr {c₁ c₂ : AlgebraicGeometry.CompactificationOf (Over.mk f.left)}
     {g g' : c₁.space ⟶ c₂.space} [IsProper g] [IsProper g'] (e : g = g')
     (hg : g ≫ c₂.toBase = c₁.toBase) (sq : IsPullback c₁.immersion (𝟙 X.left) g c₂.immersion)
     (hg' : g' ≫ c₂.toBase = c₁.toBase)
@@ -848,16 +848,16 @@ theorem upperShriekCompactificationIso_congr {c₁ c₂ : CompactificationOf (Ov
       upperShriekCompactificationIso f c₁ c₂ g' hg' sq' := by
   subst e; rfl
 
-variable (W : CompactificationOf (Over.mk f.left))
+variable (W : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
 
 /-- The closure of `X` in a compactification, as a compactification. -/
-abbrev closureCompactification : CompactificationOf (Over.mk f.left) :=
-  CompactificationOf.ofClosedInOpen f W.toBase W.immersion (𝟙 X.left)
+abbrev closureCompactification : AlgebraicGeometry.CompactificationOf (Over.mk f.left) :=
+  AlgebraicGeometry.CompactificationOf.ofClosedInOpen f W.toBase W.immersion (𝟙 X.left)
     (by rw [Category.id_comp, immersion_comp_toBase])
 
 /-- The closed immersion of the closure of `X` into the compactification. -/
 abbrev closureι : (closureCompactification f W).space ⟶ W.space :=
-  (CompactificationOf.closedInOpenImmersion W.immersion (𝟙 X.left)).imageι
+  (AlgebraicGeometry.CompactificationOf.closedInOpenImmersion W.immersion (𝟙 X.left)).imageι
 
 omit [AlgebraicGeometry.IsNoetherian S] in
 /-- The closed immersion `closureι f W` commutes with the structure morphisms to `Y`. -/
@@ -867,7 +867,7 @@ omit [AlgebraicGeometry.IsNoetherian S] in
 /-- The immersion of `X` into its closure is the pullback of `W.immersion` along `closureι f W`. -/
 theorem isPullback_closureι :
     IsPullback (closureCompactification f W).immersion (𝟙 X.left) (closureι f W) W.immersion :=
-  CompactificationOf.isPullback_closedInOpen W.immersion (𝟙 X.left)
+  AlgebraicGeometry.CompactificationOf.isPullback_closedInOpen W.immersion (𝟙 X.left)
 
 /-- The closed immersion of the closure into the compactification is proper. -/
 instance : IsProper (closureι f W) := by dsimp [closureι]; infer_instance
@@ -879,7 +879,7 @@ private lemma isPullback_of_id_id {A B D : Scheme.{u}} {a : A ⟶ B} {b : B ⟶ 
 
 omit [CompactSpace S] [QuasiSeparatedSpace S] [AlgebraicGeometry.IsNoetherian S] in
 /-- A morphism between compactifications of `X` over `Y` is proper. -/
-theorem isProper_of_comp_toBase {c₁ c₂ : CompactificationOf (Over.mk f.left)}
+theorem isProper_of_comp_toBase {c₁ c₂ : AlgebraicGeometry.CompactificationOf (Over.mk f.left)}
     (g : c₁.space ⟶ c₂.space) (hg : g ≫ c₂.toBase = c₁.toBase) : IsProper g := by
   have : IsProper (g ≫ c₂.toBase) := by rw [hg]; infer_instance
   exact IsProper.of_comp g c₂.toBase
@@ -887,7 +887,7 @@ theorem isProper_of_comp_toBase {c₁ c₂ : CompactificationOf (Over.mk f.left)
 /-- Two factorizations `a ≫ b = a' ≫ b'` of a morphism of compactifications give the same
 composite of the isomorphisms `α`. -/
 private theorem upperShriekCompactificationIso_trans_eq {S : Scheme.{u}} [QuasiSeparatedSpace S]
-    [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y) {c₀ c₁ c₂ c₃ : CompactificationOf (Over.mk f.left)}
+    [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y) {c₀ c₁ c₂ c₃ : AlgebraicGeometry.CompactificationOf (Over.mk f.left)}
     (a : c₀.space ⟶ c₁.space) (b : c₁.space ⟶ c₃.space) (a' : c₀.space ⟶ c₂.space)
     (b' : c₂.space ⟶ c₃.space) [IsProper a] [IsProper b] [IsProper a'] [IsProper b']
     (e : a ≫ b = a' ≫ b') (ha : a ≫ c₁.toBase = c₀.toBase) (hb : b ≫ c₃.toBase = c₁.toBase)
@@ -912,7 +912,7 @@ private theorem upperShriekCompactificationIso_trans_eq {S : Scheme.{u}} [QuasiS
 any compactification dominating both**: for morphisms `u₁ : W ⟶ X̄₁` and `u₂ : W ⟶ X̄₂` of
 compactifications with `u_i⁻¹(X) = X`, the isomorphism `f^!_{X̄₁} ≅ f^!_{X̄₂}` of
 [Stacks, Tag 0AA0] is `α_{u₁}⁻¹ ≫ α_{u₂}`. -/
-theorem upperShriekPlusIso_eq_of_span (c₁ c₂ : CompactificationOf (Over.mk f.left))
+theorem upperShriekPlusIso_eq_of_span (c₁ c₂ : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
     (u₁ : W.space ⟶ c₁.space) (u₂ : W.space ⟶ c₂.space) [IsProper u₁] [IsProper u₂]
     (hu₁ : u₁ ≫ c₁.toBase = W.toBase) (hu₂ : u₂ ≫ c₂.toBase = W.toBase)
     (sq₁ : IsPullback W.immersion (𝟙 X.left) u₁ c₁.immersion)
@@ -923,9 +923,9 @@ theorem upperShriekPlusIso_eq_of_span (c₁ c₂ : CompactificationOf (Over.mk f
   have hl : (𝟙 X.left ≫ W.immersion) ≫ pullback.lift u₁ u₂ (by rw [hu₁, hu₂]) =
       𝟙 X.left ≫ DominatingCompactification.graph f c₁ c₂ := by
     apply pullback.hom_ext
-    · simp only [Category.id_comp, Category.assoc, pullback.lift_fst, GraphClosure.graph_fst]
+    · simp only [Category.id_comp, Category.assoc, pullback.lift_fst, AlgebraicGeometry.GraphClosure.graph_fst]
       simpa using sq₁.w
-    · simp only [Category.id_comp, Category.assoc, pullback.lift_snd, GraphClosure.graph_snd]
+    · simp only [Category.id_comp, Category.assoc, pullback.lift_snd, AlgebraicGeometry.GraphClosure.graph_snd]
       simpa using sq₂.w
   obtain ⟨v, hv₁, hv₂, hvi⟩ : ∃ v : (closureCompactification f W).space ⟶
       (DominatingCompactification.compactification f c₁ c₂).space,
@@ -933,13 +933,13 @@ theorem upperShriekPlusIso_eq_of_span (c₁ c₂ : CompactificationOf (Over.mk f
       v ≫ DominatingCompactification.snd f c₁ c₂ = closureι f W ≫ u₂ ∧
       (closureCompactification f W).immersion ≫ v =
         𝟙 X.left ≫ (DominatingCompactification.compactification f c₁ c₂).immersion :=
-    ⟨Scheme.Hom.imageMap _ (DominatingCompactification.graph f c₁ c₂) (𝟙 X.left)
+    ⟨AlgebraicGeometry.Scheme.Hom.imageMap _ (DominatingCompactification.graph f c₁ c₂) (𝟙 X.left)
       (pullback.lift u₁ u₂ (by rw [hu₁, hu₂])) hl,
-      (Scheme.Hom.imageMap_imageι_assoc _ _ _ _ hl _).trans
+      (AlgebraicGeometry.Scheme.Hom.imageMap_imageι_assoc _ _ _ _ hl _).trans
         (congrArg (fun t => _ ≫ t) (pullback.lift_fst _ _ _)),
-      (Scheme.Hom.imageMap_imageι_assoc _ _ _ _ hl _).trans
+      (AlgebraicGeometry.Scheme.Hom.imageMap_imageι_assoc _ _ _ _ hl _).trans
         (congrArg (fun t => _ ≫ t) (pullback.lift_snd _ _ _)),
-      Scheme.Hom.toImage_imageMap _ _ _ _ hl⟩
+      AlgebraicGeometry.Scheme.Hom.toImage_imageMap _ _ _ _ hl⟩
   have hv : v ≫ (DominatingCompactification.compactification f c₁ c₂).toBase =
       (closureCompactification f W).toBase := by
     have h := congrArg (· ≫ c₁.toBase) hv₁
@@ -1263,8 +1263,8 @@ and a compactification `Y ⊆ Ȳ` of `g`, a scheme `R` proper over `Ȳ` containi
 with `X ⟶ R ⟶ Ȳ = X ⟶ Y ⟶ Ȳ`, together with an open `Q ⊆ R` which is the inverse image of `Y`
 and contains `X`. This is the configuration in which the proof of [Stacks, Tag 0ATX] computes
 the comparison `(g ∘ f)^! ⟶ f^! ∘ g^!`. -/
-structure NestedCompactification {S : Scheme.{u}} {X Y Z : FTS S} (f : X ⟶ Y) (g : Y ⟶ Z)
-    (cg : CompactificationOf (Over.mk g.left)) where
+structure NestedCompactification {S : Scheme.{u}} {X Y Z : AlgebraicGeometry.FTS S} (f : X ⟶ Y) (g : Y ⟶ Z)
+    (cg : AlgebraicGeometry.CompactificationOf (Over.mk g.left)) where
   /-- The ambient scheme, proper over `Ȳ`. -/
   R : Scheme.{u}
   /-- The proper morphism `R ⟶ Ȳ`. -/
@@ -1291,8 +1291,8 @@ namespace NestedCompactification
 
 attribute [instance] isProper_r isOpenImmersion_u isOpenImmersion_v
 
-variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] {X Y Z : FTS S} {f : X ⟶ Y}
-  {g : Y ⟶ Z} {cg : CompactificationOf (Over.mk g.left)} (N : NestedCompactification f g cg)
+variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] {X Y Z : AlgebraicGeometry.FTS S} {f : X ⟶ Y}
+  {g : Y ⟶ Z} {cg : AlgebraicGeometry.CompactificationOf (Over.mk g.left)} (N : NestedCompactification f g cg)
 
 /-- The scheme `R` is quasi-compact. -/
 instance : CompactSpace N.R := QuasiCompact.compactSpace_of_compactSpace N.r
@@ -1315,7 +1315,7 @@ instance : IsOpenImmersion N.uQ := by
   exact IsOpenImmersion.of_comp N.uQ N.v
 
 /-- `R` as a compactification of `X` over `Z`. -/
-def compFG : CompactificationOf (Over.mk (f ≫ g).left) :=
+def compFG : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g).left) :=
   ⟨StructuredArrow.mk (Y := Over.mk (N.r ≫ cg.toBase))
       (Over.homMk N.u (by
         simp only [Over.mk_left, Over.mk_hom, Functor.id_obj]
@@ -1324,7 +1324,7 @@ def compFG : CompactificationOf (Over.mk (f ≫ g).left) :=
     ⟨(inferInstance : IsOpenImmersion N.u), (inferInstance : IsProper (N.r ≫ cg.toBase))⟩⟩
 
 /-- `Q` as a compactification of `X` over `Y`. -/
-def compF : CompactificationOf (Over.mk f.left) :=
+def compF : AlgebraicGeometry.CompactificationOf (Over.mk f.left) :=
   ⟨StructuredArrow.mk (Y := Over.mk N.rQ) (Over.homMk N.uQ N.uQ_rQ),
     ⟨(inferInstance : IsOpenImmersion N.uQ), (inferInstance : IsProper N.rQ)⟩⟩
 
@@ -1391,7 +1391,7 @@ theorem compHom_app (K : quasiCoherentDerivedCategory Z.left) :
 
 section Naturality
 
-variable {cg₁ cg₂ : CompactificationOf (Over.mk g.left)} (N₁ : NestedCompactification f g cg₁)
+variable {cg₁ cg₂ : AlgebraicGeometry.CompactificationOf (Over.mk g.left)} (N₁ : NestedCompactification f g cg₁)
   (N₂ : NestedCompactification f g cg₂) (ψ : cg₁.space ⟶ cg₂.space)
   (hψ : ψ ≫ cg₂.toBase = cg₁.toBase) (sqψ : IsPullback cg₁.immersion (𝟙 Y.left) ψ cg₂.immersion)
   (φ : N₁.R ⟶ N₂.R) (hφ : φ ≫ N₂.r = N₁.r ≫ ψ) (sqφ : IsPullback N₁.u (𝟙 X.left) φ N₂.u)

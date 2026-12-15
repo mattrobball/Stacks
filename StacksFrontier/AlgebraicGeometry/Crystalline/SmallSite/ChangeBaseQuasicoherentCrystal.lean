@@ -69,6 +69,7 @@ scalars, which is the pullback up to the identity isomorphism `changeBaseModuleP
 * [Stacks Project, Tag 07QB](https://stacks.math.columbia.edu/tag/07QB)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -81,7 +82,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -177,8 +178,8 @@ theorem isSheafCrystal_changeBaseModulePullback
 `CRIS(X/S)`.**  By [Stacks, Tag 07IT] on both big sites, quasi-coherence is local
 quasi-coherence together with the crystal condition, and both are preserved. -/
 theorem isQuasicoherentOnSite_changeBaseModulePullback
-    (N : SheafOfModules.{u} (crystallineStructureSheaf S')) (hN : N.IsQuasicoherentOnSite) :
-    ((changeBaseModulePullback S S' f g h).obj N).IsQuasicoherentOnSite :=
+    (N : SheafOfModules.{u} (crystallineStructureSheaf S')) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((changeBaseModulePullback S S' f g h).obj N)) :=
   isQuasicoherentOnSite_of_isLocallyQuasiCoherent
     (isLocallyQuasiCoherent_changeBaseModulePullback f g h N
       (isLocallyQuasiCoherent_of_isQuasicoherentOnSite N hN))
@@ -204,7 +205,7 @@ theorem isLocallyQuasiCoherent_restrictSheafOfModules
 given module is locally quasi-coherent and a crystal; both conditions pass to the restriction,
 and by [Stacks, Tag 07IT] on the small site together they are quasi-coherence there. -/
 theorem isQuasiCoherentCrystal_restrictSheafOfModules
-    {N : SheafOfModules.{u} (crystallineStructureSheaf S)} (hN : N.IsQuasicoherentOnSite) :
+    {N : SheafOfModules.{u} (crystallineStructureSheaf S)} (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
     IsQuasiCoherentCrystal S (restrictSheafOfModules N) :=
   have hcrys : IsSheafCrystal (restrictSheafOfModules N) :=
     isSheafCrystal_restrictSheafOfModules
@@ -220,7 +221,7 @@ restricting to the small site gives a crystal in quasi-coherent modules.**  For 
 `N` of `𝒪_{X'/S'}`-modules on `CRIS(X'/S')`, the restriction to `Cris(X/S)` of its pullback along
 `changeBase S S' f g h` is quasi-coherent and a crystal in `𝒪_{X/S}`-modules. -/
 theorem isQuasiCoherentCrystal_restrictSheafOfModules_changeBaseModulePullback
-    (N : SheafOfModules.{u} (crystallineStructureSheaf S')) (hN : N.IsQuasicoherentOnSite) :
+    (N : SheafOfModules.{u} (crystallineStructureSheaf S')) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
     IsQuasiCoherentCrystal S
       (restrictSheafOfModules ((changeBaseModulePullback S S' f g h).obj N)) :=
   isQuasiCoherentCrystal_restrictSheafOfModules
@@ -258,3 +259,6 @@ theorem isQuasiCoherentCrystal_restrictSheafOfModules_sigmaModulePullback' :
     E.isFiniteLocallyFreeQuasicoherentCrystal.isQuasicoherentOnSite
 
 end Crystalline.FCrystal
+end
+end
+end Stacks

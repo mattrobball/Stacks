@@ -55,6 +55,7 @@ projection keeps the rewrites in such goals from having to abstract over that un
 * [Stacks Project, Tag 0BTM](https://stacks.math.columbia.edu/tag/0BTM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -62,13 +63,14 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-- A relative gluing datum, read as a gluing datum over the base: the overlaps are the
 preimages of the members of the cover of the base. -/
 @[implicit_reducible]
-def Scheme.RelativeGlueData.toGlueDataOverBase {S : Scheme.{u}}
+def Scheme.RelativeGlueData.toGlueDataOverBase {S : AlgebraicGeometry.Scheme.{u}}
     (G : Scheme.RelativeGlueData S) : Scheme.GlueDataOverBase S where
   J := G.J
   obj := G.obj
@@ -84,7 +86,7 @@ def Scheme.RelativeGlueData.toGlueDataOverBase {S : Scheme.{u}}
 
 namespace DescentDatum
 
-variable {S X : Scheme.{u}} {f : X ⟶ S}
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
 
 attribute [local implicit_reducible] restrictOpen
 
@@ -193,8 +195,8 @@ def BaseChartFamily.toGluedChartFamily {D : DescentDatum f} (C : D.BaseChartFami
   proj_comp_ι := C.homOfLE_comp_chartProj_comp_ι
   proj_preimage_overlap i j := by
     change C.chartProj i ⁻¹ᵁ (C.glue.proj i ⁻¹ᵁ C.glue.base j) = _
-    rw [← Scheme.Hom.comp_preimage, ← (C.isPullback_chartProj i).w, Category.assoc,
-      Scheme.Hom.comp_preimage]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← (C.isPullback_chartProj i).w, Category.assoc,
+      AlgebraicGeometry.Scheme.Hom.comp_preimage]
     rfl
 
 /-- **A descent datum with a family of charts over an open cover of the base is effective.**
@@ -213,3 +215,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

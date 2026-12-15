@@ -35,6 +35,7 @@ the stages.
 * [Stacks Project, Tag 096S](https://stacks.math.columbia.edu/tag/096S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -123,3 +124,4 @@ end
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

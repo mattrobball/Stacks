@@ -26,31 +26,33 @@ quasi-compact open of that affine.
 
 @[expose] public section
 
+namespace Stacks
 open TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Opens
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Opens
 
-variable {X : Scheme.{u}} (P : X.Opens → Prop)
-  (haff : ∀ W : X.Opens, IsAffineOpen W → P W)
+variable {X : AlgebraicGeometry.Scheme.{u}} (P : X.Opens → Prop)
+  (haff : ∀ W : X.Opens, AlgebraicGeometry.IsAffineOpen W → P W)
   (hmv : ∀ U V : X.Opens, P U → P V → P (U ⊓ V) → P (U ⊔ V))
 
 include haff hmv in
 /-- Finite unions of basic opens of an affine open satisfy `P`. -/
-theorem mayerVietoris_induction_basicOpen {V : X.Opens} (hV : IsAffineOpen V) :
+theorem mayerVietoris_induction_basicOpen {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) :
     ∀ (n : ℕ) (s : Finset Γ(X, V)), s.card ≤ n → P (⨆ f ∈ s, X.basicOpen f) := by
   intro n
   induction n with
   | zero =>
     intro s hs
     rw [Finset.card_eq_zero.mp (Nat.le_zero.mp hs)]
-    simpa using haff ⊥ (isAffineOpen_bot X)
+    simpa using haff ⊥ (AlgebraicGeometry.isAffineOpen_bot X)
   | succ n ih =>
     intro s hs
     classical
     induction s using Finset.induction_on with
-    | empty => simpa using haff ⊥ (isAffineOpen_bot X)
+    | empty => simpa using haff ⊥ (AlgebraicGeometry.isAffineOpen_bot X)
     | insert g t hg _ =>
       have ht : t.card ≤ n := by
         rw [Finset.card_insert_of_notMem hg] at hs
@@ -61,7 +63,7 @@ theorem mayerVietoris_induction_basicOpen {V : X.Opens} (hV : IsAffineOpen V) :
       have hinter : (⨆ f ∈ t, X.basicOpen f) ⊓ X.basicOpen g =
           ⨆ h ∈ t.image (· * g), X.basicOpen h := by
         rw [Finset.iSup_finset_image, iSup₂_inf_eq]
-        simp only [Scheme.basicOpen_mul]
+        simp only [AlgebraicGeometry.Scheme.basicOpen_mul]
       rw [hunion]
       refine hmv _ _ (ih t ht) (haff _ (hV.basicOpen g)) ?_
       rw [hinter]
@@ -71,7 +73,7 @@ include haff hmv in
 /-- **The Mayer–Vietoris induction principle over an affine open.** If `P` holds for affine opens
 and passes from `U`, `V`, `U ⊓ V` to `U ⊔ V`, then it holds for every quasi-compact open `W`
 contained in an affine open. -/
-theorem mayerVietoris_induction_of_le_affine {V W : X.Opens} (hV : IsAffineOpen V) (hWV : W ≤ V)
+theorem mayerVietoris_induction_of_le_affine {V W : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hWV : W ≤ V)
     (hW : IsCompact (W : Set X)) : P W := by
   classical
   have hcov : ∀ x ∈ (W : Set X), ∃ f : Γ(X, V), X.basicOpen f ≤ W ∧ x ∈ X.basicOpen f :=
@@ -99,10 +101,10 @@ quasi-compact open. -/
 theorem mayerVietoris_induction [QuasiSeparatedSpace X] {W : X.Opens}
     (hW : IsCompact (W : Set X)) : P W := by
   classical
-  obtain ⟨s, hs, rfl⟩ := isCompact_iff_finite_and_eq_biUnion_affineOpens.mp hW
+  obtain ⟨s, hs, rfl⟩ := AlgebraicGeometry.isCompact_iff_finite_and_eq_biUnion_affineOpens.mp hW
   lift s to Finset X.affineOpens using hs
   induction s using Finset.induction_on with
-  | empty => simpa using haff ⊥ (isAffineOpen_bot X)
+  | empty => simpa using haff ⊥ (AlgebraicGeometry.isAffineOpen_bot X)
   | insert V t _ ih =>
     have hunion : (⨆ i ∈ (↑(insert V t) : Set X.affineOpens), (i : X.Opens)) =
         (⨆ i ∈ (↑t : Set X.affineOpens), (i : X.Opens)) ⊔ V := by
@@ -116,3 +118,4 @@ theorem mayerVietoris_induction [QuasiSeparatedSpace X] {W : X.Opens}
       (htc.inter_of_isOpen V.property.isCompact (Opens.isOpen _) (Opens.isOpen _))
 
 end AlgebraicGeometry.Scheme.Opens
+end Stacks

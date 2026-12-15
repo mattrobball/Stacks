@@ -20,10 +20,11 @@ isomorphisms.  So it is a `Λ`-linear isomorphism `H²_c(X_k̄, ℱ_ρ) ≃ M_π
   (`AlgebraicGeometry.compactSupportGeometricTwistEquiv_apply_ofMul`).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry Stacks.GroupCohomology Stacks.Frobenius Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry Stacks.GroupCohomology Stacks.Frobenius Stacks.EtaleCohomology
 
 universe u
 
@@ -64,12 +65,12 @@ theorem bijective_compactSupportGeometricCoinvariantsMap
       ((finiteTypeContinuousModuleRes Λ (etaleFundamentalGroupMap
         (fieldBaseChangeObjProj B X f kbar (contains_fieldBaseChange_of_isCurve B X f kbar)).hom
           y)).obj ρ)
-  have h2 : Function.Bijective (((etaleModuleGlobalSections.{u, 0} Λ
-      (geometricSmoothModel f j kbar).Vb).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+  have h2 : Function.Bijective (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ
+      (geometricSmoothModel f j kbar).Vb) ((2 : ℕ) : ℤ))).map
       ((etaleModuleExtensionByZero.{u, 0} Λ (geometricSmoothModel f j kbar).j).map
         ((representationSheafFieldBaseChangeIso B X f kbar Λ y).hom.app ρ))).hom :=
-    (((etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb).rightDerivedPlus
-      ((2 : ℕ) : ℤ)).mapIso ((etaleModuleExtensionByZero.{u, 0} Λ
+    (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ (geometricSmoothModel f j kbar).Vb)
+      ((2 : ℕ) : ℤ))).mapIso ((etaleModuleExtensionByZero.{u, 0} Λ
         (geometricSmoothModel f j kbar).j).mapIso
           ((representationSheafFieldBaseChangeIso B X f kbar Λ y).app ρ))).toLinearEquiv.bijective
   rw [compactSupportGeometricCoinvariantsMap_eq]
@@ -163,3 +164,4 @@ end Theta
 end AlgebraicGeometry
 
 end
+end Stacks

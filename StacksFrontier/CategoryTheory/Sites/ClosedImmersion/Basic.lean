@@ -54,9 +54,10 @@ with sections the objectwise ring-homomorphism kernel; its inclusion is the cano
 * [Stacks Project, Tag 08M3](https://stacks.math.columbia.edu/tag/08M3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local implicit_reducible] SheafOfModules.unit PresheafOfModules.unit
 
@@ -166,3 +167,4 @@ end ClosedRingedImmersion
 end AlgebraicGeometry
 
 end
+end Stacks

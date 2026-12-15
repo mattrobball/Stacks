@@ -61,8 +61,8 @@ attribute [local implicit_reducible] SheafOfModules.toSheaf
 
 open Opposite AlgebraicTopology
 
-variable (hq : q.IsFiberedInGroupoids)
-  (h : ∀ n, (tupleStructureFunctor B S hS q f n).IsFiberedInGroupoids)
+variable (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+  (h : ∀ n, (CategoryTheory.Functor.IsFiberedInGroupoids (tupleStructureFunctor B S hS q f n)))
 
 include hq h in
 /-- The projection of the degree-`n` term of the relative Čech nerve to `𝒳` is continuous for the
@@ -507,8 +507,8 @@ private lemma cechModuleComplexSheafIso_hom_f (n : ℕ) :
       (presheafToSheaf (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
         AddCommGrpCat.{max u vᵤ vₓ wᵤ wₓ a}).map
         (cechModulePresheafIso.{u, vᵤ, vₓ, wᵤ, wₓ, a} B S hS q f τ hq M n).hom := by
-  simp only [Functor.mapHomologicalComplex_obj_X, Stack.ringStructureSheafCore_obj,
-    BigFppfOver.structureSheaf_obj, complex_X, cechModuleComplexSheafIso,
+  simp only [Functor.mapHomologicalComplex_obj_X, AlgebraicGeometry.Stack.ringStructureSheafCore_obj,
+    AlgebraicGeometry.BigFppfOver.structureSheaf_obj, complex_X, cechModuleComplexSheafIso,
     alternatingCofaceMapComplex, AlternatingCofaceMapComplex.map,
     AlternatingCofaceMapComplex.obj, CochainComplex.of, cechModuleCosimplicial,
     Functor.comp_obj, mapAlternatingCofaceIso, cosimplicial, cechModuleCosimplicialSheafIso,
@@ -541,7 +541,7 @@ private lemma cechModuleAugmentation_sheafIso :
   rw [Category.assoc, ← Functor.map_comp, cechModuleAugmentation_presheafIso]
   rfl
 
-variable (hp : p.IsFiberedInGroupoids) (hf : p.IsFibredOneMorphism q f)
+variable (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hf : (CategoryTheory.Functor.IsFibredOneMorphism p q f))
   (hcover : ∀ x : 𝒳, ∃ R : Presieve x,
     Sieve.generate R ∈ AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ x ∧
       ∀ ⦃y : 𝒳⦄ (g : y ⟶ x), R g → ∃ z : 𝒰, Nonempty (y ≅ f.obj z))

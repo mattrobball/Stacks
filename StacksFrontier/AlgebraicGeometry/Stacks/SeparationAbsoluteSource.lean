@@ -151,17 +151,19 @@ the implementation notes there.
 * [Stacks Project, Tag 050L](https://stacks.math.columbia.edu/tag/050L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w w'
 
 section ChangeOfBase
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
 
 /-- **The 2-fibre product `𝒳 ×_{f, 𝒴, f} 𝒳` formed over `S'` after Construction A is the one
@@ -176,7 +178,7 @@ needed, because `relocalizeBase` *is* strictly over the site and the two compari
 inverse as an equality of functors
 (`CategoryTheory.TwoFibreProductOver.unrelocalizeBase_comp_relocalizeBase`). -/
 def unrelocalizeBaseFunctor
-    (𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (f : 𝒳 ⟶ 𝒴) :
+    (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (f : 𝒳 ⟶ 𝒴) :
     (twoFibreProduct B S' hS' (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒴)
         (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳)
         (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳)
@@ -184,16 +186,16 @@ def unrelocalizeBaseFunctor
         (changeBaseHom B S S' hS hS' g f).hom).val ⥤ᵇ
       (changeBaseFiberedInGroupoids B S S' hS hS' g
         (twoFibreProduct B S hS 𝒴 𝒳 𝒳 f.hom f.hom)).val where
-  toFunctor := TwoFibreProductOver.unrelocalizeBase g f.hom.w f.hom.w
+  toFunctor := CategoryTheory.TwoFibreProductOver.unrelocalizeBase g f.hom.w f.hom.w
   w := by
-    have key := TwoFibreProductOver.unrelocalizeBase_comp_relocalizeBase g
+    have key := CategoryTheory.TwoFibreProductOver.unrelocalizeBase_comp_relocalizeBase g
       (F := f.hom.toFunctor) (G := f.hom.toFunctor) f.hom.w f.hom.w
-    have h2 : TwoFibreProductOver.unrelocalizeBase g
+    have h2 : CategoryTheory.TwoFibreProductOver.unrelocalizeBase g
           (F := f.hom.toFunctor) (G := f.hom.toFunctor) f.hom.w f.hom.w ⋙
-        (TwoFibreProductOver.relocalizeBase g ⋙
-          TwoFibreProductOver.structureFunctor (𝒳.val.p ⋙ Over.map g) (𝒳.val.p ⋙ Over.map g)
+        (CategoryTheory.TwoFibreProductOver.relocalizeBase g ⋙
+          CategoryTheory.TwoFibreProductOver.structureFunctor (𝒳.val.p ⋙ Over.map g) (𝒳.val.p ⋙ Over.map g)
             (𝒴.val.p ⋙ Over.map g) f.hom.toFunctor f.hom.toFunctor) =
-        TwoFibreProductOver.structureFunctor (𝒳.val.p ⋙ Over.map g) (𝒳.val.p ⋙ Over.map g)
+        CategoryTheory.TwoFibreProductOver.structureFunctor (𝒳.val.p ⋙ Over.map g) (𝒳.val.p ⋙ Over.map g)
             (𝒴.val.p ⋙ Over.map g) f.hom.toFunctor f.hom.toFunctor := by
       rw [← Functor.assoc, key, Functor.id_comp]
     exact h2
@@ -203,13 +205,13 @@ functor of `CategoryTheory.TwoFibreProductOver.relocalizeBaseEquivalence`, whose
 are that the two legs of the 2-fibre product are strictly over the site — here both the
 compatibility of `f`. -/
 theorem isEquivalence_unrelocalizeBaseFunctor
-    (𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (f : 𝒳 ⟶ 𝒴) :
+    (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (f : 𝒳 ⟶ 𝒴) :
     Functor.IsEquivalence (unrelocalizeBaseFunctor B S S' hS hS' g 𝒳 𝒴 f).toFunctor :=
-  (TwoFibreProductOver.relocalizeBaseEquivalence g f.hom.w f.hom.w).isEquivalence_inverse
+  (CategoryTheory.TwoFibreProductOver.relocalizeBaseEquivalence g f.hom.w f.hom.w).isEquivalence_inverse
 
 /-- The identity based functor on the change of base of a fibered category is an equivalence. -/
 private theorem isEquivalence_id_changeBaseFiberedInGroupoids
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) :
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) :
     Functor.IsEquivalence
       (BasedFunctor.id (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳).val).toFunctor :=
   inferInstanceAs (Functor.IsEquivalence
@@ -227,7 +229,7 @@ representability to `changeBase (Δ_f)`, and **Stacks 0457** carries it from the
 2-commutativity isomorphism is the identity by
 `AlgebraicGeometry.Stack.relativeDiagonalBasedFunctor_changeBase`. -/
 theorem isRepresentableByAlgebraicSpaces_relativeDiagonal_changeBase
-    (𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (f : 𝒳 ⟶ 𝒴)
+    (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (f : 𝒳 ⟶ 𝒴)
     (h : IsRepresentableByAlgebraicSpaces B S hS
       (relativeDiagonalBasedFunctor B S hS 𝒳 𝒴 f.hom)) :
     IsRepresentableByAlgebraicSpaces B S' hS'
@@ -260,8 +262,8 @@ declaration's implementation notes record as needing
 to `changeBase (Δ_f)`, and **Stacks 0457**
 (`AlgebraicGeometry.Stack.relativeProperty_of_equivalences`) moves it from there to
 `Δ_{changeBase f}`. -/
-theorem hasEtaleChartProperty_relativeDiagonal_changeBase (P : MorphismProperty Scheme.{u})
-    (𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (f : 𝒳 ⟶ 𝒴)
+theorem hasEtaleChartProperty_relativeDiagonal_changeBase (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (f : 𝒳 ⟶ 𝒴)
     (h : HasEtaleChartProperty B S hS P (relativeDiagonal.{u, u, u + 1} B S hS 𝒳 𝒴 f)) :
     HasEtaleChartProperty B S' hS' P
       (relativeDiagonal.{u, u, u + 1} B S' hS'
@@ -319,15 +321,15 @@ theorem isQuasiDM_changeBaseHomAlgebraicStacks (f : 𝒳 ⟶ 𝒴)
     AlgebraicStacks.IsQuasiDM B S' hS'
       (changeBaseHomAlgebraicStacks.{u, w, w'} B S S' hS hS' g f) :=
   hasEtaleChartProperty_relativeDiagonal_changeBase B S S' hS hS' g
-    ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-      (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+    ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+      (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     𝒳.val 𝒴.val f.hom hf
 
 end ChangeOfBase
 
 section OverBase
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
 /-- **Stacks 050L, part (3).** If `𝒴` is separated over `S` and the 1-morphism `f : 𝒳 ⟶ 𝒴` is
@@ -347,7 +349,7 @@ end OverBase
 
 section Absolute
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
 /-- **Stacks 04X6 on a 1-morphism, at the terminal base.** A 1-morphism of algebraic stacks over
@@ -440,3 +442,4 @@ end Absolute
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

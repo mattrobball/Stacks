@@ -144,7 +144,7 @@ def restrictTopTildeIso (ω : ModuleCat.{u} R) :
     (Scheme.Modules.pullbackCongr (isoSpec_hom_specMap_ΓSpecIso_inv R).symm).app _ ≪≫
     ((Scheme.Modules.pullbackComp _ _).app _).symm ≪≫
     (Scheme.Modules.pullback _).mapIso
-      ((pullbackTildeIso R Γ(Spec R, ⊤) (Scheme.ΓSpecIso R).inv).app ω) ≪≫
+      ((AlgebraicGeometry.pullbackTildeIso R Γ(Spec R, ⊤) (Scheme.ΓSpecIso R).inv).app ω) ≪≫
     ((Scheme.Modules.restrictFunctorIsoPullback _).app _).symm
 
 /-- **`ω̃[-k]` is a dualizing complex on `Spec R` when `ω[-k]` is one over `R`.** The single
@@ -203,7 +203,7 @@ namespace Stacks.Duality.ProjectiveSpace
 
 open Stacks.AlgebraicGeometry.ProjTwistTensorPow (twistOver)
 open Stacks.RelativeVeryAmple (tensorModules pullbackTensorModulesIso tensorModulesMapIso)
-open AlgebraicGeometry.ProjectiveSpace (standardOpen iSup_standardOpen_eq_top
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpace (standardOpen iSup_standardOpen_eq_top
   isAffineOpen_standardOpen)
 
 attribute [local instance] MvPolynomial.gradedAlgebra
@@ -232,10 +232,10 @@ def twistOverRestrictStandardOpenIso (d : ℤ) (i : Fin (n + 1)) :
     (Scheme.Modules.restrictFunctor (standardOpen n S i).ι).obj (twistOver n S d) ≅
       SheafOfModules.unit (standardOpen n S i).toScheme.ringCatSheaf :=
   Stacks.AlgebraicGeometry.ProjTwistMono.restrictPullbackIsoUnit
-    (projectiveSpaceOver.toIntegralAtUniverse n S) (standardOpen n S i) _
+    (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S) (standardOpen n S i) _
     (AlgebraicGeometry.Proj.basicOpen
       (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ)) (MvPolynomial.X i))
-    (projectiveSpaceOver.toIntegralAtUniverse n S ∣_ _) (morphismRestrict_ι _ _)
+    (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S ∣_ _) (morphismRestrict_ι _ _)
     (Stacks.TwistPullbackChart.degreeOnePullbackTwistIsoUnit _
       (Stacks.SectionsToProjectiveSpace.X_mem_coordGrading_one i) d)
 
@@ -246,7 +246,7 @@ section Standard
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] AlgebraicGeometry.preservesFiniteLimits_modulesPullback_of_flat
   AlgebraicGeometry.preservesFiniteColimits_modulesPullback AlgebraicGeometry.pullback_additive
-attribute [local instance] projectiveSpaceOver_isLocallyNoetherian
+attribute [local instance] AlgebraicGeometry.projectiveSpaceOver_isLocallyNoetherian
 
 /-- **`(p^*ω̃_A)[-k]` is a dualizing complex on `ℙⁿ_A`**, at the standard model, when `ω_A[-k]`
 is one over `A`. The structure morphism `p` is smooth, hence syntomic, so this is the ascent
@@ -256,13 +256,13 @@ theorem isDualizingComplex_singleFunctor_pullback_tilde_standard (ωA : ModuleCa
     (hω : Dualizing.IsDualizingComplex
       ((DerivedCategory.singleFunctor (ModuleCat.{u} A) k).obj ωA)) :
     IsDualizingComplex ((DerivedCategory.singleFunctor _ k).obj
-      ((Scheme.Modules.pullback (projectiveSpaceOver n (Spec (.of A)) ↘ Spec (.of A))).obj
+      ((Scheme.Modules.pullback (AlgebraicGeometry.projectiveSpaceOver n (Spec (.of A)) ↘ Spec (.of A))).obj
         ((tilde.functor (.of A)).obj ωA))) := by
-  let p := projectiveSpaceOver n (Spec (.of A)) ↘ Spec (.of A)
+  let p := AlgebraicGeometry.projectiveSpaceOver n (Spec (.of A)) ↘ Spec (.of A)
   exact isDualizingComplex_of_iso
-    ((Scheme.Modules.derivedPullbackIsoMapDerivedCategory p).app _ ≪≫
+    ((AlgebraicGeometry.Scheme.Modules.derivedPullbackIsoMapDerivedCategory p).app _ ≪≫
       ((Scheme.Modules.pullback p).mapDerivedCategorySingleFunctor k).app _)
-    (isDualizingComplex_derivedPullback_of_syntomic p (syntomic_of_smooth p) _
+    (isDualizingComplex_derivedPullback_of_syntomic p (AlgebraicGeometry.syntomic_of_smooth p) _
       (isQuasicoherent_homology_singleFunctor_obj_of_degree _ inferInstance k)
       (isDualizingComplex_singleFunctor_tilde (.of A) ωA k hω))
 
@@ -273,8 +273,8 @@ theorem isDualizingComplex_singleFunctor_pullback_tensor_twistOver_standard
       ((DerivedCategory.singleFunctor (ModuleCat.{u} A) k).obj ωA)) :
     IsDualizingComplex ((DerivedCategory.singleFunctor _ k).obj
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-          (projectiveSpaceOver n (Spec (.of A))).toRingedSpace.sheaf).obj
-        ((Scheme.Modules.pullback (projectiveSpaceOver n (Spec (.of A)) ↘ Spec (.of A))).obj
+          (AlgebraicGeometry.projectiveSpaceOver n (Spec (.of A))).toRingedSpace.sheaf).obj
+        ((Scheme.Modules.pullback (AlgebraicGeometry.projectiveSpaceOver n (Spec (.of A)) ↘ Spec (.of A))).obj
           ((tilde.functor (.of A)).obj ωA))).obj
         (twistOver n (Spec (.of A)) d))) :=
   isDualizingComplex_singleFunctor_of_restrict_iso k (standardOpen n (Spec (.of A)))
@@ -285,7 +285,7 @@ theorem isDualizingComplex_singleFunctor_pullback_tensor_twistOver_standard
 
 end Standard
 
-attribute [local instance] projectiveSpaceOver_isLocallyNoetherian
+attribute [local instance] AlgebraicGeometry.projectiveSpaceOver_isLocallyNoetherian
 
 /-- **The twisted dualizing module of projective space is a dualizing complex.** Let `A` be a
 Noetherian ring with a dualizing module `ω_A` ([Stacks, Tag 0B4R]), let
@@ -299,11 +299,11 @@ the chart computation of the projective route to [Stacks, Tag 0AA3]: on the stan
 dualizing by [Stacks, Tag 0A7J]. -/
 theorem isDualizingComplex_singleFunctor_pullback_tensor_twistOver (ωA : ModuleCat.{u} A)
     (hωA : IsDualizingRingModule A ωA) (d k : ℤ)
-    [h : HasDerivedCategory.{w} (projectiveSpaceOver n (Spec (.of A))).Modules] :
+    [h : HasDerivedCategory.{w} (AlgebraicGeometry.projectiveSpaceOver n (Spec (.of A))).Modules] :
     IsDualizingComplex ((DerivedCategory.singleFunctor _ k).obj
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-          (projectiveSpaceOver n (Spec (.of A))).toRingedSpace.sheaf).obj
-        ((Scheme.Modules.pullback (projectiveSpaceOver n (Spec (.of A)) ↘ Spec (.of A))).obj
+          (AlgebraicGeometry.projectiveSpaceOver n (Spec (.of A))).toRingedSpace.sheaf).obj
+        ((Scheme.Modules.pullback (AlgebraicGeometry.projectiveSpaceOver n (Spec (.of A)) ↘ Spec (.of A))).obj
           ((tilde.functor (.of A)).obj ωA))).obj
         (twistOver n (Spec (.of A)) d))) :=
   (isDualizingComplex_singleFunctor_model_iff (HasDerivedCategory.standard _) h k _).2

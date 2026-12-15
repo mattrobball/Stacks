@@ -83,7 +83,7 @@ image itself.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry
 
 namespace Stacks.Cohomology.UnboundedComplexes
 
@@ -100,7 +100,7 @@ Stacks 079P, `Stacks.Injectives.exists_kInjective_resolution_of_grothendieck`. -
 theorem hasPointwiseRightDerivedFunctor {H : Type u₂} [Category.{v₂} H]
     (F : HomotopyCategory A (ComplexShape.up ℤ) ⥤ H) :
     F.HasPointwiseRightDerivedFunctor (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{v, v₂,
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{v, v₂,
     v₂, u, u₂, u₂} F Stacks.Injectives.exists_kInjective_resolution_of_grothendieck).1
 
 /-- **Stacks 07A5**, second assertion: the right derived functor of a functor on the unbounded
@@ -114,7 +114,7 @@ theorem isIso_app_of_isKInjective {H : Type u₂} [Category.{v₂} H]
     [RF.IsRightDerivedFunctor α (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))]
     (I : CochainComplex A ℤ) (hI : I.IsKInjective) :
     IsIso (α.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{v, v₂,
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{v, v₂,
     v₃, u, u₂, u₃} F Stacks.Injectives.exists_kInjective_resolution_of_grothendieck).2 L RF α I hI
 
 /-- Every object of the unbounded derived category of a Grothendieck abelian category is

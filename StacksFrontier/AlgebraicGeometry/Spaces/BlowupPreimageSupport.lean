@@ -28,15 +28,17 @@ since `x ∉ |Z|`, the point `x'` is not on `E`, so it is on `Z'`.
 * [Stacks Project, Tag 085T](https://stacks.math.columbia.edu/tag/085T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X X' : AlgebraicSpaces B S hS}
 
 /-- **The points of a closed subspace with inverse image `Z' + dE` lie in `|Z| ∪ |b|(|Z'|)`.**
@@ -92,3 +94,4 @@ theorem subspacePointSet_subset_union_image_of_preimage_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -306,14 +306,14 @@ summand, `internalHomSheafStalkEquivOfIsFiniteFreeSummand`, which is where the c
 terms of `E` enters. -/
 def sheafHomComplexStalkDegreeEquiv
     (hE : {i : ℤ | ¬ IsZero (E.X i)}.Finite)
-    (hterm : ∀ i : ℤ, RingedSite.IsFiniteFreeSummand (ringedSite Rc) (E.X i))
+    (hterm : ∀ i : ℤ, AlgebraicGeometry.RingedSite.IsFiniteFreeSummand (ringedSite Rc) (E.X i))
     (n : ℤ) (x : X) :
-    modStalk ((RingedSite.sheafHomComplex (ringedSite Rc) E F).obj.X n) x
+    modStalk ((AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E F).obj.X n) x
         ≃ₗ[ringStalk Rc x]
       ⨁ q : ℤ, (modStalk (E.X (-q)) x →ₗ[ringStalk Rc x] modStalk (F.X (n - q)) x) :=
   (modStalkMapEquiv (strictlyPerfectHomDegreeIso Rc E F hE n) x).trans
     ((modStalkCoprodEquiv
-        (fun q : ℤ => RingedSite.internalHomSheaf (ringedSite Rc) (E.X (-q)) (F.X (n - q)))
+        (fun q : ℤ => AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) (E.X (-q)) (F.X (n - q)))
         x).symm.trans
       (directSumLequivOfFamily fun q : ℤ =>
         internalHomSheafStalkEquivOfIsFiniteFreeSummand Rc (E.X (-q)) (F.X (n - q))
@@ -665,10 +665,10 @@ No hypothesis on `E` or `F`. In particular this applies with `F` the structure s
 degree zero, which is the case Stacks 0G02 needs. -/
 @[ega "0 4.1.5" "more general"]
 def sheafHomComplexStalkChainMap (x : X) :
-    modStalkAbComplex (RingedSite.sheafHomComplex (ringedSite Rc) E F).obj x ⟶
+    modStalkAbComplex (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E F).obj x ⟶
       (modStalkComplex E x).HomComplex (modStalkComplex F x) :=
   sheafHomComplexStalkComparison
-    (ofSite Rc E F (RingedSite.sheafHomComplex (ringedSite Rc) E F)) x
+    (ofSite Rc E F (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E F)) x
 
 end Canonical
 

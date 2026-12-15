@@ -25,14 +25,16 @@ cochain complexes `double f ⟶ double g` whose two nonzero components are `p : 
   natural.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
-  CategoryTheory.Pretriangulated HomologicalComplex
+open _root_.CategoryTheory CategoryTheory.Category CategoryTheory.Limits
+  _root_.CategoryTheory.Pretriangulated HomologicalComplex
 
 universe w v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 section
 
@@ -63,16 +65,16 @@ theorem doubleToMappingCone_naturality
     (hφ₀ : φ.f i₀ = (doubleXIso₀ f hi₀₁).hom ≫ p ≫ (doubleXIso₀ g hi₀₁).inv)
     (hφ₁ : φ.f i₁ = (doubleXIso₁ f hi₀₁ h).hom ≫ q ≫ (doubleXIso₁ g hi₀₁ h).inv) :
     doubleToMappingCone f hi₀₁ ≫
-        mappingCone.map ((single C (ComplexShape.up ℤ) i₁).map f)
+        CochainComplex.mappingCone.map ((single C (ComplexShape.up ℤ) i₁).map f)
           ((single C (ComplexShape.up ℤ) i₁).map g)
           ((single C (ComplexShape.up ℤ) i₁).map p)
           ((single C (ComplexShape.up ℤ) i₁).map q) comm =
       φ ≫ doubleToMappingCone g hi₀₁ := by
   refine from_double_hom_ext ?_ ?_ <;> rw [comp_f, comp_f]
   · rw [hφ₀]
-    simp [doubleToMappingCone, mappingCone.map, single_map_f_self]
+    simp [doubleToMappingCone, CochainComplex.mappingCone.map, single_map_f_self]
   · rw [hφ₁]
-    simp [doubleToMappingCone, mappingCone.map, single_map_f_self]
+    simp [doubleToMappingCone, CochainComplex.mappingCone.map, single_map_f_self]
 
 end
 
@@ -96,23 +98,23 @@ theorem doubleProjQ_naturality (φ : double f hi₀₁ ⟶ double g hi₀₁)
       (single C (ComplexShape.up ℤ) i₁).map p ≫ (single C (ComplexShape.up ℤ) i₁).map g := by
     rw [← Functor.map_comp, ← Functor.map_comp, double_hom_comm f g hi₀₁ h p q φ hφ₀ hφ₁]
   have hsq : DerivedCategory.Q.map (doubleToMappingCone f hi₀₁) ≫
-      DerivedCategory.Q.map (mappingCone.map ((single C (ComplexShape.up ℤ) i₁).map f)
+      DerivedCategory.Q.map (CochainComplex.mappingCone.map ((single C (ComplexShape.up ℤ) i₁).map f)
         ((single C (ComplexShape.up ℤ) i₁).map g) ((single C (ComplexShape.up ℤ) i₁).map p)
         ((single C (ComplexShape.up ℤ) i₁).map q) comm) =
       DerivedCategory.Q.map φ ≫ DerivedCategory.Q.map (doubleToMappingCone g hi₀₁) := by
     rw [← Functor.map_comp, ← Functor.map_comp,
       doubleToMappingCone_naturality f g hi₀₁ h p q comm φ hφ₀ hφ₁]
-  have htri : DerivedCategory.Q.map (mappingCone.map
+  have htri : DerivedCategory.Q.map (CochainComplex.mappingCone.map
           ((single C (ComplexShape.up ℤ) i₁).map f) ((single C (ComplexShape.up ℤ) i₁).map g)
           ((single C (ComplexShape.up ℤ) i₁).map p)
           ((single C (ComplexShape.up ℤ) i₁).map q) comm) ≫
         (DerivedCategory.Q.mapTriangle.obj
-          (mappingCone.triangle ((single C (ComplexShape.up ℤ) i₁).map g))).mor₃ =
+          (CochainComplex.mappingCone.triangle ((single C (ComplexShape.up ℤ) i₁).map g))).mor₃ =
       (DerivedCategory.Q.mapTriangle.obj
-          (mappingCone.triangle ((single C (ComplexShape.up ℤ) i₁).map f))).mor₃ ≫
+          (CochainComplex.mappingCone.triangle ((single C (ComplexShape.up ℤ) i₁).map f))).mor₃ ≫
         ((DerivedCategory.singleFunctor C i₁).map p)⟦(1 : ℤ)⟧' :=
     ((DerivedCategory.Q.mapTriangle.map
-      (mappingCone.triangleMap ((single C (ComplexShape.up ℤ) i₁).map f)
+      (CochainComplex.mappingCone.triangleMap ((single C (ComplexShape.up ℤ) i₁).map f)
         ((single C (ComplexShape.up ℤ) i₁).map g) ((single C (ComplexShape.up ℤ) i₁).map p)
         ((single C (ComplexShape.up ℤ) i₁).map q) comm)).comm₃).symm
   have ef : (DerivedCategory.Q.mapIso (doubleIsoMappingCone f hi₀₁)).hom =
@@ -128,3 +130,4 @@ end Derived
 end CochainComplex
 
 end
+end Stacks

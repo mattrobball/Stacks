@@ -61,9 +61,10 @@ of [Stacks, Tag 0DWD] is `Dualizing.isDualizingComplex_completion_henselization`
 * [Stacks Project, Tag 0DWD](https://stacks.math.columbia.edu/tag/0DWD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -152,3 +153,4 @@ public theorem exists_isDualizingComplex_strictHenselization
 end Dualizing
 
 end
+end Stacks

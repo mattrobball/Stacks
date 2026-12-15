@@ -40,7 +40,7 @@ universe v u w z
 
 namespace Stacks.Sites.Conormal
 
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 
 variable {C : Type u} [Category.{v} C]
 variable (J : GrothendieckTopology C) [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]

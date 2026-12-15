@@ -52,28 +52,30 @@ zero ring, is covered by the empty product of Dedekind domains.
 * [Stacks Project, Tag 030C](https://stacks.math.columbia.edu/tag/030C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.NormalizationStalkAmbient
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Dimension of an affine open -/
 
 /-- The dimension of an affine open is the Krull dimension of its ring of sections. -/
-private theorem topologicalKrullDim_coe_eq_ringKrullDim {Y : Scheme.{u}} (W : Y.Opens)
-    (hW : IsAffineOpen W) :
+private theorem topologicalKrullDim_coe_eq_ringKrullDim {Y : AlgebraicGeometry.Scheme.{u}} (W : Y.Opens)
+    (hW : AlgebraicGeometry.IsAffineOpen W) :
     topologicalKrullDim (W : Set Y) = ringKrullDim Γ(Y, W) := by
   rw [← PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim]
   exact IsHomeomorph.topologicalKrullDim_eq _ hW.isoSpec.hom.homeomorph.isHomeomorph
 
 /-- On a scheme of dimension at most one the ring of sections of an affine open has Krull
 dimension at most one. -/
-theorem krullDimLE_one_sections_of_isAffineOpen {Y : Scheme.{u}}
-    (hdim : topologicalKrullDim Y ≤ 1) (W : Y.Opens) (hW : IsAffineOpen W) :
+theorem krullDimLE_one_sections_of_isAffineOpen {Y : AlgebraicGeometry.Scheme.{u}}
+    (hdim : topologicalKrullDim Y ≤ 1) (W : Y.Opens) (hW : AlgebraicGeometry.IsAffineOpen W) :
     Ring.KrullDimLE 1 Γ(Y, W) := by
   refine Ring.krullDimLE_iff.mpr ?_
   rw [← topologicalKrullDim_coe_eq_ringKrullDim W hW]
@@ -84,13 +86,13 @@ theorem krullDimLE_one_sections_of_isAffineOpen {Y : Scheme.{u}}
 /-- **The sections of the normalization over the preimage of an affine open form a finite
 product of Dedekind domains.** They are the integral closure of `Γ(X, U)` in the product of the
 residue fields of its minimal primes, and Krull–Akizuki computes that integral closure. -/
-theorem isFiniteProductOfDedekindDomains_sections_preimage_normalization {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (hdim : topologicalKrullDim X ≤ 1)
+theorem isFiniteProductOfDedekindDomains_sections_preimage_normalization {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (hdim : topologicalKrullDim X ≤ 1)
     (hfin : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
-    (U : X.Opens) (hU : IsAffineOpen U) :
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
     Stacks.IsFiniteProductOfDedekindDomains
       Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ U) := by
-  let : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+  let : IsNoetherianRing Γ(X, U) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   let : Ring.KrullDimLE 1 Γ(X, U) := krullDimLE_one_sections_of_isAffineOpen hdim U hU
   let : Algebra Γ(X, U) (minimalPrimeResidueFieldProduct Γ(X, U)) :=
     (minimalPrimeResidueFieldProductHom Γ(X, U)).toAlgebra
@@ -121,14 +123,14 @@ theorem isFiniteProductOfDedekindDomains_sections_preimage_normalization {X : Sc
 /-! ### The normalization is locally Noetherian of dimension at most one -/
 
 /-- The preimages of the affine opens of `X` cover the normalization. -/
-private def normalizationAffineCover (X : Scheme.{u})
+private def normalizationAffineCover (X : AlgebraicGeometry.Scheme.{u})
     (hfin : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
     (Scheme.normalizationScheme X hfin).OpenCover where
   I₀ := X.affineOpens
   X U := (Scheme.normalization X hfin ⁻¹ᵁ (U : X.Opens)).toScheme
   f U := (Scheme.normalization X hfin ⁻¹ᵁ (U : X.Opens)).ι
   mem₀ := by
-    rw [Scheme.presieve₀_mem_precoverage_iff]
+    rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
     refine ⟨fun y => ?_, fun _ => inferInstance⟩
     obtain ⟨-, ⟨U, hU, rfl⟩, hyU, -⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open
       (Set.mem_univ (Scheme.normalization X hfin y)) isOpen_univ
@@ -137,13 +139,13 @@ private def normalizationAffineCover (X : Scheme.{u})
 /-- **The normalization of a one-dimensional locally Noetherian scheme is locally
 Noetherian.** Over the preimage of an affine open its sections are a finite product of Dedekind
 domains, hence Noetherian, and those preimages cover it. -/
-theorem isLocallyNoetherian_normalizationScheme {X : Scheme.{u}} [IsLocallyNoetherian X]
+theorem isLocallyNoetherian_normalizationScheme {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
     (hdim : topologicalKrullDim X ≤ 1)
     (hfin : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite) :
-    IsLocallyNoetherian (Scheme.normalizationScheme X hfin) := by
-  have haff : ∀ U : X.affineOpens, IsAffine ((normalizationAffineCover X hfin).X U) := fun U =>
+    AlgebraicGeometry.IsLocallyNoetherian (Scheme.normalizationScheme X hfin) := by
+  have haff : ∀ U : X.affineOpens, AlgebraicGeometry.IsAffine ((normalizationAffineCover X hfin).X U) := fun U =>
     U.property.preimage (Scheme.normalization X hfin)
-  refine (@isLocallyNoetherian_iff_of_affine_openCover _
+  refine (@AlgebraicGeometry.isLocallyNoetherian_iff_of_affine_openCover _
     (normalizationAffineCover X hfin) haff).mpr ?_
   change ∀ U : X.affineOpens, IsNoetherianRing
     Γ((Scheme.normalization X hfin ⁻¹ᵁ (U : X.Opens)).toScheme, ⊤)
@@ -154,16 +156,16 @@ theorem isLocallyNoetherian_normalizationScheme {X : Scheme.{u}} [IsLocallyNoeth
       Γ(Scheme.normalizationScheme X hfin, Scheme.normalization X hfin ⁻¹ᵁ (U : X.Opens)) :=
     hprod.isNoetherianRing
   exact isNoetherianRing_of_ringEquiv _
-    ((Scheme.Opens.topIso
+    ((AlgebraicGeometry.Scheme.Opens.topIso
       (Scheme.normalization X hfin ⁻¹ᵁ (U : X.Opens))).symm).commRingCatIsoToRingEquiv
 
 /-- **The normalization of a scheme of dimension at most one again has dimension at most one**:
 the normalization morphism is integral. -/
-theorem topologicalKrullDim_normalizationScheme_le_one {X : Scheme.{u}}
+theorem topologicalKrullDim_normalizationScheme_le_one {X : AlgebraicGeometry.Scheme.{u}}
     (hdim : topologicalKrullDim X ≤ 1)
     (hfin : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite) :
     topologicalKrullDim (Scheme.normalizationScheme X hfin) ≤ 1 := by
-  have : IsIntegralHom (Scheme.normalization X hfin) :=
+  have : AlgebraicGeometry.IsIntegralHom (Scheme.normalization X hfin) :=
     Scheme.isIntegralHom_normalization X hfin
   exact (topologicalKrullDim_le_of_isIntegralHom (Scheme.normalization X hfin)).trans hdim
 
@@ -173,15 +175,15 @@ theorem topologicalKrullDim_normalizationScheme_le_one {X : Scheme.{u}}
 the spectrum of a finite product of Dedekind domains.** Its ring of sections is Noetherian,
 normal and of dimension at most one, so tag 030C splits it into the product of the quotients by
 its minimal primes, each of which is a Dedekind domain. -/
-theorem isFiniteProductOfDedekindDomains_sections_normalizationScheme {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (hdim : topologicalKrullDim X ≤ 1)
+theorem isFiniteProductOfDedekindDomains_sections_normalizationScheme {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (hdim : topologicalKrullDim X ≤ 1)
     (hfin : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
-    (W : (Scheme.normalizationScheme X hfin).Opens) (hW : IsAffineOpen W) :
+    (W : (Scheme.normalizationScheme X hfin).Opens) (hW : AlgebraicGeometry.IsAffineOpen W) :
     Stacks.IsFiniteProductOfDedekindDomains Γ(Scheme.normalizationScheme X hfin, W) := by
-  have : IsLocallyNoetherian (Scheme.normalizationScheme X hfin) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (Scheme.normalizationScheme X hfin) :=
     isLocallyNoetherian_normalizationScheme hdim hfin
   have : IsNoetherianRing Γ(Scheme.normalizationScheme X hfin, W) :=
-    IsLocallyNoetherian.component_noetherian ⟨W, hW⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨W, hW⟩
   have hN : IsNormal (Scheme.normalizationScheme X hfin) :=
     Scheme.isNormal_normalizationScheme X hfin
   have htfae : IsNormal (Scheme.normalizationScheme X hfin) ↔
@@ -197,3 +199,4 @@ theorem isFiniteProductOfDedekindDomains_sections_normalizationScheme {X : Schem
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -68,19 +68,19 @@ namespace AlgebraicGeometry.CompactificationOf
 
 /-- The compactification of a morphism `g = j ≫ π` with `j` an open immersion and `π` proper. -/
 @[sga "4 XVII 3.2.5"]
-def ofFactorizationGeneral {Z V T : Scheme.{u}} (g : Z ⟶ V) (j : Z ⟶ T) (π : T ⟶ V)
-    [IsOpenImmersion j] [IsProper π] (h : j ≫ π = g) : CompactificationOf (Over.mk g) :=
+def _root_.Stacks.AlgebraicGeometry.CompactificationOf.ofFactorizationGeneral {Z V T : Scheme.{u}} (g : Z ⟶ V) (j : Z ⟶ T) (π : T ⟶ V)
+    [IsOpenImmersion j] [IsProper π] (h : j ≫ π = g) : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk g) :=
   ⟨StructuredArrow.mk (Y := Over.mk π) (Over.homMk j h),
     ⟨inferInstanceAs (IsOpenImmersion j), inferInstanceAs (IsProper π)⟩⟩
 
 /-- A proper morphism is its own compactification. -/
-abbrev ofIsProper {Z V : Scheme.{u}} (p : Z ⟶ V) [IsProper p] : CompactificationOf (Over.mk p) :=
-  ofFactorizationGeneral p (𝟙 Z) p (Category.id_comp p)
+abbrev _root_.Stacks.AlgebraicGeometry.CompactificationOf.ofIsProper {Z V : Scheme.{u}} (p : Z ⟶ V) [IsProper p] : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk p) :=
+  Stacks.AlgebraicGeometry.CompactificationOf.ofFactorizationGeneral p (𝟙 Z) p (Category.id_comp p)
 
 /-- A compactification of `f'` read as a compactification of a morphism `f = f'`: the same ambient
 scheme, open immersion and structure morphism. -/
-def ofEq {Z V : Scheme.{u}} {f f' : Z ⟶ V} (h : f = f') (J : CompactificationOf (Over.mk f')) :
-    CompactificationOf (Over.mk f) :=
+def _root_.Stacks.AlgebraicGeometry.CompactificationOf.ofEq {Z V : Scheme.{u}} {f f' : Z ⟶ V} (h : f = f') (J : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f')) :
+    Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f) :=
   ⟨StructuredArrow.mk (Y := J.obj.right) (Over.homMk (U := Over.mk f) J.immersion
       (by rw [h]; exact J.immersion_toBase_general)), J.property⟩
 
@@ -113,13 +113,13 @@ variable (Λ : Type (u + 1)) [CommRing Λ] [IsNoetherianRing Λ]
 cohomology sheaf, `π_*` being exact). -/
 @[sga "4 IX 2.14" "(i)"]
 theorem isConstructibleEtaleComplex_etaleModuleDerivedDirectImageUnbounded_of_isFinite
-    {X Y : Scheme.{u}} (π : X ⟶ Y) [IsFinite π] (hπ : FinitePresentation π)
+    {X Y : Scheme.{u}} (π : X ⟶ Y) [IsFinite π] (hπ : AlgebraicGeometry.FinitePresentation π)
     (K : DerivedCategory (EtaleModules.{u, u + 1} Λ X)) (hK : IsConstructibleEtaleComplex Λ K) :
     IsConstructibleEtaleComplex Λ ((etaleModuleDerivedDirectImageUnbounded.{u, u + 1} Λ π).obj K) :=
   fun i ↦ (IsConstructibleEtaleModule Λ).prop_of_iso
     ((DerivedCategory.homologyFunctor _ i).mapIso
       ((etaleModuleDerivedDirectImageUnboundedIsoOfIsIntegralHom.{u, u + 1} Λ π).app K) ≪≫
-      ((etaleModuleDirectImage.{u, u + 1} Λ π).mapDerivedCategoryHomologyIso i).app K).symm
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModuleDirectImage.{u, u + 1} Λ π) i)).app K).symm
     (isConstructibleEtaleModule_etaleModuleDirectImage_of_isFinite Λ π hπ _ (hK i))
 
 /-- **`Rj_!` preserves `D_c`** for a quasi-compact open immersion `j : U ⟶ X` into a quasi-compact
@@ -134,7 +134,7 @@ theorem isConstructibleEtaleComplex_etaleModuleDerivedExtensionByZeroUnbounded
   fun i ↦ (IsConstructibleEtaleModule Λ).prop_of_iso
     ((DerivedCategory.homologyFunctor _ i).mapIso
       ((etaleModuleDerivedExtensionByZeroUnboundedIso.{u, u + 1} Λ j).app K) ≪≫
-      ((etaleModuleExtensionByZero.{u, u + 1} Λ j).mapDerivedCategoryHomologyIso i).app K).symm
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModuleExtensionByZero.{u, u + 1} Λ j) i)).app K).symm
     (isConstructibleEtaleModule_etaleModuleExtensionByZero Λ j _ (hK i))
 
 /-- **`Rg_!` preserves `D_c` along a quasi-finite morphism, granted the proper base change
@@ -154,7 +154,7 @@ theorem isConstructibleEtaleComplex_derivedLowerShriekUnbounded_of_locallyQuasiF
       CohomologyCommutesWithBaseChange.{u, u + 1} p)
     {Z V : Scheme.{u}} (g : Z ⟶ V) [IsSeparated g] [LocallyQuasiFinite g] [QuasiCompact g]
     [LocallyOfFinitePresentation g] [CompactSpace V] [QuasiSeparatedSpace V]
-    (J : CompactificationOf (Over.mk g)) (K : DerivedCategory (EtaleModules.{u, u + 1} Λ Z))
+    (J : AlgebraicGeometry.CompactificationOf (Over.mk g)) (K : DerivedCategory (EtaleModules.{u, u + 1} Λ Z))
     (m : ℤ) [K.IsGE m]
     (hKt : Stacks.Torsion.torsionCohomologyProperty.{u + 1} Z.smallEtaleTopology
       ((etaleModuleForgetDerived.{u, u + 1} Λ Z).obj K))
@@ -168,7 +168,7 @@ theorem isConstructibleEtaleComplex_derivedLowerShriekUnbounded_of_locallyQuasiF
   have : CompactSpace T := QuasiCompact.compactSpace_of_compactSpace π
   have : QuasiSeparatedSpace T := (quasiSeparatedSpace_of_quasiSeparated π)
   have : CompactSpace Z := QuasiCompact.compactSpace_of_compactSpace g
-  let J₀ := CompactificationOf.ofFactorizationGeneral g j π hfac.symm
+  let J₀ := AlgebraicGeometry.CompactificationOf.ofFactorizationGeneral g j π hfac.symm
   refine isConstructibleEtaleComplex_of_iso Λ
     (derivedLowerShriekUnboundedCompactificationIsoUnconditional.{u, u + 1} Λ J₀ J h095T K m
       hKt) ?_

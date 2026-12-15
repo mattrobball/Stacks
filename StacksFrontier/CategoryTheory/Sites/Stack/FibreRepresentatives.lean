@@ -69,13 +69,15 @@ over an identity; condition (4) hands that fibrewise isomorphism over directly.
 * [Stacks Project, Tag 04TU](https://stacks.math.columbia.edu/tag/04TU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w v₁ u₁ v₂ u₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
 
@@ -89,26 +91,26 @@ noncomputable def fibreRepresentative (i : Σ U : 𝒮, SmallModel.{w} (p.Fiber 
 
 /-- A representative attached to an object of the small model of `𝒳_U` lies over `U`. -/
 lemma fibreRepresentative_proj (i : Σ U : 𝒮, SmallModel.{w} (p.Fiber U)) :
-    p.obj (p.fibreRepresentative i) = i.1 :=
+    p.obj ((Functor.fibreRepresentative p i)) = i.1 :=
   ((equivSmallModel.{w} (p.Fiber i.1)).inverse.obj i.2).property
 
 /-- The full subcategory `𝒳_small` of Stacks 03ZZ: the objects of `𝒳` that are chosen
 representatives of isomorphism classes of the fibres of `p`. -/
-noncomputable def fibreRepresentatives : ObjectProperty 𝒳 := .ofObj p.fibreRepresentative
+noncomputable def fibreRepresentatives : ObjectProperty 𝒳 := .ofObj (Functor.fibreRepresentative p)
 
 /-- The objects of the cutdown form a set: they are indexed by the pairs of an object `U` of `𝒮`
 and an object of the small model of `𝒳_U`. -/
 @[stacks 03ZZ "the cutdown: a full subcategory of 𝒳 whose objects form a set"]
 instance small_fibreRepresentatives :
-    ObjectProperty.Small.{max u₁ w} (p.fibreRepresentatives) := by
+    ObjectProperty.Small.{max u₁ w} ((Functor.fibreRepresentatives p)) := by
   dsimp [fibreRepresentatives]
   infer_instance
 
 /-- Every object of `𝒳` is isomorphic over the identity of its image to a chosen representative:
 this is condition (4) of Stacks 03ZZ, whose isomorphisms are isomorphisms of a fibre. -/
-lemma isoOverId_fibreRepresentatives (X : 𝒳) : IsoOverId p p.fibreRepresentatives X := by
-  refine ⟨p.fibreRepresentative ⟨p.obj X, (equivSmallModel.{w} (p.Fiber (p.obj X))).functor.obj
-      ⟨X, rfl⟩⟩, ⟨_⟩, (Fiber.fiberInclusion (p := p) (S := p.obj X)).mapIso
+lemma isoOverId_fibreRepresentatives (X : 𝒳) : IsoOverId p (Functor.fibreRepresentatives p) X := by
+  refine ⟨(Functor.fibreRepresentative p ⟨p.obj X, (equivSmallModel.{w} (p.Fiber (p.obj X))).functor.obj
+      ⟨X, rfl⟩⟩), ⟨_⟩, (Functor.Fiber.fiberInclusion (p := p) (S := p.obj X)).mapIso
       ((equivSmallModel.{w} (p.Fiber (p.obj X))).unitIso.app ⟨X, rfl⟩), ?_⟩
   exact ((equivSmallModel.{w} (p.Fiber (p.obj X))).unitIso.app ⟨X, rfl⟩).hom.property
 
@@ -116,40 +118,41 @@ lemma isoOverId_fibreRepresentatives (X : 𝒳) : IsoOverId p p.fibreRepresentat
 covered by the small model of `𝒳_U`. -/
 @[stacks 03ZZ "the cutdown: each of its fibres is a set"]
 instance small_fiber_restrict_fibreRepresentatives (U : 𝒮) :
-    Small.{w} ((p.restrict p.fibreRepresentatives).Fiber U) := by
+    Small.{w} (((restrict p (Functor.fibreRepresentatives p))).Fiber U) := by
   refine small_of_surjective (f := fun s : SmallModel.{w} (p.Fiber U) =>
-    (⟨⟨p.fibreRepresentative ⟨U, s⟩, ⟨_⟩⟩, p.fibreRepresentative_proj ⟨U, s⟩⟩ :
-      (p.restrict p.fibreRepresentatives).Fiber U)) ?_
+    (⟨⟨(Functor.fibreRepresentative p ⟨U, s⟩), ⟨_⟩⟩, (Functor.fibreRepresentative_proj p ⟨U, s⟩)⟩ :
+      ((restrict p (Functor.fibreRepresentatives p))).Fiber U)) ?_
   rintro ⟨⟨X, hX⟩, hXU⟩
   obtain ⟨i⟩ := hX
   dsimp only [Functor.comp_obj, ObjectProperty.ι_obj] at hXU
-  have hi : i.1 = U := (p.fibreRepresentative_proj i).symm.trans hXU
+  have hi : i.1 = U := ((Functor.fibreRepresentative_proj p i)).symm.trans hXU
   subst hi
   exact ⟨i.2, rfl⟩
 
 /-- The inclusion of the cutdown is essentially surjective, because every object of `𝒳` is
 isomorphic to a chosen representative. -/
-instance essSurj_ι_fibreRepresentatives : (p.fibreRepresentatives).ι.EssSurj where
+instance essSurj_ι_fibreRepresentatives : ((Functor.fibreRepresentatives p)).ι.EssSurj where
   mem_essImage X := by
-    obtain ⟨Y, hY, e, _⟩ := p.isoOverId_fibreRepresentatives X
+    obtain ⟨Y, hY, e, _⟩ := (Functor.isoOverId_fibreRepresentatives p X)
     exact ⟨⟨Y, hY⟩, ⟨e.symm⟩⟩
 
 /-- **Stacks 03ZZ (b).** The inclusion `𝒳_small ⥤ 𝒳` of the cutdown is fully faithful and
 essentially surjective. -/
 @[stacks 03ZZ "(b): the inclusion of the cutdown is fully faithful and essentially surjective"]
-theorem isEquivalence_ι_fibreRepresentatives : (p.fibreRepresentatives).ι.IsEquivalence := {}
+theorem isEquivalence_ι_fibreRepresentatives : ((Functor.fibreRepresentatives p)).ι.IsEquivalence := {}
 
 /-- **Stacks 03ZZ (a).** If `p : 𝒳 ⥤ 𝒮` satisfies the three conditions of Stacks 026F over the
 site `(𝒮, J)`, then so does its restriction to the cutdown; that is, the cutdown is a stack. -/
 @[stacks 03ZZ "(a): the restriction of p to the cutdown satisfies the conditions of 026F"]
-theorem IsStack.fibreRepresentatives (J : GrothendieckTopology 𝒮) (hp : p.IsStack J) :
-    (p.restrict p.fibreRepresentatives).IsStack J := by
+theorem IsStack.fibreRepresentatives (J : GrothendieckTopology 𝒮) (hp : (IsStack p J)) :
+    (IsStack ((restrict p (Functor.fibreRepresentatives p))) J) := by
   refine IsStack.fullSubcategory p J hp _ ?_ ?_
   · intro _ _ Y _ _ _ _ _
-    exact p.isoOverId_fibreRepresentatives Y
+    exact (Functor.isoOverId_fibreRepresentatives p Y)
   · intro _ _ _ _ _ X _
-    exact p.isoOverId_fibreRepresentatives X.val
+    exact (Functor.isoOverId_fibreRepresentatives p X.val)
 
 end CategoryTheory.Functor
 
 end
+end Stacks

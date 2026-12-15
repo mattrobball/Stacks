@@ -71,7 +71,7 @@ instance isQuasiAffine_complementZeroLocus [IsNoetherianRing A] :
 
 /-- Over a Noetherian ring `U = Spec(A) ∖ V(𝔞)` is a Noetherian scheme. -/
 instance isNoetherian_complementZeroLocus [IsNoetherianRing A] :
-    IsNoetherian (complementZeroLocus A a : Scheme) := ⟨⟩
+    AlgebraicGeometry.IsNoetherian (complementZeroLocus A a : Scheme) := ⟨⟩
 
 /-! ### The principal formal locus as a closed subscheme -/
 

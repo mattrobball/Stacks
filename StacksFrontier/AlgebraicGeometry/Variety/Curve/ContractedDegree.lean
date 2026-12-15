@@ -57,43 +57,45 @@ has degree zero (and degree is positive on the others), which describes the cont
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace Topology
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Trivial
 
 /-- **The pullback along a morphism with one-point image is trivial.** If `g : C ⟶ Y` maps every
 point to `y`, then for every invertible `𝒪_Y`-module `L`, `g^* L ≅ 𝒪_C`. -/
-theorem Scheme.Modules.nonempty_pullback_iso_unit_of_forall_eq {C Y : Scheme.{u}} (g : C ⟶ Y)
+theorem Scheme.Modules.nonempty_pullback_iso_unit_of_forall_eq {C Y : AlgebraicGeometry.Scheme.{u}} (g : C ⟶ Y)
     (L : Y.Modules)
     [Stacks.SheafOfModules.IsInvertible Y.presheaf (structureSheafRing Y.toRingedSpace).property L]
     (y : Y) (hg : ∀ z, g.base z = y) :
-    Nonempty ((Scheme.Modules.pullback g).obj L ≅ Scheme.unitModule C) := by
+    Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback g).obj L ≅ Scheme.unitModule C) := by
   obtain ⟨V, hyV, ⟨eV⟩⟩ := Stacks.Divisors.hasTrivializingTargetCover_of_isFinite (𝟙 Y) L y
   let W : Y.Opens := 𝟙 Y ⁻¹ᵁ V
   have hrange : Set.range g.base ⊆ (W.ι.opensRange : Set Y) := by
     rintro _ ⟨z, rfl⟩
-    rw [Scheme.Opens.opensRange_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι]
     exact (hg z).symm ▸ hyV
-  let g' : C ⟶ W := IsOpenImmersion.lift W.ι g hrange
-  have hg' : g' ≫ W.ι = g := IsOpenImmersion.lift_fac _ _ _
-  let eW : (Scheme.Modules.pullback W.ι).obj L ≅ Scheme.unitModule W :=
-    ((Scheme.Modules.restrictFunctorIsoPullback W.ι).app L).symm ≪≫ eV
-  exact ⟨((Scheme.Modules.pullbackCongr hg').app L).symm ≪≫
-    ((Scheme.Modules.pullbackComp g' W.ι).app L).symm ≪≫
-    (Scheme.Modules.pullback g').mapIso eW ≪≫ Scheme.Modules.pullbackUnitIso g'⟩
+  let g' : C ⟶ W := AlgebraicGeometry.IsOpenImmersion.lift W.ι g hrange
+  have hg' : g' ≫ W.ι = g := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
+  let eW : (AlgebraicGeometry.Scheme.Modules.pullback W.ι).obj L ≅ Scheme.unitModule W :=
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback W.ι).app L).symm ≪≫ eV
+  exact ⟨((AlgebraicGeometry.Scheme.Modules.pullbackCongr hg').app L).symm ≪≫
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp g' W.ι).app L).symm ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullback g').mapIso eW ≪≫ Scheme.Modules.pullbackUnitIso g'⟩
 
 /-- **The degree of a module pulled back along a morphism with one-point image is zero.** Let
 `C` be proper of dimension at most one over a field `k` and `g : C ⟶ Y` map every point to `y`.
 For every invertible `𝒪_Y`-module `L`, `deg(g^* L) = 0`. -/
 theorem invertibleCurveDegree_pullback_eq_zero_of_forall_eq (k : Type u) [Field k]
-    {C Y : Scheme.{u}} (f : C ⟶ Spec (.of k)) [IsProper f] (hdim : topologicalKrullDim C ≤ 1)
+    {C Y : AlgebraicGeometry.Scheme.{u}} (f : C ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim C ≤ 1)
     (g : C ⟶ Y) (L : Y.Modules) [SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L]
     (y : Y) (hg : ∀ z, g.base z = y) :
-    invertibleCurveDegree k f hdim ((Scheme.Modules.pullback g).obj L) = 0 := by
+    invertibleCurveDegree k f hdim ((AlgebraicGeometry.Scheme.Modules.pullback g).obj L) = 0 := by
   obtain ⟨e⟩ := Scheme.Modules.nonempty_pullback_iso_unit_of_forall_eq g L y hg
   exact invertibleCurveDegree_eq_zero_of_iso_unit k f hdim _ e
 
@@ -110,7 +112,7 @@ of `g` is discrete. -/
 theorem isDiscrete_preimage_singleton_of_not_subsingleton_range [IrreducibleSpace X]
     [NoetherianSpace X] [QuasiSober X] [T0Space X] (hdim : topologicalKrullDim X ≤ 1)
     {g : X → Y} (hg : Continuous g) (hcl : IsClosedMap g) (hne : ¬ (Set.range g).Subsingleton)
-    (y : Y) : IsDiscrete (g ⁻¹' {y}) := by
+    (y : Y) : _root_.IsDiscrete (g ⁻¹' {y}) := by
   set η := genericPoint X
   have hη : closure ({η} : Set X) = Set.univ := (genericPoint_spec X).def
   have himg : ∀ x : X, IsClosed ({x} : Set X) → IsClosed ({g x} : Set Y) := fun x hx ↦ by
@@ -164,13 +166,13 @@ theorem isDiscrete_preimage_singleton_of_not_subsingleton_range [IrreducibleSpac
 irreducible Noetherian scheme of dimension at most one and `g : C ⟶ Y` a proper morphism whose
 image is not a point. Then `g` is finite. -/
 @[sga "1 VIII 6.1" "special case"]
-theorem Scheme.Hom.isFinite_of_not_subsingleton_range {C Y : Scheme.{u}} (g : C ⟶ Y) [IsProper g]
+theorem Scheme.Hom.isFinite_of_not_subsingleton_range {C Y : AlgebraicGeometry.Scheme.{u}} (g : C ⟶ Y) [AlgebraicGeometry.IsProper g]
     [IrreducibleSpace C] [NoetherianSpace C] (hdim : topologicalKrullDim C ≤ 1)
-    (hne : ¬ (Set.range g.base).Subsingleton) : IsFinite g := by
-  have : LocallyQuasiFinite g := locallyQuasiFinite_iff_isDiscrete_preimage_singleton.mpr
+    (hne : ¬ (Set.range g.base).Subsingleton) : AlgebraicGeometry.IsFinite g := by
+  have : AlgebraicGeometry.LocallyQuasiFinite g := AlgebraicGeometry.locallyQuasiFinite_iff_isDiscrete_preimage_singleton.mpr
     fun y ↦ isDiscrete_preimage_singleton_of_not_subsingleton_range hdim g.continuous
       g.isClosedMap hne y
-  exact IsFinite.of_isProper_of_locallyQuasiFinite g
+  exact AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite g
 
 end Finite
 
@@ -179,13 +181,13 @@ section Positive
 /-- **The pullback of an ample invertible module along a proper morphism out of an integral
 proper curve whose image is not a point has positive degree.** -/
 theorem invertibleCurveDegree_pos_of_isAmple_of_not_subsingleton_range (k : Type u) [Field k]
-    {C Y : Scheme.{u}} (f : C ⟶ Spec (.of k)) [IsProper f] [IsIntegral C] [NoetherianSpace C]
-    (hdim : topologicalKrullDim C = 1) (g : C ⟶ Y) [IsProper g]
+    {C Y : AlgebraicGeometry.Scheme.{u}} (f : C ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsIntegral C] [NoetherianSpace C]
+    (hdim : topologicalKrullDim C = 1) (g : C ⟶ Y) [AlgebraicGeometry.IsProper g]
     (hne : ¬ (Set.range g.base).Subsingleton) (L : Y.Modules)
     [SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L]
     (hL : Scheme.Modules.IsAmple Y L) :
-    0 < invertibleCurveDegree k f hdim.le ((Scheme.Modules.pullback g).obj L) :=
-  have := g.isFinite_of_not_subsingleton_range hdim.le hne
+    0 < invertibleCurveDegree k f hdim.le ((AlgebraicGeometry.Scheme.Modules.pullback g).obj L) :=
+  have := (AlgebraicGeometry.Scheme.Hom.isFinite_of_not_subsingleton_range g hdim.le hne)
   invertibleCurveDegree_pullback_pos_of_isAmple_of_isAffineHom k f hdim g L hL
 
 end Positive
@@ -197,12 +199,12 @@ section NonContracted
 `𝒪_D`-module `L`, `deg(h^* L) = [R(C) : R(D)] · deg(L)`. This is [Stacks, Tag 0AYZ] in rank
 one. -/
 theorem invertibleCurveDegree_pullback_eq_degreeOver_mul (k : Type u) [Field k]
-    {C D : Scheme.{u}} (πC : C ⟶ Spec (.of k)) (πD : D ⟶ Spec (.of k)) [IsCurve k πC]
-    [IsCurve k πD] [IsProper πC] [IsProper πD] (h : C ⟶ D) (hh : h ≫ πD = πC)
+    {C D : AlgebraicGeometry.Scheme.{u}} (πC : C ⟶ AlgebraicGeometry.Spec (.of k)) (πD : D ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k πC]
+    [IsCurve k πD] [AlgebraicGeometry.IsProper πC] [AlgebraicGeometry.IsProper πD] (h : C ⟶ D) (hh : h ≫ πD = πC)
     (hnc : ¬ ∃ y : D, ∀ x : C, h.base x = y) (L : D.Modules)
     [SheafOfModules.IsInvertible D.presheaf D.ringCatSheaf.property L] :
     invertibleCurveDegree k πC (le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := πC)))
-        ((Scheme.Modules.pullback h).obj L) =
+        ((AlgebraicGeometry.Scheme.Modules.pullback h).obj L) =
       (@degreeOver C D h _ _ (locallyOfFiniteType_of_isCurve_comp k πC πD h hh)
           (isDominant_of_not_constant k πC πD h hnc) : ℤ) *
         invertibleCurveDegree k πD (le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := πD))) L := by
@@ -212,8 +214,8 @@ theorem invertibleCurveDegree_pullback_eq_degreeOver_mul (k : Type u) [Field k]
 /-- **The degree of a non-constant morphism of proper curves is positive.** For a non-constant
 morphism `h : C ⟶ D` of proper curves over `k`, the degree `[R(C) : R(D)]` is positive. -/
 theorem degreeOver_pos_of_not_constant (k : Type u) [Field k]
-    {C D : Scheme.{u}} (πC : C ⟶ Spec (.of k)) (πD : D ⟶ Spec (.of k)) [IsCurve k πC]
-    [IsCurve k πD] [IsProper πC] [IsProper πD] (h : C ⟶ D) (hh : h ≫ πD = πC)
+    {C D : AlgebraicGeometry.Scheme.{u}} (πC : C ⟶ AlgebraicGeometry.Spec (.of k)) (πD : D ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k πC]
+    [IsCurve k πD] [AlgebraicGeometry.IsProper πC] [AlgebraicGeometry.IsProper πD] (h : C ⟶ D) (hh : h ≫ πD = πC)
     (hnc : ¬ ∃ y : D, ∀ x : C, h.base x = y) :
     0 < @degreeOver C D h _ _ (locallyOfFiniteType_of_isCurve_comp k πC πD h hh)
       (isDominant_of_not_constant k πC πD h hnc) := by
@@ -229,12 +231,12 @@ theorem degreeOver_pos_of_not_constant (k : Type u) [Field k]
 non-constant morphism `h : C ⟶ D` of proper curves and an invertible `𝒪_D`-module `L`,
 `deg(h^* L) < 0` if and only if `deg(L) < 0`. -/
 theorem invertibleCurveDegree_neg_iff_of_not_constant (k : Type u) [Field k]
-    {C D : Scheme.{u}} (πC : C ⟶ Spec (.of k)) (πD : D ⟶ Spec (.of k)) [IsCurve k πC]
-    [IsCurve k πD] [IsProper πC] [IsProper πD] (h : C ⟶ D) (hh : h ≫ πD = πC)
+    {C D : AlgebraicGeometry.Scheme.{u}} (πC : C ⟶ AlgebraicGeometry.Spec (.of k)) (πD : D ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k πC]
+    [IsCurve k πD] [AlgebraicGeometry.IsProper πC] [AlgebraicGeometry.IsProper πD] (h : C ⟶ D) (hh : h ≫ πD = πC)
     (hnc : ¬ ∃ y : D, ∀ x : C, h.base x = y) (L : D.Modules)
     [SheafOfModules.IsInvertible D.presheaf D.ringCatSheaf.property L] :
     invertibleCurveDegree k πC (le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := πC)))
-        ((Scheme.Modules.pullback h).obj L) < 0 ↔
+        ((AlgebraicGeometry.Scheme.Modules.pullback h).obj L) < 0 ↔
       invertibleCurveDegree k πD
         (le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := πD))) L < 0 := by
   rw [invertibleCurveDegree_pullback_eq_degreeOver_mul k πC πD h hh hnc L]
@@ -246,3 +248,4 @@ theorem invertibleCurveDegree_neg_iff_of_not_constant (k : Type u) [Field k]
 end NonContracted
 
 end AlgebraicGeometry
+end Stacks

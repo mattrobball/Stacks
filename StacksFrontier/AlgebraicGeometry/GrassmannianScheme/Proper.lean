@@ -29,24 +29,26 @@ itself, no bound on `k` and `n` is needed.
 * [Stacks Project, Tag 089T](https://stacks.math.columbia.edu/tag/089T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Grassmannian
+open scoped _root_.AlgebraicGeometry
 
 variable (k n : ℕ)
 
 /-- **The Grassmannian `G(k, n)_S` is proper over `S`.** -/
-theorem isProper_schemeOver (S : Scheme.{u}) : IsProper (schemeOver.over k n S).hom :=
+theorem isProper_schemeOver (S : AlgebraicGeometry.Scheme.{u}) : AlgebraicGeometry.IsProper (schemeOver.over k n S).hom :=
   isProper_of_isProjectiveMorphism _ (isProjectiveMorphism_schemeOver k n S)
 
 /-- **The Grassmannian `G(k, n)` over the integers is proper over any terminal scheme**, for
 instance over `Spec ℤ`. -/
-theorem isProper_of_isTerminal {T : Scheme.{u}} (hT : IsTerminal T)
-    (f : scheme.{u} k n ⟶ T) : IsProper f := by
+theorem isProper_of_isTerminal {T : AlgebraicGeometry.Scheme.{u}} (hT : IsTerminal T)
+    (f : scheme.{u} k n ⟶ T) : AlgebraicGeometry.IsProper f := by
   have hS := isProper_schemeOver k n T
   have : IsIso (terminal.from T) := isIso_of_isTerminal hT terminalIsTerminal _
   have hf : f = inv (schemeOver.toIntegral k n T) ≫ (schemeOver.over k n T).hom :=
@@ -55,9 +57,10 @@ theorem isProper_of_isTerminal {T : Scheme.{u}} (hT : IsTerminal T)
   infer_instance
 
 /-- The Grassmannian `G(k, n)` over the integers is proper over the terminal scheme. -/
-instance isProper_terminalFrom : IsProper (terminal.from (scheme.{u} k n)) :=
+instance isProper_terminalFrom : AlgebraicGeometry.IsProper (terminal.from (scheme.{u} k n)) :=
   isProper_of_isTerminal k n terminalIsTerminal _
 
 end AlgebraicGeometry.Grassmannian
 
 end
+end Stacks

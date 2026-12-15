@@ -83,15 +83,17 @@ the underlying based functors.
 * [Stacks Project, Tag 06R7](https://stacks.math.columbia.edu/tag/06R7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 06R7.** A flat 1-morphism of algebraic stacks over `S` which is locally of finite
 presentation induces an open map on the topological spaces of points of Stacks 04XG and
@@ -123,7 +125,7 @@ theorem isOpenMap_pointsMap {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f
   let _ := Space.pointTopology B S hS V
   -- the private helper of SmoothPresentationQuasiCompact.lean, re-derived here (it is not
   -- exported from that module)
-  have hassoc : ∀ (𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+  have hassoc : ∀ (𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
       (c : (Stack.fibredCategory B S hS V).val ⥤ᵇ 𝒞.val),
       Stack.spacePointMap B S hS U 𝒞 (((Stack.associatedMap B S hS h).val.hom).comp c) =
         Stack.spacePointMap B S hS V 𝒞 c ∘ Space.pointsMap B S hS U h := by
@@ -134,9 +136,9 @@ theorem isOpenMap_pointsMap {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f
       let assoc := Stack.associatedMap B S hS h
       let src := Stack.spaceFieldValuedPoint B S hS U p
       let mid := Stack.spaceFieldValuedPoint B S hS V (Space.FieldValuedPoint.map B S hS U h p)
-      have hbase : ((CatFiberedInGroupoids.homFunctor assoc.val).obj src.obj).base = mid.obj.base :=
+      have hbase : ((CategoryTheory.CatFiberedInGroupoids.homFunctor assoc.val).obj src.obj).base = mid.obj.base :=
         BasedFunctor.w_obj assoc.val.hom src.obj
-      have hobj : (CatFiberedInGroupoids.homFunctor assoc.val).obj src.obj = mid.obj :=
+      have hobj : (CategoryTheory.CatFiberedInGroupoids.homFunctor assoc.val).obj src.obj = mid.obj :=
         Pseudofunctor.CoGrothendieck.ext hbase (assoc.property src.obj)
       have hobj' : (Stack.fieldValuedPointMap B S hS (Stack.fibredCategory B S hS U).val
             ((assoc.val.hom).comp c) src).obj =
@@ -158,7 +160,7 @@ theorem isOpenMap_pointsMap {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f
           (Stack.spacePointMap_class B S hS V 𝒞 c (Space.FieldValuedPoint.map B S hS U h p)).symm
         _ = (Stack.spacePointMap B S hS V 𝒞 c ∘ Space.pointsMap B S hS U h) (p.class B S hS U) :=
           congrArg (Stack.spacePointMap B S hS V 𝒞 c) (Space.pointsMap_class B S hS U h p).symm
-  have hsplit : ∀ (𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+  have hsplit : ∀ (𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
       (k : (Stack.fibredCategory B S hS U).val ⥤ᵇ 𝒞.val),
       Stack.spacePointMap B S hS U 𝒞 k =
         Stack.pointsMap B S hS (Stack.fibredCategory B S hS U).val
@@ -218,3 +220,4 @@ theorem isOpenMap_pointsMap {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

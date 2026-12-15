@@ -56,7 +56,7 @@ nose, which is why no comparison isomorphism between the two appears.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules KFlat)
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules KFlat)
 open Stacks.AssociatedSheaf
 open Stacks.AssociatedSheaf.KFlatResolution (assocSheaf assocSheafComplex)
 open Stacks.Cohomology.GlobalKunneth (baseRing)

@@ -199,11 +199,11 @@ affine — by the sleight of hand of
 `Stacks.AmpleFibreNeighbourhood.exists_isFinite_morphismRestrict_preimage`. -/
 theorem isRelativelyAmple_of_isAffineHom_toProjectiveSpaceOver {X V : Scheme.{u}} {f : X ⟶ V}
     (L : X.Modules) [IsInvertibleModule X L] {n d : ℕ} (hd : 1 ≤ d)
-    (φ : X ⟶ projectiveSpaceOver n V) [IsAffineHom φ]
-    (hφ : φ ≫ (projectiveSpaceOver n V ↘ V) = f)
+    (φ : X ⟶ AlgebraicGeometry.projectiveSpaceOver n V) [IsAffineHom φ]
+    (hφ : φ ≫ (AlgebraicGeometry.projectiveSpaceOver n V ↘ V) = f)
     (e : tensorPowModule X L (d : ℤ) ≅ pullbackModule φ (projectiveSpaceTwistingSheaf n V)) :
     Stacks.RelativeAmple.IsRelativelyAmple f L := by
-  have h1 := isRelativelyAmple_pullbackModule_of_isAffineHom φ (projectiveSpaceOver n V ↘ V)
+  have h1 := isRelativelyAmple_pullbackModule_of_isAffineHom φ (AlgebraicGeometry.projectiveSpaceOver n V ↘ V)
     (projectiveSpaceTwistingSheaf n V)
     (Stacks.HProjective.isRelativelyAmple_projectiveSpaceTwistingSheaf n V)
   rw [hφ] at h1

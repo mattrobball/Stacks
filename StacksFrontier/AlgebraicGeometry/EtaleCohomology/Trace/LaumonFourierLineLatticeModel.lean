@@ -100,53 +100,53 @@ variable (k : Type u) [Field k] (k' : Type u) [Field k'] [Algebra k k'] (a : k')
 
 /-- **`pr₁_*` is surjective** on the fundamental group of the plane over `k'`. -/
 theorem surjective_etaleFundamentalGroupMap_laumonFamilyPr₁
-    (z : GeometricPoint (Spec (.of (Polynomial (Polynomial k'))))) :
-    Function.Surjective (etaleFundamentalGroupMap (laumonFamilyPr₁ k') z) :=
-  surjective_etaleFundamentalGroupMap_of_section _ _ (laumonFamilyPr₁_section k') z
+    (z : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial (Polynomial k'))))) :
+    Function.Surjective (AlgebraicGeometry.etaleFundamentalGroupMap (laumonFamilyPr₁ k') z) :=
+  AlgebraicGeometry.surjective_etaleFundamentalGroupMap_of_section _ _ (laumonFamilyPr₁_section k') z
 
 /-- **The image of `π₁(𝔸¹_{k'}) → π₁(U)` is normal**, for `U ≅ 𝔸¹_k` over a finite field `k` and a
 finite extension `k'`. -/
 theorem normal_range_laumonLineFieldExtension [Finite k] [Module.Finite k k'] {U : Scheme.{u}}
     [ConnectedSpace U] (f : U ⟶ Spec (.of k)) (e : U ⟶ Spec (.of (Polynomial k))) [IsIso e]
     (hef : e ≫ Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k))) = f)
-    (y : GeometricPoint (Spec (.of (Polynomial k')))) {x : GeometricPoint U}
+    (y : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial k')))) {x : AlgebraicGeometry.GeometricPoint U}
     (hz : y.map (Spec.map (CommRingCat.ofHom (mapRingHom (algebraMap k k'))) ≫ inv e) = x) :
-    (hz ▸ (etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (mapRingHom (algebraMap k k'))) ≫
+    (hz ▸ (AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (mapRingHom (algebraMap k k'))) ≫
       inv e) y).toMonoidHom).range.Normal := by
   subst hz
   have hpb : IsPullback (Spec.map (CommRingCat.ofHom (mapRingHom (algebraMap k k'))) ≫ inv e)
       (Spec.map (CommRingCat.ofHom (algebraMap k' (Polynomial k')))) f (specAlgebraMap k k') :=
     (isPullback_specMap_polynomial_mapRingHom k k').of_iso (Iso.refl _)
       (asIso e).symm (Iso.refl _) (Iso.refl _) (by simp) (by simp) (by simp [← hef]) (by simp)
-  exact normal_range_etaleFundamentalGroupMap_of_isPullback f _ _ hpb y
+  exact AlgebraicGeometry.normal_range_etaleFundamentalGroupMap_of_isPullback f _ _ hpb y
 
 /-- **The two routes from the plane over `k'` to `U` are inner conjugate**: through the model
 `Spec k[a][x][t]` and its first projection, and through the first projection to `𝔸¹_{k'}` and
 `𝔸¹_{k'} → 𝔸¹_k ≅ U`, for any changes of base point. -/
 theorem exists_conj_laumonModelPr₁ {U : Scheme.{u}} [ConnectedSpace U]
-    (e : U ⟶ Spec (.of (Polynomial k))) [IsIso e] {x : GeometricPoint U}
-    (z : GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
+    (e : U ⟶ Spec (.of (Polynomial k))) [IsIso e] {x : AlgebraicGeometry.GeometricPoint U}
+    (z : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
     (hz : (z.map (laumonFamilyPr₁ k')).map
       (Spec.map (CommRingCat.ofHom (mapRingHom (algebraMap k k'))) ≫ inv e) = x)
-    (wm : GeometricPoint (Spec (.of (Polynomial (Polynomial (Polynomial k))))))
-    (t₀ : finiteEtaleFiberFunctor x ≅ finiteEtaleFiberFunctor (wm.map (laumonModelPr₁ k ≫ inv e)))
-    (t : finiteEtaleFiberFunctor wm ≅ finiteEtaleFiberFunctor (z.map (Spec.map (CommRingCat.ofHom
+    (wm : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial (Polynomial (Polynomial k))))))
+    (t₀ : AlgebraicGeometry.finiteEtaleFiberFunctor x ≅ AlgebraicGeometry.finiteEtaleFiberFunctor (wm.map (laumonModelPr₁ k ≫ inv e)))
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor wm ≅ AlgebraicGeometry.finiteEtaleFiberFunctor (z.map (Spec.map (CommRingCat.ofHom
       (mapRingHom (mapRingHom (eval₂RingHom (algebraMap k k') a))))))) :
-    ∃ γ : EtaleFundamentalGroup U x, ∀ g,
-      (etaleFundamentalGroupBasePointHom t₀) (etaleFundamentalGroupMap (laumonModelPr₁ k ≫ inv e) wm
-        ((etaleFundamentalGroupBasePointHom t) (etaleFundamentalGroupMap (Spec.map
+    ∃ γ : AlgebraicGeometry.EtaleFundamentalGroup U x, ∀ g,
+      (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t₀) (AlgebraicGeometry.etaleFundamentalGroupMap (laumonModelPr₁ k ≫ inv e) wm
+        ((AlgebraicGeometry.etaleFundamentalGroupBasePointHom t) (AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map
           (CommRingCat.ofHom (mapRingHom (mapRingHom (eval₂RingHom (algebraMap k k') a))))) z g))) =
-      γ * (hz ▸ (etaleFundamentalGroupMap
+      γ * (hz ▸ (AlgebraicGeometry.etaleFundamentalGroupMap
         (Spec.map (CommRingCat.ofHom (mapRingHom (algebraMap k k'))) ≫ inv e)
           (z.map (laumonFamilyPr₁ k'))).toMonoidHom)
-        (etaleFundamentalGroupMap (laumonFamilyPr₁ k') z g) *
+        (AlgebraicGeometry.etaleFundamentalGroupMap (laumonFamilyPr₁ k') z g) *
         γ⁻¹ := by
-  have h₁ := (((isEtaleFundamentalGroupHomInducedBy_map _ z).comp_baseChange
-    (isEtaleFundamentalGroupHomInducedBy_basePointHom_id t)).comp_baseChange
-      (isEtaleFundamentalGroupHomInducedBy_map (laumonModelPr₁ k ≫ inv e) wm)).comp_baseChange
-        (isEtaleFundamentalGroupHomInducedBy_basePointHom_id t₀)
-  have h₂ := (isEtaleFundamentalGroupHomInducedBy_map (laumonFamilyPr₁ k') z).comp_baseChange
-    (isEtaleFundamentalGroupHomInducedBy_map_cast _ _ hz)
+  have h₁ := (((AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_map _ z).comp_baseChange
+    (AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_basePointHom_id t)).comp_baseChange
+      (AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_map (laumonModelPr₁ k ≫ inv e) wm)).comp_baseChange
+        (AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_basePointHom_id t₀)
+  have h₂ := (AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_map (laumonFamilyPr₁ k') z).comp_baseChange
+    (AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_map_cast _ _ hz)
   obtain ⟨γ, hγ⟩ := h₂.isInnerConjugate_of_eq h₁ (by
     rw [Category.comp_id, Category.comp_id, ← Category.assoc, ← Category.assoc,
       laumonParamPlane_comp_laumonModelPr₁])
@@ -158,30 +158,30 @@ variable [Fintype k] [Fintype k'] {E : Type} [CommRing E]
 `ψ' = ψ ∘ Tr_{k'/k}`, the character of `a₀ xⁿ + x t` over `k'` is the character of `a xⁿ + x t`
 over `k` read along `φ_t ∘ (a ↦ a₀)_*`. -/
 theorem artinSchreierCharacter_laumonModel (n : ℕ) (ψ : AddChar k E)
-    (z : GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
-    (pz : (finiteEtaleFiberFunctor z).obj
+    (z : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
+    (pz : (AlgebraicGeometry.finiteEtaleFiberFunctor z).obj
       (Stacks.ArtinSchreier.cover k' (Polynomial (Polynomial k')) (laumonFourierKernel k' n a)))
-    (wm : GeometricPoint (Spec (.of (Polynomial (Polynomial (Polynomial k))))))
-    (pm : (finiteEtaleFiberFunctor wm).obj
+    (wm : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial (Polynomial (Polynomial k))))))
+    (pm : (AlgebraicGeometry.finiteEtaleFiberFunctor wm).obj
       (Stacks.ArtinSchreier.cover k (Polynomial (Polynomial (Polynomial k)))
         (laumonModelKernel k n)))
-    (t : finiteEtaleFiberFunctor wm ≅ finiteEtaleFiberFunctor (z.map (Spec.map (CommRingCat.ofHom
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor wm ≅ AlgebraicGeometry.finiteEtaleFiberFunctor (z.map (Spec.map (CommRingCat.ofHom
       (mapRingHom (mapRingHom (eval₂RingHom (algebraMap k k') a)))))))
-    (γ : EtaleFundamentalGroup (Spec (.of (Polynomial (Polynomial k')))) z) :
+    (γ : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial (Polynomial k')))) z) :
     Stacks.ArtinSchreier.artinSchreierCharacter k' (Polynomial (Polynomial k'))
         (laumonFourierKernel k' n a) (ψ.compAddMonoidHom (Algebra.trace k k').toAddMonoidHom)
         z pz γ =
       Stacks.ArtinSchreier.artinSchreierCharacter k (Polynomial (Polynomial (Polynomial k)))
-        (laumonModelKernel k n) ψ wm pm ((etaleFundamentalGroupBasePointHom t)
-          (etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom
+        (laumonModelKernel k n) ψ wm pm ((AlgebraicGeometry.etaleFundamentalGroupBasePointHom t)
+          (AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom
             (mapRingHom (mapRingHom (eval₂RingHom (algebraMap k k') a))))) z γ)) := by
-  have hΦ₁ := (isEtaleFundamentalGroupHomInducedBy_map (Spec.map (CommRingCat.ofHom
+  have hΦ₁ := (AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_map (Spec.map (CommRingCat.ofHom
     (mapRingHom (mapRingHom (eval₂RingHom (algebraMap k k') a))))) z).comp_baseChange
-      (isEtaleFundamentalGroupHomInducedBy_basePointHom_id t)
+      (AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_basePointHom_id t)
   rw [Category.comp_id] at hΦ₁
   exact artinSchreierCharacter_trace_baseChange_eq k k' ψ _ (fun _ => rfl) (laumonModelKernel k n)
     (laumonParamPlaneAlgHom k k' a) _ (laumonParamPlaneAlgHom_laumonModelKernel k k' a n) wm pm z pz
-    _ (𝟙 _) (by rw [Category.id_comp]; rfl) hΦ₁ (isEtaleFundamentalGroupHomInducedBy_id z) γ
+    _ (𝟙 _) (by rw [Category.id_comp]; rfl) hΦ₁ (AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_id z) γ
 
 end FundamentalGroup
 

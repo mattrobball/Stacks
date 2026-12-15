@@ -115,7 +115,7 @@ variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasWeakSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasWeakSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (hu : f.u.IsMorphismOfSites.{u} Y.J X.J)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (hu : (CategoryTheory.Functor.IsMorphismOfSites.{u} f.u Y.J X.J))
   (Φ : X.J.Point.{u})
 
 /-- The inverse image `f⁻¹O'` of the structure sheaf of the target, as a presheaf of
@@ -329,7 +329,7 @@ from Stacks 05V1 for the inverse image and the stalkwise formula for the extensi
 along `f⁻¹O' ⟶ O`.  The stalk complexes of `K` are K-flat by part (1) of Stacks 0DEN on the
 target, and extension of scalars preserves K-flatness by Stacks 06Y1. -/
 @[stacks 0DEP]
-theorem kFlat_pullbackComplex (hX : X.J.HasConservativeFamily.{u})
+theorem kFlat_pullbackComplex (hX : (CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u} X.J))
     (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hK : Stacks.SheafOfModules.IsKFlat Y.O K) :
     Stacks.SheafOfModules.IsKFlat X.O ((KFlatPullback.pullbackComplex f).obj K) :=

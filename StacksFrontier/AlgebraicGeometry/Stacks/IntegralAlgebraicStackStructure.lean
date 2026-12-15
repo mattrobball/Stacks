@@ -74,15 +74,17 @@ scheme directly.
 * [Stacks Project, Tag 0GWC](https://stacks.math.columbia.edu/tag/0GWC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The inclusion of an open substack is an immersion. -/
 private theorem OpenSubstack.isImmersion_inclusion {𝒳 : AlgebraicStacks.{u, w} B S hS}
@@ -110,9 +112,9 @@ theorem OpenSubstack.isReducedStack {𝒳 : AlgebraicStacks.{u, w} B S hS} (W : 
       (fun _ _ h => Space.IsSmooth B S hS h) 𝒳.property W.inclusion.hom W.isOpenImmersion.1
       (fun U _ _ _ _ he => Space.isSmooth_of_isEtale B S hS (isAlgebraicSpace_yoneda B S hS U)
         (Space.isEtale_of_isOpenImmersion B S hS (W.isOpenImmersion.2 _ _ ‹_› _ _ he)))
-  refine (exists_scheme_atlas_iff_forall_scheme B S hS (fun T : Scheme.{u} => IsReduced T)
+  refine (exists_scheme_atlas_iff_forall_scheme B S hS (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T)
     W.toAlgebraicStack).2 (fun V a ha => ?_)
-  exact (exists_scheme_atlas_iff_forall_scheme B S hS (fun T : Scheme.{u} => IsReduced T) 𝒳).1
+  exact (exists_scheme_atlas_iff_forall_scheme B S hS (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) 𝒳).1
     h𝒳 V (a ≫ W.inclusion) (AlgebraicStacks.isSmooth_comp B S hS a W.inclusion ha hincl)
 
 /-- **The base of a gerbe with reduced source is reduced, for a scheme base.** Let `h : 𝒰 ⟶ U`
@@ -126,7 +128,7 @@ flat surjective morphism `A ⟶ U` (**Stacks 06FM**), and reducedness descends a
 theorem isReduced_of_isGerbeOver_schemeStack {𝒰 : AlgebraicStacks.{u, w} B S hS}
     {U : BigFppfOver B S hS} (h : 𝒰 ⟶ schemeStack.{u, w} B S hS U)
     (hh : AlgebraicStacks.IsGerbeOver B S hS h) (h𝒰 : IsReducedStack B S hS 𝒰) :
-    IsReduced ((BigFppfOver.toScheme B S hS).obj U) := by
+    AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj U) := by
   obtain ⟨A, a, hasurj, hasm, hA⟩ := h𝒰
   have hhflat : AlgebraicStacks.IsFlat B S hS h :=
     (AlgebraicStacks.isFlat_and_isLocallyOfFinitePresentation_of_isGerbeOver B S hS h hh).1
@@ -142,11 +144,11 @@ theorem isReduced_of_isGerbeOver_schemeStack {𝒰 : AlgebraicStacks.{u, w} B S 
   have hms := isSurjective_representingMap_of_isSurjective B S hS (yoneda.obj A) (yoneda.obj U)
     (representedChart B S hS A) (representedChart B S hS U) (a ≫ h) hsurj
   have hAred : Space.HasEtaleLocalProperty B S hS (yoneda.obj A)
-      (fun T : Scheme.{u} => IsReduced T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) :=
     (Space.exists_atlas_iff_of_representable B S hS (yoneda.obj A)
-      (fun T : Scheme.{u} => IsReduced T) A (Iso.refl _)).2 hA
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) A (Iso.refl _)).2 hA
   exact (Space.exists_atlas_iff_of_representable B S hS (yoneda.obj U)
-    (fun T : Scheme.{u} => IsReduced T) U (Iso.refl _)).1
+    (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) U (Iso.refl _)).1
     (Space.isReduced_of_flat_of_surjective B S hS (isAlgebraicSpace_yoneda B S hS A)
       (isAlgebraicSpace_yoneda B S hS U) _ hm hms hAred)
 
@@ -184,7 +186,7 @@ theorem isIntegral_of_isGerbeOver_openSubstack {𝒳 : AlgebraicStacks.{u, w} B 
     hφ.surjective.irreducibleSpace hφ.continuous
   have : IrreducibleSpace ((BigFppfOver.toScheme B S hS).obj U) :=
     ψ.surjective.irreducibleSpace ψ.continuous
-  exact isIntegral_of_irreducibleSpace_of_isReduced _
+  exact AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced _
 
 /-- **Stacks 0GWC, part (2).** Let `𝒳` be an integral algebraic stack over `S` (**Stacks 0GWB**).
 Then there is an open substack `𝒰 ⊆ 𝒳` which is a gerbe over an integral scheme `U`: a 1-morphism
@@ -282,3 +284,4 @@ theorem t0Space_and_quasiSober_and_exists_openSubstack_isGerbeOver_of_isIntegral
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

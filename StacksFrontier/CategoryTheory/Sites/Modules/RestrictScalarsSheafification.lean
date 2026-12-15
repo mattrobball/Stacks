@@ -53,6 +53,7 @@ forgetful functor to abelian sheaves — not by a change of rings — and [Stack
 is the adjunction between restriction and change of rings; neither states either result below.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -136,3 +137,4 @@ end Sheafification
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

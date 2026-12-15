@@ -78,15 +78,17 @@ Stacks 0CIA, and `AlgebraicGeometry.Stack.existsEtalePresentationOfIsAbsolutelyD
 * [Stacks Project, Tag 0CIH](https://stacks.math.columbia.edu/tag/0CIH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A 1-morphism between categories of elements of presheaves is 2-isomorphic to the
 1-morphism attached to a morphism of those presheaves.** The morphism is the one **Stacks 04SW**
@@ -113,11 +115,11 @@ private theorem exists_associatedMap_twoIso
 /-- **The projection of a 2-fibre product away from a relatively representable 1-morphism that is
 surjective on objects is again surjective on objects.** -/
 private theorem isSurjectiveOnObjects_fst_of_isTwoFibreProduct
-    {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴) (R : Bicategory.TwoCommSq g f) (hR : Bicategory.IsTwoFibreProduct R)
+    {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴) (R : CategoryTheory.Bicategory.TwoCommSq g f) (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
-    (hsu : IsSurjectiveOnObjects B S hS 𝒳.val.p 𝒴.val.p (CatFiberedInGroupoids.homFunctor f)) :
-    IsSurjectiveOnObjects B S hS R.pt.val.p 𝒵.val.p (CatFiberedInGroupoids.homFunctor R.fst) :=
+    (hsu : IsSurjectiveOnObjects B S hS 𝒳.val.p 𝒴.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f)) :
+    IsSurjectiveOnObjects B S hS R.pt.val.p 𝒵.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor R.fst) :=
   (isSurjectiveOnObjects_iff_isRelativelySurjective.{u, u, u + 1, u + 1} B S hS R.fst
       (isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS _ _ _ f g R hR hf)).2
     (hasRelativeProperty_baseChange.{u, u, u + 1, u} B S hS
@@ -131,7 +133,7 @@ algebraic space. Then the canonical 2-fibre product `𝒳 ×_{f, 𝒴, b} V` adm
 by an algebraic space, surjective on objects, whose composite with the projection to `V` is
 induced by a morphism `h : U ⟶ V` of algebraic spaces having `P`. -/
 private theorem exists_etaleChart_diagram
-    (hT : B.Contains (⊤_ Scheme.{u}))
+    (hT : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hForward : ExistsEtalePresentationOfIsAbsolutelyDM.{u, w} B S hS hT)
     (P : MorphismProperty (AlgebraicSpaces B S hS))
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
@@ -141,22 +143,22 @@ private theorem exists_etaleChart_diagram
     (hbsm : IsRelativelySmooth B S hS b.hom) :
     ∃ (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
       (cc : fibredCategory B S hS U ⟶
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b.hom).pt)
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b.hom).pt)
       (h : U ⟶ V)
       (_e : (associatedMap B S hS h).val ≅
-        cc ≫ (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b.hom).snd),
+        cc ≫ (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b.hom).snd),
       IsRelativelyEtale B S hS cc ∧
       IsSurjectiveOnObjects B S hS (fibredCategory B S hS U).val.p
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b.hom).pt.val.p
-        (CatFiberedInGroupoids.homFunctor cc) ∧
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b.hom).pt.val.p
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor cc) ∧
       P (ObjectProperty.homMk h : (⟨U, hU⟩ : AlgebraicSpaces B S hS) ⟶ ⟨V, hV⟩) := by
   classical
-  set J₀ : Bicategory.TwoCommSq f.hom b.hom :=
-    CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b.hom with hJ₀def
-  have hJ₀ : Bicategory.IsTwoFibreProduct J₀ :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  set J₀ : CategoryTheory.Bicategory.TwoCommSq f.hom b.hom :=
+    CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b.hom with hJ₀def
+  have hJ₀ : CategoryTheory.Bicategory.IsTwoFibreProduct J₀ :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       f.hom b.hom
-  have hJ : Bicategory.IsTwoFibreProduct J₀.swap := Bicategory.isTwoFibreProduct_swap hJ₀
+  have hJ : CategoryTheory.Bicategory.IsTwoFibreProduct J₀.swap := CategoryTheory.Bicategory.isTwoFibreProduct_swap hJ₀
   -- Stacks 0CIA, part (2): the apex is a Deligne–Mumford algebraic stack, so it has a
   -- surjective étale presentation by a scheme of the site
   have hDM : IsDeligneMumfordStack.{u, w} B S hS J₀.pt.val :=
@@ -166,7 +168,7 @@ private theorem exists_etaleChart_diagram
     exists_etalePresentation_of_isDeligneMumfordStack.{u, w} B S hS hDM
   -- read the presentation from the algebraic space `yoneda.obj Wsch`
   have hU : IsAlgebraicSpace B S hS (yoneda.obj Wsch) := isAlgebraicSpace_yoneda B S hS Wsch
-  let eU := PresheafOfCategories.sliceElementsEquivalenceOver Wsch
+  let eU := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver Wsch
   let aInv : fibredCategory B S hS (yoneda.obj Wsch) ⟶ schemeFibredCategory B S hS Wsch :=
     equivalenceOverInvMap B S hS (yoneda.obj Wsch) eU
   have haInvEquiv : Functor.IsEquivalence aInv.hom.toFunctor := by
@@ -177,11 +179,11 @@ private theorem exists_etaleChart_diagram
     isRelativelyEtale_of_isEquivalence_comp B S hS aInv pres haInvEquiv hpreset
   have hccsu : IsSurjectiveOnObjects B S hS
       (fibredCategory B S hS (yoneda.obj Wsch)).val.p J₀.pt.val.p
-      (CatFiberedInGroupoids.homFunctor cc) :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor cc) :=
     isSurjectiveOnObjects_comp B S hS (fibredCategory B S hS (yoneda.obj Wsch)).val.p
       (schemeFibredCategory B S hS Wsch).val.p J₀.pt.val.p
-      (CatFiberedInGroupoids.homFunctor aInv) (CatFiberedInGroupoids.homFunctor pres)
-      (CatFiberedInGroupoids.homFunctor_comp_p pres)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor aInv) (CategoryTheory.CatFiberedInGroupoids.homFunctor pres)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p pres)
       (isSurjectiveOnObjects_equivalenceOverInvMap (𝒳 := schemeFibredCategory B S hS Wsch)
         B S hS (yoneda.obj Wsch) eU)
       hpressu
@@ -211,7 +213,7 @@ theorem hasEtaleSmoothLocalProperty_comp
     (P : MorphismProperty (AlgebraicSpaces B S hS))
     (hP : Space.IsEtaleSmoothLocalOnSourceAndTarget B S hS P)
     (hcomp : ∀ {X Y Z : AlgebraicSpaces B S hS} (p : X ⟶ Y) (q : Y ⟶ Z), P p → P q → P (p ≫ q))
-    (hT : B.Contains (⊤_ Scheme.{u}))
+    (hT : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hForward : ExistsEtalePresentationOfIsAbsolutelyDM.{u, w} B S hS hT)
     {𝒳 𝒴 𝒵 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵)
     (hf : HasEtaleSmoothLocalProperty B S hS P f)
@@ -228,10 +230,10 @@ theorem hasEtaleSmoothLocalProperty_comp
   -- the chart of `𝒴 ×_𝒵 W` and its diagram over `g`
   obtain ⟨V₁, hV₁, cc₁, h₁, e₁, hcc₁et, hcc₁su, hP₁⟩ :=
     exists_etaleChart_diagram B S hS hT hForward P g hg W hW wS hwsm
-  let Jg : Bicategory.TwoCommSq g.hom wS.hom :=
-    CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom wS.hom
-  have hJg : Bicategory.IsTwoFibreProduct Jg :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  let Jg : CategoryTheory.Bicategory.TwoCommSq g.hom wS.hom :=
+    CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom wS.hom
+  have hJg : CategoryTheory.Bicategory.IsTwoFibreProduct Jg :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       g.hom wS.hom
   -- the left vertical 1-morphism of that diagram, smooth and surjective on objects
   let b₁ : fibredCategory B S hS V₁ ⟶ 𝒴.val := cc₁ ≫ Jg.fst
@@ -243,49 +245,49 @@ theorem hasEtaleSmoothLocalProperty_comp
     isRelativelySmooth_comp B S hS cc₁ Jg.fst
       (isRelativelySmooth_of_isRelativelyEtale B S hS cc₁ hcc₁et) hJgfstsm
   have hJgfstsu : IsSurjectiveOnObjects B S hS Jg.pt.val.p 𝒴.val.val.p
-      (CatFiberedInGroupoids.homFunctor Jg.fst) :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor Jg.fst) :=
     isSurjectiveOnObjects_fst_of_isTwoFibreProduct B S hS wS.hom g.hom Jg hJg hwsm.1 hwsu
   have hb₁su : IsSurjectiveOnObjects B S hS (fibredCategory B S hS V₁).val.p 𝒴.val.val.p
-      (CatFiberedInGroupoids.homFunctor b₁) :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor b₁) :=
     isSurjectiveOnObjects_comp B S hS (fibredCategory B S hS V₁).val.p Jg.pt.val.p 𝒴.val.val.p
-      (CatFiberedInGroupoids.homFunctor cc₁) (CatFiberedInGroupoids.homFunctor Jg.fst)
-      (CatFiberedInGroupoids.homFunctor_comp_p Jg.fst) hcc₁su hJgfstsu
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor cc₁) (CategoryTheory.CatFiberedInGroupoids.homFunctor Jg.fst)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p Jg.fst) hcc₁su hJgfstsu
   -- the chart of `𝒳 ×_𝒴 V₁` and its diagram over `f`
   obtain ⟨U₁, hU₁, cc₂, h₂, e₂, hcc₂et, hcc₂su, hP₂⟩ :=
     exists_etaleChart_diagram B S hS hT hForward P f hf V₁ hV₁ b₁S hb₁sm
-  let Jf : Bicategory.TwoCommSq f.hom b₁ :=
-    CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b₁
-  have hJf : Bicategory.IsTwoFibreProduct Jf :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b₁
-  have hJfswap : Bicategory.IsTwoFibreProduct Jf.swap := Bicategory.isTwoFibreProduct_swap hJf
+  let Jf : CategoryTheory.Bicategory.TwoCommSq f.hom b₁ :=
+    CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b₁
+  have hJf : CategoryTheory.Bicategory.IsTwoFibreProduct Jf :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b₁
+  have hJfswap : CategoryTheory.Bicategory.IsTwoFibreProduct Jf.swap := CategoryTheory.Bicategory.isTwoFibreProduct_swap hJf
   let a₂ : fibredCategory B S hS U₁ ⟶ 𝒳.val := cc₂ ≫ Jf.fst
   -- the pasted rectangles: `Jg.paste T` over `(wS, f ≫ g)` and `T.pasteFst outer` over `(b₁, f)`
-  let T : Bicategory.TwoCommSq Jg.fst f.hom :=
-    CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} Jg.fst f.hom
-  have hT' : Bicategory.IsTwoFibreProduct T :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  let T : CategoryTheory.Bicategory.TwoCommSq Jg.fst f.hom :=
+    CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} Jg.fst f.hom
+  have hT' : CategoryTheory.Bicategory.IsTwoFibreProduct T :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       Jg.fst f.hom
-  let Kout : Bicategory.TwoCommSq wS.hom (f.hom ≫ g.hom) := Jg.swap.paste T
-  have hKout : Bicategory.IsTwoFibreProduct Kout :=
-    Bicategory.isTwoFibreProduct_paste (Bicategory.isTwoFibreProduct_swap hJg) hT'
-  let outer : Bicategory.TwoCommSq cc₁ T.fst :=
-    CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} cc₁ T.fst
-  have houter : Bicategory.IsTwoFibreProduct outer :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} cc₁ T.fst
-  have hpaste : Bicategory.IsTwoFibreProduct (T.pasteFst outer) :=
-    Bicategory.isTwoFibreProduct_pasteFst T hT' outer houter
+  let Kout : CategoryTheory.Bicategory.TwoCommSq wS.hom (f.hom ≫ g.hom) := Jg.swap.paste T
+  have hKout : CategoryTheory.Bicategory.IsTwoFibreProduct Kout :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_paste (CategoryTheory.Bicategory.isTwoFibreProduct_swap hJg) hT'
+  let outer : CategoryTheory.Bicategory.TwoCommSq cc₁ T.fst :=
+    CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} cc₁ T.fst
+  have houter : CategoryTheory.Bicategory.IsTwoFibreProduct outer :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} cc₁ T.fst
+  have hpaste : CategoryTheory.Bicategory.IsTwoFibreProduct (T.pasteFst outer) :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst T hT' outer houter
   -- the comparison of the diagram over `f` with the inner rectangle, which is étale
-  let k₂ : Bicategory.TwoCommSq.PreHom
+  let k₂ : CategoryTheory.Bicategory.TwoCommSq.PreHom
       (diagramCone B S hS f.hom a₂ b₁ h₂
         (Bicategory.whiskerRightIso e₂ b₁ ≪≫ Bicategory.whiskerLeftIso cc₂ Jf.swap.iso))
       (T.pasteFst outer) :=
-    Bicategory.twoFibreProductPreHom hpaste _
+    CategoryTheory.Bicategory.twoFibreProductPreHom hpaste _
   have hk₂et : IsRelativelyEtale B S hS k₂.hom :=
     isRelativelyEtale_preHom_diagramCone_of_chart B S hS f.hom b₁ Jf.swap hJfswap cc₂ hcc₂et
       h₂ e₂ (T.pasteFst outer) hpaste k₂
   have houtersndet : IsRelativelyEtale B S hS outer.snd :=
     isRelativelyEtale_baseChange B S hS _ _ _ cc₁ T.fst outer.swap
-      (Bicategory.isTwoFibreProduct_swap houter) hcc₁et
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap houter) hcc₁et
   let ccOut : fibredCategory B S hS U₁ ⟶ Kout.pt := k₂.hom ≫ outer.snd
   have hccOutet : IsRelativelyEtale B S hS ccOut :=
     isRelativelyEtale_comp B S hS k₂.hom outer.snd hk₂et houtersndet
@@ -311,10 +313,10 @@ theorem hasEtaleSmoothLocalProperty_comp
     hPout⟩
   -- surjectivity of the left vertical 1-morphism, transported along `k₂`
   have hsu : IsSurjectiveOnObjects B S hS (fibredCategory B S hS U₁).val.p 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor a₂) :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor a₂) :=
     isSurjectiveOnObjects_comp B S hS (fibredCategory B S hS U₁).val.p Jf.pt.val.p 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor cc₂) (CatFiberedInGroupoids.homFunctor Jf.fst)
-      (CatFiberedInGroupoids.homFunctor_comp_p Jf.fst) hcc₂su
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor cc₂) (CategoryTheory.CatFiberedInGroupoids.homFunctor Jf.fst)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p Jf.fst) hcc₂su
       (isSurjectiveOnObjects_fst_of_isTwoFibreProduct B S hS b₁ f.hom Jf hJf hb₁sm.1 hb₁su)
   have hpt : AlgebraicStacks.pointsMap B S hS a₂S = AlgebraicStacks.pointsMap B S hS aOut :=
     AlgebraicStacks.pointsMap_eq_of_hom₂ B S hS
@@ -326,3 +328,4 @@ theorem hasEtaleSmoothLocalProperty_comp
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

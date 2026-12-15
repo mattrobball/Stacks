@@ -53,9 +53,10 @@ content, so they are left untagged.
 * [Stacks Project, Tag 04U8](https://stacks.math.columbia.edu/tag/04U8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
 
@@ -148,3 +149,4 @@ noncomputable def spaceHomEquivPullbackHom
 end AlgebraicGeometry
 
 end
+end Stacks

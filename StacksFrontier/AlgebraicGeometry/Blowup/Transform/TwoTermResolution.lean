@@ -118,8 +118,8 @@ the instance attribute is not, which is the route
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry TopologicalSpace StrictlyPerfect
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback
+open AlgebraicGeometry TopologicalSpace _root_.Stacks.StrictlyPerfect
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback
 open Stacks.Cohomology.PerfectComplexes Stacks.Cohomology.TorAmplitude
 
 universe u d
@@ -141,17 +141,17 @@ This is `TorAmplitude.hasTorAmplitude_obj₃` read through
 only content is the translation between the two encodings of "outside `[a, b]`". -/
 @[stacks 08CJ "(1), at the ringed-space Tor-amplitude predicate"]
 theorem hasTorAmplitude_obj₃
-    (T : Triangle (DerivedCategory (RingedSpace.KFlatDerivedPullback.Modules X)))
+    (T : Triangle (DerivedCategory (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules X)))
     (hT : T ∈ distinguishedTriangles) (a b : ℤ)
     (hK : Stacks.Cohomology.TorAmplitude.HasTorAmplitude X T.obj₁ (a + 1) (b + 1))
     (hL : Stacks.Cohomology.TorAmplitude.HasTorAmplitude X T.obj₂ a b) :
     Stacks.Cohomology.TorAmplitude.HasTorAmplitude X T.obj₃ a b := by
   have h := @TorAmplitude.hasTorAmplitude_obj₃
-    (RingedSpace.KFlatDerivedPullback.Modules X) _ _ _ (tensorSingleFunctor X)
+    (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules X) _ _ _ (tensorSingleFunctor X)
     (fun F => (Stacks.Cohomology.TorAmplitude.derTensor X).commShift_left
-      ((DerivedCategory.singleFunctor (RingedSpace.KFlatDerivedPullback.Modules X) 0).obj F))
+      ((DerivedCategory.singleFunctor (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules X) 0).obj F))
     (fun F => (Stacks.Cohomology.TorAmplitude.derTensor X).exact_left
-      ((DerivedCategory.singleFunctor (RingedSpace.KFlatDerivedPullback.Modules X) 0).obj F))
+      ((DerivedCategory.singleFunctor (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules X) 0).obj F))
     T hT a b
     (fun F i hi => hK F i (by simp only [Set.mem_Icc, not_and_or, not_le]; omega))
     (fun F i hi => hL F i (by simp only [Set.mem_Icc, not_and_or, not_le]; omega))
@@ -165,11 +165,11 @@ attribute [local instance] HasDerivedCategory.standard
 
 /-- The class spelling of finite local freeness gives the bundled one: both carry exactly the
 existence of local trivialization data. -/
-theorem isFiniteLocallyFree_of_isFiniteLocallyFreeClass {Y : Scheme.{u}} (M : Y.Modules)
-    [SheafOfModules.IsFiniteLocallyFree.{u, u, u} M] :
+theorem _root_.Stacks.AlgebraicGeometry.isFiniteLocallyFree_of_isFiniteLocallyFreeClass {Y : Scheme.{u}} (M : Y.Modules)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} M] :
     Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) M := by
   constructor
-  exact SheafOfModules.IsFiniteLocallyFree.exists_isFiniteLocallyFreeData
+  exact Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.exists_isFiniteLocallyFreeData
 
 /-- **A finite locally free module in degree zero has Tor amplitude in `[0, 0]`.**
 
@@ -177,13 +177,13 @@ The complex with the module in degree zero represents it, is concentrated in `[0
 flat terms — the module itself by hypothesis, every other term because it is zero — so the easy
 half of Stacks tag 08CI applies. -/
 @[sga "6 I 5.4" "Case n = 0"]
-theorem hasTorAmplitude_singleFunctor_of_isFlat (Y : Scheme.{u}) (M : Y.Modules)
-    (hM : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.sheaf) M) :
+theorem _root_.Stacks.AlgebraicGeometry.hasTorAmplitude_singleFunctor_of_isFlat (Y : Scheme.{u}) (M : Y.Modules)
+    (hM : Stacks.AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.sheaf) M) :
     HasTorAmplitude Y.toRingedSpace
       ((DerivedCategory.singleFunctor Y.Modules 0).obj M) 0 0 := by
   classical
   set K := (HomologicalComplex.single Y.Modules (ComplexShape.up ℤ) 0).obj M with hK
-  have hflat (i : ℤ) : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}
+  have hflat (i : ℤ) : Stacks.AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}
       (O := Y.sheaf) (K.X i) := by
     by_cases hi : i = 0
     · subst hi
@@ -200,15 +200,15 @@ theorem hasTorAmplitude_singleFunctor_of_isFlat (Y : Scheme.{u}) (M : Y.Modules)
 
 /-- **A finite locally free module in degree zero has Tor amplitude in `[0, 0]`.** A finite
 locally free module is flat, by the flatness half of Stacks tag 05P2. -/
-theorem hasTorAmplitude_singleFunctor_of_isFiniteLocallyFree (Y : Scheme.{u}) (M : Y.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.hasTorAmplitude_singleFunctor_of_isFiniteLocallyFree (Y : Scheme.{u}) (M : Y.Modules)
     (hM : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) M) :
     HasTorAmplitude Y.toRingedSpace
       ((DerivedCategory.singleFunctor Y.Modules 0).obj M) 0 0 :=
-  hasTorAmplitude_singleFunctor_of_isFlat Y M
-    (@Scheme.Modules.isFlat_of_isFiniteLocallyFree Y M hM)
+  Stacks.AlgebraicGeometry.hasTorAmplitude_singleFunctor_of_isFlat Y M
+    (@Stacks.AlgebraicGeometry.Scheme.Modules.isFlat_of_isFiniteLocallyFree Y M hM)
 
 /-- Tor amplitude in `[0, 0]` widens to `[-1 + 1, 0 + 1]`. -/
-private theorem hasTorAmplitude_shift_of_hasTorAmplitude_zero {Y : Scheme.{u}}
+private theorem _root_.Stacks.AlgebraicGeometry.hasTorAmplitude_shift_of_hasTorAmplitude_zero {Y : Scheme.{u}}
     {K : DerivedCategory Y.Modules} (h : HasTorAmplitude Y.toRingedSpace K 0 0) :
     HasTorAmplitude Y.toRingedSpace K (-1 + 1) (0 + 1) :=
   Stacks.Cohomology.TorAmplitude.FlatOpcycles.hasTorAmplitude_mono.{u, u + 1} h
@@ -227,14 +227,14 @@ The short exact sequence gives the distinguished triangle `𝒜[0] ⟶ ℬ[0] �
 08CJ (3) with `[a, b] = [-1, 0]` puts `𝒜[0]` in Tor amplitude `[0, 1]`, from `ℬ[0]` in `[0, 1]`
 and `𝒞[0]` in `[-1, 0]`. A module whose Tor amplitude starts at the degree it sits in is flat
 (`Stacks.Cohomology.TorAmplitude.FlatOpcycles.isFlat_of_hasTorAmplitude_single`). -/
-theorem isFlat_of_shortExact_hasTorAmplitude {Y : Scheme.{u}} (S : ShortComplex Y.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.isFlat_of_shortExact_hasTorAmplitude {Y : Scheme.{u}} (S : ShortComplex Y.Modules)
     (hS : S.ShortExact)
-    (h₂ : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.sheaf) S.X₂)
+    (h₂ : Stacks.AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.sheaf) S.X₂)
     (h₃ : HasTorAmplitude Y.toRingedSpace
       ((DerivedCategory.singleFunctor Y.Modules 0).obj S.X₃) (-1) 0) :
-    AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.sheaf) S.X₁ := by
-  have hB := hasTorAmplitude_shift_of_hasTorAmplitude_zero
-    (hasTorAmplitude_singleFunctor_of_isFlat Y S.X₂ h₂)
+    Stacks.AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.sheaf) S.X₁ := by
+  have hB := Stacks.AlgebraicGeometry.hasTorAmplitude_shift_of_hasTorAmplitude_zero
+    (Stacks.AlgebraicGeometry.hasTorAmplitude_singleFunctor_of_isFlat Y S.X₂ h₂)
   have hA : HasTorAmplitude Y.toRingedSpace
       ((DerivedCategory.singleFunctor Y.Modules 0).obj S.X₁) 0 1 :=
     Stacks.Cohomology.TorAmplitude.FlatOpcycles.hasTorAmplitude_mono.{u, u + 1}
@@ -255,20 +255,20 @@ finite locally free as well (same argument)" of the proof of Stacks tag 0ESQ. `�
 `AlgebraicGeometry.isFlat_of_shortExact_hasTorAmplitude`, and flat plus finitely presented is
 finite locally free by the equivalence of entries (1) and (4) of Stacks tag 05P2,
 `AlgebraicGeometry.SheafOfModules.isFiniteLocallyFree_iff_isFlat_and_isFinitePresentation`. -/
-theorem isFiniteLocallyFree_of_shortExact_hasTorAmplitude {Y : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.isFiniteLocallyFree_of_shortExact_hasTorAmplitude {Y : Scheme.{u}}
     (S : ShortComplex Y.Modules) (hS : S.ShortExact)
     (h₂ : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) S.X₂)
     (h₃ : HasTorAmplitude Y.toRingedSpace
       ((DerivedCategory.singleFunctor Y.Modules 0).obj S.X₃) (-1) 0)
     (hfp : SheafOfModules.IsFinitePresentation.{u, u, u} S.X₁) :
     Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) S.X₁ := by
-  have hflat : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.sheaf) S.X₁ :=
-    isFlat_of_shortExact_hasTorAmplitude S hS
-      (@Scheme.Modules.isFlat_of_isFiniteLocallyFree Y S.X₂ h₂) h₃
-  have hclass : SheafOfModules.IsFiniteLocallyFree.{u, u, u} S.X₁ :=
-    (SheafOfModules.isFiniteLocallyFree_iff_isFlat_and_isFinitePresentation S.X₁).mpr
+  have hflat : Stacks.AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.sheaf) S.X₁ :=
+    Stacks.AlgebraicGeometry.isFlat_of_shortExact_hasTorAmplitude S hS
+      (@Stacks.AlgebraicGeometry.Scheme.Modules.isFlat_of_isFiniteLocallyFree Y S.X₂ h₂) h₃
+  have hclass : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} S.X₁ :=
+    (Stacks.AlgebraicGeometry.SheafOfModules.isFiniteLocallyFree_iff_isFlat_and_isFinitePresentation S.X₁).mpr
       ⟨hflat, hfp⟩
-  exact isFiniteLocallyFree_of_isFiniteLocallyFreeClass S.X₁
+  exact Stacks.AlgebraicGeometry.isFiniteLocallyFree_of_isFiniteLocallyFreeClass S.X₁
 
 /-- **A module at the right-hand end of a short exact sequence of finite locally free modules is
 perfect of Tor dimension at most one.** For a short exact sequence `0 ⟶ 𝒜 ⟶ ℬ ⟶ ℳ ⟶ 0` of
@@ -280,24 +280,24 @@ sequence gives the distinguished triangle `𝒜[0] ⟶ ℬ[0] ⟶ ℳ[0] ⟶ �
 vertex is tag 08CR, the first two vertices being perfect because they are finite locally free.
 Tor amplitude of the third vertex is tag 08CJ (1) with `[a, b] = [-1, 0]`: the first vertex has
 Tor amplitude in `[0, 1]` and the second in `[-1, 0]`, both by widening `[0, 0]`. -/
-theorem isPerfect_and_hasTorAmplitude_of_shortExact_isFiniteLocallyFree {Y : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.isPerfect_and_hasTorAmplitude_of_shortExact_isFiniteLocallyFree {Y : Scheme.{u}}
     (S : ShortComplex Y.Modules) (hS : S.ShortExact)
     (h₁ : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) S.X₁)
     (h₂ : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) S.X₂) :
     IsPerfect.{u, u, u + 1} ((DerivedCategory.singleFunctor Y.Modules 0).obj S.X₃) ∧
       HasTorAmplitude Y.toRingedSpace
         ((DerivedCategory.singleFunctor Y.Modules 0).obj S.X₃) (-1) 0 := by
-  have hA := hasTorAmplitude_shift_of_hasTorAmplitude_zero
-    (hasTorAmplitude_singleFunctor_of_isFiniteLocallyFree Y S.X₁ h₁)
+  have hA := Stacks.AlgebraicGeometry.hasTorAmplitude_shift_of_hasTorAmplitude_zero
+    (Stacks.AlgebraicGeometry.hasTorAmplitude_singleFunctor_of_isFiniteLocallyFree Y S.X₁ h₁)
   have hB : HasTorAmplitude Y.toRingedSpace
       ((DerivedCategory.singleFunctor Y.Modules 0).obj S.X₂) (-1) 0 :=
     Stacks.Cohomology.TorAmplitude.FlatOpcycles.hasTorAmplitude_mono.{u, u + 1}
-      (hasTorAmplitude_singleFunctor_of_isFiniteLocallyFree Y S.X₂ h₂)
+      (Stacks.AlgebraicGeometry.hasTorAmplitude_singleFunctor_of_isFiniteLocallyFree Y S.X₂ h₂)
       (show (-1 : ℤ) ≤ 0 by omega) le_rfl
   exact ⟨Stacks.Cohomology.PerfectComplexTriangles.isPerfect_obj₃_of_distinguished
       hS.singleTriangle hS.singleTriangle_distinguished
-      (isPerfect_singleFunctor_of_isFiniteLocallyFree Y S.X₁ h₁)
-      (isPerfect_singleFunctor_of_isFiniteLocallyFree Y S.X₂ h₂),
+      (Stacks.AlgebraicGeometry.isPerfect_singleFunctor_of_isFiniteLocallyFree Y S.X₁ h₁)
+      (Stacks.AlgebraicGeometry.isPerfect_singleFunctor_of_isFiniteLocallyFree Y S.X₂ h₂),
     Stacks.Cohomology.TorAmplitude.FlatOpcycles.hasTorAmplitude_obj₃.{u, u + 1}
       hS.singleTriangle hS.singleTriangle_distinguished (-1) 0 hA hB⟩
 
@@ -307,7 +307,7 @@ isomorphic to the cokernel of a monomorphism `𝒜 ⟶ ℬ` of finite locally fr
 This is what the second paragraph of the proof of Stacks tag 0ESQ produces for `H^i(Lb^*E)`,
 with `𝒜 = Im(d_{i-1})` and `ℬ = Ker(d_i)` for a finite free model of the pullback of the
 complex. -/
-def HasTwoTermFiniteLocallyFreeResolution {Y : Scheme.{u}} (M : Y.Modules) : Prop :=
+def _root_.Stacks.AlgebraicGeometry.HasTwoTermFiniteLocallyFreeResolution {Y : Scheme.{u}} (M : Y.Modules) : Prop :=
   ∃ S : ShortComplex Y.Modules, S.ShortExact ∧
     Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) S.X₁ ∧
     Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) S.X₂ ∧
@@ -318,14 +318,14 @@ one.** This is
 `AlgebraicGeometry.isPerfect_and_hasTorAmplitude_of_shortExact_isFiniteLocallyFree` transported
 along the isomorphism of the module with the cokernel of the resolution: perfectness is invariant
 under isomorphism in `D(𝒪_Y)`, and so is Tor amplitude. -/
-theorem isPerfect_and_hasTorAmplitude_of_hasTwoTermFiniteLocallyFreeResolution {Y : Scheme.{u}}
-    (M : Y.Modules) (h : HasTwoTermFiniteLocallyFreeResolution M) :
+theorem _root_.Stacks.AlgebraicGeometry.isPerfect_and_hasTorAmplitude_of_hasTwoTermFiniteLocallyFreeResolution {Y : Scheme.{u}}
+    (M : Y.Modules) (h : Stacks.AlgebraicGeometry.HasTwoTermFiniteLocallyFreeResolution M) :
     IsPerfect.{u, u, u + 1} ((DerivedCategory.singleFunctor Y.Modules 0).obj M) ∧
       HasTorAmplitude Y.toRingedSpace
         ((DerivedCategory.singleFunctor Y.Modules 0).obj M) (-1) 0 := by
   obtain ⟨S, hS, h₁, h₂, ⟨e⟩⟩ := h
   obtain ⟨hperf, htor⟩ :=
-    isPerfect_and_hasTorAmplitude_of_shortExact_isFiniteLocallyFree S hS h₁ h₂
+    Stacks.AlgebraicGeometry.isPerfect_and_hasTorAmplitude_of_shortExact_isFiniteLocallyFree S hS h₁ h₂
   refine ⟨Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso.{u, u + 1}
     ((DerivedCategory.singleFunctor Y.Modules 0).mapIso e) hperf, ?_⟩
   exact Stacks.Cohomology.TorAmplitude.FlatOpcycles.hasTorAmplitude_of_iso.{u, u + 1} htor

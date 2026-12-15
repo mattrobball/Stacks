@@ -66,7 +66,7 @@ claimed.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open CochainComplex.DerivedTensor
+open _root_.Stacks.CochainComplex.DerivedTensor
 
 universe u
 

@@ -39,15 +39,17 @@ transform is taken with respect to the exceptional divisor, the inverse image of
 * [Stacks Project, Tag 0B4K](https://stacks.math.columbia.edu/tag/0B4K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Let `f : X ⟶ A` be a morphism of algebraic spaces over `S` and let `U ⊆ A` be an open
 subspace.  Assume that
@@ -78,3 +80,4 @@ theorem exists_admissibleBlowup_isFiniteLocallyFree_strictTransform
 end AlgebraicGeometry.Space
 
 end
+end Stacks

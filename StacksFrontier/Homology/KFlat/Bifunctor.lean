@@ -65,11 +65,13 @@ subcategory.
 * [The Stacks Project, Tag 0G6E](https://stacks.math.columbia.edu/tag/0G6E)
 -/
 
-open CategoryTheory CategoryTheory.Limits Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Pretriangulated
 
 noncomputable section
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 /-- A morphism of cochain complexes in an abelian category is a quasi-isomorphism exactly when
 its mapping cone is acyclic: the two conditions are the two readings of the distinguished
@@ -233,3 +235,4 @@ end MappingCone
 end CochainComplex.KFlatBifunctor
 
 end
+end Stacks

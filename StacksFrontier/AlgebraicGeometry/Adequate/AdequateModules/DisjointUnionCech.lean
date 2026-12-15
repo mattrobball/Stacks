@@ -70,20 +70,20 @@ namespace AlgebraicGeometry
 The size of a finite coproduct is at most the larger of `ℵ₀` and the sizes of its summands, by
 `AlgebraicGeometry.schemeSize_coproduct_le`. Unlike the countable case, Stacks 000R (2), no
 hypothesis on the cofinality of the cardinal is needed. -/
-public theorem schemeSizeBelow_isClosedUnderFiniteCoproducts_of_aleph0_lt {κ : Cardinal.{u}}
-    (hκ : ℵ₀ < κ) : (schemeSizeBelow κ).IsClosedUnderFiniteCoproducts := by
+public theorem _root_.Stacks.AlgebraicGeometry.schemeSizeBelow_isClosedUnderFiniteCoproducts_of_aleph0_lt {κ : Cardinal.{u}}
+    (hκ : ℵ₀ < κ) : (Stacks.AlgebraicGeometry.schemeSizeBelow κ).IsClosedUnderFiniteCoproducts := by
   classical
   refine ObjectProperty.IsClosedUnderFiniteCoproducts.of_isClosedUnderColimitsOfShape.{u} ?_
   intro J _
   have := Fintype.ofFinite J
   apply ObjectProperty.IsClosedUnderColimitsOfShape.mk'
   rintro X ⟨F, hF⟩
-  change (colimit F).size < κ
-  rw [Scheme.size_congr (HasColimit.isoOfNatIso (Discrete.natIsoFunctor (F := F)))]
-  refine (schemeSize_coproduct_le (fun j : J ↦ F.obj ⟨j⟩)
-    (ℵ₀ ⊔ Finset.univ.sup fun j : J ↦ (F.obj ⟨j⟩).size) le_sup_left
+  change (Stacks.AlgebraicGeometry.Scheme.size (colimit F)) < κ
+  rw [Stacks.AlgebraicGeometry.Scheme.size_congr (HasColimit.isoOfNatIso (Discrete.natIsoFunctor (F := F)))]
+  refine (Stacks.AlgebraicGeometry.schemeSize_coproduct_le (fun j : J ↦ F.obj ⟨j⟩)
+    (ℵ₀ ⊔ Finset.univ.sup fun j : J ↦ (Stacks.AlgebraicGeometry.Scheme.size (F.obj ⟨j⟩))) le_sup_left
     ((Cardinal.lt_aleph0_of_finite J).le.trans le_sup_left)
-    fun j ↦ (Finset.le_sup (f := fun j : J ↦ (F.obj ⟨j⟩).size) (Finset.mem_univ j)).trans
+    fun j ↦ (Finset.le_sup (f := fun j : J ↦ (Stacks.AlgebraicGeometry.Scheme.size (F.obj ⟨j⟩))) (Finset.mem_univ j)).trans
       le_sup_right).trans_lt ?_
   exact sup_lt_iff.2 ⟨hκ, (Finset.sup_lt_iff (lt_of_le_of_lt bot_le (aleph0_pos.trans hκ))).2
     fun j _ ↦ hF ⟨j⟩⟩
@@ -92,27 +92,27 @@ end AlgebraicGeometry
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}}
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
 
 /-- The forgetful functor from a chosen big site to schemes. -/
 private abbrev BigSite.toScheme (B : BigSite τ S) : B.category ⥤ Scheme.{u} :=
-  Over.forget (⟨S, B.base_mem⟩ : SchemeBelow B.cutoff) ⋙ schemeBelowInclusion B.cutoff
+  Over.forget (⟨S, B.base_mem⟩ : AlgebraicGeometry.SchemeBelow B.cutoff) ⋙ AlgebraicGeometry.schemeBelowInclusion B.cutoff
 
 private theorem BigSite.isClosedUnderFiniteCoproducts (B : BigSite τ S) :
-    (schemeSizeBelow B.cutoff).IsClosedUnderFiniteCoproducts :=
-  schemeSizeBelow_isClosedUnderFiniteCoproducts_of_aleph0_lt B.aleph0_lt_cutoff
+    (AlgebraicGeometry.schemeSizeBelow B.cutoff).IsClosedUnderFiniteCoproducts :=
+  AlgebraicGeometry.schemeSizeBelow_isClosedUnderFiniteCoproducts_of_aleph0_lt B.aleph0_lt_cutoff
 
 /-- The underlying category of a chosen big site has finite coproducts. -/
 public theorem BigSite.hasFiniteCoproducts_category (B : BigSite τ S) :
     HasFiniteCoproducts B.category := by
   have := B.isClosedUnderFiniteCoproducts
-  exact inferInstanceAs (HasFiniteCoproducts (Over (⟨S, B.base_mem⟩ : SchemeBelow B.cutoff)))
+  exact inferInstanceAs (HasFiniteCoproducts (Over (⟨S, B.base_mem⟩ : AlgebraicGeometry.SchemeBelow B.cutoff)))
 
 /-- The forgetful functor from a chosen big site to schemes preserves finite coproducts. -/
 private theorem BigSite.preservesFiniteCoproducts_toScheme (B : BigSite τ S) (J : Type)
     [Finite J] : PreservesColimitsOfShape (Discrete J) B.toScheme := by
   have := B.isClosedUnderFiniteCoproducts
-  have : HasFiniteCoproducts (SchemeBelow B.cutoff) := inferInstance
+  have : HasFiniteCoproducts (AlgebraicGeometry.SchemeBelow B.cutoff) := inferInstance
   infer_instance
 
 /-- **The underlying category of a chosen big site is finitary extensive.** The forgetful functor
@@ -162,8 +162,8 @@ public theorem BigSite.extensiveTopology_le_topology (B : BigSite τ S) :
   obtain ⟨hopen, hsurj⟩ := isOpenImmersion_and_surjective_of_isColimit _
     (isColimitCofanMkObjOfIsColimit B.toScheme Y π hc)
   obtain ⟨𝒮, hS, rfl⟩ := B.exists_eq_ofAmbient
-  exact sieve₀_mem_overTopology_of_coveringMorphismProperty τ 𝒮 S hS E
-    (fun a ↦ isOpenImmersion_le_coveringMorphismProperty τ _ (hopen a)) hsurj
+  exact AlgebraicGeometry.sieve₀_mem_overTopology_of_coveringMorphismProperty τ 𝒮 S hS E
+    (fun a ↦ AlgebraicGeometry.isOpenImmersion_le_coveringMorphismProperty τ _ (hopen a)) hsurj
 
 /-- **A sheaf on a chosen big site carries finite coproducts to products.** It is a sheaf for
 the extensive topology, which is coarser than the topology of the site. -/
@@ -187,13 +187,13 @@ the morphism from the coproduct of `E` formed in the site. -/
 private theorem nonempty_overIso_sigmaDesc (B : BigSite τ S) {X : B.category}
     (E : PreZeroHypercover.{0} X) [Finite E.I₀] {Y : B.category} (f : Y ⟶ X)
     (hf : (PreZeroHypercover.singleton.{0} f).map B.toOver =
-      PreZeroHypercover.singleton.{0} (Sigma.desc (E.map B.toOver).f)) :
+      PreZeroHypercover.singleton.{0} (Limits.Sigma.desc (E.map B.toOver).f)) :
     letI := B.hasFiniteCoproducts_category
-    Nonempty (Over.mk f ≅ Over.mk (Sigma.desc E.f)) := by
+    Nonempty (Over.mk f ≅ Over.mk (Limits.Sigma.desc E.f)) := by
   let := B.hasFiniteCoproducts_category
   obtain ⟨_, e, he⟩ := exists_iso_of_eq hf PUnit.unit
   change B.toOver.obj Y ≅ ∐ (E.map B.toOver).X at e
-  change e.hom ≫ Sigma.desc (E.map B.toOver).f = B.toOver.map f at he
+  change e.hom ≫ Limits.Sigma.desc (E.map B.toOver).f = B.toOver.map f at he
   let ff := B.fullyFaithfulToOver
   let ι : ∀ i, E.X i ⟶ Y := fun i ↦ ff.preimage (Sigma.ι (E.map B.toOver).X i ≫ e.inv)
   have hι : ∀ i, B.toOver.map (ι i) = Sigma.ι (E.map B.toOver).X i ≫ e.inv := fun i ↦
@@ -207,9 +207,9 @@ private theorem nonempty_overIso_sigmaDesc (B : BigSite τ S) {X : B.category}
   have hθ : ∀ i, ι i ≫ θ.hom = Sigma.ι E.X i := fun i ↦
     hc.comp_coconePointUniqueUpToIso_hom (colimit.isColimit (Discrete.functor E.X)) ⟨i⟩
   refine ⟨Over.isoMk θ ?_⟩
-  change θ.hom ≫ Sigma.desc E.f = f
+  change θ.hom ≫ Limits.Sigma.desc E.f = f
   refine Cofan.IsColimit.hom_ext hc _ _ fun i ↦ ?_
-  change ι i ≫ θ.hom ≫ Sigma.desc E.f = ι i ≫ f
+  change ι i ≫ θ.hom ≫ Limits.Sigma.desc E.f = ι i ≫ f
   rw [reassoc_of% (hθ i), Sigma.ι_comp_desc]
   apply ff.map_injective
   have h2 : (Sigma.ι (E.map B.toOver).X i ≫ e.inv) ≫ B.toOver.map f = B.toOver.map (E.f i) :=
@@ -242,13 +242,13 @@ public theorem BigSite.coproductCechComparison (B : BigSite τ S)
       ((SheafOfModules.toSheaf B.structureSheaf).obj F).property
   obtain ⟨ε⟩ := nonempty_overIso_sigmaDesc B E f hf
   have h₁ := Stacks.CechSite.isIso_cechComplexMap_of_preservesFiniteProducts E P
-  have h₂ := Stacks.CechSite.isIso_cechComplexMap_singleton.{0} f (Sigma.desc E.f) ε P
+  have h₂ := Stacks.CechSite.isIso_cechComplexMap_singleton.{0} f (Limits.Sigma.desc E.f) ε P
   exact ⟨(HomologicalComplex.homologyFunctor _ _ n).mapIso
       (asIso (Stacks.CechSite.cechComplexMap E _
         (Stacks.CechSite.coproductRefinement E) P)).symm ≪≫
     (HomologicalComplex.homologyFunctor _ _ n).mapIso
       (asIso (Stacks.CechSite.cechComplexMap _ _
-        (Stacks.CechSite.singletonHomOver.{0} f (Sigma.desc E.f) ε) P))⟩
+        (Stacks.CechSite.singletonHomOver.{0} f (Limits.Sigma.desc E.f) ε) P))⟩
 
 end Stacks.Adequate
 

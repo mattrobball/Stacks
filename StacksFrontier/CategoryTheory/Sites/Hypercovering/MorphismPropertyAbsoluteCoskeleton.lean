@@ -36,15 +36,17 @@ of `U` formed in `C`. This is not so for `n = 0`: `(cosk_0 sk_0 U)_1` is `U₀ �
 * [Stacks Project, Tag 0183](https://stacks.math.columbia.edu/tag/0183)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 namespace CategoryTheory
 
 namespace SimplicialObject.Augmented
+open scoped _root_.CategoryTheory.SimplicialObject _root_.CategoryTheory.SimplicialObject.Augmented
 
 variable {C : Type u} [Category.{v} C] [HasPullbacks C]
 
@@ -58,8 +60,8 @@ theorem nonempty_matchingArrow_iso_coskAdj_unit (A : SimplicialObject.Augmented 
     (hn : 1 ≤ n)
     [∀ Z : SimplicialObject.Truncated C n,
       (SimplexCategory.Truncated.inclusion n).op.HasPointwiseRightKanExtension Z] :
-    ∃ e : (matchingArrow A n).right ≅ ((cosk n).obj A.left).obj (op ⦋n + 1⦌),
-      (matchingArrow A n).hom ≫ e.hom = ((coskAdj n).unit.app A.left).app (op ⦋n + 1⦌) := by
+    ∃ e : (matchingArrow A n).right ≅ ((SimplicialObject.cosk n).obj A.left).obj (op ⦋n + 1⦌),
+      (matchingArrow A n).hom ≫ e.hom = ((SimplicialObject.coskAdj n).unit.app A.left).app (op ⦋n + 1⦌) := by
   let : HasFiniteLimits (Over A.right) := hasFiniteLimits_of_hasTerminal_and_pullbacks
   let : ∀ F : SimplicialObject.Truncated (Over A.right) n,
       (SimplexCategory.Truncated.inclusion n).op.HasPointwiseRightKanExtension F :=
@@ -67,7 +69,7 @@ theorem nonempty_matchingArrow_iso_coskAdj_unit (A : SimplicialObject.Augmented 
       (C := Over A.right)).2 (fun _ ↦ inferInstance) n (by omega)
   have : NeZero n := ⟨by omega⟩
   have : ∀ m : SimplexCategoryᵒᵖ,
-      IsConnected (StructuredArrow m (SimplexCategory.Truncated.inclusion n).op) :=
+      CategoryTheory.IsConnected (StructuredArrow m (SimplexCategory.Truncated.inclusion n).op) :=
     fun m ↦ Functor.Final.out m
   have : (Over.forget A.right).PreservesPointwiseRightKanExtensions
       (SimplexCategory.Truncated.inclusion n).op := fun _ _ ↦ inferInstance
@@ -80,7 +82,7 @@ theorem nonempty_matchingArrow_iso (A : SimplicialObject.Augmented C) (n : ℕ) 
     [∀ Z : SimplicialObject.Truncated C n,
       (SimplexCategory.Truncated.inclusion n).op.HasPointwiseRightKanExtension Z] :
     Nonempty (matchingArrow A n ≅
-      Arrow.mk (((coskAdj n).unit.app A.left).app (op ⦋n + 1⦌))) := by
+      Arrow.mk (((SimplicialObject.coskAdj n).unit.app A.left).app (op ⦋n + 1⦌))) := by
   obtain ⟨e, he⟩ := nonempty_matchingArrow_iso_coskAdj_unit A n hn
   exact ⟨Arrow.isoMk (Iso.refl _) e (by simpa using he.symm)⟩
 
@@ -97,7 +99,7 @@ theorem MorphismProperty.isHypercovering_iff_coskAdj_unit {C : Type u} [Category
     [∀ (n : ℕ) (Z : SimplicialObject.Truncated C n),
       (SimplexCategory.Truncated.inclusion n).op.HasPointwiseRightKanExtension Z]
     (P : MorphismProperty C) [P.RespectsIso] (A : SimplicialObject.Augmented C) :
-    P.IsHypercovering A ↔ P (A.hom.app (Opposite.op ⦋0⦌)) ∧ P (firstMatchingArrow A).hom ∧
+    (IsHypercovering P A) ↔ P (A.hom.app (Opposite.op ⦋0⦌)) ∧ P (firstMatchingArrow A).hom ∧
       ∀ n : ℕ, 1 ≤ n →
         P (((SimplicialObject.coskAdj n).unit.app A.left).app (Opposite.op ⦋n + 1⦌)) := by
   have key (n : ℕ) (hn : 1 ≤ n) :=
@@ -108,3 +110,4 @@ theorem MorphismProperty.isHypercovering_iff_coskAdj_unit {C : Type u} [Category
 end CategoryTheory
 
 end
+end Stacks

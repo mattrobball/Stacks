@@ -49,15 +49,17 @@ morphism `g : Y ⟶ X'` over `X` with exactly that direct-image map; precomposed
 * [Stacks Project, Tag 0415](https://stacks.math.columbia.edu/tag/0415)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **An integral morphism of algebraic spaces is quasi-compact.**  It is affine, and an affine
 morphism is quasi-compact. -/
@@ -122,3 +124,4 @@ theorem isIso_toNormalizationInQcqs_of_isIntegralHom (f : Y ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

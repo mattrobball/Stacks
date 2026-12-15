@@ -163,7 +163,7 @@ diagonal, two maps of bounded complexes of finite locally free `𝒪_X`-modules 
 morphism of `D(𝒪_X)` become homotopic after a quasi-isomorphism from a bounded complex of finite
 locally free modules. -/
 theorem exists_boundedFiniteLocallyFree_homotopy_of_affineDiagonal (X : Scheme.{u})
-    [CompactSpace X] [QuasiSeparatedSpace X] [HasResolutionProperty X]
+    [CompactSpace X] [QuasiSeparatedSpace X] [AlgebraicGeometry.HasResolutionProperty X]
     [IsAffineHom (pullback.diagonal (terminal.from X))]
     (E F : CochainComplex X.Modules ℤ)
     (hE : boundedFiniteLocallyFreeComplex X E) (hF : boundedFiniteLocallyFreeComplex X F)
@@ -189,15 +189,15 @@ quasi-isomorphism `γ^• : 𝒢^• ⟶ ℰ^•` with `𝒢^•` a bounded comp
 `𝒪_X`-modules such that `α^• ∘ γ^•` and `β^• ∘ γ^•` are homotopic maps of complexes. -/
 theorem
   exists_boundedFiniteLocallyFree_homotopy_of_exists_isAffineHom_isNoetherian_hasResolutionProperty
-    (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X] [HasResolutionProperty X]
+    (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X] [AlgebraicGeometry.HasResolutionProperty X]
     (hmodel : ∃ (Y : Scheme.{u}) (f : X ⟶ Y),
-      IsAffineHom f ∧ IsNoetherian Y ∧ HasResolutionProperty Y)
+      IsAffineHom f ∧ AlgebraicGeometry.IsNoetherian Y ∧ AlgebraicGeometry.HasResolutionProperty Y)
     (E F : CochainComplex X.Modules ℤ)
     (hE : boundedFiniteLocallyFreeComplex X E) (hF : boundedFiniteLocallyFreeComplex X F)
     (α β : E ⟶ F) (h : DerivedCategory.Q.map α = DerivedCategory.Q.map β) :
     ∃ (G : CochainComplex X.Modules ℤ) (γ : G ⟶ E) (_ : QuasiIso γ),
       boundedFiniteLocallyFreeComplex X G ∧ Nonempty (Homotopy (γ ≫ α) (γ ≫ β)) :=
-  have := isAffineHom_diagonal_of_exists_isAffineHom_isNoetherian_hasResolutionProperty X hmodel
+  have := AlgebraicGeometry.isAffineHom_diagonal_of_exists_isAffineHom_isNoetherian_hasResolutionProperty X hmodel
   exists_boundedFiniteLocallyFree_homotopy_of_affineDiagonal X E F hE hF α β h
 
 /-- Let `X` be a quasi-compact and quasi-separated scheme with the resolution property and let
@@ -207,13 +207,13 @@ quasi-isomorphism `γ^• : 𝒢^• ⟶ ℰ^•` with `𝒢^•` a bounded comp
 `𝒪_X`-modules such that `α^• ∘ γ^•` and `β^• ∘ γ^•` are homotopic. -/
 @[stacks 0F8H]
 theorem exists_boundedFiniteLocallyFree_homotopy_of_hasResolutionProperty (X : Scheme.{u})
-    [CompactSpace X] [QuasiSeparatedSpace X] [HasResolutionProperty X]
+    [CompactSpace X] [QuasiSeparatedSpace X] [AlgebraicGeometry.HasResolutionProperty X]
     (E F : CochainComplex X.Modules ℤ)
     (hE : boundedFiniteLocallyFreeComplex X E) (hF : boundedFiniteLocallyFreeComplex X F)
     (α β : E ⟶ F) (h : DerivedCategory.Q.map α = DerivedCategory.Q.map β) :
     ∃ (G : CochainComplex X.Modules ℤ) (γ : G ⟶ E) (_ : QuasiIso γ),
       boundedFiniteLocallyFreeComplex X G ∧ Nonempty (Homotopy (γ ≫ α) (γ ≫ β)) :=
-  have := HasResolutionProperty.isAffineHom_diagonal X
+  have := AlgebraicGeometry.HasResolutionProperty.isAffineHom_diagonal X
   exists_boundedFiniteLocallyFree_homotopy_of_affineDiagonal X E F hE hF α β h
 
 /-- Let `X` be a quasi-compact and quasi-separated scheme with the resolution property and let
@@ -223,18 +223,18 @@ same morphism of `D(𝒪_X)`, then there is a quasi-isomorphism `γ^• : 𝒢^�
 bounded complex of finite locally free `𝒪_X`-modules such that `α^• ∘ γ^•` and `β^• ∘ γ^•` are
 homotopic. -/
 theorem exists_boundedFiniteLocallyFree_homotopy (X : Scheme.{u})
-    [CompactSpace X] [QuasiSeparatedSpace X] [HasResolutionProperty X]
+    [CompactSpace X] [QuasiSeparatedSpace X] [AlgebraicGeometry.HasResolutionProperty X]
     (hstage : ∀ {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
       (D : Iᵒᵈ ⥤ Scheme.{u}) (c : Cone D), IsLimit c →
       (∀ {i j : Iᵒᵈ} (g : i ⟶ j), IsAffineHom (D.map g)) →
       (∀ i, CompactSpace (D.obj i)) → (∀ i, QuasiSeparatedSpace (D.obj i)) →
-      HasResolutionProperty c.pt → ∃ i, HasResolutionProperty (D.obj i))
+      AlgebraicGeometry.HasResolutionProperty c.pt → ∃ i, AlgebraicGeometry.HasResolutionProperty (D.obj i))
     (E F : CochainComplex X.Modules ℤ)
     (hE : boundedFiniteLocallyFreeComplex X E) (hF : boundedFiniteLocallyFreeComplex X F)
     (α β : E ⟶ F) (h : DerivedCategory.Q.map α = DerivedCategory.Q.map β) :
     ∃ (G : CochainComplex X.Modules ℤ) (γ : G ⟶ E) (_ : QuasiIso γ),
       boundedFiniteLocallyFreeComplex X G ∧ Nonempty (Homotopy (γ ≫ α) (γ ≫ β)) :=
-  have := isAffineHom_diagonal_of_hasResolutionProperty X hstage
+  have := AlgebraicGeometry.isAffineHom_diagonal_of_hasResolutionProperty X hstage
   exists_boundedFiniteLocallyFree_homotopy_of_affineDiagonal X E F hE hF α β h
 
 end Stacks.Perfect.BoundedLocallyFreeComplexes

@@ -25,34 +25,36 @@ This file proves these three statements.
 * [Stacks Project, Tag 07SU](https://stacks.math.columbia.edu/tag/07SU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}}
 
 namespace EtaleRelationSystem
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
-  [HasSheafify (BigFppfOver.topology B (⊤_ Scheme.{u}) hZ) (Type u)]
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+  [HasSheafify (BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (Type u)]
   {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-  (E : EtaleRelationSystem B (⊤_ Scheme.{u}) hZ Iᵒᵖ)
+  (E : EtaleRelationSystem B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Iᵒᵖ)
   (hobj : ∀ {i j : Iᵒᵖ} (g : i ⟶ j), _root_.AlgebraicGeometry.IsAffineHom
-    ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (E.obj.map g)))
-  (k : I) {Wk : BigFppfOver B (⊤_ Scheme.{u}) hZ} (wk : yoneda.obj Wk ⟶ E.quotient.obj (op k))
-  (hwk : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)).presheaf wk)
-  (Vs : BigFppfOver B (⊤_ Scheme.{u}) hZ)
-  (Wo : ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj Vs).Opens)
-  (w : yoneda.obj (openSiteObject B (⊤_ Scheme.{u}) hZ Vs Wo) ⟶ limit E.quotient)
-  (g : openSiteObject B (⊤_ Scheme.{u}) hZ Vs Wo ⟶ Wk)
+    ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (E.obj.map g)))
+  (k : I) {Wk : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ} (wk : yoneda.obj Wk ⟶ E.quotient.obj (op k))
+  (hwk : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)).presheaf wk)
+  (Vs : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+  (Wo : ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj Vs).Opens)
+  (w : yoneda.obj (openSiteObject B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Vs Wo) ⟶ limit E.quotient)
+  (g : openSiteObject B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Vs Wo ⟶ Wk)
   (hL : IsPullback w (yoneda.map g) (limit.π E.quotient (op k)) wk)
   (Q : Scheme.FiniteTypeApproximation (E.nbhdTailDiagram hZ hobj k wk)
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj Vs) Wo
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj Vs) Wo
       (E.nbhdTailπ hZ hobj k wk Wo w g hL))
 
 /-- The reindexing `J ⟶ I` of the problem step: the reindexing of Stacks 07RN followed by the
@@ -86,24 +88,24 @@ noncomputable def problemStepAmbientCone :
   π :=
     { app j := overIntegersHom (Q.ambientCone.app (OrderDual.toDual j.unop))
       naturality {i j} u := by
-        apply (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map_injective
+        apply (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map_injective
         simp only [Functor.const_obj_obj, Functor.const_obj_map, Functor.map_comp]
         exact Q.ambientCone.naturality ((opToDual Q.indexType).map u) }
 
 omit [Nonempty I] [IsDirected I (· ≤ ·)] in
 /-- **`V = lim V_j` in schemes.** -/
 theorem isLimit_problemStepAmbientCone :
-    Nonempty (IsLimit ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).mapCone
+    Nonempty (IsLimit ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).mapCone
       (E.problemStepAmbientCone hZ hobj k wk hwk Vs Wo w g hL Q))) :=
   ⟨(Functor.Initial.isLimitWhiskerEquiv (opToDual Q.indexType) _).symm Q.ambientCone_isLimit⟩
 
 include hwk in
 /-- **`W = lim W_j` in schemes.** -/
 theorem isLimit_problemStepNbhdCone (hQ : Q.IsCofinal)
-    (hlft : ∀ j, LocallyOfFiniteType
-      (terminal.from ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (E.obj.obj j))))
-    [CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj Wk)]
-    (cV : Cone E.obj) (hV : IsLimit ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).mapCone cV)) :
+    (hlft : ∀ j, AlgebraicGeometry.LocallyOfFiniteType
+      (terminal.from ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (E.obj.obj j))))
+    [CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj Wk)]
+    (cV : Cone E.obj) (hV : IsLimit ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).mapCone cV)) :
     Nonempty (IsLimit ((E.nbhdTailCone hZ hobj k wk w g hL).whisker
       (E.problemStepIndex hZ hobj k wk Vs Wo w g hL Q))) := by
   have := E.initial_problemStepIndex hZ hobj k wk Vs Wo w g hL Q hQ
@@ -116,7 +118,7 @@ noncomputable abbrev problemStepOverIndex : Q.indexTypeᵒᵖ ⥤ Over (op k) :=
 
 /-- The legs `W ⟶ W_j` of the problem step, as morphisms of the site. -/
 noncomputable abbrev problemStepNbhdLeg (j : Q.indexTypeᵒᵖ) :
-    openSiteObject B (⊤_ Scheme.{u}) hZ Vs Wo ⟶
+    openSiteObject B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Vs Wo ⟶
       (E.problemStepData hZ hobj k wk hwk Vs Wo w g hL Q).nbhd.obj j :=
   stageChartLeg E.quotient (E.relativelyRepresentable_quotient_map hobj) (op k) wk w g hL
     ((E.problemStepOverIndex hZ hobj k wk Vs Wo w g hL Q).obj j)
@@ -151,7 +153,7 @@ lemma isPullback_problemStepNbhdLeg (j : Q.indexTypeᵒᵖ) :
 @[simps]
 noncomputable def problemStepNbhdCone :
     Cone (E.problemStepData hZ hobj k wk hwk Vs Wo w g hL Q).nbhd where
-  pt := openSiteObject B (⊤_ Scheme.{u}) hZ Vs Wo
+  pt := openSiteObject B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Vs Wo
   π :=
     { app j := E.problemStepNbhdLeg hZ hobj k wk hwk Vs Wo w g hL Q j
       naturality {i j} u := by
@@ -161,24 +163,24 @@ noncomputable def problemStepNbhdCone :
 include hwk in
 /-- **`W = lim W_j` in schemes**, for the cone in the site. -/
 theorem isLimit_problemStepNbhdCone' (hQ : Q.IsCofinal)
-    (hlft : ∀ j, LocallyOfFiniteType
-      (terminal.from ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (E.obj.obj j))))
-    [CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj Wk)]
-    (cV : Cone E.obj) (hV : IsLimit ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).mapCone cV)) :
-    Nonempty (IsLimit ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).mapCone
+    (hlft : ∀ j, AlgebraicGeometry.LocallyOfFiniteType
+      (terminal.from ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (E.obj.obj j))))
+    [CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj Wk)]
+    (cV : Cone E.obj) (hV : IsLimit ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).mapCone cV)) :
+    Nonempty (IsLimit ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).mapCone
       (E.problemStepNbhdCone hZ hobj k wk hwk Vs Wo w g hL Q))) :=
   E.isLimit_problemStepNbhdCone hZ hobj k wk hwk Vs Wo w g hL Q hQ hlft cV hV
 
 omit [Nonempty I] [IsDirected I (· ≤ ·)] in
 /-- The inclusion `W ⟶ V` is compatible with the inclusions `W_j ⟶ V_j`. -/
 lemma problemStep_incl_π (j : Q.indexTypeᵒᵖ) :
-    openSiteObjectHom B (⊤_ Scheme.{u}) hZ Vs Wo ≫
+    openSiteObjectHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Vs Wo ≫
         (E.problemStepAmbientCone hZ hobj k wk hwk Vs Wo w g hL Q).π.app j =
       (E.problemStepNbhdCone hZ hobj k wk hwk Vs Wo w g hL Q).π.app j ≫
         (E.problemStepData hZ hobj k wk hwk Vs Wo w g hL Q).incl.app j := by
-  apply (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map_injective
-  change (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map
-        (openSiteObjectHom B (⊤_ Scheme.{u}) hZ Vs Wo) ≫
+  apply (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map_injective
+  change (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map
+        (openSiteObjectHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Vs Wo) ≫
       Q.ambientCone.app (OrderDual.toDual j.unop) =
     (E.nbhdTailπ hZ hobj k wk Wo w g hL).app (Q.index.monotone.dual.functor.obj
         (OrderDual.toDual j.unop)) ≫
@@ -197,11 +199,11 @@ omit [Nonempty I] [IsDirected I (· ≤ ·)] in
 /-- **The kernel pairs `W_j ×_{U_j} W_j` are quasi-compact**, the `W_j` being quasi-compact and
 the `U_j` quasi-separated. -/
 theorem compactSpace_problemStepKernelPair
-    [CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj Wk)]
-    (hqs : ∀ j, IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ (E.quotient.obj j))
+    [CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj Wk)]
+    (hqs : ∀ j, IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (E.quotient.obj j))
     (j : Q.indexTypeᵒᵖ) :
     CompactSpace ((E.problemStepData hZ hobj k wk hwk Vs Wo w g hL Q).kernelPairScheme.obj j) :=
-  compactSpace_of_isAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ (hqs _)
+  compactSpace_of_isAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (hqs _)
     (KernelPairSystem.isPullback_app _ _ _ j)
     (E.compactSpace_stageChart hobj (op k) wk _) (E.compactSpace_stageChart hobj (op k) wk _)
 
@@ -210,3 +212,4 @@ end EtaleRelationSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

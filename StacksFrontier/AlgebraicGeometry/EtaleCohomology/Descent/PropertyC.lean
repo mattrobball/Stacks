@@ -208,7 +208,7 @@ private lemma exists_etale_dominating_at_point
     (hf : Topology.IsClosedEmbedding f) (g : U ⟶ X) [Etale g] (u : U) :
     ∃ (V : Scheme.{u}) (v : V ⟶ Y), Etale v ∧
       ∃ h : pullback f v ⟶ U, h ≫ g = pullback.fst f v ∧ ∃ z, h z = u := by
-  let _ : LocallyQuasiFinite g := (locallyQuasiFinite_of_etale g).2
+  let _ : LocallyQuasiFinite g := (AlgebraicGeometry.locallyQuasiFinite_of_etale g).2
   obtain ⟨W, huW, hsingle⟩ := exists_opens_isolating_fiber g u
   let U' := U.restrict W.isOpenEmbedding
   let inc : U' ⟶ U := U.ofRestrict W.isOpenEmbedding
@@ -375,7 +375,7 @@ theorem hasPropertyC_of_isIntegralHom_of_isClosedEmbedding
   have hsnd (k : U) (x : ↑(pullback f (v k))) :
       pullback.snd f vbig (q k x) = Sigma.ι V k (pullback.snd f (v k) x) :=
     congrArg (fun φ => φ x) (hqsnd k)
-  have hdisj : Pairwise (fun i j : U => Disjoint (q i).opensRange (q j).opensRange) := by
+  have hdisj : _root_.Pairwise (fun i j : U => Disjoint (q i).opensRange (q j).opensRange) := by
     intro i j hij
     rw [disjoint_iff, TopologicalSpace.Opens.ext_iff]
     ext p

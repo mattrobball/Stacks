@@ -5,6 +5,7 @@ public import Mathlib.Combinatorics.Quiver.ReflQuiver
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 /-!
 # Localization of morphisms of ringed sites
@@ -229,3 +230,4 @@ theorem nonempty_overPullback_pushforward_iso (A : Type*) [Category A] :
   ⟨localizationComparisonIso u JC JD V A⟩
 
 end AlgebraicGeometry.RingedSite.MorphismLocalization
+end Stacks

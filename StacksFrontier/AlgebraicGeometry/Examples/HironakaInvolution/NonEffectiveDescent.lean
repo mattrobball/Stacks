@@ -85,7 +85,7 @@ that the germs agree is checked on the nonempty open of `V'` lying over the part
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Topology
-open AlgebraicGeometry.ProperFlatFibreEulerCharacteristic (eulerSum)
+open _root_.Stacks.AlgebraicGeometry.ProperFlatFibreEulerCharacteristic (eulerSum)
 open Stacks.AlgebraicGeometry.ProjPolyChart (polyGrading projToSpecCoeff)
 open Stacks.Examples.HironakaConicIdealSheaf Stacks.Examples.HironakaConicChart
   Stacks.Examples.HironakaThreefold Stacks.Examples.HironakaNotProjective
@@ -94,7 +94,7 @@ universe u
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
-open Deformation.Examples (apply_eq_of_comp_eq)
+open _root_.Stacks.Deformation.Examples (apply_eq_of_comp_eq)
 
 namespace Stacks.Examples.HironakaInvolution
 
@@ -262,7 +262,7 @@ theorem appLE_sectionOn (V' : V.Opens) (ε : W ⟶ V) [IsOpenImmersion ε] (Φ :
 /-- **Equal germs from a common pullback.** On an integral scheme `Z`, two sections over
 nonempty opens have the same image in the function field as soon as they have the same
 pullback along an open immersion from a nonempty scheme landing in both opens. -/
-theorem germToFunctionField_eq_of_appLE_eq {Z T : Scheme.{u}} [IsIntegral Z] {O₁ O₂ : Z.Opens}
+theorem germToFunctionField_eq_of_appLE_eq {Z T : Scheme.{u}} [AlgebraicGeometry.IsIntegral Z] {O₁ O₂ : Z.Opens}
     [Nonempty O₁] [Nonempty O₂] (r₁ : Γ(Z, O₁)) (r₂ : Γ(Z, O₂)) (j : T ⟶ Z) [IsOpenImmersion j]
     (t : T) (h₁ : ⊤ ≤ j ⁻¹ᵁ O₁) (h₂ : ⊤ ≤ j ⁻¹ᵁ O₂)
     (h : j.appLE O₁ ⊤ h₁ r₁ = j.appLE O₂ ⊤ h₂ r₂) :
@@ -298,7 +298,7 @@ abbrev awayQLocus : (freeLocus k).toScheme.Opens :=
 
 /-- **The scheme `W = X ×_{ℙ³} V`**, as the base change of the tower over `ℙ³ - {Q}`. -/
 abbrev descentSpace : Scheme.{u} :=
-  pullback ((freeLocus k).ι ∣_ opensAwayQ k) (towerAwayQ k)
+  Limits.pullback ((freeLocus k).ι ∣_ opensAwayQ k) (towerAwayQ k)
 
 /-- **The projection `W ⟶ X`.** -/
 def descentProj : descentSpace k ⟶ (awayQLocus k).toScheme :=
@@ -329,8 +329,8 @@ theorem descent_w_apply (w : descentSpace k) :
   rw [← apply_eq_of_comp_eq (descent_w k) w, Scheme.Hom.comp_apply]
 
 /-- **`W ⟶ X` is projective**, as a base change of the tower over `ℙ³ - {Q}`. -/
-theorem isProjective_descentProj : IsProjective (descentProj k) :=
-  IsProjective.of_isPullback
+theorem isProjective_descentProj : AlgebraicGeometry.IsProjective (descentProj k) :=
+  AlgebraicGeometry.IsProjective.of_isPullback
     (IsPullback.of_hasPullback ((freeLocus k).ι ∣_ opensAwayQ k) (towerAwayQ k))
     (isProjective_towerAwayQ k)
 
@@ -398,7 +398,7 @@ theorem threefoldSwap_comp_self : threefoldSwap k ≫ threefoldSwap k = 𝟙 _ :
 
 /-- **The part `W_O` of `W` over `X ∩ σ⁻¹ X`.** -/
 abbrev descentOverlap : (descentSpace k).Opens :=
-  involutionOverlap (freeInvolution k) (awayQLocus k) (descentProj k)
+  AlgebraicGeometry.involutionOverlap (freeInvolution k) (awayQLocus k) (descentProj k)
 
 /-- The point of `X` obtained by applying `σ` to the image of a point of `W_O`. -/
 def overlapShift : (descentOverlap k).toScheme ⟶ (awayQLocus k).toScheme :=
@@ -438,13 +438,13 @@ theorem overlapSwapAux_lift_cond :
 
 /-- **The involution `ρ` of `W_O`.** -/
 def descentSwap : (descentOverlap k).toScheme ⟶ (descentOverlap k).toScheme :=
-  liftInvolutionOverlap (σ := freeInvolution k) (X := awayQLocus k) (p := descentProj k)
+  AlgebraicGeometry.liftInvolutionOverlap (σ := freeInvolution k) (X := awayQLocus k) (p := descentProj k)
     (overlapSwapAux k) ((descentOverlap k).ι ≫ descentProj k) (overlapSwapAux_lift_cond k)
 
 /-- `ρ` followed by the inclusion of `W_O` is `overlapSwapAux`. -/
 @[reassoc]
 theorem descentSwap_ι : descentSwap k ≫ (descentOverlap k).ι = overlapSwapAux k :=
-  liftInvolutionOverlap_ι _ _ _
+  AlgebraicGeometry.liftInvolutionOverlap_ι _ _ _
 
 /-- **`ρ` covers `σ`.** -/
 @[reassoc]
@@ -492,14 +492,14 @@ variable {S : Scheme.{u}} (π : (freeLocus k).toScheme ⟶ S)
 
 /-- **The descent datum of `ρ`** for `W` relative to `X ⟶ S`. -/
 def descentDatum :
-    DescentData (S := S) (X := fun _ : Unit ↦ (awayQLocus k).toScheme)
+    AlgebraicGeometry.DescentData (S := S) (X := fun _ : Unit ↦ (awayQLocus k).toScheme)
       (fun _ ↦ (awayQLocus k).ι ≫ π) :=
-  involutionDatum π (freeInvolution k) (freeInvolution_comp_freeInvolution k) hπ (awayQLocus k)
+  AlgebraicGeometry.involutionDatum π (freeInvolution k) (freeInvolution_comp_freeInvolution k) hπ (awayQLocus k)
     (descentProj k) (descentSwap k) (descentSwap_proj k) (descentSwap_comp_self k)
 
 /-- **The descent datum of `ρ` is projective over `X`.** -/
-theorem isProjective_descentDatum : IsProjective ((descentDatum k π hπ).obj ()).hom := by
-  rw [descentDatum, involutionDatum_obj]
+theorem isProjective_descentDatum : AlgebraicGeometry.IsProjective ((descentDatum k π hπ).obj ()).hom := by
+  rw [descentDatum, AlgebraicGeometry.involutionDatum_obj]
   exact isProjective_descentProj k
 
 end Datum
@@ -571,7 +571,7 @@ theorem exists_mem_range_inter : ∃ v, v ∈ Set.range (towerToVP k) ∧
 /-- **`V'` is integral and locally factorial**: it is covered by the images of two open
 immersions of the integral, locally factorial source of the model tower, which meet. -/
 theorem isIntegral_and_locallyFactorial_chartUnion :
-    IsIntegral (chartUnion k).toScheme ∧
+    AlgebraicGeometry.IsIntegral (chartUnion k).toScheme ∧
       ∀ x : (chartUnion k).toScheme, ∃ U : (chartUnion k).toScheme.affineOpens,
         x ∈ (U : Set (chartUnion k).toScheme) ∧
           UniqueFactorizationMonoid Γ((chartUnion k).toScheme, U) := by
@@ -579,7 +579,7 @@ theorem isIntegral_and_locallyFactorial_chartUnion :
   have hv : v ∈ (chartUnion k : Set (hironakaThreefold k)) := by
     rw [coe_chartUnion]
     exact Or.inl hv₁
-  exact isIntegral_and_locallyFactorial_of_openImmersions
+  exact AlgebraicGeometry.isIntegral_and_locallyFactorial_of_openImmersions
     (Stacks.Examples.HironakaLocalModel.exists_affineOpen_uniqueFactorizationMonoid k)
     (towerToVP k) (towerToVP k ≫ threefoldSwap k) (chartUnion k) (coe_chartUnion k).subset
     ⟨v, ⟨hv, hv₁⟩, hv₂⟩
@@ -640,7 +640,7 @@ theorem injective_of_comp_descentEmb {ZO A : Scheme.{u}} {qO : ZO ⟶ modelSpace
 
 /-- A scheme isomorphic to `ℙ¹_k` is integral. -/
 theorem isIntegral_of_iso_projectiveLine {A : Scheme.{u}}
-    (eA : A ≅ AlgebraicGeometry.Proj (polyGrading k 1)) : IsIntegral A := by
+    (eA : A ≅ AlgebraicGeometry.Proj (polyGrading k 1)) : AlgebraicGeometry.IsIntegral A := by
   have := Stacks.AlgebraicGeometry.ProjPolyChart.isIntegral_proj k 1
   have : Nonempty A := ⟨eA.inv (Nonempty.some inferInstance)⟩
   exact isIntegral_of_isOpenImmersion eA.hom
@@ -656,14 +656,14 @@ theorem two_le_eulerSum_pullback_modulesInvertibleSheaf {A Z : Scheme.{u}} [Irre
     (hη : g (genericPoint A) ∉ D.supportSet) (hx : g x ∈ D.supportSet) :
     2 ≤ eulerSum k gA
       ((Scheme.Modules.pullback g).obj (Stacks.Divisors.modulesInvertibleSheaf D)) := by
-  have := isProper_of_iso_projectiveLine gA eA heA
-  have hdim : topologicalKrullDim A = 1 := topologicalKrullDim_of_iso_projectiveLine eA
+  have := AlgebraicGeometry.isProper_of_iso_projectiveLine gA eA heA
+  have hdim : topologicalKrullDim A = 1 := AlgebraicGeometry.topologicalKrullDim_of_iso_projectiveLine eA
   have hL := Stacks.Divisors.isInvertible_pullback_modulesInvertibleSheaf D g
   obtain ⟨s, hs⟩ := Stacks.Divisors.exists_section_pullback_modulesInvertibleSheaf D g
   have hgen := Stacks.AlgebraicGeometry.ComponentDegrees.genericPointsOne_eq_singleton A hdim
-  have hamp : Scheme.Modules.IsAmple A
+  have hamp : AlgebraicGeometry.Scheme.Modules.IsAmple A
       ((Scheme.Modules.pullback g).obj (Stacks.Divisors.modulesInvertibleSheaf D)) := by
-    refine isAmple_of_mem_nonvanishingLocus_genericPointsOne k gA hdim.le _ s ?_ ?_
+    refine AlgebraicGeometry.isAmple_of_mem_nonvanishingLocus_genericPointsOne k gA hdim.le _ s ?_ ?_
     · intro ζ hζ
       rw [hgen, Set.mem_singleton_iff] at hζ
       subst hζ
@@ -673,9 +673,9 @@ theorem two_le_eulerSum_pullback_modulesInvertibleSheaf {A Z : Scheme.{u}} [Irre
       subst hζ
       exact ⟨x, specializes_iff_mem_closure.mp (genericPoint_specializes x),
         fun hmem => (hs x).mp hmem hx⟩
-  have : _root_.AlgebraicGeometry.SheafOfModules.IsInvertible A.presheaf A.ringCatSheaf.property
+  have : AlgebraicGeometry.SheafOfModules.IsInvertible A.presheaf A.ringCatSheaf.property
       ((Scheme.Modules.pullback g).obj (Stacks.Divisors.modulesInvertibleSheaf D)) := hL
-  exact two_le_eulerSum_of_isAmple_of_iso_projectiveLine gA eA heA _ hamp
+  exact AlgebraicGeometry.two_le_eulerSum_of_isAmple_of_iso_projectiveLine gA eA heA _ hamp
 
 /-! ### Non-effectivity -/
 
@@ -698,7 +698,7 @@ through `W ⟶ V` and through `τ ∘ (W ⟶ V)` have the same image in the func
 part of `W_O` in `V'` and over `Wa`, the second is the first composed with `ρ`. -/
 theorem germ_sectionOn_eq {U : Scheme.{u}} (Φ : descentSpace k ⟶ U)
     (hinv : (descentOverlap k).ι ≫ Φ = descentSwap k ≫ (descentOverlap k).ι ≫ Φ)
-    [IsIntegral (chartUnion k).toScheme] {Wa : U.Opens} (fa : Γ(U, Wa))
+    [AlgebraicGeometry.IsIntegral (chartUnion k).toScheme] {Wa : U.Opens} (fa : Γ(U, Wa))
     [h₁ : Nonempty (opensAlong (chartUnion k) (descentEmb k) Φ Wa)]
     [h₂ : Nonempty (opensAlong (chartUnion k) (descentEmb k ≫ threefoldSwap k) Φ Wa)] :
     (chartUnion k).toScheme.germToFunctionField _ (sectionOn (chartUnion k) (descentEmb k) Φ fa) =
@@ -773,7 +773,7 @@ restricting to ample modules on both copies of `ℙ¹_k` in the fibres over `P` 
 theorem false_of_isInvariant {U : Scheme.{u}} (Φ : descentSpace k ⟶ U) [LocallyQuasiFinite Φ]
     (hinv : (descentOverlap k).ι ≫ Φ = descentSwap k ≫ (descentOverlap k).ι ≫ Φ) : False := by
   obtain ⟨ZO, qO, gO, sqO, IA, eA, heA, hrel⟩ := exists_eulerSum_add_eq_two_of_opens k
-  have : IsIntegral IA.subscheme := isIntegral_of_iso_projectiveLine k eA
+  have : AlgebraicGeometry.IsIntegral IA.subscheme := isIntegral_of_iso_projectiveLine k eA
   -- the curve `A` inside `W`
   obtain ⟨jW, hjW⟩ := exists_lift_descentSpace k (IA.subschemeι ≫ qO) (IA.subschemeι ≫ gO)
     (by simp only [Category.assoc, sqO.w])
@@ -782,7 +782,7 @@ theorem false_of_isInvariant {U : Scheme.{u}} (Φ : descentSpace k ⟶ U) [Local
   have hinj : Function.Injective jW := injective_of_comp_descentEmb k sqO IA.subschemeι hjW'
   -- two points of `A` and their distinct images in `U`
   obtain ⟨x, hx⟩ := exists_ne_genericPoint IA.subscheme
-    (topologicalKrullDim_of_iso_projectiveLine eA)
+    (AlgebraicGeometry.topologicalKrullDim_of_iso_projectiveLine eA)
   have hηx : genericPoint IA.subscheme ⤳ x := genericPoint_specializes x
   have hW : jW (genericPoint IA.subscheme) ⤳ jW x := hηx.map jW.continuous
   obtain ⟨Wa, fa, -, hxWa, hηWa, hηfa, hxfa⟩ := exists_affineOpen_separating
@@ -870,25 +870,25 @@ theorem not_isEffective_descentDatum {S : Scheme.{u}} (π : (freeLocus k).toSche
     (hπ : IsPullback (coprod.desc (𝟙 _) (𝟙 _)) (coprod.desc (𝟙 _) (freeInvolution k)) π π) :
     ¬ (descentDatum k π hπ).IsEffective := by
   intro hD
-  obtain ⟨U, g, Φ, hpb, hinv⟩ := exists_isPullback_of_isEffective_involutionDatum π
+  obtain ⟨U, g, Φ, hpb, hinv⟩ := AlgebraicGeometry.exists_isPullback_of_isEffective_involutionDatum π
     (freeInvolution k) (freeInvolution_comp_freeInvolution k) hπ (awayQLocus k) (descentProj k)
     (descentSwap k) (descentSwap_proj k) (descentSwap_comp_self k) hD
   have : Etale Φ :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Etale) hpb.flip inferInstance
-  have : LocallyQuasiFinite Φ := (locallyQuasiFinite_of_etale Φ).2
+  have : LocallyQuasiFinite Φ := (AlgebraicGeometry.locallyQuasiFinite_of_etale Φ).2
   exact false_of_isInvariant k Φ hinv
 
 /-- **A non-effective projective étale descent datum, over a field with `2 ≠ 0`.** -/
 theorem exists_etale_descentData_projective_not_isEffective_of_two_ne_zero
     (h2 : (2 : k) ≠ 0) :
     ∃ (S X : Scheme.{u}) (f : X ⟶ S)
-      (D : DescentData (S := S) (X := fun _ : Unit ↦ X) (fun _ ↦ f)),
+      (D : AlgebraicGeometry.DescentData (S := S) (X := fun _ : Unit ↦ X) (fun _ ↦ f)),
       Presieve.singleton f ∈ Scheme.etalePrecoverage S ∧
-        IsProjective (D.obj ()).hom ∧ ¬ D.IsEffective := by
-  obtain ⟨S, π, hπe, hπs, -, hπ⟩ := exists_etale_quotient_of_free_involution (freeInvolution k)
+        AlgebraicGeometry.IsProjective (D.obj ()).hom ∧ ¬ D.IsEffective := by
+  obtain ⟨S, π, hπe, hπs, -, hπ⟩ := AlgebraicGeometry.exists_etale_quotient_of_free_involution (freeInvolution k)
     (freeInvolution_comp_freeInvolution k)
     (fun c hc => isEmpty_of_comp_freeInvolution_eq k h2 c hc)
-    (fun E hE => Proj.exists_isAffineOpen_finite_subset_mvPolynomial k (freeLocus k) E hE)
+    (fun E hE => AlgebraicGeometry.Proj.exists_isAffineOpen_finite_subset_mvPolynomial k (freeLocus k) E hE)
   have := hπe
   have := hπs
   exact ⟨S, (awayQLocus k).toScheme, (awayQLocus k).ι ≫ π, descentDatum k π hπ,
@@ -921,9 +921,9 @@ covering (Y − P) ⊔ (Y − Q), already surjective onto S), and non-effectivit
 to the divisor of a function on the would-be quotient, instead of degrees of 1-cycles"]
 theorem exists_etale_descentData_projective_not_isEffective :
     ∃ (S X : Scheme.{u}) (f : X ⟶ S)
-      (D : DescentData (S := S) (X := fun _ : Unit ↦ X) (fun _ ↦ f)),
+      (D : AlgebraicGeometry.DescentData (S := S) (X := fun _ : Unit ↦ X) (fun _ ↦ f)),
       Presieve.singleton f ∈ Scheme.etalePrecoverage S ∧
-        IsProjective (D.obj ()).hom ∧ ¬ D.IsEffective :=
+        AlgebraicGeometry.IsProjective (D.obj ()).hom ∧ ¬ D.IsEffective :=
   HironakaInvolution.exists_etale_descentData_projective_not_isEffective_of_two_ne_zero
     (ULift.{u} ℚ) two_ne_zero_uLift
 

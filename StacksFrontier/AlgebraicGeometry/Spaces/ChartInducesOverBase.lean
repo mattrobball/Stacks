@@ -63,15 +63,17 @@ assembled with nothing left to guess.
 * [Stacks Project, Tag 04KL](https://stacks.math.columbia.edu/tag/04KL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w' u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The structure morphism of an étale chart, with its source presented as the representable
 algebraic space of the chart's object of the site.**  It is
@@ -267,3 +269,4 @@ theorem exists_chartHom_induces_of_hasSomeChartSection {I : Type w'}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

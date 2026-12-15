@@ -55,19 +55,21 @@ clause (1) of [Stacks, Tag 03H2], which Tag 0BUI quotes;  it is
 * [Stacks Project, Tag 055F](https://stacks.math.columbia.edu/tag/055F)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A closed morphism with connected fibres induces a bijection on connected components:  it is
 a quotient map whose fibres are connected. -/
 @[ega "IV 4.4.2" "special case"]
 private lemma enatCard_connectedComponents_eq_of_geometricallyConnected
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [GeometricallyConnected f] (hf : IsClosedMap f) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.GeometricallyConnected f] (hf : IsClosedMap f) :
     ENat.card (_root_.ConnectedComponents X) = ENat.card (_root_.ConnectedComponents Y) := by
   have hq : Topology.IsCoinducing f :=
     (hf.isQuotientMap f.continuous f.surjective).isCoinducing
@@ -77,22 +79,22 @@ private lemma enatCard_connectedComponents_eq_of_geometricallyConnected
 number of geometric connected components of the fibres:  on the geometric fibre over a point of
 the base the first morphism is still closed with connected fibres, so it induces a bijection on
 connected components. -/
-theorem numGeometricConnectedComponents_comp_eq {X T S : Scheme.{u}} (h : X ⟶ T) (g : T ⟶ S)
-    [GeometricallyConnected h] [UniversallyClosed h] :
+theorem numGeometricConnectedComponents_comp_eq {X T S : AlgebraicGeometry.Scheme.{u}} (h : X ⟶ T) (g : T ⟶ S)
+    [AlgebraicGeometry.GeometricallyConnected h] [AlgebraicGeometry.UniversallyClosed h] :
     numGeometricConnectedComponents (h ≫ g) = numGeometricConnectedComponents g := by
   funext s
   let k := S.residueField s
   let K := SeparableClosure k
   let q₀ := S.fromSpecResidueField s
-  let q₁ : Spec (.of K) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k K))
-  let q : Spec (.of K) ⟶ S := q₁ ≫ q₀
+  let q₁ : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
+  let q : AlgebraicGeometry.Spec (.of K) ⟶ S := q₁ ≫ q₀
   let eX := pullbackLeftPullbackSndIso (h ≫ g) q₀ q₁
   let eT := pullbackLeftPullbackSndIso g q₀ q₁
   let eH := pullbackRightPullbackFstIso g q h
   let hK := pullback.snd h (pullback.fst g q)
-  let directX : Scheme.{u} := pullback (h ≫ g) q
-  let nestedX : Scheme.{u} := pullback h (pullback.fst g q)
-  let directT : Scheme.{u} := pullback g q
+  let directX : AlgebraicGeometry.Scheme.{u} := Limits.pullback (h ≫ g) q
+  let nestedX : AlgebraicGeometry.Scheme.{u} := Limits.pullback h (pullback.fst g q)
+  let directT : AlgebraicGeometry.Scheme.{u} := Limits.pullback g q
   change ENat.card (_root_.ConnectedComponents (geometricFiber (h ≫ g) s K)) =
     ENat.card (_root_.ConnectedComponents (geometricFiber g s K))
   calc
@@ -109,9 +111,9 @@ theorem numGeometricConnectedComponents_comp_eq {X T S : Scheme.{u}} (h : X ⟶ 
 /-- Points of a scheme integral over a field are closed:  the scheme is affine and its ring is
 integral over the field, so every prime of it is maximal. -/
 private lemma isClosed_singleton_of_isIntegralHom_over_field
-    {K : Type u} [Field K] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of K)) [IsIntegralHom f] (x : X) : IsClosed ({x} : Set X) := by
-  have : IsAffine X := isAffine_of_isAffineHom f
+    {K : Type u} [Field K] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.IsIntegralHom f] (x : X) : IsClosed ({x} : Set X) := by
+  have : AlgebraicGeometry.IsAffine X := AlgebraicGeometry.isAffine_of_isAffineHom f
   let p : PrimeSpectrum Γ(X, ⊤) := X.isoSpec.hom x
   rw [← show X.isoSpec.hom ⁻¹' {p} = {x} by
     ext y
@@ -119,20 +121,20 @@ private lemma isClosed_singleton_of_isIntegralHom_over_field
     exact X.isoSpec.hom.homeomorph.injective.eq_iff]
   refine ((PrimeSpectrum.isClosed_singleton_iff_isMaximal p).2 ?_).preimage
     X.isoSpec.hom.continuous
-  let := ((Scheme.ΓSpecIso (.of K)).commRingCatIsoToRingEquiv.toMulEquiv.isField
+  let := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).commRingCatIsoToRingEquiv.toMulEquiv.isField
     (Field.toIsField K)).toField
   apply @Ideal.isMaximal_of_isIntegral_of_isMaximal_comap _ _ _ _
-    f.appTop.hom (isIntegral_appTop_of_universallyClosed f) p.asIdeal p.isPrime
+    f.appTop.hom (AlgebraicGeometry.isIntegral_appTop_of_universallyClosed f) p.asIdeal p.isPrime
   rw [(Ideal.eq_bot_or_top _).resolve_right (p.isPrime.comap f.appTop.hom).ne_top]
   exact Ideal.bot_isMaximal
 
 /-- A scheme integral over a field is totally disconnected:  it is affine with all points closed,
 so its ring has Krull dimension zero and Tag 04MG applies. -/
 private lemma totallyDisconnectedSpace_of_isIntegralHom_over_field
-    {K : Type u} [Field K] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of K)) [IsIntegralHom f] : TotallyDisconnectedSpace X := by
+    {K : Type u} [Field K] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.IsIntegralHom f] : TotallyDisconnectedSpace X := by
   have : T1Space X := ⟨isClosed_singleton_of_isIntegralHom_over_field f⟩
-  have : IsAffine X := isAffine_of_isAffineHom f
+  have : AlgebraicGeometry.IsAffine X := AlgebraicGeometry.isAffine_of_isAffineHom f
   let e : X ≃ₜ PrimeSpectrum Γ(X, ⊤) := X.isoSpec.hom.homeomorph
   have : T1Space (PrimeSpectrum Γ(X, ⊤)) := e.t1Space
   have : TotallyDisconnectedSpace (PrimeSpectrum Γ(X, ⊤)) :=
@@ -144,43 +146,43 @@ private lemma totallyDisconnectedSpace_of_isIntegralHom_over_field
 of its structure morphism:  the residue field at the point is integral over the field, hence
 equal to it. -/
 private lemma exists_section_of_isIntegralHom_over_algClosed
-    {K : Type u} [Field K] [IsAlgClosed K] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of K)) [IsIntegralHom f] (x : X) :
-    ∃ a : Spec (.of K) ⟶ X, a ≫ f = 𝟙 _ ∧ a (IsLocalRing.closedPoint K) = x := by
-  have : IsClosedImmersion (X.fromSpecResidueField x) :=
-    isClosed_singleton_iff_isClosedImmersion.mp
+    {K : Type u} [Field K] [IsAlgClosed K] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.IsIntegralHom f] (x : X) :
+    ∃ a : AlgebraicGeometry.Spec (.of K) ⟶ X, a ≫ f = 𝟙 _ ∧ a (IsLocalRing.closedPoint K) = x := by
+  have : AlgebraicGeometry.IsClosedImmersion (X.fromSpecResidueField x) :=
+    AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp
       (isClosed_singleton_of_isIntegralHom_over_field f x)
-  have : IsIntegralHom (X.fromSpecResidueField x ≫ f) := inferInstance
-  let φ := Spec.preimage (X.fromSpecResidueField x ≫ f)
+  have : AlgebraicGeometry.IsIntegralHom (X.fromSpecResidueField x ≫ f) := inferInstance
+  let φ := AlgebraicGeometry.Spec.preimage (X.fromSpecResidueField x ≫ f)
   have hφ : φ.hom.IsIntegral := by
-    rw [← IsIntegralHom.SpecMap_iff]
-    simpa only [φ, Spec.map_preimage] using this
+    rw [← AlgebraicGeometry.IsIntegralHom.SpecMap_iff]
+    simpa only [φ, AlgebraicGeometry.Spec.map_preimage] using this
   have : IsIso φ := (ConcreteCategory.isIso_iff_bijective φ).mpr
     (IsAlgClosed.ringHom_bijective_of_isIntegral φ.hom hφ)
-  refine ⟨Spec.map (inv φ) ≫ X.fromSpecResidueField x, ?_,
+  refine ⟨AlgebraicGeometry.Spec.map (inv φ) ≫ X.fromSpecResidueField x, ?_,
     X.fromSpecResidueField_apply x _⟩
-  rw [Category.assoc, ← Spec.map_preimage (X.fromSpecResidueField x ≫ f)]
-  change Spec.map (inv φ) ≫ Spec.map φ = _
-  rw [← Spec.map_comp, IsIso.hom_inv_id, Spec.map_id]
+  rw [Category.assoc, ← AlgebraicGeometry.Spec.map_preimage (X.fromSpecResidueField x ≫ f)]
+  change AlgebraicGeometry.Spec.map (inv φ) ≫ AlgebraicGeometry.Spec.map φ = _
+  rw [← AlgebraicGeometry.Spec.map_comp, IsIso.hom_inv_id, AlgebraicGeometry.Spec.map_id]
 
 /-- Two sections of a morphism to the spectrum of a field agree as soon as they have the same
 image point:  the induced maps on residue fields are then both inverse to the same map. -/
 private lemma sections_ext_of_apply_eq
-    {K : Type u} [Field K] {X : Scheme.{u}} (f : X ⟶ Spec (.of K))
-    {a b : Spec (.of K) ⟶ X} (ha : a ≫ f = 𝟙 _) (hb : b ≫ f = 𝟙 _)
+    {K : Type u} [Field K] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of K))
+    {a b : AlgebraicGeometry.Spec (.of K) ⟶ X} (ha : a ≫ f = 𝟙 _) (hb : b ≫ f = 𝟙 _)
     (h : a (IsLocalRing.closedPoint K) = b (IsLocalRing.closedPoint K)) : a = b := by
-  obtain ⟨⟨x, α⟩, rfl⟩ := (Scheme.SpecToEquivOfField K X).symm.surjective a
-  obtain ⟨⟨y, β⟩, rfl⟩ := (Scheme.SpecToEquivOfField K X).symm.surjective b
-  simp only [Scheme.SpecToEquivOfField_symm_apply] at ha hb h ⊢
+  obtain ⟨⟨x, α⟩, rfl⟩ := (AlgebraicGeometry.Scheme.SpecToEquivOfField K X).symm.surjective a
+  obtain ⟨⟨y, β⟩, rfl⟩ := (AlgebraicGeometry.Scheme.SpecToEquivOfField K X).symm.surjective b
+  simp only [AlgebraicGeometry.Scheme.SpecToEquivOfField_symm_apply] at ha hb h ⊢
   have hxy : x = y :=
     (X.fromSpecResidueField_apply x _).symm.trans
       (h.trans (X.fromSpecResidueField_apply y _))
   subst y
-  let φ := Spec.preimage (X.fromSpecResidueField x ≫ f)
-  have hφ (γ : X.residueField x ⟶ .of K) (hγ : Spec.map γ ≫ X.fromSpecResidueField x ≫ f = 𝟙 _) :
+  let φ := AlgebraicGeometry.Spec.preimage (X.fromSpecResidueField x ≫ f)
+  have hφ (γ : X.residueField x ⟶ .of K) (hγ : AlgebraicGeometry.Spec.map γ ≫ X.fromSpecResidueField x ≫ f = 𝟙 _) :
       φ ≫ γ = 𝟙 _ := by
-    apply Spec.map_injective
-    simpa only [Spec.map_comp, Spec.map_id, φ, Spec.map_preimage, Category.assoc] using hγ
+    apply AlgebraicGeometry.Spec.map_injective
+    simpa only [AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_id, φ, AlgebraicGeometry.Spec.map_preimage, Category.assoc] using hγ
   have hα := hφ α ha
   have hβ := hφ β hb
   have : IsIso α := (ConcreteCategory.isIso_iff_bijective α).mpr ⟨α.hom.injective, fun k =>
@@ -195,10 +197,10 @@ private lemma sections_ext_of_apply_eq
 presented by its universal property:  a scheme over the base carrying `n` morphisms to the
 source, universally so, and again universally open over the base. -/
 private lemma exists_universallyOpen_fiberPower
-    {X S : Scheme.{u}} (f : X ⟶ S) [UniversallyOpen f] (n : ℕ) :
-    ∃ (P : Scheme.{u}) (p : P ⟶ S) (a : Fin n → (P ⟶ X)),
-      UniversallyOpen p ∧ (∀ i, a i ≫ f = p) ∧
-      ∀ (Z : Scheme.{u}) (b : Z ⟶ S) (t : Fin n → (Z ⟶ X)),
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.UniversallyOpen f] (n : ℕ) :
+    ∃ (P : AlgebraicGeometry.Scheme.{u}) (p : P ⟶ S) (a : Fin n → (P ⟶ X)),
+      AlgebraicGeometry.UniversallyOpen p ∧ (∀ i, a i ≫ f = p) ∧
+      ∀ (Z : AlgebraicGeometry.Scheme.{u}) (b : Z ⟶ S) (t : Fin n → (Z ⟶ X)),
         (∀ i, t i ≫ f = b) → ∃ l : Z ⟶ P, l ≫ p = b ∧ ∀ i, l ≫ a i = t i := by
   induction n with
   | zero =>
@@ -208,10 +210,10 @@ private lemma exists_universallyOpen_fiberPower
   | succ n ih =>
     obtain ⟨P, p, a, hp, ha, hl⟩ := ih
     have := hp
-    let q : pullback f p ⟶ S := pullback.snd f p ≫ p
-    let a' : Fin (n + 1) → (pullback f p ⟶ X) :=
+    let q : Limits.pullback f p ⟶ S := pullback.snd f p ≫ p
+    let a' : Fin (n + 1) → (Limits.pullback f p ⟶ X) :=
       Fin.cases (pullback.fst f p) (fun i => pullback.snd f p ≫ a i)
-    refine ⟨pullback f p, q, a', inferInstance, ?_, ?_⟩
+    refine ⟨Limits.pullback f p, q, a', inferInstance, ?_, ?_⟩
     · intro i
       refine Fin.cases ?_ (fun j => ?_) i
       · exact pullback.condition
@@ -219,7 +221,7 @@ private lemma exists_universallyOpen_fiberPower
         rw [Category.assoc, ha]
     · intro Z b t ht
       obtain ⟨l, hlp, hla⟩ := hl Z b (fun i => t i.succ) (fun i => ht i.succ)
-      let m : Z ⟶ pullback f p := pullback.lift (t 0) l ((ht 0).trans hlp.symm)
+      let m : Z ⟶ Limits.pullback f p := pullback.lift (t 0) l ((ht 0).trans hlp.symm)
       refine ⟨m, ?_, ?_⟩
       · dsimp [q, m]
         rw [pullback.lift_snd_assoc, hlp]
@@ -233,16 +235,16 @@ private lemma exists_universallyOpen_fiberPower
 /-- A point of a scheme with values in a field lifts through a closed immersion as soon as its
 image lies in the range of that immersion. -/
 private lemma exists_lift_of_isClosedImmersion
-    {K : Type u} [Field K] {X Y : Scheme.{u}} (i : X ⟶ Y) [IsClosedImmersion i]
-    (a : Spec (.of K) ⟶ Y) (ha : a (IsLocalRing.closedPoint K) ∈ Set.range i) :
-    ∃ b : Spec (.of K) ⟶ X, b ≫ i = a := by
+    {K : Type u} [Field K] {X Y : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ Y) [AlgebraicGeometry.IsClosedImmersion i]
+    (a : AlgebraicGeometry.Spec (.of K) ⟶ Y) (ha : a (IsLocalRing.closedPoint K) ∈ Set.range i) :
+    ∃ b : AlgebraicGeometry.Spec (.of K) ⟶ X, b ≫ i = a := by
   let q := pullback.snd i a
-  have : Surjective q := ⟨fun z => by
+  have : AlgebraicGeometry.Surjective q := ⟨fun z => by
     have hz : a z ∈ Set.range i := (Subsingleton.elim z (IsLocalRing.closedPoint K)) ▸ ha
     change z ∈ Set.range q
-    rw [show Set.range q = a ⁻¹' Set.range i from Scheme.Pullback.range_snd i a]
+    rw [show Set.range q = a ⁻¹' Set.range i from AlgebraicGeometry.Scheme.Pullback.range_snd i a]
     exact hz⟩
-  have : IsIso q := isIso_of_isClosedImmersion_of_surjective q
+  have : IsIso q := AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective q
   refine ⟨inv q ≫ pullback.fst i a, ?_⟩
   rw [Category.assoc, pullback.condition, ← Category.assoc]
   exact IsIso.inv_hom_id_assoc q a
@@ -250,8 +252,8 @@ private lemma exists_lift_of_isClosedImmersion
 /-- A point of `X ×_S X` with values in a field lies on the diagonal exactly when its two
 projections to `X` agree, provided `X ⟶ S` is separated. -/
 private lemma mem_range_diagonal_iff
-    {K : Type u} [Field K] {X S : Scheme.{u}} (f : X ⟶ S) [IsSeparated f]
-    (a : Spec (.of K) ⟶ pullback f f) :
+    {K : Type u} [Field K] {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsSeparated f]
+    (a : AlgebraicGeometry.Spec (.of K) ⟶ Limits.pullback f f) :
     a (IsLocalRing.closedPoint K) ∈ Set.range (pullback.diagonal f) ↔
       a ≫ pullback.fst f f = a ≫ pullback.snd f f := by
   constructor
@@ -264,27 +266,27 @@ private lemma mem_range_diagonal_iff
       · rw [Category.assoc, pullback.diagonal_fst, Category.comp_id]
       · rw [Category.assoc, pullback.diagonal_snd, Category.comp_id, ha]
     exact ⟨(a ≫ pullback.fst f f) (IsLocalRing.closedPoint K),
-      congrArg (fun b : Spec (.of K) ⟶ pullback f f => b (IsLocalRing.closedPoint K)) he⟩
+      congrArg (fun b : AlgebraicGeometry.Spec (.of K) ⟶ Limits.pullback f f => b (IsLocalRing.closedPoint K)) he⟩
 
 /-- The number of connected components of a base change of `f` to a separably closed field is the
 number of geometric connected components of the fibre of `f` at the image point. -/
 @[ega "III 4.3.4" "partial"]
 private lemma enatCard_connectedComponents_pullback_eq
-    {K : Type u} [Field K] [IsSepClosed K] {X S : Scheme.{u}}
-    (f : X ⟶ S) (a : Spec (.of K) ⟶ S) :
-    ENat.card (_root_.ConnectedComponents (pullback (C := Scheme) f a)) =
+    {K : Type u} [Field K] [IsSepClosed K] {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) (a : AlgebraicGeometry.Spec (.of K) ⟶ S) :
+    ENat.card (_root_.ConnectedComponents (Limits.pullback (C := AlgebraicGeometry.Scheme) f a)) =
       numGeometricConnectedComponents f (a (IsLocalRing.closedPoint K)) := by
-  obtain ⟨⟨s, φ⟩, rfl⟩ := (Scheme.SpecToEquivOfField K S).symm.surjective a
+  obtain ⟨⟨s, φ⟩, rfl⟩ := (AlgebraicGeometry.Scheme.SpecToEquivOfField K S).symm.surjective a
   change ENat.card (_root_.ConnectedComponents
-    (pullback (C := Scheme) f (Spec.map φ ≫ S.fromSpecResidueField s))) = _
+    (Limits.pullback (C := AlgebraicGeometry.Scheme) f (AlgebraicGeometry.Spec.map φ ≫ S.fromSpecResidueField s))) = _
   let : Algebra (S.residueField s) K := φ.hom.toAlgebra
   have he := enatCard_connectedComponents_iso
-    (pullbackLeftPullbackSndIso f (S.fromSpecResidueField s) (Spec.map φ))
+    (pullbackLeftPullbackSndIso f (S.fromSpecResidueField s) (AlgebraicGeometry.Spec.map φ))
   have h := enatCard_connectedComponents_fiberBaseChange f s K
-  have hp : (Spec.map φ ≫ S.fromSpecResidueField s) (IsLocalRing.closedPoint K) = s :=
+  have hp : (AlgebraicGeometry.Spec.map φ ≫ S.fromSpecResidueField s) (IsLocalRing.closedPoint K) = s :=
     S.fromSpecResidueField_apply s _
   change _ = numGeometricConnectedComponents f
-    ((Spec.map φ ≫ S.fromSpecResidueField s) (IsLocalRing.closedPoint K))
+    ((AlgebraicGeometry.Spec.map φ ≫ S.fromSpecResidueField s) (IsLocalRing.closedPoint K))
   rw [hp]
   exact he.symm.trans h
 
@@ -314,8 +316,8 @@ universally open:  a base change of the composition is the base change of the mo
 precomposed with a surjection, and an open map that factors through a surjective continuous map
 makes the second factor open. -/
 theorem universallyOpen_of_surjective_comp
-    {X T S : Scheme.{u}} (h : X ⟶ T) (g : T ⟶ S)
-    [Surjective h] [UniversallyOpen (h ≫ g)] : UniversallyOpen g := by
+    {X T S : AlgebraicGeometry.Scheme.{u}} (h : X ⟶ T) (g : T ⟶ S)
+    [AlgebraicGeometry.Surjective h] [AlgebraicGeometry.UniversallyOpen (h ≫ g)] : AlgebraicGeometry.UniversallyOpen g := by
   refine ⟨CategoryTheory.MorphismProperty.universally_mk' _ _ (fun {S'} b _ => ?_)⟩
   let h' := pullback.snd h (pullback.fst g b)
   let g' := pullback.snd g b
@@ -335,11 +337,11 @@ theorem universallyOpen_of_surjective_comp
 /-- For a morphism integral over a separably closed field's base change, the points of the fibre
 are counted by the geometric connected components of the fibre at the image point. -/
 private lemma enatCard_pullback_eq_numGeometricConnectedComponents
-    {K : Type u} [Field K] [IsSepClosed K] {T S : Scheme.{u}} (g : T ⟶ S) [IsIntegralHom g]
-    (b : Spec (.of K) ⟶ S) :
-    ENat.card (pullback (C := Scheme) g b) =
+    {K : Type u} [Field K] [IsSepClosed K] {T S : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) [AlgebraicGeometry.IsIntegralHom g]
+    (b : AlgebraicGeometry.Spec (.of K) ⟶ S) :
+    ENat.card (Limits.pullback (C := AlgebraicGeometry.Scheme) g b) =
       numGeometricConnectedComponents g (b (IsLocalRing.closedPoint K)) := by
-  have : TotallyDisconnectedSpace (pullback (C := Scheme) g b) :=
+  have : TotallyDisconnectedSpace (Limits.pullback (C := AlgebraicGeometry.Scheme) g b) :=
     totallyDisconnectedSpace_of_isIntegralHom_over_field (pullback.snd g b)
   rw [← enatCard_connectedComponents_of_totallyDisconnected,
     enatCard_connectedComponents_pullback_eq]
@@ -353,12 +355,12 @@ where the `n` tautological morphisms are pairwise distinct, and the image of tha
 base is open. -/
 @[ega "IV 15.5.4" "special case", ega "IV 15.5.9" "special case"]
 theorem isOpen_le_numGeometricConnectedComponents_of_isIntegralHom
-    {T S : Scheme.{u}} (g : T ⟶ S) [IsIntegralHom g] [UniversallyOpen g] (n : ℕ) :
+    {T S : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) [AlgebraicGeometry.IsIntegralHom g] [AlgebraicGeometry.UniversallyOpen g] (n : ℕ) :
     IsOpen {s | (n : ℕ∞) ≤ numGeometricConnectedComponents g s} := by
   classical
   obtain ⟨P, p, a, hp, ha, hl⟩ := exists_universallyOpen_fiberPower g n
   have := hp
-  let d (i j : Fin n) : P ⟶ pullback g g :=
+  let d (i j : Fin n) : P ⟶ Limits.pullback g g :=
     pullback.lift (a i) (a j) ((ha i).trans (ha j).symm)
   let W : Set P := {w | ∀ i j : Fin n, i ≠ j → d i j w ∉ Set.range (pullback.diagonal g)}
   have hW : IsOpen W := by
@@ -371,7 +373,7 @@ theorem isOpen_le_numGeometricConnectedComponents_of_isIntegralHom
       isOpen_iInter_of_finite fun _ => ?_
     exact (pullback.diagonal g).isClosedEmbedding.isClosed_range.isOpen_compl.preimage
       (d i j).continuous
-  have hwiff (K : Type u) [Field K] (l : Spec (.of K) ⟶ P) :
+  have hwiff (K : Type u) [Field K] (l : AlgebraicGeometry.Spec (.of K) ⟶ P) :
       l (IsLocalRing.closedPoint K) ∈ W ↔ Function.Injective (fun i => l ≫ a i) := by
     constructor
     · intro hw i j heq
@@ -390,20 +392,20 @@ theorem isOpen_le_numGeometricConnectedComponents_of_isIntegralHom
   have hbound : p '' W ⊆ {s | (n : ℕ∞) ≤ numGeometricConnectedComponents g s} := by
     rintro _ ⟨w, hw, rfl⟩
     let K := SeparableClosure (P.residueField w)
-    let l : Spec (.of K) ⟶ P :=
-      Spec.map (CommRingCat.ofHom (algebraMap (P.residueField w) K)) ≫
+    let l : AlgebraicGeometry.Spec (.of K) ⟶ P :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (P.residueField w) K)) ≫
         P.fromSpecResidueField w
     have hlw : l (IsLocalRing.closedPoint K) = w := P.fromSpecResidueField_apply w _
     have hinj : Function.Injective (fun i => l ≫ a i) := (hwiff K l).mp (hlw.symm ▸ hw)
     let b := l ≫ p
-    let r (i : Fin n) : Spec (.of K) ⟶ pullback g b :=
+    let r (i : Fin n) : AlgebraicGeometry.Spec (.of K) ⟶ Limits.pullback g b :=
       pullback.lift (l ≫ a i) (𝟙 _) (by rw [Category.assoc, ha, Category.id_comp])
     have hr (i) : r i ≫ pullback.snd g b = 𝟙 _ := pullback.lift_snd _ _ _
     have hinj' : Function.Injective (fun i => r i (IsLocalRing.closedPoint K)) := by
       intro i j hij
       have heq := sections_ext_of_apply_eq (pullback.snd g b) (hr i) (hr j) hij
       refine hinj ?_
-      have heq' := congrArg (fun r : Spec (.of K) ⟶ pullback g b =>
+      have heq' := congrArg (fun r : AlgebraicGeometry.Spec (.of K) ⟶ Limits.pullback g b =>
         r ≫ pullback.fst g b) heq
       simpa only [r, pullback.lift_fst] using heq'
     have hcard := ENat.card_le_card_of_injective hinj'
@@ -416,11 +418,11 @@ theorem isOpen_le_numGeometricConnectedComponents_of_isIntegralHom
   intro s hs
   have hmem : s ∈ p '' W := by
     let K := AlgebraicClosure (S.residueField s)
-    let b : Spec (.of K) ⟶ S :=
-      Spec.map (CommRingCat.ofHom (algebraMap (S.residueField s) K)) ≫
+    let b : AlgebraicGeometry.Spec (.of K) ⟶ S :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (S.residueField s) K)) ≫
         S.fromSpecResidueField s
     have hb : b (IsLocalRing.closedPoint K) = s := S.fromSpecResidueField_apply s _
-    have hcard : (n : ℕ∞) ≤ ENat.card (pullback (C := Scheme) g b) := by
+    have hcard : (n : ℕ∞) ≤ ENat.card (Limits.pullback (C := AlgebraicGeometry.Scheme) g b) := by
       rw [enatCard_pullback_eq_numGeometricConnectedComponents g b, hb]
       exact hs
     obtain ⟨z, hz⟩ := exists_injective_fin_of_le_enatCard n hcard
@@ -437,20 +439,20 @@ theorem isOpen_le_numGeometricConnectedComponents_of_isIntegralHom
         rw [ht, ht]
       refine hz ?_
       rw [← htz i, ← htz j, hij']
-    obtain ⟨l, hlp, hla⟩ := hl (Spec (.of K)) b t' ht'
+    obtain ⟨l, hlp, hla⟩ := hl (AlgebraicGeometry.Spec (.of K)) b t' ht'
     refine ⟨l (IsLocalRing.closedPoint K), (hwiff K l).mpr ?_, ?_⟩
     · intro i j hij
       refine hinj ?_
       change l ≫ a i = l ≫ a j at hij
       rwa [hla, hla] at hij
-    · exact (congrArg (fun b : Spec (.of K) ⟶ S => b (IsLocalRing.closedPoint K)) hlp).trans hb
+    · exact (congrArg (fun b : AlgebraicGeometry.Spec (.of K) ⟶ S => b (IsLocalRing.closedPoint K)) hlp).trans hb
   exact Filter.mem_of_superset ((p.isOpenMap W hW).mem_nhds hmem) hbound
 
 /-- For an integral, universally open morphism the number of geometric connected components of
 the fibres is lower semicontinuous on the target. -/
 @[ega "IV 15.5.4" "special case"]
 theorem lowerSemicontinuous_numGeometricConnectedComponents_of_isIntegralHom
-    {T S : Scheme.{u}} (g : T ⟶ S) [IsIntegralHom g] [UniversallyOpen g] :
+    {T S : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) [AlgebraicGeometry.IsIntegralHom g] [AlgebraicGeometry.UniversallyOpen g] :
     LowerSemicontinuous (numGeometricConnectedComponents g) := by
   refine lowerSemicontinuous_iff_isOpen_preimage.mpr fun c => ?_
   induction c using ENat.recTopCoe with
@@ -470,15 +472,15 @@ theorem lowerSemicontinuous_numGeometricConnectedComponents_of_isIntegralHom
 the fibres of the second map of its Stein factorization, since the first map has geometrically
 connected fibres ([Stacks, Tag 03H2]). -/
 @[ega "III 4.3.4" "partial, special case"]
-theorem numGeometricConnectedComponents_eq_fromNormalization {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsProper f] :
+theorem numGeometricConnectedComponents_eq_fromNormalization {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsProper f] :
     numGeometricConnectedComponents f =
       numGeometricConnectedComponents f.fromNormalization := by
   have := Stacks.SteinFactorization.isProper_toNormalization f
   have := Stacks.SteinFactorization.geometricallyConnected_toNormalization_of_isProper f
-  have : UniversallyClosed f.toNormalization := inferInstance
+  have : AlgebraicGeometry.UniversallyClosed f.toNormalization := inferInstance
   have h := numGeometricConnectedComponents_comp_eq f.toNormalization f.fromNormalization
-  rwa [Scheme.Hom.toNormalization_fromNormalization f] at h
+  rwa [AlgebraicGeometry.Scheme.Hom.toNormalization_fromNormalization f] at h
 
 /-- **[Stacks, Tag 0BUI].**  For a flat proper morphism of finite presentation, the number of
 geometric connected components of the fibres is a lower semicontinuous function on the base.
@@ -489,17 +491,17 @@ geometrically connected fibres (Tag 03H2), so it does not change the count, and 
 that is integral and, as `f` is flat of finite presentation and `f.toNormalization` is
 surjective, universally open. -/
 @[stacks 0BUI, ega "IV 15.5.4" "Flat case", ega "IV 15.5.9"]
-theorem lowerSemicontinuous_numGeometricConnectedComponents {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsProper f] [Flat f] [LocallyOfFinitePresentation f] :
+theorem lowerSemicontinuous_numGeometricConnectedComponents {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] :
     LowerSemicontinuous (numGeometricConnectedComponents f) := by
   have := Stacks.SteinFactorization.isProper_toNormalization f
-  have hsurj : Surjective f.toNormalization :=
+  have hsurj : AlgebraicGeometry.Surjective f.toNormalization :=
     Stacks.SteinFactorization.surjective_toNormalization f
   have hcomp : f.toNormalization ≫ f.fromNormalization = f :=
-    Scheme.Hom.toNormalization_fromNormalization f
-  have : UniversallyOpen (f.toNormalization ≫ f.fromNormalization) :=
-    hcomp.symm ▸ (inferInstance : UniversallyOpen f)
-  have : UniversallyOpen f.fromNormalization :=
+    AlgebraicGeometry.Scheme.Hom.toNormalization_fromNormalization f
+  have : AlgebraicGeometry.UniversallyOpen (f.toNormalization ≫ f.fromNormalization) :=
+    hcomp.symm ▸ (inferInstance : AlgebraicGeometry.UniversallyOpen f)
+  have : AlgebraicGeometry.UniversallyOpen f.fromNormalization :=
     universallyOpen_of_surjective_comp f.toNormalization f.fromNormalization
   rw [numGeometricConnectedComponents_eq_fromNormalization f]
   exact lowerSemicontinuous_numGeometricConnectedComponents_of_isIntegralHom _
@@ -507,3 +509,4 @@ theorem lowerSemicontinuous_numGeometricConnectedComponents {X S : Scheme.{u}} (
 end AlgebraicGeometry
 
 end
+end Stacks

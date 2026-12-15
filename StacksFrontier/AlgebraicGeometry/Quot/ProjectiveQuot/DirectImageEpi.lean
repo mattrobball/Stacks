@@ -28,32 +28,34 @@ The two fibrewise inputs are explicit hypotheses of this unregistered reduction 
 * [Stacks Project, Tag 0DPA](https://stacks.math.columbia.edu/tag/0DPA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.AffinePushforward (baseChangeNatTrans)
 
 universe u
 
 namespace AlgebraicGeometry.ProjectiveQuot
+open scoped _root_.AlgebraicGeometry
 
 variable {n r : ℕ} {P : Polynomial ℚ}
 
 /-- **`π_*(q(m))` is surjective once it is on fibres.** -/
-theorem epi_pushforward_twistMap_quotientπ_of_fibres {T : Scheme.{u}}
+theorem epi_pushforward_twistMap_quotientπ_of_fibres {T : AlgebraicGeometry.Scheme.{u}}
     {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T)
     (hF : ∀ t : T, IsIso ((baseChangeNatTrans
       (isPullback_projectiveSpaceOverMap n (T.fromSpecResidueField t)).w).app
         (twist (regularityIndex.{u} n r P : ℤ) (freeModule n r T))))
-    (hfib : ∀ t : T, Epi ((Scheme.Modules.pushforward
-      (projectiveSpaceOver n (Spec (T.residueField t)) ↘ Spec (T.residueField t))).map
-        ((Scheme.Modules.pullback (fibreMap n t)).map
+    (hfib : ∀ t : T, Epi ((AlgebraicGeometry.Scheme.Modules.pushforward
+      (projectiveSpaceOver n (AlgebraicGeometry.Spec (T.residueField t)) ↘ AlgebraicGeometry.Spec (T.residueField t))).map
+        ((AlgebraicGeometry.Scheme.Modules.pullback (fibreMap n t)).map
           (twistMap (regularityIndex.{u} n r P : ℤ) (quotientπ K))))) :
-    Epi ((Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T)).map
+    Epi ((AlgebraicGeometry.Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T)).map
       (twistMap (regularityIndex.{u} n r P : ℤ) (quotientπ K))) := by
   have hlf := isFiniteLocallyFreeOfRank_pushforward_twist_quotient hK
   have := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree
-    ((Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T)).obj
+    ((AlgebraicGeometry.Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T)).obj
       (twist (regularityIndex.{u} n r P : ℤ) (quotient K)))
     ⌊P.eval ((regularityIndex.{u} n r P : ℕ) : ℚ)⌋₊
   refine Scheme.Modules.epi_of_forall_epi_pullback_fromSpecResidueField _
@@ -61,23 +63,23 @@ theorem epi_pushforward_twistMap_quotientπ_of_fibres {T : Scheme.{u}}
     fun t => ?_
   have hsq := isPullback_projectiveSpaceOverMap n (T.fromSpecResidueField t)
   have hQ := isIso_baseChangeNatTrans_twist_quotient hK _ _ _ hsq
-  have hnat : (Scheme.Modules.pullback (T.fromSpecResidueField t)).map
-        ((Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T)).map
+  have hnat : (AlgebraicGeometry.Scheme.Modules.pullback (T.fromSpecResidueField t)).map
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T)).map
           (twistMap (regularityIndex.{u} n r P : ℤ) (quotientπ K))) ≫
         (baseChangeNatTrans hsq.w).app
           (twist (regularityIndex.{u} n r P : ℤ) (quotient K)) =
       (baseChangeNatTrans hsq.w).app
           (twist (regularityIndex.{u} n r P : ℤ) (freeModule n r T)) ≫
-        (Scheme.Modules.pushforward
-          (projectiveSpaceOver n (Spec (T.residueField t)) ↘ Spec (T.residueField t))).map
-          ((Scheme.Modules.pullback (fibreMap n t)).map
+        (AlgebraicGeometry.Scheme.Modules.pushforward
+          (projectiveSpaceOver n (AlgebraicGeometry.Spec (T.residueField t)) ↘ AlgebraicGeometry.Spec (T.residueField t))).map
+          ((AlgebraicGeometry.Scheme.Modules.pullback (fibreMap n t)).map
             (twistMap (regularityIndex.{u} n r P : ℤ) (quotientπ K))) :=
     (baseChangeNatTrans hsq.w).naturality
       (twistMap (regularityIndex.{u} n r P : ℤ) (quotientπ K))
   set b := (baseChangeNatTrans hsq.w).app
     (twist (regularityIndex.{u} n r P : ℤ) (quotient K)) with hb
-  set a := (Scheme.Modules.pullback (T.fromSpecResidueField t)).map
-    ((Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T)).map
+  set a := (AlgebraicGeometry.Scheme.Modules.pullback (T.fromSpecResidueField t)).map
+    ((AlgebraicGeometry.Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T)).map
       (twistMap (regularityIndex.{u} n r P : ℤ) (quotientπ K))) with ha
   have hcomp : Epi (a ≫ b) := by
     rw [hnat]
@@ -87,3 +89,4 @@ theorem epi_pushforward_twistMap_quotientπ_of_fibres {T : Scheme.{u}}
 end AlgebraicGeometry.ProjectiveQuot
 
 end
+end Stacks

@@ -157,19 +157,19 @@ implementation notes of `GysinTargetExcisionComp.lean`.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedOpenImmersion
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.Perfect.SupportedFraction
 open Stacks.Perfect.SupportedQuasicoherent (derivedSupportedPushforward)
-open StacksDraft.DerivedCategoryHomology
+open _root_.Stacks.StacksDraft.DerivedCategoryHomology
 
 universe u
 

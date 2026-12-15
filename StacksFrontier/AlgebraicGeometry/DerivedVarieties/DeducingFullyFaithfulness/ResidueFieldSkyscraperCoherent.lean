@@ -61,9 +61,10 @@ along a finite morphism into a locally Noetherian scheme is coherent ([Stacks, T
 * [Stacks Project, Tag 01Y6](https://stacks.math.columbia.edu/tag/01Y6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
@@ -184,6 +185,7 @@ theorem isMatlisDualPair_of_isSimpleModule (N N' : ModuleCat.{u} A) [IsSimpleMod
 end Dualizing
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The quotient map from a ring onto the residue field at a prime ideal, as a morphism of
 modules. -/
@@ -208,7 +210,7 @@ theorem isIso_toResidueFieldModuleCat {R : Type u} [CommRing R] (p : Ideal R) [p
   (ConcreteCategory.isIso_iff_bijective _).mpr (bijective_toResidueFieldModuleCat p hp)
 
 /-- The quotient map from the stalk ring at `x` onto the residue field `κ(x)`, as a linear map. -/
-def stalkRingToResidueField (X : Scheme.{u}) (x : X) :
+def stalkRingToResidueField (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     ModuleCat.of (ToType (StacksDraft.StalkRingComparison.stalkRing X x))
         (ToType (StacksDraft.StalkRingComparison.stalkRing X x)) ⟶
       residueFieldStalkModule X x :=
@@ -216,14 +218,14 @@ def stalkRingToResidueField (X : Scheme.{u}) (x : X) :
 
 /-- The morphism `𝒪_X ⟶ 𝒪_x` from the structure sheaf to the residue-field skyscraper at `x`,
 adjoint to the quotient map of the stalk at `x` onto `κ(x)`. -/
-def unitToResidueFieldSkyscraperSheaf (X : Scheme.{u}) (x : X) :
+def unitToResidueFieldSkyscraperSheaf (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     SheafOfModules.unit X.ringCatSheaf ⟶ residueFieldSkyscraperSheaf X x :=
   SheafOfModules.stalkSkyscraperUp X.ringCatSheaf x _ (residueFieldStalkModule X x)
     ((SheafOfModules.unitStalkIso X.ringCatSheaf x).hom ≫ stalkRingToResidueField X x)
 
 /-- On a reduced scheme with one point the stalk ring at that point is a field, so its maximal
 ideal is zero. -/
-theorem maximalIdeal_stalkRing_eq_bot (Z : Scheme.{u}) [Subsingleton Z] [IsReduced Z] (z : Z) :
+theorem maximalIdeal_stalkRing_eq_bot (Z : AlgebraicGeometry.Scheme.{u}) [Subsingleton Z] [AlgebraicGeometry.IsReduced Z] (z : Z) :
     IsLocalRing.maximalIdeal (ToType (StacksDraft.StalkRingComparison.stalkRing Z z)) = ⊥ := by
   have hmax : IsMax z := fun b _ => (Subsingleton.elim b z).le
   have hfield : IsField (Z.presheaf.stalk z) := isField_stalk_of_isMax hmax
@@ -234,7 +236,7 @@ theorem maximalIdeal_stalkRing_eq_bot (Z : Scheme.{u}) [Subsingleton Z] [IsReduc
 /-- **On a reduced scheme with one point the residue-field skyscraper is the structure sheaf**:
 the map `𝒪_Z ⟶ 𝒪_z` adjoint to the quotient map onto `κ(z)` is an isomorphism, because there is
 only the one stalk to check and there the stalk ring is a field. -/
-theorem isIso_unitToResidueFieldSkyscraperSheaf (Z : Scheme.{u}) [Subsingleton Z] [IsReduced Z]
+theorem isIso_unitToResidueFieldSkyscraperSheaf (Z : AlgebraicGeometry.Scheme.{u}) [Subsingleton Z] [AlgebraicGeometry.IsReduced Z]
     (z : Z) : IsIso (unitToResidueFieldSkyscraperSheaf Z z) := by
   rw [SheafOfModules.isIso_iff_isIso_stalkMap]
   intro y
@@ -254,34 +256,34 @@ closed immersion `Spec κ(x) ⟶ X`, and on the one-point reduced scheme `Spec �
 is the structure sheaf; the direct image of a coherent module along a finite morphism into a
 locally Noetherian scheme is coherent ([Stacks, Tag 01Y6]). -/
 @[ega "IV 11.9.11" "special case", ega "IV 3.2.9" "special case"]
-theorem isCoherent_residueFieldSkyscraperSheaf (X : Scheme.{u}) [IsLocallyNoetherian X] (x : X)
-    (hx : IsClosed ({x} : Set X)) : (residueFieldSkyscraperSheaf X x).IsCoherent := by
-  have : IsClosedImmersion (X.fromSpecResidueField x) :=
-    isClosed_singleton_iff_isClosedImmersion.mp hx
-  have : Subsingleton (Spec (X.residueField x)) := by
+theorem isCoherent_residueFieldSkyscraperSheaf (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] (x : X)
+    (hx : IsClosed ({x} : Set X)) : (Root.SheafOfModules.IsCoherent (residueFieldSkyscraperSheaf X x)) := by
+  have : AlgebraicGeometry.IsClosedImmersion (X.fromSpecResidueField x) :=
+    AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp hx
+  have : Subsingleton (AlgebraicGeometry.Spec (X.residueField x)) := by
     have : Subsingleton (PrimeSpectrum (X.residueField x)) := inferInstance
     infer_instance
-  let p : Spec (X.residueField x) := IsLocalRing.closedPoint (X.residueField x)
-  have hp : (X.fromSpecResidueField x).base p = x := Scheme.fromSpecResidueField_apply x p
-  have := isIso_unitToResidueFieldSkyscraperSheaf (Spec (X.residueField x)) p
-  have : (SheafOfModules.unit (Spec (X.residueField x)).ringCatSheaf).IsCoherent :=
+  let p : AlgebraicGeometry.Spec (X.residueField x) := IsLocalRing.closedPoint (X.residueField x)
+  have hp : (X.fromSpecResidueField x).base p = x := AlgebraicGeometry.Scheme.fromSpecResidueField_apply x p
+  have := isIso_unitToResidueFieldSkyscraperSheaf (AlgebraicGeometry.Spec (X.residueField x)) p
+  have : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit (AlgebraicGeometry.Spec (X.residueField x)).ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_unit _
   let e : residueFieldSkyscraperSheaf X x ≅
-      (Scheme.Modules.pushforward (X.fromSpecResidueField x)).obj
-        (SheafOfModules.unit (Spec (X.residueField x)).ringCatSheaf) :=
+      (AlgebraicGeometry.Scheme.Modules.pushforward (X.fromSpecResidueField x)).obj
+        (SheafOfModules.unit (AlgebraicGeometry.Spec (X.residueField x)).ringCatSheaf) :=
     eqToIso (by rw [hp]) ≪≫
       (pushforwardResidueFieldSkyscraperIso (X.fromSpecResidueField x) p).symm ≪≫
-      (Scheme.Modules.pushforward (X.fromSpecResidueField x)).mapIso
-        (asIso (unitToResidueFieldSkyscraperSheaf (Spec (X.residueField x)) p)).symm
-  have : IsFinite (X.fromSpecResidueField x) := inferInstance
-  have : ((Scheme.Modules.pushforward (X.fromSpecResidueField x)).obj
-      (SheafOfModules.unit (Spec (X.residueField x)).ringCatSheaf)).IsCoherent :=
+      (AlgebraicGeometry.Scheme.Modules.pushforward (X.fromSpecResidueField x)).mapIso
+        (asIso (unitToResidueFieldSkyscraperSheaf (AlgebraicGeometry.Spec (X.residueField x)) p)).symm
+  have : AlgebraicGeometry.IsFinite (X.fromSpecResidueField x) := inferInstance
+  have : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward (X.fromSpecResidueField x)).obj
+      (SheafOfModules.unit (AlgebraicGeometry.Spec (X.residueField x)).ringCatSheaf))) :=
     Stacks.AlgebraicGeometry.PushforwardCoherent.pushforward_isCoherent_of_isFinite
       (X.fromSpecResidueField x) _
   exact Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso e
 
 /-- The residue-field skyscraper at a closed point `x` is supported on `{x}`. -/
-theorem supp_residueFieldSkyscraperSheaf_subset (X : Scheme.{u}) (x : X)
+theorem supp_residueFieldSkyscraperSheaf_subset (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     (hx : IsClosed ({x} : Set X)) :
     SheafOfModules.supp (R := X.ringCatSheaf) (residueFieldSkyscraperSheaf X x) ⊆ {x} := by
   intro y hy
@@ -296,13 +298,13 @@ section MatlisAtPoint
 attribute [local instance] Stacks.Cohomology.DerivedInternalHomStalk.stalkCommRing
 
 /-- The `RingCat`-valued stalk of the structure sheaf is a local ring. -/
-local instance isLocalRing_stalkRing' (X : Scheme.{u}) (x : X) :
+local instance isLocalRing_stalkRing' (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     IsLocalRing (Stacks.Cohomology.DerivedInternalHomStalk.stalkRing X.toRingedSpace x) :=
   (ringCatStalkRingEquiv (X := X) x).symm.isLocalRing
 
 /-- **The stalk at `x` of the residue-field skyscraper is Matlis dual to itself**: it is the
 residue field `κ(x)` of the local ring `𝒪_{X,x}`, whose Matlis dual is `κ(x)`. -/
-theorem isMatlisDualPair_stalk_residueFieldSkyscraperSheaf (X : Scheme.{u}) (x : X) :
+theorem isMatlisDualPair_stalk_residueFieldSkyscraperSheaf (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     Dualizing.IsMatlisDualPair
       (Stacks.Cohomology.DerivedInternalHomStalk.stalkRing X.toRingedSpace x)
       (SheafOfModules.stalkObjStalkRing x (residueFieldSkyscraperSheaf X x))
@@ -321,3 +323,4 @@ end MatlisAtPoint
 end AlgebraicGeometry
 
 end
+end Stacks

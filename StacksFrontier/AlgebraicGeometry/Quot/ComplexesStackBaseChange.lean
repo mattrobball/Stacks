@@ -62,6 +62,7 @@ bounded Tor amplitude.
 * [Stacks Project, Tag 0DLD](https://stacks.math.columbia.edu/tag/0DLD)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtaleRingedToposHom_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -71,7 +72,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.SheafOfModules.DerivedTensorProduct (hasTorAmplitudeCanonical_derivedModuleFiber
   hasTorAmplitudeCanonical_derivedModuleFiber_over_iff
   locallyHasFiniteTorDimension_of_stalkwise_family)
@@ -79,6 +80,7 @@ open Stacks.SheafOfModules.DerivedTensorProduct (hasTorAmplitudeCanonical_derive
 universe u
 
 namespace AlgebraicGeometry.Space.ComplexesSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWeakSheafify_over
   AlgebraicGeometry.Space.inverseImageRingedSite_wEqualsLocallyBijective_over
@@ -99,7 +101,7 @@ attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWea
   Stacks.SheafOfModules.DerivedTensorProduct.sliceHasMapBifunctor
   AlgebraicGeometry.Space.instModulesHasDerivedCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : ComplexesSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : ComplexesSituation B S hS)
 
 /-- **The Tor clause of relative perfectness survives pullback along a morphism of test
 schemes**, Stacks 0DKD (1) at the cartesian square defining `X_T`.  If an object `E` of
@@ -161,7 +163,7 @@ theorem locallyHasFiniteTorDimension_pull {T T' : SchemesOver D.Y} (h : T ⟶ T'
       (smallEtaleRingedTopos B S hS (D.space T')).O _ hLE hflat
   -- the objects of the small étale site of `X_{T'}` on which `E` has bounded Tor amplitude
   have := isContinuous_smallBaseChange B S hS (D.relativeMap h) hg
-  have hcov := GrothendieckTopology.coversTop_obj_subtype
+  have hcov := CategoryTheory.GrothendieckTopology.coversTop_obj_subtype
     (smallBaseChange B S hS (D.relativeMap h) hg) (SmallEtale.topology B S hS (D.space T').obj)
     (SmallEtale.topology B S hS (D.space T).obj)
     (coversTop_smallBaseChange B S hS (D.relativeMap h) hg)
@@ -269,10 +271,11 @@ The lift is an object because both conditions of Stacks 0DLD survive pullback
 groupoids"]
 theorem complexesFunctor_isFiberedInGroupoids :
     letI : Category.{u + 1} (ComplexesObject D) := complexesCategory D
-    (complexesFunctor D).IsFiberedInGroupoids :=
+    (CategoryTheory.Functor.IsFiberedInGroupoids (complexesFunctor D)) :=
   let : Category.{u + 1} (ComplexesObject D) := complexesCategory D
   complexesFunctor_isFiberedInGroupoids_of D (relativelyPerfectBaseChange D)
 
 end AlgebraicGeometry.Space.ComplexesSituation
 
 end
+end Stacks

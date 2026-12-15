@@ -19,11 +19,13 @@ natural transformation, then `α` is compatible with the two oplax tensorators:
   of `α` with the oplax tensorators, from monoidality of its conjugate.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C D : Type*} [Category C] [Category D] [MonoidalCategory C] [MonoidalCategory D]
   {L₁ L₂ : C ⥤ D} {R₁ R₂ : D ⥤ C} (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂)
@@ -47,3 +49,4 @@ theorem app_tensor_comp_δ_of_isMonoidal_conjugateEquiv (α : L₂ ⟶ L₁)
 end CategoryTheory.Adjunction
 
 end
+end Stacks

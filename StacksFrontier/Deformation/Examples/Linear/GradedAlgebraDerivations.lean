@@ -57,7 +57,8 @@ map uses that both base algebras are fields, which makes the morphism between th
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace Deformation.Examples
 
@@ -1105,3 +1106,4 @@ public theorem exists_infinitesimalAutomorphismGroupMulEquiv_pushforward_eq_smul
 end ProjectiveGradedAlgebra
 
 end Deformation.Examples
+end Stacks

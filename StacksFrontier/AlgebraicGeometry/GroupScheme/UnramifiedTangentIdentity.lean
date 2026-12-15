@@ -38,25 +38,27 @@ of `G` read as the homomorphism to the trivial group scheme, and the pointwise s
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory _root_.IsLocalRing
 open scoped CategoryTheory.MonObj
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (G : Over S) [GrpObj G]
+variable {S : AlgebraicGeometry.Scheme.{u}} (G : Over S) [GrpObj G]
 
 /-- **A group scheme locally of finite type is unramified exactly when its relative tangent
 spaces along the unit section vanish.** For a group scheme `G` over `S` whose structure morphism
 is locally of finite type, `G ⟶ S` is unramified if and only if `T_{G/S, e(s)} = 0` for every
 point `s` of `S`, where `e` is the unit section. -/
-theorem unramified_iff_forall_subsingleton_dottedTangentArrow_unit [LocallyOfFiniteType G.hom] :
+theorem unramified_iff_forall_subsingleton_dottedTangentArrow_unit [AlgebraicGeometry.LocallyOfFiniteType G.hom] :
     Unramified G.hom ↔ ∀ s : S, Subsingleton (DottedTangentArrow G.hom ((η[G]).left s)) := by
   simp only [subsingleton_dottedTangentArrow_iff_unramifiedAt, unramified_iff]
   refine ⟨fun h s => h _, fun h x => ?_⟩
   have hleft : (toUnit G).left = G.hom := Over.toUnit_left
-  have : LocallyOfFiniteType (toUnit G).left := by rw [hleft]; infer_instance
+  have : AlgebraicGeometry.LocallyOfFiniteType (toUnit G).left := by rw [hleft]; infer_instance
   have hmul : (fst G G * snd G G) ≫ toUnit G = (fst G G ≫ toUnit G) * (snd G G ≫ toUnit G) :=
     toUnit_unique _ _
   have := unramifiedAt_of_forall_unramifiedAt_unit (toUnit G) hmul
@@ -70,19 +72,19 @@ locally of finite type, `G` is unramified over `k` if and only if every morphism
 is the constant point `Spec k[ε] ⟶ Spec k ⟶ G` at `e`. These `α` are the tangent vectors of `G`
 at `e`, the residue field at `e` being `k`. -/
 theorem unramified_iff_forall_dualNumber_point_eq_unit {k : Type u} [Field k]
-    (G : Over (Spec (.of k))) [GrpObj G] [LocallyOfFiniteType G.hom] :
-    Unramified G.hom ↔ ∀ α : Spec (.of (DualNumber k)) ⟶ G.left,
+    (G : Over (AlgebraicGeometry.Spec (.of k))) [GrpObj G] [AlgebraicGeometry.LocallyOfFiniteType G.hom] :
+    Unramified G.hom ↔ ∀ α : AlgebraicGeometry.Spec (.of (DualNumber k)) ⟶ G.left,
       α ≫ G.hom = dualNumberToBase k →
-        Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom k k k)) ≫ α = (η[G]).left →
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom k k k)) ≫ α = (η[G]).left →
           α = dualNumberToBase k ≫ (η[G]).left := by
-  have hσ : (η[G]).left ≫ G.hom = 𝟙 (Spec (.of k)) := Over.w (η[G])
-  have hι : Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom k k k)) ≫ dualNumberToBase k =
+  have hσ : (η[G]).left ≫ G.hom = 𝟙 (AlgebraicGeometry.Spec (.of k)) := Over.w (η[G])
+  have hι : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom k k k)) ≫ dualNumberToBase k =
       𝟙 _ := by
-    rw [dualNumberToBase, ← Spec.map_comp, ← Spec.map_id]
+    rw [dualNumberToBase, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_id]
     congr 1
   have key : Subsingleton (DottedTangentArrow G.hom ((η[G]).left (closedPoint k))) ↔
-      ∀ α : Spec (.of (DualNumber k)) ⟶ G.left, α ≫ G.hom = dualNumberToBase k →
-        Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom k k k)) ≫ α = (η[G]).left →
+      ∀ α : AlgebraicGeometry.Spec (.of (DualNumber k)) ⟶ G.left, α ≫ G.hom = dualNumberToBase k →
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom k k k)) ≫ α = (η[G]).left →
           α = dualNumberToBase k ≫ (η[G]).left := by
     rw [(dottedTangentArrowEquivDualNumberPoints G.hom (η[G]).left hσ).subsingleton_congr]
     refine ⟨fun h α h1 h2 => congrArg Subtype.val (@Subsingleton.elim _ h ⟨α, h1, h2⟩
@@ -98,3 +100,4 @@ theorem unramified_iff_forall_dualNumber_point_eq_unit {k : Type u} [Field k]
   exact key.mpr h
 
 end AlgebraicGeometry
+end Stacks

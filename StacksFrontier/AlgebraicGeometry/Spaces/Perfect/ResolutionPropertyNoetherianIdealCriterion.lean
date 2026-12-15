@@ -40,16 +40,18 @@ Stacks 0GUZ with a lower bound on the exponents,
   property.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 attribute [local instance] pointTopology
 
@@ -70,7 +72,7 @@ theorem hasResolutionProperty_of_exists_epi_modulePushforwardIdeal
     (D.piHom B S hS hZ X hqc hqs) D.isFinite_π.isAffineHom D.I D.isFiniteTypeQuasicoherent_I.1 h
   refine (hasResolutionProperty_iff B S hS X.obj X.property).2 fun M _ => ?_
   have : Fact (HasEtaleLocalProperty B S hS X.obj
-      (fun T : Scheme.{u} => IsLocallyNoetherian T)) := ⟨hX.2.2⟩
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) := ⟨hX.2.2⟩
   have hM : IsCoherent B S hS X.obj X.property M.obj :=
     (isCoherent_iff_isCoherentOnSite B S hS X.obj X.property M.obj).2
       (isCoherentOnSite_of_isCartesian_of_isLocallyNoetherian B S hS X.obj X.property M.obj
@@ -101,3 +103,4 @@ theorem hasResolutionProperty_iff_exists_epi_modulePushforwardIdeal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

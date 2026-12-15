@@ -34,11 +34,12 @@ canonical obstruction map is its `.val` projection.
 * [Stacks Project, Tag 0DYR](https://stacks.math.columbia.edu/tag/0DYR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 
-open CategoryTheory CategoryTheory.MonoidalCategory CochainComplex.DerivedTensor
-open Deformation.Obstruction HomologicalComplex
+open _root_.CategoryTheory CategoryTheory.MonoidalCategory CochainComplex.DerivedTensor
+open Deformation.Obstruction _root_.HomologicalComplex
 attribute [local instance] HasDerivedCategory.standard
 
 namespace Deformation.Obstruction
@@ -300,7 +301,7 @@ private noncomputable def homotopyOfComponents
 private lemma comparison_natural_of_resolution
     {R : Type u} [CommRing R] (T : DerivedTensorProduct R)
     {P Q A B : CochainComplex (ModuleCat.{u} R) ℤ}
-    (u : P ⟶ Q) (r : A ⟶ B) (hP : P.KFlat) (hQ : Q.KFlat) (hA : A.KFlat)
+    (u : P ⟶ Q) (r : A ⟶ B) (hP : (Stacks.CochainComplex.KFlat P)) (hQ : (Stacks.CochainComplex.KFlat Q)) (hA : (Stacks.CochainComplex.KFlat A))
     [IsIso (DerivedCategory.Q.map (𝟙 P ⊗ₘ r))]
     [IsIso (DerivedCategory.Q.map (𝟙 Q ⊗ₘ r))] :
     DerivedCategory.Q.map (u ⊗ₘ 𝟙 B) ≫
@@ -482,3 +483,4 @@ theorem canonicalObstructionMap_natural
 end Deformation.Obstruction
 
 end
+end Stacks

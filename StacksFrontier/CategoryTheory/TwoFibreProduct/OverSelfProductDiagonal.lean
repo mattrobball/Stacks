@@ -109,9 +109,10 @@ than taken here.
 * [Stacks Project, Tag 0CBB](https://stacks.math.columbia.edu/tag/0CBB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -533,3 +534,4 @@ end Comparison
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

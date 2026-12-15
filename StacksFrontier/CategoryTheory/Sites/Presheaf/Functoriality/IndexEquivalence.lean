@@ -29,6 +29,7 @@ Tags covered: 053L.
 
 @[expose] public section
 
+namespace Stacks
 namespace ColimCategory
 
 open CategoryTheory
@@ -91,3 +92,4 @@ theorem homEquiv_comp {X Y Z : I u V} (f : X ⟶ Y) (g : Y ⟶ Z) :
   rfl
 
 end ColimCategory
+end Stacks

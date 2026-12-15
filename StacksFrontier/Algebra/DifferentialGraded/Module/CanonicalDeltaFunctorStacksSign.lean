@@ -49,9 +49,10 @@ is the negation of the naturality of `p`.
   [Tag 09KH](https://stacks.math.columbia.edu/tag/09KH).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 universe u
 
@@ -154,8 +155,8 @@ one structure exactly when negating its third arrow makes it distinguished for t
 (`DifferentialGradedModule.mem_distinguishedConeTriangles_iff_isDistinguishedTriangle_negMor₃`). -/
 @[stacks 09L0 "delta-functor structure with δ = -p ∘ q⁻¹, Stacks sign convention"]
 theorem exists_deltaFunctorStructure_δ_eq_neg :
-    ∃ d : (toDerivedCategory' A).DeltaFunctorStructure (DifferentialGradedModule A)
-        (derivedCategory' A),
+    ∃ d : (CategoryTheory.Functor.DeltaFunctorStructure (G := (toDerivedCategory' A)) (DifferentialGradedModule A)
+        (derivedCategory' A)),
       ∀ {S : ShortComplex (DifferentialGradedModule A)} (hS : S.ShortExact),
         (∀ x : (coneObject S.f).M, (coneDescShortComplex S).toFun x = S.g.toFun x.1) ∧
         coneIncl S.f ≫ coneDescShortComplex S = S.g ∧
@@ -234,3 +235,4 @@ end StacksConvention
 end DifferentialGradedModule
 
 end
+end Stacks

@@ -56,6 +56,7 @@ by `rfl` but instance search does not unfold `AlgebraicGeometry.Scheme.Modules.p
 * [Stacks Project, Tag 070R](https://stacks.math.columbia.edu/tag/070R)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -63,8 +64,9 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry.SmallZariski
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
 
 /-- **`f_small^♯`, the ring half of the morphism of ringed sites `f_small` of Stacks 070R (2)
 for the small Zariski sites.**  It is `f^♯ : 𝒪_Y ⟶ f_*𝒪_X`, the morphism of sheaves of rings of
@@ -81,7 +83,7 @@ public abbrev opensStructureSharp :
 sites consume. -/
 public instance pushforward_isRightAdjoint :
     (SheafOfModules.pushforward.{u} (opensStructureSharp f)).IsRightAdjoint :=
-  inferInstanceAs (Scheme.Modules.pushforward f).IsRightAdjoint
+  inferInstanceAs (AlgebraicGeometry.Scheme.Modules.pushforward f).IsRightAdjoint
 
 /-- **`f_small^*`**, pullback of sheaves of modules along the morphism of ringed sites
 `f_small : (X_Zar, 𝒪_X) ⟶ (Y_Zar, 𝒪_Y)` of Stacks 070R (2). -/
@@ -92,7 +94,7 @@ public noncomputable abbrev smallPullback :
 /-- **`f_small^* = f^*`.**  Pullback of `𝒪`-modules along the morphism of ringed sites `f_small`
 of the small Zariski sites is pullback of `𝒪_Y`-modules along the morphism of schemes `f`: the
 small Zariski site is the site of opens, so the two are the same functor. -/
-public theorem schemeModulesPullback_eq : Scheme.Modules.pullback f = smallPullback f := rfl
+public theorem schemeModulesPullback_eq : AlgebraicGeometry.Scheme.Modules.pullback f = smallPullback f := rfl
 
 /-- The natural isomorphism `f_small^* ⋙ (-)^a ≅ (-)^a ⋙ f_small^*` of functors on
 `𝒪_Y`-modules, where `𝓕 ↦ 𝓕^a` is `AlgebraicGeometry.SmallZariski.associatedModuleOfIdentity`
@@ -125,3 +127,4 @@ public theorem associatedModulePullbackIso_hom_app
 end AlgebraicGeometry.SmallZariski
 
 end
+end Stacks

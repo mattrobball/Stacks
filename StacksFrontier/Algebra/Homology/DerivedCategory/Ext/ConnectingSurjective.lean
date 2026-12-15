@@ -37,79 +37,81 @@ and the cardinality bound on `H²` of the extension comes from a finite étale c
   Mathlib's `Ext`, and `Hom(A, B)` is `Ext A B 0`, identified with `A ⟶ B` by `Ext.addEquiv₀`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
 
 namespace CategoryTheory.Abelian.Ext
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Abelian _root_.CategoryTheory.Abelian.Ext
 
-open Limits
+open _root_.CategoryTheory.Limits
 
-variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
-  {S : ShortComplex C} (hS : S.ShortExact) (O : C)
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Abelian C] [CategoryTheory.HasExt.{w} C]
+  {S : CategoryTheory.ShortComplex C} (hS : S.ShortExact) (O : C)
 
 include hS in
 /-- **The map `Ext^n(O, X₂) → Ext^n(O, X₃)` is onto when `Ext^{n+1}(O, X₁) = 0`.** -/
 theorem surjective_comp_mk₀_g_of_subsingleton (n : ℕ)
-    (h : Subsingleton (Ext O S.X₁ (n + 1))) :
-    Function.Surjective (fun x : Ext O S.X₂ n => x.comp (mk₀ S.g) (add_zero n)) := fun x₃ =>
-  covariant_sequence_exact₃ O hS x₃ rfl (Subsingleton.elim _ _)
+    (h : Subsingleton (CategoryTheory.Abelian.Ext O S.X₁ (n + 1))) :
+    Function.Surjective (fun x : CategoryTheory.Abelian.Ext O S.X₂ n => x.comp (CategoryTheory.Abelian.Ext.mk₀ S.g) (add_zero n)) := fun x₃ =>
+  CategoryTheory.Abelian.Ext.covariant_sequence_exact₃ O hS x₃ rfl (Subsingleton.elim _ _)
 
 include hS in
 /-- **`#Ext^n(O, X₃) ≤ #Ext^n(O, X₂)` when `Ext^{n+1}(O, X₁) = 0`** and `Ext^n(O, X₂)` is
 finite. -/
-theorem natCard_le_of_subsingleton (n : ℕ) (h : Subsingleton (Ext O S.X₁ (n + 1)))
-    [Finite (Ext O S.X₂ n)] : Nat.card (Ext O S.X₃ n) ≤ Nat.card (Ext O S.X₂ n) :=
+theorem natCard_le_of_subsingleton (n : ℕ) (h : Subsingleton (CategoryTheory.Abelian.Ext O S.X₁ (n + 1)))
+    [Finite (CategoryTheory.Abelian.Ext O S.X₂ n)] : Nat.card (CategoryTheory.Abelian.Ext O S.X₃ n) ≤ Nat.card (CategoryTheory.Abelian.Ext O S.X₂ n) :=
   Nat.card_le_card_of_surjective _ (surjective_comp_mk₀_g_of_subsingleton hS O n h)
 
 /-- **The connecting map `x ↦ x ∘ e : Ext^n(O, X₃) → Ext^{n+1}(O, X₁)` is onto** when
 `Ext^{n+2}(O, X₁) = 0` and `Ext^{n+1}(O, X₂)` is finite of cardinality at most that of
 `Ext^{n+1}(O, X₃)`. -/
 theorem surjective_comp_extClass_of_natCard_le (n : ℕ)
-    (h : Subsingleton (Ext O S.X₁ (n + 2))) [Finite (Ext O S.X₂ (n + 1))]
-    (hcard : Nat.card (Ext O S.X₂ (n + 1)) ≤ Nat.card (Ext O S.X₃ (n + 1))) :
-    Function.Surjective (fun x : Ext O S.X₃ n => x.comp hS.extClass rfl) := by
+    (h : Subsingleton (CategoryTheory.Abelian.Ext O S.X₁ (n + 2))) [Finite (CategoryTheory.Abelian.Ext O S.X₂ (n + 1))]
+    (hcard : Nat.card (CategoryTheory.Abelian.Ext O S.X₂ (n + 1)) ≤ Nat.card (CategoryTheory.Abelian.Ext O S.X₃ (n + 1))) :
+    Function.Surjective (fun x : CategoryTheory.Abelian.Ext O S.X₃ n => x.comp hS.extClass rfl) := by
   have hsurj := surjective_comp_mk₀_g_of_subsingleton hS O (n + 1) h
   have hinj := (hsurj.bijective_of_nat_card_le hcard).1
   intro y
-  have hy : y.comp (mk₀ S.f) (add_zero _) = 0 := by
+  have hy : y.comp (CategoryTheory.Abelian.Ext.mk₀ S.f) (add_zero _) = 0 := by
     apply hinj
-    change (y.comp (mk₀ S.f) (add_zero _)).comp (mk₀ S.g) (add_zero _) =
-      (0 : Ext O S.X₂ (n + 1)).comp (mk₀ S.g) (add_zero _)
-    rw [comp_assoc_of_third_deg_zero, mk₀_comp_mk₀, S.zero, mk₀_zero, comp_zero, zero_comp]
-  exact covariant_sequence_exact₁ O hS y hy rfl
+    change (y.comp (CategoryTheory.Abelian.Ext.mk₀ S.f) (add_zero _)).comp (CategoryTheory.Abelian.Ext.mk₀ S.g) (add_zero _) =
+      (0 : CategoryTheory.Abelian.Ext O S.X₂ (n + 1)).comp (CategoryTheory.Abelian.Ext.mk₀ S.g) (add_zero _)
+    rw [CategoryTheory.Abelian.Ext.comp_assoc_of_third_deg_zero, CategoryTheory.Abelian.Ext.mk₀_comp_mk₀, S.zero, CategoryTheory.Abelian.Ext.mk₀_zero, CategoryTheory.Abelian.Ext.comp_zero, CategoryTheory.Abelian.Ext.zero_comp]
+  exact CategoryTheory.Abelian.Ext.covariant_sequence_exact₁ O hS y hy rfl
 
 include hS in
 /-- **The map `Ext^n(X₂, Y) → Ext^n(X₁, Y)` is onto when `Ext^{n+1}(X₃, Y) = 0`.** -/
 theorem surjective_mk₀_f_comp_of_subsingleton (Y : C) (n : ℕ)
-    (h : Subsingleton (Ext S.X₃ Y (n + 1))) :
-    Function.Surjective (fun x : Ext S.X₂ Y n => (mk₀ S.f).comp x (zero_add n)) := fun x₁ =>
-  contravariant_sequence_exact₁ hS Y x₁ (add_comm 1 n) (Subsingleton.elim _ _)
+    (h : Subsingleton (CategoryTheory.Abelian.Ext S.X₃ Y (n + 1))) :
+    Function.Surjective (fun x : CategoryTheory.Abelian.Ext S.X₂ Y n => (CategoryTheory.Abelian.Ext.mk₀ S.f).comp x (zero_add n)) := fun x₁ =>
+  CategoryTheory.Abelian.Ext.contravariant_sequence_exact₁ hS Y x₁ (add_comm 1 n) (Subsingleton.elim _ _)
 
 include hS in
 /-- **`#Ext^n(X₁, Y) ≤ #Ext^n(X₂, Y)` when `Ext^{n+1}(X₃, Y) = 0`** and `Ext^n(X₂, Y)` is
 finite. -/
 theorem natCard_le_of_subsingleton_contravariant (Y : C) (n : ℕ)
-    (h : Subsingleton (Ext S.X₃ Y (n + 1))) [Finite (Ext S.X₂ Y n)] :
-    Nat.card (Ext S.X₁ Y n) ≤ Nat.card (Ext S.X₂ Y n) :=
+    (h : Subsingleton (CategoryTheory.Abelian.Ext S.X₃ Y (n + 1))) [Finite (CategoryTheory.Abelian.Ext S.X₂ Y n)] :
+    Nat.card (CategoryTheory.Abelian.Ext S.X₁ Y n) ≤ Nat.card (CategoryTheory.Abelian.Ext S.X₂ Y n) :=
   Nat.card_le_card_of_surjective _ (surjective_mk₀_f_comp_of_subsingleton hS Y n h)
 
 /-- **The contravariant connecting map `x ↦ e ∘ x : Ext^n(X₁, Y) → Ext^{n+1}(X₃, Y)` is onto**
 when `Ext^{n+2}(X₃, Y) = 0` and `Ext^{n+1}(X₂, Y)` is finite of cardinality at most that of
 `Ext^{n+1}(X₁, Y)`. -/
 theorem surjective_extClass_comp_of_natCard_le (Y : C) (n : ℕ)
-    (h : Subsingleton (Ext S.X₃ Y (n + 2))) [Finite (Ext S.X₂ Y (n + 1))]
-    (hcard : Nat.card (Ext S.X₂ Y (n + 1)) ≤ Nat.card (Ext S.X₁ Y (n + 1))) :
-    Function.Surjective (fun x : Ext S.X₁ Y n => hS.extClass.comp x (add_comm 1 n)) := by
+    (h : Subsingleton (CategoryTheory.Abelian.Ext S.X₃ Y (n + 2))) [Finite (CategoryTheory.Abelian.Ext S.X₂ Y (n + 1))]
+    (hcard : Nat.card (CategoryTheory.Abelian.Ext S.X₂ Y (n + 1)) ≤ Nat.card (CategoryTheory.Abelian.Ext S.X₁ Y (n + 1))) :
+    Function.Surjective (fun x : CategoryTheory.Abelian.Ext S.X₁ Y n => hS.extClass.comp x (add_comm 1 n)) := by
   have hsurj := surjective_mk₀_f_comp_of_subsingleton hS Y (n + 1) h
   have hinj := (hsurj.bijective_of_nat_card_le hcard).1
   intro y
-  have hy : (mk₀ S.g).comp y (zero_add _) = 0 := by
+  have hy : (CategoryTheory.Abelian.Ext.mk₀ S.g).comp y (zero_add _) = 0 := by
     apply hinj
-    change (mk₀ S.f).comp ((mk₀ S.g).comp y (zero_add _)) (zero_add _) =
-      (mk₀ S.f).comp (0 : Ext S.X₂ Y (n + 1)) (zero_add _)
-    rw [← comp_assoc_of_second_deg_zero, mk₀_comp_mk₀, S.zero, mk₀_zero, zero_comp, comp_zero]
-  exact contravariant_sequence_exact₃ hS Y y hy (add_comm 1 n)
+    change (CategoryTheory.Abelian.Ext.mk₀ S.f).comp ((CategoryTheory.Abelian.Ext.mk₀ S.g).comp y (zero_add _)) (zero_add _) =
+      (CategoryTheory.Abelian.Ext.mk₀ S.f).comp (0 : CategoryTheory.Abelian.Ext S.X₂ Y (n + 1)) (zero_add _)
+    rw [← CategoryTheory.Abelian.Ext.comp_assoc_of_second_deg_zero, CategoryTheory.Abelian.Ext.mk₀_comp_mk₀, S.zero, CategoryTheory.Abelian.Ext.mk₀_zero, CategoryTheory.Abelian.Ext.zero_comp, CategoryTheory.Abelian.Ext.comp_zero]
+  exact CategoryTheory.Abelian.Ext.contravariant_sequence_exact₃ hS Y y hy (add_comm 1 n)
 
 /-- **Stacks 05E2 (1).** For a short exact sequence `0 → X₁ → X₂ → X₃ → 0` and an object `N`,
 the sequence
@@ -119,10 +121,10 @@ precomposition with `X₂ → X₃`, is injective. -/
 @[stacks 05E2 "(1), with Mathlib's derived-category `Ext` in place of Yoneda extensions and
 `Hom(A, N)` as `Ext A N 0` (see `Ext.addEquiv₀`)"]
 theorem contravariant_hom_ext_one_exact (N : C) :
-    (contravariantSequence hS N 0 1 (add_zero 1)).Exact ∧
-      Function.Injective ((mk₀ S.g).precomp N (zero_add 0)) := by
+    (CategoryTheory.Abelian.Ext.contravariantSequence hS N 0 1 (add_zero 1)).Exact ∧
+      Function.Injective ((CategoryTheory.Abelian.Ext.mk₀ S.g).precomp N (zero_add 0)) := by
   have := hS.epi_g
-  exact ⟨contravariantSequence_exact hS N 0 1 (add_zero 1), precomp_mk₀_injective_of_epi N S.g⟩
+  exact ⟨CategoryTheory.Abelian.Ext.contravariantSequence_exact hS N 0 1 (add_zero 1), CategoryTheory.Abelian.Ext.precomp_mk₀_injective_of_epi N S.g⟩
 
 /-- **Stacks 05E2 (2).** For a short exact sequence `0 → X₁ → X₂ → X₃ → 0` and an object `N`,
 the sequence
@@ -132,11 +134,12 @@ postcomposition with `X₁ → X₂`, is injective. -/
 @[stacks 05E2 "(2), with Mathlib's derived-category `Ext` in place of Yoneda extensions and
 `Hom(N, A)` as `Ext N A 0` (see `Ext.addEquiv₀`)"]
 theorem covariant_hom_ext_one_exact (N : C) :
-    (covariantSequence N hS 0 1 (zero_add 1)).Exact ∧
-      Function.Injective ((mk₀ S.f).postcomp N (add_zero 0)) := by
+    (CategoryTheory.Abelian.Ext.covariantSequence N hS 0 1 (zero_add 1)).Exact ∧
+      Function.Injective ((CategoryTheory.Abelian.Ext.mk₀ S.f).postcomp N (add_zero 0)) := by
   have := hS.mono_f
-  exact ⟨covariantSequence_exact N hS 0 1 (zero_add 1), postcomp_mk₀_injective_of_mono N S.f⟩
+  exact ⟨CategoryTheory.Abelian.Ext.covariantSequence_exact N hS 0 1 (zero_add 1), CategoryTheory.Abelian.Ext.postcomp_mk₀_injective_of_mono N S.f⟩
 
 end CategoryTheory.Abelian.Ext
 
 end
+end Stacks

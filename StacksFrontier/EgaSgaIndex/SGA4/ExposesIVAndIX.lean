@@ -657,10 +657,10 @@ add_to_sga "4 IV 11.1.2" SheafOfModules.mk
 add_to_sga "4 IV 11.1.2" "special case" instAbelianCondensedMod
 add_to_sga "4 IV 11.1.3" "special case" AlgEquiv.moduleEndSelf
 add_to_sga "4 IV 11.1.3" "special case" AlgEquiv.moduleEndSelfOp
-add_to_sga "4 IV 11.1.3" "special case" Algebra.rmul
+add_to_sga "4 IV 11.1.3" "special case" Stacks.Algebra.rmul
 add_to_sga "4 IV 11.1.3" "special case" RingEquiv.moduleEndSelf
 add_to_sga "4 IV 11.1.3" "special case" RingEquiv.moduleEndSelfOp
-add_to_sga "4 IV 11.1.3" "special case" toEndEndAlgHom
+add_to_sga "4 IV 11.1.3" "special case" Stacks.toEndEndAlgHom
 add_to_sga "4 IV 11.1.4" "special case" ModuleCat.RestrictScalars.obj'
 add_to_sga "4 IV 11.1.4" "special case" ModuleCat.restrictScalars
 add_to_sga "4 IV 11.1.5" "special case" Int.castRingHom

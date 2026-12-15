@@ -93,7 +93,7 @@ theorem zpow_residueFieldMap_isIso_at_identity (s : S) (d : ℤ) :
     IsIso (((𝟙 G : G ⟶ G) ^ d).left.residueFieldMap ((η[G]).left s)) := by
   have : IsIso (G.hom.residueFieldMap ((η[G]).left s)) :=
     AlgebraicGeometry.isIso_residueFieldMap_of_mem_range_section G.hom (η[G]).left (η[G]).w s
-  rw [residueFieldMap_eq_residueFieldCongr_of_fixed G.hom _ ((𝟙 G : G ⟶ G) ^ d).w
+  rw [AlgebraicGeometry.residueFieldMap_eq_residueFieldCongr_of_fixed G.hom _ ((𝟙 G : G ⟶ G) ^ d).w
     ((η[G]).left s) (zpow_id_fixes_identity G s d)]
   infer_instance
 
@@ -103,8 +103,8 @@ namespace Stacks.Groupoids
 
 /-- Transporting a tangent vector along an equality of points and back returns it. -/
 theorem tangentArrow_transport_symm {X S : Scheme.{u}} (f : X ⟶ S) {x y : X} (h : x = y)
-    (v : DottedTangentArrow f y) :
-    (h ▸ h.symm ▸ v : DottedTangentArrow f y) = v := by
+    (v : AlgebraicGeometry.DottedTangentArrow f y) :
+    (h ▸ h.symm ▸ v : AlgebraicGeometry.DottedTangentArrow f y) = v := by
   subst y
   rfl
 
@@ -116,16 +116,16 @@ This is the content of Tag 0BF5 read through the product decomposition of the ta
 the fibre product. -/
 @[sga "3 II 3.9.0" "special case", sga "3 VIIB 2.6" "2.6 b)"]
 theorem tangentArrow_add_val {S : Scheme.{u}} (G : Over S) [GrpObj G] (s : S)
-    (v w : DottedTangentArrow G.hom ((η[G]).left s)) :
+    (v w : AlgebraicGeometry.DottedTangentArrow G.hom ((η[G]).left s)) :
     (v + w).val =
       ((Over.homMk v.val v.property.2 :
-        Over.mk (dualNumberBasePoint G.hom ((η[G]).left s)) ⟶ G) *
+        Over.mk (AlgebraicGeometry.dualNumberBasePoint G.hom ((η[G]).left s)) ⟶ G) *
         Over.homMk w.val w.property.2).left := by
   obtain ⟨h₁, h₂, hm, hbase, hfield₁, hfield₂, hfieldm, hadd⟩ :=
-    tangentMap_mul_at_identity G s
+    AlgebraicGeometry.tangentMap_mul_at_identity G s
   let e : G.left := (η[G]).left s
-  let z : ↑(pullback G.hom G.hom) := ((lift (η[G]) (η[G])).left s)
-  let m : pullback G.hom G.hom ⟶ G.left := (μ[G]).left
+  let z : ↑(Limits.pullback G.hom G.hom) := ((lift (η[G]) (η[G])).left s)
+  let m : Limits.pullback G.hom G.hom ⟶ G.left := (μ[G]).left
   let p := pullback.fst G.hom G.hom
   let q := pullback.snd G.hom G.hom
   change p z = e at h₁
@@ -137,37 +137,37 @@ theorem tangentArrow_add_val {S : Scheme.{u}} (G : Over S) [GrpObj G] (s : S)
   have : IsIso (m.residueFieldMap z) := hfieldm
   have : IsIso (G.hom.residueFieldMap e) :=
     AlgebraicGeometry.isIso_residueFieldMap_of_mem_range_section G.hom (η[G]).left (η[G]).w s
-  let product := tangentSpaceProductEquiv G.hom G.hom z
+  let product := AlgebraicGeometry.tangentSpaceProductEquiv G.hom G.hom z
   have := product.fst_residueField_isIso
   have := product.snd_residueField_isIso
   let θ := product.toLinearEquiv.symm (h₁.symm ▸ v, h₂.symm ▸ w)
   have hprojection := product.toLinearEquiv_apply θ
   have hpair : product.toLinearEquiv θ = (h₁.symm ▸ v, h₂.symm ▸ w) :=
     product.toLinearEquiv.apply_symm_apply _
-  have hp : (h₁ ▸ tangentMap p (p ≫ G.hom) G.hom rfl z θ :
-      DottedTangentArrow G.hom e) = v :=
+  have hp : (h₁ ▸ AlgebraicGeometry.tangentMap p (p ≫ G.hom) G.hom rfl z θ :
+      AlgebraicGeometry.DottedTangentArrow G.hom e) = v :=
     (congrArg (fun vector => h₁ ▸ vector) ((congrArg Prod.fst hprojection).symm.trans
       (congrArg Prod.fst hpair))).trans (tangentArrow_transport_symm G.hom h₁ v)
-  have hq : (h₂ ▸ tangentMap q (p ≫ G.hom) G.hom pullback.condition.symm z θ :
-      DottedTangentArrow G.hom e) = w :=
+  have hq : (h₂ ▸ AlgebraicGeometry.tangentMap q (p ≫ G.hom) G.hom pullback.condition.symm z θ :
+      AlgebraicGeometry.DottedTangentArrow G.hom e) = w :=
     (congrArg (fun vector => h₂ ▸ vector) ((congrArg Prod.snd hprojection).symm.trans
       (congrArg Prod.snd hpair))).trans (tangentArrow_transport_symm G.hom h₂ w)
   let c := Spec.map (CommRingCat.ofHom
-    (dualNumberCongr
+    (AlgebraicGeometry.dualNumberCongr
       (asIso ((G.left.residueFieldCongr hm).inv ≫
         m.residueFieldMap z)).commRingCatIsoToRingEquiv.symm).toRingHom) ≫ θ.val
   have hpval : c ≫ p = v.val :=
-    (tangentMap_transport_apply_eq G.hom (p ≫ G.hom) p m rfl hbase z e h₁ hm θ).symm.trans
+    (AlgebraicGeometry.tangentMap_transport_apply_eq G.hom (p ≫ G.hom) p m rfl hbase z e h₁ hm θ).symm.trans
       (congrArg Subtype.val hp)
   have hqval : c ≫ q = w.val :=
-    (tangentMap_transport_apply_eq G.hom (p ≫ G.hom) q m pullback.condition.symm hbase
+    (AlgebraicGeometry.tangentMap_transport_apply_eq G.hom (p ≫ G.hom) q m pullback.condition.symm hbase
       z e h₂ hm θ).symm.trans (congrArg Subtype.val hq)
   have hc : c = pullback.lift v.val w.val (v.property.2.trans w.property.2.symm) :=
     pullback.hom_ext (hpval.trans (pullback.lift_fst _ _ _).symm)
       (hqval.trans (pullback.lift_snd _ _ _).symm)
-  have hmval := tangentMap_transport_apply m (p ≫ G.hom) G.hom hbase z e hm θ
-  have hsum : (hm ▸ tangentMap m (p ≫ G.hom) G.hom hbase z θ :
-      DottedTangentArrow G.hom e) = v + w := hadd v w
+  have hmval := AlgebraicGeometry.tangentMap_transport_apply m (p ≫ G.hom) G.hom hbase z e hm θ
+  have hsum : (hm ▸ AlgebraicGeometry.tangentMap m (p ≫ G.hom) G.hom hbase z θ :
+      AlgebraicGeometry.DottedTangentArrow G.hom e) = v + w := hadd v w
   rw [← hsum, hmval]
   change c ≫ m = _
   rw [hc]
@@ -175,12 +175,12 @@ theorem tangentArrow_add_val {S : Scheme.{u}} (G : Over S) [GrpObj G] (s : S)
 
 /-- **An integer multiple of a tangent vector at the identity is an integer power.** -/
 theorem tangentArrow_zsmul_val {S : Scheme.{u}} (G : Over S) [GrpObj G] (s : S)
-    (v : DottedTangentArrow G.hom ((η[G]).left s)) (d : ℤ) :
+    (v : AlgebraicGeometry.DottedTangentArrow G.hom ((η[G]).left s)) (d : ℤ) :
     (d • v).val =
       ((Over.homMk v.val v.property.2 :
-        Over.mk (dualNumberBasePoint G.hom ((η[G]).left s)) ⟶ G) ^ d).left := by
-  let toPoint : DottedTangentArrow G.hom ((η[G]).left s) →
-      Additive (Over.mk (dualNumberBasePoint G.hom ((η[G]).left s)) ⟶ G) :=
+        Over.mk (AlgebraicGeometry.dualNumberBasePoint G.hom ((η[G]).left s)) ⟶ G) ^ d).left := by
+  let toPoint : AlgebraicGeometry.DottedTangentArrow G.hom ((η[G]).left s) →
+      Additive (Over.mk (AlgebraicGeometry.dualNumberBasePoint G.hom ((η[G]).left s)) ⟶ G) :=
     fun vector => Additive.ofMul (Over.homMk vector.val vector.property.2)
   exact congrArg (fun point => (Additive.toMul point).left)
     ((AddMonoidHom.mk' toPoint fun first second =>
@@ -190,18 +190,18 @@ theorem tangentArrow_zsmul_val {S : Scheme.{u}} (G : Over S) [GrpObj G] (s : S)
 This is the step the source proofs of Tags 0BFH and 0C0Y take from Tag 0BF5. -/
 @[sga "3 II 4.1.1.2" "b), special case"]
 theorem zpow_tangentMap_apply_at_identity {S : Scheme.{u}} (G : Over S) [GrpObj G]
-    (s : S) (d : ℤ) (v : DottedTangentArrow G.hom ((η[G]).left s)) :
+    (s : S) (d : ℤ) (v : AlgebraicGeometry.DottedTangentArrow G.hom ((η[G]).left s)) :
     letI := zpow_residueFieldMap_isIso_at_identity G s d
-    (zpow_id_fixes_identity G s d ▸ tangentMap (((𝟙 G : G ⟶ G) ^ d).left) G.hom G.hom
+    (zpow_id_fixes_identity G s d ▸ AlgebraicGeometry.tangentMap (((𝟙 G : G ⟶ G) ^ d).left) G.hom G.hom
       ((𝟙 G : G ⟶ G) ^ d).w ((η[G]).left s) v :
-        DottedTangentArrow G.hom ((η[G]).left s)) = d • v := by
+        AlgebraicGeometry.DottedTangentArrow G.hom ((η[G]).left s)) = d • v := by
   have := zpow_residueFieldMap_isIso_at_identity G s d
   have := AlgebraicGeometry.isIso_residueFieldMap_of_mem_range_section G.hom (η[G]).left
     (η[G]).w s
   apply Subtype.ext
-  rw [tangentMap_fixed_apply G.hom _ ((𝟙 G : G ⟶ G) ^ d).w
+  rw [AlgebraicGeometry.tangentMap_fixed_apply G.hom _ ((𝟙 G : G ⟶ G) ^ d).w
     ((η[G]).left s) (zpow_id_fixes_identity G s d) v, tangentArrow_zsmul_val]
-  let point : Over.mk (dualNumberBasePoint G.hom ((η[G]).left s)) ⟶ G :=
+  let point : Over.mk (AlgebraicGeometry.dualNumberBasePoint G.hom ((η[G]).left s)) ⟶ G :=
     Over.homMk v.val v.property.2
   exact congrArg Over.Hom.left
     ((GrpObj.comp_zpow point (𝟙 G) d).trans (by simp [point]))
@@ -212,12 +212,12 @@ at that point, so an affine open neighbourhood is locally Artinian and zero-dime
 theorem tangentArrow_nontrivial_of_positiveDimension (k : Type u) [Field k] (X : Scheme.{u})
     (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [IrreducibleSpace X] (x : X)
     [IsIso (f.residueFieldMap x)] (hX : 0 < topologicalKrullDim X) :
-    Nontrivial (DottedTangentArrow f x) := by
+    Nontrivial (AlgebraicGeometry.DottedTangentArrow f x) := by
   by_contra hnontrivial
-  have : Subsingleton (DottedTangentArrow f x) :=
+  have : Subsingleton (AlgebraicGeometry.DottedTangentArrow f x) :=
     not_nontrivial_iff_subsingleton.mp hnontrivial
   obtain ⟨U, hU, hxU, V, hV, hUV, hAlgebra⟩ :=
-    (injective_tangentMap_iff_unramifiedAt f f (𝟙 _) x (by simp)).mp
+    (AlgebraicGeometry.injective_tangentMap_iff_unramifiedAt f f (𝟙 _) x (by simp)).mp
       fun _ _ _ => Subsingleton.elim _ _
   let : Algebra Γ(Spec (.of k), V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
   have : Algebra.Unramified Γ(Spec (.of k), V) Γ(X, U) := hAlgebra
@@ -234,12 +234,12 @@ theorem tangentArrow_nontrivial_of_positiveDimension (k : Type u) [Field k] (X :
     IsLocallyArtinian.of_locallyQuasiFinite (f.resLE V U hUV)
   have hdim : topologicalKrullDim U.toScheme ≤ 0 :=
     topologicalKrullDim_zero_of_discreteTopology U.toScheme
-  have heq := topologicalKrullDim_eq_of_isOpen k X f U U.isOpen ⟨x, hxU⟩
+  have heq := AlgebraicGeometry.topologicalKrullDim_eq_of_isOpen k X f U U.isOpen ⟨x, hxU⟩
   exact (not_le_of_gt hX) (heq ▸ hdim)
 
 /-- Transport along an equality of points is injective on tangent vectors. -/
 theorem tangentArrow_transport_injective {X S : Scheme.{u}} (f : X ⟶ S) {x y : X} (h : x = y) :
-    Function.Injective (fun v : DottedTangentArrow f x => (h ▸ v : DottedTangentArrow f y)) := by
+    Function.Injective (fun v : AlgebraicGeometry.DottedTangentArrow f x => (h ▸ v : AlgebraicGeometry.DottedTangentArrow f y)) := by
   subst y
   exact Function.injective_id
 
@@ -267,8 +267,8 @@ theorem smul_injective_iff_isUnit {k : Type*} [Field k] {M : Type*} [AddCommGrou
 injective on the tangent space there. -/
 private theorem unramifiedAt_zpow_id_identity_iff_smul_injective (k : Type u) [Field k]
     (G : Over (Spec (.of k))) [GrpObj G] [LocallyOfFiniteType G.hom] (s : Spec (.of k)) (d : ℤ) :
-    UnramifiedAt (((𝟙 G : G ⟶ G) ^ d).left) ((η[G]).left s) ↔
-      Function.Injective fun v : DottedTangentArrow G.hom ((η[G]).left s) =>
+    AlgebraicGeometry.UnramifiedAt (((𝟙 G : G ⟶ G) ^ d).left) ((η[G]).left s) ↔
+      Function.Injective fun v : AlgebraicGeometry.DottedTangentArrow G.hom ((η[G]).left s) =>
         (d : G.left.residueField ((η[G]).left s)) • v := by
   let e : G.left := (η[G]).left s
   let f : G.left ⟶ G.left := ((𝟙 G : G ⟶ G) ^ d).left
@@ -278,18 +278,18 @@ private theorem unramifiedAt_zpow_id_identity_iff_smul_injective (k : Type u) [F
   have : LocallyOfFiniteType (f ≫ G.hom) := ((𝟙 G : G ⟶ G) ^ d).w.symm ▸ inferInstance
   have : LocallyOfFiniteType f := locallyOfFiniteType_of_comp f G.hom
   have hfix : f e = e := zpow_id_fixes_identity G s d
-  have hformula (vector : DottedTangentArrow G.hom e) :
-      (hfix ▸ tangentMap f G.hom G.hom ((𝟙 G : G ⟶ G) ^ d).w e vector :
-        DottedTangentArrow G.hom e) = (d : G.left.residueField e) • vector := by
+  have hformula (vector : AlgebraicGeometry.DottedTangentArrow G.hom e) :
+      (hfix ▸ AlgebraicGeometry.tangentMap f G.hom G.hom ((𝟙 G : G ⟶ G) ^ d).w e vector :
+        AlgebraicGeometry.DottedTangentArrow G.hom e) = (d : G.left.residueField e) • vector := by
     rw [Int.cast_smul_eq_zsmul]
     exact zpow_tangentMap_apply_at_identity G s d vector
-  rw [← injective_tangentMap_iff_unramifiedAt f G.hom G.hom e ((𝟙 G : G ⟶ G) ^ d).w]
+  rw [← AlgebraicGeometry.injective_tangentMap_iff_unramifiedAt f G.hom G.hom e ((𝟙 G : G ⟶ G) ^ d).w]
   refine ⟨fun hinj first second heq => ?_, fun hinj first second hEq => ?_⟩
   · apply hinj
     apply tangentArrow_transport_injective G.hom hfix
     exact (hformula first).trans (heq.trans (hformula second).symm)
   · exact hinj ((hformula first).symm.trans
-      ((congrArg (fun vector => (hfix ▸ vector : DottedTangentArrow G.hom e)) hEq).trans
+      ((congrArg (fun vector => (hfix ▸ vector : AlgebraicGeometry.DottedTangentArrow G.hom e)) hEq).trans
         (hformula second)))
 
 /-- **Multiplication by an invertible integer is unramified at the identity.** The derivative
@@ -299,7 +299,7 @@ this direction. -/
 theorem unramifiedAt_zpow_id_identity_of_isUnit (k : Type u) [Field k]
     (G : Over (Spec (.of k))) [GrpObj G] [LocallyOfFiniteType G.hom] (s : Spec (.of k)) (d : ℤ)
     (hd : IsUnit ((d : ℤ) : k)) :
-    UnramifiedAt (((𝟙 G : G ⟶ G) ^ d).left) ((η[G]).left s) := by
+    AlgebraicGeometry.UnramifiedAt (((𝟙 G : G ⟶ G) ^ d).left) ((η[G]).left s) := by
   rw [unramifiedAt_zpow_id_identity_iff_smul_injective]
   exact smul_right_injective _
     ((isUnit_intCast_residueField_iff k G.left G.hom _ d).mpr hd).ne_zero
@@ -311,11 +311,11 @@ unramifiedness. -/
 theorem unramifiedAt_zpow_id_identity_iff_isUnit (k : Type u) [Field k]
     (G : Over (Spec (.of k))) [GrpObj G] [LocallyOfFiniteType G.hom] [IrreducibleSpace G.left]
     (hG : 0 < topologicalKrullDim G.left) (s : Spec (.of k)) (d : ℤ) :
-    UnramifiedAt (((𝟙 G : G ⟶ G) ^ d).left) ((η[G]).left s) ↔ IsUnit ((d : ℤ) : k) := by
+    AlgebraicGeometry.UnramifiedAt (((𝟙 G : G ⟶ G) ^ d).left) ((η[G]).left s) ↔ IsUnit ((d : ℤ) : k) := by
   refine ⟨fun hunram => ?_, unramifiedAt_zpow_id_identity_of_isUnit k G s d⟩
   have := AlgebraicGeometry.isIso_residueFieldMap_of_mem_range_section G.hom (η[G]).left
     (η[G]).w s
-  have : Nontrivial (DottedTangentArrow G.hom ((η[G]).left s)) :=
+  have : Nontrivial (AlgebraicGeometry.DottedTangentArrow G.hom ((η[G]).left s)) :=
     tangentArrow_nontrivial_of_positiveDimension k G.left G.hom _ hG
   rw [← isUnit_intCast_residueField_iff k G.left G.hom _ d]
   exact (smul_injective_iff_isUnit _).mp

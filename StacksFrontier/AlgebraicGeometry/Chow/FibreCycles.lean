@@ -81,7 +81,7 @@ namespace Stacks.Chow
 /-- The projective line `ℙ¹_S` over a scheme `S`, as the base change of the projective line
 over the integers along the terminal morphism of `S`. -/
 public abbrev relativeProjectiveLine (S : Scheme.{u}) : Scheme.{u} :=
-  pullback (terminal.from S) (terminal.from (projectiveLine (ULift.{u} ℤ)))
+  pullback (terminal.from S) (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)))
 
 /-- The structure morphism of `ℙ¹_S` is the first projection of the defining pullback. -/
 public instance relativeProjectiveLineOver (S : Scheme.{u}) :
@@ -94,22 +94,22 @@ public abbrev projectiveLineProduct {X S : Scheme.{u}} (f : X ⟶ S) : Scheme.{u
 
 /-- The point `0` of `ℙ¹_ℤ`, obtained as the origin of its first affine chart. -/
 public def integralZeroSection :
-    (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ) :=
+    (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ) :=
   (AlgebraicGeometry.specULiftZIsTerminal.from (⊤_ Scheme.{u})) ≫
     Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : ULift.{u} ℤ))) ≫
-    projectiveLineXChart (ULift.{u} ℤ)
+    AlgebraicGeometry.projectiveLineXChart (ULift.{u} ℤ)
 
 /-- The point `∞` of `ℙ¹_ℤ`, obtained as the origin of its second affine chart. -/
 public def integralInfinitySection :
-    (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ) :=
+    (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ) :=
   (AlgebraicGeometry.specULiftZIsTerminal.from (⊤_ Scheme.{u})) ≫
     Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : ULift.{u} ℤ))) ≫
-    projectiveLineYChart (ULift.{u} ℤ)
+    AlgebraicGeometry.projectiveLineYChart (ULift.{u} ℤ)
 
 /-- The section of `X ×_S ℙ¹_S ⟶ X` determined by an integral point `e` of `ℙ¹_ℤ`: it is the
 identity on the first factor and the constant `e` on the second. -/
 public def constantSection {X S : Scheme.{u}} (f : X ⟶ S)
-    (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ)) :
+    (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)) :
     X ⟶ projectiveLineProduct f :=
   pullback.lift (𝟙 X)
     (pullback.lift f (terminal.from X ≫ e) (by simp)) (by
@@ -141,7 +141,7 @@ public def infinityFiber {X S : Scheme.{u}} (f : X ⟶ S)
 section Sections
 
 variable {X S : Scheme.{u}} (f : X ⟶ S)
-  (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ))
+  (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))
 
 /-- A constant section is a section of the first projection of `X ×_S ℙ¹_S`. -/
 @[simp]

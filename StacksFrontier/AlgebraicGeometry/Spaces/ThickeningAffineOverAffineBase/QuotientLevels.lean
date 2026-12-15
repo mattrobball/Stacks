@@ -26,20 +26,22 @@ affine object whose kernel on functions contains `K` factors through `T_K`, and 
 * `AlgebraicGeometry.Space.isFiniteOrderThickening_quotientLevelι`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (T : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (T : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
 
 /-- For an ideal `K` of the ring of functions `A` of `T`, the site contains `Spec(A/K)`. -/
 theorem contains_quotientLevel (K : Ideal (affineBaseRing B S hS T)) :
-    B.Contains (Spec (CommRingCat.of (affineBaseRing B S hS T ⧸ K))) :=
+    B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (affineBaseRing B S hS T ⧸ K))) :=
   B.contains_specQuotient (contains_spec_affineBaseRing B S hS T) K
 
 /-- The closed subobject `T_K = Spec(A/K)` of an affine object `T` of the site. -/
@@ -87,12 +89,13 @@ theorem isFiniteOrderThickening_quotientLevelι (K : Ideal (affineBaseRing B S h
     Stacks.Thickenings.IsFiniteOrderThickening
       ((BigFppfOver.toScheme B S hS).map (quotientLevelι B S hS T K)) := by
   refine ⟨inferInstance, n, ?_⟩
-  rw [Scheme.ker_of_isAffine, ker_appTop_quotientLevelι]
-  apply Scheme.IdealSheafData.ext_of_isAffine
-  simp only [Scheme.IdealSheafData.ideal_pow, Pi.pow_apply, Scheme.IdealSheafData.ofIdealTop_ideal,
-    Scheme.IdealSheafData.ideal_bot, Pi.bot_apply]
+  rw [AlgebraicGeometry.Scheme.ker_of_isAffine, ker_appTop_quotientLevelι]
+  apply AlgebraicGeometry.Scheme.IdealSheafData.ext_of_isAffine
+  simp only [AlgebraicGeometry.Scheme.IdealSheafData.ideal_pow, Pi.pow_apply, AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_ideal,
+    AlgebraicGeometry.Scheme.IdealSheafData.ideal_bot, Pi.bot_apply]
   rw [← Ideal.map_pow, hn, Ideal.map_bot]
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

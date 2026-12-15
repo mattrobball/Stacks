@@ -46,11 +46,11 @@ residue-field skyscraper. This file carries out steps four to six of the proof o
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open Stacks.Cohomology.PerfectComplexes
 open Stacks.Perfect.BoundedLocallyFreeComplexes (PerfectDerivedCategory)
-open AlgebraicGeometry.SheafOfModules (CoherentModules)
-open AlgebraicGeometry.CoherentModuleFunctors
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (CoherentModules)
+open _root_.Stacks.AlgebraicGeometry.CoherentModuleFunctors
 open scoped TensorProduct
 
 universe u
@@ -135,7 +135,7 @@ end Support
 
 section Transport
 
-variable (X : Scheme.{u}) (hX : IsRegular X) [IsNoetherian X]
+variable (X : Scheme.{u}) (hX : IsRegular X) [AlgebraicGeometry.IsNoetherian X]
 
 /-- An endofunctor of `D_perf(𝒪_X)` read as an endofunctor of `D^b_Coh(𝒪_X)`, along the equality
 `D_perf(𝒪_X) = D^b_Coh(𝒪_X)` of [Stacks, Tag 0FDC]. -/
@@ -241,7 +241,7 @@ instance linear_ιOfLE {R : Type*} [Semiring R] {C : Type*} [Category* C] [Pread
 section Field
 
 variable {k : Type u} [Field k] {X : Over (Spec (CommRingCat.of k))} [IsProper X.hom]
-  {hX : IsRegular X.left} [IsNoetherian X.left]
+  {hX : IsRegular X.left} [AlgebraicGeometry.IsNoetherian X.left]
   (e : PerfectDerivedCategory X.left ≌ PerfectDerivedCategory X.left) [e.functor.CommShift ℤ]
   [e.inverse.CommShift ℤ]
   (hfix : ∀ (x : X.left) (hx : IsClosed ({x} : Set X.left)),

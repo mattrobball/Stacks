@@ -31,28 +31,30 @@ second arrow of the complex is needed: exactness at the middle term is enough.
 * [Stacks Project, Tag 0B3T](https://stacks.math.columbia.edu/tag/0B3T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveModules
 open Stacks.SheafOfModules.SheafHomStalk
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The stalk map of `S.f` is surjective off the support of `D`**, when `S` is exact at its
 middle term and its last term is the direct image of a module on the closed subscheme of `D`. -/
 theorem surjective_stalkHom_of_notMem_supportSet {S : ShortComplex X.Modules} (hS : S.Exact)
     {D : X.IdealSheafData} {G : D.subscheme.Modules}
-    (hquot : S.X₃ ≅ (Scheme.Modules.pushforward D.subschemeι).obj G)
+    (hquot : S.X₃ ≅ (AlgebraicGeometry.Scheme.Modules.pushforward D.subschemeι).obj G)
     {x : X} (hx : x ∉ D.supportSet) :
     Function.Surjective (stalkHom S.f x) := by
   have hx' : x ∉ Set.range (ConcreteCategory.hom D.subschemeι.base) := by
     rw [show Set.range (ConcreteCategory.hom D.subschemeι.base) = (D.support : Set X) from
-      Scheme.IdealSheafData.range_subschemeι D]
+      AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι D]
     exact hx
   have hsub := subsingleton_stalk_pushforward_of_notMemRange' D.subschemeι G x hx'
   have hid : (stalkHom hquot.inv x).comp (stalkHom hquot.hom x) = LinearMap.id :=
@@ -67,3 +69,4 @@ theorem surjective_stalkHom_of_notMem_supportSet {S : ShortComplex X.Modules} (h
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

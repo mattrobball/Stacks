@@ -72,10 +72,11 @@ power ideal `J_{T(1)}`.
 * [Stacks Project, Tag 07MD](https://stacks.math.columbia.edu/tag/07MD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -325,3 +326,4 @@ end SmallSiteProduct
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

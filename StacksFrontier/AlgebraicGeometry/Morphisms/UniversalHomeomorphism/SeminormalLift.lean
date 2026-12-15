@@ -45,9 +45,10 @@ contained in seminormality.
 * [Stacks Project, Tag 0EUS](https://stacks.math.columbia.edu/tag/0EUS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -91,10 +92,11 @@ theorem isSeminormalRing_of_isIntegrallyClosed (R : Type*) [CommRing R] [IsDomai
     exact mul_left_cancel₀ hfac hmul.symm
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A universal homeomorphism is bijective on points: it is a homeomorphism, being its own base
 change along the identity. -/
-theorem bijective_base_of_universalHomeomorphism {A B : Scheme.{u}} (g : A ⟶ B)
+theorem bijective_base_of_universalHomeomorphism {A B : AlgebraicGeometry.Scheme.{u}} (g : A ⟶ B)
     [UniversalHomeomorphism g] : Function.Bijective g.base :=
   ((inferInstance : UniversalHomeomorphism g).universally_isHomeomorph _ _ _
     IsPullback.of_id_snd).bijective
@@ -110,7 +112,7 @@ theorem isSeminormalRing_of_isDiscreteValuationRing (R : Type*) [CommRing R] [Is
 
 /-- The spectrum of a discrete valuation ring is a seminormal scheme. -/
 theorem isSeminormal_spec_of_isDiscreteValuationRing (R : Type u) [CommRing R] [IsDomain R]
-    [IsDiscreteValuationRing R] : IsSeminormal (Spec (CommRingCat.of R)) :=
+    [IsDiscreteValuationRing R] : IsSeminormal (AlgebraicGeometry.Spec (CommRingCat.of R)) :=
   isSeminormal_spec_of_isSeminormalRing (isSeminormalRing_of_isDiscreteValuationRing R)
 
 /-- A morphism from a seminormal scheme to `S` lifts through a universal homeomorphism
@@ -122,17 +124,17 @@ source; the identity of the source is another, and the canonical morphism from t
 to the identity object is an isomorphism because the source is seminormal. Composing its inverse
 with the canonical morphism to the base change gives a section of the base change, and the first
 projection of that section is the required lift. -/
-theorem exists_comp_eq_of_isSeminormal {T S S' : Scheme.{u}} (g : S' ⟶ S)
+theorem exists_comp_eq_of_isSeminormal {T S S' : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S)
     [UniversalHomeomorphism g] (hres : ∀ y : S', IsIso (g.residueFieldMap y)) (h : T ⟶ S)
     (hT : IsSeminormal T) : ∃ h' : T ⟶ S', h' ≫ g = h := by
   let C := SeminormalizationCategory T
   let idObj : C := ⟨Over.mk (𝟙 T), universalHomeomorphism_of_isIso (𝟙 T), fun x => by
     change IsIso ((𝟙 T : T ⟶ T).residueFieldMap x)
-    rw [Scheme.residueFieldMap_id]
+    rw [AlgebraicGeometry.Scheme.residueFieldMap_id]
     exact CategoryTheory.IsIso.id _⟩
   let pObj : C := ⟨Over.mk (pullback.snd g h),
     ⟨(MorphismProperty.universally_isStableUnderBaseChange
-      (topologically @IsHomeomorph)).of_isPullback (IsPullback.of_hasPullback g h)
+      (AlgebraicGeometry.topologically @IsHomeomorph)).of_isPullback (IsPullback.of_hasPullback g h)
         (inferInstance : UniversalHomeomorphism g).universally_isHomeomorph⟩,
     fun z => pullback_snd_residueFieldMap_isIso g h z (hres (pullback.fst g h z))⟩
   have hIso : IsIso (initial.to idObj).hom.left :=
@@ -152,3 +154,4 @@ theorem exists_comp_eq_of_isSeminormal {T S S' : Scheme.{u}} (g : S' ⟶ S)
 end AlgebraicGeometry
 
 end
+end Stacks

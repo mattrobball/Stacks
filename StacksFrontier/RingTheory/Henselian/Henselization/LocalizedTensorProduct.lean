@@ -45,10 +45,11 @@ out of `B ⊗[k] B`: the localization `B ⊗[k] B → R₀`, and the composite
 * [StacksProject 04GQ](https://stacks.math.columbia.edu/tag/04GQ), the henselization
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
-open scoped TensorProduct
+open CategoryTheory _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u v
 
@@ -128,23 +129,23 @@ localizations of `B ⊗[k] B` and of `A ⊗[k] A` at compatible primes with `R�
 trivial residue field extension, and let `C` be a henselization of `R₀` with residue field `L`.
 Then `C` is a henselization of `R` with residue field `L`. -/
 theorem isHenselization_localizedTensorProduct
-    [IsScalarTower (ResidueField R₀) (ResidueField R) L] [IsHenselization R₀ L C]
+    [IsScalarTower (ResidueField R₀) (ResidueField R) L] [Stacks.IsLocalRing.IsHenselization R₀ L C]
     (hmap : ∀ b b' : B, algebraMap (B ⊗[k] B) (A ⊗[k] A) (b ⊗ₜ b') =
       algebraMap B A b ⊗ₜ algebraMap B A b')
     (hsq : (algebraMap R₀ R).comp (algebraMap (B ⊗[k] B) R₀) =
       (algebraMap (A ⊗[k] A) R).comp (algebraMap (B ⊗[k] B) (A ⊗[k] A)))
     (h : IndEtale B A)
     (hres : Function.Surjective (algebraMap (ResidueField R₀) (ResidueField R))) :
-    IsHenselization R L C :=
-  IsHenselization.of_indEtale_tower (L := L)
+    Stacks.IsLocalRing.IsHenselization R L C :=
+  Stacks.IsLocalRing.IsHenselization.of_indEtale_tower (L := L)
     (indEtale_iff.mp (indEtale_localizedTensorProduct k B A 𝔭₀ 𝔭 R₀ R hmap hsq h)) hres
 
 /-- A ring map into a henselization `C` of the localization `R` of `A ⊗[k] A` at `𝔭` is local if
 its source map to `A ⊗[k] A` pulls `𝔭` back to the maximal ideal. -/
-private theorem isLocalHom_comp_henselization [IsLocalRing A] [IsHenselization R L C]
+private theorem isLocalHom_comp_henselization [IsLocalRing A] [Stacks.IsLocalRing.IsHenselization R L C]
     (f : A →+* A ⊗[k] A) (hf : 𝔭.comap f = maximalIdeal A) :
     IsLocalHom ((algebraMap R C).comp ((algebraMap (A ⊗[k] A) R).comp f)) :=
-  have : IsLocalHom (algebraMap R C) := IsHenselization.isLocalHom (L := L)
+  have : IsLocalHom (algebraMap R C) := Stacks.IsLocalRing.IsHenselization.isLocalHom (L := L)
   have : IsLocalHom ((algebraMap (A ⊗[k] A) R).comp f) :=
     isLocalHom_comp_algebraMap_atPrime 𝔭 f hf
   RingHom.isLocalHom_comp _ _
@@ -154,7 +155,7 @@ include 𝔭₀ 𝔭 in
 contracts to the maximal ideal of `A` along the left tensor factor, then the composite
 `A → A ⊗[k] A → R → C` is a local ring map. -/
 theorem isLocalHom_algebraMap_localizedTensorProduct_left [IsLocalRing A]
-    [IsScalarTower (ResidueField R₀) (ResidueField R) L] [IsHenselization R₀ L C]
+    [IsScalarTower (ResidueField R₀) (ResidueField R) L] [Stacks.IsLocalRing.IsHenselization R₀ L C]
     (hmap : ∀ b b' : B, algebraMap (B ⊗[k] B) (A ⊗[k] A) (b ⊗ₜ b') =
       algebraMap B A b ⊗ₜ algebraMap B A b')
     (hsq : (algebraMap R₀ R).comp (algebraMap (B ⊗[k] B) R₀) =
@@ -173,7 +174,7 @@ include 𝔭₀ 𝔭 in
 contracts to the maximal ideal of `A` along the right tensor factor, then the composite
 `A → A ⊗[k] A → R → C` is a local ring map. -/
 theorem isLocalHom_algebraMap_localizedTensorProduct_right [IsLocalRing A]
-    [IsScalarTower (ResidueField R₀) (ResidueField R) L] [IsHenselization R₀ L C]
+    [IsScalarTower (ResidueField R₀) (ResidueField R) L] [Stacks.IsLocalRing.IsHenselization R₀ L C]
     (hmap : ∀ b b' : B, algebraMap (B ⊗[k] B) (A ⊗[k] A) (b ⊗ₜ b') =
       algebraMap B A b ⊗ₜ algebraMap B A b')
     (hsq : (algebraMap R₀ R).comp (algebraMap (B ⊗[k] B) R₀) =
@@ -192,3 +193,4 @@ end Henselization
 end StacksDraft
 
 end
+end Stacks

@@ -16,4 +16,4 @@ Tag 03PC.
 * [Stacks Project, Tag 02GW](https://stacks.math.columbia.edu/tag/02GW)
 -/
 
-add_to_stacks 03PC "morphism_over_base" AlgebraicGeometry.etale_of_etale_over
+add_to_stacks 03PC "morphism_over_base" Stacks.AlgebraicGeometry.etale_of_etale_over

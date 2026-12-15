@@ -30,13 +30,14 @@ exactly when the source and the closed fibre `B ⧸ m_A B` are Gorenstein.
 * [Stacks Project, Tag 0BJL](https://stacks.math.columbia.edu/tag/0BJL)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Dualizing
 
-open IsLocalRing
-open CategoryTheory
-open scoped TensorProduct
+open _root_.IsLocalRing
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe uA uB uW
 
@@ -45,9 +46,9 @@ private noncomputable def derivedExtAdjunctionEquiv {A : Type uA} {B : Type uB}
     [CommRing A] [CommRing B] (q : A →+* B)
     (X : DerivedCategory (ModuleCat.{max uA uB uW} B))
     (Y : DerivedCategory (ModuleCat.{max uA uB uW} A)) (i : ℤ) :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
         ((ModuleCat.restrictScalars.{max uA uB uW} q).mapDerivedCategory.obj X) Y i ≃
-      DerivedCategory.Ext X
+      CategoryTheory.DerivedCategory.Ext X
       ((derivedHom.{uA, max uB uW, uB} q).obj Y) i := by
   let R := ModuleCat.restrictScalars.{max uA uB uW} q
   let G := derivedHom.{uA, max uB uW, uB} q
@@ -77,10 +78,10 @@ attribute [local instance] HasDerivedCategory.standard
 
 private noncomputable def derivedExtUliftEquiv {R : Type uA} [CommRing R]
     (M N : ModuleCat.{uA} R) (n : ℕ) :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{uA} R) 0).obj M)
         ((DerivedCategory.singleFunctor (ModuleCat.{uA} R) 0).obj N) n ≃
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max uA uB} R) 0).obj
           ((ModuleCat.uliftFunctor.{uB} R).obj M))
         ((DerivedCategory.singleFunctor (ModuleCat.{max uA uB} R) 0).obj
@@ -93,25 +94,25 @@ private noncomputable def derivedExtUliftEquiv {R : Type uA} [CommRing R]
 private lemma residueExtVanish_iff_ulift (R : Type uA) [CommRing R]
     [IsNoetherianRing R] [IsLocalRing R] :
     (∃ b : ℤ, ∀ i : ℤ, b < i →
-      Subsingleton (DerivedCategory.Ext
+      Subsingleton (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{uA} R) 0).obj
           (ModuleCat.of R (Shrink.{uA} (R ⧸ maximalIdeal R))))
         ((DerivedCategory.singleFunctor (ModuleCat.{uA} R) 0).obj
           (ModuleCat.of R R)) i)) ↔
     (∃ b : ℤ, ∀ i : ℤ, b < i →
-      Subsingleton (DerivedCategory.Ext
+      Subsingleton (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max uA uB} R) 0).obj
           ((ModuleCat.uliftFunctor.{uB} R).obj
             (ModuleCat.of R (Shrink.{uA} (R ⧸ maximalIdeal R)))))
         ((DerivedCategory.singleFunctor (ModuleCat.{max uA uB} R) 0).obj
           ((ModuleCat.uliftFunctor.{uB} R).obj (ModuleCat.of R R))) i)) := by
   have key : ∀ i : ℤ, 0 ≤ i →
-      (Subsingleton (DerivedCategory.Ext
+      (Subsingleton (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{uA} R) 0).obj
           (ModuleCat.of R (Shrink.{uA} (R ⧸ maximalIdeal R))))
         ((DerivedCategory.singleFunctor (ModuleCat.{uA} R) 0).obj
           (ModuleCat.of R R)) i) ↔
-      Subsingleton (DerivedCategory.Ext
+      Subsingleton (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max uA uB} R) 0).obj
           ((ModuleCat.uliftFunctor.{uB} R).obj
             (ModuleCat.of R (Shrink.{uA} (R ⧸ maximalIdeal R)))))
@@ -131,7 +132,7 @@ private theorem isGorensteinLocalRing_iff_residueField_ext_vanishing_ulift
     (R : Type uA) [CommRing R] [IsNoetherianRing R] [IsLocalRing R] :
     IsGorensteinLocalRing R ↔
       ∃ b : ℤ, ∀ i : ℤ, b < i →
-        Subsingleton (DerivedCategory.Ext
+        Subsingleton (CategoryTheory.DerivedCategory.Ext
           ((DerivedCategory.singleFunctor (ModuleCat.{max uA uB} R) 0).obj
             ((ModuleCat.uliftFunctor.{uB} R).obj
               (ModuleCat.of R (Shrink.{uA} (R ⧸ maximalIdeal R)))))
@@ -214,7 +215,7 @@ private theorem highExt_vanish_of_isGorenstein
     {R : Type uA} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
     (hR : IsGorensteinLocalRing R) :
     ∃ b : ℤ, ∀ (M : ModuleCat.{max uB uA} R) (i : ℤ), b < i →
-      Subsingleton (DerivedCategory.Ext
+      Subsingleton (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max uB uA} R) 0).obj M)
         ((DerivedCategory.singleFunctor (ModuleCat.{max uB uA} R) 0).obj
           ((ModuleCat.uliftFunctor.{uB} R).obj (ModuleCat.of R R))) i) := by
@@ -264,7 +265,7 @@ private noncomputable def derivedHomHomologyLinearEquivExt
     ((ModuleCat.restrictScalars q).obj
       ((DerivedCategory.homologyFunctor (ModuleCat.{max uB uA} S) i).obj
         ((derivedHom.{uA, uB} q).obj K))) ≃ₗ[R]
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max uB uA} R) 0).obj
           ((ModuleCat.restrictScalars q).obj (ModuleCat.of S (ULift.{uB} S)))) K i :=
   (derivedCoextendScalarsHomologyLinearEquivExt q
@@ -276,7 +277,7 @@ private noncomputable def derivedHomHomologyLinearEquivExt
 private lemma negative_ext_subsingleton
     {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C]
     (M N : C) (i : ℤ) (hi : i < 0) :
-    Subsingleton (DerivedCategory.Ext
+    Subsingleton (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor C 0).obj M)
       ((DerivedCategory.singleFunctor C 0).obj N) i) := by
   let e := ((DerivedCategory.singleFunctors C).shiftIso i (-i) 0 (by omega)).app N
@@ -292,9 +293,9 @@ private theorem residueField_ext_one_degree
     let kR := (ModuleCat.restrictScalars (residue R)).obj k
     let K := (DerivedCategory.singleFunctor (ModuleCat.{uA} R) 0).obj (ModuleCat.of R R)
     ∃ d : ℤ,
-      Nonempty ((DerivedCategory.Ext
+      Nonempty ((CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{uA} R) 0).obj kR) K d) ≃ₗ[R] kR) ∧
-      ∀ i : ℤ, i ≠ d → Subsingleton (DerivedCategory.Ext
+      ∀ i : ℤ, i ≠ d → Subsingleton (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{uA} R) 0).obj kR) K i) := by
   classical
   dsimp only
@@ -399,7 +400,7 @@ private noncomputable def closedFibreExtLinearEquiv
     let q := Ideal.Quotient.mk ((maximalIdeal R).map (algebraMap R S))
     let k := (ModuleCat.restrictScalars (residue R)).obj
       (ModuleCat.of (ResidueField R) (ULift.{0} (ResidueField R)))
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max uA uB} S) 0).obj
         ((ModuleCat.restrictScalars q).obj (ModuleCat.of F (ULift.{max uA uB} F))))
       ((DerivedCategory.singleFunctor (ModuleCat.{max uA uB} S) 0).obj
@@ -485,12 +486,12 @@ private noncomputable def closedFibreDerivedExtEquiv
         (DerivedCategory.singleFunctor (ModuleCat.{max uB uA} (R ⧸ I)) d).obj
           (ModuleCat.of (R ⧸ I) (ULift.{uB} (R ⧸ I))))
     (M : ModuleCat.{max uB uA} (R ⧸ I)) (i : ℤ) :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max uB uA} R) 0).obj
         ((ModuleCat.restrictScalars (Ideal.Quotient.mk I)).obj M))
       ((DerivedCategory.singleFunctor (ModuleCat.{max uB uA} R) 0).obj
         (ModuleCat.of R (ULift.{uB} R))) i ≃
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max uB uA} (R ⧸ I)) 0).obj M)
       ((DerivedCategory.singleFunctor (ModuleCat.{max uB uA} (R ⧸ I)) 0).obj
         (ModuleCat.of (R ⧸ I) (ULift.{uB} (R ⧸ I)))) (i - d) := by
@@ -533,7 +534,7 @@ private theorem isGorensteinLocalRing_iff_quotient_of_derivedHom_iso_single
       (ModuleCat.of F (Shrink.{uA} (F ⧸ maximalIdeal F)))
     have hz := hb (T.obj M) (i + d) (by omega)
     have hz' := ((closedFibreDerivedExtEquiv I d e M (i + d)).subsingleton_congr).mp hz
-    change Subsingleton (DerivedCategory.Ext
+    change Subsingleton (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max uB uA} F) 0).obj M)
       ((DerivedCategory.singleFunctor (ModuleCat.{max uB uA} F) 0).obj
         (ModuleCat.of F (ULift.{uB} F))) i)
@@ -606,3 +607,4 @@ public theorem isGorensteinLocalRing_of_ringEquiv
 end Dualizing
 
 end
+end Stacks

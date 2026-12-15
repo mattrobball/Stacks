@@ -48,9 +48,10 @@ is absorbed on different sides.
 * [Stacks Project, Tag 0A8Z](https://stacks.math.columbia.edu/tag/0A8Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Opposite
+open _root_.CategoryTheory MonoidalCategory Opposite
 
 universe u
 
@@ -144,3 +145,4 @@ theorem compositionMap_dinatural_middle (K : CochainComplex
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

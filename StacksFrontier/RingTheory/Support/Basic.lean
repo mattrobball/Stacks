@@ -92,11 +92,13 @@ to those declarations are recorded here.
 * [StackProject 0BUR](https://stacks.math.columbia.edu/tag/0BUR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
 
 namespace PrimeSpectrum
+open scoped _root_.PrimeSpectrum
 
 /-- The fibre of `S ⊗_R M` at a prime `𝔮 ⊆ S` is the fibre of `M` at `𝔭 = 𝔮 ∩ R` extended along
 the residue field extension `κ(𝔭) → κ(𝔮)`; being a field extension it is faithfully flat, so the
@@ -118,6 +120,7 @@ theorem nontrivial_residueField_tensorProduct_baseChange {R S M : Type*} [CommRi
 end PrimeSpectrum
 
 namespace IsBaseChange
+open scoped _root_.IsBaseChange
 
 /-- The annihilator of `M` is carried into the annihilator of any base change of `M`: if
 `f : M →ₗ[R] N` exhibits `N` as `S ⊗_R M`, then every `a ∈ Ann_R(M)` has
@@ -142,7 +145,7 @@ theorem support_eq_preimage_comap {R S M N : Type*} [CommRing R] [CommRing S]
   refine subset_antisymm (fun q hq => ?_) ?_
   · simp only [Set.mem_preimage, Module.mem_support_iff_of_finite,
       PrimeSpectrum.comap_asIdeal] at hq ⊢
-    exact h.annihilator_le_comap_annihilator.trans (Ideal.comap_mono hq)
+    exact (Stacks.IsBaseChange.annihilator_le_comap_annihilator h).trans (Ideal.comap_mono hq)
   · rw [← h.equiv.support_eq]
     intro q hq
     simp only [Set.mem_preimage,
@@ -188,7 +191,7 @@ end
 @[expose] public section
 
 
-open PrimeSpectrum
+open PrimeSpectrum _root_.PrimeSpectrum
 
 variable {R : Type*} [CommRing R] (M : Type*) [AddCommGroup M] [Module R M]
 
@@ -226,7 +229,7 @@ end
 
 @[expose] public section
 
-open PrimeSpectrum in
+open PrimeSpectrum _root_.PrimeSpectrum in
 /-- A prime `p` lies in the zero locus of the annihilator of `R ∙ m` exactly when the image of
 `m` in the localization `M_p` is nonzero. -/
 @[ega "0 1.7.1" "partial", ega "0 1.7.4" "more general"]
@@ -243,3 +246,4 @@ theorem mem_zeroLocus_annihilator_iff_localization_ne_zero {R M : Type*} [CommSe
 end
 
 add_to_ega "I 10.8.12" "affine case, M finite" Module.support_quotient
+end Stacks

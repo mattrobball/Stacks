@@ -112,12 +112,12 @@ theorem isPullback_of_isTerminal {X₁ X₂ : Scheme.{u}} (g : X₁ ⟶ X₂) (I
   set f : Y₁ ⟶ Y₂ := φ.hom.left
   have hf : f ≫ b₂ = b₁ ≫ g := Over.w φ.hom
   -- the comparison morphism into the fibre product
-  set h : Y₁ ⟶ pullback g b₂ := pullback.lift b₁ f hf.symm
+  set h : Y₁ ⟶ Limits.pullback g b₂ := pullback.lift b₁ f hf.symm
   have hfst : h ≫ pullback.fst g b₂ = b₁ := pullback.lift_fst b₁ f hf.symm
   have hsnd : h ≫ pullback.snd g b₂ = f := pullback.lift_snd b₁ f hf.symm
   -- the classifying morphism back, from the fibre product
   set κ := t₁.from (⟨Over.mk (pullback.fst g b₂), hP⟩ : CartierOver (I.comap g))
-  set k : pullback g b₂ ⟶ Y₁ := κ.hom.left
+  set k : Limits.pullback g b₂ ⟶ Y₁ := κ.hom.left
   have hk : k ≫ b₁ = pullback.fst g b₂ := Over.w κ.hom
   -- the fibre product is also an object of the category for `I` over `X₂`
   have hP₂ : IsCartierOver I (Over.mk (pullback.snd g b₂ ≫ b₂)) := by
@@ -133,7 +133,7 @@ theorem isPullback_of_isTerminal {X₁ X₂ : Scheme.{u}} (g : X₁ ⟶ X₂) (I
           rw [Category.assoc, hf, ← Category.assoc, hk, pullback.condition])))
       (ObjectProperty.homMk (Over.homMk (pullback.snd g b₂) rfl))
     exact congrArg (fun q => q.hom.left) this
-  have hcompP : k ≫ h = 𝟙 (pullback g b₂) := by
+  have hcompP : k ≫ h = 𝟙 (Limits.pullback g b₂) := by
     refine pullback.hom_ext ?_ ?_
     · rw [Category.assoc, hfst, hk, Category.id_comp]
     · rw [Category.assoc, hsnd, hkf, Category.id_comp]
@@ -160,7 +160,7 @@ flat `g`, in particular along the inclusion of an open subscheme.
 intersects with `W`. This is what makes
 `Stacks.Blowup.IsAdmissibleBlowup.morphismRestrict` the statement that a `U`-admissible blowup
 restricts to a `(U ⊓ W)`-admissible blowup of `W`. -/
-theorem _root_.AlgebraicGeometry.Scheme.Opens.ι_preimage_inf_right {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Opens.ι_preimage_inf_right {X : Scheme.{u}}
     (U W : X.Opens) : W.ι ⁻¹ᵁ (U ⊓ W) = W.ι ⁻¹ᵁ U := by
   have h : W.ι ⁻¹ᵁ (U ⊓ W) = (W.ι ⁻¹ᵁ U) ⊓ (W.ι ⁻¹ᵁ W) := rfl
   rw [h, W.ι_preimage_self, inf_top_eq]
@@ -193,7 +193,7 @@ theorem IsAdmissibleBlowup.of_isPullback {X X' X₁ P : Scheme.{u}} {U : X.Opens
     (hP : IsPullback p q g f) : IsAdmissibleBlowup (g ⁻¹ᵁ U) p := by
   rw [isAdmissibleBlowup_iff] at h ⊢
   obtain ⟨I, hfp, hdisj, e, he⟩ := h
-  refine ⟨I.comap g, finitePresentation_comap_subschemeι I g hfp, ?_, ?_⟩
+  refine ⟨I.comap g, AlgebraicGeometry.finitePresentation_comap_subschemeι I g hfp, ?_, ?_⟩
   · rw [Scheme.IdealSheafData.support_comap]
     exact hdisj.preimage g.base
   · obtain ⟨c, hB⟩ := AlgebraicGeometry.exists_isPullback_blowUpToBase_comap g I
@@ -229,7 +229,7 @@ open of `W` spelled as the one `U ⊓ W` cuts out. This is
 theorem IsAdmissibleBlowup.morphismRestrict_inf {X X' : Scheme.{u}} {U : X.Opens} {f : X' ⟶ X}
     (h : IsAdmissibleBlowup U f) (W : X.Opens) :
     IsAdmissibleBlowup (W.ι ⁻¹ᵁ (U ⊓ W)) (f ∣_ W) := by
-  rw [Scheme.Opens.ι_preimage_inf_right]
+  rw [AlgebraicGeometry.Scheme.Opens.ι_preimage_inf_right]
   exact h.morphismRestrict W
 
 end Stacks.Blowup

@@ -47,7 +47,7 @@ dimension by one and so raises the degree of the correspondence by one.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Chow
-open CategoryTheory.GradedCategory
+open _root_.Stacks.CategoryTheory.GradedCategory
 
 universe u
 
@@ -94,7 +94,7 @@ end TwistCap
 section Bundle
 
 variable {k : Type u} [Field k] (X : (SmoothProjectiveScheme k).FullSubcategory)
-  (E : X.obj.left.Modules) (n : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (n + 1)]
+  (E : X.obj.left.Modules) (n : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (n + 1)]
 
 /-- The projective bundle `P = 𝐏(ℰ)` of a finite locally free module of rank `n + 1` on a smooth
 projective scheme over `k`, as a smooth projective scheme over `k`. -/
@@ -103,13 +103,13 @@ abbrev projectiveBundle : (SmoothProjectiveScheme k).FullSubcategory :=
 
 /-- The twist `𝒪_P(1)` of the projective bundle, normalized so that `p_*𝒪_P(1) = ℰ`. -/
 abbrev projectiveBundleTwist : (projectiveBundle X E n).obj.left.Modules :=
-  letI := SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E (n + 1)
+  letI := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E (n + 1)
   bundleTwist E
 
 /-- The twist `𝒪_P(1)` of the projective bundle is an invertible module. -/
 instance : SheafOfModules.IsInvertible (projectiveBundle X E n).obj.left.sheaf.obj
     (projectiveBundle X E n).obj.left.ringCatSheaf.property (projectiveBundleTwist X E n) :=
-  letI := SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E (n + 1)
+  letI := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E (n + 1)
   isInvertible_bundleTwist E
 
 /-- **The correspondences of Section 0FGP**:
@@ -131,7 +131,7 @@ abbrev twistedMotive (Y : (SmoothProjectiveScheme k).FullSubcategory) (m : ℤ) 
     ChowMotiveCat k where
   X := GradedCompositionData.Obj.mk Y
   p := 𝟙 _
-  p_mem := GradedCategory.id_mem _
+  p_mem := id_mem _
   idem := Category.comp_id _
   twist := m
 
@@ -158,7 +158,7 @@ variable {k : Type u} [Field k] (X : (SmoothProjectiveScheme k).FullSubcategory)
   (E : X.obj.left.Modules)
 
 /-- The morphism `c_i : h(X)(-i) ⟶ h(P)` indexed by `i : Fin (n + 1)`. -/
-abbrev projectiveBundleFinHom (n : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (n + 1)]
+abbrev projectiveBundleFinHom (n : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (n + 1)]
     (i : Fin (n + 1)) :
     twistedMotive X (-((i : ℕ) : ℤ)) ⟶ twistedMotive (projectiveBundle X E n) 0 :=
   projectiveBundleHom X E n i
@@ -166,19 +166,19 @@ abbrev projectiveBundleFinHom (n : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRan
 /-- **The projective bundle `P = 𝐏(ℰ)` of a finite locally free module of rank `r`**, as a smooth
 projective scheme over `k`: `Stacks.WeilCohomology.projectiveBundle` for `r = n + 1`, and the
 (empty) projective bundle of a module of rank zero for `r = 0`. -/
-def projectiveBundleOfRank : (r : ℕ) → [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] →
+def projectiveBundleOfRank : (r : ℕ) → [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] →
     (SmoothProjectiveScheme k).FullSubcategory
   | 0, _ =>
-    letI := SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E 0
+    letI := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E 0
     haveI := isEmpty_bundle_of_rank_zero E
     SmoothProjectiveScheme.mk (Stacks.Chow.bundleProj E ≫ X.obj.hom) inferInstance
-      (IsProjective.comp (SmoothProjectiveScheme.isProjective_bundleProj X E)
+      (AlgebraicGeometry.IsProjective.comp (SmoothProjectiveScheme.isProjective_bundleProj X E)
         (SmoothProjectiveScheme.isProjective X))
   | n + 1, _ => projectiveBundle X E n
 
 /-- For `r = n + 1` the projective bundle of a module of rank `r` is `projectiveBundle X E n`. -/
 theorem twistedMotive_projectiveBundleOfRank_succ (n : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (n + 1)] :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (n + 1)] :
     twistedMotive (projectiveBundle X E n) 0 =
       twistedMotive (projectiveBundleOfRank X E (n + 1)) 0 :=
   rfl
@@ -187,7 +187,7 @@ theorem twistedMotive_projectiveBundleOfRank_succ (n : ℕ)
 `r`: for `r = n + 1` they are `Stacks.WeilCohomology.projectiveBundleHom`,
 `c_i = c₁(pr₂^*𝒪_P(1))^i ∩ [Γ_p]` (read in `projectiveBundleOfRank X E (n + 1)`, which is
 `projectiveBundle X E n` by definition), and for `r = 0` there are none. -/
-def projectiveBundleOfRankHom : (r : ℕ) → [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] →
+def projectiveBundleOfRankHom : (r : ℕ) → [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] →
     (i : Fin r) →
       (twistedMotive X (-((i : ℕ) : ℤ)) ⟶ twistedMotive (projectiveBundleOfRank X E r) 0)
   | n + 1, _, i => projectiveBundleFinHom X E n i ≫

@@ -31,6 +31,6 @@ Stacks 05ZA, as is done for the corresponding arrow of Stacks 01UZ for schemes.
 
 add_to_stacks 05ZA "the canonical second arrow `i^*Ω_{X/B} ⟶ Ω_{Z/B}`, the comparison map of
   04CX for the square over the identity of the base"
-  AlgebraicGeometry.Space.pullbackDifferentialsMap
+  Stacks.AlgebraicGeometry.Space.pullbackDifferentialsMap
 
 end

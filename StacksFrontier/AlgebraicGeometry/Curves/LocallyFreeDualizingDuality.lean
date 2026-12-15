@@ -96,9 +96,9 @@ comparison is not carried out.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -154,8 +154,8 @@ tensor product with the derived tensor product. -/
 def derivedTensorBraiding (A B : DerivedCategory X.Modules) :
     ((Stacks.Duality.derivedTensor X).obj A).obj B ≅
       ((Stacks.Duality.derivedTensor X).obj B).obj A :=
-  letI := Scheme.Modules.derivedMonoidal X
-  letI := Scheme.Modules.derivedSymmetric X
+  letI := AlgebraicGeometry.Scheme.Modules.derivedMonoidal X
+  letI := AlgebraicGeometry.Scheme.Modules.derivedSymmetric X
   let c := Stacks.SheafOfModules.DerivedMonoidal.monoidalTensorCanonicalIso X.sheaf
   ((c.app A).app B).symm ≪≫ (β_ A B) ≪≫ (c.app B).app A
 
@@ -181,17 +181,17 @@ variable {k : Type u} [Field k] (f : X ⟶ Spec (CommRingCat.of k))
 
 /-- `(- ⊗ E^∨)~` is `k`-linear on morphisms: `(- ⊗ E^∨)~ (a • g) = a • (- ⊗ E^∨)~ g`. -/
 theorem GT_map_smul (a : k) {A B : DerivedCategory X.Modules} (g : A ⟶ B) :
-    letI : Linear k X.Modules := Scheme.Modules.linearOverBase f
+    letI : Linear k X.Modules := AlgebraicGeometry.Scheme.Modules.linearOverBase f
     (GT E).map (a • g) = a • (GT E).map g :=
-  let : Linear k (Mod X) := Scheme.Modules.linearOverBase f
+  let : Linear k (Mod X) := AlgebraicGeometry.Scheme.Modules.linearOverBase f
   let : (twist X (dual E)).Linear k := twist_linear f (dual E)
   Functor.map_smul (twist X (dual E)).mapDerivedCategory a g
 
 /-- The derived adjunction `(- ⊗ E)~ ⊣ (- ⊗ E^∨)~` on Hom-spaces, `k`-linearly. -/
 def derivedTwistHomLinearEquiv (A B : DerivedCategory X.Modules) :
-    letI : Linear k X.Modules := Scheme.Modules.linearOverBase f
+    letI : Linear k X.Modules := AlgebraicGeometry.Scheme.Modules.linearOverBase f
     ((FT E).obj A ⟶ B) ≃ₗ[k] (A ⟶ (GT E).obj B) :=
-  letI : Linear k X.Modules := Scheme.Modules.linearOverBase f
+  letI : Linear k X.Modules := AlgebraicGeometry.Scheme.Modules.linearOverBase f
   { (adjT E).homEquiv A B with
     map_add' := fun g g' => by
       simp only [Equiv.toFun_as_coe, Adjunction.homEquiv_apply]
@@ -221,8 +221,8 @@ def dualityTwistLinearEquiv (i : ℤ) :
         (-i)) ≃ₗ[k]
       derivedCohomologyOverField f
         ((GT E).obj (dualizingComplexOverField f).obj) i :=
-  letI : Linear k X.Modules := Scheme.Modules.linearOverBase f
-  letI : Functor.Linear k (globalSectionsOver f) := globalSectionsOver_linear_linearOverBase f
+  letI : Linear k X.Modules := AlgebraicGeometry.Scheme.Modules.linearOverBase f
+  letI : Functor.Linear k (AlgebraicGeometry.globalSectionsOver f) := AlgebraicGeometry.globalSectionsOver_linear_linearOverBase f
   (ModuleCat.homLinearEquiv (S := k)
     (M := derivedCohomologyOverField f (singleQC E).obj (-i)) (N := ModuleCat.of k k)).symm ≪≫ₗ
     (extDualityLinearEquiv f (singleQC E) i).symm ≪≫ₗ
@@ -250,14 +250,14 @@ def dualityDerivedTensorLinearEquiv (i : ℤ) :
         ((DerivedCategory.singleFunctor X.Modules 0).obj (dual E))).obj
           (dualizingComplexOverField f).obj) i :=
   dualityTwistLinearEquiv E f i ≪≫ₗ
-    ((derivedGlobalSectionsOver f ⋙ DerivedCategory.homologyFunctor (ModuleCat.{u} k) i).mapIso
+    ((AlgebraicGeometry.derivedGlobalSectionsOver f ⋙ DerivedCategory.homologyFunctor (ModuleCat.{u} k) i).mapIso
       (GTIsoTensor E (dualizingComplexOverField f).obj)).toLinearEquiv
 
 /-- `H^i(X, M⟦1⟧) ≅ H^{1+i}(X, M)`. -/
 def derivedCohomologyShiftOneIso (M : DerivedCategory X.Modules) (i : ℤ) :
     derivedCohomologyOverField f (M⟦(1 : ℤ)⟧) i ≅ derivedCohomologyOverField f M (1 + i) :=
   (DerivedCategory.homologyFunctor (ModuleCat.{u} k) i).mapIso
-      (((derivedGlobalSectionsOver f).commShiftIso (1 : ℤ)).app M) ≪≫
+      (((AlgebraicGeometry.derivedGlobalSectionsOver f).commShiftIso (1 : ℤ)).app M) ≪≫
     (eqToIso (DerivedCategory.shift_homologyFunctor (ModuleCat.{u} k) i).symm).app _ ≪≫
     ((DerivedCategory.homologyFunctor (ModuleCat.{u} k) 0).shiftIso (1 : ℤ) i (1 + i) rfl).app _ ≪≫
     (eqToIso (DerivedCategory.shift_homologyFunctor (ModuleCat.{u} k) (1 + i))).app _
@@ -273,11 +273,11 @@ omit [QuasiCompact f] [QuasiSeparated f] in
 theorem derivedCohomologyShiftOneIso_naturality {M N : DerivedCategory X.Modules} (h : M ⟶ N)
     (i : ℤ) :
     (DerivedCategory.homologyFunctor (ModuleCat.{u} k) i).map
-        ((derivedGlobalSectionsOver f).map (h⟦(1 : ℤ)⟧')) ≫
+        ((AlgebraicGeometry.derivedGlobalSectionsOver f).map (h⟦(1 : ℤ)⟧')) ≫
         (derivedCohomologyShiftOneIso f N i).hom =
       (derivedCohomologyShiftOneIso f M i).hom ≫
         (DerivedCategory.homologyFunctor (ModuleCat.{u} k) (1 + i)).map
-          ((derivedGlobalSectionsOver f).map h) := by
+          ((AlgebraicGeometry.derivedGlobalSectionsOver f).map h) := by
   simp only [derivedCohomologyShiftOneIso, Iso.trans_hom, Functor.mapIso_hom, Iso.app_hom,
     ← Functor.map_comp_assoc, Functor.commShiftIso_hom_naturality]
   simp only [Functor.map_comp, Category.assoc]
@@ -286,7 +286,7 @@ theorem derivedCohomologyShiftOneIso_naturality {M N : DerivedCategory X.Modules
       (eqToIso (DerivedCategory.shift_homologyFunctor (ModuleCat.{u} k) i).symm).hom)
     ((DerivedCategory.homologyFunctor (ModuleCat.{u} k) 0).shiftIso (1 : ℤ) i (1 + i) rfl).hom
     (eqToIso (DerivedCategory.shift_homologyFunctor (ModuleCat.{u} k) (1 + i))).hom
-    ((derivedGlobalSectionsOver f).map h)
+    ((AlgebraicGeometry.derivedGlobalSectionsOver f).map h)
 
 /-- `(- ⊗ E^∨)~ (ω_X[1]) ≅ (E^∨ ⊗ ω_X)[0]⟦1⟧` on a Cohen--Macaulay curve. -/
 def GTDualizingIsoOfIsCohenMacaulay [IsProper f] (hcm : AlgebraicGeometry.IsCohenMacaulay X)
@@ -322,7 +322,7 @@ def dualityTensorDualizingSheafLinearEquiv [IsProper f]
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (R X)).obj (dual E)).obj
           (dualizingSheafOverField f))) (1 + i) :=
   dualityTwistLinearEquiv E f i ≪≫ₗ
-    ((derivedGlobalSectionsOver f ⋙ DerivedCategory.homologyFunctor (ModuleCat.{u} k) i).mapIso
+    ((AlgebraicGeometry.derivedGlobalSectionsOver f ⋙ DerivedCategory.homologyFunctor (ModuleCat.{u} k) i).mapIso
       (GTDualizingIsoOfIsCohenMacaulay E f hcm hequi hdim) ≪≫
       derivedCohomologyShiftOneIso f _ i).toLinearEquiv
 
@@ -375,7 +375,7 @@ def GTMap : GT E₂ ⟶ GT E₁ := NatTrans.mapDerivedCategory (twistMap (dualMa
 theorem adjT_unit_square :
     (adjT E₂).unit.app (unitObj X) ≫ (GTMap g).app ((FT E₂).obj (unitObj X)) =
       (adjT E₁).unit.app (unitObj X) ≫ (GT E₁).map ((FTMap g).app (unitObj X)) :=
-  NatTrans.mapDerivedCategory_unit_conjugate (twistAdjunction E₂) (twistAdjunction E₁)
+  CategoryTheory.NatTrans.mapDerivedCategory_unit_conjugate (twistAdjunction E₂) (twistAdjunction E₁)
     (twistMap g) (twistMap (dualMap g)) (fun A => twistAdjunction_unit_dualMap g A) _
 
 /-- The isomorphism `(𝒪_X ⊗ E)[0] ≅ E[0]` is natural in `E`: it intertwines `(- ⊗ g)~` at
@@ -392,7 +392,7 @@ theorem twistUnitIso_naturality :
     (((twist X E₁).mapDerivedCategorySingleFunctor 0).app (Stacks.Ample.unitModule X))
     (((twist X E₂).mapDerivedCategorySingleFunctor 0).app (Stacks.Ample.unitModule X))
     ((DerivedCategory.singleFunctor X.Modules 0).map ((twistMap g).app (𝟙_ (Mod X))))
-    (NatTrans.mapDerivedCategory_app_singleFunctor (twistMap g) (Stacks.Ample.unitModule X))
+    (CategoryTheory.NatTrans.mapDerivedCategory_app_singleFunctor (twistMap g) (Stacks.Ample.unitModule X))
     ((DerivedCategory.singleFunctor X.Modules 0).mapIso
       (MonoidalCategory.leftUnitor (C := Mod X) E₁))
     ((DerivedCategory.singleFunctor X.Modules 0).mapIso
@@ -414,18 +414,18 @@ variable {k : Type u} [Field k] (f : X ⟶ Spec (CommRingCat.of k)) [QuasiCompac
 theorem extDuality_symm_naturality (i : ℤ)
     (φ : Module.Dual k (derivedCohomologyOverField f
       ((DerivedCategory.singleFunctor X.Modules 0).obj E₂) (-i))) :
-    letI : Linear k X.Modules := Scheme.Modules.linearOverBase f
-    letI : Functor.Linear k (globalSectionsOver f) := globalSectionsOver_linear_linearOverBase f
+    letI : Linear k X.Modules := AlgebraicGeometry.Scheme.Modules.linearOverBase f
+    letI : Functor.Linear k (AlgebraicGeometry.globalSectionsOver f) := AlgebraicGeometry.globalSectionsOver_linear_linearOverBase f
     (extDualityLinearEquiv f (singleQC E₁) i).symm
         ((ModuleCat.homLinearEquiv (S := k)).symm (φ ∘ₗ
           ((DerivedCategory.homologyFunctor (ModuleCat.{u} k)
-          (-i)).map ((derivedGlobalSectionsOver f).map
+          (-i)).map ((AlgebraicGeometry.derivedGlobalSectionsOver f).map
             ((DerivedCategory.singleFunctor X.Modules 0).map g))).hom)) =
       (DerivedCategory.singleFunctor X.Modules 0).map g ≫
         (extDualityLinearEquiv f (singleQC E₂) i).symm
           ((ModuleCat.homLinearEquiv (S := k)).symm φ) := by
-  let : Linear k X.Modules := Scheme.Modules.linearOverBase f
-  let : Functor.Linear k (globalSectionsOver f) := globalSectionsOver_linear_linearOverBase f
+  let : Linear k X.Modules := AlgebraicGeometry.Scheme.Modules.linearOverBase f
+  let : Functor.Linear k (AlgebraicGeometry.globalSectionsOver f) := AlgebraicGeometry.globalSectionsOver_linear_linearOverBase f
   apply (extDualityLinearEquiv f (singleQC E₁) i).injective
   rw [LinearEquiv.apply_symm_apply]
   refine Eq.trans ?_ (extDualityAddEquiv_naturality f (singleQC E₁) (singleQC E₂) i
@@ -441,14 +441,14 @@ theorem dualityTwistLinearEquiv_apply (E : Mod X)
     [hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] (i : ℤ)
     (φ : Module.Dual k (derivedCohomologyOverField f
       ((DerivedCategory.singleFunctor X.Modules 0).obj E) (-i))) :
-    letI : Linear k X.Modules := Scheme.Modules.linearOverBase f
-    letI : Functor.Linear k (globalSectionsOver f) := globalSectionsOver_linear_linearOverBase f
+    letI : Linear k X.Modules := AlgebraicGeometry.Scheme.Modules.linearOverBase f
+    letI : Functor.Linear k (AlgebraicGeometry.globalSectionsOver f) := AlgebraicGeometry.globalSectionsOver_linear_linearOverBase f
     dualityTwistLinearEquiv E f i φ = (derivedCohomologyShiftIso f _ i).hom.hom
       (UnitCorepresentation.unitHomLinearEquiv f _ ((adjT E).homEquiv _ _
         ((twistUnitIso E).hom ≫ (extDualityLinearEquiv f (singleQC E) i).symm
           ((ModuleCat.homLinearEquiv (S := k)).symm φ)) ≫ (GTCommShiftIso E i _).hom)) := by
-  let : Linear k X.Modules := Scheme.Modules.linearOverBase f
-  let : Functor.Linear k (globalSectionsOver f) := globalSectionsOver_linear_linearOverBase f
+  let : Linear k X.Modules := AlgebraicGeometry.Scheme.Modules.linearOverBase f
+  let : Functor.Linear k (AlgebraicGeometry.globalSectionsOver f) := AlgebraicGeometry.globalSectionsOver_linear_linearOverBase f
   change (derivedCohomologyShiftIso f _ i).hom.hom (UnitCorepresentation.unitHomLinearEquiv f _
     (((Iso.refl _).inv ≫ (adjT E).homEquiv _ _ (((twistUnitIso E).symm.inv ≫
       (extDualityLinearEquiv f (singleQC E) i).symm ((ModuleCat.homLinearEquiv (S := k)).symm φ)) ≫
@@ -462,15 +462,15 @@ theorem dualityTwistLinearEquiv_naturality (i : ℤ)
     (φ : Module.Dual k (derivedCohomologyOverField f
       ((DerivedCategory.singleFunctor X.Modules 0).obj E₂) (-i))) :
     dualityTwistLinearEquiv E₁ f i (φ ∘ₗ ((DerivedCategory.homologyFunctor (ModuleCat.{u} k)
-          (-i)).map ((derivedGlobalSectionsOver f).map
+          (-i)).map ((AlgebraicGeometry.derivedGlobalSectionsOver f).map
             ((DerivedCategory.singleFunctor X.Modules 0).map g))).hom) =
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} k) i).map
-        ((derivedGlobalSectionsOver f).map ((GTMap g).app (dualizingComplexOverField f).obj))).hom
+        ((AlgebraicGeometry.derivedGlobalSectionsOver f).map ((GTMap g).app (dualizingComplexOverField f).obj))).hom
         (dualityTwistLinearEquiv E₂ f i φ) := by
-  let : Linear k X.Modules := Scheme.Modules.linearOverBase f
-  let : Functor.Linear k (globalSectionsOver f) := globalSectionsOver_linear_linearOverBase f
+  let : Linear k X.Modules := AlgebraicGeometry.Scheme.Modules.linearOverBase f
+  let : Functor.Linear k (AlgebraicGeometry.globalSectionsOver f) := AlgebraicGeometry.globalSectionsOver_linear_linearOverBase f
   have a₁ := dualityTwistLinearEquiv_apply f E₁ i (φ ∘ₗ ((DerivedCategory.homologyFunctor
-    (ModuleCat.{u} k) (-i)).map ((derivedGlobalSectionsOver f).map
+    (ModuleCat.{u} k) (-i)).map ((AlgebraicGeometry.derivedGlobalSectionsOver f).map
       ((DerivedCategory.singleFunctor X.Modules 0).map g))).hom)
   have a₂ := dualityTwistLinearEquiv_apply f E₂ i φ
   have hS := extDuality_symm_naturality g f i φ
@@ -530,7 +530,7 @@ theorem GTDualizingIso_naturality [IsProper f] (hcm : AlgebraicGeometry.IsCohenM
             (dualMap g)).app (dualizingSheafOverField f)))⟦(1 : ℤ)⟧' := by
   have hbr := congrArg (fun τ => NatTrans.app τ (dualizingSheafOverField f))
     ((Stacks.SheafOfModules.Tensor.sheafTensorBraiding (R X)).inv.naturality (dualMap g))
-  have hG3 := NatTrans.mapDerivedCategory_app_singleFunctor (twistMap (dualMap g))
+  have hG3 := CategoryTheory.NatTrans.mapDerivedCategory_app_singleFunctor (twistMap (dualMap g))
     (dualizingSheafOverField f)
   refine three_squares _ _ _ _
     ((GTMap g).naturality (dualizingSheafShiftOneIsoOfIsCohenMacaulay f hcm hequi hdim).inv).symm
@@ -552,16 +552,16 @@ theorem dualityTensorDualizingSheafLinearEquiv_naturality [IsProper f]
       ((DerivedCategory.singleFunctor X.Modules 0).obj E₂) (-i))) :
     dualityTensorDualizingSheafLinearEquiv E₁ f hcm hequi hdim i
         (φ ∘ₗ ((DerivedCategory.homologyFunctor (ModuleCat.{u} k) (-i)).map
-          ((derivedGlobalSectionsOver f).map
+          ((AlgebraicGeometry.derivedGlobalSectionsOver f).map
             ((DerivedCategory.singleFunctor X.Modules 0).map g))).hom) =
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} k) (1 + i)).map
-        ((derivedGlobalSectionsOver f).map ((DerivedCategory.singleFunctor X.Modules 0).map
+        ((AlgebraicGeometry.derivedGlobalSectionsOver f).map ((DerivedCategory.singleFunctor X.Modules 0).map
           (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (R X)).map
             (dualMap g)).app (dualizingSheafOverField f))))).hom
         (dualityTensorDualizingSheafLinearEquiv E₂ f hcm hequi hdim i φ) := by
   have hc := dualityTwistLinearEquiv_naturality g f i φ
   have hD := GTDualizingIso_naturality g f hcm hequi hdim
-  let F := derivedGlobalSectionsOver f ⋙ DerivedCategory.homologyFunctor (ModuleCat.{u} k) i
+  let F := AlgebraicGeometry.derivedGlobalSectionsOver f ⋙ DerivedCategory.homologyFunctor (ModuleCat.{u} k) i
   have hmor := Stacks.DerivedTensor.RingedSite.paste_squares
     (F.map ((GTMap g).app (dualizingComplexOverField f).obj))
     (F.map (GTDualizingIsoOfIsCohenMacaulay E₁ f hcm hequi hdim).hom)

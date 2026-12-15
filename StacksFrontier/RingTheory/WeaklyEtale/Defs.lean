@@ -41,6 +41,7 @@ to a different chapter cluster, so the overlay is deliberately untagged.
 * [Olivier, *Anneaux absolument plats universels et épimorphismes à buts réduits*][Olivier-AF]
 -/
 
+namespace Stacks
 open CategoryTheory CategoryTheory.MonoidalCategory
 
 universe u
@@ -68,3 +69,4 @@ def HasWeakDimensionLE {A : Type u} [CommRing A]
     (d : ℕ) : Prop :=
   ∀ M : ModuleCat.{u} A,
     HasTorDimensionLE derivedTensor comparison isLeftDerived M d
+end Stacks

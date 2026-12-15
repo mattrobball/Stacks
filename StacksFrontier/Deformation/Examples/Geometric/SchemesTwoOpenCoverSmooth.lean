@@ -118,9 +118,10 @@ linearity is needed.
 * [Stacks Project, Tag 06HM](https://stacks.math.columbia.edu/tag/06HM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Examples
 
@@ -478,3 +479,4 @@ end
 end Deformation.Examples
 
 end
+end Stacks

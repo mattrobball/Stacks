@@ -54,18 +54,20 @@ comorphism of `δ` is `θ` by
 * [Stacks Project, Tag 0618](https://stacks.math.columbia.edu/tag/0618)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.Space
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {Bas : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS Bas)
   (U₀ : ClosedSubspaces C S hS G.objects.obj)
   (hU₀ : IsFirstOrderThickening C S hS G.objects U₀.val)
@@ -76,7 +78,7 @@ stated over an affine chart `V` of `R` carrying an affine chart diagram over the
 than over an index of the base change of the source. -/
 theorem isChartLift_infinitesimalSectionLiftChartSiteHom (δ : InfinitesimalSections G U₀)
     (θ : InfinitesimalSectionsHom G U₀) (V : Space.SmallEtale C S hS G.arrows.obj)
-    [IsAffine ((BigFppfOver.toScheme C S hS).obj
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
       ((Space.SmallEtale.toOver C S hS G.arrows.obj).obj V))]
     (j : StructuredArrow (op (chartBaseChange C S hS δ.val.val V))
       (comparisonFunctor C S hS G.objects).op)
@@ -96,13 +98,13 @@ theorem isChartLift_infinitesimalSectionLiftChartSiteHom (δ : InfinitesimalSect
       (subspaceInclusion C S hS G.objects U₀ ≫ identityArrow G).hom j.right.unop
       (yoneda.map ψ ≫ V.obj.hom) := by
   obtain ⟨-, V', q, hq, hV'aff⟩ := hV
-  have : IsAffine ((BigFppfOver.toScheme C S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
     ((Space.SmallEtale.toOver C S hS G.objects.obj).obj V')) := hV'aff
   let i := indexOfChartDiagram C S hS G.source (⟨V, V', q, hq.symm⟩ :
     ChartDiagram C S hS G.arrows.obj G.objects.obj G.source.hom)
-  have : IsAffine ((BigFppfOver.toScheme C S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
       ((Space.SmallEtale.toOver C S hS G.arrows.obj).obj i.right.unop)) :=
-    (inferInstance : IsAffine ((BigFppfOver.toScheme C S hS).obj
+    (inferInstance : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
       ((Space.SmallEtale.toOver C S hS G.arrows.obj).obj V)))
   exact ⟨comp_source_eq_of_infinitesimalSectionLiftChartSiteHom G U₀ hU₀ δ θ V' i j ψ hψ,
     fun Ww k t hkt ↦
@@ -128,7 +130,7 @@ theorem exists_infinitesimalSection_eq_chartSiteHom (δ : InfinitesimalSections 
     (θ : InfinitesimalSectionsHom G U₀) :
     ∃ ε : InfinitesimalSections G U₀,
       ∀ (V : Space.SmallEtale C S hS G.arrows.obj)
-        [IsAffine ((BigFppfOver.toScheme C S hS).obj
+        [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
           ((Space.SmallEtale.toOver C S hS G.arrows.obj).obj V))]
         (j : StructuredArrow (op (chartBaseChange C S hS δ.val.val V))
           (comparisonFunctor C S hS G.objects).op)
@@ -163,3 +165,4 @@ theorem exists_infinitesimalSection_eq_chartSiteHom (δ : InfinitesimalSections 
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

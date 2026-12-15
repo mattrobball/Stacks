@@ -46,7 +46,7 @@ generators `x, y` by `Fin 2`.
 
 namespace Stacks.ProjectiveBundle.Noninjective
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 variable (R : Type*) [CommRing R]
 
@@ -142,13 +142,13 @@ private lemma isHomogeneous_of_mem_relationSet {x : polyRing R} (hx : x ∈ rela
 
 private lemma coeffA_mul {x : polyRing R} (hx : x.IsHomogeneous 2) (a : polyRing R) :
     coeffA R (a * x) = a.coeff 0 * coeffA R x := by
-  simp only [coeffA, hx.coeff_mul_of_degree_eq a (degree_degTwo 0 2),
-    hx.coeff_mul_of_degree_eq a (degree_degTwo 1 4), mul_add]
+  simp only [coeffA, (MvPolynomial.IsHomogeneous.coeff_mul_of_degree_eq hx a (degree_degTwo 0 2)),
+    (MvPolynomial.IsHomogeneous.coeff_mul_of_degree_eq hx a (degree_degTwo 1 4)), mul_add]
 
 private lemma coeffB_mul {x : polyRing R} (hx : x.IsHomogeneous 2) (a : polyRing R) :
     coeffB R (a * x) = a.coeff 0 * coeffB R x := by
-  simp only [coeffB, hx.coeff_mul_of_degree_eq a (degree_degTwo 1 2),
-    hx.coeff_mul_of_degree_eq a (degree_degTwo 0 3), mul_sub]
+  simp only [coeffB, (MvPolynomial.IsHomogeneous.coeff_mul_of_degree_eq hx a (degree_degTwo 1 2)),
+    (MvPolynomial.IsHomogeneous.coeff_mul_of_degree_eq hx a (degree_degTwo 0 3)), mul_sub]
 
 private lemma coeffA_eq_zero_of_mem_relationSet {x : polyRing R} (hx : x ∈ relationSet R) :
     coeffA R x = 0 := by

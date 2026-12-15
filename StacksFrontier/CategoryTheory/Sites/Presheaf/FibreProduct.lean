@@ -31,6 +31,7 @@ statement about this presheaf and not about `CategoryTheory.Limits.pullback`.
 * `CategoryTheory.Presheaf.isPullback_fibreProduct`: the two projections form a cartesian square.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -112,3 +113,4 @@ noncomputable def fibreProductIsoPullback : fibreProduct mF mG ≅ pullback mF m
 end CategoryTheory.Presheaf
 
 end
+end Stacks

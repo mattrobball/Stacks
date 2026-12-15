@@ -190,7 +190,7 @@ is, at `I`, the sheafification unit of the degree-`q` cohomology presheaf of der
 and derived sections of the K-injective `I` are its sections. -/
 theorem isIso_toSheafify_app_of_acyclic_cover
     (I : CochainComplex (SheafOfModules.{w} O) ℤ) (hI : I.IsKInjective)
-    (B : ObjectProperty C) (hB : J.HasEnoughObjects B)
+    (B : ObjectProperty C) (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J B))
     (hvan : ∀ V : C, B V → ∀ p : ℕ, 0 < p → ∀ m : ℤ,
       IsZero (((SheafOfModules.evaluation O (.op V)).rightDerived p).obj (I.homology m)))
     {U : C} (hU : B U) (q : ℤ) :
@@ -213,7 +213,7 @@ theorem isIso_toSheafify_app_of_acyclic_cover
   let F' := ((SheafOfModules.forget O).mapHomologicalComplex (ComplexShape.up ℤ)).obj I
   have hunit : IsIso (((homotopySectionsPresheaf O).totalRightDerivedUnit DerivedCategory.Qh
       (HomotopyCategory.quasiIso _ _)).app ((HomotopyCategory.quotient _ _).obj I)) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       (homotopySectionsPresheaf O) hA).2 (D := DerivedCategory (SheafOfModules.{w} O))
       DerivedCategory.Qh _ _ I hI
   let e₁ : P' ≅ F'.homology q :=
@@ -245,7 +245,7 @@ the module of sections of its cohomology sheaf**: the comparison `H^q(I(U)) ⟶ 
 isomorphism. -/
 theorem isIso_homologyComparison_app_of_acyclic_cover
     (I : CochainComplex (SheafOfModules.{w} O) ℤ) (hI : I.IsKInjective)
-    (B : ObjectProperty C) (hB : J.HasEnoughObjects B)
+    (B : ObjectProperty C) (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J B))
     (hvan : ∀ V : C, B V → ∀ p : ℕ, 0 < p → ∀ m : ℤ,
       IsZero (((SheafOfModules.evaluation O (.op V)).rightDerived p).obj (I.homology m)))
     {U : C} (hU : B U) (q : ℤ) :
@@ -259,7 +259,7 @@ K-injective complex `I` whose cohomology sheaves have no higher cohomology over 
 the class. -/
 theorem exact_and_epi_sections_of_acyclic_cover
     (I : CochainComplex (SheafOfModules.{w} O) ℤ) (hI : I.IsKInjective)
-    (B : ObjectProperty C) (hB : J.HasEnoughObjects B)
+    (B : ObjectProperty C) (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J B))
     (hvan : ∀ V : C, B V → ∀ p : ℕ, 0 < p → ∀ m : ℤ,
       IsZero (((SheafOfModules.evaluation O (.op V)).rightDerived p).obj (I.homology m)))
     {U : C} (hU : B U) (q : ℤ) :

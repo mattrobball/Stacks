@@ -130,13 +130,13 @@ subscheme. Then `H^q_étale(X, ℱ)` is a finite `Λ`-module if and only if
 `module_finite_cohomology_iff_extensionByZero`. -/
 @[stacks 0GJE]
 theorem module_finite_cohomology_iff_extensionByZero_of_dense
-    (B : BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
     {k : Type u} [Field k] [IsAlgClosed k]
     (X : B.Scheme) (p : X.obj ⟶ Spec (CommRingCat.of k))
     [IsSeparated p] [LocallyOfFiniteType p] [QuasiCompact p]
     (hdim : topologicalKrullDim X.obj ≤ 1)
     (ℱ : Sheaf X.obj.smallEtaleTopology (ModuleCat.{max (u + 1) r} Λ))
-    (hℱ : IsConstructibleEtaleSiteModuleSheaf B X Λ ℱ)
+    (hℱ : AlgebraicGeometry.IsConstructibleEtaleSiteModuleSheaf B X Λ ℱ)
     {X' : Scheme.{u}} (j : X' ⟶ X.obj) [IsOpenImmersion j]
     (hdense : Dense (Set.range j.base)) (q : ℕ) :
     Module.Finite Λ ((moduleEtaleCohomology.{u, r, r} Λ X.obj q).obj ℱ) ↔

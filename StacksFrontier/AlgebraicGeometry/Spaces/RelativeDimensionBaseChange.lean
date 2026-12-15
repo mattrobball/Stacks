@@ -29,15 +29,17 @@ the image of `x'`.
 * [Stacks Project, Tag 04NS](https://stacks.math.columbia.edu/tag/04NS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The relative dimension along a relatively étale morphism into the source -/
 
@@ -46,7 +48,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 relative dimension of `f` at the image of `x`. -/
 theorem hasRelativeDimensionAt_comp_iff (d : ℕ∞)
     {E F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g : E ⟶ F) (f : F ⟶ G)
-    (hg : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hg : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g)
     (hE : IsAlgebraicSpace B S hS E) (hG : IsAlgebraicSpace B S hS G)
     (x : points B S hS E) :
@@ -175,17 +177,17 @@ theorem hasRelativeDimensionAt_iff_of_isPullback' (d : ℕ∞)
   classical
   have hEtaleMul := isMultiplicative_presheaf_etale B S hS
   have hEtaleComp : MorphismProperty.IsStableUnderComposition
-      ((MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      ((MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf) := hEtaleMul.toIsStableUnderComposition
   have hSurjComp : MorphismProperty.IsStableUnderComposition
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsMultiplicative.toIsStableUnderComposition
   have hSurjInv : MorphismProperty.IsStableUnderComposition
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) :=
     MorphismProperty.IsStableUnderComposition.inverseImage (BigFppfOver.toScheme B S hS)
   have hSurjPre : MorphismProperty.IsStableUnderComposition
-      ((MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      ((MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf) := inferInstance
   have hpres := preservesLimitsOfShape_walkingCospan_toScheme B S hS
   obtain ⟨V, bV, hbVs, hbVe⟩ := hY.exists_atlas
@@ -209,10 +211,10 @@ theorem hasRelativeDimensionAt_iff_of_isPullback' (d : ℕ∞)
     rw [hmapφ]
     exact hbVe.rep.isPullback (dZ ≫ g)
   set bV' : yoneda.obj V' ⟶ Z := yoneda.map δ ≫ dZ with hbV'def
-  have hδe : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hδe : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map δ) :=
     presheaf_of_isPullback B S hS sqV' hbVe
-  have hbV'e : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hbV'e : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf bV' :=
     MorphismProperty.comp_mem _ _ _ hδe hdZe
   set U' : BigFppfOver B S hS := Limits.pullback φ h with hU'def
@@ -251,7 +253,7 @@ theorem hasRelativeDimensionAt_iff_of_isPullback' (d : ℕ∞)
   have hleft : pointsMap B S hS (yoneda.obj U') a''
       ((pointsEquivScheme B S hS U').symm u') = x' := by
     rwa [hback]
-  have hft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map h) :=
+  have hft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map h) :=
     hf U V aU bV h haUe hbVe hcommU.symm
   have hdim := topologicalKrullDimAt_fiber_eq_of_isPullback
     (sqSite.map (BigFppfOver.toScheme B S hS)).flip u'
@@ -264,3 +266,4 @@ theorem hasRelativeDimensionAt_iff_of_isPullback' (d : ℕ∞)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

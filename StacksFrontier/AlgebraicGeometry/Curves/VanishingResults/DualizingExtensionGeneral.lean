@@ -102,9 +102,10 @@ Noetherian over the spectrum of a field, and it is quasi-compact, so `X` is a No
 * [Stacks Project, Tag 03FD](https://stacks.math.columbia.edu/tag/03FD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.ModuleComparison
   (isZero_rightDerivedSections_iff_isZero_cohomologyPresheaf)
 open Stacks.Cohomology.TerminalCohomology (subsingleton_H_iff_subsingleton_H'_top)
@@ -113,6 +114,7 @@ open Stacks.CohomologyVanishing (subsingleton_sheafCohomology_of_noetherianSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Grothendieck vanishing above the dimension -/
 
@@ -127,13 +129,13 @@ three comparisons listed in the module documentation read that vanishing in the
 `AlgebraicGeometry.cohomologyOverField` spelling. A proper `f` is in particular quasi-compact and
 locally of finite type. -/
 public theorem isZero_cohomologyOverField_of_topologicalKrullDim_le' (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [QuasiCompact f] [LocallyOfFiniteType f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.LocallyOfFiniteType f]
     (F : X.Modules) {d i : ℕ}
     (hdim : topologicalKrullDim X ≤ (d : WithBot ℕ∞)) (hi : d < i) :
     IsZero (cohomologyOverField k f F i) := by
-  have hln : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have hcs : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have hnoeth : IsNoetherian X := { }
+  have hln : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have hcs : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have hnoeth : AlgebraicGeometry.IsNoetherian X := { }
   refine (isZero_cohomologyOverField_iff_isZero_hgroup k f F i).mpr ?_
   refine (isZero_rightDerivedSections_iff_isZero_cohomologyPresheaf
     (J := Opens.grothendieckTopology (X : Type u)) (R := X.ringCatSheaf)
@@ -166,3 +168,4 @@ end CohenMacaulayCurveSituation
 end AlgebraicGeometry
 
 end
+end Stacks

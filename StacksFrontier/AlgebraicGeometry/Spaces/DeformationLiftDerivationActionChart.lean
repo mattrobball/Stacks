@@ -42,19 +42,21 @@ is induced by a morphism of algebraic spaces, and as a consequence the existence
 * [Stacks Project, Tag 061D](https://stacks.math.columbia.edu/tag/061D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 
 section ChartLiftBypass
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X W Bas : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
 
 /-- **Both clauses of the lifting condition hold for the morphism of charts attached to a
@@ -74,7 +76,7 @@ theorem isChartLift_thickeningLiftChartHom (hZ : IsThickening B S hS X Z.val) (c
       structureSharp B S hS (subspaceInclusion B S hS X Z ≫ c))
     (p : X ⟶ Bas) (hp : c.hom ≫ r.hom = p.hom) (az : Z.val.toFunctor ⟶ W.obj)
     (haz : Z.val.ι ≫ c.hom = az) (V : SmallEtale B S hS W.obj)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))]
     (j : StructuredArrow (op (chartBaseChange B S hS c V)) (comparisonFunctor B S hS X).op)
     (ψ : (SmallEtale.toOver B S hS X.obj).obj j.right.unop ⟶
       (SmallEtale.toOver B S hS W.obj).obj V)
@@ -83,12 +85,12 @@ theorem isChartLift_thickeningLiftChartHom (hZ : IsThickening B S hS X Z.val) (c
       thickeningLiftChartHom B S hS Z hZ c a V j) :
     IsChartLift B S hS p r az j.right.unop (yoneda.map ψ ≫ V.obj.hom) := by
   obtain ⟨V', qq, hqq, hV'aff⟩ := hV.2
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((SmallEtale.toOver B S hS Bas.obj).obj V')) := hV'aff
   let D : ChartDiagram B S hS W.obj Bas.obj r.hom := ⟨V, V', qq, hqq.symm⟩
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS W.obj).obj (indexOfChartDiagram B S hS r D).right.unop)) :=
-    (inferInstance : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (inferInstance : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS W.obj).obj V)))
   refine ⟨?_, fun Ww k t hkt ↦ ?_⟩
   · refine (yoneda_map_comp_chart_hom_comp_eq B S hS Z hZ c a r V'
@@ -119,7 +121,7 @@ theorem exists_hom_of_thickeningLiftSolution (hZ : IsThickening B S hS X Z.val) 
     (haz : Z.val.ι ≫ c.hom = az) :
     ∃ ε : X.obj ⟶ W.obj, ε ≫ r.hom = p.hom ∧ Z.val.ι ≫ ε = az ∧
       ∀ (V : SmallEtale B S hS W.obj)
-        [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))]
+        [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))]
         (j : StructuredArrow (op (chartBaseChange B S hS c V)) (comparisonFunctor B S hS X).op)
         (ψ : (SmallEtale.toOver B S hS X.obj).obj j.right.unop ⟶
           (SmallEtale.toOver B S hS W.obj).obj V),
@@ -478,3 +480,4 @@ end ChartLiftBypass
 end AlgebraicGeometry.Space
 
 end
+end Stacks

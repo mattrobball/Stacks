@@ -66,15 +66,17 @@ among its fields, holds for this instance:
 * [Stacks Project, Tag 04KG](https://stacks.math.columbia.edu/tag/04KG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Two transports of the étale local ring along the same equality of geometric points, one of
@@ -111,8 +113,9 @@ theorem comp_etaleLocalRingMap_apply_of_eq {H K : (BigFppfOver B S hS)ᵒᵖ ⥤
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
@@ -152,7 +155,7 @@ theorem identityArrow_comp_groupoidInverse (G : GroupoidInAlgebraicSpaces C S hS
 /-- The section `R ⟶ R ×_{s, U, t} R` of the first projection sending an arrow `a` to the
 composable pair `(a, i(a))`. -/
 def inverseArrowSection (G : GroupoidInAlgebraicSpaces C S hS B) :
-    G.arrows.obj ⟶ pullback G.source.hom G.target.hom :=
+    G.arrows.obj ⟶ Limits.pullback G.source.hom G.target.hom :=
   pullback.lift (𝟙 G.arrows.obj) (𝟙 G.arrows.obj ≫ groupoidInverse G) (by
     rw [Category.id_comp, Category.id_comp, groupoidInverse_target])
 
@@ -213,7 +216,7 @@ def inverseStalk :
 
 /-- The retraction `C ⟶ B` of étale local rings carried by the section `a ↦ (a, i(a))`. -/
 def identityPairInverse :
-    Space.etaleLocalRing C S hS (pullback G.source.hom G.target.hom)
+    Space.etaleLocalRing C S hS (Limits.pullback G.source.hom G.target.hom)
         (identityPairPoint G z) →+*
       Space.etaleLocalRing C S hS G.arrows.obj (identityArrowPoint G z) :=
   (Space.etaleLocalRingMap G.arrows.property (inverseArrowSection G)
@@ -279,7 +282,7 @@ def geometricStalkLocalGroupoidAlgebra :
     Stacks.Groupoids.LocalGroupoidAlgebra
       (Space.etaleLocalRing C S hS G.objects.obj z)
       (Space.etaleLocalRing C S hS G.arrows.obj (identityArrowPoint G z))
-      (Space.etaleLocalRing C S hS (pullback G.source.hom G.target.hom)
+      (Space.etaleLocalRing C S hS (Limits.pullback G.source.hom G.target.hom)
         (identityPairPoint G z)) where
   source := sourceStalk G z
   target := targetStalk G z
@@ -310,3 +313,4 @@ end
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

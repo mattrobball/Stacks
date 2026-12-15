@@ -34,7 +34,7 @@ are defined there.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius CategoryTheory.FilteredDerived
+open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u
 
@@ -42,7 +42,7 @@ namespace CategoryTheory.Functor
 
 /-- **Right derived functors preserve zero objects**: the zero complex consists of injectives, so
 the derived functor is computed on it by applying the functor termwise. -/
-theorem isZero_rightDerivedFunctorPlus_obj {C D : Type*} [Category* C] [Category* D] [Abelian C]
+theorem _root_.Stacks.CategoryTheory.Functor.isZero_rightDerivedFunctorPlus_obj {C D : Type*} [Category* C] [Category* D] [Abelian C]
     [Abelian D] [HasDerivedCategory C] [HasDerivedCategory D] (F : C ⥤ D) [F.Additive]
     [EnoughInjectives C] {X : DerivedCategory.Plus C} (hX : IsZero X) :
     IsZero (F.rightDerivedFunctorPlus.obj X) := by
@@ -77,7 +77,7 @@ attribute [local instance] HasDerivedCategory.standard
 variable {Λ : Type} [Ring Λ] [Finite Λ] {k : Type u} [Field k] [Fintype k] {kbar : Type u}
   [Field kbar] [Algebra k kbar] {p q : ℕ} [Fact p.Prime] [CharP k p]
   {hcard : Fintype.card k = p ^ q} {X : Scheme.{u}} {f : X ⟶ Spec (.of k)}
-  {J : CompactificationOf (Over.mk f)}
+  {J : AlgebraicGeometry.CompactificationOf (Over.mk f)}
 
 omit [Finite Λ] [Fintype k] in
 /-- **`RΓ_c` of an acyclic complex vanishes.** -/
@@ -98,12 +98,12 @@ theorem isZero_compactSupportFrobeniusCohomology_of_acyclic
       ((etaleModuleExtensionByZero.{u, 0} Λ J.immersion).mapCochainComplexPlus.obj K)
   have hQM : IsZero (DerivedCategory.Plus.Q.obj M) :=
     IsZero.of_full_of_faithful_of_isZero DerivedCategory.Plus.ι _
-      (Stacks.Injectives.isZero_Q_obj_of_acyclic M.obj ((hK.map _).map _))
+      (Stacks.Injectives.isZero_Q_obj_of_acyclic M.obj ((HomologicalComplex.Acyclic.map (hM := ((HomologicalComplex.Acyclic.map (hM := hK) _))) _)))
   have := etaleModules_enoughInjectives.{u, 0} Λ
-    (pullback (Over.mk J.toBase).hom (specAlgebraMap k kbar))
+    (Limits.pullback (Over.mk J.toBase).hom (specAlgebraMap k kbar))
   have := etaleModules_enoughInjectives.{u, 0} Λ (Spec (.of kbar))
-  exact Functor.map_isZero _ (Functor.isZero_rightDerivedFunctorPlus_obj _
-    (Functor.isZero_rightDerivedFunctorPlus_obj _ hQM))
+  exact Functor.map_isZero _ (CategoryTheory.Functor.isZero_rightDerivedFunctorPlus_obj _
+    (CategoryTheory.Functor.isZero_rightDerivedFunctorPlus_obj _ hQM))
 
 omit [Finite Λ] in
 /-- **The trace vanishes on `RΓ_c` of an acyclic complex.** -/
@@ -137,7 +137,7 @@ theorem isPerfect_compactSupportFrobeniusCohomology_triangle :
         (compactSupportFrobeniusCohomology.{u, 0} Λ f J kbar ⟨S.X₁, h₁⟩))) := by
   have := etaleModules_enoughInjectives.{u, 0} Λ (fieldBaseChange (Over.mk J.toBase) kbar)
   have := etaleModules_enoughInjectives.{u, 0} Λ
-    (pullback (Over.mk J.toBase).hom (specAlgebraMap k kbar))
+    (Limits.pullback (Over.mk J.toBase).hom (specAlgebraMap k kbar))
   have := etaleModules_enoughInjectives.{u, 0} Λ (Spec (.of kbar))
   have hS' := compactSupportShortComplex_shortExact.{u, 0} Λ f J kbar hS
   have hplus (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X)) :=
@@ -147,11 +147,11 @@ theorem isPerfect_compactSupportFrobeniusCohomology_triangle :
   have h₁' := hplus ⟨S.X₁, h₁⟩
   have h₂' := hplus ⟨S.X₂, h₂⟩
   have h₃' := hplus ⟨S.X₃, h₃⟩
-  obtain ⟨Rs⟩ := Functor.TwistResolution.nonempty
+  obtain ⟨Rs⟩ := CategoryTheory.Functor.TwistResolution.nonempty
     (etaleModuleDirectImage.{u, 0} Λ
       (geometricFrobeniusBaseChange (Over.mk J.toBase) kbar p q hcard))
     hS' h₁' h₃' (compactSupportShortComplexTwist.{u, 0} Λ f J kbar p q hcard S)
-  have hT := Functor.twistTriangle_distinguished.{0, u + 1}
+  have hT := CategoryTheory.Functor.twistTriangle_distinguished.{0, u + 1}
     (etaleModuleDirectImage.{u, 0} Λ (pullback.snd (Over.mk J.toBase).hom (specAlgebraMap k kbar)))
     (etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar))) h₁' h₂' h₃' Rs
   have h := StacksDraft.Perfect.isPerfect_of_distinguished _ hT

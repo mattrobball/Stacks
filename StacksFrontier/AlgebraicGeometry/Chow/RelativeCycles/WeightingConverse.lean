@@ -69,7 +69,7 @@ theorem relativeCycleWeight_eq_of_apply_eq {X S : Scheme.{u}} (f : X ⟶ S)
 whose weighting is an integer multiple of a weighting is a relative `0`-cycle. -/
 theorem isRelativeCycle_of_relativeCycleWeight_eq_nsmul {X S : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] [LocallyQuasiFinite f] [IsLocallyNoetherian S] [CompactSpace X]
-    (w : X → ℤ) (hw : IsWeighting f w) (n : ℕ) (α : FamilyOfCycles f 0)
+    (w : X → ℤ) (hw : AlgebraicGeometry.IsWeighting f w) (n : ℕ) (α : FamilyOfCycles f 0)
     (hα : ∀ x : X, relativeCycleWeight f α x = (n : ℤ) * w x)
     (hbc : ∀ (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
       (c : Spec (.of R) ⟶ S),
@@ -78,17 +78,17 @@ theorem isRelativeCycle_of_relativeCycleWeight_eq_nsmul {X S : Scheme.{u}} (f : 
     (hdvr : ∀ (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
       (c : Spec (.of R) ⟶ S) (γ : FamilyOfCycles (pullback.snd f c) 0),
       IsRelativeCycle (pullback.snd f c) 0 γ →
-      IsWeighting (pullback.snd f c) (relativeCycleWeight (pullback.snd f c) γ)) :
+      AlgebraicGeometry.IsWeighting (pullback.snd f c) (relativeCycleWeight (pullback.snd f c) γ)) :
     IsRelativeCycle f 0 α := by
   intro R _ _ _ c
-  have : CompactSpace ↥(pullback f c) :=
+  have : CompactSpace ↥(Limits.pullback f c) :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.snd f c)
   set f' := pullback.snd f c with hf'
   set p := pullback.fst f c with hp
   set α' := baseChangeFamily f c 0 α with hα'def
   -- `w ∘ p` is a weighting of the base change, and `w_{α'} = n · (w ∘ p)`.
-  have hw' : IsWeighting f' (w ∘ p) := hw.comp_of_isPullback (IsPullback.of_hasPullback f c)
-  have hα' : ∀ z : ↥(pullback f c), relativeCycleWeight f' α' z = (n : ℤ) * (w ∘ p) z := by
+  have hw' : AlgebraicGeometry.IsWeighting f' (w ∘ p) := hw.comp_of_isPullback (IsPullback.of_hasPullback f c)
+  have hα' : ∀ z : ↥(Limits.pullback f c), relativeCycleWeight f' α' z = (n : ℤ) * (w ∘ p) z := by
     intro z
     rw [hα'def, congrFun (hbc R c) z]
     exact hα (p z)
@@ -101,11 +101,11 @@ theorem isRelativeCycle_of_relativeCycleWeight_eq_nsmul {X S : Scheme.{u}} (f : 
     rw [mem_relativeCycles] at h1
     rwa [relativeCycleClassMap_val f' b] at h1
   -- `w_β - n · (w ∘ p)` is a weighting vanishing above the generic point, hence zero.
-  have hpt : ∀ z : ↥(pullback f c),
+  have hpt : ∀ z : ↥(Limits.pullback f c),
       (relativeCycleWeight f' β - fun z ↦ (n : ℤ) * (w ∘ p) z) z = 0 := by
     have hdiff : relativeCycleWeight f' β - (fun z ↦ (n : ℤ) * (w ∘ p) z) = 0 := by
-      refine IsWeighting.eq_zero_of_eq_zero_over_genericPoint
-        (IsWeighting.sub (hdvr R c β hβrel) (IsWeighting.const_mul (n : ℤ) hw')) ?_
+      refine AlgebraicGeometry.IsWeighting.eq_zero_of_eq_zero_over_genericPoint
+        (AlgebraicGeometry.IsWeighting.sub (hdvr R c β hβrel) (AlgebraicGeometry.IsWeighting.const_mul (n : ℤ) hw')) ?_
       intro z hz
       change relativeCycleWeight f' β z - (n : ℤ) * (w ∘ p) z = 0
       rw [relativeCycleWeight_eq_of_apply_eq f' hb z hz, hα' z, sub_self]

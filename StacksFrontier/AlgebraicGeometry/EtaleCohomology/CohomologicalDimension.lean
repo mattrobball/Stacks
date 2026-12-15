@@ -71,13 +71,15 @@ form a Grothendieck abelian category. Vanishing of a sheaf is `CategoryTheory.Li
 * [Stacks Project, Tag 0F0Z](https://stacks.math.columbia.edu/tag/0F0Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- The least `d` with `Q a n` for all `a` satisfying `T a` and all `n > d` is attained, and
 lies below `d` exactly when `d` is such a bound. -/
@@ -142,6 +144,7 @@ small étale site of the source vanish above `cd(f)`, and `cd(f)` is least with 
 -/
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
   [HasSheafify X.smallEtaleTopology AddCommGrpCat.{u + 1}]
@@ -198,3 +201,4 @@ public theorem etaleCohomologicalDimension_le_iff [QuasiCompact f] [QuasiSeparat
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

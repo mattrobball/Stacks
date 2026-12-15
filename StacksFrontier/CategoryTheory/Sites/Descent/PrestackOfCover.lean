@@ -54,11 +54,13 @@ Nothing here carries a Stacks attribute: this is category-theoretic substrate, a
 states none of it.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Category Limits Opposite
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits Opposite
 
 universe t w v v' u u'
 
@@ -67,20 +69,20 @@ namespace Limits
 /-- A chosen pullback of two morphisms to `Y`, read as a chosen pullback of the corresponding
 morphisms to the terminal object of the slice category over `Y`. -/
 @[sga "4 IV 5.11.1" "special case"]
-noncomputable def ChosenPullback.over {C : Type u} [Category.{v} C] {Y Z W : C}
+noncomputable def ChosenPullback.over {C : Type u} [CategoryTheory.Category.{v} C] {Y Z W : C}
     {g : Z ⟶ Y} {h : W ⟶ Y} (sq : ChosenPullback g h) :
-    ChosenPullback (Over.homMk g : Over.mk g ⟶ Over.mk (𝟙 Y))
-      (Over.homMk h : Over.mk h ⟶ Over.mk (𝟙 Y)) where
-  pullback := Over.mk sq.p
-  p₁ := Over.homMk sq.p₁
-  p₂ := Over.homMk sq.p₂
+    ChosenPullback (CategoryTheory.Over.homMk g : CategoryTheory.Over.mk g ⟶ CategoryTheory.Over.mk (𝟙 Y))
+      (CategoryTheory.Over.homMk h : CategoryTheory.Over.mk h ⟶ CategoryTheory.Over.mk (𝟙 Y)) where
+  pullback := CategoryTheory.Over.mk sq.p
+  p₁ := CategoryTheory.Over.homMk sq.p₁
+  p₂ := CategoryTheory.Over.homMk sq.p₂
   condition := by ext; exact sq.condition
   isLimit := by
-    have hsq : IsPullback (Over.homMk sq.p₁ : Over.mk sq.p ⟶ Over.mk g)
-        (Over.homMk sq.p₂ : Over.mk sq.p ⟶ Over.mk h)
-        (Over.homMk g : Over.mk g ⟶ Over.mk (𝟙 Y))
-        (Over.homMk h : Over.mk h ⟶ Over.mk (𝟙 Y)) :=
-      IsPullback.of_map (Over.forget Y) (by ext; exact sq.condition) sq.isPullback
+    have hsq : CategoryTheory.IsPullback (CategoryTheory.Over.homMk sq.p₁ : CategoryTheory.Over.mk sq.p ⟶ CategoryTheory.Over.mk g)
+        (CategoryTheory.Over.homMk sq.p₂ : CategoryTheory.Over.mk sq.p ⟶ CategoryTheory.Over.mk h)
+        (CategoryTheory.Over.homMk g : CategoryTheory.Over.mk g ⟶ CategoryTheory.Over.mk (𝟙 Y))
+        (CategoryTheory.Over.homMk h : CategoryTheory.Over.mk h ⟶ CategoryTheory.Over.mk (𝟙 Y)) :=
+      CategoryTheory.IsPullback.of_map (CategoryTheory.Over.forget Y) (by ext; exact sq.condition) sq.isPullback
     exact hsq.isLimit
 
 end Limits
@@ -89,115 +91,116 @@ end Limits
 `R` on `Y` as soon as it is a sheaf for a family `g`, separated for every pullback of that
 family, a sheaf for the restriction of `R` to each member and separated for the restriction of
 `R` to each chosen pairwise overlap. -/
-theorem Presieve.isSheafFor_of_cover {C : Type u} [Category.{v} C] (P : Cᵒᵖ ⥤ Type w)
+theorem Presieve.isSheafFor_of_cover {C : Type u} [CategoryTheory.Category.{v} C] (P : Cᵒᵖ ⥤ Type w)
     {Y : C} {I : Type t} {Z : I → C} (g : ∀ i, Z i ⟶ Y)
-    (sq : ∀ i j, ChosenPullback (g i) (g j)) (R : Sieve Y)
-    (hg : Presieve.IsSheafFor P (.ofArrows Z g))
-    (hg' : ∀ {T : C} (t : T ⟶ Y), Presieve.IsSeparatedFor P
-      ((Sieve.ofArrows Z g).pullback t).arrows)
-    (hloc : ∀ i, Presieve.IsSheafFor P (R.pullback (g i)).arrows)
-    (hpair : ∀ i j, Presieve.IsSeparatedFor P (R.pullback (sq i j).p).arrows) :
-    Presieve.IsSheafFor P R.arrows := by
+    (sq : ∀ i j, ChosenPullback (g i) (g j)) (R : CategoryTheory.Sieve Y)
+    (hg : CategoryTheory.Presieve.IsSheafFor P (.ofArrows Z g))
+    (hg' : ∀ {T : C} (t : T ⟶ Y), CategoryTheory.Presieve.IsSeparatedFor P
+      ((CategoryTheory.Sieve.ofArrows Z g).pullback t).arrows)
+    (hloc : ∀ i, CategoryTheory.Presieve.IsSheafFor P (R.pullback (g i)).arrows)
+    (hpair : ∀ i j, CategoryTheory.Presieve.IsSeparatedFor P (R.pullback (sq i j).p).arrows) :
+    CategoryTheory.Presieve.IsSheafFor P R.arrows := by
   intro a ha
   choose s hs huniq using fun i ↦ hloc i (a.pullback (g i)) (ha.pullback (g i))
-  have hcompat : Presieve.Arrows.Compatible P g s := by
+  have hcompat : CategoryTheory.Presieve.Arrows.Compatible P g s := by
     intro i j T p q hpq
     obtain ⟨r, hr, hq⟩ := (sq i j).isPullback.exists_lift p q hpq
     have heq : P.map (sq i j).p₁.op (s i) = P.map (sq i j).p₂.op (s j) := by
       apply (hpair i j).ext
       intro W b hb
-      simp only [← comp_apply, ← Functor.map_comp, ← op_comp]
+      simp only [← CategoryTheory.comp_apply, ← CategoryTheory.Functor.map_comp, ← CategoryTheory.op_comp]
       rw [hs i (b ≫ (sq i j).p₁) (by simpa using hb),
         hs j (b ≫ (sq i j).p₂) (by simpa using hb)]
-      dsimp only [Presieve.FamilyOfElements.pullback]
+      dsimp only [CategoryTheory.Presieve.FamilyOfElements.pullback]
       congr 1
       simp
-    rw [← hr, ← hq, op_comp, Functor.map_comp, op_comp, Functor.map_comp]
+    rw [← hr, ← hq, CategoryTheory.op_comp, CategoryTheory.Functor.map_comp, CategoryTheory.op_comp, CategoryTheory.Functor.map_comp]
     exact congrArg (P.map r.op) heq
-  obtain ⟨s', hs', huniq'⟩ := (Presieve.isSheafFor_arrows_iff _ _).mp hg s hcompat
+  obtain ⟨s', hs', huniq'⟩ := (CategoryTheory.Presieve.isSheafFor_arrows_iff _ _).mp hg s hcompat
   refine ⟨s', ?_, ?_⟩
   · intro T f hf
     apply (hg' f).ext
     rintro W b ⟨V, c, d, ⟨i⟩, hcd⟩
-    rw [← comp_apply, ← Functor.map_comp, ← op_comp]
+    rw [← CategoryTheory.comp_apply, ← CategoryTheory.Functor.map_comp, ← CategoryTheory.op_comp]
     have heq : a (b ≫ f) (by simp [hf]) = a (c ≫ g i) (by simp [hcd, hf]) := by
       congr 1
       exact hcd.symm
     simpa [← hcd, hs' i, ← a.comp_of_compatible _ ha, heq,
-      Presieve.FamilyOfElements.pullback] using
+      CategoryTheory.Presieve.FamilyOfElements.pullback] using
         hs i c (by simpa [hcd] using R.downward_closed hf b)
   · intro y hy
     apply huniq'
     intro i
     apply huniq i
     intro T b hb
-    simp [Presieve.FamilyOfElements.pullback, ← hy _ hb]
+    simp [CategoryTheory.Presieve.FamilyOfElements.pullback, ← hy _ hb]
 
 namespace Pseudofunctor
+open scoped _root_.CategoryTheory.Pseudofunctor
 
-variable {C : Type u} [Category.{v} C]
-  (F : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{v', u'})
+variable {C : Type u} [CategoryTheory.Category.{v} C]
+  (F : CategoryTheory.Pseudofunctor (CategoryTheory.LocallyDiscrete Cᵒᵖ) CategoryTheory.Cat.{v', u'})
 
 /-- **Being a prestack for a sieve is local on the base.** -/
 theorem isPrestackFor_of_cover {Y : C} {I : Type t} {Z : I → C} (g : ∀ i, Z i ⟶ Y)
-    (sq : ∀ i j, ChosenPullback (g i) (g j)) (R : Sieve Y)
-    (hg : F.IsPrestackFor (Sieve.ofArrows Z g).arrows)
+    (sq : ∀ i j, ChosenPullback (g i) (g j)) (R : CategoryTheory.Sieve Y)
+    (hg : F.IsPrestackFor (CategoryTheory.Sieve.ofArrows Z g).arrows)
     (hg' : ∀ {T : C} (t : T ⟶ Y), F.IsPrestackFor
-      ((Sieve.ofArrows Z g).pullback t).arrows)
+      ((CategoryTheory.Sieve.ofArrows Z g).pullback t).arrows)
     (hloc : ∀ i, F.IsPrestackFor (R.pullback (g i)).arrows)
     (hpair : ∀ i j, F.IsPrestackFor (R.pullback (sq i j).p).arrows) :
     F.IsPrestackFor R.arrows := by
   rw [F.isPrestackFor_iff_isSheafFor]
   intro M N
   apply Presieve.isSheafFor_of_cover (F.presheafHom M N)
-    (fun i ↦ (Over.homMk (g i) : Over.mk (g i) ⟶ Over.mk (𝟙 Y)))
-    (fun i j ↦ (sq i j).over)
-  · rw [Presieve.isSheafFor_iff_generate]
+    (fun i ↦ (CategoryTheory.Over.homMk (g i) : CategoryTheory.Over.mk (g i) ⟶ CategoryTheory.Over.mk (𝟙 Y)))
+    (fun i j ↦ (Limits.ChosenPullback.over (sq i j)))
+  · rw [CategoryTheory.Presieve.isSheafFor_iff_generate]
     have h := (F.isPrestackFor_iff_isSheafFor' _).mp hg M N (𝟙 Y)
     convert h using 1
     congr 1
-    apply (Sieve.overEquiv _).injective
-    simp only [Sieve.ofArrows, Sieve.overEquiv_ofArrows, OrderIso.apply_symm_apply]
+    apply (CategoryTheory.Sieve.overEquiv _).injective
+    simp only [CategoryTheory.Sieve.ofArrows, CategoryTheory.Sieve.overEquiv_ofArrows, OrderIso.apply_symm_apply]
     rfl
   · intro T t
     obtain ⟨T, a, rfl⟩ := T.mk_surjective
     have h := (F.isPrestackFor_iff_isSheafFor' _).mp (hg' t.left) M N a
-    apply Presieve.IsSheafFor.isSeparatedFor
+    apply CategoryTheory.Presieve.IsSheafFor.isSeparatedFor
     convert h using 1
     congr 1
-    apply (Sieve.overEquiv _).injective
-    simp only [Sieve.overEquiv_pullback, Sieve.overEquiv_ofArrows,
+    apply (CategoryTheory.Sieve.overEquiv _).injective
+    simp only [CategoryTheory.Sieve.overEquiv_pullback, CategoryTheory.Sieve.overEquiv_ofArrows,
       OrderIso.apply_symm_apply]
     rfl
   · intro i
     have h := (F.isPrestackFor_iff_isSheafFor' _).mp (hloc i) M N (g i)
-    rw [← Sieve.overEquiv_symm_pullback]
+    rw [← CategoryTheory.Sieve.overEquiv_symm_pullback]
     exact h
   · intro i j
-    change Presieve.IsSeparatedFor (F.presheafHom M N)
-      (((Sieve.overEquiv (Over.mk (𝟙 Y))).symm R).pullback
-        (Over.homMk ((sq i j).p₁ ≫ g i) : Over.mk (sq i j).p ⟶ _)).arrows
-    rw [← Sieve.overEquiv_symm_pullback]
+    change CategoryTheory.Presieve.IsSeparatedFor (F.presheafHom M N)
+      (((CategoryTheory.Sieve.overEquiv (CategoryTheory.Over.mk (𝟙 Y))).symm R).pullback
+        (CategoryTheory.Over.homMk ((sq i j).p₁ ≫ g i) : CategoryTheory.Over.mk (sq i j).p ⟶ _)).arrows
+    rw [← CategoryTheory.Sieve.overEquiv_symm_pullback]
     have h := (F.isPrestackFor_iff_isSheafFor' _).mp (hpair i j) M N (sq i j).p
     simpa using h.isSeparatedFor
 
 /-- **Effective descent along a family implies being a prestack for the sieve it generates.** -/
 theorem isPrestackFor_of_equivalence {Y : C} {I : Type t} {Z : I → C} (g : ∀ i, Z i ⟶ Y)
     (hg : (F.toDescentData g).IsEquivalence) :
-    F.IsPrestackFor (Sieve.ofArrows Z g).arrows := by
-  rw [Sieve.ofArrows, F.IsPrestackFor_generate_iff, F.isPrestackFor_ofArrows_iff]
+    F.IsPrestackFor (CategoryTheory.Sieve.ofArrows Z g).arrows := by
+  rw [CategoryTheory.Sieve.ofArrows, F.IsPrestackFor_generate_iff, F.isPrestackFor_ofArrows_iff]
   have := hg
-  exact ⟨Functor.FullyFaithful.ofFullyFaithful _⟩
+  exact ⟨CategoryTheory.Functor.FullyFaithful.ofFullyFaithful _⟩
 
 /-- **Effective descent along a base-changed family implies being a prestack for the pullback of
 the sieve.** -/
 theorem isPrestackFor_pullback_of_equivalence {Y : C} {I : Type t} {Z : I → C}
     (g : ∀ i, Z i ⟶ Y) {T : C} (t : T ⟶ Y) (W : I → C)
     (p : ∀ i, W i ⟶ T) (q : ∀ i, W i ⟶ Z i)
-    (hsq : ∀ i, IsPullback (p i) (q i) t (g i))
+    (hsq : ∀ i, CategoryTheory.IsPullback (p i) (q i) t (g i))
     (hp : (F.toDescentData p).IsEquivalence) :
-    F.IsPrestackFor ((Sieve.ofArrows Z g).pullback t).arrows := by
-  rw [← Sieve.ofArrows_eq_pullback_of_isPullback g hsq]
+    F.IsPrestackFor ((CategoryTheory.Sieve.ofArrows Z g).pullback t).arrows := by
+  rw [← CategoryTheory.Sieve.ofArrows_eq_pullback_of_isPullback g hsq]
   exact isPrestackFor_of_equivalence F p hp
 
 end Pseudofunctor
@@ -205,3 +208,4 @@ end Pseudofunctor
 end CategoryTheory
 
 end
+end Stacks

@@ -54,6 +54,7 @@ same notion and is not used here.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 /-- A localization of an algebra of finite presentation is essentially of finite presentation
@@ -77,7 +78,7 @@ def RingHom.IsEssentiallySmooth {R S : Type u} [CommRing R] [CommRing S]
 /-- An étale ring map is essentially smooth: it is of finite presentation, hence essentially of
 finite presentation, and formally étale, hence formally smooth. -/
 theorem RingHom.IsEssentiallySmooth.of_etale {R S : Type u} [CommRing R] [CommRing S]
-    [Algebra R S] [Algebra.Etale R S] : (algebraMap R S).IsEssentiallySmooth := by
+    [Algebra R S] [Algebra.Etale R S] : (IsEssentiallySmooth (algebraMap R S)) := by
   have : IsLocalization (⊥ : Submonoid S) S := IsLocalization.self (by simp)
   refine ⟨IsEssentiallyOfFinitePresentation.of_isLocalization (C := S) ⊥, ?_⟩
   rw [toAlgebra_algebraMap]
@@ -88,7 +89,7 @@ the map `R → S_q` to the local ring at `q` is essentially smooth. -/
 theorem RingHom.IsEssentiallySmooth.of_isEtaleAt {R S : Type u} [CommRing R] [CommRing S]
     [Algebra R S] [Algebra.FinitePresentation R S] (q : Ideal S) [q.IsPrime]
     [Algebra.IsEtaleAt R q] :
-    (algebraMap R (Localization.AtPrime q)).IsEssentiallySmooth := by
+    (IsEssentiallySmooth (algebraMap R (Localization.AtPrime q))) := by
   refine ⟨IsEssentiallyOfFinitePresentation.of_isLocalization (C := S) q.primeCompl, ?_⟩
   rw [toAlgebra_algebraMap]
   infer_instance
@@ -96,8 +97,8 @@ theorem RingHom.IsEssentiallySmooth.of_isEtaleAt {R S : Type u} [CommRing R] [Co
 /-- Composing an essentially smooth ring map with an isomorphism of its target gives an
 essentially smooth ring map. -/
 theorem RingHom.IsEssentiallySmooth.comp_ringEquiv {R S S' : Type u} [CommRing R] [CommRing S]
-    [CommRing S'] {f : R →+* S} (hf : f.IsEssentiallySmooth) (e : S ≃+* S') :
-    ((e : S →+* S').comp f).IsEssentiallySmooth := by
+    [CommRing S'] {f : R →+* S} (hf : (IsEssentiallySmooth f)) (e : S ≃+* S') :
+    (IsEssentiallySmooth ((e : S →+* S').comp f)) := by
   let := f.toAlgebra
   let := ((e : S →+* S').comp f).toAlgebra
   obtain ⟨⟨T, _, _, _, M, _, htow, hloc⟩, hsm⟩ := hf
@@ -110,3 +111,4 @@ theorem RingHom.IsEssentiallySmooth.comp_ringEquiv {R S S' : Type u} [CommRing R
   have he : ∀ r : R, e (algebraMap R S r) = algebraMap R S' r := fun _ => rfl
   exact ⟨⟨T, inferInstance, inferInstance, inferInstance, M, inferInstance, htow', hloc'⟩,
     Algebra.FormallySmooth.of_equiv (AlgEquiv.ofCommutes e he)⟩
+end Stacks

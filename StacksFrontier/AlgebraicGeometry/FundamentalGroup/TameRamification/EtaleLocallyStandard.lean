@@ -85,8 +85,8 @@ def IsEtaleLocallyStandardTamelyRamified {X Y : Scheme.{u}} (U : X.Opens) (f : Y
           U.ι g ∧
         ∃ (n : ℕ) (e : Fin n → ℕ), (∀ i, 0 < e i ∧ IsUnit (e i : A)) ∧
           ∃ ι : pullback f gU ≅ ∐ fun i ↦ Spec (.of (Localization.Away
-              (algebraMap A (standardTamelyRamifiedAlgebra A φ (e i)) φ))),
-            ι.hom ≫ Sigma.desc (fun i ↦ standardTamelyRamifiedCover A φ (e i)) =
+              (algebraMap A (AlgebraicGeometry.standardTamelyRamifiedAlgebra A φ (e i)) φ))),
+            ι.hom ≫ Sigma.desc (fun i ↦ AlgebraicGeometry.standardTamelyRamifiedCover A φ (e i)) =
               pullback.snd f gU
 
 /-- Being étale locally a finite disjoint union of standard tamely ramified morphisms only

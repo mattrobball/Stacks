@@ -125,7 +125,7 @@ def qcSliceCoverings (n : SimplexCategoryᵒᵖ) :
 /-- The topology of the total site `(LC_qc/U)_total`. -/
 def qcTotalTopology :
     GrothendieckTopology (Grothendieck (U ⋙ Over.mapFunctor S.category)) :=
-  SimplicialCoverings.totalTopology (U ⋙ Over.mapFunctor S.category) (qcSliceCoverings S U)
+  CategoryTheory.SimplicialCoverings.totalTopology (U ⋙ Over.mapFunctor S.category) (qcSliceCoverings S U)
 
 /-- A covering family of one degree, included into the total category, is a covering family of
 the total site. -/

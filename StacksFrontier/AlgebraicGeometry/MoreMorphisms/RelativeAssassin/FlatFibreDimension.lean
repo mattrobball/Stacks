@@ -108,7 +108,7 @@ private theorem affine_fiber_dimension_at_closedPoint_of_valuationRing
     _ = topologicalKrullDimAt (PrimeSpectrum (m.Fiber B)) p :=
       topologicalKrullDimAt_eq_of_homeomorph e xb
     _ = topologicalKrullDim (Spec (.of (m.Fiber B))) :=
-      topologicalKrullDimAt_eq_topologicalKrullDim_of_equidimensional
+      AlgebraicGeometry.topologicalKrullDimAt_eq_topologicalKrullDim_of_equidimensional
         m.ResidueField (Spec (.of (m.Fiber B))) q h00QK.2 p
     _ = ringKrullDim (m.Fiber B) := PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim (m.Fiber B)
     _ = ringKrullDim ((⊥ : Ideal A).Fiber B) := h00QK.1
@@ -154,7 +154,7 @@ theorem topologicalKrullDim_eq_at_generic_component
     (hC : C ∈ irreducibleComponents X) (hx : IsGenericPoint x C) :
     topologicalKrullDim C = topologicalKrullDimAt X x := by
   obtain ⟨D, hD, hxD, hDdim⟩ :=
-    exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt k X q x
+    AlgebraicGeometry.exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt k X q x
   have hCD : C ⊆ D := by
     rw [← hx.def]
     exact closure_minimal (Set.singleton_subset_iff.mpr hxD)
@@ -276,7 +276,7 @@ private lemma fiberι_fiberHomeoOfEq {X S : Scheme.{u}} (f : X ⟶ S) (s t : S) 
 /-- A point of a fibre is carried to the corresponding point of the fibre through its image. -/
 private lemma fiberHomeoOfEq_apply_fiberι {X S : Scheme.{u}} (f : X ⟶ S) (s : S)
     (ξ : f.fiber s) :
-    fiberHomeoOfEq f s _ (f.apply_fiberι s ξ).symm ξ = f.asFiber (f.fiberι s ξ) := by
+    fiberHomeoOfEq f s _ ((AlgebraicGeometry.Scheme.Hom.apply_fiberι f s ξ)).symm ξ = f.asFiber (f.fiberι s ξ) := by
   apply (f.fiberι _).isEmbedding.injective
   rw [fiberι_fiberHomeoOfEq, Scheme.Hom.fiberι_asFiber]
 
@@ -478,7 +478,7 @@ private lemma eq_of_specializes_of_triplet_isGenericPoint
     w = T.SpecTensorTo r := hwrep.symm
     _ = T.SpecTensorTo (Scheme.Pullback.SpecOfPoint x') :=
       congrArg T.SpecTensorTo
-        ((mem_genericPoints_iff_forall_specializes_eq _).mp hgen r hspecT)
+        ((Stacks.TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq _).mp hgen r hspecT)
     _ = x' := hxrep
 
 /-- A closed immersion over an affine base preserves the local dimension of a fibre at a generic
@@ -534,7 +534,7 @@ private lemma eq_of_specializes_of_closure_asFiber_mem {V S : Scheme.{u}} (g : V
   have hspec : (g.fiberHomeo (g v)).symm ⟨w, hw⟩ ⤳ g.asFiber v := by
     apply (g.fiberι (g v)).isEmbedding.isInducing.specializes_iff.mp
     rwa [hw', Scheme.Hom.fiberι_asFiber]
-  rw [← hw', (mem_genericPoints_iff_forall_specializes_eq _).mp hgen' _ hspec,
+  rw [← hw', (Stacks.TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq _).mp hgen' _ hspec,
     Scheme.Hom.fiberι_asFiber]
 
 /-- Let `W` be a closed subscheme of a pullback `X ×_S S'` mapping to `V`, and `z` a point of `W`
@@ -551,10 +551,10 @@ private lemma closure_asFiber_mem_irreducibleComponents_of_isGenericPoint_tensor
       genericPoints (Spec (Scheme.Pullback.Triplet.ofPoint (j z)).tensor)) :
     closure ({qW.asFiber z} : Set (qW.fiber (qW z))) ∈ irreducibleComponents (qW.fiber (qW z)) := by
   change qW.asFiber z ∈ genericPoints (qW.fiber (qW z))
-  refine (mem_genericPoints_iff_forall_specializes_eq _).2 fun a ha => ?_
+  refine (Stacks.TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq _).2 fun a ha => ?_
   have ha' : qW.fiberι (qW z) a ⤳ z := by
     simpa using ha.map (qW.fiberι (qW z)).continuous
-  have hqa : qW (qW.fiberι (qW z) a) = qW z := qW.apply_fiberι _ a
+  have hqa : qW (qW.fiberι (qW z) a) = qW z := (AlgebraicGeometry.Scheme.Hom.apply_fiberι qW _ a)
   have h₁ := congrArg (fun k : W ⟶ S => k (qW.fiberι (qW z) a)) hg
   have h₂ := congrArg (fun k : W ⟶ S => k z) hg
   have h₃ := congrArg (fun k : W ⟶ X => k (qW.fiberι (qW z) a)) hw
@@ -597,7 +597,7 @@ private theorem topologicalKrullDimAt_fiber_eq_of_closedImmersion_baseChange
     topologicalKrullDimAt (g.fiber s) x = topologicalKrullDimAt (qY.fiber s₀) ξ := by
   subst hjx
   have hqz : qZ (n (qY.fiberι s₀ ξ)) = s₀ :=
-    (congrArg (fun k : U ⟶ Spec (.of A) => k (qY.fiberι s₀ ξ)) hn).trans (qY.apply_fiberι s₀ ξ)
+    (congrArg (fun k : U ⟶ Spec (.of A) => k (qY.fiberι s₀ ξ)) hn).trans ((AlgebraicGeometry.Scheme.Hom.apply_fiberι qY s₀ ξ))
   have hgen := closure_asFiber_fiberι_mem_irreducibleComponents g s x hx
   rw [← hpoint] at hgen
   have hzgen := closure_asFiber_mem_irreducibleComponents_of_isGenericPoint_tensor f gA g m j ι
@@ -639,7 +639,7 @@ private theorem topologicalKrullDim_fiber_eq_of_closedImmersion_baseChange
     (hηy : qZ.fiberι s₀ η = n y) :
     topologicalKrullDim (qY.fiber (qY y)) = topologicalKrullDim (g.fiber (g (m (n y)))) := by
   have hqy : qY y = s₀ := by
-    rw [← hn, Scheme.Hom.comp_apply, ← hηy, Scheme.Hom.apply_fiberι]
+    rw [← hn, Scheme.Hom.comp_apply, ← hηy, AlgebraicGeometry.Scheme.Hom.apply_fiberι]
   have hηY : IsGenericPoint (fiberHomeoOfEq qY (qY y) s₀ hqy (qY.asFiber y))
       (Set.univ : Set (qY.fiber s₀)) :=
     isGenericPoint_univ_homeomorph _ (genericPoint_fiber_generic qY y hy)
@@ -702,7 +702,7 @@ of finite type whose generic point lies over the generic point of the base equal
 of the generic fibre. -/
 private theorem valuation_fiber_dimension_bridge
     {A : Type u} [CommRing A] [IsDomain A] [ValuationRing A]
-    {T : Scheme.{u}} [IsIntegral T]
+    {T : Scheme.{u}} [AlgebraicGeometry.IsIntegral T]
     (q : T ⟶ Spec (.of A)) [LocallyOfFiniteType q]
     (y : T) (hy : IsGenericPoint y (Set.univ : Set T))
     (hyq : q y = genericPoint (Spec (.of A)))
@@ -716,7 +716,7 @@ private theorem valuation_fiber_dimension_bridge
   obtain ⟨t, ht⟩ := T.affineCover.covers z
   let T₀ := T.affineCover.X i
   have : Nonempty T₀ := ⟨t⟩
-  have : IsIntegral T₀ := isIntegral_of_isOpenImmersion ι
+  have : AlgebraicGeometry.IsIntegral T₀ := isIntegral_of_isOpenImmersion ι
   let q₀ : T₀ ⟶ Spec (.of A) := ι ≫ q
   have : LocallyOfFiniteType q₀ := inferInstanceAs (LocallyOfFiniteType (ι ≫ q))
   let B : Type u := Γ(T₀, ⊤)
@@ -754,7 +754,7 @@ private theorem valuation_fiber_dimension_bridge
       affine_valuation_fiber_dimension_bridge (T₀.isoSpec.hom t)
         (by
           rw [← hcomp]
-          exact (congrArg q hb).trans (q.apply_fiberι _ ξ))
+          exact (congrArg q hb).trans ((AlgebraicGeometry.Scheme.Hom.apply_fiberι q _ ξ)))
         (by
           rw [← hcomp]
           exact (congrArg q hη).trans hyq)
@@ -773,7 +773,7 @@ private theorem topologicalKrullDimAt_fiber_eq_of_valuation_baseChange
     [LocallyOfFiniteType g] (m : W ⟶ V) (j : W ⟶ Limits.pullback f gA) [IsClosedImmersion j]
     (qZ : W ⟶ Spec (.of A)) [LocallyOfFiniteType qZ]
     (hqZ : j ≫ Limits.pullback.snd f gA = qZ) (hw : j ≫ Limits.pullback.fst f gA = m ≫ ι)
-    (hpb : IsPullback m qZ g gA) (n : U ⟶ W) [IsClosedImmersion n] [IsIntegral U]
+    (hpb : IsPullback m qZ g gA) (n : U ⟶ W) [IsClosedImmersion n] [AlgebraicGeometry.IsIntegral U]
     (qY : U ⟶ Spec (.of A)) [LocallyOfFiniteType qY] (hn : n ≫ qZ = qY)
     (η : qZ.fiber (genericPoint (Spec (.of A))))
     (hη : closure ({η} : Set (qZ.fiber (genericPoint (Spec (.of A))))) ∈
@@ -793,7 +793,7 @@ private theorem topologicalKrullDimAt_fiber_eq_of_valuation_baseChange
       topologicalKrullDim (g.fiber (g (m (qZ.fiberι _ η)))) := by
   obtain ⟨P, hP, hxP⟩ := htensor
   have hqY : qY y = genericPoint (Spec (.of A)) := by
-    rw [← hn, Scheme.Hom.comp_apply, hy, Scheme.Hom.apply_fiberι]
+    rw [← hn, Scheme.Hom.comp_apply, hy, AlgebraicGeometry.Scheme.Hom.apply_fiberι]
   calc
     topologicalKrullDimAt (g.fiber s) x =
         topologicalKrullDimAt (qY.fiber (IsLocalRing.closedPoint A)) ξ :=
@@ -835,7 +835,7 @@ private theorem topologicalKrullDimAt_fiber_eq_of_valuation_comap
     (hpy : Limits.pullback.fst f gA y' = y) (Y' : (Limits.pullback f gA).IdealSheafData)
     (hY' : Y' = Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({y'} : Set ↥(Limits.pullback f gA))))
-    [IsIntegral Y'.subscheme]
+    [AlgebraicGeometry.IsIntegral Y'.subscheme]
     (ξ : (Y'.subschemeι ≫ Limits.pullback.snd f gA).fiber (IsLocalRing.closedPoint A))
     (hξ : closure ({ξ} : Set ((Y'.subschemeι ≫ Limits.pullback.snd f gA).fiber
         (IsLocalRing.closedPoint A))) ∈
@@ -923,7 +923,7 @@ theorem topologicalKrullDimAt_fiber_eq_fiber_of_flat
     (Closeds.closure ({y'} : Set X'))
   rcases hrest with ⟨hYint, hy', ξ', hξcomp, hpx, hflat'⟩
   let x' : X' := Y'.subschemeι ((Y'.subschemeι ≫ q).fiberι (IsLocalRing.closedPoint A) ξ')
-  have : IsIntegral Y'.subscheme := hYint
+  have : AlgebraicGeometry.IsIntegral Y'.subscheme := hYint
   have hgeneric' : q y' = genericPoint (Spec (.of A)) := by
     dsimp [y']
     change (((j ≫ q).fiberι (genericPoint (Spec (.of A))) ≫ (j ≫ q)) η) = _

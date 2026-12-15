@@ -31,19 +31,21 @@ a nonzero global section gives a nonzero meromorphic section.
 * [Stacks Project, Tag 0EN5](https://stacks.math.columbia.edu/tag/0EN5)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] chartMeromorphicAlgebra
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (L : Modules.{u, u} B S hS X hX)
 
@@ -112,3 +114,4 @@ theorem globalSectionMeromorphic_ne_zero
 end AlgebraicGeometry.Space
 
 end
+end Stacks

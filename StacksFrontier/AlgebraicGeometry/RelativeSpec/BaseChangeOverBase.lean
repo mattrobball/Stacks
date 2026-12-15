@@ -108,7 +108,7 @@ section Isos
 variable {S : Scheme.{u}}
 
 /-- The two fully faithful functors `X ↦ f_* 𝒪_X` and `ι` are undone by taking preimages. -/
-private theorem map_map_preimage_preimage {S : Scheme.{u}} {X Y : (AffineOver S)ᵒᵖ}
+private theorem map_map_preimage_preimage {S : Scheme.{u}} {X Y : (AlgebraicGeometry.AffineOver S)ᵒᵖ}
     (h : (IsQuasicoherentAlgebra S).ι.obj ((affineQuasicoherentPushforwardFunctor S).obj X) ⟶
       (IsQuasicoherentAlgebra S).ι.obj ((affineQuasicoherentPushforwardFunctor S).obj Y)) :
     (IsQuasicoherentAlgebra S).ι.map ((affineQuasicoherentPushforwardFunctor S).map
@@ -238,12 +238,12 @@ Every universal isomorphism of the relative spectrum of `g^*A` cancels: the comp
 theorem baseChangeAlgebraHom_comp_pushforwardAlgebraMap_relativeSpecBaseChange
     (ψ : (algebraPullback g).obj A ⟶ A') :
     baseChangeAlgebraHom g (Over.mk (relativeSpecToBase A)) ≫
-        pushforwardAlgebraMap (relativeSpecMapOfAlgebraHom ((algebraPullback g).obj A) A' ψ ≫
+        pushforwardAlgebraMap (AlgebraicGeometry.relativeSpecMapOfAlgebraHom ((algebraPullback g).obj A) A' ψ ≫
           (relativeSpecBaseChangeIso g A).inv) =
       (algebraPullback g).map (pushforwardAlgebraIso A).hom ≫ ψ ≫
         (pushforwardAlgebraIso A').inv := by
   rw [pushforwardAlgebraMap_comp, pushforwardAlgebraMap_relativeSpecBaseChangeIso_inv,
-    pushforwardAlgebraMap_relativeSpecMapOfAlgebraHom, Category.assoc,
+    AlgebraicGeometry.pushforwardAlgebraMap_relativeSpecMapOfAlgebraHom, Category.assoc,
     Iso.inv_hom_id_assoc, ← Category.assoc,
     baseChangeAlgebraHom_comp_pullbackAlgebraIso_hom]
 
@@ -264,13 +264,13 @@ map of the comparison of Stacks 01LX (2). -/
 @[ega "II 1.5.6"]
 theorem relativeSpecBaseChangeMap_eq_relativeSpecMapOverBase
     (ψ : (algebraPullback g).obj A ⟶ A') :
-    (relativeSpecMapOfAlgebraHom ((algebraPullback g).obj A) A' ψ ≫
+    (AlgebraicGeometry.relativeSpecMapOfAlgebraHom ((algebraPullback g).obj A) A' ψ ≫
           (relativeSpecBaseChangeIso g A).inv).left ≫
         pullback.fst (relativeSpecToBase A) g =
       relativeSpecMapOverBase g A A'
         ((algebraPullbackPushforwardAdjunction g).homEquiv A A' ψ) := by
   refine relativeSpecMapOverBase_eq_of_pushforwardAlgebraMap g A A' _
-    ((Over.map g).map (relativeSpecMapOfAlgebraHom ((algebraPullback g).obj A) A' ψ ≫
+    ((Over.map g).map (AlgebraicGeometry.relativeSpecMapOfAlgebraHom ((algebraPullback g).obj A) A' ψ ≫
         (relativeSpecBaseChangeIso g A).inv) ≫
       baseChangeProjection g (Over.mk (relativeSpecToBase A))) ?_
   rw [← homEquiv_baseChangeAlgebraHom_comp g (Over.mk (relativeSpecToBase A)),

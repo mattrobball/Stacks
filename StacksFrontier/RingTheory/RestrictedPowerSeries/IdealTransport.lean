@@ -42,6 +42,7 @@ it for the ideal extended from `B` through `Localization.Away (φ f)`.
 * [Stacks Project, Tag 0GGR](https://stacks.math.columbia.edu/tag/0GGR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace RestrictedPowerSeries
@@ -173,3 +174,4 @@ end
 end RestrictedPowerSeries
 
 end
+end Stacks

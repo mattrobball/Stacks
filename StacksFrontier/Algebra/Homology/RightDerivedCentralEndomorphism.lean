@@ -23,6 +23,7 @@ the direct image of sheaves of modules over a commutative ring `A`, multiplicati
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory
@@ -83,3 +84,4 @@ theorem Functor.rightDerived_map_app_of_natTrans
 end Derived
 
 end CategoryTheory
+end Stacks

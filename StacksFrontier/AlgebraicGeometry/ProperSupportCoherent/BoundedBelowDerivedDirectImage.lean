@@ -100,7 +100,7 @@ theorem isGE_derivedPushforward (E : DerivedCategory X.Modules) (a : ℤ) (hE : 
 /-- **The higher direct images of a zero module vanish.** A zero module is injective, so its
 higher direct images vanish outside degree zero, and in degree zero they are its direct image. -/
 theorem isZero_rightDerivedPlus_of_isZero {M : X.Modules} (hM : IsZero M) (p : ℤ) :
-    IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj M) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj M) := by
   have : Injective M := Injective.of_iso hM.isoZero.symm (Injective.zero_injective (C := X.Modules))
   rcases eq_or_ne p 0 with rfl | hp
   · exact IsZero.of_iso ((Scheme.Modules.pushforward f).map_isZero hM)
@@ -118,9 +118,9 @@ theorem HasCoherentBoundedDirectImages.of_isZero {M : X.Modules} (hM : IsZero M)
 /-- **The dévissage hypothesis of [Stacks, Tag 08E2] at the cohomology sheaves of `τ_{≤n}E`.** In
 degrees `≤ n` these are the cohomology sheaves of `E`, where it is
 `hasCoherentBoundedDirectImages_of_isProperOver_supp`; in degrees `> n` they vanish. -/
-theorem hasCoherentBoundedDirectImages_homology_truncLE [IsNoetherian S] [LocallyOfFiniteType f]
+theorem hasCoherentBoundedDirectImages_homology_truncLE [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType f]
     (E : DerivedCategory X.Modules)
-    (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsCoherent)
+    (hcoh : ∀ j : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules j).obj E)))
     (hsupp : ∀ j : ℤ, IsProperOver f
       ⟨SheafOfModules.supp ((DerivedCategory.homologyFunctor X.Modules j).obj E),
         @SheafOfModules.isClosed_supp _ _ _ (hcoh j).isFiniteType⟩)
@@ -148,15 +148,15 @@ Fix a degree `n` and apply `Rf_*` to the truncation triangle at `n`. Its third v
 degrees `≥ n + 1` by `isGE_derivedPushforward`, so the long exact homology sequence identifies
 `H^n(Rf_*E)` with `H^n(Rf_*τ_{≤n}E)`, and `τ_{≤n}E` is bounded, so the dévissage of
 [Stacks, Tag 08E2] applies to it. Boundedness below is `isGE_derivedPushforward` at `b`. -/
-theorem derivedCategoryBPlus_derivedPushforward_of_isGE [IsNoetherian S] [LocallyOfFiniteType f]
+theorem derivedCategoryBPlus_derivedPushforward_of_isGE [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType f]
     (E : DerivedCategory X.Modules)
-    (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsCoherent)
+    (hcoh : ∀ j : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules j).obj E)))
     (hsupp : ∀ j : ℤ, IsProperOver f
       ⟨SheafOfModules.supp ((DerivedCategory.homologyFunctor X.Modules j).obj E),
         @SheafOfModules.isClosed_supp _ _ _ (hcoh j).isFiniteType⟩)
     (haff : AlgebraicGeometry.ProperCoherentImage.HigherDirectImageIsCoherentOverAffineBase.{u})
     (b : ℤ) (hGE : E.IsGE b) :
-    DerivedCategoryB.derivedCategoryBPlus (fun N : S.Modules => N.IsCoherent)
+    DerivedCategoryB.derivedCategoryBPlus (fun N : S.Modules => (Root.SheafOfModules.IsCoherent N))
       ((derivedPushforwardModules f).obj E) := by
   have hb := isGE_derivedPushforward f E b hGE
   refine ⟨⟨b, fun n hn =>
@@ -185,7 +185,7 @@ theorem derivedCategoryBPlus_derivedPushforward_of_isGE [IsNoetherian S] [Locall
       T hdist (n - 1) n (by omega)).2 (hz'.eq_of_src _ _)
   have hiso : IsIso ((DerivedCategory.homologyFunctor S.Modules n).map T.mor₁) :=
     isIso_of_mono_of_epi _
-  have hc : ((DerivedCategory.homologyFunctor S.Modules n).obj T.obj₁).IsCoherent := h₁.2 n
+  have hc : (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor S.Modules n).obj T.obj₁)) := h₁.2 n
   exact Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso (R := S.ringCatSheaf)
     (@asIso _ _ _ _ _ hiso).symm
 
@@ -202,14 +202,14 @@ carries here, and no more is used. It is supplied by
 `AlgebraicGeometry.ProperCoherenceWitness.higherDirectImageIsCoherentOverAffineBase` in
 `StacksFrontier/AlgebraicGeometry/ProperSupportCoherent/BoundedBelowUnconditional.lean`, which is
 where the tag's label sits. -/
-theorem derivedCategoryBPlus_derivedPushforward_of_isProperOver_supp [IsNoetherian S]
+theorem derivedCategoryBPlus_derivedPushforward_of_isProperOver_supp [AlgebraicGeometry.IsNoetherian S]
     [LocallyOfFiniteType f] (E : DerivedCategory X.Modules)
-    (hE : DerivedCategoryB.derivedCategoryBPlus (fun M : X.Modules => M.IsCoherent) E)
+    (hE : DerivedCategoryB.derivedCategoryBPlus (fun M : X.Modules => (Root.SheafOfModules.IsCoherent M)) E)
     (hsupp : ∀ j : ℤ, IsProperOver f
       ⟨SheafOfModules.supp ((DerivedCategory.homologyFunctor X.Modules j).obj E),
         @SheafOfModules.isClosed_supp _ _ _ (hE.2 j).isFiniteType⟩)
     (haff : AlgebraicGeometry.ProperCoherentImage.HigherDirectImageIsCoherentOverAffineBase.{u}) :
-    DerivedCategoryB.derivedCategoryBPlus (fun N : S.Modules => N.IsCoherent)
+    DerivedCategoryB.derivedCategoryBPlus (fun N : S.Modules => (Root.SheafOfModules.IsCoherent N))
       ((derivedPushforwardModules f).obj E) := by
   obtain ⟨N, hN⟩ := hE.1
   obtain ⟨b, hb⟩ := (DerivedCategory.plus_iff E).2 ⟨N - 1, fun n hn => hN n (by omega)⟩

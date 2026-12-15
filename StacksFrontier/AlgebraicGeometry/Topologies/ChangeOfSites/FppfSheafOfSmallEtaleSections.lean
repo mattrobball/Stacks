@@ -50,13 +50,15 @@ the identification is completed by the unit isomorphism
 * [Stacks Project, Tag 0DDL](https://stacks.math.columbia.edu/tag/0DDL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (S : B.Schemes)
   (F : Sheaf (SmallEtale.topology (associatedBigEtaleSite B) S.obj S.property) (Type (u + 1)))
@@ -156,3 +158,4 @@ public def smallEtalePullbackSectionsSheafIso :
 end AlgebraicGeometry
 
 end
+end Stacks

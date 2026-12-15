@@ -26,15 +26,16 @@ assumption on `f`.
 * [Stacks Project, Remark 24.35.5 (Tag 0H1E)](https://stacks.math.columbia.edu/tag/0H1E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.PresheafOfModules Stacks.ChaoticSite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.PresheafOfModules Stacks.ChaoticSite
 
 universe u
 
 namespace Koszul
 
-open _root_.SheafOfModules _root_.SheafOfModules.DifferentialGradedModule
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules.DifferentialGradedModule
 
 attribute [local instance 2000] HasDerivedCategory.standard
 attribute [local instance] Stacks.SheafOfModules.botWEqualsLocallyBijective
@@ -52,7 +53,7 @@ def derivedCompleteQCEquivalence :
 /-- **The equivalence `D_comp(R, I) ≌ QC(ℬ)` as an equivalence of `R`-linear triangulated
 categories.** -/
 def derivedCompleteQCLinearTriangulatedEquivalence :
-    LinearTriangulatedEquivalence R (derivedComplete f).FullSubcategory
+    CategoryTheory.LinearTriangulatedEquivalence R (derivedComplete f).FullSubcategory
       (Chaotic.QC (liftedPowSheafAlgebra f)).FullSubcategory :=
   derivedCompleteQCLinearTriangulatedEquivalenceOfKernel f
     (fun _ hM h => isZero_of_qc_of_isZero_derivedGlobalSections f hM h)
@@ -80,3 +81,4 @@ theorem derivedCompleteQCEquivalence_inverse_obj
 end Koszul
 
 end
+end Stacks

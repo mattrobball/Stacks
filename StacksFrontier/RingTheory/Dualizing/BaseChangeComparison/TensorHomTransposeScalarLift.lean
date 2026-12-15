@@ -48,12 +48,12 @@ obligation, and covers no tag.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory StacksDraft.DerivedHom
-open CochainComplex.DerivedTensor
-open CochainComplex.ExtendScalars
+open CategoryTheory CategoryTheory.MonoidalCategory _root_.Stacks.StacksDraft.DerivedHom
+open _root_.Stacks.CochainComplex.DerivedTensor
+open _root_.Stacks.CochainComplex.ExtendScalars
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance] Dualizing.extendScalarsAdditiveOfRingHom
+attribute [local instance] Stacks.Dualizing.extendScalarsAdditiveOfRingHom
 
 universe uR uA uM
 
@@ -79,8 +79,8 @@ theorem Q_map_homComplexChangeOfRingsMap_scalarLift
       [I.IsKInjective]
       (q : (CochainComplex.restrictScalarsLarge.{max uR uA uM, max uR uA uM, max uR uA uM}
         f').obj J ⟶ I),
-    let adj := (ModuleCat.extendRestrictScalarsAdj.{max uR uA uM} f').mapHomologicalComplex
-      (ComplexShape.up ℤ)
+    let adj := (CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uA uM} f')
+      (ComplexShape.up ℤ))
     let Z := CochainComplex.HomComplexR (ULift.{max uR uA uM} A)
       ((CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM, max uR uA uM} f').obj K₀) J
     let P := (CochainComplex.restrictScalarsLarge.{max uR uA uM, max uR uA uM, max uR uA uM}
@@ -122,8 +122,8 @@ theorem inv_Q_map_homComplexChangeOfRingsMap_scalarLift
         f').obj J ⟶ I)
       [IsIso (DerivedCategory.Q.map
         (Stacks.DerivedHom.BaseChange.homComplexChangeOfRingsMap f' K₀ J I q))],
-    let adj := (ModuleCat.extendRestrictScalarsAdj.{max uR uA uM} f').mapHomologicalComplex
-      (ComplexShape.up ℤ)
+    let adj := (CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uA uM} f')
+      (ComplexShape.up ℤ))
     let Z := CochainComplex.HomComplexR (ULift.{max uR uA uM} A)
       ((CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM, max uR uA uM} f').obj K₀) J
     let P := (CochainComplex.restrictScalarsLarge.{max uR uA uM, max uR uA uM, max uR uA uM}
@@ -177,8 +177,8 @@ theorem derivedHomChangeOfRingsModelIso_hom_scalarLift_transpose
         (kFlat_scalarLift.{uR, max uR uA uM} R L hL)
     letI := quasiIso_homComplexChangeOfRingsMap_of_kFlat f' K₀ J I q T.B T.alphaB
       (kFlat_scalarLift.{uR, max uR uA uM} R L hL)
-    let adj := (ModuleCat.extendRestrictScalarsAdj.{max uR uA uM} f').mapHomologicalComplex
-      (ComplexShape.up ℤ)
+    let adj := (CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uA uM} f')
+      (ComplexShape.up ℤ))
     let Z := CochainComplex.HomComplexR (ULift.{max uR uA uM} A)
       ((CochainComplex.extendScalarsLarge.{max uR uA uM, max uR uA uM, max uR uA uM} f').obj K₀) J
     let P := (CochainComplex.restrictScalarsLarge.{max uR uA uM, max uR uA uM, max uR uA uM}

@@ -59,9 +59,10 @@ not available; `r • 𝟙` is the one morphism whose image can be computed from
   and [Tag 09LS](https://stacks.math.columbia.edu/tag/09LS) for its left derived functor.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -108,16 +109,16 @@ theorem tensorCompFunctor_map_smul_id (N : Bimodule A B) (M : DifferentialGraded
 comparison `DifferentialGraded.Bimodule.tensorCompFunctor_quotient` of Tag 09LM identifies
 `- ⊗_A N` followed by the quotient functor with the quotient functor followed by `- ⊗_A N`, and
 the quotient functor is `R`-linear. -/
-theorem tensorHomotopyFunctor_map_smul_id (N : Bimodule A B) (X : HomotopyCategory A) (r : R) :
+theorem tensorHomotopyFunctor_map_smul_id (N : Bimodule A B) (X : DifferentialGradedModule.HomotopyCategory A) (r : R) :
     (tensorHomotopyFunctor N).map (r • 𝟙 X) = r • 𝟙 ((tensorHomotopyFunctor N).obj X) := by
   have hid : (toHomotopyCategory A).map (r • 𝟙 X.as) = r • 𝟙 X := by
-    exact Functor.map_smul_id _ _ _
+    exact CategoryTheory.Functor.map_smul_id _ _ _
   let e := tensorCompFunctor_quotient N
   have hsrc : (tensorCompFunctor N ⋙ toHomotopyCategory B).map (r • 𝟙 X.as) =
       r • 𝟙 ((tensorCompFunctor N ⋙ toHomotopyCategory B).obj X.as) := by
     change (toHomotopyCategory B).map ((tensorCompFunctor N).map (r • 𝟙 X.as)) = _
     rw [tensorCompFunctor_map_smul_id]
-    exact Functor.map_smul_id _ _ _
+    exact CategoryTheory.Functor.map_smul_id _ _ _
   have hnat := e.hom.naturality (r • 𝟙 X.as)
   rw [hsrc, Linear.smul_comp, Category.id_comp] at hnat
   refine (cancel_epi (e.hom.app X.as)).mp ?_
@@ -126,26 +127,26 @@ theorem tensorHomotopyFunctor_map_smul_id (N : Bimodule A B) (X : HomotopyCatego
 
 /-- Tensoring with `N` on `K(A, d)` followed by localization of `D(B, d)` carries `r • 𝟙 X` to
 `r • 𝟙`, the localization functor being `R`-linear. -/
-theorem tensorFunctorToDerivedCategory_map_smul_id (N : Bimodule A B) (X : HomotopyCategory A)
+theorem tensorFunctorToDerivedCategory_map_smul_id (N : Bimodule A B) (X : DifferentialGradedModule.HomotopyCategory A)
     (r : R) :
     (tensorFunctorToDerivedCategory N).map (r • 𝟙 X) =
       r • 𝟙 ((tensorFunctorToDerivedCategory N).obj X) := by
   change (quasiIsomorphisms' B).Q.map ((tensorHomotopyFunctor N).map (r • 𝟙 X)) = _
   rw [tensorHomotopyFunctor_map_smul_id]
-  exact Functor.map_smul_id _ _ _
+  exact CategoryTheory.Functor.map_smul_id _ _ _
 
 /-- The derived tensor product carries `r • 𝟙` to `r • 𝟙` at the image in `D(A, d)` of an object
 of `K(A, d)` orthogonal on the left to the acyclic modules. At such an object the comparison
 `- ⊗_A^𝐋 N → - ⊗_A N` is invertible, so the identity transfers from
 `DifferentialGraded.Bimodule.tensorFunctorToDerivedCategory_map_smul_id` through its naturality
 square. -/
-theorem derivedTensorFunctor_map_smul_id_q (N : Bimodule A B) (X : HomotopyCategory A)
+theorem derivedTensorFunctor_map_smul_id_q (N : Bimodule A B) (X : DifferentialGradedModule.HomotopyCategory A)
     (hX : (acyclic' A).leftOrthogonal X) (r : R) :
     (derivedTensorFunctor N).map (r • 𝟙 ((quasiIsomorphisms' A).Q.obj X)) =
       r • 𝟙 ((derivedTensorFunctor N).obj ((quasiIsomorphisms' A).Q.obj X)) := by
   have := isIso_derivedTensorFunctorCounit_app_of_leftOrthogonal N X hX
   have hnat := (derivedTensorFunctorCounit N).naturality (r • 𝟙 X)
-  rw [Functor.comp_map, Functor.map_smul_id, tensorFunctorToDerivedCategory_map_smul_id] at hnat
+  rw [Functor.comp_map, CategoryTheory.Functor.map_smul_id, tensorFunctorToDerivedCategory_map_smul_id] at hnat
   refine (cancel_mono ((derivedTensorFunctorCounit N).app X)).mp (hnat.trans ?_)
   rw [Linear.comp_smul, Linear.smul_comp, Category.comp_id, Category.id_comp]
 
@@ -170,7 +171,7 @@ instance derivedTensorFunctor_linear (N : Bimodule A B) :
     ((quasiIsomorphisms' A).Q.objPreimage X)
   have : IsIso ((quasiIsomorphisms' A).Q.map s) :=
     Localization.inverts (quasiIsomorphisms' A).Q (quasiIsomorphisms' A) s hs
-  refine Functor.map_smul_id_of_iso _
+  refine CategoryTheory.Functor.map_smul_id_of_iso _
     ((asIso ((quasiIsomorphisms' A).Q.map s) ≪≫
       (quasiIsomorphisms' A).Q.objObjPreimageIso X).symm) r ?_
   exact derivedTensorFunctor_map_smul_id_q N P hP r
@@ -181,7 +182,7 @@ both directions: its functor is `- ⊗_A^𝐋 N`, which is `R`-linear, and the q
 `R`-linear equivalence is `R`-linear. -/
 @[stacks 09S7 "the R-linearity of the equivalence and of its quasi-inverse"]
 theorem derivedTensorEquivalence_linear (N : Bimodule A B)
-    [IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule)]
+    [CategoryTheory.IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule)]
     (h2 : ∀ X : derivedCategory' B,
       (∀ (n : ℤ) (f : (toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule ⟶
         X⟦n⟧), f = 0) → IsZero X)
@@ -195,3 +196,4 @@ theorem derivedTensorEquivalence_linear (N : Bimodule A B)
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

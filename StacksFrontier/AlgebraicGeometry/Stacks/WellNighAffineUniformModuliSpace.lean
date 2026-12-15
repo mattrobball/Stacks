@@ -47,18 +47,20 @@ existence étale locally on `Spec C`, by Stacks 07S0, 03JE and 0DT9 applied to `
 * [Stacks Project, Tag 0DUP](https://stacks.math.columbia.edu/tag/0DUP)
 -/
 
+namespace Stacks
 universe u w
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
 open AlgebraicGeometry.GroupoidScheme
 
 noncomputable section
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A 1-morphism from a well-nigh affine algebraic stack to an algebraic space which is a
 categorical moduli space among affine algebraic spaces is a categorical moduli space.** -/
@@ -70,8 +72,8 @@ theorem isCategoricalModuliSpace_of_isWellNighAffine (𝒳 : AlgebraicStacks.{u,
   obtain ⟨U, R, s, t, c, hG, hU, hR, hs, ht, ⟨E⟩⟩ :=
     hasAffineFiniteLocallyFreeGroupoidPresentation_of_isWellNighAffine B S hS 𝒳 h𝒳
   let G := Space.representedGroupoidScheme s t c hG
-  have : IsAffine G.objects.left := hU
-  have : IsAffine G.arrows.left := hR
+  have : AlgebraicGeometry.IsAffine G.objects.left := hU
+  have : AlgebraicGeometry.IsAffine G.arrows.left := hR
   have : IsFiniteLocallyFree G.source.left := hs
   have : IsFiniteLocallyFree G.target.left := ht
   have hUc : B.Contains G.objects.left := U.left.property
@@ -123,3 +125,4 @@ end AlgebraicGeometry.Stack
 end
 
 end
+end Stacks

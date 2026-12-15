@@ -40,11 +40,13 @@ a consumer apply the result to the base change already in hand. The corresponden
 * [Stacks Project, Tag 0BUR](https://stacks.math.columbia.edu/tag/0BUR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- The support of the base change of a finite module is the inverse image of its support. This
 is `IsBaseChange.support_eq_preimage_comap` for the model base change `A' ⊗[A] M`. -/
@@ -53,8 +55,8 @@ private theorem support_tensorProduct_eq_preimage_comap (A A' : Type*) [CommRing
     [CommRing A'] [Algebra A A'] (M : Type*) [AddCommGroup M] [Module A M] [Module.Finite A M] :
     Module.support A' (A' ⊗[A] M) =
       PrimeSpectrum.comap (algebraMap A A') ⁻¹' Module.support A M :=
-  (IsBaseChange.of_equiv (LinearEquiv.refl A' (A' ⊗[A] M))
-    (f := TensorProduct.mk A A' M 1) fun _ ↦ rfl).support_eq_preimage_comap
+  (IsBaseChange.support_eq_preimage_comap (IsBaseChange.of_equiv (LinearEquiv.refl A' (A' ⊗[A] M))
+    (f := TensorProduct.mk A A' M 1) fun _ ↦ rfl))
 
 /-- **The unramified locus commutes with base change, at a prime.** Let `R → A` be of finite
 type, let `A'` be the base change of `A` along an arbitrary `R → R'` and let `q'` be a prime of
@@ -87,3 +89,4 @@ theorem isUnramifiedAt_iff_isUnramifiedAt_of_isPushout (R A R' A' : Type*) [Comm
 end Algebra
 
 end
+end Stacks

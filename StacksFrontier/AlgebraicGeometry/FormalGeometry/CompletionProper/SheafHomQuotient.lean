@@ -291,19 +291,19 @@ public theorem isIso_globalSectionsToLimit_of_hasProperSupport (A : Type u) [Com
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
     IsIso (globalSectionsToLimit (baseIdealSheaf A I f) H) := by
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : H.obj.IsCoherent := H.property
-  have : H.obj.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent H.obj
+  have : (Root.SheafOfModules.IsCoherent H.obj) := H.property
+  have : H.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent H.obj
   obtain ⟨J, hJ, hHann⟩ := exists_isProper_annihilatedByKer_of_hasProperSupport f H.obj hH
   have hHbot : idealPowerMultiple J 1 H.obj = ⊥ :=
     (annihilatedByKer_subschemeι_iff_idealPowerMultiple_one J H.obj).1 hHann
-  have hunit : (_root_.SheafOfModules.unit X.ringCatSheaf).IsCoherent :=
+  have hunit : (Root.SheafOfModules.IsCoherent (_root_.SheafOfModules.unit X.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent X
-  have hQcoh : (idealPowerQuotient J 1
-      (_root_.SheafOfModules.unit X.ringCatSheaf)).IsCoherent :=
+  have hQcoh : (Root.SheafOfModules.IsCoherent (idealPowerQuotient J 1
+      (_root_.SheafOfModules.unit X.ringCatSheaf))) :=
     isCoherent_idealPowerQuotient J 1 (_root_.SheafOfModules.unit X.ringCatSheaf)
   have : (idealPowerQuotient J 1
       (_root_.SheafOfModules.unit X.ringCatSheaf)).IsQuasicoherent :=
-    _root_.isQuasicoherent_of_isCoherent
+    isQuasicoherent_of_isCoherent
       (idealPowerQuotient J 1 (_root_.SheafOfModules.unit X.ringCatSheaf))
   let Q : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf :=
     ⟨idealPowerQuotient J 1 (_root_.SheafOfModules.unit X.ringCatSheaf), hQcoh⟩

@@ -295,7 +295,7 @@ def qcAbelianSlicePushforwardIso
     (Over.map f).sheafPushforwardCocontinuous AddCommGrpCat.{max (u + 1) v}
         (S.qcSite.grothendieckTopology.over X) (S.qcSite.grothendieckTopology.over Y) ≅
       qcAbelianSliceDirectImage.{u, w, v} S f :=
-  (Over.mapPullbackAdj f).sheafPushforwardCocontinuousIso AddCommGrpCat.{max (u + 1) v}
+  (CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj f)) AddCommGrpCat.{max (u + 1) v})
 
 /-- Direct image along `f` on the localized quasi-compact sites preserves injective objects:
 the cocontinuous form of it does, its left adjoint being restriction along `Over.map f`, which
@@ -498,15 +498,15 @@ localization functor to the bounded below derived category being a localization,
 it is fully faithful on natural transformations out of it, which is what produces the map. -/
 def qcDerivedComparisonUnit :
     𝟭 (DerivedCategory.Plus (Sheaf (S.zariskiTopology.over X) AddCommGrpCat.{max (u + 1) v})) ⟶
-      (qcAbelianInverseImage.{u, w, v} S X).mapDerivedCategoryPlus ⋙
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (qcAbelianInverseImage.{u, w, v} S X)) ⋙
         (qcAbelianDirectImage.{u, w, v} S X).rightDerivedFunctorPlus :=
   (Localization.fullyFaithfulWhiskeringLeft DerivedCategory.Plus.Qh
     (HomotopyCategory.Plus.quasiIso
       (Sheaf (S.zariskiTopology.over X) AddCommGrpCat.{max (u + 1) v})) _).preimage
-      (Functor.whiskerRight (Functor.mapHomotopyCategoryPlusIdComparison
+      (Functor.whiskerRight (CategoryTheory.Functor.mapHomotopyCategoryPlusIdComparison
             (Sheaf (S.zariskiTopology.over X) AddCommGrpCat.{max (u + 1) v}))
           DerivedCategory.Plus.Qh ≫
-        Functor.whiskerRight (Functor.mapHomotopyCategoryPlusNatTrans
+        Functor.whiskerRight (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans
             (qcAbelianComparisonAdjunction.{u, w, v} S X).unit) DerivedCategory.Plus.Qh ≫
         Functor.whiskerRight (Functor.mapHomotopyCategoryPlusCompIso
             (Iso.refl (qcAbelianInverseImage.{u, w, v} S X ⋙
@@ -514,7 +514,7 @@ def qcDerivedComparisonUnit :
         Functor.whiskerLeft (qcAbelianInverseImage.{u, w, v} S X).mapHomotopyCategoryPlus
           (qcAbelianDirectImage.{u, w, v} S X).rightDerivedFunctorPlusUnith ≫
         Functor.whiskerRight
-          (qcAbelianInverseImage.{u, w, v} S X).mapDerivedCategoryPlusFactorsh.inv
+          (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (qcAbelianInverseImage.{u, w, v} S X)).inv
           (qcAbelianDirectImage.{u, w, v} S X).rightDerivedFunctorPlus)
 
 end ClauseThree
@@ -539,7 +539,7 @@ instance qcAbelianInverseImage_rightDerivedFunctorPlusUnit_isIso (T : S.category
     [HasSheafify (S.zariskiTopology.over T) AddCommGrpCat.{max (u + 1) v}]
     [EnoughInjectives (Sheaf (S.zariskiTopology.over T) AddCommGrpCat.{max (u + 1) v})] :
     IsIso (qcAbelianInverseImage.{u, w, v} S T).rightDerivedFunctorPlusUnith :=
-  Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology _
+  CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology _
 
 /-- **The mate of the strict square `ε_{X,*} ∘ f_{Zar,*} = f_{qc,*} ∘ ε_{Y,*}` of Stacks 0EZ2 on
 abelian sheaves:** the natural map `ε_Y^{-1} f_{Zar,*} ⟶ f_{qc,*} ε_X^{-1}` of inverse images,
@@ -572,7 +572,7 @@ def qcDerivedComparisonBaseChangeOnHomotopy :
     Functor.whiskerRight (Functor.mapHomotopyCategoryPlusCompIso
         (Iso.refl (sliceDirectImage S f AddCommGrpCat.{max (u + 1) v} ⋙
           qcAbelianInverseImage.{u, w, v} S Y))).hom DerivedCategory.Plus.Qh ≫
-    Functor.whiskerRight (Functor.mapHomotopyCategoryPlusNatTrans
+    Functor.whiskerRight (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans
         (qcAbelianComparisonBaseChange.{u, w, v} S f)) DerivedCategory.Plus.Qh ≫
     Functor.whiskerRight (Functor.mapHomotopyCategoryPlusCompIso
         (Iso.refl (qcAbelianInverseImage.{u, w, v} S X ⋙

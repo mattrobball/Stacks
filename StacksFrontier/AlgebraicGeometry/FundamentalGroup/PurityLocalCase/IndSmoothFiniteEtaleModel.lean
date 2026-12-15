@@ -67,10 +67,10 @@ private lemma exists_finiteEtale_model_over_open_of_preimage_le
     {S : Scheme.{u}} (f : D ⟶ (Functor.const I).obj S) (g : c.pt ⟶ S)
     [∀ i : I, QuasiCompact (f.app i)] (hcomm : ∀ i, c.π.app i ≫ f.app i = g)
     (W : S.Opens) (hW : IsCompact (W : Set S)) (V : c.pt.Opens)
-    (hV : IsCompact (V : Set c.pt)) (hle : g ⁻¹ᵁ W ≤ V) (Y : FiniteEtaleOver V.toScheme) :
+    (hV : IsCompact (V : Set c.pt)) (hle : g ⁻¹ᵁ W ≤ V) (Y : AlgebraicGeometry.FiniteEtaleOver V.toScheme) :
     ∃ (i : I) (Vi : (D.obj i).Opens) (gV : V.toScheme ⟶ Vi.toScheme),
       gV ≫ Vi.ι = V.ι ≫ c.π.app i ∧ f.app i ⁻¹ᵁ W ≤ Vi ∧
-      ∃ Bi : FiniteEtaleOver Vi.toScheme, Nonempty (Y ≅ (finiteEtaleBaseChange gV).obj Bi) := by
+      ∃ Bi : AlgebraicGeometry.FiniteEtaleOver Vi.toScheme, Nonempty (Y ≅ (AlgebraicGeometry.finiteEtaleBaseChange gV).obj Bi) := by
   obtain ⟨i, Vi, hVi, hpre⟩ := exists_preimage_eq D c hc V hV
   have hpre' : c.π.app i ⁻¹ᵁ (Vi ⊔ f.app i ⁻¹ᵁ W) = V := by
     rw [Scheme.Hom.preimage_sup, hpre, ← Scheme.Hom.comp_preimage, hcomm,
@@ -84,7 +84,7 @@ private lemma exists_finiteEtale_model_over_open_of_preimage_le
   have (j : Over i) : QuasiSeparatedSpace ((opensDiagram D i (Vi ⊔ f.app i ⁻¹ᵁ W)).obj j) :=
     (isQuasiSeparated_iff_quasiSeparatedSpace _ (D.map j.hom ⁻¹ᵁ (Vi ⊔ f.app i ⁻¹ᵁ W)).is_open').mp
       (.of_quasiSeparatedSpace _)
-  obtain ⟨j, Bj, hBj⟩ := exists_finiteEtale_model (opensDiagram D i (Vi ⊔ f.app i ⁻¹ᵁ W))
+  obtain ⟨j, Bj, hBj⟩ := AlgebraicGeometry.exists_finiteEtale_model (opensDiagram D i (Vi ⊔ f.app i ⁻¹ᵁ W))
     (opensCone D c i (Vi ⊔ f.app i ⁻¹ᵁ W)) (isLimitOpensCone D c hc i _) Y
   refine ⟨j.left, D.map j.hom ⁻¹ᵁ (Vi ⊔ f.app i ⁻¹ᵁ W),
     (opensCone D c i (Vi ⊔ f.app i ⁻¹ᵁ W)).π.app j, ?_, ?_, Bj, hBj⟩
@@ -95,14 +95,14 @@ private lemma exists_finiteEtale_model_over_open_of_preimage_le
 
 /-- Every point of a Noetherian normal scheme has an irreducible open neighbourhood: the scheme
 is a finite disjoint union of integral schemes. -/
-private lemma exists_isIrreducible_nhds_of_isNormal (X : Scheme.{u}) [IsNoetherian X]
-    [IsNormal X] (x : X) : ∃ U : X.Opens, x ∈ U ∧ IsIrreducible (U : Set X) := by
+private lemma exists_isIrreducible_nhds_of_isNormal (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
+    [AlgebraicGeometry.IsNormal X] (x : X) : ∃ U : X.Opens, x ∈ U ∧ IsIrreducible (U : Set X) := by
   classical
   obtain ⟨indices, hfinite, components, hnormalComponents, hintegral, ⟨iso⟩⟩ :=
-    (isNormal_iff_exists_iso_finite_coproduct_integral_normal X).mp inferInstance
+    (AlgebraicGeometry.isNormal_iff_exists_iso_finite_coproduct_integral_normal X).mp inferInstance
   let point := (sigmaMk components).symm (iso.hom x)
   let inclusion := Sigma.ι components point.1 ≫ iso.inv
-  have : IsIntegral (components point.1) := hintegral point.1
+  have : AlgebraicGeometry.IsIntegral (components point.1) := hintegral point.1
   refine ⟨inclusion.opensRange, ⟨point.2, ?_⟩, ?_⟩
   · change iso.inv (Sigma.ι components point.1 point.2) = x
     rw [← sigmaMk_mk]
@@ -125,9 +125,9 @@ private lemma exists_isAffineOpen_isPreirreducible_fiber_inter {X S : Scheme.{u}
     infer_instance
   have : IsLocallyNoetherian (f.fiber (f x)) :=
     LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField (f x))
-  have : IsNoetherian (f.fiber (f x)) := ⟨⟩
-  have : IsNormal (f.fiber (f x)) := isNormal_of_isRegular _
-    (@isRegular_of_smooth_over_field _ _ _ (f.fiberToSpecResidueField (f x)) hsmooth)
+  have : AlgebraicGeometry.IsNoetherian (f.fiber (f x)) := ⟨⟩
+  have : AlgebraicGeometry.IsNormal (f.fiber (f x)) := AlgebraicGeometry.isNormal_of_isRegular _
+    (@AlgebraicGeometry.isRegular_of_smooth_over_field _ _ _ (f.fiberToSpecResidueField (f x)) hsmooth)
   obtain ⟨W, hxW, hW⟩ := exists_isIrreducible_nhds_of_isNormal _ (f.asFiber x)
   obtain ⟨O, hO, hOW⟩ := (f.fiberι (f x)).isEmbedding.isInducing.isOpen_iff.mp W.is_open'
   have hxO : x ∈ O := by
@@ -179,8 +179,8 @@ along `gV` of every finite étale cover of `Vi` extends to `T`. -/
 private lemma mem_essImage_finiteEtaleBaseChange_of_fac {T X : Scheme.{u}} {p : T ⟶ X}
     {U Vi : X.Opens} {V : T.Opens} {gU : T ⟶ U.toScheme} (hgU : gU ≫ U.ι = p)
     {gV : V.toScheme ⟶ Vi.toScheme} (hgV : gV ≫ Vi.ι = V.ι ≫ p)
-    [(finiteEtaleBaseChange (U.ι ⁻¹ᵁ Vi).ι).EssSurj] (Bi : FiniteEtaleOver Vi.toScheme) :
-    (finiteEtaleBaseChange V.ι).essImage ((finiteEtaleBaseChange gV).obj Bi) := by
+    [(AlgebraicGeometry.finiteEtaleBaseChange (U.ι ⁻¹ᵁ Vi).ι).EssSurj] (Bi : AlgebraicGeometry.FiniteEtaleOver Vi.toScheme) :
+    (AlgebraicGeometry.finiteEtaleBaseChange V.ι).essImage ((AlgebraicGeometry.finiteEtaleBaseChange gV).obj Bi) := by
   let gVU : V.toScheme ⟶ (U.ι ⁻¹ᵁ Vi).toScheme :=
     IsOpenImmersion.lift (U.ι ⁻¹ᵁ Vi).ι (V.ι ≫ gU) (by
       rintro _ ⟨x, rfl⟩
@@ -192,13 +192,13 @@ private lemma mem_essImage_finiteEtaleBaseChange_of_fac {T X : Scheme.{u}} {p : 
   have hfactor : gV = gVU ≫ t := by
     apply (cancel_mono Vi.ι).mp
     rw [Category.assoc, ht, ← Category.assoc, hgVU, Category.assoc, hgU, hgV]
-  obtain ⟨Y, ⟨eY⟩⟩ := Functor.EssSurj.mem_essImage (finiteEtaleBaseChange (U.ι ⁻¹ᵁ Vi).ι)
-    ((finiteEtaleBaseChange t).obj Bi)
-  exact ⟨(finiteEtaleBaseChange gU).obj Y,
-    ⟨(finiteEtaleBaseChangeComp V.ι gU (gVU ≫ (U.ι ⁻¹ᵁ Vi).ι) hgVU).symm.app Y ≪≫
-      (finiteEtaleBaseChangeComp gVU (U.ι ⁻¹ᵁ Vi).ι).app Y ≪≫
-      (finiteEtaleBaseChange gVU).mapIso eY ≪≫
-      (finiteEtaleBaseChangeComp gVU t gV hfactor).symm.app Bi⟩⟩
+  obtain ⟨Y, ⟨eY⟩⟩ := Functor.EssSurj.mem_essImage (AlgebraicGeometry.finiteEtaleBaseChange (U.ι ⁻¹ᵁ Vi).ι)
+    ((AlgebraicGeometry.finiteEtaleBaseChange t).obj Bi)
+  exact ⟨(AlgebraicGeometry.finiteEtaleBaseChange gU).obj Y,
+    ⟨(AlgebraicGeometry.finiteEtaleBaseChangeComp V.ι gU (gVU ≫ (U.ι ⁻¹ᵁ Vi).ι) hgVU).symm.app Y ≪≫
+      (AlgebraicGeometry.finiteEtaleBaseChangeComp gVU (U.ι ⁻¹ᵁ Vi).ι).app Y ≪≫
+      (AlgebraicGeometry.finiteEtaleBaseChange gVU).mapIso eY ≪≫
+      (AlgebraicGeometry.finiteEtaleBaseChangeComp gVU t gV hfactor).symm.app Bi⟩⟩
 
 /-- **The descent step of [Stacks, Tag 0EYC].** Let `A → B` be a local homomorphism of Noetherian
 local rings with `B` a filtered colimit of smooth `A`-algebras, and let `V ⊆ Spec B` be an open
@@ -216,14 +216,14 @@ public theorem exists_smooth_affine_model_of_indSmooth (A B : Type u) [CommRing 
       q.asIdeal.comap (algebraMap A B) ≠ IsLocalRing.maximalIdeal A → q ∈ V)
     (hpoint : ∃ q : PrimeSpectrum B,
       q ∈ V ∧ q.asIdeal.comap (algebraMap A B) = IsLocalRing.maximalIdeal A)
-    (W : FiniteEtaleOver V.toScheme) :
+    (W : AlgebraicGeometry.FiniteEtaleOver V.toScheme) :
     ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)) (U : X.Opens), Smooth f ∧ IsAffine X ∧
       (∀ x : X, f.base x ≠ IsLocalRing.closedPoint A → x ∈ U) ∧
       (∀ s : Spec (.of A), f.base ⁻¹' {s} ⊆ closure ((U : Set X) ∩ f.base ⁻¹' {s})) ∧
-      ((finiteEtaleBaseChange U.ι).EssSurj → (finiteEtaleBaseChange V.ι).essImage W) := by
+      ((AlgebraicGeometry.finiteEtaleBaseChange U.ι).EssSurj → (AlgebraicGeometry.finiteEtaleBaseChange V.ι).essImage W) := by
   classical
   obtain ⟨I, _, _, pres, f, haffine, hsmooth, hcomm⟩ :=
-    exists_limitPresentation_spec_of_indSmooth A B hind
+    AlgebraicGeometry.exists_limitPresentation_spec_of_indSmooth A B hind
   let D := pres.diag
   let π := pres.π
   have hlimit : IsLimit (Cone.mk _ π) := pres.isLimit

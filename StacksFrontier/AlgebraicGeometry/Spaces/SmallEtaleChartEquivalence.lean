@@ -61,13 +61,15 @@ continuous functor is its induced topology.
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Base change of the chosen étale covering families -/
 
@@ -83,24 +85,24 @@ instance BigFppfSite.etalePrecoverage_isStableUnderBaseChange (B : BigFppfSite.{
   let E₀ : PreZeroHypercover.{u + 1} Z := ⟨ι, X, f⟩
   let E₁ : PreZeroHypercover.{u + 1} W := ⟨ι, P, p₁⟩
   have hX : IsEtaleCovering (⟨Z, E₀⟩ : Covering B.Schemes) := by
-    change (E₀.map B.inclusion).presieve₀ ∈ Scheme.etalePrecoverage (B.inclusion.obj Z)
+    change (E₀.map B.inclusion).presieve₀ ∈ AlgebraicGeometry.Scheme.etalePrecoverage (B.inclusion.obj Z)
     rw [PreZeroHypercover.presieve₀_map,
       show E₀.presieve₀ = E.presieve₀ from hEq,
       ← PreZeroHypercover.presieve₀_map]
     exact hE.2
   have hP : IsEtaleCovering (⟨W, E₁⟩ : Covering B.Schemes) := by
-    change (E₁.map B.inclusion).presieve₀ ∈ Scheme.etalePrecoverage (B.inclusion.obj W)
+    change (E₁.map B.inclusion).presieve₀ ∈ AlgebraicGeometry.Scheme.etalePrecoverage (B.inclusion.obj W)
     exact Precoverage.mem_coverings_of_isPullback (fun i => B.inclusion.map (f i)) hX
       (B.inclusion.map g) (P := fun i => B.inclusion.obj (P i))
       (fun i => B.inclusion.map (p₁ i)) (fun i => B.inclusion.map (p₂ i))
       (fun i => (h i).map B.inclusion)
   obtain ⟨G, hG, hbase, hcomb⟩ := Space.exists_chosen_etaleCovering B ⟨W, E₁⟩ hP
   cases hbase
-  exact ⟨G.2, PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb, hG⟩
+  exact ⟨G.2, CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb, hG⟩
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 namespace SmallEtale
@@ -170,9 +172,9 @@ theorem precoverage_eq_comap :
   · rintro ⟨E, rfl, hE⟩
     exact ⟨E.map (toSchemes B S hS F), (PreZeroHypercover.presieve₀_map _).symm, hE⟩
   · rintro ⟨G, hRG, hG⟩
-    have hEtale (i : G.I₀) : Etale (B.inclusion.map (G.f i)) := by
+    have hEtale (i : G.I₀) : AlgebraicGeometry.Etale (B.inclusion.map (G.f i)) := by
       simpa [PreZeroHypercover.map] using
-        ((Scheme.presieve₀_mem_precoverage_iff (P := @Etale) (G.map B.inclusion)).mp hG.2).2 i
+        ((AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (P := @AlgebraicGeometry.Etale) (G.map B.inclusion)).mp hG.2).2 i
     let E : PreZeroHypercover.{u + 1} A :=
       { I₀ := G.I₀
         X i := ⟨CostructuredArrow.mk (yoneda.map
@@ -214,13 +216,13 @@ stability of étaleness under base change. -/
 theorem presheaf_etale_yoneda_map {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {V U : BigFppfOver B S hS} {a : yoneda.obj V ⟶ G} {c : yoneda.obj U ⟶ G} (l : V ⟶ U)
     (ha : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hc : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c)
     (hl : yoneda.map l ≫ c = a) :
-    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map l) :=
   presheaf_yoneda_map_of_inverseImage B S hS (P := @AlgebraicGeometry.Etale.{u}) inferInstance l
     (etale_of_comp_etale_chart B S hS ha hc hl)
@@ -236,15 +238,15 @@ noncomputable def chartLocalizationObj
   let f := yonedaEquiv α
   have hα : yoneda.map f = α := yonedaEquiv.injective rfl
   have hA : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf α := A.property
   rw [← hα] at hA
-  have hf : Etale ((BigFppfOver.toScheme B S hS).map f) :=
+  have hf : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map f) :=
     MorphismProperty.of_relative_map (P := MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) (F := yoneda) hA
   have hcomp : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (α ≫ φ) := by
     simpa [hα] using etale_comp_of_scheme B S hS f φ hf X.property
   exact Over.mk (Y := ⟨CostructuredArrow.mk (α ≫ φ), hcomp⟩)
@@ -369,7 +371,7 @@ localization of the small étale site of `F` at that chart. The equivalence pres
 arrow to `X`, not just the underlying scheme over `S`. -/
 @[stacks 04M0]
 theorem smallEtaleEquivalenceOverChart
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (_hF : IsAlgebraicSpace B S hS F)
     (X : SmallEtale B S hS F) :
@@ -403,7 +405,7 @@ theorem smallEtaleEquivalenceOverChart
         Over.forget X ⋙ SmallEtale.toSchemes B S hS F :=
       Functor.hext (fun _ => rfl) (fun _ _ _ => HEq.rfl)
     have hΦcov : CoverPreserving K L Φ := by
-      refine coverPreserving_of_generators Φ Psrc L ?_
+      refine CategoryTheory.coverPreserving_of_generators Φ Psrc L ?_
       intro A R hR
       obtain ⟨E, rfl, hE⟩ := (SmallEtale.mem_precoverage_iff B S hS (yoneda.obj U)).mp hR
       rw [← Sieve.generate_map_eq_functorPushforward]
@@ -415,7 +417,7 @@ theorem smallEtaleEquivalenceOverChart
       · simp [PreZeroHypercover.presieve₀_map]
       · exact etaleCovering_map_of_comp_eq B _ hΦscheme E hE
     have hΨcov : CoverPreserving L K Ψ := by
-      refine coverPreserving_of_generators Ψ Q K ?_
+      refine CategoryTheory.coverPreserving_of_generators Ψ Q K ?_
       intro A R hR
       change R.map (Over.forget X) ∈ PF ((Over.forget X).obj A) at hR
       obtain ⟨E, hEeq, hE⟩ := (SmallEtale.mem_precoverage_iff B S hS F
@@ -506,3 +508,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -75,13 +75,15 @@ The abutment of the spectral sequence is *not* made functorial here; nor is the 
 * [Stacks Project, Tag 012O](https://stacks.math.columbia.edu/tag/012O)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 variable {D : Type u} [Category.{v} D] [Abelian D]
 
@@ -89,22 +91,23 @@ variable {D : Type u} [Category.{v} D] [Abelian D]
 homology: the map on cycles is determined by the middle component because `iCycles` is a
 monomorphism, and `homologyπ` is an epimorphism. -/
 lemma homologyMap_eq_of_τ₂ {A B : ShortComplex D} (φ ψ : A ⟶ B) (h : φ.τ₂ = ψ.τ₂) :
-    homologyMap φ = homologyMap ψ := by
-  have hc : cyclesMap φ = cyclesMap ψ := by
-    rw [← cancel_mono B.iCycles, cyclesMap_i, cyclesMap_i, h]
-  rw [← cancel_epi A.homologyπ, homologyπ_naturality, homologyπ_naturality, hc]
+    CategoryTheory.ShortComplex.homologyMap φ = CategoryTheory.ShortComplex.homologyMap ψ := by
+  have hc : CategoryTheory.ShortComplex.cyclesMap φ = CategoryTheory.ShortComplex.cyclesMap ψ := by
+    rw [← cancel_mono B.iCycles, CategoryTheory.ShortComplex.cyclesMap_i, CategoryTheory.ShortComplex.cyclesMap_i, h]
+  rw [← cancel_epi A.homologyπ, CategoryTheory.ShortComplex.homologyπ_naturality, CategoryTheory.ShortComplex.homologyπ_naturality, hc]
 
 /-- A square of short complexes whose vertical sides are isomorphisms and which commutes in the
 middle component induces a commuting square in homology. -/
 lemma homologyMap_comp_homologyMapIso_hom {A A' B B' : ShortComplex D} (u : A ⟶ A') (v : B ⟶ B')
     (eA : A ≅ B) (eA' : A' ≅ B') (h : u.τ₂ ≫ eA'.hom.τ₂ = eA.hom.τ₂ ≫ v.τ₂) :
-    homologyMap u ≫ (homologyMapIso eA').hom = (homologyMapIso eA).hom ≫ homologyMap v := by
-  rw [homologyMapIso_hom, homologyMapIso_hom, ← homologyMap_comp, ← homologyMap_comp]
-  exact homologyMap_eq_of_τ₂ _ _ (by rw [comp_τ₂, comp_τ₂, h])
+    CategoryTheory.ShortComplex.homologyMap u ≫ (CategoryTheory.ShortComplex.homologyMapIso eA').hom = (CategoryTheory.ShortComplex.homologyMapIso eA).hom ≫ CategoryTheory.ShortComplex.homologyMap v := by
+  rw [CategoryTheory.ShortComplex.homologyMapIso_hom, CategoryTheory.ShortComplex.homologyMapIso_hom, ← CategoryTheory.ShortComplex.homologyMap_comp, ← CategoryTheory.ShortComplex.homologyMap_comp]
+  exact homologyMap_eq_of_τ₂ _ _ (by rw [CategoryTheory.ShortComplex.comp_τ₂, CategoryTheory.ShortComplex.comp_τ₂, h])
 
 end CategoryTheory.ShortComplex
 
 namespace HomologicalComplex₂
+open scoped _root_.HomologicalComplex₂
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -154,7 +157,7 @@ lemma isoTwoPage_naturality (g : E ⟶ E') (q : ℤ) {M M' : CochainComplex C �
     (g.comm 1 2 (p, q) one_add_one_eq_two zero_le_one).symm
   rw [← cancel_epi (E.iso 1 2 (p, q) one_add_one_eq_two zero_le_one).hom, reassoc_of% hcomm,
     iso_hom_comp_isoTwoPage_hom, ← Category.assoc, iso_hom_comp_isoTwoPage_hom]
-  exact ShortComplex.homologyMap_comp_homologyMapIso_hom
+  exact CategoryTheory.ShortComplex.homologyMap_comp_homologyMapIso_hom
     ((HomologicalComplex.shortComplexFunctor C _ (p, q)).map (g.hom 1 zero_le_one))
     ((HomologicalComplex.shortComplexFunctor C _ p).map ν) _ _ (by
       rw [lineScIso_hom_τ₂, lineScIso_hom_τ₂]
@@ -172,7 +175,7 @@ noncomputable abbrev cycles₂ (K : HomologicalComplex₂ C (ComplexShape.up ℤ
     [K.HasTotal (ComplexShape.up ℤ)] (r p n : ℤ) :
     Subobject ((K.total (ComplexShape.up ℤ)).X n) :=
   FilteredComplexSpectralSequence.cycles (K.total (ComplexShape.up ℤ))
-    (K.stepSubobject fun (_ : ℤ) j => j) r p n
+    ((stepSubobject K) fun (_ : ℤ) j => j) r p n
 
 /-- The boundaries `D_r^{p,q}` of the second filtration of `Tot(K^{•,•})`. -/
 noncomputable abbrev boundaries₂
@@ -180,11 +183,11 @@ noncomputable abbrev boundaries₂
     [K.HasTotal (ComplexShape.up ℤ)] (r p n : ℤ) :
     Subobject ((K.total (ComplexShape.up ℤ)).X n) :=
   FilteredComplexSpectralSequence.boundaries (K.total (ComplexShape.up ℤ))
-    (K.stepSubobject fun (_ : ℤ) j => j) r p n
+    ((stepSubobject K) fun (_ : ℤ) j => j) r p n
 
 omit [K.HasTotal (ComplexShape.up ℤ)] [L.HasTotal (ComplexShape.up ℤ)] in
 /-- The morphism of rows `K^{•,p} ⟶ L^{•,p}` induced by a morphism of double complexes. -/
-def rowHom (φ : K ⟶ L) (p : ℤ) : K.row p ⟶ L.row p where
+def rowHom (φ : K ⟶ L) (p : ℤ) : (row K p) ⟶ (row L p) where
   f q := (φ.f q).f p
   comm' q q' _ := by
     rw [← HomologicalComplex.comp_f, ← HomologicalComplex.comp_f, φ.comm]
@@ -198,8 +201,8 @@ lemma rowHom_f (φ : K ⟶ L) (p q : ℤ) : (rowHom φ p).f q = (φ.f q).f p := 
 `⨁_{j ≥ p} L^{i,j} ⊆ Tot(L^{•,•})^n`. -/
 lemma exists_stepSubobject₂_le (φ : K ⟶ L) (p n : ℤ) :
     (Subobject.«exists» ((HomologicalComplex₂.total.map φ (ComplexShape.up ℤ)).f n)).obj
-        (K.stepSubobject (fun (_ : ℤ) j => j) p n) ≤
-      L.stepSubobject (fun (_ : ℤ) j => j) p n :=
+        ((stepSubobject K (fun (_ : ℤ) j => j) p n)) ≤
+      (stepSubobject L (fun (_ : ℤ) j => j) p n) :=
   Subobject.exists_le_of_comm _
     ((Stacks.Cohomology.CechSpectral.totalFiltrationStepMap (fun (_ : ℤ) j => j)
       (fun _ _ => le_rfl) (fun _ _ => Int.le_add_one le_rfl) φ p).f n)
@@ -227,7 +230,7 @@ lemma rowCycles_cyclesMap₂ (φ : K ⟶ L) (r p q : ℤ) (hr : r ≤ 1) :
       HomologicalComplex.cyclesMap (rowHom φ p) q ≫ rowCycles (K := L) r p q hr := by
   rw [← cancel_mono (cycles₂ L r p (p + q)).arrow, Category.assoc, cyclesMap₂_arrow,
     rowCycles_arrow_assoc, Category.assoc, rowCycles_arrow,
-    HomologicalComplex.cyclesMap_i_assoc, rowHom_f, ιTotal_map]
+    HomologicalComplex.cyclesMap_i_assoc, rowHom_f, HomologicalComplex₂.ιTotal_map]
 
 omit [K.HasTotal (ComplexShape.up ℤ)] [L.HasTotal (ComplexShape.up ℤ)] in
 /-- The identification of the cohomology of the row `K^{•,p}` with the `p`-th term of
@@ -276,7 +279,7 @@ include hδ hδ' hg in
 lemma isoOnePageRow_naturality (p q : ℤ) :
     (g.hom 1 zero_le_one).f (p, q) ≫ (isoOnePageRow L E' e' hδ' p q).hom =
       (isoOnePageRow K E e hδ p q).hom ≫ HomologicalComplex.homologyMap (rowHom φ p) q := by
-  refine iso_naturality_of_spec ((K.row p).homologyπ q) ((L.row p).homologyπ q) _ _
+  refine iso_naturality_of_spec (((row K p)).homologyπ q) (((row L p)).homologyπ q) _ _
     (HomologicalComplex.homologyπ_naturality (rowHom φ p) q) (isoOnePageRow K E e hδ p q)
     (isoOnePageRow L E' e' hδ' p q) _
     (rowCycles 1 p q le_rfl ≫ cokernel.π (Subobject.ofLE _ _ inf_le_right) ≫
@@ -333,8 +336,8 @@ lemma spectralSequence_congr {X : CochainComplex C ℤ}
 
 /-- The filtration `⨁_{j ≥ p} K^{i,j}` of `Tot(K^{•,•})` decreases in `p`. -/
 lemma antitone_stepSubobject₂ : ∀ p p' n : ℤ, p ≤ p' →
-    K.stepSubobject (fun (_ : ℤ) j => j) p' n ≤ K.stepSubobject (fun (_ : ℤ) j => j) p n :=
-  fun _ _ n hp => K.totalProjector_le _ _ (fun _ _ hj => hp.trans hj) n
+    (stepSubobject K (fun (_ : ℤ) j => j) p' n) ≤ (stepSubobject K (fun (_ : ℤ) j => j) p n) :=
+  fun _ _ n hp => (totalProjector_le (K := K) _ _ (fun _ _ hj => hp.trans hj) n)
 
 /-- **The second spectral sequence of a double complex.** The spectral sequence of `Tot(K^{•,•})`
 filtered by the second coordinate, with the filtration presented as `⨁_{j ≥ p} K^{i,j}` rather
@@ -342,7 +345,7 @@ than as the image of the subcomplex inclusion; `spectralSequence₂_eq` identifi
 `Stacks.Cohomology.CechSpectral.totalSpectralSequence₂Functor`. -/
 noncomputable abbrev spectralSequence₂ : CohomologicalSpectralSequence C 0 :=
   FilteredComplexSpectralSequence.spectralSequence (K.total (ComplexShape.up ℤ))
-    (K.stepSubobject fun (_ : ℤ) j => j) (antitone_stepSubobject₂ K)
+    ((stepSubobject K) fun (_ : ℤ) j => j) (antitone_stepSubobject₂ K)
 
 /-- The pages of `spectralSequence₂` are the quotients `Z_r^{p,q}/D_r^{p,q}` on the nose. -/
 noncomputable abbrev pageIso₂ (r p q n : ℤ) (hr : 0 ≤ r) (hn : n = p + q) :
@@ -350,7 +353,7 @@ noncomputable abbrev pageIso₂ (r p q n : ℤ) (hr : 0 ≤ r) (hn : n = p + q) 
       cokernel (Subobject.ofLE _ _ (inf_le_right :
         boundaries₂ K r p n ⊓ cycles₂ K r p n ≤ cycles₂ K r p n)) :=
   FilteredComplexSpectralSequence.eIso (K.total (ComplexShape.up ℤ))
-    (K.stepSubobject fun (_ : ℤ) j => j) (antitone_stepSubobject₂ K) r p q n hr hn
+    ((stepSubobject K) fun (_ : ℤ) j => j) (antitone_stepSubobject₂ K) r p q n hr hn
 
 /-- **The differentials of `spectralSequence₂` are induced by `d`.** This is the hypothesis `hδ`
 of [Stacks, Tag 0130] for `spectralSequence₂` and `pageIso₂`. -/
@@ -380,9 +383,9 @@ lemma spectralSequence₂_eq
     spectralSequence₂ K =
       (Stacks.Cohomology.CechSpectral.totalSpectralSequence₂Functor C).obj K :=
   spectralSequence_congr
-    (funext fun p => funext fun n => (K.mk_totalFiltration_ι_f _ _ _ p n).symm)
+    (funext fun p => funext fun n => ((mk_totalFiltration_ι_f K _ _ _ p n)).symm)
     (antitone_stepSubobject₂ K)
-    (CochainComplex.filtrationSubobject_antitone K.totalFiltration₂)
+    (CochainComplex.filtrationSubobject_antitone (totalFiltration₂ K))
 
 variable {K} {L : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ)}
   [L.HasTotal (ComplexShape.up ℤ)]
@@ -439,3 +442,4 @@ end Functorial
 end HomologicalComplex₂
 
 end
+end Stacks

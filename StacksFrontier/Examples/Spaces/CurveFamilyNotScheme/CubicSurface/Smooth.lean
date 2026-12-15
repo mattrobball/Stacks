@@ -143,30 +143,30 @@ variable (k : Type u) [Field k]
 /-- The equation `1 + x³ + y³ - t x y` of the chart with `t` as a third variable: `X 0 = t`,
 `X 1 = x`, `X 2 = y`. -/
 def cubicChartEquation₃ : MvPolynomial (Fin 3) k :=
-  1 + X 1 ^ 3 + X 2 ^ 3 - X 0 * X 1 * X 2
+  1 + _root_.MvPolynomial.X 1 ^ 3 + _root_.MvPolynomial.X 2 ^ 3 - _root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 * _root_.MvPolynomial.X 2
 
 /-- The identification `k[t, x, y] ≃ k[t][x, y]`, `X 0 ↦ t`, `X 1 ↦ x`, `X 2 ↦ y`. -/
 def chartVariablesEquiv : MvPolynomial (Fin 3) k ≃ₐ[k] MvPolynomial (Fin 2) (Polynomial k) :=
-  (finSuccEquiv k 2).trans (polynomialCoeffEquiv k (Fin 2)).symm
+  (_root_.MvPolynomial.finSuccEquiv k 2).trans (polynomialCoeffEquiv k (Fin 2)).symm
 
 /-- The identification `k[t, x, y] ≃ k[t][x, y]` sends `X 0` to `t`. -/
 theorem chartVariablesEquiv_X_zero :
-    chartVariablesEquiv k (X 0) = C Polynomial.X := by
+    chartVariablesEquiv k (_root_.MvPolynomial.X 0) = C Polynomial.X := by
   rw [chartVariablesEquiv, AlgEquiv.trans_apply, finSuccEquiv_X_zero, AlgEquiv.symm_apply_eq,
     polynomialCoeffEquiv_C_X]
 
 /-- The identification `k[t, x, y] ≃ k[t][x, y]` sends `X (j + 1)` to `X j`. -/
 theorem chartVariablesEquiv_X_succ (j : Fin 2) :
-    chartVariablesEquiv k (X j.succ) = X j := by
+    chartVariablesEquiv k (_root_.MvPolynomial.X j.succ) = _root_.MvPolynomial.X j := by
   rw [chartVariablesEquiv, AlgEquiv.trans_apply, finSuccEquiv_X_succ, AlgEquiv.symm_apply_eq,
     polynomialCoeffEquiv_X]
 
 /-- The identification `k[t, x, y] ≃ k[t][x, y]` sends `X 1` to `x`. -/
-theorem chartVariablesEquiv_X_one : chartVariablesEquiv k (X 1) = X 0 :=
+theorem chartVariablesEquiv_X_one : chartVariablesEquiv k (_root_.MvPolynomial.X 1) = _root_.MvPolynomial.X 0 :=
   chartVariablesEquiv_X_succ k 0
 
 /-- The identification `k[t, x, y] ≃ k[t][x, y]` sends `X 2` to `y`. -/
-theorem chartVariablesEquiv_X_two : chartVariablesEquiv k (X 2) = X 1 :=
+theorem chartVariablesEquiv_X_two : chartVariablesEquiv k (_root_.MvPolynomial.X 2) = _root_.MvPolynomial.X 1 :=
   chartVariablesEquiv_X_succ k 1
 
 /-- The identification `k[t, x, y] ≃ k[t][x, y]` carries the equation of the chart to itself. -/
@@ -189,7 +189,7 @@ def chartAlgEquiv :
 /-- **Euler's formula on the chart over `k`**: `3 = -(t ∂f/∂t + x ∂f/∂x + y ∂f/∂y)` modulo `f`. -/
 theorem three_eq_euler_cubicChartEquation₃ :
     (3 : MvPolynomial (Fin 3) k ⧸ Ideal.span {cubicChartEquation₃ k}) =
-      -∑ j : Fin 3, Ideal.Quotient.mk _ (X j) *
+      -∑ j : Fin 3, Ideal.Quotient.mk _ (_root_.MvPolynomial.X j) *
         Ideal.Quotient.mk _ (pderiv j (cubicChartEquation₃ k)) := by
   simp only [← map_mul, ← map_sum, ← map_neg, ← map_ofNat (Ideal.Quotient.mk _) 3]
   rw [Ideal.Quotient.eq, Ideal.mem_span_singleton]
@@ -270,7 +270,7 @@ theorem smooth_cubicChartRing (hk : ringChar k ≠ 3) : Algebra.Smooth k (CubicC
   exact RingHom.smooth_algebraMap.mp h
 
 /-- **The cubic surface is regular.** Each chart ring is smooth over `k`, hence regular. -/
-theorem isRegular_cubicSurface (hk : ringChar k ≠ 3) : IsRegular (cubicSurface k) := by
+theorem isRegular_cubicSurface (hk : ringChar k ≠ 3) : AlgebraicGeometry.IsRegular (cubicSurface k) := by
   intro y
   have hy : y ∈ ⨆ j : Fin 3, (cubicChart k j).opensRange := by
     rw [iSup_opensRange_cubicChart]; trivial
@@ -298,7 +298,7 @@ theorem topologicalKrullDimAt_cubicSurface (hk : ringChar k ≠ 3) (y : cubicSur
   have hpre : f ⁻¹' {f y} = Set.univ := Set.eq_univ_of_forall fun _ => Subsingleton.elim _ _
   have hdim := topologicalKrullDimAt_eq_of_homeomorph
     ((Homeomorph.setCongr hpre).trans (Homeomorph.Set.univ (cubicSurface k))) ⟨y, rfl⟩
-  have hfib := localKrullDim_fiber_eq_of_smoothOfRelativeDimension 2 f (f y) (f.asFiber y)
+  have hfib := AlgebraicGeometry.localKrullDim_fiber_eq_of_smoothOfRelativeDimension 2 f (f y) (f.asFiber y)
   rw [← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim] at hfib
   have hpoint : (f.fiberHomeo (f y)) (f.asFiber y) = ⟨y, rfl⟩ := by
     apply Subtype.ext
@@ -326,7 +326,7 @@ theorem ringKrullDim_stalk_cubicSurface (hk : ringChar k ≠ 3) (y : cubicSurfac
     ringKrullDim ((cubicSurface k).presheaf.stalk y) = 2 := by
   have := smoothOfRelativeDimension_cubicSurfaceToSpec k hk
   have := SmoothOfRelativeDimension.smooth 2 (cubicSurfaceToSpec k)
-  rw [← topologicalKrullDimAt_eq_ringKrullDim_stalk_of_closed_point (cubicSurfaceToSpec k) y hy,
+  rw [← AlgebraicGeometry.topologicalKrullDimAt_eq_ringKrullDim_stalk_of_closed_point (cubicSurfaceToSpec k) y hy,
     topologicalKrullDimAt_cubicSurface k hk]
 
 /-! ### Smoothness over the affine line away from `t³ = 27` -/
@@ -334,15 +334,15 @@ theorem ringKrullDim_stalk_cubicSurface (hk : ringChar k ≠ 3) (y : cubicSurfac
 /-- **The Jacobian ideal of the chart over `k[t]` contains `3 (27 - t³)`.** -/
 theorem algebraMap_mul_eq_jacobian :
     algebraMap (Polynomial k) (CubicChartRing k) (3 * (27 - Polynomial.X ^ 3)) =
-      Ideal.Quotient.mk _ (-(27 - C (Polynomial.X ^ 3) + 9 * C Polynomial.X * X 0 * X 1) * X 0 +
-          C (Polynomial.X ^ 3) * X 0) *
+      Ideal.Quotient.mk _ (-(27 - C (Polynomial.X ^ 3) + 9 * C Polynomial.X * _root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1) * _root_.MvPolynomial.X 0 +
+          C (Polynomial.X ^ 3) * _root_.MvPolynomial.X 0) *
         Ideal.Quotient.mk _ (pderiv 0 (cubicChartEquation k)) +
-      Ideal.Quotient.mk _ (-(27 - C (Polynomial.X ^ 3) + 9 * C Polynomial.X * X 0 * X 1) * X 1 +
-          3 * C (Polynomial.X ^ 2) * X 0 ^ 2) *
+      Ideal.Quotient.mk _ (-(27 - C (Polynomial.X ^ 3) + 9 * C Polynomial.X * _root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1) * _root_.MvPolynomial.X 1 +
+          3 * C (Polynomial.X ^ 2) * _root_.MvPolynomial.X 0 ^ 2) *
         Ideal.Quotient.mk _ (pderiv 1 (cubicChartEquation k)) := by
   rw [← Ideal.Quotient.mk_algebraMap, ← map_mul, ← map_mul, ← map_add, Ideal.Quotient.eq,
     Ideal.mem_span_singleton]
-  refine ⟨3 * (27 - C (Polynomial.X ^ 3) + 9 * C Polynomial.X * X 0 * X 1), ?_⟩
+  refine ⟨3 * (27 - C (Polynomial.X ^ 3) + 9 * C Polynomial.X * _root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1), ?_⟩
   simp [MvPolynomial.algebraMap_eq, cubicChartEquation, Derivation.leibniz,
     Derivation.leibniz_pow, pderiv_X, map_ofNat]
   ring

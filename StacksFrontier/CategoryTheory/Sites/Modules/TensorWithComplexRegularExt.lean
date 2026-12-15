@@ -51,17 +51,19 @@ modules) and at `K` (a K-injective complex) respectively.
 * [Stacks Project, Tag 09LY](https://stacks.math.columbia.edu/tag/09LY)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open DifferentialGradedModule
 
 namespace CategoryTheory
 
 namespace Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- **A Yoneda criterion for the unit of an adjunction to be invertible.** Let `L ⊣ R`, let
 `A` be an object of the source of `L` and `B` one of its target, and let
@@ -119,28 +121,30 @@ theorem NatTrans.isIso_app_of_iso_of_isIso {C D : Type*} [Category C] [Category 
   infer_instance
 
 namespace Quotient
+open scoped _root_.CategoryTheory.Quotient
 
 variable {C : Type*} [Category C] {D : Type*} [Category D]
   (r : HomRel C) (s : HomRel D) {L : C ⥤ D} {R : D ⥤ C}
 
 /-- The unit of an adjunction descended to quotient categories is invertible at the image of an
 object at which the unit downstairs is invertible. -/
-theorem isIso_adjunctionOfSquares_unit_app {L' : Quotient r ⥤ Quotient s}
-    {R' : Quotient s ⥤ Quotient r} (adj : L ⊣ R) (α : L ⋙ functor s ≅ functor r ⋙ L')
-    (β : R ⋙ functor r ≅ functor s ⋙ R') (X : C) [IsIso (adj.unit.app X)] :
-    IsIso ((adjunctionOfSquares r s adj α β).unit.app ((functor r).obj X)) := by
+theorem isIso_adjunctionOfSquares_unit_app {L' : CategoryTheory.Quotient r ⥤ CategoryTheory.Quotient s}
+    {R' : CategoryTheory.Quotient s ⥤ CategoryTheory.Quotient r} (adj : L ⊣ R) (α : L ⋙ CategoryTheory.Quotient.functor s ≅ CategoryTheory.Quotient.functor r ⋙ L')
+    (β : R ⋙ CategoryTheory.Quotient.functor r ≅ CategoryTheory.Quotient.functor s ⋙ R') (X : C) [IsIso (adj.unit.app X)] :
+    IsIso ((adjunctionOfSquares r s adj α β).unit.app ((CategoryTheory.Quotient.functor r).obj X)) := by
   dsimp only [adjunctionOfSquares, Adjunction.ofNatIsoLeft, Adjunction.ofNatIsoRight,
     adjunctionLift, NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app]
-  have hτ : ∀ {F G : Quotient r ⥤ Quotient r} (τ : functor r ⋙ F ⟶ functor r ⋙ G),
-      IsIso (τ.app X) → IsIso ((natTransLift r τ).app ((functor r).obj X)) := fun _ h => h
+  have hτ : ∀ {F G : CategoryTheory.Quotient r ⥤ CategoryTheory.Quotient r} (τ : CategoryTheory.Quotient.functor r ⋙ F ⟶ CategoryTheory.Quotient.functor r ⋙ G),
+      IsIso (τ.app X) → IsIso ((CategoryTheory.Quotient.natTransLift r τ).app ((CategoryTheory.Quotient.functor r).obj X)) := fun _ h => h
   refine IsIso.comp_isIso' (IsIso.comp_isIso' (hτ _ ?_) inferInstance) inferInstance
-  exact (inferInstance : IsIso ((functor r).map (adj.unit.app X)))
+  exact (inferInstance : IsIso ((CategoryTheory.Quotient.functor r).map (adj.unit.app X)))
 
 end Quotient
 
 end CategoryTheory
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u v w t s
 
@@ -292,10 +296,10 @@ to evaluation at the identity of `K`. -/
 theorem isIso_tensorWithComplexDG_adjunction_unit_app_rep :
     IsIso ((tensorWithComplexDG.{u, v, w, t, s, 0} X ℤ K).adjunction.unit.app
       ((Rep.{u, v, w, t, s, 0} X ℤ K).functor.obj (liftComplex.{u, v, w, t, s} X K))) :=
-  (tensorWithComplexDG.{u, v, w, t, s, 0} X ℤ K).adjunction.isIso_unit_app_of_injective_natural
+  (CategoryTheory.Adjunction.isIso_unit_app_of_injective_natural (tensorWithComplexDG.{u, v, w, t, s, 0} X ℤ K).adjunction
     (B := liftComplex.{u, v, w, t, s} X K)
     (repEval.{u, v, w, t, s} X K) (fun f g => repEval_comp.{u, v, w, t, s} X K f g)
-    (repEval_injective.{u, v, w, t, s} X K _) (Iso.refl _) (repEval_id.{u, v, w, t, s} X K)
+    (repEval_injective.{u, v, w, t, s} X K _) (Iso.refl _) (repEval_id.{u, v, w, t, s} X K))
 
 /-! ### Complexes and homotopy categories -/
 
@@ -331,13 +335,13 @@ theorem isIso_derivedHomWithComplexUnit_app_of_isKInjective
     (L : CochainComplex (TensorModO.{u, v, w, t, s} X) ℤ) [L.IsKInjective] :
     IsIso ((derivedHomWithComplexUnit.{u, v, w, t, s} X K).app
       ((HomotopyCategory.quotient _ _).obj L)) := by
-  have := Functor.hasPointwiseRightDerivedFunctor_of_coresolutions
+  have := CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_of_coresolutions
     (L := DerivedCategory.Qh)
     (HomotopyCategory.quasiIso (TensorModO.{u, v, w, t, s} X) (ComplexShape.up ℤ))
     (homWithComplexToDerivedCategory.{u, v, w, t, s} X K)
     (exists_coresolution_map_bijective_sheaf.{u, v, w, t, s} X)
-  exact (Functor.LeftExtension.mk _ (derivedHomWithComplexUnit.{u, v, w, t, s} X K)
-    ).isIso_hom_app_of_bijective
+  exact (CategoryTheory.Functor.LeftExtension.isIso_hom_app_of_bijective (Functor.LeftExtension.mk _ (derivedHomWithComplexUnit.{u, v, w, t, s} X K)
+    ))
     (Functor.isPointwiseLeftKanExtensionOfHasPointwiseRightDerivedFunctor
       (derivedHomWithComplex.{u, v, w, t, s} X K)
       (derivedHomWithComplexUnit.{u, v, w, t, s} X K)
@@ -362,7 +366,7 @@ theorem isIso_tensorWithComplexDerived_adj_unit_app_repRegularDerived
         DGCategory.representableSelfIsoRegular)
   suffices h : IsIso ((tensorWithComplexDerived_adj_derivedHomWithComplex.{u, v, w, t, s}
       X K).unit.app ((quasiIsomorphisms (Rep.{u, v, w, t, s, 0} X ℤ K).algebra).Q.obj P)) from
-    NatTrans.isIso_app_of_iso_of_isIso _ eReg.symm
+    CategoryTheory.NatTrans.isIso_app_of_iso_of_isIso _ eReg.symm
   let ε : (quasiIsomorphisms (Rep.{u, v, w, t, s, 0} X ℤ K).algebra).Q ⋙
         tensorWithComplexDerived.{u, v, w, t, s, 0} X ℤ K ⟶
       tensorWithComplexHomotopy.{u, v, w, t, s, 0} X ℤ K ⋙ DerivedCategory.Qh :=
@@ -377,7 +381,7 @@ theorem isIso_tensorWithComplexDerived_adj_unit_app_repRegularDerived
   have hβ' : (derivedHomWithComplex.{u, v, w, t, s} X K).IsRightDerivedFunctor η
       (HomotopyCategory.quasiIso (TensorModO.{u, v, w, t, s} X) (ComplexShape.up ℤ)) :=
     derivedHomWithComplex_isRightDerivedFunctor.{u, v, w, t, s} X K
-  have hleft := Functor.isLeftDerivedFunctor_comp_of_resolutions
+  have hleft := CategoryTheory.Functor.isLeftDerivedFunctor_comp_of_resolutions
     (L := (quasiIsomorphisms (Rep.{u, v, w, t, s, 0} X ℤ K).algebra).Q)
     (W := quasiIsomorphisms (Rep.{u, v, w, t, s, 0} X ℤ K).algebra) ε
     (derivedHomWithComplex.{u, v, w, t, s} X K)
@@ -394,7 +398,7 @@ theorem isIso_tensorWithComplexDerived_adj_unit_app_repRegularDerived
       ((tensorWithComplexHomotopy.{u, v, w, t, s, 0} X ℤ K).obj P)) := by
     have := isIso_derivedHomWithComplexUnit_app_of_isKInjective.{u, v, w, t, s} X K
       (liftComplex.{u, v, w, t, s} X K)
-    exact NatTrans.isIso_app_of_iso_of_isIso _
+    exact CategoryTheory.NatTrans.isIso_app_of_iso_of_isIso _
       (tensorWithComplexHomotopyRegularIso.{u, v, w, t, s} X K)
   have hfac' : (tensorWithComplexDerived_adj_derivedHomWithComplex.{u, v, w, t, s}
       X K).unit.app ((quasiIsomorphisms (Rep.{u, v, w, t, s, 0} X ℤ K).algebra).Q.obj P) ≫
@@ -430,8 +434,9 @@ theorem tensorWithComplexDerived_map_bijective_of_isKInjective
   have : IsIso (adj.unit.app ((repRegularDerived.{u, v, w, t, s} X K)⟦n⟧)) :=
     IsIso.of_isIso_fac_right
       (NatTrans.shift_app_comm adj.unit n (repRegularDerived.{u, v, w, t, s} X K)).symm
-  exact adj.map_bijective_of_isIso_unit_app _
+  exact (CategoryTheory.Adjunction.map_bijective_of_isIso_unit_app adj _)
 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

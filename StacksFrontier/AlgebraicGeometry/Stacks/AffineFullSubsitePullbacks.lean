@@ -37,28 +37,30 @@ and has `P` because its second projection lies over a base change of a member of
 * [Stacks Project, Tag 0787](https://stacks.math.columbia.edu/tag/0787)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.AffineFullSubsite
+open scoped _root_.AlgebraicGeometry
 
 universe u v v'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒞 : Type v} [Category.{v'} 𝒞] (p : 𝒞 ⥤ BigFppfOver B S hS) (P : ObjectProperty 𝒞)
 
 /-- The scheme underneath an object of a full subcategory of `𝒞`. -/
-abbrev schemeFunctor : P.FullSubcategory ⥤ Scheme.{u} :=
+abbrev schemeFunctor : P.FullSubcategory ⥤ AlgebraicGeometry.Scheme.{u} :=
   P.ι ⋙ p ⋙ BigFppfOver.toScheme B S hS
 
 /-- The objects of a full subcategory of `𝒞` lying over affine schemes. -/
 abbrev affineObject : ObjectProperty P.FullSubcategory :=
-  fun x => IsAffine ((schemeFunctor B S hS p P).obj x)
+  fun x => AlgebraicGeometry.IsAffine ((schemeFunctor B S hS p P).obj x)
 
 /-- The arrows between objects over affine schemes whose underlying morphism of schemes lies in
 `W`. -/
-def morphismProperty (W : MorphismProperty Scheme.{u}) :
+def morphismProperty (W : MorphismProperty AlgebraicGeometry.Scheme.{u}) :
     MorphismProperty (affineObject B S hS p P).FullSubcategory :=
   fun _ _ f => W (((affineObject B S hS p P).ι ⋙ schemeFunctor B S hS p P).map f)
 
@@ -68,7 +70,7 @@ abbrev inclusion : (affineObject B S hS p P).FullSubcategory ⥤ 𝒞 :=
 
 /-- The arrows between objects over affine schemes whose underlying morphism of schemes lies in
 `W` are stable under composition when `W` is. -/
-instance isStableUnderComposition (W : MorphismProperty Scheme.{u})
+instance isStableUnderComposition (W : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [W.IsStableUnderComposition] :
     (morphismProperty B S hS p P W).IsStableUnderComposition where
   comp_mem f g hf hg := by
@@ -80,7 +82,7 @@ variable {B S hS p P}
 
 /-- The base functor carries a fibre product square of `𝒞` along an arbitrary arrow to a fibre
 product square of schemes, `𝒞` being fibred in groupoids (**Stacks 06N5**). -/
-theorem map_isPullback_toScheme (hp : p.IsFiberedInGroupoids) {x y z w : 𝒞} {φ : x ⟶ z}
+theorem map_isPullback_toScheme (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x y z w : 𝒞} {φ : x ⟶ z}
     {g : y ⟶ z} {q₁ : w ⟶ y} {q₂ : w ⟶ x} (hq : IsPullback q₁ q₂ g φ) :
     IsPullback ((p ⋙ BigFppfOver.toScheme B S hS).map q₁)
       ((p ⋙ BigFppfOver.toScheme B S hS).map q₂) ((p ⋙ BigFppfOver.toScheme B S hS).map g)
@@ -88,14 +90,14 @@ theorem map_isPullback_toScheme (hp : p.IsFiberedInGroupoids) {x y z w : 𝒞} {
   have : p.IsFibered := hp.isFibered
   have : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) :=
     comp_preservesLimitsOfShape _ _
-  exact (Functor.map_isPullback_of_isPullback p (hp.isStronglyCartesian φ) g hq).map
+  exact (CategoryTheory.Functor.map_isPullback_of_isPullback p (hp.isStronglyCartesian φ) g hq).map
     (BigFppfOver.toScheme B S hS)
 
-variable {W : MorphismProperty Scheme.{u}}
+variable {W : MorphismProperty AlgebraicGeometry.Scheme.{u}}
 
 /-- The fibre product in `𝒞` of an arrow of `A` lying over a member of `W` with an arbitrary arrow
 of `A` lies in `A`. -/
-theorem exists_isPullback (hp : p.IsFiberedInGroupoids) [W.IsStableUnderBaseChange]
+theorem exists_isPullback (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) [W.IsStableUnderBaseChange]
     (hP : ∀ ⦃x y : 𝒞⦄ (f : x ⟶ y), W ((p ⋙ BigFppfOver.toScheme B S hS).map f) → P y → P x)
     {X Y Z : (affineObject B S hS p P).FullSubcategory} {f : X ⟶ Z}
     (hf : morphismProperty B S hS p P W f)
@@ -107,23 +109,23 @@ theorem exists_isPullback (hp : p.IsFiberedInGroupoids) [W.IsStableUnderBaseChan
   let G := inclusion B S hS p P
   have : p.IsStronglyCartesian (p.map (G.map f)) (G.map f) := hp.isStronglyCartesian _
   have : HasPullback (G.map f) (G.map g) :=
-    Functor.IsFibered.hasPullback_of_isStronglyCartesian p _ _
+    CategoryTheory.Functor.IsFibered.hasPullback_of_isStronglyCartesian p _ _
   have hpb := IsPullback.of_hasPullback (G.map f) (G.map g)
   have hsch := map_isPullback_toScheme hp hpb
   have hPT : P (pullback (G.map f) (G.map g)) :=
     hP _ (MorphismProperty.of_isPullback hsch hf) Y.obj.property
-  have : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj (G.obj X)) := X.property
-  have : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj (G.obj Y)) := Y.property
-  have : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj (G.obj Z)) := Z.property
-  have haff : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj (pullback (G.map f) (G.map g))) :=
-    @IsAffine.of_isIso _ _ hsch.isoPullback.hom inferInstance inferInstance
+  have : AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj (G.obj X)) := X.property
+  have : AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj (G.obj Y)) := Y.property
+  have : AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj (G.obj Z)) := Z.property
+  have haff : AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj (pullback (G.map f) (G.map g))) :=
+    @AlgebraicGeometry.IsAffine.of_isIso _ _ hsch.isoPullback.hom inferInstance inferInstance
   let T : (affineObject B S hS p P).FullSubcategory := ⟨⟨_, hPT⟩, haff⟩
   exact ⟨T, ObjectProperty.homMk (ObjectProperty.homMk (pullback.fst _ _)),
     ObjectProperty.homMk (ObjectProperty.homMk (pullback.snd _ _)), hpb⟩
 
 /-- **A fibre product square of `A` along an arrow lying over a member of `W` is a fibre product
 square of `𝒞`.** -/
-theorem isPullback_map_of_isPullback (hp : p.IsFiberedInGroupoids) [W.IsStableUnderBaseChange]
+theorem isPullback_map_of_isPullback (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) [W.IsStableUnderBaseChange]
     (hP : ∀ ⦃x y : 𝒞⦄ (f : x ⟶ y), W ((p ⋙ BigFppfOver.toScheme B S hS).map f) → P y → P x)
     {X Y Z T : (affineObject B S hS p P).FullSubcategory} {fst : T ⟶ X} {snd : T ⟶ Y}
     {f : X ⟶ Z} {g : Y ⟶ Z} (h : IsPullback fst snd f g) (hf : morphismProperty B S hS p P W f) :
@@ -140,14 +142,14 @@ theorem isPullback_map_of_isPullback (hp : p.IsFiberedInGroupoids) [W.IsStableUn
     exact (congrArg G.map (h.isoIsPullback_inv_snd _ _ hT').symm).trans (G.map_comp _ _)
 
 /-- **The scheme functor of `A` preserves the fibre products along the members of `Q`.** -/
-theorem preservesPullbacksAlong (hp : p.IsFiberedInGroupoids) [W.IsStableUnderBaseChange]
+theorem preservesPullbacksAlong (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) [W.IsStableUnderBaseChange]
     (hP : ∀ ⦃x y : 𝒞⦄ (f : x ⟶ y), W ((p ⋙ BigFppfOver.toScheme B S hS).map f) → P y → P x) :
     Stacks.FlatAffineSite.PreservesPullbacksAlong
       ((affineObject B S hS p P).ι ⋙ schemeFunctor B S hS p P) (morphismProperty B S hS p P W) :=
   fun _ _ _ _ _ _ _ _ h hf => map_isPullback_toScheme hp (isPullback_map_of_isPullback hp hP h hf)
 
 /-- **The arrows of `A` lying over members of `W` have fibre products in `A`.** -/
-theorem hasPullbacks (hp : p.IsFiberedInGroupoids) [W.IsStableUnderBaseChange]
+theorem hasPullbacks (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) [W.IsStableUnderBaseChange]
     (hP : ∀ ⦃x y : 𝒞⦄ (f : x ⟶ y), W ((p ⋙ BigFppfOver.toScheme B S hS).map f) → P y → P x) :
     (morphismProperty B S hS p P W).HasPullbacks where
   hasPullback {X Y Z f} g hf := by
@@ -155,7 +157,7 @@ theorem hasPullbacks (hp : p.IsFiberedInGroupoids) [W.IsStableUnderBaseChange]
     exact h.of_map_of_faithful.hasPullback
 
 /-- **The arrows of `A` lying over members of `W` are stable under base change in `A`.** -/
-theorem isStableUnderBaseChange (hp : p.IsFiberedInGroupoids) [W.IsStableUnderBaseChange]
+theorem isStableUnderBaseChange (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) [W.IsStableUnderBaseChange]
     (hP : ∀ ⦃x y : 𝒞⦄ (f : x ⟶ y), W ((p ⋙ BigFppfOver.toScheme B S hS).map f) → P y → P x) :
     (morphismProperty B S hS p P W).IsStableUnderBaseChange where
   of_isPullback {_ _ _ _ _ _ _ _} sq hg :=
@@ -164,3 +166,4 @@ theorem isStableUnderBaseChange (hp : p.IsFiberedInGroupoids) [W.IsStableUnderBa
 end AlgebraicGeometry.Stack.AffineFullSubsite
 
 end
+end Stacks

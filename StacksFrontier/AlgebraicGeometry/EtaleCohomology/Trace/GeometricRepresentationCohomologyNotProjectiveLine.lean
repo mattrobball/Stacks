@@ -33,37 +33,39 @@ schemes), so the statements below are the strongest ones.
 * `AlgebraicGeometry.isUniversal_geometricRepresentationCohomology_of_not_iso_projectiveLine`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.GroupCohomology Stacks.ContinuousCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.GroupCohomology Stacks.ContinuousCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (K : Type u) [Field K] [Algebra k K]
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] (K : Type u) [Field K] [Algebra k K]
   [IsAlgClosure k K] (Λ : Type) [Ring Λ] [Finite Λ]
 
 /-- **`X_{k̄} ≇ 𝐏¹_{k̄}` forces genus `≥ 1` when `X_{k̄}` is proper.** -/
 theorem one_le_genus_fieldBaseChange_of_not_iso
     (hP : ¬ ∃ e : Stacks.Frobenius.fieldBaseChange (Over.mk f) K ≅
-        projectiveSpaceOver 1 (Spec (.of K)),
-      e.hom ≫ (projectiveSpaceOver 1 (Spec (.of K)) ↘ Spec (.of K)) =
+        projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of K)),
+      e.hom ≫ (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of K)) ↘ AlgebraicGeometry.Spec (.of K)) =
         pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K)) :
-    IsProper (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K)) →
+    AlgebraicGeometry.IsProper (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K)) →
       1 ≤ genus (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K)) := by
   intro hprop
   have : IsAlgClosed K := IsAlgClosure.isAlgClosed k
   let := connectedSpace_of_isCurve B X f
   let := connectedSpace_fieldBaseChange f K
-  let := QuasiCompact.compactSpace_of_compactSpace f
-  let := quasiSeparatedSpace_of_quasiSeparated f
+  let := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  let := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   have := isCurve_fieldBaseChange_of_smooth B X f K
-  have : Smooth (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K)) :=
-    MorphismProperty.of_isPullback (P := @Smooth)
+  have : AlgebraicGeometry.Smooth (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K)) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Smooth)
       (IsPullback.of_hasPullback (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K))
-      (‹Smooth f› : Smooth (Over.mk f).hom)
+      (‹AlgebraicGeometry.Smooth f› : AlgebraicGeometry.Smooth (Over.mk f).hom)
   exact one_le_genus_of_not_exists_iso_projectiveSpaceOver_one _ hP
 
 /-- **`H^i(π₁(X_{k̄}, y), M) ⟶ H^i(X_{k̄}, ℱ_M)` is an isomorphism of δ-functors** for a
@@ -73,18 +75,18 @@ theorem isIso_geometricComparison_of_not_iso_projectiveLine
     (y : GeometricPoint (Stacks.Frobenius.fieldBaseChange (Over.mk f) K))
     (hΛ : IsUnit ((Nat.card Λ : ℕ) : k))
     (hP : ¬ ∃ e : Stacks.Frobenius.fieldBaseChange (Over.mk f) K ≅
-        projectiveSpaceOver 1 (Spec (.of K)),
-      e.hom ≫ (projectiveSpaceOver 1 (Spec (.of K)) ↘ Spec (.of K)) =
+        projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of K)),
+      e.hom ≫ (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of K)) ↘ AlgebraicGeometry.Spec (.of K)) =
         pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K)) :
     letI := connectedSpace_of_isCurve B X f
     letI := connectedSpace_fieldBaseChange f K
-    letI := QuasiCompact.compactSpace_of_compactSpace f
-    letI := quasiSeparatedSpace_of_quasiSeparated f
+    letI := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+    letI := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
     IsIso (geometricComparison B X Λ f K (contains_fieldBaseChange_of_isCurve B X f K) y) :=
   let := connectedSpace_of_isCurve B X f
   let := connectedSpace_fieldBaseChange f K
-  let := QuasiCompact.compactSpace_of_compactSpace f
-  let := quasiSeparatedSpace_of_quasiSeparated f
+  let := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  let := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   isIso_geometricComparison_of_smoothCurve B X f K Λ
     (contains_fieldBaseChange_of_isCurve B X f K) y hΛ
     (one_le_genus_fieldBaseChange_of_not_iso B X f K hP)
@@ -97,8 +99,8 @@ theorem isUniversal_geometricRepresentationCohomology_of_not_iso_projectiveLine
     (y : GeometricPoint (Stacks.Frobenius.fieldBaseChange (Over.mk f) K))
     (hΛ : IsUnit ((Nat.card Λ : ℕ) : k))
     (hP : ¬ ∃ e : Stacks.Frobenius.fieldBaseChange (Over.mk f) K ≅
-        projectiveSpaceOver 1 (Spec (.of K)),
-      e.hom ≫ (projectiveSpaceOver 1 (Spec (.of K)) ↘ Spec (.of K)) =
+        projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of K)),
+      e.hom ≫ (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of K)) ↘ AlgebraicGeometry.Spec (.of K)) =
         pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K)) :
     letI := connectedSpace_of_isCurve B X f
     letI := connectedSpace_fieldBaseChange f K
@@ -107,8 +109,8 @@ theorem isUniversal_geometricRepresentationCohomology_of_not_iso_projectiveLine
       Λ f K).IsUniversal :=
   let := connectedSpace_of_isCurve B X f
   let := connectedSpace_fieldBaseChange f K
-  let := QuasiCompact.compactSpace_of_compactSpace f
-  let := quasiSeparatedSpace_of_quasiSeparated f
+  let := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  let := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   isUniversal_geometricRepresentationCohomology_of_smoothCurve B X f K Λ
     (contains_fieldBaseChange_of_isCurve B X f K) y hΛ
     (one_le_genus_fieldBaseChange_of_not_iso B X f K hP)
@@ -116,3 +118,4 @@ theorem isUniversal_geometricRepresentationCohomology_of_not_iso_projectiveLine
 end AlgebraicGeometry
 
 end
+end Stacks

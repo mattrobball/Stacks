@@ -94,15 +94,17 @@ definitionally equal, so the ring map needs no transport.
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- The annihilator of a module transported along a bijective semilinear map over a surjective
@@ -150,7 +152,7 @@ The sections correspond semilinearly and bijectively by
 `AlgebraicGeometry.Space.chartRestrictionSheafSectionsSemilinear`, and over an affine chart the
 annihilator ideal of a quasi-coherent module is the annihilator of its sections. -/
 theorem annihilator_sections_chartRestrictionSheaf (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) (A : SmallEtale B S hS X.obj)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (A : SmallEtale B S hS X.obj)
     (V : (chartScheme A).affineOpens) :
     Module.annihilator Γ(chartScheme A, V.val) Γ(chartRestrictionSheaf B S hS X F A, V.val) =
       Ideal.map (V.val.topIso.hom).hom
@@ -205,7 +207,7 @@ because the ideal cutting out the scheme-theoretic support is the annihilator id
 restriction of F, in the sense of schemes, is the sheaf of ideals that the scheme-theoretic \
 support of F cuts out on U"]
 theorem schemeTheoreticSupport_chartRestrictionSheaf (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) (hFft : SheafOfModules.IsFiniteTypeOnSite F)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (hFft : SheafOfModules.IsFiniteTypeOnSite F)
     (Z : ClosedSubspaces B S hS X.obj) (hZ : Z.val = schemeTheoreticSupport B S hS X F)
     (A : SmallEtale B S hS X.obj) :
     letI : (chartRestrictionSheaf B S hS X F A).IsQuasicoherent :=
@@ -223,7 +225,7 @@ theorem schemeTheoreticSupport_chartRestrictionSheaf (F : Modules.{u, u} B S hS 
     rw [show Z = (⟨schemeTheoreticSupport B S hS X F, hZ'⟩ : ClosedSubspaces B S hS X.obj) from
       Subtype.ext hZ]
     exact hid'
-  refine Scheme.IdealSheafData.ext (funext fun V => ?_)
+  refine AlgebraicGeometry.Scheme.IdealSheafData.ext (funext fun V => ?_)
   rw [Scheme.Modules.schemeTheoreticSupport_ideal,
     annihilator_sections_chartRestrictionSheaf B S hS X F hF A V,
     ideal_idealSheafDataOfChart, openChartIdeal_eq_map_chartOpens, hid]
@@ -232,3 +234,4 @@ theorem schemeTheoreticSupport_chartRestrictionSheaf (F : Modules.{u, u} B S hS 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

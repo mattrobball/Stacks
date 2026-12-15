@@ -452,9 +452,9 @@ end TwoSites
 
 section RingedSites
 
-variable (X₁ : RingedSite.{u₁, v₁, w})
+variable (X₁ : AlgebraicGeometry.RingedSite.{u₁, v₁, w})
     [X₁.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify X₁.J AddCommGrpCat.{w}]
-    (X₂ : RingedSite.{u₂, v₂, w})
+    (X₂ : AlgebraicGeometry.RingedSite.{u₂, v₂, w})
     [X₂.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify X₂.J AddCommGrpCat.{w}]
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X₁.O) ⥤ SheafOfModules.{w}
       (Stacks.SheafOfModules.Tensor.ringSheaf X₂.O))

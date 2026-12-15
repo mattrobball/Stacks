@@ -44,9 +44,10 @@ in arbitrary universes, over `AlgebraicGeometry.RingedSite.localization'`.
 * [Stacks Project, Tag 04IX](https://stacks.math.columbia.edu/tag/04IX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.SemiRepresentable
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.SemiRepresentable
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -519,3 +520,4 @@ noncomputable def moduleSheavesProductEquivalence'
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

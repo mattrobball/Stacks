@@ -58,15 +58,17 @@ part (3) (`AlgebraicGeometry.Stack.isAlgebraicStack_pullbackStack`).
 * [Stacks Project, Tag 04X3](https://stacks.math.columbia.edu/tag/04X3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Bicategory
 
 namespace AlgebraicGeometry.Stack.ChangeOfBigSite
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B B' : BigFppfSite.{u}} (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable {B B' : BigFppfSite.{u}} (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S)
 
 /-- The localized inclusion `u` of Stacks 04X2, with its source and target written as the
@@ -118,7 +120,7 @@ def inclusionMap₂ {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} {f g : 𝒳 ⟶ 
     inclusionMap h S hS f ⟶ inclusionMap h S hS g where
   toNatTrans := η.hom.hom.toNatTrans
   isHomLift' a :=
-    Functor.isHomLift_id_comp_functor (inclusionFppfOver h S hS) (η.hom.hom.isHomLift' a)
+    CategoryTheory.Functor.isHomLift_id_comp_functor (inclusionFppfOver h S hS) (η.hom.hom.isHomLift' a)
 
 /-- **Algebraic stacks over the smaller site, read as categories over the larger one** through
 the localized inclusion, as a pseudofunctor into the bicategory of categories over the larger
@@ -155,7 +157,7 @@ abbrev forgetPseudofunctor :
 /-- The functor of hom-categories `(𝒳 ⟶ 𝒴) ⥤ (𝒳.val.val ⥤ᵇ 𝒴.val.val)` of the 2-category of
 algebraic stacks into that of categories over the site: the identity on the underlying based
 functors and natural transformations, hence an equivalence. -/
-instance isEquivalence_forget_mapFunctor {B₀ : BigFppfSite.{u}} {S₀ : Scheme.{u}}
+instance isEquivalence_forget_mapFunctor {B₀ : BigFppfSite.{u}} {S₀ : AlgebraicGeometry.Scheme.{u}}
     {hS₀ : B₀.Contains S₀} (𝒳 𝒴 : AlgebraicStacks.{u, w} B₀ S₀ hS₀) :
     (((InducedBicategory.forget).toPseudofunctor.comp
       (InducedBicategory.forget).toPseudofunctor :
@@ -196,17 +198,17 @@ noncomputable def pullbackUnit (𝒳 : AlgebraicStacks.{u, w} B S hS) :
     locallySmall_of_isAlgebraicStack B' S (largerContains h hS)
       (isAlgebraicStack_pullbackStack h S hS 𝒳.val 𝒳.property)
   BasedFunctor.comp
-    (Comma.pullbackStackUnitBased 𝒳.val.val.p (inclusionFppfOver h S hS)
-      (Functor.isFibredOneMorphism_toStageThree (pullbackStackProj h S hS 𝒳.val.val)
+    (CategoryTheory.Comma.pullbackStackUnitBased 𝒳.val.val.p (inclusionFppfOver h S hS)
+      (CategoryTheory.Functor.isFibredOneMorphism_toStageThree (pullbackStackProj h S hS 𝒳.val.val)
         (BigFppfOver.topology B' S (largerContains h hS))))
     (⟨ShrinkHoms.functor.{u} (pullbackStack h S hS 𝒳.val.val).obj,
-      BasedCategory.shrinkHoms_functor_comp (pullbackStack h S hS 𝒳.val.val)⟩ :
-      pullbackStack h S hS 𝒳.val.val ⥤ᵇ (pullbackStack h S hS 𝒳.val.val).shrinkHoms)
+      CategoryTheory.BasedCategory.shrinkHoms_functor_comp (pullbackStack h S hS 𝒳.val.val)⟩ :
+      pullbackStack h S hS 𝒳.val.val ⥤ᵇ (CategoryTheory.BasedCategory.shrinkHoms (pullbackStack h S hS 𝒳.val.val)))
 
 /-- **The family of arrows `𝒳 ⥤ f⁻¹𝒳` over the localized inclusion**, whose universality makes
 `𝒳 ↦ f⁻¹𝒳` a pseudofunctor. -/
 noncomputable def universalArrows :
-    Pseudofunctor.UniversalArrows (inclusionPseudofunctor.{u, w} h S hS)
+    CategoryTheory.Pseudofunctor.UniversalArrows (inclusionPseudofunctor.{u, w} h S hS)
       (forgetPseudofunctor.{u, w} h S hS) where
   obj := pullbackObj h S hS
   unit := pullbackUnit h S hS
@@ -225,21 +227,21 @@ instance isEquivalence_homFunctor_universalArrows (𝒳 𝒳' : AlgebraicStacks.
   have : HasFiniteLimits (BigFppfOver B S hS) := inferInstanceAs (HasFiniteLimits (Over _))
   have halg' := isAlgebraicStack_pullbackStack h S hS 𝒳'.val 𝒳'.property
   have : LocallySmall.{u} (BasedCategory.ofFunctor
-      ((pullbackStackProj h S hS 𝒳.val.val).stageThreeProj
-        (BigFppfOver.topology B' S (largerContains h hS)))).obj :=
+      ((CategoryTheory.Functor.stageThreeProj (pullbackStackProj h S hS 𝒳.val.val)
+        (BigFppfOver.topology B' S (largerContains h hS))))).obj :=
     locallySmall_of_isAlgebraicStack B' S (largerContains h hS)
       (isAlgebraicStack_pullbackStack h S hS 𝒳.val 𝒳.property)
   have : LocallySmall.{u} (BasedCategory.ofFunctor
-      ((pullbackStackProj h S hS 𝒳'.val.val).stageThreeProj
-        (BigFppfOver.topology B' S (largerContains h hS)))).obj :=
+      ((CategoryTheory.Functor.stageThreeProj (pullbackStackProj h S hS 𝒳'.val.val)
+        (BigFppfOver.topology B' S (largerContains h hS))))).obj :=
     locallySmall_of_isAlgebraicStack B' S (largerContains h hS) halg'
   have : LocallySmall.{u} (BasedCategory.ofFunctor (pullbackStack h S hS 𝒳'.val.val).p).obj :=
     locallySmall_of_isAlgebraicStack B' S (largerContains h hS) halg'
-  have hst := Functor.isStackification_toStageThree.{u, u + 1, u + 1, u}
+  have hst := CategoryTheory.Functor.isStackification_toStageThree.{u, u + 1, u + 1, u}
     (pullbackStackProj h S hS 𝒳.val.val) (BigFppfOver.topology B' S (largerContains h hS))
-  have h₁ := Comma.isEquivalence_precompFunctor_comp_shrinkHoms.{u} 𝒳.val.val.p
+  have h₁ := CategoryTheory.Comma.isEquivalence_precompFunctor_comp_shrinkHoms.{u} 𝒳.val.val.p
     (inclusionFppfOver h S hS)
-    (Functor.isFibredOneMorphism_toStageThree (pullbackStackProj h S hS 𝒳.val.val)
+    (CategoryTheory.Functor.isFibredOneMorphism_toStageThree (pullbackStackProj h S hS 𝒳.val.val)
       (BigFppfOver.topology B' S (largerContains h hS))) hst.2.1 hst.2.2
     (isStack_pullbackStack h S hS 𝒳'.val.val) halg'.1
   exact @Functor.isEquivalence_trans _ _ _ _ _ _ _ _
@@ -260,14 +262,14 @@ instance isEquivalence_mapFunctor_comp_postcomp_unit (𝒳 𝒴 : AlgebraicStack
   have : HasFiniteLimits (BigFppfOver B S hS) := inferInstanceAs (HasFiniteLimits (Over _))
   have halg := isAlgebraicStack_pullbackStack h S hS 𝒴.val 𝒴.property
   have : LocallySmall.{u} (BasedCategory.ofFunctor
-      ((pullbackStackProj h S hS 𝒴.val.val).stageThreeProj
-        (BigFppfOver.topology B' S (largerContains h hS)))).obj :=
+      ((CategoryTheory.Functor.stageThreeProj (pullbackStackProj h S hS 𝒴.val.val)
+        (BigFppfOver.topology B' S (largerContains h hS))))).obj :=
     locallySmall_of_isAlgebraicStack B' S (largerContains h hS) halg
-  have hst := Functor.isStackification_toStageThree.{u, u + 1, u + 1, u}
+  have hst := CategoryTheory.Functor.isStackification_toStageThree.{u, u + 1, u + 1, u}
     (pullbackStackProj h S hS 𝒴.val.val) (BigFppfOver.topology B' S (largerContains h hS))
-  have h₂ := Comma.isEquivalence_compPullbackStackUnitBased_shrinkHoms.{u} 𝒳.val.val.p
+  have h₂ := CategoryTheory.Comma.isEquivalence_compPullbackStackUnitBased_shrinkHoms.{u} 𝒳.val.val.p
     (inclusionFppfOver h S hS)
-    (Functor.isFibredOneMorphism_toStageThree (pullbackStackProj h S hS 𝒴.val.val)
+    (CategoryTheory.Functor.isFibredOneMorphism_toStageThree (pullbackStackProj h S hS 𝒴.val.val)
       (BigFppfOver.topology B' S (largerContains h hS)))
     (J := BigFppfOver.topology B S hS) 𝒴.property.2.1.1
     (isStack_pullbackStack h S hS 𝒴.val.val) 𝒴.val.isFiberedInGroupoids halg.1 hst.2.1 hst.2.2
@@ -305,3 +307,4 @@ end Pullback
 end AlgebraicGeometry.Stack.ChangeOfBigSite
 
 end
+end Stacks

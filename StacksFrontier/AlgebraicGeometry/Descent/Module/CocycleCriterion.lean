@@ -44,6 +44,7 @@ products with their geometric counterparts.
 * [Stacks Project, Tag 023N](https://stacks.math.columbia.edu/tag/023N)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -53,6 +54,7 @@ universe u v w
 open CategoryTheory TensorProduct
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable (R : Type u) (A : Type v) [CommRing R] [CommRing A] [Algebra R A]
     (N : ModuleCat.{w} A)
@@ -172,3 +174,4 @@ end ModuleCat
 end
 
 end
+end Stacks

@@ -86,7 +86,7 @@ open Stacks.Cohomology.FormalFunctions
 subset, is proper over that base. -/
 public def HasProperSupport {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
     (F : X.Modules) : Prop :=
-  ∃ Z : Closeds X, (Z : Set X) = SheafOfModules.supp F ∧ IsProperOver f Z
+  ∃ Z : Closeds X, (Z : Set X) = SheafOfModules.supp F ∧ AlgebraicGeometry.IsProperOver f Z
 
 /-- Coherent sheaves of modules on `X` whose support is proper over `S`. -/
 public abbrev CoherentModulesProperOver {X S : Scheme.{u}} (f : X ⟶ S)
@@ -118,9 +118,9 @@ public theorem completion_hasProperSupport
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   set J := baseIdealSheaf A I f with hJ
   set Q := ((completionFunctor X J).obj F.obj).obj.obj (op 0) with hQ
-  have : _root_.SheafOfModules.IsCoherent.{u} Q :=
+  have : Root.SheafOfModules.IsCoherent.{u} Q :=
     ((completionFunctor X J).obj F.obj).property.1 0
-  have : Q.IsFiniteType := _root_.SheafOfModules.IsCoherent.isFiniteType (M := Q)
+  have : Q.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType (M := Q)
   obtain ⟨Z, hZF, hZproper⟩ := F.property
   have hQeq : Q = idealPowerQuotient J 1 F.obj.obj := by
     rw [hQ]
@@ -128,13 +128,13 @@ public theorem completion_hasProperSupport
   have hepiMod : Epi (C := X.Modules)
       (cokernel.π (C := X.Modules) (idealPowerMultiple J 1 F.obj.obj).ι) :=
     coequalizer.π_epi
-  have hsub : _root_.SheafOfModules.supp Q ⊆ _root_.SheafOfModules.supp F.obj.obj := by
+  have hsub : SheafOfModules.supp Q ⊆ SheafOfModules.supp F.obj.obj := by
     rw [hQeq]
     exact AlgebraicGeometry.support_subset_of_epi
       (cokernel.π (C := X.Modules) (idealPowerMultiple J 1 F.obj.obj).ι)
-  refine ⟨⟨_root_.SheafOfModules.supp Q, _root_.SheafOfModules.isClosed_supp Q⟩, rfl, ?_⟩
-  refine isProperOver_of_le f ?_ hZproper
-  change _root_.SheafOfModules.supp Q ≤ (Z : Set X)
+  refine ⟨⟨SheafOfModules.supp Q, SheafOfModules.isClosed_supp Q⟩, rfl, ?_⟩
+  refine AlgebraicGeometry.isProperOver_of_le f ?_ hZproper
+  change SheafOfModules.supp Q ≤ (Z : Set X)
   rw [hZF]
   exact hsub
 

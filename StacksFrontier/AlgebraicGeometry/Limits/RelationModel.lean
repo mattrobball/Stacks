@@ -68,11 +68,13 @@ change.
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Groupoid witnesses -/
 
@@ -84,7 +86,7 @@ variable {C : Type*} [Category* C] [HasPullbacks C]
 where `t` is the target and `s` the source map, and composition is defined on
 `R ×_{t, W, s} R`. -/
 def IsGroupoidRelation {R W : C} (s t : R ⟶ W) : Prop :=
-  ∃ (refl : W ⟶ R) (symm : R ⟶ R) (comp : pullback t s ⟶ R),
+  ∃ (refl : W ⟶ R) (symm : R ⟶ R) (comp : Limits.pullback t s ⟶ R),
     refl ≫ s = 𝟙 W ∧ refl ≫ t = 𝟙 W ∧ symm ≫ s = t ∧ symm ≫ t = s ∧
       comp ≫ s = pullback.fst t s ≫ s ∧ comp ≫ t = pullback.snd t s ≫ t
 
@@ -97,7 +99,7 @@ theorem IsGroupoidRelation.of_iso {R W R' W' : C} {s t : R ⟶ W} {s' t' : R' �
   obtain ⟨refl, symm, comp, h₁, h₂, h₃, h₄, h₅, h₆⟩ := h
   have hs' : s' = eR.hom ≫ s ≫ eW.inv := by rw [← reassoc_of% hs, Iso.hom_inv_id, Category.comp_id]
   have ht' : t' = eR.hom ≫ t ≫ eW.inv := by rw [← reassoc_of% ht, Iso.hom_inv_id, Category.comp_id]
-  let φ : pullback t' s' ⟶ pullback t s :=
+  let φ : Limits.pullback t' s' ⟶ Limits.pullback t s :=
     pullback.map _ _ _ _ eR.hom eR.hom eW.hom (by rw [ht]) (by rw [hs])
   refine ⟨eW.hom ≫ refl ≫ eR.inv, eR.hom ≫ symm ≫ eR.inv, φ ≫ comp ≫ eR.inv, ?_, ?_, ?_, ?_,
     ?_, ?_⟩
@@ -116,7 +118,7 @@ theorem IsGroupoidRelation.of_iso {R W R' W' : C} {s t : R ⟶ W} {s' t' : R' �
 `R ×_{t, W, s} R` give groupoid witnesses for the images of `s` and `t`. -/
 theorem IsGroupoidRelation.of_map_eq {D : Type*} [Category* D] [HasPullbacks D] (G : C ⥤ D)
     {R W : C} {s t : R ⟶ W} [PreservesLimit (cospan t s) G] (refl : W ⟶ R) (symm : R ⟶ R)
-    (comp : pullback t s ⟶ R) (h₁ : G.map (refl ≫ s) = G.map (𝟙 W))
+    (comp : Limits.pullback t s ⟶ R) (h₁ : G.map (refl ≫ s) = G.map (𝟙 W))
     (h₂ : G.map (refl ≫ t) = G.map (𝟙 W)) (h₃ : G.map (symm ≫ s) = G.map t)
     (h₄ : G.map (symm ≫ t) = G.map s) (h₅ : G.map (comp ≫ s) = G.map (pullback.fst t s ≫ s))
     (h₆ : G.map (comp ≫ t) = G.map (pullback.snd t s ≫ t)) :
@@ -176,17 +178,17 @@ end Groupoid
 
 section BaseChange
 
-variable {S T : Scheme.{u}}
+variable {S T : AlgebraicGeometry.Scheme.{u}}
 
 /-- A morphism between two schemes of finite presentation over `S` is locally of finite
 presentation. -/
 @[sga "3 VIB 10.8" "special case", sga "3 X 3.5" "special case"]
 theorem locallyOfFinitePresentation_left_of_finitePresentation {X Y : Over S} (f : X ⟶ Y)
     (hX : FinitePresentation X.hom) (hY : FinitePresentation Y.hom) :
-    LocallyOfFinitePresentation f.left := by
-  have : LocallyOfFinitePresentation X.hom := hX.1
-  have : LocallyOfFinitePresentation Y.hom := hY.1
-  have : LocallyOfFinitePresentation (f.left ≫ Y.hom) := by rw [Over.w f]; infer_instance
+    AlgebraicGeometry.LocallyOfFinitePresentation f.left := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation X.hom := hX.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation Y.hom := hY.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (f.left ≫ Y.hom) := by rw [Over.w f]; infer_instance
   exact locallyOfFinitePresentation_of_comp f.left Y.hom
 
 /-- The binary product of two schemes of finite presentation over `S` is of finite
@@ -205,7 +207,7 @@ theorem finitePresentation_prod_hom {X Y : Over S} (hX : FinitePresentation X.ho
 
 /-- Two morphisms over a base whose base changes along `p` agree have equal base changes along
 every `q ≫ p`. -/
-lemma overPullback_map_eq_comp {T T' T'' : Scheme.{u}} (p : T' ⟶ T) (q : T'' ⟶ T')
+lemma overPullback_map_eq_comp {T T' T'' : AlgebraicGeometry.Scheme.{u}} (p : T' ⟶ T) (q : T'' ⟶ T')
     {X Y : Over T} {f g : X ⟶ Y} (h : (Over.pullback p).map f = (Over.pullback p).map g) :
     (Over.pullback (q ≫ p)).map f = (Over.pullback (q ≫ p)).map g := by
   rw [← cancel_mono ((Over.pullbackComp q p).hom.app Y), (Over.pullbackComp q p).hom.naturality,
@@ -213,11 +215,11 @@ lemma overPullback_map_eq_comp {T T' T'' : Scheme.{u}} (p : T' ⟶ T) (q : T'' �
 
 /-- The fibre product of two schemes of finite presentation over a third, all of finite
 presentation over a base, is of finite presentation over the base. -/
-lemma finitePresentation_pullback_hom {T : Scheme.{u}} {X Y Z : Over T} (f : X ⟶ Z) (g : Y ⟶ Z)
+lemma finitePresentation_pullback_hom {T : AlgebraicGeometry.Scheme.{u}} {X Y Z : Over T} (f : X ⟶ Z) (g : Y ⟶ Z)
     (hX : FinitePresentation X.hom) (hY : FinitePresentation Y.hom)
-    (hZ : FinitePresentation Z.hom) : FinitePresentation (pullback f g).hom := by
-  have : QuasiSeparated Z.hom := hZ.2.2
-  have : LocallyOfFinitePresentation Z.hom := hZ.1
+    (hZ : FinitePresentation Z.hom) : FinitePresentation (Limits.pullback f g).hom := by
+  have : AlgebraicGeometry.QuasiSeparated Z.hom := hZ.2.2
+  have : AlgebraicGeometry.LocallyOfFinitePresentation Z.hom := hZ.1
   have hg : FinitePresentation g.left :=
     finitePresentation_of_comp g.left Z.hom (by rw [Over.w g]; exact hY)
   have hpb : IsPullback (pullback.fst f g).left (pullback.snd f g).left f.left g.left :=
@@ -229,7 +231,7 @@ lemma finitePresentation_pullback_hom {T : Scheme.{u}} {X Y Z : Over T} (f : X �
 
 /-- A property of morphisms of schemes invariant under isomorphism holds for a morphism over a
 base exactly when it holds for a morphism isomorphic to it in the arrow category. -/
-lemma prop_left_iff_of_comm (P : MorphismProperty Scheme.{u}) [P.RespectsIso] {T : Scheme.{u}}
+lemma prop_left_iff_of_comm (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso] {T : AlgebraicGeometry.Scheme.{u}}
     {X Y X' Y' : Over T} (f : X ⟶ Y) (f' : X' ⟶ Y') (eX : X ≅ X') (eY : Y ≅ Y')
     (h : f ≫ eY.hom = eX.hom ≫ f') : P f.left ↔ P f'.left :=
   MorphismProperty.arrow_mk_iso_iff P (Arrow.isoMk ((Over.forget T).mapIso eX)
@@ -240,8 +242,8 @@ lemma prop_left_iff_of_comm (P : MorphismProperty Scheme.{u}) [P.RespectsIso] {T
 /-- A property of morphisms of schemes invariant under isomorphism holds for the pairing of the
 images of two morphisms under a functor preserving binary products exactly when it holds for the
 image of their pairing. -/
-lemma prop_prodLift_map_iff (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
-    {C : Type*} [Category* C] [HasBinaryProducts C] {T' : Scheme.{u}} (G : C ⥤ Over T')
+lemma prop_prodLift_map_iff (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
+    {C : Type*} [Category* C] [HasBinaryProducts C] {T' : AlgebraicGeometry.Scheme.{u}} (G : C ⥤ Over T')
     [PreservesLimitsOfShape (Discrete WalkingPair) G] {X Y : C} (f g : X ⟶ Y) :
     P (prod.lift (G.map f) (G.map g)).left ↔ P (G.map (prod.lift f g)).left := by
   have h : prod.lift (G.map f) (G.map g) = G.map (prod.lift f g) ≫ prodComparison G Y Y := by
@@ -253,8 +255,8 @@ lemma prop_prodLift_map_iff (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
 /-- A property stable under base change holds for the base change of the structure morphism of `X`
 as a morphism to the terminal object, if it holds for the structure morphism of an object
 isomorphic to the base change of `X`. -/
-private lemma prop_map_homMk_of_iso (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
-    {T T' : Scheme.{u}} (p : T' ⟶ T) {X : Over T} {X' : Over T'}
+private lemma prop_map_homMk_of_iso (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
+    {T T' : AlgebraicGeometry.Scheme.{u}} (p : T' ⟶ T) {X : Over T} {X' : Over T'}
     (e : X' ≅ (Over.pullback p).obj X) (h : P X'.hom) :
     P ((Over.pullback p).map (Over.homMk X.hom (Category.comp_id _) : X ⟶ Over.mk (𝟙 T))).left :=
   have : P.RespectsIso := MorphismProperty.IsStableUnderBaseChange.respectsIso
@@ -262,8 +264,8 @@ private lemma prop_map_homMk_of_iso (P : MorphismProperty Scheme.{u}) [P.IsStabl
 
 /-- A property stable under base change holds for the base change of `X` if it holds for the base
 change of its structure morphism as a morphism to the terminal object. -/
-private lemma prop_of_map_homMk (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
-    {T T' : Scheme.{u}} (p : T' ⟶ T) {X : Over T}
+private lemma prop_of_map_homMk (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
+    {T T' : AlgebraicGeometry.Scheme.{u}} (p : T' ⟶ T) {X : Over T}
     (h : P ((Over.pullback p).map
       (Over.homMk X.hom (Category.comp_id _) : X ⟶ Over.mk (𝟙 T))).left) :
     P ((Over.pullback p).obj X).hom :=
@@ -274,8 +276,8 @@ end BaseChange
 
 /-! ### Models of a relation over a stage -/
 
-variable {I : Type u} [SmallCategory I] [IsCofiltered I] {D : I ⥤ Scheme.{u}} {c : Cone D}
-  [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)] [∀ i, CompactSpace (D.obj i)]
+variable {I : Type u} [SmallCategory I] [IsCofiltered I] {D : I ⥤ AlgebraicGeometry.Scheme.{u}} {c : Cone D}
+  [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)] [∀ i, CompactSpace (D.obj i)]
   [∀ i, QuasiSeparatedSpace (D.obj i)]
 
 variable (c) in
@@ -328,13 +330,13 @@ abbrev restrict {k : I} (a : k ⟶ M.stage) : RelationModel c s t where
     rw [Iso.trans_hom, Iso.trans_hom, ← Category.assoc,
       ← overPullbackCompIso_naturality, Category.assoc, M.ht, Category.assoc]
 
-omit [IsCofiltered I] [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+omit [IsCofiltered I] [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
   [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)] in
 /-- The base change of the model of `s` is `s`, conjugated by the identifications. -/
 lemma map_s₀ : (Over.pullback (c.π.app M.stage)).map M.s₀ = M.eR.hom ≫ s ≫ M.eW.inv := by
   rw [← reassoc_of% M.hs, Iso.hom_inv_id, Category.comp_id]
 
-omit [IsCofiltered I] [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+omit [IsCofiltered I] [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
   [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)] in
 /-- The base change of the model of `t` is `t`, conjugated by the identifications. -/
 lemma map_t₀ : (Over.pullback (c.π.app M.stage)).map M.t₀ = M.eR.hom ≫ t ≫ M.eW.inv := by
@@ -342,37 +344,37 @@ lemma map_t₀ : (Over.pullback (c.π.app M.stage)).map M.t₀ = M.eR.hom ≫ t 
 
 /-- The model of `W` is quasi-compact. -/
 instance compactSpace_W₀ : CompactSpace M.W₀.left :=
-  have : QuasiCompact M.W₀.hom := M.finitePresentation_W₀.2.1
-  QuasiCompact.compactSpace_of_compactSpace M.W₀.hom
+  have : AlgebraicGeometry.QuasiCompact M.W₀.hom := M.finitePresentation_W₀.2.1
+  AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace M.W₀.hom
 
 /-- The model of `R` is quasi-compact. -/
 instance compactSpace_R₀ : CompactSpace M.R₀.left :=
-  have : QuasiCompact M.R₀.hom := M.finitePresentation_R₀.2.1
-  QuasiCompact.compactSpace_of_compactSpace M.R₀.hom
+  have : AlgebraicGeometry.QuasiCompact M.R₀.hom := M.finitePresentation_R₀.2.1
+  AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace M.R₀.hom
 
 /-- The model of `W` is quasi-separated. -/
 instance quasiSeparatedSpace_W₀ : QuasiSeparatedSpace M.W₀.left :=
-  have : QuasiSeparated M.W₀.hom := M.finitePresentation_W₀.2.2
-  quasiSeparatedSpace_of_quasiSeparated M.W₀.hom
+  have : AlgebraicGeometry.QuasiSeparated M.W₀.hom := M.finitePresentation_W₀.2.2
+  AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated M.W₀.hom
 
 /-- The model of `R` is quasi-separated. -/
 instance quasiSeparatedSpace_R₀ : QuasiSeparatedSpace M.R₀.left :=
-  have : QuasiSeparated M.R₀.hom := M.finitePresentation_R₀.2.2
-  quasiSeparatedSpace_of_quasiSeparated M.R₀.hom
+  have : AlgebraicGeometry.QuasiSeparated M.R₀.hom := M.finitePresentation_R₀.2.2
+  AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated M.R₀.hom
 
 /-- The model of `s` is locally of finite presentation. -/
-instance locallyOfFinitePresentation_s₀ : LocallyOfFinitePresentation M.s₀.left :=
+instance locallyOfFinitePresentation_s₀ : AlgebraicGeometry.LocallyOfFinitePresentation M.s₀.left :=
   locallyOfFinitePresentation_left_of_finitePresentation _ M.finitePresentation_R₀
     M.finitePresentation_W₀
 
 /-- The model of `t` is locally of finite presentation. -/
-instance locallyOfFinitePresentation_t₀ : LocallyOfFinitePresentation M.t₀.left :=
+instance locallyOfFinitePresentation_t₀ : AlgebraicGeometry.LocallyOfFinitePresentation M.t₀.left :=
   locallyOfFinitePresentation_left_of_finitePresentation _ M.finitePresentation_R₀
     M.finitePresentation_W₀
 
 /-! ### Existence of a model -/
 
-omit [IsCofiltered I] [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+omit [IsCofiltered I] [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
   [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)] in
 /-- The comparison isomorphism of a base change along a transition morphism, read through an
 identification of the base change of a stage object with a given scheme over the limit. -/
@@ -445,27 +447,27 @@ theorem exists_model (hc : IsLimit c) (hW : FinitePresentation W.hom)
 
 /-! ### Étaleness -/
 
-omit [IsCofiltered I] [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+omit [IsCofiltered I] [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
   [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)] in
 /-- Étaleness of the model of `s` persists under restriction. -/
-lemma etale_restrict_s₀ {k : I} (a : k ⟶ M.stage) (h : Etale M.s₀.left) :
-    Etale (M.restrict a).s₀.left :=
-  MorphismProperty.overPullbackMap (P := @Etale) _ _ h
+lemma etale_restrict_s₀ {k : I} (a : k ⟶ M.stage) (h : AlgebraicGeometry.Etale M.s₀.left) :
+    AlgebraicGeometry.Etale (M.restrict a).s₀.left :=
+  MorphismProperty.overPullbackMap (P := @AlgebraicGeometry.Etale) _ _ h
 
-omit [IsCofiltered I] [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+omit [IsCofiltered I] [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
   [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)] in
 /-- Étaleness of the model of `t` persists under restriction. -/
-lemma etale_restrict_t₀ {k : I} (a : k ⟶ M.stage) (h : Etale M.t₀.left) :
-    Etale (M.restrict a).t₀.left :=
-  MorphismProperty.overPullbackMap (P := @Etale) _ _ h
+lemma etale_restrict_t₀ {k : I} (a : k ⟶ M.stage) (h : AlgebraicGeometry.Etale M.t₀.left) :
+    AlgebraicGeometry.Etale (M.restrict a).t₀.left :=
+  MorphismProperty.overPullbackMap (P := @AlgebraicGeometry.Etale) _ _ h
 
 /-- If `g` is étale and the base change of `f` is `g` up to the identifications, then `f` is étale
 over a later stage. -/
 private theorem exists_restrict_etale (hc : IsLimit c) (f : M.R₀ ⟶ M.W₀) (g : R ⟶ W)
-    [Etale g.left] [LocallyOfFinitePresentation f.left]
+    [AlgebraicGeometry.Etale g.left] [AlgebraicGeometry.LocallyOfFinitePresentation f.left]
     (h : (Over.pullback (c.π.app M.stage)).map f = M.eR.hom ≫ g ≫ M.eW.inv) :
-    ∃ (k : I) (a : k ⟶ M.stage), Etale ((Over.pullback (D.map a)).map f).left := by
-  have : Etale ((Over.pullback (c.π.app M.stage)).map f).left := by
+    ∃ (k : I) (a : k ⟶ M.stage), AlgebraicGeometry.Etale ((Over.pullback (D.map a)).map f).left := by
+  have : AlgebraicGeometry.Etale ((Over.pullback (c.π.app M.stage)).map f).left := by
     have : IsIso M.eR.hom.left := (Over.forget _).map_isIso M.eR.hom
     have : IsIso M.eW.inv.left := (Over.forget _).map_isIso M.eW.inv
     rw [h, Over.comp_left, Over.comp_left]
@@ -474,18 +476,18 @@ private theorem exists_restrict_etale (hc : IsLimit c) (f : M.R₀ ⟶ M.W₀) (
   exact ⟨i.left, i.hom, hi⟩
 
 /-- If `s` is étale, the model of `s` is étale over a later stage. -/
-theorem exists_restrict_etale_s₀ (hc : IsLimit c) [Etale s.left] :
-    ∃ (k : I) (a : k ⟶ M.stage), Etale (M.restrict a).s₀.left :=
+theorem exists_restrict_etale_s₀ (hc : IsLimit c) [AlgebraicGeometry.Etale s.left] :
+    ∃ (k : I) (a : k ⟶ M.stage), AlgebraicGeometry.Etale (M.restrict a).s₀.left :=
   exists_restrict_etale M hc M.s₀ s M.map_s₀
 
 /-- If `t` is étale, the model of `t` is étale over a later stage. -/
-theorem exists_restrict_etale_t₀ (hc : IsLimit c) [Etale t.left] :
-    ∃ (k : I) (a : k ⟶ M.stage), Etale (M.restrict a).t₀.left :=
+theorem exists_restrict_etale_t₀ (hc : IsLimit c) [AlgebraicGeometry.Etale t.left] :
+    ∃ (k : I) (a : k ⟶ M.stage), AlgebraicGeometry.Etale (M.restrict a).t₀.left :=
   exists_restrict_etale M hc M.t₀ t M.map_t₀
 
 /-! ### Restriction of identifications, and eventual equality -/
 
-omit [IsCofiltered I] [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+omit [IsCofiltered I] [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
   [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)] in
 /-- A morphism of stage objects compatible with identifications of their base changes stays
 compatible after restriction to a later stage. -/
@@ -504,7 +506,7 @@ when it holds for every morphism factoring through one fixed morphism into `j`. 
 def EventuallyBelow (j : I) (P : ∀ ⦃k : I⦄, (k ⟶ j) → Prop) : Prop :=
   ∃ (k : I) (a : k ⟶ j), ∀ ⦃k' : I⦄ (b : k' ⟶ k), P (b ≫ a)
 
-omit [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)] [∀ i, CompactSpace (D.obj i)]
+omit [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)] [∀ i, CompactSpace (D.obj i)]
   [∀ i, QuasiSeparatedSpace (D.obj i)] in
 /-- Two eventual properties hold eventually together. -/
 lemma EventuallyBelow.and {j : I} {P Q : ∀ ⦃k : I⦄, (k ⟶ j) → Prop}
@@ -535,7 +537,7 @@ lemma eventuallyBelow_map_eq [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSepara
 
 /-! ### Transferring properties of morphisms along identifications -/
 
-omit [IsCofiltered I] [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+omit [IsCofiltered I] [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
   [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)] in
 /-- The base change of the pairing `(s₀, t₀)` of the model is the pairing `(s, t)`, up to the
 identifications. -/
@@ -548,20 +550,20 @@ lemma map_prodLift_comm :
   · simp [← Functor.map_comp_assoc, M.hs]
   · simp [← Functor.map_comp_assoc, M.ht]
 
-omit [IsCofiltered I] [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+omit [IsCofiltered I] [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
   [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)] in
 /-- A property of morphisms of schemes invariant under isomorphism holds for the base change of
 the pairing `(s₀, t₀)` to the limit exactly when it holds for `(s, t)`. -/
-lemma prop_map_prodLift_iff (P : MorphismProperty Scheme.{u}) [P.RespectsIso] :
+lemma prop_map_prodLift_iff (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso] :
     P ((Over.pullback (c.π.app M.stage)).map (prod.lift M.s₀ M.t₀)).left ↔
       P (prod.lift s t).left :=
   prop_left_iff_of_comm P _ _ M.eR _ M.map_prodLift_comm
 
-omit [IsCofiltered I] [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+omit [IsCofiltered I] [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
   [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)] in
 /-- A property of morphisms of schemes stable under base change, holding for the pairing
 `(s₀, t₀)` of a model, holds for the pairing of every restriction of the model. -/
-lemma prop_prodLift_restrict (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
+lemma prop_prodLift_restrict (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
     (h : P (prod.lift M.s₀ M.t₀).left) {k : I} (a : k ⟶ M.stage) :
     P (prod.lift (M.restrict a).s₀ (M.restrict a).t₀).left := by
   have : P.RespectsIso := MorphismProperty.IsStableUnderBaseChange.respectsIso
@@ -572,7 +574,7 @@ lemma prop_prodLift_restrict (P : MorphismProperty Scheme.{u}) [P.IsStableUnderB
 
 /-- The pairing `(s₀, t₀)` of the model is locally of finite type. -/
 instance locallyOfFiniteType_prodLift :
-    LocallyOfFiniteType (prod.lift M.s₀ M.t₀).left := by
+    AlgebraicGeometry.LocallyOfFiniteType (prod.lift M.s₀ M.t₀).left := by
   have := locallyOfFinitePresentation_left_of_finitePresentation (prod.lift M.s₀ M.t₀)
     M.finitePresentation_R₀ (finitePresentation_prod_hom M.finitePresentation_W₀
       M.finitePresentation_W₀)
@@ -580,49 +582,49 @@ instance locallyOfFiniteType_prodLift :
 
 /-- The product of the model of `W` with itself is quasi-compact. -/
 instance compactSpace_prod : CompactSpace (M.W₀ ⨯ M.W₀).left :=
-  have : QuasiCompact (M.W₀ ⨯ M.W₀).hom :=
+  have : AlgebraicGeometry.QuasiCompact (M.W₀ ⨯ M.W₀).hom :=
     (finitePresentation_prod_hom M.finitePresentation_W₀ M.finitePresentation_W₀).2.1
-  QuasiCompact.compactSpace_of_compactSpace (M.W₀ ⨯ M.W₀).hom
+  AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (M.W₀ ⨯ M.W₀).hom
 
 /-- The product of the model of `W` with itself is quasi-separated. -/
 instance quasiSeparatedSpace_prod : QuasiSeparatedSpace (M.W₀ ⨯ M.W₀).left :=
-  have : QuasiSeparated (M.W₀ ⨯ M.W₀).hom :=
+  have : AlgebraicGeometry.QuasiSeparated (M.W₀ ⨯ M.W₀).hom :=
     (finitePresentation_prod_hom M.finitePresentation_W₀ M.finitePresentation_W₀).2.2
-  quasiSeparatedSpace_of_quasiSeparated (M.W₀ ⨯ M.W₀).hom
+  AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (M.W₀ ⨯ M.W₀).hom
 
 /-- If `(s, t) : R ⟶ W ×_S W` is a monomorphism, so is the model of it over a later stage. -/
 theorem exists_restrict_mono_prodLift (hc : IsLimit c) [Mono (prod.lift s t).left] :
     ∃ (k : I) (a : k ⟶ M.stage), Mono (prod.lift (M.restrict a).s₀ (M.restrict a).t₀).left := by
-  have : MorphismProperty.RespectsIso (MorphismProperty.monomorphisms Scheme.{u}) :=
+  have : MorphismProperty.RespectsIso (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u}) :=
     inferInstance
   have : Mono ((Over.pullback (c.π.app M.stage)).map (prod.lift M.s₀ M.t₀)).left :=
-    (M.prop_map_prodLift_iff (MorphismProperty.monomorphisms Scheme.{u})).2
+    (M.prop_map_prodLift_iff (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u})).2
       (inferInstanceAs (Mono (prod.lift s t).left))
   obtain ⟨k, a, ha⟩ := exists_mono_baseChange_of_mono_limitBaseChange D c hc M.stage M.R₀
     (M.W₀ ⨯ M.W₀) (prod.lift M.s₀ M.t₀)
-  exact ⟨k, a, (prop_prodLift_map_iff (MorphismProperty.monomorphisms Scheme.{u})
+  exact ⟨k, a, (prop_prodLift_map_iff (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u})
     (Over.pullback (D.map a)) M.s₀ M.t₀).2 ha⟩
 
 /-- If `(s, t) : R ⟶ W ×_S W` is a closed immersion, so is the model of it over a later stage. -/
 theorem exists_restrict_isClosedImmersion_prodLift (hc : IsLimit c)
-    [IsClosedImmersion (prod.lift s t).left] :
+    [AlgebraicGeometry.IsClosedImmersion (prod.lift s t).left] :
     ∃ (k : I) (a : k ⟶ M.stage),
-      IsClosedImmersion (prod.lift (M.restrict a).s₀ (M.restrict a).t₀).left := by
-  have : IsClosedImmersion
+      AlgebraicGeometry.IsClosedImmersion (prod.lift (M.restrict a).s₀ (M.restrict a).t₀).left := by
+  have : AlgebraicGeometry.IsClosedImmersion
       ((Over.pullback (c.π.app M.stage)).map (prod.lift M.s₀ M.t₀)).left :=
-    (M.prop_map_prodLift_iff @IsClosedImmersion).2 inferInstance
+    (M.prop_map_prodLift_iff @AlgebraicGeometry.IsClosedImmersion).2 inferInstance
   obtain ⟨k, a, ha⟩ := exists_isClosedImmersion_baseChange_of_isLimit D c hc M.stage M.R₀
     (M.W₀ ⨯ M.W₀) (prod.lift M.s₀ M.t₀)
-  exact ⟨k, a, (prop_prodLift_map_iff @IsClosedImmersion (Over.pullback (D.map a)) M.s₀ M.t₀).2
+  exact ⟨k, a, (prop_prodLift_map_iff @AlgebraicGeometry.IsClosedImmersion (Over.pullback (D.map a)) M.s₀ M.t₀).2
     ha⟩
 
 /-! ### Properties of the model of `W` -/
 
-omit [IsCofiltered I] [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+omit [IsCofiltered I] [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
   [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)] in
 /-- A property of morphisms of schemes stable under base change, holding for the structure
 morphism of the model of `W`, holds for every restriction of the model. -/
-lemma prop_W₀_restrict (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
+lemma prop_W₀_restrict (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
     (h : P M.W₀.hom) {k : I} (a : k ⟶ M.stage) : P (M.restrict a).W₀.hom :=
   P.of_isPullback (IsPullback.of_hasPullback M.W₀.hom (D.map a)) h
 
@@ -632,33 +634,33 @@ private abbrev toTerminal_W₀ : M.W₀ ⟶ Over.mk (𝟙 (D.obj M.stage)) :=
   Over.homMk M.W₀.hom (Category.comp_id _)
 
 /-- The terminal object over a quasi-compact stage is quasi-compact. -/
-private instance compactSpace_mk_id (X : Scheme.{u}) [CompactSpace X] :
+private instance compactSpace_mk_id (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X] :
     CompactSpace (Over.mk (𝟙 X)).left := ‹CompactSpace X›
 
 /-- The terminal object over a quasi-separated stage is quasi-separated. -/
-private instance quasiSeparatedSpace_mk_id (X : Scheme.{u}) [QuasiSeparatedSpace X] :
+private instance quasiSeparatedSpace_mk_id (X : AlgebraicGeometry.Scheme.{u}) [QuasiSeparatedSpace X] :
     QuasiSeparatedSpace (Over.mk (𝟙 X)).left := ‹QuasiSeparatedSpace X›
 
 /-- If `W` is affine over the limit, the model of `W` is affine over a later stage. -/
-theorem exists_restrict_isAffineHom_W₀ (hc : IsLimit c) [IsAffineHom W.hom] :
-    ∃ (k : I) (a : k ⟶ M.stage), IsAffineHom (M.restrict a).W₀.hom := by
-  have := prop_map_homMk_of_iso @IsAffineHom (c.π.app M.stage) M.eW.symm
-    (inferInstanceAs (IsAffineHom W.hom))
+theorem exists_restrict_isAffineHom_W₀ (hc : IsLimit c) [AlgebraicGeometry.IsAffineHom W.hom] :
+    ∃ (k : I) (a : k ⟶ M.stage), AlgebraicGeometry.IsAffineHom (M.restrict a).W₀.hom := by
+  have := prop_map_homMk_of_iso @AlgebraicGeometry.IsAffineHom (c.π.app M.stage) M.eW.symm
+    (inferInstanceAs (AlgebraicGeometry.IsAffineHom W.hom))
   obtain ⟨k, a, ha⟩ := exists_isAffineHom_of_isLimit D c hc M.stage M.W₀ _ M.toTerminal_W₀
-  exact ⟨k, a, prop_of_map_homMk @IsAffineHom _ ha⟩
+  exact ⟨k, a, prop_of_map_homMk @AlgebraicGeometry.IsAffineHom _ ha⟩
 
 /-- If `W` is flat over the limit, the model of `W` is flat over a later stage. -/
-theorem exists_restrict_flat_W₀ (hc : IsLimit c) [Flat W.hom] :
-    ∃ (k : I) (a : k ⟶ M.stage), Flat (M.restrict a).W₀.hom := by
-  have := prop_map_homMk_of_iso @Flat (c.π.app M.stage) M.eW.symm (inferInstanceAs (Flat W.hom))
-  have : LocallyOfFinitePresentation M.toTerminal_W₀.left := M.finitePresentation_W₀.1
+theorem exists_restrict_flat_W₀ (hc : IsLimit c) [AlgebraicGeometry.Flat W.hom] :
+    ∃ (k : I) (a : k ⟶ M.stage), AlgebraicGeometry.Flat (M.restrict a).W₀.hom := by
+  have := prop_map_homMk_of_iso @AlgebraicGeometry.Flat (c.π.app M.stage) M.eW.symm (inferInstanceAs (AlgebraicGeometry.Flat W.hom))
+  have : AlgebraicGeometry.LocallyOfFinitePresentation M.toTerminal_W₀.left := M.finitePresentation_W₀.1
   obtain ⟨k, a, ha⟩ := exists_flat_baseChange_of_limitBaseChange D c M.stage M.W₀ _
     M.toTerminal_W₀ hc
-  exact ⟨k, a, prop_of_map_homMk @Flat _ ha⟩
+  exact ⟨k, a, prop_of_map_homMk @AlgebraicGeometry.Flat _ ha⟩
 
 /-! ### Groupoid witnesses -/
 
-omit [IsCofiltered I] [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+omit [IsCofiltered I] [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
   [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)] in
 /-- Groupoid witnesses for the model persist under restriction. -/
 lemma isGroupoidRelation_restrict (h : IsGroupoidRelation M.s₀ M.t₀) {k : I}
@@ -684,7 +686,7 @@ theorem exists_isGroupoidRelation (hc : IsLimit c) (h : IsGroupoidRelation s t) 
   let r₂ := (Over.pullback (D.map a₂)).map r₁
   have hr₂ : (Over.pullback (c.π.app M₂.stage)).map r₂ ≫ M₂.eR.hom = M₂.eW.hom ≫ refl :=
     isModel_restrict a₂ M₁.eW M₁.eR hr₁
-  let P := pullback M₂.t₀ M₂.s₀
+  let P := Limits.pullback M₂.t₀ M₂.s₀
   have hP : FinitePresentation P.hom :=
     finitePresentation_pullback_hom _ _ M₂.finitePresentation_R₀ M₂.finitePresentation_R₀
       M₂.finitePresentation_W₀
@@ -693,7 +695,7 @@ theorem exists_isGroupoidRelation (hc : IsLimit c) (h : IsGroupoidRelation s t) 
       (F.map (pullback.snd M₂.t₀ M₂.s₀) ≫ M₂.eR.hom) t s := by
     exact ((IsPullback.of_hasPullback M₂.t₀ M₂.s₀).map F).of_iso (Iso.refl _) M₂.eR M₂.eR
       M₂.eW (by simp) (by simp) M₂.ht M₂.hs
-  let eP : F.obj P ≅ pullback t s := hPF.isoPullback
+  let eP : F.obj P ≅ Limits.pullback t s := hPF.isoPullback
   have heP₁ : eP.hom ≫ pullback.fst t s = F.map (pullback.fst M₂.t₀ M₂.s₀) ≫ M₂.eR.hom :=
     hPF.isoPullback_hom_fst
   have heP₂ : eP.hom ≫ pullback.snd t s = F.map (pullback.snd M₂.t₀ M₂.s₀) ≫ M₂.eR.hom :=
@@ -715,8 +717,8 @@ theorem exists_isGroupoidRelation (hc : IsLimit c) (h : IsGroupoidRelation s t) 
   let σ₃ := G₃.map σ₂
   have hσ₃ : F₃.map σ₃ ≫ eR₃.hom = eR₃.hom ≫ symm := isModel_restrict a₃ M₂.eR M₂.eR hσ₂
   replace hg₃ : F₃.map g₃ ≫ eR₃.hom = eP₃.hom ≫ comp := hg₃
-  let comp₃ : pullback t₃ s₃ ⟶ G₃.obj M₂.R₀ := (PreservesPullback.iso G₃ M₂.t₀ M₂.s₀).inv ≫ g₃
-  have key : ∀ (p : P ⟶ M₂.R₀) (p' : pullback t₃ s₃ ⟶ G₃.obj M₂.R₀) (q : pullback t s ⟶ R),
+  let comp₃ : Limits.pullback t₃ s₃ ⟶ G₃.obj M₂.R₀ := (PreservesPullback.iso G₃ M₂.t₀ M₂.s₀).inv ≫ g₃
+  have key : ∀ (p : P ⟶ M₂.R₀) (p' : Limits.pullback t₃ s₃ ⟶ G₃.obj M₂.R₀) (q : Limits.pullback t s ⟶ R),
       (PreservesPullback.iso G₃ M₂.t₀ M₂.s₀).inv ≫ G₃.map p = p' →
       eP.hom ≫ q = F.map p ≫ M₂.eR.hom →
       F₃.map p' ≫ eR₃.hom = F₃.map (PreservesPullback.iso G₃ M₂.t₀ M₂.s₀).inv ≫ eP₃.hom ≫ q := by
@@ -746,7 +748,7 @@ theorem exists_isGroupoidRelation (hc : IsLimit c) (h : IsGroupoidRelation s t) 
     finitePresentation_overPullbackObj _ _ M₂.finitePresentation_W₀
   have hR₃ : FinitePresentation (G₃.obj M₂.R₀).hom :=
     finitePresentation_overPullbackObj _ _ M₂.finitePresentation_R₀
-  have hQ : FinitePresentation (pullback t₃ s₃).hom :=
+  have hQ : FinitePresentation (Limits.pullback t₃ s₃).hom :=
     finitePresentation_pullback_hom _ _ hR₃ hR₃ hW₃
   have e₁ : F₃.map (r₃ ≫ s₃) = F₃.map (𝟙 _) := by
     refine (cancel_mono eW₃.hom).1 ?_
@@ -779,7 +781,7 @@ theorem exists_isGroupoidRelation (hc : IsLimit c) (h : IsGroupoidRelation s t) 
 
 /-! ### All properties at once -/
 
-omit [IsCofiltered I] [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+omit [IsCofiltered I] [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
   [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)] in
 /-- If, under a hypothesis `P`, some restriction of a model satisfies `Q`, then some restriction
 satisfies `P → Q`. -/
@@ -801,12 +803,12 @@ a stage with the same properties; it can moreover be chosen with `(s, t)` a clos
 that holds over the limit, and with `W` flat over the stage if `W` is flat over the limit. -/
 theorem RelationModel.exists_etaleEquivalenceRelation (hc : IsLimit c) {W R : Over c.pt}
     (s t : R ⟶ W) (hW : FinitePresentation W.hom) (hR : FinitePresentation R.hom)
-    [Etale s.left] [Etale t.left] [Mono (prod.lift s t).left] [IsAffineHom W.hom]
+    [AlgebraicGeometry.Etale s.left] [AlgebraicGeometry.Etale t.left] [Mono (prod.lift s t).left] [AlgebraicGeometry.IsAffineHom W.hom]
     (hgrp : IsGroupoidRelation s t) :
-    ∃ M : RelationModel c s t, Etale M.s₀.left ∧ Etale M.t₀.left ∧
-      Mono (prod.lift M.s₀ M.t₀).left ∧ IsAffineHom M.W₀.hom ∧ IsGroupoidRelation M.s₀ M.t₀ ∧
-      (IsClosedImmersion (prod.lift s t).left → IsClosedImmersion (prod.lift M.s₀ M.t₀).left) ∧
-      (Flat W.hom → Flat M.W₀.hom) := by
+    ∃ M : RelationModel c s t, AlgebraicGeometry.Etale M.s₀.left ∧ AlgebraicGeometry.Etale M.t₀.left ∧
+      Mono (prod.lift M.s₀ M.t₀).left ∧ AlgebraicGeometry.IsAffineHom M.W₀.hom ∧ IsGroupoidRelation M.s₀ M.t₀ ∧
+      (AlgebraicGeometry.IsClosedImmersion (prod.lift s t).left → AlgebraicGeometry.IsClosedImmersion (prod.lift M.s₀ M.t₀).left) ∧
+      (AlgebraicGeometry.Flat W.hom → AlgebraicGeometry.Flat M.W₀.hom) := by
   obtain ⟨M₀⟩ := RelationModel.exists_model (s := s) (t := t) hc hW hR
   obtain ⟨M₁, g₁⟩ := M₀.exists_isGroupoidRelation hc hgrp
   obtain ⟨k₂, a₂, e₂⟩ := M₁.exists_restrict_etale_s₀ hc
@@ -826,20 +828,21 @@ theorem RelationModel.exists_etaleEquivalenceRelation (hc : IsLimit c) {W R : Ov
   have g₅ := M₄.isGroupoidRelation_restrict g₄ a₅
   have e₂₅ := M₄.etale_restrict_s₀ a₅ e₂''
   have e₃₅ := M₄.etale_restrict_t₀ a₅ e₃'
-  have m₅ := M₄.prop_prodLift_restrict (MorphismProperty.monomorphisms Scheme.{u}) m₄ a₅
+  have m₅ := M₄.prop_prodLift_restrict (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u}) m₄ a₅
   obtain ⟨k₆, a₆, c₆⟩ := M₅.exists_restrict_imp
-    (P := IsClosedImmersion (prod.lift s t).left)
-    (Q := fun M' => IsClosedImmersion (prod.lift M'.s₀ M'.t₀).left)
+    (P := AlgebraicGeometry.IsClosedImmersion (prod.lift s t).left)
+    (Q := fun M' => AlgebraicGeometry.IsClosedImmersion (prod.lift M'.s₀ M'.t₀).left)
     (fun _ => M₅.exists_restrict_isClosedImmersion_prodLift hc)
   let M₆ := M₅.restrict a₆
-  obtain ⟨k₇, a₇, f₇⟩ := M₆.exists_restrict_imp (P := Flat W.hom)
-    (Q := fun M' => Flat M'.W₀.hom) (fun _ => M₆.exists_restrict_flat_W₀ hc)
+  obtain ⟨k₇, a₇, f₇⟩ := M₆.exists_restrict_imp (P := AlgebraicGeometry.Flat W.hom)
+    (Q := fun M' => AlgebraicGeometry.Flat M'.W₀.hom) (fun _ => M₆.exists_restrict_flat_W₀ hc)
   refine ⟨M₆.restrict a₇, M₆.etale_restrict_s₀ a₇ (M₅.etale_restrict_s₀ a₆ e₂₅),
     M₆.etale_restrict_t₀ a₇ (M₅.etale_restrict_t₀ a₆ e₃₅),
-    M₆.prop_prodLift_restrict (MorphismProperty.monomorphisms Scheme.{u})
-      (M₅.prop_prodLift_restrict (MorphismProperty.monomorphisms Scheme.{u}) m₅ a₆) a₇,
-    M₆.prop_W₀_restrict @IsAffineHom (M₅.prop_W₀_restrict @IsAffineHom f₅ a₆) a₇,
+    M₆.prop_prodLift_restrict (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u})
+      (M₅.prop_prodLift_restrict (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u}) m₅ a₆) a₇,
+    M₆.prop_W₀_restrict @AlgebraicGeometry.IsAffineHom (M₅.prop_W₀_restrict @AlgebraicGeometry.IsAffineHom f₅ a₆) a₇,
     M₆.isGroupoidRelation_restrict (M₅.isGroupoidRelation_restrict g₅ a₆) a₇,
-    fun h => M₆.prop_prodLift_restrict @IsClosedImmersion (c₆ h) a₇, f₇⟩
+    fun h => M₆.prop_prodLift_restrict @AlgebraicGeometry.IsClosedImmersion (c₆ h) a₇, f₇⟩
 
 end AlgebraicGeometry
+end Stacks

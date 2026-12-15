@@ -36,29 +36,31 @@ given point. This file provides the two steps that pass from the fibre to the fa
 * [Stacks Project, Tag 02V4](https://stacks.math.columbia.edu/tag/02V4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The zero scheme of a section is flat over the base near a point where the fibre does not
 contain it.** Let `f : P ⟶ S` be flat and locally of finite presentation, `L` an invertible module
 on `P` and `g` a global section, and let `z` be a point of the zero scheme of `g`. If on some
 integral open `U` of the fibre `P_{f z}` containing `z` the pullback of `g` is nonzero, then on an
 open neighbourhood `V` of `z` the zero scheme of `g` is flat over `S` ([Stacks, Tag 062Y] (3)). -/
-theorem exists_flat_zeroScheme_of_fibre {P S : Scheme.{u}} (f : P ⟶ S) [Flat f]
-    [LocallyOfFinitePresentation f] (L : P.Modules)
+theorem exists_flat_zeroScheme_of_fibre {P S : AlgebraicGeometry.Scheme.{u}} (f : P ⟶ S) [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (L : P.Modules)
     [SheafOfModules.IsInvertible P.sheaf.obj P.ringCatSheaf.property L] (g : Γ(L, ⊤)) (z : P)
     (hz : z ∈ (zeroScheme P L g).support) (U : (f.fiber (f z)).Opens) (hzU : f.asFiber z ∈ U)
-    [IsIntegral U.toScheme]
+    [AlgebraicGeometry.IsIntegral U.toScheme]
     (hg : pullbackGlobalSections (U.ι ≫ f.fiberι (f z)) L g ≠ 0) :
-    ∃ V : P.Opens, z ∈ V ∧ Flat (((zeroScheme P L g).comap V.ι).subschemeι ≫ V.ι ≫ f) := by
+    ∃ V : P.Opens, z ∈ V ∧ AlgebraicGeometry.Flat (((zeroScheme P L g).comap V.ι).subschemeι ≫ V.ι ≫ f) := by
   have hfib : Stacks.Divisors.IsEffectiveCartierDivisor
       (((zeroScheme P L g).comap (f.fiberι (f z))).comap U.ι) := by
-    rw [← Scheme.IdealSheafData.comap_comp]
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp]
     exact isEffectiveCartierDivisor_comap_zeroScheme_of_ne_zero _ L g hg
   obtain ⟨V, hzV, -, hV⟩ :=
     Stacks.Divisors.exists_isRelativeEffectiveCartierDivisor_of_ideal_isPrincipal
@@ -71,12 +73,12 @@ be a point of the closed subscheme `I_s` of the fibre `X_s` cut out by the inver
 If `I_s` is smooth of relative dimension `n` over `κ(s)` on an open neighbourhood of `y`, then the
 image of `y` in the closed subscheme of `X` is a point of smoothness of it over `S`, and its fibre
 there has dimension `n`. -/
-theorem mem_smoothLocus_and_fiberDimensionAt_of_fibre {X S : Scheme.{u}} (f : X ⟶ S)
-    (I : X.IdealSheafData) [Flat (I.subschemeι ≫ f)]
-    [LocallyOfFinitePresentation (I.subschemeι ≫ f)]
+theorem mem_smoothLocus_and_fiberDimensionAt_of_fibre {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (I : X.IdealSheafData) [AlgebraicGeometry.Flat (I.subschemeι ≫ f)]
+    [AlgebraicGeometry.LocallyOfFinitePresentation (I.subschemeι ≫ f)]
     (s : S) (n : ℕ) (y : (I.comap (f.fiberι s)).subscheme)
     (U : (I.comap (f.fiberι s)).subscheme.Opens) (hyU : y ∈ U)
-    [SmoothOfRelativeDimension n
+    [AlgebraicGeometry.SmoothOfRelativeDimension n
       (U.ι ≫ (I.comap (f.fiberι s)).subschemeι ≫ f.fiberToSpecResidueField s)] :
     ((I.comapIso (f.fiberι s)).hom ≫ pullback.snd _ _) y ∈ (I.subschemeι ≫ f).smoothLocus ∧
       topologicalKrullDimAt ((I.subschemeι ≫ f).fiber
@@ -85,12 +87,12 @@ theorem mem_smoothLocus_and_fiberDimensionAt_of_fibre {X S : Scheme.{u}} (f : X 
         (n : WithBot ℕ∞) := by
   have hsq := isPullback_subschemeι_comap_fiberι f I s
   set g := (I.comap (f.fiberι s)).subschemeι ≫ f.fiberToSpecResidueField s
-  have : LocallyOfFinitePresentation g := MorphismProperty.of_isPullback hsq inferInstance
-  have : LocallyOfFiniteType (I.subschemeι ≫ f) := inferInstance
-  have hsm : Smooth (U.ι ≫ g) := SmoothOfRelativeDimension.smooth n _
+  have : AlgebraicGeometry.LocallyOfFinitePresentation g := MorphismProperty.of_isPullback hsq inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType (I.subschemeι ≫ f) := inferInstance
+  have hsm : AlgebraicGeometry.Smooth (U.ι ≫ g) := AlgebraicGeometry.SmoothOfRelativeDimension.smooth n _
   have hyg : y ∈ g.smoothLocus := by
-    have h : (U.ι ≫ g).smoothLocus = ⊤ := Scheme.Hom.smoothLocus_eq_top_iff.2 hsm
-    rw [← Scheme.Hom.preimage_smoothLocus_eq] at h
+    have h : (U.ι ≫ g).smoothLocus = ⊤ := AlgebraicGeometry.Scheme.Hom.smoothLocus_eq_top_iff.2 hsm
+    rw [← AlgebraicGeometry.Scheme.Hom.preimage_smoothLocus_eq] at h
     have h' : (⟨y, hyU⟩ : U.toScheme) ∈ U.ι ⁻¹ᵁ g.smoothLocus := h ▸ trivial
     exact h'
   refine ⟨?_, ?_⟩
@@ -104,3 +106,4 @@ theorem mem_smoothLocus_and_fiberDimensionAt_of_fibre {X S : Scheme.{u}} (f : X 
 end AlgebraicGeometry
 
 end
+end Stacks

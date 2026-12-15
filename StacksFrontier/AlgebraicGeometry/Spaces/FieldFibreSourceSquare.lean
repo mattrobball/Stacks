@@ -60,15 +60,17 @@ faithful inclusion of the full subcategory of algebraic spaces, which is the idi
 `AlgebraicGeometry.AlgebraicSpaces.isPullback_fiberProduct`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Functoriality of the field fibre in the source -/
 
@@ -192,3 +194,4 @@ end Spaces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

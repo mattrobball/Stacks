@@ -29,8 +29,8 @@ closed points by `σ ^ k` and on `Pic` by the iterates of `Ψ^*`.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -112,7 +112,7 @@ end Powers
 section Count
 
 variable {Ω : Type u} [Field Ω] [IsAlgClosed Ω] {C : Scheme.{u}} (g : C ⟶ Spec (.of Ω))
-  [IsProper g] [Smooth g] [IsCurve Ω g] (p : ℕ) [hp : Fact p.Prime] [CharP Ω p] (n : ℕ)
+  [IsProper g] [Smooth g] [AlgebraicGeometry.IsCurve Ω g] (p : ℕ) [hp : Fact p.Prime] [CharP Ω p] (n : ℕ)
   (hn : 0 < n) (Ψ : C ≅ C)
   (hΨ : Ψ.hom ≫ g = g ≫ Spec.map (CommRingCat.ofHom (iterateFrobenius Ω p n)))
 
@@ -159,17 +159,17 @@ theorem exists_period_invariantCount
         Stacks.Picard.picardDegree g (topologicalKrullDim_le_one g) c = 0 ∧
         Stacks.Picard.schemePullbackClassHom Ψ.hom c = c} ∧
     ∃ δ : ℕ, 0 < δ ∧ ∀ d : ℕ, (¬ δ ∣ d → invariantCount (closedPointPerm Ψ) d = 0) ∧
-      (δ ∣ d → 2 * genus g ≤ d + 1 →
+      (δ ∣ d → 2 * AlgebraicGeometry.genus g ≤ d + 1 →
         (((p ^ n : ℕ) : ℤ) - 1) * invariantCount (closedPointPerm Ψ) d =
           Nat.card {c : Stacks.Picard.ofScheme C //
             Stacks.Picard.picardDegree g (topologicalKrullDim_le_one g) c = 0 ∧
             Stacks.Picard.schemePullbackClassHom Ψ.hom c = c} *
-            (((p ^ n : ℕ) : ℤ) ^ (d + 1 - genus g) - 1)) := by
+            (((p ^ n : ℕ) : ℤ) ^ (d + 1 - AlgebraicGeometry.genus g) - 1)) := by
   classical
   set σ := closedPointPerm Ψ with hσ
   set deg := Stacks.Picard.picardDegree g (topologicalKrullDim_le_one g)
   set P := Stacks.Picard.schemePullbackClassHom Ψ.hom
-  set γ := genus g
+  set γ := AlgebraicGeometry.genus g
   have hfin : ∀ m, 0 < m → {y | (⇑σ)^[m] y = y}.Finite := fun m hm =>
     finite_setOf_iterate_closedPointPerm g p n hn Ψ hΨ hm
   have hfinv : ∀ d, Finite (invariantSet σ d) := fun d => (finite_invariantSet hfin d).to_subtype

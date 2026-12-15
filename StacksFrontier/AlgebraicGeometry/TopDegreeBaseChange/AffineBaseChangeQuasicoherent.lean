@@ -172,7 +172,7 @@ def affineTopDegreeFunctorObjBaseRingIso
         ((ModuleCat.restrictScalars φ.hom).obj (ModuleCat.of B B)) ≅
       (ModuleCat.restrictScalars (algebraMap R Γ(W.left, ⊤))).obj
         ((ModuleCat.restrictScalars q.appTop.hom).obj
-          (((moduleGlobalSections ZB).rightDerived d).obj
+          (((Cohomology.AffineBase.moduleGlobalSections ZB).rightDerived d).obj
             ((Scheme.Modules.pullback q).obj (show W.left.Modules from F.obj)))) :=
   haveI : IsAffineHom q :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback sq inferInstance
@@ -180,7 +180,7 @@ def affineTopDegreeFunctorObjBaseRingIso
   haveI : ((Scheme.Modules.pullback q).obj (show W.left.Modules from F.obj)).IsQuasicoherent :=
     Stacks.Modules.isQuasicoherent_pullback q (show W.left.Modules from F.obj) F.property
   (ModuleCat.restrictScalars (algebraMap R Γ(W.left, ⊤))).mapIso
-    (((moduleGlobalSections W.left).rightDerived d).mapIso
+    (((Cohomology.AffineBase.moduleGlobalSections W.left).rightDerived d).mapIso
         ((geometricFactorCompιIso R W F).app
             ((ModuleCat.restrictScalars φ.hom).obj (ModuleCat.of B B)) ≪≫
           geometricFactorFormulaObjBaseRingIso R W F.obj F.property φ q pB sq) ≪≫
@@ -203,7 +203,7 @@ and no canonical base-change map is constructed"]
 def affineTopDegreeTensorBaseChangeIso
     (F : (_root_.SheafOfModules.isQuasicoherent W.left.ringCatSheaf).FullSubcategory)
     (hvan : ∀ G : W.left.Modules, G.IsQuasicoherent →
-      IsZero (((moduleGlobalSections W.left).rightDerivedPlus ((d : ℤ) + 1)).obj G))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections W.left) ((d : ℤ) + 1))).obj G))
     {B : CommRingCat.{u}} (φ : CommRingCat.of R ⟶ B) {ZB : Scheme.{u}}
     (q : ZB ⟶ W.left) (pB : ZB ⟶ Spec B)
     (sq : IsPullback pB q (Spec.map φ) W.hom) :
@@ -213,7 +213,7 @@ def affineTopDegreeTensorBaseChangeIso
         ((ModuleCat.restrictScalars φ.hom).obj (ModuleCat.of B B)) ≅
       (ModuleCat.restrictScalars (algebraMap R Γ(W.left, ⊤))).obj
         ((ModuleCat.restrictScalars q.appTop.hom).obj
-          (((moduleGlobalSections ZB).rightDerived d).obj
+          (((Cohomology.AffineBase.moduleGlobalSections ZB).rightDerived d).obj
             ((Scheme.Modules.pullback q).obj (show W.left.Modules from F.obj)))) :=
   (affineTopDegreeTensorCohomologyIso R W d F hvan).app
       ((ModuleCat.restrictScalars φ.hom).obj (ModuleCat.of B B)) ≪≫
@@ -237,13 +237,13 @@ scalars, which is all that separates `Hᵈ(X, F)` read over `R` from `Hᵈ(X, F)
 theorem isZero_rightDerived_pullback_baseChange
     (F : (_root_.SheafOfModules.isQuasicoherent W.left.ringCatSheaf).FullSubcategory)
     (hvan : ∀ G : W.left.Modules, G.IsQuasicoherent →
-      IsZero (((moduleGlobalSections W.left).rightDerivedPlus ((d : ℤ) + 1)).obj G))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections W.left) ((d : ℤ) + 1))).obj G))
     {B : CommRingCat.{u}} (φ : CommRingCat.of R ⟶ B) {ZB : Scheme.{u}}
     (q : ZB ⟶ W.left) (pB : ZB ⟶ Spec B)
     (sq : IsPullback pB q (Spec.map φ) W.hom)
-    (h : IsZero (((moduleGlobalSections W.left).rightDerived d).obj
+    (h : IsZero (((Cohomology.AffineBase.moduleGlobalSections W.left).rightDerived d).obj
       (show W.left.Modules from F.obj))) :
-    IsZero (((moduleGlobalSections ZB).rightDerived d).obj
+    IsZero (((Cohomology.AffineBase.moduleGlobalSections ZB).rightDerived d).obj
       ((Scheme.Modules.pullback q).obj (show W.left.Modules from F.obj))) := by
   have hR := (isZero_restrictScalars_iff (algebraMap R Γ(W.left, ⊤))
     ((qcohCohomology W.left d).obj F)).mpr h
@@ -266,13 +266,13 @@ step "tensoring with a zero module is zero" is that `Hᵈ(X, F) ⊗_R B` is a su
 theorem isZero_rightDerived_of_isZero_pullback_baseChange
     (F : (_root_.SheafOfModules.isQuasicoherent W.left.ringCatSheaf).FullSubcategory)
     (hvan : ∀ G : W.left.Modules, G.IsQuasicoherent →
-      IsZero (((moduleGlobalSections W.left).rightDerivedPlus ((d : ℤ) + 1)).obj G))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections W.left) ((d : ℤ) + 1))).obj G))
     {B : CommRingCat.{u}} (φ : CommRingCat.of R ⟶ B) (hφ : φ.hom.FaithfullyFlat)
     {ZB : Scheme.{u}} (q : ZB ⟶ W.left) (pB : ZB ⟶ Spec B)
     (sq : IsPullback pB q (Spec.map φ) W.hom)
-    (h : IsZero (((moduleGlobalSections ZB).rightDerived d).obj
+    (h : IsZero (((Cohomology.AffineBase.moduleGlobalSections ZB).rightDerived d).obj
       ((Scheme.Modules.pullback q).obj (show W.left.Modules from F.obj)))) :
-    IsZero (((moduleGlobalSections W.left).rightDerived d).obj
+    IsZero (((Cohomology.AffineBase.moduleGlobalSections W.left).rightDerived d).obj
       (show W.left.Modules from F.obj)) := by
   let : Algebra R B := φ.hom.toAlgebra
   have : Module.FaithfullyFlat R B := hφ

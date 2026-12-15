@@ -36,9 +36,10 @@ the map `λ_g` of coefficient modules.
 * [Stacks Project, Tag 08VW](https://stacks.math.columbia.edu/tag/08VW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Deformation.ToposThickening
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
@@ -55,10 +56,11 @@ attribute [local instance 10000]
 universe e u
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {D : CoherentSituation B S hS} {ξ : CoherentObject D} {T' T'₂ : SchemesOver D.Y}
   {h : ξ.T ⟶ T'} {h₂ : ξ.T ⟶ T'₂}
   (hh : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h.left))
@@ -142,9 +144,9 @@ abbrev retractionPushforwardCompIso :=
       (smallEtaleRingedToposHom B S hS x).pushforwardModules) (relativeMap_comp_of_eq_comp g hgr))
 
 variable (hfl : IsFlat B S hS (D.projection T').hom) (hfl₂ : IsFlat B S hS (D.projection T'₂).hom)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)]
 
 /-- **The kernel map of the unit, read on `X_T`, is `λ_g`**: through `ρ_*(X_g)_* ≅ ρ₂_*` and the
 identifications `ρ_*(I ⊗ i_*𝒢) ≅ 𝒢 ⊗ f_T^*𝒥` of the kernels, `ρ_*` of the kernel map is the map
@@ -165,3 +167,4 @@ structure ThickeningLiftPullbackKernelCompatible : Prop where
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

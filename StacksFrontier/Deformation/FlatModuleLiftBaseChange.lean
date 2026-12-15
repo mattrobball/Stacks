@@ -109,11 +109,12 @@ disclosed at the tag.
 * [Stacks Project, Tag 0A6A](https://stacks.math.columbia.edu/tag/0A6A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open CochainComplex.DerivedTensor CochainComplex.DerivedExtensionScalars
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -414,3 +415,4 @@ theorem exists_flat_lift_iff_exists_flat_lift_baseChange_of_finite
 end Deformation
 
 end
+end Stacks

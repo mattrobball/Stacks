@@ -94,19 +94,21 @@ The base of the second result is an arbitrary scheme rather than `Spec k`; the t
 * [Stacks Project, Tag 0B9H](https://stacks.math.columbia.edu/tag/0B9H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {H P : Scheme.{u}} [IrreducibleSpace H] [IrreducibleSpace P]
+variable {H P : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace H] [IrreducibleSpace P]
 
 /-- An open immersion with nonempty source into an irreducible scheme is dominant. -/
-private theorem isDominant_of_isOpenImmersion_of_nonempty {X : Scheme.{u}} [Nonempty X]
-    (f : X ⟶ P) [IsOpenImmersion f] : IsDominant f :=
+private theorem isDominant_of_isOpenImmersion_of_nonempty {X : AlgebraicGeometry.Scheme.{u}} [Nonempty X]
+    (f : X ⟶ P) [AlgebraicGeometry.IsOpenImmersion f] : AlgebraicGeometry.IsDominant f :=
   ⟨f.isOpenEmbedding.isOpen_range.dense (Set.range_nonempty _)⟩
 
 /-- **Stacks Project, Tag 0BA0, clause (6).** Let `γ : H ⟶ P` be a morphism of irreducible
@@ -125,7 +127,7 @@ latter.
 This is a partial step towards [Stacks, Tag 0BA0], which is registered on its full statement. -/
 @[ega "I 6.5.5" "necessity in (ii)"]
 theorem isBirational_of_isOpenImmersion_ι_comp (γ : H ⟶ P) (U : H.Opens) [Nonempty U]
-    [IsOpenImmersion (U.ι ≫ γ)] : IsBirational γ :=
+    [AlgebraicGeometry.IsOpenImmersion (U.ι ≫ γ)] : IsBirational γ :=
   have : IrreducibleSpace U.toScheme :=
     have hpre : IsPreirreducible (U : Set H) :=
       (PreirreducibleSpace.isPreirreducible_univ (X := (H : Type u))).open_subset U.is_open'
@@ -147,14 +149,15 @@ morphisms; the base is arbitrary, the tag's case being `S = Spec k`.
 
 This is a partial step towards [Stacks, Tag 0BA0], which is registered on its full statement. -/
 theorem birationalOver_of_isOpenImmersion_ι_comp (γ : H ⟶ P) (U : H.Opens) [Nonempty U]
-    [IsOpenImmersion (U.ι ≫ γ)] {S : Scheme.{u}} (sH : H ⟶ S) (sP : P ⟶ S)
-    (hγ : γ ≫ sP = sH) : Scheme.BirationalOver sH sP := by
+    [AlgebraicGeometry.IsOpenImmersion (U.ι ≫ γ)] {S : AlgebraicGeometry.Scheme.{u}} (sH : H ⟶ S) (sP : P ⟶ S)
+    (hγ : γ ≫ sP = sH) : AlgebraicGeometry.Scheme.BirationalOver sH sP := by
   obtain ⟨x⟩ := ‹Nonempty U›
   refine (birationalOver_iff_exists_nonempty_open_iso sH sP).2
     ⟨U, (U.ι ≫ γ).opensRange, ⟨x.val, x.property⟩, ⟨(U.ι ≫ γ).base x, x, rfl⟩,
       (U.ι ≫ γ).isoOpensRange, ?_⟩
-  rw [← Category.assoc, Scheme.Hom.isoOpensRange_hom_ι, Category.assoc, hγ]
+  rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι, Category.assoc, hγ]
 
 end AlgebraicGeometry
 
 end
+end Stacks

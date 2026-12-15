@@ -66,7 +66,7 @@ theorem finite_compl_range_of_dense_isOpenImmersion {X X' : Scheme.{u}} (j : X' 
   have hnd : IsNowhereDense (Set.range j.base)ᶜ := by
     rw [IsNowhereDense, hZ.closure_eq, interior_compl, hdense.closure_eq]
     simp
-  have hTc := hZ.isNowhereDense_iff_forall_irreducibleComponents_not_subset.mp hnd
+  have hTc := (Stacks.IsClosed.isNowhereDense_iff_forall_irreducibleComponents_not_subset hZ).mp hnd
   exact ⟨Stacks.Topology.Dimension.finite_of_not_irreducibleComponent_subset hdim hZ hTc,
     fun z hz ↦ Stacks.Topology.Dimension.isClosed_singleton_of_not_irreducibleComponent_subset
       hdim hZ hTc hz⟩

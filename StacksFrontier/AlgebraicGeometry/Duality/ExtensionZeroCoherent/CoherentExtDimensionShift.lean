@@ -72,21 +72,21 @@ scheme there are a coherent module `𝓕''`, an epimorphism `α : 𝓕'' ⟶ �
 This is the dimension-shifting step of the induction on `i` in the proof of the core case of
 [Stacks, Tag 0G2H]: `α` is the coherent effacement of `ξ`, so `ξ ∘ α = 0`, and the
 contravariant long exact `Ext`-sequence of `S` then exhibits `ξ` as coming from degree `i`. -/
-public theorem exists_shortExact_extClass_comp_eq_of_pos [IsNoetherian X]
-    [HasExt.{w} X.Modules] {F G : X.Modules} [F.IsCoherent] [G.IsCoherent] {i : ℕ}
-    (ξ : Ext.{w} F G (i + 1)) :
-    ∃ (E : X.Modules) (p : E ⟶ F) (_ : E.IsCoherent) (_ : Epi p) (_ : (kerMod p).IsCoherent)
+public theorem exists_shortExact_extClass_comp_eq_of_pos [AlgebraicGeometry.IsNoetherian X]
+    [HasExt.{w} X.Modules] {F G : X.Modules} [(Root.SheafOfModules.IsCoherent F)] [(Root.SheafOfModules.IsCoherent G)] {i : ℕ}
+    (ξ : Abelian.Ext.{w} F G (i + 1)) :
+    ∃ (E : X.Modules) (p : E ⟶ F) (_ : (Root.SheafOfModules.IsCoherent E)) (_ : Epi p) (_ : (Root.SheafOfModules.IsCoherent (kerMod p)))
       (hS : (ShortComplex.mk (kerInclusion p) p (kerInclusion_comp p)).ShortExact)
-      (ξ' : Ext.{w} (kerMod p) G i),
+      (ξ' : Abelian.Ext.{w} (kerMod p) G i),
       hS.extClass.comp ξ' (Nat.add_comm 1 i) = ξ := by
   obtain ⟨E, p, hE, hp, hzero⟩ := exists_isCoherent_epi_mk₀_comp_eq_zero_of_pos.{w} ξ
   have := hE
   have := hp
-  let := isWeakSerreClass_coherentModules X
-  have : (kernel p).IsCoherent := isCoherent_kernel p
-  have hker : (kerMod p).IsCoherent :=
-    ObjectProperty.prop_of_iso (P := fun M : X.Modules => M.IsCoherent) (kerIso p).symm
-      inferInstance
+  let := AlgebraicGeometry.isWeakSerreClass_coherentModules X
+  have hkernel : (Root.SheafOfModules.IsCoherent (kernel p)) := AlgebraicGeometry.isCoherent_kernel p
+  have hker : (Root.SheafOfModules.IsCoherent (kerMod p)) :=
+    ObjectProperty.prop_of_iso (P := fun M : X.Modules => (Root.SheafOfModules.IsCoherent M)) (kerIso p).symm
+      hkernel
   have hS : (ShortComplex.mk (kerInclusion p) p (kerInclusion_comp p)).ShortExact :=
     ⟨ShortComplex.exact_of_f_is_kernel _ (kerIsLimit p)⟩
   obtain ⟨ξ', hξ'⟩ := Ext.contravariant_sequence_exact₃ hS G ξ hzero (Nat.add_comm 1 i)

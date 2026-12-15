@@ -47,7 +47,7 @@ the periodic determinant of `(M, φ, ψ)`.
 
 noncomputable section
 
-open IsLocalRing Module.FiniteLength
+open IsLocalRing _root_.Stacks.Module.FiniteLength
 
 universe u v w x
 

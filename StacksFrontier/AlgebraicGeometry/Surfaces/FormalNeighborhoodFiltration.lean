@@ -52,11 +52,13 @@ compatible, hence already in `A`. No surjectivity of the transition maps
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} (D : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData)
 
 /-- The filtration of the ring of compatible functions on the infinitesimal thickenings of `D`
 by the kernels of the projections: the `0`-th step is the whole ring and the `(n + 1)`-st step
@@ -143,3 +145,4 @@ public theorem exists_sum_formalNeighborhoodFiltration (c : ℕ → formalNeighb
     simp [Finset.sum_apply, hf]
 
 end AlgebraicGeometry.Scheme.IdealSheafData
+end Stacks

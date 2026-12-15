@@ -62,20 +62,22 @@ itself existential and no compatibility is required of the isomorphism.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-- `A`-linear global sections is left exact: it is evaluation at the terminal open, which is
 left exact on any site, followed by restriction of scalars, which preserves limits. -/
@@ -84,7 +86,7 @@ instance preservesFiniteLimits_globalSectionsOver :
   refine @comp_preservesFiniteLimits _ _ _ _ _ _ _ _ ?_ ?_
   · exact SheafOfModules.Finite.evaluationPreservesFiniteLimits _ _
   · have h := ((Functor.exact_tfae
-        (ModuleCat.restrictScalars (((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom))).out 2 4).mp
+        (ModuleCat.restrictScalars (((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom))).out 2 4).mp
       (ModuleCat.restrictScalars_map_exact _)
     exact h.1
 
@@ -98,10 +100,10 @@ restricted, so the inverse of `AlgebraicGeometry.IsModification.isIso_appTop` is
 that structure. -/
 def modificationSecsOverUnitIso [IsNormalDomain A] (hf : IsModification f) :
     (secsOver f).obj (SheafOfModules.unit X.ringCatSheaf) ≅ ModuleCat.of A A := by
-  have hiso : IsIso ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop) := by
+  have hiso : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop) := by
     have := hf.isIso_appTop
     infer_instance
-  let φ := ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop)
+  let φ := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop)
   let l : A →ₗ[A] ((secsOver f).obj (SheafOfModules.unit X.ringCatSheaf)) :=
     { toFun := φ.hom
       map_add' := φ.hom.map_add
@@ -209,3 +211,4 @@ end VanishingSituation
 end AlgebraicGeometry
 
 end
+end Stacks

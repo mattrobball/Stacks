@@ -48,11 +48,13 @@ schemes over an affine scheme is affine.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 0DBN "fibre products in the big ph site"
   AlgebraicGeometry.BigPHSite.hasPullbacks_schemes
@@ -60,7 +62,7 @@ add_to_stacks 0DBN "fibre products in the big ph site"
 add_to_stacks 0DBN "preservation by the big ph site inclusion"
   AlgebraicGeometry.BigPHSite.preservesPullbacks_inclusion
 
-variable (B : BigPHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigPHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0DBN, second part.** The big ph category over `S` admits fibre products. -/
 @[stacks 0DBN "fibre products in the big ph slice"]
@@ -86,13 +88,13 @@ private noncomputable instance createsPullbacks_bigAffinePHInclusion :
   CreatesLimit := fun {F} => by
     let G := BigPHOver.toScheme B S hS
     let D := F ⋙ BigAffinePH.inclusion B S hS
-    letI (j : WalkingCospan) : IsAffine (G.obj (D.obj j)) := (F.obj j).property
+    letI (j : WalkingCospan) : AlgebraicGeometry.IsAffine (G.obj (D.obj j)) := (F.obj j).property
     let t := pullback.cone (D.map WalkingCospan.Hom.inl) (D.map WalkingCospan.Hom.inr)
     exact createsLimitFullSubcategoryInclusion' F
       ((IsLimit.postcomposeInvEquiv (diagramIsoCospan D) t).symm (limit.isLimit _)) (by
       let e := PreservesPullback.iso G (D.map WalkingCospan.Hom.inl)
         (D.map WalkingCospan.Hom.inr)
-      exact @IsAffine.of_isIso _ _ e.hom e.isIso_hom inferInstance)
+      exact @AlgebraicGeometry.IsAffine.of_isIso _ _ e.hom e.isIso_hom inferInstance)
 
 /-- **Stacks 0DBN, third part.** The big affine ph category over `S` admits fibre
 products. -/
@@ -108,3 +110,4 @@ public instance preservesPullbacks_bigAffinePHToScheme :
   comp_preservesLimitsOfShape _ _
 
 end AlgebraicGeometry
+end Stacks

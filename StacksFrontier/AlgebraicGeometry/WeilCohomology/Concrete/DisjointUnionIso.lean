@@ -132,7 +132,7 @@ def projectiveLinePowPoint : (m : ℕ) → (point k ⟶ projectiveLinePow (k := 
 
 /-- `(𝐏¹_k)^m` has relative dimension `m` over `k`. -/
 theorem relativeDimension_projectiveLinePow :
-    ∀ m : ℕ, RelativeDimension (projectiveLinePow (k := k) m).obj.hom m
+    ∀ m : ℕ, AlgebraicGeometry.RelativeDimension (projectiveLinePow (k := k) m).obj.hom m
   | 0 => isNonemptyEquidimensional_point.relativeDimension
   | m + 1 => by
     have h := relativeDimension_prodBase k (projectiveLinePow (k := k) m).obj.hom
@@ -147,9 +147,9 @@ theorem relativeDimension_projectiveLinePow :
 a projective space. -/
 theorem exists_retraction_relativeDimension_add {X : (SmoothProjectiveScheme k).FullSubcategory}
     {d : ℕ}
-    (hX : RelativeDimension X.obj.hom d) (m : ℕ) :
+    (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (m : ℕ) :
     ∃ (X' : (SmoothProjectiveScheme k).FullSubcategory) (g : X' ⟶ X) (s : X ⟶ X'), s ≫ g = 𝟙 X ∧
-      RelativeDimension X'.obj.hom (m + d) :=
+      AlgebraicGeometry.RelativeDimension X'.obj.hom (m + d) :=
   ⟨prod X (projectiveLinePow m), fst _ _, prodLift (𝟙 X) (toPoint X ≫ projectiveLinePowPoint m),
     prodLift_fst _ _, relativeDimension_prodBase k X.obj.hom _ hX
       (relativeDimension_projectiveLinePow m)⟩
@@ -185,13 +185,13 @@ private theorem exists_retraction_coprodObj_relativeDimension
     {X Y Z : (SmoothProjectiveScheme k).FullSubcategory} {i : X ⟶ Z} {j : Y ⟶ Z}
     (hc : IsColimit (BinaryCofan.mk i j))
     (hX : ∃ (M : ℕ) (X' : (SmoothProjectiveScheme k).FullSubcategory) (g : X' ⟶ X) (s : X ⟶ X'),
-      s ≫ g = 𝟙 X ∧ RelativeDimension X'.obj.hom M)
+      s ≫ g = 𝟙 X ∧ AlgebraicGeometry.RelativeDimension X'.obj.hom M)
     (hY : ∃ (M : ℕ) (Y' : (SmoothProjectiveScheme k).FullSubcategory) (g : Y' ⟶ Y) (s : Y ⟶ Y'),
-      s ≫ g = 𝟙 Y ∧ RelativeDimension Y'.obj.hom M) :
+      s ≫ g = 𝟙 Y ∧ AlgebraicGeometry.RelativeDimension Y'.obj.hom M) :
     ∃ (N : ℕ) (X'' Y'' : (SmoothProjectiveScheme k).FullSubcategory) (gX : X'' ⟶ X) (gY : Y'' ⟶ Y)
       (σ : Z ⟶ coprodObj X'' Y'') (γ : coprodObj X'' Y'' ⟶ Z), σ ≫ γ = 𝟙 Z ∧
       coprodInl X'' Y'' ≫ γ = gX ≫ i ∧ coprodInr X'' Y'' ≫ γ = gY ≫ j ∧
-      RelativeDimension X''.obj.hom N ∧ RelativeDimension Y''.obj.hom N := by
+      AlgebraicGeometry.RelativeDimension X''.obj.hom N ∧ AlgebraicGeometry.RelativeDimension Y''.obj.hom N := by
   obtain ⟨M₁, X', gX, sX, hX, hM₁⟩ := hX
   obtain ⟨M₂, Y', gY, sY, hY, hM₂⟩ := hY
   obtain ⟨X'', gX', sX', hX', hX''⟩ := exists_retraction_relativeDimension_add hM₁ (max M₁ M₂ - M₁)
@@ -210,10 +210,10 @@ parts of `X` of constant dimension. -/
 theorem exists_retraction_relativeDimension (X : (SmoothProjectiveScheme k).FullSubcategory) :
     ∃ (M : ℕ) (X' : (SmoothProjectiveScheme k).FullSubcategory) (g : X' ⟶ X) (s : X ⟶ X'), s ≫ g
         = 𝟙 X ∧
-      RelativeDimension X'.obj.hom M := by
+      AlgebraicGeometry.RelativeDimension X'.obj.hom M := by
   refine induction_relativeDimension
       (fun X ↦ ∃ (M : ℕ) (X' : (SmoothProjectiveScheme k).FullSubcategory)
-    (g : X' ⟶ X) (s : X ⟶ X'), s ≫ g = 𝟙 X ∧ RelativeDimension X'.obj.hom M) ?_ ?_ ?_ X
+    (g : X' ⟶ X) (s : X ⟶ X'), s ≫ g = 𝟙 X ∧ AlgebraicGeometry.RelativeDimension X'.obj.hom M) ?_ ?_ ?_ X
   · rintro X Y e ⟨M, X', g, s, hsg, hM⟩
     exact ⟨M, X', g ≫ e.hom, e.inv ≫ s, by simp [reassoc_of% hsg], hM⟩
   · rintro U V c hc hU hV
@@ -257,10 +257,10 @@ theorem pull_surjective_of_isColimit [CharZero F] (hA : W.PoincareDuality) (hB :
     [Nonempty X.obj.left] : Function.Surjective (W.pull i) := by
   have hcX := isColimitProdMapLeft hc X
   -- the retraction `Z × X ⟶ X × X` of `i × id`
-  let g : prod Z X ⟶ prod X X :=
-    hcX.desc (BinaryCofan.mk (𝟙 (prod X X)) (prodLift (snd Y X) (snd Y X)))
+  let g : WeilCohomology.SmoothProjectiveScheme.prod Z X ⟶ WeilCohomology.SmoothProjectiveScheme.prod X X :=
+    hcX.desc (BinaryCofan.mk (𝟙 (WeilCohomology.SmoothProjectiveScheme.prod X X)) (prodLift (snd Y X) (snd Y X)))
   have hg : prodMapLeft i X ≫ g = 𝟙 _ :=
-    hcX.fac (BinaryCofan.mk (𝟙 (prod X X)) (prodLift (snd Y X) (snd Y X))) ⟨WalkingPair.left⟩
+    hcX.fac (BinaryCofan.mk (𝟙 (WeilCohomology.SmoothProjectiveScheme.prod X X)) (prodLift (snd Y X) (snd Y X))) ⟨WalkingPair.left⟩
   have := nontrivial_of_nonempty hA hB hC X
   refine surjective_of_surjective_rTensor (V := W.H X) (W.pull i).toLinearMap fun t ↦ ?_
   obtain ⟨y, hy⟩ := (pull_leftInverse_of_comp_eq_id (W := W) hg).surjective (W.kunnethMap X X t)
@@ -329,7 +329,7 @@ have relative dimension `d` over `k`, then `(i^*, j^*)` is injective on `H^*(X �
 empty, `j` is an isomorphism. -/
 theorem pull_prod_injective_of_relativeDimension (hA : W.PoincareDuality) (hB : W.Kunneth)
     (hC : W.CycleClassAxiom hA.perfectPairing) (hc : IsColimit (BinaryCofan.mk i j)) {d : ℕ}
-    (hX : RelativeDimension X.obj.hom d) (hY : RelativeDimension Y.obj.hom d) :
+    (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom d) :
     Function.Injective ((W.pull i).prod (W.pull j)) := by
   rcases isEmpty_or_nonempty X.obj.left with hXe | hXne
   · have := hXe

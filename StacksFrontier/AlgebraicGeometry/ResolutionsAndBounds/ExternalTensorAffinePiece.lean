@@ -34,9 +34,10 @@ carrying the unit section of `𝓙ⁿ` over `U ×_S V` to `s`.
 * [Stacks Project, Tag 0F86](https://stacks.math.columbia.edu/tag/0F86)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 open Stacks.AlgebraicGeometry.IdealPower
 open Stacks.AlgebraicGeometry.IdealPowerColimit
 open Stacks.AlgebraicGeometry.IdealPullback
@@ -46,10 +47,11 @@ universe u
 noncomputable section
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
 /-- The open complement of the vanishing locus of the vanishing ideal sheaf of the complement of
 an open `U` is `U` itself. -/
-theorem support_compl_complementIdeal {X : Scheme.{u}} (U : X.Opens) :
+theorem support_compl_complementIdeal {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) :
     ((complementIdeal U).support.compl : X.Opens) = U :=
   Opens.ext (by
     rw [show ((complementIdeal U).support.compl : Set X)
@@ -57,10 +59,10 @@ theorem support_compl_complementIdeal {X : Scheme.{u}} (U : X.Opens) :
 
 /-- **The open complement of `V(𝓙)` is `U ×_S V`**, for `𝓙 = pr₁^*𝓘 · pr₂^*𝓘'` the product of
 the vanishing ideal sheaves of the complements of `U ⊆ X` and of `V ⊆ Y`. -/
-theorem support_compl_externalProduct_complementIdeal {X Y S : Scheme.{u}} (f : X ⟶ S)
+theorem support_compl_externalProduct_complementIdeal {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (g : Y ⟶ S) (U : X.Opens) (V : Y.Opens) :
     ((externalProduct f g (complementIdeal U) (complementIdeal V)).support.compl :
-        (pullback f g).Opens) =
+        (Limits.pullback f g).Opens) =
       pullback.fst f g ⁻¹ᵁ U ⊓ pullback.snd f g ⁻¹ᵁ V :=
   support_externalProduct_compl f g (coe_support_complementIdeal U)
     (coe_support_complementIdeal V)
@@ -68,8 +70,9 @@ theorem support_compl_externalProduct_complementIdeal {X Y S : Scheme.{u}} (f : 
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y S : Scheme.{u}}
+variable {X Y S : AlgebraicGeometry.Scheme.{u}}
 
 /-- Let `X` and `Y` be locally Noetherian schemes over `S` with the resolution property, let
 `X ×_S Y` be Noetherian, let `F` be a quasi-coherent `𝒪_{X ×_S Y}`-module and let `𝓘`, `𝓘'` be
@@ -78,12 +81,12 @@ complement of `V(𝓙)`, `𝓙 = pr₁^*𝓘 · pr₂^*𝓘'`, is the image of t
 morphism `𝓙ⁿ ⟶ F`, for an `n` for which `𝓙ⁿ` is a quotient of `𝓔 ⊠ 𝓖` with `𝓔` finite locally
 free on `X` and `𝓖` finite locally free on `Y`. -/
 theorem exists_epi_externalTensorProduct_hom_app_oneSection (f : X ⟶ S) (g : Y ⟶ S)
-    [IsLocallyNoetherian X] [HasResolutionProperty X]
-    [IsLocallyNoetherian Y] [HasResolutionProperty Y] [IsNoetherian (pullback f g)]
-    (I : X.IdealSheafData) (I' : Y.IdealSheafData) (F : (pullback f g).Modules)
+    [AlgebraicGeometry.IsLocallyNoetherian X] [HasResolutionProperty X]
+    [AlgebraicGeometry.IsLocallyNoetherian Y] [HasResolutionProperty Y] [AlgebraicGeometry.IsNoetherian (Limits.pullback f g)]
+    (I : X.IdealSheafData) (I' : Y.IdealSheafData) (F : (Limits.pullback f g).Modules)
     [F.IsQuasicoherent]
     (s : Γ(F, ((Scheme.IdealSheafData.externalProduct f g I I').support.compl :
-      (pullback f g).Opens))) :
+      (Limits.pullback f g).Opens))) :
     ∃ (n : ℕ) (E : X.Modules) (G : Y.Modules)
       (_ : SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) E)
       (_ : SheafOfModules.IsFiniteLocallyFree (R := Y.ringCatSheaf) G)
@@ -106,12 +109,12 @@ theorem exists_epi_externalTensorProduct_hom_app_oneSection (f : X ⟶ S) (g : Y
 `W` identified with the complement of `V(𝓙)` and with the unit section replaced by the existence
 of a preimage. -/
 theorem exists_epi_externalTensorProduct_hom_app_eq (f : X ⟶ S) (g : Y ⟶ S)
-    [IsLocallyNoetherian X] [HasResolutionProperty X]
-    [IsLocallyNoetherian Y] [HasResolutionProperty Y] [IsNoetherian (pullback f g)]
-    (I : X.IdealSheafData) (I' : Y.IdealSheafData) (F : (pullback f g).Modules)
-    [F.IsQuasicoherent] {W : (pullback f g).Opens}
+    [AlgebraicGeometry.IsLocallyNoetherian X] [HasResolutionProperty X]
+    [AlgebraicGeometry.IsLocallyNoetherian Y] [HasResolutionProperty Y] [AlgebraicGeometry.IsNoetherian (Limits.pullback f g)]
+    (I : X.IdealSheafData) (I' : Y.IdealSheafData) (F : (Limits.pullback f g).Modules)
+    [F.IsQuasicoherent] {W : (Limits.pullback f g).Opens}
     (hW : ((Scheme.IdealSheafData.externalProduct f g I I').support.compl :
-      (pullback f g).Opens) = W) (s : Γ(F, W)) :
+      (Limits.pullback f g).Opens) = W) (s : Γ(F, W)) :
     ∃ (n : ℕ) (E : X.Modules) (G : Y.Modules)
       (_ : SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) E)
       (_ : SheafOfModules.IsFiniteLocallyFree (R := Y.ringCatSheaf) G)
@@ -130,9 +133,9 @@ complements, every section of `F` over `U ×_S V = pr₁⁻¹ U ⊓ pr₂⁻¹ V
 of `𝓙ⁿ` under a morphism `𝓙ⁿ ⟶ F`, for an `n` for which `𝓙ⁿ` is a quotient of an external
 tensor product of finite locally free modules. -/
 theorem exists_epi_externalTensorProduct_hom_app_eq_of_opens (f : X ⟶ S) (g : Y ⟶ S)
-    [IsLocallyNoetherian X] [HasResolutionProperty X]
-    [IsLocallyNoetherian Y] [HasResolutionProperty Y] [IsNoetherian (pullback f g)]
-    (U : X.Opens) (V : Y.Opens) (F : (pullback f g).Modules) [F.IsQuasicoherent]
+    [AlgebraicGeometry.IsLocallyNoetherian X] [HasResolutionProperty X]
+    [AlgebraicGeometry.IsLocallyNoetherian Y] [HasResolutionProperty Y] [AlgebraicGeometry.IsNoetherian (Limits.pullback f g)]
+    (U : X.Opens) (V : Y.Opens) (F : (Limits.pullback f g).Modules) [F.IsQuasicoherent]
     (s : Γ(F, pullback.fst f g ⁻¹ᵁ U ⊓ pullback.snd f g ⁻¹ᵁ V)) :
     ∃ (n : ℕ) (E : X.Modules) (G : Y.Modules)
       (_ : SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) E)
@@ -157,3 +160,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

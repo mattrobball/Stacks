@@ -83,9 +83,10 @@ universe of the scheme and large enough for the Kan extensions: sheaves of types
 * [Stacks Project, Tag 09XN](https://stacks.math.columbia.edu/tag/09XN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u v
 
@@ -282,7 +283,7 @@ public lemma Scheme.ProEt.forget_isCocontinuous (S : Scheme.{u}) :
     (Scheme.ProEt.forget S).IsCocontinuous (Scheme.ProEt.topology S)
       (Scheme.etaleTopology.over S) := by
   have hle : Scheme.etaleTopology.over S ≤ Scheme.proetaleTopology.over S :=
-    GrothendieckTopology.over_mono Scheme.etaleTopology_le_proetaleTopology S
+    CategoryTheory.GrothendieckTopology.over_mono Scheme.etaleTopology_le_proetaleTopology S
   let : (Scheme.ProEt.forget S).IsContinuous
       ((Scheme.ProEt.forget S).restrictedTopology (Scheme.proetaleTopology.over S))
       (Scheme.proetaleTopology.over S) := by
@@ -303,7 +304,7 @@ private theorem proetale_restrict_fpqc_sheaf (S : Scheme.{u})
     Presheaf.IsSheaf (Scheme.ProEt.topology S)
       ((Scheme.ProEt.forget S).op ⋙ P) := by
   have hle : Scheme.proetaleTopology.over S ≤ Scheme.fpqcTopology.over S :=
-    GrothendieckTopology.over_mono Scheme.proetaleTopology_le_fpqcTopology S
+    CategoryTheory.GrothendieckTopology.over_mono Scheme.proetaleTopology_le_fpqcTopology S
   have hP' : Presheaf.IsSheaf (Scheme.proetaleTopology.over S) P :=
     Presheaf.IsSheaf.of_le hle hP
   exact (Scheme.ProEt.forget S).op_comp_isSheaf_of_isSheaf
@@ -432,7 +433,7 @@ private lemma Scheme.bigEtaleInverseImage_subterminal (S : Scheme.{u})
   let A := Type (max (u + 1) v)
   let Q := uliftYoneda.{max (u + 1) v}.obj (Over.mk W.ι)
   have hQ : Presheaf.IsSheaf J Q := by
-    apply Presheaf.IsSheaf.of_le (GrothendieckTopology.over_mono
+    apply Presheaf.IsSheaf.of_le (CategoryTheory.GrothendieckTopology.over_mono
       (Scheme.etaleTopology_le_proetaleTopology.trans Scheme.proetaleTopology_le_fpqcTopology) S)
     rw [isSheaf_iff_isSheaf_of_type]
     exact GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable _
@@ -494,18 +495,18 @@ private lemma bigEtaleInverseImage_openEq (S : Scheme.{u})
   let J := Scheme.etaleTopology.over S
   let L := Scheme.bigEtaleInverseImage.{u, v} S
   let : J.Subcanonical := GrothendieckTopology.Subcanonical.of_le
-    (GrothendieckTopology.over_mono (Scheme.etaleTopology_le_proetaleTopology.trans
+    (CategoryTheory.GrothendieckTopology.over_mono (Scheme.etaleTopology_le_proetaleTopology.trans
       Scheme.proetaleTopology_le_fpqcTopology) S)
   let : RepresentablyFlat (Scheme.Etale.forget S) :=
     flat_of_preservesFiniteLimits (Scheme.Etale.forget S)
   let adj := Functor.sheafPullbackConstruction.sheafAdjunctionContinuous
     (Scheme.Etale.forget S) A S.smallEtaleTopology J
-  let : IsIso adj.unit := Functor.isIso_unit_of_sheafPushforwardContinuous
+  let : IsIso adj.unit := CategoryTheory.Functor.isIso_unit_of_sheafPushforwardContinuous
     (Scheme.Etale.forget S) A S.smallEtaleTopology J adj
   let FF := adj.fullyFaithfulLOfIsIsoUnit
   have : PreservesFiniteLimits L := by
     have : PreservesFiniteLimits ((Scheme.Etale.forget S).op.lan :
-        (S.Etaleᵒᵖ ⥤ A) ⥤ _) := lanPreservesFiniteLimitsOfTypes _
+        (S.Etaleᵒᵖ ⥤ A) ⥤ _) := CategoryTheory.lanPreservesFiniteLimitsOfTypes _
     dsimp [L, Scheme.bigEtaleInverseImage]
     infer_instance
   let T := terminal (Sheaf S.smallEtaleTopology A)
@@ -538,7 +539,7 @@ private lemma bigEtaleInverseImage_openEq (S : Scheme.{u})
       hT.from (Y.obj X) ≫ L.map (FF.preimage _) ↔ _
     rw [FF.map_preimage, FF.map_preimage, ← Category.assoc, ← Category.assoc, hp, hnat, hnat,
       Equiv.apply_eq_iff_eq]
-  rw [← heq, ← nonempty_hom_equalizer_iff hT]
+  rw [← heq, ← CategoryTheory.nonempty_hom_equalizer_iff hT]
   constructor
   · rintro ⟨q⟩
     let q' := q ≫ (PreservesEqualizer.iso L s' t').inv
@@ -569,7 +570,7 @@ private lemma bigEtaleInverseImage_local_sections (S : Scheme.{u})
   let G := j.op.lan.obj F.obj
   let P := ((Scheme.bigEtaleInverseImage.{u, v} S).obj F).obj
   let η : G ⟶ P := toSheafify J G
-  let : Presheaf.IsLocallySurjective J η := locallySurjective_toSheafify J G
+  let : Presheaf.IsLocallySurjective J η := CategoryTheory.locallySurjective_toSheafify J G
   have hcov := Presheaf.imageSieve_mem J η s
   rw [GrothendieckTopology.mem_over_iff] at hcov
   obtain ⟨E, hE⟩ := Scheme.mem_grothendieckTopology_iff.mp hcov
@@ -806,7 +807,7 @@ private lemma bigEtaleInverseImage_matching_neighborhood (S : Scheme.{u})
     have h := (hW _ k hk _ (𝟙 _)).mp (by
       simp only [op_id, Functor.map_id_apply, Category.id_comp]
       change x (k ≫ f) hk = P.map k.op t
-      exact (family_apply_eq x hkf hk (R.downward_closed hg j)).trans
+      exact (CategoryTheory.family_apply_eq x hkf hk (R.downward_closed hg j)).trans
         ((x.comp_of_compatible R hx hg j).trans ht.symm))
     simpa using h
   let V' : Over S := Over.mk (W.ι ≫ V.hom)
@@ -829,7 +830,7 @@ private lemma bigEtaleInverseImage_matching_neighborhood (S : Scheme.{u})
     change x ((l ≫ w) ≫ f) hl' = P.map (l ≫ w).op t at H
     change P.map l.op (P.map w.op t) = x (l ≫ f') hl
     rw [← Functor.map_comp_apply, ← CategoryTheory.op_comp]
-    exact H.symm.trans (family_apply_eq x (Category.assoc l w f) _ _)
+    exact H.symm.trans (CategoryTheory.family_apply_eq x (Category.assoc l w f) _ _)
 
 /-- **Stacks 09XN, the sheaf clause.** The inverse image of
 a sheaf on the small étale site of `S`, taken on all `S`-schemes for the big étale topology, is
@@ -856,7 +857,7 @@ public lemma Scheme.bigEtaleInverseImage_isSheaf_fpqc (S : Scheme.{u})
         change P.map (l ≫ k).op t = x ((l ≫ k) ≫ f) _ at H
         change P.map l.op (P.map k.op t) = x (l ≫ k ≫ f) _
         rw [← Functor.map_comp_apply, ← CategoryTheory.op_comp]
-        exact H.trans (family_apply_eq x (Category.assoc l k f) _ _) }
+        exact H.trans (CategoryTheory.family_apply_eq x (Category.assoc l k f) _ _) }
   have hA : A ∈ (Scheme.etaleTopology.over S) T := by
     rw [GrothendieckTopology.mem_over_iff]
     let Q : Presieve T.left := fun V f => Etale f ∧ (Sieve.overEquiv T A) f
@@ -891,7 +892,7 @@ public lemma Scheme.bigEtaleInverseImage_isSheaf_fpqc (S : Scheme.{u})
     change P.map (m ≫ l).op (a W g hg) = x ((m ≫ l) ≫ g) _ at H₂
     have he : (m ≫ k) ≫ f = (m ≫ l) ≫ g := by simp only [Category.assoc, hfg]
     exact (by simpa only [CategoryTheory.op_comp, Functor.map_comp, types_comp_apply] using
-      H₁.trans ((family_apply_eq x he _ _).trans H₂.symm))
+      H₁.trans ((CategoryTheory.family_apply_eq x he _ _).trans H₂.symm))
   obtain ⟨s, hs, _⟩ := ((isSheaf_iff_isSheaf_of_type _ _).mp
     ((Scheme.bigEtaleInverseImage.{u, v} S).obj F).property A hA) y hy
   refine ⟨s, ?_⟩
@@ -934,7 +935,7 @@ variable (S : Scheme.{u})
 /-- Including the small étale category into the small pro-étale category and then forgetting
 to `S`-schemes is continuous. -/
 public instance Scheme.etaleToProetale_comp_forget_isContinuous :
-    (S.etaleToProetale ⋙ Scheme.ProEt.forget S).IsContinuous S.smallEtaleTopology
+    ((etaleToProetale S) ⋙ Scheme.ProEt.forget S).IsContinuous S.smallEtaleTopology
       (Scheme.etaleTopology.over S) :=
   Scheme.Etale.forget_isContinuous S
 
@@ -943,7 +944,7 @@ canonical restriction maps. -/
 public def Scheme.etaleSectionsSheaf :
     Sheaf S.smallEtaleTopology (Type (max (u + 1) v)) ⥤
       Sheaf (Scheme.ProEt.topology S) (Type (max (u + 1) v)) :=
-  Functor.sheafPullbackRestriction S.etaleToProetale (Scheme.ProEt.forget S)
+  CategoryTheory.Functor.sheafPullbackRestriction (etaleToProetale S) (Scheme.ProEt.forget S)
     S.smallEtaleTopology (Scheme.ProEt.topology S) (Scheme.etaleTopology.over S)
     (Type (max (u + 1) v)) (Scheme.etaleSectionsPresheaf_isSheaf.{u, v} S)
 
@@ -957,9 +958,9 @@ public theorem Scheme.etaleSectionsSheaf_comp_sheafToPresheaf :
 adjoint to `ε_*`, the restriction of a pro-étale sheaf to the small étale site. -/
 public def Scheme.etaleSectionsSheafAdjunction :
     Scheme.etaleSectionsSheaf.{u, v} S ⊣
-      S.etaleToProetale.sheafPushforwardContinuous (Type (max (u + 1) v))
+      (etaleToProetale S).sheafPushforwardContinuous (Type (max (u + 1) v))
         S.smallEtaleTopology (Scheme.ProEt.topology S) :=
-  Functor.sheafPullbackRestrictionAdjunction S.etaleToProetale (Scheme.ProEt.forget S)
+  CategoryTheory.Functor.sheafPullbackRestrictionAdjunction (etaleToProetale S) (Scheme.ProEt.forget S)
     S.smallEtaleTopology (Scheme.ProEt.topology S) (Scheme.etaleTopology.over S)
     (Type (max (u + 1) v)) (Scheme.etaleSectionsPresheaf_isSheaf.{u, v} S)
 
@@ -967,10 +968,10 @@ public def Scheme.etaleSectionsSheafAdjunction :
 `ε : S_proétale → S_étale`, through the canonical comparison of two left adjoints of `ε_*`. -/
 @[stacks 0GLZ "the identification with ε⁻¹"]
 public def Scheme.proetaleInverseImageIsoEtaleSectionsSheaf :
-    Functor.sheafPullbackConstruction.sheafPullback S.etaleToProetale
+    Functor.sheafPullbackConstruction.sheafPullback (etaleToProetale S)
         (Type (max (u + 1) v)) S.smallEtaleTopology (Scheme.ProEt.topology S) ≅
       Scheme.etaleSectionsSheaf.{u, v} S :=
-  Functor.sheafPullbackCompRestrictionIso S.etaleToProetale (Scheme.ProEt.forget S)
+  CategoryTheory.Functor.sheafPullbackCompRestrictionIso (etaleToProetale S) (Scheme.ProEt.forget S)
     S.smallEtaleTopology (Scheme.ProEt.topology S) (Scheme.etaleTopology.over S)
     (Type (max (u + 1) v)) (Scheme.etaleSectionsPresheaf_isSheaf.{u, v} S)
 
@@ -991,7 +992,7 @@ public def Scheme.smallEtalePullbackRestrictionIso {X S : Scheme.{u}} (f : X ⟶
   let A := Type (max (u + 1) v)
   let adjB := Functor.sheafPullbackConstruction.sheafAdjunctionContinuous
     (Scheme.Etale.forget X) A X.smallEtaleTopology (Scheme.etaleTopology.over X)
-  let : IsIso adjB.unit := Functor.isIso_unit_of_sheafPushforwardContinuous
+  let : IsIso adjB.unit := CategoryTheory.Functor.isIso_unit_of_sheafPushforwardContinuous
     (Scheme.Etale.forget X) A X.smallEtaleTopology (Scheme.etaleTopology.over X) adjB
   exact (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (Scheme.bigEtaleInverseImage_baseChangeIso.{u, v} f)
@@ -1042,7 +1043,7 @@ public def Scheme.etaleSectionsFormulaIso (S : Scheme.{u}) (Y : S.ProEt) :
 sections on the small étale site of `Y` of `f_étale⁻¹ℱ`. -/
 @[stacks 0GLZ "the formula for sections"]
 public def Scheme.proetaleInverseImageSectionsIso (S : Scheme.{u}) (Y : S.ProEt) :
-    Functor.sheafPullbackConstruction.sheafPullback S.etaleToProetale
+    Functor.sheafPullbackConstruction.sheafPullback (etaleToProetale S)
           (Type (max (u + 1) v)) S.smallEtaleTopology (Scheme.ProEt.topology S) ⋙
         (sheafSections (Scheme.ProEt.topology S)
           (Type (max (u + 1) v))).obj (Opposite.op Y) ≅
@@ -1056,3 +1057,4 @@ public def Scheme.proetaleInverseImageSectionsIso (S : Scheme.{u}) (Y : S.ProEt)
 end AlgebraicGeometry
 
 end
+end Stacks

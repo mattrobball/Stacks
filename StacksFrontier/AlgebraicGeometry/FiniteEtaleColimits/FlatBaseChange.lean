@@ -54,22 +54,22 @@ variable {X P : Scheme.{u}} (g : P ⟶ X)
 
 /-- The pullback of the algebra of a finite étale cover is the algebra of the base-changed
 cover. -/
-def baseChangeAlgebraIso (V : FiniteEtaleOver X) :
+def baseChangeAlgebraIso (V : AlgebraicGeometry.FiniteEtaleOver X) :
     (qcohAlgebraPullback g).obj ((finiteEtalePushforwardFunctor X).obj (op V)) ≅
-      (finiteEtalePushforwardFunctor P).obj (op ((finiteEtaleBaseChange g).obj V)) :=
+      (finiteEtalePushforwardFunctor P).obj (op ((AlgebraicGeometry.finiteEtaleBaseChange g).obj V)) :=
   (baseChangeIso g).app (op ((affineOfFiniteEtale X).obj V))
 
 /-- The isomorphisms `baseChangeAlgebraIso g` are natural in the finite étale cover. -/
-theorem baseChangeAlgebraIso_naturality {V V' : FiniteEtaleOver X} (h : V ⟶ V') :
+theorem baseChangeAlgebraIso_naturality {V V' : AlgebraicGeometry.FiniteEtaleOver X} (h : V ⟶ V') :
     (qcohAlgebraPullback g).map ((finiteEtalePushforwardFunctor X).map h.op) ≫
         (baseChangeAlgebraIso g V).hom =
       (baseChangeAlgebraIso g V').hom ≫
-        (finiteEtalePushforwardFunctor P).map ((finiteEtaleBaseChange g).map h).op :=
+        (finiteEtalePushforwardFunctor P).map ((AlgebraicGeometry.finiteEtaleBaseChange g).map h).op :=
   (baseChangeIso g).hom.naturality (((affineOfFiniteEtale X).map h).op)
 
 section Coequalizer
 
-variable {Y Z : FiniteEtaleOver X} (a b : Y ⟶ Z)
+variable {Y Z : AlgebraicGeometry.FiniteEtaleOver X} (a b : Y ⟶ Z)
 
 /-- The image under the pushforward functor of a colimit cofork is an equalizer of algebras. -/
 def isLimitForkMapOpOfIsColimit (c : Cofork a b) (hc : IsColimit c) :
@@ -89,8 +89,8 @@ def isLimitForkMapOpOfIsColimit (c : Cofork a b) (hc : IsColimit c) :
 
 /-- The base change of a cofork is a cofork. -/
 theorem comp_map_cofork_π (c : Cofork a b) :
-    (finiteEtaleBaseChange g).map a ≫ (finiteEtaleBaseChange g).map c.π =
-      (finiteEtaleBaseChange g).map b ≫ (finiteEtaleBaseChange g).map c.π := by
+    (AlgebraicGeometry.finiteEtaleBaseChange g).map a ≫ (AlgebraicGeometry.finiteEtaleBaseChange g).map c.π =
+      (AlgebraicGeometry.finiteEtaleBaseChange g).map b ≫ (AlgebraicGeometry.finiteEtaleBaseChange g).map c.π := by
   rw [← Functor.map_comp, ← Functor.map_comp, c.condition]
 
 /-- The fork condition for the pulled-back algebras. -/
@@ -114,14 +114,14 @@ def isLimitForkQcohPullbackOfIsColimit [Flat g] (c : Cofork a b) (hc : IsColimit
 /-- The algebras of the base-changed covers form an equalizer fork. -/
 def isLimitForkMapOpBaseChange [Flat g] (c : Cofork a b) (hc : IsColimit c) :
     IsLimit (Fork.ofι
-      ((finiteEtalePushforwardFunctor P).map ((finiteEtaleBaseChange g).map c.π).op)
+      ((finiteEtalePushforwardFunctor P).map ((AlgebraicGeometry.finiteEtaleBaseChange g).map c.π).op)
       (map_op_comp_eq_of_comp_eq (finiteEtalePushforwardFunctor P)
         (comp_map_cofork_π g a b c))) :=
   Fork.isLimitOfIsos
     (Fork.ofι ((qcohAlgebraPullback g).map ((finiteEtalePushforwardFunctor X).map c.π.op))
       (qcohAlgebraPullback_map_op_comp_eq g a b c))
     (isLimitForkQcohPullbackOfIsColimit g a b c hc)
-    (Fork.ofι ((finiteEtalePushforwardFunctor P).map ((finiteEtaleBaseChange g).map c.π).op)
+    (Fork.ofι ((finiteEtalePushforwardFunctor P).map ((AlgebraicGeometry.finiteEtaleBaseChange g).map c.π).op)
       (map_op_comp_eq_of_comp_eq (finiteEtalePushforwardFunctor P)
         (comp_map_cofork_π g a b c)))
     (baseChangeAlgebraIso g Z) (baseChangeAlgebraIso g Y) (baseChangeAlgebraIso g c.pt)
@@ -131,9 +131,9 @@ def isLimitForkMapOpBaseChange [Flat g] (c : Cofork a b) (hc : IsColimit c) :
 /-- **Base change along a flat morphism preserves the coequalizer of two morphisms of finite
 étale covers.** -/
 def isColimitCoforkBaseChange [Flat g] (c : Cofork a b) (hc : IsColimit c) :
-    IsColimit (Cofork.ofπ ((finiteEtaleBaseChange g).map c.π) (comp_map_cofork_π g a b c)) :=
+    IsColimit (Cofork.ofπ ((AlgebraicGeometry.finiteEtaleBaseChange g).map c.π) (comp_map_cofork_π g a b c)) :=
   isColimitCoforkOfIsLimitFork (finiteEtalePushforwardFunctor P)
-    ((finiteEtaleBaseChange g).map c.π)
+    ((AlgebraicGeometry.finiteEtaleBaseChange g).map c.π)
     (map_op_comp_eq_of_comp_eq _ (comp_map_cofork_π g a b c))
     (isLimitForkMapOpBaseChange g a b c hc)
 

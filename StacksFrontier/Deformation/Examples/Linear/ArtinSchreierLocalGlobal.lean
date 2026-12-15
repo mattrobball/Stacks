@@ -95,6 +95,7 @@ computation in characteristic two, means a base `R₂` of dimension two with `q,
 * [Stacks Project, Tag 05EC](https://stacks.math.columbia.edu/tag/05EC)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Polynomial
@@ -210,3 +211,4 @@ theorem exists_isASSol_of_isUnit {S : Type*} [CommRing S] (φ : nodal →+* S)
 end Deformation.Examples.ArtinSchreier
 
 end
+end Stacks

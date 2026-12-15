@@ -77,7 +77,7 @@ universe u v m
 
 /-- A finite product of flat algebras is faithfully flat as soon as every prime of the base is
 in the image of the spectrum of one of the factors. -/
-public theorem Module.FaithfullyFlat.pi_of_comap_surjective {R : Type u} [CommRing R]
+public theorem _root_.Stacks.Module.FaithfullyFlat.pi_of_comap_surjective {R : Type u} [CommRing R]
     {ι : Type v} [Finite ι] (S : ι → Type u) [∀ i, CommRing (S i)] [∀ i, Algebra R (S i)]
     [∀ i, Module.Flat R (S i)]
     (h : ∀ p : PrimeSpectrum R, ∃ (i : ι) (q : PrimeSpectrum (S i)),
@@ -101,24 +101,24 @@ tensor product is bounded by the maximum of `ℵ₀` and the cardinalities of th
 public theorem size_Spec_tensorProduct_lt {κ : Cardinal.{u}} (hκ : Cardinal.aleph0 < κ)
     (R : Type u) [CommRing R] (S T : Type u) [CommRing S] [CommRing T]
     [Algebra R S] [Algebra R T]
-    (hS : (Spec (CommRingCat.of S)).size < κ) (hT : (Spec (CommRingCat.of T)).size < κ) :
-    (Spec (CommRingCat.of (TensorProduct R S T))).size < κ := by
-  rw [Scheme.size_Spec] at hS hT ⊢
+    (hS : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of S))) < κ) (hT : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of T))) < κ) :
+    (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of (TensorProduct R S T)))) < κ := by
+  rw [AlgebraicGeometry.Scheme.size_Spec] at hS hT ⊢
   exact max_lt hκ (lt_of_le_of_lt Cardinal.mk_tensorProduct_le
     (max_lt hκ (max_lt (max_lt_iff.mp hS).2 (max_lt_iff.mp hT).2)))
 
 section Refinement
 
-variable {τ : CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
 
 /-- An affine object of a chosen big site over `Spec A` is the spectrum of an algebra of the
 site. -/
 public theorem exists_siteAlgebra_iso_of_isAffine {W : B.category} (hW : IsAffine W.left.obj) :
-    ∃ Y : AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff),
+    ∃ Y : AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff),
       Nonempty ((affineSpecOver B A (𝟙 (Spec A))).obj (op Y) ≅ W) := by
   obtain ⟨R₀, ⟨e⟩⟩ := (essImage_algSpec (G := B.toOver.obj W)).mpr hW
-  have hsize : schemeSizeBelow B.cutoff (Spec (CommRingCat.of (R₀.unop : Type u))) :=
-    (Scheme.size_congr ((Over.forget (Spec A)).mapIso e)).trans_lt W.left.property
+  have hsize : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (CommRingCat.of (R₀.unop : Type u))) :=
+    (AlgebraicGeometry.Scheme.size_congr ((Over.forget (Spec A)).mapIso e)).trans_lt W.left.property
   refine ⟨⟨R₀.unop, hsize⟩, ⟨?_⟩⟩
   exact Over.isoMk (ObjectProperty.isoMk _ ((Over.forget (Spec A)).mapIso e))
     (ObjectProperty.hom_ext _ ((Over.w e.hom).trans (Category.comp_id _).symm))
@@ -136,7 +136,7 @@ public theorem arrows_of_functorPushforward {C : Type*} [Category C] {D : Type*}
 
 /-- The scheme morphism underlying the image of a morphism of algebras of the site. -/
 public theorem affineSpecOver_toOver_map
-    {Y Y' : (AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff))ᵒᵖ}
+    {Y Y' : (AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff))ᵒᵖ}
     (g : Y ⟶ Y') :
     (B.toOver.map ((affineSpecOver B A (𝟙 (Spec A))).map g)).left =
       Spec.map (CommRingCat.ofHom g.unop.hom.hom.toRingHom) := rfl
@@ -144,13 +144,13 @@ public theorem affineSpecOver_toOver_map
 /-- **Every covering sieve of the algebras of a chosen big site over an affine base contains a
 finite family for which the module extensions satisfy the sheaf condition.** -/
 public theorem exists_refinement_isSheafFor
-    {X : (AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff))ᵒᵖ}
+    {X : (AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff))ᵒᵖ}
     {Sv : Sieve X} (hSv : Sv ∈ affineSubsiteTopology B X) :
     ∃ R₁ : Presieve X, (∀ ⦃Z⦄ ⦃f : Z ⟶ X⦄, R₁ f → Sv.arrows f) ∧
       Sieve.generate R₁ ∈ affineSubsiteTopology B X ∧
       ∀ M : ModuleCat.{max u m} (A : Type u),
         Presieve.IsSheafFor
-          ((siteModuleExtension (P := schemeSizeBelow B.cutoff) M).presheaf ⋙
+          ((siteModuleExtension (P := AlgebraicGeometry.schemeSizeBelow B.cutoff) M).presheaf ⋙
             forget AddCommGrpCat.{max u m}) R₁ := by
   classical
   have hpush := Functor.mem_restrictedTopology_iff.mp hSv
@@ -228,10 +228,10 @@ public theorem exists_refinement_isSheafFor
 two amalgamations of a compatible family agree already on a jointly faithfully flat finite
 subfamily. -/
 public theorem isSeparatedFor_siteModuleExtension (M : ModuleCat.{max u m} (A : Type u))
-    {X : (AdequateFunctor.AlgebrasInSite (A : Type u) (schemeSizeBelow B.cutoff))ᵒᵖ}
+    {X : (AdequateFunctor.AlgebrasInSite (A : Type u) (AlgebraicGeometry.schemeSizeBelow B.cutoff))ᵒᵖ}
     {Sv : Sieve X} (hSv : Sv ∈ affineSubsiteTopology B X) :
     Presieve.IsSeparatedFor
-      ((siteModuleExtension (P := schemeSizeBelow B.cutoff) M).presheaf ⋙
+      ((siteModuleExtension (P := AlgebraicGeometry.schemeSizeBelow B.cutoff) M).presheaf ⋙
         forget AddCommGrpCat.{max u m}) Sv.arrows := by
   obtain ⟨R₁, hR₁le, -, hR₁sh⟩ := exists_refinement_isSheafFor B hSv
   intro x t₁ t₂ h₁ h₂
@@ -242,7 +242,7 @@ public theorem isSeparatedFor_siteModuleExtension (M : ModuleCat.{max u m} (A : 
 site over an affine base.** -/
 public theorem isSheaf_siteModuleExtension (M : ModuleCat.{max u m} (A : Type u)) :
     Presheaf.IsSheaf (affineSubsiteTopology B)
-      (siteModuleExtension (P := schemeSizeBelow B.cutoff) M).presheaf := by
+      (siteModuleExtension (P := AlgebraicGeometry.schemeSizeBelow B.cutoff) M).presheaf := by
   refine Presheaf.isSheaf_of_isSheaf_comp _ _ (forget AddCommGrpCat.{max u m})
     ((isSheaf_iff_isSheaf_of_type _ _).mpr ?_)
   intro X Sv hSv
@@ -254,13 +254,13 @@ public theorem isSheaf_siteModuleExtension (M : ModuleCat.{max u m} (A : Type u)
   refine (isSeparatedFor_siteModuleExtension B M
     ((affineSubsiteTopology B).pullback_stable f hR₁cov)).ext fun W g hg => ?_
   obtain ⟨V, c, r, hr, hgf⟩ := hg
-  have h1 : ∀ (a : ((siteModuleExtension (P := schemeSizeBelow B.cutoff) M).presheaf ⋙
+  have h1 : ∀ (a : ((siteModuleExtension (P := AlgebraicGeometry.schemeSizeBelow B.cutoff) M).presheaf ⋙
       forget AddCommGrpCat.{max u m}).obj (op X)),
-      ((siteModuleExtension (P := schemeSizeBelow B.cutoff) M).presheaf ⋙
+      ((siteModuleExtension (P := AlgebraicGeometry.schemeSizeBelow B.cutoff) M).presheaf ⋙
           forget AddCommGrpCat.{max u m}).map g.op
-        (((siteModuleExtension (P := schemeSizeBelow B.cutoff) M).presheaf ⋙
+        (((siteModuleExtension (P := AlgebraicGeometry.schemeSizeBelow B.cutoff) M).presheaf ⋙
           forget AddCommGrpCat.{max u m}).map f.op a) =
-      ((siteModuleExtension (P := schemeSizeBelow B.cutoff) M).presheaf ⋙
+      ((siteModuleExtension (P := AlgebraicGeometry.schemeSizeBelow B.cutoff) M).presheaf ⋙
         forget AddCommGrpCat.{max u m}).map (c ≫ r).op a := fun a => by
     rw [hgf]
     exact (Functor.map_comp_apply _ _ _ _).symm

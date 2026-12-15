@@ -86,8 +86,8 @@ theorem etaleModules_pow_nsmul_id (F : EtaleModules.{u, 0} (ZMod (p ^ m)) X) :
 /-- **An injective sheaf of `ℤ/pᵐℤ`-modules is flat**: `I --p^(m-a)--> I --p^a--> I` is exact,
 because it is so on sections. -/
 theorem powExact_of_injective (I : EtaleModules.{u, 0} (ZMod (p ^ m)) X) [Injective I] :
-    PowExact p m I := by
-  refine powExact_of_exact (etaleModules_pow_nsmul_id I) (fun a ha => ?_)
+    CategoryTheory.Abelian.PowExact p m I := by
+  refine CategoryTheory.Abelian.powExact_of_exact (etaleModules_pow_nsmul_id I) (fun a ha => ?_)
   exact shortComplex_exact_of_sections _ fun U x hx =>
     isPowExact_sections_of_injective I U.unop a ha x hx
 
@@ -161,7 +161,7 @@ lemma coextendScalars_ext_one {M : ModuleCat.{u + 1} (ZMod (p ^ m))}
 
 /-- **`F[N] ⟶ F` is the `N`-torsion of `F`.** -/
 theorem isTorsionKernel_etaleModuleTorsionι (F : EtaleModules.{u, 0} (ZMod (p ^ m)) X) :
-    IsTorsionKernel N ((etaleModuleTorsionι X N hN).app F) := by
+    CategoryTheory.Abelian.IsTorsionKernel N ((etaleModuleTorsionι X N hN).app F) := by
   have hzero : ((etaleModuleTorsionι X N hN).app F) ≫ (N • 𝟙 F) = 0 := by
     apply Sheaf.hom_ext
     ext U φ
@@ -203,7 +203,7 @@ omit [Fact p.Prime] in
 term**, for `a ≤ m`. -/
 theorem shortExact_map_coextendScalars {a : ℕ} (ha : a ≤ m) (hNa : N = p ^ a)
     (S : ShortComplex (EtaleModules.{u, 0} (ZMod (p ^ m)) X))
-    (hS : S.ShortExact) (h₁ : PowExact p m S.X₁) :
+    (hS : S.ShortExact) (h₁ : CategoryTheory.Abelian.PowExact p m S.X₁) :
     (S.map (etaleModuleCoextendScalars (ZMod.castHom hN (ZMod N)) X)).ShortExact := by
   refine CategoryTheory.ShortExact.reflects_shortExact_of_faithful
     (etaleModuleRestrictScalars (ZMod.castHom hN (ZMod N)) X) ?_
@@ -216,10 +216,10 @@ theorem shortExact_map_coextendScalars {a : ℕ} (ha : a ≤ m) (hNa : N = p ^ a
       comm₁₂ := ι.naturality S.f
       comm₂₃ := ι.naturality S.g }
   have h (F : EtaleModules.{u, 0} (ZMod (p ^ m)) X) :
-      IsTorsionKernel (p ^ a) ((etaleModuleTorsionι X N hN).app F) := by
+      CategoryTheory.Abelian.IsTorsionKernel (p ^ a) ((etaleModuleTorsionι X N hN).app F) := by
     rw [← hNa]
     exact isTorsionKernel_etaleModuleTorsionι _
-  exact PowExact.torsion_shortExact hS h₁ (etaleModules_pow_nsmul_id _) ha ε (h _) (h _) (h _)
+  exact CategoryTheory.Abelian.PowExact.torsion_shortExact hS h₁ (etaleModules_pow_nsmul_id _) ha ε (h _) (h _) (h _)
 
 omit [Fact p.Prime] in
 /-- **Coextension of scalars to `ℤ/p^aℤ` carries a quasi-isomorphism between bounded below
@@ -227,23 +227,23 @@ complexes of flat sheaves to a quasi-isomorphism.** -/
 theorem quasiIso_map_coextendScalars {a : ℕ} (ha : a ≤ m) (hNa : N = p ^ a)
     {K L : CochainComplex (EtaleModules.{u, 0} (ZMod (p ^ m)) X) ℤ}
     (φ : K ⟶ L) [QuasiIso φ] (b : ℤ) [K.IsStrictlyGE b] [L.IsStrictlyGE b]
-    (hK : ∀ n, PowExact p m (K.X n)) (hL : ∀ n, PowExact p m (L.X n)) :
+    (hK : ∀ n, CategoryTheory.Abelian.PowExact p m (K.X n)) (hL : ∀ n, CategoryTheory.Abelian.PowExact p m (L.X n)) :
     QuasiIso (((etaleModuleCoextendScalars (ZMod.castHom hN (ZMod N)) X).mapHomologicalComplex
       (ComplexShape.up ℤ)).map φ) := by
   let G := etaleModuleCoextendScalars (ZMod.castHom hN (ZMod N)) X
   have : (CochainComplex.mappingCone φ).IsStrictlyGE (b - 1) :=
     CochainComplex.isStrictlyGE_mappingCone φ b b _ (by omega) (by omega)
-  have hc := Functor.RightAcyclicCriterion.map_acyclic G (PowExact p m)
-    (fun hZ => PowExact.of_isZero hZ)
-    (fun S hS h₁ h₂ => ⟨PowExact.of_shortExact hS h₁ h₂ (etaleModules_pow_nsmul_id _),
+  have hc := CategoryTheory.Functor.RightAcyclicCriterion.map_acyclic G (CategoryTheory.Abelian.PowExact p m)
+    (fun hZ => CategoryTheory.Abelian.PowExact.of_isZero hZ)
+    (fun S hS h₁ h₂ => ⟨CategoryTheory.Abelian.PowExact.of_shortExact hS h₁ h₂ (etaleModules_pow_nsmul_id _),
       shortExact_map_coextendScalars hN ha hNa S hS h₁⟩)
-    (CochainComplex.mappingCone φ) (b - 1) (Functor.acyclic_mappingCone φ inferInstance)
+    (CochainComplex.mappingCone φ) (b - 1) (CategoryTheory.Functor.acyclic_mappingCone φ inferInstance)
     (fun n => by
       have heq : (CochainComplex.mappingCone φ).X n =
           (K.X ((ComplexShape.up ℤ).next n) ⊞ L.X n) := dite_eq_left (by simp)
       rw [heq]
       exact (hK _).biprod (hL n))
-  apply Functor.quasiIso_of_acyclic_mappingCone
+  apply CategoryTheory.Functor.quasiIso_of_acyclic_mappingCone
   intro i
   rw [HomologicalComplex.exactAt_iff_isZero_homology]
   exact (hc i).isZero_homology.of_iso
@@ -258,7 +258,7 @@ section Cohomology
 
 /-- In modules, a `p`-torsion kernel is injective with image the `p`-torsion. -/
 lemma IsTorsionKernel.moduleCat {R : Type*} [Ring R] {n : ℕ} {A M : ModuleCat.{u + 1} R}
-    {e : A ⟶ M} (h : IsTorsionKernel n e) :
+    {e : A ⟶ M} (h : CategoryTheory.Abelian.IsTorsionKernel n e) :
     Function.Injective e.hom ∧
       LinearMap.range e.hom = LinearMap.ker (n • LinearMap.id : M →ₗ[R] M) := by
   refine ⟨(ModuleCat.mono_iff_injective e).1 h.mono, le_antisymm ?_ ?_⟩
@@ -295,9 +295,9 @@ def derivedDirectImageSectionsIso (Λ : Type) [Ring Λ] (F : EtaleModules.{u, 0}
     derivedDirectImageSections f Λ F ≅
       DerivedCategory.Q.obj (((directImageSections f Λ).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj R.cocomplex) :=
-  DerivedCategory.Plus.ι.mapIso ((Functor.rightDerivedFunctorPlusCompIso
+  DerivedCategory.Plus.ι.mapIso ((CategoryTheory.Functor.rightDerivedFunctorPlusCompIso
       (etaleModuleDirectImage.{u, 0} Λ f) (etaleModuleGlobalSections.{u, 0} Λ S)).app _).symm ≪≫
-    (directImageSections f Λ).rightDerivedFunctorPlusInjectiveResolutionIso F R
+    (CategoryTheory.Functor.rightDerivedFunctorPlusInjectiveResolutionIso (directImageSections f Λ) F R)
 
 /-- A functor preserving zero morphisms maps a complex that is strictly `≥ n` to one that is
 strictly `≥ n`. -/
@@ -311,23 +311,23 @@ private lemma isStrictlyGE_mapHomologicalComplex_obj {C D : Type*} [Category C] 
 
 omit [Fact p.Prime] in
 /-- A flat sheaf placed in degree `0` has flat terms. -/
-lemma powExact_single_X {F : EtaleModules.{u, 0} (ZMod (p ^ m)) Z} (hF : PowExact p m F) (n : ℤ) :
-    PowExact p m (((CochainComplex.singleFunctor _ 0).obj F).X n) := by
+lemma powExact_single_X {F : EtaleModules.{u, 0} (ZMod (p ^ m)) Z} (hF : CategoryTheory.Abelian.PowExact p m F) (n : ℤ) :
+    CategoryTheory.Abelian.PowExact p m (((CochainComplex.singleFunctor _ 0).obj F).X n) := by
   obtain rfl | hn := eq_or_ne n 0
   · have e := HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 F
     intro a ha T x hx
     obtain ⟨T', π, hπ, y, hy⟩ := hF a ha (x ≫ e.hom) (by
-      rw [Category.assoc, ← nsmul_id_comp, ← Category.assoc, hx, zero_comp])
+      rw [Category.assoc, ← CategoryTheory.Abelian.nsmul_id_comp, ← Category.assoc, hx, zero_comp])
     refine ⟨T', π, hπ, y ≫ e.inv, ?_⟩
-    rw [← cancel_mono e.hom, Category.assoc, hy, Category.assoc, Category.assoc, nsmul_id_comp,
+    rw [← cancel_mono e.hom, Category.assoc, hy, Category.assoc, Category.assoc, CategoryTheory.Abelian.nsmul_id_comp,
       e.inv_hom_id_assoc]
-  · exact PowExact.of_isZero (HomologicalComplex.isZero_single_obj_X _ _ _ _ hn)
+  · exact CategoryTheory.Abelian.PowExact.of_isZero (HomologicalComplex.isZero_single_obj_X _ _ _ _ hn)
 
 /-- The `p^a`-torsion `Hom(ℤ/p^aℤ, I)` of an injective resolution of a flat sheaf `F` is an
 injective resolution of the `p^a`-torsion of `F`. -/
 noncomputable def coextendScalarsInjectiveResolution {N : ℕ} (hN : N ∣ p ^ m) {a : ℕ}
     (ha : a ≤ m) (hNa : N = p ^ a) {F : EtaleModules.{u, 0} (ZMod (p ^ m)) Z}
-    (hF : PowExact p m F)
+    (hF : CategoryTheory.Abelian.PowExact p m F)
     (R : CochainComplex.InjectiveResolution ((CochainComplex.singleFunctor _ 0).obj F))
     [R.cocomplex.IsStrictlyGE 0] :
     CochainComplex.InjectiveResolution ((CochainComplex.singleFunctor _ 0).obj
@@ -368,7 +368,7 @@ Let `F` be a flat sheaf of `ℤ/pᵐℤ`-modules on `Z`, `f : Z ⟶ S` and `a �
 `p^a`-torsion `J[p^a] ≅ J / p^a J` computes `RΓ(S, Rf_*(F[p^a]))`, the cohomology with
 `ℤ/p^aℤ` coefficients of the `p^a`-torsion `F[p^a] = Hom(ℤ/p^aℤ, F) ≅ F / p^a F`. -/
 theorem derivedDirectImageSections_reduction {N : ℕ} (hN : N ∣ p ^ m) {a : ℕ} (ha : a ≤ m)
-    (hNa : N = p ^ a) {F : EtaleModules.{u, 0} (ZMod (p ^ m)) Z} (hF : PowExact p m F) :
+    (hNa : N = p ^ a) {F : EtaleModules.{u, 0} (ZMod (p ^ m)) Z} (hF : CategoryTheory.Abelian.PowExact p m F) :
     ∃ J : CochainComplex (ModuleCat.{u + 1} (ZMod (p ^ m))) ℤ, J.IsStrictlyGE 0 ∧
       (∀ n, IsPowExact p m (J.X n)) ∧
       Nonempty (derivedDirectImageSections f _ F ≅ DerivedCategory.Q.obj J) ∧
@@ -389,7 +389,7 @@ theorem derivedDirectImageSections_reduction {N : ℕ} (hN : N ∣ p ^ m) {a : �
       ((etaleModuleDirectImage.{u, 0} _ f).obj (R.cocomplex.X n)) (⊤_ S.Etale)).of_addEquiv
       ((Sheaf.ΓNatIsoSheafSections S.smallEtaleTopology _ terminalIsTerminal).app
         _).symm.toLinearEquiv.toAddEquiv
-  have hk : ∀ n, IsTorsionKernel (p ^ a)
+  have hk : ∀ n, CategoryTheory.Abelian.IsTorsionKernel (p ^ a)
       (G.map ((etaleModuleTorsionι Z N hN).app (R.cocomplex.X n))) := fun n => by
     rw [← hNa]
     exact (isTorsionKernel_etaleModuleTorsionι _).map G
@@ -464,8 +464,8 @@ variable (p : ℕ) [Fact p.Prime] (m : ℕ) [NeZero m]
 omit [Fact p.Prime] [NeZero m] in
 /-- The flat sheaf `F₀` on `Y`, restricted to `Y_k̄`, is flat. -/
 lemma powExact_fieldBaseChange {F₀ : EtaleModules.{u, 0} (ZMod (p ^ m)) Y.left}
-    (hF : PowExact p m F₀) :
-    PowExact p m ((etaleModuleInverseImage.{u, 0} _ (fieldBaseChangeProj Y kbar)).obj F₀) := by
+    (hF : CategoryTheory.Abelian.PowExact p m F₀) :
+    CategoryTheory.Abelian.PowExact p m ((etaleModuleInverseImage.{u, 0} _ (fieldBaseChangeProj Y kbar)).obj F₀) := by
   have := etaleModuleInverseImage_preservesFiniteLimits.{u, 0} (ZMod (p ^ m))
     (fieldBaseChangeProj Y kbar)
   have : PreservesFiniteColimits (etaleModuleInverseImage.{u, 0} (ZMod (p ^ m))
@@ -477,7 +477,7 @@ lemma powExact_fieldBaseChange {F₀ : EtaleModules.{u, 0} (ZMod (p ^ m)) Y.left
 
 /-- **[W1] The cohomology of `Y_k̄` with coefficients in a flat sheaf and in its `p`-torsion.** -/
 theorem fieldBaseChangeCohomology_reduction {F₀ : EtaleModules.{u, 0} (ZMod (p ^ m)) Y.left}
-    (hF : PowExact p m F₀) :
+    (hF : CategoryTheory.Abelian.PowExact p m F₀) :
     ∃ J : CochainComplex (ModuleCat.{u + 1} (ZMod (p ^ m))) ℤ, J.IsStrictlyGE 0 ∧
       (∀ n, IsPowExact p m (J.X n)) ∧
       Nonempty (DerivedCategory.Plus.ι.obj ((etaleModuleDerivedGlobalSections.{u, 0} _
@@ -504,7 +504,7 @@ theorem fieldBaseChangeCohomology_reduction {F₀ : EtaleModules.{u, 0} (ZMod (p
 /-- **Perfectness of `RΓ(Y_k̄, F)` for a flat sheaf `F` of `ℤ/pᵐℤ`-modules** whose `p`-torsion
 `F[p] ≅ F / pF` has finite cohomology vanishing above `b` on `Y_k̄`. -/
 theorem isPerfect_fieldBaseChangeCohomology_of_reduction
-    {F₀ : EtaleModules.{u, 0} (ZMod (p ^ m)) Y.left} (hF : PowExact p m F₀) (b : ℤ)
+    {F₀ : EtaleModules.{u, 0} (ZMod (p ^ m)) Y.left} (hF : CategoryTheory.Abelian.PowExact p m F₀) (b : ℤ)
     (hb : ∀ i, b < i → IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u + 1} (ZMod p)) i).obj
       (derivedDirectImageSections (pullback.snd Y.hom (specAlgebraMap k kbar)) (ZMod p)
         ((etaleModuleCoextendScalars (torsionCoeff p m) _).obj

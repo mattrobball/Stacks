@@ -42,7 +42,8 @@ Stacks 0EWZ, following the convention of Stacks 05CX.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 -- We use the standard construction of the derived category of an abelian category, which
 -- supplies the triangulated structure and the cohomology functors `Hⁱ`.
@@ -94,7 +95,7 @@ private theorem modulePseudoCoherentFrom_neg_natCast {R : Type u} [Ring R] [Smal
     have := hp
     let S := ShortComplex.mk (kernel.ι p) p (kernel.condition p)
     have hS : S.ShortExact := ⟨ShortComplex.exact_of_f_is_kernel _ (kernelIsKernel p)⟩
-    apply _root_.PseudoCoherence.isPseudoCoherent_of_distinguished_one (-(↑(n + 1)))
+    apply PseudoCoherence.isPseudoCoherent_of_distinguished_one (-(↑(n + 1)))
       hS.singleTriangle hS.singleTriangle_distinguished
     · rw [show -(↑(n + 1) : ℤ) + 1 = -(n : ℤ) by omega]
       exact ih (kernel p) (hkernel M N p hM hNfin hNfree)
@@ -421,3 +422,4 @@ theorem pseudoCoherentFrom_iff_finite_and_coherent_homology
   pseudoCoherentFrom_iff_finite_and_coherent_homology_of_small K hK m
 
 end StacksDraft.PseudoCoherence
+end Stacks

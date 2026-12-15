@@ -55,10 +55,11 @@ square-zero property is sectionwise multiplication in `O`.
 * [Stacks Project, Tag 08MB](https://stacks.math.columbia.edu/tag/08MB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory TensorProduct
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits MonoidalCategory TensorProduct
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe v u w v' u' w'
@@ -206,13 +207,13 @@ private lemma exact_sections {C : Type u'} [Category.{v'} C]
 /-- The two maps of a degree-zero Yoneda extension compose to zero. -/
 public lemma yonedaExtension_comp_zero
     {𝒜 : Type*} [Category 𝒜] [Abelian 𝒜] {B A : 𝒜}
-    (E : Abelian.YonedaExtension B A 0) : E.f ≫ E.g = 0 := by
+    (E : CategoryTheory.Abelian.YonedaExtension B A 0) : E.f ≫ E.g = 0 := by
   have hz := E.exact_g.toIsComplex.zero 0
   simpa [ComposableArrows.Precomp.map, ComposableArrows.Mk₁.map] using hz
 
 private lemma yonedaExtension_exactShortComplex
     {𝒜 : Type*} [Category 𝒜] [Abelian 𝒜] {B A : 𝒜}
-    (E : Abelian.YonedaExtension B A 0) :
+    (E : CategoryTheory.Abelian.YonedaExtension B A 0) :
     (ShortComplex.mk E.f E.g (yonedaExtension_comp_zero E)).Exact := by
   apply (ShortComplex.exact_iff_exact_toComposableArrows _).2
   change (ComposableArrows.mk₂ E.f E.g).Exact
@@ -307,7 +308,7 @@ private lemma extension_action_maps_to_zero
     (hi : FirstOrderThickening i)
     {F K : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (show Stacks.SheafOfModules.Tensor.ringSheaf Y.O ⟶
             Stacks.SheafOfModules.Tensor.ringSheaf
@@ -347,7 +348,7 @@ private lemma extension_kernel_action_zero
     (hi : FirstOrderThickening i)
     {F K : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (show Stacks.SheafOfModules.Tensor.ringSheaf Y.O ⟶
             Stacks.SheafOfModules.Tensor.ringSheaf
@@ -392,7 +393,7 @@ private noncomputable def extensionActionLift
     (hi : FirstOrderThickening i)
     {F K : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (show Stacks.SheafOfModules.Tensor.ringSheaf Y.O ⟶
             Stacks.SheafOfModules.Tensor.ringSheaf
@@ -420,7 +421,7 @@ private lemma extensionActionLift_spec
     (hi : FirstOrderThickening i)
     {F K : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (show Stacks.SheafOfModules.Tensor.ringSheaf Y.O ⟶
             Stacks.SheafOfModules.Tensor.ringSheaf
@@ -451,7 +452,7 @@ private lemma extensionActionLift_eq_of_quotient_eq
     (hi : FirstOrderThickening i)
     {F K : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (show Stacks.SheafOfModules.Tensor.ringSheaf Y.O ⟶
             Stacks.SheafOfModules.Tensor.ringSheaf
@@ -510,7 +511,7 @@ private noncomputable def extensionActionOnMiddle
     (hi : FirstOrderThickening i)
     {F K : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (show Stacks.SheafOfModules.Tensor.ringSheaf Y.O ⟶
             Stacks.SheafOfModules.Tensor.ringSheaf
@@ -569,7 +570,7 @@ private lemma extensionActionOnMiddle_add_left
     (hi : FirstOrderThickening i)
     {F K : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (show Stacks.SheafOfModules.Tensor.ringSheaf Y.O ⟶
             Stacks.SheafOfModules.Tensor.ringSheaf
@@ -614,7 +615,7 @@ private lemma extensionActionOnMiddle_add_right
     (hi : FirstOrderThickening i)
     {F K : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (show Stacks.SheafOfModules.Tensor.ringSheaf Y.O ⟶
             Stacks.SheafOfModules.Tensor.ringSheaf
@@ -707,7 +708,7 @@ private lemma actionModuleMap_locallySurjective
     [HasSheafify Y.J AddCommGrpCat.{w'}] [HasWeakSheafify Y.J AddCommGrpCat.{w'}]
     {F K : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (show Stacks.SheafOfModules.Tensor.ringSheaf Y.O ⟶
             Stacks.SheafOfModules.Tensor.ringSheaf
@@ -739,7 +740,7 @@ private lemma actionPairMap_quotient_locallySurjective
     (hi : FirstOrderThickening i)
     {F K : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (show Stacks.SheafOfModules.Tensor.ringSheaf Y.O ⟶
             Stacks.SheafOfModules.Tensor.ringSheaf
@@ -775,7 +776,7 @@ private lemma extensionActionOnMiddle_fiber
     (hi : FirstOrderThickening i)
     {F K : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (show Stacks.SheafOfModules.Tensor.ringSheaf Y.O ⟶
             Stacks.SheafOfModules.Tensor.ringSheaf
@@ -815,7 +816,7 @@ private noncomputable def extensionActionPairing
     (hi : FirstOrderThickening i)
     {F K : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (show Stacks.SheafOfModules.Tensor.ringSheaf Y.O ⟶
             Stacks.SheafOfModules.Tensor.ringSheaf
@@ -848,7 +849,7 @@ private lemma extensionActionPairing_lift
     (hi : FirstOrderThickening i)
     {F K : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (show Stacks.SheafOfModules.Tensor.ringSheaf Y.O ⟶
             Stacks.SheafOfModules.Tensor.ringSheaf
@@ -883,7 +884,7 @@ private lemma extensionActionPairing_naturality
     (hi : FirstOrderThickening i)
     {F K : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (show Stacks.SheafOfModules.Tensor.ringSheaf Y.O ⟶
             Stacks.SheafOfModules.Tensor.ringSheaf
@@ -911,7 +912,7 @@ private lemma extensionActionPairing_add_left
     (hi : FirstOrderThickening i)
     {F K : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (show Stacks.SheafOfModules.Tensor.ringSheaf Y.O ⟶
             Stacks.SheafOfModules.Tensor.ringSheaf
@@ -979,7 +980,7 @@ private lemma extensionActionPairing_add_right
     (hi : FirstOrderThickening i)
     {F K : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (show Stacks.SheafOfModules.Tensor.ringSheaf Y.O ⟶
             Stacks.SheafOfModules.Tensor.ringSheaf
@@ -1060,7 +1061,7 @@ private lemma extensionActionPairing_smul_left
     (hi : FirstOrderThickening i)
     {F K : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (show Stacks.SheafOfModules.Tensor.ringSheaf Y.O ⟶
             Stacks.SheafOfModules.Tensor.ringSheaf
@@ -1185,7 +1186,7 @@ private lemma extensionActionPairing_smul_right
     (hi : FirstOrderThickening i)
     {F K : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (show Stacks.SheafOfModules.Tensor.ringSheaf Y.O ⟶
             Stacks.SheafOfModules.Tensor.ringSheaf
@@ -1332,7 +1333,7 @@ private noncomputable def extensionActionTensorDescPresheaf
     (hi : FirstOrderThickening i)
     {F K : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (show Stacks.SheafOfModules.Tensor.ringSheaf Y.O ⟶
             Stacks.SheafOfModules.Tensor.ringSheaf
@@ -1366,7 +1367,7 @@ private lemma extensionActionTensorDescPresheaf_tmul
     (hi : FirstOrderThickening i)
     {F K : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (show Stacks.SheafOfModules.Tensor.ringSheaf Y.O ⟶
             Stacks.SheafOfModules.Tensor.ringSheaf
@@ -1417,7 +1418,7 @@ public noncomputable def extensionActionMap
     (hi : FirstOrderThickening i)
     {F K : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         (show Stacks.SheafOfModules.Tensor.ringSheaf Y.O ⟶
             Stacks.SheafOfModules.Tensor.ringSheaf
@@ -1461,3 +1462,4 @@ public noncomputable def extensionActionMap
 end Deformation.ToposThickening
 
 end
+end Stacks

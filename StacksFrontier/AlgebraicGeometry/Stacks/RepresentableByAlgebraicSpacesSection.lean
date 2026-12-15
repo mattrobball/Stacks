@@ -33,12 +33,12 @@ tag is registered on these declarations.
 @[expose] public section
 
 add_to_stacks 02ZV "representable by an algebraic space"
-  AlgebraicGeometry.Stack.IsRepresentableByAlgebraicSpace
+  Stacks.AlgebraicGeometry.Stack.IsRepresentableByAlgebraicSpace
 add_to_stacks 02ZV "a representable category fibred in groupoids is representable by an
-  algebraic space" AlgebraicGeometry.Stack.isRepresentableByAlgebraicSpace_of_isRepresentableCFG
+  algebraic space" Stacks.AlgebraicGeometry.Stack.isRepresentableByAlgebraicSpace_of_isRepresentableCFG
 add_to_stacks 02ZV "characterization by setoid fibres"
-  AlgebraicGeometry.isRepresentableByAlgebraicSpace_iff
+  Stacks.AlgebraicGeometry.isRepresentableByAlgebraicSpace_iff
 add_to_stacks 02ZV "1-morphisms up to 2-isomorphism are morphisms of algebraic spaces"
-  AlgebraicGeometry.Stack.morphismSpaceEquiv
+  Stacks.AlgebraicGeometry.Stack.morphismSpaceEquiv
 add_to_stacks 02ZV "uniqueness of the 1-morphism up to unique 2-isomorphism"
-  AlgebraicGeometry.Stack.existsUnique_twoIso_of_morphismSpaceEquiv_eq
+  Stacks.AlgebraicGeometry.Stack.existsUnique_twoIso_of_morphismSpaceEquiv_eq

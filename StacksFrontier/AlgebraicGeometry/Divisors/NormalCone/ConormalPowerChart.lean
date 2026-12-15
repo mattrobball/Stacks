@@ -123,7 +123,7 @@ theorem ConormalAlgebraData.eq_zero_of_smul_localMap_pow {i : Z ⟶ X} [IsImmers
     (hf : chartIdeal i U = Ideal.span {f}) (hfreg : f ∈ nonZeroDivisors Γ(X, U.val)) (n : ℕ)
     (s : Z.ringCatSheaf.obj.obj (op (i ⁻¹ᵁ U.val)))
     (hs : s • D.localMap U hU n (chartIdealPowGen i U hf n) = 0) : s = 0 := by
-  obtain ⟨c, hcs⟩ := app_surjective_of_closedRestriction i U hU s
+  obtain ⟨c, hcs⟩ := AlgebraicGeometry.app_surjective_of_closedRestriction i U hU s
   have hcmem : c * f ^ n ∈ chartIdeal i U ^ n := by
     rw [chartIdeal_pow_eq_span_pow i U hf]
     exact Ideal.mem_span_singleton'.2 ⟨c, rfl⟩

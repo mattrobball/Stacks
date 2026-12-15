@@ -38,6 +38,7 @@ It also proves the density principle that pins maps out of `p`-adic completions:
 * [Stacks Project, Tag 07JE](https://stacks.math.columbia.edu/tag/07JE)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -47,8 +48,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open DividedPowers
-open scoped TensorProduct
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u uI
 
@@ -63,10 +64,10 @@ variable (p : ℕ) {R S : Type u} [CommRing R] [CommRing S] {X Y : Type u} [AddC
 
 /-- An element of a `p`-adic completion differs from the image of a representative of its level
 `n` by an element of `(p)^n` times the completion. -/
-theorem sub_of_mem_pow_smul_top (z : AdicCompletion (pAdicIdeal (A := R) p) X) (n : ℕ) (t : X)
+theorem sub_of_mem_pow_smul_top (z : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X) (n : ℕ) (t : X)
     (ht : z.val n = Submodule.Quotient.mk t) :
-    z - AdicCompletion.of (pAdicIdeal (A := R) p) X t ∈
-      (pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R (AdicCompletion (pAdicIdeal (A := R) p) X)) := by
+    z - AdicCompletion.of (DividedPowers.pAdicIdeal (A := R) p) X t ∈
+      (DividedPowers.pAdicIdeal (A := R) p ^ n • ⊤ : Submodule R (AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X)) := by
   rw [AdicCompletion.pow_smul_top_eq_ker_eval (Submodule.fg_span_singleton _), LinearMap.mem_ker,
     map_sub, AdicCompletion.eval_apply, AdicCompletion.eval_of, ht]
   exact sub_self _
@@ -74,10 +75,10 @@ theorem sub_of_mem_pow_smul_top (z : AdicCompletion (pAdicIdeal (A := R) p) X) (
 /-- **Two additive maps out of a `p`-adic completion into a `p`-adically separated module agree
 as soon as they agree on the image of the uncompleted module**: an element differs from the image
 of a representative by an element of `p^n`, which both maps carry into `p^n`. -/
-theorem addMonoidHom_ext_adicCompletion (hY : IsHausdorff (pAdicIdeal (A := S) p) Y)
-    {f g : AdicCompletion (pAdicIdeal (A := R) p) X →+ Y}
-    (h : ∀ x : X, f (AdicCompletion.of (pAdicIdeal (A := R) p) X x) =
-      g (AdicCompletion.of (pAdicIdeal (A := R) p) X x)) : f = g := by
+theorem addMonoidHom_ext_adicCompletion (hY : IsHausdorff (DividedPowers.pAdicIdeal (A := S) p) Y)
+    {f g : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X →+ Y}
+    (h : ∀ x : X, f (AdicCompletion.of (DividedPowers.pAdicIdeal (A := R) p) X x) =
+      g (AdicCompletion.of (DividedPowers.pAdicIdeal (A := R) p) X x)) : f = g := by
   ext z
   rw [← sub_eq_zero]
   refine hY.haus _ fun n ↦ ?_
@@ -85,7 +86,7 @@ theorem addMonoidHom_ext_adicCompletion (hY : IsHausdorff (pAdicIdeal (A := S) p
   obtain ⟨t, ht⟩ := Submodule.Quotient.mk_surjective _ (z.val n)
   have hz := sub_of_mem_pow_smul_top p z n t ht.symm
   have hf := PAdicCompletion.map_mem_pow_smul_top p R S (f - g) n hz
-  have : f z - g z = (f - g) (z - AdicCompletion.of (pAdicIdeal (A := R) p) X t) := by
+  have : f z - g z = (f - g) (z - AdicCompletion.of (DividedPowers.pAdicIdeal (A := R) p) X t) := by
     rw [map_sub, AddMonoidHom.sub_apply, AddMonoidHom.sub_apply, h t, sub_self, sub_zero]
   rw [this]
   exact hf
@@ -175,7 +176,7 @@ variable {N : Type u} [AddCommGroup N] [Module D N] (hN : IsPAdicallyComplete p 
 
 /-- **A horizontal map commutes with the coordinate operators.** -/
 theorem coordOp_map (φ : M →ₗ[D] N)
-    (hφ : ∀ m, nablaN (φ m) = AdicCompletion.map (pAdicIdeal (A := D) p)
+    (hφ : ∀ m, nablaN (φ m) = AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p)
       (TensorProduct.map φ (LinearMap.id (R := D) (M := Omega))) (nabla m)) (j : ι) (m : M) :
     coordOp p b hN nablaN j (φ m) = φ (coordOp p b hM nabla j m) := by
   have h1 : nablaN (φ m) = toCompletedTensor p D Omega N
@@ -186,7 +187,7 @@ theorem coordOp_map (φ : M →ₗ[D] N)
       ((completedTensorEquivOfBasis p b hM).apply_symm_apply _).symm
     rw [hφ]
     conv_lhs => rw [hz]
-    exact AdicCompletion.map_of (pAdicIdeal (A := D) p)
+    exact AdicCompletion.map_of (DividedPowers.pAdicIdeal (A := D) p)
       (TensorProduct.map φ (LinearMap.id (R := D) (M := Omega))) _
   simp only [coordOp]
   rw [h1, ← completedTensorEquivOfBasis_apply p b hN, LinearEquiv.symm_apply_apply]
@@ -198,7 +199,7 @@ theorem coordOp_map (φ : M →ₗ[D] N)
 /-- **A linear map commuting with the coordinate operators is horizontal.** -/
 theorem horizontal_of_coordOp (φ : M →ₗ[D] N)
     (hφ : ∀ j m, coordOp p b hN nablaN j (φ m) = φ (coordOp p b hM nabla j m)) (m : M) :
-    nablaN (φ m) = AdicCompletion.map (pAdicIdeal (A := D) p)
+    nablaN (φ m) = AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p)
       (TensorProduct.map φ (LinearMap.id (R := D) (M := Omega))) (nabla m) := by
   rw [nabla_eq_sum_coordOp p b hN nablaN, nabla_eq_sum_coordOp p b hM nabla,
     AdicCompletion.map_of]
@@ -222,7 +223,7 @@ horizontal linear equivalence is a pair**: the coordinate operators of the two a
 def Pair.ofHorizontalEquiv (P : Pair.{u, u, uI, u} p D Omega dx d) {N : Type u}
     [AddCommGroup N] [Module D N] (hN : IsPAdicallyComplete p D N)
     (nablaN : CompletedConnection p D Omega d N) (e : P.carrier ≃ₗ[D] N)
-    (he : ∀ m, nablaN (e m) = AdicCompletion.map (pAdicIdeal (A := D) p)
+    (he : ∀ m, nablaN (e m) = AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p)
       (TensorProduct.map e.toLinearMap (LinearMap.id (R := D) (M := Omega))) (P.nabla m)) :
     Pair.{u, u, uI, u} p D Omega dx d where
   carrier := N
@@ -272,3 +273,4 @@ end Transfer
 end Crystalline
 
 end
+end Stacks

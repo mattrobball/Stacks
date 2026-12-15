@@ -83,12 +83,14 @@ because the full system is a basis, so no openness argument is repeated.
 * [Stacks Project, Tag 0AIW](https://stacks.math.columbia.edu/tag/0AIW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite TopologicalSpace
 open scoped Topology
 
 namespace AlgebraicGeometry.LocallyTopologicallyRingedSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -160,3 +162,4 @@ public theorem exists_subfamily_isFundamentalSystemOfIdealsOfDefinitionOn_of_isF
 end AlgebraicGeometry.LocallyTopologicallyRingedSpace
 
 end
+end Stacks

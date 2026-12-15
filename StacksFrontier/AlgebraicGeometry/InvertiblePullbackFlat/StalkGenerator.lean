@@ -88,11 +88,13 @@ the localization of `A` at the image of the nonzero elements of `R`, so the equi
 * [Stacks Project, Tag 0BBY](https://stacks.math.columbia.edu/tag/0BBY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace Ideal
+open scoped _root_.Ideal
 
 variable {R A : Type u} [CommRing R] [CommRing A] [Algebra R A]
 
@@ -184,6 +186,7 @@ theorem isPrime_map_of_flat_of_isDomain_fiber [Module.Flat R A] [IsDomain R]
 end Ideal
 
 namespace Module.FaithfullyFlat
+open scoped _root_.Module _root_.Module.FaithfullyFlat
 
 /-- **The uniqueness in the penultimate paragraph of Stacks Tag 0BD7**, that the element `g` is
 "well defined up to multiplication by an element of `𝒪_{Y, y}^*`". If two elements of `R` have
@@ -203,6 +206,7 @@ theorem associated_of_algebraMap_eq_isUnit_mul {R A : Type u} [CommRing R] [IsDo
 end Module.FaithfullyFlat
 
 namespace Ideal
+open scoped _root_.Ideal
 
 /-- **The conclusion of the penultimate paragraph of Stacks Tag 0BD7, at a point.** Let `R` be a
 Noetherian normal local domain, let `A` be a Noetherian domain faithfully flat over `R` with
@@ -302,3 +306,4 @@ noncomputable def fiberBotRingEquivOfIsLocalization {R A B : Type u} [CommRing R
 end Ideal
 
 end
+end Stacks

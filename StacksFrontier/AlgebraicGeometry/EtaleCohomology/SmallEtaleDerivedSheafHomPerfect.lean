@@ -49,6 +49,7 @@ the exactness instance
 `AlgebraicGeometry.SmallEtale.preservesFiniteLimits_pullbackTopos_toZariskiSmallModelHom`.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -57,7 +58,7 @@ attribute [local instance] AlgebraicGeometry.SmallEtale.hasLeftDerivedFunctor_to
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry
 open Opposite
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
@@ -77,16 +78,16 @@ identity functor. -/
 @[instance_reducible]
 def exactPairingDerivedDualZariski
     (E : DerivedCategory (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedTopos.O)))
-    (hE : S.zariskiRingedSite.IsPerfect E) :
-    letI := Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal S.zariskiRingedTopos.O
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.zariskiRingedTopos S).O)))
+    (hE : (Scheme.zariskiRingedSite S).IsPerfect E) :
+    letI := Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal (Scheme.zariskiRingedTopos S).O
     ExactPairing E (Stacks.SheafOfModules.derivedDual S.sheaf E) :=
   letI := Stacks.SheafOfModules.derivedMonoidalStructure S.sheaf
   letI := Stacks.SheafOfModules.exactPairingDerivedDual S.sheaf E hE
-  @ExactPairing.map _ _ _ _ (Stacks.SheafOfModules.derivedMonoidalStructure S.sheaf)
-    (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal S.zariskiRingedTopos.O) (𝟭 _)
-    (@MonoidalCategory.reseatMonoidal _ _
-      (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal S.zariskiRingedTopos.O) _ _
+  @CategoryTheory.ExactPairing.map _ _ _ _ (Stacks.SheafOfModules.derivedMonoidalStructure S.sheaf)
+    (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal (Scheme.zariskiRingedTopos S).O) (𝟭 _)
+    (@CategoryTheory.MonoidalCategory.reseatMonoidal _ _
+      (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal (Scheme.zariskiRingedTopos S).O) _ _
       (Stacks.SheafOfModules.derivedTensorMonoidalIso S.sheaf)
       (Stacks.SheafOfModules.DerivedMonoidal.canonicalUnitIso S.sheaf))
     E (Stacks.SheafOfModules.derivedDual S.sheaf E) _
@@ -103,7 +104,7 @@ comparison `AlgebraicGeometry.RingedSite.homComparisonMonoidal` of `ε^*` applie
 its monoidal structure `derivedPullbackSmallModelMonoidal`, is. -/
 theorem isIso_derivedPullbackSheafHomMap_iff_isIso_homComparisonMonoidal
     (E F : DerivedCategory (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedTopos.O))) :
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.zariskiRingedTopos S).O))) :
     letI : (Stacks.Sheaves.DerivedPullback.pullbackToposMapDerived
       (toZariskiSmallModelHom B S hS)).Monoidal := derivedPullbackSmallModelMonoidal B S hS
     IsIso (RingedToposSiteHom.derivedPullbackSheafHomMap (toZariskiSmallModelHom B S hS)
@@ -127,8 +128,8 @@ the exact pairing `exactPairingDerivedDualZariski` with its derived dual. -/
 @[stacks 08JP "case (2): E perfect, F arbitrary"]
 theorem isIso_derivedPullbackSheafHomMap_of_isPerfect
     (E F : DerivedCategory (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedTopos.O)))
-    (hE : S.zariskiRingedSite.IsPerfect E) :
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Scheme.zariskiRingedTopos S).O)))
+    (hE : (Scheme.zariskiRingedSite S).IsPerfect E) :
     IsIso (RingedToposSiteHom.derivedPullbackSheafHomMap (toZariskiSmallModelHom B S hS)
       (isMorphismOfSites_toZariskiSmallModelHom_u B S hS) E F) := by
   let : (Stacks.Sheaves.DerivedPullback.pullbackToposMapDerived
@@ -141,3 +142,4 @@ theorem isIso_derivedPullbackSheafHomMap_of_isPerfect
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

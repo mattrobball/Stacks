@@ -50,18 +50,20 @@ quasi-coherent algebras that are finite and of finite presentation.
 * [Stacks Project, Tag 086Z](https://stacks.math.columbia.edu/tag/086Z)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 07V9 over a small index category.**  On a quasi-compact and quasi-separated
 algebraic space `X` every quasi-coherent `𝒪_X`-module `F` is the colimit of a diagram, indexed
@@ -70,10 +72,10 @@ by a small filtered category, of `𝒪_X`-modules of finite presentation in the 
 `AlgebraicGeometry.Space.exists_isFilteredColimit_isFinitePresentation_essentiallySmall` is
 essentially small, and is replaced by its small model. -/
 theorem exists_small_isFilteredColimit_isFinitePresentation
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hqc : IsQuasiCompactSpace B S hS X)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X) (F : Modules.{u, u} B S hS X hX)
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     ∃ (I : Type u) (inst : SmallCategory I),
       let _ := inst
       ∃ (_ : IsFiltered I) (D : I ⥤ Modules.{u, u} B S hS X hX)
@@ -118,3 +120,4 @@ theorem isFiltered_isColimit_finiteSubalgebra_and_exists_directed_finite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

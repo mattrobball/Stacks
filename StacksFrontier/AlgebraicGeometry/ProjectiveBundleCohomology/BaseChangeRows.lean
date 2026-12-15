@@ -57,20 +57,20 @@ public def thetaSharp (d : ℤ) :
 /-- **The base change map on the higher direct images of the twists**:
 `g^* R^q π_* 𝒪_{𝐏(E)}(d) ⟶ R^q π'_*(b^* 𝒪_{𝐏(E)}(d)) ⟶ R^q π'_* 𝒪_{𝐏(E')}(d)`. -/
 public def twistBaseChange (q : ℕ) (d : ℤ) :
-    (Scheme.Modules.pullback g).obj (((Scheme.Modules.pushforward
-        (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase).rightDerivedPlus
-          (q : ℤ)).obj (D.algebra.piece d)) ⟶
-      ((Scheme.Modules.pushforward
-        (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E' hqc')).toBase).rightDerivedPlus
-          (q : ℤ)).obj (D'.algebra.piece d) :=
+    (Scheme.Modules.pullback g).obj (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward
+        (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase)
+          (q : ℤ))).obj (D.algebra.piece d)) ⟶
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward
+        (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E' hqc')).toBase)
+          (q : ℤ))).obj (D'.algebra.piece d) :=
   Stacks.AlgebraicGeometry.HigherDirectImageBaseChange.higherBaseChange
       (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase g
       (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E' hqc')).toBase
       (bundleBaseChange g E hqc E' hqc' hE) (bundleBaseChange_toBase g E hqc E' hqc' hE) q
       (D.algebra.piece d) ≫
-    ((Scheme.Modules.pushforward
-        (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E' hqc')).toBase).rightDerivedPlus
-          (q : ℤ)).map (thetaSharp g E hqc E' hqc' hE D D' d)
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward
+        (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E' hqc')).toBase)
+          (q : ℤ))).map (thetaSharp g E hqc E' hqc' hE D D' d)
 
 /-- The base change map on the twists, in adjoint form, is the base change map attached to `θ♭`. -/
 public theorem homEquiv_twistBaseChange (q : ℕ) (d : ℤ) :

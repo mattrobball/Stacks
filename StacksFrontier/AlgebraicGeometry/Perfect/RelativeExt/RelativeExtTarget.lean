@@ -36,7 +36,7 @@ the short exact sequence of complexes `0 → 𝒢 ⊗ f^*ℱ₁ → 𝒢 ⊗ f^*
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open TopologicalSpace
 
 universe u
@@ -231,7 +231,7 @@ def tensorPullbackFlipIso (M : TModules X) :
   Functor.isoWhiskerLeft (modulePullback f) ((sheafTensorFlip (X := X)).app M)
 
 /-- **`ℱ ↦ 𝒢^q ⊗ f^*ℱ` is exact when `𝒢^q` is flat over `Y`.** -/
-theorem exact_tensorPullback (M : TModules X) (hM : IsFlatOver f M) :
+theorem exact_tensorPullback (M : TModules X) (hM : AlgebraicGeometry.IsFlatOver f M) :
     PreservesFiniteLimits
         (modulePullback f ⋙
           (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).obj M) ∧
@@ -244,7 +244,7 @@ theorem exact_tensorPullback (M : TModules X) (hM : IsFlatOver f M) :
 
 /-- **A short exact sequence of `𝒪_Y`-modules gives a short exact sequence of complexes
 `0 → 𝒢 ⊗ f^*ℱ₁ → 𝒢 ⊗ f^*ℱ₂ → 𝒢 ⊗ f^*ℱ₃ → 0`** when every term of `𝒢` is flat over `Y`. -/
-theorem shortExact_relativeExtTarget (hflat : ∀ i : ℤ, IsFlatOver f (G.X i))
+theorem shortExact_relativeExtTarget (hflat : ∀ i : ℤ, AlgebraicGeometry.IsFlatOver f (G.X i))
     {A : ShortComplex (SheafOfModules.{u} (structureSheafRing Y))} (hA : A.ShortExact) :
     (A.map (relativeExtTargetFunctor f G)).ShortExact := by
   refine HomologicalComplex.shortExact_of_degreewise_shortExact _ (fun q => ?_)

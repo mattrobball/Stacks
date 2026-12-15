@@ -209,7 +209,7 @@ public theorem exists_isZero_Hgroup_transitionKernel_tensorPowModule
             ((Stacks.Ample.tensorPowModule X L d))))) := by
   let _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   let _ : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  let _ : IsNoetherian X := { }
+  let _ : AlgebraicGeometry.IsNoetherian X := { }
   obtain ⟨D⟩ := finiteTypeAssociatedGradedData (baseIdealSheaf A I f) 𝓕
   have hample : Stacks.Ample.IsAmple X L :=
     (Stacks.RelativeAmpleAffineBase.isRelativelyAmple_iff_isAmple f L).mp hL

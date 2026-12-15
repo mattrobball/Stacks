@@ -35,6 +35,7 @@ surjective flat morphism needs neither, so it subsumes both.
 * [Stacks Project, Tag 02VX](https://stacks.math.columbia.edu/tag/02VX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -42,14 +43,15 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 02VX.** Base change along a surjective flat morphism of schemes is a
 faithful functor on the category of schemes over the base. -/
 @[stacks 02VX]
-instance Flat.faithful_overPullback_of_surjective {S' S : Scheme.{u}} (h : S' ⟶ S)
-    [Flat h] [Surjective h] : (Over.pullback h).Faithful where
+instance Flat.faithful_overPullback_of_surjective {S' S : AlgebraicGeometry.Scheme.{u}} (h : S' ⟶ S)
+    [AlgebraicGeometry.Flat h] [AlgebraicGeometry.Surjective h] : (Over.pullback h).Faithful where
   map_injective {A B} a b hab := by
-    have hfst : Epi (pullback.fst A.hom h) := Flat.epi_of_flat_of_surjective _
+    have hfst : Epi (pullback.fst A.hom h) := AlgebraicGeometry.Flat.epi_of_flat_of_surjective _
     have h₁ := congrArg (fun k ↦ k.left ≫ pullback.fst B.hom h) hab
     simp only [Over.pullback_map_left, pullback.lift_fst] at h₁
     exact Over.OverMorphism.ext ((cancel_epi (pullback.fst A.hom h)).mp h₁)
@@ -57,3 +59,4 @@ instance Flat.faithful_overPullback_of_surjective {S' S : Scheme.{u}} (h : S' �
 end AlgebraicGeometry
 
 end
+end Stacks

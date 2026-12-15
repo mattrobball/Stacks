@@ -47,11 +47,13 @@ categories there is only one instance path.
 * [Stacks Project, Tag 0CMW](https://stacks.math.columbia.edu/tag/0CMW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Limits.CategoricalPullback
+open scoped _root_.CategoryTheory.Limits.CategoricalPullback
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
@@ -80,3 +82,4 @@ lemma diagonal_comp_map (H : A ⥤ C) (H' : A' ⥤ C') (RX : A ⥤ A') (RY : C �
 end CategoryTheory.Limits.CategoricalPullback
 
 end
+end Stacks

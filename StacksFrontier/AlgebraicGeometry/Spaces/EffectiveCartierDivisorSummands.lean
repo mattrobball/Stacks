@@ -58,15 +58,17 @@ on `D` beyond it.
 * [Stacks Project, Tag 07ZV](https://stacks.math.columbia.edu/tag/07ZV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
   (Z Y D : ClosedSubspaces B S hS X.obj)
 
 /-- **The sum read on the chart on which it is formed.** If the sum `Z + Y` is an effective
@@ -127,14 +129,14 @@ it determines a closed subspace. -/
 @[stacks 083W "identification with the sum"]
 theorem eq_sumClosedSubspaces_of_definingIdealAt_eq_mul
     (hD : ∀ A : SmallEtale B S hS X.obj,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj A)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj A)) →
       (A ⟶ sumAtlasChart B S hS X) →
         definingIdealAt B S hS X D (op A) =
           definingIdealAt B S hS X Z (op A) * definingIdealAt B S hS X Y (op A)) :
     D = sumClosedSubspaces B S hS X Z Y := by
   refine eq_sumOfChart_of_definingIdealAt B S hS X (atlasHom_surjective B S hS X)
     (atlasHom_etale B S hS X) Z Y D fun A hA m => ?_
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) := hA
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) := hA
   exact ((hD A hA m).trans
     (definingIdealAt_sumClosedSubspaces_of_isAffine B S hS X Z Y A m).symm).trans
     (definingIdealAt_sumClosedSubspaces B S hS X Z Y A m)
@@ -145,7 +147,7 @@ ideal sheaves `ℐ` and `𝒥`.  If `ℐ𝒥` defines an effective Cartier divis
 @[stacks 083W]
 theorem isEffectiveCartierDivisor_of_definingIdealAt_eq_mul
     (hD : ∀ A : SmallEtale B S hS X.obj,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj A)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj A)) →
       (A ⟶ sumAtlasChart B S hS X) →
         definingIdealAt B S hS X D (op A) =
           definingIdealAt B S hS X Z (op A) * definingIdealAt B S hS X Y (op A))
@@ -161,3 +163,4 @@ theorem isEffectiveCartierDivisor_of_definingIdealAt_eq_mul
 end AlgebraicGeometry.Space
 
 end
+end Stacks

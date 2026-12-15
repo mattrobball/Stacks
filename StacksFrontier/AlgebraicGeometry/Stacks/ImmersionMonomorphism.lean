@@ -48,15 +48,17 @@ proposition with the unavailable hypothesis dropped.
 * [Stacks Project, Tag 0504](https://stacks.math.columbia.edu/tag/0504)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
 
 /-- An immersion of algebraic stacks over `S` is a monomorphism. -/
@@ -82,3 +84,4 @@ theorem hasRelativeProperty_monomorphisms_of_isImmersion
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

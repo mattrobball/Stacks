@@ -46,7 +46,7 @@ which is the `⟶ 0` at the right-hand end.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 open Stacks.RelativeDifferentialStalkMap
 open scoped TensorProduct
@@ -59,7 +59,7 @@ namespace Stacks.ConormalSequenceRight
 vanishes.** The conormal sequence of `i` over `p` is exact at `i^*Ω_{X/S}`, and when `Ω_{Z/S}`
 is a zero object the map out of that term is zero, so its kernel is everything. -/
 theorem epi_conormalDifferential_of_isZero {Z X S : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i]
-    (p : X ⟶ S) (hz : IsZero (Scheme.Hom.relativeDifferentials (i ≫ p))) :
+    (p : X ⟶ S) (hz : IsZero (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i ≫ p))) :
     Epi (conormalDifferential i p) :=
   (ShortComplex.exact_iff_epi _ (hz.eq_zero_of_tgt _)).mp (conormalShortComplex_exact i p)
 
@@ -81,7 +81,7 @@ theorem epi_conormalDifferential {Z X Y : Scheme.{u}} (i : Z ⟶ X) (j : Z ⟶ Y
     Epi (Stacks.ConormalSequenceRight.conormalDifferential i p) := by
   refine Stacks.ConormalSequenceRight.epi_conormalDifferential_of_isZero i p ?_
   rw [h]
-  exact Scheme.Hom.isZero_relativeDifferentials_of_formallyUnramified j
+  exact AlgebraicGeometry.Scheme.Hom.isZero_relativeDifferentials_of_formallyUnramified j
 
 end Stacks.ConormalSequenceTwoImmersions
 

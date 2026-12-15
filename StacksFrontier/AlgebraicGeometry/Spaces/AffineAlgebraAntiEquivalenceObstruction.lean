@@ -45,6 +45,7 @@ anti-equivalence.
 * [Stacks Project, Tag 03WG](https://stacks.math.columbia.edu/tag/03WG)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
@@ -52,17 +53,18 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The regular functions on any open of a scheme contained in a big fppf site are fewer than
 the cutoff. -/
-theorem mk_sections_lt_cutoff {T : Scheme.{u}} (hT : B.Contains T) (U : T.Opens) :
+theorem mk_sections_lt_cutoff {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (U : T.Opens) :
     #Γ(T, U) < B.cutoff :=
   (Scheme.mk_sections_le_two_pow_size T U).trans_lt (B.cutoff_isStrongPrelimit hT)
 
@@ -95,17 +97,17 @@ variable (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S 
 
 /-- A free module on the small étale site of an algebraic space is quasi-coherent. -/
 theorem isQuasicoherentOnSite_free (I : Type u) :
-    (SheafOfModules.free
+    (SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.free
       (R :=
         (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)
-        ) I).IsQuasicoherentOnSite :=
+        ) I)) :=
   isQuasicoherentOnSite_of_isCartesianOnAffineCharts _
     (isCartesianOnAffineCharts_free (B := B) (S := S) (hS := hS) (F := F) (hF := hF) I)
 
 /-- Over an affine chart whose regular functions are not the zero ring, the sections of a free
 module are at least as many as its rank. -/
 theorem le_mk_sections_free (I : Type u) (W : SmallEtale B S hS F)
-    (hW : IsAffine (chartScheme W)) (h1 : (1 : chartRing B S hS F hF W) ≠ 0) :
+    (hW : AlgebraicGeometry.IsAffine (chartScheme W)) (h1 : (1 : chartRing B S hS F hF W) ≠ 0) :
     #I ≤ #((SheafOfModules.free
       (R :=
         (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)
@@ -122,9 +124,9 @@ theorem le_mk_sections_free (I : Type u) (W : SmallEtale B S hS F)
 /-- On an algebraic space with an affine chart carrying a nonzero ring of functions, there is a
 quasi-coherent `𝒪_F`-module with at least `B.cutoff` sections over that chart. -/
 theorem exists_isQuasicoherentOnSite_cutoff_le_mk_sections (W : SmallEtale B S hS F)
-    (hW : IsAffine (chartScheme W)) (h1 : (1 : chartRing B S hS F hF W) ≠ 0) :
+    (hW : AlgebraicGeometry.IsAffine (chartScheme W)) (h1 : (1 : chartRing B S hS F hF W) ≠ 0) :
     ∃ M : Modules.{u, u} B S hS F hF,
-      M.IsQuasicoherentOnSite ∧ B.cutoff ≤ #(M.val.obj (op W)) :=
+      (SheafOfModules.IsQuasicoherentOnSite M) ∧ B.cutoff ≤ #(M.val.obj (op W)) :=
   ⟨SheafOfModules.free
       (R :=
         (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)
@@ -136,3 +138,4 @@ theorem exists_isQuasicoherentOnSite_cutoff_le_mk_sections (W : SmallEtale B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

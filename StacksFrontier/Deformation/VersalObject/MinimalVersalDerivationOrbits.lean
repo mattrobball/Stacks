@@ -32,9 +32,10 @@ of `Der_Λ(k, k)` name tangent vectors in the same orbit, and that the different
 * [Stacks Project, Tag 06SW](https://stacks.math.columbia.edu/tag/06SW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Deformation
 
@@ -225,3 +226,4 @@ end
 end Deformation
 
 end
+end Stacks

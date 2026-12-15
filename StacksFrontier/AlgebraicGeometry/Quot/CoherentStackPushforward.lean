@@ -54,13 +54,15 @@ change map of the cartesian square of
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- The conjugate of a fibre morphism by a natural transformation between iterated functors.
 
@@ -119,10 +121,11 @@ theorem fibreComp_baseChange {A₀ A₁ A₂ B₀ B₁ B₂ : Type*} [Category* 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace CoherentSituation
 
@@ -134,9 +137,9 @@ scheme.  These are exactly the conditions on the module of an object of `Coh_{X/
 structure IsCoherentModule (T : SchemesOver D.Y)
     (F : Modules.{u, u} B S hS (D.space T).obj (D.space T).property) : Prop where
   /-- It is quasi-coherent (Stacks 03G9). -/
-  quasicoherent : F.IsQuasicoherentOnSite
+  quasicoherent : (SheafOfModules.IsQuasicoherentOnSite F)
   /-- It is of finite presentation (Stacks 03DL). -/
-  finitePresentation : F.IsFinitePresentationOnSite
+  finitePresentation : (SheafOfModules.IsFinitePresentationOnSite F)
   /-- It is flat over the test scheme (Stacks 05VV). -/
   flat : IsFlatOver B S hS (D.space T).property (D.projection T).hom F
   /-- Its support is a closed subset proper over the test scheme (Stacks 0CZD). -/
@@ -194,7 +197,7 @@ abbrev pushforwardFibre {T T' : SchemesOver D.base} (h : T ⟶ T')
     (modulePullback B S hS (D.target.relativeMap h)).obj
         ((modulePushforward B S hS (D.mapAt T')).obj F') ⟶
       (modulePushforward B S hS (D.mapAt T)).obj F :=
-  Functor.conjFibreHom (D.baseChange h) φ
+  CategoryTheory.Functor.conjFibreHom (D.baseChange h) φ
 
 /-- **The direct image carries composites of fibre morphisms to composites.**  For
 `h : T ⟶ T'`, `h' : T' ⟶ T''` and fibre morphisms `φ : X_h^* ℱ' ⟶ ℱ`, `ψ : X_{h'}^* ℱ'' ⟶ ℱ'`,
@@ -207,8 +210,8 @@ theorem pushforwardFibre_fibreComp {T T' T'' : SchemesOver D.base} (h : T ⟶ T'
     {F'' : Modules.{u, u} B S hS (D.source.space T'').obj (D.source.space T'').property}
     (φ : (modulePullback B S hS (D.source.relativeMap h)).obj F' ⟶ F)
     (ψ : (modulePullback B S hS (D.source.relativeMap h')).obj F'' ⟶ F') :
-    D.pushforwardFibre (h ≫ h') (Functor.fibreComp (D.source.compComparison h h') φ ψ) =
-      Functor.fibreComp (D.target.compComparison h h') (D.pushforwardFibre h φ)
+    D.pushforwardFibre (h ≫ h') (CategoryTheory.Functor.fibreComp (D.source.compComparison h h') φ ψ) =
+      CategoryTheory.Functor.fibreComp (D.target.compComparison h h') (D.pushforwardFibre h φ)
         (D.pushforwardFibre h' ψ) := by
   have hY : D.target.relativeMap h ≫ D.target.relativeMap h' =
       D.target.relativeMap (h ≫ h') := (baseChangeMap_comp D.f h h').symm
@@ -217,7 +220,7 @@ theorem pushforwardFibre_fibreComp {T T' T'' : SchemesOver D.base} (h : T ⟶ T'
     (baseChangeMap_comp (D.π ≫ D.f) h h').symm
   have hw := pasteBaseComm _ _ _ _ _ _ _ (D.relativeMap_comp_mapAt h')
     (D.relativeMap_comp_mapAt h)
-  exact Functor.fibreComp_baseChange (D.baseChange h) (D.baseChange h')
+  exact CategoryTheory.Functor.fibreComp_baseChange (D.baseChange h) (D.baseChange h')
     (D.baseChange (h ≫ h'))
     (moduleBaseChangeMap (D.mapAt T'') (D.target.relativeMap h ≫ D.target.relativeMap h')
       (D.mapAt T) (D.source.relativeMap h ≫ D.source.relativeMap h') hw)
@@ -271,7 +274,7 @@ def pushforwardHom {A A' : CoherentObject D.source} (m : CoherentHom A A') :
     CoherentHom (pushforwardObject H A) (pushforwardObject H A') where
   base := m.base
   fibre := D.pushforwardFibre m.base m.fibre
-  isIso_fibre := Functor.isIso_conjFibreHom _ _ (H.isIso_baseChange A' m.base) m.isIso_fibre
+  isIso_fibre := CategoryTheory.Functor.isIso_conjFibreHom _ _ (H.isIso_baseChange A' m.base) m.isIso_fibre
 
 /-- The image of a morphism keeps its morphism of test schemes. -/
 @[simp]
@@ -316,7 +319,7 @@ theorem pushforwardHom_id (A : CoherentObject D.source) :
         CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.target.Y).map e = 𝟙 A.T.left := rfl
     exact this ▸ Functor.IsHomLift.map (p := _) e
   have hiso : IsIso e :=
-    Functor.isIso_of_isHomLift_id' _ D.target.projection_isFiberedInGroupoids e hlift
+    CategoryTheory.Functor.isIso_of_isHomLift_id' _ D.target.projection_isFiberedInGroupoids e hlift
   have : e = 𝟙 _ := by
     rw [← cancel_epi e, hidem, Category.comp_id]
   exact this
@@ -324,7 +327,7 @@ theorem pushforwardHom_id (A : CoherentObject D.source) :
 /-- **The functor `Coh_{X/B} ⥤ Coh_{Y/B}` induced by the direct image**, for a direct image
 preserving coherence: `(T, ℱ) ↦ (T, π_{T,*}ℱ)`. -/
 def pushforwardFunctor :
-    @Functor (CoherentObject D.source) D.source.categoryData.category
+    @CategoryTheory.Functor (CoherentObject D.source) D.source.categoryData.category
       (CoherentObject D.target) D.target.categoryData.category :=
   letI : Category.{u + 1} (CoherentObject D.source) := D.source.categoryData.category
   letI : Category.{u + 1} (CoherentObject D.target) := D.target.categoryData.category
@@ -366,3 +369,4 @@ end CoherentPushforwardSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

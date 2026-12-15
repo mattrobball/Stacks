@@ -76,7 +76,7 @@ module, algebra and grading structures it defines are definitions, not instances
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
+open CategoryTheory CategoryTheory.Limits ComplexShape _root_.Stacks.CategoryTheory.ComplexShape Opposite TopologicalSpace
 open AlgebraicGeometry AlgebraicGeometry.SheafOfModules
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 open Stacks.Cohomology.DerivedGlobalCupProduct (cohomologyModule cohomologyMap cohomologyCast
@@ -86,30 +86,30 @@ open scoped TensorProduct DirectSum
 universe u
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
-  AlgebraicGeometry.SheafOfModules.baseRingedSpace
+  Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace
 
 namespace Stacks.HodgeWeil
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance] abelianModules hasSheafifyOpens wEqualsLocallyBijectiveOpens
+attribute [local instance] AlgebraicGeometry.SheafOfModules.abelianModules AlgebraicGeometry.SheafOfModules.hasSheafifyOpens AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijectiveOpens
 
 variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
-    (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
+    (Opens.grothendieckTopology X.carrier) (AlgebraicGeometry.SheafOfModules.moduleOfDifferentials.{u, u, u} φ))
 
 /-! ### The unit class -/
 
 /-- The global function `1`, the unit of the exterior algebra, as a global section of `Ω^0`. -/
-def formsOne : (deRhamTerm B 0).val.sections :=
+def formsOne : (AlgebraicGeometry.SheafOfModules.deRhamTerm B 0).val.sections :=
   B.exterior.one
 
 /-- **The unit class** `1 ∈ H^0(X, Ω^0)`: the class of the global function `1`. -/
-def hodgeOne : hodgeCohomologyComponent B 0 0 :=
-  ofHodgeComponentBase B ((hodgeComponentIso B 0 0).hom.hom
-    ((cohomologyMap (S := baseRingedSpace A)
-      (Stacks.DeRham.GysinCupHodge.unitComplexSectionMap (X := baseRingedSpace A)
-        (@deRhamTerm X A φ B 0) (formsOne B)) 0).hom
-      ((globalCycleClass (S := baseRingedSpace A) (unitCycleHom (baseRingedSpace A))).hom 1)))
+def hodgeOne : AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent B 0 0 :=
+  AlgebraicGeometry.SheafOfModules.ofHodgeComponentBase B ((AlgebraicGeometry.SheafOfModules.hodgeComponentIso B 0 0).hom.hom
+    ((cohomologyMap (S := AlgebraicGeometry.SheafOfModules.baseRingedSpace A)
+      (Stacks.DeRham.GysinCupHodge.unitComplexSectionMap (X := AlgebraicGeometry.SheafOfModules.baseRingedSpace A)
+        (@AlgebraicGeometry.SheafOfModules.deRhamTerm X A φ B 0) (formsOne B)) 0).hom
+      ((globalCycleClass (S := AlgebraicGeometry.SheafOfModules.baseRingedSpace A) (unitCycleHom (AlgebraicGeometry.SheafOfModules.baseRingedSpace A))).hom 1)))
 
 /-! ### The unit laws -/
 
@@ -119,24 +119,24 @@ space `(X, A)` in degrees `0`, `0`. -/
 theorem singleMultiplication_eq_singleTensorMult
     {F G H : _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} A)}
     (μ : ((sheafTensor.{u, u, u, u, u} A).obj F).obj G ⟶ H) :
-    singleMultiplication μ =
-      Stacks.DeRham.GysinCupHodge.singleTensorMult (X := baseRingedSpace A) μ 0 0 0 rfl := by
+    AlgebraicGeometry.SheafOfModules.singleMultiplication μ =
+      Stacks.DeRham.GysinCupHodge.singleTensorMult (X := AlgebraicGeometry.SheafOfModules.baseRingedSpace A) μ 0 0 0 rfl := by
   refine HomologicalComplex.hom_ext _ _ fun n => ?_
   by_cases hn : n = 0
   · subst hn
     change (HomologicalComplex.mkHomToSingle (K := HomologicalComplex.mapBifunctor
-        (singleNat F) (singleNat G) (sheafTensor.{u, u, u, u, u} A) (up ℕ))
-        (singleMultiplicationX μ) (fun i hi => by change i + 1 = 0 at hi; omega)).f 0 =
+        (AlgebraicGeometry.SheafOfModules.singleNat F) (AlgebraicGeometry.SheafOfModules.singleNat G) (sheafTensor.{u, u, u, u, u} A) (up ℕ))
+        (AlgebraicGeometry.SheafOfModules.singleMultiplicationX μ) (fun i hi => by change i + 1 = 0 at hi; omega)).f 0 =
       (HomologicalComplex.mkHomToSingle (K := HomologicalComplex.mapBifunctor
-        (singleNat F) (singleNat G) (sheafTensor.{u, u, u, u, u} A) (up ℕ))
+        (AlgebraicGeometry.SheafOfModules.singleNat F) (AlgebraicGeometry.SheafOfModules.singleNat G) (sheafTensor.{u, u, u, u, u} A) (up ℕ))
         (HomologicalComplex.mapBifunctorDesc fun a b _ =>
-          Stacks.DeRham.GysinCupHodge.singleTensorMultSummand (X := baseRingedSpace A) μ 0 0 a b)
+          Stacks.DeRham.GysinCupHodge.singleTensorMultSummand (X := AlgebraicGeometry.SheafOfModules.baseRingedSpace A) μ 0 0 a b)
         (fun i hi => by change i + 1 = 0 at hi; omega)).f 0
     rw [HomologicalComplex.mkHomToSingle_f, HomologicalComplex.mkHomToSingle_f]
     refine congrArg (· ≫ _) (HomologicalComplex.mapBifunctor.hom_ext fun i₁ i₂ h => ?_)
-    rw [singleMultiplicationX, HomologicalComplex.ι_mapBifunctorDesc]
+    rw [AlgebraicGeometry.SheafOfModules.singleMultiplicationX, HomologicalComplex.ι_mapBifunctorDesc]
     refine Eq.trans ?_ (HomologicalComplex.ι_mapBifunctorDesc
-      (fun a b _ => Stacks.DeRham.GysinCupHodge.singleTensorMultSummand (X := baseRingedSpace A)
+      (fun a b _ => Stacks.DeRham.GysinCupHodge.singleTensorMultSummand (X := AlgebraicGeometry.SheafOfModules.baseRingedSpace A)
         μ 0 0 a b) i₁ i₂ h).symm
     change i₁ + i₂ = 0 at h
     obtain rfl : i₁ = 0 := by omega
@@ -149,12 +149,12 @@ theorem singleMultiplication_eq_singleTensorMult
 /-- **Right multiplication by the global function `1` is the identity**: `ω ∧ 1 = ω`, the degree
 `p + 0` being `p` definitionally. -/
 theorem rightMulTensor_exteriorProductComponent_formsOne (p : ℕ) :
-    Stacks.DeRham.GysinCupHodge.rightMulTensor (X := baseRingedSpace A)
-      (exteriorProductComponent B p 0) (formsOne B) = 𝟙 (deRhamTerm B p) := by
+    Stacks.DeRham.GysinCupHodge.rightMulTensor (X := AlgebraicGeometry.SheafOfModules.baseRingedSpace A)
+      (AlgebraicGeometry.SheafOfModules.exteriorProductComponent B p 0) (formsOne B) = 𝟙 (AlgebraicGeometry.SheafOfModules.deRhamTerm B p) := by
   refine _root_.SheafOfModules.Hom.ext (PresheafOfModules.hom_ext fun U => ?_)
   ext ω
-  change multValue B (exteriorProductComponent B p 0) U ω ((formsOne B).eval U) = ω
-  rw [multValue_exteriorProductComponent]
+  change AlgebraicGeometry.SheafOfModules.multValue B (AlgebraicGeometry.SheafOfModules.exteriorProductComponent B p 0) U ω ((formsOne B).eval U) = ω
+  rw [AlgebraicGeometry.SheafOfModules.multValue_exteriorProductComponent]
   exact eq_of_heq (B.exterior.mul_one (p : ℤ) U ω)
 
 /-- **The cup product with the class of a global section is right multiplication by it**, for the
@@ -163,125 +163,125 @@ concentrated in degree `0`. -/
 theorem canonicalPairingModule_singleMultiplication_unitComplexSectionMap
     {F G H : _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} A)}
     (μ : ((sheafTensor.{u, u, u, u, u} A).obj F).obj G ⟶ H) (s : G.val.sections) (i : ℤ)
-    (x : cohomologyModule (moduleDerived (singleNat F)) i) :
-    (canonicalPairingModule (singleMultiplication μ) i 0).hom
-        (x ⊗ₜ (cohomologyMap (S := baseRingedSpace A)
-          (Stacks.DeRham.GysinCupHodge.unitComplexSectionMap (X := baseRingedSpace A) G s) 0).hom
-          ((globalCycleClass (S := baseRingedSpace A) (unitCycleHom (baseRingedSpace A))).hom 1)) =
-      (cohomologyCast (moduleDerived (singleNat H)) (add_zero i).symm).hom
-        ((cohomologyMap (S := baseRingedSpace A) (HomologicalComplex.extendMap
+    (x : cohomologyModule (AlgebraicGeometry.SheafOfModules.moduleDerived (AlgebraicGeometry.SheafOfModules.singleNat F)) i) :
+    (AlgebraicGeometry.SheafOfModules.canonicalPairingModule (AlgebraicGeometry.SheafOfModules.singleMultiplication μ) i 0).hom
+        (x ⊗ₜ (cohomologyMap (S := AlgebraicGeometry.SheafOfModules.baseRingedSpace A)
+          (Stacks.DeRham.GysinCupHodge.unitComplexSectionMap (X := AlgebraicGeometry.SheafOfModules.baseRingedSpace A) G s) 0).hom
+          ((globalCycleClass (S := AlgebraicGeometry.SheafOfModules.baseRingedSpace A) (unitCycleHom (AlgebraicGeometry.SheafOfModules.baseRingedSpace A))).hom 1)) =
+      (cohomologyCast (AlgebraicGeometry.SheafOfModules.moduleDerived (AlgebraicGeometry.SheafOfModules.singleNat H)) (add_zero i).symm).hom
+        ((cohomologyMap (S := AlgebraicGeometry.SheafOfModules.baseRingedSpace A) (HomologicalComplex.extendMap
           ((HomologicalComplex.single _ (up ℕ) 0).map
-            (Stacks.DeRham.GysinCupHodge.rightMulTensor (X := baseRingedSpace A) μ s))
+            (Stacks.DeRham.GysinCupHodge.rightMulTensor (X := AlgebraicGeometry.SheafOfModules.baseRingedSpace A) μ s))
           embeddingUpNat) i).hom x) := by
   rw [singleMultiplication_eq_singleTensorMult]
   exact Stacks.DeRham.GysinCupHodge.canonicalPairingModule_unitComplexSectionMap
-    (X := baseRingedSpace A) μ s i x
+    (X := AlgebraicGeometry.SheafOfModules.baseRingedSpace A) μ s i x
 
 /-- Right multiplication by the global function `1`, placed in degree `0`, induces the identity
 on cohomology. -/
 theorem cohomologyMap_rightMulTensor_formsOne (p : ℕ) (i : ℤ)
-    (x : cohomologyModule (moduleDerived (singleNat (deRhamTerm B p))) i) :
-    (cohomologyMap (S := baseRingedSpace A) (HomologicalComplex.extendMap
+    (x : cohomologyModule (AlgebraicGeometry.SheafOfModules.moduleDerived (AlgebraicGeometry.SheafOfModules.singleNat (AlgebraicGeometry.SheafOfModules.deRhamTerm B p))) i) :
+    (cohomologyMap (S := AlgebraicGeometry.SheafOfModules.baseRingedSpace A) (HomologicalComplex.extendMap
         ((HomologicalComplex.single
           (_root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} A))
           (up ℕ) 0).map
-          (Stacks.DeRham.GysinCupHodge.rightMulTensor (X := baseRingedSpace A)
-            (exteriorProductComponent B p 0) (formsOne B))) embeddingUpNat) i).hom x = x := by
+          (Stacks.DeRham.GysinCupHodge.rightMulTensor (X := AlgebraicGeometry.SheafOfModules.baseRingedSpace A)
+            (AlgebraicGeometry.SheafOfModules.exteriorProductComponent B p 0) (formsOne B))) embeddingUpNat) i).hom x = x := by
   rw [rightMulTensor_exteriorProductComponent_formsOne, CategoryTheory.Functor.map_id,
     HomologicalComplex.extendMap_id]
   exact Stacks.Cohomology.DerivedGlobalCupProduct.cohomologyMap_id_apply _ i x
 
 /-- **The unit class is a right unit for the cup product of Section 0FKU along the wedge
 product**: `ξ ∪ 1 = ξ` for `ξ ∈ H^q(X, Ω^p)`, the product read in degree `q`. -/
-theorem hodgeComponentCup_hodgeOne (p : ℕ) (q : ℤ) (ξ : hodgeCohomologyComponent B p q) :
-    hodgeComponentCup B (exteriorProductComponent B p 0) q 0 ξ (hodgeOne B) =
-      reindexHodgeDeg B (add_zero q).symm ξ := by
-  have hone : (hodgeComponentIso B 0 0).inv.hom (toHodgeComponentBase B (hodgeOne B)) =
-      (cohomologyMap (S := baseRingedSpace A)
-        (Stacks.DeRham.GysinCupHodge.unitComplexSectionMap (X := baseRingedSpace A)
-          (@deRhamTerm X A φ B 0) (formsOne B)) 0).hom
-        ((globalCycleClass (S := baseRingedSpace A) (unitCycleHom (baseRingedSpace A))).hom 1) :=
-    hodgeComponentIso_inv_hom_apply B _
+theorem hodgeComponentCup_hodgeOne (p : ℕ) (q : ℤ) (ξ : AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent B p q) :
+    AlgebraicGeometry.SheafOfModules.hodgeComponentCup B (AlgebraicGeometry.SheafOfModules.exteriorProductComponent B p 0) q 0 ξ (hodgeOne B) =
+      AlgebraicGeometry.SheafOfModules.reindexHodgeDeg B (add_zero q).symm ξ := by
+  have hone : (AlgebraicGeometry.SheafOfModules.hodgeComponentIso B 0 0).inv.hom (AlgebraicGeometry.SheafOfModules.toHodgeComponentBase B (hodgeOne B)) =
+      (cohomologyMap (S := AlgebraicGeometry.SheafOfModules.baseRingedSpace A)
+        (Stacks.DeRham.GysinCupHodge.unitComplexSectionMap (X := AlgebraicGeometry.SheafOfModules.baseRingedSpace A)
+          (@AlgebraicGeometry.SheafOfModules.deRhamTerm X A φ B 0) (formsOne B)) 0).hom
+        ((globalCycleClass (S := AlgebraicGeometry.SheafOfModules.baseRingedSpace A) (unitCycleHom (AlgebraicGeometry.SheafOfModules.baseRingedSpace A))).hom 1) :=
+    AlgebraicGeometry.SheafOfModules.hodgeComponentIso_inv_hom_apply B _
   have hc := canonicalPairingModule_singleMultiplication_unitComplexSectionMap
-    (exteriorProductComponent B p 0) (formsOne B) q
-    ((hodgeComponentIso B p q).inv.hom (toHodgeComponentBase B ξ))
+    (AlgebraicGeometry.SheafOfModules.exteriorProductComponent B p 0) (formsOne B) q
+    ((AlgebraicGeometry.SheafOfModules.hodgeComponentIso B p q).inv.hom (AlgebraicGeometry.SheafOfModules.toHodgeComponentBase B ξ))
   have hid := cohomologyMap_rightMulTensor_formsOne B p q
-    ((hodgeComponentIso B p q).inv.hom (toHodgeComponentBase B ξ))
-  refine (congrArg (fun t => ofHodgeComponentBase B ((hodgeComponentIso B p (q + 0)).hom.hom
-    ((canonicalPairingModule (singleMultiplication (exteriorProductComponent B p 0)) q 0).hom
-      ((hodgeComponentIso B p q).inv.hom (toHodgeComponentBase B ξ) ⊗ₜ t)))) hone).trans ?_
-  refine (congrArg (fun t => ofHodgeComponentBase B ((hodgeComponentIso B p (q + 0)).hom.hom t))
+    ((AlgebraicGeometry.SheafOfModules.hodgeComponentIso B p q).inv.hom (AlgebraicGeometry.SheafOfModules.toHodgeComponentBase B ξ))
+  refine (congrArg (fun t => AlgebraicGeometry.SheafOfModules.ofHodgeComponentBase B ((AlgebraicGeometry.SheafOfModules.hodgeComponentIso B p (q + 0)).hom.hom
+    ((AlgebraicGeometry.SheafOfModules.canonicalPairingModule (AlgebraicGeometry.SheafOfModules.singleMultiplication (AlgebraicGeometry.SheafOfModules.exteriorProductComponent B p 0)) q 0).hom
+      ((AlgebraicGeometry.SheafOfModules.hodgeComponentIso B p q).inv.hom (AlgebraicGeometry.SheafOfModules.toHodgeComponentBase B ξ) ⊗ₜ t)))) hone).trans ?_
+  refine (congrArg (fun t => AlgebraicGeometry.SheafOfModules.ofHodgeComponentBase B ((AlgebraicGeometry.SheafOfModules.hodgeComponentIso B p (q + 0)).hom.hom t))
     hc).trans ?_
-  refine (congrArg (fun t => ofHodgeComponentBase B ((hodgeComponentIso B p (q + 0)).hom.hom
-    ((cohomologyCast (moduleDerived (singleNat (deRhamTerm B p))) (add_zero q).symm).hom t)))
+  refine (congrArg (fun t => AlgebraicGeometry.SheafOfModules.ofHodgeComponentBase B ((AlgebraicGeometry.SheafOfModules.hodgeComponentIso B p (q + 0)).hom.hom
+    ((cohomologyCast (AlgebraicGeometry.SheafOfModules.moduleDerived (AlgebraicGeometry.SheafOfModules.singleNat (AlgebraicGeometry.SheafOfModules.deRhamTerm B p))) (add_zero q).symm).hom t)))
     hid).trans ?_
-  refine (hodgeComponentIso_eqToHom B (add_zero q).symm _).trans ?_
-  exact congrArg (reindexHodgeDeg B (add_zero q).symm)
-    (ModuleCat.hom_inv_apply (hodgeComponentIso B p q) ξ)
+  refine (AlgebraicGeometry.SheafOfModules.hodgeComponentIso_eqToHom B (add_zero q).symm _).trans ?_
+  exact congrArg (AlgebraicGeometry.SheafOfModules.reindexHodgeDeg B (add_zero q).symm)
+    (ModuleCat.hom_inv_apply (AlgebraicGeometry.SheafOfModules.hodgeComponentIso B p q) ξ)
 
 /-- **The unit class is a right unit for the cup product on Hodge cohomology**: `ξ ∪ 1 = ξ` for
 `ξ ∈ H^q(X, Ω^p)`, the product read in bidegree `(p, q)`. -/
-theorem hodgeCohomologyCup_hodgeOne (p : ℕ) (q : ℤ) (ξ : hodgeCohomologyComponent B p q) :
-    reindexHodgeDeg B (add_zero q) (hodgeCohomologyCup B p 0 q 0 ξ (hodgeOne B)) = ξ := by
-  have h : hodgeCohomologyCup B p 0 q 0 ξ (hodgeOne B) =
-      hodgeComponentCup B (exteriorProductComponent B p 0) q 0 ξ (hodgeOne B) := by
-    rw [hodgeCohomologyCup, hodgeCupProduct, Nat.cast_zero, mul_zero, Int.negOnePow_zero,
+theorem hodgeCohomologyCup_hodgeOne (p : ℕ) (q : ℤ) (ξ : AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent B p q) :
+    AlgebraicGeometry.SheafOfModules.reindexHodgeDeg B (add_zero q) (AlgebraicGeometry.SheafOfModules.hodgeCohomologyCup B p 0 q 0 ξ (hodgeOne B)) = ξ := by
+  have h : AlgebraicGeometry.SheafOfModules.hodgeCohomologyCup B p 0 q 0 ξ (hodgeOne B) =
+      AlgebraicGeometry.SheafOfModules.hodgeComponentCup B (AlgebraicGeometry.SheafOfModules.exteriorProductComponent B p 0) q 0 ξ (hodgeOne B) := by
+    rw [AlgebraicGeometry.SheafOfModules.hodgeCohomologyCup, AlgebraicGeometry.SheafOfModules.hodgeCupProduct, Nat.cast_zero, mul_zero, Int.negOnePow_zero,
       Units.val_one, one_smul]
     rfl
   rw [h, hodgeComponentCup_hodgeOne]
-  exact eq_of_heq ((reindexHodgeDeg_heq B _ _).trans (reindexHodgeDeg_heq B _ _))
+  exact eq_of_heq ((AlgebraicGeometry.SheafOfModules.reindexHodgeDeg_heq B _ _).trans (AlgebraicGeometry.SheafOfModules.reindexHodgeDeg_heq B _ _))
 
 /-- **The unit class is a left unit for the cup product on Hodge cohomology**: `1 ∪ ξ = ξ` for
 `ξ ∈ H^q(X, Ω^p)`, the product read in bidegree `(p, q)`. By graded commutativity, the sign
 being `(-1)^{0 · (p + q)} = 1`. -/
-theorem hodgeOne_hodgeCohomologyCup (p : ℕ) (q : ℤ) (ξ : hodgeCohomologyComponent B p q) :
-    reindexHodge B (zero_add p) (zero_add q) (hodgeCohomologyCup B 0 p 0 q (hodgeOne B) ξ) = ξ := by
-  rw [hodgeCohomologyCup, hodgeCupProduct_comm B (hodgeCohomologyCupProduct B)]
+theorem hodgeOne_hodgeCohomologyCup (p : ℕ) (q : ℤ) (ξ : AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent B p q) :
+    AlgebraicGeometry.SheafOfModules.reindexHodge B (zero_add p) (zero_add q) (AlgebraicGeometry.SheafOfModules.hodgeCohomologyCup B 0 p 0 q (hodgeOne B) ξ) = ξ := by
+  rw [AlgebraicGeometry.SheafOfModules.hodgeCohomologyCup, AlgebraicGeometry.SheafOfModules.hodgeCupProduct_comm B (AlgebraicGeometry.SheafOfModules.hodgeCohomologyCupProduct B)]
   have hs : (((((0 : ℕ) : ℤ) + (0 : ℤ)) * ((p : ℤ) + q)).negOnePow : ℤ) = 1 := by simp
   rw [hs, one_smul]
-  refine eq_of_heq ((reindexHodge_heq B _ _ _).trans ((reindexHodge_heq B _ _ _).trans ?_))
-  exact (reindexHodgeDeg_heq B (add_zero q) _).symm.trans
+  refine eq_of_heq ((AlgebraicGeometry.SheafOfModules.reindexHodge_heq B _ _ _).trans ((AlgebraicGeometry.SheafOfModules.reindexHodge_heq B _ _ _).trans ?_))
+  exact (AlgebraicGeometry.SheafOfModules.reindexHodgeDeg_heq B (add_zero q) _).symm.trans
     (heq_of_eq (hodgeCohomologyCup_hodgeOne B p q ξ))
 
 /-- The unit class is a left unit, up to heterogeneous equality. -/
-theorem hodgeOne_hodgeCohomologyCup_heq (p : ℕ) (q : ℤ) (ξ : hodgeCohomologyComponent B p q) :
-    HEq (hodgeCohomologyCup B 0 p 0 q (hodgeOne B) ξ) ξ :=
-  (reindexHodge_heq B (zero_add p) (zero_add q) _).symm.trans
+theorem hodgeOne_hodgeCohomologyCup_heq (p : ℕ) (q : ℤ) (ξ : AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent B p q) :
+    HEq (AlgebraicGeometry.SheafOfModules.hodgeCohomologyCup B 0 p 0 q (hodgeOne B) ξ) ξ :=
+  (AlgebraicGeometry.SheafOfModules.reindexHodge_heq B (zero_add p) (zero_add q) _).symm.trans
     (heq_of_eq (hodgeOne_hodgeCohomologyCup B p q ξ))
 
 /-- The unit class is a right unit, up to heterogeneous equality. -/
-theorem hodgeCohomologyCup_hodgeOne_heq (p : ℕ) (q : ℤ) (ξ : hodgeCohomologyComponent B p q) :
-    HEq (hodgeCohomologyCup B p 0 q 0 ξ (hodgeOne B)) ξ :=
-  (reindexHodgeDeg_heq B (add_zero q) _).symm.trans
+theorem hodgeCohomologyCup_hodgeOne_heq (p : ℕ) (q : ℤ) (ξ : AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent B p q) :
+    HEq (AlgebraicGeometry.SheafOfModules.hodgeCohomologyCup B p 0 q 0 ξ (hodgeOne B)) ξ :=
+  (AlgebraicGeometry.SheafOfModules.reindexHodgeDeg_heq B (add_zero q) _).symm.trans
     (heq_of_eq (hodgeCohomologyCup_hodgeOne B p q ξ))
 
 /-- Reindexing the cohomological degree commutes with the action of the global sections of the
 base ring sheaf. -/
 theorem reindexHodgeDeg_smul {p : ℕ} {q q' : ℤ} (hq : q = q')
     (a : (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A).obj.obj (op ⊤))
-    (x : hodgeCohomologyComponent B p q) :
-    reindexHodgeDeg B hq (a • x) = a • reindexHodgeDeg B hq x := by
+    (x : AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent B p q) :
+    AlgebraicGeometry.SheafOfModules.reindexHodgeDeg B hq (a • x) = a • AlgebraicGeometry.SheafOfModules.reindexHodgeDeg B hq x := by
   subst hq; rfl
 
 /-- The cup product on Hodge cohomology is linear over the global sections of the base ring sheaf
 in its first variable. -/
 theorem hodgeCohomologyCup_smul_left (p p' : ℕ) (q q' : ℤ)
     (a : (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A).obj.obj (op ⊤))
-    (ξ : hodgeCohomologyComponent B p q)
-    (ζ : hodgeCohomologyComponent B p' q') :
-    hodgeCohomologyCup B p p' q q' (a • ξ) ζ = a • hodgeCohomologyCup B p p' q q' ξ ζ := by
-  rw [hodgeCohomologyCup, hodgeCohomologyCup, hodgeCupProduct, hodgeCupProduct,
-    (hodgeCohomologyCupProduct B).cup_smul_left, smul_comm]
+    (ξ : AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent B p q)
+    (ζ : AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent B p' q') :
+    AlgebraicGeometry.SheafOfModules.hodgeCohomologyCup B p p' q q' (a • ξ) ζ = a • AlgebraicGeometry.SheafOfModules.hodgeCohomologyCup B p p' q q' ξ ζ := by
+  rw [AlgebraicGeometry.SheafOfModules.hodgeCohomologyCup, AlgebraicGeometry.SheafOfModules.hodgeCohomologyCup, AlgebraicGeometry.SheafOfModules.hodgeCupProduct, AlgebraicGeometry.SheafOfModules.hodgeCupProduct,
+    (AlgebraicGeometry.SheafOfModules.hodgeCohomologyCupProduct B).cup_smul_left, smul_comm]
 
 /-- The cup product on Hodge cohomology is linear over the global sections of the base ring sheaf
 in its second variable. -/
 theorem hodgeCohomologyCup_smul_right (p p' : ℕ) (q q' : ℤ)
     (a : (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A).obj.obj (op ⊤))
-    (ξ : hodgeCohomologyComponent B p q)
-    (ζ : hodgeCohomologyComponent B p' q') :
-    hodgeCohomologyCup B p p' q q' ξ (a • ζ) = a • hodgeCohomologyCup B p p' q q' ξ ζ := by
-  rw [hodgeCohomologyCup, hodgeCohomologyCup, hodgeCupProduct, hodgeCupProduct,
-    (hodgeCohomologyCupProduct B).cup_smul_right, smul_comm]
+    (ξ : AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent B p q)
+    (ζ : AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent B p' q') :
+    AlgebraicGeometry.SheafOfModules.hodgeCohomologyCup B p p' q q' ξ (a • ζ) = a • AlgebraicGeometry.SheafOfModules.hodgeCohomologyCup B p p' q q' ξ ζ := by
+  rw [AlgebraicGeometry.SheafOfModules.hodgeCohomologyCup, AlgebraicGeometry.SheafOfModules.hodgeCohomologyCup, AlgebraicGeometry.SheafOfModules.hodgeCupProduct, AlgebraicGeometry.SheafOfModules.hodgeCupProduct,
+    (AlgebraicGeometry.SheafOfModules.hodgeCohomologyCupProduct B).cup_smul_right, smul_comm]
 
 /-! ### Hodge cohomology in every integer degree -/
 
@@ -295,7 +295,7 @@ abbrev HodgeBidegreeInt (n : ℤ) :=
 ring sheaf. -/
 abbrev hodgePiece (n : ℤ) : Type u :=
   DirectSum (HodgeBidegreeInt n) fun i =>
-    (hodgeCohomologyComponent B i.val.1 (i.val.2 : ℤ) : Type u)
+    (AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent B i.val.1 (i.val.2 : ℤ) : Type u)
 
 /-- `H^n_{Hodge}(X/S)` vanishes in negative degrees. -/
 theorem subsingleton_hodgePiece {n : ℤ} (hn : n < 0) : Subsingleton (hodgePiece B n) := by
@@ -303,26 +303,26 @@ theorem subsingleton_hodgePiece {n : ℤ} (hn : n < 0) : Subsingleton (hodgePiec
   exact inferInstanceAs (Subsingleton (Π₀ i : HodgeBidegreeInt n, _))
 
 /-- The bidegrees of total degree `n` as an integer are those of total degree `n`. -/
-def hodgeBidegreeIntEquiv (n : ℕ) : HodgeBidegreeInt (n : ℤ) ≃ HodgeBidegree n :=
+def hodgeBidegreeIntEquiv (n : ℕ) : HodgeBidegreeInt (n : ℤ) ≃ AlgebraicGeometry.SheafOfModules.HodgeBidegree n :=
   Equiv.subtypeEquivRight fun _ => Nat.cast_inj
 
 /-- **In nonnegative degrees `H^n_{Hodge}(X/S)` is the base's `hodgeCohomology`.** -/
 def hodgePieceEquiv (n : ℕ) :
     hodgePiece B (n : ℤ) ≃ₗ[(AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A).obj.obj (op ⊤)]
-      hodgeCohomology B n :=
+      AlgebraicGeometry.SheafOfModules.hodgeCohomology B n :=
   DirectSum.lequivCongrLeft _ (hodgeBidegreeIntEquiv n)
 
 /-- `hodgePieceEquiv` on a class of pure bidegree. -/
 theorem hodgePieceEquiv_of (n : ℕ) (i : HodgeBidegreeInt (n : ℤ))
-    (x : hodgeCohomologyComponent B i.val.1 (i.val.2 : ℤ)) :
+    (x : AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent B i.val.1 (i.val.2 : ℤ)) :
     hodgePieceEquiv B n (DirectSum.of _ i x) =
-      DirectSum.of (fun i : HodgeBidegree n =>
-        (hodgeCohomologyComponent B i.val.1 (i.val.2 : ℤ) : Type u)) (hodgeBidegreeIntEquiv
+      DirectSum.of (fun i : AlgebraicGeometry.SheafOfModules.HodgeBidegree n =>
+        (AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent B i.val.1 (i.val.2 : ℤ) : Type u)) (hodgeBidegreeIntEquiv
             n i) x :=
   DirectSum.lequivCongrLeft_lof
     ((AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A).obj.obj (op ⊤))
     (M := fun i : HodgeBidegreeInt (n : ℤ) =>
-      (hodgeCohomologyComponent B i.val.1 (i.val.2 : ℤ) : Type u))
+      (AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent B i.val.1 (i.val.2 : ℤ) : Type u))
     (e := hodgeBidegreeIntEquiv n) (i := i) (k := hodgeBidegreeIntEquiv n i) rfl x x rfl
 
 /-- A class of `H^n_{Hodge}` read in another, equal, degree. -/
@@ -332,7 +332,7 @@ def castHodgePiece {n n' : ℤ} (h : n = n') : hodgePiece B n →+ hodgePiece B 
 
 /-- Reading a class of pure bidegree in an equal degree. -/
 theorem castHodgePiece_of {n n' : ℤ} (h : n = n') (i : HodgeBidegreeInt n)
-    (x : hodgeCohomologyComponent B i.val.1 (i.val.2 : ℤ)) :
+    (x : AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent B i.val.1 (i.val.2 : ℤ)) :
     castHodgePiece B h (DirectSum.of _ i x) = DirectSum.of _ ⟨i.val, i.property.trans h⟩ x := by
   subst h
   rfl
@@ -371,20 +371,20 @@ theorem hodgeBidegreeInt_add {n m : ℤ} (i : HodgeBidegreeInt n) (j : HodgeBide
 /-- The summand of the cup product `H^n_{Hodge} × H^m_{Hodge} ⟶ H^{n + m}_{Hodge}` at a pair of
 bidegrees: the cup product of pure bidegrees `hodgeCohomologyCup`. -/
 def hodgePieceSummand {n m : ℤ} (i : HodgeBidegreeInt n) (j : HodgeBidegreeInt m) :
-    (hodgeCohomologyComponent B i.val.1 (i.val.2 : ℤ) : Type u) →+
-      (hodgeCohomologyComponent B j.val.1 (j.val.2 : ℤ) : Type u) →+ hodgePiece B (n + m) :=
+    (AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent B i.val.1 (i.val.2 : ℤ) : Type u) →+
+      (AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent B j.val.1 (j.val.2 : ℤ) : Type u) →+ hodgePiece B (n + m) :=
   AddMonoidHom.mk' (fun ξ => AddMonoidHom.mk' (fun ζ =>
       DirectSum.of (fun k : HodgeBidegreeInt (n + m) =>
-          (hodgeCohomologyComponent B k.val.1 (k.val.2 : ℤ) : Type u))
+          (AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent B k.val.1 (k.val.2 : ℤ) : Type u))
         ⟨(i.val.1 + j.val.1, i.val.2 + j.val.2), hodgeBidegreeInt_add i j⟩
-        (reindexHodgeDeg B (Nat.cast_add i.val.2 j.val.2).symm
-          (hodgeCohomologyCup B i.val.1 j.val.1 (i.val.2 : ℤ) (j.val.2 : ℤ) ξ ζ)))
+        (AlgebraicGeometry.SheafOfModules.reindexHodgeDeg B (Nat.cast_add i.val.2 j.val.2).symm
+          (AlgebraicGeometry.SheafOfModules.hodgeCohomologyCup B i.val.1 j.val.1 (i.val.2 : ℤ) (j.val.2 : ℤ) ξ ζ)))
       (fun ζ ζ' => by
-        rw [hodgeCupProduct_add_right, reindexHodgeDeg_add, map_add]))
+        rw [AlgebraicGeometry.SheafOfModules.hodgeCupProduct_add_right, AlgebraicGeometry.SheafOfModules.reindexHodgeDeg_add, map_add]))
     (fun ξ ξ' => by
       ext ζ
       simp only [AddMonoidHom.mk'_apply, AddMonoidHom.add_apply]
-      rw [hodgeCupProduct_add_left, reindexHodgeDeg_add, map_add])
+      rw [AlgebraicGeometry.SheafOfModules.hodgeCupProduct_add_left, AlgebraicGeometry.SheafOfModules.reindexHodgeDeg_add, map_add])
 
 /-- **The cup product** `∪ : H^n_{Hodge}(X/S) × H^m_{Hodge}(X/S) ⟶ H^{n + m}_{Hodge}(X/S)` for
 `n, m ∈ ℤ`: the biadditive extension of the cup product of pure bidegrees
@@ -395,14 +395,14 @@ def hodgePieceMul (n m : ℤ) : hodgePiece B n →+ hodgePiece B m →+ hodgePie
 
 /-- On classes of pure bidegree the cup product is the cup product of pure bidegrees. -/
 theorem hodgePieceMul_of {n m : ℤ} (i : HodgeBidegreeInt n) (j : HodgeBidegreeInt m)
-    (ξ : hodgeCohomologyComponent B i.val.1 (i.val.2 : ℤ))
-    (ζ : hodgeCohomologyComponent B j.val.1 (j.val.2 : ℤ)) :
+    (ξ : AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent B i.val.1 (i.val.2 : ℤ))
+    (ζ : AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent B j.val.1 (j.val.2 : ℤ)) :
     hodgePieceMul B n m (DirectSum.of _ i ξ) (DirectSum.of _ j ζ) =
       DirectSum.of (fun k : HodgeBidegreeInt (n + m) =>
-          (hodgeCohomologyComponent B k.val.1 (k.val.2 : ℤ) : Type u))
+          (AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent B k.val.1 (k.val.2 : ℤ) : Type u))
         ⟨(i.val.1 + j.val.1, i.val.2 + j.val.2), hodgeBidegreeInt_add i j⟩
-        (reindexHodgeDeg B (Nat.cast_add i.val.2 j.val.2).symm
-          (hodgeCohomologyCup B i.val.1 j.val.1 (i.val.2 : ℤ) (j.val.2 : ℤ) ξ ζ)) := by
+        (AlgebraicGeometry.SheafOfModules.reindexHodgeDeg B (Nat.cast_add i.val.2 j.val.2).symm
+          (AlgebraicGeometry.SheafOfModules.hodgeCohomologyCup B i.val.1 j.val.1 (i.val.2 : ℤ) (j.val.2 : ℤ) ξ ζ)) := by
   simp only [hodgePieceMul, DirectSum.toAddMonoid_of, AddMonoidHom.flip_apply]
   rfl
 
@@ -427,13 +427,13 @@ theorem hodgePieceMul_assoc (n m l : ℤ) (x : hodgePiece B n) (y : hodgePiece B
   rw [hodgePieceMul_of, hodgePieceMul_of, hodgePieceMul_of, hodgePieceMul_of, castHodgePiece_of]
   refine DirectSum.of_eq_of_heq
     (Subtype.ext (Prod.ext (add_assoc _ _ _) (add_assoc _ _ _))) ?_
-  refine (reindexHodgeDeg_heq B _ _).trans (HEq.trans ?_ (reindexHodgeDeg_heq B _ _).symm)
-  refine (hodgeCupProduct_heq B (Nat.cast_add i.val.2 j.val.2) rfl
-    (reindexHodgeDeg_heq B _ _) HEq.rfl).trans (HEq.trans ?_
-      (hodgeCupProduct_heq B rfl (Nat.cast_add j.val.2 k.val.2) HEq.rfl
-        (reindexHodgeDeg_heq B _ _)).symm)
-  exact (reindexHodge_heq B _ _ _).symm.trans
-    (heq_of_eq (hodgeCupProduct_assoc B (hodgeCohomologyCupProduct B) _ _ _ _ _ _ ξ ζ θ))
+  refine (AlgebraicGeometry.SheafOfModules.reindexHodgeDeg_heq B _ _).trans (HEq.trans ?_ (AlgebraicGeometry.SheafOfModules.reindexHodgeDeg_heq B _ _).symm)
+  refine (AlgebraicGeometry.SheafOfModules.hodgeCupProduct_heq B (Nat.cast_add i.val.2 j.val.2) rfl
+    (AlgebraicGeometry.SheafOfModules.reindexHodgeDeg_heq B _ _) HEq.rfl).trans (HEq.trans ?_
+      (AlgebraicGeometry.SheafOfModules.hodgeCupProduct_heq B rfl (Nat.cast_add j.val.2 k.val.2) HEq.rfl
+        (AlgebraicGeometry.SheafOfModules.reindexHodgeDeg_heq B _ _)).symm)
+  exact (AlgebraicGeometry.SheafOfModules.reindexHodge_heq B _ _ _).symm.trans
+    (heq_of_eq (AlgebraicGeometry.SheafOfModules.hodgeCupProduct_assoc B (AlgebraicGeometry.SheafOfModules.hodgeCohomologyCupProduct B) _ _ _ _ _ _ ξ ζ θ))
 
 /-- **The cup product on `H^*_{Hodge}(X/S)` is graded commutative**: `x ∪ y = (-1)^{nm} y ∪ x`
 for `x` of degree `n` and `y` of degree `m`. -/
@@ -457,16 +457,16 @@ theorem hodgePieceMul_comm (n m : ℤ) (x : hodgePiece B n) (y : hodgePiece B m)
     have hj : ((j.val.1 : ℤ) +
         (j.val.2 : ℤ)) = m := by have := j.property; push_cast at this; exact this
     rw [hi, hj]
-  refine (reindexHodgeDeg_heq B _ _).trans ?_
-  rw [hodgeCohomologyCup, hodgeCupProduct_comm B (hodgeCohomologyCupProduct B), hs]
-  refine (zsmul_hodge_heq B (Nat.add_comm _ _) (add_comm _ _) _
-    (reindexHodge_heq B _ _ _)).trans ?_
-  exact zsmul_hodge_heq B rfl (Nat.cast_add _ _).symm _ (reindexHodgeDeg_heq B _ _).symm
+  refine (AlgebraicGeometry.SheafOfModules.reindexHodgeDeg_heq B _ _).trans ?_
+  rw [AlgebraicGeometry.SheafOfModules.hodgeCohomologyCup, AlgebraicGeometry.SheafOfModules.hodgeCupProduct_comm B (AlgebraicGeometry.SheafOfModules.hodgeCohomologyCupProduct B), hs]
+  refine (AlgebraicGeometry.SheafOfModules.zsmul_hodge_heq B (Nat.add_comm _ _) (add_comm _ _) _
+    (AlgebraicGeometry.SheafOfModules.reindexHodge_heq B _ _ _)).trans ?_
+  exact AlgebraicGeometry.SheafOfModules.zsmul_hodge_heq B rfl (Nat.cast_add _ _).symm _ (AlgebraicGeometry.SheafOfModules.reindexHodgeDeg_heq B _ _).symm
 
 /-- The unit `1 ∈ H^0_{Hodge}(X/S)`: the unit class `hodgeOne` in bidegree `(0, 0)`. -/
 def hodgePieceOne : hodgePiece B 0 :=
   DirectSum.of (fun k : HodgeBidegreeInt 0 =>
-    (hodgeCohomologyComponent B k.val.1 (k.val.2 : ℤ) : Type u)) ⟨(0, 0), rfl⟩ (hodgeOne B)
+    (AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent B k.val.1 (k.val.2 : ℤ) : Type u)) ⟨(0, 0), rfl⟩ (hodgeOne B)
 
 /-- `1 ∪ x = x` in `H^*_{Hodge}(X/S)`. -/
 theorem hodgePieceMul_one_left (n : ℤ) (x : hodgePiece B n) :
@@ -477,7 +477,7 @@ theorem hodgePieceMul_one_left (n : ℤ) (x : hodgePiece B n) :
   | of i ξ =>
   rw [hodgePieceOne, hodgePieceMul_of, castHodgePiece_of]
   refine DirectSum.of_eq_of_heq (Subtype.ext (Prod.ext (zero_add _) (zero_add _))) ?_
-  exact (reindexHodgeDeg_heq B _ _).trans (hodgeOne_hodgeCohomologyCup_heq B _ _ ξ)
+  exact (AlgebraicGeometry.SheafOfModules.reindexHodgeDeg_heq B _ _).trans (hodgeOne_hodgeCohomologyCup_heq B _ _ ξ)
 
 /-- `x ∪ 1 = x` in `H^*_{Hodge}(X/S)`. -/
 theorem hodgePieceMul_one_right (n : ℤ) (x : hodgePiece B n) :
@@ -488,7 +488,7 @@ theorem hodgePieceMul_one_right (n : ℤ) (x : hodgePiece B n) :
   | of i ξ =>
   rw [hodgePieceOne, hodgePieceMul_of, castHodgePiece_of]
   refine DirectSum.of_eq_of_heq (Subtype.ext (Prod.ext (add_zero _) (add_zero _))) ?_
-  exact (reindexHodgeDeg_heq B _ _).trans (hodgeCohomologyCup_hodgeOne_heq B _ _ ξ)
+  exact (AlgebraicGeometry.SheafOfModules.reindexHodgeDeg_heq B _ _).trans (hodgeCohomologyCup_hodgeOne_heq B _ _ ξ)
 
 /-- The cup product on `H^*_{Hodge}(X/S)` is linear over the global sections of the base ring sheaf
 in each variable. -/
@@ -623,7 +623,7 @@ variable (A) in
 /-- The global sections of the base ring sheaf, as a commutative ring, mapping identically to the
 ring over which the groups `H^q(X, Ω^p)` are modules. -/
 def globalSectionsRingHom :
-    Stacks.Cohomology.GlobalKunneth.baseRing (baseRingedSpace A) →+*
+    Stacks.Cohomology.GlobalKunneth.baseRing (AlgebraicGeometry.SheafOfModules.baseRingedSpace A) →+*
       (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A).obj.obj (op ⊤) :=
   RingHom.id _
 

@@ -30,6 +30,7 @@ schemes (Stacks 0A9E), by Stacks 0E6E and the equivalence of Stacks 071Q.
 * [Stacks Project, Tag 0A9E](https://stacks.math.columbia.edu/tag/0A9E)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedZariskiModulePullback
 attribute [local instance]
   AlgebraicGeometry.Space.preservesFiniteColimits_representedZariskiModulePullback
@@ -45,15 +46,16 @@ attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.C1764Prereq
+open scoped _root_.AlgebraicGeometry
 
 open Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
   RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
@@ -120,7 +122,7 @@ morphism `g : T' ⟶ T` of the big fppf site between quasi-compact quasi-separat
 of algebraic spaces is the pullback along `ε : X ⟶ X_0` of the `i`-th cohomology sheaf of the
 twisted inverse image `a_0(𝒪_{Y_0})` of the morphism of schemes. -/
 def homologyRightAdjointStructureSheafIso
-    (hZ : B.Contains (⊤_ Scheme.{u})) {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
     (hXqc : IsQuasiCompactSpace B S hS (yoneda.obj T'))
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ (yoneda.obj T'))
     (hYqc : IsQuasiCompactSpace B S hS (yoneda.obj T))
@@ -170,3 +172,4 @@ def homologyRightAdjointStructureSheafIso
 end AlgebraicGeometry.C1764Prereq
 
 end
+end Stacks

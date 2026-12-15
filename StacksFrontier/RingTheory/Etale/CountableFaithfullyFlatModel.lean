@@ -33,6 +33,7 @@ Let `C → A` be a surjective ring map with nil kernel and let `B` be an étale,
 * [Stacks Project, Tag 07SQ](https://stacks.math.columbia.edu/tag/07SQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -40,6 +41,7 @@ universe u
 open TensorProduct CategoryTheory
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **An étale algebra lifts along a surjection with nil kernel.** Let `C → A` be surjective with
 kernel contained in the nilradical, and let `B` be étale over `A`. Then there is an étale
@@ -74,7 +76,7 @@ theorem Etale.exists_model_of_surjective_of_ker_le_nilradical
       exact mem_nilradical.mpr ((mem_nilradical.mp (hnil hx)).map MvPolynomial.C)
     exact mem_nilradical.mp (hle hmem)
   have hjac : IsUnit P₀.jacobian := by
-    rw [PreSubmersivePresentation.jacobian_eq_jacobiMatrix_det]
+    rw [Algebra.PreSubmersivePresentation.jacobian_eq_jacobiMatrix_det]
     have hmk : (Ideal.Quotient.mk _ : MvPolynomial ι C →+* B')
         (Q.jacobianOfHasCoeffs C * Q.invJacobianOfHasCoeffs C) =
         1 - Ideal.Quotient.mk _ d := by
@@ -94,11 +96,11 @@ theorem Etale.exists_model_of_surjective_of_ker_le_nilradical
         Ideal.Quotient.mkₐ C _ := MvPolynomial.algHom_ext fun i => by
       rw [MvPolynomial.aeval_X]
       rfl
-    rw [Generators.algebraMap_apply, hval, Ideal.Quotient.mkₐ_eq_mk,
+    rw [Algebra.Generators.algebraMap_apply, hval, Ideal.Quotient.mkₐ_eq_mk,
       Algebra.SubmersivePresentation.jacobianOfHasCoeffs]
-  let P₁ : SubmersivePresentation C (Q.ModelOfHasCoeffs C) ι σ :=
+  let P₁ : Algebra.SubmersivePresentation C (Q.ModelOfHasCoeffs C) ι σ :=
     { P₀ with jacobian_isUnit := hjac }
-  have : IsStandardSmoothOfRelativeDimension 0 C (Q.ModelOfHasCoeffs C) :=
+  have : Algebra.IsStandardSmoothOfRelativeDimension 0 C (Q.ModelOfHasCoeffs C) :=
     P₁.isStandardSmoothOfRelativeDimension (by
       rw [← hQ]
       rfl)
@@ -107,7 +109,7 @@ theorem Etale.exists_model_of_surjective_of_ker_le_nilradical
     ⟨Q.tensorModelOfHasCoeffsEquiv C⟩⟩
 
 /-- A finitely generated `ℤ`-subalgebra is countable. -/
-theorem _root_.Subalgebra.countable_of_fg {C : Type u} [CommRing C] {P : Subalgebra ℤ C}
+theorem _root_.Stacks.Subalgebra.countable_of_fg {C : Type u} [CommRing C] {P : Subalgebra ℤ C}
     (hP : P.FG) : Countable P := by
   obtain ⟨t, rfl⟩ := hP
   have : Countable (MvPolynomial (↥(t : Set C)) ℤ) := Cardinal.mk_le_aleph0_iff.mp
@@ -226,10 +228,10 @@ theorem exists_countable_etale_faithfullyFlat_model
   have : IsScalarTower C A B := IsScalarTower.of_algebraMap_eq fun _ => rfl
   obtain ⟨B', _, _, hB', ⟨e⟩⟩ :=
     Etale.exists_model_of_surjective_of_ker_le_nilradical (B := B) hα hnil
-  have : IsStandardSmoothOfRelativeDimension 0 C B' :=
+  have : Algebra.IsStandardSmoothOfRelativeDimension 0 C B' :=
     Algebra.Etale.iff_isStandardSmoothOfRelativeDimension_zero.mp hB'
   obtain ⟨C₀, B₀, _, _, hfg, hB₀, ⟨e₀⟩⟩ :=
-    IsStandardSmoothOfRelativeDimension.exists_subalgebra_fg (R := ℤ) (A := C) (B := B') 0
+    Algebra.IsStandardSmoothOfRelativeDimension.exists_subalgebra_fg (R := ℤ) (A := C) (B := B') 0
   have : Algebra.Etale C₀ B₀ :=
     Algebra.Etale.iff_isStandardSmoothOfRelativeDimension_zero.mpr hB₀
   let G₀ := finsetStage C₀ ∅
@@ -293,3 +295,4 @@ theorem exists_countable_etale_faithfullyFlat_model
 end Algebra
 
 end
+end Stacks

@@ -37,15 +37,16 @@ spaces, étale and surjective is rig-surjective.
   rig-surjective.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open Cardinal
+open _root_.Cardinal
 
 universe u
 
 section Main
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -65,7 +66,7 @@ theorem isRigSurjective_of_isRepresentableEtale_of_isSurjective'
   intro R _ _ _ _ _ _ hRadic hRcomplete hRweak D p hp
   have hsq : IsPullback (pullback.fst p f) (pullback.snd p f) p f := IsPullback.of_hasPullback p f
   have hRcard : #R < B.cutoff := mk_lt_cutoff_of_quotientSystem hRadic hRcomplete D
-  have hZ : IsFormalAlgebraicSpace B S hS (pullback p f) :=
+  have hZ : IsFormalAlgebraicSpace B S hS (Limits.pullback p f) :=
     isFormalAlgebraicSpace_pullback_chart_of_isFormalAlgebraicSpace B S hS p f hY.1
       (isAffineFormalAlgebraicSpace_formalSpectrum hRweak D
         (hasLargeSite_of_mk_lt_cutoff D hRcard)) hX.1
@@ -131,3 +132,4 @@ end AlgebraicGeometry.FormalSpace
 end Main
 
 end
+end Stacks

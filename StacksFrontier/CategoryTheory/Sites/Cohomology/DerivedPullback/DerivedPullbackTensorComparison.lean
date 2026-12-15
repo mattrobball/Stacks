@@ -161,7 +161,7 @@ section Localization
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (Y : RingedSite.{u, u, u})
+variable (Y : AlgebraicGeometry.RingedSite.{u, u, u})
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
@@ -184,18 +184,18 @@ complex receives a quasi-isomorphism from such a complex, by Stacks 06YS, so the
 the class into the homotopy category is a localized equivalence. -/
 theorem flatKFlatModelsQ_isLocalization :
     (flatKFlatModelsQ Y).IsLocalization (flatKFlatModelsW Y) := by
-  have hres : (LeftDerivedByResolutions.inclusionLocalizerMorphism
+  have hres : (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism
       (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
         (ComplexShape.up ℤ))
       (IsKFlat (Y := Y))).HasLeftResolutions := fun M => by
     obtain ⟨K, hK, s, hs⟩ := hasResolutions_isKFlat (Y := Y) M
     exact ⟨{ X₁ := ⟨K, hK⟩, w := s, hw := hs }⟩
-  have := LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism
+  have := CategoryTheory.LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (ComplexShape.up ℤ))
     (IsKFlat (Y := Y))
   exact LocalizerMorphism.IsLocalizedEquivalence.isLocalization
-    (LeftDerivedByResolutions.inclusionLocalizerMorphism _ (IsKFlat (Y := Y)))
+    (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism _ (IsKFlat (Y := Y)))
     DerivedCategory.Qh
 
 /-- Pairs of K-flat complexes with flat terms, as a localization of pairs of objects of
@@ -255,7 +255,7 @@ section Models
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -272,11 +272,11 @@ variable {X Y : RingedSite.{u, u, u}}
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O)
       (ComplexShape.up ℤ)]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
 
 /-- **Stacks 0G7E with every input discharged**: the degreewise pullback of a K-flat complex of
 `O'`-modules with flat terms is a K-flat complex of `O`-modules. -/
-theorem kFlat_pullbackComplex' (hmos : f.u.IsMorphismOfSites Y.J X.J)
+theorem kFlat_pullbackComplex' (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hK : CochainComplex.KFlatBifunctor.KFlat
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) K)
@@ -284,13 +284,13 @@ theorem kFlat_pullbackComplex' (hmos : f.u.IsMorphismOfSites Y.J X.J)
     CochainComplex.KFlatBifunctor.KFlat
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O)
       ((pullbackComplex f).obj K) :=
-  kFlat_pullbackComplex f hmos (RingedToposSiteHom.pullbackPreservesIsFlat f)
-    (RingedToposSiteHom.pullbackPreservesShortExact f) (cyclesIsFlat Y) K hK hflat
+  kFlat_pullbackComplex f hmos (AlgebraicGeometry.RingedToposSiteHom.pullbackPreservesIsFlat f)
+    (AlgebraicGeometry.RingedToposSiteHom.pullbackPreservesShortExact f) (cyclesIsFlat Y) K hK hflat
 
 variable [(pullbackOnHomotopy f).HasLeftDerivedFunctor
   (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
     (ComplexShape.up ℤ))]
-  (hmos : f.u.IsMorphismOfSites Y.J X.J)
+  (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
 
 /-- **Steps 1 and 2 of the chain**: for K-flat `K` and `L` with flat terms, `Lf^*(K ⊗^L L)` is
 the image in `D(O)` of the degreewise pullback of the total tensor complex. -/

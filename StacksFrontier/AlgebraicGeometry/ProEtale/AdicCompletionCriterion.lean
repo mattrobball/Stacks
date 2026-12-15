@@ -56,9 +56,10 @@ contractible objects, which is where it is used.
 * [Stacks Project, Tag 09BY](https://stacks.math.columbia.edu/tag/09BY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.RingedSite Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry AlgebraicGeometry.RingedSite Opposite
 open scoped IsMulCommutative
 
 attribute [local instance] HasDerivedCategory.standard
@@ -935,7 +936,7 @@ private lemma idealPowerProduct_obj_eq_pow_smul_top_of_surjective_sections
 
 private lemma sheafSubmodule_eq_bot_iff_hasEnoughObjects
     (X : RingedSite.{u, v, max u v})
-    (B : ObjectProperty X.C) (hX : X.J.HasEnoughObjects B)
+    (B : ObjectProperty X.C) (hX : (CategoryTheory.GrothendieckTopology.HasEnoughObjects X.J B))
     {F : SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)} (N : F.Submodule) :
     N = ⊥ ↔ ∀ U : X.C, B U →
       N.toSubmodule.obj (op U) = ⊥ := by
@@ -1219,14 +1220,14 @@ private theorem isDerivedComplete_sheaf_single_iff_sections
     [Small.{v} X.C] [HasSheafify X.J (Type v)]
     [HasSheafify X.J AddCommGrpCat.{max u v}]
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
-    (hX : X.J.HasEnoughWeaklyContractibleObjects)
+    (hX : (CategoryTheory.GrothendieckTopology.HasEnoughWeaklyContractibleObjects X.J))
     (I : SheafOfModules.Submodule
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (F : SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     AlgebraicGeometry.RingedSite.IsDerivedComplete X I
       ((DerivedCategory.singleFunctor
         (SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) 0).obj F) ↔
-      ∀ U : X.C, X.J.IsWeaklyContractible U →
+      ∀ U : X.C, (CategoryTheory.GrothendieckTopology.IsWeaklyContractible X.J U) →
         let R := (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj (op U)
         letI : IsMulCommutative R := by
           change IsMulCommutative (X.O.obj.obj (op U))
@@ -1241,7 +1242,7 @@ private theorem isDerivedComplete_sheaf_single_iff_sections
         IsDerivedCompleteModule J (G.obj F) :=
   isDerivedComplete_sheaf_single_iff_sections_of_slicedObjectsSituation X
     (Stacks.WeaklyContractible.SlicedObjectsSituation.of
-      ⟨fun U => X.J.IsWeaklyContractible U, fun {_} hU => hU, hX⟩
+      ⟨fun U => (CategoryTheory.GrothendieckTopology.IsWeaklyContractible X.J U), fun {_} hU => hU, hX⟩
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) I F
 
 private theorem evaluation_jointly_reflects_iso
@@ -1249,15 +1250,15 @@ private theorem evaluation_jointly_reflects_iso
     [HasSheafify X.J (Type v)]
     [HasSheafify X.J AddCommGrpCat.{max u v}]
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
-    (hX : X.J.HasEnoughWeaklyContractibleObjects)
+    (hX : (CategoryTheory.GrothendieckTopology.HasEnoughWeaklyContractibleObjects X.J))
     {F G : SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)} (f : F ⟶ G)
-    (hf : ∀ U : X.C, X.J.IsWeaklyContractible U →
+    (hf : ∀ U : X.C, (CategoryTheory.GrothendieckTopology.IsWeaklyContractible X.J U) →
       Function.Bijective
         ((SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (op U)).map f)) :
     IsIso f :=
   evaluation_jointly_reflects_iso_of_weaklyContractibleObjectsSituation X
     (Stacks.WeaklyContractible.SlicedObjectsSituation.of
-      ⟨fun U => X.J.IsWeaklyContractible U, fun {_} hU => hU, hX⟩
+      ⟨fun U => (CategoryTheory.GrothendieckTopology.IsWeaklyContractible X.J U), fun {_} hU => hU, hX⟩
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).toWeaklyContractibleObjectsSituation f hf
 
 private theorem evaluation_jointly_reflects_limit
@@ -1265,20 +1266,20 @@ private theorem evaluation_jointly_reflects_limit
     [HasSheafify X.J (Type v)]
     [HasSheafify X.J AddCommGrpCat.{max u v}]
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
-    (hX : X.J.HasEnoughWeaklyContractibleObjects)
+    (hX : (CategoryTheory.GrothendieckTopology.HasEnoughWeaklyContractibleObjects X.J))
     (D : ℕᵒᵖ ⥤ SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (c : Cone D) :
-    Nonempty (IsLimit c) ↔ ∀ U : X.C, X.J.IsWeaklyContractible U →
+    Nonempty (IsLimit c) ↔ ∀ U : X.C, (CategoryTheory.GrothendieckTopology.IsWeaklyContractible X.J U) →
       Nonempty (IsLimit ((SheafOfModules.evaluation
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (op U)).mapCone c)) :=
   evaluation_jointly_reflects_limit_of_weaklyContractibleObjectsSituation X
     (Stacks.WeaklyContractible.SlicedObjectsSituation.of
-      ⟨fun U => X.J.IsWeaklyContractible U, fun {_} hU => hU, hX⟩
+      ⟨fun U => (CategoryTheory.GrothendieckTopology.IsWeaklyContractible X.J U), fun {_} hU => hU, hX⟩
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).toWeaklyContractibleObjectsSituation D c
 
 private lemma exists_sections_refinement
     {C : Type u} [Category.{v} C] [Small.{v} C]
     (J : GrothendieckTopology C) [HasSheafify J (Type v)]
-    (U : C) (hU : J.IsWeaklyContractible U)
+    (U : C) (hU : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible J U))
     {ι : Type v} (V : ι → C) (f : ∀ i, V i ⟶ U)
     (hcov : Sieve.ofArrows V f ∈ J U)
     {κ : Type*} (F : κ → Sheaf J (Type (max u v)))
@@ -1312,7 +1313,7 @@ private lemma idealPowerProduct_obj_of_weaklyContractible
     (I : SheafOfModules.Submodule
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (F : SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (U : X.C) (hU : X.J.IsWeaklyContractible U)
+    (U : X.C) (hU : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible X.J U))
     (hI : (I.toSubmodule.obj (op U)).FG) (n : ℕ) :
     (idealPowerProduct X I F n).toSubmodule.obj (op U) =
       (idealPowerActionPresheaf X I F n).obj (op U) :=
@@ -1327,7 +1328,7 @@ private lemma idealPowerProduct_obj_eq_pow_smul_top
     (I : SheafOfModules.Submodule
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (F : SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (U : X.C) (hU : X.J.IsWeaklyContractible U)
+    (U : X.C) (hU : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible X.J U))
     (hI : (I.toSubmodule.obj (op U)).FG) (n : ℕ) :
     letI : IsMulCommutative ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj (op U)) := by
       change IsMulCommutative (X.O.obj.obj (op U))
@@ -1344,19 +1345,19 @@ private lemma idealPowerProduct_obj_eq_pow_smul_top
 private lemma sheafSubmodule_eq_bot_iff_weaklyContractible
     (X : RingedSite.{u, v, max u v}) [Small.{v} X.C]
     [HasSheafify X.J (Type v)]
-    (hX : X.J.HasEnoughWeaklyContractibleObjects)
+    (hX : (CategoryTheory.GrothendieckTopology.HasEnoughWeaklyContractibleObjects X.J))
     {F : SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)} (N : F.Submodule) :
-    N = ⊥ ↔ ∀ U : X.C, X.J.IsWeaklyContractible U →
+    N = ⊥ ↔ ∀ U : X.C, (CategoryTheory.GrothendieckTopology.IsWeaklyContractible X.J U) →
       N.toSubmodule.obj (op U) = ⊥ :=
-  sheafSubmodule_eq_bot_iff_hasEnoughObjects X (fun U => X.J.IsWeaklyContractible U) hX N
+  sheafSubmodule_eq_bot_iff_hasEnoughObjects X (fun U => (CategoryTheory.GrothendieckTopology.IsWeaklyContractible X.J U)) hX N
 
 private lemma evaluation_cokernel_submodule
     (X : RingedSite.{u, v, max u v}) [Small.{v} X.C]
     [HasSheafify X.J (Type v)]
     [HasSheafify X.J AddCommGrpCat.{max u v}]
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
-    (hX : X.J.HasEnoughWeaklyContractibleObjects)
-    (U : X.C) (hU : X.J.IsWeaklyContractible U)
+    (hX : (CategoryTheory.GrothendieckTopology.HasEnoughWeaklyContractibleObjects X.J))
+    (U : X.C) (hU : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible X.J U))
     (F : SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (N : F.Submodule) :
     let G := SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (op U)
     ∃ e : ModuleCat.of ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj (op U))
@@ -1365,7 +1366,7 @@ private lemma evaluation_cokernel_submodule
         G.map (cokernel.π N.ι) :=
   evaluation_cokernel_submodule_of_weaklyContractibleObjectsSituation X
     (Stacks.WeaklyContractible.SlicedObjectsSituation.of
-      ⟨fun U => X.J.IsWeaklyContractible U, fun {_} hU => hU, hX⟩
+      ⟨fun U => (CategoryTheory.GrothendieckTopology.IsWeaklyContractible X.J U), fun {_} hU => hU, hX⟩
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).toWeaklyContractibleObjectsSituation U hU F N
 
 private lemma evaluation_adicQuotientCone_isLimit_iff
@@ -1373,11 +1374,11 @@ private lemma evaluation_adicQuotientCone_isLimit_iff
     [HasSheafify X.J (Type v)]
     [HasSheafify X.J AddCommGrpCat.{max u v}]
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
-    (hX : X.J.HasEnoughWeaklyContractibleObjects)
+    (hX : (CategoryTheory.GrothendieckTopology.HasEnoughWeaklyContractibleObjects X.J))
     (I : SheafOfModules.Submodule
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (F : SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (U : X.C) (hU : X.J.IsWeaklyContractible U)
+    (U : X.C) (hU : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible X.J U))
     (hpow : ∀ n, (idealPowerProduct X I F n).toSubmodule.obj (op U) =
       (idealPowerActionPresheaf X I F n).obj (op U)) :
     let R := (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj (op U)
@@ -1389,7 +1390,7 @@ private lemma evaluation_adicQuotientCone_isLimit_iff
       (Cone.mk F (adicQuotientSystem X I F).quotientMap))) ↔ IsAdicComplete J (G.obj F) :=
   evaluation_adicQuotientCone_isLimit_iff_of_weaklyContractibleObjectsSituation X
     (Stacks.WeaklyContractible.SlicedObjectsSituation.of
-      ⟨fun U => X.J.IsWeaklyContractible U, fun {_} hU => hU, hX⟩
+      ⟨fun U => (CategoryTheory.GrothendieckTopology.IsWeaklyContractible X.J U), fun {_} hU => hU, hX⟩
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).toWeaklyContractibleObjectsSituation
     I F U hU hpow
 
@@ -1400,10 +1401,10 @@ theorem isLimit_adicQuotientSystem_iff
     [Small.{v} X.C] [HasSheafify X.J (Type v)]
     [HasSheafify X.J AddCommGrpCat.{max u v}]
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
-    (hX : X.J.HasEnoughWeaklyContractibleObjects)
+    (hX : (CategoryTheory.GrothendieckTopology.HasEnoughWeaklyContractibleObjects X.J))
     (I : SheafOfModules.Submodule
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (hI : ∀ U : X.C, X.J.IsWeaklyContractible U →
+    (hI : ∀ U : X.C, (CategoryTheory.GrothendieckTopology.IsWeaklyContractible X.J U) →
       (I.toSubmodule.obj (op U)).FG)
     (F : SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     Nonempty (IsLimit (Cone.mk F (adicQuotientSystem X I F).quotientMap)) ↔
@@ -1413,7 +1414,7 @@ theorem isLimit_adicQuotientSystem_iff
         (⨅ n : ℕ, idealPowerProduct X I F n) = ⊥ :=
   isLimit_adicQuotientSystem_iff_of_slicedObjectsSituation X
     (Stacks.WeaklyContractible.SlicedObjectsSituation.of
-      ⟨fun U => X.J.IsWeaklyContractible U, fun {_} hU => hU, hX⟩
+      ⟨fun U => (CategoryTheory.GrothendieckTopology.IsWeaklyContractible X.J U), fun {_} hU => hU, hX⟩
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) I hI F
 
 /-- **Stacks 09BY.** A sheaf of modules on a ringed site with enough weakly contractible
@@ -1426,10 +1427,10 @@ theorem isZero_of_isDerivedComplete_of_idealProduct_eq_top
     [HasSheafify X.J (Type v)]
     [HasSheafify X.J AddCommGrpCat.{max u v}]
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
-    (hX : X.J.HasEnoughWeaklyContractibleObjects)
+    (hX : (CategoryTheory.GrothendieckTopology.HasEnoughWeaklyContractibleObjects X.J))
     (I : SheafOfModules.Submodule
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (hI : ∀ U : X.C, X.J.IsWeaklyContractible U →
+    (hI : ∀ U : X.C, (CategoryTheory.GrothendieckTopology.IsWeaklyContractible X.J U) →
       (I.toSubmodule.obj (op U)).FG)
     (F : SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (hF : AlgebraicGeometry.RingedSite.IsDerivedComplete X I
@@ -1439,7 +1440,7 @@ theorem isZero_of_isDerivedComplete_of_idealProduct_eq_top
     IsZero F :=
   isZero_of_isDerivedComplete_of_idealProduct_eq_top_of_slicedObjectsSituation X
     (Stacks.WeaklyContractible.SlicedObjectsSituation.of
-      ⟨fun U => X.J.IsWeaklyContractible U, fun {_} hU => hU, hX⟩
+      ⟨fun U => (CategoryTheory.GrothendieckTopology.IsWeaklyContractible X.J U), fun {_} hU => hU, hX⟩
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) I hI F hF hIF
 
 /-! ### Sections over the testing objects -/
@@ -1497,3 +1498,4 @@ alias exists_evaluation_cokernel_iso_of_weaklyContractibleObjectsSituation :=
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

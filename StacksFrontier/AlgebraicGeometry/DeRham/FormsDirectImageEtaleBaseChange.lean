@@ -58,12 +58,12 @@ namespace AlgebraicGeometry.Scheme.Hom
 /-- The canonical map on relative differential forms along a morphism which is equal to another
 one is the canonical map of the other, read through the identification of the two inverse image
 functors. -/
-theorem relativeDifferentialFormsMap_congr {X' X S' S : Scheme.{u}} {f f' : X' ⟶ X} (h : f = f')
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap_congr {X' X S' S : Scheme.{u}} {f f' : X' ⟶ X} (h : f = f')
     (p : X ⟶ S) (p' : X' ⟶ S') (g : S' ⟶ S) (hcomm : f ≫ p = p' ≫ g)
     (hcomm' : f' ≫ p = p' ≫ g) (n : ℤ) :
-    relativeDifferentialFormsMap f p p' g hcomm n =
-      (Scheme.Modules.pullbackCongr h).hom.app (relativeDifferentialForms p n) ≫
-        relativeDifferentialFormsMap f' p p' g hcomm' n := by
+    Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap f p p' g hcomm n =
+      (Scheme.Modules.pullbackCongr h).hom.app (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms p n) ≫
+        Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap f' p p' g hcomm' n := by
   subst h
   simp [Scheme.Modules.pullbackCongr]
 
@@ -73,23 +73,23 @@ variable {X Y X₁ Y₁ S S₁ : Scheme.{u}} {g : Y ⟶ X} {g₁ : Y₁ ⟶ X₁
 identification `g₁^*ε^* ≅ ε'^*g^*` followed by the canonical maps for `g` and then `ε'` is the
 canonical map for `ε` followed by the one for `g₁`. Both are the canonical map of the diagonal of
 the square. -/
-theorem pullbackSquareIso_hom_app_comp_relativeDifferentialFormsMap (H : ε' ≫ g = g₁ ≫ ε)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.pullbackSquareIso_hom_app_comp_relativeDifferentialFormsMap (H : ε' ≫ g = g₁ ≫ ε)
     (π : X ⟶ S) (π₁ : X₁ ⟶ S₁) (e : S₁ ⟶ S) (he : ε ≫ π = π₁ ≫ e) (d : ℤ) :
-    (Stacks.Modules.pullbackSquareIso g g₁ ε ε' H).hom.app (relativeDifferentialForms π d) ≫
+    (Stacks.Modules.pullbackSquareIso g g₁ ε ε' H).hom.app (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π d) ≫
         (Scheme.Modules.pullback ε').map
-          (relativeDifferentialFormsMap g π (g ≫ π) (𝟙 S) (by simp) d) ≫
-        relativeDifferentialFormsMap ε' (g ≫ π) (g₁ ≫ π₁) e
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap g π (g ≫ π) (𝟙 S) (by simp) d) ≫
+        Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap ε' (g ≫ π) (g₁ ≫ π₁) e
           (by rw [← Category.assoc, H, Category.assoc, he, Category.assoc]) d =
-      (Scheme.Modules.pullback g₁).map (relativeDifferentialFormsMap ε π π₁ e he d) ≫
-        relativeDifferentialFormsMap g₁ π₁ (g₁ ≫ π₁) (𝟙 S₁) (by simp) d := by
-  have h₁ := relativeDifferentialFormsMap_comp g ε' π (g ≫ π) (g₁ ≫ π₁) (𝟙 S) e e
+      (Scheme.Modules.pullback g₁).map (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap ε π π₁ e he d) ≫
+        Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap g₁ π₁ (g₁ ≫ π₁) (𝟙 S₁) (by simp) d := by
+  have h₁ := Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap_comp g ε' π (g ≫ π) (g₁ ≫ π₁) (𝟙 S) e e
     (by simp) (by rw [← Category.assoc, H, Category.assoc, he, Category.assoc])
     (by rw [H, Category.assoc, he, Category.assoc]) d
-  have h₂ := relativeDifferentialFormsMap_comp ε g₁ π π₁ (g₁ ≫ π₁) e (𝟙 S₁) e
+  have h₂ := Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap_comp ε g₁ π π₁ (g₁ ≫ π₁) e (𝟙 S₁) e
     he (by simp) (by rw [Category.assoc, he, Category.assoc]) d
-  have h₃ := relativeDifferentialFormsMap_congr H.symm π (g₁ ≫ π₁) e
+  have h₃ := Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap_congr H.symm π (g₁ ≫ π₁) e
     (by rw [Category.assoc, he, Category.assoc]) (by rw [H, Category.assoc, he, Category.assoc]) d
-  rw [← cancel_epi ((Scheme.Modules.pullbackComp g₁ ε).inv.app (relativeDifferentialForms π d)),
+  rw [← cancel_epi ((Scheme.Modules.pullbackComp g₁ ε).inv.app (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π d)),
     ← h₂, h₃, h₁]
   simp [Stacks.Modules.pullbackSquareIso, Scheme.Modules.pullbackCongr]
 
@@ -98,26 +98,26 @@ morphisms `ε^*Ω^d_{X/S} ⟶ g₁_*Ω^d_{Y₁/S₁}`, for a commutative square 
 commutative square `ε ≫ π = π₁ ≫ e` of structure morphisms: the inverse image along `ε` of the
 comparison map for `g`, followed by the degree-zero base change map and by `g₁_*` of the
 canonical map of `ε'`, is the canonical map of `ε` followed by the comparison map for `g₁`. -/
-theorem pullback_map_formsDirectImageComparison_comp (H : ε' ≫ g = g₁ ≫ ε) (π : X ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.pullback_map_formsDirectImageComparison_comp (H : ε' ≫ g = g₁ ≫ ε) (π : X ⟶ S)
     (π₁ : X₁ ⟶ S₁) (e : S₁ ⟶ S) (he : ε ≫ π = π₁ ≫ e) (d : ℤ) :
-    (Scheme.Modules.pullback ε).map (formsDirectImageComparison g π d) ≫
+    (Scheme.Modules.pullback ε).map (Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison g π d) ≫
         (Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans H).app
-          (relativeDifferentialForms (g ≫ π) d) ≫
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (g ≫ π) d) ≫
         (Scheme.Modules.pushforward g₁).map
-          (relativeDifferentialFormsMap ε' (g ≫ π) (g₁ ≫ π₁) e
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap ε' (g ≫ π) (g₁ ≫ π₁) e
             (by rw [← Category.assoc, H, Category.assoc, he, Category.assoc]) d) =
-      relativeDifferentialFormsMap ε π π₁ e he d ≫ formsDirectImageComparison g₁ π₁ d := by
+      Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap ε π π₁ e he d ≫ Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison g₁ π₁ d := by
   have hnat := (Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans H).naturality
-    (relativeDifferentialFormsMap g π (g ≫ π) (𝟙 S) (by simp) d)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap g π (g ≫ π) (𝟙 S) (by simp) d)
   have hunit := Stacks.Modules.map_unit_comp_baseChangeNatTrans_app H
-    (relativeDifferentialForms π d)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π d)
   have hunit₁ := (Scheme.Modules.pullbackPushforwardAdjunction g₁).unit.naturality
-    (relativeDifferentialFormsMap ε π π₁ e he d)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap ε π π₁ e he d)
   simp only [Functor.comp_map, Functor.id_map] at hnat hunit₁
-  simp only [formsDirectImageComparison, Functor.map_comp, Category.assoc]
+  simp only [Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison, Functor.map_comp, Category.assoc]
   rw [reassoc_of% hnat, reassoc_of% hunit, reassoc_of% hunit₁, ← Functor.map_comp,
     ← Functor.map_comp, ← Functor.map_comp,
-    pullbackSquareIso_hom_app_comp_relativeDifferentialFormsMap H π π₁ e he d]
+    Stacks.AlgebraicGeometry.Scheme.Hom.pullbackSquareIso_hom_app_comp_relativeDifferentialFormsMap H π π₁ e he d]
 
 variable (H : IsPullback ε' g₁ g ε) [Etale ε] [QuasiCompact g] [QuasiSeparated g] (π : X ⟶ S)
   (π₁ : X₁ ⟶ S₁) (e : S₁ ⟶ S) [Etale e] (he : ε ≫ π = π₁ ≫ e) (d : ℕ)
@@ -127,17 +127,17 @@ vertical sides** in a cartesian square with `ε` étale and `g` quasi-compact an
 over an étale `e`: the canonical map of `ε` by [Stacks, Tag 0FLV], the base change map by flat
 base change in degree zero, and `g₁_*` of the canonical map of `ε'` by [Stacks, Tag 0FLV] again,
 `ε'` being étale as a base change of `ε`. -/
-theorem isIso_baseChange_comp_pushforward_map_relativeDifferentialFormsMap :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isIso_baseChange_comp_pushforward_map_relativeDifferentialFormsMap :
     IsIso ((Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans H.w).app
-          (relativeDifferentialForms (g ≫ π) (d : ℤ)) ≫
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (g ≫ π) (d : ℤ)) ≫
         (Scheme.Modules.pushforward g₁).map
-          (relativeDifferentialFormsMap ε' (g ≫ π) (g₁ ≫ π₁) e
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap ε' (g ≫ π) (g₁ ≫ π₁) e
             (by rw [← Category.assoc, H.w, Category.assoc, he, Category.assoc]) (d : ℤ))) := by
   have : Etale ε' := MorphismProperty.of_isPullback H.flip inferInstance
-  have := isQuasicoherent_relativeDifferentialForms (g ≫ π) d
+  have := Stacks.AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms (g ≫ π) d
   have := Stacks.AlgebraicGeometry.FlatBaseChangeCohomology.isIso_baseChangeNatTrans_of_flat H
-    (relativeDifferentialForms (g ≫ π) (d : ℤ))
-  have := isIso_relativeDifferentialFormsMap_of_etale ε' (g ≫ π) (g₁ ≫ π₁) e
+    (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (g ≫ π) (d : ℤ))
+  have := Stacks.AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialFormsMap_of_etale ε' (g ≫ π) (g₁ ≫ π₁) e
     (by rw [← Category.assoc, H.w, Category.assoc, he, Category.assoc]) (d : ℤ)
   infer_instance
 
@@ -146,34 +146,34 @@ include H e he in
 change**: in a cartesian square with `ε` étale and `g` quasi-compact and quasi-separated, over an
 étale morphism of bases `e`, if `Ω^d_{X/S} ⟶ g_*Ω^d_{Y/S}` is an isomorphism then so is
 `Ω^d_{X₁/S₁} ⟶ g₁_*Ω^d_{Y₁/S₁}`. -/
-theorem isIso_formsDirectImageComparison_of_isPullback
-    [IsIso (formsDirectImageComparison g π (d : ℤ))] :
-    IsIso (formsDirectImageComparison g₁ π₁ (d : ℤ)) := by
-  have hα := isIso_relativeDifferentialFormsMap_of_etale ε π π₁ e he (d : ℤ)
-  have hβ := isIso_baseChange_comp_pushforward_map_relativeDifferentialFormsMap H π π₁ e he d
-  have hsq := pullback_map_formsDirectImageComparison_comp H.w π π₁ e he (d : ℤ)
-  have : IsIso (relativeDifferentialFormsMap ε π π₁ e he (d : ℤ) ≫
-      formsDirectImageComparison g₁ π₁ (d : ℤ)) := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isIso_formsDirectImageComparison_of_isPullback
+    [IsIso (Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison g π (d : ℤ))] :
+    IsIso (Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison g₁ π₁ (d : ℤ)) := by
+  have hα := Stacks.AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialFormsMap_of_etale ε π π₁ e he (d : ℤ)
+  have hβ := Stacks.AlgebraicGeometry.Scheme.Hom.isIso_baseChange_comp_pushforward_map_relativeDifferentialFormsMap H π π₁ e he d
+  have hsq := Stacks.AlgebraicGeometry.Scheme.Hom.pullback_map_formsDirectImageComparison_comp H.w π π₁ e he (d : ℤ)
+  have : IsIso (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap ε π π₁ e he (d : ℤ) ≫
+      Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison g₁ π₁ (d : ℤ)) := by
     rw [← hsq]
     infer_instance
-  exact IsIso.of_isIso_comp_left (relativeDifferentialFormsMap ε π π₁ e he (d : ℤ)) _
+  exact IsIso.of_isIso_comp_left (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap ε π π₁ e he (d : ℤ)) _
 
 include H e he in
 /-- **The comparison map on direct images of forms is detected after an étale base change**: in a
 cartesian square with `ε` étale and `g` quasi-compact and quasi-separated, over an étale morphism
 of bases `e`, if `Ω^d_{X₁/S₁} ⟶ g₁_*Ω^d_{Y₁/S₁}` is an isomorphism then so is the inverse image
 along `ε` of `Ω^d_{X/S} ⟶ g_*Ω^d_{Y/S}`. -/
-theorem isIso_pullback_map_formsDirectImageComparison_of_isPullback
-    [IsIso (formsDirectImageComparison g₁ π₁ (d : ℤ))] :
-    IsIso ((Scheme.Modules.pullback ε).map (formsDirectImageComparison g π (d : ℤ))) := by
-  have hα := isIso_relativeDifferentialFormsMap_of_etale ε π π₁ e he (d : ℤ)
-  have hβ := isIso_baseChange_comp_pushforward_map_relativeDifferentialFormsMap H π π₁ e he d
-  have hsq := pullback_map_formsDirectImageComparison_comp H.w π π₁ e he (d : ℤ)
-  have : IsIso ((Scheme.Modules.pullback ε).map (formsDirectImageComparison g π (d : ℤ)) ≫
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isIso_pullback_map_formsDirectImageComparison_of_isPullback
+    [IsIso (Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison g₁ π₁ (d : ℤ))] :
+    IsIso ((Scheme.Modules.pullback ε).map (Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison g π (d : ℤ))) := by
+  have hα := Stacks.AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialFormsMap_of_etale ε π π₁ e he (d : ℤ)
+  have hβ := Stacks.AlgebraicGeometry.Scheme.Hom.isIso_baseChange_comp_pushforward_map_relativeDifferentialFormsMap H π π₁ e he d
+  have hsq := Stacks.AlgebraicGeometry.Scheme.Hom.pullback_map_formsDirectImageComparison_comp H.w π π₁ e he (d : ℤ)
+  have : IsIso ((Scheme.Modules.pullback ε).map (Stacks.AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison g π (d : ℤ)) ≫
       (Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans H.w).app
-          (relativeDifferentialForms (g ≫ π) (d : ℤ)) ≫
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (g ≫ π) (d : ℤ)) ≫
         (Scheme.Modules.pushforward g₁).map
-          (relativeDifferentialFormsMap ε' (g ≫ π) (g₁ ≫ π₁) e
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap ε' (g ≫ π) (g₁ ≫ π₁) e
             (by rw [← Category.assoc, H.w, Category.assoc, he, Category.assoc]) (d : ℤ))) := by
     rw [hsq]
     infer_instance

@@ -114,7 +114,7 @@ where the Veronese comparison's consumers are, and so that there is one copy.
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.ProjSheafFunctoriality
-open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistSheafOfModules
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistSheafOfModules
   degreeSection multiplyHomogeneousSections multiplyTwistSections multiplyTwistSections_apply
   pureTensorSection pureTensorSection_hom_ext tensorSheafMap_pureTensorSection)
 open Stacks.AlgebraicGeometry.ProjTwistedSections (twistScalarSheafMap twistSheafScalarMap

@@ -32,13 +32,12 @@ assembles a system from transition maps written in the direct-image direction.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open CategoryTheory.Sites.InverseSystem
 
 universe v u w t
 
 namespace Stacks.WeakSites.ColimitSiteCohomology
 
-open InverseSystemOfFiniteSites
+open InverseSystemOfFiniteSites _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites
 
 variable (D : InverseSystemOfFiniteSites.{v, u, w})
 
@@ -65,7 +64,7 @@ theorem abelianSheafPushforwardCompIso_hom_app_hom_app {j k l : D.I} (a : j ⟶ 
   let _ := D.continuous b
   let _ := D.continuous (a ≫ b)
   dsimp [abelianSheafPushforwardCompIso, abelianSheafPushforward]
-  exact sheafPushforwardContinuousComp'_hom_app_app.{w, max u v w t} (D.comp a b).symm
+  exact CategoryTheory.sheafPushforwardContinuousComp'_hom_app_app.{w, max u v w t} (D.comp a b).symm
     (D.J l) (D.J k) (D.J j) X U
 
 /-- The inverse of the comparison `f_{a,*} ⋙ f_{b,*} ≅ f_{a ≫ b,*}` on sections: transport along
@@ -78,7 +77,7 @@ theorem abelianSheafPushforwardCompIso_inv_app_hom_app {j k l : D.I} (a : j ⟶ 
   let _ := D.continuous b
   let _ := D.continuous (a ≫ b)
   dsimp [abelianSheafPushforwardCompIso, abelianSheafPushforward]
-  exact sheafPushforwardContinuousComp'_inv_app_app.{w, max u v w t} (D.comp a b).symm
+  exact CategoryTheory.sheafPushforwardContinuousComp'_inv_app_app.{w, max u v w t} (D.comp a b).symm
     (D.J l) (D.J k) (D.J j) X U
 
 variable (F : InverseSystemOfFiniteSites.AbelianSheafSystem.{v, u, w, t} D)
@@ -129,7 +128,7 @@ def systemOfDirectImageMaps
   map_comp {i j k} a b := by
     apply (abelianSheafAdjunction.{v, u, w, t} D (a ≫ b)).homEquiv _ _ |>.injective
     dsimp only [abelianSheafPullbackCompIso]
-    rw [Adjunction.homEquiv_leftAdjointUniq_inv_app_comp, Adjunction.homEquiv_ofNatIsoRight_apply,
+    rw [CategoryTheory.Adjunction.homEquiv_leftAdjointUniq_inv_app_comp, Adjunction.homEquiv_ofNatIsoRight_apply,
       Adjunction.comp_homEquiv]
     change ((abelianSheafAdjunction.{v, u, w, t} D b).homEquiv _ _)
       (((abelianSheafAdjunction.{v, u, w, t} D a).homEquiv _ _)

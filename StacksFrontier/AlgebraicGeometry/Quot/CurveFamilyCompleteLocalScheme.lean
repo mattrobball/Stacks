@@ -39,13 +39,15 @@ the family, a projective scheme.
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CurveFamily
 
@@ -53,22 +55,22 @@ variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
 section Relocalize
 
-variable {W S : Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S} (h : B.obj hW ⟶ B.obj hS)
+variable {W S : AlgebraicGeometry.Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S} (h : B.obj hW ⟶ B.obj hS)
 
 /-- The structure morphism of a lower-shriek extension is natural. -/
 @[reassoc]
 theorem relocalize_map_relocalizeToYoneda {F G : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u} (φ : F ⟶ G) :
-    (OverShriek.relocalizePresheafFunctor h).map φ ≫ OverShriek.relocalizeToYoneda h G =
-      OverShriek.relocalizeToYoneda h F := by
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map φ ≫ CategoryTheory.OverShriek.relocalizeToYoneda h G =
+      CategoryTheory.OverShriek.relocalizeToYoneda h F := by
   ext V x
   exact Over.OverMorphism.ext rfl
 
 /-- The structure morphism of the lower-shriek extension of a representable presheaf, read through
 `CategoryTheory.OverShriek.relocalizeYonedaIso`. -/
 theorem relocalizeYonedaIso_hom_app_comp (V : BigFppfOver B W hW) :
-    (OverShriek.relocalizeYonedaIso h).hom.app V ≫
+    (CategoryTheory.OverShriek.relocalizeYonedaIso h).hom.app V ≫
         yoneda.map (Over.homMk V.hom : (Over.map h).obj V ⟶ Over.mk h) =
-      OverShriek.relocalizeToYoneda h (yoneda.obj V) := by
+      CategoryTheory.OverShriek.relocalizeToYoneda h (yoneda.obj V) := by
   ext T p
   exact Over.OverMorphism.ext (Over.w p.val.2)
 
@@ -78,15 +80,15 @@ lower-shriek extension of a representable presheaf. -/
 private theorem relocalizeYonedaIso_app_trans_comp {V : BigFppfOver B W hW}
     {U : BigFppfOver B S hS} (o : (Over.map h).obj V ≅ U) (t : U ⟶ Over.mk h)
     (ht : o.hom ≫ t = Over.homMk V.hom) :
-    ((OverShriek.relocalizeYonedaIso h).app V ≪≫ yoneda.mapIso o).hom ≫ yoneda.map t =
-      OverShriek.relocalizeToYoneda h (yoneda.obj V) := by
+    ((CategoryTheory.OverShriek.relocalizeYonedaIso h).app V ≪≫ yoneda.mapIso o).hom ≫ yoneda.map t =
+      CategoryTheory.OverShriek.relocalizeToYoneda h (yoneda.obj V) := by
   rw [← relocalizeYonedaIso_hom_app_comp, ← ht]
   simp
 
 end Relocalize
 
 variable (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
-  (hA : B.Contains (Spec (.of A)))
+  (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
 
 /-- The structure morphism of `Spec A` to `Spec ℤ` in the site. -/
 abbrev structureToIntegers : B.obj hA ⟶ B.obj hZ := (integerSiteObject B hZ hA).hom
@@ -94,7 +96,7 @@ abbrev structureToIntegers : B.obj hA ⟶ B.obj hZ := (integerSiteObject B hZ hA
 /-- A family of curves over `Spec A`, read as an object of the category of Stacks 04SG: an
 algebraic space over `Spec ℤ` with a morphism to `Spec A`. -/
 def toSpacesOverSmallerBase (F : CurveFamily B hZ) (hF : F.base = integerSiteObject B hZ hA) :
-    SpacesOverSmallerBase B (Spec (.of A)) integerBase hA hZ (structureToIntegers A hA) :=
+    SpacesOverSmallerBase B (AlgebraicGeometry.Spec (.of A)) integerBase hA hZ (structureToIntegers A hA) :=
   ⟨Over.mk (F.toBaseYonedaOfEq hF), F.total.property⟩
 
 omit [IsNoetherianRing A] in
@@ -106,39 +108,39 @@ at most one: its extension is the total space of the closed fibre of `F`, which 
 proper curve over the residue field. -/
 theorem dimension_adicFibre_zero_le_one (F : CurveFamily B hZ)
     (hF : F.base = Over.mk (structureToIntegers (hZ := hZ) A hA))
-    (X : AlgebraicSpaces B (Spec (.of A)) hA)
-    (e1 : (OverShriek.relocalizePresheafFunctor (structureToIntegers (hZ := hZ) A hA)).obj X.obj ≅
+    (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA)
+    (e1 : (CategoryTheory.OverShriek.relocalizePresheafFunctor (structureToIntegers (hZ := hZ) A hA)).obj X.obj ≅
       F.total.obj)
     (he1 : e1.hom ≫ F.toBaseYonedaOfEq hF =
-      OverShriek.relocalizeToYoneda (structureToIntegers (hZ := hZ) A hA) X.obj) :
-    Space.dimension B (Spec (.of A)) hA
+      CategoryTheory.OverShriek.relocalizeToYoneda (structureToIntegers (hZ := hZ) A hA) X.obj) :
+    Space.dimension B (AlgebraicGeometry.Spec (.of A)) hA
       (Space.adicFibre A (maximalIdeal A) B hA (Space.contains_adicThickening A _ B hA)
-        (Space.toYonedaId B (Spec (.of A)) hA X.obj) 0)
+        (Space.toYonedaId B (AlgebraicGeometry.Spec (.of A)) hA X.obj) 0)
       (Space.isAlgebraicSpace_adicFibre A _ B hA (Space.contains_adicThickening A _ B hA) X.property
-        (Space.toYonedaId B (Spec (.of A)) hA X.obj) 0) ≤ 1 := by
+        (Space.toYonedaId B (AlgebraicGeometry.Spec (.of A)) hA X.obj) 0) ≤ 1 := by
   -- `Λ` of the defining square of the adic fibre
-  have sq := (IsPullback.of_hasPullback (Space.toYonedaId B (Spec (.of A)) hA X.obj)
+  have sq := (IsPullback.of_hasPullback (Space.toYonedaId B (AlgebraicGeometry.Spec (.of A)) hA X.obj)
     (yoneda.map (Space.adicThickeningMap A (maximalIdeal A) B hA
       (Space.contains_adicThickening A _ B hA) 0))).map
-    (OverShriek.relocalizePresheafFunctor (structureToIntegers (hZ := hZ) A hA))
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor (structureToIntegers (hZ := hZ) A hA))
   -- the closed fibre of `F`
   let t0' : integerSiteObject B hZ (Space.contains_adicThickening A (maximalIdeal A) B hA 0) ⟶
       Over.mk (structureToIntegers (hZ := hZ) A hA) :=
     Over.homMk (ObjectProperty.homMk (adicThickeningι A (maximalIdeal A) 0))
-      (ObjectProperty.hom_ext _ (specULiftZIsTerminal.hom_ext _ _))
+      (ObjectProperty.hom_ext _ (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _))
   -- the three identifications of the cospan
-  let e2 := asIso (OverShriek.relocalizeToYoneda (structureToIntegers (hZ := hZ) A hA)
+  let e2 := asIso (CategoryTheory.OverShriek.relocalizeToYoneda (structureToIntegers (hZ := hZ) A hA)
     (yoneda.obj (Over.mk (𝟙 (B.obj hA)))))
   let overIso0 : (Over.map (structureToIntegers (hZ := hZ) A hA)).obj
       (Space.adicThickeningObject A (maximalIdeal A) B hA
         (Space.contains_adicThickening A _ B hA) 0) ≅
       integerSiteObject B hZ (Space.contains_adicThickening A (maximalIdeal A) B hA 0) :=
-    Over.isoMk (Iso.refl _) (ObjectProperty.hom_ext _ (specULiftZIsTerminal.hom_ext _ _))
-  let e3 := (OverShriek.relocalizeYonedaIso (structureToIntegers (hZ := hZ) A hA)).app
+    Over.isoMk (Iso.refl _) (ObjectProperty.hom_ext _ (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _))
+  let e3 := (CategoryTheory.OverShriek.relocalizeYonedaIso (structureToIntegers (hZ := hZ) A hA)).app
       (Space.adicThickeningObject A (maximalIdeal A) B hA
         (Space.contains_adicThickening A _ B hA) 0) ≪≫ yoneda.mapIso overIso0
-  have cf : (OverShriek.relocalizePresheafFunctor (structureToIntegers (hZ := hZ) A hA)).map
-      (Space.toYonedaId B (Spec (.of A)) hA X.obj) ≫ e2.hom = e1.hom ≫ F.toBaseYonedaOfEq hF := by
+  have cf : (CategoryTheory.OverShriek.relocalizePresheafFunctor (structureToIntegers (hZ := hZ) A hA)).map
+      (Space.toYonedaId B (AlgebraicGeometry.Spec (.of A)) hA X.obj) ≫ e2.hom = e1.hom ≫ F.toBaseYonedaOfEq hF := by
     rw [he1]
     exact relocalize_map_relocalizeToYoneda _ _
   let toG : (Over.map (structureToIntegers (hZ := hZ) A hA)).obj
@@ -148,7 +150,7 @@ theorem dimension_adicFibre_zero_le_one (F : CurveFamily B hZ)
     Over.homMk (Space.adicThickeningObject A (maximalIdeal A) B hA
         (Space.contains_adicThickening A _ B hA) 0).hom
   have hmap0 : overIso0.hom ≫ t0' = toG := Over.OverMorphism.ext (Category.id_comp _)
-  have cg : (OverShriek.relocalizePresheafFunctor (structureToIntegers (hZ := hZ) A hA)).map
+  have cg : (CategoryTheory.OverShriek.relocalizePresheafFunctor (structureToIntegers (hZ := hZ) A hA)).map
       (yoneda.map (Space.adicThickeningMap A (maximalIdeal A) B hA
         (Space.contains_adicThickening A _ B hA) 0)) ≫ e2.hom = e3.hom ≫ yoneda.map t0' := by
     exact (relocalize_map_relocalizeToYoneda _ _).trans
@@ -175,16 +177,16 @@ theorem dimension_adicFibre_zero_le_one (F : CurveFamily B hZ)
       inv := φ.inv.totalMap
       hom_inv_id := by rw [← comp_totalMap, φ.hom_inv_id, id_totalMap]
       inv_hom_id := by rw [← comp_totalMap, φ.inv_hom_id, id_totalMap] }
-  let eT : (OverShriek.relocalizePresheafFunctor (structureToIntegers (hZ := hZ) A hA)).obj
+  let eT : (CategoryTheory.OverShriek.relocalizePresheafFunctor (structureToIntegers (hZ := hZ) A hA)).obj
         (Space.adicFibre A (maximalIdeal A) B hA (Space.contains_adicThickening A _ B hA)
-          (Space.toYonedaId B (Spec (.of A)) hA X.obj) 0) ≅
+          (Space.toYonedaId B (AlgebraicGeometry.Spec (.of A)) hA X.obj) 0) ≅
       yoneda.obj (integerSiteObject B hZ (Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact
         X0.hom (Space.contains_adicThickening A (maximalIdeal A) B hA 0))) :=
     eΛ ≪≫ (ObjectProperty.ι _).mapIso eTot
-  obtain ⟨T', hT', ⟨eZ⟩⟩ := OverShriek.exists_left_eq_nonempty_iso_yoneda _ eT
-  have hX : (BigFppfOver.toScheme B (Spec (.of A)) hA).obj T' = X0.left :=
+  obtain ⟨T', hT', ⟨eZ⟩⟩ := CategoryTheory.OverShriek.exists_left_eq_nonempty_iso_yoneda _ eT
+  have hX : (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj T' = X0.left :=
     congrArg (fun t => t.obj) hT'
-  rwa [Space.dimension_eq_of_iso B (Spec (.of A)) hA _ (isAlgebraicSpace_yoneda B _ hA T') eZ,
+  rwa [Space.dimension_eq_of_iso B (AlgebraicGeometry.Spec (.of A)) hA _ (isAlgebraicSpace_yoneda B _ hA T') eZ,
     Space.dimension_yoneda_eq_topologicalKrullDim, hX]
 
 /-- **A family of curves over a complete Noetherian local ring is a projective scheme.** Let
@@ -193,33 +195,33 @@ space of `F` is the algebraic space of a scheme `Y`, H-projective over `A`, comp
 structure morphisms. -/
 theorem exists_iso_schemeSpace_of_isAdicComplete [IsAdicComplete (maximalIdeal A) A]
     (F : CurveFamily B hZ) (hF : F.base = integerSiteObject B hZ hA) :
-    ∃ (Y : Scheme.{u}) (hY : B.Contains Y) (fY : Y ⟶ Spec (.of A)), IsProjectiveMorphism fY ∧
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (hY : B.Contains Y) (fY : Y ⟶ AlgebraicGeometry.Spec (.of A)), IsProjectiveMorphism fY ∧
       ∃ e : F.total.obj ≅ yoneda.obj (integerSiteObject B hZ hY),
         e.hom ≫ yoneda.map (integerSiteMap B hZ hY hA fY) = F.toBaseYonedaOfEq hF := by
   set g := structureToIntegers (hZ := hZ) A hA
-  set E := spacesOverSmallerBaseEquivalence B (Spec (.of A)) integerBase hA hZ g
+  set E := spacesOverSmallerBaseEquivalence B (AlgebraicGeometry.Spec (.of A)) integerBase hA hZ g
   set Fy := toSpacesOverSmallerBase A hA F hF
   set X := E.inverse.obj Fy
   set ε := E.counitIso.app Fy
-  set Λ := OverShriek.relocalizePresheafFunctor g
+  set Λ := CategoryTheory.OverShriek.relocalizePresheafFunctor g
   -- the identification of `Λ X` with the total space of `F`
   let e1 : Λ.obj X.obj ≅ F.total.obj :=
-    ((spacesOverSmallerBaseFunctorForgetIso B (Spec (.of A)) integerBase hA hZ g).app X).symm ≪≫
+    ((spacesOverSmallerBaseFunctorForgetIso B (AlgebraicGeometry.Spec (.of A)) integerBase hA hZ g).app X).symm ≪≫
       ((ObjectProperty.ι _ ⋙ Over.forget _).mapIso ε)
   have hF' : F.base = Over.mk g := hF
-  have he1 : e1.hom ≫ F.toBaseYonedaOfEq hF' = OverShriek.relocalizeToYoneda g X.obj := by
-    rw [← Space.relocalizeToYoneda_eq B (Spec (.of A)) integerBase hA hZ g X]
+  have he1 : e1.hom ≫ F.toBaseYonedaOfEq hF' = CategoryTheory.OverShriek.relocalizeToYoneda g X.obj := by
+    rw [← Space.relocalizeToYoneda_eq B (AlgebraicGeometry.Spec (.of A)) integerBase hA hZ g X]
     simp only [e1]
     exact congrArg (_ ≫ ·) (Over.w ε.hom.hom)
   -- properness of `X` over `Spec A`
-  set fX := Space.toYonedaId B (Spec (.of A)) hA X.obj
-  have hP : Space.IsProper B (Spec (.of A)) hA fX := by
-    refine (Space.isProper_relocalizeToYoneda_iff B (Spec (.of A)) integerBase hA hZ g X.obj
+  set fX := Space.toYonedaId B (AlgebraicGeometry.Spec (.of A)) hA X.obj
+  have hP : Space.IsProper B (AlgebraicGeometry.Spec (.of A)) hA fX := by
+    refine (Space.isProper_relocalizeToYoneda_iff B (AlgebraicGeometry.Spec (.of A)) integerBase hA hZ g X.obj
       X.property).1 ?_
     rw [← he1, Space.isProper_isIso_comp_iff B integerBase hZ e1.hom]
     exact (F.ofBaseEq hF).proper
   -- the closed fibre of `X` has dimension at most one
-  have hdim : Space.dimension B (Spec (.of A)) hA
+  have hdim : Space.dimension B (AlgebraicGeometry.Spec (.of A)) hA
       (Space.adicFibre A (maximalIdeal A) B hA (Space.contains_adicThickening A _ B hA) fX 0)
       (Space.isAlgebraicSpace_adicFibre A _ B hA (Space.contains_adicThickening A _ B hA) X.property
         fX 0) ≤ 1 :=
@@ -231,24 +233,24 @@ theorem exists_iso_schemeSpace_of_isAdicComplete [IsAdicComplete (maximalIdeal A
           (Space.contains_adicThickening A _ B hA) hX hY fX fY hpX hsY hfY g hg hgc)
       X.property fX hP hdim
   -- transport back along `Λ`
-  let overIso : (Over.map g).obj (siteObject B (Spec (.of A)) hA hY fY) ≅
+  let overIso : (Over.map g).obj (siteObject B (AlgebraicGeometry.Spec (.of A)) hA hY fY) ≅
       integerSiteObject B hZ hY :=
-    Over.isoMk (Iso.refl _) (ObjectProperty.hom_ext _ (specULiftZIsTerminal.hom_ext _ _))
+    Over.isoMk (Iso.refl _) (ObjectProperty.hom_ext _ (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _))
   refine ⟨Y, hY, fY, hproj, e1.symm ≪≫ Λ.mapIso eX ≪≫
-    (OverShriek.relocalizeYonedaIso g).app _ ≪≫ yoneda.mapIso overIso, ?_⟩
+    (CategoryTheory.OverShriek.relocalizeYonedaIso g).app _ ≪≫ yoneda.mapIso overIso, ?_⟩
   let t' : integerSiteObject B hZ hY ⟶ Over.mk g :=
     Over.homMk (ObjectProperty.homMk fY)
-      (ObjectProperty.hom_ext _ (specULiftZIsTerminal.hom_ext _ _))
+      (ObjectProperty.hom_ext _ (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _))
   have hmap : overIso.hom ≫ t' =
-      (Over.homMk (siteObject B (Spec (.of A)) hA hY fY).hom :
-        (Over.map g).obj (siteObject B (Spec (.of A)) hA hY fY) ⟶ Over.mk g) :=
+      (Over.homMk (siteObject B (AlgebraicGeometry.Spec (.of A)) hA hY fY).hom :
+        (Over.map g).obj (siteObject B (AlgebraicGeometry.Spec (.of A)) hA hY fY) ⟶ Over.mk g) :=
     Over.OverMorphism.ext (Category.id_comp _)
   calc _ = e1.inv ≫ Λ.map eX.hom ≫
-        (((OverShriek.relocalizeYonedaIso g).app _ ≪≫ yoneda.mapIso overIso).hom ≫
+        (((CategoryTheory.OverShriek.relocalizeYonedaIso g).app _ ≪≫ yoneda.mapIso overIso).hom ≫
           yoneda.map t') := by
         simp only [Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, Category.assoc]
         rfl
-    _ = e1.inv ≫ OverShriek.relocalizeToYoneda g X.obj := by
+    _ = e1.inv ≫ CategoryTheory.OverShriek.relocalizeToYoneda g X.obj := by
         rw [relocalizeYonedaIso_app_trans_comp _ overIso t' hmap,
           relocalize_map_relocalizeToYoneda]
     _ = F.toBaseYonedaOfEq hF' := by
@@ -259,3 +261,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

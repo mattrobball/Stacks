@@ -19,7 +19,8 @@ and the Beck–Chevalley mate `j_V^* ⋙ f'^* ⟶ f^* ⋙ j_{u(V)}^*` of that id
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.ToposPullback
   Stacks.Sheaves.ToposPushforward
 
@@ -39,15 +40,15 @@ variable {A : RingedSite.{u₁, v₁, w₁}} {B : RingedSite.{u₂, v₂, w₂}}
 carried along the structure map into the direct image of the underlying sheaf of sets. -/
 theorem pushforwardModules_smul_pushforward (f : RingedToposHom A B)
     (F : SheafOfModules.{w₁} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := A.J) A.O))) (Z : B.Cᵒᵖ)
-    (r : (Sheaf.sectionsFunctor B.J Z).obj
-      (Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := B.J) B.O))))
-    (x : (Sheaf.sectionsFunctor B.J Z).obj
-      (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := B.J) B.O))
+    (r : (CategoryTheory.Sheaf.sectionsFunctor B.J Z).obj
+      (CategoryTheory.Sheaf.ringSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := B.J) B.O))))
+    (x : (CategoryTheory.Sheaf.sectionsFunctor B.J Z).obj
+      (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := B.J) B.O))
         ((pushforwardModules f).obj F))) :
     r • x =
-      Sheaf.moduleSMulObj ((Stacks.SheafOfModules.Tensor.ringSheaf (J := A.J) A.O)) F
-        (f.toToposHom.pushforward ⋙ Sheaf.sectionsFunctor B.J Z)
-        ((Sheaf.sectionsFunctor B.J Z).map
+      CategoryTheory.Sheaf.moduleSMulObj ((Stacks.SheafOfModules.Tensor.ringSheaf (J := A.J) A.O)) F
+        (f.toToposHom.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor B.J Z)
+        ((CategoryTheory.Sheaf.sectionsFunctor B.J Z).map
           ((sheafCompose B.J (forget RingCat.{w₂})).map f.fSharpRing ≫
             (pushforwardRingSheafIso f.toToposHom
               ((Stacks.SheafOfModules.Tensor.ringSheaf (J := A.J) A.O))).hom) r) x :=
@@ -57,7 +58,7 @@ end AlgebraicGeometry.RingedToposHom
 
 namespace AlgebraicGeometry.RingedSite
 
-attribute [local instance] Functor.isContinuous_overPost_of_isContinuous
+attribute [local instance] CategoryTheory.Functor.isContinuous_overPost_of_isContinuous
 
 /-- Restriction of sheaves of modules on a ringed site to the slice over an object. -/
 noncomputable abbrev overRestrictionModules (Z : RingedSite.{u, u, u}) (W : Z.C) :
@@ -79,12 +80,12 @@ the same underlying sheaf of sets. -/
 theorem moduleSheaf_restrictScalars_restrictionRingIso {Z : RingedSite.{u, u, u}} (W : Z.C)
     (N : SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (Z.J.over W)) (Z.O.over W)))) :
-    Sheaf.moduleSheaf.{u, u, u} (pullbackRingSheaf.{u, u, u, u, u, u} (Z.J.over W)
+    CategoryTheory.Sheaf.moduleSheaf.{u, u, u} (pullbackRingSheaf.{u, u, u, u, u, u} (Z.J.over W)
       ((Over.forget W).sheafPushforwardContinuous (Type u) (Z.J.over W) Z.J)
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Z.J) Z.O)))
       ((SheafOfModules.restrictScalars (restrictionRingIso.{u} (Z.J.over W) Z.J (Over.forget W)
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Z.J) Z.O))).hom).obj N) =
-    Sheaf.moduleSheaf.{u, u, u}
+    CategoryTheory.Sheaf.moduleSheaf.{u, u, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (Z.J.over W)) (Z.O.over W))) N := rfl
 
 variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y) (V : Y.C)
@@ -95,7 +96,7 @@ noncomputable abbrev Hom.localizedPushforwardSheaf
     Sheaf (Y.J.over V) (Type u) :=
   (f.localized V).ringedToposHom.toToposHom.pushforward.obj
     ((X.overMorphismOfTopoi (f.u.obj V)).inverseImage.obj
-      (Sheaf.moduleSheaf.{u, u, u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) M))
+      (CategoryTheory.Sheaf.moduleSheaf.{u, u, u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) M))
 
 /-- The structure map of the localized morphism, on underlying sheaves of sets, is the
 restriction of the structure map of `f`. -/
@@ -104,7 +105,7 @@ theorem Hom.forget_map_localized_fSharpRing :
         (f.localized V).ringedToposHom.fSharpRing =
       (Y.J.overPullback (Type u) V).map
         ((sheafCompose Y.J (forget RingCat.{u})).map f.ringedToposHom.fSharpRing) :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 /-- **Stacks 03CF (d) for sheaves of modules.** The restriction to `Y/V` of a direct image
 along `f` is the direct image along `f'` of the restriction to `X/u(V)`; the comparison is the
@@ -117,48 +118,48 @@ noncomputable def Hom.localizedPushforwardSquareApp
         ((X.overRestrictionModules (f.u.obj V)).obj M) :=
   ofSheafHom.{u, u, u} (𝟙 (f.localizedPushforwardSheaf V M))
     (fun Z x y => by
-      have h1 : x + y = Sheaf.moduleAddObj
+      have h1 : x + y = CategoryTheory.Sheaf.moduleAddObj
           ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) M
           (f.ringedToposHom.toToposHom.pushforward ⋙
-            Sheaf.sectionsFunctor Y.J (Opposite.op (Opposite.unop Z).left)) x y :=
+            CategoryTheory.Sheaf.sectionsFunctor Y.J (Opposite.op (Opposite.unop Z).left)) x y :=
         f.ringedToposHom.pushforwardModules_add M (Opposite.op (Opposite.unop Z).left) x y
       have h2 := (f.localized V).ringedToposHom.pushforwardModules_add
         ((X.overRestrictionModules (f.u.obj V)).obj M) Z
-        ((Sheaf.sectionsFunctor (Y.J.over V) Z).map (𝟙 (f.localizedPushforwardSheaf V M)) x)
-        ((Sheaf.sectionsFunctor (Y.J.over V) Z).map (𝟙 (f.localizedPushforwardSheaf V M)) y)
+        ((CategoryTheory.Sheaf.sectionsFunctor (Y.J.over V) Z).map (𝟙 (f.localizedPushforwardSheaf V M)) x)
+        ((CategoryTheory.Sheaf.sectionsFunctor (Y.J.over V) Z).map (𝟙 (f.localizedPushforwardSheaf V M)) y)
       have h3 := moduleAddObj_restrictionModules (X.J.over (f.u.obj V)) X.J
         (Over.forget (f.u.obj V)) ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) M
         ((f.localized V).ringedToposHom.toToposHom.pushforward ⋙
-          Sheaf.sectionsFunctor (Y.J.over V) Z)
-        ((Sheaf.sectionsFunctor (Y.J.over V) Z).map (𝟙 (f.localizedPushforwardSheaf V M)) x)
-        ((Sheaf.sectionsFunctor (Y.J.over V) Z).map (𝟙 (f.localizedPushforwardSheaf V M)) y)
+          CategoryTheory.Sheaf.sectionsFunctor (Y.J.over V) Z)
+        ((CategoryTheory.Sheaf.sectionsFunctor (Y.J.over V) Z).map (𝟙 (f.localizedPushforwardSheaf V M)) x)
+        ((CategoryTheory.Sheaf.sectionsFunctor (Y.J.over V) Z).map (𝟙 (f.localizedPushforwardSheaf V M)) y)
       exact h1.trans (h3.trans h2.symm))
     (fun Z r x => by
       have h1 := f.ringedToposHom.pushforwardModules_smul_pushforward M
         (Opposite.op (Opposite.unop Z).left) r x
       have h2 := (f.localized V).ringedToposHom.pushforwardModules_smul_pushforward
         ((X.overRestrictionModules (f.u.obj V)).obj M) Z r
-        ((Sheaf.sectionsFunctor (Y.J.over V) Z).map (𝟙 (f.localizedPushforwardSheaf V M)) x)
+        ((CategoryTheory.Sheaf.sectionsFunctor (Y.J.over V) Z).map (𝟙 (f.localizedPushforwardSheaf V M)) x)
       have h3 := moduleSMulObj_restrictionModules (X.J.over (f.u.obj V)) X.J
         (Over.forget (f.u.obj V)) ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) M
         ((f.localized V).ringedToposHom.toToposHom.pushforward ⋙
-          Sheaf.sectionsFunctor (Y.J.over V) Z)
-        ((Sheaf.sectionsFunctor (Y.J.over V) Z).map ((sheafCompose (Y.J.over V)
+          CategoryTheory.Sheaf.sectionsFunctor (Y.J.over V) Z)
+        ((CategoryTheory.Sheaf.sectionsFunctor (Y.J.over V) Z).map ((sheafCompose (Y.J.over V)
           (forget RingCat.{u})).map (f.localized V).ringedToposHom.fSharpRing ≫
             (pushforwardRingSheafIso (f.localized V).ringedToposHom.toToposHom
               ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (X.J.over (f.u.obj V)))
                 (X.O.over (f.u.obj V))))).hom) r)
-        ((Sheaf.sectionsFunctor (Y.J.over V) Z).map (𝟙 (f.localizedPushforwardSheaf V M)) x)
-      have hr := congrArg (fun s => Sheaf.moduleSMulObj
+        ((CategoryTheory.Sheaf.sectionsFunctor (Y.J.over V) Z).map (𝟙 (f.localizedPushforwardSheaf V M)) x)
+      have hr := congrArg (fun s => CategoryTheory.Sheaf.moduleSMulObj
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) M
         ((X.overMorphismOfTopoi (f.u.obj V)).inverseImage ⋙
           (f.localized V).ringedToposHom.toToposHom.pushforward ⋙
-            Sheaf.sectionsFunctor (Y.J.over V) Z)
-        ((Sheaf.sectionsFunctor (Y.J.over V) Z).map (s ≫
+            CategoryTheory.Sheaf.sectionsFunctor (Y.J.over V) Z)
+        ((CategoryTheory.Sheaf.sectionsFunctor (Y.J.over V) Z).map (s ≫
             (pushforwardRingSheafIso (f.localized V).ringedToposHom.toToposHom
               ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (X.J.over (f.u.obj V)))
                 (X.O.over (f.u.obj V))))).hom) r)
-        ((Sheaf.sectionsFunctor (Y.J.over V) Z).map (𝟙 (f.localizedPushforwardSheaf V M)) x))
+        ((CategoryTheory.Sheaf.sectionsFunctor (Y.J.over V) Z).map (𝟙 (f.localizedPushforwardSheaf V M)) x))
         (f.forget_map_localized_fSharpRing V)
       have e1 := h1.trans hr.symm
       have e2 := h3.trans h2.symm
@@ -176,12 +177,12 @@ noncomputable def Hom.localizedPushforwardSquare :
         refine hom_ext_moduleSheafFunctor
           (R := (Stacks.SheafOfModules.Tensor.ringSheaf (J := (Y.J.over V)) (Y.O.over V)))
           ?_
-        exact Sheaf.hom_ext_sections (J := Y.J.over V) fun _ _ ↦ rfl }
+        exact CategoryTheory.Sheaf.hom_ext_sections (J := Y.J.over V) fun _ _ ↦ rfl }
 
 /-- The underlying morphism of sheaves of sets of the square is the identity. -/
 theorem Hom.moduleSheafFunctor_map_localizedPushforwardSquare_app
     (M : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))) :
-    (Sheaf.moduleSheafFunctor
+    (CategoryTheory.Sheaf.moduleSheafFunctor
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (Y.J.over V)) (Y.O.over V)))).map
         ((f.localizedPushforwardSquare V).app M) = 𝟙 (f.localizedPushforwardSheaf V M) :=
   moduleSheafFunctor_map_ofSheafHom.{u, u, u} _ _ _
@@ -190,7 +191,7 @@ theorem Hom.moduleSheafFunctor_map_localizedPushforwardSquare_app
 of sets. -/
 theorem Hom.moduleSheafFunctor_map_restrictScalars_map_localizedPushforwardSquare_app_heq
     (M : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))) :
-    (Sheaf.moduleSheafFunctor.{u, u, u} (inverseImageRingSheaf.{u, u, u, u, u, u}
+    (CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u} (inverseImageRingSheaf.{u, u, u, u, u, u}
       (restrictionMorphism.{u, u, u, u, u} (Y.J.over V) Y.J (Over.forget V)
         ((Over.forget V).sheafAdjunctionCocontinuous (Type u) (Y.J.over V) Y.J))
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)))).map
@@ -198,7 +199,7 @@ theorem Hom.moduleSheafFunctor_map_restrictScalars_map_localizedPushforwardSquar
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).hom).map
           ((f.localizedPushforwardSquare V).app M)) ≍
       𝟙 (f.localizedPushforwardSheaf V M) :=
-  (conj_eqToHom_iff_heq _ _ rfl rfl).mp (Sheaf.hom_ext_sections fun _ _ ↦ rfl)
+  (conj_eqToHom_iff_heq _ _ rfl rfl).mp (CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl)
 
 /-- The direct image along the localized morphism, read over the inverse-image rings, is the
 direct image of sheaves of sets on underlying morphisms. -/
@@ -207,7 +208,7 @@ theorem Hom.moduleSheafFunctor_map_restrictScalars_map_localized_pushforwardModu
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (X.J.over (f.u.obj V)))
         (X.O.over (f.u.obj V))))}
     (c : N ⟶ N') :
-    (Sheaf.moduleSheafFunctor.{u, u, u} (inverseImageRingSheaf.{u, u, u, u, u, u}
+    (CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u} (inverseImageRingSheaf.{u, u, u, u, u, u}
       (restrictionMorphism.{u, u, u, u, u} (Y.J.over V) Y.J (Over.forget V)
         ((Over.forget V).sheafAdjunctionCocontinuous (Type u) (Y.J.over V) Y.J))
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)))).map
@@ -216,7 +217,7 @@ theorem Hom.moduleSheafFunctor_map_restrictScalars_map_localized_pushforwardModu
           ((RingedToposHom.pushforwardModules.{u, u, u, u, u, u}
             (f.localized V).ringedToposHom).map c)) ≍
       (f.localized V).ringedToposHom.toToposHom.pushforward.map
-        ((Sheaf.moduleSheafFunctor.{u, u, u} (inverseImageRingSheaf.{u, u, u, u, u, u}
+        ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u} (inverseImageRingSheaf.{u, u, u, u, u, u}
           (restrictionMorphism.{u, u, u, u, u} (X.J.over (f.u.obj V)) X.J (Over.forget (f.u.obj V))
             ((Over.forget (f.u.obj V)).sheafAdjunctionCocontinuous (Type u) (X.J.over (f.u.obj V))
               X.J))
@@ -224,7 +225,7 @@ theorem Hom.moduleSheafFunctor_map_restrictScalars_map_localized_pushforwardModu
         ((SheafOfModules.restrictScalars (restrictionRingIso.{u} (X.J.over (f.u.obj V)) X.J
           (Over.forget (f.u.obj V))
           ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))).hom).map c)) :=
-  (conj_eqToHom_iff_heq _ _ rfl rfl).mp (Sheaf.hom_ext_sections fun _ _ ↦ rfl)
+  (conj_eqToHom_iff_heq _ _ rfl rfl).mp (CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl)
 
 /-- The mate of a square of right adjoints is invertible iff its mate back along the outer
 adjunctions is, by `iterated_mateEquiv_conjugateEquiv`. -/
@@ -246,14 +247,14 @@ theorem Hom.isIso_mateEquiv_localizationAdj_eqToHom :
     IsIso (mateEquiv ((Over.forget (f.u.obj V)).sheafAdjunctionCocontinuous (Type u)
       (X.J.over (f.u.obj V)) X.J)
       ((Over.forget V).sheafAdjunctionCocontinuous (Type u) (Y.J.over V) Y.J)
-      (eqToHom (sheafPushforwardContinuous_overPost_eq Y.J X.J f.u V (Type u)).symm)) := by
+      (eqToHom (CategoryTheory.sheafPushforwardContinuous_overPost_eq Y.J X.J f.u V (Type u)).symm)) := by
   refine (isIso_mateEquiv_iff_isIso_mateEquiv_symm
     (f.u.sheafAdjunctionContinuous (Type u) Y.J X.J)
     ((Over.post (X := V) f.u).sheafAdjunctionContinuous (Type u) (Y.J.over V)
       (X.J.over (f.u.obj V)))
     ((Over.forget V).sheafAdjunctionCocontinuous (Type u) (Y.J.over V) Y.J)
     ((Over.forget (f.u.obj V)).sheafAdjunctionCocontinuous (Type u) (X.J.over (f.u.obj V)) X.J)
-    (eqToHom (sheafPushforwardContinuous_overPost_eq Y.J X.J f.u V (Type u)).symm)).2 ?_
+    (eqToHom (CategoryTheory.sheafPushforwardContinuous_overPost_eq Y.J X.J f.u V (Type u)).symm)).2 ?_
   exact CategoryTheory.SliceTopos.isIso_overPullbackCompSheafPullbackOverPostMate Y.J X.J f.u V
     f.isMorphismOfSites
 
@@ -269,7 +270,7 @@ theorem Hom.moduleSheaf_localizedPushforwardSquareMate_source
     (N : SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (X.J.over (f.u.obj V)))
         (X.O.over (f.u.obj V))))) :
-    (Sheaf.moduleSheafFunctor.{u, u, u}
+    (CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).obj
         (((SheafOfModules.restrictScalars (restrictionRingIso.{u}
           (X.J.over (f.u.obj V)) X.J (Over.forget (f.u.obj V))
@@ -280,7 +281,7 @@ theorem Hom.moduleSheaf_localizedPushforwardSquareMate_source
         RingedToposHom.pushforwardModules.{u, u, u, u, u, u} f.ringedToposHom).obj N) =
       (f.u.sheafPushforwardContinuous (Type u) Y.J X.J).obj
         (((Over.forget (f.u.obj V)).sheafPushforwardCocontinuous (Type u) (X.J.over (f.u.obj V))
-          X.J).obj ((Sheaf.moduleSheafFunctor.{u, u, u}
+          X.J).obj ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u}
           ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (X.J.over (f.u.obj V)))
             (X.O.over (f.u.obj V))))).obj N)) := rfl
 
@@ -290,7 +291,7 @@ theorem Hom.moduleSheaf_localizedPushforwardSquareMate_target
     (N : SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (X.J.over (f.u.obj V)))
         (X.O.over (f.u.obj V))))) :
-    ((Sheaf.moduleSheafFunctor.{u, u, u} (pullbackRingSheaf.{u, u, u, u, u, u} (Y.J.over V)
+    ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u} (pullbackRingSheaf.{u, u, u, u, u, u} (Y.J.over V)
         ((Over.forget V).sheafPushforwardContinuous (Type u) (Y.J.over V) Y.J)
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)))).obj
         ((SheafOfModules.restrictScalars (restrictionRingIso.{u} (Y.J.over V) Y.J (Over.forget V)
@@ -298,7 +299,7 @@ theorem Hom.moduleSheaf_localizedPushforwardSquareMate_target
           ((RingedToposHom.pushforwardModules.{u, u, u, u, u, u}
             (f.localized V).ringedToposHom).obj N))) =
       ((Over.post (X := V) f.u).sheafPushforwardContinuous (Type u) (Y.J.over V)
-          (X.J.over (f.u.obj V))).obj ((Sheaf.moduleSheafFunctor.{u, u, u}
+          (X.J.over (f.u.obj V))).obj ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u}
           ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (X.J.over (f.u.obj V)))
             (X.O.over (f.u.obj V))))).obj N) := rfl
 
@@ -308,7 +309,7 @@ theorem Hom.moduleSheafFunctor_map_restrictScalars_map_localized_pushforwardModu
     (N : SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (X.J.over (f.u.obj V)))
         (X.O.over (f.u.obj V))))) :
-    (Sheaf.moduleSheafFunctor.{u, u, u} (inverseImageRingSheaf.{u, u, u, u, u, u}
+    (CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u} (inverseImageRingSheaf.{u, u, u, u, u, u}
         (restrictionMorphism.{u, u, u, u, u} (Y.J.over V) Y.J (Over.forget V)
           ((Over.forget V).sheafAdjunctionCocontinuous (Type u) (Y.J.over V) Y.J))
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)))).map
@@ -319,7 +320,7 @@ theorem Hom.moduleSheafFunctor_map_restrictScalars_map_localized_pushforwardModu
       ((Over.post (X := V) f.u).sheafPushforwardContinuous (Type u) (Y.J.over V)
           (X.J.over (f.u.obj V))).map
         (((Over.forget (f.u.obj V)).sheafAdjunctionCocontinuous (Type u) (X.J.over (f.u.obj V))
-          X.J).counit.app ((Sheaf.moduleSheafFunctor.{u, u, u}
+          X.J).counit.app ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u}
             ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (X.J.over (f.u.obj V)))
               (X.O.over (f.u.obj V))))).obj N)) := by
   refine
@@ -340,7 +341,7 @@ theorem Hom.moduleSheafFunctor_map_mateEquiv_localizedPushforwardSquare_app
     (N : SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (X.J.over (f.u.obj V)))
         (X.O.over (f.u.obj V))))) :
-    (Sheaf.moduleSheafFunctor.{u, u, u}
+    (CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map
         ((f.localizedPushforwardSquareMate V).app N) =
       eqToHom (f.moduleSheaf_localizedPushforwardSquareMate_source V N) ≫
@@ -348,8 +349,8 @@ theorem Hom.moduleSheafFunctor_map_mateEquiv_localizedPushforwardSquare_app
           ((Over.forget (f.u.obj V)).sheafAdjunctionCocontinuous (Type u) (X.J.over (f.u.obj V))
             X.J)
           ((Over.forget V).sheafAdjunctionCocontinuous (Type u) (Y.J.over V) Y.J)
-          (eqToHom (sheafPushforwardContinuous_overPost_eq Y.J X.J f.u V (Type u)).symm)).app
-          ((Sheaf.moduleSheafFunctor.{u, u, u}
+          (eqToHom (CategoryTheory.sheafPushforwardContinuous_overPost_eq Y.J X.J f.u V (Type u)).symm)).app
+          ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u}
             ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (X.J.over (f.u.obj V)))
               (X.O.over (f.u.obj V))))).obj N) ≫
         eqToHom (congrArg
@@ -359,7 +360,7 @@ theorem Hom.moduleSheafFunctor_map_mateEquiv_localizedPushforwardSquare_app
     (X.overRestrictionModulesAdjunction (f.u.obj V))
     (Y.overRestrictionModulesAdjunction V) (f.localizedPushforwardSquare V) N
   rw [Adjunction.homEquiv_unit] at h1
-  have h2 := (Sheaf.moduleSheafFunctor.{u, u, u}
+  have h2 := (CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u}
     ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).congr_map h1
   rw [Functor.map_comp, moduleSheafFunctor_map_restrictionModulesAdjunction_unit_app,
     Functor.comp_map (SheafOfModules.restrictScalars _),
@@ -367,8 +368,8 @@ theorem Hom.moduleSheafFunctor_map_mateEquiv_localizedPushforwardSquare_app
   have hs := (Stacks.CategoryTheory.mateEquiv_app_eq_homEquiv
       ((Over.forget (f.u.obj V)).sheafAdjunctionCocontinuous (Type u) (X.J.over (f.u.obj V)) X.J)
       ((Over.forget V).sheafAdjunctionCocontinuous (Type u) (Y.J.over V) Y.J)
-      (eqToHom (sheafPushforwardContinuous_overPost_eq Y.J X.J f.u V (Type u)).symm)
-      ((Sheaf.moduleSheafFunctor.{u, u, u}
+      (eqToHom (CategoryTheory.sheafPushforwardContinuous_overPost_eq Y.J X.J f.u V (Type u)).symm)
+      ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (X.J.over (f.u.obj V)))
           (X.O.over (f.u.obj V))))).obj N)).trans
     (((Over.forget V).sheafAdjunctionCocontinuous (Type u) (Y.J.over V) Y.J).homEquiv_unit _ _ _)
@@ -392,7 +393,7 @@ theorem Hom.isIso_moduleSheafFunctor_map_localizedPushforwardSquareMate_app
     (N : SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (X.J.over (f.u.obj V)))
         (X.O.over (f.u.obj V))))) :
-    IsIso ((Sheaf.moduleSheafFunctor.{u, u, u}
+    IsIso ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map
       ((f.localizedPushforwardSquareMate V).app N)) := by
   have hs := f.isIso_mateEquiv_localizationAdj_eqToHom V
@@ -446,3 +447,4 @@ theorem Hom.isIso_localizedPullbackMate : IsIso (f.localizedPullbackMate V) := b
     (f.localizedPushforwardSquare V)).1 (f.isIso_localizedPushforwardSquareMate V)
 
 end AlgebraicGeometry.RingedSite
+end Stacks

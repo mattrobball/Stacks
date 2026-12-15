@@ -26,19 +26,21 @@ finite presentation on the site
   a module of finite presentation.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **A finite type quasi-coherent module on a quasi-compact quasi-separated algebraic space is a
 quotient of a module of finite presentation.**  Let `X` be a quasi-compact and quasi-separated
@@ -47,8 +49,8 @@ algebraic space and `M` a quasi-coherent `𝒪_X`-module of finite type.  Then t
 theorem exists_epi_of_isFinitePresentationOnSite_of_isFiniteType
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hqc : IsQuasiCompactSpace B S hS X) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X)
-    (M : Modules.{u, u} B S hS X hX) (hM : M.IsQuasicoherentOnSite) [M.IsFiniteTypeOnSite] :
-    ∃ (G : Modules.{u, u} B S hS X hX) (_ : G.IsFinitePresentationOnSite) (p : G ⟶ M), Epi p := by
+    (M : Modules.{u, u} B S hS X hX) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) [(SheafOfModules.IsFiniteTypeOnSite M)] :
+    ∃ (G : Modules.{u, u} B S hS X hX) (_ : (SheafOfModules.IsFinitePresentationOnSite G)) (p : G ⟶ M), Epi p := by
   obtain ⟨G, hG, p, hp⟩ := exists_isFinitePresentation_epi_of_isFiniteTypeOnSite B S hS hX hqc M
     (isLocallyFpGenerated_of_isQuasiCompactSpace B S hS hZ hX hqc hqs M hM)
   exact ⟨G, FpAssembly.isFinitePresentationOnSite_of_isFinitePresentation G, p, hp⟩
@@ -56,3 +58,4 @@ theorem exists_epi_of_isFinitePresentationOnSite_of_isFiniteType
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -30,9 +30,10 @@ isomorphism `Θ : f'_* ∘ i_* ≅ t_* ∘ p_*`, built from the comparisons of S
 * [Stacks Project, Tag 05VV](https://stacks.math.columbia.edu/tag/05VV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardCommRingCompIso
   pushforwardCommRingCompNatIso pushforwardCommRingCompNatIso_app pushforwardModuleFunctor)
 open Deformation.ToposThickening
@@ -42,10 +43,11 @@ attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace QuotientSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : QuotientSituation B S hS) {T T' : SchemesOver D.Y} (h : T ⟶ T')
   (hh : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h.left))
 
@@ -54,7 +56,7 @@ include hh in
 `𝒪_{X_T}`-module `𝒬` is flat over `T` (Stacks 05VV) exactly when its direct image `i_*𝒬` to
 `X_{T'}` is flat over `f'⁻¹t_*𝒪_T` along `f̃`. -/
 theorem isFlatOver_iff_isFlatOverBase_relativeSquareLeft
-    (Q : Modules.{u, u} B S hS (D.space T).obj (D.space T).property) [Q.IsQuasicoherentOnSite] :
+    (Q : Modules.{u, u} B S hS (D.space T).obj (D.space T).property) [(SheafOfModules.IsQuasicoherentOnSite Q)] :
     IsFlatOver B S hS (D.space T).property (D.projection T).hom Q ↔
       IsFlatOverBase (smallEtaleRingedToposHom B S hS (D.relativeMap h)) (D.relativeSquareLeft h)
         ((pushforwardModuleFunctor (smallEtaleRingedToposHom B S hS (D.relativeMap h)).toToposHom
@@ -75,3 +77,4 @@ end QuotientSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

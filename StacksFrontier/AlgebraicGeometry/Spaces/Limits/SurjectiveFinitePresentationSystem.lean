@@ -139,8 +139,8 @@ the hypothesis `hfiltered`, and the tag's clause says so.
 * [Stacks Project, Tag 01BB](https://stacks.math.columbia.edu/tag/01BB)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
@@ -388,9 +388,9 @@ end Stacks.DirectedCokernelSystem
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (hZ : B.Contains (⊤_ Scheme.{u}))
-    (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
+    (X : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
 
 /-- The category of `𝒪_X`-modules with sections in the universe of the schemes is abelian.
 
@@ -398,10 +398,10 @@ This is Mathlib's `SheafOfModules.instAbelian` at the universes of
 `StacksFrontier/AlgebraicGeometry/Spaces/ModulesAbelian.lean`.  It is named once, as a local
 instance, so that the kernels and cokernels of the statements below are found without instance
 search having to rediscover the sheafification instances each time. -/
-noncomputable local instance abelian_modules_of_algebraicSpace :
-    Abelian (Modules.{u, u} B S hS X hX) :=
+noncomputable local instance _root_.Stacks.AlgebraicGeometry.Space.abelian_modules_of_algebraicSpace :
+    Abelian (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX) :=
   SheafOfModules.instAbelian
-      ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X hX).O))
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X hX).O))
 
 end AlgebraicGeometry.Space
 

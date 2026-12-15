@@ -236,7 +236,7 @@ theorem gysinHomomorphismOfInvertible_flatPullback_cycleAssociatedToClosedSubsch
       (zeroSchemePullbackHom_comp f L s C p (f ≫ p) rfl) r
       (relativeDimension_zeroSchemePullbackHom f L s r hf) k) :
     gysinHomomorphismOfInvertible C (f ≫ p) (k + (r : ℤ))
-        ((Scheme.Modules.pullback f).obj L) (pullbackGlobalSections f L s)
+        ((Scheme.Modules.pullback f).obj L) (AlgebraicGeometry.pullbackGlobalSections f L s)
         ((show k + 1 + (r : ℤ) = k + (r : ℤ) + 1 by omega) ▸
           flatPullback C (f ≫ p) p f rfl r hf (k + 1)
             (cycleAssociatedToClosedSubscheme C p Z.subschemeι (k + 1))) =
@@ -249,7 +249,7 @@ theorem gysinHomomorphismOfInvertible_flatPullback_cycleAssociatedToClosedSubsch
   have hL := gysinHomomorphismOfInvertible_cycleAssociatedToClosedSubscheme C (f ≫ p)
     (k + (r : ℤ)) ((Scheme.Modules.pullback f).obj L)
     (Stacks.Divisors.sectionsOfTop ((Scheme.Modules.pullback f).obj L)
-      (pullbackGlobalSections f L s)) (Z.comap f)
+      (AlgebraicGeometry.pullbackGlobalSections f L s)) (Z.comap f)
     (by simpa only [Stacks.Divisors.sectionsOfTop_eval_top] using hZ')
     (by simpa only [Stacks.Divisors.sectionsOfTop_eval_top] using hDZ')
   have hR := gysinHomomorphismOfInvertible_cycleAssociatedToClosedSubscheme C p k L
@@ -257,7 +257,7 @@ theorem gysinHomomorphismOfInvertible_flatPullback_cycleAssociatedToClosedSubsch
     (by simpa only [Stacks.Divisors.sectionsOfTop_eval_top] using hZ)
     (by simpa only [Stacks.Divisors.sectionsOfTop_eval_top] using hDZ)
   rw [Stacks.Divisors.sectionsOfTop_eval_top ((Scheme.Modules.pullback f).obj L)
-    (pullbackGlobalSections f L s)] at hL
+    (AlgebraicGeometry.pullbackGlobalSections f L s)] at hL
   rw [Stacks.Divisors.sectionsOfTop_eval_top L s] at hR
   rw [flatPullback_cycleAssociatedToClosedSubscheme_comap f C p r hf k Z hZ, hL, hR]
   change (QuotientAddGroup.mk (cycleAssociatedToClosedSubscheme C
@@ -299,7 +299,7 @@ theorem gysinHomomorphismOfInvertible_flatPullback
       (zeroSchemePullbackHom_comp f L s C p (f ≫ p) rfl))
     (α : CycleGroup C p (k + 1)) :
     gysinHomomorphismOfInvertible C (f ≫ p) (k + (r : ℤ))
-        ((Scheme.Modules.pullback f).obj L) (pullbackGlobalSections f L s)
+        ((Scheme.Modules.pullback f).obj L) (AlgebraicGeometry.pullbackGlobalSections f L s)
         ((show k + 1 + (r : ℤ) = k + (r : ℤ) + 1 by omega) ▸
           flatPullback C (f ≫ p) p f rfl r hf (k + 1) α) =
       flatPullbackChow C ((pullbackZeroScheme f L s).subschemeι ≫ (f ≫ p))

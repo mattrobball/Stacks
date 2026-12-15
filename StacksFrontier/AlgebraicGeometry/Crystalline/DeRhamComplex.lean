@@ -192,9 +192,10 @@ restriction.
 * [Stacks Project, Tag 01CF](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -927,3 +928,4 @@ end Crystalline.GlobalCrystallineSituation
 end
 
 end
+end Stacks

@@ -53,9 +53,10 @@ The derived categories are the standard ones, `CategoryTheory.HasDerivedCategory
 * [Stacks Project, Tag 0133](https://stacks.math.columbia.edu/tag/0133)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Simplicial
 
 universe u
@@ -103,7 +104,7 @@ def derivedSpectralSequencePageOneIso (p : ℕ) (q : ℤ) :
     derivedSpectralSequence S D K a ⋙
         CategoryTheory.SpectralSequence.pageFunctor (Sheaf K AddCommGrpCat.{u}) _ 1 1 le_rfl ⋙
           HomologicalComplex.eval (Sheaf K AddCommGrpCat.{u}) _ ((p : ℤ), q) ≅
-      (restrictAb S ⦋p⦌).mapDerivedCategoryPlus ⋙
+      (Functor.mapDerivedCategoryPlus (restrictAb S ⦋p⦌)) ⋙
         (componentAugmentationPushforwardAb S D K a ⦋p⦌).rightDerivedFunctorPlus ⋙
           DerivedCategory.Plus.homologyFunctor (Sheaf K AddCommGrpCat.{u}) q :=
   Stacks.DegreewiseSpectralSequence.derivedPageOneIso (degreewisePushforwardComplex S D K a)
@@ -155,7 +156,7 @@ structure HigherDirectImageSpectralSequence where
   pageOneIso (p : ℕ) (q : ℤ) :
     sequence ⋙ CategoryTheory.SpectralSequence.pageFunctor (Sheaf K AddCommGrpCat.{u}) _ 1 1
         le_rfl ⋙ HomologicalComplex.eval (Sheaf K AddCommGrpCat.{u}) _ ((p : ℤ), q) ≅
-      (restrictAb S ⦋p⦌).mapDerivedCategoryPlus ⋙
+      (Functor.mapDerivedCategoryPlus (restrictAb S ⦋p⦌)) ⋙
         (componentAugmentationPushforwardAb S D K a ⦋p⦌).rightDerivedFunctorPlus ⋙
           DerivedCategory.Plus.homologyFunctor (Sheaf K AddCommGrpCat.{u}) q
   /-- The first page vanishes in the negative columns. -/
@@ -187,3 +188,4 @@ end Statement
 end CategoryTheory.SimplicialSiteSituation.Augmentation
 
 end
+end Stacks

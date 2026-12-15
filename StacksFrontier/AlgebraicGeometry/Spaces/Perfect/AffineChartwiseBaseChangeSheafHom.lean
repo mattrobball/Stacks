@@ -31,6 +31,7 @@ is Stacks 07A4 followed by `φ ⊗^L L(g')^*E^∨`.
 * [Stacks Project, Tag 08JF](https://stacks.math.columbia.edu/tag/08JF)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -44,11 +45,12 @@ attribute [-instance] SheafOfModules.hasBinBiprod
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -56,7 +58,7 @@ attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preserves
 
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y X' Y' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
 
 /-- **Condition (2) of Stacks 0DKG passes to the derived internal Hom out of a perfect object**
@@ -87,7 +89,7 @@ theorem affineChartwiseBaseChange_sheafHom_of_isPerfect (w : g' ≫ f = f' ≫ g
   let F := smallEtaleDerivedModulePullback B S hS g'
   let Ed := ((smallEtaleDerivedSheafHom B S hS X).obj (op E)).obj (𝟙_ _)
   let p := smallEtaleDerivedDualExactPairing X E hE
-  let p' := @ExactPairing.map _ _ _ _ (smallEtaleDerivedMonoidal X) (smallEtaleDerivedMonoidal X')
+  let p' := @CategoryTheory.ExactPairing.map _ _ _ _ (smallEtaleDerivedMonoidal X) (smallEtaleDerivedMonoidal X')
     F (smallEtaleDerivedPullbackMonoidal g') E Ed p
   have hEd : QcohDerived B S hS X Ed :=
     qcohDerived_smallEtaleDerivedSheafHom_of_isPerfect X _ _ hE
@@ -137,3 +139,4 @@ theorem affineChartwiseBaseChange_sheafHom_of_isPerfect (w : g' ≫ f = f' ≫ g
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -28,6 +28,7 @@ ambient space is.
 * [Stacks Project, Tag 0B31](https://stacks.math.columbia.edu/tag/0B31)
 -/
 
+namespace Stacks
 @[expose] public section
 
 variable {X : Type*} [TopologicalSpace X]
@@ -68,6 +69,7 @@ theorem stableUnderGeneralization_properGeneralizations [T0Space X] (x : X) :
 quasi-sober subspace. -/
 theorem quasiSober_properGeneralizations [QuasiSober X] [T0Space X] (x : X) :
     QuasiSober {y : X // y ⤳ x ∧ y ≠ x} :=
-  (stableUnderGeneralization_properGeneralizations x).quasiSober
+  (Stacks.StableUnderGeneralization.quasiSober (stableUnderGeneralization_properGeneralizations x))
 
 end
+end Stacks

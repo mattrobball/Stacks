@@ -55,21 +55,23 @@ which restriction to the small model induces.
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.instEssentiallySmallSmallEtaleRingedSite
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 alias essentiallySmall_smallEtaleRingedSite_C := instEssentiallySmallSmallEtaleRingedSite
@@ -85,8 +87,8 @@ power of `E` for `n ≥ 0`, and the `(-n)`-fold derived tensor power of the dual
 `n < 0`. -/
 def derivedTensorPower (E : DerivedCategory (Modules.{u, u} B S hS F hF)) (n : ℤ) :
     DerivedCategory (Modules.{u, u} B S hS F hF) :=
-  (Stacks.SheafOfModules.derivedTensorProductFunctor
-      (smallEtaleRingedSite B S hS F hF)).intTensorPow
+  (CategoryTheory.Functor.intTensorPow (Stacks.SheafOfModules.derivedTensorProductFunctor
+      (smallEtaleRingedSite B S hS F hF)))
     (RingedSite.derivedStructureSheaf (smallEtaleRingedSite B S hS F hF)) E
     (derivedDual B S hS F hF E) n
 
@@ -95,8 +97,8 @@ def derivedTensorPower (E : DerivedCategory (Modules.{u, u} B S hS F hF)) (n : �
 of Stacks 0DNE. -/
 def derivedTensorPowerProduct {r : ℕ} (E : Fin r → DerivedCategory (Modules.{u, u} B S hS F hF))
     (n : Fin r → ℤ) : DerivedCategory (Modules.{u, u} B S hS F hF) :=
-  (Stacks.SheafOfModules.derivedTensorProductFunctor
-      (smallEtaleRingedSite B S hS F hF)).multiTensorPow
+  (CategoryTheory.Functor.multiTensorPow (Stacks.SheafOfModules.derivedTensorProductFunctor
+      (smallEtaleRingedSite B S hS F hF)))
     (RingedSite.derivedStructureSheaf (smallEtaleRingedSite B S hS F hF)) E
     (fun j ↦ derivedDual B S hS F hF (E j)) n
 
@@ -105,8 +107,8 @@ variable {B S hS F hF}
 /-- The power `E^{⊗ n}` for `n ≥ 0` is the `n`-fold derived tensor power of `E`. -/
 theorem derivedTensorPower_natCast (E : DerivedCategory (Modules.{u, u} B S hS F hF)) (n : ℕ) :
     derivedTensorPower B S hS F hF E n =
-      (Stacks.SheafOfModules.derivedTensorProductFunctor
-        (smallEtaleRingedSite B S hS F hF)).tensorList
+      (CategoryTheory.Functor.tensorList (Stacks.SheafOfModules.derivedTensorProductFunctor
+        (smallEtaleRingedSite B S hS F hF)))
         (RingedSite.derivedStructureSheaf (smallEtaleRingedSite B S hS F hF))
         (List.replicate n E) :=
   rfl
@@ -115,11 +117,11 @@ theorem derivedTensorPower_natCast (E : DerivedCategory (Modules.{u, u} B S hS F
 theorem derivedTensorPower_neg_natCast (E : DerivedCategory (Modules.{u, u} B S hS F hF))
     {n : ℕ} (hn : 0 < n) :
     derivedTensorPower B S hS F hF E (-n) =
-      (Stacks.SheafOfModules.derivedTensorProductFunctor
-        (smallEtaleRingedSite B S hS F hF)).tensorList
+      (CategoryTheory.Functor.tensorList (Stacks.SheafOfModules.derivedTensorProductFunctor
+        (smallEtaleRingedSite B S hS F hF)))
         (RingedSite.derivedStructureSheaf (smallEtaleRingedSite B S hS F hF))
         (List.replicate n (derivedDual B S hS F hF E)) :=
-  Functor.intTensorPow_neg_natCast _ _ _ _ hn
+  CategoryTheory.Functor.intTensorPow_neg_natCast _ _ _ _ hn
 
 /-- The power `E^{⊗ 0}` is the structure sheaf. -/
 @[simp]
@@ -145,8 +147,8 @@ theorem derivedTensorPower_neg_one (E : DerivedCategory (Modules.{u, u} B S hS F
 theorem derivedTensorPowerProduct_eq {r : ℕ}
     (E : Fin r → DerivedCategory (Modules.{u, u} B S hS F hF)) (n : Fin r → ℤ) :
     derivedTensorPowerProduct B S hS F hF E n =
-      (Stacks.SheafOfModules.derivedTensorProductFunctor
-        (smallEtaleRingedSite B S hS F hF)).tensorList
+      (CategoryTheory.Functor.tensorList (Stacks.SheafOfModules.derivedTensorProductFunctor
+        (smallEtaleRingedSite B S hS F hF)))
         (RingedSite.derivedStructureSheaf (smallEtaleRingedSite B S hS F hF))
         (List.ofFn fun j ↦ derivedTensorPower B S hS F hF (E j) (n j)) :=
   rfl
@@ -162,8 +164,9 @@ theorem derivedTensorPowerProduct_mem (P : DerivedCategory (Modules.{u, u} B S h
     {r : ℕ} {E : Fin r → DerivedCategory (Modules.{u, u} B S hS F hF)} (hE : ∀ j, P (E j))
     (hE' : ∀ j, P (derivedDual B S hS F hF (E j))) (n : Fin r → ℤ) :
     P (derivedTensorPowerProduct B S hS F hF E n) :=
-  Functor.multiTensorPow_mem _ _ P hone hT hE hE' n
+  CategoryTheory.Functor.multiTensorPow_mem _ _ P hone hT hE hE' n
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

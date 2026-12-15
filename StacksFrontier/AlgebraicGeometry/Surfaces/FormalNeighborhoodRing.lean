@@ -56,13 +56,15 @@ Stacks 01R2, 01WX and 0B3P).
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} (D : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData)
 
 /-- The `(n + 1)`-st infinitesimal thickening of the closed subscheme cut out by an ideal
 sheaf, namely the subscheme cut out by the `(n + 1)`-st power of the ideal sheaf. -/
@@ -71,16 +73,16 @@ sheaf, namely the subscheme cut out by the `(n + 1)`-st power of the ideal sheaf
   sga "2 XII 2.1",
   sga "3 III 0.1.7" "(1), special case",
   sga "3 XI 6.9"]
-public abbrev thickening (n : ℕ) : Scheme.{u} := (D ^ (n + 1)).subscheme
+public abbrev thickening (n : ℕ) : AlgebraicGeometry.Scheme.{u} := (D ^ (n + 1)).subscheme
 
 /-- Restriction of global functions from the `(n + 2)`-nd infinitesimal thickening to the
 `(n + 1)`-st, induced by the inclusion `D ^ (n + 2) ≤ D ^ (n + 1)` of ideal sheaves. -/
 public def thickeningRestriction (n : ℕ) :
     Γ(thickening D (n + 1), ⊤) →+* Γ(thickening D n, ⊤) :=
-  (inclusion
+  (AlgebraicGeometry.Scheme.IdealSheafData.inclusion
     (show D ^ (n + 2) ≤ D ^ (n + 1) from
-      le_def.mpr (fun U ↦ by
-        simp only [ideal_pow]
+      AlgebraicGeometry.Scheme.IdealSheafData.le_def.mpr (fun U ↦ by
+        simp only [AlgebraicGeometry.Scheme.IdealSheafData.ideal_pow]
         exact Ideal.pow_le_pow_right (by omega)))).appTop.hom
 
 /-- The ring of compatible global functions on all the positive infinitesimal thickenings
@@ -151,3 +153,4 @@ public theorem iInf_ker_formalNeighborhoodProjection :
   exact (Submodule.mem_bot _).mpr (Subtype.ext (funext h))
 
 end AlgebraicGeometry.Scheme.IdealSheafData
+end Stacks

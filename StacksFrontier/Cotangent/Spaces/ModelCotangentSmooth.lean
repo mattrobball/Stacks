@@ -39,48 +39,50 @@ comparison, so a sheaf vanishing over them vanishes.
 * [Stacks Project, Tag 04JS](https://stacks.math.columbia.edu/tag/04JS)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe t u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T : BigFppfOver B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T : BigFppfOver B S hS}
   {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace T)
 
 /-- **Over an object of the model lying over an affine étale chart, the sections of `𝒪_X` are a
 smooth algebra over `Λ = Γ(T, 𝒪_T)`**, for `f` smooth and `T` affine: the ring map is that of
 global sections of the smooth morphism of affine schemes `U ⟶ T` of the chart. -/
 theorem smooth_modelSectionsAlgebraMap (hf : IsSmooth B S hS f.hom)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (W : (modelTopos X).C)
-    (hW : IsAffine (chartScheme ((smallEtaleModelEquiv B S hS X).inverse.obj W))) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (W : (modelTopos X).C)
+    (hW : AlgebraicGeometry.IsAffine (chartScheme ((smallEtaleModelEquiv B S hS X).inverse.obj W))) :
     ((modelConstantBaseMap f ≫ (modelTowerMap f).hom).app (op W)).hom.Smooth := by
   rw [modelSectionsAlgebraMap_eq]
   let d := affineTargetChartDiagram f ((smallEtaleModelEquiv B S hS X).inverse.obj W)
-  have hsm : Smooth ((BigFppfOver.toScheme B S hS).map d.g) :=
+  have hsm : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map d.g) :=
     hf d.U.obj.left d.V.obj.left d.U.obj.hom d.V.obj.hom d.g d.U.property d.V.property d.comm.symm
-  have : IsAffine (unop ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).op.obj
+  have : AlgebraicGeometry.IsAffine (unop ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).op.obj
       (op ((smallEtaleModelEquiv B S hS X).inverse.obj W)))) := hW
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left) := hT
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
-  exact HasRingHomProperty.appTop (P := @Smooth) _ hsm
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left) := hT
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
+  exact AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.Smooth) _ hsm
 
 /-- **Over an affine étale chart, the sections of `H^i(L_{X/T})` vanish for `i ≠ 0`**, for `f`
 smooth and `T` affine: they are `H^i(L_{𝒪(U)/Λ})` (sheafification not changing them), which
 vanishes for the smooth ring map `Λ → 𝒪(U)` (Stacks 08R5). -/
 theorem subsingleton_modelCotangentHomology_obj (hf : IsSmooth B S hS f.hom)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (i : ℤ) (hi : i ≠ 0)
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (i : ℤ) (hi : i ≠ 0)
     (U : AffineEtale B S hS X.obj) :
     Subsingleton (((modelRingedToposHom f).cotangentComplex.homology i).val.obj
       (op ((modelAffineChartFunctor X).obj U))) := by
   let W := (modelAffineChartFunctor X).obj U
-  have hW : IsAffine (chartScheme ((smallEtaleModelEquiv B S hS X).inverse.obj W)) :=
+  have hW : AlgebraicGeometry.IsAffine (chartScheme ((smallEtaleModelEquiv B S hS X).inverse.obj W)) :=
     (IsAffineChart B S hS X.obj).prop_of_iso ((smallEtaleModelEquiv B S hS X).unitIso.app U.obj)
       U.property
   let : Algebra (baseRing B S hS T) ((modelTopos X).O.obj.obj (op W)) :=
@@ -111,7 +113,7 @@ degree `0`**: for `f : X ⟶ T` smooth with `T` affine, `H^i(L_{X/T}) = 0` for `
 model of the small étale site of `X`. Its sections vanish over the affine étale charts
 (Stacks 08R5 chart by chart), which are a covering family (Stacks 04JS). -/
 theorem isZero_homology_modelCotangentComplex_of_isSmooth
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (hf : IsSmooth B S hS f.hom)
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (hf : IsSmooth B S hS f.hom)
     (i : ℤ) (hi : i ≠ 0) :
     IsZero ((modelRingedToposHom f).cotangentComplex.homology i) := by
   let N := (modelRingedToposHom f).cotangentComplex.homology i
@@ -131,7 +133,7 @@ cohomology sheaf placed in degree `0`**: for `f : X ⟶ T` smooth with `T` affin
 vanishes in positive degrees and its cohomology vanishes in negative degrees
 (`AlgebraicGeometry.Space.isZero_homology_modelCotangentComplex_of_isSmooth`). -/
 def modelCotangentComplexDerivedIsoOfIsSmooth
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (hf : IsSmooth B S hS f.hom) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (hf : IsSmooth B S hS f.hom) :
     (modelRingedToposHom f).cotangentComplexDerived ≅
       (DerivedCategory.singleFunctor _ 0).obj
         ((modelRingedToposHom f).cotangentComplex.homology 0) := by
@@ -156,3 +158,4 @@ def modelCotangentComplexDerivedIsoOfIsSmooth
 end AlgebraicGeometry.Space
 
 end
+end Stacks

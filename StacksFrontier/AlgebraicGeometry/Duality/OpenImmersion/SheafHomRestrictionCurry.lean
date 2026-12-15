@@ -67,8 +67,8 @@ compared here.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -207,7 +207,7 @@ def pullIsoRestrictD :
     pull g ≅ restrictD (Stacks.SheafOfModules.ringedSite B.sheaf) g.opensRange ⋙
       ((overEquivDerivedEquivalence B g.opensRange).trans
         (pullbackDerivedEquivalence g.isoOpensRange.hom)).functor :=
-  (Scheme.Modules.derivedRestrictIsoDerivedPullback g).symm ≪≫
+  (AlgebraicGeometry.Scheme.Modules.derivedRestrictIsoDerivedPullback g).symm ≪≫
     Stacks.SheafOfModules.derivedRestrictFactorIso g ≪≫
     Functor.isoWhiskerRight (Stacks.SheafOfModules.derivedOverFunctorEquiv g.opensRange).symm _ ≪≫
     Functor.associator _ _ _ ≪≫

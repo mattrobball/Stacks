@@ -66,40 +66,42 @@ and `CategoryTheory.IsGrothendieckAbelian.of_equivalence` transports them along 
 * [Stacks Project, Tag 07D8](https://stacks.math.columbia.edu/tag/07D8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **An algebraic stack has a presentation whose space of objects is a scheme.**  The
 presentation of Stacks 04T3 (`AlgebraicGeometry.Stack.nonempty_groupoidPresentation`) is the
 self-intersection groupoid of Stacks 04T4 (4) of a presentation `𝒮_W → 𝒳` by a scheme `W`, and
 its space of objects is the algebraic space of `W`. -/
 theorem exists_groupoidPresentation_objects_eq
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val) :
     ∃ (P : GroupoidPresentation B S hS 𝒳.val) (W : BigFppfOver B S hS),
       P.groupoid.objects = schemeSpace W := by
   obtain ⟨_hfib, ⟨⟨-, -⟩, -, W, f, hf, hfprop⟩⟩ := id h𝒳
-  let 𝒰 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+  let 𝒰 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
     schemeFibredCategory B S hS W
   let F : 𝒰 ⟶ 𝒳 := Bicategory.InducedBicategory.mkHom f
   let U : AlgebraicSpaces B S hS := ⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩
   let eU : StacksRepresentableCFG.EquivalenceOver
-      𝒰.val.p (presheafOfCategories (U.obj ⋙ typeToCat)).p :=
-    PresheafOfCategories.sliceElementsEquivalenceOver W
+      𝒰.val.p (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p :=
+    CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W
   obtain ⟨Robj, hRobj, ⟨eR₀⟩⟩ :=
     SelfIntersection.isRepresentableByAlgebraicSpace_relation_of_isAlgebraicStack
       B S hS 𝒰 𝒳 F.hom h𝒳 (isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS W)
   let R : AlgebraicSpaces B S hS := ⟨Robj, hRobj⟩
   let eR : StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS 𝒰 𝒳 F.hom).val.p
-      (presheafOfCategories (R.obj ⋙ typeToCat)).p := eR₀
+      (CategoryTheory.presheafOfCategories (R.obj ⋙ typeToCat)).p := eR₀
   have hsmooth : HasRelativeProperty.{u, u, u + 1, u} B S hS
       (Space.smoothMorphismProperty B S hS) F hf :=
     fun V y hy G hG he => (hfprop V y hy G hG he).2
@@ -201,7 +203,7 @@ theorem exists_quasicoherentCoherator :
           .fppf)).ι ⊣ Q),
       ∀ M : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
           𝒳.val.isFiberedInGroupoids .fppf),
-        M.IsQuasicoherentOnSite → IsIso (adj.counit.app M) := by
+        (SheafOfModules.IsQuasicoherentOnSite M) → IsIso (adj.counit.app M) := by
   have := isLeftAdjoint_quasicoherentInclusion 𝒳
   exact ⟨_, Adjunction.ofIsLeftAdjoint _, fun M hM =>
     (Adjunction.isIso_counit_app_iff_mem_essImage _).mpr ⟨⟨M, hM⟩, ⟨Iso.refl _⟩⟩⟩
@@ -209,3 +211,4 @@ theorem exists_quasicoherentCoherator :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

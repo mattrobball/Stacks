@@ -50,15 +50,17 @@ universes.
 * [Stacks Project, Lemma 20.49.2 (Tag 09VA)](https://stacks.math.columbia.edu/tag/09VA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 universe d d' u
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- An exact functor carries an approximation to an approximation, up to an isomorphism. -/
 private theorem homologyMap_map_comp_hom {C D : Type*} [Category C] [Abelian C] [Category D]
@@ -127,8 +129,8 @@ public theorem isDirectSummandOfFiniteFree_compareInverse {A : OXMod.{u, u} (D.b
   obtain ⟨n, ⟨ρ⟩⟩ := (isDirectSummandOfFiniteFree_iff_retract _).mp hA
   exact (isDirectSummandOfFiniteFree_iff_retract _).mpr
     ⟨n, ⟨(ρ.map (D.compareInverse)).trans
-      (((D.compareInverse).retractMapBiproduct
-          (fun _ : Fin n => structureModule (D.basespace))).trans
+      (((CategoryTheory.Functor.retractMapBiproduct (D.compareInverse)
+          (fun _ : Fin n => structureModule (D.basespace)))).trans
         (Retract.ofIso (biproduct.mapIso fun _ => D.inverseUnitIso)))⟩⟩
 
 /-- **`Ψ` carries a strictly perfect complex of `𝒪_{X|W}`-modules to a strictly perfect complex of
@@ -227,3 +229,4 @@ public theorem isPseudoCoherentFrom_derivedRestrictModules
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

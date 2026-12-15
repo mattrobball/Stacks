@@ -43,7 +43,7 @@ attribute [local instance] HasDerivedCategory.standard
 as a `k`-module via pushforward to `Spec k`, is zero. -/
 @[sga "7 XXII 6.2" "special case"]
 theorem isZero_structureSheafCohomology_projToSpecCoeff_one (k : Type u) [Field k] :
-    IsZero (structureSheafCohomology (projToSpecCoeff k 1) 1) := by
+    IsZero (AlgebraicGeometry.structureSheafCohomology (projToSpecCoeff k 1) 1) := by
   have hunit : IsZero (((Stacks.Cohomology.sectionsFunctor
       (AlgebraicGeometry.Proj (polyGrading k 1)) ⊤).rightDerived 1).obj
         (SheafOfModules.unit (AlgebraicGeometry.Proj (polyGrading k 1)).ringCatSheaf)) :=
@@ -52,13 +52,13 @@ theorem isZero_structureSheafCohomology_projToSpecCoeff_one (k : Type u) [Field 
         (AlgebraicGeometry.Proj (polyGrading k 1)) ⊤).rightDerived 1).mapIso
           (twistingSheafZeroIsoUnit (polyGrading k 1))).symm
   refine IsZero.of_iso ?_
-    (structureSheafCohomologyIsoCohomologyOverField k (projToSpecCoeff k 1) 1)
+    (AlgebraicGeometry.structureSheafCohomologyIsoCohomologyOverField k (projToSpecCoeff k 1) 1)
   rw [ModuleCat.isZero_iff_subsingleton] at hunit ⊢
   exact hunit
 
 /-- The genus of the projective line `𝐏¹_k` is zero. -/
 @[simp] theorem genus_projToSpecCoeff_one (k : Type u) [Field k] :
-    genus (projToSpecCoeff k 1) = 0 := by
+    AlgebraicGeometry.genus (projToSpecCoeff k 1) = 0 := by
   have := ModuleCat.subsingleton_of_isZero (isZero_structureSheafCohomology_projToSpecCoeff_one k)
   exact Module.finrank_zero_of_subsingleton
 

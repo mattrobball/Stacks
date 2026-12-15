@@ -78,7 +78,7 @@ power of `𝔪`, and the regularity of the transported parameter — are explici
 
 @[expose] public section
 
-open IsLocalRing AlgebraicGeometry Stacks.Localization
+open IsLocalRing Stacks.Localization
 
 namespace Stacks.Chow
 
@@ -314,7 +314,7 @@ theorem fibreLocalRingHom_algebraMap (s : Ideal E) [s.IsPrime] (d : D) :
       algebraMap E (Localization.AtPrime s) (algebraMap D E d) :=
   Localization.localRingHom_to_map _ _ _ _ d
 
-variable (P : TameSymbolPreparation a D)
+variable (P : Stacks.AlgebraicGeometry.TameSymbolPreparation a D)
 
 /-- The transported parameter at a maximal ideal `𝔯` of `E`: the image of the parameter at the
 maximal ideal of `D` below `𝔯`. -/
@@ -344,7 +344,7 @@ noncomputable def tameSymbolPreparationComp [Module.Finite D E]
     (hquot : ∃ n : ℕ, maximalIdeal A ^ n • (⊤ : Submodule A E) ≤
       LinearMap.range (Algebra.linearMap A E))
     (hreg : ∀ (s : Ideal E) (_ : s.IsMaximal), IsRegular (tameSymbolTransportedParameter P s)) :
-    TameSymbolPreparation a E where
+    Stacks.AlgebraicGeometry.TameSymbolPreparation a E where
   finite := letI := P.finite; Module.Finite.trans D E
   algebraMap_injective := by
     rw [IsScalarTower.algebraMap_eq A D E]

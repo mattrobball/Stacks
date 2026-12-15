@@ -22,9 +22,10 @@ isomorphism) with inverse `f⁻¹ = AlgebraicGeometry.RingedToposHom.inverse f`,
   compose to the identity.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v u w v' u' w' v'' u'' w''
 
@@ -73,3 +74,4 @@ def TwoIso.compInverseCompRingedToposEquivalenceTwoIso (g : RingedToposHom X Z)
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

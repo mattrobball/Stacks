@@ -100,7 +100,7 @@ theorem isRelativeCycle_familyAssociatedToClosedSubscheme_of_flat {X S Z : Schem
     (f : X ⟶ S) [LocallyOfFiniteType f] [IsLocallyNoetherian S] (i : Z ⟶ X)
     [IsClosedImmersion i] [Flat (i ≫ f)] (r : ℕ)
     (hZ : ∀ s : S,
-      topologicalKrullDim (pullback i (f.fiberι s) : Scheme.{u}) ≤ (r : WithBot ℕ∞)) :
+      topologicalKrullDim (Limits.pullback i (f.fiberι s) : Scheme.{u}) ≤ (r : WithBot ℕ∞)) :
     IsRelativeCycle f r (familyAssociatedToClosedSubscheme f i r) := by
   rw [familyAssociatedToClosedSubscheme_eq_familyAssociatedToModule f i r hZ]
   exact isRelativeCycle_familyAssociatedToModule_of_isFlatOver f
@@ -135,10 +135,10 @@ applies to it. -/
 theorem isRelativeCycle_compFamily_familyAssociatedToClosedSubscheme {X Y S Z W : Scheme.{u}}
     (f : X ⟶ Y) [LocallyOfFiniteType f] (g : Y ⟶ S) [LocallyOfFiniteType g]
     [IsLocallyNoetherian S] (r e : ℕ) (i : Z ⟶ X) [IsClosedImmersion i] [Flat (i ≫ f)]
-    (hZ : ∀ y : Y, topologicalKrullDim (pullback i (f.fiberι y) : Scheme.{u}) ≤ (r : WithBot ℕ∞))
+    (hZ : ∀ y : Y, topologicalKrullDim (Limits.pullback i (f.fiberι y) : Scheme.{u}) ≤ (r : WithBot ℕ∞))
     (j : W ⟶ Y) [IsClosedImmersion j] [Flat (j ≫ g)]
     (hW : ∀ t : S,
-      topologicalKrullDim (pullback j (g.fiberι t) : Scheme.{u}) ≤ (e : WithBot ℕ∞)) :
+      topologicalKrullDim (Limits.pullback j (g.fiberι t) : Scheme.{u}) ≤ (e : WithBot ℕ∞)) :
     IsRelativeCycle (f ≫ g) (r + e)
       (compFamily f g r e (familyAssociatedToClosedSubscheme f i r)
         (familyAssociatedToClosedSubscheme g j e)) := by

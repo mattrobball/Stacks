@@ -50,11 +50,13 @@ everything is stated at `max w a`.
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe v u w a
 
 namespace ExteriorAlgebra
+open scoped _root_.ExteriorAlgebra
 
 /-! ### The exterior powers, indexed by the integers -/
 
@@ -151,6 +153,7 @@ theorem intPowMapₛₗ_coe {R S : Type*} [CommRing R] [CommRing S] {M : Type*} 
 end ExteriorAlgebra
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 /-! ### The presheaves of sectionwise exterior powers, and their graded algebra -/
 
@@ -178,7 +181,7 @@ noncomputable def exteriorAlgebraPieceAb (n : ℤ)
       (fun r => congrArg (fun φ : (O ⋙ forget₂ _ RingCat).obj X ⟶
         (O ⋙ forget₂ _ RingCat).obj X => (ConcreteCategory.hom φ) r)
         ((O ⋙ forget₂ _ RingCat).map_id X))
-      (fun m => F.map_id_apply_ungraded X m) x
+      (fun m => (map_id_apply_ungraded F X m)) x
   map_comp {X _ Z} f g := by
     refine AddCommGrpCat.hom_ext (AddMonoidHom.ext fun x => Subtype.ext ?_)
     exact ExteriorAlgebra.mapₛₗ_eq_comp (F.restrictₛₗ f) (F.restrictₛₗ g) (F.restrictₛₗ (f ≫ g))
@@ -334,3 +337,4 @@ theorem exteriorAlgebraGen_squareZero (X : Cᵒᵖ) (m : F.obj X) :
 end Exterior
 
 end PresheafOfModules
+end Stacks

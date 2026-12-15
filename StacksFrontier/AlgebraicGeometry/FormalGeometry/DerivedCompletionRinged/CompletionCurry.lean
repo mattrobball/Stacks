@@ -72,17 +72,19 @@ file.
 * [Stacks Project, Tag 099F](https://stacks.math.columbia.edu/tag/099F)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasMapBifunctor
 
@@ -91,7 +93,7 @@ section Derived
 attribute [local instance] HasDerivedCategory.standard
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **Derived internal Hom into a Čech completion**, which is the first step of the `hΦ`
 hypothesis of `isRightAdjoint_ι_isDerivedComplete_of_completion`: for every `A` and `K` in
@@ -143,3 +145,4 @@ end Derived
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

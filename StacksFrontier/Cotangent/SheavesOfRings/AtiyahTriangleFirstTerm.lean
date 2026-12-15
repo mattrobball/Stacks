@@ -64,14 +64,15 @@ transitivity `M ⊗_𝒫 ε_*𝒩 ≅ ε_*((M ⊗_𝒫 π^{-1}ℬ) ⊗_{π^{-1}�
 * [Stacks Project, Tag 03CZ](https://stacks.math.columbia.edu/tag/03CZ), extension of scalars.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry.SheafOfModules (moduleSheaves derivationsFunctor)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleSheaves derivationsFunctor)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
 open Stacks.Sheaves.RingedToposModules (commRingSheaf commRingSheafMap extendScalars)
 open Stacks.SimplicialModules (projection projectionTopology projectionRing projectionCommRing
@@ -81,6 +82,7 @@ open Stacks.SimplicialModules.TensorUncurry (tensorUncurryIso)
 universe u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
@@ -259,3 +261,4 @@ theorem exists_resolutionAtiyahClass_mem_distinguished
 end CategoryTheory.Sheaf
 
 end
+end Stacks

@@ -52,6 +52,7 @@ directly and only the twist has to be handled by hand.
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
 namespace RightModule
@@ -213,3 +214,4 @@ variable (f : HomogeneousMap M N 0) (hf : homD f = 0)
 end RightModule
 
 end DGCategory
+end Stacks

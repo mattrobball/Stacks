@@ -79,10 +79,10 @@ stalk map an epimorphism of modules, hence surjective. -/
 theorem surjective_stalkLinearMap_of_notMem_supp_cokernel {X : Scheme.{u}} {M N : X.Modules}
     (φ : M ⟶ N) (x : X)
     (hx : x ∉ (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules (cokernel φ)).supp) :
-    Function.Surjective (AlgebraicGeometry.stalkLinearMap M N φ x) := by
+    Function.Surjective (Root.AlgebraicGeometry.stalkLinearMap M N φ x) := by
   let T := AlgebraicGeometry.SheafOfModules.stalkFunctor X.ringCatSheaf x
-  have hx' : x ∉ _root_.SheafOfModules.supp (cokernel φ) := fun hs =>
-    hx (by rwa [_root_.SheafOfModules.supp_eq_moduleSheaf_supp])
+  have hx' : x ∉ SheafOfModules.supp (cokernel φ) := fun hs =>
+    hx (by rwa [SheafOfModules.supp_eq_moduleSheaf_supp])
   have hzero : IsZero (T.obj (cokernel φ)) := ModuleCat.isZero_iff_subsingleton.mpr
     ⟨fun α β => sub_eq_zero.mp (Classical.byContradiction fun hne => hx' ⟨α - β, hne⟩)⟩
   exact (ModuleCat.epi_iff_surjective (T.map φ)).mp <| Abelian.epi_of_cokernel_π_eq_zero _
@@ -143,7 +143,7 @@ theorem exists_isUnit_germ_mul_eq_of_notMem_denominatorBadLocus
     {ξ : X} (hξV : ξ ∈ V)
     (hbas : Stacks.Divisors.IsStalkBasis L ξ ((L.presheaf.germ V ξ hξV).hom e))
     (hb : (X.presheaf.germ V ξ hξV).hom b ∈ nonZeroDivisors (X.presheaf.stalk ξ))
-    (hξ : ξ ∉ denominatorBadLocus X L s) :
+    (hξ : ξ ∉ AlgebraicGeometry.denominatorBadLocus X L s) :
     ∃ v : X.presheaf.stalk ξ, IsUnit v ∧
       (X.presheaf.germ V ξ hξV).hom a = v * (X.presheaf.germ V ξ hξV).hom b := by
   have hone : (1 : X.presheaf.stalk ξ) ∈
@@ -219,12 +219,12 @@ theorem componentDivisorCycle_apply_eq_zero_of_notMem_denominatorBadLocus
     (hδη : relativeDimension C.dimensionFunction f η = k + 1)
     (hspec : η ⤳ ξ)
     (hδξ : relativeDimension C.dimensionFunction f ξ = k)
-    (hmin : (integralComponentAt η).stalkIdeal ξ ∈ minimalPrimes (X.presheaf.stalk ξ))
-    (hξ : ξ ∉ denominatorBadLocus X L s) :
+    (hmin : (AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal (integralComponentAt η) ξ) ∈ minimalPrimes (X.presheaf.stalk ξ))
+    (hξ : ξ ∉ AlgebraicGeometry.denominatorBadLocus X L s) :
     (componentDivisorCycle C f L s hL hs hη hδη).val ξ = 0 := by
   have hNoeth := LocallyOfFiniteType.isLocallyNoetherian f
   have hint := isIntegral_integralComponentAt η
-  have hLN := (integralComponentAt η).isLocallyNoetherian_subscheme
+  have hLN := (AlgebraicGeometry.Scheme.IdealSheafData.isLocallyNoetherian_subscheme (integralComponentAt η))
   obtain ⟨V, hξV, hVaff, a, b, e, ha, hb, hbas, hbt, hιpres, hmulpres⟩ :=
     exists_affineOpen_sectionRatio_denominator_presentations X L s hL hs ξ
   have hnz : ∀ {c : Γ(X, V)}, c ∈ nonZeroDivisors Γ(X, V) →

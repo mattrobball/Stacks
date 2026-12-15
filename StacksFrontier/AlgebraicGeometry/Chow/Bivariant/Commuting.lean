@@ -95,7 +95,7 @@ variable (C : ChowSituation.{u}) {X Z₁ Z₂ : Scheme.{u}} (sX : X ⟶ C.S) (f�
 `t : T ⟶ X`: it sends a point to the same triple of points of `Z₁`, `Z₂` and `T`, read in the
 other order. It is an isomorphism, with inverse the same morphism for the pair `(f₂, f₁)`. -/
 def commuteComparisonHom {T : Scheme.{u}} (t : T ⟶ X) :
-    pullback f₁ (pullback.fst f₂ t ≫ f₂) ⟶ pullback f₂ (pullback.fst f₁ t ≫ f₁) :=
+    Limits.pullback f₁ (pullback.fst f₂ t ≫ f₂) ⟶ Limits.pullback f₂ (pullback.fst f₁ t ≫ f₁) :=
   pullback.lift (pullback.snd f₁ (pullback.fst f₂ t ≫ f₂) ≫ pullback.fst f₂ t)
     (pullback.lift (pullback.fst f₁ (pullback.fst f₂ t ≫ f₂))
       (pullback.snd f₁ (pullback.fst f₂ t ≫ f₂) ≫ pullback.snd f₂ t)
@@ -134,7 +134,7 @@ theorem commuteComparisonHom_snd_snd {T : Scheme.{u}} (t : T ⟶ X) :
 @[simp]
 theorem commuteComparisonHom_comp_commuteComparisonHom {T : Scheme.{u}} (t : T ⟶ X) :
     commuteComparisonHom f₁ f₂ t ≫ commuteComparisonHom f₂ f₁ t =
-      𝟙 (pullback f₁ (pullback.fst f₂ t ≫ f₂)) := by
+      𝟙 (Limits.pullback f₁ (pullback.fst f₂ t ≫ f₂)) := by
   refine pullback.hom_ext ?_ (pullback.hom_ext ?_ ?_) <;> simp
 
 /-- The comparison morphism of the two iterated base changes is an isomorphism. -/
@@ -163,7 +163,7 @@ theorem commuteComparisonHom_comp_structureMorphism {T : Scheme.{u}} (t : T ⟶ 
 `t : T ⟶ X`, induced by the symmetry `Z₁ ×_X Z₂ ≅ Z₂ ×_X Z₁` of the fibre product. It is an
 isomorphism, with inverse the same morphism for the pair `(f₂, f₁)`. -/
 def compositeComparisonHom {T : Scheme.{u}} (t : T ⟶ X) :
-    pullback (pullback.snd f₁ f₂ ≫ f₂) t ⟶ pullback (pullback.snd f₂ f₁ ≫ f₁) t :=
+    Limits.pullback (pullback.snd f₁ f₂ ≫ f₂) t ⟶ Limits.pullback (pullback.snd f₂ f₁ ≫ f₁) t :=
   pullback.lift
     (pullback.fst (pullback.snd f₁ f₂ ≫ f₂) t ≫ (pullbackSymmetry f₁ f₂).hom)
     (pullback.snd (pullback.snd f₁ f₂ ≫ f₂) t)
@@ -187,7 +187,7 @@ theorem compositeComparisonHom_snd {T : Scheme.{u}} (t : T ⟶ X) :
 @[simp]
 theorem compositeComparisonHom_comp_compositeComparisonHom {T : Scheme.{u}} (t : T ⟶ X) :
     compositeComparisonHom f₁ f₂ t ≫ compositeComparisonHom f₂ f₁ t =
-      𝟙 (pullback (pullback.snd f₁ f₂ ≫ f₂) t) := by
+      𝟙 (Limits.pullback (pullback.snd f₁ f₂ ≫ f₂) t) := by
   refine pullback.hom_ext (pullback.hom_ext ?_ ?_) ?_ <;> simp
 
 /-- The comparison morphism of the two composites is an isomorphism. -/
@@ -211,7 +211,7 @@ theorem compositeComparisonHom_comp_structureMorphism {T : Scheme.{u}} (t : T �
 `(Z₁ ×_X Z₂) ×_X T`, where the cap operation of the composite `res(c₁) ∘ c₂` lands: the two
 pastings of the same pair of fibre squares. -/
 abbrev compositeTargetHom {T : Scheme.{u}} (t : T ⟶ X) :
-    pullback f₁ (pullback.fst f₂ t ≫ f₂) ⟶ pullback (pullback.snd f₁ f₂ ≫ f₂) t :=
+    Limits.pullback f₁ (pullback.fst f₂ t ≫ f₂) ⟶ Limits.pullback (pullback.snd f₁ f₂ ≫ f₂) t :=
   (pullbackLeftPullbackSndIso f₁ f₂ (pullback.fst f₂ t)).inv ≫
     (pullbackRightPullbackFstIso f₂ t (pullback.snd f₁ f₂)).hom
 

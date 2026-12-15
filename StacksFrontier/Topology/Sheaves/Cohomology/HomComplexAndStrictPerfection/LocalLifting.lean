@@ -44,7 +44,7 @@ complexes of `𝒪_X`-modules have cohomology sheaves are found automatically.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 
 namespace Stacks.Cohomology
 
@@ -71,7 +71,7 @@ theorem exists_local_lift_homotopy (α : E ⟶ F) (f : G ⟶ F) (a : ℤ)
             (ComplexShape.up ℤ)).map α)) := by
   have hcone := AlgebraicGeometry.RingedSpace.isZero_homology_mappingCone f a hf_gt hf_a
   intro x
-  obtain ⟨U, hx, hzero⟩ := RingedSpace.exists_local_homotopy_zero_of_isZero_homology
+  obtain ⟨U, hx, hzero⟩ := AlgebraicGeometry.RingedSpace.exists_local_homotopy_zero_of_isZero_homology
     (α := α ≫ CochainComplex.mappingCone.inr f) a hE hEa hcone x
   let COpen := SheafOfModules.{u} ((structureSheafOfRings X).over U)
   let : HasFiniteBiproducts COpen := HasFiniteBiproducts.of_hasFiniteProducts

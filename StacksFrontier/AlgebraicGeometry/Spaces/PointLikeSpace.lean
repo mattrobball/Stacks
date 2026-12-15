@@ -119,9 +119,10 @@ that ring map; the field of invariants survives only as the carrier type.
 * [Stacks Project, Tag 03DZ](https://stacks.math.columbia.edu/tag/03DZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
 open Stacks.Spaces
 
 universe u
@@ -146,8 +147,8 @@ private theorem isFiniteLocallyFree_of_etale_quasiCompact {Y Z : Scheme.{u}} [Is
 `S` with the restriction of a representable presheaf on schemes over `S`. -/
 private theorem yonedaMapIso_naturality (B : BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) {X Y : BigFppfOver B S hS} (m : X ⟶ Y) :
-    yoneda.map m ≫ ((Over.post (X := B.obj hS) B.inclusion).yonedaMapIso Y).hom
-      = ((Over.post (X := B.obj hS) B.inclusion).yonedaMapIso X).hom ≫
+    yoneda.map m ≫ ((CategoryTheory.Functor.yonedaMapIso (Over.post (X := B.obj hS) B.inclusion) Y)).hom
+      = ((CategoryTheory.Functor.yonedaMapIso (Over.post (X := B.obj hS) B.inclusion) X)).hom ≫
         (Over.post (X := B.obj hS) B.inclusion).op.whiskerLeft
           (yoneda.map ((Over.post (X := B.obj hS) B.inclusion).map m)) := by
   ext A a
@@ -166,11 +167,11 @@ comparison isomorphisms of `AlgebraicGeometry.Space.yonedaMapIso_naturality`. -/
 private theorem sourceMap_targetMap_relation (B : BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
     {R U : BigFppfOver B S hS} (s t : R ⟶ U) :
-    (yoneda.map s ≫ ((Over.post (X := B.obj hS) B.inclusion).yonedaMapIso U).hom
-        = ((Over.post (X := B.obj hS) B.inclusion).yonedaMapIso R).hom ≫
+    (yoneda.map s ≫ ((CategoryTheory.Functor.yonedaMapIso (Over.post (X := B.obj hS) B.inclusion) U)).hom
+        = ((CategoryTheory.Functor.yonedaMapIso (Over.post (X := B.obj hS) B.inclusion) R)).hom ≫
           Stacks.Groupoids.sourceMap (Over.post B.inclusion) (relation B S hS s t)) ∧
-      (yoneda.map t ≫ ((Over.post (X := B.obj hS) B.inclusion).yonedaMapIso U).hom
-        = ((Over.post (X := B.obj hS) B.inclusion).yonedaMapIso R).hom ≫
+      (yoneda.map t ≫ ((CategoryTheory.Functor.yonedaMapIso (Over.post (X := B.obj hS) B.inclusion) U)).hom
+        = ((CategoryTheory.Functor.yonedaMapIso (Over.post (X := B.obj hS) B.inclusion) R)).hom ≫
           Stacks.Groupoids.targetMap (Over.post B.inclusion) (relation B S hS s t)) := by
   obtain ⟨hrs, hrt⟩ := relation_source_target B S hS s t
   refine ⟨?_, ?_⟩
@@ -253,16 +254,16 @@ private theorem sourceMap_comp_eq_targetMap_comp (B : BigFppfSite.{u}) (S : Sche
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {R U : BigFppfOver B S hS} (f : yoneda.obj U ⟶ F)
     (s t : R ⟶ U) (hR : IsPullback (yoneda.map s) (yoneda.map t) f f) :
     Stacks.Groupoids.sourceMap (Over.post (X := B.obj hS) B.inclusion) (relation B S hS s t) ≫
-        ((Over.post (X := B.obj hS) B.inclusion).yonedaMapIso U).inv ≫ f =
+        ((CategoryTheory.Functor.yonedaMapIso (Over.post (X := B.obj hS) B.inclusion) U)).inv ≫ f =
       Stacks.Groupoids.targetMap (Over.post (X := B.obj hS) B.inclusion) (relation B S hS s t) ≫
-        ((Over.post (X := B.obj hS) B.inclusion).yonedaMapIso U).inv ≫ f := by
+        ((CategoryTheory.Functor.yonedaMapIso (Over.post (X := B.obj hS) B.inclusion) U)).inv ≫ f := by
   obtain ⟨hs, ht⟩ := sourceMap_targetMap_relation B S hS s t
   have _ : (Over.post (X := B.obj hS) B.inclusion).Full := inferInstance
   have _ : (Over.post (X := B.obj hS) B.inclusion).Faithful := inferInstance
   set P : BigFppfOver B S hS ⥤ Over S := Over.post (X := B.obj hS) B.inclusion
   set j := relation B S hS s t
-  set eU := P.yonedaMapIso U
-  set eR := P.yonedaMapIso R
+  set eU := (CategoryTheory.Functor.yonedaMapIso P U)
+  set eR := (CategoryTheory.Functor.yonedaMapIso P R)
   set kk : Stacks.Groupoids.points P (P.obj U) ⟶ F := eU.inv ≫ f with hkk
   rw [← cancel_epi eR.hom]
   calc eR.hom ≫ Stacks.Groupoids.sourceMap P j ≫ kk
@@ -281,10 +282,10 @@ pre-relation, agree. -/
 private theorem yoneda_map_comp_toQuotientSheaf (B : BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
     {R U : BigFppfOver B S hS} (s t : R ⟶ U) :
-    yoneda.map s ≫ ((Over.post (X := B.obj hS) B.inclusion).yonedaMapIso U).hom ≫
+    yoneda.map s ≫ ((CategoryTheory.Functor.yonedaMapIso (Over.post (X := B.obj hS) B.inclusion) U)).hom ≫
         toQuotientSheaf (BigFppfOver.topology B S hS) (Over.post (X := B.obj hS) B.inclusion)
           (relation B S hS s t) =
-      yoneda.map t ≫ ((Over.post (X := B.obj hS) B.inclusion).yonedaMapIso U).hom ≫
+      yoneda.map t ≫ ((CategoryTheory.Functor.yonedaMapIso (Over.post (X := B.obj hS) B.inclusion) U)).hom ≫
         toQuotientSheaf (BigFppfOver.topology B S hS) (Over.post (X := B.obj hS) B.inclusion)
           (relation B S hS s t) := by
   obtain ⟨hs, ht⟩ := sourceMap_targetMap_relation B S hS s t
@@ -293,8 +294,8 @@ private theorem yoneda_map_comp_toQuotientSheaf (B : BigFppfSite.{u}) (S : Schem
   have _ : (Over.post (X := B.obj hS) B.inclusion).Faithful := inferInstance
   set P : BigFppfOver B S hS ⥤ Over S := Over.post (X := B.obj hS) B.inclusion
   set j := relation B S hS s t
-  set eU := P.yonedaMapIso U
-  set eR := P.yonedaMapIso R
+  set eU := (CategoryTheory.Functor.yonedaMapIso P U)
+  set eR := (CategoryTheory.Functor.yonedaMapIso P R)
   calc yoneda.map s ≫ eU.hom ≫ toQuotientSheaf J P j
       = (yoneda.map s ≫ eU.hom) ≫ toQuotientSheaf J P j := (Category.assoc _ _ _).symm
     _ = (eR.hom ≫ Stacks.Groupoids.sourceMap P j) ≫ toQuotientSheaf J P j := by rw [← hs]
@@ -331,13 +332,13 @@ private theorem isIso_quotientSheafDesc (B : BigFppfSite.{u}) (S : Scheme.{u})
       IsIso d ∧
       toQuotientSheaf (BigFppfOver.topology B S hS)
           (Over.post (X := B.obj hS) B.inclusion) (relation B S hS s t) ≫ d.hom =
-        ((Over.post (X := B.obj hS) B.inclusion).yonedaMapIso U).inv ≫ f := by
+        ((CategoryTheory.Functor.yonedaMapIso (Over.post (X := B.obj hS) B.inclusion) U)).inv ≫ f := by
   set J := BigFppfOver.topology B S hS
   have _ : (Over.post (X := B.obj hS) B.inclusion).Full := inferInstance
   have _ : (Over.post (X := B.obj hS) B.inclusion).Faithful := inferInstance
   set P : BigFppfOver B S hS ⥤ Over S := Over.post (X := B.obj hS) B.inclusion
   set j := relation B S hS s t
-  set eU := P.yonedaMapIso U
+  set eU := (CategoryTheory.Functor.yonedaMapIso P U)
   set kk : Stacks.Groupoids.points P (P.obj U) ⟶ F := eU.inv ≫ f with hkk
   have hcond : Stacks.Groupoids.sourceMap P j ≫ kk = Stacks.Groupoids.targetMap P j ≫ kk :=
     sourceMap_comp_eq_targetMap_comp B S hS f s t hR
@@ -439,7 +440,7 @@ private theorem exists_iso_of_quotientSheaf (B : BigFppfSite.{u}) (S : Scheme.{u
     (hd : IsIso d)
     (hdfac : toQuotientSheaf (BigFppfOver.topology B S hS)
         (Over.post (X := B.obj hS) B.inclusion) (relation B S hS s t) ≫ d.hom =
-      ((Over.post (X := B.obj hS) B.inclusion).yonedaMapIso U).inv ≫ f)
+      ((CategoryTheory.Functor.yonedaMapIso (Over.post (X := B.obj hS) B.inclusion) U)).inv ≫ f)
     (w : quotientSheaf (BigFppfOver.topology B S hS) (Over.post (X := B.obj hS) B.inclusion)
         (relation B S hS s t) ⟶
       ⟨Stacks.Groupoids.points (Over.post (X := B.obj hS) B.inclusion)
@@ -457,18 +458,18 @@ private theorem exists_iso_of_quotientSheaf (B : BigFppfSite.{u}) (S : Scheme.{u
   have _ : IsIso (inv d).hom := ⟨d.hom, hdih, hdhi⟩
   have _ : IsIso w.hom := ⟨(inv w).hom, hwhi, hwih⟩
   have hfd : f ≫ (inv d).hom
-      = ((Over.post (X := B.obj hS) B.inclusion).yonedaMapIso U).hom ≫
+      = ((CategoryTheory.Functor.yonedaMapIso (Over.post (X := B.obj hS) B.inclusion) U)).hom ≫
         toQuotientSheaf (BigFppfOver.topology B S hS)
           (Over.post (X := B.obj hS) B.inclusion) (relation B S hS s t) := by
-    rw [show f = ((Over.post (X := B.obj hS) B.inclusion).yonedaMapIso U).hom ≫
+    rw [show f = ((CategoryTheory.Functor.yonedaMapIso (Over.post (X := B.obj hS) B.inclusion) U)).hom ≫
         toQuotientSheaf (BigFppfOver.topology B S hS)
           (Over.post (X := B.obj hS) B.inclusion) (relation B S hS s t) ≫ d.hom by
       rw [hdfac, Iso.hom_inv_id_assoc]]
     simp only [Category.assoc, hdhi, Category.comp_id]
   refine ⟨asIso ((inv d).hom ≫ w.hom ≫
-    ((Over.post (X := B.obj hS) B.inclusion).yonedaMapIso V).inv), ?_⟩
+    ((CategoryTheory.Functor.yonedaMapIso (Over.post (X := B.obj hS) B.inclusion) V)).inv), ?_⟩
   have key : (f ≫ (inv d).hom) ≫ w.hom
-      = ((Over.post (X := B.obj hS) B.inclusion).yonedaMapIso U).hom ≫
+      = ((CategoryTheory.Functor.yonedaMapIso (Over.post (X := B.obj hS) B.inclusion) U)).hom ≫
         (Over.post (X := B.obj hS) B.inclusion).op.whiskerLeft
           (yoneda.map ((Over.post (X := B.obj hS) B.inclusion).map m)) := by
     rw [hfd, Category.assoc, hwfac]
@@ -672,3 +673,4 @@ theorem exists_field_spectrum_of_surjective_etale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

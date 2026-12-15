@@ -35,16 +35,18 @@ This file constructs that extension and shows it is compatible with refinement.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open scoped ChangeOfRings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 
 /-- The algebra structure on the regular functions of a refinement over the étale chart of a
@@ -86,11 +88,11 @@ the sections of a quasi-coherent `𝒪_X`-module over `N` are the base change of
 that neighbourhood, so the germ map on `W` extends uniquely to `N`. -/
 noncomputable def affineSectionDesc {x : GeometricPoint B S hS X}
     (V : SmallEtaleNeighborhood x) (F : Modules.{u, u} B S hS X hX)
-    [F.IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite F)]
     (W : (etaleChartScheme B S hS V.chart).Opens) (hw : chartPoint B S hS X V ∈ W)
-    (hW : IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W)))
+    (hW : AlgebraicGeometry.IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W)))
     {N : SmallEtaleNeighborhood x} (φ : N ⟶ chartOpenNeighborhood B S hS V W hw)
-    (hN : IsAffine (chartScheme N.chart)) :
+    (hN : AlgebraicGeometry.IsAffine (chartScheme N.chart)) :
     F.val.obj (op N.chart) →ₛₗ[pointRingGerm B S hS hX N]
       ↥(chartZariskiFibreTensor B S hS hX V F) := by
   letI := chartOpenAlgebra B S hS hX V W hw φ
@@ -109,11 +111,11 @@ noncomputable def affineSectionDesc {x : GeometricPoint B S hS X}
 sections restricted from the open. -/
 theorem affineSectionDesc_restrict {x : GeometricPoint B S hS X}
     (V : SmallEtaleNeighborhood x) (F : Modules.{u, u} B S hS X hX)
-    [F.IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite F)]
     (W : (etaleChartScheme B S hS V.chart).Opens) (hw : chartPoint B S hS X V ∈ W)
-    (hW : IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W)))
+    (hW : AlgebraicGeometry.IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W)))
     {N : SmallEtaleNeighborhood x} (φ : N ⟶ chartOpenNeighborhood B S hS V W hw)
-    (hN : IsAffine (chartScheme N.chart))
+    (hN : AlgebraicGeometry.IsAffine (chartScheme N.chart))
     (t : F.val.obj (op ((chartOpens B S hS V.chart).obj W))) :
     affineSectionDesc B S hS hX V F W hw hW φ hN (F.val.map φ.hom.op t) =
       chartAffineTensorGerm B S hS hX V F W hw t := by
@@ -129,11 +131,11 @@ restriction of sections along a refinement `k : N ⟶ M`, as a semilinear map al
 of the regular functions on `M`. -/
 noncomputable def affineSectionDescComp {x : GeometricPoint B S hS X}
     (V : SmallEtaleNeighborhood x) (F : Modules.{u, u} B S hS X hX)
-    [F.IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite F)]
     (W : (etaleChartScheme B S hS V.chart).Opens) (hw : chartPoint B S hS X V ∈ W)
-    (hW : IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W)))
+    (hW : AlgebraicGeometry.IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W)))
     {M N : SmallEtaleNeighborhood x} (φ : N ⟶ chartOpenNeighborhood B S hS V W hw)
-    (hN : IsAffine (chartScheme N.chart)) (k : N ⟶ M) :
+    (hN : AlgebraicGeometry.IsAffine (chartScheme N.chart)) (k : N ⟶ M) :
     F.val.obj (op M.chart) →ₛₗ[pointRingGerm B S hS hX M]
       ↥(chartZariskiFibreTensor B S hS hX V F) where
   toFun s := affineSectionDesc B S hS hX V F W hw hW φ hN (F.val.map k.hom.op s)
@@ -155,12 +157,12 @@ neighbourhoods `N` and `M` over the fixed one agree along any refinement `k : N 
 commutes over it. -/
 theorem affineSectionDesc_map {x : GeometricPoint B S hS X}
     (V : SmallEtaleNeighborhood x) (F : Modules.{u, u} B S hS X hX)
-    [F.IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite F)]
     (W : (etaleChartScheme B S hS V.chart).Opens) (hw : chartPoint B S hS X V ∈ W)
-    (hW : IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W)))
+    (hW : AlgebraicGeometry.IsAffine (chartScheme ((chartOpens B S hS V.chart).obj W)))
     {M N : SmallEtaleNeighborhood x} (φ : N ⟶ chartOpenNeighborhood B S hS V W hw)
-    (hN : IsAffine (chartScheme N.chart))
-    (ψ : M ⟶ chartOpenNeighborhood B S hS V W hw) (hM : IsAffine (chartScheme M.chart))
+    (hN : AlgebraicGeometry.IsAffine (chartScheme N.chart))
+    (ψ : M ⟶ chartOpenNeighborhood B S hS V W hw) (hM : AlgebraicGeometry.IsAffine (chartScheme M.chart))
     (k : N ⟶ M) (hk : k ≫ ψ = φ) (s : F.val.obj (op M.chart)) :
     affineSectionDesc B S hS hX V F W hw hW φ hN (F.val.map k.hom.op s) =
       affineSectionDesc B S hS hX V F W hw hW ψ hM s := by
@@ -198,3 +200,4 @@ theorem affineSectionDesc_map {x : GeometricPoint B S hS X}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

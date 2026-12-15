@@ -54,15 +54,17 @@ equivalence are identity functors on the nose, so every 2-commutativity datum is
 * [Stacks Project, Tag 0DLN](https://stacks.math.columbia.edu/tag/0DLN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Algebraicity along a smooth surjective cover, in large universes.** Let `q : 𝒲 ⟶ 𝒴` be a
 1-morphism of categories fibred in groupoids over the big fppf site of `S`, whose total
@@ -70,10 +72,10 @@ categories have universes dominating those of the site. If `𝒲` is an algebrai
 stack for the fppf topology with diagonal representable by algebraic spaces, and `q` is
 representable by algebraic spaces, surjective and smooth, then `𝒴` is an algebraic stack. -/
 theorem isAlgebraicStack_of_smoothSurjectiveCoverLargeHoms
-    {𝒲 𝒴 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) w} (BigFppfOver B S hS)}
+    {𝒲 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) w} (BigFppfOver B S hS)}
     (q : 𝒲 ⟶ 𝒴)
     (h𝒲 : IsAlgebraicStack.{u, t} B S hS 𝒲.val)
-    (hstack : 𝒴.val.p.IsStack (BigFppfOver.topology B S hS))
+    (hstack : (CategoryTheory.Functor.IsStack 𝒴.val.p (BigFppfOver.topology B S hS)))
     (hdiagonal : HasRepresentableDiagonal B S hS 𝒴)
     (hq : IsRepresentableByAlgebraicSpaces B S hS q.hom)
     (hsurj : HasRelativeProperty.{u, max u v, max (u + 1) w, u} B S hS
@@ -92,8 +94,8 @@ theorem isAlgebraicStack_of_smoothSurjectiveCoverLargeHoms
   have hfunctor : e.functor ⋙ (e.inverse ⋙ 𝒵.val.p) = 𝒵.val.p := rfl
   let 𝒵base : BasedCategory.{max u v, max (u + 1) w} (BigFppfOver B S hS) :=
     BasedCategory.ofFunctor (e.inverse ⋙ 𝒵.val.p)
-  have h𝒵fib : 𝒵base.p.IsFiberedInGroupoids :=
-    Functor.IsFiberedInGroupoids.of_isEquivalenceOver hfunctor
+  have h𝒵fib : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒵base.p) :=
+    CategoryTheory.Functor.IsFiberedInGroupoids.of_isEquivalenceOver hfunctor
       { inv := e.inverse
         inv_over := rfl
         unitIso := Iso.refl _
@@ -102,7 +104,7 @@ theorem isAlgebraicStack_of_smoothSurjectiveCoverLargeHoms
           simp only [Iso.refl_hom, NatTrans.id_app]; exact IsHomLift.id rfl
         counit_vertical := fun _ => by
           simp only [Iso.refl_hom, NatTrans.id_app]; exact IsHomLift.id rfl } 𝒵.property
-  let 𝒵' : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) w} (BigFppfOver B S hS) :=
+  let 𝒵' : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) w} (BigFppfOver B S hS) :=
     ⟨𝒵base, h𝒵fib⟩
   let up : 𝒵.val ⥤ᵇ 𝒵'.val := { toFunctor := e.functor, w := hfunctor }
   let down : 𝒵'.val ⥤ᵇ 𝒵.val := { toFunctor := e.inverse, w := rfl }
@@ -151,10 +153,10 @@ representable by algebraic spaces, surjective and étale, then `𝒴` is an alge
 
 Étale morphisms of algebraic spaces are smooth (Stacks 04XX), so `q` is smooth by Stacks 045F. -/
 theorem isAlgebraicStack_of_etaleSurjectiveCoverLargeHoms
-    {𝒲 𝒴 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) w} (BigFppfOver B S hS)}
+    {𝒲 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) w} (BigFppfOver B S hS)}
     (q : 𝒲 ⟶ 𝒴)
     (h𝒲 : IsAlgebraicStack.{u, t} B S hS 𝒲.val)
-    (hstack : 𝒴.val.p.IsStack (BigFppfOver.topology B S hS))
+    (hstack : (CategoryTheory.Functor.IsStack 𝒴.val.p (BigFppfOver.topology B S hS)))
     (hdiagonal : HasRepresentableDiagonal B S hS 𝒴)
     (hq : IsRepresentableByAlgebraicSpaces B S hS q.hom)
     (hsurj : HasRelativeProperty.{u, max u v, max (u + 1) w, u} B S hS
@@ -169,3 +171,4 @@ theorem isAlgebraicStack_of_etaleSurjectiveCoverLargeHoms
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

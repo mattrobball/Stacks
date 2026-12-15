@@ -23,9 +23,10 @@ commutes with the shift; so the induced adjunction is compatible with the shifts
 
 @[expose] public section
 
+namespace Stacks
 universe v u v' u'
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -52,14 +53,15 @@ instance commShift_mapHomotopyCategoryIdIso :
 /-- **The unit of the adjunction induced on homotopy categories commutes with the shift.** -/
 instance Adjunction.commShift_mapHomotopyCategory_unit {F : A ⥤ B} {G : B ⥤ A} [F.Additive]
     [G.Additive] (adj : F ⊣ G) :
-    NatTrans.CommShift (adj.mapHomotopyCategory (ComplexShape.up ℤ)).unit ℤ := by
+    NatTrans.CommShift ((mapHomotopyCategory adj (ComplexShape.up ℤ))).unit ℤ := by
   rw [Adjunction.mapHomotopyCategory_unit_eq]
   infer_instance
 
 /-- **The adjunction induced on homotopy categories is compatible with the shifts.** -/
 instance Adjunction.commShift_mapHomotopyCategory {F : A ⥤ B} {G : B ⥤ A} [F.Additive]
     [G.Additive] (adj : F ⊣ G) :
-    (adj.mapHomotopyCategory (ComplexShape.up ℤ)).CommShift ℤ :=
+    ((mapHomotopyCategory adj (ComplexShape.up ℤ))).CommShift ℤ :=
   Adjunction.CommShift.mk' _ _ inferInstance
 
 end CategoryTheory
+end Stacks

@@ -72,7 +72,7 @@ development are stated at. The derived category is the standard model, as in Tag
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 
 universe u d
 
@@ -89,10 +89,10 @@ theorem hasFiniteTorDimension_of_finite_cover (X : RingedSpace.{u, u})
     [HasDerivedCategory.{d} (OXMod.{u} X)] (E : DerivedCategory (OXMod.{u} X))
     {ι : Type*} [Finite ι] (V : ι → Opens X) (hV : iSup V = ⊤)
     (h : ∀ i : ι, HasFiniteTorDimension (X.restrict (V i).isOpenEmbedding)
-      ((X.derivedRestrictModules (V i)).obj E)) :
+      (((AlgebraicGeometry.RingedSpace.derivedRestrictModules X (V i))).obj E)) :
     HasFiniteTorDimension X E := by
   have hA : ∀ i : ι, HasTorAmplitude (X.restrict (V i).isOpenEmbedding)
-      ((X.derivedRestrictModules (V i)).obj E) (h i).choose (h i).choose_spec.choose :=
+      (((AlgebraicGeometry.RingedSpace.derivedRestrictModules X (V i))).obj E) (h i).choose (h i).choose_spec.choose :=
     fun i => (h i).choose_spec.choose_spec
   obtain ⟨a, ha⟩ := Finite.exists_ge fun i : ι => (h i).choose
   obtain ⟨b, hb⟩ := Finite.exists_le fun i : ι => (h i).choose_spec.choose
@@ -137,18 +137,18 @@ Coherence is read at `SheafOfModules.IsCoherent` here;
 `AlgebraicGeometry.derivedCategoryBBounded_coherentModules_derivedTensor_of_isPerfect` is the
 same statement at `Stacks.SheafOfModules.IsCoherent`, the class [Stacks, Tag 0FDF] uses. -/
 @[sga "6 I 5.3" "special case"]
-theorem derivedCategoryBBounded_derivedTensor_of_isPerfect (X : Scheme.{u}) [IsNoetherian X]
+theorem _root_.Stacks.AlgebraicGeometry.derivedCategoryBBounded_derivedTensor_of_isPerfect (X : Scheme.{u}) [IsNoetherian X]
     (K L : DerivedCategory X.Modules)
     (hK : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) K)
-    (hL : DerivedCategoryB.derivedCategoryBBounded (fun F : X.Modules => F.IsCoherent) L) :
-    DerivedCategoryB.derivedCategoryBBounded (fun F : X.Modules => F.IsCoherent)
-      (((TorFormula.derivedTensor X).obj K).obj L) := by
+    (hL : Stacks.DerivedCategoryB.derivedCategoryBBounded (fun F : X.Modules => (Stacks.Root.SheafOfModules.IsCoherent F)) L) :
+    Stacks.DerivedCategoryB.derivedCategoryBBounded (fun F : X.Modules => (Stacks.Root.SheafOfModules.IsCoherent F))
+      (((Stacks.AlgebraicGeometry.TorFormula.derivedTensor X).obj K).obj L) := by
   have hKb := Stacks.AlgebraicGeometry.PerfectCohomology.isBoundedCoherent_of_isPerfect X K hK
-  have hMinus := TorFormula.derivedCategoryBMinus_derivedTensor X K L
+  have hMinus := Stacks.AlgebraicGeometry.TorFormula.derivedCategoryBMinus_derivedTensor X K L
     ⟨hKb.1.2, hKb.2⟩ ⟨hL.1.2, hL.2⟩
   have hfin : Stacks.Cohomology.TorAmplitude.HasFiniteTorDimension X.toRingedSpace K :=
     Stacks.Cohomology.TorAmplitude.hasFiniteTorDimension_of_isPerfect X.toRingedSpace K hK
-  have hbelow : DerivedCategoryB.IsBoundedBelow (((TorFormula.derivedTensor X).obj K).obj L) :=
+  have hbelow : Stacks.DerivedCategoryB.IsBoundedBelow (((Stacks.AlgebraicGeometry.TorFormula.derivedTensor X).obj K).obj L) :=
     Stacks.SheafOfModules.DerivedTensorProduct.isBoundedBelow_tensor_of_hasFiniteTorDimension
       (Stacks.Cohomology.TorAmplitude.derTensorSite X.toRingedSpace) K L hfin hL.1.1
   exact ⟨⟨hbelow, hMinus.1⟩, hMinus.2⟩

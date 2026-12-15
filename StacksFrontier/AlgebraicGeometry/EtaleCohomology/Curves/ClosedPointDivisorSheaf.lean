@@ -72,7 +72,7 @@ coefficient universe `max (u + 1) v`; the colimit is then
 on its own, which is why this is written down. -/
 theorem hasCoproduct_closedPointSkyscraper :
     HasCoproduct (closedPointSkyscraper.{u, v} X) :=
-  hasColimit_sheaf_smallEtaleTopology.{u, v} X _
+  AlgebraicGeometry.Scheme.hasColimit_sheaf_smallEtaleTopology.{u, v} X _
 
 attribute [local instance 10000] hasCoproduct_closedPointSkyscraper
 

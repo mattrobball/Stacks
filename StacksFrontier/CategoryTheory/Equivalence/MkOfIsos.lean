@@ -23,7 +23,9 @@ isomorphism `α : 𝟭 D ≅ G ⋙ F` whose component at `X` is `i X`, transport
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Equivalence
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Equivalence
 
 variable {C D : Type*} [Category* C] [Category* D]
 
@@ -32,18 +34,18 @@ variable {C D : Type*} [Category* C] [Category* D]
 the inverse of `Equivalence.mkOfIsos F hF j i`. -/
 theorem eq_mkOfIsos_inverse (F : C ⥤ D) (hF : F.FullyFaithful) (j : D → C)
     (i : ∀ X, X ≅ F.obj (j X)) (G : D ⥤ C) (h : ∀ X, G.obj X = j X) (α : 𝟭 D ≅ G ⋙ F)
-    (hα : ∀ X, α.hom.app X = (i X).hom ≫ eqToHom (congrArg F.obj (h X).symm)) :
+    (hα : ∀ X, α.hom.app X = (i X).hom ≫ CategoryTheory.eqToHom (congrArg F.obj (h X).symm)) :
     G = (mkOfIsos F hF j i).inverse := by
   have hj : G.obj = j := funext h
   subst hj
-  refine Functor.ext (fun _ ↦ rfl) (fun X Y f ↦ ?_)
+  refine CategoryTheory.Functor.ext (fun _ ↦ rfl) (fun X Y f ↦ ?_)
   change G.map f = 𝟙 _ ≫ hF.preimage ((i X).inv ≫ f ≫ (i Y).hom) ≫ 𝟙 _
-  rw [Category.id_comp, Category.comp_id]
+  rw [CategoryTheory.Category.id_comp, CategoryTheory.Category.comp_id]
   apply hF.map_injective
   have hnat := α.hom.naturality f
-  simp only [Functor.id_obj, Functor.comp_obj, Functor.id_map, Functor.comp_map, hα,
-    eqToHom_refl, Category.comp_id] at hnat
-  rw [hF.map_preimage, hnat, Iso.inv_hom_id_assoc]
+  simp only [CategoryTheory.Functor.id_obj, CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.id_map, CategoryTheory.Functor.comp_map, hα,
+    CategoryTheory.eqToHom_refl, CategoryTheory.Category.comp_id] at hnat
+  rw [hF.map_preimage, hnat, CategoryTheory.Iso.inv_hom_id_assoc]
 
 /-- **Stacks 05SG.** Let `F : C ⥤ D` be fully faithful and, for every object `X` of `D`, let
 `j X` be an object of `C` and `i X : X ≅ F.obj (j X)` an isomorphism. Then there is a unique
@@ -58,16 +60,17 @@ equivalences; the equivalence itself is `CategoryTheory.Equivalence.mkOfIsos`"]
 theorem existsUnique_functor_of_isos (F : C ⥤ D) (hF : F.FullyFaithful) (j : D → C)
     (i : ∀ X, X ≅ F.obj (j X)) :
     (∃! G : D ⥤ C, ∃ h : ∀ X, G.obj X = j X, ∃ α : 𝟭 D ≅ G ⋙ F,
-        ∀ X, α.hom.app X = (i X).hom ≫ eqToHom (congrArg F.obj (h X).symm)) ∧
+        ∀ X, α.hom.app X = (i X).hom ≫ CategoryTheory.eqToHom (congrArg F.obj (h X).symm)) ∧
       ∀ G : D ⥤ C, (∃ h : ∀ X, G.obj X = j X, ∃ α : 𝟭 D ≅ G ⋙ F,
-        ∀ X, α.hom.app X = (i X).hom ≫ eqToHom (congrArg F.obj (h X).symm)) →
+        ∀ X, α.hom.app X = (i X).hom ≫ CategoryTheory.eqToHom (congrArg F.obj (h X).symm)) →
         ∃ e : C ≌ D, e.functor = F ∧ e.inverse = G := by
   refine ⟨⟨(mkOfIsos F hF j i).inverse, ⟨fun _ ↦ rfl,
-    NatIso.ofComponents (fun X ↦ i X) (fun {X Y} f ↦ by
+    CategoryTheory.NatIso.ofComponents (fun X ↦ i X) (fun {X Y} f ↦ by
       change f ≫ (i Y).hom = (i X).hom ≫ F.map (hF.preimage ((i X).inv ≫ f ≫ (i Y).hom))
-      rw [hF.map_preimage, Iso.hom_inv_id_assoc]), fun _ ↦ (Category.comp_id _).symm⟩,
+      rw [hF.map_preimage, CategoryTheory.Iso.hom_inv_id_assoc]), fun _ ↦ (CategoryTheory.Category.comp_id _).symm⟩,
     fun G ⟨h, α, hα⟩ ↦ eq_mkOfIsos_inverse F hF j i G h α hα⟩, ?_⟩
   rintro G ⟨h, α, hα⟩
   exact ⟨mkOfIsos F hF j i, rfl, (eq_mkOfIsos_inverse F hF j i G h α hα).symm⟩
 
 end CategoryTheory.Equivalence
+end Stacks

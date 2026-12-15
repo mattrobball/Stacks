@@ -61,29 +61,31 @@ syntactically equal, and the second one makes instance search and rewriting fail
 * [Stacks Project, Tag 0E8Q](https://stacks.math.columbia.edu/tag/0E8Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory CategoryTheory.Limits Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The canonical restriction functor of **Stacks Project, Tag 0BPA** is the canonical functor
 attached to the base-change square of the inclusion of the open `U` and the map from the local
 scheme at `s`. -/
-theorem restrictionFunctorAtPoint_eq_restrictionFunctorOfSquare (S : Scheme.{u}) (U : S.Opens)
+theorem restrictionFunctorAtPoint_eq_restrictionFunctorOfSquare (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens)
     (s : S) :
     GlueingNearPoint.restrictionFunctorAtPoint S U s =
       restrictionFunctorOfSquare U.ι (S.fromSpecStalk s)
-        (morphismRestrict_ι (S.fromSpecStalk s) U) :=
+        (AlgebraicGeometry.morphismRestrict_ι (S.fromSpecStalk s) U) :=
   rfl
 
 /-! ### Comparison isomorphisms for an open subscheme -/
 
 /-- A point of an open subscheme lying over a closed point of the ambient scheme is closed: it is
 cut out by that closed point along the inclusion of the open. -/
-theorem isClosed_singleton_of_mem {S : Scheme.{u}} (W : S.Opens) {t : S}
+theorem isClosed_singleton_of_mem {S : AlgebraicGeometry.Scheme.{u}} (W : S.Opens) {t : S}
     (ht : IsClosed ({t} : Set S)) (p : W.toScheme) (hp : W.ι p = t) :
     IsClosed ({p} : Set W.toScheme) := by
   have hpre : (W.ι ⁻¹' ({t} : Set S)) = {p} :=
@@ -94,7 +96,7 @@ theorem isClosed_singleton_of_mem {S : Scheme.{u}} (W : S.Opens) {t : S}
 
 /-- The complement, in the ambient scheme, of a closed point inside an open subscheme pulls back
 to the punctured open of that open subscheme at the point. -/
-theorem preimage_ι_eq_puncturedOpen {S : Scheme.{u}} (W : S.Opens) {t : S} (V : S.Opens)
+theorem preimage_ι_eq_puncturedOpen {S : AlgebraicGeometry.Scheme.{u}} (W : S.Opens) {t : S} (V : S.Opens)
     (hV : (V : Set S) = (W : Set S) ∩ ({t}ᶜ : Set S)) (p : W.toScheme) (hp : W.ι p = t)
     (hcl : IsClosed ({p} : Set W.toScheme)) :
     W.ι ⁻¹ᵁ V = GlueingNearPoint.puncturedOpen hcl := by
@@ -109,7 +111,7 @@ theorem preimage_ι_eq_puncturedOpen {S : Scheme.{u}} (W : S.Opens) {t : S} (V :
 
 /-- An open of the ambient scheme which is the intersection of `W` with the complement of a point
 is contained in `W`. -/
-theorem le_of_eq_inter_compl {S : Scheme.{u}} (W : S.Opens) {t : S} (V : S.Opens)
+theorem le_of_eq_inter_compl {S : AlgebraicGeometry.Scheme.{u}} (W : S.Opens) {t : S} (V : S.Opens)
     (hV : (V : Set S) = (W : Set S) ∩ ({t}ᶜ : Set S)) : V ≤ W := by
   have hs : (V : Set S) ⊆ (W : Set S) := by
     rw [hV]
@@ -117,54 +119,54 @@ theorem le_of_eq_inter_compl {S : Scheme.{u}} (W : S.Opens) {t : S} (V : S.Opens
   exact hs
 
 /-- The isomorphism between an open `V` of `S` contained in `W` and its preimage in `W`. -/
-noncomputable def isoPreimageOfLE {S : Scheme.{u}} (W V : S.Opens) (hVW : V ≤ W) :
+noncomputable def isoPreimageOfLE {S : AlgebraicGeometry.Scheme.{u}} (W V : S.Opens) (hVW : V ≤ W) :
     V.toScheme ≅ (W.ι ⁻¹ᵁ V).toScheme :=
-  (S.homOfLE hVW).isoOpensRange ≪≫ W.toScheme.isoOfEq (Scheme.opensRange_homOfLE hVW)
+  (S.homOfLE hVW).isoOpensRange ≪≫ W.toScheme.isoOfEq (AlgebraicGeometry.Scheme.opensRange_homOfLE hVW)
 
 /-- The isomorphism `isoPreimageOfLE` followed by the inclusion of the preimage of `V` in `W` is
 the inclusion `S.homOfLE hVW` of `V` into `W`. -/
 @[reassoc (attr := simp)]
-theorem isoPreimageOfLE_hom_ι {S : Scheme.{u}} (W V : S.Opens) (hVW : V ≤ W) :
+theorem isoPreimageOfLE_hom_ι {S : AlgebraicGeometry.Scheme.{u}} (W V : S.Opens) (hVW : V ≤ W) :
     (isoPreimageOfLE W V hVW).hom ≫ (W.ι ⁻¹ᵁ V).ι = S.homOfLE hVW := by
   simp [isoPreimageOfLE]
 
 /-- The isomorphism of local schemes induced by an open immersion: the local scheme of `S` at a
 point of an open subscheme `W` agrees with the local scheme of `W` there. -/
-noncomputable def specStalkIsoOfMem {S : Scheme.{u}} (W : S.Opens) (p : W.toScheme) :
-    Spec (S.presheaf.stalk (W.ι p)) ≅ Spec (W.toScheme.presheaf.stalk p) :=
-  (asIso (Spec.map (W.ι.stalkMap p))).symm
+noncomputable def specStalkIsoOfMem {S : AlgebraicGeometry.Scheme.{u}} (W : S.Opens) (p : W.toScheme) :
+    AlgebraicGeometry.Spec (S.presheaf.stalk (W.ι p)) ≅ AlgebraicGeometry.Spec (W.toScheme.presheaf.stalk p) :=
+  (asIso (AlgebraicGeometry.Spec.map (W.ι.stalkMap p))).symm
 
 /-- The forward map of `specStalkIsoOfMem` is the inverse of `Spec` of the stalk map of `W.ι`. -/
-theorem specStalkIsoOfMem_hom {S : Scheme.{u}} (W : S.Opens) (p : W.toScheme) :
-    (specStalkIsoOfMem W p).hom = CategoryTheory.inv (Spec.map (W.ι.stalkMap p)) :=
+theorem specStalkIsoOfMem_hom {S : AlgebraicGeometry.Scheme.{u}} (W : S.Opens) (p : W.toScheme) :
+    (specStalkIsoOfMem W p).hom = CategoryTheory.inv (AlgebraicGeometry.Spec.map (W.ι.stalkMap p)) :=
   rfl
 
 /-- The isomorphism of local schemes is compatible with any factorization through `W` of the map
 from the local scheme of the ambient scheme. -/
-theorem specStalkIsoOfMem_hom_fromSpecStalk {S : Scheme.{u}} (W : S.Opens) (p : W.toScheme)
-    {d : Spec (S.presheaf.stalk (W.ι p)) ⟶ W.toScheme}
+theorem specStalkIsoOfMem_hom_fromSpecStalk {S : AlgebraicGeometry.Scheme.{u}} (W : S.Opens) (p : W.toScheme)
+    {d : AlgebraicGeometry.Spec (S.presheaf.stalk (W.ι p)) ⟶ W.toScheme}
     (hd : d ≫ W.ι = S.fromSpecStalk (W.ι p)) :
     (specStalkIsoOfMem W p).hom ≫ W.toScheme.fromSpecStalk p = d := by
   rw [← cancel_mono W.ι, hd, specStalkIsoOfMem_hom, Category.assoc,
-    ← Scheme.SpecMap_stalkMap_fromSpecStalk, IsIso.inv_hom_id_assoc]
+    ← AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk, IsIso.inv_hom_id_assoc]
 
 /-- An open of the source of an isomorphism of schemes which is the preimage of an open of the
 target is isomorphic to it. -/
-noncomputable def opensIsoOfPreimageEq {X Y : Scheme.{u}} (e : X ≅ Y) {A : X.Opens} {B : Y.Opens}
+noncomputable def opensIsoOfPreimageEq {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y) {A : X.Opens} {B : Y.Opens}
     (hAB : A = e.hom ⁻¹ᵁ B) : A.toScheme ≅ B.toScheme :=
   X.isoOfEq hAB ≪≫ asIso (e.hom ∣_ B)
 
 /-- The isomorphism `opensIsoOfPreimageEq` followed by the inclusion of `B` equals the inclusion
 of `A` followed by `e.hom`. -/
 @[reassoc]
-theorem opensIsoOfPreimageEq_hom_ι {X Y : Scheme.{u}} (e : X ≅ Y) {A : X.Opens} {B : Y.Opens}
+theorem opensIsoOfPreimageEq_hom_ι {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y) {A : X.Opens} {B : Y.Opens}
     (hAB : A = e.hom ⁻¹ᵁ B) :
     (opensIsoOfPreimageEq e hAB).hom ≫ B.ι = A.ι ≫ e.hom := by
   simp [opensIsoOfPreimageEq]
 
 /-- The inclusion of `B` followed by `e.inv` equals the inverse of `opensIsoOfPreimageEq`
 followed by the inclusion of `A`. -/
-theorem ι_inv_eq_opensIsoOfPreimageEq_inv_ι {X Y : Scheme.{u}} (e : X ≅ Y) {A : X.Opens}
+theorem ι_inv_eq_opensIsoOfPreimageEq_inv_ι {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y) {A : X.Opens}
     {B : Y.Opens} (hAB : A = e.hom ⁻¹ᵁ B) :
     B.ι ≫ e.inv = (opensIsoOfPreimageEq e hAB).inv ≫ A.ι := by
   rw [Iso.eq_inv_comp, ← Category.assoc, opensIsoOfPreimageEq_hom_ι, Category.assoc,
@@ -174,10 +176,10 @@ theorem ι_inv_eq_opensIsoOfPreimageEq_inv_ι {X Y : Scheme.{u}} (e : X ≅ Y) {
 
 /-- The punctured open of an open subscheme at a closed point of the ambient scheme has
 quasi-compact inclusion as soon as the corresponding open of the ambient scheme has. -/
-theorem quasiCompact_ι_puncturedOpen_of_mem {S : Scheme.{u}} (W : S.Opens) (V : S.Opens)
-    (hqc : QuasiCompact V.ι) {p : W.toScheme} (hcl : IsClosed ({p} : Set W.toScheme))
+theorem quasiCompact_ι_puncturedOpen_of_mem {S : AlgebraicGeometry.Scheme.{u}} (W : S.Opens) (V : S.Opens)
+    (hqc : AlgebraicGeometry.QuasiCompact V.ι) {p : W.toScheme} (hcl : IsClosed ({p} : Set W.toScheme))
     (hPV : W.ι ⁻¹ᵁ V = GlueingNearPoint.puncturedOpen hcl) :
-    QuasiCompact (GlueingNearPoint.puncturedOpen hcl).ι := by
+    AlgebraicGeometry.QuasiCompact (GlueingNearPoint.puncturedOpen hcl).ι := by
   have hretro : IsRetrocompact (V : Set S) :=
     GlueingNearPoint.isRetrocompact_of_quasiCompact_ι V hqc
   have h2 : IsRetrocompact (W.ι ⁻¹' (V : Set S)) :=
@@ -195,11 +197,11 @@ functor from schemes of finite presentation over `W` to the glueing data of the 
 square whose bottom row is a factorization `V ⟶ W` of the inclusion of `V` and whose right column
 is a factorization `Spec 𝒪_{S, t} ⟶ W` of `AlgebraicGeometry.Scheme.fromSpecStalk` is an
 equivalence. -/
-theorem restrictionFunctorOfSquare_isEquivalence_of_ambientOpen {S : Scheme.{u}} (W : S.Opens)
+theorem restrictionFunctorOfSquare_isEquivalence_of_ambientOpen {S : AlgebraicGeometry.Scheme.{u}} (W : S.Opens)
     {t : S} (ht : IsClosed ({t} : Set S)) (htW : t ∈ W) (V : S.Opens)
-    (hV : (V : Set S) = (W : Set S) ∩ ({t}ᶜ : Set S)) (hqc : QuasiCompact V.ι)
+    (hV : (V : Set S) = (W : Set S) ∩ ({t}ᶜ : Set S)) (hqc : AlgebraicGeometry.QuasiCompact V.ι)
     {c : V.toScheme ⟶ W.toScheme} (hc : c ≫ W.ι = V.ι)
-    {d : Spec (S.presheaf.stalk t) ⟶ W.toScheme} (hd : d ≫ W.ι = S.fromSpecStalk t)
+    {d : AlgebraicGeometry.Spec (S.presheaf.stalk t) ⟶ W.toScheme} (hd : d ≫ W.ι = S.fromSpecStalk t)
     (h : (S.fromSpecStalk t ∣_ V) ≫ c = (S.fromSpecStalk t ⁻¹ᵁ V).ι ≫ d) :
     (restrictionFunctorOfSquare c d h).IsEquivalence := by
   obtain ⟨p, rfl⟩ : ∃ p : W.toScheme, W.ι p = t := ⟨⟨t, htW⟩, rfl⟩
@@ -207,7 +209,7 @@ theorem restrictionFunctorOfSquare_isEquivalence_of_ambientOpen {S : Scheme.{u}}
   have hPV : W.ι ⁻¹ᵁ V = GlueingNearPoint.puncturedOpen hcl :=
     preimage_ι_eq_puncturedOpen W V hV p rfl hcl
   have hVW : V ≤ W := le_of_eq_inter_compl W V hV
-  have hqcP : QuasiCompact (GlueingNearPoint.puncturedOpen hcl).ι :=
+  have hqcP : AlgebraicGeometry.QuasiCompact (GlueingNearPoint.puncturedOpen hcl).ι :=
     quasiCompact_ι_puncturedOpen_of_mem W V hqc hcl hPV
   -- the comparison isomorphism of the opens
   have hc0 : (isoPreimageOfLE W V hVW ≪≫ W.toScheme.isoOfEq hPV).hom ≫
@@ -231,7 +233,7 @@ theorem restrictionFunctorOfSquare_isEquivalence_of_ambientOpen {S : Scheme.{u}}
   -- the comparison isomorphism of the overlaps
   have hQ : S.fromSpecStalk (W.ι p) ⁻¹ᵁ V = (specStalkIsoOfMem W p).hom ⁻¹ᵁ
       (W.toScheme.fromSpecStalk p ⁻¹ᵁ GlueingNearPoint.puncturedOpen hcl) := by
-    rw [← Scheme.Hom.comp_preimage, hd0, ← hPV, ← Scheme.Hom.comp_preimage, hd]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, hd0, ← hPV, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, hd]
   have hb : (W.toScheme.fromSpecStalk p ⁻¹ᵁ GlueingNearPoint.puncturedOpen hcl).ι ≫
         (specStalkIsoOfMem W p).inv =
       (opensIsoOfPreimageEq (specStalkIsoOfMem W p) hQ).inv ≫
@@ -246,12 +248,12 @@ theorem restrictionFunctorOfSquare_isEquivalence_of_ambientOpen {S : Scheme.{u}}
         (W.toScheme.fromSpecStalk p ⁻¹ᵁ GlueingNearPoint.puncturedOpen hcl).ι ≫
           (specStalkIsoOfMem W p).inv ≫ S.fromSpecStalk (W.ι p) := by
       simp only [Category.assoc, hγι]
-      rw [morphismRestrict_ι_assoc, hδι]
+      rw [AlgebraicGeometry.morphismRestrict_ι_assoc, hδι]
     have h2 : ((opensIsoOfPreimageEq (specStalkIsoOfMem W p) hQ).inv ≫
           (S.fromSpecStalk (W.ι p) ∣_ V)) ≫ V.ι =
         (W.toScheme.fromSpecStalk p ⁻¹ᵁ GlueingNearPoint.puncturedOpen hcl).ι ≫
           (specStalkIsoOfMem W p).inv ≫ S.fromSpecStalk (W.ι p) := by
-      simp only [Category.assoc, morphismRestrict_ι]
+      simp only [Category.assoc, AlgebraicGeometry.morphismRestrict_ι]
       rw [← Category.assoc, ← hb, Category.assoc]
     exact (cancel_mono V.ι).mp (h1.trans h2.symm)
   have hequiv := GlueingNearPoint.restrictionFunctorAtPoint_isEquivalence W.toScheme p hcl hqcP
@@ -259,9 +261,10 @@ theorem restrictionFunctorOfSquare_isEquivalence_of_ambientOpen {S : Scheme.{u}}
   exact restrictionFunctorOfSquare_isEquivalence_of_iso
     (isoPreimageOfLE W V hVW ≪≫ W.toScheme.isoOfEq hPV) (specStalkIsoOfMem W p)
     (opensIsoOfPreimageEq (specStalkIsoOfMem W p) hQ) h
-    (morphismRestrict_ι (W.toScheme.fromSpecStalk p) (GlueingNearPoint.puncturedOpen hcl))
+    (AlgebraicGeometry.morphismRestrict_ι (W.toScheme.fromSpecStalk p) (GlueingNearPoint.puncturedOpen hcl))
     hc' hd' ha hb hequiv
 
 end AlgebraicGeometry
 
 end
+end Stacks

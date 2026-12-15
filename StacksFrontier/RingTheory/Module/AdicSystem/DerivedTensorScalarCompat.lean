@@ -8,6 +8,7 @@ public import StacksFrontier.RingTheory.Module.AdicSystem.IdealPowerTensor
 public import StacksFrontier.Homology.PseudoCoherent.Relative.PolynomialRetract
 public import StacksFrontier.Homology.TwoTermComplex.BaseChange
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -24,7 +25,7 @@ associativity used in the ideal-power argument of tag 0FXN, and it needs only th
 maps and their universal property, not the shift or triangulated structures.
 -/
 
-open CategoryTheory CategoryTheory.MonoidalCategory CategoryTheory.Functor
+open _root_.CategoryTheory CategoryTheory.MonoidalCategory _root_.CategoryTheory.Functor
 
 namespace StacksDraft.ScalarCompat
 
@@ -47,7 +48,7 @@ theorem isIso_comparison_app_of_kFlat (N : ModuleCat.{u} R)
     (α : DerivedCategory.Q ⋙ L ⟶ PseudoCoherence.tensorRightComplexToDerived N)
     (hα : L.IsLeftDerivedFunctor α
       (HomologicalComplex.quasiIso (ModuleCat.{u} R) (ComplexShape.up ℤ)))
-    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat) :
+    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
     IsIso (α.app P) := by
   have := hα
   let T := TorAmplitude.tensorModuleRight N
@@ -315,3 +316,4 @@ theorem canonical_tensor_unitMap_zero (A : Type u) [CommRing A]
 end StacksDraft.ScalarCompat
 
 end
+end Stacks

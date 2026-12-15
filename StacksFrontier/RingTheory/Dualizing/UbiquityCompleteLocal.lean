@@ -60,9 +60,10 @@ clauses is `Dualizing.exists_isDualizingComplex_ubiquity` in
 * [Stacks Project, Tag 07PJ](https://stacks.math.columbia.edu/tag/07PJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -113,3 +114,4 @@ public theorem exists_isDualizingComplex_of_isPrecomplete_maximalIdeal
 end Dualizing
 
 end
+end Stacks

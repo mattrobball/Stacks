@@ -159,7 +159,7 @@ transported to one of `κ(𝔪)` along the canonical isomorphism between them. -
 public theorem isConnectedPuncturedStrictHenselization_of_two_le_depth (R : Type u) [CommRing R]
     [IsLocalRing R] [IsNoetherianRing R]
     (hdepth : (2 : ℕ∞) ≤ Module.depth R (maximalIdeal R) R) :
-    IsConnectedPuncturedStrictHenselization R := by
+    AlgebraicGeometry.IsConnectedPuncturedStrictHenselization R := by
   intro κsep _ _ _ Rsh _ _ _ h
   let quotientEquiv := AlgEquiv.ofBijective
     (Algebra.ofId (ResidueField R) (maximalIdeal R).ResidueField)
@@ -257,16 +257,16 @@ public theorem isEquivalence_finiteEtaleBaseChange_mvPowerSeries (A : Type u) [C
       q.asIdeal = Ideal.map (MvPowerSeries.C : A →+* MvPowerSeries (Fin d) A)
         (maximalIdeal A) → q ∈ V)
     (hdense : Dense (V : Set (Spec (.of (MvPowerSeries (Fin d) A)))))
-    (hessSurj : (finiteEtaleBaseChange V.ι).EssSurj) :
-    (finiteEtaleBaseChange V.ι).IsEquivalence := by
+    (hessSurj : (AlgebraicGeometry.finiteEtaleBaseChange V.ι).EssSurj) :
+    (AlgebraicGeometry.finiteEtaleBaseChange V.ι).IsEquivalence := by
   -- The tag's `d ≥ 1` and its condition (2) on `V` are stated but are consumed only by the
   -- purity corollary below.
   have : 0 < d := hd
   have : ∀ q : PrimeSpectrum (MvPowerSeries (Fin d) A),
       q.asIdeal = Ideal.map (MvPowerSeries.C : A →+* MvPowerSeries (Fin d) A)
         (maximalIdeal A) → q ∈ V := hV₂
-  have : IsNoetherian (Spec (.of (MvPowerSeries (Fin d) A))) := inferInstance
-  obtain ⟨hff⟩ := fullyFaithful_finiteEtaleBaseChange_of_dense_of_noetherianSpace
+  have : AlgebraicGeometry.IsNoetherian (Spec (.of (MvPowerSeries (Fin d) A))) := inferInstance
+  obtain ⟨hff⟩ := AlgebraicGeometry.fullyFaithful_finiteEtaleBaseChange_of_dense_of_noetherianSpace
     (Spec (.of (MvPowerSeries (Fin d) A))) V hdense fun x hx => by
       have : IsNoetherianRing ((Spec (.of (MvPowerSeries (Fin d) A))).presheaf.stalk x) :=
         inferInstance

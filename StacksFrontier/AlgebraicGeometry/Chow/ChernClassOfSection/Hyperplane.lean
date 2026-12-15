@@ -63,7 +63,7 @@ variable {X : Scheme.{u}} (E : X.Modules)
 /-- **The section `t ∈ Γ(𝐏(ℰ), 𝒪(1))` of a section `s ∈ Γ(X, ℰ)`**: the image of `π^* s` under
 the tautological quotient `π^*ℰ ⟶ 𝒪(1)`. -/
 def bundleHyperplaneSection (s : Γ(E, ⊤)) : Γ(bundleTwist E, ⊤) :=
-  Scheme.Modules.Hom.app (bundleTautological E) ⊤ (pullbackGlobalSections (bundleProj E) E s)
+  Scheme.Modules.Hom.app (bundleTautological E) ⊤ (AlgebraicGeometry.pullbackGlobalSections (bundleProj E) E s)
 
 /-- The structure sheaf of `X`, as an `𝒪_X`-module. -/
 abbrev unitModuleOf (X : Scheme.{u}) : X.Modules :=
@@ -84,7 +84,7 @@ theorem map_homOfLE_self {Y : Scheme.{u}} (M : Y.Modules) {U : Y.Opens} (h : U �
     (y : Γ(M, U)) : M.presheaf.map (homOfLE h).op y = y :=
   (ConcreteCategory.congr_hom (M.presheaf.map_id (op U)) y).trans (CategoryTheory.id_apply y)
 
-omit [SheafOfModules.IsFiniteLocallyFree E] in
+omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree E] in
 /-- The morphism `𝒪_X ⟶ ℰ` defined by a global section sends `1` to the section. -/
 theorem sectionHom_app_one (s : Γ(E, ⊤)) :
     Scheme.Modules.Hom.app (sectionHom E s) ⊤ (1 : Γ(X, ⊤)) = s := by
@@ -159,10 +159,10 @@ theorem zeroScheme_homSection_eq_bundleHyperplaneSection (s : Γ(E, ⊤)) :
   refine h.trans (AlgebraicGeometry.zeroScheme_eq_of_iso
     ((Scheme.Modules.pullbackId (bundle E)).app (bundleTwist E)) ?_)
   set N := (Scheme.Modules.pullback (bundleProj E)).obj (unitModuleOf X) with hN
-  set x := unitSection (bundleProj E) (unitModuleOf X) ⊤
+  set x := AlgebraicGeometry.RelativeProjDegreeOne.unitSection (bundleProj E) (unitModuleOf X) ⊤
     (Stacks.SheafOfModules.generatorOfIso (unitModuleOf X) (Iso.refl _) (U := ⊤)).val with hx
   set y := ((Scheme.Modules.pullback (𝟙 (bundle E))).obj N).val.map (homOfLE hj).op
-      (unitSection (𝟙 (bundle E)) N (bundleProj E ⁻¹ᵁ ⊤) x) with hy
+      (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (𝟙 (bundle E)) N (bundleProj E ⁻¹ᵁ ⊤) x) with hy
   -- move the identification with the pullback along the identity past `φ`
   have h1 : Scheme.Modules.Hom.app ((Scheme.Modules.pullbackId (bundle E)).hom.app
         (bundleTwist E)) ⊤ (Scheme.Modules.Hom.app ((Scheme.Modules.pullback (𝟙 (bundle E))).map φ)
@@ -186,7 +186,7 @@ theorem zeroScheme_homSection_eq_bundleHyperplaneSection (s : Γ(E, ⊤)) :
   have h3 : Scheme.Modules.Hom.app φ ⊤ (N.val.map (homOfLE hj).op x) =
       Scheme.Modules.Hom.app (Stacks.ProjectiveBundleSplitting.tautologicalMap E (bundlePieces E))
         ⊤ (((Scheme.Modules.pullback (bundleProj E)).obj E).val.map (homOfLE hj).op
-          (unitSection (bundleProj E) E ⊤ s)) := by
+          (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (bundleProj E) E ⊤ s)) := by
     change Scheme.Modules.Hom.app (Stacks.ProjectiveBundleSplitting.tautologicalMap E
       (bundlePieces E)) ⊤ (Scheme.Modules.Hom.app ((Scheme.Modules.pullback (bundleProj E)).map
         (sectionHom E s)) ⊤ (N.val.map (homOfLE hj).op x)) = _
@@ -201,7 +201,7 @@ theorem zeroScheme_homSection_eq_bundleHyperplaneSection (s : Γ(E, ⊤)) :
   refine h1.trans ((congrArg _ h2).trans (h3.trans ?_))
   change _ = Scheme.Modules.Hom.app
     (Stacks.ProjectiveBundleSplitting.tautologicalMap E (bundlePieces E)) ⊤
-      (pullbackGlobalSections (bundleProj E) E s)
+      (AlgebraicGeometry.pullbackGlobalSections (bundleProj E) E s)
   congr 1
 
 /-- **The hyperplane section on a chart.** Over an affine open `V` of `X`, the inverse image of
@@ -213,17 +213,17 @@ theorem comap_chart_zeroScheme_bundleHyperplaneSection (s : Γ(E, ⊤)) (V : X.O
       Stacks.AlgebraicGeometry.CoherenceCriteria.isQuasicoherent_of_isFiniteLocallyFree E
     letI := Stacks.AlgebraicGeometry.RelativeProjTwistGlue.isOpenImmersion_chart
       (relativeProj (schemeSheafGradedAlgebra E (bundlePieces E))) V hV
-    haveI := algebraicGeometry_isInvertible_twistingSheaf
+    haveI := AlgebraicGeometry.ProjectiveSpectrum.Proj.algebraicGeometry_isInvertible_twistingSheaf
       ((schemeSheafGradedAlgebra E (bundlePieces E)).grading V)
       (adjoin_grading_one_eq_top E V (bundlePieces E) hV) ((1 : ℕ) : ℤ)
     (Stacks.Divisors.zeroScheme (bundle E) (bundleTwist E) (bundleHyperplaneSection E s)).comap
         ((relativeProj (schemeSheafGradedAlgebra E (bundlePieces E))).chart V hV) =
-      Stacks.Divisors.zeroScheme (Proj ((schemeSheafGradedAlgebra E (bundlePieces E)).grading V))
-        (twistingSheafModule ((schemeSheafGradedAlgebra E (bundlePieces E)).grading V)
+      Stacks.Divisors.zeroScheme (AlgebraicGeometry.Proj ((schemeSheafGradedAlgebra E (bundlePieces E)).grading V))
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule ((schemeSheafGradedAlgebra E (bundlePieces E)).grading V)
           ((1 : ℕ) : ℤ))
-        (degreeSection ((schemeSheafGradedAlgebra E (bundlePieces E)).grading V) 1
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection ((schemeSheafGradedAlgebra E (bundlePieces E)).grading V) 1
           ⟨DirectSum.of ((schemeSheafGradedAlgebra E (bundlePieces E)).sectionPieces V) 1
-            ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op V)
+            ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op V)
               (E.presheaf.map (homOfLE le_top).op s)),
             (schemeSheafGradedAlgebra E (bundlePieces E)).of_mem_grading V _⟩) := by
   have := isQuasicoherent_aux E
@@ -252,7 +252,7 @@ over `V` is an effective Cartier divisor, and the chart is an open immersion. -/
 theorem exists_isSMulRegular_stalk_bundleHyperplane (s : Γ(E, ⊤)) (x : bundle E)
     (hx : bundleProj E x ∉ (Stacks.RegularSectionSequence.zeroScheme X E s).support) :
     ∃ a : (bundle E).presheaf.stalk x, IsSMulRegular ((bundle E).presheaf.stalk x) a ∧
-      IdealSheafData.stalk
+      AlgebraicGeometry.IdealSheafData.stalk
         (Stacks.Divisors.zeroScheme (bundle E) (bundleTwist E) (bundleHyperplaneSection E s)) x =
         Ideal.span {a} := by
   have := isQuasicoherent_aux E
@@ -262,7 +262,7 @@ theorem exists_isSMulRegular_stalk_bundleHyperplane (s : Γ(E, ⊤)) (x : bundle
     Stacks.RegularSectionSequence.exists_linearMap_eq_one_of_notMem_support E s hx
   let := Stacks.AlgebraicGeometry.RelativeProjTwistGlue.isOpenImmersion_chart
     (relativeProj (schemeSheafGradedAlgebra E (bundlePieces E))) V.val V.property
-  have := algebraicGeometry_isInvertible_twistingSheaf
+  have := AlgebraicGeometry.ProjectiveSpectrum.Proj.algebraicGeometry_isInvertible_twistingSheaf
     ((schemeSheafGradedAlgebra E (bundlePieces E)).grading V.val)
     (adjoin_grading_one_eq_top E V.val (bundlePieces E) V.property) ((1 : ℕ) : ℤ)
   set c := (relativeProj
@@ -281,7 +281,7 @@ theorem exists_isSMulRegular_stalk_bundleHyperplane (s : Γ(E, ⊤)) (x : bundle
   -- the hyperplane of a nonzerodivisor is an effective Cartier divisor on the chart
   set t' : (schemeSheafGradedAlgebra E (bundlePieces E)).grading V.val 1 :=
     ⟨DirectSum.of ((schemeSheafGradedAlgebra E (bundlePieces E)).sectionPieces V.val) 1
-      ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op V.val)
+      ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op V.val)
         (E.presheaf.map (homOfLE le_top).op s)),
       (schemeSheafGradedAlgebra E (bundlePieces E)).of_mem_grading V.val _⟩ with ht'
   have hreg : IsRegular
@@ -304,7 +304,7 @@ theorem exists_isSMulRegular_stalk_bundleHyperplane (s : Γ(E, ⊤)) (x : bundle
   have hbij : Function.Bijective (c.stalkMap w).hom := ConcreteCategory.bijective_of_isIso _
   obtain ⟨b, hb⟩ := hbij.2 a'
   refine ⟨b, (GenuineChern.isRegular_of_injective _ hbij.1 (hb ▸ ha')).left.isSMulRegular, ?_⟩
-  have h1 : (IdealSheafData.stalk D (c w)).map (c.stalkMap w).hom = Ideal.span {a'} := hstalk
+  have h1 : (AlgebraicGeometry.IdealSheafData.stalk D (c w)).map (c.stalkMap w).hom = Ideal.span {a'} := hstalk
   have h2 : (Ideal.span {b}).map (c.stalkMap w).hom = Ideal.span {a'} := by
     rw [Ideal.map_span, Set.image_singleton, hb]
   exact (Ideal.comap_map_of_bijective _ hbij).symm.trans

@@ -28,28 +28,30 @@ chain, each in the spelling of the statement; chained by `refine (_).trans ?_` i
 intermediate terms left to unification, its proof exceeds the kernel's default heartbeat budget.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y X' Y' : AlgebraicSpaces B S hS} (i : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
 
 /-- The transport of direct images of modules along an equality of morphisms of algebraic
 spaces is, on underlying sheaves of sets, the transport of the direct images of sheaves of sets. -/
 theorem moduleSheafFunctor_map_eqToHom_modulePushforward_congr_app {k₁ k₂ : X' ⟶ Y}
     (h : k₁ = k₂) (N : Modules.{u, u} B S hS X'.obj X'.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
         ((eqToHom (congrArg (fun k : X' ⟶ Y => modulePushforward B S hS k) h)).app N) =
       (eqToHom (congrArg (fun k : X' ⟶ Y => (smallToposMorphismTypeU B S hS k).pushforward)
-        h)).app ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N) := by
+        h)).app ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N) := by
   subst h
   simp only [eqToHom_refl, NatTrans.id_app]
-  exact (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map_id _
+  exact (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map_id _
 
 /-- `AlgebraicGeometry.Space.moduleSheafFunctor_map_eqToHom_modulePushforward_congr_app` on
 sections. -/
@@ -58,7 +60,7 @@ theorem eqToHom_modulePushforward_congr_app_val_app {k₁ k₂ : X' ⟶ Y} (h : 
     (z : ((modulePushforward B S hS k₁).obj N).val.obj W) :
     ((eqToHom (congrArg (fun k : X' ⟶ Y => modulePushforward B S hS k) h)).app N).val.app W z =
       ((eqToHom (congrArg (fun k : X' ⟶ Y => (smallToposMorphismTypeU B S hS k).pushforward)
-        h)).app ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W z := by
+        h)).app ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W z := by
   subst h
   rfl
 
@@ -75,40 +77,40 @@ theorem modulePushforwardSquare_val_app (w : i ≫ f = f' ≫ g)
         eqToHom (congrArg (fun k : X' ⟶ Y => (smallToposMorphismTypeU B S hS k).pushforward)
           w) ≫
         (smallToposMorphismTypeU_comp B S hS f' g).inv).app
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W z := by
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W z := by
   have hinv (y : ((modulePushforward B S hS (f' ≫ g)).obj N).val.obj W) :
       ((modulePushforwardCompIso B S hS f' g).inv.app N).val.app W y =
         ((smallToposMorphismTypeU_comp B S hS f' g).inv.app
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W y :=
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W y :=
     modulePushforwardCompIso_inv_app_val_app B S hS f' g N W y
   have htr (x : ((modulePushforward B S hS (i ≫ f)).obj N).val.obj W) :
       ((smallToposMorphismTypeU_comp B S hS f' g).inv.app
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W
         (((eqToHom (congrArg (fun k : X' ⟶ Y => modulePushforward B S hS k) w)).app N).val.app
           W x) =
       ((smallToposMorphismTypeU_comp B S hS f' g).inv.app
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W
         (((eqToHom (congrArg (fun k : X' ⟶ Y => (smallToposMorphismTypeU B S hS k).pushforward)
-          w)).app ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app
+          w)).app ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app
             W x) :=
     congrArg (fun t => ((smallToposMorphismTypeU_comp B S hS f' g).inv.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W t)
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W t)
       (eqToHom_modulePushforward_congr_app_val_app B S hS w N W x)
   have hhom : ((smallToposMorphismTypeU_comp B S hS f' g).inv.app
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W
         (((eqToHom (congrArg (fun k : X' ⟶ Y => (smallToposMorphismTypeU B S hS k).pushforward)
-          w)).app ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W
+          w)).app ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W
           (((modulePushforwardCompIso B S hS i f).hom.app N).val.app W z)) =
       ((smallToposMorphismTypeU_comp B S hS f' g).inv.app
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W
         (((eqToHom (congrArg (fun k : X' ⟶ Y => (smallToposMorphismTypeU B S hS k).pushforward)
-          w)).app ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W
+          w)).app ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W
           (((smallToposMorphismTypeU_comp B S hS i f).hom.app
-            ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W z)) :=
+            ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W z)) :=
     congrArg (fun t => ((smallToposMorphismTypeU_comp B S hS f' g).inv.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W
         (((eqToHom (congrArg (fun k : X' ⟶ Y => (smallToposMorphismTypeU B S hS k).pushforward)
-          w)).app ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W t))
+          w)).app ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)).hom.app W t))
       (modulePushforwardCompIso_hom_app_val_app B S hS i f N W z)
   exact ((modulesHom_comp_val_app_apply ((modulePushforwardCompIso B S hS i f).hom.app N)
       ((eqToHom (congrArg (fun k : X' ⟶ Y => modulePushforward B S hS k) w)).app N ≫
@@ -121,8 +123,9 @@ theorem modulePushforwardSquare_val_app (w : i ≫ f = f' ≫ g)
       (Stacks.CategoryTheory.Sheaf.comp₃_app_hom_app (smallToposMorphismTypeU_comp B S hS i f).hom
         (eqToHom (congrArg (fun k : X' ⟶ Y => (smallToposMorphismTypeU B S hS k).pushforward) w))
         (smallToposMorphismTypeU_comp B S hS f' g).inv
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N) W z).symm)))
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N) W z).symm)))
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

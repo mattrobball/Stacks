@@ -51,34 +51,36 @@ hypothesis, is supplied from `hP` by
 * [Stacks Project, Tag 0CEZ](https://stacks.math.columbia.edu/tag/0CEZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An affine-local étale ring map restricts to an étale morphism of schemes. -/
 private alias etale_resLE_of_etale_appLE := etale_resLE_of_appLE_etale
 
 /-- A morphism étale at a point is étale after restricting its source to a suitable open
 neighbourhood of that point. -/
-private lemma exists_etale_open_neighborhood {X S : Scheme.{u}} (f : X ⟶ S)
+private lemma exists_etale_open_neighborhood {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (x : X) (h : EtaleAt f x) :
-    ∃ U : X.Opens, x ∈ U ∧ Etale (U.ι ≫ f) := by
+    ∃ U : X.Opens, x ∈ U ∧ AlgebraicGeometry.Etale (U.ι ≫ f) := by
   obtain ⟨U, hU, hxU, V, hV, e, happ⟩ := h
-  have hres : Etale (f.resLE V U e) :=
+  have hres : AlgebraicGeometry.Etale (f.resLE V U e) :=
     etale_resLE_of_etale_appLE f U hU V hV e happ
   refine ⟨U, hxU, ?_⟩
-  rw [← Scheme.Hom.resLE_comp_ι f e]
+  rw [← AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f e]
   infer_instance
 
 /-- Postcomposing with an étale morphism does not change the largest open locus of a property
 étale local on the source and target. -/
-private lemma largestOpen_postcomp_etale {P : MorphismProperty Scheme.{u}}
+private lemma largestOpen_postcomp_etale {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (hP : IsEtaleLocalOnSourceAndTarget P)
-    {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (hg : Etale g) :
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (hg : AlgebraicGeometry.Etale g) :
     largestOpen P (f ≫ g) = largestOpen P f := by
   unfold largestOpen
   congr 1
@@ -91,12 +93,12 @@ private lemma largestOpen_postcomp_etale {P : MorphismProperty Scheme.{u}}
 /-- The case of Tag 0CEZ in which both vertical morphisms of the square are étale, not merely
 étale at the two points. -/
 private lemma mem_largestOpen_iff_of_etale_square
-    {P : MorphismProperty Scheme.{u}} (hP : IsEtaleLocalOnSourceAndTarget P)
-    {X Y A B : Scheme.{u}} (f : X ⟶ Y) (h : A ⟶ B)
-    (a : A ⟶ X) (b : B ⟶ Y) (ha : Etale a) (hb : Etale b)
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} (hP : IsEtaleLocalOnSourceAndTarget P)
+    {X Y A B : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (h : A ⟶ B)
+    (a : A ⟶ X) (b : B ⟶ Y) (ha : AlgebraicGeometry.Etale a) (hb : AlgebraicGeometry.Etale b)
     (hcomm : a ≫ f = h ≫ b) (z : A) :
     a.base z ∈ largestOpen P f ↔ z ∈ largestOpen P h := by
-  let : P.IsLocalAtSource Scheme.etalePrecoverage :=
+  let : P.IsLocalAtSource AlgebraicGeometry.Scheme.etalePrecoverage :=
     IsEtaleLocalOnSourceAndTarget.isLocalAtSource_etalePrecoverage P hP
   change z ∈ a ⁻¹ᵁ largestOpen P f ↔ _
   rw [preimage_largestOpen_etale P a f, hcomm, largestOpen_postcomp_etale hP h b hb]
@@ -105,9 +107,9 @@ private lemma mem_largestOpen_iff_of_etale_square
 membership in the largest open locus of a property étale local on the source and target. -/
 @[stacks 0CEZ]
 public theorem mem_largestOpen_iff_of_etaleAt
-    (P : MorphismProperty Scheme.{u})
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : IsEtaleLocalOnSourceAndTarget P)
-    {X' X Y' Y : Scheme.{u}}
+    {X' X Y' Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (f' : X' ⟶ Y') (g : Y' ⟶ Y) (g' : X' ⟶ X)
     (hcomm : g' ≫ f = f' ≫ g) (x' : X')
     (hg' : EtaleAt g' x')
@@ -122,19 +124,19 @@ public theorem mem_largestOpen_iff_of_etaleAt
   let b : V.toScheme ⟶ Y := V.ι ≫ g
   have hAV : A ≤ f' ⁻¹ᵁ V := inf_le_right
   let h : A.toScheme ⟶ V.toScheme := f'.resLE V A hAV
-  have ha : Etale a := by
-    change Etale (A.ι ≫ g')
-    rw [← Scheme.homOfLE_ι X' (inf_le_left : A ≤ U), Category.assoc]
-    let : Etale (U.ι ≫ g') := hU
+  have ha : AlgebraicGeometry.Etale a := by
+    change AlgebraicGeometry.Etale (A.ι ≫ g')
+    rw [← AlgebraicGeometry.Scheme.homOfLE_ι X' (inf_le_left : A ≤ U), Category.assoc]
+    let : AlgebraicGeometry.Etale (U.ι ≫ g') := hU
     infer_instance
-  have hb : Etale b := hV
+  have hb : AlgebraicGeometry.Etale b := hV
   have hSquare : a ≫ f = h ≫ b := by
     calc
       a ≫ f = A.ι ≫ (g' ≫ f) := by simp [a, Category.assoc]
       _ = A.ι ≫ (f' ≫ g) := by rw [hcomm]
       _ = h ≫ b := by simp [h, b]
   let z : A.toScheme := ⟨x', hxA⟩
-  have hrestr : i ≫ f' = h ≫ V.ι := (Scheme.Hom.resLE_comp_ι f' hAV).symm
+  have hrestr : i ≫ f' = h ≫ V.ι := (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f' hAV).symm
   change a.base z ∈ largestOpen P f ↔ i.base z ∈ largestOpen P f'
   exact (mem_largestOpen_iff_of_etale_square hP f h a b ha hb hSquare z).trans
     (mem_largestOpen_iff_of_etale_square hP f' h i V.ι inferInstance inferInstance
@@ -143,3 +145,4 @@ public theorem mem_largestOpen_iff_of_etaleAt
 end AlgebraicGeometry
 
 end
+end Stacks

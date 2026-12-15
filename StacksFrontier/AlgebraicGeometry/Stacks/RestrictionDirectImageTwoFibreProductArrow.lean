@@ -45,11 +45,13 @@ statement in which no 2-fibre product occurs.
 * [Stacks Project, Tag 02XN](https://stacks.math.columbia.edu/tag/02XN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 -- The instance arguments of `CategoryTheory.Functor.IsHomLift` and of
 -- `CategoryTheory.Functor.IsStronglyCartesian` are only found after unfolding the inclusion of a
@@ -61,14 +63,14 @@ attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
 
 universe u v w v' w'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hq : q.IsFiberedInGroupoids)
+  (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (eG : StacksRepresentableCFG.EquivalenceOver q
-    (presheafOfCategories (G ⋙ typeToCat)).p)
-  (f : 𝒳 ⥤ 𝒴) (hf : p.IsFibredOneMorphism q f) (c : q.ChoiceOfPullbacks)
+    (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
+  (f : 𝒳 ⥤ 𝒴) (hf : (CategoryTheory.Functor.IsFibredOneMorphism p q f)) (c : (CategoryTheory.Functor.ChoiceOfPullbacks q))
   (V : SmallEtale B S hS G)
 
 /-- The comparison arrow of an object of the 2-fibre product `(Sch/V)_{fppf} ×_𝒴 𝒳` of
@@ -79,7 +81,7 @@ This is the morphism of `𝒴` at which the pushforward formula of Stacks 06W6,
 `CategoryTheory.Presheaf.pushforwardSectionsEquiv_apply`, reads the component of a global
 section at that object. -/
 noncomputable def twoFibreProductArrow
-    (P : TwoFibreProductOver (Over.forget ((SmallEtale.toOver B S hS G).obj V)) p q
+    (P : CategoryTheory.TwoFibreProductOver (Over.forget ((SmallEtale.toOver B S hS G).obj V)) p q
       (c.sliceFunctor (chartFiberObj B S hS G q eG V)) f) :
     f.obj P.y ⟶ (restrictionFunctor B S hS G q eG).obj V :=
   P.iso.inv ≫ c.map P.x.hom (chartFiberObj B S hS G q eG V)
@@ -91,7 +93,7 @@ This is the square of the morphism of the 2-fibre product together with the defi
 factorization of the transition maps of
 `CategoryTheory.Functor.ChoiceOfPullbacks.sliceFunctor`. -/
 theorem twoFibreProductArrow_comp
-    {P Q : TwoFibreProductOver (Over.forget ((SmallEtale.toOver B S hS G).obj V)) p q
+    {P Q : CategoryTheory.TwoFibreProductOver (Over.forget ((SmallEtale.toOver B S hS G).obj V)) p q
       (c.sliceFunctor (chartFiberObj B S hS G q eG V)) f} (u : P ⟶ Q) :
     f.map u.b ≫ twoFibreProductArrow B S hS G p q eG f c V Q =
       twoFibreProductArrow B S hS G p q eG f c V P := by
@@ -106,7 +108,7 @@ theorem twoFibreProductArrow_comp
   refine Eq.trans (congrArg (fun m ↦
     (c.sliceFunctor (chartFiberObj B S hS G q eG V)).map u.a ≫ m)
       (Q.iso.hom_inv_id_assoc (c.map Q.x.hom (chartFiberObj B S hS G q eG V)))) ?_
-  exact Functor.ChoiceOfPullbacks.sliceFunctor_map_fac c
+  exact CategoryTheory.Functor.ChoiceOfPullbacks.sliceFunctor_map_fac c
     (chartFiberObj B S hS G q eG V) u.a
 
 /-! ### The object attached to a pair -/
@@ -195,7 +197,7 @@ Its first factor is the scheme of `Z` over the scheme of `V` through `κ`, its s
 chosen cartesian lift — an isomorphism because `𝒴` is fibred in groupoids. -/
 noncomputable def twoFibreProductMk (Z : 𝒳)
     (κ : f.obj Z ⟶ (restrictionFunctor B S hS G q eG).obj V) :
-    TwoFibreProductOver (Over.forget ((SmallEtale.toOver B S hS G).obj V)) p q
+    CategoryTheory.TwoFibreProductOver (Over.forget ((SmallEtale.toOver B S hS G).obj V)) p q
       (c.sliceFunctor (chartFiberObj B S hS G q eG V)) f where
   base := p.obj Z
   x := twoFibreProductMkOver B S hS G p q eG f hf V Z κ
@@ -231,3 +233,4 @@ theorem twoFibreProductArrow_twoFibreProductMk (Z : 𝒳)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

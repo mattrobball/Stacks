@@ -22,11 +22,13 @@ file defines the type synonym carrying the product *preorder* and that equivalen
   of the two preorder categories.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w₁ w₂
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 /-- The product `I₁ × I₂` of two types, as a type synonym carrying the product preorder; its
 category structure is that of this preorder, not the product of the two preorder categories. -/
@@ -58,16 +60,16 @@ of pairs into a pair of inequalities. -/
 def prodPreorderEquivalence : ProdPreorder I₁ I₂ ≌ I₁ × I₂ where
   functor :=
     { obj := fun p ↦ p
-      map := fun f ↦ (homOfLE (leOfHom f).1, homOfLE (leOfHom f).2)
+      map := fun f ↦ (CategoryTheory.homOfLE (CategoryTheory.leOfHom f).1, CategoryTheory.homOfLE (CategoryTheory.leOfHom f).2)
       map_id := fun _ ↦ rfl
       map_comp := fun _ _ ↦ rfl }
   inverse :=
     { obj := fun p ↦ p
-      map := fun f ↦ homOfLE ⟨leOfHom f.1, leOfHom f.2⟩
+      map := fun f ↦ CategoryTheory.homOfLE ⟨CategoryTheory.leOfHom f.1, CategoryTheory.leOfHom f.2⟩
       map_id := fun _ ↦ rfl
       map_comp := fun _ _ ↦ rfl }
-  unitIso := NatIso.ofComponents (fun _ ↦ Iso.refl _) (fun _ ↦ rfl)
-  counitIso := NatIso.ofComponents (fun _ ↦ Iso.refl _) (fun _ ↦ rfl)
+  unitIso := CategoryTheory.NatIso.ofComponents (fun _ ↦ CategoryTheory.Iso.refl _) (fun _ ↦ rfl)
+  counitIso := CategoryTheory.NatIso.ofComponents (fun _ ↦ CategoryTheory.Iso.refl _) (fun _ ↦ rfl)
   functor_unitIso_comp := fun _ ↦ rfl
 
 /-- The functor of `CategoryTheory.prodPreorderEquivalence` is the identity on objects. -/
@@ -78,3 +80,4 @@ theorem prodPreorderEquivalence_functor_obj (p : ProdPreorder I₁ I₂) :
 end CategoryTheory
 
 end
+end Stacks

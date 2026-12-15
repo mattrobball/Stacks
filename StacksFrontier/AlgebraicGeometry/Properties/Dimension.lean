@@ -65,20 +65,22 @@ topological predicate `IsIsolatedPoint`.
 * [Stacks Project, Tag 0H7C](https://stacks.math.columbia.edu/tag/0H7C)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open CategoryTheory CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The dimension of a scheme is the supremum of the Krull dimensions of its local rings. -/
 @[stacks 04MU "dimension_sup_local_rings", ega "IV 5.1.4"]
-theorem topologicalKrullDim_eq_iSup_krullDimOfRing_stalk (X : Scheme.{u}) :
+theorem topologicalKrullDim_eq_iSup_krullDimOfRing_stalk (X : AlgebraicGeometry.Scheme.{u}) :
     topologicalKrullDim X = ⨆ x : X, ringKrullDim (X.presheaf.stalk x) := by
   rw [topologicalKrullDim, Order.krullDim_eq_iSup_coheight]
-  simp_rw [ringKrullDim_stalk_eq_coheight]
+  simp_rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight]
   rw [← Equiv.iSup_comp (e := (irreducibleSetEquivPoints (α := X)).toEquiv.symm)]
   exact iSup_congr fun x => by
     simpa using congrArg (fun z : ℕ∞ => (z : WithBot ℕ∞))
@@ -86,14 +88,14 @@ theorem topologicalKrullDim_eq_iSup_krullDimOfRing_stalk (X : Scheme.{u}) :
         ((irreducibleSetEquivPoints (α := X)).symm x)).symm
 
 /-- The canonical map from the coproduct of the spectra of the local rings of `X` to `X`. -/
-noncomputable def sigmaFromSpecStalk (X : Scheme.{u}) :
-    (∐ fun x : X ↦ Spec (X.presheaf.stalk x)) ⟶ X :=
+noncomputable def sigmaFromSpecStalk (X : AlgebraicGeometry.Scheme.{u}) :
+    (∐ fun x : X ↦ AlgebraicGeometry.Spec (X.presheaf.stalk x)) ⟶ X :=
   Sigma.desc fun x ↦ X.fromSpecStalk x
 
 /-- The local rings of a locally Noetherian scheme of dimension at most zero are Artinian. -/
 @[stacks 0AAX "the summands are spectra of Artinian local rings"]
 lemma isArtinianRing_stalk_of_topologicalKrullDim_le_zero
-    (X : Scheme.{u}) [IsLocallyNoetherian X]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X]
     (hX : topologicalKrullDim X ≤ 0) (x : X) :
     IsArtinianRing (X.presheaf.stalk x) := by
   let : Ring.KrullDimLE 0 (X.presheaf.stalk x) := Ring.krullDimLE_iff.mpr <| by
@@ -106,35 +108,35 @@ lemma isArtinianRing_stalk_of_topologicalKrullDim_le_zero
 local rings. -/
 @[stacks 0AAX "the disjoint-union decomposition"]
 lemma isIso_sigmaFromSpecStalk_of_topologicalKrullDim_le_zero
-    (X : Scheme.{u}) [IsLocallyNoetherian X]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X]
     (hX : topologicalKrullDim X ≤ 0) :
     IsIso (sigmaFromSpecStalk X) := by
-  let : IsLocallyArtinian X := IsLocallyArtinian.of_topologicalKrullDim_le_zero hX
-  have hsub (x : X) : Subsingleton (Spec (X.presheaf.stalk x)) := by
+  let : AlgebraicGeometry.IsLocallyArtinian X := AlgebraicGeometry.IsLocallyArtinian.of_topologicalKrullDim_le_zero hX
+  have hsub (x : X) : Subsingleton (AlgebraicGeometry.Spec (X.presheaf.stalk x)) := by
     let : IsArtinianRing (X.presheaf.stalk x) :=
       isArtinianRing_stalk_of_topologicalKrullDim_le_zero X hX x
     exact Ring.KrullDimLE.subsingleton_primeSpectrum _
-  have hopen (x : X) : IsOpenImmersion (X.fromSpecStalk x) := by
+  have hopen (x : X) : AlgebraicGeometry.IsOpenImmersion (X.fromSpecStalk x) := by
     have : IsIso ((X.fromSpecStalk x).stalkMap (IsLocalRing.closedPoint _) ≫
-        (stalkClosedPointIso _).hom) := by
-      change IsIso (Scheme.stalkClosedPointTo (X.fromSpecStalk x))
-      rw [Scheme.stalkClosedPointTo_fromSpecStalk]
+        (AlgebraicGeometry.stalkClosedPointIso _).hom) := by
+      change IsIso (AlgebraicGeometry.Scheme.stalkClosedPointTo (X.fromSpecStalk x))
+      rw [AlgebraicGeometry.Scheme.stalkClosedPointTo_fromSpecStalk]
       infer_instance
     have : IsIso ((X.fromSpecStalk x).stalkMap (IsLocalRing.closedPoint _)) :=
-      IsIso.of_isIso_comp_right _ (stalkClosedPointIso _).hom
-    let : Subsingleton (Spec (X.presheaf.stalk x)) := hsub x
-    let : ∀ z : Spec (X.presheaf.stalk x),
+      IsIso.of_isIso_comp_right _ (AlgebraicGeometry.stalkClosedPointIso _).hom
+    let : Subsingleton (AlgebraicGeometry.Spec (X.presheaf.stalk x)) := hsub x
+    let : ∀ z : AlgebraicGeometry.Spec (X.presheaf.stalk x),
         IsIso ((X.fromSpecStalk x).stalkMap z) := fun z ↦ by
       obtain rfl : z = IsLocalRing.closedPoint _ := Subsingleton.elim _ _
       infer_instance
-    apply IsOpenImmersion.of_isIso_stalkMap
+    apply AlgebraicGeometry.IsOpenImmersion.of_isIso_stalkMap
     refine .of_continuous_injective_isOpenMap (by fun_prop) ?_ ?_
     · intro a b _
       exact Subsingleton.elim _ _
     · intro U hU
       exact isOpen_discrete _
-  let : ∀ x : X, IsOpenImmersion (X.fromSpecStalk x) := hopen
-  have hdisj : Pairwise (Function.onFun Disjoint fun x : X =>
+  let : ∀ x : X, AlgebraicGeometry.IsOpenImmersion (X.fromSpecStalk x) := hopen
+  have hdisj : _root_.Pairwise (Function.onFun Disjoint fun x : X =>
       Set.range (X.fromSpecStalk x)) := by
     intro x y hxy
     change Disjoint (Set.range (X.fromSpecStalk x)) (Set.range (X.fromSpecStalk y))
@@ -148,18 +150,18 @@ lemma isIso_sigmaFromSpecStalk_of_topologicalKrullDim_le_zero
     subst b
     apply hxy
     simpa using hb.symm
-  rw [isIso_iff_isOpenImmersion_and_epi_base]
-  refine ⟨isOpenImmersion_sigmaDesc _ _ hdisj, ?_⟩
+  rw [AlgebraicGeometry.isIso_iff_isOpenImmersion_and_epi_base]
+  refine ⟨AlgebraicGeometry.isOpenImmersion_sigmaDesc _ _ hdisj, ?_⟩
   rw [TopCat.epi_iff_surjective]
   intro x
-  let p : Spec (X.presheaf.stalk x) := IsLocalRing.closedPoint _
-  refine ⟨Sigma.ι (fun x : X ↦ Spec (X.presheaf.stalk x)) x
+  let p : AlgebraicGeometry.Spec (X.presheaf.stalk x) := IsLocalRing.closedPoint _
+  refine ⟨Sigma.ι (fun x : X ↦ AlgebraicGeometry.Spec (X.presheaf.stalk x)) x
       p, ?_⟩
   change (Sigma.desc (fun x : X ↦ X.fromSpecStalk x))
-      ((Sigma.ι (fun x : X ↦ Spec (X.presheaf.stalk x)) x)
+      ((Sigma.ι (fun x : X ↦ AlgebraicGeometry.Spec (X.presheaf.stalk x)) x)
         p) = x
-  rw [← Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
-  exact Scheme.fromSpecStalk_closedPoint
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
+  exact AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint
 
 /-- A space with an open singleton has local dimension zero at that point. -/
 @[ega "0 14.1.10" "more general"]
@@ -179,14 +181,14 @@ private lemma topologicalKrullDimAt_eq_zero_of_isOpen_singleton
 isolated point. -/
 @[stacks 0H7C, ega "0 14.1.10" "loc. Noetherian scheme"]
 public lemma topologicalKrullDimAt_eq_zero_iff_isIsolatedPoint
-    (X : Scheme) [IsLocallyNoetherian X] (x : X) :
+    (X : AlgebraicGeometry.Scheme) [AlgebraicGeometry.IsLocallyNoetherian X] (x : X) :
     topologicalKrullDimAt X x = 0 ↔ IsIsolatedPoint x := by
   constructor
   · intro h
     obtain ⟨⟨U, hxU, hU, hdim⟩, _⟩ := topologicalKrullDimAt_isLeast X x
     let V : X.Opens := ⟨U, hU⟩
-    let : IsLocallyArtinian V.toScheme :=
-      IsLocallyArtinian.of_topologicalKrullDim_le_zero
+    let : AlgebraicGeometry.IsLocallyArtinian V.toScheme :=
+      AlgebraicGeometry.IsLocallyArtinian.of_topologicalKrullDim_le_zero
         (show topologicalKrullDim U ≤ 0 from hdim ▸ h.le)
     let : DiscreteTopology U := by
       change DiscreteTopology (↥V.toScheme)
@@ -198,13 +200,13 @@ public lemma topologicalKrullDimAt_eq_zero_iff_isIsolatedPoint
 
 /-- A point of a scheme is the generic point of an irreducible component exactly when it is
 maximal for the specialization order, that is, when it has no proper generalization. -/
-theorem mem_genericPoints_iff_isMax (X : Scheme.{u}) (x : X) :
+theorem mem_genericPoints_iff_isMax (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     x ∈ genericPoints X ↔ IsMax x := by
   constructor
   · intro hx b hb
-    refine Scheme.le_iff_specializes.mpr (specializes_iff_mem_closure.mpr ?_)
+    refine AlgebraicGeometry.Scheme.le_iff_specializes.mpr (specializes_iff_mem_closure.mpr ?_)
     exact hx.2 isIrreducible_singleton.closure
-      (specializes_iff_closure_subset.mp (Scheme.le_iff_specializes.mp hb))
+      (specializes_iff_closure_subset.mp (AlgebraicGeometry.Scheme.le_iff_specializes.mp hb))
       (subset_closure (Set.mem_singleton b))
   · intro hx
     obtain ⟨C, hC, hxC⟩ := exists_mem_irreducibleComponents_subset_of_isIrreducible
@@ -216,15 +218,15 @@ theorem mem_genericPoints_iff_isMax (X : Scheme.{u}) (x : X) :
     change closure ({x} : Set X) ∈ irreducibleComponents X
     rw [Set.Subset.antisymm (specializes_iff_closure_subset.mp hηx)
       (specializes_iff_closure_subset.mp
-        (Scheme.le_iff_specializes.mp (hx (Scheme.le_iff_specializes.mpr hηx))))]
+        (AlgebraicGeometry.Scheme.le_iff_specializes.mp (hx (AlgebraicGeometry.Scheme.le_iff_specializes.mpr hηx))))]
     exact (genericPoints.ofComponent (α := X) ⟨C, hC⟩).property
 
 /-- The local ring of a scheme at a point has Krull dimension zero exactly when the point is
 the generic point of an irreducible component. -/
 @[ega "I 2.4.3"]
-theorem ringKrullDim_stalk_eq_zero_iff_mem_genericPoints (X : Scheme.{u}) (x : X) :
+theorem ringKrullDim_stalk_eq_zero_iff_mem_genericPoints (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     ringKrullDim (X.presheaf.stalk x) = (0 : WithBot ℕ∞) ↔ x ∈ genericPoints X := by
-  rw [ringKrullDim_stalk_eq_coheight, ← WithBot.coe_zero, WithBot.coe_eq_coe,
+  rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight, ← WithBot.coe_zero, WithBot.coe_eq_coe,
     Order.coheight_eq_zero, ← mem_genericPoints_iff_isMax]
 
 end AlgebraicGeometry
@@ -237,3 +239,4 @@ add_to_stacks 04MU "dimension_sup_at_points"
 add_to_stacks 04MU "dimension_sup_at_points" TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim
 
 end
+end Stacks

@@ -30,7 +30,8 @@ bound.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -61,7 +62,7 @@ private lemma subsingleton_ext_quotient_of_ringKrullDim_le
     (hK : IsNormalizedDualizingComplex.{u, v} K)
     (n : ℕ) (hn : ringKrullDim A ≤ (n : WithBot ℕ∞))
     (I : Ideal A) (i : ℤ) (hi : i < -(n : ℤ) ∨ 0 < i) :
-    Subsingleton (DerivedCategory.Ext
+    Subsingleton (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
         (ModuleCat.of A (Shrink.{max v u} (A ⧸ I)))) K i) := by
   rcases subsingleton_or_nontrivial (A ⧸ I) with hsub | hnt
@@ -108,3 +109,4 @@ theorem hasInjectiveAmplitude_neg_ringKrullDim
   hasInjectiveAmplitude_of_ringKrullDim_le.{u, v} K hK d hd.le
 
 end Dualizing
+end Stacks

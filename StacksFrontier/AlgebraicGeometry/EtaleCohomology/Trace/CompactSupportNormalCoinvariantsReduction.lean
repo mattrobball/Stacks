@@ -34,10 +34,11 @@ comparison is canonical. Galois equivariance is the naturality of the Galois act
   equivariant.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry Stacks.GroupCohomology Stacks.Frobenius Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry Stacks.GroupCohomology Stacks.Frobenius Stacks.EtaleCohomology
 
 universe u
 
@@ -253,3 +254,4 @@ end Reduction
 end AlgebraicGeometry
 
 end
+end Stacks

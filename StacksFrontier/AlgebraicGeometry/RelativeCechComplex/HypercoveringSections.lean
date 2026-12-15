@@ -114,7 +114,7 @@ instance sectionsFunctor_additive (V : X.Opens) : (sectionsFunctor X V).Additive
 
 /-- **The sections over `V` of a direct image along `f` are the sections over `f ⁻¹ V`.** -/
 theorem pushforward_comp_sectionsAG (f : X ⟶ S) (V : S.Opens) :
-    pushforward f ⋙ sectionsAG S V = sectionsAG X (f ⁻¹ᵁ V) :=
+    AlgebraicGeometry.Scheme.Modules.pushforward f ⋙ sectionsAG S V = sectionsAG X (f ⁻¹ᵁ V) :=
   rfl
 
 /-- **The sections over an open `V` of `S` of the coefficient presheaf of [Stacks, Tag 01XN] are

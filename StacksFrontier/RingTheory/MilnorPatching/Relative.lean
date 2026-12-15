@@ -59,6 +59,7 @@ for the right adjoint is stated over `C` and then rewritten over `M'/IM'` by tha
 * [Stacks Project, Tag 08KN](https://stacks.math.columbia.edu/tag/08KN)
 -/
 
+namespace Stacks
 section
 
 open CategoryTheory CategoryTheory.Limits
@@ -1113,3 +1114,4 @@ end MilnorPatching
 end
 
 end
+end Stacks

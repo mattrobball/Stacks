@@ -161,7 +161,7 @@ theorem globalRingHom_naturality {B B' : Type u} [CommRing B] [CommRing B'] (ψ'
 
 section Coordinates
 
-open scoped Matrix
+open scoped _root_.Matrix
 
 variable {A R : Type u} [CommRing A] [CommRing R] (α : A →+* R)
   {X : Scheme.{u}} {f : X ⟶ Spec (.of A)} [IsSeparated f]

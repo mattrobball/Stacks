@@ -185,9 +185,10 @@ composition. The whole remaining content of the lemma is therefore the single go
 * [Stacks Project, Tag 09WF](https://stacks.math.columbia.edu/tag/09WF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Functor Opposite
+open _root_.CategoryTheory Functor Opposite
 
 universe v₁ u₁ v₂ u₂ v u
 
@@ -196,14 +197,15 @@ namespace CategoryTheory
 /-! ### The Cartesian lifts of an identity base arrow -/
 
 namespace Pseudofunctor.CoGrothendieck
+open scoped _root_.CategoryTheory.Pseudofunctor _root_.CategoryTheory.Pseudofunctor.CoGrothendieck
 
 /-- The Cartesian lift of an identity base arrow is the fibre inclusion applied to the unit
 comparison of the pseudofunctor. -/
 theorem ιNatTrans_id {𝒮 : Type u₁} [Category.{v₁} 𝒮]
     (F : Pseudofunctor (LocallyDiscrete 𝒮ᵒᵖ) Cat.{v₂, u₂}) (R : 𝒮) (a : F.obj ⟨op R⟩) :
     (ιNatTrans F (𝟙 R)).app a =
-      (ι F R).map ((F.mapId ⟨op R⟩).hom.toNatTrans.app a) :=
-  Hom.ext _ _ rfl
+      (CategoryTheory.Pseudofunctor.CoGrothendieck.ι F R).map ((F.mapId ⟨op R⟩).hom.toNatTrans.app a) :=
+  CategoryTheory.Pseudofunctor.CoGrothendieck.Hom.ext _ _ rfl
     ((Cat.Hom.hom_inv_id_toNatTrans_app (F.mapId ⟨op R⟩) a).symm.trans
       (Category.comp_id _).symm)
 
@@ -213,7 +215,7 @@ theorem ιNatTrans_comp {𝒮 : Type u₁} [Category.{v₁} 𝒮]
     (F : Pseudofunctor (LocallyDiscrete 𝒮ᵒᵖ) Cat.{v₂, u₂}) {R S T : 𝒮} (f : R ⟶ S) (g : S ⟶ T)
     (a : F.obj ⟨op T⟩) :
     (ιNatTrans F (f ≫ g)).app a =
-      (ι F R).map ((F.mapComp g.op.toLoc f.op.toLoc).hom.toNatTrans.app a) ≫
+      (CategoryTheory.Pseudofunctor.CoGrothendieck.ι F R).map ((F.mapComp g.op.toLoc f.op.toLoc).hom.toNatTrans.app a) ≫
         (ιNatTrans F f).app ((F.map g.op.toLoc).toFunctor.obj a) ≫
           (ιNatTrans F g).app a := by
   have hmid : (F.map f.op.toLoc).toFunctor.map (𝟙 ((F.map g.op.toLoc).toFunctor.obj a)) ≫
@@ -221,7 +223,7 @@ theorem ιNatTrans_comp {𝒮 : Type u₁} [Category.{v₁} 𝒮]
       (F.mapComp g.op.toLoc f.op.toLoc).inv.toNatTrans.app a := by
     rw [CategoryTheory.Functor.map_id, Category.id_comp]
   rw [← Category.assoc, ι_map_comp_ιNatTrans_app]
-  refine Hom.ext _ _ rfl ?_
+  refine CategoryTheory.Pseudofunctor.CoGrothendieck.Hom.ext _ _ rfl ?_
   refine Eq.trans ?_ (Category.comp_id _).symm
   refine Eq.trans ?_ (congrArg
     (fun t => (F.mapComp g.op.toLoc f.op.toLoc).hom.toNatTrans.app a ≫ t) hmid).symm
@@ -230,11 +232,12 @@ theorem ιNatTrans_comp {𝒮 : Type u₁} [Category.{v₁} 𝒮]
 end Pseudofunctor.CoGrothendieck
 
 namespace Grothendieck
+open scoped _root_.CategoryTheory.Grothendieck
 
 /-- The family of arrows attached to an identity base arrow is the transport along the unit
 equality of the diagram of categories. -/
 theorem ιNatTrans_id {C : Type u₁} [Category.{v₁} C] {F : C ⥤ Cat.{v₂, u₂}} (X : C) :
-    ιNatTrans (F := F) (𝟙 X) =
+    Grothendieck.ιNatTrans (F := F) (𝟙 X) =
       eqToHom (by simp only [CategoryTheory.Functor.map_id]; rfl) := by
   apply NatTrans.ext
   funext d
@@ -252,8 +255,8 @@ transported along the composition equality of the diagram of categories.  This i
 coherence that `CategoryTheory.Grothendieck.functorFrom` asks for. -/
 theorem ιNatTrans_comp {C : Type u₁} [Category.{v₁} C] {F : C ⥤ Cat.{v₂, u₂}} {X Y Z : C}
     (f : X ⟶ Y) (g : Y ⟶ Z) :
-    ιNatTrans (F := F) (f ≫ g) =
-      ιNatTrans f ≫ Functor.whiskerLeft (F.map f).toFunctor (ιNatTrans g) ≫
+    Grothendieck.ιNatTrans (F := F) (f ≫ g) =
+      Grothendieck.ιNatTrans f ≫ Functor.whiskerLeft (F.map f).toFunctor (Grothendieck.ιNatTrans g) ≫
         eqToHom (by simp only [CategoryTheory.Functor.map_comp]; rfl) := by
   apply NatTrans.ext
   funext d
@@ -1325,6 +1328,7 @@ theorem eqToHom_comp_map_eqToHom {A : Type u₁} [Category.{v₁} A] {B : Type u
   simp
 
 namespace Grothendieck
+open scoped _root_.CategoryTheory.Grothendieck
 
 variable {C : Type u₁} [Category.{v₁} C] {F : C ⥤ Cat.{v₂, u₂}} {E : Type u} [Category.{v} E]
 
@@ -1357,11 +1361,11 @@ def functorFromOfEq : Grothendieck F ⥤ E where
   obj X := (fib X.base).obj X.fiber
   map {X Y} f := (hom f.base).app X.fiber ≫ (fib Y.base).map f.fiber
   map_id X := by
-    simp only [id_base, Functor.comp_obj, hom_id, eqToHom_app, id_fiber]
+    simp only [Grothendieck.id_base, Functor.comp_obj, hom_id, eqToHom_app, Grothendieck.id_fiber]
     exact eqToHom_comp_map_eqToHom (fib X.base) _ _
   map_comp {X _ Z} f g := by
-    simp only [comp_base, Functor.comp_obj, hom_comp, NatTrans.comp_app,
-      Functor.whiskerLeft_app, eqToHom_app, comp_fiber, CategoryTheory.Functor.map_comp,
+    simp only [Grothendieck.comp_base, Functor.comp_obj, hom_comp, NatTrans.comp_app,
+      Functor.whiskerLeft_app, eqToHom_app, Grothendieck.comp_fiber, CategoryTheory.Functor.map_comp,
       Category.assoc, NatTrans.naturality_assoc, Functor.comp_map]
     exact congrArg (fun t =>
         (hom f.base).app X.fiber ≫
@@ -1373,3 +1377,4 @@ end Grothendieck
 end CategoryTheory
 
 end
+end Stacks

@@ -70,6 +70,7 @@ the propositions.
 * [Stacks Project, Tag 0BCD](https://stacks.math.columbia.edu/tag/0BCD)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.pretriangulated_spaceDerivedCategory
@@ -81,7 +82,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
@@ -105,8 +106,9 @@ attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWea
   AlgebraicGeometry.Space.instModulesHasDerivedCategory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- `D(𝒪_X)` has countable direct sums: the `𝒪_X`-modules form a Grothendieck abelian category
 (`AlgebraicGeometry.Space.isGrothendieckAbelian_modules`).  This is what the derived colimits
@@ -127,7 +129,7 @@ proposition, at the standard model: on a quasi-compact and quasi-separated algeb
 an object `K` of `D(𝒪_X)` is pseudo-coherent if and only if `K = hocolim Kₙ` for a system of
 perfect objects `Kₙ` whose coprojections `cₙ : Kₙ ⟶ K` are isomorphisms on `τ_{≥ -(n+1)}`. -/
 def PseudoCoherentHomotopyColimitApproximation : Prop :=
-  ∀ (hZ : B.Contains (⊤_ Scheme.{u})) (X : AlgebraicSpaces B S hS),
+  ∀ (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (X : AlgebraicSpaces B S hS),
     IsQuasiCompactSpace B S hS X.obj → IsAbsolutelyQuasiSeparated B S hS hZ X.obj →
     ∀ K : derivedModules B S hS X,
       haveI := hasColimitsOfShape_discrete_nat_derivedModules B S hS X
@@ -136,7 +138,7 @@ def PseudoCoherentHomotopyColimitApproximation : Prop :=
           (∀ n, (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect (F.obj n)) ∧
             (∀ n : ℕ,
               IsIso ((DerivedCategory.TStructure.t.truncGE (-((n : ℤ) + 1))).map (c n))) ∧
-              IsHomotopyColimitWith F K c
+              CategoryTheory.Pretriangulated.IsHomotopyColimitWith F K c
 
 /-- **Stacks 0DKX** (not yet proved here), as a proposition: for a flat, proper,
 finitely presented morphism `f : X ⟶ Y` of algebraic spaces and a `Y`-perfect `E` in `D(𝒪_X)`,
@@ -185,7 +187,7 @@ degrees `≥ a₀`; the cone of `φ` is perfect and lives in degrees `≤ k - 1`
 pullback, and `R𝓗om` out of it into `L(g')^*E` lives in degrees `≥ a₀ - k + 1`, which `Rf'_*`
 preserves. -/
 def RelativelyPerfectHomWindow : Prop :=
-  ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y),
+  ∀ (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y),
     IsQuasiCompactSpace B S hS Y.obj → IsAbsolutelyQuasiSeparated B S hS hZ Y.obj →
     IsProper B S hS f.hom →
     ∀ (hflat : IsFlat B S hS f.hom) (hfp : IsFinitePresentation B S hS f.hom)
@@ -270,7 +272,7 @@ scheme `T`, both sides are the limit of `Hom(K_{n,T}, E_T) = H⁰(T, Lg^*Mₙ) =
 (the Milnor sequences of the two derived colimits, whose `lim¹` terms vanish by the window), and
 these identifications are natural in `T` because the base change maps are the canonical ones. -/
 def RelativeDerivedHomDualNaturality : Prop :=
-  ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y),
+  ∀ (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y),
     IsQuasiCompactSpace B S hS Y.obj → IsAbsolutelyQuasiSeparated B S hS hZ Y.obj →
     IsProper B S hS f.hom →
     ∀ (hflat : IsFlat B S hS f.hom) (hfp : IsFinitePresentation B S hS f.hom)
@@ -284,14 +286,14 @@ def RelativeDerivedHomDualNaturality : Prop :=
         (∀ (n : ℕ) (i : ℤ), -((n : ℤ) + 1) ≤ i →
           IsIso ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) i).map
             (c n))) →
-        IsHomotopyColimitWith F K c →
+        CategoryTheory.Pretriangulated.IsHomotopyColimitWith F K c →
       ∀ (G : ℕ ⥤ derivedModules B S hS Y) (L : derivedModules B S hS Y)
         (c' : ∀ n, G.obj n ⟶ L),
         (∀ n, (smallEtaleRingedSite B S hS Y.obj Y.property).IsPerfect (G.obj n)) →
         (∃ b : ℤ, ∀ (n : ℕ) (i : ℤ), b - (n : ℤ) < i →
           IsIso ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS Y.obj Y.property) i).map
             (c' n))) →
-        IsHomotopyColimitWith G L c' →
+        CategoryTheory.Pretriangulated.IsHomotopyColimitWith G L c' →
         (G.op ⋙ (smallEtaleDerivedSheafHom B S hS Y).flip.obj (structureObject B S hS Y) ≅
           F.op ⋙ (smallEtaleDerivedSheafHom B S hS X).flip.obj E ⋙
             spaceDerivedPushforward B S hS f) →
@@ -315,3 +317,4 @@ def RelativeDerivedHomDualNaturality : Prop :=
 end AlgebraicGeometry.Space
 
 end
+end Stacks

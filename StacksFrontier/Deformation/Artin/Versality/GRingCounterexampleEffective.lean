@@ -33,11 +33,12 @@ essential image of the approximation functor of **Stacks 07X6**.
 * [Stacks Project, Tag 07X7](https://stacks.math.columbia.edu/tag/07X7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Deformation.Artin.GRingCounterexample
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
@@ -129,3 +130,4 @@ end Effective
 end Deformation.Artin.GRingCounterexample
 
 end
+end Stacks

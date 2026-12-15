@@ -106,8 +106,8 @@ theorem subsingleton_H_scalarExtension_toSheaf_of_injective {ℓ : ℕ} (hℓ : 
         Stacks.DerivedFunctor.exists_quasiIso_isKInjective G q).symm
   let e := etaleAbelianSheafFiberRightDerivedDirectImageIsoOfIsProper f
     (Spec.map (CommRingCat.ofHom (algebraMap k K))) G hT q
-  have hS := (((pointSmallEtale
-    (Spec.map (CommRingCat.ofHom (algebraMap k K)))).ulift.{u + 1}).sheafFiber
+  have hS := (((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (pointSmallEtale
+    (Spec.map (CommRingCat.ofHom (algebraMap k K)))))).sheafFiber
     (A := AddCommGrpCat.{u + 1})).map_isZero hR
   exact AddCommGrpCat.isZero_iff_subsingleton.1 (hS.of_iso e.symm)
 

@@ -29,6 +29,7 @@ When `ω` is pseudo-coherent, `R𝓗om(ω, ω)` is quasi-coherent by Stacks 0A8A
 * `AlgebraicGeometry.Space.isIso_smallEtaleDerivedHomothety_rightAdjoint_of_isPseudoCoherent`
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
 attribute [local instance]
   AlgebraicGeometry.Space.derivedCategoryB_isQuasicoherentOnSite_isStableUnderShift
@@ -46,11 +47,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 -- No global `HasDerivedCategory` instance applies to the categories of modules here: the global
 -- `SheafOfModules.hasDerivedCategory` needs a `SmallCategory`, and small étale sites are not.
@@ -60,8 +62,8 @@ attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preserves
 
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- **The homothety map of `a(𝒪_Y)` is invertible when `R𝓗om(a(𝒪_Y), a(𝒪_Y))` is
 quasi-coherent** (the Yoneda step of the proof of Stacks 0E5V (3)). Let `f : X ⟶ Y` be proper,
@@ -90,7 +92,7 @@ theorem isIso_smallEtaleDerivedHomothety_rightAdjoint_of_qcohDerived
     ((quasicoherentDerivedRightAdjoint hZ f hXqc hXqs hYqs).obj
       (derivedStructureSheaf B S hS Y.obj Y.property)).obj)
   have hm : IsIso m := by
-    refine Pretriangulated.isIso_of_generator_hom_bijective G hG m fun P hP => ?_
+    refine CategoryTheory.Pretriangulated.isIso_of_generator_hom_bijective G hG m fun P hP => ?_
     obtain ⟨G', n, e, hG'⟩ := (ObjectProperty.prop_shiftClosure_iff _ _).1 hP
     have heq : G' = G := ((ObjectProperty.singleton_iff _ _).1 hG').symm
     subst heq
@@ -155,3 +157,4 @@ theorem isIso_smallEtaleDerivedHomothety_rightAdjoint_of_isPseudoCoherent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

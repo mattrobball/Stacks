@@ -39,9 +39,9 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-- **The pairing of the morphism out of a tensor product determined by a bilinear pairing** is
 that pairing. -/
 theorem tensorSectionPairing_comp_bilinearEquivTensorHom
-    (q : moduleSheaf (Tensor.ringSheaf O) A ⨯ moduleSheaf (Tensor.ringSheaf O) B ⟶
-      moduleSheaf (Tensor.ringSheaf O) N) (hq : IsBilinearPairing (Tensor.ringSheaf O) q) :
-    tensorSectionPairing A B ≫ (moduleSheafFunctor (Tensor.ringSheaf O)).map
+    (q : CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf O) A ⨯ CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf O) B ⟶
+      CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf O) N) (hq : IsBilinearPairing (Tensor.ringSheaf O) q) :
+    tensorSectionPairing A B ≫ (CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf O)).map
       (bilinearEquivTensorHom ⟨q, hq⟩) = q := by
   refine pairing_ext _ fun U a b => ?_
   refine (pairingApp_comp _ _ U a b).trans ?_

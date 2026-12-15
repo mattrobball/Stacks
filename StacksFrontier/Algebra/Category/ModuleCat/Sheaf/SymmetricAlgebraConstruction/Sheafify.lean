@@ -85,11 +85,13 @@ is not proved here.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u w a
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 section Sheafify
 
@@ -112,13 +114,13 @@ noncomputable def symmetricAlgebraSheafify : SheafOfModules.GradedAlgebra.{w, ma
 /-- **The degree-one generator of `Sym(F)`**: the sheafification of the degree-one generator of
 the sectionwise symmetric algebra. -/
 noncomputable def symmetricAlgebraSheafifyGen :
-    (sheafification α).obj F ⟶ (symmetricAlgebraSheafify α F).piece 1 :=
+    (PresheafOfModules.sheafification α).obj F ⟶ (symmetricAlgebraSheafify α F).piece 1 :=
   (symPowIntGradedAlgebra F).sheafifyGen α (symPowIntGen F)
 
 /-- The degree-`n` piece of `Sym(F)` is the sheafification of the degree-`n` piece of the
 sectionwise symmetric algebra of `F`. -/
 theorem symmetricAlgebraSheafify_piece (n : ℤ) :
-    (symmetricAlgebraSheafify α F).piece n = (sheafification α).obj (symPowInt n F) := rfl
+    (symmetricAlgebraSheafify α F).piece n = (PresheafOfModules.sheafification α).obj (symPowInt n F) := rfl
 
 /-- **The degree-one local sections of `Sym(F)` in the image of the generator commute.** This is
 the first component of `SheafOfModules.GradedAlgebra.IsSymmetricAlgebra`; at the sectionwise
@@ -153,7 +155,7 @@ theorem symmetricAlgebraSheafify_mul_comm (i j : ℤ) (X : Cᵒᵖ)
     HEq (((symmetricAlgebraSheafify α F).mul i j).app X x y)
       (((symmetricAlgebraSheafify α F).mul j i).app X y x) := by
   refine Stacks.heq_of_isSeparated
-    (congrArg (fun n : ℤ => (sheafification α).obj (symPowInt n F)) (Int.add_comm i j))
+    (congrArg (fun n : ℤ => (PresheafOfModules.sheafification α).obj (symPowInt n F)) (Int.add_comm i j))
     (J.intersection_covering (Stacks.liftSieve_mem α (symPowInt i F) x)
       (Stacks.liftSieve_mem α (symPowInt j F) y)) ?_
   rintro Y f ⟨⟨x₀, hx₀⟩, ⟨y₀, hy₀⟩⟩
@@ -162,7 +164,7 @@ theorem symmetricAlgebraSheafify_mul_comm (i j : ℤ) (X : Cᵒᵖ)
   have e₂ := (symPowIntGradedAlgebra F).sheafifyMul_restrict α j i (X := X) (Y := op Y) f.op
     y x y₀ x₀ hy₀ hx₀
   exact (heq_of_eq e₁).trans (((Stacks.heq_apply _ _
-    (fun n s => Hom.app (sheafifyUnit α (symPowInt n F)) (op Y) s) (Int.add_comm i j)
+    (fun n s => PresheafOfModules.Hom.app (sheafifyUnit α (symPowInt n F)) (op Y) s) (Int.add_comm i j)
     (symPowIntMul_comm F i j (op Y) x₀ y₀))).trans (heq_of_eq e₂.symm))
 
 /-- In a negative degree `Sym(F)` has a single local section over every object. -/
@@ -236,10 +238,11 @@ noncomputable def symPowIntZeroIso :
 /-- The degree-zero identification carries `1` to the unit of the sectionwise symmetric
 algebra. -/
 theorem symPowIntZeroIso_hom_one (X : Cᵒᵖ) :
-    Hom.app (symPowIntZeroIso F).hom X (1 : (O ⋙ forget₂ CommRingCat RingCat).obj X) =
+    PresheafOfModules.Hom.app (symPowIntZeroIso F).hom X (1 : (O ⋙ forget₂ CommRingCat RingCat).obj X) =
       (symPowIntOne F).eval X :=
   symPowIntZeroEquiv_one F X
 
 end DegreeZero
 
 end PresheafOfModules
+end Stacks

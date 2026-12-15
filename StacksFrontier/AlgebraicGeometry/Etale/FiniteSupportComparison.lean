@@ -67,29 +67,31 @@ convention of the source, so the latter is assumed separately throughout.
 * [Stacks Project, Tag 0F6N](https://stacks.math.columbia.edu/tag/0F6N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section EligibleSupports
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
 
 /-- An immersion whose composite with a separated morphism is finite is a closed immersion. -/
-private theorem isClosedImmersion_of_isFinite_comp {Z W W' : Scheme.{u}} (i : Z ⟶ W) {p : W ⟶ W'}
-    (hfin : IsFinite (i ≫ p)) (hp : IsSeparated p) [IsImmersion i] :
-    IsClosedImmersion i :=
+private theorem isClosedImmersion_of_isFinite_comp {Z W W' : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ W) {p : W ⟶ W'}
+    (hfin : AlgebraicGeometry.IsFinite (i ≫ p)) (hp : AlgebraicGeometry.IsSeparated p) [AlgebraicGeometry.IsImmersion i] :
+    AlgebraicGeometry.IsClosedImmersion i :=
   have := hfin
   have := hp
-  have : IsFinite i := .of_comp i p
-  (IsClosedImmersion.iff_isFinite_and_mono i).2 ⟨inferInstance, inferInstance⟩
+  have : AlgebraicGeometry.IsFinite i := .of_comp i p
+  (AlgebraicGeometry.IsClosedImmersion.iff_isFinite_and_mono i).2 ⟨inferInstance, inferInstance⟩
 
 /-- A property stable under base change passes from `f` to the projection `X_V ⟶ V`. -/
-private theorem baseChangeProjection_of_property (P : MorphismProperty Scheme.{u})
+private theorem baseChangeProjection_of_property (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.IsStableUnderBaseChange] (hf : P (B.inclusion.map f))
     (V : SmallEtale B Y.obj Y.property) : P (B.inclusion.map (pullback.fst V.obj.hom f)) :=
   MorphismProperty.of_isPullback
@@ -98,12 +100,12 @@ private theorem baseChangeProjection_of_property (P : MorphismProperty Scheme.{u
 /-- For a separated morphism an eligible support is closed: the immersion realising it is
 finite over `V`, because the projection `X_V ⟶ V` is separated, and a finite immersion is a
 closed immersion. -/
-public theorem finiteSupport_isClosed [IsSeparated (B.inclusion.map f)]
+public theorem finiteSupport_isClosed [AlgebraicGeometry.IsSeparated (B.inclusion.map f)]
     (V : SmallEtale B Y.obj Y.property) (E : FiniteSupport B f V) : IsClosed E.val := by
   obtain ⟨Z, i, hi, hfin, hrange⟩ := E.property
-  have hsep : IsSeparated (B.inclusion.map (pullback.fst V.obj.hom f)) :=
-    baseChangeProjection_of_property B f @IsSeparated inferInstance V
-  let : IsImmersion i := hi
+  have hsep : AlgebraicGeometry.IsSeparated (B.inclusion.map (pullback.fst V.obj.hom f)) :=
+    baseChangeProjection_of_property B f @AlgebraicGeometry.IsSeparated inferInstance V
+  let : AlgebraicGeometry.IsImmersion i := hi
   have := isClosedImmersion_of_isFinite_comp i hfin hsep
   rw [← hrange]
   exact i.isClosedEmbedding.isClosed_range
@@ -111,32 +113,32 @@ public theorem finiteSupport_isClosed [IsSeparated (B.inclusion.map f)]
 /-- For a separated morphism an eligible support is a closed subset proper over `V`: the
 subscheme structure witnessing eligibility is finite over `V`, hence proper over `V`, and
 properness over `V` does not depend on the chosen closed subscheme structure. -/
-public theorem isProperOver_finiteSupport [IsSeparated (B.inclusion.map f)]
-    [LocallyOfFiniteType (B.inclusion.map f)]
+public theorem isProperOver_finiteSupport [AlgebraicGeometry.IsSeparated (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
     (V : SmallEtale B Y.obj Y.property) (E : FiniteSupport B f V) :
-    IsProper ((Scheme.IdealSheafData.vanishingIdeal
+    AlgebraicGeometry.IsProper ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (⟨E.val, finiteSupport_isClosed B f V E⟩ :
           Closeds ((SmallEtale.toScheme B X.obj X.property).obj
             (baseChange B f V)))).subschemeι ≫
       B.inclusion.map (pullback.fst V.obj.hom f)) := by
   let p : (SmallEtale.toScheme B X.obj X.property).obj (baseChange B f V) ⟶
       B.inclusion.obj V.obj.left := B.inclusion.map (pullback.fst V.obj.hom f)
-  have : LocallyOfFiniteType p := locallyOfFiniteType_baseChangeProjection B f V
-  have hsep : IsSeparated p := baseChangeProjection_of_property B f @IsSeparated inferInstance V
+  have : AlgebraicGeometry.LocallyOfFiniteType p := locallyOfFiniteType_baseChangeProjection B f V
+  have hsep : AlgebraicGeometry.IsSeparated p := baseChangeProjection_of_property B f @AlgebraicGeometry.IsSeparated inferInstance V
   have hclosed : IsClosed E.val := finiteSupport_isClosed B f V E
   let Eclosed : Closeds ((SmallEtale.toScheme B X.obj X.property).obj
     (baseChange B f V)) := ⟨E.val, hclosed⟩
   obtain ⟨Z, i, hi, hfin, hrange⟩ := E.property
-  let : IsImmersion i := hi
+  let : AlgebraicGeometry.IsImmersion i := hi
   have := isClosedImmersion_of_isFinite_comp i hfin hsep
   let I := i.ker
   have hIsupportSet : (I.support : Set _) = E.val := by
-    rw [Scheme.Hom.support_ker, hrange, hclosed.closure_eq]
-  have hiProper : IsProper (i ≫ p) := by
-    let : IsFinite (i ≫ p) := hfin
+    rw [AlgebraicGeometry.Scheme.Hom.support_ker, hrange, hclosed.closure_eq]
+  have hiProper : AlgebraicGeometry.IsProper (i ≫ p) := by
+    let : AlgebraicGeometry.IsFinite (i ≫ p) := hfin
     infer_instance
-  have hIProper : IsProper (I.subschemeι ≫ p) := by
-    have hsurj : Surjective i.toImage := by
+  have hIProper : AlgebraicGeometry.IsProper (I.subschemeι ≫ p) := by
+    have hsurj : AlgebraicGeometry.Surjective i.toImage := by
       refine ⟨?_⟩
       rintro ⟨x, hx⟩
       have hx' : x ∈ E.val := by rwa [← hIsupportSet]
@@ -144,21 +146,21 @@ public theorem isProperOver_finiteSupport [IsSeparated (B.inclusion.map f)]
       exact ⟨z, I.subschemeι.isClosedEmbedding.injective <|
         congrArg I.subschemeι (Subtype.ext hz : i.toImage z = ⟨x, hx⟩)⟩
     have hiso : IsIso i.toImage :=
-      (isIso_iff_isOpenImmersion_and_surjective i.toImage).2 ⟨inferInstance, hsurj⟩
+      (AlgebraicGeometry.isIso_iff_isOpenImmersion_and_surjective i.toImage).2 ⟨inferInstance, hsurj⟩
     let e : Z ≅ I.subscheme := @asIso _ _ _ _ i.toImage hiso
     have heq : e.hom ≫ (I.subschemeι ≫ p) = i ≫ p := by
       change i.toImage ≫ (I.subschemeι ≫ p) = i ≫ p
-      rw [← Category.assoc, Scheme.Hom.toImage_imageι]
+      rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι]
     have hArrow : Arrow.mk (i ≫ p) ≅ Arrow.mk (I.subschemeι ≫ p) :=
       Arrow.isoMk e (Iso.refl _) heq
-    exact (MorphismProperty.arrow_mk_iso_iff @IsProper hArrow).mp hiProper
+    exact (MorphismProperty.arrow_mk_iso_iff @AlgebraicGeometry.IsProper hArrow).mp hiProper
   exact (isProperOver_iff_exists_isProper p Eclosed).2 ⟨I, Closeds.ext hIsupportSet, hIProper⟩
 
 /-- A section of `F` over `X_V` whose support lies inside an eligible support has proper
 support over `V`, since a closed subset of a closed subset proper over `V` is proper
 over `V`. -/
 public theorem properSupportSections_of_supportSection_subset
-    [IsSeparated (B.inclusion.map f)] [LocallyOfFiniteType (B.inclusion.map f)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v})
     (V : SmallEtale B Y.obj Y.property) (E : FiniteSupport B f V)
     (s : F.obj.obj (op (baseChange B f V)))
@@ -166,7 +168,7 @@ public theorem properSupportSections_of_supportSection_subset
     properSupportSections B f F V s := by
   let p : (SmallEtale.toScheme B X.obj X.property).obj (baseChange B f V) ⟶
       B.inclusion.obj V.obj.left := B.inclusion.map (pullback.fst V.obj.hom f)
-  have : LocallyOfFiniteType p := locallyOfFiniteType_baseChangeProjection B f V
+  have : AlgebraicGeometry.LocallyOfFiniteType p := locallyOfFiniteType_baseChangeProjection B f V
   exact isProperOver_of_le p
     (show (zeroOpen B X.obj X.property F (baseChange B f V) s).compl ≤
       (⟨E.val, finiteSupport_isClosed B f V E⟩ : Closeds _) from hs)
@@ -174,29 +176,29 @@ public theorem properSupportSections_of_supportSection_subset
 
 /-- A closed subset of `X_V` proper over `V` is an eligible support: it is proper and locally
 quasi-finite over `V`, hence finite over `V`. -/
-public theorem isFiniteSupport_of_isProper [LocallyOfFiniteType (B.inclusion.map f)]
-    [LocallyQuasiFinite (B.inclusion.map f)]
+public theorem isFiniteSupport_of_isProper [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
     (V : SmallEtale B Y.obj Y.property)
     (Z : Closeds ((SmallEtale.toScheme B X.obj X.property).obj (baseChange B f V)))
-    (hZ : IsProper ((Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫
+    (hZ : AlgebraicGeometry.IsProper ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫
       B.inclusion.map (pullback.fst V.obj.hom f))) :
     IsFiniteSupport B f V (Z : Set _) := by
   let p : (SmallEtale.toScheme B X.obj X.property).obj (baseChange B f V) ⟶
       B.inclusion.obj V.obj.left := B.inclusion.map (pullback.fst V.obj.hom f)
-  have hp : LocallyQuasiFinite p :=
-    baseChangeProjection_of_property B f @LocallyQuasiFinite inferInstance V
-  have : LocallyOfFiniteType p := locallyOfFiniteType_baseChangeProjection B f V
+  have hp : AlgebraicGeometry.LocallyQuasiFinite p :=
+    baseChangeProjection_of_property B f @AlgebraicGeometry.LocallyQuasiFinite inferInstance V
+  have : AlgebraicGeometry.LocallyOfFiniteType p := locallyOfFiniteType_baseChangeProjection B f V
   obtain ⟨I, hI, hIproper⟩ := (isProperOver_iff_exists_isProper p Z).1 hZ
-  have hqf : LocallyQuasiFinite (I.subschemeι ≫ p) :=
-    (@LocallyQuasiFinite.comp_iff _ _ _ I.subschemeι p hp).2 inferInstance
+  have hqf : AlgebraicGeometry.LocallyQuasiFinite (I.subschemeι ≫ p) :=
+    (@AlgebraicGeometry.LocallyQuasiFinite.comp_iff _ _ _ I.subschemeι p hp).2 inferInstance
   refine ⟨I.subscheme, I.subschemeι, inferInstance,
-    (IsFinite.iff_isProper_and_locallyQuasiFinite _).2 ⟨hIproper, hqf⟩, ?_⟩
+    (AlgebraicGeometry.IsFinite.iff_isProper_and_locallyQuasiFinite _).2 ⟨hIproper, hqf⟩, ?_⟩
   rw [← hI]
   exact I.range_subschemeι
 
 /-- The support of a section with proper support over `V` is an eligible support. -/
-public def finiteSupportOfProperSupport [LocallyOfFiniteType (B.inclusion.map f)]
-    [LocallyQuasiFinite (B.inclusion.map f)]
+public def finiteSupportOfProperSupport [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v})
     (V : SmallEtale B Y.obj Y.property) (s : F.obj.obj (op (baseChange B f V)))
     (hs : properSupportSections B f F V s) : FiniteSupport B f V :=
@@ -206,13 +208,13 @@ public def finiteSupportOfProperSupport [LocallyOfFiniteType (B.inclusion.map f)
 
 /-- Two eligible supports are contained in a third, namely their union. The colimit defining
 the finite-support direct image is therefore filtered. -/
-public theorem exists_finiteSupport_union [IsSeparated (B.inclusion.map f)]
-    [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+public theorem exists_finiteSupport_union [AlgebraicGeometry.IsSeparated (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
     (V : SmallEtale B Y.obj Y.property) (E E' : FiniteSupport B f V) :
     ∃ E'' : FiniteSupport B f V, E.val ⊆ E''.val ∧ E'.val ⊆ E''.val ∧ E''.val = E.val ∪ E'.val := by
   let p : (SmallEtale.toScheme B X.obj X.property).obj (baseChange B f V) ⟶
       B.inclusion.obj V.obj.left := B.inclusion.map (pullback.fst V.obj.hom f)
-  have : LocallyOfFiniteType p := locallyOfFiniteType_baseChangeProjection B f V
+  have : AlgebraicGeometry.LocallyOfFiniteType p := locallyOfFiniteType_baseChangeProjection B f V
   let Z : Closeds ((SmallEtale.toScheme B X.obj X.property).obj (baseChange B f V)) :=
     ⟨E.val, finiteSupport_isClosed B f V E⟩
   let Z' : Closeds ((SmallEtale.toScheme B X.obj X.property).obj (baseChange B f V)) :=
@@ -234,7 +236,7 @@ end EligibleSupports
 section CanonicalOpen
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [IsSeparated (B.inclusion.map f)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map f)]
 
 /-- For a separated morphism the canonical open of an eligible support is all of `X_V`: the
 support is closed, and the coborder of a closed set is the whole space. -/
@@ -249,7 +251,7 @@ public instance isIso_openObjectι_finiteSupportOpen (V : SmallEtale B Y.obj Y.p
     IsIso (openObjectι B X.obj X.property (baseChange B f V) (finiteSupportOpen B f V E)) := by
   have : IsIso ((SmallEtale.toScheme B X.obj X.property).map
       (openObjectι B X.obj X.property (baseChange B f V) (finiteSupportOpen B f V E))) := by
-    rw [openObjectι_map, finiteSupportOpen_eq_top, ← Scheme.topIso_hom]
+    rw [openObjectι_map, finiteSupportOpen_eq_top, ← AlgebraicGeometry.Scheme.topIso_hom]
     infer_instance
   exact isIso_of_reflects_iso _ (SmallEtale.toScheme B X.obj X.property)
 
@@ -337,7 +339,7 @@ public theorem supportSection_finiteSupportExtension_subset
   have hxId : ((SmallEtale.toScheme B X.obj X.property).map (finiteSupportOpenIso B f V E).hom)
       (((SmallEtale.toScheme B X.obj X.property).map (finiteSupportOpenIso B f V E).inv) x)
       = x := by
-    rw [← Scheme.Hom.comp_apply, hcomp]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hcomp]
     rfl
   rw [hι] at hxE
   change ((SmallEtale.toScheme B X.obj X.property).map (finiteSupportOpenIso B f V E).hom)
@@ -347,7 +349,7 @@ public theorem supportSection_finiteSupportExtension_subset
 
 /-- The extension of a supported section has proper support over `V`. -/
 public theorem properSupportSections_finiteSupportExtension
-    [LocallyOfFiniteType (B.inclusion.map f)] (V : SmallEtale B Y.obj Y.property)
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] (V : SmallEtale B Y.obj Y.property)
     (E : FiniteSupport B f V)
     (s : supportedSections B X.obj X.property F (baseChange B f V) E.val
       (finiteSupport_isLocallyClosed B f V E)) :
@@ -360,10 +362,10 @@ end CanonicalOpen
 section StageMap
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [IsSeparated (B.inclusion.map f)] [LocallyOfFiniteType (B.inclusion.map f)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v})
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] in
 /-- Enlarging an eligible support and then restricting the extension to the canonical open of
 the larger support is the transition map of Stacks 0F6F on supported sections. -/
 public theorem finiteSupportExtension_transition (V : SmallEtale B Y.obj Y.property)
@@ -401,7 +403,7 @@ public theorem finiteSupportExtension_transition (V : SmallEtale B Y.obj Y.prope
               ← Functor.map_comp, Iso.inv_hom_id, CategoryTheory.Functor.map_id,
               Category.comp_id]
           _ = (SmallEtale.toScheme B X.obj X.property).map a ≫ U.ι := by
-            rw [openObjectHomOfLE_map, Scheme.homOfLE_ι]
+            rw [openObjectHomOfLE_map, AlgebraicGeometry.Scheme.homOfLE_ι]
   calc
     _ = (F.obj.map (j' ≫ e.inv).op).hom s.val := by
       change (F.obj.map j'.op).hom ((F.obj.map e.inv.op).hom s.val) = _
@@ -409,7 +411,7 @@ public theorem finiteSupportExtension_transition (V : SmallEtale B Y.obj Y.prope
     _ = (F.obj.map a.op).hom s.val := by rw [hpath]
     _ = _ := by rw [supportedSectionsMap_apply]
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] in
 /-- Restriction to the canonical open of an eligible support is injective on sections of `F`
 over `X_V`: for a separated morphism that open is all of `X_V`. -/
 public theorem finiteSupportOpen_restrict_injective (V : SmallEtale B Y.obj Y.property)
@@ -418,7 +420,7 @@ public theorem finiteSupportOpen_restrict_injective (V : SmallEtale B Y.obj Y.pr
       (finiteSupportOpen B f V E)).op).hom :=
   (AddCommGrpCat.mono_iff_injective _).mp inferInstance
 
-omit [IsSeparated (B.inclusion.map f)] in
+omit [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] in
 /-- The inclusion of `f_!F` into the small-étale direct image is injective on sections over
 every étale test object. -/
 public theorem fShriekSubsheaf_arrow_app_injective (V : SmallEtale B Y.obj Y.property) :
@@ -428,13 +430,13 @@ public theorem fShriekSubsheaf_arrow_app_injective (V : SmallEtale B Y.obj Y.pro
       AddCommGrpCat.{v}) (fShriekSubsheaf B f F).val.arrow
   exact (AddCommGrpCat.mono_iff_injective _).mp ((NatTrans.mono_iff_mono_app _).1 hmono (op V))
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] in
 /-- Extension of supported sections to `X_V` takes the zero section to the zero section. -/
 public theorem finiteSupportExtension_zero (V : SmallEtale B Y.obj Y.property)
     (E : FiniteSupport B f V) : finiteSupportExtension B f F V E 0 = 0 :=
   map_zero (F.obj.map (finiteSupportOpenIso B f V E).inv.op).hom
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] in
 /-- Extension of supported sections to `X_V` is additive. -/
 public theorem finiteSupportExtension_add (V : SmallEtale B Y.obj Y.property)
     (E : FiniteSupport B f V)
@@ -528,7 +530,7 @@ public theorem finiteSupportStageMap_compatible (V : SmallEtale B Y.obj Y.proper
 /-- Every section of `f_!F` over an étale test object comes from a supported section: its own
 support is an eligible support, because for a locally quasi-finite morphism a closed subset
 proper over `V` is finite over `V`. -/
-public theorem exists_finiteSupportStageMap_eq [LocallyQuasiFinite (B.inclusion.map f)]
+public theorem exists_finiteSupportStageMap_eq [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
     (V : SmallEtale B Y.obj Y.property)
     (y : (properSupportSheaf B f F).obj.obj (op V)) :
     ∃ (E : FiniteSupport B f V)
@@ -629,12 +631,12 @@ end StageMap
 section Comparison
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [IsSeparated (B.inclusion.map f)] [LocallyOfFiniteType (B.inclusion.map f)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
 
 /-- The eligible supports over an étale test object form a filtered category: the empty subset
 is one of them, and the union of two of them is one of them. This is what makes the colimit
 defining the finite-support direct image a filtered colimit. -/
-public theorem isFiltered_finiteSupport [LocallyQuasiFinite (B.inclusion.map f)]
+public theorem isFiltered_finiteSupport [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
     (V : SmallEtale B Y.obj Y.property) : IsFiltered (FiniteSupport B f V) where
   toIsFilteredOrEmpty :=
     { cocone_objs := by
@@ -645,7 +647,7 @@ public theorem isFiltered_finiteSupport [LocallyQuasiFinite (B.inclusion.map f)]
         intro E E' _ _
         exact ⟨E', 𝟙 _, by subsingleton⟩ }
   nonempty := by
-    have : LocallyOfFiniteType (B.inclusion.map (pullback.fst V.obj.hom f)) :=
+    have : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (pullback.fst V.obj.hom f)) :=
       locallyOfFiniteType_baseChangeProjection B f V
     exact ⟨⟨_, isFiniteSupport_of_isProper B f V ⊥
       (isProperOver_bot (B.inclusion.map (pullback.fst V.obj.hom f)))⟩⟩
@@ -688,7 +690,7 @@ public theorem finiteSupportColimitToProper_ι (V : SmallEtale B Y.obj Y.propert
 into `f_!F` and the index is filtered, surjective because the support of a proper-support
 section is itself an eligible support. -/
 public theorem finiteSupportColimitToProper_bijective
-    [LocallyQuasiFinite (B.inclusion.map f)] (V : SmallEtale B Y.obj Y.property)
+    [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] (V : SmallEtale B Y.obj Y.property)
     [Small.{max u v} (FiniteSupport B f V)] :
     Function.Bijective (finiteSupportColimitToProper B f F V).hom := by
   classical
@@ -758,3 +760,4 @@ end Comparison
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

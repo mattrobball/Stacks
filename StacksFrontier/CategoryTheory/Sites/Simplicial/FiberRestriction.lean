@@ -54,9 +54,10 @@ there, `fiberTransition`, is the same construction on `restrict` rather than on
 * [Stacks Project, Tag 09WF](https://stacks.math.columbia.edu/tag/09WF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Pseudofunctor
+open _root_.CategoryTheory _root_.CategoryTheory.Pseudofunctor
 
 universe u
 
@@ -356,7 +357,7 @@ theorem IsRestrictionTransition.ext (S : SimplicialSiteSituation.{u})
       ((fiberRestrictionUnit (⟨Sum.inl C⟩ : SimplicialSiteSituation.{u}) F m).app V)).1 ?_
     have h := (hτ F ((C.underlying.map φ).toFunctor.obj V.unop) V.unop (𝟙 _)).trans
       (hσ F ((C.underlying.map φ).toFunctor.obj V.unop) V.unop (𝟙 _)).symm
-    erw [Functor.map_id, Category.comp_id, Category.comp_id] at h
+    erw [CategoryTheory.Functor.map_id, Category.comp_id, Category.comp_id] at h
     exact h
   · apply NatTrans.ext
     funext F
@@ -372,7 +373,7 @@ theorem IsRestrictionTransition.ext (S : SimplicialSiteSituation.{u})
         (Opposite.op ((C.underlying.map φ.op).toFunctor.obj U.unop)))).1 ?_
     have h := (hτ F U.unop ((C.underlying.map φ.op).toFunctor.obj U.unop) (𝟙 _)).trans
       (hσ F U.unop ((C.underlying.map φ.op).toFunctor.obj U.unop) (𝟙 _)).symm
-    erw [Functor.map_id, Category.id_comp, Category.id_comp] at h
+    erw [CategoryTheory.Functor.map_id, Category.id_comp, Category.id_comp] at h
     exact h
 
 /-- The adjoint of the fibre transition is the restriction of the original presheaf along every
@@ -387,3 +388,4 @@ end SimplicialSiteSituation
 end CategoryTheory
 
 end
+end Stacks

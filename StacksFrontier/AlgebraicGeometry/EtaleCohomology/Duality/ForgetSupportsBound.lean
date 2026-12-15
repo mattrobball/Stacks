@@ -39,7 +39,7 @@ universe w w' v v' u u'
 
 namespace Stacks.ExtAdjunction
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
 open Stacks.Cohomology.RightDerivedDeltaOne
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {D : Type u'} [Category.{v'} D] [Abelian D]

@@ -35,6 +35,7 @@ equation between morphisms of the upper one; no object of either category is ass
 product of representables or anything else. In particular nothing here is specific to sheaves.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -42,6 +43,7 @@ open CategoryTheory CategoryTheory.Limits
 universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C : Type u₁} [Category.{v₁} C] [HasBinaryProducts C]
   {D : Type u₂} [Category.{v₂} D] [HasBinaryProducts D]
@@ -97,10 +99,11 @@ theorem binaryOp_comp_unit_id {B : C} (c : B ⨯ B ⟶ B) (d : L.obj B ⨯ L.obj
   have hu : adj.unit.app B ≫ R.map (𝟙 (L.obj B)) = adj.unit.app B := by
     rw [Functor.map_id]
     exact Category.comp_id _
-  have key := adj.binaryOp_comp_unit (𝟙 (L.obj B)) c d h'
+  have key := (Adjunction.binaryOp_comp_unit adj (𝟙 (L.obj B)) c d h')
   rw [hu] at key
   exact key
 
 end CategoryTheory.Adjunction
 
 end
+end Stacks

@@ -90,9 +90,10 @@ choices that would otherwise be free:
   second step this is.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -256,3 +257,4 @@ def powProIsoDerived :
 end Koszul
 
 end
+end Stacks

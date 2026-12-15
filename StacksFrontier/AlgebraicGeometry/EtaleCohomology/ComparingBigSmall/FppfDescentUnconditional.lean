@@ -53,8 +53,8 @@ attribute [-instance] Stacks.EtaleCohomology.preservesLeftKanExtensions_forget_s
 
 namespace AlgebraicGeometry
 
-variable (B : BigFppfSite.{u})
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u})
 
 end AlgebraicGeometry
 
-add_to_stacks 0DEU AlgebraicGeometry.isEquivalence_fppfSmallEtaleTripleFunctor
+add_to_stacks 0DEU Stacks.AlgebraicGeometry.isEquivalence_fppfSmallEtaleTripleFunctor

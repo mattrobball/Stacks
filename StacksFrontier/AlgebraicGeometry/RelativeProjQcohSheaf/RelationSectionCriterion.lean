@@ -155,7 +155,7 @@ instance registered at one of them is not found at the other.
 open CategoryTheory MonoidalCategory Opposite
 open AlgebraicGeometry Stacks.RingedSpace Stacks.PullbackTensorCoherence
 open Stacks.SheafOfModules.TensorPower
-open RingedSpaceModuleAdjunction (opensMap)
+open _root_.Stacks.RingedSpaceModuleAdjunction (opensMap)
 
 attribute [local instance] Stacks.PullbackGradedAlgebra.monoidalCategory
 
@@ -269,7 +269,7 @@ def laurentInvLaw (k : ℤ) :
 /-- **`L^{⊗ k}` is an invertible object**, with tensor inverse `L^{⊗ (-k)}`: the two inverse laws
 are the coherent multiplication in the bidegrees `(k, -k)` and `(-k, k)`. -/
 def laurentHasInverse (k : ℤ) :
-    MonoidalCategory.HasInverse ((laurent L).piece k) where
+    CategoryTheory.MonoidalCategory.HasInverse ((laurent L).piece k) where
   inv := (laurent L).piece (-k)
   isoLeft := coherentMulIso T.toRingedSpace.presheaf (isSheafStruct T) L k (-k) ≪≫
     tensorPowerReindex T.toRingedSpace.presheaf (isSheafStruct T) L (add_neg_cancel k)
@@ -313,9 +313,9 @@ theorem untwist_hom_ext_of_sections (F G : S.Modules) [F.IsQuasicoherent] [G.IsQ
     {u u' : (AffineTensorGeneral.pullbackSheafMod f F ⊗
       AffineTensorGeneral.pullbackSheafMod f G) ⊗ K ⟶ N}
     (hyp : ∀ (s : Γ(F, ⊤)) (t : Γ(G, ⊤)),
-      (untwist e u).val.app ((opensMap f.toLRSHom.toShHom).op.obj (op ⊤))
+      (untwist e u).val.app ((RingedSpaceModuleAdjunction.opensMap f.toLRSHom.toShHom).op.obj (op ⊤))
           (AffineTensorGeneral.pullbackTmul f F G s t) =
-        (untwist e u').val.app ((opensMap f.toLRSHom.toShHom).op.obj (op ⊤))
+        (untwist e u').val.app ((RingedSpaceModuleAdjunction.opensMap f.toLRSHom.toShHom).op.obj (op ⊤))
           (AffineTensorGeneral.pullbackTmul f F G s t)) :
     u = u' :=
   hom_ext_of_untwist e (AffineTensorGeneral.tensor_hom_ext_of_sections f F G (N ⊗ K') hyp)
@@ -468,11 +468,11 @@ theorem relationLeft_eq_relationRight_of_sections (ψ : Twisting f A d L) (p : �
     (b : ∀ n : ℤ, summand f M d L n ⟶ N)
     (hyp : ∀ (s : Γ(modulePiece M d p.1, ⊤)) (t : Γ(algebraPiece A d p.2, ⊤)),
       (untwist (laurentInvLaw L (p.1 + p.2)) (relLeftComp L f M d b p)).val.app
-          ((opensMap f.toLRSHom.toShHom).op.obj (op ⊤))
+          ((RingedSpaceModuleAdjunction.opensMap f.toLRSHom.toShHom).op.obj (op ⊤))
           (AffineTensorGeneral.pullbackTmul f (modulePiece M d p.1)
             (algebraPiece A d p.2) s t) =
         (untwist (laurentInvLaw L (p.1 + p.2)) (relRightComp L f M d ψ b p)).val.app
-          ((opensMap f.toLRSHom.toShHom).op.obj (op ⊤))
+          ((RingedSpaceModuleAdjunction.opensMap f.toLRSHom.toShHom).op.obj (op ⊤))
           (AffineTensorGeneral.pullbackTmul f (modulePiece M d p.1)
             (algebraPiece A d p.2) s t)) :
     relationLeft f M d L p ≫ b (p.1 + p.2) = Twisting.relationRight M ψ p ≫ b p.1 := by

@@ -62,13 +62,15 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 07SI](https://stacks.math.columbia.edu/tag/07SI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v v' w u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {J : Type v} [Category.{v'} J] {F G : J ⥤ Type w}
 
@@ -84,8 +86,9 @@ lemma sectionsEquivOfIso_symm_apply_val (e : F ≅ G) (t : G.sections) (j : J) :
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : AlgebraicSpaces B S hS}
 
 /-- **Restriction of a global section to the étale scheme charts, at one chart.**  The member at
@@ -143,9 +146,9 @@ theorem smallEtaleSectionsEquivEqualizer_apply_val
       ((smallEtaleComparisonRestriction B S hS X).asEquivalence.counitIso.app G)
   change (e.app (op U)).toEquiv
       (sectionsComparisonEquivEqualizer B S hS P.obj P.property hU hR
-        ((Functor.sectionsEquivOfIso e).symm σ)).val = σ.val (op U)
+        ((CategoryTheory.Functor.sectionsEquivOfIso e).symm σ)).val = σ.val (op U)
   rw [sectionsComparisonEquivEqualizer_apply_val,
-    Functor.sectionsEquivOfIso_symm_apply_val]
+    CategoryTheory.Functor.sectionsEquivOfIso_symm_apply_val]
   exact (e.app (op U)).toEquiv.apply_symm_apply (σ.val (op U))
 
 /-- **The equalizer presentation of the global sections of an `𝒪`-module is evaluation at the
@@ -160,7 +163,7 @@ theorem moduleSectionsEquivEqualizer_apply_val (M : Modules.{u, u} B S hS X.obj 
     (hR : IsPullback ((comparisonFunctor B S hS X).map t) ((comparisonFunctor B S hS X).map s)
       ((SpacesEtale.isTerminal_idObj B S hS X).from ((comparisonFunctor B S hS X).obj U))
       ((SpacesEtale.isTerminal_idObj B S hS X).from ((comparisonFunctor B S hS X).obj U)))
-    (σ : (Sheaf.moduleSheaf.{u, u, u + 1}
+    (σ : (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O))
         M).obj.sections) :
     (moduleSectionsEquivEqualizer B S hS M hU hR σ).val = σ.val (op U) :=
@@ -169,3 +172,4 @@ theorem moduleSectionsEquivEqualizer_apply_val (M : Modules.{u, u} B S hS X.obj 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

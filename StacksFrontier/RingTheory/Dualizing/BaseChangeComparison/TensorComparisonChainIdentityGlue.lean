@@ -29,7 +29,8 @@ equation of `Dualizing.chainBaseChangeComparison`, into the shape of the hypothe
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits StacksDraft.DerivedHom
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits StacksDraft.DerivedHom
 open CochainComplex.DerivedExtensionScalars CochainComplex.DerivedTensor
 open scoped ChangeOfRings
 
@@ -185,3 +186,4 @@ theorem chainIdentity_of_aux
     isTensorBaseChangeIso_apply_bcTmulC.{uR, uRp, max v uA} K P e he a b n hab k z)
 
 end Dualizing
+end Stacks

@@ -89,11 +89,12 @@ thickening `T → T''`.
 * [Stacks Project, Tag 0754](https://stacks.math.columbia.edu/tag/0754)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace PresheafOfModules
-open CategoryTheory.Limits
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace _root_.PresheafOfModules
+open _root_.CategoryTheory.Limits
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -120,53 +121,53 @@ variable {T Y f}
 /-- The first coordinate of the unit section of `𝒪_{T'}`, in the spelling the kernel's scalars
 use. -/
 @[simp] private theorem firstOrderFst_one (W : (Opens ↑T.scheme)ᵒᵖ) :
-    sqZeroExtFst (1 : ↑((firstOrderThickeningPresheaf T Y f).obj W)) = 1 := rfl
+    PresheafOfModules.sqZeroExtFst (1 : ↑((firstOrderThickeningPresheaf T Y f).obj W)) = 1 := rfl
 
 /-- The second coordinate of the unit section of `𝒪_{T'}`. -/
 @[simp] private theorem firstOrderSnd_one (W : (Opens ↑T.scheme)ᵒᵖ) :
-    sqZeroExtSnd (1 : ↑((firstOrderThickeningPresheaf T Y f).obj W)) = 0 := rfl
+    PresheafOfModules.sqZeroExtSnd (1 : ↑((firstOrderThickeningPresheaf T Y f).obj W)) = 0 := rfl
 
 /-- The first coordinate of the zero section of `𝒪_{T'}`. -/
 @[simp] private theorem firstOrderFst_zero (W : (Opens ↑T.scheme)ᵒᵖ) :
-    sqZeroExtFst (0 : ↑((firstOrderThickeningPresheaf T Y f).obj W)) = 0 := rfl
+    PresheafOfModules.sqZeroExtFst (0 : ↑((firstOrderThickeningPresheaf T Y f).obj W)) = 0 := rfl
 
 /-- The second coordinate of the zero section of `𝒪_{T'}`. -/
 @[simp] private theorem firstOrderSnd_zero (W : (Opens ↑T.scheme)ᵒᵖ) :
-    sqZeroExtSnd (0 : ↑((firstOrderThickeningPresheaf T Y f).obj W)) = 0 := rfl
+    PresheafOfModules.sqZeroExtSnd (0 : ↑((firstOrderThickeningPresheaf T Y f).obj W)) = 0 := rfl
 
 /-- The first coordinate of a sum of sections of `𝒪_{T'}`. -/
 @[simp] private theorem firstOrderFst_add {W : (Opens ↑T.scheme)ᵒᵖ}
     (c d : ↑((firstOrderThickeningPresheaf T Y f).obj W)) :
-    sqZeroExtFst (c + d) = sqZeroExtFst c + sqZeroExtFst d := rfl
+    PresheafOfModules.sqZeroExtFst (c + d) = PresheafOfModules.sqZeroExtFst c + PresheafOfModules.sqZeroExtFst d := rfl
 
 /-- The second coordinate of a sum of sections of `𝒪_{T'}`. -/
 @[simp] private theorem firstOrderSnd_add {W : (Opens ↑T.scheme)ᵒᵖ}
     (c d : ↑((firstOrderThickeningPresheaf T Y f).obj W)) :
-    sqZeroExtSnd (c + d) = sqZeroExtSnd c + sqZeroExtSnd d := rfl
+    PresheafOfModules.sqZeroExtSnd (c + d) = PresheafOfModules.sqZeroExtSnd c + PresheafOfModules.sqZeroExtSnd d := rfl
 
 /-- The first coordinate of a product of sections of `𝒪_{T'}`. -/
 @[simp] private theorem firstOrderFst_mul {W : (Opens ↑T.scheme)ᵒᵖ}
     (c d : ↑((firstOrderThickeningPresheaf T Y f).obj W)) :
-    sqZeroExtFst (c * d) = sqZeroExtFst c * sqZeroExtFst d := rfl
+    PresheafOfModules.sqZeroExtFst (c * d) = PresheafOfModules.sqZeroExtFst c * PresheafOfModules.sqZeroExtFst d := rfl
 
 /-- The second coordinate of a product of sections of `𝒪_{T'}`, by the Leibniz rule of the
 square-zero multiplication. -/
 @[simp] private theorem firstOrderSnd_mul {W : (Opens ↑T.scheme)ᵒᵖ}
     (c d : ↑((firstOrderThickeningPresheaf T Y f).obj W)) :
-    sqZeroExtSnd (c * d) =
-      sqZeroExtFst c • sqZeroExtSnd d + sqZeroExtFst d • sqZeroExtSnd c := rfl
+    PresheafOfModules.sqZeroExtSnd (c * d) =
+      PresheafOfModules.sqZeroExtFst c • PresheafOfModules.sqZeroExtSnd d + PresheafOfModules.sqZeroExtFst d • PresheafOfModules.sqZeroExtSnd c := rfl
 
 /-- The first coordinate of a restricted section of `𝒪_{T'}`. -/
 @[simp] private theorem firstOrderFst_map {W W' : (Opens ↑T.scheme)ᵒᵖ} (i : W ⟶ W')
     (c : ↑((firstOrderThickeningPresheaf T Y f).obj W)) :
-    sqZeroExtFst (((firstOrderThickeningPresheaf T Y f).map i).hom c) =
-      (T.scheme.sheaf.obj.map i).hom (sqZeroExtFst c) := rfl
+    PresheafOfModules.sqZeroExtFst (((firstOrderThickeningPresheaf T Y f).map i).hom c) =
+      (T.scheme.sheaf.obj.map i).hom (PresheafOfModules.sqZeroExtFst c) := rfl
 
 /-- The second coordinate of a restricted section of `𝒪_{T'}`. -/
 @[simp] private theorem firstOrderSnd_map {W W' : (Opens ↑T.scheme)ᵒᵖ} (i : W ⟶ W')
     (c : ↑((firstOrderThickeningPresheaf T Y f).obj W)) :
-    sqZeroExtSnd (((firstOrderThickeningPresheaf T Y f).map i).hom c) =
-      (dpDifferentialsModules T Y f).map i (sqZeroExtSnd c) := rfl
+    PresheafOfModules.sqZeroExtSnd (((firstOrderThickeningPresheaf T Y f).map i).hom c) =
+      (dpDifferentialsModules T Y f).map i (PresheafOfModules.sqZeroExtSnd c) := rfl
 
 /-- A section of the kernel is its pair of coordinates. -/
 public def SecondOrderKer.equiv (W : (Opens ↑T.scheme)ᵒᵖ) :
@@ -237,21 +238,21 @@ coordinate of the scalar with the differential coordinate of the section, which 
 multiplication of `𝒪_{T''}` produces in the top coordinate. -/
 public instance (W : (Opens ↑T.scheme)ᵒᵖ) :
     SMul ↑((firstOrderThickeningPresheaf T Y f).obj W) (SecondOrderKer T Y f W) :=
-  ⟨fun c x => secondOrderKerMk (sqZeroExtFst c • secondOrderKerFst x)
-    (sqZeroExtFst c • secondOrderKerSnd x +
-      bilinearApp (dpWedge T Y f) W (sqZeroExtSnd c) (secondOrderKerFst x))⟩
+  ⟨fun c x => secondOrderKerMk (PresheafOfModules.sqZeroExtFst c • secondOrderKerFst x)
+    (PresheafOfModules.sqZeroExtFst c • secondOrderKerSnd x +
+      bilinearApp (dpWedge T Y f) W (PresheafOfModules.sqZeroExtSnd c) (secondOrderKerFst x))⟩
 
 /-- The differential coordinate of `c • x` is `g ω₂` for `c = (g, ω₁)` and `x = (ω₂, η)`. -/
 @[simp] public theorem secondOrderKerFst_smul {W : (Opens ↑T.scheme)ᵒᵖ}
     (c : ↑((firstOrderThickeningPresheaf T Y f).obj W)) (x : SecondOrderKer T Y f W) :
-    secondOrderKerFst (c • x) = sqZeroExtFst c • secondOrderKerFst x := rfl
+    secondOrderKerFst (c • x) = PresheafOfModules.sqZeroExtFst c • secondOrderKerFst x := rfl
 
 /-- The two-form coordinate of `c • x` is the twisted one: `g η + ω₁ ∧ ω₂` for `c = (g, ω₁)` and
 `x = (ω₂, η)`. -/
 @[simp] public theorem secondOrderKerSnd_smul {W : (Opens ↑T.scheme)ᵒᵖ}
     (c : ↑((firstOrderThickeningPresheaf T Y f).obj W)) (x : SecondOrderKer T Y f W) :
-    secondOrderKerSnd (c • x) = sqZeroExtFst c • secondOrderKerSnd x +
-      bilinearApp (dpWedge T Y f) W (sqZeroExtSnd c) (secondOrderKerFst x) := rfl
+    secondOrderKerSnd (c • x) = PresheafOfModules.sqZeroExtFst c • secondOrderKerSnd x +
+      bilinearApp (dpWedge T Y f) W (PresheafOfModules.sqZeroExtSnd c) (secondOrderKerFst x) := rfl
 
 /-- **The kernel is an `𝒪_{T'}`-module for the twisted multiplication.**  Associativity is the
 Leibniz rule for the square-zero multiplication of `𝒪_{T'}` together with bilinearity of the
@@ -321,13 +322,13 @@ public theorem secondOrderKerRestrict_smul {W W' : (Opens ↑T.scheme)ᵒᵖ} (i
   refine secondOrderKer_ext ?_ ?_
   · rw [secondOrderKerFst_restrict, secondOrderKerFst_smul, secondOrderKerFst_smul,
       secondOrderKerFst_restrict, firstOrderFst_map]
-    exact (dpDifferentialsModules T Y f).map_smul i (sqZeroExtFst c) (secondOrderKerFst x)
+    exact (dpDifferentialsModules T Y f).map_smul i (PresheafOfModules.sqZeroExtFst c) (secondOrderKerFst x)
   · rw [secondOrderKerSnd_restrict, secondOrderKerSnd_smul, secondOrderKerSnd_smul,
       secondOrderKerSnd_restrict, secondOrderKerFst_restrict, firstOrderFst_map,
       firstOrderSnd_map, map_add]
     refine congrArg₂ (· + ·) ?_ ?_
-    · exact (dpSecondExteriorModules T Y f).map_smul i (sqZeroExtFst c) (secondOrderKerSnd x)
-    · exact (dpWedge T Y f).naturality i (sqZeroExtSnd c) (secondOrderKerFst x)
+    · exact (dpSecondExteriorModules T Y f).map_smul i (PresheafOfModules.sqZeroExtFst c) (secondOrderKerSnd x)
+    · exact (dpWedge T Y f).naturality i (PresheafOfModules.sqZeroExtSnd c) (secondOrderKerFst x)
 
 end Coords
 
@@ -495,3 +496,4 @@ public theorem secondOrderKerSheaf_isQuasicoherent :
 end Crystalline
 
 end
+end Stacks

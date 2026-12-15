@@ -36,11 +36,12 @@ fill-in over the unique morphism into the terminal object.
 * [Stacks Project, Tag 06GU](https://stacks.math.columbia.edu/tag/06GU)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v₁ v₂ u₁ u₂
 
@@ -96,7 +97,7 @@ theorem isCofiberedInGroupoids_of_lifts {p : F ⥤ C}
   refine ⟨?_, ?_⟩
   · intro V U f a ha
     obtain ⟨b, φ, hφ⟩ := hlift f.unop (Opposite.unop a) (congrArg Opposite.unop ha)
-    exact ⟨Opposite.op b, φ.op, isHomLift_op p f.unop φ (inst := hφ)⟩
+    exact ⟨Opposite.op b, φ.op, CategoryTheory.isHomLift_op p f.unop φ (inst := hφ)⟩
   · intro a b c φ ψ f h
     obtain ⟨χ, hχ, hχuniq⟩ :=
       huniq φ.unop ψ.unop f.unop (congrArg Quiver.Hom.unop h)
@@ -116,7 +117,7 @@ theorem isCofiberedInGroupoids_overForget {p : F ⥤ C} (hp : IsCofiberedInGroup
     have htri : p.map φ ≫ hx.from (p.obj b) = p.map a.hom := hx.hom_ext _ _
     obtain ⟨β, hβ, -⟩ := exists_unique_cofibered_factor hp φ a.hom (hx.from (p.obj b)) htri
     let g : a ⟶ Over.mk β := Over.homMk φ hβ.2
-    exact ⟨Over.mk β, g, (Functor.isHomLift_comp_iff (Over.forget x) p f g).mpr hφ⟩
+    exact ⟨Over.mk β, g, (CategoryTheory.Functor.isHomLift_comp_iff (Over.forget x) p f g).mpr hφ⟩
   · intro a b c φ ψ f h
     obtain ⟨χ, hχ, hχuniq⟩ := exists_unique_cofibered_factor hp φ.left ψ.left f h
     have hmap : p.map (χ ≫ c.hom) = p.map b.hom := hx.hom_ext _ _
@@ -130,3 +131,4 @@ theorem isCofiberedInGroupoids_overForget {p : F ⥤ C} (hp : IsCofiberedInGroup
 end Deformation
 
 end
+end Stacks

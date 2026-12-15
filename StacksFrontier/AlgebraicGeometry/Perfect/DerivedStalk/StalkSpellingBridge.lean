@@ -92,9 +92,10 @@ later and runs into the instance-spelling obstruction above.
 * [Stacks Project, Tag 0098](https://stacks.math.columbia.edu/tag/0098)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 
 noncomputable section
 
@@ -186,7 +187,7 @@ theorem isIso_derivedStalkFunctor_map_iff
     {E F : DerivedCategory X.Modules} (φ : E ⟶ F) :
     IsIso ((AlgebraicGeometry.derivedStalkFunctor x).map φ) ↔
       IsIso ((AlgebraicGeometry.SheafOfModules.derivedStalkFunctor X.ringCatSheaf x).map φ) :=
-  (((Stacks.ModuleSkyscraper.modulesStalkFunctor X x).isIso_mapDerivedCategory_map_iff φ).trans
+  (((CategoryTheory.Functor.isIso_mapDerivedCategory_map_iff (Stacks.ModuleSkyscraper.modulesStalkFunctor X x) φ)).trans
       (forall_congr' fun n =>
         (isIso_stalkFunctor_map_iff x
             ((DerivedCategory.homologyFunctor X.Modules n).map φ)).trans
@@ -201,3 +202,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

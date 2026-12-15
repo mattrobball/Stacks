@@ -133,7 +133,7 @@ open AlgebraicGeometry CategoryTheory
 open Stacks.AlgebraicGeometry.ProjPolyChart (projToSpecCoeff)
 open Stacks.AlgebraicGeometry.IdealOfClosedSubscheme (idealOfClosedSubscheme)
 open Stacks.ProjectiveSpace.Cohomology (twistCohomology)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (PlaneCurveData genus_planeCurve)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (PlaneCurveData genus_planeCurve)
 
 universe u v
 
@@ -401,8 +401,8 @@ The degree is recorded as the literal `3`, not as `(planeCubic k a).totalDegree`
 genus the formula returns is `(3 - 1)(3 - 2)/2` with no rewriting; the two agree by
 `planeCubic_totalDegree`. -/
 def planeCubicData {k : Type u} [Field k] (a : k) {Z : Scheme.{u}} [Nonempty Z]
-    (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion i]
-    (hno : HasNoEmbeddedPoints Z)
+    (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion i]
+    (hno : AlgebraicGeometry.HasNoEmbeddedPoints Z)
     (hdim : ∀ W ∈ irreducibleComponents Z, topologicalKrullDim W = 1)
     (hI : idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin 3) k) i =
       Ideal.span {planeCubic k a}) :
@@ -422,8 +422,8 @@ def planeCubicData {k : Type u} [Field k] (a : k) {Z : Scheme.{u}} [Nonempty Z]
 structure morphism of `𝐏²_k`, as everywhere else in this file. -/
 @[simp] theorem planeCubicData_toSpec {k : Type u} [Field k] (a : k) {Z : Scheme.{u}}
     [Nonempty Z]
-    (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion i]
-    (hno : HasNoEmbeddedPoints Z)
+    (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion i]
+    (hno : AlgebraicGeometry.HasNoEmbeddedPoints Z)
     (hdim : ∀ W ∈ irreducibleComponents Z, topologicalKrullDim W = 1)
     (hI : idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin 3) k) i =
       Ideal.span {planeCubic k a}) :
@@ -432,8 +432,8 @@ structure morphism of `𝐏²_k`, as everywhere else in this file. -/
 /-- The degree recorded by the plane-curve data is three, the degree of the cubic. -/
 @[simp] theorem planeCubicData_deg {k : Type u} [Field k] (a : k) {Z : Scheme.{u}}
     [Nonempty Z]
-    (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion i]
-    (hno : HasNoEmbeddedPoints Z)
+    (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion i]
+    (hno : AlgebraicGeometry.HasNoEmbeddedPoints Z)
     (hdim : ∀ W ∈ irreducibleComponents Z, topologicalKrullDim W = 1)
     (hI : idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin 3) k) i =
       Ideal.span {planeCubic k a}) :
@@ -443,12 +443,12 @@ structure morphism of `𝐏²_k`, as everywhere else in this file. -/
 [Stacks, Tag 0BYD] — `AlgebraicGeometry.ProjectiveSpectrum.Proj.genus_planeCurve` — at
 `deg F = 3`: `(3 - 1)(3 - 2)/2 = 1`. No genus value is assumed. -/
 theorem genus_planeCubic_eq_one {k : Type u} [Field k] (a : k)
-    {Z : Scheme.{u}} [Nonempty Z] (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k))
-    [IsClosedImmersion i] (hno : HasNoEmbeddedPoints Z)
+    {Z : Scheme.{u}} [Nonempty Z] (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k))
+    [IsClosedImmersion i] (hno : AlgebraicGeometry.HasNoEmbeddedPoints Z)
     (hdim : ∀ W ∈ irreducibleComponents Z, topologicalKrullDim W = 1)
     (hI : idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin 3) k) i =
       Ideal.span {planeCubic k a}) :
-    genus (i ≫ projToSpecCoeff k 2) = 1 :=
+    AlgebraicGeometry.genus (i ≫ projToSpecCoeff k 2) = 1 :=
   (genus_planeCurve (planeCubicData a i hno hdim hI)).trans (by
     rw [planeCubicData_deg])
 
@@ -471,23 +471,23 @@ projection induces, is
 theorem isCurve_and_genus_ne_genus_projectiveLine {k : Type u} [Field k] [ExpChar k 3] (a : k)
     (ha : ∀ b : k, b ^ 3 ≠ a)
     {Z : Scheme.{u}} [Nonempty Z]
-    (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k))
-    [IsClosedImmersion i] (hno : HasNoEmbeddedPoints Z)
+    (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k))
+    [IsClosedImmersion i] (hno : AlgebraicGeometry.HasNoEmbeddedPoints Z)
     (hdim : ∀ W ∈ irreducibleComponents Z, topologicalKrullDim W = 1)
     (hI : idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin 3) k) i =
       Ideal.span {planeCubic k a}) :
     Squarefree (Polynomial.X ^ 3 - Polynomial.C a : Polynomial k) ∧
-      IsCurve k (i ≫ projToSpecCoeff k 2) ∧
-      genus (i ≫ projToSpecCoeff k 2) = 1 ∧
-      genus (projToSpecCoeff k 1) = 0 ∧
-      genus (i ≫ projToSpecCoeff k 2) ≠ genus (projToSpecCoeff k 1) ∧
+      AlgebraicGeometry.IsCurve k (i ≫ projToSpecCoeff k 2) ∧
+      AlgebraicGeometry.genus (i ≫ projToSpecCoeff k 2) = 1 ∧
+      AlgebraicGeometry.genus (projToSpecCoeff k 1) = 0 ∧
+      AlgebraicGeometry.genus (i ≫ projToSpecCoeff k 2) ≠ AlgebraicGeometry.genus (projToSpecCoeff k 1) ∧
       IsPurelyInseparable (RatFunc k) (curveFunctionField k a) ∧
       Module.finrank (RatFunc k) (curveFunctionField k a) = 3 := by
-  have hone : genus (i ≫ projToSpecCoeff k 2) = 1 :=
+  have hone : AlgebraicGeometry.genus (i ≫ projToSpecCoeff k 2) = 1 :=
     genus_planeCubic_eq_one a i hno hdim hI
-  have hline : genus (projToSpecCoeff k 1) = 0 := genus_projToSpecCoeff_one k
+  have hline : AlgebraicGeometry.genus (projToSpecCoeff k 1) = 0 := genus_projToSpecCoeff_one k
   refine ⟨(squarefree_X_pow_three_sub_C_iff_forall_pow_ne a).mpr ha,
-    (ProjectiveSpectrum.Proj.projectivePlane_isCurve_iff_irreducible_of_equidimensional
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.projectivePlane_isCurve_iff_irreducible_of_equidimensional
       k i hdim hI).mpr (planeCubic_irreducible k a),
     hone, hline, ?_, (isPurelyInseparable_and_finrank_curveFunctionField k a).1,
     (isPurelyInseparable_and_finrank_curveFunctionField k a).2⟩

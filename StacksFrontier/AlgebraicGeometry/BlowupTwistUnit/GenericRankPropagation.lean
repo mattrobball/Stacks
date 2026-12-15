@@ -88,19 +88,19 @@ variable {W' W S₀ : Scheme.{u}}
 a trivialisation of `Ω_{W'/S₀}` on `b ⁻¹ᵁ V`**, on the same index type. -/
 def restrictIsoFreeRelativeDifferentialsComp (b : W' ⟶ W) (g : W ⟶ S₀) (V : W.Opens)
     [IsIso (b ∣_ V)] (I : Type u)
-    (e : (Scheme.Modules.restrictFunctor V.ι).obj (Scheme.Hom.relativeDifferentials g) ≅
+    (e : (Scheme.Modules.restrictFunctor V.ι).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g) ≅
       SheafOfModules.free.{u} I) :
     (Scheme.Modules.restrictFunctor (b ⁻¹ᵁ V).ι).obj
-        (Scheme.Hom.relativeDifferentials (b ≫ g)) ≅ SheafOfModules.free.{u} I :=
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (b ≫ g)) ≅ SheafOfModules.free.{u} I :=
   have hq : (b ∣_ V) ≫ (V.ι ≫ g) = (b ⁻¹ᵁ V).ι ≫ (b ≫ g) := by
     rw [← Category.assoc, morphismRestrict_ι, Category.assoc]
   (Scheme.Modules.restrictFunctorIsoPullback (b ⁻¹ᵁ V).ι).app _ ≪≫
-    Scheme.Hom.etaleRelativeDifferentialsIso (b ⁻¹ᵁ V).ι (b ≫ g) _ rfl ≪≫
-    (Scheme.Hom.etaleRelativeDifferentialsIso (b ∣_ V) (V.ι ≫ g) _ hq).symm ≪≫
+    AlgebraicGeometry.Scheme.Hom.etaleRelativeDifferentialsIso (b ⁻¹ᵁ V).ι (b ≫ g) _ rfl ≪≫
+    (AlgebraicGeometry.Scheme.Hom.etaleRelativeDifferentialsIso (b ∣_ V) (V.ι ≫ g) _ hq).symm ≪≫
     (Scheme.Modules.pullback (b ∣_ V)).mapIso
-      ((Scheme.Hom.etaleRelativeDifferentialsIso V.ι g _ rfl).symm ≪≫
+      ((AlgebraicGeometry.Scheme.Hom.etaleRelativeDifferentialsIso V.ι g _ rfl).symm ≪≫
         (Scheme.Modules.restrictFunctorIsoPullback V.ι).symm.app _ ≪≫ e) ≪≫
-    Scheme.Modules.pullbackFreeIso (b ∣_ V) I
+    AlgebraicGeometry.Scheme.Modules.pullbackFreeIso (b ∣_ V) I
 
 /-- **The generic rank of the relative differentials crosses a morphism which is an isomorphism
 over an open.** If `Ω_{W/S₀}` is finite locally free of rank `r` over `V` and `b : W' ⟶ W` is an
@@ -108,18 +108,18 @@ isomorphism over every sub-open of `V₀`, then `Ω_{W'/S₀}` is finite locally
 `b ⁻¹ᵁ (V₀ ⊓ V)`. -/
 theorem isFiniteLocallyFreeOfRank_over_relativeDifferentials_comp (b : W' ⟶ W) (g : W ⟶ S₀)
     (r : ℕ) (V₀ V : W.Opens) (hiso : ∀ V' : W.Opens, V' ≤ V₀ → IsIso (b ∣_ V'))
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Hom.relativeDifferentials g).over V) r] :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Hom.relativeDifferentials (b ≫ g)).over (b ⁻¹ᵁ (V₀ ⊓ V))) r := by
-  refine Scheme.Modules.isFiniteLocallyFreeOfRank_over_of_forall_restrictIso _ _ r fun t ht => ?_
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials g).over V) r] :
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials (b ≫ g)).over (b ⁻¹ᵁ (V₀ ⊓ V))) r := by
+  refine AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_over_of_forall_restrictIso _ _ r fun t ht => ?_
   obtain ⟨W₁, hW₁, I, hI, ⟨e⟩⟩ :=
-    Scheme.Modules.exists_restrictIso_of_isFiniteLocallyFreeOfRank_over
-      (Scheme.Hom.relativeDifferentials g) V r (x := b.base t) ht.2
+    AlgebraicGeometry.Scheme.Modules.exists_restrictIso_of_isFiniteLocallyFreeOfRank_over
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g) V r (x := b.base t) ht.2
   have := hiso (W₁ ⊓ V₀) inf_le_right
   exact ⟨b ⁻¹ᵁ (W₁ ⊓ V₀), ⟨hW₁, ht.1⟩, I, hI,
     ⟨restrictIsoFreeRelativeDifferentialsComp b g (W₁ ⊓ V₀) I
-      (Scheme.Modules.restrictFreeOfLE inf_le_left _ I e)⟩⟩
+      (AlgebraicGeometry.Scheme.Modules.restrictFreeOfLE inf_le_left _ I e)⟩⟩
 
 /-! ### Counting points -/
 
@@ -166,10 +166,10 @@ locally free of rank `r` over `V`, then `Ω_{W'/S₀}` is finite locally free of
 theorem isFiniteLocallyFreeOfRank_over_relativeDifferentials_pointBlowup
     {S : Scheme.{u}} (p : S ⟶ S₀) (g : W ⟶ S) (r : ℕ) (w : W) (hw : IsClosed ({w} : Set W))
     (V : W.Opens)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Hom.relativeDifferentials (g ≫ p)).over V) r] :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Hom.relativeDifferentials
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials (g ≫ p)).over V) r] :
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials
           (AlgebraicGeometry.blowUpToBase
             (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ (g ≫ p))).over
         (AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ⁻¹ᵁ
@@ -185,18 +185,18 @@ locally free of rank `r`. -/
 theorem exists_open_isFiniteLocallyFreeOfRank_over_pointBlowup {S : Scheme.{u}}
     [AlgebraicGeometry.IsIntegral W] (p : S ⟶ S₀) (g : W ⟶ S) (r : ℕ) (w : W)
     (hw : IsClosed ({w} : Set W)) (hne : ∃ x : W, x ≠ w) (V : W.Opens) (hV : ∃ x : W, x ∈ V)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Hom.relativeDifferentials (g ≫ p)).over V) r] :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials (g ≫ p)).over V) r] :
     ∃ U : (AlgebraicGeometry.blowUp
         (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))).Opens,
       (∃ x, x ∈ U) ∧
-      SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-        ((Scheme.Hom.relativeDifferentials (AlgebraicGeometry.blowUpToBase
+      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials (AlgebraicGeometry.blowUpToBase
           (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)) ≫ (g ≫ p))).over U) r ∧
-      SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
         (((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase
             (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)))).obj
-          (Scheme.Hom.relativeDifferentials (g ≫ p))).over U) r := by
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (g ≫ p))).over U) r := by
   set b := AlgebraicGeometry.blowUpToBase
     (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))
   set V₀ : W.Opens := ⟨({w} : Set W)ᶜ, hw.isOpen_compl⟩
@@ -204,14 +204,14 @@ theorem exists_open_isFiniteLocallyFreeOfRank_over_pointBlowup {S : Scheme.{u}}
   obtain ⟨x, hx⟩ := exists_mem_inf_compl_singleton w hw V hV hne
   have := hiso (V₀ ⊓ V) inf_le_left
   have hup := isFiniteLocallyFreeOfRank_over_relativeDifferentials_pointBlowup p g r w hw V
-  have hpb := Scheme.Modules.isFiniteLocallyFreeOfRank_over_pullback
-    (Scheme.Hom.relativeDifferentials (g ≫ p)) b V r
+  have hpb := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_over_pullback
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (g ≫ p)) b V r
   have hle : b ⁻¹ᵁ (V₀ ⊓ V) ≤ b ⁻¹ᵁ V := by intro t ht; exact ht.2
   refine ⟨b ⁻¹ᵁ (V₀ ⊓ V),
     ⟨((asIso (b ∣_ (V₀ ⊓ V))).inv.base ⟨x, hx⟩).val,
       ((asIso (b ∣_ (V₀ ⊓ V))).inv.base ⟨x, hx⟩).property⟩,
     hup, ?_⟩
-  exact Scheme.Modules.isFiniteLocallyFreeOfRank_over_of_le _ hle r
+  exact AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_over_of_le _ hle r
 
 /-! ### Along the whole chain -/
 
@@ -224,20 +224,20 @@ for every `g : W ⟶ S` obtained from `S` by a sequence of blowups in closed poi
 finite locally free of rank `r` over a nonempty open of `W`. -/
 theorem exists_open_isFiniteLocallyFreeOfRank_over_relativeDifferentials_of_pointBlowupChain
     {S : Scheme.{u}} (p : S ⟶ S₀) (r : ℕ) {T : Set S}
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Scheme.Hom.relativeDifferentials p) r]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) r]
     (hS : Stacks.ResolutionOfSurfaces.IsIntegralRegularSurface S)
     {W : Scheme.{u}} {g : W ⟶ S}
     (hc : Stacks.ResolutionOfSurfaces.PointBlowupChain S T W g) :
     ∃ V : W.Opens, (∃ x : W, x ∈ V) ∧
-      SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-        ((Scheme.Hom.relativeDifferentials (g ≫ p)).over V) r := by
+      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials (g ≫ p)).over V) r := by
   induction hc with
   | refl =>
     have := hS.isIntegral
     obtain ⟨x⟩ : Nonempty S := inferInstance
     refine ⟨⊤, ⟨x, trivial⟩, ?_⟩
     simp only [Category.id_comp]
-    exact Scheme.Modules.isFiniteLocallyFreeOfRank_over _ ⊤ r
+    exact AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_over _ ⊤ r
   | @step W₀ g₀ hh w hw hwT ih =>
     obtain ⟨V, hV, inst⟩ := ih
     have := inst

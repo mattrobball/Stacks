@@ -35,13 +35,15 @@ terms of the infinity page.
 * [Stacks Project, Tag 0EDD](https://stacks.math.columbia.edu/tag/0EDD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace ComplexShape
+open scoped _root_.ComplexShape
 
 /-- The signs `(p, q) ↦ (-1)^{p+q}` on `ℤ × ℤ`. They alternate along the differentials
 `E_r^{p,q} ⟶ E_r^{p+r,q-r+1}` of the `r`-th page of a cohomological spectral sequence, which
@@ -57,6 +59,7 @@ instance eulerCharSignsSpectralSequence (r : ℤ) :
 end ComplexShape
 
 namespace CategoryTheory.Subobject
+open scoped _root_.CategoryTheory.Subobject
 
 variable {k : Type u} [Field k]
 
@@ -78,8 +81,8 @@ theorem finite_and_finrank_eq_of_mono {A B : ModuleCat.{v} k} (f : A ⟶ B) [Mon
 
 /-- `Subobject.ofLE X Y` is an isomorphism when `X = Y`. -/
 theorem isIso_ofLE_of_eq {B : ModuleCat.{v} k} {X Y : Subobject B} (h : X ≤ Y) (he : X = Y) :
-    IsIso (ofLE X Y h) :=
-  ⟨ofLE Y X he.ge, by simp [ofLE_comp_ofLE, ofLE_refl], by simp [ofLE_comp_ofLE, ofLE_refl]⟩
+    IsIso (CategoryTheory.Subobject.ofLE X Y h) :=
+  ⟨CategoryTheory.Subobject.ofLE Y X he.ge, by simp [CategoryTheory.Subobject.ofLE_comp_ofLE, CategoryTheory.Subobject.ofLE_refl], by simp [CategoryTheory.Subobject.ofLE_comp_ofLE, CategoryTheory.Subobject.ofLE_refl]⟩
 
 /-- **The dimension of a finitely filtered vector space is the sum of the dimensions of its
 graded pieces.** Let `F` be a decreasing filtration of a vector space `H` by subobjects, with
@@ -88,28 +91,28 @@ finite-dimensional. Then `H` is finite-dimensional, only the graded pieces with 
 can be nonzero, and `dim H` is the sum of the dimensions of the graded pieces. -/
 theorem finrank_eq_finsum_finrank_cokernel_ofLE {H : ModuleCat.{v} k} (F : ℤ → Subobject H)
     (hF : Antitone F) {a b : ℤ} (hab : a ≤ b) (ha : F a = ⊤) (hb : F b = ⊥)
-    (hgr : ∀ p, Module.Finite k (cokernel (ofLE (F (p + 1)) (F p) (hF (by omega))) :
+    (hgr : ∀ p, Module.Finite k (cokernel (CategoryTheory.Subobject.ofLE (F (p + 1)) (F p) (hF (by omega))) :
       ModuleCat.{v} k)) :
     Module.Finite k H ∧
       (Function.support fun p => Module.finrank k
-        (cokernel (ofLE (F (p + 1)) (F p) (hF (by omega))) : ModuleCat.{v} k)).Finite ∧
+        (cokernel (CategoryTheory.Subobject.ofLE (F (p + 1)) (F p) (hF (by omega))) : ModuleCat.{v} k)).Finite ∧
       Module.finrank k H = ∑ᶠ p, Module.finrank k
-        (cokernel (ofLE (F (p + 1)) (F p) (hF (by omega))) : ModuleCat.{v} k) := by
+        (cokernel (CategoryTheory.Subobject.ofLE (F (p + 1)) (F p) (hF (by omega))) : ModuleCat.{v} k) := by
   classical
   let g : ℤ → ℕ := fun p => Module.finrank k
-    (cokernel (ofLE (F (p + 1)) (F p) (hF (by omega))) : ModuleCat.{v} k)
+    (cokernel (CategoryTheory.Subobject.ofLE (F (p + 1)) (F p) (hF (by omega))) : ModuleCat.{v} k)
   let Q : ℤ → Prop := fun p =>
     Module.Finite k (F p : ModuleCat.{v} k) ∧
       Module.finrank k (F p : ModuleCat.{v} k) = ∑ j ∈ Finset.Ico p b, g j
   have hstep (p : ℤ) (hp : p < b) (h : Q (p + 1)) : Q p := by
     obtain ⟨h₁, h₂⟩ := h
-    obtain ⟨h₃, h₄⟩ := finite_and_finrank_eq_of_mono (ofLE (F (p + 1)) (F p) (hF (by omega)))
+    obtain ⟨h₃, h₄⟩ := finite_and_finrank_eq_of_mono (CategoryTheory.Subobject.ofLE (F (p + 1)) (F p) (hF (by omega)))
       (hgr p)
     refine ⟨h₃, ?_⟩
     rw [h₄, h₂, ← Finset.insert_Ico_succ_left_eq_Ico hp, Order.succ_eq_add_one,
       Finset.sum_insert (by simp), add_comm]
   have hz : IsZero ((⊥ : Subobject H) : ModuleCat.{v} k) :=
-    IsZero.of_iso (isZero_zero _) botCoeIsoZero
+    IsZero.of_iso (isZero_zero _) CategoryTheory.Subobject.botCoeIsoZero
   have hQb : Q b := by
     refine ⟨?_, ?_⟩
     · rw [hb]
@@ -143,12 +146,13 @@ theorem finrank_eq_finsum_finrank_cokernel_ofLE {H : ModuleCat.{v} k} (F : ℤ �
 end CategoryTheory.Subobject
 
 namespace CategoryTheory.SpectralSequence
+open scoped _root_.CategoryTheory.SpectralSequence
 
 variable {k : Type u} [Field k] {r₀ : ℤ} (E : CohomologicalSpectralSequence (ModuleCat.{v} k) r₀)
 
 /-- The homology of a complex of vector spaces at a finite-dimensional term is
 finite-dimensional. -/
-theorem _root_.HomologicalComplex.finite_homology {ι : Type*} {c : ComplexShape ι}
+theorem _root_.Stacks.HomologicalComplex.finite_homology {ι : Type*} {c : ComplexShape ι}
     (K : HomologicalComplex (ModuleCat.{v} k) c) (i : ι) [Module.Finite k (K.X i)] :
     Module.Finite k (K.homology i) :=
   have : Module.Finite k (K.sc i).X₂ := ‹_›
@@ -168,7 +172,7 @@ theorem eulerChar_page_succ (r : ℤ) (hr : r₀ ≤ r) (S : Set (ℤ × ℤ)) (
       (E.page (r + 1) (by omega)).eulerChar = (E.page r hr).eulerChar := by
   have hfin' (pq : ℤ × ℤ) : Module.Finite k ((E.page (r + 1) (by omega)).X pq) :=
     have := hfin pq
-    have := (E.page r hr).finite_homology pq
+    have := (Stacks.HomologicalComplex.finite_homology (E.page r hr) pq)
     Module.Finite.equiv (E.iso r (r + 1) pq).toLinearEquiv
   refine ⟨hfin', fun pq hpq => ?_, ?_⟩
   · exact IsZero.of_iso (ShortComplex.isZero_homology_of_isZero_X₂ _ (hsupp pq hpq))
@@ -196,7 +200,7 @@ theorem eulerChar_page_eq (r : ℤ) (hr : r₀ ≤ r) (S : Set (ℤ × ℤ)) (hS
   | succ n hn ih =>
     intro _
     obtain ⟨h₁, h₂, h₃⟩ := ih hn
-    obtain ⟨h₄, h₅, h₆⟩ := E.eulerChar_page_succ n (hr.trans hn) S hS h₁ h₂
+    obtain ⟨h₄, h₅, h₆⟩ := (SpectralSequence.eulerChar_page_succ E n (hr.trans hn) S hS h₁ h₂)
     exact ⟨h₄, h₅, h₆.trans h₃⟩
 
 /-- If only the terms of the pages from `E_r` on in a finite set `S` are nonzero, then from some
@@ -204,7 +208,7 @@ page on every differential into and out of every position vanishes: the differen
 page `E_{r'}` move the first index by `r'`, more than the spread of `S` once `r'` is large. -/
 theorem exists_forall_hasEdgeMonoAt_hasEdgeEpiAt (r : ℤ) (hr : r₀ ≤ r) (S : Finset (ℤ × ℤ))
     (hsupp : ∀ r' (hr' : r ≤ r'), ∀ pq ∉ S, IsZero ((E.page r' (hr.trans hr')).X pq)) :
-    ∃ r' : ℤ, r ≤ r' ∧ ∀ pq, r' ∈ E.hasEdgeMonoSet pq ∧ r' ∈ E.hasEdgeEpiSet pq := by
+    ∃ r' : ℤ, r ≤ r' ∧ ∀ pq, r' ∈ (hasEdgeMonoSet E pq) ∧ r' ∈ (hasEdgeEpiSet E pq) := by
   let B : ℤ := ∑ pq ∈ S, |pq.1|
   have hB (pq : ℤ × ℤ) (h : pq ∈ S) : -B ≤ pq.1 ∧ pq.1 ≤ B :=
     abs_le.1 (Finset.single_le_sum (f := fun pq : ℤ × ℤ => |pq.1|) (fun _ _ => abs_nonneg _) h)
@@ -238,7 +242,7 @@ The Euler characteristic of the pages does not change from `E_r` on
 infinity page (`CategoryTheory.SpectralSequence.exists_forall_hasEdgeMonoAt_hasEdgeEpiAt`), and
 `Hⁿ` has a finite filtration with graded pieces `E_∞^{p,n-p}`
 (`CategoryTheory.Subobject.finrank_eq_finsum_finrank_cokernel_ofLE`). -/
-theorem AbutsTo.finsum_finrank_eq {H : ℤ → ModuleCat.{v} k} (hE : E.AbutsTo H) (r : ℤ)
+theorem AbutsTo.finsum_finrank_eq {H : ℤ → ModuleCat.{v} k} (hE : (AbutsTo E H)) (r : ℤ)
     (hr : r₀ ≤ r) (hfin : ∀ pq, Module.Finite k ((E.page r).X pq))
     (hsupp : {pq | ¬ IsZero ((E.page r).X pq)}.Finite) :
     (∀ n, Module.Finite k (H n)) ∧ {n | ¬ IsZero (H n)}.Finite ∧
@@ -249,15 +253,15 @@ theorem AbutsTo.finsum_finrank_eq {H : ℤ → ModuleCat.{v} k} (hE : E.AbutsTo 
   let S := hsupp.toFinset
   have hS (pq : ℤ × ℤ) (h : pq ∉ S) : IsZero ((E.page r).X pq) := by
     simpa [S] using h
-  have hpages := E.eulerChar_page_eq r hr S S.finite_toSet hfin hS
-  obtain ⟨r', hrr', hr'⟩ := E.exists_forall_hasEdgeMonoAt_hasEdgeEpiAt r hr S
+  have hpages := (SpectralSequence.eulerChar_page_eq E r hr S S.finite_toSet hfin hS)
+  obtain ⟨r', hrr', hr'⟩ := (SpectralSequence.exists_forall_hasEdgeMonoAt_hasEdgeEpiAt E r hr S)
     fun r'' h => (hpages r'' h).2.1
   obtain ⟨hfin', hsupp', heuler⟩ := hpages r' hrr'
-  have hinf (pq : ℤ × ℤ) : Nonempty (E.pageInfinity pq ≅ (E.page r' (hr.trans hrr')).X pq) := by
-    have : E.HasPageInfinityAt pq := ⟨⟨r', (hr' pq).1⟩, ⟨r', (hr' pq).2⟩⟩
-    have : E.HasEdgeMonoAtFrom pq r' := ⟨E.rToMin_LE pq r' (hr' pq).1⟩
-    have : E.HasEdgeEpiAtFrom pq r' := ⟨E.rFromMin_LE pq r' (hr' pq).2⟩
-    exact ⟨E.pageInfinityIso pq r'⟩
+  have hinf (pq : ℤ × ℤ) : Nonempty ((pageInfinity E pq) ≅ (E.page r' (hr.trans hrr')).X pq) := by
+    have : (HasPageInfinityAt E pq) := ⟨⟨r', (hr' pq).1⟩, ⟨r', (hr' pq).2⟩⟩
+    have : (HasEdgeMonoAtFrom E pq r') := ⟨(rToMin_LE E pq r' (hr' pq).1)⟩
+    have : (HasEdgeEpiAtFrom E pq r') := ⟨(rFromMin_LE E pq r' (hr' pq).2)⟩
+    exact ⟨(pageInfinityIso E pq r')⟩
   -- the dimensions of the infinity page
   let e : ℤ × ℤ → ℕ := fun pq => Module.finrank k ((E.page r' (hr.trans hrr')).X pq)
   have he (pq : ℤ × ℤ) (h : pq ∉ S) : e pq = 0 :=
@@ -328,3 +332,4 @@ theorem AbutsTo.finsum_finrank_eq {H : ℤ → ModuleCat.{v} k} (hE : E.AbutsTo 
 end CategoryTheory.SpectralSequence
 
 end
+end Stacks

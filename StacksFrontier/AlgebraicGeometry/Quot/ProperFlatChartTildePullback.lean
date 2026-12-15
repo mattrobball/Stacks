@@ -33,13 +33,15 @@ naturally in the `A`-module `M`: the unit law of `⊗`, the change of base ring 
 * [Stacks Project, Tag 0D3F](https://stacks.math.columbia.edu/tag/0D3F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t u
 
 namespace AlgebraicGeometry.Space.ProperFlatLift
+open scoped _root_.AlgebraicGeometry
 
 open Deformation.Artin
 
@@ -52,8 +54,8 @@ attribute [local instance] pointTopology hasMapBifunctor_sheafTensor_smallEtaleR
   smallEtaleRingedSite_hasSheafify smallEtaleRingedSite_wEqualsLocallyBijective
   smallEtaleRingedSite_hasSheafify_over smallEtaleRingedSite_wEqualsLocallyBijective_over
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {A : Type u} [CommRing A] {toS : AlgebraicGeometry.Spec (.of A) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
   (x : CartesianProperFlatSpaces B S hS)
   (hx : (cartesianProperFlatProjection B S hS).obj x = algebraOver A B S hS toS hA)
 
@@ -98,12 +100,12 @@ def chartPullbackTildeIso :
     affineBaseTilde A B S hS toS hA ⋙ modulePullback B S hS (chartStructureMap x hx) ≅
       chartTensorModule x hx :=
   Functor.isoWhiskerRight (baseRingTensorModuleCompIso B S hS
-      (schemeSpace (algebraOver A B S hS toS hA)) (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
+      (schemeSpace (algebraOver A B S hS toS hA)) (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
       (baseRingHomOfMap (𝟙 (schemeSpace (algebraOver A B S hS toS hA))))).symm _ ≪≫
     Functor.isoWhiskerLeft (ModuleCat.extendScalars.{u, u, u}
-        (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom)
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom)
       (baseRingTensorModulePullbackIso B S hS (chartStructureMap x hx)) ≪≫
-    baseRingTensorModuleCompIso B S hS x.obj.obj.left (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
+    baseRingTensorModuleCompIso B S hS x.obj.obj.left (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
       (baseRingHomOfMap (chartStructureMap x hx))
 
 /-- **`𝒪_X ⊗ f^*(M~) ≅ 𝒪_X ⊗_A M`**, naturally in `M`: the unit law of `⊗` followed by
@@ -124,3 +126,4 @@ def chartTensorPullbackTildeIso :
 end AlgebraicGeometry.Space.ProperFlatLift
 
 end
+end Stacks

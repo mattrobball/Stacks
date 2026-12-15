@@ -31,17 +31,19 @@ the site's cutoff.
 * [Stacks Project, Tag 084U](https://stacks.math.columbia.edu/tag/084U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section MapLimit
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A base change to the limit is an isomorphism when source and target are exhibited as fibre
 products over one cospan, for an unbundled inverse system. Let `f₀ : X₀ ⟶ Y₀` be a morphism
@@ -97,21 +99,21 @@ theorem isAffineSpace_obj_of_isIso_pullbackMap {I : Type u} [Preorder I]
     {X₀ Y₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (x : X₀ ⟶ D.obj (op i₀))
     (y : Y₀ ⟶ D.obj (op i₀)) (f₀ : X₀ ⟶ Y₀) (hf₀ : f₀ ≫ y = x)
     {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (pZ : D.obj (op i₀) ⟶ Z)
-    {W : BigFppfOver B S hS} (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+    {W : BigFppfOver B S hS} (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
     (aW : yoneda.obj W ⟶ Z) (haWsurj : IsSurjective B S hS aW)
     (haWetale : IsEtale B S hS aW) (hZalg : IsAlgebraicSpace B S hS Z)
     (hZaff : IsAffineSpace B S hS Z) (q : Y₀ ⟶ yoneda.obj W)
     (hq : IsPullback y q pZ aW) {k : I} (hk : i₀ ≤ k)
-    (hsrcAff : IsAffineSpace B S hS (pullback (D.map (homOfLE hk).op) x))
+    (hsrcAff : IsAffineSpace B S hS (Limits.pullback (D.map (homOfLE hk).op) x))
     (hkiso : IsIso (pullback.map (D.map (homOfLE hk).op) x (D.map (homOfLE hk).op) y (𝟙 _) f₀
       (𝟙 _) (by simp) (by simp [hf₀]))) :
     IsAffineSpace B S hS (D.obj (op k)) := by
-  have htgtAff : IsAffineSpace B S hS (pullback (D.map (homOfLE hk).op) y) :=
+  have htgtAff : IsAffineSpace B S hS (Limits.pullback (D.map (homOfLE hk).op) y) :=
     hsrcAff.of_iso (@asIso _ _ _ _ _ hkiso)
   have h4 : IsPullback (pullback.fst (D.map (homOfLE hk).op) y)
       (pullback.snd (D.map (homOfLE hk).op) y ≫ q) (D.map (homOfLE hk).op ≫ pZ) aW :=
     (((IsPullback.of_hasPullback (D.map (homOfLE hk).op) y).flip.paste_horiz hq.flip)).flip
-  have hpbAff : IsAffineSpace B S hS (pullback (D.map (homOfLE hk).op ≫ pZ) aW) :=
+  have hpbAff : IsAffineSpace B S hS (Limits.pullback (D.map (homOfLE hk).op ≫ pZ) aW) :=
     htgtAff.of_iso (h4.isoIsPullback _ _
       (IsPullback.of_hasPullback (D.map (homOfLE hk).op ≫ pZ) aW))
   exact (isAffineHom_of_isAffineSpace_pullback_of_etaleChart B S hS (hDalg k) hZalg
@@ -125,7 +127,7 @@ products over one cospan (`AlgebraicGeometry.Space.isIso_pullbackMap_of_isPullba
 the fibre product of `D i₀` with an affine object `W'` of the site, étale and surjective over an
 affine algebraic space `Z`. Then some stage `D k` with `i₀ ≤ k` is an affine algebraic space. -/
 theorem exists_isAffineSpace_obj_of_isPullback_of_isCutoffBoundedSystem
-    (hZ : B.Contains (⊤_ Scheme.{u})) {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
     (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hDc : IsCutoffBoundedSystem B S hS D)
     (hDalg : ∀ i : I, IsAlgebraicSpace B S hS (D.obj (op i)))
     (hDaff : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffineHom B S hS (D.map a)) (i₀ : I)
@@ -142,7 +144,7 @@ theorem exists_isAffineSpace_obj_of_isPullback_of_isCutoffBoundedSystem
     {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {α : P ⟶ limit D} {γ : P ⟶ X₀}
     (hPstage : IsPullback α γ (limit.π D (op i₀)) x)
     (hP : IsPullback α (γ ≫ cS) (limit.π D (op i₀) ≫ pZ) aW)
-    {W' : BigFppfOver B S hS} (hW' : IsAffine ((BigFppfOver.toScheme B S hS).obj W'))
+    {W' : BigFppfOver B S hS} (hW' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W'))
     (aW' : yoneda.obj W' ⟶ Z) (haWsurj : IsSurjective B S hS aW')
     (haWetale : IsEtale B S hS aW') (hZalg : IsAlgebraicSpace B S hS Z)
     (hZaff : IsAffineSpace B S hS Z) (q' : Y₀ ⟶ yoneda.obj W') (hq' : IsPullback y q' pZ aW') :
@@ -161,8 +163,8 @@ namespace DescentSituation
 
 section ModelSystem
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : DescentSituation B S hS hZ I)
 
 /-- Stacks 07SI for the structure sheaf, read on `u`-models, for a system bounded by the cutoff:
@@ -223,12 +225,12 @@ theorem exists_isAffineSpace_system_obj_of_isPullback_of_isCutoffBoundedSystem
     (y : Fin n → Γ((LimitSituation.stagesSchemeDiagram D.toLimitSituation C).obj (op m), ⊤))
     (hyrel : ∀ l, MvPolynomial.eval₂ (D.stageChartHom C hchart m) y (g' l) = 0)
     {p : (D.stage m.val).obj ⟶ schemePoints B S hS
-      (Spec (CommRingCat.of (globalFunctionsModel B S hS (D.stage m.val))))}
+      (AlgebraicGeometry.Spec (CommRingCat.of (globalFunctionsModel B S hS (D.stage m.val))))}
     (hsq : (D.toLimitSituation.stagesEtaleChart C hchart m).obj.hom ≫ p
       = yonedaEquiv.symm (specMapOfGlobalHom (presentationAlgebra g')
           (coordinateHom g' (D.stageChartHom C hchart m) y hyrel))
         ≫ schemePointsMap B S hS
-          (Spec.map (CommRingCat.ofHom (presentationStructureHom g'))))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g'))))
     (hsrcPB : IsPullback L.toLimit
       (yoneda.map (L.cone.π.app
           ((LimitSituation.stagesOverEquivalence D.toLimitSituation).functor.obj (op m)))
@@ -236,28 +238,28 @@ theorem exists_isAffineSpace_system_obj_of_isPullback_of_isCutoffBoundedSystem
             (coordinateHom g' (D.stageChartHom C hchart m) y hyrel)))
       (limit.π D.system (op m.val) ≫ p)
       (schemePointsMap B S hS
-        (Spec.map (CommRingCat.ofHom (presentationStructureHom g')))))
-    (hCont : B.Contains (Spec (CommRingCat.of (presentationAlgebra g'))))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g')))))
+    (hCont : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (presentationAlgebra g'))))
     (haWsurj : IsSurjective B S hS ((schemePointsIso B S hS hterminal hCont).hom ≫
-      schemePointsMap B S hS (Spec.map (CommRingCat.ofHom (presentationStructureHom g')))))
+      schemePointsMap B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g')))))
     (haWetale : IsEtale B S hS ((schemePointsIso B S hS hterminal hCont).hom ≫
-      schemePointsMap B S hS (Spec.map (CommRingCat.ofHom (presentationStructureHom g')))))
+      schemePointsMap B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g')))))
     (hfpres : RingHom.FinitePresentation (presentationStructureHom g')) :
     ∃ i, m.val ≤ i ∧ IsAffineSpace B S hS (D.system.obj (op i)) := by
   have ha : IsEtale B S hS (D.toLimitSituation.stagesEtaleChart C hchart m).obj.hom :=
     (isEtale_iff_presheaf_of_yoneda B S hS _).2
       (D.toLimitSituation.stagesEtaleChart C hchart m).property
-  have hWaff : IsAffine ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj
+  have hWaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj
       ((LimitSituation.stagesOverEquivalence D.toLimitSituation).functor.obj (op m)))) :=
     C.isAffine_obj _
   have hUqc : CompactSpace ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj
       ((LimitSituation.stagesOverEquivalence D.toLimitSituation).functor.obj (op m)))) :=
-    Scheme.compactSpace_of_isAffine _
+    AlgebraicGeometry.Scheme.compactSpace_of_isAffine _
   have hUqs : QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj
       ((LimitSituation.stagesOverEquivalence D.toLimitSituation).functor.obj (op m)))) :=
     inferInstance
-  have hY₀alg : IsAlgebraicSpace B S hS (pullback p (schemePointsMap B S hS
-      (Spec.map (CommRingCat.ofHom (presentationStructureHom g'))))) :=
+  have hY₀alg : IsAlgebraicSpace B S hS (Limits.pullback p (schemePointsMap B S hS
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g'))))) :=
     isAlgebraicSpace_pullback_schemePointsMap_Spec_map B S hS
       (CommRingCat.ofHom (presentationStructureHom g'))
       (RingHom.FiniteType.of_finitePresentation hfpres) (D.algebraicSpace m.val) p
@@ -266,30 +268,30 @@ theorem exists_isAffineSpace_system_obj_of_isPullback_of_isCutoffBoundedSystem
     isFinitePresentation_etaleChart B S hS hZ (D.algebraicSpace m.val)
       (D.quasiSeparated m.val) hUqc hUqs ha
   have hY₀fp : IsFinitePresentation B S hS (pullback.fst p (schemePointsMap B S hS
-      (Spec.map (CommRingCat.ofHom (presentationStructureHom g'))))) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g'))))) :=
     isFinitePresentation_pullback_fst_schemePointsMap_Spec_map B S hS
       (CommRingCat.ofHom (presentationStructureHom g')) hfpres (D.algebraicSpace m.val) p
   have hf₀ := pullback.lift_fst (f := p) (g := schemePointsMap B S hS
-    (Spec.map (CommRingCat.ofHom (presentationStructureHom g')))) _ _ hsq
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g')))) _ _ hsq
   have hfp := isLocallyOfFinitePresentation_of_comp B S hS
     (isAlgebraicSpace_yoneda B S hS _) hY₀alg (D.algebraicSpace m.val) (pullback.lift _ _ hsq)
     (pullback.fst p (schemePointsMap B S hS
-      (Spec.map (CommRingCat.ofHom (presentationStructureHom g')))))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g')))))
     ((congrArg (IsLocallyOfFinitePresentation B S hS) hf₀).mpr hX₀fp.1)
     (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS hY₀fp.1)
   have hZaff : IsAffineSpace B S hS (schemePoints B S hS
-      (Spec (CommRingCat.of (globalFunctionsModel B S hS (D.stage m.val))))) :=
+      (AlgebraicGeometry.Spec (CommRingCat.of (globalFunctionsModel B S hS (D.stage m.val))))) :=
     isAffineSpace_schemePoints B S hS hterminal
       (contains_spec_globalFunctionsModel B S hS (D.stage m.val))
   have hqSq : IsPullback (pullback.fst p (schemePointsMap B S hS
-        (Spec.map (CommRingCat.ofHom (presentationStructureHom g')))))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g')))))
       (pullback.snd p (schemePointsMap B S hS
-          (Spec.map (CommRingCat.ofHom (presentationStructureHom g'))))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g'))))
         ≫ (schemePointsIso B S hS hterminal hCont).inv) p
       ((schemePointsIso B S hS hterminal hCont).hom ≫ schemePointsMap B S hS
-        (Spec.map (CommRingCat.ofHom (presentationStructureHom g')))) := by
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g')))) := by
     refine (IsPullback.of_hasPullback p (schemePointsMap B S hS
-      (Spec.map (CommRingCat.ofHom (presentationStructureHom g'))))).of_iso (Iso.refl _)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g'))))).of_iso (Iso.refl _)
       (Iso.refl _) (schemePointsIso B S hS hterminal hCont).symm (Iso.refl _) ?_ ?_ ?_ ?_
     · exact (Category.comp_id _).trans (Category.id_comp _).symm
     · exact (Category.id_comp _).symm
@@ -307,7 +309,7 @@ theorem exists_isAffineSpace_system_obj_of_isPullback_of_isCutoffBoundedSystem
     (isAbsolutelyQuasiSeparated_of_isQuasiSeparated B S hS hZ hY₀alg (D.quasiSeparated m.val)
       hY₀fp.2.2)
     hfp p
-    (schemePointsMap B S hS (Spec.map (CommRingCat.ofHom (presentationStructureHom g'))))
+    (schemePointsMap B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g'))))
     (pullback.snd p _) (IsPullback.of_hasPullback p _)
     (yonedaEquiv.symm (specMapOfGlobalHom (presentationAlgebra g')
       (coordinateHom g' (D.stageChartHom C hchart m) y hyrel)))
@@ -315,11 +317,11 @@ theorem exists_isAffineSpace_system_obj_of_isPullback_of_isCutoffBoundedSystem
     (L.isPullback_stage
       ((LimitSituation.stagesOverEquivalence D.toLimitSituation).functor.obj (op m)))
     hsrcPB
-    (show IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (show AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         (terminalSiteObject B S hS hterminal hCont)) by
       rw [toScheme_terminalSiteObject]; infer_instance)
     ((schemePointsIso B S hS hterminal hCont).hom ≫ schemePointsMap B S hS
-      (Spec.map (CommRingCat.ofHom (presentationStructureHom g'))))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g'))))
     haWsurj haWetale hZaff.isAlgebraicSpace hZaff _ hqSq
 
 /-- Stacks 07SQ, from a presentation at a stage, for a system bounded by the cutoff: if the limit
@@ -355,29 +357,29 @@ theorem exists_isAffineSpace_system_obj_of_presentation_of_isCutoffBoundedSystem
     (globalFunctionsModelEquiv B S hS D.limitSpace) hX
   have hfpres : RingHom.FinitePresentation (presentationStructureHom g') :=
     finitePresentation_presentationStructureHom g'
-  have : LocallyOfFiniteType
-      (Spec.map (CommRingCat.ofHom (presentationStructureHom g'))) :=
-    (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType.{u})).mpr
+  have : AlgebraicGeometry.LocallyOfFiniteType
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g'))) :=
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType.{u})).mpr
       (RingHom.FiniteType.of_finitePresentation hfpres)
   have hetaleSpec : AlgebraicGeometry.Etale
-      (Spec.map (CommRingCat.ofHom (presentationStructureHom g'))) :=
-    (HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale.{u})).mpr
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g'))) :=
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale.{u})).mpr
       (RingHom.etale_algebraMap.mpr hg'E)
   have hsurjSpec : AlgebraicGeometry.Surjective
-      (Spec.map (CommRingCat.ofHom (presentationStructureHom g'))) := ⟨hg'S⟩
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g'))) := ⟨hg'S⟩
   have haaEtale : IsEtale B S hS (schemePointsMap B S hS
-      (Spec.map (CommRingCat.ofHom (presentationStructureHom g')))) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g')))) :=
     isEtale_of_presheaf_etale B S hS (presheaf_inverseImage_schemePointsMap B S hS
       (@AlgebraicGeometry.Etale.{u}) _ hetaleSpec)
   have haaSurj : IsSurjective B S hS (schemePointsMap B S hS
-      (Spec.map (CommRingCat.ofHom (presentationStructureHom g')))) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g')))) :=
     isSurjective_of_presheafSurjective B S hS _ (presheaf_inverseImage_schemePointsMap B S hS
       (@AlgebraicGeometry.Surjective.{u}) _ hsurjSpec)
   have : Algebra.FinitePresentation (globalFunctionsModel B S hS (D.stage m.val))
       (presentationAlgebra g') := Algebra.FinitePresentation.quotient (fg_span_range g')
   have : Algebra.FiniteType (globalFunctionsModel B S hS (D.stage m.val))
       (presentationAlgebra g') := inferInstance
-  have hCont : B.Contains (Spec (CommRingCat.of (presentationAlgebra g'))) :=
+  have hCont : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (presentationAlgebra g'))) :=
     Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
       (globalFunctionsModel B S hS (D.stage m.val)) (presentationAlgebra g')
       (contains_spec_globalFunctionsModel B S hS (D.stage m.val))
@@ -551,8 +553,8 @@ situation of Stacks 084R over `Spec ℤ`, if the system is bounded by the cutoff
 (`AlgebraicGeometry.Space.IsCutoffBoundedSystem`) and the limit is an affine algebraic space, then
 some stage at or beyond the distinguished one is an affine algebraic space. -/
 theorem exists_isAffineSpace_system_obj_of_isCutoffBoundedSystem {B : BigFppfSite.{u}}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
-    (D : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I)
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+    (D : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I)
     (hDc : IsCutoffBoundedSystem B _ hZ D.system)
     (hX : IsAffineSpace B _ hZ D.limitCone.pt) :
     ∃ i, D.base ≤ i ∧ IsAffineSpace B _ hZ (D.system.obj (op i)) :=
@@ -563,3 +565,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

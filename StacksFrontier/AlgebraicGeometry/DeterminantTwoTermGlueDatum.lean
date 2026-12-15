@@ -101,17 +101,19 @@ declaration in this file carries the cocycle condition as a hypothesis.
 * [Stacks Project, Section 6.33 (Tag 00AM)](https://stacks.math.columbia.edu/tag/00AM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TwoTermDeterminant
+open _root_.CategoryTheory TwoTermDeterminant
 
 universe u
 
 namespace AlgebraicGeometry.DeterminantTwoTerm
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The restriction isomorphisms of the determinant along the inclusions of affine opens**, as
 one named family: for affine opens `V ≤ W` of `X`, the determinant of `L` on `V` is the
@@ -124,7 +126,7 @@ the glueing machinery of
 proofs of the same proposition. Naming the family is what lets the glueing datum and its cocycle
 condition speak of one fixed term. -/
 def chartTheta (L : PerfectTwoTermAmplitude X) (V W : X.affineOpens) (h : V ≤ W) :
-    chartDet L V ≅ Scheme.Modules.restrict (chartDet L W)
+    chartDet L V ≅ AlgebraicGeometry.Scheme.Modules.restrict (chartDet L W)
       (X.homOfLE (AffineOpensGlue.coe_le_coe h)) :=
   chartDetRestrictIso L h
 
@@ -147,11 +149,11 @@ comparisons have to be reconciled with the fields of
 is free. See the implementation notes. -/
 def chartComparisonOfTheta (L : PerfectTwoTermAmplitude X)
     (θ : ∀ (V W : X.affineOpens) (h : V ≤ W),
-      chartDet L V ≅ Scheme.Modules.restrict (chartDet L W)
+      chartDet L V ≅ AlgebraicGeometry.Scheme.Modules.restrict (chartDet L W)
         (X.homOfLE (AffineOpensGlue.coe_le_coe h)))
     (hθ : ∀ (V V' W : X.affineOpens) (h : V ≤ V') (h' : V' ≤ W),
       (θ V V' h).hom ≫
-          (Scheme.Modules.restrictFunctor (X.homOfLE (AffineOpensGlue.coe_le_coe h))).map
+          (AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE (AffineOpensGlue.coe_le_coe h))).map
             (θ V' W h').hom ≫
           (AffineOpensGlue.restrictFunctorTransIso (AffineOpensGlue.coe_le_coe h)
             (AffineOpensGlue.coe_le_coe h')
@@ -176,7 +178,7 @@ the kernel will pay for; see the implementation notes. -/
 theorem chartTheta_trans (L : PerfectTwoTermAmplitude X) :
     ∀ (V V' W : X.affineOpens) (h : V ≤ V') (h' : V' ≤ W),
       (chartTheta L V V' h).hom ≫
-          (Scheme.Modules.restrictFunctor (X.homOfLE (AffineOpensGlue.coe_le_coe h))).map
+          (AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE (AffineOpensGlue.coe_le_coe h))).map
             (chartTheta L V' W h').hom ≫
           (AffineOpensGlue.restrictFunctorTransIso (AffineOpensGlue.coe_le_coe h)
             (AffineOpensGlue.coe_le_coe h')
@@ -227,3 +229,4 @@ theorem isInvertibleModule_chartComparison_glued (L : PerfectTwoTermAmplitude X)
 end AlgebraicGeometry.DeterminantTwoTerm
 
 end
+end Stacks

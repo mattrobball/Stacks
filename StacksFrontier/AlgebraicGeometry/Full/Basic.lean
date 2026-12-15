@@ -87,17 +87,19 @@ category with pullbacks.
 * [Stacks Project, Tag 0E8Q](https://stacks.math.columbia.edu/tag/0E8Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace LocalSchemesCover
 
-variable {S : Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
+variable {S : AlgebraicGeometry.Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
   (hs : ∀ i, s i ∈ closedPoints S)
 
 /-- Every member of the covering family is a monomorphism: the open complement is an open
@@ -109,11 +111,11 @@ instance mono_map (a : Option I) : Mono (map s hs a) := by
 
 /-- A morphism to `S` whose image lies in the open complement factors through the open
 complement. -/
-theorem exists_lift_complement {Z : Scheme.{u}} (z : Z ⟶ S)
+theorem exists_lift_complement {Z : AlgebraicGeometry.Scheme.{u}} (z : Z ⟶ S)
     (hz : Set.range z.base ⊆ (complementOfClosedPoints s hs : Set S)) :
     ∃ c : Z ⟶ (complementOfClosedPoints s hs).toScheme,
       c ≫ (complementOfClosedPoints s hs).ι = z :=
-  ⟨IsOpenImmersion.lift _ z (by rwa [Scheme.Opens.range_ι]), IsOpenImmersion.lift_fac _ _ _⟩
+  ⟨AlgebraicGeometry.IsOpenImmersion.lift _ z (by rwa [AlgebraicGeometry.Scheme.Opens.range_ι]), AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
 
 include hs in
 /-- **A scheme mapping to `S` through the local schemes at two distinct points of the family
@@ -122,8 +124,8 @@ local schemes, hence in the open complement by
 `AlgebraicGeometry.LocalSchemesCover.specializes_mem_complement`, and the open complement is an
 open immersion, so the factorization exists on schemes and not merely on points. -/
 theorem exists_lift_complement_of_ne (hinj : Function.Injective s) {i j : I} (hij : i ≠ j)
-    {Z : Scheme.{u}} {z : Z ⟶ S} {bi : Z ⟶ Spec (S.presheaf.stalk (s i))}
-    {bj : Z ⟶ Spec (S.presheaf.stalk (s j))}
+    {Z : AlgebraicGeometry.Scheme.{u}} {z : Z ⟶ S} {bi : Z ⟶ AlgebraicGeometry.Spec (S.presheaf.stalk (s i))}
+    {bj : Z ⟶ AlgebraicGeometry.Spec (S.presheaf.stalk (s j))}
     (hbi : bi ≫ S.fromSpecStalk (s i) = z) (hbj : bj ≫ S.fromSpecStalk (s j) = z) :
     ∃ c : Z ⟶ (complementOfClosedPoints s hs).toScheme,
       c ≫ (complementOfClosedPoints s hs).ι = z := by
@@ -131,20 +133,20 @@ theorem exists_lift_complement_of_ne (hinj : Function.Injective s) {i j : I} (hi
   obtain ⟨w, rfl⟩ := hy
   refine specializes_mem_complement s hs (fun e ↦ hij (hinj e)) ?_ ?_
   · rw [← hbi]
-    exact (Scheme.range_fromSpecStalk (x := s i)).le ⟨bi.base w, rfl⟩
+    exact (AlgebraicGeometry.Scheme.range_fromSpecStalk (x := s i)).le ⟨bi.base w, rfl⟩
   · rw [← hbj]
-    exact (Scheme.range_fromSpecStalk (x := s j)).le ⟨bj.base w, rfl⟩
+    exact (AlgebraicGeometry.Scheme.range_fromSpecStalk (x := s j)).le ⟨bj.base w, rfl⟩
 
 /-- A morphism to the local scheme at `s i` whose image in `S` lies in the open complement
 factors through the punctured local scheme. -/
-theorem exists_lift_puncturedLocalScheme (i : I) {Z : Scheme.{u}}
-    (b : Z ⟶ Spec (S.presheaf.stalk (s i)))
+theorem exists_lift_puncturedLocalScheme (i : I) {Z : AlgebraicGeometry.Scheme.{u}}
+    (b : Z ⟶ AlgebraicGeometry.Spec (S.presheaf.stalk (s i)))
     (hb : Set.range (b ≫ S.fromSpecStalk (s i)).base ⊆
       (complementOfClosedPoints s hs : Set S)) :
     ∃ b' : Z ⟶ puncturedLocalScheme s hs i,
       b' ≫ ((S.fromSpecStalk (s i)) ⁻¹ᵁ (complementOfClosedPoints s hs)).ι = b := by
-  refine ⟨IsOpenImmersion.lift _ b ?_, IsOpenImmersion.lift_fac _ _ _⟩
-  rw [Scheme.Opens.range_ι]
+  refine ⟨AlgebraicGeometry.IsOpenImmersion.lift _ b ?_, AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
+  rw [AlgebraicGeometry.Scheme.Opens.range_ι]
   rintro _ ⟨w, rfl⟩
   exact hb ⟨w, rfl⟩
 
@@ -152,14 +154,14 @@ end LocalSchemesCover
 
 /-- If a morphism between base changes along `t` is compatible with the projections to the
 base of the base change, then its composite with the first projection is a morphism over `S`. -/
-private theorem fst_comp_hom_of_comp_snd {S T X Y : Scheme.{u}} {a : X ⟶ S} {b : Y ⟶ S}
+private theorem fst_comp_hom_of_comp_snd {S T X Y : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ S} {b : Y ⟶ S}
     {t : T ⟶ S} (f : pullback a t ⟶ pullback b t) (hf : f ≫ pullback.snd b t = pullback.snd a t) :
     (f ≫ pullback.fst b t) ≫ b = pullback.fst a t ≫ a := by
   rw [Category.assoc, pullback.condition, ← Category.assoc, hf, ← pullback.condition]
 
 section Descent
 
-variable {S : Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
+variable {S : AlgebraicGeometry.Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
   (hs : ∀ i, s i ∈ closedPoints S) {A B : Over S}
   (gU : (Over.pullback (complementOfClosedPoints s hs).ι).obj A ⟶
     (Over.pullback (complementOfClosedPoints s hs).ι).obj B)
@@ -175,10 +177,10 @@ isomorphism `CategoryTheory.Over.pullbackSquareObjIso` of the square
 `AlgebraicGeometry.gluingData_square`. -/
 abbrev PuncturedCompatible (i : I) : Prop :=
   (Over.pullback ((S.fromSpecStalk (s i)) ∣_ (complementOfClosedPoints s hs))).map gU ≫
-      (Over.pullbackSquareObjIso
-        (morphismRestrict_ι (S.fromSpecStalk (s i)) (complementOfClosedPoints s hs)) B).hom =
-    (Over.pullbackSquareObjIso
-        (morphismRestrict_ι (S.fromSpecStalk (s i)) (complementOfClosedPoints s hs)) A).hom ≫
+      (CategoryTheory.Over.pullbackSquareObjIso
+        (AlgebraicGeometry.morphismRestrict_ι (S.fromSpecStalk (s i)) (complementOfClosedPoints s hs)) B).hom =
+    (CategoryTheory.Over.pullbackSquareObjIso
+        (AlgebraicGeometry.morphismRestrict_ι (S.fromSpecStalk (s i)) (complementOfClosedPoints s hs)) A).hom ≫
       (Over.pullback (((S.fromSpecStalk (s i)) ⁻¹ᵁ
         (complementOfClosedPoints s hs)).ι)).map (gL i)
 
@@ -192,7 +194,7 @@ punctured local scheme — this uses that a morphism to the local scheme whose i
 in the open complement factors through the puncture — and the equation is then the compatibility
 square. -/
 theorem descent_compatible_complement_local_raw (i : I)
-    (hsq : PuncturedCompatible s hs gU gL i) {Z : Scheme.{u}}
+    (hsq : PuncturedCompatible s hs gU gL i) {Z : AlgebraicGeometry.Scheme.{u}}
     (g₁ : Z ⟶ pullback A.hom (complementOfClosedPoints s hs).ι)
     (g₂ : Z ⟶ pullback A.hom (S.fromSpecStalk (s i)))
     (h : g₁ ≫ pullback.fst A.hom (complementOfClosedPoints s hs).ι =
@@ -202,8 +204,8 @@ theorem descent_compatible_complement_local_raw (i : I)
   have hab : (g₂ ≫ pullback.snd A.hom (S.fromSpecStalk (s i))) ≫ S.fromSpecStalk (s i) =
       (g₁ ≫ pullback.snd A.hom (complementOfClosedPoints s hs).ι) ≫
         (complementOfClosedPoints s hs).ι :=
-    (comp_pullback_snd_comp _ _ g₂).trans
-      ((congrArg (· ≫ A.hom) h).symm.trans (comp_pullback_snd_comp _ _ g₁).symm)
+    (CategoryTheory.Limits.comp_pullback_snd_comp _ _ g₂).trans
+      ((congrArg (· ≫ A.hom) h).symm.trans (CategoryTheory.Limits.comp_pullback_snd_comp _ _ g₁).symm)
   obtain ⟨b', hb'⟩ := LocalSchemesCover.exists_lift_puncturedLocalScheme s hs i
     (g₂ ≫ pullback.snd A.hom (S.fromSpecStalk (s i))) (by
       rw [hab]
@@ -213,7 +215,7 @@ theorem descent_compatible_complement_local_raw (i : I)
       (complementOfClosedPoints s hs).ι =
       ((S.fromSpecStalk (s i)) ⁻¹ᵁ (complementOfClosedPoints s hs)).ι ≫
         S.fromSpecStalk (s i) :=
-    morphismRestrict_ι (S.fromSpecStalk (s i)) (complementOfClosedPoints s hs)
+    AlgebraicGeometry.morphismRestrict_ι (S.fromSpecStalk (s i)) (complementOfClosedPoints s hs)
   have h₁ : g₁ ≫ pullback.snd A.hom (complementOfClosedPoints s hs).ι =
       b' ≫ ((S.fromSpecStalk (s i)) ∣_ (complementOfClosedPoints s hs)) := by
     refine (cancel_mono (complementOfClosedPoints s hs).ι).1 (hab.symm.trans ?_)
@@ -221,15 +223,15 @@ theorem descent_compatible_complement_local_raw (i : I)
   have hkey : pullback.fst (pullback.snd A.hom (complementOfClosedPoints s hs).ι)
         ((S.fromSpecStalk (s i)) ∣_ (complementOfClosedPoints s hs)) ≫
         gU.left ≫ pullback.fst B.hom (complementOfClosedPoints s hs).ι =
-      (Over.pullbackSquareObjIso hw A).hom.left ≫
+      (CategoryTheory.Over.pullbackSquareObjIso hw A).hom.left ≫
         pullback.fst (pullback.snd A.hom (S.fromSpecStalk (s i)))
             (((S.fromSpecStalk (s i)) ⁻¹ᵁ (complementOfClosedPoints s hs)).ι) ≫
           (gL i).left ≫ pullback.fst B.hom (S.fromSpecStalk (s i)) :=
-    Over.pullbackSquare_fst_comp_left hw gU (gL i) hsq
-  have hcross : pullback.lift g₁ b' h₁ ≫ (Over.pullbackSquareObjIso hw A).hom.left ≫
+    CategoryTheory.Over.pullbackSquare_fst_comp_left hw gU (gL i) hsq
+  have hcross : pullback.lift g₁ b' h₁ ≫ (CategoryTheory.Over.pullbackSquareObjIso hw A).hom.left ≫
       pullback.fst (pullback.snd A.hom (S.fromSpecStalk (s i)))
         (((S.fromSpecStalk (s i)) ⁻¹ᵁ (complementOfClosedPoints s hs)).ι) = g₂ :=
-    Over.pullbackSquareObjIso_lift_fst hw g₁ g₂ b' h₁ hb'.symm h
+    CategoryTheory.Over.pullbackSquareObjIso_lift_fst hw g₁ g₂ b' h₁ hb'.symm h
   rw [← pullback.lift_fst g₁ b' h₁, Category.assoc, hkey, reassoc_of% hcross]
 
 /-- The family of elements of the descent problem solved by amalgamation: on the base change of
@@ -266,8 +268,8 @@ theorem restrictionDescentFamilyRaw_compatible (hinj : Function.Injective s)
         (z := (ga ≫ pullback.fst A.hom (S.fromSpecStalk (s i))) ≫ A.hom)
         (bi := ga ≫ pullback.snd A.hom (S.fromSpecStalk (s i)))
         (bj := gb ≫ pullback.snd A.hom (S.fromSpecStalk (s j)))
-        (comp_pullback_snd_comp _ _ ga)
-        ((comp_pullback_snd_comp _ _ gb).trans (congrArg (· ≫ A.hom) hab).symm)
+        (CategoryTheory.Limits.comp_pullback_snd_comp _ _ ga)
+        ((CategoryTheory.Limits.comp_pullback_snd_comp _ _ gb).trans (congrArg (· ≫ A.hom) hab).symm)
       exact (descent_compatible_complement_local_raw s hs gU gL i (hsq i)
             (pullback.lift _ c hc.symm) ga (pullback.lift_fst _ _ _)).symm.trans
         (descent_compatible_complement_local_raw s hs gU gL j (hsq j) (pullback.lift _ c hc.symm) gb
@@ -289,7 +291,7 @@ covering family for every morphism to `S`.  Fullness of the canonical restrictio
 [Stacks, Tag 0E8Q], `AlgebraicGeometry.full_canonicalRestrictionFunctor`, is the case of a
 descent datum arising from a morphism of gluing data between finitely presented objects. -/
 theorem exists_over_hom_of_baseChange (hinj : Function.Injective s)
-    (hqc : QuasiCompact (complementOfClosedPoints s hs).ι)
+    (hqc : AlgebraicGeometry.QuasiCompact (complementOfClosedPoints s hs).ι)
     (hsq : ∀ i, PuncturedCompatible s hs gU gL i) :
     ∃ f : A ⟶ B, (Over.pullback (complementOfClosedPoints s hs).ι).map f = gU ∧
       ∀ i, (Over.pullback (S.fromSpecStalk (s i))).map f = gL i := by
@@ -321,16 +323,16 @@ theorem exists_over_hom_of_baseChange (hinj : Function.Injective s)
           (fst_comp_hom_of_comp_snd _ (hsndL i))
   refine ⟨Over.homMk t hover, Over.OverMorphism.ext (pullback.hom_ext ?_ ?_),
     fun i ↦ Over.OverMorphism.ext (pullback.hom_ext ?_ ?_)⟩
-  · exact (Over.pullback_map_left_comp_fst _ (Over.homMk t hover)).trans htU
+  · exact (CategoryTheory.Over.pullback_map_left_comp_fst _ (Over.homMk t hover)).trans htU
   · exact (Over.w _).trans hsndU.symm
-  · exact (Over.pullback_map_left_comp_fst _ (Over.homMk t hover)).trans (htL i)
+  · exact (CategoryTheory.Over.pullback_map_left_comp_fst _ (Over.homMk t hover)).trans (htL i)
   · exact (Over.w _).trans (hsndL i).symm
 
 end Descent
 
 section Full
 
-variable {S : Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
+variable {S : AlgebraicGeometry.Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
   (hs : ∀ i, s i ∈ closedPoints S) {X Y : FinitePresentationOver S}
   (g : (canonicalRestrictionFunctor s hs).obj X ⟶ (canonicalRestrictionFunctor s hs).obj Y)
 
@@ -367,11 +369,11 @@ local scheme at `s i`, through the base-change comparison isomorphism of the squ
 theorem gluingData_square (i : I) :
     (Over.pullback ((S.fromSpecStalk (s i)) ∣_ (complementOfClosedPoints s hs))).map
           g.hom.left.hom ≫
-        (Over.pullbackSquareObjIso
-          (morphismRestrict_ι (S.fromSpecStalk (s i)) (complementOfClosedPoints s hs))
+        (CategoryTheory.Over.pullbackSquareObjIso
+          (AlgebraicGeometry.morphismRestrict_ι (S.fromSpecStalk (s i)) (complementOfClosedPoints s hs))
           Y.obj).hom =
-      (Over.pullbackSquareObjIso
-          (morphismRestrict_ι (S.fromSpecStalk (s i)) (complementOfClosedPoints s hs))
+      (CategoryTheory.Over.pullbackSquareObjIso
+          (AlgebraicGeometry.morphismRestrict_ι (S.fromSpecStalk (s i)) (complementOfClosedPoints s hs))
           X.obj).hom ≫
         (Over.pullback (((S.fromSpecStalk (s i)) ⁻¹ᵁ
           (complementOfClosedPoints s hs)).ι)).map (g.hom.right i).hom :=
@@ -400,7 +402,7 @@ of gluing data as the same morphism to `Y`.
 This is `AlgebraicGeometry.descent_compatible_complement_local_raw` for the descent datum
 extracted from a morphism of gluing data, whose compatibility over the punctured local scheme at
 `s i` is the commutative square `AlgebraicGeometry.gluingData_square`. -/
-theorem descent_compatible_complement_local (i : I) {Z : Scheme.{u}}
+theorem descent_compatible_complement_local (i : I) {Z : AlgebraicGeometry.Scheme.{u}}
     (g₁ : Z ⟶ pullback X.obj.hom (complementOfClosedPoints s hs).ι)
     (g₂ : Z ⟶ pullback X.obj.hom (S.fromSpecStalk (s i)))
     (h : g₁ ≫ pullback.fst X.obj.hom (complementOfClosedPoints s hs).ι =
@@ -446,7 +448,7 @@ the amalgamation direction of fpqc descent for the covering family of
 `AlgebraicGeometry.exists_over_hom_of_baseChange` to the components of a morphism of gluing
 data. -/
 theorem full_canonicalRestrictionFunctor (hinj : Function.Injective s)
-    (hqc : QuasiCompact (complementOfClosedPoints s hs).ι) :
+    (hqc : AlgebraicGeometry.QuasiCompact (complementOfClosedPoints s hs).ι) :
     (canonicalRestrictionFunctor s hs).Full where
   map_surjective := by
     intro X Y g
@@ -463,7 +465,7 @@ points is fully faithful.  This is the statement whose proof the source omits; t
 asserted by the tag additionally needs essential surjectivity, which is
 [Stacks, Tag 0BPA](https://stacks.math.columbia.edu/tag/0BPA) and is not proved here. -/
 noncomputable def fullyFaithfulCanonicalRestrictionFunctor (hinj : Function.Injective s)
-    (hqc : QuasiCompact (complementOfClosedPoints s hs).ι) :
+    (hqc : AlgebraicGeometry.QuasiCompact (complementOfClosedPoints s hs).ι) :
     (canonicalRestrictionFunctor s hs).FullyFaithful :=
   haveI := full_canonicalRestrictionFunctor s hs hinj hqc
   haveI := faithful_canonicalRestrictionFunctor s hs hqc
@@ -486,12 +488,13 @@ a hypothesis the statement lacks, and once essential surjectivity (Tag 0BPA) is 
 same binders the label's single assertion follows with no extra hypothesis.  The label is *not*
 attached yet, because its statement is that one `IsEquivalence` assertion, which fullness and
 faithfulness alone do not give. -/
-example {S : Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
+example {S : AlgebraicGeometry.Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
     (hs : ∀ i, s i ∈ closedPoints S) (hinj : Function.Injective s)
-    (hqc : QuasiCompact (complementOfClosedPoints s hs).ι) :
+    (hqc : AlgebraicGeometry.QuasiCompact (complementOfClosedPoints s hs).ι) :
     (canonicalRestrictionFunctor s hs).Full ∧ (canonicalRestrictionFunctor s hs).Faithful :=
   ⟨full_canonicalRestrictionFunctor s hs hinj hqc, faithful_canonicalRestrictionFunctor s hs hqc⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

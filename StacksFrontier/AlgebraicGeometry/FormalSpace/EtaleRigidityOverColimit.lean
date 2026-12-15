@@ -61,9 +61,10 @@ are the identity by the uniqueness clause.
 * [Stacks Project, Tag 0AN8](https://stacks.math.columbia.edu/tag/0AN8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
@@ -117,7 +118,7 @@ is `AlgebraicGeometry.FormalSpace.relative_sheafifiedYoneda_iff_uliftYoneda` for
 morphism property, whose relative form is representability alone. -/
 theorem relativelyRepresentable_uliftYoneda_of_sheafifiedYoneda
     {X Y : FppfSheaf B S hS} (p : X ⟶ Y)
-    (hrep : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable p) :
+    (hrep : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable p) :
     (uliftYoneda.{u + 1} (C := BigFppfOver B S hS)).relativelyRepresentable p.hom :=
   ((relative_sheafifiedYoneda_iff_uliftYoneda' B S hS ⊤ p).mp
     ⟨hrep, fun _ _ _ _ _ _ ↦ trivial⟩).rep
@@ -128,9 +129,9 @@ morphism of affine formal algebraic spaces — the étaleness condition of Defin
 relative morphism property of étaleness along the sheafified Yoneda embedding. -/
 theorem relative_etale_of_isRepresentableEtale
     {X Y : FppfSheaf B S hS} (p : X ⟶ Y) (hp : IsRepresentableEtale B S hS p)
-    (hrep : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable p) :
+    (hrep : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable p) :
     (Space.etaleOnSite B S hS).relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) p :=
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) p :=
   (relative_sheafifiedYoneda_iff_uliftYoneda' B S hS (Space.etaleOnSite B S hS) p).mpr
     ⟨relativelyRepresentable_uliftYoneda_of_sheafifiedYoneda B S hS p hrep,
       fun _ _ g fst snd hsq ↦
@@ -150,7 +151,7 @@ base change has it, and the relative property is stable under composition, which
 `AlgebraicGeometry.Space.IsEtaleULift` of that projection asks for. -/
 theorem isRepresentableEtale_of_relative_etale' {X Y : FppfSheaf B S hS} (p : X ⟶ Y)
     (hp : (Space.etaleOnSite B S hS).relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) p) :
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) p) :
     IsRepresentableEtale B S hS p := by
   have _ := MorphismProperty.relative_isStableUnderBaseChange
     (F := uliftYoneda.{u + 1} (C := BigFppfOver B S hS)) (Space.etaleOnSite B S hS)
@@ -179,19 +180,19 @@ topological invariance of the étale site,
 `AlgebraicGeometry.FormalSpace.existsUnique_siteHom_of_isThickening_of_etale`. -/
 theorem existsUnique_relativeEtale_lift_sheaf {Z Y : FppfSheaf B S hS} (q : Z ⟶ Y)
     (hqEt : (Space.etaleOnSite B S hS).relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) q)
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) q)
     {U₀ U : BigFppfOver B S hS} (i : U₀ ⟶ U)
     (hi : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map i))
-    (a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U₀ ⟶ Z)
-    (b : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ Y)
-    (h : a ≫ q = (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map i ≫ b) :
-    ∃! l : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ Z,
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map i ≫ l = a ∧ l ≫ q = b := by
+    (a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U₀ ⟶ Z)
+    (b : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ Y)
+    (h : a ≫ q = (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map i ≫ b) :
+    ∃! l : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ Z,
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map i ≫ l = a ∧ l ≫ q = b := by
   let J := BigFppfOver.topology B S hS
   let _ : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  let F := Sheaf.sheafifiedYoneda J
-  let _ : F.Full := (Sheaf.fullyFaithfulSheafifiedYoneda J).full
-  let _ : F.Faithful := (Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda J
+  let _ : F.Full := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).full
+  let _ : F.Faithful := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
   let r := hqEt.rep.snd b
   let d := hqEt.rep.fst b
   have hp : IsPullback d (F.map r) q b := hqEt.rep.isPullback b
@@ -230,15 +231,15 @@ theorem existsUnique_relativeEtale_lift_colimit
     (P : I ⥤ BigFppfOver B S hS)
     (htrans : ∀ (i j : I) (g : i ⟶ j), Stacks.Thickenings.IsThickening
       ((BigFppfOver.toScheme B S hS).map (P.map g)))
-    (c : Cocone (P ⋙ Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+    (c : Cocone (P ⋙ CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
     (hc : IsColimit c) {Z Y : FppfSheaf B S hS} (q : Z ⟶ Y)
     (hqEt : (Space.etaleOnSite B S hS).relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) q)
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) q)
     (p : c.pt ⟶ Y)
-    (a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (P.obj i₀) ⟶ Z)
+    (a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (P.obj i₀) ⟶ Z)
     (ha : a ≫ q = c.ι.app i₀ ≫ p) :
     ∃! l : c.pt ⟶ Z, c.ι.app i₀ ≫ l = a ∧ l ≫ q = p := by
-  let F := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   have cw : ∀ {i j : I} (g : i ⟶ j), F.map (P.map g) ≫ c.ι.app j = c.ι.app i :=
     fun g ↦ c.w g
   have hlift : ∀ i : I, ∃! l : F.obj (P.obj i) ⟶ Z,
@@ -288,21 +289,21 @@ private theorem isPullback_of_isPullback_of_comp_eq {C : Type*} [Category C]
 the image of a thickening is a thickening. -/
 private theorem isThickening_of_isPullback_sheafifiedYoneda {U U' V V' : BigFppfOver B S hS}
     {f : U ⟶ U'} {u : U ⟶ V} {u' : U' ⟶ V'} {g : V ⟶ V'}
-    (h : IsPullback ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map f)
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map u)
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map u')
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g))
+    (h : IsPullback ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map f)
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map u)
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map u')
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g))
     (hg : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map g)) :
     Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map f) := by
   have := preservesLimitsOfShape_walkingCospan_sheafifiedYoneda B S hS
   let : (MorphismProperty.relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
         (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
         (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   exact MorphismProperty.of_relative_map
-    (F := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+    (F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
     (P := MorphismProperty.inverseImage
       (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme B S hS))
@@ -319,30 +320,30 @@ theorem exists_stage_presentation_of_relativelyRepresentable
     {I : Type w} [Preorder I] (P₀ : I ⥤ BigFppfOver B S hS)
     (htrans : ∀ (i j : I) (g : i ⟶ j), Stacks.Thickenings.IsThickening
       ((BigFppfOver.toScheme B S hS).map (P₀.map g)))
-    (c : Cocone (P₀ ⋙ Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+    (c : Cocone (P₀ ⋙ CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
     (hc : IsUniversalColimit c) {X : FppfSheaf B S hS} (p : X ⟶ c.pt)
-    (hp : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable p) :
+    (hp : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable p) :
     ∃ (P : I ⥤ BigFppfOver B S hS)
-      (a : P ⋙ Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) ⟶
+      (a : P ⋙ CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) ⟶
         (Functor.const I).obj X) (r : P ⟶ P₀),
       (∀ (i j : I) (g : i ⟶ j), Stacks.Thickenings.IsThickening
         ((BigFppfOver.toScheme B S hS).map (P.map g))) ∧
       Nonempty (IsColimit (Cocone.mk X a)) ∧
       ∀ i, IsPullback (a.app i)
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (r.app i)) p (c.ι.app i) := by
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (r.app i)) p (c.ι.app i) := by
   have := preservesLimitsOfShape_walkingCospan_sheafifiedYoneda B S hS
   have cw : ∀ {i j : I} (g : i ⟶ j),
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (P₀.map g) ≫ c.ι.app j =
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (P₀.map g) ≫ c.ι.app j =
         c.ι.app i := fun g ↦ c.w g
   have hs : ∀ i : I, IsPullback (hp.fst (c.ι.app i))
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (hp.snd (c.ι.app i))) p
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (hp.snd (c.ι.app i))) p
       (c.ι.app i) := fun i ↦ hp.isPullback (c.ι.app i)
   let m : ∀ {i j : I}, (i ⟶ j) → (hp.pullback (c.ι.app i) ⟶ hp.pullback (c.ι.app j)) :=
     fun {i j} g ↦ hp.lift (hp.fst (c.ι.app i)) (hp.snd (c.ι.app i) ≫ P₀.map g) (by
       rw [Functor.map_comp, Category.assoc, cw g]
       exact (hs i).w)
   have hm₁ : ∀ {i j : I} (g : i ⟶ j),
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (m g) ≫
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (m g) ≫
         hp.fst (c.ι.app j) = hp.fst (c.ι.app i) := fun g ↦ hp.lift_fst _ _ _
   have hm₂ : ∀ {i j : I} (g : i ⟶ j),
       m g ≫ hp.snd (c.ι.app j) = hp.snd (c.ι.app i) ≫ P₀.map g := fun g ↦ hp.lift_snd _ _ _
@@ -355,21 +356,21 @@ theorem exists_stage_presentation_of_relativelyRepresentable
         (by rw [hm₁, CategoryTheory.Functor.map_comp, Category.assoc, hm₁, hm₁])
         (by rw [hm₂, Category.assoc, hm₂, ← Category.assoc, hm₂, Category.assoc,
           CategoryTheory.Functor.map_comp]) }
-  let a : P ⋙ Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) ⟶
+  let a : P ⋙ CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) ⟶
       (Functor.const I).obj X :=
     { app := fun i ↦ hp.fst (c.ι.app i)
       naturality := fun i j g ↦ (hm₁ g).trans (Category.comp_id _).symm }
   let r : P ⟶ P₀ := { app := fun i ↦ hp.snd (c.ι.app i), naturality := fun i j g ↦ hm₂ g }
   have hbigpb : ∀ {i j : I} (g : i ⟶ j),
-      IsPullback ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (m g))
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (hp.snd (c.ι.app i)))
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (hp.snd (c.ι.app j)))
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (P₀.map g)) := fun g ↦
+      IsPullback ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (m g))
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (hp.snd (c.ι.app i)))
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (hp.snd (c.ι.app j)))
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (P₀.map g)) := fun g ↦
     isPullback_of_isPullback_of_comp_eq (hs _) (hs _) (hm₁ g)
       (by rw [← CategoryTheory.Functor.map_comp, hm₂ g, CategoryTheory.Functor.map_comp]) (cw g)
   exact ⟨P, a, r, fun i j g ↦ isThickening_of_isPullback_sheafifiedYoneda B S hS (hbigpb g)
     (htrans i j g), ⟨(hc (Cocone.mk X a)
-      (Functor.whiskerRight r (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) p
+      (Functor.whiskerRight r (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) p
       (NatTrans.ext (funext fun j ↦ (hs j).w.symm)) (fun {i j} g ↦ hbigpb g) hs).some⟩, hs⟩
 
 /-- **Two representable étale morphisms to the vertex of a colimit of thickenings with a common
@@ -386,18 +387,18 @@ theorem exists_iso_of_isPullback_least_stage
     (P₀ : I ⥤ BigFppfOver B S hS)
     (htrans : ∀ (i j : I) (g : i ⟶ j), Stacks.Thickenings.IsThickening
       ((BigFppfOver.toScheme B S hS).map (P₀.map g)))
-    (c : Cocone (P₀ ⋙ Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+    (c : Cocone (P₀ ⋙ CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
     (hc : IsUniversalColimit c) {X Z : FppfSheaf B S hS} (p : X ⟶ c.pt) (q : Z ⟶ c.pt)
     (hpEt : (Space.etaleOnSite B S hS).relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) p)
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) p)
     (hqEt : (Space.etaleOnSite B S hS).relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) q)
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) q)
     {N : FppfSheaf B S hS}
-    {n₀ : N ⟶ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (P₀.obj i₀)}
+    {n₀ : N ⟶ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (P₀.obj i₀)}
     {nX : N ⟶ X} {nZ : N ⟶ Z}
     (hX : IsPullback nX n₀ p (c.ι.app i₀)) (hZ : IsPullback nZ n₀ q (c.ι.app i₀)) :
     ∃ t : X ≅ Z, p = t.hom ≫ q := by
-  let F := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   obtain ⟨P, a, r, hPt, ⟨hcP⟩, hpbP⟩ :=
     exists_stage_presentation_of_relativelyRepresentable B S hS P₀ htrans c hc p hpEt.rep
   obtain ⟨Q, b, s, hQt, ⟨hcQ⟩, hpbQ⟩ :=
@@ -441,3 +442,4 @@ end Rigidity
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

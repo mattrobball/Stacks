@@ -28,8 +28,8 @@ namespace Stacks.Duality
 inverse image functor `D⁺_QCoh(𝒪_Y) ⥤ D⁺_QCoh(𝒪_X)` for it, in the sense that on affine charts it
 is the algebraic upper shriek of a polynomial presentation of the chart ring map. If `K` is a
 dualizing complex for `Y`, then `f^!K` is a dualizing complex for `X`. -/
-theorem isDualizingComplex_upperShriek_of_fts_unconditional {S : Scheme.{u}} [IsNoetherian S]
-    {X Y : FTS S} (f : X ⟶ Y)
+theorem isDualizingComplex_upperShriek_of_fts_unconditional {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S]
+    {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
     (fShriek : quasiCoherentDerivedCategoryPlusAtModel Y.left ⥤
       quasiCoherentDerivedCategoryPlusAtModel X.left)
     (K : quasiCoherentDerivedCategoryPlusAtModel Y.left)

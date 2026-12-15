@@ -56,19 +56,21 @@ the elaborator's recursion depth.
 * [Stacks Project, Tag 04W6](https://stacks.math.columbia.edu/tag/04W6)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.moduleMemberPresheaf
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open QuasiCoherentDescent
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The reading of a morphism of inverse images is linear -/
 
@@ -279,3 +281,4 @@ end CoverDense
 end AlgebraicGeometry.Space
 
 end
+end Stacks

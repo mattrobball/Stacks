@@ -36,11 +36,13 @@ Singleton-ness is stated as `∃!`, which avoids choosing an identification with
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section
 
@@ -90,15 +92,15 @@ private noncomputable def unique_sections_of_empty_etale_object
     change B.IsCovering _
     refine ⟨?_, ?_⟩
     · simp only [IsEtaleCovering, PreZeroHypercover.presieve₀_map,
-        PreZeroHypercover.presieve₀_empty, Presieve.map_bot, Scheme.etalePrecoverage]
-      exact Scheme.bot_mem_precoverage (P := @Etale) _
+        PreZeroHypercover.presieve₀_empty, Presieve.map_bot, AlgebraicGeometry.Scheme.etalePrecoverage]
+      exact AlgebraicGeometry.Scheme.bot_mem_precoverage (P := @AlgebraicGeometry.Etale) _
     · simp
   have hbot : (⊥ : Sieve E) ∈ SmallEtale.topology B Z.obj Z.property E := by
     simpa using (SmallEtale.precoverage B Z.obj Z.property).generate_mem_toGrothendieck hbotPre
   exact Types.isTerminalEquivUnique _ (G.isTerminalOfBotCover E hbot)
 
 /-- The range of the underlying map of a composite lies in the range of the last map. -/
-private theorem range_comp_base_subset {X Y W : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ W) :
+private theorem range_comp_base_subset {X Y W : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ W) :
     Set.range (f ≫ g).base ⊆ Set.range g.base :=
   Set.range_comp_subset_range f.base g.base
 
@@ -106,7 +108,7 @@ private theorem range_comp_base_subset {X Y W : Scheme.{u}} (f : X ⟶ Y) (g : Y
 whose image is disjoint from it. -/
 private theorem exists_open_neighborhood_away_from_closed
     (B : BigEtaleSite.{u}) {Z X : B.Scheme}
-    (i : Z ⟶ X) [IsClosedImmersion (B.inclusion.map i)]
+    (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
     (s : GeometricPoint X.obj)
     (hs : s.hom default ∉ Set.range (B.inclusion.map i).base) :
     ∃ (V : SmallEtale B X.obj X.property)
@@ -116,21 +118,21 @@ private theorem exists_open_neighborhood_away_from_closed
   let f := B.inclusion.map i
   let U : X.obj.Opens :=
     ⟨(Set.range f.base)ᶜ,
-      (IsClosedImmersion.isClosedEmbedding f).isClosed_range.isOpen_compl⟩
+      (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding f).isClosed_range.isOpen_compl⟩
   have hpoint : s.hom default ∈ U := hs
   obtain ⟨R, j, hj, hxj, hsub⟩ :=
-    Scheme.exists_affine_mem_range_and_range_subset (x := s.hom default) (U := U) hpoint
+    AlgebraicGeometry.Scheme.exists_affine_mem_range_and_range_subset (x := s.hom default) (U := U) hpoint
   have hrange : Set.range s.hom.base ⊆ Set.range j.base := by
     rintro _ ⟨a, rfl⟩
     exact Subsingleton.elim a default ▸ hxj
-  have hR : B.Contains (Spec R) :=
+  have hR : B.Contains (AlgebraicGeometry.Spec R) :=
     (Scheme.size_le_of_locallyOfFiniteType j).trans_lt X.property
   let V : SmallEtale B X.obj X.property :=
-    ⟨Over.mk (ObjectProperty.homMk j : B.obj (Spec R) hR ⟶ B.obj X.obj X.property), by
-      change Etale j
+    ⟨Over.mk (ObjectProperty.homMk j : B.obj (AlgebraicGeometry.Spec R) hR ⟶ B.obj X.obj X.property), by
+      change AlgebraicGeometry.Etale j
       infer_instance⟩
   have hp : (geometricPointFiber B X.obj X.property s).obj V :=
-    ⟨IsOpenImmersion.lift j s.hom hrange, by
+    ⟨AlgebraicGeometry.IsOpenImmersion.lift j s.hom hrange, by
       simp [V]⟩
   refine ⟨V, hp, Set.disjoint_left.mpr ?_⟩
   rintro _ ⟨y, rfl⟩ hyx
@@ -141,7 +143,7 @@ outside that subscheme. -/
 @[stacks 04FX "stalk_pushforward_outside"]
 public theorem smallEtalePushforward_stalk_unique_of_not_mem_range
     (B : BigEtaleSite.{u}) {Z X : B.Scheme}
-    (i : Z ⟶ X) [IsClosedImmersion (B.inclusion.map i)]
+    (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
     (G : Sheaf (SmallEtale.topology B Z.obj Z.property)
       (Type (max (u + 1) v)))
     (s : GeometricPoint X.obj)
@@ -201,3 +203,4 @@ public theorem smallEtalePushforward_stalk_unique_of_not_mem_range
   exact ⟨default, trivial, fun _ _ => Subsingleton.elim _ _⟩
 
 end AlgebraicGeometry
+end Stacks

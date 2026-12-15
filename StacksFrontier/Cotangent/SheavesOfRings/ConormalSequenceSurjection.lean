@@ -58,17 +58,17 @@ variable {𝒜 : Type*} [Category 𝒜] [Abelian 𝒜] {K L : CochainComplex �
 
 /-- The degree `-1` component of a chain map `φ : K ⟶ L` followed by the differential of `L`
 vanishes when `K.X 0 = 0`. -/
-theorem f_negOne_comp_d_eq_zero (hK₀ : IsZero (K.X 0)) : φ.f (-1) ≫ L.d (-1) 0 = 0 := by
+theorem _root_.Stacks.CochainComplex.f_negOne_comp_d_eq_zero (hK₀ : IsZero (K.X 0)) : φ.f (-1) ≫ L.d (-1) 0 = 0 := by
   rw [φ.comm, hK₀.eq_of_tgt (K.d (-1) 0) 0, zero_comp]
 
 /-- **A quasi-isomorphism out of a complex concentrated in degree `-1`.**  If `φ : K ⟶ L` is a
 quasi-isomorphism in degrees `-1` and `0` between cochain complexes with `K.X (-2) = K.X 0 = 0`
 and `L.X (-2) = L.X 1 = 0`, then `K.X (-1) ⟶ L.X (-1) ⟶ L.X 0` is short exact: `φ.f (-1)` is a
 kernel of the differential of `L`, which is an epimorphism. -/
-theorem shortExact_of_quasiIsoAt_of_isZero [QuasiIsoAt φ (-1)] [QuasiIsoAt φ 0]
+theorem _root_.Stacks.CochainComplex.shortExact_of_quasiIsoAt_of_isZero [QuasiIsoAt φ (-1)] [QuasiIsoAt φ 0]
     (hK₂ : IsZero (K.X (-2))) (hK₀ : IsZero (K.X 0)) (hL₂ : IsZero (L.X (-2)))
     (hL₁ : IsZero (L.X 1)) :
-    (ShortComplex.mk (φ.f (-1)) (L.d (-1) 0) (f_negOne_comp_d_eq_zero φ hK₀)).ShortExact := by
+    (ShortComplex.mk (φ.f (-1)) (L.d (-1) 0) (Stacks.CochainComplex.f_negOne_comp_d_eq_zero φ hK₀)).ShortExact := by
   have : IsIso (K.iCycles (-1)) := K.isIso_iCycles (-1) 0 (by simp) (hK₀.eq_of_tgt _ _)
   have : IsIso (K.homologyπ (-1)) := K.isIso_homologyπ (-2) (-1) (by simp) (hK₂.eq_of_src _ _)
   have : IsIso (L.homologyπ (-1)) := L.isIso_homologyπ (-2) (-1) (by simp) (hL₂.eq_of_src _ _)
@@ -82,7 +82,7 @@ theorem shortExact_of_quasiIsoAt_of_isZero [QuasiIsoAt φ (-1)] [QuasiIsoAt φ 0
   have he : e.hom ≫ φ.f (-1) = L.iCycles (-1) := by
     simp only [e, Iso.trans_hom, Iso.symm_hom, asIso_inv, asIso_hom, Category.assoc,
       ← HomologicalComplex.cyclesMap_i, IsIso.inv_hom_id_assoc]
-  have hker : IsLimit (KernelFork.ofι (φ.f (-1)) (f_negOne_comp_d_eq_zero φ hK₀)) :=
+  have hker : IsLimit (KernelFork.ofι (φ.f (-1)) (Stacks.CochainComplex.f_negOne_comp_d_eq_zero φ hK₀)) :=
     IsLimit.ofIsoLimit (L.cyclesIsKernel (-1) 0 (by simp)) (Fork.ext e (by simpa using he))
   have hH : IsZero (L.homology 0) :=
     (ShortComplex.isZero_homology_of_isZero_X₂ (K.sc 0) hK₀).of_iso

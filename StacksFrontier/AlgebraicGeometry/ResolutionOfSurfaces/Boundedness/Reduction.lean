@@ -28,19 +28,21 @@ For a domain `A`, reduction to rational singularities is possible when the lengt
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The first cohomology `H¹(X, 𝒪_X)` of the structure sheaf of `X`, computed by the first right
 derived functor of global sections on sheaves of `𝒪_X`-modules and regarded as an `A`-module by
 restriction of scalars along the map `A ⟶ Γ(X, 𝒪_X)` induced by `X ⟶ Spec A`. -/
-def firstCohomologyAsBaseModule {A : Type u} [CommRing A] (X : Scheme.{u})
-    (f : X ⟶ Spec (.of A)) : ModuleCat.{u} A :=
+def firstCohomologyAsBaseModule {A : Type u} [CommRing A] (X : AlgebraicGeometry.Scheme.{u})
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) : ModuleCat.{u} A :=
   letI : (SheafOfModules.evaluation X.ringCatSheaf (.op ⊤)).Additive := {}
-  (ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
+  (ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
     (((SheafOfModules.evaluation X.ringCatSheaf (.op ⊤)).rightDerived 1).obj
       (SheafOfModules.unit X.ringCatSheaf))
 
@@ -49,7 +51,8 @@ def firstCohomologyAsBaseModule {A : Type u} [CommRing A] (X : Scheme.{u})
 @[stacks 0B4N "reduction_to_rational_singularities_possible"]
 abbrev IsReductionToRationalSingularitiesPossible (A : Type u) [CommRing A] [IsDomain A] :
     Prop :=
-  ∃ n : ℕ, ∀ (X : Scheme.{u}) [IsNormal X] (f : X ⟶ Spec (.of A)), IsModification f →
+  ∃ n : ℕ, ∀ (X : AlgebraicGeometry.Scheme.{u}) [IsNormal X] (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsModification f →
     Module.length A (firstCohomologyAsBaseModule X f) ≤ n
 
 end AlgebraicGeometry
+end Stacks

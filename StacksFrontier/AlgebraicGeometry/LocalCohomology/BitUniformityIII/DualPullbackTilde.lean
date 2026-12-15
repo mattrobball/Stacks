@@ -109,7 +109,7 @@ private theorem exists_map_finFree_factorization {R : Type u} [CommRing R] {D : 
   obtain ⟨r, α, β, hαβ⟩ := he
   exact ⟨r, P.map α, P.map β, by rw [← Functor.map_comp, hαβ]⟩
 
-variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y) {R : Type u} [CommRing R]
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : AlgebraicGeometry.RingedSite.Hom X Y) {R : Type u} [CommRing R]
   (P : ModuleCat.{u} R ⥤
     _root_.SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))
   [P.Additive]
@@ -180,7 +180,7 @@ open Stacks.SheafOfModules.PullbackDual
 topology, carrying `𝒪_{Spec R}`.  This is `Stacks.SheafOfModules.opensRingedSite` at the
 structure sheaf of `Spec R`, and only a change of presentation — the sheaf of rings it
 determines is `(Spec R).ringCatSheaf` on the nose. -/
-noncomputable abbrev specRingedSite (R : CommRingCat.{u}) : RingedSite.{u, u, u} :=
+noncomputable abbrev specRingedSite (R : CommRingCat.{u}) : AlgebraicGeometry.RingedSite.{u, u, u} :=
   Stacks.SheafOfModules.opensRingedSite (Spec R).sheaf
 
 /-- The functor `M ↦ M~` from `R`-modules to sheaves of modules on the ringed site `Spec R`.
@@ -245,8 +245,8 @@ There is no hypothesis on the endomorphism.  The source's reason is the proof: b
 `((A/Iⁿ)^{⊕r})~`, and `can` is an isomorphism there because `(-)~` is additive and carries
 `A/Iⁿ` to `𝒪_{Spec(A/Iⁿ)}`. -/
 theorem IsANCModule.kernel_map_pullbackDualMap_tilde_eq_zero
-    {X : RingedSite.{u, u, u}}
-    (f : RingedSite.Hom X (specRingedSite (CommRingCat.of (A ⧸ I ^ n))))
+    {X : AlgebraicGeometry.RingedSite.{u, u, u}}
+    (f : AlgebraicGeometry.RingedSite.Hom X (specRingedSite (CommRingCat.of (A ⧸ I ^ n))))
     (hM : IsANCModule I n c M) {a : A ⧸ I ^ n}
     (ha : a ∈ Ideal.map (Ideal.Quotient.mk (I ^ n)) (I ^ c)) :
     kernel.map
@@ -267,8 +267,8 @@ theorem IsANCModule.kernel_map_pullbackDualMap_tilde_eq_zero
 /-- **The cokernel half of the last clause of Tag 0GAB, for the sheaf-level `can` at `M~`.**  The
 cokernel companion of `IsANCModule.kernel_map_pullbackDualMap_tilde_eq_zero`. -/
 theorem IsANCModule.cokernel_map_pullbackDualMap_tilde_eq_zero
-    {X : RingedSite.{u, u, u}}
-    (f : RingedSite.Hom X (specRingedSite (CommRingCat.of (A ⧸ I ^ n))))
+    {X : AlgebraicGeometry.RingedSite.{u, u, u}}
+    (f : AlgebraicGeometry.RingedSite.Hom X (specRingedSite (CommRingCat.of (A ⧸ I ^ n))))
     (hM : IsANCModule I n c M) {a : A ⧸ I ^ n}
     (ha : a ∈ Ideal.map (Ideal.Quotient.mk (I ^ n)) (I ^ c)) :
     cokernel.map

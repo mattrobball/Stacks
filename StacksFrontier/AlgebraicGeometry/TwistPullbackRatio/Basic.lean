@@ -153,7 +153,7 @@ variable {S : Type u} [CommRing S] {σ : Type w} [SetLike σ S] [AddSubgroupClas
   (𝒮 : ℕ → σ) [GradedRing 𝒮]
 
 /-- `O(1)` on `Proj S`, as a module on the scheme. -/
-noncomputable abbrev O1 : (AlgebraicGeometry.Proj 𝒮).Modules := twistingSheaf 𝒮 (1 : ℤ)
+noncomputable abbrev O1 : (AlgebraicGeometry.Proj 𝒮).Modules := AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (1 : ℤ)
 
 /-- **On `D₊(q)` the degree-one section of `p` is the fraction `p/q` times the degree-one section
 of `q`**, for any two degree-one elements of a graded ring.
@@ -166,29 +166,29 @@ is left is `p / 1 = (p / q) · (q / 1)` in the local ring. -/
 theorem degreeSection_res_eq {p q : S} (hp : p ∈ 𝒮 1) (hq : q ∈ 𝒮 1) :
     (O1 𝒮).presheaf.map
         (homOfLE (le_top (a := AlgebraicGeometry.Proj.basicOpen 𝒮 q))).op
-        (degreeSection 𝒮 1 ⟨p, hp⟩) =
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒮 1 ⟨p, hp⟩) =
       (AlgebraicGeometry.Proj.awayToSection 𝒮 q).hom
           (Away.mk 𝒮 hq 1 p (by simpa using hp)) •
         (O1 𝒮).presheaf.map
           (homOfLE (le_top (a := AlgebraicGeometry.Proj.basicOpen 𝒮 q))).op
-          (degreeSection 𝒮 1 ⟨q, hq⟩) := by
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒮 1 ⟨q, hq⟩) := by
   refine Subtype.ext (funext fun x => ?_)
   have key : ∀ (a : S) (ha : a ∈ 𝒮 1), ((O1 𝒮).presheaf.map
         (homOfLE (le_top (a := AlgebraicGeometry.Proj.basicOpen 𝒮 q))).op
-        (degreeSection 𝒮 1 ⟨a, ha⟩)).val x =
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒮 1 ⟨a, ha⟩)).val x =
       Localization.mk a (1 : x.val.asHomogeneousIdeal.toIdeal.primeCompl) :=
     fun a ha => degreeSection_apply 𝒮 1 ⟨a, ha⟩ _
   have hR : ((AlgebraicGeometry.Proj.awayToSection 𝒮 q).hom
           (Away.mk 𝒮 hq 1 p (by simpa using hp)) •
         (O1 𝒮).presheaf.map
           (homOfLE (le_top (a := AlgebraicGeometry.Proj.basicOpen 𝒮 q))).op
-          (degreeSection 𝒮 1 ⟨q, hq⟩)).val x =
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒮 1 ⟨q, hq⟩)).val x =
       HomogeneousLocalization.val
           (((AlgebraicGeometry.Proj.awayToSection 𝒮 q).hom
             (Away.mk 𝒮 hq 1 p (by simpa using hp))).val x) *
         ((O1 𝒮).presheaf.map
           (homOfLE (le_top (a := AlgebraicGeometry.Proj.basicOpen 𝒮 q))).op
-          (degreeSection 𝒮 1 ⟨q, hq⟩)).val x := rfl
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒮 1 ⟨q, hq⟩)).val x := rfl
   have hval : HomogeneousLocalization.val
       (((AlgebraicGeometry.Proj.awayToSection 𝒮 q).hom
         (Away.mk 𝒮 hq 1 p (by simpa using hp))).val x) =
@@ -289,7 +289,7 @@ noncomputable def coordSectionOn (i j : Fin (n + 1)) :
     Γ(O1 (coordGrading.{u} n),
       AlgebraicGeometry.Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i)) :=
   (O1 (coordGrading.{u} n)).presheaf.map (homOfLE le_top).op
-    (degreeSection (coordGrading.{u} n) 1 ⟨MvPolynomial.X j, X_mem_coordGrading_one j⟩)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (coordGrading.{u} n) 1 ⟨MvPolynomial.X j, X_mem_coordGrading_one j⟩)
 
 /-- **The ratio proposition of Tag 01VS, in section form.** Over the preimage of the standard
 chart `D₊(Tᵢ)`, the pullback of the degree-one section `Tⱼ` is the pullback of the degree-zero

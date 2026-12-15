@@ -26,7 +26,8 @@ invertible. Since iterated mates are conjugates, the Beck–Chevalley comparison
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -52,7 +53,7 @@ def overPushforwardMate :
     (eqToHom (sheafPushforwardContinuous_overPost_eq J K u V (Type u)).symm)
 
 /-- The direct-image comparison is invertible: it is the conjugate of clause (b). -/
-theorem isIso_overPushforwardMate (hu : u.IsMorphismOfSites J K) :
+theorem isIso_overPushforwardMate (hu : (Functor.IsMorphismOfSites u J K)) :
     IsIso (overPushforwardMate J K u V) := by
   have := isIso_overPullbackCompSheafPullbackOverPostMate J K u V hu
   have h := iterated_mateEquiv_conjugateEquiv (u.sheafAdjunctionContinuous (Type u) J K)
@@ -313,3 +314,4 @@ theorem isIso_beckChevalleyA : IsIso (beckChevalleyA C O φ Q) := by
     (beckChevalleyA C O φ Q)
 
 end CategoryTheory.SimplicialSite.CartesianSlice
+end Stacks

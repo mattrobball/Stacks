@@ -19,6 +19,7 @@ target in arbitrary universes.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 namespace StacksDraft
@@ -41,3 +42,4 @@ theorem comap_mem_minimalPrimes_of_ringHom_flat {A : Type u} {C : Type v} [CommR
   exact (Ideal.comap_mono (hq.2 ⟨hP', bot_le⟩ hP'q)).trans hP'P.over.ge
 
 end StacksDraft
+end Stacks

@@ -37,17 +37,19 @@ of `A` whose cone lies in `A ⊓ N`.
   is left `N`-localizing.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory _root_.CategoryTheory.ObjectProperty
 
-open Category Limits Pretriangulated
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
-variable {C : Type u₁} [Category.{v₁} C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
-  [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C] [IsTriangulated C]
-  (A N : ObjectProperty C) [A.IsClosedUnderIsomorphisms] [A.IsTriangulated]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [CategoryTheory.Preadditive C]
+  [∀ (n : ℤ), (CategoryTheory.shiftFunctor C n).Additive] [CategoryTheory.Pretriangulated C] [CategoryTheory.IsTriangulated C]
+  (A N : CategoryTheory.ObjectProperty C) [A.IsClosedUnderIsomorphisms] [A.IsTriangulated]
   [N.IsClosedUnderIsomorphisms] [N.IsTriangulated]
 
 omit [N.IsClosedUnderIsomorphisms] in
@@ -56,8 +58,8 @@ functor `C ⥤ C/N`, by the minimality half of [Stacks, Tag 05RK]. -/
 lemma isZero_trW_Q_obj {X : C} (hX : N X) : IsZero (N.trW.Q.obj X) :=
   (kernel_iff_exists_isoClosure_biprod_and_isLeast_kernel N N.trW.Q).2.1.2.2.2 X hX
 
-variable {D : Type u₂} [Category.{v₂} D] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
-  [∀ (n : ℤ), (shiftFunctor D n).Additive] [Pretriangulated D]
+variable {D : Type u₂} [CategoryTheory.Category.{v₂} D] [HasZeroObject D] [CategoryTheory.HasShift D ℤ] [CategoryTheory.Preadditive D]
+  [∀ (n : ℤ), (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D]
   (L : A.FullSubcategory ⥤ D) [L.IsLocalization (N.inverseImage A.ι).trW] [L.CommShift ℤ]
   [L.IsTriangulated]
 
@@ -70,35 +72,36 @@ lemma isZero_ι_comp_trW_Q_obj (X : A.FullSubcategory) (hX : (N.inverseImage A.�
 /-- **The functor `J : A/(A ⊓ N) ⥤ C/N`.** It is the descent of `A.ι ⋙ N.trW.Q` through the
 localization `L` of `A.FullSubcategory` at `(N.inverseImage A.ι).trW`. -/
 noncomputable def verdierEmbedding : D ⥤ N.trW.Localization :=
-  (N.inverseImage A.ι).descend L (A.ι ⋙ N.trW.Q) (isZero_ι_comp_trW_Q_obj A N)
+  (descend (N.inverseImage A.ι) L (A.ι ⋙ N.trW.Q) (isZero_ι_comp_trW_Q_obj A N))
 
 /-- Restricting `ObjectProperty.verdierEmbedding` along `L` gives back `A.ι ⋙ N.trW.Q`. -/
 noncomputable def verdierEmbeddingCompIso :
     L ⋙ verdierEmbedding A N L ≅ A.ι ⋙ N.trW.Q :=
-  (N.inverseImage A.ι).descendCompIso L (A.ι ⋙ N.trW.Q) (isZero_ι_comp_trW_Q_obj A N)
+  (descendCompIso (N.inverseImage A.ι) L (A.ι ⋙ N.trW.Q) (isZero_ι_comp_trW_Q_obj A N))
 
 /-- `ObjectProperty.verdierEmbedding` is a lifting of `A.ι ⋙ N.trW.Q` along the localization
 `L` at `(N.inverseImage A.ι).trW`. -/
 noncomputable instance :
-    Localization.Lifting L (N.inverseImage A.ι).trW (A.ι ⋙ N.trW.Q) (verdierEmbedding A N L) :=
-  inferInstanceAs (Localization.Lifting L (N.inverseImage A.ι).trW (A.ι ⋙ N.trW.Q)
-    ((N.inverseImage A.ι).descend L (A.ι ⋙ N.trW.Q) (isZero_ι_comp_trW_Q_obj A N)))
+    CategoryTheory.Localization.Lifting L (N.inverseImage A.ι).trW (A.ι ⋙ N.trW.Q) (verdierEmbedding A N L) :=
+  inferInstanceAs (CategoryTheory.Localization.Lifting L (N.inverseImage A.ι).trW (A.ι ⋙ N.trW.Q)
+    ((descend (N.inverseImage A.ι) L (A.ι ⋙ N.trW.Q) (isZero_ι_comp_trW_Q_obj A N))))
 
 omit [A.IsClosedUnderIsomorphisms] in
 /-- `ObjectProperty.verdierEmbedding` is exact, for the commutation with the shift that the
 factorization through `L` induces on it. -/
 theorem isTriangulated_verdierEmbedding :
-    letI := Functor.commShiftOfLocalization L (N.inverseImage A.ι).trW ℤ (A.ι ⋙ N.trW.Q)
+    letI := CategoryTheory.Functor.commShiftOfLocalization L (N.inverseImage A.ι).trW ℤ (A.ι ⋙ N.trW.Q)
       (verdierEmbedding A N L)
     (verdierEmbedding A N L).IsTriangulated :=
-  (N.inverseImage A.ι).isTriangulated_descend L (A.ι ⋙ N.trW.Q) (isZero_ι_comp_trW_Q_obj A N)
+  (isTriangulated_descend (N.inverseImage A.ι) L (A.ι ⋙ N.trW.Q) (isZero_ι_comp_trW_Q_obj A N))
 
 /-- **`ObjectProperty.verdierEmbedding` is fully faithful when `A` is left `N`-localizing.**
 This is Verdier's theorem, [Verdier, Proposition II.2.3.5]. -/
 noncomputable def fullyFaithfulVerdierEmbedding [A.IsVerdierLeftLocalizing N] :
     (verdierEmbedding A N L).FullyFaithful :=
-  IsVerdierLeftLocalizing.fullyFaithful (A := A) (B := N) (verdierEmbeddingCompIso A N L)
+  CategoryTheory.ObjectProperty.IsVerdierLeftLocalizing.fullyFaithful (A := A) (B := N) (verdierEmbeddingCompIso A N L)
 
 end CategoryTheory.ObjectProperty
 
 end
+end Stacks

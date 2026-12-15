@@ -93,6 +93,7 @@ find the category structure on the slice `Over V`.  This is the same effect reco
 * [Stacks Project, Tag 07U8](https://stacks.math.columbia.edu/tag/07U8)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
@@ -101,11 +102,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
     {A : Sheaf (smallEtaleRingedSite B S hS F hF).J RingCat.{u}}
     (α : Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O ⟶ A)
@@ -127,13 +129,13 @@ colimiting cofan on the constant family at the restriction of scalars of that un
 restriction to the slice of `A` read as an `𝒪_F`-module; and a direct sum of quasi-coherent
 modules on the slice is quasi-coherent. -/
 theorem isQuasicoherentOnSite_restrictScalars_free_over_chart
-    (hA : ((SheafOfModules.restrictScalars.{u} α).obj
-      (SheafOfModules.unit A)).IsQuasicoherentOnSite)
+    (hA : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.restrictScalars.{u} α).obj
+      (SheafOfModules.unit A))))
     (V : (smallEtaleRingedSite B S hS F hF).C) (I : Type u) :
-    ((SheafOfModules.restrictScalars.{u} (algebraSliceHom B S hS α V)).obj
-      (SheafOfModules.free.{u} (R := A.over V) I)).IsQuasicoherentOnSite := by
-  have hunit : ((SheafOfModules.restrictScalars.{u} (algebraSliceHom B S hS α V)).obj
-      (SheafOfModules.unit (A.over V))).IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.restrictScalars.{u} (algebraSliceHom B S hS α V)).obj
+      (SheafOfModules.free.{u} (R := A.over V) I))) := by
+  have hunit : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.restrictScalars.{u} (algebraSliceHom B S hS α V)).obj
+      (SheafOfModules.unit (A.over V)))) :=
     Stacks.SheafOfModules.isQuasicoherent_over
       ((SheafOfModules.restrictScalars.{u} α).obj (SheafOfModules.unit A)) hA V
   have hc : IsColimit (Cofan.mk
@@ -152,20 +154,20 @@ theorem isQuasicoherentOnSite_restrictScalars_free_over_chart
 of the criterion: the generators are the sections of `M` over the chart and the relations are the
 sections over the chart of the kernel of the morphism from the free module on them. -/
 theorem hasGlobalPresentation_over_affine_chart
-    (hA : ((SheafOfModules.restrictScalars.{u} α).obj
-      (SheafOfModules.unit A)).IsQuasicoherentOnSite)
+    (hA : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.restrictScalars.{u} α).obj
+      (SheafOfModules.unit A))))
     (M : SheafOfModules.{u} A)
-    (hM : ((SheafOfModules.restrictScalars.{u} α).obj M).IsQuasicoherentOnSite)
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.restrictScalars.{u} α).obj M)))
     (V : (smallEtaleRingedSite B S hS F hF).C)
-    (hV : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V)) :
-    (SheafOfModules.over M V).HasGlobalPresentation := by
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V)) :
+    (Stacks.SheafOfModules.HasGlobalPresentation (SheafOfModules.over M V)) := by
   set gen := algebraChartGeneratingSections B S hS α M hM V hV
-  have hMV : ((SheafOfModules.restrictScalars.{u} (algebraSliceHom B S hS α V)).obj
-      (SheafOfModules.over M V)).IsQuasicoherentOnSite :=
+  have hMV : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.restrictScalars.{u} (algebraSliceHom B S hS α V)).obj
+      (SheafOfModules.over M V))) :=
     Stacks.SheafOfModules.isQuasicoherent_over
       ((SheafOfModules.restrictScalars.{u} α).obj M) hM V
-  have hker : ((SheafOfModules.restrictScalars.{u} (algebraSliceHom B S hS α V)).obj
-      (kernel gen.π)).IsQuasicoherentOnSite :=
+  have hker : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.restrictScalars.{u} (algebraSliceHom B S hS α V)).obj
+      (kernel gen.π))) :=
     isQuasicoherentOnSite_of_isLimit_kernelFork_over_chart B S hS ⟨F, hF⟩ V _
       (KernelFork.mapIsLimit _ (kernelIsKernel gen.π)
         (SheafOfModules.restrictScalars.{u} (algebraSliceHom B S hS α V)))
@@ -185,11 +187,11 @@ quasi-coherent algebra: the affine étale charts cover the final object of the s
 and on each of them the module is globally presented over `A`, which is the criterion of
 Stacks 03DN. -/
 theorem isQuasicoherentOnSite_of_isQuasicoherentOnSite_restrictScalars
-    (hA : ((SheafOfModules.restrictScalars.{u} α).obj
-      (SheafOfModules.unit A)).IsQuasicoherentOnSite)
+    (hA : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.restrictScalars.{u} α).obj
+      (SheafOfModules.unit A))))
     (M : SheafOfModules.{u} A)
-    (hM : ((SheafOfModules.restrictScalars.{u} α).obj M).IsQuasicoherentOnSite) :
-    M.IsQuasicoherentOnSite :=
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.restrictScalars.{u} α).obj M))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) :=
   (Stacks.SheafOfModules.isQuasicoherentOnSite_iff_exists_cover_hasGlobalPresentation M).2
     ⟨_, _, SmallEtale.coversTop_affineCharts B S hS F, fun V ↦
       hasGlobalPresentation_over_affine_chart B S hS α hA M hM V.val V.property⟩
@@ -200,12 +202,12 @@ direction: the presentation exhibits the module as a cokernel of a morphism of f
 `A|_V`-modules, restriction of scalars preserves that cokernel, and the two free modules become
 quasi-coherent `𝒪_F|_V`-modules. -/
 theorem isQuasicoherentOnSite_restrictScalars_over_chart
-    (hA : ((SheafOfModules.restrictScalars.{u} α).obj
-      (SheafOfModules.unit A)).IsQuasicoherentOnSite)
+    (hA : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.restrictScalars.{u} α).obj
+      (SheafOfModules.unit A))))
     (M : SheafOfModules.{u} A) (V : (smallEtaleRingedSite B S hS F hF).C)
-    (hP : (SheafOfModules.over M V).HasGlobalPresentation) :
-    ((SheafOfModules.restrictScalars.{u} (algebraSliceHom B S hS α V)).obj
-      (SheafOfModules.over M V)).IsQuasicoherentOnSite := by
+    (hP : (Stacks.SheafOfModules.HasGlobalPresentation (SheafOfModules.over M V))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.restrictScalars.{u} (algebraSliceHom B S hS α V)).obj
+      (SheafOfModules.over M V))) := by
   obtain ⟨P⟩ := hP.nonempty_presentation_of_isTerminal (T := Over.mk (𝟙 V)) Over.mkIdTerminal
   let _ : (SheafOfModules.restrictScalars.{u}
       (algebraSliceHom B S hS α V)).PreservesZeroMorphisms := { map_zero := fun _ _ ↦ rfl }
@@ -230,10 +232,10 @@ quasi-coherent algebra: quasi-coherence over `A` gives a covering family of the 
 whose members the module is globally presented over `A`, and the restriction of scalars is
 quasi-coherent on each of those members. -/
 theorem isQuasicoherentOnSite_restrictScalars
-    (hA : ((SheafOfModules.restrictScalars.{u} α).obj
-      (SheafOfModules.unit A)).IsQuasicoherentOnSite)
-    (M : SheafOfModules.{u} A) (hM : M.IsQuasicoherentOnSite) :
-    ((SheafOfModules.restrictScalars.{u} α).obj M).IsQuasicoherentOnSite := by
+    (hA : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.restrictScalars.{u} α).obj
+      (SheafOfModules.unit A))))
+    (M : SheafOfModules.{u} A) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.restrictScalars.{u} α).obj M)) := by
   obtain ⟨I, U, hU, hP⟩ :=
     (Stacks.SheafOfModules.isQuasicoherentOnSite_iff_exists_cover_hasGlobalPresentation M).1 hM
   exact (Stacks.SheafOfModules.isQuasicoherentOnSite_iff_exists_cover_isQuasicoherentOnSite
@@ -248,14 +250,15 @@ This is the second assertion of Stacks 08AI for an arbitrary quasi-coherent `�
 assertion of the tag itself, for `A = f_*𝒪_Y` along an affine morphism `f`, is
 `AlgebraicGeometry.Space.isQuasicoherentOnSite_restrictScalars_structureSharp_iff`. -/
 theorem isQuasicoherentOnSite_restrictScalars_iff
-    (hA : ((SheafOfModules.restrictScalars.{u} α).obj
-      (SheafOfModules.unit A)).IsQuasicoherentOnSite)
+    (hA : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.restrictScalars.{u} α).obj
+      (SheafOfModules.unit A))))
     (M : SheafOfModules.{u} A) :
-    ((SheafOfModules.restrictScalars.{u} α).obj M).IsQuasicoherentOnSite ↔
-      M.IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.restrictScalars.{u} α).obj M)) ↔
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite M) :=
   ⟨isQuasicoherentOnSite_of_isQuasicoherentOnSite_restrictScalars B S hS α hA M,
     isQuasicoherentOnSite_restrictScalars B S hS α hA M⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

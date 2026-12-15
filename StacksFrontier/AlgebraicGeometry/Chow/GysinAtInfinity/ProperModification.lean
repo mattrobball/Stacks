@@ -91,7 +91,7 @@ theorem infinityMap_comp_projection :
 /-- A map `p' ×_X T ⟶ p ×_X T` over `T` and over `g`, where `p' = g ≫ p`, exhibits the source as
 the base change of the target along `g`. -/
 private theorem isPullback_of_lift_comp {Y Y' Z Q : Scheme.{u}} (p : Y ⟶ Z) (p' : Y' ⟶ Z)
-    (e : Y' ⟶ Y) (he : e ≫ p = p') (q : Q ⟶ Z) (m : pullback p' q ⟶ pullback p q)
+    (e : Y' ⟶ Y) (he : e ≫ p = p') (q : Q ⟶ Z) (m : Limits.pullback p' q ⟶ Limits.pullback p q)
     (h₁ : m ≫ pullback.fst p q = pullback.fst p' q ≫ e)
     (h₂ : m ≫ pullback.snd p q = pullback.snd p' q) :
     IsPullback m (pullback.fst p' q) (pullback.fst p q) e := by
@@ -157,7 +157,7 @@ variable {T : Scheme.{u}} (t : T ⟶ X)
 
 /-- The base change `g_T : W' ×_X T ⟶ W ×_X T` of `g`. -/
 def testMap :
-    pullback (modificationProjection f (g ≫ b)) t ⟶ pullback (modificationProjection f b) t :=
+    Limits.pullback (modificationProjection f (g ≫ b)) t ⟶ Limits.pullback (modificationProjection f b) t :=
   pullback.lift (pullback.fst (modificationProjection f (g ≫ b)) t ≫ g)
     (pullback.snd (modificationProjection f (g ≫ b)) t)
     (by rw [Category.assoc, ← pullback.condition]; simp [modificationProjection])
@@ -189,8 +189,8 @@ instance isProper_testMap [IsProper g] : IsProper (testMap f b g t) :=
 
 /-- The base change of `g_∞ : W'_∞ ⟶ W_∞` to `T`. -/
 def testInfinityMap :
-    pullback (modificationProjectionAtInfinity f (g ≫ b)) t ⟶
-      pullback (modificationProjectionAtInfinity f b) t :=
+    Limits.pullback (modificationProjectionAtInfinity f (g ≫ b)) t ⟶
+      Limits.pullback (modificationProjectionAtInfinity f b) t :=
   pullback.lift (pullback.fst (modificationProjectionAtInfinity f (g ≫ b)) t ≫ infinityMap f b g)
     (pullback.snd (modificationProjectionAtInfinity f (g ≫ b)) t)
     (by rw [Category.assoc, infinityMap_comp_projection, pullback.condition])
@@ -238,8 +238,8 @@ theorem testInfinityMap_comp_modificationInfinityBaseChange :
 
 /-- The base change `U' ×_X T ⟶ U ×_X T` of the map of affine charts. -/
 def testChartMap :
-    pullback (chartInclusion f (g ≫ b) ≫ modificationProjection f (g ≫ b)) t ⟶
-      pullback (chartInclusion f b ≫ modificationProjection f b) t :=
+    Limits.pullback (chartInclusion f (g ≫ b) ≫ modificationProjection f (g ≫ b)) t ⟶
+      Limits.pullback (chartInclusion f b ≫ modificationProjection f b) t :=
   pullback.map _ t _ t (chartMap f b g) (𝟙 T) (𝟙 X)
     (by rw [Category.comp_id, chartMap_fst_assoc]; simp [modificationProjection]) (by simp)
 
@@ -418,7 +418,7 @@ theorem canonicalBivariantProperPushforward_copy_cap {X Y Z : Scheme.{u}} (sX : 
     [LocallyOfFiniteType sZ] (f : X ⟶ Y) [IsProper f] (g : Y ⟶ Z) [LocallyOfFiniteType g]
     (q : X ⟶ Z) [LocallyOfFiniteType q] (hq : q = f ≫ g) (hf : f ≫ sY = sX) (hg : g ≫ sZ = sY)
     (hqs : q ≫ sZ = sX) (p : ℤ) (c : CanonicalBivariantClass C sX sZ q hqs p) {T : Scheme.{u}}
-    (t : T ⟶ Z) [LocallyOfFiniteType t] (m : pullback q t ⟶ pullback g t) [IsProper m]
+    (t : T ⟶ Z) [LocallyOfFiniteType t] (m : Limits.pullback q t ⟶ Limits.pullback g t) [IsProper m]
     (hm₁ : m ≫ pullback.fst g t = pullback.fst q t ≫ f)
     (hm₂ : m ≫ pullback.snd g t = pullback.snd q t)
     (hms : m ≫ (pullback.fst g t ≫ sY) = pullback.fst q t ≫ sX) (k : ℤ)

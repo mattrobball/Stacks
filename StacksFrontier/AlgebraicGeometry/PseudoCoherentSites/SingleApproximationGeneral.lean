@@ -62,13 +62,15 @@ image under the localisation functor.
 * [Stacks Project, Tag 08FT](https://stacks.math.columbia.edu/tag/08FT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 section StrictlyPerfectSingle
 
@@ -175,3 +177,4 @@ end Main
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

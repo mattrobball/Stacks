@@ -67,15 +67,17 @@ There are no new definitions.
 * [Stacks Project, Tag 075U](https://stacks.math.columbia.edu/tag/075U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Smoothness transports along an equivalence over the site compatible with the projections.**
 Let `e : 𝒟 ⟶ 𝒬` be a 1-morphism of algebraic stacks over `S` whose underlying functor is an
@@ -88,7 +90,7 @@ the projection to `Sch/U`; the compatibility is `hqr`, and it is exactly what an
 transporting *algebraicity* (`AlgebraicGeometry.Stack.isAlgebraicStack_of_equivalenceOver`) does
 not have to carry. -/
 theorem isSmooth_of_isEquivalence_of_twoIso {𝒟 𝒬 𝒰 : Stack.AlgebraicStacks.{u, w} B S hS}
-    (e : 𝒟 ⟶ 𝒬) (he : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor e.hom))
+    (e : 𝒟 ⟶ 𝒬) (he : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom))
     (q : 𝒟 ⟶ 𝒰) (r : 𝒬 ⟶ 𝒰) (hqr : q ≅ e ≫ r) (hq : IsSmooth B S hS q) :
     IsSmooth B S hS r :=
   isSmooth_of_isEquivalence_comp B S hS e r he (isSmooth_of_twoIso B S hS hqr hq)
@@ -101,8 +103,8 @@ equivalence, smoothness of `P.fst` gives smoothness of `Q.fst`.
 The compatibility with the projection is the comparison 2-cell `a.isoFst : P.fst ≅ a.hom ≫ Q.fst`
 that a pre-morphism of squares carries by definition (**Stacks 003O**). -/
 theorem isSmooth_fst_of_preHom {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS} {f : 𝒳 ⟶ 𝒵}
-    {g : 𝒴 ⟶ 𝒵} {P Q : Bicategory.TwoCommSq f g} (a : Bicategory.TwoCommSq.PreHom P Q)
-    (ha : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor a.hom.hom))
+    {g : 𝒴 ⟶ 𝒵} {P Q : CategoryTheory.Bicategory.TwoCommSq f g} (a : CategoryTheory.Bicategory.TwoCommSq.PreHom P Q)
+    (ha : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom.hom))
     (hP : IsSmooth B S hS P.fst) : IsSmooth B S hS Q.fst :=
   isSmooth_of_isEquivalence_of_twoIso B S hS a.hom ha P.fst Q.fst a.isoFst hP
 
@@ -114,18 +116,18 @@ Terminality of `Q` supplies a pre-morphism `P ⟶ Q`, whose underlying functor i
 `AlgebraicGeometry.Stack.isEquivalence_of_isTwoFibreProduct_algebraicStacks` (**Stacks 003Z**)
 and whose first comparison 2-cell is the compatibility with the projection. -/
 theorem isSmooth_fst_of_isTwoFibreProduct_pair {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS}
-    {f : 𝒳 ⟶ 𝒵} {g : 𝒴 ⟶ 𝒵} {P Q : Bicategory.TwoCommSq f g}
-    (hP : Bicategory.IsTwoFibreProduct P) (hQ : Bicategory.IsTwoFibreProduct Q)
+    {f : 𝒳 ⟶ 𝒵} {g : 𝒴 ⟶ 𝒵} {P Q : CategoryTheory.Bicategory.TwoCommSq f g}
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (h : IsSmooth B S hS P.fst) : IsSmooth B S hS Q.fst :=
-  isSmooth_fst_of_preHom B S hS (Bicategory.twoFibreProductPreHom hQ P)
+  isSmooth_fst_of_preHom B S hS (CategoryTheory.Bicategory.twoFibreProductPreHom hQ P)
     (Stack.isEquivalence_of_isTwoFibreProduct_algebraicStacks B S hS hP hQ
-      (Bicategory.twoFibreProductPreHom hQ P)) h
+      (CategoryTheory.Bicategory.twoFibreProductPreHom hQ P)) h
 
 /-- **Smoothness of the first leg of a 2-fibre product square is a property of the cospan.** Both
 directions of `AlgebraicGeometry.Stack.AlgebraicStacks.isSmooth_fst_of_isTwoFibreProduct_pair`. -/
 theorem isSmooth_fst_iff_of_isTwoFibreProduct_pair {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS}
-    {f : 𝒳 ⟶ 𝒵} {g : 𝒴 ⟶ 𝒵} {P Q : Bicategory.TwoCommSq f g}
-    (hP : Bicategory.IsTwoFibreProduct P) (hQ : Bicategory.IsTwoFibreProduct Q) :
+    {f : 𝒳 ⟶ 𝒵} {g : 𝒴 ⟶ 𝒵} {P Q : CategoryTheory.Bicategory.TwoCommSq f g}
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q) :
     IsSmooth B S hS P.fst ↔ IsSmooth B S hS Q.fst :=
   ⟨isSmooth_fst_of_isTwoFibreProduct_pair B S hS hP hQ,
     isSmooth_fst_of_isTwoFibreProduct_pair B S hS hQ hP⟩
@@ -142,7 +144,7 @@ hypothesis stated about the canonical base change, such as the hypothesis `hbase
 -/
 theorem isSmooth_fst_twoFibreProductSquare_of_isTwoFibreProduct
     {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS} (g : 𝒴 ⟶ 𝒵) (f : 𝒳 ⟶ 𝒵)
-    {P : Bicategory.TwoCommSq g f} (hP : Bicategory.IsTwoFibreProduct P)
+    {P : CategoryTheory.Bicategory.TwoCommSq g f} (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (h : IsSmooth B S hS P.fst) :
     IsSmooth B S hS (Stack.twoFibreProductSquareAlgebraicStacks B S hS g f).fst :=
   isSmooth_fst_of_isTwoFibreProduct_pair B S hS hP
@@ -163,7 +165,7 @@ theorem isSmooth_fst_twoFibreProductSquare_of_equivalenceOver
     (g : Stack.schemeStack.{u, w} B S hS U ⟶ 𝒴) (f : 𝒳 ⟶ 𝒴)
     (𝒟 : Stack.AlgebraicStacks.{u, w} B S hS)
     (e : 𝒟 ⟶ (Stack.twoFibreProductSquareAlgebraicStacks B S hS g f).pt)
-    (he : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor e.hom))
+    (he : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom))
     (q : 𝒟 ⟶ Stack.schemeStack.{u, w} B S hS U)
     (hq : q ≅ e ≫ (Stack.twoFibreProductSquareAlgebraicStacks B S hS g f).fst)
     (hqsm : IsSmooth B S hS q) :
@@ -174,3 +176,4 @@ theorem isSmooth_fst_twoFibreProductSquare_of_equivalenceOver
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

@@ -34,9 +34,11 @@ ideal is already the unit ideal of the invariants.
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 namespace MulSemiringAction
+open scoped _root_.MulSemiringAction
 
 variable {G A : Type*} [Group G] [Fintype G] [CommRing A] [MulSemiringAction G A]
 
@@ -71,10 +73,10 @@ theorem ker_tensorTwist_sup_eq_top
     intro a
     have hmem : (1 : A) ⊗ₜ[ℤ] a - (h • a) ⊗ₜ[ℤ] (1 : A) ∈ K := by
       refine Ideal.mem_sup_right ?_
-      simp only [RingHom.mem_ker, map_sub, tensorTwist_tmul, one_mul, smul_one, mul_one,
+      simp only [RingHom.mem_ker, map_sub, tensorTwist_tmul, one_mul, MulSemiringAction.smul_one, mul_one,
         sub_self]
     have := Ideal.mem_map_of_mem (tensorTwist g) hmem
-    simpa only [map_sub, tensorTwist_tmul, one_mul, smul_one, mul_one] using this
+    simpa only [map_sub, tensorTwist_tmul, one_mul, MulSemiringAction.smul_one, mul_one] using this
   have hI : I = ⊤ := by
     let I' := Ideal.comap (MulSemiringAction.toRingHom G A g) I
     have hle : Ideal.span (Set.range fun a : A => (g⁻¹ * h) • a - a) ≤ I' := by
@@ -184,3 +186,4 @@ theorem exists_sum_smul_eq_one
   exact ⟨t, congrArg Subtype.val ht⟩
 
 end MulSemiringAction
+end Stacks

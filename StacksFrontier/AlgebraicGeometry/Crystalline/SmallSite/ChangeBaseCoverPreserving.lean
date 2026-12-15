@@ -25,9 +25,10 @@ again a covering sieve.
 * [Stacks Project, Tag 07KL](https://stacks.math.columbia.edu/tag/07KL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -79,3 +80,4 @@ theorem smallChangeBase_functorPullback_functorPushforward [IsOpenImmersion f.ho
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

@@ -27,20 +27,22 @@ follows from the uniqueness of those factorizations.
 * [Stacks Project, Tag 03BL](https://stacks.math.columbia.edu/tag/03BL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidScheme
+open scoped _root_.AlgebraicGeometry
 
 namespace InvariantCoverGlue
 
-variable {S : Scheme.{u}} (G' : GroupoidScheme S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (G' : GroupoidScheme S)
   [IsFiniteLocallyFree G'.source.left] [IsFiniteLocallyFree G'.target.left]
   {I : Type u} (Q : I → G'.objects.left.Opens) (hQ : ∀ i, IsInvariantOpen G' (Q i))
-  (hQa : ∀ i, IsAffineOpen (Q i))
+  (hQa : ∀ i, AlgebraicGeometry.IsAffineOpen (Q i))
 
 /-- The restriction of `G'` to the `i`-th invariant open. -/
 abbrev piece (i : I) : GroupoidScheme S := restrictInvariantOpen G' (Q i) (hQ i)
@@ -50,7 +52,7 @@ abbrev pieceIncl (i : I) : (piece G' Q hQ i).objects.left ⟶ G'.objects.left :=
   (restrictInvariantOpenHom G' (Q i) (hQ i)).mapObjects.left
 
 /-- The invariant spectrum `N_i` of the `i`-th piece. -/
-abbrev pieceSpec (i : I) : Scheme.{u} := Spec (.of (invariantRing (piece G' Q hQ i)))
+abbrev pieceSpec (i : I) : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of (invariantRing (piece G' Q hQ i)))
 
 /-- The invariant quotient map `φ_i : Q i ⟶ N_i` of the `i`-th piece. -/
 abbrev pieceQuot (i : I) : (piece G' Q hQ i).objects.left ⟶ pieceSpec G' Q hQ i :=
@@ -59,7 +61,7 @@ abbrev pieceQuot (i : I) : (piece G' Q hQ i).objects.left ⟶ pieceSpec G' Q hQ 
 include hQa in
 omit [IsFiniteLocallyFree G'.source.left] [IsFiniteLocallyFree G'.target.left] in
 /-- The object scheme of the `i`-th piece is affine. -/
-theorem piece_isAffine_objects (i : I) : IsAffine (piece G' Q hQ i).objects.left := hQa i
+theorem piece_isAffine_objects (i : I) : AlgebraicGeometry.IsAffine (piece G' Q hQ i).objects.left := hQa i
 
 omit [IsFiniteLocallyFree G'.target.left] in
 /-- The source morphism of the `i`-th piece is finite locally free. -/
@@ -74,17 +76,17 @@ theorem piece_flf_target (i : I) : IsFiniteLocallyFree (piece G' Q hQ i).target.
 include hQa in
 omit [IsFiniteLocallyFree G'.target.left] in
 /-- The arrow scheme of the `i`-th piece is affine. -/
-theorem piece_isAffine_arrows (i : I) : IsAffine (piece G' Q hQ i).arrows.left := by
-  have : IsAffine (piece G' Q hQ i).objects.left := hQa i
+theorem piece_isAffine_arrows (i : I) : AlgebraicGeometry.IsAffine (piece G' Q hQ i).arrows.left := by
+  have : AlgebraicGeometry.IsAffine (piece G' Q hQ i).objects.left := hQa i
   have := piece_flf_source G' Q hQ i
-  have : IsFinite (piece G' Q hQ i).source.left :=
+  have : AlgebraicGeometry.IsFinite (piece G' Q hQ i).source.left :=
     ((isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation _).1 inferInstance).1
-  exact isAffine_of_isAffineHom (piece G' Q hQ i).source.left
+  exact AlgebraicGeometry.isAffine_of_isAffineHom (piece G' Q hQ i).source.left
 
 /-- The object and arrow schemes of the `i`-th piece are affine, and its source and target are
 finite locally free. -/
-private theorem piece_instances (hQa : ∀ i, IsAffineOpen (Q i)) (i : I) :
-    IsAffine (piece G' Q hQ i).objects.left ∧ IsAffine (piece G' Q hQ i).arrows.left ∧
+private theorem piece_instances (hQa : ∀ i, AlgebraicGeometry.IsAffineOpen (Q i)) (i : I) :
+    AlgebraicGeometry.IsAffine (piece G' Q hQ i).objects.left ∧ AlgebraicGeometry.IsAffine (piece G' Q hQ i).arrows.left ∧
       IsFiniteLocallyFree (piece G' Q hQ i).source.left ∧
       IsFiniteLocallyFree (piece G' Q hQ i).target.left :=
   ⟨piece_isAffine_objects G' Q hQ hQa i, piece_isAffine_arrows G' Q hQ hQa i,
@@ -99,8 +101,8 @@ source. -/
 theorem piece_source_apply (i : I) (r : (piece G' Q hQ i).arrows.left) :
     G'.source.left ((restrictInvariantOpenHom G' (Q i) (hQ i)).mapArrows.left r) =
       (pieceIncl G' Q hQ i) ((piece G' Q hQ i).source.left r) := by
-  rw [← Scheme.Hom.comp_apply, (restrictInvariantOpenHom G' (Q i) (hQ i)).map_source_left,
-    Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, (restrictInvariantOpenHom G' (Q i) (hQ i)).map_source_left,
+    AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 omit [IsFiniteLocallyFree G'.source.left] [IsFiniteLocallyFree G'.target.left] in
 /-- The arrow of `G'` underlying an arrow of the `i`-th piece has target the image of its
@@ -108,8 +110,8 @@ target. -/
 theorem piece_target_apply (i : I) (r : (piece G' Q hQ i).arrows.left) :
     G'.target.left ((restrictInvariantOpenHom G' (Q i) (hQ i)).mapArrows.left r) =
       (pieceIncl G' Q hQ i) ((piece G' Q hQ i).target.left r) := by
-  rw [← Scheme.Hom.comp_apply, (restrictInvariantOpenHom G' (Q i) (hQ i)).map_target_left,
-    Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, (restrictInvariantOpenHom G' (Q i) (hQ i)).map_target_left,
+    AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 include hQa in
 /-- The image under `φ_i` of the complement of `Q i ∩ Q j` is closed. -/
@@ -117,7 +119,7 @@ theorem isClosed_image_compl (i j : I) :
     IsClosed (pieceQuot G' Q hQ i ''
       (interOpen G' Q hQ i j : Set (piece G' Q hQ i).objects.left)ᶜ) := by
   obtain ⟨_, _, _, _⟩ := piece_instances G' Q hQ hQa i
-  have : UniversallyClosed (pieceQuot G' Q hQ i) :=
+  have : AlgebraicGeometry.UniversallyClosed (pieceQuot G' Q hQ i) :=
     universallyClosed_objectsToInvariantSpectrum (piece G' Q hQ i)
   exact (pieceQuot G' Q hQ i).isClosedMap _ (interOpen G' Q hQ i j).isOpen.isClosed_compl
 
@@ -158,15 +160,15 @@ theorem overlap_self (i : I) : overlap G' Q hQ hQa i i = ⊤ := by
   exact (mem_overlap_iff G' Q hQ hQa i i x).2 x.property
 
 /-- The points of `W` over an open `X ⊆ V_ij` of `N_i` lie in the `j`-th invariant open. -/
-private theorem range_preimage_subset_range_pieceIncl (hQa : ∀ i, IsAffineOpen (Q i)) (i j : I)
+private theorem range_preimage_subset_range_pieceIncl (hQa : ∀ i, AlgebraicGeometry.IsAffineOpen (Q i)) (i j : I)
     (X : (pieceSpec G' Q hQ i).Opens) (hX : X ≤ overlap G' Q hQ hQa i j) :
     Set.range ((quotientPreimage (piece G' Q hQ i) X).ι ≫ pieceIncl G' Q hQ i) ⊆
       Set.range (pieceIncl G' Q hQ j) := by
   rintro _ ⟨p, rfl⟩
   have hp : (quotientPreimage (piece G' Q hQ i) X).ι p ∈ interOpen G' Q hQ i j := by
     rw [← quotientPreimage_overlap G' Q hQ hQa i j]
-    exact Scheme.Hom.preimage_mono _ hX ((Scheme.Opens.range_ι _).le ⟨p, rfl⟩)
-  exact (Scheme.Opens.range_ι (Q j)).ge hp
+    exact AlgebraicGeometry.Scheme.Hom.preimage_mono _ hX ((AlgebraicGeometry.Scheme.Opens.range_ι _).le ⟨p, rfl⟩)
+  exact (AlgebraicGeometry.Scheme.Opens.range_ι (Q j)).ge hp
 
 /-- The inverse image of the overlap `V_ij` in `Q i`, as an open of `Q i`. -/
 abbrev overlapPreimage (i j : I) : (piece G' Q hQ i).objects.left.Opens :=
@@ -176,17 +178,17 @@ abbrev overlapPreimage (i j : I) : (piece G' Q hQ i).objects.left.Opens :=
 theorem range_overlapPreimage_subset (i j : I) :
     Set.range ((overlapPreimage G' Q hQ hQa i j).ι ≫ pieceIncl G' Q hQ i) ⊆
       (Q j : Set G'.objects.left) := by
-  rw [← Scheme.Opens.range_ι (Q j)]
+  rw [← AlgebraicGeometry.Scheme.Opens.range_ι (Q j)]
   exact range_preimage_subset_range_pieceIncl G' Q hQ hQa i j _ le_rfl
 
 /-- The inclusion of the inverse image of `V_ij` into `Q j`. -/
 abbrev overlapIncl (i j : I) :
     (overlapPreimage G' Q hQ hQa i j).toScheme ⟶ (piece G' Q hQ j).objects.left :=
-  IsOpenImmersion.lift (pieceIncl G' Q hQ j)
+  AlgebraicGeometry.IsOpenImmersion.lift (pieceIncl G' Q hQ j)
     ((overlapPreimage G' Q hQ hQa i j).ι ≫ pieceIncl G' Q hQ i)
     (by
       change _ ⊆ Set.range (Q j).ι
-      rw [Scheme.Opens.range_ι]
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι]
       exact range_overlapPreimage_subset G' Q hQ hQa i j)
 
 /-- The inclusion of the inverse image of `V_ij` into `Q j`, followed by the inclusion of `Q j`
@@ -194,13 +196,13 @@ into `W`, is the inclusion of the inverse image into `Q i` followed by that of `
 theorem overlapIncl_ι (i j : I) :
     overlapIncl G' Q hQ hQa i j ≫ (pieceIncl G' Q hQ j) =
       (overlapPreimage G' Q hQ hQa i j).ι ≫ (pieceIncl G' Q hQ i) :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- The arrows of the `i`-th piece with source over `V_ij`, read as arrows of the `j`-th piece. -/
 abbrev overlapArrowIncl (i j : I) :
     (quotientPreimageArrows (piece G' Q hQ i) (overlap G' Q hQ hQa i j)).toScheme ⟶
       (piece G' Q hQ j).arrows.left :=
-  IsOpenImmersion.lift (restrictInvariantOpenHom G' (Q j) (hQ j)).mapArrows.left
+  AlgebraicGeometry.IsOpenImmersion.lift (restrictInvariantOpenHom G' (Q j) (hQ j)).mapArrows.left
     ((quotientPreimageArrows (piece G' Q hQ i) (overlap G' Q hQ hQa i j)).ι ≫
       (restrictInvariantOpenHom G' (Q i) (hQ i)).mapArrows.left) (by
     rintro _ ⟨r, rfl⟩
@@ -219,7 +221,7 @@ theorem overlapArrowIncl_mapArrows (i j : I) :
     overlapArrowIncl G' Q hQ hQa i j ≫ (restrictInvariantOpenHom G' (Q j) (hQ j)).mapArrows.left =
       (quotientPreimageArrows (piece G' Q hQ i) (overlap G' Q hQ hQa i j)).ι ≫
         (restrictInvariantOpenHom G' (Q i) (hQ i)).mapArrows.left :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- The target of an arrow of the `i`-th piece over `V_ij`, read in the `j`-th piece, is the
 image in `Q j` of its target. -/
@@ -231,7 +233,7 @@ theorem overlapArrowIncl_target (i j : I) :
   have e1 : quotientPreimageTarget (piece G' Q hQ i) (overlap G' Q hQ hQa i j) ≫
       (overlapPreimage G' Q hQ hQa i j).ι =
         (quotientPreimageArrows (piece G' Q hQ i) (overlap G' Q hQ hQa i j)).ι ≫
-          (piece G' Q hQ i).target.left := Scheme.Hom.resLE_comp_ι _ _
+          (piece G' Q hQ i).target.left := AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _
   simp only [Category.assoc, overlapIncl_ι, reassoc_of% e1,
     ← (restrictInvariantOpenHom G' (Q j) (hQ j)).map_target_left,
     ← (restrictInvariantOpenHom G' (Q i) (hQ i)).map_target_left,
@@ -247,7 +249,7 @@ theorem overlapArrowIncl_source (i j : I) :
   have e1 : quotientPreimageSource (piece G' Q hQ i) (overlap G' Q hQ hQa i j) ≫
       (overlapPreimage G' Q hQ hQa i j).ι =
         (quotientPreimageArrows (piece G' Q hQ i) (overlap G' Q hQ hQa i j)).ι ≫
-          (piece G' Q hQ i).source.left := Scheme.Hom.resLE_comp_ι _ _
+          (piece G' Q hQ i).source.left := AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _
   simp only [Category.assoc, overlapIncl_ι, reassoc_of% e1,
     ← (restrictInvariantOpenHom G' (Q j) (hQ j)).map_source_left,
     ← (restrictInvariantOpenHom G' (Q i) (hQ i)).map_source_left,
@@ -285,7 +287,7 @@ theorem quotientRestrict_transition (i j : I) :
 
 include hQa in
 /-- Two morphisms out of `V_ij` agreeing after the restricted quotient map agree. -/
-theorem overlap_ext (i j : I) {T : Scheme.{u}} (h₁ h₂ : (overlap G' Q hQ hQa i j).toScheme ⟶ T)
+theorem overlap_ext (i j : I) {T : AlgebraicGeometry.Scheme.{u}} (h₁ h₂ : (overlap G' Q hQ hQa i j).toScheme ⟶ T)
     (h : quotientRestrict (piece G' Q hQ i) (overlap G' Q hQ hQa i j) ≫ h₁ =
       quotientRestrict (piece G' Q hQ i) (overlap G' Q hQ hQa i j) ≫ h₂) : h₁ = h₂ := by
   obtain ⟨_, _, _, _⟩ := piece_instances G' Q hQ hQa i
@@ -297,22 +299,22 @@ theorem range_transition_subset (i j : I) :
   obtain ⟨_, _, _, _⟩ := piece_instances G' Q hQ hQa i
   rintro _ ⟨v, rfl⟩
   obtain ⟨p, rfl⟩ := quotientRestrict_surjective (piece G' Q hQ i) (overlap G' Q hQ hQa i j) v
-  rw [← Scheme.Hom.comp_apply, quotientRestrict_transition, Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, quotientRestrict_transition, AlgebraicGeometry.Scheme.Hom.comp_apply]
   refine (mem_overlap_iff G' Q hQ hQa j i _).2 ?_
   change (pieceIncl G' Q hQ j) (overlapIncl G' Q hQ hQa i j p) ∈ Q i
-  rw [← Scheme.Hom.comp_apply, overlapIncl_ι, Scheme.Hom.comp_apply]
-  exact (Scheme.Opens.range_ι (Q i)).le ⟨(overlapPreimage G' Q hQ hQa i j).ι p, rfl⟩
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, overlapIncl_ι, AlgebraicGeometry.Scheme.Hom.comp_apply]
+  exact (AlgebraicGeometry.Scheme.Opens.range_ι (Q i)).le ⟨(overlapPreimage G' Q hQ hQa i j).ι p, rfl⟩
 
 /-- **The transition isomorphism `t_ij : V_ij ⟶ V_ji`.** -/
 def tmap (i j : I) : (overlap G' Q hQ hQa i j).toScheme ⟶ (overlap G' Q hQ hQa j i).toScheme :=
-  IsOpenImmersion.lift (overlap G' Q hQ hQa j i).ι (transition G' Q hQ hQa i j)
-    (by rw [Scheme.Opens.range_ι]; exact range_transition_subset G' Q hQ hQa i j)
+  AlgebraicGeometry.IsOpenImmersion.lift (overlap G' Q hQ hQa j i).ι (transition G' Q hQ hQa i j)
+    (by rw [AlgebraicGeometry.Scheme.Opens.range_ι]; exact range_transition_subset G' Q hQ hQa i j)
 
 /-- The transition `t_ij` followed by the inclusion of `V_ji` is the transition morphism
 `V_ij ⟶ N_j`. -/
 theorem tmap_ι (i j : I) :
     tmap G' Q hQ hQa i j ≫ (overlap G' Q hQ hQa j i).ι = transition G' Q hQ hQa i j :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 omit [IsFiniteLocallyFree G'.source.left] [IsFiniteLocallyFree G'.target.left] in
 /-- The restricted quotient map, followed by the inclusion of the overlap, is the inclusion of
@@ -320,7 +322,7 @@ the inverse image followed by the quotient map. -/
 theorem quotientRestrict_ι (i : I) (X : (pieceSpec G' Q hQ i).Opens) :
     quotientRestrict (piece G' Q hQ i) X ≫ X.ι =
       (quotientPreimage (piece G' Q hQ i) X).ι ≫ pieceQuot G' Q hQ i :=
-  Scheme.Hom.resLE_comp_ι _ _
+  AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _
 
 /-- **The point inclusion.** For opens `X ⊆ N_i` and `Y ⊆ N_j` such that every point of `W`
 lying in the inverse image of `X` lies in that of `Y`, the inclusion of the inverse image of `X`
@@ -330,7 +332,7 @@ def pointIncl (i j : I) (X : (pieceSpec G' Q hQ i).Opens) (Y : (pieceSpec G' Q h
       Set.range ((quotientPreimage (piece G' Q hQ j) Y).ι ≫ pieceIncl G' Q hQ j)) :
     (quotientPreimage (piece G' Q hQ i) X).toScheme ⟶
       (quotientPreimage (piece G' Q hQ j) Y).toScheme :=
-  IsOpenImmersion.lift ((quotientPreimage (piece G' Q hQ j) Y).ι ≫ pieceIncl G' Q hQ j)
+  AlgebraicGeometry.IsOpenImmersion.lift ((quotientPreimage (piece G' Q hQ j) Y).ι ≫ pieceIncl G' Q hQ j)
     ((quotientPreimage (piece G' Q hQ i) X).ι ≫ pieceIncl G' Q hQ i) h
 
 omit [IsFiniteLocallyFree G'.source.left] [IsFiniteLocallyFree G'.target.left] in
@@ -339,7 +341,7 @@ theorem pointIncl_fac (i j : I) (X : (pieceSpec G' Q hQ i).Opens)
     (Y : (pieceSpec G' Q hQ j).Opens) (h) :
     pointIncl G' Q hQ i j X Y h ≫ (quotientPreimage (piece G' Q hQ j) Y).ι ≫ pieceIncl G' Q hQ j =
       (quotientPreimage (piece G' Q hQ i) X).ι ≫ pieceIncl G' Q hQ i :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 include hQa in
 /-- **The transition morphism on an open inside the overlap.** For `X ⊆ V_ij`, the restricted
@@ -349,29 +351,29 @@ theorem quotientRestrict_homOfLE_transition (i j : I) (X : (pieceSpec G' Q hQ i)
     (hX : X ≤ overlap G' Q hQ hQa i j) :
     quotientRestrict (piece G' Q hQ i) X ≫ (pieceSpec G' Q hQ i).homOfLE hX ≫
         transition G' Q hQ hQa i j =
-      IsOpenImmersion.lift (pieceIncl G' Q hQ j)
+      AlgebraicGeometry.IsOpenImmersion.lift (pieceIncl G' Q hQ j)
           ((quotientPreimage (piece G' Q hQ i) X).ι ≫ pieceIncl G' Q hQ i) (by
             change _ ⊆ Set.range (Q j).ι
-            rw [Scheme.Opens.range_ι]
+            rw [AlgebraicGeometry.Scheme.Opens.range_ι]
             rintro _ ⟨p, rfl⟩
             have hp : (quotientPreimage (piece G' Q hQ i) X).ι p ∈ interOpen G' Q hQ i j := by
               rw [← quotientPreimage_overlap G' Q hQ hQa i j]
-              exact Scheme.Hom.preimage_mono _ hX
-                ((Scheme.Opens.range_ι _).le ⟨p, rfl⟩)
+              exact AlgebraicGeometry.Scheme.Hom.preimage_mono _ hX
+                ((AlgebraicGeometry.Scheme.Opens.range_ι _).le ⟨p, rfl⟩)
             exact hp) ≫
         pieceQuot G' Q hQ j := by
   let k : (quotientPreimage (piece G' Q hQ i) X).toScheme ⟶
       (overlapPreimage G' Q hQ hQa i j).toScheme :=
-    (piece G' Q hQ i).objects.left.homOfLE (Scheme.Hom.preimage_mono _ hX)
+    (piece G' Q hQ i).objects.left.homOfLE (AlgebraicGeometry.Scheme.Hom.preimage_mono _ hX)
   have hk : quotientRestrict (piece G' Q hQ i) X ≫ (pieceSpec G' Q hQ i).homOfLE hX =
       k ≫ quotientRestrict (piece G' Q hQ i) (overlap G' Q hQ hQa i j) := by
     refine (cancel_mono (overlap G' Q hQ hQa i j).ι).1 ?_
-    rw [Category.assoc, Scheme.homOfLE_ι, quotientRestrict_ι, Category.assoc, quotientRestrict_ι,
-      ← Category.assoc, Scheme.homOfLE_ι]
+    rw [Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, quotientRestrict_ι, Category.assoc, quotientRestrict_ι,
+      ← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
   rw [← Category.assoc, hk, Category.assoc, quotientRestrict_transition, ← Category.assoc]
   congr 1
   refine (cancel_mono (pieceIncl G' Q hQ j)).1 ?_
-  rw [Category.assoc, overlapIncl_ι, ← Category.assoc, Scheme.homOfLE_ι, IsOpenImmersion.lift_fac]
+  rw [Category.assoc, overlapIncl_ι, ← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, AlgebraicGeometry.IsOpenImmersion.lift_fac]
 
 include hQa in
 /-- The transition `t_ii` is the identity of `V_ii`. -/
@@ -402,10 +404,10 @@ theorem range_tripleOverlap_subset (i j k : I) :
         pieceIncl G' Q hQ j) := by
   rintro _ ⟨p, rfl⟩
   have hp := (mem_quotientPreimage_tripleOverlap G' Q hQ hQa i j k _).1
-    ((Scheme.Opens.range_ι _).le ⟨p, rfl⟩)
+    ((AlgebraicGeometry.Scheme.Opens.range_ι _).le ⟨p, rfl⟩)
   set w := pieceIncl G' Q hQ i ((quotientPreimage (piece G' Q hQ i)
     (tripleOverlap G' Q hQ hQa i j k)).ι p)
-  have hwi : w ∈ Q i := (Scheme.Opens.range_ι (Q i)).le ⟨_, rfl⟩
+  have hwi : w ∈ Q i := (AlgebraicGeometry.Scheme.Opens.range_ι (Q i)).le ⟨_, rfl⟩
   let z : (piece G' Q hQ j).objects.left := ⟨w, hp.1⟩
   have hz : z ∈ quotientPreimage (piece G' Q hQ j) (tripleOverlap G' Q hQ hQa j k i) :=
     (mem_quotientPreimage_tripleOverlap G' Q hQ hQa j k i z).2 ⟨hp.2, hwi⟩
@@ -420,24 +422,24 @@ theorem range_tprime_subset (i j k : I) :
   rintro _ ⟨v, rfl⟩
   obtain ⟨p, rfl⟩ := quotientRestrict_surjective (piece G' Q hQ i)
     (tripleOverlap G' Q hQ hQa i j k) v
-  rw [← Scheme.Hom.comp_apply, quotientRestrict_homOfLE_transition G' Q hQ hQa i j
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, quotientRestrict_homOfLE_transition G' Q hQ hQa i j
     (tripleOverlap G' Q hQ hQa i j k) inf_le_left]
   obtain ⟨⟨z, hz⟩, hzw⟩ := range_tripleOverlap_subset G' Q hQ hQa i j k ⟨p, rfl⟩
-  have hzp : z = IsOpenImmersion.lift (pieceIncl G' Q hQ j)
+  have hzp : z = AlgebraicGeometry.IsOpenImmersion.lift (pieceIncl G' Q hQ j)
       ((quotientPreimage (piece G' Q hQ i) (tripleOverlap G' Q hQ hQa i j k)).ι ≫
         pieceIncl G' Q hQ i) 
           (range_preimage_subset_range_pieceIncl G' Q hQ hQa i j _ inf_le_left) p := by
     apply (pieceIncl G' Q hQ j).isOpenEmbedding.injective
-    rwa [← Scheme.Hom.comp_apply, IsOpenImmersion.lift_fac]
-  rwa [Scheme.Hom.comp_apply, ← hzp]
+    rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.IsOpenImmersion.lift_fac]
+  rwa [AlgebraicGeometry.Scheme.Hom.comp_apply, ← hzp]
 
 /-- **The transition on triple overlaps** `t'_ijk : V_ij ∩ V_ik ⟶ V_jk ∩ V_ji`. -/
 def tprime (i j k : I) : (tripleOverlap G' Q hQ hQa i j k).toScheme ⟶
     (tripleOverlap G' Q hQ hQa j k i).toScheme :=
-  IsOpenImmersion.lift (tripleOverlap G' Q hQ hQa j k i).ι
+  AlgebraicGeometry.IsOpenImmersion.lift (tripleOverlap G' Q hQ hQa j k i).ι
     ((pieceSpec G' Q hQ i).homOfLE (inf_le_left : tripleOverlap G' Q hQ hQa i j k ≤ _) ≫
       transition G' Q hQ hQa i j)
-    (by rw [Scheme.Opens.range_ι]; exact range_tprime_subset G' Q hQ hQa i j k)
+    (by rw [AlgebraicGeometry.Scheme.Opens.range_ι]; exact range_tprime_subset G' Q hQ hQa i j k)
 
 /-- The triple transition `t'_ijk` followed by the inclusion of `V_jk ∩ V_ji` is the inclusion
 into `V_ij` followed by the transition morphism `V_ij ⟶ N_j`. -/
@@ -445,7 +447,7 @@ theorem tprime_ι (i j k : I) :
     tprime G' Q hQ hQa i j k ≫ (tripleOverlap G' Q hQ hQa j k i).ι =
       (pieceSpec G' Q hQ i).homOfLE (inf_le_left : tripleOverlap G' Q hQ hQa i j k ≤ _) ≫
         transition G' Q hQ hQa i j :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- The triple transition `t'_ijk` is the restriction of `t_ij` to the triple overlaps. -/
 theorem tprime_fac (i j k : I) :
@@ -454,7 +456,7 @@ theorem tprime_fac (i j k : I) :
       (pieceSpec G' Q hQ i).homOfLE (inf_le_left : tripleOverlap G' Q hQ hQa i j k ≤ _) ≫
         tmap G' Q hQ hQa i j := by
   refine (cancel_mono (overlap G' Q hQ hQa j i).ι).1 ?_
-  rw [Category.assoc, Scheme.homOfLE_ι, tprime_ι, Category.assoc, tmap_ι]
+  rw [Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, tprime_ι, Category.assoc, tmap_ι]
 
 include hQa in
 /-- **The triple transition on points.** The restricted quotient map of the triple overlap,
@@ -471,7 +473,7 @@ theorem quotientRestrict_tprime (i j k : I) :
     Category.assoc, quotientRestrict_ι, ← Category.assoc]
   congr 1
   refine (cancel_mono (pieceIncl G' Q hQ j)).1 ?_
-  rw [IsOpenImmersion.lift_fac, Category.assoc, pointIncl_fac]
+  rw [AlgebraicGeometry.IsOpenImmersion.lift_fac, Category.assoc, pointIncl_fac]
 
 include hQa in
 /-- **The cocycle condition.** -/
@@ -491,18 +493,18 @@ theorem tprime_cocycle (i j k : I) :
 section OverBase
 
 variable {G : GroupoidScheme S} (F : GroupoidScheme.Hom G' G)
-  [IsAffine G.objects.left] [IsAffine G.arrows.left]
+  [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
   [IsFiniteLocallyFree G.source.left] [IsFiniteLocallyFree G.target.left]
   (hsource : IsPullback F.mapArrows.left G'.source.left G.source.left F.mapObjects.left)
   (htarget : IsPullback F.mapArrows.left G'.target.left G.target.left F.mapObjects.left)
-  (hsrc : ∀ {T : Scheme.{u}} (r : T ⟶ G'.arrows.left),
+  (hsrc : ∀ {T : AlgebraicGeometry.Scheme.{u}} (r : T ⟶ G'.arrows.left),
     (r ≫ F.mapArrows.left) ≫ G.source.left = (r ≫ F.mapArrows.left) ≫ G.target.left →
       r ≫ G'.source.left = r ≫ G'.target.left)
-  [Etale F.mapObjects.left]
+  [AlgebraicGeometry.Etale F.mapObjects.left]
 
 /-- The structure morphism `N_i ⟶ M` of the `i`-th invariant spectrum. -/
-abbrev pieceProj (i : I) : pieceSpec G' Q hQ i ⟶ Spec (.of (invariantRing G)) :=
-  Spec.map (CommRingCat.ofHom (invariantRingMap (invariantOpenCompHom F (Q i) (hQ i))))
+abbrev pieceProj (i : I) : pieceSpec G' Q hQ i ⟶ AlgebraicGeometry.Spec (.of (invariantRing G)) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (invariantRingMap (invariantOpenCompHom F (Q i) (hQ i))))
 
 include hQa hsource htarget hsrc in
 /-- **Stacks 0DT9 for the `i`-th piece:** `Q i = N_i ×_M U`. -/
@@ -514,7 +516,7 @@ theorem isPullback_piece (i : I) :
 
 include hQa hsource htarget hsrc in
 /-- **Stacks 0DT9 for the `i`-th piece:** `N_i ⟶ M` is étale. -/
-theorem etale_pieceProj (i : I) : Etale (pieceProj G' Q hQ F i) := by
+theorem etale_pieceProj (i : I) : AlgebraicGeometry.Etale (pieceProj G' Q hQ F i) := by
   obtain ⟨_, _, _, _⟩ := piece_instances G' Q hQ hQa i
   exact etale_restrictHom_invariantSpectrum F hsource htarget hsrc (Q i) (hQ i)
 
@@ -544,7 +546,7 @@ theorem tmap_over (i j : I) :
     _ = _ := by rw [← Category.assoc, ← quotientRestrict_ι, Category.assoc]
 
 /-- **The gluing datum** of the invariant spectra `N_i` over `M`. -/
-def glueData : Scheme.GlueDataOverBase (Spec (.of (invariantRing G))) where
+def glueData : Scheme.GlueDataOverBase (AlgebraicGeometry.Spec (.of (invariantRing G))) where
   J := I
   obj := pieceSpec G' Q hQ
   proj := pieceProj G' Q hQ F
@@ -562,23 +564,23 @@ end OverBase
 section Quotient
 
 variable {G : GroupoidScheme S} (F : GroupoidScheme.Hom G' G)
-  [IsAffine G.objects.left] [IsAffine G.arrows.left]
+  [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
   [IsFiniteLocallyFree G.source.left] [IsFiniteLocallyFree G.target.left]
   (hsource : IsPullback F.mapArrows.left G'.source.left G.source.left F.mapObjects.left)
   (htarget : IsPullback F.mapArrows.left G'.target.left G.target.left F.mapObjects.left)
-  (hsrc : ∀ {T : Scheme.{u}} (r : T ⟶ G'.arrows.left),
+  (hsrc : ∀ {T : AlgebraicGeometry.Scheme.{u}} (r : T ⟶ G'.arrows.left),
     (r ≫ F.mapArrows.left) ≫ G.source.left = (r ≫ F.mapArrows.left) ≫ G.target.left →
       r ≫ G'.source.left = r ≫ G'.target.left)
-  [Etale F.mapObjects.left] (hcov : ∀ w, ∃ i, w ∈ Q i)
+  [AlgebraicGeometry.Etale F.mapObjects.left] (hcov : ∀ w, ∃ i, w ∈ Q i)
 
 /-- The open cover of the object scheme of `G'` by the invariant opens `Q i`. -/
 def pieceCover : G'.objects.left.OpenCover :=
-  Scheme.Cover.mkOfCovers I (fun i => (piece G' Q hQ i).objects.left) (pieceIncl G' Q hQ)
+  AlgebraicGeometry.Scheme.Cover.mkOfCovers I (fun i => (piece G' Q hQ i).objects.left) (pieceIncl G' Q hQ)
     (fun w => (hcov w).imp fun _ hi => ⟨⟨w, hi⟩, rfl⟩)
     (fun _ => inferInstance)
 
 /-- The glued scheme `Y`. -/
-abbrev glued : Scheme.{u} :=
+abbrev glued : AlgebraicGeometry.Scheme.{u} :=
   (glueData G' Q hQ hQa F hsource htarget hsrc).glued
 
 /-- The chart `N_i ⟶ Y`. -/
@@ -587,7 +589,7 @@ abbrev gluedι (i : I) : pieceSpec G' Q hQ i ⟶ glued G' Q hQ hQa F hsource hta
 
 /-- The chart `N_i ⟶ Y` is an open immersion. -/
 instance isOpenImmersion_gluedι (i : I) :
-    IsOpenImmersion (gluedι G' Q hQ hQa F hsource htarget hsrc i) :=
+    AlgebraicGeometry.IsOpenImmersion (gluedι G' Q hQ hQa F hsource htarget hsrc i) :=
   Scheme.GlueDataOverBase.isOpenImmersion_ι (glueData G' Q hQ hQa F hsource htarget hsrc) i
 
 /-- The inverse image in `N_i` of the `j`-th chart of `Y` is the overlap `V_ij`. -/
@@ -605,8 +607,8 @@ theorem range_pullbackFst_subset (i j : I) :
   change _ ∈ quotientPreimage (piece G' Q hQ i) (overlap G' Q hQ hQa i j)
   rw [quotientPreimage_overlap G' Q hQ hQa i j]
   change (pieceIncl G' Q hQ i) (pullback.fst (pieceIncl G' Q hQ i) (pieceIncl G' Q hQ j) z) ∈ Q j
-  rw [← Scheme.Hom.comp_apply, pullback.condition, Scheme.Hom.comp_apply]
-  exact (Scheme.Opens.range_ι (Q j)).le ⟨_, rfl⟩
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.condition, AlgebraicGeometry.Scheme.Hom.comp_apply]
+  exact (AlgebraicGeometry.Scheme.Opens.range_ι (Q j)).le ⟨_, rfl⟩
 
 include hQa in
 /-- The maps `Q i ⟶ N_i ⟶ Y` and `Q j ⟶ N_j ⟶ Y` agree on `Q i ∩ Q j`. -/
@@ -615,11 +617,11 @@ theorem glue_condition (i j : I) :
         gluedι G' Q hQ hQa F hsource htarget hsrc i =
       pullback.snd (pieceIncl G' Q hQ i) (pieceIncl G' Q hQ j) ≫ pieceQuot G' Q hQ j ≫
         gluedι G' Q hQ hQa F hsource htarget hsrc j := by
-  let ℓ := IsOpenImmersion.lift (overlapPreimage G' Q hQ hQa i j).ι
+  let ℓ := AlgebraicGeometry.IsOpenImmersion.lift (overlapPreimage G' Q hQ hQa i j).ι
     (pullback.fst (pieceIncl G' Q hQ i) (pieceIncl G' Q hQ j))
-    (by rw [Scheme.Opens.range_ι]; exact range_pullbackFst_subset G' Q hQ hQa i j)
+    (by rw [AlgebraicGeometry.Scheme.Opens.range_ι]; exact range_pullbackFst_subset G' Q hQ hQa i j)
   have hℓ : ℓ ≫ (overlapPreimage G' Q hQ hQa i j).ι =
-      pullback.fst (pieceIncl G' Q hQ i) (pieceIncl G' Q hQ j) := IsOpenImmersion.lift_fac _ _ _
+      pullback.fst (pieceIncl G' Q hQ i) (pieceIncl G' Q hQ j) := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   have hℓ' : ℓ ≫ overlapIncl G' Q hQ hQa i j =
       pullback.snd (pieceIncl G' Q hQ i) (pieceIncl G' Q hQ j) := by
     refine (cancel_mono (pieceIncl G' Q hQ j)).1 ?_
@@ -641,13 +643,13 @@ def gluedQuot : G'.objects.left ⟶ glued G' Q hQ hQa F hsource htarget hsrc :=
 theorem pieceIncl_gluedQuot (i : I) :
     pieceIncl G' Q hQ i ≫ gluedQuot G' Q hQ hQa F hsource htarget hsrc hcov =
       pieceQuot G' Q hQ i ≫ gluedι G' Q hQ hQa F hsource htarget hsrc i :=
-  Scheme.Cover.ι_glueMorphisms (pieceCover G' Q hQ hcov) _ _ i
+  AlgebraicGeometry.Scheme.Cover.ι_glueMorphisms (pieceCover G' Q hQ hcov) _ _ i
 
 /-- Pointwise form of `pieceIncl_gluedQuot`. -/
 theorem gluedQuot_pieceIncl_apply (i : I) (w : (piece G' Q hQ i).objects.left) :
     gluedQuot G' Q hQ hQa F hsource htarget hsrc hcov (pieceIncl G' Q hQ i w) =
       gluedι G' Q hQ hQa F hsource htarget hsrc i (pieceQuot G' Q hQ i w) := by
-  rw [← Scheme.Hom.comp_apply, pieceIncl_gluedQuot, Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pieceIncl_gluedQuot, AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 include hQa in
 /-- **The inverse image of the `i`-th chart of `Y` is `Q i`.** -/
@@ -678,7 +680,7 @@ theorem isPullback_pieceIncl_gluedQuot (i : I) :
   have h := isPullback_opens_ι_of_eq_preimage (gluedQuot G' Q hQ hQa F hsource htarget hsrc hcov)
     ι.opensRange (Q i) (preimage_opensRange_gluedι G' Q hQ hQa F hsource htarget hsrc hcov i).symm
     (g ≫ ι.isoOpensRange.hom) (by
-      rw [Category.assoc, Scheme.Hom.isoOpensRange_hom_ι, ← e]
+      rw [Category.assoc, AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι, ← e]
       exact (pieceIncl_gluedQuot G' Q hQ hQa F hsource htarget hsrc hcov i).symm)
   rw [e]
   exact IsPullback.of_iso h (Iso.refl _) (Iso.refl _) ι.isoOpensRange.symm (Iso.refl _)
@@ -697,9 +699,9 @@ include hQa in
 omit [IsFiniteLocallyFree G'.source.left] [IsFiniteLocallyFree G'.target.left] in
 /-- The invariant spectra are no larger than the object scheme: `N_i` is no larger than the affine
 open `Q i`. -/
-theorem size_pieceSpec_le (i : I) : (pieceSpec G' Q hQ i).size ≤ G'.objects.left.size := by
+theorem size_pieceSpec_le (i : I) : (AlgebraicGeometry.Scheme.size (pieceSpec G' Q hQ i)) ≤ (AlgebraicGeometry.Scheme.size G'.objects.left) := by
   have := piece_isAffine_objects G' Q hQ hQa i
-  have : IsOpenImmersion (pieceIncl G' Q hQ i) := inferInstanceAs (IsOpenImmersion (Q i).ι)
+  have : AlgebraicGeometry.IsOpenImmersion (pieceIncl G' Q hQ i) := inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (Q i).ι)
   refine le_trans ?_ (Scheme.size_le_of_isOpenImmersion (pieceIncl G' Q hQ i))
   rw [Scheme.size_Spec, Scheme.size_of_isAffine (piece G' Q hQ i).objects.left]
   exact max_le_max le_rfl (Cardinal.mk_le_of_injective Subtype.val_injective)
@@ -709,7 +711,7 @@ include hQa in
 theorem source_comp_gluedQuot :
     G'.source.left ≫ gluedQuot G' Q hQ hQa F hsource htarget hsrc hcov =
       G'.target.left ≫ gluedQuot G' Q hQ hQa F hsource htarget hsrc hcov := by
-  refine Scheme.Cover.hom_ext ((pieceCover G' Q hQ hcov).pullback₁ G'.source.left) _ _
+  refine AlgebraicGeometry.Scheme.Cover.hom_ext ((pieceCover G' Q hQ hcov).pullback₁ G'.source.left) _ _
     fun (i : I) => ?_
   obtain ⟨_, _, _, _⟩ := piece_instances G' Q hQ hQa i
   have hP := isPullback_restrictInvariantOpenHom_source G' (Q i) (hQ i)
@@ -729,7 +731,7 @@ the quotient map `U ⟶ M = Spec (invariantRing G)`. -/
 theorem isPullback_gluedQuot :
     IsPullback (gluedQuot G' Q hQ hQa F hsource htarget hsrc hcov) F.mapObjects.left
       (glueData G' Q hQ hQa F hsource htarget hsrc).toBase (objectsToInvariantSpectrum G) := by
-  refine Scheme.isPullback_of_openCover _ _ _ _
+  refine AlgebraicGeometry.Scheme.isPullback_of_openCover _ _ _ _
     (glueData G' Q hQ hQa F hsource htarget hsrc).toGlueData.openCover fun (i : I) => ?_
   have hp := isPullback_pieceIncl_gluedQuot G' Q hQ hQa F hsource htarget hsrc hcov i
   have hpiece := (isPullback_piece G' Q hQ hQa F hsource htarget hsrc i).flip
@@ -751,10 +753,10 @@ theorem isPullback_gluedQuot :
 
 include hQa in
 /-- **The glued scheme is étale over `M`**: on each chart it is the étale `N_i ⟶ M`. -/
-theorem etale_toBase : Etale (glueData G' Q hQ hQa F hsource htarget hsrc).toBase := by
-  refine IsZariskiLocalAtSource.of_openCover
+theorem etale_toBase : AlgebraicGeometry.Etale (glueData G' Q hQ hQa F hsource htarget hsrc).toBase := by
+  refine AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover
     (glueData G' Q hQ hQa F hsource htarget hsrc).toGlueData.openCover fun (i : I) => ?_
-  change Etale (gluedι G' Q hQ hQa F hsource htarget hsrc i ≫
+  change AlgebraicGeometry.Etale (gluedι G' Q hQ hQa F hsource htarget hsrc i ≫
     (glueData G' Q hQ hQa F hsource htarget hsrc).toBase)
   rw [gluedι_toBase]
   exact etale_pieceProj G' Q hQ hQa F hsource htarget hsrc i
@@ -764,24 +766,24 @@ include hQa in
 the integral surjection `U ⟶ M` (**Stacks 03BJ**, **03BL**). -/
 @[sga "1 V 1.1" "more general"]
 theorem surjective_universallyClosed_gluedQuot :
-    Surjective (gluedQuot G' Q hQ hQa F hsource htarget hsrc hcov) ∧
-      UniversallyClosed (gluedQuot G' Q hQ hQa F hsource htarget hsrc hcov) := by
+    AlgebraicGeometry.Surjective (gluedQuot G' Q hQ hQa F hsource htarget hsrc hcov) ∧
+      AlgebraicGeometry.UniversallyClosed (gluedQuot G' Q hQ hQa F hsource htarget hsrc hcov) := by
   have hpb := (isPullback_gluedQuot G' Q hQ hQa F hsource htarget hsrc hcov).flip
-  have : IsIntegralHom (objectsToInvariantSpectrum G) := isIntegralHom_objectsToInvariantSpectrum G
-  have : Surjective (objectsToInvariantSpectrum G) :=
-    (surjective_iff _).2 (surjective_objectsToInvariantSpectrum G)
-  exact ⟨MorphismProperty.of_isPullback (P := @Surjective) hpb inferInstance,
-    MorphismProperty.of_isPullback (P := @UniversallyClosed) hpb inferInstance⟩
+  have : AlgebraicGeometry.IsIntegralHom (objectsToInvariantSpectrum G) := isIntegralHom_objectsToInvariantSpectrum G
+  have : AlgebraicGeometry.Surjective (objectsToInvariantSpectrum G) :=
+    (AlgebraicGeometry.surjective_iff _).2 (surjective_objectsToInvariantSpectrum G)
+  exact ⟨MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Surjective) hpb inferInstance,
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.UniversallyClosed) hpb inferInstance⟩
 
 include hQa hcov in
 /-- **The glued scheme is separated over `M`** as soon as `W ⟶ U` is (**Stacks 09MQ**): `W ⟶ M`
 is separated and `W ⟶ Y` is a universally closed surjection over `M`. -/
-theorem isSeparated_toBase [IsSeparated F.mapObjects.left] :
-    IsSeparated (glueData G' Q hQ hQa F hsource htarget hsrc).toBase := by
+theorem isSeparated_toBase [AlgebraicGeometry.IsSeparated F.mapObjects.left] :
+    AlgebraicGeometry.IsSeparated (glueData G' Q hQ hQa F hsource htarget hsrc).toBase := by
   obtain ⟨h1, h2⟩ := surjective_universallyClosed_gluedQuot G' Q hQ hQa F hsource htarget hsrc hcov
   have hw := (isPullback_gluedQuot G' Q hQ hQa F hsource htarget hsrc hcov).w
-  have : IsIntegralHom (objectsToInvariantSpectrum G) := isIntegralHom_objectsToInvariantSpectrum G
-  have : IsSeparated (gluedQuot G' Q hQ hQa F hsource htarget hsrc hcov ≫
+  have : AlgebraicGeometry.IsIntegralHom (objectsToInvariantSpectrum G) := isIntegralHom_objectsToInvariantSpectrum G
+  have : AlgebraicGeometry.IsSeparated (gluedQuot G' Q hQ hQa F hsource htarget hsrc hcov ≫
       (glueData G' Q hQ hQa F hsource htarget hsrc).toBase) := by
     rw [hw]; infer_instance
   exact @isSeparated_of_surjective_universallyClosed _
@@ -797,3 +799,4 @@ end InvariantCoverGlue
 end AlgebraicGeometry.GroupoidScheme
 
 end
+end Stacks

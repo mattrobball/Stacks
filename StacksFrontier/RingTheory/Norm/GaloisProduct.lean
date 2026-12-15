@@ -38,11 +38,13 @@ the product over `σ ∈ Sₙ` of the action of `σ`.
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct nonZeroDivisors
 
 universe u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 variable {R A : Type u} [CommRing R] [CommRing A] [Algebra R A] [IsDomain A] [FaithfulSMul R A]
   [Module.Finite R A] [Module.Projective R A]
@@ -88,13 +90,13 @@ theorem algebraMap_projectiveNorm_eq_prod {G : Type*} [Group G] [Fintype G]
     rw [← Nat.card_eq_fintype_card (α := Gal(L/K)), hgal, hfr]
   -- the norm, computed in `L`
   apply IsFractionRing.injective A L
-  have hnorm : algebraMap R K (projectiveNorm R a) = norm K (algebraMap A L a) := by
+  have hnorm : algebraMap R K (projectiveNorm R a) = Algebra.norm K (algebraMap A L a) := by
     rw [← projectiveNorm_baseChange, ← projectiveNorm_algEquiv K e,
       projectiveNorm_eq_norm_of_free]
     congr 1
     rw [Algebra.IsPushout.equiv_tmul, map_one, one_mul]
   rw [← IsScalarTower.algebraMap_apply, IsScalarTower.algebraMap_apply R K L, hnorm,
-    norm_eq_prod_automorphisms, map_prod]
+    Algebra.norm_eq_prod_automorphisms, map_prod]
   exact (Fintype.prod_bijective ρ' hbij _ _ fun g ↦
     (IsFractionRing.fieldEquivOfAlgEquiv_algebraMap K L L (ρ g) a).symm).symm
 
@@ -119,3 +121,4 @@ theorem algebraMap_projectiveNorm_eq_prod_of_algHom {G : Type*} [Group G] [Finty
     (fun σ τ h ↦ hφ (AlgHom.ext fun x ↦ congrArg (fun e : A ≃ₐ[R] A ↦ e x) h)) hrank a
 
 end Algebra
+end Stacks

@@ -63,11 +63,13 @@ coverings are represented by indexed families whose supremum is the open being c
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
 
 universe u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- Two commutative algebras over `R` are Tor independent if their Tor modules
 in every positive degree vanish. -/
@@ -620,7 +622,7 @@ theorem torIndependent_of_flat_right {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y �
 
 /-- **Tor independence of algebras is symmetric**, by the balancing of Tor
 ([Stacks, Tag 00M3]). -/
-theorem _root_.Algebra.TorIndependent.symm {R A B : Type u} [CommRing R] [CommRing A]
+theorem _root_.Stacks.Algebra.TorIndependent.symm {R A B : Type u} [CommRing R] [CommRing A]
     [CommRing B] [Algebra R A] [Algebra R B] (hAB : Algebra.TorIndependent R A B) :
     Algebra.TorIndependent R B A := torIndependent_symm_aux hAB
 
@@ -637,3 +639,4 @@ theorem TorIndependent.symm {S X Y : Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S}
   exact (H2 U hU V hV W hW hUW hVW).symm
 
 end AlgebraicGeometry
+end Stacks

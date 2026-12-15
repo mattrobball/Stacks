@@ -113,13 +113,15 @@ carries the `03M3` attribute.
 * [Stacks Project, Tag 03M3](https://stacks.math.columbia.edu/tag/03M3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Conjugation by two isomorphisms is injective on morphisms.**  Stated with the two
 isomorphisms and nothing else, so that its instantiation at a comparison of functors of modules
@@ -129,7 +131,7 @@ theorem eq_of_isoConj_eq {C : Type*} [Category C] {A A' D D' : C} (e : A ≅ A')
   have h2 := congrArg (fun z : A' ⟶ D' => e.hom ≫ z ≫ f.inv) h
   simpa only [Category.assoc, Iso.hom_inv_id, Category.comp_id, Iso.hom_inv_id_assoc] using h2
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-! ### The slice reading of a morphism of chart restrictions -/
 
@@ -269,3 +271,4 @@ theorem existsUnique_hom_of_isPullback (W : SmallEtale B S hS X.obj)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -84,9 +84,10 @@ is a 1-morphism over `𝒞`.
 * [Stacks Project, Tag 04YR](https://stacks.math.columbia.edu/tag/04YR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -314,3 +315,4 @@ theorem isEquivalence_coverComparison (hh : h ⋙ p𝒴 = p𝒳) (hs : s ⋙ p�
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

@@ -35,9 +35,10 @@ hypothesis is Mathlib's `AlgebraicGeometry.IsDominant` typeclass.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 open CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -127,3 +128,4 @@ public lemma faithful_finiteEtaleBaseChange_of_isDominant
   faithful_pullback_finiteEtaleProperty f
 
 end AlgebraicGeometry
+end Stacks

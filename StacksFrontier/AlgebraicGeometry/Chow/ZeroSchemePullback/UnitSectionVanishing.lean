@@ -51,57 +51,60 @@ the identification. This is the device
 * [Stacks Project, Lemma 35.13.2 (Tag 0EUA)](https://stacks.math.columbia.edu/tag/0EUA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The zero morphism out of the structure sheaf kills the unit section. -/
-theorem unitHom_zero_app_top {Z : Scheme.{u}} {M : Z.Modules} :
-    Scheme.Modules.Hom.app (0 : Z.unitModule ⟶ M) ⊤ (1 : Γ(Z, ⊤)) = 0 := by
-  rw [Scheme.Modules.Hom.zero_app]
+theorem unitHom_zero_app_top {Z : AlgebraicGeometry.Scheme.{u}} {M : Z.Modules} :
+    AlgebraicGeometry.Scheme.Modules.Hom.app (0 : (AlgebraicGeometry.Scheme.unitModule Z) ⟶ M) ⊤ (1 : Γ(Z, ⊤)) = 0 := by
+  rw [AlgebraicGeometry.Scheme.Modules.Hom.zero_app]
   rfl
 
 /-- **A morphism out of the structure sheaf vanishes exactly when its value at the unit section
 over the whole space does.** -/
-theorem unitHom_eq_zero_iff_app_top {Z : Scheme.{u}} {M : Z.Modules} (a : Z.unitModule ⟶ M) :
-    a = 0 ↔ Scheme.Modules.Hom.app a ⊤ (1 : Γ(Z, ⊤)) = 0 := by
+theorem unitHom_eq_zero_iff_app_top {Z : AlgebraicGeometry.Scheme.{u}} {M : Z.Modules} (a : (AlgebraicGeometry.Scheme.unitModule Z) ⟶ M) :
+    a = 0 ↔ AlgebraicGeometry.Scheme.Modules.Hom.app a ⊤ (1 : Γ(Z, ⊤)) = 0 := by
   refine ⟨fun h => ?_, fun h => ?_⟩
-  · exact (congrArg (fun b : Z.unitModule ⟶ M =>
-      Scheme.Modules.Hom.app b ⊤ (1 : Γ(Z, ⊤))) h).trans (unitHom_zero_app_top (M := M))
+  · exact (congrArg (fun b : (AlgebraicGeometry.Scheme.unitModule Z) ⟶ M =>
+      AlgebraicGeometry.Scheme.Modules.Hom.app b ⊤ (1 : Γ(Z, ⊤))) h).trans (unitHom_zero_app_top (M := M))
   · exact (SheafOfModules.unitHomEquiv M).injective
       (Scheme.Modules.sections_ext_of_eval_top (h.trans (unitHom_zero_app_top (M := M)).symm))
 
 /-- **The pullback of the global section attached to a morphism out of the structure sheaf
 vanishes exactly when that morphism pulls back to zero.** -/
-theorem pullbackGlobalSections_app_top_one_eq_zero_iff {Z Y : Scheme.{u}} (k : Y ⟶ Z)
-    (M : Z.Modules) (σ : Z.unitModule ⟶ M) :
-    pullbackGlobalSections k M (Scheme.Modules.Hom.app σ ⊤ (1 : Γ(Z, ⊤))) = 0 ↔
-      (Scheme.Modules.pullback k).map σ = 0 := by
-  have hunit : pullbackGlobalSections k M (Scheme.Modules.Hom.app σ ⊤ (1 : Γ(Z, ⊤))) =
-      Scheme.Modules.Hom.app
-        (σ ≫ (Scheme.Modules.pullbackPushforwardAdjunction k).unit.app M) ⊤
+theorem pullbackGlobalSections_app_top_one_eq_zero_iff {Z Y : AlgebraicGeometry.Scheme.{u}} (k : Y ⟶ Z)
+    (M : Z.Modules) (σ : (AlgebraicGeometry.Scheme.unitModule Z) ⟶ M) :
+    pullbackGlobalSections k M (AlgebraicGeometry.Scheme.Modules.Hom.app σ ⊤ (1 : Γ(Z, ⊤))) = 0 ↔
+      (AlgebraicGeometry.Scheme.Modules.pullback k).map σ = 0 := by
+  have hunit : pullbackGlobalSections k M (AlgebraicGeometry.Scheme.Modules.Hom.app σ ⊤ (1 : Γ(Z, ⊤))) =
+      AlgebraicGeometry.Scheme.Modules.Hom.app
+        (σ ≫ (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction k).unit.app M) ⊤
         (1 : Γ(Z, ⊤)) := by
-    refine Eq.trans (congrArg (fun φ : Γ(M, ⊤) ⟶ Γ((Scheme.Modules.pullback k).obj M, ⊤) =>
-      φ (Scheme.Modules.Hom.app σ ⊤ (1 : Γ(Z, ⊤)))) (pullbackGlobalSections_eq_unit k M)) ?_
+    refine Eq.trans (congrArg (fun φ : Γ(M, ⊤) ⟶ Γ((AlgebraicGeometry.Scheme.Modules.pullback k).obj M, ⊤) =>
+      φ (AlgebraicGeometry.Scheme.Modules.Hom.app σ ⊤ (1 : Γ(Z, ⊤)))) (pullbackGlobalSections_eq_unit k M)) ?_
     rfl
-  have hnat : σ ≫ (Scheme.Modules.pullbackPushforwardAdjunction k).unit.app M =
-      (Scheme.Modules.pullbackPushforwardAdjunction k).homEquiv Z.unitModule
-        ((Scheme.Modules.pullback k).obj M)
-        ((Scheme.Modules.pullback k).map σ) := by
+  have hnat : σ ≫ (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction k).unit.app M =
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction k).homEquiv (AlgebraicGeometry.Scheme.unitModule Z)
+        ((AlgebraicGeometry.Scheme.Modules.pullback k).obj M)
+        ((AlgebraicGeometry.Scheme.Modules.pullback k).map σ) := by
     simp [Adjunction.homEquiv_unit]
   refine Iff.trans (iff_of_eq (congrArg (fun z => z = 0) hunit)) ?_
   refine Iff.trans (unitHom_eq_zero_iff_app_top _).symm ?_
   refine Iff.trans (iff_of_eq (congrArg (fun z => z = 0) hnat)) ?_
   refine ⟨fun h => ?_, fun h => ?_⟩
-  · exact ((Scheme.Modules.pullbackPushforwardAdjunction k).homEquiv _ _).injective
-      (h.trans ((Scheme.Modules.pullbackPushforwardAdjunction k).homAddEquiv_zero _ _).symm)
-  · exact (congrArg ((Scheme.Modules.pullbackPushforwardAdjunction k).homEquiv _ _) h).trans
-      ((Scheme.Modules.pullbackPushforwardAdjunction k).homAddEquiv_zero _ _)
+  · exact ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction k).homEquiv _ _).injective
+      (h.trans ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction k).homAddEquiv_zero _ _).symm)
+  · exact (congrArg ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction k).homEquiv _ _) h).trans
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction k).homAddEquiv_zero _ _)
 
 end AlgebraicGeometry
 
 end
+end Stacks

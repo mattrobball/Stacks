@@ -65,9 +65,10 @@ which is the bottom topology, so its sheaves are the presheaves by
 * [Stacks Project, Tag 0H0A](https://stacks.math.columbia.edu/tag/0H0A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 section
 open CategoryTheory.Limits
@@ -85,16 +86,17 @@ instance sheafOfTypes_hasColimitsOfSize_join {C : Type u₀} [Category.{v₀} C]
 end
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
 
 /-- The objects of a category over the big fppf category of `S` whose underlying schemes are
 affine. -/
 abbrev IsAffineObject : ObjectProperty 𝒳 :=
-  fun x ↦ IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj x)
+  fun x ↦ AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj x)
 
 /-- **Stacks 0H0A.** The affine subcategory of a category over the big fppf category of `S`:
 the full subcategory of the objects lying over an affine scheme. -/
@@ -114,7 +116,7 @@ def toAffine : AffineCategory B S hS p ⥤ BigAffineFppf B S hS :=
 /-- **Stacks 0H0A.** Every arrow between affine objects of a category fibred in groupoids is
 strongly cartesian for the restricted structure functor. -/
 @[stacks 0H0A "arrows are strongly cartesian"]
-theorem isStronglyCartesian_toAffine (hp : p.IsFiberedInGroupoids)
+theorem isStronglyCartesian_toAffine (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {x y : AffineCategory B S hS p} (φ : y ⟶ x) :
     (toAffine B S hS p).IsStronglyCartesian ((toAffine B S hS p).map φ) φ := by
   let q := toAffine B S hS p
@@ -141,7 +143,7 @@ are the values of this at the five big affine topologies. -/
 @[stacks 0H0A "the associated affine topology"]
 abbrev associatedAffineTopology (τ : GrothendieckTopology (BigAffineFppf B S hS)) :
     GrothendieckTopology (AffineCategory B S hS p) :=
-  (AffineCategory.toAffine B S hS p).inheritedTopology τ
+  (CategoryTheory.Functor.inheritedTopology (AffineCategory.toAffine B S hS p) τ)
 
 /-- **Stacks 0H0A.** A family in the affine subcategory of a category fibred in groupoids whose
 image in the affine schemes over `S` generates a covering sieve generates a covering sieve for
@@ -150,7 +152,7 @@ the associated affine topology.
 This is the description of the coverings of `𝒳_{affine, τ}` in the paragraph following the
 source's definition. -/
 @[stacks 0H0A "the covering families"]
-theorem generate_mem_associatedAffineTopology (hp : p.IsFiberedInGroupoids)
+theorem generate_mem_associatedAffineTopology (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (τ : GrothendieckTopology (BigAffineFppf B S hS))
     (E : Covering.{v, w, u + 1} (AffineCategory B S hS p))
     (hE : Sieve.generate (E.2.map (AffineCategory.toAffine B S hS p)).presieve₀ ∈
@@ -177,3 +179,4 @@ def sheafAssociatedAffineChaoticEquivalence (A : Type*) [Category A] :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

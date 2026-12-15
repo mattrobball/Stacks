@@ -123,7 +123,7 @@ modules over the stalk of `O` is itself K-flat.
 This is `Stacks.Sheaves.KFlatStalkCriterion.kFlat_of_stalks` with its
 `Stacks.Sheaves.KFlatStalkCriterion.StalkTensorData` argument supplied by `stalkTensorData`. -/
 @[stacks 0DEN "part (2)"]
-theorem kFlat_of_stalks (hJ : J.HasConservativeFamily.{u})
+theorem kFlat_of_stalks (hJ : (CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u} J))
     (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O)) ℤ)
     (hK : ∀ Ψ : J.Point.{u},
       CochainComplex.KFlat.{u, u} (Stacks.Sheaves.KFlatStalkCriterion.stalkComplex O Ψ K)) :

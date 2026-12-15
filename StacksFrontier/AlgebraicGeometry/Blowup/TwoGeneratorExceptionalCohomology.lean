@@ -41,8 +41,8 @@ hypothesis on `A`, `f₁` or `f₂`. -/
 public theorem isZero_cohomology_one_exceptional_of_generatingSections
     (F : (AlgebraicGeometry.Proj (exceptionalGrading A f₁ f₂)).Modules) [F.IsQuasicoherent]
     (σ : SheafOfModules.GeneratingSections F) :
-    IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections
-      (AlgebraicGeometry.Proj (exceptionalGrading A f₁ f₂))).rightDerivedPlus 1).obj F) :=
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections
+      (AlgebraicGeometry.Proj (exceptionalGrading A f₁ f₂))) 1)).obj F) :=
   Stacks.ProjectiveSpace.Cohomology.isZero_cohomology_one_of_generatingSections_line
     (centerRing A f₁ f₂) F σ
 

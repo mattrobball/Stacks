@@ -51,6 +51,7 @@ Kolmogorov hypothesis added the implication is
 * [Stacks Project, Tag 0ACA](https://stacks.math.columbia.edu/tag/0ACA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Order Set TopologicalSpace
@@ -108,7 +109,7 @@ subset, namely itself. -/
 theorem topologicalKrullDim_eq_zero_of_indiscreteTopology [IndiscreteTopology X] [Nonempty X] :
     topologicalKrullDim X = (0 : WithBot ℕ∞) := by
   have : Subsingleton (IrreducibleCloseds X) :=
-    IrreducibleCloseds.subsingleton_of_indiscreteTopology
+    Stacks.TopologicalSpace.IrreducibleCloseds.subsingleton_of_indiscreteTopology
   have : Nonempty (IrreducibleCloseds X) := ⟨closureSingleton (Classical.arbitrary X)⟩
   exact krullDim_eq_zero
 
@@ -160,3 +161,4 @@ theorem topologicalKrullDim_eq_zero_and_not_discreteTopology_of_indiscreteTopolo
   ⟨topologicalKrullDim_eq_zero_of_indiscreteTopology, not_discreteTopology_of_indiscreteTopology⟩
 
 end
+end Stacks

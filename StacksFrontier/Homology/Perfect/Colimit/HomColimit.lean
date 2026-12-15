@@ -70,9 +70,10 @@ coherence properties of derived extension of scalars, so none are recorded here.
 * [Stacks Project, Tag 0BC7](https://stacks.math.columbia.edu/tag/0BC7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
 
 open scoped TensorProduct
 
@@ -308,7 +309,7 @@ private noncomputable def mapHomotopyCategoryAdj
       (HomotopyCategory.quotient A (ComplexShape.up ℤ))
       (G.mapHomotopyCategory (ComplexShape.up ℤ)) :=
     CatCommSq.mk (G.mapHomotopyCategoryFactors (ComplexShape.up ℤ)).symm
-  Adjunction.localization (adj.mapHomologicalComplex (ComplexShape.up ℤ))
+  Adjunction.localization ((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ)))
     (HomotopyCategory.quotient A (ComplexShape.up ℤ))
     (HomologicalComplex.homotopyEquivalences A (ComplexShape.up ℤ))
     (HomotopyCategory.quotient B (ComplexShape.up ℤ))
@@ -327,7 +328,7 @@ private lemma homotopyAdj_symm_map
       ((HomotopyCategory.quotient _ _).obj L)).symm
       ((HomotopyCategory.quotient _ _).map f) =
     (HomotopyCategory.quotient _ _).map
-      (((adj.mapHomologicalComplex (.up ℤ)).homEquiv P L).symm f) := by
+      ((((CategoryTheory.Adjunction.mapHomologicalComplex adj (.up ℤ))).homEquiv P L).symm f) := by
   rw [Adjunction.homEquiv_symm_apply]
   dsimp only [mapHomotopyCategoryAdj]
   rw [Adjunction.localization_counit_app]
@@ -365,8 +366,8 @@ private def scalarAdjoint {A : CommRingCat.{uR}}
     (x : P ⟶ (scalarExtensionDiagram L).obj B) :
     ((ModuleCat.extendScalars B.hom.hom).mapHomologicalComplex (.up ℤ)).obj P ⟶
       ((ModuleCat.extendScalars B.hom.hom).mapHomologicalComplex (.up ℤ)).obj L :=
-  (((ModuleCat.extendRestrictScalarsAdj B.hom.hom).mapHomologicalComplex
-    (.up ℤ)).homEquiv _ _).symm
+  (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj B.hom.hom)
+    (.up ℤ))).homEquiv _ _).symm
       (x ≫ (scalarExtensionRestrictionIso L B).hom)
 
 /-- The Hom equivalence sends a chain map to its scalar adjoint. -/
@@ -495,7 +496,7 @@ private lemma projectiveQHomEquiv_map {A : Type uR} [CommRing A]
 private def derivedScalarHomEquiv {A : CommRingCat.{uR}} (E : DerivedExtendScalars.{uR})
     (hE : ComputesKFlat E)
     (P L : CochainComplex (ModuleCat.{uR} A) ℤ) (b : ℤ)
-    [P.IsStrictlyLE b] [∀ q, Module.Projective A (P.X q)] (hL : L.KFlat)
+    [P.IsStrictlyLE b] [∀ q, Module.Projective A (P.X q)] (hL : (Stacks.CochainComplex.KFlat L))
     (B : Under A) :
     ((HomotopyCategory.quotient _ _).obj P ⟶
       (HomotopyCategory.quotient _ _).obj ((scalarExtensionDiagram L).obj B)) ≃
@@ -522,7 +523,7 @@ private def derivedScalarHomEquiv {A : CommRingCat.{uR}} (E : DerivedExtendScala
 private lemma derivedScalarHomEquiv_map {A : CommRingCat.{uR}} (E : DerivedExtendScalars.{uR})
     (hE : ComputesKFlat E)
     (P L : CochainComplex (ModuleCat.{uR} A) ℤ) (b : ℤ)
-    [P.IsStrictlyLE b] [∀ q, Module.Projective A (P.X q)] (hL : L.KFlat)
+    [P.IsStrictlyLE b] [∀ q, Module.Projective A (P.X q)] (hL : (Stacks.CochainComplex.KFlat L))
     (B : Under A) (x : P ⟶ (scalarExtensionDiagram L).obj B) :
     derivedScalarHomEquiv E hE P L b hL B ((HomotopyCategory.quotient _ _).map x) ≫
       (E B.hom.hom).comparison.app L =
@@ -543,7 +544,7 @@ canonical comparison. -/
 private lemma derivedScalarHomEquiv_naturality_of_comparison {A : CommRingCat.{uR}}
     (E : DerivedExtendScalars.{uR}) (hE : ComputesKFlat E)
     (P L : CochainComplex (ModuleCat.{uR} A) ℤ) (b : ℤ)
-    [P.IsStrictlyLE b] [∀ q, Module.Projective A (P.X q)] (hL : L.KFlat)
+    [P.IsStrictlyLE b] [∀ q, Module.Projective A (P.X q)] (hL : (Stacks.CochainComplex.KFlat L))
     {B C : Under A} (w : B ⟶ C)
     (τ : (E B.hom.hom).functor ⋙
       (E w.right.hom).functor ≅
@@ -641,7 +642,7 @@ private lemma homCongr_conjugate_naturality
 private def derivedScalarHomEquivOfIso {A : CommRingCat.{uR}} (E : DerivedExtendScalars.{uR})
     (hE : ComputesKFlat E)
     (P L : CochainComplex (ModuleCat.{uR} A) ℤ) (b : ℤ)
-    [P.IsStrictlyLE b] [∀ q, Module.Projective A (P.X q)] (hL : L.KFlat)
+    [P.IsStrictlyLE b] [∀ q, Module.Projective A (P.X q)] (hL : (Stacks.CochainComplex.KFlat L))
     {K N : DerivedCategory (ModuleCat.{uR} A)}
     (eP : DerivedCategory.Q.obj P ≅ K) (eL : DerivedCategory.Q.obj L ≅ N)
     (B : Under A) :
@@ -657,7 +658,7 @@ private def derivedScalarHomEquivOfIso {A : CommRingCat.{uR}} (E : DerivedExtend
 private lemma derivedScalarHomEquivOfIso_naturality {A : CommRingCat.{uR}}
     (E : DerivedExtendScalars.{uR}) (hE : ComputesKFlat E)
     (P L : CochainComplex (ModuleCat.{uR} A) ℤ) (b : ℤ)
-    [P.IsStrictlyLE b] [∀ q, Module.Projective A (P.X q)] (hL : L.KFlat)
+    [P.IsStrictlyLE b] [∀ q, Module.Projective A (P.X q)] (hL : (Stacks.CochainComplex.KFlat L))
     {K N : DerivedCategory (ModuleCat.{uR} A)}
     (eP : DerivedCategory.Q.obj P ≅ K) (eL : DerivedCategory.Q.obj L ≅ N)
     {B C : Under A} (w : B ⟶ C)
@@ -894,3 +895,4 @@ end HomColimit
 end StacksDraft.Perfect
 
 end
+end Stacks

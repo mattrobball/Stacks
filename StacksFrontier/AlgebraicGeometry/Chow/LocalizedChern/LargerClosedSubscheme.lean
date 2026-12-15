@@ -57,7 +57,7 @@ up to heterogeneous equality.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.StrictlyPerfect
 
 universe u
 
@@ -178,8 +178,8 @@ theorem mem_range_of_notMem_range_of_comp
 
 /-- The closed immersion `W_∞ ×_X Z ⟶ W_∞ ×_X Z'` induced by `j : Z ⟶ Z'`. -/
 abbrev fibreAtInfinityPullbackMap :
-    pullback (modificationProjectionAtInfinity f b) z ⟶
-      pullback (modificationProjectionAtInfinity f b) z' :=
+    Limits.pullback (modificationProjectionAtInfinity f b) z ⟶
+      Limits.pullback (modificationProjectionAtInfinity f b) z' :=
   pullback.lift (pullback.fst _ z) (pullback.snd _ z ≫ j)
     (by rw [pullback.condition, Category.assoc, hj])
 
@@ -328,7 +328,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 section Graph
 
 variable (C : ChowSituation.{u}) {X Z Z' T : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f]
-  (E : DerivedCategory X.Modules) (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E)
+  (E : DerivedCategory X.Modules) (hE : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E)
   {z : Z ⟶ X} [IsClosedImmersion z] {z' : Z' ⟶ X} [IsClosedImmersion z'] (j : Z ⟶ Z')
   [IsClosedImmersion j] (hj : j ≫ z' = z)
   (t : T ⟶ modificationFibreAtInfinity f (graphBlowupToBase f E hE)) [IsClosedImmersion t]
@@ -355,7 +355,7 @@ theorem forall_notMem_range_of_comp {P : T → Prop}
 `Z ⊆ Z' ⊆ X`, the class for `Z'` is the pushforward along `j : Z ⟶ Z'` of the class for `Z`. -/
 theorem graphPowerSumClass_eq_bivariantProperPushforward
     (hrk : ∀ τ : T, modificationProjectionAtInfinity f (graphBlowupToBase f E hE) (t τ) ∉
-      Set.range z → ∀ n : ℤ, @Scheme.Modules.finiteLocallyFreeRank T _ (hH n) τ = 0) :
+      Set.range z → ∀ n : ℤ, @AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank T _ (hH n) τ = 0) :
     graphPowerSumClass C f E hE z' t hH hQ p (mem_range_of_notMem_range_of_comp j hj t hT)
         (forall_notMem_range_of_comp C f E hE j hj t hrk) =
       bivariantProperPushforwardOfInvertible C (z ≫ f) (z' ≫ f) f j z'
@@ -371,8 +371,8 @@ theorem graphPowerSumClass_eq_bivariantProperPushforward
 theorem graphChernClass_eq_bivariantProperPushforward
     (hrk : ∀ τ : T, modificationProjectionAtInfinity f (graphBlowupToBase f E hE) (t τ) ∉
       Set.range z →
-        (∀ n : ℤ, n ≠ 0 → @Scheme.Modules.finiteLocallyFreeRank T _ (hH n) τ = 0) ∧
-          @Scheme.Modules.finiteLocallyFreeRank T _ (hH 0) τ < p) :
+        (∀ n : ℤ, n ≠ 0 → @AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank T _ (hH n) τ = 0) ∧
+          @AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank T _ (hH 0) τ < p) :
     graphChernClass C f E hE z' t hH hQ p (mem_range_of_notMem_range_of_comp j hj t hT)
         (forall_notMem_range_of_comp C f E hE j hj t hrk) =
       bivariantProperPushforwardOfInvertible C (z ≫ f) (z' ≫ f) f j z'

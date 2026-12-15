@@ -62,7 +62,7 @@ open SmoothProjectiveScheme
 
 /-- `[Γ_f]` has degree `0`, for the grading of the category of correspondences. -/
 theorem graphHom_mem_grade' {P Q : (SmoothProjectiveScheme k).FullSubcategory} (f : Q ⟶ P) :
-    (graphHom f : 𝐎 P ⟶ 𝐎 Q) ∈ GradedCategory.grade (R := ℚ) (𝐎 P) (𝐎 Q) 0 :=
+    (graphHom f : 𝐎 P ⟶ 𝐎 Q) ∈ CategoryTheory.GradedCategory.grade (R := ℚ) (𝐎 P) (𝐎 Q) 0 :=
   graphHom_mem_grade f
 
 /-- The diagonal `X ⟶ X ⊗ X` followed by `(X ⟶ Spec k) ▷ X` is the inverse left unitor. -/
@@ -238,7 +238,7 @@ theorem isIso_motMap_fst_snd_mul (X Y : (SmoothProjectiveScheme k).FullSubcatego
     (X := 𝐎 X) (Y := 𝐎 Y) (P := 𝐎 (X ⊗ Y)) (CorrespondenceCategory.graphHom_mem_grade' _)
     (CorrespondenceCategory.graphHom_mem_grade' _) (graphHom (CorrespondenceCategory.tensorFst X Y))
     (CorrespondenceCategory.graphHom_mem_grade' _) (graphHom (CorrespondenceCategory.tensorSnd X Y))
-    (CorrespondenceCategory.graphHom_mem_grade' _) (𝟙 _) (GradedCategory.id_mem _) ?_ ?_
+    (CorrespondenceCategory.graphHom_mem_grade' _) (𝟙 _) (id_mem _) ?_ ?_
   · rw [Category.comp_id, CorrespondenceCategory.tensorHom_graphHom_tensorFst_tensorSnd_mul]
   · rw [Category.id_comp, CorrespondenceCategory.tensorHom_graphHom_tensorFst_tensorSnd_mul]
     rfl

@@ -123,17 +123,19 @@ here is the identification of the functor being restricted.
 * [Stacks Project, Tag 03LW](https://stacks.math.columbia.edu/tag/03LW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsEtale B S hS f.hom)
 
 /-! ### The underlying maps of the morphisms of charts in play -/
@@ -333,11 +335,11 @@ the big fppf site, as a morphism of the (not necessarily commutative) rings in w
 sheaves of modules of the small étale site are indexed. -/
 noncomputable def bigFppfGammaMap {A A' : BigFppfOver B S hS} (g : A ⟶ A') :
     (forget₂ CommRingCat.{u} RingCat.{u}).obj
-        (Scheme.Γ.obj (Opposite.op ((BigFppfOver.toScheme B S hS).obj A'))) ⟶
+        (AlgebraicGeometry.Scheme.Γ.obj (Opposite.op ((BigFppfOver.toScheme B S hS).obj A'))) ⟶
       (forget₂ CommRingCat.{u} RingCat.{u}).obj
-        (Scheme.Γ.obj (Opposite.op ((BigFppfOver.toScheme B S hS).obj A))) :=
+        (AlgebraicGeometry.Scheme.Γ.obj (Opposite.op ((BigFppfOver.toScheme B S hS).obj A))) :=
   (forget₂ CommRingCat.{u} RingCat.{u}).map
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op)
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op)
 
 /-- Global regular functions are contravariantly functorial. -/
 theorem bigFppfGammaMap_comp {A A' A'' : BigFppfOver B S hS} (g : A ⟶ A') (g' : A' ⟶ A'') :
@@ -462,3 +464,4 @@ theorem smallBaseChangeModulePushforward_obj_val_obj
 end AlgebraicGeometry.Space
 
 end
+end Stacks

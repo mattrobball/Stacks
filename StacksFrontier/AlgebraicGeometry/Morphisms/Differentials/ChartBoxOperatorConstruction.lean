@@ -64,7 +64,7 @@ attribute [local instance] boxModuleAlg boxModuleBase boxTower
 variable (F F' : X.Modules) (G : Y.Modules)
   [F.IsQuasicoherent] [F'.IsQuasicoherent] [G.IsQuasicoherent] (k : ℕ)
   (D : DiffOp.GlobalOp F F')
-  (hD : DiffOp.IsGlobalDiffOpOfOrder a.relativeStructureSheafMap k D)
+  (hD : DiffOp.IsGlobalDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap a) k D)
 
 /-- **The base change of a differential operator over the opens of an affine chart.** The operator
 `D ⊗ id` on `Γ(Spec A, F) ⊗_R Γ(Spec B, G)`, together with its order bound, read through the
@@ -72,9 +72,9 @@ identification of the differential operators of order at most `k` on `X ×_S Y /
 of the chart with the differential operators of order at most `k` relative to `B ⟶ A ⊗_R B` on
 those sections. -/
 def boxOp :
-    {E : DiffOp.RawOp (externalTensorProduct a b F G) (externalTensorProduct a b F' G)
+    {E : DiffOp.RawOp (AlgebraicGeometry.externalTensorProduct a b F G) (AlgebraicGeometry.externalTensorProduct a b F' G)
         c.ι.opensRange //
-      DiffOp.IsDiffOpOfOrder (pullback.snd a b).relativeStructureSheafMap k E} :=
+      DiffOp.IsDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (pullback.snd a b)) k E} :=
   letI := c.algebraLeft
   letI := c.algebraRight
   (c.boxDiffOpTensorEquiv (ofHom_algebraMap_left c) (ofHom_algebraMap_right c) F G F' k).symm

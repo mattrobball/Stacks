@@ -96,7 +96,7 @@ of `A → B_𝔮` is left standing as a hypothesis.
 
 @[expose] public section
 
-open IsLocalRing AlgebraicGeometry
+open IsLocalRing _root_.Stacks.AlgebraicGeometry
 
 universe u v
 
@@ -228,7 +228,7 @@ noncomputable def modificationPreparation (hA : ¬ IsField A)
     (hquot : ∃ n : ℕ, maximalIdeal A ^ n • (⊤ : Submodule A B) ≤
       LinearMap.range (Algebra.linearMap A B))
     {r : ℕ} (a : Fin r → A) (ha : ∀ i, a i ∈ nonZeroDivisors A) :
-    TameSymbolPreparation a B where
+    AlgebraicGeometry.TameSymbolPreparation a B where
   finite := inferInstance
   algebraMap_injective := hinj
   quotient_annihilated_by_maximalIdeal_power := hquot
@@ -266,7 +266,7 @@ theorem normPushforwardOfIsIntegrallyClosed_apply_eq_symbolValue
     (hA : ¬ IsField A) (hinj : Function.Injective (algebraMap A B))
     (hquot : ∃ n : ℕ, maximalIdeal A ^ n • (⊤ : Submodule A B) ≤
       LinearMap.range (Algebra.linearMap A B))
-    {r : ℕ} {a : Fin r → A} (P : TameSymbolPreparation a B) (i j : Fin r)
+    {r : ℕ} {a : Fin r → A} (P : AlgebraicGeometry.TameSymbolPreparation a B) (i j : Fin r)
     (x y : nonZeroDivisors A) (hx : (x : A) = a i) (hy : (y : A) = a j) :
     normPushforwardOfIsIntegrallyClosed A B hA hinj hquot x y = P.symbolValue i j := by
   have : IsNoetherianRing B := IsNoetherianRing.of_finite A B
@@ -300,7 +300,7 @@ theorem exists_maximalIdeal_pow_smul_le_integralClosure :
 modification. This is the witness that makes the statements below non-vacuous; no appeal to
 Stacks 0EAG is involved. -/
 noncomputable def integralClosurePreparation (hA : ¬ IsField A) {r : ℕ} (a : Fin r → A)
-    (ha : ∀ i, a i ∈ nonZeroDivisors A) : TameSymbolPreparation a (integralClosure A K) :=
+    (ha : ∀ i, a i ∈ nonZeroDivisors A) : AlgebraicGeometry.TameSymbolPreparation a (integralClosure A K) :=
   haveI : IsIntegrallyClosed (integralClosure A K) :=
     integralClosure.isIntegrallyClosedOfFiniteExtension (R := A) (L := K) K
   modificationPreparation A (integralClosure A K) hA
@@ -320,7 +320,7 @@ closure — for instance `Stacks.Chow.integralClosurePreparation`. -/
 @[stacks 0EAQ "for the tame symbol on nonzerodivisors of A, on a preparation over the integral
 closure of A in its fraction field"]
 theorem normPushforwardOfFiniteIntegralClosure_apply_eq_symbolValue (hA : ¬ IsField A)
-    {r : ℕ} {a : Fin r → A} (P : TameSymbolPreparation a (integralClosure A K)) (i j : Fin r)
+    {r : ℕ} {a : Fin r → A} (P : AlgebraicGeometry.TameSymbolPreparation a (integralClosure A K)) (i j : Fin r)
     (x y : nonZeroDivisors A) (hx : (x : A) = a i) (hy : (y : A) = a j) :
     normPushforwardOfFiniteIntegralClosure A K hA x y = P.symbolValue i j := by
   have : IsIntegrallyClosed (integralClosure A K) :=
@@ -352,7 +352,7 @@ transported along `Stacks.Chow.regularFractionUnit`. -/
 its fraction field"]
 theorem tameSymbolOfFiniteIntegralClosure_apply_eq_symbolValue (hA : ¬ IsField A)
     (Q : Type*) [CommRing Q] [Algebra A Q] [IsFractionRing A Q]
-    {r : ℕ} {a : Fin r → A} (P : TameSymbolPreparation a (integralClosure A K)) (i j : Fin r)
+    {r : ℕ} {a : Fin r → A} (P : AlgebraicGeometry.TameSymbolPreparation a (integralClosure A K)) (i j : Fin r)
     (x y : nonZeroDivisors A) (hx : (x : A) = a i) (hy : (y : A) = a j) :
     tameSymbolOfFiniteIntegralClosure A K hA Q (regularFractionUnit x) (regularFractionUnit y) =
       P.symbolValue i j := by

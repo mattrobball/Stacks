@@ -92,8 +92,8 @@ noncomputable def pullbackCommRingSheafCongrApp (θ : Φ ⟶ Ψ) (O : Sheaf K Co
   letI := inverseImageSectionsCommRing J Ψ (SheafOfModules.Tensor.ringSheaf O)
       (commRingSheaf_mul_comm O) X
   CommRingCat.ofHom
-    (Sheaf.ringObjHom (SheafOfModules.Tensor.ringSheaf O)
-      (Functor.whiskerRight θ (Sheaf.sectionsFunctor J X)))
+    (CategoryTheory.Sheaf.ringObjHom (SheafOfModules.Tensor.ringSheaf O)
+      (Functor.whiskerRight θ (CategoryTheory.Sheaf.sectionsFunctor J X)))
 
 /-- The inverse image of a sheaf of commutative rings is functorial in the inverse-image
 functor of sheaves of sets: a natural transformation `Φ ⟶ Ψ` induces a map of the inverse
@@ -104,12 +104,12 @@ noncomputable def pullbackCommRingSheafCongrMap (θ : Φ ⟶ Ψ) (O : Sheaf K Co
     { app := fun X ↦ pullbackCommRingSheafCongrApp J θ O X
       naturality := fun X Y g ↦ by
         refine CommRingCat.hom_ext (RingHom.ext fun x ↦ ?_)
-        change (θ.app (Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))).hom.app Y
-            ((Φ.obj (Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))).obj.map g x) =
-          (Ψ.obj (Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))).obj.map g
-            ((θ.app (Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))).hom.app X x)
+        change (θ.app (CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))).hom.app Y
+            ((Φ.obj (CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))).obj.map g x) =
+          (Ψ.obj (CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))).obj.map g
+            ((θ.app (CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))).hom.app X x)
         exact NatTrans.naturality_apply
-          (θ.app (Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))).hom g x }
+          (θ.app (CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))).hom g x }
 
 omit [J.HasSheafCompose (forget RingCat.{ww})]
   [J.HasSheafCompose (forget₂ CommRingCat.{ww} RingCat.{ww})]
@@ -132,17 +132,17 @@ noncomputable def pullbackCommRingSheafCongr (e : Φ ≅ Ψ) (O : Sheaf K CommRi
   hom_inv_id := by
     refine Sheaf.hom_ext (NatTrans.ext (funext fun X ↦
       CommRingCat.hom_ext (RingHom.ext fun x ↦ ?_)))
-    change (e.inv.app (Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))).hom.app X
-        ((e.hom.app (Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))).hom.app X x) = x
+    change (e.inv.app (CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))).hom.app X
+        ((e.hom.app (CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))).hom.app X x) = x
     exact congrFun (congrArg (fun m ↦ m.hom.app X)
-      (e.hom_inv_id_app (Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O)))) x
+      (e.hom_inv_id_app (CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O)))) x
   inv_hom_id := by
     refine Sheaf.hom_ext (NatTrans.ext (funext fun X ↦
       CommRingCat.hom_ext (RingHom.ext fun x ↦ ?_)))
-    change (e.hom.app (Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))).hom.app X
-        ((e.inv.app (Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))).hom.app X x) = x
+    change (e.hom.app (CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))).hom.app X
+        ((e.inv.app (CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O))).hom.app X x) = x
     exact congrFun (congrArg (fun m ↦ m.hom.app X)
-      (e.inv_hom_id_app (Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O)))) x
+      (e.inv_hom_id_app (CategoryTheory.Sheaf.ringSheaf (SheafOfModules.Tensor.ringSheaf O)))) x
 
 omit [J.HasSheafCompose (forget RingCat.{ww})]
   [J.HasSheafCompose (forget₂ CommRingCat.{ww} RingCat.{ww})]
@@ -199,53 +199,53 @@ namespace AlgebraicGeometry.RingedToposHom
 
 universe v u w v' u' w'
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}} {Y : Stacks.AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})]
   [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
-  (f : MorphismOfTopoi X.Topos Y.Topos)
+  (f : Stacks.MorphismOfTopoi X.Topos Y.Topos)
   (e : (Stacks.Sheaves.ToposPushforward.inverseImageCommRingFunctor f).obj Y.O ≅ X.O)
 
 /-- A morphism of topoi together with a map `f⁻¹O_Y ⟶ O_X` of structure sheaves is a morphism
 of ringed topoi, the direct-image form of the structure map being the adjunct of that map. -/
-noncomputable def ofInverseImageMap
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedToposHom.ofInverseImageMap
     (α : (Stacks.Sheaves.ToposPushforward.inverseImageCommRingFunctor f).obj Y.O ⟶ X.O) :
-    RingedToposHom X Y where
+    Stacks.AlgebraicGeometry.RingedToposHom X Y where
   toToposHom := f
   fSharp :=
     ((Stacks.Sheaves.ToposPushforward.commRingImageAdjunction f).homEquiv Y.O X.O) α
 
 /-- The underlying morphism of topoi of `ofInverseImageMap f α` is `f`. -/
 @[simp]
-lemma ofInverseImageMap_toToposHom
+lemma _root_.Stacks.AlgebraicGeometry.RingedToposHom.ofInverseImageMap_toToposHom
     (α : (Stacks.Sheaves.ToposPushforward.inverseImageCommRingFunctor f).obj Y.O ⟶ X.O) :
-    (ofInverseImageMap f α).toToposHom = f :=
+    (Stacks.AlgebraicGeometry.RingedToposHom.ofInverseImageMap f α).toToposHom = f :=
   rfl
 
 /-- The inverse-image form of the structure map of `ofInverseImageMap f α` is `α`: taking the
 adjunct and then its inverse recovers the map it was built from. -/
-lemma ofInverseImageMap_fSharpInverseImage
+lemma _root_.Stacks.AlgebraicGeometry.RingedToposHom.ofInverseImageMap_fSharpInverseImage
     (α : (Stacks.Sheaves.ToposPushforward.inverseImageCommRingFunctor f).obj Y.O ⟶ X.O) :
-    (ofInverseImageMap f α).fSharpInverseImage = α :=
+    (Stacks.AlgebraicGeometry.RingedToposHom.ofInverseImageMap f α).fSharpInverseImage = α :=
   ((Stacks.Sheaves.ToposPushforward.commRingImageAdjunction f).homEquiv Y.O X.O).symm_apply_apply α
 
 /-- A morphism of topoi together with an isomorphism `f⁻¹O_Y ≅ O_X` of structure sheaves is a
 morphism of ringed topoi, the direct-image form of the structure map being the adjunct of that
 isomorphism. -/
-noncomputable def ofInverseImageIso : RingedToposHom X Y :=
-  ofInverseImageMap f e.hom
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedToposHom.ofInverseImageIso : Stacks.AlgebraicGeometry.RingedToposHom X Y :=
+  Stacks.AlgebraicGeometry.RingedToposHom.ofInverseImageMap f e.hom
 
 /-- The inverse-image form of the structure map of `ofInverseImageIso f e` is `e`: taking the
 adjunct and then its inverse recovers the isomorphism it was built from. -/
-lemma ofInverseImageIso_fSharpInverseImage : (ofInverseImageIso f e).fSharpInverseImage = e.hom :=
-  ofInverseImageMap_fSharpInverseImage f e.hom
+lemma _root_.Stacks.AlgebraicGeometry.RingedToposHom.ofInverseImageIso_fSharpInverseImage : (Stacks.AlgebraicGeometry.RingedToposHom.ofInverseImageIso f e).fSharpInverseImage = e.hom :=
+  Stacks.AlgebraicGeometry.RingedToposHom.ofInverseImageMap_fSharpInverseImage f e.hom
 
 /-- The structure map of `ofInverseImageIso f e` is invertible in inverse-image form, being the
 isomorphism `e`. -/
-theorem isIso_fSharpInverseImage_ofInverseImageIso :
-    IsIso (ofInverseImageIso f e).fSharpInverseImage := by
-  rw [ofInverseImageIso_fSharpInverseImage]
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.isIso_fSharpInverseImage_ofInverseImageIso :
+    IsIso (Stacks.AlgebraicGeometry.RingedToposHom.ofInverseImageIso f e).fSharpInverseImage := by
+  rw [Stacks.AlgebraicGeometry.RingedToposHom.ofInverseImageIso_fSharpInverseImage]
   exact e.isIso_hom
 
 end AlgebraicGeometry.RingedToposHom

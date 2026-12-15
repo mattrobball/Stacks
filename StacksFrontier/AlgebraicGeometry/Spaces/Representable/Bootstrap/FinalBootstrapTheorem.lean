@@ -130,9 +130,10 @@ open-cover criteria Stacks 02WQ and Stacks 02WR.
 * [Stacks Project, Tag 02WW](https://stacks.math.columbia.edu/tag/02WW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -193,11 +194,11 @@ private theorem chartProperty_pullback_of_scheme_baseChanges
     (hf : ∀ (V : AlgebraicGeometry.BigFppfOver site S hS) (b : yoneda.obj V ⟶ F),
       AlgebraicGeometry.Space.HoldsOnEveryEtaleChart site S hS P (pullback.fst b f)) :
     AlgebraicGeometry.Space.HoldsOnEveryEtaleChart site S hS P (pullback.fst g f) := by
-  let R := pullback g f
+  let R := Limits.pullback g f
   have hR := AlgebraicGeometry.Space.isAlgebraicSpace_pullback_of_isRepresentableByAlgebraicSpaces
     site S hS f g hrep hY
   obtain ⟨V, b, hbSurj, hbEtale⟩ := hY.exists_atlas
-  let T := pullback (b ≫ g) f
+  let T := Limits.pullback (b ≫ g) f
   have hT : AlgebraicGeometry.IsAlgebraicSpace site S hS T := hrep V (b ≫ g)
   let z : T ⟶ R := pullback.lift
     (pullback.fst (b ≫ g) f ≫ b) (pullback.snd (b ≫ g) f) (by
@@ -245,7 +246,7 @@ private theorem kernelPair_isAlgebraicSpace
     {F U : (AlgebraicGeometry.BigFppfOver site S hS)ᵒᵖ ⥤ Type u}
     (f : U ⟶ F) (hU : AlgebraicGeometry.IsAlgebraicSpace site S hS U)
     (hrep : AlgebraicGeometry.Space.IsRepresentableByAlgebraicSpaces site S hS f) :
-    AlgebraicGeometry.IsAlgebraicSpace site S hS (pullback f f) :=
+    AlgebraicGeometry.IsAlgebraicSpace site S hS (Limits.pullback f f) :=
   AlgebraicGeometry.Space.isAlgebraicSpace_pullback_of_isRepresentableByAlgebraicSpaces
     site S hS f f hrep hU
 
@@ -281,7 +282,7 @@ private noncomputable def kernelPairOver
     (f : U ⟶ F) (_hU : AlgebraicGeometry.IsAlgebraicSpace site S hS U)
     (_hrep : AlgebraicGeometry.Space.IsRepresentableByAlgebraicSpaces site S hS f) :
     Over (yoneda.obj (terminalSiteObject site S hS)) :=
-  Over.mk (uniqueMapToTerminalYoneda site S hS (pullback f f))
+  Over.mk (uniqueMapToTerminalYoneda site S hS (Limits.pullback f f))
 
 private noncomputable def kernelPairUOver
     (site : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : site.Contains S)
@@ -454,7 +455,7 @@ private theorem quotient_kernelPair_isPullback
   have hw : pullback.fst f f ≫ q = pullback.snd f f ≫ q := by
     have h := AlgebraicGeometry.Space.target_toQuotientSheaf_eq_source j
     rwa [kernelPairPreRelation_target, kernelPairPreRelation_source] at h
-  let m : pullback f f ⟶ pullback q q :=
+  let m : Limits.pullback f f ⟶ Limits.pullback q q :=
     pullback.lift (pullback.snd f f) (pullback.fst f f) hw.symm
   have hmfst : m ≫ pullback.fst q q = pullback.snd f f := pullback.lift_fst _ _ _
   have hmsnd : m ≫ pullback.snd q q = pullback.fst f f := pullback.lift_snd _ _ _
@@ -484,14 +485,14 @@ private theorem quotient_kernelPair_isPullback
     rwa [hmap]
   let q' : (⟨U, hU⟩ : AlgebraicGeometry.AlgebraicSpaces site S hS) ⟶ ⟨_, hQ⟩ :=
     ObjectProperty.homMk q
-  have hQQ : AlgebraicGeometry.IsAlgebraicSpace site S hS (pullback q q) :=
+  have hQQ : AlgebraicGeometry.IsAlgebraicSpace site S hS (Limits.pullback q q) :=
     (AlgebraicGeometry.AlgebraicSpaces.fiberProduct site S hS q' q').property
   have hmi : IsIso m := isIso_of_mono_locallySurjective _ m
     (kernelPair_isAlgebraicSpace site S hS f hU hrep).isSheaf hQQ.isSheaf
   exact (IsPullback.of_iso_pullback ⟨hw.symm⟩ (@asIso _ _ _ _ m hmi)
     hmfst hmsnd).flip
 
-open Cardinal TopologicalSpace
+open _root_.Cardinal _root_.TopologicalSpace
 
 private theorem isAlgebraicSpace_quotient_of_siteRelation
     (site : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : site.Contains S)
@@ -576,7 +577,7 @@ private theorem isAlgebraicSpace_over_pullback_left
     (hX : AlgebraicGeometry.IsAlgebraicSpace site S hS X.left)
     (hY : AlgebraicGeometry.IsAlgebraicSpace site S hS Y.left)
     (hZ : AlgebraicGeometry.IsAlgebraicSpace site S hS Z.left) :
-    AlgebraicGeometry.IsAlgebraicSpace site S hS (pullback f g).left :=
+    AlgebraicGeometry.IsAlgebraicSpace site S hS (Limits.pullback f g).left :=
   isAlgebraicSpace_of_iso site S hS
     ((IsPullback.of_hasPullback f g).map (Over.forget base)).isoPullback
     (AlgebraicGeometry.isAlgebraicSpace_pullback site S hS f.left g.left hX hY hZ)
@@ -627,7 +628,7 @@ private theorem algSpace_property_of_isPullback_pullback_fst_comp
     (hg : AlgebraicGeometry.Space.HoldsOnEveryEtaleChart site S hS P g.left) :
     AlgebraicGeometry.Space.HoldsOnEveryEtaleChart site S hS P m.left := by
   obtain ⟨k, hk⟩ := hk
-  have hPB : AlgebraicGeometry.IsAlgebraicSpace site S hS (pullback a g).left :=
+  have hPB : AlgebraicGeometry.IsAlgebraicSpace site S hS (Limits.pullback a g).left :=
     isAlgebraicSpace_over_pullback_left site S hS a g hR hU' hU
   have h₁ : AlgebraicGeometry.Space.HoldsOnEveryEtaleChart site S hS P
       (pullback.fst a g).left :=
@@ -788,7 +789,7 @@ private theorem exists_trans_site
     (ts ss : Rs ⟶ Us)
     (hts : yoneda.map ts = eR.inv ≫ j.target.left ≫ eU.hom)
     (hss : yoneda.map ss = eR.inv ≫ j.source.left ≫ eU.hom) :
-    ∃ tr : pullback ss ts ⟶ Rs,
+    ∃ tr : Limits.pullback ss ts ⟶ Rs,
       tr ≫ ts = pullback.fst ss ts ≫ ts ∧ tr ≫ ss = pullback.snd ss ts ≫ ss := by
   have hwt : j.target.left ≫ U.hom = R.hom := Over.w j.target
   have hws : j.source.left ≫ U.hom = R.hom := Over.w j.source
@@ -804,7 +805,7 @@ private theorem exists_trans_site
           rw [hstar]
       _ = yoneda.map (pullback.fst ss ts) ≫ eR.inv ≫ R.hom := by
           simp only [Category.assoc, hws]
-  obtain ⟨r, hr₁, hr₂⟩ := (hjpre (pullback ss ts)
+  obtain ⟨r, hr₁, hr₂⟩ := (hjpre (Limits.pullback ss ts)
       (yoneda.map (pullback.fst ss ts) ≫ eR.inv ≫ R.hom)).trans
     (x := ⟨yoneda.map (pullback.fst ss ts) ≫ eR.inv ≫ j.target.left, by
       simp only [Category.assoc, hwt]⟩)
@@ -932,7 +933,7 @@ private theorem isAlgebraicSpace_quotient_of_siteEquivalenceData
     (hjm : JointlyMono₂ ts ss)
     (rr : Us ⟶ Rs) (hr₁ : rr ≫ ts = 𝟙 Us) (hr₂ : rr ≫ ss = 𝟙 Us)
     (sy : Rs ⟶ Rs) (hsy₁ : sy ≫ ts = ss) (hsy₂ : sy ≫ ss = ts)
-    (tr : pullback ss ts ⟶ Rs)
+    (tr : Limits.pullback ss ts ⟶ Rs)
     (htr₁ : tr ≫ ts = pullback.fst ss ts ≫ ts)
     (htr₂ : tr ≫ ss = pullback.snd ss ts ≫ ss)
     (hsflat : Flat ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).map ss))
@@ -1299,18 +1300,18 @@ private theorem isSurjective_pullback_of_isSurjective
     apply (yonedaEquiv (F := F)).injective
     simp only [yonedaEquiv_comp, α, β, Equiv.apply_symm_apply]
     exact hvalueX.trans hvalueT.symm
-  let ℓ : yoneda.obj R ⟶ pullback ξ f := pullback.lift β α hcomm.symm
-  let p : AlgebraicGeometry.Space.FieldValuedPoint site S hS (pullback ξ f) := {
+  let ℓ : yoneda.obj R ⟶ Limits.pullback ξ f := pullback.lift β α hcomm.symm
+  let p : AlgebraicGeometry.Space.FieldValuedPoint site S hS (Limits.pullback ξ f) := {
     carrier := r.carrier
     field := r.field
     contained := r.contained
     toBase := r.toBase
     value := yonedaEquiv ℓ
   }
-  refine ⟨p.class site S hS (pullback ξ f), ?_⟩
+  refine ⟨p.class site S hS (Limits.pullback ξ f), ?_⟩
   rw [AlgebraicGeometry.Space.pointsMap_class]
   have hdom : AlgebraicGeometry.Space.FieldValuedPoint.Dominates site S hS (yoneda.obj T)
-      (AlgebraicGeometry.Space.FieldValuedPoint.map site S hS (pullback ξ f)
+      (AlgebraicGeometry.Space.FieldValuedPoint.map site S hS (Limits.pullback ξ f)
         (pullback.fst ξ f) p) q := by
     refine ⟨eT, ?_⟩
     change (yoneda.obj T).map eT.op q.value =
@@ -1320,7 +1321,7 @@ private theorem isSurjective_pullback_of_isSurjective
     rw [pullback.lift_fst]
     exact (yonedaEquiv.apply_symm_apply tR).symm
   exact Quot.sound ⟨_, AlgebraicGeometry.Space.FieldValuedPoint.dominates_refl site S hS
-    (yoneda.obj T) (AlgebraicGeometry.Space.FieldValuedPoint.map site S hS (pullback ξ f)
+    (yoneda.obj T) (AlgebraicGeometry.Space.FieldValuedPoint.map site S hS (Limits.pullback ξ f)
       (pullback.fst ξ f) p), hdom⟩
 
 private theorem nonempty_iso_of_common_kernelPair
@@ -1574,3 +1575,4 @@ public theorem
 end AlgebraicGeometry.Bootstrap04S6
 
 end
+end Stacks

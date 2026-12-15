@@ -40,6 +40,7 @@ isomorphism.
 * [Stacks Project, Tag 023M](https://stacks.math.columbia.edu/tag/023M)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TensorProduct
@@ -47,6 +48,7 @@ open CategoryTheory TensorProduct
 universe u v r
 
 namespace CommRingCat
+open scoped _root_.CommRingCat
 
 /-- The `R`-linear identification `A ⊗[R] B ≃ₗ[R] P` attached to a pushout square of commutative
 rings, where `P` is an `R`-algebra through the composite `R → A → P`. -/
@@ -169,3 +171,4 @@ public theorem ker_inr_of_isPushout
 end CommRingCat
 
 end
+end Stacks

@@ -87,8 +87,8 @@ implementation notes of
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -146,7 +146,7 @@ def constSheafOfModulesPiIso (I : Type u) [Fintype I] [DecidableEq I] :
     (constSheafOfModules.{u} Λ J α).obj (ModuleCat.of Λ (I → Λ)) ≅
       _root_.SheafOfModules.free (R := Tensor.ringSheaf.{u, u, u} R) I :=
   (freeIsoMapFinitePi (constSheafOfModules.{u} Λ J α)
-    (_root_.PresheafOfModules.sheafificationObjUnitIso α) I).symm
+    (sheafificationObjUnitIso α) I).symm
 
 /-- The tensor product over `R` of the constant sheaf of modules on `I → Λ` with a sheaf of
 modules `B` is isomorphic to the coproduct `∐_{i : I} B`. -/

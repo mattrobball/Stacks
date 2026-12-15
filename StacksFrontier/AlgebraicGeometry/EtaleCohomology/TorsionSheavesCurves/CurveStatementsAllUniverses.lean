@@ -27,9 +27,9 @@ tagged statements are in `TorsionSheavesCurves/CurveCohomologyTheorem.lean`.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -51,7 +51,7 @@ theorem exists_etaleUlift_iso_finite_sheafH_of_isConstructible {k : Type u} [Fie
     (hbase : ∀ ℓ : ℕ, ℓ.Prime →
       CurveStatementsConstantOnSmoothCurves k (AddCommGrpCat.of (ULift.{u + 1} (ZMod ℓ))))
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
-    (B : BigEtaleSite.{u}) (hX : B.Contains X)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (hX : B.Contains X)
     [∀ (T T' : B.Scheme) (f : T' ⟶ T),
       ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
         AddCommGrpCat.{max (u + 1) v}
@@ -69,7 +69,7 @@ theorem exists_etaleUlift_iso_finite_sheafH_of_isConstructible {k : Type u} [Fie
       (IsProper π → ∀ q : ℕ, Finite (Sheaf.H.{u + 1} G q)) := by
   obtain ⟨G, ⟨e⟩, hG⟩ := exists_etaleUlift_iso_isConstructibleOnEveryBigSite B hX F hF
   have hGs := curveStatements_of_isConstructible π hdim hbase G hG
-  obtain ⟨B', hB'⟩ := BigEtaleSite.exists_contains_of_small ({X} : Set Scheme.{u})
+  obtain ⟨B', hB'⟩ := AlgebraicGeometry.BigEtaleSite.exists_contains_of_small ({X} : Set Scheme.{u})
   have hX' : B'.Contains X := hB' X rfl
   exact ⟨G, ⟨e⟩, fun htors q ↦ hGs.finite_of_isPrimeToCharacteristicTorsion B' hX' (hG B' hX')
       (isPrimeToCharacteristicTorsion_of_etaleUlift

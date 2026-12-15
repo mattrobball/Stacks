@@ -36,7 +36,7 @@ are written in the K-flat-descent spelling `CochainComplex.KFlatBifunctor.derive
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory
-open CochainComplex.KFlatBifunctor
+open _root_.Stacks.CochainComplex.KFlatBifunctor
 open Stacks.Cohomology.GlobalKunneth
 open Stacks.SheafOfModules.Tensor
 

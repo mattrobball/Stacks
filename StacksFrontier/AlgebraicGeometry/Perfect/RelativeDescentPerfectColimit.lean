@@ -66,10 +66,11 @@ source's "(locally) finite tor dimension as an object of `D((X₀ → S₀)⁻¹
 * [Stacks Project, Tag 08DR](https://stacks.math.columbia.edu/tag/08DR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry StrictlyPerfect
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -82,7 +83,7 @@ variable {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : RelativeDesce
 
 /-- The limit `X = S ×_{S₀} X₀` as the base change of the stage `Xᵢ` along `S ⟶ Sᵢ`. -/
 def limitIsoPullback (i : D.LaterIndex) :
-    pullback (D.structureMapAt i) (D.descent.limitCone.π.app (op i.val)) ≅ D.limitScheme :=
+    Limits.pullback (D.structureMapAt i) (D.descent.limitCone.π.app (op i.val)) ≅ D.limitScheme :=
   pullbackLeftPullbackSndIso D.X₀.hom (D.baseMap i) (D.descent.limitCone.π.app (op i.val)) ≪≫
     pullback.congrHom rfl (D.descent.limitCone.w (homOfLE i.property).op)
 
@@ -126,18 +127,18 @@ theorem isPerfectRelativeTo_projection (i : D.LaterIndex)
     (hE : letI : Flat D.X₀.hom := D.flat
       letI : LocallyOfFinitePresentation D.X₀.hom :=
         D.finitePresentation.locallyOfFinitePresentation
-      (D.structureMapAt i).IsPerfectRelativeTo (D.canonicalStageCertificates i) E) :
+      (Scheme.Hom.IsPerfectRelativeTo (D.structureMapAt i)) (D.canonicalStageCertificates i) E) :
     letI : Flat D.X₀.hom := D.flat
     letI : LocallyOfFinitePresentation D.X₀.hom :=
       D.finitePresentation.locallyOfFinitePresentation
-    D.structureMapLimit.IsPerfectRelativeTo D.canonicalLimitCertificates
+    (Scheme.Hom.IsPerfectRelativeTo D.structureMapLimit) D.canonicalLimitCertificates
       ((derivedPullback (D.projection i).toLRSHom.toShHom).obj E) := by
   let : Flat D.X₀.hom := D.flat
   let : LocallyOfFinitePresentation D.X₀.hom :=
     D.finitePresentation.locallyOfFinitePresentation
   have : QuasiCompact D.X₀.hom := D.finitePresentation.quasiCompact
   have : CompactSpace
-      (pullback (D.structureMapAt i) (D.descent.limitCone.π.app (op i.val))).carrier := by
+      (Limits.pullback (D.structureMapAt i) (D.descent.limitCone.π.app (op i.val))).carrier := by
     have := D.compactSpace_limitScheme
     exact (D.limitIsoPullback i).hom.homeomorph.symm.compactSpace
   refine (Scheme.Hom.isPerfectRelativeTo_arrowIso_iff _ _ (D.structureMapLimitArrowIso i) _).1 ?_
@@ -231,7 +232,7 @@ theorem isPerfectRelativeTo_colimit :
           letI : Flat D.X₀.hom := D.flat
           letI : LocallyOfFinitePresentation D.X₀.hom :=
             D.finitePresentation.locallyOfFinitePresentation
-          D.structureMapLimit.IsPerfectRelativeTo D.canonicalLimitCertificates
+          (Scheme.Hom.IsPerfectRelativeTo D.structureMapLimit) D.canonicalLimitCertificates
             ((derivedPullback (D.projection i).toLRSHom.toShHom).obj E)) ∧
       (∀ (i : D.LaterIndex) (K L : DerivedCategory (OXMod.{u, u} (D.schemeAt i).toRingedSpace)),
         D.IsPerfectAt i K → D.IsPerfectAt i L → D.HomDescentAt i K L) ∧
@@ -244,3 +245,4 @@ theorem isPerfectRelativeTo_colimit :
 end AlgebraicGeometry.RelativeDescentSituation
 
 end
+end Stacks

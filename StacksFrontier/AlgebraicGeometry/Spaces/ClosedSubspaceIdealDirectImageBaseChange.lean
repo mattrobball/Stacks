@@ -44,18 +44,20 @@ affine base change isomorphism `β : g^*(π_*𝒪_Y) ≅ π'_*𝒪_{Y'}` of Stac
 * [Stacks Project, Tag 04CP](https://stacks.math.columbia.edu/tag/04CP)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.SheafOfModules.ImageSubsheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Stacks.SheafOfModules.ImageSubsheaf
 
 universe u
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Images -/
 
@@ -73,7 +75,7 @@ private theorem comp_comp_eq_of_eq_of_eq {D : Type*} [Category D] {P₀ P₁ P�
 
 end Image
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The identification of the direct image of a submodule with the direct image of the module
 carries the direct image of the inclusion to the inclusion. -/
@@ -103,8 +105,8 @@ noncomputable local instance (priority := high) abelianModulesIdealBaseChange
 quasi-coherent modules. -/
 private theorem epi_smallBaseChangeModulePushforward_map {X Y : AlgebraicSpaces B S hS}
     (π : Y ⟶ X) (hπa : IsAffineHom B S hS π.hom) (hπ : yoneda.relativelyRepresentable π.hom)
-    {M N : Modules.{u, u} B S hS Y.obj Y.property} (hM : M.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite) (φ : M ⟶ N) [Epi φ] :
+    {M N : Modules.{u, u} B S hS Y.obj Y.property} (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
+    (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) (φ : M ⟶ N) [Epi φ] :
     Epi ((smallBaseChangeModulePushforward.{u, u} B S hS π hπ).map φ) := by
   have h : (modulePushforward B S hS π).map φ ≫ (modulePushforwardChartIso B S hS π hπ).hom.app N =
       (modulePushforwardChartIso B S hS π hπ).hom.app M ≫
@@ -160,7 +162,7 @@ theorem imageSubmodule_modulePullback_map_comp_unitIso_hom (sq : IsPullback g' �
     (definingIdealSheaf B S hS Y' (preimageSubspace B S hS g' Z))
   have hnat := smallBaseChangeModuleAffineBaseChangeIso_hom_naturality sq hπa hπ hπ'
     (G := SheafOfModules.unit (structureRingSheaf B S hS Y)) hIqc
-    (SheafOfModules.isQuasicoherentOnSite_unit _) (definingIdealSheaf B S hS Y Z).ι
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit _) (definingIdealSheaf B S hS Y Z).ι
   have hι := idealSheafMap_comp_ι B S hS (preimageSubspace B S hS g' Z) Z g'
     (preimageProjection B S hS g' Z) (conormalEtaleRestrictionSquare B S hS g' Z)
   have hs : structureSheafMap B S hS g' = (modulePullbackUnitIso B S hS g').hom :=
@@ -208,7 +210,7 @@ theorem imageSubmodule_modulePullback_map_comp_unitIso_hom (sq : IsPullback g' �
   have hU : (modulePullbackSmallBaseChangeModulePushforwardUnitIso sq hπa hπ hπ').hom =
       (smallBaseChangeModuleAffineBaseChangeIso sq hπa hπ hπ'
         (SheafOfModules.unit (structureRingSheaf B S hS Y))
-        (SheafOfModules.isQuasicoherentOnSite_unit _)).hom ≫ kv := by
+        (Root.SheafOfModules.isQuasicoherentOnSite_unit _)).hom ≫ kv := by
     rw [hkv]
     exact modulePullbackSmallBaseChangeModulePushforwardUnitIso_hom sq hπa hπ hπ'
   have hnat' : (modulePullback B S hS g).map
@@ -216,7 +218,7 @@ theorem imageSubmodule_modulePullback_map_comp_unitIso_hom (sq : IsPullback g' �
           (definingIdealSheaf B S hS Y Z).ι) ≫
       (smallBaseChangeModuleAffineBaseChangeIso sq hπa hπ hπ'
         (SheafOfModules.unit (structureRingSheaf B S hS Y))
-        (SheafOfModules.isQuasicoherentOnSite_unit _)).hom =
+        (Root.SheafOfModules.isQuasicoherentOnSite_unit _)).hom =
       (smallBaseChangeModuleAffineBaseChangeIso sq hπa hπ hπ' _ hIqc).hom ≫ lv := by
     rw [hlv]
     exact hnat
@@ -277,3 +279,4 @@ end BaseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

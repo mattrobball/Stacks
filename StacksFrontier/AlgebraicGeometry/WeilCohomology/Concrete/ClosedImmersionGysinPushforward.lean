@@ -63,8 +63,8 @@ classes of `j_*(j^!b) ∈ CH^{p+c}(X)` and of `b · j_*[Z] ∈ CH^{p+c}(X)` in `
 by Stacks 0FFA, `j_*([Z] · j^!b) = j_*[Z] · b`, and the product is commutative with unit `[Z]`. -/
 theorem codimensionToRationalChow_equidimensionalPushforward_codimensionGysin
     {Z X : (SmoothProjectiveScheme k).FullSubcategory} (j : Z ⟶ X) {e d : ℕ}
-    (hZ : RelativeDimension Z.obj.hom e)
-    (hX : RelativeDimension X.obj.hom d) (p c : ℤ) (hc : c = 0 + d - e)
+    (hZ : AlgebraicGeometry.RelativeDimension Z.obj.hom e)
+    (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (p c : ℤ) (hc : c = 0 + d - e)
     (b : codimensionChowGroup k X.obj.hom p) :
     codimensionToRationalChow k X.obj.hom (p + c)
         (equidimensionalPushforward j e d p (p + c) (by omega)
@@ -84,7 +84,7 @@ theorem codimensionToRationalChow_equidimensionalPushforward_codimensionGysin
     codimensionToRationalChow_fundamentalClass (k := k) Z.obj.hom
   rw [h1]
   conv_lhs => rw [← rationalFundamentalClass_rationalIntersectionProduct
-    (isRegular_of_smooth_over_field Z.obj.hom)
+    (AlgebraicGeometry.isRegular_of_smooth_over_field Z.obj.hom)
     (exists_bounds_relativeDimension_fieldChowSituation k Z.obj.hom)
     (lciGysinRational _ _ _ _ _ _ _)]
   exact rationalProperChowPushforward_rationalIntersectionProduct_lciGysinRational (Over.w j.hom)
@@ -102,7 +102,7 @@ theorem exists_zsmul_eq_codimensionGysin_of_lciGysinRational
     (w : DirectSum ℤ fun i : ℤ => ℚ ⊗[ℤ] chowGroup (fieldChowSituation k) X.obj.hom i)
     (hw : codimensionToRationalChow k Z.obj.hom p α =
       lciGysinRational (fieldChowSituation k) Z.obj.hom X.obj.hom (Over.w j.hom)
-        (isLocalCompleteIntersectionMorphism_of_smooth_of_smooth j.hom.left X.obj.hom Z.obj.hom
+        (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_smooth_of_smooth j.hom.left X.obj.hom Z.obj.hom
           (Over.w j.hom))
         (GysinMapExists.of_smooth_source j.hom.left X.obj.hom Z.obj.hom (Over.w j.hom)) w) :
     ∃ N : ℤ, N ≠ 0 ∧ ∃ b : codimensionChowGroup k X.obj.hom p,
@@ -113,7 +113,7 @@ theorem exists_zsmul_eq_codimensionGysin_of_lciGysinRational
       DirectSum ℤ (codimensionChowGroup k Z.obj.hom) :=
     DirectSum.map fun i => codimensionGysin Z.obj.hom X.obj.hom (Over.w j.hom) i
   have key : ∀ t, lciGysinRational (fieldChowSituation k) Z.obj.hom X.obj.hom (Over.w j.hom)
-        (isLocalCompleteIntersectionMorphism_of_smooth_of_smooth j.hom.left X.obj.hom Z.obj.hom
+        (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_smooth_of_smooth j.hom.left X.obj.hom Z.obj.hom
           (Over.w j.hom))
         (GysinMapExists.of_smooth_source j.hom.left X.obj.hom Z.obj.hom (Over.w j.hom)) (eX t) =
       eZ (G.toIntLinearMap.baseChange ℚ t) := by
@@ -273,7 +273,7 @@ theorem cycleClass_pushforward_of_closedImmersion_of_lciGysinRational [CharZero 
     (w : DirectSum ℤ fun i : ℤ => ℚ ⊗[ℤ] chowGroup (fieldChowSituation k) X.obj.hom i)
     (hw : codimensionToRationalChow k Z.obj.hom p α =
       lciGysinRational (fieldChowSituation k) Z.obj.hom X.obj.hom (Over.w j.hom)
-        (isLocalCompleteIntersectionMorphism_of_smooth_of_smooth j.hom.left X.obj.hom Z.obj.hom
+        (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_smooth_of_smooth j.hom.left X.obj.hom Z.obj.hom
           (Over.w j.hom))
         (GysinMapExists.of_smooth_source j.hom.left X.obj.hom Z.obj.hom (Over.w j.hom)) w) :
     W.cycleClass X (p + c) (equidimensionalPushforward j e d p (p + c) (by omega) α) =
@@ -318,7 +318,7 @@ namespace FirstChernClassData.IsCohomologicalChernCharacter
 
 variable {F : Type w} [Field F] [CharZero F] {𝔇 : FirstChernClassData k F}
   {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-    VectorBundleKZero ((SmoothProjectiveScheme.toScheme k).obj X) →
+    AlgebraicGeometry.VectorBundleKZero ((SmoothProjectiveScheme.toScheme k).obj X) →
       ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
   (h : 𝔇.IsCohomologicalChernCharacter ch) (hA1 : 𝔇.CoproductAxiom)
   (hA3 : 𝔇.ProjectiveBundleAxiom) (hA5 : 𝔇.KunnethAxiom)

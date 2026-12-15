@@ -113,10 +113,10 @@ theorem comparisonComp_natTrans_whiskerRight {F G : C ⥤ D} [F.IsContinuous J K
     {ψ : R ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj S}
     (θ : S ⟶ (H.sheafPushforwardContinuous RingCat.{u} K L).obj T)
     (hα : φ ≫ (Functor.sheafPushforwardContinuousNatTrans α RingCat.{u} J K).app S = ψ) :
-    _root_.SheafOfModules.comparisonComp φ θ ≫
+    comparisonComp φ θ ≫
         (Functor.sheafPushforwardContinuousNatTrans (Functor.whiskerRight α H)
           RingCat.{u} J L).app T =
-      _root_.SheafOfModules.comparisonComp ψ θ := by
+      comparisonComp ψ θ := by
   change φ ≫ (G.sheafPushforwardContinuous RingCat.{u} J K).map θ ≫
       (Functor.sheafPushforwardContinuousNatTrans α RingCat.{u} J K).app
         ((H.sheafPushforwardContinuous RingCat.{u} K L).obj T) =
@@ -135,10 +135,10 @@ theorem comparisonComp_natTrans_whiskerLeft {H : C ⥤ D} [H.IsContinuous J K]
     {φ : S ⟶ (G.sheafPushforwardContinuous RingCat.{u} K L).obj T}
     {ψ : S ⟶ (F.sheafPushforwardContinuous RingCat.{u} K L).obj T}
     (hα : φ ≫ (Functor.sheafPushforwardContinuousNatTrans α RingCat.{u} K L).app T = ψ) :
-    _root_.SheafOfModules.comparisonComp θ φ ≫
+    comparisonComp θ φ ≫
         (Functor.sheafPushforwardContinuousNatTrans (Functor.whiskerLeft H α)
           RingCat.{u} J L).app T =
-      _root_.SheafOfModules.comparisonComp θ ψ := by
+      comparisonComp θ ψ := by
   change θ ≫ (H.sheafPushforwardContinuous RingCat.{u} J K).map φ ≫
       (H.sheafPushforwardContinuous RingCat.{u} J K).map
         ((Functor.sheafPushforwardContinuousNatTrans α RingCat.{u} K L).app T) =
@@ -173,8 +173,8 @@ theorem comparisonComp_assoc {C' : Type*} [Category C'] {J' : GrothendieckTopolo
     (φ : R' ⟶ (F.sheafPushforwardContinuous RingCat.{u} J' J).obj R)
     (ψ : R ⟶ (G.sheafPushforwardContinuous RingCat.{u} J K).obj S)
     (θ : S ⟶ (H.sheafPushforwardContinuous RingCat.{u} K L).obj T) :
-    _root_.SheafOfModules.comparisonComp (_root_.SheafOfModules.comparisonComp φ ψ) θ =
-      _root_.SheafOfModules.comparisonComp φ (_root_.SheafOfModules.comparisonComp ψ θ) :=
+    comparisonComp (comparisonComp φ ψ) θ =
+      comparisonComp φ (comparisonComp ψ θ) :=
   rfl
 
 /-! ### The composition comparison of two direct images is an identity -/
@@ -192,7 +192,7 @@ left of a composite of isomorphisms.**  `SheafOfModules.pushforwardComp` is
 `CategoryTheory.Iso.refl`, so composing with it changes nothing. -/
 theorem pushforwardComp_trans {H : _root_.SheafOfModules.{v} S ⥤ _root_.SheafOfModules.{v} R'}
     (e : _root_.SheafOfModules.pushforward.{v}
-      (_root_.SheafOfModules.comparisonComp φ ψ) ≅ H) :
+      (comparisonComp φ ψ) ≅ H) :
     _root_.SheafOfModules.pushforwardComp.{v} φ ψ ≪≫ e = e :=
   Iso.refl_trans e
 
@@ -201,7 +201,7 @@ right of a composite of isomorphisms.** -/
 theorem trans_pushforwardComp_symm
     {H : _root_.SheafOfModules.{v} S ⥤ _root_.SheafOfModules.{v} R'}
     (e : H ≅ _root_.SheafOfModules.pushforward.{v}
-      (_root_.SheafOfModules.comparisonComp φ ψ)) :
+      (comparisonComp φ ψ)) :
     e ≪≫ (_root_.SheafOfModules.pushforwardComp.{v} φ ψ).symm = e :=
   Iso.trans_refl e
 
@@ -219,12 +219,12 @@ theorem isoWhiskerRight_pushforwardCongr₂ {H : C ⥤ D} [H.IsContinuous J K]
     {φ : S ⟶ (G.sheafPushforwardContinuous RingCat.{u} K L).obj T}
     {ψ : S ⟶ (F.sheafPushforwardContinuous RingCat.{u} K L).obj T}
     (he : φ ≫ (Functor.sheafPushforwardContinuousNatTrans e.hom RingCat.{u} K L).app T = ψ)
-    (he' : _root_.SheafOfModules.comparisonComp θ φ ≫
+    (he' : comparisonComp θ φ ≫
         (Functor.sheafPushforwardContinuousNatTrans (Functor.whiskerLeft H e.hom)
           RingCat.{u} J L).app T =
-      _root_.SheafOfModules.comparisonComp θ ψ) :
+      comparisonComp θ ψ) :
     _root_.SheafOfModules.pushforwardCongr₂.{v}
-        (_root_.SheafOfModules.comparisonComp θ φ) (Functor.isoWhiskerLeft H e) he' =
+        (comparisonComp θ φ) (Functor.isoWhiskerLeft H e) he' =
       Functor.isoWhiskerRight (_root_.SheafOfModules.pushforwardCongr₂.{v} φ e he)
         (_root_.SheafOfModules.pushforward.{v} θ) := by
   ext M U x
@@ -240,12 +240,12 @@ theorem isoWhiskerLeft_pushforwardCongr₂ {F G : C ⥤ D} [F.IsContinuous J K]
     {ψ : R ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj S}
     (θ : S ⟶ (H.sheafPushforwardContinuous RingCat.{u} K L).obj T)
     (he : φ ≫ (Functor.sheafPushforwardContinuousNatTrans e.hom RingCat.{u} J K).app S = ψ)
-    (he' : _root_.SheafOfModules.comparisonComp φ θ ≫
+    (he' : comparisonComp φ θ ≫
         (Functor.sheafPushforwardContinuousNatTrans (Functor.whiskerRight e.hom H)
           RingCat.{u} J L).app T =
-      _root_.SheafOfModules.comparisonComp ψ θ) :
+      comparisonComp ψ θ) :
     _root_.SheafOfModules.pushforwardCongr₂.{v}
-        (_root_.SheafOfModules.comparisonComp φ θ) (Functor.isoWhiskerRight e H) he' =
+        (comparisonComp φ θ) (Functor.isoWhiskerRight e H) he' =
       Functor.isoWhiskerLeft (_root_.SheafOfModules.pushforward.{v} θ)
         (_root_.SheafOfModules.pushforwardCongr₂.{v} φ e he) := by
   ext M U x

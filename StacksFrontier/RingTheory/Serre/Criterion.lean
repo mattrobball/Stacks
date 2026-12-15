@@ -30,7 +30,7 @@ properties `(R_1)` and `(S_2)`.
 
 namespace Stacks.Serre.NormalityCriterion
 
-open IsLocalRing RingTheory.Sequence Polynomial
+open _root_.IsLocalRing _root_.RingTheory.Sequence Polynomial
 
 
 
@@ -79,7 +79,7 @@ private lemma one_le_depth_of_maximalIdeal_ne_bot (S : Type u) [CommRing S]
     simpa [IsSMulRegular, Function.Injective] using
       fun a b (hab : x * a = x * b) => mul_left_cancel₀ hx0 hab
   have : Nontrivial (QuotSMulTop x S) := nontrivial_quotSMulTop_of_mem_maximalIdeal S hxm
-  have hreg : IsRegular S [x] := (isRegular_cons_iff S x []).2 ⟨hxreg, IsRegular.nil S _⟩
+  have hreg : RingTheory.Sequence.IsRegular S [x] := (isRegular_cons_iff S x []).2 ⟨hxreg, IsRegular.nil S _⟩
   simpa using Module.le_depth_of_isRegular (maximalIdeal S) (M := S) (rs := [x])
     (by simpa using hxm) hreg
 
@@ -580,7 +580,7 @@ private lemma false_of_mul_eq_zero_of_add_mem_nonZeroDivisors (S : Type u) [Comm
     calc e * algebraMap S Q (u + v)
         = algebraMap S Q u * (algebraMap S Q (u + v) * y) := by rw [hedef]; ring
       _ = algebraMap S Q u := by rw [hyw, mul_one]
-  have heint : IsIntegral S e := (isIdempotentElem_iff.mpr hee).isIntegral
+  have heint : IsIntegral S e := (IsIdempotentElem.isIntegral (isIdempotentElem_iff.mpr hee))
   have hxnot : ∀ c : S, algebraMap S Q c ≠ e := by
     intro c hc
     have hcc : c * c = c := hinjQ (by rw [map_mul, hc, hee])
@@ -883,7 +883,7 @@ prime `𝔭`, the latter inequality being read in `WithBot ℕ∞`. -/
   031P at `k = 1` and `k = 2` with `Ideal.height`, `IsRegularLocalRing`, `ringKrullDim` and \
   `Module.depth` (tag 00LI), the depth inequality being read in `WithBot ℕ∞`. See the module \
   docstring.", ega "IV 5.8.6" "affine case", sga "2 XI 3.11" "more general"]
-public theorem isDomain_and_isIntegrallyClosed_atPrime_iff_isRegularLocalRing_and_min_two_le_depth
+public theorem _root_.Stacks.isDomain_and_isIntegrallyClosed_atPrime_iff_isRegularLocalRing_and_min_two_le_depth
     {R : Type*} [CommRing R] [IsNoetherianRing R] :
     (∀ (p : Ideal R) [p.IsPrime],
         IsDomain (Localization.AtPrime p) ∧ IsIntegrallyClosed (Localization.AtPrime p)) ↔
@@ -891,7 +891,7 @@ public theorem isDomain_and_isIntegrallyClosed_atPrime_iff_isRegularLocalRing_an
           IsRegularLocalRing (Localization.AtPrime p)) ∧
         ∀ (p : Ideal R) [p.IsPrime],
           min 2 (ringKrullDim (Localization.AtPrime p)) ≤
-            (Module.depth (Localization.AtPrime p)
+            (Stacks.Module.depth (Localization.AtPrime p)
               (IsLocalRing.maximalIdeal (Localization.AtPrime p))
               (Localization.AtPrime p) : WithBot ℕ∞) :=
                 by apply Stacks.Serre.NormalityCriterion.solution

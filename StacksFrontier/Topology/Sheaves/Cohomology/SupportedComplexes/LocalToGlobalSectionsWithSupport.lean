@@ -77,7 +77,7 @@ support (Tag 01AT) lies in `Z`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.SupportedSections
 open Stacks.Cohomology.SectionsWithSupport
 open Stacks.Cohomology.SupportedComplexes

@@ -31,7 +31,9 @@ the positive even parts. It also describes membership in the even and positive e
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v
 
@@ -71,7 +73,7 @@ noncomputable def evenPolynomialBasis (B : Type*) [CommRing B] :
 
 noncomputable def dividedPowerPolynomialBasis (B : Type*) [CommRing B] :
     Module.Basis ℕ B (DividedPowerAlgebra B (Unit →₀ B)) :=
-  (_root_.DividedPowers.dividedPowerPolynomialMonomialBasis B
+  (dividedPowerPolynomialMonomialBasis B
     Unit).reindex singletonExponentEquiv.symm
 
 noncomputable def evenPolynomialDPAEquiv (B : Type*) [CommRing B] :
@@ -86,8 +88,8 @@ theorem dividedPowerPolynomialBasis_apply (B : Type*) [CommRing B] (n : ℕ) :
     dividedPowerPolynomialBasis B n =
       DividedPowerAlgebra.dp B n (Finsupp.single () (1 : B)) := by
   rw [dividedPowerPolynomialBasis, Module.Basis.reindex_apply]
-  rw [_root_.DividedPowers.dividedPowerPolynomialMonomialBasis_apply,
-    _root_.DividedPowers.dividedPowerPolynomialMonomial]
+  rw [dividedPowerPolynomialMonomialBasis_apply,
+    dividedPowerPolynomialMonomial]
   cases n with
   | zero =>
       change (Finsupp.single () 0).prod
@@ -644,3 +646,4 @@ private theorem evenDPAPositiveIdeal_map_eq (d : ℕ)
 end Structure
 
 end DividedPowers.TateResolution
+end Stacks

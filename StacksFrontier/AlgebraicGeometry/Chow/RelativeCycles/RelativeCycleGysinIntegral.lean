@@ -125,7 +125,7 @@ theorem cycleAssociatedToClosedSubscheme_subschemeι_comp_congr (C : ChowSituati
 /-- The component cycle of a meromorphic section depends on the structure morphism and the degree
 only through the underlying Weil divisor. -/
 theorem chernComponentCycle_val_congr (C : ChowSituation.{u}) {A : Scheme.{u}} (sA sA' : A ⟶ C.S)
-    [LocallyOfFiniteType sA] [LocallyOfFiniteType sA'] [IsIntegral A] [IsLocallyNoetherian A]
+    [LocallyOfFiniteType sA] [LocallyOfFiniteType sA'] [AlgebraicGeometry.IsIntegral A] [IsLocallyNoetherian A]
     {j j' : ℤ} (hj : schemeDeltaDimension C sA = ((j + 1 : ℤ) : EInt))
     (hj' : schemeDeltaDimension C sA' = ((j' + 1 : ℤ) : EInt)) {L : A.Modules}
     (hL : ∀ x : A, Stacks.Divisors.IsTrivializedNear L x)
@@ -161,7 +161,7 @@ theorem finsum_mul_eq_finsum_subtype_ne_zero {ι : Type*} (m G : ι → ℤ) :
 /-- On an integral scheme of delta-dimension `k + 1` the generic point has relative dimension
 `k + 1`. -/
 theorem relativeDimension_genericPoint_of_schemeDeltaDimension (C : ChowSituation.{u})
-    {W : Scheme.{u}} [IsIntegral W] (sW : W ⟶ C.S) [LocallyOfFiniteType sW] {k : ℤ}
+    {W : Scheme.{u}} [AlgebraicGeometry.IsIntegral W] (sW : W ⟶ C.S) [LocallyOfFiniteType sW] {k : ℤ}
     (hW : schemeDeltaDimension C sW = (k : EInt)) :
     relativeDimension C.dimensionFunction sW (genericPoint W) = k := by
   rw [schemeDeltaDimension_eq_genericPoint] at hW
@@ -170,7 +170,7 @@ theorem relativeDimension_genericPoint_of_schemeDeltaDimension (C : ChowSituatio
 /-- The Gysin cycle of Stacks 02T8 of the fundamental cycle of an integral scheme is the Gysin
 component cycle of the scheme itself. -/
 theorem gysinRule_extendCycleGroup_fundamentalCycle (C : ChowSituation.{u}) {W : Scheme.{u}}
-    [IsIntegral W] (sW : W ⟶ C.S) [LocallyOfFiniteType sW] (k : ℤ)
+    [AlgebraicGeometry.IsIntegral W] (sW : W ⟶ C.S) [LocallyOfFiniteType sW] (k : ℤ)
     (hW : schemeDeltaDimension C sW = ((k + 1 : ℤ) : EInt)) (M : W.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible W.sheaf.obj W.ringCatSheaf.property M]
     (σ : Γ(M, ⊤)) (chern : FirstChernComponentClassRule C sW k) :
@@ -196,7 +196,7 @@ private theorem properPushforward_zeroScheme_gysinComponentCycle_of_le (C : Chow
     {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p] (k : ℤ) (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (s : Γ(L, ⊤)) (chern : FirstChernComponentClassRule C p k) (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (hle : Stacks.Divisors.zeroScheme X L s ≤ W) :
     properPushforward C ((Stacks.Divisors.zeroScheme X L s).subschemeι ≫ p) p
@@ -374,7 +374,7 @@ theorem relativeCycleCap_isRationallyEquivalentToZeroWithin {T : Scheme.{u}} (g 
 
 section IntegralCase
 
-variable {W : Scheme.{u}} [IsIntegral W] (w : W ⟶ Y) [LocallyOfFiniteType w] (k d : ℤ)
+variable {W : Scheme.{u}} [AlgebraicGeometry.IsIntegral W] (w : W ⟶ Y) [LocallyOfFiniteType w] (k d : ℤ)
   (hd : d = (r : ℤ) + k) (hW : schemeDeltaDimension C (w ≫ sY) = ((k + 1 : ℤ) : EInt))
   (M : W.Modules)
   [AlgebraicGeometry.SheafOfModules.IsInvertible W.sheaf.obj W.ringCatSheaf.property M]
@@ -389,7 +389,7 @@ at each point, the sum over the components `Z_x` of `w^*α ∩ [W]` of their mul
 difference of the pushforward of `div(t|_{Z_x})` and the pushed-forward Gysin component cycle of
 `Z_x`. This is `Stacks.Chow.cap_chernComponentCycle_apply`. -/
 theorem relativeCycleCap_chernComponentCycle_sub_gysin_apply
-    (t : M.presheaf.stalk (genericPoint W)) (ht : t ≠ 0) (y : ↥(pullback p w)) :
+    (t : M.presheaf.stalk (genericPoint W)) (ht : t ≠ 0) (y : ↥(Limits.pullback p w)) :
     haveI : AlgebraicGeometry.SheafOfModules.IsInvertible W.presheaf W.ringCatSheaf.property M :=
       Stacks.Divisors.isInvertible_presheaf M
     letI : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian (w ≫ sY)
@@ -708,7 +708,7 @@ include hα in
 delta-dimension `k + 1`, an invertible module `M` on `W` and `σ ∈ Γ(W, M)`,
 `w^*α ∩ i_* i^* [W] - j_* j^*(w^*α ∩ [W])` is rationally equivalent to zero inside the zero
 scheme `E` of the pullback of `σ` to `W ×_Y X`. -/
-theorem relativeCycleCap_gysin_fundamentalCycle {W : Scheme.{u}} [IsIntegral W] (w : W ⟶ Y)
+theorem relativeCycleCap_gysin_fundamentalCycle {W : Scheme.{u}} [AlgebraicGeometry.IsIntegral W] (w : W ⟶ Y)
     [LocallyOfFiniteType w] (k d : ℤ) (hd : d = (r : ℤ) + k)
     (hW : schemeDeltaDimension C (w ≫ sY) = ((k + 1 : ℤ) : EInt)) (M : W.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible W.sheaf.obj W.ringCatSheaf.property M]
@@ -728,7 +728,7 @@ theorem relativeCycleCap_gysin_fundamentalCycle {W : Scheme.{u}} [IsIntegral W] 
                 (bivariantPullbackModule p w M))).extendCycleGroup
             (cycleGroupCongr C _ (by rw [hd]; ring) (relativeCycleCap C sY p r α w (k + 1)
               (fundamentalCycle C (w ≫ sY) (k + 1))))))
-      ((bivariantPullbackZeroScheme p w M σ).support : Set ↥(pullback p w)) := by
+      ((bivariantPullbackZeroScheme p w M σ).support : Set ↥(Limits.pullback p w)) := by
   classical
   have : AlgebraicGeometry.SheafOfModules.IsInvertible W.presheaf W.ringCatSheaf.property M :=
     Stacks.Divisors.isInvertible_presheaf M
@@ -739,7 +739,7 @@ theorem relativeCycleCap_gysin_fundamentalCycle {W : Scheme.{u}} [IsIntegral W] 
   · -- the section vanishes: everything is a first Chern class
     obtain ⟨t, ht⟩ := Stacks.Divisors.exists_ne_zero_genericStalk_of_isInvertible M
     have hEσ :
-        ((bivariantPullbackZeroScheme p w M σ).support : Set ↥(pullback p w)) = Set.univ := by
+        ((bivariantPullbackZeroScheme p w M σ).support : Set ↥(Limits.pullback p w)) = Set.univ := by
       have h0 : bivariantPullbackSection p w M σ = 0 := by
         rw [bivariantPullbackSection, hσ, map_zero]
       rw [bivariantPullbackZeroScheme, h0, Stacks.Divisors.zeroScheme_zero_eq_bot,

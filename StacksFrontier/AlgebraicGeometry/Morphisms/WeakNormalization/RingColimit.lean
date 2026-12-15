@@ -55,13 +55,15 @@ carrier of the colimit in `CommAlgCat A`, which exposes the colimit's commutativ
 * [Stacks Project, Tag 0EUR](https://stacks.math.columbia.edu/tag/0EUR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- A scheme morphism induces isomorphisms on residue fields if its canonical residue-field
 map at every point is an isomorphism. -/
@@ -73,6 +75,7 @@ end AlgebraicGeometry.Scheme.Hom
 noncomputable section
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- A small collection of explicit representatives for finitely presented `A`-algebras. -/
 structure FinitelyPresentedAlgebraPresentation (A : Type u) [CommRing A] where
@@ -118,8 +121,8 @@ end FinitelyPresentedAlgebraPresentation
 /-- The small category of finite presentations whose spectra are subintegral over `Spec A`. -/
 abbrev SeminormalizationIndex (A : Type u) [CommRing A] :=
   ObjectProperty.FullSubcategory (fun P : FinitelyPresentedAlgebraPresentation A ↦
-    UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A P.algebra))) ∧
-      Scheme.Hom.InducesResidueFieldIsomorphisms
+    AlgebraicGeometry.UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A P.algebra))) ∧
+      AlgebraicGeometry.Scheme.Hom.InducesResidueFieldIsomorphisms
         (Spec.map (CommRingCat.ofHom (algebraMap A P.algebra))))
 
 /-- The diagram of all finite-presentation representatives which are subintegral over `A`. -/
@@ -140,7 +143,7 @@ finite presentation over the base and a universal homeomorphism on spectra. -/
 abbrev absoluteWeakNormalizationObject (A : Type u) [CommRing A] :
     ObjectProperty (CommAlgCat.{u} A) :=
   fun B => Algebra.FinitePresentation A B ∧
-    UniversalHomeomorphism (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)
+    AlgebraicGeometry.UniversalHomeomorphism (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)
 
 /-- The relevant finitely presented algebras form an essentially small object property. -/
 instance absoluteWeakNormalizationObject_essentiallySmall (A : Type u) [CommRing A] :
@@ -183,7 +186,7 @@ instance absoluteWeakNormalizationDiagram_obj_finitePresentation (A : Type u) [C
 universal homeomorphism. -/
 instance absoluteWeakNormalizationDiagram_obj_universalHomeomorphism (A : Type u) [CommRing A]
     (B : AbsoluteWeakNormalizationIndex A) :
-    UniversalHomeomorphism (Scheme.Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.UniversalHomeomorphism (Scheme.Spec.map (CommRingCat.ofHom
       (algebraMap A ((absoluteWeakNormalizationDiagram A).obj B))).op) :=
   ((equivSmallModel.{u}
     ((absoluteWeakNormalizationObject A).FullSubcategory)).inverse.obj B).property.2
@@ -200,3 +203,4 @@ end Algebra
 end
 
 end
+end Stacks

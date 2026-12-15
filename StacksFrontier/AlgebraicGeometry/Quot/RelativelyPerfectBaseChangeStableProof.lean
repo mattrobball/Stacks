@@ -62,6 +62,7 @@ Nothing here is registered.  The covering step follows the route of
 * [Stacks Project, Tag 0DLD](https://stacks.math.columbia.edu/tag/0DLD)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtaleRingedToposHom_additive
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtale_additive
@@ -73,7 +74,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.SheafOfModules.DerivedTensorProduct (hasTorAmplitudeCanonical_derivedModuleFiber
   hasTorAmplitudeCanonical_derivedModuleFiber_over_iff
   locallyHasFiniteTorDimension_of_stalkwise_family)
@@ -81,6 +82,7 @@ open Stacks.SheafOfModules.DerivedTensorProduct (hasTorAmplitudeCanonical_derive
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWeakSheafify_over
   AlgebraicGeometry.Space.inverseImageRingedSite_wEqualsLocallyBijective_over
@@ -101,7 +103,7 @@ attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWea
   Stacks.SheafOfModules.DerivedTensorProduct.sliceHasMapBifunctor
   AlgebraicGeometry.Space.instModulesHasDerivedCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Charts of the source over good objects of the target cover.** Let `g' : X' ⟶ X` be a
 morphism of algebraic spaces and `P` a property of the objects of the small étale site of `X`
@@ -130,7 +132,7 @@ theorem generate_mem_topology_chartsOver_of_cover {X' X : AlgebraicSpaces B S hS
   obtain ⟨T', π, p', hp', -, w', hw'₁, -⟩ :=
     exists_chart_pullback B S hS g' V₁ q₁ hq₁ (m' ≫ m'') z₁ w hw.symm
   refine ⟨T', π ≫ π₁, Sieve.le_generate _ _ _ ⟨W', p', hp', hmono m' (hR₀P m'' hm'')⟩, w', ?_⟩
-  rw [Functor.map_comp, Functor.map_comp, Scheme.Hom.comp_apply, hw'₁, hz₁]
+  rw [Functor.map_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hw'₁, hz₁]
 
 /-- **The Tor clause of relative perfectness survives pullback along any cartesian square**,
 Stacks 0DKD (1).  Let `φ : Z ⟶ W`, `p : Z ⟶ V`, `q : W ⟶ U`, `h : V ⟶ U` be a cartesian square
@@ -316,7 +318,7 @@ theorem relativelyPerfectBaseChangeStable : RelativelyPerfectBaseChangeStable B 
 
 namespace RelativeDescentSituation
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : RelativeDescentSituation B S hS hZ I)
 
 /-- **Clause (1) of Stacks 0DKW**: the transition functors `Lf_{ji}^*` carry `Yᵢ`-perfect
@@ -371,3 +373,4 @@ end ComplexesSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

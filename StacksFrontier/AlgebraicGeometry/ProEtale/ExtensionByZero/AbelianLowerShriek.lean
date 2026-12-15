@@ -89,13 +89,15 @@ affine ind-étale site is not available, as set out in
 * [Stacks Project, Tag 098X](https://stacks.math.columbia.edu/tag/098X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w w'
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 section FreeAbelianSheaf
 
@@ -125,9 +127,10 @@ end FreeAbelianSheaf
 end CategoryTheory.Sheaf
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigProetaleSite.{u}) {Z X : B.Scheme} (i : Z ⟶ X)
-  [IsAffine X.obj] [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)]
+  [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
 
 /-- The direct image on the affine ind-étale sites of a closed immersion of affine schemes is
 fully faithful, for sheaves with values in an arbitrary category: it is restriction along base
@@ -142,7 +145,7 @@ def affineIndEtaleBaseChangePushforward_fullyFaithful (A : Type w) [Category.{w'
   have hl := Classical.choice (affineIndEtaleLift_fullyFaithful B i)
   haveI : (affineIndEtaleLift B i).Full := hl.full
   haveI : (affineIndEtaleLift B i).Faithful := hl.faithful
-  exact Functor.fullyFaithfulSheafPushforwardContinuousOfAdjoint A (affineIndEtaleBaseChange B i)
+  exact CategoryTheory.Functor.fullyFaithfulSheafPushforwardContinuousOfAdjoint A (affineIndEtaleBaseChange B i)
     (Classical.choice (affineIndEtaleLift_adj_baseChange B i))
     (AffineIndEtaleProetale.topology B X) (AffineIndEtaleProetale.topology B Z)
 
@@ -152,11 +155,11 @@ defined at the free abelian sheaf `Z_V^#`, with value `Z_{v(V)}^#`:
 `Mor(Z_V^#, i^{-1}F) = (i^{-1}F)(V) = F(v(V)) = Mor(Z_{v(V)}^#, F)`, the middle equality being
 Stacks 09BL (2) for abelian sheaves. -/
 theorem leftAdjointObjIsDefined_freeAbelianSheaf (V : AffineIndEtaleProetale B Z)
-    (hV : (AffineIndEtaleProetale.topology B Z).IsWeaklyContractible V) :
+    (hV : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (AffineIndEtaleProetale.topology B Z) V)) :
     (Functor.sheafPullbackConstruction.sheafPullback (affineIndEtaleBaseChange B i)
         AddCommGrpCat.{u + 1} (AffineIndEtaleProetale.topology B X)
         (AffineIndEtaleProetale.topology B Z)).leftAdjointObjIsDefined
-      (Sheaf.freeAbelianSheaf (AffineIndEtaleProetale.topology B Z) V) := by
+      (CategoryTheory.Sheaf.freeAbelianSheaf (AffineIndEtaleProetale.topology B Z) V) := by
   have e₂ : Functor.sheafPullbackConstruction.sheafPullback (affineIndEtaleBaseChange B i)
         AddCommGrpCat.{u + 1} (AffineIndEtaleProetale.topology B X)
         (AffineIndEtaleProetale.topology B Z) ⋙
@@ -169,13 +172,13 @@ theorem leftAdjointObjIsDefined_freeAbelianSheaf (V : AffineIndEtaleProetale B Z
   have e : Functor.sheafPullbackConstruction.sheafPullback (affineIndEtaleBaseChange B i)
         AddCommGrpCat.{u + 1} (AffineIndEtaleProetale.topology B X)
         (AffineIndEtaleProetale.topology B Z) ⋙
-      coyoneda.obj (op (Sheaf.freeAbelianSheaf (AffineIndEtaleProetale.topology B Z) V)) ≅
-      coyoneda.obj (op (Sheaf.freeAbelianSheaf (AffineIndEtaleProetale.topology B X)
+      coyoneda.obj (op (CategoryTheory.Sheaf.freeAbelianSheaf (AffineIndEtaleProetale.topology B Z) V)) ≅
+      coyoneda.obj (op (CategoryTheory.Sheaf.freeAbelianSheaf (AffineIndEtaleProetale.topology B X)
         ((affineIndEtaleLift B i).obj V))) :=
     Functor.isoWhiskerLeft _
-        (Sheaf.coyonedaFreeAbelianSheafIso (AffineIndEtaleProetale.topology B Z) V) ≪≫
+        (CategoryTheory.Sheaf.coyonedaFreeAbelianSheafIso (AffineIndEtaleProetale.topology B Z) V) ≪≫
       Functor.isoWhiskerRight e₂ (forget AddCommGrpCat.{u + 1}) ≪≫
-      (Sheaf.coyonedaFreeAbelianSheafIso (AffineIndEtaleProetale.topology B X)
+      (CategoryTheory.Sheaf.coyonedaFreeAbelianSheafIso (AffineIndEtaleProetale.topology B X)
         ((affineIndEtaleLift B i).obj V)).symm
   rw [Functor.leftAdjointObjIsDefined_iff]
   exact corepresentable_of_natIso _ e.symm
@@ -187,7 +190,7 @@ site of `Z`: pairs `(V, s)` of a weakly contractible object `V` and a section of
 abbrev abelianPresentationIndex
     (Y : Sheaf (AffineIndEtaleProetale.topology B Z) AddCommGrpCat.{u + 1}) :=
   Σ V : ObjectProperty.FullSubcategory
-      ((AffineIndEtaleProetale.topology B Z).IsWeaklyContractible :
+      ((CategoryTheory.GrothendieckTopology.IsWeaklyContractible (AffineIndEtaleProetale.topology B Z)) :
         ObjectProperty (AffineIndEtaleProetale B Z)),
     ToType (Y.obj.obj (op V.obj))
 
@@ -224,28 +227,28 @@ theorem exists_epi_leftAdjointObjIsDefined_abelian
   let c₂ := (F₁ ⋙ F₂).mapCocone (colimit.cocone Dpsh)
   have hc₂ : IsColimit c₂ := isColimitOfPreserves (F₁ ⋙ F₂) (colimit.isColimit Dpsh)
   let e : ∀ W : AffineIndEtaleProetale B Z,
-      coyoneda.obj (op (Sheaf.freeAbelianSheaf (AffineIndEtaleProetale.topology B Z) W)) ≅
+      coyoneda.obj (op (CategoryTheory.Sheaf.freeAbelianSheaf (AffineIndEtaleProetale.topology B Z) W)) ≅
         (sheafSections (AffineIndEtaleProetale.topology B Z) AddCommGrpCat.{u + 1}).obj (op W) ⋙
           forget AddCommGrpCat.{u + 1} :=
-    fun W ↦ Sheaf.coyonedaFreeAbelianSheafIso (AffineIndEtaleProetale.topology B Z) W
+    fun W ↦ CategoryTheory.Sheaf.coyonedaFreeAbelianSheafIso (AffineIndEtaleProetale.topology B Z) W
   let π : c₂.pt ⟶ Y :=
     hc₂.desc ⟨Y, Discrete.natTrans (fun j ↦ (e j.as.1.obj).inv.app Y j.as.2)⟩
   refine ⟨c₂.pt, π, ?_, ?_⟩
   · have hsurj : ∀ ⦃W : AffineIndEtaleProetale B Z⦄,
-        (AffineIndEtaleProetale.topology B Z).IsWeaklyContractible W →
+        (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (AffineIndEtaleProetale.topology B Z) W) →
         Function.Surjective (π.hom.app (op W)) := by
       intro W hW t
-      let α : Sheaf.freeAbelianSheaf (AffineIndEtaleProetale.topology B Z) W ⟶ c₂.pt :=
+      let α : CategoryTheory.Sheaf.freeAbelianSheaf (AffineIndEtaleProetale.topology B Z) W ⟶ c₂.pt :=
         c₂.ι.app (Discrete.mk ⟨⟨W, hW⟩, t⟩)
       refine ⟨(e W).hom.app c₂.pt α, ?_⟩
-      have hfac : (coyoneda.obj (op (Sheaf.freeAbelianSheaf
+      have hfac : (coyoneda.obj (op (CategoryTheory.Sheaf.freeAbelianSheaf
           (AffineIndEtaleProetale.topology B Z) W))).map π α = (e W).inv.app Y t :=
         hc₂.fac _ (Discrete.mk ⟨⟨W, hW⟩, t⟩)
       have hnat := (e W).hom.naturality_apply π α
       rw [hfac] at hnat
       simpa using hnat.symm
     have h₁ : Presheaf.IsLocallySurjective (AffineIndEtaleProetale.topology B Z) π.hom :=
-      Presheaf.isLocallySurjective_of_hasEnoughObjects_surjective
+      CategoryTheory.Presheaf.isLocallySurjective_of_hasEnoughObjects_surjective
         (AffineIndEtaleProetale.topology B Z) π.hom
         (affineIndEtaleProetale_hasEnough_weaklyContractible B Z) hsurj
     have : Sheaf.IsLocallySurjective π :=
@@ -270,7 +273,7 @@ def abelianSmallProetalePushforward_fullyFaithful :
   haveI : (affineIndEtaleBaseChange B i).IsContinuous
       (AffineIndEtaleProetale.topology B X) (AffineIndEtaleProetale.topology B Z) :=
     affineIndEtaleBaseChange_isContinuous B i
-  exact Functor.fullyFaithful_rightAdjoint_of_isoCompEquivalence
+  exact CategoryTheory.Functor.fullyFaithful_rightAdjoint_of_isoCompEquivalence
     (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous
       (smallProetaleBaseChange B Z X i) AddCommGrpCat.{u + 1}
       (SmallProetale.topology B X.obj X.property)
@@ -333,7 +336,7 @@ instance isRightAdjoint_abelianSmallProetaleSheafPullback :
     (Functor.sheafPullbackConstruction.sheafPullback (smallProetaleBaseChange B Z X i)
       AddCommGrpCat.{u + 1} (SmallProetale.topology B X.obj X.property)
       (SmallProetale.topology B Z.obj Z.property)).IsRightAdjoint :=
-  Functor.isRightAdjoint_of_isoCompEquivalence _ _ _ _
+  CategoryTheory.Functor.isRightAdjoint_of_isoCompEquivalence _ _ _ _
     (affineIndEtaleSheafPullbackRestrictionIsoOfCategory B i AddCommGrpCat.{u + 1})
 
 /-- **Stacks 09BL (4), the functor.** The left adjoint `i_!` of the inverse image on abelian
@@ -395,3 +398,4 @@ def abelianSmallProetaleLowerShriek_fullyFaithful :
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

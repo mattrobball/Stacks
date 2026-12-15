@@ -20,19 +20,22 @@ Further results on fpqc descent for the functor of points of a formal scheme.
   morphism `T' ⟶ T`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite TopologicalRing
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite TopologicalRing
 
 universe u
 
 namespace CategoryTheory.Presieve
+open scoped _root_.CategoryTheory.Presieve
 
 variable {C : Type*} [Category* C] {P : Cᵒᵖ ⥤ Type*}
 
 end CategoryTheory.Presieve
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Spf
 
@@ -48,7 +51,7 @@ Transporting along the isomorphism reduces this to
 @[stacks 0AI2 "sheaf condition with gluing, for a formal scheme isomorphic to a formal spectrum"]
 theorem isSheaf_fpqcTopology_formalSchemePoints_of_isoSpf {X : FormalScheme.{u}}
     (hA : IsAdmissible A) (e : X ≅ spfFormalScheme A hA) :
-    Presieve.IsSheaf Scheme.fpqcTopology.{u} (formalSchemePoints X) :=
+    Presieve.IsSheaf AlgebraicGeometry.Scheme.fpqcTopology.{u} (formalSchemePoints X) :=
   Presieve.isSheaf_iso _ (formalSchemePointsFunctor.mapIso e).symm
     (isSheaf_fpqcTopology_formalSchemePoints_spfFormalScheme A hA)
 
@@ -85,10 +88,10 @@ theorem isoRestrict_hom_ext {Z W X : LTRS.{u}} (V : Opens X) (χ : W ≅ X.restr
 /-- The local step of `AlgebraicGeometry.exists_comp_eq_of_flat_surjective`: if `f` maps the
 preimage `p⁻¹(W)` of an open `W` of `T` into an affine formal chart `𝔛|_𝔘 ≅ Spf A`, then the
 restriction of `f` to `T' ×_T W` descends to a point of `𝔛` over `W`. -/
-theorem exists_comp_eq_pullback_snd_of_isoSpf (X : FormalScheme.{u}) {T T' : Scheme.{u}}
-    (p : T' ⟶ T) [Flat p] [Surjective p] [QuasiCompact p]
+theorem exists_comp_eq_pullback_snd_of_isoSpf (X : FormalScheme.{u}) {T T' : AlgebraicGeometry.Scheme.{u}}
+    (p : T' ⟶ T) [AlgebraicGeometry.Flat p] [AlgebraicGeometry.Surjective p] [AlgebraicGeometry.QuasiCompact p]
     (f : schemeToFormalScheme.obj T' ⟶ X)
-    (hcompat : ∀ {Z : Scheme.{u}} (q₁ q₂ : Z ⟶ T'), q₁ ≫ p = q₂ ≫ p →
+    (hcompat : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (q₁ q₂ : Z ⟶ T'), q₁ ≫ p = q₂ ≫ p →
       schemeToFormalScheme.map q₁ ≫ f = schemeToFormalScheme.map q₂ ≫ f)
     (W : T.Opens) (U : Opens X.obj) (A : Type u) [CommRing A] [TopologicalSpace A]
     [IsTopologicalRing A] [IsLinearTopology A A] (hA : IsAdmissible A)
@@ -117,7 +120,7 @@ theorem exists_comp_eq_pullback_snd_of_isoSpf (X : FormalScheme.{u}) {T T' : Sch
         ≫ (χ.inv ≫ X.obj.ofRestrict U) = (schemeToFormalScheme.map a ≫ f).hom
     rw [Category.assoc, Iso.hom_inv_id_assoc]
     exact liftToRestrict_comp_ofRestrict U _ hrange
-  have hptcompat : ∀ {Z : Scheme.{u}} (q₁ q₂ : Z ⟶ pullback p W.ι), q₁ ≫ b = q₂ ≫ b →
+  have hptcompat : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (q₁ q₂ : Z ⟶ pullback p W.ι), q₁ ≫ b = q₂ ≫ b →
       schemeToFormalScheme.map q₁ ≫ pt = schemeToFormalScheme.map q₂ ≫ pt := by
     intro Z q₁ q₂ hq
     have h₂ : (schemeToFormalScheme.map q₁ ≫ pt) ≫ ι₀
@@ -130,7 +133,7 @@ theorem exists_comp_eq_pullback_snd_of_isoSpf (X : FormalScheme.{u}) {T T' : Sch
   obtain ⟨s, hs, -⟩ := Presieve.isSheafFor_singleton.1
     ((Presieve.isSheafFor_iff_generate (Presieve.singleton b)).2
       (isSheaf_fpqcTopology_formalSchemePoints_spfFormalScheme A hA _
-        (Scheme.Hom.generate_singleton_mem_propQCTopology (P := @Flat) b inferInstance)))
+        (AlgebraicGeometry.Scheme.Hom.generate_singleton_mem_propQCTopology (P := @AlgebraicGeometry.Flat) b inferInstance)))
     pt fun {_} q₁ q₂ hq => hptcompat q₁ q₂ hq
   have hsb : schemeToFormalScheme.map b ≫ s = pt := hs
   exact ⟨s ≫ ι₀, hptι.symm.trans
@@ -140,15 +143,15 @@ theorem exists_comp_eq_pullback_snd_of_isoSpf (X : FormalScheme.{u}) {T T' : Sch
 /-- The gluing step of `AlgebraicGeometry.exists_comp_eq_of_flat_surjective`: for a flat surjective
 `p : T' ⟶ T`, if the restriction of `f` descends over every member of an open cover of `T`, then
 `f` descends to a point of `𝔛` over `T`. -/
-theorem exists_comp_eq_of_opensCover_of_flat (X : FormalScheme.{u}) {T T' : Scheme.{u}}
-    (p : T' ⟶ T) [Flat p] [Surjective p] (f : schemeToFormalScheme.obj T' ⟶ X) {ι : Type*}
+theorem exists_comp_eq_of_opensCover_of_flat (X : FormalScheme.{u}) {T T' : AlgebraicGeometry.Scheme.{u}}
+    (p : T' ⟶ T) [AlgebraicGeometry.Flat p] [AlgebraicGeometry.Surjective p] (f : schemeToFormalScheme.obj T' ⟶ X) {ι : Type*}
     (V : ι → T.Opens) (hV : iSup V = ⊤)
     (s : ∀ i, schemeToFormalScheme.obj (V i).toScheme ⟶ X)
     (hs : ∀ i, schemeToFormalScheme.map (pullback.fst p (V i).ι) ≫ f
       = schemeToFormalScheme.map (pullback.snd p (V i).ι) ≫ s i) :
     ∃ t : schemeToFormalScheme.obj T ⟶ X, schemeToFormalScheme.map p ≫ t = f := by
   -- Reading a local descent off on any pair of legs over `T` and `V z`.
-  have hkey : ∀ (z : ι) (Z : Scheme.{u}) (u : Z ⟶ T') (w : Z ⟶ (V z).toScheme),
+  have hkey : ∀ (z : ι) (Z : AlgebraicGeometry.Scheme.{u}) (u : Z ⟶ T') (w : Z ⟶ (V z).toScheme),
       u ≫ p = w ≫ (V z).ι →
       schemeToFormalScheme.map w ≫ s z = schemeToFormalScheme.map u ≫ f := by
     intro z Z u w hcomm
@@ -176,7 +179,7 @@ theorem exists_comp_eq_of_opensCover_of_flat (X : FormalScheme.{u}) {T T' : Sche
     (V := fun z : ι => pullback p (V z).ι)
     (fun z => pullback.fst p (V z).ι) (fun _ => inferInstance) (fun y => ?_) fun z => ?_
   · obtain ⟨i, hi⟩ := Opens.mem_iSup.1 (by rw [hV]; trivial : p.base y ∈ iSup V)
-    obtain ⟨q, hq, -⟩ := Scheme.Pullback.exists_preimage_pullback (f := p) (g := (V i).ι)
+    obtain ⟨q, hq, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := p) (g := (V i).ι)
       y ⟨p.base y, hi⟩ rfl
     exact ⟨i, q, hq⟩
   · have ht' : schemeToFormalScheme.map (V z).ι ≫ t = s z := ht z
@@ -201,9 +204,9 @@ fibres. Over an open of `T` on which the descended map stays inside one affine f
 `𝔛|_𝔘 ≅ Spf A`, the restriction of `f` descends because `h_{Spf A}` is already known to be an
 fpqc sheaf; such opens cover `T`, and the local descents glue because `h_𝔛` is a Zariski sheaf
 and is separated for the fpqc topology. -/
-theorem exists_comp_eq_of_flat_surjective (X : FormalScheme.{u}) {T T' : Scheme.{u}} (p : T' ⟶ T)
-    [Flat p] [Surjective p] [QuasiCompact p] (f : schemeToFormalScheme.obj T' ⟶ X)
-    (hcompat : ∀ {Z : Scheme.{u}} (q₁ q₂ : Z ⟶ T'), q₁ ≫ p = q₂ ≫ p →
+theorem exists_comp_eq_of_flat_surjective (X : FormalScheme.{u}) {T T' : AlgebraicGeometry.Scheme.{u}} (p : T' ⟶ T)
+    [AlgebraicGeometry.Flat p] [AlgebraicGeometry.Surjective p] [AlgebraicGeometry.QuasiCompact p] (f : schemeToFormalScheme.obj T' ⟶ X)
+    (hcompat : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (q₁ q₂ : Z ⟶ T'), q₁ ≫ p = q₂ ≫ p →
       schemeToFormalScheme.map q₁ ≫ f = schemeToFormalScheme.map q₂ ≫ f) :
     ∃ t : schemeToFormalScheme.obj T ⟶ X, schemeToFormalScheme.map p ≫ t = f := by
   classical
@@ -212,10 +215,10 @@ theorem exists_comp_eq_of_flat_surjective (X : FormalScheme.{u}) {T T' : Scheme.
   have hfib : ∀ a b : T', p.base a = p.base b →
       f.hom.toHom.base a = f.hom.toHom.base b := by
     intro a b hab
-    obtain ⟨c, rfl, rfl⟩ := Scheme.Pullback.exists_preimage_pullback a b hab
+    obtain ⟨c, rfl, rfl⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback a b hab
     exact congrArg (fun m : schemeToFormalScheme.obj (pullback p p) ⟶ X => m.hom.toHom.base c)
       (hcompat (pullback.fst p p) (pullback.snd p p) pullback.condition)
-  have hquot : Topology.IsQuotientMap (⇑p) := Flat.isQuotientMap_of_surjective p
+  have hquot : Topology.IsQuotientMap (⇑p) := AlgebraicGeometry.Flat.isQuotientMap_of_surjective p
   -- The points of `T` all of whose `p`-preimages are sent into a given open form an open set.
   have hopen : ∀ x : ↥X.obj, IsOpen {y : ↥T |
       ∀ w : ↥T', p.base w = y → f.hom.toHom.base w ∈ U x} := by
@@ -254,3 +257,4 @@ theorem exists_comp_eq_of_flat_surjective (X : FormalScheme.{u}) {T T' : Scheme.
 end AlgebraicGeometry
 
 end
+end Stacks

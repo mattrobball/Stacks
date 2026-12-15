@@ -36,13 +36,15 @@ again of this kind.
   inverse pushforwards of sheaves of modules.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w
 
 namespace AlgebraicGeometry.RingedToposSiteHom
+open scoped _root_.AlgebraicGeometry
 
 section Constant
 
@@ -207,3 +209,4 @@ end Constant
 end AlgebraicGeometry.RingedToposSiteHom
 
 end
+end Stacks

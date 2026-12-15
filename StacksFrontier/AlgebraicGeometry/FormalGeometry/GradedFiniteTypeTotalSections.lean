@@ -41,7 +41,7 @@ universe u
 
 namespace Stacks.Coherent
 
-open SheafOfModules.GradedModule (totalFun totalFunHom totalLinearMap)
+open _root_.Stacks.SheafOfModules.GradedModule (totalFun totalFunHom totalLinearMap)
 
 variable {X : Scheme.{u}} {A : SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
   [A.IsCommutative] (M : SheafOfModules.GradedModule.{u, u, u} A)
@@ -230,7 +230,7 @@ theorem isFiniteTypeOnAffine_of_injective {N : SheafOfModules.GradedModule.{u, u
   refine isFiniteTypeOnAffine_of_forall_moduleFinite M fun U => ?_
   have := hnoeth U
   have := moduleFinite_total_of_isFiniteTypeOnAffine N hN U
-  have : IsNoetherian (A.toPresheafGradedAlgebra.Total (op U.val)) (totalOn N U) :=
+  have : _root_.IsNoetherian (A.toPresheafGradedAlgebra.Total (op U.val)) (totalOn N U) :=
     inferInstance
   exact Module.Finite.of_injective (totalLinearMap f (op U.val))
     (SheafOfModules.GradedModule.injective_totalAddHom f (op U.val) (hinj U))

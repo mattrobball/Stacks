@@ -42,6 +42,7 @@ neighbourhood `interior (closure Z)` meets `U` in a nonempty open subset of `U` 
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite
 
 open scoped nonZeroDivisors
@@ -49,8 +50,9 @@ open scoped nonZeroDivisors
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- A power of a nonzerodivisor only annihilates what the element itself annihilates: if `f * b`
 is nilpotent and `b` is a nonzerodivisor, then `f` is nilpotent. -/
@@ -63,12 +65,12 @@ theorem isNilpotent_of_isNilpotent_mul_of_mem_nonZeroDivisors {R : Type*} [CommR
 
 /-- On an affine open `U` of a scheme, the basic open set of a nonzerodivisor `b ∈ Γ(X, U)` meets
 every nonempty open subset of `U`: it is dense in `U`. -/
-theorem inf_basicOpen_ne_bot_of_mem_nonZeroDivisors {U : X.Opens} (hU : IsAffineOpen U)
+theorem inf_basicOpen_ne_bot_of_mem_nonZeroDivisors {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     {b : Γ(X, U)} (hb : b ∈ (Γ(X, U))⁰) {W : X.Opens} (hWU : W ≤ U) (hW : W ≠ ⊥) :
     W ⊓ X.basicOpen b ≠ ⊥ := by
   obtain ⟨x, hx⟩ := W.ne_bot_iff_nonempty.mp hW
   obtain ⟨f, hfW, hxf⟩ := hU.exists_basicOpen_le (V := W) ⟨x, hx⟩ (hWU hx)
-  have hnil := Scheme.isNilpotent_iff_basicOpen_eq_bot_of_isCompact hU.isCompact
+  have hnil := AlgebraicGeometry.Scheme.isNilpotent_iff_basicOpen_eq_bot_of_isCompact hU.isCompact
   have hmul : X.basicOpen (f * b) ≠ ⊥ := fun hbot =>
     (X.basicOpen f).ne_bot_iff_nonempty.mpr ⟨x, hxf⟩ ((hnil f).mp
       (isNilpotent_of_isNilpotent_mul_of_mem_nonZeroDivisors hb ((hnil _).mpr hbot)))
@@ -80,7 +82,7 @@ theorem inf_basicOpen_ne_bot_of_mem_nonZeroDivisors {U : X.Opens} (hU : IsAffine
 scheme, the part of `U` where a nonzerodivisor `b ∈ Γ(X, U)` vanishes is a nowhere dense subset
 of `X`. -/
 theorem isNowhereDense_sdiff_basicOpen_of_mem_nonZeroDivisors {U : X.Opens}
-    (hU : IsAffineOpen U) {b : Γ(X, U)} (hb : b ∈ (Γ(X, U))⁰) :
+    (hU : AlgebraicGeometry.IsAffineOpen U) {b : Γ(X, U)} (hb : b ∈ (Γ(X, U))⁰) :
     IsNowhereDense ((U : Set X) \ (X.basicOpen b : Set X)) := by
   set Z : Set X := (U : Set X) \ (X.basicOpen b : Set X) with hZdef
   have hcl : closure Z ⊆ (X.basicOpen b : Set X)ᶜ :=
@@ -100,3 +102,4 @@ theorem isNowhereDense_sdiff_basicOpen_of_mem_nonZeroDivisors {U : X.Opens}
   exact hcl (interior_subset hzW.1) hzb
 
 end AlgebraicGeometry
+end Stacks

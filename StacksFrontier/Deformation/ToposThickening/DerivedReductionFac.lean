@@ -54,7 +54,7 @@ universe d d₀ v' u u'
 
 /-- The map between left derived functors induced by the identity of `F` is compatible with the
 two comparisons. -/
-private theorem whiskerLeft_leftDerivedNatTrans_id_comp {A B E : Type*} [Category A] [Category B]
+private theorem _root_.Stacks.whiskerLeft_leftDerivedNatTrans_id_comp {A B E : Type*} [Category A] [Category B]
     [Category E] {L : A ⥤ E} {F : A ⥤ B} {LF LF' : E ⥤ B} (α : L ⋙ LF ⟶ F) (α' : L ⋙ LF' ⟶ F)
     (W : MorphismProperty A) [L.IsLocalization W] [LF.IsLeftDerivedFunctor α W]
     [LF'.IsLeftDerivedFunctor α' W] :
@@ -63,7 +63,7 @@ private theorem whiskerLeft_leftDerivedNatTrans_id_comp {A B E : Type*} [Categor
 
 namespace Deformation.ComplexLift
 
-open AlgebraicGeometry.RingedSite Stacks.SheafOfModules
+open _root_.Stacks.AlgebraicGeometry.RingedSite Stacks.SheafOfModules
 
 variable {C : Type u'} [Category.{v'} C] {J : GrothendieckTopology C}
 variable [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -74,12 +74,12 @@ variable [HasDerivedCategory.{d₀} (SheafOfModules.{u} (Stacks.SheafOfModules.T
 
 omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] in
 /-- **The identification of two derived base changes is compatible with their comparisons.** -/
-theorem baseChangeIso_fac (T T' : DerivedExtensionOfScalars.{d, d₀} f) :
+theorem _root_.Stacks.Deformation.ComplexLift.baseChangeIso_fac (T T' : Stacks.Deformation.ComplexLift.DerivedExtensionOfScalars.{d, d₀} f) :
     Functor.whiskerLeft DerivedCategory.Q
-          (DerivedExtensionOfScalars.baseChangeIso T T').hom ≫
+          (Stacks.Deformation.ComplexLift.DerivedExtensionOfScalars.baseChangeIso T T').hom ≫
         T'.comparison =
       T.comparison :=
-  whiskerLeft_leftDerivedNatTrans_id_comp T.comparison T'.comparison
+  Stacks.whiskerLeft_leftDerivedNatTrans_id_comp T.comparison T'.comparison
     (HomologicalComplex.quasiIso _ _)
 
 omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] in
@@ -87,64 +87,64 @@ omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] in
 are instances of uniqueness of left derived functors at the identity isomorphism of degreewise
 extension of scalars, so their composite is the identity. This is what lets the transport of a
 reduction triangle from the constructed derived base change to an arbitrary one be undone. -/
-theorem baseChangeIso_trans (T T' : DerivedExtensionOfScalars.{d, d₀} f) :
-    (DerivedExtensionOfScalars.baseChangeIso T T').hom ≫
-        (DerivedExtensionOfScalars.baseChangeIso T' T).hom = 𝟙 T.baseChange := by
+theorem _root_.Stacks.Deformation.ComplexLift.baseChangeIso_trans (T T' : Stacks.Deformation.ComplexLift.DerivedExtensionOfScalars.{d, d₀} f) :
+    (Stacks.Deformation.ComplexLift.DerivedExtensionOfScalars.baseChangeIso T T').hom ≫
+        (Stacks.Deformation.ComplexLift.DerivedExtensionOfScalars.baseChangeIso T' T).hom = 𝟙 T.baseChange := by
   refine Functor.leftDerived_ext T.baseChange T.comparison
     (HomologicalComplex.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O))
       (ComplexShape.up ℤ)) _ _ _ ?_
-  rw [Functor.whiskerLeft_comp, Category.assoc, baseChangeIso_fac f T' T,
-    baseChangeIso_fac f T T']
+  rw [Functor.whiskerLeft_comp, Category.assoc, Stacks.Deformation.ComplexLift.baseChangeIso_fac f T' T,
+    Stacks.Deformation.ComplexLift.baseChangeIso_fac f T T']
   simp
 
 /-- **Derived base change read over `O` is the derived tensor product with `O₀`, compatibly
 with the two comparisons.** -/
-theorem derivedRestrictExtensionIso_fac :
-    Functor.whiskerLeft DerivedCategory.Qh (derivedRestrictExtensionIso.{d, d₀} f).hom ≫
-        derivedTensorRightCounitHomotopy.{d} (restrictUnitOf f) =
-      restrictExtensionCounitHomotopy.{d, d₀} f :=
-  whiskerLeft_leftDerivedNatTrans_id_comp _ _ (HomotopyCategory.quasiIso _ _)
+theorem _root_.Stacks.Deformation.ComplexLift.derivedRestrictExtensionIso_fac :
+    Functor.whiskerLeft DerivedCategory.Qh (Stacks.Deformation.ComplexLift.derivedRestrictExtensionIso.{d, d₀} f).hom ≫
+        Stacks.Deformation.ComplexLift.derivedTensorRightCounitHomotopy.{d} (Stacks.Deformation.ComplexLift.restrictUnitOf f) =
+      Stacks.Deformation.ComplexLift.restrictExtensionCounitHomotopy.{d, d₀} f :=
+  Stacks.whiskerLeft_leftDerivedNatTrans_id_comp _ _ (HomotopyCategory.quasiIso _ _)
 
 /-- **The unit of the derived adjunction, read as a morphism into the derived tensor product
 with `O₀`, does not depend on the choice of derived base change.** Transporting the adjunction
 from the constructed derived base change to an arbitrary one and transporting the identification
 of derived base change with the derived tensor product back again cancel, by
 `Deformation.ComplexLift.baseChangeIso_trans`. -/
-theorem derivedAdjunctionOf_unit_comp_derivedRestrictExtensionIsoOf
-    (T : DerivedExtensionOfScalars.{d, d₀} f) :
-    (derivedAdjunctionOf.{d, d₀} f T).unit ≫ (derivedRestrictExtensionIsoOf.{d, d₀} f T).hom =
-      (derivedAdjunction.{d, d₀} f).unit ≫ (derivedRestrictExtensionIso.{d, d₀} f).hom := by
-  have h₁ : (derivedAdjunctionOf.{d, d₀} f T).unit =
-      (derivedAdjunction.{d, d₀} f).unit ≫
-        Functor.whiskerRight (DerivedExtensionOfScalars.baseChangeIso
-            (derivedExtensionOfScalarsData.{d, d₀} f) T).hom
-          (restrictionOnDerived.{d, d₀} f) := rfl
-  have h₂ : (derivedRestrictExtensionIsoOf.{d, d₀} f T).hom =
-      Functor.whiskerRight (DerivedExtensionOfScalars.baseChangeIso T
-          (derivedExtensionOfScalarsData.{d, d₀} f)).hom (restrictionOnDerived.{d, d₀} f) ≫
-        (derivedRestrictExtensionIso.{d, d₀} f).hom := rfl
-  have h₃ : Functor.whiskerRight (DerivedExtensionOfScalars.baseChangeIso
-          (derivedExtensionOfScalarsData.{d, d₀} f) T).hom (restrictionOnDerived.{d, d₀} f) ≫
-        Functor.whiskerRight (DerivedExtensionOfScalars.baseChangeIso T
-          (derivedExtensionOfScalarsData.{d, d₀} f)).hom (restrictionOnDerived.{d, d₀} f) =
+theorem _root_.Stacks.Deformation.ComplexLift.derivedAdjunctionOf_unit_comp_derivedRestrictExtensionIsoOf
+    (T : Stacks.Deformation.ComplexLift.DerivedExtensionOfScalars.{d, d₀} f) :
+    (Stacks.Deformation.ComplexLift.derivedAdjunctionOf.{d, d₀} f T).unit ≫ (Stacks.Deformation.ComplexLift.derivedRestrictExtensionIsoOf.{d, d₀} f T).hom =
+      (Stacks.Deformation.ComplexLift.derivedAdjunction.{d, d₀} f).unit ≫ (Stacks.Deformation.ComplexLift.derivedRestrictExtensionIso.{d, d₀} f).hom := by
+  have h₁ : (Stacks.Deformation.ComplexLift.derivedAdjunctionOf.{d, d₀} f T).unit =
+      (Stacks.Deformation.ComplexLift.derivedAdjunction.{d, d₀} f).unit ≫
+        Functor.whiskerRight (Stacks.Deformation.ComplexLift.DerivedExtensionOfScalars.baseChangeIso
+            (Stacks.Deformation.ComplexLift.derivedExtensionOfScalarsData.{d, d₀} f) T).hom
+          (Stacks.Deformation.ComplexLift.restrictionOnDerived.{d, d₀} f) := rfl
+  have h₂ : (Stacks.Deformation.ComplexLift.derivedRestrictExtensionIsoOf.{d, d₀} f T).hom =
+      Functor.whiskerRight (Stacks.Deformation.ComplexLift.DerivedExtensionOfScalars.baseChangeIso T
+          (Stacks.Deformation.ComplexLift.derivedExtensionOfScalarsData.{d, d₀} f)).hom (Stacks.Deformation.ComplexLift.restrictionOnDerived.{d, d₀} f) ≫
+        (Stacks.Deformation.ComplexLift.derivedRestrictExtensionIso.{d, d₀} f).hom := rfl
+  have h₃ : Functor.whiskerRight (Stacks.Deformation.ComplexLift.DerivedExtensionOfScalars.baseChangeIso
+          (Stacks.Deformation.ComplexLift.derivedExtensionOfScalarsData.{d, d₀} f) T).hom (Stacks.Deformation.ComplexLift.restrictionOnDerived.{d, d₀} f) ≫
+        Functor.whiskerRight (Stacks.Deformation.ComplexLift.DerivedExtensionOfScalars.baseChangeIso T
+          (Stacks.Deformation.ComplexLift.derivedExtensionOfScalarsData.{d, d₀} f)).hom (Stacks.Deformation.ComplexLift.restrictionOnDerived.{d, d₀} f) =
       𝟙 _ := by
-    rw [← Functor.whiskerRight_comp, baseChangeIso_trans]
+    rw [← Functor.whiskerRight_comp, Stacks.Deformation.ComplexLift.baseChangeIso_trans]
     simp
   rw [h₁, h₂]
   exact (Category.assoc _ _ _).trans
-    (congrArg (fun k ↦ (derivedAdjunction.{d, d₀} f).unit ≫ k)
-      (((Category.assoc _ _ (derivedRestrictExtensionIso.{d, d₀} f).hom).symm.trans
-          (congrArg (fun k ↦ k ≫ (derivedRestrictExtensionIso.{d, d₀} f).hom) h₃)).trans
+    (congrArg (fun k ↦ (Stacks.Deformation.ComplexLift.derivedAdjunction.{d, d₀} f).unit ≫ k)
+      (((Category.assoc _ _ (Stacks.Deformation.ComplexLift.derivedRestrictExtensionIso.{d, d₀} f).hom).symm.trans
+          (congrArg (fun k ↦ k ≫ (Stacks.Deformation.ComplexLift.derivedRestrictExtensionIso.{d, d₀} f).hom) h₃)).trans
         (Category.id_comp _)))
 
 /-- **The ideal part of a derived base change is the derived tensor product with the ideal,
 compatibly with the two comparisons.** -/
-theorem derivedIdealTensorIso_fac
+theorem _root_.Stacks.Deformation.ComplexLift.derivedIdealTensorIso_fac
   (I₀ : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O₀)) :
-    Functor.whiskerLeft DerivedCategory.Qh (derivedIdealTensorIso.{d, d₀} f I₀).hom ≫
-        derivedTensorRightCounitHomotopy.{d} (restrictIdeal f I₀) =
-      idealTensorCounitHomotopy.{d, d₀} f I₀ :=
-  whiskerLeft_leftDerivedNatTrans_id_comp _ _ (HomotopyCategory.quasiIso _ _)
+    Functor.whiskerLeft DerivedCategory.Qh (Stacks.Deformation.ComplexLift.derivedIdealTensorIso.{d, d₀} f I₀).hom ≫
+        Stacks.Deformation.ComplexLift.derivedTensorRightCounitHomotopy.{d} (Stacks.Deformation.ComplexLift.restrictIdeal f I₀) =
+      Stacks.Deformation.ComplexLift.idealTensorCounitHomotopy.{d, d₀} f I₀ :=
+  Stacks.whiskerLeft_leftDerivedNatTrans_id_comp _ _ (HomotopyCategory.quasiIso _ _)
 
 end Deformation.ComplexLift
 
@@ -152,7 +152,7 @@ namespace Stacks.SheafOfModules.DerivedTensorProduct
 
 open AlgebraicGeometry.RingedSite
 
-variable {X : RingedSite.{u', v', u}}
+variable {X : AlgebraicGeometry.RingedSite.{u', v', u}}
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
@@ -250,33 +250,33 @@ end Stacks.SheafOfModules.DerivedTensorProduct
 
 namespace Deformation.ComplexLift
 
-open AlgebraicGeometry.RingedSite Stacks.SheafOfModules
+open _root_.Stacks.AlgebraicGeometry.RingedSite Stacks.SheafOfModules
 
 variable {C : Type u'} [Category.{v'} C] {J : GrothendieckTopology C}
 variable [HasSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 variable {O : Sheaf J CommRingCat.{u}}
-variable [HasDerivedCategory.{d} (Modules.{u', v', u} (ringedSiteOf J O))]
+variable [HasDerivedCategory.{d} (Modules.{u', v', u} (Stacks.Deformation.ComplexLift.ringedSiteOf J O))]
 
-attribute [local instance] hasDerivedCategoryRingSheafOf
+attribute [local instance] Stacks.Deformation.ComplexLift.hasDerivedCategoryRingSheafOf
 
 variable
-  [(Stacks.SheafOfModules.Tensor.sheafTensor.{u', v', u, u, u} (ringedSiteOf J O).O).Additive]
+  [(Stacks.SheafOfModules.Tensor.sheafTensor.{u', v', u, u, u} (Stacks.Deformation.ComplexLift.ringedSiteOf J O).O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u', v', u, u, u}
-    (ringedSiteOf J O).O).obj M).Additive]
-  [∀ (K L : CochainComplex (Modules.{u', v', u} (ringedSiteOf J O)) ℤ),
+    (Stacks.Deformation.ComplexLift.ringedSiteOf J O).O).obj M).Additive]
+  [∀ (K L : CochainComplex (Modules.{u', v', u} (Stacks.Deformation.ComplexLift.ringedSiteOf J O)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
-      (Stacks.SheafOfModules.Tensor.sheafTensor (ringedSiteOf J O).O) (ComplexShape.up ℤ)]
+      (Stacks.SheafOfModules.Tensor.sheafTensor (Stacks.Deformation.ComplexLift.ringedSiteOf J O).O) (ComplexShape.up ℤ)]
 
 /-- **The two derived tensor products with a fixed sheaf of modules agree compatibly with their
 comparisons.** -/
-theorem singleTensorIsoDerivedTensorRight_fac
-    (T : DerivedTensorProduct.{u', v', u, d} (ringedSiteOf J O))
+theorem _root_.Stacks.Deformation.ComplexLift.singleTensorIsoDerivedTensorRight_fac
+    (T : DerivedTensorProduct.{u', v', u, d} (Stacks.Deformation.ComplexLift.ringedSiteOf J O))
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O)) :
-    Functor.whiskerLeft DerivedCategory.Q (singleTensorIsoDerivedTensorRight T M).hom ≫
-        derivedTensorRightCounit.{d} M =
+    Functor.whiskerLeft DerivedCategory.Q (Stacks.Deformation.ComplexLift.singleTensorIsoDerivedTensorRight T M).hom ≫
+        Stacks.Deformation.ComplexLift.derivedTensorRightCounit.{d} M =
       T.singleTensorComparison M := by
-  exact T.singleTensorIsoOfLeftDerived_fac M (derivedTensorRight.{d} M)
-    (derivedTensorRightCounit.{d} M) (isLeftDerivedFunctor_derivedTensorRightCounit.{d} M)
+  exact T.singleTensorIsoOfLeftDerived_fac M (Stacks.Deformation.ComplexLift.derivedTensorRight.{d} M)
+    (Stacks.Deformation.ComplexLift.derivedTensorRightCounit.{d} M) (Stacks.Deformation.ComplexLift.isLeftDerivedFunctor_derivedTensorRightCounit.{d} M)
 
 end Deformation.ComplexLift
 

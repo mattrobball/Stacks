@@ -22,21 +22,23 @@ the canonical comparison of the two inverse images of `L` (Stacks 04W5).
 * `AlgebraicGeometry.PolarizedOverSpace.glueDatum_reading`: the case of the descent datum of `G`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The pairwise isomorphism of the canonical descent datum of `L`, read on a test space, is the
 canonical comparison of Stacks 04W5. -/
 theorem transitionOn_canonicalDescentDatum {I : Type v} {X : AlgebraicSpaces B S hS}
     (Y : I → AlgebraicSpaces B S hS) (f : ∀ i, Y i ⟶ X)
-    (L : Modules.{u, u} B S hS X.obj X.property) (hL : L.IsQuasicoherentOnSite) (i j : I)
+    (L : Modules.{u, u} B S hS X.obj X.property) (hL : (SheafOfModules.IsQuasicoherentOnSite L)) (i j : I)
     {T : AlgebraicSpaces B S hS} (v : T ⟶ pair B S hS Y f i j) (vi : T ⟶ Y i) (vj : T ⟶ Y j)
     (hi : v ≫ pairFst B S hS Y f i j = vi) (hj : v ≫ pairSnd B S hS Y f i j = vj)
     (h : vi ≫ f i = vj ≫ f j) :
@@ -50,7 +52,7 @@ intertwines the pairwise isomorphisms of `D`, read on any algebraic space, with 
 comparisons of Stacks 04W5.** -/
 theorem appIso_transitionOn {I : Type v} {X : AlgebraicSpaces B S hS}
     (Y : I → AlgebraicSpaces B S hS) (f : ∀ i, Y i ⟶ X) (D : DescentDatum B S hS Y f)
-    {L : Modules.{u, u} B S hS X.obj X.property} (hL : L.IsQuasicoherentOnSite)
+    {L : Modules.{u, u} B S hS X.obj X.property} (hL : (SheafOfModules.IsQuasicoherentOnSite L))
     (e : D ≅ canonicalDescentDatum B S hS Y f L hL) (i j : I)
     {T : AlgebraicSpaces B S hS} (v : T ⟶ pair B S hS Y f i j) (vi : T ⟶ Y i) (vj : T ⟶ Y j)
     (hi : v ≫ pairFst B S hS Y f i j = vi) (hj : v ≫ pairSnd B S hS Y f i j = vj)
@@ -74,7 +76,7 @@ again as `Y₀`, `s₀`, `M₀`, `τ`, `v₁`, `v₂` and `R`, with the equaliti
 the identification is made here, at variable level, by substitution. -/
 theorem appIso_transitionOn_of_heq {I : Type v} {X : AlgebraicSpaces B S hS}
     (Y : I → AlgebraicSpaces B S hS) (f : ∀ i, Y i ⟶ X) (D : DescentDatum B S hS Y f)
-    {L : Modules.{u, u} B S hS X.obj X.property} (hL : L.IsQuasicoherentOnSite)
+    {L : Modules.{u, u} B S hS X.obj X.property} (hL : (SheafOfModules.IsQuasicoherentOnSite L))
     (e : D ≅ canonicalDescentDatum B S hS Y f L hL) (i : I)
     {Y₀ : AlgebraicSpaces B S hS} {s₀ : Y₀ ⟶ X} {M₀ : Modules.{u, u} B S hS Y₀.obj Y₀.property}
     {τ : M₀ ≅ (modulePullback B S hS s₀).obj L}
@@ -126,7 +128,7 @@ theorem reading_comp {X Y₀ Yx Yx' : AlgebraicSpaces B S hS} {s₀ : Y₀ ⟶ X
       (pullbackComparison B S hS y A A' hyA ((modulePullback B S hS s₀).obj L)).symm =
       (pullbackComparison B S hS y A A' hyA M₀).symm ≪≫ (modulePullback B S hS A').mapIso τ :=
     Iso.ext (pullbackComparison_inv_naturality B S hS y A A' hyA τ.hom)
-  simp only [Functor.mapIso_trans, Iso.trans_assoc, T', Iso.subst_trans₂ N]
+  simp only [Functor.mapIso_trans, Iso.trans_assoc, T', CategoryTheory.Iso.subst_trans₂ N]
 
 /-- **The reading along `R : Q ⟶ Zd` of `κ⁻¹ ≫ ρ`**, for `κ : Md ≅ E^* M` and `ρ : Md ≅ sd^* L`,
 is `μ⁻¹ ≫ ρ_Q` as soon as `κ` and `ρ` pulled back along `R` are `μ` and `ρ_Q`. -/
@@ -190,9 +192,10 @@ theorem trans_symm_trans_trans_symm {C : Type*} [Category C] {W X Y Z : C} (κ :
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 namespace AlgebraicGeometry.PolarizedOverSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] Stack.fibredCategory BasedCategory.ofFunctor schemeSpace
-  Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete typeToGrpd Grpd.forgetToCat
+  Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete CategoryTheory.typeToGrpd Grpd.forgetToCat
   MorphismProperty
 
 attribute [local irreducible] Space.modulePullback Space.modulePullbackCompIso
@@ -494,3 +497,4 @@ end Sigma
 end AlgebraicGeometry.PolarizedOverSpace
 
 end
+end Stacks

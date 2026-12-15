@@ -102,8 +102,8 @@ composite `j ≫ q`. -/
 theorem conormalDifferential_comp_relativeDifferentialsMap_of_eq (hr : j ≫ q = r)
     (hc : j ≫ q = r ≫ 𝟙 S) :
     Stacks.ConormalSequenceRight.conormalDifferential j q ≫
-        relativeDifferentialsMap j q r (𝟙 S) hc =
-      (0 : conormalSource j ⟶ relativeDifferentials r) := by
+        AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap j q r (𝟙 S) hc =
+      (0 : conormalSource j ⟶ AlgebraicGeometry.Scheme.Hom.relativeDifferentials r) := by
   subst hr
   exact Stacks.ConormalSequenceRight.conormalDifferential_comp_relativeDifferentialsMap j q
 
@@ -111,10 +111,10 @@ theorem conormalDifferential_comp_relativeDifferentialsMap_of_eq (hr : j ≫ q =
 morphism `r` of `Z` over `S` given as a morphism of its own. -/
 theorem exact_mk_of_eq (hr : j ≫ q = r) (hc : j ≫ q = r ≫ 𝟙 S)
     (hz : Stacks.ConormalSequenceRight.conormalDifferential j q ≫
-      relativeDifferentialsMap j q r (𝟙 S) hc =
-        (0 : conormalSource j ⟶ relativeDifferentials r)) :
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap j q r (𝟙 S) hc =
+        (0 : conormalSource j ⟶ AlgebraicGeometry.Scheme.Hom.relativeDifferentials r)) :
     (ShortComplex.mk (Stacks.ConormalSequenceRight.conormalDifferential j q)
-      (relativeDifferentialsMap j q r (𝟙 S) hc) hz).Exact := by
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap j q r (𝟙 S) hc) hz).Exact := by
   subst hr
   exact Stacks.ConormalSequenceRight.conormalShortComplex_exact j q
 
@@ -123,10 +123,10 @@ structure morphism `r` of `Z` over `S` given as a morphism of its own. -/
 theorem shortExact_mk_of_eq (hr : j ≫ q = r) (hsm : AlgebraicGeometry.FormallySmooth r)
     (hc : j ≫ q = r ≫ 𝟙 S)
     (hz : Stacks.ConormalSequenceRight.conormalDifferential j q ≫
-      relativeDifferentialsMap j q r (𝟙 S) hc =
-        (0 : conormalSource j ⟶ relativeDifferentials r)) :
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap j q r (𝟙 S) hc =
+        (0 : conormalSource j ⟶ AlgebraicGeometry.Scheme.Hom.relativeDifferentials r)) :
     (ShortComplex.mk (Stacks.ConormalSequenceRight.conormalDifferential j q)
-      (relativeDifferentialsMap j q r (𝟙 S) hc) hz).ShortExact := by
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap j q r (𝟙 S) hc) hz).ShortExact := by
   subst hr
   exact Stacks.ConormalSequenceRight.conormalShortComplex_shortExact_of_formallySmooth j q hsm
 
@@ -155,31 +155,31 @@ theorem inclusion_comp_toBase_comp' (hi : IsUniversalFirstOrderThickening h i h'
 isomorphism `h^* ≅ i^*(h')^*` followed by the canonical map `i^*(h')^*Ω_{X/S} ⟶ i^*Ω_{Z'/S}`,
 which is an isomorphism. -/
 def middleIso (hi : IsUniversalFirstOrderThickening h i h') (p : X ⟶ S) :
-    (Scheme.Modules.pullback h).obj (relativeDifferentials p) ≅
-      (Scheme.Modules.pullback i).obj (relativeDifferentials (h' ≫ p)) :=
+    (Scheme.Modules.pullback h).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) ≅
+      (Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h' ≫ p)) :=
   have := Stacks.Thickenings.isIso_thickeningRelativeDifferentialsMap hi p
-  ((Scheme.Modules.pullbackCongr hi.inclusion_toBase).app (relativeDifferentials p)).symm ≪≫
-    ((Scheme.Modules.pullbackComp i h').app (relativeDifferentials p)).symm ≪≫
-      asIso (thickeningRelativeDifferentialsMap i h' p)
+  ((Scheme.Modules.pullbackCongr hi.inclusion_toBase).app (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)).symm ≪≫
+    ((Scheme.Modules.pullbackComp i h').app (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)).symm ≪≫
+      asIso (AlgebraicGeometry.Scheme.Hom.thickeningRelativeDifferentialsMap i h' p)
 
 /-- The forward map of `middleIso` as a composite. -/
 theorem middleIso_hom (hi : IsUniversalFirstOrderThickening h i h') (p : X ⟶ S) :
     (middleIso hi p).hom =
-      ((Scheme.Modules.pullbackCongr hi.inclusion_toBase).app (relativeDifferentials p)).inv ≫
-        ((Scheme.Modules.pullbackComp i h').app (relativeDifferentials p)).inv ≫
-          thickeningRelativeDifferentialsMap i h' p :=
+      ((Scheme.Modules.pullbackCongr hi.inclusion_toBase).app (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)).inv ≫
+        ((Scheme.Modules.pullbackComp i h').app (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)).inv ≫
+          AlgebraicGeometry.Scheme.Hom.thickeningRelativeDifferentialsMap i h' p :=
   rfl
 
 /-- The identification `middleIso` of the middle terms, followed by the second arrow of the
 conormal sequence of the inclusion `i`, is the canonical map `h^*Ω_{X/S} ⟶ Ω_{Z/S}`. -/
 theorem middleIso_hom_comp (hi : IsUniversalFirstOrderThickening h i h') (p : X ⟶ S) :
     (middleIso hi p).hom ≫
-        relativeDifferentialsMap i (h' ≫ p) (h ≫ p) (𝟙 S)
+        AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i (h' ≫ p) (h ≫ p) (𝟙 S)
           (inclusion_comp_toBase_comp' hi p) =
-      relativeDifferentialsMap h p (h ≫ p) (𝟙 S) (by simp) := by
-  have hc := isRelativeDifferentialsMap_relativeDifferentialsMap h' p (h' ≫ p) (𝟙 S)
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap h p (h ≫ p) (𝟙 S) (by simp) := by
+  have hc := AlgebraicGeometry.Scheme.Hom.isRelativeDifferentialsMap_relativeDifferentialsMap h' p (h' ≫ p) (𝟙 S)
     (show h' ≫ p = (h' ≫ p) ≫ 𝟙 S by simp)
-  have hc' := isRelativeDifferentialsMap_relativeDifferentialsMap i (h' ≫ p) (h ≫ p) (𝟙 S)
+  have hc' := AlgebraicGeometry.Scheme.Hom.isRelativeDifferentialsMap_relativeDifferentialsMap i (h' ≫ p) (h ≫ p) (𝟙 S)
     (inclusion_comp_toBase_comp' hi p)
   have e := ((hc.comp hc').congr_left hi.inclusion_toBase).eq_relativeDifferentialsMap (𝟙 S)
     (show h ≫ p = (h ≫ p) ≫ 𝟙 S by simp)
@@ -190,8 +190,8 @@ theorem middleIso_hom_comp (hi : IsUniversalFirstOrderThickening h i h') (p : X 
 /-- The inverse of `middleIso` followed by the canonical map `h^*Ω_{X/S} ⟶ Ω_{Z/S}` is the
 second arrow of the conormal sequence of the inclusion `i`. -/
 theorem middleIso_inv_comp (hi : IsUniversalFirstOrderThickening h i h') (p : X ⟶ S) :
-    (middleIso hi p).inv ≫ relativeDifferentialsMap h p (h ≫ p) (𝟙 S) (by simp) =
-      relativeDifferentialsMap i (h' ≫ p) (h ≫ p) (𝟙 S)
+    (middleIso hi p).inv ≫ AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap h p (h ≫ p) (𝟙 S) (by simp) =
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i (h' ≫ p) (h ≫ p) (𝟙 S)
         (inclusion_comp_toBase_comp' hi p) := by
   rw [← middleIso_hom_comp hi p, Iso.inv_hom_id_assoc]
 
@@ -203,15 +203,15 @@ variable [IsImmersion i]
 the immersion `i` followed by the inverse of `middleIso`. -/
 def unramifiedConormalDifferential (hi : IsUniversalFirstOrderThickening h i h') (p : X ⟶ S) :
     (conormalSheaf i : Z.Modules) ⟶
-      (Scheme.Modules.pullback h).obj (relativeDifferentials p) :=
+      (Scheme.Modules.pullback h).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) :=
   Stacks.ConormalSequenceRight.conormalDifferential i (h' ≫ p) ≫ (middleIso hi p).inv
 
 /-- The two arrows of the sequence `𝒞_{Z/X} ⟶ h^*Ω_{X/S} ⟶ Ω_{Z/S}` compose to zero. -/
 theorem unramifiedConormalDifferential_comp_relativeDifferentialsMap
     (hi : IsUniversalFirstOrderThickening h i h') (p : X ⟶ S) :
     unramifiedConormalDifferential hi p ≫
-        relativeDifferentialsMap h p (h ≫ p) (𝟙 S) (by simp) =
-      (0 : conormalSource i ⟶ relativeDifferentials (h ≫ p)) :=
+        AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap h p (h ≫ p) (𝟙 S) (by simp) =
+      (0 : conormalSource i ⟶ AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p)) :=
   (Category.assoc _ _ _).trans
     ((congrArg (fun m => Stacks.ConormalSequenceRight.conormalDifferential i (h' ≫ p) ≫ m)
         (middleIso_inv_comp hi p)).trans
@@ -230,7 +230,7 @@ is the canonical map on relative differentials. -/
 def unramifiedConormalShortComplex (hi : IsUniversalFirstOrderThickening h i h') (p : X ⟶ S) :
     ShortComplex Z.Modules :=
   ShortComplex.mk (unramifiedConormalDifferential hi p)
-    (relativeDifferentialsMap h p (h ≫ p) (𝟙 S) (by simp))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap h p (h ≫ p) (𝟙 S) (by simp))
     (unramifiedConormalDifferential_comp_relativeDifferentialsMap hi p)
 
 /-- The isomorphism of short complexes identifying the conormal sequence of the inclusion
@@ -239,7 +239,7 @@ It is the identity on the left-hand and right-hand terms and `middleIso` on the 
 terms. -/
 def thickeningShortComplexIso (hi : IsUniversalFirstOrderThickening h i h') (p : X ⟶ S) :
     ShortComplex.mk (Stacks.ConormalSequenceRight.conormalDifferential i (h' ≫ p))
-        (relativeDifferentialsMap i (h' ≫ p) (h ≫ p) (𝟙 S)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i (h' ≫ p) (h ≫ p) (𝟙 S)
           (inclusion_comp_toBase_comp' hi p))
         (conormalDifferential_comp_relativeDifferentialsMap_of_eq i (h' ≫ p) (h ≫ p)
           (inclusion_comp_toBase_comp hi p) (inclusion_comp_toBase_comp' hi p)) ≅
@@ -336,16 +336,16 @@ example : (conormalShortComplex h p).X₁ =
 
 /-- The middle term of the sequence is `h^*Ω_{X/S}`. -/
 example : (conormalShortComplex h p).X₂ =
-    (Scheme.Modules.pullback h).obj (relativeDifferentials p) :=
+    (Scheme.Modules.pullback h).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) :=
   rfl
 
 /-- The right-hand term of the sequence is `Ω_{Z/S}`. -/
-example : (conormalShortComplex h p).X₃ = relativeDifferentials (h ≫ p) :=
+example : (conormalShortComplex h p).X₃ = AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p) :=
   rfl
 
 /-- The second arrow of the sequence is the canonical map on relative differentials. -/
 example : (conormalShortComplex h p).g =
-    relativeDifferentialsMap h p (h ≫ p) (𝟙 S) (by simp) :=
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap h p (h ≫ p) (𝟙 S) (by simp) :=
   rfl
 
 /-- If `Z` is formally smooth over `S`, the first arrow `𝒞_{Z/X} ⟶ h^*Ω_{X/S}` is a

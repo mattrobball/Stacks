@@ -45,7 +45,7 @@ scalars to `ℤ`. -/
 theorem rightDerivedPlusRestrictScalarsIntIso_eq {Λ : Type} [Ring Λ] (Y : Scheme.{u})
     (N : EtaleModules.{u, 0} Λ Y) (i : ℤ) :
     rightDerivedPlusRestrictScalarsIntIso Y N i =
-      Functor.rightDerivedPlusRestrictionIso (etaleModuleGlobalSections.{u, 0} Λ Y)
+      CategoryTheory.Functor.rightDerivedPlusRestrictionIso (etaleModuleGlobalSections.{u, 0} Λ Y)
         (etaleModuleGlobalSections.{u, 0} ℤ Y) (etaleModuleRestrictScalars (Int.castRingHom Λ) Y)
         (ModuleCat.restrictScalars.{u + 1} (Int.castRingHom Λ))
         (etaleModuleGlobalSectionsRestrictScalars (Int.castRingHom Λ) Y)
@@ -61,7 +61,7 @@ private lemma map_map_comp_chase {D E F : Type*} [Category* D] [Category* E] [Ca
 section Model
 
 variable {Λ : Type} [Ring Λ] {k : Type u} [Field k] {X : Scheme.{u}}
-  {f : X ⟶ Spec (.of k)} {j : CompactificationOf (Over.mk f)}
+  {f : X ⟶ Spec (.of k)} {j : AlgebraicGeometry.CompactificationOf (Over.mk f)}
   (kbar : Type u) [Field kbar] [Algebra k kbar] [Algebra.IsSeparable k kbar]
 
 /-- **The model `Hᵐ(Γ(X̄_k̄, I|)) ≅ Hᵐ_c(X_k̄, F) ≅ Hᵐ(X̄_k̄, (j_! F)|)` is the computation of
@@ -71,8 +71,8 @@ theorem galoisCompactSupportResolutionIso_trans_singleIso_hom (F : EtaleModules.
       ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F))) (m : ℤ) :
     (galoisCompactSupportResolutionIso (f := f) kbar F I m ≪≫
         galoisCompactSupportSingleIso f j kbar Λ F m).hom =
-      ((etaleModuleGlobalSections.{u, 0} Λ
-          (fieldBaseChange (Over.mk j.toBase) kbar)).homologyIsoRightDerivedPlusOfResolution
+      ((CategoryTheory.Functor.homologyIsoRightDerivedPlusOfResolution (etaleModuleGlobalSections.{u, 0} Λ
+          (fieldBaseChange (Over.mk j.toBase) kbar))
         ((etaleModuleInverseImage.{u, 0} Λ
           (fieldBaseChangeProj (Over.mk j.toBase) kbar)).mapCochainComplexPlus.obj I.cocomplexPlus)
         (rightAcyclic_compactSupportResolutionRestriction F I)
@@ -86,7 +86,7 @@ theorem galoisCompactSupportResolutionIso_trans_singleIso_hom (F : EtaleModules.
                 ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F))).symm ≪≫
           @asIso _ _ _ _ (DerivedCategory.Plus.Q.map
             (compactSupportResolutionRestrictionMap (kbar := kbar) F I))
-            (isIso_Q_map_compactSupportResolutionRestrictionMap (kbar := kbar) F I)) m).hom :=
+            (isIso_Q_map_compactSupportResolutionRestrictionMap (kbar := kbar) F I)) m)).hom :=
   map_map_comp_chase (DerivedCategory.Plus.homologyFunctor _ m)
     (etaleModuleGlobalSections.{u, 0} Λ
       (fieldBaseChange (Over.mk j.toBase) kbar)).rightDerivedFunctorPlus
@@ -156,27 +156,27 @@ namespace AlgebraicGeometry
 attribute [local instance] HasDerivedCategory.standard
 
 /-- `etaleModules_enoughInjectives` at the coefficient universe `0` of this file. -/
-local instance (priority := 3000) etaleModules_enoughInjectives_poincareDegreeTwo (Λ : Type)
+local instance (priority := 3000) _root_.Stacks.AlgebraicGeometry.etaleModules_enoughInjectives_poincareDegreeTwo (Λ : Type)
     [Ring Λ] (Y : Scheme.{u}) : EnoughInjectives (EtaleModules.{u, 0} Λ Y) :=
   etaleModules_enoughInjectives.{u, 0} Λ Y
 
-variable {B : BigEtaleSite.{u}} {X : B.Scheme} [ConnectedSpace X.obj]
-  {x : GeometricPoint X.obj} {Λ : Type} [Ring Λ] [Finite Λ]
-  {k : Type u} [Field k] {f : X.obj ⟶ Spec (.of k)} [IsCurve k f] [Smooth f]
-  [GeometricallyConnected f] {j : CompactificationOf (Over.mk f)} (kbar : Type u) [Field kbar]
+variable {B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}} {X : B.Scheme} [ConnectedSpace X.obj]
+  {x : Stacks.AlgebraicGeometry.GeometricPoint X.obj} {Λ : Type} [Ring Λ] [Finite Λ]
+  {k : Type u} [Field k] {f : X.obj ⟶ Spec (.of k)} [Stacks.AlgebraicGeometry.IsCurve k f] [Smooth f]
+  [GeometricallyConnected f] {j : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f)} (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsSeparable k kbar]
   [CompactSpace (kbar ≃ₐ[k] kbar)]
 
 /-- **`Hᵐ(Γ^Gal(I))` on underlying abelian groups is `Hᵐ_c(X_k̄, ℱ_M)`**, for a member `(M, I)` of
 the Poincaré family: the `m`-th cohomology of the complex of abelian groups underlying `Γ^Gal(I)`
 is isomorphic to the `m`-th compactly supported cohomology of `ℱ_M` on `X_k̄`. -/
-def poincareAHomologyIso (i : PoincareIndex B X x Λ f j) (m : ℤ) :
+def _root_.Stacks.AlgebraicGeometry.poincareAHomologyIso (i : Stacks.AlgebraicGeometry.PoincareIndex B X x Λ f j) (m : ℤ) :
     (Stacks.ContinuousCohomology.underlyingAb Λ
         (galoisHomOpA (Over.mk j.toBase) kbar i.I.cocomplex)).homology m ≅
       (forget₂ (ModuleCat Λ) AddCommGrpCat).obj
         (galoisCompactSupportCohomologyGroup Λ f j kbar
           ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
-            ((representationSheaf B X x Λ).obj i.M)) m) :=
+            ((Stacks.AlgebraicGeometry.representationSheaf B X x Λ).obj i.M)) m) :=
   ((((etaleModuleGlobalSections.{u, 0} Λ
       (fieldBaseChange (Over.mk j.toBase) kbar)).mapHomologicalComplex
       _).obj (((etaleModuleInverseImage.{u, 0} Λ

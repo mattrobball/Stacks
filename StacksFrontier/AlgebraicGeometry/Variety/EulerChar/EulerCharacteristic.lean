@@ -36,9 +36,11 @@ morphism are explicit so base change and additivity statements can use the same 
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -47,14 +49,15 @@ proper scheme over a field. -/
 @[stacks 0BEJ,
   ega "III 2.5.1" "field base"]
 public noncomputable def eulerCharacteristic (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (F : X.Modules) [F.IsCoherent] : ℤ :=
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] : ℤ :=
   ∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k f F n) : ℤ)
 
 /-- The defining alternating-sum formula for the Euler characteristic. -/
-public theorem eulerCharacteristic_eq_finsum (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] (F : X.Modules) [F.IsCoherent] :
+public theorem eulerCharacteristic_eq_finsum (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     eulerCharacteristic k f F =
       ∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k f F n) : ℤ) :=
   rfl
 
 end AlgebraicGeometry
+end Stacks

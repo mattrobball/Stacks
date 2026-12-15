@@ -18,9 +18,10 @@ monomorphism onto the adjacent side of the square gives a cartesian square again
   cartesian.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -41,3 +42,4 @@ public theorem isPullback_of_fst_eq_comp_mono {C : Type*} [Category C] {P A X Y 
 end CategoryTheory
 
 end
+end Stacks

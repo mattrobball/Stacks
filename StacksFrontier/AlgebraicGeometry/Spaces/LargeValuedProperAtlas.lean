@@ -51,15 +51,17 @@ functor (`AlgebraicGeometry.Space.relative_comp_map_iff`).
 * [Stacks Project, Tag 04T7](https://stacks.math.columbia.edu/tag/04T7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An algebraic space over `S` proper over an affine object of the big fppf site of `S` has
 an affine surjective étale atlas of size at most that of the base.**
@@ -69,16 +71,16 @@ site, and properness transfers along the lift; down there the space is quasi-com
 Stacks 03H6 gives an affine atlas, and Stacks 04T7 bounds its size by that of the affine base
 because the atlas is quasi-compact and locally of finite type over it. -/
 theorem exists_affine_atlas_size_le_of_isProperULift
-    {Z : BigFppfOver B S hS} (hZ : IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
+    {Z : BigFppfOver B S hS} (hZ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
     {A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)}
     (hA : IsAlgebraicSpaceULift.{w} B S hS A)
     (p : A ⟶ (uliftYoneda.{w}).obj Z) (hp : IsProperULift.{w} B S hS p) :
     ∃ (T : BigFppfOver B S hS) (a : (uliftYoneda.{w}).obj T ⟶ A),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
       (surjectiveOnSite B S hS).relative (uliftYoneda.{w}) a ∧
       (etaleOnSite B S hS).relative (uliftYoneda.{w}) a ∧
-      ((BigFppfOver.toScheme B S hS).obj T).size ≤
-        ((BigFppfOver.toScheme B S hS).obj Z).size := by
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T)) ≤
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Z)) := by
   classical
   let C := BigFppfOver B S hS
   let H := (Functor.whiskeringRight Cᵒᵖ (Type u) (Type (max w u))).obj uliftFunctor.{w}
@@ -107,19 +109,19 @@ theorem exists_affine_atlas_size_le_of_isProperULift
   obtain ⟨T, a', hTaff, hasurj, haet⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS A' hA').1 hAqc
   -- Stacks 04T7 bounds the size of the atlas by that of the affine base
-  have hsize : ((BigFppfOver.toScheme B S hS).obj T).size ≤
-      ((BigFppfOver.toScheme B S hS).obj Z).size := by
+  have hsize : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T)) ≤
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Z)) := by
     have hcompose : IsLocallyOfFiniteType B S hS (a' ≫ p') :=
       isLocallyOfFiniteType_comp B S hS (isAlgebraicSpace_yoneda B S hS T) hA'
         (isAlgebraicSpace_yoneda B S hS Z) a' p'
         (holdsOnEveryEtaleChart_of_isEtale B S hS
-          (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (fun _ hg => have := hg; inferInstance) hA' haet)
         hp'.2.1.1
     have hgmap : IsLocallyOfFiniteType B S hS
         (yoneda.map (yoneda.preimage (a' ≫ p'))) := by
       rwa [Functor.map_preimage]
-    have _ : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
+    have _ : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
         (yoneda.preimage (a' ≫ p'))) :=
       (holdsOnEveryEtaleChart_yoneda_map_iff B S hS
         LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget
@@ -139,3 +141,4 @@ theorem exists_affine_atlas_size_le_of_isProperULift
 end AlgebraicGeometry.Space
 
 end
+end Stacks

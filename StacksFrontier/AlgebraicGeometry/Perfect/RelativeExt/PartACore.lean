@@ -32,7 +32,7 @@ lives in degrees `≥ b`. It is the precomposition with `p` followed by the iden
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 
@@ -49,13 +49,13 @@ variable {X S : Scheme.{u}}
 complex `𝒢 ⊗_{𝒪_X} f^*ℱ` with terms `𝒢^n ⊗_{𝒪_X} f^*ℱ` and differentials `d ⊗ 1`. -/
 abbrev relativeExtGroup (f : X ⟶ S) (G : CochainComplex (TModules X.toRingedSpace) ℤ)
     (E : DStd X) (F : SheafOfModules.{u} (structureSheafRing S.toRingedSpace)) (i : ℤ) :=
-  DerivedCategory.Ext E
+  CategoryTheory.DerivedCategory.Ext E
     (DerivedCategory.Q.obj ((relativeExtTargetFunctor f.toLRSHom.toShHom G).obj F)) i
 
 /-- **`H^i(S, K ⊗^L_{𝒪_S} ℱ)`**, read as `Ext^i_{𝒪_S}(𝒪_S, K ⊗^L_{𝒪_S} ℱ)`. -/
 abbrev baseTensorGroup (K : DStd S) (F : SheafOfModules.{u} (structureSheafRing S.toRingedSpace))
     (i : ℤ) :=
-  DerivedCategory.Ext (derivedUnit S.toRingedSpace.sheaf)
+  CategoryTheory.DerivedCategory.Ext (derivedUnit S.toRingedSpace.sheaf)
     (((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor S.toRingedSpace.sheaf).obj K).obj
       ((DerivedCategory.singleFunctor
           (SheafOfModules.{u} (structureSheafRing S.toRingedSpace)) 0).obj
@@ -113,11 +113,11 @@ variable (P : DStd X) (hP : (Stacks.SheafOfModules.ringedSite X.toRingedSpace.sh
 
 /-- The identification `Hom(P, Φ N) ≃+ Hom(𝒪_S, K ⊗^L N)` on `D_QCoh(𝒪_S)`. -/
 def partATheta :
-    ShiftedHom.NaturalHomIdentification (pullbackTensorDerivedFunctor hG)
+    CategoryTheory.ShiftedHom.NaturalHomIdentification (pullbackTensorDerivedFunctor hG)
       ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor S.toRingedSpace.sheaf).obj
         (stageK f.toLRSHom.toShHom (G := G) P)) P (derivedUnit S.toRingedSpace.sheaf)
       (qcohDerived S) :=
-  @ShiftedHom.NaturalHomEquiv.toIdentification _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+  @CategoryTheory.ShiftedHom.NaturalHomEquiv.toIdentification _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     (pullbackTensorDerivedFunctor_additive f hG)
     (derivedTensorObj_additive S.toRingedSpace (stageK f.toLRSHom.toShHom (G := G) P))
     (perfectStageHomEquiv f.toLRSHom.toShHom hG P hP (qcohDerived S) hPF)
@@ -146,7 +146,7 @@ def partATransport (N : DStd S) (hN : qcohDerived S N) (i : ℤ) :
       ShiftedHom (derivedUnit S.toRingedSpace.sheaf)
         (((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor S.toRingedSpace.sheaf).obj
           (stageK f.toLRSHom.toShHom (G := G) P)).obj N) i :=
-  @ShiftedHom.transport _ _ _ _ _ _ _ _ _ _ _ _ _
+  @CategoryTheory.ShiftedHom.transport _ _ _ _ _ _ _ _ _ _ _ _ _
     (pullbackTensorDerivedFunctor_commShift hG) (derivedTensorObj_commShift S.toRingedSpace _)
     _ _ _ (partATheta f hG P hP hPF) (qcohDerived_shift S) N hN i
 
@@ -160,7 +160,7 @@ theorem partATransport_naturality {N N' : DStd S} (hN : qcohDerived S N)
       partATransport f hG P hP hPF N hN i x ≫
         (((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor S.toRingedSpace.sheaf).obj
           (stageK f.toLRSHom.toShHom (G := G) P)).map g)⟦i⟧' :=
-  @ShiftedHom.transport_naturality _ _ _ _ _ _ _ _ _ _ _ _ _
+  @CategoryTheory.ShiftedHom.transport_naturality _ _ _ _ _ _ _ _ _ _ _ _ _
     (pullbackTensorDerivedFunctor_commShift hG) (derivedTensorObj_commShift S.toRingedSpace _)
     _ _ _ (partATheta f hG P hP hPF) (qcohDerived_shift S) N N' hN hN' g i x
 
@@ -243,7 +243,7 @@ theorem partAMap_bijective (b m : ℤ)
   exact (partATransport f hG P hP hPF _ (qcohDerived_single S F hF) i).bijective.comp h3
 
 /-- Conjugating a composite of shifted morphisms by isomorphisms. -/
-theorem _root_.CategoryTheory.ShiftedHom.comp_conj {C : Type*} [Category C] [HasShift C ℤ]
+theorem _root_.Stacks.CategoryTheory.ShiftedHom.comp_conj {C : Type*} [Category C] [HasShift C ℤ]
     {V W Y₃ Y₁ Z₃ Z₁ : C} {n m : ℤ} (q : V ⟶ W) (x : ShiftedHom W Y₃ n)
     (δ : ShiftedHom Y₃ Y₁ (1 : ℤ))
     (δ' : ShiftedHom Z₃ Z₁ (1 : ℤ)) (e₃ : Z₃ ≅ Y₃) (e₁ : Z₁ ≅ Y₁)
@@ -292,7 +292,7 @@ theorem partATransport_comp_map {N₃ N₁ : DStd S} (h₃ : qcohDerived S N₃)
       (partATransport f hG P hP hPF N₃ h₃ n x).comp
         (@ShiftedHom.map _ _ _ _ _ _ _ _ _ _ _ δ _ (derivedTensorObj_commShift S.toRingedSpace _))
         h :=
-  @ShiftedHom.transport_comp_map _ _ _ _ _ _ _ _ _ _ _ _ _
+  @CategoryTheory.ShiftedHom.transport_comp_map _ _ _ _ _ _ _ _ _ _ _ _ _
     (pullbackTensorDerivedFunctor_commShift hG) (derivedTensorObj_commShift S.toRingedSpace _)
     _ _ _ (partATheta f hG P hP hPF) (qcohDerived_shift S) N₃ N₁ h₃ h₁ δ n m h x
 
@@ -310,7 +310,7 @@ theorem partAMap_boundary
         (@ShiftedHom.map _ _ _ _ _ _ _ _ _ _ _ hA.singleδ _
           (derivedTensorObj_commShift S.toRingedSpace _)) h := by
   have hδ2 := map_singleδ_relativeExtTargetIso_shiftedHom hG hA
-  have key := ShiftedHom.comp_conj p y (relativeExtBoundary hG hA)
+  have key := CategoryTheory.ShiftedHom.comp_conj p y (relativeExtBoundary hG hA)
     (@ShiftedHom.map _ _ _ _ _ _ _ _ _ _ _ hA.singleδ _
       (pullbackTensorDerivedFunctor_commShift hG))
     ((relativeExtTargetIso hG).app A.X₃) ((relativeExtTargetIso hG).app A.X₁)

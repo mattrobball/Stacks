@@ -190,7 +190,7 @@ variable {R₁ R₂ : Type*} [Semiring R₁] [Semiring R₂] {σ : R₁ →+* R�
 
 /-- The inverse of a bijective semilinear map, semilinear over the inverse of the bijective ring
 homomorphism it is semilinear over. -/
-noncomputable def inverseOfBijective (hσ : Function.Bijective σ) (g : M₁ →ₛₗ[σ] M₂)
+noncomputable def _root_.Stacks.LinearMap.inverseOfBijective (hσ : Function.Bijective σ) (g : M₁ →ₛₗ[σ] M₂)
     (hg : Function.Bijective g) :
     M₂ →ₛₗ[((RingEquiv.ofBijective σ hσ).symm : R₂ →+* R₁)] M₁ where
   toFun := (Equiv.ofBijective g hg).symm
@@ -207,14 +207,14 @@ noncomputable def inverseOfBijective (hσ : Function.Bijective σ) (g : M₁ →
 
 /-- The inverse of a bijective semilinear map `g` sends `g x` to `x`. -/
 @[simp]
-theorem inverseOfBijective_apply_apply (hσ : Function.Bijective σ) (g : M₁ →ₛₗ[σ] M₂)
-    (hg : Function.Bijective g) (x : M₁) : inverseOfBijective hσ g hg (g x) = x :=
+theorem _root_.Stacks.LinearMap.inverseOfBijective_apply_apply (hσ : Function.Bijective σ) (g : M₁ →ₛₗ[σ] M₂)
+    (hg : Function.Bijective g) (x : M₁) : Stacks.LinearMap.inverseOfBijective hσ g hg (g x) = x :=
   (Equiv.ofBijective g hg).symm_apply_apply x
 
 /-- A bijective semilinear map `g` sends the image of `x` under its inverse to `x`. -/
 @[simp]
-theorem apply_inverseOfBijective_apply (hσ : Function.Bijective σ) (g : M₁ →ₛₗ[σ] M₂)
-    (hg : Function.Bijective g) (x : M₂) : g (inverseOfBijective hσ g hg x) = x :=
+theorem _root_.Stacks.LinearMap.apply_inverseOfBijective_apply (hσ : Function.Bijective σ) (g : M₁ →ₛₗ[σ] M₂)
+    (hg : Function.Bijective g) (x : M₂) : g (Stacks.LinearMap.inverseOfBijective hσ g hg x) = x :=
   (Equiv.ofBijective g hg).apply_symm_apply x
 
 end SemilinearInverse
@@ -228,25 +228,25 @@ variable {R₁ R₂ : Type*} [CommSemiring R₁] [CommSemiring R₂] {σ : R₁ 
   {M₂ N₂ : Type*} [AddCommMonoid M₂] [Module R₂ M₂] [AddCommMonoid N₂] [Module R₂ N₂]
 
 /-- **The tensor product of two bijective semilinear maps is bijective.** -/
-theorem bijective_map (hσ : Function.Bijective σ) (g : M₁ →ₛₗ[σ] M₂) (h : N₁ →ₛₗ[σ] N₂)
+theorem _root_.Stacks.TensorProduct.bijective_map (hσ : Function.Bijective σ) (g : M₁ →ₛₗ[σ] M₂) (h : N₁ →ₛₗ[σ] N₂)
     (hg : Function.Bijective g) (hh : Function.Bijective h) :
     Function.Bijective (TensorProduct.map g h) := by
   refine Function.bijective_iff_has_inverse.2
-    ⟨TensorProduct.map (LinearMap.inverseOfBijective hσ g hg)
-      (LinearMap.inverseOfBijective hσ h hh), fun t => ?_, fun t => ?_⟩
+    ⟨TensorProduct.map (Stacks.LinearMap.inverseOfBijective hσ g hg)
+      (Stacks.LinearMap.inverseOfBijective hσ h hh), fun t => ?_, fun t => ?_⟩
   · induction t using TensorProduct.inductionOn with
     | tmul m n => rw [TensorProduct.map_tmul, TensorProduct.map_tmul,
-        LinearMap.inverseOfBijective_apply_apply, LinearMap.inverseOfBijective_apply_apply]
+        Stacks.LinearMap.inverseOfBijective_apply_apply, Stacks.LinearMap.inverseOfBijective_apply_apply]
     | add t t' ht ht' => rw [map_add, map_add, ht, ht']
   · induction t using TensorProduct.inductionOn with
     | tmul m n => rw [TensorProduct.map_tmul, TensorProduct.map_tmul,
-        LinearMap.apply_inverseOfBijective_apply, LinearMap.apply_inverseOfBijective_apply]
+        Stacks.LinearMap.apply_inverseOfBijective_apply, Stacks.LinearMap.apply_inverseOfBijective_apply]
     | add t t' ht ht' => rw [map_add, map_add, ht, ht']
 
 end TensorProduct
 
 /-- A map is bijective if, up to equivalences on both sides, it agrees with a bijective map. -/
-private theorem Function.Bijective.of_equivLike_comp_eq {α β γ δ ε E₁ E₁' E₂ : Type*}
+private theorem _root_.Stacks.Function.Bijective.of_equivLike_comp_eq {α β γ δ ε E₁ E₁' E₂ : Type*}
     [EquivLike E₁ γ α] [EquivLike E₁' γ ε] [EquivLike E₂ β δ] {F : α → β} {g : ε → δ}
     (e₁ : E₁) (e₁' : E₁') (e₂ : E₂) (hg : Function.Bijective g)
     (h : ∀ c, e₂ (F (e₁ c)) = g (e₁' c)) : Function.Bijective F := by
@@ -256,7 +256,7 @@ private theorem Function.Bijective.of_equivLike_comp_eq {α β γ δ ε E₁ E�
 
 namespace Stacks.Sites.Conormal
 
-open AlgebraicGeometry.SheafOfModules (inverseImageRingHom)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (inverseImageRingHom)
 
 /-! ### Change of presentation along a continuous map
 
@@ -778,7 +778,7 @@ end Stacks.Sites.FreeAlgebra
 namespace Stacks.SheafOfModules
 
 open Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
-open AlgebraicGeometry.SheafOfModules (inverseImageRingHom inverseImageAdjunction)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (inverseImageRingHom inverseImageAdjunction)
 
 /-! ### The inverse image of the canonical presentation -/
 
@@ -1118,7 +1118,7 @@ stalks, and as soon as that map is bijective at every point of `Y` the compariso
 sheaves of modules being a stalkwise condition.
 -/
 
-open AlgebraicGeometry.SheafOfModules (inverseImageRingUnitApp underlyingRingSheaf
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (inverseImageRingUnitApp underlyingRingSheaf
   pullbackPushforwardAdjunction_homEquiv_app_apply)
 
 variable {A₁ : TopCat.Sheaf CommRingCat.{u} X} {A₂ : TopCat.Sheaf CommRingCat.{u} Y}
@@ -1519,7 +1519,7 @@ theorem bijective_stalkOmegaMapAlongₛₗ
     refine Eq.trans (Stacks.RelativeDifferentialStalk.stalkLinearEquiv_germ_D a₂.hom y
       (OrderDual.toDual (⟨(Opens.map f).obj U, hU⟩ : TopologicalSpace.OpenNhds y)) _) ?_
     exact congrArg (KaehlerDifferential.D _ _) (stalkRingMapAlong_germ f ψ y U hU s₀).symm
-  exact .of_equivLike_comp_eq e₁.symm (Equiv.refl _) e₂
+  exact Function.Bijective.of_equivLike_comp_eq e₁.symm (Equiv.refl _) e₂
     (Stacks.KaehlerDifferentialSquare.bijective_of_map_D
       (T := fun ω => e₂ (stalkOmegaMapAlongₛₗ f ψ y R a₁ a₂ ha (e₁.symm ω)))
       (stalkRingMapAlong_comp_structureMap f ψ y R a₁ a₂ ha)
@@ -1645,7 +1645,7 @@ theorem bijective_stalkMap_inverseImageConormalMapAlong
     Function.Bijective (AlgebraicGeometry.SheafOfModules.stalkMap
       (underlyingRingSheaf.{u, u} ((TopCat.Sheaf.pullback CommRingCat.{u} f).obj B)) y
       (inverseImageConormalMapAlong f B φ₁ φ₂ ψ hψ)).hom :=
-  .of_equivLike_comp_eq
+  Function.Bijective.of_equivLike_comp_eq
     (Stacks.InverseImageStalk.inverseImageModuleStalkEquiv f B y
       (conormalSheaf.{u, u, u, u} (Opens.grothendieckTopology X) A₁ B φ₁))
     (conormalSheafStalkLinearEquiv A₁ B φ₁ (f y))
@@ -1765,7 +1765,7 @@ theorem bijective_stalkMap_inverseImageTensorMapAlong
     Function.Bijective (AlgebraicGeometry.SheafOfModules.stalkMap
       (underlyingRingSheaf.{u, u} ((TopCat.Sheaf.pullback CommRingCat.{u} f).obj B)) y
       (inverseImageTensorMapAlong f B φ₁ φ₂ ψ hψ R a₁ a₂ ha)).hom :=
-  .of_equivLike_comp_eq
+  Function.Bijective.of_equivLike_comp_eq
     (Stacks.InverseImageStalk.inverseImageModuleStalkEquiv f B y
       (tensorDifferentialsSheaf.{u, u, u, u} (Opens.grothendieckTopology X) R A₁ B a₁ φ₁))
     (tensorDifferentialsSheafStalkPresheafLinearEquiv R A₁ B a₁ φ₁ (f y))

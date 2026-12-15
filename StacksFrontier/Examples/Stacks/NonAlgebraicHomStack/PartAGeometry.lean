@@ -198,7 +198,7 @@ variable {Z T : Scheme.{u}}
 /-- The projections of the fibre product of two open immersions factor through the intersection
 of the two opens. -/
 theorem pullback_fst_snd_eq_homOfLE (V V' : Z.Opens) :
-    ∃ φ : pullback V.ι V'.ι ⟶ (V ⊓ V').toScheme,
+    ∃ φ : Limits.pullback V.ι V'.ι ⟶ (V ⊓ V').toScheme,
       pullback.fst V.ι V'.ι = φ ≫ Z.homOfLE inf_le_left ∧
         pullback.snd V.ι V'.ι = φ ≫ Z.homOfLE inf_le_right := by
   have hrange : Set.range (pullback.fst V.ι V'.ι ≫ V.ι) ⊆ Set.range (V ⊓ V').ι := by
@@ -279,26 +279,26 @@ variable {k : Type u} [Field k]
 the projective line `ℙ¹_k` into a separated group scheme locally of finite type over `k` factors
 through the structure morphism, followed by a morphism `Spec k ⟶ G`. -/
 theorem exists_eq_comp_of_iso_projectiveLine {Z : Over (Spec (.of k))}
-    (e : Z ≅ Over.mk (projectiveLine k ↘ Spec (.of k))) (G : Over (Spec (.of k))) [GrpObj G]
+    (e : Z ≅ Over.mk (AlgebraicGeometry.projectiveLine k ↘ Spec (.of k))) (G : Over (Spec (.of k))) [GrpObj G]
     [IsSeparated G.hom] [LocallyOfFiniteType G.hom] (g : Z ⟶ G) :
     ∃ c : Spec (.of k) ⟶ G.left, g.left = Z.hom ≫ c := by
-  let eP := projectiveLineIsoProjectiveSpaceOver k
-  have hι : eP.inv ≫ (projectiveLine k ↘ Spec (.of k)) =
-      projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ Spec (CommRingCat.of k) := by
+  let eP := AlgebraicGeometry.projectiveLineIsoProjectiveSpaceOver k
+  have hι : eP.inv ≫ (AlgebraicGeometry.projectiveLine k ↘ Spec (.of k)) =
+      AlgebraicGeometry.projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ Spec (CommRingCat.of k) := by
     rw [Iso.inv_comp_eq]
-    exact (projectiveLineIsoProjectiveSpaceOver_hom_fst k).symm
+    exact (AlgebraicGeometry.projectiveLineIsoProjectiveSpaceOver_hom_fst k).symm
   let ψ := eP.inv ≫ e.inv.left ≫ g.left
   have hψ : ψ ≫ G.hom =
-      projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ Spec (CommRingCat.of k) := by
+      AlgebraicGeometry.projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ Spec (CommRingCat.of k) := by
     simp only [ψ, Category.assoc, Over.w g]
     rw [Over.w e.inv]
     exact hι
-  obtain ⟨s, hs⟩ := exists_eq_comp_of_projectiveSpace_to_grpObj k G ψ hψ
+  obtain ⟨s, hs⟩ := AlgebraicGeometry.exists_eq_comp_of_projectiveSpace_to_grpObj k G ψ hψ
   refine ⟨s, ?_⟩
   have h₁ : g.left = e.hom.left ≫ eP.hom ≫ ψ := by
     simp only [ψ, Iso.hom_inv_id_assoc]
     rw [← Over.comp_left_assoc, e.hom_inv_id, Over.id_left, Category.id_comp]
-  rw [h₁, hs, ← Category.assoc eP.hom, projectiveLineIsoProjectiveSpaceOver_hom_fst,
+  rw [h₁, hs, ← Category.assoc eP.hom, AlgebraicGeometry.projectiveLineIsoProjectiveSpaceOver_hom_fst,
     ← Category.assoc]
   exact congrArg (· ≫ s) (Over.w e.hom)
 
@@ -306,17 +306,17 @@ theorem exists_eq_comp_of_iso_projectiveLine {Z : Over (Spec (.of k))}
 generic point of the component is closed in `Y`: the component has dimension one. -/
 theorem isClosed_singleton_of_mem_component {Y : Scheme.{u}} (π : Y ⟶ Spec (.of k))
     (Cc : irreducibleComponents Y)
-    (e : Over.mk (Y.reducedComponentι Cc ≫ π) ≅ Over.mk (projectiveLine k ↘ Spec (.of k))) :
+    (e : Over.mk ((AlgebraicGeometry.Scheme.reducedComponentι Y Cc) ≫ π) ≅ Over.mk (AlgebraicGeometry.projectiveLine k ↘ Spec (.of k))) :
     ∀ z ∈ (Cc : Set Y), ¬ IsGenericPoint z (Cc : Set Y) → IsClosed ({z} : Set Y) := by
   intro z hz hgen
-  let ic := Y.reducedComponentι Cc
-  have hdim : topologicalKrullDim (Y.reducedComponent Cc) ≤ 1 := by
-    let eS : Y.reducedComponent Cc ≅ projectiveLine k := (Over.forget _).mapIso e
+  let ic := (AlgebraicGeometry.Scheme.reducedComponentι Y Cc)
+  have hdim : topologicalKrullDim ((AlgebraicGeometry.Scheme.reducedComponent Y Cc)) ≤ 1 := by
+    let eS : (AlgebraicGeometry.Scheme.reducedComponent Y Cc) ≅ AlgebraicGeometry.projectiveLine k := (Over.forget _).mapIso e
     rw [IsHomeomorph.topologicalKrullDim_eq _ (Scheme.homeoOfIso eS).isHomeomorph,
-      topologicalKrullDim_projectiveLine]
-  obtain ⟨w, rfl⟩ : z ∈ Set.range ic := (Y.range_reducedComponentι Cc).symm ▸ hz
-  have hw : w ≠ genericPoint (Y.reducedComponent Cc) := fun h =>
-    hgen (h ▸ Y.isGenericPoint_reducedComponentι Cc)
+      AlgebraicGeometry.topologicalKrullDim_projectiveLine]
+  obtain ⟨w, rfl⟩ : z ∈ Set.range ic := ((AlgebraicGeometry.Scheme.range_reducedComponentι Y Cc)).symm ▸ hz
+  have hw : w ≠ genericPoint ((AlgebraicGeometry.Scheme.reducedComponent Y Cc)) := fun h =>
+    hgen (h ▸ (AlgebraicGeometry.Scheme.isGenericPoint_reducedComponentι Y Cc))
   have := isClosed_singleton_of_ne_genericPoint hdim hw
   have himg := ic.isClosedEmbedding.isClosedMap _ this
   rwa [Set.image_singleton] at himg
@@ -469,7 +469,7 @@ there is a morphism `c : Spec k ⟶ G` which is the value of `t` at the `k`-poin
 point of `Cc ∩ V₀` and the value of `s₁` at the `k`-point of every closed point of `Cc ∩ V₁`: the
 two glue to a morphism on the component, which is constant by Stacks 0AEN. -/
 theorem exists_const_of_agree (Cc : irreducibleComponents Y)
-    (e : Over.mk (Y.reducedComponentι Cc ≫ π) ≅ Over.mk (projectiveLine k ↘ Spec (.of k)))
+    (e : Over.mk ((AlgebraicGeometry.Scheme.reducedComponentι Y Cc) ≫ π) ≅ Over.mk (AlgebraicGeometry.projectiveLine k ↘ Spec (.of k)))
     (V₀ V₁ : Y.Opens) (hcov : V₀ ⊔ V₁ = ⊤) (t : openOver π V₀ ⟶ G) (s₁ : openOver π V₁ ⟶ G)
     (W : Y.Opens) (hW₀ : W ≤ V₀) (hW₁ : W ≤ V₁)
     (hCW : ∀ y ∈ (Cc : Set Y), y ∈ V₀ → y ∈ V₁ → y ∈ W)
@@ -480,7 +480,7 @@ theorem exists_const_of_agree (Cc : irreducibleComponents Y)
       (∀ (y : Y) (hy : IsClosed ({y} : Set Y)) (_ : y ∈ (Cc : Set Y)) (hy₁ : y ∈ V₁),
         c = (kPointOpen π V₁ y hy hy₁ ≫ s₁).left) := by
   classical
-  let ic := Y.reducedComponentι Cc
+  let ic := (AlgebraicGeometry.Scheme.reducedComponentι Y Cc)
   let Zc : Over (Spec (.of k)) := Over.mk (ic ≫ π)
   let P := ic ⁻¹ᵁ V₀
   let Q := ic ⁻¹ᵁ V₁
@@ -488,14 +488,14 @@ theorem exists_const_of_agree (Cc : irreducibleComponents Y)
     refine eq_top_iff.mpr fun z _ => ?_
     have : ic z ∈ V₀ ⊔ V₁ := hcov ▸ trivial
     exact this
-  have hmemC : ∀ z, ic z ∈ (Cc : Set Y) := fun z => Y.reducedComponentι_mem Cc z
+  have hmemC : ∀ z, ic z ∈ (Cc : Set Y) := fun z => (AlgebraicGeometry.Scheme.reducedComponentι_mem Y Cc z)
   obtain ⟨q, hq⟩ := exists_comp_ι_eq W ((P ⊓ Q).ι ≫ ic) (fun z' =>
     hCW _ (hmemC _) z'.property.1 z'.property.2)
-  have e₀ : (Y.reducedComponent Cc).homOfLE (inf_le_left : P ⊓ Q ≤ P) ≫ restrictPreimage ic V₀ =
+  have e₀ : ((AlgebraicGeometry.Scheme.reducedComponent Y Cc)).homOfLE (inf_le_left : P ⊓ Q ≤ P) ≫ restrictPreimage ic V₀ =
       q ≫ Y.homOfLE hW₀ := by
     rw [← cancel_mono V₀.ι, Category.assoc, restrictPreimage_ι, Category.assoc,
       Scheme.homOfLE_ι, hq, ← Category.assoc, Scheme.homOfLE_ι]
-  have e₁ : (Y.reducedComponent Cc).homOfLE (inf_le_right : P ⊓ Q ≤ Q) ≫ restrictPreimage ic V₁ =
+  have e₁ : ((AlgebraicGeometry.Scheme.reducedComponent Y Cc)).homOfLE (inf_le_right : P ⊓ Q ≤ Q) ≫ restrictPreimage ic V₁ =
       q ≫ Y.homOfLE hW₁ := by
     rw [← cancel_mono V₁.ι, Category.assoc, restrictPreimage_ι, Category.assoc,
       Scheme.homOfLE_ι, hq, ← Category.assoc, Scheme.homOfLE_ι]
@@ -505,8 +505,8 @@ theorem exists_const_of_agree (Cc : irreducibleComponents Y)
     (restrictPreimage ic V₀ ≫ t.left) (restrictPreimage ic V₁ ≫ s₁.left)
     (by rw [Category.assoc, Over.w t]; exact restrictPreimage_ι_assoc ic V₀ π)
     (by rw [Category.assoc, Over.w s₁]; exact restrictPreimage_ι_assoc ic V₁ π) (by
-      change (Y.reducedComponent Cc).homOfLE _ ≫ _ ≫ _ =
-        (Y.reducedComponent Cc).homOfLE _ ≫ _ ≫ _
+      change ((AlgebraicGeometry.Scheme.reducedComponent Y Cc)).homOfLE _ ≫ _ ≫ _ =
+        ((AlgebraicGeometry.Scheme.reducedComponent Y Cc)).homOfLE _ ≫ _ ≫ _
       rw [← Category.assoc, e₀, ← Category.assoc, e₁, Category.assoc, Category.assoc, hts'])
   obtain ⟨c, hc⟩ := exists_eq_comp_of_iso_projectiveLine e G g
   -- the value at the `k`-point of a closed point of the component lying in an open
@@ -514,9 +514,9 @@ theorem exists_const_of_agree (Cc : irreducibleComponents Y)
       restrictPreimage ic V ≫ s.left) (y : Y) (hy : IsClosed ({y} : Set Y))
       (_ : y ∈ (Cc : Set Y)) (hyV : y ∈ V), c = (kPointOpen π V y hy hyV ≫ s).left := by
     intro V s hgs y hy hyC hyV
-    obtain ⟨z, rfl⟩ : y ∈ Set.range ic := (Y.range_reducedComponentι Cc).symm ▸ hyC
-    have hzcl : IsClosed ({z} : Set (Y.reducedComponent Cc)) := by
-      have : ({z} : Set (Y.reducedComponent Cc)) = ic ⁻¹' {ic z} := by
+    obtain ⟨z, rfl⟩ : y ∈ Set.range ic := ((AlgebraicGeometry.Scheme.range_reducedComponentι Y Cc)).symm ▸ hyC
+    have hzcl : IsClosed ({z} : Set ((AlgebraicGeometry.Scheme.reducedComponent Y Cc))) := by
+      have : ({z} : Set ((AlgebraicGeometry.Scheme.reducedComponent Y Cc))) = ic ⁻¹' {ic z} := by
         ext z'
         simp only [Set.mem_singleton_iff, Set.mem_preimage]
         exact ⟨fun h => h ▸ rfl, fun h => ic.isClosedEmbedding.injective h⟩
@@ -579,7 +579,7 @@ On each `Cᵢ`, `s₁` glues with `s₀` (twisted by `b` on `C₁`) to a constan
 theorem eq_one_of_loop (n : ℕ) (C : Fin (n + 2) → irreducibleComponents Y)
     (x : Fin (n + 2) → Y) (hC : Function.Injective C) (hxcl : ∀ i, IsClosed ({x i} : Set Y))
     (hmem : ∀ i, x i ∈ (C i : Set Y) ∧ x i ∈ (C (finRotate (n + 2) i) : Set Y))
-    (e : ∀ i, Over.mk (Y.reducedComponentι (C i) ≫ π) ≅ Over.mk (projectiveLine k ↘ Spec (.of k)))
+    (e : ∀ i, Over.mk ((AlgebraicGeometry.Scheme.reducedComponentι Y (C i)) ≫ π) ≅ Over.mk (AlgebraicGeometry.projectiveLine k ↘ Spec (.of k)))
     (V₀ V₁ W' W'' : Y.Opens) (hcov : V₀ ⊔ V₁ = ⊤) (hW : V₀ ⊓ V₁ ≤ W' ⊔ W'')
     (h₀' : W' ≤ V₀) (h₁' : W' ≤ V₁) (h₀'' : W'' ≤ V₀) (h₁'' : W'' ≤ V₁)
     (hx₀ : x 0 ∈ V₁) (hV₀ : ∀ i, i ≠ 0 → x i ∈ V₀)

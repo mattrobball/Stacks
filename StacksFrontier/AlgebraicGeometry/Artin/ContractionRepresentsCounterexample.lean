@@ -69,44 +69,46 @@ corrected statement, with that extra condition, is in
 * [Stacks Project, Tag 0GHB](https://stacks.math.columbia.edu/tag/0GHB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Objects of the site with empty underlying scheme -/
 
 variable (B S hS) in
 /-- The empty scheme, as an object of the big fppf site over `S`. -/
 noncomputable abbrev emptySiteObject : BigFppfOver B S hS :=
-  siteObject B S hS (B.contains_of_mono (Scheme.emptyTo S) hS) (Scheme.emptyTo S)
+  siteObject B S hS (B.contains_of_mono (AlgebraicGeometry.Scheme.emptyTo S) hS) (AlgebraicGeometry.Scheme.emptyTo S)
 
 /-- The underlying scheme of `emptySiteObject` is empty. -/
 instance isEmpty_toScheme_emptySiteObject :
     IsEmpty ((BigFppfOver.toScheme B S hS).obj (emptySiteObject B S hS)) :=
-  inferInstanceAs (IsEmpty (∅ : Scheme.{u}))
+  inferInstanceAs (IsEmpty (∅ : AlgebraicGeometry.Scheme.{u}))
 
 /-- Two morphisms of the site out of an object whose underlying scheme is empty are equal. -/
 theorem hom_ext_of_isEmpty {V W : BigFppfOver B S hS}
     [IsEmpty ((BigFppfOver.toScheme B S hS).obj V)] (a b : V ⟶ W) : a = b :=
   (BigFppfOver.toScheme B S hS).map_injective
-    ((isInitialOfIsEmpty (X := (BigFppfOver.toScheme B S hS).obj V)).hom_ext _ _)
+    ((AlgebraicGeometry.isInitialOfIsEmpty (X := (BigFppfOver.toScheme B S hS).obj V)).hom_ext _ _)
 
 /-- The morphism of the site out of an object whose underlying scheme is empty. -/
 noncomputable def homOfIsEmpty (V W : BigFppfOver B S hS)
     [IsEmpty ((BigFppfOver.toScheme B S hS).obj V)] : V ⟶ W :=
   Over.homMk (ObjectProperty.homMk
-      ((isInitialOfIsEmpty (X := (BigFppfOver.toScheme B S hS).obj V)).to _))
+      ((AlgebraicGeometry.isInitialOfIsEmpty (X := (BigFppfOver.toScheme B S hS).obj V)).to _))
     (by
       apply ObjectProperty.hom_ext
-      exact (isInitialOfIsEmpty (X := (BigFppfOver.toScheme B S hS).obj V)).hom_ext _ _)
+      exact (AlgebraicGeometry.isInitialOfIsEmpty (X := (BigFppfOver.toScheme B S hS).obj V)).hom_ext _ _)
 
 /-- An object of the site with a morphism to the empty scheme has empty underlying scheme. -/
 theorem isEmpty_toScheme_of_hom_emptySiteObject {V : BigFppfOver B S hS}
@@ -161,23 +163,23 @@ is a reduced algebraic space with a representable closed immersion into `Y_{/T}`
 morphism to `Y` is representable and locally of finite type
 (`AlgebraicGeometry.FormalSpace.relative_locallyOfFiniteType_comp_completionSheafToAmbient`). -/
 theorem isLocallyOfFiniteTypeULift_of_isReduction_completionSheaf (Y : BigFppfOver B S hS)
-    (hY : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (terminal.from Y)))
+    (hY : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (terminal.from Y)))
     (T : Set (Space.points B S hS (yoneda.obj Y))) (hT : IsClosed T)
     (Wred : FormalSpace.FppfSheaf B S hS)
     (i : Wred ⟶ Space.completionSheaf B S hS (yoneda.obj Y) T)
     (hi : FormalSpace.IsReduction B S hS _ Wred i) :
     Space.IsLocallyOfFiniteTypeULift.{u + 1} B S hS (terminal.from Wred.obj) := by
   let L := MorphismProperty.inverseImage
-    (@_root_.AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+    (@_root_.AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
-  let CI := MorphismProperty.inverseImage (@IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+  let CI := MorphismProperty.inverseImage (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   have : L.IsStableUnderComposition := MorphismProperty.IsStableUnderComposition.inverseImage _
   have : MorphismProperty.ContainsIdentities
-      (@_root_.AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     ⟨fun X => (inferInstance : _root_.AlgebraicGeometry.LocallyOfFiniteType (𝟙 X))⟩
   have : MorphismProperty.RespectsIso
-      (@_root_.AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.RespectsIso.mk _ (fun _ _ hf => by have := hf; infer_instance)
       (fun _ _ hf => by have := hf; infer_instance)
   have : L.ContainsIdentities := MorphismProperty.ContainsIdentities.inverseImage _
@@ -185,7 +187,7 @@ theorem isLocallyOfFiniteTypeULift_of_isReduction_completionSheaf (Y : BigFppfOv
   have : (L.relative uliftYoneda.{u + 1}).IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition L
   have hTh : MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS) ≤ CI := fun _ _ _ hm ↦ hm.1
   have hiCI : CI.relative uliftYoneda.{u + 1} i.hom :=
     MorphismProperty.relative_monotone (F := uliftYoneda.{u + 1}) hTh _
@@ -198,7 +200,7 @@ theorem isLocallyOfFiniteTypeULift_of_isReduction_completionSheaf (Y : BigFppfOv
     (isAlgebraicSpace_yoneda B S hS Y) T hT (𝟙 _) hid i hi.algebraic hi.reduced hiCI
   have : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) :=
     comp_preservesLimitsOfShape _ _
-  have := BigFppfOver.isStableUnderBaseChange_inverseImage B S hS (@LocallyOfFiniteType.{u})
+  have := BigFppfOver.isStableUnderBaseChange_inverseImage B S hS (@AlgebraicGeometry.LocallyOfFiniteType.{u})
   have hmap : L.relative uliftYoneda.{u + 1} ((uliftYoneda.{u + 1}).map (terminal.from Y)) :=
     MorphismProperty.relative_map (P := L) hY
   have h1 := Space.isLocallyOfFiniteTypeULift_of_relative B S hS _
@@ -230,7 +232,7 @@ variable (B S hS) in
 /-- **The situation of the counterexample to Stacks 0GHB.** Over a locally Noetherian scheme
 `S`: the empty algebraic space `X' = ∅`, the closed subset `T' = ∅`, the formal algebraic space
 `W = X'_{/T'}` and the formal modification `g = id`. -/
-noncomputable def emptySituation (hSN : IsLocallyNoetherian S) :
+noncomputable def emptySituation (hSN : AlgebraicGeometry.IsLocallyNoetherian S) :
     ContractionSituation B S hS :=
   have hmod := isFormalModification_id_completionSheaf_emptySiteObject (B := B) (hS := hS)
   have hred := FormalSpace.exists_isReduction_of_isFormalAlgebraicSpace B S hS _
@@ -258,7 +260,7 @@ noncomputable def emptySituation (hSN : IsLocallyNoetherian S) :
 
 /-- **The first solution: `X = X' = ∅`.** The identity of `X'`, the empty closed subset, the
 open subspace `U = U'` and the identity of `W`. -/
-noncomputable def emptySituationSolutionSelf (hSN : IsLocallyNoetherian S) :
+noncomputable def emptySituationSolutionSelf (hSN : AlgebraicGeometry.IsLocallyNoetherian S) :
     Solution (emptySituation B S hS hSN) (yoneda.obj (emptySiteObject B S hS)) where
   isAlgebraicSpace_X := isAlgebraicSpace_yoneda B S hS _
   f := 𝟙 (yoneda.obj (emptySiteObject B S hS))
@@ -346,7 +348,7 @@ noncomputable def emptyCompletionIso :
 proper), the empty closed subset `T = ∅` (so that `T' = f⁻¹T`), the open subspace `U ⊆ S` with
 no points (onto which `f` maps `U' = ∅` isomorphically) and the inverse of the isomorphism
 `f_{/T} : X'_{/T'} ⟶ S_{/T}` (so that `g = id = a ∘ f_{/T}`). Here `|U| = ∅ ≠ |S| ∖ T`. -/
-noncomputable def emptySituationSolutionBase (hSN : IsLocallyNoetherian S) :
+noncomputable def emptySituationSolutionBase (hSN : AlgebraicGeometry.IsLocallyNoetherian S) :
     Solution (emptySituation B S hS hSN) (yoneda.obj (baseSiteObject B S hS)) where
   isAlgebraicSpace_X := isAlgebraicSpace_yoneda B S hS _
   f := yoneda.map emptyToBase
@@ -369,7 +371,7 @@ that every solution `X` carries a functorial bijection `F(V) = Mor_S(V, X)` on l
 Noetherian schemes `V` over `S`, as soon as `S` is a nonempty locally Noetherian scheme: the
 situation `(X' = ∅, T' = ∅, W = X'_{/T'}, g = id)` has the two solutions `X = ∅` and `X = S`,
 and `Mor_S(S, ∅)` is empty while `Mor_S(S, S)` is not. -/
-theorem not_forall_nonempty_iso_of_solution (hSN : IsLocallyNoetherian S) [Nonempty S] :
+theorem not_forall_nonempty_iso_of_solution (hSN : AlgebraicGeometry.IsLocallyNoetherian S) [Nonempty S] :
     ¬ ∀ (c : ContractionSituation B S hS) (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u),
       Solution c X → Nonempty (contractionFunctor c ≅ morOnLocallyNoetherian B S hS X) := by
   intro h
@@ -385,3 +387,4 @@ theorem not_forall_nonempty_iso_of_solution (hSN : IsLocallyNoetherian S) [Nonem
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

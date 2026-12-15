@@ -42,18 +42,20 @@ support is zero, by
 * [Stacks Project, Tag 04K5](https://stacks.math.columbia.edu/tag/04K5)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] HasDerivedCategory.standard etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
@@ -71,7 +73,7 @@ theorem isZero_etaleModulePullback_mapDerivedCategory_of_disjoint
   rw [DerivedCategory.isZero_iff_forall_isZero_homology]
   intro n
   refine IsZero.of_iso ?_
-    (((etaleModulePullback.{u, u} B S hS g hg).mapDerivedCategoryHomologyIso n).app E)
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS g hg) n)).app E)
   change IsZero ((etaleModulePullback.{u, u} B S hS g hg).obj
     ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) n).obj E))
   have hsupp := supportOfSheaf_toSheaf_etaleModulePullback B S hS g hg
@@ -116,8 +118,9 @@ theorem cohomologySupportedOn_compl_range_of_isZero_etaleModulePullback
     ((isZero_etaleModulePullback_iff_disjoint_supportOfSheaf B S hS g hg _).1
       ((Functor.map_isZero
           (DerivedCategory.homologyFunctor (Modules.{u, u} B S hS Y.obj Y.property) i) hE).of_iso
-        (((etaleModulePullback.{u, u} B S hS g hg).mapDerivedCategoryHomologyIso i).app E).symm))
+        (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS g hg) i)).app E).symm))
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

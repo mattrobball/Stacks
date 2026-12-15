@@ -31,6 +31,7 @@ value universe `uM`, all three unrelated; the shape wanted by `Defs.lean`, namel
 * [Stacks Project, Tag 06UZ](https://stacks.math.columbia.edu/tag/06UZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AdequateFunctor.LaurentLarge
@@ -1086,3 +1087,4 @@ end Large
 end AdequateFunctor.LaurentLarge
 
 end
+end Stacks

@@ -53,16 +53,18 @@ set-level one.
 * [Stacks Project, Tag 08HD](https://stacks.math.columbia.edu/tag/08HD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The comparison `(V ↦ F(im V)) ⟶ ε⁻¹F`**: the sheafification unit of the image-open
 sections, followed by the identification of that sheafification with `ε⁻¹F`.  This is
@@ -113,3 +115,4 @@ theorem exists_sieve_imageOpen_section (F : Sheaf (Opens.grothendieckTopology �
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

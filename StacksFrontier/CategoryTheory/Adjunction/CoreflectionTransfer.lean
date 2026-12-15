@@ -27,11 +27,13 @@ two vertical functors `E.functor` and `j` of the square. Its second compatibilit
 `CategoryTheory.Adjunction.transferredCompIso`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Adjunction
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
@@ -61,3 +63,4 @@ public noncomputable def transferAlongEquivalence (adj : i ⊣ Q) (hj : j.FullyF
 end CategoryTheory.Adjunction
 
 end
+end Stacks

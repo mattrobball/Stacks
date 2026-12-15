@@ -62,9 +62,10 @@ are stated at; the lift is an `A`-linear equivalence, so finite length transport
 * [Stacks Project, Tag 0A7Q](https://stacks.math.columbia.edu/tag/0A7Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -103,7 +104,7 @@ isomorphism read degree by degree. The residue field has finite length, so
 theorem subsingleton_ext_residueField_of_isNormalized
     (K : DerivedCategory (ModuleCat.{max v u} A))
     (hK : IsNormalizedDualizingComplex.{u, v} K) {i : ℤ} (hi : i ≠ 0) :
-    Subsingleton (DerivedCategory.Ext (residueFieldSingle.{u, v} A) K i) :=
+    Subsingleton (CategoryTheory.DerivedCategory.Ext (residueFieldSingle.{u, v} A) K i) :=
   finiteLength_ext_subsingleton_of_ne_zero K hK isFiniteLength_uliftResidueField.{u, v} hi
 
 /-- **The cohomological normalization at an unnormalized dualizing complex.** If `K⟦-m⟧` is the
@@ -125,7 +126,7 @@ theorem subsingleton_ext_residueField_of_normalizingShift
     (K : DerivedCategory (ModuleCat.{max v u} A))
     (m : ℤ) (hm : IsNormalizedDualizingComplex.{u, v} (K⟦-m⟧))
     {i : ℤ} (hi : i ≠ -m) :
-    Subsingleton (DerivedCategory.Ext (residueFieldSingle.{u, v} A) K i) := by
+    Subsingleton (CategoryTheory.DerivedCategory.Ext (residueFieldSingle.{u, v} A) K i) := by
   have hsub := subsingleton_ext_residueField_of_isNormalized (K⟦-m⟧) hm
     (i := i + m) (by omega)
   refine ⟨fun f g => ?_⟩
@@ -136,3 +137,4 @@ theorem subsingleton_ext_residueField_of_normalizingShift
 end Dualizing
 
 end
+end Stacks

@@ -42,9 +42,10 @@ tag.
 * [Stacks Project, Tag 0D2Z](https://stacks.math.columbia.edu/tag/0D2Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 open Stacks.AlgebraicGeometry.RelativeProjInvertibleMorphism
 open Stacks.AlgebraicGeometry.RelativeProjBridge Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
@@ -55,6 +56,7 @@ attribute [local instance 5000] AlgebraicGeometry.Space.SmallEtale.instHasSheafi
   AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
@@ -85,7 +87,7 @@ variable (s : RelativeProjSituation.{u, m})
 site to another**: if `(𝒪 ≅ g^*𝒪 ⟶ g^*K) ≫ θ = ν` over the site `B₁`, then the attached modules
 over `B₂ = B₁` satisfy `ν^a = (𝒪 ≅ g^*𝒪 ⟶ g^*K)^a ≫ θ^a`, for heterogeneously equal leaves. -/
 theorem representedUnitChartHom_comp_map_hom_of_site_heq {B₁ B₂ : BigFppfSite.{u}}
-    (hB : B₁ = B₂) {S₁ S₂ : Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁}
+    (hB : B₁ = B₂) {S₁ S₂ : AlgebraicGeometry.Scheme.{u}} (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁}
     {hS₂ : B₂.Contains S₂} {V₁ U₁ : BigFppfOver B₁ S₁ hS₁} {V₂ U₂ : BigFppfOver B₂ S₂ hS₂}
     {g₁ : V₁ ⟶ U₁} {g₂ : V₂ ⟶ U₂}
     {K₁ : (SheafOfModules.isQuasicoherent
@@ -184,7 +186,7 @@ theorem descendedTheta_one :
     thetaSourceUnit (ofUnitalHom s f L ψ) X.property Px ≫ descendedTheta Px P 0 =
       thetaTargetUnit s f L ψ := by
   have key := @comp_pointFamilyDescendedHom_eq _ _ _ _ P _ _ _ (pointFamilyNatural_chartMap Px 0) _
-    (SheafOfModules.isQuasicoherentOnSite_unit _) _ _
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit _) _ _
     (fun _ w => modulePullback_map_thetaSourceUnit_chartMap_of_squares Px w
       (representedUnitChartHom_comp_chartSchemeTheta_shrink w) (chartTargetIso_hom_one w))
   exact key
@@ -340,3 +342,4 @@ theorem tag0D2Z_space :
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
 
 end
+end Stacks

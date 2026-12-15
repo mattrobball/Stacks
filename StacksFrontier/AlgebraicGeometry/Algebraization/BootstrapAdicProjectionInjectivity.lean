@@ -35,7 +35,7 @@ case.
 open CategoryTheory CategoryTheory.Limits IsLocalRing Opposite
 
 attribute [local instance] HasDerivedCategory.standard
-  Dualizing.hasProductsOfShape_nat_derivedCategory
+  Stacks.Dualizing.hasProductsOfShape_nat_derivedCategory
 
 universe u
 

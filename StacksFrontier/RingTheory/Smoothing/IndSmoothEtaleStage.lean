@@ -223,7 +223,7 @@ theorem exists_smooth_stage_etale_map_tensorProduct_of_indSmooth
   intro instB' hetale α hα
   obtain ⟨J, _, _, pres₀, hsmooth⟩ := exists_colimitPresentation_smooth_of_indSmooth R C Λ h
   let presU : ColimitPresentation J (CommRingCat.mkUnder (CommRingCat.of B) (B ⊗[C] Λ)) :=
-    pres₀.tensorProd (S := CommRingCat.of B)
+    (CategoryTheory.Limits.ColimitPresentation.tensorProd pres₀ (S := CommRingCat.of B))
   let pres : ColimitPresentation J (CommRingCat.of (B ⊗[C] Λ)) :=
     presU.map (Under.forget (CommRingCat.of B))
   let D : J ⥤ CommRingCat.{u} := pres.diag

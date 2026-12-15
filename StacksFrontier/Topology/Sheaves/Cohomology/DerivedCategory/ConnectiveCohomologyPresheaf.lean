@@ -38,7 +38,7 @@ Tag 0BKZ is by construction its unbounded right derived functor, so the statemen
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.HypercohomologyEdge (derivedSectionsPresheaf homotopySectionsPresheaf)
 
 namespace Stacks.Cohomology.Connective

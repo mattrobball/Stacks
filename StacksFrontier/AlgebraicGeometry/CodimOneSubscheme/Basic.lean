@@ -103,11 +103,11 @@ open Stacks.RingTheory.AssociatedPrimes
 If `Z` is a locally Noetherian closed subscheme of `X` without embedded points, all of whose
 irreducible components have codimension one in `X`, then every associated prime of the ideal
 `Ker(Γ(X, U) ⟶ Γ(Z, i⁻¹U))` cutting `Z` out over an affine open `U` has height one. -/
-theorem height_eq_one_of_mem_associatedPrimes_ker_app
+theorem _root_.Stacks.AlgebraicGeometry.height_eq_one_of_mem_associatedPrimes_ker_app
     {X Z : Scheme.{u}} [IsLocallyNoetherian Z] (i : Z ⟶ X) [IsClosedImmersion i]
-    (hno : HasNoEmbeddedPoints Z)
+    (hno : Stacks.AlgebraicGeometry.HasNoEmbeddedPoints Z)
     (hcodim : ∀ W ∈ irreducibleComponents Z, ∀ x : Z,
-      IsGenericPoint x W → codimension (IrreducibleCloseds.closureSingleton (i.base x)) = 1)
+      IsGenericPoint x W → Stacks.codimension (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton (i.base x)) = 1)
     {U : X.Opens} (hU : IsAffineOpen U)
     {p : Ideal Γ(X, U)} (hp : p ∈ Submodule.associatedPrimes
       (RingHom.ker (i.app U).hom : Submodule Γ(X, U) Γ(X, U))) :
@@ -130,14 +130,14 @@ theorem height_eq_one_of_mem_associatedPrimes_ker_app
   -- it is an associated point of `Z`
   have hassoc : x ∈ Stacks.Divisors.schemeAssociatedPoints Z := by
     let F : Z.Modules := SheafOfModules.unit Z.ringCatSheaf
-    have hFp : IsAssociatedPrimeStacks (Γ(Z, i ⁻¹ᵁ U) : Type u) (Γ(F, i ⁻¹ᵁ U) : Type u)
+    have hFp : Stacks.IsAssociatedPrimeStacks (Γ(Z, i ⁻¹ᵁ U) : Type u) (Γ(F, i ⁻¹ᵁ U) : Type u)
         (hV.primeIdealOf ⟨x, hxV⟩).asIdeal := by
       rw [hprime]
-      exact (isAssociatedPrimeStacks_iff_mem_associatedPrimes _).2 hq
-    exact isAssociatedPoint_of_isAssociatedPrime_sections F (i ⁻¹ᵁ U) hV hxV hFp
+      exact (Stacks.isAssociatedPrimeStacks_iff_mem_associatedPrimes _).2 hq
+    exact Stacks.AlgebraicGeometry.isAssociatedPoint_of_isAssociatedPrime_sections F (i ⁻¹ᵁ U) hV hxV hFp
   -- hence, there being no embedded points, the generic point of an irreducible component
   have hgen : closure ({x} : Set Z) ∈ irreducibleComponents Z :=
-    (schemeAssociatedPoints_eq_genericPoints_of_hasNoEmbeddedPoints Z hno).le hassoc
+    (Stacks.AlgebraicGeometry.schemeAssociatedPoints_eq_genericPoints_of_hasNoEmbeddedPoints Z hno).le hassoc
   -- and the codimension of the closure of its image is the height of `p`
   have hpU : hU.primeIdealOf ⟨i.base x, hxV⟩ = ⟨p, hp.toIsPrime⟩ := by
     rw [← IsAffineOpen.comap_primeIdealOf_appLE U hU (i ⁻¹ᵁ U) hV le_rfl hxV,
@@ -146,23 +146,23 @@ theorem height_eq_one_of_mem_associatedPrimes_ker_app
   have hfs : hU.fromSpec.base ⟨p, hp.toIsPrime⟩ = i.base x := by
     rw [← hpU]
     exact hU.fromSpec_primeIdealOf ⟨i.base x, hxV⟩
-  rw [← codimension_closureSingleton_base hU.fromSpec ⟨p, hp.toIsPrime⟩, hfs]
+  rw [← Stacks.AlgebraicGeometry.codimension_closureSingleton_base hU.fromSpec ⟨p, hp.toIsPrime⟩, hfs]
   exact hcodim _ hgen x rfl
 
 /-- **One equation for a codimension-one closed subscheme on an affine chart.** If `Z` is a
 locally Noetherian closed subscheme of `X` without embedded points, all of whose irreducible
 components have codimension one in `X`, and the sections of `X` over an affine open `U` form a
 Noetherian unique factorization domain, then `Z` is cut out over `U` by a single equation. -/
-theorem isPrincipal_ker_app_of_codimension_one
+theorem _root_.Stacks.AlgebraicGeometry.isPrincipal_ker_app_of_codimension_one
     {X Z : Scheme.{u}} [IsLocallyNoetherian Z] (i : Z ⟶ X) [IsClosedImmersion i]
-    (hno : HasNoEmbeddedPoints Z)
+    (hno : Stacks.AlgebraicGeometry.HasNoEmbeddedPoints Z)
     (hcodim : ∀ W ∈ irreducibleComponents Z, ∀ x : Z,
-      IsGenericPoint x W → codimension (IrreducibleCloseds.closureSingleton (i.base x)) = 1)
+      IsGenericPoint x W → Stacks.codimension (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton (i.base x)) = 1)
     {U : X.Opens} (hU : IsAffineOpen U) [IsDomain Γ(X, U)] [IsNoetherianRing Γ(X, U)]
     [UniqueFactorizationMonoid Γ(X, U)] :
     (RingHom.ker (i.app U).hom).IsPrincipal :=
   Stacks.RingTheory.PrincipalCodimOne.isPrincipal_of_forall_associatedPrimes_height_eq_one
-    fun _ hp => height_eq_one_of_mem_associatedPrimes_ker_app i hno hcodim hU hp
+    fun _ hp => Stacks.AlgebraicGeometry.height_eq_one_of_mem_associatedPrimes_ker_app i hno hcodim hU hp
 
 end AlgebraicGeometry
 

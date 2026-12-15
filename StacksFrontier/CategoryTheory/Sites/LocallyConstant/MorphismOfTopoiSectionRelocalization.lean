@@ -128,22 +128,22 @@ This is the right adjoint half of that equivalence: `j_{U!}` is the equivalence 
 `Over.forget` (`CategoryTheory.OverShriek.sheafFunctorToOverForgetIso`), and `Over.forget` is
 left adjoint to `Over.star`, so the right adjoint `j_U^{-1}` of `j_{U!}` is `Over.star h_U^#`
 followed by the inverse of the equivalence. -/
-public def starCompInverseIsoOverPullback :
+public def _root_.Stacks.CategoryTheory.OverShriek.starCompInverseIsoOverPullback :
     Over.star ((presheafToSheaf J (Type w)).obj (yoneda.obj U)) ⋙
-        (sheafEquivalence (U := U) J).inverse ≅
+        (Stacks.CategoryTheory.OverShriek.sheafEquivalence (U := U) J).inverse ≅
       J.overPullback (Type w) U :=
   Adjunction.rightAdjointUniq
-    (((sheafEquivalence (U := U) J).toAdjunction.comp
-      (Over.forgetAdjStar _)).ofNatIsoLeft (sheafFunctorToOverForgetIso J))
+    (((Stacks.CategoryTheory.OverShriek.sheafEquivalence (U := U) J).toAdjunction.comp
+      (Over.forgetAdjStar _)).ofNatIsoLeft (Stacks.CategoryTheory.OverShriek.sheafFunctorToOverForgetIso J))
     ((Over.forget U).sheafAdjunctionContinuous (Type w) (J.over U) J)
 
 /-- **`h_U^# × M` is `j_{U!}` of the restriction of `M` to `U`**, the object form of
 `CategoryTheory.OverShriek.starCompInverseIsoOverPullback`. -/
-public def starObjIso (M : Sheaf J (Type w)) :
+public def _root_.Stacks.CategoryTheory.OverShriek.starObjIso (M : Sheaf J (Type w)) :
     (Over.star ((presheafToSheaf J (Type w)).obj (yoneda.obj U))).obj M ≅
-      (sheafFunctorToOver (U := U) J).obj ((J.overPullback (Type w) U).obj M) :=
-  ((sheafEquivalence (U := U) J).counitIso.app _).symm ≪≫
-    (sheafEquivalence (U := U) J).functor.mapIso ((starCompInverseIsoOverPullback J U).app M)
+      (Stacks.CategoryTheory.OverShriek.sheafFunctorToOver (U := U) J).obj ((J.overPullback (Type w) U).obj M) :=
+  ((Stacks.CategoryTheory.OverShriek.sheafEquivalence (U := U) J).counitIso.app _).symm ≪≫
+    (Stacks.CategoryTheory.OverShriek.sheafEquivalence (U := U) J).functor.mapIso ((Stacks.CategoryTheory.OverShriek.starCompInverseIsoOverPullback J U).app M)
 
 end CategoryTheory.OverShriek
 
@@ -185,7 +185,7 @@ namespace MorphismOfTopoi
 
 variable {C : Type w} [SmallCategory C] {D : Type w} [SmallCategory D]
   (J : GrothendieckTopology C) (K : GrothendieckTopology D)
-  (f : MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w)))
+  (f : Stacks.MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w)))
 
 /-- **The relocalization square along a section** `σ : h_V^# ⟶ f⁻¹h_Y^#`. Taking the inverse
 image of an object over `h_Y^#` and then base changing along `σ` carries `M × h_Y^#` to
@@ -193,7 +193,7 @@ image of an object over `h_Y^#` and then base changing along `σ` carries `M × 
 
 The first factor is `Stacks.ConstantSheaf.starPostIso`, left exactness of `f⁻¹`; the second is
 `CategoryTheory.Over.starPullbackIsoStar`, base change of a product projection. -/
-public def sectionRelocalizationIso {V : C} {Y : D}
+public def _root_.Stacks.MorphismOfTopoi.sectionRelocalizationIso {V : C} {Y : D}
     (σ : (presheafToSheaf J (Type w)).obj (yoneda.obj V) ⟶
       f.inverseImage.obj ((presheafToSheaf K (Type w)).obj (yoneda.obj Y)))
     (M : Sheaf K (Type w)) :
@@ -218,7 +218,7 @@ because `f⁻¹` is a left exact left adjoint
 trivialization of `(f⁻¹G)|_V`. The two restrictions of constant sheaves are matched by
 `Stacks.ConstantSheaf.overPullbackConstantSheafIsoOfSmallSite`, so no final object of either
 site is used. -/
-public def constantIsoOverPullbackInverseImageOfSection {V : C} {Y : D}
+public def _root_.Stacks.MorphismOfTopoi.constantIsoOverPullbackInverseImageOfSection {V : C} {Y : D}
     (σ : (presheafToSheaf J (Type w)).obj (yoneda.obj V) ⟶
       f.inverseImage.obj ((presheafToSheaf K (Type w)).obj (yoneda.obj Y)))
     (G : Sheaf K (Type w)) (E : Type w)
@@ -235,9 +235,9 @@ public def constantIsoOverPullbackInverseImageOfSection {V : C} {Y : D}
   let γ : (Over.star ((presheafToSheaf K (Type w)).obj (yoneda.obj Y))).obj
         ((constantSheaf K (Type w)).obj E) ≅
       (Over.star ((presheafToSheaf K (Type w)).obj (yoneda.obj Y))).obj G :=
-    OverShriek.starObjIso K Y _ ≪≫
-      (OverShriek.sheafFunctorToOver (U := Y) K).mapIso β ≪≫
-      (OverShriek.starObjIso K Y G).symm
+    Stacks.CategoryTheory.OverShriek.starObjIso K Y _ ≪≫
+      (Stacks.CategoryTheory.OverShriek.sheafFunctorToOver (U := Y) K).mapIso β ≪≫
+      (Stacks.CategoryTheory.OverShriek.starObjIso K Y G).symm
   let κ : f.inverseImage.obj ((constantSheaf K (Type w)).obj E) ≅
       (constantSheaf J (Type w)).obj E :=
     (inverseImageConstantSheafIsoOfSmallSites f.adj).app E
@@ -245,11 +245,11 @@ public def constantIsoOverPullbackInverseImageOfSection {V : C} {Y : D}
         ((constantSheaf J (Type w)).obj E) ≅
       (Over.star ((presheafToSheaf J (Type w)).obj (yoneda.obj V))).obj
         (f.inverseImage.obj G) :=
-    (Over.star _).mapIso κ.symm ≪≫ (sectionRelocalizationIso J K f σ _).symm ≪≫
-      Ξ.mapIso γ ≪≫ sectionRelocalizationIso J K f σ G
+    (Over.star _).mapIso κ.symm ≪≫ (Stacks.MorphismOfTopoi.sectionRelocalizationIso J K f σ _).symm ≪≫
+      Ξ.mapIso γ ≪≫ Stacks.MorphismOfTopoi.sectionRelocalizationIso J K f σ G
   ((overPullbackConstantSheafIsoOfSmallSite J V).app E).symm ≪≫
-    (OverShriek.sheafEquivalence (U := V) J).fullyFaithfulFunctor.preimageIso
-      ((OverShriek.starObjIso J V _).symm ≪≫ ε ≪≫ OverShriek.starObjIso J V _)
+    (Stacks.CategoryTheory.OverShriek.sheafEquivalence (U := V) J).fullyFaithfulFunctor.preimageIso
+      ((Stacks.CategoryTheory.OverShriek.starObjIso J V _).symm ≪≫ ε ≪≫ Stacks.CategoryTheory.OverShriek.starObjIso J V _)
 
 /-- **Tag 093R.** The inverse image of a locally constant sheaf of sets along an arbitrary
 morphism of topoi between the topoi of sheaves of sets on two small sites is locally constant.
@@ -261,8 +261,8 @@ it the section it carries trivializes `(f⁻¹G)|_V` by
 `MorphismOfTopoi.constantIsoOverPullbackInverseImageOfSection`. -/
 @[stacks 093R "locally constant sheaves of sets, for an arbitrary morphism of topoi between the \
   topoi of sheaves of sets on two small sites", sga "3 X 9.2.1" "(4)"]
-public lemma isLocallyConstant_inverseImage_of_smallSites (G : Sheaf K (Type w))
-    [hG : IsLocallyConstant K G] : IsLocallyConstant J (f.inverseImage.obj G) where
+public lemma _root_.Stacks.MorphismOfTopoi.isLocallyConstant_inverseImage_of_smallSites (G : Sheaf K (Type w))
+    [hG : Stacks.ConstantSheaf.IsLocallyConstant K G] : Stacks.ConstantSheaf.IsLocallyConstant J (f.inverseImage.obj G) where
   exists_cover U := by
     obtain ⟨T, hT⟩ := Stacks.Topos.exists_cover_inverseImage_sections f
       (Stacks.Topos.representedFamily K
@@ -277,7 +277,7 @@ public lemma isLocallyConstant_inverseImage_of_smallSites (G : Sheaf K (Type w))
     have := i.property
     obtain ⟨E, ⟨c⟩⟩ := Sheaf.mem_essImage_of_isConstant (K.over i.val)
       ((K.overPullback (Type w) i.val).obj G)
-    exact ⟨E, ⟨constantIsoOverPullbackInverseImageOfSection J K f
+    exact ⟨E, ⟨Stacks.MorphismOfTopoi.constantIsoOverPullbackInverseImageOfSection J K f
       (Stacks.Topos.sectionHom J _ x) G E c⟩⟩
 
 /-- **Tag 093R.** The inverse image of a *finite* locally constant sheaf of sets along an
@@ -291,7 +291,7 @@ argument; the covering is the one of
 `G` becomes constant with a finite value. -/
 @[stacks 093R "finite locally constant sheaves of sets, for an arbitrary morphism of topoi \
   between the topoi of sheaves of sets on two small sites"]
-public lemma isFiniteLocallyConstant_inverseImage_of_smallSites {FA : Type w → Type w → Type*}
+public lemma _root_.Stacks.MorphismOfTopoi.isFiniteLocallyConstant_inverseImage_of_smallSites {FA : Type w → Type w → Type*}
     {CA : Type w → Type wc} [∀ P Q, FunLike (FA P Q) (CA P) (CA Q)]
     [ConcreteCategory.{wc} (Type w) FA] (G : Sheaf K (Type w))
     [hG : IsFiniteLocallyConstant (FD := FA) (CD := CA) K G] :
@@ -309,7 +309,7 @@ public lemma isFiniteLocallyConstant_inverseImage_of_smallSites {FA : Type w →
       sieve_ofArrows_arrows_mem J _ T.property, fun p => ?_⟩
     obtain ⟨i, ⟨x⟩⟩ := hT p.1 p.2.val p.2.property
     obtain ⟨E, hE, ⟨c⟩⟩ := i.property
-    exact ⟨E, hE, ⟨constantIsoOverPullbackInverseImageOfSection J K f
+    exact ⟨E, hE, ⟨Stacks.MorphismOfTopoi.constantIsoOverPullbackInverseImageOfSection J K f
       (Stacks.Topos.sectionHom J _ x) G E c⟩⟩
 
 end MorphismOfTopoi

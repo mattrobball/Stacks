@@ -68,6 +68,7 @@ the composite of the direct images.
   `SheafOfModules.directImageTerminalIso`: the direct image preserves global sections.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -75,6 +76,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe r w vC vC₀ vC₁ vC₂ vD uC uC₂ uD
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 section RestrictScalarsId
 
@@ -84,9 +86,9 @@ variable (R : Cᵒᵖ ⥤ RingCat.{r}) in
 /-- Restriction of scalars along the identity morphism of a presheaf of rings is the identity
 functor on presheaves of modules. -/
 def restrictScalarsId :
-    restrictScalars.{w} (𝟙 R) ≅ 𝟭 (PresheafOfModules.{w} R) :=
+    _root_.PresheafOfModules.restrictScalars.{w} (𝟙 R) ≅ 𝟭 (PresheafOfModules.{w} R) :=
   NatIso.ofComponents
-    (fun M ↦ isoMk (fun X ↦ ModuleCat.restrictScalarsId'App _ (by simp) (M.obj X))
+    (fun M ↦ _root_.PresheafOfModules.isoMk (fun X ↦ ModuleCat.restrictScalarsId'App _ (by simp) (M.obj X))
       (fun {_ _} _ ↦ by ext x; rfl))
     (fun _ ↦ by ext X x; rfl)
 
@@ -95,15 +97,15 @@ variable {R : Cᵒᵖ ⥤ RingCat.{r}}
 /-- The component of `PresheafOfModules.restrictScalarsId` at a section is the identity. -/
 @[simp]
 lemma restrictScalarsId_hom_app_apply (M : PresheafOfModules.{w} R) (X : Cᵒᵖ)
-    (x : ((restrictScalars.{w} (𝟙 R)).obj M).obj X) :
-    Hom.app ((restrictScalarsId.{r, w} R).hom.app M) X x = x :=
+    (x : ((_root_.PresheafOfModules.restrictScalars.{w} (𝟙 R)).obj M).obj X) :
+    _root_.PresheafOfModules.Hom.app ((restrictScalarsId.{r, w} R).hom.app M) X x = x :=
   rfl
 
 /-- The component of the inverse of `PresheafOfModules.restrictScalarsId` at a section is the
 identity. -/
 @[simp]
 lemma restrictScalarsId_inv_app_apply (M : PresheafOfModules.{w} R) (X : Cᵒᵖ) (x : M.obj X) :
-    Hom.app ((restrictScalarsId.{r, w} R).inv.app M) X x = x :=
+    _root_.PresheafOfModules.Hom.app ((restrictScalarsId.{r, w} R).inv.app M) X x = x :=
   rfl
 
 /-- On underlying presheaves of abelian groups, `PresheafOfModules.restrictScalarsId` is the
@@ -111,13 +113,13 @@ identity: restriction of scalars along an identity does not touch the underlying
 the scalar action, and the comparison of the two actions is the identity on sections. -/
 @[simp]
 lemma toPresheaf_map_restrictScalarsId_hom_app (M : PresheafOfModules.{w} R) :
-    (toPresheaf.{w} R).map ((restrictScalarsId.{r, w} R).hom.app M) = 𝟙 _ :=
+    (_root_.PresheafOfModules.toPresheaf.{w} R).map ((restrictScalarsId.{r, w} R).hom.app M) = 𝟙 _ :=
   rfl
 
 /-- The inverse half of `PresheafOfModules.toPresheaf_map_restrictScalarsId_hom_app`. -/
 @[simp]
 lemma toPresheaf_map_restrictScalarsId_inv_app (M : PresheafOfModules.{w} R) :
-    (toPresheaf.{w} R).map ((restrictScalarsId.{r, w} R).inv.app M) = 𝟙 _ :=
+    (_root_.PresheafOfModules.toPresheaf.{w} R).map ((restrictScalarsId.{r, w} R).inv.app M) = 𝟙 _ :=
   rfl
 
 /-- **Restriction of scalars along an identity is invisible on underlying presheaves of abelian
@@ -133,13 +135,13 @@ occurring inside it can be checked after applying `PresheafOfModules.toPresheaf`
 occurrence simply disappears. -/
 @[simp]
 lemma toPresheaf_map_restrictScalars_id_map {M N : PresheafOfModules.{w} R} (f : M ⟶ N) :
-    (toPresheaf.{w} R).map ((restrictScalars.{w} (𝟙 R)).map f) = (toPresheaf.{w} R).map f :=
+    (_root_.PresheafOfModules.toPresheaf.{w} R).map ((_root_.PresheafOfModules.restrictScalars.{w} (𝟙 R)).map f) = (_root_.PresheafOfModules.toPresheaf.{w} R).map f :=
   rfl
 
 /-- Naturality of `PresheafOfModules.restrictScalarsId` in the presheaf of modules. -/
 @[reassoc]
 lemma restrictScalarsId_hom_naturality {M N : PresheafOfModules.{w} R} (f : M ⟶ N) :
-    (restrictScalars.{w} (𝟙 R)).map f ≫ (restrictScalarsId.{r, w} R).hom.app N =
+    (_root_.PresheafOfModules.restrictScalars.{w} (𝟙 R)).map f ≫ (restrictScalarsId.{r, w} R).hom.app N =
       (restrictScalarsId.{r, w} R).hom.app M ≫ f :=
   (restrictScalarsId.{r, w} R).hom.naturality f
 
@@ -148,7 +150,7 @@ modules. -/
 @[reassoc]
 lemma restrictScalarsId_inv_naturality {M N : PresheafOfModules.{w} R} (f : M ⟶ N) :
     f ≫ (restrictScalarsId.{r, w} R).inv.app N =
-      (restrictScalarsId.{r, w} R).inv.app M ≫ (restrictScalars.{w} (𝟙 R)).map f :=
+      (restrictScalarsId.{r, w} R).inv.app M ≫ (_root_.PresheafOfModules.restrictScalars.{w} (𝟙 R)).map f :=
   (restrictScalarsId.{r, w} R).inv.naturality f
 
 /-- **Restriction of scalars along an identity, applied to a morphism, is that morphism
@@ -157,7 +159,7 @@ the definitional equality between `(restrictScalars (𝟙 R)).map f` and `f`, wh
 to check it directly has to reach through the `Module.compHom` instance on every module of
 sections. -/
 lemma restrictScalars_id_map {M N : PresheafOfModules.{w} R} (f : M ⟶ N) :
-    (restrictScalars.{w} (𝟙 R)).map f =
+    (_root_.PresheafOfModules.restrictScalars.{w} (𝟙 R)).map f =
       (restrictScalarsId.{r, w} R).hom.app M ≫ f ≫ (restrictScalarsId.{r, w} R).inv.app N :=
   (Iso.eq_comp_inv ((restrictScalarsId.{r, w} R).app N)).mpr
     ((restrictScalarsId.{r, w} R).hom.naturality f)
@@ -355,7 +357,7 @@ def directImage : PresheafOfModules.{max uC vD w} (f.op ⋙ R) ⥤
 /-- The unit of the adjunction between the inverse and direct images of presheaves of modules:
 a section over `x` gives the compatible family of its restrictions. -/
 def directImageUnit : 𝟭 (PresheafOfModules.{max uC vD w} R) ⟶
-    pushforward₀ f R ⋙ directImage.{r, w} f R where
+    _root_.PresheafOfModules.pushforward₀ f R ⋙ directImage.{r, w} f R where
   app M :=
     { app x := ModuleCat.ofHom
         { toFun := fun t ↦ ⟨fun j ↦ M.map j.hom t, by
@@ -383,7 +385,7 @@ def directImageUnit : 𝟭 (PresheafOfModules.{max uC vD w} R) ⟶
 modules: the morphism of presheaves of modules whose underlying morphism of presheaves of
 abelian groups is `PresheafOfModules.directImageCounit`. -/
 def directImageModuleCounit :
-    directImage.{r, w} f R ⋙ pushforward₀ f R ⟶
+    directImage.{r, w} f R ⋙ _root_.PresheafOfModules.pushforward₀ f R ⟶
       𝟭 (PresheafOfModules.{max uC vD w} (f.op ⋙ R)) where
   app N := PresheafOfModules.homMk (directImageCounit.{r, w} f R N) (by
     intro x a s
@@ -395,7 +397,7 @@ def directImageModuleCounit :
 
 /-- The inverse image of presheaves of modules is left adjoint to the direct image. -/
 def pushforward₀DirectImageAdjunction :
-    pushforward₀.{max uC vD w} f R ⊣ directImage.{r, w} f R where
+    _root_.PresheafOfModules.pushforward₀.{max uC vD w} f R ⊣ directImage.{r, w} f R where
   unit := directImageUnit.{r, w} f R
   counit := directImageModuleCounit.{r, w} f R
   left_triangle_components M := by
@@ -413,8 +415,8 @@ def pushforward₀DirectImageAdjunction :
 presheaves of abelian groups: the family of restrictions of a section, evaluated at the
 identity index, is that section. -/
 lemma directImageUnit_directImageCounit (M : PresheafOfModules.{max uC vD w} R) :
-    Functor.whiskerLeft f.op ((toPresheaf R).map ((directImageUnit.{r, w} f R).app M)) ≫
-      directImageCounit.{r, w} f R ((pushforward₀ f R).obj M) = 𝟙 _ := by
+    Functor.whiskerLeft f.op ((_root_.PresheafOfModules.toPresheaf R).map ((directImageUnit.{r, w} f R).app M)) ≫
+      directImageCounit.{r, w} f R ((_root_.PresheafOfModules.pushforward₀ f R).obj M) = 𝟙 _ := by
   ext x t
   change M.map (𝟙 (f.op.obj x)) t = t
   rw [M.map_id]
@@ -423,16 +425,16 @@ lemma directImageUnit_directImageCounit (M : PresheafOfModules.{max uC vD w} R) 
 /-- The inverse image `PresheafOfModules.pushforward` for the identity morphism of
 `f.op ⋙ R` agrees with `PresheafOfModules.pushforward₀`. -/
 def pushforwardIdIsoPushforward₀ :
-    pushforward.{max uC vD w} (F := f) (𝟙 (f.op ⋙ R)) ≅ pushforward₀.{max uC vD w} f R :=
-  Functor.isoWhiskerLeft (pushforward₀.{max uC vD w} f R)
+    _root_.PresheafOfModules.pushforward.{max uC vD w} (F := f) (𝟙 (f.op ⋙ R)) ≅ _root_.PresheafOfModules.pushforward₀.{max uC vD w} f R :=
+  Functor.isoWhiskerLeft (_root_.PresheafOfModules.pushforward₀.{max uC vD w} f R)
       (restrictScalarsId.{r, max uC vD w} (f.op ⋙ R)) ≪≫
-    (pushforward₀.{max uC vD w} f R).rightUnitor
+    (_root_.PresheafOfModules.pushforward₀.{max uC vD w} f R).rightUnitor
 
 /-- The inverse image of presheaves of modules, in the form
 `PresheafOfModules.pushforward (𝟙 _)` in which it appears on sheaves of modules, is left adjoint
 to the direct image. -/
 def pushforwardDirectImageAdjunction :
-    pushforward.{max uC vD w} (F := f) (𝟙 (f.op ⋙ R)) ⊣ directImage.{r, w} f R :=
+    _root_.PresheafOfModules.pushforward.{max uC vD w} (F := f) (𝟙 (f.op ⋙ R)) ⊣ directImage.{r, w} f R :=
   Adjunction.ofNatIsoLeft (pushforward₀DirectImageAdjunction.{r, w} f R)
     (pushforwardIdIsoPushforward₀.{r, w} f R).symm
 
@@ -526,8 +528,8 @@ family of sections indexed by `StructuredArrow x f.op` restricts to one indexed 
 applying `e`. This is the comparison `f_* f^{-1} ⟶ (e ∘ f)_* (e ∘ f)^{-1}`, on a presheaf of
 modules. -/
 def directImageReindexApp (M : PresheafOfModules.{max uC vD w} R) :
-    (directImage.{r, w} f R).obj ((pushforward₀ f R).obj M) ⟶
-      (directImage.{r, w} (e ⋙ f) R).obj ((pushforward₀ (e ⋙ f) R).obj M) where
+    (directImage.{r, w} f R).obj ((_root_.PresheafOfModules.pushforward₀ f R).obj M) ⟶
+      (directImage.{r, w} (e ⋙ f) R).obj ((_root_.PresheafOfModules.pushforward₀ (e ⋙ f) R).obj M) where
   app x := ModuleCat.ofHom
     { toFun := fun s ↦ ⟨fun k ↦ s.val ((StructuredArrow.pre x e.op f.op).obj k),
         fun {_ _} g ↦ s.property ((StructuredArrow.pre x e.op f.op).map g)⟩
@@ -538,8 +540,8 @@ def directImageReindexApp (M : PresheafOfModules.{max uC vD w} R) :
 /-- The comparison `f_* f^{-1} ⟶ (e ∘ f)_* (e ∘ f)^{-1}` of `directImageReindexApp`, as a
 natural transformation of functors on presheaves of modules. -/
 def directImageReindex :
-    pushforward₀.{max uC vD w} f R ⋙ directImage.{r, w} f R ⟶
-      pushforward₀.{max uC vD w} (e ⋙ f) R ⋙ directImage.{r, w} (e ⋙ f) R where
+    _root_.PresheafOfModules.pushforward₀.{max uC vD w} f R ⋙ directImage.{r, w} f R ⟶
+      _root_.PresheafOfModules.pushforward₀.{max uC vD w} (e ⋙ f) R ⋙ directImage.{r, w} (e ⋙ f) R where
   app M := directImageReindexApp.{r, w} e f R M
   naturality := by intros; rfl
 
@@ -555,10 +557,10 @@ lemma directImageReindex_comp {C₀ : Type uC} [Category.{vC₀} C₀] (e' : C�
 at an identity index is evaluating the original family at the image index. -/
 lemma directImageReindex_counit (M : PresheafOfModules.{max uC vD w} R) :
     Functor.whiskerLeft (e ⋙ f).op
-        ((toPresheaf R).map (directImageReindexApp.{r, w} e f R M)) ≫
-      directImageCounit.{r, w} (e ⋙ f) R ((pushforward₀ (e ⋙ f) R).obj M) =
+        ((_root_.PresheafOfModules.toPresheaf R).map (directImageReindexApp.{r, w} e f R M)) ≫
+      directImageCounit.{r, w} (e ⋙ f) R ((_root_.PresheafOfModules.pushforward₀ (e ⋙ f) R).obj M) =
       Functor.whiskerLeft e.op
-        (directImageCounit.{r, w} f R ((pushforward₀ f R).obj M)) := rfl
+        (directImageCounit.{r, w} f R ((_root_.PresheafOfModules.pushforward₀ f R).obj M)) := rfl
 
 end Reindex
 
@@ -619,6 +621,7 @@ end RanComparison
 end PresheafOfModules
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type uC} [Category.{vC} C] {D : Type uD} [Category.{vD} D]
   (f : C ⥤ D) (J : GrothendieckTopology C) (K : GrothendieckTopology D)
@@ -642,7 +645,7 @@ def pushforward₀ :
 morphism of the inverse image of the structure sheaf: the two differ by restriction of scalars
 along an identity. -/
 def pushforwardIdIsoPushforward₀ :
-    pushforward.{max uC vD w} (𝟙 ((f.sheafPushforwardContinuous RingCat.{r} J K).obj O)) ≅
+    SheafOfModules.pushforward.{max uC vD w} (𝟙 ((f.sheafPushforwardContinuous RingCat.{r} J K).obj O)) ≅
       pushforward₀.{r, w} f J K O :=
   NatIso.ofComponents
     (fun M ↦
@@ -677,17 +680,17 @@ def directImage :
 /-- The inverse image of sheaves of modules is left adjoint to the direct image. -/
 @[sga "4 Vbis 2.4.0" "partial"]
 def pushforwardDirectImageAdjunction :
-    pushforward.{max uC vD w} (𝟙 ((f.sheafPushforwardContinuous RingCat.{r} J K).obj O)) ⊣
+    SheafOfModules.pushforward.{max uC vD w} (𝟙 ((f.sheafPushforwardContinuous RingCat.{r} J K).obj O)) ⊣
       directImage.{r, w} f J K O :=
   Adjunction.restrictFullyFaithful
     (PresheafOfModules.pushforwardDirectImageAdjunction.{r, w} f O.obj)
-    (fullyFaithfulForget _) (fullyFaithfulForget _)
+    (SheafOfModules.fullyFaithfulForget _) (SheafOfModules.fullyFaithfulForget _)
     (NatIso.ofComponents (fun _ ↦ Iso.refl _) (fun _ ↦ rfl))
     (NatIso.ofComponents (fun _ ↦ Iso.refl _) (fun _ ↦ rfl))
 
 /-- The inverse image of sheaves of modules is a left adjoint. -/
 instance :
-    (pushforward.{max uC vD w}
+    (SheafOfModules.pushforward.{max uC vD w}
       (𝟙 ((f.sheafPushforwardContinuous RingCat.{r} J K).obj O))).IsLeftAdjoint :=
   (pushforwardDirectImageAdjunction.{r, w} f J K O).isLeftAdjoint
 
@@ -696,7 +699,7 @@ def pushforward₀DirectImageAdjunction :
     pushforward₀.{r, w} f J K O ⊣ directImage.{r, w} f J K O :=
   Adjunction.restrictFullyFaithful
     (PresheafOfModules.pushforward₀DirectImageAdjunction.{r, w} f O.obj)
-    (fullyFaithfulForget _) (fullyFaithfulForget _)
+    (SheafOfModules.fullyFaithfulForget _) (SheafOfModules.fullyFaithfulForget _)
     (NatIso.ofComponents (fun _ ↦ Iso.refl _) (fun _ ↦ rfl))
     (NatIso.ofComponents (fun _ ↦ Iso.refl _) (fun _ ↦ rfl))
 
@@ -716,7 +719,7 @@ sheaves is left adjoint to the direct image. -/
 @[sga "4 Vbis 2.4.0" "partial"]
 def pushforwardDirectImageAdjunctionOfEq {T : Sheaf J RingCat.{r}}
     (hT : T = (f.sheafPushforwardContinuous RingCat.{r} J K).obj O) :
-    pushforward.{max uC vD w} (eqToHom hT) ⊣ directImageOfEq.{r, w} f J K O hT := by
+    SheafOfModules.pushforward.{max uC vD w} (eqToHom hT) ⊣ directImageOfEq.{r, w} f J K O hT := by
   subst hT
   exact pushforwardDirectImageAdjunction.{r, w} f J K O
 
@@ -732,7 +735,7 @@ def pushforward₀OfEq {T : Sheaf J RingCat.{r}}
 with `SheafOfModules.pushforward` along the corresponding `eqToHom`. -/
 def pushforwardOfEqIsoPushforward₀OfEq {T : Sheaf J RingCat.{r}}
     (hT : T = (f.sheafPushforwardContinuous RingCat.{r} J K).obj O) :
-    pushforward.{max uC vD w} (eqToHom hT) ≅ pushforward₀OfEq.{r, w} f J K O hT := by
+    SheafOfModules.pushforward.{max uC vD w} (eqToHom hT) ≅ pushforward₀OfEq.{r, w} f J K O hT := by
   subst hT
   exact pushforwardIdIsoPushforward₀.{r, w} f J K O
 
@@ -833,3 +836,4 @@ def directImageTerminalIso
 end SheafOfModules
 
 end
+end Stacks

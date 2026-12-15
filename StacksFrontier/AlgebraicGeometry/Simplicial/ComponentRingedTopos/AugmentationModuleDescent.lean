@@ -76,9 +76,10 @@ locally, as in that file.
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
@@ -177,7 +178,7 @@ theorem faithful_pullbackModules_of_faithful_inverseImage
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (S.totalRingedTopos A.O).J))
         (S.totalRingedTopos A.O).O)).Faithful :=
     Functor.Faithful.of_iso
-      (RingedToposHom.pullbackUnderlyingIsoOfIsIso.{u} A.totalRingedHom).symm
+      (AlgebraicGeometry.RingedToposHom.pullbackUnderlyingIsoOfIsIso.{u} A.totalRingedHom).symm
   exact Functor.Faithful.of_comp A.totalRingedHom.toModulesHom.pullbackModules
     (Sheaf.moduleSheafFunctor
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (S.totalRingedTopos A.O).J))
@@ -208,7 +209,7 @@ theorem full_pullbackModules_of_full_inverseImage
     A.totalRingedHom.toModulesHom.pullbackModules.Full :=
   have := hfull
   have := hfaithful
-  RingedToposHom.full_pullbackModules A.totalRingedHom
+  AlgebraicGeometry.RingedToposHom.full_pullbackModules A.totalRingedHom
 
 /-- **The pullback of sheaves of modules along a ringed augmentation is fully faithful as soon as
 the inverse image on sheaves of sets is.** -/
@@ -241,7 +242,7 @@ theorem essImage_pullbackModules_of_isCartesianModule
     A.totalRingedHom.toModulesHom.pullbackModules.essImage F :=
   have := hfull
   have := hfaithful
-  RingedToposHom.essImage_pullbackModules_of_essImage_moduleSheaf A.totalRingedHom F
+  AlgebraicGeometry.RingedToposHom.essImage_pullbackModules_of_essImage_moduleSheaf A.totalRingedHom F
     (hsurj _ (S.isCartesianSheaf_moduleSheaf A.O (A.isCartesianSheaf_underlyingO) hF))
 
 end General
@@ -333,11 +334,11 @@ left adjoint has invertible unit. -/
 whose structure map is the identification O = a^{-1}O_C"]
 theorem isIso_pullbackAdjPushforwardModules_unit
     [IsIso A.totalRingedHom.fSharpInverseImage] :
-    IsIso (RingedToposHom.pullbackAdjPushforwardModules A.totalRingedHom).unit :=
+    IsIso (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules A.totalRingedHom).unit :=
   have := full_pullbackModules H A
   have := faithful_pullbackModules H A
   Adjunction.unit_isIso_of_L_fully_faithful
-    (RingedToposHom.pullbackAdjPushforwardModules A.totalRingedHom)
+    (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules A.totalRingedHom)
 
 /-- **Stacks 0D9Z, `a_*` is a quasi-inverse on the cartesian `O`-modules.** The counit
 `a^*a_*F ⟶ F` of the adjunction of Stacks 03D7 is an isomorphism at every cartesian sheaf of
@@ -350,10 +351,10 @@ theorem isIso_pullbackAdjPushforwardModules_counit_app
     {F : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf
       (J := (situation P.toGrothendieck H.toSimplicialObject).totalTopology) A.O))}
     (hF : (situation P.toGrothendieck H.toSimplicialObject).IsModuleFiberTransitionIso A.O F) :
-    IsIso ((RingedToposHom.pullbackAdjPushforwardModules A.totalRingedHom).counit.app F) :=
+    IsIso ((AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules A.totalRingedHom).counit.app F) :=
   have := full_pullbackModules H A
   have := faithful_pullbackModules H A
-  ((RingedToposHom.pullbackAdjPushforwardModules
+  ((AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
     A.totalRingedHom).isIso_counit_app_iff_mem_essImage).mpr (essImage_pullbackModules H A hF)
 
 end Hypercovering
@@ -363,3 +364,4 @@ end RingedAugmentation
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

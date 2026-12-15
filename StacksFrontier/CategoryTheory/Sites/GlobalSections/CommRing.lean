@@ -44,9 +44,10 @@ unification of two different ring structures on one type is ever required.
 * [Stacks Project, Tag 071H](https://stacks.math.columbia.edu/tag/071H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u v w
@@ -78,3 +79,4 @@ noncomputable def globalSectionsCommRing (X : RingedSite.{u, v, w}) :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

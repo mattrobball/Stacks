@@ -29,6 +29,7 @@ The analogous isomorphism for `DerivedCategory.Plus` is
 * [The Stacks Project, Tag 0DJ8](https://stacks.math.columbia.edu/tag/0DJ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -36,6 +37,7 @@ open CategoryTheory
 universe v v' u u' w w'
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {A : Type u} {B : Type u'} [Category.{v} A] [Category.{v'} B] [Abelian A] [Abelian B]
   [HasDerivedCategory.{w} A] [HasDerivedCategory.{w'} B]
@@ -50,20 +52,21 @@ The three steps are `SingleFunctors.shiftIso`, which writes `single d` as `singl
 of a complex shifted by `-d` into `H^{n'}`. -/
 def singleCompHomologyShiftIso (Φ : DerivedCategory A ⥤ DerivedCategory B) [Φ.CommShift ℤ]
     (d n n' : ℤ) (h : n' + d = n) :
-    singleFunctor A d ⋙ Φ ⋙ homologyFunctor B n ≅
-      singleFunctor A 0 ⋙ Φ ⋙ homologyFunctor B n' :=
-  Functor.isoWhiskerRight ((singleFunctors A).shiftIso (-d) d 0 (by omega)).symm
-      (Φ ⋙ homologyFunctor B n) ≪≫
-    Functor.isoWhiskerLeft (singleFunctor A 0)
-      (Functor.isoWhiskerRight (Φ.commShiftIso (-d)) (homologyFunctor B n)) ≪≫
-      Functor.isoWhiskerLeft (singleFunctor A 0) (Functor.isoWhiskerLeft Φ
-        ((homologyFunctor B 0).shiftIso (-d) n n' (by omega)))
+    DerivedCategory.singleFunctor A d ⋙ Φ ⋙ DerivedCategory.homologyFunctor B n ≅
+      DerivedCategory.singleFunctor A 0 ⋙ Φ ⋙ DerivedCategory.homologyFunctor B n' :=
+  Functor.isoWhiskerRight ((DerivedCategory.singleFunctors A).shiftIso (-d) d 0 (by omega)).symm
+      (Φ ⋙ DerivedCategory.homologyFunctor B n) ≪≫
+    Functor.isoWhiskerLeft (DerivedCategory.singleFunctor A 0)
+      (Functor.isoWhiskerRight (Φ.commShiftIso (-d)) (DerivedCategory.homologyFunctor B n)) ≪≫
+      Functor.isoWhiskerLeft (DerivedCategory.singleFunctor A 0) (Functor.isoWhiskerLeft Φ
+        ((DerivedCategory.homologyFunctor B 0).shiftIso (-d) n n' (by omega)))
 
 /-- **The shift of an object in degree zero is that object in the shifted degree.** -/
 def singleShiftIso (X : A) (m : ℤ) :
-    ((singleFunctor A 0).obj X)⟦m⟧ ≅ (singleFunctor A (-m)).obj X :=
-  ((singleFunctors A).shiftIso m (-m) 0 (by omega)).app X
+    ((DerivedCategory.singleFunctor A 0).obj X)⟦m⟧ ≅ (DerivedCategory.singleFunctor A (-m)).obj X :=
+  ((DerivedCategory.singleFunctors A).shiftIso m (-m) 0 (by omega)).app X
 
 end DerivedCategory
 
 end
+end Stacks

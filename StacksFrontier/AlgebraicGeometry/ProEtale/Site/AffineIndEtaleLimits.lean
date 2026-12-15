@@ -75,10 +75,11 @@ which the source makes only in passing.
 * [Stacks Project, Tag 09BL](https://stacks.math.columbia.edu/tag/09BL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -122,7 +123,7 @@ private lemma indEtale_pi (R : CommRingCat.{u}) {I : Type u} [Finite I]
 sections, so is their disjoint union: global sections take the disjoint union to the product.
 -/
 private lemma indEtale_appTop_sigmaDesc {I : Type u} [Finite I]
-    {S : Scheme.{u}} (X : I → Scheme.{u}) (f : ∀ i, X i ⟶ S)
+    {S : AlgebraicGeometry.Scheme.{u}} (X : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, X i ⟶ S)
     (hf : ∀ i, ObjectProperty.ind.{u} (fun D : Under Γ(S, ⊤) ↦ D.hom.hom.Etale)
       (Under.mk (f i).appTop)) :
     ObjectProperty.ind.{u} (fun D : Under Γ(S, ⊤) ↦ D.hom.hom.Etale)
@@ -131,29 +132,29 @@ private lemma indEtale_appTop_sigmaDesc {I : Type u} [Finite I]
   let c : Fan A := Fan.mk (Under.mk (Sigma.desc f).appTop)
     (fun i ↦ Under.homMk (Sigma.ι X i).appTop (by
       change (Sigma.desc f).appTop ≫ (Sigma.ι X i).appTop = (f i).appTop
-      rw [← Scheme.Hom.comp_appTop, Sigma.ι_comp_desc]))
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, Sigma.ι_comp_desc]))
   have hc : IsLimit c := by
     apply isLimitOfReflects (Under.forget Γ(S, ⊤))
     refine (isLimitMapConeFanMkEquiv (Under.forget Γ(S, ⊤)) A _).symm ?_
-    exact (isLimitMapConeFanMkEquiv Scheme.Γ _ _)
-      (isLimitOfPreserves Scheme.Γ (Cofan.IsColimit.op (coproductIsCoproduct X)))
+    exact (isLimitMapConeFanMkEquiv AlgebraicGeometry.Scheme.Γ _ _)
+      (isLimitOfPreserves AlgebraicGeometry.Scheme.Γ (Cofan.IsColimit.op (coproductIsCoproduct X)))
   exact (ObjectProperty.ind.{u} (fun D : Under Γ(S, ⊤) ↦ D.hom.hom.Etale)).prop_of_iso
     (hc.conePointUniqueUpToIso (productIsProduct A)).symm (indEtale_pi _ A hf)
 
 /-- A finite family of schemes presenting a colimit cofan is a pro-étale covering family of
 its coproduct: it is a Zariski covering, and Zariski coverings are pro-étale. -/
 theorem mem_proetalePrecoverage_of_isColimit {I : Type (u + 1)} [Finite I]
-    {A : I → Scheme.{u}} (c : Cofan A) (hc : IsColimit c) :
-    Presieve.ofArrows A c.inj ∈ Scheme.proetalePrecoverage c.pt := by
+    {A : I → AlgebraicGeometry.Scheme.{u}} (c : Cofan A) (hc : IsColimit c) :
+    Presieve.ofArrows A c.inj ∈ AlgebraicGeometry.Scheme.proetalePrecoverage c.pt := by
   let e : (∐ A) ≅ c.pt := (coproductIsCoproduct A).coconePointUniqueUpToIso hc
-  have h := ((sigmaOpenCover A).pushforwardIso e.hom).mem₀
+  have h := ((AlgebraicGeometry.sigmaOpenCover A).pushforwardIso e.hom).mem₀
   have he (j : I) : Sigma.ι A j ≫ e.hom = c.inj j :=
     (coproductIsCoproduct A).comp_coconePointUniqueUpToIso_hom hc ⟨j⟩
   change Presieve.ofArrows A (fun j ↦ Sigma.ι A j ≫ e.hom) ∈
-    Scheme.zariskiPrecoverage c.pt at h
-  have : MorphismProperty.ContainsIdentities (@WeaklyEtale : MorphismProperty Scheme.{u}) :=
+    AlgebraicGeometry.Scheme.zariskiPrecoverage c.pt at h
+  have : MorphismProperty.ContainsIdentities (@AlgebraicGeometry.WeaklyEtale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     ⟨fun _ ↦ inferInstance⟩
-  exact Scheme.zariskiPrecoverage_le_propQCPrecoverage _ (by simpa only [he] using h)
+  exact AlgebraicGeometry.Scheme.zariskiPrecoverage_le_propQCPrecoverage _ (by simpa only [he] using h)
 
 namespace AffineIndEtaleProetale
 
@@ -167,17 +168,17 @@ private def coproductCofan {I : Type u} [Finite I] (A : I → AffineIndEtaleProe
     Cofan A := by
   let X := fun i ↦ (A i).obj.obj.left.obj
   let f := fun i ↦ B.inclusion.map (A i).obj.obj.hom
-  have hX (i : I) : (X i).size < B.cutoff := (A i).obj.obj.left.property
-  have hsize : (∐ X).size < B.cutoff := Scheme.size_sigmaObj_lt B.aleph0_lt_cutoff
+  have hX (i : I) : (AlgebraicGeometry.Scheme.size (X i)) < B.cutoff := (A i).obj.obj.left.property
+  have hsize : (AlgebraicGeometry.Scheme.size (∐ X)) < B.cutoff := Scheme.size_sigmaObj_lt B.aleph0_lt_cutoff
     B.aleph0_lt_cutoff_cof Cardinal.mk_le_aleph0 X hX
   let Y : B.Scheme := ⟨∐ X, hsize⟩
   let g : Y ⟶ S := ObjectProperty.homMk (Sigma.desc f)
-  have hweak : WeaklyEtale (B.inclusion.map g) :=
-    IsZariskiLocalAtSource.sigmaDesc (P := @WeaklyEtale) (fun i ↦ (A i).obj.property)
+  have hweak : AlgebraicGeometry.WeaklyEtale (B.inclusion.map g) :=
+    AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc (P := @AlgebraicGeometry.WeaklyEtale) (fun i ↦ (A i).obj.property)
   have hind : ObjectProperty.ind.{u} (fun D : Under Γ(S.obj, ⊤) ↦ D.hom.hom.Etale)
       (Under.mk (B.inclusion.map g).appTop) :=
     indEtale_appTop_sigmaDesc X f (fun i ↦ (A i).property.2)
-  let T : AffineIndEtaleProetale B S := ⟨⟨Over.mk g, hweak⟩, (inferInstance : IsAffine Y.obj), hind⟩
+  let T : AffineIndEtaleProetale B S := ⟨⟨Over.mk g, hweak⟩, (inferInstance : AlgebraicGeometry.IsAffine Y.obj), hind⟩
   exact Cofan.mk T fun i ↦ ObjectProperty.homMk (ObjectProperty.homMk (Over.homMk
     (ObjectProperty.homMk (Sigma.ι X i)) (B.inclusion.map_injective (Sigma.ι_comp_desc f i))))
 
@@ -215,14 +216,14 @@ instance toScheme_preservesFiniteCoproducts : PreservesFiniteCoproducts (toSchem
 
 /-- The affine ind-étale site of an affine object is finitary extensive: its finite coproducts
 are disjoint and universal. -/
-instance finitaryExtensive [IsAffine S.obj] : FinitaryExtensive (AffineIndEtaleProetale B S) :=
+instance finitaryExtensive [AlgebraicGeometry.IsAffine S.obj] : FinitaryExtensive (AffineIndEtaleProetale B S) :=
   finitaryExtensive_of_preserves_and_reflects_isomorphism (toScheme B S)
 
 /-! ### Covering families -/
 
 /-- A fibre product square of the affine ind-étale site is a fibre product square of schemes.
 -/
-private lemma isPullback_map_toScheme [IsAffine S.obj]
+private lemma isPullback_map_toScheme [AlgebraicGeometry.IsAffine S.obj]
     {A D T P : AffineIndEtaleProetale B S} {f : A ⟶ T} {g : D ⟶ T}
     {a : P ⟶ A} {d : P ⟶ D} (h : IsPullback a d f g) :
     IsPullback (B.inclusion.map a.hom.hom.left) (B.inclusion.map d.hom.hom.left)
@@ -230,11 +231,11 @@ private lemma isPullback_map_toScheme [IsAffine S.obj]
   h.map (toScheme B S)
 
 /-- Standard pro-étale coverings are stable under base change. -/
-theorem isCovering_pullback₂ [IsAffine S.obj] {U V : AffineIndEtaleProetale B S}
+theorem isCovering_pullback₂ [AlgebraicGeometry.IsAffine S.obj] {U V : AffineIndEtaleProetale B S}
     (E : PreZeroHypercover.{u + 1} U) (hE : IsCovering B S ⟨U, E⟩) (f : V ⟶ U) :
     IsCovering B S ⟨V, E.pullback₂ f⟩ := by
   refine ⟨⟨?_, hE.1.2⟩, hE.2⟩
-  change Presieve.ofArrows _ _ ∈ Scheme.proetalePrecoverage _
+  change Presieve.ofArrows _ _ ∈ AlgebraicGeometry.Scheme.proetalePrecoverage _
   exact Precoverage.mem_coverings_of_isPullback
     (fun j ↦ B.inclusion.map (E.f j).hom.hom.left) hE.1.1
     (B.inclusion.map f.hom.hom.left)
@@ -267,7 +268,7 @@ theorem isCovering_singleton {U V : AffineIndEtaleProetale B S} (f : V ⟶ U) [I
 
 /-- The pullback of a covering presieve of the affine ind-étale site is a covering presieve.
 -/
-theorem pullbackArrows_mem_precoverage [IsAffine S.obj] {U V : AffineIndEtaleProetale B S}
+theorem pullbackArrows_mem_precoverage [AlgebraicGeometry.IsAffine S.obj] {U V : AffineIndEtaleProetale B S}
     (f : V ⟶ U) (R : Presieve U) (hR : R ∈ precoverage B S U) :
     R.pullbackArrows f ∈ precoverage B S V := by
   obtain ⟨E, rfl, hE⟩ := hR
@@ -275,7 +276,7 @@ theorem pullbackArrows_mem_precoverage [IsAffine S.obj] {U V : AffineIndEtalePro
 
 /-- Every covering sieve of the affine ind-étale topology contains a standard pro-étale
 covering family. -/
-theorem exists_isCovering_presieve₀_le [IsAffine S.obj] {U : AffineIndEtaleProetale B S}
+theorem exists_isCovering_presieve₀_le [AlgebraicGeometry.IsAffine S.obj] {U : AffineIndEtaleProetale B S}
     {R : Sieve U} (hR : R ∈ topology B S U) :
     ∃ E : PreZeroHypercover.{u + 1} U, IsCovering B S ⟨U, E⟩ ∧ E.presieve₀ ≤ R := by
   induction hR with
@@ -299,7 +300,7 @@ theorem exists_isCovering_presieve₀_le [IsAffine S.obj] {U : AffineIndEtalePro
 
 /-- A finite cofan of the affine ind-étale site whose index type is within the covering bound
 of the ambient big site generates a covering sieve of its coproduct. -/
-theorem sieve_ofArrows_mem_topology [IsAffine S.obj] {I : Type (u + 1)} [Finite I]
+theorem sieve_ofArrows_mem_topology [AlgebraicGeometry.IsAffine S.obj] {I : Type (u + 1)} [Finite I]
     {A : I → AffineIndEtaleProetale B S} (c : Cofan A) (hc : IsColimit c)
     (hI : Cardinal.mk I ≤ B.coveringBound) :
     Sieve.ofArrows A c.inj ∈ topology B S c.pt := by
@@ -315,7 +316,7 @@ theorem sieve_ofArrows_mem_topology [IsAffine S.obj] {I : Type (u + 1)} [Finite 
 /-- The affine ind-étale topology of an affine object is subcanonical: representable presheaves
 are sheaves. The inclusion into the small pro-étale site is fully faithful and continuous, and
 that site is subcanonical. -/
-instance topology_subcanonical [IsAffine S.obj] : (topology B S).Subcanonical :=
+instance topology_subcanonical [AlgebraicGeometry.IsAffine S.obj] : (topology B S).Subcanonical :=
   GrothendieckTopology.subcanonical_of_full_of_faithful (inclusion B S) (topology B S)
     (SmallProetale.topology B S.obj S.property)
 
@@ -324,8 +325,8 @@ instance topology_subcanonical [IsAffine S.obj] : (topology B S).Subcanonical :=
 /-- A single morphism generating a covering sieve of a weakly contractible object has a
 section: the induced map of representable sheaves is locally surjective, hence surjective on
 sections over the object. -/
-theorem exists_section_of_isWeaklyContractible [IsAffine S.obj] {V W : AffineIndEtaleProetale B S}
-    (hV : (topology B S).IsWeaklyContractible V) (f : W ⟶ V)
+theorem exists_section_of_isWeaklyContractible [AlgebraicGeometry.IsAffine S.obj] {V W : AffineIndEtaleProetale B S}
+    (hV : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (topology B S) V)) (f : W ⟶ V)
     (hf : Sieve.generate (Presieve.singleton f) ∈ topology B S V) :
     ∃ s : V ⟶ W, s ≫ f = 𝟙 V := by
   let J := topology B S
@@ -340,8 +341,8 @@ theorem exists_section_of_isWeaklyContractible [IsAffine S.obj] {V W : AffineInd
 
 /-- At a weakly contractible object the total map `∐ Uᵢ → V` of a standard pro-étale covering
 has a section. -/
-theorem exists_section_sigmaDesc_of_isWeaklyContractible [IsAffine S.obj]
-    {V : AffineIndEtaleProetale B S} (hV : (topology B S).IsWeaklyContractible V)
+theorem exists_section_sigmaDesc_of_isWeaklyContractible [AlgebraicGeometry.IsAffine S.obj]
+    {V : AffineIndEtaleProetale B S} (hV : (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (topology B S) V))
     (E : PreZeroHypercover.{u + 1} V) [Finite E.I₀] (hE : IsCovering B S ⟨V, E⟩) :
     ∃ s : V ⟶ ∐ E.X, s ≫ Sigma.desc E.f = 𝟙 V := by
   apply exists_section_of_isWeaklyContractible B S hV
@@ -353,7 +354,7 @@ theorem exists_section_sigmaDesc_of_isWeaklyContractible [IsAffine S.obj]
 
 /-- A sheaf of sets on the affine ind-étale site takes a finite coproduct, with index type
 within the covering bound of the ambient big site, to a product. -/
-theorem sheaf_preservesProduct [IsAffine S.obj]
+theorem sheaf_preservesProduct [AlgebraicGeometry.IsAffine S.obj]
     (F : Sheaf (topology B S) (Type (max (u + 1) v)))
     {I : Type (u + 1)} [Finite I] (A : I → AffineIndEtaleProetale B S)
     (hI : Cardinal.mk I ≤ B.coveringBound) :
@@ -379,3 +380,4 @@ end AffineIndEtaleProetale
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

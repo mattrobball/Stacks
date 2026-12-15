@@ -40,11 +40,12 @@ and exactness being statements about the underlying additive groups.
 * [Stacks Project, Tag 00ME](https://stacks.math.columbia.edu/tag/00ME)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -193,3 +194,4 @@ end
 end StacksDraft.DegreewiseChase
 
 end
+end Stacks

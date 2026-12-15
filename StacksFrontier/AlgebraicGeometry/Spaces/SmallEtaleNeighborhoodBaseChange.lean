@@ -74,15 +74,17 @@ enters only with cover density and local fullness.
 * [Stacks Project, Tag 0EE3](https://stacks.math.columbia.edu/tag/0EE3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- The lift of a geometric point `x̄` of `X` into the base change `X ×_Y V` of an étale chart
@@ -274,3 +276,4 @@ theorem SmallEtaleNeighborhood.initial_baseChange (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

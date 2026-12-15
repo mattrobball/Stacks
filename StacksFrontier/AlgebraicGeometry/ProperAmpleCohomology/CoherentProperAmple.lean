@@ -111,12 +111,12 @@ every degree, the higher cohomology of the high twists of F vanishes, and the gr
 twisted sections in degrees at least k is a finite module over the section ring"]
 theorem coherent_proper_ample {X : Scheme.{u}} {R : Type u} [CommRing R] [IsNoetherianRing R]
     (f : X ⟶ Spec (CommRingCat.of R)) [IsProper f] (F L : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] [Stacks.Ample.IsInvertibleModule X L]
+    [Root.SheafOfModules.IsCoherent F] [Stacks.Ample.IsInvertibleModule X L]
     (hL : Stacks.Ample.IsAmple X L) :
     RingHom.FiniteType
         ((sectionRingZeroHom X L).comp (specAlgebraRingHom R f)) ∧
       (∃ (ι : Type u) (_ : Finite ι) (d : ι → ℤ)
-        (b : Bicone fun j : ι => Stacks.Ample.tensorPowModule X L (d j)) (_ : b.IsBilimit)
+        (b : Limits.Bicone fun j : ι => Stacks.Ample.tensorPowModule X L (d j)) (_ : b.IsBilimit)
         (p : b.pt ⟶ F), Epi p) ∧
       (∀ p : ℕ, Module.Finite R
         ((ModuleCat.restrictScalars (specAlgebraRingHom R f)).obj (cohomologyOf X p F))) ∧

@@ -64,15 +64,17 @@ isomorphism for an affine `f` is available, the direct-image description of
 * [Stacks Project, Tag 081V](https://stacks.math.columbia.edu/tag/081V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (E : AffineAlgebraAntiEquivalence B S hS) {X Y : AlgebraicSpaces B S hS}
 
 /-- **Stacks 0825.**  The integral closure of `X` in `Y` is `Y`: for an integral morphism
@@ -127,3 +129,4 @@ theorem normalizationInIsoOfIsIntegralHom_w (f : Y ⟶ X) (hf : IsIntegralHom B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

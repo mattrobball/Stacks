@@ -48,6 +48,7 @@ which is why the `import all` above reaches it rather than restating it.
 * [Stacks Project, Tag 038B](https://stacks.math.columbia.edu/tag/038B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -56,11 +57,12 @@ open scoped TensorProduct
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The self-map of a base change induced by a `k`-automorphism of the extension is an
 isomorphism**, with inverse the self-map induced by the inverse automorphism. -/
 theorem isIso_galoisBaseChangeMap (k K : Type u) [Field k] [Field K] [Algebra k K]
-    (X : Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (σ : K ≃ₐ[k] K) :
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (σ : K ≃ₐ[k] K) :
     IsIso (galoisBaseChangeMap k K X f σ) := by
   have key : ∀ τ : K ≃ₐ[k] K,
       CommRingCat.ofHom τ.symm.toRingEquiv.toRingHom ≫
@@ -83,14 +85,14 @@ theorem isIso_galoisBaseChangeMap (k K : Type u) [Field k] [Field K] [Algebra k 
 
 /-- **The self-map of a base change induced by a `k`-automorphism is natural in the scheme.** -/
 private theorem pullback_map_comp_galoisBaseChangeMap (k K : Type u) [Field k] [Field K]
-    [Algebra k K] {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (fY : Y ⟶ Spec (.of k)) (i : Y ⟶ X)
+    [Algebra k K] {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (fY : Y ⟶ AlgebraicGeometry.Spec (.of k)) (i : Y ⟶ X)
     (hi : fY = i ≫ f) (σ : K ≃ₐ[k] K) :
-    pullback.map fY (Spec.map (CommRingCat.ofHom (algebraMap k K))) f
-        (Spec.map (CommRingCat.ofHom (algebraMap k K))) i (𝟙 _) (𝟙 _)
+    pullback.map fY (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) f
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) i (𝟙 _) (𝟙 _)
         (by rw [Category.comp_id, hi]) (by simp) ≫ galoisBaseChangeMap k K X f σ =
       galoisBaseChangeMap k K Y fY σ ≫
-        pullback.map fY (Spec.map (CommRingCat.ofHom (algebraMap k K))) f
-          (Spec.map (CommRingCat.ofHom (algebraMap k K))) i (𝟙 _) (𝟙 _)
+        pullback.map fY (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) f
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) i (𝟙 _) (𝟙 _)
           (by rw [Category.comp_id, hi]) (by simp) := by
   apply pullback.hom_ext
   · rw [Category.assoc, galoisBaseChangeMap_fst, Category.assoc]
@@ -106,11 +108,11 @@ algebraic closure of `k` lie in one orbit of its automorphism group.** -/
 private theorem exists_galoisBaseChangeMap_base_eq_of_isAlgClosure_of_field
     (k R K : Type u) [Field k] [Field R] [Field K] [Algebra k R] [Algebra k K]
     [IsAlgClosure k K]
-    (y z : (pullback (Spec.map (CommRingCat.ofHom (algebraMap k R)))
-      (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})) :
-    ∃ σ : K ≃ₐ[k] K, (galoisBaseChangeMap k K (Spec (.of R))
-      (Spec.map (CommRingCat.ofHom (algebraMap k R))) σ).base y = z := by
-  let e := pullbackSpecIso k R K
+    (y z : (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u})) :
+    ∃ σ : K ≃ₐ[k] K, (galoisBaseChangeMap k K (AlgebraicGeometry.Spec (.of R))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R))) σ).base y = z := by
+  let e := AlgebraicGeometry.pullbackSpecIso k R K
   let p : PrimeSpectrum (R ⊗[k] K) := e.hom.base y
   let p' : PrimeSpectrum (R ⊗[k] K) := e.hom.base z
   obtain ⟨σ, hσ⟩ := Stacks.AlgClosureOrbit.exists_algEquiv_comap_eq k R K p.asIdeal p'.asIdeal
@@ -128,33 +130,34 @@ image in the scheme lie in one orbit of the automorphism group of the closure.**
 field is arbitrary; no separability is assumed. -/
 theorem exists_galoisBaseChangeMap_base_eq_of_isAlgClosure
     (k K : Type u) [Field k] [Field K] [Algebra k K] [IsAlgClosure k K]
-    (X : Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
     (y z : (pullback f (AlgebraicGeometry.Spec.map
-      (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}))
+      (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u}))
     (hyz : (pullback.fst f (AlgebraicGeometry.Spec.map
         (CommRingCat.ofHom (algebraMap k K)))).base y =
       (pullback.fst f (AlgebraicGeometry.Spec.map
         (CommRingCat.ofHom (algebraMap k K)))).base z) :
     ∃ σ : K ≃ₐ[k] K, (galoisBaseChangeMap k K X f σ).base y = z := by
-  let g := Spec.map (CommRingCat.ofHom (algebraMap k K))
+  let g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
   let x := (pullback.fst f g).base y
   let R : Type u := ↥(X.residueField x)
-  let i : Spec (CommRingCat.of R) ⟶ X := X.fromSpecResidueField x
-  let φ : CommRingCat.of k ⟶ CommRingCat.of R := Spec.preimage (i ≫ f)
+  let i : AlgebraicGeometry.Spec (CommRingCat.of R) ⟶ X := X.fromSpecResidueField x
+  let φ : CommRingCat.of k ⟶ CommRingCat.of R := AlgebraicGeometry.Spec.preimage (i ≫ f)
   let _ : Algebra k R := φ.hom.toAlgebra
-  have hbase : Spec.map (CommRingCat.ofHom (algebraMap k R)) = i ≫ f := Spec.map_preimage _
-  let m := pullback.map (Spec.map (CommRingCat.ofHom (algebraMap k R))) g f g i
+  have hbase : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R)) = i ≫ f := AlgebraicGeometry.Spec.map_preimage _
+  let m := pullback.map (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R))) g f g i
     (𝟙 _) (𝟙 _) (by rw [Category.comp_id, hbase]) (by simp)
   have hmap : Set.range m.base = (pullback.fst f g).base ⁻¹' {x} := by
-    rw [← X.range_fromSpecResidueField x, Scheme.Pullback.range_map]
+    rw [← X.range_fromSpecResidueField x, AlgebraicGeometry.Scheme.Pullback.range_map]
     simp [g, i]
   obtain ⟨yR, hyR⟩ : y ∈ Set.range m.base := by rw [hmap]; rfl
   obtain ⟨zR, hzR⟩ : z ∈ Set.range m.base := by rw [hmap]; exact hyz.symm
   obtain ⟨σ, hσ⟩ := exists_galoisBaseChangeMap_base_eq_of_isAlgClosure_of_field k R K yR zR
   refine ⟨σ, ?_⟩
-  rw [← hyR, ← hzR, ← hσ, ← Scheme.Hom.comp_apply,
-    pullback_map_comp_galoisBaseChangeMap k K f _ i hbase σ, Scheme.Hom.comp_apply]
+  rw [← hyR, ← hzR, ← hσ, ← AlgebraicGeometry.Scheme.Hom.comp_apply,
+    pullback_map_comp_galoisBaseChangeMap k K f _ i hbase σ, AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 end AlgebraicGeometry
 
 end
+end Stacks

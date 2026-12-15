@@ -91,8 +91,8 @@ instance preservesFiniteLimits_sectionsWithSupport (X : RingedSpace.{u, u}) (Z :
 /-- **Every module is right acyclic for the associated-sheaf functor.**  The functor `M ↦ M̃` is
 exact, so the class of all `A`-modules is adapted to it in the sense of [Stacks, Tag 05T8]. -/
 theorem rightAcyclic_tildeSheafFunctor (M : ModuleCat.{u} A) :
-    (tildeSheafFunctor A).rightAcyclic M :=
-  Functor.le_rightAcyclic _ ⊤ (fun N => ⟨N, trivial, 𝟙 N, inferInstance⟩)
+    (CategoryTheory.Functor.rightAcyclic (tildeSheafFunctor A) M) :=
+  CategoryTheory.Functor.le_rightAcyclic _ ⊤ (fun N => ⟨N, trivial, 𝟙 N, inferInstance⟩)
     (fun _ hS _ _ => ⟨trivial, hS.map_of_exact _⟩) M trivial
 
 /-- **The associated sheaf of an injective module is right acyclic for sections with support in
@@ -101,8 +101,8 @@ a principal vanishing locus.**  For a Noetherian ring `A`, an element `f : A` an
 sections with support are left exact, so `Ĩ` computes the derived functor. -/
 theorem rightAcyclic_tilde_of_injective [IsNoetherianRing A] (f : A) (I : ModuleCat.{u} A)
     [CategoryTheory.Injective I] :
-    (sectionsWithSupport (Spec A).toRingedSpace (zeroLocusSubset (Ideal.span {f}))
-      (isClosed_zeroLocusSubset _)).rightAcyclic ((tildeSheafFunctor A).obj I) := by
+    (CategoryTheory.Functor.rightAcyclic (sectionsWithSupport (Spec A).toRingedSpace (zeroLocusSubset (Ideal.span {f}))
+      (isClosed_zeroLocusSubset _)) ((tildeSheafFunctor A).obj I)) := by
   rw [Stacks.Cohomology.LerayDegreewise.rightAcyclic_iff_isZero_rightDerived]
   intro p hp
   exact isZero_cohomologyWithSupport_tilde_span_singleton f I p hp

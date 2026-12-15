@@ -168,7 +168,7 @@ theorem flatTwistNatIso_naturality_right {N' : Modules R}
         (flatTwistNatIso R T N' hN').hom := by
   refine Localization.natTrans_ext DerivedCategory.Q
     (HomologicalComplex.quasiIso (Modules R) (ComplexShape.up ℤ)) (fun L => ?_)
-  simp only [NatTrans.comp_app, flatTwistNatIso_hom_app_Q, NatTrans.mapDerivedCategory_app_Q,
+  simp only [NatTrans.comp_app, flatTwistNatIso_hom_app_Q, CategoryTheory.NatTrans.mapDerivedCategory_app_Q,
     Category.assoc, Iso.inv_hom_id_app_assoc]
   congr 1
   exact flatTwistQIso_naturality_right R T hN hN' h L

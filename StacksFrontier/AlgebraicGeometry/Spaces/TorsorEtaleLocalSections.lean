@@ -38,15 +38,17 @@ over `V ×_S G`, hence smooth over `V`, and smoothness is fppf local on the targ
 neighbourhood of a point of `X` then lifts along the smooth morphism `Y ⟶ X` (Stacks 055U).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism `p : P ⟶ h_X` from a sheaf on the big fppf site of `S`, which has sections over the
 arrows of a covering sieve of `X`, has a section over a single surjective, flat morphism
@@ -57,9 +59,9 @@ theorem BigFppfOver.exists_flat_section_of_mem_topology {X : BigFppfOver B S hS}
     (hcov : ∃ R ∈ BigFppfOver.topology B S hS X, ∀ ⦃W : BigFppfOver B S hS⦄ (a : W ⟶ X),
       R a → ∃ l : P.obj (op W), p.app (op W) l = a) :
     ∃ (V : BigFppfOver B S hS) (q : V ⟶ X) (l : P.obj (op V)),
-      Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
-      Flat ((BigFppfOver.toScheme B S hS).map q) ∧
-      LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q) ∧
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map q) ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q) ∧
       p.app (op V) l = q := by
   obtain ⟨R, hR, hRs⟩ := hcov
   obtain ⟨ι, Xi, V, j, q, g, hgR, hjq, hjoi, hjcov, hqsurj, hqflat, hqlfp, ⟨hcolim⟩⟩ :=
@@ -84,18 +86,18 @@ theorem isAlgebraicSpace_of_isPullback_yoneda_prod {X V G : BigFppfOver B S hS}
     {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hP : Presheaf.IsSheaf (BigFppfOver.topology B S hS) P) (p : P ⟶ yoneda.obj X)
     (q : V ⟶ X)
-    (hq : (@Surjective.{u} ⊓ @Flat.{u} ⊓ @LocallyOfFinitePresentation.{u} :
-      MorphismProperty Scheme.{u}) ((BigFppfOver.toScheme B S hS).map q))
+    (hq : (@AlgebraicGeometry.Surjective.{u} ⊓ @AlgebraicGeometry.Flat.{u} ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation.{u} :
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) ((BigFppfOver.toScheme B S hS).map q))
     (φ : yoneda.obj V ⨯ yoneda.obj G ⟶ P) (hφ : IsPullback φ prod.fst p (yoneda.map q)) :
     IsAlgebraicSpace B S hS P := by
   have hPbc : MorphismProperty.IsStableUnderBaseChange
-      (@Surjective.{u} ⊓ @Flat.{u} ⊓ @LocallyOfFinitePresentation.{u} :
-        MorphismProperty Scheme.{u}) := by
+      (@AlgebraicGeometry.Surjective.{u} ⊓ @AlgebraicGeometry.Flat.{u} ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation.{u} :
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) := by
     have h₁ : MorphismProperty.IsStableUnderBaseChange
-        (@Surjective.{u} ⊓ @Flat.{u} : MorphismProperty Scheme.{u}) :=
+        (@AlgebraicGeometry.Surjective.{u} ⊓ @AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       MorphismProperty.IsStableUnderBaseChange.inf
     exact MorphismProperty.IsStableUnderBaseChange.inf
-      (P := (@Surjective.{u} ⊓ @Flat.{u} : MorphismProperty Scheme.{u}))
+      (P := (@AlgebraicGeometry.Surjective.{u} ⊓ @AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
   exact Space.isAlgebraicSpace_of_relativelyRepresentable_of_isBootstrap B S hS
     (Space.isBootstrapAlgebraicSpaceAlongFlatSurjection_of_quotientSheaf B S hS
       (Space.bootstrap04S6QuotientSheaf B S hS)) P hP _
@@ -112,16 +114,16 @@ along a surjective, flat morphism `q : V ⟶ X` locally of finite presentation i
 morphism `y : Y ⟶ X` with `h_y = a ≫ p` is smooth. -/
 theorem smooth_toScheme_map_of_isPullback_yoneda_prod {X V G Y : BigFppfOver B S hS}
     {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p : P ⟶ yoneda.obj X) (q : V ⟶ X)
-    (hqsurj : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (hqflat : Flat ((BigFppfOver.toScheme B S hS).map q))
-    (hqlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q))
-    (hG : Smooth ((BigFppfOver.toScheme B S hS).map (Over.mkIdTerminal.from G)))
+    (hqsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (hqflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map q))
+    (hqlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map q))
+    (hG : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (Over.mkIdTerminal.from G)))
     (φ : yoneda.obj V ⨯ yoneda.obj G ⟶ P) (hφ : IsPullback φ prod.fst p (yoneda.map q))
     (a : yoneda.obj Y ⟶ P)
     (ha : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a)
     (y : Y ⟶ X) (hy : yoneda.map y = a ≫ p) :
-    Smooth ((BigFppfOver.toScheme B S hS).map y) := by
+    AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map y) := by
   let T := BigFppfOver.toScheme B S hS
   let tV : V ⟶ Over.mk (𝟙 (B.obj hS)) := Over.mkIdTerminal.from V
   let tG : G ⟶ Over.mk (𝟙 (B.obj hS)) := Over.mkIdTerminal.from G
@@ -146,22 +148,22 @@ theorem smooth_toScheme_map_of_isPullback_yoneda_prod {X V G Y : BigFppfOver B S
   -- the base change of the atlas along `h_{V ×_S G} ⟶ P`
   let g := e.hom ≫ φ
   have hr := ha.rep.isPullback' g
-  have hc : Etale (T.map (ha.rep.snd g)) := ha.property_snd g
+  have hc : AlgebraicGeometry.Etale (T.map (ha.rep.snd g)) := ha.property_snd g
   have hbig := hr.paste_vert hφ'
   rw [← Functor.map_comp, ← hy] at hbig
   have hC : IsPullback (ha.rep.fst' g) (ha.rep.snd g ≫ pullback.fst tV tG) y q :=
     IsPullback.of_map_of_faithful yoneda hbig
   have hT := hC.map T
-  have hfst : Smooth (T.map (pullback.fst tV tG)) :=
+  have hfst : AlgebraicGeometry.Smooth (T.map (pullback.fst tV tG)) :=
     MorphismProperty.of_isPullback ((IsPullback.of_hasPullback tV tG).map T).flip hG
-  have hsnd : Smooth (T.map (ha.rep.snd g ≫ pullback.fst tV tG)) := by
+  have hsnd : AlgebraicGeometry.Smooth (T.map (ha.rep.snd g ≫ pullback.fst tV tG)) := by
     rw [T.map_comp]
     infer_instance
-  refine MorphismProperty.IsLocalAtTarget.of_forall_pullbackSnd (P := @Smooth)
-    (K := Scheme.fppfPrecoverage) (R := Presieve.singleton (T.map q)) ?_ ?_
+  refine MorphismProperty.IsLocalAtTarget.of_forall_pullbackSnd (P := @AlgebraicGeometry.Smooth)
+    (K := AlgebraicGeometry.Scheme.fppfPrecoverage) (R := Presieve.singleton (T.map q)) ?_ ?_
   · change Presieve.singleton _ ∈
-      Scheme.precoverage (@Flat ⊓ @LocallyOfFinitePresentation) _
-    exact (Scheme.singleton_mem_precoverage_iff _ _).2 ⟨hqsurj.surj, hqflat, hqlfp⟩
+      AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation) _
+    exact (AlgebraicGeometry.Scheme.singleton_mem_precoverage_iff _ _).2 ⟨hqsurj.surj, hqflat, hqlfp⟩
   · rintro _ _ _ ⟨⟩
     rw [← hT.isoPullback_inv_snd]
     infer_instance
@@ -176,7 +178,7 @@ is `h_W × h_G` for an object `G` smooth over `S`. Then every point of `X` is in
 theorem exists_etale_section_of_isPullback_prod {X : BigFppfOver B S hS}
     {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hP : Presheaf.IsSheaf (BigFppfOver.topology B S hS) P) (p : P ⟶ yoneda.obj X)
-    (G : BigFppfOver B S hS) (hG : Smooth ((BigFppfOver.toScheme B S hS).map
+    (G : BigFppfOver B S hS) (hG : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map
       (Over.mkIdTerminal.from G)))
     (hcov : ∃ R ∈ BigFppfOver.topology B S hS X, ∀ ⦃W : BigFppfOver B S hS⦄ (a : W ⟶ X),
       R a → ∃ l : P.obj (op W), p.app (op W) l = a)
@@ -184,7 +186,7 @@ theorem exists_etale_section_of_isPullback_prod {X : BigFppfOver B S hS}
       ∃ φ : yoneda.obj W ⨯ yoneda.obj G ⟶ P,
         IsPullback φ prod.fst p (yoneda.map (p.app (op W) l)))
     (x : (BigFppfOver.toScheme B S hS).obj X) :
-    ∃ (V : BigFppfOver B S hS) (e : V ⟶ X), Etale ((BigFppfOver.toScheme B S hS).map e) ∧
+    ∃ (V : BigFppfOver B S hS) (e : V ⟶ X), AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map e) ∧
       x ∈ Set.range ((BigFppfOver.toScheme B S hS).map e) ∧
       ∃ l : P.obj (op V), p.app (op V) l = e := by
   let T := BigFppfOver.toScheme B S hS
@@ -197,7 +199,7 @@ theorem exists_etale_section_of_isPullback_prod {X : BigFppfOver B S hS}
   obtain ⟨Y, a, ha_surj, ha_et⟩ := hPalg.exists_atlas
   let y : Y ⟶ X := yoneda.preimage (a ≫ p)
   have hy : yoneda.map y = a ≫ p := yoneda.map_preimage _
-  have hsm : Smooth (T.map y) := smooth_toScheme_map_of_isPullback_yoneda_prod B S hS p q
+  have hsm : AlgebraicGeometry.Smooth (T.map y) := smooth_toScheme_map_of_isPullback_yoneda_prod B S hS p q
     hqsurj hqflat hqlfp hG φ hφ a ha_et y hy
   -- `x` is in the image of `y`: pull the atlas back along the section `l`
   have hx : x ∈ Set.range (T.map y) := by
@@ -207,13 +209,13 @@ theorem exists_etale_section_of_isPullback_prod {X : BigFppfOver B S hS}
       apply yonedaEquiv.injective
       rw [yonedaEquiv_comp, Equiv.apply_symm_apply, yonedaEquiv_yoneda_map, hl]
     have hr := ha_surj.rep.isPullback' lv
-    have hsurj : Surjective (T.map (ha_surj.rep.snd lv)) := ha_surj.property_snd lv
+    have hsurj : AlgebraicGeometry.Surjective (T.map (ha_surj.rep.snd lv)) := ha_surj.property_snd lv
     obtain ⟨z, hz⟩ := hsurj.surj v
     refine ⟨T.map (ha_surj.rep.fst' lv) z, ?_⟩
     have hcomp : ha_surj.rep.fst' lv ≫ y = ha_surj.rep.snd lv ≫ q := by
       apply yoneda.map_injective
       rw [Functor.map_comp, Functor.map_comp, hy, ← Category.assoc, hr.w, Category.assoc, hlv]
-    rw [← Scheme.Hom.comp_apply, ← T.map_comp, hcomp, T.map_comp, Scheme.Hom.comp_apply, hz, hv]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← T.map_comp, hcomp, T.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hz, hv]
   -- Stacks 055U: an étale neighbourhood of `x` lifting along `y`
   obtain ⟨X', hX', e, he, hxe, c, hc⟩ := exists_contains_etale_lift_of_smooth B y.left hsm x hx
   let e' : B.obj hX' ⟶ X.left := ObjectProperty.homMk e
@@ -234,3 +236,4 @@ theorem exists_etale_section_of_isPullback_prod {X : BigFppfOver B S hS}
 end AlgebraicGeometry
 
 end
+end Stacks

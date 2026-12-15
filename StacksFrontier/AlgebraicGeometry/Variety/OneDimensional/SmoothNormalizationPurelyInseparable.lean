@@ -69,13 +69,15 @@ because the normalization morphism is finite, hence integral ([Stacks, Tag 0ECG]
 * [Stacks Project, Tag 0ECG](https://stacks.math.columbia.edu/tag/0ECG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **In dimension at most one a geometrically normal scheme over a field is geometrically
 regular.** By `AlgebraicGeometry.geometricallyRegularAt_tfae` it suffices to test regularity of
@@ -84,22 +86,22 @@ change is a homeomorphism on underlying spaces, so it again has dimension at mos
 normal because the original scheme is geometrically normal; normality and regularity agree in
 dimension at most one. -/
 public theorem isGeometricallyRegular_of_isGeometricallyNormal_of_topologicalKrullDim_le_one
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f]
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f]
     (hdim : topologicalKrullDim X ≤ 1) (hgn : IsGeometricallyNormal f) :
     IsGeometricallyRegular f := by
-  have _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have _ : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   intro x
   refine ((geometricallyRegularAt_tfae k X f x).out 2 1 rfl rfl).mp ?_
   intro K _ _ _ _ x' _
-  have hnorm : ∀ z : (pullback f (spectrumMap k K) : Scheme.{u}),
-      IsNormalRing ((pullback f (spectrumMap k K) : Scheme.{u}).presheaf.stalk z) := fun z =>
+  have hnorm : ∀ z : (pullback f (spectrumMap k K) : AlgebraicGeometry.Scheme.{u}),
+      IsNormalRing ((pullback f (spectrumMap k K) : AlgebraicGeometry.Scheme.{u}).presheaf.stalk z) := fun z =>
     hgn ((pullback.fst f (spectrumMap k K)).base z) K z rfl
-  have _ : IsLocallyNoetherian (pullback f (spectrumMap k K) : Scheme.{u}) :=
-    LocallyOfFiniteType.isLocallyNoetherian (pullback.snd f (spectrumMap k K))
-  have _ : IsNormal (pullback f (spectrumMap k K) : Scheme.{u}) :=
+  have _ : AlgebraicGeometry.IsLocallyNoetherian (pullback f (spectrumMap k K) : AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (pullback.snd f (spectrumMap k K))
+  have _ : IsNormal (pullback f (spectrumMap k K) : AlgebraicGeometry.Scheme.{u}) :=
     { stalk_isDomain := fun z => ((hnorm z).of_isLocalRing).1
       stalk_normal := fun z => ((hnorm z).of_isLocalRing).2 }
-  exact isRegularLocalRing_stalk_of_isNormal (pullback f (spectrumMap k K) : Scheme.{u})
+  exact isRegularLocalRing_stalk_of_isNormal (pullback f (spectrumMap k K) : AlgebraicGeometry.Scheme.{u})
     ((IsHomeomorph.topologicalKrullDim_eq _
       (isHomeomorph_pullbackFst_specMap_algebraMap k K f)).le.trans hdim) x'
 
@@ -110,12 +112,12 @@ presentation because the base is Noetherian. -/
 @[ega "IV 17.15.2" "partial",
   ega "IV 17.5.1" "b′⇒a, special case",
   sga "3 XI 1.2" "Proposition 1.2(i)"]
-public theorem smooth_of_isGeometricallyRegular (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (hf : IsGeometricallyRegular f) :
-    Smooth f := by
-  have _ : LocallyOfFinitePresentation f :=
-    LocallyOfFinitePresentation.iff_locallyOfFiniteType.2 inferInstance
-  rw [← Scheme.Hom.smoothLocus_eq_top_iff, ← top_le_iff]
+public theorem smooth_of_isGeometricallyRegular (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] (hf : IsGeometricallyRegular f) :
+    AlgebraicGeometry.Smooth f := by
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation f :=
+    AlgebraicGeometry.LocallyOfFinitePresentation.iff_locallyOfFiniteType.2 inferInstance
+  rw [← AlgebraicGeometry.Scheme.Hom.smoothLocus_eq_top_iff, ← top_le_iff]
   exact fun x _ => InfinitesimalLifting.SmoothAt.formallySmooth_stalkMap f x
     ((isGeometricallyRegularAt_iff_smoothAt f x).mp (hf x))
 
@@ -130,25 +132,25 @@ them — are not established here; see the module docstring. -/
   "clauses (1) and (2), with ν smooth over k'; clauses (3), (4), (5) not established",
   sga "4 XIV 1.11"]
 public theorem exists_isPurelyInseparable_smooth_normalization (k : Type u) [Field k]
-    {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] [QuasiCompact p]
+    {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.QuasiCompact p]
     (hdim : topologicalKrullDim X ≤ 1) :
     ∃ (k' : Type u) (_ : Field k') (_ : Algebra k k') (_ : Module.Finite k k')
       (_ : IsPurelyInseparable k k'),
-      Smooth (normalizationOverField k' (pullback.fst (spectrumMap k k') p) ≫
+      AlgebraicGeometry.Smooth (normalizationOverField k' (pullback.fst (spectrumMap k k') p) ≫
         pullback.fst (spectrumMap k k') p) := by
   obtain ⟨k', hfield, halg, hfin, hpi, hgn⟩ :=
     exists_isPurelyInseparable_isGeometricallyNormal_normalization k p
   refine ⟨k', hfield, halg, hfin, hpi, ?_⟩
-  set q : pullback (spectrumMap k k') p ⟶ Spec (.of k') :=
+  set q : pullback (spectrumMap k k') p ⟶ AlgebraicGeometry.Spec (.of k') :=
     pullback.fst (spectrumMap k k') p
   -- The base change to `k'` is homeomorphic to `X`, hence again of dimension at most one.
-  have hdimXk : topologicalKrullDim ((pullback (spectrumMap k k') p : Scheme.{u}) : Type u) ≤ 1 :=
+  have hdimXk : topologicalKrullDim ((pullback (spectrumMap k k') p : AlgebraicGeometry.Scheme.{u}) : Type u) ≤ 1 :=
     ((IsHomeomorph.topologicalKrullDim_eq _
       (pullbackSymmetry (spectrumMap k k') p).hom.homeomorph.isHomeomorph).trans
       (IsHomeomorph.topologicalKrullDim_eq _
         (isHomeomorph_pullbackFst_specMap_algebraMap k k' p))).le.trans hdim
   -- The normalization morphism is finite, hence does not raise the dimension.
-  have _ : IsFinite (normalizationOverField k' q) := isFinite_normalizationOverField k' q
+  have _ : AlgebraicGeometry.IsFinite (normalizationOverField k' q) := isFinite_normalizationOverField k' q
   have hdimY : topologicalKrullDim (normalizationSchemeOverField k' q) ≤ 1 :=
     (topologicalKrullDim_le_of_isIntegralHom (normalizationOverField k' q)).trans hdimXk
   exact smooth_of_isGeometricallyRegular k' (normalizationOverField k' q ≫ q)
@@ -158,3 +160,4 @@ public theorem exists_isPurelyInseparable_smooth_normalization (k : Type u) [Fie
 end AlgebraicGeometry
 
 end
+end Stacks

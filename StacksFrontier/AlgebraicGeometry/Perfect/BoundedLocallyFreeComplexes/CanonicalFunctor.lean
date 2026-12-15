@@ -34,7 +34,7 @@ The universe arguments are written out because the level of the derived-category
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.PerfectComplexes
 
 universe u
@@ -90,7 +90,7 @@ arguments of this file, the commutation first because the statement of exactness
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace StrictlyPerfect
+open AlgebraicGeometry CategoryTheory TopologicalSpace _root_.Stacks.StrictlyPerfect
   Stacks.Cohomology.PerfectComplexes
 
 universe u

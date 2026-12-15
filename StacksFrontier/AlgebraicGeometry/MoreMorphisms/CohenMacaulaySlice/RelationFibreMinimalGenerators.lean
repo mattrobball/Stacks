@@ -79,13 +79,15 @@ construction of **Stacks 06N3**, not any whole tag.
 * [Stacks Project, Theorem 101.21.6 (Tag 06N3)](https://stacks.math.columbia.edu/tag/06N3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The slicing sequence of the étale chart construction of Stacks 06N3.**  Let
 `a, b : R ⟶ U` with `b` smooth, let `r₀ : R`, and suppose that the maximal ideal of
@@ -107,7 +109,7 @@ residue field `κ(r₀)` and not merely a zero-dimensional ring;  that is what d
 from `AlgebraicGeometry.exists_mem_maximalIdeal_isRegular_fiberStalk_of_smooth`, whose sequence
 comes from **Stacks 06LC** and only cuts the dimension to zero. -/
 theorem exists_mem_maximalIdeal_isRegular_ofList_eq_maximalIdeal_fiberStalk_of_smooth
-    {R U : Scheme.{u}} (a b : R ⟶ U) [Smooth b] (r₀ : R)
+    {R U : AlgebraicGeometry.Scheme.{u}} (a b : R ⟶ U) [AlgebraicGeometry.Smooth b] (r₀ : R)
     (hmap : Ideal.map ((b.fiberι (b r₀) ≫ a).stalkMap (b.asFiber r₀)).hom
           (maximalIdeal (U.presheaf.stalk ((b.fiberι (b r₀) ≫ a) (b.asFiber r₀))))
         = maximalIdeal ((b.fiber (b r₀)).presheaf.stalk (b.asFiber r₀))) :
@@ -155,3 +157,4 @@ theorem exists_mem_maximalIdeal_isRegular_ofList_eq_maximalIdeal_fiberStalk_of_s
 end AlgebraicGeometry
 
 end
+end Stacks

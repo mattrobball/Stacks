@@ -562,7 +562,7 @@ private abbrev freeOn : Type v := N →₀ Shrink.{v} A
 
 /-- The canonical surjection of the free module on `N` onto `N`. -/
 private noncomputable def freeOnProj : freeOn A N →ₗ[A] N :=
-  Finsupp.linearCombination A id ∘ₗ
+  Finsupp.linearCombination A _root_.id ∘ₗ
     (Finsupp.mapRange.linearEquiv (Shrink.linearEquiv A A)).toLinearMap
 
 private lemma freeOnProj_single (m : N) (c : Shrink.{v} A) :
@@ -1162,7 +1162,7 @@ The following are equivalent:
 6. the sequence is the colimit of a directed system of split exact sequences
    `0 → M₁ → M_{2,j} → M_{3,j} → 0` with `M_{3,j}` finitely presented. -/
 @[stacks 058K "Items (1)-(6), in the source's order, as a `List.TFAE`."]
-public theorem Function.Exact.universallyExact_tfae {R : Type u} [CommRing R] [Small.{v} R]
+public theorem _root_.Stacks.Function.Exact.universallyExact_tfae {R : Type u} [CommRing R] [Small.{v} R]
     {M₁ M₂ M₃ : Type v} [AddCommGroup M₁] [Module R M₁] [AddCommGroup M₂] [Module R M₂]
     [AddCommGroup M₃] [Module R M₃] {f₁ : M₁ →ₗ[R] M₂} {f₂ : M₂ →ₗ[R] M₃}
     (h : Function.Exact f₁ f₂) (h₁ : Function.Injective f₁) (h₂ : Function.Surjective f₂) :
@@ -1254,7 +1254,7 @@ public theorem solution {R : Type u} [CommRing R]
     obtain ⟨-, r, hr⟩ := key.mp ⟨h₁, hsec⟩
     exact rTensor_injective_of_comp_eq_id hr Q
   · intro huniv
-    have key := (h.universallyExact_tfae h₁ h₂).out 1 5
+    have key := ((Function.Exact.universallyExact_tfae h h₁ h₂)).out 1 5
     obtain ⟨l, hl⟩ := key.mp huniv M₃ LinearMap.id
     exact ⟨l, by simpa using hl⟩
 
@@ -1348,7 +1348,7 @@ with `M₃` of finite presentation. Then `f₂` admits an `R`-linear section —
 sequence is split — if and only if the sequence is universally exact, that is, if and only if
 `f₁ ⊗ id_Q : M₁ ⊗ Q → M₂ ⊗ Q` is injective for every `R`-module `Q`. -/
 @[stacks 058L "Exactness is hypothesised; splitness is the existence of a section of `f₂`."]
-public theorem Function.Exact.split_iff_forall_rTensor_injective {R : Type u} [CommRing R]
+public theorem _root_.Stacks.Function.Exact.split_iff_forall_rTensor_injective {R : Type u} [CommRing R]
     [Small.{v} R] {M₁ M₂ M₃ : Type v} [AddCommGroup M₁] [Module R M₁] [AddCommGroup M₂]
     [Module R M₂] [AddCommGroup M₃] [Module R M₃] [Module.FinitePresentation R M₃]
     {f₁ : M₁ →ₗ[R] M₂} {f₂ : M₂ →ₗ[R] M₃} (h : Function.Exact f₁ f₂)

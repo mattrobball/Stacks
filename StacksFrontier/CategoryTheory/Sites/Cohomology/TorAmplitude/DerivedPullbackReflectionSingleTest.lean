@@ -34,7 +34,7 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}]
@@ -43,15 +43,15 @@ variable {X Y : RingedSite.{u, u, u}}
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, u, u} Y) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} Y) ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor Y.O)
       (ComplexShape.up ℤ)]
-  (f : RingedToposSiteHom X Y) (hmos : f.u.IsMorphismOfSites Y.J X.J)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
 
 variable [(pullbackOnHomotopy f).HasLeftDerivedFunctor
   (HomotopyCategory.quasiIso
@@ -71,18 +71,18 @@ complexes correspond under `f^*`, which also commutes with the cohomology functo
 cohomology sheaves of the first are carried to those of the second by `f^*`, and `f^*` detects
 their vanishing. -/
 theorem isZero_homology_tensor_single_of_derivedPullback
-    (hzero : ∀ M : RingedSite.Modules.{u, u, u} Y,
+    (hzero : ∀ M : AlgebraicGeometry.RingedSite.Modules.{u, u, u} Y,
       IsZero (f.pullbackTopos.obj M) → IsZero M)
     (T : DerivedTensorProduct Y) (T' : DerivedTensorProduct X)
-    (E : RingedSite.DerivedModules Y)
-    (F : RingedSite.Modules.{u, u, u} Y) (i : ℤ)
-    (h : IsZero ((DerivedCategory.homologyFunctor (RingedSite.Modules X) i).obj
+    (E : AlgebraicGeometry.RingedSite.DerivedModules Y)
+    (F : AlgebraicGeometry.RingedSite.Modules.{u, u, u} Y) (i : ℤ)
+    (h : IsZero ((DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules X) i).obj
       ((T'.tensor.obj ((derivedPullback f).obj E)).obj
-        ((DerivedCategory.singleFunctor (RingedSite.Modules X) 0).obj
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.RingedSite.Modules X) 0).obj
           (f.pullbackTopos.obj F))))) :
-    IsZero ((DerivedCategory.homologyFunctor (RingedSite.Modules Y) i).obj
+    IsZero ((DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules Y) i).obj
       ((T.tensor.obj E).obj
-        ((DerivedCategory.singleFunctor (RingedSite.Modules Y) 0).obj F))) := by
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.RingedSite.Modules Y) 0).obj F))) := by
   obtain ⟨K, g, hK, hKt, hKq, -⟩ := Stacks.SheafOfModules.KFlatResolution.exists_kFlatResolution
     Y.O (DerivedCategory.Q.objPreimage E)
   have : IsIso (DerivedCategory.Q.map g) :=
@@ -94,10 +94,10 @@ theorem isZero_homology_tensor_single_of_derivedPullback
   have eE : DerivedCategory.Q.obj K ≅ E :=
     asIso (DerivedCategory.Q.map g) ≪≫ DerivedCategory.Q.objObjPreimageIso E
   have eF : DerivedCategory.Q.obj L ≅
-      (DerivedCategory.singleFunctor (RingedSite.Modules Y) 0).obj F :=
+      (DerivedCategory.singleFunctor (AlgebraicGeometry.RingedSite.Modules Y) 0).obj F :=
     asIso (DerivedCategory.Q.map p)
   have eA : (T.tensor.obj E).obj
-        ((DerivedCategory.singleFunctor (RingedSite.Modules Y) 0).obj F) ≅
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.RingedSite.Modules Y) 0).obj F) ≅
       DerivedCategory.Q.obj
         (((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj K).obj L) :=
     ((T.tensor.mapIso eE).app _).symm ≪≫
@@ -113,15 +113,15 @@ theorem isZero_homology_tensor_single_of_derivedPullback
       (derivedPullbackObjIso f (DerivedCategory.Q.obj K)).symm ≪≫
       (derivedPullback f).mapIso eE
   have eF' : DerivedCategory.Q.obj ((pullbackComplex f).obj L) ≅
-      (DerivedCategory.singleFunctor (RingedSite.Modules X) 0).obj
+      (DerivedCategory.singleFunctor (AlgebraicGeometry.RingedSite.Modules X) 0).obj
         (f.pullbackTopos.obj F) :=
     ((f.pullbackTopos.mapDerivedCategoryFactors).app L).symm ≪≫
       (derivedPullbackObjIso f (DerivedCategory.Q.obj L)).symm ≪≫
       (derivedPullback f).mapIso eF ≪≫ derivedPullbackSingleFunctorObjIso f F
   have eBig : (derivedPullback f).obj ((T.tensor.obj E).obj
-        ((DerivedCategory.singleFunctor (RingedSite.Modules Y) 0).obj F)) ≅
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.RingedSite.Modules Y) 0).obj F)) ≅
       (T'.tensor.obj ((derivedPullback f).obj E)).obj
-        ((DerivedCategory.singleFunctor (RingedSite.Modules X) 0).obj
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.RingedSite.Modules X) 0).obj
           (f.pullbackTopos.obj F)) :=
     (derivedPullback f).mapIso eA ≪≫
       derivedPullbackObjIso f _ ≪≫
@@ -132,9 +132,9 @@ theorem isZero_homology_tensor_single_of_derivedPullback
       (T'.tensor.mapIso eE').app _ ≪≫
       (T'.tensor.obj ((derivedPullback f).obj E)).mapIso eF'
   exact hzero _ <| IsZero.of_iso
-    (h.of_iso ((DerivedCategory.homologyFunctor (RingedSite.Modules X) i).mapIso eBig))
+    (h.of_iso ((DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules X) i).mapIso eBig))
     (derivedPullbackHomologyObjIso f ((T.tensor.obj E).obj
-      ((DerivedCategory.singleFunctor (RingedSite.Modules Y) 0).obj F)) i).symm
+      ((DerivedCategory.singleFunctor (AlgebraicGeometry.RingedSite.Modules Y) 0).obj F)) i).symm
 
 end Stacks.SheafOfModules.DerivedTensorProduct
 

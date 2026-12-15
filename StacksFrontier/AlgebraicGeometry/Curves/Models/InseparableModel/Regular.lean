@@ -37,7 +37,7 @@ def chartSectionsEquiv (c : Fin 3) :
       Nat.one_pos).commRingCatIsoToRingEquiv
 
 /-- **The model is regular.** -/
-theorem isRegular_XR : IsRegular XR := by
+theorem isRegular_XR : AlgebraicGeometry.IsRegular XR := by
   intro x
   have hx : x ∈ (⊤ : XR.Opens) := trivial
   rw [← iSup_basicOpen_chartVar, TopologicalSpace.Opens.mem_iSup] at hx

@@ -38,6 +38,7 @@ extension is surjective, giving a presentation `B = A[x₁, …, x_r]^∧ / J`.
 * [Stacks Project, Tag 0G8U](https://stacks.math.columbia.edu/tag/0G8U)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
@@ -333,3 +334,4 @@ end
 end Rig
 
 end
+end Stacks

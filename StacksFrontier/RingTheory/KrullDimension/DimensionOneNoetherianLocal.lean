@@ -57,7 +57,8 @@ kept.
 
 public section
 
-open IsLocalRing PrimeSpectrum
+namespace Stacks
+open _root_.IsLocalRing PrimeSpectrum
 
 namespace IsLocalRing
 
@@ -218,3 +219,4 @@ theorem ringKrullDim_eq_one_tfae :
   tfae_finish
 
 end IsLocalRing
+end Stacks

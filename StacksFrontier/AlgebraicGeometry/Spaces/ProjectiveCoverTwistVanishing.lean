@@ -47,20 +47,22 @@ suffices, by `AlgebraicGeometry.Space.isZero_rightDerived_modulePushforward_of_c
 * [Stacks Project, Tag 0B5T](https://stacks.math.columbia.edu/tag/0B5T)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Ample
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An affine morphism between represented algebraic spaces is an affine morphism of schemes. -/
 theorem isAffineHom_toScheme_map_of_isAffineHom {U V : BigFppfOver B S hS} (g : U ⟶ V)
@@ -84,7 +86,7 @@ from a scheme vanish.**  Let `p : h_{Z'} ⟶ Y` be proper, `Y` absolutely separa
 scheme, and `ℒ` an ample invertible module on the scheme `Z'₀` underlying `Z'`.  Then there is a
 `d₀` with `R^q p_* (ℒ^{⊗ d})ᵃ = 0` for every `d ≥ d₀` and `q > 0`. -/
 theorem exists_isZero_rightDerived_modulePushforward_representedModuleOf
-    (hZ : B.Contains (⊤_ Scheme.{u})) {Y : AlgebraicSpaces B S hS}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {Y : AlgebraicSpaces B S hS}
     (hY : IsAbsolutelySeparated B S hS hZ Y.obj) {Z' : BigFppfOver B S hS}
     (p : schemeSpace Z' ⟶ Y) (hpp : IsProper B S hS p.hom)
     (U : SmallEtale B S hS Y.obj) (hUaff : IsAffineChart B S hS Y.obj U)
@@ -149,3 +151,4 @@ theorem exists_isZero_rightDerived_modulePushforward_representedModuleOf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

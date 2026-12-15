@@ -167,7 +167,7 @@ lemma exists_fiber_component_closure_map_eq {X S X' S' : Scheme.{u}} {f : X ⟶ 
         Y.subschemeι ((Y.subschemeι ≫ f).fiberι s ξ) := by
   intro Y'
   obtain ⟨m, hm⟩ :=
-    (Scheme.IdealSheafData.exists_lift_subschemeι_iff_range_subset_support Y
+    (AlgebraicGeometry.Scheme.IdealSheafData.exists_lift_subschemeι_iff_range_subset_support Y
       (Y'.subschemeι ≫ p)).mpr (by
         rintro _ ⟨z, rfl⟩
         have hz := subschemeι_mem_support Y' z
@@ -214,7 +214,7 @@ theorem exists_valuation_base_change_generic_component
          (let y' : X' := j ((j ≫ q).fiberι (genericPoint (Spec (.of A))) η)
           let Y' : X'.IdealSheafData :=
             Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({y'} : Set X'))
-          IsIntegral Y'.subscheme ∧
+          AlgebraicGeometry.IsIntegral Y'.subscheme ∧
           ∃ ξ' : (Y'.subschemeι ≫ q).fiber (closedPoint A),
             closure ({ξ'} : Set ((Y'.subschemeι ≫ q).fiber (closedPoint A))) ∈
               irreducibleComponents ((Y'.subschemeι ≫ q).fiber (closedPoint A)) ∧
@@ -266,8 +266,8 @@ theorem exists_valuation_base_change_generic_component
   dsimp only
   refine ⟨η, hηcomp, hp'y, ?_, ζ, hζcomp, hζ.trans hx⟩
   refine @isIntegral_of_irreducibleSpace_of_isReduced _ ?_ ?_
-  · exact Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
-  · refine Scheme.IdealSheafData.irreducibleSpace_subscheme _ _ ?_
+  · exact AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
+  · refine AlgebraicGeometry.Scheme.IdealSheafData.irreducibleSpace_subscheme _ _ ?_
     rw [Scheme.IdealSheafData.range_subschemeι, Scheme.IdealSheafData.coe_support_vanishingIdeal]
     exact isIrreducible_singleton.closure
 

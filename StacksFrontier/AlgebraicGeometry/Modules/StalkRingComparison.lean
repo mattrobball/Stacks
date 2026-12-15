@@ -76,9 +76,10 @@ Noetherian scheme is covered.
 * [The Stacks Project, Lemma 17.16.1 (01CB)](https://stacks.math.columbia.edu/tag/01CB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.AlgebraicGeometry TopologicalSpace
 
 universe u
 
@@ -216,3 +217,4 @@ public def residueFieldStalkRingEquiv :
 end StacksDraft.StalkRingComparison
 
 end
+end Stacks

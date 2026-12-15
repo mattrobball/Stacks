@@ -59,6 +59,7 @@ injection of the direct sum.
 * [Stacks Project, Tag 09KA](https://stacks.math.columbia.edu/tag/09KA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Limits Pretriangulated
@@ -264,3 +265,4 @@ theorem mappingConeTriangle_mor₃_eq_neg (f : K ⟶ L) :
 end DifferentialGradedModule
 
 end
+end Stacks

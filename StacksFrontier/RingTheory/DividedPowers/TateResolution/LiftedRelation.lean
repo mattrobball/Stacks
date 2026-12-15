@@ -50,6 +50,7 @@ are fields of the structure.
 * [Stacks Project, Tag 09PT](https://stacks.math.columbia.edu/tag/09PT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace DividedPowers.TateResolution
@@ -297,3 +298,4 @@ public theorem exists_mem_grade_two_derivation_eq_lift
 end DividedPowers.TateResolution
 
 end
+end Stacks

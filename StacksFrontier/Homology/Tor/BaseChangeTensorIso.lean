@@ -14,6 +14,7 @@ public import StacksFrontier.Homology.KFlat.ScalarBaseChange
 public import StacksFrontier.Homology.Tor.DerivedExtensionScalars
 public import StacksFrontier.Homology.Tor.DerivedTensor
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -77,10 +78,11 @@ Extension of scalars preserves K-flatness, which is the chain-level projection f
 * [The Stacks Project, Tag 06Y6](https://stacks.math.columbia.edu/tag/06Y6)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CategoryTheory.LeftDerivedByResolutions
 
 namespace CochainComplex.DerivedTensor
+open scoped _root_.CochainComplex
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -132,9 +134,9 @@ public structure DerivedExtensionScalarsTensorIso (f : R →+* A)
     (Functor.uncurry.obj T_R.tensor ⋙ D.functor)
   /-- On K-flat representatives the component is induced by standard tensor base change. -/
   comparison (K L : CochainComplex (ModuleCat.{max uR uA v} R) ℤ)
-      (hK : K.KFlat) (hL : L.KFlat) :
-    ∃ (hFK : ((extensionOfScalarsCochain f).obj K).KFlat)
-      (hFL : ((extensionOfScalarsCochain f).obj L).KFlat)
+      (hK : (KFlat K)) (hL : (KFlat L)) :
+    ∃ (hFK : (KFlat ((extensionOfScalarsCochain f).obj K)))
+      (hFL : (KFlat ((extensionOfScalarsCochain f).obj L)))
       (e : tensorComplex.{uA, max uR v} ((extensionOfScalarsCochain f).obj K)
           ((extensionOfScalarsCochain f).obj L) ≅
         (extensionOfScalarsCochain f).obj
@@ -424,8 +426,8 @@ open CategoryTheory.MonoidalCategory in
 product of complexes. -/
 lemma isKFlat_tensor
     (K L : CochainComplex (ModuleCat.{max uR v} R) ℤ)
-    (hK : K.KFlat) (hL : L.KFlat) :
-    (tensorComplex.{uR, v} K L).KFlat := by
+    (hK : (KFlat K)) (hL : (KFlat L)) :
+    (KFlat (tensorComplex.{uR, v} K L)) := by
   let : MonoidalCategoryStruct (ModuleCat.{max uR v} R) :=
     ModuleCat.liftedModuleMonoidalStruct.{uR, v}
   let : MonoidalCategory (ModuleCat.{max uR v} R) :=
@@ -988,3 +990,4 @@ end Consequences
 end CochainComplex.DerivedTensor
 
 end
+end Stacks

@@ -190,9 +190,9 @@ theorem exists_homogeneous_mk_eq (R : Type u) [CommRing R] (n d : ℕ)
 /-- A global section of `𝒪(d)` on `ℙⁿ_R`, restricted to the standard open
 `D₊(∏_{i ∈ s} Tᵢ)`. -/
 def chartRestrict (R : Type u) [CommRing R] (n : ℕ) (d : ℤ) (s : Finset (Fin (n + 1)))
-    (σ : (twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.obj (op ⊤)) :
+    (σ : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.obj (op ⊤)) :
     chartSheafSections R n d s :=
-  (twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.map
+  (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.map
     (homOfLE (le_top : ProjectiveSpectrum.basicOpen
       (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) (chartDenom R n s) ≤ ⊤)).op σ
 
@@ -200,8 +200,8 @@ def chartRestrict (R : Type u) [CommRing R] (n : ℕ) (d : ℤ) (s : Finset (Fin
 section to the chart `s` and then to a smaller chart `t` restricts it to `t`. -/
 theorem chartRestrict_restrict (R : Type u) [CommRing R] (n : ℕ) (d : ℤ)
     (s t : Finset (Fin (n + 1))) (hst : s ⊆ t)
-    (σ : (twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.obj (op ⊤)) :
-    ((twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.map
+    (σ : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.obj (op ⊤)) :
+    ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.map
           (homOfLE (basicOpen_chartDenom_le R n s t hst)).op).hom (chartRestrict R n d s σ)
       = chartRestrict R n d t σ := rfl
 
@@ -211,7 +211,7 @@ charts are submodules of one free module on the Laurent exponent vectors, and re
 of a section that is defined on all of `ℙⁿ_R`. -/
 theorem coe_chartSectionsAddEquivTwistChart_mono (R : Type u) [CommRing R] (n : ℕ) (d : ℤ)
     (s t : Finset (Fin (n + 1))) (hs : s.Nonempty) (hst : s ⊆ t)
-    (σ : (twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.obj (op ⊤)) :
+    (σ : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.obj (op ⊤)) :
     ((chartSectionsAddEquivTwistChart R n d t (hs.mono hst) (chartRestrict R n d t σ) :
         (Fin (n + 1) → ℤ) →₀ R))
       = ((chartSectionsAddEquivTwistChart R n d s hs (chartRestrict R n d s σ) :
@@ -241,8 +241,8 @@ ring. -/
 theorem coe_mem_twistGrading_zero (R : Type u) [CommRing R] (n d : ℕ)
     (a : MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R d) :
     (a : MvPolynomial (Fin (n + 1)) R) ∈
-      twistGrading (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) (d : ℤ) 0 := by
-  simp [twistGrading, integerGrading]
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) (d : ℤ) 0 := by
+  simp [AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading, AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading]
 
 /-- **The section attached to a form, read on a chart, is the fraction `a / 1`.** Restricting the
 global section of `𝒪(d)` attached to a degree-`d` form `a` to `D₊(∏_{i ∈ s} Tᵢ)` and reading it as
@@ -252,41 +252,41 @@ theorem coe_chartSectionsAddEquiv_chartRestrict_degreeSection (R : Type u) [Comm
     (a : MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R d) :
     ((chartSectionsAddEquiv R n (d : ℤ) s hs
         (chartRestrict R n (d : ℤ) s
-          (degreeSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d a)) :
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d a)) :
         LocalizedModule.Away (chartDenom R n s) (MvPolynomial (Fin (n + 1)) R)))
       = LocalizedModule.mk (a : MvPolynomial (Fin (n + 1)) R) 1 := by
   have hz : (a : MvPolynomial (Fin (n + 1)) R) ∈
-      twistGrading (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) (d : ℤ)
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) (d : ℤ)
         (0 • (s.card : ℤ)) := by
     simpa only [zero_smul] using coe_mem_twistGrading_zero R n d a
-  have hbase : associatedModuleSheafStandardOpenEquiv
+  have hbase : AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv
         (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)
-        (twistGrading (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) (d : ℤ))
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) (d : ℤ))
         (chartDenom_mem_homogeneousSubmodule (R := R) n s) (Finset.card_pos.2 hs)
         (chartRestrict R n (d : ℤ) s
-          (degreeSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d a))
-      = degreeZeroFraction (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)
-          (twistGrading (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) (d : ℤ))
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d a))
+      = AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroFraction (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) (d : ℤ))
           (chartDenom_mem_homogeneousSubmodule (R := R) n s) 0
           (a : MvPolynomial (Fin (n + 1)) R) hz :=
     Stacks.AlgebraicGeometry.ProjStalkGlobalSections.degreeZeroToGlobalSections_basicOpen
       (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)
-      (twistGrading (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) (d : ℤ))
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) (d : ℤ))
       (chartDenom_mem_homogeneousSubmodule (R := R) n s) (Finset.card_pos.2 hs)
       ⟨(a : MvPolynomial (Fin (n + 1)) R), coe_mem_twistGrading_zero R n d a⟩
   calc ((chartSectionsAddEquiv R n (d : ℤ) s hs
         (chartRestrict R n (d : ℤ) s
-          (degreeSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d a)) :
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d a)) :
         LocalizedModule.Away (chartDenom R n s) (MvPolynomial (Fin (n + 1)) R)))
-      = ((associatedModuleSheafStandardOpenEquiv
+      = ((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv
           (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)
-          (twistGrading (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) (d : ℤ))
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) (d : ℤ))
           (chartDenom_mem_homogeneousSubmodule (R := R) n s) (Finset.card_pos.2 hs)
           (chartRestrict R n (d : ℤ) s
-            (degreeSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d a)) :
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d a)) :
           LocalizedModule.Away (chartDenom R n s) (MvPolynomial (Fin (n + 1)) R))) := rfl
-    _ = ((degreeZeroFraction (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)
-          (twistGrading (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) (d : ℤ))
+    _ = ((AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroFraction (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) (d : ℤ))
           (chartDenom_mem_homogeneousSubmodule (R := R) n s) 0
           (a : MvPolynomial (Fin (n + 1)) R) hz :
           LocalizedModule.Away (chartDenom R n s) (MvPolynomial (Fin (n + 1)) R))) := by
@@ -319,10 +319,10 @@ theorem exists_mem_basicOpen_X (R : Type u) [CommRing R] (n : ℕ)
 arbitrary commutative ring. The restrictions of the section to the charts `D₊(Tᵢ)` have one
 common monomial expansion, which has no negative exponent and so is a degree-`d` form. -/
 theorem exists_degreeSection_eq_of_commRing (R : Type u) [CommRing R] (n d : ℕ)
-    (σ : (twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) (d : ℤ)).val.obj
+    (σ : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) (d : ℤ)).val.obj
       (op ⊤)) :
     ∃ a : MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R d,
-      degreeSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d a = σ := by
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d a = σ := by
   classical
   have hs : ∀ i : Fin (n + 1), ({i} : Finset (Fin (n + 1))).Nonempty :=
     fun i => ⟨i, Finset.mem_singleton_self i⟩
@@ -354,7 +354,7 @@ theorem exists_degreeSection_eq_of_commRing (R : Type u) [CommRing R] (n d : ℕ
   refine ⟨a, ?_⟩
   have hrest : ∀ i : Fin (n + 1),
       chartRestrict R n (d : ℤ) {i}
-          (degreeSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d a)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d a)
         = chartRestrict R n (d : ℤ) {i} σ := by
     intro i
     have hv : chartSectionsAddEquivTwistChart R n (d : ℤ) {i} (hs i)

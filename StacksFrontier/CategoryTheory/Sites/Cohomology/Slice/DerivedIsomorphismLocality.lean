@@ -116,7 +116,7 @@ theorem isIso_of_coversTop_mapDerivedCategory {ι : Type*} {V : ι → C} (hV : 
   rw [DerivedCategory.isIso_iff]
   intro n
   refine Stacks.AlgebraicGeometry.QcohRestrictEquiv.isIso_of_isIso_over hV _ fun i => ?_
-  exact ((SheafOfModules.overFunctor.{w} R (V i)).isIso_mapDerivedCategory_map_iff f).1
+  exact ((CategoryTheory.Functor.isIso_mapDerivedCategory_map_iff (SheafOfModules.overFunctor.{w} R (V i)) f)).1
     (hf i) n
 
 /-- **Invertibility in the derived category of sheaves of modules, as a local criterion.** A

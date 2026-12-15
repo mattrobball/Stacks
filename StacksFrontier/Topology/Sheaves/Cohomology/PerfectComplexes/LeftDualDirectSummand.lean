@@ -70,7 +70,7 @@ pairing hypothesis of Stacks 0FPD supplied there by
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CategoryTheory.Pretriangulated TopologicalSpace StrictlyPerfect
+open CategoryTheory.Pretriangulated TopologicalSpace _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.MonoidalDerived
 
 universe u d d'
@@ -102,7 +102,7 @@ theorem isPerfect_of_coevaluationFactors (X : RingedSpace.{u, u})
   let : HasDerivedCategory.{d} (OXMod.{u, u} X) := inst
   let := derivedCategoryMonoidalCategory X
   intro _ f coev hcoev
-  obtain ⟨i, r, h⟩ := ExactPairing.retractOfCoevaluationFactors f coev hcoev
+  obtain ⟨i, r, h⟩ := CategoryTheory.ExactPairing.retractOfCoevaluationFactors f coev hcoev
   exact Stacks.Cohomology.PerfectDirectSummands.isPerfect_of_retract (X := X) i r h hK
 
 end Stacks.Cohomology.LeftDualPerfect

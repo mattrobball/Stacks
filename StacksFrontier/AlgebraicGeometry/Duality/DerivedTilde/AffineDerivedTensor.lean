@@ -118,19 +118,21 @@ appears in the instance argument of `tildeDS`.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CategoryTheory.Functor Stacks.SheafOfModules.Tensor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory.Functor Stacks.SheafOfModules.Tensor
 
 universe u
 
 attribute [local instance] Stacks.AffineTilde.preservesFiniteColimits_tildeFunctor
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The degreewise comparison, read in one category -/
 
@@ -138,10 +140,10 @@ namespace AlgebraicGeometry
 the spelling of the category of `𝒪_{Spec R}`-modules in which the tensor product of sheaves of
 modules is defined. -/
 private abbrev tildeF (R : CommRingCat.{u}) : ModuleCat.{u} R ⥤ SpecModules R :=
-  tilde.functor R
+  AlgebraicGeometry.tilde.functor R
 
 private instance tildeF_additive (R : CommRingCat.{u}) : (tildeF R).Additive :=
-  inferInstanceAs (tilde.functor R).Additive
+  inferInstanceAs (AlgebraicGeometry.tilde.functor R).Additive
 
 private instance tildeF_preservesCoproducts (R : CommRingCat.{u}) (n : ℤ) :
     PreservesColimitsOfShape
@@ -149,7 +151,7 @@ private instance tildeF_preservesCoproducts (R : CommRingCat.{u}) (n : ℤ) :
         (ComplexShape.up ℤ) ⁻¹' {n})) (tildeF R) :=
   inferInstanceAs (PreservesColimitsOfShape
       (Discrete ↥(ComplexShape.π (ComplexShape.up ℤ) (ComplexShape.up ℤ)
-        (ComplexShape.up ℤ) ⁻¹' {n})) (tilde.functor R))
+        (ComplexShape.up ℤ) ⁻¹' {n})) (AlgebraicGeometry.tilde.functor R))
 
 /-- The complex of `𝒪_{Spec R}`-modules associated degreewise to a complex of `R`-modules. -/
 private abbrev tildeC (R : CommRingCat.{u}) :
@@ -168,16 +170,16 @@ private lemma tildeTensorSheafMap_eq (R : CommRingCat.{u}) {M M' N N' : ModuleCa
         ((sheafTensor.{u, u, u, u, u} (specCommRingSheaf R)).obj ((tildeF R).obj M')).map
           ((tildeF R).map g) := by
   have key : ((PresheafOfModules.tensorBifunctor.{u, u, u, u, u} (specCommRingSheaf R).obj).map
-          (tilde.map f).val).app (tilde N).val ≫
+          (AlgebraicGeometry.tilde.map f).val).app (AlgebraicGeometry.tilde N).val ≫
         ((PresheafOfModules.tensorBifunctor.{u, u, u, u, u}
-          (specCommRingSheaf R).obj).obj (tilde M').val).map
-          (tilde.map g).val =
-      PresheafOfModulesOfCommRing.Monoidal.tensorHom (R := (Spec R).presheaf)
-        (tilde.map f).val (tilde.map g).val :=
+          (specCommRingSheaf R).obj).obj (AlgebraicGeometry.tilde M').val).map
+          (AlgebraicGeometry.tilde.map g).val =
+      PresheafOfModulesOfCommRing.Monoidal.tensorHom (R := (AlgebraicGeometry.Spec R).presheaf)
+        (AlgebraicGeometry.tilde.map f).val (AlgebraicGeometry.tilde.map g).val :=
     (MonoidalCategory.tensorHom_def
-      (C := PresheafOfModules.{u} ((Spec R).presheaf ⋙ forget₂ CommRingCat.{u} RingCat.{u}))
-      (tilde.map f).val (tilde.map g).val).symm
-  exact (congrArg (sheafification (specCommRingSheaf R)).map key.symm).trans
+      (C := PresheafOfModules.{u} ((AlgebraicGeometry.Spec R).presheaf ⋙ forget₂ CommRingCat.{u} RingCat.{u}))
+      (AlgebraicGeometry.tilde.map f).val (AlgebraicGeometry.tilde.map g).val).symm
+  exact (congrArg (SheafOfModules.Tensor.sheafification (specCommRingSheaf R)).map key.symm).trans
     (Functor.map_comp _ _ _)
 
 /-- The affine tensor comparison of [Stacks, Tag 01I8], read as an isomorphism between the two
@@ -229,7 +231,7 @@ private abbrev affineTotalIso (R : CommRingCat.{u})
     (tildeC R).obj (M ⊗ K) ≅
       ((tensorComplex.{u, u, u} (specCommRingSheaf R)).obj ((tildeC R).obj M)).obj
         ((tildeC R).obj K) :=
-  Functor.mapBifunctorTotalIso (curriedTensor (ModuleCat.{u} R))
+  CategoryTheory.Functor.mapBifunctorTotalIso (curriedTensor (ModuleCat.{u} R))
     (sheafTensor.{u, u, u, u, u} (specCommRingSheaf R)) (tildeF R) (tildeF R) (tildeF R)
     (tildeTensorIsoF R) (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ)
     (tildeTensorIsoF_naturality_left R) (tildeTensorIsoF_naturality_right R) M K
@@ -250,14 +252,14 @@ public def affineTensorComplexIso (R : CommRingCat.{u})
         ((tensorComplex.{u, u, u} (specCommRingSheaf R)).obj (tildeComplexMod (A := R) M)).obj
           (tildeComplexMod (A := R) K) //
       ∀ (i j n : ℤ) (h : i + j = n),
-        (tilde.functor R).map (HomologicalComplex.ιMapBifunctor M K
+        (AlgebraicGeometry.tilde.functor R).map (HomologicalComplex.ιMapBifunctor M K
             (curriedTensor (ModuleCat.{u} R)) (ComplexShape.up ℤ) i j n h) ≫ e.hom.f n =
           (tildeTensorIso R (M.X i) (K.X j)).hom ≫
             HomologicalComplex.ιMapBifunctor (tildeComplexMod (A := R) M)
               (tildeComplexMod (A := R) K)
               (sheafTensor.{u, u, u, u, u} (specCommRingSheaf R)) (ComplexShape.up ℤ) i j n h } :=
   ⟨affineTotalIso R M K, fun i j n h =>
-    Functor.ι_mapBifunctorTotalIso_hom (curriedTensor (ModuleCat.{u} R))
+    CategoryTheory.Functor.ι_mapBifunctorTotalIso_hom (curriedTensor (ModuleCat.{u} R))
       (sheafTensor.{u, u, u, u, u} (specCommRingSheaf R)) (tildeF R) (tildeF R) (tildeF R)
       (tildeTensorIsoF R) (ComplexShape.up ℤ) (ComplexShape.up ℤ)
       (tildeTensorIsoF_naturality_left R) (tildeTensorIsoF_naturality_right R) M K i j n h⟩
@@ -281,7 +283,7 @@ open scoped StandardDerivedModuleCat
 and the sheaf side at the locally small one. -/
 public abbrev tildeDS (R : CommRingCat.{u}) :
     CochainComplex.DerivedTensor.DObj (R : Type u) ⥤ DerivedCategory (SpecModules R) :=
-  (tilde.functor R).mapDerivedCategory.{u + 1, u}
+  (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.{u + 1, u}
 
 /-- A K-flat complex representing an object of `D(R)`, together with the isomorphism.
 Both `CategoryTheory.Functor.objPreimage` and `CochainComplex.KFlat.chosenResolution` are definite
@@ -306,22 +308,22 @@ the totalised ordinary comparison `affineTensorComplexIso`. -/
 private def affineDerivedTensorIsoOfKFlat (R : CommRingCat.{u})
     (P P' : CochainComplex (ModuleCat.{u} R) ℤ)
     (hP : CochainComplex.KFlat.{u, u} P) (hP' : CochainComplex.KFlat.{u, u} P') :
-    (((Stacks.Cohomology.TorAmplitude.derTensor.{u, u} (Spec R).toRingedSpace).tensor.obj
+    (((Stacks.Cohomology.TorAmplitude.derTensor.{u, u} (AlgebraicGeometry.Spec R).toRingedSpace).tensor.obj
           ((tildeDS R).obj ((DerivedCategory.Q.{u + 1}).obj P))).obj
         ((tildeDS R).obj ((DerivedCategory.Q.{u + 1}).obj P'))) ≅
       (tildeDS R).obj
         (((CochainComplex.DerivedTensor.canonicalDerivedTensorProduct
           (R : Type u)).tensor.obj ((DerivedCategory.Q.{u + 1}).obj P)).obj
             ((DerivedCategory.Q.{u + 1}).obj P') ) :=
-  ((Stacks.Cohomology.TorAmplitude.derTensor.{u, u} (Spec R).toRingedSpace).tensor.mapIso
-      ((tilde.functor R).mapDerivedCategoryFactors.{u + 1, u}.app P)).app _ ≪≫
-    ((Stacks.Cohomology.TorAmplitude.derTensor.{u, u} (Spec R).toRingedSpace).tensor.obj
+  ((Stacks.Cohomology.TorAmplitude.derTensor.{u, u} (AlgebraicGeometry.Spec R).toRingedSpace).tensor.mapIso
+      ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.{u + 1, u}.app P)).app _ ≪≫
+    ((Stacks.Cohomology.TorAmplitude.derTensor.{u, u} (AlgebraicGeometry.Spec R).toRingedSpace).tensor.obj
         ((DerivedCategory.Q.{u}).obj (tildeComplexMod (A := R) P))).mapIso
-      ((tilde.functor R).mapDerivedCategoryFactors.{u + 1, u}.app P') ≪≫
-    (Stacks.Cohomology.TorAmplitude.derTensor.{u, u} (Spec R).toRingedSpace).comparison _ _
+      ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.{u + 1, u}.app P') ≪≫
+    (Stacks.Cohomology.TorAmplitude.derTensor.{u, u} (AlgebraicGeometry.Spec R).toRingedSpace).comparison _ _
       (kFlat_tilde P hP) (kFlat_tilde P' hP') ≪≫
     (DerivedCategory.Q.{u}).mapIso (affineTensorComplexIso R P P').val.symm ≪≫
-    ((tilde.functor R).mapDerivedCategoryFactors.{u + 1, u}.app (P ⊗ P')).symm ≪≫
+    ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.{u + 1, u}.app (P ⊗ P')).symm ≪≫
     (tildeDS R).mapIso
       ((CochainComplex.DerivedTensor.canonicalDerivedTensorProduct
         (R : Type u)).comparison P P' hP hP').symm
@@ -339,16 +341,16 @@ the definite choices of `kFlatRep`. -/
 @[stacks 08DX "part (2): the affine comparison", no_expose]
 public def affineDerivedTensorIso (R : CommRingCat.{u})
     (M K : CochainComplex.DerivedTensor.DObj (R : Type u)) :
-    (((Stacks.Cohomology.TorAmplitude.derTensor.{u, u} (Spec R).toRingedSpace).tensor.obj
+    (((Stacks.Cohomology.TorAmplitude.derTensor.{u, u} (AlgebraicGeometry.Spec R).toRingedSpace).tensor.obj
           ((tildeDS R).obj M)).obj ((tildeDS R).obj K)) ≅
       (tildeDS R).obj
         (((CochainComplex.DerivedTensor.canonicalDerivedTensorProduct
           (R : Type u)).tensor.obj M).obj K) :=
   let rP := kFlatRep R M
   let rK := kFlatRep R K
-  ((Stacks.Cohomology.TorAmplitude.derTensor.{u, u} (Spec R).toRingedSpace).tensor.mapIso
+  ((Stacks.Cohomology.TorAmplitude.derTensor.{u, u} (AlgebraicGeometry.Spec R).toRingedSpace).tensor.mapIso
       ((tildeDS R).mapIso rP.2.2.symm)).app _ ≪≫
-    ((Stacks.Cohomology.TorAmplitude.derTensor.{u, u} (Spec R).toRingedSpace).tensor.obj
+    ((Stacks.Cohomology.TorAmplitude.derTensor.{u, u} (AlgebraicGeometry.Spec R).toRingedSpace).tensor.obj
         ((tildeDS R).obj ((DerivedCategory.Q.{u + 1}).obj rP.1))).mapIso
       ((tildeDS R).mapIso rK.2.2.symm) ≪≫
     affineDerivedTensorIsoOfKFlat R rP.1 rK.1 rP.2.1 rK.2.1 ≪≫
@@ -362,3 +364,4 @@ public def affineDerivedTensorIso (R : CommRingCat.{u})
 end AlgebraicGeometry
 
 end
+end Stacks

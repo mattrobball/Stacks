@@ -55,16 +55,18 @@ the factor `Fₙ`.
 * [Stacks Project, Tag 0CX4](https://stacks.math.columbia.edu/tag/0CX4)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.FlatSheafExistenceSituation.hasProduct_derivedSystem
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace FlatSheafExistenceSituation
 
@@ -123,7 +125,7 @@ structure IsExistenceNeighbourhood (K : spaceDerivedCategory D.B D.S D.containsL
     ((modulePullback D.B D.S D.containsLimitBase
       (openSubspaceHom D.B D.S D.containsLimitBase W hW)).obj
         ((spaceDerivedHomology D.B D.S D.containsLimitBase D.X.left 0).obj K))
-      |>.IsFinitePresentationOnSite
+      |>(SheafOfModules.IsFinitePresentationOnSite (F := ·))
   /-- Part (3): `Fₙ = H⁰(K)|_W ⊗_{𝒪_X} 𝒪_{Xₙ}` on `Wₙ`, through the map induced by `πₙ`. -/
   isIso_stageComparison (n : ℕ) :
     IsIso ((modulePullback D.B D.S D.containsLimitBase
@@ -148,3 +150,4 @@ end FlatSheafExistenceSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

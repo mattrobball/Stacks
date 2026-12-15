@@ -145,22 +145,22 @@ private theorem isZero_homology_of_hasTorAmplitudeCanonical {R : Type u} [CommRi
 containing a conservative one is conservative. This is the shape in which the stalkwise criteria
 of Stacks 05VC and of the module-valued form of Stacks 05V3 take the family. -/
 private theorem isConservativeFamilyOfPoints_id {C : Type u} [Category.{v} C]
-    (J : GrothendieckTopology C) (hJ : J.HasConservativeFamily.{w}) :
+    (J : GrothendieckTopology C) (hJ : (CategoryTheory.GrothendieckTopology.HasConservativeFamily.{w} J)) :
     (ObjectProperty.ofObj (id : J.Point.{w} → J.Point.{w})).IsConservativeFamilyOfPoints := by
   obtain ⟨S, hS⟩ := hJ
-  refine (GrothendieckTopology.isConservativeFamilyOfPoints_ofObj_iff _).2 fun φ hφ => ?_
+  refine (CategoryTheory.GrothendieckTopology.isConservativeFamilyOfPoints_ofObj_iff _).2 fun φ hφ => ?_
   rw [hS.jointlyReflectIsomorphisms_type.isIso_iff]
   exact fun q => hφ q.obj
 
 /-! ### Stacks 0DJJ -/
 
-variable {Y : RingedSite.{u, v, w}} [LocallySmall.{w} Y.C]
+variable {Y : AlgebraicGeometry.RingedSite.{u, v, w}} [LocallySmall.{w} Y.C]
   [HasSheafify Y.J AddCommGrpCat.{w}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-  [hd : HasDerivedCategory.{d} (RingedSite.Modules.{u, v, w} Y)]
+  [hd : HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, v, w} Y)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} Y.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} Y.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, v, w} Y) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} Y) ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor Y.O)
       (ComplexShape.up ℤ)]
 
@@ -179,7 +179,7 @@ form of Stacks 0DJJ (1) at *the* derived tensor product of the site, the one of 
 `StacksFrontier.CategoryTheory.Sites.Cohomology.TorAmplitude.StalksCanonical`. -/
 @[sga "6 I 5.6.2" "special case"]
 theorem hasTorAmplitudeCanonical_derivedModuleFiber (T : DerivedTensorProduct.{u, v, w, d} Y)
-    (E : RingedSite.DerivedModules.{u, v, w, d} Y) (a b : ℤ)
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} Y) (a b : ℤ)
     (hamp : HasTorAmplitude T E a b) (Φ : Y.J.Point.{w}) :
     letI : HasDerivedCategory.{d}
         (SheafOfModules.{w} (Stacks.commRingSheafToRingSheaf.{v, u, w} Y.O)) := hd
@@ -219,13 +219,13 @@ theorem hasTorAmplitudeCanonical_derivedModuleFiber (T : DerivedTensorProduct.{u
 
 omit [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} Y.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} Y.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, v, w} Y) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} Y) ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor Y.O)
       (ComplexShape.up ℤ)] in
 /-- The derived stalk of `E` at a point `Φ` having Tor amplitude in `[a, b]`, the stalk of the
 cohomology of `E` vanishes outside `[a, b]`: the stalk functor is exact. -/
 private theorem isZero_sheafModuleFiber_homology_of_hasTorAmplitudeCanonical
-    (E : RingedSite.DerivedModules.{u, v, w, d} Y) (a b : ℤ) (Φ : Y.J.Point.{w})
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} Y) (a b : ℤ) (Φ : Y.J.Point.{w})
     (hE :
       letI : HasDerivedCategory.{d}
           (SheafOfModules.{w} (Stacks.commRingSheafToRingSheaf.{v, u, w} Y.O)) := hd
@@ -234,13 +234,13 @@ private theorem isZero_sheafModuleFiber_homology_of_hasTorAmplitudeCanonical
         ((Stacks.derivedModuleFiber Φ Y.O).obj E) a b)
     (i : ℤ) (hi : i ∉ Set.Icc a b) :
     IsZero ((Stacks.sheafModuleFiber Φ (Stacks.commRingSheafToRingSheaf.{v, u, w} Y.O)).obj
-      ((DerivedCategory.homologyFunctor (RingedSite.Modules.{u, v, w} Y) i).obj E)) := by
+      ((DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, w} Y) i).obj E)) := by
   let : HasDerivedCategory.{d}
       (SheafOfModules.{w} (Stacks.commRingSheafToRingSheaf.{v, u, w} Y.O)) := hd
   have hstalk : IsZero ((Stacks.sheafModuleFiberOfCommRing Φ Y.O).obj
-      ((DerivedCategory.homologyFunctor (RingedSite.Modules.{u, v, w} Y) i).obj E)) :=
+      ((DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, w} Y) i).obj E)) :=
     (isZero_homology_of_hasTorAmplitudeCanonical _ a b i hE hi).of_iso
-      (((Stacks.sheafModuleFiberOfCommRing Φ Y.O).mapDerivedCategoryHomologyIso i).app E).symm
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Stacks.sheafModuleFiberOfCommRing Φ Y.O) i)).app E).symm
   rw [ModuleCat.isZero_iff_subsingleton] at hstalk ⊢
   exact hstalk
 
@@ -248,7 +248,7 @@ private theorem isZero_sheafModuleFiber_homology_of_hasTorAmplitudeCanonical
 stalk at every member of one conservative family of points does. -/
 private theorem hasTorAmplitude_of_forall_derivedModuleFiber_core
     (T : DerivedTensorProduct.{u, v, w, d} Y)
-    (E : RingedSite.DerivedModules.{u, v, w, d} Y) (a b : ℤ)
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} Y) (a b : ℤ)
     {t : Type*} (p : t → Y.J.Point.{w})
     (hp : (ObjectProperty.ofObj p).IsConservativeFamilyOfPoints)
     (hE : ∀ k : t,
@@ -258,7 +258,7 @@ private theorem hasTorAmplitude_of_forall_derivedModuleFiber_core
         (((p k).presheafFiber (A := CommRingCat.{w})).obj Y.O.obj)
         ((Stacks.derivedModuleFiber (p k) Y.O).obj E) a b)
     (hhom : ∀ i : ℤ, i ∉ Set.Icc a b →
-      IsZero ((DerivedCategory.homologyFunctor (RingedSite.Modules.{u, v, w} Y) i).obj E)) :
+      IsZero ((DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, w} Y) i).obj E)) :
     HasTorAmplitude T E a b := by
   classical
   let : HasDerivedCategory.{d}
@@ -269,14 +269,14 @@ private theorem hasTorAmplitude_of_forall_derivedModuleFiber_core
     (fun i hi => hhom i (by simp only [Set.mem_Icc]; omega))
   by_cases hab : a ≤ b
   · obtain ⟨M, hMLE, ⟨eM⟩⟩ := DerivedCategory.exists_iso_Q_obj_of_isLE E b
-    let Pflat : ObjectProperty (RingedSite.Modules.{u, v, w} Y) := fun G =>
+    let Pflat : ObjectProperty (AlgebraicGeometry.RingedSite.Modules.{u, v, w} Y) := fun G =>
       AlgebraicGeometry.SheafOfModules.IsFlat.{v, u, w, w} (O := Y.O) G
     let _ : Pflat.ContainsZero :=
       ⟨⟨kernel (𝟙 (_root_.SheafOfModules.unit
         (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))), isZero_kernel_of_mono _,
           isFlat_kernel_id_unit⟩⟩
-    have hcover : ∀ G : RingedSite.Modules.{u, v, w} Y,
-        ∃ (G' : RingedSite.Modules.{u, v, w} Y) (_ : Pflat G') (f : G' ⟶ G), Epi f := by
+    have hcover : ∀ G : AlgebraicGeometry.RingedSite.Modules.{u, v, w} Y,
+        ∃ (G' : AlgebraicGeometry.RingedSite.Modules.{u, v, w} Y) (_ : Pflat G') (f : G' ⟶ G), Epi f := by
       intro G
       obtain ⟨G', f, hG', hf⟩ := Stacks.SheafOfModules.FlatCover.exists_epi_from_isFlat Y.O G
       exact ⟨G', hG', f, hf⟩
@@ -317,7 +317,7 @@ private theorem hasTorAmplitude_of_forall_derivedModuleFiber_core
             (hPflat n)) hgen
       exact Module.Flat.of_linearEquiv (PreservesCokernel.iso F (P.d (a - 1) a)).toLinearEquiv
     have eOpCoker : P.opcycles a ≅
-        (cokernel (P.d (a - 1) a) : RingedSite.Modules.{u, v, w} Y) :=
+        (cokernel (P.d (a - 1) a) : AlgebraicGeometry.RingedSite.Modules.{u, v, w} Y) :=
       IsColimit.coconePointUniqueUpToIso
         (P.opcyclesIsCokernel (a - 1) a (by simp)) (colimit.isColimit _)
     have hTruncFlat : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{v, u, w, w}
@@ -340,9 +340,9 @@ private theorem hasTorAmplitude_of_forall_derivedModuleFiber_core
   · have hEzero : IsZero E := DerivedCategory.TStructure.t.isZero E b a (by omega)
     intro G i _
     exact Functor.map_isZero (DerivedCategory.homologyFunctor
-      (RingedSite.Modules.{u, v, w} Y) i)
+      (AlgebraicGeometry.RingedSite.Modules.{u, v, w} Y) i)
       (Functor.map_isZero (T.tensor.flip.obj
-        ((DerivedCategory.singleFunctor (RingedSite.Modules.{u, v, w} Y) 0).obj G)) hEzero)
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, w} Y) 0).obj G)) hEzero)
 
 /-- **Stacks 0DJJ (2).** On a ringed site whose underlying site has a conservative family of
 points, an object `E` of `D(O)` has Tor amplitude in `[a, b]` as soon as its derived stalk at
@@ -361,8 +361,8 @@ As for part (1), Tor amplitude is measured against an arbitrary derived tensor p
 @[sga "6 I 5.6.2" "partial", sga "6 III 3.3" "(ii) ⇒ (i)"]
 theorem hasTorAmplitude_of_forall_derivedModuleFiber
     (T : DerivedTensorProduct.{u, v, w, d} Y)
-    (E : RingedSite.DerivedModules.{u, v, w, d} Y) (a b : ℤ)
-    (hY : Y.J.HasConservativeFamily.{w})
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} Y) (a b : ℤ)
+    (hY : (CategoryTheory.GrothendieckTopology.HasConservativeFamily.{w} Y.J))
     (hE : ∀ Φ : Y.J.Point.{w},
       letI : HasDerivedCategory.{d}
           (SheafOfModules.{w} (Stacks.commRingSheafToRingSheaf.{v, u, w} Y.O)) := hd
@@ -380,13 +380,13 @@ theorem hasTorAmplitude_of_forall_derivedModuleFiber
 
 omit [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} Y.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} Y.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, v, w} Y) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} Y) ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor Y.O)
       (ComplexShape.up ℤ)] in
 /-- The cohomology of `E` vanishes outside `[a, b]` as soon as the derived stalk of `E` at every
 member of one conservative family of points has Tor amplitude in `[a, b]`. -/
 private theorem isZero_homology_of_forall_hasTorAmplitudeCanonical_family
-    (E : RingedSite.DerivedModules.{u, v, w, d} Y) (a b : ℤ)
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} Y) (a b : ℤ)
     {t : Type*} (p : t → Y.J.Point.{w})
     (hp : (ObjectProperty.ofObj p).IsConservativeFamilyOfPoints)
     (hE : ∀ k : t,
@@ -396,7 +396,7 @@ private theorem isZero_homology_of_forall_hasTorAmplitudeCanonical_family
         (((p k).presheafFiber (A := CommRingCat.{w})).obj Y.O.obj)
         ((Stacks.derivedModuleFiber (p k) Y.O).obj E) a b)
     (i : ℤ) (hi : i ∉ Set.Icc a b) :
-    IsZero ((DerivedCategory.homologyFunctor (RingedSite.Modules.{u, v, w} Y) i).obj E) := by
+    IsZero ((DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, w} Y) i).obj E) := by
   refine Stacks.isZero_of_forall_isZero_sheafModuleFiber _ hp (fun Ψ => ?_)
   obtain ⟨k, hk⟩ := (ObjectProperty.ofObj_iff p Ψ.obj).1 Ψ.property
   exact isZero_sheafModuleFiber_homology_of_hasTorAmplitudeCanonical E a b Ψ.obj (hk ▸ hE k) i hi
@@ -416,7 +416,7 @@ truncation of that complex at `a` is the representative Stacks 08G1 asks for, it
 @[sga "4 XVII 4.2.8" "Clause (iii)", sga "6 I 5.6.2" "partial"]
 theorem hasTorAmplitude_of_forall_derivedModuleFiber_family
     (T : DerivedTensorProduct.{u, v, w, d} Y)
-    (E : RingedSite.DerivedModules.{u, v, w, d} Y) (a b : ℤ)
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} Y) (a b : ℤ)
     {t : Type*} (p : t → Y.J.Point.{w})
     (hp : (ObjectProperty.ofObj p).IsConservativeFamilyOfPoints)
     (hE : ∀ k : t,

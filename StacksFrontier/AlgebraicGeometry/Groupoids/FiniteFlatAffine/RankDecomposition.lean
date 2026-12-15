@@ -48,11 +48,12 @@ product, which is the shape in which the arrow scheme of the restricted groupoid
 * [Stacks Project, Tag 03BI](https://stacks.math.columbia.edu/tag/03BI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
-open TopologicalSpace
-open scoped Function nonZeroDivisors
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
+open _root_.TopologicalSpace
+open scoped _root_.Function nonZeroDivisors
 
 noncomputable section
 
@@ -391,7 +392,7 @@ theorem exists_disjoint_invariant_rank_decomposition {S : Scheme.{u}} (G : Group
     ∃ U : ℕ → G.objects.left.Opens,
       U 0 = ⊥ ∧
       (∀ r, IsClosed (U r : Set G.objects.left)) ∧
-      Pairwise (Disjoint on U) ∧
+      _root_.Pairwise (Disjoint on U) ∧
       (⨆ r, U r) = ⊤ ∧
       ∀ r, IsInvariantOpen G (U r) ∧
         let g : Over.mk ((U r).ι ≫ G.objects.hom) ⟶ G.objects := Over.homMk (U r).ι
@@ -449,3 +450,4 @@ end AlgebraicGeometry.GroupoidScheme
 end
 
 end
+end Stacks

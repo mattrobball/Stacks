@@ -65,7 +65,7 @@ splitting off of one basis vector be `Fin.cons` and `Fin.tail`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open PseudoCoherence
+open _root_.Stacks.PseudoCoherence
 
 universe u
 
@@ -133,7 +133,7 @@ finite, Stacks 0673 turns it into relative pseudo-coherence of `A'` over `R` as 
 Freeness of rank `r + 1` makes `A'` the biproduct of `A` and a free module of rank `r`, so
 Stacks 0676 passes relative pseudo-coherence to the summand `A`, which is pseudo-coherence of
 `R → A`. -/
-theorem _root_.Algebra.PseudoCoherent.of_linearEquiv_fin_succ
+theorem _root_.Stacks.Algebra.PseudoCoherent.of_linearEquiv_fin_succ
     {R A A' : Type u} [CommRing R] [CommRing A] [CommRing A']
     [Algebra R A] [Algebra A A'] [Algebra R A'] [IsScalarTower R A A']
     [h : Algebra.PseudoCoherent R A'] {r : ℕ} (b : A' ≃ₗ[A] (Fin (r + 1) → A)) :
@@ -178,7 +178,7 @@ pseudo-coherent, then so is `R → A`.
 A finite free nonzero module has a basis indexed by a nonempty finite type, hence by `Fin (r + 1)`
 for some `r`, which is the hypothesis of
 `Algebra.PseudoCoherent.of_linearEquiv_fin_succ`. -/
-theorem _root_.Algebra.PseudoCoherent.of_finite_free
+theorem _root_.Stacks.Algebra.PseudoCoherent.of_finite_free
     {R A : Type u} (A' : Type u) [CommRing R] [CommRing A] [CommRing A']
     [Algebra R A] [Algebra A A'] [Algebra R A'] [IsScalarTower R A A']
     [Module.Free A A'] [Module.Finite A A'] [Nontrivial A']
@@ -199,7 +199,7 @@ Faithful flatness is what rules out the zero rank: a faithfully flat module cann
 a nonzero ring, since a maximal ideal of the ring would then satisfy `m · M = M`. Over the zero
 ring there is nothing to rule out, because `A'` is then zero as well and is the biproduct of `A`
 and the free module of rank zero. -/
-theorem _root_.Algebra.PseudoCoherent.of_finite_free_faithfullyFlat
+theorem _root_.Stacks.Algebra.PseudoCoherent.of_finite_free_faithfullyFlat
     {R A : Type u} (A' : Type u) [CommRing R] [CommRing A] [CommRing A']
     [Algebra R A] [Algebra A A'] [Algebra R A'] [IsScalarTower R A A']
     [Module.Free A A'] [Module.Finite A A'] [Module.FaithfullyFlat A A']

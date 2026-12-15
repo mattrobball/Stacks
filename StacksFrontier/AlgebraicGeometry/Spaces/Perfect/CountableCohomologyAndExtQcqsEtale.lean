@@ -40,6 +40,7 @@ than as a file-wide instance.
 * [Stacks Project, Tag 0CRU](https://stacks.math.columbia.edu/tag/0CRU)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -49,16 +50,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CRU.** Let `X` be a quasi-compact quasi-separated algebraic space over `S`, let `K`
 be an object of `D_QCoh(𝒪_X)` such that the cohomology sheaves `H^q(K)` have countable sets of
@@ -95,7 +97,7 @@ theorem countable_cohomology_derivedTensor_and_ext_of_qcqs_etale
           ((derivedGlobalSectionsAb B S hS U.obj.left).obj
             ((etaleModulePullback.{u, u} B S hS U.obj.hom U.property).mapDerivedCategory.obj
               (((smallEtaleDerivedTensor B S hS X).obj K.obj).obj E)))) ∧
-        Countable (DerivedCategory.Ext
+        Countable (CategoryTheory.DerivedCategory.Ext
           ((etaleModulePullback.{u, u} B S hS U.obj.hom U.property).mapDerivedCategory.obj E)
           ((etaleModulePullback.{u, u} B S hS U.obj.hom U.property).mapDerivedCategory.obj
               K.obj) i) := by
@@ -108,3 +110,4 @@ theorem countable_cohomology_derivedTensor_and_ext_of_qcqs_etale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

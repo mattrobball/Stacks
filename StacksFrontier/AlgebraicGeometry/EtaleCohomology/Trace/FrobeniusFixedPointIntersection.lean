@@ -70,20 +70,20 @@ open Stacks.Frobenius in
 /-- **An affine scheme whose iterated absolute Frobenius is an isomorphism is reduced.** On
 global sections the `e`-fold absolute Frobenius is `a ↦ a ^ p ^ e`, and an injective `p ^ e`-th
 power map leaves no nilpotents. -/
-theorem isReduced_of_isIso_absoluteFrobeniusPow (X : Scheme.{u}) [IsAffine X] (p : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.isReduced_of_isIso_absoluteFrobeniusPow (X : Scheme.{u}) [IsAffine X] (p : ℕ)
     [Fact p.Prime] (hX : IsInCharacteristic X p) {e : ℕ} (he : e ≠ 0)
-    [IsIso (absoluteFrobeniusPow X p hX e)] : IsReduced X := by
-  have hleft : (absoluteFrobeniusPow X p hX e).appTop ≫
-      (inv (absoluteFrobeniusPow X p hX e)).appTop = 𝟙 _ := by
+    [IsIso (Stacks.AlgebraicGeometry.absoluteFrobeniusPow X p hX e)] : IsReduced X := by
+  have hleft : (Stacks.AlgebraicGeometry.absoluteFrobeniusPow X p hX e).appTop ≫
+      (inv (Stacks.AlgebraicGeometry.absoluteFrobeniusPow X p hX e)).appTop = 𝟙 _ := by
     rw [← Scheme.Hom.comp_appTop, IsIso.inv_hom_id, Scheme.Hom.id_appTop]
-  have hinj : Function.Injective (absoluteFrobeniusPow X p hX e).appTop.hom :=
-    Function.LeftInverse.injective (g := (inv (absoluteFrobeniusPow X p hX e)).appTop.hom)
+  have hinj : Function.Injective (Stacks.AlgebraicGeometry.absoluteFrobeniusPow X p hX e).appTop.hom :=
+    Function.LeftInverse.injective (g := (inv (Stacks.AlgebraicGeometry.absoluteFrobeniusPow X p hX e)).appTop.hom)
       fun x => congrArg (fun φ => φ.hom x) hleft
   have hred : _root_.IsReduced Γ(X, ⊤) := by
     refine (isReduced_iff_pow_one_lt (p ^ e)
       (Nat.one_lt_pow he (Fact.out : p.Prime).one_lt)).2 fun x hx => hinj ?_
-    change (absoluteFrobeniusPow X p hX e).appTop x = (absoluteFrobeniusPow X p hX e).appTop 0
-    rw [absoluteFrobeniusPow_appTop_apply, absoluteFrobeniusPow_appTop_apply, hx, zero_pow]
+    change (Stacks.AlgebraicGeometry.absoluteFrobeniusPow X p hX e).appTop x = (Stacks.AlgebraicGeometry.absoluteFrobeniusPow X p hX e).appTop 0
+    rw [Stacks.AlgebraicGeometry.absoluteFrobeniusPow_appTop_apply, Stacks.AlgebraicGeometry.absoluteFrobeniusPow_appTop_apply, hx, zero_pow]
     exact (pow_pos (Fact.out : p.Prime).pos e).ne'
   exact isReduced_of_isAffine_isReduced X
 
@@ -116,8 +116,8 @@ theorem comp_geometricFrobenius_left_eq_specMap_comp (a : Spec (.of kbar) ⟶ Y.
       Spec.map (CommRingCat.ofHom
         (arithmeticFrobeniusAlgClosure kbar p q hcard).toAlgHom.toRingHom) ≫ a := by
   have hk : IsInCharacteristic (Spec (.of kbar)) p := isInCharacteristic_specAlgebraMap k kbar p
-  rw [geometricFrobenius_left_eq_absoluteFrobeniusPow, ← absoluteFrobeniusPow_naturality a p hk,
-    specMap_eq_absoluteFrobeniusPow _ p q hk
+  rw [geometricFrobenius_left_eq_absoluteFrobeniusPow, ← AlgebraicGeometry.absoluteFrobeniusPow_naturality a p hk,
+    AlgebraicGeometry.specMap_eq_absoluteFrobeniusPow _ p q hk
       (arithmeticFrobeniusAlgClosure_apply kbar p q hcard)]
 
 /-- **The `k̄`-points of `Y_k̄` fixed by `π̄ = π_Y × id` are the rational points of `Y`**, for any
@@ -155,7 +155,7 @@ def fixedSectionsGeometricFrobeniusEquivRationalPoints :
         ((hex _).choose_spec.2.trans (rationalPointBaseChangeLift_fst Y kbar x.val x.property))) }
 
 variable [LocallyOfFiniteType Y.hom] [QuasiCompact Y.hom]
-  [IsCurve kbar (pullback.snd Y.hom (specAlgebraMap k kbar))]
+  [AlgebraicGeometry.IsCurve kbar (pullback.snd Y.hom (specAlgebraMap k kbar))]
 
 /-- **`π̄` moves some point of the curve `Y_k̄`.** Were every point fixed, every `k̄`-point `a`
 would be fixed, since `a` and `a ≫ π̄` are `k̄`-points with the same closed point. The `k̄`-points
@@ -188,7 +188,7 @@ variable [Smooth (pullback.snd Y.hom (specAlgebraMap k kbar))]
 `σ̄ = id × Spec(σ)` for the arithmetic Frobenius `σ` of `k̄` (Tag 03SV). So `F^q` is an
 isomorphism of `D`, and `D` is affine (finite over `k̄`), hence reduced. -/
 theorem isReduced_fixedPointLocus_geometricFrobeniusBaseChange (hq : q ≠ 0) :
-    IsReduced (fixedPointLocus (pullback.snd Y.hom (specAlgebraMap k kbar))
+    AlgebraicGeometry.IsReduced (fixedPointLocus (pullback.snd Y.hom (specAlgebraMap k kbar))
       (geometricFrobeniusBaseChange Y kbar p q hcard)
       (geometricFrobeniusBaseChange_comp_snd Y kbar p q hcard)).subscheme := by
   set fC := pullback.snd Y.hom (specAlgebraMap k kbar)
@@ -200,18 +200,18 @@ theorem isReduced_fixedPointLocus_geometricFrobeniusBaseChange (hq : q ≠ 0) :
   have hσ : ∀ x : kbar, σ x = x ^ p ^ q := arithmeticFrobeniusAlgClosure_apply kbar p q hcard
   have hC : IsInCharacteristic (fieldBaseChange Y kbar) p :=
     isInCharacteristic_fieldBaseChange Y kbar p
-  have hD : IsInCharacteristic D.subscheme p := isInCharacteristic_of_hom D.subschemeι p hC
+  have hD : IsInCharacteristic D.subscheme p := AlgebraicGeometry.isInCharacteristic_of_hom D.subschemeι p hC
   have := isPullbackDefined_graph_diagonalDivisor fC π w
     (exists_geometricFrobeniusBaseChange_base_ne Y kbar p q hcard)
   have : Stacks.Divisors.IsEffectiveCartierDivisor D :=
     ‹Stacks.Divisors.IsPullbackDefined (graph fC π w) (diagonalDivisor fC)›
-  have : IsFinite (D.subschemeι ≫ fC) := isFinite_divisorSubscheme kbar fC
-    (IsCurve.topologicalKrullDim_eq_one (f := fC)).le D
+  have : IsFinite (D.subschemeι ≫ fC) := AlgebraicGeometry.isFinite_divisorSubscheme kbar fC
+    (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := fC)).le D
   have : IsAffine D.subscheme := isAffine_of_isAffineHom (D.subschemeι ≫ fC)
   -- `σ̄ ∘ π̄ = π̄ ∘ σ̄ = F^q`, so `σ̄⁻¹` commutes with `π̄`
-  have hGπ : G ≫ π = absoluteFrobeniusPow _ p hC q :=
+  have hGπ : G ≫ π = AlgebraicGeometry.absoluteFrobeniusPow _ p hC q :=
     galoisBaseChange_comp_geometricFrobeniusBaseChange Y kbar p q hcard σ hσ
-  have hπG : π ≫ G = absoluteFrobeniusPow _ p hC q :=
+  have hπG : π ≫ G = AlgebraicGeometry.absoluteFrobeniusPow _ p hC q :=
     geometricFrobeniusBaseChange_comp_galoisBaseChange Y kbar p q hcard σ hσ
   have hGinv : inv G ≫ π = π ≫ inv G := by
     rw [IsIso.inv_comp_eq, ← Category.assoc, hGπ, ← hπG, Category.assoc, IsIso.hom_inv_id,
@@ -221,16 +221,16 @@ theorem isReduced_fixedPointLocus_geometricFrobeniusBaseChange (hq : q ≠ 0) :
   let τ := fixedPointLocusLift fC π w (D.subschemeι ≫ inv G) (by
     rw [Category.assoc, hGinv, ← Category.assoc, hι])
   have hτ : τ ≫ D.subschemeι = D.subschemeι ≫ inv G := fixedPointLocusLift_subschemeι _ _ _ _ _
-  have hF : absoluteFrobeniusPow D.subscheme p hD q ≫ D.subschemeι =
-      D.subschemeι ≫ absoluteFrobeniusPow _ p hC q :=
-    absoluteFrobeniusPow_naturality D.subschemeι p hD hC q
-  have : IsIso (absoluteFrobeniusPow D.subscheme p hD q) := by
+  have hF : AlgebraicGeometry.absoluteFrobeniusPow D.subscheme p hD q ≫ D.subschemeι =
+      D.subschemeι ≫ AlgebraicGeometry.absoluteFrobeniusPow _ p hC q :=
+    AlgebraicGeometry.absoluteFrobeniusPow_naturality D.subschemeι p hD hC q
+  have : IsIso (AlgebraicGeometry.absoluteFrobeniusPow D.subscheme p hD q) := by
     refine ⟨τ, (cancel_mono D.subschemeι).1 ?_, (cancel_mono D.subschemeι).1 ?_⟩
     · rw [Category.assoc, hτ, ← Category.assoc, hF, Category.assoc, ← hπG, Category.assoc,
         IsIso.hom_inv_id, Category.comp_id, hι, Category.id_comp]
     · rw [Category.assoc, hF, ← Category.assoc, hτ, Category.assoc, ← hGπ, IsIso.inv_hom_id_assoc,
         hι, Category.id_comp]
-  exact isReduced_of_isIso_absoluteFrobeniusPow D.subscheme p hD hq
+  exact AlgebraicGeometry.isReduced_of_isIso_absoluteFrobeniusPow D.subscheme p hD hq
 
 /-- **`V(π̄) = #Y(k)`** ([Stacks, Tag 03UJ]): the intersection number of the diagonal of `Y_k̄`
 with the graph of `π̄ = π_Y × id`, as in Weil's formula [Stacks, Tag 03U1], is the number of

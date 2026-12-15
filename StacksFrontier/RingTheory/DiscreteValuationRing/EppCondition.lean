@@ -185,10 +185,10 @@ covering set is the definitions, which
 `ramificationIndex`, `IsWeaklyUnramified`, `residueDegree`). Transitivity is a consequence of
 those definitions rather than part of them, and tagging it here would make this file a second
 provider for a tag that already has one. -/
-theorem IsExtension.trans (A B C : Type*) [CommRing A] [CommRing B] [CommRing C] [IsDomain A]
+theorem _root_.Stacks.IsDiscreteValuationRing.IsExtension.trans (A B C : Type*) [CommRing A] [CommRing B] [CommRing C] [IsDomain A]
     [IsDomain B] [IsDomain C] [IsDiscreteValuationRing A] [IsDiscreteValuationRing B]
     [IsDiscreteValuationRing C] [Algebra A B] [Algebra B C] [Algebra A C] [IsScalarTower A B C]
-    [IsExtension A B] [IsExtension B C] : IsExtension A C where
+    [Stacks.IsDiscreteValuationRing.IsExtension A B] [Stacks.IsDiscreteValuationRing.IsExtension B C] : Stacks.IsDiscreteValuationRing.IsExtension A C where
   toFaithfulSMul := (faithfulSMul_iff_algebraMap_injective A C).mpr <| by
     rw [IsScalarTower.algebraMap_eq A B C]
     exact (FaithfulSMul.algebraMap_injective B C).comp (FaithfulSMul.algebraMap_injective A B)

@@ -65,9 +65,9 @@ local instance isMulCommutative_ringSheafOfSite_obj (X : Cᵒᵖ) :
 theorem baseRingTensorFunctor_map_smul_id (c : R) (M : ModuleCat.{max u r w} R) :
     (baseRingTensorFunctor.{u, v, r, w} φ).map (c • 𝟙 M) =
       globalSmul (ringSheafOfSite O) (φ c) ((baseRingTensorFunctor.{u, v, r, w} φ).obj M) :=
-  (baseRingTensorAdjunction.{u, v, r, w} φ).map_endOfId (a := smulEndId c)
+  (CategoryTheory.Adjunction.map_endOfId (baseRingTensorAdjunction.{u, v, r, w} φ) (a := smulEndId c)
     (b := Stacks.SheafOfModules.globalSectionToEnd (ringSheafOfSite O) ⟨(φ c).val, (φ c).property⟩)
-    (fun _ => ModuleCat.hom_ext (LinearMap.ext fun _ => Subtype.ext (funext fun _ => rfl))) M
+    (fun _ => ModuleCat.hom_ext (LinearMap.ext fun _ => Subtype.ext (funext fun _ => rfl))) M)
 
 end Stacks.Cohomology.SiteModules
 

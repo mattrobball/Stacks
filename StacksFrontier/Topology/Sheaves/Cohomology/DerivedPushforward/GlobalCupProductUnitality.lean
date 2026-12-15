@@ -97,7 +97,7 @@ of the identity of `RΓ(S, U ⊗^𝐋_{𝒪_S} 𝒪_S)` exhibits an explicit sec
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedSectionsLeray
 open Stacks.DerivedTensor.RingedSite
 open scoped CategoryTheory.Prod
@@ -114,7 +114,7 @@ variable (S : RingedSpace.{u, u})
 
 /-- The ringed space `S` read as a ringed site, the form in which the constraints of the derived
 tensor product of Tag 06YU on `D(𝒪_S)` are available. -/
-abbrev baseSite : RingedSite.{u, u, u} := AlgebraicGeometry.RingedSpace.ringedSite S
+abbrev baseSite : AlgebraicGeometry.RingedSite.{u, u, u} := AlgebraicGeometry.RingedSpace.ringedSite S
 
 /-- The structure sheaf `𝒪_S` in degree zero: the unit of `⊗^𝐋_{𝒪_S}`. -/
 abbrev unitSheaf : DerivedCategory (SheafOfModules.{u} (structureSheafRing S)) :=

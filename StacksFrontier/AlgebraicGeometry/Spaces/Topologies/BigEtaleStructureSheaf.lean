@@ -95,13 +95,15 @@ comparison needs.
 * [Stacks Project, Tag 04P2](https://stacks.math.columbia.edu/tag/04P2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 section
 
@@ -178,11 +180,12 @@ end CategoryTheory.Presheaf
 times out under Lean v4.35.0. -/
 local instance (priority := high)
     AlgebraicGeometry.Space.hasPullback_presheaf_bigEtaleStructureSheaf
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ H) (g : G ⟶ H) : HasPullback f g :=
   HasLimitsOfShape.has_limit _
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Base change of étale coverings of algebraic spaces -/
 
@@ -194,7 +197,7 @@ The attribute is withheld: Stacks 041F is a tag of Chapter 73, and its compositi
 already registered as
 `AlgebraicGeometry.Space.isEtaleCovering_comp`. -/
 theorem isEtaleCovering_fibreProduct
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {X X' : AlgebraicSpaces B S hS}
     (Xi : I → AlgebraicSpaces B S hS)
     (f : ∀ i, Xi i ⟶ X) (g : X' ⟶ X)
@@ -222,7 +225,7 @@ theorem isEtaleCovering_fibreProduct
 algebraic spaces over `S`. This is Stacks 04P2 at a representable target, and unlike the
 general case it needs no input from Stacks 0APL. -/
 theorem existsUnique_desc_of_etaleCovering_representable
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {X : I → AlgebraicSpaces B S hS} {Y : AlgebraicSpaces B S hS}
     (f : ∀ i, X i ⟶ Y)
     (hf : IsEtaleCovering B S hS (fun i => (X i).obj) (fun i => (f i).hom))
@@ -243,20 +246,20 @@ theorem existsUnique_desc_of_etaleCovering_representable
 /-- Global regular functions on a scheme over `S` are its morphisms over `S` to the affine
 line, for any one-element index type. -/
 @[sga "3 IV 3.3.3.2"]
-noncomputable def affineLinePoints (S : Scheme.{u}) (Y : Over S)
-    (n : Type u) [Unique n] : Γ(Y.left, ⊤) ≃ (Y ⟶ Over.mk ((AffineSpace n S) ↘ S)) := by
-  letI : (AffineSpace n S).Over S := OverClass.ofHom ((AffineSpace.over n S).hom)
+noncomputable def affineLinePoints (S : AlgebraicGeometry.Scheme.{u}) (Y : Over S)
+    (n : Type u) [Unique n] : Γ(Y.left, ⊤) ≃ (Y ⟶ Over.mk ((AlgebraicGeometry.AffineSpace n S) ↘ S)) := by
+  letI : (AlgebraicGeometry.AffineSpace n S).Over S := OverClass.ofHom ((AlgebraicGeometry.AffineSpace.over n S).hom)
   letI : Y.left.Over S := OverClass.fromOver Y
   let eVec : (n → Γ(Y.left, ⊤)) ≃ Γ(Y.left, ⊤) := Equiv.funUnique n _
   let e : Γ(Y.left, ⊤) ≃
-      { f : Y.left ⟶ AffineSpace n S // f.IsOver S } :=
-    eVec.symm.trans (AffineSpace.homOverEquiv S).symm
-  let toOver : { f : Y.left ⟶ AffineSpace n S // f.IsOver S } →
-      (Y ⟶ Over.mk ((AffineSpace n S) ↘ S)) := fun f =>
-    Over.homMk f.val ((Scheme.Hom.isOver_iff (S := S)).mp f.property)
-  let fromOver : (Y ⟶ Over.mk ((AffineSpace n S) ↘ S)) →
-      { f : Y.left ⟶ AffineSpace n S // f.IsOver S } := fun f =>
-    ⟨f.left, (Scheme.Hom.isOver_iff (S := S)).mpr f.w⟩
+      { f : Y.left ⟶ AlgebraicGeometry.AffineSpace n S // f.IsOver S } :=
+    eVec.symm.trans (AlgebraicGeometry.AffineSpace.homOverEquiv S).symm
+  let toOver : { f : Y.left ⟶ AlgebraicGeometry.AffineSpace n S // f.IsOver S } →
+      (Y ⟶ Over.mk ((AlgebraicGeometry.AffineSpace n S) ↘ S)) := fun f =>
+    Over.homMk f.val ((AlgebraicGeometry.Scheme.Hom.isOver_iff (S := S)).mp f.property)
+  let fromOver : (Y ⟶ Over.mk ((AlgebraicGeometry.AffineSpace n S) ↘ S)) →
+      { f : Y.left ⟶ AlgebraicGeometry.AffineSpace n S // f.IsOver S } := fun f =>
+    ⟨f.left, (AlgebraicGeometry.Scheme.Hom.isOver_iff (S := S)).mpr f.w⟩
   refine
     { toFun := toOver ∘ e
       invFun := e.symm ∘ fromOver
@@ -272,24 +275,24 @@ noncomputable def affineLinePoints (S : Scheme.{u}) (Y : Over S)
       _ = f := Over.homMk_eta f _
 
 /-- The description of regular functions as morphisms to the affine line is natural. -/
-theorem affineLinePoints_natural (S : Scheme.{u})
+theorem affineLinePoints_natural (S : AlgebraicGeometry.Scheme.{u})
     {Y Z : Over S} (n : Type u) [Unique n] (f : Y ⟶ Z) (s : Γ(Z.left, ⊤)) :
     f ≫ affineLinePoints S Z n s = affineLinePoints S Y n (f.left.appTop s) := by
   ext
-  change f.left ≫ AffineSpace.homOfVector (Z.left ↘ S) (uniqueElim s) =
-    AffineSpace.homOfVector (Y.left ↘ S) (uniqueElim (f.left.appTop s))
-  rw [AffineSpace.comp_homOfVector, show f.left ≫ (Z.left ↘ S) = Y.left ↘ S by simp]
+  change f.left ≫ AlgebraicGeometry.AffineSpace.homOfVector (Z.left ↘ S) (uniqueElim s) =
+    AlgebraicGeometry.AffineSpace.homOfVector (Y.left ↘ S) (uniqueElim (f.left.appTop s))
+  rw [AlgebraicGeometry.AffineSpace.comp_homOfVector, show f.left ≫ (Z.left ↘ S) = Y.left ↘ S by simp]
   congr 1
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The affine line over `S`, as an object of the big fppf site over `S`: it is of finite type
 over `S`, hence small enough to belong to the site. -/
 noncomputable def affineLineBigFppfOver : BigFppfOver B S hS := by
-  have hA : B.Contains (AffineSpace PUnit.{u + 1} S) :=
+  have hA : B.Contains (AlgebraicGeometry.AffineSpace PUnit.{u + 1} S) :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact
-      (AffineSpace PUnit.{u + 1} S ↘ S) hS
-  exact Over.mk (ObjectProperty.homMk (AffineSpace PUnit.{u + 1} S ↘ S) :
+      (AlgebraicGeometry.AffineSpace PUnit.{u + 1} S ↘ S) hS
+  exact Over.mk (ObjectProperty.homMk (AlgebraicGeometry.AffineSpace PUnit.{u + 1} S ↘ S) :
     B.obj hA ⟶ B.obj hS)
 
 /-- The affine line over `S`, as an algebraic space over `S`. -/
@@ -320,7 +323,7 @@ theorem affineLineChartPoints_natural
     {Y Z : BigFppfOver B S hS} (f : Y ⟶ Z)
     (s : Γ((BigFppfOver.toScheme B S hS).obj Z, ⊤)) :
     affineLineChartPoints B S hS Y
-      ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map f).op).hom s) =
+      ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map f).op).hom s) =
       f ≫ affineLineChartPoints B S hS Z s := by
   apply (Over.post B.inclusion).map_injective
   exact (map_affineLineChartPoints B S hS Y _).trans
@@ -333,7 +336,7 @@ theorem affineLineChartPoints_natural
 affine line. -/
 @[sga "3 IV 3.3.3.2" "special case", sga "3 V 6.1" "(i)"]
 noncomputable def gammaAffineLineIso :
-    (BigFppfOver.toScheme B S hS).op ⋙ Scheme.Γ ⋙ forget CommRingCat ≅
+    (BigFppfOver.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ ⋙ forget CommRingCat ≅
       yoneda.obj (affineLineBigFppfOver B S hS) :=
   NatIso.ofComponents (fun Y => (affineLineChartPoints B S hS Y.unop).toIso) (by
     intro Y Z f
@@ -346,8 +349,8 @@ noncomputable def gammaAffineLineIso :
 a morphism from `F` to the affine line. -/
 noncomputable def chartFunctionsHomEquiv (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
     chartFunctions B S hS F ≃ (F ⟶ (affineLineSpace B S hS).obj) :=
-  (Presheaf.costructuredArrowSectionsEquiv F
-    ((BigFppfOver.toScheme B S hS).op ⋙ Scheme.Γ ⋙ forget CommRingCat)).trans
+  (CategoryTheory.Presheaf.costructuredArrowSectionsEquiv F
+    ((BigFppfOver.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ ⋙ forget CommRingCat)).trans
       ((Iso.refl F).homCongr (gammaAffineLineIso B S hS))
 
 /-- The description of compatible families of regular functions as morphisms to the affine line
@@ -358,8 +361,8 @@ theorem chartFunctionsHomEquiv_natural
     chartFunctionsHomEquiv B S hS G (chartFunctionsMap B S hS f s) =
       f ≫ chartFunctionsHomEquiv B S hS F s :=
   (congrArg (· ≫ (gammaAffineLineIso B S hS).hom)
-    (Presheaf.costructuredArrowSectionsEquiv_natural
-      (G := (BigFppfOver.toScheme B S hS).op ⋙ Scheme.Γ ⋙ forget CommRingCat) f s)).trans
+    (CategoryTheory.Presheaf.costructuredArrowSectionsEquiv_natural
+      (G := (BigFppfOver.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ ⋙ forget CommRingCat) f s)).trans
     (Category.assoc _ _ _)
 
 /-- Global regular functions on an algebraic space over `S` are its morphisms to the affine
@@ -388,8 +391,9 @@ theorem globalFunctionsHomEquiv_natural
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S)
 
 /-! ### The big étale topology is subcanonical at representable objects -/
 
@@ -491,3 +495,4 @@ noncomputable def structureSheaf (X : T.Spaces) :
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

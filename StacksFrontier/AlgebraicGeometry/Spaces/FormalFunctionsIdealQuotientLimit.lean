@@ -27,11 +27,13 @@ own signature.
 * [Stacks Project, Tag 08AZ](https://stacks.math.columbia.edu/tag/08AZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 08B0.**  Let `A` be a Noetherian ring (`[IsNoetherianRing A]`), `I ⊆ A` an ideal
 such that `A` is `I`-adically complete (`[IsAdicComplete I A]`), `f : X ⟶ Spec A` a proper
@@ -80,11 +82,11 @@ is a finite `A`-module (Stacks 08AS), hence `I`-adically complete, and the theor
 functions (Stacks 08AZ) identifies its completion with the limit. -/
 @[stacks 08B0, ega "III 4.1.5" "partial", ega "III 4.1.7" "special case", sga "2 XII 5.8" "partial"]
 theorem cohomologyToIdealQuotientLimit_bijective_of_isAdicComplete {B : BigFppfSite.{u}}
-    {A : Type u} [CommRing A] [IsNoetherianRing A] {hA : B.Contains (Spec (.of A))}
-    {X : AlgebraicSpaces B (Spec (.of A)) hA} (f : X ⟶ schemeSpace (baseObject A B hA))
-    (hf : IsProper B (Spec (.of A)) hA f.hom) (F : Modules.{u, u} B (Spec (.of A)) hA X.obj
+    {A : Type u} [CommRing A] [IsNoetherianRing A] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
+    {X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA} (f : X ⟶ schemeSpace (baseObject A B hA))
+    (hf : IsProper B (AlgebraicGeometry.Spec (.of A)) hA f.hom) (F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj
         X.property)
-    [IsCoherent B (Spec (.of A)) hA X.obj X.property F] (I : Ideal A) [IsAdicComplete I A] (p : ℕ) :
+    [IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property F] (I : Ideal A) [IsAdicComplete I A] (p : ℕ) :
     Function.Bijective
       (C1573.cohomologyToIdealQuotientLimit (baseRingHom A B hA X.obj X.property) F I p) :=
   C1573.bijective_cohomologyToIdealQuotientLimit f hf F I p
@@ -92,3 +94,4 @@ theorem cohomologyToIdealQuotientLimit_bijective_of_isAdicComplete {B : BigFppfS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

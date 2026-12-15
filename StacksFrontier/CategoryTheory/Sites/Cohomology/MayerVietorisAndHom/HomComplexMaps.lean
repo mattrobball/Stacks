@@ -61,7 +61,7 @@ it.
 
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry AlgebraicGeometry.RingedSite Stacks.Homology
+open CategoryTheory Opposite _root_.Stacks.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.RingedSite Stacks.Homology
 
 universe u v r w
 

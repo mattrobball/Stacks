@@ -55,7 +55,8 @@ The consequence `f'_* j_U^{-1} = j_V^{-1} f_*` is `sheafPushforwardContinuous_ov
 
 @[expose] public section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 namespace CategoryTheory
 
@@ -94,6 +95,7 @@ section SmallSites
 variable {C : Type u} [SmallCategory C] {D : Type u} [SmallCategory D]
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable (J : GrothendieckTopology C) (K : GrothendieckTopology D)
 
@@ -108,7 +110,7 @@ morphism of sites `D/U → C/V`, where `U = u.obj V`. -/
   sga "4 VI 7.4.13.6" "special case"]
 theorem isMorphismOfSites_overPost [HasFiniteLimits C] [HasFiniteLimits D] (u : C ⥤ D)
     [u.IsContinuous J K] [PreservesFiniteLimits u] (V : C) :
-    (Over.post (X := V) u).IsMorphismOfSites (J.over V) (K.over (u.obj V)) :=
+    (IsMorphismOfSites (Over.post (X := V) u) (J.over V) (K.over (u.obj V))) :=
   have := isContinuous_overPost_of_flat J K u V
   isMorphismOfSites_of_representablyFlat _ _ _
 
@@ -118,7 +120,7 @@ theorem isMorphismOfSites_overPost [HasFiniteLimits C] [HasFiniteLimits D] (u : 
   functors `X ↦ X ⨯ U` of 03CE are morphisms of sites. Stated once, for an arbitrary site and
   object; the diagram of 03EF instantiates it at `(C, J, V)` and at `(D, K, u.obj V)`."]
 theorem isMorphismOfSites_star [HasBinaryProducts C] (X : C) :
-    (Over.star X).IsMorphismOfSites J (J.over X) :=
+    (IsMorphismOfSites (Over.star X) J (J.over X)) :=
   isMorphismOfSites_of_representablyFlat _ _ _
 
 end Functor
@@ -161,3 +163,4 @@ noncomputable def sheafPushforwardContinuousStarOverPostIso [HasBinaryProducts C
 end StarCompOverPostTopos
 
 end CategoryTheory
+end Stacks

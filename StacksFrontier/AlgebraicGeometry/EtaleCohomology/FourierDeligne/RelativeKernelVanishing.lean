@@ -42,8 +42,8 @@ attribute [local instance] Sheaf.monoidalCategory isMonoidal_W_etaleModules
   etaleModuleInverseImage_preservesFiniteLimits etaleModuleInverseImage_preservesFiniteColimits
 
 variable (k : Type u) [Field k] [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ)
-  (B : BigEtaleSite.{u})
-  (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
+  (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
 
 /-- **Over a separably closed field a sheaf is the constant sheaf on its global sections.** -/
 def etaleModuleConstantSheafGlobalSectionsIso (Ω : Type u) [Field Ω] [IsSepClosed Ω]
@@ -60,7 +60,7 @@ sheaf `G` of `Λ`-modules with finite geometric stalks: at the geometric points 
 `Rf_!(M ⊗ L_ψ) = 0` on `𝔸¹_k`, by proper base change (Tag 0F7L) twice. -/
 theorem isZero_derivedLowerShriek_inverseImage_tensor_affineLineArtinSchreierSheaf
     (hψ : ∑ a : k, ψ a = 0) (hq : IsUnit (Fintype.card k : Λ))
-    (j : CompactificationOf (Over.mk (affineLineStructureMap k))) {W P : Scheme.{u}}
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k))) {W P : Scheme.{u}}
     (πW : W ⟶ Spec (.of k)) {T : P ⟶ Spec (.of (Polynomial k))} {pr : P ⟶ W}
     (sq : IsPullback T pr (affineLineStructureMap k) πW) (G : EtaleModules.{u, 0} Λ W)
     (hG : ∀ (Ω : Type u) [Field Ω] [IsAlgClosed Ω] (w : Spec (.of Ω) ⟶ W),
@@ -75,16 +75,16 @@ theorem isZero_derivedLowerShriek_inverseImage_tensor_affineLineArtinSchreierShe
   let L := affineLineArtinSchreierSheaf k Λ ψ B p₀
   let K := (DerivedCategory.Plus.singleFunctor (EtaleModules.{u, 0} Λ P) 0).obj
     ((etaleModuleInverseImage.{u, 0} Λ pr).obj G ⊗ (etaleModuleInverseImage.{u, 0} Λ T).obj L)
-  have : LocallyOfFiniteType 𝔸f := locallyOfFiniteType_specPolynomial k
+  have : LocallyOfFiniteType 𝔸f := AlgebraicGeometry.locallyOfFiniteType_specPolynomial k
   have : LocallyOfFiniteType pr :=
     MorphismProperty.of_isPullback (P := @LocallyOfFiniteType) sq inferInstance
   have : IsSeparated pr := MorphismProperty.of_isPullback (P := @IsSeparated) sq inferInstance
   have : QuasiCompact pr := MorphismProperty.of_isPullback (P := @QuasiCompact) sq inferInstance
   refine isZero_of_forall_isZero_etaleModuleDerivedInverseImagePlus Λ
-    (fun w : W => (GeometricPoint.ofPoint W w).hom) (iUnion_range_geometricPoint_ofPoint W) _
+    (fun w : W => (AlgebraicGeometry.GeometricPoint.ofPoint W w).hom) (iUnion_range_geometricPoint_ofPoint W) _
     fun w => ?_
-  let Ω := (GeometricPoint.ofPoint W w).residueField
-  let g : Spec (.of Ω) ⟶ W := (GeometricPoint.ofPoint W w).hom
+  let Ω := (AlgebraicGeometry.GeometricPoint.ofPoint W w).residueField
+  let g : Spec (.of Ω) ⟶ W := (AlgebraicGeometry.GeometricPoint.ofPoint W w).hom
   let sq₁ : IsPullback (pullback.fst pr g) (pullback.snd pr g) pr g :=
     IsPullback.of_hasPullback pr g
   let sq₂ : IsPullback (pullback.fst pr g ≫ T) (pullback.snd pr g) 𝔸f (g ≫ πW) :=
@@ -96,7 +96,7 @@ theorem isZero_derivedLowerShriek_inverseImage_tensor_affineLineArtinSchreierShe
   let fst := pullback.fst pr g
   let snd := pullback.snd pr g
   let I := fun {X Y : Scheme.{u}} (a : X ⟶ Y) => etaleModuleInverseImage.{u, 0} Λ a
-  let eG : (I fst).obj ((I pr).obj G) ≅ etaleModuleConstantSheaf Λ M (pullback pr g) :=
+  let eG : (I fst).obj ((I pr).obj G) ≅ etaleModuleConstantSheaf Λ M (Limits.pullback pr g) :=
     ((etaleModuleInverseImageCompIso Λ fst pr).app G).symm ≪≫
       eqToIso (by rw [pullback.condition]) ≪≫ (etaleModuleInverseImageCompIso Λ snd g).app G ≪≫
       (I snd).mapIso (etaleModuleConstantSheafGlobalSectionsIso Λ Ω _).symm ≪≫

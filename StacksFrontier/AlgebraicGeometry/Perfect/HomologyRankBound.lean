@@ -48,9 +48,10 @@ what lets the `derivedPullback` spelling of `Hⁱ(E|_U)` be computed from the co
 * [Stacks Project, Tag 08CM](https://stacks.math.columbia.edu/tag/08CM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StrictlyPerfect TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StrictlyPerfect _root_.TopologicalSpace Opposite
 open Stacks.Cohomology.PerfectComplexes
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
@@ -59,6 +60,7 @@ universe u
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The cohomology of a derived pullback along the inclusion of an open subscheme.** The `i`-th
 cohomology module of `L(U.ι)^*E` is the restriction to `U` of the `i`-th cohomology module of
@@ -69,11 +71,11 @@ Derived restriction to `U` is both the derived pullback along `U.ι`
 induced on derived categories by Mathlib's restriction
 (`AlgebraicGeometry.RingedSpace.derivedRestrictModulesIsoRestrictFunctor`); restriction is exact,
 so it commutes with the cohomology modules. -/
-def homologyDerivedPullbackIsoRestrict (X : Scheme.{u}) (U : X.Opens) (i : ℤ)
+def homologyDerivedPullbackIsoRestrict (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens) (i : ℤ)
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :
     (DerivedCategory.homologyFunctor (OXMod.{u, u} U.toScheme.toRingedSpace) i).obj
         ((derivedPullback U.ι.toLRSHom.toShHom).obj E) ≅
-      (Scheme.Modules.restrictFunctor U.ι).obj
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj
         ((DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).obj E) :=
   (DerivedCategory.homologyFunctor (OXMod.{u, u} U.toScheme.toRingedSpace) i).mapIso
       ((Scheme.Modules.derivedRestrictModulesIsoDerivedPullback X U).app E).symm ≪≫
@@ -85,17 +87,17 @@ def homologyDerivedPullbackIsoRestrict (X : Scheme.{u}) (U : X.Opens) (i : ℤ)
 Near a point the module is the free module on `r` generators; if `r > 0` the structure sheaf is a
 retract of that free module, hence a zero object, and then the ring of global sections of a
 nonempty scheme would be trivial. -/
-theorem rank_eq_zero_of_isZero_of_isFiniteLocallyFreeOfRank {Y : Scheme.{u}} [Nonempty Y]
+theorem rank_eq_zero_of_isZero_of_isFiniteLocallyFreeOfRank {Y : AlgebraicGeometry.Scheme.{u}} [Nonempty Y]
     {M : Y.Modules} (hM : IsZero M) {r : ℕ}
     (h : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r) : r = 0 := by
   obtain ⟨y⟩ := ‹Nonempty Y›
   obtain ⟨V, hyV, ⟨e⟩⟩ := (Scheme.Modules.isFiniteLocallyFreeOfRank_iff M r).2 h y
   by_contra hr
-  let R := (V : Scheme.{u}).ringCatSheaf
+  let R := (V : AlgebraicGeometry.Scheme.{u}).ringCatSheaf
   let I := ULift.{u} (Fin r)
   let i₀ : I := ⟨⟨0, Nat.pos_of_ne_zero hr⟩⟩
   have hfree : IsZero (SheafOfModules.free.{u} (R := R) I) :=
-    (Functor.map_isZero (Scheme.Modules.restrictFunctor V.ι) hM).of_iso e.symm
+    (Functor.map_isZero (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι) hM).of_iso e.symm
   let s := (SheafOfModules.unit R).unitHomEquiv (𝟙 _)
   let π : SheafOfModules.free.{u} (R := R) I ⟶ SheafOfModules.unit R :=
     ((SheafOfModules.unit R).freeHomEquiv).symm fun _ => s
@@ -104,7 +106,7 @@ theorem rank_eq_zero_of_isZero_of_isFiniteLocallyFreeOfRank {Y : Scheme.{u}} [No
     exact congrFun (((SheafOfModules.unit R).freeHomEquiv).apply_symm_apply fun _ => s) i₀
   have hunit : IsZero (SheafOfModules.unit R) := by
     rw [IsZero.iff_id_eq_zero, ← hπ, hfree.eq_of_src π 0, comp_zero]
-  have : Nonempty (⊤ : (V : Scheme.{u}).Opens) := ⟨⟨⟨y, hyV⟩, trivial⟩⟩
+  have : Nonempty (⊤ : (V : AlgebraicGeometry.Scheme.{u}).Opens) := ⟨⟨⟨y, hyV⟩, trivial⟩⟩
   have key : ∀ c : (SheafOfModules.unit R).val.obj (op ⊤), c = 0 := fun c => by
     have h : (𝟙 (SheafOfModules.unit R) : SheafOfModules.unit R ⟶ _).val.app (op ⊤) c =
         (0 : SheafOfModules.unit R ⟶ SheafOfModules.unit R).val.app (op ⊤) c := by
@@ -113,8 +115,8 @@ theorem rank_eq_zero_of_isZero_of_isFiniteLocallyFreeOfRank {Y : Scheme.{u}} [No
       change (0 : (SheafOfModules.unit R).val ⟶ (SheafOfModules.unit R).val).app (op ⊤) c = 0
       simp
     simpa [h0] using h
-  have : Subsingleton Γ((V : Scheme.{u}), ⊤) := ⟨fun a b => (key a).trans (key b).symm⟩
-  exact false_of_nontrivial_of_subsingleton Γ((V : Scheme.{u}), ⊤)
+  have : Subsingleton Γ((V : AlgebraicGeometry.Scheme.{u}), ⊤) := ⟨fun a b => (key a).trans (key b).symm⟩
+  exact false_of_nontrivial_of_subsingleton Γ((V : AlgebraicGeometry.Scheme.{u}), ⊤)
 
 /-- **The ranks of the cohomology of a perfect object vanish outside a bounded range.** Let `E` be
 a perfect object of `D(𝒪_X)` and let `U ⊆ X` be a nonempty open on which every `Hⁱ(E|_U)` is finite
@@ -126,7 +128,7 @@ of `E` restricts to zero near `x`
 (`Stacks.AlgebraicGeometry.PerfectCohomology.derivedHomologyRestrictIso`), so the finite locally
 free module `Hⁱ(E|_U)` restricts to zero on a nonempty open of `U`, and its rank is `0` by
 `AlgebraicGeometry.rank_eq_zero_of_isZero_of_isFiniteLocallyFreeOfRank`. -/
-theorem exists_rank_eq_zero_of_isPerfect {X : Scheme.{u}}
+theorem exists_rank_eq_zero_of_isPerfect {X : AlgebraicGeometry.Scheme.{u}}
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) (hE : IsPerfect.{u, u, u + 1} E)
     (U : X.Opens) (hU : (U : Set X).Nonempty) (r : ℤ → ℕ)
     (hrank : ∀ i : ℤ, SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
@@ -146,26 +148,26 @@ theorem exists_rank_eq_zero_of_isPerfect {X : Scheme.{u}}
     have hPH : IsZero (P.homology n) := by
       simpa [HomologicalComplex.homology] using
         ShortComplex.isZero_homology_of_isZero_X₂ (P.sc n) hn
-    have hW' : IsZero ((Scheme.Modules.restrictFunctor Wj.ι).obj H) :=
+    have hW' : IsZero ((AlgebraicGeometry.Scheme.Modules.restrictFunctor Wj.ι).obj H) :=
       (hPH.of_iso (Stacks.AlgebraicGeometry.PerfectCohomology.derivedHomologyRestrictIso
         X Wj eEK q hq n).symm).of_iso
         ((Stacks.AlgebraicGeometry.PerfectCohomology.restrictModulesIsoRestrict X Wj).app H).symm
     let V : X.Opens := U ⊓ Wj
     have hVW : V ≤ Wj := inf_le_right
     have hVU : V ≤ U := inf_le_left
-    have hV : IsZero ((Scheme.Modules.restrictFunctor V.ι).obj H) :=
-      Scheme.Modules.isZero_of_isZero_restrict_isIso (Scheme.Opens.isoOfLE hVW).hom
-        ((Functor.map_isZero (Scheme.Modules.restrictFunctor (Wj.ι ⁻¹ᵁ V).ι) hW').of_iso
+    have hV : IsZero ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj H) :=
+      Scheme.Modules.isZero_of_isZero_restrict_isIso (AlgebraicGeometry.Scheme.Opens.isoOfLE hVW).hom
+        ((Functor.map_isZero (AlgebraicGeometry.Scheme.Modules.restrictFunctor (Wj.ι ⁻¹ᵁ V).ι) hW').of_iso
           (Scheme.Modules.restrictPreimageIso hVW H).symm)
-    have hN : IsZero ((Scheme.Modules.restrictFunctor (U.ι ⁻¹ᵁ V).ι).obj
-        ((Scheme.Modules.restrictFunctor U.ι).obj H)) :=
-      (Functor.map_isZero (Scheme.Modules.restrictFunctor (Scheme.Opens.isoOfLE hVU).hom)
+    have hN : IsZero ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (U.ι ⁻¹ᵁ V).ι).obj
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj H)) :=
+      (Functor.map_isZero (AlgebraicGeometry.Scheme.Modules.restrictFunctor (AlgebraicGeometry.Scheme.Opens.isoOfLE hVU).hom)
         hV).of_iso (Scheme.Modules.restrictPreimageIso hVU H)
     have hp : Scheme.Modules.IsFiniteLocallyFreeOfRank
-        ((Scheme.Modules.restrictFunctor U.ι).obj H) (r n) :=
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj H) (r n) :=
       ((Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ _).2 (hrank n)).of_iso
         (homologyDerivedPullbackIsoRestrict X U n E)
-    have : Nonempty (U.ι ⁻¹ᵁ V : Scheme.{u}) := ⟨⟨⟨x, hxU⟩, by simpa [V] using ⟨hxU, hxj⟩⟩⟩
+    have : Nonempty (U.ι ⁻¹ᵁ V : AlgebraicGeometry.Scheme.{u}) := ⟨⟨⟨x, hxU⟩, by simpa [V] using ⟨hxU, hxj⟩⟩⟩
     exact rank_eq_zero_of_isZero_of_isFiniteLocallyFreeOfRank hN
       ((Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ _).1 (hp.restrict (U.ι ⁻¹ᵁ V).ι))
   obtain ⟨a, ha⟩ := hP.bounded.bddBelow
@@ -178,3 +180,4 @@ theorem exists_rank_eq_zero_of_isPerfect {X : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

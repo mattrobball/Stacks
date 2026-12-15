@@ -33,9 +33,10 @@ computes the derived extension of scalars of `M`: no resolution is needed.
 * [Stacks Project, Tag 0C0V](https://stacks.math.columbia.edu/tag/0C0V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars
 open AlgebraicGeometry.BaseChangeTorAmplitude
 open scoped TensorProduct ChangeOfRings
@@ -43,6 +44,7 @@ open scoped TensorProduct ChangeOfRings
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 attribute [local instance] extendScalarsAdditive
 attribute [local instance_reducible] CochainComplex.extendScalarsLarge
@@ -63,7 +65,7 @@ variable {R A B T : Type u} [CommRing R] [CommRing A] [CommRing B] [CommRing T]
 
 /-- K-flatness transports along an isomorphism of cochain complexes. -/
 private theorem kFlat_of_iso {R₀ : Type u} [CommRing R₀]
-    {K L : CochainComplex (ModuleCat.{u} R₀) ℤ} (e : K ≅ L) (hK : K.KFlat) : L.KFlat := by
+    {K L : CochainComplex (ModuleCat.{u} R₀) ℤ} (e : K ≅ L) (hK : (Stacks.CochainComplex.KFlat K)) : (Stacks.CochainComplex.KFlat L) := by
   intro M hM
   let F :=
     (((CategoryTheory.MonoidalCategory.curriedTensor
@@ -262,3 +264,4 @@ public theorem quasiIso_extendScalars_of_flat_of_flat
 end RingTheory.TorIndependence
 
 end
+end Stacks

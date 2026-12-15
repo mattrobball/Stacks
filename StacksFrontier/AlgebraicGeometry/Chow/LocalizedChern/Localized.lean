@@ -83,7 +83,7 @@ The class `P_p(Z ⟶ X, E)` is defined for every degree `p`, as in Definition 0F
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.StrictlyPerfect
 
 universe u
 
@@ -96,7 +96,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 section Independence
 
 variable (C : ChowSituation.{u}) {X Z T T' : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f]
-  (E : DerivedCategory X.Modules) (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E)
+  (E : DerivedCategory X.Modules) (hE : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E)
   (z : Z ⟶ X) [IsClosedImmersion z]
   (t : T ⟶ modificationFibreAtInfinity f (graphBlowupToBase f E hE)) [IsClosedImmersion t]
   (t' : T' ⟶ modificationFibreAtInfinity f (graphBlowupToBase f E hE)) [IsClosedImmersion t']
@@ -116,9 +116,9 @@ the construction uses agree: both are the class of Stacks 0F9K at the class `P_p
 first assertion of Stacks 0FAU depends only on `W_∞ ×_X (X ∖ Z)` lying in the closed subscheme. -/
 theorem graphPowerSumClass_eq
     (hrk : ∀ τ : T, modificationProjectionAtInfinity f (graphBlowupToBase f E hE) (t τ) ∉
-      Set.range z → ∀ n : ℤ, @Scheme.Modules.finiteLocallyFreeRank T _ (hH n) τ = 0)
+      Set.range z → ∀ n : ℤ, @AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank T _ (hH n) τ = 0)
     (hrk' : ∀ τ : T', modificationProjectionAtInfinity f (graphBlowupToBase f E hE) (t' τ) ∉
-      Set.range z → ∀ n : ℤ, @Scheme.Modules.finiteLocallyFreeRank T' _ (hH' n) τ = 0) :
+      Set.range z → ∀ n : ℤ, @AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank T' _ (hH' n) τ = 0) :
     graphPowerSumClass C f E hE z t hH hQ p hT hrk =
       graphPowerSumClass C f E hE z t' hH' hQ p hT' hrk' := by
   unfold graphPowerSumClass modificationPowerSum
@@ -131,12 +131,12 @@ theorem graphPowerSumClass_eq
 theorem graphChernClass_eq
     (hrk : ∀ τ : T, modificationProjectionAtInfinity f (graphBlowupToBase f E hE) (t τ) ∉
       Set.range z →
-        (∀ n : ℤ, n ≠ 0 → @Scheme.Modules.finiteLocallyFreeRank T _ (hH n) τ = 0) ∧
-          @Scheme.Modules.finiteLocallyFreeRank T _ (hH 0) τ < p)
+        (∀ n : ℤ, n ≠ 0 → @AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank T _ (hH n) τ = 0) ∧
+          @AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank T _ (hH 0) τ < p)
     (hrk' : ∀ τ : T', modificationProjectionAtInfinity f (graphBlowupToBase f E hE) (t' τ) ∉
       Set.range z →
-        (∀ n : ℤ, n ≠ 0 → @Scheme.Modules.finiteLocallyFreeRank T' _ (hH' n) τ = 0) ∧
-          @Scheme.Modules.finiteLocallyFreeRank T' _ (hH' 0) τ < p) :
+        (∀ n : ℤ, n ≠ 0 → @AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank T' _ (hH' n) τ = 0) ∧
+          @AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank T' _ (hH' 0) τ < p) :
     graphChernClass C f E hE z t hH hQ p hT hrk =
       graphChernClass C f E hE z t' hH' hQ p hT' hrk' := by
   unfold graphChernClass modificationChernClass
@@ -206,13 +206,13 @@ theorem exists_isFiniteLocallyFree_pullback_homology :
   rcases S.isZeroOnComplement_or with h | h
   · obtain ⟨V, hxV, hV⟩ := S.exists_isZero_pullback_homology h x hx
     refine ⟨V, hxV, fun n => ?_⟩
-    exact (isFiniteLocallyFreeOfRank_zero_of_isZero (hV n)).isFiniteLocallyFree
+    exact (AlgebraicGeometry.isFiniteLocallyFreeOfRank_zero_of_isZero (hV n)).isFiniteLocallyFree
   · obtain ⟨V, hxV, ⟨r, -, hr⟩, hV⟩ :=
       S.exists_isFiniteLocallyFreeOfRank_pullback_homology h x hx
     refine ⟨V, hxV, fun n => ?_⟩
     rcases eq_or_ne n 0 with rfl | hn
     · exact hr.isFiniteLocallyFree
-    · exact (isFiniteLocallyFreeOfRank_zero_of_isZero (hV n hn)).isFiniteLocallyFree
+    · exact (AlgebraicGeometry.isFiniteLocallyFreeOfRank_zero_of_isZero (hV n hn)).isFiniteLocallyFree
 
 /-! ### The closed subscheme of the fibre at infinity -/
 
@@ -252,7 +252,7 @@ theorem mem_range_graphSubschemeι :
 theorem finiteLocallyFreeRank_graphSubscheme_eq_zero (h : S.IsZeroOnComplement) :
     ∀ τ : S.graphSubscheme, modificationProjectionAtInfinity S.a
       (graphBlowupToBase S.a S.E S.perfect) (S.graphSubschemeι τ) ∉ Set.range S.i →
-      ∀ n : ℤ, @Scheme.Modules.finiteLocallyFreeRank S.graphSubscheme _
+      ∀ n : ℤ, @AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank S.graphSubscheme _
         (S.isFiniteLocallyFree_graphObjectRestrictHomology n) τ = 0 :=
   finiteLocallyFreeRank_eq_zero_of_isZero S.a S.E S.perfect S.i S.graphSubschemeι
     S.isFiniteLocallyFree_graphObjectRestrictHomology
@@ -266,9 +266,9 @@ clause (4) of Stacks 0F90. -/
 theorem finiteLocallyFreeRank_graphSubscheme_lt (h : S.IsFiniteLocallyFreeOfRankLTOnComplement) :
     ∀ τ : S.graphSubscheme, modificationProjectionAtInfinity S.a
       (graphBlowupToBase S.a S.E S.perfect) (S.graphSubschemeι τ) ∉ Set.range S.i →
-      (∀ n : ℤ, n ≠ 0 → @Scheme.Modules.finiteLocallyFreeRank S.graphSubscheme _
+      (∀ n : ℤ, n ≠ 0 → @AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank S.graphSubscheme _
         (S.isFiniteLocallyFree_graphObjectRestrictHomology n) τ = 0) ∧
-        @Scheme.Modules.finiteLocallyFreeRank S.graphSubscheme _
+        @AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank S.graphSubscheme _
           (S.isFiniteLocallyFree_graphObjectRestrictHomology 0) τ < S.p :=
   finiteLocallyFreeRank_lt_of_isFiniteLocallyFreeOfRank S.a S.E S.perfect S.i S.graphSubschemeι
     S.isFiniteLocallyFree_graphObjectRestrictHomology
@@ -360,7 +360,7 @@ theorem localizedPowerSum_eq_graphPowerSumClass (h : S.IsZeroOnComplement) (p : 
     (hT : ∀ w, modificationProjectionAtInfinity S.a (graphBlowupToBase S.a S.E S.perfect) w ∉
       Set.range S.i → w ∈ Set.range t)
     (hrk : ∀ τ : T, modificationProjectionAtInfinity S.a (graphBlowupToBase S.a S.E S.perfect)
-      (t τ) ∉ Set.range S.i → ∀ n : ℤ, @Scheme.Modules.finiteLocallyFreeRank T _ (hH n) τ = 0) :
+      (t τ) ∉ Set.range S.i → ∀ n : ℤ, @AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank T _ (hH n) τ = 0) :
     S.localizedPowerSum h p =
       graphPowerSumClass S.base S.a S.E S.perfect S.i t hH S.hasDefinedChernClasses_graphObject p
         hT hrk :=
@@ -379,8 +379,8 @@ theorem localizedChern_eq_graphChernClass (h : S.IsFiniteLocallyFreeOfRankLTOnCo
       Set.range S.i → w ∈ Set.range t)
     (hrk : ∀ τ : T, modificationProjectionAtInfinity S.a (graphBlowupToBase S.a S.E S.perfect)
       (t τ) ∉ Set.range S.i →
-        (∀ n : ℤ, n ≠ 0 → @Scheme.Modules.finiteLocallyFreeRank T _ (hH n) τ = 0) ∧
-          @Scheme.Modules.finiteLocallyFreeRank T _ (hH 0) τ < S.p) :
+        (∀ n : ℤ, n ≠ 0 → @AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank T _ (hH n) τ = 0) ∧
+          @AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank T _ (hH 0) τ < S.p) :
     S.localizedChern h =
       graphChernClass S.base S.a S.E S.perfect S.i t hH S.hasDefinedChernClasses_graphObject S.p
         hT hrk :=

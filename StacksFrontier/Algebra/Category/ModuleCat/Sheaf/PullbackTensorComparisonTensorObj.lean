@@ -32,7 +32,7 @@ uniqueness, with both tensor products written as the monoidal product `⊗`.
 
 open CategoryTheory MonoidalCategory AlgebraicGeometry TopologicalSpace
 open scoped TensorProduct
-open RingedSpaceModuleAdjunction PresheafOfModules
+open _root_.Stacks.RingedSpaceModuleAdjunction PresheafOfModules
 open Stacks.PullbackTensorCoherence (pullbackTensorComparison)
 
 noncomputable section

@@ -20,7 +20,7 @@ universe u v w z u' v'
 
 namespace Stacks.PicardFunctor
 
-variable (B : BigFppfSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
   (f : B.obj hX ⟶ B.obj hS) (σ : S ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 S)
 
 /-! ### Normalisation by the section, and local lifts -/
@@ -29,9 +29,9 @@ variable (B : BigFppfSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Co
 the same class in the Picard functor are equal: the kernel of `σ_T^*` meets the image of
 pullback from `Pic(T)` in zero. -/
 theorem eq_of_schemePullbackClass_baseChangeSection_eq_zero
-    (hOiso : ∀ U : BigFppfOver B S hS,
+    (hOiso : ∀ U : AlgebraicGeometry.BigFppfOver B S hS,
       IsIso (baseChangeProj B hX hS f U).toLRSHom.toHom.c)
-    (T : BigFppfOver B S hS) (a b : picardAt B hX hS f T)
+    (T : AlgebraicGeometry.BigFppfOver B S hS) (a b : picardAt B hX hS f T)
     (ha : Stacks.Picard.schemePullbackClass (baseChangeSection B hX hS f σ hσ T) a = 0)
     (hb : Stacks.Picard.schemePullbackClass (baseChangeSection B hX hS f σ hσ T) b = 0)
     (hab : toPicardFunctorHom B hX hS f T a = toPicardFunctorHom B hX hS f T b) : a = b := by
@@ -50,13 +50,13 @@ theorem eq_of_schemePullbackClass_baseChangeSection_eq_zero
 
 /-- The normalisation of a Picard class of `X_T` by the induced section: subtracting the pullback
 of its restriction along the section. -/
-def normalizedClass (T : BigFppfOver B S hS) (x : picardAt B hX hS f T) :
+def normalizedClass (T : AlgebraicGeometry.BigFppfOver B S hS) (x : picardAt B hX hS f T) :
     picardAt B hX hS f T :=
   x - Stacks.Picard.schemePullbackClassHom (baseChangeProj B hX hS f T)
     (Stacks.Picard.schemePullbackClassHom (baseChangeSection B hX hS f σ hσ T) x)
 
 /-- The normalisation of a Picard class dies on the restriction along the induced section. -/
-theorem schemePullbackClass_baseChangeSection_normalizedClass (T : BigFppfOver B S hS)
+theorem schemePullbackClass_baseChangeSection_normalizedClass (T : AlgebraicGeometry.BigFppfOver B S hS)
     (x : picardAt B hX hS f T) :
     Stacks.Picard.schemePullbackClass (baseChangeSection B hX hS f σ hσ T)
       (normalizedClass B hX hS f σ hσ T x) = 0 := by
@@ -67,7 +67,7 @@ theorem schemePullbackClass_baseChangeSection_normalizedClass (T : BigFppfOver B
   exact (map_sub _ _ _).trans (sub_eq_zero.2 hsplit.symm)
 
 /-- Normalising a Picard class does not change its class in the Picard functor. -/
-theorem toPicardFunctorHom_normalizedClass (T : BigFppfOver B S hS)
+theorem toPicardFunctorHom_normalizedClass (T : AlgebraicGeometry.BigFppfOver B S hS)
     (x : picardAt B hX hS f T) :
     toPicardFunctorHom B hX hS f T (normalizedClass B hX hS f σ hσ T x) =
       toPicardFunctorHom B hX hS f T x := by
@@ -83,20 +83,20 @@ include σ hσ in
 /-- **Every section of the Picard functor is locally the class of an invertible module that is
 trivial along the induced section.** The sheafification unit is locally surjective, and a local
 lift may be normalised by the induced section without changing its class. -/
-theorem exists_isCovering_normalizedClass (T : BigFppfOver B S hS)
+theorem exists_isCovering_normalizedClass (T : AlgebraicGeometry.BigFppfOver B S hS)
     (y : (picardFunctor B hX hS f).obj (op T)) :
-    ∃ E : PreZeroHypercover.{u + 1} T, BigFppfOver.IsCovering B S hS ⟨T, E⟩ ∧
+    ∃ E : PreZeroHypercover.{u + 1} T, AlgebraicGeometry.BigFppfOver.IsCovering B S hS ⟨T, E⟩ ∧
       ∃ x : ∀ i, picardAt B hX hS f (E.X i),
         (∀ i, Stacks.Picard.schemePullbackClass
             (baseChangeSection B hX hS f σ hσ (E.X i)) (x i) = 0) ∧
           ∀ i, toPicardFunctorHom B hX hS f (E.X i) (x i) =
             (picardFunctor B hX hS f).map (op (E.f i)) y := by
   classical
-  have hls : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS)
-      (toSheafify (BigFppfOver.topology B S hS) (picardPresheaf B hX hS f)) := inferInstance
-  have hmem := Presheaf.imageSieve_mem (BigFppfOver.topology B S hS)
-    (toSheafify (BigFppfOver.topology B S hS) (picardPresheaf B hX hS f)) (U := op T) y
-  obtain ⟨E, hE, hle⟩ := BigFppfOver.exists_isCovering_sieve₀_le B S hS hmem
+  have hls : Presheaf.IsLocallySurjective (AlgebraicGeometry.BigFppfOver.topology B S hS)
+      (toSheafify (AlgebraicGeometry.BigFppfOver.topology B S hS) (picardPresheaf B hX hS f)) := inferInstance
+  have hmem := Presheaf.imageSieve_mem (AlgebraicGeometry.BigFppfOver.topology B S hS)
+    (toSheafify (AlgebraicGeometry.BigFppfOver.topology B S hS) (picardPresheaf B hX hS f)) (U := op T) y
+  obtain ⟨E, hE, hle⟩ := AlgebraicGeometry.BigFppfOver.exists_isCovering_sieve₀_le B S hS hmem
   have hex : ∀ i, ∃ t : picardAt B hX hS f (E.X i),
       (toPicardFunctor B hX hS f).app (op (E.X i)) t =
         (picardFunctor B hX hS f).map (op (E.f i)) y := fun i => hle _ (E.sieve₀_f i)
@@ -111,7 +111,7 @@ theorem exists_isCovering_normalizedClass (T : BigFppfOver B S hS)
 /-- The base change of `X ⟶ S` along the test schemes of the site, as a functor: it sends a
 test scheme `T` to `X_T` and a morphism of test schemes to the transition map of the base
 changes. -/
-def baseChangeFunctor : BigFppfOver B S hS ⥤ Scheme.{u} where
+def baseChangeFunctor : AlgebraicGeometry.BigFppfOver B S hS ⥤ Scheme.{u} where
   obj T := baseChange B hX hS f T
   map g := baseChangeMap B hX hS f g
   map_id T := baseChangeMap_id B hX hS f T
@@ -121,23 +121,23 @@ include hσ in
 /-- The induced sections of the base changes, as a natural transformation from the forgetful
 functor on test schemes to the base change functor. -/
 def baseChangeSectionNatTrans :
-    BigFppfOver.toScheme B S hS ⟶ baseChangeFunctor B hX hS f where
+    AlgebraicGeometry.BigFppfOver.toScheme B S hS ⟶ baseChangeFunctor B hX hS f where
   app T := baseChangeSection B hX hS f σ hσ T
   naturality _ _ g := (baseChangeSection_comp_baseChangeMap B hX hS f σ hσ g).symm
 
 /-- The sieve generated by a covering family of test schemes is a covering sieve. -/
-private theorem sieve₀_mem_topology (T : BigFppfOver B S hS)
-    (E : PreZeroHypercover.{u + 1} T) (hE : BigFppfOver.IsCovering B S hS ⟨T, E⟩) :
-    E.sieve₀ ∈ BigFppfOver.topology B S hS T := by
+private theorem sieve₀_mem_topology (T : AlgebraicGeometry.BigFppfOver B S hS)
+    (E : PreZeroHypercover.{u + 1} T) (hE : AlgebraicGeometry.BigFppfOver.IsCovering B S hS ⟨T, E⟩) :
+    E.sieve₀ ∈ AlgebraicGeometry.BigFppfOver.topology B S hS T := by
   rw [GrothendieckTopology.mem_over_iff, Sieve.overEquiv_ofArrows]
-  exact Precoverage.generate_mem_toGrothendieck ⟨E.map (BigFppfOver.forget B S hS), rfl, hE⟩
+  exact Precoverage.generate_mem_toGrothendieck ⟨E.map (AlgebraicGeometry.BigFppfOver.forget B S hS), rfl, hE⟩
 
 /-- Two sections of an fppf sheaf on the `S`-schemes of the site that agree on the members of a
 covering family agree. -/
-private theorem eq_of_isCovering {F' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)}
-    (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F')
-    (T : BigFppfOver B S hS) (E : PreZeroHypercover.{u + 1} T)
-    (hE : BigFppfOver.IsCovering B S hS ⟨T, E⟩) {x y : F'.obj (op T)}
+private theorem eq_of_isCovering {F' : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)}
+    (hF : Presheaf.IsSheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) F')
+    (T : AlgebraicGeometry.BigFppfOver B S hS) (E : PreZeroHypercover.{u + 1} T)
+    (hE : AlgebraicGeometry.BigFppfOver.IsCovering B S hS ⟨T, E⟩) {x y : F'.obj (op T)}
     (h : ∀ i, F'.map (op (E.f i)) x = F'.map (op (E.f i)) y) : x = y := by
   have heq : (TypeCat.ofHom (fun _ : PUnit.{u + 2} => x)) =
       TypeCat.ofHom (fun _ : PUnit.{u + 2} => y) := by
@@ -149,15 +149,15 @@ private theorem eq_of_isCovering {F' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 
 
 /-- A trivialisation along the induced section of a Picard class of `X_U` that dies on that
 restriction, with the structure sheaf of the base pulled back along `U ⟶ T` as target. -/
-private theorem nonempty_sectionTrivialization {T U : BigFppfOver B S hS} (g : U ⟶ T)
+private theorem nonempty_sectionTrivialization {T U : AlgebraicGeometry.BigFppfOver B S hS} (g : U ⟶ T)
     (x : picardAt B hX hS f U)
     (hx : Stacks.Picard.schemePullbackClass (baseChangeSection B hX hS f σ hσ U) x = 0) :
-    Nonempty ((modulePullbackPseudofunctor.map
+    Nonempty ((AlgebraicGeometry.modulePullbackPseudofunctor.map
           (baseChangeSection B hX hS f σ hσ U).op.toLoc).toFunctor.obj
         (Stacks.Picard.picardRepresentative (baseChange B hX hS f U).toRingedSpace x).obj ≅
-      (modulePullbackPseudofunctor.map
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map
           (B.inclusion.map g.left).op.toLoc).toFunctor.obj
-        (SheafOfModules.unit ((BigFppfOver.toScheme B S hS).obj T).ringCatSheaf)) :=
+        (SheafOfModules.unit ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T).ringCatSheaf)) :=
   ((Stacks.Picard.schemePullbackClass_eq_zero_iff_nonempty_iso_unit
     (baseChangeSection B hX hS f σ hσ U) x).1 hx).map
       (fun e => e ≪≫
@@ -169,7 +169,7 @@ private theorem nonempty_sectionTrivialization {T U : BigFppfOver B S hS} (g : U
 fibre product of schemes, which satisfies the site's size bound. -/
 def bigFppfSiteChosenPullback {U V T : B.Schemes} (a : U ⟶ T) (b : V ⟶ T) :
     ChosenPullback a b := by
-  let W := B.obj (Scheme.size_pullback_lt a.hom b.hom U.property V.property)
+  let W := B.obj (AlgebraicGeometry.Scheme.size_pullback_lt a.hom b.hom U.property V.property)
   let p : W ⟶ U := ObjectProperty.homMk (pullback.fst a.hom b.hom)
   let q : W ⟶ V := ObjectProperty.homMk (pullback.snd a.hom b.hom)
   have h : p ≫ a = q ≫ b := by
@@ -197,7 +197,7 @@ def bigFppfSiteChosenPullback {U V T : B.Schemes} (a : U ⟶ T) (b : V ⟶ T) :
 
 /-- The chosen fibre product of two morphisms of test schemes over `S`, carried by the chosen
 fibre product of the underlying morphisms of the site. -/
-def bigFppfOverChosenPullback {U V T : BigFppfOver B S hS} (a : U ⟶ T)
+def bigFppfOverChosenPullback {U V T : AlgebraicGeometry.BigFppfOver B S hS} (a : U ⟶ T)
     (b : V ⟶ T) : ChosenPullback a b := by
   let c := bigFppfSiteChosenPullback B a.left b.left
   let W := Over.mk (c.p₁ ≫ U.hom)
@@ -212,7 +212,7 @@ def bigFppfOverChosenPullback {U V T : BigFppfOver B S hS} (a : U ⟶ T)
 
 /-- The chosen fibre product of the base changes of two morphisms of test schemes: the base
 change `X_{U ×_T V}` of the chosen fibre product, with the base changes of the projections. -/
-def baseChangeChosenPullback {U V T : BigFppfOver B S hS} (a : U ⟶ T) (b : V ⟶ T) :
+def baseChangeChosenPullback {U V T : AlgebraicGeometry.BigFppfOver B S hS} (a : U ⟶ T) (b : V ⟶ T) :
     ChosenPullback (baseChangeMap B hX hS f a) (baseChangeMap B hX hS f b) :=
   let c := bigFppfOverChosenPullback B hS a b
   let h := baseChangeMap_isPullback B hX hS f c.p₁ c.p₂ a b
@@ -224,7 +224,7 @@ def baseChangeChosenPullback {U V T : BigFppfOver B S hS} (a : U ⟶ T) (b : V �
     isLimit := h.isLimit }
 
 /-- The chosen wide fibre product of three morphisms of test schemes over `S`. -/
-def bigFppfOverChosenPullback₃ {U V W T : BigFppfOver B S hS} (a : U ⟶ T)
+def bigFppfOverChosenPullback₃ {U V W T : AlgebraicGeometry.BigFppfOver B S hS} (a : U ⟶ T)
     (b : V ⟶ T) (c : W ⟶ T) :
     ChosenPullback₃ (bigFppfOverChosenPullback B hS a b)
       (bigFppfOverChosenPullback B hS b c) (bigFppfOverChosenPullback B hS a c) :=
@@ -234,7 +234,7 @@ def bigFppfOverChosenPullback₃ {U V W T : BigFppfOver B S hS} (a : U ⟶ T)
 
 /-- The chosen wide fibre product of the base changes of three morphisms of test schemes: the
 base change of the chosen wide fibre product `X_{U ×_T V ×_T W}`. -/
-def baseChangeChosenPullback₃ {U V W T : BigFppfOver B S hS} (a : U ⟶ T)
+def baseChangeChosenPullback₃ {U V W T : AlgebraicGeometry.BigFppfOver B S hS} (a : U ⟶ T)
     (b : V ⟶ T) (c : W ⟶ T) :
     ChosenPullback₃ (baseChangeChosenPullback B hX hS f a b)
       (baseChangeChosenPullback B hX hS f b c) (baseChangeChosenPullback B hX hS f a c) :=
@@ -245,7 +245,7 @@ def baseChangeChosenPullback₃ {U V W T : BigFppfOver B S hS} (a : U ⟶ T)
 /-! ### Surjectivity onto the Picard functor -/
 
 /-- The base change of a covering family of test schemes, as a zero-hypercover of `X_T`. -/
-def baseChangeHypercover (T : BigFppfOver B S hS) (E : PreZeroHypercover.{u + 1} T) :
+def baseChangeHypercover (T : AlgebraicGeometry.BigFppfOver B S hS) (E : PreZeroHypercover.{u + 1} T) :
     PreZeroHypercover.{u + 1} (baseChange B hX hS f T) where
   I₀ := E.I₀
   X i := baseChange B hX hS f (E.X i)
@@ -253,7 +253,7 @@ def baseChangeHypercover (T : BigFppfOver B S hS) (E : PreZeroHypercover.{u + 1}
 
 /-- The square of base changes attached to the chosen fibre product of two morphisms of test
 schemes is a fibre-product square. -/
-private theorem isPullback_baseChangeChosen {U V T : BigFppfOver B S hS} (a : U ⟶ T)
+private theorem isPullback_baseChangeChosen {U V T : AlgebraicGeometry.BigFppfOver B S hS} (a : U ⟶ T)
     (b : V ⟶ T) :
     IsPullback (baseChangeMap B hX hS f (bigFppfOverChosenPullback B hS a b).p₁)
       (baseChangeMap B hX hS f (bigFppfOverChosenPullback B hS a b).p₂)
@@ -262,7 +262,7 @@ private theorem isPullback_baseChangeChosen {U V T : BigFppfOver B S hS} (a : U 
 
 /-- The square of base changes attached to the chosen wide fibre product of three morphisms of
 test schemes is a fibre-product square. -/
-private theorem isPullback_baseChangeChosen₃ {U V W T : BigFppfOver B S hS} (a : U ⟶ T)
+private theorem isPullback_baseChangeChosen₃ {U V W T : AlgebraicGeometry.BigFppfOver B S hS} (a : U ⟶ T)
     (b : V ⟶ T) (c : W ⟶ T) :
     IsPullback (baseChangeMap B hX hS f (bigFppfOverChosenPullback₃ B hS a b c).p₁₂)
       (baseChangeMap B hX hS f (bigFppfOverChosenPullback₃ B hS a b c).p₂₃)
@@ -273,14 +273,14 @@ private theorem isPullback_baseChangeChosen₃ {U V W T : BigFppfOver B S hS} (a
 
 /-- Two Picard classes on base changes of test schemes whose pullbacks to a common base change
 agree have isomorphic representatives there. -/
-private theorem nonempty_iso_pullback_representative {V U U' : BigFppfOver B S hS}
+private theorem nonempty_iso_pullback_representative {V U U' : AlgebraicGeometry.BigFppfOver B S hS}
     (a : V ⟶ U) (b : V ⟶ U') (xi : picardAt B hX hS f U) (xj : picardAt B hX hS f U')
     (h : picardMap B hX hS f a xi = picardMap B hX hS f b xj) :
-    Nonempty ((modulePullbackPseudofunctor.map
+    Nonempty ((AlgebraicGeometry.modulePullbackPseudofunctor.map
           (baseChangeMap B hX hS f a).op.toLoc).toFunctor.obj
         (Stacks.Picard.picardRepresentative
           (baseChange B hX hS f U).toRingedSpace xi).obj ≅
-      (modulePullbackPseudofunctor.map
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map
           (baseChangeMap B hX hS f b).op.toLoc).toFunctor.obj
         (Stacks.Picard.picardRepresentative
           (baseChange B hX hS f U').toRingedSpace xj).obj) := by
@@ -309,16 +309,16 @@ trivialisations along the induced sections determine, over the base change of th
 product of two members of the family, a unique comparison morphism of the two pullbacks, and
 these satisfy the cocycle condition because their restrictions along the sections do. -/
 private theorem exists_quasicoherentDescentData
-    (hOiso : ∀ U : BigFppfOver B S hS,
+    (hOiso : ∀ U : AlgebraicGeometry.BigFppfOver B S hS,
       IsIso (baseChangeProj B hX hS f U).toLRSHom.toHom.c)
-    (T : BigFppfOver B S hS) (E : PreZeroHypercover.{u + 1} T)
+    (T : AlgebraicGeometry.BigFppfOver B S hS) (E : PreZeroHypercover.{u + 1} T)
     (x : ∀ i, picardAt B hX hS f (E.X i))
     (hx0 : ∀ i, Stacks.Picard.schemePullbackClass
       (baseChangeSection B hX hS f σ hσ (E.X i)) (x i) = 0)
-    (hagree : ∀ (V : BigFppfOver B S hS) (i j : E.I₀) (a : V ⟶ E.X i) (b : V ⟶ E.X j),
+    (hagree : ∀ (V : AlgebraicGeometry.BigFppfOver B S hS) (i j : E.I₀) (a : V ⟶ E.X i) (b : V ⟶ E.X j),
       a ≫ E.f i = b ≫ E.f j →
       picardMap B hX hS f a (x i) = picardMap B hX hS f b (x j)) :
-    ∃ D : QuasicoherentDescentData (baseChangeHypercover B hX hS f T E).f,
+    ∃ D : AlgebraicGeometry.QuasicoherentDescentData (baseChangeHypercover B hX hS f T E).f,
       ∀ i, Nonempty (D.component i ≅ (Stacks.Picard.picardRepresentative
         (baseChange B hX hS f (E.X i)).toRingedSpace (x i)).obj) := by
   classical
@@ -329,7 +329,7 @@ private theorem exists_quasicoherentDescentData
         (baseChange B hX hS f (E.X i)).toRingedSpace (x i)).obj := fun i =>
     (Stacks.Picard.picardRepresentative
       (baseChange B hX hS f (E.X i)).toRingedSpace (x i)).property
-  refine ⟨⟨(Pseudofunctor.DescentData'.toDescentDataFunctor modulePullbackPseudofunctor
+  refine ⟨⟨(Pseudofunctor.DescentData'.toDescentDataFunctor AlgebraicGeometry.modulePullbackPseudofunctor
       (fun i j => Stacks.Picard.mapChosenPullback (baseChangeFunctor B hX hS f)
         (bigFppfOverChosenPullback B hS (E.f i) (E.f j))
         (isPullback_baseChangeChosen B hX hS f (E.f i) (E.f j)))
@@ -338,7 +338,7 @@ private theorem exists_quasicoherentDescentData
         (fun i j k => bigFppfOverChosenPullback₃ B hS (E.f i) (E.f j) (E.f k))
         (fun i j => isPullback_baseChangeChosen B hX hS f (E.f i) (E.f j))
         (fun i j k => isPullback_baseChangeChosen₃ B hX hS f (E.f i) (E.f j) (E.f k)))).obj
-      (Stacks.Picard.diagramDescentData (F := modulePullbackPseudofunctor)
+      (Stacks.Picard.diagramDescentData (F := AlgebraicGeometry.modulePullbackPseudofunctor)
         (baseChangeFunctor B hX hS f)
         (fun i j => bigFppfOverChosenPullback B hS (E.f i) (E.f j))
         (fun i j k => bigFppfOverChosenPullback₃ B hS (E.f i) (E.f j) (E.f k))
@@ -347,12 +347,12 @@ private theorem exists_quasicoherentDescentData
         (fun i => (Stacks.Picard.picardRepresentative
           (baseChange B hX hS f (E.X i)).toRingedSpace (x i)).obj)
         (fun {V} q {i j} a b ha hb =>
-          Stacks.Picard.normalizedHom (F := modulePullbackPseudofunctor)
-            (BigFppfOver.toScheme B S hS) (baseChangeFunctor B hX hS f)
+          Stacks.Picard.normalizedHom (F := AlgebraicGeometry.modulePullbackPseudofunctor)
+            (AlgebraicGeometry.BigFppfOver.toScheme B S hS) (baseChangeFunctor B hX hS f)
             (baseChangeSectionNatTrans B hX hS f σ hσ) E.f
             (fun i => (Stacks.Picard.picardRepresentative
               (baseChange B hX hS f (E.X i)).toRingedSpace (x i)).obj)
-            (SheafOfModules.unit ((BigFppfOver.toScheme B S hS).obj T).ringCatSheaf)
+            (SheafOfModules.unit ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T).ringCatSheaf)
             (fun i =>
               (nonempty_sectionTrivialization B hX hS f σ hσ (E.f i) (x i) (hx0 i)).some)
             (fun {V'} q' {i' j'} a' b' ha' hb' =>
@@ -384,21 +384,21 @@ Effectivity of fpqc descent produces a module on `X_T`, invertible because its p
 and its class restricts to the given section on the covering family. -/
 @[stacks 0B9N "surjectivity"]
 theorem surjective_toPicardFunctorHom
-    (hOiso : ∀ U : BigFppfOver B S hS,
+    (hOiso : ∀ U : AlgebraicGeometry.BigFppfOver B S hS,
       IsIso (baseChangeProj B hX hS f U).toLRSHom.toHom.c)
-    (T : BigFppfOver B S hS) :
+    (T : AlgebraicGeometry.BigFppfOver B S hS) :
     Function.Surjective (toPicardFunctorHom B hX hS f T) := by
   classical
   intro y
   obtain ⟨E, hE, x, hx0, hxy⟩ := exists_isCovering_normalizedClass B hX hS f σ hσ T y
-  have hfun : ∀ {V : BigFppfOver B S hS} {i : E.I₀} (a : V ⟶ E.X i),
+  have hfun : ∀ {V : AlgebraicGeometry.BigFppfOver B S hS} {i : E.I₀} (a : V ⟶ E.X i),
       (picardFunctor B hX hS f).map (op a)
           ((picardFunctor B hX hS f).map (op (E.f i)) y) =
         (picardFunctor B hX hS f).map (op (a ≫ E.f i)) y := by
     intro V i a
     have hop : (op (E.f i) ≫ op a : Opposite.op T ⟶ Opposite.op V) = op (a ≫ E.f i) := rfl
     rw [← ConcreteCategory.comp_apply, ← Functor.map_comp, hop]
-  have hnorm : ∀ (V : BigFppfOver B S hS) (i : E.I₀) (a : V ⟶ E.X i),
+  have hnorm : ∀ (V : AlgebraicGeometry.BigFppfOver B S hS) (i : E.I₀) (a : V ⟶ E.X i),
       Stacks.Picard.schemePullbackClass (baseChangeSection B hX hS f σ hσ V)
         (picardMap B hX hS f a (x i)) = 0 := by
     intro V i a
@@ -406,8 +406,8 @@ theorem surjective_toPicardFunctorHom
       show Stacks.Picard.schemePullbackClass
         (baseChangeSection B hX hS f σ hσ (E.X i)) (x i) = 0 from hx0 i]
     exact map_zero (Stacks.Picard.schemePullbackClassHom
-      ((BigFppfOver.toScheme B S hS).map a))
-  have hagree : ∀ (V : BigFppfOver B S hS) (i j : E.I₀) (a : V ⟶ E.X i) (b : V ⟶ E.X j),
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map a))
+  have hagree : ∀ (V : AlgebraicGeometry.BigFppfOver B S hS) (i j : E.I₀) (a : V ⟶ E.X i) (b : V ⟶ E.X j),
       a ≫ E.f i = b ≫ E.f j →
       picardMap B hX hS f a (x i) = picardMap B hX hS f b (x j) := by
     intro V i j a b hab

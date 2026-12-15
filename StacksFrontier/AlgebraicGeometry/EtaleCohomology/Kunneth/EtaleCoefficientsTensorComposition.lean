@@ -101,14 +101,14 @@ theorem pullbackTensorIso_comp (p : W ⟶ X) (f : X ⟶ Y) :
             (Functor.uncurry.obj (tensor Λ W)) := by
   let := Stacks.Cohomology.DerivedPullbackOnRingedTopoi.hasLeftDerivedFunctor_pullbackOnHomotopy
     (X := ringedTopos Λ W) (Y := ringedTopos Λ Y) ((ringedToposHom Λ f).comp (ringedToposHom Λ p))
-    (RingedToposSiteHom.isMorphismOfSites_comp_u _ _ (isMorphismOfSites_ringedToposHom Λ p)
+    (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u _ _ (isMorphismOfSites_ringedToposHom Λ p)
       (isMorphismOfSites_ringedToposHom Λ f))
   have h1 := Stacks.Sheaves.DerivedPullback.derivedPullbackTensorIso_comp
     (ringedToposHom Λ p) (ringedToposHom Λ f) (isMorphismOfSites_ringedToposHom Λ p)
     (isMorphismOfSites_ringedToposHom Λ f)
   have h2 := Stacks.Sheaves.DerivedPullback.derivedPullbackTensorIso_isoOfIso
     (fSharpCompatible_comp Λ p f)
-    (RingedToposSiteHom.isMorphismOfSites_comp_u _ _ (isMorphismOfSites_ringedToposHom Λ p)
+    (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u _ _ (isMorphismOfSites_ringedToposHom Λ p)
       (isMorphismOfSites_ringedToposHom Λ f)) (isMorphismOfSites_ringedToposHom Λ (p ≫ f))
   have h2' : Functor.whiskerLeft (Functor.uncurry.obj (tensor Λ Y))
         (derivedPullbackIsoOfIso (fSharpCompatible_comp Λ p f)).hom ≫
@@ -119,7 +119,7 @@ theorem pullbackTensorIso_comp (p : W ⟶ X) (f : X ⟶ Y) :
           (isMorphismOfSites_ringedToposHom Λ f)).hom ≫
       (Stacks.Sheaves.DerivedPullback.derivedPullbackTensorIso
         ((ringedToposHom Λ f).comp (ringedToposHom Λ p))
-        (RingedToposSiteHom.isMorphismOfSites_comp_u _ _ (isMorphismOfSites_ringedToposHom Λ p)
+        (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u _ _ (isMorphismOfSites_ringedToposHom Λ p)
           (isMorphismOfSites_ringedToposHom Λ f))).hom = _ := h1
   simp only [pullbackCompIso, Iso.trans_hom, Functor.whiskerLeft_comp, Category.assoc]
   rw [h2', reassoc_of% h1', ← Functor.whiskerRight_comp]

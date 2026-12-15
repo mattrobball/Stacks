@@ -38,14 +38,16 @@ functions.
 * [Stacks Project, Tag 01D3](https://stacks.math.columbia.edu/tag/01D3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of commutative rings whose carriers agree and which acts as the transport of that
 agreement is the identity, after the two objects of `CommRingCat` are identified. -/
@@ -62,7 +64,7 @@ private theorem commRingCat_hom_heq_id {A B : CommRingCat} (g : A ⟶ B)
 
 namespace BigEtaleSpaceSite
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S)
 
 /-- The big étale site of an algebraic space together with its sheaf of global regular
 functions, as a ringed topos. -/
@@ -122,3 +124,4 @@ end BigEtaleSpaceSite
 end AlgebraicGeometry
 
 end
+end Stacks

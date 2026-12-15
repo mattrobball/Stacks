@@ -67,59 +67,59 @@ of a morphism of `S`-schemes along the `n`-fold absolute Frobenius of `S`. -/
   sga "3 VIIA 4.1.3" "partial",
   sga "4½ Rapport 1.3" "more general",
   sga "5 XV 1.Proposition1" "At n = 1"]
-public theorem nFoldRelativeFrobenius_naturality (S : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+public theorem _root_.Stacks.AlgebraicGeometry.nFoldRelativeFrobenius_naturality (S : Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hS : IsInCharacteristic S p) (n : ℕ) {X Y : CategoryTheory.Over S} (f : X ⟶ Y) :
-    nFoldRelativeFrobenius S p hS n X ≫
-        (CategoryTheory.Over.pullback (absoluteFrobeniusPow S p hS n)).map f =
-      f ≫ nFoldRelativeFrobenius S p hS n Y := by
+    Stacks.AlgebraicGeometry.nFoldRelativeFrobenius S p hS n X ≫
+        (CategoryTheory.Over.pullback (Stacks.AlgebraicGeometry.absoluteFrobeniusPow S p hS n)).map f =
+      f ≫ Stacks.AlgebraicGeometry.nFoldRelativeFrobenius S p hS n Y := by
   have hnat : ∀ (m : ℕ) {A B : Scheme.{u}} (g : A ⟶ B) (hA : IsInCharacteristic A p)
       (hB : IsInCharacteristic B p),
-      absoluteFrobeniusPow A p hA m ≫ g = g ≫ absoluteFrobeniusPow B p hB m := by
+      Stacks.AlgebraicGeometry.absoluteFrobeniusPow A p hA m ≫ g = g ≫ Stacks.AlgebraicGeometry.absoluteFrobeniusPow B p hB m := by
     intro m A B g hA hB
     induction m with
-    | zero => simp [absoluteFrobeniusPow]
+    | zero => simp [Stacks.AlgebraicGeometry.absoluteFrobeniusPow]
     | succ m ih =>
-        simp only [absoluteFrobeniusPow, pow_succ, End.mul_asHom]
-        change (absoluteFrobenius A p hA ≫ absoluteFrobeniusPow A p hA m) ≫ g =
-          g ≫ (absoluteFrobenius B p hB ≫ absoluteFrobeniusPow B p hB m)
+        simp only [Stacks.AlgebraicGeometry.absoluteFrobeniusPow, pow_succ, End.mul_asHom]
+        change (absoluteFrobenius A p hA ≫ Stacks.AlgebraicGeometry.absoluteFrobeniusPow A p hA m) ≫ g =
+          g ≫ (absoluteFrobenius B p hB ≫ Stacks.AlgebraicGeometry.absoluteFrobeniusPow B p hB m)
         rw [Category.assoc, ih, ← Category.assoc,
           absoluteFrobenius_naturality g p hA hB, Category.assoc]
   ext
   apply pullback.hom_ext
-  · have hlift : ((CategoryTheory.Over.pullback (absoluteFrobeniusPow S p hS n)).map f).left ≫
-        pullback.fst Y.hom (absoluteFrobeniusPow S p hS n) =
-          pullback.fst X.hom (absoluteFrobeniusPow S p hS n) ≫ f.left :=
+  · have hlift : ((CategoryTheory.Over.pullback (Stacks.AlgebraicGeometry.absoluteFrobeniusPow S p hS n)).map f).left ≫
+        pullback.fst Y.hom (Stacks.AlgebraicGeometry.absoluteFrobeniusPow S p hS n) =
+          pullback.fst X.hom (Stacks.AlgebraicGeometry.absoluteFrobeniusPow S p hS n) ≫ f.left :=
       pullback.lift_fst _ _ _
     rw [CategoryTheory.Over.comp_left, Category.assoc, hlift, ← Category.assoc,
-      nFoldRelativeFrobenius_fst, CategoryTheory.Over.comp_left, Category.assoc,
-      nFoldRelativeFrobenius_fst]
+      Stacks.AlgebraicGeometry.nFoldRelativeFrobenius_fst, CategoryTheory.Over.comp_left, Category.assoc,
+      Stacks.AlgebraicGeometry.nFoldRelativeFrobenius_fst]
     exact hnat n f.left _ _
-  · have hlift : ((CategoryTheory.Over.pullback (absoluteFrobeniusPow S p hS n)).map f).left ≫
-        pullback.snd Y.hom (absoluteFrobeniusPow S p hS n) =
-          pullback.snd X.hom (absoluteFrobeniusPow S p hS n) :=
+  · have hlift : ((CategoryTheory.Over.pullback (Stacks.AlgebraicGeometry.absoluteFrobeniusPow S p hS n)).map f).left ≫
+        pullback.snd Y.hom (Stacks.AlgebraicGeometry.absoluteFrobeniusPow S p hS n) =
+          pullback.snd X.hom (Stacks.AlgebraicGeometry.absoluteFrobeniusPow S p hS n) :=
       pullback.lift_snd _ _ _
     rw [CategoryTheory.Over.comp_left, Category.assoc, hlift, CategoryTheory.Over.comp_left,
-      Category.assoc, nFoldRelativeFrobenius_snd, nFoldRelativeFrobenius_snd,
+      Category.assoc, Stacks.AlgebraicGeometry.nFoldRelativeFrobenius_snd, Stacks.AlgebraicGeometry.nFoldRelativeFrobenius_snd,
       CategoryTheory.Over.w]
 
 /-- For an étale `S`-scheme and `n ≠ 0` the `n`-fold relative Frobenius is an isomorphism. -/
 @[sga "4½ Fonctions_L 3.4" "more general",
   sga "4½ Rapport 1.2" "special case",
   sga "5 XV 1.Proposition2" "more general"]
-public theorem isIso_nFoldRelativeFrobenius_of_etale (S : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+public theorem _root_.Stacks.AlgebraicGeometry.isIso_nFoldRelativeFrobenius_of_etale (S : Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hS : IsInCharacteristic S p) (X : CategoryTheory.Over S) [Etale X.hom] {n : ℕ} (hn : n ≠ 0) :
-    IsIso (nFoldRelativeFrobenius S p hS n X) := by
+    IsIso (Stacks.AlgebraicGeometry.nFoldRelativeFrobenius S p hS n X) := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
-  rw [nFoldRelativeFrobenius_eq_successiveRelativeFrobenius]
+  rw [Stacks.AlgebraicGeometry.nFoldRelativeFrobenius_eq_successiveRelativeFrobenius]
   induction m with
   | zero =>
-      dsimp [successiveRelativeFrobenius]
+      dsimp [Stacks.AlgebraicGeometry.successiveRelativeFrobenius]
       infer_instance
   | succ m ih =>
-      have : Etale (nFoldFrobeniusTwist S p hS (m + 1) X).hom := by
-        dsimp [nFoldFrobeniusTwist]
+      have : Etale (Stacks.AlgebraicGeometry.nFoldFrobeniusTwist S p hS (m + 1) X).hom := by
+        dsimp [Stacks.AlgebraicGeometry.nFoldFrobeniusTwist]
         infer_instance
-      dsimp [successiveRelativeFrobenius]
+      dsimp [Stacks.AlgebraicGeometry.successiveRelativeFrobenius]
       exact IsIso.comp_isIso' (ih (Nat.succ_ne_zero m)) inferInstance
 
 end AlgebraicGeometry
@@ -140,20 +140,20 @@ morphism of `U`. -/
   sga "4½ Fonctions_L 3.4" "more general",
   sga "4½ Rapport 1.2" "special case"]
 public def absoluteFrobeniusPowEtaleSiteIsoApp (U : X.Etale) :
-    U ≅ (smallEtaleBaseChange (absoluteFrobeniusPow X p hX n)).obj U :=
+    U ≅ (smallEtaleBaseChange (AlgebraicGeometry.absoluteFrobeniusPow X p hX n)).obj U :=
   have : AlgebraicGeometry.Etale (CategoryTheory.Over.mk U.hom).hom := U.prop
-  have := isIso_nFoldRelativeFrobenius_of_etale X p hX (CategoryTheory.Over.mk U.hom) hn
+  have := AlgebraicGeometry.isIso_nFoldRelativeFrobenius_of_etale X p hX (CategoryTheory.Over.mk U.hom) hn
   MorphismProperty.Over.isoMk
     ((CategoryTheory.Over.forget X).mapIso
-      (asIso (nFoldRelativeFrobenius X p hX n (CategoryTheory.Over.mk U.hom))))
-    (nFoldRelativeFrobenius_snd X p hX n (CategoryTheory.Over.mk U.hom))
+      (asIso (AlgebraicGeometry.nFoldRelativeFrobenius X p hX n (CategoryTheory.Over.mk U.hom))))
+    (AlgebraicGeometry.nFoldRelativeFrobenius_snd X p hX n (CategoryTheory.Over.mk U.hom))
 
 /-- The underlying morphism of schemes of the iterated Frobenius comparison at `U` is the
 `n`-fold relative Frobenius of `U` over `X`. -/
 @[simp]
 public lemma absoluteFrobeniusPowEtaleSiteIsoApp_hom_left (U : X.Etale) :
     (absoluteFrobeniusPowEtaleSiteIsoApp X p hX hn U).hom.left =
-      (nFoldRelativeFrobenius X p hX n (CategoryTheory.Over.mk U.hom)).left := rfl
+      (AlgebraicGeometry.nFoldRelativeFrobenius X p hX n (CategoryTheory.Over.mk U.hom)).left := rfl
 
 /-- For a scheme `X` of characteristic `p` and `n ≠ 0`, base change along the `n`-fold absolute
 Frobenius of `X` is isomorphic to the identity functor of the small étale site of `X`. The
@@ -162,9 +162,9 @@ isomorphism at an étale `X`-scheme `U` is the `n`-fold relative Frobenius of `U
   sga "4½ Fonctions_L 3.4" "more general",
   sga "4½ Rapport 1.2" "special case"]
 public def absoluteFrobeniusPowEtaleSiteIso :
-    𝟭 X.Etale ≅ smallEtaleBaseChange (absoluteFrobeniusPow X p hX n) :=
+    𝟭 X.Etale ≅ smallEtaleBaseChange (AlgebraicGeometry.absoluteFrobeniusPow X p hX n) :=
   NatIso.ofComponents (absoluteFrobeniusPowEtaleSiteIsoApp X p hX hn) fun {U V} f ↦
-    MorphismProperty.Over.Hom.ext (congrArg CommaMorphism.left (nFoldRelativeFrobenius_naturality
+    MorphismProperty.Over.Hom.ext (congrArg CommaMorphism.left (AlgebraicGeometry.nFoldRelativeFrobenius_naturality
       X p hX n (CategoryTheory.Over.homMk f.left (MorphismProperty.Over.w f) :
         CategoryTheory.Over.mk U.hom ⟶ CategoryTheory.Over.mk V.hom))).symm
 
@@ -173,17 +173,17 @@ projection is the `n`-fold absolute Frobenius of `U`. -/
 @[reassoc (attr := simp)]
 public lemma absoluteFrobeniusPowEtaleSiteIso_hom_app_left_fst (U : X.Etale) :
     ((absoluteFrobeniusPowEtaleSiteIso X p hX hn).hom.app U).left ≫
-        pullback.fst U.hom (absoluteFrobeniusPow X p hX n) =
-      absoluteFrobeniusPow U.left p (isInCharacteristic_of_hom U.hom p hX) n :=
-  nFoldRelativeFrobenius_fst X p hX n (CategoryTheory.Over.mk U.hom)
+        pullback.fst U.hom (AlgebraicGeometry.absoluteFrobeniusPow X p hX n) =
+      AlgebraicGeometry.absoluteFrobeniusPow U.left p (AlgebraicGeometry.isInCharacteristic_of_hom U.hom p hX) n :=
+  AlgebraicGeometry.nFoldRelativeFrobenius_fst X p hX n (CategoryTheory.Over.mk U.hom)
 
 /-- The component of the iterated Frobenius site isomorphism at `U` followed by the second
 projection is the structure morphism of `U`. -/
 @[reassoc (attr := simp)]
 public lemma absoluteFrobeniusPowEtaleSiteIso_hom_app_left_snd (U : X.Etale) :
     ((absoluteFrobeniusPowEtaleSiteIso X p hX hn).hom.app U).left ≫
-        pullback.snd U.hom (absoluteFrobeniusPow X p hX n) = U.hom :=
-  nFoldRelativeFrobenius_snd X p hX n (CategoryTheory.Over.mk U.hom)
+        pullback.snd U.hom (AlgebraicGeometry.absoluteFrobeniusPow X p hX n) = U.hom :=
+  AlgebraicGeometry.nFoldRelativeFrobenius_snd X p hX n (CategoryTheory.Over.mk U.hom)
 
 end SitePow
 
@@ -196,7 +196,7 @@ variable {k : Type u} [Field k] [Fintype k] (X : CategoryTheory.Over (Spec (.of 
 Frobenius. -/
 public lemma geometricFrobenius_left_eq_absoluteFrobeniusPow :
     (Stacks.Frobenius.geometricFrobenius X p f hcard).left =
-      absoluteFrobeniusPow X.left p (Stacks.Frobenius.isInCharacteristic_of_over X) f := rfl
+      AlgebraicGeometry.absoluteFrobeniusPow X.left p (Stacks.Frobenius.isInCharacteristic_of_over X) f := rfl
 
 /-- For a scheme `X` over a finite field with `p ^ f` elements, base change along the geometric
 Frobenius `π_X` is isomorphic to the identity functor of the small étale site of `X`. The
@@ -218,9 +218,9 @@ projection is the `f`-fold absolute Frobenius of `U`. -/
 public lemma geometricFrobeniusEtaleSiteIso_hom_app_left_fst (U : X.left.Etale) :
     ((geometricFrobeniusEtaleSiteIso X p f hcard).hom.app U).left ≫
         pullback.fst U.hom (Stacks.Frobenius.geometricFrobenius X p f hcard).left =
-      absoluteFrobeniusPow U.left p
-        (isInCharacteristic_of_hom U.hom p (Stacks.Frobenius.isInCharacteristic_of_over X)) f :=
-  nFoldRelativeFrobenius_fst X.left p (Stacks.Frobenius.isInCharacteristic_of_over X) f
+      AlgebraicGeometry.absoluteFrobeniusPow U.left p
+        (AlgebraicGeometry.isInCharacteristic_of_hom U.hom p (Stacks.Frobenius.isInCharacteristic_of_over X)) f :=
+  AlgebraicGeometry.nFoldRelativeFrobenius_fst X.left p (Stacks.Frobenius.isInCharacteristic_of_over X) f
     (CategoryTheory.Over.mk U.hom)
 
 /-- The component `γ_U` of the geometric Frobenius site isomorphism followed by the second
@@ -229,7 +229,7 @@ projection is the structure morphism of `U`. -/
 public lemma geometricFrobeniusEtaleSiteIso_hom_app_left_snd (U : X.left.Etale) :
     ((geometricFrobeniusEtaleSiteIso X p f hcard).hom.app U).left ≫
         pullback.snd U.hom (Stacks.Frobenius.geometricFrobenius X p f hcard).left = U.hom :=
-  nFoldRelativeFrobenius_snd X.left p (Stacks.Frobenius.isInCharacteristic_of_over X) f
+  AlgebraicGeometry.nFoldRelativeFrobenius_snd X.left p (Stacks.Frobenius.isInCharacteristic_of_over X) f
     (CategoryTheory.Over.mk U.hom)
 
 end GeometricFrobeniusSite

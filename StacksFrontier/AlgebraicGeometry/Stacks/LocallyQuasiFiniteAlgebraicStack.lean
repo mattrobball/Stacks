@@ -64,15 +64,17 @@ this chapter — `AlgebraicGeometry.Stack.AlgebraicStacks.IsProper` (**Stacks 0C
 * [Stacks Project, Tag 06PU](https://stacks.math.columbia.edu/tag/06PU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 06PU.** A 1-morphism `f : 𝒳 ⟶ 𝒴` of algebraic stacks over `S` *is locally
 quasi-finite* when it is quasi-DM (**Stacks 04YW**), locally of finite type (**Stacks 06FS**,
@@ -86,8 +88,8 @@ carry the topology of **Stacks 04XL**. -/
 @[stacks 06PU]
 abbrev IsLocallyQuasiFinite {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) : Prop :=
   IsQuasiDMWithRepresentableDiagonal B S hS f ∧ IsLocallyOfFiniteType B S hS f ∧
-    ∀ (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-      (toBase : Spec (.of k) ⟶ S)
+    ∀ (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+      (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
       (g : Stack.schemeStack.{u, w} B S hS (Over.mk (⟨toBase⟩ : B.obj hk ⟶ B.obj hS)) ⟶ 𝒴),
       letI := Stack.pointTopology B S hS
         (Stack.twoFibreProductSquareAlgebraicStacks B S hS f g).pt.val
@@ -99,3 +101,4 @@ abbrev IsLocallyQuasiFinite {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

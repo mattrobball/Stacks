@@ -34,22 +34,24 @@ These are private, unregistered helpers for Stacks 0D23.
 * `AlgebraicGeometry.Space.DescentStratum.isFiniteLocallyFreeOfIntRank_pushforward_of_hasDescentAt`
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.DescentStratum
+open scoped _root_.AlgebraicGeometry
 
 open BottomRankLocus
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Ranks of modules -/
 
@@ -123,7 +125,7 @@ theorem surjective_pointsMap_snd
     (hiso : ∀ {Y' : AlgebraicSpaces B S hS} (g : Y' ⟶ Y),
       IsIso (structureSharp B S hS (pullback.snd f g)))
     {Y' : AlgebraicSpaces B S hS} (g : Y' ⟶ Y) :
-    Function.Surjective (pointsMap B S hS (pullback f g).obj (pullback.snd f g).hom) := by
+    Function.Surjective (pointsMap B S hS (Limits.pullback f g).obj (pullback.snd f g).hom) := by
   intro y
   obtain ⟨p, rfl⟩ := Quot.exists_rep y
   let T := p.siteObject
@@ -136,10 +138,10 @@ theorem surjective_pointsMap_snd
     (((BigFppfOver.toScheme B S hS).obj T).presheaf.germ ⊤ t trivial).hom.domain_nontrivial
   have : Nontrivial (globalFunctions B S hS (yoneda.obj T)) :=
     (reprGlobalFunctionsEquiv B S hS T).toEquiv.nontrivial
-  have : Nontrivial (globalFunctions B S hS (pullback f (s ≫ g)).obj) :=
+  have : Nontrivial (globalFunctions B S hS (Limits.pullback f (s ≫ g)).obj) :=
     ⟨⟨_, _, fun h => zero_ne_one (hb.1 ((map_zero _).trans (h.trans (map_one _).symm)))⟩⟩
-  obtain ⟨w⟩ := nonempty_points_of_nontrivial_globalFunctions (F := (pullback f (s ≫ g)).obj)
-  let φ : pullback f (s ≫ g) ⟶ pullback f g :=
+  obtain ⟨w⟩ := nonempty_points_of_nontrivial_globalFunctions (F := (Limits.pullback f (s ≫ g)).obj)
+  let φ : Limits.pullback f (s ≫ g) ⟶ Limits.pullback f g :=
     pullback.lift (pullback.fst f (s ≫ g)) (pullback.snd f (s ≫ g) ≫ s)
       (by rw [pullback.condition, Category.assoc])
   refine ⟨pointsMap B S hS _ φ.hom w, ?_⟩
@@ -228,3 +230,4 @@ theorem isFiniteLocallyFreeOfIntRank_pushforward_of_hasDescentAt
 end AlgebraicGeometry.Space.DescentStratum
 
 end
+end Stacks

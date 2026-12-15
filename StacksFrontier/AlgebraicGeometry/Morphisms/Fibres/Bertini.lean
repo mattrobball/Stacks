@@ -39,9 +39,11 @@ are indexed by `Bool`, with `false` the variable linear combination and `true` t
 * [Jou, pages 71–72]
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Algebra
+open scoped _root_.Algebra
 
 universe u
 
@@ -912,3 +914,4 @@ theorem isGeometricallyIrreducible_adjoin_linearCombination
 end Algebra
 
 end
+end Stacks

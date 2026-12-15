@@ -51,6 +51,7 @@ field of the comparison, so a separate declaration for the identifications could
 * [Stacks Project, Lemma 60.21.1, Tag 07LF](https://stacks.math.columbia.edu/tag/07LF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
@@ -140,3 +141,4 @@ public noncomputable def tensorPowerDifferentialsLevelLinearEquiv (n : ℕ) :
 end Crystalline
 
 end
+end Stacks

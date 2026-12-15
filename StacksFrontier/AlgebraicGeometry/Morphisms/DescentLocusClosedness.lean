@@ -60,9 +60,10 @@ uses the a priori stronger Mathlib condition `AlgebraicGeometry.GeometricallyInt
 * [Stacks Project, Tag 02JQ](https://stacks.math.columbia.edu/tag/02JQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
@@ -71,10 +72,11 @@ open AlgebraicGeometry.ProperFlatBaseChange
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace IsDescentLocus
 
-variable {X S : Scheme.{u}} {f : X ⟶ S}
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
   {E : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)}
   {Z : Over S}
 
@@ -92,42 +94,42 @@ is supplied, for an invertible module and a morphism with geometrically integral
 `AlgebraicGeometry.ValuativeTriviality.isTrivial_of_isTrivial_genericFiber`. -/
 theorem isClosedImmersion_hom_of_valuationRing (hZ : IsDescentLocus f E Z)
     (H : ∀ (A : Type u) [CommRing A] [IsDomain A] [ValuationRing A]
-      (K : Type u) [Field K] [Algebra A K] [IsFractionRing A K] (h : Spec (.of A) ⟶ S),
-      DescendsFromBase f E (Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ h) →
+      (K : Type u) [Field K] [Algebra A K] [IsFractionRing A K] (h : AlgebraicGeometry.Spec (.of A) ⟶ S),
+      DescendsFromBase f E (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ h) →
         DescendsFromBase f E h) :
-    IsClosedImmersion Z.hom := by
+    AlgebraicGeometry.IsClosedImmersion Z.hom := by
   have := hZ.isImmersion
-  have : QuasiCompact Z.hom := hZ.finitePresentation.2.1
+  have : AlgebraicGeometry.QuasiCompact Z.hom := hZ.finitePresentation.2.1
   refine isClosedImmersion_of_valuationRing Z.hom fun A _ _ _ K _ _ _ g h hgh => ?_
   obtain ⟨k, hk⟩ := (hZ.factorsThrough_iff h).2
     (H A K h ((hZ.factorsThrough_iff _).1 ⟨g, hgh⟩))
-  exact ⟨k (IsLocalRing.closedPoint A), by rw [← hk]; exact (Scheme.Hom.comp_apply k Z.hom _).symm⟩
+  exact ⟨k (IsLocalRing.closedPoint A), by rw [← hk]; exact (AlgebraicGeometry.Scheme.Hom.comp_apply k Z.hom _).symm⟩
 
 end IsDescentLocus
 
 /-- **An invertible module isomorphic to a free module is trivial**, on a nonempty scheme. -/
-theorem nonempty_iso_unit_of_iso_free {Y : Scheme.{u}} [Nonempty Y] (M : Y.Modules)
+theorem nonempty_iso_unit_of_iso_free {Y : AlgebraicGeometry.Scheme.{u}} [Nonempty Y] (M : Y.Modules)
     [Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property M] {I : Type u}
     (e : M ≅ SheafOfModules.free (R := Y.ringCatSheaf) I) :
     Nonempty (M ≅ SheafOfModules.unit Y.ringCatSheaf) := by
   obtain ⟨y⟩ := ‹Nonempty Y›
   let K : Type u := Y.residueField y
-  let ι : Spec (.of K) ⟶ Y := Y.fromSpecResidueField y
-  have : Stacks.SheafOfModules.IsInvertible (Spec (.of K)).presheaf
-      (structureSheafRing (Spec (.of K)).toRingedSpace).property
+  let ι : AlgebraicGeometry.Spec (.of K) ⟶ Y := Y.fromSpecResidueField y
+  have : Stacks.SheafOfModules.IsInvertible (AlgebraicGeometry.Spec (.of K)).presheaf
+      (structureSheafRing (AlgebraicGeometry.Spec (.of K)).toRingedSpace).property
       ((modulePullback ι.toLRSHom.toShHom).obj M) :=
     modulePullback_isInvertible_scheme ι M
   obtain ⟨t⟩ := Stacks.PicardUFD.isTrivial_of_isInvertible_spec K
     ((modulePullback ι.toLRSHom.toShHom).obj M)
-  let e' : SheafOfModules.unit (Spec (.of K)).ringCatSheaf ≅
-      SheafOfModules.free (R := (Spec (.of K)).ringCatSheaf) I :=
+  let e' : SheafOfModules.unit (AlgebraicGeometry.Spec (.of K)).ringCatSheaf ≅
+      SheafOfModules.free (R := (AlgebraicGeometry.Spec (.of K)).ringCatSheaf) I :=
     t.symm ≪≫ (modulePullback ι.toLRSHom.toShHom).mapIso e ≪≫
       modulePullbackObjFreeIso ι.toLRSHom.toShHom I
   let R : CommRingCat.{u} := CommRingCat.of K
   let φ : ModuleCat.of R R ≅ ModuleCat.of R (I →₀ R) :=
-    tilde.toTildeΓNatIso.app (ModuleCat.of R R) ≪≫
-      moduleSpecΓFunctor.mapIso (tildeSelf ≪≫ e' ≪≫ (tildeFinsupp I).symm) ≪≫
-      (tilde.toTildeΓNatIso.app _).symm
+    AlgebraicGeometry.tilde.toTildeΓNatIso.app (ModuleCat.of R R) ≪≫
+      AlgebraicGeometry.moduleSpecΓFunctor.mapIso (AlgebraicGeometry.tildeSelf ≪≫ e' ≪≫ (AlgebraicGeometry.tildeFinsupp I).symm) ≪≫
+      (AlgebraicGeometry.tilde.toTildeΓNatIso.app _).symm
   have hrk := φ.toLinearEquiv.rank_eq
   rw [Module.rank_self, rank_finsupp_self, Cardinal.lift_id] at hrk
   obtain ⟨_, hne⟩ := Cardinal.eq_one_iff_unique.1 hrk.symm
@@ -137,13 +139,13 @@ theorem nonempty_iso_unit_of_iso_free {Y : Scheme.{u}} [Nonempty Y] (M : Y.Modul
 /-- **A module descending along a point of the base is trivial there**, when it is invertible
 and the fibre is nonempty: the descended module on the spectrum of a field is free, and an
 invertible module isomorphic to a free one is trivial. -/
-theorem nonempty_iso_unit_of_descendsFromBase {X S : Scheme.{u}} (f : X ⟶ S) (E : X.Modules)
+theorem nonempty_iso_unit_of_descendsFromBase {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (E : X.Modules)
     [Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property E] (K : Type u) [Field K]
-    (k : Spec (.of K) ⟶ S) [Nonempty ↥(pullback f k)] (h : DescendsFromBase f E k) :
+    (k : AlgebraicGeometry.Spec (.of K) ⟶ S) [Nonempty ↥(Limits.pullback f k)] (h : DescendsFromBase f E k) :
     Nonempty ((modulePullback (pullback.fst f k).toLRSHom.toShHom).obj E ≅
-      SheafOfModules.unit (pullback f k).ringCatSheaf) := by
+      SheafOfModules.unit (Limits.pullback f k).ringCatSheaf) := by
   obtain ⟨N, hN, ⟨e⟩⟩ := h
-  let N' : (Spec (.of K)).Modules := N
+  let N' : (AlgebraicGeometry.Spec (.of K)).Modules := N
   have : SheafOfModules.IsFiniteLocallyFree.{u, u, u} N' := hN
   have : N'.IsQuasicoherent :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isQuasicoherent_of_isFiniteLocallyFree N'
@@ -165,28 +167,28 @@ descent locus `Z` of `E` over `f` (Tag 0BDP) is closed in `S`: its structure mor
 immersion. -/
 @[stacks 0BF0]
 theorem IsDescentLocus.isClosedImmersion_hom_of_geometricallyIntegral
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsProper f] [Flat f] [LocallyOfFinitePresentation f]
-    (hO : ∀ {T : Scheme.{u}} (a : T ⟶ S),
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
+    (hO : ∀ {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ S),
       IsIso (structureSheafHom (pullback.snd f a).toLRSHom.toShHom))
     (E : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property E]
-    (hgeom : ∀ (k : Type u) [Field k] [IsAlgClosed k] (s : Spec (.of k) ⟶ S),
-      IsIntegral (pullback f s))
+    (hgeom : ∀ (k : Type u) [Field k] [IsAlgClosed k] (s : AlgebraicGeometry.Spec (.of k) ⟶ S),
+      AlgebraicGeometry.IsIntegral (Limits.pullback f s))
     {Z : Over S} (hZ : IsDescentLocus f E Z) :
-    IsClosedImmersion Z.hom := by
-  have : GeometricallyIntegral f := (geometricallyIntegral_iff_forall_isAlgClosed f).2 hgeom
+    AlgebraicGeometry.IsClosedImmersion Z.hom := by
+  have : AlgebraicGeometry.GeometricallyIntegral f := (geometricallyIntegral_iff_forall_isAlgClosed f).2 hgeom
   refine hZ.isClosedImmersion_hom_of_valuationRing fun A _ _ _ K _ _ _ h hK => ?_
-  set g : Spec (.of K) ⟶ Spec (.of A) := Spec.map (CommRingCat.ofHom (algebraMap A K))
-  let EA : (pullback f h).Modules := (modulePullback (pullback.fst f h).toLRSHom.toShHom).obj E
-  have : SheafOfModules.IsInvertible (pullback f h).presheaf (pullback f
+  set g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of A) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K))
+  let EA : (Limits.pullback f h).Modules := (modulePullback (pullback.fst f h).toLRSHom.toShHom).obj E
+  have : SheafOfModules.IsInvertible (Limits.pullback f h).presheaf (Limits.pullback f
       h).ringCatSheaf.property EA :=
     modulePullback_isInvertible_scheme (pullback.fst f h) E
   let φ := pullbackLeftPullbackSndIso f h g
   -- the generic fibre
-  have : IsIntegral (pullback f (g ≫ h)) :=
-    GeometricallyIntegral.geometrically_isIntegral _ _ _ (.of_hasPullback _ _)
+  have : AlgebraicGeometry.IsIntegral (Limits.pullback f (g ≫ h)) :=
+    AlgebraicGeometry.GeometricallyIntegral.geometrically_isIntegral _ _ _ (.of_hasPullback _ _)
   obtain ⟨t⟩ := nonempty_iso_unit_of_descendsFromBase f E K (g ≫ h) hK
-  have hgen : SheafOfModules.IsTrivial (pullback (pullback.snd f h) g).presheaf
-      (pullback (pullback.snd f h) g).ringCatSheaf.property
+  have hgen : SheafOfModules.IsTrivial (Limits.pullback (pullback.snd f h) g).presheaf
+      (Limits.pullback (pullback.snd f h) g).ringCatSheaf.property
       ((modulePullback (pullback.fst (pullback.snd f h) g).toLRSHom.toShHom).obj EA) := by
     have hfst : pullback.fst (pullback.snd f h) g ≫ pullback.fst f h =
         φ.hom ≫ pullback.fst f (g ≫ h) := (pullbackLeftPullbackSndIso_hom_fst f h g).symm
@@ -197,17 +199,17 @@ theorem IsDescentLocus.isClosedImmersion_hom_of_geometricallyIntegral
       (modulePullback φ.hom.toLRSHom.toShHom).mapIso t ≪≫
       modulePullbackObjUnitIso φ.hom.toLRSHom.toShHom⟩
     have hsh := congrArg (fun k => k.toLRSHom.toShHom) hfst
-    simp only [Scheme.Hom.comp_toLRSHom, LocallyRingedSpace.comp_toShHom] at hsh
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_toLRSHom, AlgebraicGeometry.LocallyRingedSpace.comp_toShHom] at hsh
     rw [hsh]
   have hΓ : Function.Bijective (pullback.snd (pullback.snd f h) g).appTop.hom := by
     have e1 : pullback.snd (pullback.snd f h) g = φ.hom ≫ pullback.snd f (g ≫ h) :=
       (pullbackLeftPullbackSndIso_hom_snd f h g).symm
-    rw [e1, Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.coe_comp]
+    rw [e1, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.coe_comp]
     have : IsIso φ.hom.appTop := inferInstanceAs (IsIso (φ.hom.app ⊤))
     exact (ConcreteCategory.bijective_of_isIso φ.hom.appTop).comp
       (bijective_appTop_of_isIso_structureSheafHom _ (hO (g ≫ h)))
-  have : IsIntegral ((pullback.snd f h).fiber (IsLocalRing.closedPoint A)) :=
-    GeometricallyIntegral.geometrically_isIntegral _ _ _ (.of_hasPullback _ _)
+  have : AlgebraicGeometry.IsIntegral ((pullback.snd f h).fiber (IsLocalRing.closedPoint A)) :=
+    AlgebraicGeometry.GeometricallyIntegral.geometrically_isIntegral _ _ _ (.of_hasPullback _ _)
   obtain ⟨tA⟩ := ValuativeTriviality.isTrivial_of_isTrivial_genericFiber (pullback.snd f h)
     K EA hgen hΓ
   exact descendsFromBase_of_nonempty_iso_unit f E h ⟨tA⟩
@@ -217,3 +219,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

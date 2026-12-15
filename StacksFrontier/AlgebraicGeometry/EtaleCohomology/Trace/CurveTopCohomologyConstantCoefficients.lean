@@ -110,7 +110,7 @@ variable {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}} (f : X ⟶ Spec (.o
 /-- `M ↦ H²(X_k̄, M_X)`, for `X` proper over `k` compactified by itself. -/
 abbrev constantTopCohomology : ModuleCat.{u + 1} (ZMod m) ⥤ ModuleCat.{u + 1} (ZMod m) :=
   constantSheaf X.smallEtaleTopology (ModuleCat.{u + 1} (ZMod m)) ⋙
-    compactSupportSheafCohomology (ZMod m) f (CompactificationOf.ofProper f) kbar 2
+    compactSupportSheafCohomology (ZMod m) f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar 2
 
 /-- The coefficient module `ℤ/m`, in the universe of the étale sheaves. -/
 abbrev unitCoefficients : ModuleCat.{u + 1} (ZMod m) :=
@@ -255,25 +255,25 @@ omit [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [NeZero m] in
 theorem compactSupportSheafFrobenius_constantTopCohomologyMap
     (c : (constantTopCohomology f kbar m).obj (unitCoefficients m)) (M : ModuleCat.{u + 1} (ZMod m))
     (v : M) :
-    ((compactSupportSheafFrobenius (ZMod m) f (CompactificationOf.ofProper f) kbar p q hcard 2).app
+    ((compactSupportSheafFrobenius (ZMod m) f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar p q hcard 2).app
         ((constantSheaf X.smallEtaleTopology (ModuleCat.{u + 1} (ZMod m))).obj M)).hom
         (constantTopCohomologyMap f kbar m c M v) =
       constantTopCohomologyMap f kbar m
-        (((compactSupportSheafFrobenius (ZMod m) f (CompactificationOf.ofProper f) kbar p q hcard
+        (((compactSupportSheafFrobenius (ZMod m) f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar p q hcard
           2).app ((constantSheaf X.smallEtaleTopology (ModuleCat.{u + 1} (ZMod m))).obj
             (unitCoefficients m))).hom c) M v :=
   congrArg (fun φ => φ.hom c) ((compactSupportSheafFrobenius (ZMod m) f
-    (CompactificationOf.ofProper f) kbar p q hcard 2).naturality
+    (AlgebraicGeometry.CompactificationOf.ofProper f) kbar p q hcard 2).naturality
       ((constantSheaf X.smallEtaleTopology (ModuleCat.{u + 1} (ZMod m))).map
         (coefficientPoint m v)))
 
-variable [IsAlgClosed kbar] [IsCurve k f]
-  [IsCurve kbar (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))]
+variable [IsAlgClosed kbar] [AlgebraicGeometry.IsCurve k f]
+  [AlgebraicGeometry.IsCurve kbar (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))]
   [Smooth (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))]
   [IsProper (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))]
 
 omit [Fintype k] [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  [IsCurve kbar (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))]
+  [AlgebraicGeometry.IsCurve kbar (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))]
   [Smooth (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))]
   [IsProper (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))] in
 /-- Every class of `H²(X_k̄, M_X)` is a sum of classes `v_*(x_v)`, `v ∈ M`. -/
@@ -284,9 +284,9 @@ theorem exists_eq_sum_constantTopCohomology_map (M : ModuleCat.{u + 1} (ZMod m))
   let T := constantTopCohomology f kbar m
   have : T.Additive := additive_constantTopCohomology f kbar m
   obtain ⟨F, P, ev, ins, _, hsplit, hins⟩ := exists_free_cover_coefficientPoint m M
-  have hdim : topologicalKrullDim X ≤ 1 := (IsCurve.topologicalKrullDim_eq_one (f := f)).le
+  have hdim : topologicalKrullDim X ≤ 1 := (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)).le
   obtain ⟨s, rfl⟩ := surjective_compactSupportSheafCohomology_two_map_of_epi f
-    (CompactificationOf.ofProper f) kbar m hdim
+    (AlgebraicGeometry.CompactificationOf.ofProper f) kbar m hdim
     ((constantSheaf X.smallEtaleTopology (ModuleCat.{u + 1} (ZMod m))).map P) t
   have hs : s = ∑ v : M, (T.map (ins v)).hom ((T.map (ev v)).hom s) := by
     have h := congrArg (fun φ => φ.hom s)
@@ -303,7 +303,7 @@ theorem exists_eq_sum_constantTopCohomology_map (M : ModuleCat.{u + 1} (ZMod m))
   rw [← T.map_comp, hins]
 
 omit [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  [IsCurve kbar (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))]
+  [AlgebraicGeometry.IsCurve kbar (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))]
   [Smooth (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))]
   [IsProper (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))] in
 /-- If `v ↦ v_*(c)` is surjective on `ℤ/m`, it is surjective on every finite `ℤ/m`-module. -/
@@ -332,7 +332,7 @@ with `π_X^* c = q c` such that `v ↦ v_*(c)` is a bijection `M ≅ H²(X_k̄, 
 `ℤ/m`-module `M`. -/
 theorem exists_constantTopCohomology_generator (hm : IsUnit (m : kbar)) :
     ∃ c : (constantTopCohomology f kbar m).obj (unitCoefficients m),
-      ((compactSupportSheafFrobenius (ZMod m) f (CompactificationOf.ofProper f) kbar p q hcard
+      ((compactSupportSheafFrobenius (ZMod m) f (AlgebraicGeometry.CompactificationOf.ofProper f) kbar p q hcard
           2).app ((constantSheaf X.smallEtaleTopology (ModuleCat.{u + 1} (ZMod m))).obj
             (unitCoefficients m))).hom c = (p ^ q : ℕ) • c ∧
       ∀ (M : ModuleCat.{u + 1} (ZMod m)) [Finite M],

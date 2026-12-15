@@ -97,11 +97,13 @@ module categories is needed anywhere below.
 * [Stacks Project, Tag 06TP](https://stacks.math.columbia.edu/tag/06TP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w t v₁ u₁ u₂
 
@@ -158,7 +160,7 @@ private theorem subsingleton_obj_X₂_of_shortExact [UnivLE.{max u₁ v₁, t}]
 
 end Sections
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS) (τ : SiteKind)
 
 /-- The full subcategory of `Mod(𝒳_τ, 𝒪_𝒳)` consisting of the parasitic modules of
@@ -258,3 +260,4 @@ instance isSerreClass_parasiticModules :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

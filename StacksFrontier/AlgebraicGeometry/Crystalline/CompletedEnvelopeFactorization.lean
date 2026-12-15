@@ -51,11 +51,12 @@ divided power `D`-algebra map with `τ(ξ_i) = z_i`; and `D⟨ξ_i⟩^∧` has a
 * [Stacks Project, Tag 07LH](https://stacks.math.columbia.edu/tag/07LH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Crystalline
 
-open DividedPowers
+open _root_.DividedPowers
 
 universe u
 
@@ -79,15 +80,15 @@ variable {A : DividedPowerRing.{u}} {ι : Type u} {J : Ideal (MvPolynomial ι A)
 /-- **The ring `D`**: the `p`-adic completion of the divided power envelope of a polynomial
 presentation, as a divided power ring. -/
 public def envelopeCompletion : DividedPowerRing.{u} :=
-  .of (AdicCompletion (pAdicIdeal (A := (E.object : Type u)) p) (E.object : Type u))
-    (completionIdeal E.object.ideal p hp)
-    (completedDividedPowers E.object.ideal E.object.dividedPowers p hp).val
+  .of (AdicCompletion (DividedPowers.pAdicIdeal (A := (E.object : Type u)) p) (E.object : Type u))
+    (DividedPowers.completionIdeal E.object.ideal p hp)
+    (DividedPowers.completedDividedPowers E.object.ideal E.object.dividedPowers p hp).val
 
 /-- `D` is `p`-adically complete, being a `p`-adic completion. -/
 public theorem isAdicCompleteEnvelopeCompletion :
-    IsAdicComplete (pAdicIdeal (A := (envelopeCompletion E p hp : Type u)) p)
+    IsAdicComplete (DividedPowers.pAdicIdeal (A := (envelopeCompletion E p hp : Type u)) p)
       (envelopeCompletion E p hp : Type u) :=
-  isAdicComplete_pAdicIdeal_adicCompletion (R := (E.object : Type u)) p
+  DividedPowers.isAdicComplete_pAdicIdeal_adicCompletion (R := (E.object : Type u)) p
 
 attribute [instance] isAdicCompleteEnvelopeCompletion
 
@@ -96,14 +97,14 @@ attribute [instance] isAdicCompleteEnvelopeCompletion
 public def algebraEnvelopeCompletion :
     Algebra (E.object : Type u) (envelopeCompletion E p hp : Type u) :=
   inferInstanceAs (Algebra (E.object : Type u)
-    (AdicCompletion (pAdicIdeal (A := (E.object : Type u)) p) (E.object : Type u)))
+    (AdicCompletion (DividedPowers.pAdicIdeal (A := (E.object : Type u)) p) (E.object : Type u)))
 
 attribute [instance] algebraEnvelopeCompletion
 
 /-- The structure map `E → D` of the `p`-adic completion, as a divided power morphism. -/
 public abbrev envelopeCompletionInclusion :
     DPMorphism E.object.dividedPowers (envelopeCompletion E p hp).dividedPowers :=
-  completionDPMorphism E.object.ideal E.object.dividedPowers p hp
+  DividedPowers.completionDPMorphism E.object.ideal E.object.dividedPowers p hp
 
 /-- The structure map `A → D`, the envelope's structure map followed by the completion. -/
 public abbrev envelopeCompletionStructureMap :
@@ -119,7 +120,7 @@ public def envelopeCompletionCoord (i : ι) : envelopeCompletion E p hp :=
 public theorem isNilpotent_mk_envelopeCompletion :
     IsNilpotent (Ideal.Quotient.mk (envelopeCompletion E p hp).ideal
       (p : envelopeCompletion E p hp)) :=
-  isNilpotent_mk_completionIdeal E.object.ideal p hp
+  DividedPowers.isNilpotent_mk_completionIdeal E.object.ideal p hp
 
 /-- **The universal property of `D`.**
 
@@ -129,10 +130,10 @@ determined by its restriction `A → T` and by the images of the coordinates `x_
 for every such datum whose induced ring map `A[x_i] → T` carries `J` into the divided power
 ideal of `T`. -/
 public theorem existsUnique_dPMorphism_from_envelopeCompletion [Fact p.Prime]
-    [Algebra (IntegersAtPrime p) (E.object : Type u)]
-    (T : DividedPowerRing.{u}) [Algebra (IntegersAtPrime p) (T : Type u)]
+    [Algebra (DividedPowers.IntegersAtPrime p) (E.object : Type u)]
+    (T : DividedPowerRing.{u}) [Algebra (DividedPowers.IntegersAtPrime p) (T : Type u)]
     (hpT : IsNilpotent (Ideal.Quotient.mk T.ideal (p : T)))
-    [IsAdicComplete (pAdicIdeal (A := (T : Type u)) p) (T : Type u)]
+    [IsAdicComplete (DividedPowers.pAdicIdeal (A := (T : Type u)) p) (T : Type u)]
     (a : DPMorphism A.dividedPowers T.dividedPowers) (v : ι → T)
     (hv : J.map (MvPolynomial.eval₂Hom a.toRingHom v) ≤ T.ideal) :
     ∃! g : DPMorphism (envelopeCompletion E p hp).dividedPowers T.dividedPowers,
@@ -153,7 +154,7 @@ public theorem existsUnique_dPMorphism_from_envelopeCompletion [Fact p.Prime]
     have hval := E.homEquiv_apply T a q
     rw [(E.homEquiv T a).apply_symm_apply t] at hval
     exact (congrArg IdealPair.Hom.toRingHom hval).symm
-  obtain ⟨g, hg, hguniq⟩ := existsUnique_dPMorphism_comp_completionDPMorphism
+  obtain ⟨g, hg, hguniq⟩ := DividedPowers.existsUnique_dPMorphism_comp_completionDPMorphism
     E.object.ideal E.object.dividedPowers T.ideal T.dividedPowers p hp hpT q.val
   have hgval (x : E.object) : g (envelopeCompletionInclusion E p hp x) = q.val x :=
     DFunLike.congr_fun hg x
@@ -198,10 +199,10 @@ public theorem existsUnique_dPMorphism_from_envelopeCompletion [Fact p.Prime]
 
 section Lift
 
-variable [Fact p.Prime] [Algebra (IntegersAtPrime p) (E.object : Type u)]
-  (T : DividedPowerRing.{u}) [Algebra (IntegersAtPrime p) (T : Type u)]
+variable [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) (E.object : Type u)]
+  (T : DividedPowerRing.{u}) [Algebra (DividedPowers.IntegersAtPrime p) (T : Type u)]
   (hpT : IsNilpotent (Ideal.Quotient.mk T.ideal (p : T)))
-  [IsAdicComplete (pAdicIdeal (A := (T : Type u)) p) (T : Type u)]
+  [IsAdicComplete (DividedPowers.pAdicIdeal (A := (T : Type u)) p) (T : Type u)]
   (a : DPMorphism A.dividedPowers T.dividedPowers) (v : ι → T)
   (hv : J.map (MvPolynomial.eval₂Hom a.toRingHom v) ≤ T.ideal)
 
@@ -287,10 +288,10 @@ public theorem eval₂Hom_map_le_of_sub_mem (T : DividedPowerRing.{u})
 /-- Two divided power morphisms out of `D` that agree on the base `A` and on the coordinates `x_i`
 are equal. -/
 private theorem eq_of_apply_structureMap_of_apply_coord [Fact p.Prime]
-    [Algebra (IntegersAtPrime p) (E.object : Type u)]
-    (T : DividedPowerRing.{u}) [Algebra (IntegersAtPrime p) (T : Type u)]
+    [Algebra (DividedPowers.IntegersAtPrime p) (E.object : Type u)]
+    (T : DividedPowerRing.{u}) [Algebra (DividedPowers.IntegersAtPrime p) (T : Type u)]
     (hpT : IsNilpotent (Ideal.Quotient.mk T.ideal (p : T)))
-    [IsAdicComplete (pAdicIdeal (A := (T : Type u)) p) (T : Type u)]
+    [IsAdicComplete (DividedPowers.pAdicIdeal (A := (T : Type u)) p) (T : Type u)]
     (g m : DPMorphism (envelopeCompletion E p hp).dividedPowers T.dividedPowers)
     (hg : ∀ x, g (envelopeCompletionStructureMap E p hp x) =
       m (envelopeCompletionStructureMap E p hp x))
@@ -337,66 +338,66 @@ algebra over `D` on one variable `ξ_i` for each coordinate `x_i`.
 Its underlying ring is the same as
 `Crystalline.DividedPowerPolynomial.completedDividedPowerPolynomialRing D ι p`. -/
 public abbrev envelopeCompletionVariableRing : DividedPowerRing.{u} :=
-  .of (AdicCompletion (pAdicIdeal
-        (A := setIndexedDividedPowerPolynomialAlgebra (envelopeCompletion E p hp) ι) p)
-      (setIndexedDividedPowerPolynomialAlgebra (envelopeCompletion E p hp) ι))
-    (completionIdeal (dividedPowerPolynomialIdeal (envelopeCompletion E p hp).ideal ι) p
-      (isNilpotent_mk_dividedPowerPolynomialIdeal (envelopeCompletion E p hp) ι p
+  .of (AdicCompletion (DividedPowers.pAdicIdeal
+        (A := DividedPowers.setIndexedDividedPowerPolynomialAlgebra (envelopeCompletion E p hp) ι) p)
+      (DividedPowers.setIndexedDividedPowerPolynomialAlgebra (envelopeCompletion E p hp) ι))
+    (DividedPowers.completionIdeal (DividedPowers.dividedPowerPolynomialIdeal (envelopeCompletion E p hp).ideal ι) p
+      (DividedPowers.isNilpotent_mk_dividedPowerPolynomialIdeal (envelopeCompletion E p hp) ι p
         (isNilpotent_mk_envelopeCompletion E p hp)))
-    (completedDividedPowers (dividedPowerPolynomialIdeal (envelopeCompletion E p hp).ideal ι)
-      (setIndexedDividedPowerPolynomialDividedPowers (envelopeCompletion E p hp) ι) p
-      (isNilpotent_mk_dividedPowerPolynomialIdeal (envelopeCompletion E p hp) ι p
+    (DividedPowers.completedDividedPowers (DividedPowers.dividedPowerPolynomialIdeal (envelopeCompletion E p hp).ideal ι)
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers (envelopeCompletion E p hp) ι) p
+      (DividedPowers.isNilpotent_mk_dividedPowerPolynomialIdeal (envelopeCompletion E p hp) ι p
         (isNilpotent_mk_envelopeCompletion E p hp))).val
 
 /-- `p` is nilpotent modulo the divided power ideal of `D⟨ξ_i⟩^∧`. -/
 public theorem isNilpotent_mk_envelopeCompletionVariableRing :
     IsNilpotent (Ideal.Quotient.mk (envelopeCompletionVariableRing E p hp).ideal
       (p : envelopeCompletionVariableRing E p hp)) :=
-  isNilpotent_mk_completionIdeal (dividedPowerPolynomialIdeal (envelopeCompletion E p hp).ideal ι) p
-    (isNilpotent_mk_dividedPowerPolynomialIdeal (envelopeCompletion E p hp) ι p
+  DividedPowers.isNilpotent_mk_completionIdeal (DividedPowers.dividedPowerPolynomialIdeal (envelopeCompletion E p hp).ideal ι) p
+    (DividedPowers.isNilpotent_mk_dividedPowerPolynomialIdeal (envelopeCompletion E p hp) ι p
       (isNilpotent_mk_envelopeCompletion E p hp))
 
 /-- **The structure map `ν : D → D⟨ξ_i⟩^∧`.** -/
 public abbrev envelopeCompletionNu :
     DPMorphism (envelopeCompletion E p hp).dividedPowers
         (envelopeCompletionVariableRing E p hp).dividedPowers :=
-  completedSetIndexedDividedPowerPolynomialCoefficientDPMorphism (envelopeCompletion E p hp) ι p
+  DividedPowers.completedSetIndexedDividedPowerPolynomialCoefficientDPMorphism (envelopeCompletion E p hp) ι p
     (isNilpotent_mk_envelopeCompletion E p hp)
 
 /-- **The variable `ξ_i` of `D⟨ξ_i⟩^∧`.** -/
 public abbrev envelopeCompletionXi (i : ι) : envelopeCompletionVariableRing E p hp :=
-  completedSetIndexedDividedPowerPolynomialVariable (envelopeCompletion E p hp) ι p i
+  DividedPowers.completedSetIndexedDividedPowerPolynomialVariable (envelopeCompletion E p hp) ι p i
 
 /-- The variables `ξ_i` lie in the divided power ideal of `D⟨ξ_i⟩^∧`. -/
 public theorem envelopeCompletionXi_mem (i : ι) :
     envelopeCompletionXi E p hp i ∈ (envelopeCompletionVariableRing E p hp).ideal :=
-  completedSetIndexedDividedPowerPolynomialVariable_mem (envelopeCompletion E p hp) ι p
+  DividedPowers.completedSetIndexedDividedPowerPolynomialVariable_mem (envelopeCompletion E p hp) ι p
     (isNilpotent_mk_envelopeCompletion E p hp) i
 
 /-! ### The `ℤ_(p)`-algebra structures carried along -/
 
 section Instances
 
-variable [Fact p.Prime] [Algebra (IntegersAtPrime p) (E.object : Type u)]
+variable [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) (E.object : Type u)]
 
 /-- The `ℤ_(p)`-algebra structure on `D`, carried from the envelope. -/
 @[instance_reducible]
 public def integersAtPrimeAlgebraCompletion :
-    Algebra (IntegersAtPrime p) (envelopeCompletion E p hp) :=
+    Algebra (DividedPowers.IntegersAtPrime p) (envelopeCompletion E p hp) :=
   ((algebraMap (E.object : Type u) (envelopeCompletion E p hp)).comp
-    (algebraMap (IntegersAtPrime p) (E.object : Type u))).toAlgebra
+    (algebraMap (DividedPowers.IntegersAtPrime p) (E.object : Type u))).toAlgebra
 
 attribute [instance] integersAtPrimeAlgebraCompletion
 
 /-- The `ℤ_(p)`-algebra structure on `D⟨ξ_i⟩^∧`, carried from `D`. -/
 @[instance_reducible]
 public def integersAtPrimeAlgebraVariableRing :
-    Algebra (IntegersAtPrime p) (envelopeCompletionVariableRing E p hp) :=
-  ((algebraMap (setIndexedDividedPowerPolynomialAlgebra (envelopeCompletion E p hp) ι)
+    Algebra (DividedPowers.IntegersAtPrime p) (envelopeCompletionVariableRing E p hp) :=
+  ((algebraMap (DividedPowers.setIndexedDividedPowerPolynomialAlgebra (envelopeCompletion E p hp) ι)
         (envelopeCompletionVariableRing E p hp)).comp
-    ((algebraMap (envelopeCompletion E p hp) (setIndexedDividedPowerPolynomialAlgebra
+    ((algebraMap (envelopeCompletion E p hp) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra
         (envelopeCompletion E p hp) ι)).comp
-      (algebraMap (IntegersAtPrime p) (envelopeCompletion E p hp)))).toAlgebra
+      (algebraMap (DividedPowers.IntegersAtPrime p) (envelopeCompletion E p hp)))).toAlgebra
 
 attribute [instance] integersAtPrimeAlgebraVariableRing
 
@@ -460,7 +461,7 @@ public theorem envelopeCompletionSigmaNeg_coord (i : ι) :
 public def envelopeCompletionAlpha :
     DPMorphism (envelopeCompletionVariableRing E p hp).dividedPowers
       (envelopeCompletionVariableRing E p hp).dividedPowers :=
-  completedSetIndexedDividedPowerPolynomialLift (envelopeCompletion E p hp) ι
+  DividedPowers.completedSetIndexedDividedPowerPolynomialLift (envelopeCompletion E p hp) ι
     (envelopeCompletionVariableRing E p hp) p (isNilpotent_mk_envelopeCompletion E p hp)
     (isNilpotent_mk_envelopeCompletionVariableRing E p hp) (envelopeCompletionSigmaNeg E p hp)
     (fun i ↦ ⟨envelopeCompletionXi E p hp i, envelopeCompletionXi_mem E p hp i⟩)
@@ -470,7 +471,7 @@ public def envelopeCompletionAlpha :
 public def envelopeCompletionAlphaInv :
     DPMorphism (envelopeCompletionVariableRing E p hp).dividedPowers
       (envelopeCompletionVariableRing E p hp).dividedPowers :=
-  completedSetIndexedDividedPowerPolynomialLift (envelopeCompletion E p hp) ι
+  DividedPowers.completedSetIndexedDividedPowerPolynomialLift (envelopeCompletion E p hp) ι
     (envelopeCompletionVariableRing E p hp) p (isNilpotent_mk_envelopeCompletion E p hp)
     (isNilpotent_mk_envelopeCompletionVariableRing E p hp) (envelopeCompletionSigma E p hp)
     (fun i ↦ ⟨envelopeCompletionXi E p hp i, envelopeCompletionXi_mem E p hp i⟩)
@@ -479,27 +480,27 @@ public def envelopeCompletionAlphaInv :
 public theorem envelopeCompletionAlpha_comp_nu :
     (envelopeCompletionAlpha E p hp).comp (envelopeCompletionNu E p hp) =
       envelopeCompletionSigmaNeg E p hp :=
-  completedSetIndexedDividedPowerPolynomialLift_comp_coefficient (envelopeCompletion E p hp) ι
+  DividedPowers.completedSetIndexedDividedPowerPolynomialLift_comp_coefficient (envelopeCompletion E p hp) ι
       _ p _ _ _ _
 
 /-- `α(ξ_i) = ξ_i`. -/
 public theorem envelopeCompletionAlpha_xi (i : ι) :
     envelopeCompletionAlpha E p hp (envelopeCompletionXi E p hp i) =
         envelopeCompletionXi E p hp i :=
-  completedSetIndexedDividedPowerPolynomialLift_variable (envelopeCompletion E p hp) ι _ p _ _ _ _ i
+  DividedPowers.completedSetIndexedDividedPowerPolynomialLift_variable (envelopeCompletion E p hp) ι _ p _ _ _ _ i
 
 /-- `α⁻¹ ∘ ν = σ`. -/
 public theorem envelopeCompletionAlphaInv_comp_nu :
     (envelopeCompletionAlphaInv E p hp).comp (envelopeCompletionNu E p hp) =
       envelopeCompletionSigma E p hp :=
-  completedSetIndexedDividedPowerPolynomialLift_comp_coefficient (envelopeCompletion E p hp) ι
+  DividedPowers.completedSetIndexedDividedPowerPolynomialLift_comp_coefficient (envelopeCompletion E p hp) ι
       _ p _ _ _ _
 
 /-- `α⁻¹(ξ_i) = ξ_i`. -/
 public theorem envelopeCompletionAlphaInv_xi (i : ι) :
     envelopeCompletionAlphaInv E p hp (envelopeCompletionXi E p hp i) =
         envelopeCompletionXi E p hp i :=
-  completedSetIndexedDividedPowerPolynomialLift_variable (envelopeCompletion E p hp) ι _ p _ _ _ _ i
+  DividedPowers.completedSetIndexedDividedPowerPolynomialLift_variable (envelopeCompletion E p hp) ι _ p _ _ _ _ i
 
 /-! ### `α ∘ σ = ν` and `α⁻¹ ∘ σ⁻ = ν` -/
 
@@ -547,19 +548,19 @@ public theorem envelopeCompletionAlphaInv_comp_sigmaNeg :
 
 private theorem envelopeCompletionIdentity_eq_lift :
     DPMorphism.id (envelopeCompletionVariableRing E p hp).dividedPowers =
-      completedSetIndexedDividedPowerPolynomialLift (envelopeCompletion E p hp) ι
+      DividedPowers.completedSetIndexedDividedPowerPolynomialLift (envelopeCompletion E p hp) ι
         (envelopeCompletionVariableRing E p hp) p (isNilpotent_mk_envelopeCompletion E p hp)
         (isNilpotent_mk_envelopeCompletionVariableRing E p hp) (envelopeCompletionNu E p hp)
         (fun i ↦ ⟨envelopeCompletionXi E p hp i, envelopeCompletionXi_mem E p hp
             i⟩) :=
-  eq_completedSetIndexedDividedPowerPolynomialLift (envelopeCompletion E p hp) ι _ p _ _ _ _ _
+  DividedPowers.eq_completedSetIndexedDividedPowerPolynomialLift (envelopeCompletion E p hp) ι _ p _ _ _ _ _
     (dPMorphism_id_comp (envelopeCompletionNu E p hp)) (fun _ ↦ rfl)
 
 /-- **`α ∘ α⁻¹ = id`.** -/
 public theorem envelopeCompletionAlpha_comp_alphaInv :
     (envelopeCompletionAlpha E p hp).comp (envelopeCompletionAlphaInv E p hp) =
       DPMorphism.id (envelopeCompletionVariableRing E p hp).dividedPowers := by
-  refine Eq.trans (eq_completedSetIndexedDividedPowerPolynomialLift (envelopeCompletion E p hp) ι
+  refine Eq.trans (DividedPowers.eq_completedSetIndexedDividedPowerPolynomialLift (envelopeCompletion E p hp) ι
       _ p _ _ _ _ _ ?_ ?_)
     (envelopeCompletionIdentity_eq_lift E p hp).symm
   · apply DPMorphism.ext
@@ -576,7 +577,7 @@ public theorem envelopeCompletionAlpha_comp_alphaInv :
 public theorem envelopeCompletionAlphaInv_comp_alpha :
     (envelopeCompletionAlphaInv E p hp).comp (envelopeCompletionAlpha E p hp) =
       DPMorphism.id (envelopeCompletionVariableRing E p hp).dividedPowers := by
-  refine Eq.trans (eq_completedSetIndexedDividedPowerPolynomialLift (envelopeCompletion E p hp) ι
+  refine Eq.trans (DividedPowers.eq_completedSetIndexedDividedPowerPolynomialLift (envelopeCompletion E p hp) ι
       _ p _ _ _ _ _ ?_ ?_)
     (envelopeCompletionIdentity_eq_lift E p hp).symm
   · apply DPMorphism.ext
@@ -602,7 +603,7 @@ variable (rho : DPMorphism (envelopeCompletion E p hp).dividedPowers
 public def envelopeCompletionTau :
     DPMorphism (envelopeCompletionVariableRing E p hp).dividedPowers
         (envelopeCompletion E p hp).dividedPowers :=
-  completedSetIndexedDividedPowerPolynomialLift (envelopeCompletion E p hp) ι
+  DividedPowers.completedSetIndexedDividedPowerPolynomialLift (envelopeCompletion E p hp) ι
       (envelopeCompletion E p hp) p
     (isNilpotent_mk_envelopeCompletion E p hp) (isNilpotent_mk_envelopeCompletion E p hp)
     (DPMorphism.id (envelopeCompletion E p hp).dividedPowers)
@@ -613,14 +614,14 @@ public def envelopeCompletionTau :
 public theorem envelopeCompletionTau_comp_nu :
     (envelopeCompletionTau E p hp rho hrhoaug).comp (envelopeCompletionNu E p hp) =
       DPMorphism.id (envelopeCompletion E p hp).dividedPowers :=
-  completedSetIndexedDividedPowerPolynomialLift_comp_coefficient (envelopeCompletion E p hp) ι
+  DividedPowers.completedSetIndexedDividedPowerPolynomialLift_comp_coefficient (envelopeCompletion E p hp) ι
       _ p _ _ _ _
 
 /-- `τ(ξ_i) = z_i = ρ(x_i) - x_i`. -/
 public theorem envelopeCompletionTau_xi (i : ι) :
     envelopeCompletionTau E p hp rho hrhoaug (envelopeCompletionXi E p hp i) =
       rho (envelopeCompletionCoord E p hp i) - envelopeCompletionCoord E p hp i :=
-  completedSetIndexedDividedPowerPolynomialLift_variable (envelopeCompletion E p hp) ι _ p _ _ _ _ i
+  DividedPowers.completedSetIndexedDividedPowerPolynomialLift_variable (envelopeCompletion E p hp) ι _ p _ _ _ _ i
 
 include hrhoA in
 /-- **The factorization `ρ = τ ∘ σ`**. -/
@@ -696,3 +697,4 @@ end Factorization
 end Crystalline
 
 end
+end Stacks

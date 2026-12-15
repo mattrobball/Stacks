@@ -31,6 +31,7 @@ unchanged.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace DifferentialGradedModule
@@ -57,3 +58,4 @@ noncomputable def restrictScalarsDGFunctor (φ : A.Hom B) :
    ⟨fun _ => rfl, fun _ _ _ _ => HEq.rfl⟩⟩
 
 end DifferentialGradedModule
+end Stacks

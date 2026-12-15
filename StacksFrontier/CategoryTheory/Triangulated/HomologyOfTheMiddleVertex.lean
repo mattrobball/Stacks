@@ -70,11 +70,13 @@ complexes are both instances, so no sheaf-theoretic or complex-level hypothesis 
 * [Stacks Project, Tag 08CD](https://stacks.math.columbia.edu/tag/08CD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
@@ -188,16 +190,17 @@ theorem isIso_and_epi_homology₂_of_triangleMorphism
     rw [(hS₃ n hn).eq_of_src ((F.shift n).map φ.hom₃) ((hS₃ n hn).iso (hT₃ n hn)).hom]
     exact ((hS₃ n hn).iso (hT₃ n hn)).isIso_hom
   refine ⟨fun n hn => ?_, ?_⟩
-  · refine F.isIso_homology₂_of_triangleMorphism hS hT φ (n - 1) n (n + 1) (by omega) rfl ?_
+  · refine (isIso_homology₂_of_triangleMorphism F hS hT φ (n - 1) n (n + 1) (by omega) rfl) ?_
       (h₁ n) (hiso₃ n hn) ?_
     · rcases (show m = n - 1 ∨ m < n - 1 by omega) with heq | hlt
       · exact heq ▸ h₃
       · exact hepi₃ (n - 1) hlt
     · have := h₁ (n + 1); infer_instance
-  · refine F.epi_homology₂_of_triangleMorphism hS hT φ m (m + 1) rfl ?_ h₃ ?_
+  · refine (epi_homology₂_of_triangleMorphism F hS hT φ m (m + 1) rfl) ?_ h₃ ?_
     · have := h₁ m; infer_instance
     · have := h₁ (m + 1); infer_instance
 
 end CategoryTheory.Functor
 
 end
+end Stacks

@@ -58,13 +58,15 @@ monomial statements are not proved anywhere: 0C2K is not formalized until they a
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open AlgebraicGeometry.SemistableReduction
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} (D : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData)
 
 /-- The monomial filtration on the ring of compatible functions, assembled from the four
 unconditional axioms of the projection-kernel filtration and the five that carry geometric
@@ -143,3 +145,4 @@ public theorem ker_formalNeighborhoodProjection_eq_maximalIdeal_pow (n : ℕ) :
 end Conclusions
 
 end AlgebraicGeometry.Scheme.IdealSheafData
+end Stacks

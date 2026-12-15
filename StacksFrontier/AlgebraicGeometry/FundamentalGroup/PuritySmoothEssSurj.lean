@@ -86,7 +86,7 @@ public theorem mem_of_forall_specializes_fiber {X S : Scheme.{u}} (f : X ⟶ S)
       ι.isEmbedding.injective (hιη.trans (f.fiberι_asFiber y).symm)
     rw [← hηeq, hη]
     exact subset_closure
-  have := Scheme.mem_of_mem_genericPoints_of_dense (f.fiber s)
+  have := AlgebraicGeometry.Scheme.mem_of_mem_genericPoints_of_dense (f.fiber s)
     (U.isOpen.preimage ι.continuous) hD hgen
   rw [Set.mem_preimage, hιy] at this
   exact this
@@ -148,11 +148,11 @@ Noetherian, and `U ⊆ X` an open with `X_s = U_s` whenever `depth 𝒪_{S, s} �
 dense in `X_s` for every `s`. Then every finite étale cover of `U` is the restriction of a finite
 étale cover of `X`. -/
 public theorem essSurj_finiteEtaleBaseChange_of_smooth {X S : Scheme.{u}} (f : X ⟶ S)
-    [Smooth f] [IsNoetherian S] (U : X.Opens)
+    [Smooth f] [AlgebraicGeometry.IsNoetherian S] (U : X.Opens)
     (hfib : ∀ s : S, Module.depth (S.presheaf.stalk s) (maximalIdeal (S.presheaf.stalk s))
       (S.presheaf.stalk s) ≤ 1 → f.base ⁻¹' {s} ⊆ (U : Set X))
     (hdense : ∀ s : S, f.base ⁻¹' {s} ⊆ closure ((U : Set X) ∩ f.base ⁻¹' {s})) :
-    (finiteEtaleBaseChange U.ι).EssSurj := by
+    (AlgebraicGeometry.finiteEtaleBaseChange U.ι).EssSurj := by
   classical
   refine ⟨fun W => ?_⟩
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
@@ -169,23 +169,23 @@ public theorem essSurj_finiteEtaleBaseChange_of_smooth {X S : Scheme.{u}} (f : X
   let cW := extendedEtaleCoverMap U.ι W.hom hd
   have hE : IsPullback W.hom cW U.ι g := extendedEtaleCoverMap_isPullback U.ι W.hom hd
   have : IsOpenImmersion cW := MorphismProperty.of_isPullback hE inferInstance
-  have hetU : ∀ e : E.scheme, g e ∈ U → EtaleAt g e := by
+  have hetU : ∀ e : E.scheme, g e ∈ U → AlgebraicGeometry.EtaleAt g e := by
     intro e he
     obtain ⟨w, -, rfl⟩ :=
       Scheme.exists_preimage_of_isPullback hE (⟨g e, he⟩ : U.toScheme) e rfl
     refine etaleAt_of_etaleAt_isOpenImmersion_comp cW g w ?_
     rw [← hE.w]
-    exact (etale_iff_forall_etaleAt _).1 inferInstance w
-  let Bad : Set X := g.base '' {e | ¬ EtaleAt g e}
-  have hBad : IsClosed Bad := g.isClosedMap _ (isOpen_setOf_etaleAt g).isClosed_compl
-  have hnotBad : ∀ x : X, x ∉ Bad → ∀ e : E.scheme, g e = x → EtaleAt g e :=
+    exact (AlgebraicGeometry.etale_iff_forall_etaleAt _).1 inferInstance w
+  let Bad : Set X := g.base '' {e | ¬ AlgebraicGeometry.EtaleAt g e}
+  have hBad : IsClosed Bad := g.isClosedMap _ (AlgebraicGeometry.isOpen_setOf_etaleAt g).isClosed_compl
+  have hnotBad : ∀ x : X, x ∉ Bad → ∀ e : E.scheme, g e = x → AlgebraicGeometry.EtaleAt g e :=
     fun x hx e he => by_contra fun h => hx ⟨e, h, he⟩
   have hUBad : ∀ x : X, x ∈ U → x ∉ Bad := by
     rintro x hx ⟨e, he, rfl⟩
     exact he (hetU e hx)
   let Good : X.Opens := ⟨Badᶜ, hBad.isOpen_compl⟩
   have : LocallyOfFinitePresentation g := inferInstance
-  have key : ∀ s : S, ∀ e : E.scheme, f (g e) = s → EtaleAt g e := by
+  have key : ∀ s : S, ∀ e : E.scheme, f (g e) = s → AlgebraicGeometry.EtaleAt g e := by
     intro s
     induction s using (InvImage.wf (fun s : S => Order.coheight s) wellFounded_lt).induction with
     | h s ih =>
@@ -237,7 +237,7 @@ public theorem essSurj_finiteEtaleBaseChange_of_smooth {X S : Scheme.{u}} (f : X
       have hsp : α t ⤳ s := by
         rw [← hαc]
         exact (IsLocalRing.specializes_closedPoint t).map α.continuous
-      have hlt := coheight_lt_coheight_of_specializes S hsp hts
+      have hlt := AlgebraicGeometry.coheight_lt_coheight_of_specializes S hsp hts
       have ih' := ih (α t) hlt
       change φ qT ∉ Bad
       rintro ⟨e, he, hge⟩
@@ -263,7 +263,7 @@ public theorem essSurj_finiteEtaleBaseChange_of_smooth {X S : Scheme.{u}} (f : X
         rw [hq, Ideal.map_le_iff_le_comap]
         exact (congrArg PrimeSpectrum.asIdeal hq'A).ge
       rw [show q' = q from PrimeSpectrum.ext (hle.antisymm hge)]
-    have hiff := etaleAt_iff_of_isPullback hET (Or.inr hφflat)
+    have hiff := AlgebraicGeometry.etaleAt_iff_of_isPullback hET (Or.inr hφflat)
     have hetT : Etale gT := by
       refine etale_of_etaleAt_of_two_le_depth_mvPowerSeries A d hdepthA VT hV₁ hV₂ gT
         (fun e' he' => ?_) (fun e' he' => ?_)
@@ -276,9 +276,9 @@ public theorem essSurj_finiteEtaleBaseChange_of_smooth {X S : Scheme.{u}} (f : X
         exact fun h => he' (hUBad _ h)
     obtain ⟨e, he, hez⟩ := hzBad
     obtain ⟨e', he'1, he'2⟩ := Scheme.Pullback.exists_preimage_pullback e pT (hez.trans hφc.symm)
-    exact he (he'1 ▸ (hiff e').2 ((etale_iff_forall_etaleAt gT).1 hetT e'))
-  have hetE : Etale g := (etale_iff_forall_etaleAt g).2 fun e => key _ e rfl
-  let F : FiniteEtaleOver X := MorphismProperty.Over.mk ⊤ g ⟨hgfin, hetE⟩
+    exact he (he'1 ▸ (hiff e').2 ((AlgebraicGeometry.etale_iff_forall_etaleAt gT).1 hetT e'))
+  have hetE : Etale g := (AlgebraicGeometry.etale_iff_forall_etaleAt g).2 fun e => key _ e rfl
+  let F : AlgebraicGeometry.FiniteEtaleOver X := MorphismProperty.Over.mk ⊤ g ⟨hgfin, hetE⟩
   exact ⟨F, ⟨MorphismProperty.Over.isoMk hE.flip.isoPullback.symm hE.flip.isoPullback_inv_snd⟩⟩
 
 end Stacks.FundamentalGroup

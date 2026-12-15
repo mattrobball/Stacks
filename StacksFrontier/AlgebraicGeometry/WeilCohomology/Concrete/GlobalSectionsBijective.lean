@@ -139,7 +139,7 @@ variable {F : Type w} [Field F] {W : WeilData k F}
 Künneth image of the degree-zero part of `t` in the first factor. -/
 theorem decompose_kunnethMap_zero {X Y : (SmoothProjectiveScheme k).FullSubcategory}
     (hY : ∀ e : W.H Y, e ∈ W.grade Y 0) (t : W.H X ⊗[F] W.H Y) :
-    (DirectSum.decompose (W.grade (prod X Y)) (W.kunnethMap X Y t) 0 : W.H (prod X Y)) =
+    (DirectSum.decompose (W.grade (WeilCohomology.SmoothProjectiveScheme.prod X Y)) (W.kunnethMap X Y t) 0 : W.H (WeilCohomology.SmoothProjectiveScheme.prod X Y)) =
       W.kunnethMap X Y (LinearMap.rTensor _ (_root_.GradedAlgebra.proj (W.grade X) 0) t) := by
   induction t using TensorProduct.inductionOn with
   | tmul a e =>
@@ -203,7 +203,7 @@ variable {E : Type u} [Field E] [Algebra k E] [FiniteDimensional k E] [Algebra.I
 /-- Pulling the Künneth class of `a ⊗ e` back along `f` multiplies the pullbacks of `a`, `e`
 along the two components of `f`. -/
 private theorem pull_kunnethMap_tmul_comp {X Y T : (SmoothProjectiveScheme k).FullSubcategory}
-    (f : T ⟶ prod X Y) (a : W.H X) (e : W.H Y) :
+    (f : T ⟶ WeilCohomology.SmoothProjectiveScheme.prod X Y) (a : W.H X) (e : W.H Y) :
     W.pull f (W.kunnethMap X Y (a ⊗ₜ e)) = W.pull (f ≫ fst X Y) a * W.pull (f ≫ snd X Y) e := by
   rw [kunnethMap_tmul, map_mul, W.pull_comp, W.pull_comp]
   rfl
@@ -234,7 +234,7 @@ theorem eq_zero_of_pull_pointsBaseChange_eq_zero [CharZero F] (hA : W.PoincareDu
     (hZ : ∀ i, topologicalKrullDim (Z i).obj.left = 0) (h : ∀ i, Z i ⟶ X)
     (hinj : Function.Injective fun a : W.grade X 0 ↦ fun i ↦ W.pullDeg (h i) 0 a)
     (hsplit : ∀ i (a : globalSections (Z i)), ((minpoly k a).map (algebraMap k E)).Splits)
-    {b : W.H (prod X (spec k E))} (hb : b ∈ W.grade _ 0)
+    {b : W.H (WeilCohomology.SmoothProjectiveScheme.prod X (spec k E))} (hb : b ∈ W.grade _ 0)
     (hP : ∀ i (τ : globalSections (Z i) →ₐ[k] E),
       W.pull (splitInj (hZ i) E τ ≫ prodLift (fst _ _ ≫ h i) (snd _ _)) b = 0) : b = 0 := by
   classical
@@ -304,7 +304,7 @@ omit [Nontrivial (globalSections X)] in
 /-- Pulling a Künneth class back along `X ×_k Spec E ⟶ Spec(k') ×_k Spec E` pulls back its first
 factor along `X ⟶ Spec(k')`. -/
 theorem pull_baseChangeMap_kunnethMap (u : W.H (specGlobalSections X) ⊗[F] W.H (spec k E)) :
-    W.pull (baseChangeMap X E) (W.kunnethMap _ _ u) =
+    W.pull (WeilCohomology.SmoothProjectiveScheme.baseChangeMap X E) (W.kunnethMap _ _ u) =
       W.kunnethMap X _ (LinearMap.rTensor _ (W.pull (toSpecGlobalSections X)).toLinearMap u) := by
   induction u using TensorProduct.inductionOn with
   | tmul s e =>
@@ -331,10 +331,10 @@ include hsplit in
 `H^0(X ×_k Spec E)`. -/
 theorem pull_eq_of_baseChangeMap_eq [CharZero F] (hA : W.PoincareDuality) (hB : W.Kunneth)
     (hC : W.CycleClassAxiom hA.perfectPairing) {σ : globalSections (specGlobalSections X) →ₐ[k] E}
-    {P P' : spec k E ⟶ prod X (spec k E)}
-    (hP : P ≫ baseChangeMap X E = splitInj (topologicalKrullDim_specGlobalSections X) E σ)
-    (hP' : P' ≫ baseChangeMap X E = splitInj (topologicalKrullDim_specGlobalSections X) E σ)
-    {b : W.H (prod X (spec k E))} (hb : b ∈ W.grade _ 0) : W.pull P b = W.pull P' b := by
+    {P P' : spec k E ⟶ WeilCohomology.SmoothProjectiveScheme.prod X (spec k E)}
+    (hP : P ≫ WeilCohomology.SmoothProjectiveScheme.baseChangeMap X E = splitInj (topologicalKrullDim_specGlobalSections X) E σ)
+    (hP' : P' ≫ WeilCohomology.SmoothProjectiveScheme.baseChangeMap X E = splitInj (topologicalKrullDim_specGlobalSections X) E σ)
+    {b : W.H (WeilCohomology.SmoothProjectiveScheme.prod X (spec k E))} (hb : b ∈ W.grade _ 0) : W.pull P b = W.pull P' b := by
   obtain ⟨y, hy, rfl⟩ := exists_pieceSection X E hsplit σ P hP
   obtain ⟨y', hy', rfl⟩ := exists_pieceSection X E hsplit σ P' hP'
   have := congrArg (fun f ↦ (f ⟨W.pull (pieceHom X E hsplit σ) b, W.pull_grade _ 0 _ hb⟩).val)
@@ -350,11 +350,11 @@ theorem exists_eq_pull_baseChangeMap [CharZero F] (hA : W.PoincareDuality) (hB :
     (hZ : ∀ i, topologicalKrullDim (Z i).obj.left = 0) (h : ∀ i, Z i ⟶ X)
     (hinj : Function.Injective fun a : W.grade X 0 ↦ fun i ↦ W.pullDeg (h i) 0 a)
     (hsplitZ : ∀ i (a : globalSections (Z i)), ((minpoly k a).map (algebraMap k E)).Splits)
-    {b : W.H (prod X (spec k E))} (hb : b ∈ W.grade _ 0) :
-    ∃ c, b = W.pull (baseChangeMap X E) c := by
+    {b : W.H (WeilCohomology.SmoothProjectiveScheme.prod X (spec k E))} (hb : b ∈ W.grade _ 0) :
+    ∃ c, b = W.pull (WeilCohomology.SmoothProjectiveScheme.baseChangeMap X E) c := by
   classical
   set hS := topologicalKrullDim_specGlobalSections X
-  let P : ∀ i, (globalSections (Z i) →ₐ[k] E) → (spec k E ⟶ prod X (spec k E)) := fun i τ ↦
+  let P : ∀ i, (globalSections (Z i) →ₐ[k] E) → (spec k E ⟶ WeilCohomology.SmoothProjectiveScheme.prod X (spec k E)) := fun i τ ↦
     splitInj (hZ i) E τ ≫ prodLift (fst _ _ ≫ h i) (snd _ _)
   have hPsnd : ∀ i τ, P i τ ≫ snd X (spec k E) = 𝟙 _ := fun i τ ↦ by
     simp only [P, Category.assoc, prodLift_snd, splitInj_snd]
@@ -371,7 +371,7 @@ theorem exists_eq_pull_baseChangeMap [CharZero F] (hA : W.PoincareDuality) (hB :
   obtain ⟨t, ht⟩ := (W.splitMap_bijective hS E hA hB hC hsplit).2 c'
   set c := W.kunnethMap _ (spec k E) t
   have hcσ : ∀ s, W.pull (splitInj hS E s) c = c' s := fun s ↦ congrFun ht s
-  have hSE : topologicalKrullDim (prod (specGlobalSections X) (spec k E)).obj.left = 0 :=
+  have hSE : topologicalKrullDim (WeilCohomology.SmoothProjectiveScheme.prod (specGlobalSections X) (spec k E)).obj.left = 0 :=
     topologicalKrullDim_eq_zero_of_isNonemptyEquidimensional
       (isNonemptyEquidimensional_prod_spec hS E)
   refine ⟨c, ?_⟩
@@ -387,8 +387,8 @@ omit [Nontrivial (globalSections X)] in
 `Spec(k')`** (Künneth (B)(a)). -/
 theorem exists_pull_toSpecGlobalSections_eq [CharZero F] (hA : W.PoincareDuality)
     (hB : W.Kunneth) (hC : W.CycleClassAxiom hA.perfectPairing) {a : W.H X}
-    {c : W.H (prod (specGlobalSections X) (spec k E))}
-    (hac : W.pull (fst X (spec k E)) a = W.pull (baseChangeMap X E) c) :
+    {c : W.H (WeilCohomology.SmoothProjectiveScheme.prod (specGlobalSections X) (spec k E))}
+    (hac : W.pull (fst X (spec k E)) a = W.pull (WeilCohomology.SmoothProjectiveScheme.baseChangeMap X E) c) :
     ∃ a', W.pull (toSpecGlobalSections X) a' = a := by
   obtain ⟨t, rfl⟩ := (hB.kunnethIsomorphism _ (spec k E)).2 c
   have hat := (hB.kunnethIsomorphism X _).1 (show W.kunnethMap X (spec k E) (a ⊗ₜ 1) =

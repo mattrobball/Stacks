@@ -46,7 +46,7 @@ dimension over the residue field of the graded pieces of the `m`-adic filtration
 The stalk has finite length there, so its `m`-adic filtration is finite and the two counts agree
 by `Stacks.Length.length_eq_finsum_finrank_adicGradedPiece`. -/
 theorem sheafMultiplicity_eq_finsum_finrank_adicGradedPiece [IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (Z : irreducibleComponents (SheafOfModules.supp F : Set X)) (ξ : X)
     (hξ : IsGenericPoint ξ (Subtype.val '' Z.val : Set X)) :
     sheafMultiplicity F ξ =

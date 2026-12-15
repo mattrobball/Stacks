@@ -101,9 +101,10 @@ and that the unit `𝟭 ⟶ i_! ⋙ i^{-1}` is an isomorphism — the inverse im
 * [Stacks Project, Tag 00XT](https://stacks.math.columbia.edu/tag/00XT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -360,7 +361,7 @@ Zariski topologies of the two crystalline sites. -/
 @[stacks 07IJ "the inclusion is cocontinuous"]
 instance ι_isCocontinuous :
     (ι S).IsCocontinuous (smallTopology S) (topology S) :=
-  Functor.isCocontinuous_toGrothendieck _ _ _ fun A _ p R hR ↦ by
+  CategoryTheory.Functor.isCocontinuous_toGrothendieck _ _ _ fun A _ p R hR ↦ by
     obtain ⟨E, rfl, hE⟩ := hR
     exact ι_functorPullback_pullback_mem_smallTopology p E hE
 
@@ -506,10 +507,10 @@ noncomputable def smallToBigMorphism (S : GlobalCrystallineSituation.{u}) :
     MorphismOfTopoi (smallTopos S) (topos S) where
   pushforward := (ι S).sheafPushforwardCocontinuous
     (Type (u + 1)) (smallTopology S) (topology S)
-  inverseImage := (ι S).sheafPullbackCocontinuous
-    (Type (u + 1)) (smallTopology S) (topology S)
-  adj := (ι S).sheafAdjunctionPullbackCocontinuous
-    (Type (u + 1)) (smallTopology S) (topology S)
+  inverseImage := (CategoryTheory.Functor.sheafPullbackCocontinuous (ι S)
+    (Type (u + 1)) (smallTopology S) (topology S))
+  adj := (CategoryTheory.Functor.sheafAdjunctionPullbackCocontinuous (ι S)
+    (Type (u + 1)) (smallTopology S) (topology S))
   preservesFiniteLimits := inferInstance
 
 /-- **Stacks Project, Tag 07IJ.**  The inverse image `i^{-1}` of the inclusion morphism of topoi
@@ -522,8 +523,8 @@ noncomputable def inverseImageIsoRestriction
     (S : GlobalCrystallineSituation.{u}) :
     (smallToBigMorphism S).inverseImage ≅
       (ι S).sheafPushforwardContinuous (Type (u + 1)) (smallTopology S) (topology S) :=
-  (ι S).sheafPullbackCocontinuousIsoSheafPushforwardContinuous
-    (Type (u + 1)) (smallTopology S) (topology S)
+  (CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (ι S)
+    (Type (u + 1)) (smallTopology S) (topology S))
 
 /-- The lower shriek `i_!` along the inclusion of the small crystalline site, left adjoint to
 restriction `i^{-1}`.  It is the inverse image `π^{-1}` of the retraction of the tag. -/
@@ -531,7 +532,7 @@ noncomputable def ιSheafAdjunctionLowerShriek (S : GlobalCrystallineSituation.{
     Functor.sheafPullbackConstruction.sheafPullback (ι S) (Type (u + 1))
         (smallTopology S) (topology S) ⊣
       (ι S).sheafPushforwardContinuous (Type (u + 1)) (smallTopology S) (topology S) :=
-  (ι S).sheafAdjunctionLowerShriek (Type (u + 1)) (smallTopology S) (topology S)
+  (CategoryTheory.Functor.sheafAdjunctionLowerShriek (ι S) (Type (u + 1)) (smallTopology S) (topology S))
 
 /-- **Stacks Project, Tag 07IJ.**  The composite `π ∘ i` is the identity, on inverse images: the
 unit `𝟭 ⟶ i_! ⋙ i^{-1}` of the lower shriek adjunction is an isomorphism, the inclusion being
@@ -543,7 +544,7 @@ noncomputable def lowerShriekRestrictionIsoId (S : GlobalCrystallineSituation.{u
       Functor.sheafPullbackConstruction.sheafPullback (ι S) (Type (u + 1))
           (smallTopology S) (topology S) ⋙
         (ι S).sheafPushforwardContinuous (Type (u + 1)) (smallTopology S) (topology S) :=
-  haveI := Functor.isIso_unit_of_sheafPushforwardContinuous (ι S) (Type (u + 1))
+  haveI := CategoryTheory.Functor.isIso_unit_of_sheafPushforwardContinuous (ι S) (Type (u + 1))
     (smallTopology S) (topology S) (ιSheafAdjunctionLowerShriek S)
   asIso (ιSheafAdjunctionLowerShriek S).unit
 
@@ -552,3 +553,4 @@ end CrystallineThickening
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

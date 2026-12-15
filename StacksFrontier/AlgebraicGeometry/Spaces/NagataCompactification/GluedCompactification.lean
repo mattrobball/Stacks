@@ -43,15 +43,17 @@ taken to be the closure `W̄` of `U` in `W`.
 * [Stacks Project, Tag 089G](https://stacks.math.columbia.edu/tag/089G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -67,7 +69,7 @@ theorem ValuativeSquare.exists_lift_of_isProper {U W₀ W' W Y : (BigFppfOver B 
     {g : W ⟶ Y} {g₀ : W₀ ⟶ Y} (hig : i ≫ g = b ≫ g₀) {u₀ : U ⟶ W'} (I : Subfunctor W)
     (hI : IsClosedSubspace B S hS I) {ū : U ⟶ I.toFunctor} (hū : ū ≫ I.ι = u₀ ≫ i)
     (γ : yoneda.obj (siteObject B S hS q.field_mem
-      (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ U)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ U)
     (σ : yoneda.obj (siteObject B S hS q.ring_mem q.base) ⟶ Y)
     (h : yoneda.obj (siteObject B S hS q.ring_mem q.base) ⟶ W₀)
     (hh₁ : yoneda.map q.fracHom ≫ h = γ ≫ u₀ ≫ b) (hh₂ : h ≫ g₀ = σ) :
@@ -83,9 +85,9 @@ theorem ValuativeSquare.exists_lift_of_isProper {U W₀ W' W Y : (BigFppfOver B 
     (γ ≫ u₀) h (by rw [Category.assoc, hh₁])
   have hred : HasEtaleLocalProperty B S hS
       (yoneda.obj (siteObject B S hS e.square.ring_mem e.square.base))
-      (fun T : Scheme.{u} => IsReduced T) := by
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) := by
     refine hasEtaleLocalProperty_of_representable B S hS _ _ _ (Iso.refl _) ?_
-    change IsReduced (Spec (.of e.square.R))
+    change AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of e.square.R))
     infer_instance
   have hIcl : IsClosed (Set.range (pointsMap B S hS _ I.ι)) :=
     isClosed_range_pointsMap_of_isProper B S hS hW
@@ -111,7 +113,7 @@ quasi-compact and quasi-separated, `p : U ⟶ Y` separated and of finite type, a
 `Y`. If every `γ : Spec K ⟶ U` compatible with `σ : Spec A ⟶ Y`, for `A` a valuation ring with
 fraction field `K`, extends after a dominating extension to `Spec A ⟶ W₁` or to `Spec A ⟶ W₂` over
 `σ`, then `U` has a compactification over `Y`. -/
-theorem hasCompactification_of_forall_exists_lift (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem hasCompactification_of_forall_exists_lift (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {Y U W₁ W₂ : AlgebraicSpaces B S hS} (hYqc : IsQuasiCompactSpace B S hS Y.obj)
     (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj) {p : U.obj ⟶ Y.obj}
     (hpft : IsFiniteType B S hS p) (a₁ : U ⟶ W₁) (a₂ : U ⟶ W₂)
@@ -121,7 +123,7 @@ theorem hasCompactification_of_forall_exists_lift (hZ : B.Contains (⊤_ Scheme.
     (hg₂ft : IsFiniteType B S hS g₂.hom) (hp₁ : a₁.hom ≫ g₁.hom = p) (hp₂ : a₂.hom ≫ g₂.hom = p)
     (hval : ∀ {X₀ Y₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f₀ : X₀ ⟶ Y₀} (q : ValuativeSquare f₀)
       (γ : yoneda.obj (siteObject B S hS q.field_mem
-        (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ U.obj)
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ U.obj)
       (σ : yoneda.obj (siteObject B S hS q.ring_mem q.base) ⟶ Y.obj),
       γ ≫ p = yoneda.map q.fracHom ≫ σ →
       ∃ e : q.DominatingExtension,
@@ -205,3 +207,4 @@ theorem hasCompactification_of_forall_exists_lift (hZ : B.Contains (⊤_ Scheme.
 end AlgebraicGeometry.Space
 
 end
+end Stacks

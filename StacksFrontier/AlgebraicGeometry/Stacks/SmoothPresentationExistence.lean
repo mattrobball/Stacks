@@ -73,17 +73,19 @@ asserts only that some presentation exists.
 * [Stacks Project, Tag 04TI](https://stacks.math.columbia.edu/tag/04TI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.PresheafOfCategories
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.PresheafOfCategories
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 namespace GroupoidInAlgebraicSpaces
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {Z Z' : AlgebraicSpaces B S hS}
 
 /-- A groupoid in algebraic spaces over `Z`, read as a groupoid in algebraic spaces over an
@@ -133,7 +135,7 @@ namespace Stack
 /-- **The base `S`, read as an algebraic space over itself, is the final algebraic space over
 `S`.** It is the algebraic space of the final object of the big fppf site of `S`, and `yoneda`
 carries a final object to the final presheaf. -/
-noncomputable def isTerminal_baseSpace (B : BigFppfSite.{u}) (S : Scheme.{u})
+noncomputable def isTerminal_baseSpace (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : IsTerminal (baseSpace B S hS) :=
   have hT : IsTerminal (yoneda.obj (⊤_ (BigFppfOver B S hS))) :=
     terminalIsTerminal.isTerminalObj yoneda
@@ -151,19 +153,19 @@ a scheme, which is smooth by Stacks 04T5 (1), and the equivalence is the canonic
 Stacks 04T4 (5), which is an equivalence by Stacks 04T5 (2). -/
 @[stacks 04T3 "every algebraic stack has a presentation by a smooth groupoid in algebraic spaces"]
 theorem nonempty_groupoidPresentation
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val) :
     Nonempty (GroupoidPresentation B S hS 𝒳.val) := by
   obtain ⟨_hfib, ⟨⟨-, -⟩, -, W, f, hf, hfprop⟩⟩ := id h𝒳
   -- The presentation by a scheme, read as a 1-morphism of categories fibred in groupoids.
-  let 𝒰 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+  let 𝒰 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
     schemeFibredCategory B S hS W
   let F : 𝒰 ⟶ 𝒳 := Bicategory.InducedBicategory.mkHom f
   -- Stacks 025Z: the slice of the site over `W` is the algebraic space `yoneda.obj W`.
   let U : AlgebraicSpaces B S hS := ⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩
   let eU : StacksRepresentableCFG.EquivalenceOver
-      𝒰.val.p (presheafOfCategories (U.obj ⋙ typeToCat)).p :=
+      𝒰.val.p (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p :=
     sliceElementsEquivalenceOver W
   -- Stacks 04T4 (1): the self-intersection is representable by an algebraic space.
   obtain ⟨Robj, hRobj, ⟨eR₀⟩⟩ :=
@@ -172,7 +174,7 @@ theorem nonempty_groupoidPresentation
   let R : AlgebraicSpaces B S hS := ⟨Robj, hRobj⟩
   let eR : StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS 𝒰 𝒳 F.hom).val.p
-      (presheafOfCategories (R.obj ⋙ typeToCat)).p := eR₀
+      (CategoryTheory.presheafOfCategories (R.obj ⋙ typeToCat)).p := eR₀
   -- Smoothness of `f` in the sense of Stacks 04XB is the second conjunct of Stacks 026O.
   have hsmooth : HasRelativeProperty.{u, u, u + 1, u} B S hS
       (Space.smoothMorphismProperty B S hS) F hf :=
@@ -201,3 +203,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

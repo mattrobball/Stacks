@@ -50,7 +50,7 @@ in `D(C, Λ)`, for `K` in `D(C, Λ)` and `N` in `D(C, S)`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CochainComplex.KFlatBifunctor
+open CategoryTheory CategoryTheory.Limits MonoidalCategory _root_.Stacks.CochainComplex.KFlatBifunctor
 
 universe t t' w v u
 
@@ -113,7 +113,7 @@ def restrictScalarsTotalComplexIso (N : CochainComplex (Sheaf J (ModuleCat.{w} S
           (((extendScalars J f).mapHomologicalComplex _).obj P)) ≅
       totalComplex (curriedTensor _) (((restrictScalars J f).mapHomologicalComplex _).obj N)
         P :=
-  Functor.mapBifunctorTotalIso (tensorExtendScalars J f) (curriedTensor _)
+  CategoryTheory.Functor.mapBifunctorTotalIso (tensorExtendScalars J f) (curriedTensor _)
     (restrictScalars J f) (𝟭 _) (restrictScalars J f)
     (fun N F => (restrictScalarsTensorExtendScalarsIso J f).app (N, F))
     (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ)

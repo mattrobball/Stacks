@@ -131,13 +131,15 @@ and the identification of
 * [Stacks Project, Tag 03LQ](https://stacks.math.columbia.edu/tag/03LQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v₁ u₁ v₂ u₂ u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The arithmetic of composites, in a bare category -/
 
@@ -201,7 +203,7 @@ private theorem inverse_map_counit_app (e : CC ≌ DD) (Q : DD) :
 
 end Generic
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The first arrow of the fork as a morphism of functors of sites -/
 
@@ -746,3 +748,4 @@ end Transport
 end AlgebraicGeometry.Space
 
 end
+end Stacks

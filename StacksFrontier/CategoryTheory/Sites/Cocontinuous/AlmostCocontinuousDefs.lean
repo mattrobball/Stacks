@@ -17,6 +17,7 @@ Tags covered: 04B7.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 variable {C : Type*} [Category C] {D : Type*} [Category D]
@@ -45,3 +46,4 @@ theorem isAlmostCocontinuous_of_isCocontinuous
     (u : C ⥤ D) (J : GrothendieckTopology C) (K : GrothendieckTopology D)
     [u.IsCocontinuous J K] : IsAlmostCocontinuous u J K :=
   fun _ _ hS ↦ ⟨_, Functor.IsCocontinuous.cover_lift hS, fun _ _ hf ↦ Or.inr hf⟩
+end Stacks

@@ -33,28 +33,30 @@ does the rest.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open CategoryTheory TopologicalSpace Opposite
 
 namespace AlgebraicGeometry.ChartModuleSystem
+open scoped _root_.AlgebraicGeometry
 
-open Scheme
+open _root_.AlgebraicGeometry.Scheme
 
-variable {Y : Scheme.{u}} {I : Y.AffineChartIndex} (S : ChartModuleSystem I)
+variable {Y : AlgebraicGeometry.Scheme.{u}} {I : (AlgebraicGeometry.Scheme.AffineChartIndex Y)} (S : ChartModuleSystem I)
 
 /-- **The localization axiom of a chart module system, in localization form.** For a refinement
 `c'` of `c` with `V c' = D(g)`, a semilinear map `M c → M c'` along the restriction of functions
 is a base change exactly when, read `Γ(Y, V c)`-linearly, it is the localization away from `g`.
 This is the way to verify `AlgebraicGeometry.ChartModuleSystem.isBaseChangeAlong_ρ` from a
 localization statement. -/
-theorem _root_.AlgebraicGeometry.Scheme.AffineChartIndex.isBaseChangeAlong_iff_isLocalizedModule
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.AffineChartIndex.isBaseChangeAlong_iff_isLocalizedModule
     {c' c : I.ι} (h : I.Refines c' c) (g : Γ(Y, (I.V c).val)) (hg : (I.V c').val = Y.basicOpen g)
     {N₁ N₂ : Type*} [AddCommGroup N₁] [Module Γ(Y, (I.V c).val) N₁] [AddCommGroup N₂]
     [Module Γ(Y, (I.V c').val) N₂] (f : N₁ →ₛₗ[I.res h] N₂) :
-    f.IsBaseChangeAlong ↔
+    (LinearMap.IsBaseChangeAlong f) ↔
       letI : Module Γ(Y, (I.V c).val) N₂ := Module.compHom _ (I.res h)
-      IsLocalizedModule (Submonoid.powers g) f.restrictScalarsAlong :=
+      IsLocalizedModule (Submonoid.powers g) (LinearMap.restrictScalarsAlong f) :=
   LinearMap.isBaseChangeAlong_iff_isLocalizedModule g
     ((I.isAffineOpen c).isLocalization_of_eq_basicOpen g (homOfLE (I.le_of_refines h)) hg) f
 
@@ -63,7 +65,7 @@ restriction `M c → M c'`, read `Γ(Y, V c)`-linearly, is the localization away
 theorem isLocalizedModule_ρ {c' c : I.ι} (h : I.Refines c' c) (g : Γ(Y, (I.V c).val))
     (hg : (I.V c').val = Y.basicOpen g) :
     letI : Module Γ(Y, (I.V c).val) (S.M c') := Module.compHom _ (I.res h)
-    IsLocalizedModule (Submonoid.powers g) (S.ρ h).restrictScalarsAlong :=
+    IsLocalizedModule (Submonoid.powers g) (LinearMap.restrictScalarsAlong (S.ρ h)) :=
   (I.isBaseChangeAlong_iff_isLocalizedModule h g hg _).mp (S.isBaseChangeAlong_ρ h)
 
 /-- The module on the chart `d`, as an object of `ModuleCat Γ(Y, V d)`. -/
@@ -73,12 +75,12 @@ abbrev chartModule (d : I.ι) : ModuleCat.{u} Γ(Y, (I.V d).val) :=
 /-- The sheaf `M^~` on `Spec Γ(Y, V d)` attached to the module on the chart `d`, as a sheaf of
 `Γ(Y, V d)`-modules. -/
 noncomputable abbrev chartTilde (d : I.ι) :
-    TopCat.Sheaf (ModuleCat.{u} Γ(Y, (I.V d).val)) (Spec Γ(Y, (I.V d).val)) :=
-  modulesSpecToSheaf.obj (tilde (S.chartModule d))
+    TopCat.Sheaf (ModuleCat.{u} Γ(Y, (I.V d).val)) (AlgebraicGeometry.Spec Γ(Y, (I.V d).val)) :=
+  AlgebraicGeometry.modulesSpecToSheaf.obj (AlgebraicGeometry.tilde (S.chartModule d))
 
 /-- The preimage in `Spec Γ(Y, V d)` of a chart refining `d`. -/
 noncomputable abbrev chartPreimage {e d : I.ι} (_h : I.Refines e d) :
-    (Spec Γ(Y, (I.V d).val)).Opens :=
+    (AlgebraicGeometry.Spec Γ(Y, (I.V d).val)).Opens :=
   (I.V d).property.fromSpec ⁻¹ᵁ (I.V e).val
 
 /-- A chosen function `g` on `V d` with `V e = D(g)`. -/
@@ -100,9 +102,9 @@ theorem chartPreimage_eq {e d : I.ι} (h : I.Refines e d) :
 `M d` away from `gen h`. -/
 instance isLocalizedModule_toOpen_chartPreimage {e d : I.ι} (h : I.Refines e d) :
     IsLocalizedModule (Submonoid.powers (gen h))
-      (tilde.toOpen (S.chartModule d) (chartPreimage h)).hom := by
+      (AlgebraicGeometry.tilde.toOpen (S.chartModule d) (chartPreimage h)).hom := by
   have key (M : ModuleCat.{u} Γ(Y, (I.V d).val)) (f : Γ(Y, (I.V d).val)) :
-      IsLocalizedModule (Submonoid.powers f) (tilde.toOpen M (PrimeSpectrum.basicOpen f)).hom :=
+      IsLocalizedModule (Submonoid.powers f) (AlgebraicGeometry.tilde.toOpen M (PrimeSpectrum.basicOpen f)).hom :=
     inferInstance
   rw [chartPreimage_eq h]
   exact key _ _
@@ -114,12 +116,12 @@ noncomputable def chartTildeEquiv {e d : I.ι} (h : I.Refines e d) :
     S.M e ≃ₗ[Γ(Y, (I.V d).val)] (S.chartTilde d).presheaf.obj (op (chartPreimage h)) :=
   letI : Module Γ(Y, (I.V d).val) (S.M e) := Module.compHom _ (I.res h)
   haveI := S.isLocalizedModule_ρ h (gen h) (eq_basicOpen_gen h)
-  IsLocalizedModule.linearEquiv (Submonoid.powers (gen h)) (S.ρ h).restrictScalarsAlong
-    (tilde.toOpen (S.chartModule d) (chartPreimage h)).hom
+  IsLocalizedModule.linearEquiv (Submonoid.powers (gen h)) (LinearMap.restrictScalarsAlong (S.ρ h))
+    (AlgebraicGeometry.tilde.toOpen (S.chartModule d) (chartPreimage h)).hom
 
 /-- `chartTildeEquiv` sends the restriction of `x : M d` to its image in `M d^~`. -/
 theorem chartTildeEquiv_ρ {e d : I.ι} (h : I.Refines e d) (x : S.M d) :
-    S.chartTildeEquiv h (S.ρ h x) = (tilde.toOpen (S.chartModule d) (chartPreimage h)).hom x :=
+    S.chartTildeEquiv h (S.ρ h x) = (AlgebraicGeometry.tilde.toOpen (S.chartModule d) (chartPreimage h)).hom x :=
   let : Module Γ(Y, (I.V d).val) (S.M e) := Module.compHom _ (I.res h)
   have := S.isLocalizedModule_ρ h (gen h) (eq_basicOpen_gen h)
   IsLocalizedModule.linearEquiv_apply _ _ _ x
@@ -127,20 +129,20 @@ theorem chartTildeEquiv_ρ {e d : I.ι} (h : I.Refines e d) (x : S.M d) :
 /-- Taking preimages of charts is monotone. -/
 theorem chartPreimage_mono {e₁ e₂ d : I.ι} (h₁ : I.Refines e₁ d) (h₂ : I.Refines e₂ d)
     (hle : (I.V e₂).val ≤ (I.V e₁).val) : chartPreimage h₂ ≤ chartPreimage h₁ :=
-  Scheme.Hom.preimage_mono _ hle
+  Hom.preimage_mono _ hle
 
 /-- Membership in the preimage of a chart. -/
-theorem mem_chartPreimage {e d : I.ι} (h : I.Refines e d) {p : Spec Γ(Y, (I.V d).val)} :
+theorem mem_chartPreimage {e d : I.ι} (h : I.Refines e d) {p : AlgebraicGeometry.Spec Γ(Y, (I.V d).val)} :
     p ∈ chartPreimage h ↔ (I.V d).property.fromSpec p ∈ (I.V e).val :=
   Iff.rfl
 
 /-- Every point of a chart comes from `Spec Γ(Y, V d)`. -/
 theorem exists_fromSpec_eq {d : I.ι} {y : Y} (hy : y ∈ (I.V d).val) :
-    ∃ p : Spec Γ(Y, (I.V d).val), (I.V d).property.fromSpec p = y :=
+    ∃ p : AlgebraicGeometry.Spec Γ(Y, (I.V d).val), (I.V d).property.fromSpec p = y :=
   Set.mem_range.mp (by rwa [(I.V d).property.range_fromSpec])
 
 /-- The points of `Spec Γ(Y, V d)` map into `V d`. -/
-theorem fromSpec_mem {d : I.ι} (p : Spec Γ(Y, (I.V d).val)) : (I.V d).property.fromSpec p ∈
+theorem fromSpec_mem {d : I.ι} (p : AlgebraicGeometry.Spec Γ(Y, (I.V d).val)) : (I.V d).property.fromSpec p ∈
     (I.V d).val :=
   (I.V d).property.range_fromSpec.subset (Set.mem_range_self p)
 
@@ -162,11 +164,11 @@ theorem map_chartTildeEquiv {e₁ e₂ d : I.ι} (h₁ : I.Refines e₁ d) (h₂
         rw [map_smulₛₗ, I.res_res] }
   have key : ((S.chartTilde d).presheaf.map i.op).hom ∘ₗ (S.chartTildeEquiv h₁).toLinearMap =
       (S.chartTildeEquiv h₂).toLinearMap ∘ₗ ρ₂₁ := by
-    refine IsLocalizedModule.ext (Submonoid.powers (gen h₁)) (S.ρ h₁).restrictScalarsAlong
+    refine IsLocalizedModule.ext (Submonoid.powers (gen h₁)) (LinearMap.restrictScalarsAlong (S.ρ h₁))
       (fun ⟨_, n, hn⟩ => ?_) (LinearMap.ext fun x => ?_)
     · subst hn
       rw [map_pow]
-      refine (Scheme.Modules.isUnit_algebraMap_end_of_le_basicOpen (M := tilde _) _ ?_).pow n
+      refine (Modules.isUnit_algebraMap_end_of_le_basicOpen (M := AlgebraicGeometry.tilde _) _ ?_).pow n
       rw [← chartPreimage_eq h₁]
       exact i.le
     · change (S.chartTilde d).presheaf.map i.op (S.chartTildeEquiv h₁ (S.ρ h₁ x)) =
@@ -188,7 +190,7 @@ of refinements of `d` covering `V d` are equal. -/
 theorem eq_of_ρ_eq {d : I.ι} {J : Type u} (κ : J → I.ι) (hκ : ∀ j, I.Refines (κ j) d)
     (hcov : ∀ y ∈ (I.V d).val, ∃ j, y ∈ (I.V (κ j)).val) {x₁ x₂ : S.M d}
     (h : ∀ j, S.ρ (hκ j) x₁ = S.ρ (hκ j) x₂) : x₁ = x₂ := by
-  refine (ConcreteCategory.bijective_of_isIso (tilde.toOpen (S.chartModule d) ⊤)).injective
+  refine (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.tilde.toOpen (S.chartModule d) ⊤)).injective
     ((S.chartTilde d).eq_of_locally_eq' (fun j => chartPreimage (hκ j)) ⊤
       (fun j => homOfLE le_top) (le_iSup_chartPreimage hκ hcov) _ _ fun j => ?_)
   have h₁ := S.chartTildeEquiv_ρ (hκ j) x₁
@@ -223,7 +225,7 @@ theorem exists_ρ_eq {d : I.ι} {J : Type u} (κ : J → I.ι) (hκ : ∀ j, I.R
   obtain ⟨s, hs, -⟩ := (S.chartTilde d).existsUnique_gluing' (fun j => chartPreimage (hκ j)) ⊤
     (fun j => homOfLE le_top) (le_iSup_chartPreimage hκ hcov) sf hcompat
   obtain ⟨x, rfl⟩ := (ConcreteCategory.bijective_of_isIso
-    (tilde.toOpen (S.chartModule d) ⊤)).surjective s
+    (AlgebraicGeometry.tilde.toOpen (S.chartModule d) ⊤)).surjective s
   exact ⟨x, fun j => (S.chartTildeEquiv (hκ j)).injective ((S.chartTildeEquiv_ρ _ x).trans (hs j))⟩
 
 /-- **Descent within a chart, for a sieve of refinements.** Let `P` be a property of charts stable
@@ -248,3 +250,4 @@ theorem existsUnique_of_sieve (d : I.ι) (P : I.ι → Prop)
       (hx' j.val j.property.1 j.property.2).trans (hx j).symm⟩
 
 end AlgebraicGeometry.ChartModuleSystem
+end Stacks

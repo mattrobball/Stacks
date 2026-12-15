@@ -106,25 +106,27 @@ terminal objects, and étaleness is insensitive to composing with it.
 * [Stacks Project, Tag 05XR](https://stacks.math.columbia.edu/tag/05XR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The cancellation law -/
 
 section Cancellation
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The structure morphism of an object of the big fppf site of `S` is étale as soon as the
 morphism to the terminal presheaf from its representable presheaf is. -/
 theorem etale_hom_of_isEtale_terminal_from (A : BigFppfOver B S hS)
     (h : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (terminal.from (yoneda.obj A))) :
     AlgebraicGeometry.Etale (B.inclusion.map A.hom) := by
   set O : BigFppfOver B S hS := Over.mk (𝟙 (B.obj hS)) with hO
@@ -135,7 +137,7 @@ theorem etale_hom_of_isEtale_terminal_from (A : BigFppfOver B S hS)
     hterm.uniqueUpToIso terminalIsTerminal with he
   have hpost := MorphismProperty.RespectsIso.postcomp
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) e.inv (terminal.from (yoneda.obj A)) h
   rw [show terminal.from (yoneda.obj A) ≫ e.inv = yoneda.map τ from hterm.hom_ext _ _] at hpost
   exact (presheaf_yoneda_map_etale_iff B S hS τ).1 hpost
@@ -185,7 +187,7 @@ end Cancellation
 
 section Relocalize
 
-variable (B : BigFppfSite.{u}) (W S : Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (W S : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
   (h : B.obj hW ⟶ B.obj hS)
 
 /-- **Étaleness of a morphism of algebraic spaces is unchanged by the lower-shriek extension of
@@ -196,12 +198,12 @@ Both sides are the every-étale-chart condition of Stacks 03MJ for étaleness of
 schemes, by Stacks 03XT condition (7), and that condition is unchanged by the extension. -/
 theorem isEtale_relocalize_iff {F G : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B W hW F) (hG : IsAlgebraicSpace B W hW G) (k : F ⟶ G) :
-    IsEtale B S hS ((OverShriek.relocalizePresheafFunctor h).map k) ↔ IsEtale B W hW k :=
+    IsEtale B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map k) ↔ IsEtale B W hW k :=
   (isEtale_iff_holdsOnEveryEtaleChart B S hS
       (isAlgebraicSpace_relocalize B (B.obj hW) (B.obj hS) h F hF)
       (isAlgebraicSpace_relocalize B (B.obj hW) (B.obj hS) h G hG) _).trans
     ((holdsOnEveryEtaleChart_relocalizeMap_iff B W S hW hS h
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) k).trans
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) k).trans
       (isEtale_iff_holdsOnEveryEtaleChart B W hW hF hG k).symm)
 
 /-- **The structural morphism of a lower-shriek extension is étale as soon as the algebraic space
@@ -211,7 +213,7 @@ isomorphism, so the every-étale-chart condition for it over `S` is the every-é
 condition for that structure morphism over `W`. -/
 theorem isEtale_relocalizeToYoneda {F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B W hW F) (hFet : IsEtale B W hW (terminal.from F)) :
-    IsEtale B S hS (OverShriek.relocalizeToYoneda h F) := by
+    IsEtale B S hS (CategoryTheory.OverShriek.relocalizeToYoneda h F) := by
   have hterm : IsTerminal (yoneda.obj (Over.mk (𝟙 (B.obj hW)))) :=
     (Over.mkIdTerminal (X := B.obj hW)).isTerminalObj yoneda _
   set e : ⊤_ ((BigFppfOver B W hW)ᵒᵖ ⥤ Type u) ≅ yoneda.obj (Over.mk (𝟙 (B.obj hW))) :=
@@ -223,7 +225,7 @@ theorem isEtale_relocalizeToYoneda {F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u}
     (isAlgebraicSpace_relocalize B (B.obj hW) (B.obj hS) h F hF)
     (isAlgebraicSpace_yoneda B S hS (Over.mk h)) _).2 ?_
   refine (holdsOnEveryEtaleChart_relocalizeToYoneda_iff B W S hW hS h
-    (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) F).2 ?_
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) F).2 ?_
   exact (isEtale_iff_holdsOnEveryEtaleChart B W hW hF
     (isAlgebraicSpace_yoneda B W hW (Over.mk (𝟙 (B.obj hW)))) _).1 hid
 
@@ -234,18 +236,18 @@ end Relocalize
 /-- Pullbacks of presheaves on the big fppf site over `U` (instance search times out without
 this shortcut). -/
 local instance hasPullbacks_presheaf_SectionSpaceGeneralCase {B : BigFppfSite.{u}}
-    {U : Scheme.{u}} {hU : B.Contains U} :
+    {U : AlgebraicGeometry.Scheme.{u}} {hU : B.Contains U} :
     HasPullbacks ((BigFppfOver B U hU)ᵒᵖ ⥤ Type u) := inferInstance
 
 local instance (priority := high) hasPullback_presheaf_SectionSpaceGeneralCase
-    {B : BigFppfSite.{u}} {U : Scheme.{u}} {hU : B.Contains U}
+    {B : BigFppfSite.{u}} {U : AlgebraicGeometry.Scheme.{u}} {hU : B.Contains U}
     {X Y Z : (BigFppfOver B U hU)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
 section KernelPair
 
-variable {B : BigFppfSite.{u}} {U : Scheme.{u}} {hU : B.Contains U}
+variable {B : BigFppfSite.{u}} {U : AlgebraicGeometry.Scheme.{u}} {hU : B.Contains U}
   {Z : BigFppfOver B U hU} {W W₁ : (BigFppfOver B U hU)ᵒᵖ ⥤ Type u}
   {w : W ⟶ yoneda.obj Z} {w₁ : W₁ ⟶ yoneda.obj Z} {p : W₁ ⟶ W}
 
@@ -259,7 +261,7 @@ theorem pullback_fst_comp_eq_snd_comp (hp : p ≫ w = w₁) :
 postcompositions with `p` agree. -/
 noncomputable def SectionsOver.pullbackLift (_hp : p ≫ w = w₁) {T : BigFppfOver B U hU}
     (σ τ : SectionsOver B U hU Z T W₁ w₁) (h : σ.val ≫ p = τ.val ≫ p) :
-    SectionsOver B U hU Z T (pullback p p) (pullback.snd p p ≫ w₁) :=
+    SectionsOver B U hU Z T (Limits.pullback p p) (pullback.snd p p ≫ w₁) :=
   ⟨pullback.lift σ.val τ.val h, by
     rw [← Category.assoc, pullback.lift_snd]
     exact τ.property⟩
@@ -291,9 +293,9 @@ private noncomputable def sectionSpacePairLift (hp : p ≫ w = w₁)
     (key : ∀ (T : BigFppfOver B U hU) (ξ : A.obj (op T)),
       (sectionSpaceEquiv B U hU Z T W₁ w₁ (a.app (op T) ξ)).val ≫ p =
         (sectionSpaceEquiv B U hU Z T W₁ w₁ (b.app (op T) ξ)).val ≫ p) :
-    A ⟶ sectionSpace B U hU Z (pullback p p) (pullback.snd p p ≫ w₁) where
+    A ⟶ sectionSpace B U hU Z (Limits.pullback p p) (pullback.snd p p ≫ w₁) where
   app T₀ := ↾fun ξ =>
-      (sectionSpaceEquiv B U hU Z T₀.unop (pullback p p) (pullback.snd p p ≫ w₁)).symm
+      (sectionSpaceEquiv B U hU Z T₀.unop (Limits.pullback p p) (pullback.snd p p ≫ w₁)).symm
         (SectionsOver.pullbackLift hp (sectionSpaceEquiv B U hU Z T₀.unop W₁ w₁ (a.app T₀ ξ))
           (sectionSpaceEquiv B U hU Z T₀.unop W₁ w₁ (b.app T₀ ξ)) (key T₀.unop ξ))
   naturality := by
@@ -308,16 +310,16 @@ private noncomputable def sectionSpacePairLift (hp : p ≫ w = w₁)
       rw [h, sectionSpaceEquiv_restrict]
     rintro ⟨T⟩ ⟨T'⟩ f
     refine ConcreteCategory.hom_ext _ _ fun ξ => ?_
-    change (sectionSpaceEquiv B U hU Z T' (pullback p p) (pullback.snd p p ≫ w₁)).symm
+    change (sectionSpaceEquiv B U hU Z T' (Limits.pullback p p) (pullback.snd p p ≫ w₁)).symm
         (SectionsOver.pullbackLift hp
           (sectionSpaceEquiv B U hU Z T' W₁ w₁ (a.app (op T') (A.map f.unop.op ξ)))
           (sectionSpaceEquiv B U hU Z T' W₁ w₁ (b.app (op T') (A.map f.unop.op ξ)))
           (key T' (A.map f.unop.op ξ))) =
-      (sectionSpace B U hU Z (pullback p p) (pullback.snd p p ≫ w₁)).map f.unop.op
-        ((sectionSpaceEquiv B U hU Z T (pullback p p) (pullback.snd p p ≫ w₁)).symm
+      (sectionSpace B U hU Z (Limits.pullback p p) (pullback.snd p p ≫ w₁)).map f.unop.op
+        ((sectionSpaceEquiv B U hU Z T (Limits.pullback p p) (pullback.snd p p ≫ w₁)).symm
           (SectionsOver.pullbackLift hp (sectionSpaceEquiv B U hU Z T W₁ w₁ (a.app (op T) ξ))
             (sectionSpaceEquiv B U hU Z T W₁ w₁ (b.app (op T) ξ)) (key T ξ)))
-    apply (sectionSpaceEquiv B U hU Z T' (pullback p p) (pullback.snd p p ≫ w₁)).injective
+    apply (sectionSpaceEquiv B U hU Z T' (Limits.pullback p p) (pullback.snd p p ≫ w₁)).injective
     have hres : (SectionsOver.restrict f.unop
           (sectionSpaceEquiv B U hU Z T W₁ w₁ (a.app (op T) ξ))).val ≫ p =
         (SectionsOver.restrict f.unop
@@ -341,7 +343,7 @@ private theorem sectionSpaceEquiv_sectionSpacePairLift (hp : p ≫ w = w₁)
       (sectionSpaceEquiv B U hU Z T W₁ w₁ (a.app (op T) ξ)).val ≫ p =
         (sectionSpaceEquiv B U hU Z T W₁ w₁ (b.app (op T) ξ)).val ≫ p)
     (T : BigFppfOver B U hU) (ξ : A.obj (op T)) :
-    sectionSpaceEquiv B U hU Z T (pullback p p) (pullback.snd p p ≫ w₁)
+    sectionSpaceEquiv B U hU Z T (Limits.pullback p p) (pullback.snd p p ≫ w₁)
         ((sectionSpacePairLift hp a b key).app (op T) ξ) =
       SectionsOver.pullbackLift hp (sectionSpaceEquiv B U hU Z T W₁ w₁ (a.app (op T) ξ))
         (sectionSpaceEquiv B U hU Z T W₁ w₁ (b.app (op T) ξ)) (key T ξ) :=
@@ -388,7 +390,7 @@ theorem isPullback_sectionSpaceMap_self (hp : p ≫ w = w₁) :
   · intro A φ φ' h₁ h₂
     refine NatTrans.ext (funext fun T₀ => ConcreteCategory.hom_ext _ _ fun ξ => ?_)
     obtain ⟨T⟩ := T₀
-    apply (sectionSpaceEquiv B U hU Z T (pullback p p) (pullback.snd p p ≫ w₁)).injective
+    apply (sectionSpaceEquiv B U hU Z T (Limits.pullback p p) (pullback.snd p p ≫ w₁)).injective
     refine Subtype.ext (pullback.hom_ext ?_ ?_)
     · exact hcomp _ h₁ T ξ
     · exact hcomp _ h₂ T ξ
@@ -420,7 +422,7 @@ end KernelPair
 
 section SeparatedChart
 
-variable {B : BigFppfSite.{u}} {U : Scheme.{u}} {hU : B.Contains U}
+variable {B : BigFppfSite.{u}} {U : AlgebraicGeometry.Scheme.{u}} {hU : B.Contains U}
   {Z V : BigFppfOver B U hU} {W : (BigFppfOver B U hU)ᵒᵖ ⥤ Type u}
   {w : W ⟶ yoneda.obj Z} {v : yoneda.obj V ⟶ yoneda.obj Z} {p : yoneda.obj V ⟶ W}
 
@@ -428,7 +430,7 @@ variable {B : BigFppfSite.{u}} {U : Scheme.{u}} {hU : B.Contains U}
 over `U`.** This is Stacks 05XR for a separated `w`, read at a chart: a morphism out of the
 representable presheaf of an object of the site whose scheme is separated is separated. -/
 theorem isAlgebraicSpace_sectionSpace_chart
-    (hV : Scheme.IsSeparated ((BigFppfOver.toScheme B U hU).obj V)) (hv : IsEtale B U hU v)
+    (hV : AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B U hU).obj V)) (hv : IsEtale B U hU v)
     (hZfin : _root_.AlgebraicGeometry.IsFinite (B.inclusion.map Z.hom)) :
     IsAlgebraicSpace B U hU (sectionSpace B U hU Z (yoneda.obj V) v) :=
   isAlgebraicSpace_sectionSpace_of_isSeparated (isAlgebraicSpace_yoneda B U hU V) hv
@@ -436,7 +438,7 @@ theorem isAlgebraicSpace_sectionSpace_chart
 
 /-- **The space of sections of a chart of `W` with separated source is étale over `U`.** -/
 theorem isEtale_sectionSpace_chart
-    (hV : Scheme.IsSeparated ((BigFppfOver.toScheme B U hU).obj V)) (hv : IsEtale B U hU v)
+    (hV : AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B U hU).obj V)) (hv : IsEtale B U hU v)
     (hZfin : _root_.AlgebraicGeometry.IsFinite (B.inclusion.map Z.hom)) :
     IsEtale B U hU (terminal.from (sectionSpace B U hU Z (yoneda.obj V) v)) :=
   isEtale_sectionSpace_of_isSeparated (isAlgebraicSpace_yoneda B U hU V) hv
@@ -444,7 +446,7 @@ theorem isEtale_sectionSpace_chart
 
 /-- The fibre product of a chart with itself is an algebraic space. -/
 private theorem isAlgebraicSpace_pullback_chart_self (hW : IsAlgebraicSpace B U hU W) :
-    IsAlgebraicSpace B U hU (pullback p p) :=
+    IsAlgebraicSpace B U hU (Limits.pullback p p) :=
   isAlgebraicSpace_of_isPullback (isAlgebraicSpace_yoneda B U hU V)
     (isAlgebraicSpace_yoneda B U hU V) hW.isSheaf hW.diagonal_representable
     (IsPullback.of_hasPullback p p)
@@ -463,7 +465,7 @@ private theorem isEtale_pullback_chart_self (hW : IsAlgebraicSpace B U hU W)
 which is separated because its source has separated scheme, followed by the chart's own
 structure morphism, which is separated for the same reason. -/
 private theorem isSeparated_pullback_chart_self
-    (hV : Scheme.IsSeparated ((BigFppfOver.toScheme B U hU).obj V)) :
+    (hV : AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B U hU).obj V)) :
     IsSeparated B U hU (pullback.snd p p ≫ v) :=
   isSeparated_comp B U hU _ _
     (isSeparated_pullback B U hU p p (isSeparated_of_scheme_isSeparated B U hU hV p))
@@ -475,21 +477,21 @@ comparison morphism of Stacks 05XR along the chart, and it is covered by Stacks 
 separated morphism, the two projections of `V ×_W V ⟶ V` being separated base changes of the
 chart. -/
 theorem isAlgebraicSpace_sectionSpace_pullback_chart (hW : IsAlgebraicSpace B U hU W)
-    (hV : Scheme.IsSeparated ((BigFppfOver.toScheme B U hU).obj V))
+    (hV : AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B U hU).obj V))
     (hp : p ≫ w = v) (hpe : IsEtale B U hU p) (hw : IsEtale B U hU w)
     (hZfin : _root_.AlgebraicGeometry.IsFinite (B.inclusion.map Z.hom)) :
     IsAlgebraicSpace B U hU
-      (sectionSpace B U hU Z (pullback p p) (pullback.snd p p ≫ v)) :=
+      (sectionSpace B U hU Z (Limits.pullback p p) (pullback.snd p p ≫ v)) :=
   isAlgebraicSpace_sectionSpace_of_isSeparated (isAlgebraicSpace_pullback_chart_self hW)
     (isEtale_pullback_chart_self hW hp hpe hw) (isSeparated_pullback_chart_self hV) hZfin
 
 /-- **The space of sections of `(V ×_W V) ⟶ Z` is étale over `U`.** -/
 theorem isEtale_sectionSpace_pullback_chart (hW : IsAlgebraicSpace B U hU W)
-    (hV : Scheme.IsSeparated ((BigFppfOver.toScheme B U hU).obj V))
+    (hV : AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B U hU).obj V))
     (hp : p ≫ w = v) (hpe : IsEtale B U hU p) (hw : IsEtale B U hU w)
     (hZfin : _root_.AlgebraicGeometry.IsFinite (B.inclusion.map Z.hom)) :
     IsEtale B U hU
-      (terminal.from (sectionSpace B U hU Z (pullback p p) (pullback.snd p p ≫ v))) :=
+      (terminal.from (sectionSpace B U hU Z (Limits.pullback p p) (pullback.snd p p ≫ v))) :=
   isEtale_sectionSpace_of_isSeparated (isAlgebraicSpace_pullback_chart_self hW)
     (isEtale_pullback_chart_self hW hp hpe hw) (isSeparated_pullback_chart_self hV) hZfin
 
@@ -502,7 +504,7 @@ theorem diagonal_comp_snd_comp (_hp : p ≫ w = v) :
 space of sections of `(V ×_W V) ⟶ Z` and the space of sections of `V ⟶ Z` are algebraic spaces
 étale over `U`. -/
 theorem isEtale_sectionSpaceMap_pullback_snd (hW : IsAlgebraicSpace B U hU W)
-    (hV : Scheme.IsSeparated ((BigFppfOver.toScheme B U hU).obj V))
+    (hV : AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B U hU).obj V))
     (hp : p ≫ w = v) (hpe : IsEtale B U hU p) (hw : IsEtale B U hU w)
     (hZfin : _root_.AlgebraicGeometry.IsFinite (B.inclusion.map Z.hom)) :
     IsEtale B U hU
@@ -515,7 +517,7 @@ theorem isEtale_sectionSpaceMap_pullback_snd (hW : IsAlgebraicSpace B U hU W)
 
 /-- **The other projection of the kernel pair is étale.** -/
 theorem isEtale_sectionSpaceMap_pullback_fst (hW : IsAlgebraicSpace B U hU W)
-    (hV : Scheme.IsSeparated ((BigFppfOver.toScheme B U hU).obj V))
+    (hV : AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B U hU).obj V))
     (hp : p ≫ w = v) (hpe : IsEtale B U hU p) (hw : IsEtale B U hU w)
     (hZfin : _root_.AlgebraicGeometry.IsFinite (B.inclusion.map Z.hom)) :
     IsEtale B U hU (sectionSpaceMap (pullback_fst_comp_eq_snd_comp hp)) :=
@@ -576,3 +578,4 @@ end SeparatedChart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

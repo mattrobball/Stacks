@@ -42,35 +42,37 @@ No `@[stacks]` attribute: this is one step of the proof of Tag 05ZT.
 * [Stacks Project, Tag 05ZT](https://stacks.math.columbia.edu/tag/05ZT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Restricting a morphism of schemes to an open and its preimage commutes, on global sections,
 with the identification of the global sections of an open subscheme with the sections over the
 open. -/
-theorem Scheme.morphismRestrict_appTop_restrictFunctorΓ {V U : Scheme.{u}} (g : V ⟶ U)
+theorem Scheme.morphismRestrict_appTop_restrictFunctorΓ {V U : AlgebraicGeometry.Scheme.{u}} (g : V ⟶ U)
     (O : U.Opens) :
-    (g ∣_ O).appTop ≫ (Scheme.restrictFunctorΓ (X := V)).hom.app (op (g ⁻¹ᵁ O)) =
-      (Scheme.restrictFunctorΓ (X := U)).hom.app (op O) ≫ g.app O := by
+    (g ∣_ O).appTop ≫ (AlgebraicGeometry.Scheme.restrictFunctorΓ (X := V)).hom.app (op (g ⁻¹ᵁ O)) =
+      (AlgebraicGeometry.Scheme.restrictFunctorΓ (X := U)).hom.app (op O) ≫ g.app O := by
   have key : ∀ {W₁ W₂ : U.Opens} {W₃ : V.Opens} (h₁ : W₂ ≤ W₁) (h₂ : W₃ ≤ g ⁻¹ᵁ W₁)
       (h₃ : g ⁻¹ᵁ W₂ ≤ W₃),
       g.app W₁ ≫ V.presheaf.map (homOfLE h₂).op ≫ V.presheaf.map (homOfLE h₃).op =
         U.presheaf.map (homOfLE h₁).op ≫ g.app W₂ := by
     intro W₁ W₂ W₃ h₁ h₂ h₃
-    rw [← Functor.map_comp, Scheme.Hom.naturality]
+    rw [← Functor.map_comp, AlgebraicGeometry.Scheme.Hom.naturality]
     rfl
-  simp only [Scheme.restrictFunctorΓ_hom_app, morphismRestrict_appTop]
+  simp only [AlgebraicGeometry.Scheme.restrictFunctorΓ_hom_app, AlgebraicGeometry.morphismRestrict_appTop]
   exact key (W₁ := O.ι ''ᵁ ⊤) (W₂ := O) (W₃ := (g ⁻¹ᵁ O).ι ''ᵁ ((g ∣_ O) ⁻¹ᵁ ⊤))
-    (by simp) (image_morphismRestrict_preimage g O ⊤).le (by simp)
+    (by simp) (AlgebraicGeometry.image_morphismRestrict_preimage g O ⊤).le (by simp)
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace SquareZeroExtension
 
@@ -94,12 +96,12 @@ theorem chartZariskiInclusion_comp_chartThickeningMapSh {U V : SmallEtale B S hS
     (g : V ⟶ U) :
     chartZariskiInclusion B S hS E V ≫ chartThickeningMapSh B S hS E g =
       (chartSchemeMap g).toLRSHom.toShHom ≫ chartZariskiInclusion B S hS E U := by
-  refine InducedCategory.hom_ext (PresheafedSpace.hext _ _ rfl (heq_of_eq ?_))
+  refine InducedCategory.hom_ext (AlgebraicGeometry.PresheafedSpace.hext _ _ rfl (heq_of_eq ?_))
   ext ⟨O⟩ a
-  change (Scheme.restrictFunctorΓ (X := chartScheme V)).hom.app (op (chartSchemeMap g ⁻¹ᵁ O))
+  change (AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme V)).hom.app (op (chartSchemeMap g ⁻¹ᵁ O))
       (E.π.hom.app _ (E.A.obj.map (openChartRestrict B S hS X.obj g O).op a)) =
     (chartSchemeMap g).app O
-      ((Scheme.restrictFunctorΓ (X := chartScheme U)).hom.app (op O) (E.π.hom.app _ a))
+      ((AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme U)).hom.app (op O) (E.π.hom.app _ a))
   exact (congrArg _ (ConcreteCategory.congr_hom
     (E.π.hom.naturality (openChartRestrict B S hS X.obj g O).op) a)).trans
     (ConcreteCategory.congr_hom
@@ -113,14 +115,14 @@ theorem isLocalHom_stalkMap_chartThickeningMapSh {U V : SmallEtale B S hS X.obj}
       ((chartSchemeMap g).base x)).hom := by
     rw [chartZariskiInclusion_stalkMap]
     exact isLocalHom_stalkMap_chartZariskiπ B S hS E U _
-  have comp : ∀ {A B C : SheafedSpace CommRingCat.{u}} (p : A ⟶ B) (q : B ⟶ C) (y : A),
+  have comp : ∀ {A B C : AlgebraicGeometry.SheafedSpace CommRingCat.{u}} (p : A ⟶ B) (q : B ⟶ C) (y : A),
       (p ≫ q).hom.stalkMap y = q.hom.stalkMap (p.hom.base y) ≫ p.hom.stalkMap y :=
-    fun p q y => PresheafedSpace.stalkMap.comp p.hom q.hom y
+    fun p q y => AlgebraicGeometry.PresheafedSpace.stalkMap.comp p.hom q.hom y
   have h1 : IsLocalHom (((chartSchemeMap g).toLRSHom.toShHom ≫
       chartZariskiInclusion B S hS E U).hom.stalkMap x).hom := by
     rw [comp]
     exact @RingHom.isLocalHom_comp _ _ _ _ _ _ _ _ ((chartSchemeMap g).toLRSHom.prop x) hU
-  have h2 := LocallyRingedSpace.isLocalHom_stalkMap_congr _ _
+  have h2 := AlgebraicGeometry.LocallyRingedSpace.isLocalHom_stalkMap_congr _ _
     (chartZariskiInclusion_comp_chartThickeningMapSh B S hS E g).symm x h1
   rw [comp] at h2
   exact @isLocalHom_of_comp _ _ _ _ _ _ _ ((chartZariskiInclusion B S hS E V).hom.stalkMap x).hom h2
@@ -130,25 +132,25 @@ ringed spaces: its stalk maps are local because the reductions are local and ref
 the square with the morphism of charts commutes. -/
 def chartThickeningMapLRS {U V : SmallEtale B S hS X.obj} (g : V ⟶ U) :
     chartThickenedLRS B S hS E V ⟶ chartThickenedLRS B S hS E U :=
-  LocallyRingedSpace.homMk (X := chartThickenedLRS B S hS E V)
+  AlgebraicGeometry.LocallyRingedSpace.homMk (X := chartThickenedLRS B S hS E V)
     (Y := chartThickenedLRS B S hS E U) (chartThickeningMapSh B S hS E g) fun x =>
     isLocalHom_stalkMap_chartThickeningMapSh B S hS E g x
 
 /-- **The morphism `V' ⟶ U'` of thickened charts induced by a morphism `V ⟶ U` of charts.** -/
 def chartThickeningMap {U V : SmallEtale B S hS X.obj} (g : V ⟶ U) :
     chartThickening B S hS E V ⟶ chartThickening B S hS E U :=
-  Scheme.Hom.mk (chartThickeningMapLRS B S hS E g)
+  AlgebraicGeometry.Scheme.Hom.mk (chartThickeningMapLRS B S hS E g)
 
 /-- The square of a morphism of charts and the induced morphism of thickenings commutes. -/
 theorem chartImmersion_comp_chartThickeningMap {U V : SmallEtale B S hS X.obj} (g : V ⟶ U) :
     chartImmersion B S hS E V ≫ chartThickeningMap B S hS E g =
       chartSchemeMap g ≫ chartImmersion B S hS E U :=
-  Scheme.Hom.ext' (LocallyRingedSpace.forgetToSheafedSpace.map_injective
+  AlgebraicGeometry.Scheme.Hom.ext' (AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace.map_injective
     (chartZariskiInclusion_comp_chartThickeningMapSh B S hS E g))
 
 /-- Restricting a composite of morphisms of charts to an open is the composite of the
 restrictions, up to the identification of the iterated preimage with the preimage. -/
-theorem _root_.AlgebraicGeometry.Space.openChartRestrict_comp_of_le
+theorem _root_.Stacks.AlgebraicGeometry.Space.openChartRestrict_comp_of_le
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) {W V U : SmallEtale B S hS F}
     (g : W ⟶ V) (g' : V ⟶ U) (O : (chartScheme U).Opens)
     (i : chartSchemeMap g ⁻¹ᵁ (chartSchemeMap g' ⁻¹ᵁ O) ⟶ chartSchemeMap (g ≫ g') ⁻¹ᵁ O) :
@@ -157,8 +159,8 @@ theorem _root_.AlgebraicGeometry.Space.openChartRestrict_comp_of_le
   apply hom_ext_of_toScheme_map_eq
   change (chartScheme W).homOfLE i.le ≫ (chartSchemeMap (g ≫ g') ∣_ O) =
     (chartSchemeMap g ∣_ (chartSchemeMap g' ⁻¹ᵁ O)) ≫ (chartSchemeMap g' ∣_ O)
-  rw [← cancel_mono O.ι, Category.assoc, Category.assoc, morphismRestrict_ι, morphismRestrict_ι,
-    ← Category.assoc, Scheme.homOfLE_ι, ← Category.assoc, morphismRestrict_ι, Category.assoc]
+  rw [← cancel_mono O.ι, Category.assoc, Category.assoc, AlgebraicGeometry.morphismRestrict_ι, AlgebraicGeometry.morphismRestrict_ι,
+    ← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, ← Category.assoc, AlgebraicGeometry.morphismRestrict_ι, Category.assoc]
   simp [chartSchemeMap]
 
 /-- The morphism of sheafed spaces underlying the map of thickened charts of a composite is the
@@ -169,7 +171,7 @@ theorem chartThickeningMapSh_comp {W V U : SmallEtale B S hS X.obj} (g : W ⟶ V
   have hb : (chartSchemeMap (g ≫ g')).base =
       (chartSchemeMap g).base ≫ (chartSchemeMap g').base := by
     simp [chartSchemeMap]
-  refine SheafedSpace.ext _ _ hb ?_
+  refine AlgebraicGeometry.SheafedSpace.ext _ _ hb ?_
   ext ⟨O⟩ a
   revert a
   obtain ⟨O, rfl⟩ : ∃ O' : (chartScheme U).Opens, O' = O := ⟨O, rfl⟩
@@ -183,18 +185,18 @@ theorem chartThickeningMapSh_comp {W V U : SmallEtale B S hS X.obj} (g : W ⟶ V
     (congrArg E.A.obj.map (Quiver.Hom.unop_inj ?_))).trans (E.A.obj.map_comp _ _)) a
   exact openChartRestrict_comp_of_le B S hS X.obj g g' O (homOfLE (le_of_eq (by
     rw [show chartSchemeMap (g ≫ g') = chartSchemeMap g ≫ chartSchemeMap g' by
-      simp [chartSchemeMap], Scheme.Hom.comp_preimage])))
+      simp [chartSchemeMap], AlgebraicGeometry.Scheme.Hom.comp_preimage])))
 
 /-- Restricting the identity morphism of a chart to an open is the identity, up to the
 identification of the preimage with the open. -/
-theorem _root_.AlgebraicGeometry.Space.openChartRestrict_id
+theorem _root_.Stacks.AlgebraicGeometry.Space.openChartRestrict_id
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (U : SmallEtale B S hS F) (O : (chartScheme U).Opens)
     (i : O ⟶ chartSchemeMap (𝟙 U) ⁻¹ᵁ O) :
     (openChartFunctor B S hS F U).map i ≫ openChartRestrict B S hS F (𝟙 U) O = 𝟙 _ := by
   apply hom_ext_of_toScheme_map_eq
   change (chartScheme U).homOfLE i.le ≫ (chartSchemeMap (𝟙 U) ∣_ O) = 𝟙 _
-  rw [← cancel_mono O.ι, Category.assoc, morphismRestrict_ι, ← Category.assoc,
-    Scheme.homOfLE_ι, Category.id_comp]
+  rw [← cancel_mono O.ι, Category.assoc, AlgebraicGeometry.morphismRestrict_ι, ← Category.assoc,
+    AlgebraicGeometry.Scheme.homOfLE_ι, Category.id_comp]
   simp [chartSchemeMap]
 
 /-- The morphism of sheafed spaces underlying the map of thickened charts of the identity is the
@@ -202,7 +204,7 @@ identity. -/
 theorem chartThickeningMapSh_id (U : SmallEtale B S hS X.obj) :
     chartThickeningMapSh B S hS E (𝟙 U) = 𝟙 _ := by
   have hb : (chartSchemeMap (𝟙 U)).base = 𝟙 _ := by simp [chartSchemeMap]
-  refine SheafedSpace.ext _ _ hb ?_
+  refine AlgebraicGeometry.SheafedSpace.ext _ _ hb ?_
   ext ⟨O⟩ a
   revert a
   obtain ⟨O, rfl⟩ : ∃ O' : (chartScheme U).Opens, O' = O := ⟨O, rfl⟩
@@ -215,12 +217,12 @@ theorem chartThickeningMapSh_id (U : SmallEtale B S hS X.obj) :
 
 /-- **The functor `U ↦ U'`** of the proof of [Stacks Project, Tag 05ZT], on the whole small étale
 site of `X`. -/
-def chartThickeningFunctor : SmallEtale B S hS X.obj ⥤ Scheme.{u} where
+def chartThickeningFunctor : SmallEtale B S hS X.obj ⥤ AlgebraicGeometry.Scheme.{u} where
   obj U := chartThickening B S hS E U
   map g := chartThickeningMap B S hS E g
-  map_id U := Scheme.Hom.ext' (LocallyRingedSpace.forgetToSheafedSpace.map_injective
+  map_id U := AlgebraicGeometry.Scheme.Hom.ext' (AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace.map_injective
     (chartThickeningMapSh_id B S hS E U))
-  map_comp g g' := Scheme.Hom.ext' (LocallyRingedSpace.forgetToSheafedSpace.map_injective
+  map_comp g g' := AlgebraicGeometry.Scheme.Hom.ext' (AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace.map_injective
     (chartThickeningMapSh_comp B S hS E g g'))
 
 /-- The functor `chartThickeningFunctor` sends a morphism of charts `g` to
@@ -230,8 +232,8 @@ theorem chartThickeningFunctor_map {U V : SmallEtale B S hS X.obj} (g : V ⟶ U)
 
 /-- An affine open of the thickening of a chart is an affine open of the chart. -/
 theorem isAffineOpen_of_isAffineOpen_chartThickening (U : SmallEtale B S hS X.obj)
-    {O : (chartScheme U).Opens} (hO : IsAffineOpen (X := chartThickening B S hS E U) O) :
-    IsAffineOpen O :=
+    {O : (chartScheme U).Opens} (hO : AlgebraicGeometry.IsAffineOpen (X := chartThickening B S hS E U) O) :
+    AlgebraicGeometry.IsAffineOpen O :=
   have := (isFirstOrderThickening_chartImmersion B S hS E U).1
   hO.preimage (chartImmersion B S hS E U)
 
@@ -249,8 +251,8 @@ theorem chartThickeningMap_appLE {U V : SmallEtale B S hS X.obj} (g : V ⟶ U)
 of `𝒜` between affine objects of the small étale site, which is étale by
 `AlgebraicGeometry.Space.SquareZeroExtension.algebraEtale_app_of_isAffine`. -/
 theorem etale_chartThickeningMap {U V : SmallEtale B S hS X.obj} (g : V ⟶ U) :
-    Etale (chartThickeningMap B S hS E g) := by
-  rw [HasRingHomProperty.iff_appLE (P := @Etale)]
+    AlgebraicGeometry.Etale (chartThickeningMap B S hS E g) := by
+  rw [AlgebraicGeometry.HasRingHomProperty.iff_appLE (P := @AlgebraicGeometry.Etale)]
   rintro ⟨O, hO⟩ ⟨Q, hQ⟩ e
   let m : openChart B S hS X.obj V Q ⟶ openChart B S hS X.obj U O :=
     (openChartFunctor B S hS X.obj V).map (homOfLE e) ≫ openChartRestrict B S hS X.obj g O
@@ -274,22 +276,22 @@ theorem isPullback_chartImmersion_chartThickeningMap {U V : SmallEtale B S hS X.
   have := (isFirstOrderThickening_chartImmersion B S hS E U).1
   have := (isFirstOrderThickening_chartImmersion B S hS E V).1
   have := etale_chartThickeningMap B S hS E g
-  have : Etale (chartSchemeMap g) := SmallEtale.etale_map B S hS X.obj g
-  let φ : chartScheme V ⟶ pullback (chartThickeningMap B S hS E g) (chartImmersion B S hS E U) :=
+  have : AlgebraicGeometry.Etale (chartSchemeMap g) := SmallEtale.etale_map B S hS X.obj g
+  let φ : chartScheme V ⟶ Limits.pullback (chartThickeningMap B S hS E g) (chartImmersion B S hS E U) :=
     pullback.lift _ _ hsq
   have hφ₁ : φ ≫ pullback.fst _ _ = chartImmersion B S hS E V := pullback.lift_fst _ _ _
   have hφ₂ : φ ≫ pullback.snd _ _ = chartSchemeMap g := pullback.lift_snd _ _ _
-  have : Etale (φ ≫ pullback.snd _ _) := hφ₂ ▸ inferInstance
-  have : Etale φ := Etale.of_comp φ (pullback.snd _ _)
+  have : AlgebraicGeometry.Etale (φ ≫ pullback.snd _ _) := hφ₂ ▸ inferInstance
+  have : AlgebraicGeometry.Etale φ := AlgebraicGeometry.Etale.of_comp φ (pullback.snd _ _)
   have : AlgebraicGeometry.IsClosedImmersion (φ ≫ pullback.fst _ _) := hφ₁ ▸ inferInstance
   have : AlgebraicGeometry.IsClosedImmersion φ :=
     AlgebraicGeometry.IsClosedImmersion.of_comp_isClosedImmersion φ (pullback.fst _ _)
-  have : Surjective φ := by
+  have : AlgebraicGeometry.Surjective φ := by
     refine ⟨fun p => ⟨(pullback.fst (chartThickeningMap B S hS E g)
       (chartImmersion B S hS E U)).base p, ?_⟩⟩
     exact (pullback.fst (chartThickeningMap B S hS E g)
       (chartImmersion B S hS E U)).isClosedEmbedding.injective
-      ((Scheme.Hom.comp_apply _ _ _).symm.trans
+      ((AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _).symm.trans
         ((congrArg (fun k => k.base ((pullback.fst (chartThickeningMap B S hS E g)
           (chartImmersion B S hS E U)).base p)) hφ₁).trans rfl))
   have : IsIso φ := Stacks.Etale.isIso_of_etale_of_universallyInjective_of_surjective φ
@@ -299,17 +301,17 @@ theorem isPullback_chartImmersion_chartThickeningMap {U V : SmallEtale B S hS X.
 to the reduction is**, in the form of two cartesian squares with a common corner: by
 [Stacks Project, Tag 039R] base change to the reduction is an equivalence of étale sites, so it
 reflects isomorphisms. -/
-theorem _root_.AlgebraicGeometry.isIso_of_isPullback_of_isPullback_of_surjective_isClosedImmersion
-    {T₀ T A B C : Scheme.{u}} (i : T₀ ⟶ T) [AlgebraicGeometry.IsClosedImmersion i]
-    (hi : Function.Surjective i.base) (p : A ⟶ T) (q : B ⟶ T) [Etale p] [Etale q] (ψ : A ⟶ B)
+theorem _root_.Stacks.AlgebraicGeometry.isIso_of_isPullback_of_isPullback_of_surjective_isClosedImmersion
+    {T₀ T A B C : AlgebraicGeometry.Scheme.{u}} (i : T₀ ⟶ T) [AlgebraicGeometry.IsClosedImmersion i]
+    (hi : Function.Surjective i.base) (p : A ⟶ T) (q : B ⟶ T) [AlgebraicGeometry.Etale p] [AlgebraicGeometry.Etale q] (ψ : A ⟶ B)
     (hψ : ψ ≫ q = p) (c₁ : C ⟶ A) (c₂ : C ⟶ T₀) (hA : IsPullback c₁ c₂ p i)
     (hB : IsPullback (c₁ ≫ ψ) c₂ q i) : IsIso ψ := by
-  let : MorphismProperty.HasPullbacksAlong (@Etale : MorphismProperty Scheme.{u}) i :=
+  let : MorphismProperty.HasPullbacksAlong (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) i :=
     ⟨fun _ _ ↦ inferInstance⟩
-  let : MorphismProperty.IsStableUnderBaseChangeAlong (@Etale : MorphismProperty Scheme.{u}) i :=
+  let : MorphismProperty.IsStableUnderBaseChangeAlong (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) i :=
     ⟨fun pb hg ↦ MorphismProperty.IsStableUnderBaseChange.of_isPullback pb hg⟩
   let F : T.Etale ⥤ T₀.Etale :=
-    MorphismProperty.Over.pullback (@Etale : MorphismProperty Scheme.{u}) ⊤ i
+    MorphismProperty.Over.pullback (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊤ i
   have : F.IsEquivalence :=
     Stacks.Etale.etalePullback_isEquivalence_of_surjective_isClosedImmersion i hi
   let A' : T.Etale := MorphismProperty.Over.mk ⊤ p ‹_›
@@ -325,15 +327,15 @@ theorem _root_.AlgebraicGeometry.isIso_of_isPullback_of_isPullback_of_surjective
       change pullback.snd p i = (hA.isoPullback.inv ≫ hB.isoPullback.hom) ≫ pullback.snd q i
       rw [Category.assoc, IsPullback.isoPullback_hom_snd, IsPullback.isoPullback_inv_snd]
   have : IsIso ((Over.forget T₀).map
-      ((Scheme.Etale.forget T₀).map (F.map ψ'))) := by
+      ((AlgebraicGeometry.Scheme.Etale.forget T₀).map (F.map ψ'))) := by
     change IsIso (F.map ψ').left
     rw [hl]
     exact inferInstanceAs (IsIso (hA.isoPullback.symm ≪≫ hB.isoPullback).hom)
-  have : IsIso ((Scheme.Etale.forget T₀).map (F.map ψ')) :=
+  have : IsIso ((AlgebraicGeometry.Scheme.Etale.forget T₀).map (F.map ψ')) :=
     isIso_of_reflects_iso _ (Over.forget T₀)
-  have : IsIso (F.map ψ') := isIso_of_reflects_iso _ (Scheme.Etale.forget T₀)
+  have : IsIso (F.map ψ') := isIso_of_reflects_iso _ (AlgebraicGeometry.Scheme.Etale.forget T₀)
   have : IsIso ψ' := isIso_of_reflects_iso ψ' F
-  change IsIso ((Over.forget T).map ((Scheme.Etale.forget T).map ψ'))
+  change IsIso ((Over.forget T).map ((AlgebraicGeometry.Scheme.Etale.forget T).map ψ'))
   infer_instance
 
 /-- **The thickened chart functor carries fibre products of the small étale site to fibre
@@ -402,3 +404,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

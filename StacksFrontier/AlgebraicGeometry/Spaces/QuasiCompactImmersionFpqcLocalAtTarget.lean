@@ -64,20 +64,22 @@ is also exactly what makes the representing scheme over an affine object quasi-c
 * [Stacks Project, Tag 0427](https://stacks.math.columbia.edu/tag/0427)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullback_presheaf_QuasiCompactImmersionFpqcLocalAtTarget
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ H) (g : G ⟶ H) : HasPullback f g :=
   HasLimitsOfShape.has_limit _
 
@@ -90,14 +92,14 @@ private theorem compactSpace_of_isQuasiCompactSpace_of_iso
   obtain ⟨U, q, hU, hs, -⟩ := hF
   have hs' := MorphismProperty.RespectsIso.postcomp
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) e.inv q hs
   obtain ⟨k, hk⟩ := yoneda.map_surjective (q ≫ e.inv)
   rw [← hk] at hs'
   have hk' : _root_.AlgebraicGeometry.Surjective
       ((BigFppfOver.toScheme B S hS).map k) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ k).mp hs'
-  exact hk'.surj.compactSpace (Scheme.Hom.continuous _)
+  exact hk'.surj.compactSpace (AlgebraicGeometry.Scheme.Hom.continuous _)
 
 /-- The descent step of Stacks 0424 over an affine object of the site. Let `f : X ⟶ Y` be a
 morphism of algebraic spaces over `S` whose base change to every member of an fpqc covering of
@@ -116,22 +118,22 @@ private theorem isImmersion_map_of_isFpqcCovering
     (hp : IsPullback a (yoneda.map p) f.hom g)
     (hc : CompactSpace ((BigFppfOver.toScheme B S hS).obj W)) :
     _root_.AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B S hS).map p) := by
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((BigAffineFppf.inclusion B S hS).obj T)) := T.property
   have _ : _root_.AlgebraicGeometry.QuasiCompact
     ((BigFppfOver.toScheme B S hS).map p) := inferInstance
   obtain ⟨U, -, hU, hrefine⟩ := hcover.2 T g
-  let V : Scheme.fpqcPrecoverage.ZeroHypercover
+  let V : AlgebraicGeometry.Scheme.fpqcPrecoverage.ZeroHypercover
       ((BigAffineFppf.toScheme B S hS).obj T) :=
     ⟨U.map (BigAffineFppf.toScheme B S hS), by
       rw [PreZeroHypercover.presieve₀_map]
       exact hU⟩
   suffices h : (@_root_.AlgebraicGeometry.IsImmersion ⊓
-      @_root_.AlgebraicGeometry.QuasiCompact : MorphismProperty Scheme.{u})
+      @_root_.AlgebraicGeometry.QuasiCompact : MorphismProperty AlgebraicGeometry.Scheme.{u})
       ((BigFppfOver.toScheme B S hS).map p) from h.1
   apply MorphismProperty.IsLocalAtTarget.of_zeroHypercover
     (P := (@_root_.AlgebraicGeometry.IsImmersion ⊓
-      @_root_.AlgebraicGeometry.QuasiCompact : MorphismProperty Scheme.{u})) V
+      @_root_.AlgebraicGeometry.QuasiCompact : MorphismProperty AlgebraicGeometry.Scheme.{u})) V
   intro j
   refine ⟨?_, inferInstance⟩
   obtain ⟨i, b, hb⟩ := hrefine j
@@ -146,7 +148,7 @@ private theorem isImmersion_map_of_isFpqcCovering
       (yoneda.map (pullback.snd p ((BigAffineFppf.inclusion B S hS).map (U.f j)))) :=
     (MorphismProperty.relative_isStableUnderBaseChange
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))).of_isPullback
       (ht.of_right' (AlgebraicSpaces.isPullback_hom B S hS
         (IsPullback.of_hasPullback f (gi i)))) (hlocal i)
@@ -155,7 +157,7 @@ private theorem isImmersion_map_of_isFpqcCovering
         (pullback.snd p ((BigAffineFppf.inclusion B S hS).map (U.f j)))) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ _).mp hq
   have _ : MorphismProperty.RespectsIso
-      (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have hch := IsPullback.of_hasPullback ((BigFppfOver.toScheme B S hS).map p)
     ((BigFppfOver.toScheme B S hS).map ((BigAffineFppf.inclusion B S hS).map (U.f j)))
@@ -167,7 +169,7 @@ private theorem isImmersion_map_of_isFpqcCovering
     hsq.isoIsPullback_hom_snd _ _ hch
   rw [← he] at hq'
   exact (MorphismProperty.cancel_left_of_respectsIso
-    (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+    (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hsq.isoIsPullback _ _ hch).hom _).mp hq'
 
 /-- The descent half of Stacks 0424: a morphism of algebraic spaces over `S` whose base change
@@ -218,12 +220,12 @@ private theorem immersion_inf_quasiCompact_of_forall_pullbackSnd
       (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ _).mpr himm
     have _ : MorphismProperty.RespectsIso
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+          (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) :=
       MorphismProperty.relative_respectsIso _
     have hpre := MorphismProperty.RespectsIso.precomp
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)))
       (hrep.isPullback g).isoPullback.inv (yoneda.map (hrep.snd g)) himm'
     rwa [(hrep.isPullback g).isoPullback_inv_snd] at hpre
@@ -248,3 +250,4 @@ theorem immersion_inf_quasiCompact_isLocalAtTarget_fpqc :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

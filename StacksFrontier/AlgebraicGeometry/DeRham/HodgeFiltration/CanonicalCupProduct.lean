@@ -74,7 +74,7 @@ multiplicativity `F^iH^n_{dR} ∪ F^jH^m_{dR} ⊂ F^{i + j}H^{n + m}_{dR}` of th
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory ComplexShape Opposite
+open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory ComplexShape _root_.Stacks.CategoryTheory.ComplexShape Opposite
 open TopologicalSpace
 open Stacks.Cohomology.Leray (AbelianSheaf sectionsFunctor)
 open Stacks.Cohomology.GlobalKunneth Stacks.Cohomology.DerivedGlobalCupProduct
@@ -90,18 +90,18 @@ namespace AlgebraicGeometry.SheafOfModules
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.DerivedIndexing.commShiftRightDerivedFunctorPlus
-attribute [local instance] abelianModules hasSheafifyOpens wEqualsLocallyBijectiveOpens
+attribute [local instance] Stacks.AlgebraicGeometry.SheafOfModules.abelianModules Stacks.AlgebraicGeometry.SheafOfModules.hasSheafifyOpens Stacks.AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijectiveOpens
 
 variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier}
 
 /-- Pasting a commutative square `a ≫ b = c ≫ d` with a commutative square `d ≫ e = f ≫ g`. -/
-private lemma square_paste {C : Type*} [Category C] {P Q R S T U : C} {a : P ⟶ Q} {b : Q ⟶ R}
+private lemma _root_.Stacks.AlgebraicGeometry.SheafOfModules.square_paste {C : Type*} [Category C] {P Q R S T U : C} {a : P ⟶ Q} {b : Q ⟶ R}
     {c : P ⟶ S} {d : S ⟶ R} {e : R ⟶ T} {f : S ⟶ U} {g : U ⟶ T} (h₁ : a ≫ b = c ≫ d)
     (h₂ : d ≫ e = f ≫ g) : a ≫ b ≫ e = (c ≫ f) ≫ g := by
   rw [← Category.assoc, h₁, Category.assoc, h₂, Category.assoc]
 
 /-- A functor carries a commutative square `a ≫ b = c ≫ d` to a commutative square. -/
-private lemma map_square {C D : Type*} [Category C] [Category D] (F : C ⥤ D) {P Q R S : C}
+private lemma _root_.Stacks.AlgebraicGeometry.SheafOfModules.map_square {C D : Type*} [Category C] [Category D] (F : C ⥤ D) {P Q R S : C}
     {a : P ⟶ Q} {b : Q ⟶ R} {c : P ⟶ S} {d : S ⟶ R} (h : a ≫ b = c ≫ d) :
     F.map a ≫ F.map b = F.map c ≫ F.map d := by
   rw [← F.map_comp, ← F.map_comp, h]
@@ -110,55 +110,55 @@ private lemma map_square {C D : Type*} [Category C] [Category D] (F : C ⥤ D) {
 
 /-- An `ℕ`-indexed complex of sheaves of `A`-modules, extended by zero, as a bounded below complex
 of modules over the structure sheaf of the ringed space `(X, A)`. -/
-abbrev moduleComplexPlus (K : CochainComplex
+abbrev _root_.Stacks.AlgebraicGeometry.SheafOfModules.moduleComplexPlus (K : CochainComplex
     (_root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} A)) ℕ) :
     CochainComplex.Plus
       (_root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} A)) :=
   ⟨K.extend embeddingUpNat, 0, inferInstance⟩
 
 /-- A morphism of `ℕ`-indexed complexes of sheaves of `A`-modules, extended by zero. -/
-abbrev moduleComplexPlusMap {K L : CochainComplex
+abbrev _root_.Stacks.AlgebraicGeometry.SheafOfModules.moduleComplexPlusMap {K L : CochainComplex
     (_root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} A)) ℕ}
-    (f : K ⟶ L) : moduleComplexPlus K ⟶ moduleComplexPlus L :=
+    (f : K ⟶ L) : Stacks.AlgebraicGeometry.SheafOfModules.moduleComplexPlus K ⟶ Stacks.AlgebraicGeometry.SheafOfModules.moduleComplexPlus L :=
   ⟨HomologicalComplex.extendMap f embeddingUpNat⟩
 
 /-- An `ℕ`-indexed complex of sheaves of `A`-modules, extended by zero, as an object of the derived
 category of sheaves of modules over `(X, A)`. -/
-abbrev moduleDerived (K : CochainComplex
+abbrev _root_.Stacks.AlgebraicGeometry.SheafOfModules.moduleDerived (K : CochainComplex
     (_root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} A)) ℕ) :
-    DerivedCategory (_root_.SheafOfModules.{u} (structureSheafRing (baseRingedSpace A))) :=
+    DerivedCategory (_root_.SheafOfModules.{u} (Stacks.structureSheafRing (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A))) :=
   DerivedCategory.Q.obj (K.extend embeddingUpNat)
 
 /-- The abelianised and extended complex is the underlying complex of abelian sheaves of the
 extended complex of modules. -/
-def modulePlusIso (K : CochainComplex
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.modulePlusIso (K : CochainComplex
     (_root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} A)) ℕ) :
-    modulePlus (A := A) K ≅
+    Stacks.AlgebraicGeometry.SheafOfModules.modulePlus (A := A) K ≅
       (_root_.SheafOfModules.toSheaf
-        (structureSheafRing (baseRingedSpace A))).mapCochainComplexPlus.obj
-          (moduleComplexPlus K) :=
-  ObjectProperty.isoMk _ (HomologicalComplex.mapHomologicalComplexExtendIso
-    (_root_.SheafOfModules.toSheaf (underlyingRingSheaf A)) K embeddingUpNat)
+        (Stacks.structureSheafRing (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A))).mapCochainComplexPlus.obj
+          (Stacks.AlgebraicGeometry.SheafOfModules.moduleComplexPlus K) :=
+  ObjectProperty.isoMk _ (Stacks.HomologicalComplex.mapHomologicalComplexExtendIso
+    (_root_.SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A)) K embeddingUpNat)
 
 /-- The identification `modulePlusIso` is natural in the complex. -/
-theorem modulePlusIso_naturality {K L : CochainComplex
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.modulePlusIso_naturality {K L : CochainComplex
     (_root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} A)) ℕ}
     (f : K ⟶ L) :
-    modulePlusMap (A := A) f ≫ (modulePlusIso L).hom =
-      (modulePlusIso K).hom ≫
+    Stacks.AlgebraicGeometry.SheafOfModules.modulePlusMap (A := A) f ≫ (Stacks.AlgebraicGeometry.SheafOfModules.modulePlusIso L).hom =
+      (Stacks.AlgebraicGeometry.SheafOfModules.modulePlusIso K).hom ≫
         (_root_.SheafOfModules.toSheaf
-          (structureSheafRing (baseRingedSpace A))).mapCochainComplexPlus.map
-            (moduleComplexPlusMap f) := by
-  have h := HomologicalComplex.mapHomologicalComplexExtendIso_inv_naturality
-    (_root_.SheafOfModules.toSheaf (underlyingRingSheaf A)) K f embeddingUpNat
+          (Stacks.structureSheafRing (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A))).mapCochainComplexPlus.map
+            (Stacks.AlgebraicGeometry.SheafOfModules.moduleComplexPlusMap f) := by
+  have h := Stacks.HomologicalComplex.mapHomologicalComplexExtendIso_inv_naturality
+    (_root_.SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A)) K f embeddingUpNat
   have h' : HomologicalComplex.extendMap
-        (((_root_.SheafOfModules.toSheaf (underlyingRingSheaf A)).mapHomologicalComplex
+        (((_root_.SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A)).mapHomologicalComplex
           (up ℕ)).map f) embeddingUpNat ≫
-      (HomologicalComplex.mapHomologicalComplexExtendIso
-        (_root_.SheafOfModules.toSheaf (underlyingRingSheaf A)) L embeddingUpNat).hom =
-      (HomologicalComplex.mapHomologicalComplexExtendIso
-        (_root_.SheafOfModules.toSheaf (underlyingRingSheaf A)) K embeddingUpNat).hom ≫
-      ((_root_.SheafOfModules.toSheaf (underlyingRingSheaf A)).mapHomologicalComplex
+      (Stacks.HomologicalComplex.mapHomologicalComplexExtendIso
+        (_root_.SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A)) L embeddingUpNat).hom =
+      (Stacks.HomologicalComplex.mapHomologicalComplexExtendIso
+        (_root_.SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A)) K embeddingUpNat).hom ≫
+      ((_root_.SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A)).mapHomologicalComplex
           (up ℤ)).map (HomologicalComplex.extendMap f embeddingUpNat) := by
     rw [← Iso.inv_comp_eq, ← Category.assoc, ← h, Category.assoc, Iso.inv_hom_id,
       Category.comp_id]
@@ -171,61 +171,61 @@ structure forgotten: the realization comparison
 identifications (`Stacks.Cohomology.RealizationShift.realizationIsoAt_shift`), read through the
 identification of the abelianisation with the underlying complex of abelian sheaves. -/
 @[ega "III 6.2.1" "partial"]
-def moduleHypercohomologyIso (K : CochainComplex
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.moduleHypercohomologyIso (K : CochainComplex
     (_root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} A)) ℕ) (n : ℤ) :
-    moduleHypercohomology (A := A) K n ≅
-      (forget₂ (ModuleCat.{u} (baseRing (baseRingedSpace A))) AddCommGrpCat.{u}).obj
-        (cohomologyModule (moduleDerived K) n) :=
+    Stacks.AlgebraicGeometry.SheafOfModules.moduleHypercohomology (A := A) K n ≅
+      (forget₂ (ModuleCat.{u} (baseRing (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A))) AddCommGrpCat.{u}).obj
+        (cohomologyModule (Stacks.AlgebraicGeometry.SheafOfModules.moduleDerived K) n) :=
   (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} n).mapIso
       ((sectionsFunctor X.carrier ⊤).rightDerivedFunctorPlus.mapIso
-        (DerivedCategory.Plus.Q.mapIso (modulePlusIso K))) ≪≫
-    Stacks.Cohomology.RealizationShift.realizationIsoAt (baseRingedSpace A) (moduleComplexPlus K) n
+        (DerivedCategory.Plus.Q.mapIso (Stacks.AlgebraicGeometry.SheafOfModules.modulePlusIso K))) ≪≫
+    Stacks.Cohomology.RealizationShift.realizationIsoAt (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A) (Stacks.AlgebraicGeometry.SheafOfModules.moduleComplexPlus K) n
 
 /-- The identification `moduleHypercohomologyIso` is natural in the complex. -/
-theorem moduleHypercohomologyIso_naturality {K L : CochainComplex
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.moduleHypercohomologyIso_naturality {K L : CochainComplex
     (_root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} A)) ℕ}
     (f : K ⟶ L) (n : ℤ) :
-    moduleHypercohomologyMap (A := A) f n ≫ (moduleHypercohomologyIso L n).hom =
-      (moduleHypercohomologyIso K n).hom ≫
-        (forget₂ (ModuleCat.{u} (baseRing (baseRingedSpace A))) AddCommGrpCat.{u}).map
+    Stacks.AlgebraicGeometry.SheafOfModules.moduleHypercohomologyMap (A := A) f n ≫ (Stacks.AlgebraicGeometry.SheafOfModules.moduleHypercohomologyIso L n).hom =
+      (Stacks.AlgebraicGeometry.SheafOfModules.moduleHypercohomologyIso K n).hom ≫
+        (forget₂ (ModuleCat.{u} (baseRing (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A))) AddCommGrpCat.{u}).map
           ((DerivedCategory.homologyFunctor _ n).map
-            ((baseSections (baseRingedSpace A)).map
+            ((baseSections (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A)).map
               (DerivedCategory.Q.map (HomologicalComplex.extendMap f embeddingUpNat)))) := by
   let H := DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} n
   let Φ := (sectionsFunctor X.carrier ⊤).rightDerivedFunctorPlus
-  have h₁ := map_square (DerivedCategory.Plus.Q ⋙ Φ ⋙ H) (modulePlusIso_naturality (A := A) f)
-  have h₂ := Stacks.Cohomology.RealizationShift.realizationIsoAt_naturality (baseRingedSpace A)
-    (moduleComplexPlusMap f) n
+  have h₁ := Stacks.AlgebraicGeometry.SheafOfModules.map_square (DerivedCategory.Plus.Q ⋙ Φ ⋙ H) (Stacks.AlgebraicGeometry.SheafOfModules.modulePlusIso_naturality (A := A) f)
+  have h₂ := Stacks.Cohomology.RealizationShift.realizationIsoAt_naturality (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A)
+    (Stacks.AlgebraicGeometry.SheafOfModules.moduleComplexPlusMap f) n
   exact (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _) h₁).trans
     ((Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) h₂).trans (Category.assoc _ _ _).symm)))
 
 /-- The identification `moduleHypercohomologyIso` is natural in the complex, on elements. -/
-private lemma moduleHypercohomologyIso_naturality_apply {K L : CochainComplex
+private lemma _root_.Stacks.AlgebraicGeometry.SheafOfModules.moduleHypercohomologyIso_naturality_apply {K L : CochainComplex
     (_root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} A)) ℕ}
-    (f : K ⟶ L) (n : ℤ) (x : moduleHypercohomology (A := A) K n) :
-    ((moduleHypercohomologyIso L n).hom.hom ((moduleHypercohomologyMap (A := A) f n).hom x) :
-        cohomologyModule (moduleDerived L) n) =
-      ((DerivedCategory.homologyFunctor _ n).map ((baseSections (baseRingedSpace A)).map
+    (f : K ⟶ L) (n : ℤ) (x : Stacks.AlgebraicGeometry.SheafOfModules.moduleHypercohomology (A := A) K n) :
+    ((Stacks.AlgebraicGeometry.SheafOfModules.moduleHypercohomologyIso L n).hom.hom ((Stacks.AlgebraicGeometry.SheafOfModules.moduleHypercohomologyMap (A := A) f n).hom x) :
+        cohomologyModule (Stacks.AlgebraicGeometry.SheafOfModules.moduleDerived L) n) =
+      ((DerivedCategory.homologyFunctor _ n).map ((baseSections (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A)).map
         (DerivedCategory.Q.map (HomologicalComplex.extendMap f embeddingUpNat)))).hom
-        ((moduleHypercohomologyIso K n).hom.hom x) :=
-  ConcreteCategory.congr_hom (moduleHypercohomologyIso_naturality f n) x
+        ((Stacks.AlgebraicGeometry.SheafOfModules.moduleHypercohomologyIso K n).hom.hom x) :=
+  ConcreteCategory.congr_hom (Stacks.AlgebraicGeometry.SheafOfModules.moduleHypercohomologyIso_naturality f n) x
 
 /-- The identification `moduleHypercohomologyIso`, inverted, is natural in the complex. -/
-theorem moduleHypercohomologyIso_inv_naturality_apply {K L : CochainComplex
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.moduleHypercohomologyIso_inv_naturality_apply {K L : CochainComplex
     (_root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} A)) ℕ}
-    (f : K ⟶ L) (n : ℤ) (z : cohomologyModule (moduleDerived K) n) :
-    (moduleHypercohomologyMap (A := A) f n).hom ((moduleHypercohomologyIso K n).inv.hom z) =
-      (moduleHypercohomologyIso L n).inv.hom
+    (f : K ⟶ L) (n : ℤ) (z : cohomologyModule (Stacks.AlgebraicGeometry.SheafOfModules.moduleDerived K) n) :
+    (Stacks.AlgebraicGeometry.SheafOfModules.moduleHypercohomologyMap (A := A) f n).hom ((Stacks.AlgebraicGeometry.SheafOfModules.moduleHypercohomologyIso K n).inv.hom z) =
+      (Stacks.AlgebraicGeometry.SheafOfModules.moduleHypercohomologyIso L n).inv.hom
         (((DerivedCategory.homologyFunctor _ n).map
-          ((baseSections (baseRingedSpace A)).map
+          ((baseSections (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A)).map
             (DerivedCategory.Q.map (HomologicalComplex.extendMap f embeddingUpNat)))).hom z) := by
-  have h : (moduleHypercohomologyIso K n).inv ≫ moduleHypercohomologyMap (A := A) f n =
-      (forget₂ (ModuleCat.{u} (baseRing (baseRingedSpace A))) AddCommGrpCat.{u}).map
+  have h : (Stacks.AlgebraicGeometry.SheafOfModules.moduleHypercohomologyIso K n).inv ≫ Stacks.AlgebraicGeometry.SheafOfModules.moduleHypercohomologyMap (A := A) f n =
+      (forget₂ (ModuleCat.{u} (baseRing (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A))) AddCommGrpCat.{u}).map
           ((DerivedCategory.homologyFunctor _ n).map
-            ((baseSections (baseRingedSpace A)).map
+            ((baseSections (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A)).map
               (DerivedCategory.Q.map (HomologicalComplex.extendMap f embeddingUpNat)))) ≫
-        (moduleHypercohomologyIso L n).inv := by
-    rw [Iso.eq_comp_inv, Category.assoc, moduleHypercohomologyIso_naturality,
+        (Stacks.AlgebraicGeometry.SheafOfModules.moduleHypercohomologyIso L n).inv := by
+    rw [Iso.eq_comp_inv, Category.assoc, Stacks.AlgebraicGeometry.SheafOfModules.moduleHypercohomologyIso_naturality,
       Iso.inv_hom_id_assoc]
   exact ConcreteCategory.congr_hom h z
 
@@ -238,7 +238,7 @@ variable {K K' L L' M M' : CochainComplex
 
 /-- The total complex functor on `ℕ`-indexed complexes composes the tensor product in each
 variable: tensoring with `g` on the right and then with `f` on the left is `f ⊗ g`. -/
-theorem mapBifunctorMap_id_comp_id (f : K ⟶ K') (g : L ⟶ L') :
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.mapBifunctorMap_id_comp_id (f : K ⟶ K') (g : L ⟶ L') :
     HomologicalComplex.mapBifunctorMap (𝟙 K) g (sheafTensor.{u, u, u, u, u} A) (up ℕ) ≫
         HomologicalComplex.mapBifunctorMap f (𝟙 L') (sheafTensor.{u, u, u, u, u} A) (up ℕ) =
       HomologicalComplex.mapBifunctorMap f g (sheafTensor.{u, u, u, u, u} A) (up ℕ) := by
@@ -249,28 +249,28 @@ theorem mapBifunctorMap_id_comp_id (f : K ⟶ K') (g : L ⟶ L') :
 /-- **A multiplication `Tot(K ⊗_A L) ⟶ M` of `ℕ`-indexed complexes, read on the extensions by
 zero**: the comparison of the `ℤ`-indexed total complex of the extensions with the extension of
 the `ℕ`-indexed total complex, followed by the extension of `m`. -/
-def multiplicationInt (m : ((tensorBifunctorNat (A := A)).obj K).obj L ⟶ M) :
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.multiplicationInt (m : ((Stacks.AlgebraicGeometry.SheafOfModules.tensorBifunctorNat (A := A)).obj K).obj L ⟶ M) :
     HomologicalComplex.mapBifunctor (K.extend embeddingUpNat) (L.extend embeddingUpNat)
         (sheafTensor.{u, u, u, u, u} A) (up ℤ) ⟶ M.extend embeddingUpNat :=
-  HomologicalComplex.mapBifunctorExtendHom (sheafTensor.{u, u, u, u, u} A) K L ≫
+  Stacks.HomologicalComplex.mapBifunctorExtendHom (sheafTensor.{u, u, u, u, u} A) K L ≫
     HomologicalComplex.extendMap m embeddingUpNat
 
 /-- The extended multiplications of two multiplications compatible along `f`, `g` and `h` are
 compatible along the extensions of `f`, `g` and `h`. -/
-theorem multiplicationInt_naturality (f : K ⟶ K') (g : L ⟶ L')
-    (m : ((tensorBifunctorNat (A := A)).obj K).obj L ⟶ M)
-    (m' : ((tensorBifunctorNat (A := A)).obj K').obj L' ⟶ M') (h : M ⟶ M')
-    (hm : m ≫ h = ((tensorBifunctorNat (A := A)).obj K).map g ≫
-      ((tensorBifunctorNat (A := A)).map f).app L' ≫ m') :
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.multiplicationInt_naturality (f : K ⟶ K') (g : L ⟶ L')
+    (m : ((Stacks.AlgebraicGeometry.SheafOfModules.tensorBifunctorNat (A := A)).obj K).obj L ⟶ M)
+    (m' : ((Stacks.AlgebraicGeometry.SheafOfModules.tensorBifunctorNat (A := A)).obj K').obj L' ⟶ M') (h : M ⟶ M')
+    (hm : m ≫ h = ((Stacks.AlgebraicGeometry.SheafOfModules.tensorBifunctorNat (A := A)).obj K).map g ≫
+      ((Stacks.AlgebraicGeometry.SheafOfModules.tensorBifunctorNat (A := A)).map f).app L' ≫ m') :
     HomologicalComplex.mapBifunctorMap (HomologicalComplex.extendMap f embeddingUpNat)
         (HomologicalComplex.extendMap g embeddingUpNat) (sheafTensor.{u, u, u, u, u} A) (up ℤ) ≫
-        multiplicationInt m' =
-      multiplicationInt m ≫ HomologicalComplex.extendMap h embeddingUpNat := by
+        Stacks.AlgebraicGeometry.SheafOfModules.multiplicationInt m' =
+      Stacks.AlgebraicGeometry.SheafOfModules.multiplicationInt m ≫ HomologicalComplex.extendMap h embeddingUpNat := by
   have hm' : HomologicalComplex.mapBifunctorMap f g (sheafTensor.{u, u, u, u, u} A) (up ℕ) ≫ m' =
       m ≫ h := by
     rw [hm, ← Category.assoc]
-    exact congrArg (· ≫ m') (mapBifunctorMap_id_comp_id f g).symm
-  exact square_paste (HomologicalComplex.mapBifunctorExtendHom_naturality f g)
+    exact congrArg (· ≫ m') (Stacks.AlgebraicGeometry.SheafOfModules.mapBifunctorMap_id_comp_id f g).symm
+  exact Stacks.AlgebraicGeometry.SheafOfModules.square_paste (Stacks.HomologicalComplex.mapBifunctorExtendHom_naturality f g)
     ((HomologicalComplex.extendMap_comp _ _ _).symm.trans
       ((congrArg (HomologicalComplex.extendMap · embeddingUpNat) hm').trans
         (HomologicalComplex.extendMap_comp _ _ _)))
@@ -280,82 +280,82 @@ theorem multiplicationInt_naturality (f : K ⟶ K') (g : L ⟶ L')
 pairing of the global cup product `cupProductOnSpace` of the ringed space `(X, A)`, followed by the
 canonical map from the derived to the ordinary tensor product and by `m`. -/
 @[ega "0 12.1.5" "more general"]
-def canonicalPairingModule (m : ((tensorBifunctorNat (A := A)).obj K).obj L ⟶ M) (i j : ℤ) :
-    cohomologyModule (moduleDerived K) i ⊗ cohomologyModule (moduleDerived L) j ⟶
-      cohomologyModule (moduleDerived M) (i + j) :=
-  cupPairing (Stacks.Cohomology.DerivedGlobalCupProduct.cupProductOnSpace (baseRingedSpace A))
-      (moduleDerived K) (moduleDerived L)
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.canonicalPairingModule (m : ((Stacks.AlgebraicGeometry.SheafOfModules.tensorBifunctorNat (A := A)).obj K).obj L ⟶ M) (i j : ℤ) :
+    cohomologyModule (Stacks.AlgebraicGeometry.SheafOfModules.moduleDerived K) i ⊗ cohomologyModule (Stacks.AlgebraicGeometry.SheafOfModules.moduleDerived L) j ⟶
+      cohomologyModule (Stacks.AlgebraicGeometry.SheafOfModules.moduleDerived M) (i + j) :=
+  cupPairing (Stacks.Cohomology.DerivedGlobalCupProduct.cupProductOnSpace (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A))
+      (Stacks.AlgebraicGeometry.SheafOfModules.moduleDerived K) (Stacks.AlgebraicGeometry.SheafOfModules.moduleDerived L)
       i j ≫
-    (DerivedCategory.homologyFunctor _ (i + j)).map ((baseSections (baseRingedSpace A)).map
-      ((canonicalDerivedTensorProduct (baseRingedSpace A).sheaf).toTensor
+    (DerivedCategory.homologyFunctor _ (i + j)).map ((baseSections (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A)).map
+      ((canonicalDerivedTensorProduct (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A).sheaf).toTensor
           (K.extend embeddingUpNat) (L.extend embeddingUpNat) ≫
-        DerivedCategory.Q.map (multiplicationInt m)))
+        DerivedCategory.Q.map (Stacks.AlgebraicGeometry.SheafOfModules.multiplicationInt m)))
 
 /-- The derived-level form of `multiplicationInt_naturality`: the derived tensor product of the
 extensions of `f` and `g`, followed by the canonical map to the ordinary tensor product and the
 extended `m'`, is the canonical map followed by the extended `m` and the extension of `h`. -/
-theorem toTensor_multiplicationInt_naturality (f : K ⟶ K') (g : L ⟶ L')
-    (m : ((tensorBifunctorNat (A := A)).obj K).obj L ⟶ M)
-    (m' : ((tensorBifunctorNat (A := A)).obj K').obj L' ⟶ M') (h : M ⟶ M')
-    (hm : m ≫ h = ((tensorBifunctorNat (A := A)).obj K).map g ≫
-      ((tensorBifunctorNat (A := A)).map f).app L' ≫ m') :
-    (Functor.uncurry.obj (derivedTensorProductFunctor (baseRingedSpace A).sheaf)).map
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.toTensor_multiplicationInt_naturality (f : K ⟶ K') (g : L ⟶ L')
+    (m : ((Stacks.AlgebraicGeometry.SheafOfModules.tensorBifunctorNat (A := A)).obj K).obj L ⟶ M)
+    (m' : ((Stacks.AlgebraicGeometry.SheafOfModules.tensorBifunctorNat (A := A)).obj K').obj L' ⟶ M') (h : M ⟶ M')
+    (hm : m ≫ h = ((Stacks.AlgebraicGeometry.SheafOfModules.tensorBifunctorNat (A := A)).obj K).map g ≫
+      ((Stacks.AlgebraicGeometry.SheafOfModules.tensorBifunctorNat (A := A)).map f).app L' ≫ m') :
+    (Functor.uncurry.obj (derivedTensorProductFunctor (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A).sheaf)).map
         (DerivedCategory.Q.map (HomologicalComplex.extendMap f embeddingUpNat) ×ₘ
           DerivedCategory.Q.map (HomologicalComplex.extendMap g embeddingUpNat)) ≫
-        (canonicalDerivedTensorProduct (baseRingedSpace A).sheaf).toTensor
+        (canonicalDerivedTensorProduct (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A).sheaf).toTensor
           (K'.extend embeddingUpNat) (L'.extend embeddingUpNat) ≫
-        DerivedCategory.Q.map (multiplicationInt m') =
-      ((canonicalDerivedTensorProduct (baseRingedSpace A).sheaf).toTensor
+        DerivedCategory.Q.map (Stacks.AlgebraicGeometry.SheafOfModules.multiplicationInt m') =
+      ((canonicalDerivedTensorProduct (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A).sheaf).toTensor
           (K.extend embeddingUpNat) (L.extend embeddingUpNat) ≫
-        DerivedCategory.Q.map (multiplicationInt m)) ≫
+        DerivedCategory.Q.map (Stacks.AlgebraicGeometry.SheafOfModules.multiplicationInt m)) ≫
         DerivedCategory.Q.map (HomologicalComplex.extendMap h embeddingUpNat) := by
-  have hT : (Functor.uncurry.obj (derivedTensorProductFunctor (baseRingedSpace A).sheaf)).map
+  have hT : (Functor.uncurry.obj (derivedTensorProductFunctor (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A).sheaf)).map
         (DerivedCategory.Q.map (HomologicalComplex.extendMap f embeddingUpNat) ×ₘ
           DerivedCategory.Q.map (HomologicalComplex.extendMap g embeddingUpNat)) ≫
-        (canonicalDerivedTensorProduct (baseRingedSpace A).sheaf).toTensor
+        (canonicalDerivedTensorProduct (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A).sheaf).toTensor
           (K'.extend embeddingUpNat) (L'.extend embeddingUpNat) =
-      (canonicalDerivedTensorProduct (baseRingedSpace A).sheaf).toTensor
+      (canonicalDerivedTensorProduct (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A).sheaf).toTensor
           (K.extend embeddingUpNat) (L.extend embeddingUpNat) ≫
         DerivedCategory.Q.map (HomologicalComplex.mapBifunctorMap
           (HomologicalComplex.extendMap f embeddingUpNat)
           (HomologicalComplex.extendMap g embeddingUpNat) (sheafTensor.{u, u, u, u, u} A)
           (up ℤ)) :=
     (Category.assoc _ _ _).trans
-      ((canonicalDerivedTensorProduct (baseRingedSpace A).sheaf).toTensor_naturality _ _)
-  exact square_paste hT
-    (map_square DerivedCategory.Q (multiplicationInt_naturality f g m m' h hm))
+      ((canonicalDerivedTensorProduct (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A).sheaf).toTensor_naturality _ _)
+  exact Stacks.AlgebraicGeometry.SheafOfModules.square_paste hT
+    (Stacks.AlgebraicGeometry.SheafOfModules.map_square DerivedCategory.Q (Stacks.AlgebraicGeometry.SheafOfModules.multiplicationInt_naturality f g m m' h hm))
 
 /-- **The cup product along a multiplication is natural.** -/
-theorem canonicalPairingModule_naturality (f : K ⟶ K') (g : L ⟶ L')
-    (m : ((tensorBifunctorNat (A := A)).obj K).obj L ⟶ M)
-    (m' : ((tensorBifunctorNat (A := A)).obj K').obj L' ⟶ M') (h : M ⟶ M')
-    (hm : m ≫ h = ((tensorBifunctorNat (A := A)).obj K).map g ≫
-      ((tensorBifunctorNat (A := A)).map f).app L' ≫ m') (i j : ℤ)
-    (x : cohomologyModule (moduleDerived K) i) (y : cohomologyModule (moduleDerived L) j) :
-    ((DerivedCategory.homologyFunctor _ (i + j)).map ((baseSections (baseRingedSpace A)).map
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.canonicalPairingModule_naturality (f : K ⟶ K') (g : L ⟶ L')
+    (m : ((Stacks.AlgebraicGeometry.SheafOfModules.tensorBifunctorNat (A := A)).obj K).obj L ⟶ M)
+    (m' : ((Stacks.AlgebraicGeometry.SheafOfModules.tensorBifunctorNat (A := A)).obj K').obj L' ⟶ M') (h : M ⟶ M')
+    (hm : m ≫ h = ((Stacks.AlgebraicGeometry.SheafOfModules.tensorBifunctorNat (A := A)).obj K).map g ≫
+      ((Stacks.AlgebraicGeometry.SheafOfModules.tensorBifunctorNat (A := A)).map f).app L' ≫ m') (i j : ℤ)
+    (x : cohomologyModule (Stacks.AlgebraicGeometry.SheafOfModules.moduleDerived K) i) (y : cohomologyModule (Stacks.AlgebraicGeometry.SheafOfModules.moduleDerived L) j) :
+    ((DerivedCategory.homologyFunctor _ (i + j)).map ((baseSections (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A)).map
         (DerivedCategory.Q.map (HomologicalComplex.extendMap h embeddingUpNat)))).hom
-        ((canonicalPairingModule m i j).hom (x ⊗ₜ y)) =
-      (canonicalPairingModule m' i j).hom
-        (((DerivedCategory.homologyFunctor _ i).map ((baseSections (baseRingedSpace A)).map
+        ((Stacks.AlgebraicGeometry.SheafOfModules.canonicalPairingModule m i j).hom (x ⊗ₜ y)) =
+      (Stacks.AlgebraicGeometry.SheafOfModules.canonicalPairingModule m' i j).hom
+        (((DerivedCategory.homologyFunctor _ i).map ((baseSections (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A)).map
             (DerivedCategory.Q.map (HomologicalComplex.extendMap f embeddingUpNat)))).hom x ⊗ₜ
-          ((DerivedCategory.homologyFunctor _ j).map ((baseSections (baseRingedSpace A)).map
+          ((DerivedCategory.homologyFunctor _ j).map ((baseSections (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A)).map
             (DerivedCategory.Q.map (HomologicalComplex.extendMap g embeddingUpNat)))).hom y) := by
   have e₁ := cupPairing_naturality_apply
-    (Stacks.Cohomology.DerivedGlobalCupProduct.cupProductOnSpace (baseRingedSpace A))
+    (Stacks.Cohomology.DerivedGlobalCupProduct.cupProductOnSpace (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A))
     (DerivedCategory.Q.map (HomologicalComplex.extendMap f embeddingUpNat))
     (DerivedCategory.Q.map (HomologicalComplex.extendMap g embeddingUpNat)) i j x y
-  have e₂ := map_square
-    (baseSections (baseRingedSpace A) ⋙ DerivedCategory.homologyFunctor _ (i + j))
-    (toTensor_multiplicationInt_naturality f g m m' h hm)
+  have e₂ := Stacks.AlgebraicGeometry.SheafOfModules.map_square
+    (baseSections (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A) ⋙ DerivedCategory.homologyFunctor _ (i + j))
+    (Stacks.AlgebraicGeometry.SheafOfModules.toTensor_multiplicationInt_naturality f g m m' h hm)
   refine Eq.trans ?_ (congrArg (ModuleCat.Hom.hom ((DerivedCategory.homologyFunctor _ (i + j)).map
-    ((baseSections (baseRingedSpace A)).map
-      ((canonicalDerivedTensorProduct (baseRingedSpace A).sheaf).toTensor
+    ((baseSections (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A)).map
+      ((canonicalDerivedTensorProduct (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A).sheaf).toTensor
           (K'.extend embeddingUpNat) (L'.extend embeddingUpNat) ≫
-        DerivedCategory.Q.map (multiplicationInt m'))))) e₁).symm
+        DerivedCategory.Q.map (Stacks.AlgebraicGeometry.SheafOfModules.multiplicationInt m'))))) e₁).symm
   have e₃ := ConcreteCategory.congr_hom e₂
-    ((cupPairing (Stacks.Cohomology.DerivedGlobalCupProduct.cupProductOnSpace (baseRingedSpace A))
-      (moduleDerived K)
-      (moduleDerived L) i j).hom (x ⊗ₜ y))
+    ((cupPairing (Stacks.Cohomology.DerivedGlobalCupProduct.cupProductOnSpace (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A))
+      (Stacks.AlgebraicGeometry.SheafOfModules.moduleDerived K)
+      (Stacks.AlgebraicGeometry.SheafOfModules.moduleDerived L) i j).hom (x ⊗ₜ y))
   exact e₃.symm
 
 /-- **The cup product of Cohomology, Section 0FKU along a multiplication**,
@@ -367,26 +367,26 @@ on the hypercohomology of their abelianisations: `canonicalPairingModule` read t
 identification `moduleHypercohomologyIso` of Tag 01F1. It is built from the global cup product
 `Stacks.Cohomology.DerivedGlobalCupProduct.cupProductOnSpace`, with no parameter. -/
 @[ega "0 12.1.5" "more general"]
-def canonicalPairing : HypercohomologyPairing (A := A) := fun {K L M} m i j x y =>
-  (moduleHypercohomologyIso M (i + j)).inv.hom ((canonicalPairingModule m i j).hom
-    (((moduleHypercohomologyIso K i).hom.hom x : cohomologyModule (moduleDerived K) i) ⊗ₜ
-      ((moduleHypercohomologyIso L j).hom.hom y : cohomologyModule (moduleDerived L) j)))
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.canonicalPairing : Stacks.AlgebraicGeometry.SheafOfModules.HypercohomologyPairing (A := A) := fun {K L M} m i j x y =>
+  (Stacks.AlgebraicGeometry.SheafOfModules.moduleHypercohomologyIso M (i + j)).inv.hom ((Stacks.AlgebraicGeometry.SheafOfModules.canonicalPairingModule m i j).hom
+    (((Stacks.AlgebraicGeometry.SheafOfModules.moduleHypercohomologyIso K i).hom.hom x : cohomologyModule (Stacks.AlgebraicGeometry.SheafOfModules.moduleDerived K) i) ⊗ₜ
+      ((Stacks.AlgebraicGeometry.SheafOfModules.moduleHypercohomologyIso L j).hom.hom y : cohomologyModule (Stacks.AlgebraicGeometry.SheafOfModules.moduleDerived L) j)))
 
 /-- **The cup product along a multiplication is natural**: restricting the two factors along `f`
 and `g` and the product along `h` are compatible whenever the multiplications are. -/
-theorem canonicalPairing_naturality (f : K ⟶ K') (g : L ⟶ L')
-    (m : ((tensorBifunctorNat (A := A)).obj K).obj L ⟶ M)
-    (m' : ((tensorBifunctorNat (A := A)).obj K').obj L' ⟶ M') (h : M ⟶ M')
-    (hm : m ≫ h = ((tensorBifunctorNat (A := A)).obj K).map g ≫
-      ((tensorBifunctorNat (A := A)).map f).app L' ≫ m') (i j : ℤ)
-    (x : moduleHypercohomology (A := A) K i) (y : moduleHypercohomology (A := A) L j) :
-    (moduleHypercohomologyMap (A := A) h (i + j)).hom (canonicalPairing m i j x y) =
-      canonicalPairing m' i j ((moduleHypercohomologyMap (A := A) f i).hom x)
-        ((moduleHypercohomologyMap (A := A) g j).hom y) := by
-  refine (moduleHypercohomologyIso_inv_naturality_apply h (i + j) _).trans ?_
-  refine congrArg (moduleHypercohomologyIso M' (i + j)).inv.hom
-    ((canonicalPairingModule_naturality f g m m' h hm i j _ _).trans ?_)
-  rw [moduleHypercohomologyIso_naturality_apply, moduleHypercohomologyIso_naturality_apply]
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.canonicalPairing_naturality (f : K ⟶ K') (g : L ⟶ L')
+    (m : ((Stacks.AlgebraicGeometry.SheafOfModules.tensorBifunctorNat (A := A)).obj K).obj L ⟶ M)
+    (m' : ((Stacks.AlgebraicGeometry.SheafOfModules.tensorBifunctorNat (A := A)).obj K').obj L' ⟶ M') (h : M ⟶ M')
+    (hm : m ≫ h = ((Stacks.AlgebraicGeometry.SheafOfModules.tensorBifunctorNat (A := A)).obj K).map g ≫
+      ((Stacks.AlgebraicGeometry.SheafOfModules.tensorBifunctorNat (A := A)).map f).app L' ≫ m') (i j : ℤ)
+    (x : Stacks.AlgebraicGeometry.SheafOfModules.moduleHypercohomology (A := A) K i) (y : Stacks.AlgebraicGeometry.SheafOfModules.moduleHypercohomology (A := A) L j) :
+    (Stacks.AlgebraicGeometry.SheafOfModules.moduleHypercohomologyMap (A := A) h (i + j)).hom (Stacks.AlgebraicGeometry.SheafOfModules.canonicalPairing m i j x y) =
+      Stacks.AlgebraicGeometry.SheafOfModules.canonicalPairing m' i j ((Stacks.AlgebraicGeometry.SheafOfModules.moduleHypercohomologyMap (A := A) f i).hom x)
+        ((Stacks.AlgebraicGeometry.SheafOfModules.moduleHypercohomologyMap (A := A) g j).hom y) := by
+  refine (Stacks.AlgebraicGeometry.SheafOfModules.moduleHypercohomologyIso_inv_naturality_apply h (i + j) _).trans ?_
+  refine congrArg (Stacks.AlgebraicGeometry.SheafOfModules.moduleHypercohomologyIso M' (i + j)).inv.hom
+    ((Stacks.AlgebraicGeometry.SheafOfModules.canonicalPairingModule_naturality f g m m' h hm i j _ _).trans ?_)
+  rw [Stacks.AlgebraicGeometry.SheafOfModules.moduleHypercohomologyIso_naturality_apply, Stacks.AlgebraicGeometry.SheafOfModules.moduleHypercohomologyIso_naturality_apply]
 
 end Pairing
 
@@ -394,9 +394,9 @@ end Pairing
 `AlgebraicGeometry.SheafOfModules.TruncationCupProduct` that the statements of
 `StacksFrontier.AlgebraicGeometry.DeRham.FirstChernClass.FilteredChernCupProduct` are proved for:
 the pairing `canonicalPairing` built from the global cup product `cupProductOnSpace`. -/
-def truncationCupProduct : TruncationCupProduct (A := A) where
-  pair := canonicalPairing
-  pair_naturality f g m m' h hm i j x y := canonicalPairing_naturality f g m m' h hm i j x y
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.truncationCupProduct : Stacks.AlgebraicGeometry.SheafOfModules.TruncationCupProduct (A := A) where
+  pair := Stacks.AlgebraicGeometry.SheafOfModules.canonicalPairing
+  pair_naturality f g m m' h hm i j x y := Stacks.AlgebraicGeometry.SheafOfModules.canonicalPairing_naturality f g m m' h hm i j x y
 
 
 /-! ### Section 50.7: cup products on the Hodge filtration -/
@@ -404,9 +404,9 @@ def truncationCupProduct : TruncationCupProduct (A := A) where
 section HodgeFiltration
 
 variable {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
-    (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
-  (D : DeRhamDifferential B)
+  (B : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials.{u, u, u} φ))
+  (D : Stacks.AlgebraicGeometry.SheafOfModules.DeRhamDifferential B)
 
 /-- **The cup product of Section 50.7 on the hypercohomology of the brutal truncations**,
 
@@ -421,19 +421,19 @@ Section 0FKU (the global cup product of the ringed space (X, A) built from the c
 one-point comparison) along the \
 multiplication Tot(σ^{≥i}Ω^• ⊗ σ^{≥j}Ω^•) ⟶ σ^{≥(i+j)}Ω^• that the wedge product of 0FM2 \
 restricts to"]
-def hodgeFiltrationCup (p q i j : ℤ) :
-    truncatedDeRhamCohomologyAbelian B D p i → truncatedDeRhamCohomologyAbelian B D q j →
-      truncatedDeRhamCohomologyAbelian B D (p + q) (i + j) :=
-  TruncationCupProduct.cup B D truncationCupProduct p q i j
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.hodgeFiltrationCup (p q i j : ℤ) :
+    Stacks.AlgebraicGeometry.SheafOfModules.truncatedDeRhamCohomologyAbelian B D p i → Stacks.AlgebraicGeometry.SheafOfModules.truncatedDeRhamCohomologyAbelian B D q j →
+      Stacks.AlgebraicGeometry.SheafOfModules.truncatedDeRhamCohomologyAbelian B D (p + q) (i + j) :=
+  Stacks.AlgebraicGeometry.SheafOfModules.TruncationCupProduct.cup B D Stacks.AlgebraicGeometry.SheafOfModules.truncationCupProduct p q i j
 
 /-- **The cup product on de Rham cohomology**
 `H^i_{dR}(X/S) × H^j_{dR}(X/S) ⟶ H^{i + j}_{dR}(X/S)`, the bottom row of the diagram of
 Section 50.7: the cup product of Cohomology, Section 0FKU along the wedge product of Tag 0FM2, in
 the abelian-sheaf realization of de Rham cohomology. -/
-def deRhamCup (i j : ℤ) :
-    deRhamCohomologyAbelian B D i → deRhamCohomologyAbelian B D j →
-      deRhamCohomologyAbelian B D (i + j) :=
-  TruncationCupProduct.cupDeRham B D truncationCupProduct i j
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.deRhamCup (i j : ℤ) :
+    Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelian B D i → Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelian B D j →
+      Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelian B D (i + j) :=
+  Stacks.AlgebraicGeometry.SheafOfModules.TruncationCupProduct.cupDeRham B D Stacks.AlgebraicGeometry.SheafOfModules.truncationCupProduct i j
 
 /-- **The commutative diagram of Section 50.7**: the maps
 `H^n(X, σ^{≥p}Ω^•_{X/S}) ⟶ H^n_{dR}(X/S)` induced by the inclusions of the brutal truncations
@@ -442,14 +442,14 @@ carry the cup product on the brutal truncations to the cup product on de Rham co
 H^n(X, σ^{≥p}Ω^•) ⟶ H^n_dR(X/S) induced by the inclusions σ^{≥p}Ω^• ⟶ Ω^• carry the cup product \
 H^n(X, σ^{≥i}Ω^•) × H^m(X, σ^{≥j}Ω^•) ⟶ H^{n+m}(X, σ^{≥(i+j)}Ω^•) to the cup product on \
 H^*_dR(X/S), both cup products being those of Cohomology Section 0FKU"]
-theorem truncatedDeRhamCohomologyAbelianMap_hodgeFiltrationCup (p q i j : ℤ)
-    (x : truncatedDeRhamCohomologyAbelian B D p i)
-    (y : truncatedDeRhamCohomologyAbelian B D q j) :
-    (truncatedDeRhamCohomologyAbelianMap B D (p + q) (i + j)).hom
-        (hodgeFiltrationCup B D p q i j x y) =
-      deRhamCup B D i j ((truncatedDeRhamCohomologyAbelianMap B D p i).hom x)
-        ((truncatedDeRhamCohomologyAbelianMap B D q j).hom y) :=
-  TruncationCupProduct.truncationMap_cup B D truncationCupProduct p q i j x y
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.truncatedDeRhamCohomologyAbelianMap_hodgeFiltrationCup (p q i j : ℤ)
+    (x : Stacks.AlgebraicGeometry.SheafOfModules.truncatedDeRhamCohomologyAbelian B D p i)
+    (y : Stacks.AlgebraicGeometry.SheafOfModules.truncatedDeRhamCohomologyAbelian B D q j) :
+    (Stacks.AlgebraicGeometry.SheafOfModules.truncatedDeRhamCohomologyAbelianMap B D (p + q) (i + j)).hom
+        (Stacks.AlgebraicGeometry.SheafOfModules.hodgeFiltrationCup B D p q i j x y) =
+      Stacks.AlgebraicGeometry.SheafOfModules.deRhamCup B D i j ((Stacks.AlgebraicGeometry.SheafOfModules.truncatedDeRhamCohomologyAbelianMap B D p i).hom x)
+        ((Stacks.AlgebraicGeometry.SheafOfModules.truncatedDeRhamCohomologyAbelianMap B D q j).hom y) :=
+  Stacks.AlgebraicGeometry.SheafOfModules.TruncationCupProduct.truncationMap_cup B D Stacks.AlgebraicGeometry.SheafOfModules.truncationCupProduct p q i j x y
 
 /-- **The Hodge filtration is multiplicative**, the last assertion of Section 50.7:
 
@@ -461,15 +461,15 @@ of `H^n_{dR}`, means being the image of an element of that subobject. -/
 @[stacks 0FM7 "Section 50.7, its last assertion, with no parameter: the Hodge filtration is \
 multiplicative for the cup product of Cohomology Section 0FKU on de Rham cohomology, \
 F^i H^n_dR(X/S) ∪ F^j H^m_dR(X/S) ⊂ F^{i+j} H^{n+m}_dR(X/S)"]
-theorem deRhamCup_mem_hodgeFiltrationAbelian (p q i j : ℤ)
-    (x : deRhamCohomologyAbelian B D i) (y : deRhamCohomologyAbelian B D j)
-    (hx : ∃ u : (hodgeFiltrationAbelian B D p i : AddCommGrpCat.{u}),
-      ((hodgeFiltrationAbelian B D p i).arrow).hom u = x)
-    (hy : ∃ v : (hodgeFiltrationAbelian B D q j : AddCommGrpCat.{u}),
-      ((hodgeFiltrationAbelian B D q j).arrow).hom v = y) :
-    ∃ w : (hodgeFiltrationAbelian B D (p + q) (i + j) : AddCommGrpCat.{u}),
-      ((hodgeFiltrationAbelian B D (p + q) (i + j)).arrow).hom w = deRhamCup B D i j x y :=
-  TruncationCupProduct.cupDeRham_mem_hodgeFiltrationAbelian B D truncationCupProduct p q i j x y
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.deRhamCup_mem_hodgeFiltrationAbelian (p q i j : ℤ)
+    (x : Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelian B D i) (y : Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelian B D j)
+    (hx : ∃ u : (Stacks.AlgebraicGeometry.SheafOfModules.hodgeFiltrationAbelian B D p i : AddCommGrpCat.{u}),
+      ((Stacks.AlgebraicGeometry.SheafOfModules.hodgeFiltrationAbelian B D p i).arrow).hom u = x)
+    (hy : ∃ v : (Stacks.AlgebraicGeometry.SheafOfModules.hodgeFiltrationAbelian B D q j : AddCommGrpCat.{u}),
+      ((Stacks.AlgebraicGeometry.SheafOfModules.hodgeFiltrationAbelian B D q j).arrow).hom v = y) :
+    ∃ w : (Stacks.AlgebraicGeometry.SheafOfModules.hodgeFiltrationAbelian B D (p + q) (i + j) : AddCommGrpCat.{u}),
+      ((Stacks.AlgebraicGeometry.SheafOfModules.hodgeFiltrationAbelian B D (p + q) (i + j)).arrow).hom w = Stacks.AlgebraicGeometry.SheafOfModules.deRhamCup B D i j x y :=
+  Stacks.AlgebraicGeometry.SheafOfModules.TruncationCupProduct.cupDeRham_mem_hodgeFiltrationAbelian B D Stacks.AlgebraicGeometry.SheafOfModules.truncationCupProduct p q i j x y
     hx hy
 
 /-- **The spectral sequence of the Hodge filtration is the Hodge-to-de Rham spectral sequence of
@@ -484,19 +484,19 @@ spectral sequence of Section 0FM6, i.e. the first spectral sequence of Derived C
 015J built from a Cartan-Eilenberg resolution of Ω^•_{X/S}: one package, bounded, converging to \
 the hypercohomology of Ω^•_{X/S}, and isomorphic to the first spectral sequence of every \
 Cartan-Eilenberg resolution (Cohomology Example 0FLK)", sga "7 XXII 3.3" "more general"]
-theorem exists_hodgeFiltrationSpectralSequence_iso_cartanEilenbergFirst :
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.exists_hodgeFiltrationSpectralSequence_iso_cartanEilenbergFirst :
     ∃ S : Stacks.Cohomology.FilteredComplex.StupidTruncationSpectralSequence
-        (baseRingedSpace A) (deRhamComplexInt (X := X) B D),
-      IsBounded S.spectralSequence ∧
-      SpectralSequence.AbutsTo S.spectralSequence (fun n =>
-        Stacks.Cohomology.FilteredComplex.hypercohomology (baseRingedSpace A) S.RΓ
-          (deRhamComplexInt (X := X) B D) n) ∧
-      ∀ I : (deRhamComplexInt (X := X) B D).CartanEilenbergResolution,
+        (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A) (Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplexInt (X := X) B D),
+      Stacks.IsBounded S.spectralSequence ∧
+      Stacks.CategoryTheory.SpectralSequence.AbutsTo S.spectralSequence (fun n =>
+        Stacks.Cohomology.FilteredComplex.hypercohomology (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A) S.RΓ
+          (Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplexInt (X := X) B D) n) ∧
+      ∀ I : (Stacks.CochainComplex.CartanEilenbergResolution (Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplexInt (X := X) B D)),
         Nonempty (S.spectralSequence ≅
           Stacks.Cohomology.FilteredComplex.cartanEilenbergFirstSpectralSequence
-            (baseRingedSpace A) I) :=
+            (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A) I) :=
   Stacks.Cohomology.FilteredComplex.exists_stupidTruncationSpectralSequence_iso_cartanEilenbergFirst
-    (baseRingedSpace A) (deRhamComplexInt (X := X) B D) 0 (isStrictlyGE_deRhamComplexInt B D)
+    (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A) (Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplexInt (X := X) B D) 0 (Stacks.AlgebraicGeometry.SheafOfModules.isStrictlyGE_deRhamComplexInt B D)
 
 end HodgeFiltration
 

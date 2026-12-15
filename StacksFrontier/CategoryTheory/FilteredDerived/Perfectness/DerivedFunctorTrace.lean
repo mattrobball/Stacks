@@ -32,9 +32,10 @@ element (`Stacks.Trace.conjugacyTrace`), in Steps 7 and 8 of the proof of [Stack
 * [Stacks Project, Tag 03UG](https://stacks.math.columbia.edu/tag/03UG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v u' w
 
@@ -101,13 +102,14 @@ theorem perfectDerivedTrace_mapDerivedCategoryPlus
     (K : DerivedCategory.Plus (ModuleCat.{max u v} R))
     (hK : StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj K)) (a : K ⟶ K)
     (hK' : StacksDraft.Perfect.IsPerfect
-      (DerivedCategory.Plus.ι.obj (Φ.mapDerivedCategoryPlus.obj K))) :
+      (DerivedCategory.Plus.ι.obj ((Functor.mapDerivedCategoryPlus Φ).obj K))) :
     perfectDerivedTrace S ⟨_, hK'⟩ (DerivedCategory.Plus.ι.map
         ((Stacks.DerivedFunctor.mapDerivedCategoryPlusNatTrans θ).app K ≫
-          Φ.mapDerivedCategoryPlus.map a)) =
+          (Functor.mapDerivedCategoryPlus Φ).map a)) =
       functorTraceMap Φ θ hΦ (perfectDerivedTrace R ⟨_, hK⟩ (DerivedCategory.Plus.ι.map a)) :=
   perfectDerivedTrace_mapDerivedCategory Φ θ hΦ ⟨_, hK⟩ (DerivedCategory.Plus.ι.map a) hK'
 
 end CategoryTheory.FilteredDerived
 
 end
+end Stacks

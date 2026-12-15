@@ -158,7 +158,7 @@ theorem support_extendCycleGroup_subset (R : IntegralComponentRule C p q g m) {A
 /-- An integer multiple of the cycle a rule attaches to an integral closed subscheme is supported
 over that subscheme. -/
 theorem support_zsmul_cycle_subset (R : IntegralComponentRule C p q g m)
-    (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((m + 1 : ℤ) : EInt)) (n : ℤ) :
     Function.support (n • R.cycle W hW hDim).val ⊆ g.base ⁻¹' (W.support : Set X) := by
   refine Set.Subset.trans ?_ (R.support_subset W hW hDim)
@@ -297,7 +297,7 @@ which is the statement of Stacks 02TM; see the implementation notes of
 as the tag asserts, witnessed by a rational equivalence carried by `D ∩ W` — the carrier is what
 makes the locally infinite sum over the components of a general cycle assemble. -/
 def GysinChernCapRationallyEquivalentOnComponents : Prop :=
-  ∀ (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+  ∀ (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 + 1 : ℤ) : EInt)),
     ∃ a : CycleGroup C
       ((W.comap (Stacks.Divisors.zeroScheme X L s).subschemeι).subschemeι ≫

@@ -26,7 +26,7 @@ functoriality of traces along exact functors. It reduces the trace formula of
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.FilteredDerived AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.FilteredDerived AlgebraicGeometry
 
 universe u
 
@@ -59,7 +59,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 variable {Λ Λ' : Type} [Ring Λ] [Ring Λ'] (ρ : Λ →+* Λ')
   {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
 
 /-- **Restriction of scalars from a corner `eΛ` (`e` a central idempotent) preserves finite
@@ -107,7 +107,7 @@ theorem perfectDerivedTrace_canonicalCompactSupportFrobenius_restrictScalars
             (canonicalCompactSupportFrobenius.{u, 0} Λ' f j kbar p q hcard K))) := by
   let E := compactSupportFrobeniusCohomologyRestrictScalarsIso ρ f j kbar K
   have hres : StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
-      ((ModuleCat.restrictScalars.{u + 1} ρ).mapDerivedCategoryPlus.obj
+      ((CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1} ρ)).obj
         (compactSupportFrobeniusCohomology.{u, 0} Λ' f j kbar K))) :=
     isPerfect_mapDerivedCategory_of_preservesFiniteProjective _ hΦ hK
   have hK' := StacksDraft.Perfect.isPerfect_of_iso (DerivedCategory.Plus.ι.mapIso E).symm hres

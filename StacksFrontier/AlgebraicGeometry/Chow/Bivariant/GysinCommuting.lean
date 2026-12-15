@@ -183,7 +183,7 @@ end Transport
 /-- An isomorphism `u : T' ⟶ T` of test schemes over `Y` induces an isomorphism of the two base
 changes of `f : X ⟶ Y`. -/
 def testBaseChangeIso {X Y T T' : Scheme.{u}} (f : X ⟶ Y) (g : T ⟶ Y) (u : T' ⟶ T) [IsIso u]
-    (m : T' ⟶ Y) (hm : u ≫ g = m) : pullback f m ≅ pullback f g where
+    (m : T' ⟶ Y) (hm : u ≫ g = m) : Limits.pullback f m ≅ Limits.pullback f g where
   hom := pullback.map f m f g (𝟙 X) u (𝟙 Y) (by simp) (by simp [hm])
   inv := pullback.map f g f m (𝟙 X) (inv u) (𝟙 Y) (by simp) (by simp [← hm])
   hom_inv_id := by refine pullback.hom_ext ?_ ?_ <;> simp
@@ -290,7 +290,7 @@ abbrev gysinTripleDivisorIterated {T W : Scheme.{u}} (g : T ⟶ X) (q : W ⟶ T)
 /-- **Stacks 0B6Y.** The base change `D ×_X T` of the divisor along a test scheme `g : T ⟶ X` is
 the zero scheme of the pulled-back section. -/
 def gysinDivisorBaseChangeIso {T : Scheme.{u}} (g : T ⟶ X) :
-    (gysinTripleDivisor L s g).subscheme ≅ pullback (gysinTripleInclusion L s) g :=
+    (gysinTripleDivisor L s g).subscheme ≅ Limits.pullback (gysinTripleInclusion L s) g :=
   (zeroSchemeFibreProductIso g L s).trans
     (pullbackSymmetry g (Stacks.Divisors.zeroScheme X L s).subschemeι)
 

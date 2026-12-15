@@ -124,15 +124,17 @@ keeps the two statements about one and the same category.
 * [Stacks Project, Tag 06W6](https://stacks.math.columbia.edu/tag/06W6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v' w'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
@@ -143,8 +145,8 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 fibred in groupoids over `(Sch/S)_{fppf}`, for the étale topologies the two inherit from the
 base: the right adjoint of restriction along `f`, which exists because a 1-morphism of fibred
 categories is cocontinuous for the inherited topologies. -/
-noncomputable abbrev etaleDirectImage (hp : p.IsFiberedInGroupoids) (f : 𝒳 ⥤ 𝒴)
-    (hf : p.IsFibredOneMorphism q f)
+noncomputable abbrev etaleDirectImage (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (f : 𝒳 ⥤ 𝒴)
+    (hf : (CategoryTheory.Functor.IsFibredOneMorphism p q f))
     [∀ H : 𝒳ᵒᵖ ⥤ Type u, f.op.HasPointwiseRightKanExtension H] :
     Sheaf (BigFppfOver.associatedTopology B S hS p .etale) (Type u) ⥤
       Sheaf (BigFppfOver.associatedTopology B S hS q .etale) (Type u) :=
@@ -157,8 +159,8 @@ noncomputable abbrev etaleDirectImage (hp : p.IsFiberedInGroupoids) (f : 𝒳 �
 /-- The presheaf underlying `f_*ℱ` is the right Kan extension along `f.op` of the presheaf
 underlying `ℱ`. This is what lets the pushforward formula of Stacks 06W6, which is stated for
 right Kan extensions of presheaves, compute the sections of `f_*ℱ`. -/
-theorem etaleDirectImage_obj_obj (hp : p.IsFiberedInGroupoids) (f : 𝒳 ⥤ 𝒴)
-    (hf : p.IsFibredOneMorphism q f)
+theorem etaleDirectImage_obj_obj (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (f : 𝒳 ⥤ 𝒴)
+    (hf : (CategoryTheory.Functor.IsFibredOneMorphism p q f))
     [∀ H : 𝒳ᵒᵖ ⥤ Type u, f.op.HasPointwiseRightKanExtension H]
     (ℱ : Sheaf (BigFppfOver.associatedTopology B S hS p .etale) (Type u)) :
     ((etaleDirectImage B S hS p q hp f hf).obj ℱ).obj = f.op.ran.obj ℱ.obj :=
@@ -171,7 +173,7 @@ read in the fibre of `q` over the scheme underlying `V`. Membership of that fibr
 `AlgebraicGeometry.Space.restrictionFunctor_comp`, which says the functor `u_G : G_étale ⥤ 𝒴`
 is strictly over the base. -/
 noncomputable def chartFiberObj
-    (eG : StacksRepresentableCFG.EquivalenceOver q (presheafOfCategories (G ⋙ typeToCat)).p)
+    (eG : StacksRepresentableCFG.EquivalenceOver q (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (V : SmallEtale B S hS G) :
     q.Fiber ((SmallEtale.toOver B S hS G).obj V) :=
   ⟨(restrictionFunctor B S hS G q eG).obj V,
@@ -180,7 +182,7 @@ noncomputable def chartFiberObj
 /-- The object underlying `chartFiberObj` at a chart `V` is the image of `V` under the functor
 `u_G : G_étale ⥤ 𝒴` of Stacks 073M. -/
 @[simp] theorem chartFiberObj_coe
-    (eG : StacksRepresentableCFG.EquivalenceOver q (presheafOfCategories (G ⋙ typeToCat)).p)
+    (eG : StacksRepresentableCFG.EquivalenceOver q (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (V : SmallEtale B S hS G) :
     (chartFiberObj B S hS G q eG V).val = (restrictionFunctor B S hS G q eG).obj V :=
   rfl
@@ -201,28 +203,28 @@ missing.
 Accordingly `𝒳` is an arbitrary category fibred in groupoids here, with no representability
 assumed of it. -/
 @[stacks 075M "the left-hand side, as sections over the 2-fibre product at a chart"]
-noncomputable def restrictedDirectImageChartEquiv (hp : p.IsFiberedInGroupoids)
-    (hq : q.IsFiberedInGroupoids)
-    (eG : StacksRepresentableCFG.EquivalenceOver q (presheafOfCategories (G ⋙ typeToCat)).p)
-    (f : 𝒳 ⥤ 𝒴) (hf : p.IsFibredOneMorphism q f) (c : q.ChoiceOfPullbacks)
+noncomputable def restrictedDirectImageChartEquiv (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (eG : StacksRepresentableCFG.EquivalenceOver q (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
+    (f : 𝒳 ⥤ 𝒴) (hf : (CategoryTheory.Functor.IsFibredOneMorphism p q f)) (c : (CategoryTheory.Functor.ChoiceOfPullbacks q))
     [∀ H : 𝒳ᵒᵖ ⥤ Type u, f.op.HasPointwiseRightKanExtension H]
     (ℱ : Sheaf (BigFppfOver.associatedTopology B S hS p .etale) (Type u))
     (V : SmallEtale B S hS G) :
     ((restrictionSheafFunctor B S hS G q hq eG).obj
         ((etaleDirectImage B S hS p q hp f hf).obj ℱ)).obj.obj (op V) ≃
-      Presheaf.globalSections
-        ((TwoFibreProductOver.snd (Over.forget ((SmallEtale.toOver B S hS G).obj V)) p q
+      CategoryTheory.Presheaf.globalSections
+        ((CategoryTheory.TwoFibreProductOver.snd (Over.forget ((SmallEtale.toOver B S hS G).obj V)) p q
           (c.sliceFunctor (chartFiberObj B S hS G q eG V)) f).op ⋙ ℱ.obj) :=
-  Presheaf.pushforwardSectionsEquiv p q f hq hf.comp_eq c
+  CategoryTheory.Presheaf.pushforwardSectionsEquiv p q f hq hf.comp_eq c
     (chartFiberObj B S hS G q eG V) ℱ.obj
 
 /-- **Equation 075M, left-hand side.** The identification of the sections of `(f_*ℱ)|_{G_étale}`
 at a chart with global sections over the 2-fibre product is natural in `ℱ`, so the two are
 identified as functors of `ℱ` and not merely for each `ℱ` separately. -/
-theorem restrictedDirectImageChartEquiv_naturality (hp : p.IsFiberedInGroupoids)
-    (hq : q.IsFiberedInGroupoids)
-    (eG : StacksRepresentableCFG.EquivalenceOver q (presheafOfCategories (G ⋙ typeToCat)).p)
-    (f : 𝒳 ⥤ 𝒴) (hf : p.IsFibredOneMorphism q f) (c : q.ChoiceOfPullbacks)
+theorem restrictedDirectImageChartEquiv_naturality (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (eG : StacksRepresentableCFG.EquivalenceOver q (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
+    (f : 𝒳 ⥤ 𝒴) (hf : (CategoryTheory.Functor.IsFibredOneMorphism p q f)) (c : (CategoryTheory.Functor.ChoiceOfPullbacks q))
     [∀ H : 𝒳ᵒᵖ ⥤ Type u, f.op.HasPointwiseRightKanExtension H]
     (ℱ 𝒢 : Sheaf (BigFppfOver.associatedTopology B S hS p .etale) (Type u)) (η : ℱ ⟶ 𝒢)
     (V : SmallEtale B S hS G)
@@ -233,11 +235,12 @@ theorem restrictedDirectImageChartEquiv_naturality (hp : p.IsFiberedInGroupoids)
           ((etaleDirectImage B S hS p q hp f hf).map η)).hom.app (op V) s) =
       restrictedDirectImageChartEquiv B S hS G p q hp hq eG f hf c ℱ V s ≫
         Functor.whiskerLeft
-          (TwoFibreProductOver.snd (Over.forget ((SmallEtale.toOver B S hS G).obj V)) p q
+          (CategoryTheory.TwoFibreProductOver.snd (Over.forget ((SmallEtale.toOver B S hS G).obj V)) p q
             (c.sliceFunctor (chartFiberObj B S hS G q eG V)) f).op η.hom :=
-  Presheaf.pushforwardSectionsEquiv_naturality p q f hq hf.comp_eq c
+  CategoryTheory.Presheaf.pushforwardSectionsEquiv_naturality p q f hq hf.comp_eq c
     (chartFiberObj B S hS G q eG V) ℱ.obj 𝒢.obj η.hom s
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

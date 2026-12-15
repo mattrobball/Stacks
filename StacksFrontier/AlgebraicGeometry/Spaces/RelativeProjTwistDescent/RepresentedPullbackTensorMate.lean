@@ -268,121 +268,121 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {T' T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (g : T' ⟶ T)
   (hg : yoneda.relativelyRepresentable (yoneda.map g))
 
-attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
+attribute [local implicit_reducible] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite
 
 /-- The comparison of the two direct images round the square of `g`,
 `AlgebraicGeometry.Space.representedModulePushforwardSquareIso`, with the categories of modules
 spelled as the sides of the morphisms of ringed topoi of the square and the direct image along
 base change of schemes written as that of the morphism of ringed sites of Stacks 070R (2). -/
-noncomputable abbrev representedReindexPushforwardSquareIso :
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.representedReindexPushforwardSquareIso :
     @Iso ((_root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B) T'.left.obj
+      (Stacks.AlgebraicGeometry.smallEtaleRingedSite (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) T'.left.obj
         T'.left.property).toRingedTopos.O)) ⥤
       (_root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedTopos B S hS ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩).O))) _
-    ((smallEtaleRingedSiteHom (associatedBigEtaleSite B)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨yoneda.obj T, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T⟩).O))) _
+    ((Stacks.AlgebraicGeometry.smallEtaleRingedSiteHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
         g.left).toRingedToposSiteHom.pushforwardTopos ⋙
-      (representedReindexEquivalence B S hS T).functor)
-    ((representedReindexEquivalence B S hS T').functor ⋙
-      modulePushforward B S hS (representedSpaceMap B S hS g)) :=
-  representedModulePushforwardSquareIso B S hS g hg
+      (Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T).functor)
+    ((Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T').functor ⋙
+      Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)) :=
+  Stacks.AlgebraicGeometry.Space.representedModulePushforwardSquareIso B S hS g hg
 
 /-- `AlgebraicGeometry.Space.representedModulePullbackIso` with the categories of modules spelled
 as the sides of the morphisms of ringed topoi of the square of `g`: the comparison of the two left
 adjoints of `E_{T'} ⋙ φ_*`, the pullback along base change of schemes being that of the morphism of
 ringed sites of Stacks 070R (2). -/
-noncomputable abbrev representedReindexModulePullbackIso :=
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.representedReindexModulePullbackIso :=
   Adjunction.leftAdjointUniq
     (((pullbackAdjPushforwardModules
-        (smallEtaleRingedToposModulesHom B S hS (representedSpaceMap B S hS g))).ofNatIsoRight
-        (modulePushforwardIso B S hS (representedSpaceMap B S hS g))).comp
-      (representedReindexEquivalence B S hS T').symm.toAdjunction)
-    (((representedReindexEquivalence B S hS T).symm.toAdjunction.comp
-        (smallEtaleRingedSiteHom (associatedBigEtaleSite B)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g))).ofNatIsoRight
+        (Stacks.AlgebraicGeometry.Space.modulePushforwardIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g))).comp
+      (Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T').symm.toAdjunction)
+    (((Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T).symm.toAdjunction.comp
+        (Stacks.AlgebraicGeometry.smallEtaleRingedSiteHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
           g.left).toRingedToposSiteHom.pullbackPushforwardAdjunctionToposGeneral).ofNatIsoRight
-      (representedReindexPushforwardSquareIso B S hS g hg))
+      (Stacks.AlgebraicGeometry.Space.representedReindexPushforwardSquareIso B S hS g hg))
 
 /-- The conjugate of `AlgebraicGeometry.Space.representedReindexModulePullbackIso` is the
 comparison of direct images it was transported along. -/
-theorem conjugateEquiv_representedReindexModulePullbackIso_hom :
+theorem _root_.Stacks.AlgebraicGeometry.Space.conjugateEquiv_representedReindexModulePullbackIso_hom :
     conjugateEquiv
-      ((representedReindexEquivalence B S hS T).symm.toAdjunction.comp
-        (smallEtaleRingedSiteHom (associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T).symm.toAdjunction.comp
+        (Stacks.AlgebraicGeometry.smallEtaleRingedSiteHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
           g.left).toRingedToposSiteHom.pullbackPushforwardAdjunctionToposGeneral)
       (((pullbackAdjPushforwardModules
-        (smallEtaleRingedToposModulesHom B S hS (representedSpaceMap B S hS g))).ofNatIsoRight
-        (modulePushforwardIso B S hS (representedSpaceMap B S hS g))).comp
-      (representedReindexEquivalence B S hS T').symm.toAdjunction)
-      (representedReindexModulePullbackIso B S hS g hg).hom =
-    (representedReindexPushforwardSquareIso B S hS g hg).hom :=
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g))).ofNatIsoRight
+        (Stacks.AlgebraicGeometry.Space.modulePushforwardIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g))).comp
+      (Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T').symm.toAdjunction)
+      (Stacks.AlgebraicGeometry.Space.representedReindexModulePullbackIso B S hS g hg).hom =
+    (Stacks.AlgebraicGeometry.Space.representedReindexPushforwardSquareIso B S hS g hg).hom :=
   Stacks.Mates.conjugateEquiv_leftAdjointUniq_ofNatIsoRight_hom _ _ _
 
 /-- The conjugate of the comparison of pullbacks along the scheme route of the square. -/
-theorem conjugateEquiv_representedSchemeRoutePullbackCompIso_hom :
-    conjugateEquiv ((pullbackAdjPushforwardModules (representedSchemeBaseChangeHom B S hS g)).comp
-        (pullbackAdjPushforwardModules (representedReindexHom B S hS T')))
-      (pullbackAdjPushforwardModules (representedSquareHom B S hS g))
-      (representedSchemeRoutePullbackCompIso B S hS g).hom =
-    (pushforwardModulesCompIso (representedReindexHom B S hS T')
-      (representedSchemeBaseChangeHom B S hS g) (representedSquareHom B S hS g) (Iso.refl _)
-      (fSharpSetComp_representedSquareHom B S hS g)).hom :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.conjugateEquiv_representedSchemeRoutePullbackCompIso_hom :
+    conjugateEquiv ((pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChangeHom B S hS g)).comp
+        (pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS T')))
+      (pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Space.representedSquareHom B S hS g))
+      (Stacks.AlgebraicGeometry.Space.representedSchemeRoutePullbackCompIso B S hS g).hom =
+    (pushforwardModulesCompIso (Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS T')
+      (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChangeHom B S hS g) (Stacks.AlgebraicGeometry.Space.representedSquareHom B S hS g) (Iso.refl _)
+      (Stacks.AlgebraicGeometry.Space.fSharpSetComp_representedSquareHom B S hS g)).hom :=
   Stacks.CategoryTheory.conjugateEquiv_leftAdjointUniq_ofNatIsoRight_hom _ _ _
 
 /-- The conjugate of the comparison of pullbacks along the space route of the square. -/
-theorem conjugateEquiv_representedSpaceRoutePullbackCompIso_hom :
-    conjugateEquiv ((pullbackAdjPushforwardModules (representedReindexHom B S hS T)).comp
+theorem _root_.Stacks.AlgebraicGeometry.Space.conjugateEquiv_representedSpaceRoutePullbackCompIso_hom :
+    conjugateEquiv ((pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS T)).comp
         (pullbackAdjPushforwardModules
-          (smallEtaleRingedToposModulesHom B S hS (representedSpaceMap B S hS g))))
-      (pullbackAdjPushforwardModules (representedSquareHom B S hS g))
-      (representedSpaceRoutePullbackCompIso B S hS g hg).hom =
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g))))
+      (pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Space.representedSquareHom B S hS g))
+      (Stacks.AlgebraicGeometry.Space.representedSpaceRoutePullbackCompIso B S hS g hg).hom =
     (pushforwardModulesCompIso
-      (smallEtaleRingedToposModulesHom B S hS (representedSpaceMap B S hS g))
-      (representedReindexHom B S hS T) (representedSquareHom B S hS g)
-      (representedSquareDirectImageIso B S hS g hg)
-      (fSharpSetComp_representedSquareDirectImageIso B S hS g hg)).hom :=
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g))
+      (Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS T) (Stacks.AlgebraicGeometry.Space.representedSquareHom B S hS g)
+      (Stacks.AlgebraicGeometry.Space.representedSquareDirectImageIso B S hS g hg)
+      (Stacks.AlgebraicGeometry.Space.fSharpSetComp_representedSquareDirectImageIso B S hS g hg)).hom :=
   Stacks.CategoryTheory.conjugateEquiv_leftAdjointUniq_ofNatIsoRight_hom _ _ _
 
 /-- `AlgebraicGeometry.SmallEtale.pullbackModulesBaseChangeIso` with its target written as the
 pullback along the morphism of ringed sites of Stacks 070R (2). -/
-noncomputable abbrev representedSchemeBaseChangePullbackIso :
-    (representedSchemeBaseChangeHom B S hS g).pullbackModules ≅
-      (smallEtaleRingedSiteHom (associatedBigEtaleSite B)
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.representedSchemeBaseChangePullbackIso :
+    (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChangeHom B S hS g).pullbackModules ≅
+      (Stacks.AlgebraicGeometry.smallEtaleRingedSiteHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
         g.left).toRingedToposSiteHom.pullbackToposGeneral :=
-  SmallEtale.pullbackModulesBaseChangeIso (associatedBigEtaleSite B) g.left
+  Stacks.AlgebraicGeometry.SmallEtale.pullbackModulesBaseChangeIso (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) g.left
 
 /-- The direct image of modules along base change of schemes is that along the morphism of
 ringed sites of Stacks 070R (2)
 (`AlgebraicGeometry.RingedSite.HomGeneral.pushforwardModulesToposIsoGeneral`). -/
-noncomputable abbrev representedSchemeBaseChangePushforwardIso :
-    pushforwardModules.{u, u, u, u + 1, u, u + 1} (representedSchemeBaseChangeHom B S hS g) ≅
-      (smallEtaleRingedSiteHom (associatedBigEtaleSite B)
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.representedSchemeBaseChangePushforwardIso :
+    pushforwardModules.{u, u, u, u + 1, u, u + 1} (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChangeHom B S hS g) ≅
+      (Stacks.AlgebraicGeometry.smallEtaleRingedSiteHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
         g.left).toRingedToposSiteHom.pushforwardTopos :=
-  (smallEtaleRingedSiteHom (associatedBigEtaleSite B) g.left).pushforwardModulesToposIsoGeneral
+  (Stacks.AlgebraicGeometry.smallEtaleRingedSiteHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) g.left).pushforwardModulesToposIsoGeneral
 
 /-- The conjugate of the identification of the pullback along base change of schemes. -/
-theorem conjugateEquiv_pullbackModulesBaseChangeIso_hom :
+theorem _root_.Stacks.AlgebraicGeometry.Space.conjugateEquiv_pullbackModulesBaseChangeIso_hom :
     conjugateEquiv
-      (smallEtaleRingedSiteHom (associatedBigEtaleSite B)
+      (Stacks.AlgebraicGeometry.smallEtaleRingedSiteHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
         g.left).toRingedToposSiteHom.pullbackPushforwardAdjunctionToposGeneral
-      (pullbackAdjPushforwardModules (representedSchemeBaseChangeHom B S hS g))
-      (representedSchemeBaseChangePullbackIso B S hS g).hom =
-    (representedSchemeBaseChangePushforwardIso B S hS g).inv :=
+      (pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChangeHom B S hS g))
+      (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChangePullbackIso B S hS g).hom =
+    (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChangePushforwardIso B S hS g).inv :=
   Stacks.CategoryTheory.conjugateEquiv_leftAdjointUniq_ofNatIsoRight_hom
-    (pullbackAdjPushforwardModules (representedSchemeBaseChangeHom B S hS g))
-    (smallEtaleRingedSiteHom (associatedBigEtaleSite B) g.left).pushforwardModulesToposIsoGeneral
-    (smallEtaleRingedSiteHom (associatedBigEtaleSite B)
+    (pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChangeHom B S hS g))
+    (Stacks.AlgebraicGeometry.smallEtaleRingedSiteHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) g.left).pushforwardModulesToposIsoGeneral
+    (Stacks.AlgebraicGeometry.smallEtaleRingedSiteHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
       g.left).toRingedToposSiteHom.pullbackPushforwardAdjunctionToposGeneral
 
 /-- The conjugate of the identification of the pullback along the reindexing of `U`. -/
-theorem conjugateEquiv_representedReindexPullbackIso_hom (U : BigFppfOver B S hS) :
-    conjugateEquiv (representedReindexEquivalence B S hS U).toAdjunction
-      (pullbackAdjPushforwardModules (representedReindexHom B S hS U))
-      (representedReindexPullbackIso B S hS U).hom =
-    (representedReindexPushforwardIso B S hS U).inv :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.conjugateEquiv_representedReindexPullbackIso_hom (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS) :
+    conjugateEquiv (Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS U).toAdjunction
+      (pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS U))
+      (Stacks.AlgebraicGeometry.Space.representedReindexPullbackIso B S hS U).hom =
+    (Stacks.AlgebraicGeometry.Space.representedReindexPushforwardIso B S hS U).inv :=
   Stacks.CategoryTheory.conjugateEquiv_leftAdjointUniq_ofNatIsoRight_hom _ _ _
 
 /-- The identity of comparisons of right adjoints round the square of `g` that
@@ -391,184 +391,184 @@ theorem conjugateEquiv_representedReindexPullbackIso_hom (U : BigFppfOver B S hS
 trivial comparison of the scheme route, is the square of direct images
 `AlgebraicGeometry.Space.representedModulePushforwardSquareIso` conjugated by the comparisons of
 Stacks 04M0.  Every factor is a restriction of sections. -/
-abbrev RepresentedSquareRightAdjointCompat : Prop :=
-  Stacks.Mates.RightAdjointSquareCompat (representedReindexEquivalence B S hS T)
-      (representedReindexEquivalence B S hS T')
-      (modulePushforwardIso B S hS (representedSpaceMap B S hS g))
-      (pushforwardModulesCompIso (representedReindexHom B S hS T')
-        (representedSchemeBaseChangeHom B S hS g) (representedSquareHom B S hS g) (Iso.refl _)
-        (fSharpSetComp_representedSquareHom B S hS g))
+abbrev _root_.Stacks.AlgebraicGeometry.Space.RepresentedSquareRightAdjointCompat : Prop :=
+  Stacks.Mates.RightAdjointSquareCompat (Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T)
+      (Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T')
+      (Stacks.AlgebraicGeometry.Space.modulePushforwardIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g))
+      (pushforwardModulesCompIso (Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS T')
+        (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChangeHom B S hS g) (Stacks.AlgebraicGeometry.Space.representedSquareHom B S hS g) (Iso.refl _)
+        (Stacks.AlgebraicGeometry.Space.fSharpSetComp_representedSquareHom B S hS g))
       (pushforwardModulesCompIso
-        (smallEtaleRingedToposModulesHom B S hS (representedSpaceMap B S hS g))
-        (representedReindexHom B S hS T) (representedSquareHom B S hS g)
-        (representedSquareDirectImageIso B S hS g hg)
-        (fSharpSetComp_representedSquareDirectImageIso B S hS g hg))
-      (representedSchemeBaseChangePushforwardIso B S hS g)
-      (representedReindexPushforwardIso B S hS T') (representedReindexPushforwardIso B S hS T)
-      (representedReindexPushforwardSquareIso B S hS g hg)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g))
+        (Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS T) (Stacks.AlgebraicGeometry.Space.representedSquareHom B S hS g)
+        (Stacks.AlgebraicGeometry.Space.representedSquareDirectImageIso B S hS g hg)
+        (Stacks.AlgebraicGeometry.Space.fSharpSetComp_representedSquareDirectImageIso B S hS g hg))
+      (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChangePushforwardIso B S hS g)
+      (Stacks.AlgebraicGeometry.Space.representedReindexPushforwardIso B S hS T') (Stacks.AlgebraicGeometry.Space.representedReindexPushforwardIso B S hS T)
+      (Stacks.AlgebraicGeometry.Space.representedReindexPushforwardSquareIso B S hS g hg)
 
 /-- `AlgebraicGeometry.Space.representedSquareModulePullbackIso` written out at the sides of the
 morphisms of ringed topoi of the square of `g`. -/
-noncomputable abbrev representedSquareFactorizationIso :=
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.representedSquareFactorizationIso :=
   Functor.isoWhiskerLeft
-      (smallEtaleRingedSiteHom (associatedBigEtaleSite B)
+      (Stacks.AlgebraicGeometry.smallEtaleRingedSiteHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
         g.left).toRingedToposSiteHom.pullbackToposGeneral
-      (representedReindexPullbackIso B S hS T').symm ≪≫
-    Functor.isoWhiskerRight (representedSchemeBaseChangePullbackIso B S hS g).symm
-      (representedReindexHom B S hS T').pullbackModules ≪≫
-    (representedSchemeRoutePullbackCompIso B S hS g).symm ≪≫
-    representedSpaceRoutePullbackCompIso B S hS g hg ≪≫
-    Functor.isoWhiskerRight (representedReindexPullbackIso B S hS T)
-      (smallEtaleRingedToposModulesHom B S hS (representedSpaceMap B S hS g)).pullbackModules
+      (Stacks.AlgebraicGeometry.Space.representedReindexPullbackIso B S hS T').symm ≪≫
+    Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChangePullbackIso B S hS g).symm
+      (Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS T').pullbackModules ≪≫
+    (Stacks.AlgebraicGeometry.Space.representedSchemeRoutePullbackCompIso B S hS g).symm ≪≫
+    Stacks.AlgebraicGeometry.Space.representedSpaceRoutePullbackCompIso B S hS g hg ≪≫
+    Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Space.representedReindexPullbackIso B S hS T)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)).pullbackModules
 
 /-- The conjugate of `AlgebraicGeometry.Space.representedSquareFactorizationIso`, given the
 identity `AlgebraicGeometry.Space.RepresentedSquareRightAdjointCompat` of right adjoints. -/
-theorem conjugateEquiv_representedSquareFactorizationIso_hom
-    (H : RepresentedSquareRightAdjointCompat B S hS g hg) :
-    conjugateEquiv ((representedReindexEquivalence B S hS T).toAdjunction.comp
+theorem _root_.Stacks.AlgebraicGeometry.Space.conjugateEquiv_representedSquareFactorizationIso_hom
+    (H : Stacks.AlgebraicGeometry.Space.RepresentedSquareRightAdjointCompat B S hS g hg) :
+    conjugateEquiv ((Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T).toAdjunction.comp
         ((pullbackAdjPushforwardModules
-          (smallEtaleRingedToposModulesHom B S hS (representedSpaceMap B S hS g))).ofNatIsoRight
-          (modulePushforwardIso B S hS (representedSpaceMap B S hS g))))
-      ((smallEtaleRingedSiteHom (associatedBigEtaleSite B)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g))).ofNatIsoRight
+          (Stacks.AlgebraicGeometry.Space.modulePushforwardIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g))))
+      ((Stacks.AlgebraicGeometry.smallEtaleRingedSiteHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
           g.left).toRingedToposSiteHom.pullbackPushforwardAdjunctionToposGeneral.comp
-        (representedReindexEquivalence B S hS T').toAdjunction)
-      (representedSquareFactorizationIso B S hS g hg).hom =
-    (mateEquiv (representedReindexEquivalence B S hS T').symm.toAdjunction
-      (representedReindexEquivalence B S hS T).symm.toAdjunction).symm
-      (representedReindexPushforwardSquareIso B S hS g hg).inv :=
+        (Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T').toAdjunction)
+      (Stacks.AlgebraicGeometry.Space.representedSquareFactorizationIso B S hS g hg).hom =
+    (mateEquiv (Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T').symm.toAdjunction
+      (Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T).symm.toAdjunction).symm
+      (Stacks.AlgebraicGeometry.Space.representedReindexPushforwardSquareIso B S hS g hg).inv :=
   Stacks.Mates.conjugateEquiv_factorizationIso_hom_eq
-    (pullbackAdjPushforwardModules (representedSquareHom B S hS g))
-    (pullbackAdjPushforwardModules (representedSchemeBaseChangeHom B S hS g))
-    (pullbackAdjPushforwardModules (representedReindexHom B S hS T'))
-    (pullbackAdjPushforwardModules (representedReindexHom B S hS T))
+    (pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Space.representedSquareHom B S hS g))
+    (pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChangeHom B S hS g))
+    (pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS T'))
+    (pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS T))
     (pullbackAdjPushforwardModules
-      (smallEtaleRingedToposModulesHom B S hS (representedSpaceMap B S hS g)))
-    (smallEtaleRingedSiteHom (associatedBigEtaleSite B)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)))
+    (Stacks.AlgebraicGeometry.smallEtaleRingedSiteHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
       g.left).toRingedToposSiteHom.pullbackPushforwardAdjunctionToposGeneral
-    (representedReindexEquivalence B S hS T) (representedReindexEquivalence B S hS T')
-    (modulePushforwardIso B S hS (representedSpaceMap B S hS g))
-    (representedSchemeRoutePullbackCompIso B S hS g)
-    (representedSpaceRoutePullbackCompIso B S hS g hg)
-    (pushforwardModulesCompIso (representedReindexHom B S hS T')
-      (representedSchemeBaseChangeHom B S hS g) (representedSquareHom B S hS g) (Iso.refl _)
-      (fSharpSetComp_representedSquareHom B S hS g))
+    (Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T) (Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T')
+    (Stacks.AlgebraicGeometry.Space.modulePushforwardIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g))
+    (Stacks.AlgebraicGeometry.Space.representedSchemeRoutePullbackCompIso B S hS g)
+    (Stacks.AlgebraicGeometry.Space.representedSpaceRoutePullbackCompIso B S hS g hg)
+    (pushforwardModulesCompIso (Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS T')
+      (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChangeHom B S hS g) (Stacks.AlgebraicGeometry.Space.representedSquareHom B S hS g) (Iso.refl _)
+      (Stacks.AlgebraicGeometry.Space.fSharpSetComp_representedSquareHom B S hS g))
     (pushforwardModulesCompIso
-      (smallEtaleRingedToposModulesHom B S hS (representedSpaceMap B S hS g))
-      (representedReindexHom B S hS T) (representedSquareHom B S hS g)
-      (representedSquareDirectImageIso B S hS g hg)
-      (fSharpSetComp_representedSquareDirectImageIso B S hS g hg))
-    (representedSchemeBaseChangePullbackIso B S hS g)
-    (representedReindexPullbackIso B S hS T') (representedReindexPullbackIso B S hS T)
-    (representedSchemeBaseChangePushforwardIso B S hS g)
-    (representedReindexPushforwardIso B S hS T') (representedReindexPushforwardIso B S hS T)
-    (representedReindexPushforwardSquareIso B S hS g hg)
-    (conjugateEquiv_representedSchemeRoutePullbackCompIso_hom B S hS g)
-    (conjugateEquiv_representedSpaceRoutePullbackCompIso_hom B S hS g hg)
-    (conjugateEquiv_pullbackModulesBaseChangeIso_hom B S hS g)
-    (conjugateEquiv_representedReindexPullbackIso_hom B S hS T')
-    (conjugateEquiv_representedReindexPullbackIso_hom B S hS T)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g))
+      (Stacks.AlgebraicGeometry.Space.representedReindexHom B S hS T) (Stacks.AlgebraicGeometry.Space.representedSquareHom B S hS g)
+      (Stacks.AlgebraicGeometry.Space.representedSquareDirectImageIso B S hS g hg)
+      (Stacks.AlgebraicGeometry.Space.fSharpSetComp_representedSquareDirectImageIso B S hS g hg))
+    (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChangePullbackIso B S hS g)
+    (Stacks.AlgebraicGeometry.Space.representedReindexPullbackIso B S hS T') (Stacks.AlgebraicGeometry.Space.representedReindexPullbackIso B S hS T)
+    (Stacks.AlgebraicGeometry.Space.representedSchemeBaseChangePushforwardIso B S hS g)
+    (Stacks.AlgebraicGeometry.Space.representedReindexPushforwardIso B S hS T') (Stacks.AlgebraicGeometry.Space.representedReindexPushforwardIso B S hS T)
+    (Stacks.AlgebraicGeometry.Space.representedReindexPushforwardSquareIso B S hS g hg)
+    (Stacks.AlgebraicGeometry.Space.conjugateEquiv_representedSchemeRoutePullbackCompIso_hom B S hS g)
+    (Stacks.AlgebraicGeometry.Space.conjugateEquiv_representedSpaceRoutePullbackCompIso_hom B S hS g hg)
+    (Stacks.AlgebraicGeometry.Space.conjugateEquiv_pullbackModulesBaseChangeIso_hom B S hS g)
+    (Stacks.AlgebraicGeometry.Space.conjugateEquiv_representedReindexPullbackIso_hom B S hS T')
+    (Stacks.AlgebraicGeometry.Space.conjugateEquiv_representedReindexPullbackIso_hom B S hS T)
     H
 
 /-- The mate of `AlgebraicGeometry.Space.representedSquareFactorizationIso` with respect to the
 two comparisons of Stacks 04M0 is the inverse of
 `AlgebraicGeometry.Space.representedReindexModulePullbackIso`. -/
-theorem mateEquiv_representedSquareFactorizationIso_hom
-    (H : RepresentedSquareRightAdjointCompat B S hS g hg) :
-    mateEquiv (representedReindexEquivalence B S hS T).toAdjunction
-        (representedReindexEquivalence B S hS T').toAdjunction
-        (representedSquareFactorizationIso B S hS g hg).hom =
-      (representedReindexModulePullbackIso B S hS g hg).inv :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.mateEquiv_representedSquareFactorizationIso_hom
+    (H : Stacks.AlgebraicGeometry.Space.RepresentedSquareRightAdjointCompat B S hS g hg) :
+    mateEquiv (Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T).toAdjunction
+        (Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T').toAdjunction
+        (Stacks.AlgebraicGeometry.Space.representedSquareFactorizationIso B S hS g hg).hom =
+      (Stacks.AlgebraicGeometry.Space.representedReindexModulePullbackIso B S hS g hg).inv :=
   Stacks.Mates.mateEquiv_eq_of_conjugateEquiv
-    (smallEtaleRingedSiteHom (associatedBigEtaleSite B)
+    (Stacks.AlgebraicGeometry.smallEtaleRingedSiteHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
       g.left).toRingedToposSiteHom.pullbackPushforwardAdjunctionToposGeneral
     ((pullbackAdjPushforwardModules
-      (smallEtaleRingedToposModulesHom B S hS (representedSpaceMap B S hS g))).ofNatIsoRight
-      (modulePushforwardIso B S hS (representedSpaceMap B S hS g)))
-    (representedReindexEquivalence B S hS T) (representedReindexEquivalence B S hS T') _
-    (representedReindexModulePullbackIso B S hS g hg)
-    (representedReindexPushforwardSquareIso B S hS g hg)
-    (conjugateEquiv_representedReindexModulePullbackIso_hom B S hS g hg)
-    (conjugateEquiv_representedSquareFactorizationIso_hom B S hS g hg H)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g))).ofNatIsoRight
+      (Stacks.AlgebraicGeometry.Space.modulePushforwardIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)))
+    (Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T) (Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T') _
+    (Stacks.AlgebraicGeometry.Space.representedReindexModulePullbackIso B S hS g hg)
+    (Stacks.AlgebraicGeometry.Space.representedReindexPushforwardSquareIso B S hS g hg)
+    (Stacks.AlgebraicGeometry.Space.conjugateEquiv_representedReindexModulePullbackIso_hom B S hS g hg)
+    (Stacks.AlgebraicGeometry.Space.conjugateEquiv_representedSquareFactorizationIso_hom B S hS g hg H)
 
 /-- The components of `AlgebraicGeometry.Space.representedSquareFactorizationIso`. -/
-theorem representedSquareFactorizationIso_hom_app
-    (H : RepresentedSquareRightAdjointCompat B S hS g hg)
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedSquareFactorizationIso_hom_app
+    (H : Stacks.AlgebraicGeometry.Space.RepresentedSquareRightAdjointCompat B S hS g hg)
     (M : (_root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B) T.left.obj
+      (Stacks.AlgebraicGeometry.smallEtaleRingedSite (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) T.left.obj
         T.left.property).toRingedTopos.O))) :
-    (representedSquareFactorizationIso B S hS g hg).hom.app M =
-      (representedReindexEquivalence B S hS T').functor.map
-          ((smallEtaleRingedSiteHom (associatedBigEtaleSite B)
+    (Stacks.AlgebraicGeometry.Space.representedSquareFactorizationIso B S hS g hg).hom.app M =
+      (Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T').functor.map
+          ((Stacks.AlgebraicGeometry.smallEtaleRingedSiteHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
             g.left).toRingedToposSiteHom.pullbackToposGeneral.map
-            ((representedReindexEquivalence B S hS T).unit.app M)) ≫
-        (representedReindexEquivalence B S hS T').functor.map
-          ((representedReindexModulePullbackIso B S hS g hg).inv.app
-            ((representedReindexEquivalence B S hS T).functor.obj M)) ≫
-          (representedReindexEquivalence B S hS T').counit.app
-            ((smallEtaleRingedToposModulesHom B S hS
-              (representedSpaceMap B S hS g)).pullbackModules.obj
-              ((representedReindexEquivalence B S hS T).functor.obj M)) :=
-  Stacks.Mates.app_eq_of_mateEquiv_eq (representedReindexEquivalence B S hS T)
-    (representedReindexEquivalence B S hS T') _ (representedReindexModulePullbackIso B S hS g hg)
-    (mateEquiv_representedSquareFactorizationIso_hom B S hS g hg H) M
+            ((Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T).unit.app M)) ≫
+        (Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T').functor.map
+          ((Stacks.AlgebraicGeometry.Space.representedReindexModulePullbackIso B S hS g hg).inv.app
+            ((Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T).functor.obj M)) ≫
+          (Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T').counit.app
+            ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS
+              (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)).pullbackModules.obj
+              ((Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T).functor.obj M)) :=
+  Stacks.Mates.app_eq_of_mateEquiv_eq (Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T)
+    (Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T') _ (Stacks.AlgebraicGeometry.Space.representedReindexModulePullbackIso B S hS g hg)
+    (Stacks.AlgebraicGeometry.Space.mateEquiv_representedSquareFactorizationIso_hom B S hS g hg H) M
 
 /-- `AlgebraicGeometry.Space.representedSquareModulePullbackIso` is
 `AlgebraicGeometry.Space.representedSquareFactorizationIso`, componentwise. -/
-theorem representedSquareModulePullbackIso_hom_app_eq
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedSquareModulePullbackIso_hom_app_eq
     (M : (_root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B) T.left.obj
+      (Stacks.AlgebraicGeometry.smallEtaleRingedSite (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) T.left.obj
         T.left.property).toRingedTopos.O))) :
-    (representedSquareModulePullbackIso B S hS g hg).hom.app M =
-      (representedSquareFactorizationIso B S hS g hg).hom.app M :=
+    (Stacks.AlgebraicGeometry.Space.representedSquareModulePullbackIso B S hS g hg).hom.app M =
+      (Stacks.AlgebraicGeometry.Space.representedSquareFactorizationIso B S hS g hg).hom.app M :=
   rfl
 
 /-- `AlgebraicGeometry.Space.representedReindexModulePullbackIso` *is*
 `AlgebraicGeometry.Space.representedModulePullbackIso`: the two are the same comparison of left
 adjoints, written at two spellings of the categories of modules. -/
-theorem representedReindexModulePullbackIso_eq :
-    representedReindexModulePullbackIso B S hS g hg = representedModulePullbackIso B S hS g hg :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedReindexModulePullbackIso_eq :
+    Stacks.AlgebraicGeometry.Space.representedReindexModulePullbackIso B S hS g hg = Stacks.AlgebraicGeometry.Space.representedModulePullbackIso B S hS g hg :=
   rfl
 
 /-- The component at `M` of the conjugate, by the comparisons of Stacks 04M0, of the comparison
 `AlgebraicGeometry.Space.representedModulePullbackIso`:
 `E_{T'}(g^*(η_M)) ≫ E_{T'}(ρ⁻¹_{E_T M}) ≫ ε_{φ^* E_T M}`. -/
-noncomputable abbrev representedModulePullbackIsoConjApp
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.representedModulePullbackIsoConjApp
     (M : (_root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B) T.left.obj
+      (Stacks.AlgebraicGeometry.smallEtaleRingedSite (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) T.left.obj
         T.left.property).toRingedTopos.O))) :=
-  (representedReindexEquivalence B S hS T').functor.map
-      ((smallEtaleRingedSiteHom (associatedBigEtaleSite B)
+  (Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T').functor.map
+      ((Stacks.AlgebraicGeometry.smallEtaleRingedSiteHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
         g.left).toRingedToposSiteHom.pullbackToposGeneral.map
-        ((representedReindexEquivalence B S hS T).unit.app M)) ≫
-    (representedReindexEquivalence B S hS T').functor.map
-      ((representedModulePullbackIso B S hS g hg).inv.app
-        ((representedReindexEquivalence B S hS T).functor.obj M)) ≫
-      (representedReindexEquivalence B S hS T').counit.app
-        ((smallEtaleRingedToposModulesHom B S hS
-          (representedSpaceMap B S hS g)).pullbackModules.obj
-          ((representedReindexEquivalence B S hS T).functor.obj M))
+        ((Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T).unit.app M)) ≫
+    (Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T').functor.map
+      ((Stacks.AlgebraicGeometry.Space.representedModulePullbackIso B S hS g hg).inv.app
+        ((Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T).functor.obj M)) ≫
+      (Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T').counit.app
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS
+          (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)).pullbackModules.obj
+          ((Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T).functor.obj M))
 
 /-- `AlgebraicGeometry.Space.representedSquareFactorizationIso_hom_app` read through
 `AlgebraicGeometry.Space.representedReindexModulePullbackIso_eq`. -/
-theorem representedSquareFactorizationIso_hom_app_eq_conjApp
-    (H : RepresentedSquareRightAdjointCompat B S hS g hg)
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedSquareFactorizationIso_hom_app_eq_conjApp
+    (H : Stacks.AlgebraicGeometry.Space.RepresentedSquareRightAdjointCompat B S hS g hg)
     (M : (_root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B) T.left.obj
+      (Stacks.AlgebraicGeometry.smallEtaleRingedSite (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) T.left.obj
         T.left.property).toRingedTopos.O))) :
-    (representedSquareFactorizationIso B S hS g hg).hom.app M =
-      (representedReindexEquivalence B S hS T').functor.map
-          ((smallEtaleRingedSiteHom (associatedBigEtaleSite B)
+    (Stacks.AlgebraicGeometry.Space.representedSquareFactorizationIso B S hS g hg).hom.app M =
+      (Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T').functor.map
+          ((Stacks.AlgebraicGeometry.smallEtaleRingedSiteHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
             g.left).toRingedToposSiteHom.pullbackToposGeneral.map
-            ((representedReindexEquivalence B S hS T).unit.app M)) ≫
-        (representedReindexEquivalence B S hS T').functor.map
-          ((representedModulePullbackIso B S hS g hg).inv.app
-            ((representedReindexEquivalence B S hS T).functor.obj M)) ≫
-          (representedReindexEquivalence B S hS T').counit.app
-            ((smallEtaleRingedToposModulesHom B S hS
-              (representedSpaceMap B S hS g)).pullbackModules.obj
-              ((representedReindexEquivalence B S hS T).functor.obj M)) := by
-  rw [← representedReindexModulePullbackIso_eq]
-  exact representedSquareFactorizationIso_hom_app B S hS g hg H M
+            ((Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T).unit.app M)) ≫
+        (Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T').functor.map
+          ((Stacks.AlgebraicGeometry.Space.representedModulePullbackIso B S hS g hg).inv.app
+            ((Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T).functor.obj M)) ≫
+          (Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T').counit.app
+            ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS
+              (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)).pullbackModules.obj
+              ((Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T).functor.obj M)) := by
+  rw [← Stacks.AlgebraicGeometry.Space.representedReindexModulePullbackIso_eq]
+  exact Stacks.AlgebraicGeometry.Space.representedSquareFactorizationIso_hom_app B S hS g hg H M
 
 /-- **The comparison of the two factorizations of the square of `g` is the conjugate, by the
 comparisons of Stacks 04M0, of the comparison of Stacks 03LU with small étale pullback of
@@ -579,25 +579,25 @@ of the scheme underlying `T`, the component of
 `E_{T'}(g^*(η_M)) ≫ E_{T'}(ρ⁻¹_{E_T M}) ≫ ε_{φ^* E_T M}`, with `ρ` the comparison
 `AlgebraicGeometry.Space.representedModulePullbackIso`, `η` the unit of `E_T` and `ε` the counit of
 `E_{T'}`. -/
-theorem representedSquareModulePullbackIso_hom_app_of_rightAdjointCompat
-    (H : RepresentedSquareRightAdjointCompat B S hS g hg)
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedSquareModulePullbackIso_hom_app_of_rightAdjointCompat
+    (H : Stacks.AlgebraicGeometry.Space.RepresentedSquareRightAdjointCompat B S hS g hg)
     (M : (_root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B) T.left.obj
+      (Stacks.AlgebraicGeometry.smallEtaleRingedSite (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) T.left.obj
         T.left.property).toRingedTopos.O))) :
-    (representedSquareModulePullbackIso B S hS g hg).hom.app M =
-      (representedReindexEquivalence B S hS T').functor.map
-          ((smallEtaleRingedSiteHom (associatedBigEtaleSite B)
+    (Stacks.AlgebraicGeometry.Space.representedSquareModulePullbackIso B S hS g hg).hom.app M =
+      (Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T').functor.map
+          ((Stacks.AlgebraicGeometry.smallEtaleRingedSiteHom (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
             g.left).toRingedToposSiteHom.pullbackToposGeneral.map
-            ((representedReindexEquivalence B S hS T).unit.app M)) ≫
-        (representedReindexEquivalence B S hS T').functor.map
-          ((representedModulePullbackIso B S hS g hg).inv.app
-            ((representedReindexEquivalence B S hS T).functor.obj M)) ≫
-          (representedReindexEquivalence B S hS T').counit.app
-            ((smallEtaleRingedToposModulesHom B S hS
-              (representedSpaceMap B S hS g)).pullbackModules.obj
-              ((representedReindexEquivalence B S hS T).functor.obj M)) :=
-  (representedSquareModulePullbackIso_hom_app_eq B S hS g hg M).trans
-    (representedSquareFactorizationIso_hom_app_eq_conjApp B S hS g hg H M)
+            ((Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T).unit.app M)) ≫
+        (Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T').functor.map
+          ((Stacks.AlgebraicGeometry.Space.representedModulePullbackIso B S hS g hg).inv.app
+            ((Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T).functor.obj M)) ≫
+          (Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T').counit.app
+            ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS
+              (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g)).pullbackModules.obj
+              ((Stacks.AlgebraicGeometry.Space.representedReindexEquivalence B S hS T).functor.obj M)) :=
+  (Stacks.AlgebraicGeometry.Space.representedSquareModulePullbackIso_hom_app_eq B S hS g hg M).trans
+    (Stacks.AlgebraicGeometry.Space.representedSquareFactorizationIso_hom_app_eq_conjApp B S hS g hg H M)
 
 end AlgebraicGeometry.Space
 

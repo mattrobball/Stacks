@@ -61,9 +61,10 @@ the case the source's proof, 08IY alone, supports.
 * [Stacks Project, Tag 0762](https://stacks.math.columbia.edu/tag/0762)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u w
 
@@ -120,3 +121,4 @@ theorem isIso_coproductToProduct_shiftedSingleFamily_algebraicStack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

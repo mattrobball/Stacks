@@ -22,17 +22,19 @@ unique, since every endomorphism of `Δ'_*𝒪_{X'}` is a scalar of `Γ(X', 𝒪
 identifications compose to normalised ones, by the coherence of `Lf^*𝒪 ≅ 𝒪` with composition.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Duality.TwistedInverseImageDuality
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom.DiagonalOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S X' S' : Scheme.{u}} {f : X ⟶ S} {f' : X' ⟶ S'}
+variable {X S X' S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {f' : X' ⟶ S'}
 
 /-! ### Transport of `ξ` -/
 
@@ -56,7 +58,7 @@ theorem xiTransport_comp_map (D : DiagonalOpen f) (D' : DiagonalOpen f') (g' : X
 
 /-- The identification `L(w₃₂ ≫ w₂₁)^*Δ₁ ≅ Δ₃` obtained by composing identifications along two
 stacked diagonal squares. -/
-def diagonalPullComp {X₁ X₂ X₃ S₁ S₂ S₃ : Scheme.{u}} {f₁ : X₁ ⟶ S₁} {f₂ : X₂ ⟶ S₂}
+def diagonalPullComp {X₁ X₂ X₃ S₁ S₂ S₃ : AlgebraicGeometry.Scheme.{u}} {f₁ : X₁ ⟶ S₁} {f₂ : X₂ ⟶ S₂}
     {f₃ : X₃ ⟶ S₃} (D₁ : DiagonalOpen f₁) (D₂ : DiagonalOpen f₂) (D₃ : DiagonalOpen f₃)
     (w₂₁ : D₂.W ⟶ D₁.W) (w₃₂ : D₃.W ⟶ D₂.W) (w₃₁ : D₃.W ⟶ D₁.W) (hw : w₃₂ ≫ w₂₁ = w₃₁)
     (e₂₁ : (pull w₂₁).obj D₁.diagonalObject ≅ D₂.diagonalObject)
@@ -85,7 +87,7 @@ theorem transport_paste_chase {C₁ C₂ C₃ E : Type*} [Category C₁] [Catego
 `(g₂₁, w₂₁)` and then along `(g₃₂, w₃₂)` is transporting along the composite square, with the
 composite identification `diagonalPullComp`, up to the composition isomorphism of derived
 pullback along `g₃₂ ≫ g₂₁ = g₃₁`. -/
-theorem xiTransport_xiTransport {X₁ X₂ X₃ S₁ S₂ S₃ : Scheme.{u}} {f₁ : X₁ ⟶ S₁}
+theorem xiTransport_xiTransport {X₁ X₂ X₃ S₁ S₂ S₃ : AlgebraicGeometry.Scheme.{u}} {f₁ : X₁ ⟶ S₁}
     {f₂ : X₂ ⟶ S₂} {f₃ : X₃ ⟶ S₃} (D₁ : DiagonalOpen f₁) (D₂ : DiagonalOpen f₂)
     (D₃ : DiagonalOpen f₃) (g₂₁ : X₂ ⟶ X₁) (g₃₂ : X₃ ⟶ X₂) (g₃₁ : X₃ ⟶ X₁)
     (hg : g₃₂ ≫ g₂₁ = g₃₁) (w₂₁ : D₂.W ⟶ D₁.W) (w₃₂ : D₃.W ⟶ D₂.W) (w₃₁ : D₃.W ⟶ D₁.W)
@@ -113,7 +115,7 @@ abbrev diagonalUnitMap (D : DiagonalOpen f) :
   Stacks.RelativeSpec.AlgebraSheaf.derivedUnit D.diagonalAlgebra
 
 /-- `Lw^*𝒪_W ≅ 𝒪_{W'}`, the unit comparison of derived pullback. -/
-abbrev unitPullIso {A B : Scheme.{u}} (w : A ⟶ B) :
+abbrev unitPullIso {A B : AlgebraicGeometry.Scheme.{u}} (w : A ⟶ B) :
     (pull w).obj (Stacks.DerivedTensor.RingedSite.unitObject
       (Stacks.SheafOfModules.ringedSite B.sheaf)) ≅
       Stacks.DerivedTensor.RingedSite.unitObject (Stacks.SheafOfModules.ringedSite A.sheaf) :=
@@ -128,9 +130,9 @@ def IsUnitNormalized (D : DiagonalOpen f) (D' : DiagonalOpen f') (w : D'.W ⟶ D
 /-- **A scalar fixing the unit is `1`.** If multiplication by `c ∈ Γ(X, 𝒪_X)` on `Δ_*𝒪_X` fixes
 the unit `𝒪_W ⟶ Δ_*𝒪_X`, then `c = 1`. -/
 theorem eq_one_of_diagonalUnitMap_comp_smul (D : DiagonalOpen f) (c : Γ(X, ⊤))
-    (h : letI := D.proj.linearStructureSheafModules
+    (h : letI := (linearStructureSheafModules D.proj)
       D.diagonalUnitMap ≫ (c • 𝟙 D.diagonalObject) = D.diagonalUnitMap) : c = 1 := by
-  let := D.proj.linearStructureSheafModules
+  let := (linearStructureSheafModules D.proj)
   let := HasDerivedCategory.standard (Stacks.SheafOfModules.StructureSheafModules D.W.sheaf)
   rw [D.smul_id_diagonalObject c] at h
   have h' : Stacks.RelativeSpec.AlgebraSheaf.unitModuleMap D.diagonalAlgebra ≫
@@ -167,7 +169,7 @@ theorem iso_eq_of_inv_comp_hom_eq_id {C : Type*} [Category C] {A B : C} (e₁ e�
 theorem eq_of_isUnitNormalized (D : DiagonalOpen f) (D' : DiagonalOpen f') (w : D'.W ⟶ D.W)
     {e₁ e₂ : (pull w).obj D.diagonalObject ≅ D'.diagonalObject}
     (h₁ : IsUnitNormalized D D' w e₁) (h₂ : IsUnitNormalized D D' w e₂) : e₁ = e₂ := by
-  let := D'.proj.linearStructureSheafModules
+  let := (linearStructureSheafModules D'.proj)
   obtain ⟨c, hc⟩ := D'.exists_eq_smul_id_diagonalObject (e₁.inv ≫ e₂.hom)
   have hu : D'.diagonalUnitMap ≫ (c • 𝟙 D'.diagonalObject) = D'.diagonalUnitMap := by
     rw [← hc]
@@ -191,7 +193,7 @@ theorem unit_paste_chase {C₁ C₂ C₃ : Type*} [Category C₁] [Category C₂
     ← reassoc_of% hc, Iso.inv_hom_id_app_assoc]
 
 /-- **Normalised identifications compose** to a normalised identification. -/
-theorem isUnitNormalized_diagonalPullComp {X₁ X₂ X₃ S₁ S₂ S₃ : Scheme.{u}} {f₁ : X₁ ⟶ S₁}
+theorem isUnitNormalized_diagonalPullComp {X₁ X₂ X₃ S₁ S₂ S₃ : AlgebraicGeometry.Scheme.{u}} {f₁ : X₁ ⟶ S₁}
     {f₂ : X₂ ⟶ S₂} {f₃ : X₃ ⟶ S₃} (D₁ : DiagonalOpen f₁) (D₂ : DiagonalOpen f₂)
     (D₃ : DiagonalOpen f₃) (w₂₁ : D₂.W ⟶ D₁.W) (w₃₂ : D₃.W ⟶ D₂.W) (w₃₁ : D₃.W ⟶ D₁.W)
     (hw : w₃₂ ≫ w₂₁ = w₃₁) {e₂₁ : (pull w₂₁).obj D₁.diagonalObject ≅ D₂.diagonalObject}
@@ -209,3 +211,4 @@ theorem isUnitNormalized_diagonalPullComp {X₁ X₂ X₃ S₁ S₂ S₃ : Schem
 end AlgebraicGeometry.Scheme.Hom.DiagonalOpen
 
 end
+end Stacks

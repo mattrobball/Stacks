@@ -30,7 +30,8 @@ defining property and that the canonical homomorphism `Gal(Ω/K) → π₁(X, sb
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -41,7 +42,7 @@ variable (X : Scheme.{u}) (sbar : GeometricPoint X)
 attribute [local instance] GeometricPoint.residueFieldAlgebra
 
 private theorem finiteEtaleNormalization_isSeparable
-    [IsIntegral X] [IsNormal X]
+    [AlgebraicGeometry.IsIntegral X] [IsNormal X]
     (hgeneric : sbar.hom default = genericPoint X)
     (E : IntermediateField (X.residueField (sbar.hom default)) sbar.residueField)
     (hE : FiniteEtaleNormalization X sbar E) :
@@ -67,7 +68,7 @@ private theorem finiteEtaleNormalization_isSeparable
   exact Algebra.FormallyUnramified.isSeparable K E
 
 private theorem finiteEtaleFiber_factors_through_mono
-    [IsIntegral X] [IsNormal X]
+    [AlgebraicGeometry.IsIntegral X] [IsNormal X]
     (hgeneric : sbar.hom default = genericPoint X)
     (Y : FiniteEtaleOver X) (p : finiteEtaleFiber sbar Y) :
     ∃ E : IntermediateField (X.residueField (sbar.hom default)) sbar.residueField,
@@ -75,7 +76,7 @@ private theorem finiteEtaleFiber_factors_through_mono
       ∃ j : Spec (.of E) ⟶ Y.left, Mono j ∧
         Spec.map (CommRingCat.ofHom E.val.toRingHom) ≫ j = p.val := by
   obtain ⟨W, hW, i, q, himono, hq⟩ := exists_integral_finiteEtale_factor X Y p.val
-  let : IsIntegral W.left := hW
+  let : AlgebraicGeometry.IsIntegral W.left := hW
   let : IsFinite W.hom := W.prop.1
   let : Etale W.hom := W.prop.2
   let : Mono i.left := himono
@@ -94,7 +95,7 @@ private theorem finiteEtaleFiber_factors_through_mono
     (Category.assoc _ _ _).symm.trans ((congrArg (fun f => f ≫ i.left) hj).trans hq)⟩
 
 private theorem maximalEtaleExtension_isSeparable
-    [IsIntegral X] [IsNormal X]
+    [AlgebraicGeometry.IsIntegral X] [IsNormal X]
     (hgeneric : sbar.hom default = genericPoint X) :
     Algebra.IsSeparable (X.residueField (sbar.hom default))
       (maximalEtaleExtension X sbar) := by
@@ -231,7 +232,7 @@ end
 /-- Every finite subextension of the maximal extension gives a finite étale normalization. -/
 @[stacks 03VG "finite étale normalization"]
 public theorem finiteEtaleNormalization_of_le_maximalEtaleExtension
-    [IsIntegral X] [IsNormal X]
+    [AlgebraicGeometry.IsIntegral X] [IsNormal X]
     (hs : GeometricPoint.IsAlgebraic sbar)
     (hgeneric : sbar.hom default = genericPoint X)
     (L : IntermediateField (X.residueField (sbar.hom default)) sbar.residueField)
@@ -293,7 +294,7 @@ geometric point over the generic point as that tag requires
 @[stacks 0BQM "π₁(X, η̄) = Gal(M/K), with the canonical generic-point homomorphism identified \
 with the quotient map onto Gal(M/K)", sga "1 V 8.2" "special case", sga "7 XIX 1.4" "π1(ℓ−S"]
 public theorem isQuotientMap_absoluteGaloisToFundamentalGroup
-    [IsIntegral X] [IsNormal X]
+    [AlgebraicGeometry.IsIntegral X] [IsNormal X]
     (hs : GeometricPoint.IsAlgebraic sbar)
     (hgeneric : sbar.hom default = genericPoint X) :
     letI : Normal (X.residueField (sbar.hom default)) (maximalEtaleExtension X sbar) :=
@@ -334,7 +335,7 @@ The normalization of `X` in `E` is a connected finite étale cover of `X`, and t
 that point, which says exactly that a lift of it to `Gal(Ω/K)` fixes the image of `E` in `Ω`,
 because the morphism `Spec E ⟶` normalization is a monomorphism. -/
 public theorem mem_fixingSubgroup_of_galoisToFundamentalGroup_eq_one
-    [IsIntegral X] [IsNormal X] (L Ω : Type u) [Field L] [Field Ω]
+    [AlgebraicGeometry.IsIntegral X] [IsNormal X] (L Ω : Type u) [Field L] [Field Ω]
     [Algebra (X.residueField (genericPoint X)) L]
     [IsSepClosure (X.residueField (genericPoint X)) L]
     [Algebra L Ω] [Algebra (X.residueField (genericPoint X)) Ω]
@@ -400,3 +401,4 @@ public theorem mem_fixingSubgroup_of_galoisToFundamentalGroup_eq_one
   exact (algebraMap L Ω).injective (hcomm.trans hx')
 
 end AlgebraicGeometry
+end Stacks

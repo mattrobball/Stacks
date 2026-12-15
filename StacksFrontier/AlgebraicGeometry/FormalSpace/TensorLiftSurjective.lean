@@ -25,19 +25,21 @@ conditions under which that map is surjective.
   two morphisms only through their values.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
 open scoped TensorProduct
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- The map from the tensor product over `ℤ` of the coordinate rings of two schemes to that of
 a third stays surjective when the second of the two morphisms is replaced by its composite
 with a morphism surjective on global sections. -/
-lemma tensor_lift_surjective_of_comp {U V Q P : Scheme.{u}} (p : P ⟶ U) (r : P ⟶ Q) (s : Q ⟶ V)
+lemma tensor_lift_surjective_of_comp {U V Q P : AlgebraicGeometry.Scheme.{u}} (p : P ⟶ U) (r : P ⟶ Q) (s : Q ⟶ V)
     (hs : Function.Surjective s.appTop.hom)
     (h : Function.Surjective (Algebra.TensorProduct.lift p.appTop.hom.toIntAlgHom
       r.appTop.hom.toIntAlgHom (fun _ _ ↦ Commute.all _ _))) :
@@ -57,13 +59,13 @@ lemma tensor_lift_surjective_of_comp {U V Q P : Scheme.{u}} (p : P ⟶ U) (r : P
 second factor by a morphism `s : V ⟶ W` surjective on global sections, the canonical map from
 the tensor product over `ℤ` of the coordinate rings of `U` and `W` to the coordinate ring of
 `P` is surjective. -/
-lemma tensor_lift_surjective_of_isPullback_comp {U V W Z P : Scheme.{u}} [IsAffine U]
-    [IsAffine V] [IsAffine Z] {p : P ⟶ U} {q : P ⟶ V} {a : U ⟶ Z} {b : V ⟶ Z}
+lemma tensor_lift_surjective_of_isPullback_comp {U V W Z P : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U]
+    [AlgebraicGeometry.IsAffine V] [AlgebraicGeometry.IsAffine Z] {p : P ⟶ U} {q : P ⟶ V} {a : U ⟶ Z} {b : V ⟶ Z}
     (sq : IsPullback p q a b) (s : V ⟶ W) (hs : Function.Surjective s.appTop.hom) :
     Function.Surjective (Algebra.TensorProduct.lift p.appTop.hom.toIntAlgHom
       (q ≫ s).appTop.hom.toIntAlgHom (fun _ _ ↦ Commute.all _ _)) := by
   refine tensor_lift_surjective_of_comp p q s hs ?_
-  have _ : IsAffine P := IsAffine.of_isPullback sq
+  have _ : AlgebraicGeometry.IsAffine P := AlgebraicGeometry.IsAffine.of_isPullback sq
   let base := Γ(Z, ⊤)
   let left := Γ(U, ⊤)
   let right := Γ(V, ⊤)
@@ -77,7 +79,7 @@ lemma tensor_lift_surjective_of_isPullback_comp {U V W Z P : Scheme.{u}} [IsAffi
   let _ : IsScalarTower base right result :=
     .of_algebraMap_eq fun x ↦ congrArg (fun φ ↦ φ.appTop.hom x) sq.w
   let _ : Algebra.IsPushout base left right result :=
-    CommRingCat.isPushout_iff_isPushout.mp (isPushout_appTop_of_isPullback sq)
+    CommRingCat.isPushout_iff_isPushout.mp (AlgebraicGeometry.isPushout_appTop_of_isPullback sq)
   have heq : Algebra.TensorProduct.lift p.appTop.hom.toIntAlgHom q.appTop.hom.toIntAlgHom
       (fun _ _ ↦ Commute.all _ _) =
       ((Algebra.IsPushout.equiv base left right result).toAlgHom.restrictScalars ℤ).comp
@@ -94,7 +96,7 @@ lemma tensor_lift_surjective_of_isPullback_comp {U V W Z P : Scheme.{u}} [IsAffi
 /-- The map from the tensor product over `ℤ` of the coordinate rings of two schemes to that of
 a third stays surjective when both morphisms are precomposed with a morphism `l` surjective on
 global sections. -/
-lemma tensor_lift_surjective_comp {U V P W : Scheme.{u}} (l : W ⟶ P) (p : P ⟶ U) (q : P ⟶ V)
+lemma tensor_lift_surjective_comp {U V P W : AlgebraicGeometry.Scheme.{u}} (l : W ⟶ P) (p : P ⟶ U) (q : P ⟶ V)
     (hl : Function.Surjective l.appTop.hom)
     (h : Function.Surjective (Algebra.TensorProduct.lift p.appTop.hom.toIntAlgHom
       q.appTop.hom.toIntAlgHom (fun _ _ ↦ Commute.all _ _))) :
@@ -112,7 +114,7 @@ lemma tensor_lift_surjective_comp {U V P W : Scheme.{u}} (l : W ⟶ P) (p : P �
 /-- Surjectivity of the map from the tensor product over `ℤ` of the coordinate rings of two
 schemes depends on the pair of morphisms only through their values, the commutation proof the
 map carries being irrelevant. -/
-lemma tensor_lift_surjective_congr {U V P : Scheme.{u}} {p p' : P ⟶ U} {q q' : P ⟶ V}
+lemma tensor_lift_surjective_congr {U V P : AlgebraicGeometry.Scheme.{u}} {p p' : P ⟶ U} {q q' : P ⟶ V}
     (hp : p = p') (hq : q = q')
     (h : Function.Surjective (Algebra.TensorProduct.lift p.appTop.hom.toIntAlgHom
       q.appTop.hom.toIntAlgHom (fun _ _ ↦ Commute.all _ _))) :
@@ -124,3 +126,4 @@ lemma tensor_lift_surjective_congr {U V P : Scheme.{u}} {p p' : P ⟶ U} {q q' :
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

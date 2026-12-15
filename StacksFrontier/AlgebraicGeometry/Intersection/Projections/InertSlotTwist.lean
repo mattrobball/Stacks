@@ -93,9 +93,10 @@ former is not needed at all, and the latter is that lemma.
 * [Stacks Project, Tag 0FCY](https://stacks.math.columbia.edu/tag/0FCY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace Opposite
 open Stacks.SheafOfModules Stacks.SheafOfModules.TensorStalkRingedSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
@@ -362,3 +363,4 @@ end PairGlobal
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

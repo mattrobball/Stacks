@@ -68,16 +68,18 @@ a separate assertion of that tag.
 * [Stacks Project, Tag 0B3V](https://stacks.math.columbia.edu/tag/0B3V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open SheafOfModules.GradedAlgebra (PairwiseCommutes UnitalHom)
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
+open _root_.Stacks.SheafOfModules.GradedAlgebra (PairwiseCommutes UnitalHom)
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {X : Scheme.{u}} {F G H : SheafOfModules.{u} X.ringCatSheaf}
+variable {X : AlgebraicGeometry.Scheme.{u}} {F G H : SheafOfModules.{u} X.ringCatSheaf}
 
 /-- **The commuting hypothesis of the symmetric algebra's universal property is automatic for a
 map into a symmetric algebra.** Homogeneous multiplication in `Sym(G)` is commutative, so any
@@ -126,3 +128,4 @@ theorem symmetricAlgebraMap_comp (q : F ⟶ G) (r : G ⟶ H) :
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

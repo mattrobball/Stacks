@@ -69,13 +69,15 @@ is ordinary category theory on wall-free statements, which `rw` handles.
 * [Stacks Project, Tag 08QQ](https://stacks.math.columbia.edu/tag/08QQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {R S T : Type u} [CommRing R] [CommRing S] [CommRing T] (m : R →+* S) (m' : S →+* T)
 
@@ -84,7 +86,7 @@ comparison `ModuleCat.restrictScalarsComp` is the identity map of the underlying
 the one place in this file where the two spellings of the restriction of scalars along a
 composite are identified. -/
 theorem restrictScalarsComp_hom_app_eq_id (M : ModuleCat.{u} T) :
-    (restrictScalarsComp m m').hom.app M = 𝟙 ((restrictScalars (m'.comp m)).obj M) :=
+    (_root_.ModuleCat.restrictScalarsComp m m').hom.app M = 𝟙 ((_root_.ModuleCat.restrictScalars (m'.comp m)).obj M) :=
   ModuleCat.hom_ext (LinearMap.ext fun _ => rfl)
 
 /-- **The counits of two successive extensions of scalars compose to the counit of the
@@ -93,47 +95,47 @@ the other the cancellation `T ⊗_R M = T ⊗_S (S ⊗_R M)` followed by the cou
 extended along `S → T` and then by the counit `T ⊗_S M ⟶ M` — agree. Both send the generator
 `1 ⊗ x` to `x`. -/
 theorem extendRestrictScalarsAdj_counit_comp₀ (M : ModuleCat.{u} T) :
-    (extendRestrictScalarsAdj (m'.comp m)).counit.app M =
-      (extendScalarsComp m m').hom.app ((restrictScalars (m'.comp m)).obj M) ≫
-        (extendScalars m').map
-            ((extendRestrictScalarsAdj m).counit.app ((restrictScalars m').obj M)) ≫
-          (extendRestrictScalarsAdj m').counit.app M := by
+    (_root_.ModuleCat.extendRestrictScalarsAdj (m'.comp m)).counit.app M =
+      (_root_.ModuleCat.extendScalarsComp m m').hom.app ((_root_.ModuleCat.restrictScalars (m'.comp m)).obj M) ≫
+        (_root_.ModuleCat.extendScalars m').map
+            ((_root_.ModuleCat.extendRestrictScalarsAdj m).counit.app ((_root_.ModuleCat.restrictScalars m').obj M)) ≫
+          (_root_.ModuleCat.extendRestrictScalarsAdj m').counit.app M := by
   refine ModuleCat.ExtendScalars.hom_ext fun x => ?_
   refine Eq.trans ?_ (ConcreteCategory.comp_apply _ _ _).symm
   refine Eq.trans ?_ (ConcreteCategory.comp_apply _ _ _).symm
-  refine Eq.trans ?_ (congrArg (fun z => (extendRestrictScalarsAdj m').counit.app M
-      ((extendScalars m').map
-        ((extendRestrictScalarsAdj m).counit.app ((restrictScalars m').obj M)) z))
-    (extendScalarsComp_hom_app_one_tmul m m' ((restrictScalars (m'.comp m)).obj M) x)).symm
-  refine Eq.trans ?_ (congrArg ((extendRestrictScalarsAdj m').counit.app M)
-    (ExtendScalars.map_tmul m' ((extendRestrictScalarsAdj m).counit.app
-      ((restrictScalars m').obj M)) 1 _)).symm
-  refine Eq.trans ?_ (extendRestrictScalarsAdj_counit_app_apply_one_tmul m' M _).symm
-  exact (extendRestrictScalarsAdj_counit_app_apply_one_tmul (m'.comp m) M x).trans
-    (extendRestrictScalarsAdj_counit_app_apply_one_tmul m ((restrictScalars m').obj M) x).symm
+  refine Eq.trans ?_ (congrArg (fun z => (_root_.ModuleCat.extendRestrictScalarsAdj m').counit.app M
+      ((_root_.ModuleCat.extendScalars m').map
+        ((_root_.ModuleCat.extendRestrictScalarsAdj m).counit.app ((_root_.ModuleCat.restrictScalars m').obj M)) z))
+    (_root_.ModuleCat.extendScalarsComp_hom_app_one_tmul m m' ((_root_.ModuleCat.restrictScalars (m'.comp m)).obj M) x)).symm
+  refine Eq.trans ?_ (congrArg ((_root_.ModuleCat.extendRestrictScalarsAdj m').counit.app M)
+    (_root_.ModuleCat.ExtendScalars.map_tmul m' ((_root_.ModuleCat.extendRestrictScalarsAdj m).counit.app
+      ((_root_.ModuleCat.restrictScalars m').obj M)) 1 _)).symm
+  refine Eq.trans ?_ (_root_.ModuleCat.extendRestrictScalarsAdj_counit_app_apply_one_tmul m' M _).symm
+  exact (_root_.ModuleCat.extendRestrictScalarsAdj_counit_app_apply_one_tmul (m'.comp m) M x).trans
+    (_root_.ModuleCat.extendRestrictScalarsAdj_counit_app_apply_one_tmul m ((_root_.ModuleCat.restrictScalars m').obj M) x).symm
 
 /-- **The counits of two successive extensions of scalars compose to the counit of the
 composite**, with the comparison of the two restrictions of scalars written out so that the two
 spellings never meet. This is `ModuleCat.extendRestrictScalarsAdj_counit_comp₀` with an identity
 morphism inserted. -/
 theorem extendRestrictScalarsAdj_counit_comp (M : ModuleCat.{u} T) :
-    (extendRestrictScalarsAdj (m'.comp m)).counit.app M =
-      (extendScalarsComp m m').hom.app ((restrictScalars (m'.comp m)).obj M) ≫
-        (extendScalars m').map
-            ((extendScalars m).map ((restrictScalarsComp m m').hom.app M) ≫
-              (extendRestrictScalarsAdj m).counit.app ((restrictScalars m').obj M)) ≫
-          (extendRestrictScalarsAdj m').counit.app M := by
-  have h : (extendScalars m).map ((restrictScalarsComp m m').hom.app M) ≫
-        (extendRestrictScalarsAdj m).counit.app ((restrictScalars m').obj M) =
-      (extendRestrictScalarsAdj m).counit.app ((restrictScalars m').obj M) :=
-    (congrArg (fun z => z ≫ (extendRestrictScalarsAdj m).counit.app
-          ((restrictScalars m').obj M))
-        ((congrArg (extendScalars m).map (restrictScalarsComp_hom_app_eq_id m m' M)).trans
-          ((extendScalars m).map_id _))).trans (Category.id_comp _)
+    (_root_.ModuleCat.extendRestrictScalarsAdj (m'.comp m)).counit.app M =
+      (_root_.ModuleCat.extendScalarsComp m m').hom.app ((_root_.ModuleCat.restrictScalars (m'.comp m)).obj M) ≫
+        (_root_.ModuleCat.extendScalars m').map
+            ((_root_.ModuleCat.extendScalars m).map ((_root_.ModuleCat.restrictScalarsComp m m').hom.app M) ≫
+              (_root_.ModuleCat.extendRestrictScalarsAdj m).counit.app ((_root_.ModuleCat.restrictScalars m').obj M)) ≫
+          (_root_.ModuleCat.extendRestrictScalarsAdj m').counit.app M := by
+  have h : (_root_.ModuleCat.extendScalars m).map ((_root_.ModuleCat.restrictScalarsComp m m').hom.app M) ≫
+        (_root_.ModuleCat.extendRestrictScalarsAdj m).counit.app ((_root_.ModuleCat.restrictScalars m').obj M) =
+      (_root_.ModuleCat.extendRestrictScalarsAdj m).counit.app ((_root_.ModuleCat.restrictScalars m').obj M) :=
+    (congrArg (fun z => z ≫ (_root_.ModuleCat.extendRestrictScalarsAdj m).counit.app
+          ((_root_.ModuleCat.restrictScalars m').obj M))
+        ((congrArg (_root_.ModuleCat.extendScalars m).map (restrictScalarsComp_hom_app_eq_id m m' M)).trans
+          ((_root_.ModuleCat.extendScalars m).map_id _))).trans (Category.id_comp _)
   exact (extendRestrictScalarsAdj_counit_comp₀ m m' M).trans
-    (congrArg (fun z => (extendScalarsComp m m').hom.app
-        ((restrictScalars (m'.comp m)).obj M) ≫ (extendScalars m').map z ≫
-          (extendRestrictScalarsAdj m').counit.app M) h.symm)
+    (congrArg (fun z => (_root_.ModuleCat.extendScalarsComp m m').hom.app
+        ((_root_.ModuleCat.restrictScalars (m'.comp m)).obj M) ≫ (_root_.ModuleCat.extendScalars m').map z ≫
+          (_root_.ModuleCat.extendRestrictScalarsAdj m').counit.app M) h.symm)
 
 variable {ι : Type*} (c : ComplexShape ι)
 
@@ -141,9 +143,9 @@ variable {ι : Type*} (c : ComplexShape ι)
 `R`-modules along `m : R → S` and then along `m' : S → T` is extending them along `m' ∘ m`; this
 is `ModuleCat.extendScalarsComp` applied degreewise. -/
 noncomputable def extendScalarsCompComplexIso :
-    (extendScalars m).mapHomologicalComplex c ⋙ (extendScalars m').mapHomologicalComplex c ≅
-      (extendScalars (m'.comp m)).mapHomologicalComplex c :=
-  Functor.mapHomologicalComplexCompIso (extendScalarsComp m m').symm c
+    (_root_.ModuleCat.extendScalars m).mapHomologicalComplex c ⋙ (_root_.ModuleCat.extendScalars m').mapHomologicalComplex c ≅
+      (_root_.ModuleCat.extendScalars (m'.comp m)).mapHomologicalComplex c :=
+  Functor.mapHomologicalComplexCompIso (_root_.ModuleCat.extendScalarsComp m m').symm c
 
 /-- In degree `n`, the inverse of `extendScalarsCompComplexIso` at a complex `K` is the component
 at `K.X n` of the forward map of `ModuleCat.extendScalarsComp`. -/
@@ -151,16 +153,16 @@ at `K.X n` of the forward map of `ModuleCat.extendScalarsComp`. -/
 theorem extendScalarsCompComplexIso_inv_app_f
     (K : HomologicalComplex (ModuleCat.{u} R) c) (n : ι) :
     ((extendScalarsCompComplexIso m m' c).inv.app K).f n =
-      (extendScalarsComp m m').hom.app (K.X n) :=
+      (_root_.ModuleCat.extendScalarsComp m m').hom.app (K.X n) :=
   rfl
 
 /-- **Restricting scalars along a composite, on complexes.** This is
 `ModuleCat.restrictScalarsComp` applied degreewise; every component is the identity map of the
 underlying module. -/
 noncomputable def restrictScalarsCompComplexIso :
-    (restrictScalars m').mapHomologicalComplex c ⋙ (restrictScalars m).mapHomologicalComplex c ≅
-      (restrictScalars (m'.comp m)).mapHomologicalComplex c :=
-  Functor.mapHomologicalComplexCompIso (restrictScalarsComp m m').symm c
+    (_root_.ModuleCat.restrictScalars m').mapHomologicalComplex c ⋙ (_root_.ModuleCat.restrictScalars m).mapHomologicalComplex c ≅
+      (_root_.ModuleCat.restrictScalars (m'.comp m)).mapHomologicalComplex c :=
+  Functor.mapHomologicalComplexCompIso (_root_.ModuleCat.restrictScalarsComp m m').symm c
 
 /-- In degree `n`, the inverse of `restrictScalarsCompComplexIso` at a complex `K` is the
 component at `K.X n` of the forward map of `ModuleCat.restrictScalarsComp`. -/
@@ -168,7 +170,7 @@ component at `K.X n` of the forward map of `ModuleCat.restrictScalarsComp`. -/
 theorem restrictScalarsCompComplexIso_inv_app_f
     (K : HomologicalComplex (ModuleCat.{u} T) c) (n : ι) :
     ((restrictScalarsCompComplexIso m m' c).inv.app K).f n =
-      (restrictScalarsComp m m').hom.app (K.X n) :=
+      (_root_.ModuleCat.restrictScalarsComp m m').hom.app (K.X n) :=
   rfl
 
 /-- **The counits of two successive extensions of scalars compose to the counit of the
@@ -177,12 +179,12 @@ theorem extendRestrictScalarsAdjCounitComplex_comp
     (K : HomologicalComplex (ModuleCat.{u} T) c) :
     extendRestrictScalarsAdjCounitComplex (m'.comp m) c K =
       (extendScalarsCompComplexIso m m' c).inv.app
-            (((restrictScalars (m'.comp m)).mapHomologicalComplex c).obj K) ≫
-        ((extendScalars m').mapHomologicalComplex c).map
-            (((extendScalars m).mapHomologicalComplex c).map
+            (((_root_.ModuleCat.restrictScalars (m'.comp m)).mapHomologicalComplex c).obj K) ≫
+        ((_root_.ModuleCat.extendScalars m').mapHomologicalComplex c).map
+            (((_root_.ModuleCat.extendScalars m).mapHomologicalComplex c).map
                 ((restrictScalarsCompComplexIso m m' c).inv.app K) ≫
               extendRestrictScalarsAdjCounitComplex m c
-                (((restrictScalars m').mapHomologicalComplex c).obj K)) ≫
+                (((_root_.ModuleCat.restrictScalars m').mapHomologicalComplex c).obj K)) ≫
           extendRestrictScalarsAdjCounitComplex m' c K :=
   HomologicalComplex.hom_ext _ _ fun n =>
     extendRestrictScalarsAdj_counit_comp m m' (K.X n)
@@ -194,25 +196,25 @@ cancellation `T ⊗_R K = T ⊗_S (S ⊗_R K)`, the adjoint map `S ⊗_R K ⟶ L
 `S → T` followed by the adjoint map `T ⊗_S L ⟶ M` of `φ'`. -/
 theorem extendScalarsAdjoint_comp {K : HomologicalComplex (ModuleCat.{u} R) c}
     {L : HomologicalComplex (ModuleCat.{u} S) c} {M : HomologicalComplex (ModuleCat.{u} T) c}
-    (φ : K ⟶ ((restrictScalars m).mapHomologicalComplex c).obj L)
-    (φ' : L ⟶ ((restrictScalars m').mapHomologicalComplex c).obj M)
-    (ψ : K ⟶ ((restrictScalars (m'.comp m)).mapHomologicalComplex c).obj M)
+    (φ : K ⟶ ((_root_.ModuleCat.restrictScalars m).mapHomologicalComplex c).obj L)
+    (φ' : L ⟶ ((_root_.ModuleCat.restrictScalars m').mapHomologicalComplex c).obj M)
+    (ψ : K ⟶ ((_root_.ModuleCat.restrictScalars (m'.comp m)).mapHomologicalComplex c).obj M)
     (hψ : ψ ≫ (restrictScalarsCompComplexIso m m' c).inv.app M =
-      φ ≫ ((restrictScalars m).mapHomologicalComplex c).map φ') :
+      φ ≫ ((_root_.ModuleCat.restrictScalars m).mapHomologicalComplex c).map φ') :
     (extendScalarsCompComplexIso m m' c).inv.app K ≫
-          ((extendScalars m').mapHomologicalComplex c).map
-            (((extendScalars m).mapHomologicalComplex c).map φ ≫
+          ((_root_.ModuleCat.extendScalars m').mapHomologicalComplex c).map
+            (((_root_.ModuleCat.extendScalars m).mapHomologicalComplex c).map φ ≫
               extendRestrictScalarsAdjCounitComplex m c L) ≫
-        (((extendScalars m').mapHomologicalComplex c).map φ' ≫
+        (((_root_.ModuleCat.extendScalars m').mapHomologicalComplex c).map φ' ≫
           extendRestrictScalarsAdjCounitComplex m' c M) =
-      ((extendScalars (m'.comp m)).mapHomologicalComplex c).map ψ ≫
+      ((_root_.ModuleCat.extendScalars (m'.comp m)).mapHomologicalComplex c).map ψ ≫
         extendRestrictScalarsAdjCounitComplex (m'.comp m) c M := by
-  have key₀ : ((extendScalars m).mapHomologicalComplex c).map ψ ≫
-        (((extendScalars m).mapHomologicalComplex c).map
+  have key₀ : ((_root_.ModuleCat.extendScalars m).mapHomologicalComplex c).map ψ ≫
+        (((_root_.ModuleCat.extendScalars m).mapHomologicalComplex c).map
             ((restrictScalarsCompComplexIso m m' c).inv.app M) ≫
           extendRestrictScalarsAdjCounitComplex m c
-            (((restrictScalars m').mapHomologicalComplex c).obj M)) =
-      (((extendScalars m).mapHomologicalComplex c).map φ ≫
+            (((_root_.ModuleCat.restrictScalars m').mapHomologicalComplex c).obj M)) =
+      (((_root_.ModuleCat.extendScalars m).mapHomologicalComplex c).map φ ≫
         extendRestrictScalarsAdjCounitComplex m c L) ≫ φ' := by
     rw [← Category.assoc, ← Functor.map_comp, hψ, Functor.map_comp, Category.assoc,
       extendRestrictScalarsAdjCounitComplex_naturality m c φ', ← Category.assoc]
@@ -224,6 +226,7 @@ theorem extendScalarsAdjoint_comp {K : HomologicalComplex (ModuleCat.{u} R) c}
 end ModuleCat
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable {A A' A'' : Type u} [CommRing A] [CommRing A'] [CommRing A'']
   {B : CommAlgCat.{u} A} {B' : CommAlgCat.{u} A'} {B'' : CommAlgCat.{u} A''}
@@ -301,3 +304,4 @@ theorem squareCotangentComplexMap_counit_comp_iterated' (sq : AlgebraSquare.{u, 
 end CommAlgCat
 
 end
+end Stacks

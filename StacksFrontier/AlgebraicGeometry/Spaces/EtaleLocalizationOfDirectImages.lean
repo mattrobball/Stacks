@@ -172,18 +172,20 @@ steps of that tag's proof remain after this file.
 * [Stacks Project, Tag 0GN2](https://stacks.math.columbia.edu/tag/0GN2)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The clopen splitting of an étale neighbourhood -/
 
@@ -208,7 +210,7 @@ theorem disjoint_range_pointsMap_ι_of_inf_eq_sheafify_bot
   refine Set.disjoint_left.2 ?_
   rintro z ⟨p, rfl⟩ ⟨p', hp'⟩
   obtain ⟨w, -, -⟩ := exists_points_of_isPullback B S hS
-    (Subfunctor.isPullback_inf W W') p' p hp'
+    (CategoryTheory.Subfunctor.isPullback_inf W W') p' p hp'
   have hempty := range_pointsMap_ι_sheafify_bot B S hS F
   rw [← hinf] at hempty
   exact absurd (Set.mem_range_self
@@ -387,8 +389,8 @@ def etaleModulePullbackModulePushforwardRelativeDualizingModuleIso
     {U V : AlgebraicSpaces B S hS} (π : Y ⟶ X) (g : U ⟶ X) (q : V ⟶ Y) (p : V ⟶ U)
     (sq : IsPullback q p π g) (hg : IsEtale B S hS g.hom)
     (hπ : IsAffineHom B S hS π.hom)
-    (hfp : (pushforwardStructureModule B S hS π).IsFinitePresentationOnSite)
-    (hfp' : (pushforwardStructureModule B S hS p).IsFinitePresentationOnSite) :
+    (hfp : (SheafOfModules.IsFinitePresentationOnSite (pushforwardStructureModule B S hS π)))
+    (hfp' : (SheafOfModules.IsFinitePresentationOnSite (pushforwardStructureModule B S hS p))) :
     (etaleModulePullback B S hS g hg).obj
         ((modulePushforward B S hS π).obj (relativeDualizingModule B S hS π)) ≅
       (modulePushforward B S hS p).obj (relativeDualizingModule B S hS p) :=
@@ -401,3 +403,4 @@ def etaleModulePullbackModulePushforwardRelativeDualizingModuleIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

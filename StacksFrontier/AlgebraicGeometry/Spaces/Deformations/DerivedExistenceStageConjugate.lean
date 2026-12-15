@@ -30,14 +30,16 @@ direct images, and the counit compatibility of the exact adjunctions `Li‚Çô^* ‚ä
 * [Stacks Project, Tag 0D6D](https://stacks.math.columbia.edu/tag/0D6D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.GrothendieckExistence (limitBase)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase)
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section ExactComposition
 
@@ -111,3 +113,4 @@ end SeparatedDerivedExistenceSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

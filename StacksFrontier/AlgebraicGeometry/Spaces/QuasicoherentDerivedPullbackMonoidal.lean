@@ -31,12 +31,13 @@ needed: `Lf^*𝒪_Y ≅ 𝒪_X`, so the tensor structure determines a unit satis
 * [Stacks Project, Tag 07A4](https://stacks.math.columbia.edu/tag/07A4)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 universe u
 
@@ -65,10 +66,11 @@ theorem swapUncurry_naturality_right {C D : Type*} [Category C] [Category D] (T 
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- Stacks 07A4 on `D_QCoh` is invertible. -/
 theorem isIso_quasicoherentDerivedPullbackTensorComparison_app (f : X ⟶ Y)
@@ -161,7 +163,7 @@ def quasicoherentDerivedPullbackOplaxMonoidal (f : X ⟶ Y)
       (quasicoherentDerivedModulePullback f) :=
   letI := quasicoherentDerivedMonoidal X
   letI := quasicoherentDerivedMonoidal Y
-  OplaxOfAssoc.oplaxMonoidal (quasicoherentDerivedModulePullback f)
+  CategoryTheory.OplaxOfAssoc.oplaxMonoidal (quasicoherentDerivedModulePullback f)
     (fun K L => (quasicoherentDerivedPullbackTensorComparison f).app (L, K))
     (fun g L => CategoryTheory.swapUncurry_naturality_left _ _ _
       (quasicoherentDerivedPullbackTensorComparison f) g L)
@@ -177,7 +179,7 @@ theorem isIso_quasicoherentDerivedPullbackOplaxMonoidal_η (f : X ⟶ Y)
       (quasicoherentDerivedMonoidal X) _ (quasicoherentDerivedPullbackOplaxMonoidal f hassoc)) :=
   let := quasicoherentDerivedMonoidal X
   let := quasicoherentDerivedMonoidal Y
-  OplaxOfAssoc.isIso_counit (quasicoherentDerivedModulePullback f)
+  CategoryTheory.OplaxOfAssoc.isIso_counit (quasicoherentDerivedModulePullback f)
     (fun K L => (quasicoherentDerivedPullbackTensorComparison f).app (L, K))
     (quasicoherentDerivedPullbackUnitIso f)
 
@@ -208,3 +210,4 @@ theorem quasicoherentDerivedPullbackMonoidal_δ (f : X ⟶ Y) (hassoc : Pullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -109,7 +109,7 @@ each of which is carried isomorphically onto the base by the second projection. 
 public theorem exists_disjoint_opens_of_isPullback [Etale p] (h : IsSplitOver p g)
     (hab : IsPullback a b p g) :
     ∃ (ι : Type u) (_ : Finite ι) (W : ι → T.Opens),
-      iSup W = ⊤ ∧ Pairwise (fun i j => Disjoint (W i) (W j)) ∧
+      iSup W = ⊤ ∧ _root_.Pairwise (fun i j => Disjoint (W i) (W j)) ∧
         ∀ i, IsIso ((W i).ι ≫ b) := by
   let (i : h.I) := isOpenImmersion_sectionOfIsPullback h hab i
   refine ⟨h.I, h.finite_I, fun i ↦ (h.sectionOfIsPullback hab i).opensRange, ?_, ?_, ?_⟩

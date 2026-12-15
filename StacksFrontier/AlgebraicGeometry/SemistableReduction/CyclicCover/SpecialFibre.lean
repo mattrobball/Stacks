@@ -44,7 +44,7 @@ universe u
 namespace Stacks.CyclicCover
 
 /-- A regular ring is reduced: its local rings are regular local rings, hence domains. -/
-theorem isReduced_of_isRegularRing (A : Type*) [CommRing A] [IsRegularRing A] : IsReduced A :=
+theorem isReduced_of_isRegularRing (A : Type*) [CommRing A] [IsRegularRing A] : _root_.IsReduced A :=
   isReduced_ofLocalizationMaximal _ fun p _ =>
     have := IsRegularLocalRing.isDomain (Localization.AtPrime p)
     inferInstance

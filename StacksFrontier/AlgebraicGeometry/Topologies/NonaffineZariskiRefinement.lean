@@ -110,7 +110,7 @@ public instance quasiCompact_puncturedBase : QuasiCompact (puncturedBase A) :=
   quasiCompact_of_compactSpace _
 
 /-- The section of the affine plane over its base at `x = y = 1`. -/
-public def planeUnitSection : Spec (CommRingCat.of A) ⟶ affinePlane A :=
+public def planeUnitSection : Spec (CommRingCat.of A) ⟶ AlgebraicGeometry.affinePlane A :=
   Spec.map (CommRingCat.ofHom (MvPolynomial.eval (fun _ : Fin 2 => (1 : A))))
 
 /-- The section at `x = y = 1` is a right inverse of the structure morphism of the plane: the
@@ -133,7 +133,7 @@ public theorem preimage_coordOpen_planeUnitSection :
 
 /-- The section at `x = y = 1` lands in the punctured plane. -/
 public theorem range_planeUnitSection_subset :
-    Set.range (planeUnitSection A).base ⊆ (puncturedOpen A : Set (affinePlane A)) := by
+    Set.range (planeUnitSection A).base ⊆ (puncturedOpen A : Set (AlgebraicGeometry.affinePlane A)) := by
   rintro z ⟨w, rfl⟩
   have hw : w ∈ planeUnitSection A ⁻¹ᵁ coordOpen A 0 := by
     rw [preimage_coordOpen_planeUnitSection]; trivial
@@ -175,7 +175,7 @@ of the latter in `X` with `W`.
 This is condition (2) of Tag 03OJ realized by objects which are **not** affine, and so the reason
 that condition does not supply the covering hypothesis of Descent, Lemma 0GN7 at the affine
 objects. -/
-public theorem exists_nonaffine_flat_quasiCompact_cover {X : Scheme.{u}}
+public theorem _root_.Stacks.AlgebraicGeometry.exists_nonaffine_flat_quasiCompact_cover {X : Scheme.{u}}
     [QuasiSeparatedSpace X] {x : X} {U : X.Opens} (hxU : x ∈ U) :
     ∃ (Z : Scheme.{u}) (f : Z ⟶ X), ¬ IsAffine Z ∧ CompactSpace Z ∧
       QuasiSeparatedSpace Z ∧ Flat f ∧ QuasiCompact f ∧

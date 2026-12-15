@@ -45,7 +45,8 @@ so is `T_{x₀}(k)`.
 * [Stacks Project, Tag 0DVZ](https://stacks.math.columbia.edu/tag/0DVZ)
 -/
 
-open CategoryTheory AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -122,7 +123,7 @@ theorem map_classOf_liftObject (f : V ⟶ W) (yV : LiftFiber B hS hT toS hk x₀
         squareZeroOverMap k B S hS toS ((fgSiteModule B hk).map f) ≫
           eqToHom (liftRightEq B hS hT toS hk x₀ hx V yV).symm)
     (hcomm : yW.val.hom ≫ φ = yV.val.hom) :
-    (isomorphismClasses (gradedCategory B hS hT toS hk x₀ hx)
+    (Deformation.isomorphismClasses (gradedCategory B hS hT toS hk x₀ hx)
         (isDeformationCategory_gradedProjection B hS hT toS hk x₀ hx).predeformation.cofibered).map
         ((artinianSquareZeroExtensionFunctor k k).map f)
         (classOf _ _ (liftObject B hS hT toS hk x₀ hx V yV)) =
@@ -154,7 +155,7 @@ algebra over `k[V]`. -/
 def liftClassMap (V : FGModuleCat.{u} k) :
     squareZeroLiftClasses k B S hS toS hk (polarizedSliceProjection B hS hT) x₀ hx
         ((fgSiteModule B hk).obj V) →
-      (isomorphismClasses (gradedCategory B hS hT toS hk x₀ hx)
+      (Deformation.isomorphismClasses (gradedCategory B hS hT toS hk x₀ hx)
         (isDeformationCategory_gradedProjection B hS hT toS hk x₀ hx).predeformation.cofibered).obj
         ((artinianSquareZeroExtensionFunctor k k).obj V) :=
   Quotient.lift (fun y => classOf _ _ (liftObject B hS hT toS hk x₀ hx V y)) (by
@@ -177,7 +178,7 @@ theorem liftClassMap_natural (f : V ⟶ W)
         ((fgSiteModule B hk).obj W))
     (hab : IsPullbackOfSquareZeroLift k B S hS toS hk (polarizedSliceProjection B hS hT) x₀ hx
       ((fgSiteModule B hk).map f) a b) :
-    (isomorphismClasses (gradedCategory B hS hT toS hk x₀ hx)
+    (Deformation.isomorphismClasses (gradedCategory B hS hT toS hk x₀ hx)
         (isDeformationCategory_gradedProjection B hS hT toS hk x₀ hx).predeformation.cofibered).map
         ((artinianSquareZeroExtensionFunctor k k).map f) (liftClassMap B hS hT toS hk x₀ hx V a) =
       liftClassMap B hS hT toS hk x₀ hx W b := by
@@ -305,8 +306,8 @@ theorem exists_hom_of_classOf_eq (y y₀ : LiftFiber B hS hT toS hk x₀ hx V)
       lineBundleIso := AdmissibleDeformation.polarizationIsoOfAlgebraIso D D₀ (eqToIso hg) γ hγ }
   refine ⟨Φ, ?_⟩
   apply Over.OverMorphism.ext
-  change (((polarizedProjection B).sliceAtTerminal hT).map Φ).left = _
-  rw [Functor.sliceAtTerminal_map_left, Over.eqToHom_left]
+  change (((CategoryTheory.Functor.sliceAtTerminal (polarizedProjection B) hT)).map Φ).left = _
+  rw [CategoryTheory.Functor.sliceAtTerminal_map_left, Over.eqToHom_left]
   rfl
 
 /-- **The tangent space `T_{x₀}(k)` is finite dimensional as soon as the class map has trivial
@@ -366,7 +367,7 @@ statement holds for every tangent functor datum. -/
 theorem finiteDimensional_tangentFunctor_obj
     (T : TangentFunctorData k B S hS toS hk (polarizedSliceProjection B hS hT) x₀ hx) :
     FiniteDimensional k (T.functor.obj ((fgSiteModule B hk).obj (FGModuleCat.of k k))) := by
-  have hp : (polarizedSliceProjection B hS hT).IsFiberedInGroupoids :=
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids (polarizedSliceProjection B hS hT)) :=
     polarizedProjection_isFiberedInGroupoids_unconditional.sliceAtTerminal hT
   refine finiteDimensional_of_liftClassMap_eq_zero B hS hT toS hk x₀ hx T fun a ha => ?_
   obtain ⟨y, hy⟩ := Quotient.exists_rep (T.liftEquiv _ a)
@@ -377,3 +378,4 @@ theorem finiteDimensional_tangentFunctor_obj
 end AlgebraicGeometry.PolarizedDeformation
 
 end
+end Stacks

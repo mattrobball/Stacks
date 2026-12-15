@@ -58,10 +58,11 @@ to be written out at each morphism separately.  Everything below is free of that
 * [Stacks Project, Tag 07MF](https://stacks.math.columbia.edu/tag/07MF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace PresheafOfModules
-open scoped AlgebraicGeometry TensorProduct ChangeOfRings
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace _root_.PresheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.TensorProduct ChangeOfRings
 
 universe u
 
@@ -190,7 +191,7 @@ theorem affineComparisonAlong_pullbackSection
     (h : (⊤ : A'.thickening.target.scheme.Opens) ≤ g.targetHom.hom ⁻¹ᵁ ⊤)
     (a : (Thickening.ambientModuleRestriction M A).val.obj (op ⊤)) :
     (affineComparisonAlong M g).val.app (op (g.targetHom.hom ⁻¹ᵁ ⊤))
-        (Scheme.Modules.pullbackSection g.targetHom.hom
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g.targetHom.hom
           (Thickening.ambientModuleRestriction M A) ⊤ ⊤ h a) =
       M.val.map (Thickening.restrictOpenMap g ⊤).op a := by
   have hθ : (ambientPullbackAdjunctionAlong g).unit.app
@@ -205,7 +206,7 @@ theorem affineComparisonAlong_pullbackSection
     exact Equiv.apply_symm_apply _ _
   refine (congrArg (fun y ↦ (affineComparisonAlong M g).val.app
       (op (g.targetHom.hom ⁻¹ᵁ ⊤)) y) ?_).trans (congrArg (fun k ↦ k.val.app (op ⊤) a) hθ)
-  exact (Scheme.Modules.pullbackSection_top _ _ h a).trans
+  exact (AlgebraicGeometry.Scheme.Modules.pullbackSection_top _ _ h a).trans
     (ambientPullbackAdjunctionAlong_unit_app_val_app g
       (Thickening.ambientModuleRestriction M A) (op ⊤) a).symm
 
@@ -295,7 +296,7 @@ theorem isIso_affineComparisonAlong (hM : IsSheafCrystal M) :
   have : IsIso ((Adjunction.leftAdjointUniq (crysPullbackAdjunctionAlong g)
       (ambientPullbackAdjunctionAlong g)).hom.app (Thickening.ambientModuleRestriction M A) ≫
       affineComparisonAlong M g) := by
-    refine (congrArg IsIso ((Adjunction.leftAdjointUniq_hom_app_homEquiv_symm _ _ _).trans
+    refine (congrArg IsIso ((CategoryTheory.Adjunction.leftAdjointUniq_hom_app_homEquiv_symm _ _ _).trans
       (crysPullbackAdjunctionAlong_homEquiv_symm_moduleFMapSheaf M g))).mpr
       (IsIso.comp_isIso' (Functor.map_isIso _ _) inferInstance)
   exact IsIso.of_isIso_comp_left ((Adjunction.leftAdjointUniq (crysPullbackAdjunctionAlong g)
@@ -355,7 +356,7 @@ theorem bijective_ambientComparisonAlongTop (hM : IsSheafCrystal M) :
 over the whole of `T'`, with its type named at the sections notation. -/
 def ambientPullbackSectionTopAlong (x : Γ(ambientSchemeModules M A, ⊤)) :
     Γ((Scheme.Modules.pullback g.targetHom.hom).obj (ambientSchemeModules M A), ⊤) :=
-  Scheme.Modules.pullbackSection g.targetHom.hom (ambientSchemeModules M A) ⊤ ⊤
+  AlgebraicGeometry.Scheme.Modules.pullbackSection g.targetHom.hom (ambientSchemeModules M A) ⊤ ⊤
     (top_le_preimage_ambient g) x
 
 /-- **The normalisation of the comparison map in the ambient spelling**: it carries the pullback
@@ -366,7 +367,7 @@ theorem ambientComparisonAlong_pullbackSection
     (h : (⊤ : A'.thickening.target.scheme.Opens) ≤ g.targetHom.hom ⁻¹ᵁ ⊤)
     (x : Γ(ambientSchemeModules M A, ⊤)) :
     (ambientComparisonAlong M g).app ⊤
-        (Scheme.Modules.pullbackSection g.targetHom.hom (ambientSchemeModules M A) ⊤ ⊤ h x) =
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g.targetHom.hom (ambientSchemeModules M A) ⊤ ⊤ h x) =
       ambientModuleSection M A'
         (moduleSiteRestrict M (restrictOpenMapTop g) (siteModuleSection M A x)) :=
   (ambientComparisonAlong_val_app M g (op ⊤) _).trans
@@ -419,3 +420,4 @@ end Crystalline.GlobalCrystallineSituation
 end
 
 end
+end Stacks

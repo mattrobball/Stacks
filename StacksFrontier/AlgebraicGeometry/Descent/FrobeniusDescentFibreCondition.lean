@@ -32,31 +32,33 @@ one is exactly membership of `(ℰ, m)` in the essential image of
 * [Stacks Project, Tag 0EXH](https://stacks.math.columbia.edu/tag/0EXH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Frobenius
+open _root_.CategoryTheory Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) (p : ℕ) [Fact p.Prime]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (p : ℕ) [Fact p.Prime]
   (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p)
 
 /-- The hypothesis of the essential-image half of Stacks Tag 0EXH on a finite locally free
 `𝒪_X`-module `ℰ`: for every point `y` of `Y` there are integers `n_y, r_y ≥ 0` such that the
 pullback of `F^{n_y,*}ℰ` to the reduced fibre `X_{y,red}` is isomorphic to `𝒪^{⊕r_y}`. -/
-def Scheme.Vect.IsFreeOnReducedFibresAfterFrobenius (E : X.Vect) : Prop :=
+def Scheme.Vect.IsFreeOnReducedFibresAfterFrobenius (E : (Vect X)) : Prop :=
   ∀ y : Y, ∃ n r : ℕ, Nonempty
-    ((Scheme.Modules.pullback ((f.fiber y).reductionι ≫ f.fiberι y)).obj
+    ((AlgebraicGeometry.Scheme.Modules.pullback ((reductionι (f.fiber y)) ≫ f.fiberι y)).obj
         ((frobeniusPullbackIter X p hX n).obj E).obj ≅
       SheafOfModules.free (ULift.{u} (Fin r)))
 
 /-- The conclusion of the essential-image half of Stacks Tag 0EXH for a finite locally free
 `𝒪_X`-module `ℰ`: for some `n ≥ 0` the Frobenius power pullback `F^{n,*}ℰ` is isomorphic to the
 pullback along `f` of a finite locally free `𝒪_Y`-module. -/
-def Scheme.Vect.DescendsAfterFrobenius (E : X.Vect) : Prop :=
-  ∃ (n : ℕ) (G : Y.Vect),
+def Scheme.Vect.DescendsAfterFrobenius (E : (Vect X)) : Prop :=
+  ∃ (n : ℕ) (G : (Vect Y)),
     Nonempty ((frobeniusPullbackIter X p hX n).obj E ≅ (Scheme.Vect.pullback f).obj G)
 
 /-- **`(ℰ, m)` is in the essential image of `colim_F Vect(Y) ⥤ colim_F Vect(X)` exactly when
@@ -66,15 +68,16 @@ theorem mem_essImage_frobeniusColimitVectModelPullback_iff (A : frobeniusColimit
       Scheme.Vect.DescendsAfterFrobenius f p hX A.obj := by
   constructor
   · rintro ⟨B, ⟨e⟩⟩
-    obtain ⟨k, u, -⟩ := EndoColim.exists_iso_hom_eq e.symm
+    obtain ⟨k, u, -⟩ := CategoryTheory.EndoColim.exists_iso_hom_eq e.symm
     exact ⟨B.stage + k, (frobeniusPullbackIter Y p hY (A.stage + k)).obj B.obj,
-      ⟨u ≪≫ (endoIterCommIso (Scheme.Vect.pullback f)
+      ⟨u ≪≫ (CategoryTheory.endoIterCommIso (Scheme.Vect.pullback f)
         (frobeniusVectPullbackIso f p hX hY) (A.stage + k) B.obj).symm⟩⟩
   · rintro ⟨n, G, ⟨e⟩⟩
     exact ⟨⟨G, A.stage + n⟩,
       ⟨(frobeniusColimitVectModelStage X p hX (A.stage + n)).mapIso e.symm ≪≫
-        EndoColim.objShiftIso (frobeniusPullback X p hX) A.stage n A.obj⟩⟩
+        CategoryTheory.EndoColim.objShiftIso (frobeniusPullback X p hX) A.stage n A.obj⟩⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -38,11 +38,13 @@ fibre is taken at.
 * [Stacks Project, Tag 02ZN](https://stacks.math.columbia.edu/tag/02ZN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Functor.Stackification
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 universe vb v v₄ u₁ u₂ u₃ u₄
 
@@ -50,7 +52,7 @@ variable {𝒞 : Type u₁} [Category.{vb} 𝒞] {𝒮 : Type u₂} [Category.{v
   [Category.{v} 𝒮'] {𝒳 : Type u₄} [Category.{v₄} 𝒳] {J : GrothendieckTopology 𝒞}
   {p : 𝒮 ⥤ 𝒞} {p' : 𝒮' ⥤ 𝒞} {q : 𝒳 ⥤ 𝒞} {G : 𝒮 ⥤ 𝒮'} {F : 𝒮 ⥤ 𝒳}
   [p.IsFibered] [p'.IsFibered] [q.IsFibered]
-  (hG : p.IsFibredOneMorphism p' G) (hF : p.IsFibredOneMorphism q F)
+  (hG : (IsFibredOneMorphism p p' G)) (hF : (IsFibredOneMorphism p q F))
   (hmor : ∀ (U : 𝒞) (x y : p.Fiber U),
     Presheaf.IsLocallyInjective (J.over U) (hG.morPresheafMap x y) ∧
       Presheaf.IsLocallySurjective (J.over U) (hG.morPresheafMap x y))
@@ -87,3 +89,4 @@ theorem essImage_extend_comp_of_essImage (V : 𝒞) {z : q.Fiber V}
 end CategoryTheory.Functor.Stackification
 
 end
+end Stacks

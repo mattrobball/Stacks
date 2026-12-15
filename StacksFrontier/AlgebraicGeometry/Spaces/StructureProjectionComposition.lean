@@ -82,15 +82,17 @@ composition law is never read on sections.
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : AlgebraicSpaces B S hS}
 
 /-! ### The canonical morphism of modules on underlying sheaves of sets -/
@@ -105,7 +107,7 @@ what performs that reading. -/
 theorem moduleSheafFunctor_map_structureProjectionOfHom (f : X ⟶ Y) :
     (show structureSetSheaf B S hS Y ⟶
         (smallEtaleDirectImage B S hS f).obj (structureSetSheaf B S hS X) from
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
         (structureProjectionOfHom B S hS f)) =
       structureSharpSet B S hS f :=
   rfl
@@ -260,12 +262,13 @@ isomorphisms. -/
 @[stacks 03G8 "the canonical morphism of modules of an isomorphism is an isomorphism"]
 theorem isIso_structureProjectionOfHom (e : X ≅ Y) :
     IsIso (structureProjectionOfHom B S hS e.hom) :=
-  let : IsIso ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+  let : IsIso ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
       (structureProjectionOfHom B S hS e.hom)) :=
     isIso_structureSharpSet B S hS e
   isIso_of_reflects_iso (structureProjectionOfHom B S hS e.hom)
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y))
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y))
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

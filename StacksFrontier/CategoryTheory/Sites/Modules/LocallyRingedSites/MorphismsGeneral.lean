@@ -89,9 +89,10 @@ work with no mathematical content.
 * [Stacks Project, Tag 04HA](https://stacks.math.columbia.edu/tag/04HA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.ToposPullback
 
 universe w v₁ u₁ v₂ u₂ uX vX uY vY u
@@ -156,7 +157,7 @@ left exact left adjoint of the direct image. -/
 theorem CategoryTheory.Functor.IsMorphismOfSites.toIsMorphismOfSites
     {C' : Type w} [SmallCategory C'] {D' : Type w} [SmallCategory D'] {F' : C' ⥤ D'}
     {J' : GrothendieckTopology C'} {K' : GrothendieckTopology D'}
-    (h : F'.IsMorphismOfSites J' K') : _root_.IsMorphismOfSites.{w} F' J' K' :=
+    (h : (Functor.IsMorphismOfSites F' J' K')) : Stacks.IsMorphismOfSites.{w} F' J' K' :=
   have := h.isContinuous
   { __ := h.isContinuous
     hasExactLeftAdjoint :=
@@ -349,3 +350,4 @@ end RingedSite
 end AlgebraicGeometry
 
 end
+end Stacks

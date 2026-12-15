@@ -67,14 +67,16 @@ schemes, together with the Zariski locality of pseudo-coherence at the source.
 * [The Stacks Project, Lemma 37.60.3 (0680)](https://stacks.math.columbia.edu/tag/0680)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MorphismProperty
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MorphismProperty
+open scoped _root_.TensorProduct
 
 universe w v u
 
 namespace RingHom
+open scoped _root_.RingHom
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] MvPolynomial.algebraMvPolynomial
@@ -83,7 +85,7 @@ attribute [local instance] MvPolynomial.algebraMvPolynomial
 both sides: that square is a pushout, and faithful flatness is stable under base change. -/
 private lemma faithfullyFlat_mvPolynomialMap {R T : Type u} {σ : Type v} [CommRing R]
     [CommRing T] [Algebra R T] [Module.FaithfullyFlat R T] :
-    FaithfullyFlat (MvPolynomial.map (algebraMap R T) :
+    RingHom.FaithfullyFlat (MvPolynomial.map (algebraMap R T) :
       MvPolynomial σ R →+* MvPolynomial σ T) := by
   let P := MvPolynomial σ R
   let Q := MvPolynomial σ T
@@ -102,7 +104,7 @@ private lemma faithfullyFlat_mvPolynomialMap {R T : Type u} {σ : Type v} [CommR
   have : Module.FaithfullyFlat P Q := Module.FaithfullyFlat.of_linearEquiv P (TensorProduct R P T)
     (Algebra.IsPushout.equiv R P T Q).toLinearEquiv.symm
   change (algebraMap P Q).FaithfullyFlat
-  exact faithfullyFlat_algebraMap_iff.mpr inferInstance
+  exact RingHom.faithfullyFlat_algebraMap_iff.mpr inferInstance
 
 open StacksDraft.PseudoCoherence in
 /-- Pseudo-coherence of an object of the derived category of modules descends along a faithfully
@@ -142,7 +144,7 @@ private lemma isPseudoCoherent_of_faithfullyFlat_baseChange {R S : Type u} [Comm
 open StacksDraft.PseudoCoherence in
 /-- A surjection `T[x_1, …, x_n] ⟶ B` from a polynomial ring over `T` onto a pseudo-coherent
 `T`-algebra `B` makes `B` a pseudo-coherent module over the polynomial ring. -/
-private lemma _root_.Algebra.PseudoCoherent.isPseudoCoherent_single {T B : Type u} [CommRing T]
+private lemma _root_.Stacks.Algebra.PseudoCoherent.isPseudoCoherent_single {T B : Type u} [CommRing T]
     [CommRing B] [Algebra T B] [h : Algebra.PseudoCoherent T B] {n : ℕ}
     (β : MvPolynomial (Fin n) T →ₐ[T] B) (hβ : Function.Surjective β) :
     letI := β.toRingHom.toAlgebra
@@ -163,7 +165,7 @@ Finite type descends by `Algebra.FiniteType.of_finiteType_tensorProduct_of_faith
 the relative pseudo-coherence, fix a surjection `R[x_1, …, x_n] ⟶ C`; its base change
 `T[x_1, …, x_n] ⟶ B` is again surjective, the extension `R[x_1, …, x_n] → T[x_1, …, x_n]` is
 again faithfully flat, and `B` is the base change of `C` along it, so Tag 068R applies. -/
-theorem _root_.Algebra.PseudoCoherent.of_isPushout_of_faithfullyFlat {R C : Type u}
+theorem _root_.Stacks.Algebra.PseudoCoherent.of_isPushout_of_faithfullyFlat {R C : Type u}
     (T B : Type u) [CommRing R] [CommRing T] [CommRing C] [CommRing B] [Algebra R T]
     [Module.FaithfullyFlat R T] [Algebra R C] [Algebra R B] [Algebra T B] [Algebra C B]
     [IsScalarTower R T B] [IsScalarTower R C B] [Algebra.IsPushout R T C B]
@@ -188,7 +190,7 @@ theorem _root_.Algebra.PseudoCoherent.of_isPushout_of_faithfullyFlat {R C : Type
   -- Supplied by name: the algebra structure on `Q` over `P` here is the one attached to the ring
   -- map `q`, which instance search does not identify with `MvPolynomial.algebraMvPolynomial`.
   have : Algebra.IsPushout R T P Q := MvPolynomial.instIsPushout
-  have hq : FaithfullyFlat q := faithfullyFlat_mvPolynomialMap (R := R) (T := T) (σ := Fin n)
+  have hq : RingHom.FaithfullyFlat q := faithfullyFlat_mvPolynomialMap (R := R) (T := T) (σ := Fin n)
   let eAlg := (Algebra.IsPushout.cancelBaseChangeAlg R T P Q C).trans ePush
   let inc : Q →ₐ[T] TensorProduct P Q C := Algebra.TensorProduct.includeLeft
   let β : Q →ₐ[T] B := eAlg.toAlgHom.comp inc
@@ -219,9 +221,9 @@ theorem _root_.Algebra.PseudoCoherent.of_isPushout_of_faithfullyFlat {R C : Type
 /-- **Stacks 0696, the algebra content**, as a statement about `RingHom.CodescendsAlong`:
 pseudo-coherence of ring maps codescends along faithfully flat ring maps. -/
 theorem pseudoCoherent_codescendsAlong_faithfullyFlat :
-    CodescendsAlong @PseudoCoherent @FaithfullyFlat := by
+    RingHom.CodescendsAlong @PseudoCoherent @RingHom.FaithfullyFlat := by
   intro R S R' S' _ _ _ _ _ _ _ _ _ _ _ _ hQ hP
-  have : Module.FaithfullyFlat R R' := faithfullyFlat_algebraMap_iff.mp hQ
+  have : Module.FaithfullyFlat R R' := RingHom.faithfullyFlat_algebraMap_iff.mp hQ
   have : Algebra.IsPushout R R' S S' := Algebra.IsPushout.symm inferInstance
   exact pseudoCoherent_algebraMap.mpr
     (pseudoCoherent_algebraMap.mp hP).of_isPushout_of_faithfullyFlat
@@ -229,11 +231,12 @@ theorem pseudoCoherent_codescendsAlong_faithfullyFlat :
 end RingHom
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Pseudo-coherence of a morphism of schemes is Zariski local on the source. -/
 instance pseudoCoherent_isZariskiLocalAtSource :
-    IsZariskiLocalAtSource (@PseudoCoherent : MorphismProperty Scheme.{u}) :=
-  HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.PseudoCoherent)
+    AlgebraicGeometry.IsZariskiLocalAtSource (@PseudoCoherent : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+  AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.PseudoCoherent)
 
 /-- Pseudo-coherence of a morphism of schemes is invariant under isomorphisms of the source and
 of the target.
@@ -245,14 +248,14 @@ or from `AlgebraicGeometry.pseudoCoherent_isZariskiLocalAtSource`:
 `@AlgebraicGeometry.PseudoCoherent`, for the reason given at
 `AlgebraicGeometry.pseudoCoherent_isZariskiLocalAtTarget`. -/
 instance pseudoCoherent_respectsIso :
-    MorphismProperty.RespectsIso (@PseudoCoherent : MorphismProperty Scheme.{u}) :=
+    MorphismProperty.RespectsIso (@PseudoCoherent : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   pseudoCoherent_isZariskiLocalAtTarget.toRespects
 
 /-- Pseudo-coherence is stable under flat base change, hypothesis (1) of Tag 02KP for the fpqc
 topology. This is Tag 0680 in the shape the criterion asks for. -/
 instance pseudoCoherent_isStableUnderFlatBaseChange :
     Stacks.Descent.IsStableUnderFlatBaseChange
-      (@PseudoCoherent : MorphismProperty Scheme.{u}) where
+      (@PseudoCoherent : MorphismProperty AlgebraicGeometry.Scheme.{u}) where
   isStableUnderBaseChangeAlong _ :=
     { of_isPullback := fun sq hf ↦
         have := hf
@@ -267,32 +270,32 @@ flat morphism of affine schemes being exactly one whose map on global sections i
 flat. -/
 @[sga "6 III 1.1.3" "Clause (ii)", sga "6 III 1.10" "clause b), special case"]
 private lemma pseudoCoherent_of_pullback_fst_Spec {R S T : CommRingCat.{u}}
-    {f : Spec T ⟶ Spec R} {g : Spec S ⟶ Spec R}
-    (hf : (@Surjective ⊓ @Flat : MorphismProperty Scheme.{u}) f)
+    {f : AlgebraicGeometry.Spec T ⟶ AlgebraicGeometry.Spec R} {g : AlgebraicGeometry.Spec S ⟶ AlgebraicGeometry.Spec R}
+    (hf : (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) f)
     (hfst : PseudoCoherent (pullback.fst f g)) : PseudoCoherent g := by
-  refine of_pullback_fst_Spec_of_codescendsAlong @PseudoCoherent (@Surjective ⊓ @Flat)
+  refine AlgebraicGeometry.of_pullback_fst_Spec_of_codescendsAlong @PseudoCoherent (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat)
     RingHom.pseudoCoherent_codescendsAlong_faithfullyFlat (fun {_ _ φ} hφ ↦ ?_)
-    (fun {_ _ _} ↦ HasRingHomProperty.Spec_iff (P := @PseudoCoherent)) hf hfst
-  have _ : Surjective (Spec.map φ) := hφ.1
+    (fun {_ _ _} ↦ AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @PseudoCoherent)) hf hfst
+  have _ : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map φ) := hφ.1
   rw [RingHom.FaithfullyFlat.iff_flat_and_comap_surjective]
-  exact ⟨(HasRingHomProperty.Spec_iff (P := @Flat)).mp hφ.2, (Spec.map φ).surjective⟩
+  exact ⟨(AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Flat)).mp hφ.2, (AlgebraicGeometry.Spec.map φ).surjective⟩
 
 /-- The descent step for a covering morphism out of an affine scheme, the target of the
 descended morphism being arbitrary: pseudo-coherence is Zariski local at the source, so the
 target may be covered by affine opens and `pseudoCoherent_of_pullback_fst_Spec` applied over
 each. -/
-private lemma pseudoCoherent_of_pullback_fst_SpecMap {R S : CommRingCat.{u}} {Y : Scheme.{u}}
-    (φ : R ⟶ S) {g : Y ⟶ Spec R}
-    (hf : (@Surjective ⊓ @Flat : MorphismProperty Scheme.{u}) (Spec.map φ))
-    (hfst : PseudoCoherent (pullback.fst (Spec.map φ) g)) : PseudoCoherent g := by
-  rw [IsZariskiLocalAtSource.iff_of_openCover (P := @PseudoCoherent) Y.affineCover]
+private lemma pseudoCoherent_of_pullback_fst_SpecMap {R S : CommRingCat.{u}} {Y : AlgebraicGeometry.Scheme.{u}}
+    (φ : R ⟶ S) {g : Y ⟶ AlgebraicGeometry.Spec R}
+    (hf : (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) (AlgebraicGeometry.Spec.map φ))
+    (hfst : PseudoCoherent (pullback.fst (AlgebraicGeometry.Spec.map φ) g)) : PseudoCoherent g := by
+  rw [AlgebraicGeometry.IsZariskiLocalAtSource.iff_of_openCover (P := @PseudoCoherent) Y.affineCover]
   intro i
-  let ι : pullback (Spec.map φ) (Y.affineCover.f i ≫ g) ⟶ pullback (Spec.map φ) g :=
+  let ι : pullback (AlgebraicGeometry.Spec.map φ) (Y.affineCover.f i ≫ g) ⟶ pullback (AlgebraicGeometry.Spec.map φ) g :=
     pullback.map _ _ _ _ (𝟙 _) (Y.affineCover.f i) (𝟙 _) (by simp) (by simp)
-  have _ : IsOpenImmersion ι := Scheme.pullback_map_isOpenImmersion _ _ _ _ _ _ _ _ _
-  have heq : pullback.fst (Spec.map φ) (Y.affineCover.f i ≫ g) =
-      ι ≫ pullback.fst (Spec.map φ) g := (pullback.lift_fst _ _ _).symm
-  exact pseudoCoherent_of_pullback_fst_Spec hf (heq ▸ IsZariskiLocalAtSource.comp hfst ι)
+  have _ : AlgebraicGeometry.IsOpenImmersion ι := AlgebraicGeometry.Scheme.pullback_map_isOpenImmersion _ _ _ _ _ _ _ _ _
+  have heq : pullback.fst (AlgebraicGeometry.Spec.map φ) (Y.affineCover.f i ≫ g) =
+      ι ≫ pullback.fst (AlgebraicGeometry.Spec.map φ) g := (pullback.lift_fst _ _ _).symm
+  exact pseudoCoherent_of_pullback_fst_Spec hf (heq ▸ AlgebraicGeometry.IsZariskiLocalAtSource.comp hfst ι)
 
 /-- **Pseudo-coherence satisfies fpqc descent**, hypothesis (3) of Tag 02KP for the fpqc
 topology: if the base change of a morphism along a surjective flat quasi-compact morphism is
@@ -304,30 +307,30 @@ scheme through a surjective local isomorphism `k`; replacing `f` by `k ≫ f` ba
 hypothesis along `k`, which is flat, and leaves a covering morphism between affine schemes, for
 which `pseudoCoherent_of_pullback_fst_SpecMap` applies. -/
 instance pseudoCoherent_descendsAlong_surjective_inf_flat_inf_quasiCompact :
-    MorphismProperty.DescendsAlong (@PseudoCoherent : MorphismProperty Scheme.{u})
-      (@Surjective ⊓ @Flat ⊓ @QuasiCompact) := by
+    MorphismProperty.DescendsAlong (@PseudoCoherent : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact) := by
   have := Stacks.Descent.isStableUnderBaseChange_surjective_inf_flat_inf_quasiCompact.{u}
-  have := Flat.instIsMultiplicativeScheme.{u}.toContainsIdentities
-  have : MorphismProperty.ContainsIdentities (@IsLocalIso : MorphismProperty Scheme.{u}) :=
+  have := AlgebraicGeometry.Flat.instIsMultiplicativeScheme.{u}.toContainsIdentities
+  have : MorphismProperty.ContainsIdentities (@AlgebraicGeometry.IsLocalIso : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsMultiplicative.toContainsIdentities
-  have : IsZariskiLocalAtSource (@Flat : MorphismProperty Scheme.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Flat)
-  have : MorphismProperty.RespectsIso (@IsLocalIso : MorphismProperty Scheme.{u}) :=
-    (inferInstance : IsZariskiLocalAtSource (@IsLocalIso : MorphismProperty Scheme.{u})).toRespects
-  refine IsZariskiLocalAtTarget.descendsAlong @PseudoCoherent
-    (@Surjective ⊓ @Flat ⊓ @QuasiCompact) fun {R X Y} f g hf hfst ↦ ?_
+  have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Flat)
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.IsLocalIso : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    (inferInstance : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.IsLocalIso : MorphismProperty AlgebraicGeometry.Scheme.{u})).toRespects
+  refine AlgebraicGeometry.IsZariskiLocalAtTarget.descendsAlong @PseudoCoherent
+    (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact) fun {R X Y} f g hf hfst ↦ ?_
   obtain ⟨⟨hsurj, hflat⟩, hqc⟩ := hf
-  have _ : Surjective f := hsurj
-  have _ : Flat f := hflat
-  have _ : CompactSpace X := (quasiCompact_iff_compactSpace f).mp hqc
+  have _ : AlgebraicGeometry.Surjective f := hsurj
+  have _ : AlgebraicGeometry.Flat f := hflat
+  have _ : CompactSpace X := (AlgebraicGeometry.quasiCompact_iff_compactSpace f).mp hqc
   obtain ⟨T, p, hp, hploc, hT⟩ :=
-    X.exists_hom_isAffine_of_isZariskiLocalAtSource @IsLocalIso
-  have _ : IsAffine T := hT
-  have _ : IsLocalIso p := hploc
-  have _ : Surjective p := hp
-  have _ : Flat (T.isoSpec.inv ≫ p) := IsLocalIso.le_of_isZariskiLocalAtSource @Flat _ _ _
-    ((MorphismProperty.cancel_left_of_respectsIso (P := @IsLocalIso) T.isoSpec.inv p).mpr hploc)
-  obtain ⟨φ, hφ⟩ := Spec.map_surjective ((T.isoSpec.inv ≫ p) ≫ f)
+    X.exists_hom_isAffine_of_isZariskiLocalAtSource @AlgebraicGeometry.IsLocalIso
+  have _ : AlgebraicGeometry.IsAffine T := hT
+  have _ : AlgebraicGeometry.IsLocalIso p := hploc
+  have _ : AlgebraicGeometry.Surjective p := hp
+  have _ : AlgebraicGeometry.Flat (T.isoSpec.inv ≫ p) := AlgebraicGeometry.IsLocalIso.le_of_isZariskiLocalAtSource @AlgebraicGeometry.Flat _ _ _
+    ((MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.IsLocalIso) T.isoSpec.inv p).mpr hploc)
+  obtain ⟨φ, hφ⟩ := AlgebraicGeometry.Spec.map_surjective ((T.isoSpec.inv ≫ p) ≫ f)
   refine pseudoCoherent_of_pullback_fst_SpecMap φ ?_ ?_
   · rw [hφ]
     exact ⟨inferInstance, inferInstance⟩
@@ -345,19 +348,20 @@ Both implications are part of `CategoryTheory.MorphismProperty.IsLocalAtTarget`;
 out as a single `Iff` by `AlgebraicGeometry.pseudoCoherent_iff_of_fpqcCover`. -/
 @[stacks 0696]
 instance pseudoCoherent_isLocalAtTarget_fpqc :
-    MorphismProperty.IsLocalAtTarget (@PseudoCoherent : MorphismProperty Scheme.{u})
-      Scheme.fpqcPrecoverage :=
+    MorphismProperty.IsLocalAtTarget (@PseudoCoherent : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.fpqcPrecoverage :=
   Stacks.Descent.isLocalAtTarget_fpqcPrecoverage _
 
 /-- A morphism of schemes is pseudo-coherent if and only if its base change along every member
 of a given fpqc covering of its target is pseudo-coherent.
 
 This spells out both directions of `AlgebraicGeometry.pseudoCoherent_isLocalAtTarget_fpqc`. -/
-theorem pseudoCoherent_iff_of_fpqcCover {X S : Scheme.{u}} (f : X ⟶ S)
-    (𝒰 : Precoverage.ZeroHypercover.{w} Scheme.fpqcPrecoverage S) :
+theorem pseudoCoherent_iff_of_fpqcCover {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (𝒰 : Precoverage.ZeroHypercover.{w} AlgebraicGeometry.Scheme.fpqcPrecoverage S) :
     PseudoCoherent f ↔ ∀ i, PseudoCoherent (pullback.snd f (𝒰.f i)) :=
-  IsLocalAtTarget.iff_of_zeroHypercover (P := (@PseudoCoherent : MorphismProperty Scheme.{u})) 𝒰
+  IsLocalAtTarget.iff_of_zeroHypercover (P := (@PseudoCoherent : MorphismProperty AlgebraicGeometry.Scheme.{u})) 𝒰
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -44,15 +44,17 @@ locally constant sheaf of sets, nonempty on irreducible objects over `U₀`.
 * [Stacks Project, Tag 0GIY](https://stacks.math.columbia.edu/tag/0GIY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Irreducible refinements -/
 
@@ -60,7 +62,7 @@ section Refinement
 
 /-- An open subscheme of an étale `X`-scheme, as an étale `X`-scheme. -/
 abbrev etaleOfOpens (W : X.Etale) (O : W.left.Opens) : X.Etale :=
-  Scheme.Etale.mk (O.ι ≫ W.hom)
+  AlgebraicGeometry.Scheme.Etale.mk (O.ι ≫ W.hom)
 
 /-- The inclusion of an open subscheme of an étale `X`-scheme. -/
 def etaleOfOpensι (W : X.Etale) (O : W.left.Opens) : etaleOfOpens W O ⟶ W :=
@@ -73,9 +75,9 @@ theorem etaleOfOpensι_left (W : X.Etale) (O : W.left.Opens) :
   rfl
 
 /-- A morphism of the small étale site is étale. -/
-instance etale_left {V W : X.Etale} (a : V ⟶ W) : Etale a.left :=
-  MorphismProperty.of_postcomp @Etale (W' := @Etale) a.left W.hom (inferInstanceAs (Etale W.hom))
-    ((MorphismProperty.Over.w a).symm ▸ inferInstanceAs (Etale V.hom))
+instance etale_left {V W : X.Etale} (a : V ⟶ W) : AlgebraicGeometry.Etale a.left :=
+  MorphismProperty.of_postcomp @AlgebraicGeometry.Etale (W' := @AlgebraicGeometry.Etale) a.left W.hom (inferInstanceAs (AlgebraicGeometry.Etale W.hom))
+    ((MorphismProperty.Over.w a).symm ▸ inferInstanceAs (AlgebraicGeometry.Etale V.hom))
 
 variable [IrreducibleSpace X] (hX : IsGeometricallyUnibranch X)
 
@@ -93,13 +95,13 @@ include hX in
 /-- **Common irreducible refinements.** Two étale `X`-schemes mapping to a common `X`-scheme `Z`,
 one of them étale over `Z`, with points having a common image, have a common irreducible
 refinement. -/
-theorem exists_irreducible_refinement {T₁ T₂ : X.Etale} {Z : Scheme.{u}} (zX : Z ⟶ X)
-    (a₁ : T₁.left ⟶ Z) (a₂ : T₂.left ⟶ Z) [Etale a₂] (h₁ : a₁ ≫ zX = T₁.hom)
+theorem exists_irreducible_refinement {T₁ T₂ : X.Etale} {Z : AlgebraicGeometry.Scheme.{u}} (zX : Z ⟶ X)
+    (a₁ : T₁.left ⟶ Z) (a₂ : T₂.left ⟶ Z) [AlgebraicGeometry.Etale a₂] (h₁ : a₁ ≫ zX = T₁.hom)
     (h₂ : a₂ ≫ zX = T₂.hom) {t₁ : T₁.left} {t₂ : T₂.left} (ht : a₁.base t₁ = a₂.base t₂) :
     ∃ (S : X.Etale) (_ : IrreducibleSpace S.left) (s₁ : S ⟶ T₁) (s₂ : S ⟶ T₂),
       s₁.left ≫ a₁ = s₂.left ≫ a₂ := by
-  obtain ⟨p, -, -⟩ := Scheme.Pullback.exists_preimage_pullback t₁ t₂ ht
-  let P : X.Etale := Scheme.Etale.mk (pullback.fst a₁ a₂ ≫ T₁.hom)
+  obtain ⟨p, -, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback t₁ t₂ ht
+  let P : X.Etale := AlgebraicGeometry.Scheme.Etale.mk (pullback.fst a₁ a₂ ≫ T₁.hom)
   obtain ⟨O, -, hO⟩ := exists_irreducible_opens hX P p
   refine ⟨etaleOfOpens P O, hO, MorphismProperty.Over.homMk (O.ι ≫ pullback.fst a₁ a₂)
     (Category.assoc _ _ _), MorphismProperty.Over.homMk (O.ι ≫ pullback.snd a₁ a₂) ?_, ?_⟩
@@ -137,7 +139,7 @@ theorem exists_irreducible_mem_of_mem {T : X.Etale} [Nonempty T.left] {S : Sieve
       exact a.2.property
     · exact Sieve.ofArrows_mk _ _ (⟨W, f, hf⟩ : Σ W : X.Etale, {f : W ⟶ T // S f})
   rw [← h] at hcov
-  obtain ⟨a, ha⟩ := Set.mem_iUnion.1 ((Scheme.ofArrows_mem_smallEtaleTopology_iff
+  obtain ⟨a, ha⟩ := Set.mem_iUnion.1 ((AlgebraicGeometry.Scheme.ofArrows_mem_smallEtaleTopology_iff
     (fun a : Σ W : X.Etale, {f : W ⟶ T // S f} ↦ a.2.val)).1 hcov ▸
       Set.mem_univ (Classical.arbitrary T.left))
   obtain ⟨w, -⟩ := ha
@@ -297,13 +299,13 @@ include hX in
 /-- **The monodromy set is finite** when `U` is affine and lies over an affine open `X₀` of `X`:
 `U ×_{X₀} U` is affine, hence covered by finitely many irreducible opens, and every comparison
 over an irreducible object is refined by one over one of these. -/
-theorem finite_monodromySet [IsAffine U.left] (X₀ : X.affineOpens) (j : U.left ⟶ X₀.val)
+theorem finite_monodromySet [AlgebraicGeometry.IsAffine U.left] (X₀ : X.affineOpens) (j : U.left ⟶ X₀.val)
     (hj : j ≫ X₀.val.ι = U.hom) : (monodromySet e).Finite := by
-  have : IsAffine X₀.val := X₀.property
-  have : Etale j := MorphismProperty.of_postcomp @Etale (W' := @Etale) j X₀.val.ι
-    (inferInstanceAs (Etale X₀.val.ι)) (hj.symm ▸ inferInstanceAs (Etale U.hom))
+  have : AlgebraicGeometry.IsAffine X₀.val := X₀.property
+  have : AlgebraicGeometry.Etale j := MorphismProperty.of_postcomp @AlgebraicGeometry.Etale (W' := @AlgebraicGeometry.Etale) j X₀.val.ι
+    (inferInstanceAs (AlgebraicGeometry.Etale X₀.val.ι)) (hj.symm ▸ inferInstanceAs (AlgebraicGeometry.Etale U.hom))
   let P := pullback j j
-  let Pz : X.Etale := Scheme.Etale.mk (pullback.fst j j ≫ U.hom)
+  let Pz : X.Etale := AlgebraicGeometry.Scheme.Etale.mk (pullback.fst j j ≫ U.hom)
   let q₁ : Pz ⟶ U := MorphismProperty.Over.homMk (pullback.fst j j) rfl
   let q₂ : Pz ⟶ U := MorphismProperty.Over.homMk (pullback.snd j j) (by
     change pullback.snd j j ≫ U.hom = pullback.fst j j ≫ U.hom
@@ -328,7 +330,7 @@ theorem finite_monodromySet [IsAffine U.left] (X₀ : X.affineOpens) (j : U.left
   have : IrreducibleSpace (etaleOfOpens Pz (O z)).left := hO z
   let t₂ : (etaleOfOpens Pz (O z)).left := (⟨tm.base t₀, hz₀⟩ : ↥(O z))
   let a₂ : (etaleOfOpens Pz (O z)).left ⟶ P := (O z).ι
-  have : Etale a₂ := inferInstanceAs (Etale (O z).ι)
+  have : AlgebraicGeometry.Etale a₂ := inferInstanceAs (AlgebraicGeometry.Etale (O z).ι)
   obtain ⟨S, _, s₁, s₂, hs⟩ := exists_irreducible_refinement hX (T₁ := T)
     (T₂ := etaleOfOpens Pz (O z)) (pullback.fst j j ≫ U.hom) tm
     a₂ (by rw [pullback.lift_fst_assoc]; exact MorphismProperty.Over.w b₁) rfl
@@ -431,8 +433,8 @@ include hX in
 /-- Every irreducible étale `X`-scheme and `U` have a common irreducible refinement. -/
 theorem exists_irreducible_over_both [Nonempty U.left] (V : X.Etale) [IrreducibleSpace V.left] :
     ∃ (Z : X.Etale) (_ : IrreducibleSpace Z.left) (_ : Z ⟶ V), Nonempty (Z ⟶ U) := by
-  have : IrreducibleSpace (Scheme.Etale.mk (𝟙 X)).left := ‹IrreducibleSpace X›
-  obtain ⟨v, w, hvw⟩ := exists_eq_of_irreducibleSpace (V := Scheme.Etale.mk (𝟙 X))
+  have : IrreducibleSpace (AlgebraicGeometry.Scheme.Etale.mk (𝟙 X)).left := ‹IrreducibleSpace X›
+  obtain ⟨v, w, hvw⟩ := exists_eq_of_irreducibleSpace (V := AlgebraicGeometry.Scheme.Etale.mk (𝟙 X))
     (MorphismProperty.Over.homMk V.hom) (MorphismProperty.Over.homMk U.hom)
   obtain ⟨Z, hZ, s₁, s₂, -⟩ := exists_irreducible_refinement hX (𝟙 X) V.hom U.hom
     (Category.comp_id _) (Category.comp_id _) hvw
@@ -465,7 +467,7 @@ theorem exists_irreducible_trivialization (W : X.Etale) (w : W.left) :
         (ModuleCat.{max (u + 1) r} Λ)).obj E ≅ (X.smallEtaleTopology.overPullback _ T).obj F) ∧
       w ∈ Set.range τ.left.base := by
   obtain ⟨I, V, f, hcov, htriv⟩ := hF W
-  have hsurj := (Scheme.ofArrows_mem_smallEtaleTopology_iff f).1 hcov
+  have hsurj := (AlgebraicGeometry.Scheme.ofArrows_mem_smallEtaleTopology_iff f).1 hcov
   obtain ⟨i, v, hv⟩ := Set.mem_iUnion.1 (hsurj ▸ Set.mem_univ w)
   obtain ⟨E, hE, ⟨eV⟩⟩ := htriv i
   obtain ⟨O, hvO, hO⟩ := exists_irreducible_opens hX (V i) v
@@ -497,7 +499,7 @@ private theorem isLocallyInjective_over_of_forall {V : X.Etale} {D : Type*} [Cat
 private theorem ofArrows_mem_smallEtaleTopology_of_forall {W : X.Etale} {ι : Type*}
     (T : ι → X.Etale) (τ : ∀ i, T i ⟶ W) (hw : ∀ w : W.left, ∃ i, w ∈ Set.range (τ i).left.base) :
     Sieve.ofArrows T τ ∈ X.smallEtaleTopology W := by
-  rw [Scheme.ofArrows_mem_smallEtaleTopology_iff]
+  rw [AlgebraicGeometry.Scheme.ofArrows_mem_smallEtaleTopology_iff]
   exact Set.eq_univ_of_forall fun w ↦ Set.mem_iUnion.2 (hw w)
 
 /-- A sieve is covering if every point of `W` lies in the image of an arrow `T ⟶ W` with `T`
@@ -846,7 +848,7 @@ theorem nonempty_iso_of_mem_torsorSections {W : X.Etale} {n : M ⟶ F.obj.obj (o
       (X.smallEtaleTopology.overPullback _ W).obj F :=
     ⟨sheafifyLift (X.smallEtaleTopology.over W) (constMapOfSection n)
       ((X.smallEtaleTopology.overPullback _ W).obj F).property⟩
-  have : IsIso α := Presheaf.isIso_of_toSheafify_comp_eq_of_isLocallyBijective _
+  have : IsIso α := CategoryTheory.Presheaf.isIso_of_toSheafify_comp_eq_of_isLocallyBijective _
     (constMapOfSection n) α (toSheafify_sheafifyLift _ _ _)
     (isLocallyInjective_constMapOfSection hX hF hbij)
     (isLocallySurjective_constMapOfSection hX hF hbij)
@@ -866,29 +868,29 @@ include hX hF in
 /-- `F` is trivialized, with finitely generated value, over a nonempty affine étale `X`-scheme
 lying over an affine open of `X`. -/
 theorem exists_affine_trivialization :
-    ∃ (U : X.Etale) (_ : IsAffine U.left) (_ : Nonempty U.left) (X₀ : X.affineOpens)
+    ∃ (U : X.Etale) (_ : AlgebraicGeometry.IsAffine U.left) (_ : Nonempty U.left) (X₀ : X.affineOpens)
       (j : U.left ⟶ X₀.val) (_ : j ≫ X₀.val.ι = U.hom) (M : ModuleCat.{max (u + 1) r} Λ),
       Module.Finite Λ M ∧ Nonempty ((constantSheaf (X.smallEtaleTopology.over U)
         (ModuleCat.{max (u + 1) r} Λ)).obj M ≅ (X.smallEtaleTopology.overPullback _ U).obj F) := by
   have : Nonempty X := inferInstance
   let x₀ : X := Classical.arbitrary X
   obtain ⟨T, _, τ, E, hE, ⟨eT⟩, t, ht⟩ :=
-    exists_irreducible_trivialization hX hF (Scheme.Etale.mk (𝟙 X)) x₀
+    exists_irreducible_trivialization hX hF (AlgebraicGeometry.Scheme.Etale.mk (𝟙 X)) x₀
   have hTt : T.hom.base t = x₀ := by
     rw [← ht, ← MorphismProperty.Over.w τ]
     rfl
-  obtain ⟨X₀, hX₀, hx₀, -⟩ := exists_isAffineOpen_mem_and_subset (X := X) (x := x₀) (U := ⊤)
+  obtain ⟨X₀, hX₀, hx₀, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := X) (x := x₀) (U := ⊤)
     (by simp)
-  obtain ⟨U', hU', htU', hU'le⟩ := exists_isAffineOpen_mem_and_subset (X := T.left) (x := t)
-    (U := T.hom ⁻¹ᵁ X₀) (by rw [Scheme.Hom.mem_preimage, hTt]; exact hx₀)
-  have : IsAffine U' := hU'
+  obtain ⟨U', hU', htU', hU'le⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := T.left) (x := t)
+    (U := T.hom ⁻¹ᵁ X₀) (by rw [AlgebraicGeometry.Scheme.Hom.mem_preimage, hTt]; exact hx₀)
+  have : AlgebraicGeometry.IsAffine U' := hU'
   let U := etaleOfOpens T U'
   have hrange : Set.range U.hom.base ⊆ Set.range X₀.ι.base := by
     rintro _ ⟨y, rfl⟩
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     exact hU'le y.property
-  refine ⟨U, hU', ⟨⟨t, htU'⟩⟩, ⟨X₀, hX₀⟩, IsOpenImmersion.lift X₀.ι U.hom hrange,
-    IsOpenImmersion.lift_fac _ _ _, E, hE,
+  refine ⟨U, hU', ⟨⟨t, htU'⟩⟩, ⟨X₀, hX₀⟩, AlgebraicGeometry.IsOpenImmersion.lift X₀.ι U.hom hrange,
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _, E, hE,
     ⟨Stacks.ConstantSheaf.Localization.overPullbackIsoOfMap X.smallEtaleTopology
       (ModuleCat.{max (u + 1) r} Λ) (etaleOfOpensι T U') F E eT⟩⟩
 
@@ -899,7 +901,7 @@ torsor is a finite locally constant sheaf of sets, hence represented by a finite
 a section of the torsor over `Y`, which trivializes `F` there. -/
 @[sga "4½ Th_finitude 2.2" "Clause (c)"]
 theorem exists_finiteEtale_trivialization :
-    ∃ (Y : X.Etale) (_ : IsFinite Y.hom) (_ : Nonempty Y.left)
+    ∃ (Y : X.Etale) (_ : AlgebraicGeometry.IsFinite Y.hom) (_ : Nonempty Y.left)
       (M : ModuleCat.{max (u + 1) r} Λ), Module.Finite Λ M ∧
       Nonempty ((constantSheaf (X.smallEtaleTopology.over Y)
         (ModuleCat.{max (u + 1) r} Λ)).obj M ≅ (X.smallEtaleTopology.overPullback _ Y).obj F) := by
@@ -916,7 +918,7 @@ theorem exists_finiteEtale_trivialization :
   obtain ⟨V, hVfin, ⟨φ⟩⟩ :=
     (Stacks.EtaleCohomology.isFiniteLocallyConstant_iff_finiteEtaleRepresentable B ⟨X, hXB⟩
       QB).1 this
-  let ψ := φ ≪≫ ((Sheaf.uliftYonedaIsoSheafifiedYoneda (SmallEtale.topology B X hXB)).app V).symm
+  let ψ := φ ≪≫ ((CategoryTheory.Sheaf.uliftYonedaIsoSheafifiedYoneda (SmallEtale.topology B X hXB)).app V).symm
   let ξ : QB.obj.obj (op V) := ψ.inv.hom.app (op V) (ULift.up (𝟙 V))
   let n := shrunkTorsorEquiv e hX hF hK (G.obj V) ξ
   obtain ⟨eY⟩ := nonempty_iso_of_mem_torsorSections e hX hF n.property
@@ -955,3 +957,4 @@ theorem trivializedByPointedGaloisCovers [IrreducibleSpace X] (hX : IsGeometrica
 end AlgebraicGeometry
 
 end
+end Stacks

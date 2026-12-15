@@ -32,7 +32,7 @@ For a smooth separated curve `U` over a finite field `k`, an algebraic closure `
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale Stacks.Frobenius
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.Frobenius
 
 universe u
 
@@ -47,21 +47,21 @@ theorem LAdicSheaf.curveTraceFormula_pow_of_curveTraceCore
       (hΛ : (Nat.card Λ : k) ≠ 0) (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar]
       [Algebra.IsAlgebraic k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p] [CharP kbar p]
       (hcard : Fintype.card k = p ^ q), CurveTraceCore Λ k hΛ kbar p q hcard)
-    (B : BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
     [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (topology B S.obj S.property)
+        (topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B U.obj U.property)
+    [∀ n : ℕ, HasWeakSheafify (topology B U.obj U.property)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [IsNoetherian U.obj] [Fact ℓ.Prime]
+    [AlgebraicGeometry.IsNoetherian U.obj] [Fact ℓ.Prime]
     (k : Type u) [Field k] [Fintype k] (f : U.obj ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [SmoothOfRelativeDimension 1 f]
-    (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
     [IsAlgClosure k kbar]
     (p n : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ n) (hℓp : ℓ ≠ p)
     (F : LAdicSheaf.{u, u + 1} B U ℓ) (N : ℕ) (hN : 0 < N) :
@@ -78,7 +78,7 @@ theorem LAdicSheaf.curveTraceFormula_pow_of_curveTraceCore
     rcases isEmpty_or_nonempty U.obj with hX | hX
     · rw [(topologicalKrullDim_eq_bot_iff_isEmpty _).2 hX]
       exact bot_le
-    · exact (topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 f).le
+    · exact (AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 f).le
   rw [LAdicSheaf.finsum_trace_pow_eq_of_traceFormula B U ℓ f j kbar p n hcard F ?_ N hN.ne']
   · exact LAdicSheaf.finsum_trace_pow_eq_sum_range_three B U ℓ f j kbar p n hcard F N
   · intro k' _ _ _ _ _ _ _ _ q' hcard'

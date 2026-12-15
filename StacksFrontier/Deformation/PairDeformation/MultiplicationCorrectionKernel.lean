@@ -50,6 +50,7 @@ component of `q` is a derivation `π` with `π ∘ μ = 0`. After correcting the
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation.PairDeformation
 
 open TrivSqZeroExt
@@ -280,3 +281,4 @@ theorem correctedKernelModule_smul (r : CorrectedRing (D.correction hsmul))
 end ArrowKernelData
 
 end Deformation.PairDeformation
+end Stacks

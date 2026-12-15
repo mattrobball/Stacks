@@ -142,12 +142,12 @@ theorem exists_chartPullbackSectionsHom {V' Z : Scheme.{u}} (p : Z ⟶ V') (M : 
     ∃ β : (ModuleCat.extendScalars φ).obj (ModuleCat.of Γ(V', U) Γ(M, U)) ⟶ N,
       Function.Bijective β ∧
         ∀ a : Γ(M, U), e (β ((1 : D) ⊗ₜ[Γ(V', U),φ] a)) =
-          Scheme.Modules.pullbackSection p M U (p ⁻¹ᵁ U) le_rfl a := by
+          AlgebraicGeometry.Scheme.Modules.pullbackSection p M U (p ⁻¹ᵁ U) le_rfl a := by
   obtain ⟨β, hβ, hval⟩ := Stacks.ModuleCat.exists_extendScalarsTargetHom k φ
     (p.appLE U (p ⁻¹ᵁ U) le_rfl).hom hk (ModuleCat.of Γ(V', U) Γ(M, U)) _
-    (affinePullbackSectionsBaseChangeIso p M hU hpU le_rfl) N e hadd hsmul
+    (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso p M hU hpU le_rfl) N e hadd hsmul
   exact ⟨β, hβ, fun a => (hval a).trans
-    (affinePullbackSectionsBaseChangeIso_one_tmul p M hU hpU le_rfl a)⟩
+    (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_one_tmul p M hU hpU le_rfl a)⟩
 
 /-- Composition of morphisms of modules, on sections. -/
 theorem modules_comp_app {Z : Scheme.{u}} {A B C : Z.Modules} (φ : A ⟶ B) (ψ : B ⟶ C)
@@ -157,7 +157,7 @@ theorem modules_comp_app {Z : Scheme.{u}} {A B C : Z.Modules} (φ : A ⟶ B) (ψ
 adjunction on sections. -/
 theorem pullbackSection_preimage {A B : Scheme.{u}} (p : A ⟶ B) (N : B.Modules) (V : B.Opens)
     (a : Γ(N, V)) :
-    Scheme.Modules.pullbackSection p N V (p ⁻¹ᵁ V) le_rfl a =
+    AlgebraicGeometry.Scheme.Modules.pullbackSection p N V (p ⁻¹ᵁ V) le_rfl a =
       ((Scheme.Modules.pullbackPushforwardAdjunction p).unit.app N).app V a := by
   rw [pullbackSection_eq]
   rw [show (homOfLE (le_rfl : p ⁻¹ᵁ V ≤ p ⁻¹ᵁ V)).op = 𝟙 _ from Subsingleton.elim _ _,
@@ -185,9 +185,9 @@ theorem exists_chartData (hi : IsThickening i) [IsAffineHom f]
       (base : RingFibreProduct.Situation (chartToBase i f W) (chartSurjection i f W) I)
       (s : MilnorPatching.RelativeModuleFibreProductSituation (D' := Γ(V', U)) base)
       (eB : Γ(pushout i f, W) ≃+* base.fibreProduct)
-      (kD : s.D ≃+* Γ(pullback (pushout.inr i f) g, targetRestriction i f g ⁻¹ᵁ U))
-      (kC' : s.C' ≃+* Γ(pullback (pushout.inl i f) g, ambientRestriction i f g ⁻¹ᵁ U))
-      (kC : s.C ≃+* Γ(pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U)),
+      (kD : s.D ≃+* Γ(Limits.pullback (pushout.inr i f) g, targetRestriction i f g ⁻¹ᵁ U))
+      (kC' : s.C' ≃+* Γ(Limits.pullback (pushout.inl i f) g, ambientRestriction i f g ⁻¹ᵁ U))
+      (kC : s.C ≃+* Γ(Limits.pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U)),
       s.toD'.comp eB.toRingHom = (g.appLE W U hUW).hom ∧
         (∀ d : Γ(V', U), kD (s.toD d) =
           (targetRestriction i f g).appLE U (targetRestriction i f g ⁻¹ᵁ U) le_rfl d) ∧
@@ -350,7 +350,7 @@ private theorem app_comp_eq_pullbackSection {A B : Scheme.{u}} (p : A ⟶ B) (M 
       ((Scheme.Modules.pullback p).obj M))
     (h : u ≫ π = (Scheme.Modules.pullbackPushforwardAdjunction p).unit.app M) (U : B.Opens)
     (a : Γ(M, U)) :
-    π.app U (u.app U a) = Scheme.Modules.pullbackSection p M U (p ⁻¹ᵁ U) le_rfl a :=
+    π.app U (u.app U a) = AlgebraicGeometry.Scheme.Modules.pullbackSection p M U (p ⁻¹ᵁ U) le_rfl a :=
   ((modules_comp_app u π U a).symm.trans (congrArg (fun k => k.app U a) h)).trans
     (pullbackSection_preimage p M U a).symm
 
@@ -379,7 +379,7 @@ theorem gluingUnitApp_app_fst_app (M : V'.Modules) (U : V'.Opens) (a : Γ(M, U))
     (pullback.fst ((glueTargetNat i f g).app ((baseChangeTripleFunctor i f g).obj M))
         ((glueAmbientNat i f g).app ((baseChangeTripleFunctor i f g).obj M))).app U
         ((gluingUnitApp i f g M).app U a) =
-      Scheme.Modules.pullbackSection (targetRestriction i f g) M U
+      AlgebraicGeometry.Scheme.Modules.pullbackSection (targetRestriction i f g) M U
         (targetRestriction i f g ⁻¹ᵁ U) le_rfl a :=
   app_comp_eq_pullbackSection _ M _ _ (gluingUnitApp_fst i f g M) U a
 
@@ -388,7 +388,7 @@ theorem gluingUnitApp_app_snd_app (M : V'.Modules) (U : V'.Opens) (a : Γ(M, U))
     (pullback.snd ((glueTargetNat i f g).app ((baseChangeTripleFunctor i f g).obj M))
         ((glueAmbientNat i f g).app ((baseChangeTripleFunctor i f g).obj M))).app U
         ((gluingUnitApp i f g M).app U a) =
-      Scheme.Modules.pullbackSection (ambientRestriction i f g) M U
+      AlgebraicGeometry.Scheme.Modules.pullbackSection (ambientRestriction i f g) M U
         (ambientRestriction i f g ⁻¹ᵁ U) le_rfl a :=
   app_comp_eq_pullbackSection _ M _ _ (gluingUnitApp_snd i f g M) U a
 
@@ -426,9 +426,9 @@ theorem exists_chartUnitComponents (hi : IsThickening i) [IsAffineHom f]
     {I : Ideal Γ(X', pushout.inl i f ⁻¹ᵁ W)}
     {base : RingFibreProduct.Situation (chartToBase i f W) (chartSurjection i f W) I}
     (s : MilnorPatching.RelativeModuleFibreProductSituation (D' := Γ(V', U)) base)
-    (kD : s.D ≃+* Γ(pullback (pushout.inr i f) g, targetRestriction i f g ⁻¹ᵁ U))
-    (kC' : s.C' ≃+* Γ(pullback (pushout.inl i f) g, ambientRestriction i f g ⁻¹ᵁ U))
-    (kC : s.C ≃+* Γ(pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U))
+    (kD : s.D ≃+* Γ(Limits.pullback (pushout.inr i f) g, targetRestriction i f g ⁻¹ᵁ U))
+    (kC' : s.C' ≃+* Γ(Limits.pullback (pushout.inl i f) g, ambientRestriction i f g ⁻¹ᵁ U))
+    (kC : s.C ≃+* Γ(Limits.pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U))
     (hkD1 : ∀ d : Γ(V', U), kD (s.toD d) =
       (targetRestriction i f g).appLE U (targetRestriction i f g ⁻¹ᵁ U) le_rfl d)
     (hkC'1 : ∀ d : Γ(V', U), kC' (s.toC' d) =
@@ -485,9 +485,9 @@ theorem bijective_gluingUnitApp_of_chartData (hi : IsThickening i) [IsAffineHom 
     {base : RingFibreProduct.Situation (chartToBase i f W) (chartSurjection i f W) I}
     (s : MilnorPatching.RelativeModuleFibreProductSituation (D' := Γ(V', U)) base)
     (eB : Γ(pushout i f, W) ≃+* base.fibreProduct)
-    (kD : s.D ≃+* Γ(pullback (pushout.inr i f) g, targetRestriction i f g ⁻¹ᵁ U))
-    (kC' : s.C' ≃+* Γ(pullback (pushout.inl i f) g, ambientRestriction i f g ⁻¹ᵁ U))
-    (kC : s.C ≃+* Γ(pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U))
+    (kD : s.D ≃+* Γ(Limits.pullback (pushout.inr i f) g, targetRestriction i f g ⁻¹ᵁ U))
+    (kC' : s.C' ≃+* Γ(Limits.pullback (pushout.inl i f) g, ambientRestriction i f g ⁻¹ᵁ U))
+    (kC : s.C ≃+* Γ(Limits.pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U))
     (hD' : s.toD'.comp eB.toRingHom = (g.appLE W U hUW).hom)
     (hkD1 : ∀ d : Γ(V', U), kD (s.toD d) =
       (targetRestriction i f g).appLE U (targetRestriction i f g ⁻¹ᵁ U) le_rfl d)
@@ -509,7 +509,7 @@ theorem bijective_gluingUnitApp_of_chartData (hi : IsThickening i) [IsAffineHom 
     (ModuleCat.of Γ(V', U) Γ(M, U)) Xc
     (hunit07 (ModuleCat.of Γ(V', U) Γ(M, U))
       (flat_chartSections_of_isFlatOver i f g hi M hM hW hU hUW s eB hD'))
-    E (Scheme.Modules.sectionsLinearMap (gluingUnitApp i f g M) U) β γ hβbij hγbij
+    E (AlgebraicGeometry.Scheme.Modules.sectionsLinearMap (gluingUnitApp i f g M) U) β γ hβbij hγbij
     hβval hγval
 
 /-! ### The charts cover `V'`, and the two detection criteria -/
@@ -570,15 +570,15 @@ theorem bijective_chartPullbackSectionsOut {V' Z : Scheme.{u}} (p : Z ⟶ V') (M
     (δ : (ModuleCat.extendScalars φ).obj (ModuleCat.of Γ(V', U) Γ(M, U)) ⟶ P)
     (hδ : Function.Bijective δ)
     (hval : ∀ a : Γ(M, U), e (δ ((1 : D) ⊗ₜ[Γ(V', U),φ] a)) =
-      c.app (p ⁻¹ᵁ U) (Scheme.Modules.pullbackSection p M U (p ⁻¹ᵁ U) le_rfl a)) :
+      c.app (p ⁻¹ᵁ U) (AlgebraicGeometry.Scheme.Modules.pullbackSection p M U (p ⁻¹ᵁ U) le_rfl a)) :
     Function.Bijective (c.app (p ⁻¹ᵁ U)) :=
   Stacks.ModuleCat.bijective_of_extendScalarsTargetOut k φ (p.appLE U (p ⁻¹ᵁ U) le_rfl).hom hk
     (ModuleCat.of Γ(V', U) Γ(M, U)) _
-    (affinePullbackSectionsBaseChangeIso p M hU hpU le_rfl)
+    (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso p M hU hpU le_rfl)
     (ModuleCat.of Γ(Z, p ⁻¹ᵁ U) Γ(Nt, p ⁻¹ᵁ U))
-    (ModuleCat.ofHom (Scheme.Modules.sectionsLinearMap c (p ⁻¹ᵁ U))) P e hadd hsmul
+    (ModuleCat.ofHom (AlgebraicGeometry.Scheme.Modules.sectionsLinearMap c (p ⁻¹ᵁ U))) P e hadd hsmul
     δ hδ (fun a => (hval a).trans (congrArg (fun z => c.app (p ⁻¹ᵁ U) z)
-      (affinePullbackSectionsBaseChangeIso_one_tmul p M hU hpU le_rfl a).symm))
+      (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_one_tmul p M hU hpU le_rfl a).symm))
 
 /-- **The transpose of a morphism into a pushforward, on the sections of a pulled-back
 section.**  The transpose composed with the unit is the morphism itself, and the unit on sections
@@ -586,7 +586,7 @@ over the full preimage is `AlgebraicGeometry.Scheme.Modules.pullbackSection`. -/
 theorem transpose_app_pullbackSection {A B : Scheme.{u}} (p : A ⟶ B) (M : B.Modules)
     (N : A.Modules) (h : M ⟶ (Scheme.Modules.pushforward p).obj N) (U : B.Opens) (z : Γ(M, U)) :
     (((Scheme.Modules.pullbackPushforwardAdjunction p).homEquiv M N).symm h).app (p ⁻¹ᵁ U)
-        (Scheme.Modules.pullbackSection p M U (p ⁻¹ᵁ U) le_rfl z) = h.app U z := by
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection p M U (p ⁻¹ᵁ U) le_rfl z) = h.app U z := by
   have key := ((Scheme.Modules.pullbackPushforwardAdjunction p).homEquiv M N).apply_symm_apply h
   rw [CategoryTheory.Adjunction.homEquiv_unit] at key
   refine Eq.trans ?_ (congrArg
@@ -686,9 +686,9 @@ theorem bijective_counit_app_of_chartData (hi : IsThickening i) [IsAffineHom f]
     {I : Ideal Γ(X', pushout.inl i f ⁻¹ᵁ W)}
     {base : RingFibreProduct.Situation (chartToBase i f W) (chartSurjection i f W) I}
     (s : MilnorPatching.RelativeModuleFibreProductSituation (D' := Γ(V', U)) base)
-    (kD : s.D ≃+* Γ(pullback (pushout.inr i f) g, targetRestriction i f g ⁻¹ᵁ U))
-    (kC' : s.C' ≃+* Γ(pullback (pushout.inl i f) g, ambientRestriction i f g ⁻¹ᵁ U))
-    (kC : s.C ≃+* Γ(pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U))
+    (kD : s.D ≃+* Γ(Limits.pullback (pushout.inr i f) g, targetRestriction i f g ⁻¹ᵁ U))
+    (kC' : s.C' ≃+* Γ(Limits.pullback (pushout.inl i f) g, ambientRestriction i f g ⁻¹ᵁ U))
+    (kC : s.C ≃+* Γ(Limits.pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U))
     (hkD1 : ∀ d : Γ(V', U), kD (s.toD d) =
       (targetRestriction i f g).appLE U (targetRestriction i f g ⁻¹ᵁ U) le_rfl d)
     (hkC'1 : ∀ d : Γ(V', U), kC' (s.toC' d) =

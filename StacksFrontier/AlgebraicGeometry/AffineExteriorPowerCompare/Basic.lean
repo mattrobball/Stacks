@@ -53,7 +53,7 @@ def tildeExteriorPowerIso (n : ℕ) :
       A.exteriorPower n :=
   AlgebraicGeometry.tildeExteriorPowerIso R M n ≪≫
     SheafOfModules.TensorExteriorSymmetricAlgebras.exteriorAlgebraIso
-      (specTildeAlgebras R M) A (n : ℤ)
+      (AlgebraicGeometry.specTildeAlgebras R M) A (n : ℤ)
 
 /-- The forward map of `tildeExteriorPowerIso` is the forward map of
 `AlgebraicGeometry.tildeExteriorPowerIso` followed by that of the canonical comparison
@@ -62,7 +62,7 @@ theorem tildeExteriorPowerIso_hom (n : ℕ) :
     (tildeExteriorPowerIso M A n).hom =
       (AlgebraicGeometry.tildeExteriorPowerIso R M n).hom ≫
         (SheafOfModules.TensorExteriorSymmetricAlgebras.exteriorAlgebraIso
-          (specTildeAlgebras R M) A (n : ℤ)).hom :=
+          (AlgebraicGeometry.specTildeAlgebras R M) A (n : ℤ)).hom :=
   rfl
 
 /-- The transpose under the affine adjunction of a morphism `h : Ñ ⟶ F` sends `y : N` to the
@@ -70,7 +70,7 @@ value of `h` on the global section of `Ñ` determined by `y`. -/
 theorem tildeHomEquiv_apply (N : ModuleCat.{u} R) (F : (Spec R).Modules) (h : tilde N ⟶ F)
     (y : N) :
     (((tilde.adjunction (R := R)).homEquiv N F) h).hom y =
-      h.val.app (specGlobalOpen R) ((tilde.toOpen N ⊤).hom y) :=
+      h.val.app (AlgebraicGeometry.specGlobalOpen R) ((tilde.toOpen N ⊤).hom y) :=
   rfl
 
 /-- **The affine exterior-power comparison on global sections.** For a quasi-coherent module

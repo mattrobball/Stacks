@@ -29,15 +29,17 @@ points where `Coker(α)_T` is.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace DevissageStage
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} [LocallyOfFiniteType f] {F : X.Modules}
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} [AlgebraicGeometry.LocallyOfFiniteType f] {F : X.Modules}
   [F.IsQuasicoherent] [F.IsFiniteType] {s : S}
 
 attribute [local instance] OneStepDevissage.quasi_coherent_G OneStepDevissage.finite_type_G
@@ -50,25 +52,25 @@ scheme `T` over `S` lying over `W`, `(π_* 𝒢)_T` is flat over `T` in dimensio
 theorem exists_basicOpen_of_lt (stage : DevissageStage f F s) (n : ℕ)
     (hf : FinitePresentation f) [F.IsFinitePresentation] {V : S.Opens} (hs : s ∈ V)
     (h : IsFlatOverInDimensionsGEOn stage.oneStep.g
-      ((Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G) (n + 1) V)
+      ((AlgebraicGeometry.Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G) (n + 1) V)
     (hlt : (n : WithBot ℕ∞) < topologicalKrullDim (stage.oneStep.g.fiber s)) :
     ∃ W : S.Opens, s ∈ W ∧
       (∀ T : Over S, (∀ t, T.hom t ∈ W) →
         (BaseChangeFlatInDimensionsGE stage.oneStep.g
-          ((Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G) n T ↔
+          ((AlgebraicGeometry.Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G) n T ↔
           BaseChangeFlatInDimensionsGE stage.oneStep.g stage.coker n T)) ∧
       IsFlatOverInDimensionsGEOn stage.oneStep.g stage.coker (n + 1) (V ⊓ W : S.Opens) := by
-  have : IsAffine stage.oneStep.Y := stage.oneStep.affine_Y
-  have : IsAffine S := stage.oneStep.affine_S
+  have : AlgebraicGeometry.IsAffine stage.oneStep.Y := stage.oneStep.affine_Y
+  have : AlgebraicGeometry.IsAffine S := stage.oneStep.affine_S
   obtain ⟨a, hsa, hα⟩ := stage.exists_universallyInjective_away hf
     (stage.isFlatOverAt_genericPoint_of_lt n hf hs h hlt)
   have hpt : ∀ (T : Over S), (∀ t, T.hom t ∈ S.basicOpen a) →
-      ∀ x : ↑(pullback stage.oneStep.g T.hom),
+      ∀ x : ↑(Limits.pullback stage.oneStep.g T.hom),
         IsFlatOverAt (pullback.snd stage.oneStep.g T.hom).toLRSHom.toShHom
-            ((Scheme.Modules.pullback (pullback.fst stage.oneStep.g T.hom)).obj
-              ((Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G)) x ↔
+            ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst stage.oneStep.g T.hom)).obj
+              ((AlgebraicGeometry.Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G)) x ↔
           IsFlatOverAt (pullback.snd stage.oneStep.g T.hom).toLRSHom.toShHom
-            ((Scheme.Modules.pullback (pullback.fst stage.oneStep.g T.hom)).obj stage.coker) x :=
+            ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst stage.oneStep.g T.hom)).obj stage.coker) x :=
     fun T hT x ↦ isFlatOverAt_pullback_iff_cokernel_of_away stage.oneStep.g T.hom
       (E := Scheme.Modules.free stage.oneStep.Y (ULift.{u} (Fin stage.rank))) stage.alpha a hα
       hT x (isFlatOverAt_pullback_free stage.oneStep.g T.hom _ x)
@@ -76,7 +78,7 @@ theorem exists_basicOpen_of_lt (stage : DevissageStage f F s) (n : ℕ)
     ⟨fun hh x hx hnf ↦ hh x hx fun hfl ↦ hnf ((hpt T hT x).mp hfl),
       fun hh x hx hnf ↦ hh x hx fun hfl ↦ hnf ((hpt T hT x).mpr hfl)⟩, fun y hy hnf ↦ ?_⟩
   obtain ⟨x, rfl⟩ : y ∈ Set.range (pullback.fst stage.oneStep.g (S.basicOpen a).ι) := by
-    rw [Scheme.Pullback.range_fst, Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Pullback.range_fst, AlgebraicGeometry.Scheme.Opens.range_ι]
     exact hy.2
   refine h _ hy.1 fun hflM ↦ hnf ?_
   have : stage.coker.IsQuasicoherent :=
@@ -88,3 +90,4 @@ theorem exists_basicOpen_of_lt (stage : DevissageStage f F s) (n : ℕ)
 end DevissageStage
 
 end AlgebraicGeometry
+end Stacks

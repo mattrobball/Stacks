@@ -46,10 +46,11 @@ tensors through the uniqueness of the action map,
 * [Stacks Project, Tag 08MQ](https://stacks.math.columbia.edu/tag/08MQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.SheafOfModules.FlatSquareZero (ringMap multiplicationMap reductionTensorMap
   multiplicationMap_tmul reductionTensorMap_tmul)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
@@ -108,7 +109,7 @@ consumer comparing *which* extension a given flat lift gives needs;
 existential reading of it. -/
 theorem extensionActionMap_shortExactYonedaExtension_canonicalSecondFactor
     (hcsf : IsIso (canonicalSecondFactor i hi F F' q hq hqex)) :
-    (extensionActionMap hi (Abelian.shortExactYonedaExtension
+    (extensionActionMap hi (CategoryTheory.Abelian.shortExactYonedaExtension
         (shortExact_canonicalSecondFactor_comp_ι i hi F F' q hq hqex hcsf))).val =
       𝟙 (((Stacks.SheafOfModules.Tensor.sheafTensor ((pushforwardCommRingFunctor i.toToposHom).obj
           X.O)).flip.obj F).obj hi.I) := by
@@ -134,7 +135,7 @@ of that factor, and the action map is the identity because the second factor is 
 carrying `α ⊗ q(x)` to `α·x`. -/
 theorem exists_fixedAction_of_isIso_canonicalSecondFactor
     (hcsf : IsIso (canonicalSecondFactor i hi F F' q hq hqex)) :
-    ∃ E : Abelian.YonedaExtension
+    ∃ E : CategoryTheory.Abelian.YonedaExtension
         ((SheafOfModules.restrictScalars
           ((sheafCompose X'.J (forget₂ CommRingCat.{w} RingCat.{w})).map i.fSharp)).obj F)
         ((SheafOfModules.restrictScalars
@@ -150,3 +151,4 @@ theorem exists_fixedAction_of_isIso_canonicalSecondFactor
 end Deformation.ToposThickening
 
 end
+end Stacks

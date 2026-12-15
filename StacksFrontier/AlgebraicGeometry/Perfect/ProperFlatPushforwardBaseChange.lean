@@ -53,9 +53,10 @@ with `𝒢^•` equal to `𝒪_X` in degree `0` and clause (2) taken with `E = �
 * [Stacks Project, Tag 01BW](https://stacks.math.columbia.edu/tag/01BW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.Cohomology.DerivedPullbackTensor (pullbackComplex)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
@@ -64,6 +65,7 @@ open Stacks.Cohomology.PerfectPushforward (isFlatOver_structureModule isProperOv
 universe u
 
 namespace AlgebraicGeometry.ProperFlatBaseChange
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -77,11 +79,11 @@ attribute [local implicit_reducible] structureSheafRing
 `𝒢^•` of [Stacks, Tag 0A1H] in the two cases [Stacks, Tag 0B91] needs, and it is written at
 `AlgebraicGeometry.Scheme.Modules`, which is the spelling the base-change map of
 [Stacks, Tag 08HY] is carried at. -/
-public abbrev singleDegreeComplex {X : Scheme.{u}} (M : X.Modules) :
+public abbrev singleDegreeComplex {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) :
     CochainComplex X.Modules ℤ :=
   (HomologicalComplex.single X.Modules (ComplexShape.up ℤ) 0).obj M
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **Every term of `M` in degree zero is of finite presentation** when `M` is: in degree zero
 the term is `M` itself and in every other degree it is a zero object, which is of finite
@@ -130,7 +132,7 @@ finite presentation is [Stacks, Tag 03DL] and whose flatness over `S` is flatnes
 ([Stacks, Tag 02N3]); clause (2) at the module `𝒢` the clause names, both of whose properties
 are hypotheses of that clause. -/
 public theorem flatProperSupportFinitelyPresented_singleDegreeComplex
-    [LocallyOfFinitePresentation f] [IsProper f] (M : X.Modules)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.IsProper f] (M : X.Modules)
     (hfp : M.IsFinitePresentation) (hflat : IsFlatOver f.toLRSHom.toShHom M) :
     FlatProperSupportFinitelyPresented f (singleDegreeComplex M) where
   bounded := ⟨0, 0, inferInstance, inferInstance⟩
@@ -144,7 +146,7 @@ public theorem flatProperSupportFinitelyPresented_singleDegreeComplex
 the category of `𝒪_X`-modules. This is [Stacks, Tag 03DL], proved as
 `Stacks.SheafOfModules.Site.unit_isFinitePresentation` for `SheafOfModules.unit`; the structure
 module `StrictlyPerfect.structureModule` of a ringed space is that object. -/
-public theorem isFinitePresentation_structureModule (X : Scheme.{u}) :
+public theorem isFinitePresentation_structureModule (X : AlgebraicGeometry.Scheme.{u}) :
     (StrictlyPerfect.structureModule X.toRingedSpace : X.Modules).IsFinitePresentation :=
   inferInstanceAs (SheafOfModules.unit X.ringCatSheaf).IsFinitePresentation
 
@@ -152,7 +154,7 @@ public theorem isFinitePresentation_structureModule (X : Scheme.{u}) :
 flat morphism of finite presentation: this is the complex clause (1) of [Stacks, Tag 0B91]
 specialises [Stacks, Tag 0A1H] to. -/
 public theorem flatProperSupportFinitelyPresented_structure
-    [LocallyOfFinitePresentation f] [IsProper f] [Flat f] :
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f] :
     FlatProperSupportFinitelyPresented f
       (singleDegreeComplex (StrictlyPerfect.structureModule X.toRingedSpace : X.Modules)) :=
   flatProperSupportFinitelyPresented_singleDegreeComplex f _
@@ -161,3 +163,4 @@ public theorem flatProperSupportFinitelyPresented_structure
 end AlgebraicGeometry.ProperFlatBaseChange
 
 end
+end Stacks

@@ -63,6 +63,7 @@ needs `R` Noetherian, `B` separable, or `f` squarefree.
 * [Stacks Project, Tag 0BZE](https://stacks.math.columbia.edu/tag/0BZE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Module
@@ -175,3 +176,4 @@ theorem isSelfDualAlgebra_adjoinRoot (f : Polynomial R) (hf : f.Monic) :
 end Dualizing
 
 end
+end Stacks

@@ -83,19 +83,21 @@ privately; promoting them is a refactor of that file rather than part of this re
 * [Stacks Project, Tag 0AMC](https://stacks.math.columbia.edu/tag/0AMC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The completion inside the universe lift of the ambient presheaf -/
 
@@ -270,7 +272,7 @@ end Space
 
 namespace FormalSpace
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] Space.pointTopology
 
@@ -344,7 +346,7 @@ theorem isRepresentableThickeningULift_toCompletionSheaf :
     Space.IsRepresentableThickeningULift.{u + 1} B S hS
       (reducedClosedSubsetToCompletionSheaf B S hS hX T hT).hom := by
   have _ : (MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   have hsheaf := isSheaf_comp_uliftFunctor B S hS hX
@@ -367,7 +369,7 @@ theorem isRepresentableThickeningULift_toCompletionSheaf :
       (Type (u + 1))).obj uliftFunctor.{u + 1})
   rw [hgs, ← reducedClosedSubsetToCompletionSheaf_comp_completionSheafToAmbient] at hsq
   exact ⟨b, Functor.whiskerRight fst uliftFunctor.{u + 1}, snd,
-    isPullback_of_comp_mono (Space.completionSheafToAmbient B S hS X hsheaf T) hsq,
+    CategoryTheory.isPullback_of_comp_mono (Space.completionSheafToAmbient B S hS X hsheaf T) hsq,
     Space.isThickening_of_isPullback_of_range_subset B S hS hX T hT
       (Space.range_pointsMap_subset_of_whiskerRight_eq B S hS T hsheaf g hgs) sq⟩
 
@@ -392,3 +394,4 @@ end FormalSpace
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -55,17 +55,20 @@ retyped at `Γ(L, U)`: the retyping is erased by `simp`, which then loses the
 * [Stacks Project, Tag 01WY](https://stacks.math.columbia.edu/tag/01WY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {X : Scheme.{u}} (L : X.Modules)
+variable {X : AlgebraicGeometry.Scheme.{u}} (L : X.Modules)
 
 /-- The component of a global section over an open is the restriction of its component over the
 whole space. -/
@@ -108,7 +111,7 @@ theorem injective_unitHomEquiv_symm_app_of_isRegularSection (s : L.sections)
 
 end Scheme.Modules
 
-variable (X : Scheme.{u}) (L : X.Modules)
+variable (X : AlgebraicGeometry.Scheme.{u}) (L : X.Modules)
   [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
 
 include L in
@@ -180,7 +183,7 @@ theorem eq_of_smul_restrict_eq_of_isEffectiveCartierDivisor (s : Γ(L, ⊤))
   have ha : IsRegular ((X.presheaf.germ U.val x hxU).hom a) :=
     isRegular_germ_of_isEffectiveCartierDivisor X L s hI U e x hxU
   have hres := congrArg (fun z : Γ(L, T) => L.presheaf.map (homOfLE hUT).op z) hrt
-  simp only [Scheme.Modules.map_smul, Scheme.Modules.map_map_le_top L s hUT] at hres
+  simp only [AlgebraicGeometry.Scheme.Modules.map_smul, Scheme.Modules.map_map_le_top L s hUT] at hres
   have hcoord (q : Γ(X, U.val)) :
       e (q • L.presheaf.map (homOfLE (le_top : U.val ≤ ⊤)).op s) = q * a := by
     rw [map_smul, hadef, smul_eq_mul]
@@ -243,3 +246,4 @@ theorem isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection (s : L.section
 end AlgebraicGeometry
 
 end
+end Stacks

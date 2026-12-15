@@ -26,9 +26,10 @@ commutes with shifts, and perfect complexes are closed under shifts and under ex
 * [Stacks Project, Tag 066R](https://stacks.math.columbia.edu/tag/066R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Pretriangulated HomologicalComplex ComplexShape
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Pretriangulated _root_.HomologicalComplex ComplexShape
 
 universe w v u
 
@@ -44,7 +45,7 @@ theorem IsPerfect.shift {R : Type u} [Ring R] [HasDerivedCategory.{w} (ModuleCat
     (DerivedCategory.Q.commShiftIso n).symm.app P⟩
 
 attribute [local instance] HasDerivedCategory.standard
-  Functor.commShiftRightDerivedFunctorPlus Functor.isTriangulated_rightDerivedFunctorPlus
+  CategoryTheory.Functor.commShiftRightDerivedFunctorPlus CategoryTheory.Functor.isTriangulated_rightDerivedFunctorPlus
 
 variable {A : Type*} [Category* A] [Abelian A] [EnoughInjectives A] {R : Type u} [Ring R]
   (F : A ⥤ ModuleCat.{v} R) [F.Additive] (good : A → Prop)
@@ -69,10 +70,10 @@ include hgood in
 lemma isPerfect_rightDerivedFunctorPlus_of_single (C : CochainComplex A ℤ)
     (hC : CochainComplex.plus A C) (a : ℤ) (hz : ∀ i, i ≠ a → IsZero (C.X i)) (ha : good (C.X a)) :
     IsPerfect (DerivedCategory.Plus.ι.obj
-      (F.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Qh.obj (Functor.plusObj C hC)))) :=
+      (F.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Qh.obj (CategoryTheory.Functor.plusObj C hC)))) :=
   isPerfect_of_iso (DerivedCategory.Plus.ι.mapIso (F.rightDerivedFunctorPlus.mapIso
-      (DerivedCategory.Plus.Qh.mapIso (Functor.isoSingleFunctorObjPlus C hC a hz) ≪≫
-        ((Functor.singleFunctorPlusIsoCompQh a).app (C.X a)).symm)))
+      (DerivedCategory.Plus.Qh.mapIso (CategoryTheory.Functor.isoSingleFunctorObjPlus C hC a hz) ≪≫
+        ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh a).app (C.X a)).symm)))
     (isPerfect_rightDerivedFunctorPlus_singleFunctor F good hgood (C.X a) ha a)
 
 include hiso hgood in
@@ -82,7 +83,7 @@ lemma isPerfect_rightDerivedFunctorPlus_of_bounded_aux (m : ℕ) :
     ∀ (C : CochainComplex A ℤ) (a : ℤ) (hC : CochainComplex.plus A C),
       (∀ i, i < a ∨ a + m < i → IsZero (C.X i)) → (∀ i, a ≤ i → i ≤ a + m → good (C.X i)) →
       IsPerfect (DerivedCategory.Plus.ι.obj
-        (F.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Qh.obj (Functor.plusObj C hC)))) := by
+        (F.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Qh.obj (CategoryTheory.Functor.plusObj C hC)))) := by
   induction m with
   | zero =>
     intro C a hC hz hg
@@ -91,23 +92,23 @@ lemma isPerfect_rightDerivedFunctorPlus_of_bounded_aux (m : ℕ) :
   | succ m ih =>
     intro C a hC hz hg
     let T := (DerivedCategory.Plus.ι.mapTriangle.obj (F.rightDerivedFunctorPlus.mapTriangle.obj
-      (DerivedCategory.Plus.Qh.mapTriangle.obj (Functor.stupidTruncTrianglehPlus C a hC))))
+      (DerivedCategory.Plus.Qh.mapTriangle.obj (CategoryTheory.Functor.stupidTruncTrianglehPlus C a hC))))
     have hT : T ∈ distTriang _ := DerivedCategory.Plus.ι.map_distinguished _
       (F.rightDerivedFunctorPlus.map_distinguished _
         (DerivedCategory.Plus.Qh.map_distinguished _
-          (Functor.stupidTruncTrianglehPlus_distinguished C a hC)))
+          (CategoryTheory.Functor.stupidTruncTrianglehPlus_distinguished C a hC)))
     have h₁ : IsPerfect T.obj₁ := ih _ (a + 1) _ (fun i hi => by
         rcases hi with hi | hi
-        · exact C.isZero_X_stupidTrunc_embeddingUpIntGE (a + 1) i hi
-        · exact Functor.isZero_stupidTrunc_X_of_isZero C _ i (hz i (by omega)))
+        · exact (HomologicalComplex.isZero_X_stupidTrunc_embeddingUpIntGE C (a + 1) i hi)
+        · exact CategoryTheory.Functor.isZero_stupidTrunc_X_of_isZero C _ i (hz i (by omega)))
       (fun i hi hi' => hiso (C.stupidTruncXIso (embeddingUpIntGE (a + 1))
         (i := (i - (a + 1)).toNat) (by rw [ComplexShape.embeddingUpIntGE_f]; omega)).symm
         (hg i (by omega) (by omega)))
     have h₃ : IsPerfect T.obj₃ := isPerfect_rightDerivedFunctorPlus_of_single F good hgood _ _ a
       (fun i hi => by
         rcases lt_or_gt_of_ne hi with hi | hi
-        · exact Functor.isZero_stupidTrunc_X_of_isZero C _ i (hz i (by omega))
-        · exact Functor.isZero_stupidTruncLE_X_of_lt C a i hi)
+        · exact CategoryTheory.Functor.isZero_stupidTrunc_X_of_isZero C _ i (hz i (by omega))
+        · exact CategoryTheory.Functor.isZero_stupidTruncLE_X_of_lt C a i hi)
       (hiso (C.stupidTruncXIso (embeddingUpIntLE a) (i := 0)
         (by rw [ComplexShape.embeddingUpIntLE_f]; omega)).symm (hg a le_rfl (by omega)))
     exact (isPerfect_of_distinguished T hT).2.1 h₁ h₃
@@ -117,7 +118,7 @@ include hiso hgood in
 theorem isPerfect_rightDerivedFunctorPlus_of_bounded (C : CochainComplex A ℤ) (a b : ℤ)
     [C.IsStrictlyGE a] [C.IsStrictlyLE b] (hg : ∀ i, good (C.X i)) :
     IsPerfect (DerivedCategory.Plus.ι.obj (F.rightDerivedFunctorPlus.obj
-      (DerivedCategory.Plus.Qh.obj (Functor.plusObj C ⟨a, inferInstance⟩)))) :=
+      (DerivedCategory.Plus.Qh.obj (CategoryTheory.Functor.plusObj C ⟨a, inferInstance⟩)))) :=
   isPerfect_rightDerivedFunctorPlus_of_bounded_aux F good hiso hgood (b - a).toNat C a _
     (fun i hi => hi.elim (fun hi => C.isZero_of_isStrictlyGE a i hi) (fun hi =>
       C.isZero_of_isStrictlyLE b i (by omega)))
@@ -126,3 +127,4 @@ theorem isPerfect_rightDerivedFunctorPlus_of_bounded (C : CochainComplex A ℤ) 
 end StacksDraft.Perfect
 
 end
+end Stacks

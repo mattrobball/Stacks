@@ -90,9 +90,10 @@ indexing an equation by `(j + n) • 1` and the other a fraction by `n` — need
 * [Stacks Project, Tag 0801](https://stacks.math.columbia.edu/tag/0801)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace HomogeneousLocalization
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.HomogeneousLocalization
 open Stacks.AlgebraicGeometry.ProjPolyChart
 open Stacks.ClosedSubschemeProjQuotient
 open Stacks.RingTheory.HomogeneousQuotient
@@ -100,8 +101,9 @@ open Stacks.RingTheory.HomogeneousQuotient
 universe u w
 
 namespace AlgebraicGeometry.ProjectiveSpectrum.Proj
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.ProjectiveSpectrum _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
-open AlgebraicGeometry
+open AlgebraicGeometry _root_.AlgebraicGeometry
 
 /-! ### `Proj` of a graded domain -/
 
@@ -115,7 +117,7 @@ prime, so it is a generic point and `Proj 𝒜` is irreducible; and every stalk 
 localization of a domain, so `Proj 𝒜` is reduced. -/
 @[ega "II 2.3.17" "special case"]
 theorem isIntegral_proj_of_isDomain [IsDomain A]
-    [Nonempty (AlgebraicGeometry.Proj 𝒜)] : IsIntegral (AlgebraicGeometry.Proj 𝒜) := by
+    [Nonempty (AlgebraicGeometry.Proj 𝒜)] : AlgebraicGeometry.IsIntegral (AlgebraicGeometry.Proj 𝒜) := by
   let p : ProjectiveSpectrum 𝒜 := ⟨⊥, by simpa using (inferInstance : (⊥ : Ideal A).IsPrime), by
     obtain ⟨x⟩ := ‹Nonempty (AlgebraicGeometry.Proj 𝒜)›
     exact fun h => x.not_irrelevant_le (h.trans bot_le)⟩
@@ -136,14 +138,14 @@ theorem isIntegral_proj_of_isDomain [IsDomain A]
           (Localization.AtPrime x.asHomogeneousIdeal.toIdeal))
         (HomogeneousLocalization.val_injective _)
     exact isReduced_of_injective (Proj.stalkIso' 𝒜 x) (Proj.stalkIso' 𝒜 x).injective
-  have : IsReduced (AlgebraicGeometry.Proj 𝒜) := isReduced_of_isReduced_stalk _
+  have : AlgebraicGeometry.IsReduced (AlgebraicGeometry.Proj 𝒜) := isReduced_of_isReduced_stalk _
   exact isIntegral_of_irreducibleSpace_of_isReduced _
 
 /-- **An element vanishing at every point of a reduced `Proj 𝒜` is killed by a power of any
 degree-one element.** The fraction `a / f ^ d` lies in every prime of the chart `D₊(f)`, hence is
 nilpotent there, hence is zero because the chart ring is reduced. -/
 private theorem exists_pow_mul_eq_zero_of_mem_all_proj
-    [IsReduced (AlgebraicGeometry.Proj 𝒜)] {f a : A} (hf : f ∈ 𝒜 1) {d : ℕ} (ha : a ∈ 𝒜 d)
+    [AlgebraicGeometry.IsReduced (AlgebraicGeometry.Proj 𝒜)] {f a : A} (hf : f ∈ 𝒜 1) {d : ℕ} (ha : a ∈ 𝒜 d)
     (h : ∀ x : ProjectiveSpectrum 𝒜, a ∈ x.asHomogeneousIdeal) :
     ∃ n : ℕ, f ^ n * a = 0 := by
   let z : HomogeneousLocalization.NumDenSameDeg 𝒜 (.powers f) :=
@@ -311,7 +313,7 @@ include i in
 /-- **An integral closed subscheme of `𝐏²_k` is a variety over `k`.** Separatedness and
 quasi-compactness of the structure morphism are inherited from `𝐏²_k ⟶ Spec k`, and finite type
 from its smoothness; integrality is the hypothesis. -/
-theorem projectivePlane_isVariety_of_isIntegral [IsIntegral Z] :
+theorem projectivePlane_isVariety_of_isIntegral [AlgebraicGeometry.IsIntegral Z] :
     IsVariety k (i ≫ projToSpecCoeff k 2) := by
   have h : IsSeparated (Proj.toSpecZero (polyGrading k 2)) := inferInstance
   have hsep : IsSeparated (projToSpecCoeff k 2) := by rw [projToSpecCoeff]; infer_instance
@@ -343,7 +345,7 @@ the homogeneous ideal of all of an integral `Proj` is prime, and its preimage un
 map is `(F)` — the containment `⊆` using that a homogeneous element vanishing identically is
 divisible by `F` after multiplication by a power of each of two coprime coordinates. -/
 @[ega "II 2.9.4" "Necessity clause only"]
-theorem projectivePlane_isPrime_span_singleton_of_isCurve [IsIntegral Z]
+theorem projectivePlane_isPrime_span_singleton_of_isCurve [AlgebraicGeometry.IsIntegral Z]
     {F : MvPolynomial (Fin 3) k}
     (hF : idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin 3) k) i =
       Ideal.span {F}) :
@@ -356,7 +358,7 @@ theorem projectivePlane_isPrime_span_singleton_of_isCurve [IsIntegral Z]
   have hψ : RingHom.ker (quotientMk 𝒮 ℐ) = Ideal.span {F} := by
     rw [ker_quotientMk]
     exact hF
-  have : IsIntegral (AlgebraicGeometry.Proj ℬ) := IsIntegral.of_isIso c.hom
+  have : AlgebraicGeometry.IsIntegral (AlgebraicGeometry.Proj ℬ) := IsIntegral.of_isIso c.hom
   have : IrreducibleSpace (ProjectiveSpectrum ℬ) :=
     inferInstanceAs (IrreducibleSpace (AlgebraicGeometry.Proj ℬ))
   set J := HomogeneousIdeal.comap (quotientMk 𝒮 ℐ)
@@ -416,7 +418,7 @@ theorem projectivePlane_isCurve_iff_irreducible (hdim : topologicalKrullDim Z = 
     exact ⟨C.isIrreducible'.nonempty.choose⟩
   rw [isCurve_iff, and_iff_left hdim]
   refine ⟨fun h => ?_, fun h => ?_⟩
-  · have : IsIntegral Z := h.toIsIntegral
+  · have : AlgebraicGeometry.IsIntegral Z := h.toIsIntegral
     exact UniqueFactorizationMonoid.irreducible_iff_prime.mpr
       ((Ideal.span_singleton_prime hF0).mp
         (projectivePlane_isPrime_span_singleton_of_isCurve k i hF))
@@ -430,9 +432,9 @@ theorem projectivePlane_isCurve_iff_irreducible (hdim : topologicalKrullDim Z = 
       Ideal.Quotient.isDomain _
     have : Nonempty (AlgebraicGeometry.Proj (quotientGrading 𝒮
         (homogeneousIdealOfClosedSubscheme 𝒮 i))) := Nonempty.map c.hom.base hne
-    have : IsIntegral (AlgebraicGeometry.Proj (quotientGrading 𝒮
+    have : AlgebraicGeometry.IsIntegral (AlgebraicGeometry.Proj (quotientGrading 𝒮
         (homogeneousIdealOfClosedSubscheme 𝒮 i))) := isIntegral_proj_of_isDomain _
-    have : IsIntegral Z := IsIntegral.of_isIso c.inv
+    have : AlgebraicGeometry.IsIntegral Z := IsIntegral.of_isIso c.inv
     exact projectivePlane_isVariety_of_isIntegral k i
 
 /-- **Tag 0BYC under the hypotheses of Tag 0BYB.** A nonempty closed subscheme `Z ⊆ 𝐏²_k` all of
@@ -457,3 +459,4 @@ theorem projectivePlane_isCurve_iff_irreducible_of_equidimensional [Nonempty Z]
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 end
+end Stacks

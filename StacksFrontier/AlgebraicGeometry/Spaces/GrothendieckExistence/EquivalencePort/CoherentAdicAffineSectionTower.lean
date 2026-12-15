@@ -29,9 +29,11 @@ module in degree `0` and `E_k(V)` in degree `k + 1`.
   affine chart, `E_(k+1)(V) ⟶ E_k(V)` is surjective with kernel `𝓘(V)^(k+1) E_(k+1)(V)`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 /-!
@@ -53,14 +55,15 @@ module in degree `0` and `E_k(V)` in degree `k + 1`
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.Space.C1573
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+open _root_.Stacks.AlgebraicGeometry.Space.C1573
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
@@ -97,9 +100,9 @@ variable {B S hS F hF 𝓘 E} in
 /-- Over an affine chart `V`, the transition map `E_(k+1)(V) ⟶ E_k(V)` of a coherent adic system is
 surjective with kernel `𝓘(V)^(k+1) E_(k+1)(V)`. -/
 theorem C1573.surjective_and_ker_transition_of_isCoherentAdicSystem
-    (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite)
+    (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules))
     (hE : IsCoherentAdicSystem B S hS F hF 𝓘 E) {V : (smallEtaleRingedSite B S hS F hF).C}
-    (hV : IsAffine (chartScheme V)) (k : ℕ) :
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (k : ℕ) :
     Function.Surjective ((E.map (homOfLE (Nat.le_add_right k 1)).op).val.app (op V)) ∧
       LinearMap.ker ((E.map (homOfLE (Nat.le_add_right k 1)).op).val.app (op V)).hom =
         chartSectionIdeal B S hS F hF 𝓘 V ^ (k + 1) •
@@ -114,7 +117,7 @@ theorem C1573.surjective_and_ker_transition_of_isCoherentAdicSystem
     rw [← he]
     rfl
   have hbij : Function.Bijective (e.hom.val.app (op V)) :=
-    ConcreteCategory.bijective_of_isIso ((SheafOfModules.evaluation _ (op V)).map e.hom)
+    ConcreteCategory.bijective_of_isIso ((_root_.SheafOfModules.evaluation _ (op V)).map e.hom)
   constructor
   · rw [hsplit]
     exact hbij.2.comp (surjective_val_app_idealPowerQuotient_π B S hS F hF 𝓘 hIcart _ hEcart
@@ -127,9 +130,9 @@ variable {B S hS F hF 𝓘 E} in
 /-- Over an affine chart `V`, the shifted tower of sections `M` of a coherent adic system as an
 inverse system for the ideal `𝓘(V)`: each `M (k + 1) ⟶ M k` is surjective with kernel
 `𝓘(V)^k M (k + 1)`. -/
-def C1573.adicSectionInverseSystem (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite)
+def C1573.adicSectionInverseSystem (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules))
     (hE : IsCoherentAdicSystem B S hS F hF 𝓘 E) {V : (smallEtaleRingedSite B S hS F hF).C}
-    (hV : IsAffine (chartScheme V)) :
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     Stacks.AdicCompletion.InverseLimit.InverseSystem (chartSectionIdeal B S hS F hF 𝓘 V) where
   M := adicSectionTower B S hS F hF E V
   π := adicSectionTransition B S hS F hF E V
@@ -145,3 +148,4 @@ def C1573.adicSectionInverseSystem (hI : 𝓘.toSheafOfModules.IsQuasicoherentOn
 end AlgebraicGeometry.Space
 
 end
+end Stacks

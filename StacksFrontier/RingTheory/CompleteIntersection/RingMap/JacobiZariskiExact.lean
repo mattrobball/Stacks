@@ -45,11 +45,12 @@ inherited from the injectivity in degree `1`, `H₁` being a submodule of the de
 * [Stacks Project, Tag 00S2](https://stacks.math.columbia.edu/tag/00S2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w u₁ u₂ u₃
 
-open Algebra Function
+open _root_.Algebra Function
 
 namespace NaiveCotangent
 
@@ -105,3 +106,4 @@ theorem jacobiZariski_exact_of_isLocalCompleteIntersection {S : Type w} {m : ℕ
 end NaiveCotangent
 
 end
+end Stacks

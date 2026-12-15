@@ -77,17 +77,19 @@ the presentation and the four statements below discard.
 * [Stacks Project, Tag 0GXJ](https://stacks.math.columbia.edu/tag/0GXJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The fibre product of two McQuillan affine formal algebraic spaces over a countably
 indexed one is presented by the completed tensor product of the three presenting rings.** This
@@ -126,7 +128,7 @@ theorem exists_isPresentingRing_completedTensorProduct {U V W : FppfSheaf B S hS
         t = hA.2.some.isoFormalSpectrum.hom ≫ formalSpectrumMap hCwa cToA ≫ eV.inv ∧
       Continuous (algebraMap C A) ∧ Continuous (algebraMap C A') ∧
         IsPresentingRing B S hS
-          (TopologicalRing.CompletedTensorProduct (R := C) (M := A) (N := A')) (pullback t s) := by
+          (TopologicalRing.CompletedTensorProduct (R := C) (M := A) (N := A')) (Limits.pullback t s) := by
   classical
   obtain ⟨C, iC1, iC2, iC3, iC4, hC, hCcount⟩ :=
     exists_countable_isPresentingRing_of_isCountablyIndexed B S hS V hVaff hVc
@@ -170,7 +172,7 @@ theorem exists_isPresentingRing_completedTensorProduct_of_affine {U V W : FppfSh
       (_ : IsLinearTopology C C) (_ : Algebra C A) (_ : Algebra C A'),
       Continuous (algebraMap C A) ∧ Continuous (algebraMap C A') ∧
         IsPresentingRing B S hS
-          (TopologicalRing.CompletedTensorProduct (R := C) (M := A) (N := A')) (pullback t s) := by
+          (TopologicalRing.CompletedTensorProduct (R := C) (M := A) (N := A')) (Limits.pullback t s) := by
   obtain ⟨V', t', s', hV'aff, hV'c, ⟨eP⟩⟩ :=
     exists_isCountablyIndexed_base_pullback B S hS t s hUc hVaff hWc
   obtain ⟨C, i1, i2, i3, i4, alg, alg', -, -, -, -, -, -, -, hcont, hcont', hT⟩ :=
@@ -190,7 +192,7 @@ theorem isCountablyIndexed_pullback_affine {U V W : FppfSheaf B S hS} (t : U ⟶
     (hVaff : IsAffineFormalAlgebraicSpace B S hS V)
     (hWaff : IsAffineFormalAlgebraicSpace B S hS W)
     (hU : IsCountablyIndexed B S hS U) (hW : IsCountablyIndexed B S hS W) :
-    IsCountablyIndexed B S hS (pullback t s) := by
+    IsCountablyIndexed B S hS (Limits.pullback t s) := by
   obtain ⟨A, i1, i2, i3, i4, hA, hAc⟩ :=
     exists_countable_isPresentingRing_of_isCountablyIndexed B S hS U hUaff hU
   obtain ⟨A', j1, j2, j3, j4, hA', hA'c⟩ :=
@@ -210,8 +212,8 @@ private theorem hasSomeSurjectivePresentation_pullback_of_isPresentingRing
     (hVaff : IsAffineFormalAlgebraicSpace B S hS V)
     (hWaff : IsAffineFormalAlgebraicSpace B S hS W)
     {T : Type u} [CommRing T] [TopologicalSpace T] [IsTopologicalRing T] [IsLinearTopology T T]
-    (hT : IsPresentingRing B S hS T (pullback t s)) :
-    HasSomeSurjectivePresentation B S hS (pullback t s) :=
+    (hT : IsPresentingRing B S hS T (Limits.pullback t s)) :
+    HasSomeSurjectivePresentation B S hS (Limits.pullback t s) :=
   (hasSomeSurjectivePresentation_iff_exists_isPresentingRing B S hS
     (isAffineFormalAlgebraicSpace_pullback_of_isAffineFormalAlgebraicSpace B S hS t s hVaff
       hUaff hWaff).1).2 ⟨_, inferInstance, inferInstance, inferInstance, inferInstance, hT⟩
@@ -224,7 +226,7 @@ theorem isClassical_pullback_affine {U V W : FppfSheaf B S hS} (t : U ⟶ V) (s 
     (hVaff : IsAffineFormalAlgebraicSpace B S hS V)
     (hUc : IsCountablyIndexed B S hS U) (hWc : IsCountablyIndexed B S hS W)
     (hU : IsClassical B S hS U) (hW : IsClassical B S hS W) :
-    IsClassical B S hS (pullback t s) := by
+    IsClassical B S hS (Limits.pullback t s) := by
   obtain ⟨hUm, A, i1, i2, i3, i4, hA, hAadm⟩ := id hU
   obtain ⟨hWm, A', j1, j2, j3, j4, hA', hA'adm⟩ := id hW
   obtain ⟨C, k1, k2, k3, k4, alg, alg', -, -, hT⟩ :=
@@ -241,7 +243,7 @@ completed tensor product is weakly adic by **Stacks 0GXJ**. -/
 theorem isWeaklyAdic_pullback_affine {U V W : FppfSheaf B S hS} (t : U ⟶ V) (s : W ⟶ V)
     (hVaff : IsAffineFormalAlgebraicSpace B S hS V)
     (hU : IsWeaklyAdic B S hS U) (hW : IsWeaklyAdic B S hS W) :
-    IsWeaklyAdic B S hS (pullback t s) := by
+    IsWeaklyAdic B S hS (Limits.pullback t s) := by
   obtain ⟨hUm, A, i1, i2, i3, i4, hA, hAwa⟩ := id hU
   obtain ⟨hWm, A', j1, j2, j3, j4, hA', hA'wa⟩ := id hW
   obtain ⟨C, k1, k2, k3, k4, alg, alg', -, -, hT⟩ :=
@@ -261,7 +263,7 @@ product is adic with a finitely generated ideal of definition by clause (4) of
 theorem isAdicStar_pullback_affine {U V W : FppfSheaf B S hS} (t : U ⟶ V) (s : W ⟶ V)
     (hVaff : IsAffineFormalAlgebraicSpace B S hS V)
     (hU : IsAdicStar B S hS U) (hW : IsAdicStar B S hS W) :
-    IsAdicStar B S hS (pullback t s) := by
+    IsAdicStar B S hS (Limits.pullback t s) := by
   obtain ⟨hUm, A, i1, i2, i3, i4, hA, hAadic, hAfg⟩ := id hU
   obtain ⟨hWm, A', j1, j2, j3, j4, hA', hA'adic, hA'fg⟩ := id hW
   obtain ⟨C, k1, k2, k3, k4, alg, alg', hcont, hcont', hT⟩ :=
@@ -282,3 +284,4 @@ theorem isAdicStar_pullback_affine {U V W : FppfSheaf B S hS} (t : U ⟶ V) (s :
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

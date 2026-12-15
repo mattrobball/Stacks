@@ -24,7 +24,7 @@ on `V`, the factorization `g` of `h` through `D₊(c)`, and the unit `w = ψ(c)`
 
 open CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry Stacks.RingedSpace
-open AlgebraicGeometry.Proj (degreeOpen)
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open Stacks.AlgebraicGeometry.MorphismsIntoProj
 open Stacks.AlgebraicGeometry.MorphismToProjUniversal
 open Stacks.AlgebraicGeometry.ProjChartFromRatios
@@ -32,7 +32,7 @@ open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
 open Stacks.NonvanishingOpen (nonvanishingOpen)
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.RelativeProj.Situation.QuadrupleChart Stacks.RelativeProj.Situation
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.TensorPowerTrivialize (resTop)

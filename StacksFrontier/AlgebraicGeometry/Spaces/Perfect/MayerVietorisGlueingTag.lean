@@ -60,6 +60,7 @@ triangles are compared through `CategoryTheory.Pretriangulated.Triangle.isoMk`.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_etaleModuleLowerShriek
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -67,16 +68,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {W : AlgebraicSpaces B S hS} {Ve : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {Uo : Subfunctor W.obj} {fV : Ve ⟶ W.obj}
   (hsq : IsElementaryDistinguishedSquare B S hS W.property Uo fV)
@@ -113,12 +115,12 @@ theorem mem_distTriang_mayerVietorisGlueMap (adjU : shriekU ⊣ edsRestrictOpen 
     (F : DerivedCategory (Modules.{u, u} B S hS W.obj W.property)) :
     ∃ δ, Triangle.mk
         (biprod.lift
-          (mayerVietorisGlueMap adjP.mapDerivedCategory adjU.mapDerivedCategory
+          (CategoryTheory.mayerVietorisGlueMap (CategoryTheory.Adjunction.mapDerivedCategory adjP) (CategoryTheory.Adjunction.mapDerivedCategory adjU)
             (edsDerivedRestrictCompOpen B S hS hsq) F)
-          (-(mayerVietorisGlueMap adjP.mapDerivedCategory adjV.mapDerivedCategory
+          (-(CategoryTheory.mayerVietorisGlueMap (CategoryTheory.Adjunction.mapDerivedCategory adjP) (CategoryTheory.Adjunction.mapDerivedCategory adjV)
             (edsDerivedRestrictCompEtale B S hS hsq) F)))
-        (biprod.desc (adjU.mapDerivedCategory.counit.app F)
-          (adjV.mapDerivedCategory.counit.app F)) δ ∈
+        (biprod.desc ((CategoryTheory.Adjunction.mapDerivedCategory adjU).counit.app F)
+          ((CategoryTheory.Adjunction.mapDerivedCategory adjV).counit.app F)) δ ∈
       distTriang (DerivedCategory (Modules.{u, u} B S hS W.obj W.property)) := by
   obtain ⟨δ, hδ⟩ := mem_distTriang_mayerVietoris B S hS hsq adjU adjV
     (edsShriekOpenComparison B S hS hsq adjU adjP)
@@ -130,18 +132,18 @@ theorem mem_distTriang_mayerVietorisGlueMap (adjU : shriekU ⊣ edsRestrictOpen 
   rw [edsDerivedRestrictCompOpen_eq] at hU
   rw [edsDerivedRestrictCompEtale_eq] at hV
   simp only [NatTrans.comp_app] at hU hV
-  refine ⟨δ ≫ ((Functor.mapDerivedCategoryComp (edsRestrictInter B S hS hsq)
+  refine ⟨δ ≫ ((CategoryTheory.Functor.mapDerivedCategoryComp (edsRestrictInter B S hS hsq)
       shriekP).hom.app F)⟦(1 : ℤ)⟧', isomorphic_distinguished _ hδ _ (Triangle.isoMk _ _
-    ((Functor.mapDerivedCategoryComp (edsRestrictInter B S hS hsq) shriekP).app F).symm
+    ((CategoryTheory.Functor.mapDerivedCategoryComp (edsRestrictInter B S hS hsq) shriekP).app F).symm
     (biprod.mapIso
-      ((Functor.mapDerivedCategoryComp (edsRestrictOpen B S hS hsq) shriekU).app F).symm
-      ((Functor.mapDerivedCategoryComp (edsRestrictEtale B S hS hsq) shriekV).app F).symm)
+      ((CategoryTheory.Functor.mapDerivedCategoryComp (edsRestrictOpen B S hS hsq) shriekU).app F).symm
+      ((CategoryTheory.Functor.mapDerivedCategoryComp (edsRestrictEtale B S hS hsq) shriekV).app F).symm)
     (Iso.refl F) ?_ ?_ ?_)⟩
   · refine biprod.hom_ext _ _ ?_ ?_
     · simp [← hU]
     · simp [← hV]
-  · exact biprod.hom_ext' _ _ (by simp [Adjunction.derivedCounit_app])
-      (by simp [Adjunction.derivedCounit_app])
+  · exact biprod.hom_ext' _ _ (by simp [CategoryTheory.Adjunction.derivedCounit_app])
+      (by simp [CategoryTheory.Adjunction.derivedCounit_app])
   · simp
 
 /-- **Stacks 08HB, the induced morphism.**  Let `(U ⊆ X, j_V : V ⟶ X)` be an elementary
@@ -194,8 +196,8 @@ theorem exists_hom_of_glueData_of_isElementaryDistinguishedSquare
   have hff : (edsRestrictFst B S hS hsq).mapDerivedCategory.map f.hom ≫
       (edsRestrictFst B S hS hsq).mapDerivedCategory.map f.inv = 𝟙 _ := by
     rw [← Functor.map_comp, f.hom_inv_id, CategoryTheory.Functor.map_id]
-  refine exists_hom_of_restrictionPair adjP.mapDerivedCategory adjU.mapDerivedCategory
-    adjV.mapDerivedCategory (edsDerivedRestrictCompOpen B S hS hsq)
+  refine CategoryTheory.exists_hom_of_restrictionPair (CategoryTheory.Adjunction.mapDerivedCategory adjP) (CategoryTheory.Adjunction.mapDerivedCategory adjU)
+    (CategoryTheory.Adjunction.mapDerivedCategory adjV) (edsDerivedRestrictCompOpen B S hS hsq)
     (edsDerivedRestrictCompEtale B S hS hsq) δ hT _ _ ?_
   rw [Functor.map_comp, Functor.map_comp]
   simp only [Category.assoc]
@@ -278,3 +280,4 @@ end Canonical
 end AlgebraicGeometry.Space
 
 end
+end Stacks

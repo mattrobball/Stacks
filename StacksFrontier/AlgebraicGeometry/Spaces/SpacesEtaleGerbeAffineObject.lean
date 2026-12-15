@@ -57,15 +57,17 @@ on the spaces-étale site
 * [Stacks Project, Tag 03G1](https://stacks.math.columbia.edu/tag/03G1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u u₂
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-- The slice of the small étale site at a chart has finite limits; local, as in
 `StacksFrontier.AlgebraicGeometry.Spaces.SpacesEtaleAffineCechCriterion`, whose Čech hypothesis is
@@ -105,9 +107,9 @@ affine.** -/
 theorem isAffineSpace_pullback {A A' C : SpacesEtale B S hS X} (f : A ⟶ C) (g : A' ⟶ C)
     (hA : IsAffineSpace B S hS A.obj.left.obj) (hA' : IsAffineSpace B S hS A'.obj.left.obj)
     (hC : IsAffineSpace B S hS C.obj.left.obj) :
-    IsAffineSpace B S hS (pullback f g).obj.left.obj := by
+    IsAffineSpace B S hS (Limits.pullback f g).obj.left.obj := by
   obtain ⟨T, hT, ⟨e⟩⟩ := hC
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
   have sq : IsPullback ((toSpaces B S hS X).map (pullback.fst f g))
       ((toSpaces B S hS X).map (pullback.snd f g)) ((toSpaces B S hS X).map f)
       ((toSpaces B S hS X).map g) :=
@@ -119,9 +121,9 @@ theorem isAffineSpace_pullback {A A' C : SpacesEtale B S hS X} (f : A ⟶ C) (g 
 cohomology of the restriction of `F` along the comparison functor of Stacks 03G1 vanishes on
 every finite covering family of an affine étale chart by affine étale charts. -/
 def CechVanishing (F : Sheaf (topology B S hS X) AddCommGrpCat.{u + 1}) : Prop :=
-  ∀ {W : SmallEtale B S hS X.obj}, IsAffine (chartScheme W) →
+  ∀ {W : SmallEtale B S hS X.obj}, AlgebraicGeometry.IsAffine (chartScheme W) →
     ∀ E : PreZeroHypercover.{u + 1} W, Finite E.I₀ →
-      (∀ i, IsAffine (chartScheme (E.X i))) →
+      (∀ i, AlgebraicGeometry.IsAffine (chartScheme (E.X i))) →
       E.sieve₀ ∈ SmallEtale.topology B S hS X.obj W →
       ∀ p : ℕ, 0 < p →
         IsZero (Stacks.CechSite.cechCohomology E ((comparisonFunctor B S hS X).op ⋙ F.obj) p)
@@ -164,7 +166,7 @@ and so does every abelian sheaf isomorphic to its underlying sheaf: this is
 theorem cechVanishing_of_iso_toSheaf
     (N : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleRingedSite B S hS X).O))
-    (hN : N.IsQuasicoherentOnSite) (F : Sheaf (topology B S hS X) AddCommGrpCat.{u + 1})
+    (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) (F : Sheaf (topology B S hS X) AddCommGrpCat.{u + 1})
     (e : F ≅ (SheafOfModules.toSheaf _).obj N) : CechVanishing F :=
   CechVanishing.of_iso e.symm fun hW E hfin haff hcov p hp =>
     SmallEtale.isZero_cechCohomology_comparisonCoefficients B S hS X N hN hW E hfin haff hcov p hp
@@ -177,7 +179,7 @@ theorem cechVanishing_of_iso_toSheaf
 vanishing for `M` is
 `AlgebraicGeometry.Space.SmallEtale.isZero_cechCohomology_moduleCoefficients`. -/
 theorem cechVanishing_of_restriction_iso_toSheaf
-    (M : SheafOfModules.{u + 1} (structureRingSheaf B S hS X)) (hM : M.IsQuasicoherentOnSite)
+    (M : SheafOfModules.{u + 1} (structureRingSheaf B S hS X)) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
     (F : Sheaf (topology B S hS X) AddCommGrpCat.{u + 1})
     (e : (spacesEtaleAbelianRestriction B S hS X).obj F ≅ (SheafOfModules.toSheaf _).obj M) :
     CechVanishing F := by
@@ -200,15 +202,15 @@ itself, the positive-degree cohomology of `𝒢` vanishes
 (`subsingleton_sheafH_over_of_isAffineSpace`); so conditions (1) and (2) of Stacks 0CK0 hold
 at `X`. -/
 theorem nonempty_fiber_final_of_cechVanishing {𝒟 : Type u₂} [Category.{u + 1} 𝒟]
-    (p : 𝒟 ⥤ SpacesEtale B S hS X) (hp : p.IsFiberedInGroupoids)
-    (hst : p.IsStack (topology B S hS X)) (hne : p.LocallyNonempty (topology B S hS X))
-    (hlc : p.LocallyConnected (topology B S hS X))
+    (p : 𝒟 ⥤ SpacesEtale B S hS X) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    (hst : (CategoryTheory.Functor.IsStack p (topology B S hS X))) (hne : (CategoryTheory.Functor.LocallyNonempty p (topology B S hS X)))
+    (hlc : (CategoryTheory.Functor.LocallyConnected p (topology B S hS X)))
     (𝒢 : Sheaf (topology B S hS X) CommGrpCat.{u + 1})
     (h𝒢 : haveI : p.IsFibered := hp.isFibered
       haveI : ∀ U : SpacesEtale B S hS X, IsGroupoid (p.Fiber U) := hp.fiber_isGroupoid
       ∃ (θ : ∀ (U : SpacesEtale B S hS X) (y : p.Fiber U),
           (Over.forget U).op ⋙ 𝒢.obj ⋙ forget CommGrpCat.{u + 1} ≅
-            p.morPresheaf y y ⋙ uliftFunctor.{u + 1, u + 1}),
+            (CategoryTheory.Functor.morPresheaf p y y) ⋙ uliftFunctor.{u + 1, u + 1}),
         (∀ (U : SpacesEtale B S hS X) (y : p.Fiber U) (g : Over U)
             (a b : 𝒢.obj.obj (op g.left)),
             ((θ U y).hom.app (op g) (a * b)).down =
@@ -216,15 +218,15 @@ theorem nonempty_fiber_final_of_cechVanishing {𝒟 : Type u₂} [Category.{u + 
           (∀ (U : SpacesEtale B S hS X) (y z : p.Fiber U) (φ : y ⟶ z) (g : Over U)
               (a : 𝒢.obj.obj (op g.left)),
             ((θ U z).hom.app (op g) a).down =
-              Functor.pullbackFiberHom (CategoryTheory.inv φ) g.hom ≫
-                ((θ U y).hom.app (op g) a).down ≫ Functor.pullbackFiberHom φ g.hom) ∧
+              CategoryTheory.Functor.pullbackFiberHom (CategoryTheory.inv φ) g.hom ≫
+                ((θ U y).hom.app (op g) a).down ≫ CategoryTheory.Functor.pullbackFiberHom φ g.hom) ∧
           ∀ (U : SpacesEtale B S hS X) (y : p.Fiber U) (g : Over U)
             (a : 𝒢.obj.obj (op g.left)),
             ((θ U y).hom.app (op g) a).down =
-              (Functor.pullbackFiberIdIso (p.pullbackFiber y g.hom)).inv ≫
-                ((θ g.left (p.pullbackFiber y g.hom)).hom.app
+              (CategoryTheory.Functor.pullbackFiberIdIso ((CategoryTheory.Functor.pullbackFiber p y g.hom))).inv ≫
+                ((θ g.left ((CategoryTheory.Functor.pullbackFiber p y g.hom))).hom.app
                   (op (Over.mk (𝟙 g.left))) a).down ≫
-                  (Functor.pullbackFiberIdIso (p.pullbackFiber y g.hom)).hom)
+                  (CategoryTheory.Functor.pullbackFiberIdIso ((CategoryTheory.Functor.pullbackFiber p y g.hom))).hom)
     (hCech : CechVanishing
       ((sheafCompose (topology B S hS X) commGroupAddCommGroupEquivalence.{u + 1}.functor).obj 𝒢))
     (hX : IsAffineSpace B S hS X.obj) :
@@ -255,3 +257,4 @@ theorem nonempty_fiber_final_of_cechVanishing {𝒟 : Type u₂} [Category.{u + 
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

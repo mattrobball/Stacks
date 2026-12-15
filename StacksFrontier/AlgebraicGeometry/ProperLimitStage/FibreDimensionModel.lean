@@ -75,11 +75,13 @@ the morphism-property machinery. It is instead taken through the fibrewise form 
 * [Stacks Project, Tag 081F](https://stacks.math.columbia.edu/tag/081F)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -91,22 +93,22 @@ fibre of `B.hom` over `s` have the same topological Krull dimension.
 
 The isomorphism is a homeomorphism on the sources and commutes with the two structure morphisms
 over the identity of `S`, so `AlgebraicGeometry.topologicalKrullDim_fiber_eq_of_square` applies. -/
-lemma topologicalKrullDim_fiber_eq_of_overIso {S : Scheme.{u}} {A B : Over S} (e : A ≅ B)
+lemma topologicalKrullDim_fiber_eq_of_overIso {S : AlgebraicGeometry.Scheme.{u}} {A B : Over S} (e : A ≅ B)
     (s : S) :
     topologicalKrullDim (A.hom.fiber s) = topologicalKrullDim (B.hom.fiber s) := by
   have _ : IsIso e.hom.left := (Over.forget S).map_isIso e.hom
-  have hcomm : ∀ x : A.left, B.hom ((Scheme.homeoOfIso (asIso e.hom.left)) x) = (𝟙 S) (A.hom x) :=
+  have hcomm : ∀ x : A.left, B.hom ((AlgebraicGeometry.Scheme.homeoOfIso (asIso e.hom.left)) x) = (𝟙 S) (A.hom x) :=
     fun x => congrArg (fun m : A.left ⟶ S => m.base x) e.hom.w
   have hinj : Function.Injective (𝟙 S : S ⟶ S).base := fun _ _ h => h
   exact topologicalKrullDim_fiber_eq_of_square B.hom A.hom
-    (Scheme.homeoOfIso (asIso e.hom.left)) (𝟙 S) hinj hcomm s
+    (AlgebraicGeometry.Scheme.homeoOfIso (asIso e.hom.left)) (𝟙 S) hinj hcomm s
 
 /-- The projection `pullback.fst b (𝟙 S)` is bijective on points, being an isomorphism. -/
-private theorem bijective_base_pullback_fst_overMk_id {S T : Scheme.{u}} (b : T ⟶ S) :
+private theorem bijective_base_pullback_fst_overMk_id {S T : AlgebraicGeometry.Scheme.{u}} (b : T ⟶ S) :
     Function.Bijective (pullback.fst b (Over.mk (𝟙 S)).hom).base := by
   have : IsIso (pullback.fst b (Over.mk (𝟙 S)).hom) :=
     inferInstanceAs (IsIso (pullback.fst b (𝟙 S)))
-  exact (Scheme.homeoOfIso (asIso (pullback.fst b (Over.mk (𝟙 S)).hom))).bijective
+  exact (AlgebraicGeometry.Scheme.homeoOfIso (asIso (pullback.fst b (Over.mk (𝟙 S)).hom))).bijective
 
 /-- **The fibre of the base change of an object over a base, in the two spellings.** For
 `b : T ⟶ S` and `Z : CategoryTheory.Over S`, the fibre of
@@ -118,22 +120,22 @@ private theorem bijective_base_pullback_fst_overMk_id {S T : Scheme.{u}} (b : T 
 The square whose horizontal maps are `CategoryTheory.Limits.pullbackSymmetry` and that projection
 commutes by `AlgebraicGeometry.baseChangeMap_fst`, the first is a homeomorphism and the second an
 isomorphism, so `AlgebraicGeometry.topologicalKrullDim_fiber_eq_of_square` applies. -/
-lemma topologicalKrullDim_fiber_baseChangeMap_terminal_eq {S T : Scheme.{u}} (b : T ⟶ S)
-    (Z : Over S) (y : (pullback b (Over.mk (𝟙 S)).hom : Scheme.{u})) :
+lemma topologicalKrullDim_fiber_baseChangeMap_terminal_eq {S T : AlgebraicGeometry.Scheme.{u}} (b : T ⟶ S)
+    (Z : Over S) (y : (Limits.pullback b (Over.mk (𝟙 S)).hom : AlgebraicGeometry.Scheme.{u})) :
     topologicalKrullDim ((baseChangeMap b Z (Over.mk (𝟙 S))
         (Over.homMk Z.hom : Z ⟶ Over.mk (𝟙 S))).fiber y) =
       topologicalKrullDim ((pullback.snd Z.hom b).fiber
         ((pullback.fst b (Over.mk (𝟙 S)).hom).base y)) := by
-  have hcomm : ∀ x : (pullback b Z.hom : Scheme.{u}),
-      (pullback.snd Z.hom b) ((Scheme.homeoOfIso (pullbackSymmetry b Z.hom)) x) =
+  have hcomm : ∀ x : (Limits.pullback b Z.hom : AlgebraicGeometry.Scheme.{u}),
+      (pullback.snd Z.hom b) ((AlgebraicGeometry.Scheme.homeoOfIso (pullbackSymmetry b Z.hom)) x) =
         (pullback.fst b (Over.mk (𝟙 S)).hom)
           ((baseChangeMap b Z (Over.mk (𝟙 S)) (Over.homMk Z.hom)) x) :=
-    fun x => congrArg (fun m : (pullback b Z.hom : Scheme.{u}) ⟶ T => m.base x)
+    fun x => congrArg (fun m : (Limits.pullback b Z.hom : AlgebraicGeometry.Scheme.{u}) ⟶ T => m.base x)
       ((pullbackSymmetry_hom_comp_snd b Z.hom).trans
         (baseChangeMap_fst b Z (Over.mk (𝟙 S)) (Over.homMk Z.hom)).symm)
   exact topologicalKrullDim_fiber_eq_of_square (pullback.snd Z.hom b)
     (baseChangeMap b Z (Over.mk (𝟙 S)) (Over.homMk Z.hom))
-    (Scheme.homeoOfIso (pullbackSymmetry b Z.hom)) (pullback.fst b (Over.mk (𝟙 S)).hom)
+    (AlgebraicGeometry.Scheme.homeoOfIso (pullbackSymmetry b Z.hom)) (pullback.fst b (Over.mk (𝟙 S)).hom)
     (bijective_base_pullback_fst_overMk_id b).1 hcomm y
 
 /-- **A bound on the dimensions of the fibres of a base change, in the two spellings.** Every
@@ -144,9 +146,9 @@ at most `d` exactly when every fibre of the structure morphism `pullback.snd Z.h
 This is `AlgebraicGeometry.topologicalKrullDim_fiber_baseChangeMap_terminal_eq` read in both
 directions, the projection `pullback.fst b (𝟙 S)` being an isomorphism and so a bijection on
 points. -/
-lemma forall_topologicalKrullDim_fiber_baseChangeMap_terminal_le_iff {S T : Scheme.{u}}
+lemma forall_topologicalKrullDim_fiber_baseChangeMap_terminal_le_iff {S T : AlgebraicGeometry.Scheme.{u}}
     (b : T ⟶ S) (Z : Over S) (d : ℕ) :
-    (∀ y : (pullback b (Over.mk (𝟙 S)).hom : Scheme.{u}),
+    (∀ y : (Limits.pullback b (Over.mk (𝟙 S)).hom : AlgebraicGeometry.Scheme.{u}),
         topologicalKrullDim ((baseChangeMap b Z (Over.mk (𝟙 S))
           (Over.homMk Z.hom : Z ⟶ Over.mk (𝟙 S))).fiber y) ≤ (d : WithBot ℕ∞)) ↔
       ∀ t : T, topologicalKrullDim ((pullback.snd Z.hom b).fiber t) ≤ (d : WithBot ℕ∞) := by
@@ -178,22 +180,22 @@ keeps properness, keeps finite presentation and keeps the isomorphism. -/
   sga "4 VII 5.2" "b, special case"]
 theorem exists_isProper_finitePresentation_relativeDimensionLE_model_of_isLimit
     {I : Type u} [Category.{u} I] [IsCofiltered I]
-    (D : I ⥤ Scheme.{u}) [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
-    [∀ i : I, QuasiSeparatedSpace (D.obj i)] [∀ i : I, IsNoetherian (D.obj i)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
+    [∀ i : I, QuasiSeparatedSpace (D.obj i)] [∀ i : I, AlgebraicGeometry.IsNoetherian (D.obj i)]
     (c : Cone D) (hc : IsLimit c)
-    (X : Over c.pt) [IsProper X.hom] (hX : FinitePresentation X.hom) (d : ℕ)
+    (X : Over c.pt) [AlgebraicGeometry.IsProper X.hom] (hX : FinitePresentation X.hom) (d : ℕ)
     (hdim : ∀ s : c.pt, topologicalKrullDim (X.hom.fiber s) ≤ (d : WithBot ℕ∞)) :
-    ∃ (j : I) (Xⱼ : Over (D.obj j)), FinitePresentation Xⱼ.hom ∧ IsProper Xⱼ.hom ∧
+    ∃ (j : I) (Xⱼ : Over (D.obj j)), FinitePresentation Xⱼ.hom ∧ AlgebraicGeometry.IsProper Xⱼ.hom ∧
       (∀ t : D.obj j, topologicalKrullDim (Xⱼ.hom.fiber t) ≤ (d : WithBot ℕ∞)) ∧
       Nonempty (X ≅ (Over.pullback (c.π.app j)).obj Xⱼ) := by
   obtain ⟨j, Z, hfp, hprop, ⟨e⟩⟩ :=
     exists_isProper_finitePresentation_model_of_isLimit D c hc X hX
-  have _ : LocallyOfFinitePresentation Z.hom := hfp.1
-  have _ : QuasiCompact Z.hom := hfp.2.1
-  have _ : LocallyOfFiniteType (Over.homMk Z.hom : Z ⟶ Over.mk (𝟙 (D.obj j))).left :=
-    inferInstanceAs (LocallyOfFiniteType Z.hom)
-  have _ : QuasiCompact (Over.homMk Z.hom : Z ⟶ Over.mk (𝟙 (D.obj j))).left :=
-    inferInstanceAs (QuasiCompact Z.hom)
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation Z.hom := hfp.1
+  have _ : AlgebraicGeometry.QuasiCompact Z.hom := hfp.2.1
+  have _ : AlgebraicGeometry.LocallyOfFiniteType (Over.homMk Z.hom : Z ⟶ Over.mk (𝟙 (D.obj j))).left :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType Z.hom)
+  have _ : AlgebraicGeometry.QuasiCompact (Over.homMk Z.hom : Z ⟶ Over.mk (𝟙 (D.obj j))).left :=
+    inferInstanceAs (AlgebraicGeometry.QuasiCompact Z.hom)
   have _ : CompactSpace (Over.mk (𝟙 (D.obj j))).left :=
     inferInstanceAs (CompactSpace (D.obj j))
   have hrel : RelativeDimensionLE (baseChangeMap (c.π.app j) Z (Over.mk (𝟙 (D.obj j)))
@@ -208,7 +210,7 @@ theorem exists_isProper_finitePresentation_relativeDimensionLE_model_of_isLimit
     (Over.mk (𝟙 (D.obj j))) (Over.homMk Z.hom (Category.comp_id Z.hom)) d hrel
   rw [relativeDimensionLE_iff_forall_fiberDimension_le] at hrel'
   exact ⟨i, (Over.pullback (D.map g)).obj Z, finitePresentation_overPullbackObj _ Z hfp,
-    MorphismProperty.of_isPullback (P := @IsProper)
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsProper)
       (IsPullback.of_hasPullback Z.hom (D.map g)) hprop,
     (forall_topologicalKrullDim_fiber_baseChangeMap_terminal_le_iff (D.map g) Z d).mp hrel',
     ⟨e ≪≫ overPullbackObj_shiftIso D c g Z⟩⟩
@@ -237,18 +239,18 @@ reason recorded at
 *binder* it is not found at the spelling `(affineStageCone S).pt`, although that is `S` by
 `rfl`. -/
 theorem exists_isProper_finitePresentation_relativeDimensionLE_baseChange_of_isAffine
-    (S : Scheme.{u}) [IsAffine S] (X : Over S) [IsProper X.hom]
+    (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S] (X : Over S) [AlgebraicGeometry.IsProper X.hom]
     (hX : FinitePresentation X.hom) (d : ℕ)
     (hdim : ∀ s : S, topologicalKrullDim (X.hom.fiber s) ≤ (d : WithBot ℕ∞)) :
-    ∃ (T : Scheme.{u}) (q : S ⟶ T) (XT : Over T),
-      IsAffine T ∧ IsNoetherian T ∧ LocallyOfFiniteType (terminal.from T) ∧
-        FinitePresentation XT.hom ∧ IsProper XT.hom ∧
+    ∃ (T : AlgebraicGeometry.Scheme.{u}) (q : S ⟶ T) (XT : Over T),
+      AlgebraicGeometry.IsAffine T ∧ AlgebraicGeometry.IsNoetherian T ∧ AlgebraicGeometry.LocallyOfFiniteType (terminal.from T) ∧
+        FinitePresentation XT.hom ∧ AlgebraicGeometry.IsProper XT.hom ∧
         (∀ t : T, topologicalKrullDim (XT.hom.fiber t) ≤ (d : WithBot ℕ∞)) ∧
         Nonempty (X ≅ (Over.pullback q).obj XT) := by
   obtain ⟨j, XT, hfp, hprop, hdimj, hiso⟩ :=
     @exists_isProper_finitePresentation_relativeDimensionLE_model_of_isLimit _ _ _
       (specAdjoinFinsetDiagram Γ(S, ⊤)) _ _ _
-      (affineStageCone S) (isLimit_affineStageCone S) X ‹IsProper X.hom› hX d hdim
+      (affineStageCone S) (isLimit_affineStageCone S) X ‹AlgebraicGeometry.IsProper X.hom› hX d hdim
   exact ⟨(specAdjoinFinsetDiagram Γ(S, ⊤)).obj j, (affineStageCone S).π.app j, XT,
     isAffine_specAdjoinFinsetDiagram_obj _ j, isNoetherian_specAdjoinFinsetDiagram_obj _ j,
     locallyOfFiniteType_terminalFrom_specAdjoinFinsetDiagram_obj _ j, hfp, hprop, hdimj, hiso⟩
@@ -258,3 +260,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -160,7 +160,7 @@ theorem bivariantCommute_of_isBivariantFlatPullback
       pullback.fst f₁ (pullback.fst f₂ t ≫ f₂) ≫ (f₁ ≫ sX) := by
     rw [Category.assoc, ← Category.assoc ((pullback.congrHom (rfl : f₂ = f₂) e).inv), hinv_fst]
     exact commuteComparisonHom_comp_structureMorphism C sX f₁ f₂ t
-  have hsq : pullback.snd f₁ (pullback.fst f₂ t ≫ f₂) ≫ 𝟙 (pullback f₂ t) =
+  have hsq : pullback.snd f₁ (pullback.fst f₂ t ≫ f₂) ≫ 𝟙 (Limits.pullback f₂ t) =
       (commuteComparisonHom f₁ f₂ t ≫ (pullback.congrHom (rfl : f₂ = f₂) e).inv) ≫
         bivariantBaseChangeMap f₂ t (pullback.snd f₁ t) := by
     refine pullback.hom_ext ?_ ?_
@@ -237,7 +237,7 @@ theorem bivariantCommute_of_isBivariantFlatPullback
   -- the isomorphism case of Stacks 02RG, moving that flat pullback onto `Z₁ ×_X (Z₂ ×_X T)`
   have hII := flatPullbackChow_chowPushforwardOfIso C ((pullback.fst f₂ t ≫ f₂) ≫ sX)
     (pullback.fst f₁ (pullback.fst f₂ t ≫ f₂) ≫ (f₁ ≫ sX)) ((pullback.fst f₂ t ≫ f₂) ≫ sX)
-    (pullback.fst f₂ (pullback.snd f₁ t ≫ t) ≫ (f₂ ≫ sX)) (𝟙 (pullback f₂ t))
+    (pullback.fst f₂ (pullback.snd f₁ t ≫ t) ≫ (f₂ ≫ sX)) (𝟙 (Limits.pullback f₂ t))
     (Category.id_comp _)
     (commuteComparisonHom f₁ f₂ t ≫ (pullback.congrHom (rfl : f₂ = f₂) e).inv) hu₁
     (pullback.snd f₁ (pullback.fst f₂ t ≫ f₂)) hd
@@ -485,7 +485,7 @@ fundamental class of the base and where the canonical map of Stacks 0FBW is inje
 change `res(c) ∈ A^p(X ×_S Z ⟶ Z)` of a class `c ∈ A^p(X ⟶ S)` commutes with every class
 `c' ∈ A^q(Y ⟶ Z)`. Over a field both inputs are theorems, see
 `Stacks.Chow.bivariantCommute_bivariantToBase_field`. -/
-theorem bivariantCommute_bivariantToBase_ofInvertible [Subsingleton C.S] [IsIntegral C.S]
+theorem bivariantCommute_bivariantToBase_ofInvertible [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S]
     (hgen : ChowClassesGeneratedByBaseFlatPullbacks C (flatPullbackDescends C)
       (properPushforwardDescends C))
     (hfund : IntegralFundamentalClassIsFlatPullback C (flatPullbackDescends C))
@@ -639,7 +639,7 @@ variable (C : ChowSituation.{u}) {X Y Z : Scheme.{u}} (sX : X ⟶ C.S) (sZ : Z �
 /-- The canonical isomorphism `Y ×_Z (X ×_S Z) ≅ X ×_S Y` over `Z`, for `Y` over `S` through
 `sY = f ≫ sZ`. -/
 def pointClassCompositeIso {sY : Y ⟶ C.S} (hf : f ≫ sZ = sY) :
-    pullback f (pullback.snd sX sZ) ≅ pullback sX sY :=
+    Limits.pullback f (pullback.snd sX sZ) ≅ Limits.pullback sX sY :=
   pullbackSymmetry f (pullback.snd sX sZ) ≪≫ pullbackLeftPullbackSndIso sX sZ f ≪≫
     pullback.congrHom rfl hf
 

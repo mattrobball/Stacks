@@ -83,7 +83,7 @@ attribute [local instance] ProjAndSpec.isAffineHom_pi ProjAndSpec.isAffineHom_pi
 
 /-- The open immersion of the punctured cone in the cone, as a morphism over `P = Proj A`. -/
 def openUInLOver :
-    Over.mk ((openUInL 𝒜).ι ≫ pi 𝒜) ⟶ Over.mk (pi 𝒜) :=
+    Over.mk ((openUInL 𝒜).ι ≫ ProjAndSpecTruncation.pi 𝒜) ⟶ Over.mk (ProjAndSpecTruncation.pi 𝒜) :=
   Over.homMk (openUInL 𝒜).ι rfl
 
 /-- The morphism `Spec_P(⨁_{m ∈ ℤ} 𝒪_P(m)) ⟶ Spec_P(⨁_{m ≥ 0} 𝒪_P(m))` over `P = Proj A`
@@ -158,7 +158,7 @@ relative spectrum over `P = Proj A` of the algebra of nonnegative twists. -/
 @[stacks 0EKG "L = Proj B is, as a scheme, the relative spectrum over P of the nonnegative \
 twist algebra"]
 def coneProjIsoRelativeSpecTwistAlgebra :
-    AlgebraicGeometry.Proj (grading 𝒜) ≅
+    AlgebraicGeometry.Proj (Truncation.grading 𝒜) ≅
       Stacks.AffineAlgebraEquivalence.relativeSpec (nonnegTwistAlgebraSheaf 𝒜) :=
   (Over.forget (AlgebraicGeometry.Proj 𝒜)).mapIso (coneRelativeSpecTwistAlgebraIso 𝒜)
 
@@ -169,7 +169,7 @@ twist algebra is one over P, as morphisms of schemes"]
 theorem coneProjIsoRelativeSpecTwistAlgebra_hom_comp :
     (coneProjIsoRelativeSpecTwistAlgebra 𝒜).hom ≫
         relativeSpecToBase (nonnegTwistAlgebraSheaf 𝒜) =
-      pi 𝒜 :=
+      ProjAndSpecTruncation.pi 𝒜 :=
   coneRelativeSpecTwistAlgebraIso_hom_left_comp 𝒜
 
 /-! ### The cone as a relative spectrum by way of the direct image `π_* 𝒪_L` -/
@@ -188,11 +188,11 @@ of the diagram: the presentation of L as the relative spectrum of pi_* O_L compo
 comparison of pi_* O_L with the direct sum of the twists O_P(m) over m at least 0",
   ega "II 8.7.3" "partial"]
 def coneRelativeSpecIsoTwistAlgebraViaDirectImage :
-    Over.mk (pi 𝒜) ≅ Over.mk (relativeSpecToBase (nonnegTwistAlgebraSheaf 𝒜)) :=
+    Over.mk (ProjAndSpecTruncation.pi 𝒜) ≅ Over.mk (relativeSpecToBase (nonnegTwistAlgebraSheaf 𝒜)) :=
   coneRelativeSpecIso (truncationConeData 𝒜) ≪≫
-    relativeSpecIsoOfAlgebraIso (relativeSpecToBase (pushforwardAlgebra (pi 𝒜)))
+    relativeSpecIsoOfAlgebraIso (relativeSpecToBase (pushforwardAlgebra (ProjAndSpecTruncation.pi 𝒜)))
       (nonnegTwistAlgebraSheaf 𝒜)
-      (pushforwardAlgebraIso (pushforwardAlgebra (pi 𝒜)) ≪≫ (coneAlgebraSheafIso 𝒜).symm)
+      (pushforwardAlgebraIso (pushforwardAlgebra (ProjAndSpecTruncation.pi 𝒜)) ≪≫ (coneAlgebraSheafIso 𝒜).symm)
 
 /-- The identification of `L` with `Spec_P(⨁_{m ≥ 0} 𝒪_P(m))` through `π_* 𝒪_L` is
 `Stacks.AlgebraicGeometry.ProjConeTwist.coneRelativeSpecTwistAlgebraIso`. -/
@@ -203,9 +203,9 @@ theorem coneRelativeSpecIsoTwistAlgebraViaDirectImage_eq :
   refine Iso.ext (eq_of_pushforwardAlgebraMap_eq ?_)
   have hhom : (coneRelativeSpecIsoTwistAlgebraViaDirectImage 𝒜).hom =
       (coneRelativeSpecIso (truncationConeData 𝒜)).hom ≫
-        (relativeSpecIsoOfAlgebraIso (relativeSpecToBase (pushforwardAlgebra (pi 𝒜)))
+        (relativeSpecIsoOfAlgebraIso (relativeSpecToBase (pushforwardAlgebra (ProjAndSpecTruncation.pi 𝒜)))
           (nonnegTwistAlgebraSheaf 𝒜)
-          (pushforwardAlgebraIso (pushforwardAlgebra (pi 𝒜)) ≪≫
+          (pushforwardAlgebraIso (pushforwardAlgebra (ProjAndSpecTruncation.pi 𝒜)) ≪≫
             (coneAlgebraSheafIso 𝒜).symm)).hom := rfl
   rw [hhom, pushforwardAlgebraMap_comp, coneRelativeSpecIso_hom,
     relativeSpecIsoOfAlgebraIso_hom, coneRelativeSpecTwistAlgebraIso_hom]
@@ -277,7 +277,7 @@ spectra over `P` read on underlying schemes, followed by the identification
 cone L = Proj B"]
 def puncturedToConeProj :
     Stacks.AffineAlgebraEquivalence.relativeSpec (integerTwistAlgebraSheaf 𝒜) ⟶
-      AlgebraicGeometry.Proj (grading 𝒜) :=
+      AlgebraicGeometry.Proj (Truncation.grading 𝒜) :=
   (puncturedToConeRelativeSpecTwistAlgebra 𝒜).left ≫
     (coneProjIsoRelativeSpecTwistAlgebra 𝒜).inv
 

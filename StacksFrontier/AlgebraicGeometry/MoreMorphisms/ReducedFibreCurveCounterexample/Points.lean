@@ -21,69 +21,71 @@ On the `n`-th chart of the line with infinitely many origins the coordinate `t` 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Polynomial
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Polynomial
 
 universe u
 
 namespace AlgebraicGeometry.ReducedFibreCurveCounterexample
+open scoped _root_.AlgebraicGeometry
 
 section Charts
 
-variable {R R' : CommRingCat.{u}} {Z Z' : Scheme.{u}} (ι : Spec R ⟶ Z) [IsOpenImmersion ι]
+variable {R R' : CommRingCat.{u}} {Z Z' : AlgebraicGeometry.Scheme.{u}} (ι : AlgebraicGeometry.Spec R ⟶ Z) [AlgebraicGeometry.IsOpenImmersion ι]
 
 /-- The section of `Z` over the image of an open immersion `Spec R ⟶ Z` given by an element of
 `R`. -/
 def chartSection (r : R) : Γ(Z, ι ''ᵁ ⊤) :=
-  (ι.appIso ⊤).inv ((Scheme.ΓSpecIso R).inv r)
+  (ι.appIso ⊤).inv ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv r)
 
 /-- A point of the image of an open immersion `Spec R ⟶ Z` lies in the nonvanishing locus of the
 section given by `r` exactly when `r` is not in its prime. -/
-theorem mem_basicOpen_chartSection (r : R) (y : Spec R) :
+theorem mem_basicOpen_chartSection (r : R) (y : AlgebraicGeometry.Spec R) :
     ι y ∈ Z.basicOpen (chartSection ι r) ↔ r ∉ y.asIdeal := by
   have h1 : y ∈ ι ⁻¹ᵁ Z.basicOpen (chartSection ι r) ↔ ι y ∈ Z.basicOpen (chartSection ι r) :=
     Iff.rfl
-  rw [← h1, Scheme.preimage_basicOpen]
-  have h2 : (Spec R).basicOpen ((ι.appIso ⊤).hom (chartSection ι r)) =
-      ⊤ ⊓ (Spec R).basicOpen (ι.app (ι ''ᵁ ⊤) (chartSection ι r)) := by
-    rw [Scheme.Hom.appIso_hom, ConcreteCategory.comp_apply, Scheme.basicOpen_res]
-  rw [chartSection, Iso.inv_hom_id_apply, basicOpen_eq_of_affine, top_inf_eq] at h2
-  change y ∈ (Spec R).basicOpen (ι.app (ι ''ᵁ ⊤) ((ι.appIso ⊤).inv ((Scheme.ΓSpecIso R).inv r))) ↔ _
+  rw [← h1, AlgebraicGeometry.Scheme.preimage_basicOpen]
+  have h2 : (AlgebraicGeometry.Spec R).basicOpen ((ι.appIso ⊤).hom (chartSection ι r)) =
+      ⊤ ⊓ (AlgebraicGeometry.Spec R).basicOpen (ι.app (ι ''ᵁ ⊤) (chartSection ι r)) := by
+    rw [AlgebraicGeometry.Scheme.Hom.appIso_hom, ConcreteCategory.comp_apply, AlgebraicGeometry.Scheme.basicOpen_res]
+  rw [chartSection, Iso.inv_hom_id_apply, AlgebraicGeometry.basicOpen_eq_of_affine, top_inf_eq] at h2
+  change y ∈ (AlgebraicGeometry.Spec R).basicOpen (ι.app (ι ''ᵁ ⊤) ((ι.appIso ⊤).inv ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv r))) ↔ _
   rw [← h2]
   exact PrimeSpectrum.mem_basicOpen _ _
 
-variable (ι' : Spec R' ⟶ Z') [IsOpenImmersion ι']
+variable (ι' : AlgebraicGeometry.Spec R' ⟶ Z') [AlgebraicGeometry.IsOpenImmersion ι']
 
 /-- The pullback of the section given by `r` along a morphism which is `Spec φ` on charts is the
 section given by `φ r`. -/
-theorem appLE_chartSection (F : Z' ⟶ Z) (φ : R ⟶ R') (h : ι' ≫ F = Spec.map φ ≫ ι)
+theorem appLE_chartSection (F : Z' ⟶ Z) (φ : R ⟶ R') (h : ι' ≫ F = AlgebraicGeometry.Spec.map φ ≫ ι)
     (hle : ι' ''ᵁ ⊤ ≤ F ⁻¹ᵁ (ι ''ᵁ ⊤)) (r : R) :
     F.appLE (ι ''ᵁ ⊤) (ι' ''ᵁ ⊤) hle (chartSection ι r) = chartSection ι' (φ r) := by
   apply (ι'.appIso ⊤).commRingCatIsoToRingEquiv.injective
   change (ι'.appIso ⊤).hom (F.appLE (ι ''ᵁ ⊤) (ι' ''ᵁ ⊤) hle (chartSection ι r)) =
     (ι'.appIso ⊤).hom (chartSection ι' (φ r))
-  rw [show chartSection ι' (φ r) = (ι'.appIso ⊤).inv ((Scheme.ΓSpecIso R').inv (φ r)) from rfl,
+  rw [show chartSection ι' (φ r) = (ι'.appIso ⊤).inv ((AlgebraicGeometry.Scheme.ΓSpecIso R').inv (φ r)) from rfl,
     Iso.inv_hom_id_apply, ← ConcreteCategory.comp_apply,
-    Scheme.Hom.appIso_hom', Scheme.Hom.appLE_comp_appLE]
-  have key : ∀ (G : Spec R' ⟶ Z) (_ : G = Spec.map φ ≫ ι) (e : ⊤ ≤ G ⁻¹ᵁ (ι ''ᵁ ⊤)),
-      G.appLE (ι ''ᵁ ⊤) ⊤ e (chartSection ι r) = (Scheme.ΓSpecIso R').inv (φ r) := by
+    AlgebraicGeometry.Scheme.Hom.appIso_hom', AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE]
+  have key : ∀ (G : AlgebraicGeometry.Spec R' ⟶ Z) (_ : G = AlgebraicGeometry.Spec.map φ ≫ ι) (e : ⊤ ≤ G ⁻¹ᵁ (ι ''ᵁ ⊤)),
+      G.appLE (ι ''ᵁ ⊤) ⊤ e (chartSection ι r) = (AlgebraicGeometry.Scheme.ΓSpecIso R').inv (φ r) := by
     rintro G rfl e
-    have e' : ⊤ ≤ Spec.map φ ⁻¹ᵁ ι ⁻¹ᵁ ι ''ᵁ ⊤ := e
-    change ((Spec.map φ).appLE (ι ⁻¹ᵁ ι ''ᵁ ⊤) ⊤ e') (ι.app (ι ''ᵁ ⊤) (chartSection ι r)) = _
-    rw [chartSection, ← ConcreteCategory.comp_apply _ (ι.app _), Scheme.Hom.appIso_inv_app,
-      ← ConcreteCategory.comp_apply, Scheme.Hom.map_appLE,
-      show ∀ h, (Spec.map φ).appLE ⊤ ⊤ h = (Spec.map φ).appTop from
-        fun _ ↦ (Spec.map φ).appLE_eq_app,
-      ← ConcreteCategory.comp_apply, ← Scheme.ΓSpecIso_inv_naturality, ConcreteCategory.comp_apply]
+    have e' : ⊤ ≤ AlgebraicGeometry.Spec.map φ ⁻¹ᵁ ι ⁻¹ᵁ ι ''ᵁ ⊤ := e
+    change ((AlgebraicGeometry.Spec.map φ).appLE (ι ⁻¹ᵁ ι ''ᵁ ⊤) ⊤ e') (ι.app (ι ''ᵁ ⊤) (chartSection ι r)) = _
+    rw [chartSection, ← ConcreteCategory.comp_apply _ (ι.app _), AlgebraicGeometry.Scheme.Hom.appIso_inv_app,
+      ← ConcreteCategory.comp_apply, AlgebraicGeometry.Scheme.Hom.map_appLE,
+      show ∀ h, (AlgebraicGeometry.Spec.map φ).appLE ⊤ ⊤ h = (AlgebraicGeometry.Spec.map φ).appTop from
+        fun _ ↦ (AlgebraicGeometry.Spec.map φ).appLE_eq_app,
+      ← ConcreteCategory.comp_apply, ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, ConcreteCategory.comp_apply]
   exact key _ h _
 
 /-- The map `r ↦ chartSection ι r` is injective. -/
 theorem chartSection_injective : Function.Injective (chartSection ι) := by
   intro a b h
-  simpa [chartSection] using congrArg (fun s ↦ (Scheme.ΓSpecIso R).hom ((ι.appIso ⊤).hom s)) h
+  simpa [chartSection] using congrArg (fun s ↦ (AlgebraicGeometry.Scheme.ΓSpecIso R).hom ((ι.appIso ⊤).hom s)) h
 
 /-- `chartSection` as a ring isomorphism. -/
 def chartSectionEquiv : R ≃+* Γ(Z, ι ''ᵁ ⊤) :=
-  ((Scheme.ΓSpecIso R).symm ≪≫ (ι.appIso ⊤).symm).commRingCatIsoToRingEquiv
+  ((AlgebraicGeometry.Scheme.ΓSpecIso R).symm ≪≫ (ι.appIso ⊤).symm).commRingCatIsoToRingEquiv
 
 /-- The ring isomorphism `chartSectionEquiv ι` sends `r` to `chartSection ι r`. -/
 theorem chartSectionEquiv_apply (r : R) : chartSectionEquiv ι r = chartSection ι r := rfl
@@ -172,7 +174,7 @@ theorem specialPoint_mem_basicOpen_totalCoordY (n : ℕ) :
 /-- The map of spectra induced by `t ↦ x ^ (n + 1) y` sends the point `(0, 1)` of the plane to the
 origin of the line. -/
 theorem specMap_planeMap_specialPoint0 (n : ℕ) :
-    Spec.map (CommRingCat.ofHom (planeMap k (n + 1)).toRingHom) (specialPoint0 k) = origin k := by
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (planeMap k (n + 1)).toRingHom) (specialPoint0 k) = origin k := by
   apply PrimeSpectrum.ext
   change Ideal.comap (planeMap k (n + 1)).toRingHom (Ideal.span {MvPolynomial.X 0}) =
     Ideal.span {X}
@@ -189,7 +191,7 @@ theorem specMap_planeMap_specialPoint0 (n : ℕ) :
 /-- The special point of the `n`-th chart of the total space maps to the `n`-th origin. -/
 theorem totalMap_specialPoint (n : ℕ) :
     totalMap k (totalι k n (specialPoint0 k)) = baseι k n (origin k) := by
-  rw [← Scheme.Hom.comp_apply, totalι_totalMap, chartMap, Scheme.Hom.comp_apply,
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, totalι_totalMap, chartMap, AlgebraicGeometry.Scheme.Hom.comp_apply,
     specMap_planeMap_specialPoint0]
 
 /-- **The special point is a generic point of its fibre.** -/
@@ -202,8 +204,8 @@ theorem eq_specialPoint_of_specializes (n : ℕ) (a : total k)
   have hle : a₀.asIdeal ≤ Ideal.span {MvPolynomial.X 0} :=
     (PrimeSpectrum.le_iff_specializes a₀ (specialPoint0 k)).mpr
       ((totalι k n).isOpenEmbedding.isInducing.specializes_iff.mp ha)
-  rw [totalMap_specialPoint, ← Scheme.Hom.comp_apply, totalι_totalMap, chartMap,
-    Scheme.Hom.comp_apply] at hfa
+  rw [totalMap_specialPoint, ← AlgebraicGeometry.Scheme.Hom.comp_apply, totalι_totalMap, chartMap,
+    AlgebraicGeometry.Scheme.Hom.comp_apply] at hfa
   have h₀ := congrArg PrimeSpectrum.asIdeal ((baseι k n).isOpenEmbedding.injective hfa)
   change Ideal.comap (planeMap k (n + 1)).toRingHom a₀.asIdeal = Ideal.span {X} at h₀
   have hX : planeMap k (n + 1) X ∈ a₀.asIdeal := by
@@ -231,11 +233,12 @@ theorem exists_germ_totalMap_baseCoord (n : ℕ) (x' : total k)
   have hmem := mem_totalChart k n (specialPoint0 k)
   refine ⟨(total k).presheaf.germ _ _ hmem (totalCoordX k n),
     (total k).presheaf.germ _ _ hmem (totalCoordY k n), ?_, ?_, ?_⟩
-  · rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, ← Scheme.mem_basicOpen _ _ _ hmem]
+  · rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, ← AlgebraicGeometry.Scheme.mem_basicOpen _ _ _ hmem]
     exact specialPoint_notMem_basicOpen_totalCoordX k n
-  · rw [← Scheme.mem_basicOpen _ _ _ hmem]
+  · rw [← AlgebraicGeometry.Scheme.mem_basicOpen _ _ _ hmem]
     exact specialPoint_mem_basicOpen_totalCoordY k n
-  · rw [← map_pow, ← map_mul, ← totalMap_appLE_baseCoord, Scheme.Hom.appLE,
+  · rw [← map_pow, ← map_mul, ← totalMap_appLE_baseCoord, AlgebraicGeometry.Scheme.Hom.appLE,
       ConcreteCategory.comp_apply, TopCat.Presheaf.germ_res_apply]
 
 end AlgebraicGeometry.ReducedFibreCurveCounterexample
+end Stacks

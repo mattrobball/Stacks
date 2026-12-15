@@ -69,7 +69,7 @@ universe u v w t
 
 open CategoryTheory Opposite AlgebraicGeometry
 
-attribute [local instance] instVAddNatIntGradedLocalizedModule
+attribute [local instance] Stacks.instVAddNatIntGradedLocalizedModule
 
 namespace Stacks.GradedLocalization
 
@@ -153,13 +153,13 @@ variable {R : Type u} [CommRing R] {r : ℕ} {σ : Type w} {τ : Type t}
 
 omit [DirectSum.Decomposition 𝒨] in
 /-- **A homogeneous scalar shifts the degree of a cochain.** -/
-public theorem smul_mem_gradedCechTerm {c : Fin r → ℕ} (hc : ∀ i, f i ∈ 𝒜 (c i)) {i : ℕ} {e : ℤ}
-    {a : R} (ha : a ∈ 𝒜 i) {p : ℕ} {z : cechTerm f M p} (hz : z ∈ gradedCechTerm 𝒜 𝒨 f e p) :
-    a • z ∈ gradedCechTerm 𝒜 𝒨 f ((i : ℤ) + e) p := by
-  refine mem_gradedCechTerm.2 fun s => ?_
+public theorem _root_.Stacks.Cech.smul_mem_gradedCechTerm {c : Fin r → ℕ} (hc : ∀ i, f i ∈ 𝒜 (c i)) {i : ℕ} {e : ℤ}
+    {a : R} (ha : a ∈ 𝒜 i) {p : ℕ} {z : Stacks.Root.Cech.cechTerm f M p} (hz : z ∈ Stacks.Cech.gradedCechTerm 𝒜 𝒨 f e p) :
+    a • z ∈ Stacks.Cech.gradedCechTerm 𝒜 𝒨 f ((i : ℤ) + e) p := by
+  refine Stacks.Cech.mem_gradedCechTerm.2 fun s => ?_
   rw [DFinsupp.smul_apply]
   exact Stacks.GradedLocalization.smul_mem_gradedPiece_add 𝒜 𝒨
-    (SetLike.prod_mem_graded 𝒜 c f fun i _ => hc i) ha (mem_gradedCechTerm.1 hz s)
+    (SetLike.prod_mem_graded 𝒜 c f fun i _ => hc i) ha (Stacks.Cech.mem_gradedCechTerm.1 hz s)
 
 end Cech
 
@@ -175,7 +175,7 @@ variable {A : Type u} [CommRing A] (I : Ideal A) {M : ModuleCat.{max u v} A} {r 
 alternating Čech complex: the inverse of the comparison with the cocycles, followed by the
 inclusion of the cocycles into the term. -/
 public def complementSectionsCech (hIf : Ideal.span (Set.range f) = I) :
-    complementGlobalSections A I (complementTilde A I M) →ₗ[A] Cech.cechTerm f (M : Type _) 1 :=
+    complementGlobalSections A I (complementTilde A I M) →ₗ[A] Root.Cech.cechTerm f (M : Type _) 1 :=
   (LinearMap.ker (Cech.cechD f (M : Type _) 1)).subtype.comp
     (kerCechDOneEquivComplementGlobalSections I M f hIf).symm.toLinearMap
 
@@ -191,7 +191,7 @@ public theorem complementSectionsCech_mem_ker (hIf : Ideal.span (Set.range f) = 
 
 /-- Every degree-one cocycle is the cochain of a section. -/
 public theorem exists_complementSectionsCech_eq (hIf : Ideal.span (Set.range f) = I)
-    {z : Cech.cechTerm f (M : Type _) 1} (hz : z ∈ LinearMap.ker (Cech.cechD f (M : Type _) 1)) :
+    {z : Root.Cech.cechTerm f (M : Type _) 1} (hz : z ∈ LinearMap.ker (Cech.cechD f (M : Type _) 1)) :
     ∃ s : complementGlobalSections A I (complementTilde A I M),
       complementSectionsCech I f hIf s = z :=
   ⟨kerCechDOneEquivComplementGlobalSections I M f hIf ⟨z, hz⟩,
@@ -419,7 +419,7 @@ public theorem eq_zero_of_pow_smul_eq_zero_complementGlobalSections
       complementSectionsCech I f hIf (M := M) s ⟨{i}, hut⟩ = 0 := by
     have h1 : (f i ^ k) • complementSectionsCech I f hIf (M := M) s = 0 := by
       rw [← map_smul, h i, map_zero]
-    have h2 := congrArg (fun z : Cech.cechTerm f (M : Type _) 1 =>
+    have h2 := congrArg (fun z : Root.Cech.cechTerm f (M : Type _) 1 =>
       z (⟨{i}, hut⟩ : {t : Finset (Fin r) // t.card = 1})) h1
     simp only [DFinsupp.zero_apply] at h2
     rw [Finset.prod_singleton]

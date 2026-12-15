@@ -67,18 +67,20 @@ there the image of `f` is the image of a unit of the global sections of the char
 * [Stacks Project, Tag 0ENN](https://stacks.math.columbia.edu/tag/0ENN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 
 /-- **An invertible rational function is a unit section on a dense open subspace.** A unit `f`
@@ -128,7 +130,7 @@ theorem ElementaryEtaleNeighborhood.exists_affine_factors_through_openSubspace
     (hdec : IsDecentSpace B S hS X) (x : points B S hS X) (V : Subfunctor X)
     (hV : IsOpenSubspace B S hS V) (hx : x ∈ Set.range (pointsMap B S hS V.toFunctor V.ι)) :
     ∃ (E : ElementaryEtaleNeighborhood B S hS X hX x) (j : yoneda.obj E.scheme ⟶ V.toFunctor),
-      IsAffine E.scheme.left.obj ∧ j ≫ V.ι = E.toSpace := by
+      AlgebraicGeometry.IsAffine E.scheme.left.obj ∧ j ≫ V.ι = E.toSpace := by
   obtain ⟨U₀, -⟩ := exists_affine_elementaryEtaleNeighborhood' B S hS hX hdec x
   set R : Set (points B S hS X) := Set.range (pointsMap B S hS V.toFunctor V.ι)
   have hRopen : IsOpen R := isOpen_range_pointsMap_of_isOpenImmersion B S hS V.ι hV.2
@@ -165,8 +167,8 @@ theorem ElementaryEtaleNeighborhood.exists_affine_factors_through_openSubspace
 representative `g`, the pullback of the rational function of `g` to `Q(Γ(U, 𝒪_U))` is the image
 of the coordinate of `g` on the chart. -/
 theorem rationalFunctionsToTotalFractionRing_toRationalMap_of_factors
-    (W : BigFppfOver B S hS) [IsAffine W.left.obj] [IsReduced W.left.obj]
-    [IsLocallyNoetherian W.left.obj] (c : yoneda.obj W ⟶ X) (hc : IsEtale B S hS c)
+    (W : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine W.left.obj] [AlgebraicGeometry.IsReduced W.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian W.left.obj] (c : yoneda.obj W ⟶ X) (hc : IsEtale B S hS c)
     (g : PartialMap B S hS hX (affineLineFunctor B S hS))
     (j : yoneda.obj W ⟶ g.domain.toFunctor) (hj : j ≫ g.domain.ι = c) :
     rationalFunctionsToTotalFractionRing B S hS hX W c hc (g.toRationalMap B S hS) =
@@ -180,7 +182,7 @@ theorem rationalFunctionsToTotalFractionRing_toRationalMap_of_factors
   exact ΓSpecIso_hom_fromSpecTotalFractionRing_appTop W.left.obj _
 
 variable (hdec : IsDecentSpace B S hS X) (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
 
 /-- The image of an invertible rational function under the canonical embedding
 `R(X) → Q(𝒪^h_{X, ξ})` of Stacks 0ENK is a unit, at every prime divisor. -/
@@ -313,3 +315,4 @@ theorem locallyFinite_primeDivisor_not_isDefinedAt_and_ordRationalFunction_ne_ze
 end AlgebraicGeometry.Space
 
 end
+end Stacks

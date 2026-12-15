@@ -53,10 +53,11 @@ or an isomorphism, in all sufficiently large degrees.
 * [Stacks Project, Tag 03MJ](https://stacks.math.columbia.edu/tag/03MJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Filter TopologicalSpace
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Filter _root_.TopologicalSpace
+open _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.ProjTwistChain
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProj (relativeProj)
@@ -382,3 +383,4 @@ end RelativeProjHomPoints
 end AlgebraicGeometry.Space
 
 end
+end Stacks

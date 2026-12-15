@@ -49,11 +49,13 @@ asks for is `AlgebraicGeometry.liftFiberEquiv`, lifted to the universe of the po
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) (U : SmallEtale B X.obj X.property)
   (x : GeometricPoint X.obj)
@@ -62,8 +64,8 @@ variable (B : BigEtaleSite.{u}) (X : B.Scheme) (U : SmallEtale B X.obj X.propert
 geometric point `x` of `X`. -/
 abbrev uliftLiftedSitePoint (p : geometricPointLifts B X.obj X.property U x) :
     (SmallEtale.topology B U.obj.left.obj U.obj.left.property).Point.{max (u + 1) r} :=
-  (geometricSitePoint B U.obj.left
-    (geometricPointOfLift B X.obj X.property U x p)).ulift.{max (u + 1) r}
+  (CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (geometricSitePoint B U.obj.left
+    (geometricPointOfLift B X.obj X.property U x p)))
 
 /-- The lifts of `x` to an étale `W ⟶ U` viewed over `X` are the pairs of a lift `p` of `x` to `U`
 and a lift to `W` of the geometric point of `U` that `p` determines, at the universe
@@ -72,7 +74,7 @@ def uliftGeometricPointFiberPostcomposeEquiv
     (W : SmallEtale B U.obj.left.obj U.obj.left.property) :
     (Σ p : ULift.{max (u + 1) r} (geometricPointLifts B X.obj X.property U x),
         (uliftLiftedSitePoint.{u, r} B X U x p.down).fiber.obj W) ≃
-      ((geometricSitePoint B X x).ulift.{max (u + 1) r}).fiber.obj
+      ((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (geometricSitePoint B X x))).fiber.obj
         ((smallEtalePostcompose B X.obj X.property U).obj W) :=
   (Equiv.sigmaCongr Equiv.ulift (fun _ => Equiv.ulift)).trans
     ((liftFiberEquiv B X.obj X.property U x W).trans Equiv.ulift.symm)
@@ -83,7 +85,7 @@ lemma uliftGeometricPointFiberPostcomposeEquiv_naturality
     ⦃W V : SmallEtale B U.obj.left.obj U.obj.left.property⦄ (f : W ⟶ V)
     (p : ULift.{max (u + 1) r} (geometricPointLifts B X.obj X.property U x))
     (w : (uliftLiftedSitePoint.{u, r} B X U x p.down).fiber.obj W) :
-    ((geometricSitePoint B X x).ulift.{max (u + 1) r}).fiber.map
+    ((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (geometricSitePoint B X x))).fiber.map
         ((smallEtalePostcompose B X.obj X.property U).map f)
         (uliftGeometricPointFiberPostcomposeEquiv.{u, r} B X U x W ⟨p, w⟩) =
       uliftGeometricPointFiberPostcomposeEquiv.{u, r} B X U x V
@@ -99,13 +101,13 @@ universe lifts of the points of the small étale sites attached to the geometric
 @[sga "4 IV 11.3.5" "special case"]
 def moduleExtensionByZeroSheafFiberIso :
     moduleExtensionByZero B X.obj X.property U Λ ⋙
-        ((geometricSitePoint B X x).ulift.{max (u + 1) r}).sheafFiber ≅
-      GrothendieckTopology.Point.sigmaSheafFiber (A := ModuleCat.{max (u + 1) r} Λ)
+        ((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (geometricSitePoint B X x))).sheafFiber ≅
+      CategoryTheory.GrothendieckTopology.Point.sigmaSheafFiber (A := ModuleCat.{max (u + 1) r} Λ)
         (fun p : ULift.{max (u + 1) r} (geometricPointLifts B X.obj X.property U x) =>
           uliftLiftedSitePoint.{u, r} B X U x p.down) :=
-  GrothendieckTopology.Point.sheafFiberLeftAdjointIso (A := ModuleCat.{max (u + 1) r} Λ)
+  CategoryTheory.GrothendieckTopology.Point.sheafFiberLeftAdjointIso (A := ModuleCat.{max (u + 1) r} Λ)
     (smallEtalePostcompose B X.obj X.property U)
-    ((geometricSitePoint B X x).ulift.{max (u + 1) r})
+    ((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (geometricSitePoint B X x)))
     (fun p : ULift.{max (u + 1) r} (geometricPointLifts B X.obj X.property U x) =>
       uliftLiftedSitePoint.{u, r} B X U x p.down)
     (uliftGeometricPointFiberPostcomposeEquiv.{u, r} B X U x)
@@ -114,3 +116,4 @@ def moduleExtensionByZeroSheafFiberIso :
     (moduleExtensionByZeroAdjunction B X.obj X.property U Λ)
 
 end AlgebraicGeometry
+end Stacks

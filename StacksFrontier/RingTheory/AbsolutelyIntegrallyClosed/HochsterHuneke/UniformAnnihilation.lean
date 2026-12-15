@@ -27,6 +27,7 @@ is killed by some `c ∉ Q`, and such a `c` kills all the colon modules at once.
   killing every class `u` with `z^t u ∈ (x^t, y^t)T` modulo `(x^t, y^t)T`, uniformly in `t`.
 -/
 
+namespace Stacks
 open Module
 
 /-- If every element of a finite module `M` has a multiple outside the prime `Q` lying in `N`, then
@@ -178,3 +179,4 @@ theorem exists_notMem_forall_mul_mem_span_pow_pair {R T : Type*} [CommRing R] [I
   exact ⟨c, hcQ, mul_mem_span_pow_pair_of_injective
     (injective_linearCombination_of_smul_basis_eq (e := fun i => (p i).1)
       (s := fun i => (p i).2) f b hp) hc hreg⟩
+end Stacks

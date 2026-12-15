@@ -34,11 +34,13 @@ modules on both sides.
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 universe u v
 
 namespace Module
+open scoped _root_.Module
 
 variable {R : Type u} [CommRing R] (S : Type v) [CommRing S] [Algebra R S]
   {M : Type v} [AddCommGroup M] [Module R M]
@@ -112,3 +114,4 @@ theorem baseChange_flat_and_mittagLeffler_and_exists_sSupIndep_countable_span_an
   exact ⟨TensorProduct.mk R S M 1 '' t, ht.image _, (Submodule.baseChange_span (A := S) t).symm⟩
 
 end Module
+end Stacks

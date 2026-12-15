@@ -79,20 +79,22 @@ than `AlgebraicGeometry.Space.universallyInjective_of_fieldPoints` asks for.
 * [Stacks Project, Tag 0492](https://stacks.math.columbia.edu/tag/0492)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The object of the big fppf site over `S` determined by a field whose spectrum lies in the
 site together with a morphism from that spectrum to `S`. -/
-noncomputable abbrev fieldObject (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-    (b : Spec (.of k) ⟶ S) : BigFppfOver B S hS :=
+noncomputable abbrev fieldObject (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (b : AlgebraicGeometry.Spec (.of k) ⟶ S) : BigFppfOver B S hS :=
   Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS)
 
 variable {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {R U : Over Z}
@@ -101,7 +103,7 @@ variable {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {R U : Over Z}
 after one extension of `k`, an arrow of the pre-relation has them as its source and its
 target. -/
 abbrev PreRelation.SetTheoreticRel (j : PreRelation R U) (k : Type u) [Field k]
-    (hk : B.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S)
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (β : Z.obj (op (fieldObject (hS := hS) k hk b)))
     (x y : {v : U.left.obj (op (fieldObject (hS := hS) k hk b)) //
       U.hom.app (op (fieldObject (hS := hS) k hk b)) v = β}) : Prop :=
@@ -115,7 +117,7 @@ abbrev PreRelation.SetTheoreticRel (j : PreRelation R U) (k : Type u) [Field k]
 /-- The relation on one fibre of `U(k)` cut out by the arrows of the pre-relation already
 present in `R(k)`, with no extension of `k` allowed. -/
 abbrev PreRelation.GeometricRel (j : PreRelation R U) (k : Type u) [Field k]
-    (hk : B.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S)
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (β : Z.obj (op (fieldObject (hS := hS) k hk b)))
     (x y : {v : U.left.obj (op (fieldObject (hS := hS) k hk b)) //
       U.hom.app (op (fieldObject (hS := hS) k hk b)) v = β}) : Prop :=
@@ -129,9 +131,9 @@ field in the site is an equivalence relation, arrows being allowed to appear onl
 field extension. -/
 @[stacks 0490 "part (1): set-theoretic pre-equivalence relation"]
 abbrev IsSetTheoreticPreEquivalenceRelation (j : PreRelation R U) : Prop :=
-  ∀ (k : Type u) [Field k] [IsAlgClosed k] (hk : B.Contains (Spec (.of k)))
-    (b : Spec (.of k) ⟶ S) (β : Z.obj (op (fieldObject (hS := hS) k hk b))),
-    Equivalence (j.SetTheoreticRel k hk b β)
+  ∀ (k : Type u) [Field k] [IsAlgClosed k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (b : AlgebraicGeometry.Spec (.of k) ⟶ S) (β : Z.obj (op (fieldObject (hS := hS) k hk b))),
+    _root_.Equivalence (j.SetTheoreticRel k hk b β)
 
 /-- **Stacks 0490, part (2).** A *set-theoretic equivalence relation* is a universally
 injective set-theoretic pre-equivalence relation. -/
@@ -282,3 +284,4 @@ theorem isSetTheoreticEquivalenceRelation_of_isEquivalenceRelation (j : PreRelat
 end AlgebraicGeometry.Space
 
 end
+end Stacks

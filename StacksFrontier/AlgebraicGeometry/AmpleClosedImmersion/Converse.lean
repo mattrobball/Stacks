@@ -72,7 +72,7 @@ The restriction `i ∣_ U` is a surjective closed immersion by
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample Stacks.AmpleTheory
 
 universe u
@@ -104,14 +104,14 @@ implies `Stacks.AmpleClosedImmersion.AffineOfSurjectiveClosedImmersion`: a close
 finite, and the missing `CompactSpace` is supplied by
 `Stacks.AmpleClosedImmersion.compactSpace_of_surjective`. -/
 theorem affineOfSurjectiveClosedImmersion_of_chevalley
-    (h : ∀ (A B : Scheme.{u}) (j : A ⟶ B), IsFinite j → Surjective j → IsNoetherian B →
+    (h : ∀ (A B : Scheme.{u}) (j : A ⟶ B), IsFinite j → Surjective j → AlgebraicGeometry.IsNoetherian B →
       IsAffine A → IsAffine B) :
     AffineOfSurjectiveClosedImmersion.{u} := by
   intro A B j hji hjs hB hA
   have := hji
   have := hA
   have hc : CompactSpace B := compactSpace_of_surjective j hjs inferInstance
-  exact h A B j inferInstance hjs ((isNoetherian_iff B).mpr ⟨hB, hc⟩) hA
+  exact h A B j inferInstance hjs ((AlgebraicGeometry.isNoetherian_iff B).mpr ⟨hB, hc⟩) hA
 
 /-! ### The second input: the cohomological lift -/
 
@@ -177,7 +177,7 @@ Noetherian schemes, an invertible `𝒪_X`-module is ample exactly when its pull
 
 The `mpr` direction uses neither hypothesis and neither surjectivity nor Noetherianness; it is
 `Stacks.AmpleClosedImmersion.isAmple_modulePullback_of_surjective_isClosedImmersion`. -/
-theorem isAmple_modulePullback_iff [IsClosedImmersion i] [Surjective i] [IsNoetherian X]
+theorem isAmple_modulePullback_iff [IsClosedImmersion i] [Surjective i] [AlgebraicGeometry.IsNoetherian X]
     (hchev : AffineOfSurjectiveClosedImmersion.{u}) (hlift : SectionsLiftAfterPower i L) :
     IsAmple Z (Stacks.AmpleLocallyClosed.pullbackModule i L) ↔ IsAmple X L :=
   ⟨isAmple_of_isAmple_modulePullback i L hchev hlift,

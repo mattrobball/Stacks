@@ -57,8 +57,8 @@ fixing a model, and it keeps this file independent of
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -178,7 +178,7 @@ on all of `D_QCoh(𝒪_X)` — the property propagates along a distinguished tri
 theorem derivedQuasicoherentComparison_isEquivalence_of_supportedTriangles (X : Scheme.{u})
     [CompactSpace X]
     (RQ : DerivedCategory (SheafOfModules.{u} X.ringCatSheaf) ⥤
-      DerivedCategory (Scheme.QuasicoherentModules X))
+      DerivedCategory (AlgebraicGeometry.Scheme.QuasicoherentModules X))
     (adj : (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι.mapDerivedCategory ⊣ RQ)
     (hstep : ∀ U : X.Opens, IsAffineOpen U → ∀ S : Set X, IsClosed S →
       ∀ E : DerivedCategory (SheafOfModules.{u} X.ringCatSheaf),
@@ -248,10 +248,10 @@ full faithfulness of `Φ` and of `Rj_*`. -/
 theorem isIso_coheratorCounit_derivedOpenPushforward (X : Scheme.{u}) (U : X.Opens)
     (hU : IsAffineOpen U) [QuasiCompact U.ι] [QuasiSeparated U.ι]
     (RQ : DerivedCategory (SheafOfModules.{u} X.ringCatSheaf) ⥤
-      DerivedCategory (Scheme.QuasicoherentModules X))
+      DerivedCategory (AlgebraicGeometry.Scheme.QuasicoherentModules X))
     (adj : (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι.mapDerivedCategory ⊣ RQ)
     (RQU : DerivedCategory (SheafOfModules.{u} U.toScheme.ringCatSheaf) ⥤
-      DerivedCategory (Scheme.QuasicoherentModules U.toScheme))
+      DerivedCategory (AlgebraicGeometry.Scheme.QuasicoherentModules U.toScheme))
     (adjU : (SheafOfModules.isQuasicoherent U.toScheme.ringCatSheaf).ι.mapDerivedCategory ⊣ RQU)
     (e : derivedQuasicoherentPushforward U.ι ⋙ derivedQuasicoherentComparison.{u} X ⋙
         (DerivedCategoryB.derivedCategoryB
@@ -308,7 +308,7 @@ remaining input of the triangle — is the open-immersion case of [Stacks, Tag 0
 theorem derivedQuasicoherentComparison_isEquivalence_of_square (X : Scheme.{u})
     [CompactSpace X] [QuasiSeparatedSpace X]
     (hadj : ∀ Z : Scheme.{u}, ∃ RQ : DerivedCategory (SheafOfModules.{u} Z.ringCatSheaf) ⥤
-        DerivedCategory (Scheme.QuasicoherentModules Z),
+        DerivedCategory (AlgebraicGeometry.Scheme.QuasicoherentModules Z),
         Nonempty ((SheafOfModules.isQuasicoherent Z.ringCatSheaf).ι.mapDerivedCategory ⊣ RQ))
     (hsquare : ∀ U : X.Opens, IsAffineOpen U →
       ∀ [QuasiCompact U.ι] [QuasiSeparated U.ι],

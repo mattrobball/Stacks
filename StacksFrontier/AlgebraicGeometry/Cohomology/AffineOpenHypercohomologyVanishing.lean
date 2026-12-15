@@ -29,9 +29,10 @@ a direct sum of copies of `j_{U!} 𝒪_U`, is zero.
 * [Stacks Project, Tag 08HE](https://stacks.math.columbia.edu/tag/08HE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -39,8 +40,9 @@ attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.Cohomology.HypercohomologyEdge.evaluation_additive
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) (E : DerivedCategory X.Modules)
+variable (X : AlgebraicGeometry.Scheme.{u}) (E : DerivedCategory X.Modules)
 
 /-- **Hypercohomology over an affine open vanishes where the cohomology sheaf does.**  For an
 object of `D(𝒪_X)` with quasi-coherent cohomology and an affine open `U`, if `H^q(E) = 0` then
@@ -51,12 +53,12 @@ theorem isZero_homology_derivedSectionsOverObject_of_isAffineOpen
     (hq : IsZero ((DerivedCategory.homologyFunctor X.Modules q).obj E)) :
     IsZero ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} q).obj
       ((Stacks.Cohomology.Localization.derivedSectionsOverObject
-        X.zariskiRingedSite U).obj E)) := by
+        (AlgebraicGeometry.Scheme.zariskiRingedSite X) U).obj E)) := by
   refine IsZero.of_iso ?_
     ((Stacks.Cohomology.HypercohomologyEdge.homologyDerivedSectionsForgetModuleIso
-      X.zariskiRingedSite U q).app E)
+      (AlgebraicGeometry.Scheme.zariskiRingedSite X) U q).app E)
   exact Functor.map_isZero
-    (Stacks.Cohomology.HypercohomologyEdge.forgetSectionsModule X.zariskiRingedSite U)
+    (Stacks.Cohomology.HypercohomologyEdge.forgetSectionsModule (AlgebraicGeometry.Scheme.zariskiRingedSite X) U)
     (IsZero.of_iso
       (Functor.map_isZero (SheafOfModules.evaluation X.ringCatSheaf (op U)) hq)
       (affineOpenHypercohomologyIso X E hE U hU q))
@@ -69,9 +71,9 @@ theorem subsingleton_hom_singleExtensionByZeroUnit_of_isAffineOpen
     (U : X.Opens) (hU : U ∈ X.affineOpens) (q : ℤ)
     (hq : IsZero ((DerivedCategory.homologyFunctor X.Modules q).obj E)) :
     Subsingleton
-      (Stacks.Sites.ExtensionByZero.singleExtensionByZeroUnit X.zariskiRingedSite U ⟶ E⟦q⟧) :=
+      (Stacks.Sites.ExtensionByZero.singleExtensionByZeroUnit (AlgebraicGeometry.Scheme.zariskiRingedSite X) U ⟶ E⟦q⟧) :=
   Stacks.Sites.ExtensionByZero.subsingleton_hom_singleExtensionByZeroUnit_of_isZero
-    X.zariskiRingedSite U E q
+    (AlgebraicGeometry.Scheme.zariskiRingedSite X) U E q
     (isZero_homology_derivedSectionsOverObject_of_isAffineOpen X E hE U hU q hq)
 
 /-- **Morphisms from `(j_{U!} 𝒪_U)^{⊕t}` vanish over an affine open.**  If `H^q(E) = 0` then every
@@ -82,13 +84,14 @@ theorem subsingleton_hom_cofan_singleExtensionByZeroUnit_of_isAffineOpen
     (U : X.Opens) (hU : U ∈ X.affineOpens) (q : ℤ)
     (hq : IsZero ((DerivedCategory.homologyFunctor X.Modules q).obj E)) {ι : Type*}
     (c : Cofan (fun _ : ι =>
-      Stacks.Sites.ExtensionByZero.singleExtensionByZeroUnit X.zariskiRingedSite U))
+      Stacks.Sites.ExtensionByZero.singleExtensionByZeroUnit (AlgebraicGeometry.Scheme.zariskiRingedSite X) U))
     (hc : IsColimit c) :
     Subsingleton (c.pt ⟶ E⟦q⟧) :=
   Stacks.Sites.ExtensionByZero.subsingleton_hom_cofan_singleExtensionByZeroUnit_of_isZero
-    X.zariskiRingedSite U c hc E q
+    (AlgebraicGeometry.Scheme.zariskiRingedSite X) U c hc E q
     (isZero_homology_derivedSectionsOverObject_of_isAffineOpen X E hE U hU q hq)
 
 end AlgebraicGeometry
 
 end
+end Stacks

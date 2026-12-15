@@ -36,13 +36,15 @@ of the coproduct of presheaves. Transporting cocones instead would require ident
 `Discrete.functor (fun i ↦ (presheafToSheaf J A).obj (G i).obj)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w' w v₂ u₂ v u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {A : Type u₂}
   [Category.{v₂} A] [HasWeakSheafify J A] {I : Type w} (G : I → Sheaf J A) [HasCoproduct G]
@@ -69,7 +71,7 @@ theorem isIso_presheafToSheaf_map_sigmaPresheafComparison :
       adj.right_triangle_components (G i)
     have e2 : (sheafToPresheaf J A).map (inv (ε i)) ≫
         (sheafToPresheaf J A).map (ε i) = 𝟙 _ := by
-      rw [← Functor.map_comp, IsIso.inv_hom_id, Functor.map_id]
+      rw [← Functor.map_comp, IsIso.inv_hom_id, CategoryTheory.Functor.map_id]
     have : IsIso ((sheafToPresheaf J A).map (ε i)) := inferInstance
     exact (cancel_mono ((sheafToPresheaf J A).map (ε i))).mp (e1.trans e2.symm)
   have hιcomp : ∀ i, Sigma.ι (fun j ↦ (G j).obj) i ≫ sigmaPresheafComparison G =
@@ -95,7 +97,7 @@ theorem isIso_presheafToSheaf_map_sigmaPresheafComparison :
         (adj.unit.app P ≫ (sheafToPresheaf J A).map Φ) ≫ (sheafToPresheaf J A).map Ψ := by
       rw [Adjunction.homEquiv_unit, Functor.map_comp, Category.assoc]
     have hR1 : adj.homEquiv P (L.obj P) (𝟙 (L.obj P)) = adj.unit.app P := by
-      rw [Adjunction.homEquiv_unit, Functor.map_id]
+      rw [Adjunction.homEquiv_unit, CategoryTheory.Functor.map_id]
       exact Category.comp_id _
     rw [hL1, hR1, hΦhom]
     refine Sigma.hom_ext _ _ fun i => ?_
@@ -135,3 +137,4 @@ end Concrete
 end CategoryTheory.Sheaf
 
 end
+end Stacks

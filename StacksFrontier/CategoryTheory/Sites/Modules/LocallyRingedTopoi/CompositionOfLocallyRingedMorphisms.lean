@@ -31,9 +31,10 @@ The three ringed topoi have independent site and section universes.
 * [Stacks Project, Tag 04IG](https://stacks.math.columbia.edu/tag/04IG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.ToposPullback
 
 universe v u w v' u' w' v'' u'' w''
@@ -99,3 +100,4 @@ end RingedToposHom
 end AlgebraicGeometry
 
 end
+end Stacks

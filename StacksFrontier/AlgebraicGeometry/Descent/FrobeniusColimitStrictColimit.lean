@@ -59,9 +59,10 @@ linked objects to identities (`CategoryTheory.EndoColim.SendsLinksToEqToHom`).
 * [Stacks Project, Tag 0EXA](https://stacks.math.columbia.edu/tag/0EXA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
@@ -75,7 +76,7 @@ variable {C : Type u} [Category.{v} C] {F : C ⥤ C}
 for some `k`, that is, when `E` and `G` become the same object at a common level of the
 diagram `C →F C →F ⋯`. -/
 def Linked (A B : EndoColim F) : Prop :=
-  ∃ k : ℕ, (F.endoIter (B.stage + k)).obj A.obj = (F.endoIter (A.stage + k)).obj B.obj
+  ∃ k : ℕ, ((Functor.endoIter F (B.stage + k))).obj A.obj = ((Functor.endoIter F (A.stage + k))).obj B.obj
 
 /-- Every object of `colim_F C` is linked to itself. -/
 lemma Linked.refl (A : EndoColim F) : Linked A A := ⟨0, rfl⟩
@@ -86,7 +87,7 @@ lemma Linked.symm {A B : EndoColim F} (h : Linked A B) : Linked B A :=
 
 /-- Iterates of `F` with equal exponents agree. -/
 lemma endoIter_obj_congr (E : C) {a b : ℕ} (h : a = b) :
-    (F.endoIter a).obj E = (F.endoIter b).obj E := by
+    ((Functor.endoIter F a)).obj E = ((Functor.endoIter F b)).obj E := by
   rw [h]
 
 /-- Linking is transitive. -/
@@ -102,13 +103,13 @@ lemma Linked.trans {A B D : EndoColim F} (h₁ : Linked A B) (h₂ : Linked B D)
 
 /-- An object and its image under `F` placed one stage higher are linked. -/
 lemma linked_shift (E : C) (n : ℕ) : Linked (⟨E, n⟩ : EndoColim F) ⟨F.obj E, n + 1⟩ :=
-  ⟨0, (F.endoIter_obj_obj (n + 0) E).symm⟩
+  ⟨0, ((Functor.endoIter_obj_obj F (n + 0) E)).symm⟩
 
 /-- **Two presentations by transports of objects present the same morphism**, whatever the
 levels. -/
 lemma Hom.of_eqToHom_eq {A B : EndoColim F} {k l : ℕ}
-    (h : (F.endoIter (B.stage + k)).obj A.obj = (F.endoIter (A.stage + k)).obj B.obj)
-    (h' : (F.endoIter (B.stage + l)).obj A.obj = (F.endoIter (A.stage + l)).obj B.obj) :
+    (h : ((Functor.endoIter F (B.stage + k))).obj A.obj = ((Functor.endoIter F (A.stage + k))).obj B.obj)
+    (h' : ((Functor.endoIter F (B.stage + l))).obj A.obj = ((Functor.endoIter F (A.stage + l))).obj B.obj) :
     Hom.of k (eqToHom h) = Hom.of l (eqToHom h') := by
   refine Hom.of_eq_of _ _ l k (by omega) ?_
   simp only [endoRaise_eqToHom, endoHomCast_eqToHom]
@@ -121,7 +122,7 @@ noncomputable def link {A B : EndoColim F} (h : Linked A B) : A ⟶ B :=
 /-- The canonical morphism between linked objects is presented by the identity of their common
 value at any level `k` where they agree. -/
 lemma link_eq_of {A B : EndoColim F} (h : Linked A B) (k : ℕ)
-    (hk : (F.endoIter (B.stage + k)).obj A.obj = (F.endoIter (A.stage + k)).obj B.obj) :
+    (hk : ((Functor.endoIter F (B.stage + k))).obj A.obj = ((Functor.endoIter F (A.stage + k))).obj B.obj) :
     link h = Hom.of k (eqToHom hk) :=
   Hom.of_eqToHom_eq _ _
 
@@ -170,24 +171,24 @@ lemma shiftStepInv_eq_link (E : C) (n : ℕ) :
 /-- The object `(F^{m + k}E, n + m + k)`, the source of the stage morphism decomposing a morphism
 `(E, n) ⟶ (G, m)` presented at level `k`. -/
 abbrev decompSource (A B : EndoColim F) (k : ℕ) : EndoColim F :=
-  ⟨(F.endoIter (B.stage + k)).obj A.obj, A.stage + B.stage + k⟩
+  ⟨((Functor.endoIter F (B.stage + k))).obj A.obj, A.stage + B.stage + k⟩
 
 /-- The object `(F^{n + k}G, n + m + k)`, the target of the stage morphism decomposing a morphism
 `(E, n) ⟶ (G, m)` presented at level `k`. -/
 abbrev decompTarget (A B : EndoColim F) (k : ℕ) : EndoColim F :=
-  ⟨(F.endoIter (A.stage + k)).obj B.obj, A.stage + B.stage + k⟩
+  ⟨((Functor.endoIter F (A.stage + k))).obj B.obj, A.stage + B.stage + k⟩
 
 /-- The witness at level `0` that `A` is linked to `decompSource A B k`. -/
 private lemma decompSource_eq (A B : EndoColim F) (k : ℕ) :
-    (F.endoIter ((decompSource A B k).stage + 0)).obj A.obj =
-      (F.endoIter (A.stage + 0)).obj (decompSource A B k).obj :=
+    ((Functor.endoIter F ((decompSource A B k).stage + 0))).obj A.obj =
+      ((Functor.endoIter F (A.stage + 0))).obj (decompSource A B k).obj :=
   (endoIter_obj_endoIter_obj_of_eq F (N := A.stage + 0) (a := B.stage + k)
     (b := A.stage + B.stage + k + 0) (by omega) A.obj).symm
 
 /-- The witness at level `0` that `decompTarget A B k` is linked to `B`. -/
 private lemma decompTarget_eq (A B : EndoColim F) (k : ℕ) :
-    (F.endoIter (B.stage + 0)).obj (decompTarget A B k).obj =
-      (F.endoIter ((decompTarget A B k).stage + 0)).obj B.obj :=
+    ((Functor.endoIter F (B.stage + 0))).obj (decompTarget A B k).obj =
+      ((Functor.endoIter F ((decompTarget A B k).stage + 0))).obj B.obj :=
   endoIter_obj_endoIter_obj_of_eq F (N := B.stage + 0) (a := A.stage + k)
     (b := A.stage + B.stage + k + 0) (by omega) B.obj
 
@@ -206,7 +207,7 @@ lemma linked_decompTarget (A B : EndoColim F) (k : ℕ) : Linked (decompTarget A
 morphism `(E, n) ⟶ (F^{m + k}E, N)`, followed by the stage-`N` image of `f`, followed by the
 canonical morphism `(F^{n + k}G, N) ⟶ (G, m)`, where `N = n + m + k`. -/
 lemma Hom.of_eq_link_comp_stageHomOf {A B : EndoColim F} (k : ℕ)
-    (f : (F.endoIter (B.stage + k)).obj A.obj ⟶ (F.endoIter (A.stage + k)).obj B.obj) :
+    (f : ((Functor.endoIter F (B.stage + k))).obj A.obj ⟶ ((Functor.endoIter F (A.stage + k))).obj B.obj) :
     Hom.of k f = link (linked_decompSource A B k) ≫
       stageHomOf F (A.stage + B.stage + k) f ≫ link (linked_decompTarget A B k) := by
   rw [link_eq_of _ 0 (decompSource_eq A B k), link_eq_of _ 0 (decompTarget_eq A B k), stageHomOf]
@@ -236,7 +237,7 @@ lemma functor_ext_of_stage {M M' : EndoColim F ⥤ D} (hM : SendsLinksToEqToHom 
     (hM' : SendsLinksToEqToHom M') (h : ∀ n, stageFunctor F n ⋙ M = stageFunctor F n ⋙ M') :
     M = M' := by
   have hobj : ∀ A : EndoColim F, M.obj A = M'.obj A := fun A ↦ Functor.congr_obj (h A.stage) A.obj
-  refine Functor.ext hobj (fun A B u ↦ ?_)
+  refine CategoryTheory.Functor.ext hobj (fun A B u ↦ ?_)
   obtain ⟨k, f, rfl⟩ := Hom.exists_of (u : Hom A B)
   rw [Hom.of_eq_link_comp_stageHomOf]
   obtain ⟨e₁, he₁⟩ := hM _ _ (linked_decompSource A B k)
@@ -355,7 +356,7 @@ lemma sendsLinksToEqToHom_toStrict_comp {D : Type*} [Category D] (K : Strict F �
 
 /-- Picking representatives and then taking classes is the identity of the strict colimit. -/
 lemma strictOut_comp_toStrict : strictOut (F := F) ⋙ toStrict F = 𝟭 (Strict F) := by
-  refine Functor.ext toStrict_obj_strictOut_obj (fun q q' u ↦ ?_)
+  refine CategoryTheory.Functor.ext toStrict_obj_strictOut_obj (fun q q' u ↦ ?_)
   refine (strictOut (F := F)).map_injective ?_
   rw [Functor.comp_map, toStrict_map_hom, Functor.map_comp, Functor.map_comp,
     strict_eqToHom_hom, strict_eqToHom_hom, Functor.id_map]
@@ -365,7 +366,7 @@ to identities. -/
 lemma toStrict_comp_strictOut_comp {D : Type*} [Category D] (M : EndoColim F ⥤ D)
     (hM : SendsLinksToEqToHom M) :
     toStrict F ⋙ strictOut (F := F) ⋙ M = M := by
-  refine Functor.ext (fun A ↦ (hM _ _ (linked_strictOut_toStrict A)).choose) (fun A B u ↦ ?_)
+  refine CategoryTheory.Functor.ext (fun A ↦ (hM _ _ (linked_strictOut_toStrict A)).choose) (fun A B u ↦ ?_)
   obtain ⟨e₁, he₁⟩ := hM _ _ (linked_strictOut_toStrict A)
   obtain ⟨e₂, he₂⟩ := hM B ((strictOut (F := F)).obj ((toStrict F).obj B))
     (linked_strictOut_toStrict B).symm
@@ -375,7 +376,7 @@ lemma toStrict_comp_strictOut_comp {D : Type*} [Category D] (M : EndoColim F ⥤
 variable (F) in
 /-- **`colim_F C` is equivalent to its strict model.** -/
 noncomputable def strictEquivalence : EndoColim F ≌ Strict F :=
-  Equivalence.mk (toStrict F) strictOut
+  CategoryTheory.Equivalence.mk (toStrict F) strictOut
     (NatIso.ofComponents (fun A ↦ linkIso (linked_strictOut_toStrict A).symm) (fun {A B} u ↦ by
       rw [Functor.comp_map, toStrict_map_hom]
       simp))
@@ -395,7 +396,7 @@ noncomputable def strictStage (n : ℕ) : C ⥤ Strict F :=
 /-- **The stage functors into the strict colimit form a strict cocone**: pulling back along `F`
 and placing at the stage `n + 1` is placing at the stage `n`, as an equality of functors. -/
 lemma strictStage_compat (n : ℕ) : F ⋙ strictStage F (n + 1) = strictStage F n := by
-  refine Functor.ext (fun E ↦ toStrict_obj_eq (linked_shift E n).symm) (fun E G g ↦ ?_)
+  refine CategoryTheory.Functor.ext (fun E ↦ toStrict_obj_eq (linked_shift E n).symm) (fun E G g ↦ ?_)
   have hnat := shiftStepHom_naturality' F n g
   rw [shiftStepHom_eq_link, shiftStepHom_eq_link] at hnat
   have key : stageHomOf F (n + 1) (F.map g) =
@@ -431,7 +432,7 @@ include hG in
 /-- For a strict cocone `G`, placing `F^k X` at the stage `n + k` is placing `X` at the stage
 `n`. -/
 lemma stage_endoIter_obj (n : ℕ) : ∀ (k : ℕ) (X : C),
-    (G (n + k)).obj ((F.endoIter k).obj X) = (G n).obj X
+    (G (n + k)).obj (((Functor.endoIter F k)).obj X) = (G n).obj X
   | 0, _ => rfl
   | k + 1, X => (Functor.congr_obj (hG (n + k)) _).trans (stage_endoIter_obj n k X)
 
@@ -462,7 +463,7 @@ lemma sendsLinksToEqToHom_ofStrict_desc :
   obtain ⟨k, hk⟩ := id hl
   have e : (G A.stage).obj A.obj = (G B.stage).obj B.obj :=
     (stage_endoIter_obj G hG A.stage (B.stage + k) A.obj).symm.trans
-      ((congrArg (fun t ↦ (G t).obj ((F.endoIter (B.stage + k)).obj A.obj))
+      ((congrArg (fun t ↦ (G t).obj (((Functor.endoIter F (B.stage + k))).obj A.obj))
         (show A.stage + (B.stage + k) = B.stage + (A.stage + k) by omega)).trans
         ((congrArg (G (B.stage + (A.stage + k))).obj hk).trans
           (stage_endoIter_obj G hG B.stage (A.stage + k) B.obj)))
@@ -484,7 +485,7 @@ variable (F)
 /-- The sequential diagram `C →F C →F ⋯` in the category of small categories, each copy of `C`
 being replaced by the equivalent small category `AsSmall C`. -/
 noncomputable abbrev catDiagram : ℕ ⥤ Cat.{max w v u, max w v u} :=
-  endoSequence (Cat.asSmallFunctor.{w, v, u}.map F.toCatHom)
+  Limits.endoSequence (Cat.asSmallFunctor.{w, v, u}.map F.toCatHom)
 
 /-- The colimit of `C →F C →F ⋯` in `Cat`. -/
 noncomputable abbrev catColimit : Cat.{max w v u, max w v u} :=
@@ -492,13 +493,13 @@ noncomputable abbrev catColimit : Cat.{max w v u, max w v u} :=
 
 /-- The colimit leg at the stage `n`, as a functor out of `C`. -/
 noncomputable def catStage (n : ℕ) : C ⥤ catColimit.{w} F :=
-  AsSmall.up ⋙ (endoColimitι (Cat.asSmallFunctor.{w, v, u}.map F.toCatHom) n).toFunctor
+  AsSmall.up ⋙ (Limits.endoColimitι (Cat.asSmallFunctor.{w, v, u}.map F.toCatHom) n).toFunctor
 
 /-- The colimit legs form a strict cocone. -/
 lemma catStage_compat (n : ℕ) : F ⋙ catStage.{w} F (n + 1) = catStage.{w} F n :=
   congrArg (fun K ↦ AsSmall.up ⋙ K)
     (congrArg Cat.Hom.toFunctor
-      (comp_endoColimitι_succ (Cat.asSmallFunctor.{w, v, u}.map F.toCatHom) n))
+      (Limits.comp_endoColimitι_succ (Cat.asSmallFunctor.{w, v, u}.map F.toCatHom) n))
 
 /-- **The comparison functor from the colimit category `colim_F C` of Stacks Tag 0EXA to the
 colimit of `C →F C →F ⋯` in `Cat`**: on the stage-`n` copy of `C` it is the colimit leg at the
@@ -543,7 +544,7 @@ lemma strictLeg_compat (n : ℕ) :
 /-- The functor from the colimit in `Cat` to the strict model, induced by the strict cocone of
 stage functors. -/
 noncomputable def catColimitToStrict : catColimit.{w} F ⥤ Strict F :=
-  (endoColimitDesc (Cat.asSmallFunctor.{w, v, u}.map F.toCatHom) (strictLeg.{w} F)
+  (Limits.endoColimitDesc (Cat.asSmallFunctor.{w, v, u}.map F.toCatHom) (strictLeg.{w} F)
     (strictLeg_compat.{w} F)).toFunctor ⋙ AsSmall.down
 
 /-- The colimit leg at the stage `n` followed by the functor to the strict model is the stage-`n`
@@ -552,14 +553,14 @@ lemma catStage_comp_catColimitToStrict (n : ℕ) :
     catStage.{w} F n ⋙ catColimitToStrict.{w} F = strictStage F n :=
   congrArg (fun K ↦ AsSmall.up ⋙ K ⋙ AsSmall.down)
     (congrArg Cat.Hom.toFunctor
-      (endoColimitι_comp_endoColimitDesc (Cat.asSmallFunctor.{w, v, u}.map F.toCatHom)
+      (Limits.endoColimitι_comp_endoColimitDesc (Cat.asSmallFunctor.{w, v, u}.map F.toCatHom)
         (strictLeg.{w} F) (strictLeg_compat.{w} F) n))
 
 /-- The functor from the colimit in `Cat` to the strict model and back is the identity. -/
 lemma catColimitToStrict_comp_strictToCatColimit :
     catColimitToStrict.{w} F ⋙ strictToCatColimit.{w} F = 𝟭 _ := by
   have h : (catColimitToStrict.{w} F ⋙ strictToCatColimit.{w} F).toCatHom = 𝟙 _ :=
-    endoColimit_hom_ext (Cat.asSmallFunctor.{w, v, u}.map F.toCatHom) (fun n ↦ by
+    Limits.endoColimit_hom_ext (Cat.asSmallFunctor.{w, v, u}.map F.toCatHom) (fun n ↦ by
       refine Cat.ext ?_
       change AsSmall.down ⋙ (catStage.{w} F n ⋙ catColimitToStrict.{w} F) ⋙
           strictToCatColimit.{w} F = AsSmall.down ⋙ catStage.{w} F n
@@ -575,7 +576,7 @@ lemma strictToCatColimit_comp_catColimitToStrict :
 
 /-- The functor from the strict model to the colimit in `Cat` is an equivalence. -/
 instance : (strictToCatColimit.{w} F).IsEquivalence :=
-  (Equivalence.mk (strictToCatColimit.{w} F) (catColimitToStrict.{w} F)
+  (CategoryTheory.Equivalence.mk (strictToCatColimit.{w} F) (catColimitToStrict.{w} F)
     (eqToIso (strictToCatColimit_comp_catColimitToStrict.{w} F).symm)
     (eqToIso (catColimitToStrict_comp_strictToCatColimit.{w} F))).isEquivalence_functor
 
@@ -602,3 +603,4 @@ end Cat
 end CategoryTheory.EndoColim
 
 end
+end Stacks

@@ -63,8 +63,8 @@ variable (C : ChowSituation.{u}) {P Y : Scheme.{u}} (sP : P ⟶ C.S) [LocallyOfF
 
 /-- The restriction of a smooth morphism to a connected component of its source is smooth. -/
 instance smooth_resConnectedComponent [IsLocallyNoetherian P] [IsLocallyNoetherian Y]
-    (k : _root_.ConnectedComponents P) : Smooth (g.resConnectedComponent k) := by
-  unfold Scheme.Hom.resConnectedComponent
+    (k : _root_.ConnectedComponents P) : Smooth ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent g k)) := by
+  unfold AlgebraicGeometry.Scheme.Hom.resConnectedComponent
   infer_instance
 
 /-- The flat pullback class `g^* ∈ A^*(P ⟶ Y)^∧` of a smooth morphism `g`: on a connected
@@ -74,11 +74,11 @@ def smoothPullbackCompletedClass :
     completedBivariantGroup C (gysinSystemOfInvertible C) sP sY g hg :=
   letI : IsLocallyNoetherian P := LocallyOfFiniteType.isLocallyNoetherian sP
   letI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
-  fun k ↦ DirectSum.of _ (-(g.smoothComponentDimension k : ℤ))
-    (flatPullbackBivariantClassOfInvertible C ((P.connectedComponentOpens k).ι ≫ sP)
-      ((Y.connectedComponentOpens (g.continuous.connectedComponentsMap k)).ι ≫ sY)
-      (g.resConnectedComponent k) (g.resConnectedComponent_comp_ι_comp hg k)
-      (g.smoothComponentDimension k) (g.relativeDimension_resConnectedComponent_of_smooth k))
+  fun k ↦ DirectSum.of _ (-((AlgebraicGeometry.Scheme.Hom.smoothComponentDimension g k) : ℤ))
+    (flatPullbackBivariantClassOfInvertible C (((AlgebraicGeometry.Scheme.connectedComponentOpens P k)).ι ≫ sP)
+      (((AlgebraicGeometry.Scheme.connectedComponentOpens Y (g.continuous.connectedComponentsMap k))).ι ≫ sY)
+      ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent g k)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp g) hg k)
+      ((AlgebraicGeometry.Scheme.Hom.smoothComponentDimension g k)) ((AlgebraicGeometry.Scheme.Hom.relativeDimension_resConnectedComponent_of_smooth g k)))
 
 end SmoothPullback
 
@@ -105,16 +105,16 @@ theorem closedImm_closedProj : F.closedImm ≫ F.closedProj = f := by
 regular, for `U` locally Noetherian. -/
 @[sga "6 0 3.2" "special case", sga "6 VIII 1.1" "special case"]
 theorem isRegularImmersion_closedImm [IsLocallyNoetherian F.closedAmbient]
-    (hf : IsLocalCompleteIntersectionMorphism f) :
+    (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) :
     Stacks.AlgebraicGeometry.RegularIdealSheaf.IsRegularImmersion F.closedImm :=
   (Stacks.AlgebraicGeometry.RegularIdealSheaf.isRegularImmersion_iff_isKoszulRegularImmersion
-    F.closedImm).2 (isKoszulRegularImmersion_of_koszul_comp_smooth F.closedImm F.closedProj
+    F.closedImm).2 (AlgebraicGeometry.isKoszulRegularImmersion_of_koszul_comp_smooth F.closedImm F.closedProj
       (by rwa [F.closedImm_closedProj]))
 
 /-- The normal sheaf `𝒩_{X/U} = 𝒞_{X/U}^∨` of the regular immersion `i' : X ⟶ U`, as a virtual
 normal sheaf. -/
 def normalBundle [IsLocallyNoetherian X] [IsLocallyNoetherian F.closedAmbient]
-    (hf : IsLocalCompleteIntersectionMorphism f) : VirtualNormalBundle F.closedImm :=
+    (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) : VirtualNormalBundle F.closedImm :=
   VirtualNormalBundle.ofIsRegularImmersion F.closedImm (F.isRegularImmersion_closedImm hf)
 
 variable (C : ChowSituation.{u}) (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sY : Y ⟶ C.S)
@@ -137,7 +137,7 @@ theorem closedImm_comp_closedAmbientStructure (hfs : f ≫ sY = sX) :
 
 /-- The class `i^! = c(X ⟶ U, 𝒩_{X/U}) ∈ A^*(X ⟶ U)^∧` of the normal sheaf of the regular
 immersion `i' : X ⟶ U`. -/
-def immersionGysinClass (hfs : f ≫ sY = sX) (hf : IsLocalCompleteIntersectionMorphism f) :
+def immersionGysinClass (hfs : f ≫ sY = sX) (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) :
     completedBivariantGroup C (gysinSystemOfInvertible C) sX (F.closedAmbientStructure C sY)
       F.closedImm (F.closedImm_comp_closedAmbientStructure C sX sY hfs) :=
   letI := LocallyOfFiniteType.isLocallyNoetherian sX
@@ -159,7 +159,7 @@ section Gysin
 
 variable (C : ChowSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
   (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (f : X ⟶ Y) [LocallyOfFiniteType f] (hfs : f ≫ sY = sX)
-  (hf : IsLocalCompleteIntersectionMorphism f) (F : SmoothFactorization f)
+  (hf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) (F : SmoothFactorization f)
 
 /-- The Gysin map `f^! = i^! ∘ g^* ∈ A^*(X ⟶ Y)^∧` of a local complete intersection morphism
 `f : X ⟶ Y` of schemes locally of finite type over `S`, for a factorization `F` of `f` as an

@@ -57,16 +57,16 @@ namespace Stacks.EtaleCohomology
 
 section Plane
 
-variable (k' : Type u) [Field k'] [Fintype k'] (B : BigEtaleSite.{u})
-  (hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
-  (hL : schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
+variable (k' : Type u) [Field k'] [Fintype k'] (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (hS : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
+  (hL : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
 
 local notation "𝔸f" => affineLineStructureMap k'
 
 /-- **Laumon's plane is the fibre product `𝔸¹_x ×_{k'} 𝔸¹_t`**: the comparison isomorphism
 `Spec k'[x][t] ≅ 𝔸¹ ×_{k'} 𝔸¹`, whose components are `pr₁` and `pr₂`. -/
 def laumonPlaneIso :
-    Spec (.of (Polynomial (Polynomial k'))) ≅ pullback 𝔸f 𝔸f :=
+    Spec (.of (Polynomial (Polynomial k'))) ≅ Limits.pullback 𝔸f 𝔸f :=
   (isPullback_laumonFamilyPr₁_laumonFamilyProjection k' B hS hL).isoPullback
 
 omit [Fintype k'] in
@@ -116,12 +116,12 @@ attribute [local instance] Sheaf.monoidalCategory isMonoidal_W_etaleModules
   etaleModuleInverseImageSheafPullbackMonoidal
 
 variable (k' : Type u) [Field k'] [Fintype k'] (Λ : Type) [CommRing Λ] [Finite Λ]
-  (ψ : AddChar k' Λ) (B : BigEtaleSite.{u})
-  (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k')).obj (cover k' (Polynomial k') Polynomial.X))
-  (hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
-  (hL : schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
-  (z : GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
-  (pK : (finiteEtaleFiberFunctor z).obj
+  (ψ : AddChar k' Λ) (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k')).obj (cover k' (Polynomial k') Polynomial.X))
+  (hS : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
+  (hL : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
+  (z : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
+  (pK : (AlgebraicGeometry.finiteEtaleFiberFunctor z).obj
     (cover k' (Polynomial (Polynomial k')) (Polynomial.C Polynomial.X * Polynomial.X)))
 
 local notation "𝔸f" => affineLineStructureMap k'
@@ -135,7 +135,7 @@ theorem nonempty_laumonPlaneIso_inverseImage_fourierKernel_iso :
       artinSchreierLevelSheaf k' (Polynomial (Polynomial k'))
         (Polynomial.C Polynomial.X * Polynomial.X) Λ ψ B hS z pK) := by
   have key : ∀ (g : Polynomial (Polynomial k')) (hg : laumonPlaneMulAlgHom k' Polynomial.X = g)
-      (p : (finiteEtaleFiberFunctor z).obj (cover k' (Polynomial (Polynomial k')) g)),
+      (p : (AlgebraicGeometry.finiteEtaleFiberFunctor z).obj (cover k' (Polynomial (Polynomial k')) g)),
       Nonempty ((etaleModuleInverseImage.{u, 0} Λ
           (Spec.map (CommRingCat.ofHom (laumonPlaneMulAlgHom k').toRingHom))).obj
           (affineLineArtinSchreierSheaf k' Λ ψ B p₀) ≅
@@ -181,7 +181,7 @@ attribute [local instance] Sheaf.monoidalCategory isMonoidal_W_etaleModules
   etaleModuleInverseImage_preservesFiniteColimits
 
 variable (k' : Type u) [Field k'] [Fintype k'] (Λ : Type) [CommRing Λ] [Finite Λ]
-  (ψ : AddChar k' Λ) (B : BigEtaleSite.{u})
+  (ψ : AddChar k' Λ) (B : AlgebraicGeometry.BigEtaleSite.{u})
 
 local notation "𝔸f" => affineLineStructureMap k'
 
@@ -194,14 +194,14 @@ plane is the fibre product `𝔸¹ ×_{k'} 𝔸¹`, on which the Fourier kernel 
 along the comparison isomorphism and the independence of the compactification
 ([Stacks, Tag 0F7L] and [Stacks, Tag 0F7I]) identify the two `R¹pr₂!`. -/
 theorem nonempty_homology_fourierTransform_iso_laumonFamily
-    (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k')).obj
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k')).obj
       (cover k' (Polynomial k') Polynomial.X))
-    (j : CompactificationOf (Over.mk (affineLineStructureMap k')))
-    (hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
-    (hL : schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
-    (jg : CompactificationOf (Over.mk (B.inclusion.map (laumonFamilyProjection k' B hS hL))))
-    (z : GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
-    (pK : (finiteEtaleFiberFunctor z).obj (cover k' (Polynomial (Polynomial k'))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k')))
+    (hS : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
+    (hL : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
+    (jg : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map (laumonFamilyProjection k' B hS hL))))
+    (z : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
+    (pK : (AlgebraicGeometry.finiteEtaleFiberFunctor z).obj (cover k' (Polynomial (Polynomial k'))
       (Polynomial.C Polynomial.X * Polynomial.X)))
     (F : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k')))) :
     Nonempty ((DerivedCategory.Plus.homologyFunctor _ 1).obj

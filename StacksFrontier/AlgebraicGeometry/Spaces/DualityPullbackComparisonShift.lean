@@ -24,23 +24,25 @@ All in the namespace `AlgebraicGeometry.Space.PullbackComparisonData`.
 * [Stacks Project, Tag 0E5P](https://stacks.math.columbia.edu/tag/0E5P)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.derivedCategoryB_isQuasicoherentOnSite_isStableUnderShift
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.ObjectProperty
 open scoped CategoryTheory.Prod
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace PullbackComparisonData
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y}
   [HasSheafify (smallEtaleRingedSite B S hS X.obj X.property).J AddCommGrpCat.{u}]
   [(smallEtaleRingedSite B S hS X.obj X.property).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -69,7 +71,7 @@ theorem projectionFormulaNatTrans_eq (E : QuasicoherentDerivedCategory.{u, u} B 
           Functor.whiskerLeft D.pullback (D.tensorX.flip.map (D.adj.counit.app E)))
           D.pushforward := by
   refine NatTrans.ext (funext fun K => ?_)
-  refine (adjunctionTensorMap_eq_unit_comp _ _ _ _ _ _).trans ?_
+  refine (CategoryTheory.adjunctionTensorMap_eq_unit_comp _ _ _ _ _ _).trans ?_
   simp [tensorPullbackComparisonFlip]
 
 /-- The source of Equation 86.7.0.1 commutes with translation when derived pullback and the
@@ -194,3 +196,4 @@ end PullbackComparisonData
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -70,11 +70,13 @@ endpoints named by the source and target maps, which are only heterogeneously eq
 * [Stacks Project, Tag 06K3](https://stacks.math.columbia.edu/tag/06K3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -88,11 +90,11 @@ unfolding chain is what lets the ordinary tactics see through it. -/
 attribute [local implicit_reducible] Bicategory.InducedBicategory fibredCategory
   CategoryTheory.Functor.toPseudofunctor'
   CategoryTheory.pseudofunctorOfIsLocallyDiscrete Quiver.Hom.toLoc
-  BasedCategory.ofFunctor Grpd.forgetToCat Grpd.of typeToGrpd
+  BasedCategory.ofFunctor Grpd.forgetToCat Grpd.of CategoryTheory.typeToGrpd
   Pseudofunctor.CoGrothendieck.forget Pseudofunctor.CoGrothendieck.ι
   AlgebraicSpaces.fiberProduct GroupoidInAlgebraicSpaces.toGroupoidInFunctors
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
@@ -132,8 +134,8 @@ private theorem associatedMap_comp_obj
         ((associatedMap C S hS b).val.hom).obj
           (((associatedMap C S hS a).val.hom).obj x) := by
   intro x
-  apply (PresheafOfCategories.objEquiv
-    ((H ⋙ typeToGrpd) ⋙ Grpd.forgetToCat)).injective
+  apply (CategoryTheory.PresheafOfCategories.objEquiv
+    ((H ⋙ CategoryTheory.typeToGrpd) ⋙ Grpd.forgetToCat)).injective
   apply Sigma.ext
   · change ((associatedMap C S hS (a ≫ b)).val.hom.obj x).base = _
     calc
@@ -179,7 +181,7 @@ private theorem associatedMap_comp_obj
 endpoints. -/
 private theorem presheaf_eqToHom_base
     {D : (BigFppfOver C S hS)ᵒᵖ ⥤ Cat}
-    {x y : (presheafOfCategories D).obj} (h : x = y) :
+    {x y : (CategoryTheory.presheafOfCategories D).obj} (h : x = y) :
     (eqToHom h).base = eqToHom (congrArg (fun z => z.base) h) := by
   cases h
   rfl
@@ -188,7 +190,7 @@ private theorem presheaf_eqToHom_base
 endpoints. -/
 private theorem presheaf_conj_base
     {D : (BigFppfOver C S hS)ᵒᵖ ⥤ Cat}
-    {x x' y y' : (presheafOfCategories D).obj} (hx : x = x') (hy : y' = y) (m : x' ⟶ y') :
+    {x x' y y' : (CategoryTheory.presheafOfCategories D).obj} (hx : x = x') (hy : y' = y) (m : x' ⟶ y') :
     (eqToHom hx ≫ m ≫ eqToHom hy).base =
       eqToHom (congrArg (fun z => z.base) hx) ≫ m.base ≫
         eqToHom (congrArg (fun z => z.base) hy) := by
@@ -204,7 +206,7 @@ private theorem basedFunctor_eq_of_obj_eq_discrete
     {F : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
     {f g : 𝒳 ⥤ᵇ (fibredCategory C S hS F).val}
     (hobj : ∀ x, f.obj x = g.obj x) : f = g := by
-  apply BasedCategory.BasedFunctor.ext'
+  apply CategoryTheory.BasedCategory.BasedFunctor.ext'
   refine CategoryTheory.Functor.ext hobj ?_
   intro x y φ
   apply Pseudofunctor.CoGrothendieck.Hom.ext
@@ -227,13 +229,13 @@ are equal: evaluation preserves the pullback. -/
 private theorem pullback_eval_ext
     {F G H : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
     (f : F ⟶ H) (g : G ⟶ H) (i : (BigFppfOver C S hS)ᵒᵖ)
-    {a b : (pullback f g).obj i}
+    {a b : (Limits.pullback f g).obj i}
     (h₁ : (pullback.fst f g).app i a = (pullback.fst f g).app i b)
     (h₂ : (pullback.snd f g).app i a = (pullback.snd f g).app i b) : a = b := by
   let E := (CategoryTheory.evaluation (BigFppfOver C S hS)ᵒᵖ (Type u)).obj i
   let e := PreservesPullback.iso E f g
-  have key {X : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (k : pullback f g ⟶ X)
-      (k' : pullback (f.app i) (g.app i) ⟶ X.obj i) (hk : e.hom ≫ k' = k.app i)
+  have key {X : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (k : Limits.pullback f g ⟶ X)
+      (k' : Limits.pullback (f.app i) (g.app i) ⟶ X.obj i) (hk : e.hom ≫ k' = k.app i)
       (h : k.app i a = k.app i b) : k' (e.hom a) = k' (e.hom b) := by
     have hka (z) : k' (e.hom z) = k.app i z := congrArg (· z) hk
     rw [hka, hka, h]
@@ -320,7 +322,7 @@ private theorem associatedMap_obj_quotient
   change (quotientStackProjection G).obj y = _
   rw [quotientStackProjection_obj]
   have hobj : (⟨y.base, Discrete.as y.fiber⟩ :
-      (presheafOfGroupoids
+      (CategoryTheory.presheafOfGroupoids
         (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj) =
       ⟨x.base, a.app (Opposite.op x.base) (Discrete.as x.fiber)⟩ :=
     Pseudofunctor.CoGrothendieck.ext_iff.mpr ⟨hybase, hv⟩
@@ -339,12 +341,12 @@ form a composable pair of arrows. -/
 private theorem source_fst_eq_target_snd
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (T : BigFppfOver C S hS)
-    (p : (pullback G.source.hom G.target.hom).obj (Opposite.op T)) :
+    (p : (Limits.pullback G.source.hom G.target.hom).obj (Opposite.op T)) :
     G.source.hom.app (Opposite.op T)
         ((pullback.fst G.source.hom G.target.hom).app (Opposite.op T) p) =
       G.target.hom.app (Opposite.op T)
         ((pullback.snd G.source.hom G.target.hom).app (Opposite.op T) p) := by
-  have hc := congrArg (fun α : pullback G.source.hom G.target.hom ⟶ G.objects.obj =>
+  have hc := congrArg (fun α : Limits.pullback G.source.hom G.target.hom ⟶ G.objects.obj =>
       (α.app (Opposite.op T)) p)
     (pullback.condition (f := G.source.hom) (g := G.target.hom))
   simpa [NatTrans.comp_app] using hc
@@ -354,7 +356,7 @@ composable pair formed by its two projections. -/
 private theorem composableToPullback_app_projections
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (T : BigFppfOver C S hS)
-    (p : (pullback G.source.hom G.target.hom).obj (Opposite.op T)) :
+    (p : (Limits.pullback G.source.hom G.target.hom).obj (Opposite.op T)) :
     (composableToPullback G.source.hom G.target.hom).app (Opposite.op T)
         ⟨((pullback.fst G.source.hom G.target.hom).app (Opposite.op T) p,
             (pullback.snd G.source.hom G.target.hom).app (Opposite.op T) p),
@@ -381,7 +383,7 @@ composition of the pointwise groupoid applied to the two projections of a compos
 private theorem comp_app_eq_pointwise
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (T : BigFppfOver C S hS)
-    (p : (pullback G.source.hom G.target.hom).obj (Opposite.op T)) :
+    (p : (Limits.pullback G.source.hom G.target.hom).obj (Opposite.op T)) :
     G.comp.hom.app (Opposite.op T) p =
       G.toGroupoidInFunctors.comp.app (Opposite.op T)
         ⟨((pullback.fst G.source.hom G.target.hom).app (Opposite.op T) p,
@@ -394,7 +396,7 @@ of the second factor, read at a test object. -/
 private theorem quotientComp_source_app
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (T : BigFppfOver C S hS)
-    (p : (pullback G.source.hom G.target.hom).obj (Opposite.op T)) :
+    (p : (Limits.pullback G.source.hom G.target.hom).obj (Opposite.op T)) :
     G.source.hom.app (Opposite.op T)
       (G.comp.hom.app (Opposite.op T) p) =
     G.source.hom.app (Opposite.op T)
@@ -407,7 +409,7 @@ of the first factor, read at a test object. -/
 private theorem quotientComp_target_app
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (T : BigFppfOver C S hS)
-    (p : (pullback G.source.hom G.target.hom).obj (Opposite.op T)) :
+    (p : (Limits.pullback G.source.hom G.target.hom).obj (Opposite.op T)) :
     G.target.hom.app (Opposite.op T)
       (G.comp.hom.app (Opposite.op T) p) =
     G.target.hom.app (Opposite.op T)
@@ -472,7 +474,7 @@ fibre. -/
 private theorem vertical_rep
     {D : Type u} [Category.{v} D] (F : Dᵒᵖ ⥤ Cat.{w, w})
     (T : D) {a b : F.obj (Opposite.op T)}
-    (g : (⟨T, a⟩ : (presheafOfCategories F).obj) ⟶ ⟨T, b⟩)
+    (g : (⟨T, a⟩ : (CategoryTheory.presheafOfCategories F).obj) ⟶ ⟨T, b⟩)
     (hg : g.base = 𝟙 T) :
     ∃ f : a ⟶ b, (Pseudofunctor.CoGrothendieck.ι F.toPseudofunctor' T).map f = g := by
   rcases g with ⟨base, fiber⟩
@@ -505,7 +507,7 @@ arrow of the evaluated groupoid, with the same underlying element of the arrow s
 private theorem vertical_rep_value
     {D : Type*} [Category D] (G : Deformation.GroupoidInFunctors Dᵒᵖ)
     (T : D) {a b : G.Evaluation (Opposite.op T)}
-    (g : (⟨T, a⟩ : (presheafOfGroupoids (evaluationGroupoidFunctor G)).obj) ⟶ ⟨T, b⟩)
+    (g : (⟨T, a⟩ : (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G)).obj) ⟶ ⟨T, b⟩)
     (hg : g.base = 𝟙 T) :
     ∃ f : a ⟶ b,
       (Pseudofunctor.CoGrothendieck.ι
@@ -539,7 +541,7 @@ endpoints. -/
 private theorem quotient_arrows_comp
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (T : BigFppfOver C S hS)
-    (p : (pullback G.source.hom G.target.hom).obj (Opposite.op T))
+    (p : (Limits.pullback G.source.hom G.target.hom).obj (Opposite.op T))
     (xc x₁ x₀ : (fibredCategory C S hS G.arrows.obj).val.obj)
     (hc : (⟨xc.base, xc.fiber.as⟩ : Σ T, G.arrows.obj.obj (Opposite.op T)) =
       ⟨T, G.comp.hom.app (Opposite.op T) p⟩)
@@ -548,13 +550,13 @@ private theorem quotient_arrows_comp
     (h₀ : (⟨x₀.base, x₀.fiber.as⟩ : Σ T, G.arrows.obj.obj (Opposite.op T)) =
       ⟨T, (pullback.fst G.source.hom G.target.hom).app (Opposite.op T) p⟩)
     (gc : (⟨xc.base, G.source.hom.app (Opposite.op xc.base) xc.fiber.as⟩ :
-      (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj) ⟶
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj) ⟶
       ⟨xc.base, G.target.hom.app (Opposite.op xc.base) xc.fiber.as⟩)
     (g₁ : (⟨x₁.base, G.source.hom.app (Opposite.op x₁.base) x₁.fiber.as⟩ :
-      (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj) ⟶
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj) ⟶
       ⟨x₁.base, G.target.hom.app (Opposite.op x₁.base) x₁.fiber.as⟩)
     (g₀ : (⟨x₀.base, G.source.hom.app (Opposite.op x₀.base) x₀.fiber.as⟩ :
-      (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj) ⟶
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj) ⟶
       ⟨x₀.base, G.target.hom.app (Opposite.op x₀.base) x₀.fiber.as⟩)
     (hgc : gc.base = 𝟙 xc.base) (hg₁ : g₁.base = 𝟙 x₁.base) (hg₀ : g₀.base = 𝟙 x₀.base)
     (hvc : (G.toGroupoidInFunctors.evaluationArrowEquiv
@@ -564,13 +566,13 @@ private theorem quotient_arrows_comp
     (hv₀ : (G.toGroupoidInFunctors.evaluationArrowEquiv
       (Opposite.op x₀.base) _ _ g₀.fiber).val = x₀.fiber.as)
     (hs : (⟨xc.base, G.source.hom.app (Opposite.op xc.base) xc.fiber.as⟩ :
-      (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj) =
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj) =
       ⟨x₁.base, G.source.hom.app (Opposite.op x₁.base) x₁.fiber.as⟩)
     (hm : (⟨x₁.base, G.target.hom.app (Opposite.op x₁.base) x₁.fiber.as⟩ :
-      (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj) =
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj) =
       ⟨x₀.base, G.source.hom.app (Opposite.op x₀.base) x₀.fiber.as⟩)
     (ht : (⟨x₀.base, G.target.hom.app (Opposite.op x₀.base) x₀.fiber.as⟩ :
-      (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj) =
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj) =
       ⟨xc.base, G.target.hom.app (Opposite.op xc.base) xc.fiber.as⟩) :
     gc = eqToHom hs ≫ g₁ ≫ eqToHom hm ≫ g₀ ≫ eqToHom ht := by
   cases arrow_object_eq xc T _ hc
@@ -616,7 +618,7 @@ identifications along which the two sides of the cocycle identity are compared. 
 private theorem quotientTwoArrow_endpoint_obj_eq
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (T : BigFppfOver C S hS)
-    (p : (pullback G.source.hom G.target.hom).obj (Opposite.op T))
+    (p : (Limits.pullback G.source.hom G.target.hom).obj (Opposite.op T))
     (xc x₁ x₀ : (fibredCategory C S hS G.arrows.obj).val.obj)
     (hc : (⟨xc.base, xc.fiber.as⟩ : Σ T, G.arrows.obj.obj (Opposite.op T)) =
       ⟨T, G.comp.hom.app (Opposite.op T) p⟩)
@@ -625,15 +627,15 @@ private theorem quotientTwoArrow_endpoint_obj_eq
     (h₀ : (⟨x₀.base, x₀.fiber.as⟩ : Σ T, G.arrows.obj.obj (Opposite.op T)) =
       ⟨T, (pullback.fst G.source.hom G.target.hom).app (Opposite.op T) p⟩) :
     ((⟨xc.base, G.source.hom.app (Opposite.op xc.base) xc.fiber.as⟩ :
-          (presheafOfGroupoids
+          (CategoryTheory.presheafOfGroupoids
             (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj) =
         ⟨x₁.base, G.source.hom.app (Opposite.op x₁.base) x₁.fiber.as⟩) ∧
       ((⟨x₁.base, G.target.hom.app (Opposite.op x₁.base) x₁.fiber.as⟩ :
-          (presheafOfGroupoids
+          (CategoryTheory.presheafOfGroupoids
             (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj) =
         ⟨x₀.base, G.source.hom.app (Opposite.op x₀.base) x₀.fiber.as⟩) ∧
       ((⟨x₀.base, G.target.hom.app (Opposite.op x₀.base) x₀.fiber.as⟩ :
-          (presheafOfGroupoids
+          (CategoryTheory.presheafOfGroupoids
             (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj) =
         ⟨xc.base, G.target.hom.app (Opposite.op xc.base) xc.fiber.as⟩) := by
   let ArrowSigma := Σ T : BigFppfOver C S hS, G.arrows.obj.obj (Opposite.op T)
@@ -685,7 +687,7 @@ private theorem exists_quotientStackTwoArrow_app_eq
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (y : (fibredCategory C S hS G.arrows.obj).val.obj) :
     ∃ g : (⟨y.base, G.source.hom.app (Opposite.op y.base) y.fiber.as⟩ :
-          (presheafOfGroupoids
+          (CategoryTheory.presheafOfGroupoids
             (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj) ⟶
         ⟨y.base, G.target.hom.app (Opposite.op y.base) y.fiber.as⟩,
       g.base = 𝟙 y.base ∧
@@ -734,7 +736,7 @@ theorem quotientStackTwoArrow_cocycle
   obtain ⟨gc, hgc, hgcval, hc⟩ := exists_quotientStackTwoArrow_app_eq G xc
   obtain ⟨g₁, hg₁, hg₁val, h₁⟩ := exists_quotientStackTwoArrow_app_eq G x₁
   obtain ⟨g₀, hg₀, hg₀val, h₀⟩ := exists_quotientStackTwoArrow_app_eq G x₀
-  let p : (pullback G.source.hom G.target.hom).obj (Opposite.op x.base) :=
+  let p : (Limits.pullback G.source.hom G.target.hom).obj (Opposite.op x.base) :=
     x.fiber.as
   have hinputC := associatedMap_obj_sigma G.comp.hom x
   have hinput₁ := associatedMap_obj_sigma (pullback.snd G.source.hom G.target.hom) x
@@ -761,3 +763,4 @@ theorem quotientStackTwoArrow_cocycle
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

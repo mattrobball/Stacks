@@ -65,18 +65,18 @@ the Gysin map of the rational point is injective on `H⁰` by duality, the argum
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction Stacks.Gysin Stacks.DeRham.GysinCohomologyBaseChange
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Gysin Stacks.DeRham.GysinCohomologyBaseChange
 open AlgebraicGeometry.Scheme.Hom Stacks.AlgebraicGeometry.ConormalEquations
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 
@@ -108,10 +108,10 @@ dimension `n`, in `H^n(X, Ω^n_{X/S})`: the Gysin map of [Stacks, Tag 0G8A] at t
 [Stacks, Tag 0G86], applied to `1 ∈ H^0(Z, Ω^0_{Z/S})` read on `X`. -/
 def sectionGysinClass :
     Hgroup (structureSheafRing X.toRingedSpace) ⊤ (0 + n)
-      (relativeDifferentialForms f (((0 : ℕ) : ℤ) + (n : ℤ))) :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (((0 : ℕ) : ℤ) + (n : ℤ))) :=
   (gysinCohomologyMap (Set.range σ.base) (isClosed_range_base σ) n
     (pushforwardRelativeForms σ f ((0 : ℕ) : ℤ))
-    (relativeDifferentialForms f (((0 : ℕ) : ℤ) + (n : ℤ)))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (((0 : ℕ) : ℤ) + (n : ℤ)))
     (supportVanishing_of_formallyUnramified σ f n 0)
     (conormalGysinHom σ f 0 (conormalRank_of_formallyUnramified σ f n) ≫
       (conormalGysinTargetIso σ f n 0).hom) 0).hom (subschemeUnitClass f σ)
@@ -134,7 +134,7 @@ private theorem subschemeFormBaseChange_subschemeFormUnit {Z X S Z' X' S' : Sche
     (subschemeFormBaseChange_subschemeFormPullback i i' h g π π' t left_comm right_comm
       ((0 : ℕ) : ℤ) ⊤ _)).trans ?_
   refine (congrArg (subschemeFormPullback i' π' ((0 : ℕ) : ℤ) (g ⁻¹ᵁ ⊤))
-    (relativeDifferentialFormsPullback_one g π π' t right_comm ⊤)).trans ?_
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_one g π π' t right_comm ⊤)).trans ?_
   exact (subschemeFormUnit_eval i' π' (g ⁻¹ᵁ ⊤)).symm
 
 omit [IsClosedImmersion i] [IsClosedImmersion i'] in
@@ -171,10 +171,10 @@ smooth over `S`: the Gysin map of [Stacks, Tag 0G8A] at the `γ^0` of [Stacks, T
 applied to `1 ∈ H^0(Z, Ω^0_{Z/S})` read on `X`. -/
 def gysinUnitClass (hkos : IsKoszulRegularImmersion i) {c : ℕ} (hE : ConormalRank i c) :
     Hgroup (structureSheafRing X.toRingedSpace) ⊤ (0 + c)
-      (relativeDifferentialForms π (((0 : ℕ) : ℤ) + (c : ℤ))) :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((0 : ℕ) : ℤ) + (c : ℤ))) :=
   (gysinCohomologyMap (Set.range i.base) (isClosed_range_base i) c
     (pushforwardRelativeForms i π ((0 : ℕ) : ℤ))
-    (relativeDifferentialForms π (((0 : ℕ) : ℤ) + (c : ℤ)))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((0 : ℕ) : ℤ) + (c : ℤ)))
     (Stacks.DeRham.GysinCohomologyDeRhamKoszul.supportVanishing_relativeDifferentialForms i π hkos
       c hE 0)
     (conormalGysinHom i π 0 hE ≫ (conormalGysinTargetIso i π c 0).hom) 0).hom
@@ -263,7 +263,7 @@ theorem diagonal_koszul_and_conormalRank :
     haveI : LocallyOfFinitePresentation (pullback.diagonal f) := by
       have : LocallyOfFinitePresentation (pullback.diagonal f ≫ pullback.fst f f) := by
         rw [pullback.diagonal_fst]; infer_instance
-      exact locallyOfFinitePresentation_of_comp _ (pullback.fst f f)
+      exact AlgebraicGeometry.locallyOfFinitePresentation_of_comp _ (pullback.fst f f)
     IsKoszulRegularImmersion (pullback.diagonal f) ∧ ConormalRank (pullback.diagonal f) n := by
   have : SmoothOfRelativeDimension n (pullback.fst f f) :=
     (smoothOfRelativeDimension_isStableUnderBaseChange (n := n)).of_isPullback
@@ -288,7 +288,7 @@ theorem pullbackHgroup_diagonalGysinUnitClass (hσ : σ ≫ f = 𝟙 _) :
     haveI : LocallyOfFinitePresentation (pullback.diagonal f) := by
       have : LocallyOfFinitePresentation (pullback.diagonal f ≫ pullback.fst f f) := by
         rw [pullback.diagonal_fst]; infer_instance
-      exact locallyOfFinitePresentation_of_comp _ (pullback.fst f f)
+      exact AlgebraicGeometry.locallyOfFinitePresentation_of_comp _ (pullback.fst f f)
     haveI : Smooth f := SmoothOfRelativeDimension.smooth n f
     (pullbackHgroup (CohomologyPullbackComparison.canonical
         (pullback.lift (f ≫ σ) (𝟙 X) (by rw [Category.assoc, hσ, Category.comp_id,
@@ -304,7 +304,7 @@ theorem pullbackHgroup_diagonalGysinUnitClass (hσ : σ ≫ f = 𝟙 _) :
   have : LocallyOfFinitePresentation (pullback.diagonal f) := by
     have : LocallyOfFinitePresentation (pullback.diagonal f ≫ pullback.fst f f) := by
       rw [pullback.diagonal_fst]; infer_instance
-    exact locallyOfFinitePresentation_of_comp _ (pullback.fst f f)
+    exact AlgebraicGeometry.locallyOfFinitePresentation_of_comp _ (pullback.fst f f)
   have : Smooth f := SmoothOfRelativeDimension.smooth n f
   have hcart := isPullback_section_diagonal f σ hσ
   have hE := conormalRank_of_formallyUnramified σ f n
@@ -327,10 +327,10 @@ variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [Is
 nonzero, since `Ω^0_{Y/T} = 𝒪_Y` carries it to `1`. -/
 theorem relativeDifferentialFormsAlgebra_one_ne_zero {Y T : Scheme.{u}} (q : Y ⟶ T)
     (U : Y.Opens) [Nonempty U] :
-    (relativeDifferentialFormsAlgebra q).one.eval (op U) ≠ 0 := by
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra q).one.eval (op U) ≠ 0 := by
   intro h
-  have h1 := (deRhamAlgebras q).exteriorPieceZeroIsoUnit_one (op U)
-  rw [show (deRhamAlgebras q).exterior.one.eval (op U) = 0 from h, map_zero] at h1
+  have h1 := (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras q).exteriorPieceZeroIsoUnit_one (op U)
+  rw [show (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras q).exterior.one.eval (op U) = 0 from h, map_zero] at h1
   exact zero_ne_one (α := Γ(Y, U)) h1
 
 /-- **The image of `ξ` on a closed fibre is nonzero.** For `f : X ⟶ Spec A` proper and smooth of
@@ -373,7 +373,7 @@ theorem pullbackHgroup_sectionGysinClass_ne_zero (hσ : σ ≫ f = 𝟙 _) (m : 
     exact IsClosedImmersion.of_comp σ' f'
   have : LocallyOfFinitePresentation σ' := by
     have : LocallyOfFinitePresentation (σ' ≫ f') := by rw [hσ']; infer_instance
-    exact locallyOfFinitePresentation_of_comp σ' f'
+    exact AlgebraicGeometry.locallyOfFinitePresentation_of_comp σ' f'
   have hspec : IsClosedImmersion t :=
     IsClosedImmersion.spec_of_surjective (CommRingCat.ofHom (Ideal.Quotient.mk m))
       Ideal.Quotient.mk_surjective
@@ -395,12 +395,12 @@ theorem pullbackHgroup_sectionGysinClass_ne_zero (hσ : σ ≫ f = 𝟙 _) (m : 
   rw [key]
   -- the Gysin map of the rational point is injective on `H⁰`, by duality
   have : (show X'.Modules from pushforwardRelativeForms σ' f' (((0 : ℕ) : ℤ))).IsQuasicoherent :=
-    have := isQuasicoherent_relativeDifferentialForms (σ' ≫ f') 0
+    have := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms (σ' ≫ f') 0
     Stacks.Modules.isQuasicoherent_pushforward_of_isAffineHom σ'
-      (relativeDifferentialForms (σ' ≫ f') ((0 : ℕ) : ℤ)) inferInstance
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (σ' ≫ f') ((0 : ℕ) : ℤ)) inferInstance
   have hinj := injective_gysinCohomologyMap_zero_of_duality f' (Set.range σ'.base)
     (isClosed_range_base σ') n (pushforwardRelativeForms σ' f' (((0 : ℕ) : ℤ)))
-    (relativeDifferentialForms f' (((0 : ℕ) : ℤ) + (n : ℤ)))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' (((0 : ℕ) : ℤ) + (n : ℤ)))
     (supportVanishing_of_formallyUnramified σ' f' n 0)
     (conormalGysinHom σ' f' 0 hE' ≫ (conormalGysinTargetIso σ' f' n 0).hom)
     (cohomologySupportedOn_pushforwardRelativeForms σ' f' (n : ℤ)) (fun h =>
@@ -436,7 +436,7 @@ theorem pullbackHgroup_sectionGysinClass_ne_zero (hσ : σ ≫ f = 𝟙 _) (m : 
       ((secF (structureSheafRing X.toRingedSpace) ⊤).toRightDerivedZero.app _)).1
       (hnat.trans (h2.trans (map_zero _).symm))
   have h4 : ((secF (structureSheafRing X.toRingedSpace) ⊤).map src).hom x =
-      (relativeDifferentialFormsAlgebra (σ' ≫ f')).one.eval (op (σ' ⁻¹ᵁ (g ⁻¹ᵁ ⊤))) := by
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra (σ' ≫ f')).one.eval (op (σ' ⁻¹ᵁ (g ⁻¹ᵁ ⊤))) := by
     exact (subschemeFormBaseChange_subschemeFormUnit σ σ' t g f f' t hcart.w hsq.w).trans
       (subschemeFormUnit_eq_one σ' f' (g ⁻¹ᵁ ⊤))
   have : Nonempty (σ' ⁻¹ᵁ (g ⁻¹ᵁ (⊤ : X.Opens))) :=
@@ -487,7 +487,7 @@ section Generator
 
 variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
 
-attribute [local instance] Scheme.Hom.isQuasicoherent_relativeDifferentialForms
+attribute [local instance] AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms
 
 /-- **A class of the top cohomology of differential forms whose images on all closed fibres are
 nonzero generates it.** Let `A` be Noetherian, `f : X ⟶ Spec A` proper and smooth of relative
@@ -504,38 +504,38 @@ theorem span_eq_top_of_forall_closedFibre_ne_zero [IsNoetherianRing A] [IsProper
     (hσ : σ ≫ f = 𝟙 _) {I : Type u} [Finite I] [LinearOrder I] (U : I → X.Opens)
     (hU : (⊤ : X.Opens) = ⨆ i, U i) (hUaff : ∀ i, IsAffineOpen (U i)) {d : ℕ} {P M : ℤ}
     (hd : d = e + 1) (hP : P = ((e + 1 : ℕ) : ℤ)) (hM : M - 0 = d)
-    [(f.relativeDifferentialForms P).IsQuasicoherent]
-    (x : Hgroup X.ringCatSheaf ⊤ d (f.relativeDifferentialForms P))
+    [((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f P)).IsQuasicoherent]
+    (x : Hgroup X.ringCatSheaf ⊤ d ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f P)))
     (hx : ∀ (m : Ideal A) [m.IsMaximal] (X' : Scheme.{u}) (f' : X' ⟶ Spec (.of (A ⧸ m)))
       (g : X' ⟶ X) (hsq : IsPullback g f' f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk m)))),
       (pullbackHgroup (CohomologyPullbackComparison.canonical g.toLRSHom.toShHom) 0 M d hM
         (formsBaseChangeHom g f f' (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk m))) hsq.w
           P)).hom x ≠ 0) :
     Submodule.span A {show ↑((alternatingCechModuleComplex f U
-        (f.relativeDifferentialForms P)).homology d) from
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f P))).homology d) from
       (hgroupIsoAlternatingCechModuleHomology f U hU (fun _ s => inter_isAffineOpen f U hUaff s)
-        (f.relativeDifferentialForms P) d).hom x} = ⊤ := by
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f P)) d).hom x} = ⊤ := by
   classical
   have := Fintype.ofFinite I
   subst hd hP
   obtain rfl : M = ((e + 1 : ℕ) : ℤ) := by omega
-  set K := alternatingCechModuleComplex f U (f.relativeDifferentialForms ((e + 1 : ℕ) : ℤ))
+  set K := alternatingCechModuleComplex f U ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((e + 1 : ℕ) : ℤ)))
   set E := hgroupIsoAlternatingCechModuleHomology f U hU
-    (fun _ s => inter_isAffineOpen f U hUaff s) (f.relativeDifferentialForms ((e + 1 : ℕ) : ℤ))
+    (fun _ s => inter_isAffineOpen f U hUaff s) ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((e + 1 : ℕ) : ℤ)))
     (e + 1)
   have : Smooth f := SmoothOfRelativeDimension.smooth (e + 1) f
-  have hflat : IsFlatOver f.toLRSHom.toShHom (f.relativeDifferentialForms ((e + 1 : ℕ) : ℤ)) :=
-    have := ProperSmoothDeRham.isFiniteLocallyFree_relativeDifferentialForms f (e + 1)
-    VectorBundleCodimensionOne.isFlatOver_of_isFiniteLocallyFree f _
-  have := Scheme.Hom.isCoherent_relativeDifferentialForms f (e + 1)
+  have hflat : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((e + 1 : ℕ) : ℤ))) :=
+    have := AlgebraicGeometry.ProperSmoothDeRham.isFiniteLocallyFree_relativeDifferentialForms f (e + 1)
+    AlgebraicGeometry.VectorBundleCodimensionOne.isFlatOver_of_isFiniteLocallyFree f _
+  have := AlgebraicGeometry.Scheme.Hom.isCoherent_relativeDifferentialForms f (e + 1)
   have hfib : ∀ s : Spec (.of A),
       topologicalKrullDim (f.fiber s) ≤ ((e + 1 : ℕ) : WithBot ℕ∞) := by
     intro s
-    have hsms := smoothOfRelativeDimension_fiberToSpecResidueField f (e + 1) s
+    have hsms := AlgebraicGeometry.smoothOfRelativeDimension_fiberToSpecResidueField f (e + 1) s
     rcases isEmpty_or_nonempty (f.fiber s) with hE | hN
     · rw [(topologicalKrullDim_eq_bot_iff_isEmpty _).2 hE]
       exact bot_le
-    · exact (@topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field _ _ _ hN (e + 1) _
+    · exact (@AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field _ _ _ hN (e + 1) _
         hsms).le
   obtain ⟨z, hz, hzx⟩ := exists_homologyClassOf_eq K e (E.hom x)
   rw [eq_top_iff]
@@ -564,9 +564,9 @@ theorem span_eq_top_of_forall_closedFibre_ne_zero [IsNoetherianRing A] [IsProper
         (Stacks.SteinFactorization.geometricallyConnected_of_isIso_appTop
           f).geometrically_connectedSpace t g f' hsq
       have : CompactSpace X' := QuasiCompact.compactSpace_of_compactSpace f'
-      have : IrreducibleSpace X' := irreducibleSpace_of_smooth_of_connectedSpace_of_compactSpace f'
+      have : IrreducibleSpace X' := AlgebraicGeometry.irreducibleSpace_of_smooth_of_connectedSpace_of_compactSpace f'
       have : Nonempty X' := ⟨σ'.base (Classical.arbitrary _)⟩
-      have hd := topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field (e + 1) f'
+      have hd := AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field (e + 1) f'
       obtain ⟨c₀, hc₀⟩ := AlgebraicGeometry.TopDegreeDifferential.exists_eq_globalSmul_of_ne_zero
         f' σ' hσ' (e + 1) hd _ (hx m X' f' g hsq) y'
       obtain ⟨c, rfl⟩ := Ideal.Quotient.mk_surjective c₀
@@ -591,10 +591,10 @@ theorem span_sectionGysinClass_eq_top [IsNoetherianRing A] [IsProper f] [IsIso f
     (hσ : σ ≫ f = 𝟙 _) {I : Type u} [Finite I] [LinearOrder I] (U : I → X.Opens)
     (hU : (⊤ : X.Opens) = ⨆ i, U i) (hUaff : ∀ i, IsAffineOpen (U i)) :
     Submodule.span A {(show ↑((alternatingCechModuleComplex f U
-        (f.relativeDifferentialForms (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ)))).homology (0 + (e + 1)))
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ))))).homology (0 + (e + 1)))
       from (hgroupIsoAlternatingCechModuleHomology f U hU
         (fun _ s => inter_isAffineOpen f U hUaff s)
-        (f.relativeDifferentialForms (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ))) (0 + (e + 1))).hom
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (((0 : ℕ) : ℤ) + ((e + 1 : ℕ) : ℤ)))) (0 + (e + 1))).hom
         (sectionGysinClass f σ (e + 1)))} = ⊤ :=
   span_eq_top_of_forall_closedFibre_ne_zero f e σ hσ U hU hUaff (Nat.zero_add _) (by simp)
     (by omega) (sectionGysinClass f σ (e + 1))

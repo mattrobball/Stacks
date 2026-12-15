@@ -91,7 +91,7 @@ namespace Stacks.Cohomology
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
-public theorem enoughInjectives_of_ringedSite (X : RingedSite.{u, v, r}) :
+public theorem enoughInjectives_of_ringedSite (X : AlgebraicGeometry.RingedSite.{u, v, r}) :
     EnoughInjectives (SheafOfModules.{max u v r m}
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) := by
   have := Stacks.SheafOfModules.coefficientSheafification.{u, v, max u v r m} X.J
@@ -102,7 +102,7 @@ public theorem enoughInjectives_of_ringedSite (X : RingedSite.{u, v, r}) :
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
   exact IsGrothendieckAbelian.enoughInjectives
 
-public theorem evaluation_additive_of_ringedSite (X : RingedSite.{u, v, r}) (U : X.C) :
+public theorem evaluation_additive_of_ringedSite (X : AlgebraicGeometry.RingedSite.{u, v, r}) (U : X.C) :
     (SheafOfModules.evaluation.{max u v r m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
         (op U)).Additive := by
   have : (SheafOfModules.forget.{max u v r m}
@@ -122,8 +122,8 @@ private theorem rightAcyclic_coproduct_of_injectives
     (hF : ∀ i, Injective (F i))
     (hE : PreservesFiniteLimits E)
     (hsums : ∀ (p : ℕ), PreservesColimitsOfShape (Discrete I) (E.rightDerived p)) :
-    E.rightAcyclic (∐ F) := by
-  apply ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus E (∐ F)).2 hE).2
+    (CategoryTheory.Functor.rightAcyclic E (∐ F)) := by
+  apply ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus E (∐ F)).2 hE).2
   intro p hp
   have hn : ((Int.toNat p : ℕ) : ℤ) = p := Int.toNat_of_nonneg hp.le
   have hn0 : Int.toNat p ≠ 0 := by omega
@@ -141,7 +141,7 @@ private theorem rightAcyclic_coproduct_of_injectives
     ((Stacks.DerivedIndexing.rightDerivedIso E (q + 1)).app (∐ F)).symm
 
 private noncomputable def smallCoyonedaIsoEvaluation
-    (X : RingedSite.{u, v, r}) (U : X.C) :
+    (X : AlgebraicGeometry.RingedSite.{u, v, r}) (U : X.C) :
     haveI := Stacks.SheafOfModules.coefficientSheafification.{u, v, max u v r m} X.J
     haveI := Stacks.SheafOfModules.coefficientLocallyBijective.{u, v, max u v r m} X.J
     StacksDraft.DerivedCoyoneda.smallCoyoneda
@@ -226,7 +226,7 @@ private noncomputable def smallCoyonedaHomotopyEquiv
       CochainComplex.HomComplex.CohomologyClass.homAddEquiv)
 
 private theorem homotopyHom_eq_zero_of_evaluation_isZero
-    (X : RingedSite.{u, v, r}) (U : X.C)
+    (X : AlgebraicGeometry.RingedSite.{u, v, r}) (U : X.C)
     (L : HomotopyCategory (SheafOfModules.{max u v r m}
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (.up ℤ))
     (h : letI : (SheafOfModules.evaluation.{max u v r m}
@@ -303,7 +303,7 @@ private theorem map_quasiIso_of_rightAcyclic_terms
       (HomotopyCategory.Plus.quasiIso A)]
     {K L : CochainComplex A ℤ} (f : K ⟶ L) [QuasiIso f]
     (hK : CochainComplex.plus A K) (hL : CochainComplex.plus A L)
-    (hKA : ∀ n, F.rightAcyclic (K.X n)) (hLA : ∀ n, F.rightAcyclic (L.X n)) :
+    (hKA : ∀ n, (CategoryTheory.Functor.rightAcyclic F (K.X n))) (hLA : ∀ n, (CategoryTheory.Functor.rightAcyclic F (L.X n))) :
     QuasiIso ((F.mapHomologicalComplex (.up ℤ)).map f) := by
   let KP : CochainComplex.Plus A := ⟨K, hK⟩
   let LP : CochainComplex.Plus A := ⟨L, hL⟩
@@ -314,9 +314,9 @@ private theorem map_quasiIso_of_rightAcyclic_terms
   let R := (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerived
     DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso A)
   have : IsIso (α.app (q.obj KP)) :=
-    Functor.isIso_totalRightDerivedUnit_app_of_rightAcyclic F K hK hKA
+    CategoryTheory.Functor.isIso_totalRightDerivedUnit_app_of_rightAcyclic F K hK hKA
   have : IsIso (α.app (q.obj LP)) :=
-    Functor.isIso_totalRightDerivedUnit_app_of_rightAcyclic F L hL hLA
+    CategoryTheory.Functor.isIso_totalRightDerivedUnit_app_of_rightAcyclic F L hL hLA
   have : IsIso (DerivedCategory.Plus.Qh.map (q.map fp)) :=
     Localization.inverts DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso A) _
       ((HomotopyCategory.quotient_map_mem_quasiIso_iff f).2 (show QuasiIso f from inferInstance))
@@ -352,7 +352,7 @@ private theorem isZero_map_mappingCone_triangleh_obj₃_of_quasiIso
   exact (isIso_Qh_map_mapHomotopyCategory_iff F φ).2 inferInstance
 
 private theorem derived_map_surjective_of_rightAcyclic_terms
-    (X : RingedSite.{u, v, r}) (U : X.C)
+    (X : AlgebraicGeometry.RingedSite.{u, v, r}) (U : X.C)
     (K : CochainComplex (SheafOfModules.{max u v r m}
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     (hK : CochainComplex.plus _ K) :
@@ -365,8 +365,8 @@ private theorem derived_map_surjective_of_rightAcyclic_terms
       letI : (SheafOfModules.evaluation.{max u v r m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
           (op U)).Additive :=
         evaluation_additive_of_ringedSite.{u, v, r, m} X U
-      ∀ n, (SheafOfModules.evaluation.{max u v r m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
-          (op U)).rightAcyclic (K.X n)),
+      ∀ n, (CategoryTheory.Functor.rightAcyclic (SheafOfModules.evaluation.{max u v r m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+          (op U)) (K.X n))),
     Function.Surjective (DerivedCategory.Q.map :
       (((CochainComplex.singleFunctor _ 0).obj
         (extensionByZeroUnit.{v, u, r, m} X.J
@@ -391,9 +391,9 @@ private theorem derived_map_surjective_of_rightAcyclic_terms
   have : R.cocomplex.IsKInjective := CochainComplex.isKInjective_of_injective _ a
   have : QuasiIso ((ev.mapHomologicalComplex (.up ℤ)).map R.ι) :=
     map_quasiIso_of_rightAcyclic_terms ev R.ι ⟨a, ha⟩ ⟨a, hR⟩ hKA
-      (fun n => ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus ev
+      (fun n => ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus ev
         (R.cocomplex.X n)).2 (by infer_instance)).2 (fun p hp =>
-          Functor.isZero_rightDerivedPlus_obj_injective ev p (ne_of_gt hp) _))
+          CategoryTheory.Functor.isZero_rightDerivedPlus_obj_injective ev p (ne_of_gt hp) _))
   let T := CochainComplex.mappingCone.triangleh R.ι
   have hT := HomotopyCategory.mappingCone_triangleh_distinguished R.ι
   have hz : IsZero ((ev.mapHomotopyCategory (.up ℤ) ⋙ DerivedCategory.Qh).obj T.obj₃) :=
@@ -425,7 +425,7 @@ private theorem derived_map_surjective_of_rightAcyclic_terms
       (fun t => t ≫ (DerivedCategory.quotientCompQhIso A).hom.app R.cocomplex) hl'
 
 private noncomputable def coyonedaIsoEvaluation
-    (X : RingedSite.{u, v, r}) (U : X.C) :
+    (X : AlgebraicGeometry.RingedSite.{u, v, r}) (U : X.C) :
     haveI := Stacks.SheafOfModules.coefficientSheafification.{u, v, max u v r m} X.J
     haveI := Stacks.SheafOfModules.coefficientLocallyBijective.{u, v, max u v r m} X.J
     preadditiveCoyoneda.obj (op
@@ -445,13 +445,13 @@ private noncomputable def coyonedaIsoEvaluation
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U g f
 
 private theorem extensionByZeroUnit_isCompact
-    (X : RingedSite.{u, v, r}) (U : X.C)
+    (X : AlgebraicGeometry.RingedSite.{u, v, r}) (U : X.C)
     (hsums : ∀ I : Type w, PreservesColimitsOfShape (Discrete I)
       (SheafOfModules.evaluation.{max u v r m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
           (op U))) :
     haveI := Stacks.SheafOfModules.coefficientSheafification.{u, v, max u v r m} X.J
     haveI := Stacks.SheafOfModules.coefficientLocallyBijective.{u, v, max u v r m} X.J
-    IsCompactObject.{w}
+    CategoryTheory.IsCompactObject.{w}
       (extensionByZeroUnit.{v, u, r, m} X.J (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U) := by
   have := Stacks.SheafOfModules.coefficientSheafification.{u, v, max u v r m} X.J
   have := Stacks.SheafOfModules.coefficientLocallyBijective.{u, v, max u v r m} X.J
@@ -504,7 +504,7 @@ private theorem exists_sigma_ι_retraction
     (i : I) :
     ∃ p : ∐ M ⟶ M i, Sigma.ι M i ≫ p = 𝟙 _ ∧ ∀ j, j ≠ i → Sigma.ι M j ≫ p = 0 := by
   classical
-  exact ⟨Sigma.desc (Pi.single i (𝟙 (M i))), by simp, fun j hj => by simp [hj]⟩
+  exact ⟨Limits.Sigma.desc (Pi.single i (𝟙 (M i))), by simp, fun j hj => by simp [hj]⟩
 
 private theorem small_nonzero_summands
     {C : Type*} [Category C] [Preadditive C] {I : Type*}
@@ -527,7 +527,7 @@ private noncomputable def nonzeroSummandsIsColimit
     IsColimit (Cofan.mk (∐ M) (fun i : {i : I // ¬ IsZero (M i)} => Sigma.ι M i)) := by
   classical
   refine Cofan.IsColimit.mk _
-    (fun s => Sigma.desc fun i => if hi : ¬ IsZero (M i) then s.inj ⟨i, hi⟩ else 0) ?_ ?_
+    (fun s => Limits.Sigma.desc fun i => if hi : ¬ IsZero (M i) then s.inj ⟨i, hi⟩ else 0) ?_ ?_
   · intro s i
     simp [i.property]
   · intro s f hf
@@ -538,7 +538,7 @@ private noncomputable def nonzeroSummandsIsColimit
 
 private theorem exists_sum_single
     {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C]
-    (P : C) [IsCompactObject.{w} P]
+    (P : C) [CategoryTheory.IsCompactObject.{w} P]
     {I : Type w} [HasCoproductsOfShape I C]
     (J : I → CochainComplex C ℤ) [HasCoproduct J]
     (f : (CochainComplex.singleFunctor C 0).obj P ⟶ ∐ J) :
@@ -547,8 +547,8 @@ private theorem exists_sum_single
   classical
   let S := (CochainComplex.singleFunctor C 0).obj P
   let F := HomologicalComplex.eval C (.up ℤ) 0
-  have : IsCompactObject.{w} (F.obj S) :=
-    isCompactObject_of_iso (HomologicalComplex.singleObjXSelf (.up ℤ) 0 P) inferInstance
+  have : CategoryTheory.IsCompactObject.{w} (F.obj S) :=
+    CategoryTheory.isCompactObject_of_iso (HomologicalComplex.singleObjXSelf (.up ℤ) 0 P) inferInstance
   let ι (i : I) := F.map (Sigma.ι J i)
   have hc : IsColimit (Cofan.mk (F.obj (∐ J)) ι) :=
     (isColimitMapCoconeCofanMkEquiv F J (Sigma.ι J))
@@ -624,7 +624,7 @@ private theorem map_sigma_ι_comp_preservesCoproductIso_hom
     ((coproductIsCoproduct M).comp_coconePointUniqueUpToIso_hom hc ⟨i⟩)
 
 private theorem exists_sum_derived_of_small
-    (X : RingedSite.{u, v, r}) (U : X.C) :
+    (X : AlgebraicGeometry.RingedSite.{u, v, r}) (U : X.C) :
     haveI := Stacks.SheafOfModules.coefficientSheafification.{u, v, max u v r m} X.J
     haveI := Stacks.SheafOfModules.coefficientLocallyBijective.{u, v, max u v r m} X.J
     ∀ (_ :
@@ -671,13 +671,13 @@ private theorem exists_sum_derived_of_small
     have := hsums 0 I
     exact preservesColimitsOfShape_of_natIso ev.rightDerivedZeroIsoSelf
   let E := extensionByZeroUnit.{v, u, r, m} X.J (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U
-  have : IsCompactObject.{w} E := extensionByZeroUnit_isCompact.{u, v, r, w, m} X U hpres
+  have : CategoryTheory.IsCompactObject.{w} E := extensionByZeroUnit_isCompact.{u, v, r, w, m} X U hpres
   choose L hLGE hLI heL using fun i => exists_injective_complex_isStrictlyGE_iso (M i) n (hMi i)
   have (i : I) : (L i).IsStrictlyGE n := hLGE i
   have (i : I) (k : ℤ) : Injective ((L i).X k) := hLI i k
   let eL (i : I) : DerivedCategory.Q.obj (L i) ≅ M i := (heL i).some
-  have hLA (k : ℤ) : ev.rightAcyclic ((∐ L).X k) :=
-    ev.rightAcyclic.prop_of_iso
+  have hLA (k : ℤ) : (CategoryTheory.Functor.rightAcyclic ev ((∐ L).X k)) :=
+    (CategoryTheory.Functor.rightAcyclic ev).prop_of_iso
       (PreservesCoproduct.iso (HomologicalComplex.eval A (.up ℤ) k) L).symm
       (rightAcyclic_coproduct_of_injectives ev I (fun i => (L i).X k)
         (fun i => inferInstance) inferInstance (fun p => hsums p I))
@@ -703,7 +703,7 @@ private theorem exists_sum_derived_of_small
 bounded-below direct sums, provided cohomology on `U` commutes with direct sums. -/
 @[stacks 0G21]
 public theorem extensionByZero_unit_hom_coproduct_bijective
-    (X : RingedSite.{u, v, r}) (U : X.C) :
+    (X : AlgebraicGeometry.RingedSite.{u, v, r}) (U : X.C) :
     haveI := Stacks.SheafOfModules.coefficientSheafification.{u, v, max u v r m} X.J
     haveI := Stacks.SheafOfModules.coefficientLocallyBijective.{u, v, max u v r m} X.J
     ∀ (_ :

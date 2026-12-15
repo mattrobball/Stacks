@@ -6,6 +6,7 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Equalizers
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory.Limits
 
 /-- Coequalizers in `C` correspond to equalizers of the opposite morphisms in `Cᵒᵖ`. -/
@@ -16,3 +17,4 @@ theorem CategoryTheory.hasCoequalizer_iff_hasEqualizer_op {D : Type*} [Category*
   have : HasLimit (parallelPair f g).op :=
     hasLimit_of_equivalence_comp walkingParallelPairOpEquiv
   exact hasColimit_of_hasLimit_op (parallelPair f g)
+end Stacks

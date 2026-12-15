@@ -34,21 +34,24 @@ topos of the Stacks project.
 * [Stacks Project, Tag 04JT](https://stacks.math.columbia.edu/tag/04JT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 04JT.** The category of sheaves of sets on the small étale site of a presheaf
 `F` on the big fppf site of `S`; for an algebraic space, its small étale topos. -/
 @[stacks 04JT]
-abbrev smallEtaleTopos (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev smallEtaleTopos (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Sheaf (SmallEtale.topology B S hS F) (Type (u + 1))
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

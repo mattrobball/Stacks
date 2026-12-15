@@ -52,12 +52,13 @@ the quotient projection in that form.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### The structure morphism of a quotient category -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w
 
 /-- The structure morphism of a quotient category, as a based functor to the base. -/
@@ -77,7 +78,7 @@ end
 /-! ### A smooth groupoid whose quotient category is not smooth -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe z
 
@@ -180,13 +181,13 @@ private theorem discreteHom_ext {α : Type*} {a b : α}
   rcases g with ⟨hg⟩
   rfl
 
-private noncomputable def corepresented (A₀ : ArtQ) : Functor.{0, z} ArtQ (Type z) where
+private noncomputable def corepresented (A₀ : ArtQ) : CategoryTheory.Functor.{0, z} ArtQ (Type z) where
   obj A := ULift.{z, 0} (A₀ ⟶ A)
   map {X Y} f := ↾ (fun (x : ULift.{z, 0} (A₀ ⟶ X)) => ULift.up (x.down ≫ f))
   map_id A := by ext x; simp
   map_comp f g := by ext x; simp [Category.assoc]
 
-private noncomputable def discreteGroupoid (F : Functor.{0, z} ArtQ (Type z)) :
+private noncomputable def discreteGroupoid (F : CategoryTheory.Functor.{0, z} ArtQ (Type z)) :
     GroupoidInFunctors.{1, 0, z} ArtQ where
   objects := F
   arrows := F
@@ -220,12 +221,12 @@ private noncomputable def discreteGroupoid (F : Functor.{0, z} ArtQ (Type z)) :
       comp_eq := by intros; rfl
     }⟩
 
-private theorem identityElementsBasedFunctor_isSmooth (F : Functor.{0, z} ArtQ (Type z)) :
+private theorem identityElementsBasedFunctor_isSmooth (F : CategoryTheory.Functor.{0, z} ArtQ (Type z)) :
     IsSmooth (elementsBasedFunctor (𝟙 F)) :=
   (isSmooth_elementsBasedFunctor_iff (𝟙 F)).2 fun _ _ _ _ _ yB hxy =>
     ⟨yB, by simpa using hxy.symm, rfl⟩
 
-private noncomputable def corepresentedTruncSq : Functor.{0, z} ArtQ (Type z) :=
+private noncomputable def corepresentedTruncSq : CategoryTheory.Functor.{0, z} ArtQ (Type z) :=
   corepresented truncSqArt
 
 private noncomputable def nonsmoothQuotientGroupoid : GroupoidInFunctors ArtQ :=
@@ -295,3 +296,4 @@ add_to_stacks 06KJ "smooth source iff smooth quotient morphism" source_isSmooth_
 end
 
 end Deformation
+end Stacks

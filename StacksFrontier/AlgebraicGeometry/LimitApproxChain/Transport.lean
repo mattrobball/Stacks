@@ -63,29 +63,32 @@ Transparency gotchas:
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Scheme.FiniteTypeApproximation.indexPreorder
   Scheme.FiniteTypeApproximation.indexNonempty Scheme.FiniteTypeApproximation.indexDirected
 
 namespace Scheme.FiniteTypeApproximation
+open scoped _root_.AlgebraicGeometry.Scheme
 
-variable {I : Type u} [Preorder I] {D : Iᵒᵈ ⥤ Scheme.{u}}
+variable {I : Type u} [Preorder I] {D : Iᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u}}
 
 /-- **Transport of a finite-type approximation along an isomorphism of the ambient scheme.**
 Let `A` approximate `S'` relative to an open `U' ⊆ S'`, let `e : S ≅ S'`, and let `ε` identify
 an open `U ⊆ S` with `U'` compatibly with `e` and the two inclusions.  Then `S` is approximated
 relative to `U`, by the same system of schemes with both limiting cones transported. -/
 noncomputable def ofIso
-    {S' : Scheme.{u}} {U' : S'.Opens} {p' : (Functor.const Iᵒᵈ).obj (U' : Scheme.{u}) ⟶ D}
+    {S' : AlgebraicGeometry.Scheme.{u}} {U' : S'.Opens} {p' : (Functor.const Iᵒᵈ).obj (U' : AlgebraicGeometry.Scheme.{u}) ⟶ D}
     (A : FiniteTypeApproximation D S' U' p')
-    {S : Scheme.{u}} (e : S ≅ S') {U : S.Opens} (ε : (U : Scheme.{u}) ≅ (U' : Scheme.{u}))
+    {S : AlgebraicGeometry.Scheme.{u}} (e : S ≅ S') {U : S.Opens} (ε : (U : AlgebraicGeometry.Scheme.{u}) ≅ (U' : AlgebraicGeometry.Scheme.{u}))
     (hε : ε.hom ≫ U'.ι = U.ι ≫ e.hom)
-    {p : (Functor.const Iᵒᵈ).obj (U : Scheme.{u}) ⟶ D}
+    {p : (Functor.const Iᵒᵈ).obj (U : AlgebraicGeometry.Scheme.{u}) ⟶ D}
     (hp : ∀ i, p.app i = ε.hom ≫ p'.app i) :
     FiniteTypeApproximation D S U p where
   indexType := A.indexType
@@ -115,26 +118,26 @@ noncomputable def ofIso
 /-- **Transport along an isomorphism of the ambient scheme, at the canonical open.**  This is
 `AlgebraicGeometry.Scheme.FiniteTypeApproximation.ofIso` with the open of `S'` taken to be the
 inverse image of `U` and the identification of the two opens the canonical one. -/
-noncomputable def ofPreimageIso {S S' : Scheme.{u}} (e : S ≅ S') {U : S.Opens}
-    {p' : (Functor.const Iᵒᵈ).obj ((e.inv ⁻¹ᵁ U : S'.Opens) : Scheme.{u}) ⟶ D}
+noncomputable def ofPreimageIso {S S' : AlgebraicGeometry.Scheme.{u}} (e : S ≅ S') {U : S.Opens}
+    {p' : (Functor.const Iᵒᵈ).obj ((e.inv ⁻¹ᵁ U : S'.Opens) : AlgebraicGeometry.Scheme.{u}) ⟶ D}
     (A : FiniteTypeApproximation D S' (e.inv ⁻¹ᵁ U) p')
-    {p : (Functor.const Iᵒᵈ).obj (U : Scheme.{u}) ⟶ D}
+    {p : (Functor.const Iᵒᵈ).obj (U : AlgebraicGeometry.Scheme.{u}) ⟶ D}
     (hp : ∀ i, p.app i = (asIso (e.inv ∣_ U)).inv ≫ p'.app i) :
     FiniteTypeApproximation D S U p :=
   A.ofIso e (asIso (e.inv ∣_ U)).symm (by
     rw [Iso.symm_hom, ← cancel_epi (asIso (e.inv ∣_ U)).hom, Iso.hom_inv_id_assoc,
-      asIso_hom, ← Category.assoc, morphismRestrict_ι, Category.assoc, e.inv_hom_id,
+      asIso_hom, ← Category.assoc, AlgebraicGeometry.morphismRestrict_ι, Category.assoc, e.inv_hom_id,
       Category.comp_id]) hp
 
 /-- **The last step of the chain proving Noetherian approximation relative to an open.**  An
 approximation whose ambient scheme is the top open of `S`, taken relative to the inverse image
 of `U` along the inclusion of that top open, is an approximation of `S` itself relative to
 `U`. -/
-noncomputable def ofTopOpen {S : Scheme.{u}} {U : S.Opens}
+noncomputable def ofTopOpen {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens}
     {p' : (Functor.const Iᵒᵈ).obj
-      ((S.topIso.hom ⁻¹ᵁ U : ((⊤ : S.Opens) : Scheme.{u}).Opens) : Scheme.{u}) ⟶ D}
-    (A : FiniteTypeApproximation D ((⊤ : S.Opens) : Scheme.{u}) (S.topIso.hom ⁻¹ᵁ U) p')
-    {p : (Functor.const Iᵒᵈ).obj (U : Scheme.{u}) ⟶ D}
+      ((S.topIso.hom ⁻¹ᵁ U : ((⊤ : S.Opens) : AlgebraicGeometry.Scheme.{u}).Opens) : AlgebraicGeometry.Scheme.{u}) ⟶ D}
+    (A : FiniteTypeApproximation D ((⊤ : S.Opens) : AlgebraicGeometry.Scheme.{u}) (S.topIso.hom ⁻¹ᵁ U) p')
+    {p : (Functor.const Iᵒᵈ).obj (U : AlgebraicGeometry.Scheme.{u}) ⟶ D}
     (hp : ∀ i, p.app i = (asIso (S.topIso.hom ∣_ U)).inv ≫ p'.app i) :
     FiniteTypeApproximation D S U p :=
   ofPreimageIso S.topIso.symm A hp
@@ -142,3 +145,4 @@ noncomputable def ofTopOpen {S : Scheme.{u}} {U : S.Opens}
 end Scheme.FiniteTypeApproximation
 
 end AlgebraicGeometry
+end Stacks

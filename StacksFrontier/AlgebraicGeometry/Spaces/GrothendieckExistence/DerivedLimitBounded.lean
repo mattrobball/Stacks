@@ -52,6 +52,7 @@ cohomology of `DQ_X(L)` from above, while its left t-exactness
 
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
 attribute [local instance] AlgebraicGeometry.Space.isTriangulated_spaceQuasicoherentProp
 attribute [local instance] AlgebraicGeometry.Space.pretriangulated_spaceDerivedCategory
@@ -60,12 +61,13 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] isGrothendieckAbelian_modules enoughInjectives_modules
 
@@ -77,9 +79,9 @@ variable (D : FlatSheafExistenceSituation.{u})
 
 /-- The inverse-limit base is affine. -/
 theorem isAffine_limitBaseObject :
-    IsAffine ((BigFppfOver.toScheme D.B D.S D.containsLimitBase).obj
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme D.B D.S D.containsLimitBase).obj
       (limitBaseObject D.system D.B D.containsLimitBase)) :=
-  inferInstanceAs (IsAffine (limitBase D.system))
+  inferInstanceAs (AlgebraicGeometry.IsAffine (limitBase D.system))
 
 /-- **`X` is quasi-compact**: it is of finite presentation, hence quasi-compact, over the affine
 base `Spec A`. -/
@@ -185,7 +187,7 @@ theorem isZero_pt_of_isLimit {J C : Type*} [Category J] [Category C] [HasZeroMor
 which vanishes for `q ≠ 0`. -/
 theorem isZero_homology_of_isDerivedLimit
     (L : spaceDerivedCategory D.B D.S D.containsLimitBase D.X.left)
-    (hL : IsDerivedLimit D.derivedSystem L) (q : ℤ) (hq : q ≠ 0) :
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit D.derivedSystem L) (q : ℤ) (hq : q ≠ 0) :
     IsZero ((spaceDerivedHomology D.B D.S D.containsLimitBase D.X.left q).obj L) := by
   obtain ⟨_, -, _, -, ⟨hlim⟩⟩ := isLimit_cohomology_of_isDerivedLimit_of_epi D.B D.S
     D.containsLimitBase D.X.left.obj D.X.left.property D.derivedSystem
@@ -196,7 +198,7 @@ theorem isZero_homology_of_isDerivedLimit
 /-- `R lim_{D(𝒪_X)} Fₙ` is concentrated in degree `0`. -/
 theorem nonempty_iso_single_of_isDerivedLimit
     (L : spaceDerivedCategory D.B D.S D.containsLimitBase D.X.left)
-    (hL : IsDerivedLimit D.derivedSystem L) :
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit D.derivedSystem L) :
     Nonempty (L ≅ (spaceDerivedSingle D.B D.S D.containsLimitBase D.X.left 0).obj
       ((spaceDerivedHomology D.B D.S D.containsLimitBase D.X.left 0).obj L)) := by
   let := spaceHasDerivedCategory D.B D.S D.containsLimitBase D.X.left
@@ -207,7 +209,7 @@ theorem nonempty_iso_single_of_isDerivedLimit
 [Stacks, Tag 0D3E], clause (3). -/
 theorem isZero_rightDerived_homology_of_isDerivedLimit
     (L : spaceDerivedCategory D.B D.S D.containsLimitBase D.X.left)
-    (hL : IsDerivedLimit D.derivedSystem L) (V : SmallEtale D.B D.S D.containsLimitBase
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit D.derivedSystem L) (V : SmallEtale D.B D.S D.containsLimitBase
         D.X.left.obj)
     (hV : IsAffineChart D.B D.S D.containsLimitBase D.X.left.obj V) (p : ℕ) (hp : 0 < p) :
     IsZero (((Stacks.Cohomology.SiteInverseLimits.sectionsFunctor
@@ -236,7 +238,7 @@ sections over the affine étale charts have no cohomology in positive degrees, b
 [Stacks, Tag 0D3E], clause (3). -/
 theorem exists_isKInjective_sectionsAmplitudeLE_zero
     (L : spaceDerivedCategory D.B D.S D.containsLimitBase D.X.left)
-    (hL : IsDerivedLimit D.derivedSystem L) :
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit D.derivedSystem L) :
     ∃ (I : CochainComplex
         (Modules.{u, u} D.B D.S D.containsLimitBase D.X.left.obj D.X.left.property) ℤ)
       (_ : I.IsKInjective),
@@ -273,14 +275,14 @@ variable {C : Type*} [Category C] [HasZeroObject C] [HasShift C ℤ] [Preadditiv
 /-- A derived limit of a system is a derived limit of every isomorphic system. -/
 theorem isDerivedLimit_of_iso {F F' : ℕᵒᵖ ⥤ C} (e : F ≅ F')
     [HasProduct fun n : ℕ => F.obj ⟨n⟩] [HasProduct fun n : ℕ => F'.obj ⟨n⟩] {K : C}
-    (hK : IsDerivedLimit F K) : IsDerivedLimit F' K := by
+    (hK : CategoryTheory.Pretriangulated.IsDerivedLimit F K) : CategoryTheory.Pretriangulated.IsDerivedLimit F' K := by
   obtain ⟨p, δ, hT⟩ := hK
   let eP : (∏ᶜ fun n : ℕ => F.obj ⟨n⟩) ≅ ∏ᶜ fun n : ℕ => F'.obj ⟨n⟩ :=
     { hom := Limits.Pi.map fun n => (e.app ⟨n⟩).hom
       inv := Limits.Pi.map fun n => (e.app ⟨n⟩).inv
       hom_inv_id := by ext; simp
       inv_hom_id := by ext; simp }
-  refine ⟨p ≫ eP.hom, eP.inv ≫ δ, isomorphic_distinguished _ hT _ ?_⟩
+  refine ⟨p ≫ eP.hom, eP.inv ≫ δ, Pretriangulated.isomorphic_distinguished _ hT _ ?_⟩
   refine Triangle.isoMk _ _ (Iso.refl _) eP.symm eP.symm (by simp) ?_ (by simp)
   dsimp only [Triangle.mk_obj₂, Triangle.mk_obj₃, Triangle.mk_mor₂, Iso.symm_hom]
   refine Limits.Pi.hom_ext _ _ fun n => ?_
@@ -294,7 +296,7 @@ theorem isDerivedLimit_of_iso {F F' : ℕᵒᵖ ⥤ C} (e : F ≅ F')
 /-- Derived limits are unique up to isomorphism: both are the fibre of the same difference map
 of products. -/
 theorem nonempty_iso_of_isDerivedLimit {F : ℕᵒᵖ ⥤ C} [HasProduct fun n : ℕ => F.obj ⟨n⟩]
-    {K K' : C} (hK : IsDerivedLimit F K) (hK' : IsDerivedLimit F K') : Nonempty (K ≅ K') := by
+    {K K' : C} (hK : CategoryTheory.Pretriangulated.IsDerivedLimit F K) (hK' : CategoryTheory.Pretriangulated.IsDerivedLimit F K') : Nonempty (K ≅ K') := by
   obtain ⟨p, δ, hT⟩ := hK
   obtain ⟨p', δ', hT'⟩ := hK'
   obtain ⟨e, -, -⟩ := exists_iso_of_arrow_iso _ _ (rot_of_distTriang _ hT)
@@ -318,12 +320,12 @@ abbrev quasicoherentSystem :
 every object of `D(𝒪_Y)` is coreflective, every object of `D_QCoh(𝒪_Y)` is represented by a
 complex of quasi-coherent modules, and the coreflection of a K-injective complex of affine
 amplitude at most `b` lies in degrees `≤ b`. -/
-def AffineCoheratorCase (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop :=
+def AffineCoheratorCase (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) : Prop :=
   ∀ Y : AlgebraicSpaces B S hS, IsAffineSpace B S hS Y.obj →
     (∀ K, spaceCoreflective B S hS Y K) ∧
     (∀ E, spaceQuasicoherentProp B S hS Y E →
       ∃ (C : CochainComplex (Modules.{u, u} B S hS Y.obj Y.property) ℤ)
-        (_ : ∀ n, (C.X n).IsQuasicoherentOnSite), Nonempty ((spaceDerivedQ B S hS Y).obj C ≅ E)) ∧
+        (_ : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (C.X n))), Nonempty ((spaceDerivedQ B S hS Y).obj C ≅ E)) ∧
     ∀ (b : ℤ) (I : CochainComplex (Modules.{u, u} B S hS Y.obj Y.property) ℤ), I.IsKInjective →
       SectionsAmplitudeLE B S hS Y b I →
         ∃ (E Q' : spaceDerivedCategory B S hS Y) (a : E ⟶ (spaceDerivedQ B S hS Y).obj I)
@@ -340,21 +342,21 @@ above some degree. -/
 theorem derivedLimit_bounded_of_affineCase
     (haffine : AffineCoheratorCase D.B D.S D.containsLimitBase) :
     (spaceQuasicoherentProp D.B D.S D.containsLimitBase D.X.left).ι.IsLeftAdjoint ∧
-    (∃ L, IsDerivedLimit D.derivedSystem L) ∧
+    (∃ L, CategoryTheory.Pretriangulated.IsDerivedLimit D.derivedSystem L) ∧
     (∀ (DQ : spaceDerivedCategory D.B D.S D.containsLimitBase D.X.left ⥤
         (spaceQuasicoherentProp D.B D.S D.containsLimitBase D.X.left).FullSubcategory)
       (_ : (spaceQuasicoherentProp D.B D.S D.containsLimitBase D.X.left).ι ⊣ DQ)
       (L : spaceDerivedCategory D.B D.S D.containsLimitBase D.X.left),
-      IsDerivedLimit D.derivedSystem L →
+      CategoryTheory.Pretriangulated.IsDerivedLimit D.derivedSystem L →
         (∃ _ : HasProduct fun n : ℕ => D.quasicoherentSystem.obj ⟨n⟩,
-          IsDerivedLimit D.quasicoherentSystem (DQ.obj L)) ∧
+          CategoryTheory.Pretriangulated.IsDerivedLimit D.quasicoherentSystem (DQ.obj L)) ∧
         SpaceCohomologyVanishesBelow D.X.left 0
           ((spaceQuasicoherentProp D.B D.S D.containsLimitBase D.X.left).ι.obj (DQ.obj L)) ∧
         ∃ c : ℤ, SpaceCohomologyVanishesAbove D.B D.S D.containsLimitBase D.X.left c
           ((spaceQuasicoherentProp D.B D.S D.containsLimitBase D.X.left).ι.obj (DQ.obj L))) ∧
     ∀ (_ : HasProduct fun n : ℕ => D.quasicoherentSystem.obj ⟨n⟩)
       (K : (spaceQuasicoherentProp D.B D.S D.containsLimitBase D.X.left).FullSubcategory),
-      IsDerivedLimit D.quasicoherentSystem K →
+      CategoryTheory.Pretriangulated.IsDerivedLimit D.quasicoherentSystem K →
         SpaceCohomologyVanishesBelow D.X.left 0
           ((spaceQuasicoherentProp D.B D.S D.containsLimitBase D.X.left).ι.obj K) ∧
         ∃ c : ℤ, SpaceCohomologyVanishesAbove D.B D.S D.containsLimitBase D.X.left c
@@ -363,14 +365,14 @@ theorem derivedLimit_bounded_of_affineCase
     D.isAbsolutelyQuasiSeparated D.isAffineHom_of_isAffineSpace
     (fun Y hY => ⟨(haffine Y hY).1, (haffine Y hY).2.1⟩)
   have hadj := isLeftAdjoint_spaceQuasicoherentι_of_forall hcor
-  have hL := exists_isDerivedLimit D.derivedSystem
+  have hL := CategoryTheory.Pretriangulated.exists_isDerivedLimit D.derivedSystem
   let P := spaceQuasicoherentProp D.B D.S D.containsLimitBase D.X.left
   have hmain : ∀ (DQ : spaceDerivedCategory D.B D.S D.containsLimitBase D.X.left ⥤
         P.FullSubcategory) (_ : P.ι ⊣ DQ)
       (L : spaceDerivedCategory D.B D.S D.containsLimitBase D.X.left),
-      IsDerivedLimit D.derivedSystem L →
+      CategoryTheory.Pretriangulated.IsDerivedLimit D.derivedSystem L →
         (∃ _ : HasProduct fun n : ℕ => D.quasicoherentSystem.obj ⟨n⟩,
-          IsDerivedLimit D.quasicoherentSystem (DQ.obj L)) ∧
+          CategoryTheory.Pretriangulated.IsDerivedLimit D.quasicoherentSystem (DQ.obj L)) ∧
         SpaceCohomologyVanishesBelow D.X.left 0 (P.ι.obj (DQ.obj L)) ∧
         ∃ c : ℤ, SpaceCohomologyVanishesAbove D.B D.S D.containsLimitBase D.X.left c
           (P.ι.obj (DQ.obj L)) := by
@@ -411,3 +413,4 @@ end FlatSheafExistenceSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

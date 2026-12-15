@@ -69,6 +69,7 @@ the original family.
 * [Stacks Project, Tag 02W3](https://stacks.math.columbia.edu/tag/02W3)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -76,38 +77,39 @@ noncomputable section
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits MorphismOfSchemeFamilies
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MorphismOfSchemeFamilies
 
 /-- **The restriction of a covering family to an open of the base is a covering family of that
 open.** Each member of the restricted family is a base change of the corresponding member of the
 original one, and the precoverage attached to a morphism property stable under base change is
 stable under base change. -/
-lemma PreZeroHypercover.mem_precoverage_restrictBase {S : Scheme.{u}}
-    (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
+lemma PreZeroHypercover.mem_precoverage_restrictBase {S : AlgebraicGeometry.Scheme.{u}}
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
     (𝒰 : PreZeroHypercover.{u} S) (U : S.Opens)
-    (h𝒰 : 𝒰.presieve₀ ∈ Scheme.precoverage P S) :
-    (PreZeroHypercover.restrictBase 𝒰 U).presieve₀ ∈ Scheme.precoverage P U.toScheme :=
+    (h𝒰 : 𝒰.presieve₀ ∈ AlgebraicGeometry.Scheme.precoverage P S) :
+    (PreZeroHypercover.restrictBase 𝒰 U).presieve₀ ∈ AlgebraicGeometry.Scheme.precoverage P U.toScheme :=
   Precoverage.mem_coverings_of_isPullback 𝒰.f h𝒰 U.ι _ (fun i ↦ (𝒰.f i ⁻¹ᵁ U).ι)
-    fun i ↦ isPullback_morphismRestrict (𝒰.f i) U
+    fun i ↦ AlgebraicGeometry.isPullback_morphismRestrict (𝒰.f i) U
 
 /-- **The coverings of any of the five standard topologies are fpqc coverings.** Every covering
 morphism is flat and locally of finite presentation, so such a covering family is an fppf
 covering family. -/
 @[sga "3 XI 6.8" "more general"]
 theorem Scheme.precoverage_coveringMorphismProperty_le_fpqcPrecoverage (τ : CoveringTopology) :
-    Scheme.precoverage (coveringMorphismProperty.{u} τ) ≤ Scheme.fpqcPrecoverage := by
-  refine le_trans ?_ Scheme.fppfPrecoverage_le_fpqcPrecoverage
+    AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty.{u} τ) ≤ AlgebraicGeometry.Scheme.fpqcPrecoverage := by
+  refine le_trans ?_ AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage
   cases τ with
   | fppf => exact le_rfl
   | syntomic => exact Scheme.syntomicPrecoverage_le_fppfPrecoverage
   | smooth => exact Scheme.smoothPrecoverage_le_fppfPrecoverage
   | etale => exact Scheme.etalePrecoverage_le_fppfPrecoverage
-  | zariski => exact Scheme.zariskiPrecoverage_le_fppfPrecoverage
+  | zariski => exact AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fppfPrecoverage
 
 namespace DescentData
 
-variable {P : MorphismProperty Scheme.{u}}
+variable {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
 
 /-- **Stacks Project, Tag 02W3, for the fppf, étale, smooth and syntomic coverings.** Let `P` be
 a property of morphisms of schemes over a base which is stable under any base change and such
@@ -120,20 +122,20 @@ relative to a `τ`-covering of an arbitrary scheme whose members have `P` is eff
 covering family indexed in the universe of the schemes"]
 theorem isFamilyEffective_of_affineSingleton [P.IsStableUnderBaseChange]
     (τ : CoveringTopology) (hτ : τ ≠ .zariski)
-    (hcoprod : ∀ {J : Type u} [Finite J] [Nonempty J] {Y Z : J → Scheme.{u}}
+    (hcoprod : ∀ {J : Type u} [Finite J] [Nonempty J] {Y Z : J → AlgebraicGeometry.Scheme.{u}}
       (g : ∀ j, Y j ⟶ Z j), (∀ j, P (g j)) → P (Limits.Sigma.map g))
-    (haffine : ∀ {A T : Scheme.{u}} [IsAffine A] [IsAffine T] (a : A ⟶ T),
-      Surjective a → coveringMorphismProperty τ a →
+    (haffine : ∀ {A T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine A] [AlgebraicGeometry.IsAffine T] (a : A ⟶ T),
+      AlgebraicGeometry.Surjective a → coveringMorphismProperty τ a →
       ∀ E : DescentDatum a, P (E.obj ()).hom → E.IsEffective)
-    {S : Scheme.{u}} (𝒰 : PreZeroHypercover.{u} S)
-    (h𝒰 : 𝒰.presieve₀ ∈ Scheme.precoverage (coveringMorphismProperty τ) S)
+    {S : AlgebraicGeometry.Scheme.{u}} (𝒰 : PreZeroHypercover.{u} S)
+    (h𝒰 : 𝒰.presieve₀ ∈ AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty τ) S)
     (D : DescentData 𝒰.f) (hP : ∀ i, P (D.obj i).hom) :
     D.IsFamilyEffective := by
   have := ExtendingFunctors.isStableUnderBaseChange_coveringMorphismProperty.{u} τ
   refine (nonempty_chart_of_restrictBase_isFamilyEffective
     (Scheme.precoverage_coveringMorphismProperty_le_fpqcPrecoverage τ S h𝒰) D fun U ↦ ?_).elim
       fun C ↦ C.isFamilyEffective
-  have : IsAffine U.val.toScheme := U.property
+  have : AlgebraicGeometry.IsAffine U.val.toScheme := U.property
   exact isFamilyEffective_affineBase_of_affineSingleton τ hτ hcoprod haffine
     (PreZeroHypercover.restrictBase 𝒰 U.val)
     (PreZeroHypercover.mem_precoverage_restrictBase _ 𝒰 U.val h𝒰) _
@@ -148,17 +150,17 @@ members have `P` is effective. -/
 @[stacks 02W3 "for τ = fpqc, over an arbitrary base, for a covering family indexed in the \
 universe of the schemes"]
 theorem isFamilyEffective_fpqc_of_affineSingleton [P.IsStableUnderBaseChange]
-    (hcoprod : ∀ {J : Type u} [Finite J] [Nonempty J] {Y Z : J → Scheme.{u}}
+    (hcoprod : ∀ {J : Type u} [Finite J] [Nonempty J] {Y Z : J → AlgebraicGeometry.Scheme.{u}}
       (g : ∀ j, Y j ⟶ Z j), (∀ j, P (g j)) → P (Limits.Sigma.map g))
-    (haffine : ∀ {A T : Scheme.{u}} [IsAffine A] [IsAffine T] (a : A ⟶ T),
-      Surjective a → Flat a → ∀ E : DescentDatum a, P (E.obj ()).hom → E.IsEffective)
-    {S : Scheme.{u}} (𝒰 : PreZeroHypercover.{u} S)
-    (h𝒰 : 𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage S)
+    (haffine : ∀ {A T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine A] [AlgebraicGeometry.IsAffine T] (a : A ⟶ T),
+      AlgebraicGeometry.Surjective a → AlgebraicGeometry.Flat a → ∀ E : DescentDatum a, P (E.obj ()).hom → E.IsEffective)
+    {S : AlgebraicGeometry.Scheme.{u}} (𝒰 : PreZeroHypercover.{u} S)
+    (h𝒰 : 𝒰.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S)
     (D : DescentData 𝒰.f) (hP : ∀ i, P (D.obj i).hom) :
     D.IsFamilyEffective := by
   refine (nonempty_chart_of_restrictBase_isFamilyEffective h𝒰 D fun U ↦ ?_).elim
     fun C ↦ C.isFamilyEffective
-  have : IsAffine U.val.toScheme := U.property
+  have : AlgebraicGeometry.IsAffine U.val.toScheme := U.property
   exact isFamilyEffective_affineBase_fpqc_of_affineSingleton hcoprod haffine
     (PreZeroHypercover.restrictBase 𝒰 U.val)
     (PreZeroHypercover.mem_fpqcPrecoverage_restrictBase 𝒰 U.val h𝒰) _
@@ -177,13 +179,13 @@ effective. -/
 family indexed in an arbitrary universe"]
 theorem isFamilyEffective_of_affineSingleton_of_anyIndex [P.IsStableUnderBaseChange]
     (τ : CoveringTopology) (hτ : τ ≠ .zariski)
-    (hcoprod : ∀ {J : Type u} [Finite J] [Nonempty J] {Y Z : J → Scheme.{u}}
+    (hcoprod : ∀ {J : Type u} [Finite J] [Nonempty J] {Y Z : J → AlgebraicGeometry.Scheme.{u}}
       (g : ∀ j, Y j ⟶ Z j), (∀ j, P (g j)) → P (Limits.Sigma.map g))
-    (haffine : ∀ {A T : Scheme.{u}} [IsAffine A] [IsAffine T] (a : A ⟶ T),
-      Surjective a → coveringMorphismProperty τ a →
+    (haffine : ∀ {A T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine A] [AlgebraicGeometry.IsAffine T] (a : A ⟶ T),
+      AlgebraicGeometry.Surjective a → coveringMorphismProperty τ a →
       ∀ E : DescentDatum a, P (E.obj ()).hom → E.IsEffective)
-    {I : Type v} {S : Scheme.{u}} {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ S)
-    (hf : Presieve.ofArrows X f ∈ Scheme.precoverage (coveringMorphismProperty τ) S)
+    {I : Type v} {S : AlgebraicGeometry.Scheme.{u}} {X : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S)
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty τ) S)
     (D : DescentData f) (hP : ∀ i, P (D.obj i).hom) :
     D.IsFamilyEffective := by
   refine isFamilyEffective_of_forall_reindex f
@@ -191,10 +193,10 @@ theorem isFamilyEffective_of_affineSingleton_of_anyIndex [P.IsStableUnderBaseCha
   -- A `u`-small covering subfamily is again a `τ`-covering: it is jointly surjective because it
   -- is an fpqc covering, and its members are members of the original family.
   have hmτ : Presieve.ofArrows (fun j ↦ X (m j)) (fun j ↦ f (m j)) ∈
-      Scheme.precoverage (coveringMorphismProperty τ) S :=
-    (Scheme.ofArrows_mem_precoverage_iff _).2
-      ⟨((Scheme.ofArrows_mem_precoverage_iff _).1 hm.2).1,
-        fun j ↦ ((Scheme.ofArrows_mem_precoverage_iff _).1 hf).2 (m j)⟩
+      AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty τ) S :=
+    (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).2
+      ⟨((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).1 hm.2).1,
+        fun j ↦ ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).1 hf).2 (m j)⟩
   exact isFamilyEffective_of_affineSingleton τ hτ hcoprod haffine
     ⟨J, fun j ↦ X (m j), fun j ↦ f (m j)⟩ hmτ (D.reindex m) fun j ↦ hP (m j)
 
@@ -208,12 +210,12 @@ covering of an arbitrary scheme, indexed by a type in an arbitrary universe, who
 @[stacks 02W3 "for τ = fpqc, over an arbitrary base, for a covering family indexed in an \
 arbitrary universe"]
 theorem isFamilyEffective_fpqc_of_affineSingleton_of_anyIndex [P.IsStableUnderBaseChange]
-    (hcoprod : ∀ {J : Type u} [Finite J] [Nonempty J] {Y Z : J → Scheme.{u}}
+    (hcoprod : ∀ {J : Type u} [Finite J] [Nonempty J] {Y Z : J → AlgebraicGeometry.Scheme.{u}}
       (g : ∀ j, Y j ⟶ Z j), (∀ j, P (g j)) → P (Limits.Sigma.map g))
-    (haffine : ∀ {A T : Scheme.{u}} [IsAffine A] [IsAffine T] (a : A ⟶ T),
-      Surjective a → Flat a → ∀ E : DescentDatum a, P (E.obj ()).hom → E.IsEffective)
-    {I : Type v} {S : Scheme.{u}} {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ S)
-    (hf : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage S)
+    (haffine : ∀ {A T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine A] [AlgebraicGeometry.IsAffine T] (a : A ⟶ T),
+      AlgebraicGeometry.Surjective a → AlgebraicGeometry.Flat a → ∀ E : DescentDatum a, P (E.obj ()).hom → E.IsEffective)
+    {I : Type v} {S : AlgebraicGeometry.Scheme.{u}} {X : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S)
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S)
     (D : DescentData f) (hP : ∀ i, P (D.obj i).hom) :
     D.IsFamilyEffective :=
   isFamilyEffective_of_forall_reindex f hf D fun J m hm ↦
@@ -227,3 +229,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

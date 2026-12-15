@@ -48,11 +48,13 @@ give different big syntomic sites with the same ambient class of syntomic coveri
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A family in a size-bounded category is a syntomic covering when its image
 under the canonical inclusion is a syntomic covering of schemes. -/
@@ -68,7 +70,7 @@ satisfying the site axioms. -/
 @[stacks 03X1]
 public structure BigSyntomicSite where
   /-- The prescribed set `S₀` of schemes. -/
-  initialSchemes : Set Scheme.{u}
+  initialSchemes : Set AlgebraicGeometry.Scheme.{u}
   /-- The prescribed collection of schemes is small. -/
   initialSchemes_small : Small.{u} initialSchemes
   /-- The cardinal defining the full subcategory `Sch_κ`. -/
@@ -80,7 +82,7 @@ public structure BigSyntomicSite where
   /-- The cutoff has uncountable cofinality. -/
   aleph0_lt_cutoff_cof : Cardinal.aleph0 < cutoff.ord.cof
   /-- Every scheme prescribed in `S₀` belongs to `Sch_κ`. -/
-  contains_initialScheme : ∀ X ∈ initialSchemes, X.size < cutoff
+  contains_initialScheme : ∀ X ∈ initialSchemes, (AlgebraicGeometry.Scheme.size X) < cutoff
   /-- The prescribed set `Cov₀` of covering families among the schemes in
   `S₀`. -/
   initialCoverings :
@@ -117,16 +119,16 @@ public abbrev category (B : BigSyntomicSite.{u}) : Type (u + 1) :=
 
 /-- The canonical fully faithful inclusion from the big syntomic category to
 all schemes. -/
-public abbrev inclusion (B : BigSyntomicSite.{u}) : B.category ⥤ Scheme.{u} :=
+public abbrev inclusion (B : BigSyntomicSite.{u}) : B.category ⥤ AlgebraicGeometry.Scheme.{u} :=
   AlgebraicGeometry.schemeBelowInclusion B.cutoff
 
 /-- A scheme is contained in a big syntomic site when it lies below its size
 cutoff. -/
-public abbrev Contains (B : BigSyntomicSite.{u}) (X : Scheme.{u}) : Prop :=
-  X.size < B.cutoff
+public abbrev Contains (B : BigSyntomicSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) : Prop :=
+  (AlgebraicGeometry.Scheme.size X) < B.cutoff
 
 /-- Regard a contained scheme as an object of the big syntomic category. -/
-public abbrev obj (B : BigSyntomicSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) :
+public abbrev obj (B : BigSyntomicSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X) :
     B.category := ⟨X, hX⟩
 
 /-- The chosen collection of covering families of a big syntomic site. -/
@@ -146,3 +148,4 @@ public abbrev topology (B : BigSyntomicSite.{u}) : GrothendieckTopology B.catego
 end BigSyntomicSite
 
 end AlgebraicGeometry
+end Stacks

@@ -59,6 +59,7 @@ morphism, and naturality together with semilinearity then pins the value down.
 * [Stacks Project, Tag 06Z3](https://stacks.math.columbia.edu/tag/06Z3)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
@@ -303,3 +304,4 @@ end BaseAlgebraObject
 end AdequateFunctor
 
 end
+end Stacks

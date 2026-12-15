@@ -27,11 +27,13 @@ and `AlgebraicGeometry.factors_curvesLciPlus_over_field_iff`.
 * [Stacks Project, Tag 0DSS](https://stacks.math.columbia.edu/tag/0DSS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u z
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -49,3 +51,4 @@ theorem isSmoothOverIntegers_curvesLciPlus :
 end AlgebraicGeometry
 
 end
+end Stacks

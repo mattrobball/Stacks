@@ -71,7 +71,7 @@ theorem exists_finite_covering_hasTorAmplitude_of_locallyHasFiniteTorDimension
     (T : ∀ U : X.C, DerivedTensorProduct.{max u v, v, w, d} (X.over U))
     (E : RingedSite.DerivedModules.{u, v, w, d} X)
     (hE : LocallyHasFiniteTorDimension T E)
-    (U : X.C) (hU : X.J.IsQuasiCompactObject U) :
+    (U : X.C) (hU : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject X.J U)) :
     ∃ (ι : Type (max u v)) (_ : Finite ι) (V : ι → X.C) (f : ∀ i, V i ⟶ U) (a b : ℤ),
       Sieve.ofArrows V f ∈ X.J U ∧
       ∀ i, HasTorAmplitude (T (V i))
@@ -79,7 +79,7 @@ theorem exists_finite_covering_hasTorAmplitude_of_locallyHasFiniteTorDimension
   classical
   obtain ⟨S, hScov, hSamp⟩ := hE U
   obtain ⟨ι, hιfin, V, f, hfS, hcov⟩ :=
-    GrothendieckTopology.exists_finite_ofArrows_mem_of_isQuasiCompactObject hU S hScov
+    CategoryTheory.GrothendieckTopology.exists_finite_ofArrows_mem_of_isQuasiCompactObject hU S hScov
   have : Finite ι := hιfin
   choose a b hab using fun i : ι => hSamp (f i) (hfS i)
   obtain ⟨a₀, ha₀⟩ := (Set.finite_range a).bddBelow

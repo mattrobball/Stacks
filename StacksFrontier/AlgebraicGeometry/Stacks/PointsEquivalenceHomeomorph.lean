@@ -33,21 +33,23 @@ homeomorphism between their spaces of points `AlgebraicGeometry.Stack.points`, w
 * [Stacks Project, Tag 04XL](https://stacks.math.columbia.edu/tag/04XL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒜 𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒜 𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
 
 /-- An equivalence over the big fppf site of `S` induces a homeomorphism on the topological
 spaces of points. -/
 noncomputable def pointsHomeomorphOfBasedEquivalence
-    (e : BasedCategory.Equivalence 𝒜.val 𝒞.val) :
+    (e : CategoryTheory.BasedCategory.Equivalence 𝒜.val 𝒞.val) :
     @Homeomorph (points B S hS 𝒜.val 𝒜.property) (points B S hS 𝒞.val 𝒞.property)
       (pointTopology B S hS 𝒜) (pointTopology B S hS 𝒞) :=
   letI := pointTopology B S hS 𝒜
@@ -57,7 +59,7 @@ noncomputable def pointsHomeomorphOfBasedEquivalence
     continuous_invFun := continuous_pointsMap B S hS 𝒞 𝒜 e.inverse }
 
 /-- The map on points of an equivalence over the site is an open map. -/
-theorem isOpenMap_pointsMap_of_basedEquivalence (e : BasedCategory.Equivalence 𝒜.val 𝒞.val) :
+theorem isOpenMap_pointsMap_of_basedEquivalence (e : CategoryTheory.BasedCategory.Equivalence 𝒜.val 𝒞.val) :
     @IsOpenMap (points B S hS 𝒜.val 𝒜.property) (points B S hS 𝒞.val 𝒞.property)
       (pointTopology B S hS 𝒜) (pointTopology B S hS 𝒞)
       (pointsMap B S hS 𝒜.val 𝒜.property 𝒞.property e.functor) :=
@@ -67,7 +69,7 @@ theorem isOpenMap_pointsMap_of_basedEquivalence (e : BasedCategory.Equivalence �
 
 /-- The map on points of an equivalence over the site is a quotient map, i.e. submersive. -/
 theorem isQuotientMap_pointsMap_of_basedEquivalence
-    (e : BasedCategory.Equivalence 𝒜.val 𝒞.val) :
+    (e : CategoryTheory.BasedCategory.Equivalence 𝒜.val 𝒞.val) :
     @Topology.IsQuotientMap (points B S hS 𝒜.val 𝒜.property) (points B S hS 𝒞.val 𝒞.property)
       (pointTopology B S hS 𝒜) (pointTopology B S hS 𝒞)
       (pointsMap B S hS 𝒜.val 𝒜.property 𝒞.property e.functor) :=
@@ -80,8 +82,8 @@ functor is an equivalence of categories is the forward 1-morphism of an equivale
 site*. -/
 theorem exists_basedEquivalence_functor_eq (F : 𝒜.val ⥤ᵇ 𝒞.val)
     (hF : F.toFunctor.IsEquivalence) :
-    ∃ e : BasedCategory.Equivalence 𝒜.val 𝒞.val, e.functor = F := by
-  obtain ⟨G, hG, η, ε, hη, hε⟩ := Functor.IsFiberedInGroupoids.isEquivalence_over
+    ∃ e : CategoryTheory.BasedCategory.Equivalence 𝒜.val 𝒞.val, e.functor = F := by
+  obtain ⟨G, hG, η, ε, hη, hε⟩ := CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_over
     𝒜.val.p 𝒞.val.p 𝒜.property 𝒞.property F.toFunctor F.w hF
   exact ⟨{ functor := F
            inverse := ⟨G, hG⟩
@@ -112,7 +114,7 @@ theorem isQuotientMap_pointsMap_of_isEquivalence (F : 𝒜.val ⥤ᵇ 𝒞.val)
 
 section Transport
 
-variable (𝒟 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (𝒟 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
 
 /-- The map on points of a strictly commuting triangle of based functors is the composite of the
 maps on points. -/
@@ -164,3 +166,4 @@ end Transport
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -66,9 +66,10 @@ hold the transported module, and `adequate_hasWeightOneCoproduct_large` supplies
 * [Stacks Project, Tag 06V5](https://stacks.math.columbia.edu/tag/06V5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped TensorProduct
 
 universe u v w uM uN uB
@@ -321,3 +322,4 @@ public theorem projective_of_isLinearlyAdequate {A : Type u} [CommRing A]
 end AdequateFunctor
 
 end
+end Stacks

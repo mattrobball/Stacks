@@ -91,7 +91,7 @@ public theorem isRegularLocalRing_stalk_of_smoothAt (k : Type u) [Field k]
   have : Smooth (U.ι ≫ f) := by
     rw [← Scheme.Hom.resLE_comp_ι f (U := (⊤ : (Spec (.of k)).Opens)) (V := U) le_top]
     exact MorphismProperty.comp_mem @Smooth _ _ hU inferInstance
-  have := isRegularLocalRing_stalk_of_smooth_over_field (U.ι ≫ f) ⟨x, hxU⟩
+  have := Root.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth_over_field (U.ι ≫ f) ⟨x, hxU⟩
   exact IsRegularLocalRing.of_ringEquiv
     (Scheme.Opens.stalkIso U ⟨x, hxU⟩).commRingCatIsoToRingEquiv
 
@@ -101,7 +101,7 @@ node.** At a closed point this is the dichotomy of
 regularity of the local ring; at a point which is not closed the dimension hypothesis makes `x`
 the generic point of an irreducible component, where reducedness makes the local ring a field. -/
 public theorem isRegularLocalRing_stalk_or_isNode_of_hasAtWorstNodalSingularities
-    (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) [IsReduced X]
+    (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     [X.Over (Spec (.of k))] [LocallyOfFiniteType (X ↘ Spec (.of k))]
     (hdim : topologicalKrullDim X = 1)
     (hnodal : Stacks.Curves.HasAtWorstNodalSingularities k X) (x : X) :
@@ -110,7 +110,7 @@ public theorem isRegularLocalRing_stalk_or_isNode_of_hasAtWorstNodalSingularitie
   · rcases hnodal x hx with hsm | hnode
     · exact Or.inl (isRegularLocalRing_stalk_of_smoothAt k (X ↘ Spec (.of k)) hsm)
     · exact Or.inr hnode
-  · exact Or.inl (mem_regularLocus_of_closure_mem_irreducibleComponents X x
+  · exact Or.inl (AlgebraicGeometry.mem_regularLocus_of_closure_mem_irreducibleComponents X x
       (closure_singleton_mem_irreducibleComponents_of_not_isClosed hdim.le hx))
 
 end Stacks.Curves

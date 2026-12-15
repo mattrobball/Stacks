@@ -35,16 +35,18 @@ connecting maps of the distinguished triangles
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open TopologicalSpace HomologicalComplex ComplexShape
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.TopologicalSpace _root_.HomologicalComplex _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape
 open scoped Stacks.StandardDerivedModel
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback renaming Modules → ModulesOn
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback renaming Modules → ModulesOn
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor canonicalDerivedTensorProduct)
 open Stacks.Cohomology.DerivedPullbackTensor (tensorComplexBifunctorOn shiftedPairing_toTensor_comp)
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C D : Type*} [Category* C] [Category* D] [Preadditive C] [Preadditive D]
   [HasShift C ℤ] [HasShift D ℤ] [∀ n : ℤ, (shiftFunctor C n).Additive]
@@ -63,7 +65,7 @@ theorem neg_shift_comp_unitIso_inv_eq_map {X Y : C} (δ : X ⟶ Y⟦(1 : ℤ)⟧
   rw [← cancel_epi ((G.commShiftIso (-1 : ℤ)).hom.app X), Iso.hom_inv_id_app_assoc]
   have e₁ := G.map_shiftFunctorCompIsoId_hom_app Y (1 : ℤ) (-1) (by omega)
   have e₂ := (G.commShiftIso (-1 : ℤ)).hom.naturality δ
-  simp only [comp_obj, comp_map] at e₂
+  simp only [Functor.comp_obj, Functor.comp_map] at e₂
   simp only [Functor.map_neg, Functor.map_comp, Preadditive.comp_neg, e₁, reassoc_of% e₂,
     Category.assoc]
 
@@ -75,7 +77,7 @@ theorem eq_map_inv_comp_comp_of {C₁ C₂ D' : Type*} [Category* C₁] [Categor
     (h : (T.obj X).map e.hom ≫ φ = (T.obj X).map u ≫ ψ) :
     φ = (T.obj X).map (e.inv ≫ u) ≫ ψ := by
   rw [Functor.map_comp, Category.assoc, ← h, ← Functor.map_comp_assoc, Iso.inv_hom_id,
-    Functor.map_id, Category.id_comp]
+    CategoryTheory.Functor.map_id, Category.id_comp]
 
 section Abstract
 
@@ -93,14 +95,14 @@ theorem pairingCompatible_shiftedPairing_of_comp {X₁ X₁' X₃ Y Y' Y₁ : C'
     (a : X₁' ⟶ X₁⟦(1 : ℤ)⟧) (b : Y' ⟶ Y⟦(-1 : ℤ)⟧) (b' : Y⟦(-1 : ℤ)⟧ ⟶ Y') (ε : Y' ⟶ Y₁)
     (hb : b' ≫ b = 𝟙 _) (t : (T.obj X₁').obj Y' ⟶ W) (t₀ : (T.obj X₃).obj Y' ⟶ W₀) (s : W ⟶ N)
     (x : W₀ ⟶ W) (y : W₀ ⟶ N)
-    (E : (T.map a).app Y' ≫ (T.obj (X₁⟦(1 : ℤ)⟧)).map b ≫ T.shiftedPairing β₁ 1 (-1) (by omega) =
+    (E : (T.map a).app Y' ≫ (T.obj (X₁⟦(1 : ℤ)⟧)).map b ≫ (shiftedPairing T β₁ 1 (-1) (by omega)) =
       t ≫ s)
     (N₁ : (T.map d).app Y' ≫ t = t₀ ≫ x) (N₂ : (T.obj X₃).map ε ≫ β₃ = t₀ ≫ y)
     (H : x ≫ s = y) :
-    T.PairingCompatible β₃ (T.shiftedPairing β₁ 1 (-1) (by omega)) (d ≫ a) (b' ≫ ε) := by
+    (PairingCompatible T β₃ ((shiftedPairing T β₁ 1 (-1) (by omega))) (d ≫ a) (b' ≫ ε)) := by
   have ha : (T.map a).app (Y⟦(-1 : ℤ)⟧) =
       (T.obj X₁').map b' ≫ (T.map a).app Y' ≫ (T.obj (X₁⟦(1 : ℤ)⟧)).map b := by
-    rw [NatTrans.naturality_assoc, ← Functor.map_comp, hb, Functor.map_id, Category.comp_id]
+    rw [NatTrans.naturality_assoc, ← Functor.map_comp, hb, CategoryTheory.Functor.map_id, Category.comp_id]
   unfold PairingCompatible
   rw [Functor.map_comp, NatTrans.comp_app, Category.assoc, ha, Category.assoc, Category.assoc, E,
     ← NatTrans.naturality_assoc, reassoc_of% N₁, Functor.map_comp, Category.assoc, N₂, H]
@@ -117,13 +119,13 @@ theorem pairingCompatible_neg_shiftedPairing_of_comp {X₁ X₃ P Y Y₃ Y₃' :
     (hc : c' ≫ c = 𝟙 _) (t₁ : (T.obj P).obj Y ⟶ W₁) (t₂ : (T.obj P).obj Y₃' ⟶ W₂) (s : W₂ ⟶ N)
     (x : W₁ ⟶ N) (y : W₁ ⟶ W₂)
     (E : (T.map c).app Y₃' ≫ (T.obj (X₃⟦(-1 : ℤ)⟧)).map a' ≫
-      T.shiftedPairing β₃ (-1) 1 (by omega) = t₂ ≫ s)
+      (shiftedPairing T β₃ (-1) 1 (by omega)) = t₂ ≫ s)
     (N₁ : (T.map e₁).app Y ≫ β₁ = t₁ ≫ x) (N₂ : (T.obj P).map d' ≫ t₂ = t₁ ≫ y)
     (H : x = -(y ≫ s)) :
-    T.PairingCompatible (-T.shiftedPairing β₃ (-1) 1 (by omega)) β₁ (c' ≫ e₁) (d' ≫ a') := by
-  have hE : (T.obj (X₃⟦(-1 : ℤ)⟧)).map a' ≫ T.shiftedPairing β₃ (-1) 1 (by omega) =
+    (PairingCompatible T (-(shiftedPairing T) β₃ (-1) 1 (by omega)) β₁ (c' ≫ e₁) (d' ≫ a')) := by
+  have hE : (T.obj (X₃⟦(-1 : ℤ)⟧)).map a' ≫ (shiftedPairing T β₃ (-1) 1 (by omega)) =
       (T.map c').app Y₃' ≫ t₂ ≫ s := by
-    rw [← E, ← NatTrans.comp_app_assoc, ← Functor.map_comp, hc, Functor.map_id, NatTrans.id_app,
+    rw [← E, ← NatTrans.comp_app_assoc, ← Functor.map_comp, hc, CategoryTheory.Functor.map_id, NatTrans.id_app,
       Category.id_comp]
   unfold PairingCompatible
   rw [Functor.map_comp, NatTrans.comp_app, Category.assoc, N₁, H, Functor.map_comp,
@@ -151,28 +153,28 @@ include hM in
 complexes. -/
 theorem pairingCompatible_connectingLE_aux (p' q : ℤ) (hpq : p' + 1 + q = n) :
     letI := (canonicalDerivedTensorProduct Z.sheaf).commShift₂
-    (derivedTensorProductFunctor Z.sheaf).PairingCompatible
+    (CategoryTheory.Functor.PairingCompatible (derivedTensorProductFunctor Z.sheaf)
       ((canonicalDerivedTensorProduct Z.sheaf).toTensor (K.stupidTrunc (embeddingUpIntLE p'))
           (L.stupidTrunc (embeddingUpIntGE (q + 1))) ≫
         DerivedCategory.Q.map (truncMul (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           Z.sheaf) g hM p' (q + 1) (by omega)))
-      ((derivedTensorProductFunctor Z.sheaf).shiftedPairing
+      ((CategoryTheory.Functor.shiftedPairing (derivedTensorProductFunctor Z.sheaf)
         ((canonicalDerivedTensorProduct Z.sheaf).toTensor
             ((single _ (up ℤ) (p' + 1)).obj (K.X (p' + 1))) ((single _ (up ℤ) q).obj (L.X q)) ≫
           DerivedCategory.Q.map (gradedMul (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-            Z.sheaf) g hM (p' + 1) q hpq)) 1 (-1) (by omega))
+            Z.sheaf) g hM (p' + 1) q hpq)) 1 (-1) (by omega)))
       (DerivedCategory.Q.map (stupidTruncLEδ K p') ≫
         (DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app
           ((single _ (up ℤ) (p' + 1)).obj (K.X (p' + 1))))
       ((DerivedCategory.Q.commShiftIso (-1 : ℤ)).inv.app ((single _ (up ℤ) q).obj (L.X q)) ≫
-        DerivedCategory.Q.map (stupidTruncGEδShift L q)) := by
+        DerivedCategory.Q.map (stupidTruncGEδShift L q))) := by
   let := (canonicalDerivedTensorProduct Z.sheaf).commShift₂
   have h₁ := (canonicalDerivedTensorProduct Z.sheaf).toTensor_naturality (stupidTruncLEδ K p')
     (𝟙 (((single _ (up ℤ) q).obj (L.X q))⟦(-1 : ℤ)⟧))
   have h₂ := (canonicalDerivedTensorProduct Z.sheaf).toTensor_naturality
     (𝟙 (K.stupidTrunc (embeddingUpIntLE p'))) (stupidTruncGEδShift L q)
   simp only [CategoryTheory.Functor.map_id, NatTrans.id_app, Category.id_comp] at h₁ h₂
-  refine Functor.pairingCompatible_shiftedPairing_of_comp _ _ _ _ _ _ _ _
+  refine CategoryTheory.Functor.pairingCompatible_shiftedPairing_of_comp _ _ _ _ _ _ _ _
     (Iso.inv_hom_id_app _ _) _ _ _ _ _ (shiftedPairing_toTensor_comp Z _ 1 (-1) (by omega)) h₁
     (by rw [reassoc_of% h₂]; exact Category.assoc _ _ _) ?_
   exact Q_map_comp_connectingLE _ g hM p' q hpq
@@ -184,25 +186,25 @@ include hM in
 shifted vertices being the shift of the pairing of the graded pieces. -/
 theorem pairingCompatible_connectingLE (p' q : ℤ) (hpq : p' + 1 + q = n) :
     letI := (canonicalDerivedTensorProduct Z.sheaf).commShift₂
-    (derivedTensorProductFunctor Z.sheaf).PairingCompatible
+    (CategoryTheory.Functor.PairingCompatible (derivedTensorProductFunctor Z.sheaf)
       ((canonicalDerivedTensorProduct Z.sheaf).toTensor (K.stupidTrunc (embeddingUpIntLE p'))
           (L.stupidTrunc (embeddingUpIntGE (q + 1))) ≫
         DerivedCategory.Q.map (truncMul (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           Z.sheaf) g hM p' (q + 1) (by omega)))
-      ((derivedTensorProductFunctor Z.sheaf).shiftedPairing
+      ((CategoryTheory.Functor.shiftedPairing (derivedTensorProductFunctor Z.sheaf)
         ((canonicalDerivedTensorProduct Z.sheaf).toTensor
             ((single _ (up ℤ) (p' + 1)).obj (K.X (p' + 1))) ((single _ (up ℤ) q).obj (L.X q)) ≫
           DerivedCategory.Q.map (gradedMul (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-            Z.sheaf) g hM (p' + 1) q hpq)) 1 (-1) (by omega))
+            Z.sheaf) g hM (p' + 1) q hpq)) 1 (-1) (by omega)))
       (stupidTruncLESplitTriangleQ K (p' + 1) p' rfl).mor₃
-      (stupidTruncGESplitTriangleQ L q).invRotate.mor₁ := by
+      (stupidTruncGESplitTriangleQ L q).invRotate.mor₁) := by
   have hδ : (stupidTruncLESplitTriangleQ K (p' + 1) p' rfl).mor₃ =
       DerivedCategory.Q.map (stupidTruncLEδ K p') ≫
         (DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app _ := rfl
   have hε : (stupidTruncGESplitTriangleQ L q).invRotate.mor₁ =
       (DerivedCategory.Q.commShiftIso (-1 : ℤ)).inv.app _ ≫
         DerivedCategory.Q.map (stupidTruncGEδShift L q) :=
-    Functor.neg_shift_comp_unitIso_inv_eq_map DerivedCategory.Q (stupidTruncGEδ L q)
+    CategoryTheory.Functor.neg_shift_comp_unitIso_inv_eq_map DerivedCategory.Q (stupidTruncGEδ L q)
   rw [hδ, hε]
   exact pairingCompatible_connectingLE_aux Z g hM p' q hpq
 
@@ -211,8 +213,8 @@ include hM in
 complexes. -/
 theorem pairingCompatible_connectingGE_aux (p' q : ℤ) (hpq : p' + 1 + q = n) :
     letI := (canonicalDerivedTensorProduct Z.sheaf).commShift₂
-    (derivedTensorProductFunctor Z.sheaf).PairingCompatible
-      (-(derivedTensorProductFunctor Z.sheaf).shiftedPairing
+    (CategoryTheory.Functor.PairingCompatible (derivedTensorProductFunctor Z.sheaf)
+      (-(CategoryTheory.Functor.shiftedPairing (derivedTensorProductFunctor Z.sheaf))
         ((canonicalDerivedTensorProduct Z.sheaf).toTensor (K.stupidTrunc (embeddingUpIntLE p'))
             (L.stupidTrunc (embeddingUpIntGE (q + 1))) ≫
           DerivedCategory.Q.map (truncMul (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
@@ -225,14 +227,14 @@ theorem pairingCompatible_connectingGE_aux (p' q : ℤ) (hpq : p' + 1 + q = n) :
         DerivedCategory.Q.map (stupidTruncLEδShift K p'))
       (DerivedCategory.Q.map (stupidTruncGEδ L q) ≫
         (DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app
-          (L.stupidTrunc (embeddingUpIntGE (q + 1)))) := by
+          (L.stupidTrunc (embeddingUpIntGE (q + 1))))) := by
   let := (canonicalDerivedTensorProduct Z.sheaf).commShift₂
   have h₁ := (canonicalDerivedTensorProduct Z.sheaf).toTensor_naturality (stupidTruncLEδShift K p')
     (𝟙 ((single _ (up ℤ) q).obj (L.X q)))
   have h₂ := (canonicalDerivedTensorProduct Z.sheaf).toTensor_naturality
     (𝟙 ((K.stupidTrunc (embeddingUpIntLE p'))⟦(-1 : ℤ)⟧)) (stupidTruncGEδ L q)
   simp only [CategoryTheory.Functor.map_id, NatTrans.id_app, Category.id_comp] at h₁ h₂
-  refine Functor.pairingCompatible_neg_shiftedPairing_of_comp _ _ _ _ _ _ _ _
+  refine CategoryTheory.Functor.pairingCompatible_neg_shiftedPairing_of_comp _ _ _ _ _ _ _ _
     (Iso.inv_hom_id_app _ _) _ _ _ _ _ (shiftedPairing_toTensor_comp Z _ (-1) 1 (by omega))
     (by rw [reassoc_of% h₁]; exact Category.assoc _ _ _) h₂ ?_
   exact Q_map_comp_connectingGE _ g hM p' q hpq
@@ -244,8 +246,8 @@ include hM in
 shifted vertices being minus the shift of the pairing of the truncations. -/
 theorem pairingCompatible_connectingGE (p' q : ℤ) (hpq : p' + 1 + q = n) :
     letI := (canonicalDerivedTensorProduct Z.sheaf).commShift₂
-    (derivedTensorProductFunctor Z.sheaf).PairingCompatible
-      (-(derivedTensorProductFunctor Z.sheaf).shiftedPairing
+    (CategoryTheory.Functor.PairingCompatible (derivedTensorProductFunctor Z.sheaf)
+      (-(CategoryTheory.Functor.shiftedPairing (derivedTensorProductFunctor Z.sheaf))
         ((canonicalDerivedTensorProduct Z.sheaf).toTensor (K.stupidTrunc (embeddingUpIntLE p'))
             (L.stupidTrunc (embeddingUpIntGE (q + 1))) ≫
           DerivedCategory.Q.map (truncMul (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
@@ -255,15 +257,16 @@ theorem pairingCompatible_connectingGE (p' q : ℤ) (hpq : p' + 1 + q = n) :
         DerivedCategory.Q.map (gradedMul (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           Z.sheaf) g hM (p' + 1) q hpq))
       (stupidTruncLESplitTriangleQ K (p' + 1) p' rfl).invRotate.mor₁
-      (stupidTruncGESplitTriangleQ L q).mor₃ := by
+      (stupidTruncGESplitTriangleQ L q).mor₃) := by
   have hδ : (stupidTruncGESplitTriangleQ L q).mor₃ =
       DerivedCategory.Q.map (stupidTruncGEδ L q) ≫
         (DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app _ := rfl
   have hε : (stupidTruncLESplitTriangleQ K (p' + 1) p' rfl).invRotate.mor₁ =
       (DerivedCategory.Q.commShiftIso (-1 : ℤ)).inv.app _ ≫
         DerivedCategory.Q.map (stupidTruncLEδShift K p') :=
-    Functor.neg_shift_comp_unitIso_inv_eq_map DerivedCategory.Q (stupidTruncLEδ K p')
+    CategoryTheory.Functor.neg_shift_comp_unitIso_inv_eq_map DerivedCategory.Q (stupidTruncLEδ K p')
   rw [hδ, hε]
   exact pairingCompatible_connectingGE_aux Z g hM p' q hpq
 
 end StacksDraft.StupidTruncation
+end Stacks

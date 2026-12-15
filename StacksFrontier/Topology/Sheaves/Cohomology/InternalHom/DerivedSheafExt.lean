@@ -89,7 +89,7 @@ theorem derivedSheafExtMap_id (n : ℤ) (K L : DerivedCategory (StructureSheafMo
   dsimp only [derivedSheafExtMap]
   refine Eq.trans (congrArg
     (fun f => (DerivedCategory.homologyFunctor (StructureSheafModules Rc) n).map f)
-    (RingedSite.derivedSheafHomMap_id (ringedSite Rc) (derivedInternalHom Rc) K L)) ?_
+    (AlgebraicGeometry.RingedSite.derivedSheafHomMap_id (ringedSite Rc) (derivedInternalHom Rc) K L)) ?_
   exact CategoryTheory.Functor.map_id _ _
 
 /-- The maps induced on Ext sheaves compose, contravariantly in the source and covariantly in
@@ -103,7 +103,7 @@ theorem derivedSheafExtMap_comp (n : ℤ)
   rw [← CategoryTheory.Functor.map_comp]
   exact congrArg
     (fun f => (DerivedCategory.homologyFunctor (StructureSheafModules Rc) n).map f)
-    (RingedSite.derivedSheafHomMap_comp (ringedSite Rc) (derivedInternalHom Rc) k l k' l')
+    (AlgebraicGeometry.RingedSite.derivedSheafHomMap_comp (ringedSite Rc) (derivedInternalHom Rc) k l k' l')
 
 variable [(Tensor.sheafTensor.{u, u, u, u, u} Rc).Additive]
   [∀ M, ((Tensor.sheafTensor.{u, u, u, u, u} Rc).obj M).Additive]

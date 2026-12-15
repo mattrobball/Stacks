@@ -59,15 +59,17 @@ part of the tag's first sentence; here it is derived.
 * [Stacks Project, Tag 03D1](https://stacks.math.columbia.edu/tag/03D1)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Y X : AlgebraicSpaces B S hS}
 
 /-- **Stacks 08AI, second assertion.**  Let `f : Y ⟶ X` be an affine morphism of algebraic spaces
@@ -84,8 +86,8 @@ quasi-coherent as an 𝒜-module"]
 theorem isQuasicoherentOnSite_restrictScalars_structureSharp_iff (f : Y ⟶ X)
     (hf : IsAffineHom B S hS f.hom)
     (M : SheafOfModules.{u} (structureRingSheafDirectImage B S hS f)) :
-    ((SheafOfModules.restrictScalars.{u} (structureSharp B S hS f)).obj
-        M).IsQuasicoherentOnSite ↔ M.IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.restrictScalars.{u} (structureSharp B S hS f)).obj
+        M)) ↔ (Stacks.SheafOfModules.IsQuasicoherentOnSite M) :=
   isQuasicoherentOnSite_restrictScalars_iff B S hS (structureSharp B S hS f)
     (isQuasicoherentOnSite_restrictScalars_structureRingSheafDirectImage B S hS f hf) M
 
@@ -127,3 +129,4 @@ theorem affineQuasicoherentDirectImage_comp_ι (f : Y ⟶ X) (hf : IsAffineHom B
 end AlgebraicGeometry.Space
 
 end
+end Stacks

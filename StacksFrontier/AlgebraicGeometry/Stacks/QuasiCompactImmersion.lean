@@ -69,15 +69,17 @@ instance hypotheses of `AlgebraicGeometry.Stack.HasRelativeProperty`.
 * [Stacks Project, Tag 0CPM](https://stacks.math.columbia.edu/tag/0CPM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w w'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Quasi-compactness of morphisms of algebraic spaces over `S` is local at the target for the
 fppf precoverage. -/
@@ -98,7 +100,7 @@ theorem hasRelativeProperty_quasiCompact_of_isImmersion
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
     (j : 𝒳 ⟶ 𝒴) (hj : IsImmersion B S hS j)
     (hY : HasPropertyOnSomeSchemeAtlas B S hS
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴) :
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴) :
     HasRelativeProperty.{u, u, u + 1, u} B S hS
       (Space.quasiCompactProperty B S hS) j.hom hj.1 := by
   classical
@@ -144,11 +146,11 @@ theorem hasRelativeProperty_quasiCompact_of_isImmersion
     j.hom (schemeSliceMap B S hS V y hy) hj.1 hg'rep (fun U z hz G hG hr =>
       ⟨hg'surj U z hz G hG hr, Space.isFlat_of_isSmooth B S hS _ (hg'sm U z hz G hG hr),
         Space.isLocallyOfFinitePresentation_of_isSmooth B S hS (hg'sm U z hz G hG hr)⟩)
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
       (schemeSliceMap B S hS V y hy) j.hom)
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       (schemeSliceMap B S hS V y hy) j.hom)
-    ((OverShriek.relocalizePresheafFunctor V.hom).obj T) (yoneda.obj V)
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor V.hom).obj T) (yoneda.obj V)
     (isAlgebraicSpace_viewOver B V.left.obj S V.left.property hS V.hom T hT)
     (isAlgebraicSpace_yoneda B S hS V)
     (relocalizeFibreEquivalence B S hS V j.hom y T eT)
@@ -187,3 +189,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

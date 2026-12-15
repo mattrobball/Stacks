@@ -28,6 +28,7 @@ and target, and that it is a local property of arrows of `WAdm^Noeth`.
 * `rigFlat_isLocalNoetherian'`: Rig-flatness is a local property of arrows of `WAdm^Noeth`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TopologicalRing
@@ -117,7 +118,7 @@ private theorem isRigFlat_of_ringEquiv_square {B A B' A' : Type u}
   have hgcont : Continuous g := by
     rw [hg]
     exact (heA.comp hf).comp heBs
-  have hgadic : _root_.RingHom.IsAdic g := by
+  have hgadic : RingHom.IsAdic g := by
     rw [hg]
     exact (RingHom.isAdic_comp_ringEquiv_iff eB eA heB heBs heA heAs f).mp h.1
   have hgft : TopologicalRing.IsTopologicallyOfFiniteType g := by
@@ -173,3 +174,4 @@ end Local
 end Rig
 
 end
+end Stacks

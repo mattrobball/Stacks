@@ -78,9 +78,10 @@ antecedent of its last conjunct.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 namespace Deformation.Artin.GRingCounterexample
 
@@ -298,7 +299,7 @@ end Completion
 
 section Approximation
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe v w
 
@@ -366,7 +367,7 @@ private theorem comp_eqToHom_hom {T : AlgebraicGeometry.BigFppfOver B S hS} (U :
 /-- **The complete local ring at the approximating point presents the base of the formal
 object**, compatibly with the structure morphisms to `S`. -/
 private theorem exists_completedLocalRing_equiv
-    (hp : p.IsFiberedInGroupoids) (U : Over S) (x : F)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (U : Over S) (x : F)
     (hx : (p ⋙ Over.post B.inclusion).obj x = U) (u₀ : U.left) [IsLocallyNoetherian U.left]
     (ξ : Deformation.Artin.FormalObject B S hS p)
     (xR : Deformation.Artin.CompleteLocalObjects B S hS p)
@@ -467,7 +468,7 @@ end Preimage
 
 section Chart
 
-open AlgebraicGeometry CategoryTheory Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite
 
 variable {Λ : Type u} [CommRing Λ] [IsNoetherianRing Λ] {m : Ideal Λ} [m.IsMaximal]
 
@@ -573,7 +574,7 @@ end Chart
 
 section StalkBase
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 variable {Λ : Type u} [CommRing Λ] [IsNoetherianRing Λ] (m : Ideal Λ) [m.IsMaximal]
 
@@ -766,7 +767,7 @@ end StalkBase
 
 section TheExample
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 variable {Λ : Type u} [CommRing Λ] [IsNoetherianRing Λ] (m : Ideal Λ) [m.IsMaximal]
   (C : Type u) [CommRing C] (φ : Λ →+* C)
@@ -866,7 +867,7 @@ public theorem exists_algHom_henselian (hφ : RingHom.FiniteType φ) :
           ∀ (H : Type u) [CommRing H] [IsLocalRing H] [Algebra Λ H]
               [Algebra (Localization.AtPrime m) H]
               [IsScalarTower Λ (Localization.AtPrime m) H]
-              [IsHenselization (Localization.AtPrime m)
+              [Stacks.IsLocalRing.IsHenselization (Localization.AtPrime m)
                 (ResidueField (Localization.AtPrime m)) H]
               (n k : ℕ) (f : Fin k → MvPolynomial (Fin n) Λ) (a : Fin n → completion m),
             (∀ j, MvPolynomial.aeval a (f j) = 0) →
@@ -1122,15 +1123,15 @@ a henselization `H` of `Λ_𝔪`. A henselization of `Λ_𝔪` in the universe o
 public theorem exists_solution_henselization_of_isGRing (hG : IsGRing (stalkPoint m))
     (H : Type u) [CommRing H] [IsLocalRing H] [Algebra Λ H]
     [Algebra (Localization.AtPrime m) H] [IsScalarTower Λ (Localization.AtPrime m) H]
-    [IsHenselization (Localization.AtPrime m) (ResidueField (Localization.AtPrime m)) H]
+    [Stacks.IsLocalRing.IsHenselization (Localization.AtPrime m) (ResidueField (Localization.AtPrime m)) H]
     {n k : ℕ} (f : Fin k → MvPolynomial (Fin n) Λ) (a : Fin n → completion m)
     (ha : ∀ j, MvPolynomial.aeval a (f j) = 0) :
     ∃ b : Fin n → H, ∀ j, MvPolynomial.aeval b (f j) = 0 := by
   have : HenselianLocalRing H :=
-    IsHenselization.henselian (R := Localization.AtPrime m)
+    Stacks.IsLocalRing.IsHenselization.henselian (R := Localization.AtPrime m)
       (L := ResidueField (Localization.AtPrime m)) (Rh := H)
   have : IsLocalHom (algebraMap (Localization.AtPrime m) H) :=
-    IsHenselization.isLocalHom (L := ResidueField (Localization.AtPrime m))
+    Stacks.IsLocalRing.IsHenselization.isLocalHom (L := ResidueField (Localization.AtPrime m))
   have hH : m = (maximalIdeal H).comap (algebraMap Λ H) := by
     rw [IsScalarTower.algebraMap_eq Λ (Localization.AtPrime m) H, ← Ideal.comap_comap,
       IsLocalRing.maximalIdeal_comap]
@@ -1142,3 +1143,4 @@ end TheExample
 end Deformation.Artin.GRingCounterexample
 
 end
+end Stacks

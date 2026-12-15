@@ -68,17 +68,19 @@ instance in this file.
 * [Stacks Project, Tag 03MD](https://stacks.math.columbia.edu/tag/03MD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Open immersions are open on points -/
 
@@ -86,10 +88,10 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 open immersion has open underlying map of topological spaces. -/
 theorem inverseImage_isOpenImmersion_le_isOpenMap :
     (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) ≤
       MorphismProperty.inverseImage
-        (topologically @IsOpenMap : MorphismProperty Scheme.{u})
+        (AlgebraicGeometry.topologically @IsOpenMap : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS) :=
   fun _ _ _ hf ↦ (show _root_.AlgebraicGeometry.IsOpenImmersion _ from hf).base_open.isOpenMap
 
@@ -260,7 +262,7 @@ theorem range_yoneda_map_eq_preimage_openSubspaceOfPoints
     refine (hmem _).2 ?_
     rintro z ⟨y, rfl⟩
     refine hirange ▸ ⟨(BigFppfOver.toScheme B S hS).map g y, ?_⟩
-    rw [← Scheme.Hom.comp_apply, ← Functor.map_comp]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp]
     rfl
   · exact fun hf ↦ hiuniv f ((hmem f).1 hf)
 
@@ -269,7 +271,7 @@ theorem presheaf_isOpenImmersion_ι_openSubspaceOfPoints
     (W : Set (points B S hS F)) (hW : IsOpen W) :
     IsOpenImmersion B S hS (openSubspaceOfPoints B S hS F W).ι := by
   have hRI : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   rw [isOpen_pointTopology_iff] at hW
@@ -281,8 +283,8 @@ theorem presheaf_isOpenImmersion_ι_openSubspaceOfPoints
   have hkey : Subfunctor.range (yoneda.map i) =
       (openSubspaceOfPoints B S hS F W).preimage q :=
     range_yoneda_map_eq_preimage_openSubspaceOfPoints B S hS W q i V hirange hiuniv hpoints
-  have hsq := Subfunctor.isPullback_fromPreimage (openSubspaceOfPoints B S hS F W) q
-  have hiso := Subfunctor.isIso_lift hkey.le hkey.ge
+  have hsq := CategoryTheory.Subfunctor.isPullback_fromPreimage (openSubspaceOfPoints B S hS F W) q
+  have hiso := CategoryTheory.Subfunctor.isIso_lift hkey.le hkey.ge
   refine ⟨b, Subfunctor.lift (yoneda.map i) hkey.le ≫
     (openSubspaceOfPoints B S hS F W).fromPreimage q, i, ?_, hi⟩
   refine IsPullback.of_iso_pullback
@@ -316,7 +318,7 @@ theorem exists_isOpenSubspace_range_pointsMap_eq (hF : IsAlgebraicSpace B S hS F
 after every represented base change is an isomorphism. -/
 theorem isIso_of_presheaf_isOpenImmersion_of_presheafSurjective (f : F ⟶ G)
     (hopen : IsOpenImmersion B S hS f)
-    (hsurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hsurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     IsIso f := by
   have hmono : Mono f := mono_of_presheaf_isOpenImmersion hopen
@@ -328,7 +330,7 @@ theorem isIso_of_presheaf_isOpenImmersion_of_presheafSurjective (f : F ⟶ G)
   have hpb := hopen.rep.isPullback t
   have : _root_.AlgebraicGeometry.IsOpenImmersion
       ((BigFppfOver.toScheme B S hS).map (hopen.rep.snd t)) := hopen.property_snd t
-  have : Surjective ((BigFppfOver.toScheme B S hS).map (hopen.rep.snd t)) :=
+  have : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (hopen.rep.snd t)) :=
     hsurj.property_snd t
   have : IsIso ((BigFppfOver.toScheme B S hS).map (hopen.rep.snd t)) :=
     (_root_.AlgebraicGeometry.isIso_iff_isOpenImmersion_and_surjective _).2
@@ -426,3 +428,4 @@ theorem existsUnique_openSubspacesOrderIso (hF : IsAlgebraicSpace B S hS F) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

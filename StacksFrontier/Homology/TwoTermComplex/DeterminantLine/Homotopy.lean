@@ -28,6 +28,7 @@ contractible summand, and the isomorphism is shown to be unchanged by such an au
 * [Stacks Project, Tag 0FJK](https://stacks.math.columbia.edu/tag/0FJK)
 -/
 
+namespace Stacks
 namespace TwoTermComplex
 
 /-! ### Homotopic surjections induce the same isomorphism -/
@@ -827,3 +828,4 @@ public theorem determinantEquiv_eq_of_homotopic_surjections
 end
 
 end TwoTermComplex
+end Stacks

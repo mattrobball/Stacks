@@ -41,6 +41,7 @@ supplies the isomorphism.
 * [Stacks Project, Tag 0BQN](https://stacks.math.columbia.edu/tag/0BQN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -48,13 +49,14 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The base change of a connected scheme over `k` along a purely inseparable extension `K/k` is
 connected: the projection `X ×_{Spec k} Spec K ⟶ X` is a homeomorphism. -/
 theorem connectedSpace_pullback_specMap_algebraMap (k K : Type u) [Field k] [Field K]
-    [Algebra k K] [IsPurelyInseparable k K] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+    [Algebra k K] [IsPurelyInseparable k K] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
     [ConnectedSpace ↥X] :
-    ConnectedSpace ↥(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) :=
+    ConnectedSpace ↥(pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) :=
   ((isHomeomorph_pullbackFst_specMap_algebraMap k K f).homeomorph _).connectedSpace_iff.mpr
     inferInstance
 
@@ -67,12 +69,13 @@ The perfection is purely inseparable over `k`, so this is
 `π₁(X_{k^{perf}}) → π₁(X)` is not proved here"]
 theorem connectedSpace_pullback_specMap_algebraMap_perfectClosure (k kperf : Type u) [Field k]
     [Field kperf] [Algebra k kperf] (p : ℕ) [ExpChar k p] [ExpChar kperf p]
-    [PerfectRing kperf p] [IsPerfectClosure (algebraMap k kperf) p] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [ConnectedSpace ↥X] :
-    ConnectedSpace ↥(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k kperf)))) :=
+    [PerfectRing kperf p] [IsPerfectClosure (algebraMap k kperf) p] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [ConnectedSpace ↥X] :
+    ConnectedSpace ↥(pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kperf)))) :=
   have : IsPurelyInseparable k kperf := IsPRadical.isPurelyInseparable k kperf p
   connectedSpace_pullback_specMap_algebraMap k kperf f
 
 end AlgebraicGeometry
 
 end
+end Stacks

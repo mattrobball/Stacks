@@ -42,29 +42,31 @@ unfolded bodies.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Adjunction
 
-open Category CategoryTheory.Functor
+open _root_.CategoryTheory.Category CategoryTheory.Functor
 
 universe v₁ v₂ v₃ v₄ v₅ v₆ v₇ v₈ u₁ u₂ u₃ u₄ u₅ u₆ u₇ u₈
 
 variable {CU : Type u₁} {CT' : Type u₂} {CT : Type u₃} {CZ : Type u₄}
-  [Category.{v₁} CU] [Category.{v₂} CT'] [Category.{v₃} CT] [Category.{v₄} CZ]
+  [CategoryTheory.Category.{v₁} CU] [CategoryTheory.Category.{v₂} CT'] [CategoryTheory.Category.{v₃} CT] [CategoryTheory.Category.{v₄} CZ]
   {HU : Type u₅} {HT' : Type u₆} {HT : Type u₇} {HZ : Type u₈}
-  [Category.{v₅} HU] [Category.{v₆} HT'] [Category.{v₇} HT] [Category.{v₈} HZ]
+  [CategoryTheory.Category.{v₅} HU] [CategoryTheory.Category.{v₆} HT'] [CategoryTheory.Category.{v₇} HT] [CategoryTheory.Category.{v₈} HZ]
   {QU : HU ⥤ CU} {QT' : HT' ⥤ CT'} {QT : HT ⥤ CT} {QZ : HZ ⥤ CZ}
   {Lt' : CU ⥤ CT'} {Lt : CZ ⥤ CT} {Lu : CZ ⥤ CU} {Lu' : CT ⥤ CT'}
   {E : CU ⥤ CZ} {E' : CT' ⥤ CT} (adj : E ⊣ Lu) (adj' : E' ⊣ Lu')
   {ht' : HU ⥤ HT'} {ht : HZ ⥤ HT} {hu : HZ ⥤ HU} {hu' : HT ⥤ HT'}
   {hE : HU ⥤ HZ} {hE' : HT' ⥤ HT} (hadj : hE ⊣ hu) (hadj' : hE' ⊣ hu')
   (ct' : QU ⋙ Lt' ⟶ ht' ⋙ QT') (ct : QZ ⋙ Lt ⟶ ht ⋙ QT) (cu : QZ ⋙ Lu ⟶ hu ⋙ QU)
-  (cu' : QT ⋙ Lu' ⟶ hu' ⋙ QT') [IsIso cu']
+  (cu' : QT ⋙ Lu' ⟶ hu' ⋙ QT') [CategoryTheory.IsIso cu']
   (e : QU ⋙ E ≅ hE ⋙ QZ) (e' : QT' ⋙ E' ≅ hE' ⋙ QT)
   (σ : Lu ⋙ Lt' ⟶ Lt ⋙ Lu') (hσ : hu ⋙ ht' ⟶ ht ⋙ hu')
 
 /-- Solve `a ≫ b ≫ c = d` for `a ≫ b` when `c` is invertible. -/
 private theorem comp_comp_eq_comp_inv {X Y Z W : CU} {a : X ⟶ Y} {b : Y ⟶ Z} {c : Z ⟶ W}
-    [IsIso c] {d : X ⟶ W} (h : a ≫ b ≫ c = d) : a ≫ b = d ≫ inv c := by
+    [CategoryTheory.IsIso c] {d : X ⟶ W} (h : a ≫ b ≫ c = d) : a ≫ b = d ≫ CategoryTheory.inv c := by
   rw [← h]
   simp
 
@@ -80,21 +82,21 @@ theorem mateEquiv_symm_app_comp
     (hS : ∀ N : HZ, σ.app (QZ.obj N) ≫ Lu'.map (ct.app N) ≫ cu'.app (ht.obj N) =
       Lt'.map (cu.app N) ≫ ct'.app (hu.obj N) ≫ QT'.map (hσ.app N))
     (M : HU) :
-    ((mateEquiv adj adj').symm (TwoSquare.mk _ _ _ _ σ)).app (QU.obj M) ≫
+    ((CategoryTheory.mateEquiv adj adj').symm (CategoryTheory.TwoSquare.mk _ _ _ _ σ)).app (QU.obj M) ≫
         Lt.map (e.hom.app M) ≫ ct.app (hE.obj M) =
       E'.map (ct'.app M) ≫ e'.hom.app (ht'.obj M) ≫
-        QT.map (((mateEquiv hadj hadj').symm (TwoSquare.mk _ _ _ _ hσ)).app M) := by
-  set β := ((mateEquiv adj adj').symm (TwoSquare.mk _ _ _ _ σ)) with hβdef
-  set hβ := ((mateEquiv hadj hadj').symm (TwoSquare.mk _ _ _ _ hσ)) with hhβdef
+        QT.map (((CategoryTheory.mateEquiv hadj hadj').symm (CategoryTheory.TwoSquare.mk _ _ _ _ hσ)).app M) := by
+  set β := ((CategoryTheory.mateEquiv adj adj').symm (CategoryTheory.TwoSquare.mk _ _ _ _ σ)) with hβdef
+  set hβ := ((CategoryTheory.mateEquiv hadj hadj').symm (CategoryTheory.TwoSquare.mk _ _ _ _ hσ)) with hhβdef
   apply (adj'.homEquiv _ _).injective
-  simp only [homEquiv_unit, Functor.map_comp]
+  simp only [CategoryTheory.Adjunction.homEquiv_unit, map_comp]
   -- the two mates, transposed
   have h₁ : Lt'.map (adj.unit.app (QU.obj M)) ≫ σ.app (E.obj (QU.obj M)) =
       adj'.unit.app (Lt'.obj (QU.obj M)) ≫ Lu'.map (β.app (QU.obj M)) :=
-    unit_mateEquiv_symm adj adj' (TwoSquare.mk _ _ _ _ σ) (QU.obj M)
+    CategoryTheory.unit_mateEquiv_symm adj adj' (CategoryTheory.TwoSquare.mk _ _ _ _ σ) (QU.obj M)
   have h₂ : ht'.map (hadj.unit.app M) ≫ hσ.app (hE.obj M) =
       hadj'.unit.app (ht'.obj M) ≫ hu'.map (hβ.app M) :=
-    unit_mateEquiv_symm hadj hadj' (TwoSquare.mk _ _ _ _ hσ) M
+    CategoryTheory.unit_mateEquiv_symm hadj hadj' (CategoryTheory.TwoSquare.mk _ _ _ _ hσ) M
   rw [← reassoc_of% h₁]
   -- naturality of `σ` along `e`
   have hnat : Lt'.map (Lu.map (e.hom.app M)) ≫ σ.app (QZ.obj (hE.obj M)) =
@@ -102,8 +104,8 @@ theorem mateEquiv_symm_app_comp
     σ.naturality (e.hom.app M)
   rw [← reassoc_of% hnat]
   -- the compatibility of `σ`, solved for `σ ≫ Lu'.map ct`
-  rw [comp_comp_eq_comp_inv (hS (hE.obj M)), assoc, assoc, ← Functor.map_comp_assoc,
-    ← Functor.map_comp_assoc, assoc, hunit M]
+  rw [comp_comp_eq_comp_inv (hS (hE.obj M)), assoc, assoc, ← map_comp_assoc,
+    ← map_comp_assoc, assoc, hunit M]
   have hct : Lt'.map (QU.map (hadj.unit.app M)) ≫ ct'.app (hu.obj (hE.obj M)) =
       ct'.app M ≫ QT'.map (ht'.map (hadj.unit.app M)) :=
     ct'.naturality (hadj.unit.app M)
@@ -117,18 +119,18 @@ theorem mateEquiv_symm_app_comp
   have hcu : Lu'.map (QT.map (hβ.app M)) ≫ cu'.app (hE.obj M |> ht.obj) =
       cu'.app (hE'.obj (ht'.obj M)) ≫ QT'.map (hu'.map (hβ.app M)) :=
     cu'.naturality (hβ.app M)
-  have hcu' : inv (cu'.app (hE'.obj (ht'.obj M))) ≫ Lu'.map (QT.map (hβ.app M)) =
-      QT'.map (hu'.map (hβ.app M)) ≫ inv (cu'.app (ht.obj (hE.obj M))) := by
-    rw [IsIso.inv_comp_eq, ← reassoc_of% hcu, IsIso.hom_inv_id, comp_id]
-  rw [reassoc_of% (comp_comp_eq_comp_inv (hunit' (ht'.obj M))), hcu', ← Functor.map_comp_assoc,
-    h₂, Functor.map_comp, assoc]
+  have hcu' : CategoryTheory.inv (cu'.app (hE'.obj (ht'.obj M))) ≫ Lu'.map (QT.map (hβ.app M)) =
+      QT'.map (hu'.map (hβ.app M)) ≫ CategoryTheory.inv (cu'.app (ht.obj (hE.obj M))) := by
+    rw [CategoryTheory.IsIso.inv_comp_eq, ← reassoc_of% hcu, CategoryTheory.IsIso.hom_inv_id, comp_id]
+  rw [reassoc_of% (comp_comp_eq_comp_inv (hunit' (ht'.obj M))), hcu', ← map_comp_assoc,
+    h₂, map_comp, assoc]
 
 /-- `CategoryTheory.Adjunction.mateEquiv_symm_app_comp` for natural transformations `β` and `hβ`
 given together with equations identifying them with the two mates. -/
 theorem mateEquiv_symm_app_comp_of_eq
-    (β : Lt' ⋙ E' ⟶ E ⋙ Lt) (hβ : β = ((mateEquiv adj adj').symm (TwoSquare.mk _ _ _ _ σ)))
+    (β : Lt' ⋙ E' ⟶ E ⋙ Lt) (hβ : β = ((CategoryTheory.mateEquiv adj adj').symm (CategoryTheory.TwoSquare.mk _ _ _ _ σ)))
     (βh : ht' ⋙ hE' ⟶ hE ⋙ ht)
-    (hβh : βh = ((mateEquiv hadj hadj').symm (TwoSquare.mk _ _ _ _ hσ)))
+    (hβh : βh = ((CategoryTheory.mateEquiv hadj hadj').symm (CategoryTheory.TwoSquare.mk _ _ _ _ hσ)))
     (hunit : ∀ M : HU, adj.unit.app (QU.obj M) ≫ Lu.map (e.hom.app M) ≫ cu.app (hE.obj M) =
       QU.map (hadj.unit.app M))
     (hunit' : ∀ M : HT', adj'.unit.app (QT'.obj M) ≫ Lu'.map (e'.hom.app M) ≫
@@ -144,15 +146,16 @@ theorem mateEquiv_symm_app_comp_of_eq
 end CategoryTheory.Adjunction
 
 namespace CategoryTheory.Iso
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Iso
 
-open Category CategoryTheory.Functor
+open _root_.CategoryTheory.Category CategoryTheory.Functor
 
 universe v₁ v₂ v₃ v₄ v₅ v₆ v₇ v₈ u₁ u₂ u₃ u₄ u₅ u₆ u₇ u₈
 
 variable {CZ : Type u₁} {CU : Type u₂} {CT : Type u₃} {CT' : Type u₄}
-  [Category.{v₁} CZ] [Category.{v₂} CU] [Category.{v₃} CT] [Category.{v₄} CT']
+  [CategoryTheory.Category.{v₁} CZ] [CategoryTheory.Category.{v₂} CU] [CategoryTheory.Category.{v₃} CT] [CategoryTheory.Category.{v₄} CT']
   {HZ : Type u₅} {HU : Type u₆} {HT : Type u₇} {HT' : Type u₈}
-  [Category.{v₅} HZ] [Category.{v₆} HU] [Category.{v₇} HT] [Category.{v₈} HT']
+  [CategoryTheory.Category.{v₅} HZ] [CategoryTheory.Category.{v₆} HU] [CategoryTheory.Category.{v₇} HT] [CategoryTheory.Category.{v₈} HT']
 
 /-- **The 2-cell of a square built from two factorisations, read through comparisons.**  Let
 `α : Lu ⋙ Lt' ≅ Lk` and `β : Lt ⋙ Lu' ≅ Lk` identify the two composites around a square with a
@@ -174,9 +177,10 @@ theorem hom_inv_app_comp_eq_of_comparisons {QZ : HZ ⥤ CZ} {QU : HU ⥤ CU} {QT
       Lt'.map (cu.app N) ≫ ct'.app (hu.obj N) ≫ QT'.map ((φ₁.hom ≫ φ₂.inv).app N) := by
   have h₂' : β.inv.app (QZ.obj N) ≫ Lu'.map (ct.app N) ≫ cu'.app (ht.obj N) =
       ck.app N ≫ QT'.map (φ₂.inv.app N) := by
-    rw [← cancel_epi (β.hom.app (QZ.obj N)), hom_inv_id_app_assoc, reassoc_of% h₂,
-      ← Functor.map_comp, hom_inv_id_app]
+    rw [← CategoryTheory.cancel_epi (β.hom.app (QZ.obj N)), CategoryTheory.Iso.hom_inv_id_app_assoc, reassoc_of% h₂,
+      ← map_comp, CategoryTheory.Iso.hom_inv_id_app]
     simp
-  rw [assoc, h₂', reassoc_of% h₁, NatTrans.comp_app, Functor.map_comp]
+  rw [assoc, h₂', reassoc_of% h₁, CategoryTheory.NatTrans.comp_app, map_comp]
 
 end CategoryTheory.Iso
+end Stacks

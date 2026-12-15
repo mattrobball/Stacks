@@ -54,20 +54,22 @@ then the cocycle identity at `(𝟙 X, 𝟙 X, a)`.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 open Stacks.Cohomology.DerivedPullbackCompositionOfToposHom
 open Stacks.Cohomology.DerivedBaseChangeOfToposHom
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The derived pullback exists along every morphism of algebraic spaces**: degreewise pullback
 of modules along the morphism of small étale ringed topoi, followed by localization, has an
@@ -229,7 +231,7 @@ theorem smallEtaleDerivedPullbackFactorIso_assoc {V W Y Z : AlgebraicSpaces B S 
 def smallEtaleDerivedPullbackIdIso (X : AlgebraicSpaces B S hS) :
     smallEtaleDerivedModulePullback B S hS (𝟙 X) ≅
       𝟭 (DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))) :=
-  Functor.idIsoOfCompIso
+  CategoryTheory.Functor.idIsoOfCompIso
     (smallEtaleDerivedPullbackFactorIso B S hS (𝟙 X) (𝟙 X) (𝟙 X) (Category.id_comp _))
     (smallEtaleDerivedModulePullbackIdIso B S hS X)
 
@@ -241,7 +243,7 @@ theorem smallEtaleDerivedPullbackFactorIso_id {X Z : AlgebraicSpaces B S hS} (a 
       Functor.isoWhiskerLeft (smallEtaleDerivedModulePullback B S hS a)
           (smallEtaleDerivedPullbackIdIso B S hS X) ≪≫
         (smallEtaleDerivedModulePullback B S hS a).rightUnitor := by
-  refine Functor.compIso_eq_isoWhiskerLeft_idIsoOfCompIso _ _ _ fun M ↦ ?_
+  refine CategoryTheory.Functor.compIso_eq_isoWhiskerLeft_idIsoOfCompIso _ _ _ fun M ↦ ?_
   have key := congrArg Iso.hom (smallEtaleDerivedPullbackFactorIso_assoc B S hS (𝟙 X) (𝟙 X) a a
     (𝟙 X) a h (Category.id_comp _) h h M)
   simp only [Iso.trans_hom, Iso.app_hom, Functor.mapIso_hom] at key
@@ -261,3 +263,4 @@ def DerivedPullbackComposition.canonical : DerivedPullbackComposition B S hS whe
 end AlgebraicGeometry.Space
 
 end
+end Stacks

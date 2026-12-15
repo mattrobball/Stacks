@@ -57,12 +57,13 @@ the `𝓕`-side one over the identity of `A' ×_A A'`, which is `hjLift` below.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Linearity of a natural family -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe uk vM uM uM'
 
 /-- A natural family of maps between two additive `k`-linear functors into module categories
@@ -111,7 +112,7 @@ end
 /-! ### Transport across the defining equation of a linear lift -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe uk uC vC uM
 
 /-- Transport between the values of a linear lift and the values of the set-valued functor it
@@ -139,7 +140,7 @@ end
 /-! ### Linear maps between linear lifts -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe uk vM uM uM'
 
 /-- A natural family of maps between two set-valued functors carrying linear lifts induces a
@@ -184,7 +185,7 @@ end
 /-! ### The transport and the tangent coordinate -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u w uF vF
 
 /-- The transport of a linear lift and `Deformation.tangentLiftCoord` are mutually inverse. -/
@@ -207,7 +208,7 @@ end
 /-! ### The linear map on associated tangent spaces -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u w uF vF uG vG
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -266,7 +267,7 @@ end
 /-! ### The action is functorial -/
 
 section
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 universe u w uF vF uG vG
 
 /-- On a representative, the map on classes of lifts is the class of the image lift. -/
@@ -421,3 +422,4 @@ public theorem mapLiftClasses_vadd
 end
 
 end Deformation
+end Stacks

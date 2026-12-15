@@ -39,13 +39,15 @@ universal property is the constructed one, which turns that homotopy into the mi
 * [Stacks Project, Tag 0FTS](https://stacks.math.columbia.edu/tag/0FTS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a a' m s z v u v' u'
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
   {C' : Type u'} [Category.{v'} C'] {J' : GrothendieckTopology C'} {R' : Sheaf J' RingCat.{t}}
@@ -125,3 +127,4 @@ end PushforwardSheafHom
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

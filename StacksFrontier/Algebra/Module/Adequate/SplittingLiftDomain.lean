@@ -66,6 +66,7 @@ statement carries the two iterated Laurent memberships.
 * [Stacks Project, Tag 06V7](https://stacks.math.columbia.edu/tag/06V7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -299,3 +300,4 @@ public lemma exists_weightSpace_lift_of_epi
 end AdequateFunctor.LaurentDomain
 
 end
+end Stacks

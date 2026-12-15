@@ -36,16 +36,17 @@ element of `Ext¹_{𝒪_𝒟}(Lg^*NL_{𝒪_𝒞/𝒪_ℬ}, 𝒢)`.
 * [Stacks Project, Tag 0GQ5](https://stacks.math.columbia.edu/tag/0GQ5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 open Stacks.Sheaves.RingedToposModules (inverseImageModules)
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 open Deformation.ToposThickening.InverseImageExtension
-open Deformation.ToposThickening.RingedToposExtensionProblem (ofTrivialBase)
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem (ofTrivialBase)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 
 universe u v' u' w'
 
@@ -79,7 +80,7 @@ omit [Y.J.HasSheafCompose (forget RingCat.{u})] [X.J.HasSheafCompose (forget Rin
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- An exact functor carries the shift isomorphism `M[-(-1)] ≅ (M[0])[1]` of the single functors
 to the one of `F M`, read through the comparison of `F` with the single functors. -/
-theorem _root_.CategoryTheory.Functor.mapDerivedCategoryFactors_inv_map_shiftIso
+theorem _root_.Stacks.CategoryTheory.Functor.mapDerivedCategoryFactors_inv_map_shiftIso
     {C D : Type*} [Category C] [Abelian C] [HasDerivedCategory C] [Category D] [Abelian D]
     [HasDerivedCategory D] (F : C ⥤ D) [F.Additive] [PreservesFiniteLimits F]
     [PreservesFiniteColimits F] (M : C) :
@@ -106,7 +107,7 @@ theorem _root_.CategoryTheory.Functor.mapDerivedCategoryFactors_inv_map_shiftIso
       Functor.associator_inv_app, DerivedCategory.Q_obj_single_obj, Functor.whiskerRight_app,
       NatTrans.id_app, Category.comp_id, Category.id_comp]
     exact Category.id_comp _
-  rw [F.mapDerivedCategory_map_singleShiftIso_inv M, hb, Category.assoc]
+  rw [(CategoryTheory.Functor.mapDerivedCategory_map_singleShiftIso_inv F M), hb, Category.assoc]
   exact Iso.inv_hom_id_app_assoc F.mapDerivedCategoryFactors _ _
 
 omit [Y.J.HasSheafCompose (forget RingCat.{u})] [X.J.HasSheafCompose (forget RingCat.{u})]
@@ -118,18 +119,18 @@ omit [Y.J.HasSheafCompose (forget RingCat.{u})] [X.J.HasSheafCompose (forget Rin
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- An exact functor on `Q(φ) ≫ Q(η)⁻¹`, read through the comparisons with `Q`. -/
-theorem _root_.CategoryTheory.Functor.mapDerivedCategoryFactors_inv_map_Q_map_comp_inv
+theorem _root_.Stacks.CategoryTheory.Functor.mapDerivedCategoryFactors_inv_map_Q_map_comp_inv
     {C D : Type*} [Category C] [Abelian C] [HasDerivedCategory C] [Category D] [Abelian D]
     [HasDerivedCategory D] (F : C ⥤ D) [F.Additive] [PreservesFiniteLimits F]
     [PreservesFiniteColimits F] {K L P : CochainComplex C ℤ} (φ : K ⟶ P) (η : L ⟶ P)
     (_ : IsIso (DerivedCategory.Q.map η)) :
-    haveI := F.isIso_Q_map_mapHomologicalComplex_map η
+    haveI := (CategoryTheory.Functor.isIso_Q_map_mapHomologicalComplex_map F η)
     F.mapDerivedCategoryFactors.inv.app K ≫
         F.mapDerivedCategory.map (DerivedCategory.Q.map φ ≫ inv (DerivedCategory.Q.map η)) =
       DerivedCategory.Q.map ((F.mapHomologicalComplex (ComplexShape.up ℤ)).map φ) ≫
         inv (DerivedCategory.Q.map ((F.mapHomologicalComplex (ComplexShape.up ℤ)).map η)) ≫
         F.mapDerivedCategoryFactors.inv.app L := by
-  have := F.isIso_Q_map_mapHomologicalComplex_map η
+  have := (CategoryTheory.Functor.isIso_Q_map_mapHomologicalComplex_map F η)
   have h₁ := F.mapDerivedCategoryFactors.inv.naturality φ
   have h₂ := F.mapDerivedCategoryFactors.inv.naturality η
   dsimp only [Functor.comp_map] at h₁ h₂
@@ -413,8 +414,8 @@ and with the pushout datum (`hZ''`). -/
 theorem rhoClass_pullbackExtClass_eq_aux
     (e : (inverseImageModules g.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj
       (Stacks.Sites.Conormal.conormalSheaf.{u, u, u, u} X.J QC.extension X.O QC.reduction) ≅
-      Stacks.Sites.Conormal.conormalSheaf.{u, u, u, u} Y.J ((invImage g).obj QC.extension)
-        ((invImage g).obj X.O) ((invImage g).map QC.reduction))
+      Stacks.Sites.Conormal.conormalSheaf.{u, u, u, u} Y.J ((InverseImageExtension.invImage g).obj QC.extension)
+        ((InverseImageExtension.invImage g).obj X.O) ((InverseImageExtension.invImage g).map QC.reduction))
     (hZ : ((inverseImageModules g.toToposHom
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).mapHomologicalComplex (ComplexShape.up ℤ)).map
           QC.naiveCotangentBaseChange ≫ (inverseImageIsoReduction g QC).hom =
@@ -427,8 +428,8 @@ theorem rhoClass_pullbackExtClass_eq_aux
           (inverseImageModules g.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
           (ComplexShape.up ℤ) (-1)).hom.app _ ≫
           (CochainComplex.singleFunctor _ (-1)).map e.hom ≫
-          Stacks.SheafOfModules.conormalToNaiveCotangentComplex Y.J ((invImage g).obj QC.extension)
-            ((invImage g).obj X.O) ((invImage g).map QC.reduction))
+          Stacks.SheafOfModules.conormalToNaiveCotangentComplex Y.J ((InverseImageExtension.invImage g).obj QC.extension)
+            ((InverseImageExtension.invImage g).obj X.O) ((InverseImageExtension.invImage g).map QC.reduction))
     (hZ'' : e.inv ≫ (inverseImageModules g.toToposHom
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map QC.kernelConormalToModule ≫
         prescribedAdjoint g c = pushoutConormalToModule g QC c) :
@@ -450,11 +451,11 @@ theorem rhoClass_pullbackExtClass_eq_aux
     (Z₁ := ?Z₁) (Z₂ := ?Z₂) (Z₃ := ?Z₃) (Z₄ := ?Z₄) _ _ _ _ _ _ _ _ _ _ ?X ?Y ?mS ?Z ?rD ?Wm
     _ _ _ _ ?H₂ ?H₃ ?H₄ ?H₅
   case H₂ =>
-    exact (inverseImageModules g.toToposHom
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).mapDerivedCategoryFactors_inv_map_Q_map_comp_inv
-        _ _ _
+    exact (CategoryTheory.Functor.mapDerivedCategoryFactors_inv_map_Q_map_comp_inv (inverseImageModules g.toToposHom
+      (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
+        _ _ _)
   case H₃ => exact derivedUnit_comp_restrictDerived_map g _ _
-  case H₄ => exact (restrictAlong g).mapDerivedCategoryFactors_inv_map_shiftIso G
+  case H₄ => exact (CategoryTheory.Functor.mapDerivedCategoryFactors_inv_map_shiftIso (restrictAlong g) G)
   case H₅ =>
     refine rho_chain DerivedCategory.Q _ (inverseImageIsoBase (f := f) g) _ _
       (inverseImageIsoReduction g QC) ?hZ _ ?iso₁
@@ -499,20 +500,20 @@ omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrp
 theorem inv_comp_map_kernelConormalToModule_comp_prescribedAdjoint
     (e : (inverseImageModules g.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj
       (Stacks.Sites.Conormal.conormalSheaf.{u, u, u, u} X.J QC.extension X.O QC.reduction) ≅
-      Stacks.Sites.Conormal.conormalSheaf.{u, u, u, u} Y.J ((invImage g).obj QC.extension)
-        ((invImage g).obj X.O) ((invImage g).map QC.reduction))
+      Stacks.Sites.Conormal.conormalSheaf.{u, u, u, u} Y.J ((InverseImageExtension.invImage g).obj QC.extension)
+        ((InverseImageExtension.invImage g).obj X.O) ((InverseImageExtension.invImage g).map QC.reduction))
     (he : ∀ (U : Y.Cᵒᵖ)
-      (x : Stacks.Sites.Conormal.kernelIdeal ((invImage g).map QC.reduction).hom U),
-      (show ((invImage g).obj QC.extension).obj.obj U from
+      (x : Stacks.Sites.Conormal.kernelIdeal ((InverseImageExtension.invImage g).map QC.reduction).hom U),
+      (show ((InverseImageExtension.invImage g).obj QC.extension).obj.obj U from
         (invKernelIncl QC g).val.app U
           (((inverseImageModules g.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
             QC.kernelConormalToModule).val.app U (e.inv.val.app U
               (Stacks.Sites.Conormal.toAssociatedModule.{u, u, u, u} Y.J
-                ((invImage g).obj QC.extension) ((invImage g).obj X.O)
-                ((invImage g).map QC.reduction)
-                (Stacks.Sites.Conormal.conormalPresheaf ((invImage g).map QC.reduction).hom) U
+                ((InverseImageExtension.invImage g).obj QC.extension) ((InverseImageExtension.invImage g).obj X.O)
+                ((InverseImageExtension.invImage g).map QC.reduction)
+                (Stacks.Sites.Conormal.conormalPresheaf ((InverseImageExtension.invImage g).map QC.reduction).hom) U
                 ((Stacks.Sites.Conormal.kernelIdeal
-                    ((invImage g).map QC.reduction).hom U).toCotangent
+                    ((InverseImageExtension.invImage g).map QC.reduction).hom U).toCotangent
                   x))))) = x.val) :
     e.inv ≫ (inverseImageModules g.toToposHom
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map QC.kernelConormalToModule ≫
@@ -537,8 +538,8 @@ theorem inverseImage_conormalToNaiveCotangentComplex_comp :
         (CochainComplex.singleFunctor _ (-1)).map
           (Stacks.SheafOfModules.inverseImageConormalSheafIso Y.J X.J g.toToposHom
             QC.reduction).hom ≫
-        Stacks.SheafOfModules.conormalToNaiveCotangentComplex Y.J ((invImage g).obj QC.extension)
-          ((invImage g).obj X.O) ((invImage g).map QC.reduction) :=
+        Stacks.SheafOfModules.conormalToNaiveCotangentComplex Y.J ((InverseImageExtension.invImage g).obj QC.extension)
+          ((InverseImageExtension.invImage g).obj X.O) ((InverseImageExtension.invImage g).map QC.reduction) :=
   Stacks.SheafOfModules.inverseImageNaiveCotangentComplexIso_conormalToNaiveCotangentComplex
     Y.J X.J g.toToposHom QC.reduction
 
@@ -616,8 +617,8 @@ theorem pullbackExtClass_eq_restrictExtClass_of_compatibleHom_aux
     (h : (Data.ofSolutions g QC QD c).CompatibleHom)
     (e : (inverseImageModules g.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj
       (Stacks.Sites.Conormal.conormalSheaf.{u, u, u, u} X.J QC.extension X.O QC.reduction) ≅
-      Stacks.Sites.Conormal.conormalSheaf.{u, u, u, u} Y.J ((invImage g).obj QC.extension)
-        ((invImage g).obj X.O) ((invImage g).map QC.reduction))
+      Stacks.Sites.Conormal.conormalSheaf.{u, u, u, u} Y.J ((InverseImageExtension.invImage g).obj QC.extension)
+        ((InverseImageExtension.invImage g).obj X.O) ((InverseImageExtension.invImage g).map QC.reduction))
     (hZ : ((inverseImageModules g.toToposHom
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).mapHomologicalComplex (ComplexShape.up ℤ)).map
           QC.naiveCotangentBaseChange ≫ (inverseImageIsoReduction g QC).hom =
@@ -630,8 +631,8 @@ theorem pullbackExtClass_eq_restrictExtClass_of_compatibleHom_aux
           (inverseImageModules g.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
           (ComplexShape.up ℤ) (-1)).hom.app _ ≫
           (CochainComplex.singleFunctor _ (-1)).map e.hom ≫
-          Stacks.SheafOfModules.conormalToNaiveCotangentComplex Y.J ((invImage g).obj QC.extension)
-            ((invImage g).obj X.O) ((invImage g).map QC.reduction))
+          Stacks.SheafOfModules.conormalToNaiveCotangentComplex Y.J ((InverseImageExtension.invImage g).obj QC.extension)
+            ((InverseImageExtension.invImage g).obj X.O) ((InverseImageExtension.invImage g).map QC.reduction))
     (hZ'' : e.inv ≫ (inverseImageModules g.toToposHom
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map QC.kernelConormalToModule ≫
         prescribedAdjoint g c = pushoutConormalToModule g QC c) :
@@ -755,3 +756,4 @@ end Main
 end Deformation.ToposThickening.LiftingMorphismDerived
 
 end
+end Stacks

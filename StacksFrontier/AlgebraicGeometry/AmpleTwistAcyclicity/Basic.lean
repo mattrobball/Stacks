@@ -108,7 +108,7 @@ universe and otherwise wins.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open Stacks.Ample Stacks.RelativeVeryAmple RingedSpaceModuleAdjunction
+open Stacks.Ample Stacks.RelativeVeryAmple _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AmpleProjectiveImmersion
 
 universe u
@@ -158,14 +158,14 @@ Two results of the library, composed. A closed immersion is affine, so [Stacks, 
 `i_*(𝒢 ⊗ i^* ℰ)`. -/
 theorem isZero_Hgroup_tensorModules_pullback {T Y : Scheme.{u}} (i : T ⟶ Y)
     [IsClosedImmersion i] (G : T.Modules) (E : Y.Modules) (p : ℕ)
-    [(tensorModules T G ((Scheme.Modules.pullback i).obj E)).IsQuasicoherent]
+    [(RelativeVeryAmple.tensorModules T G ((Scheme.Modules.pullback i).obj E)).IsQuasicoherent]
     (h : IsZero (Hgroup Y.ringCatSheaf ⊤ p
-      (tensorModules Y ((Scheme.Modules.pushforward i).obj G) E))) :
+      (RelativeVeryAmple.tensorModules Y ((Scheme.Modules.pushforward i).obj G) E))) :
     IsZero (Hgroup T.ringCatSheaf ⊤ p
-      (tensorModules T G ((Scheme.Modules.pullback i).obj E))) :=
+      (RelativeVeryAmple.tensorModules T G ((Scheme.Modules.pullback i).obj E))) :=
   h.of_iso
     (Stacks.AffineCohomologyPushforward.cohomologyPushforwardIsoApp i p
-        (tensorModules T G ((Scheme.Modules.pullback i).obj E)) ≪≫
+        (RelativeVeryAmple.tensorModules T G ((Scheme.Modules.pullback i).obj E)) ≪≫
       (Hfunctor Y.ringCatSheaf ⊤ p).mapIso
         (Stacks.AffineProjectionFormula.closedImmersionProjectionFormulaIso i G E).symm)
 
@@ -187,7 +187,7 @@ def tensorPowModuleSplitIso {T Y : Scheme.{u}} (i : T ⟶ Y) (M : T.Modules)
     [IsInvertibleModule T M] (L : Y.Modules) [IsInvertibleModule Y L] (d : ℕ)
     (eM : tensorPowModule T M (d : ℤ) ≅ (Scheme.Modules.pullback i).obj L) (j q : ℕ) :
     tensorPowModule T M ((j : ℤ) + (d : ℤ) * (q : ℤ)) ≅
-      tensorModules T (tensorPowModule T M (j : ℤ))
+      RelativeVeryAmple.tensorModules T (tensorPowModule T M (j : ℤ))
         ((Scheme.Modules.pullback i).obj (tensorPowModule Y L (q : ℤ))) :=
   letI : IsInvertibleModule T ((Scheme.Modules.pullback i).obj L) :=
     Stacks.InvertiblePullback.isInvertibleModule_pullback i L
@@ -220,9 +220,9 @@ theorem exists_isZero_hgroup_tensorPowModule_residue {T W : Scheme.{u}} [IsAffin
   have : IsProper (projectiveSpaceOver n W ↘ W) := isProper_projectiveSpaceOver n W
   have : IsLocallyNoetherian (projectiveSpaceOver n W) :=
     projectiveSpaceOver_isLocallyNoetherian n W
-  have hGc : (tensorPowModule T M (j : ℤ)).IsCoherent :=
+  have hGc : (Root.SheafOfModules.IsCoherent (tensorPowModule T M (j : ℤ))) :=
     Stacks.AlgebraicGeometry.RelativeSerreVanishing.isCoherent_tensorPowModule M (j : ℤ)
-  have hiGc : ((Scheme.Modules.pushforward i).obj (tensorPowModule T M (j : ℤ))).IsCoherent :=
+  have hiGc : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj (tensorPowModule T M (j : ℤ)))) :=
     AlgebraicGeometry.isCoherent_pushforward_of_isClosedImmersion i (tensorPowModule T M (j : ℤ))
   obtain ⟨q₀, hq₀⟩ :=
     Stacks.AlgebraicGeometry.RelativeSerreVanishing.exists_isZero_hgroup_tensorPowTwist
@@ -241,12 +241,12 @@ theorem exists_isZero_hgroup_tensorPowModule_residue {T W : Scheme.{u}} [IsAffin
       (pullbackTensorPowModuleIso i (projectiveSpaceTwistingSheaf n W) q).symm ?_
     exact Stacks.AmpleGlobalGeneration.isQuasicoherent_tensorPowModule
       ((Scheme.Modules.pullback i).obj (projectiveSpaceTwistingSheaf n W)) (q : ℤ)
-  have : (tensorModules T (tensorPowModule T M (j : ℤ))
+  have : (RelativeVeryAmple.tensorModules T (tensorPowModule T M (j : ℤ))
       ((Scheme.Modules.pullback i).obj
         (tensorPowModule (projectiveSpaceOver n W)
           (projectiveSpaceTwistingSheaf n W) (q : ℤ)))).IsQuasicoherent :=
     @AlgebraicGeometry.tensorSheaf_isQuasicoherent T.toRingedSpace _ _
-      (_root_.isQuasicoherent_of_isCoherent (tensorPowModule T M (j : ℤ))) hEqc
+      (isQuasicoherent_of_isCoherent (tensorPowModule T M (j : ℤ))) hEqc
   refine (isZero_Hgroup_tensorModules_pullback i (tensorPowModule T M (j : ℤ))
     (tensorPowModule (projectiveSpaceOver n W) (projectiveSpaceTwistingSheaf n W) (q : ℤ)) p
     (hq₀ q hq)).of_iso ?_
@@ -348,11 +348,11 @@ This is
 discharged by `vanishingOverAffineBase`. -/
 @[stacks 02O1]
 theorem exists_isZero_rightDerivedPlus_pushforward_tensorPowModule {X S : Scheme.{u}} (f : X ⟶ S)
-    [AlgebraicGeometry.IsNoetherian S] [IsProper f] (F L : X.Modules) [F.IsCoherent]
+    [AlgebraicGeometry.IsNoetherian S] [IsProper f] (F L : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     [IsInvertibleModule X L] (hL : Stacks.RelativeAmple.IsRelativelyAmple f L) :
     ∃ n₀ : ℕ, ∀ n p : ℕ, n₀ ≤ n → 0 < p →
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj
-        (tensorModules X F (tensorPowModule X L (n : ℤ)))) :=
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj
+        (RelativeVeryAmple.tensorModules X F (tensorPowModule X L (n : ℤ)))) :=
   RelativeAmpleTwistVanishing.exists_isZero_rightDerivedPlus_pushforward_tensorPowModule
     vanishingOverAffineBase f F L hL
 

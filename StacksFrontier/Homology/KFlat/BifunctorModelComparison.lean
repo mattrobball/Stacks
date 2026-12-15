@@ -23,11 +23,13 @@ Its components on K-flat representatives are computed by Mathlib's
 `kFlatToDerivedModelIso`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 variable {A B D : Type*} [Category A] [Category B] [Category D]
   [Abelian A] [Abelian B] [Abelian D]
@@ -132,3 +134,4 @@ def derivedBifunctorModelIso :
 end CochainComplex.KFlatBifunctor
 
 end
+end Stacks

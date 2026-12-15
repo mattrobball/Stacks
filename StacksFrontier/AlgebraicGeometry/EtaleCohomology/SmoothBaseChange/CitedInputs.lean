@@ -50,7 +50,7 @@ namespace Stacks.EtaleCohomology.SmoothBaseChange
 sets along a flat morphism locally of finite presentation with geometrically reduced fibres. -/
 theorem isIso_smallEtaleSetBaseChange_natTrans_of_flat_geometricallyReduced
     {X S Y T : Scheme.{u}} (f : X ⟶ S) (h : Y ⟶ X) (e : Y ⟶ T) (g : T ⟶ S)
-    (sq : IsPullback h e f g) [Flat f] [LocallyOfFinitePresentation f] [GeometricallyReduced f] :
+    (sq : IsPullback h e f g) [Flat f] [LocallyOfFinitePresentation f] [AlgebraicGeometry.GeometricallyReduced f] :
     IsIso (smallEtaleSetBaseChange.{u, v} e h g f sq.w.symm) := by
   have := fun F => isIso_smallEtaleSetBaseChange_of_flat_geometricallyReduced.{u, v} f h e g sq F
   exact NatIso.isIso_of_isIso_app _

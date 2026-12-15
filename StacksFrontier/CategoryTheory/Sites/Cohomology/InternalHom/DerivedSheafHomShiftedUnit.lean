@@ -28,11 +28,13 @@ autoequivalence of `D(O)` for every `P` isomorphic to a translate of `O[0]`.
 * [Stacks Project, Tag 08DH](https://stacks.math.columbia.edu/tag/08DH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -68,3 +70,4 @@ theorem isEquivalence_derivedSheafHomBifunctor_obj_of_iso
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

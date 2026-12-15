@@ -22,7 +22,7 @@ universe v u
 
 namespace Stacks.EtaleCohomology
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.Etale.isStableUnderComposition
 
@@ -112,7 +112,7 @@ private lemma exists_stage_range_subset {J : Type u} [Category.{u} J] [IsCofilte
     (hlim : ∀ (p : d.pt) (y : Y), (d.π.app i) p = q y → y ∈ E) :
     ∃ (j : J) (a : j ⟶ i), ∀ (p : F.obj j) (y : Y), F.map a p = q y → y ∈ E := by
   classical
-  obtain ⟨T, hT, hTc, t, ht⟩ := exists_affine_scheme_with_range hE.compl
+  obtain ⟨T, hT, hTc, t, ht⟩ := AlgebraicGeometry.exists_affine_scheme_with_range hE.compl
   have : IsAffine T := hT
   let q' := t ≫ q
   let G := (Over.post F ⋙ Over.pullback q') ⋙ Over.forget T
@@ -222,20 +222,20 @@ public lemma mem_smallAffineEtale_precoverage_iff
     obtain ⟨ht, hcomb⟩ := hcomb
     cases ht
     have hinj := affineEtaleToBigScheme_arrow_injective B S hS X
-    let m : (deduplicateFamily E).I₀ → (deduplicateFamily (E.map F)).I₀ := fun z =>
+    let m : (AlgebraicGeometry.deduplicateFamily E).I₀ → (AlgebraicGeometry.deduplicateFamily (E.map F)).I₀ := fun z =>
       ⟨⟨F.obj z.val.1, F.map z.val.2⟩, by
         obtain ⟨k, hk⟩ := z.property
         exact ⟨k, congrArg (fun p : Σ Y, Y ⟶ X =>
           (⟨F.obj p.1, F.map p.2⟩ : Σ Y, Y ⟶ F.obj X)) hk⟩⟩
     have hm : Function.Injective m := fun _ _ hz => Subtype.ext (hinj (congrArg Subtype.val hz))
-    have hbound : Cardinal.mk (deduplicateFamily E).I₀ ≤ B.coveringBound :=
+    have hbound : Cardinal.mk (AlgebraicGeometry.deduplicateFamily E).I₀ ≤ B.coveringBound :=
       (Cardinal.mk_le_of_injective hm).trans
-        ((deduplicateFamily_card_le hcomb).trans hQ.2)
-    refine ⟨deduplicateFamily E, ?_, ?_, deduplicateFamily_finite E⟩
-    · rw [deduplicateFamily_presieve₀, Presieve.presieve₀_preZeroHypercover]
+        ((AlgebraicGeometry.deduplicateFamily_card_le hcomb).trans hQ.2)
+    refine ⟨AlgebraicGeometry.deduplicateFamily E, ?_, ?_, AlgebraicGeometry.deduplicateFamily_finite E⟩
+    · rw [AlgebraicGeometry.deduplicateFamily_presieve₀, Presieve.presieve₀_preZeroHypercover]
     · refine ⟨?_, hbound⟩
-      change ((deduplicateFamily E).map (F ⋙ B.inclusion)).presieve₀ ∈ Scheme.etalePrecoverage _
-      rw [PreZeroHypercover.presieve₀_map, deduplicateFamily_presieve₀,
+      change ((AlgebraicGeometry.deduplicateFamily E).map (F ⋙ B.inclusion)).presieve₀ ∈ Scheme.etalePrecoverage _
+      rw [PreZeroHypercover.presieve₀_map, AlgebraicGeometry.deduplicateFamily_presieve₀,
         Presieve.presieve₀_preZeroHypercover]
       exact hcov
 
@@ -374,8 +374,8 @@ private lemma morphismOfSites_of_sheaf_comparison
     [p.IsContinuous J J'] [q.IsContinuous K K']
     [(p.sheafPushforwardContinuous (Type u₁) J J').IsEquivalence]
     [(q.sheafPushforwardContinuous (Type u₁) K K').IsEquivalence]
-    (hG : _root_.IsMorphismOfSites.{u₁} G J' K') :
-    F.IsMorphismOfSites J K := by
+    (hG : IsMorphismOfSites.{u₁} G J' K') :
+    (CategoryTheory.Functor.IsMorphismOfSites F J K) := by
   have := hG.toIsContinuous
   let P := p.sheafPushforwardContinuous (Type u₁) J J'
   let Q := q.sheafPushforwardContinuous (Type u₁) K K'
@@ -398,7 +398,7 @@ private lemma morphismOfSites_of_sheaf_comparison
       Q.asEquivalence.toAdjunction).ofNatIsoRight er
   have : PreservesFiniteLimits L := hL
   have : PreservesFiniteLimits (P.inv ⋙ L ⋙ Q) := inferInstance
-  refine ⟨inferInstance, ?_, Functor.preservesFiniteColimits_sheafPullback F J K⟩
+  refine ⟨inferInstance, ?_, CategoryTheory.Functor.preservesFiniteColimits_sheafPullback F J K⟩
   exact preservesFiniteLimits_of_natIso
     (adj'.leftAdjointUniq (F.sheafAdjunctionContinuous (Type u₁) J K))
 

@@ -43,6 +43,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 /-!
 # Čech cohomology as a functor on presheaves of modules
@@ -1252,3 +1253,4 @@ end MainStatement
 end ModPresheaf
 
 end StacksCechPresheaf
+end Stacks

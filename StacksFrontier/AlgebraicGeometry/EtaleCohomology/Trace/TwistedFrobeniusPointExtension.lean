@@ -23,7 +23,7 @@ the twisted form of `LAdicSheaf.trace_rationalStalkFrobenius_inverseImage_pow`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 open Stacks.Frobenius
 
 universe u
@@ -46,34 +46,34 @@ public theorem comp_pow_comp_of_comm {R V W : Type*} [CommRing R] [AddCommGroup 
       simp only [LinearMap.comp_apply, pow_succ, mul_apply_eq_comp] at h1 h2 ⊢
       rw [h1, h2]
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y) {ℓ : ℕ} [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y) {ℓ : ℕ} [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [IsNoetherian Y.obj]
+  [AlgebraicGeometry.IsNoetherian X.obj] [AlgebraicGeometry.IsNoetherian Y.obj]
 
 /-- **The stalk of the inverse image is natural in the sheaf.** -/
 public theorem inverseImageStalkEquiv_stalkMap {F G : LAdicSheaf B Y ℓ} (φ : F ⟶ G)
-    (x : GeometricPoint X.obj) (v : LAdicSheaf.stalk B X ℓ (LAdicSheaf.inverseImage f F) x) :
+    (x : AlgebraicGeometry.GeometricPoint X.obj) (v : LAdicSheaf.stalk B X ℓ (LAdicSheaf.inverseImage f F) x) :
     inverseImageStalkEquiv B f G x
         (LAdicSheaf.stalkMap (LAdicSheaf.inverseImageMap f φ) x v) =
       LAdicSheaf.stalkMap φ (x.map (B.inclusion.map f)) (inverseImageStalkEquiv B f F x v) :=
   let : ∀ n : ℕ, HasProducts.{u} (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1)))) :=
     fun _ => ⟨fun _ => ModuleCat.hasLimitsOfShape⟩
   Subtype.ext (funext fun n => congrArg (fun g => g.hom (v.val n))
-    ((smallEtalePullbackSheafFiberIso B f x (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).hom.naturality
+    ((AlgebraicGeometry.smallEtalePullbackSheafFiberIso B f x (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).hom.naturality
       (φ.app n)))
 
 /-- The rational stalks of `f⁻¹F` and of `F` intertwine `f⁻¹φ` and `φ`. -/
 public theorem rationalInverseImageStalkEquiv_rationalStalkMap {F G : LAdicSheaf B Y ℓ}
-    (φ : F ⟶ G) (x : GeometricPoint X.obj) :
+    (φ : F ⟶ G) (x : AlgebraicGeometry.GeometricPoint X.obj) :
     (rationalInverseImageStalkEquiv B f G x).toLinearMap ∘ₗ
         LAdicSheaf.rationalStalkMap (LAdicSheaf.inverseImageMap f φ) x =
       LAdicSheaf.rationalStalkMap φ (x.map (B.inclusion.map f)) ∘ₗ

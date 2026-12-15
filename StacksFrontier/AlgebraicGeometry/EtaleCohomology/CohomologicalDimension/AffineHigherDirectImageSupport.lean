@@ -57,13 +57,15 @@ vanishes in degrees `q > a - b`, and by [Stacks, Tag 03Q6] so does that of the l
 * [Stacks Project, Tag 0F0U](https://stacks.math.columbia.edu/tag/0F0U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.EtaleCohomology
 
@@ -79,10 +81,10 @@ attribute [-instance] AlgebraicGeometry.IsVariety.toIsIntegral
 
 /-- The `K`-algebra structure on a residue field through a morphism to `Spec K` depends only on
 the morphism. -/
-private theorem residueField_algebra_congr (K : Type u) [Field K] {W : Scheme.{u}}
-    {g₁ g₂ : W ⟶ Spec (.of K)} (h : g₁ = g₂) (w : W) :
-    ((Scheme.ΓSpecIso (.of K)).inv ≫ g₁.appTop ≫ W.Γevaluation w).hom =
-      ((Scheme.ΓSpecIso (.of K)).inv ≫ g₂.appTop ≫ W.Γevaluation w).hom := by
+private theorem residueField_algebra_congr (K : Type u) [Field K] {W : AlgebraicGeometry.Scheme.{u}}
+    {g₁ g₂ : W ⟶ AlgebraicGeometry.Spec (.of K)} (h : g₁ = g₂) (w : W) :
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ g₁.appTop ≫ W.Γevaluation w).hom =
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ g₂.appTop ≫ W.Γevaluation w).hom := by
   subst h
   rfl
 
@@ -90,7 +92,7 @@ private theorem residueField_algebra_congr (K : Type u) [Field K] {W : Scheme.{u
 `Stacks.EtaleCohomology.torsionSheafProperty_etaleAbelianInverseImage` read through the
 identification `Stacks.EtaleCohomology.smallEtalePullbackAbIsoEtaleAbelianInverseImage` of the two
 inverse images. -/
-theorem torsionSheafProperty_smallEtalePullbackAb {X Y : Scheme.{u}} (f : Y ⟶ X)
+theorem torsionSheafProperty_smallEtalePullbackAb {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hF : Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology F) :
     Stacks.Torsion.torsionSheafProperty Y.smallEtaleTopology
@@ -101,7 +103,7 @@ theorem torsionSheafProperty_smallEtalePullbackAb {X Y : Scheme.{u}} (f : Y ⟶ 
 
 /-- The support of the pullback of an abelian sheaf along `f` lies in the preimage under `f` of
 any set containing the support of the sheaf. -/
-private theorem smallEtaleSupport_smallEtalePullbackAb_subset {X Y : Scheme.{u}} (f : Y ⟶ X)
+private theorem smallEtaleSupport_smallEtalePullbackAb_subset {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) {E : Set X}
     (hF : smallEtaleSupport F ⊆ E) :
     smallEtaleSupport ((smallEtalePullbackAb f).obj F) ⊆ ⇑f ⁻¹' E := by
@@ -113,26 +115,26 @@ private theorem smallEtaleSupport_smallEtalePullbackAb_subset {X Y : Scheme.{u}}
 /-- For `π : P ⟶ X` lying over `Spec L ⟶ Spec K`, with integral residue field extension at `w`,
 `trdeg_K L + trdeg_L κ(w) ≤ trdeg_K κ(π w)`. -/
 private theorem trdeg_add_trdeg_residueField_le_of_isIntegral (K L : Type u) [Field K] [Field L]
-    [Algebra K L] {X P : Scheme.{u}} (gX : X ⟶ Spec (.of K)) (gP : P ⟶ Spec (.of L))
-    (π : P ⟶ X) (hπ : gP ≫ Spec.map (CommRingCat.ofHom (algebraMap K L)) = π ≫ gX) (w : P)
+    [Algebra K L] {X P : AlgebraicGeometry.Scheme.{u}} (gX : X ⟶ AlgebraicGeometry.Spec (.of K)) (gP : P ⟶ AlgebraicGeometry.Spec (.of L))
+    (π : P ⟶ X) (hπ : gP ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) = π ≫ gX) (w : P)
     (hw : (π.residueFieldMap w).hom.IsIntegral) :
     letI : Algebra L (P.residueField w) :=
-      ((Scheme.ΓSpecIso (.of L)).inv ≫ gP.appTop ≫ P.Γevaluation w).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of L)).inv ≫ gP.appTop ≫ P.Γevaluation w).hom.toAlgebra
     letI : Algebra K (X.residueField (π w)) :=
-      ((Scheme.ΓSpecIso (.of K)).inv ≫ gX.appTop ≫ X.Γevaluation (π w)).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ gX.appTop ≫ X.Γevaluation (π w)).hom.toAlgebra
     Algebra.trdeg K L + Algebra.trdeg L (P.residueField w) ≤
       Algebra.trdeg K (X.residueField (π w)) := by
   have htr := trdeg_residueField_le_of_isIntegral K gX π w hw
   -- the tower `K → L → κ(w)`
   let : Algebra L (P.residueField w) :=
-    ((Scheme.ΓSpecIso (.of L)).inv ≫ gP.appTop ≫ P.Γevaluation w).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of L)).inv ≫ gP.appTop ≫ P.Γevaluation w).hom.toAlgebra
   let : Algebra K (P.residueField w) :=
-    ((Scheme.ΓSpecIso (.of K)).inv ≫ (π ≫ gX).appTop ≫ P.Γevaluation w).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ (π ≫ gX).appTop ≫ P.Γevaluation w).hom.toAlgebra
   have : IsScalarTower K L (P.residueField w) := by
     apply IsScalarTower.of_algebraMap_eq'
-    change ((Scheme.ΓSpecIso (.of K)).inv ≫ (π ≫ gX).appTop ≫ P.Γevaluation w).hom = _
-    rw [← residueField_algebra_congr K hπ w, Scheme.Hom.comp_appTop,
-      ← Category.assoc, ← Category.assoc, ← Scheme.ΓSpecIso_inv_naturality]
+    change ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ (π ≫ gX).appTop ≫ P.Γevaluation w).hom = _
+    rw [← residueField_algebra_congr K hπ w, AlgebraicGeometry.Scheme.Hom.comp_appTop,
+      ← Category.assoc, ← Category.assoc, ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality]
     rfl
   exact (trdeg_add_le (R := K) (S := L) (A := P.residueField w)).trans htr
 
@@ -150,42 +152,42 @@ A point `w` of the level in the support of the inverse image maps to a point of 
 cohomological dimension `0`, gives the vanishing above `a - b`. When `b > a` the support is empty
 and the sheaf is zero. -/
 @[sga "4 VIII 2.4" "special case"]
-theorem subsingleton_H_level_of_trdeg (K : Type u) [Field K] {X T Z W : Scheme.{u}}
-    [IsAffine Z] [IsAffine W] [IsAffine T]
-    (gX : X ⟶ Spec (.of K)) (gT : T ⟶ Spec (.of K)) (i : W ⟶ X) (h : W ⟶ T)
-    (hgi : i ≫ gX = h ≫ gT) [LocallyOfFiniteType h]
+theorem subsingleton_H_level_of_trdeg (K : Type u) [Field K] {X T Z W : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine Z] [AlgebraicGeometry.IsAffine W] [AlgebraicGeometry.IsAffine T]
+    (gX : X ⟶ AlgebraicGeometry.Spec (.of K)) (gT : T ⟶ AlgebraicGeometry.Spec (.of K)) (i : W ⟶ X) (h : W ⟶ T)
+    (hgi : i ≫ gX = h ≫ gT) [AlgebraicGeometry.LocallyOfFiniteType h]
     (hi : ∀ w, (i.residueFieldMap w).hom.IsIntegral)
     (g : Z ⟶ T) (hg : ∀ z, (g.residueFieldMap z).hom.IsIntegral)
-    (L : Type u) [Field L] [IsSepClosed L] [Algebra K L] (gZ : Z ⟶ Spec (.of L))
-    [LocallyOfFiniteType gZ]
-    (hgZ : gZ ≫ Spec.map (CommRingCat.ofHom (algebraMap K L)) = g ≫ gT)
+    (L : Type u) [Field L] [IsSepClosed L] [Algebra K L] (gZ : Z ⟶ AlgebraicGeometry.Spec (.of L))
+    [AlgebraicGeometry.LocallyOfFiniteType gZ]
+    (hgZ : gZ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) = g ≫ gT)
     (a b q : ℕ) (hb : (b : Cardinal) ≤ Algebra.trdeg K L) (hq : a < q + b)
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hF : Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology F)
     (hsupp : smallEtaleSupport F ⊆ Scheme.trdegLESet K gX a) :
     Subsingleton (Sheaf.H.{u + 1, u + 1}
       ((smallEtalePullbackAb (pullback.snd g h)).obj ((smallEtalePullbackAb i).obj F)) q) := by
-  let P := pullback g h
+  let P := Limits.pullback g h
   let π : P ⟶ X := pullback.snd g h ≫ i
-  let gP : P ⟶ Spec (.of L) := pullback.fst g h ≫ gZ
+  let gP : P ⟶ AlgebraicGeometry.Spec (.of L) := pullback.fst g h ≫ gZ
   let G := (smallEtalePullbackAb (pullback.snd g h)).obj ((smallEtalePullbackAb i).obj F)
   have hG : Stacks.Torsion.torsionSheafProperty P.smallEtaleTopology G :=
     torsionSheafProperty_smallEtalePullbackAb _ _
       (torsionSheafProperty_smallEtalePullbackAb _ _ hF)
-  have hπ : gP ≫ Spec.map (CommRingCat.ofHom (algebraMap K L)) = π ≫ gX := by
+  have hπ : gP ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) = π ≫ gX := by
     simp only [gP, π, Category.assoc, hgZ, hgi]
     rw [pullback.condition_assoc]
   -- every point of the support of `G` lies in `E_{a - b}` over `L`
   have hpt : ∀ w : P, w ∈ smallEtaleSupport G →
       letI : Algebra L (P.residueField w) :=
-        ((Scheme.ΓSpecIso (.of L)).inv ≫ gP.appTop ≫ P.Γevaluation w).hom.toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of L)).inv ≫ gP.appTop ≫ P.Γevaluation w).hom.toAlgebra
       (b : Cardinal) + Algebra.trdeg L (P.residueField w) ≤ a := by
     intro w hw
     -- the image of `w` in `X` lies in the support of `𝓕`
     have hxw : π w ∈ Scheme.trdegLESet K gX a := by
       have := smallEtaleSupport_smallEtalePullbackAb_subset (pullback.snd g h) _
         (smallEtaleSupport_smallEtalePullbackAb_subset i F hsupp) hw
-      rwa [Set.mem_preimage, Set.mem_preimage, ← Scheme.Hom.comp_apply] at this
+      rwa [Set.mem_preimage, Set.mem_preimage, ← AlgebraicGeometry.Scheme.Hom.comp_apply] at this
     -- the residue field extension `κ(π w) → κ(w)` is integral
     exact (add_le_add hb le_rfl).trans
       ((trdeg_add_trdeg_residueField_le_of_isIntegral K L gX gP π hπ w
@@ -197,7 +199,7 @@ theorem subsingleton_H_level_of_trdeg (K : Type u) [Field K] {X T Z W : Scheme.{
       intro w hw
       have h₁ := hpt w hw
       let : Algebra L (P.residueField w) :=
-        ((Scheme.ΓSpecIso (.of L)).inv ≫ gP.appTop ≫ P.Γevaluation w).hom.toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of L)).inv ≫ gP.appTop ≫ P.Γevaluation w).hom.toAlgebra
       change Algebra.trdeg L (P.residueField w) ≤ ((a - b : ℕ) : Cardinal)
       have hfin : Algebra.trdeg L (P.residueField w) < Cardinal.aleph0 :=
         (le_add_self.trans h₁).trans_lt (Cardinal.natCast_lt_aleph0)
@@ -209,7 +211,7 @@ theorem subsingleton_H_level_of_trdeg (K : Type u) [Field K] {X T Z W : Scheme.{
     have : ((a - b : ℕ) : ℕ∞) < q := by
       norm_cast
       omega
-    calc ((a - b : ℕ) : ℕ∞) + Scheme.etaleCohomologicalDimension (Spec (.of L))
+    calc ((a - b : ℕ) : ℕ∞) + Scheme.etaleCohomologicalDimension (AlgebraicGeometry.Spec (.of L))
         ≤ ((a - b : ℕ) : ℕ∞) + 0 :=
           add_le_add le_rfl (Scheme.etaleCohomologicalDimension_spec_le_zero_of_isSepClosed L)
       _ < q := by simpa using this
@@ -222,15 +224,15 @@ theorem subsingleton_H_level_of_trdeg (K : Type u) [Field K] {X T Z W : Scheme.{
 
 /-- The global sections of an affine scheme locally of finite type over a field `K` form a
 finitely generated `K`-algebra. -/
-private theorem finiteType_Γ_of_locallyOfFiniteType (K : Type u) [Field K] {T : Scheme.{u}}
-    [IsAffine T] (gT : T ⟶ Spec (.of K)) [LocallyOfFiniteType gT] :
-    letI : Algebra K Γ(T, ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ gT.appTop).hom.toAlgebra
+private theorem finiteType_Γ_of_locallyOfFiniteType (K : Type u) [Field K] {T : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine T] (gT : T ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.LocallyOfFiniteType gT] :
+    letI : Algebra K Γ(T, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ gT.appTop).hom.toAlgebra
     Algebra.FiniteType K Γ(T, ⊤) := by
-  let : Algebra K Γ(T, ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ gT.appTop).hom.toAlgebra
-  change RingHom.FiniteType ((Scheme.ΓSpecIso (.of K)).inv ≫ gT.appTop).hom
-  exact RingHom.FiniteType.comp (HasRingHomProperty.appTop @LocallyOfFiniteType gT inferInstance)
+  let : Algebra K Γ(T, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ gT.appTop).hom.toAlgebra
+  change RingHom.FiniteType ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ gT.appTop).hom
+  exact RingHom.FiniteType.comp (AlgebraicGeometry.HasRingHomProperty.appTop @AlgebraicGeometry.LocallyOfFiniteType gT inferInstance)
     (RingHom.FiniteType.of_surjective _
-      (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (.of K)).inv).2)
+      (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv).2)
 
 /-- If a ring map `φ : K → O` factors through `R → O`, the subring generated by `T₀` and the
 image of `φ` lies in the `R`-subalgebra generated by `T₀`. -/
@@ -250,15 +252,15 @@ over `K`, `ψ : L → O` a separably closed field over `K` in a `Γ(T)`-algebra 
 `Γ(T)[T₀]` and leading coefficient in `ψ(L)ˣ`. Then, in the situation of
 `AlgebraicGeometry.subsingleton_H_level_of_trdeg`, the cohomology of each level
 `Spec B_D ×_T W` of `AlgebraicGeometry.levelSystem` vanishes. -/
-private theorem subsingleton_H_levelSystem_of_trdeg (K : Type u) [Field K] {X T W : Scheme.{u}}
-    [IsAffine T] [IsAffine W] {O : Type u} [CommRing O] [Algebra Γ(T, ⊤) O] (T₀ : Set O)
+private theorem subsingleton_H_levelSystem_of_trdeg (K : Type u) [Field K] {X T W : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine T] [AlgebraicGeometry.IsAffine W] {O : Type u} [CommRing O] [Algebra Γ(T, ⊤) O] (T₀ : Set O)
     (L : Type u) [Field L] [IsSepClosed L] [Algebra K L] (ψ : L →+* O)
-    (gX : X ⟶ Spec (.of K)) (gT : T ⟶ Spec (.of K)) [LocallyOfFiniteType gT]
-    (hK : letI : Algebra K Γ(T, ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ gT.appTop).hom.toAlgebra
+    (gX : X ⟶ AlgebraicGeometry.Spec (.of K)) (gT : T ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.LocallyOfFiniteType gT]
+    (hK : letI : Algebra K Γ(T, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ gT.appTop).hom.toAlgebra
       ∀ k : K, ψ (algebraMap K L k) = algebraMap Γ(T, ⊤) O (algebraMap K Γ(T, ⊤) k))
     (hL : ∀ ℓ : L, ∃ p : Polynomial O, (∀ n, p.coeff n ∈ Algebra.adjoin Γ(T, ⊤) T₀) ∧
       (∃ c : L, c ≠ 0 ∧ p.leadingCoeff = ψ c) ∧ p.eval (ψ ℓ) = 0)
-    (i : W ⟶ X) (h : W ⟶ T) (hgi : i ≫ gX = h ≫ gT) [LocallyOfFiniteType h]
+    (i : W ⟶ X) (h : W ⟶ T) (hgi : i ≫ gX = h ≫ gT) [AlgebraicGeometry.LocallyOfFiniteType h]
     (hi : ∀ w, (i.residueFieldMap w).hom.IsIntegral) (D : (QFSubalgebras (R := Γ(T, ⊤)) T₀)ᵒᵖ)
     (a b q : ℕ) (hb : (b : Cardinal) ≤ Algebra.trdeg K L) (hq : a < q + b)
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
@@ -267,22 +269,22 @@ private theorem subsingleton_H_levelSystem_of_trdeg (K : Type u) [Field K] {X T 
     Subsingleton (Sheaf.H.{u + 1, u + 1}
       ((smallEtalePullbackAb (pullback.snd ((levelSystem T T₀ ψ).obj D).hom h)).obj
         ((smallEtalePullbackAb i).obj F)) q) := by
-  let : Algebra K Γ(T, ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ gT.appTop).hom.toAlgebra
+  let : Algebra K Γ(T, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ gT.appTop).hom.toAlgebra
   -- `R = Γ(T)` is of finite type over `K`
   have : Algebra.FiniteType K Γ(T, ⊤) := finiteType_Γ_of_locallyOfFiniteType K gT
-  let gZ : ((levelSystem T T₀ ψ).obj D).left ⟶ Spec (.of L) :=
-    Spec.map (CommRingCat.ofHom (levelAlgField ψ D.unop.val))
-  have : LocallyOfFiniteType gZ :=
-    (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).2
+  let gZ : ((levelSystem T T₀ ψ).obj D).left ⟶ AlgebraicGeometry.Spec (.of L) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (levelAlgField ψ D.unop.val))
+  have : AlgebraicGeometry.LocallyOfFiniteType gZ :=
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)).2
       (finiteType_levelAlg ψ K hK D.unop.val D.unop.property.1)
   refine subsingleton_H_level_of_trdeg K gX gT i h hgi hi ((levelSystem T T₀ ψ).obj D).hom
     (fun z => isIntegral_residueFieldMap_levelSystem T T₀ ψ hL D z) L gZ ?_ a b q hb hq F hF hsupp
-  change Spec.map (CommRingCat.ofHom (levelAlgField ψ D.unop.val)) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap K L)) =
-    (Spec.map (CommRingCat.ofHom (algebraMap Γ(T, ⊤) (levelAlg ψ D.unop.val))) ≫
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (levelAlgField ψ D.unop.val)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) =
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(T, ⊤) (levelAlg ψ D.unop.val))) ≫
       T.isoSpec.inv) ≫ gT
-  rw [Category.assoc, ← Scheme.isoSpec_inv_naturality, Scheme.isoSpec_Spec_inv,
-    ← Spec.map_comp, ← Spec.map_comp, ← Spec.map_comp]
+  rw [Category.assoc, ← AlgebraicGeometry.Scheme.isoSpec_inv_naturality, AlgebraicGeometry.Scheme.isoSpec_Spec_inv,
+    ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
   congr 1
   ext k
   exact hK k
@@ -291,14 +293,14 @@ variable (B : BigEtaleSite.{u})
 
 /-- The structure map of the vertex of the system of levels is the map from the strict
 henselization to the affine open. -/
-private theorem levelVertexHom_eq {T : Scheme.{u}} [IsAffine T] {A : CommRingCat.{u}}
-    (l : Spec A ⟶ T) :
-    letI : Algebra Γ(T, ⊤) A := (l.appTop ≫ (Scheme.ΓSpecIso A).hom).hom.toAlgebra
+private theorem levelVertexHom_eq {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] {A : CommRingCat.{u}}
+    (l : AlgebraicGeometry.Spec A ⟶ T) :
+    letI : Algebra Γ(T, ⊤) A := (l.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso A).hom).hom.toAlgebra
     levelVertexHom T (O := A) = l := by
-  let : Algebra Γ(T, ⊤) A := (l.appTop ≫ (Scheme.ΓSpecIso A).hom).hom.toAlgebra
-  change Spec.map (l.appTop ≫ (Scheme.ΓSpecIso A).hom) ≫ T.isoSpec.inv = l
-  rw [Spec.map_comp, ← Scheme.isoSpec_Spec_hom, Category.assoc,
-    Scheme.isoSpec_hom_naturality_assoc, Iso.hom_inv_id, Category.comp_id]
+  let : Algebra Γ(T, ⊤) A := (l.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso A).hom).hom.toAlgebra
+  change AlgebraicGeometry.Spec.map (l.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso A).hom) ≫ T.isoSpec.inv = l
+  rw [AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Scheme.isoSpec_Spec_hom, Category.assoc,
+    AlgebraicGeometry.Scheme.isoSpec_hom_naturality_assoc, Iso.hom_inv_id, Category.comp_id]
 
 /-- **Vanishing passes from the levels to the strict henselization.** Let `V ∋ y` be an affine
 open, `l : Spec(𝒪^{sh}_{Y,s}) ⟶ V` the ind-étale lift of the structure map, and
@@ -307,35 +309,35 @@ of `𝓕` vanishes on every level `f⁻¹V ×_V Spec(B_D)`, then it vanishes on
 `X ×_Y Spec(𝒪^{sh}_{Y,s})`: the latter is the limit of the levels
 (`AlgebraicGeometry.isLimitLevelLimitCone`), and vanishing passes to the limit by the vanishing
 form of Stacks 03Q6 (`AlgebraicGeometry.subsingleton_sheafH_limit_of_levels_of_isAffine`). -/
-private theorem subsingleton_H_strictHenselizationBaseChange_of_levels {X Y : Scheme.{u}}
-    (hS : B.Contains Y) (f : X ⟶ Y) [IsAffineHom f] (s : GeometricPoint Y) {V : Y.Opens}
-    (hV : IsAffineOpen V) (l : strictHenselization B Y hS s ⟶ V.toScheme)
+private theorem subsingleton_H_strictHenselizationBaseChange_of_levels {X Y : AlgebraicGeometry.Scheme.{u}}
+    (hS : B.Contains Y) (f : X ⟶ Y) [AlgebraicGeometry.IsAffineHom f] (s : GeometricPoint Y) {V : Y.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) (l : strictHenselization B Y hS s ⟶ V.toScheme)
     (hl : l ≫ V.ι = strictHenselizationToBase B Y hS s)
     (hind : MorphismProperty.ind.{u} CommRingCat.etale.{u} l.appTop)
     {T₀ : Set ↥(etaleLocalRing B Y hS s)} (hT₀ : T₀.Finite) {L : Type u} [Field L]
     (ψ : L →+* ↥(etaleLocalRing B Y hS s)) (q : ℕ)
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
-    (hlevel : haveI : IsAffine V.toScheme := hV
+    (hlevel : haveI : AlgebraicGeometry.IsAffine V.toScheme := hV
       letI : Algebra Γ(V.toScheme, ⊤) ↥(etaleLocalRing B Y hS s) :=
-        (l.appTop ≫ (Scheme.ΓSpecIso _).hom).hom.toAlgebra
+        (l.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso _).hom).hom.toAlgebra
       ∀ D, Subsingleton (Sheaf.H.{u + 1, u + 1}
         ((smallEtalePullbackAb (pullback.snd ((levelSystem V.toScheme T₀ ψ).obj D).hom
           (f ∣_ V))).obj ((smallEtalePullbackAb (f ⁻¹ᵁ V).ι).obj F)) q)) :
     Subsingleton (Sheaf.H.{u + 1, u + 1}
       ((smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f s)).obj F) q) := by
-  have : IsAffine V.toScheme := hV
-  let Tsch : Scheme.{u} := V.toScheme
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
+  let Tsch : AlgebraicGeometry.Scheme.{u} := V.toScheme
   let O := ↥(etaleLocalRing B Y hS s)
-  let φR : Γ(Tsch, ⊤) ⟶ CommRingCat.of O := l.appTop ≫ (Scheme.ΓSpecIso _).hom
+  let φR : Γ(Tsch, ⊤) ⟶ CommRingCat.of O := l.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso _).hom
   let : Algebra Γ(Tsch, ⊤) O := φR.hom.toAlgebra
   -- `O` is covered by finitely generated quasi-finite subalgebras
   have hcov := exists_fg_quasiFinite_mem_of_ind_etale φR
     ((MorphismProperty.cancel_right_of_respectsIso _ _ _).2 hind)
-  let W : Scheme.{u} := (f ⁻¹ᵁ V).toScheme
-  have : IsAffine W := hV.preimage f
+  let W : AlgebraicGeometry.Scheme.{u} := (f ⁻¹ᵁ V).toScheme
+  have : AlgebraicGeometry.IsAffine W := hV.preimage f
   let fV : W ⟶ Tsch := f ∣_ V
   let Xo : Over Tsch := Over.mk fV
-  have : IsAffine Xo.left := inferInstanceAs (IsAffine W)
+  have : AlgebraicGeometry.IsAffine Xo.left := inferInstanceAs (AlgebraicGeometry.IsAffine W)
   -- the system of levels and its limit
   have := QFSubalgebras.nonempty hT₀ hcov
   let Z := levelSystem Tsch T₀ ψ
@@ -350,7 +352,7 @@ private theorem subsingleton_H_strictHenselizationBaseChange_of_levels {X Y : Sc
     exact hl.symm
   have h₃ : IsPullback (pullback.fst cZ.pt.hom fV) (pullback.snd cZ.pt.hom fV ≫ (f ⁻¹ᵁ V).ι)
       (cZ.pt.hom ≫ V.ι) f :=
-    (IsPullback.of_hasPullback cZ.pt.hom fV).paste_vert (isPullback_morphismRestrict f V)
+    (IsPullback.of_hasPullback cZ.pt.hom fV).paste_vert (AlgebraicGeometry.isPullback_morphismRestrict f V)
   rw [← hsh] at h₃
   have h₄ := (IsPullback.of_hasPullback f (strictHenselizationToBase B Y hS s)).flip
   let e : strictHenselizationBaseChange B hS f s ≅ cY.pt := h₄.isoIsPullback _ _ h₃
@@ -388,14 +390,14 @@ by `AlgebraicGeometry.subsingleton_H_level_of_trdeg`, and vanishing passes to th
 vanishing form of Stacks 03Q6
 (`AlgebraicGeometry.subsingleton_sheafH_limit_of_levels_of_isAffine`). -/
 theorem subsingleton_H_strictHenselizationBaseChange_of_trdeg
-    {K : Type u} [Field K] {X Y : Scheme.{u}} (hS : B.Contains Y) (f : X ⟶ Y) [IsAffineHom f]
-    (gX : X ⟶ Spec (.of K)) (gY : Y ⟶ Spec (.of K)) [LocallyOfFiniteType gX]
-    [LocallyOfFiniteType gY] (hfg : f ≫ gY = gX) (s : GeometricPoint Y) (a q : ℕ)
+    {K : Type u} [Field K] {X Y : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains Y) (f : X ⟶ Y) [AlgebraicGeometry.IsAffineHom f]
+    (gX : X ⟶ AlgebraicGeometry.Spec (.of K)) (gY : Y ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.LocallyOfFiniteType gX]
+    [AlgebraicGeometry.LocallyOfFiniteType gY] (hfg : f ≫ gY = gX) (s : GeometricPoint Y) (a q : ℕ)
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hF : Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology F)
     (hsupp : smallEtaleSupport F ⊆ Scheme.trdegLESet K gX a)
     (hq : letI : Algebra K (Y.residueField (s.hom (closedPoint s.residueField))) :=
-        ((Scheme.ΓSpecIso (.of K)).inv ≫ gY.appTop ≫
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ gY.appTop ≫
           Y.Γevaluation (s.hom (closedPoint s.residueField))).hom.toAlgebra
       (a : Cardinal) < q + Algebra.trdeg K (Y.residueField (s.hom (closedPoint s.residueField)))) :
     Subsingleton (Sheaf.H.{u + 1, u + 1}
@@ -403,7 +405,7 @@ theorem subsingleton_H_strictHenselizationBaseChange_of_trdeg
   classical
   set y := s.hom (closedPoint s.residueField)
   let : Algebra K (Y.residueField y) :=
-    ((Scheme.ΓSpecIso (.of K)).inv ≫ gY.appTop ≫ Y.Γevaluation y).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ gY.appTop ≫ Y.Γevaluation y).hom.toAlgebra
   -- `b = trdeg_K κ(y)` is finite
   have : FinTrdeg K (Y.residueField y) := residueField_finTrdeg K gY y
   obtain ⟨b, hb⟩ := Cardinal.lt_aleph0.1 (trdeg_lt_aleph0 K (Y.residueField y))
@@ -417,34 +419,34 @@ theorem subsingleton_H_strictHenselizationBaseChange_of_trdeg
   obtain ⟨l, hl, hind⟩ := exists_lift_ind_etale_appTop_strictHenselizationToBase B hS s V hV hyV
   obtain ⟨L, _, _, _, ψ, T₀, hT₀, hψK, hbL, hL⟩ :=
     exists_sepClosed_field_strictHenselization B hS s gY
-  have : IsAffine V.toScheme := hV
-  let Tsch : Scheme.{u} := V.toScheme
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
+  let Tsch : AlgebraicGeometry.Scheme.{u} := V.toScheme
   let O := ↥(etaleLocalRing B Y hS s)
-  let : Algebra Γ(Tsch, ⊤) O := (l.appTop ≫ (Scheme.ΓSpecIso _).hom).hom.toAlgebra
+  let : Algebra Γ(Tsch, ⊤) O := (l.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso _).hom).hom.toAlgebra
   -- the `K`-structures
-  let gT : Tsch ⟶ Spec (.of K) := V.ι ≫ gY
-  let : Algebra K Γ(Tsch, ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ gT.appTop).hom.toAlgebra
+  let gT : Tsch ⟶ AlgebraicGeometry.Spec (.of K) := V.ι ≫ gY
+  let : Algebra K Γ(Tsch, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ gT.appTop).hom.toAlgebra
   have hKO : ∀ k : K,
       ψ (algebraMap K L k) = algebraMap Γ(Tsch, ⊤) O (algebraMap K Γ(Tsch, ⊤) k) := by
     intro k
     have := congrArg (fun φ => φ k) hψK
     simp only [RingHom.coe_comp, Function.comp_apply] at this
     rw [this]
-    change _ = (((Scheme.ΓSpecIso (.of K)).inv ≫ gT.appTop) ≫ l.appTop ≫
-      (Scheme.ΓSpecIso _).hom).hom k
-    simp only [gT, Scheme.Hom.comp_appTop, Category.assoc, ← hl]
+    change _ = (((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ gT.appTop) ≫ l.appTop ≫
+      (AlgebraicGeometry.Scheme.ΓSpecIso _).hom).hom k
+    simp only [gT, AlgebraicGeometry.Scheme.Hom.comp_appTop, Category.assoc, ← hl]
   have hL' : ∀ ℓ : L, ∃ p : Polynomial O, (∀ n, p.coeff n ∈ Algebra.adjoin Γ(Tsch, ⊤) T₀) ∧
       (∃ c : L, c ≠ 0 ∧ p.leadingCoeff = ψ c) ∧ p.eval (ψ ℓ) = 0 := fun ℓ =>
     (hL ℓ).imp fun p ⟨hp, hc, hev⟩ => ⟨fun n => closure_union_range_le_adjoin (R := Γ(Tsch, ⊤))
       T₀ (ψ.comp (algebraMap K L)) hKO (hp n), hc, hev⟩
   -- the restriction of `f` over `V`
-  have : IsAffine (f ⁻¹ᵁ V) := hV.preimage f
-  have hfV : f ∣_ V ≫ V.ι = (f ⁻¹ᵁ V).ι ≫ f := morphismRestrict_ι f V
+  have : AlgebraicGeometry.IsAffine (f ⁻¹ᵁ V) := hV.preimage f
+  have hfV : f ∣_ V ≫ V.ι = (f ⁻¹ᵁ V).ι ≫ f := AlgebraicGeometry.morphismRestrict_ι f V
   have hgi : (f ⁻¹ᵁ V).ι ≫ gX = f ∣_ V ≫ gT := by
     change _ = f ∣_ V ≫ V.ι ≫ gY
     rw [← Category.assoc, hfV, Category.assoc, hfg]
-  have : LocallyOfFiniteType (f ∣_ V ≫ gT) := hgi ▸ inferInstance
-  have : LocallyOfFiniteType (f ∣_ V) := locallyOfFiniteType_of_comp _ gT
+  have : AlgebraicGeometry.LocallyOfFiniteType (f ∣_ V ≫ gT) := hgi ▸ inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType (f ∣_ V) := AlgebraicGeometry.locallyOfFiniteType_of_comp _ gT
   -- vanishing passes from the levels to the limit (Stacks 03Q6)
   exact subsingleton_H_strictHenselizationBaseChange_of_levels B hS f s hV l hl hind hT₀ ψ q F
     fun D => subsingleton_H_levelSystem_of_trdeg K T₀ L ψ gX gT hKO hL' (f ⁻¹ᵁ V).ι (f ∣_ V) hgi
@@ -464,14 +466,14 @@ geometric point over `y` as the cohomology of `X ×_Y Spec(𝒪^{sh}_{Y,y})`, wh
 over a separable closure of `K(t_1, …, t_b)`, and the vanishing form of Stacks 03Q6). -/
 @[stacks 0F0X, sga "4 XIV 3.1" "more general"]
 theorem smallEtaleSupport_rightDerived_etaleAbelianDirectImage_subset
-    (K : Type u) [Field K] {X Y : Scheme.{u}} (gX : X ⟶ Spec (.of K)) (gY : Y ⟶ Spec (.of K))
-    [LocallyOfFiniteType gX] [LocallyOfFiniteType gY] (f : X ⟶ Y) [IsAffineHom f]
+    (K : Type u) [Field K] {X Y : AlgebraicGeometry.Scheme.{u}} (gX : X ⟶ AlgebraicGeometry.Spec (.of K)) (gY : Y ⟶ AlgebraicGeometry.Spec (.of K))
+    [AlgebraicGeometry.LocallyOfFiniteType gX] [AlgebraicGeometry.LocallyOfFiniteType gY] (f : X ⟶ Y) [AlgebraicGeometry.IsAffineHom f]
     (hfg : f ≫ gY = gX) (a : ℕ) (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hF : Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology F)
     (hsupp : smallEtaleSupport F ⊆ Scheme.trdegLESet K gX a) (q : ℕ) :
     smallEtaleSupport (((etaleAbelianDirectImage.{u, u + 1} f).rightDerived q).obj F) ⊆
       {y | letI : Algebra K (Y.residueField y) :=
-          ((Scheme.ΓSpecIso (.of K)).inv ≫ gY.appTop ≫ Y.Γevaluation y).hom.toAlgebra
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ gY.appTop ≫ Y.Γevaluation y).hom.toAlgebra
         Algebra.trdeg K (Y.residueField y) + q ≤ a} := by
   rintro y ⟨t, ht, hnz⟩
   obtain rfl : t.hom (closedPoint t.residueField) = y := by
@@ -493,8 +495,8 @@ for `q > a` the support of `R^q f_* 𝓕` is empty, and an abelian sheaf with va
 zero. -/
 @[sga "4 XIV 3.1" "(d)", sga "4 XIX 6.1" "Uniform field-base case"]
 theorem isZero_rightDerived_etaleAbelianDirectImage_of_lt
-    (K : Type u) [Field K] {X Y : Scheme.{u}} (gX : X ⟶ Spec (.of K)) (gY : Y ⟶ Spec (.of K))
-    [LocallyOfFiniteType gX] [LocallyOfFiniteType gY] (f : X ⟶ Y) [IsAffineHom f]
+    (K : Type u) [Field K] {X Y : AlgebraicGeometry.Scheme.{u}} (gX : X ⟶ AlgebraicGeometry.Spec (.of K)) (gY : Y ⟶ AlgebraicGeometry.Spec (.of K))
+    [AlgebraicGeometry.LocallyOfFiniteType gX] [AlgebraicGeometry.LocallyOfFiniteType gY] (f : X ⟶ Y) [AlgebraicGeometry.IsAffineHom f]
     (hfg : f ≫ gY = gX) (a : ℕ) (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hF : Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology F)
     (hsupp : smallEtaleSupport F ⊆ Scheme.trdegLESet K gX a) (q : ℕ) (hq : a < q) :
@@ -509,3 +511,4 @@ theorem isZero_rightDerived_etaleAbelianDirectImage_of_lt
 end AlgebraicGeometry
 
 end
+end Stacks

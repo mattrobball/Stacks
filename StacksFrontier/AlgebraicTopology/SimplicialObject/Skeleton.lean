@@ -84,21 +84,23 @@ a morphism into it is a matching family.
 * [Stacks, Tag 018V](https://stacks.math.columbia.edu/tag/018V)
 -/
 
+namespace Stacks
 section
 
 universe v u
 
 namespace CategoryTheory.SimplicialObject.Truncated
+open scoped _root_.CategoryTheory _root_.CategoryTheory.SimplicialObject _root_.CategoryTheory.SimplicialObject.Truncated
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 section Finiteness
 
 /-- If `A` is finite and each `L.obj X ⟶ Y` is finite, then the costructured arrow category
 `CostructuredArrow L Y` has finitely many objects. -/
-private theorem finite_costructuredArrow {A : Type*} [Category A] {T : Type*} [Category T]
+private theorem finite_costructuredArrow {A : Type*} [CategoryTheory.Category A] {T : Type*} [CategoryTheory.Category T]
     (L : A ⥤ T) (Y : T) [Finite A] [∀ X : A, Finite (L.obj X ⟶ Y)] :
-    Finite (CostructuredArrow L Y) := by
+    Finite (CategoryTheory.CostructuredArrow L Y) := by
   refine Finite.of_injective
     (fun f => (⟨f.left, f.hom⟩ : (X : A) × (L.obj X ⟶ Y))) ?_
   rintro ⟨l₁, r₁, w₁⟩ ⟨l₂, r₂, w₂⟩ h
@@ -109,10 +111,10 @@ private theorem finite_costructuredArrow {A : Type*} [Category A] {T : Type*} [C
   rfl
 
 /-- The hom types of `CostructuredArrow L Y` inherit finiteness from those of `A`. -/
-private theorem finite_costructuredArrow_hom {A : Type*} [Category A] {T : Type*} [Category T]
-    (L : A ⥤ T) (Y : T) (X X' : CostructuredArrow L Y) [Finite (X.left ⟶ X'.left)] :
+private theorem finite_costructuredArrow_hom {A : Type*} [CategoryTheory.Category A] {T : Type*} [CategoryTheory.Category T]
+    (L : A ⥤ T) (Y : T) (X X' : CategoryTheory.CostructuredArrow L Y) [Finite (X.left ⟶ X'.left)] :
     Finite (X ⟶ X') :=
-  Finite.of_injective CommaMorphism.left fun _ _ h => CostructuredArrow.hom_ext _ _ h
+  Finite.of_injective CategoryTheory.CommaMorphism.left fun _ _ h => CategoryTheory.CostructuredArrow.hom_ext _ _ h
 
 /-- The category `(⦋n⦌/Δ)^{opp}_{≤ m} = CostructuredArrow (inclusion m).op Y` is a finite
 category: its objects are the morphisms `⦋n⦌ ⟶ ⦋k⦌` with `k ≤ m`, of which there are finitely
@@ -120,7 +122,7 @@ many, and a morphism between two of them is a morphism `⦋k'⦌ ⟶ ⦋k⦌` of
 @[instance_reducible]
 private noncomputable def finCategoryCostructuredArrowOpInclusion (m : ℕ)
     (Y : SimplexCategoryᵒᵖ) :
-    FinCategory (CostructuredArrow (SimplexCategory.Truncated.inclusion m).op Y) :=
+    CategoryTheory.FinCategory (CategoryTheory.CostructuredArrow (SimplexCategory.Truncated.inclusion m).op Y) :=
   have _hA : Finite (SimplexCategory.Truncated m)ᵒᵖ :=
     have := finite_truncated m
     Finite.of_injective Opposite.unop Opposite.unop_injective
@@ -136,7 +138,7 @@ private noncomputable def finCategoryCostructuredArrowOpInclusion (m : ℕ)
 
 end Finiteness
 
-variable {C : Type u} [Category.{v} C] [HasFiniteColimits C]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [HasFiniteColimits C]
 
 /-- **Stacks 018L**.
 An `m`-truncated simplicial object `U` of a category `C` with finite colimits has a pointwise
@@ -145,7 +147,7 @@ colimit of `U` over `(⦋n⦌/Δ)^{opp}_{≤ m}` exists. Hence the left adjoint 
 skeleton functor `sk_m` exists (`CategoryTheory.SimplicialObject.Truncated.sk m`, with
 adjunction `CategoryTheory.SimplicialObject.skAdj m`) and `(i_{m!}U)_n` is that colimit. -/
 @[stacks 018L, sga "4 V 7.1.0" "existence of i_{n!}"]
-public instance hasPointwiseLeftKanExtension (m : ℕ) (U : SimplicialObject.Truncated C m) :
+public instance hasPointwiseLeftKanExtension (m : ℕ) (U : CategoryTheory.SimplicialObject.Truncated C m) :
     (SimplexCategory.Truncated.inclusion m).op.HasPointwiseLeftKanExtension U := by
   intro Y
   have := finCategoryCostructuredArrowOpInclusion m Y
@@ -154,8 +156,9 @@ public instance hasPointwiseLeftKanExtension (m : ℕ) (U : SimplicialObject.Tru
 end CategoryTheory.SimplicialObject.Truncated
 
 namespace SSet
+open scoped _root_.SSet
 
-open CategoryTheory Opposite
+open CategoryTheory _root_.CategoryTheory Opposite
 
 open scoped Simplicial
 
@@ -169,11 +172,11 @@ section Skeleton
 /-- Every `n`-simplex of `i_{m!}U` is the image of a simplex of degree `k ≤ m` under some
 `φ : ⦋n⦌ ⟶ ⦋k⦌`, since `i_{m!}U` is a pointwise left Kan extension of `U`. -/
 private lemma exists_eq_map_of_sk_obj {m : ℕ} (U : SSet.Truncated.{u} m) {n : ℕ}
-    (x : ((Truncated.sk m).obj U) _⦋n⦌) :
-    ∃ (k : ℕ) (_ : k ≤ m) (φ : ⦋n⦌ ⟶ ⦋k⦌) (y : ((Truncated.sk m).obj U) _⦋k⦌),
-      ((Truncated.sk m).obj U).map φ.op y = x := by
+    (x : ((_root_.SSet.Truncated.sk m).obj U) _⦋n⦌) :
+    ∃ (k : ℕ) (_ : k ≤ m) (φ : ⦋n⦌ ⟶ ⦋k⦌) (y : ((_root_.SSet.Truncated.sk m).obj U) _⦋k⦌),
+      ((_root_.SSet.Truncated.sk m).obj U).map φ.op y = x := by
   have hpw := Functor.isPointwiseLeftKanExtensionOfIsLeftKanExtension
-    ((Truncated.sk m).obj U) ((SimplexCategory.Truncated.inclusion m).op.lanUnit.app U)
+    ((_root_.SSet.Truncated.sk m).obj U) ((SimplexCategory.Truncated.inclusion m).op.lanUnit.app U)
   obtain ⟨j, y, hy⟩ := Limits.Types.jointly_surjective _ (hpw (op ⦋n⦌)) x
   exact ⟨_, j.left.unop.property, j.hom.unop,
     ((SimplexCategory.Truncated.inclusion m).op.lanUnit.app U).app j.left y, hy⟩
@@ -181,16 +184,16 @@ private lemma exists_eq_map_of_sk_obj {m : ℕ} (U : SSet.Truncated.{u} m) {n : 
 /-- If `U` is an `m`-truncated simplicial set and `m < n`, then every `n`-simplex of `i_{m!}U` is
 degenerate. -/
 private lemma mem_degenerate_sk_obj_of_lt {m : ℕ} (U : SSet.Truncated.{u} m) {n : ℕ} (hn : m < n)
-    (x : ((Truncated.sk m).obj U) _⦋n⦌) :
-    x ∈ ((Truncated.sk m).obj U).degenerate n := by
+    (x : ((_root_.SSet.Truncated.sk m).obj U) _⦋n⦌) :
+    x ∈ ((_root_.SSet.Truncated.sk m).obj U).degenerate n := by
   obtain ⟨k, hk, φ, y, rfl⟩ := exists_eq_map_of_sk_obj U x
   exact ⟨k, by omega, φ, y, rfl⟩
 
 /-- The nondegenerate simplices of `i_{m!}U`, for `U` an `m`-truncated simplicial set, all lie
 in degrees `≤ m`. -/
 private lemma le_of_mem_nonDegenerate_sk_obj {m : ℕ} (U : SSet.Truncated.{u} m) {n : ℕ}
-    {x : ((Truncated.sk m).obj U) _⦋n⦌}
-    (hx : x ∈ ((Truncated.sk m).obj U).nonDegenerate n) : n ≤ m :=
+    {x : ((_root_.SSet.Truncated.sk m).obj U) _⦋n⦌}
+    (hx : x ∈ ((_root_.SSet.Truncated.sk m).obj U).nonDegenerate n) : n ≤ m :=
   not_lt.mp fun hn ↦ hx (mem_degenerate_sk_obj_of_lt U hn x)
 
 /-- A morphism of simplicial sets which maps nondegenerate simplices to nondegenerate simplices
@@ -244,7 +247,7 @@ private lemma mono_of_bijective_le : Mono f :=
 has dimension `≤ n`, then the range of `f` is the subcomplex `Y.skeleton (n + 1)` of `Y`
 generated by the simplices of dimension `≤ n`. -/
 private lemma range_eq_skeleton_of_bijective_le :
-    Subcomplex.range f = Y.skeleton (n + 1) := by
+    _root_.SSet.Subcomplex.range f = Y.skeleton (n + 1) := by
   refine le_antisymm ?_ ?_
   · rintro ⟨d⟩ x hx
     induction d using SimplexCategory.rec with | _ d =>
@@ -253,7 +256,7 @@ private lemma range_eq_skeleton_of_bijective_le :
     rw [NatTrans.naturality_apply]
     exact Subcomplex.map_mem _ φ.op (Y.mem_skeleton (f.app _ z.val)
         (Nat.lt_succ_of_le (hX z.property)))
-  · rw [Subcomplex.le_iff_contains_nonDegenerate]
+  · rw [_root_.SSet.Subcomplex.le_iff_contains_nonDegenerate]
     intro d x hx
     exact (hf (Nat.lt_succ_iff.mp
       ((Y.mem_skeleton_obj_iff_of_nonDegenerate x (n + 1)).mp hx))).surjective x.val
@@ -263,18 +266,18 @@ has dimension `≤ n`, then `f` factors as an isomorphism from `X` onto the subc
 `Y.skeleton (n + 1)` generated by the simplices of dimension `≤ n`, followed by the inclusion of
 that subcomplex. -/
 private lemma exists_iso_skeleton_of_bijective_le :
-    ∃ e : X ≅ (Y.skeleton (n + 1) : SSet), e.hom ≫ Subcomplex.ι _ = f :=
+    ∃ e : X ≅ (Y.skeleton (n + 1) : SSet), e.hom ≫ _root_.SSet.Subcomplex.ι _ = f :=
   have := mono_of_bijective_le f hf hX
-  ⟨asIso (Subcomplex.toRange f) ≪≫
-    Subcomplex.eqToIso (range_eq_skeleton_of_bijective_le f hf hX), by simp⟩
+  ⟨asIso (_root_.SSet.Subcomplex.toRange f) ≪≫
+    _root_.SSet.Subcomplex.eqToIso (range_eq_skeleton_of_bijective_le f hf hX), by simp⟩
 
 end
 
 /-- In degrees `d ≤ n`, the counit `i_{n!} sk_n X ⟶ X` of `SSet.skAdj n` is bijective. -/
 private lemma bijective_skAdj_counit_app_app (X : SSet.{u}) {n d : ℕ} (hd : d ≤ n) :
-    Function.Bijective ((((skAdj n).counit.app X).app (op ⦋d⦌))) := by
+    Function.Bijective ((((_root_.SSet.skAdj n).counit.app X).app (op ⦋d⦌))) := by
   rw [← isIso_iff_bijective]
-  exact NatIso.isIso_app_of_isIso ((truncation n).map ((skAdj n).counit.app X))
+  exact NatIso.isIso_app_of_isIso ((_root_.SSet.truncation n).map ((_root_.SSet.skAdj n).counit.app X))
     (op (⟨⦋d⦌, hd⟩ : SimplexCategory.Truncated n))
 
 end Skeleton
@@ -286,16 +289,17 @@ subcomplex `X.skeleton (n + 1)` generated by the simplices of dimension `≤ n`,
 inclusion of that subcomplex. -/
 @[stacks 018P]
 public theorem exists_iso_skeleton_hom_ι_eq_skAdj_counit (X : SSet.{u}) (n : ℕ) :
-    ∃ e : (sk n).obj X ≅ (X.skeleton (n + 1) : SSet),
-      e.hom ≫ Subcomplex.ι _ = (skAdj n).counit.app X :=
+    ∃ e : (_root_.SSet.sk n).obj X ≅ (X.skeleton (n + 1) : SSet),
+      e.hom ≫ _root_.SSet.Subcomplex.ι _ = (_root_.SSet.skAdj n).counit.app X :=
   exists_iso_skeleton_of_bijective_le _ (fun _ hd ↦ bijective_skAdj_counit_app_app X hd)
     fun {_ _} hx ↦ le_of_mem_nonDegenerate_sk_obj _ hx
 
 end SSet
 
 namespace SSet.Subcomplex
+open scoped _root_.SSet _root_.SSet.Subcomplex
 
-open CategoryTheory Opposite CategoryTheory.Limits
+open CategoryTheory _root_.CategoryTheory Opposite CategoryTheory.Limits
 
 open scoped Simplicial
 
@@ -305,27 +309,27 @@ variable {X Y : SSet.{u}} {A : X.Subcomplex} {B : Y.Subcomplex} {f : Y ⟶ X}
 
 /-- The square attached to the preimage `B = A.preimage f` of a subcomplex `A` under
 `f : Y ⟶ X` is cartesian. -/
-private lemma isPullback_lift_ι (hle : Subcomplex.range (B.ι ≫ f) ≤ A)
+private lemma isPullback_lift_ι (hle : _root_.SSet.Subcomplex.range (B.ι ≫ f) ≤ A)
     (hpre : A.preimage f = B) :
-    IsPullback (Subcomplex.lift (B.ι ≫ f) hle) B.ι A.ι f := by
+    IsPullback (_root_.SSet.Subcomplex.lift (B.ι ≫ f) hle) B.ι A.ι f := by
   refine { w := rfl, isLimit' := ⟨evaluationJointlyReflectsLimits _ (fun ⟨⟨m⟩⟩ ↦ ?_)⟩ }
   refine (isLimitMapConePullbackConeEquiv _ _).symm (IsPullback.isLimit ?_)
   dsimp
   rw [Types.isPullback_iff]
   refine ⟨rfl, fun _ _ ⟨_, hs⟩ ↦ Subtype.ext hs,
     fun y s hys ↦ ⟨⟨s, ?_⟩, Subtype.ext hys.symm, rfl⟩⟩
-  rw [← hpre, Subcomplex.preimage_obj, Set.mem_preimage, ← hys]
+  rw [← hpre, _root_.SSet.Subcomplex.preimage_obj, Set.mem_preimage, ← hys]
   exact y.property
 
 /-- **Attaching a simplicial set along the preimage of a subcomplex.** If `B` is the preimage of
 a subcomplex `A` of `X` under `f : Y ⟶ X`, if `A` and the image of `f` cover `X`, and if `f` is
 injective on the simplices outside `B`, then `X` is obtained from `A` by attaching `Y` along
 `B`. -/
-private lemma isPushout_lift_ι (hle : Subcomplex.range (B.ι ≫ f) ≤ A)
-    (hpre : A.preimage f = B) (hsup : A ⊔ Subcomplex.range f = ⊤)
+private lemma isPushout_lift_ι (hle : _root_.SSet.Subcomplex.range (B.ι ≫ f) ≤ A)
+    (hpre : A.preimage f = B) (hsup : A ⊔ _root_.SSet.Subcomplex.range f = ⊤)
     (hinj : ∀ {m : ℕ} {s₁ s₂ : Y _⦋m⦌}, s₁ ∉ B.obj (op ⦋m⦌) → s₂ ∉ B.obj (op ⦋m⦌) →
       f.app _ s₁ = f.app _ s₂ → s₁ = s₂) :
-    IsPushout (Subcomplex.lift (B.ι ≫ f) hle) B.ι A.ι f := by
+    IsPushout (_root_.SSet.Subcomplex.lift (B.ι ≫ f) hle) B.ι A.ι f := by
   rw [← Subfunctor.range_ι A] at hsup
   refine { w := rfl, isColimit' := ⟨evaluationJointlyReflectsColimits _ (fun ⟨⟨m⟩⟩ ↦ ?_)⟩ }
   refine (isColimitMapCoconePushoutCoconeEquiv _ _).symm (IsPushout.isColimit ?_)
@@ -345,7 +349,7 @@ variable {V : SSet.{u}} {U : V.Subcomplex} {n : ℕ}
 dimension `< n` is nondegenerate. -/
 private lemma mem_nonDegenerate_of_notMem_of_skeleton_le {x : V _⦋n⦌}
     (hx : x ∉ U.obj (op ⦋n⦌)) (hlt : V.skeleton n ≤ U) : x ∈ V.nonDegenerate n := by
-  rw [mem_nonDegenerate_iff_notMem_degenerate]
+  rw [_root_.SSet.mem_nonDegenerate_iff_notMem_degenerate]
   rintro ⟨m, hm, f, y, rfl⟩
   exact hx (map_mem U f.op (Set.mem_of_subset_of_mem (hlt _) (V.mem_skeleton y hm)))
 
@@ -357,9 +361,9 @@ the simplex lies in `U`, in degree `n` it lies in `U` or equals `x`, and above `
 private lemma sup_ofSimplex_eq_top (x : V _⦋n⦌) (hlt : V.skeleton n ≤ U)
     (hn : ∀ y : V _⦋n⦌, y ∈ U.obj (op ⦋n⦌) ∨ y = x)
     (hgt : ∀ j : ℕ, n < j → ∀ z : V _⦋j⦌, z ∉ U.obj (op ⦋j⦌) → z ∈ V.degenerate j) :
-    U ⊔ Subcomplex.ofSimplex x = ⊤ := by
-  have hUle : U ≤ U ⊔ Subcomplex.ofSimplex x := le_sup_left
-  have hxle : Subcomplex.ofSimplex x ≤ U ⊔ Subcomplex.ofSimplex x := le_sup_right
+    U ⊔ _root_.SSet.Subcomplex.ofSimplex x = ⊤ := by
+  have hUle : U ≤ U ⊔ _root_.SSet.Subcomplex.ofSimplex x := le_sup_left
+  have hxle : _root_.SSet.Subcomplex.ofSimplex x ≤ U ⊔ _root_.SSet.Subcomplex.ofSimplex x := le_sup_right
   rw [← top_le_iff]
   rintro ⟨m⟩ z -
   induction m using SimplexCategory.rec with | _ m
@@ -372,7 +376,7 @@ private lemma sup_ofSimplex_eq_top (x : V _⦋n⦌) (hlt : V.skeleton n ≤ U)
         (Set.mem_of_subset_of_mem (hlt _) (V.mem_skeleton z h))
     · rcases hn z with h | rfl
       · exact Set.mem_of_subset_of_mem (hUle _) h
-      · exact Set.mem_of_subset_of_mem (hxle _) (Subcomplex.mem_ofSimplex_obj z)
+      · exact Set.mem_of_subset_of_mem (hxle _) (_root_.SSet.Subcomplex.mem_ofSimplex_obj z)
     · by_cases hz : z ∈ U.obj (op ⦋m⦌)
       · exact Set.mem_of_subset_of_mem (hUle _) hz
       · obtain ⟨k, hk, g, y, rfl⟩ := hgt m h z hz
@@ -381,16 +385,16 @@ private lemma sup_ofSimplex_eq_top (x : V _⦋n⦌) (hlt : V.skeleton n ≤ U)
 /-- The preimage of `U` under the morphism `Δ[n] ⟶ V` classifying an `n`-simplex `x` outside
 `U` is the boundary `∂Δ[n]`, as soon as the boundary lands in `U`. -/
 private lemma preimage_yonedaEquiv_symm_eq_boundary {x : V _⦋n⦌} (hx : x ∉ U.obj (op ⦋n⦌))
-    (hbd : Subcomplex.range (∂Δ[n].ι ≫ yonedaEquiv.symm x) ≤ U) :
-    U.preimage (yonedaEquiv.symm x) = ∂Δ[n] := by
-  rw [stdSimplex.eq_boundary_iff]
-  refine ⟨by rwa [← Subcomplex.image_le_iff, Subcomplex.image_eq_range], fun h ↦ hx ?_⟩
-  simpa using h.symm.le _ (show stdSimplex.objEquiv.symm (𝟙 ⦋n⦌) ∈ _ by simp)
+    (hbd : _root_.SSet.Subcomplex.range (∂Δ[n].ι ≫ _root_.SSet.yonedaEquiv.symm x) ≤ U) :
+    U.preimage (_root_.SSet.yonedaEquiv.symm x) = ∂Δ[n] := by
+  rw [_root_.SSet.stdSimplex.eq_boundary_iff]
+  refine ⟨by rwa [← _root_.SSet.Subcomplex.image_le_iff, _root_.SSet.Subcomplex.image_eq_range], fun h ↦ hx ?_⟩
+  simpa using h.symm.le _ (show _root_.SSet.stdSimplex.objEquiv.symm (𝟙 ⦋n⦌) ∈ _ by simp)
 
 /-- An `m`-simplex of `Δ[n]` avoids the boundary exactly when the map `⦋m⦌ ⟶ ⦋n⦌` it
 corresponds to is an epimorphism: by definition, `∂Δ[n]` consists of the non-surjective ones. -/
 private lemma epi_objEquiv_iff_notMem_boundary {m : ℕ} (s : (Δ[n] : SSet.{u}) _⦋m⦌) :
-    Epi (stdSimplex.objEquiv s) ↔ s ∉ ∂Δ[n].obj (op ⦋m⦌) :=
+    Epi (_root_.SSet.stdSimplex.objEquiv s) ↔ s ∉ ∂Δ[n].obj (op ⦋m⦌) :=
   SimplexCategory.epi_iff_surjective.trans not_not.symm
 
 /-- The morphism `Δ[n] ⟶ V` classifying a nondegenerate `n`-simplex `x` of `V` is injective on
@@ -400,11 +404,11 @@ simplex along a nondegenerate one is unique. -/
 private lemma yonedaEquiv_symm_app_injOn_compl_boundary {x : V _⦋n⦌}
     (hx : x ∈ V.nonDegenerate n) {m : ℕ} {s₁ s₂ : (Δ[n] : SSet.{u}) _⦋m⦌}
     (h₁ : s₁ ∉ ∂Δ[n].obj (op ⦋m⦌)) (h₂ : s₂ ∉ ∂Δ[n].obj (op ⦋m⦌))
-    (h : (yonedaEquiv.symm x).app _ s₁ = (yonedaEquiv.symm x).app _ s₂) : s₁ = s₂ :=
+    (h : (_root_.SSet.yonedaEquiv.symm x).app _ s₁ = (_root_.SSet.yonedaEquiv.symm x).app _ s₂) : s₁ = s₂ :=
   have := (epi_objEquiv_iff_notMem_boundary s₁).mpr h₁
   have := (epi_objEquiv_iff_notMem_boundary s₂).mpr h₂
-  stdSimplex.objEquiv.injective
-    (V.unique_nonDegenerate_map (V.map (stdSimplex.objEquiv s₁).op x) _ ⟨x, hx⟩ rfl _ ⟨x, hx⟩ h)
+  _root_.SSet.stdSimplex.objEquiv.injective
+    (V.unique_nonDegenerate_map (V.map (_root_.SSet.stdSimplex.objEquiv s₁).op x) _ ⟨x, hx⟩ rfl _ ⟨x, hx⟩ h)
 
 end OneCell
 
@@ -420,10 +424,10 @@ public theorem isPushout_boundary_ι {V : SSet.{u}} {U : V.Subcomplex} {n : ℕ}
     (hx : x ∉ U.obj (op ⦋n⦌)) (hlt : V.skeleton n ≤ U)
     (hn : ∀ y : V _⦋n⦌, y ∈ U.obj (op ⦋n⦌) ∨ y = x)
     (hgt : ∀ j : ℕ, n < j → ∀ z : V _⦋j⦌, z ∉ U.obj (op ⦋j⦌) → z ∈ V.degenerate j)
-    (hbd : range (∂Δ[n].ι ≫ yonedaEquiv.symm x) ≤ U) :
-    IsPushout (lift (∂Δ[n].ι ≫ yonedaEquiv.symm x) hbd) ∂Δ[n].ι U.ι (yonedaEquiv.symm x) :=
+    (hbd : _root_.SSet.Subcomplex.range (∂Δ[n].ι ≫ _root_.SSet.yonedaEquiv.symm x) ≤ U) :
+    IsPushout (_root_.SSet.Subcomplex.lift (∂Δ[n].ι ≫ _root_.SSet.yonedaEquiv.symm x) hbd) ∂Δ[n].ι U.ι (_root_.SSet.yonedaEquiv.symm x) :=
   isPushout_lift_ι hbd (preimage_yonedaEquiv_symm_eq_boundary hx hbd)
-    (by rw [Subcomplex.range_eq_ofSimplex, Equiv.apply_symm_apply]
+    (by rw [_root_.SSet.Subcomplex.range_eq_ofSimplex, Equiv.apply_symm_apply]
         exact sup_ofSimplex_eq_top x hlt hn hgt)
     (fun h₁ h₂ h ↦ yonedaEquiv_symm_app_injOn_compl_boundary
       (mem_nonDegenerate_of_notMem_of_skeleton_le hx hlt) h₁ h₂ h)
@@ -432,31 +436,31 @@ section Filtration
 
 /-- A subcomplex of dimension `< n` is contained in the `n`-skeleton. -/
 private lemma le_skeleton_of_hasDimensionLT {V : SSet.{u}} (A : V.Subcomplex) (n : ℕ)
-    [HasDimensionLT A n] : A ≤ V.skeleton n := by
-  rw [le_iff_contains_nonDegenerate]
+    [_root_.SSet.HasDimensionLT A n] : A ≤ V.skeleton n := by
+  rw [_root_.SSet.Subcomplex.le_iff_contains_nonDegenerate]
   intro m z hz
   obtain ⟨w, hw⟩ : ∃ w : (A : SSet) _⦋m⦌, A.ι.app _ w = z.val := ⟨⟨z.val, hz⟩, rfl⟩
   have hw' : w ∈ (A : SSet).nonDegenerate m := by
-    rw [← nonDegenerate_iff_of_mono A.ι, hw]
+    rw [← _root_.SSet.nonDegenerate_iff_of_mono A.ι, hw]
     exact z.property
-  exact V.mem_skeleton _ (dim_lt_of_nonDegenerate (X := A) ⟨w, hw'⟩ n)
+  exact V.mem_skeleton _ (_root_.SSet.dim_lt_of_nonDegenerate (X := A) ⟨w, hw'⟩ n)
 
 /-- A subcomplex containing every nondegenerate simplex is everything. -/
 private lemma eq_top_of_isEmpty_N {V : SSet.{u}} {U : V.Subcomplex} (h : IsEmpty U.N) :
     U = ⊤ := by
   refine le_antisymm le_top ?_
-  rw [le_iff_contains_nonDegenerate]
+  rw [_root_.SSet.Subcomplex.le_iff_contains_nonDegenerate]
   intro n x _
   by_contra hx
-  exact h.elim (N.mk x.val x.property hx)
+  exact h.elim (_root_.SSet.Subcomplex.N.mk x.val x.property hx)
 
 /-- A nondegenerate simplex outside a subcomplex `B` is outside any smaller subcomplex `A`:
 this gives an injection `B.N → A.N` over the identity of `V.N`. -/
 private lemma exists_injective_N_of_le {V : SSet.{u}} {A B : V.Subcomplex} (h : A ≤ B) :
     ∃ f : B.N → A.N, Function.Injective f ∧ ∀ t, (f t).toN = t.toN := by
   refine ⟨fun t ↦ .mk' t.toN (fun ht ↦ t.notMem (h _ ht)), fun t₁ t₂ e ↦ ?_, fun _ ↦ rfl⟩
-  rw [Subcomplex.N.ext_iff] at e
-  exact (Subcomplex.N.ext_iff _ _).mpr e
+  rw [_root_.SSet.Subcomplex.N.ext_iff] at e
+  exact (_root_.SSet.Subcomplex.N.ext_iff _ _).mpr e
 
 /-- An injection into a finite type that misses a point strictly decreases the cardinality: the
 `Nat.card` version of `Fintype.card_lt_of_injective_of_notMem`, which Mathlib states only for
@@ -474,8 +478,8 @@ private lemma exists_filtration (k : ℕ) : ∀ {V : SSet.{u}} (U : V.Subcomplex
     Nat.card U.N ≤ k →
     ∃ (r : ℕ) (W : ℕ → V.Subcomplex), Monotone W ∧ W 0 = U ∧ W r = ⊤ ∧
       ∀ i < r, ∃ (n : ℕ) (x : V _⦋n⦌), x ∉ (W i).obj (op ⦋n⦌) ∧
-        range (∂Δ[n].ι ≫ yonedaEquiv.symm x) ≤ W i ∧
-        W (i + 1) = W i ⊔ ofSimplex x := by
+        _root_.SSet.Subcomplex.range (∂Δ[n].ι ≫ _root_.SSet.yonedaEquiv.symm x) ≤ W i ∧
+        W (i + 1) = W i ⊔ _root_.SSet.Subcomplex.ofSimplex x := by
   induction k with
   | zero =>
     intro V U hU hk
@@ -490,30 +494,30 @@ private lemma exists_filtration (k : ℕ) : ∀ {V : SSet.{u}} (U : V.Subcomplex
     · exact ih U hU (by simp [Nat.card_of_isEmpty])
     · obtain ⟨s, hs⟩ := Finite.exists_min (fun t : U.N ↦ t.dim)
       have hsk : V.skeleton s.dim ≤ U := by
-        rw [le_iff_contains_nonDegenerate]
+        rw [_root_.SSet.Subcomplex.le_iff_contains_nonDegenerate]
         intro m z hz
         by_contra hzU
-        have h₁ : s.dim ≤ m := by simpa using hs (N.mk z.val z.property hzU)
+        have h₁ : s.dim ≤ m := by simpa using hs (_root_.SSet.Subcomplex.N.mk z.val z.property hzU)
         rw [V.mem_skeleton_obj_iff_of_nonDegenerate z s.dim] at hz
         omega
-      have hbd : range (∂Δ[s.dim].ι ≫ yonedaEquiv.symm s.simplex) ≤ U :=
+      have hbd : _root_.SSet.Subcomplex.range (∂Δ[s.dim].ι ≫ _root_.SSet.yonedaEquiv.symm s.simplex) ≤ U :=
         (le_skeleton_of_hasDimensionLT _ s.dim).trans hsk
       obtain ⟨f, hfinj, hftoN⟩ :=
-        exists_injective_N_of_le (le_sup_left : U ≤ U ⊔ ofSimplex s.simplex)
-      have hfin : Finite (U ⊔ ofSimplex s.simplex : V.Subcomplex).N := Finite.of_injective f hfinj
-      have hle : ofSimplex s.simplex ≤ (U ⊔ ofSimplex s.simplex : V.Subcomplex) := le_sup_right
-      have hmem : s.simplex ∈ (U ⊔ ofSimplex s.simplex : V.Subcomplex).obj (op ⦋s.dim⦌) :=
-        hle _ (mem_ofSimplex_obj _)
+        exists_injective_N_of_le (le_sup_left : U ≤ U ⊔ _root_.SSet.Subcomplex.ofSimplex s.simplex)
+      have hfin : Finite (U ⊔ _root_.SSet.Subcomplex.ofSimplex s.simplex : V.Subcomplex).N := Finite.of_injective f hfinj
+      have hle : _root_.SSet.Subcomplex.ofSimplex s.simplex ≤ (U ⊔ _root_.SSet.Subcomplex.ofSimplex s.simplex : V.Subcomplex) := le_sup_right
+      have hmem : s.simplex ∈ (U ⊔ _root_.SSet.Subcomplex.ofSimplex s.simplex : V.Subcomplex).obj (op ⦋s.dim⦌) :=
+        hle _ (_root_.SSet.Subcomplex.mem_ofSimplex_obj _)
       have hnotrange : s ∉ Set.range f := by
         rintro ⟨t, ht⟩
-        rw [Subcomplex.N.ext_iff, hftoN t] at ht
+        rw [_root_.SSet.Subcomplex.N.ext_iff, hftoN t] at ht
         have h₂ := t.notMem
         rw [ht] at h₂
         exact h₂ hmem
-      have hcard : Nat.card (U ⊔ ofSimplex s.simplex : V.Subcomplex).N < Nat.card U.N :=
+      have hcard : Nat.card (U ⊔ _root_.SSet.Subcomplex.ofSimplex s.simplex : V.Subcomplex).N < Nat.card U.N :=
         card_lt_of_injective_of_notMem f hfinj hnotrange
       obtain ⟨r, W, hmono, hW0, hWr, hstep⟩ :=
-        ih (U ⊔ ofSimplex s.simplex) hfin (by omega)
+        ih (U ⊔ _root_.SSet.Subcomplex.ofSimplex s.simplex) hfin (by omega)
       refine ⟨r + 1, Nat.rec (motive := fun _ ↦ V.Subcomplex) U (fun j _ ↦ W j),
         ?_, rfl, hWr, ?_⟩
       · refine monotone_nat_of_le_succ (fun i ↦ ?_)
@@ -540,15 +544,16 @@ public theorem exists_monotone_sup_ofSimplex_eq_top {V : SSet.{u}} (U : V.Subcom
     [Finite U.N] :
     ∃ (r : ℕ) (W : ℕ → V.Subcomplex), Monotone W ∧ W 0 = U ∧ W r = ⊤ ∧
       ∀ i < r, ∃ (n : ℕ) (x : V _⦋n⦌), x ∉ (W i).obj (op ⦋n⦌) ∧
-        range (∂Δ[n].ι ≫ yonedaEquiv.symm x) ≤ W i ∧
-        W (i + 1) = W i ⊔ ofSimplex x :=
+        _root_.SSet.Subcomplex.range (∂Δ[n].ι ≫ _root_.SSet.yonedaEquiv.symm x) ≤ W i ∧
+        W (i + 1) = W i ⊔ _root_.SSet.Subcomplex.ofSimplex x :=
   exists_filtration (Nat.card U.N) U inferInstance le_rfl
 
 end SSet.Subcomplex
 
 namespace AlgebraicTopology.NormalizedMooreComplex
+open scoped _root_.AlgebraicTopology _root_.AlgebraicTopology.NormalizedMooreComplex
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology.DoldKan
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology.DoldKan
 
 open scoped Simplicial
 
@@ -589,73 +594,74 @@ public theorem objX_sk_obj_eq_bot {m : ℕ}
     [∀ F : (SimplexCategory.Truncated m)ᵒᵖ ⥤ A,
       (SimplexCategory.Truncated.inclusion m).op.HasPointwiseLeftKanExtension F]
     (U : SimplicialObject.Truncated A m) {n : ℕ} (hmn : m < n) :
-    objX ((SimplicialObject.Truncated.sk m).obj U) n = ⊥ := by
+    AlgebraicTopology.NormalizedMooreComplex.objX ((SimplicialObject.Truncated.sk m).obj U) n = ⊥ := by
   have h := HomologicalComplex.congr_hom (inclusionOfMooreComplexMap_comp_PInfty
     ((SimplicialObject.Truncated.sk m).obj U)) n
   rw [HomologicalComplex.comp_f, PInfty_f_sk_obj_eq_zero U hmn, comp_zero,
-    inclusionOfMooreComplexMap_f] at h
-  conv_lhs => rw [← Subobject.mk_arrow (objX _ n)]
+    AlgebraicTopology.inclusionOfMooreComplexMap_f] at h
+  conv_lhs => rw [← Subobject.mk_arrow (AlgebraicTopology.NormalizedMooreComplex.objX _ n)]
   exact Subobject.mk_eq_bot_iff_zero.mpr h.symm
 
 end AlgebraicTopology.NormalizedMooreComplex
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory _root_.CategoryTheory.SimplicialObject
 
-open Limits Opposite AlgebraicTopology AlgebraicTopology.NormalizedMooreComplex
+open _root_.CategoryTheory.Limits Opposite AlgebraicTopology _root_.AlgebraicTopology AlgebraicTopology.NormalizedMooreComplex _root_.AlgebraicTopology.NormalizedMooreComplex
 
 open scoped Simplicial
 
 section AbelianSkeleton
 
-variable {A : Type u} [Category.{v} A] [Abelian A]
+variable {A : Type u} [CategoryTheory.Category.{v} A] [CategoryTheory.Abelian A]
 
 /-- In an abelian category a morphism `f : X ⟶ Y` factors through a subobject `P` of `Y` if and
 only if it is annihilated by the cokernel of `P`. -/
-private lemma factors_iff_comp_cokernel_π_eq_zero {X Y : A} (P : Subobject Y) (f : X ⟶ Y) :
+private lemma factors_iff_comp_cokernel_π_eq_zero {X Y : A} (P : CategoryTheory.Subobject Y) (f : X ⟶ Y) :
     P.Factors f ↔ f ≫ cokernel.π P.arrow = 0 := by
   constructor
   · intro h
-    rw [← Subobject.factorThru_arrow P f h, Category.assoc, cokernel.condition, comp_zero]
+    rw [← CategoryTheory.Subobject.factorThru_arrow P f h, CategoryTheory.Category.assoc, cokernel.condition, comp_zero]
   · intro h
-    have := Subobject.factors_comp_arrow (P := P) (Abelian.monoLift P.arrow f h)
-    rwa [Abelian.monoLift_comp] at this
+    have := CategoryTheory.Subobject.factors_comp_arrow (P := P) (CategoryTheory.Abelian.monoLift P.arrow f h)
+    rwa [CategoryTheory.Abelian.monoLift_comp] at this
 
 /-- **A morphism of simplicial objects of an abelian category which is invertible in degrees
 `≤ n` and whose source has no normalized Moore subobjects above degree `n` is a degreewise
 monomorphism.** -/
-private lemma mono_app_of_isIso_le_of_objX_eq_bot {V W : SimplicialObject A} (f : V ⟶ W) {n : ℕ}
-    (h₁ : ∀ k ≤ n, IsIso (f.app (op ⦋k⦌))) (h₂ : ∀ k, n < k → objX V k = ⊥)
-    (Δ : SimplexCategoryᵒᵖ) : Mono (f.app Δ) := by
+private lemma mono_app_of_isIso_le_of_objX_eq_bot {V W : CategoryTheory.SimplicialObject A} (f : V ⟶ W) {n : ℕ}
+    (h₁ : ∀ k ≤ n, CategoryTheory.IsIso (f.app (op ⦋k⦌))) (h₂ : ∀ k, n < k → objX V k = ⊥)
+    (Δ : SimplexCategoryᵒᵖ) : CategoryTheory.Mono (f.app Δ) := by
   refine (NormalizedMooreComplex.mono_epi_isIso_app_iff_map_f f).1.mpr (fun k => ?_) Δ
   rcases le_or_gt k n with hk | hk
   · have := h₁ k hk
     have h :
-        Mono (((normalizedMooreComplex A).map f).f k ≫ (inclusionOfMooreComplexMap W).f k) := by
+        CategoryTheory.Mono (((normalizedMooreComplex A).map f).f k ≫ (inclusionOfMooreComplexMap W).f k) := by
       rw [← inclusionOfMooreComplex_app, ← HomologicalComplex.comp_f,
         (inclusionOfMooreComplex A).naturality f, HomologicalComplex.comp_f,
         alternatingFaceMapComplex_map_f, inclusionOfMooreComplex_app]
-      exact mono_comp _ _
-    exact mono_of_mono _ ((inclusionOfMooreComplexMap W).f k)
+      exact CategoryTheory.mono_comp _ _
+    exact CategoryTheory.mono_of_mono _ ((inclusionOfMooreComplexMap W).f k)
   · have hz : IsZero (((normalizedMooreComplex A).obj V).X k) := by
       rw [normalizedMooreComplex_obj, obj_X, h₂ k hk]
-      exact IsZero.of_iso (isZero_zero A) Subobject.botCoeIsoZero
+      exact IsZero.of_iso (isZero_zero A) CategoryTheory.Subobject.botCoeIsoZero
     exact hz.mono _
 
 /-- The counit `i_{n!} sk_n V ⟶ V` is an isomorphism in every degree `≤ n`. -/
 public theorem isIso_skAdj_counit_app_app {C : Type*} [Category* C] [HasFiniteColimits C]
-    (V : SimplicialObject C) {n : ℕ} (k : SimplexCategoryᵒᵖ) (hk : k.unop.len ≤ n) :
-    IsIso (((skAdj n).counit.app V).app k) := by
-  have h₁ : IsIso ((skAdj (C := C) n).unit.app ((truncation n).obj V) ≫
-      (truncation n).map ((skAdj n).counit.app V)) := by
-    rw [(skAdj (C := C) n).right_triangle_components]; exact IsIso.id _
-  have h₂ : IsIso ((truncation (C := C) n).map ((skAdj n).counit.app V)) :=
-    IsIso.of_isIso_comp_left ((skAdj (C := C) n).unit.app ((truncation n).obj V)) _
-  exact NatIso.isIso_app_of_isIso ((truncation (C := C) n).map ((skAdj n).counit.app V))
+    (V : CategoryTheory.SimplicialObject C) {n : ℕ} (k : SimplexCategoryᵒᵖ) (hk : k.unop.len ≤ n) :
+    CategoryTheory.IsIso (((CategoryTheory.SimplicialObject.skAdj n).counit.app V).app k) := by
+  have h₁ : CategoryTheory.IsIso ((CategoryTheory.SimplicialObject.skAdj (C := C) n).unit.app ((CategoryTheory.SimplicialObject.truncation n).obj V) ≫
+      (CategoryTheory.SimplicialObject.truncation n).map ((CategoryTheory.SimplicialObject.skAdj n).counit.app V)) := by
+    rw [(CategoryTheory.SimplicialObject.skAdj (C := C) n).right_triangle_components]; exact CategoryTheory.IsIso.id _
+  have h₂ : CategoryTheory.IsIso ((CategoryTheory.SimplicialObject.truncation (C := C) n).map ((CategoryTheory.SimplicialObject.skAdj n).counit.app V)) :=
+    CategoryTheory.IsIso.of_isIso_comp_left ((CategoryTheory.SimplicialObject.skAdj (C := C) n).unit.app ((CategoryTheory.SimplicialObject.truncation n).obj V)) _
+  exact CategoryTheory.NatIso.isIso_app_of_isIso ((CategoryTheory.SimplicialObject.truncation (C := C) n).map ((CategoryTheory.SimplicialObject.skAdj n).counit.app V))
     (op (⟨k.unop, hk⟩ : SimplexCategory.Truncated n))
 
 end AbelianSkeleton
 
-variable {A : Type u} [Category.{v} A] [Abelian A]
+variable {A : Type u} [CategoryTheory.Category.{v} A] [CategoryTheory.Abelian A]
 
 /-- **Stacks 018U**.
 Let `U` be a simplicial object of an abelian category `A` and let `n : ℕ`.
@@ -664,43 +670,44 @@ The canonical morphism `i_{n!} sk_n U ⟶ U` — the counit of `i_{n!} ⊣ sk_n`
 every operator `U(φ) : U_i ⟶ U_m` with `φ : ⦋m⦌ → ⦋i⦌` and `i ≤ n` factors, that is, the sum
 `U'_m = Σ_{φ : ⦋m⦌ → ⦋i⦌, i ≤ n} Im(U(φ))`. -/
 @[stacks 018U]
-public theorem isLeast_subobject_mk_skAdj_counit_app (U : SimplicialObject A) (n m : ℕ) :
-    ∃ _ : Mono (((skAdj n).counit.app U).app (op ⦋m⦌)),
+public theorem isLeast_subobject_mk_skAdj_counit_app (U : CategoryTheory.SimplicialObject A) (n m : ℕ) :
+    ∃ _ : CategoryTheory.Mono (((CategoryTheory.SimplicialObject.skAdj n).counit.app U).app (op ⦋m⦌)),
       IsLeast {P | ∀ i ≤ n, ∀ φ : (⦋m⦌ : SimplexCategory) ⟶ ⦋i⦌, P.Factors (U.map φ.op)}
-        (Subobject.mk (((skAdj n).counit.app U).app (op ⦋m⦌))) := by
-  have hmono : Mono (((skAdj n).counit.app U).app (op ⦋m⦌)) :=
-    mono_app_of_isIso_le_of_objX_eq_bot ((skAdj n).counit.app U)
+        (CategoryTheory.Subobject.mk (((CategoryTheory.SimplicialObject.skAdj n).counit.app U).app (op ⦋m⦌))) := by
+  have hmono : CategoryTheory.Mono (((CategoryTheory.SimplicialObject.skAdj n).counit.app U).app (op ⦋m⦌)) :=
+    mono_app_of_isIso_le_of_objX_eq_bot ((CategoryTheory.SimplicialObject.skAdj n).counit.app U)
       (fun k hk => isIso_skAdj_counit_app_app U (op ⦋k⦌) hk)
-      (fun k hk => objX_sk_obj_eq_bot ((truncation n).obj U) hk) (op ⦋m⦌)
+      (fun k hk => objX_sk_obj_eq_bot ((CategoryTheory.SimplicialObject.truncation n).obj U) hk) (op ⦋m⦌)
   refine ⟨hmono, fun i hi φ => ?_, fun P hP => ?_⟩
   · have := isIso_skAdj_counit_app_app U (op ⦋i⦌) hi
-    have h := Subobject.factors_of_factors_right
-      (inv (((skAdj n).counit.app U).app (op ⦋i⦌)) ≫ ((sk n).obj U).map φ.op)
-      (Subobject.mk_factors_self (((skAdj n).counit.app U).app (op ⦋m⦌)))
-    rwa [Category.assoc, NatTrans.naturality, IsIso.inv_hom_id_assoc] at h
-  · have hfac : P.Factors (((skAdj n).counit.app U).app (op ⦋m⦌)) := by
+    have h := CategoryTheory.Subobject.factors_of_factors_right
+      (CategoryTheory.inv (((CategoryTheory.SimplicialObject.skAdj n).counit.app U).app (op ⦋i⦌)) ≫ ((CategoryTheory.SimplicialObject.sk n).obj U).map φ.op)
+      (CategoryTheory.Subobject.mk_factors_self (((CategoryTheory.SimplicialObject.skAdj n).counit.app U).app (op ⦋m⦌)))
+    rwa [CategoryTheory.Category.assoc, CategoryTheory.NatTrans.naturality, CategoryTheory.IsIso.inv_hom_id_assoc] at h
+  · have hfac : P.Factors (((CategoryTheory.SimplicialObject.skAdj n).counit.app U).app (op ⦋m⦌)) := by
       rw [factors_iff_comp_cokernel_π_eq_zero]
-      have hpw := Functor.isPointwiseLeftKanExtensionOfIsLeftKanExtension
-        ((SimplicialObject.Truncated.sk n).obj ((truncation n).obj U))
-        ((SimplexCategory.Truncated.inclusion n).op.lanUnit.app ((truncation n).obj U))
+      have hpw := CategoryTheory.Functor.isPointwiseLeftKanExtensionOfIsLeftKanExtension
+        ((CategoryTheory.SimplicialObject.Truncated.sk n).obj ((CategoryTheory.SimplicialObject.truncation n).obj U))
+        ((SimplexCategory.Truncated.inclusion n).op.lanUnit.app ((CategoryTheory.SimplicialObject.truncation n).obj U))
       refine (hpw (op ⦋m⦌)).hom_ext'
-        (f := ((skAdj n).counit.app U).app (op ⦋m⦌) ≫ cokernel.π P.arrow) (g := 0)
+        (f := ((CategoryTheory.SimplicialObject.skAdj n).counit.app U).app (op ⦋m⦌) ≫ cokernel.π P.arrow) (g := 0)
         fun X φ => ?_
       have hid : ((SimplexCategory.Truncated.inclusion n).op.lanUnit.app
-            ((truncation n).obj U)).app X ≫
-          ((skAdj n).counit.app U).app
+            ((CategoryTheory.SimplicialObject.truncation n).obj U)).app X ≫
+          ((CategoryTheory.SimplicialObject.skAdj n).counit.app U).app
             ((SimplexCategory.Truncated.inclusion n).op.obj X)
-          = 𝟙 (((truncation n).obj U).obj X) :=
-        Functor.lanUnit_app_app_lanAdjunction_counit_app_app _ _ _
-      have hg : ((𝟭 (SimplicialObject A)).obj U).map φ ≫ cokernel.π P.arrow = 0 :=
+          = 𝟙 (((CategoryTheory.SimplicialObject.truncation n).obj U).obj X) :=
+        CategoryTheory.Functor.lanUnit_app_app_lanAdjunction_counit_app_app _ _ _
+      have hg : ((𝟭 (CategoryTheory.SimplicialObject A)).obj U).map φ ≫ cokernel.π P.arrow = 0 :=
         (factors_iff_comp_cokernel_π_eq_zero P _).mp (hP X.unop.obj.len X.unop.property φ.unop)
-      dsimp only [Functor.LeftExtension.mk, StructuredArrow.mk_hom_eq_self]
-      rw [comp_zero, comp_zero, NatTrans.naturality_assoc, reassoc_of% hid, hg]
-    exact Subobject.mk_le_of_comm (P.factorThru _ hfac) (P.factorThru_arrow _ hfac)
+      dsimp only [CategoryTheory.Functor.LeftExtension.mk, CategoryTheory.StructuredArrow.mk_hom_eq_self]
+      rw [comp_zero, comp_zero, CategoryTheory.NatTrans.naturality_assoc, reassoc_of% hid, hg]
+    exact CategoryTheory.Subobject.mk_le_of_comm (P.factorThru _ hfac) (P.factorThru_arrow _ hfac)
 
 end CategoryTheory.SimplicialObject
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory _root_.CategoryTheory.SimplicialObject
 
 open Opposite Simplicial
 
@@ -710,50 +717,50 @@ section HomOutOfSkeleton
 Kan extension `(F', α)` of `F` along `L`: if `β : F₁' ⟶ F₂'` lies over `γ : F₁ ⟶ F₂`, meaning that
 `(L ⋙ β) ≫ α₂ = α₁ ≫ γ`, then postcomposing with `β` on the left corresponds to postcomposing
 with `γ` on the right. -/
-public lemma homEquivOfIsRightKanExtension_naturality_right {D₁ D₂ H : Type*} [Category D₁]
-    [Category D₂] [Category H] {L : D₁ ⥤ D₂} {F₁ F₂ : D₁ ⥤ H} {F₁' F₂' : D₂ ⥤ H}
+public lemma homEquivOfIsRightKanExtension_naturality_right {D₁ D₂ H : Type*} [CategoryTheory.Category D₁]
+    [CategoryTheory.Category D₂] [CategoryTheory.Category H] {L : D₁ ⥤ D₂} {F₁ F₂ : D₁ ⥤ H} {F₁' F₂' : D₂ ⥤ H}
     {α₁ : L ⋙ F₁' ⟶ F₁} {α₂ : L ⋙ F₂' ⟶ F₂} [F₁'.IsRightKanExtension α₁]
     [F₂'.IsRightKanExtension α₂] {β : F₁' ⟶ F₂'} {γ : F₁ ⟶ F₂}
-    (h : Functor.whiskerLeft L β ≫ α₂ = α₁ ≫ γ) (G : D₂ ⥤ H) (g : G ⟶ F₁') :
-    Functor.homEquivOfIsRightKanExtension F₂' α₂ G (g ≫ β) =
-      Functor.homEquivOfIsRightKanExtension F₁' α₁ G g ≫ γ := by
+    (h : CategoryTheory.Functor.whiskerLeft L β ≫ α₂ = α₁ ≫ γ) (G : D₂ ⥤ H) (g : G ⟶ F₁') :
+    CategoryTheory.Functor.homEquivOfIsRightKanExtension F₂' α₂ G (g ≫ β) =
+      CategoryTheory.Functor.homEquivOfIsRightKanExtension F₁' α₁ G g ≫ γ := by
   ext X
-  simpa using congrArg (g.app (L.obj X) ≫ ·) (NatTrans.congr_app h X)
+  simpa using congrArg (g.app (L.obj X) ≫ ·) (CategoryTheory.NatTrans.congr_app h X)
 
-variable {C : Type u} [Category.{v} C] (n : ℕ)
+variable {C : Type u} [CategoryTheory.Category.{v} C] (n : ℕ)
   [∀ F : (SimplexCategory.Truncated n)ᵒᵖ ⥤ C,
     (SimplexCategory.Truncated.inclusion n).op.HasPointwiseRightKanExtension F]
-  (V : SimplicialObject C)
+  (V : CategoryTheory.SimplicialObject C)
 
 /-- The counit `sk_n cosk_n sk_n V ⟶ sk_n V` of the coskeleton, after applying
 `G_X = Mor_C(X, -)`. -/
 private noncomputable abbrev coyonedaCounit (X : C) :
-    (SimplexCategory.Truncated.inclusion n).op ⋙ (((cosk n).obj V) ⋙ coyoneda.obj (op X)) ⟶
-      ((truncation n).obj V) ⋙ coyoneda.obj (op X) :=
-  (Functor.associator (SimplexCategory.Truncated.inclusion n).op ((cosk n).obj V)
-      (coyoneda.obj (op X))).inv ≫
-    Functor.whiskerRight ((coskAdj n).counit.app ((truncation n).obj V)) (coyoneda.obj (op X))
+    (SimplexCategory.Truncated.inclusion n).op ⋙ (((CategoryTheory.SimplicialObject.cosk n).obj V) ⋙ CategoryTheory.coyoneda.obj (op X)) ⟶
+      ((CategoryTheory.SimplicialObject.truncation n).obj V) ⋙ CategoryTheory.coyoneda.obj (op X) :=
+  (CategoryTheory.Functor.associator (SimplexCategory.Truncated.inclusion n).op ((CategoryTheory.SimplicialObject.cosk n).obj V)
+      (CategoryTheory.coyoneda.obj (op X))).inv ≫
+    CategoryTheory.Functor.whiskerRight ((CategoryTheory.SimplicialObject.coskAdj n).counit.app ((CategoryTheory.SimplicialObject.truncation n).obj V)) (CategoryTheory.coyoneda.obj (op X))
 
 /-- Since `G_X = Mor_C(X, -)` preserves limits and `cosk_n sk_n V` is a *pointwise* right Kan
 extension of `sk_n V`, the simplicial set `(cosk_n sk_n V) ⋙ G_X` is a right Kan extension of
 `(sk_n V) ⋙ G_X`. This is the whole content of the result below. -/
 private lemma isRightKanExtension_comp_coyoneda (X : C) :
-    (((cosk n).obj V) ⋙ coyoneda.obj (op X)).IsRightKanExtension (coyonedaCounit n V X) :=
-  Functor.PreservesRightKanExtension.preserves
-    (G := coyoneda.obj (op X)) (F := (truncation n).obj V)
+    (((CategoryTheory.SimplicialObject.cosk n).obj V) ⋙ CategoryTheory.coyoneda.obj (op X)).IsRightKanExtension (coyonedaCounit n V X) :=
+  CategoryTheory.Functor.PreservesRightKanExtension.preserves
+    (G := CategoryTheory.coyoneda.obj (op X)) (F := (CategoryTheory.SimplicialObject.truncation n).obj V)
     (L := (SimplexCategory.Truncated.inclusion n).op)
-    ((cosk n).obj V) ((coskAdj n).counit.app ((truncation n).obj V))
+    ((CategoryTheory.SimplicialObject.cosk n).obj V) ((CategoryTheory.SimplicialObject.coskAdj n).counit.app ((CategoryTheory.SimplicialObject.truncation n).obj V))
 
 attribute [local instance] isRightKanExtension_comp_coyoneda
 
 /-- The interchange law between the counit of the coskeleton and the transformation
 `G_{X'} ⟶ G_X` induced by a morphism `f : X ⟶ X'`. -/
 private lemma whiskerLeft_comp_coyonedaCounit {X X' : C} (f : X ⟶ X') :
-    Functor.whiskerLeft (SimplexCategory.Truncated.inclusion n).op
-        (Functor.whiskerLeft ((cosk n).obj V) (coyoneda.map f.op)) ≫ coyonedaCounit n V X =
-      coyonedaCounit n V X' ≫ Functor.whiskerLeft (SimplexCategory.Truncated.inclusion n).op
-        (Functor.whiskerLeft V (coyoneda.map f.op)) :=
-  NatTrans.ext (funext fun _ => ((coyoneda.map f.op).naturality _).symm)
+    CategoryTheory.Functor.whiskerLeft (SimplexCategory.Truncated.inclusion n).op
+        (CategoryTheory.Functor.whiskerLeft ((CategoryTheory.SimplicialObject.cosk n).obj V) (CategoryTheory.coyoneda.map f.op)) ≫ coyonedaCounit n V X =
+      coyonedaCounit n V X' ≫ CategoryTheory.Functor.whiskerLeft (SimplexCategory.Truncated.inclusion n).op
+        (CategoryTheory.Functor.whiskerLeft V (CategoryTheory.coyoneda.map f.op)) :=
+  CategoryTheory.NatTrans.ext (funext fun _ => ((CategoryTheory.coyoneda.map f.op).naturality _).symm)
 
 variable (m : ℕ)
 
@@ -761,22 +768,22 @@ variable (m : ℕ)
 Yoneda lemma, followed by the universal property of the right Kan extension
 `(cosk_n sk_n V) ⋙ G_X`, followed by the adjunction `i_{n!} ⊣ sk_n`. -/
 private noncomputable def coyonedaHomEquiv (X : C) :
-    (X ⟶ ((cosk n).obj V) _⦋m⦌) ≃ ((sk n).obj Δ[m] ⟶ V ⋙ coyoneda.obj (op X)) :=
-  (SSet.yonedaEquiv (X := ((cosk n).obj V) ⋙ coyoneda.obj (op X)) (n := ⦋m⦌)).symm.trans
-    ((Functor.homEquivOfIsRightKanExtension (((cosk n).obj V) ⋙ coyoneda.obj (op X))
+    (X ⟶ ((CategoryTheory.SimplicialObject.cosk n).obj V) _⦋m⦌) ≃ ((CategoryTheory.SimplicialObject.sk n).obj Δ[m] ⟶ V ⋙ CategoryTheory.coyoneda.obj (op X)) :=
+  (SSet.yonedaEquiv (X := ((CategoryTheory.SimplicialObject.cosk n).obj V) ⋙ CategoryTheory.coyoneda.obj (op X)) (n := ⦋m⦌)).symm.trans
+    ((CategoryTheory.Functor.homEquivOfIsRightKanExtension (((CategoryTheory.SimplicialObject.cosk n).obj V) ⋙ CategoryTheory.coyoneda.obj (op X))
         (coyonedaCounit n V X) Δ[m]).trans
-      ((skAdj n).homEquiv ((truncation n).obj Δ[m]) (V ⋙ coyoneda.obj (op X))).symm)
+      ((CategoryTheory.SimplicialObject.skAdj n).homEquiv ((CategoryTheory.SimplicialObject.truncation n).obj Δ[m]) (V ⋙ CategoryTheory.coyoneda.obj (op X))).symm)
 
 /-- Naturality in `X` of the bijection `coyonedaHomEquiv`: the three steps are compatible with
 the transformation `G_{X'} ⟶ G_X` induced by `f : X ⟶ X'`. -/
-private lemma coyonedaHomEquiv_comp {X X' : C} (f : X ⟶ X') (g : X' ⟶ ((cosk n).obj V) _⦋m⦌) :
+private lemma coyonedaHomEquiv_comp {X X' : C} (f : X ⟶ X') (g : X' ⟶ ((CategoryTheory.SimplicialObject.cosk n).obj V) _⦋m⦌) :
     coyonedaHomEquiv n V m X (f ≫ g) =
-      coyonedaHomEquiv n V m X' g ≫ Functor.whiskerLeft V (coyoneda.map f.op) := by
+      coyonedaHomEquiv n V m X' g ≫ CategoryTheory.Functor.whiskerLeft V (CategoryTheory.coyoneda.map f.op) := by
   have hy : SSet.yonedaEquiv.symm (f ≫ g) = SSet.yonedaEquiv.symm g ≫
-      Functor.whiskerLeft ((cosk n).obj V) (coyoneda.map f.op) := by
+      CategoryTheory.Functor.whiskerLeft ((CategoryTheory.SimplicialObject.cosk n).obj V) (CategoryTheory.coyoneda.map f.op) := by
     rw [SSet.yonedaEquiv_symm_comp]; rfl
-  refine Eq.trans (congrArg ((skAdj n).homEquiv ((truncation n).obj Δ[m])
-    (V ⋙ coyoneda.obj (op X))).symm ?_) ((skAdj n).homEquiv_naturality_right_symm _ _)
+  refine Eq.trans (congrArg ((CategoryTheory.SimplicialObject.skAdj n).homEquiv ((CategoryTheory.SimplicialObject.truncation n).obj Δ[m])
+    (V ⋙ CategoryTheory.coyoneda.obj (op X))).symm ?_) ((CategoryTheory.SimplicialObject.skAdj n).homEquiv_naturality_right_symm _ _)
   rw [hy]
   exact homEquivOfIsRightKanExtension_naturality_right (whiskerLeft_comp_coyonedaCounit n V f) _ _
 
@@ -795,12 +802,12 @@ set `i_{n!} sk_n Δ[n + 1]` is the boundary `∂Δ[n + 1]`, and a morphism
 @[stacks 018V "stated in an arbitrary degree `m`, the source's display being the case \
   `m = n + 1`, and as representability of the presheaf that the source's `Hom(-, V)₀` \
   represents, so that neither finite coproducts nor Tag 017L is needed"]
-public theorem nonempty_representableBy_hom_sk_stdSimplex {C : Type u} [Category.{v} C] (n : ℕ)
+public theorem nonempty_representableBy_hom_sk_stdSimplex {C : Type u} [CategoryTheory.Category.{v} C] (n : ℕ)
     [∀ F : (SimplexCategory.Truncated n)ᵒᵖ ⥤ C,
       (SimplexCategory.Truncated.inclusion n).op.HasPointwiseRightKanExtension F]
-    (V : SimplicialObject C) (m : ℕ) :
-    Nonempty ((coyoneda ⋙ (Functor.whiskeringLeft SimplexCategoryᵒᵖ C (Type v)).obj V ⋙
-      coyoneda.obj (op ((sk n).obj Δ[m]))).RepresentableBy (((cosk n).obj V) _⦋m⦌)) :=
+    (V : CategoryTheory.SimplicialObject C) (m : ℕ) :
+    Nonempty ((CategoryTheory.coyoneda ⋙ (CategoryTheory.Functor.whiskeringLeft SimplexCategoryᵒᵖ C (Type v)).obj V ⋙
+      CategoryTheory.coyoneda.obj (op ((CategoryTheory.SimplicialObject.sk n).obj Δ[m]))).RepresentableBy (((CategoryTheory.SimplicialObject.cosk n).obj V) _⦋m⦌)) :=
   ⟨{ homEquiv := coyonedaHomEquiv n V m _
      homEquiv_comp := coyonedaHomEquiv_comp n V m }⟩
 
@@ -843,9 +850,10 @@ section
 
 @[expose] public section
 
-open CategoryTheory Limits Opposite
+open CategoryTheory _root_.CategoryTheory Limits Opposite
 
 namespace CategoryTheory.SimplicialObject.Truncated
+open scoped _root_.CategoryTheory.SimplicialObject _root_.CategoryTheory.SimplicialObject.Truncated
 
 variable {C : Type*} [Category C] {m : ℕ}
 variable (U : SimplicialObject.Truncated C m) (n : SimplexCategory.Truncated m)
@@ -925,9 +933,10 @@ section
 
 @[expose] public section
 
-open CategoryTheory SimplexCategory SSet Opposite
+open CategoryTheory _root_.CategoryTheory SimplexCategory SSet _root_.SSet Opposite
 
 namespace SSet.Truncated
+open scoped _root_.SSet.Truncated
 
 /-- **Stacks 018O**.
 For an `m`-truncated simplicial set `U` and `n > m`, every `n`-simplex of
@@ -985,3 +994,4 @@ end SSet
 end
 
 end
+end Stacks

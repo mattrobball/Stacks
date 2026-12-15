@@ -79,12 +79,13 @@ agree over `P`, which is the hypothesis `hagree` of
 * [Stacks Project, Tag 03LW](https://stacks.math.columbia.edu/tag/03LW)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄ u
 
@@ -198,8 +199,9 @@ end Glue
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Étale restriction of modules along two equal morphisms agrees. -/
 def etaleModulePullbackCongr {X Y : AlgebraicSpaces B S hS} {f g : X ⟶ Y}
@@ -269,7 +271,7 @@ def edsDerivedRestrictCompOpen :
     (edsRestrictOpen B S hS hsq).mapDerivedCategory ⋙
         (edsRestrictFst B S hS hsq).mapDerivedCategory ≅
       (edsRestrictInter B S hS hsq).mapDerivedCategory :=
-  (Functor.mapDerivedCategoryComp (edsRestrictOpen B S hS hsq)
+  (CategoryTheory.Functor.mapDerivedCategoryComp (edsRestrictOpen B S hS hsq)
       (edsRestrictFst B S hS hsq)).symm ≪≫
     asIso (NatTrans.mapDerivedCategory (edsRestrictCompOpen B S hS hsq).hom)
 
@@ -280,7 +282,7 @@ def edsDerivedRestrictCompEtale :
     (edsRestrictEtale B S hS hsq).mapDerivedCategory ⋙
         (edsRestrictSnd B S hS hsq).mapDerivedCategory ≅
       (edsRestrictInter B S hS hsq).mapDerivedCategory :=
-  (Functor.mapDerivedCategoryComp (edsRestrictEtale B S hS hsq)
+  (CategoryTheory.Functor.mapDerivedCategoryComp (edsRestrictEtale B S hS hsq)
       (edsRestrictSnd B S hS hsq)).symm ≪≫
     asIso (NatTrans.mapDerivedCategory (edsRestrictCompEtale B S hS hsq).hom)
 
@@ -324,12 +326,12 @@ theorem exists_hom_of_glueData
       ((edsRestrictInter B S hS hsq).mapDerivedCategory.obj F))⟦(1 : ℤ)⟧)
     (hT : Triangle.mk
         (biprod.lift
-          (mayerVietorisGlueMap adjP.mapDerivedCategory adjU.mapDerivedCategory
+          (CategoryTheory.mayerVietorisGlueMap (CategoryTheory.Adjunction.mapDerivedCategory adjP) (CategoryTheory.Adjunction.mapDerivedCategory adjU)
             (edsDerivedRestrictCompOpen B S hS hsq) F)
-          (-(mayerVietorisGlueMap adjP.mapDerivedCategory adjV.mapDerivedCategory
+          (-(CategoryTheory.mayerVietorisGlueMap (CategoryTheory.Adjunction.mapDerivedCategory adjP) (CategoryTheory.Adjunction.mapDerivedCategory adjV)
             (edsDerivedRestrictCompEtale B S hS hsq) F)))
-        (biprod.desc (adjU.mapDerivedCategory.counit.app F)
-          (adjV.mapDerivedCategory.counit.app F)) δ ∈
+        (biprod.desc ((CategoryTheory.Adjunction.mapDerivedCategory adjU).counit.app F)
+          ((CategoryTheory.Adjunction.mapDerivedCategory adjV).counit.app F)) δ ∈
       distTriang (DerivedCategory (Modules.{u, u} B S hS W.obj W.property)))
     {A : DerivedCategory
       (Modules.{u, u} B S hS (edsOpen B S hS hsq).obj (edsOpen B S hS hsq).property)}
@@ -355,8 +357,8 @@ theorem exists_hom_of_glueData
   have hff : (edsRestrictFst B S hS hsq).mapDerivedCategory.map f.hom ≫
       (edsRestrictFst B S hS hsq).mapDerivedCategory.map f.inv = 𝟙 _ := by
     rw [← Functor.map_comp, f.hom_inv_id, CategoryTheory.Functor.map_id]
-  refine exists_hom_of_restrictionPair adjP.mapDerivedCategory adjU.mapDerivedCategory
-    adjV.mapDerivedCategory (edsDerivedRestrictCompOpen B S hS hsq)
+  refine CategoryTheory.exists_hom_of_restrictionPair (CategoryTheory.Adjunction.mapDerivedCategory adjP) (CategoryTheory.Adjunction.mapDerivedCategory adjU)
+    (CategoryTheory.Adjunction.mapDerivedCategory adjV) (edsDerivedRestrictCompOpen B S hS hsq)
     (edsDerivedRestrictCompEtale B S hS hsq) δ hT _ _ ?_
   rw [Functor.map_comp, Functor.map_comp]
   simp only [Category.assoc]
@@ -370,3 +372,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

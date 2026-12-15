@@ -35,17 +35,19 @@ compatible with the morphisms of the 2-fibre product.
 * [Stacks Project, Tag 09TU](https://stacks.math.columbia.edu/tag/09TU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 attribute [local implicit_reducible] AlgebraicGeometry.Space.QuotSituation.toCoherentSituation
 
 namespace AlgebraicGeometry.Space.QuotSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : QuotSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : QuotSituation B S hS)
 
 /-- The map out of `F_{E'.T}` attached through `a ≫ e` to the conjugate of a homomorphism `u`,
 by the comparison of Stacks 03LU for any proof of `X_a ≫ X_e = X_{a ≫ e}`, is the pullback along
@@ -66,10 +68,10 @@ theorem pullMapOf_conjHom_comp {E' E A : CoherentObject D.toCoherentSituation}
         (CoherentHom.comp a e).fibre =
       (D.baseChangeComparison a.base).hom.app D.F ≫
         (modulePullback B S hS (D.relativeMap a.base)).map v ≫ a.fibre :=
-  Functor.conj_char_of_formulas (D.baseChangeComparison e.base)
+  CategoryTheory.Functor.conj_char_of_formulas (D.baseChangeComparison e.base)
     (D.baseChangeComparison a.base) (D.baseChangeComparison (a.base ≫ e.base))
     (modulePullbackTriangle B S hS hk) D.F e.fibre a.fibre (CoherentHom.comp a e).fibre
-    (Functor.hom_app_of_eq_compWhisker (D.baseChangeComparison e.base)
+    (CategoryTheory.Functor.hom_app_of_eq_compWhisker (D.baseChangeComparison e.base)
       (D.baseChangeComparison a.base) (D.baseChangeComparison (a.base ≫ e.base))
       (modulePullbackTriangle B S hS hk)
       (D.baseChangeComparison_comp (modulePushforwardCoherence B S hS) a.base e.base) D.F)
@@ -84,7 +86,7 @@ theorem homOfPullMap_conjHom_comp {E' E A : CoherentObject D.toCoherentSituation
     (v : D.baseChangeModule E.T ⟶ E.F) :
     D.homOfPullMap (a.base ≫ e.base) (D.cohFibreIso (CoherentHom.comp a e))
         (D.pullMapOf a.base a.fibre v) =
-      Functor.conjHom (P₁ := modulePullback B S hS (D.relativeMap e.base))
+      CategoryTheory.Functor.conjHom (P₁ := modulePullback B S hS (D.relativeMap e.base))
         (P₂ := modulePullback B S hS (D.relativeMap (a.base ≫ e.base)))
         (L := modulePullback B S hS (D.relativeMap a.base))
         (M := (modulePullback B S hS (D.sourceProjection A.T)).obj D.F) (N := A.F)
@@ -105,7 +107,7 @@ theorem homOfPullMap_conjHom {E' E A : CoherentObject D.toCoherentSituation}
     (hk : D.relativeMap a.base ≫ D.relativeMap e.base = D.relativeMap e'.base)
     (v : D.baseChangeModule E.T ⟶ E.F) :
     D.homOfPullMap e'.base (D.cohFibreIso e') (D.pullMapOf a.base a.fibre v) =
-      Functor.conjHom (P₁ := modulePullback B S hS (D.relativeMap e.base))
+      CategoryTheory.Functor.conjHom (P₁ := modulePullback B S hS (D.relativeMap e.base))
         (P₂ := modulePullback B S hS (D.relativeMap e'.base))
         (L := modulePullback B S hS (D.relativeMap a.base))
         (M := (modulePullback B S hS (D.sourceProjection A.T)).obj D.F) (N := A.F)
@@ -121,7 +123,7 @@ theorem fibreHomFunctor_map_eq (hc : ModulePushforwardCoherence B S hS)
     (A : CoherentObject D.toCoherentSituation) {Z' Z : Over A.T} (m : Z' ⟶ Z)
     (hk : D.relativeMap m.left ≫ D.relativeMap Z.hom = D.relativeMap Z'.hom) :
     (D.fibreHomFunctor A hc).map m.op =
-      ↾(Functor.conjHom (P₁ := modulePullback B S hS (D.relativeMap Z.hom))
+      ↾(CategoryTheory.Functor.conjHom (P₁ := modulePullback B S hS (D.relativeMap Z.hom))
         (P₂ := modulePullback B S hS (D.relativeMap Z'.hom))
         (L := modulePullback B S hS (D.relativeMap m.left))
         (M := (modulePullback B S hS (D.sourceProjection A.T)).obj D.F) (N := A.F)
@@ -138,7 +140,7 @@ theorem fibreHomFunctor_map_apply (hc : ModulePushforwardCoherence B S hS)
     (hk : D.relativeMap m.left ≫ D.relativeMap Z.hom = D.relativeMap Z'.hom)
     (u : (D.fibreHomFunctor A hc).obj (Opposite.op Z)) :
     (D.fibreHomFunctor A hc).map m.op u =
-      Functor.conjHom (P₁ := modulePullback B S hS (D.relativeMap Z.hom))
+      CategoryTheory.Functor.conjHom (P₁ := modulePullback B S hS (D.relativeMap Z.hom))
         (P₂ := modulePullback B S hS (D.relativeMap Z'.hom))
         (L := modulePullback B S hS (D.relativeMap m.left))
         (M := (modulePullback B S hS (D.sourceProjection A.T)).obj D.F) (N := A.F)
@@ -236,3 +238,4 @@ theorem homOfPullMap_injective {T' T : SchemesOver D.Y} (h : T' ⟶ T)
 end AlgebraicGeometry.Space.QuotSituation
 
 end
+end Stacks

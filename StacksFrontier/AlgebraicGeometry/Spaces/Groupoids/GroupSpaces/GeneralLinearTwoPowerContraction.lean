@@ -81,22 +81,24 @@ single point of `|G × Z|`, and `Spec k` has one point.
 * [Stacks Project, Tag 0AEM](https://stacks.math.columbia.edu/tag/0AEM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k] (B : BigFppfSite.{u})
-  (hk : B.Contains (Spec (CommRingCat.of k))) (m : ℕ)
+  (hk : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k))) (m : ℕ)
 
 /-! ### Properness of a finite power of the projective line -/
 
 /-- A binary product in a slice category of two objects proper over the base is proper over the
 base: one projection is the base change of the other factor's structure morphism. -/
-private theorem isProper_overProd {S : Scheme.{u}} (X Y : Over S) [HasBinaryProduct X Y]
+private theorem isProper_overProd {S : AlgebraicGeometry.Scheme.{u}} (X Y : Over S) [HasBinaryProduct X Y]
     (hX : _root_.AlgebraicGeometry.IsProper X.hom)
     (hY : _root_.AlgebraicGeometry.IsProper Y.hom) :
     _root_.AlgebraicGeometry.IsProper (X ⨯ Y).hom := by
@@ -107,7 +109,7 @@ private theorem isProper_overProd {S : Scheme.{u}} (X Y : Over S) [HasBinaryProd
   infer_instance
 
 /-- Properness over the base of an object of a slice category is invariant under isomorphism. -/
-private theorem isProper_overIso {S : Scheme.{u}} {X Y : Over S} (e : X ≅ Y)
+private theorem isProper_overIso {S : AlgebraicGeometry.Scheme.{u}} {X Y : Over S} (e : X ≅ Y)
     (hY : _root_.AlgebraicGeometry.IsProper Y.hom) :
     _root_.AlgebraicGeometry.IsProper X.hom := by
   have : IsIso e.hom.left := (Over.forget _).map_isIso e.hom
@@ -121,39 +123,39 @@ theorem isProper_projectiveSpacePowerOver :
     _root_.AlgebraicGeometry.IsProper (projectiveSpacePowerOver k 1 m).hom := by
   induction m with
   | zero =>
-    refine isProper_overIso (S := Spec (CommRingCat.of k))
+    refine isProper_overIso (S := AlgebraicGeometry.Spec (CommRingCat.of k))
       (IsTerminal.uniqueUpToIso ?_ Over.mkIdTerminal) ?_
     · exact IsTerminal.ofUniqueHom (fun _ => Pi.lift fun i => Fin.elim0 i)
         (fun _ _ => Pi.hom_ext _ _ fun i => Fin.elim0 i)
-    · change _root_.AlgebraicGeometry.IsProper (𝟙 (Spec (CommRingCat.of k)))
+    · change _root_.AlgebraicGeometry.IsProper (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of k)))
       infer_instance
   | succ n ih =>
     refine isProper_overIso (piFinSuccIso _ n) (isProper_overProd _ _ ih ?_)
     exact (inferInstance : _root_.AlgebraicGeometry.IsProper
-      (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ Spec (CommRingCat.of k)))
+      (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ AlgebraicGeometry.Spec (CommRingCat.of k)))
 
 /-- The structure morphism of the site object of `(ℙ¹_k)^m`, as a morphism to the terminal object
 of the big fppf site over `Spec k`. -/
 def projectiveSpacePowerSiteStructure :
     projectiveSpacePowerSiteObject k B hk m ⟶
-      (Over.mk (𝟙 (B.obj hk)) : BigFppfOver B (Spec (CommRingCat.of k)) hk) :=
+      (Over.mk (𝟙 (B.obj hk)) : BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk) :=
   Over.homMk (projectiveSpacePowerSiteObject k B hk m).hom
 
 /-- **`(ℙ¹_k)^m` is proper over `Spec k`** as an algebraic space over `Spec k`: its functor of
 points is that of an object of the site whose structure morphism is proper. -/
 theorem isProper_projectiveLinePowerToBase :
-    IsProper B (Spec (CommRingCat.of k)) hk
+    IsProper B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
       (projectiveLinePowerToBase k B hk (Fin m)) := by
-  have hmap : IsProper B (Spec (CommRingCat.of k)) hk
+  have hmap : IsProper B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
       (yoneda.map (projectiveSpacePowerSiteStructure k B hk m)) :=
-    isProper_yoneda_map B (Spec (CommRingCat.of k)) hk _
+    isProper_yoneda_map B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _
       (isProper_projectiveSpacePowerOver k m)
   have he : projectiveLinePowerToBase k B hk (Fin m) =
       (projectiveSpacePowerYonedaIso k B hk m).inv ≫
         yoneda.map (projectiveSpacePowerSiteStructure k B hk m) :=
     (base_isTerminal k B hk).hom_ext _ _
   rw [he]
-  exact (isProper_isIso_comp_iff B (Spec (CommRingCat.of k)) hk
+  exact (isProper_isIso_comp_iff B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
     (projectiveSpacePowerYonedaIso k B hk m).inv _).2 hmap
 
 /-! ### The identity tuple acts trivially -/
@@ -179,7 +181,7 @@ theorem projectiveSpacePowerSiteMatrixAut_one_hom :
       𝟙 ((Over.post (X := B.obj hk) B.inclusion).obj
         (projectiveSpacePowerSiteObject k B hk m)) from
       projectiveSpacePowerMatrixAut_one_hom k m]
-  exact (fullyFaithful_overPost_bigFppfInclusion B (Spec (CommRingCat.of k)) hk).preimage_id
+  exact (fullyFaithful_overPost_bigFppfInclusion B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk).preimage_id
 
 /-- The automorphism of `AlgebraicGeometry.Space.projectiveLinePower` attached to the `m`-tuple of
 identity matrices is the identity. -/
@@ -201,10 +203,10 @@ a morphism of the big fppf site over `Spec k` from the terminal object: the spec
 `k`-algebra map `AlgebraicGeometry.generalLinearTwoPowerPoint` evaluating the coordinates at the
 entries of `M`. -/
 def generalLinearTwoPowerSitePoint :
-    (Over.mk (𝟙 (B.obj hk)) : BigFppfOver B (Spec (CommRingCat.of k)) hk) ⟶
+    (Over.mk (𝟙 (B.obj hk)) : BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk) ⟶
       generalLinearTwoPowerSiteObject k B hk m :=
   Over.homMk (ObjectProperty.homMk
-      (Spec.map (CommRingCat.ofHom (generalLinearTwoPowerPoint k m M)))) (by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (generalLinearTwoPowerPoint k m M)))) (by
     apply ObjectProperty.hom_ext
     exact specMap_comp_specMap_eq_id k (algebraMap k (generalLinearTwoPowerCoordinateRing k m))
       (generalLinearTwoPowerPoint k m M)
@@ -214,7 +216,7 @@ def generalLinearTwoPowerSitePoint :
 `(GL₂)^m`.** Its field of definition is `k` itself and its structure morphism to the base is the
 identity, so the object of the site it is defined on is the terminal one. -/
 def generalLinearTwoPowerFieldValuedPoint :
-    FieldValuedPoint B (Spec (CommRingCat.of k)) hk
+    FieldValuedPoint B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
       (yoneda.obj (generalLinearTwoPowerSiteObject k B hk m)) where
   carrier := k
   contained := hk
@@ -224,13 +226,13 @@ def generalLinearTwoPowerFieldValuedPoint :
 /-- The object of the site on which the `k`-point named by `M` is defined is the terminal one. -/
 theorem generalLinearTwoPowerFieldValuedPoint_siteObject :
     (generalLinearTwoPowerFieldValuedPoint k B hk m M).siteObject =
-      (Over.mk (𝟙 (B.obj hk)) : BigFppfOver B (Spec (CommRingCat.of k)) hk) :=
+      (Over.mk (𝟙 (B.obj hk)) : BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk) :=
   rfl
 
 /-- The morphism of functors of points presented by the `k`-point named by `M` is the Yoneda image
 of that `k`-point. -/
 theorem fieldMorphism_generalLinearTwoPowerFieldValuedPoint :
-    fieldMorphism B (Spec (CommRingCat.of k)) hk _
+    fieldMorphism B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _
         (generalLinearTwoPowerFieldValuedPoint k B hk m M) =
       yoneda.map (generalLinearTwoPowerSitePoint k B hk m M) :=
   rfl
@@ -240,16 +242,16 @@ theorem fieldMorphism_generalLinearTwoPowerFieldValuedPoint :
 /-- A composite of two morphisms of the big fppf site, each given as the preimage of a morphism of
 schemes over `Spec k`, equals `w` as soon as the composite of the two morphisms of schemes equals
 the image of `w`. -/
-private theorem preimage_comp_preimage_eq {X Y Z : BigFppfOver B (Spec (CommRingCat.of k)) hk}
+private theorem preimage_comp_preimage_eq {X Y Z : BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk}
     (a : (Over.post (X := B.obj hk) B.inclusion).obj X ⟶
       (Over.post (X := B.obj hk) B.inclusion).obj Y)
     (b : (Over.post (X := B.obj hk) B.inclusion).obj Y ⟶
       (Over.post (X := B.obj hk) B.inclusion).obj Z) (w : X ⟶ Z)
     (h : a ≫ b = (Over.post (X := B.obj hk) B.inclusion).map w) :
-    (fullyFaithful_overPost_bigFppfInclusion B (Spec (CommRingCat.of k)) hk).preimage a ≫
-        (fullyFaithful_overPost_bigFppfInclusion B (Spec (CommRingCat.of k)) hk).preimage b =
+    (fullyFaithful_overPost_bigFppfInclusion B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk).preimage a ≫
+        (fullyFaithful_overPost_bigFppfInclusion B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk).preimage b =
       w := by
-  apply (fullyFaithful_overPost_bigFppfInclusion B (Spec (CommRingCat.of k)) hk).map_injective
+  apply (fullyFaithful_overPost_bigFppfInclusion B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk).map_injective
   rw [Functor.map_comp, Functor.FullyFaithful.map_preimage, Functor.FullyFaithful.map_preimage]
   exact h
 
@@ -264,7 +266,7 @@ theorem generalLinearTwoPowerPointSection_comp_projectiveSpacePowerProjection :
   apply Over.OverMorphism.ext
   change generalLinearTwoPowerPointSectionHom k m M ≫
       pullback.fst (projectiveSpacePowerOver k 1 m).hom
-        (Spec.map (generalLinearTwoPowerStructureMap k m)) = 𝟙 _
+        (AlgebraicGeometry.Spec.map (generalLinearTwoPowerStructureMap k m)) = 𝟙 _
   exact pullbackSectionOfRetraction_comp_fst _ _ _ _
 
 /-- The fibre of `(GL₂)^m ×_{Spec k} (ℙ¹_k)^m` over the `k`-point named by `M` lies over that
@@ -341,12 +343,12 @@ theorem projectiveLinePowerPointSection_one_comp_generalLinearTwoPowerAction :
 /-- Pullbacks of presheaves on the big fppf site over `Spec k` (instance search times out
 without this shortcut). -/
 local instance hasPullbacks_presheaf_GeneralLinearTwoPowerContraction :
-    HasPullbacks ((BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u) := inferInstance
+    HasPullbacks ((BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u) := inferInstance
 
 /-- Pullbacks of presheaves on the big fppf site over `Spec k` exist (instance search times out
 without this shortcut). -/
 local instance (priority := high) hasPullback_presheaf_GeneralLinearTwoPowerContraction
-    {X Y Z : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
+    {X Y Z : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
@@ -354,16 +356,16 @@ section Contraction
 
 /-- The terminal presheaf on the big fppf site over `Spec k`: the functor of points of the base
 itself. -/
-abbrev baseFunctor : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u :=
+abbrev baseFunctor : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u :=
   yoneda.obj (Over.mk (𝟙 (B.obj hk)))
 
 /-- The structure morphism to the base of a presheaf on the big fppf site over `Spec k`. -/
-abbrev toBaseFunctor (W : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u) :
+abbrev toBaseFunctor (W : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u) :
     W ⟶ baseFunctor k B hk :=
   (base_isTerminal k B hk).from W
 
 /-- The functor of points of `(GL₂)^m`. -/
-abbrev generalLinearTwoPowerFunctor : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u :=
+abbrev generalLinearTwoPowerFunctor : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u :=
   yoneda.obj (generalLinearTwoPowerSiteObject k B hk m)
 
 /-- The structure morphism of `(GL₂)^m` to the base. -/
@@ -371,7 +373,7 @@ abbrev generalLinearTwoPowerToBase :
     generalLinearTwoPowerFunctor k B hk m ⟶ baseFunctor k B hk :=
   toBaseFunctor k B hk (generalLinearTwoPowerFunctor k B hk m)
 
-variable {Z : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
+variable {Z : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
   (z : Z ⟶ baseFunctor k B hk)
   (f : projectiveLinePower k B hk (Fin m) ⟶ Z)
   (C : Subfunctor (projectiveLinePower k B hk (Fin m)))
@@ -381,7 +383,7 @@ variable {Z : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
 inclusion, taken through the product decomposition
 `AlgebraicGeometry.Space.isLimitBinaryFanFunctorProjections`. -/
 def generalLinearTwoPowerSubspaceInclusion :
-    pullback (generalLinearTwoPowerToBase k B hk m) (toBaseFunctor k B hk C.toFunctor) ⟶
+    Limits.pullback (generalLinearTwoPowerToBase k B hk m) (toBaseFunctor k B hk C.toFunctor) ⟶
       yoneda.obj (generalLinearTwoPowerProjectiveLinePowerSiteObject k B hk m) :=
   (isLimitBinaryFanFunctorProjections k B hk m).lift
     (BinaryFan.mk
@@ -413,8 +415,8 @@ theorem generalLinearTwoPowerSubspaceInclusion_comp_projectiveLinePowerFunctorPr
 /-- **The morphism `(g, c) ↦ (g, f(g · c))` from `(GL₂)^m × C` to `(GL₂)^m × Z`**, the morphism
 over `(GL₂)^m` that the contraction step of [Stacks, Tag 0AEM] applies [Stacks, Tag 0AEJ] to. -/
 def generalLinearTwoPowerOrbitGraph :
-    pullback (generalLinearTwoPowerToBase k B hk m) (toBaseFunctor k B hk C.toFunctor) ⟶
-      pullback (generalLinearTwoPowerToBase k B hk m) z :=
+    Limits.pullback (generalLinearTwoPowerToBase k B hk m) (toBaseFunctor k B hk C.toFunctor) ⟶
+      Limits.pullback (generalLinearTwoPowerToBase k B hk m) z :=
   pullback.lift
     (pullback.fst (generalLinearTwoPowerToBase k B hk m)
       (toBaseFunctor k B hk C.toFunctor))
@@ -442,8 +444,8 @@ theorem generalLinearTwoPowerOrbitGraph_comp_snd :
 
 /-! ### The fibre of the triangle over a `k`-point of the group -/
 
-variable {V : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
-  (v : V ⟶ pullback (generalLinearTwoPowerToBase k B hk m) (toBaseFunctor k B hk C.toFunctor))
+variable {V : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
+  (v : V ⟶ Limits.pullback (generalLinearTwoPowerToBase k B hk m) (toBaseFunctor k B hk C.toFunctor))
   (M : Fin m → Matrix.GeneralLinearGroup (Fin 2) k)
 
 /-- **Over a `k`-point `M` of `(GL₂)^m`, the inclusion of `(GL₂)^m × C` into
@@ -543,7 +545,7 @@ variable (ζ : baseFunctor k B hk ⟶ Z)
 the base. Stated over the presheaf category to keep the rearrangement away from the concrete
 fibre products it is used on. -/
 private theorem comp_comp_comp_comp_eq_comp_comp
-    {W X Y X' R : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
+    {W X Y X' R : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
     (a : W ⟶ X) (b : X ⟶ Y) (c : Y ⟶ baseFunctor k B hk)
     (a' : W ⟶ X') (c' : X' ⟶ baseFunctor k B hk) (e : baseFunctor k B hk ⟶ R) :
     a ≫ b ≫ c ≫ e = a' ≫ c' ≫ e := by
@@ -553,9 +555,9 @@ private theorem comp_comp_comp_comp_eq_comp_comp
 component in `Z` is the point `ζ`. -/
 private def identityPointConstantSection :
     yoneda.obj (generalLinearTwoPowerFieldValuedPoint k B hk m 1).siteObject ⟶
-      pullback (generalLinearTwoPowerToBase k B hk m) z :=
+      Limits.pullback (generalLinearTwoPowerToBase k B hk m) z :=
   pullback.lift
-    (fieldMorphism B (Spec (CommRingCat.of k)) hk (generalLinearTwoPowerFunctor k B hk m)
+    (fieldMorphism B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (generalLinearTwoPowerFunctor k B hk m)
       (generalLinearTwoPowerFieldValuedPoint k B hk m 1))
     (toBaseFunctor k B hk
         (yoneda.obj (generalLinearTwoPowerFieldValuedPoint k B hk m 1).siteObject) ≫ ζ)
@@ -565,7 +567,7 @@ private def identityPointConstantSection :
 private theorem identityPointConstantSection_comp_fst :
     identityPointConstantSection k B hk m z ζ ≫
         pullback.fst (generalLinearTwoPowerToBase k B hk m) z =
-      fieldMorphism B (Spec (CommRingCat.of k)) hk (generalLinearTwoPowerFunctor k B hk m)
+      fieldMorphism B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (generalLinearTwoPowerFunctor k B hk m)
         (generalLinearTwoPowerFieldValuedPoint k B hk m 1) :=
   pullback.lift_fst _ _ _
 
@@ -581,8 +583,8 @@ private theorem identityPointConstantSection_comp_snd :
 group. -/
 private def identityFibreConstantSection :
     yoneda.obj (generalLinearTwoPowerFieldValuedPoint k B hk m 1).siteObject ⟶
-      pullback (pullback.fst (generalLinearTwoPowerToBase k B hk m) z)
-        (fieldMorphism B (Spec (CommRingCat.of k)) hk (generalLinearTwoPowerFunctor k B hk m)
+      Limits.pullback (pullback.fst (generalLinearTwoPowerToBase k B hk m) z)
+        (fieldMorphism B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (generalLinearTwoPowerFunctor k B hk m)
           (generalLinearTwoPowerFieldValuedPoint k B hk m 1)) :=
   pullback.lift (identityPointConstantSection k B hk m z ζ) (𝟙 _) (by
     rw [Category.id_comp]
@@ -592,7 +594,7 @@ private def identityFibreConstantSection :
 private theorem identityFibreConstantSection_comp_fst :
     identityFibreConstantSection k B hk m z ζ ≫
         pullback.fst (pullback.fst (generalLinearTwoPowerToBase k B hk m) z)
-          (fieldMorphism B (Spec (CommRingCat.of k)) hk (generalLinearTwoPowerFunctor k B hk m)
+          (fieldMorphism B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (generalLinearTwoPowerFunctor k B hk m)
             (generalLinearTwoPowerFieldValuedPoint k B hk m 1)) =
       identityPointConstantSection k B hk m z ζ :=
   pullback.lift_fst _ _ _
@@ -601,7 +603,7 @@ private theorem identityFibreConstantSection_comp_fst :
 private theorem identityFibreConstantSection_comp_snd :
     identityFibreConstantSection k B hk m z ζ ≫
         pullback.snd (pullback.fst (generalLinearTwoPowerToBase k B hk m) z)
-          (fieldMorphism B (Spec (CommRingCat.of k)) hk (generalLinearTwoPowerFunctor k B hk m)
+          (fieldMorphism B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (generalLinearTwoPowerFunctor k B hk m)
             (generalLinearTwoPowerFieldValuedPoint k B hk m 1)) =
       𝟙 _ :=
   pullback.lift_snd _ _ _
@@ -614,15 +616,15 @@ private theorem fst_comp_fst_eq_identityPoint :
     pullback.fst
         (pullback.fst (generalLinearTwoPowerToBase k B hk m)
           (toBaseFunctor k B hk C.toFunctor))
-        (fieldMorphism B (Spec (CommRingCat.of k)) hk (generalLinearTwoPowerFunctor k B hk m)
+        (fieldMorphism B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (generalLinearTwoPowerFunctor k B hk m)
           (generalLinearTwoPowerFieldValuedPoint k B hk m 1)) ≫
       pullback.fst (generalLinearTwoPowerToBase k B hk m)
         (toBaseFunctor k B hk C.toFunctor) =
     toBaseFunctor k B hk
-        (pullback
+        (Limits.pullback
           (pullback.fst (generalLinearTwoPowerToBase k B hk m)
             (toBaseFunctor k B hk C.toFunctor))
-          (fieldMorphism B (Spec (CommRingCat.of k)) hk (generalLinearTwoPowerFunctor k B hk m)
+          (fieldMorphism B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (generalLinearTwoPowerFunctor k B hk m)
             (generalLinearTwoPowerFieldValuedPoint k B hk m 1))) ≫
       yoneda.map (generalLinearTwoPowerSitePoint k B hk m 1) := by
   rw [pullback.condition, ← fieldMorphism_generalLinearTwoPowerFieldValuedPoint k B hk m 1]
@@ -636,13 +638,13 @@ private theorem fst_comp_generalLinearTwoPowerOrbitGraph_eq
     pullback.fst
           (pullback.fst (generalLinearTwoPowerToBase k B hk m)
             (toBaseFunctor k B hk C.toFunctor))
-          (fieldMorphism B (Spec (CommRingCat.of k)) hk (generalLinearTwoPowerFunctor k B hk m)
+          (fieldMorphism B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (generalLinearTwoPowerFunctor k B hk m)
             (generalLinearTwoPowerFieldValuedPoint k B hk m 1)) ≫
         generalLinearTwoPowerOrbitGraph k B hk m z f C =
       pullback.snd
           (pullback.fst (generalLinearTwoPowerToBase k B hk m)
             (toBaseFunctor k B hk C.toFunctor))
-          (fieldMorphism B (Spec (CommRingCat.of k)) hk (generalLinearTwoPowerFunctor k B hk m)
+          (fieldMorphism B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (generalLinearTwoPowerFunctor k B hk m)
             (generalLinearTwoPowerFieldValuedPoint k B hk m 1)) ≫
         identityPointConstantSection k B hk m z ζ := by
   refine pullback.hom_ext ?_ ?_
@@ -660,49 +662,49 @@ private theorem fst_comp_generalLinearTwoPowerOrbitGraph_eq
 `Spec k` sitting over the identity. This is the finiteness hypothesis of [Stacks, Tag 0AEJ]. -/
 private theorem finite_range_pointsMap_of_isConstant
     (hconst : C.ι ≫ f = toBaseFunctor k B hk C.toFunctor ≫ ζ)
-    (xy : pullback
+    (xy : Limits.pullback
           (pullback.fst (generalLinearTwoPowerToBase k B hk m)
             (toBaseFunctor k B hk C.toFunctor))
-          (fieldMorphism B (Spec (CommRingCat.of k)) hk (generalLinearTwoPowerFunctor k B hk m)
+          (fieldMorphism B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (generalLinearTwoPowerFunctor k B hk m)
             (generalLinearTwoPowerFieldValuedPoint k B hk m 1)) ⟶
-        pullback (pullback.fst (generalLinearTwoPowerToBase k B hk m) z)
-          (fieldMorphism B (Spec (CommRingCat.of k)) hk (generalLinearTwoPowerFunctor k B hk m)
+        Limits.pullback (pullback.fst (generalLinearTwoPowerToBase k B hk m) z)
+          (fieldMorphism B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (generalLinearTwoPowerFunctor k B hk m)
             (generalLinearTwoPowerFieldValuedPoint k B hk m 1)))
     (h₁ : xy ≫ pullback.fst (pullback.fst (generalLinearTwoPowerToBase k B hk m) z)
-          (fieldMorphism B (Spec (CommRingCat.of k)) hk (generalLinearTwoPowerFunctor k B hk m)
+          (fieldMorphism B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (generalLinearTwoPowerFunctor k B hk m)
             (generalLinearTwoPowerFieldValuedPoint k B hk m 1)) =
       pullback.fst
           (pullback.fst (generalLinearTwoPowerToBase k B hk m)
             (toBaseFunctor k B hk C.toFunctor))
-          (fieldMorphism B (Spec (CommRingCat.of k)) hk (generalLinearTwoPowerFunctor k B hk m)
+          (fieldMorphism B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (generalLinearTwoPowerFunctor k B hk m)
             (generalLinearTwoPowerFieldValuedPoint k B hk m 1)) ≫
         generalLinearTwoPowerOrbitGraph k B hk m z f C)
     (h₂ : xy ≫ pullback.snd (pullback.fst (generalLinearTwoPowerToBase k B hk m) z)
-          (fieldMorphism B (Spec (CommRingCat.of k)) hk (generalLinearTwoPowerFunctor k B hk m)
+          (fieldMorphism B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (generalLinearTwoPowerFunctor k B hk m)
             (generalLinearTwoPowerFieldValuedPoint k B hk m 1)) =
       pullback.snd
           (pullback.fst (generalLinearTwoPowerToBase k B hk m)
             (toBaseFunctor k B hk C.toFunctor))
-          (fieldMorphism B (Spec (CommRingCat.of k)) hk (generalLinearTwoPowerFunctor k B hk m)
+          (fieldMorphism B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (generalLinearTwoPowerFunctor k B hk m)
             (generalLinearTwoPowerFieldValuedPoint k B hk m 1))) :
-    Set.Finite (Set.range (pointsMap B (Spec (CommRingCat.of k)) hk _ xy)) := by
+    Set.Finite (Set.range (pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _ xy)) := by
   have hxy : xy = pullback.snd
         (pullback.fst (generalLinearTwoPowerToBase k B hk m)
           (toBaseFunctor k B hk C.toFunctor))
-        (fieldMorphism B (Spec (CommRingCat.of k)) hk (generalLinearTwoPowerFunctor k B hk m)
+        (fieldMorphism B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (generalLinearTwoPowerFunctor k B hk m)
           (generalLinearTwoPowerFieldValuedPoint k B hk m 1)) ≫
       identityFibreConstantSection k B hk m z ζ := by
     refine pullback.hom_ext ?_ ?_
     · rw [h₁, Category.assoc, identityFibreConstantSection_comp_fst]
       exact fst_comp_generalLinearTwoPowerOrbitGraph_eq k B hk m z f C ζ hconst
     · rw [h₂, Category.assoc, identityFibreConstantSection_comp_snd, Category.comp_id]
-  have : Finite (points B (Spec (CommRingCat.of k)) hk
+  have : Finite (points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
       (yoneda.obj (generalLinearTwoPowerFieldValuedPoint k B hk m 1).siteObject)) :=
     @Finite.of_subsingleton _
-      (subsingleton_points_yoneda_siteObject B (Spec (CommRingCat.of k)) hk
+      (subsingleton_points_yoneda_siteObject B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
         (generalLinearTwoPowerFieldValuedPoint k B hk m 1))
   rw [hxy, pointsMap_comp]
-  exact (Set.finite_range (pointsMap B (Spec (CommRingCat.of k)) hk _
+  exact (Set.finite_range (pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _
     (identityFibreConstantSection k B hk m z ζ))).subset
     (Set.range_comp_subset_range _ _)
 
@@ -720,20 +722,20 @@ This is the step from which the source draws "`g(C)` is mapped to a point for `g
 a Zariski open `U ⊂ G`": at a `k`-point of `U` the fibre of `W` is a closed subspace of `Z` finite
 over `Spec k`, and the translate of `C` by that point is carried into it. -/
 theorem exists_isOpenSubspace_isFinite_generalLinearTwoPowerOrbitGraph
-    (hZ : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk Z)
-    (hz_sep : IsSeparated B (Spec (CommRingCat.of k)) hk z)
-    (hz_lft : IsLocallyOfFiniteType B (Spec (CommRingCat.of k)) hk z)
-    (hC : IsClosedSubspace B (Spec (CommRingCat.of k)) hk C)
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z)
+    (hz_sep : IsSeparated B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk z)
+    (hz_lft : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk z)
+    (hC : IsClosedSubspace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk C)
     (hconst : C.ι ≫ f = toBaseFunctor k B hk C.toFunctor ≫ ζ) :
     ∃ U : Subfunctor (generalLinearTwoPowerFunctor k B hk m),
-      IsOpenSubspace B (Spec (CommRingCat.of k)) hk U ∧
-      (generalLinearTwoPowerFieldValuedPoint k B hk m 1).class B (Spec (CommRingCat.of k)) hk
+      IsOpenSubspace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk U ∧
+      (generalLinearTwoPowerFieldValuedPoint k B hk m 1).class B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
           (generalLinearTwoPowerFunctor k B hk m) ∈
-        Set.range (pointsMap B (Spec (CommRingCat.of k)) hk U.toFunctor U.ι) ∧
+        Set.range (pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk U.toFunctor U.ι) ∧
       ∃ W : Subfunctor
-          (pullback (pullback.fst (generalLinearTwoPowerToBase k B hk m) z) U.ι),
-        IsClosedSubspace B (Spec (CommRingCat.of k)) hk W ∧
-        (∃ r : pullback
+          (Limits.pullback (pullback.fst (generalLinearTwoPowerToBase k B hk m) z) U.ι),
+        IsClosedSubspace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk W ∧
+        (∃ r : Limits.pullback
               (pullback.fst (generalLinearTwoPowerToBase k B hk m)
                 (toBaseFunctor k B hk C.toFunctor)) U.ι ⟶ W.toFunctor,
           r ≫ W.ι =
@@ -744,42 +746,42 @@ theorem exists_isOpenSubspace_isFinite_generalLinearTwoPowerOrbitGraph
               (generalLinearTwoPowerOrbitGraph k B hk m z f C) (𝟙 _) (𝟙 _)
               (by rw [Category.comp_id, generalLinearTwoPowerOrbitGraph_comp_fst])
               (by simp)) ∧
-        IsFinite B (Spec (CommRingCat.of k)) hk
+        IsFinite B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
           (W.ι ≫ pullback.snd (pullback.fst (generalLinearTwoPowerToBase k B hk m) z) U.ι) := by
-  have hT0 : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk (baseFunctor k B hk) :=
-    isAlgebraicSpace_yoneda B (Spec (CommRingCat.of k)) hk _
-  have hGG : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk
+  have hT0 : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (baseFunctor k B hk) :=
+    isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _
+  have hGG : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
       (generalLinearTwoPowerFunctor k B hk m) :=
-    isAlgebraicSpace_yoneda B (Spec (CommRingCat.of k)) hk _
-  have hCfun : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk C.toFunctor := hC.1
-  have hP : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk
+    isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _
+  have hCfun : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk C.toFunctor := hC.1
+  have hP : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
       (projectiveLinePower k B hk (Fin m)) :=
     isAlgebraicSpace_projectiveLinePowerFin k B hk m
   -- `C` is proper over `Spec k`, being a closed subspace of the proper `(ℙ¹_k)^m`
-  have hcT : IsProper B (Spec (CommRingCat.of k)) hk (toBaseFunctor k B hk C.toFunctor) := by
+  have hcT : IsProper B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (toBaseFunctor k B hk C.toFunctor) := by
     rw [show toBaseFunctor k B hk C.toFunctor =
         C.ι ≫ projectiveLinePowerToBase k B hk (Fin m) from
       (base_isTerminal k B hk).hom_ext _ _]
-    exact isProper_comp' B (Spec (CommRingCat.of k)) hk C.ι _ hP hT0
-      (isProper_of_isClosedImmersion B (Spec (CommRingCat.of k)) hk hCfun hP C.ι hC.2)
+    exact isProper_comp' B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk C.ι _ hP hT0
+      (isProper_of_isClosedImmersion B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk hCfun hP C.ι hC.2)
       (isProper_projectiveLinePowerToBase k B hk m)
   exact exists_isOpenSubspace_isClosedSubspace_isFinite_of_isProper B
-    (Spec (CommRingCat.of k)) hk
-    (isAlgebraicSpace_pullback B (Spec (CommRingCat.of k)) hk _ _ hGG hCfun hT0)
-    (isAlgebraicSpace_pullback B (Spec (CommRingCat.of k)) hk _ _ hGG hZ hT0) hGG
+    (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
+    (isAlgebraicSpace_pullback B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _ _ hGG hCfun hT0)
+    (isAlgebraicSpace_pullback B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _ _ hGG hZ hT0) hGG
     (generalLinearTwoPowerOrbitGraph k B hk m z f C)
     (pullback.fst (generalLinearTwoPowerToBase k B hk m)
       (toBaseFunctor k B hk C.toFunctor))
     (pullback.fst (generalLinearTwoPowerToBase k B hk m) z)
     (generalLinearTwoPowerOrbitGraph_comp_fst k B hk m z f C) _
     (generalLinearTwoPowerFieldValuedPoint k B hk m 1) rfl
-    (isProper_pullback_fst B (Spec (CommRingCat.of k)) hk hCfun hT0 hGG
+    (isProper_pullback_fst B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk hCfun hT0 hGG
       (toBaseFunctor k B hk C.toFunctor) (generalLinearTwoPowerToBase k B hk m) hcT)
-    (isSeparated_pullback_fst_of_snd B (Spec (CommRingCat.of k)) hk z
+    (isSeparated_pullback_fst_of_snd B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk z
       (generalLinearTwoPowerToBase k B hk m)
-      (isSeparated_pullbackSnd B (Spec (CommRingCat.of k)) hk
+      (isSeparated_pullbackSnd B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
         (generalLinearTwoPowerToBase k B hk m) hz_sep))
-    (isLocallyOfFiniteType_pullback_fst' B (Spec (CommRingCat.of k)) hk hZ hT0 hGG z
+    (isLocallyOfFiniteType_pullback_fst' B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk hZ hT0 hGG z
       (generalLinearTwoPowerToBase k B hk m) hz_lft)
     (Or.inl (finite_range_pointsMap_of_isConstant k B hk m z f C ζ hconst _
       (pullback.lift_fst _ _ _) ((pullback.lift_snd _ _ _).trans (Category.comp_id _))))
@@ -792,7 +794,7 @@ projection to `C` which lands over `M`. -/
 def generalLinearTwoPowerSubspacePointSection
     (M : Fin m → Matrix.GeneralLinearGroup (Fin 2) k) :
     C.toFunctor ⟶
-      pullback (generalLinearTwoPowerToBase k B hk m) (toBaseFunctor k B hk C.toFunctor) :=
+      Limits.pullback (generalLinearTwoPowerToBase k B hk m) (toBaseFunctor k B hk C.toFunctor) :=
   pullback.lift
     (toBaseFunctor k B hk C.toFunctor ≫ yoneda.map (generalLinearTwoPowerSitePoint k B hk m M))
     (𝟙 _) ((base_isTerminal k B hk).hom_ext _ _)
@@ -830,7 +832,7 @@ private def generalLinearTwoPowerSubspacePointSectionOver
     (s : baseFunctor k B hk ⟶ U.toFunctor)
     (hs : s ≫ U.ι = yoneda.map (generalLinearTwoPowerSitePoint k B hk m M)) :
     C.toFunctor ⟶
-      pullback (pullback.fst (generalLinearTwoPowerToBase k B hk m)
+      Limits.pullback (pullback.fst (generalLinearTwoPowerToBase k B hk m)
         (toBaseFunctor k B hk C.toFunctor)) U.ι :=
   pullback.lift (generalLinearTwoPowerSubspacePointSection k B hk m C M)
     (toBaseFunctor k B hk C.toFunctor ≫ s) (by
@@ -867,8 +869,8 @@ factorization over `M` is the orbit map, by
 theorem exists_isFinite_comp_eq_orbitMap
     (s : baseFunctor k B hk ⟶ U.toFunctor)
     (hs : s ≫ U.ι = yoneda.map (generalLinearTwoPowerSitePoint k B hk m M))
-    (W : Subfunctor (pullback (pullback.fst (generalLinearTwoPowerToBase k B hk m) z) U.ι))
-    (r : pullback (pullback.fst (generalLinearTwoPowerToBase k B hk m)
+    (W : Subfunctor (Limits.pullback (pullback.fst (generalLinearTwoPowerToBase k B hk m) z) U.ι))
+    (r : Limits.pullback (pullback.fst (generalLinearTwoPowerToBase k B hk m)
         (toBaseFunctor k B hk C.toFunctor)) U.ι ⟶ W.toFunctor)
     (hr : r ≫ W.ι =
       pullback.map
@@ -877,18 +879,18 @@ theorem exists_isFinite_comp_eq_orbitMap
         (pullback.fst (generalLinearTwoPowerToBase k B hk m) z) U.ι
         (generalLinearTwoPowerOrbitGraph k B hk m z f C) (𝟙 _) (𝟙 _)
         (by rw [Category.comp_id, generalLinearTwoPowerOrbitGraph_comp_fst]) (by simp))
-    (hfin : IsFinite B (Spec (CommRingCat.of k)) hk
+    (hfin : IsFinite B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
       (W.ι ≫ pullback.snd (pullback.fst (generalLinearTwoPowerToBase k B hk m) z) U.ι)) :
-    ∃ (F : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u)
+    ∃ (F : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u)
       (q : F ⟶ baseFunctor k B hk) (i : F ⟶ Z) (t : C.toFunctor ⟶ F),
-      IsFinite B (Spec (CommRingCat.of k)) hk q ∧
+      IsFinite B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk q ∧
         C.ι ≫ (projectiveLinePowerFunctorMatrixAut k B hk m M).hom ≫ f = t ≫ i := by
   have hsnd : (generalLinearTwoPowerSubspacePointSectionOver k B hk m C M U s hs ≫ r) ≫
       W.ι ≫ pullback.snd (pullback.fst (generalLinearTwoPowerToBase k B hk m) z) U.ι =
     toBaseFunctor k B hk C.toFunctor ≫ s := by
     rw [Category.assoc, ← Category.assoc r W.ι, hr, pullback.lift_snd, Category.comp_id]
     exact generalLinearTwoPowerSubspacePointSectionOver_comp_snd k B hk m C M U s hs
-  refine ⟨pullback (W.ι ≫ pullback.snd
+  refine ⟨Limits.pullback (W.ι ≫ pullback.snd
       (pullback.fst (generalLinearTwoPowerToBase k B hk m) z) U.ι) s,
     pullback.snd _ s,
     pullback.fst _ s ≫ W.ι ≫
@@ -896,7 +898,7 @@ theorem exists_isFinite_comp_eq_orbitMap
         pullback.snd (generalLinearTwoPowerToBase k B hk m) z,
     pullback.lift (generalLinearTwoPowerSubspacePointSectionOver k B hk m C M U s hs ≫ r)
       (toBaseFunctor k B hk C.toFunctor) hsnd,
-    isFinite_pullback_snd B (Spec (CommRingCat.of k)) hk _ s hfin, ?_⟩
+    isFinite_pullback_snd B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _ s hfin, ?_⟩
   symm
   rw [pullback.lift_fst_assoc]
   simp only [Category.assoc]
@@ -929,22 +931,22 @@ This is the source's "`g(C)` is mapped to a point for `g ∈ G(k)` lying in a Za
 `U ⊂ G`", with "a point" read as what [Stacks, Tag 0AEJ] actually delivers: a closed subspace
 finite over the base. -/
 theorem exists_isOpenSubspace_forall_isFinite_comp_eq_orbitMap
-    (hZ : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk Z)
-    (hz_sep : IsSeparated B (Spec (CommRingCat.of k)) hk z)
-    (hz_lft : IsLocallyOfFiniteType B (Spec (CommRingCat.of k)) hk z)
-    (hC : IsClosedSubspace B (Spec (CommRingCat.of k)) hk C)
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z)
+    (hz_sep : IsSeparated B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk z)
+    (hz_lft : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk z)
+    (hC : IsClosedSubspace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk C)
     (hconst : C.ι ≫ f = toBaseFunctor k B hk C.toFunctor ≫ ζ) :
     ∃ U : Subfunctor (generalLinearTwoPowerFunctor k B hk m),
-      IsOpenSubspace B (Spec (CommRingCat.of k)) hk U ∧
-      (generalLinearTwoPowerFieldValuedPoint k B hk m 1).class B (Spec (CommRingCat.of k)) hk
+      IsOpenSubspace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk U ∧
+      (generalLinearTwoPowerFieldValuedPoint k B hk m 1).class B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
           (generalLinearTwoPowerFunctor k B hk m) ∈
-        Set.range (pointsMap B (Spec (CommRingCat.of k)) hk U.toFunctor U.ι) ∧
+        Set.range (pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk U.toFunctor U.ι) ∧
       ∀ (M : Fin m → Matrix.GeneralLinearGroup (Fin 2) k)
           (s : baseFunctor k B hk ⟶ U.toFunctor),
         s ≫ U.ι = yoneda.map (generalLinearTwoPowerSitePoint k B hk m M) →
-        ∃ (F : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u)
+        ∃ (F : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u)
           (q : F ⟶ baseFunctor k B hk) (i : F ⟶ Z) (t : C.toFunctor ⟶ F),
-          IsFinite B (Spec (CommRingCat.of k)) hk q ∧
+          IsFinite B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk q ∧
             C.ι ≫ (projectiveLinePowerFunctorMatrixAut k B hk m M).hom ≫ f = t ≫ i := by
   obtain ⟨U, hU, hb, W, hW, ⟨r, hr⟩, hfin⟩ :=
     exists_isOpenSubspace_isFinite_generalLinearTwoPowerOrbitGraph k B hk m z f C ζ hZ hz_sep
@@ -959,3 +961,4 @@ end Contraction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

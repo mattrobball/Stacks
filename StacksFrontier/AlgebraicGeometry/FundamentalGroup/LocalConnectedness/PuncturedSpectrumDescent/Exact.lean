@@ -54,14 +54,16 @@ the exactness of
 * [Stacks Project, Tag 023W](https://stacks.math.columbia.edu/tag/023W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing Stacks.Divisors
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing Stacks.Divisors
 open Stacks.FundamentalGroup
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (A : Type u) [CommRing A] [IsLocalRing A]
   (κsep : Type u) [Field κsep] [Algebra (maximalIdeal A).ResidueField κsep]
@@ -78,37 +80,37 @@ a descent datum relative to `f` with underlying scheme `Y`. -/
 theorem exists_descentDatum_puncturedSpectrum
     (hAsh : Stacks.StrictHenselization.IsStrictHenselization A κsep Ash)
     (hconnected : _root_.IsConnected ({closedPoint Ash}ᶜ : Set (PrimeSpectrum Ash)))
-    [QuasiCompact (puncturedSpectrum A).ι]
+    [AlgebraicGeometry.QuasiCompact (puncturedSpectrum A).ι]
     (w : GeometricPoint
-      (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A).toScheme)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A).toScheme)
     (V : FiniteEtaleOver (puncturedSpectrum A).toScheme)
-    (hV : IsFiniteCoproductOfTerminal ((finiteEtaleBaseChange
-      (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_ puncturedSpectrum A)).obj V)) :
-    ∃ (Y : FiniteEtaleOver (Spec (CommRingCat.of Ash)))
-      (D : DescentDatum (Spec.map (CommRingCat.ofHom (algebraMap A Ash)))),
+    (hV : CategoryTheory.IsFiniteCoproductOfTerminal ((finiteEtaleBaseChange
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_ puncturedSpectrum A)).obj V)) :
+    ∃ (Y : FiniteEtaleOver (AlgebraicGeometry.Spec (CommRingCat.of Ash)))
+      (D : DescentDatum (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)))),
       D.over = Over.mk Y.hom ∧
         Nonempty ((finiteEtaleBaseChange
-            (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A).ι).obj Y ≅
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A).ι).obj Y ≅
           (finiteEtaleBaseChange
-            (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_ puncturedSpectrum A)).obj V) := by
-  have : Flat (Spec.map (CommRingCat.ofHom (algebraMap A Ash))) :=
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_ puncturedSpectrum A)).obj V) := by
+  have : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash))) :=
     (flat_and_surjective_specMap_algebraMap_of_isStrictHenselization A κsep Ash hAsh).1
-  have : ConnectedSpace (Spec (CommRingCat.of Ash)) := connectedSpace_spec_of_isLocalRing Ash
+  have : ConnectedSpace (AlgebraicGeometry.Spec (CommRingCat.of Ash)) := connectedSpace_spec_of_isLocalRing Ash
   have hcU : ConnectedSpace (puncturedSpectrum A).toScheme :=
     connectedSpace_puncturedSpectrum_of_isStrictHenselization A κsep Ash hAsh hconnected
   have : ConnectedSpace
-      (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A) :=
     connectedSpace_preimage_puncturedSpectrum_of_isStrictHenselization A κsep Ash hAsh hconnected
   have hne : ({closedPoint A}ᶜ : Set (PrimeSpectrum A)).Nonempty := by
     obtain ⟨x⟩ := hcU.toNonempty
     exact ⟨x.val, x.property⟩
   obtain ⟨Y, ⟨ε⟩⟩ := essImage_finiteEtaleBaseChange_of_isFiniteCoproductOfTerminal
-    (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A).ι w hV
-  have hYfin : IsFinite Y.hom := Y.prop.1
-  have hYet : Etale Y.hom := Y.prop.2
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A).ι w hV
+  have hYfin : AlgebraicGeometry.IsFinite Y.hom := Y.prop.1
+  have hYet : AlgebraicGeometry.Etale Y.hom := Y.prop.2
   have : Unramified Y.hom := inferInstance
-  have : IsSeparated Y.hom := inferInstance
-  have : Flat (Over.mk Y.hom).hom := inferInstanceAs (Flat Y.hom)
+  have : AlgebraicGeometry.IsSeparated Y.hom := inferInstance
+  have : AlgebraicGeometry.Flat (Over.mk Y.hom).hom := inferInstanceAs (AlgebraicGeometry.Flat Y.hom)
   refine ⟨Y, DescentDatum.ofGluingIsoPullbackFstSnd _ (puncturedSpectrum A) Y V ε
     (fullyFaithful_finiteEtaleBaseChange_pullback_puncturedSpectrum A κsep Ash hAsh
       hconnected).some
@@ -118,7 +120,7 @@ theorem exists_descentDatum_puncturedSpectrum
 
 /-- The scheme of a descent datum isomorphic to the canonical datum of `W` is isomorphic to the
 base change of `W`. -/
-private def pullbackIsoOfCanonicalIso {S X : Scheme.{u}} {f : X ⟶ S} {W : Over S}
+private def pullbackIsoOfCanonicalIso {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {W : Over S}
     {D : DescentDatum f} (α : (DescentData.canonicalFunctor f).obj W ≅ D) :
     (Over.pullback f).obj W ≅ D.over :=
   (DescentData.canonicalFunctor_obj_obj f W) ▸ (DescentDatum.forget f).mapIso α
@@ -127,24 +129,24 @@ private def pullbackIsoOfCanonicalIso {S X : Scheme.{u}} {f : X ⟶ S} {W : Over
 to `f` whose scheme is finite étale over `X`. Then `D` is isomorphic to the canonical descent datum
 of a scheme over `S`, and that scheme is finite étale over `S`. -/
 @[sga "1 IX 4.1" "partial", sga "1 VIII 7.8" "special case", sga "3 X 4.2" "partial"]
-theorem exists_finiteEtale_of_descentDatum {S X : Scheme.{u}} (f : X ⟶ S)
-    [Surjective f] [Flat f] [QuasiCompact f] (D : DescentDatum f)
-    (hfin : IsFinite D.over.hom) (het : Etale D.over.hom) :
-    ∃ W : Over S, IsFinite W.hom ∧ Etale W.hom ∧
+theorem exists_finiteEtale_of_descentDatum {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f] (D : DescentDatum f)
+    (hfin : AlgebraicGeometry.IsFinite D.over.hom) (het : AlgebraicGeometry.Etale D.over.hom) :
+    ∃ W : Over S, AlgebraicGeometry.IsFinite W.hom ∧ AlgebraicGeometry.Etale W.hom ∧
       Nonempty ((DescentData.canonicalFunctor f).obj W ≅ D) := by
   have _hF := Space.isFinite_descendsAlong_surjective_inf_flat_inf_quasiCompact.{u}
   obtain ⟨W, ⟨α⟩⟩ := DescentDatum.isEffective_of_isAffineHom D
-    (inferInstanceAs (IsAffineHom D.over.hom))
+    (inferInstanceAs (AlgebraicGeometry.IsAffineHom D.over.hom))
   have β := pullbackIsoOfCanonicalIso α
   have hw : β.hom.left ≫ D.over.hom = ((Over.pullback f).obj W).hom := Over.w β.hom
   have hiso : IsIso β.hom.left := ((Over.forget X).mapIso β).isIso_hom
-  have key : ∀ (P : MorphismProperty Scheme)
-      [P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @QuasiCompact)],
+  have key : ∀ (P : MorphismProperty AlgebraicGeometry.Scheme)
+      [P.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact)],
       P (β.hom.left ≫ D.over.hom) → P W.hom := fun P _ h ↦
     MorphismProperty.of_pullback_snd_of_descendsAlong (f := W.hom) (g := f)
-      (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) ⟨⟨‹Surjective f›, ‹Flat f›⟩, ‹QuasiCompact f›⟩
+      (Q := @AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact) ⟨⟨‹AlgebraicGeometry.Surjective f›, ‹AlgebraicGeometry.Flat f›⟩, ‹AlgebraicGeometry.QuasiCompact f›⟩
       (by rwa [hw] at h)
-  exact ⟨W, key @IsFinite inferInstance, key @Etale inferInstance, ⟨α⟩⟩
+  exact ⟨W, key @AlgebraicGeometry.IsFinite inferInstance, key @AlgebraicGeometry.Etale inferInstance, ⟨α⟩⟩
 
 /-- With the notation of `AlgebraicGeometry.exists_descentDatum_puncturedSpectrum`, there is a
 finite étale cover `W` of `X = Spec A` whose restriction to `U` becomes isomorphic to `V` after
@@ -152,40 +154,40 @@ base change along `Uˢʰ ⟶ U`. -/
 theorem exists_finiteEtaleOver_baseChange_iso_puncturedSpectrum
     (hAsh : Stacks.StrictHenselization.IsStrictHenselization A κsep Ash)
     (hconnected : _root_.IsConnected ({closedPoint Ash}ᶜ : Set (PrimeSpectrum Ash)))
-    [QuasiCompact (puncturedSpectrum A).ι]
+    [AlgebraicGeometry.QuasiCompact (puncturedSpectrum A).ι]
     (w : GeometricPoint
-      (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A).toScheme)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A).toScheme)
     (V : FiniteEtaleOver (puncturedSpectrum A).toScheme)
-    (hV : IsFiniteCoproductOfTerminal ((finiteEtaleBaseChange
-      (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_ puncturedSpectrum A)).obj V)) :
-    ∃ W : FiniteEtaleOver (Spec (CommRingCat.of A)),
-      Nonempty ((finiteEtaleBaseChange (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_
+    (hV : CategoryTheory.IsFiniteCoproductOfTerminal ((finiteEtaleBaseChange
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_ puncturedSpectrum A)).obj V)) :
+    ∃ W : FiniteEtaleOver (AlgebraicGeometry.Spec (CommRingCat.of A)),
+      Nonempty ((finiteEtaleBaseChange (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_
             puncturedSpectrum A)).obj
           ((finiteEtaleBaseChange (puncturedSpectrum A).ι).obj W) ≅
-        (finiteEtaleBaseChange (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_
+        (finiteEtaleBaseChange (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_
           puncturedSpectrum A)).obj V) := by
   obtain ⟨hflat, hsurj⟩ :=
     flat_and_surjective_specMap_algebraMap_of_isStrictHenselization A κsep Ash hAsh
-  have hfl : Flat (Spec.map (CommRingCat.ofHom (algebraMap A Ash))) := hflat
-  have hsu : Surjective (Spec.map (CommRingCat.ofHom (algebraMap A Ash))) := hsurj
+  have hfl : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash))) := hflat
+  have hsu : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash))) := hsurj
   obtain ⟨Y, D, hDover, ⟨ε⟩⟩ :=
     exists_descentDatum_puncturedSpectrum A κsep Ash hAsh hconnected w V hV
-  have hYfin : IsFinite Y.hom := Y.prop.1
-  have hYet : Etale Y.hom := Y.prop.2
+  have hYfin : AlgebraicGeometry.IsFinite Y.hom := Y.prop.1
+  have hYet : AlgebraicGeometry.Etale Y.hom := Y.prop.2
   obtain ⟨W₀, hWfin, hWet, ⟨α⟩⟩ := exists_finiteEtale_of_descentDatum
-    (Spec.map (CommRingCat.ofHom (algebraMap A Ash))) D
-    (by rw [hDover]; exact inferInstanceAs (IsFinite Y.hom))
-    (by rw [hDover]; exact inferInstanceAs (Etale Y.hom))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash))) D
+    (by rw [hDover]; exact inferInstanceAs (AlgebraicGeometry.IsFinite Y.hom))
+    (by rw [hDover]; exact inferInstanceAs (AlgebraicGeometry.Etale Y.hom))
   have βY := pullbackIsoOfCanonicalIso α ≪≫ eqToIso hDover
   refine ⟨MorphismProperty.Over.mk ⊤ W₀.hom ⟨hWfin, hWet⟩, ⟨?_⟩⟩
   refine (finiteEtaleBaseChangeFactorIso
-      (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_ puncturedSpectrum A)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_ puncturedSpectrum A)
       (puncturedSpectrum A).ι
-      (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A).ι
-      (Spec.map (CommRingCat.ofHom (algebraMap A Ash)))
-      (morphismRestrict_ι _ _)).app _ ≪≫ ?_
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A).ι
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)))
+      (AlgebraicGeometry.morphismRestrict_ι _ _)).app _ ≪≫ ?_
   refine (finiteEtaleBaseChange
-    (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A).ι).mapIso ?_ ≪≫ ε
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A).ι).mapIso ?_ ≪≫ ε
   exact MorphismProperty.Over.isoMk ((Over.forget _).mapIso βY) (Over.w βY.hom)
 
 /-! ### The restriction to `U` is the canonical datum of the given cover -/
@@ -194,20 +196,20 @@ namespace DescentDatum
 
 section StepEight
 
-variable {T₀ B : Scheme.{u}} {f : T₀ ⟶ B} {U : B.Opens} {Y : FiniteEtaleOver T₀}
+variable {T₀ B : AlgebraicGeometry.Scheme.{u}} {f : T₀ ⟶ B} {U : B.Opens} {Y : FiniteEtaleOver T₀}
   {V : FiniteEtaleOver U.toScheme}
   (ε : (finiteEtaleBaseChange (f ⁻¹ᵁ U).ι).obj Y ≅ (finiteEtaleBaseChange (f ∣_ U)).obj V)
   (hff : (finiteEtaleBaseChange ((pullback.fst f f ≫ f) ⁻¹ᵁ U).ι).FullyFaithful)
 
 /-- `AlgebraicGeometry.DescentDatum.gluingPullbackIsoOfFstSndIso` for
 `AlgebraicGeometry.gluingIsoPullbackFstSnd`. -/
-abbrev gluingDatumIso : pullback (Y.hom ≫ f) f ≅ pullback f (Y.hom ≫ f) :=
+abbrev gluingDatumIso : Limits.pullback (Y.hom ≫ f) f ≅ Limits.pullback f (Y.hom ≫ f) :=
   gluingPullbackIsoOfFstSndIso f Y (gluingIsoPullbackFstSnd f U Y V ε hff)
 
 /-- If `u₂` is the action of `z₂` on `u₁` for `AlgebraicGeometry.DescentDatum.gluingDatumIso`,
 where `z₁` and `z₂` lie over one point of `U`, then `u₂` and `u₁` have the same transport to `V`
 along `ε`. -/
-theorem transportPoint_actPullback_gluingIsoPullbackFstSnd {Z : Scheme.{u}}
+theorem transportPoint_actPullback_gluingIsoPullbackFstSnd {Z : AlgebraicGeometry.Scheme.{u}}
     (u₁ u₂ : Z ⟶ Y.left) (z₁ z₂ : Z ⟶ (f ⁻¹ᵁ U).toScheme)
     (hz : z₁ ≫ (f ∣_ U) = z₂ ≫ (f ∣_ U))
     (hu₁ : u₁ ≫ Y.hom = z₁ ≫ (f ⁻¹ᵁ U).ι)
@@ -251,7 +253,7 @@ theorem transportPoint_actPullback_gluingIsoPullbackFstSnd {Z : Scheme.{u}}
   rw [transportPoint_congr ε huu rfl hu₂ (transportPointSymm_comp_hom ε _ _ hp),
     transportPoint_transportPointSymm]
 
-variable [Unramified Y.hom] [IsSeparated Y.hom]
+variable [Unramified Y.hom] [AlgebraicGeometry.IsSeparated Y.hom]
   (hdense : DenseRange (((tripleY (Over.mk Y.hom) (f := f) ≫ f) ⁻¹ᵁ U).ι).base)
 
 /-- `AlgebraicGeometry.DescentDatum.ofGluingIsoPullbackFstSnd`, abbreviated. -/
@@ -272,7 +274,7 @@ abbrev resBaseDatumProj :
 def resBaseDatumIso :
     (resBaseDatum ε hff hdense).over ≅ (Over.pullback (f ∣_ U)).obj (Over.mk V.hom) :=
   (baseOpenPullbackFunctor f U).objIso _ ≪≫
-    (MorphismProperty.Over.forget (finiteEtale : MorphismProperty Scheme.{u}) ⊤
+    (MorphismProperty.Over.forget (finiteEtale : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊤
       (f ⁻¹ᵁ U).toScheme).mapIso ε
 
 /-- The identification of the scheme of the restricted datum, on underlying schemes. -/
@@ -287,7 +289,7 @@ lemma resBaseDatumProj_comp_hom :
 
 /-- The point of `V` determined by a generalized point of the restricted datum is the transport
 along `ε` of its two components. -/
-lemma resBaseDatum_transportPoint {Z : Scheme.{u}} (m : Z ⟶ (resBaseDatum ε hff hdense).over.left)
+lemma resBaseDatum_transportPoint {Z : AlgebraicGeometry.Scheme.{u}} (m : Z ⟶ (resBaseDatum ε hff hdense).over.left)
     (hm : (m ≫ (resBaseDatumProj ε hff hdense) ≫ finiteEtaleBaseChangeProj (f ⁻¹ᵁ U).ι Y) ≫ Y.hom
       = (m ≫ (resBaseDatumProj ε hff hdense) ≫
         ((finiteEtaleBaseChange (f ⁻¹ᵁ U).ι).obj Y).hom) ≫ (f ⁻¹ᵁ U).ι) :
@@ -360,10 +362,10 @@ lemma resBaseDatum_gluing_comp_proj :
         pullback.snd (f ∣_ U) ((resBaseDatum ε hff hdense).over.hom ≫ (f ∣_ U)) ≫
         resBaseDatumProj ε hff hdense ≫
         ((finiteEtaleBaseChange (f ⁻¹ᵁ U).ι).obj Y).hom) ≫ (f ⁻¹ᵁ U).ι) ≫ f := by
-    have e1 : ∀ {W' : Scheme.{u}} (t : W' ⟶ (f ⁻¹ᵁ U).toScheme),
+    have e1 : ∀ {W' : AlgebraicGeometry.Scheme.{u}} (t : W' ⟶ (f ⁻¹ᵁ U).toScheme),
         (t ≫ (f ⁻¹ᵁ U).ι) ≫ f = (t ≫ (f ∣_ U)) ≫ U.ι := by
       intro W' t
-      rw [Category.assoc, Category.assoc, morphismRestrict_ι f U]
+      rw [Category.assoc, Category.assoc, AlgebraicGeometry.morphismRestrict_ι f U]
     have h2 : ((pullback.fst ((resBaseDatum ε hff hdense).over.hom ≫ (f ∣_ U)) (f ∣_ U) ≫
           resBaseDatumProj ε hff hdense ≫
           ((finiteEtaleBaseChange (f ⁻¹ᵁ U).ι).obj Y).hom) ≫ (f ⁻¹ᵁ U).ι) ≫ f
@@ -491,52 +493,52 @@ of `X`. -/
 theorem essImage_finiteEtaleBaseChange_puncturedSpectrum
     (hAsh : Stacks.StrictHenselization.IsStrictHenselization A κsep Ash)
     (hconnected : _root_.IsConnected ({closedPoint Ash}ᶜ : Set (PrimeSpectrum Ash)))
-    [QuasiCompact (puncturedSpectrum A).ι]
+    [AlgebraicGeometry.QuasiCompact (puncturedSpectrum A).ι]
     (w : GeometricPoint
-      (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A).toScheme)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A).toScheme)
     (V : FiniteEtaleOver (puncturedSpectrum A).toScheme)
-    (hV : IsFiniteCoproductOfTerminal
+    (hV : CategoryTheory.IsFiniteCoproductOfTerminal
       ((finiteEtaleBaseChange
-        (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_ puncturedSpectrum A)).obj V)) :
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_ puncturedSpectrum A)).obj V)) :
     (finiteEtaleBaseChange (puncturedSpectrum A).ι).essImage V := by
   obtain ⟨hflat, hsurj⟩ :=
     flat_and_surjective_specMap_algebraMap_of_isStrictHenselization A κsep Ash hAsh
-  have hfl : Flat (Spec.map (CommRingCat.ofHom (algebraMap A Ash))) := hflat
-  have hsu : Surjective (Spec.map (CommRingCat.ofHom (algebraMap A Ash))) := hsurj
-  have : ConnectedSpace (Spec (CommRingCat.of Ash)) := connectedSpace_spec_of_isLocalRing Ash
+  have hfl : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash))) := hflat
+  have hsu : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash))) := hsurj
+  have : ConnectedSpace (AlgebraicGeometry.Spec (CommRingCat.of Ash)) := connectedSpace_spec_of_isLocalRing Ash
   have hcU : ConnectedSpace (puncturedSpectrum A).toScheme :=
     connectedSpace_puncturedSpectrum_of_isStrictHenselization A κsep Ash hAsh hconnected
-  have : ConnectedSpace (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A) :=
+  have : ConnectedSpace (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A) :=
     connectedSpace_preimage_puncturedSpectrum_of_isStrictHenselization A κsep Ash hAsh hconnected
   have hne : ({closedPoint A}ᶜ : Set (PrimeSpectrum A)).Nonempty := by
     obtain ⟨x⟩ := hcU.toNonempty
     exact ⟨x.val, x.property⟩
   obtain ⟨Y, ⟨ε⟩⟩ := essImage_finiteEtaleBaseChange_of_isFiniteCoproductOfTerminal
-    (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A).ι w hV
-  have hYfin : IsFinite Y.hom := Y.prop.1
-  have hYet : Etale Y.hom := Y.prop.2
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A).ι w hV
+  have hYfin : AlgebraicGeometry.IsFinite Y.hom := Y.prop.1
+  have hYet : AlgebraicGeometry.Etale Y.hom := Y.prop.2
   have : Unramified Y.hom := inferInstance
-  have : IsSeparated Y.hom := inferInstance
-  have : Flat (Over.mk Y.hom).hom := inferInstanceAs (Flat Y.hom)
+  have : AlgebraicGeometry.IsSeparated Y.hom := inferInstance
+  have : AlgebraicGeometry.Flat (Over.mk Y.hom).hom := inferInstanceAs (AlgebraicGeometry.Flat Y.hom)
   have hff := (fullyFaithful_finiteEtaleBaseChange_pullback_puncturedSpectrum A κsep Ash hAsh
     hconnected).some
   have hdense := (isDominant_preimage_puncturedSpectrum_ι_of_flat A hne
     (DescentDatum.tripleY (Over.mk Y.hom)
-      (f := Spec.map (CommRingCat.ofHom (algebraMap A Ash))) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap A Ash)))).denseRange
+      (f := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash))) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)))).denseRange
   obtain ⟨W₀, hWfin, hWet, ⟨α⟩⟩ := exists_finiteEtale_of_descentDatum
-    (Spec.map (CommRingCat.ofHom (algebraMap A Ash)))
-    (DescentDatum.ofGluingIsoPullbackFstSnd (Spec.map (CommRingCat.ofHom (algebraMap A Ash)))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)))
+    (DescentDatum.ofGluingIsoPullbackFstSnd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)))
       (puncturedSpectrum A) Y V ε hff hdense)
-    (inferInstanceAs (IsFinite Y.hom)) (inferInstanceAs (Etale Y.hom))
-  have : Surjective (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_ puncturedSpectrum A) :=
-    IsZariskiLocalAtTarget.restrict hsu _
+    (inferInstanceAs (AlgebraicGeometry.IsFinite Y.hom)) (inferInstanceAs (AlgebraicGeometry.Etale Y.hom))
+  have : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_ puncturedSpectrum A) :=
+    AlgebraicGeometry.IsZariskiLocalAtTarget.restrict hsu _
   obtain ⟨θ⟩ := DescentData.nonempty_iso_of_canonicalFunctor_iso
-    (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_ puncturedSpectrum A)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_ puncturedSpectrum A)
     ((DescentData.canonicalDatumPullbackIso
-        (DescentDatum.baseOpenPullbackFunctor (Spec.map (CommRingCat.ofHom (algebraMap A Ash)))
+        (DescentDatum.baseOpenPullbackFunctor (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)))
           (puncturedSpectrum A)) W₀).symm ≪≫
-      (DescentDatum.baseOpenPullbackFunctor (Spec.map (CommRingCat.ofHom (algebraMap A Ash)))
+      (DescentDatum.baseOpenPullbackFunctor (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)))
         (puncturedSpectrum A)).functor.mapIso α ≪≫
       DescentDatum.resBaseDatumIsoCanonical ε hff hdense)
   exact ⟨MorphismProperty.Over.mk ⊤ W₀.hom ⟨hWfin, hWet⟩,
@@ -556,21 +558,21 @@ is exact: `π₁(U) → π₁(X)` is surjective, the composite is trivial, and t
 theorem isExactSequence_etaleFundamentalGroupMap_puncturedSpectrum_of_quasiCompact
     (hAsh : Stacks.StrictHenselization.IsStrictHenselization A κsep Ash)
     (hconnected : _root_.IsConnected ({closedPoint Ash}ᶜ : Set (PrimeSpectrum Ash)))
-    [QuasiCompact (puncturedSpectrum A).ι]
+    [AlgebraicGeometry.QuasiCompact (puncturedSpectrum A).ι]
     (w : GeometricPoint
-      (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A).toScheme) :
-    letI : ConnectedSpace (Spec (CommRingCat.of A)) := connectedSpace_spec_of_isLocalRing A
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A).toScheme) :
+    letI : ConnectedSpace (AlgebraicGeometry.Spec (CommRingCat.of A)) := connectedSpace_spec_of_isLocalRing A
     letI : ConnectedSpace (puncturedSpectrum A).toScheme :=
       connectedSpace_puncturedSpectrum_of_isStrictHenselization A κsep Ash hAsh hconnected
     letI : ConnectedSpace
-        (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A) :=
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A) :=
       connectedSpace_preimage_puncturedSpectrum_of_isStrictHenselization A κsep Ash hAsh
         hconnected
     IsExactSequence
       (etaleFundamentalGroupMap
-        (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_ puncturedSpectrum A) w)
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_ puncturedSpectrum A) w)
       (etaleFundamentalGroupMap (puncturedSpectrum A).ι
-        (w.map (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_ puncturedSpectrum A))) :=
+        (w.map (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ∣_ puncturedSpectrum A))) :=
   isExactSequence_etaleFundamentalGroupMap_puncturedSpectrum A κsep Ash hAsh hconnected w
     (fun V hV ↦
       essImage_finiteEtaleBaseChange_puncturedSpectrum A κsep Ash hAsh hconnected w V hV)
@@ -578,3 +580,4 @@ theorem isExactSequence_etaleFundamentalGroupMap_puncturedSpectrum_of_quasiCompa
 end AlgebraicGeometry
 
 end
+end Stacks

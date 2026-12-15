@@ -174,15 +174,17 @@ aside supplies by Formal Spaces, Lemma 0AN2, is likewise not needed: the only pl
 * [Stacks Project, Tag 0GDA](https://stacks.math.columbia.edu/tag/0GDA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Base change of rig-surjectivity along a representable morphism -/
 
@@ -346,13 +348,13 @@ theorem factorsAdicCompleteDvrPoints_of_rigEtaleDiagonal
     IsLocallyOfFiniteType.of_isPullback B S hS sq hft
   have hSpfR : IsLocallyNoetherian B S hS (formalSpectrum D) :=
     hSpfNoeth R hRadic hRcomplete D
-  have hW : IsLocallyNoetherian B S hS (pullback pt f) := h0AQ8 sq hSpfR hft
+  have hW : IsLocallyNoetherian B S hS (Limits.pullback pt f) := h0AQ8 sq hSpfR hft
   -- `X ×_Y X` and `W ×_{Spf R} W` are locally Noetherian by Stacks 0AQ8.
   have hfstff : IsLocallyOfFiniteType B S hS (pullback.fst f f) :=
     IsLocallyOfFiniteType.of_isPullback B S hS (IsPullback.of_hasPullback f f) hft
-  have hXX : IsLocallyNoetherian B S hS (pullback f f) :=
+  have hXX : IsLocallyNoetherian B S hS (Limits.pullback f f) :=
     h0AQ8 (IsPullback.of_hasPullback f f) hX hft
-  have hWW : IsLocallyNoetherian B S hS (pullback (pullback.fst pt f) (pullback.fst pt f)) :=
+  have hWW : IsLocallyNoetherian B S hS (Limits.pullback (pullback.fst pt f) (pullback.fst pt f)) :=
     h0AQ8 (isPullback_selfPullbackMap sq).flip hSpfR
       (IsLocallyOfFiniteType.comp B S hS _ _ hfstff hft)
   -- The comparison morphism is a base change of the adic point, hence representable.
@@ -369,7 +371,7 @@ theorem factorsAdicCompleteDvrPoints_of_rigEtaleDiagonal
     IsRigSurjective.of_isPullback_of_representable B S hS sqd hmrep hdiagSurj
   -- Stacks 0GD9 for the base change.
   obtain ⟨W', ι, _hι, _hιflat, huniv, hdich⟩ :=
-    h0GD9 R hRadic hRcomplete D (pullback pt f) (pullback.fst pt f) hW hp₁ft hdEtale hdSurj
+    h0GD9 R hRadic hRcomplete D (Limits.pullback pt f) (pullback.fst pt f) hW hp₁ft hdEtale hdSurj
   -- The lift of the point to the fibre product is flat over `R`, so factors through `W'`.
   have hliftfst : sq.lift (formalSpectrumMap hRweak e) x hx.symm ≫ pullback.fst pt f =
       formalSpectrumMap hRweak e := sq.lift_fst _ _ _
@@ -422,3 +424,4 @@ theorem isRigSurjective_iff_factorsAdicCompleteDvrPoints_of_diagonal
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

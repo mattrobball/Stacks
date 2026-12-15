@@ -88,13 +88,15 @@ proved; this one is not asserted by any tag attribute.
 * [Stacks Project, Tag 08RA](https://stacks.math.columbia.edu/tag/08RA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe u v
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-- **Stacks Project, Tag 08RA.** The degree-zero homology of the cotangent complex of a
 surjective ring map vanishes: it is the module of Kähler differentials, which is zero. -/
@@ -739,3 +741,4 @@ end Surjective
 end CommAlgCat
 
 end
+end Stacks

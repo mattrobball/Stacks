@@ -39,6 +39,7 @@ vanish in positive degrees ([Stacks, Tag 07KW]).
 * [Stacks Project, Tag 07KW](https://stacks.math.columbia.edu/tag/07KW)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -48,7 +49,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -154,3 +155,4 @@ theorem isZero_homology_rightDerivedLimit_finiteLevelSections_of_injective
 end Crystalline
 
 end
+end Stacks

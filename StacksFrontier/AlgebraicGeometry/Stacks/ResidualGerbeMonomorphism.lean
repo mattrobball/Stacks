@@ -115,15 +115,17 @@ category of algebraic spaces over `S` into a monomorphism of the underlying pres
 * [Stacks Project, Tag 07AN](https://stacks.math.columbia.edu/tag/07AN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The unit of the iterated-slice equivalence is vertical.** For an object `V` of a slice
 `(𝒞/T)` the comparison of `V` with its round trip through `𝒞/T.left` lies over the identity of the
@@ -154,7 +156,7 @@ private theorem isHomLift_homFunctor_iteratedSliceUnitIso_hom
     {𝒵 : AlgebraicStacks.{u, w} B S hS} (T : BigFppfOver B S hS)
     (p : schemeStack.{u, w} B S hS T ⟶ 𝒵) (V : Over T) :
     𝒵.val.val.p.IsHomLift (𝟙 ((Over.forget T).obj V))
-      (((CatFiberedInGroupoids.homFunctor p.hom).mapIso
+      (((CategoryTheory.CatFiberedInGroupoids.homFunctor p.hom).mapIso
         ((Over.iteratedSliceEquiv T).unitIso.app V)).hom) := by
   have : (schemeStack.{u, w} B S hS T).val.val.p.IsHomLift (𝟙 ((Over.forget T).obj V))
       (((Over.iteratedSliceEquiv T).unitIso.app V).hom) := by
@@ -179,13 +181,13 @@ theorem exists_vertical_iso_of_section_baseChange
     (y : BigFppfOver B T.left.obj T.left.property ⥤ 𝒵.val.val.obj)
     (G : (BigFppfOver B T.left.obj T.left.property)ᵒᵖ ⥤ Type u)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map T.hom) 𝒵'.val.val.p 𝒵.val.val.p y
-        (CatFiberedInGroupoids.homFunctor f.hom))
-      (presheafOfCategories (G ⋙ typeToCat)).p)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map T.hom) 𝒵'.val.val.p 𝒵.val.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom))
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (a : BigFppfOver B T.left.obj T.left.property) (s : G.obj (op a)) :
-    ∃ (x : 𝒵'.val.val.obj) (i : y.obj a ≅ (CatFiberedInGroupoids.homFunctor f.hom).obj x),
+    ∃ (x : 𝒵'.val.val.obj) (i : y.obj a ≅ (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj x),
       𝒵.val.val.p.IsHomLift (𝟙 ((Over.map T.hom).obj a)) i.hom := by
-  let z : (presheafOfCategories (G ⋙ typeToCat)).obj := ⟨a, ⟨s⟩⟩
+  let z : (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).obj := ⟨a, ⟨s⟩⟩
   let q := e.inv.functor.obj z
   have hqa : q.x = a := Functor.congr_obj e.inv.w z
   refine ⟨q.y, y.mapIso (eqToIso hqa.symm) ≪≫ q.iso, ?_⟩
@@ -208,11 +210,11 @@ theorem nonempty_points_of_sliceTwoFibreProductObject
     (G : (BigFppfOver B T.left.obj T.left.property)ᵒᵖ ⥤ Type u)
     (hG : IsAlgebraicSpace B T.left.obj T.left.property G)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map T.hom) 𝒵'.val.val.p 𝒵.val.val.p y
-        (CatFiberedInGroupoids.homFunctor f.hom))
-      (presheafOfCategories (G ⋙ typeToCat)).p)
-    (A : TwoFibreProductOver (Over.map T.hom) 𝒵'.val.val.p 𝒵.val.val.p y
-      (CatFiberedInGroupoids.homFunctor f.hom))
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map T.hom) 𝒵'.val.val.p 𝒵.val.val.p y
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom))
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
+    (A : CategoryTheory.TwoFibreProductOver (Over.map T.hom) 𝒵'.val.val.p 𝒵.val.val.p y
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom))
     (hfield : IsFieldObject B S hS A.base) :
     Nonempty (Space.points B S hS
       ((spacesOverSmallerBaseFunctor B T.left.obj S T.left.property hS T.hom).obj
@@ -220,7 +222,7 @@ theorem nonempty_points_of_sliceTwoFibreProductObject
   have hfieldW : IsFieldObject B S hS ((Over.map T.hom).obj A.x) := A.hx ▸ hfield
   obtain ⟨q, -, -⟩ := exists_fieldValuedPoint_of_isFieldObject B S hS _ _ hfieldW
     (((spacesOverSmallerBaseFunctorForgetIso B T.left.obj S T.left.property hS T.hom).inv.app
-      ⟨G, hG⟩).app _ ⟨⟨A.x.hom, PresheafOfCategories.sectionOfObj e A rfl⟩, rfl⟩)
+      ⟨G, hG⟩).app _ ⟨⟨A.x.hom, CategoryTheory.PresheafOfCategories.sectionOfObj e A rfl⟩, rfl⟩)
   exact ⟨q.class B S hS _⟩
 
 /-- **An object of the 2-fibre product of `f` with the stack of `T` gives one of the 2-fibre
@@ -236,18 +238,18 @@ The base is unchanged, which is what the consumer needs: it is where the field-o
 theorem exists_sliceTwoFibreProductObject
     {𝒵' 𝒵 : AlgebraicStacks.{u, w} B S hS} (f : 𝒵' ⟶ 𝒵) (T : BigFppfOver B S hS)
     (p : schemeStack.{u, w} B S hS T ⟶ 𝒵)
-    (q : TwoFibreProductOver 𝒵'.val.val.p (schemeStack.{u, w} B S hS T).val.val.p 𝒵.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor p.hom)) :
-    ∃ A : TwoFibreProductOver (Over.map T.hom) 𝒵'.val.val.p 𝒵.val.val.p
-      (T.iteratedSliceBackward ⋙ CatFiberedInGroupoids.homFunctor p.hom)
-      (CatFiberedInGroupoids.homFunctor f.hom),
+    (q : CategoryTheory.TwoFibreProductOver 𝒵'.val.val.p (schemeStack.{u, w} B S hS T).val.val.p 𝒵.val.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor p.hom)) :
+    ∃ A : CategoryTheory.TwoFibreProductOver (Over.map T.hom) 𝒵'.val.val.p 𝒵.val.val.p
+      (T.iteratedSliceBackward ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor p.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom),
       A.base = q.base := by
   have hbase : (Over.forget T).obj q.y = q.base := q.hy
   have hfirst : 𝒵.val.val.p.IsHomLift (𝟙 ((Over.forget T).obj q.y))
-      (((CatFiberedInGroupoids.homFunctor p.hom).mapIso
+      (((CategoryTheory.CatFiberedInGroupoids.homFunctor p.hom).mapIso
         ((Over.iteratedSliceEquiv T).unitIso.app q.y).symm).hom) := by
     have := isHomLift_homFunctor_iteratedSliceUnitIso_hom B S hS T p q.y
-    exact IsHomLift.lift_id_inv 𝒵.val.val.p _ ((CatFiberedInGroupoids.homFunctor p.hom).mapIso
+    exact IsHomLift.lift_id_inv 𝒵.val.val.p _ ((CategoryTheory.CatFiberedInGroupoids.homFunctor p.hom).mapIso
       ((Over.iteratedSliceEquiv T).unitIso.app q.y))
   have hsecond : 𝒵.val.val.p.IsHomLift (𝟙 ((Over.forget T).obj q.y)) q.iso.inv := by
     have : 𝒵.val.val.p.IsHomLift (𝟙 ((Over.forget T).obj q.y)) q.iso.hom := by
@@ -259,7 +261,7 @@ theorem exists_sliceTwoFibreProductObject
             y := q.x
             hx := congrArg Over.mk (Over.w q.y.hom)
             hy := q.hx.trans hbase.symm
-            iso := (CatFiberedInGroupoids.homFunctor p.hom).mapIso
+            iso := (CategoryTheory.CatFiberedInGroupoids.homFunctor p.hom).mapIso
               ((Over.iteratedSliceEquiv T).unitIso.app q.y).symm ≪≫ q.iso.symm
             vertical := ?_ }, hbase⟩
   exact @IsHomLift.comp_of_lift_id _ _ _ _ 𝒵.val.val.p ((Over.forget T).obj q.y) _ _ _ _ _
@@ -315,14 +317,14 @@ theorem locallyEssSurjOnFibers_of_forall_vertical_iso
     (p : schemeStack.{u, w} B S hS T ⟶ 𝒵)
     (hlift : ∀ a : BigFppfOver B T.left.obj T.left.property,
       ∃ (x : 𝒵'.val.val.obj)
-        (i : (T.iteratedSliceBackward ⋙ CatFiberedInGroupoids.homFunctor p.hom).obj a ≅
-          (CatFiberedInGroupoids.homFunctor f.hom).obj x),
+        (i : (T.iteratedSliceBackward ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor p.hom).obj a ≅
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj x),
         𝒵.val.val.p.IsHomLift (𝟙 ((Over.map T.hom).obj a)) i.hom)
     (hflat : AlgebraicStacks.IsFlat B S hS p)
     (hlfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS p)
     (hsurj : IsSurjective B S hS p) :
-    Functor.LocallyEssSurjOnFibers 𝒵.val.isFiberedInGroupoids.isFibered
-      (CatFiberedInGroupoids.homFunctor_comp_p f.hom) (BigFppfOver.topology B S hS) := by
+    CategoryTheory.Functor.LocallyEssSurjOnFibers 𝒵.val.isFiberedInGroupoids.isFibered
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) (BigFppfOver.topology B S hS) := by
   have hfib : 𝒵.val.val.p.IsFibered := 𝒵.val.isFiberedInGroupoids.isFibered
   have hjs : (Set.univ : Set (AlgebraicStacks.points B S hS 𝒵)) =
       ⋃ _ : Unit, Set.range (AlgebraicStacks.pointsMap B S hS p) := by
@@ -339,15 +341,15 @@ theorem locallyEssSurjOnFibers_of_forall_vertical_iso
       (Over.forget T).obj x₀ := congrArg Over.mk (Over.w x₀.hom)
   have hi' : 𝒵.val.val.p.IsHomLift (𝟙 ((Over.forget T).obj x₀)) i.hom := by
     rw [← hax]; exact hi
-  let j : (CatFiberedInGroupoids.homFunctor p.hom).obj x₀ ≅
-      (CatFiberedInGroupoids.homFunctor f.hom).obj x' :=
-    (CatFiberedInGroupoids.homFunctor p.hom).mapIso
+  let j : (CategoryTheory.CatFiberedInGroupoids.homFunctor p.hom).obj x₀ ≅
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj x' :=
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor p.hom).mapIso
       ((Over.iteratedSliceEquiv T).unitIso.app x₀) ≪≫ i
   have hj : 𝒵.val.val.p.IsHomLift (𝟙 ((Over.forget T).obj x₀)) j.hom :=
     @IsHomLift.comp_of_lift_id _ _ _ _ 𝒵.val.val.p ((Over.forget T).obj x₀) _ _ _ _ _
       (isHomLift_homFunctor_iteratedSliceUnitIso_hom B S hS T p x₀) hi'
   have hx₀V : (Over.forget T).obj x₀ = V :=
-    (Functor.congr_obj (CatFiberedInGroupoids.homFunctor_comp_p p.hom) x₀).symm.trans
+    (Functor.congr_obj (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p.hom) x₀).symm.trans
       (IsHomLift.domain_eq 𝒵.val.val.p k α)
   have hjV : 𝒵.val.val.p.IsHomLift (𝟙 V) j.hom := by rw [← hx₀V]; exact hj
   have hjinv : 𝒵.val.val.p.IsHomLift (𝟙 V) j.inv := by
@@ -358,14 +360,14 @@ theorem locallyEssSurjOnFibers_of_forall_vertical_iso
     have := hαl
     exact IsHomLift.comp_lift_id_left 𝒵.val.val.p k α j.inv
   have hx' : 𝒵'.val.val.p.obj x' = V :=
-    (Functor.congr_obj (CatFiberedInGroupoids.homFunctor_comp_p f.hom) x').symm.trans
+    (Functor.congr_obj (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) x').symm.trans
       (IsHomLift.domain_eq 𝒵.val.val.p k (j.inv ≫ α))
   have := hβ
   have : 𝒵.val.val.p.IsStronglyCartesian k (j.inv ≫ α) :=
     𝒵.val.isFiberedInGroupoids.isStronglyCartesian_homLift k (j.inv ≫ α)
   have hcart : 𝒵.val.val.p.IsCartesian k (j.inv ≫ α) :=
     Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian 𝒵.val.val.p k _
-  exact ⟨Functor.Fiber.mk hx', ⟨Functor.fiberIsoOfCartesian k (j.inv ≫ α)
+  exact ⟨Functor.Fiber.mk hx', ⟨CategoryTheory.Functor.fiberIsoOfCartesian k (j.inv ≫ α)
     (Functor.IsPreFibered.pullbackMap x.property k) hcart
     (Functor.IsPreFibered.pullbackMap.IsCartesian x.property k)⟩⟩
 
@@ -384,27 +386,27 @@ theorem isEquivalenceOver_of_isMonomorphism_of_fieldSpectrumCover
     {𝒵' 𝒵 : AlgebraicStacks.{u, w} B S hS} (f : 𝒵' ⟶ 𝒵)
     (hf : AlgebraicStacks.IsMonomorphism B S hS f)
     (T : BigFppfOver B S hS) (kf : Type u) [Field kf]
-    (eT : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of kf))
+    (eT : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of kf))
     (p : schemeStack.{u, w} B S hS T ⟶ 𝒵)
     (hlfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS p)
     (hsurj : IsSurjective B S hS p) (hflat : AlgebraicStacks.IsFlat B S hS p)
     (hne' : Nonempty (AlgebraicStacks.points B S hS 𝒵')) :
-    Nonempty (Functor.IsEquivalenceOver 𝒵'.val.val.p 𝒵.val.val.p
-      (CatFiberedInGroupoids.homFunctor f.hom)) := by
+    Nonempty (CategoryTheory.Functor.IsEquivalenceOver 𝒵'.val.val.p 𝒵.val.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)) := by
   classical
   obtain ⟨z'⟩ := hne'
   -- The 1-morphism `p` read on the slice site at `T`, and an algebraic space representing the
   -- 2-fibre product of `f` with it.
-  have hy : (T.iteratedSliceBackward ⋙ CatFiberedInGroupoids.homFunctor p.hom) ⋙
+  have hy : (T.iteratedSliceBackward ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor p.hom) ⋙
       𝒵.val.val.p = Over.map T.hom :=
-    calc (T.iteratedSliceBackward ⋙ CatFiberedInGroupoids.homFunctor p.hom) ⋙ 𝒵.val.val.p
+    calc (T.iteratedSliceBackward ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor p.hom) ⋙ 𝒵.val.val.p
         = T.iteratedSliceBackward ⋙
-            (CatFiberedInGroupoids.homFunctor p.hom ⋙ 𝒵.val.val.p) := Functor.assoc _ _ _
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor p.hom ⋙ 𝒵.val.val.p) := Functor.assoc _ _ _
       _ = T.iteratedSliceBackward ⋙ (schemeStack.{u, w} B S hS T).val.val.p :=
           congrArg (T.iteratedSliceBackward ⋙ ·)
-            (CatFiberedInGroupoids.homFunctor_comp_p p.hom)
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p.hom)
       _ = Over.map T.hom := Over.iteratedSliceBackward_forget T
-  obtain ⟨G, hG, ⟨e⟩⟩ := hf.1 T (T.iteratedSliceBackward ⋙ CatFiberedInGroupoids.homFunctor p.hom)
+  obtain ⟨G, hG, ⟨e⟩⟩ := hf.1 T (T.iteratedSliceBackward ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor p.hom)
     hy
   let Fy := (spacesOverSmallerBaseFunctor B T.left.obj S T.left.property hS T.hom).obj ⟨G, hG⟩
   have : Mono (algebraicSpaceMap B S hS T Fy).hom :=
@@ -430,19 +432,19 @@ theorem isEquivalenceOver_of_isMonomorphism_of_fieldSpectrumCover
   -- The cover factors through `𝒵'` after every base change.
   have hlift : ∀ a : BigFppfOver B T.left.obj T.left.property,
       ∃ (x : 𝒵'.val.val.obj)
-        (i : (T.iteratedSliceBackward ⋙ CatFiberedInGroupoids.homFunctor p.hom).obj a ≅
-          (CatFiberedInGroupoids.homFunctor f.hom).obj x),
+        (i : (T.iteratedSliceBackward ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor p.hom).obj a ≅
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj x),
         𝒵.val.val.p.IsHomLift (𝟙 ((Over.map T.hom).obj a)) i.hom := fun a =>
     (nonempty_section_of_isIso_algebraicSpaceMap B S hS T G hG hiso a).elim
       (exists_vertical_iso_of_section_baseChange B S hS f T _ G e a)
   -- Full faithfulness is Stacks 05UK, and Stacks 046N concludes.
   obtain ⟨_, _⟩ := full_and_faithful_homFunctor_of_mono_representingMaps B S hS f.hom
     hf.1 fun U z hz H hH he => (Space.mono_hom_iff_mono B S hS _).2 (hf.2 U z hz H hH he)
-  exact (Functor.isEquivalenceOver_iff_locallyEssSurjOnFibers
+  exact (CategoryTheory.Functor.isEquivalenceOver_iff_locallyEssSurjOnFibers
     (isStack_of_isAlgebraicStack.{u, w} B S hS 𝒵'.property)
     (isStack_of_isAlgebraicStack.{u, w} B S hS 𝒵.property)
-    (Functor.IsFibredOneMorphism.of_isFiberedInGroupoids 𝒵.val.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor_comp_p f.hom))).2
+    (CategoryTheory.Functor.IsFibredOneMorphism.of_isFiberedInGroupoids 𝒵.val.isFiberedInGroupoids
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom))).2
     (locallyEssSurjOnFibers_of_forall_vertical_iso B S hS f T p hlift hflat hlfp hsurj)
 
 /-- **Stacks 06MQ.** Let `f : 𝒵' ⟶ 𝒵` be a monomorphism of algebraic stacks over `S` and assume
@@ -458,8 +460,8 @@ theorem isEmpty_points_or_isEquivalenceOver_of_isMonomorphism
     (hf : AlgebraicStacks.IsMonomorphism B S hS f)
     (hcov : HasLocallyOfFinitePresentationFlatFieldSpectrumCover B S hS 𝒵) :
     IsEmpty (AlgebraicStacks.points B S hS 𝒵') ∨
-      Nonempty (Functor.IsEquivalenceOver 𝒵'.val.val.p 𝒵.val.val.p
-        (CatFiberedInGroupoids.homFunctor f.hom)) := by
+      Nonempty (CategoryTheory.Functor.IsEquivalenceOver 𝒵'.val.val.p 𝒵.val.val.p
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)) := by
   rcases isEmpty_or_nonempty (AlgebraicStacks.points B S hS 𝒵') with hempty | hne'
   · exact Or.inl hempty
   obtain ⟨F, p, hlfp, hsurj, hflat⟩ := hcov
@@ -469,3 +471,4 @@ theorem isEmpty_points_or_isEquivalenceOver_of_isMonomorphism
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -41,7 +41,7 @@ namespace LinearMap
 
 /-- **Perfectness is invariant under linear equivalences of the two factors**: if
 `P'(e₁ a, e₂ b) = P(a, b)` for linear equivalences `e₁`, `e₂` and `P'` is perfect, so is `P`. -/
-theorem isPerfPair_of_linearEquiv {k M N M' N' : Type*} [Field k] [AddCommGroup M] [Module k M]
+theorem _root_.Stacks.LinearMap.isPerfPair_of_linearEquiv {k M N M' N' : Type*} [Field k] [AddCommGroup M] [Module k M]
     [AddCommGroup N] [Module k N] [AddCommGroup M'] [Module k M'] [AddCommGroup N']
     [Module k N'] (P : M →ₗ[k] N →ₗ[k] k) (P' : M' →ₗ[k] N' →ₗ[k] k) (e₁ : M ≃ₗ[k] M')
     (e₂ : N ≃ₗ[k] N') (h : ∀ a b, P' (e₁ a) (e₂ b) = P a b) (hP' : P'.IsPerfPair) :
@@ -56,7 +56,7 @@ theorem isPerfPair_of_linearEquiv {k M N M' N' : Type*} [Field k] [AddCommGroup 
 `P'(e₁ a, e₂ b) = u · P(a, b)` for additive equivalences `e₁`, `e₂`, a unit `u` and `P'` is
 perfect, so is `P`. The additive equivalences are then automatically linear, since `P'` is
 nondegenerate. -/
-theorem isPerfPair_of_addEquiv {k M N M' N' : Type*} [Field k] [AddCommGroup M] [Module k M]
+theorem _root_.Stacks.LinearMap.isPerfPair_of_addEquiv {k M N M' N' : Type*} [Field k] [AddCommGroup M] [Module k M]
     [AddCommGroup N] [Module k N] [AddCommGroup M'] [Module k M'] [AddCommGroup N']
     [Module k N'] (P : M →ₗ[k] N →ₗ[k] k) (P' : M' →ₗ[k] N' →ₗ[k] k) (e₁ : M ≃+ M')
     (e₂ : N ≃+ N') (u : kˣ) (h : ∀ a b, P' (e₁ a) (e₂ b) = (u : k) * P a b)
@@ -73,7 +73,7 @@ theorem isPerfPair_of_addEquiv {k M N M' N' : Type*} [Field k] [AddCommGroup M] 
     obtain ⟨a, rfl⟩ := e₁.surjective a'
     simp only [LinearMap.flip_apply, h, map_smul, LinearMap.smul_apply, smul_eq_mul]
     ring
-  refine isPerfPair_of_linearEquiv P P' (e₁.toLinearEquiv h₁)
+  refine Stacks.LinearMap.isPerfPair_of_linearEquiv P P' (e₁.toLinearEquiv h₁)
     ((e₂.toLinearEquiv h₂).trans (LinearEquiv.smulOfUnit u⁻¹)) (fun a b => ?_) hP'
   change P' (e₁ a) ((u⁻¹ : kˣ) • e₂ b) = P a b
   rw [Units.smul_def, map_smul, smul_eq_mul, h, ← mul_assoc, Units.inv_mul, one_mul]

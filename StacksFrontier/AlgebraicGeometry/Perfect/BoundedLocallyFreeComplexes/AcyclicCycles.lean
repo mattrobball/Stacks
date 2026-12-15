@@ -64,7 +64,7 @@ kernel of a short exact sequence.**
 If `P` holds for every term of the `ℤ`-indexed cochain complex `K`, the terms of `K` vanish
 above the degree `b`, and the first term of a short exact sequence satisfies `P` whenever the
 other two do, then `P` holds for the cycles of `K` in every degree. -/
-theorem prop_cycles_of_acyclic_of_boundedAbove (P : C → Prop)
+theorem _root_.Stacks.CochainComplex.prop_cycles_of_acyclic_of_boundedAbove (P : C → Prop)
     (hP : ∀ S : ShortComplex C, S.ShortExact → P S.X₂ → P S.X₃ → P S.X₁)
     (K : CochainComplex C ℤ) (b : ℤ) (hb : ∀ i : ℤ, b < i → IsZero (K.X i))
     (hK : K.Acyclic) (hX : ∀ i : ℤ, P (K.X i)) (n : ℤ) : P (K.cycles n) := by
@@ -78,7 +78,7 @@ theorem prop_cycles_of_acyclic_of_boundedAbove (P : C → Prop)
       (.mk' ((ShortComplex.exact_iff_epi _ rfl).2 ((hb m hm).epi _)) inferInstance
         ((isZero_zero C).epi _)) (hX m) hzero
   have step : ∀ m : ℤ, P (K.cycles (m + 1)) → P (K.cycles m) := fun m h ↦
-    hP _ (K.cyclesShortComplex_shortExact (i := m) (j := m + 1) rfl (hK (m + 1))) (hX m) h
+    hP _ ((Stacks.HomologicalComplex.cyclesShortComplex_shortExact K (i := m) (j := m + 1) rfl (hK (m + 1)))) (hX m) h
   have main : ∀ k : ℕ, P (K.cycles (b + 1 - (k : ℤ))) := by
     intro k
     induction k with

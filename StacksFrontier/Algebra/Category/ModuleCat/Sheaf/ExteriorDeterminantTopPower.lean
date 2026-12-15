@@ -46,7 +46,7 @@ universe u v
 namespace CategoryTheory.Limits
 
 /-- **A coproduct in which every summand but one is zero is that summand.** -/
-noncomputable def sigmaIsoOfIsZero {C : Type u} [Category.{v} C] [HasZeroMorphisms C]
+noncomputable def _root_.Stacks.CategoryTheory.Limits.sigmaIsoOfIsZero {C : Type u} [Category.{v} C] [HasZeroMorphisms C]
     {ι : Type*} [DecidableEq ι] (P : ι → C) [HasCoproduct P] (r : ι)
     (h : ∀ i, i ≠ r → IsZero (P i)) : P r ≅ ∐ P where
   hom := Sigma.ι P r
@@ -65,11 +65,11 @@ noncomputable def sigmaIsoOfIsZero {C : Type u} [Category.{v} C] [HasZeroMorphis
 
 /-- The inclusion of the surviving summand of a coproduct all of whose other summands are zero
 is an isomorphism. -/
-theorem isIso_sigmaι_of_isZero {C : Type u} [Category.{v} C] [HasZeroMorphisms C]
+theorem _root_.Stacks.CategoryTheory.Limits.isIso_sigmaι_of_isZero {C : Type u} [Category.{v} C] [HasZeroMorphisms C]
     {ι : Type*} (P : ι → C) [HasCoproduct P] (r : ι)
     (h : ∀ i, i ≠ r → IsZero (P i)) : IsIso (Sigma.ι P r) :=
   open scoped Classical in
-  inferInstanceAs (IsIso (sigmaIsoOfIsZero P r h).hom)
+  inferInstanceAs (IsIso (Stacks.CategoryTheory.Limits.sigmaIsoOfIsZero P r h).hom)
 
 end CategoryTheory.Limits
 
@@ -125,42 +125,42 @@ open AlgebraicGeometry
 /-- The coproduct over the degrees of the degreewise exterior annihilators, which is what
 `SheafOfModules.TensorExteriorSymmetricAlgebras.determinant` is, written out as a named
 instantiation of Mathlib's instance. -/
-theorem hasCoproduct_exteriorAnnihilator {C : Type u} [Category.{v} C]
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.hasCoproduct_exteriorAnnihilator {C : Type u} [Category.{v} C]
     {J : GrothendieckTopology C}
     [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
     {Osharp : Sheaf J CommRingCat.{u}}
     [J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasWeakSheafify J AddCommGrpCat.{u}]
-    {F : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp)}
-    (A : TensorExteriorSymmetricAlgebras J F) :
+    {F : SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)}
+    (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras J F) :
     HasCoproduct (fun n : ℕ => (A.exteriorAnnihilator n).toSheafOfModules) := inferInstance
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {F : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) F)
+  {F : SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) F)
 
 section Top
 
-variable (r : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r]
+variable (r : ℕ) [Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r]
 
 /-- **At the rank every local section of `⋀ʳ F` is exterior annihilated.** -/
-theorem isExteriorAnnihilated_of_rank {U : (Opens ↥X)ᵒᵖ}
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.isExteriorAnnihilated_of_rank {U : (Opens ↥X)ᵒᵖ}
     (z : ToType ((A.exteriorPower r).val.obj U)) : A.IsExteriorAnnihilated r z := by
   intro V f m
-  exact (wedgeGen_eq_zero_iff r V m _).mp <|
+  exact (Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.wedgeGen_eq_zero_iff r V m _).mp <|
     Stacks.SheafOfModules.TopWedge.exteriorPower_eq_zero_of_lt A r (r + 1) (by omega) V _
 
 /-- The degree-`r` exterior annihilator of a sheaf of modules of constant rank `r` is the whole
 of `⋀ʳ F`. -/
-theorem exteriorAnnihilator_eq_top : A.exteriorAnnihilator r = ⊤ :=
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.exteriorAnnihilator_eq_top : A.exteriorAnnihilator r = ⊤ :=
   le_antisymm le_top fun _ z _ => A.isExteriorAnnihilated_of_rank r z
 
 /-- **The inclusion of the degree-`r` exterior annihilator into `⋀ʳ F` is an isomorphism**, for
 `F` of constant rank `r`. -/
-instance isIso_exteriorAnnihilator_ι : IsIso (A.exteriorAnnihilator r).ι := by
-  rw [AlgebraicGeometry.SheafOfModules.isIso_iff_bijective_stalkMap]
+instance _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.isIso_exteriorAnnihilator_ι : IsIso (A.exteriorAnnihilator r).ι := by
+  rw [Stacks.AlgebraicGeometry.SheafOfModules.isIso_iff_bijective_stalkMap]
   intro x
   refine ⟨?_, ?_⟩
-  · exact (AlgebraicGeometry.SheafOfModules.mono_iff_injective_stalkMap
+  · exact (Stacks.AlgebraicGeometry.SheafOfModules.mono_iff_injective_stalkMap
       (A.exteriorAnnihilator r).ι).1 inferInstance x
   · intro ξ
     obtain ⟨U, hx, t, rfl⟩ :=
@@ -168,10 +168,10 @@ instance isIso_exteriorAnnihilator_ι : IsIso (A.exteriorAnnihilator r).ι := by
     refine ⟨TopCat.Presheaf.germ (A.exteriorAnnihilator r).toSheafOfModules.val.presheaf U x hx
       (show ToType ((A.exteriorAnnihilator r).toSheafOfModules.val.presheaf.obj (op U)) from
         ⟨t, A.isExteriorAnnihilated_of_rank r t⟩), ?_⟩
-    exact AlgebraicGeometry.SheafOfModules.stalkMap_germ _ x (A.exteriorAnnihilator r).ι U hx _
+    exact Stacks.AlgebraicGeometry.SheafOfModules.stalkMap_germ _ x (A.exteriorAnnihilator r).ι U hx _
 
 /-- **`⋀ʳ F` is the degree-`r` summand of `det(F)`**, for `F` of constant rank `r`. -/
-noncomputable def exteriorPowerIsoAnnihilator :
+noncomputable def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.exteriorPowerIsoAnnihilator :
     A.exteriorPower r ≅ (A.exteriorAnnihilator r).toSheafOfModules :=
   (asIso (A.exteriorAnnihilator r).ι).symm
 
@@ -181,11 +181,11 @@ end Top
 
 section Vanishing
 
-variable (r : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r]
+variable (r : ℕ) [Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r]
   (x : ↥X)
 
 /-- **The degreewise annihilator in the stalk vanishes away from the rank.** -/
-theorem part_stalk_eq_bot (n : ℕ) (hn : n ≠ r) :
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.part_stalk_eq_bot (n : ℕ) (hn : n ≠ r) :
     Stacks.ExteriorAnnihilator.part (ToType (TopCat.Presheaf.stalk Osharp.obj x))
       (ToType (TopCat.Presheaf.stalk F.val.presheaf x)) n = ⊥ := by
   obtain ⟨e⟩ := Stacks.SheafOfModules.TopWedge.nonempty_stalkLinearEquiv_finsupp F r x
@@ -206,17 +206,17 @@ theorem part_stalk_eq_bot (n : ℕ) (hn : n ≠ r) :
     exact Stacks.ExteriorAnnihilator.part_eq_bot_of_free_of_ne n (by rw [hrank]; exact hn)
 
 /-- Every germ of the degree-`n` exterior annihilator vanishes when `n` is not the rank. -/
-theorem subsingleton_stalk_exteriorAnnihilator (n : ℕ) (hn : n ≠ r) :
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.subsingleton_stalk_exteriorAnnihilator (n : ℕ) (hn : n ≠ r) :
     Subsingleton (ToType (TopCat.Presheaf.stalk
       (A.exteriorAnnihilator n).toSheafOfModules.val.presheaf x)) := by
   have key : ∀ a : ToType (TopCat.Presheaf.stalk
       (A.exteriorAnnihilator n).toSheafOfModules.val.presheaf x), a = 0 := by
     intro a
-    refine injective_submoduleStalkι x ?_
+    refine Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.injective_submoduleStalkι x ?_
     rw [map_zero]
     obtain ⟨U, hx, s, rfl⟩ := TopCat.Presheaf.exists_germ_eq
       (A.exteriorAnnihilator n).toSheafOfModules.val.presheaf a
-    rw [submoduleStalkι_germ x U hx s]
+    rw [Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.submoduleStalkι_germ x U hx s]
     refine A.germ_eq_zero_of_germWedge_eq_zero x n hx _ ?_
     have hmem : A.exteriorPowerStalkEquiv n x
         (Stacks.SheafOfModules.germ (A.exteriorPower n) x hx
@@ -226,12 +226,12 @@ theorem subsingleton_stalk_exteriorAnnihilator (n : ℕ) (hn : n ≠ r) :
       (Stacks.ExteriorAnnihilator.mem_part_iff _).mpr fun μ =>
         A.mul_germWedge_eq_zero_of_isExteriorAnnihilated x n hx _ (Subtype.property s) μ
     exact congrArg Subtype.val
-      ((Submodule.mem_bot _).1 ((part_stalk_eq_bot r x n hn).le hmem))
+      ((Submodule.mem_bot _).1 ((Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.part_stalk_eq_bot r x n hn).le hmem))
   exact ⟨fun a b => (key a).trans (key b).symm⟩
 
 /-- **The degree-`n` exterior annihilator of a sheaf of modules of constant rank `r` vanishes
 for `n ≠ r`.** -/
-theorem isZero_exteriorAnnihilator (n : ℕ) (hn : n ≠ r) :
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.isZero_exteriorAnnihilator (n : ℕ) (hn : n ≠ r) :
     IsZero ((A.exteriorAnnihilator n).toSheafOfModules) :=
   (IsZero.iff_id_eq_zero _).2
     (Stacks.SheafOfModules.TopWedge.id_eq_zero_of_subsingleton_stalk _
@@ -243,33 +243,33 @@ end Vanishing
 
 section Iso
 
-variable (r : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r]
+variable (r : ℕ) [Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r]
 
 /-- The degree-`r` summand of `det(F)` is the whole of it, for `F` of constant rank `r`. -/
-instance isIso_determinantSummand : IsIso (A.determinantSummand r) :=
+instance _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.isIso_determinantSummand : IsIso (A.determinantSummand r) :=
   have := A.hasCoproduct_exteriorAnnihilator
-  isIso_sigmaι_of_isZero (fun n : ℕ => (A.exteriorAnnihilator n).toSheafOfModules) r
+  Stacks.CategoryTheory.Limits.isIso_sigmaι_of_isZero (fun n : ℕ => (A.exteriorAnnihilator n).toSheafOfModules) r
     fun n hn => A.isZero_exteriorAnnihilator r n hn
 
 /-- **The determinant at constant rank.** For a sheaf of modules `F` which is
 finite locally free of constant rank `r`, the determinant `det(F)` — the annihilator of the
 degree-one part of the exterior algebra — is the top exterior power `⋀ʳ F`. -/
 @[sga "3 XV 5.7" "special case"]
-noncomputable def determinantIsoExteriorPower : A.exteriorPower r ≅ A.determinant :=
+noncomputable def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.determinantIsoExteriorPower : A.exteriorPower r ≅ A.determinant :=
   A.exteriorPowerIsoAnnihilator r ≪≫ asIso (A.determinantSummand r)
 
 /-- The identification `⋀ʳ F ≅ det(F)` is the inverse of the inclusion of the degree-`r`
 annihilator, followed by the degree-`r` summand inclusion of the determinant. -/
-theorem determinantIsoExteriorPower_hom :
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.determinantIsoExteriorPower_hom :
     (A.determinantIsoExteriorPower r).hom =
       (asIso (A.exteriorAnnihilator r).ι).inv ≫ A.determinantSummand r := rfl
 
 /-- The inclusion of the degree-`r` annihilator into `⋀ʳ F`, composed with the identification
 `⋀ʳ F ≅ det(F)`, is the degree-`r` summand inclusion. -/
-theorem exteriorAnnihilator_ι_comp_determinantIsoExteriorPower :
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.exteriorAnnihilator_ι_comp_determinantIsoExteriorPower :
     (A.exteriorAnnihilator r).ι ≫ (A.determinantIsoExteriorPower r).hom =
       A.determinantSummand r := by
-  rw [determinantIsoExteriorPower_hom, ← Category.assoc]
+  rw [Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.determinantIsoExteriorPower_hom, ← Category.assoc]
   simp
 
 end Iso

@@ -68,15 +68,17 @@ the site by `AlgebraicGeometry.Space.hasUniversallyBoundedFibers_yoneda_map_iff`
 * [Stacks Project, Tag 03JP](https://stacks.math.columbia.edu/tag/03JP)
 * [Stacks Project, Tag 03JT](https://stacks.math.columbia.edu/tag/03JT)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The implication (2) ⇒ (1) of Stacks 03JT. A reasonable algebraic space over `S` — one all
 of whose étale charts by affine schemes have universally bounded fibres — has a jointly
@@ -89,9 +91,9 @@ theorem exists_boundedEtaleCover_of_isReasonableSpace
     (h : IsReasonableSpace B S hS X) :
     ∃ (I : Type u) (U : I → BigFppfOver B S hS) (φ : ∀ i, yoneda.obj (U i) ⟶ X),
       Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) (Sigma.desc φ) ∧
-      ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (U i)) ∧
+      ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (U i)) ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) (φ i) ∧
         HasUniversallyBoundedFibers B S hS (U i) (φ i) := by
   obtain ⟨U, f, I, W, j, e, hfS, hfE, hWaff, hje, hjimm, hjetale, -⟩ :=
@@ -105,7 +107,7 @@ theorem exists_boundedEtaleCover_of_isReasonableSpace
     obtain ⟨i, y, hy⟩ :=
       exists_sigmaι_eq (fun i ↦ (BigFppfOver.toScheme B S hS).obj (W i)) (e.inv.base x)
     refine ⟨i, y, ?_⟩
-    rw [← hje i, Scheme.Hom.comp_apply, hy, ← Scheme.Hom.comp_apply, e.inv_hom_id]
+    rw [← hje i, AlgebraicGeometry.Scheme.Hom.comp_apply, hy, ← AlgebraicGeometry.Scheme.Hom.comp_apply, e.inv_hom_id]
     rfl
   have hcover : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS)
       (coprodYonedaDesc W U j) :=
@@ -138,13 +140,13 @@ theorem isReasonableSpace_of_boundedEtaleCover
     {I : Type u} (Ui : I → BigFppfOver B S hS) (φ : ∀ i, yoneda.obj (Ui i) ⟶ X)
     (hloc : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) (Sigma.desc φ))
     (hetale : ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (φ i))
     (hbnd : ∀ i, HasUniversallyBoundedFibers B S hS (Ui i) (φ i)) :
     IsReasonableSpace B S hS X := by
   classical
-  have hlas : IsZariskiLocalAtSource (@AlgebraicGeometry.Etale.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Etale)
+  have hlas : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Etale.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Etale)
   have hec : MorphismProperty.IsStableUnderComposition (@AlgebraicGeometry.Etale.{u}) :=
     etale_isStableUnderComposition
   intro U hUaff ψ hψ
@@ -153,28 +155,28 @@ theorem isReasonableSpace_of_boundedEtaleCover
   -- Around every point of the chart, an affine open of a fibre product with a bound over `X`.
   have key : ∀ y : (BigFppfOver.toScheme B S hS).obj U,
       ∃ (W : BigFppfOver B S hS) (ρ : W ⟶ U),
-        Etale ((BigFppfOver.toScheme B S hS).map ρ) ∧
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ρ) ∧
         y ∈ Set.range ((BigFppfOver.toScheme B S hS).map ρ).base ∧
         HasUniversallyBoundedFibers B S hS W (yoneda.map ρ ≫ ψ) := by
     intro y
     obtain ⟨i, z, hz⟩ := exists_point_factor_of_cover B S hS
       (fun i ↦ hψ.rep.pullback (φ i)) (fun i ↦ hψ.rep.fst' (φ i))
       (pullback_family_sieve_cover B S hS ψ Ui φ hloc hψ.rep) y
-    obtain ⟨O, hOaff, hzO, -⟩ := exists_isAffineOpen_mem_and_subset
+    obtain ⟨O, hOaff, hzO, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
       (X := (BigFppfOver.toScheme B S hS).obj (hψ.rep.pullback (φ i))) (x := z) (U := ⊤)
       trivial
-    have hOa : IsAffine O.toScheme := hOaff
+    have hOa : AlgebraicGeometry.IsAffine O.toScheme := hOaff
     refine ⟨openObj B S hS (hψ.rep.pullback (φ i)) O,
       openIncl B S hS (hψ.rep.pullback (φ i)) O ≫ hψ.rep.fst' (φ i), ?_, ?_, ?_⟩
     · rw [Functor.map_comp, toScheme_map_openIncl]
-      exact MorphismProperty.comp_mem _ _ _ (inferInstanceAs (Etale O.ι))
+      exact MorphismProperty.comp_mem _ _ _ (inferInstanceAs (AlgebraicGeometry.Etale O.ι))
         ((hetale i).property ψ (yoneda.map (hψ.rep.snd (φ i))) (hψ.rep.fst' (φ i)) (hsq i).flip)
     · rw [Functor.map_comp, toScheme_map_openIncl]
       exact ⟨⟨z, hzO⟩, hz⟩
-    · have hWEt : Etale ((BigFppfOver.toScheme B S hS).map
+    · have hWEt : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map
           (openIncl B S hS (hψ.rep.pullback (φ i)) O ≫ hψ.rep.snd (φ i))) := by
         rw [Functor.map_comp, toScheme_map_openIncl]
-        exact MorphismProperty.comp_mem _ _ _ (inferInstanceAs (Etale O.ι))
+        exact MorphismProperty.comp_mem _ _ _ (inferInstanceAs (AlgebraicGeometry.Etale O.ι))
           (hψ.property_snd (φ i))
       obtain ⟨hft, hqf⟩ := locallyQuasiFinite_of_etale ((BigFppfOver.toScheme B S hS).map
         (openIncl B S hS (hψ.rep.pullback (φ i)) O ≫ hψ.rep.snd (φ i)))
@@ -237,21 +239,21 @@ theorem isReasonableSpace_of_boundedEtaleCover
   -- The coproduct maps onto the chart, étale and hence flat, so the bound descends.
   let 𝒲 : ((BigFppfOver.toScheme B S hS).obj
       (BigFppfOver.sigmaObj B S hS Wf)).OpenCover :=
-    Scheme.Cover.mkOfCovers _ (fun l ↦ (BigFppfOver.toScheme B S hS).obj (Wf l))
+    AlgebraicGeometry.Scheme.Cover.mkOfCovers _ (fun l ↦ (BigFppfOver.toScheme B S hS).obj (Wf l))
       (fun l ↦ (BigFppfOver.toScheme B S hS).map (BigFppfOver.sigmaIncl B S hS Wf l))
       hincsurj fun l ↦ hincopen l
-  have hsigEt : Etale ((BigFppfOver.toScheme B S hS).map ρsig) := by
-    refine IsZariskiLocalAtSource.of_openCover (𝒰 := 𝒲) fun l ↦ ?_
-    change Etale ((BigFppfOver.toScheme B S hS).map (BigFppfOver.sigmaIncl B S hS Wf l) ≫
+  have hsigEt : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ρsig) := by
+    refine AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover (𝒰 := 𝒲) fun l ↦ ?_
+    change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (BigFppfOver.sigmaIncl B S hS Wf l) ≫
       (BigFppfOver.toScheme B S hS).map ρsig)
     rw [← Functor.map_comp, hfac l]
     exact hρEt l.val
-  have hsigSurj : Surjective ((BigFppfOver.toScheme B S hS).map ρsig) := by
+  have hsigSurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map ρsig) := by
     refine ⟨fun y ↦ ?_⟩
     obtain ⟨l, hl, x, hx⟩ := Set.mem_iUnion₂.mp (ht.ge (Set.mem_univ y))
     refine ⟨(BigFppfOver.toScheme B S hS).map
       (BigFppfOver.sigmaIncl B S hS Wf ⟨l, hl⟩) x, ?_⟩
-    rwa [← Scheme.Hom.comp_apply, ← Functor.map_comp, hfac ⟨l, hl⟩]
+    rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hfac ⟨l, hl⟩]
   exact hasUniversallyBoundedFibers_of_comp_of_surjective_flat B S hS hX ρsig ψ hsigbnd
 
 /-- **Stacks 03JT.** For an algebraic space `X` over `S` the following are equivalent: `(1)`
@@ -265,7 +267,7 @@ theorem isReasonableSpace_iff_exists_boundedEtaleCover
       ∃ (I : Type u) (U : I → BigFppfOver B S hS) (φ : ∀ i, yoneda.obj (U i) ⟶ X),
         Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) (Sigma.desc φ) ∧
         ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) (φ i) ∧
           HasUniversallyBoundedFibers B S hS (U i) (φ i) := by
   refine ⟨fun h ↦ ?_, ?_⟩
@@ -278,3 +280,4 @@ theorem isReasonableSpace_iff_exists_boundedEtaleCover
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -39,10 +39,11 @@ hypotheses, and reach only the level `n - (2+D)c`. Here:
 * [Stacks Project, Tag 0GA6](https://stacks.math.columbia.edu/tag/0GA6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory RestrictedPowerSeries Stacks.LocalCohomology.UniformityIII
-open scoped TensorProduct
+open _root_.CategoryTheory RestrictedPowerSeries Stacks.LocalCohomology.UniformityIII
+open scoped _root_.TensorProduct
 
 namespace Rig
 
@@ -74,7 +75,7 @@ public theorem exists_algHom_lift_of_fiber_le
     {I : Ideal A} (B : AdicFiniteTypeAlgebra.{u, v} A I)
     (P : CompletedPolynomialPresentation I B) (c : ℕ)
     (hExt : ∀ a ∈ I ^ c, ∀ (N : ModuleCat.{max u v} B.carrier)
-      (ξ : DerivedCategory.Ext
+      (ξ : CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj (completedNaiveCotangentComplex B P).cochainComplex)
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} B.carrier) 0).obj N) 1),
       (algebraMap A B.carrier a) • ξ = 0)
@@ -125,7 +126,7 @@ public theorem exists_algHom_lift
     {I : Ideal A} (B : AdicFiniteTypeAlgebra.{u, v} A I)
     (P : CompletedPolynomialPresentation I B) (c : ℕ)
     (hExt : ∀ a ∈ I ^ c, ∀ (N : ModuleCat.{max u v} B.carrier)
-      (ξ : DerivedCategory.Ext
+      (ξ : CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj (completedNaiveCotangentComplex B P).cochainComplex)
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} B.carrier) 0).obj N) 1),
       (algebraMap A B.carrier a) • ξ = 0)
@@ -148,3 +149,4 @@ public theorem exists_algHom_lift
 end Rig
 
 end
+end Stacks

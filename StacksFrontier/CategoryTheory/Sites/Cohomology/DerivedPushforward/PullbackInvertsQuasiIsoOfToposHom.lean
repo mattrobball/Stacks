@@ -85,7 +85,7 @@ open AlgebraicGeometry.RingedToposHom
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
@@ -99,7 +99,7 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
 The cycles sequences of an acyclic complex are short exact with the cycles as third term, so
 Stacks 0G6R keeps each of them short exact after pulling back, and a complex whose cycles
 sequences stay short exact has acyclic image. -/
-theorem acyclic_pullbackComplex_of_isFlat_cycles (f : RingedToposHom X Y)
+theorem acyclic_pullbackComplex_of_isFlat_cycles (f : AlgebraicGeometry.RingedToposHom X Y)
     (K : CochainComplex (SheafOfModules.{w'} (SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hKac : K.Acyclic)
     (hcyc : ∀ n : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{v', u', w', w'} (O := Y.O)
@@ -113,7 +113,7 @@ theorem acyclic_pullbackComplex_of_isFlat_cycles (f : RingedToposHom X Y)
 /-- **Degreewise pullback carries an acyclic K-flat complex with flat terms to an acyclic
 complex.**  The three hypotheses on the complex enter only through Stacks 0G7C, which makes its
 cycles flat; flat cycles are all the splicing argument needs. -/
-theorem acyclic_pullbackComplex_of_kFlat_of_acyclic (f : RingedToposHom X Y)
+theorem acyclic_pullbackComplex_of_kFlat_of_acyclic (f : AlgebraicGeometry.RingedToposHom X Y)
     (K : CochainComplex (SheafOfModules.{w'} (SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hK : CochainComplex.KFlatBifunctor.KFlat (Stacks.SheafOfModules.Tensor.sheafTensor Y.O) K)
     (hflat : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{v', u', w', w'} (O := Y.O) (K.X i))
@@ -141,7 +141,7 @@ degreewise pullback is acyclic; the conclusion is then read off the image of the
 triangle under the triangulated functor `K(f^*)`. -/
 @[stacks 06YY "exactness on K-flat complexes with flat terms, for an arbitrary morphism of
 ringed topoi"]
-theorem pullbackInvertsQuasiIso_isKFlat (f : RingedToposHom X Y) :
+theorem pullbackInvertsQuasiIso_isKFlat (f : AlgebraicGeometry.RingedToposHom X Y) :
     PullbackInvertsQuasiIso f (IsKFlat (Y := Y)) := by
   intro K M s hs hK hM
   obtain ⟨K₀, rfl⟩ := HomotopyCategory.quotient_obj_surjective K
@@ -173,7 +173,7 @@ theorem pullbackInvertsQuasiIso_isKFlat (f : RingedToposHom X Y) :
 /-- **The derived pullback exists along every morphism of ringed topoi.**  The resolving half of
 the datum is Stacks 06YS and the exactness half is `pullbackInvertsQuasiIso_isKFlat`, so
 degreewise pullback followed by localization has an everywhere-defined left derived functor. -/
-theorem hasLeftDerivedFunctor_pullbackOnHomotopy (f : RingedToposHom X Y) :
+theorem hasLeftDerivedFunctor_pullbackOnHomotopy (f : AlgebraicGeometry.RingedToposHom X Y) :
     (pullbackOnHomotopy f).HasLeftDerivedFunctor (quasiIsoTarget (Y := Y)) :=
   pullbackOnHomotopy_hasLeftDerivedFunctor f (IsKFlat (Y := Y))
     (Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.hasResolutions_isKFlat (Y := Y))
@@ -184,16 +184,16 @@ section Triangulated
 attribute [local instance] hasLeftDerivedFunctor_pullbackOnHomotopy
 
 /-- The canonical comparison `Lf^* ⟶ f^*` commutes with the shifts. -/
-instance derivedPullbackComparison_commShift_general (f : RingedToposHom X Y) :
+instance derivedPullbackComparison_commShift_general (f : AlgebraicGeometry.RingedToposHom X Y) :
     NatTrans.CommShift (derivedPullbackComparison f) ℤ :=
-  Functor.IsLeftDerivedFunctor.natTrans_commShift (derivedPullback f)
+  CategoryTheory.Functor.IsLeftDerivedFunctor.natTrans_commShift (derivedPullback f)
     (derivedPullbackComparison f) (quasiIsoTarget (Y := Y)) ℤ
 
 /-- **Tag 06YY, exactness, for an arbitrary morphism of ringed topoi.**  The derived pullback is
 an exact functor of triangulated categories: every morphism of `D(𝒪')` is, up to isomorphism,
 the image of a morphism between K-flat complexes with flat terms, the mapping cone of such a
 morphism is again K-flat with flat terms, and the canonical comparison is invertible there. -/
-theorem derivedPullback_isTriangulated_general (f : RingedToposHom X Y) :
+theorem derivedPullback_isTriangulated_general (f : AlgebraicGeometry.RingedToposHom X Y) :
     (derivedPullback f).IsTriangulated := by
   let W := quasiIsoTarget (Y := Y)
   let P : ObjectProperty (HomotopyCategory
@@ -201,15 +201,15 @@ theorem derivedPullback_isTriangulated_general (f : RingedToposHom X Y) :
       (ComplexShape.up ℤ)) := IsKFlat (Y := Y)
   have hres : HasResolutions (Y := Y) P :=
     Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.hasResolutions_isKFlat (Y := Y)
-  have : (LeftDerivedByResolutions.inclusionLocalizerMorphism W P).HasLeftResolutions :=
+  have : (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism W P).HasLeftResolutions :=
     fun M => by
       obtain ⟨K, hK, s, hs⟩ := hres M
       exact ⟨{ X₁ := ⟨K, hK⟩, w := s, hw := hs }⟩
-  have := LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism W P
-  have := LeftDerivedByResolutions.hasRightCalculusOfFractions_inverseImage_ι W P
+  have := CategoryTheory.LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism W P
+  have := CategoryTheory.LeftDerivedByResolutions.hasRightCalculusOfFractions_inverseImage_ι W P
   have : (P.ι ⋙ DerivedCategory.Qh).IsLocalization (W.inverseImage P.ι) :=
     LocalizerMorphism.IsLocalizedEquivalence.isLocalization
-      (LeftDerivedByResolutions.inclusionLocalizerMorphism W P) DerivedCategory.Qh
+      (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism W P) DerivedCategory.Qh
   have := Localization.essSurj_mapArrow_of_hasRightCalculusOfFractions
     (P.ι ⋙ DerivedCategory.Qh) (W.inverseImage P.ι)
   have hiso : ∀ K, P K → IsIso ((derivedPullbackComparison f).app K) := fun K hK =>
@@ -240,8 +240,8 @@ open Stacks.Sheaves.RingedToposModules (extendScalars extendRestrictScalarsAdjun
 universe v u w v' u' w' v'' u'' w'' t
 namespace AlgebraicGeometry.RingedToposHom
 section Triangle
-variable {X : RingedSite.{u, v, max u v w}} {Y : RingedSite.{u', v', max u' v' w'}}
-  {Z : RingedSite.{u'', v'', w''}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, max u v w}} {Y : Stacks.AlgebraicGeometry.RingedSite.{u', v', max u' v' w'}}
+  {Z : Stacks.AlgebraicGeometry.RingedSite.{u'', v'', w''}}
   [X.J.HasSheafCompose (forget RingCat.{max u v w})]
   [Y.J.HasSheafCompose (forget RingCat.{max u' v' w'})]
   [Z.J.HasSheafCompose (forget RingCat.{w''})]
@@ -253,13 +253,13 @@ variable {X : RingedSite.{u, v, max u v w}} {Y : RingedSite.{u', v', max u' v' w
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{max u v w}]
   [HasSheafify Y.J AddCommGrpCat.{max u' v' w'}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{max u' v' w'}]
-  (F : RingedToposHom Y Z) (G : RingedToposHom X Y)
+  (F : Stacks.AlgebraicGeometry.RingedToposHom Y Z) (G : Stacks.AlgebraicGeometry.RingedToposHom X Y)
 section DerivedPullback
 variable [Y.J.HasSheafCompose (forget AddCommGrpCat.{max u' v' w'})]
   [HasSheafify X.J (Type (max u v w))] [HasSheafify Y.J (Type (max u' v' w'))]
 
 /-- The derived pullback along `f` exists (Tag 06YY). -/
-instance hasLeftDerivedFunctor_pullbackOnHomotopy :
+instance _root_.Stacks.AlgebraicGeometry.RingedToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy :
     (Stacks.Cohomology.DerivedPullbackOfToposHom.pullbackOnHomotopy G).HasLeftDerivedFunctor
       (Stacks.Cohomology.DerivedPullbackOfToposHom.quasiIsoTarget (Y := Y)) :=
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy G

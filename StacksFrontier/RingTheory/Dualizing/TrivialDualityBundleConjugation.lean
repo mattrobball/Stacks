@@ -69,9 +69,10 @@ applied.
 * [Stacks Project, Tag 0BZE](https://stacks.math.columbia.edu/tag/0BZE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex CochainComplex.DerivedTensor
+open _root_.CategoryTheory _root_.CochainComplex CochainComplex.DerivedTensor
 open DifferentialGraded DifferentialGradedModule
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -163,14 +164,14 @@ def derivedTensorBimoduleFunctorIsoCanonical (f : R →+* A) :
     (Functor.associator Lq (Bimodule.derivedTensorFunctor M) E).inv ≫
       Functor.whiskerRight (Bimodule.derivedTensorFunctorCounit M) E
   haveI : LF₂.IsLeftDerivedFunctor α' (quasiIsomorphisms' (baseAlgebra R)) :=
-    Functor.isLeftDerivedFunctor_comp_of_resolutions (quasiIsomorphisms' (baseAlgebra R))
+    CategoryTheory.Functor.isLeftDerivedFunctor_comp_of_resolutions (quasiIsomorphisms' (baseAlgebra R))
       (Bimodule.derivedTensorFunctorCounit M) E
       (exists_resolution_map_bijective (baseAlgebra R))
   haveI : (Kq ⋙ Lq).IsLocalization W₂ := degreeZero_localization (R := R) (A := R)
   let α₂ : (Kq ⋙ Lq) ⋙ LF₂ ⟶ Kq ⋙ Bimodule.tensorFunctorToDerivedCategory M ⋙ E :=
     (Functor.associator Kq Lq LF₂).hom ≫ Functor.whiskerLeft Kq α'
   haveI : LF₂.IsLeftDerivedFunctor α₂ W₂ :=
-    Functor.isLeftDerivedFunctor_precomp_whiskering Kq LF₂ α'
+    CategoryTheory.Functor.isLeftDerivedFunctor_precomp_whiskering Kq LF₂ α'
       (quasiIsomorphisms' (baseAlgebra R)) W₂
   let iso : Φ.functor ⋙ (Kq ⋙ Lq) ≅ DerivedCategory.Q ⋙ G :=
     (degreeZeroDerivedFactorization (R := R) (A := R)).symm
@@ -180,8 +181,8 @@ def derivedTensorBimoduleFunctorIsoCanonical (f : R →+* A) :
         ((quasiIsomorphisms' (DifferentialGradedAlgebra.degreeZero R A)).Q ⋙ E) ≪≫
       Functor.isoWhiskerLeft (Bimodule.tensorCompFunctor M) degreeZeroDerivedComponentIso
   let F₁ : CochainComplex (ModuleCat.{u} R) ℤ ⥤ DerivedCategory (ModuleCat.{u} A) :=
-    (extendScalarsLarge.{u, u, u} f ⋙
-      tensorRightLarge.{u, u} (degreeZeroComplex M.rightModule)) ⋙ DerivedCategory.Q
+    (CochainComplex.extendScalarsLarge.{u, u, u} f ⋙
+      CochainComplex.tensorRightLarge.{u, u} (degreeZeroComplex M.rightModule)) ⋙ DerivedCategory.Q
   let e₁ : Φ.functor ⋙ (Kq ⋙ Bimodule.tensorFunctorToDerivedCategory M ⋙ E) ≅ F₁ :=
     Functor.isoWhiskerLeft (degreeZeroTotalFunctor R R) β ≪≫
       Functor.isoWhiskerLeft (degreeZeroTotalFunctor R R)
@@ -223,3 +224,4 @@ theorem nonempty_derivedTensorBimoduleFunctor_iso_canonical (f : R →+* A) :
 end Dualizing
 
 end
+end Stacks

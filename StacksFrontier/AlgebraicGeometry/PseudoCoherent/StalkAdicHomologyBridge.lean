@@ -187,9 +187,9 @@ computing their sheaf-level derived tensor product, and `𝒯` a derived tensor 
 `D(𝒪_{W,z})`. If the stalk at `z` carries `Tot` to the total tensor complex of the stalks of `P`
 and `L`, then it carries the sheaf-level derived tensor product of `P` and `L` to the derived
 tensor product of their stalks over `𝒪_{W,z}`. -/
-theorem nonempty_derivedStalk_derivedTensor_iso
+theorem _root_.Stacks.AlgebraicGeometry.nonempty_derivedStalk_derivedTensor_iso
     (T : DerivedCategory W.Modules ⥤ DerivedCategory W.Modules ⥤ DerivedCategory W.Modules)
-    (𝒯 : CochainComplex.DerivedTensor.DerivedTensorProduct (W.presheaf.stalk z))
+    (𝒯 : Stacks.CochainComplex.DerivedTensor.DerivedTensorProduct (W.presheaf.stalk z))
     (P L Tot : CochainComplex W.Modules ℤ)
     (hP : Stacks.Cohomology.KFlatDerivedPullback.KFlatComplex W.toSheafedSpace P)
     (cmpL : (T.obj (DerivedCategory.Q.obj P)).obj (DerivedCategory.Q.obj L) ≅
@@ -201,37 +201,37 @@ theorem nonempty_derivedStalk_derivedTensor_iso
           (ComplexShape.up ℤ)).obj P)
         (((Stacks.ModuleSkyscraper.modulesStalkFunctor W z).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj L)) :
-    Nonempty ((derivedStalkFunctor z).obj
+    Nonempty ((Stacks.AlgebraicGeometry.derivedStalkFunctor z).obj
         ((T.obj (DerivedCategory.Q.obj P)).obj (DerivedCategory.Q.obj L)) ≅
-      (𝒯.tensor.obj ((derivedStalkFunctor z).obj (DerivedCategory.Q.obj P))).obj
-        ((derivedStalkFunctor z).obj (DerivedCategory.Q.obj L))) :=
+      (𝒯.tensor.obj ((Stacks.AlgebraicGeometry.derivedStalkFunctor z).obj (DerivedCategory.Q.obj P))).obj
+        ((Stacks.AlgebraicGeometry.derivedStalkFunctor z).obj (DerivedCategory.Q.obj L))) :=
   Stacks.DerivedTensor.ExactFunctorComparison.nonempty_mapDerivedCategory_derivedTensor_iso
     (Stacks.ModuleSkyscraper.modulesStalkFunctor W z) T 𝒯 P L Tot cmpL htot
-    (kFlat_modulesStalkFunctor z P hP)
+    (Stacks.AlgebraicGeometry.kFlat_modulesStalkFunctor z P hP)
 
 /-- **The stalk of a vanishing cohomology sheaf vanishes.** If the `i`-th cohomology sheaf of an
 object `X` of `D(𝒪_W)` is zero, then the `i`-th homology of its stalk `X_z` over `𝒪_{W,z}` is
 zero. -/
-theorem isZero_homology_derivedStalk_of_isZero_homology
+theorem _root_.Stacks.AlgebraicGeometry.isZero_homology_derivedStalk_of_isZero_homology
     (X : DerivedCategory W.Modules) (i : ℤ)
     (hX : IsZero ((DerivedCategory.homologyFunctor W.Modules i).obj X)) :
     IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} (W.presheaf.stalk z)) i).obj
-      ((derivedStalkFunctor z).obj X)) :=
+      ((Stacks.AlgebraicGeometry.derivedStalkFunctor z).obj X)) :=
   (Functor.map_isZero (Stacks.ModuleSkyscraper.modulesStalkFunctor W z) hX).of_iso
-    (((Stacks.ModuleSkyscraper.modulesStalkFunctor W z).mapDerivedCategoryHomologyIso i).app X)
+    (((Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Stacks.ModuleSkyscraper.modulesStalkFunctor W z) i)).app X)
 
 /-- A derived tensor product of stalks has vanishing homology if the stalk of a vanishing object
 is isomorphic to it. -/
-private theorem isZero_homology_tensor_of_iso_derivedStalk
-    (𝒯 : CochainComplex.DerivedTensor.DerivedTensorProduct (W.presheaf.stalk z))
+private theorem _root_.Stacks.AlgebraicGeometry.isZero_homology_tensor_of_iso_derivedStalk
+    (𝒯 : Stacks.CochainComplex.DerivedTensor.DerivedTensorProduct (W.presheaf.stalk z))
     (X K F : DerivedCategory W.Modules) (G : DerivedCategory (ModuleCat.{u} (W.presheaf.stalk z)))
     (i : ℤ) (hX : IsZero ((DerivedCategory.homologyFunctor W.Modules i).obj X))
-    (e : (derivedStalkFunctor z).obj X ≅
-      (𝒯.tensor.obj ((derivedStalkFunctor z).obj K)).obj ((derivedStalkFunctor z).obj F))
-    (h : (derivedStalkFunctor z).obj F ≅ G) :
+    (e : (Stacks.AlgebraicGeometry.derivedStalkFunctor z).obj X ≅
+      (𝒯.tensor.obj ((Stacks.AlgebraicGeometry.derivedStalkFunctor z).obj K)).obj ((Stacks.AlgebraicGeometry.derivedStalkFunctor z).obj F))
+    (h : (Stacks.AlgebraicGeometry.derivedStalkFunctor z).obj F ≅ G) :
     IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} (W.presheaf.stalk z)) i).obj
-      ((𝒯.tensor.obj ((derivedStalkFunctor z).obj K)).obj G)) :=
-  (isZero_homology_derivedStalk_of_isZero_homology z X i hX).of_iso
+      ((𝒯.tensor.obj ((Stacks.AlgebraicGeometry.derivedStalkFunctor z).obj K)).obj G)) :=
+  (Stacks.AlgebraicGeometry.isZero_homology_derivedStalk_of_isZero_homology z X i hX).of_iso
     ((DerivedCategory.homologyFunctor _ i).mapIso
       (((𝒯.tensor.obj _).mapIso h).symm ≪≫ e.symm))
 
@@ -239,24 +239,24 @@ private theorem isZero_homology_tensor_of_iso_derivedStalk
 the cohomology sheaves of `K` vanish in all large degrees and each has a finite stalk at `z`
 over the Noetherian ring `𝒪_{W,z}`, then `K_z` is a pseudo-coherent object of
 `D(𝒪_{W,z})`. -/
-theorem isPseudoCoherent_derivedStalk_of_finite_stalk_homology
+theorem _root_.Stacks.AlgebraicGeometry.isPseudoCoherent_derivedStalk_of_finite_stalk_homology
     [IsNoetherianRing (W.presheaf.stalk z)] (K : DerivedCategory W.Modules)
     (hbdd : ∃ b : ℤ, ∀ i : ℤ, b < i →
       IsZero ((DerivedCategory.homologyFunctor W.Modules i).obj K))
     (hfin : ∀ i : ℤ, Module.Finite (W.presheaf.stalk z)
       ((Stacks.ModuleSkyscraper.modulesStalkFunctor W z).obj
         ((DerivedCategory.homologyFunctor W.Modules i).obj K))) :
-    StacksDraft.PseudoCoherence.IsPseudoCoherent ((derivedStalkFunctor z).obj K) := by
-  refine ((StacksDraft.PseudoCoherence.pseudoCoherent_iff_boundedAbove_finite_homology
-    ((derivedStalkFunctor z).obj K) 0 (W.presheaf.stalk z)).2.1).mpr ⟨?_, fun i => ?_⟩
+    Stacks.PseudoCoherence.IsPseudoCoherent ((Stacks.AlgebraicGeometry.derivedStalkFunctor z).obj K) := by
+  refine ((Stacks.StacksDraft.PseudoCoherence.pseudoCoherent_iff_boundedAbove_finite_homology
+    ((Stacks.AlgebraicGeometry.derivedStalkFunctor z).obj K) 0 (W.presheaf.stalk z)).2.1).mpr ⟨?_, fun i => ?_⟩
   · obtain ⟨b, hb⟩ := hbdd
-    exact ⟨b, fun i hi => isZero_homology_derivedStalk_of_isZero_homology z K i (hb i hi)⟩
+    exact ⟨b, fun i hi => Stacks.AlgebraicGeometry.isZero_homology_derivedStalk_of_isZero_homology z K i (hb i hi)⟩
   · have : Module.Finite (W.presheaf.stalk z)
         ((DerivedCategory.homologyFunctor W.Modules i ⋙
           Stacks.ModuleSkyscraper.modulesStalkFunctor W z).obj K) := hfin i
     exact Module.Finite.equiv
-      (((Stacks.ModuleSkyscraper.modulesStalkFunctor W z).mapDerivedCategoryHomologyIso
-        i).app K).toLinearEquiv.symm
+      (((Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Stacks.ModuleSkyscraper.modulesStalkFunctor W z)
+        i)).app K).toLinearEquiv.symm
 
 /-- **Sheaf-level adic reductions kill the homology of the stalk.** Let `z` be a point of a
 scheme `W` with Noetherian local ring `𝒪_{W,z}`, let `T` be a derived tensor product on
@@ -266,25 +266,25 @@ the `i`-th cohomology sheaf of `T(K, 𝓖 t)` vanishes for every `t`, then `Hⁱ
 
 The hypothesis `hstalk` is the derived form of [Stacks, Tag 01CB]: taking the stalk at `z`
 carries the sheaf-level derived tensor product to the ring-level one. -/
-theorem isZero_homology_derivedStalk_of_isZero_homology_sheafTensor
+theorem _root_.Stacks.AlgebraicGeometry.isZero_homology_derivedStalk_of_isZero_homology_sheafTensor
     [IsNoetherianRing (W.presheaf.stalk z)]
     (T : DerivedCategory W.Modules ⥤ DerivedCategory W.Modules ⥤ DerivedCategory W.Modules)
-    (𝒯 : CochainComplex.DerivedTensor.DerivedTensorProduct (W.presheaf.stalk z))
+    (𝒯 : Stacks.CochainComplex.DerivedTensor.DerivedTensorProduct (W.presheaf.stalk z))
     (hstalk : ∀ E F : DerivedCategory W.Modules,
-      (derivedStalkFunctor z).obj ((T.obj E).obj F) ≅
-        (𝒯.tensor.obj ((derivedStalkFunctor z).obj E)).obj ((derivedStalkFunctor z).obj F))
+      (Stacks.AlgebraicGeometry.derivedStalkFunctor z).obj ((T.obj E).obj F) ≅
+        (𝒯.tensor.obj ((Stacks.AlgebraicGeometry.derivedStalkFunctor z).obj E)).obj ((Stacks.AlgebraicGeometry.derivedStalkFunctor z).obj F))
     (I : Ideal (W.presheaf.stalk z)) (hI : I ≠ ⊤) (𝓖 : ℕ → DerivedCategory W.Modules)
-    (h𝓖 : ∀ t : ℕ, (derivedStalkFunctor z).obj (𝓖 t) ≅
-      (NoetherianAdicCompletion.idealPowerQuotientSystem I).obj (Opposite.op t))
+    (h𝓖 : ∀ t : ℕ, (Stacks.AlgebraicGeometry.derivedStalkFunctor z).obj (𝓖 t) ≅
+      (Stacks.NoetherianAdicCompletion.idealPowerQuotientSystem I).obj (Opposite.op t))
     (K : DerivedCategory W.Modules)
-    (hK : StacksDraft.PseudoCoherence.IsPseudoCoherent ((derivedStalkFunctor z).obj K)) (i : ℤ)
+    (hK : Stacks.PseudoCoherence.IsPseudoCoherent ((Stacks.AlgebraicGeometry.derivedStalkFunctor z).obj K)) (i : ℤ)
     (hvan : ∀ t : ℕ, IsZero ((DerivedCategory.homologyFunctor W.Modules i).obj
       ((T.obj K).obj (𝓖 t)))) :
     IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} (W.presheaf.stalk z)) i).obj
-      ((derivedStalkFunctor z).obj K)) := by
+      ((Stacks.AlgebraicGeometry.derivedStalkFunctor z).obj K)) := by
   refine Stacks.PseudoCoherent.AdicCompletion.isZero_homology_of_isZero_homology_derivedReduction
     _ I hI _ 𝒯 hK i fun t => ?_
-  exact isZero_homology_tensor_of_iso_derivedStalk z 𝒯 _ _ _ _ i (hvan t) (hstalk K (𝓖 t))
+  exact Stacks.AlgebraicGeometry.isZero_homology_tensor_of_iso_derivedStalk z 𝒯 _ _ _ _ i (hvan t) (hstalk K (𝓖 t))
     (h𝓖 t)
 
 /-- **Sheaf-level adic reductions kill the homology of the stalk, with only the underived
@@ -295,10 +295,10 @@ perfect complex, `Tot t` computes its sheaf-level derived tensor product with `�
 
 The ring-level K-flat comparison and the K-flatness of the stalk of `P` are discharged, not
 assumed. -/
-theorem isZero_homology_derivedStalk_of_isZero_homology_tensorComplex
+theorem _root_.Stacks.AlgebraicGeometry.isZero_homology_derivedStalk_of_isZero_homology_tensorComplex
     [IsNoetherianRing (W.presheaf.stalk z)]
     (T : DerivedCategory W.Modules ⥤ DerivedCategory W.Modules ⥤ DerivedCategory W.Modules)
-    (𝒯 : CochainComplex.DerivedTensor.DerivedTensorProduct (W.presheaf.stalk z))
+    (𝒯 : Stacks.CochainComplex.DerivedTensor.DerivedTensorProduct (W.presheaf.stalk z))
     (P : CochainComplex W.Modules ℤ)
     (hP : Stacks.Cohomology.KFlatDerivedPullback.KFlatComplex W.toSheafedSpace P)
     (I : Ideal (W.presheaf.stalk z)) (hI : I ≠ ⊤)
@@ -312,18 +312,18 @@ theorem isZero_homology_derivedStalk_of_isZero_homology_tensorComplex
           (ComplexShape.up ℤ)).obj P)
         (((Stacks.ModuleSkyscraper.modulesStalkFunctor W z).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj (𝓛 t)))
-    (h𝓛 : ∀ t : ℕ, (derivedStalkFunctor z).obj (DerivedCategory.Q.obj (𝓛 t)) ≅
-      (NoetherianAdicCompletion.idealPowerQuotientSystem I).obj (Opposite.op t))
-    (hK : StacksDraft.PseudoCoherence.IsPseudoCoherent
-      ((derivedStalkFunctor z).obj (DerivedCategory.Q.obj P))) (i : ℤ)
+    (h𝓛 : ∀ t : ℕ, (Stacks.AlgebraicGeometry.derivedStalkFunctor z).obj (DerivedCategory.Q.obj (𝓛 t)) ≅
+      (Stacks.NoetherianAdicCompletion.idealPowerQuotientSystem I).obj (Opposite.op t))
+    (hK : Stacks.PseudoCoherence.IsPseudoCoherent
+      ((Stacks.AlgebraicGeometry.derivedStalkFunctor z).obj (DerivedCategory.Q.obj P))) (i : ℤ)
     (hvan : ∀ t : ℕ, IsZero ((DerivedCategory.homologyFunctor W.Modules i).obj
       ((T.obj (DerivedCategory.Q.obj P)).obj (DerivedCategory.Q.obj (𝓛 t))))) :
     IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} (W.presheaf.stalk z)) i).obj
-      ((derivedStalkFunctor z).obj (DerivedCategory.Q.obj P))) := by
+      ((Stacks.AlgebraicGeometry.derivedStalkFunctor z).obj (DerivedCategory.Q.obj P))) := by
   refine Stacks.PseudoCoherent.AdicCompletion.isZero_homology_of_isZero_homology_derivedReduction
     _ I hI _ 𝒯 hK i fun t => ?_
-  obtain ⟨e⟩ := nonempty_derivedStalk_derivedTensor_iso z T 𝒯 P (𝓛 t) (Tot t) hP (cmpL t) (htot t)
-  exact isZero_homology_tensor_of_iso_derivedStalk z 𝒯 _ _ _ _ i (hvan t) e (h𝓛 t)
+  obtain ⟨e⟩ := Stacks.AlgebraicGeometry.nonempty_derivedStalk_derivedTensor_iso z T 𝒯 P (𝓛 t) (Tot t) hP (cmpL t) (htot t)
+  exact Stacks.AlgebraicGeometry.isZero_homology_tensor_of_iso_derivedStalk z 𝒯 _ _ _ _ i (hvan t) e (h𝓛 t)
 
 end AlgebraicGeometry
 

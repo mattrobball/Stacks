@@ -69,8 +69,8 @@ namespace Stacks.Curves
 
 /-- The multicross ring with two branches over a field is reduced, being a subring of a product
 of power series rings. -/
-theorem isReduced_multicross (K : Type u) [Field K] : IsReduced ↥(multicross K 2) := by
-  have : IsReduced (Fin 2 → PowerSeries K) := inferInstance
+theorem isReduced_multicross (K : Type u) [Field K] : _root_.IsReduced ↥(multicross K 2) := by
+  have : _root_.IsReduced (Fin 2 → PowerSeries K) := inferInstance
   exact isReduced_of_injective (multicross K 2).subtype Subtype.val_injective
 
 /-- If the completed local ring at a point of a locally Noetherian scheme over a field is the
@@ -78,15 +78,15 @@ two-branch multicross ring, then the local ring at that point is reduced. -/
 theorem isReduced_stalk_of_hasMulticrossCompletion (K : Type u) [Field K] (Y : Scheme.{u})
     [Y.Over (Spec (.of K))] [IsLocallyNoetherian Y] (y : Y)
     (hy : HasMulticrossCompletion K Y y 2) :
-    IsReduced (Y.presheaf.stalk y) := by
+    _root_.IsReduced (Y.presheaf.stalk y) := by
   let R := Y.presheaf.stalk y
   let kToStalk : K →+* R :=
     ((Scheme.ΓSpecIso (.of K)).inv ≫ (Y ↘ Spec (.of K)).appTop ≫
       Y.presheaf.germ ⊤ y trivial).hom
   let _ : Algebra K R := kToStalk.toAlgebra
   let _ : Algebra K ↥(multicross K 2) := multicrossAlgebra K 2
-  have : IsReduced ↥(multicross K 2) := isReduced_multicross K
-  have : IsReduced (AdicCompletion (maximalIdeal R) R) :=
+  have : _root_.IsReduced ↥(multicross K 2) := isReduced_multicross K
+  have : _root_.IsReduced (AdicCompletion (maximalIdeal R) R) :=
     isReduced_of_injective hy.some.toRingHom hy.some.injective
   exact isReduced_of_injective (algebraMap R (AdicCompletion (maximalIdeal R) R))
     (AdicCompletion.of_injective (maximalIdeal R) R)
@@ -96,17 +96,17 @@ hence normal, hence reduced. -/
 theorem isReduced_stalk_of_smoothAt (k : Type u) [Field k] (X : Scheme.{u})
     [X.Over (Spec (.of k))] (x : X)
     (hx : InfinitesimalLifting.SmoothAt (X ↘ Spec (.of k)) x) :
-    IsReduced (X.presheaf.stalk x) := by
+    _root_.IsReduced (X.presheaf.stalk x) := by
   obtain ⟨U, hxU, hs⟩ := hx
   let z : U.toScheme := ⟨x, hxU⟩
   have : Smooth ((X ↘ Spec (.of k)).resLE ⊤ U le_top) := hs
   have : Smooth (U.ι ≫ (X ↘ Spec (.of k))) := by
     rw [← Scheme.Hom.resLE_comp_ι (X ↘ Spec (.of k)) (U := ⊤) (V := U) (e := le_top)]
     infer_instance
-  have : IsNormal U.toScheme :=
-    isNormal_of_isRegular U.toScheme
-      (isRegular_of_smooth_over_field (U.ι ≫ (X ↘ Spec (.of k))))
-  have : IsReduced (U.toScheme.presheaf.stalk z) := inferInstance
+  have : AlgebraicGeometry.IsNormal U.toScheme :=
+    AlgebraicGeometry.isNormal_of_isRegular U.toScheme
+      (AlgebraicGeometry.isRegular_of_smooth_over_field (U.ι ≫ (X ↘ Spec (.of k))))
+  have : _root_.IsReduced (U.toScheme.presheaf.stalk z) := inferInstance
   exact isReduced_of_injective (U.ι.stalkMap z).hom
     (asIso (U.ι.stalkMap z)).commRingCatIsoToRingEquiv.injective
 
@@ -117,7 +117,7 @@ by the projection `X_{k̄} ⟶ X`. -/
 theorem isReduced_stalk_of_isNode (k : Type u) [Field k] (X : Scheme.{u})
     [X.Over (Spec (.of k))] [LocallyOfFiniteType (X ↘ Spec (.of k))] (x : X)
     (hx : IsNode k X x) :
-    IsReduced (X.presheaf.stalk x) := by
+    _root_.IsReduced (X.presheaf.stalk x) := by
   let K := AlgebraicClosure k
   let g : Spec (.of K) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k K))
   let Y := (pullback (X ↘ Spec (.of k)) g : Scheme.{u})
@@ -127,14 +127,14 @@ theorem isReduced_stalk_of_isNode (k : Type u) [Field k] (X : Scheme.{u})
     show LocallyOfFiniteType (pullback.snd (X ↘ Spec (.of k)) g) from inferInstance
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian (Y ↘ Spec (.of K))
   obtain ⟨-, y, hyx, hy⟩ := hx
-  have : IsReduced (Y.presheaf.stalk y) :=
+  have : _root_.IsReduced (Y.presheaf.stalk y) :=
     isReduced_stalk_of_hasMulticrossCompletion K Y y hy.hasMulticrossCompletion
   have hflat : (p.stalkMap y).hom.Flat := Flat.stalkMap p y
   have hfaithful : (p.stalkMap y).hom.FaithfullyFlat := by
     algebraize [(p.stalkMap y).hom]
     exact (@Module.FaithfullyFlat.of_flat_of_isLocalHom _ _ _ _ _ _ _ hflat (p.toLRSHom.prop y) :
       Module.FaithfullyFlat (X.presheaf.stalk (p.base y)) (Y.presheaf.stalk y))
-  have hred : IsReduced (X.presheaf.stalk (p.base y)) :=
+  have hred : _root_.IsReduced (X.presheaf.stalk (p.base y)) :=
     isReduced_of_injective (p.stalkMap y).hom hfaithful.injective
   change p.base y = x at hyx
   rwa [hyx] at hred
@@ -144,14 +144,14 @@ at closed points are reduced. On an affine chart it suffices to check reducednes
 localizing at each maximal ideal, and such a localization is the local ring at a closed point. -/
 @[ega "IV 10.10.4" "Reverse implication"]
 theorem isReduced_of_isReduced_stalk_closedPoints (X : Scheme.{u}) [JacobsonSpace X]
-    (h : ∀ x : X, IsClosed ({x} : Set X) → IsReduced (X.presheaf.stalk x)) :
+    (h : ∀ x : X, IsClosed ({x} : Set X) → _root_.IsReduced (X.presheaf.stalk x)) :
     AlgebraicGeometry.IsReduced X := by
   apply +allowSynthFailures @AlgebraicGeometry.IsReduced.of_openCover X X.affineCover
   intro i
   let Y := X.affineCover.X i
   let f := X.affineCover.f i
   let R := Γ(Y, ⊤)
-  have hR : IsReduced R := by
+  have hR : _root_.IsReduced R := by
     apply isReduced_ofLocalizationMaximal R
     intro J hJ
     let y : Y := Y.isoSpec.inv ⟨J, hJ.isPrime⟩
@@ -173,8 +173,8 @@ theorem isReduced_of_isReduced_stalk_closedPoints (X : Scheme.{u}) [JacobsonSpac
     have hfy : IsClosed ({f.base y} : Set X) := by
       change y ∈ f.base ⁻¹' closedPoints X
       rwa [f.isOpenEmbedding.preimage_closedPoints]
-    have : IsReduced (X.presheaf.stalk (f.base y)) := h (f.base y) hfy
-    have : IsReduced (Y.presheaf.stalk y) :=
+    have : _root_.IsReduced (X.presheaf.stalk (f.base y)) := h (f.base y) hfy
+    have : _root_.IsReduced (Y.presheaf.stalk y) :=
       isReduced_of_injective (asIso (f.stalkMap y)).inv.hom
         (asIso (f.stalkMap y)).symm.commRingCatIsoToRingEquiv.injective
     have htop : IsAffineOpen (⊤ : Y.Opens) := isAffineOpen_top Y

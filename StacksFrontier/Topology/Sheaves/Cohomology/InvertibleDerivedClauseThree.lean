@@ -71,7 +71,7 @@ sectionwise bijectivity of the component map
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open Stacks.SheafOfModules.RingSheafProductFactor StrictlyPerfect
+open Stacks.SheafOfModules.RingSheafProductFactor _root_.Stacks.StrictlyPerfect
 open Stacks.SheafOfModules.DerivedMonoidal
 
 universe u d
@@ -139,7 +139,7 @@ This is one implication between clauses of the tag and not the tag, so it carrie
 `@[stacks]` attribute: the converse `(3) ⟹ (2)`, the equivalence `(1) ⟺ (2)`'s remaining
 direction `(1) ⟹ (2)`, and the perfectness conclusion are stated elsewhere. -/
 public theorem hasLocalInvertibleDegree_of_hasInvertibleModuleDecomposition
-    [inst : HasDerivedCategory.{d} (Mod X.sheaf)] (M : DerivedModules X.sheaf)
+    [inst : HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.sheaf)] (M : DerivedModules X.sheaf)
     (hM : HasInvertibleModuleDecomposition X M)
     (hloc : ∀ x : X.carrier, IsLocalRing (X.presheaf.stalk x)) :
     HasLocalInvertibleDegree M := by
@@ -154,10 +154,10 @@ public theorem hasLocalInvertibleDegree_of_hasInvertibleModuleDecomposition
   · let _i1 : HasCoproducts.{u} (DerivedModules X.sheaf) :=
       Stacks.SmallDerivedCategory.hasCoproducts_derivedCategory _
     let _i2 : PreservesColimitsOfShape (Discrete (ULift.{u} ℤ))
-        (DerivedCategory.Q (C := Mod X.sheaf)) :=
+        (DerivedCategory.Q (C := SheafOfModules.DerivedMonoidal.Mod X.sheaf)) :=
       Stacks.SmallDerivedCategory.derivedCategoryQ_preservesCoproducts _ _
-    let _i3 : PreservesColimitsOfShape (Discrete ℤ) (DerivedCategory.Q (C := Mod X.sheaf)) :=
-      preservesColimitsOfShape_discrete_shrink.{u} _ _
+    let _i3 : PreservesColimitsOfShape (Discrete ℤ) (DerivedCategory.Q (C := SheafOfModules.DerivedMonoidal.Mod X.sheaf)) :=
+      CategoryTheory.Limits.preservesColimitsOfShape_discrete_shrink.{u} _ _
     exact ⟨(CochainComplex.derivedCoproductIso
       (fun n : ℤ => (D.toOXMod n).obj (H n))).symm ≪≫ eM.symm⟩
 

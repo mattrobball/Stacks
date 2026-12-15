@@ -47,15 +47,17 @@ reduction.
 * [Stacks Project, Tag 0GBB](https://stacks.math.columbia.edu/tag/0GBB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Consequences of the coproduct criterion -/
 
@@ -141,11 +143,12 @@ theorem isLocallyCountablyIndexed_pullback_of_atlasChartLocality_unconditional
     (h0AJ2 : HasFormalAffineChartPullbacks B S hS)
     (h0AJ3f : HasFormalChartPullbacks B S hS f) (h0AJ3g : HasFormalChartPullbacks B S hS g)
     (hPaff : AffineChartFibreProductStable B S hS (IsCountablyIndexed B S hS))
-    (hset : SatisfiesSetTheoreticCondition B S hS (pullback f g)) :
-    IsLocallyCountablyIndexed B S hS (pullback f g) :=
+    (hset : SatisfiesSetTheoreticCondition B S hS (Limits.pullback f g)) :
+    IsLocallyCountablyIndexed B S hS (Limits.pullback f g) :=
   isLocallyCountablyIndexed_pullback_of_atlasChartLocality B S hS f g hX hY hZ
     h0AJ2 (coproductsRepresentableEtale B S hS) h0AJ3f h0AJ3g hPaff hset
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

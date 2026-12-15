@@ -51,12 +51,14 @@ and `map_iso` identifies it with the functor's action.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v
 
 namespace Module.FiniteLength
+open scoped _root_.Module
 /-- Isomorphic modules have the same length. -/
 public lemma moduleLength_eq_of_equiv {R : Type u} {M N : Type v}
     [CommRing R] [IsLocalRing R] [AddCommGroup M] [Module R M]
@@ -541,3 +543,4 @@ public noncomputable def determinantFunctor (R : Type u) [CommRing R] [IsLocalRi
 end Module.FiniteLength
 
 end
+end Stacks

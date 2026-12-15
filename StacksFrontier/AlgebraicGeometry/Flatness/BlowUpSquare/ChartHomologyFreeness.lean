@@ -49,9 +49,10 @@ All in the namespace `AlgebraicGeometry.ComplexAndDivisorSituation`.
 * [Stacks Project, Tag 0GT1](https://stacks.math.columbia.edu/tag/0GT1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StrictlyPerfect
 open Stacks.AlgebraicGeometry.ReflexiveEquivalence
 
 attribute [local instance 10] HasDerivedCategory.standard
@@ -59,12 +60,13 @@ attribute [local instance 10] HasDerivedCategory.standard
 universe u d
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Stalks of a restriction to an open subscheme -/
 
 /-- The stalk of `F|_W` at `w` is free over the local ring of `W` if and only if the stalk of `F`
 at the image of `w` is free over the local ring of the ambient scheme. -/
-private theorem free_restrict_stalk_iff {X W : Scheme.{u}} (j : W ⟶ X) [IsOpenImmersion j]
+private theorem free_restrict_stalk_iff {X W : AlgebraicGeometry.Scheme.{u}} (j : W ⟶ X) [AlgebraicGeometry.IsOpenImmersion j]
     (F : X.Modules) (w : W) :
     Module.Free (W.presheaf.stalk w) ((F.restrict j).presheaf.stalk w) ↔
       Module.Free (X.presheaf.stalk (j w)) (F.presheaf.stalk (j w)) :=
@@ -87,18 +89,18 @@ the stalk at `p` of the associated quasi-coherent sheaf on `Spec A` is free over
 of `Spec A` there. -/
 private theorem free_localizedModule_of_free_tilde_stalk {A : CommRingCat.{u}}
     (N : ModuleCat.{u} A) (p : PrimeSpectrum A)
-    (h : letI := AlgebraicGeometry.Scheme.Modules.moduleStalkPresheaf (tilde N) p
-      Module.Free ((Spec A).presheaf.stalk p) ((tilde N).presheaf.stalk p)) :
+    (h : letI := AlgebraicGeometry.Scheme.Modules.moduleStalkPresheaf (AlgebraicGeometry.tilde N) p
+      Module.Free ((AlgebraicGeometry.Spec A).presheaf.stalk p) ((AlgebraicGeometry.tilde N).presheaf.stalk p)) :
     Module.Free (Localization.AtPrime p.asIdeal) (LocalizedModule p.asIdeal.primeCompl N) := by
-  let _inst := AlgebraicGeometry.Scheme.Modules.moduleStalkPresheaf (tilde N) p
-  let eR : (Spec A).presheaf.stalk p ≃+* Localization.AtPrime p.asIdeal :=
-    (StructureSheaf.stalkIso A p).symm.toRingEquiv
-  let _ : Module (Localization.AtPrime p.asIdeal) ((tilde N).presheaf.stalk p) :=
+  let _inst := AlgebraicGeometry.Scheme.Modules.moduleStalkPresheaf (AlgebraicGeometry.tilde N) p
+  let eR : (AlgebraicGeometry.Spec A).presheaf.stalk p ≃+* Localization.AtPrime p.asIdeal :=
+    (AlgebraicGeometry.StructureSheaf.stalkIso A p).symm.toRingEquiv
+  let _ : Module (Localization.AtPrime p.asIdeal) ((AlgebraicGeometry.tilde N).presheaf.stalk p) :=
     Module.compHom _ eR.symm.toRingHom
   have _hp : RingHomInvPair eR.toRingHom eR.symm.toRingHom := RingHomInvPair.of_ringEquiv eR
   have _hp' : RingHomInvPair eR.symm.toRingHom eR.toRingHom :=
     RingHomInvPair.of_ringEquiv_symm eR
-  let eScalar : (tilde N).presheaf.stalk p ≃ₛₗ[eR.toRingHom] (tilde N).presheaf.stalk p :=
+  let eScalar : (AlgebraicGeometry.tilde N).presheaf.stalk p ≃ₛₗ[eR.toRingHom] (AlgebraicGeometry.tilde N).presheaf.stalk p :=
     { toFun := id
       invFun := id
       left_inv := fun _ => rfl
@@ -107,21 +109,21 @@ private theorem free_localizedModule_of_free_tilde_stalk {A : CommRingCat.{u}}
       map_smul' a z := by
         change a • z = eR.symm (eR a) • z
         simp }
-  have hTloc : Module.Free (Localization.AtPrime p.asIdeal) ((tilde N).presheaf.stalk p) := by
-    have _hfree : Module.Free ((Spec A).presheaf.stalk p) ((tilde N).presheaf.stalk p) := h
+  have hTloc : Module.Free (Localization.AtPrime p.asIdeal) ((AlgebraicGeometry.tilde N).presheaf.stalk p) := by
+    have _hfree : Module.Free ((AlgebraicGeometry.Spec A).presheaf.stalk p) ((AlgebraicGeometry.tilde N).presheaf.stalk p) := h
     exact Module.Free.of_equiv eScalar
   have _htower : IsScalarTower A (Localization.AtPrime p.asIdeal)
-      ((tilde N).presheaf.stalk p) :=
+      ((AlgebraicGeometry.tilde N).presheaf.stalk p) :=
     .of_algebraMap_smul fun r m => by
       change eR.symm (algebraMap A _ r) • m = r • m
-      rw [show eR.symm (algebraMap A _ r) = (StructureSheaf.toStalk A p).hom r from
-        (StructureSheaf.stalkIso A p).commutes r]
+      rw [show eR.symm (algebraMap A _ r) = (AlgebraicGeometry.StructureSheaf.toStalk A p).hom r from
+        (AlgebraicGeometry.StructureSheaf.stalkIso A p).commutes r]
       rfl
   let eLoc : LocalizedModule p.asIdeal.primeCompl N
-      ≃ₗ[Localization.AtPrime p.asIdeal] (tilde N).presheaf.stalk p :=
+      ≃ₗ[Localization.AtPrime p.asIdeal] (AlgebraicGeometry.tilde N).presheaf.stalk p :=
     LinearEquiv.extendScalarsOfIsLocalization p.asIdeal.primeCompl _
       (IsLocalizedModule.linearEquiv p.asIdeal.primeCompl
-        (LocalizedModule.mkLinearMap p.asIdeal.primeCompl N) (tilde.toStalk N p).hom)
+        (LocalizedModule.mkLinearMap p.asIdeal.primeCompl N) (AlgebraicGeometry.tilde.toStalk N p).hom)
   exact Module.Free.of_equiv eLoc.symm
 
 namespace ComplexAndDivisorSituation
@@ -143,13 +145,13 @@ variable {S : ComplexAndDivisorSituation.{u, d}}
 
 /-- Restriction of `𝒪_X`-modules along the inclusion of the chart. -/
 public abbrev restrictToChart (C : AffineChart S) : S.X.Modules ⥤ C.U.val.toScheme.Modules :=
-  Scheme.Modules.restrictFunctor C.U.val.ι
+  AlgebraicGeometry.Scheme.Modules.restrictFunctor C.U.val.ι
 
 /-- Passage from `Γ(X, U)`-modules to `𝒪_U`-modules through the isomorphism
 `U ≅ Spec Γ(X, U)`. -/
 public abbrev chartTilde (C : AffineChart S) :
     ModuleCat Γ(S.X, C.U) ⥤ C.U.val.toScheme.Modules :=
-  tilde.functor Γ(S.X, C.U) ⋙ Scheme.Modules.restrictFunctor C.U.property.isoSpec.hom
+  AlgebraicGeometry.tilde.functor Γ(S.X, C.U) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor C.U.property.isoSpec.hom
 
 /-- The comparison, in the derived category of `𝒪_U`-modules, between the restriction of the
 derived object of the situation and the complex of the chart. -/
@@ -170,10 +172,10 @@ public def chartHomologyIso (C : AffineChart S) (i : ℤ) :
         ((DerivedCategory.homologyFunctor (OXMod S.X.toRingedSpace) i).obj S.M) ≅
       (chartTilde C).obj ((HomologicalComplex.homologyFunctor (ModuleCat Γ(S.X, C.U))
         (ComplexShape.up ℤ) i).obj C.complex.toCochainComplex) :=
-  (((restrictToChart C).mapDerivedCategoryHomologyIso i).app S.M).symm ≪≫
+  (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (restrictToChart C) i)).app S.M).symm ≪≫
     (DerivedCategory.homologyFunctor C.U.val.toScheme.Modules i).mapIso
       (representsDerivedIso C) ≪≫
-    ((chartTilde C).mapDerivedCategoryHomologyIso i).app
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (chartTilde C) i)).app
       (DerivedCategory.Q.obj C.complex.toCochainComplex) ≪≫
     (chartTilde C).mapIso ((DerivedCategory.homologyFunctorFactors
       (ModuleCat Γ(S.X, C.U)) i).app C.complex.toCochainComplex)
@@ -208,3 +210,4 @@ end ComplexAndDivisorSituation
 end AlgebraicGeometry
 
 end
+end Stacks

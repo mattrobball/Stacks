@@ -358,7 +358,7 @@ theorem mem_augmentationIdealSq_iff_forall_eval_mem {ι : Type*} [Finite ι] {g 
       rw [← RingHom.comp_apply, finiteAugmentation_comp_quotientAlgebraMap, hy0], by
       rw [← quotientAlgebraMap_eval h, hy1, map_sum]
       simp [quotientAlgebraMap_single]⟩)
-  have hxy : x = ∑ k, y k * (of (g k) - 1) := ext fun U => by
+  have hxy : x = ∑ k, y k * (GroupHomology.CompletedGroupAlgebra.of (g k) - 1) := GroupHomology.CompletedGroupAlgebra.ext fun U => by
     rw [(hy U).2, map_sum]
     simp
   rw [hxy, augmentationIdealSq, pow_two]

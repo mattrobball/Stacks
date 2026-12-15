@@ -31,18 +31,20 @@ morphisms, which keeps the rewrites from having to match proof terms inside a
 * [Stacks Project, Tag 057I](https://stacks.math.columbia.edu/tag/057I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.ConnectedComponentSection
+open scoped _root_.AlgebraicGeometry
 
 /-- Over a set `V` on which the two tautological sections of the base change of `f` along
 `Z ×_Y Z ⟶ Y` select the same fibrewise connected component, the sectioned locus of
 `X ×_Y Z ⟶ Z` is invariant under the canonical relation of `X ×_Y Z ⟶ X`. -/
-theorem locus_compat_of_cross_agree {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Z ⟶ Y) (σ : Z ⟶ X)
+theorem locus_compat_of_cross_agree {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Z ⟶ Y) (σ : Z ⟶ X)
     (hσ : σ ≫ f = g)
     (hk₀ : (pullback.fst g g ≫ σ) ≫ f = pullback.fst g g ≫ g)
     (hk₁ : (pullback.snd g g ≫ σ) ≫ f = pullback.fst g g ≫ g)
@@ -74,12 +76,12 @@ theorem locus_compat_of_cross_agree {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Z �
           rw [ht₀]
   have hbasept : (pullback.fst g g ≫ g)
       ((pullback.snd f (pullback.fst g g ≫ g)) (t r)) ∈ V := by
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, hmor, Scheme.Hom.comp_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hmor, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact hr
   have hpt₀ : m₀ (t r) = pullback.fst (pullback.fst f g) (pullback.fst f g) r := by
-    rw [← Scheme.Hom.comp_apply, ht₀]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ht₀]
   have hpt₁ : m₁ (t r) = pullback.snd (pullback.fst f g) (pullback.fst f g) r := by
-    rw [← Scheme.Hom.comp_apply, ht₁]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ht₁]
   rw [← hpt₀, ← hpt₁, ← Set.mem_preimage (f := m₀), ← Set.mem_preimage (f := m₁),
     ← hbase₀, ← hbase₁]
   exact hagree (t r) hbasept
@@ -87,3 +89,4 @@ theorem locus_compat_of_cross_agree {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Z �
 end AlgebraicGeometry.ConnectedComponentSection
 
 end
+end Stacks

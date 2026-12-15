@@ -44,17 +44,19 @@ morphism of quasi-compact and quasi-separated schemes, for arbitrary abelian she
   `ℱ` on `Y_étale` is constructible if and only if `f⁻¹ℱ` is.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Torsion Stacks.ConstantSheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Torsion Stacks.ConstantSheaf
 
 universe u r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 2000] Sheaf.instHasColimitsOfShape Sheaf.instHasFiniteCoproducts
 
@@ -131,7 +133,7 @@ local instance hasWeakSheafify_over_intModule (T : B.Scheme)
 public theorem isConstructibleAbelianSheaf_of_isConstructibleModuleSheaf_int_general (Z : B.Scheme)
     (𝓕 : Sheaf (SmallEtale.topology B Z.obj Z.property) AddCommGrpCat.{u + 1})
     (hF : IsConstructibleModuleSheaf B Z ℤ
-      ((Sheaf.coefficientEquivalence (SmallEtale.topology B Z.obj Z.property)
+      ((CategoryTheory.Sheaf.coefficientEquivalence (SmallEtale.topology B Z.obj Z.property)
         AddCommGrpCat.moduleCatIntEquivalence.{u + 1}).functor.obj 𝓕))
     (hTor : torsionSheafProperty (SmallEtale.topology B Z.obj Z.property) 𝓕) :
     IsConstructibleAbelianSheaf B Z 𝓕 := by
@@ -150,7 +152,7 @@ public theorem isConstructibleAbelianSheaf_of_isConstructibleModuleSheaf_int_gen
     refine ⟨E, hE, ⟨α ≪≫ ?_⟩⟩
     exact ((SmallEtale.topology B (s.piece i).obj (s.piece i).property).overPullback
       (ModuleCat.{u + 1} ℤ) (Vs j)).mapIso
-        ((Sheaf.sheafPullbackCoefficientIso (smallEtaleBaseChange B (s.inclusion i))
+        ((CategoryTheory.Sheaf.sheafPullbackCoefficientIso (smallEtaleBaseChange B (s.inclusion i))
           (SmallEtale.topology B Z.obj Z.property)
           (SmallEtale.topology B (s.piece i).obj (s.piece i).property)
           AddCommGrpCat.moduleCatIntEquivalence.{u + 1}).app 𝓕).symm
@@ -188,21 +190,21 @@ public theorem isConstructibleAbelianSheaf_pullback_iff_of_surjective_general
       (((smallEtaleBaseChange B f).sheafPullback (ModuleCat.{u + 1} ℤ)
         (SmallEtale.topology B Y.obj Y.property)
         (SmallEtale.topology B X.obj X.property)).obj
-        ((Sheaf.coefficientEquivalence (SmallEtale.topology B Y.obj Y.property)
+        ((CategoryTheory.Sheaf.coefficientEquivalence (SmallEtale.topology B Y.obj Y.property)
           AddCommGrpCat.moduleCatIntEquivalence.{u + 1}).functor.obj 𝓕)) :=
     isConstructibleModuleSheaf_of_iso B X ℤ
-      ((Sheaf.sheafPullbackCoefficientIso (smallEtaleBaseChange B f)
+      ((CategoryTheory.Sheaf.sheafPullbackCoefficientIso (smallEtaleBaseChange B f)
         (SmallEtale.topology B Y.obj Y.property) (SmallEtale.topology B X.obj X.property)
         AddCommGrpCat.moduleCatIntEquivalence.{u + 1}).app 𝓕)
       (isConstructibleModuleSheaf_moduleCatIntEquivalence B X _ hF)
   have hulift : IsConstructibleModuleSheaf B X (ULift.{u + 1} ℤ)
       ((smallEtaleModulePullbackFunctor B (ULift.{u + 1} ℤ) f).obj
-        ((Sheaf.coefficientEquivalence (SmallEtale.topology B Y.obj Y.property)
+        ((CategoryTheory.Sheaf.coefficientEquivalence (SmallEtale.topology B Y.obj Y.property)
           ModuleCat.restrictScalarsUliftIntEquivalence.{u + 1, u + 1}).functor.obj
-          ((Sheaf.coefficientEquivalence (SmallEtale.topology B Y.obj Y.property)
+          ((CategoryTheory.Sheaf.coefficientEquivalence (SmallEtale.topology B Y.obj Y.property)
             AddCommGrpCat.moduleCatIntEquivalence.{u + 1}).functor.obj 𝓕))) :=
     isConstructibleModuleSheaf_of_iso B X (ULift.{u + 1} ℤ)
-      ((Sheaf.sheafPullbackCoefficientIso (smallEtaleBaseChange B f)
+      ((CategoryTheory.Sheaf.sheafPullbackCoefficientIso (smallEtaleBaseChange B f)
         (SmallEtale.topology B Y.obj Y.property) (SmallEtale.topology B X.obj X.property)
         ModuleCat.restrictScalarsUliftIntEquivalence.{u + 1, u + 1}).app _)
       (isConstructibleModuleSheaf_uliftIntRestrictScalars B X _ hint)
@@ -217,3 +219,4 @@ end Descent
 end AlgebraicGeometry
 
 end
+end Stacks

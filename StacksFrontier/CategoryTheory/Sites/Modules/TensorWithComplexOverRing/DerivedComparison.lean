@@ -43,14 +43,16 @@ of `x ⊗ φ ↦ (x ⊗ -) ∘ φ`, `AlgebraicGeometry.RingedSite.tensorHomCompa
 * [Stacks Project, Tag 09LS](https://stacks.math.columbia.edu/tag/09LS)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGradedModule CochainComplex.HomComplex
+open _root_.CategoryTheory DifferentialGradedModule CochainComplex.HomComplex
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -178,3 +180,4 @@ theorem tensorHomComparisonDerived_app_comp_counit
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

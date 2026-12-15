@@ -186,9 +186,9 @@ variable (W)
 /-- The bilinear form `(a, b) ↦ ∫_{X × Y} z ∪ pr₁^*a ∪ pr₂^*b`. -/
 def blockForm {X Y : (SmoothProjectiveScheme k).FullSubcategory} {d e : ℕ}
     (hX : IsNonemptyEquidimensional X d)
-    (hY : IsNonemptyEquidimensional Y e) (z : W.H (prod X Y)) (i j : ℤ) :
+    (hY : IsNonemptyEquidimensional Y e) (z : W.H (WeilCohomology.SmoothProjectiveScheme.prod X Y)) (i j : ℤ) :
     W.grade X i →ₗ[F] W.grade Y j →ₗ[F] F :=
-  LinearMap.mk₂ F (fun a b ↦ W.traceProj (prod X Y) (d + e) (isNonemptyEquidimensional_prod hX hY)
+  LinearMap.mk₂ F (fun a b ↦ W.traceProj (WeilCohomology.SmoothProjectiveScheme.prod X Y) (d + e) (isNonemptyEquidimensional_prod hX hY)
       (z * W.pull (fst X Y) a * W.pull (snd X Y) b))
     (fun a a' b ↦ by simp [mul_add, add_mul]) (fun c a b ↦ by simp)
     (fun a b b' ↦ by simp [mul_add]) (fun c a b ↦ by simp)
@@ -196,8 +196,8 @@ def blockForm {X Y : (SmoothProjectiveScheme k).FullSubcategory} {d e : ℕ}
 /-- The value of `blockForm z i j` on `(a, b)` is `∫_{X × Y} z ∪ pr₁^*a ∪ pr₂^*b`. -/
 theorem blockForm_apply {X Y : (SmoothProjectiveScheme k).FullSubcategory} {d e : ℕ}
     (hX : IsNonemptyEquidimensional X d) (hY : IsNonemptyEquidimensional Y e)
-    (z : W.H (prod X Y)) (i j : ℤ) (a : W.grade X i) (b : W.grade Y j) :
-    W.blockForm hX hY z i j a b = W.traceProj (prod X Y) (d + e)
+    (z : W.H (WeilCohomology.SmoothProjectiveScheme.prod X Y)) (i j : ℤ) (a : W.grade X i) (b : W.grade Y j) :
+    W.blockForm hX hY z i j a b = W.traceProj (WeilCohomology.SmoothProjectiveScheme.prod X Y) (d + e)
       (isNonemptyEquidimensional_prod hX hY) (z * W.pull (fst X Y) a * W.pull (snd X Y) b) :=
   rfl
 
@@ -206,7 +206,7 @@ nonempty equidimensional of dimensions `d`, `e`: the class of `H^i(Y)` represent
 `b ↦ ∫_{X × Y} z ∪ pr₁^*a ∪ pr₂^*b` on `H^{2e-i}(Y)` (axiom (A)(b)). -/
 def blockAct (hA : W.PerfectPairing) {X Y : (SmoothProjectiveScheme k).FullSubcategory} {d e : ℕ}
     (hX : IsNonemptyEquidimensional X d) (hY : IsNonemptyEquidimensional Y e)
-    (z : W.H (prod X Y)) (i : ℤ) : W.grade X i →ₗ[F] W.grade Y i :=
+    (z : W.H (WeilCohomology.SmoothProjectiveScheme.prod X Y)) (i : ℤ) : W.grade X i →ₗ[F] W.grade Y i :=
   W.traceDual hA Y hY i ∘ₗ W.blockForm hX hY z i (2 * e - i)
 
 variable {W}
@@ -215,9 +215,9 @@ variable {W}
 for `b ∈ H^{2e-i}(Y)`. -/
 theorem blockAct_spec (hA : W.PerfectPairing) {X Y : (SmoothProjectiveScheme k).FullSubcategory}
     {d e : ℕ} (hX : IsNonemptyEquidimensional X d) (hY : IsNonemptyEquidimensional Y e)
-    (z : W.H (prod X Y)) {i : ℤ} (a : W.grade X i) (b : W.grade Y (2 * e - i)) :
+    (z : W.H (WeilCohomology.SmoothProjectiveScheme.prod X Y)) {i : ℤ} (a : W.grade X i) (b : W.grade Y (2 * e - i)) :
     W.traceProj Y e hY ((W.blockAct hA hX hY z i a : W.H Y) * b) =
-      W.traceProj (prod X Y) (d + e) (isNonemptyEquidimensional_prod hX hY)
+      W.traceProj (WeilCohomology.SmoothProjectiveScheme.prod X Y) (d + e) (isNonemptyEquidimensional_prod hX hY)
         (z * W.pull (fst X Y) a * W.pull (snd X Y) b) :=
   traceProj_traceDual_mul hA Y hY i _ b
 
@@ -225,10 +225,10 @@ theorem blockAct_spec (hA : W.PerfectPairing) {X Y : (SmoothProjectiveScheme k).
 off the complementary degree both sides vanish. -/
 theorem blockAct_spec' (hA : W.PerfectPairing) {X Y : (SmoothProjectiveScheme k).FullSubcategory}
     {d e : ℕ} (hX : IsNonemptyEquidimensional X d) (hY : IsNonemptyEquidimensional Y e)
-    {z : W.H (prod X Y)} (hz : z ∈ W.grade (prod X Y) (2 * d)) {i : ℤ} (a : W.grade X i)
+    {z : W.H (WeilCohomology.SmoothProjectiveScheme.prod X Y)} (hz : z ∈ W.grade (WeilCohomology.SmoothProjectiveScheme.prod X Y) (2 * d)) {i : ℤ} (a : W.grade X i)
     (b : W.H Y) :
     W.traceProj Y e hY ((W.blockAct hA hX hY z i a : W.H Y) * b) =
-      W.traceProj (prod X Y) (d + e) (isNonemptyEquidimensional_prod hX hY)
+      W.traceProj (WeilCohomology.SmoothProjectiveScheme.prod X Y) (d + e) (isNonemptyEquidimensional_prod hX hY)
         (z * W.pull (fst X Y) a * W.pull (snd X Y) b) := by
   induction b using DirectSum.Decomposition.inductionOn (W.grade Y) with
   | zero => simp
@@ -246,10 +246,10 @@ theorem blockAct_spec' (hA : W.PerfectPairing) {X Y : (SmoothProjectiveScheme k)
 /-- The action is characterised by its trace equation. -/
 theorem eq_blockAct_iff (hA : W.PerfectPairing) {X Y : (SmoothProjectiveScheme k).FullSubcategory}
     {d e : ℕ} (hX : IsNonemptyEquidimensional X d) (hY : IsNonemptyEquidimensional Y e)
-    (z : W.H (prod X Y)) {i : ℤ} (a : W.grade X i) (u : W.grade Y i) :
+    (z : W.H (WeilCohomology.SmoothProjectiveScheme.prod X Y)) {i : ℤ} (a : W.grade X i) (u : W.grade Y i) :
     u = W.blockAct hA hX hY z i a ↔ ∀ b : W.grade Y (2 * e - i),
       W.traceProj Y e hY ((u : W.H Y) * b) =
-        W.traceProj (prod X Y) (d + e) (isNonemptyEquidimensional_prod hX hY)
+        W.traceProj (WeilCohomology.SmoothProjectiveScheme.prod X Y) (d + e) (isNonemptyEquidimensional_prod hX hY)
           (z * W.pull (fst X Y) a * W.pull (snd X Y) b) :=
   eq_traceDual_iff hA hY _ u
 
@@ -257,10 +257,10 @@ theorem eq_blockAct_iff (hA : W.PerfectPairing) {X Y : (SmoothProjectiveScheme k
 private theorem blockAct_eq_of_forall (hA : W.PerfectPairing)
     {X Y : (SmoothProjectiveScheme k).FullSubcategory} {d e : ℕ}
     (hX : IsNonemptyEquidimensional X d) (hY : IsNonemptyEquidimensional Y e)
-    (z : W.H (prod X Y)) (i : ℤ) (φ : W.grade X i →ₗ[F] W.grade Y i)
+    (z : W.H (WeilCohomology.SmoothProjectiveScheme.prod X Y)) (i : ℤ) (φ : W.grade X i →ₗ[F] W.grade Y i)
     (h : ∀ (a : W.grade X i) (b : W.grade Y (2 * e - i)),
       W.traceProj Y e hY ((φ a : W.H Y) * b) =
-        W.traceProj (prod X Y) (d + e) (isNonemptyEquidimensional_prod hX hY)
+        W.traceProj (WeilCohomology.SmoothProjectiveScheme.prod X Y) (d + e) (isNonemptyEquidimensional_prod hX hY)
           (z * W.pull (fst X Y) a * W.pull (snd X Y) b)) :
     W.blockAct hA hX hY z i = φ := by
   ext a
@@ -269,7 +269,7 @@ private theorem blockAct_eq_of_forall (hA : W.PerfectPairing)
 /-- The action is additive in the class. -/
 theorem blockAct_add (hA : W.PerfectPairing) {X Y : (SmoothProjectiveScheme k).FullSubcategory}
     {d e : ℕ} (hX : IsNonemptyEquidimensional X d) (hY : IsNonemptyEquidimensional Y e)
-    (z z' : W.H (prod X Y)) (i : ℤ) :
+    (z z' : W.H (WeilCohomology.SmoothProjectiveScheme.prod X Y)) (i : ℤ) :
     W.blockAct hA hX hY (z + z') i = W.blockAct hA hX hY z i + W.blockAct hA hX hY z' i := by
   refine blockAct_eq_of_forall hA hX hY _ _ _ fun a b ↦ ?_
   rw [LinearMap.add_apply, Submodule.coe_add, add_mul, map_add, blockAct_spec, blockAct_spec,
@@ -278,7 +278,7 @@ theorem blockAct_add (hA : W.PerfectPairing) {X Y : (SmoothProjectiveScheme k).F
 /-- The action is linear in the class. -/
 theorem blockAct_smul (hA : W.PerfectPairing) {X Y : (SmoothProjectiveScheme k).FullSubcategory}
     {d e : ℕ} (hX : IsNonemptyEquidimensional X d) (hY : IsNonemptyEquidimensional Y e)
-    (c : F) (z : W.H (prod X Y)) (i : ℤ) :
+    (c : F) (z : W.H (WeilCohomology.SmoothProjectiveScheme.prod X Y)) (i : ℤ) :
     W.blockAct hA hX hY (c • z) i = c • W.blockAct hA hX hY z i := by
   refine blockAct_eq_of_forall hA hX hY _ _ _ fun a b ↦ ?_
   rw [LinearMap.smul_apply, Submodule.coe_smul, smul_mul_assoc, map_smul, blockAct_spec,
@@ -298,22 +298,22 @@ theorem blockAct_zero (hA : W.PerfectPairing) {X Y : (SmoothProjectiveScheme k).
 theorem traceProj_pull_fst_mul_eq (hA : W.PerfectPairing) (hBa : W.KunnethIsomorphism)
     (hK : W.KunnethTrace) {X Y Z : (SmoothProjectiveScheme k).FullSubcategory} {d e f : ℕ}
     (hX : IsNonemptyEquidimensional X d) (hY : IsNonemptyEquidimensional Y e)
-    (hZ : IsNonemptyEquidimensional Z f) {z : W.H (prod X Y)}
-    (hz : z ∈ W.grade (prod X Y) (2 * d)) {i : ℤ} (a : W.grade X i) (v : W.H (prod Y Z)) :
-    W.traceProj (prod Y Z) (e + f) (isNonemptyEquidimensional_prod hY hZ)
+    (hZ : IsNonemptyEquidimensional Z f) {z : W.H (WeilCohomology.SmoothProjectiveScheme.prod X Y)}
+    (hz : z ∈ W.grade (WeilCohomology.SmoothProjectiveScheme.prod X Y) (2 * d)) {i : ℤ} (a : W.grade X i) (v : W.H (WeilCohomology.SmoothProjectiveScheme.prod Y Z)) :
+    W.traceProj (WeilCohomology.SmoothProjectiveScheme.prod Y Z) (e + f) (isNonemptyEquidimensional_prod hY hZ)
         (W.pull (fst Y Z) (W.blockAct hA hX hY z i a) * v) =
-      W.traceProj (prod (prod X Y) Z) (d + e + f)
+      W.traceProj (WeilCohomology.SmoothProjectiveScheme.prod (WeilCohomology.SmoothProjectiveScheme.prod X Y) Z) (d + e + f)
         (isNonemptyEquidimensional_prod (isNonemptyEquidimensional_prod hX hY) hZ)
-        (W.pull (fst (prod X Y) Z) (z * W.pull (fst X Y) a) * W.pull (prodPr₂₃ X Y Z) v) := by
+        (W.pull (fst (WeilCohomology.SmoothProjectiveScheme.prod X Y) Z) (z * W.pull (fst X Y) a) * W.pull (prodPr₂₃ X Y Z) v) := by
   obtain ⟨t, rfl⟩ := (hBa Y Z).2 v
   induction t using TensorProduct.inductionOn with
   | add t t' ht ht' => rw [map_add, mul_add, map_add, ht, ht', map_add, mul_add, map_add]
   | tmul y c =>
     have hXY := isNonemptyEquidimensional_prod hX hY
-    have key : W.pull (fst (prod X Y) Z) (z * W.pull (fst X Y) (a : W.H X)) *
+    have key : W.pull (fst (WeilCohomology.SmoothProjectiveScheme.prod X Y) Z) (z * W.pull (fst X Y) (a : W.H X)) *
         W.pull (prodPr₂₃ X Y Z) (W.pull (fst Y Z) y * W.pull (snd Y Z) c) =
-        W.pull (fst (prod X Y) Z) (z * W.pull (fst X Y) (a : W.H X) * W.pull (snd X Y) y) *
-          W.pull (snd (prod X Y) Z) c := by
+        W.pull (fst (WeilCohomology.SmoothProjectiveScheme.prod X Y) Z) (z * W.pull (fst X Y) (a : W.H X) * W.pull (snd X Y) y) *
+          W.pull (snd (WeilCohomology.SmoothProjectiveScheme.prod X Y) Z) c := by
       simp only [map_mul, pull_pull, prodPr₂₃_fst, prodPr₂₃_snd, mul_assoc]
     rw [kunnethMap_tmul, ← mul_assoc, ← map_mul,
       traceProj_pull_fst_mul_pull_snd hK hY hZ, blockAct_spec' hA hX hY hz, key,
@@ -326,14 +326,14 @@ all `v` — the trace form of `w = pr₁₃,*(pr₁₂^*z ∪ pr₂₃^*z')` —
 theorem blockAct_comp (hA : W.PerfectPairing) (hBa : W.KunnethIsomorphism) (hK : W.KunnethTrace)
     {X Y Z : (SmoothProjectiveScheme k).FullSubcategory} {d e f : ℕ}
     (hX : IsNonemptyEquidimensional X d) (hY : IsNonemptyEquidimensional Y e)
-    (hZ : IsNonemptyEquidimensional Z f) {z : W.H (prod X Y)}
-    (hz : z ∈ W.grade (prod X Y) (2 * d)) {z' : W.H (prod Y Z)}
-    (hz' : z' ∈ W.grade (prod Y Z) (2 * e)) (w : W.H (prod X Z))
-    (hw : ∀ v : W.H (prod X Z),
-      W.traceProj (prod X Z) (d + f) (isNonemptyEquidimensional_prod hX hZ) (w * v) =
-        W.traceProj (prod (prod X Y) Z) (d + e + f)
+    (hZ : IsNonemptyEquidimensional Z f) {z : W.H (WeilCohomology.SmoothProjectiveScheme.prod X Y)}
+    (hz : z ∈ W.grade (WeilCohomology.SmoothProjectiveScheme.prod X Y) (2 * d)) {z' : W.H (WeilCohomology.SmoothProjectiveScheme.prod Y Z)}
+    (hz' : z' ∈ W.grade (WeilCohomology.SmoothProjectiveScheme.prod Y Z) (2 * e)) (w : W.H (WeilCohomology.SmoothProjectiveScheme.prod X Z))
+    (hw : ∀ v : W.H (WeilCohomology.SmoothProjectiveScheme.prod X Z),
+      W.traceProj (WeilCohomology.SmoothProjectiveScheme.prod X Z) (d + f) (isNonemptyEquidimensional_prod hX hZ) (w * v) =
+        W.traceProj (WeilCohomology.SmoothProjectiveScheme.prod (WeilCohomology.SmoothProjectiveScheme.prod X Y) Z) (d + e + f)
           (isNonemptyEquidimensional_prod (isNonemptyEquidimensional_prod hX hY) hZ)
-          (W.pull (fst (prod X Y) Z) z * W.pull (prodPr₂₃ X Y Z) z' *
+          (W.pull (fst (WeilCohomology.SmoothProjectiveScheme.prod X Y) Z) z * W.pull (prodPr₂₃ X Y Z) z' *
             W.pull (prodPr₁₃ X Y Z) v)) (i : ℤ) :
     W.blockAct hA hX hZ w i = W.blockAct hA hY hZ z' i ∘ₗ W.blockAct hA hX hY z i := by
   refine blockAct_eq_of_forall hA hX hZ _ _ _ fun a b ↦ ?_
@@ -344,9 +344,9 @@ theorem blockAct_comp (hA : W.PerfectPairing) (hBa : W.KunnethIsomorphism) (hK :
   congr 1
   simp only [map_mul, pull_pull, prodPr₁₃_fst, prodPr₁₃_snd]
   rw [← prodPr₂₃_snd X Y Z, ← pull_pull (prodPr₂₃ X Y Z) (snd Y Z),
-    ← pull_pull (fst (prod X Y) Z) (fst X Y)]
+    ← pull_pull (fst (WeilCohomology.SmoothProjectiveScheme.prod X Y) Z) (fst X Y)]
   simp only [mul_assoc]
-  rw [← mul_assoc (W.pull (fst (prod X Y) Z) (W.pull (fst X Y) (a : W.H X))),
+  rw [← mul_assoc (W.pull (fst (WeilCohomology.SmoothProjectiveScheme.prod X Y) Z) (W.pull (fst X Y) (a : W.H X))),
     ← mul_comm_of_mem_grade_two_mul hz'', mul_assoc]
 
 /-! ### Graphs and the identity -/
@@ -357,9 +357,9 @@ with `Y'` nonempty and equidimensional of dimension `e` — the trace form of `z
 then `∫_Y blockAct z a ∪ b = ∫_{Y'} g^*a ∪ ι^*b`. -/
 theorem blockAct_graph (hA : W.PerfectPairing) {X Y Y' : (SmoothProjectiveScheme k).FullSubcategory}
     {d e : ℕ} (hX : IsNonemptyEquidimensional X d) (hY : IsNonemptyEquidimensional Y e)
-    (hY' : IsNonemptyEquidimensional Y' e) (g : Y' ⟶ X) (ι : Y' ⟶ Y) {z : W.H (prod X Y)}
-    (hz : ∀ v : W.H (prod X Y),
-      W.traceProj (prod X Y) (d + e) (isNonemptyEquidimensional_prod hX hY) (z * v) =
+    (hY' : IsNonemptyEquidimensional Y' e) (g : Y' ⟶ X) (ι : Y' ⟶ Y) {z : W.H (WeilCohomology.SmoothProjectiveScheme.prod X Y)}
+    (hz : ∀ v : W.H (WeilCohomology.SmoothProjectiveScheme.prod X Y),
+      W.traceProj (WeilCohomology.SmoothProjectiveScheme.prod X Y) (d + e) (isNonemptyEquidimensional_prod hX hY) (z * v) =
         W.traceProj Y' e hY' (W.pull (prodLift g ι) v))
     {i : ℤ} (a : W.grade X i) (b : W.grade Y (2 * e - i)) :
     W.traceProj Y e hY ((W.blockAct hA hX hY z i a : W.H Y) * b) =
@@ -370,9 +370,9 @@ theorem blockAct_graph (hA : W.PerfectPairing) {X Y Y' : (SmoothProjectiveScheme
 /-- **The diagonal acts as the identity**: if `∫_{X × X} z ∪ v = ∫_X Δ^*v` for all `v` — the trace
 form of `z = Δ_*1 = γ([Δ])` (Stacks 0FHG, 0FHH) — then `blockAct z = id`. -/
 theorem blockAct_eq_self (hA : W.PerfectPairing) {X : (SmoothProjectiveScheme k).FullSubcategory}
-    {d : ℕ} (hX : IsNonemptyEquidimensional X d) {z : W.H (prod X X)}
-    (hz : ∀ v : W.H (prod X X),
-      W.traceProj (prod X X) (d + d) (isNonemptyEquidimensional_prod hX hX) (z * v) =
+    {d : ℕ} (hX : IsNonemptyEquidimensional X d) {z : W.H (WeilCohomology.SmoothProjectiveScheme.prod X X)}
+    (hz : ∀ v : W.H (WeilCohomology.SmoothProjectiveScheme.prod X X),
+      W.traceProj (WeilCohomology.SmoothProjectiveScheme.prod X X) (d + d) (isNonemptyEquidimensional_prod hX hX) (z * v) =
         W.traceProj X d hX (W.pull (diag X) v)) (i : ℤ) :
     W.blockAct hA hX hX z i = LinearMap.id := by
   refine blockAct_eq_of_forall hA hX hX _ _ _ fun a b ↦ ?_
@@ -387,10 +387,10 @@ theorem blockAct_prodMap (hA : W.PerfectPairing)
     {P Q U V : (SmoothProjectiveScheme k).FullSubcategory}
     {d e : ℕ} (hP : IsNonemptyEquidimensional P d) (hQ : IsNonemptyEquidimensional Q e)
     (hU : IsNonemptyEquidimensional U d) (hV : IsNonemptyEquidimensional V e) (ι : U ⟶ P)
-    (j : V ⟶ Q) {w : W.H (prod P Q)} {z : W.H (prod U V)} (hz : z ∈ W.grade (prod U V) (2 * d))
-    (hw : ∀ v : W.H (prod P Q),
-      W.traceProj (prod P Q) (d + e) (isNonemptyEquidimensional_prod hP hQ) (w * v) =
-        W.traceProj (prod U V) (d + e) (isNonemptyEquidimensional_prod hU hV)
+    (j : V ⟶ Q) {w : W.H (WeilCohomology.SmoothProjectiveScheme.prod P Q)} {z : W.H (WeilCohomology.SmoothProjectiveScheme.prod U V)} (hz : z ∈ W.grade (WeilCohomology.SmoothProjectiveScheme.prod U V) (2 * d))
+    (hw : ∀ v : W.H (WeilCohomology.SmoothProjectiveScheme.prod P Q),
+      W.traceProj (WeilCohomology.SmoothProjectiveScheme.prod P Q) (d + e) (isNonemptyEquidimensional_prod hP hQ) (w * v) =
+        W.traceProj (WeilCohomology.SmoothProjectiveScheme.prod U V) (d + e) (isNonemptyEquidimensional_prod hU hV)
           (z * W.pull (prodLift (fst U V ≫ ι) (snd U V ≫ j)) v))
     {n : ℤ} (a : W.grade P n) (b : W.grade Q (2 * e - n)) :
     W.traceProj Q e hQ ((W.blockAct hA hP hQ w n a : W.H Q) * b) =
@@ -419,17 +419,17 @@ theorem traceProj_tensorPr (hA : W.PoincareDuality) (hB : W.Kunneth)
     {X X' Y Y' : (SmoothProjectiveScheme k).FullSubcategory}
     {d d' e e' : ℕ} (hX : IsNonemptyEquidimensional X d) (hX' : IsNonemptyEquidimensional X' d')
     (hY : IsNonemptyEquidimensional Y e) (hY' : IsNonemptyEquidimensional Y' e')
-    (A : W.H (prod X Y)) (B : W.H (prod X' Y')) :
-    W.traceProj (prod (prod X X') (prod Y Y')) (d + d' + (e + e'))
+    (A : W.H (WeilCohomology.SmoothProjectiveScheme.prod X Y)) (B : W.H (WeilCohomology.SmoothProjectiveScheme.prod X' Y')) :
+    W.traceProj (WeilCohomology.SmoothProjectiveScheme.prod (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y')) (d + d' + (e + e'))
         (isNonemptyEquidimensional_prod (isNonemptyEquidimensional_prod hX hX')
           (isNonemptyEquidimensional_prod hY hY'))
         (W.pull (prodTensorPr₁₃ X X' Y Y') A * W.pull (prodTensorPr₂₄ X X' Y Y') B) =
-      W.traceProj (prod X Y) (d + e) (isNonemptyEquidimensional_prod hX hY) A *
-        W.traceProj (prod X' Y') (d' + e') (isNonemptyEquidimensional_prod hX' hY') B := by
+      W.traceProj (WeilCohomology.SmoothProjectiveScheme.prod X Y) (d + e) (isNonemptyEquidimensional_prod hX hY) A *
+        W.traceProj (WeilCohomology.SmoothProjectiveScheme.prod X' Y') (d' + e') (isNonemptyEquidimensional_prod hX' hY') B := by
   have hP := isNonemptyEquidimensional_prod (isNonemptyEquidimensional_prod hX hY)
     (isNonemptyEquidimensional_prod hX' hY')
   have hdim : d + d' + (e + e') = d + e + (d' + e') := by ring
-  have h₄ : IsNonemptyEquidimensional (prod (prod X X') (prod Y Y')) (d + e + (d' + e')) :=
+  have h₄ : IsNonemptyEquidimensional (WeilCohomology.SmoothProjectiveScheme.prod (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y')) (d + e + (d' + e')) :=
     hdim ▸ isNonemptyEquidimensional_prod (isNonemptyEquidimensional_prod hX hX')
       (isNonemptyEquidimensional_prod hY hY')
   rw [W.traceProj_congr _ hdim _ h₄]
@@ -440,7 +440,7 @@ theorem traceProj_tensorPr (hA : W.PoincareDuality) (hB : W.Kunneth)
   have hσ₂ : prodTensorPr₂₄ X X' Y Y' = prodTensorShuffle X X' Y Y' ≫ snd _ _ :=
     (prodLift_snd _ _).symm
   rw [hσ₁, hσ₂, ← pull_pull, ← pull_pull, ← map_mul]
-  generalize W.pull (fst (prod X Y) (prod X' Y')) A * W.pull (snd (prod X Y) (prod X' Y')) B = x
+  generalize W.pull (fst (WeilCohomology.SmoothProjectiveScheme.prod X Y) (WeilCohomology.SmoothProjectiveScheme.prod X' Y')) A * W.pull (snd (WeilCohomology.SmoothProjectiveScheme.prod X Y) (WeilCohomology.SmoothProjectiveScheme.prod X' Y')) B = x
   induction x using DirectSum.Decomposition.inductionOn (W.grade _) with
   | zero => simp
   | add x y hx hy => rw [map_add, map_add, hx, hy, map_add]
@@ -483,19 +483,19 @@ theorem blockAct_tensor (hA : W.PoincareDuality) (hB : W.Kunneth)
     {X X' Y Y' : (SmoothProjectiveScheme k).FullSubcategory}
     {d d' e e' : ℕ} (hX : IsNonemptyEquidimensional X d) (hX' : IsNonemptyEquidimensional X' d')
     (hY : IsNonemptyEquidimensional Y e) (hY' : IsNonemptyEquidimensional Y' e')
-    {z : W.H (prod X Y)} (hz : z ∈ W.grade (prod X Y) (2 * d)) {z' : W.H (prod X' Y')}
-    (hz' : z' ∈ W.grade (prod X' Y') (2 * d')) {i i' : ℤ} (a : W.grade X i) (a' : W.grade X' i') :
+    {z : W.H (WeilCohomology.SmoothProjectiveScheme.prod X Y)} (hz : z ∈ W.grade (WeilCohomology.SmoothProjectiveScheme.prod X Y) (2 * d)) {z' : W.H (WeilCohomology.SmoothProjectiveScheme.prod X' Y')}
+    (hz' : z' ∈ W.grade (WeilCohomology.SmoothProjectiveScheme.prod X' Y') (2 * d')) {i i' : ℤ} (a : W.grade X i) (a' : W.grade X' i') :
     (W.blockAct hA.perfectPairing (isNonemptyEquidimensional_prod hX hX')
         (isNonemptyEquidimensional_prod hY hY')
         (W.pull (prodTensorPr₁₃ X X' Y Y') z * W.pull (prodTensorPr₂₄ X X' Y Y') z') (i + i')
         ⟨W.pull (fst X X') a * W.pull (snd X X') a',
           SetLike.GradedMul.mul_mem (W.pull_grade _ i _ a.property)
               (W.pull_grade _ i' _ a'.property)⟩ :
-        W.H (prod Y Y')) =
+        W.H (WeilCohomology.SmoothProjectiveScheme.prod Y Y')) =
       W.pull (fst Y Y') (W.blockAct hA.perfectPairing hX hY z i a) *
         W.pull (snd Y Y') (W.blockAct hA.perfectPairing hX' hY' z' i' a') := by
   have ht : W.pull (prodTensorPr₁₃ X X' Y Y') z * W.pull (prodTensorPr₂₄ X X' Y Y') z' ∈
-      W.grade (prod (prod X X') (prod Y Y')) (2 * ((d + d' : ℕ) : ℤ)) := by
+      W.grade (WeilCohomology.SmoothProjectiveScheme.prod (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y')) (2 * ((d + d' : ℕ) : ℤ)) := by
     have := SetLike.GradedMul.mul_mem (W.pull_grade (prodTensorPr₁₃ X X' Y Y') _ _ hz)
       (W.pull_grade (prodTensorPr₂₄ X X' Y Y') _ _ hz')
     rwa [show 2 * (d : ℤ) + 2 * d' = 2 * ((d + d' : ℕ) : ℤ) by push_cast; ring] at this
@@ -503,15 +503,15 @@ theorem blockAct_tensor (hA : W.PoincareDuality) (hB : W.Kunneth)
   have hu' := (W.blockAct hA.perfectPairing hX' hY' z' i' a').property
   have hr : W.pull (fst Y Y') (W.blockAct hA.perfectPairing hX hY z i a : W.H Y) *
       W.pull (snd Y Y') (W.blockAct hA.perfectPairing hX' hY' z' i' a' : W.H Y') ∈
-      W.grade (prod Y Y') (i + i') :=
+      W.grade (WeilCohomology.SmoothProjectiveScheme.prod Y Y') (i + i') :=
     SetLike.GradedMul.mul_mem (W.pull_grade _ i _ hu) (W.pull_grade _ i' _ hu')
-  suffices H : (⟨_, hr⟩ : W.grade (prod Y Y') (i + i')) =
+  suffices H : (⟨_, hr⟩ : W.grade (WeilCohomology.SmoothProjectiveScheme.prod Y Y') (i + i')) =
       W.blockAct hA.perfectPairing (isNonemptyEquidimensional_prod hX hX')
         (isNonemptyEquidimensional_prod hY hY') _ (i + i') _ from (congrArg Subtype.val H).symm
   refine eq_of_traceProj_mul_eq hA.perfectPairing (isNonemptyEquidimensional_prod hY hY')
     fun b ↦ ?_
   rw [blockAct_spec' hA.perfectPairing _ _ ht]
-  obtain ⟨t, ht'⟩ := (hB.kunnethIsomorphism Y Y').2 (b : W.H (prod Y Y'))
+  obtain ⟨t, ht'⟩ := (hB.kunnethIsomorphism Y Y').2 (b : W.H (WeilCohomology.SmoothProjectiveScheme.prod Y Y'))
   rw [← ht']
   clear ht' b
   dsimp only
@@ -532,8 +532,8 @@ theorem blockAct_tensor (hA : W.PoincareDuality) (hB : W.Kunneth)
         ← traceProj_tensorPr hA hB hC hX hX' hY hY', ← map_zsmul]
       congr 1
       have h₁ := W.pull_grade (prodTensorPr₂₄ X X' Y Y') _ _ hz'
-      have h₂ := W.pull_grade (fst (prod X X') (prod Y Y') ≫ snd X X') _ _ a'.property
-      have h₃ := W.pull_grade (snd (prod X X') (prod Y Y') ≫ fst Y Y') _ _ hyp
+      have h₂ := W.pull_grade (fst (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') ≫ snd X X') _ _ a'.property
+      have h₃ := W.pull_grade (snd (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') ≫ fst Y Y') _ _ hyp
       simp only [map_mul, pull_pull, prodTensorPr₁₃_fst, prodTensorPr₁₃_snd, prodTensorPr₂₄_fst,
         prodTensorPr₂₄_snd]
       exact (mul_rearrange_tensor h₁ h₂ h₃).symm

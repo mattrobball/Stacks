@@ -50,15 +50,17 @@ equations are unavailable; composing isomorphisms avoids the question.
 * [Stacks Project, Tag 08DW](https://stacks.math.columbia.edu/tag/08DW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.CoherentTFAE (restrictIsoSpecTilde specModule)
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- The presenting `Γ(Y, U)`-module of `G|_U`, read on `U` itself rather than on
 `Spec Γ(Y, U)`: for quasi-coherent `G` the restriction `G|_U` is the sheaf associated with
@@ -66,14 +68,14 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 This is `Stacks.AlgebraicGeometry.CoherentTFAE.restrictIsoSpecTilde` with the transport spelled
 by `Scheme.Modules.restrictFunctor` instead of `Scheme.Modules.pullback`. -/
-def restrictIsoSpecTildeRestrictFunctor {Y : Scheme.{u}} {U : Y.Opens} (hU : IsAffineOpen U)
+def restrictIsoSpecTildeRestrictFunctor {Y : AlgebraicGeometry.Scheme.{u}} {U : Y.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     (G : Y.Modules) [G.IsQuasicoherent] :
-    (Scheme.Modules.restrictFunctor U.ι).obj G ≅
-      (tilde.functor Γ(Y, U) ⋙ Scheme.Modules.restrictFunctor hU.isoSpec.hom).obj
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj G ≅
+      (AlgebraicGeometry.tilde.functor Γ(Y, U) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor hU.isoSpec.hom).obj
         (specModule G hU) :=
   restrictIsoSpecTilde G hU ≪≫
-    ((Scheme.Modules.restrictFunctorIsoPullback hU.isoSpec.hom).app
-      ((tilde.functor Γ(Y, U)).obj (specModule G hU))).symm
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback hU.isoSpec.hom).app
+      ((AlgebraicGeometry.tilde.functor Γ(Y, U)).obj (specModule G hU))).symm
 
 /-- **The affine model of a pullback at two nested affine opens.** Let `f : X ⟶ Y` be any
 morphism of schemes, `U` an affine open of `Y`, `V` an affine open of `X` with `f(V) ⊆ U`, and
@@ -84,18 +86,19 @@ isomorphism `V ≅ Spec Γ(X, V)`.
 This is [Stacks, Tag 01I9] transported to the pair `(U, V)`; it is the underived form of
 `AlgebraicGeometry.Scheme.Modules.restrictedDerivedPullbackModelIso`, which is
 [Stacks, Tag 08DW] part (2), and carries no flatness hypothesis. -/
-def restrictedPullbackModelIso {X Y : Scheme.{u}} (f : X ⟶ Y)
-    {U : Y.Opens} (hU : IsAffineOpen U) {V : X.Opens} (hV : IsAffineOpen V)
+def restrictedPullbackModelIso {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    {U : Y.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
     (hVU : V ≤ f ⁻¹ᵁ U) (G : Y.Modules) [G.IsQuasicoherent] :
-    (Scheme.Modules.restrictFunctor V.ι).obj ((Scheme.Modules.pullback f).obj G) ≅
-      (Scheme.Modules.restrictFunctor hV.isoSpec.hom).obj
-        ((tilde.functor Γ(X, V)).obj
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G) ≅
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor hV.isoSpec.hom).obj
+        ((AlgebraicGeometry.tilde.functor Γ(X, V)).obj
           ((ModuleCat.extendScalars (f.appLE U V hVU).hom).obj (specModule G hU))) :=
   (pullbackRestrictionSquareIso f (f.resLE U V hVU) V.ι U.ι (f.resLE_comp_ι hVU).symm).app G ≪≫
-    (Scheme.Modules.pullback (f.resLE U V hVU)).mapIso
+    (AlgebraicGeometry.Scheme.Modules.pullback (f.resLE U V hVU)).mapIso
       (restrictIsoSpecTildeRestrictFunctor hU G) ≪≫
     (affineModelPullbackIso_unconditional f hU hV hVU).app (specModule G hU)
 
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

@@ -82,7 +82,7 @@ glued along their zero-dimensional intersection.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite Set TopologicalSpace Topology
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules
 
 universe u
@@ -230,7 +230,7 @@ theorem nonempty_chartData_isAffineOpen_inf_of_topologicalKrullDim_le_one (i : Z
     Stacks.Divisors.normChartSourceGenerator i L ⟨U, ⟨restrictIsoUnitOfLE L (P := i ⁻¹ᵁ U)
       (A := i ⁻¹ᵁ W y) (fun _ hx => hU hx) (hWtriv y).some⟩⟩
   -- the pieces of the centre pull back to a pairwise disjoint cover of the inverse image
-  have hdisjZ : Pairwise (Function.onFun Disjoint fun C => i ⁻¹ᵁ AO C) := by
+  have hdisjZ : _root_.Pairwise (Function.onFun Disjoint fun C => i ⁻¹ᵁ AO C) := by
     intro C C' h
     have hb : AO C ⊓ AO C' = ⊥ := by
       refine disjoint_iff.1 (disjoint_iff.2 (Opens.ext ?_))

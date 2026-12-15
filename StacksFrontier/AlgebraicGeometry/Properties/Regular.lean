@@ -52,11 +52,13 @@ the loci.
 * [Stacks Project, Tag 07R1](https://stacks.math.columbia.edu/tag/07R1)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A scheme is regular, or nonsingular, if every point has an affine open neighbourhood whose
 ring of sections is Noetherian and regular. -/
@@ -65,13 +67,13 @@ ring of sections is Noetherian and regular. -/
   localization at every prime is a regular local ring. Both halves of the requirement are
   therefore written into this definition, the Noetherian one recoverable as
   `IsRegularRing.toIsNoetherian`; see the module docstring"]
-public abbrev IsRegular (X : Scheme.{u}) : Prop :=
+public abbrev IsRegular (X : AlgebraicGeometry.Scheme.{u}) : Prop :=
   ∀ x : X, ∃ U : X.affineOpens, x ∈ U.val ∧ IsRegularRing Γ(X, U)
 
 /-- **Stacks Project, Tag 0569.** Every regular scheme is normal. -/
 @[stacks 0569 "a regular scheme is normal; the sole hypothesis is `IsRegular` of Tag 02IS, whose
   `IsRegularRing` already carries Noetherianness, so nothing beyond the source is assumed"]
-public theorem isNormal_of_isRegular (X : Scheme.{u}) (hX : IsRegular X) :
+public theorem isNormal_of_isRegular (X : AlgebraicGeometry.Scheme.{u}) (hX : IsRegular X) :
     IsNormal X := by
   rw [isNormal_iff_stalk_normal]
   intro x
@@ -91,15 +93,16 @@ public theorem isNormal_of_isRegular (X : Scheme.{u}) (hX : IsRegular X) :
 /-- The regular locus of a scheme: the points at which its local ring is regular. -/
 @[stacks 07R1 "regular locus",
   ega "IV 6.12.1" "Reg(X)", ega "IV 7.3.12" "special case"]
-public abbrev regularLocus (X : Scheme.{u}) : Set X :=
+public abbrev regularLocus (X : AlgebraicGeometry.Scheme.{u}) : Set X :=
   {x | IsRegularLocalRing (X.presheaf.stalk x)}
 
 /-- The singular locus of a scheme, the complement of its regular locus. -/
 @[stacks 07R1 "singular locus",
   ega "IV 6.12.1" "Sing(X)"]
-public abbrev singularLocus (X : Scheme.{u}) : Set X :=
+public abbrev singularLocus (X : AlgebraicGeometry.Scheme.{u}) : Set X :=
   (regularLocus X)ᶜ
 
 end AlgebraicGeometry
 
 end
+end Stacks

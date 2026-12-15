@@ -33,11 +33,12 @@ intertwines the determinant equivalences of degreewise-surjective quasi-isomorph
 * `TwoTermDeterminant.baseChangeMap_delta`: the canonical element is preserved.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory CochainComplex.DerivedExtensionScalars
+open _root_.CategoryTheory CochainComplex.DerivedExtensionScalars
 open scoped ChangeOfRings
 
 namespace TwoTermDeterminant
@@ -763,3 +764,4 @@ end IsBaseChange
 end TwoTermDeterminant
 
 end
+end Stacks

@@ -33,9 +33,10 @@ inputs that are carried there as hypotheses discharged, together with the new re
 them.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u t
 
@@ -162,7 +163,7 @@ public theorem
       (fun i ↦ pullback.snd (f i) (pullback.fst g g ≫ g))).IsEquivalence := by
   refine smallEtaleSheafFamilyDescentZariskiLocal B I
     (fun i ↦ pullback.snd (f i) (pullback.fst g g ≫ g))
-    (fun c => pullback (j c) (pullback.fst g g))
+    (fun c => Limits.pullback (j c) (pullback.fst g g))
     (fun c => pullback.snd (j c) (pullback.fst g g)) (fun c => ?_) (fun v => ?_) (fun c => ?_)
   · have := preservesPullbacks_bigEtaleSiteInclusion B
     exact MorphismProperty.of_isPullback (P := @IsOpenImmersion)
@@ -225,7 +226,7 @@ public theorem ofArrows_inclusion_map_pullback_snd_mem_fppfPrecoverage (B : BigE
     {I : Type t} {X : I → B.Scheme} {Y T : B.Scheme} (f : ∀ i, X i ⟶ Y) (p : T ⟶ Y)
     (hf : Presieve.ofArrows (fun i ↦ B.inclusion.obj (X i)) (fun i ↦ B.inclusion.map (f i)) ∈
       Scheme.fppfPrecoverage (B.inclusion.obj Y)) :
-    Presieve.ofArrows (fun i ↦ B.inclusion.obj (pullback (f i) p))
+    Presieve.ofArrows (fun i ↦ B.inclusion.obj (Limits.pullback (f i) p))
         (fun i ↦ B.inclusion.map (pullback.snd (f i) p)) ∈
       Scheme.fppfPrecoverage (B.inclusion.obj T) := by
   have := preservesPullbacks_bigEtaleSiteInclusion B
@@ -256,13 +257,13 @@ public theorem isEquivalence_toDescentData_smallEtaleSheafPullbackSystem_of_open
     (hVV : ∀ k l, ((smallEtaleSheafPullbackSystemGeneral B).pseudofunctor.toDescentData
       (fun i ↦ pullback.snd (f i) (pullback.fst (g k) (g l) ≫ g k))).IsEquivalence)
     (hVVV : ∀ k l m, ((smallEtaleSheafPullbackSystemGeneral B).pseudofunctor.toDescentData
-      (fun i ↦ pullback.snd (f i) (Pseudofunctor.tripleProj₁ g k l m ≫ g k))).IsEquivalence) :
+      (fun i ↦ pullback.snd (f i) (CategoryTheory.Pseudofunctor.tripleProj₁ g k l m ≫ g k))).IsEquivalence) :
     ((smallEtaleSheafPullbackSystemGeneral B).pseudofunctor.toDescentData f).IsEquivalence := by
   have := preservesPullbacks_bigEtaleSiteInclusion B
   have hét : ∀ k, Etale (B.inclusion.map (g k)) := fun k ↦ by
     have := hopen k
     infer_instance
-  refine Pseudofunctor.isEquivalence_toDescentData_of_baseChange_unconditional f g
+  refine CategoryTheory.Pseudofunctor.isEquivalence_toDescentData_of_baseChange_unconditional f g
     (isEquivalence_toDescentData_smallEtaleSheafPullbackSystem_of_etale B Y g hcover)
     (fun T t ↦ ?_) hV (fun k l ↦ ?_) (fun k l m G G' x y h ↦ ?_)
   · have : ∀ k, Etale (B.inclusion.map (pullback.fst t (g k))) := fun k ↦
@@ -280,7 +281,7 @@ public theorem isEquivalence_toDescentData_smallEtaleSheafPullbackSystem_of_open
   · have := hVV k l
     exact ⟨Functor.FullyFaithful.ofFullyFaithful _⟩
   · have := hVVV k l m
-    exact Pseudofunctor.eq_of_toDescentData_faithful _ h
+    exact CategoryTheory.Pseudofunctor.eq_of_toDescentData_faithful _ h
 
 /-- The data of the affine open covering of an object of a big étale site, inside the site: its
 members are open subschemes of an object of the site, so they lie in the site by
@@ -300,8 +301,8 @@ private theorem inclusion_map_tripleProj₁_of_forall_fst (B : BigEtaleSite.{u})
     (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange] [P.IsStableUnderComposition]
     {K : Type*} {V : K → B.Scheme} {Y : B.Scheme} (g : ∀ k, V k ⟶ Y)
     (h : ∀ k l, P (B.inclusion.map (pullback.fst (g k) (g l)))) (k l m : K) :
-    P (B.inclusion.map (Pseudofunctor.tripleProj₁ g k l m)) := by
-  rw [Pseudofunctor.tripleProj₁, Functor.map_comp]
+    P (B.inclusion.map (CategoryTheory.Pseudofunctor.tripleProj₁ g k l m)) := by
+  rw [CategoryTheory.Pseudofunctor.tripleProj₁, Functor.map_comp]
   exact P.comp_mem _ _
     (inclusion_map_baseChange_of_isStableUnderBaseChange B P (h l m) (pullback.snd (g k) (g l)))
     (h k l)
@@ -342,7 +343,7 @@ public theorem smallEtaleSheafFamilyDescentFunctor_isEquivalence_of_fppfCovering
   refine (isEquivalence_smallEtaleSheafFamilyDescentFunctor_iff B f).2
     (isEquivalence_toDescentData_smallEtaleSheafPullbackSystem_of_openCover B f g hopen hcover
       (fun k ↦ key (g k) (𝟙 _) (haff k) ?_ ?_) (fun k l ↦ key _ _ (haff k) (hfst k l).1
-        (hfst k l).2) (fun k l m ↦ key _ (Pseudofunctor.tripleProj₁ g k l m) (haff k) ?_ ?_))
+        (hfst k l).2) (fun k l m ↦ key _ (CategoryTheory.Pseudofunctor.tripleProj₁ g k l m) (haff k) ?_ ?_))
   · exact (inferInstance : IsOpenImmersion (𝟙 (B.inclusion.obj (V k))))
   · exact (inferInstance : QuasiCompact (𝟙 (B.inclusion.obj (V k))))
   · exact inclusion_map_tripleProj₁_of_forall_fst B @IsOpenImmersion g (fun k l ↦ (hfst k l).1)
@@ -387,7 +388,7 @@ public theorem smallEtaleSheafFamilyDescentFunctor_isEquivalence_of_fppfCovering
   refine (isEquivalence_smallEtaleSheafFamilyDescentFunctor_iff B f).2
     (isEquivalence_toDescentData_smallEtaleSheafPullbackSystem_of_openCover B f g hopen hcover
       (fun k ↦ key (g k) (𝟙 _) (haff k) ?_) (fun k l ↦ key _ _ (haff k) (hfst k l))
-      (fun k l m ↦ key _ (Pseudofunctor.tripleProj₁ g k l m) (haff k) ?_))
+      (fun k l m ↦ key _ (CategoryTheory.Pseudofunctor.tripleProj₁ g k l m) (haff k) ?_))
   · exact (inferInstance : IsOpenImmersion (𝟙 (B.inclusion.obj (V k))))
   · exact inclusion_map_tripleProj₁_of_forall_fst B @IsOpenImmersion g hfst k l m
 
@@ -415,3 +416,4 @@ public theorem smallEtaleSheafDescentFunctor_isEquivalence_of_fppf_unconditional
 end AlgebraicGeometry
 
 end
+end Stacks

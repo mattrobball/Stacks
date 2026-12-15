@@ -71,7 +71,7 @@ attribute [local instance] Stacks.EtaleCohomology.etaleRingedPullback_additive
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
-attribute [local instance] SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -101,7 +101,7 @@ theorem isIso_squareBaseChangeMap_etaleRingedToposHomSquareTwoIso_of_isProper
     (hΛ : IsAddTorsion Λ) {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y) [IsProper f]
     {g : Y' ⟶ Y} {g' : X' ⟶ X} {f' : X' ⟶ Y'} (sq : IsPullback g' f' f g)
     (E : DerivedCategory (SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (RingedSite.ringedTopos.{u + 1, u + 1, u + 1} (etaleRingedSite.{u, 0} Λ X)).O))) :
+      (AlgebraicGeometry.RingedSite.ringedTopos.{u + 1, u + 1, u + 1} (etaleRingedSite.{u, 0} Λ X)).O))) :
     IsIso (squareBaseChangeMap.{u + 1}
       (etaleRingedToposHomSquareTwoIso.{u, 0} Λ f g f' g' sq.w) E) := by
   refine isIso_squareBaseChangeMap_of_isKInjective Λ f g f' g' sq.w (fun J hJ => ?_) E

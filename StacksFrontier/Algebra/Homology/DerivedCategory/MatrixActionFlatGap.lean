@@ -31,9 +31,10 @@ matrix action has no cohomology in the degrees `j` with `b + k < j < a`.
 * [Stacks Project, Tag 08IS](https://stacks.math.columbia.edu/tag/08IS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
@@ -62,7 +63,7 @@ lemma isIso_tot_ιStupidTrunc_f (P : CochainComplex C ℤ) (b : ℤ) [P.IsStrict
       (i := (q - k).toNat) (by change k + ((q - k).toNat : ℤ) = q; omega)
     change IsIso (((matrixAction A).map (𝟙 (P.X p))).app _ ≫
       ((matrixAction A).obj (P.X p)).map ((R.ιStupidTrunc _).f q))
-    rw [Functor.map_id, NatTrans.id_app, Category.id_comp]
+    rw [CategoryTheory.Functor.map_id, NatTrans.id_app, Category.id_comp]
     exact Functor.map_isIso _ _
   · exact StacksDraft.TotalComplexQuasiIso.isIso_of_isZero_of_isZero _
       (((matrixAction A).flip.obj _).map_isZero (P.isZero_of_isStrictlyLE b p (by omega)))
@@ -182,3 +183,4 @@ end Flat
 end CategoryTheory.MatrixAction
 
 end
+end Stacks

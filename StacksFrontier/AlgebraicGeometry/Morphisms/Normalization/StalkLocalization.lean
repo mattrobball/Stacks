@@ -27,26 +27,28 @@ projection is a flat preimmersion, so it has a point over `y` carrying the same 
 * [Stacks Project, Tag 0C3B](https://stacks.math.columbia.edu/tag/0C3B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- **The local rings of the normalization are localizations of an integral closure.** Let `X` be
 a scheme whose quasi-compact opens have finitely many irreducible components, let `x` be a point
 of `X` and let `y` be a point of the normalization of `X` lying over `x`.  Then the local ring of
 the normalization at `y` is the localization at a prime ideal of the integral closure of
 `𝒪_{X,x}` in the product of the residue fields of the minimal primes of `𝒪_{X,x}`. -/
-theorem exists_ringEquiv_stalk_normalizationScheme_localizationAtPrime (X : Scheme.{u})
+theorem exists_ringEquiv_stalk_normalizationScheme_localizationAtPrime (X : AlgebraicGeometry.Scheme.{u})
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
-    (x : X) (y : X.normalizationScheme hX)
+    (x : X) (y : (normalizationScheme X hX))
     (hy : (normalization X hX).base y = x) :
     ∃ p : PrimeSpectrum ↥(integralClosure (X.presheaf.stalk x)
         (minimalPrimes.residueFieldProduct (X.presheaf.stalk x))),
-      Nonempty ((X.normalizationScheme hX).presheaf.stalk y ≃+*
+      Nonempty (((normalizationScheme X hX)).presheaf.stalk y ≃+*
         Localization.AtPrime p.asIdeal) := by
   have hinst : (minimalPrimes.residueFieldProductHom (X.presheaf.stalk x)).toAlgebra =
       (inferInstance :
@@ -61,7 +63,7 @@ theorem exists_ringEquiv_stalk_normalizationScheme_localizationAtPrime (X : Sche
   refine ⟨e.hom.base w, ⟨((asIso ((pullback.fst (normalization X hX)
     (X.fromSpecStalk x)).stalkMap w)).trans
       ((asIso (e.hom.stalkMap w)).symm.trans
-        (Spec.stalkIso _ (e.hom.base w)))).commRingCatIsoToRingEquiv⟩⟩
+        (AlgebraicGeometry.Spec.stalkIso _ (e.hom.base w)))).commRingCatIsoToRingEquiv⟩⟩
 
 /-- **The local rings of the normalization, described downstairs of a localization.** Suppose in
 addition that `𝒪_{X,x}` is the localization at a submonoid `M` of a ring `R` whose reduction has
@@ -73,14 +75,14 @@ In the reduced fibre theorem `R` is a tensor product `𝒪_{X,x} ⊗_A B` and th
 identification of `𝒪_{Y,y}` with a local ring of an integral closure which Stacks 09IL asserts
 without proof. -/
 theorem exists_ringEquiv_stalk_normalizationScheme_localizationAtPrime_of_isLocalization
-    (X : Scheme.{u})
+    (X : AlgebraicGeometry.Scheme.{u})
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (x : X) (R : Type u) [CommRing R] [Algebra R (X.presheaf.stalk x)] (M : Submonoid R)
     [IsLocalization M (X.presheaf.stalk x)]
     [IsArtinianRing (FractionRing (R ⧸ _root_.nilradical R))]
-    (y : X.normalizationScheme hX) (hy : (normalization X hX).base y = x) :
+    (y : (normalizationScheme X hX)) (hy : (normalization X hX).base y = x) :
     ∃ p : PrimeSpectrum ↥(integralClosure R (FractionRing (R ⧸ _root_.nilradical R))),
-      Nonempty ((X.normalizationScheme hX).presheaf.stalk y ≃+*
+      Nonempty (((normalizationScheme X hX)).presheaf.stalk y ≃+*
         Localization.AtPrime p.asIdeal) := by
   let T := ↥(integralClosure R (FractionRing (R ⧸ _root_.nilradical R)))
   let W := Localization (Algebra.algebraMapSubmonoid T M)
@@ -111,3 +113,4 @@ theorem exists_ringEquiv_stalk_normalizationScheme_localizationAtPrime_of_isLoca
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

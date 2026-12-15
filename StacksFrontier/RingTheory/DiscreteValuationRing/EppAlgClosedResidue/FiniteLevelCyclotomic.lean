@@ -29,6 +29,7 @@ public import StacksFrontier.RingTheory.DiscreteValuationRing.EppAlgClosedResidu
 public import StacksFrontier.RingTheory.DiscreteValuationRing.EppAlgClosedResidue.IteratedPackages
 public import StacksFrontier.RingTheory.DiscreteValuationRing.EppAlgClosedResidue.TotallyRamifiedTensor
 
+namespace Stacks
 open Stacks.DegreePExtensionLevel
 open Stacks.DiscreteValuationRing.EppLevelInduction
 
@@ -46,8 +47,9 @@ see there for the overview and references.
 universe uA uB uC uK uL uM
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe uK₁
 
@@ -802,3 +804,5 @@ theorem
     rw [← IsScalarTower.algebraMap_apply A C (F i), ← IsScalarTower.algebraMap_apply A K₁ (F i)]
 
 end IsDiscreteValuationRing
+end
+end Stacks

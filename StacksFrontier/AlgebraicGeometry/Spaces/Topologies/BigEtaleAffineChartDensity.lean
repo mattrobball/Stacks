@@ -39,15 +39,17 @@ In the namespace `AlgebraicGeometry.BigEtaleSpaceSite`:
 * [Stacks Project, Tag 03H6](https://stacks.math.columbia.edu/tag/03H6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S)
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -55,8 +57,8 @@ attribute [local instance] HasDerivedCategory.standard
 and `w = a ≫ v` for an étale `v : V ⟶ X` with `V` represented by an affine scheme. -/
 def IsAffineThroughEtaleChart (X : T.Spaces) : ObjectProperty (Over X) :=
   fun Y ↦ ∃ (W₀ V₀ : BigFppfOver T.fppfSite S T.fppf_mem),
-    IsAffine ((BigFppfOver.toScheme T.fppfSite S T.fppf_mem).obj W₀) ∧
-    IsAffine ((BigFppfOver.toScheme T.fppfSite S T.fppf_mem).obj V₀) ∧
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.fppfSite S T.fppf_mem).obj W₀) ∧
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.fppfSite S T.fppf_mem).obj V₀) ∧
     ∃ (v : Space.yonedaSpace T.fppfSite S T.fppf_mem V₀ ⟶ X)
       (a : Space.yonedaSpace T.fppfSite S T.fppf_mem W₀ ⟶
         Space.yonedaSpace T.fppfSite S T.fppf_mem V₀),
@@ -75,11 +77,11 @@ theorem generate_affineThroughEtaleChartPresieve_mem {X : T.Spaces} (Y : Over X)
     T.fppfSite S T.fppf_mem X.obj X.property
   have hpb := Space.isEtaleCovering_pullback T.fppfSite S T.fppf_mem g₀ Y.left.property _ b hcov
   choose W' b' hW'aff hb'Et hb'pt hcov' using fun x ↦ Space.exists_isEtaleCovering_affine
-    T.fppfSite S T.fppf_mem (pullback g₀ (b x)) (hpb.source_isAlgebraicSpace x)
+    T.fppfSite S T.fppf_mem (Limits.pullback g₀ (b x)) (hpb.source_isAlgebraicSpace x)
   have hcomp := Space.isEtaleCovering_comp T.fppfSite S T.fppf_mem _ _ _ _ _ hpb hcov'
   let E : PreZeroHypercover.{u + 2} Y.left :=
     { I₀ := ULift.{u + 2} ((x : Space.points T.fppfSite S T.fppf_mem X.obj) ×
-        Space.points T.fppfSite S T.fppf_mem (pullback g₀ (b x)))
+        Space.points T.fppfSite S T.fppf_mem (Limits.pullback g₀ (b x)))
       X := fun i ↦ Space.yonedaSpace T.fppfSite S T.fppf_mem (W' i.down.1 i.down.2)
       f := fun i ↦ ObjectProperty.homMk (b' i.down.1 i.down.2 ≫ pullback.fst g₀ (b i.down.1)) }
   have hE : Space.IsEtaleCoveringFamily T.fppfSite S T.fppf_mem ⟨Y.left, E⟩ :=
@@ -89,7 +91,7 @@ theorem generate_affineThroughEtaleChartPresieve_mem {X : T.Spaces} (Y : Over X)
     obtain ⟨⟨V, F⟩, hF, hleft, hcomb⟩ := T.covering_representative ⟨Y.left, E⟩ hE
     cases hleft
     refine Precoverage.generate_mem_toGrothendieck ?_
-    rw [PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb,
+    rw [CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb,
       T.mem_precoverage_iff]
     exact ⟨F, rfl, hF⟩
   rw [GrothendieckTopology.mem_over_iff]
@@ -152,8 +154,9 @@ theorem isIso_of_isIso_mapDerivedCategory_affineThroughEtaleChart {X : T.Spaces}
   rw [DerivedCategory.isIso_iff]
   intro n
   refine isIso_of_isIso_smallEtaleRestriction_map_of_affineThroughEtaleChart T _ fun V hV ↦ ?_
-  exact ((smallEtaleRestriction T V.hom).isIso_mapDerivedCategory_map_iff φ).mp (h V hV) n
+  exact ((CategoryTheory.Functor.isIso_mapDerivedCategory_map_iff (smallEtaleRestriction T V.hom) φ)).mp (h V hV) n
 
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

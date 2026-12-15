@@ -68,7 +68,7 @@ theorem jacobsonSpace_X [LocallyOfFiniteType D.toBase] : JacobsonSpace D.X :=
 /-- For `X` smooth and locally of finite type over the field `k`, the non-smooth locus `Σ` is a
 Jacobson space. -/
 theorem jacobsonSpace_nonSmoothSubscheme [Smooth D.toBase] [LocallyOfFiniteType D.toBase] :
-    JacobsonSpace D.universalFamilyMap.nonSmoothSubscheme :=
+    JacobsonSpace (AlgebraicGeometry.Scheme.Hom.nonSmoothSubscheme D.universalFamilyMap) :=
   let := D.jacobsonSpace_X
   LocallyOfFiniteType.jacobsonSpace D.nonSmoothToX
 
@@ -79,7 +79,7 @@ theorem fiber_nonSmoothToX_le_of_isClosed_singleton [Smooth D.toBase]
     [LocallyOfFiniteType D.toBase] {m : ℕ}
     (hclosed : ∀ x : D.X, IsClosed {x} →
       topologicalKrullDim (D.nonSmoothToX.fiber x) ≤ (m : WithBot ℕ∞))
-    (z : D.universalFamilyMap.nonSmoothSubscheme) :
+    (z : (AlgebraicGeometry.Scheme.Hom.nonSmoothSubscheme D.universalFamilyMap)) :
     topologicalKrullDimAt (D.nonSmoothToX.fiber (D.nonSmoothToX z)) (D.nonSmoothToX.asFiber z) ≤
       (m : WithBot ℕ∞) :=
   let := D.jacobsonSpace_X
@@ -95,12 +95,12 @@ theorem topologicalKrullDim_fiber_nonSmoothToX_le_of_subset [Smooth D.toBase] (x
         D.parameterProjection.base (D.universalDivisor.subschemeι.base w) = x} ⊆ Z)
     (hdim : topologicalKrullDim Z ≤ d) :
     topologicalKrullDim (D.nonSmoothToX.fiber x) ≤ d := by
-  set ι := D.universalFamilyMap.nonSmoothSubschemeι with hιdef
+  set ι := (AlgebraicGeometry.Scheme.Hom.nonSmoothSubschemeι D.universalFamilyMap) with hιdef
   have hemb : Topology.IsEmbedding ι.base := ι.isClosedEmbedding.isEmbedding
-  set A : Set D.universalFamilyMap.nonSmoothSubscheme := D.nonSmoothToX.base ⁻¹' {x} with hAdef
+  set A : Set (AlgebraicGeometry.Scheme.Hom.nonSmoothSubscheme D.universalFamilyMap) := D.nonSmoothToX.base ⁻¹' {x} with hAdef
   have himg : ι.base '' A ⊆ Z := by
     rintro _ ⟨z, hz, rfl⟩
-    refine hZ ⟨Scheme.Hom.notMem_smoothLocus_nonSmoothSubschemeι _ z, hz⟩
+    refine hZ ⟨AlgebraicGeometry.Scheme.Hom.notMem_smoothLocus_nonSmoothSubschemeι _ z, hz⟩
   refine AlgebraicGeometry.topologicalKrullDim_fiber_le_of_preimage_subset D.nonSmoothToX x
     A (le_refl _) ?_
   exact le_trans (le_of_eq (IsHomeomorph.topologicalKrullDim_eq _
@@ -119,7 +119,7 @@ theorem isClosed_nonSmooth_over [Smooth D.toBase] {x : D.X} (hx : IsClosed {x}) 
     IsClosed {w : D.universalDivisorScheme | w ∉ D.universalFamilyMap.smoothLocus ∧
       D.parameterProjection.base (D.universalDivisor.subschemeι.base w) = x} := by
   have h₁ : IsClosed ((D.universalFamilyMap.smoothLocus : Set D.universalDivisorScheme)ᶜ) :=
-    Scheme.Hom.isClosed_compl_smoothLocus D.universalFamilyMap
+    AlgebraicGeometry.Scheme.Hom.isClosed_compl_smoothLocus D.universalFamilyMap
   have h₂ : IsClosed ((D.universalDivisor.subschemeι ≫ D.parameterProjection).base ⁻¹' {x}) :=
     hx.preimage (D.universalDivisor.subschemeι ≫ D.parameterProjection).base.hom.continuous
   exact h₁.inter h₂

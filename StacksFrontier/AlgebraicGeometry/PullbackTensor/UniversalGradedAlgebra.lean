@@ -164,12 +164,12 @@ pulled-back degree-one generators. -/
 private lemma pullbackBilinear_generator_pullbackUnit (i j : ℤ) (V : (Opens Y.carrier)ᵒᵖ)
     (ιi : F ⟶ A.piece i) (ιj : F ⟶ A.piece j) (a b : F.val.obj V) :
     (pullbackBilinear f (A.mul i j)).app ((opensMap f).op.obj V)
-        (Hom.app ((pullbackFunctor f).map ιi).val ((opensMap f).op.obj V)
+        (PresheafOfModules.Hom.app ((pullbackFunctor f).map ιi).val ((opensMap f).op.obj V)
           (pullbackUnit f F V a))
-        (Hom.app ((pullbackFunctor f).map ιj).val ((opensMap f).op.obj V)
+        (PresheafOfModules.Hom.app ((pullbackFunctor f).map ιj).val ((opensMap f).op.obj V)
           (pullbackUnit f F V b)) =
       pullbackUnit f (A.piece (i + j)) V
-        ((A.mul i j).app V (Hom.app ιi.val V a) (Hom.app ιj.val V b)) := by
+        ((A.mul i j).app V (PresheafOfModules.Hom.app ιi.val V a) (PresheafOfModules.Hom.app ιj.val V b)) := by
   rw [pullbackUnit_naturality f ιi V a, pullbackUnit_naturality f ιj V b]
   exact pullbackBilinear_pullbackUnit f (A.mul i j) V _ _
 
@@ -231,20 +231,20 @@ noncomputable def pullbackAlgebraCmp (n : ℤ) :
 /-- The comparison morphism computes `pullbackAlgebraDesc` on pullback-unit images. -/
 theorem pullbackAlgebraCmp_pullbackUnit (n : ℤ) (V : (Opens Y.carrier)ᵒᵖ)
     (x : (A.piece n).val.obj V) :
-    Hom.app (pullbackAlgebraCmp f hA hκ n).val ((opensMap f).op.obj V)
+    PresheafOfModules.Hom.app (pullbackAlgebraCmp f hA hκ n).val ((opensMap f).op.obj V)
         (pullbackUnit f (A.piece n) V x) =
-      Hom.app ((pullbackAlgebraDesc f hA hκ).app n).val V x :=
+      PresheafOfModules.Hom.app ((pullbackAlgebraDesc f hA hκ).app n).val V x :=
   homEquiv_symm_val_app_unit f ((pullbackAlgebraDesc f hA hκ).app n) V x
 
 /-- **The comparison morphisms are multiplicative**, on all local sections of the pullback. -/
 theorem pullbackAlgebraCmp_map_mul (i j : ℤ) (U : Opens X.carrier)
     (x : ((pullbackFunctor f).obj (A.piece i)).val.obj (op U))
     (y : ((pullbackFunctor f).obj (A.piece j)).val.obj (op U)) :
-    Hom.app (pullbackAlgebraCmp f hA hκ (i + j)).val (op U)
+    PresheafOfModules.Hom.app (pullbackAlgebraCmp f hA hκ (i + j)).val (op U)
         ((pullbackBilinear f (A.mul i j)).app (op U) x y) =
       (B.mul i j).app (op U)
-        (Hom.app (pullbackAlgebraCmp f hA hκ i).val (op U) x)
-        (Hom.app (pullbackAlgebraCmp f hA hκ j).val (op U) y) :=
+        (PresheafOfModules.Hom.app (pullbackAlgebraCmp f hA hκ i).val (op U) x)
+        (PresheafOfModules.Hom.app (pullbackAlgebraCmp f hA hκ j).val (op U) y) :=
   bilinear_app_eq_of_pullbackUnit f
     ((pullbackBilinear f (A.mul i j)).postcomp (pullbackAlgebraCmp f hA hκ (i + j)).val)
     (((B.mul i j).compLeft (pullbackAlgebraCmp f hA hκ i).val).compRight
@@ -258,10 +258,10 @@ theorem pullbackAlgebraCmp_map_mul (i j : ℤ) (U : Opens X.carrier)
 
 /-- **The comparison morphism in degree zero carries the unit to the unit.** -/
 theorem pullbackAlgebraCmp_map_one (U : Opens X.carrier) :
-    Hom.app (pullbackAlgebraCmp f hA hκ 0).val (op U)
+    PresheafOfModules.Hom.app (pullbackAlgebraCmp f hA hκ 0).val (op U)
         ((pullbackSectionsUnit f (A.piece 0) A.one).eval (op U)) =
       B.one.eval (op U) := by
-  have htop : Hom.app (pullbackAlgebraCmp f hA hκ 0).val (op (⊤ : Opens X.carrier))
+  have htop : PresheafOfModules.Hom.app (pullbackAlgebraCmp f hA hκ 0).val (op (⊤ : Opens X.carrier))
       (pullbackUnitTop f (A.piece 0) A.one) = B.one.eval (op (⊤ : Opens X.carrier)) :=
     (pullbackAlgebraCmp_pullbackUnit f hA hκ 0 (op (⊤ : Opens Y.carrier)) _).trans
       ((pullbackAlgebraDesc f hA hκ).map_one (op (⊤ : Opens Y.carrier)))
@@ -322,27 +322,27 @@ private noncomputable def transposeUnitalHom
     (emul : ∀ (i j : ℤ) (U : Opens X.carrier)
       (x : ((pullbackFunctor f).obj (A.piece i)).val.obj (op U))
       (y : ((pullbackFunctor f).obj (A.piece j)).val.obj (op U)),
-      Hom.app (e (i + j)).val (op U) ((pullbackBilinear f (A.mul i j)).app (op U) x y) =
-        (B.mul i j).app (op U) (Hom.app (e i).val (op U) x) (Hom.app (e j).val (op U) y))
+      PresheafOfModules.Hom.app (e (i + j)).val (op U) ((pullbackBilinear f (A.mul i j)).app (op U) x y) =
+        (B.mul i j).app (op U) (PresheafOfModules.Hom.app (e i).val (op U) x) (PresheafOfModules.Hom.app (e j).val (op U) y))
     (eone : ∀ U : Opens X.carrier,
-      Hom.app (e 0).val (op U) ((pullbackSectionsUnit f (A.piece 0) A.one).eval (op U)) =
+      PresheafOfModules.Hom.app (e 0).val (op U) ((pullbackSectionsUnit f (A.piece 0) A.one).eval (op U)) =
         B.one.eval (op U)) :
     UnitalHom A (pushforwardRingedSpace f B) where
   app n := (pullbackAdjunction f).homEquiv (A.piece n) (B.piece n) (e n)
   map_mul i j V a b := by
     obtain ⟨V⟩ := V
-    change Hom.app
+    change PresheafOfModules.Hom.app
         ((pullbackAdjunction f).homEquiv (A.piece (i + j)) (B.piece (i + j))
           (e (i + j))).val (op V) ((A.mul i j).app (op V) a b) =
       (B.mul i j).app ((opensMap f).op.obj (op V))
-        (Hom.app ((pullbackAdjunction f).homEquiv (A.piece i) (B.piece i) (e i)).val (op V) a)
-        (Hom.app ((pullbackAdjunction f).homEquiv (A.piece j) (B.piece j) (e j)).val (op V) b)
+        (PresheafOfModules.Hom.app ((pullbackAdjunction f).homEquiv (A.piece i) (B.piece i) (e i)).val (op V) a)
+        (PresheafOfModules.Hom.app ((pullbackAdjunction f).homEquiv (A.piece j) (B.piece j) (e j)).val (op V) b)
     rw [homEquiv_val_app, homEquiv_val_app, homEquiv_val_app,
       ← pullbackBilinear_pullbackUnit f (A.mul i j) (op V) a b]
     exact emul i j ((opensMap f).obj V) _ _
   map_one V := by
     obtain ⟨V⟩ := V
-    change Hom.app ((pullbackAdjunction f).homEquiv (A.piece 0) (B.piece 0) (e 0)).val (op V)
+    change PresheafOfModules.Hom.app ((pullbackAdjunction f).homEquiv (A.piece 0) (B.piece 0) (e 0)).val (op V)
         (A.one.eval (op V)) = B.one.eval ((opensMap f).op.obj (op V))
     rw [homEquiv_val_app, ← pullbackSectionsUnit_eval f (A.piece 0) A.one V]
     exact eone ((opensMap f).obj V)
@@ -356,10 +356,10 @@ theorem eq_pullbackAlgebraCmp
     (emul : ∀ (i j : ℤ) (U : Opens X.carrier)
       (x : ((pullbackFunctor f).obj (A.piece i)).val.obj (op U))
       (y : ((pullbackFunctor f).obj (A.piece j)).val.obj (op U)),
-      Hom.app (e (i + j)).val (op U) ((pullbackBilinear f (A.mul i j)).app (op U) x y) =
-        (B.mul i j).app (op U) (Hom.app (e i).val (op U) x) (Hom.app (e j).val (op U) y))
+      PresheafOfModules.Hom.app (e (i + j)).val (op U) ((pullbackBilinear f (A.mul i j)).app (op U) x y) =
+        (B.mul i j).app (op U) (PresheafOfModules.Hom.app (e i).val (op U) x) (PresheafOfModules.Hom.app (e j).val (op U) y))
     (eone : ∀ U : Opens X.carrier,
-      Hom.app (e 0).val (op U) ((pullbackSectionsUnit f (A.piece 0) A.one).eval (op U)) =
+      PresheafOfModules.Hom.app (e 0).val (op U) ((pullbackSectionsUnit f (A.piece 0) A.one).eval (op U)) =
         B.one.eval (op U))
     (hgen : (pullbackFunctor f).map ι ≫ e 1 = κ) (n : ℤ) :
     e n = pullbackAlgebraCmp f hA hκ n := by

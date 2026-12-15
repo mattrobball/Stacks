@@ -45,6 +45,7 @@ the ring universe of `O` is free, and the module universe `t` of `F` and `G` is 
 * [Stacks Project, Tag 04TT](https://stacks.math.columbia.edu/tag/04TT)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite
@@ -228,3 +229,4 @@ public theorem exists_iso_of_isCompatible {J : GrothendieckTopology C}
       rw [Functor.map_comp, hψ i, hφ i, Iso.inv_hom_id]
 
 end
+end Stacks

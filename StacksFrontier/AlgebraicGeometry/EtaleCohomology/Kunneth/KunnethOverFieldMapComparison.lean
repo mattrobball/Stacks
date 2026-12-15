@@ -97,7 +97,7 @@ theorem pullbackCompIso_hom_app_comp_pullbackTensorIso_hom_app {W X Y : Scheme.{
             ((pullbackCompIso Λ p f).hom.app M ×ₘ (pullbackCompIso Λ p f).hom.app N) := by
   have hp := isMorphismOfSites_ringedToposHom Λ p
   have hf := isMorphismOfSites_ringedToposHom Λ f
-  have hpf := RingedToposSiteHom.isMorphismOfSites_comp_u _ _ hp hf
+  have hpf := AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u _ _ hp hf
   let := Stacks.Cohomology.DerivedPullbackOnRingedTopoi.hasLeftDerivedFunctor_pullbackOnHomotopy
     (X := ringedTopos Λ W) (Y := ringedTopos Λ Y) ((ringedToposHom Λ f).comp (ringedToposHom Λ p))
     hpf
@@ -129,7 +129,7 @@ variable {W X Y S : Scheme.{u}} (p : W ⟶ X) (f : X ⟶ S) (q : W ⟶ Y) (g : Y
 /-- `kunnethMapOfBaseChange`, unfolded to the abstract maps it is built from. -/
 private theorem kunnethMapOfBaseChange_eq_abstract :
     kunnethMapOfBaseChange Λ p f q g w E K =
-      adjunctionTensorMap (adjunction Λ f) (Functor.uncurry.obj (tensor Λ S))
+      CategoryTheory.adjunctionTensorMap (adjunction Λ f) (Functor.uncurry.obj (tensor Λ S))
           (Functor.uncurry.obj (tensor Λ X)) (pullbackTensorIso Λ f).hom E
           ((pushforward Λ g).obj K) ≫
         (pushforward Λ f).map

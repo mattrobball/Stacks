@@ -83,12 +83,14 @@ unfold.
 * [Stacks Project, Tag 01XJ](https://stacks.math.columbia.edu/tag/01XJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 open RingedSpaceModuleAdjunction
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -99,7 +101,7 @@ universe u
 -- standard model is what puts the two sides of every comparison below in one category.
 attribute [local instance 2000] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) [QuasiCompact f] [QuasiSeparated f]
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
 
 /-! ### The derived direct image read on `Scheme.Modules` -/
 
@@ -114,7 +116,7 @@ abbrev derivedPushforwardModules : DerivedCategory X.Modules ⥤ DerivedCategory
 
 /-- The canonical comparison from degreewise pushforward to `derivedPushforwardModules`. -/
 abbrev derivedPushforwardModulesUnit :
-    (Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+    (AlgebraicGeometry.Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh ⟶
       DerivedCategory.Qh ⋙ derivedPushforwardModules f :=
   RingedSpace.derivedPushforwardUnit f.toLRSHom.toShHom
@@ -136,7 +138,7 @@ total right derived functor out of the homotopy category of a Grothendieck abeli
 instance derivedPushforwardModules_isTriangulated :
     (derivedPushforwardModules f).IsTriangulated :=
   Stacks.Perfect.CechAugmentation.isTriangulated_of_isRightDerivedFunctor
-    (Scheme.Modules.pushforward f) (derivedPushforwardModules f)
+    (AlgebraicGeometry.Scheme.Modules.pushforward f) (derivedPushforwardModules f)
     (derivedPushforwardModulesUnit f)
 
 /-! ### A module in a single degree -/
@@ -152,11 +154,11 @@ theorem isQuasicoherent_homology_derivedPushforward_single_zero (M : X.Modules)
         ((DerivedCategory.singleFunctor X.Modules 0).obj M))).IsQuasicoherent := by
   have : M.IsQuasicoherent := hM
   obtain ⟨e⟩ := Stacks.Perfect.CechAugmentation.nonempty_obj_iso_rightDerivedFunctorPlus
-    (Scheme.Modules.pushforward f) (derivedPushforwardModules f)
+    (AlgebraicGeometry.Scheme.Modules.pushforward f) (derivedPushforwardModules f)
     (derivedPushforwardModulesUnit f)
     (fun I hI ↦ @isIso_app_isKInjective_of_isRightDerivedFunctor X _ _ _ _ _
-      (Scheme.Modules.pushforward f)
-      (inferInstanceAs (Scheme.Modules.pushforward f).Additive)
+      (AlgebraicGeometry.Scheme.Modules.pushforward f)
+      (inferInstanceAs (AlgebraicGeometry.Scheme.Modules.pushforward f).Additive)
       (derivedPushforwardModules f) (derivedPushforwardModulesUnit f)
       (derivedPushforwardModules_isRightDerivedFunctor f) I hI)
     ((DerivedCategory.Plus.singleFunctor X.Modules 0).obj M) 0 (by
@@ -166,7 +168,7 @@ theorem isQuasicoherent_homology_derivedPushforward_single_zero (M : X.Modules)
     (Stacks.AlgebraicGeometry.HigherDirectImageQcoh.isQuasicoherent_higherDirectImage f M i)
 
 /-- Being in `D_QCoh(𝒪_S)` is invariant under isomorphism. -/
-private theorem derivedCategoryB_of_iso (S : Scheme.{u}) {A B : DerivedCategory S.Modules}
+private theorem derivedCategoryB_of_iso (S : AlgebraicGeometry.Scheme.{u}) {A B : DerivedCategory S.Modules}
     (e : A ≅ B)
     (h : DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent S.ringCatSheaf) A) :
     DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent S.ringCatSheaf) B :=
@@ -289,3 +291,4 @@ theorem isQuasicoherent_derivedPushforward_affineLocal
 end AlgebraicGeometry
 
 end
+end Stacks

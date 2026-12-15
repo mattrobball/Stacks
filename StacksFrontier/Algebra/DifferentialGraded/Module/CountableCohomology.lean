@@ -61,13 +61,15 @@ long exact sequence of Tag 09JK computes, and transported to the explicit cohomo
   filtrations.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 /-- **The middle term of an exact sequence of countable modules is countable.** If
 `M₁ → M₂ → M₃` is exact at `M₂` and `M₁` and `M₃` are countable, then so is `M₂`: an element of
@@ -95,6 +97,7 @@ theorem countable_X₂ {R : Type u} [Ring R] (S : ShortComplex (ModuleCat.{u} R)
 end CategoryTheory.ShortComplex
 
 namespace DirectSum
+open scoped _root_.DirectSum
 
 /-- **A direct sum of countably many countable modules is countable.** An element of the direct
 sum is determined by its support, a finite subset of the countable index type, together with its
@@ -170,7 +173,7 @@ theorem HasCountableCohomology.of_shortExact
       hLES.toIsComplex 0 (by omega)).Exact
     exact hLES.exact 0
   exact (countable_homology_iff_gradedCohomology A S.X₂ n).1
-    (@ShortComplex.countable_X₂ _ _ _ hexact
+    (@CategoryTheory.ShortComplex.countable_X₂ _ _ _ hexact
       ((countable_homology_iff_gradedCohomology A S.X₁ n).2 (h₁ n))
       ((countable_homology_iff_gradedCohomology A S.X₃ n).2 (h₃ n)))
 
@@ -316,3 +319,4 @@ theorem HasCountableCohomology.of_hasFiniteCellFiltration
 end DifferentialGradedModule
 
 end
+end Stacks

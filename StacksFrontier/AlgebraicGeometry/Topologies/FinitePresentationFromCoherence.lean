@@ -86,7 +86,7 @@ theorem hasFiniteGlobalPresentation_of_functor
       SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w} (SheafOfModules.unit R'))
     (ηM : F.obj (SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w} M) ≅
       SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w} N) :
-    M.HasFiniteGlobalPresentation → N.HasFiniteGlobalPresentation := by
+    (Stacks.SheafOfModules.HasFiniteGlobalPresentation M) → (Stacks.SheafOfModules.HasFiniteGlobalPresentation N) := by
   classical
   have := hF
   have := hF₀
@@ -133,10 +133,10 @@ This is the finite analogue of
 route: restriction between two slice sites is `SheafOfModules.overMap`, which preserves
 colimits. -/
 theorem hasFiniteGlobalPresentation_overMap (M : SheafOfModules.{w} R) {X Y : C} (f : X ⟶ Y)
-    (h : (M.over Y).HasFiniteGlobalPresentation) : (M.over X).HasFiniteGlobalPresentation := by
+    (h : (Stacks.SheafOfModules.HasFiniteGlobalPresentation (M.over Y))) : (Stacks.SheafOfModules.HasFiniteGlobalPresentation (M.over X)) := by
   have hW : ∀ W : C, HasSheafify (J.over W) AddCommGrpCat.{max u v w} ∧
       (J.over W).WEqualsLocallyBijective AddCommGrpCat.{max u v w} := fun W ↦
-    ⟨GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, max u v} (J.over W),
+    ⟨CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, max u v} (J.over W),
       AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v w,
         max u v, v} (J.over W)⟩
   have := (hW X).1
@@ -185,11 +185,11 @@ arrows by
 
 This is not an instance; see the implementation notes of this file. -/
 @[ega "0 5.3.2" "more general"]
-theorem isFinitePresentationOnSite_of_isCoherentOnSite (M : SheafOfModules.{w} R)
-    (hM : IsCoherentOnSite M) : M.IsFinitePresentationOnSite := by
+theorem _root_.Stacks.SheafOfModules.isFinitePresentationOnSite_of_isCoherentOnSite (M : SheafOfModules.{w} R)
+    (hM : Stacks.SheafOfModules.IsCoherentOnSite M) : (Stacks.SheafOfModules.IsFinitePresentationOnSite M) := by
   classical
   have := hM
-  obtain ⟨K, Z, hZ, hpres⟩ := exists_coversTop_hasFiniteGlobalPresentation M
+  obtain ⟨K, Z, hZ, hpres⟩ := Stacks.SheafOfModules.exists_coversTop_hasFiniteGlobalPresentation M
   refine ⟨fun W => ?_⟩
   refine ⟨{g : Over W // (Sieve.ofObjects Z W) g.hom}, fun a => a.val.left, fun a => a.val.hom,
     ?_, ?_⟩

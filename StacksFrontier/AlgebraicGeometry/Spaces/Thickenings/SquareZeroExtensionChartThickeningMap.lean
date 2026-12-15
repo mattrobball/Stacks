@@ -37,15 +37,17 @@ functor `U ↦ Spec 𝒜(U)` from affine charts to all of `X_étale`, with value
 * [Stacks Project, Tag 05ZT](https://stacks.math.columbia.edu/tag/05ZT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- `chartOpensRestrict` of the identity is the identity, up to the identification
@@ -56,8 +58,8 @@ theorem eqToHom_comp_chartOpensRestrict_id (U : SmallEtale B S hS F)
   apply hom_ext_of_toScheme_map_eq
   rw [Functor.map_comp, Functor.map_comp, toScheme_map_chartOpensRestrict]
   change (chartScheme U).homOfLE p.le ≫ _ = 𝟙 _
-  rw [← cancel_mono (Scheme.Opens.ι O), Category.assoc, morphismRestrict_ι,
-    Scheme.homOfLE_ι_assoc]
+  rw [← cancel_mono (AlgebraicGeometry.Scheme.Opens.ι O), Category.assoc, AlgebraicGeometry.morphismRestrict_ι,
+    AlgebraicGeometry.Scheme.homOfLE_ι_assoc]
   exact (Category.comp_id _).trans (Category.id_comp _).symm
 
 /-- `chartOpensRestrict` of a composite is the composite of the `chartOpensRestrict`s, up to the
@@ -72,23 +74,24 @@ theorem eqToHom_comp_chartOpensRestrict_comp {U V W : SmallEtale B S hS F} (g : 
     toScheme_map_chartOpensRestrict, toScheme_map_chartOpensRestrict,
     toScheme_map_chartOpensRestrict]
   change (chartScheme W).homOfLE p.le ≫ _ = _
-  refine (cancel_mono (Scheme.Opens.ι O)).1 ?_
+  refine (cancel_mono (AlgebraicGeometry.Scheme.Opens.ι O)).1 ?_
   refine (Category.assoc _ _ _).trans ((congrArg ((chartScheme W).homOfLE p.le ≫ ·)
-    (morphismRestrict_ι (chartSchemeMap (h ≫ g)) O)).trans ((Category.assoc _ _ _).symm.trans
-    ((congrArg (· ≫ chartSchemeMap (h ≫ g)) (Scheme.homOfLE_ι _ p.le)).trans ?_)))
+    (AlgebraicGeometry.morphismRestrict_ι (chartSchemeMap (h ≫ g)) O)).trans ((Category.assoc _ _ _).symm.trans
+    ((congrArg (· ≫ chartSchemeMap (h ≫ g)) (AlgebraicGeometry.Scheme.homOfLE_ι _ p.le)).trans ?_)))
   refine Eq.trans ?_ (Category.assoc _ _ _).symm
   refine Eq.trans ?_ (congrArg (chartSchemeMap h ∣_ (chartSchemeMap g ⁻¹ᵁ O) ≫ ·)
-    (morphismRestrict_ι (chartSchemeMap g) O)).symm
+    (AlgebraicGeometry.morphismRestrict_ι (chartSchemeMap g) O)).symm
   refine Eq.trans ?_ (Category.assoc _ _ _)
   refine Eq.trans ?_ (congrArg (· ≫ chartSchemeMap g)
-    (morphismRestrict_ι (chartSchemeMap h) (chartSchemeMap g ⁻¹ᵁ O))).symm
+    (AlgebraicGeometry.morphismRestrict_ι (chartSchemeMap h) (chartSchemeMap g ⁻¹ᵁ O))).symm
   exact (Category.assoc _ _ _).symm
 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.SquareZeroExtension
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (E : SquareZeroExtension B S hS f)
 
 /-- On spaces, `V' ⟶ U'` is the chart morphism. -/
@@ -105,8 +108,8 @@ theorem chartRealizedSchemeMap_app {U V : SmallEtale B S hS X.obj} (g : V ⟶ U)
 /-- **`U ↦ U'` preserves identities.** -/
 theorem chartRealizedSchemeMap_id (U : SmallEtale B S hS X.obj) :
     E.chartRealizedSchemeMap (𝟙 U) = 𝟙 _ := by
-  refine Scheme.Hom.ext rfl fun O => ?_
-  rw [chartRealizedSchemeMap_app, Scheme.Hom.id_app]
+  refine AlgebraicGeometry.Scheme.Hom.ext rfl fun O => ?_
+  rw [chartRealizedSchemeMap_app, AlgebraicGeometry.Scheme.Hom.id_app]
   refine (E.A.obj.map_comp _ _).symm.trans (Eq.trans ?_ (E.A.obj.map_id _))
   congr 1
   exact congrArg Quiver.Hom.op (eqToHom_comp_chartOpensRestrict_id U O rfl)
@@ -116,11 +119,11 @@ theorem chartRealizedSchemeMap_comp {U V W : SmallEtale B S hS X.obj} (g : V ⟶
     E.chartRealizedSchemeMap (h ≫ g) = E.chartRealizedSchemeMap h ≫ E.chartRealizedSchemeMap g := by
   have hb : (E.chartRealizedSchemeMap (h ≫ g)).base =
       (E.chartRealizedSchemeMap h ≫ E.chartRealizedSchemeMap g).base := by
-    rw [Scheme.Hom.comp_base, chartRealizedSchemeMap_base, chartRealizedSchemeMap_base,
-      chartRealizedSchemeMap_base, chartSchemeMap_comp, Scheme.Hom.comp_base]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_base, chartRealizedSchemeMap_base, chartRealizedSchemeMap_base,
+      chartRealizedSchemeMap_base, chartSchemeMap_comp, AlgebraicGeometry.Scheme.Hom.comp_base]
     rfl
-  refine Scheme.Hom.ext hb fun O => ?_
-  rw [Scheme.Hom.comp_app, chartRealizedSchemeMap_app, chartRealizedSchemeMap_app,
+  refine AlgebraicGeometry.Scheme.Hom.ext hb fun O => ?_
+  rw [AlgebraicGeometry.Scheme.Hom.comp_app, chartRealizedSchemeMap_app, chartRealizedSchemeMap_app,
     chartRealizedSchemeMap_app]
   refine (E.A.obj.map_comp _ _).symm.trans (Eq.trans ?_ (E.A.obj.map_comp _ _))
   congr 1
@@ -178,16 +181,16 @@ theorem isKerBaseChange_chartRealizedSchemeMap {U V : SmallEtale B S hS X.obj} (
 /-- **The morphism of chart thickenings `V' ⟶ U'` over a morphism of étale charts is étale**
 (Stacks 05YT at the scheme level, `Stacks.Thickenings.etale_of_isKerBaseChange`). -/
 theorem etale_chartRealizedSchemeMap {U V : SmallEtale B S hS X.obj} (g : V ⟶ U) :
-    Etale (E.chartRealizedSchemeMap g) := by
-  have : Etale (chartSchemeMap g) := etale_toScheme_toOver_map B S hS X.obj g
+    AlgebraicGeometry.Etale (E.chartRealizedSchemeMap g) := by
+  have : AlgebraicGeometry.Etale (chartSchemeMap g) := etale_toScheme_toOver_map B S hS X.obj g
   exact Stacks.Thickenings.etale_of_isKerBaseChange (E.chartInclusion_comp_chartRealizedSchemeMap g)
     (E.isFirstOrderThickening_chartInclusion U).2 (E.isKerBaseChange_chartRealizedSchemeMap g)
 
 /-- On a pair of affine opens, the ideal of `V` in `V'` is generated by the ideal of `U` in
 `U'`. -/
 theorem ker_chartInclusion_ideal_eq_map {U V : SmallEtale B S hS X.obj} (g : V ⟶ U)
-    (O : (chartScheme U).Opens) (hO : IsAffineOpen (X := E.chartRealizedScheme U) O)
-    (O' : (chartScheme V).Opens) (hO' : IsAffineOpen (X := E.chartRealizedScheme V) O')
+    (O : (chartScheme U).Opens) (hO : AlgebraicGeometry.IsAffineOpen (X := E.chartRealizedScheme U) O)
+    (O' : (chartScheme V).Opens) (hO' : AlgebraicGeometry.IsAffineOpen (X := E.chartRealizedScheme V) O')
     (e : O' ≤ chartSchemeMap g ⁻¹ᵁ O) :
     (E.chartInclusion V).ker.ideal ⟨O', hO'⟩ =
       Ideal.map ((E.chartRealizedSchemeMap g).appLE O O' e).hom
@@ -197,7 +200,7 @@ theorem ker_chartInclusion_ideal_eq_map {U V : SmallEtale B S hS X.obj} (g : V �
   have hV : IsAffineChart B S hS X.obj ((chartOpens B S hS V).obj O') :=
     hO'.preimage (E.chartInclusion V)
   let k := (chartOpens B S hS V).map (homOfLE e) ≫ chartOpensRestrict B S hS g O
-  rw [Scheme.Hom.ker_apply, Scheme.Hom.ker_apply, E.ker_chartInclusion_app,
+  rw [AlgebraicGeometry.Scheme.Hom.ker_apply, AlgebraicGeometry.Scheme.Hom.ker_apply, E.ker_chartInclusion_app,
     E.ker_chartInclusion_app, E.chartRealizedSchemeMap_appLE g O O' e]
   refine le_antisymm (E.ker_le_map_ker_of_isAffineChart hU hV k)
     (Ideal.map_le_iff_le_comap.mpr fun a ha => RingHom.mem_ker.mpr
@@ -211,13 +214,14 @@ cartesian (Stacks 063Y's gluing step, with the ideal of `V` generated by that of
 theorem isPullback_chartRealizedSchemeMap {U V : SmallEtale B S hS X.obj} (g : V ⟶ U) :
     IsPullback (E.chartInclusion V) (chartSchemeMap g) (E.chartRealizedSchemeMap g)
       (E.chartInclusion U) := by
-  have : Etale (E.chartRealizedSchemeMap g) := E.etale_chartRealizedSchemeMap g
+  have : AlgebraicGeometry.Etale (E.chartRealizedSchemeMap g) := E.etale_chartRealizedSchemeMap g
   refine (Stacks.Thickenings.flat_and_isPullback_of_affine (chartSchemeMap g)
     (E.chartRealizedSchemeMap g) (E.chartInclusion_comp_chartRealizedSchemeMap g)
     fun O hO O' hO' e => ⟨E.ker_chartInclusion_ideal_eq_map g O hO O' hO' e, ?_⟩).2
-  exact HasRingHomProperty.appLE @Flat (E.chartRealizedSchemeMap g) inferInstance ⟨O, hO⟩
+  exact AlgebraicGeometry.HasRingHomProperty.appLE @AlgebraicGeometry.Flat (E.chartRealizedSchemeMap g) inferInstance ⟨O, hO⟩
     ⟨O', hO'⟩ e
 
 end AlgebraicGeometry.Space.SquareZeroExtension
 
 end
+end Stacks

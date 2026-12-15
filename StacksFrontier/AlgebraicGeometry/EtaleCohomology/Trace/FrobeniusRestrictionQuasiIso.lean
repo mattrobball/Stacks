@@ -28,7 +28,7 @@ there.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.FilteredDerived
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.FilteredDerived
 open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius
 
 attribute [local instance] HasDerivedCategory.standard

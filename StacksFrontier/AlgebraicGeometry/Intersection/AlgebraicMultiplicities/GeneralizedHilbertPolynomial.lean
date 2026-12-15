@@ -43,11 +43,13 @@ degree bound in the form the source states it and the asymptotic expansion.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
-open Filter Polynomial
+open Filter _root_.Polynomial
 
 namespace Ideal
+open scoped _root_.Ideal
 
 /-- If `IM = M` then `I ^ n M = M` for every `n`. -/
 private lemma pow_smul_top_eq_top_of_smul_top_eq_top
@@ -62,7 +64,7 @@ private lemma pow_smul_top_eq_top_of_smul_top_eq_top
 the zero polynomial computes it. -/
 private lemma computesGeneralizedHilbertPoly_zero_of_smul_top_eq_top
     {A M : Type*} [CommRing A] [AddCommGroup M] [Module A M] {I : Ideal A}
-    (h : I • (⊤ : Submodule A M) = ⊤) : I.ComputesGeneralizedHilbertPoly M 0 :=
+    (h : I • (⊤ : Submodule A M) = ⊤) : (ComputesGeneralizedHilbertPoly I M 0) :=
   Filter.Eventually.of_forall fun n => by
     have : Subsingleton (M ⧸ (I ^ n • (⊤ : Submodule A M))) :=
       Submodule.Quotient.subsingleton_iff.mpr (pow_smul_top_eq_top_of_smul_top_eq_top h n)
@@ -80,7 +82,7 @@ theorem exists_computesGeneralizedHilbertPoly_degree_le
     [AddCommGroup M] [Module A M] [Module.Finite A M] (I : Ideal A)
     (hI : Module.length A (M ⧸ I • (⊤ : Submodule A M)) < ⊤)
     {d : ℕ} (hd : Module.supportDim A M ≤ (d : WithBot ℕ∞)) :
-    ∃ P : ℚ[X], I.ComputesGeneralizedHilbertPoly M P ∧ P.degree ≤ (d : WithBot ℕ) := by
+    ∃ P : ℚ[X], (ComputesGeneralizedHilbertPoly I M P) ∧ P.degree ≤ (d : WithBot ℕ) := by
   rcases subsingleton_or_nontrivial (M ⧸ I • (⊤ : Submodule A M)) with hs | hn
   · exact ⟨0, computesGeneralizedHilbertPoly_zero_of_smul_top_eq_top
       (Submodule.Quotient.subsingleton_iff.mp hs), by simp⟩
@@ -113,8 +115,8 @@ theorem exists_degree_lt_generalizedHilbertFunction_eq
     {d : ℕ} (hd : Module.supportDim A M ≤ (d : WithBot ℕ∞)) :
     ∃ Q : ℚ[X], Q.degree < (d : WithBot ℕ) ∧
       ∀ᶠ n : ℕ in atTop, ∃ p : ℕ,
-        I.generalizedHilbertFunction M n = (p : ℕ∞) ∧
-          (p : ℚ) = I.generalizedHilbertSamuelMultiplicity M d * (n : ℚ) ^ d
+        (generalizedHilbertFunction I M n) = (p : ℕ∞) ∧
+          (p : ℚ) = (generalizedHilbertSamuelMultiplicity I M d) * (n : ℚ) ^ d
             / (d.factorial : ℚ) + Q.eval (n : ℚ) := by
   obtain ⟨P, hP, hdeg⟩ := exists_computesGeneralizedHilbertPoly_degree_le I hI hd
   refine ⟨P - C (P.coeff d) * X ^ d, ?_, ?_⟩
@@ -135,3 +137,4 @@ theorem exists_degree_lt_generalizedHilbertFunction_eq
     ring
 
 end Ideal
+end Stacks

@@ -73,19 +73,19 @@ A closed subset is the support of the coherent module `𝒪_X/ℐ_Z`, the suppor
 module of finite type is the inverse image of the support ([Stacks, Tag 056J]), and isomorphic
 modules have equal supports. -/
 theorem preimage_eq_self_of_forall_nonempty_iso_pullback [IsLocallyNoetherian X] (g : X ⟶ X)
-    (h : ∀ F : X.Modules, F.IsCoherent →
+    (h : ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) →
       Nonempty ((Scheme.Modules.pullback g).obj F ≅ F))
     {Z : Set X} (hZ : IsClosed Z) : g ⁻¹' Z = Z := by
   set I := Scheme.IdealSheafData.vanishingIdeal (⟨Z, hZ⟩ : Closeds X) with hI
-  have hc : (idealPowQuotient I 1).IsCoherent := isCoherent_idealPowQuotient _ 1
+  have hc : (Root.SheafOfModules.IsCoherent (AlgebraicGeometry.idealPowQuotient I 1)) := AlgebraicGeometry.isCoherent_idealPowQuotient _ 1
   have := hc
   have := hc.isFiniteType
-  have hsupp : SheafOfModules.supp (idealPowQuotient I 1) = Z := by
-    rw [supp_idealPowQuotient_of_ne_zero _ one_ne_zero, hI]
+  have hsupp : SheafOfModules.supp (AlgebraicGeometry.idealPowQuotient I 1) = Z := by
+    rw [AlgebraicGeometry.supp_idealPowQuotient_of_ne_zero _ one_ne_zero, hI]
     exact Scheme.IdealSheafData.coe_support_vanishingIdeal (⟨Z, hZ⟩ : Closeds X)
   obtain ⟨e⟩ := h _ hc
   have h2 := SheafOfModules.supp_eq_of_iso e
-  rw [Stacks.Modules.supp_pullback g (idealPowQuotient I 1), hsupp] at h2
+  rw [Stacks.Modules.supp_pullback g (AlgebraicGeometry.idealPowQuotient I 1), hsupp] at h2
   exact h2
 
 /-- **A morphism of a locally Noetherian scheme to itself which pulls every coherent module back to
@@ -95,7 +95,7 @@ By `Stacks.Duality.preimage_eq_self_of_forall_nonempty_iso_pullback` the closure
 closure of `{x}` are both stable under taking inverse images, which puts each of `x` and `g x` in
 the closure of the other; the underlying space of a scheme is Kolmogorov, so they are equal. -/
 theorem base_eq_self_of_forall_nonempty_iso_pullback [IsLocallyNoetherian X] (g : X ⟶ X)
-    (h : ∀ F : X.Modules, F.IsCoherent →
+    (h : ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) →
       Nonempty ((Scheme.Modules.pullback g).obj F ≅ F))
     (x : X) : g.base x = x := by
   have h1 : g ⁻¹' closure ({g.base x} : Set X) = closure ({g.base x} : Set X) :=
@@ -151,7 +151,7 @@ This is the form the step of [Stacks, Tag 0G0E] discussed in the module docstrin
 one has an isomorphism of functors on the perfect objects of `D(𝒪_X)`, and on a regular scheme the
 single complex of a coherent module is perfect. -/
 theorem base_eq_self_of_forall_iso_derivedPullback_single [IsLocallyNoetherian X] (g : X ⟶ X)
-    (h : ∀ F : X.Modules, F.IsCoherent →
+    (h : ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) →
       Nonempty ((derivedPullback g.toLRSHom.toShHom).obj
           ((DerivedCategory.singleFunctor X.Modules 0).obj F) ≅
         (DerivedCategory.singleFunctor X.Modules 0).obj F))

@@ -67,7 +67,7 @@ gives very ampleness for the projection `V ×_S X ⟶ V`, and
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.Tag01VMRelativeVeryAmple
@@ -155,7 +155,7 @@ theorem isRelativelyVeryAmple_morphismRestrict {X : Scheme.{u}} (f : X ⟶ S) (L
     [IsInvertibleModule X L] (hL : IsRelativelyVeryAmple f L) (V : S.Opens) :
     IsRelativelyVeryAmple (f ∣_ V) ((modulePullback (f ⁻¹ᵁ V).ι.toLRSHom.toShHom).obj L) := by
   have h := isRelativelyVeryAmple_pullback_fst f V.ι L hL
-  let p : (f ⁻¹ᵁ V).toScheme ⟶ pullback V.ι f :=
+  let p : (f ⁻¹ᵁ V).toScheme ⟶ Limits.pullback V.ι f :=
     (pullbackRestrictIsoRestrict f V).inv ≫ (pullbackSymmetry f V.ι).hom
   have hp₁ : p ≫ pullback.fst V.ι f = f ∣_ V := by
     simp only [p, Category.assoc, pullbackSymmetry_hom_comp_fst,

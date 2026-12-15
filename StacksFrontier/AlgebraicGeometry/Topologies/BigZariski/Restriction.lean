@@ -34,7 +34,8 @@ comparison maps are the restriction maps of the original sheaf.
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry TopologicalSpace Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry TopologicalSpace Opposite
 
 universe u v
 
@@ -300,3 +301,4 @@ public noncomputable def bigZariskiSheafRestriction_sheafNatIso
   rfl
 
 end AlgebraicGeometry
+end Stacks

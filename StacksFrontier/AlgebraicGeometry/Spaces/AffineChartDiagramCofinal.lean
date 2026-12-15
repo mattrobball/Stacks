@@ -50,19 +50,21 @@ a basis, so these squares cover `W`, hence cover `U`.
 * [Stacks Project, Tag 025Z](https://stacks.math.columbia.edu/tag/025Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Restricting a morphism of the site to open subschemes -/
 
 section OpenSubMap
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {A A' : BigFppfOver B S hS} (g : A ⟶ A')
     (O : ((BigFppfOver.toScheme B S hS).obj A).Opens)
     (O' : ((BigFppfOver.toScheme B S hS).obj A').Opens)
@@ -72,9 +74,9 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 the morphism of schemes underlying `g` to the two opens. -/
 noncomputable def openSubLeft : (openSub A O).left ⟶ (openSub A' O').left :=
   B.inclusion.preimage
-    (show B.inclusion.obj ⟨(O : Scheme),
+    (show B.inclusion.obj ⟨(O : AlgebraicGeometry.Scheme),
         lt_of_le_of_lt (Scheme.size_coe_opens_le _ O) A.left.property⟩ ⟶
-      B.inclusion.obj ⟨(O' : Scheme),
+      B.inclusion.obj ⟨(O' : AlgebraicGeometry.Scheme),
         lt_of_le_of_lt (Scheme.size_coe_opens_le _ O') A'.left.property⟩ from
       ((BigFppfOver.toScheme B S hS).map g).resLE O' O h)
 
@@ -91,11 +93,11 @@ theorem openSubLeft_comp_left :
     openSubLeft g O O' h ≫ (openSubHom A' O').left = (openSubHom A O).left ≫ g.left := by
   refine B.inclusion.map_injective ?_
   rw [Functor.map_comp, Functor.map_comp, inclusion_map_openSubLeft,
-    show B.inclusion.map (openSubHom A' O').left = Scheme.Opens.ι O' from
+    show B.inclusion.map (openSubHom A' O').left = AlgebraicGeometry.Scheme.Opens.ι O' from
       B.inclusion.map_preimage _,
-    show B.inclusion.map (openSubHom A O).left = Scheme.Opens.ι O from
+    show B.inclusion.map (openSubHom A O).left = AlgebraicGeometry.Scheme.Opens.ι O from
       B.inclusion.map_preimage _]
-  exact Scheme.Hom.resLE_comp_ι _ h
+  exact AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ h
 
 /-- The restriction of a morphism of the big fppf site of `S` to an open subscheme of its source
 and an open subscheme of its target containing the image. -/
@@ -124,7 +126,7 @@ end OpenSubMap
 
 section RestrictOpens
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (d : ChartDiagram B S hS X.obj Y.obj f.hom)
     (O : ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS X.obj).obj d.U)).Opens)
@@ -164,7 +166,7 @@ end RestrictOpens
 
 /-! ### Cofinality of the affine chart diagrams -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **Stacks 03G2: the affine chart diagrams over `f` are cofinal.**  Every étale scheme chart
@@ -175,9 +177,9 @@ theorem exists_affine_chartDiagram_ofArrows (f : X ⟶ Y) (U : SmallEtale B S hS
     ∃ (I : Type u) (W : I → SmallEtale B S hS X.obj) (a : ∀ i, W i ⟶ U)
       (d : I → ChartDiagram B S hS X.obj Y.obj f.hom),
       (∀ i, (d i).U = W i) ∧
-      (∀ i, IsAffine ((SmallEtale.toOver B S hS X.obj ⋙
+      (∀ i, AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙
         BigFppfOver.toScheme B S hS).obj (W i))) ∧
-      (∀ i, IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙
+      (∀ i, AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙
         BigFppfOver.toScheme B S hS).obj (d i).V)) ∧
       Sieve.ofArrows W a ∈ SmallEtale.topology B S hS X.obj U := by
   classical
@@ -189,7 +191,7 @@ theorem exists_affine_chartDiagram_ofArrows (f : X ⟶ Y) (U : SmallEtale B S hS
   -- the morphism of the site underlying the lifted chart
   have hp₀ : yoneda.map (Yoneda.fullyFaithful.preimage p) = p :=
     Yoneda.fullyFaithful.map_preimage p
-  have hpMap : ∀ Q : MorphismProperty Scheme.{u},
+  have hpMap : ∀ Q : MorphismProperty AlgebraicGeometry.Scheme.{u},
       (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).presheaf p →
         Q ((BigFppfOver.toScheme B S hS).map (Yoneda.fullyFaithful.preimage p)) :=
     fun Q hp => MorphismProperty.of_relative_map
@@ -217,36 +219,36 @@ theorem exists_affine_chartDiagram_ofArrows (f : X ⟶ Y) (U : SmallEtale B S hS
     fun i => openChart B S hS X.obj dglob.U (i.2.val : _),
     fun i => openChartInclusion B S hS X.obj dglob.U (i.2.val : _) ≫ WtoU,
     fun i => dglob.restrictOpens (i.2.val : _) (i.1 : _) i.2.property,
-    fun _ => rfl, fun i => inferInstanceAs (IsAffine ((i.2.val : _) : Scheme)),
-    fun i => inferInstanceAs (IsAffine ((i.1 : _) : Scheme)), ?_⟩
+    fun _ => rfl, fun i => inferInstanceAs (AlgebraicGeometry.IsAffine ((i.2.val : _) : AlgebraicGeometry.Scheme)),
+    fun i => inferInstanceAs (AlgebraicGeometry.IsAffine ((i.1 : _) : AlgebraicGeometry.Scheme)), ?_⟩
   refine SmallEtale.ofArrows_mem_topology B S hS X.obj _ _ ?_
   rw [Scheme.ofArrows_mem_etalePrecoverage_iff]
   refine ⟨fun x => ?_, fun i => etale_toScheme_toOver_map B S hS X.obj _⟩
   obtain ⟨w, hw⟩ := (hpMap _ hpS).surj x
   obtain ⟨P, hP, hvP, -⟩ :=
     TopologicalSpace.Opens.isBasis_iff_nbhd.mp
-      (Scheme.isBasis_affineOpens ((BigFppfOver.toScheme B S hS).obj
+      (AlgebraicGeometry.Scheme.isBasis_affineOpens ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS Y.obj).obj dglob.V)))
       (show (BigFppfOver.toScheme B S hS).map dglob.g w ∈ (⊤ : _) from trivial)
   obtain ⟨O, hO, hwO, hsub⟩ :=
     TopologicalSpace.Opens.isBasis_iff_nbhd.mp
-      (Scheme.isBasis_affineOpens ((BigFppfOver.toScheme B S hS).obj
+      (AlgebraicGeometry.Scheme.isBasis_affineOpens ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS X.obj).obj dglob.U)))
       (show w ∈ (BigFppfOver.toScheme B S hS).map dglob.g ⁻¹ᵁ P from hvP)
   refine ⟨⟨⟨P, hP⟩, ⟨⟨O, hO⟩, hsub⟩⟩, ?_⟩
-  obtain ⟨y, hy⟩ := (Scheme.Opens.range_ι (X := (BigFppfOver.toScheme B S hS).obj
+  obtain ⟨y, hy⟩ := (AlgebraicGeometry.Scheme.Opens.range_ι (X := (BigFppfOver.toScheme B S hS).obj
     ((SmallEtale.toOver B S hS X.obj).obj dglob.U)) O).ge hwO
   refine ⟨y, ?_⟩
   have hmap : (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X.obj).map
         (openChartInclusion B S hS X.obj dglob.U O ≫ WtoU)) =
-      Scheme.Opens.ι O ≫
+      AlgebraicGeometry.Scheme.Opens.ι O ≫
         (BigFppfOver.toScheme B S hS).map (Yoneda.fullyFaithful.preimage p) := by
     rw [Functor.map_comp, Functor.map_comp,
       toScheme_map_toOver_map_openChartInclusion B S hS X.obj dglob.U O]
     rfl
   rw [hmap]
   change ((BigFppfOver.toScheme B S hS).map (Yoneda.fullyFaithful.preimage p))
-    ((Scheme.Opens.ι O) y) = x
+    ((AlgebraicGeometry.Scheme.Opens.ι O) y) = x
   rwa [hy]
 
 /-- **Stacks 03G2: the affine chart diagrams over `f` are cofinal, in sieve form.**  The affine
@@ -257,12 +259,12 @@ generate a covering sieve of every étale chart of `X`. -/
 theorem generate_affineChartDiagram_mem_topology (f : X ⟶ Y)
     (Q : SmallEtale B S hS Y.obj → Prop)
     (hQ : ∀ V : SmallEtale B S hS Y.obj,
-      IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj V) → Q V)
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj V) → Q V)
     (U : SmallEtale B S hS X.obj) :
     Sieve.generate (fun (Z : SmallEtale B S hS X.obj) (_ : Z ⟶ U) =>
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z) ∧
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z) ∧
       ∃ d : ChartDiagram B S hS X.obj Y.obj f.hom, ∃ _ : d.U = Z,
-        IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) ∧
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) ∧
           Q d.V) ∈ SmallEtale.topology B S hS X.obj U := by
   obtain ⟨I, W, a, d, hdU, haff, haffV, hcov⟩ :=
     exists_affine_chartDiagram_ofArrows B S hS f U
@@ -273,3 +275,4 @@ theorem generate_affineChartDiagram_mem_topology (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

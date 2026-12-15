@@ -48,16 +48,18 @@ computation is on sections, through `AlgebraicGeometry.localAppFun` and
 * [Stacks Project, Lemma 36.39.1 (Tag 0FJX)](https://stacks.math.columbia.edu/tag/0FJX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 open Stacks.SheafOfModules
 
 universe u
 
 namespace AlgebraicGeometry.AffineOpensGlue
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Formal lemmas on sections -/
 
@@ -78,13 +80,13 @@ private theorem app_naturality {A B : X.Modules} (g : A ⟶ B) {O P : X.Opens} (
   have e1 := localAppFun_restrictFunctor_map (W := (⊤ : X.Opens)) g (le_top : P ≤ ⊤)
     (A.val.map (homOfLE hPO).op x)
   have e2 := localAppFun_restrictFunctor_map (W := (⊤ : X.Opens)) g (le_top : O ≤ ⊤) x
-  have e3 := localAppFun_naturality ((Scheme.Modules.restrictFunctor (⊤ : X.Opens).ι).map g)
+  have e3 := localAppFun_naturality ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (⊤ : X.Opens).ι).map g)
     (le_top : O ≤ ⊤) (le_top : P ≤ ⊤) (homOfLE hPO) x
   rw [← e1, ← e2, e3]
 
 /-- The sections map of an isomorphism of restrictions is injective. -/
 private theorem localAppFun_hom_injective {A B : X.Modules} {W : X.Opens}
-    (φ : Scheme.Modules.restrict A W.ι ≅ Scheme.Modules.restrict B W.ι) {O : X.Opens}
+    (φ : AlgebraicGeometry.Scheme.Modules.restrict A W.ι ≅ AlgebraicGeometry.Scheme.Modules.restrict B W.ι) {O : X.Opens}
     (hO : O ≤ W) {a b : ToType (A.val.obj (op O))}
     (h : localAppFun φ.hom O hO a = localAppFun φ.hom O hO b) : a = b := by
   have inv_hom (c : ToType (A.val.obj (op O))) :
@@ -102,7 +104,7 @@ variable (D : ChartComparison X)
 theorem chartSec_naturality (V : X.affineOpens) {O P : X.Opens} (hPO : P ≤ O)
     (x : ToType (D.glued.val.obj (op O))) :
     D.chartSec V P (D.glued.val.map (homOfLE hPO).op x)
-      = ((Scheme.Modules.pushforward (chart X V)).obj (D.mod V)).val.map (homOfLE hPO).op
+      = ((AlgebraicGeometry.Scheme.Modules.pushforward (chart X V)).obj (D.mod V)).val.map (homOfLE hPO).op
           (D.chartSec V O x) :=
   app_naturality (D.chartHom V) hPO x
 
@@ -137,7 +139,7 @@ def IsMatched (s : ∀ V : X.affineOpens, ToType (openSections (chart X V) (D.mo
     (V.val : X.Opens))) : Prop :=
   ∀ {V W : X.affineOpens} (h : V ≤ W),
     localAppFun (D.comp h).hom (V.val : X.Opens) le_rfl (s V) =
-      ((Scheme.Modules.pushforward (chart X W)).obj (D.mod W)).val.map
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (chart X W)).obj (D.mod W)).val.map
         (homOfLE (show (V.val : X.Opens) ≤ (W.val : X.Opens) from h)).op (s W)
 
 variable (D)
@@ -153,7 +155,7 @@ theorem chartSec_res_chartLift_of_le
     D.chartSec k P (D.glued.val.map
           (homOfLE (hP.trans (show (k.val : X.Opens) ≤ (V.val : X.Opens) from h))).op
             (D.chartLift V (s V)))
-      = ((Scheme.Modules.pushforward (chart X k)).obj (D.mod k)).val.map (homOfLE hP).op (s k) := by
+      = ((AlgebraicGeometry.Scheme.Modules.pushforward (chart X k)).obj (D.mod k)).val.map (homOfLE hP).op (s k) := by
   have hPV : P ≤ (V.val : X.Opens) := hP.trans h
   refine localAppFun_hom_injective (D.comp h) hP ?_
   have e1 : localAppFun (D.comp h).hom P hP
@@ -161,13 +163,13 @@ theorem chartSec_res_chartLift_of_le
       = D.chartSec V P (D.glued.val.map (homOfLE hPV).op (D.chartLift V (s V))) :=
     D.localAppFun_comp_chartSec h hP _
   have e2 : D.chartSec V P (D.glued.val.map (homOfLE hPV).op (D.chartLift V (s V)))
-      = ((Scheme.Modules.pushforward (chart X V)).obj (D.mod V)).val.map (homOfLE hPV).op
+      = ((AlgebraicGeometry.Scheme.Modules.pushforward (chart X V)).obj (D.mod V)).val.map (homOfLE hPV).op
           (s V) := by
     rw [D.chartSec_naturality V hPV, D.chartSec_chartLift V (s V)]
-  have e3 : ((Scheme.Modules.pushforward (chart X V)).obj (D.mod V)).val.map (homOfLE hPV).op
+  have e3 : ((AlgebraicGeometry.Scheme.Modules.pushforward (chart X V)).obj (D.mod V)).val.map (homOfLE hPV).op
         (s V)
       = localAppFun (D.comp h).hom P hP
-          (((Scheme.Modules.pushforward (chart X k)).obj (D.mod k)).val.map
+          (((AlgebraicGeometry.Scheme.Modules.pushforward (chart X k)).obj (D.mod k)).val.map
             (homOfLE hP).op (s k)) := by
     rw [← localAppFun_naturality (D.comp h).hom le_rfl hP (homOfLE hP) (s k), hs h, val_map_map]
   exact (e1.trans e2).trans e3
@@ -228,7 +230,7 @@ theorem exists_section (D : ChartComparison X)
     (s : ∀ V : X.affineOpens, ToType (openSections (chart X V) (D.mod V) (V.val : X.Opens)))
     (hs : ∀ {V W : X.affineOpens} (h : V ≤ W),
       localAppFun (D.comp h).hom (V.val : X.Opens) le_rfl (s V) =
-        ((Scheme.Modules.pushforward (chart X W)).obj (D.mod W)).val.map
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (chart X W)).obj (D.mod W)).val.map
           (homOfLE (show (V.val : X.Opens) ≤ (W.val : X.Opens) from h)).op (s W)) :
     ∃ t : ToType (D.glued.val.obj (op ⊤)),
       ∀ V : X.affineOpens,
@@ -263,3 +265,4 @@ end ChartComparison
 end AlgebraicGeometry.AffineOpensGlue
 
 end
+end Stacks

@@ -46,16 +46,18 @@ of `π_X` is the comparison of its inverse image with restriction to the model
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] MorphismOfTopoi.preservesFiniteLimits
 
@@ -101,7 +103,7 @@ theorem forgetRing_map_smallEtaleModelRingedToposHom_fSharp :
         (smallEtaleModelRingedToposHom B S hS X).fSharp =
       (modelSetRestrictionAdjunction B S hS X).unit.app
         ((smallEtaleRingedTopos B S hS X).forgetRing.obj (smallEtaleRingedTopos B S hS X).O) := by
-  refine Sheaf.hom_ext_sections fun U s => ?_
+  refine CategoryTheory.Sheaf.hom_ext_sections fun U s => ?_
   rfl
 
 /-- **The structure map of `π_X` on underlying sheaves of sets, in inverse-image form, is the
@@ -115,7 +117,7 @@ theorem smallEtaleModelRingedToposHom_fSharpInverseImageForget :
         ((smallEtaleModelRingedSite B S hS X.obj X.property).toRingedTopos.forgetRing.obj
           (smallEtaleModelRingedSite B S hS X.obj X.property).toRingedTopos.O) :=
     (smallEtaleRingedTopos B S hS X).forgetRing.map (smallEtaleModelRingedToposHom B S hS X).fSharp
-  have h := Adjunction.leftAdjointUniq_hom_app_comp_homEquiv_symm
+  have h := CategoryTheory.Adjunction.leftAdjointUniq_hom_app_comp_homEquiv_symm
     (smallEtaleModelRingedToposHom B S hS X).toToposHom.adj
     (modelSetRestrictionAdjunction B S hS X) t
   have h1 : ((modelSetRestrictionAdjunction B S hS X).homEquiv _ _).symm t = 𝟙 _ :=
@@ -133,7 +135,7 @@ theorem smallEtaleModelInverseRingedToposHom_fSharpInverseImageForget :
         ((smallEtaleRingedTopos B S hS X).forgetRing.obj (smallEtaleRingedTopos B S hS X).O) := by
   have h : (smallEtaleModelRingedSite B S hS X.obj X.property).toRingedTopos.forgetRing.map
       (smallEtaleModelInverseRingedToposHom B S hS X).fSharp = 𝟙 _ := by
-    refine Sheaf.hom_ext_sections fun U s => ?_
+    refine CategoryTheory.Sheaf.hom_ext_sections fun U s => ?_
     rfl
   exact (congrArg ((smallEtaleModelInverseRingedToposHom B S hS X).toToposHom.adj.homEquiv _ _).symm
     h).trans
@@ -408,3 +410,4 @@ end PullbackInverseImage
 end AlgebraicGeometry.Space
 
 end
+end Stacks

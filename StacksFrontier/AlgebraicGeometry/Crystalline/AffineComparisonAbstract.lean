@@ -58,10 +58,11 @@ duplication of the argument.
 * [Stacks Project, Tag 07MF](https://stacks.math.columbia.edu/tag/07MF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace PresheafOfModules
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace _root_.PresheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -127,7 +128,7 @@ theorem affineComparisonAbstract_pullbackSection
     (h : (⊤ : A'.thickening.target.scheme.Opens) ≤ g.targetHom.hom ⁻¹ᵁ ⊤)
     (a : (Thickening.ambientOf A NA).val.obj (op ⊤)) :
     (affineComparisonAbstract g NA NA' fmap).val.app (op (g.targetHom.hom ⁻¹ᵁ ⊤))
-        (Scheme.Modules.pullbackSection g.targetHom.hom
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g.targetHom.hom
           (Thickening.ambientOf A NA) ⊤ ⊤ h a) =
       fmap.val.app (op ⊤) a := by
   have hθ : (ambientPullbackAdjunctionAlong g).unit.app (Thickening.ambientOf A NA) ≫
@@ -142,7 +143,7 @@ theorem affineComparisonAbstract_pullbackSection
     exact Equiv.apply_symm_apply _ _
   refine (congrArg (fun y ↦ (affineComparisonAbstract g NA NA' fmap).val.app
       (op (g.targetHom.hom ⁻¹ᵁ ⊤)) y) ?_).trans (congrArg (fun k ↦ k.val.app (op ⊤) a) hθ)
-  exact (Scheme.Modules.pullbackSection_top _ _ h a).trans
+  exact (AlgebraicGeometry.Scheme.Modules.pullbackSection_top _ _ h a).trans
     (ambientPullbackAdjunctionAlong_unit_app_val_app g (Thickening.ambientOf A NA) (op ⊤) a).symm
 
 /-- **The same adjoint transpose, taken through the crystalline `f`-map, is the comparison map
@@ -225,7 +226,7 @@ theorem isIso_affineComparisonAbstract (hc : IsIso (comparisonAbstract g NA NA' 
             ((Stacks.SheafOfModules.restrictScalarsAdjunctionOfIso
               (Thickening.ringRestrictionSheafStructureIso A)).counit.app NA) ≫
           comparisonAbstract g NA NA' fmap :=
-      (Adjunction.leftAdjointUniq_hom_app_homEquiv_symm (crysPullbackAdjunctionAlong g)
+      (CategoryTheory.Adjunction.leftAdjointUniq_hom_app_homEquiv_symm (crysPullbackAdjunctionAlong g)
           (ambientPullbackAdjunctionAlong g) _).trans
         (crysPullbackAdjunctionAlong_homEquiv_symm_fmap g NA NA' fmap)
     rw [h]
@@ -291,7 +292,7 @@ theorem bijective_ambientComparisonAbstractTop
 over the whole of `T'`, with its type named at the sections notation. -/
 def ambientPullbackSectionTopAbstract (x : Γ(ambientSchemeOf A NA, ⊤)) :
     Γ((Scheme.Modules.pullback g.targetHom.hom).obj (ambientSchemeOf A NA), ⊤) :=
-  Scheme.Modules.pullbackSection g.targetHom.hom (ambientSchemeOf A NA) ⊤ ⊤
+  AlgebraicGeometry.Scheme.Modules.pullbackSection g.targetHom.hom (ambientSchemeOf A NA) ⊤ ⊤
     (top_le_preimage_ambient g) x
 
 /-- **The normalisation in the ambient spelling**: the comparison carries the pullback of a
@@ -302,7 +303,7 @@ theorem ambientComparisonAbstract_pullbackSection
     (h : (⊤ : A'.thickening.target.scheme.Opens) ≤ g.targetHom.hom ⁻¹ᵁ ⊤)
     (x : Γ(ambientSchemeOf A NA, ⊤)) :
     (ambientComparisonAbstract g NA NA' fmap).app ⊤
-        (Scheme.Modules.pullbackSection g.targetHom.hom (ambientSchemeOf A NA) ⊤ ⊤ h x) =
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g.targetHom.hom (ambientSchemeOf A NA) ⊤ ⊤ h x) =
       fmap.val.app (op ⊤) x :=
   (ambientComparisonAbstract_val_app g NA NA' fmap (op ⊤) _).trans
     (affineComparisonAbstract_pullbackSection g NA NA' fmap h x)
@@ -319,3 +320,4 @@ end Crystalline.GlobalCrystallineSituation
 end
 
 end
+end Stacks

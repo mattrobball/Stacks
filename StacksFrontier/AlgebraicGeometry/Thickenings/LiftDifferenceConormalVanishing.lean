@@ -78,7 +78,7 @@ two proofs of the same inequality.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.ClosedImmersion
 open AlgebraicGeometry.RingedSpace
 
@@ -151,18 +151,18 @@ theorem mapDifferenceApp_eq_zero_of_conormalSheafMap_eq
     (conormalSheaf i.toLRSHom.toShHom) V (homOfLE hga) (homOfLE hab)
     (((modulePullbackPushforwardAdjunction i.toLRSHom.toShHom).unit.app
       (idealSheaf i.toLRSHom.toShHom)).val.app (op (b' ⁻¹ᵁ V)) Eb)
-  have key2 := hra.symm.trans ((val_map_congr (homOfLE hga) key).trans hrb)
+  have key2 := hra.symm.trans ((AlgebraicGeometry.RingedSpace.val_map_congr (homOfLE hga) key).trans hrb)
   have hid := congr($((conormalSheaf i.toLRSHom.toShHom).val.map_id (op (i ⁻¹ᵁ a' ⁻¹ᵁ V)))
     (((modulePullbackPushforwardAdjunction i.toLRSHom.toShHom).unit.app
       (idealSheaf i.toLRSHom.toShHom)).val.app (op (a' ⁻¹ᵁ V)) Ea))
-  have hnat := val_app_naturality
+  have hnat := AlgebraicGeometry.RingedSpace.val_app_naturality
     ((modulePullbackPushforwardAdjunction i.toLRSHom.toShHom).unit.app
       (idealSheaf i.toLRSHom.toShHom)) (homOfLE hab') Eb
-  have hpf := modulePushforward_obj_val_map i.toLRSHom.toShHom
+  have hpf := AlgebraicGeometry.RingedSpace.modulePushforward_obj_val_map i.toLRSHom.toShHom
     (conormalSheaf i.toLRSHom.toShHom) (homOfLE hab')
     (((modulePullbackPushforwardAdjunction i.toLRSHom.toShHom).unit.app
       (idealSheaf i.toLRSHom.toShHom)).val.app (op (b' ⁻¹ᵁ V)) Eb)
-  have hsub := val_map_eq_of_subsingleton (conormalSheaf i.toLRSHom.toShHom)
+  have hsub := AlgebraicGeometry.RingedSpace.val_map_eq_of_subsingleton (conormalSheaf i.toLRSHom.toShHom)
     ((Opens.map i.toLRSHom.toShHom.hom.base).map (homOfLE hab')) (homOfLE hab)
     (((modulePullbackPushforwardAdjunction i.toLRSHom.toShHom).unit.app
       (idealSheaf i.toLRSHom.toShHom)).val.app (op (b' ⁻¹ᵁ V)) Eb)
@@ -198,7 +198,7 @@ theorem mapDifferenceApp_eq_zero_of_conormalSheafMap_eq
       (SheafOfModules.unit (structureSheafRing X'.toLocallyRingedSpace.toRingedSpace)).val.map
         (homOfLE hab').op ((b'.app V).hom x) := by
     rw [← ha'x, ← hb'x, hE]
-    exact val_app_naturality (idealSheafι i.toLRSHom.toShHom) (homOfLE hab') Eb
+    exact AlgebraicGeometry.RingedSpace.val_app_naturality (idealSheafι i.toLRSHom.toShHom) (homOfLE hab') Eb
   refine Subtype.ext ?_
   rw [mapDifferenceApp_coe, ZeroMemClass.coe_zero, sub_eq_zero, secondLiftAppLE,
     Scheme.Hom.appLE_eq_app, Stacks.Immersion.appLE_apply]

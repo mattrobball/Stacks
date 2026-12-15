@@ -97,15 +97,17 @@ the nose. The two are 2-isomorphic, so they have the same essential image.
 * [Stacks Project, Tag 0CPW](https://stacks.math.columbia.edu/tag/0CPW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
 /-- **The first step of Stacks 0CPW.** Let `f : 𝒳 ⟶ 𝒴` be a separated 1-morphism of algebraic
@@ -163,7 +165,7 @@ factorization 2-isomorphism, reassociated. -/
 noncomputable def partialSectionImageSquare
     (hsec : s ≫ f ≅ fullSubcategoryInclusion 𝒴 V.property V.isAlgebraic)
     (hfac : FactorsThroughSubstack s P) :
-    Bicategory.TwoCommSq (fullSubcategoryInclusion 𝒴 V.property V.isAlgebraic)
+    CategoryTheory.Bicategory.TwoCommSq (fullSubcategoryInclusion 𝒴 V.property V.isAlgebraic)
       (fullSubcategoryInclusion 𝒳 P hA ≫ f) where
   pt := fullSubcategoryAlgebraicStack 𝒴 V.property V.isAlgebraic
   fst := 𝟙 _
@@ -230,7 +232,7 @@ end PartialSection
 
 section Proof
 
-open TwoFibreProductOver
+open _root_.Stacks.CategoryTheory.TwoFibreProductOver
 
 /-- The open substack `V`, as an algebraic stack. -/
 local notation "𝒱[" V "]" =>
@@ -256,7 +258,7 @@ theorem isClosedSubstack_essImage_partialSectionGraph
     (hrep : IsRepresentableByAlgebraicSpaces B S hS f.hom.hom)
     (hf : AlgebraicStacks.IsSeparated B S hS f) :
     IsClosedSubstack (twoFibreProductSquareAlgebraicStacks B S hS ι[V] f).pt
-      (CatFiberedInGroupoids.homFunctor (canonicalPreHomAlgebraicStacks B S hS ι[V] f
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (canonicalPreHomAlgebraicStacks B S hS ι[V] f
         (graphCone B S hS s ι[V] f η)).hom.hom).essImage := by
   have hΔ : Stack.IsClosedImmersion B S hS
       (relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val 𝒴.val f.hom) :=
@@ -275,14 +277,14 @@ theorem isClosedSubstack_essImage_partialSectionGraph
     ⟨isRepresentableByAlgebraicSpaces_graph B S hS s ι[V] f η,
       relativeProperty_graph_of_comparison B S hS
         (fun _ _ k => Space.IsClosedImmersion B S hS k.hom) s ι[V] f η hcmp⟩
-  obtain ⟨θ, -, -⟩ := Bicategory.twoFibreProductPreHom_rel
+  obtain ⟨θ, -, -⟩ := CategoryTheory.Bicategory.twoFibreProductPreHom_rel
     (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS ι[V] f)
     (graphMorphism B S hS s ι[V] f η)
     (canonicalPreHomAlgebraicStacks B S hS ι[V] f (graphCone B S hS s ι[V] f η))
-  have he : (CatFiberedInGroupoids.homFunctor (graph B S hS s ι[V] f η).hom).essImage =
-      (CatFiberedInGroupoids.homFunctor (canonicalPreHomAlgebraicStacks B S hS ι[V] f
+  have he : (CategoryTheory.CatFiberedInGroupoids.homFunctor (graph B S hS s ι[V] f η).hom).essImage =
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (canonicalPreHomAlgebraicStacks B S hS ι[V] f
         (graphCone B S hS s ι[V] f η)).hom.hom).essImage := by
-    let e := CatFiberedInGroupoids.underlyingIso (algebraicStacksTwoIsoHom B S hS θ)
+    let e := CategoryTheory.CatFiberedInGroupoids.underlyingIso (algebraicStacksTwoIsoHom B S hS θ)
     ext x
     exact ⟨fun h => h.ofNatIso e, fun h => h.ofNatIso e.symm⟩
   exact he ▸ AlgebraicStacks.isClosedSubstack_essImage (graph B S hS s ι[V] f η) hgraph
@@ -307,10 +309,10 @@ theorem nonempty_iso_partialSectionGraph_obj {U : BigFppfOver B S hS}
     change 𝒴.val.val.p.IsHomLift (𝟙 U) (ψ.hom ≫ f.hom.hom.toFunctor.map e.inv ≫ x.iso.inv)
     exact @IsHomLift.comp_of_lift_id _ _ _ _ 𝒴.val.val.p U _ _ _ ψ.hom _ hψ
       (@IsHomLift.comp_of_lift_id _ _ _ _ 𝒴.val.val.p U _ _ _ _ _
-        (Functor.isHomLift_map_of_comp_eq f.hom.hom.w (𝟙 U) e.inv)
+        (CategoryTheory.Functor.isHomLift_map_of_comp_eq f.hom.hom.w (𝟙 U) e.inv)
         (IsHomLift.lift_id_inv _ U x.iso))
   refine ⟨isoMkVertical (U := U) (ObjectProperty.isoMk _ e₀) e.symm
-    ((Functor.isHomLift_comp_iff _ _ _ _).2 he₀) ?_ ?_⟩
+    ((CategoryTheory.Functor.isHomLift_comp_iff _ _ _ _).2 he₀) ?_ ?_⟩
   · change 𝒳.val.val.p.IsHomLift (𝟙 U) e.inv
     infer_instance
   · change (ψ.hom ≫ f.hom.hom.toFunctor.map e.inv ≫ x.iso.inv) ≫ x.iso.hom =
@@ -342,7 +344,7 @@ theorem exists_iso_partialSectionGraph_obj
       (twoFibreProductSquareAlgebraicStacks B S hS ι[V] f).snd :=
     AlgebraicStacks.isFlat_baseChange B S hS ι[V] f
       (twoFibreProductSquareAlgebraicStacks B S hS ι[V] f).swap
-      (Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap
         (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS ι[V] f))
       (AlgebraicStacks.isFlat_of_isSmooth B S hS _
         (AlgebraicStacks.isSmooth_of_isOpenImmersion B S hS _ V.isOpenImmersion))
@@ -400,7 +402,7 @@ theorem isEquivalence_fst_of_isSchemeTheoreticImage_partialSection
       refine (Category.assoc _ _ _).trans ?_
       exact (congrArg (α ≫ ·) (A.mapIso θ').inv_hom_id).trans (Category.comp_id α)
     exact ⟨⟨m.hbase, m.a, ObjectProperty.homMk m.b, m.ha,
-      (Functor.isHomLift_comp_iff _ _ _ _).2 m.hb, m.w⟩, hma⟩
+      (CategoryTheory.Functor.isHomLift_comp_iff _ _ _ _).2 m.hb, m.w⟩, hma⟩
   have hfaithful : (twoFibreProductSquareAlgebraicStacks B S hS ι[V]
       (fullSubcategoryInclusion 𝒳 P hP.isAlgebraicStack ≫ f)).fst.hom.hom.toFunctor.Faithful := by
     refine ⟨fun {w w'} M₁ M₂ h => ?_⟩
@@ -417,3 +419,4 @@ end Proof
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

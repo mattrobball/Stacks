@@ -46,42 +46,45 @@ so the equivalence itself is recorded unconditionally as
 * [Stacks Project, Tag 0390](https://stacks.math.columbia.edu/tag/0390)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- A flat morphism whose fibres are geometrically normal schemes over the residue fields of
 their base points is a normal morphism. -/
 @[ega "IV 6.8.4" "6.8.4(ii)"]
-public theorem isNormal_of_flat_of_isGeometricallyNormal_fiber {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (hf : Flat f) (hfib : ∀ s : Y, IsGeometricallyNormal (f.fiberToSpecResidueField s)) :
+public theorem isNormal_of_flat_of_isGeometricallyNormal_fiber {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (hf : AlgebraicGeometry.Flat f) (hfib : ∀ s : Y, IsGeometricallyNormal (f.fiberToSpecResidueField s)) :
     IsNormal f := fun x =>
-  ⟨show IsFlatAt f.toLRSHom.toShHom x from (Flat.iff_flat_stalkMap f).1 hf x,
+  ⟨show IsFlatAt f.toLRSHom.toShHom x from (AlgebraicGeometry.Flat.iff_flat_stalkMap f).1 hf x,
     hfib (f x) (f.asFiber x)⟩
 
 /-- A morphism of schemes is normal exactly when it is flat and each of its fibres is a
 geometrically normal scheme over the residue field of its base point. -/
 @[stacks 0391 "stated without the source's standing hypothesis that all fibres are locally \
 Noetherian, which neither implication uses", sga "6 XII 1.6"]
-public theorem isNormal_iff {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    IsNormal f ↔ Flat f ∧ ∀ s : Y, IsGeometricallyNormal (f.fiberToSpecResidueField s) :=
+public theorem isNormal_iff {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
+    IsNormal f ↔ AlgebraicGeometry.Flat f ∧ ∀ s : Y, IsGeometricallyNormal (f.fiberToSpecResidueField s) :=
   ⟨fun hf => ⟨IsNormal.flat hf, IsNormal.isGeometricallyNormal_fiber hf⟩,
     fun hf => isNormal_of_flat_of_isGeometricallyNormal_fiber f hf.1 hf.2⟩
 
 /-- **Stacks Project, Tag 0391.** For a morphism of schemes all of whose fibres are locally
 Noetherian, being normal is equivalent to being flat with geometrically normal fibres. -/
 @[stacks 0391]
-public theorem isNormal_tfae {X Y : Scheme.{u}} (f : X ⟶ Y)
+public theorem isNormal_tfae {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (_hfib : locallyNoetherianFibers f) :
     List.TFAE
-      [IsNormal f, Flat f ∧ ∀ s : Y, IsGeometricallyNormal (f.fiberToSpecResidueField s)] := by
+      [IsNormal f, AlgebraicGeometry.Flat f ∧ ∀ s : Y, IsGeometricallyNormal (f.fiberToSpecResidueField s)] := by
   tfae_have 1 ↔ 2 := isNormal_iff f
   tfae_finish
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

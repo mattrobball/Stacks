@@ -25,26 +25,28 @@ For `F` given by a continuous `φ : B → A^∧` through `X_{/g⁻¹ V(I)} ⟶ V
 * [Stacks Project, Tag 0GI5](https://stacks.math.columbia.edu/tag/0GI5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Artin.FormalRing
+open scoped _root_.AlgebraicGeometry
 
 open Space FormalSpace FormalDictionary
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The `I`-adic topology on the completion `A^∧` of `A`. -/
 local instance instTopologicalSpaceAdicCompletion'''' {A : Type u} [CommRing A] (I : Ideal A) :
     TopologicalSpace (AdicCompletion I A) :=
   I.adicModuleTopology (AdicCompletion I A)
 
-variable {V : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable {V : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)]
   {I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)}
   {X : AlgebraicSpaces B S hS} (g : X.obj ⟶ yoneda.obj V)
@@ -119,14 +121,14 @@ theorem eq_zero_of_mem_towerFiltration (x : towerRing I g) (hx : ∀ n, x ∈ to
 /-- An element of an ideal `J` maps to zero in `Γ(Spec (R ⧸ J), 𝒪)`. -/
 private theorem ΓSpecIso_inv_quotient_mk_eq_zero {R : Type u} [CommRing R] {J : Ideal R} {x : R}
     (hx : x ∈ J) :
-    (Scheme.ΓSpecIso (CommRingCat.of (R ⧸ J))).inv.hom (Ideal.Quotient.mk J x) = 0 :=
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (R ⧸ J))).inv.hom (Ideal.Quotient.mk J x) = 0 :=
   (congrArg _ (Ideal.Quotient.eq_zero_iff_mem.2 hx)).trans (map_zero _)
 
 variable {Z : Set (Space.points B S hS (yoneda.obj V))}
   (hZI : ∀ x, x ∈ Z ↔ Space.pointsToScheme B S hS V x ∈
     ((BigFppfOver.toScheme B S hS).obj V).zeroLocus
       (I : Set Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)))
-  (hqc : ∀ n, IsQuasiCompactSpace B S hS (fibreSpace V I (spaceHom V g) n).obj)
+  (hqc : ∀ n, Space.IsQuasiCompactSpace B S hS (fibreSpace V I (spaceHom V g) n).obj)
   {Bt : Type u} [CommRing Bt] [TopologicalSpace Bt] [IsTopologicalRing Bt]
   [IsLinearTopology Bt Bt] (hB : TopologicalRing.IsWeaklyAdmissible Bt)
   {DB : QuotientSystem B S hS Bt}
@@ -240,3 +242,4 @@ theorem alpha_mem_towerFiltration {n : ℕ}
 end AlgebraicGeometry.Artin.FormalRing
 
 end
+end Stacks

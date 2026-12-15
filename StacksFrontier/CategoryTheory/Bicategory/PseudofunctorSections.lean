@@ -36,15 +36,17 @@ coordinate being transported through the composition comparison.
   restricting twice, modulo the identification of `(g ≫ f) ≫ y` with `g ≫ f ≫ y`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.LocallyDiscrete
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 universe v u v' u'
 
-variable {C : Type u} [Category.{v} C] (obj : C → Cat.{v', u'})
+variable {C : Type u} [CategoryTheory.Category.{v} C] (obj : C → CategoryTheory.Cat.{v', u'})
   (L : ∀ {X Y : C}, (X ⟶ Y) → (obj Y ⥤ obj X))
   (top : ∀ X : C, obj X) (htop : ∀ X : C, IsTerminal (top X))
   (hterm : ∀ {X Y : C} (f : X ⟶ Y) {A : obj Y}, IsTerminal A → IsTerminal ((L f).obj A))
@@ -67,8 +69,8 @@ noncomputable def pullSection {Y : C} (G : obj Y) {T' T : C} (g : T' ⟶ T) (y :
 /-- The identification of the functors attached to two equal morphisms, read at an object of
 the fibre. -/
 private lemma eqToHom_app_obj {T Y : C} {u v : T ⟶ Y} (e : u = v) (G : obj Y) :
-    (eqToHom (congrArg (fun k : T ⟶ Y => L k) e)).app G =
-      eqToHom (congrArg (fun k : T ⟶ Y => (L k).obj G) e) := by
+    (CategoryTheory.eqToHom (congrArg (fun k : T ⟶ Y => L k) e)).app G =
+      CategoryTheory.eqToHom (congrArg (fun k : T ⟶ Y => (L k).obj G) e) := by
   subst e
   simp
 
@@ -76,7 +78,7 @@ private lemma eqToHom_app_obj {T Y : C} {u v : T ⟶ Y} (e : u = v) (G : obj Y) 
 transport along that equality are equal. -/
 private lemma sigma_transport {Y : C} (G : obj Y) {T : C} {y y' : T ⟶ Y} (e : y = y')
     (s : fibreSections obj L top G y) :
-    (⟨y', s ≫ eqToHom (congrArg (fun k : T ⟶ Y => (L k).obj G) e)⟩ :
+    (⟨y', s ≫ CategoryTheory.eqToHom (congrArg (fun k : T ⟶ Y => (L k).obj G) e)⟩ :
         Σ z : T ⟶ Y, fibreSections obj L top G z) = ⟨y, s⟩ := by
   subst e
   simp
@@ -85,14 +87,14 @@ section Coherences
 
 variable
   (hidComp : ∀ {X Y : C} (p : X ⟶ Y),
-    (lcomp (𝟙 X) p).hom ≫ Functor.whiskerLeft (L p) (lid X).hom ≫
-        (Functor.rightUnitor (L p)).hom =
-      eqToHom (congrArg (fun k : X ⟶ Y => L k) (Category.id_comp p)))
+    (lcomp (𝟙 X) p).hom ≫ CategoryTheory.Functor.whiskerLeft (L p) (lid X).hom ≫
+        (CategoryTheory.Functor.rightUnitor (L p)).hom =
+      CategoryTheory.eqToHom (congrArg (fun k : X ⟶ Y => L k) (CategoryTheory.Category.id_comp p)))
   (hassoc : ∀ {X Y Z W : C} (f : X ⟶ Y) (g : Y ⟶ Z) (h : Z ⟶ W),
-    (lcomp f (g ≫ h)).hom ≫ Functor.whiskerRight (lcomp g h).hom (L f) ≫
-        (Functor.associator (L h) (L g) (L f)).hom ≫
-          Functor.whiskerLeft (L h) (lcomp f g).inv ≫ (lcomp (f ≫ g) h).inv =
-      eqToHom (congrArg (fun k : X ⟶ W => L k) (Category.assoc f g h).symm))
+    (lcomp f (g ≫ h)).hom ≫ CategoryTheory.Functor.whiskerRight (lcomp g h).hom (L f) ≫
+        (CategoryTheory.Functor.associator (L h) (L g) (L f)).hom ≫
+          CategoryTheory.Functor.whiskerLeft (L h) (lcomp f g).inv ≫ (lcomp (f ≫ g) h).inv =
+      CategoryTheory.eqToHom (congrArg (fun k : X ⟶ W => L k) (CategoryTheory.Category.assoc f g h).symm))
 
 include htop hterm hidComp in
 /-- **Restriction along an identity is the identity**, modulo the identification of `𝟙 ≫ y`
@@ -100,24 +102,24 @@ with `y`. -/
 theorem pullSection_id {Y : C} (G : obj Y) {T : C} (y : T ⟶ Y)
     (s : fibreSections obj L top G y) :
     pullSection obj L top htop hterm lcomp G (𝟙 T) y s =
-      s ≫ eqToHom (congrArg (fun k : T ⟶ Y => (L k).obj G) (Category.id_comp y).symm) := by
-  have key := NatTrans.congr_app (hidComp y) G
-  simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.rightUnitor_hom_app,
-    eqToHom_app_obj obj L (Category.id_comp y) G] at key
+      s ≫ CategoryTheory.eqToHom (congrArg (fun k : T ⟶ Y => (L k).obj G) (CategoryTheory.Category.id_comp y).symm) := by
+  have key := CategoryTheory.NatTrans.congr_app (hidComp y) G
+  simp only [CategoryTheory.NatTrans.comp_app, CategoryTheory.Functor.whiskerLeft_app, CategoryTheory.Functor.rightUnitor_hom_app,
+    eqToHom_app_obj obj L (CategoryTheory.Category.id_comp y) G] at key
   have hkey : (lcomp (𝟙 T) y).inv.app G ≫
-      eqToHom (congrArg (fun k : T ⟶ Y => (L k).obj G) (Category.id_comp y)) =
+      CategoryTheory.eqToHom (congrArg (fun k : T ⟶ Y => (L k).obj G) (CategoryTheory.Category.id_comp y)) =
         (lid T).hom.app ((L y).obj G) := by
-    rw [← key, ← Category.assoc]
+    rw [← key, ← CategoryTheory.Category.assoc]
     simp
   have hnat : (L (𝟙 T)).map s ≫ (lid T).hom.app ((L y).obj G) =
       (lid T).hom.app (top T) ≫ s := (lid T).hom.naturality s
   have hone : (hterm (𝟙 T) (htop T)).from (top T) ≫
       (lid T).hom.app (top T) = 𝟙 (top T) :=
     (htop T).hom_ext _ _
-  rw [← cancel_mono (eqToHom (congrArg (fun k : T ⟶ Y => (L k).obj G) (Category.id_comp y))),
+  rw [← CategoryTheory.cancel_mono (CategoryTheory.eqToHom (congrArg (fun k : T ⟶ Y => (L k).obj G) (CategoryTheory.Category.id_comp y))),
     pullSection]
-  simp only [Category.assoc, eqToHom_trans, eqToHom_refl, Category.comp_id]
-  rw [hkey, hnat, ← Category.assoc, hone, Category.id_comp]
+  simp only [CategoryTheory.Category.assoc, CategoryTheory.eqToHom_trans, CategoryTheory.eqToHom_refl, CategoryTheory.Category.comp_id]
+  rw [hkey, hnat, ← CategoryTheory.Category.assoc, hone, CategoryTheory.Category.id_comp]
 
 include htop hterm hassoc in
 /-- **Restriction along a composite is restriction twice**, modulo the identification of
@@ -125,34 +127,34 @@ include htop hterm hassoc in
 theorem pullSection_comp {Y : C} (G : obj Y) {T₂ T₁ T₀ : C} (g : T₂ ⟶ T₁) (f : T₁ ⟶ T₀)
     (y : T₀ ⟶ Y) (s : fibreSections obj L top G y) :
     pullSection obj L top htop hterm lcomp G (g ≫ f) y s ≫
-        eqToHom (congrArg (fun k : T₂ ⟶ Y => (L k).obj G) (Category.assoc g f y)) =
+        CategoryTheory.eqToHom (congrArg (fun k : T₂ ⟶ Y => (L k).obj G) (CategoryTheory.Category.assoc g f y)) =
       pullSection obj L top htop hterm lcomp G g (f ≫ y)
         (pullSection obj L top htop hterm lcomp G f y s) := by
-  have key := NatTrans.congr_app (hassoc g f y) G
-  simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app,
-    Functor.associator_hom_app, Category.id_comp,
-    eqToHom_app_obj obj L (Category.assoc g f y).symm G] at key
+  have key := CategoryTheory.NatTrans.congr_app (hassoc g f y) G
+  simp only [CategoryTheory.NatTrans.comp_app, CategoryTheory.Functor.whiskerRight_app, CategoryTheory.Functor.whiskerLeft_app,
+    CategoryTheory.Functor.associator_hom_app, CategoryTheory.Category.id_comp,
+    eqToHom_app_obj obj L (CategoryTheory.Category.assoc g f y).symm G] at key
   have hQ : (L g).map ((lcomp f y).inv.app G) ≫ (L g).map ((lcomp f y).hom.app G) =
       𝟙 ((L g).obj ((L y ⋙ L f).obj G)) := by
-    rw [← Functor.map_comp, Iso.inv_hom_id_app, Functor.map_id]
+    rw [← CategoryTheory.Functor.map_comp, CategoryTheory.Iso.inv_hom_id_app, CategoryTheory.Functor.map_id]
   have hpent : (lcomp (g ≫ f) y).inv.app G ≫
-      eqToHom (congrArg (fun k : T₂ ⟶ Y => (L k).obj G) (Category.assoc g f y)) =
+      CategoryTheory.eqToHom (congrArg (fun k : T₂ ⟶ Y => (L k).obj G) (CategoryTheory.Category.assoc g f y)) =
         (lcomp g f).hom.app ((L y).obj G) ≫ (L g).map ((lcomp f y).inv.app G) ≫
           (lcomp g (f ≫ y)).inv.app G := by
-    rw [← cancel_mono (eqToHom (congrArg (fun k : T₂ ⟶ Y => (L k).obj G)
-      (Category.assoc g f y).symm))]
-    simp only [Category.assoc, eqToHom_trans, eqToHom_refl, Category.comp_id]
+    rw [← CategoryTheory.cancel_mono (CategoryTheory.eqToHom (congrArg (fun k : T₂ ⟶ Y => (L k).obj G)
+      (CategoryTheory.Category.assoc g f y).symm))]
+    simp only [CategoryTheory.Category.assoc, CategoryTheory.eqToHom_trans, CategoryTheory.eqToHom_refl, CategoryTheory.Category.comp_id]
     rw [← key]
-    simp only [Iso.inv_hom_id_app_assoc]
-    rw [← Category.assoc ((L g).map ((lcomp f y).inv.app G)), hQ, Category.id_comp,
-      Iso.hom_inv_id_app_assoc]
+    simp only [CategoryTheory.Iso.inv_hom_id_app_assoc]
+    rw [← CategoryTheory.Category.assoc ((L g).map ((lcomp f y).inv.app G)), hQ, CategoryTheory.Category.id_comp,
+      CategoryTheory.Iso.hom_inv_id_app_assoc]
   have hterm₂ : ∀ {Z : obj T₂} (w : (L g).obj ((L f).obj (top T₀)) ⟶ Z),
       (hterm (g ≫ f) (htop T₀)).from (top T₂) ≫
           (lcomp g f).hom.app (top T₀) ≫ w =
         (hterm g (htop T₁)).from (top T₂) ≫
           (L g).map ((hterm f (htop T₀)).from (top T₁)) ≫ w := by
     intro Z w
-    rw [← Category.assoc, ← Category.assoc,
+    rw [← CategoryTheory.Category.assoc, ← CategoryTheory.Category.assoc,
       (hterm g (hterm f (htop T₀))).hom_ext
         ((hterm (g ≫ f) (htop T₀)).from (top T₂) ≫
           (lcomp g f).hom.app (top T₀))
@@ -162,10 +164,10 @@ theorem pullSection_comp {Y : C} (G : obj Y) {T₂ T₁ T₀ : C} (g : T₂ ⟶ 
       (L (g ≫ f)).map s ≫ (lcomp g f).hom.app ((L y).obj G) ≫ w =
         (lcomp g f).hom.app (top T₀) ≫ (L g).map ((L f).map s) ≫ w := by
     intro Z w
-    rw [← Category.assoc, ← Category.assoc, (lcomp g f).hom.naturality s]
+    rw [← CategoryTheory.Category.assoc, ← CategoryTheory.Category.assoc, (lcomp g f).hom.naturality s]
     rfl
   rw [pullSection, pullSection, pullSection]
-  simp only [Functor.map_comp, Category.assoc]
+  simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc]
   rw [hpent, hnat, hterm₂]
 
 include htop hterm hidComp hassoc in
@@ -181,10 +183,10 @@ noncomputable def sectionsPresheaf {Y : C} (G : obj Y) : Cᵒᵖ ⥤ Type (max v
     exact Eq.trans
       (congrArg (Sigma.mk (β := fun z : T.unop ⟶ Y => fibreSections obj L top G z) (𝟙 T.unop ≫ p.1))
         (pullSection_id obj L top htop hterm lid lcomp hidComp G p.1 p.2))
-      (sigma_transport obj L top G (Category.id_comp p.1).symm p.2)
+      (sigma_transport obj L top G (CategoryTheory.Category.id_comp p.1).symm p.2)
   map_comp a b := by
     refine TypeCat.homEquiv.injective (funext fun p => ?_)
-    exact Eq.trans (sigma_transport obj L top G (Category.assoc b.unop a.unop p.1)
+    exact Eq.trans (sigma_transport obj L top G (CategoryTheory.Category.assoc b.unop a.unop p.1)
         (pullSection obj L top htop hterm lcomp G (b.unop ≫ a.unop) p.1 p.2)).symm
       (congrArg
         (Sigma.mk (β := fun z : _ ⟶ Y => fibreSections obj L top G z) (b.unop ≫ a.unop ≫ p.1))
@@ -195,3 +197,4 @@ end Coherences
 end CategoryTheory.LocallyDiscrete
 
 end
+end Stacks

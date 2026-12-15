@@ -62,7 +62,7 @@ theorem ringKrullDim_stalk_of_relativeDimension {T : Scheme.{u}} (q : T ⟶ Spec
   have : IsLocallyNoetherian T := LocallyOfFiniteType.isLocallyNoetherian q
   obtain ⟨heq, hdim⟩ :=
     AlgebraicGeometry.equidimensional_and_topologicalKrullDim_of_relativeDimension k q d h
-  have h1 := topologicalKrullDimAt_eq_of_equidimensional k T q heq hdim t
+  have h1 := AlgebraicGeometry.topologicalKrullDimAt_eq_of_equidimensional k T q heq hdim t
   have h2 := AlgebraicGeometry.topologicalKrullDimAt_eq_add_ringKrullDim_stalk k q t
   rw [h1, topologicalKrullDim_closure_singleton_eq k q t] at h2
   obtain ⟨j, hj⟩ := Stacks.RegularLocalRing.KernelRegularity.exists_natCast_eq_ringKrullDim

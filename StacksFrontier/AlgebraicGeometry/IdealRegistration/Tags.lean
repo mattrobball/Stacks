@@ -76,17 +76,17 @@ variable {S : Type u} {σ : Type w} [CommRing S] [SetLike σ S] [AddSubgroupClas
   (𝒮 : ℕ → σ) [GradedRing 𝒮]
 
 /-- Tag 03GL's assertion `"the ideal is graded"`, in the binder order of the reference statement. -/
-example {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] :
+example {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] :
     (idealOfClosedSubscheme 𝒮 i).IsHomogeneous 𝒮 :=
   idealOfClosedSubscheme_isHomogeneous 𝒮 i
 
 /-- Tag 03GL's assertion `"the degreewise kernels"`, in the binder order of the reference statement
 and with the ideal written out as the span of the homogeneous equations. -/
-example {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] (a : S) :
+example {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] (a : S) :
     a ∈ Ideal.span {b : S | ∃ (n : ℕ) (c : 𝒮 n), (c : S) = b ∧
-        pullbackGlobalSections i (twistingSheaf 𝒮 (n : ℤ)) (degreeSection 𝒮 n c) = 0} ↔
-      ∀ n : ℕ, pullbackGlobalSections i (twistingSheaf 𝒮 (n : ℤ))
-        (degreeSection 𝒮 n ((DirectSum.decompose 𝒮 a) n)) = 0 :=
+        AlgebraicGeometry.pullbackGlobalSections i (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n : ℤ)) (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒮 n c) = 0} ↔
+      ∀ n : ℕ, AlgebraicGeometry.pullbackGlobalSections i (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n : ℤ))
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒮 n ((DirectSum.decompose 𝒮 a) n)) = 0 :=
   mem_idealOfClosedSubscheme_iff 𝒮 i a
 
 end Stacks.Tag03GLIdealRegistration

@@ -306,8 +306,8 @@ coefficient**, stated with the inclusion of `H^{-1}(NL_{B/A})` in the conormal s
 canonical presentation. -/
 theorem naiveCotangentHomologyNegOneIsoConormal_inv_homologyToX :
     (naiveCotangentHomologyNegOneIsoConormal.{v, u, w, z} J A B a).inv ≫
-        (naiveCotangentComplex.{v, u, w, z} J A B a).homologyToX (-1)
-          (naiveCotangentComplex_d_prev_negOne J A B a) ≫
+        (Root.HomologicalComplex.homologyToX (naiveCotangentComplex.{v, u, w, z} J A B a) (-1)
+          (naiveCotangentComplex_d_prev_negOne J A B a)) ≫
         eqToHom (naiveCotangentComplex_X_negOne.{v, u, w, z} J A B a) =
       conormalSheafMapOfFac.{v, u, w, z} J B A (freeAlgebraSheaf J A (underlyingPresheaf J B)) a
         (canonicalPresentation J A B a) (freeAlgebraSheafCoefficientMap J A _)
@@ -318,10 +318,10 @@ theorem naiveCotangentHomologyNegOneIsoConormal_inv_homologyToX :
     (show (ComplexShape.up ℤ).Rel (-1) 0 from by decide) (by decide)
     (naiveCotangentComplex_d_prev_negOne J A B a)
   have h3 : (naiveCotangentHomologyNegOneIsoConormal.{v, u, w, z} J A B a).inv ≫
-      (HomologicalComplex.double
+      (Root.HomologicalComplex.homologyToX (HomologicalComplex.double
         (presentationConormalSequence.{v, u, w, z} J A B a (underlyingPresheaf J B) (𝟙 _)).f
-        (show (ComplexShape.up ℤ).Rel (-1) 0 from by decide)).homologyToX (-1)
-          (naiveCotangentComplex_d_prev_negOne J A B a) ≫
+        (show (ComplexShape.up ℤ).Rel (-1) 0 from by decide)) (-1)
+          (naiveCotangentComplex_d_prev_negOne J A B a)) ≫
         (HomologicalComplex.doubleXIso₀
           (presentationConormalSequence.{v, u, w, z} J A B a (underlyingPresheaf J B) (𝟙 _)).f
           (show (ComplexShape.up ℤ).Rel (-1) 0 from by decide)).hom =
@@ -345,8 +345,8 @@ theorem naiveCotangentHomologyNegOneIsoConormal_hom_conormalSheafMapOfFac
     (naiveCotangentHomologyNegOneIsoConormal.{v, u, w, z} J A B a).hom ≫
         conormalSheafMapOfFac.{v, u, w, z} J B A P a φ ψ hψ ≫
           (conormalSheafIsoOfFac.{v, u, w, z} J B P _ φ (canonicalPresentation J A B a) e he).hom =
-      (naiveCotangentComplex.{v, u, w, z} J A B a).homologyToX (-1)
-          (naiveCotangentComplex_d_prev_negOne J A B a) ≫
+      (Root.HomologicalComplex.homologyToX (naiveCotangentComplex.{v, u, w, z} J A B a) (-1)
+          (naiveCotangentComplex_d_prev_negOne J A B a)) ≫
         eqToHom (naiveCotangentComplex_X_negOne.{v, u, w, z} J A B a) := by
   refine (cancel_epi (naiveCotangentHomologyNegOneIsoConormal.{v, u, w, z} J A B a).inv).1 ?_
   rw [Iso.inv_hom_id_assoc]
@@ -407,7 +407,7 @@ end Stacks.SheafOfModules
 
 namespace Stacks.Sites.Conormal
 
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -539,8 +539,8 @@ theorem negOneHomologyMap_app_eq_of_homologyToX
       presentationConormalExtClass.{v, u, w, t} J A B a E α G δ)
     (U : Cᵒᵖ) (r : kernelIdeal a.hom U)
     (y : ((naiveCotangentComplex.{v, u, max w u v, w} J A B a).homology (-1)).val.obj U)
-    (hy : ((naiveCotangentComplex.{v, u, max w u v, w} J A B a).homologyToX (-1)
-        (naiveCotangentComplex_d_prev_negOne J A B a) ≫
+    (hy : ((Root.HomologicalComplex.homologyToX (naiveCotangentComplex.{v, u, max w u v, w} J A B a) (-1)
+        (naiveCotangentComplex_d_prev_negOne J A B a)) ≫
           eqToHom (naiveCotangentComplex_X_negOne_eq_canonicalConormalSheaf.{v, u, max w u v, w}
             J A B a)).val.app U y =
       conormalClass.{v, u, max w u v, w} J A (freeAlgebraSheaf J A (underlyingPresheaf J B)) B
@@ -589,17 +589,17 @@ theorem negOneHomologyMap_app_eq_of_homologyToX
           U s = 0
       rw [hd, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
       exact (congrArg (fun t => (eqToHom h0.symm).val.app U t) hcyc).trans (map_zero _))
-  have h3 : ((presentationNaiveCotangentComplex.{v, u, max w u v, w} J A B a E α).homologyToX
-      (-1) hdE ≫ eqToHom hX).val.app U e = s := by
-    change (eqToHom hX).val.app U (((presentationNaiveCotangentComplex.{v, u, max w u v, w}
-      J A B a E α).homologyToX (-1) hdE).val.app U e) = s
+  have h3 : ((Root.HomologicalComplex.homologyToX (presentationNaiveCotangentComplex.{v, u, max w u v, w} J A B a E α)
+      (-1) hdE) ≫ eqToHom hX).val.app U e = s := by
+    change (eqToHom hX).val.app U (((Root.HomologicalComplex.homologyToX (presentationNaiveCotangentComplex.{v, u, max w u v, w}
+      J A B a E α) (-1) hdE)).val.app U e) = s
     rw [he]
     change (eqToHom hX.symm ≫ eqToHom hX).val.app U s = s
     rw [eqToHom_trans, eqToHom_refl]
     rfl
   have hdC := naiveCotangentComplex_d_prev_negOne.{v, u, max w u v, w} J A B a
-  have hinj := _root_.SheafOfModules.injective_app_of_mono
-    ((naiveCotangentComplex.{v, u, max w u v, w} J A B a).homologyToX (-1) hdC ≫
+  have hinj := Root.SheafOfModules.injective_app_of_mono
+    ((Root.HomologicalComplex.homologyToX (naiveCotangentComplex.{v, u, max w u v, w} J A B a) (-1) hdC) ≫
       eqToHom (naiveCotangentComplex_X_negOne_eq_canonicalConormalSheaf.{v, u, max w u v, w}
         J A B a)) U
   have hH : (HomologicalComplex.homologyMap
@@ -628,8 +628,8 @@ theorem negOneHomologyMap_app_eq_of_homologyToX
   have hneg : HomologicalComplex.homologyMap
       (naiveCotangentComplexComparison.{v, u, max w u v, w} J A B a E α) (-1) ≫
         DerivedCategory.negOneHomologyMap _ G ζ =
-      (presentationNaiveCotangentComplex.{v, u, max w u v, w} J A B a E α).homologyToX
-        (-1) hdE ≫ (eqToHom hX ≫ δ) ≫
+      (Root.HomologicalComplex.homologyToX (presentationNaiveCotangentComplex.{v, u, max w u v, w} J A B a E α)
+        (-1) hdE) ≫ (eqToHom hX ≫ δ) ≫
         (DerivedCategory.negOneHomologySingleIso G
           (((DerivedCategory.singleFunctors _).shiftIso (1 : ℤ) (-1) 0
             (by decide)).inv.app G)).hom := by

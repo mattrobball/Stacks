@@ -197,7 +197,7 @@ theorem mk_pullback_arrow_eq_kernelSubobject {M : T.Modules} {M' : T'.Modules}
     Subobject.mk ((Scheme.Modules.pullback k).map S.arrow ≫ e.inv) =
       kernelSubobject (e.hom ≫ (Scheme.Modules.pullback k).map (cokernel.π S.arrow)) := by
   have := mono_pullback_map_arrow k S r hS
-  have hE := shortExact_map_pullback_of_isLocallyFree k (shortExact_arrow_cokernel S)
+  have hE := AlgebraicGeometry.shortExact_map_pullback_of_isLocallyFree k (shortExact_arrow_cokernel S)
     (isLocallyFree_of_rank hS)
   refine mk_eq_kernelSubobject_of_shortExact (w := by
     rw [Category.assoc, Iso.inv_hom_id_assoc, ← CategoryTheory.Functor.map_comp,
@@ -299,7 +299,7 @@ theorem grassmannianPointsEquiv_eq {T : Scheme.{u}} (g : T ⟶ scheme.{u} l n) :
 
 /-- `QuotientPresentation.Isomorphic` is an equivalence relation. -/
 theorem equivalence_isomorphic (T : Scheme.{u}) :
-    Equivalence (QuotientPresentation.Isomorphic (X := T) (k := l) (n := n)) where
+    _root_.Equivalence (QuotientPresentation.Isomorphic (X := T) (k := l) (n := n)) where
   refl _ := ⟨Iso.refl _, Category.comp_id _⟩
   symm := fun {x _} ⟨e, he⟩ => ⟨e.symm, (congrArg (· ≫ e.inv) he.symm).trans
     ((Category.assoc _ _ _).trans ((congrArg (x.map ≫ ·) e.hom_inv_id).trans

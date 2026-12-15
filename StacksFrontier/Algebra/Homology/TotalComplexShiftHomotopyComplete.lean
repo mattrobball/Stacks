@@ -39,9 +39,11 @@ display. The statements here use `[1, 0]`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Category Limits ComplexShape
 
 namespace HomologicalComplex₂
+open scoped _root_.HomologicalComplex₂
 
 variable {C : Type*} [Category* C] [Preadditive C]
 
@@ -58,7 +60,7 @@ lemma ιTotal_totalMapHomotopy₁_hom_up {f g : K ⟶ L} (h : Homotopy f g) (p q
     K.ιTotal (up ℤ) p q n hpq ≫ (totalMapHomotopy₁ h (up ℤ)).hom n (n - 1) =
       (h.hom p (p - 1)).f q ≫ L.ιTotal (up ℤ) (p - 1) q (n - 1) (by dsimp; omega) := by
   rw [ιTotal_totalMapHomotopy₁_hom h (up ℤ) (p - 1) p q n (n - 1) hpq
-    ((up ℤ).prev_eq' (by simp)), ιTotalOrZero_eq _ _ _ _ _ (by dsimp; omega)]
+    ((up ℤ).prev_eq' (by simp)), _root_.HomologicalComplex₂.ιTotalOrZero_eq _ _ _ _ _ (by dsimp; omega)]
   exact one_smul _ _
 
 /-- **Stacks 0G6B**, point 3: for a homotopy `h` from `f` to itself, viewed by Stacks 011I as a
@@ -67,18 +69,18 @@ homotopy `h'` from `Tot(f)` to itself is `Tot(h)` followed by `γ⁻¹ : Tot(B[-
 Mathlib's `totalShift₁Iso`. -/
 @[stacks 0G6B "point 3: `h ↦ h'` is compatible with the identification of 011I, via `γ⁻¹`"]
 theorem equivHomShiftSelf_totalMapHomotopy₁ {f : K ⟶ L} (h : Homotopy f f) :
-    Homotopy.equivHomShiftSelf (total.map f (up ℤ)) (totalMapHomotopy₁ h (up ℤ)) =
-      total.map (Homotopy.equivHomShiftSelf f h) (up ℤ) ≫ (L.totalShift₁Iso (-1)).hom := by
+    Homotopy.equivHomShiftSelf (_root_.HomologicalComplex₂.total.map f (up ℤ)) (totalMapHomotopy₁ h (up ℤ)) =
+      _root_.HomologicalComplex₂.total.map (Homotopy.equivHomShiftSelf f h) (up ℤ) ≫ (L.totalShift₁Iso (-1)).hom := by
   ext n p q hpq
-  rw [HomologicalComplex.comp_f, ιTotal_map_assoc, Homotopy.equivHomShiftSelf,
+  rw [HomologicalComplex.comp_f, _root_.HomologicalComplex₂.ιTotal_map_assoc, Homotopy.equivHomShiftSelf,
     Homotopy.equivHomShiftSelf, Homotopy.equivHomShift_f, Homotopy.equivHomShift_f,
     L.ι_totalShift₁Iso_hom_f (-1) p q n hpq (p + -1) rfl (n + -1) rfl]
   have := ιTotal_totalMapHomotopy₁_hom h (up ℤ) (p + -1) p q n (n + -1) hpq
     ((up ℤ).prev_eq' (by simp))
   have e : ComplexShape.ε₁ (up ℤ) (up ℤ) (up ℤ) (p + -1, q) = 1 := rfl
-  rw [ιTotalOrZero_eq _ _ _ _ _ (by dsimp at hpq ⊢; omega), e, one_smul] at this
+  rw [_root_.HomologicalComplex₂.ιTotalOrZero_eq _ _ _ _ _ (by dsimp at hpq ⊢; omega), e, one_smul] at this
   simp only [Homotopy.refl_hom, sub_zero, CochainComplex.shiftFunctorObjXIso,
-    HomologicalComplex.XIsoOfEq_rfl, Iso.refl_inv, Iso.refl_hom, shiftFunctor₁XXIso,
+    HomologicalComplex.XIsoOfEq_rfl, Iso.refl_inv, Iso.refl_hom, _root_.HomologicalComplex₂.shiftFunctor₁XXIso,
     eqToIso_refl, comp_id, id_comp]
   exact this
 
@@ -93,8 +95,8 @@ variable (S : ShortComplex (HomologicalComplex₂ C (up ℤ) (up ℤ)))
 is a complex `0 → Tot(A) → Tot(B) → Tot(C) → 0`. -/
 @[stacks 0G6B "point 4: `Tot` of a complex `0 → A → B → C → 0` of double complexes"]
 noncomputable abbrev totalShortComplex : ShortComplex (CochainComplex C ℤ) :=
-  ShortComplex.mk (total.map S.f (up ℤ)) (total.map S.g (up ℤ)) (by
-    rw [← total.map_comp, S.zero]
+  ShortComplex.mk (_root_.HomologicalComplex₂.total.map S.f (up ℤ)) (_root_.HomologicalComplex₂.total.map S.g (up ℤ)) (by
+    rw [← _root_.HomologicalComplex₂.total.map_comp, S.zero]
     ext n p q hpq
     simp)
 
@@ -141,17 +143,17 @@ noncomputable def totalSplitting (n : ℤ) :
   r := S.X₂.totalDesc (fun p q hpq => (σ p).r.f q ≫ S.X₁.ιTotal (up ℤ) p q n hpq)
   s := S.X₃.totalDesc (fun p q hpq => (σ p).s.f q ≫ S.X₂.ιTotal (up ℤ) p q n hpq)
   f_r := by
-    refine total.hom_ext (up ℤ) (fun p q hpq => ?_)
+    refine _root_.HomologicalComplex₂.total.hom_ext (up ℤ) (fun p q hpq => ?_)
     simp [HomologicalComplex.eval_map, reassoc_of% (totalSplitting.f_r σ p q)]
   s_g := by
-    refine total.hom_ext (up ℤ) (fun p q hpq => ?_)
+    refine _root_.HomologicalComplex₂.total.hom_ext (up ℤ) (fun p q hpq => ?_)
     simp [HomologicalComplex.eval_map, reassoc_of% (totalSplitting.s_g σ p q)]
   id := by
-    refine total.hom_ext (up ℤ) (fun p q hpq => ?_)
+    refine _root_.HomologicalComplex₂.total.hom_ext (up ℤ) (fun p q hpq => ?_)
     simp only [ShortComplex.map_X₂, HomologicalComplex.eval_obj, ShortComplex.map_X₁,
       ShortComplex.map_f, HomologicalComplex.eval_map, ShortComplex.map_X₃,
-      ShortComplex.map_g, Preadditive.comp_add, ι_totalDesc_assoc, Category.assoc,
-      ιTotal_map, ιTotal_map_assoc, ι_totalDesc, comp_id]
+      ShortComplex.map_g, Preadditive.comp_add, _root_.HomologicalComplex₂.ι_totalDesc_assoc, Category.assoc,
+      _root_.HomologicalComplex₂.ιTotal_map, _root_.HomologicalComplex₂.ιTotal_map_assoc, _root_.HomologicalComplex₂.ι_totalDesc, comp_id]
     rw [← Category.assoc, ← Category.assoc, ← Preadditive.add_comp, totalSplitting.id σ p q,
       id_comp]
 
@@ -176,11 +178,11 @@ the splittings `s^p`, `π^p` of the complexes of columns. -/
 @[stacks 0G6B "point 4: `δ' = γ⁻¹ ∘ Tot(δ)` for the connecting morphisms of 011J"]
 theorem homOfDegreewiseSplit_totalShortComplex :
     CochainComplex.homOfDegreewiseSplit (totalShortComplex S) (totalSplitting S σ) =
-      total.map (CochainComplex.homOfDegreewiseSplit S σ) (up ℤ) ≫
+      _root_.HomologicalComplex₂.total.map (CochainComplex.homOfDegreewiseSplit S σ) (up ℤ) ≫
         (S.X₁.totalShift₁Iso 1).hom := by
   ext n : 1
-  refine total.hom_ext (up ℤ) (fun p q hpq => ?_)
-  rw [HomologicalComplex.comp_f, ιTotal_map_assoc, CochainComplex.homOfDegreewiseSplit_f,
+  refine _root_.HomologicalComplex₂.total.hom_ext (up ℤ) (fun p q hpq => ?_)
+  rw [HomologicalComplex.comp_f, _root_.HomologicalComplex₂.ιTotal_map_assoc, CochainComplex.homOfDegreewiseSplit_f,
     CochainComplex.homOfDegreewiseSplit_f,
     S.X₁.ι_totalShift₁Iso_hom_f 1 p q n hpq (p + 1) rfl (n + 1) rfl]
   have hd₂ : (σ p).s.f q ≫ (S.X₂.X p).d q (q + 1) ≫ (σ p).r.f (q + 1) = 0 := by
@@ -189,13 +191,13 @@ theorem homOfDegreewiseSplit_totalShortComplex :
   have e : ComplexShape.ε₁ (up ℤ) (up ℤ) (up ℤ) (p, q) = 1 := rfl
   simp only [CochainComplex.cocycleOfDegreewiseSplit, CochainComplex.HomComplex.Cocycle.mk_coe,
     CochainComplex.HomComplex.Cochain.mk_v, ShortComplex.map_X₂, HomologicalComplex.eval_obj,
-    ιTotal_totalSplitting_s_assoc, total_d, Preadditive.add_comp,
-    Preadditive.comp_add, ι_D₁_assoc, ι_D₂_assoc,
+    ιTotal_totalSplitting_s_assoc, _root_.HomologicalComplex₂.total_d, Preadditive.add_comp,
+    Preadditive.comp_add, _root_.HomologicalComplex₂.ι_D₁_assoc, _root_.HomologicalComplex₂.ι_D₂_assoc,
     S.X₂.d₁_eq (up ℤ) (show (up ℤ).Rel p (p + 1) by simp) q (n + 1) (by dsimp at hpq ⊢; omega),
     S.X₂.d₂_eq (up ℤ) p (show (up ℤ).Rel q (q + 1) by simp) (n + 1) (by dsimp at hpq ⊢; omega),
     Linear.units_smul_comp, Linear.comp_units_smul, Category.assoc, ιTotal_totalSplitting_r,
     reassoc_of% hd₂, zero_comp,
-    smul_zero, add_zero, HomologicalComplex.comp_f, shiftFunctor₁XXIso, eqToIso_refl,
+    smul_zero, add_zero, HomologicalComplex.comp_f, _root_.HomologicalComplex₂.shiftFunctor₁XXIso, eqToIso_refl,
     Iso.refl_hom, CochainComplex.shiftFunctorObjXIso, HomologicalComplex.XIsoOfEq_rfl,
     Iso.refl_inv, comp_id, id_comp, e, one_smul]
 
@@ -211,11 +213,11 @@ complexes given by `s^{p, q}`, `π^{p, q}` on summands. -/
 theorem total_shift_homotopy_degreewiseSplit :
     (∀ (K L : HomologicalComplex₂ C (up ℤ) (up ℤ)) [K.HasTotal (up ℤ)] [L.HasTotal (up ℤ)]
         (φ : K ⟶ L),
-        total.map ((shiftFunctor₁ C 1).map φ) (up ℤ) ≫ (L.totalShift₁Iso 1).hom =
-          (K.totalShift₁Iso 1).hom ≫ (total.map φ (up ℤ))⟦(1 : ℤ)⟧') ∧
+        _root_.HomologicalComplex₂.total.map ((_root_.HomologicalComplex₂.shiftFunctor₁ C 1).map φ) (up ℤ) ≫ (L.totalShift₁Iso 1).hom =
+          (K.totalShift₁Iso 1).hom ≫ (_root_.HomologicalComplex₂.total.map φ (up ℤ))⟦(1 : ℤ)⟧') ∧
     (∀ (K : HomologicalComplex₂ C (up ℤ) (up ℤ)) [K.HasTotal (up ℤ)] (p q n : ℤ)
         (hpq : p + q = n),
-        ((shiftFunctor₁ C 1).obj K).ιTotal (up ℤ) p q n hpq ≫ (K.totalShift₁Iso 1).hom.f n =
+        ((_root_.HomologicalComplex₂.shiftFunctor₁ C 1).obj K).ιTotal (up ℤ) p q n hpq ≫ (K.totalShift₁Iso 1).hom.f n =
           K.ιTotal (up ℤ) (p + 1) q (n + 1) (by dsimp; omega) ≫
             (CochainComplex.shiftFunctorObjXIso (K.total (up ℤ)) 1 n (n + 1) rfl).inv) ∧
     (∀ (K L : HomologicalComplex₂ C (up ℤ) (up ℤ)) [K.HasTotal (up ℤ)] [L.HasTotal (up ℤ)]
@@ -224,8 +226,8 @@ theorem total_shift_homotopy_degreewiseSplit :
           (h.hom p (p - 1)).f q ≫ L.ιTotal (up ℤ) (p - 1) q (n - 1) (by dsimp; omega)) ∧
     (∀ (K L : HomologicalComplex₂ C (up ℤ) (up ℤ)) [K.HasTotal (up ℤ)] [L.HasTotal (up ℤ)]
         (f : K ⟶ L) (h : Homotopy f f),
-        Homotopy.equivHomShiftSelf (total.map f (up ℤ)) (totalMapHomotopy₁ h (up ℤ)) =
-          total.map (Homotopy.equivHomShiftSelf f h) (up ℤ) ≫ (L.totalShift₁Iso (-1)).hom) ∧
+        Homotopy.equivHomShiftSelf (_root_.HomologicalComplex₂.total.map f (up ℤ)) (totalMapHomotopy₁ h (up ℤ)) =
+          _root_.HomologicalComplex₂.total.map (Homotopy.equivHomShiftSelf f h) (up ℤ) ≫ (L.totalShift₁Iso (-1)).hom) ∧
     (∀ (S : ShortComplex (HomologicalComplex₂ C (up ℤ) (up ℤ)))
         [S.X₁.HasTotal (up ℤ)] [S.X₂.HasTotal (up ℤ)] [S.X₃.HasTotal (up ℤ)]
         (σ : ∀ p, (S.map (HomologicalComplex.eval (CochainComplex C ℤ) (up ℤ) p)).Splitting),
@@ -236,9 +238,9 @@ theorem total_shift_homotopy_degreewiseSplit :
           S.X₂.ιTotal (up ℤ) p q n hpq ≫ (totalSplitting S σ n).r =
             (σ p).r.f q ≫ S.X₁.ιTotal (up ℤ) p q n hpq) ∧
         CochainComplex.homOfDegreewiseSplit (totalShortComplex S) (totalSplitting S σ) =
-          total.map (CochainComplex.homOfDegreewiseSplit S σ) (up ℤ) ≫
+          _root_.HomologicalComplex₂.total.map (CochainComplex.homOfDegreewiseSplit S σ) (up ℤ) ≫
             (S.X₁.totalShift₁Iso 1).hom) := by
-  refine ⟨fun K L _ _ φ => totalShift₁Iso_hom_naturality φ 1,
+  refine ⟨fun K L _ _ φ => _root_.HomologicalComplex₂.totalShift₁Iso_hom_naturality φ 1,
     fun K _ p q n hpq => ?_,
     fun K L _ _ f g h p q n hpq => ιTotal_totalMapHomotopy₁_hom_up h p q n hpq,
     fun K L _ _ f h => equivHomShiftSelf_totalMapHomotopy₁ h,
@@ -246,6 +248,7 @@ theorem total_shift_homotopy_degreewiseSplit :
       fun p q n hpq => ιTotal_totalSplitting_r S σ n p q hpq,
       homOfDegreewiseSplit_totalShortComplex S σ⟩⟩
   rw [K.ι_totalShift₁Iso_hom_f 1 p q n hpq (p + 1) rfl (n + 1) rfl]
-  simp [shiftFunctor₁XXIso]
+  simp [_root_.HomologicalComplex₂.shiftFunctor₁XXIso]
 
 end HomologicalComplex₂
+end Stacks

@@ -44,20 +44,20 @@ variable {X S : Scheme.{u}} (sX : X ⟶ S) [Smooth sX]
 /-- **Stacks 02NM** for a smooth morphism: the open and closed part of `X` on which `sX` has
 relative dimension `d`; over a field, the part of dimension `d`. -/
 def dimPart (d : ℕ) : X.Opens :=
-  relativeDimensionOpen sX (fun s ↦ isCohenMacaulay_fiber_of_smooth sX s) d
+  AlgebraicGeometry.relativeDimensionOpen sX (fun s ↦ AlgebraicGeometry.isCohenMacaulay_fiber_of_smooth sX s) d
 
 /-- The structure morphism of the part of dimension `d`. -/
 abbrev partBase (d : ℕ) : (dimPart sX d).toScheme ⟶ S := (dimPart sX d).ι ≫ sX
 
 /-- The structure morphism `X_d ⟶ S` of the part of dimension `d` has relative dimension `d`. -/
-theorem relativeDimension_partBase (d : ℕ) : RelativeDimension (partBase sX d) d :=
-  relativeDimensionOpen_relativeDimension sX _ d
+theorem relativeDimension_partBase (d : ℕ) : AlgebraicGeometry.RelativeDimension (partBase sX d) d :=
+  AlgebraicGeometry.relativeDimensionOpen_relativeDimension sX _ d
 
 /-- The parts `X_d` of constant relative dimension form a decomposition of `X` into pairwise
 disjoint open and closed subschemes covering `X`. -/
 theorem isClopenDecomposition_dimPart : IsClopenDecomposition (dimPart sX) where
-  disjoint _ _ h := pairwise_disjoint_relativeDimensionOpen sX _ h
-  iSup_eq_top := iSup_relativeDimensionOpen sX _
+  disjoint _ _ h := AlgebraicGeometry.pairwise_disjoint_relativeDimensionOpen sX _ h
+  iSup_eq_top := AlgebraicGeometry.iSup_relativeDimensionOpen sX _
 
 /-- The structure morphism `X_d ⟶ S` of the part of dimension `d` is smooth. -/
 instance (d : ℕ) : Smooth (partBase sX d) := inferInstance

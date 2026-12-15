@@ -76,12 +76,14 @@ standard one that `X_ℚ̄` is not a scheme near its unique point.
 * [Stacks Project, Tag 02Z6](https://stacks.math.columbia.edu/tag/02Z6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.TensorProduct
 
 namespace AlgebraicGeometry.RationalGaloisQuotient
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{0}) (hS : B.Contains base) (hU : B.Contains cover.left)
 
@@ -183,33 +185,33 @@ relate the two projections everywhere: the absolute Galois group of `ℚ` is inf
 /-- The underlying scheme of `Spec ℚ̄ ×_ℚ Spec ℚ̄` is `Spec(ℚ̄ ⊗_ℚ ℚ̄)`. -/
 def galoisCoverOverProdIsoSpec :
     (galoisCover B hS hU ⨯ galoisCover B hS hU).left ≅
-      Spec (.of (AlgebraicClosure ℚ ⊗[ℚ] AlgebraicClosure ℚ)) :=
+      AlgebraicGeometry.Spec (.of (AlgebraicClosure ℚ ⊗[ℚ] AlgebraicClosure ℚ)) :=
   Over.prodLeftIsoPullback (galoisCover B hS hU) (galoisCover B hS hU) ≪≫
-    pullbackSpecIso ℚ (AlgebraicClosure ℚ) (AlgebraicClosure ℚ)
+    AlgebraicGeometry.pullbackSpecIso ℚ (AlgebraicClosure ℚ) (AlgebraicClosure ℚ)
 
 /-- `Spec ℚ̄ ×_ℚ Spec ℚ̄` is affine. -/
 instance isAffine_galoisCoverOverProd :
-    IsAffine (galoisCover B hS hU ⨯ galoisCover B hS hU).left :=
-  IsAffine.of_isIso (galoisCoverOverProdIsoSpec B hS hU).hom
+    AlgebraicGeometry.IsAffine (galoisCover B hS hU ⨯ galoisCover B hS hU).left :=
+  AlgebraicGeometry.IsAffine.of_isIso (galoisCoverOverProdIsoSpec B hS hU).hom
 
 /-- `Spec ℚ̄ ×_ℚ Spec ℚ̄` is reduced. -/
 instance isReduced_galoisCoverOverProd :
-    IsReduced (galoisCover B hS hU ⨯ galoisCover B hS hU).left := by
+    AlgebraicGeometry.IsReduced (galoisCover B hS hU ⨯ galoisCover B hS hU).left := by
   have := isReduced_algebraicClosure_tensorProduct_rat
-  exact isReduced_of_isOpenImmersion (galoisCoverOverProdIsoSpec B hS hU).hom
+  exact AlgebraicGeometry.isReduced_of_isOpenImmersion (galoisCoverOverProdIsoSpec B hS hU).hom
 
 /-- A morphism from the spectrum of a field to `Spec ℚ̄` which is fixed by a Galois element
 forces that element to be the identity. -/
 theorem eq_one_of_comp_galoisAction {K : Type} [Field K]
-    (β : Spec (.of K) ⟶ Spec (.of (AlgebraicClosure ℚ))) (g : galoisGroup)
+    (β : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of (AlgebraicClosure ℚ))) (g : galoisGroup)
     (h : β ≫ (galoisAction B hS hU g).asIso.hom.left = β) : g = 1 := by
-  have h' : Spec.map (CommRingCat.ofHom (g⁻¹).toRingEquiv.toRingHom ≫ Spec.preimage β) =
-      Spec.map (Spec.preimage β) := by
-    rwa [Spec.map_comp, Spec.map_preimage]
-  have h'' := congrArg (fun φ ↦ (CommRingCat.Hom.hom φ)) (Spec.map_injective h')
+  have h' : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (g⁻¹).toRingEquiv.toRingHom ≫ AlgebraicGeometry.Spec.preimage β) =
+      AlgebraicGeometry.Spec.map (AlgebraicGeometry.Spec.preimage β) := by
+    rwa [AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_preimage]
+  have h'' := congrArg (fun φ ↦ (CommRingCat.Hom.hom φ)) (AlgebraicGeometry.Spec.map_injective h')
   rw [← inv_eq_one]
   ext x
-  exact (Spec.preimage β).hom.injective (congrArg (fun φ : AlgebraicClosure ℚ →+* K ↦ φ x) h'')
+  exact (AlgebraicGeometry.Spec.preimage β).hom.injective (congrArg (fun φ : AlgebraicClosure ℚ →+* K ↦ φ x) h'')
 
 /-- The underlying morphism of schemes of the inclusion of the summand indexed by `σ` into the
 relation scheme of the Galois action. -/
@@ -220,8 +222,8 @@ abbrev relationSummand (σ : galoisGroup) :
 
 /-- Each summand of the relation scheme of the Galois action is an open subscheme. -/
 instance isOpenImmersion_relationSummand (σ : galoisGroup) :
-    IsOpenImmersion (relationSummand B hS hU σ) := by
-  have key : IsOpenImmersion
+    AlgebraicGeometry.IsOpenImmersion (relationSummand B hS hU σ) := by
+  have key : AlgebraicGeometry.IsOpenImmersion
       (Sigma.ι (fun _ : galoisGroup ↦ (galoisCover B hS hU).left) σ ≫
         (Space.actionRelationUnderlyingIso (galoisCover B hS hU) galoisGroup).inv) :=
     inferInstance
@@ -253,7 +255,7 @@ theorem relationSummand_target (σ : galoisGroup) :
     prod.lift_fst _ _
   rw [ht]
   change (Sigma.ι (fun _ : galoisGroup ↦ galoisCover B hS hU) σ ≫
-    Sigma.desc (fun h : galoisGroup ↦ (galoisAction B hS hU h).asIso.hom)).left = _
+    Limits.Sigma.desc (fun h : galoisGroup ↦ (galoisAction B hS hU h).asIso.hom)).left = _
   rw [Sigma.ι_comp_desc]
 
 /-- On every summand, the source map of the graph relation is the identity. -/
@@ -264,7 +266,7 @@ theorem relationSummand_source (σ : galoisGroup) :
     prod.lift_snd _ _
   rw [hs]
   change (Sigma.ι (fun _ : galoisGroup ↦ galoisCover B hS hU) σ ≫
-    Sigma.desc (fun _ : galoisGroup ↦ 𝟙 (galoisCover B hS hU))).left = _
+    Limits.Sigma.desc (fun _ : galoisGroup ↦ 𝟙 (galoisCover B hS hU))).left = _
   rw [Sigma.ι_comp_desc, Over.id_left]
 
 /-- The graph of the action of the Galois element `σ`, a morphism
@@ -286,7 +288,7 @@ theorem finite_galoisGroup_of_rel
     (hrs : r ≫ (galoisRelation B hS hU).source = prod.snd) :
     Finite galoisGroup := by
   classical
-  let pt : (Spec (.of (AlgebraicClosure ℚ)) : Scheme) := IsLocalRing.closedPoint _
+  let pt : (AlgebraicGeometry.Spec (.of (AlgebraicClosure ℚ)) : AlgebraicGeometry.Scheme) := IsLocalRing.closedPoint _
   let O : galoisGroup → Set (galoisCover B hS hU ⨯ galoisCover B hS hU).left :=
     fun τ ↦ r.left ⁻¹' Set.range (relationSummand B hS hU τ)
   have hO (τ : galoisGroup) : IsOpen (O τ) :=
@@ -306,9 +308,9 @@ theorem finite_galoisGroup_of_rel
       rintro _ ⟨s, rfl⟩
       rw [show s = pt from Subsingleton.elim _ _]
       exact hmem
-    let ρ := IsOpenImmersion.lift (relationSummand B hS hU τ) _ hrange
+    let ρ := AlgebraicGeometry.IsOpenImmersion.lift (relationSummand B hS hU τ) _ hrange
     have hρ : ρ ≫ relationSummand B hS hU τ = (galoisGraph B hS hU σ).left ≫ r.left :=
-      IsOpenImmersion.lift_fac _ _ _
+      AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
     have h₁ : ρ ≫ (galoisAction B hS hU τ).asIso.hom.left = 𝟙 _ := by
       rw [← relationSummand_target, ← Category.assoc, hρ, Category.assoc, hrt',
         ← Over.comp_left, prod.lift_fst, Over.id_left]
@@ -368,17 +370,17 @@ theorem post_map_siteCoverProdSnd :
 
 /-- The underlying scheme of the site object `Spec ℚ̄ ×_ℚ Spec ℚ̄` is reduced. -/
 instance isReduced_siteCoverProd :
-    IsReduced ((BigFppfOver.toScheme B base hS).obj (siteCoverProd B hS hU)) :=
+    AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B base hS).obj (siteCoverProd B hS hU)) :=
   isReduced_galoisCoverOverProd B hS hU
 
 
 /-- A presheaf represented by an object of the site whose underlying scheme is reduced has the
 étale-local property of being reduced. -/
 private theorem hasEtaleLocalProperty_isReduced_yoneda (T : BigFppfOver B base hS)
-    (hT : IsReduced ((BigFppfOver.toScheme B base hS).obj T)) :
-    Space.HasEtaleLocalProperty B base hS (yoneda.obj T) (fun V : Scheme ↦ IsReduced V) :=
+    (hT : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B base hS).obj T)) :
+    Space.HasEtaleLocalProperty B base hS (yoneda.obj T) (fun V : AlgebraicGeometry.Scheme ↦ AlgebraicGeometry.IsReduced V) :=
   (Space.exists_atlas_iff_of_representable B base hS (yoneda.obj T)
-    (fun V : Scheme ↦ IsReduced V) T (Iso.refl _)).2 hT
+    (fun V : AlgebraicGeometry.Scheme ↦ AlgebraicGeometry.IsReduced V) T (Iso.refl _)).2 hT
 
 section Quotient
 
@@ -393,7 +395,7 @@ theorem isAlgebraicSpace_galoisQuotient :
 
 /-- The base change `X_ℚ̄ = X ×_{Spec ℚ} Spec ℚ̄` of the Galois quotient `X` of `Spec ℚ̄`. -/
 abbrev galoisQuotientBaseChange : (BigFppfOver B base hS)ᵒᵖ ⥤ Type :=
-  pullback (coverToBase B hS hU) (galoisQuotientToBase B hS hU)
+  Limits.pullback (coverToBase B hS hU) (galoisQuotientToBase B hS hU)
 
 /-- The base change `X_ℚ̄ ⟶ Spec ℚ̄` of the structure morphism of the Galois quotient. -/
 def galoisQuotientBaseChangeToCover :
@@ -441,7 +443,7 @@ theorem isWeaklyRadicial_galoisQuotientBaseChangeToCover :
       (isAlgebraicSpace_yoneda B base hS _) (galoisQuotientBaseChangeToCover B hS hU) := by
   intro K _ T eT g
   let f := galoisQuotientBaseChangeToCover B hS hU
-  let s : yoneda.obj T ⟶ pullback g f :=
+  let s : yoneda.obj T ⟶ Limits.pullback g f :=
     pullback.lift (𝟙 _) (liftToBaseChange B hS hU g) (by simp [f])
   have hs : s ≫ pullback.fst g f = 𝟙 _ := pullback.lift_fst _ _ _
   have : Mono s := SplitMono.mono ⟨_, hs⟩
@@ -467,22 +469,22 @@ morphisms to the fibre with the same such composite. -/
 theorem galoisChart_eq_of_isRadicial
     (hrad : Space.IsRadicial B base hS (isAlgebraicSpace_galoisQuotientBaseChange B hS hU)
       (isAlgebraicSpace_yoneda B base hS _) (galoisQuotientBaseChangeToCover B hS hU))
-    {T : BigFppfOver B base hS} (hT : IsReduced ((BigFppfOver.toScheme B base hS).obj T))
+    {T : BigFppfOver B base hS} (hT : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B base hS).obj T))
     (p q₁ q₂ : T ⟶ siteCover B hS hU) :
     yoneda.map q₁ ≫ galoisChart B hS hU = yoneda.map q₂ ≫ galoisChart B hS hU := by
   classical
   let f := galoisQuotientBaseChangeToCover B hS hU
   let U := siteCover B hS hU
-  have eT : (BigFppfOver.toScheme B base hS).obj U ≅ Spec (.of (AlgebraicClosure ℚ)) :=
+  have eT : (BigFppfOver.toScheme B base hS).obj U ≅ AlgebraicGeometry.Spec (.of (AlgebraicClosure ℚ)) :=
     Iso.refl _
-  let P := pullback (𝟙 (yoneda.obj U)) f
+  let P := Limits.pullback (𝟙 (yoneda.obj U)) f
   let hP : IsAlgebraicSpace B base hS P :=
     isAlgebraicSpace_pullback B base hS (𝟙 _) f (isAlgebraicSpace_yoneda B base hS U)
       (isAlgebraicSpace_galoisQuotientBaseChange B hS hU) (isAlgebraicSpace_yoneda B base hS U)
   let _ : TopologicalSpace (Space.points B base hS P) := Space.pointTopology B base hS P
   let Z := Space.reducedClosedSubspace B base hS P hP Set.univ isClosed_univ
   have liftZ {T' : BigFppfOver B base hS}
-      (hT' : IsReduced ((BigFppfOver.toScheme B base hS).obj T')) (π : yoneda.obj T' ⟶ P) :
+      (hT' : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B base hS).obj T')) (π : yoneda.obj T' ⟶ P) :
       ∃ ρ : yoneda.obj T' ⟶ Z.toFunctor, ρ ≫ Z.ι = π :=
     (Space.exists_lift_closedSubspace_iff_pointsMap_range_subset B base hS hP
       (isAlgebraicSpace_yoneda B base hS T') Z
@@ -495,7 +497,7 @@ theorem galoisChart_eq_of_isRadicial
     hempty | ⟨L, hL, hAlg, hPI, M, m, eM, e, hproj, hstruct⟩
   · let σ₀ : yoneda.obj U ⟶ P :=
       pullback.lift (𝟙 _) (liftToBaseChange B hS hU (𝟙 _)) (by simp [f])
-    obtain ⟨ρ, -⟩ := liftZ (inferInstanceAs (IsReduced (Spec (.of (AlgebraicClosure ℚ))))) σ₀
+    obtain ⟨ρ, -⟩ := liftZ (inferInstanceAs (AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of (AlgebraicClosure ℚ))))) σ₀
     exact (hempty.false (Space.pointsMap B base hS _ ρ
       ((Space.pointsEquivScheme B base hS U).symm
         (eT.inv (IsLocalRing.closedPoint (AlgebraicClosure ℚ)))))).elim
@@ -582,3 +584,4 @@ end Quotient
 end AlgebraicGeometry.RationalGaloisQuotient
 
 end
+end Stacks

@@ -25,11 +25,13 @@ openness of versality vacuously.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u w
 
-open CategoryTheory Opposite Polynomial Deformation Deformation.Artin
+open _root_.CategoryTheory Opposite _root_.Polynomial Deformation Deformation.Artin
 
 namespace AlgebraicGeometry.PolarizedVersality.OpennessTransfer
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The truncated polynomial rings `K[w]/(w^{m+1})` -/
 
@@ -136,8 +138,8 @@ theorem truncatedAug_comp_transition (m : ℕ) :
   rw [AlgHom.comp_apply, truncatedTransition_root, truncatedAug_root, truncatedAug_root]
 
 /-- The coordinate `w` of `K[w]/(w^{m+1})` as a global function of the spectrum. -/
-abbrev truncatedCoord (m : ℕ) : Γ(Spec (.of (truncatedRing K m)), ⊤) :=
-  (Scheme.ΓSpecIso (.of (truncatedRing K m))).inv (AdjoinRoot.root (X ^ (m + 1) : K[X]))
+abbrev truncatedCoord (m : ℕ) : Γ(AlgebraicGeometry.Spec (.of (truncatedRing K m)), ⊤) :=
+  (AlgebraicGeometry.Scheme.ΓSpecIso (.of (truncatedRing K m))).inv (AdjoinRoot.root (X ^ (m + 1) : K[X]))
 
 /-- The coordinate `w` satisfies `w^{m+1} = 0`. -/
 theorem truncatedCoord_pow_succ (m : ℕ) : truncatedCoord (K := K) m ^ (m + 1) = 0 := by
@@ -148,13 +150,13 @@ theorem truncatedCoord_pow_ne_zero (m : ℕ) : truncatedCoord (K := K) m ^ m ≠
   rw [← map_pow]
   intro h
   exact root_pow_ne_zero_truncated m
-    ((Scheme.ΓSpecIso (.of (truncatedRing K m))).commRingCatIsoToRingEquiv.symm.injective
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (truncatedRing K m))).commRingCatIsoToRingEquiv.symm.injective
       (h.trans (map_zero _).symm))
 
 /-- The basic open of the coordinate `w` is empty. -/
 theorem basicOpen_truncatedCoord (m : ℕ) :
-    (Spec (.of (truncatedRing K m))).basicOpen (truncatedCoord (K := K) m) = ⊥ :=
-  (Scheme.isNilpotent_iff_basicOpen_eq_bot _).mp ⟨m + 1, truncatedCoord_pow_succ m⟩
+    (AlgebraicGeometry.Spec (.of (truncatedRing K m))).basicOpen (truncatedCoord (K := K) m) = ⊥ :=
+  (AlgebraicGeometry.Scheme.isNilpotent_iff_basicOpen_eq_bot _).mp ⟨m + 1, truncatedCoord_pow_succ m⟩
 
 /-- The augmentation of the image of `a` under the transition is the augmentation of `a`. -/
 theorem truncatedAug_transition_apply (m : ℕ) (a : truncatedRing K (m + 1)) :
@@ -226,34 +228,34 @@ end Truncated
 
 /-- **A locally nilpotent function has nilpotent germs.** If the basic open of a global function
 `g` is empty, its germ at every point is nilpotent. -/
-theorem isNilpotent_germ_of_basicOpen_eq_bot {X : Scheme.{u}} {g : Γ(X, ⊤)}
+theorem isNilpotent_germ_of_basicOpen_eq_bot {X : AlgebraicGeometry.Scheme.{u}} {g : Γ(X, ⊤)}
     (hg : X.basicOpen g = ⊥) (p : X) : IsNilpotent (X.presheaf.germ ⊤ p trivial g) := by
   obtain ⟨_, ⟨V, hV, rfl⟩, hpV, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ p) isOpen_univ
   have hr : X.basicOpen (X.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op g) = ⊥ := by
-    rw [Scheme.basicOpen_res, hg, inf_bot_eq]
+    rw [AlgebraicGeometry.Scheme.basicOpen_res, hg, inf_bot_eq]
   rw [← TopCat.Presheaf.germ_res_apply X.presheaf (homOfLE (le_top : V ≤ ⊤)) p hpV g]
-  exact ((Scheme.isNilpotent_iff_basicOpen_eq_bot_of_isCompact hV.isCompact _).mpr hr).map _
+  exact ((AlgebraicGeometry.Scheme.isNilpotent_iff_basicOpen_eq_bot_of_isCompact hV.isCompact _).mpr hr).map _
 
 /-- A morphism `φ : Spec R ⟶ X` from the spectrum of a local ring, sending every point to `p`,
 kills `g ^ n` for a global function `g` as soon as the `n`-th power of the germ of `g` at `p`
 vanishes. -/
-theorem appTop_pow_eq_zero_of_germ {R : CommRingCat.{u}} [IsLocalRing R] {X : Scheme.{u}}
-    (φ : Spec R ⟶ X) (g : Γ(X, ⊤)) (n : ℕ) (p : X) (hp : ∀ c, φ c = p)
+theorem appTop_pow_eq_zero_of_germ {R : CommRingCat.{u}} [IsLocalRing R] {X : AlgebraicGeometry.Scheme.{u}}
+    (φ : AlgebraicGeometry.Spec R ⟶ X) (g : Γ(X, ⊤)) (n : ℕ) (p : X) (hp : ∀ c, φ c = p)
     (h : X.presheaf.germ ⊤ p trivial g ^ n = 0) :
     φ.appTop (g ^ n) = 0 := by
   have h' : X.presheaf.germ ⊤ (φ (IsLocalRing.closedPoint R)) trivial g ^ n = 0 :=
     (congrArg (fun q : X => X.presheaf.germ ⊤ q trivial g ^ n = 0) (hp _)).mpr h
-  rw [← Scheme.Spec_stalkClosedPointTo_fromSpecStalk φ, Scheme.Hom.comp_appTop,
-    CommRingCat.comp_apply, Scheme.fromSpecStalk_appTop]
+  rw [← AlgebraicGeometry.Scheme.Spec_stalkClosedPointTo_fromSpecStalk φ, AlgebraicGeometry.Scheme.Hom.comp_appTop,
+    CommRingCat.comp_apply, AlgebraicGeometry.Scheme.fromSpecStalk_appTop]
   simp only [CommRingCat.comp_apply, map_pow]
   simp only [← map_pow, h', map_zero]
 
-private theorem comp_id_comp_comp_id {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) :
+private theorem comp_id_comp_comp_id {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) :
     f ≫ 𝟙 Y ≫ g ≫ 𝟙 Z = f ≫ g := by
   simp
 
-private theorem id_comp_comp_id {Y Z : Scheme.{u}} (g : Y ⟶ Z) : 𝟙 Y ≫ g ≫ 𝟙 Z = g := by
+private theorem id_comp_comp_id {Y Z : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ Z) : 𝟙 Y ≫ g ≫ 𝟙 Z = g := by
   simp
 
 /-! ### The test objects over the truncated polynomial rings -/
@@ -261,18 +263,18 @@ private theorem id_comp_comp_id {Y Z : Scheme.{u}} (g : Y ⟶ Z) : 𝟙 Y ≫ g 
 section Test
 
 variable {k : Type u} [Field k] {B : BigFppfSite.{u}}
-  {hS : B.Contains (Spec (.of (MvPolynomial (Fin 2) k)))}
+  {hS : B.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial (Fin 2) k)))}
   (x : TargetObj B hS)
 
 /-- The scheme over `Spec k[s,t]` underlying an object of `𝒴`. -/
-abbrev targetOver : Over (Spec (.of (MvPolynomial (Fin 2) k))) :=
+abbrev targetOver : Over (AlgebraicGeometry.Spec (.of (MvPolynomial (Fin 2) k))) :=
   ((targetBased B hS).p ⋙ Over.post B.inclusion).obj x
 
 variable (u₀ : (targetOver x).left)
 
 /-- The local ring of `Spec k[s,t]` at the image of `u₀`. -/
 abbrev testStalk : Type u :=
-  (Spec (.of (MvPolynomial (Fin 2) k))).presheaf.stalk (basePoint (targetOver x) u₀)
+  (AlgebraicGeometry.Spec (.of (MvPolynomial (Fin 2) k))).presheaf.stalk (basePoint (targetOver x) u₀)
 
 /-- The residue field `l = κ(u₀)`. -/
 abbrev testField : Type u := (targetOver x).left.residueField u₀
@@ -290,47 +292,47 @@ def testExtension (m : ℕ) : testObj x u₀ (m + 1) ⟶ testObj x u₀ m :=
 /-- The structure morphism of `Spec l[w]/(w^{m+1})` over `Spec k[s,t]`, through the local
 ring. -/
 abbrev testStruct (m : ℕ) :
-    Spec (.of (testObj x u₀ m)) ⟶ Spec (.of (MvPolynomial (Fin 2) k)) :=
+    AlgebraicGeometry.Spec (.of (testObj x u₀ m)) ⟶ AlgebraicGeometry.Spec (.of (MvPolynomial (Fin 2) k)) :=
   letI := residueFieldAlgebra (targetOver x) u₀
-  Spec.map (CommRingCat.ofHom (algebraMap (testStalk x u₀) (testObj x u₀ m))) ≫
-    (Spec (.of (MvPolynomial (Fin 2) k))).fromSpecStalk (basePoint (targetOver x) u₀)
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (testStalk x u₀) (testObj x u₀ m))) ≫
+    (AlgebraicGeometry.Spec (.of (MvPolynomial (Fin 2) k))).fromSpecStalk (basePoint (targetOver x) u₀)
 
 /-- The structure morphism of `Spec l` over `Spec k[s,t]`, through the local ring. -/
-abbrev fieldStruct : Spec (.of (testField x u₀)) ⟶ Spec (.of (MvPolynomial (Fin 2) k)) :=
+abbrev fieldStruct : AlgebraicGeometry.Spec (.of (testField x u₀)) ⟶ AlgebraicGeometry.Spec (.of (MvPolynomial (Fin 2) k)) :=
   letI := residueFieldAlgebra (targetOver x) u₀
-  Spec.map (CommRingCat.ofHom (algebraMap (testStalk x u₀) (testField x u₀))) ≫
-    (Spec (.of (MvPolynomial (Fin 2) k))).fromSpecStalk (basePoint (targetOver x) u₀)
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (testStalk x u₀) (testField x u₀))) ≫
+    (AlgebraicGeometry.Spec (.of (MvPolynomial (Fin 2) k))).fromSpecStalk (basePoint (targetOver x) u₀)
 
 /-- The site contains `Spec l`. -/
-theorem contains_spec_testField : B.Contains (Spec (.of (testField x u₀))) :=
+theorem contains_spec_testField : B.Contains (AlgebraicGeometry.Spec (.of (testField x u₀))) :=
   B.residueField_spec_contains x.base.left.property u₀
 
 /-- The site contains `Spec l[w]/(w^{m+1})`. -/
-theorem contains_spec_testObj (m : ℕ) : B.Contains (Spec (.of (testObj x u₀ m))) :=
+theorem contains_spec_testObj (m : ℕ) : B.Contains (AlgebraicGeometry.Spec (.of (testObj x u₀ m))) :=
   Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
     (testField x u₀) (truncatedRing (testField x u₀) m) (contains_spec_testField x u₀)
 
 /-- `Spec l[w]/(w^{m+1})` as an object of the site. -/
-abbrev testSite (m : ℕ) : BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS :=
+abbrev testSite (m : ℕ) : BigFppfOver B (AlgebraicGeometry.Spec (.of (MvPolynomial (Fin 2) k))) hS :=
   siteObject B _ hS (contains_spec_testObj x u₀ m) (testStruct x u₀ m)
 
 /-- `Spec l` as an object of the site. -/
-abbrev fieldSite : BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS :=
+abbrev fieldSite : BigFppfOver B (AlgebraicGeometry.Spec (.of (MvPolynomial (Fin 2) k))) hS :=
   siteObject B _ hS (contains_spec_testField x u₀) (fieldStruct x u₀)
 
 /-- `Spec l[w]/(w^{m+1}) ⟶ Spec l` over `Spec k[s,t]`: the algebra structure is through `l`. -/
 def toFieldSite (m : ℕ) : testSite x u₀ m ⟶ fieldSite x u₀ :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (algebraMap (testField x u₀) (truncatedRing (testField x u₀) m))))) (by
     apply ObjectProperty.hom_ext
-    change Spec.map _ ≫ Spec.map _ ≫ _ = Spec.map _ ≫ _
-    rw [← Category.assoc, ← Spec.map_comp]
+    change AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ ≫ _ = AlgebraicGeometry.Spec.map _ ≫ _
+    rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
     rfl)
 
 /-- `Spec l ⟶ U`, the residue field point, over `Spec k[s,t]`. -/
 def fieldSiteToBase : fieldSite x u₀ ⟶ x.base :=
   Over.homMk (ObjectProperty.homMk ((targetOver x).left.fromSpecResidueField u₀)) (by
-    exact ObjectProperty.hom_ext _ (Scheme.Spec_stalkClosedPointTo_fromSpecStalk
+    exact ObjectProperty.hom_ext _ (AlgebraicGeometry.Scheme.Spec_stalkClosedPointTo_fromSpecStalk
       ((targetOver x).left.fromSpecResidueField u₀ ≫ (targetOver x).hom)).symm)
 
 /-- The coordinate `w` of `l[w]/(w^{m+1})`, as a global function. -/
@@ -352,10 +354,10 @@ def testY (m : ℕ) : TargetObj B hS :=
 extension, over `Spec k[s,t]`. -/
 def testSiteTransition (m : ℕ) : testSite x u₀ m ⟶ testSite x u₀ (m + 1) :=
   Over.homMk (ObjectProperty.homMk
-    (Spec.map (CommRingCat.ofHom (truncatedTransition (K := testField x u₀) m).toRingHom))) (by
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (truncatedTransition (K := testField x u₀) m).toRingHom))) (by
     apply ObjectProperty.hom_ext
-    change Spec.map _ ≫ Spec.map _ ≫ _ = Spec.map _ ≫ _
-    rw [← Category.assoc, ← Spec.map_comp]
+    change AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ ≫ _ = AlgebraicGeometry.Spec.map _ ≫ _
+    rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
     congr 2
     exact CommRingCat.hom_ext (RingHom.ext fun r => (truncatedTransition m).commutes _))
 
@@ -365,7 +367,7 @@ theorem pullbackFunction_testSiteTransition (m : ℕ) :
       pullbackFunction B hS (testSiteTransition x u₀ m) (testElem x u₀ (m + 1)) := by
   have h := congrArg
     (fun φ => φ.hom (AdjoinRoot.root (X ^ (m + 1 + 1) : (testField x u₀)[X])))
-    (Scheme.ΓSpecIso_inv_naturality
+    (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality
       (CommRingCat.ofHom (truncatedTransition (K := testField x u₀) m).toRingHom))
   simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom,
     AlgHom.toRingHom_eq_coe, RingHom.coe_coe, truncatedTransition_root] at h
@@ -380,7 +382,7 @@ def testTransition (m : ℕ) : testY x u₀ m ⟶ testY x u₀ (m + 1) :=
 /-- The residue-field condition on an arrow `(Spec l[w]/(w^{m+1}), w) ⟶ x` in the definition of
 versality: it restricts to the residue field point `Spec l ⟶ U` of `u₀`. -/
 def ResidueCond (m : ℕ) (a : testY x u₀ m ⟶ x) : Prop :=
-  Spec.map (CommRingCat.ofHom (truncatedAug (K := testField x u₀) m).toRingHom) ≫
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (truncatedAug (K := testField x u₀) m).toRingHom) ≫
     B.inclusion.map a.base.left = (targetOver x).left.fromSpecResidueField u₀
 
 /-- The residue map of `testObj x u₀ m` is the augmentation. -/
@@ -394,8 +396,8 @@ theorem residueMap_testObj (m : ℕ) :
 theorem pullbackFunction_fieldSiteToBase :
     pullbackFunction B hS (fieldSiteToBase x u₀) (objFn x) = 0 := by
   change ((targetOver x).left.fromSpecResidueField u₀).appTop (objFn x) = 0
-  apply eq_zero_of_basicOpen_eq_bot
-  refine (Scheme.preimage_basicOpen_top _ _).symm.trans ?_
+  apply AlgebraicGeometry.eq_zero_of_basicOpen_eq_bot
+  refine (AlgebraicGeometry.Scheme.preimage_basicOpen_top _ _).symm.trans ?_
   have hg : (targetOver x).left.basicOpen (objFn x) = ⊥ := basicOpen_objFn x
   refine (congrArg (fun V => (targetOver x).left.fromSpecResidueField u₀ ⁻¹ᵁ V) hg).trans ?_
   simp
@@ -414,14 +416,14 @@ def testBaseHom : testY x u₀ 0 ⟶ x :=
 
 /-- The arrow `testBaseHom x u₀` satisfies the residue-field condition. -/
 theorem residueCond_testBaseHom : ResidueCond x u₀ 0 (testBaseHom x u₀) := by
-  change Spec.map (CommRingCat.ofHom (truncatedAug (K := testField x u₀) 0).toRingHom) ≫
-    (Spec.map (CommRingCat.ofHom (algebraMap (testField x u₀) (truncatedRing (testField x u₀) 0))) ≫
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (truncatedAug (K := testField x u₀) 0).toRingHom) ≫
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (testField x u₀) (truncatedRing (testField x u₀) 0))) ≫
       (targetOver x).left.fromSpecResidueField u₀) = _
-  rw [← Category.assoc, ← Spec.map_comp]
+  rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
   have h : CommRingCat.ofHom (algebraMap (testField x u₀) (truncatedRing (testField x u₀) 0)) ≫
       CommRingCat.ofHom (truncatedAug (K := testField x u₀) 0).toRingHom = 𝟙 _ :=
     CommRingCat.hom_ext (RingHom.ext fun c => truncatedAug_algebraMap 0 c)
-  rw [h, Spec.map_id, Category.id_comp]
+  rw [h, AlgebraicGeometry.Spec.map_id, Category.id_comp]
 
 /-- If `x` is versal at `u₀`, versality along `l[w]/(w^{m+2}) ⟶ l[w]/(w^{m+1})` extends an arrow
 `(Spec l[w]/(w^{m+1}), w) ⟶ x` at `u₀` to an arrow `(Spec l[w]/(w^{m+2}), w) ⟶ x` at `u₀`. -/
@@ -435,7 +437,7 @@ theorem exists_testHom_succ
     (testY x u₀ m) (testY x u₀ (m + 1)) rfl rfl (testTransition x u₀ m)
     (id_comp_comp_id _)
     a (by
-      refine (congrArg (· ≫ _) (congrArg Spec.map
+      refine (congrArg (· ≫ _) (congrArg AlgebraicGeometry.Spec.map
         (congrArg CommRingCat.ofHom (residueMap_testObj x u₀ m)))).trans ?_
       exact (comp_id_comp_comp_id _ _).trans ha)
   refine ⟨b, ?_⟩
@@ -444,12 +446,12 @@ theorem exists_testHom_succ
         CommRingCat.ofHom (truncatedAug (K := testField x u₀) m).toRingHom :=
     CommRingCat.hom_ext (RingHom.ext fun c => (truncatedAug_transition_apply m c).symm)
   have hcomp :
-      Spec.map (CommRingCat.ofHom (truncatedTransition (K := testField x u₀) m).toRingHom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (truncatedTransition (K := testField x u₀) m).toRingHom) ≫
         B.inclusion.map b.base.left = B.inclusion.map a.base.left := by
     rw [← hb]
     rfl
   unfold ResidueCond at ha ⊢
-  rw [haug, Spec.map_comp]
+  rw [haug, AlgebraicGeometry.Spec.map_comp]
   exact (Category.assoc _ _ _).trans ((congrArg _ hcomp).trans ha)
 
 /-- Versality at `u₀` gives arrows `(Spec l[w]/(w^{m+1}), w) ⟶ x` at `u₀` for every `m`. -/
@@ -467,20 +469,20 @@ theorem not_isVersalAt_targetOver :
   intro hv
   obtain ⟨n, hn⟩ := isNilpotent_germ_of_basicOpen_eq_bot (basicOpen_objFn x) u₀
   obtain ⟨a, ha⟩ := exists_testHom x u₀ hv n
-  obtain ⟨φ, hφ⟩ : ∃ φ : Spec (.of (truncatedRing (testField x u₀) n)) ⟶ (targetOver x).left,
+  obtain ⟨φ, hφ⟩ : ∃ φ : AlgebraicGeometry.Spec (.of (truncatedRing (testField x u₀) n)) ⟶ (targetOver x).left,
       φ = B.inclusion.map a.base.left := ⟨_, rfl⟩
-  have ha' : Spec.map (CommRingCat.ofHom (truncatedAug (K := testField x u₀) n).toRingHom) ≫ φ =
+  have ha' : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (truncatedAug (K := testField x u₀) n).toRingHom) ≫ φ =
       (targetOver x).left.fromSpecResidueField u₀ := hφ ▸ ha
   have hfib : testElem x u₀ n = φ.appTop (objFn x) := hφ ▸ objFn_eq_of_hom B hS a
-  have : Subsingleton (Spec (.of (truncatedRing (testField x u₀) n))) :=
+  have : Subsingleton (AlgebraicGeometry.Spec (.of (truncatedRing (testField x u₀) n))) :=
     inferInstanceAs (Subsingleton (PrimeSpectrum (truncatedRing (testField x u₀) n)))
-  have h2 : φ (Spec.map (CommRingCat.ofHom (truncatedAug (K := testField x u₀) n).toRingHom)
+  have h2 : φ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (truncatedAug (K := testField x u₀) n).toRingHom)
       (IsLocalRing.closedPoint (testField x u₀))) = u₀ :=
-    (congrArg (fun ψ : Spec (.of (testField x u₀)) ⟶ (targetOver x).left =>
+    (congrArg (fun ψ : AlgebraicGeometry.Spec (.of (testField x u₀)) ⟶ (targetOver x).left =>
       ψ (IsLocalRing.closedPoint (testField x u₀))) ha').trans
-      (Scheme.fromSpecResidueField_apply _ _)
-  have hpt : ∀ c : Spec (.of (truncatedRing (testField x u₀) n)), φ c = u₀ := fun c => by
-    rwa [Subsingleton.elim c (Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _)
+  have hpt : ∀ c : AlgebraicGeometry.Spec (.of (truncatedRing (testField x u₀) n)), φ c = u₀ := fun c => by
+    rwa [Subsingleton.elim c (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (truncatedAug (K := testField x u₀) n).toRingHom) (IsLocalRing.closedPoint _))]
   exact truncatedCoord_pow_ne_zero (K := testField x u₀) n ((congrArg (· ^ n) hfib).trans
     ((map_pow _ _ _).symm.trans (appTop_pow_eq_zero_of_germ φ (objFn x) n u₀ hpt hn)))
@@ -490,8 +492,8 @@ end Test
 /-- **`𝒴 = 𝒳′ × 𝒲` has no versal object**: no object over any scheme `U` over `Spec k[s,t]` is
 versal at any point of `U`. -/
 theorem not_isVersalAt_targetBased {k : Type u} [Field k] {B : BigFppfSite.{u}}
-    {hS : B.Contains (Spec (.of (MvPolynomial (Fin 2) k)))}
-    (U : Over (Spec (.of (MvPolynomial (Fin 2) k)))) (x : (targetBased B hS).obj)
+    {hS : B.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial (Fin 2) k)))}
+    (U : Over (AlgebraicGeometry.Spec (.of (MvPolynomial (Fin 2) k)))) (x : (targetBased B hS).obj)
     (hx : ((targetBased B hS).p ⋙ Over.post B.inclusion).obj x = U) (u₀ : U.left) :
     ¬ IsVersalAt U ((targetBased B hS).p ⋙ Over.post B.inclusion) u₀ x hx := by
   subst hx
@@ -499,8 +501,9 @@ theorem not_isVersalAt_targetBased {k : Type u} [Field k] {B : BigFppfSite.{u}}
 
 /-- **`𝒴 = 𝒳′ × 𝒲` satisfies openness of versality**, vacuously: it has no versal object. -/
 theorem hasOpenVersality_targetBased {k : Type u} [Field k] (B : BigFppfSite.{u})
-    (hS : B.Contains (Spec (.of (MvPolynomial (Fin 2) k)))) :
+    (hS : B.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial (Fin 2) k)))) :
     HasOpenVersality ((targetBased B hS).p ⋙ Over.post B.inclusion) :=
   fun U _ x hx u₀ _ hv => (not_isVersalAt_targetBased U x hx u₀ hv).elim
 
 end AlgebraicGeometry.PolarizedVersality.OpennessTransfer
+end Stacks

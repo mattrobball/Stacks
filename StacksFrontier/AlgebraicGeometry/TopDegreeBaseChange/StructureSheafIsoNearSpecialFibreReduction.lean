@@ -131,12 +131,12 @@ private theorem exists_isOpen_bijective_stalk_of_fibreDimension_le_one (f : X �
     exact IsIso.of_isIso_comp_right _ (directImageStructureSheafBaseChangeMap f (q.fiberι s))
   -- the cokernel of `𝒪 ⟶ f_* 𝒪` is coherent ([Stacks, Tag 02O5]) and dies on `Y_s`
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : (Scheme.unitModule X).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (Scheme.unitModule X)) :=
     Stacks.AlgebraicGeometry.CoherentKernel.structureSheaf_isCoherent X
-  have : (directImageStructureSheaf f).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (directImageStructureSheaf f)) :=
     AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f (Scheme.unitModule _)
   have : (directImageStructureSheaf f).IsFiniteType :=
-    _root_.SheafOfModules.IsCoherent.isFiniteType (M := directImageStructureSheaf f)
+    Root.SheafOfModules.IsCoherent.isFiniteType (M := directImageStructureSheaf f)
   let C : Y.Modules := cokernel φ
   have hC : C.IsFiniteType := Scheme.Modules.isFiniteType_of_epi (cokernel.π φ)
   have hCz : IsZero ((Scheme.Modules.pullback (q.fiberι s)).obj C) :=
@@ -258,7 +258,7 @@ theorem exists_isOpen_bijective_stalk_of_isAffine (f : X ⟶ Y) (q : Y ⟶ S)
       ((1 : ℕ) : WithBot ℕ∞))
     (hRt : IsZero (firstDirectImageStructureSheaf (pullback.snd f (pullback.fst q t))))
     (hisot : IsIso (Scheme.Modules.unitToPushforwardUnit (pullback.snd f (pullback.fst q t))))
-    (z : (pullback q t : Scheme.{u})) :
+    (z : (Limits.pullback q t : Scheme.{u})) :
     ∃ W : Y.Opens, pullback.fst q t z ∈ W ∧ ∀ w : Y, w ∈ W → Function.Bijective
       ((Stacks.ModuleSkyscraper.modulesStalkFunctor Y w).map
         (Scheme.Modules.unitToPushforwardUnit f)) := by
@@ -456,7 +456,7 @@ theorem exists_isOpen_isIso_unitToPushforwardUnit_of_specialFibre (f : X ⟶ Y) 
       ∀ ⦃S' : Scheme.{u}⦄ (h : S' ⟶ S),
         Flat (pullback.snd (V.ι ≫ q) h) ∧
         Flat (pullback.snd (f ∣_ V) (pullback.fst (V.ι ≫ q) h) ≫ pullback.snd (V.ι ≫ q) h) ∧
-        (∀ y' : (pullback (V.ι ≫ q) h : Scheme.{u}), topologicalKrullDim
+        (∀ y' : (Limits.pullback (V.ι ≫ q) h : Scheme.{u}), topologicalKrullDim
           ((pullback.snd (f ∣_ V) (pullback.fst (V.ι ≫ q) h)).fiber y') ≤
             ((1 : ℕ) : WithBot ℕ∞)) ∧
         IsZero (firstDirectImageStructureSheaf

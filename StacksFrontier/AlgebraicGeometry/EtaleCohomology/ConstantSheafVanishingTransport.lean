@@ -217,12 +217,12 @@ public instance hasExt_sheaf_smallEtaleTopology (Y : Scheme.{u}) :
 
 section Bounded
 
-variable (B : BigEtaleSite.{u}) (Y : Scheme.{u}) (hY : B.Contains Y)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Y : Scheme.{u}) (hY : B.Contains Y)
 
 /-- The image of the final object `Y / Y` of the size-bounded small étale site under the
 embedding in Mathlib's small étale site is terminal there: both are the identity of `Y`. -/
 public def isTerminal_toEtaleSite_obj_final :
-    IsTerminal ((SmallEtale.toEtaleSite B Y hY).obj (SmallEtale.final B Y hY)) :=
+    IsTerminal ((AlgebraicGeometry.SmallEtale.toEtaleSite B Y hY).obj (AlgebraicGeometry.SmallEtale.final B Y hY)) :=
   have : MorphismProperty.ContainsIdentities (@Etale : MorphismProperty Scheme.{u}) :=
     ⟨fun _ => inferInstance⟩
   MorphismProperty.Over.mkIdTerminal _ _
@@ -232,7 +232,7 @@ Mathlib's have limits of their own size, the embedding being a functor between e
 categories. -/
 private theorem hasLimitsOfShape_structuredArrow_toEtaleSite :
     ∀ T : (Y.Etale)ᵒᵖ, HasLimitsOfShape
-      (StructuredArrow T (SmallEtale.toEtaleSite B Y hY).op) AddCommGrpCat.{u + 1} :=
+      (StructuredArrow T (AlgebraicGeometry.SmallEtale.toEtaleSite B Y hY).op) AddCommGrpCat.{u + 1} :=
   fun _ => hasLimitsOfShape_of_essentiallySmall.{u} _ _
 
 /-- The structured-arrow categories over the opposite of the embedding of the size-bounded small
@@ -245,28 +245,28 @@ public alias hasLimitsOfShape_structuredArrow_toEtaleSite_op :=
 étale site to the size-bounded one.** The site of Stacks 021B cut out of a big étale site `B` is
 a dense subsite of Mathlib's, and its final object is carried to the final object. -/
 public theorem subsingleton_H_boundedSmallEtale_of_smallEtale
-    [HasExt.{w} (Sheaf (SmallEtale.topology B Y hY) AddCommGrpCat.{u + 1})]
+    [HasExt.{w} (Sheaf (AlgebraicGeometry.SmallEtale.topology B Y hY) AddCommGrpCat.{u + 1})]
     (M : AddCommGrpCat.{u + 1}) (q : ℕ)
     (h : Subsingleton (Sheaf.H.{u + 1}
       ((constantSheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1}).obj M) q)) :
     Subsingleton (Sheaf.H.{w}
-      ((constantSheaf (SmallEtale.topology B Y hY) AddCommGrpCat.{u + 1}).obj M) q) :=
+      ((constantSheaf (AlgebraicGeometry.SmallEtale.topology B Y hY) AddCommGrpCat.{u + 1}).obj M) q) :=
   have := hasLimitsOfShape_structuredArrow_toEtaleSite B Y hY
-  subsingleton_H_constantSheaf_of_isDenseSubsite _ _ (SmallEtale.toEtaleSite B Y hY)
-    (SmallEtale.finalIsTerminal B Y hY) (isTerminal_toEtaleSite_obj_final B Y hY) M q h
+  subsingleton_H_constantSheaf_of_isDenseSubsite _ _ (AlgebraicGeometry.SmallEtale.toEtaleSite B Y hY)
+    (AlgebraicGeometry.SmallEtale.finalIsTerminal B Y hY) (isTerminal_toEtaleSite_obj_final B Y hY) M q h
 
 /-- **The vanishing of the cohomology of a constant sheaf passes from the size-bounded small
 étale site to Mathlib's**, the two sites having the same abelian sheaves. -/
 public theorem subsingleton_H_smallEtale_of_boundedSmallEtale
-    [HasExt.{w} (Sheaf (SmallEtale.topology B Y hY) AddCommGrpCat.{u + 1})]
+    [HasExt.{w} (Sheaf (AlgebraicGeometry.SmallEtale.topology B Y hY) AddCommGrpCat.{u + 1})]
     (M : AddCommGrpCat.{u + 1}) (q : ℕ)
     (h : Subsingleton (Sheaf.H.{w}
-      ((constantSheaf (SmallEtale.topology B Y hY) AddCommGrpCat.{u + 1}).obj M) q)) :
+      ((constantSheaf (AlgebraicGeometry.SmallEtale.topology B Y hY) AddCommGrpCat.{u + 1}).obj M) q)) :
     Subsingleton (Sheaf.H.{u + 1}
       ((constantSheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1}).obj M) q) :=
   have := hasLimitsOfShape_structuredArrow_toEtaleSite B Y hY
-  subsingleton_H_constantSheaf_of_isDenseSubsite' _ _ (SmallEtale.toEtaleSite B Y hY)
-    (SmallEtale.finalIsTerminal B Y hY) (isTerminal_toEtaleSite_obj_final B Y hY) M q h
+  subsingleton_H_constantSheaf_of_isDenseSubsite' _ _ (AlgebraicGeometry.SmallEtale.toEtaleSite B Y hY)
+    (AlgebraicGeometry.SmallEtale.finalIsTerminal B Y hY) (isTerminal_toEtaleSite_obj_final B Y hY) M q h
 
 end Bounded
 
@@ -351,7 +351,7 @@ public def preimageOpensIsoOfIsIso {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f] (V
 
 section Opens
 
-open AlgebraicGeometry.Scheme.Etale
+open _root_.AlgebraicGeometry.Scheme.Etale
 
 /-- The functor `AsSmall.up` into the one-universe model of the small étale site of a scheme is
 a dense subsite inclusion: the model carries the topology induced along `AsSmall.down`, and
@@ -367,9 +367,9 @@ the underlying scheme of an object and the underlying morphism of a morphism unt
 forgetful functor to schemes both reflects and preserves the fibre products in question. -/
 public instance smallEtaleCompose_preservesLimitsOfShape_walkingCospan {U X : Scheme.{u}}
     (j : U ⟶ X) [Etale j] :
-    PreservesLimitsOfShape WalkingCospan (smallEtaleCompose j) :=
+    PreservesLimitsOfShape WalkingCospan (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j) :=
   have : PreservesLimitsOfShape WalkingCospan
-      (smallEtaleCompose j ⋙ (Scheme.Etale.forget X ⋙ Over.forget X)) :=
+      (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j ⋙ (Scheme.Etale.forget X ⋙ Over.forget X)) :=
     inferInstanceAs (PreservesLimitsOfShape WalkingCospan
       (Scheme.Etale.forget U ⋙ Over.forget U))
   preservesLimitsOfShape_of_reflects_of_preserves _ (Scheme.Etale.forget X ⋙ Over.forget X)
@@ -378,9 +378,9 @@ public instance smallEtaleCompose_preservesLimitsOfShape_walkingCospan {U X : Sc
 reason as fibre products. -/
 public instance smallEtaleCompose_preservesLimitsOfShape_walkingParallelPair {U X : Scheme.{u}}
     (j : U ⟶ X) [Etale j] :
-    PreservesLimitsOfShape WalkingParallelPair (smallEtaleCompose j) :=
+    PreservesLimitsOfShape WalkingParallelPair (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j) :=
   have : PreservesLimitsOfShape WalkingParallelPair
-      (smallEtaleCompose j ⋙ (Scheme.Etale.forget X ⋙ Over.forget X)) :=
+      (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j ⋙ (Scheme.Etale.forget X ⋙ Over.forget X)) :=
     inferInstanceAs (PreservesLimitsOfShape WalkingParallelPair
       (Scheme.Etale.forget U ⋙ Over.forget U))
   preservesLimitsOfShape_of_reflects_of_preserves _ (Scheme.Etale.forget X ⋙ Over.forget X)
@@ -390,14 +390,14 @@ variable (S : Scheme.{u}) (U : S.Opens)
 /-- Composition with the inclusion of an open subscheme, read on the one-universe models of the
 two small étale sites. -/
 public abbrev opensInclusion : MayerVietoris.Site U.toScheme ⥤ MayerVietoris.Site S :=
-  AsSmall.down ⋙ smallEtaleCompose U.ι ⋙ AsSmall.up
+  AsSmall.down ⋙ AlgebraicGeometry.Scheme.Etale.smallEtaleCompose U.ι ⋙ AsSmall.up
 
 /-- Composition with the inclusion of an open subscheme is continuous for the étale topologies
 of the one-universe models of the two small étale sites. -/
 public instance opensInclusion_isContinuous :
     (opensInclusion S U).IsContinuous (MayerVietoris.topology U.toScheme)
       (MayerVietoris.topology S) :=
-  have : (smallEtaleCompose U.ι ⋙ (AsSmall.up : S.Etale ⥤ MayerVietoris.Site S)).IsContinuous
+  have : (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose U.ι ⋙ (AsSmall.up : S.Etale ⥤ MayerVietoris.Site S)).IsContinuous
       U.toScheme.smallEtaleTopology (MayerVietoris.topology S) :=
     Functor.isContinuous_comp _ _ _ S.smallEtaleTopology _
   Functor.isContinuous_comp _ _ _ U.toScheme.smallEtaleTopology _
@@ -407,7 +407,7 @@ of the one-universe models of the two small étale sites. -/
 public instance opensInclusion_isCocontinuous :
     (opensInclusion S U).IsCocontinuous (MayerVietoris.topology U.toScheme)
       (MayerVietoris.topology S) :=
-  have : (smallEtaleCompose U.ι ⋙ (AsSmall.up : S.Etale ⥤ MayerVietoris.Site S)).IsCocontinuous
+  have : (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose U.ι ⋙ (AsSmall.up : S.Etale ⥤ MayerVietoris.Site S)).IsCocontinuous
       U.toScheme.smallEtaleTopology (MayerVietoris.topology S) :=
     isCocontinuous_comp _ _ _ S.smallEtaleTopology
   isCocontinuous_comp _ _ _ U.toScheme.smallEtaleTopology

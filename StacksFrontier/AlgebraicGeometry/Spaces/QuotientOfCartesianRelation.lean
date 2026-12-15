@@ -44,13 +44,15 @@ spaces étale over `U`, in the form in which a descent datum arises from an éta
 * [Stacks Project, Tag 07VZ](https://stacks.math.columbia.edu/tag/07VZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **A kernel pair is an internal equivalence relation.** -/
 noncomputable def equivalenceRelationOfIsPullback {C : Type v} [Category.{w} C] [HasPullbacks C]
@@ -73,7 +75,7 @@ noncomputable def equivalenceRelationOfIsPullback {C : Type v} [Category.{w} C] 
 
 attribute [local instance] AlgebraicGeometry.hasPullbacks_bigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The quotient of a relation cartesian over a presentation.** Let `a : V ⟶ U` be a surjective
 étale atlas of an algebraic space with kernel pair `s, t : R ⇉ V`, let `p : M ⟶ V` be étale, and
@@ -84,10 +86,10 @@ surjective étale atlas `q : M ⟶ W` whose kernel pair is `f₁, f₂`, and an 
 theorem exists_quotient_of_isPullback_relation
     {U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hU : IsAlgebraicSpace B S hS U)
     {V R M Q : BigFppfOver B S hS} {a : yoneda.obj V ⟶ U}
-    (ha_et : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha_et : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     {s t : R ⟶ V} (hR : IsPullback (yoneda.map s) (yoneda.map t) a a)
-    {p : M ⟶ V} (hp : Etale ((BigFppfOver.toScheme B S hS).map p))
+    {p : M ⟶ V} (hp : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p))
     {k : Q ⟶ R} {f₁ f₂ : Q ⟶ M}
     (h₁ : IsPullback (yoneda.map f₁) (yoneda.map k) (yoneda.map p) (yoneda.map s))
     (h₂ : IsPullback (yoneda.map f₂) (yoneda.map k) (yoneda.map p) (yoneda.map t))
@@ -97,16 +99,16 @@ theorem exists_quotient_of_isPullback_relation
       τ ≫ f₁ = pullback.fst f₂ f₁ ≫ f₁ ∧ τ ≫ f₂ = pullback.snd f₂ f₁ ≫ f₂) :
     ∃ (W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (q : yoneda.obj M ⟶ W) (w : W ⟶ U),
       IsAlgebraicSpace B S hS W ∧
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf q ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf q ∧
       IsPullback (yoneda.map f₁) (yoneda.map f₂) q q ∧
       IsPullback q (yoneda.map p) w a ∧ IsEtale B S hS w := by
   classical
-  have hf₁_et := (presheaf_yoneda_map_iff B S hS (P := @Etale.{u}) inferInstance f₁).mp
+  have hf₁_et := (presheaf_yoneda_map_iff B S hS (P := @AlgebraicGeometry.Etale.{u}) inferInstance f₁).mp
     (presheaf_of_isPullback B S hS h₁.flip (presheaf_of_isPullback B S hS hR.flip ha_et))
-  have hf₂_et := (presheaf_yoneda_map_iff B S hS (P := @Etale.{u}) inferInstance f₂).mp
+  have hf₂_et := (presheaf_yoneda_map_iff B S hS (P := @AlgebraicGeometry.Etale.{u}) inferInstance f₂).mp
     (presheaf_of_isPullback B S hS h₂.flip (presheaf_of_isPullback B S hS hR ha_et))
   have hP := (IsPullback.of_hasPullback f₂ f₁).map yoneda
   have hrel : IsEquivalenceRelation (yoneda.map f₁) (yoneda.map f₂) := by
@@ -155,3 +157,4 @@ theorem exists_quotient_of_isPullback_relation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

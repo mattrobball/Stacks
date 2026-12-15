@@ -58,6 +58,7 @@ algebra maps and is all the proof consumes.
 * [Stacks Project, Tag 06V5](https://stacks.math.columbia.edu/tag/06V5)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AdequateFunctor.LaurentDomain
@@ -217,3 +218,4 @@ end
 end AdequateFunctor.LaurentDomain
 
 end
+end Stacks

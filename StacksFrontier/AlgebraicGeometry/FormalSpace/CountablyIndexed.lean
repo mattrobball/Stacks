@@ -30,15 +30,17 @@ arbitrary directed preorder to `ℕ`, so the two should stay spelled alike.
 * [Stacks Project, Tag 0AIJ](https://stacks.math.columbia.edu/tag/0AIJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0AIJ.** An fppf sheaf is *countably indexed* when it admits a presentation indexed
 by `ℕ` by affine schemes whose transition maps are thickenings. For an affine formal algebraic
@@ -51,8 +53,9 @@ abbrev IsCountablyIndexed (X : FppfSheaf B S hS) : Prop :=
         ((BigAffineFppf.toScheme B S hS).map (D.map f))) ∧
       Nonempty (X ≅ colimit
         (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

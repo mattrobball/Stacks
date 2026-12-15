@@ -192,12 +192,12 @@ particular, for `n : ℕ`, the inverse image `f⁻¹({𝔮 | dim_𝔮(S/R) ≤ n
 pointwise equality `dim_{𝔮'}(S'/R') = dim_{f(𝔮')}(S/R)` of relative dimensions, to which it is
 equivalent for all `n` at once; `S' = R' ⊗_R S` is the abstract `Algebra.IsPushout R S R' S'`
 and `f` is `PrimeSpectrum.comap (algebraMap S S')`. See the module docstring."]
-public theorem relativeDimensionAt_comap_eq (R S R' S' : Type*) [CommRing R]
+public theorem _root_.Stacks.Algebra.IsPushout.relativeDimensionAt_comap_eq (R S R' S' : Type*) [CommRing R]
     [CommRing S] [CommRing R'] [CommRing S'] [Algebra R S] [Algebra R R'] [Algebra R' S']
     [Algebra S S'] [Algebra R S'] [IsScalarTower R R' S'] [IsScalarTower R S S']
     [Algebra.IsPushout R S R' S'] [Algebra.FiniteType R S] (𝔮' : PrimeSpectrum S') :
-    Algebra.relativeDimensionAt R (PrimeSpectrum.comap (algebraMap S S') 𝔮').asIdeal =
-      Algebra.relativeDimensionAt R' 𝔮'.asIdeal :=
+    Stacks.Algebra.relativeDimensionAt R (PrimeSpectrum.comap (algebraMap S S') 𝔮').asIdeal =
+      Stacks.Algebra.relativeDimensionAt R' 𝔮'.asIdeal :=
   Stacks.RelativeDimension.BaseChange.solution R S R' S' 𝔮'
 
 end Algebra.IsPushout

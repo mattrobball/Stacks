@@ -60,13 +60,15 @@ between our specific cycles ... on `D`" is exactly the descent proved here.
 * [Stacks Project, Tag 0ER9](https://stacks.math.columbia.edu/tag/0ER9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -74,7 +76,7 @@ attribute [local instance] pointTopology
 
 section Identity
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **The image of an integral closed subspace along the identity is itself.**  An integral
@@ -306,3 +308,4 @@ end Descent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

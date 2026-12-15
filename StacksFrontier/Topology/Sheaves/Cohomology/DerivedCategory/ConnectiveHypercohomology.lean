@@ -34,7 +34,7 @@ sections there of its degree-zero cohomology sheaf.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.Cohomology.Connective
 
@@ -77,7 +77,7 @@ theorem isZero_homology_rightDerived_and_nonempty_zerothIso (F : C ⥤ D) [F.Add
     let : ∀ n : ℤ, Injective (I.X n) := hIinj
     CochainComplex.isKInjective_of_injective I 0
   have hα : IsIso (α.app ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj I)) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
       (fun K => ⟨(Stacks.Injectives.kInjectiveResolutionFunctor C).obj K,
         (Stacks.Injectives.kInjectiveResolutionInclusion C).app K, inferInstance,

@@ -22,7 +22,8 @@ continuous function `h` is the value at `1` of the section `φ ↦ (x ↦ x • 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite Topology ContinuousMap
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.Topology ContinuousMap
 
 universe u r w
 
@@ -90,3 +91,4 @@ def coindSectionsEquiv (V : (base K).ProEt) [IsAffine V.left] :
   map_add' _ _ := rfl
 
 end AlgebraicGeometry.GaloisSheaf
+end Stacks

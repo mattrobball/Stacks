@@ -33,24 +33,26 @@ by instantiation.
 * `AlgebraicGeometry.Space.tensorSingleSectionsNatTrans_comp`.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {U U₁ U₀ : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U₁)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U₀)]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {U U₁ U₀ : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₁)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀)]
   {X X₁ X₀ : AlgebraicSpaces B S hS}
   (h : X ⟶ ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
   (h₁ : X₁ ⟶ ⟨yoneda.obj U₁, isAlgebraicSpace_yoneda B S hS U₁⟩)
@@ -64,8 +66,8 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (representedAffineCommRingCatHom B S hS gt).hom.comp
       (representedAffineCommRingCatHom B S hS g₁).hom)
   (hi₁ : IsAffineHom B S hS i₁.hom) (hi₀ : IsAffineHom B S hS i₀.hom)
-  (F : Modules.{u, u} B S hS X₀.obj X₀.property) (hF : F.IsQuasicoherentOnSite)
-  (F₁ : Modules.{u, u} B S hS X₁.obj X₁.property) (hF₁ : F₁.IsQuasicoherentOnSite)
+  (F : Modules.{u, u} B S hS X₀.obj X₀.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
+  (F₁ : Modules.{u, u} B S hS X₁.obj X₁.property) (hF₁ : (SheafOfModules.IsQuasicoherentOnSite F₁))
   (a : F₁ ⟶ (modulePushforward B S hS t).obj F)
 
 /-- **`ψ_i : RΓ_R(X, E ⊗^𝐋 (i_*F)[0]) ⟶ RΓ_{R₀}(X₀, Li^*E ⊗^𝐋 F[0])`**, natural in `E`, for an
@@ -164,7 +166,7 @@ theorem tensorSingleSectionsNatTrans_comp
       tensorSingleSectionsTransitionNatTrans B S hS h₁ h₀ g₁ gt g₀ i₁ t i₀ hi wt hc F F₁ a := by
   subst hcI hm
   exact
-    tensorSectionsPasting (W := (DerivedCategory.singleFunctor _ 0).obj F)
+    CategoryTheory.tensorSectionsPasting (W := (DerivedCategory.singleFunctor _ 0).obj F)
       (S0 := (DerivedCategory.singleFunctor _ 0).obj ((modulePushforward B S hS i₀).obj F))
       (S1 := (DerivedCategory.singleFunctor _ 0).obj
         ((modulePushforward B S hS i₁).obj ((modulePushforward B S hS t).obj F)))
@@ -207,3 +209,4 @@ theorem tensorSingleSectionsNatTrans_comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

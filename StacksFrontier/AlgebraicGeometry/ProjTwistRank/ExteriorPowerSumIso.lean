@@ -132,7 +132,7 @@ namespace Stacks.AlgebraicGeometry.ProjTwistRank
 open Stacks.AlgebraicGeometry.ProjEulerSequence
 open Stacks.AlgebraicGeometry.ProjPolyChart
 open Stacks.AlgebraicGeometry.ProjTrivialization
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 /-! ### The spelling of the ambient category -/
 
@@ -141,7 +141,7 @@ open AlgebraicGeometry.ProjectiveSpectrum.Proj
 `Stacks.AlgebraicGeometry.ProjTwistRank.biprodFinIso` consumes. -/
 theorem hasFiniteBiproducts_toRingCat (Y : Scheme.{u}) :
     HasFiniteBiproducts (SheafOfModules.{u}
-      (Sheaf.toRingCat (Opens.grothendieckTopology ↥Y) Y.sheaf)) :=
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥Y) Y.sheaf)) :=
   inferInstanceAs (HasFiniteBiproducts Y.Modules)
 
 attribute [local instance] hasFiniteBiproducts_toRingCat
@@ -185,12 +185,12 @@ variable (R : Type u) [CommRing R] (n : ℕ)
 /-- The category of sheaves of modules on `ℙⁿ_R`, at the `CategoryTheory.Sheaf.toRingCat`
 spelling of its structure sheaf. -/
 abbrev ProjModules :=
-  SheafOfModules.{u} (Sheaf.toRingCat
+  SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat
     (Opens.grothendieckTopology ↥(_root_.AlgebraicGeometry.Proj (polyGrading R n)))
     (_root_.AlgebraicGeometry.Proj (polyGrading R n)).sheaf)
 
 /-- The Serre twist `𝒪(d)` on `ℙⁿ_R`, read in `ProjModules`. -/
-abbrev twistObj (d : ℤ) : ProjModules R n := twistingSheaf (polyGrading R n) d
+abbrev twistObj (d : ℤ) : ProjModules R n := ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d
 
 /-- The constant family of `k` copies of the Serre twist `𝒪(d)` on `ℙⁿ_R`. -/
 abbrev twistFamily (d : ℤ) (k : ℕ) : Fin k → ProjModules R n := fun _ => twistObj R n d
@@ -207,17 +207,17 @@ abbrev tensorObj (A B : ProjModules R n) : ProjModules R n :=
 /-- The degree-`q` exterior power `⋀^q F` of a sheaf of modules on `ℙⁿ_R`, taken in the chosen
 exterior algebra of `F`. -/
 abbrev wedge (F : ProjModules R n) (q : ℕ) : ProjModules R n :=
-  (_root_.SheafOfModules.algebras _ F).exteriorPower q
+  (SheafOfModules.algebras _ F).exteriorPower q
 
 /-- **The exterior power of an isomorphism is an isomorphism.** The induced map on exterior
 powers is produced by the universal property of the exterior algebra, and the map induced by an
 isomorphism is invertible in every degree. -/
 def wedgeMapIso {F G : ProjModules R n} (e : F ≅ G) (q : ℕ) : wedge R n F q ≅ wedge R n G q :=
   @asIso _ _ _ _
-    ((_root_.SheafOfModules.algebras _ F).exteriorPowerMap
-      (_root_.SheafOfModules.algebras _ G) e.hom (q : ℤ))
-    ((_root_.SheafOfModules.algebras _ F).exterior_isExteriorAlgebra.isIso_pieceMap
-      (_root_.SheafOfModules.algebras _ G).exterior_isExteriorAlgebra e.hom
+    ((SheafOfModules.algebras _ F).exteriorPowerMap
+      (SheafOfModules.algebras _ G) e.hom (q : ℤ))
+    ((SheafOfModules.algebras _ F).exterior_isExteriorAlgebra.isIso_pieceMap
+      (SheafOfModules.algebras _ G).exterior_isExteriorAlgebra e.hom
       e.isIso_hom (q : ℤ))
 
 /-- Tensoring with a fixed left factor on `ℙⁿ_R` carries an isomorphism to an isomorphism. -/
@@ -249,7 +249,7 @@ direct sum of one copy of an object is that object. This is the one degree the P
 does not reach, and it is independent of `F`. -/
 def wedgeZeroIso (F : ProjModules R n) :
     wedge R n F 0 ≅ twistSum R n (-((0 : ℕ) : ℤ)) 1 :=
-  (_root_.SheafOfModules.algebras _ F).exteriorPieceZeroIsoUnit ≪≫
+  (SheafOfModules.algebras _ F).exteriorPieceZeroIsoUnit ≪≫
     (twistingSheafZeroIsoUnit (polyGrading R n)).symm ≪≫
     eqToIso (congrArg (twistObj R n) (by norm_num : (0 : ℤ) = -((0 : ℕ) : ℤ))) ≪≫
     (biproductUniqueIso (twistFamily R n (-((0 : ℕ) : ℤ)) 1)).symm
@@ -258,7 +258,7 @@ def wedgeZeroIso (F : ProjModules R n) :
 one, so the first exterior power of a sheaf of modules is that sheaf. -/
 def wedgeOneSingletonIso :
     wedge R n (twistSum R n (-1) 1) 1 ≅ twistSum R n (-((1 : ℕ) : ℤ)) 1 :=
-  (_root_.SheafOfModules.algebras _ (twistSum R n (-1) 1)).exteriorPowerOneIso ≪≫
+  (SheafOfModules.algebras _ (twistSum R n (-1) 1)).exteriorPowerOneIso ≪≫
     eqToIso (congrArg (fun c : ℤ => twistSum R n c 1)
       (by norm_num : (-1 : ℤ) = -((1 : ℕ) : ℤ)))
 

@@ -62,13 +62,15 @@ from the localization to the chart rather than an equivalence.
 * [Stacks Project, Tag 04J8](https://stacks.math.columbia.edu/tag/04J8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.RingedSite.isContinuous_elementPostcomp
   AlgebraicGeometry.RingedSite.isCocontinuous_elementPostcomp
@@ -186,8 +188,9 @@ theorem Hom.chartRelocalizedTwoIsoStatement
 end AlgebraicGeometry.RingedSite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X Y U V : AlgebraicSpaces B S hS}
 
 /-- Base change of Ã©tale algebraic spaces preserves finite limits: the identity chart is
@@ -197,7 +200,7 @@ noncomputable instance preservesFiniteLimits_spacesEtaleRingedSiteHom_u (f : X â
     PreservesFiniteLimits (spacesEtaleRingedSiteHom B S hS f).u := by
   rw [spacesEtaleRingedSiteHom_u]
   have : PreservesLimitsOfShape (Discrete PEmpty.{1}) (spacesBaseChange B S hS f).functor :=
-    Functor.preservesLimitsOfShape_pempty_of_isTerminal _
+    CategoryTheory.Functor.preservesLimitsOfShape_pempty_of_isTerminal _
       (SpacesEtale.isTerminal_idObj B S hS Y) (isTerminal_spacesBaseChange_idObj B S hS f)
   exact preservesFiniteLimits_of_preservesTerminal_and_pullbacks _
 
@@ -255,3 +258,4 @@ theorem nonempty_spacesEtaleChartRelocalizedTwoIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -36,9 +36,10 @@ No Stacks tag is attached.
 * [Stacks Project, Tag 01E8](https://stacks.math.columbia.edu/tag/01E8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TopologicalSpace Opposite
 open AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
 
 universe u
@@ -235,3 +236,4 @@ theorem cohomologyOverField_fiber_of_iso [IsProper π] [Flat π] (L : Y.Modules)
 end AlgebraicGeometry
 
 end
+end Stacks

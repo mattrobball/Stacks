@@ -46,15 +46,17 @@ is a step of the proof of Stacks 0D2C, which is not proved here.
 * [Stacks Project, Tag 046F](https://stacks.math.columbia.edu/tag/046F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Total
 
@@ -359,36 +361,36 @@ theorem exists_generate_singleton_mem_lift (hflat : IsFlat B S hS g.hom)
   have hsurjP : HasProperty B S hS (surjectiveMorphismProperty B S hS) a ha :=
     hasProperty_of_space_hom' (surjectiveMorphismProperty B S hS) Y'.property Y.property a hsurj
   let p := pullback.fst ξ a
-  have hP : IsAlgebraicSpace B S hS (pullback ξ a) := ha U ξ
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback ξ a) := ha U ξ
   obtain ⟨V, φ, hφs, hφe⟩ := hP.exists_atlas
   have hidEtale : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) Tscheme).presheaf
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tscheme).presheaf
       (𝟙 (yoneda.obj U)) :=
     presheaf_id_of_iso B S hS _ (fun _ _ f hf => by
-      have := hf; change Etale (Tscheme.map f); infer_instance) U
+      have := hf; change AlgebraicGeometry.Etale (Tscheme.map f); infer_instance) U
   let j : V ⟶ U := yoneda.preimage (φ ≫ p)
   have hjmap : yoneda.map j = φ ≫ p := yoneda.map_preimage _
   have hchart : yoneda.map j ≫ 𝟙 (yoneda.obj U) = φ ≫ p := by rw [Category.comp_id, hjmap]
-  have hjflat : Flat (Tscheme.map j) :=
+  have hjflat : AlgebraicGeometry.Flat (Tscheme.map j) :=
     hflatP U ξ V U φ (𝟙 (yoneda.obj U)) j hφe hidEtale hchart
-  have hjlfp : LocallyOfFinitePresentation (Tscheme.map j) :=
+  have hjlfp : AlgebraicGeometry.LocallyOfFinitePresentation (Tscheme.map j) :=
     hlfpP U ξ V U φ (𝟙 (yoneda.obj U)) j hφe hidEtale hchart
   have hjSurjPsh : (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) Tscheme).presheaf (yoneda.map j) := by
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tscheme).presheaf (yoneda.map j) := by
     refine (surjective_yonedaMap_iff_surjective_pointsMap B S hS j).mpr ?_
     rw [hjmap, pointsMap_comp]
     exact (hsurjP U ξ).comp
       ((surjective_iff_surjective_pointsMap B S hS _ hP V φ).mp hφs)
-  have hjSurj : Surjective (Tscheme.map j) := by
+  have hjSurj : AlgebraicGeometry.Surjective (Tscheme.map j) := by
     apply hjSurjPsh.2 (𝟙 _) (𝟙 _) j
     simpa using (IsPullback.of_id_fst (f := yoneda.map j))
   refine ⟨V, j, φ ≫ pullback.snd ξ a, ?_, ?_⟩
   · let E : PreZeroHypercover.{u + 1} (B.inclusion.obj U.left) :=
       PreZeroHypercover.singleton (B.inclusion.map ((BigFppfOver.forget B S hS).map j))
-    have hE : E.presieve₀ ∈ Scheme.fppfPrecoverage (B.inclusion.obj U.left) := by
-      have _ : Flat (B.inclusion.map ((BigFppfOver.forget B S hS).map j)) := hjflat
-      have _ : Surjective (B.inclusion.map ((BigFppfOver.forget B S hS).map j)) := hjSurj
-      have _ : LocallyOfFinitePresentation
+    have hE : E.presieve₀ ∈ AlgebraicGeometry.Scheme.fppfPrecoverage (B.inclusion.obj U.left) := by
+      have _ : AlgebraicGeometry.Flat (B.inclusion.map ((BigFppfOver.forget B S hS).map j)) := hjflat
+      have _ : AlgebraicGeometry.Surjective (B.inclusion.map ((BigFppfOver.forget B S hS).map j)) := hjSurj
+      have _ : AlgebraicGeometry.LocallyOfFinitePresentation
         (B.inclusion.map ((BigFppfOver.forget B S hS).map j)) := hjlfp
       simpa [E, PreZeroHypercover.presieve₀_singleton] using
         (B.inclusion.map ((BigFppfOver.forget B S hS).map j)).singleton_mem_fppfPrecoverage
@@ -612,3 +614,4 @@ end Descent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

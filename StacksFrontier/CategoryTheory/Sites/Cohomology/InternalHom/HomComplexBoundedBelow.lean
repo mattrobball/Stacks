@@ -37,9 +37,10 @@ Hom complex itself; no sheafification, abelian structure or derived category is 
 * [Stacks Project, Tag 0A8Z](https://stacks.math.columbia.edu/tag/0A8Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
 
 universe m u v w
 
@@ -115,3 +116,4 @@ public theorem isStrictlyLE_sheafHomComplex
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

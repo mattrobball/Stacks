@@ -101,28 +101,28 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  {F : SheafOfModules.{w} (toRingCat J Osharp)} (A : TensorExteriorSymmetricAlgebras J F)
+  {F : SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)} (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras J F)
 
 /-- The comparison with the realized exterior algebra is inverse to its inverse, read on local
 sections. -/
-theorem sheafifiedExteriorPieceIso_hom_inv_app (n : ℤ) (U : Cᵒᵖ)
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.sheafifiedExteriorPieceIso_hom_inv_app (n : ℤ) (U : Cᵒᵖ)
     (y : (A.exterior.piece n).val.obj U) :
     (A.sheafifiedExteriorPieceIso n).hom.val.app U
         ((A.sheafifiedExteriorPieceIso n).inv.val.app U y) = y :=
-  Eq.trans (SheafOfModules.comp_val_app_apply _ _ U y).symm
-    (SheafOfModules.hom_congr_app_apply (A.sheafifiedExteriorPieceIso n).inv_hom_id U y)
+  Eq.trans (Stacks.Root.SheafOfModules.comp_val_app_apply _ _ U y).symm
+    (Stacks.SheafOfModules.hom_congr_app_apply (A.sheafifiedExteriorPieceIso n).inv_hom_id U y)
 
 /-- **The transported Koszul differential of a functional, read on local sections**: carry the
 section back to the realized exterior algebra, differentiate there, and carry the result
 forward. -/
-theorem koszulD_val_app (ψ : PresheafOfModules.ExteriorFunctional.{v, u, w, w} F.val) {p q : ℤ}
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.koszulD_val_app (ψ : Stacks.PresheafOfModules.ExteriorFunctional.{v, u, w, w} F.val) {p q : ℤ}
     (h : q + 1 = p) (U : Cᵒᵖ) (z : (A.exterior.piece p).val.obj U) :
     (A.koszulD ψ h).val.app U z =
       (A.sheafifiedExteriorPieceIso q).hom.val.app U
-        ((SheafOfModules.koszulD J F ψ h).val.app U
+        ((Stacks.SheafOfModules.koszulD J F ψ h).val.app U
           ((A.sheafifiedExteriorPieceIso p).inv.val.app U z)) :=
-  Eq.trans (SheafOfModules.comp_val_app_apply _ _ U z)
-    (SheafOfModules.comp_val_app_apply _ _ U _)
+  Eq.trans (Stacks.Root.SheafOfModules.comp_val_app_apply _ _ U z)
+    (Stacks.Root.SheafOfModules.comp_val_app_apply _ _ U _)
 
 /-- **The graded Leibniz rule for the transported Koszul differential of a functional**, on the
 exterior powers of a bundle of tensor, exterior and symmetric algebras. On local sections `a` of
@@ -135,7 +135,7 @@ it is. The proof writes `a` and `b` as images under the comparison with the real
 algebra, applies the Leibniz rule there, and carries the two summands back; the comparison is
 multiplicative on homogeneous local sections and commutes with transport along an equality of
 degrees, so no sign changes. -/
-theorem koszulD_mul (ψ : PresheafOfModules.ExteriorFunctional.{v, u, w, w} F.val)
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.koszulD_mul (ψ : Stacks.PresheafOfModules.ExteriorFunctional.{v, u, w, w} F.val)
     (n m : ℤ) (U : Cᵒᵖ)
     (a : (A.exterior.piece n).val.obj U) (b : (A.exterior.piece m).val.obj U) :
     (A.koszulD ψ (show n + m - 1 + 1 = n + m by ring)).val.app U
@@ -157,11 +157,11 @@ theorem koszulD_mul (ψ : PresheafOfModules.ExteriorFunctional.{v, u, w, w} F.va
     A.sheafifiedExteriorPieceIso_hom_inv_app m U b
   have hmul : (A.sheafifiedExteriorPieceIso (n + m)).inv.val.app U
       ((A.exterior.mul n m).app U a b) =
-        ((SheafOfModules.sheafifiedExteriorAlgebra J F).mul n m).app U a' b' := by
+        ((Stacks.SheafOfModules.sheafifiedExteriorAlgebra J F).mul n m).app U a' b' := by
     rw [← ha, ← hb, ← A.sheafifiedExteriorPieceIso_mul n m U a' b']
-    exact SheafOfModules.iso_inv_hom_app_apply (A.sheafifiedExteriorPieceIso (n + m)) U _
+    exact Stacks.SheafOfModules.iso_inv_hom_app_apply (A.sheafifiedExteriorPieceIso (n + m)) U _
   rw [A.koszulD_val_app ψ _ U _, hmul,
-    SheafOfModules.koszulD_mul J F ψ (show n - 1 + 1 = n by ring) (show m - 1 + 1 = m by ring)
+    Stacks.SheafOfModules.koszulD_mul J F ψ (show n - 1 + 1 = n by ring) (show m - 1 + 1 = m by ring)
       (show n + m - 1 + 1 = n + m by ring) (by ring) (by ring) U a' b']
   rw [map_add (ConcreteCategory.hom
     ((A.sheafifiedExteriorPieceIso (n + m - 1)).hom.val.app U))]
@@ -181,8 +181,8 @@ theorem koszulD_mul (ψ : PresheafOfModules.ExteriorFunctional.{v, u, w, w} F.va
 is read in through the degree-zero identification of the tensor algebra and the quotient map onto
 the exterior algebra, which is the route the `d_generator` field of
 `Stacks.RegularSequence.KoszulChainData` phrases its value in. -/
-theorem tensorToExterior_tensorPieceIso_inv_eq_smul_one
-    (φ : F ⟶ SheafOfModules.unit (toRingCat J Osharp)) (U : Cᵒᵖ) (e : F.val.obj U) :
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.tensorToExterior_tensorPieceIso_inv_eq_smul_one
+    (φ : F ⟶ SheafOfModules.unit (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)) (U : Cᵒᵖ) (e : F.val.obj U) :
     (A.tensorToExterior.app 0).val.app U
         ((A.tensorPieceIso 0).inv.val.app U (φ.val.app U e)) =
       Stacks.RegularSequence.unitScalar φ U e • A.exterior.one.eval U := by
@@ -214,9 +214,9 @@ projection**, read on local sections. The functional is the `j`-th coordinate fo
 the coordinate isomorphism, and the coordinates of that isomorphism are by construction the values
 of the projection morphisms. -/
 theorem coordExteriorFunctional_dual_eq_freeProj (j : ι) (U : Cᵒᵖ)
-    (e : (_root_.SheafOfModules.free (R := toRingCat J Osharp) ι).val.obj U) :
+    (e : (_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι).val.obj U) :
     (coordExteriorFunctional (Osharp := Osharp) j).dual U e =
-      (freeProj (S := toRingCat J Osharp) j).val.app U e := by
+      (freeProj (S := CategoryTheory.Sheaf.toRingCat J Osharp) j).val.app U e := by
   rw [coordExteriorFunctional_dual_apply, freeCoordBasis]
   rfl
 
@@ -235,13 +235,13 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify J AddCommGrpCat.{w}]
   {ι : Type w} [DecidableEq ι] [Finite ι]
-  (A : TensorExteriorSymmetricAlgebras J (SheafOfModules.free (R := toRingCat J Osharp) ι))
+  (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras J (SheafOfModules.free (R := Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) ι))
 
 /-- **The chain complex of the exterior powers of `A` whose differential is the coordinate
 contraction `δⱼ`.** From degree `p` to degree `q` the differential is `δⱼ` when `q + 1 = p` and
 zero otherwise; the composition of two successive differentials vanishes because the square of a
 single coordinate contraction does. -/
-def coordChain (j : ι) : ChainComplex (SheafOfModules.{w} (toRingCat J Osharp)) ℤ where
+def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.coordChain (j : ι) : ChainComplex (SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)) ℤ where
   X n := A.exterior.piece n
   d p q := if h : q + 1 = p then A.coordKoszulD j h else 0
   shape p q hpq := dite_eq_right (fun h : q + 1 = p => hpq h)
@@ -252,7 +252,7 @@ def coordChain (j : ι) : ChainComplex (SheafOfModules.{w} (toRingCat J Osharp))
     exact A.coordKoszulD_comp_coordKoszulD_self j h1 h2
 
 /-- In adjacent degrees the differential of `coordChain` is the coordinate contraction. -/
-theorem coordChain_d (j : ι) {p q : ℤ} (h : q + 1 = p) :
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.coordChain_d (j : ι) {p q : ℤ} (h : q + 1 = p) :
     (A.coordChain j).d p q = A.coordKoszulD j h := dite_eq_left h
 
 /-- **The coordinate contraction `δⱼ` as the Koszul chain data of the `j`-th coordinate
@@ -264,9 +264,9 @@ the associated chain complex is `coordChain`.
 Everything `Stacks.RegularSequence.KoszulChainData` proves of a Koszul chain complex therefore
 applies to `δⱼ`, in particular the alternating-sum formula on the exterior basis and the
 identification of the induced map on stalks with the ring-level Koszul differential. -/
-def coordKoszulChainData (j : ι) :
+def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.coordKoszulChainData (j : ι) :
     Stacks.RegularSequence.KoszulChainData A
-      (Stacks.SheafOfModules.freeProj (S := toRingCat J Osharp) j) where
+      (Stacks.SheafOfModules.freeProj (S := Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) j) where
   d n := A.coordKoszulD j (show n - 1 + 1 = n by ring)
   d_mul n m U a b :=
     A.koszulD_mul (Stacks.SheafOfModules.coordExteriorFunctional j) n m U a b
@@ -283,7 +283,7 @@ def coordKoszulChainData (j : ι) :
       (A.coordChain_d j (show n - 1 + 1 = n by ring))
 
 /-- The differential of the coordinate chain data is the coordinate contraction. -/
-theorem coordKoszulChainData_d (j : ι) (n : ℤ) :
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.coordKoszulChainData_d (j : ι) (n : ℤ) :
     (A.coordKoszulChainData j).d n = A.coordKoszulD j (show n - 1 + 1 = n by ring) := rfl
 
 end ChainData

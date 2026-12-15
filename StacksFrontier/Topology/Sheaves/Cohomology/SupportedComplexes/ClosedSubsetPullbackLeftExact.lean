@@ -96,7 +96,7 @@ adjoint structure map is the identity, so only the unit identity survives.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -105,10 +105,10 @@ namespace AlgebraicGeometry.SheafOfModules
 /-- **Monomorphisms of sheaves of modules are detected on stalks.** The underlying sheaf of
 abelian groups detects monomorphisms (`SheafOfModules.toSheaf` is faithful), and for abelian
 sheaves this is `TopCat.Presheaf.mono_iff_stalk_mono`. -/
-theorem mono_of_stalk_mono {X : TopCat.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.mono_of_stalk_mono {X : TopCat.{u}}
     (O : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u})
     {M N : _root_.SheafOfModules.{u} O} (g : M ⟶ N)
-    (h : ∀ x, Mono ((stalkFunctor O x).map g)) : Mono g :=
+    (h : ∀ x, Mono ((Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor O x).map g)) : Mono g :=
   (_root_.SheafOfModules.toSheaf O).mono_of_mono_map <|
     (TopCat.Presheaf.mono_iff_stalk_mono _).mpr fun x =>
       (AddCommGrpCat.mono_iff_injective _).mpr ((ModuleCat.mono_iff_injective _).mp (h x))
@@ -119,7 +119,7 @@ namespace CategoryTheory.Functor
 
 /-- A functor preserving finite limits preserves monomorphisms: a monomorphism is a morphism
 whose self-pullback is trivial, and the cospan is a finite shape. -/
-theorem preservesMonomorphisms_of_preservesFiniteLimits
+theorem _root_.Stacks.CategoryTheory.Functor.preservesMonomorphisms_of_preservesFiniteLimits
     {C D : Type*} [Category* C] [Category* D] (F : C ⥤ D) [PreservesFiniteLimits F] :
     F.PreservesMonomorphisms :=
   ⟨fun g _ => preserves_mono_of_preservesLimit F g⟩
@@ -211,37 +211,37 @@ variable {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
 Monomorphisms are detected on stalks, and on stalks `f^*` is the stalk at `f x` followed by base
 change along the germ map (Stacks 0098) — the first factor exact, the second exact by
 invertibility. -/
-theorem preservesMonomorphisms_modulePullback_of_isIso_stalkRingMap
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.preservesMonomorphisms_modulePullback_of_isIso_stalkRingMap
     (h : ∀ x : X.carrier, IsIso (Stacks.RingedSpace.stalkRingMap f x)) :
     (modulePullback f).PreservesMonomorphisms := by
   constructor
   intro M N g _
-  apply AlgebraicGeometry.SheafOfModules.mono_of_stalk_mono
+  apply Stacks.AlgebraicGeometry.SheafOfModules.mono_of_stalk_mono
   intro x
   have : PreservesFiniteLimits (Stacks.RingedSpace.stalkBaseChange f x) :=
     Stacks.RingedSpace.preservesFiniteLimits_stalkBaseChange f x (h x)
-  have : (AlgebraicGeometry.SheafOfModules.stalkFunctor (structureSheafRing Y)
+  have : (Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor (Stacks.structureSheafRing Y)
       (f.hom.base x)).PreservesMonomorphisms :=
-    Functor.preservesMonomorphisms_of_preservesFiniteLimits _
+    Stacks.CategoryTheory.Functor.preservesMonomorphisms_of_preservesFiniteLimits _
   have : (Stacks.RingedSpace.stalkBaseChange f x).PreservesMonomorphisms :=
-    Functor.preservesMonomorphisms_of_preservesFiniteLimits _
+    Stacks.CategoryTheory.Functor.preservesMonomorphisms_of_preservesFiniteLimits _
   have : (modulePullback f ⋙
-      AlgebraicGeometry.SheafOfModules.stalkFunctor (structureSheafRing X)
+      Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor (Stacks.structureSheafRing X)
         x).PreservesMonomorphisms :=
     Functor.PreservesMonomorphisms.of_iso
       (Stacks.RingedSpace.stalkModulePullbackFunctorIso f x).symm
   exact (modulePullback f ⋙
-    AlgebraicGeometry.SheafOfModules.stalkFunctor (structureSheafRing X) x).map_mono g
+    Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor (Stacks.structureSheafRing X) x).map_mono g
 
 /-- **Module pullback is left exact when every germ map of `f` is invertible.** Right exactness
 is unconditional (`preservesColimits_modulePullback`), so with monomorphisms preserved the
 functor preserves homology, hence finite limits. -/
-theorem preservesFiniteLimits_modulePullback_of_isIso_stalkRingMap
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.preservesFiniteLimits_modulePullback_of_isIso_stalkRingMap
     (h : ∀ x : X.carrier, IsIso (Stacks.RingedSpace.stalkRingMap f x)) :
     PreservesFiniteLimits (modulePullback f) := by
   have := preservesMonomorphisms_modulePullback_of_isIso_stalkRingMap f h
   have : PreservesColimits (modulePullback f) := preservesColimits_modulePullback f
-  have : ∀ {A B : _root_.SheafOfModules.{u} (structureSheafRing Y)} (u : A ⟶ B),
+  have : ∀ {A B : _root_.SheafOfModules.{u} (Stacks.structureSheafRing Y)} (u : A ⟶ B),
       PreservesColimit (parallelPair u 0) (modulePullback f) := fun _ => inferInstance
   have : (modulePullback f).PreservesHomology :=
     Functor.preservesHomology_of_preservesMonos_and_cokernels _
@@ -254,110 +254,110 @@ namespace AlgebraicGeometry.RingedSpace
 variable (X : AlgebraicGeometry.RingedSpace.{u, u}) {Z : TopCat.{u}} (i : Z ⟶ X.carrier)
 
 /-- The presheaf-level inverse image of the structure sheaf, before sheafification. -/
-noncomputable abbrev presheafInverseImage : TopCat.Presheaf CommRingCat.{u} Z :=
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.RingedSpace.presheafInverseImage : TopCat.Presheaf CommRingCat.{u} Z :=
   (TopCat.Presheaf.pullback CommRingCat.{u} i).obj X.presheaf
 
 /-- The sheafification map of the presheaf-level inverse image of the structure sheaf. -/
-noncomputable abbrev toSheafifyInverseImage : presheafInverseImage X i ⟶
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.RingedSpace.toSheafifyInverseImage : Stacks.AlgebraicGeometry.RingedSpace.presheafInverseImage X i ⟶
     ((presheafToSheaf (Opens.grothendieckTopology Z) CommRingCat.{u}).obj
-      (presheafInverseImage X i)).obj :=
-  CategoryTheory.toSheafify (Opens.grothendieckTopology Z) (presheafInverseImage X i)
+      (Stacks.AlgebraicGeometry.RingedSpace.presheafInverseImage X i)).obj :=
+  CategoryTheory.toSheafify (Opens.grothendieckTopology Z) (Stacks.AlgebraicGeometry.RingedSpace.presheafInverseImage X i)
 
 /-- Mathlib's comparison between the abstract sheaf pullback and the sheafification of the
 presheaf pullback. -/
-noncomputable abbrev sheafPullbackIsoSheafify := TopCat.Sheaf.pullbackIso CommRingCat.{u} i
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.RingedSpace.sheafPullbackIsoSheafify := TopCat.Sheaf.pullbackIso CommRingCat.{u} i
 
 /-- The canonical map from the presheaf-level inverse image of `𝒪_X` to the structure sheaf
 `i⁻¹𝒪_X` of the inverse-image ringed space: sheafify, then transport along Mathlib's comparison
 with the abstract sheaf pullback. -/
-noncomputable def presheafInverseImageToStructureSheaf :
-    presheafInverseImage X i ⟶ (inverseImage X i).presheaf :=
-  toSheafifyInverseImage X i ≫
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSpace.presheafInverseImageToStructureSheaf :
+    Stacks.AlgebraicGeometry.RingedSpace.presheafInverseImage X i ⟶ (Stacks.AlgebraicGeometry.RingedSpace.inverseImage X i).presheaf :=
+  Stacks.AlgebraicGeometry.RingedSpace.toSheafifyInverseImage X i ≫
     (TopCat.Sheaf.forget CommRingCat.{u} Z).map
-      ((sheafPullbackIsoSheafify X i).inv.app X.sheaf)
+      ((Stacks.AlgebraicGeometry.RingedSpace.sheafPullbackIsoSheafify X i).inv.app X.sheaf)
 
 /-- **The stalk of `i⁻¹𝒪_X` at `z` is the stalk of `𝒪_X` at `i z`.** Sheafification does not
 change stalks, and `TopCat.Presheaf.stalkPullbackIso` computes the stalk of the presheaf-level
 inverse image. -/
-noncomputable def inverseImageStalkIso (z : Z) :
-    TopCat.Presheaf.stalk (inverseImage X i).presheaf z ≅
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSpace.inverseImageStalkIso (z : Z) :
+    TopCat.Presheaf.stalk (Stacks.AlgebraicGeometry.RingedSpace.inverseImage X i).presheaf z ≅
       TopCat.Presheaf.stalk X.presheaf (i z) := by
   have hunit : IsIso ((TopCat.Presheaf.stalkFunctor CommRingCat.{u} z).map
-      (toSheafifyInverseImage X i)) :=
+      (Stacks.AlgebraicGeometry.RingedSpace.toSheafifyInverseImage X i)) :=
     TopCat.Presheaf.stalkFunctor_map_unit_toSheafify_isIso z CommRingCat.{u} _
   exact (TopCat.Presheaf.stalkFunctor CommRingCat.{u} z).mapIso
       ((TopCat.Sheaf.forget CommRingCat.{u} Z).mapIso
-        ((sheafPullbackIsoSheafify X i).app X.sheaf)) ≪≫
+        ((Stacks.AlgebraicGeometry.RingedSpace.sheafPullbackIsoSheafify X i).app X.sheaf)) ≪≫
     (@asIso _ _ _ _ _ hunit).symm ≪≫
       (TopCat.Presheaf.stalkPullbackIso CommRingCat.{u} i X.presheaf z).symm
 
 /-- The inverse of `inverseImageStalkIso X i z` is the composite of
 `TopCat.Presheaf.stalkPullbackHom`, the stalk of the sheafification unit, and the stalk of the
 comparison `sheafPullbackIsoSheafify X i`. -/
-theorem inverseImageStalkIso_inv (z : Z) :
-    (inverseImageStalkIso X i z).inv =
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.inverseImageStalkIso_inv (z : Z) :
+    (Stacks.AlgebraicGeometry.RingedSpace.inverseImageStalkIso X i z).inv =
       TopCat.Presheaf.stalkPullbackHom CommRingCat.{u} i X.presheaf z ≫
-        (TopCat.Presheaf.stalkFunctor CommRingCat.{u} z).map (toSheafifyInverseImage X i) ≫
+        (TopCat.Presheaf.stalkFunctor CommRingCat.{u} z).map (Stacks.AlgebraicGeometry.RingedSpace.toSheafifyInverseImage X i) ≫
           (TopCat.Presheaf.stalkFunctor CommRingCat.{u} z).map
             ((TopCat.Sheaf.forget CommRingCat.{u} Z).map
-              ((sheafPullbackIsoSheafify X i).inv.app X.sheaf)) :=
+              ((Stacks.AlgebraicGeometry.RingedSpace.sheafPullbackIsoSheafify X i).inv.app X.sheaf)) :=
   rfl
 
 /-- The adjunction `i⁻¹ ⊣ i_*` on sheaves of commutative rings, with the abstract left adjoint:
 this is the one whose unit is the structure map of `inverseImageProjection`. -/
-noncomputable abbrev sheafInverseImageAdjunction :=
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.RingedSpace.sheafInverseImageAdjunction :=
   TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} i
 
 /-- The same adjunction with the left adjoint built as "left Kan extension, then sheafify": this
 is the one whose unit is visibly the presheaf-level unit followed by sheafification. -/
-noncomputable abbrev sheafInverseImageAdjunctionSheafify :=
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.RingedSpace.sheafInverseImageAdjunctionSheafify :=
   CategoryTheory.Functor.sheafPullbackConstruction.sheafAdjunctionContinuous
     (TopologicalSpace.Opens.map i) CommRingCat.{u}
       (Opens.grothendieckTopology X.carrier) (Opens.grothendieckTopology Z)
 
 /-- The two adjunctions have the same right adjoint, so their units differ by the canonical
 isomorphism of left adjoints. -/
-theorem sheafInverseImageAdjunction_unit_eq :
-    (sheafInverseImageAdjunctionSheafify X i).unit.app X.sheaf ≫
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.sheafInverseImageAdjunction_unit_eq :
+    (Stacks.AlgebraicGeometry.RingedSpace.sheafInverseImageAdjunctionSheafify X i).unit.app X.sheaf ≫
         (TopCat.Sheaf.pushforward CommRingCat.{u} i).map
-          ((sheafPullbackIsoSheafify X i).inv.app X.sheaf) =
-      (sheafInverseImageAdjunction X i).unit.app X.sheaf := by
-  have hUnitRel : (sheafInverseImageAdjunction X i).unit.app X.sheaf ≫
+          ((Stacks.AlgebraicGeometry.RingedSpace.sheafPullbackIsoSheafify X i).inv.app X.sheaf) =
+      (Stacks.AlgebraicGeometry.RingedSpace.sheafInverseImageAdjunction X i).unit.app X.sheaf := by
+  have hUnitRel : (Stacks.AlgebraicGeometry.RingedSpace.sheafInverseImageAdjunction X i).unit.app X.sheaf ≫
       (TopCat.Sheaf.pushforward CommRingCat.{u} i).map
-        ((sheafPullbackIsoSheafify X i).hom.app X.sheaf) =
-      (sheafInverseImageAdjunctionSheafify X i).unit.app X.sheaf :=
-    CategoryTheory.Adjunction.unit_leftAdjointUniq_hom_app (sheafInverseImageAdjunction X i)
-      (sheafInverseImageAdjunctionSheafify X i) X.sheaf
+        ((Stacks.AlgebraicGeometry.RingedSpace.sheafPullbackIsoSheafify X i).hom.app X.sheaf) =
+      (Stacks.AlgebraicGeometry.RingedSpace.sheafInverseImageAdjunctionSheafify X i).unit.app X.sheaf :=
+    CategoryTheory.Adjunction.unit_leftAdjointUniq_hom_app (Stacks.AlgebraicGeometry.RingedSpace.sheafInverseImageAdjunction X i)
+      (Stacks.AlgebraicGeometry.RingedSpace.sheafInverseImageAdjunctionSheafify X i) X.sheaf
   have hmap : (TopCat.Sheaf.pushforward CommRingCat.{u} i).map
-        ((sheafPullbackIsoSheafify X i).hom.app X.sheaf) ≫
+        ((Stacks.AlgebraicGeometry.RingedSpace.sheafPullbackIsoSheafify X i).hom.app X.sheaf) ≫
       (TopCat.Sheaf.pushforward CommRingCat.{u} i).map
-        ((sheafPullbackIsoSheafify X i).inv.app X.sheaf) = 𝟙 _ := by
-    rw [← CategoryTheory.Functor.map_comp, (sheafPullbackIsoSheafify X i).hom_inv_id_app,
+        ((Stacks.AlgebraicGeometry.RingedSpace.sheafPullbackIsoSheafify X i).inv.app X.sheaf) = 𝟙 _ := by
+    rw [← CategoryTheory.Functor.map_comp, (Stacks.AlgebraicGeometry.RingedSpace.sheafPullbackIsoSheafify X i).hom_inv_id_app,
       CategoryTheory.Functor.map_id]
-  have hswap : (sheafInverseImageAdjunctionSheafify X i).unit.app X.sheaf ≫
+  have hswap : (Stacks.AlgebraicGeometry.RingedSpace.sheafInverseImageAdjunctionSheafify X i).unit.app X.sheaf ≫
       (TopCat.Sheaf.pushforward CommRingCat.{u} i).map
-        ((sheafPullbackIsoSheafify X i).inv.app X.sheaf) =
-      ((sheafInverseImageAdjunction X i).unit.app X.sheaf ≫
+        ((Stacks.AlgebraicGeometry.RingedSpace.sheafPullbackIsoSheafify X i).inv.app X.sheaf) =
+      ((Stacks.AlgebraicGeometry.RingedSpace.sheafInverseImageAdjunction X i).unit.app X.sheaf ≫
         (TopCat.Sheaf.pushforward CommRingCat.{u} i).map
-          ((sheafPullbackIsoSheafify X i).hom.app X.sheaf)) ≫
+          ((Stacks.AlgebraicGeometry.RingedSpace.sheafPullbackIsoSheafify X i).hom.app X.sheaf)) ≫
         (TopCat.Sheaf.pushforward CommRingCat.{u} i).map
-          ((sheafPullbackIsoSheafify X i).inv.app X.sheaf) :=
+          ((Stacks.AlgebraicGeometry.RingedSpace.sheafPullbackIsoSheafify X i).inv.app X.sheaf) :=
     congrArg (fun t => t ≫ (TopCat.Sheaf.pushforward CommRingCat.{u} i).map
-      ((sheafPullbackIsoSheafify X i).inv.app X.sheaf)) hUnitRel.symm
+      ((Stacks.AlgebraicGeometry.RingedSpace.sheafPullbackIsoSheafify X i).inv.app X.sheaf)) hUnitRel.symm
   refine hswap.trans ?_
   rw [Category.assoc, hmap]
   exact Category.comp_id _
 
 /-- **Sections form of the structure map of `inverseImageProjection`:** on an open `U` it is the
 presheaf-level adjunction unit followed by `presheafInverseImageToStructureSheaf`. -/
-theorem inverseImageProjection_c_eq (U : Opens X.carrier) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.inverseImageProjection_c_eq (U : Opens X.carrier) :
     ((TopCat.Presheaf.pullbackPushforwardAdjunction CommRingCat.{u} i).unit.app
         X.presheaf).app (op U) ≫
-      (presheafInverseImageToStructureSheaf X i).app
+      (Stacks.AlgebraicGeometry.RingedSpace.presheafInverseImageToStructureSheaf X i).app
         (op ((TopologicalSpace.Opens.map i).obj U)) =
-      (inverseImageProjection X i).hom.c.app (op U) :=
+      (Stacks.AlgebraicGeometry.RingedSpace.inverseImageProjection X i).hom.c.app (op U) :=
   congrArg (fun t => ((TopCat.Sheaf.forget CommRingCat.{u} X.carrier).map t).app (op U))
-    (sheafInverseImageAdjunction_unit_eq X i)
+    (Stacks.AlgebraicGeometry.RingedSpace.sheafInverseImageAdjunction_unit_eq X i)
 
 /-- The germ-level identity behind `isIso_stalkMap_inverseImageProjection`.
 
@@ -365,57 +365,57 @@ Written in term mode on purpose: the two sides live in
 `X.presheaf.obj (op U) ⟶ (inverseImage X i).presheaf.stalk z`, whose target needs the carrier of
 `inverseImage X i` to be `Z` — true by definition, false at `instances` transparency, so every
 `rw` whose motive abstracts across it is rejected. -/
-theorem germ_inverseImageStalkIso_inv (z : Z) (U : Opens X.carrier) (hU : i z ∈ U) :
-    X.presheaf.germ U (i z) hU ≫ (inverseImageStalkIso X i z).inv =
-      X.presheaf.germ U (i z) hU ≫ (inverseImageProjection X i).hom.stalkMap z := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.germ_inverseImageStalkIso_inv (z : Z) (U : Opens X.carrier) (hU : i z ∈ U) :
+    X.presheaf.germ U (i z) hU ≫ (Stacks.AlgebraicGeometry.RingedSpace.inverseImageStalkIso X i z).inv =
+      X.presheaf.germ U (i z) hU ≫ (Stacks.AlgebraicGeometry.RingedSpace.inverseImageProjection X i).hom.stalkMap z := by
   have hMap : z ∈ (TopologicalSpace.Opens.map i).obj U := hU
   have hpsi : (TopCat.Presheaf.stalkFunctor CommRingCat.{u} z).map
-        (toSheafifyInverseImage X i) ≫
+        (Stacks.AlgebraicGeometry.RingedSpace.toSheafifyInverseImage X i) ≫
       (TopCat.Presheaf.stalkFunctor CommRingCat.{u} z).map
         ((TopCat.Sheaf.forget CommRingCat.{u} Z).map
-          ((sheafPullbackIsoSheafify X i).inv.app X.sheaf)) =
+          ((Stacks.AlgebraicGeometry.RingedSpace.sheafPullbackIsoSheafify X i).inv.app X.sheaf)) =
       (TopCat.Presheaf.stalkFunctor CommRingCat.{u} z).map
-        (presheafInverseImageToStructureSheaf X i) :=
+        (Stacks.AlgebraicGeometry.RingedSpace.presheafInverseImageToStructureSheaf X i) :=
     (CategoryTheory.Functor.map_comp _ _ _).symm
-  have hcinv : (inverseImageStalkIso X i z).inv =
+  have hcinv : (Stacks.AlgebraicGeometry.RingedSpace.inverseImageStalkIso X i z).inv =
       TopCat.Presheaf.stalkPullbackHom CommRingCat.{u} i X.presheaf z ≫
         (TopCat.Presheaf.stalkFunctor CommRingCat.{u} z).map
-          (presheafInverseImageToStructureSheaf X i) :=
-    (inverseImageStalkIso_inv X i z).trans
+          (Stacks.AlgebraicGeometry.RingedSpace.presheafInverseImageToStructureSheaf X i) :=
+    (Stacks.AlgebraicGeometry.RingedSpace.inverseImageStalkIso_inv X i z).trans
       (congrArg (fun t => TopCat.Presheaf.stalkPullbackHom CommRingCat.{u} i X.presheaf z ≫ t)
         hpsi)
   have e1 := TopCat.Presheaf.germ_stalkPullbackHom_assoc CommRingCat.{u} i X.presheaf z U hU
     ((TopCat.Presheaf.stalkFunctor CommRingCat.{u} z).map
-      (presheafInverseImageToStructureSheaf X i))
+      (Stacks.AlgebraicGeometry.RingedSpace.presheafInverseImageToStructureSheaf X i))
   have e2 := TopCat.Presheaf.stalkFunctor_map_germ ((TopologicalSpace.Opens.map i).obj U) z hMap
-    (presheafInverseImageToStructureSheaf X i)
-  have e3 := inverseImageProjection_c_eq X i U
+    (Stacks.AlgebraicGeometry.RingedSpace.presheafInverseImageToStructureSheaf X i)
+  have e3 := Stacks.AlgebraicGeometry.RingedSpace.inverseImageProjection_c_eq X i U
   have e4 := AlgebraicGeometry.PresheafedSpace.stalkMap_germ
-    (inverseImageProjection X i).hom U z hU
+    (Stacks.AlgebraicGeometry.RingedSpace.inverseImageProjection X i).hom U z hU
   exact (congrArg (fun t => X.presheaf.germ U (i z) hU ≫ t) hcinv).trans
     (e1.trans
       ((congrArg (fun t => ((TopCat.Presheaf.pullbackPushforwardAdjunction
           CommRingCat.{u} i).unit.app X.presheaf).app (op U) ≫ t) e2).trans
         ((Category.assoc _ _ _).symm.trans
-          ((congrArg (fun t => t ≫ (inverseImage X i).presheaf.germ
+          ((congrArg (fun t => t ≫ (Stacks.AlgebraicGeometry.RingedSpace.inverseImage X i).presheaf.germ
               ((TopologicalSpace.Opens.map i).obj U) z hMap) e3).trans e4.symm))))
 
 /-- **The stalk maps of `(Z, i⁻¹𝒪_X) ⟶ (X, 𝒪_X)` are isomorphisms**, for every continuous map
 `i`. This is the Stacks Project's "`i^{-1}𝒪_X = 𝒪_X|_Z`". -/
-theorem isIso_stalkMap_inverseImageProjection (z : Z) :
-    IsIso ((inverseImageProjection X i).hom.stalkMap z) := by
-  have e : (inverseImageStalkIso X i z).inv =
-      (inverseImageProjection X i).hom.stalkMap z :=
-    TopCat.Presheaf.stalk_hom_ext _ (fun U hU => germ_inverseImageStalkIso_inv X i z U hU)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.isIso_stalkMap_inverseImageProjection (z : Z) :
+    IsIso ((Stacks.AlgebraicGeometry.RingedSpace.inverseImageProjection X i).hom.stalkMap z) := by
+  have e : (Stacks.AlgebraicGeometry.RingedSpace.inverseImageStalkIso X i z).inv =
+      (Stacks.AlgebraicGeometry.RingedSpace.inverseImageProjection X i).hom.stalkMap z :=
+    TopCat.Presheaf.stalk_hom_ext _ (fun U hU => Stacks.AlgebraicGeometry.RingedSpace.germ_inverseImageStalkIso_inv X i z U hU)
   rw [← e]
-  exact (inverseImageStalkIso X i z).isIso_inv
+  exact (Stacks.AlgebraicGeometry.RingedSpace.inverseImageStalkIso X i z).isIso_inv
 
 /-- The `RingCat`-valued germ maps of `(Z, i⁻¹𝒪_X) ⟶ (X, 𝒪_X)` are isomorphisms. -/
-theorem isIso_stalkRingMap_inverseImageProjection (z : Z) :
-    IsIso (Stacks.RingedSpace.stalkRingMap (inverseImageProjection X i) z) :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.isIso_stalkRingMap_inverseImageProjection (z : Z) :
+    IsIso (Stacks.RingedSpace.stalkRingMap (Stacks.AlgebraicGeometry.RingedSpace.inverseImageProjection X i) z) :=
   Stacks.RingedSpace.isIso_stalkRingMap_of_isIso_stalkMap
-    (X := inverseImage X i) (Y := X) (inverseImageProjection X i) z
-    (isIso_stalkMap_inverseImageProjection X i z)
+    (X := Stacks.AlgebraicGeometry.RingedSpace.inverseImage X i) (Y := X) (Stacks.AlgebraicGeometry.RingedSpace.inverseImageProjection X i) z
+    (Stacks.AlgebraicGeometry.RingedSpace.isIso_stalkMap_inverseImageProjection X i z)
 
 end AlgebraicGeometry.RingedSpace
 
@@ -425,19 +425,19 @@ namespace RingedSpaceModuleAdjunction
 hypothesis on the continuous map `i` is needed: the structure sheaf of the source is `i⁻¹𝒪_X`, so
 every germ map is an isomorphism and no base change takes place. -/
 @[sga "4 IV 13.7" "special case"]
-theorem preservesFiniteLimits_inverseImageModulePullback
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.preservesFiniteLimits_inverseImageModulePullback
     (X : AlgebraicGeometry.RingedSpace.{u, u}) {Z : TopCat.{u}} (i : Z ⟶ X.carrier) :
-    PreservesFiniteLimits (AlgebraicGeometry.RingedSpace.inverseImageModulePullback X i) :=
+    PreservesFiniteLimits (Stacks.AlgebraicGeometry.RingedSpace.inverseImageModulePullback X i) :=
   preservesFiniteLimits_modulePullback_of_isIso_stalkRingMap _
-    (AlgebraicGeometry.RingedSpace.isIso_stalkRingMap_inverseImageProjection X i)
+    (Stacks.AlgebraicGeometry.RingedSpace.isIso_stalkRingMap_inverseImageProjection X i)
 
 /-- **Restriction of sheaves of modules to an inverse-image ringed space is exact.** -/
-theorem exactFunctor_inverseImageModulePullback
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.exactFunctor_inverseImageModulePullback
     (X : AlgebraicGeometry.RingedSpace.{u, u}) {Z : TopCat.{u}} (i : Z ⟶ X.carrier) :
-    exactFunctor (_root_.SheafOfModules.{u} (structureSheafRing X))
+    exactFunctor (_root_.SheafOfModules.{u} (Stacks.structureSheafRing X))
       (_root_.SheafOfModules.{u}
-        (structureSheafRing (AlgebraicGeometry.RingedSpace.inverseImage X i)))
-      (AlgebraicGeometry.RingedSpace.inverseImageModulePullback X i) :=
+        (Stacks.structureSheafRing (Stacks.AlgebraicGeometry.RingedSpace.inverseImage X i)))
+      (Stacks.AlgebraicGeometry.RingedSpace.inverseImageModulePullback X i) :=
   exactFunctor_modulePullback_of_preservesFiniteLimits _
     (preservesFiniteLimits_inverseImageModulePullback X i)
 
@@ -445,7 +445,7 @@ end RingedSpaceModuleAdjunction
 
 namespace Stacks.Cohomology.SupportedComplexes
 
-open RingedSpaceModuleAdjunction
+open _root_.RingedSpaceModuleAdjunction
 
 /-- **Pullback of sheaves of modules along the inclusion of a closed subset is left exact.** -/
 theorem preservesFiniteLimits_modulePullback_closedSubsetInclusion

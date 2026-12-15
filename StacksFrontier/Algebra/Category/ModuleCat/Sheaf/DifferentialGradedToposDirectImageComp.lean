@@ -64,12 +64,14 @@ spelling are its fields.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CategoryTheory.Sheaf
-open AlgebraicGeometry Stacks.Sheaves.RingedToposModules
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory _root_.CategoryTheory.Sheaf
+open _root_.AlgebraicGeometry Stacks.Sheaves.RingedToposModules
 
 universe w v₁ u₁ v₂ u₂ v₃ u₃
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
@@ -89,24 +91,24 @@ def algebraIsoOfDegreewiseIso {A B : DifferentialGradedAlgebra.{w, w} R} (h : A 
             rw [IsIso.inv_comp_eq, ← Category.assoc, h.toHomologicalComplex.comm' p q hpq,
               Category.assoc, IsIso.hom_inv_id, Category.comp_id] }
       map_mul := fun p q U x y ↦ by
-        change homSections (inv (h.toHomologicalComplex.f (p + q))) U ((B.mul p q).app U x y) =
-          (A.mul p q).app U (homSections (inv (h.toHomologicalComplex.f p)) U x)
-            (homSections (inv (h.toHomologicalComplex.f q)) U y)
+        change Root.SheafOfModules.homSections (inv (h.toHomologicalComplex.f (p + q))) U ((B.mul p q).app U x y) =
+          (A.mul p q).app U (Root.SheafOfModules.homSections (inv (h.toHomologicalComplex.f p)) U x)
+            (Root.SheafOfModules.homSections (inv (h.toHomologicalComplex.f q)) U y)
         have hinv : ∀ (r : ℤ) (z : (B.complex.X r).val.obj U),
-            homSections (h.toHomologicalComplex.f r) U
-              (homSections (inv (h.toHomologicalComplex.f r)) U z) = z := fun r z ↦ by
+            Root.SheafOfModules.homSections (h.toHomologicalComplex.f r) U
+              (Root.SheafOfModules.homSections (inv (h.toHomologicalComplex.f r)) U z) = z := fun r z ↦ by
           rw [← homSections_comp, homSections_congr (IsIso.inv_hom_id _) U z, homSections_id]
         have hcancel : ∀ (r : ℤ) (z : (A.complex.X r).val.obj U),
-            homSections (inv (h.toHomologicalComplex.f r)) U
-              (homSections (h.toHomologicalComplex.f r) U z) = z := fun r z ↦ by
+            Root.SheafOfModules.homSections (inv (h.toHomologicalComplex.f r)) U
+              (Root.SheafOfModules.homSections (h.toHomologicalComplex.f r) U z) = z := fun r z ↦ by
           rw [← homSections_comp, homSections_congr (IsIso.hom_inv_id _) U z, homSections_id]
-        have key := h.map_mul p q U (homSections (inv (h.toHomologicalComplex.f p)) U x)
-          (homSections (inv (h.toHomologicalComplex.f q)) U y)
-        change homSections (h.toHomologicalComplex.f (p + q)) U _ =
-          (B.mul p q).app U (homSections (h.toHomologicalComplex.f p) U _)
-            (homSections (h.toHomologicalComplex.f q) U _) at key
+        have key := h.map_mul p q U (Root.SheafOfModules.homSections (inv (h.toHomologicalComplex.f p)) U x)
+          (Root.SheafOfModules.homSections (inv (h.toHomologicalComplex.f q)) U y)
+        change Root.SheafOfModules.homSections (h.toHomologicalComplex.f (p + q)) U _ =
+          (B.mul p q).app U (Root.SheafOfModules.homSections (h.toHomologicalComplex.f p) U _)
+            (Root.SheafOfModules.homSections (h.toHomologicalComplex.f q) U _) at key
         rw [hinv p x, hinv q y] at key
-        exact (congrArg (fun z ↦ homSections (inv (h.toHomologicalComplex.f (p + q))) U z)
+        exact (congrArg (fun z ↦ Root.SheafOfModules.homSections (inv (h.toHomologicalComplex.f (p + q))) U z)
           key.symm).trans (hcancel _ _) }
   hom_inv_id := DifferentialGradedAlgebra.Hom.ext fun p ↦ by simp
   inv_hom_id := DifferentialGradedAlgebra.Hom.ext fun p ↦ by simp
@@ -133,11 +135,11 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
 omit [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}] in
 /-- A composite of unital homomorphisms of sheaves of differential graded algebras is unital. -/
-theorem isUnital_comp {A B E : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)}
+theorem isUnital_comp {A B E : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
     {f : A ⟶ B} {g : B ⟶ E} (hf : f.IsUnital) (hg : g.IsUnital) : (f ≫ g).IsUnital :=
   fun U ↦ (congrArg ((g.toHomologicalComplex.f 0).val.app U) (hf U)).trans (hg U)
 
-variable (F : SheafOfModules.{w} (toRingCat J Osharp) ⥤ SheafOfModules.{w} (toRingCat K Psharp))
+variable (F : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) ⥤ SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat K Psharp))
   [F.LaxMonoidal] [F.Additive]
   (hO : Presheaf.IsSheaf J
     (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf Osharp.obj))
@@ -147,7 +149,7 @@ variable (F : SheafOfModules.{w} (toRingCat J Osharp) ⥤ SheafOfModules.{w} (to
 /-- The unit morphism of the transport of a sheaf of differential graded algebras along a lax
 monoidal functor is the unit of the functor followed by the image of the unit morphism. -/
 theorem oneHom_toGradedAlgebra_transport
-    (A : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)) :
+    (A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)) :
     GradedAlgebra.oneHom (DifferentialGradedAlgebra.transport F hO hP A).toGradedAlgebra =
       Functor.LaxMonoidal.ε F ≫ F.map (GradedAlgebra.oneHom A.toGradedAlgebra) :=
   GradedAlgebra.oneHom_transport F A.toGradedAlgebra hO hP
@@ -155,8 +157,8 @@ theorem oneHom_toGradedAlgebra_transport
 /-- **The morphism-level action of a direct image of differential graded modules**: the action
 of `f_{*,ρ}Q` in degrees `n` and `i` is `ρ` in the second factor followed by the image under the
 lax monoidal functor of the action of `Q`. -/
-theorem smulSheaf_toposPushforward {A : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)}
-    {B : DifferentialGradedAlgebra.{w, w} (toRingCat K Psharp)}
+theorem smulSheaf_toposPushforward {A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+    {B : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat K Psharp)}
     (ρ : B ⟶ toposPushforwardAlgebra F A) (hρ : ρ.IsUnital)
     (Q : DifferentialGradedModule.{w, w, w} A) (n i : ℤ) :
     smulSheaf ((toposPushforward F ρ hρ).obj Q) n i =
@@ -173,7 +175,7 @@ theorem smulSheaf_toposPushforward {A : DifferentialGradedAlgebra.{w, w} (toRing
 /-- The multiplication of the direct image of a differential graded algebra is the image of its
 multiplication. -/
 private theorem mulSheaf_toposPushforwardAlgebra
-    (A : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)) (n m : ℤ) :
+    (A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)) (n m : ℤ) :
     GradedAlgebra.mulSheaf (toposPushforwardAlgebra F A).toGradedAlgebra n m =
       Stacks.MonoidalGraded.mapMul F (GradedAlgebra.mulSheaf A.toGradedAlgebra n m) :=
   GradedAlgebra.mulSheaf_transport F A.toGradedAlgebra
@@ -183,7 +185,7 @@ private theorem mulSheaf_toposPushforwardAlgebra
 /-- The unit morphism of the direct image of a differential graded algebra is the unit of the
 functor followed by the image of its unit morphism. -/
 private theorem oneHom_toposPushforwardAlgebra
-    (A : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)) :
+    (A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)) :
     GradedAlgebra.oneHom (toposPushforwardAlgebra F A).toGradedAlgebra =
       Functor.LaxMonoidal.ε F ≫ F.map (GradedAlgebra.oneHom A.toGradedAlgebra) :=
   oneHom_toGradedAlgebra_transport F
@@ -194,8 +196,8 @@ end Unital
 
 section Composition
 
-variable {X : RingedSite.{u₁, v₁, w}} {Y : RingedSite.{u₂, v₂, w}}
-  {Z : RingedSite.{u₃, v₃, w}}
+variable {X : AlgebraicGeometry.RingedSite.{u₁, v₁, w}} {Y : AlgebraicGeometry.RingedSite.{u₂, v₂, w}}
+  {Z : AlgebraicGeometry.RingedSite.{u₃, v₃, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (CategoryTheory.forget RingCat.{w})]
   [X.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
@@ -213,7 +215,7 @@ variable {X : RingedSite.{u₁, v₁, w}} {Y : RingedSite.{u₂, v₂, w}}
   (χ : Stacks.Sheaves.RingedToposModules.RingedToposHom X Z)
   (τ : φ.toToposHom.pushforward ⋙ ψ.toToposHom.pushforward ≅ χ.toToposHom.pushforward)
   (hτ : fSharpSetComp φ ψ ≫
-    τ.hom.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet χ)
+    τ.hom.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet χ)
 
 /-- **The comparison `ψ_*φ_* ≅ χ_*` of direct images of sheaves of modules**, at the
 `CategoryTheory.Sheaf.toRingCat` spelling of the structure sheaves which the differential
@@ -231,7 +233,7 @@ instance isMonoidal_toposDirectImageCompIso_hom :
 
 /-- The comparison of direct images along a composite is compatible with the tensorators, at
 the `toRingCat` spelling: `Stacks.Sheaves.RingedToposModules.pushforwardModulesCompIso_μ`. -/
-theorem toposDirectImageCompIso_μ (M N : SheafOfModules.{w} (toRingCat X.J X.O)) :
+theorem toposDirectImageCompIso_μ (M N : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat X.J X.O)) :
     Functor.LaxMonoidal.μ (toposDirectImageModules ψ) ((toposDirectImageModules φ).obj M)
           ((toposDirectImageModules φ).obj N) ≫
         (toposDirectImageModules ψ).map (Functor.LaxMonoidal.μ (toposDirectImageModules φ) M N) ≫
@@ -248,7 +250,7 @@ theorem toposDirectImageCompIso_ε :
     Functor.LaxMonoidal.ε (toposDirectImageModules ψ) ≫
         (toposDirectImageModules ψ).map (Functor.LaxMonoidal.ε (toposDirectImageModules φ)) ≫
           (toposDirectImageCompIso φ ψ χ τ hτ).hom.app
-            (𝟙_ (SheafOfModules.{w} (toRingCat X.J X.O))) =
+            (𝟙_ (SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat X.J X.O))) =
       Functor.LaxMonoidal.ε (toposDirectImageModules χ) :=
   (Category.assoc _ _ _).symm.trans
     (NatTrans.IsMonoidal.unit (τ := (toposDirectImageCompIso φ ψ χ τ hτ).hom))
@@ -257,7 +259,7 @@ theorem toposDirectImageCompIso_ε :
 is the tensor product of the comparisons followed by the image under the direct image along
 `χ`. -/
 theorem mapMul_mapMul_comp_toposDirectImageCompIso
-    {P Q R : SheafOfModules.{w} (toRingCat X.J X.O)} (m : P ⊗ Q ⟶ R) :
+    {P Q R : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat X.J X.O)} (m : P ⊗ Q ⟶ R) :
     Stacks.MonoidalGraded.mapMul (toposDirectImageModules ψ)
         (Stacks.MonoidalGraded.mapMul (toposDirectImageModules φ) m) ≫
         (toposDirectImageCompIso φ ψ χ τ hτ).hom.app R =
@@ -271,8 +273,8 @@ theorem mapMul_mapMul_comp_toposDirectImageCompIso
 
 /-- The image of a unit under the composite direct image, followed by the comparison, is its
 image under the direct image along `χ`. -/
-theorem mapOne_mapOne_comp_toposDirectImageCompIso {P : SheafOfModules.{w} (toRingCat X.J X.O)}
-    (o : 𝟙_ (SheafOfModules.{w} (toRingCat X.J X.O)) ⟶ P) :
+theorem mapOne_mapOne_comp_toposDirectImageCompIso {P : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
+    (o : 𝟙_ (SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat X.J X.O)) ⟶ P) :
     (Functor.LaxMonoidal.ε (toposDirectImageModules ψ) ≫ (toposDirectImageModules ψ).map
         (Functor.LaxMonoidal.ε (toposDirectImageModules φ) ≫ (toposDirectImageModules φ).map o)) ≫
         (toposDirectImageCompIso φ ψ χ τ hτ).hom.app P =
@@ -288,8 +290,8 @@ transported along `ψ_*`, followed by the comparison, is the comparison in the f
 followed by the action transported along `χ_*` and restricted along `a`, `ψ_*b` and the
 comparison. -/
 theorem whiskerLeft_comp_mapMul_comp_toposDirectImageCompIso
-    {P Q R : SheafOfModules.{w} (toRingCat X.J X.O)} {Bi : SheafOfModules.{w} (toRingCat Y.J Y.O)}
-    {Ci : SheafOfModules.{w} (toRingCat Z.J Z.O)} (s : P ⊗ Q ⟶ R)
+    {P Q R : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat X.J X.O)} {Bi : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
+    {Ci : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat Z.J Z.O)} (s : P ⊗ Q ⟶ R)
     (b : Bi ⟶ (toposDirectImageModules φ).obj Q) (a : Ci ⟶ (toposDirectImageModules ψ).obj Bi) :
     ((toposDirectImageModules ψ).obj ((toposDirectImageModules φ).obj P) ◁ a ≫
         Stacks.MonoidalGraded.mapMul (toposDirectImageModules ψ)
@@ -312,7 +314,7 @@ theorem whiskerLeft_comp_mapMul_comp_toposDirectImageCompIso
     (a ≫ (toposDirectImageModules ψ).map b) _).trans ?_
   simp only [MonoidalCategory.whiskerLeft_comp, Category.assoc]
 
-variable (A : DifferentialGradedAlgebra.{w, w} (toRingCat X.J X.O))
+variable (A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat X.J X.O))
 
 /-- The multiplication of `ψ_*φ_*A`, followed by the comparison, is the tensor product of the
 comparisons followed by the multiplication of `χ_*A`, as morphisms out of the tensor product. -/
@@ -393,8 +395,8 @@ theorem isUnital_toposPushforwardAlgebraCompHom :
   rw [h1, oneHom_toposPushforwardAlgebra (toposDirectImageModules χ) A]
   exact mapOne_mapOne_comp_toposDirectImageCompIso φ ψ χ τ hτ _
 
-variable {B : DifferentialGradedAlgebra.{w, w} (toRingCat Y.J Y.O)}
-  {C : DifferentialGradedAlgebra.{w, w} (toRingCat Z.J Z.O)}
+variable {B : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
+  {C : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat Z.J Z.O)}
   (φa : B ⟶ toposPushforwardAlgebra (toposDirectImageModules φ) A)
   (ψa : C ⟶ toposPushforwardAlgebra (toposDirectImageModules ψ) B)
 
@@ -526,8 +528,8 @@ end Composition
 
 section LiteralComposite
 
-variable {X : RingedSite.{u₁, v₁, w}} {Y : RingedSite.{u₂, v₂, w}}
-  {Z : RingedSite.{u₃, v₃, w}}
+variable {X : AlgebraicGeometry.RingedSite.{u₁, v₁, w}} {Y : AlgebraicGeometry.RingedSite.{u₂, v₂, w}}
+  {Z : AlgebraicGeometry.RingedSite.{u₃, v₃, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (CategoryTheory.forget RingCat.{w})]
   [X.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
@@ -562,7 +564,7 @@ structure map of `g ∘ f`: on underlying sheaves of sets the structure map of a
 theorem fSharpSetComp_comp_compToposPushforwardIso :
     fSharpSetComp f.toModulesHom g.toModulesHom ≫
         (compToposPushforwardIso f g).hom.app
-          (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) =
+          (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) =
       fSharpSet (g.comp f).toModulesHom :=
   (Category.comp_id _).trans (AlgebraicGeometry.RingedToposHom.comp_fSharpRing_underlying g f).symm
 
@@ -581,9 +583,9 @@ instance isMonoidal_toposDirectImageModulesCompIso_hom :
     NatTrans.IsMonoidal (toposDirectImageModulesCompIso f g).hom :=
   isMonoidal_toposDirectImageCompIso_hom _ _ _ _ _
 
-variable (A : DifferentialGradedAlgebra.{w, w} (toRingCat X.J X.O))
-  {B : DifferentialGradedAlgebra.{w, w} (toRingCat Y.J Y.O)}
-  {C : DifferentialGradedAlgebra.{w, w} (toRingCat Z.J Z.O)}
+variable (A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat X.J X.O))
+  {B : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
+  {C : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat Z.J Z.O)}
   (φa : B ⟶ toposPushforwardAlgebra (toposDirectImageModules f.toModulesHom) A)
   (ψa : C ⟶ toposPushforwardAlgebra (toposDirectImageModules g.toModulesHom) B)
 
@@ -608,11 +610,11 @@ omit [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify X.J AddCommGrp
 /-- The comparison in the composite structure homomorphism is the identity on underlying sheaves
 of sets. -/
 theorem moduleSheafFunctor_map_toposDirectImageModulesCompIso_hom_app
-    (M : SheafOfModules.{w} (toRingCat X.J X.O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+    (M : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat X.J X.O)) :
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
         ((toposDirectImageModulesCompIso f g).hom.app M) =
       𝟙 ((g.comp f).toModulesHom.toToposHom.pushforward.obj
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)) :=
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)) :=
   moduleSheafFunctor_map_pushforwardModulesCompIso_hom_app _ _ _ _ _ M
 
 variable {φa ψa}
@@ -651,3 +653,4 @@ theorem toposPushforwardRingedCompIso_hom_app_f (hφa : φa.IsUnital) (hψa : ψ
 end LiteralComposite
 
 end SheafOfModules.DifferentialGradedModule
+end Stacks

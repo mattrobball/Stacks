@@ -59,6 +59,7 @@ kernel is annihilated by the maximal ideal, by factoring such a quotient into sm
 * [Stacks Project, Tag 0DYG](https://stacks.math.columbia.edu/tag/0DYG)
 -/
 
+namespace Stacks
 @[expose] public section
 
 section
@@ -542,3 +543,4 @@ end
 end
 
 end
+end Stacks

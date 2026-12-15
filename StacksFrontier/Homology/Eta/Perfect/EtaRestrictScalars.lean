@@ -48,7 +48,7 @@ from `LinearEquiv.toModuleIso`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory EtaPow Stacks.Eta.GoodBaseChange
+open CategoryTheory _root_.Stacks.EtaPow Stacks.Eta.GoodBaseChange
 
 open scoped TensorProduct
 

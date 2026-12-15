@@ -62,16 +62,18 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 084U](https://stacks.math.columbia.edu/tag/084U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.LimitSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (A : LimitSituation B S hS hZ X) {U₀ : BigAffineFppf B S hS}
     {f₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj U₀) ⟶ A.system.obj (op A.base)}
     (C : AffineChartSystem B S hS (op A.base) A.system U₀ f₀)
@@ -88,7 +90,7 @@ theorem isStagesColimit_chartAppTop :
       (fun (i j : A.Stages) (h : i ≤ j) x =>
         ((stagesSchemeDiagram A C).map (homOfLE h).op).appTop.hom x)
       (fun (i : A.Stages) x => ((stagesSchemeCone A C L).π.app (op i)).appTop.hom x) := by
-  have : ∀ a : (A.Stages)ᵒᵖ, IsAffine ((stagesSchemeDiagram A C).obj a) :=
+  have : ∀ a : (A.Stages)ᵒᵖ, AlgebraicGeometry.IsAffine ((stagesSchemeDiagram A C).obj a) :=
     fun a => isAffine_stagesSchemeDiagram_obj A C a
   exact isStagesColimit_appTop_of_isAffine_of_isLimit_of_directed
     (stagesSchemeDiagram A C) (stagesSchemeCone A C L) (isLimit_stagesSchemeCone A C L)
@@ -113,3 +115,4 @@ theorem exists_ge_chartAppTop_eq (i : A.Stages)
 end AlgebraicGeometry.Space.LimitSituation
 
 end
+end Stacks

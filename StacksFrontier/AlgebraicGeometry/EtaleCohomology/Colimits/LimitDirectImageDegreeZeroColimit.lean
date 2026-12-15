@@ -58,8 +58,8 @@ Tags covered: none.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -105,7 +105,7 @@ theorem mapTranspose_hom_app (F : EtaleSheafSystem D AddCommGrpCat.{max u v + 1}
   have h1 : F.map a = (inverseImageIsoPullbackAb (D.map a)).hom.app (F.obj j) ≫
       systemTransitionMap F a := by
     rw [systemTransitionMap_eq, Iso.hom_inv_id_app_assoc]
-  have h2 := Adjunction.homEquiv_leftAdjointUniq_hom_app_comp (smallEtaleAdjunctionAb (D.map a))
+  have h2 := CategoryTheory.Adjunction.homEquiv_leftAdjointUniq_hom_app_comp (smallEtaleAdjunctionAb (D.map a))
     (etaleAbelianInverseImageDirectImageAdj.{max u v, max u v + 1} (D.map a))
     (systemTransitionMap F a)
   exact congrArg (fun z : F.obj j ⟶ (smallEtalePushforwardAb (D.map a)).obj (F.obj i) =>
@@ -351,7 +351,7 @@ theorem existsUnique_directImage_desc [∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffi
   have hsmall : Small.{max u v} ↥(Set.range DS.obj ∪ {cS.pt} : Set Scheme.{max u v}) := by
     have : Small.{max u v} ↥(Set.range DS.obj) := small_range _
     infer_instance
-  obtain ⟨B, hB⟩ := BigEtaleSite.exists_contains_of_small
+  obtain ⟨B, hB⟩ := AlgebraicGeometry.BigEtaleSite.exists_contains_of_small
     (Set.range DS.obj ∪ {cS.pt} : Set Scheme.{max u v})
   obtain ⟨χ, hχ, hχu⟩ := AffineLimitCohomology.isDirectImageDescent_of_levelBaseChange DS cS B
     (fun i => hB _ (Or.inl ⟨i, rfl⟩)) (hB _ (Or.inr rfl)) hcS

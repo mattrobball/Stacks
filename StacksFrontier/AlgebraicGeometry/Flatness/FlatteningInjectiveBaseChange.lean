@@ -48,23 +48,25 @@ into `Ass_{X/S}(F)`, hence lifts to `X'`, and the two lifts agree over `S`.
 * [Stacks Project, Tag 05PD](https://stacks.math.columbia.edu/tag/05PD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The morphism `X' ×_S T ⟶ X ×_S T` induced by a morphism `g : X' ⟶ X` over `S`. -/
-noncomputable def compBaseChangeMap {X' X S T : Scheme.{u}} (f : X ⟶ S) (g : X' ⟶ X) (h : T ⟶ S) :
-    pullback (g ≫ f) h ⟶ pullback f h :=
+noncomputable def compBaseChangeMap {X' X S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : X' ⟶ X) (h : T ⟶ S) :
+    Limits.pullback (g ≫ f) h ⟶ Limits.pullback f h :=
   pullback.lift (pullback.fst (g ≫ f) h ≫ g) (pullback.snd (g ≫ f) h)
     (by rw [Category.assoc, pullback.condition])
 
 /-- The square formed by `compBaseChangeMap f g h` and the first projections over `g` is a pullback
 square: base changing `g` along `h` is base changing it along `X ×_S T ⟶ X`. -/
-theorem isPullback_baseChangeMap {X' X S T : Scheme.{u}} (f : X ⟶ S) (g : X' ⟶ X) (h : T ⟶ S) :
+theorem isPullback_baseChangeMap {X' X S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : X' ⟶ X) (h : T ⟶ S) :
     IsPullback (compBaseChangeMap f g h) (pullback.fst (g ≫ f) h) (pullback.fst f h) g := by
   refine IsPullback.of_right (h₁₂ := pullback.snd f h) (h₂₂ := f) (v₁₃ := h) ?_
     (pullback.lift_fst _ _ _) (IsPullback.of_hasPullback f h).flip
@@ -72,14 +74,14 @@ theorem isPullback_baseChangeMap {X' X S T : Scheme.{u}} (f : X ⟶ S) (g : X' �
     (IsPullback.of_hasPullback (g ≫ f) h).flip
 
 /-- The base change of a flat morphism is flat. -/
-theorem flat_baseChangeMap {X' X S T : Scheme.{u}} (f : X ⟶ S) (g : X' ⟶ X) [Flat g]
-    (h : T ⟶ S) : Flat (compBaseChangeMap f g h) :=
-  MorphismProperty.of_isPullback (isPullback_baseChangeMap f g h).flip (inferInstance : Flat g)
+theorem flat_baseChangeMap {X' X S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : X' ⟶ X) [AlgebraicGeometry.Flat g]
+    (h : T ⟶ S) : AlgebraicGeometry.Flat (compBaseChangeMap f g h) :=
+  MorphismProperty.of_isPullback (isPullback_baseChangeMap f g h).flip (inferInstance : AlgebraicGeometry.Flat g)
 
 /-- The pullback of a module of finite type is of finite type, at the shape an `X.Modules`
 presents. -/
-theorem isFiniteType_modulePullback {X Y : Scheme.{u}} (f : X ⟶ Y) (F : Y.Modules)
-    [F.IsFiniteType] : ((Scheme.Modules.pullback f).obj F).IsFiniteType :=
+theorem isFiniteType_modulePullback {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (F : Y.Modules)
+    [F.IsFiniteType] : ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F).IsFiniteType :=
   @SheafOfModules.pullback_isFiniteType _ _ f.toLRSHom.toShHom F
     (show F.IsFiniteType from inferInstance)
 
@@ -87,19 +89,20 @@ theorem isFiniteType_modulePullback {X Y : Scheme.{u}} (f : X ⟶ Y) (F : Y.Modu
 contains the relative assassin `Ass_{X/S}(F)`, then after any base change `h : T ⟶ S` the image
 of the induced morphism `X' ×_S T ⟶ X ×_S T` contains the relative assassin of the base-changed
 module. -/
-theorem relativeAssassin_baseChange_subset_range {X' X S : Scheme.{u}} (f : X ⟶ S) (g : X' ⟶ X)
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent]
+theorem relativeAssassin_baseChange_subset_range {X' X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : X' ⟶ X)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent]
     (hAss : Stacks.Divisors.relativeAssassin f F ⊆ Set.range g.base)
-    (T : Scheme.{u}) (h : T ⟶ S) :
+    (T : AlgebraicGeometry.Scheme.{u}) (h : T ⟶ S) :
     Stacks.Divisors.relativeAssassin (pullback.snd f h)
-        ((Scheme.Modules.pullback (pullback.fst f h)).obj F) ⊆
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f h)).obj F) ⊆
       Set.range (compBaseChangeMap f g h).base := by
   intro z hz
   obtain ⟨x', hx'⟩ := hAss (relativeAssassin_pullback_subset_preimage f h F hz)
-  obtain ⟨w, _, hw⟩ := Scheme.exists_preimage_of_isPullback
+  obtain ⟨w, _, hw⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback
     (isPullback_baseChangeMap f g h).flip x' z hx'
   exact ⟨w, hw⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

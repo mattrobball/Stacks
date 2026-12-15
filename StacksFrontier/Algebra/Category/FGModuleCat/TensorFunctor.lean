@@ -30,11 +30,13 @@ monoidal `tensorLeft`; `W` may be much larger than the modules it is tensored wi
   module whenever `W` is.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TensorProduct
 
 namespace FGModuleCat
+open scoped _root_.FGModuleCat
 
 universe u u₂
 
@@ -85,3 +87,4 @@ instance finite_tensorFunctor_obj_rankOne [Module.Finite R W] :
 end FGModuleCat
 
 end
+end Stacks

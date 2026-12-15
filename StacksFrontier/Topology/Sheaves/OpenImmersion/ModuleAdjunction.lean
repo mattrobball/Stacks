@@ -72,6 +72,7 @@ construction with Mathlib's abstract left adjoint.
 
 @[expose] public section
 
+namespace Stacks
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 
 
@@ -189,3 +190,4 @@ theorem jShriek_adjunctions :
     Nonempty (jpShriek X U ⊣ restPMod X U) ∧
     Nonempty (jShriek00A7 X U ⊣ restMod X U) :=
   ⟨⟨jpShriekAdjunction X U⟩, ⟨jShriekAdjunction X U⟩⟩
+end Stacks

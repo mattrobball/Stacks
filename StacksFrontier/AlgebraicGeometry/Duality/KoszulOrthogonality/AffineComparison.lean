@@ -100,8 +100,8 @@ whose carrier is only definitionally `A`, while it succeeds at an opaque `R`.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -125,7 +125,7 @@ theorem isZero_restrictFunctor_homology_of_isZero_derivedRestrict
     IsZero ((Scheme.Modules.restrictFunctor j).obj
       ((DerivedCategory.homologyFunctor Y.Modules m).obj M)) :=
   IsZero.of_iso ((DerivedCategory.homologyFunctor X.Modules m).map_isZero hM)
-    (((Scheme.Modules.restrictFunctor j).mapDerivedCategoryHomologyIso m).app M).symm
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor j) m)).app M).symm
 
 /-- **Restriction along an open immersion preserves quasi-coherent cohomology.** Restriction is
 exact, so it commutes with cohomology, and the restriction of a quasi-coherent module is
@@ -138,7 +138,7 @@ theorem derivedCategoryB_derivedRestrict {X Y : Scheme.{u}} (j : X ⟶ Y) [IsOpe
       (SheafOfModules.isQuasicoherent X.ringCatSheaf) ((derivedRestrict j).obj E) := by
   intro n
   refine (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso
-    (((Scheme.Modules.restrictFunctor j).mapDerivedCategoryHomologyIso n).app E).symm ?_
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor j) n)).app E).symm ?_
   have : ((DerivedCategory.homologyFunctor Y.Modules n).obj E).IsQuasicoherent := hE n
   exact (inferInstance : ((Scheme.Modules.restrictFunctor j).obj
     ((DerivedCategory.homologyFunctor Y.Modules n).obj E)).IsQuasicoherent)
@@ -152,15 +152,15 @@ namespace AlgebraicGeometry
 /-- **The objects of `D(𝒪_X)` with quasi-coherent cohomology are closed under cones.** The
 quasi-coherent modules are a weak Serre subcategory, so the objects of the derived category whose
 cohomology lies in it form a triangulated subcategory. -/
-theorem derivedCategoryB_obj₃_of_distTriang {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.derivedCategoryB_obj₃_of_distTriang {X : Scheme.{u}}
     (T : Triangle (DerivedCategory X.Modules)) (hT : T ∈ distTriang (DerivedCategory X.Modules))
-    (h₁ : DerivedCategoryB.derivedCategoryB (A := X.Modules)
+    (h₁ : Stacks.DerivedCategoryB.derivedCategoryB (A := X.Modules)
       (SheafOfModules.isQuasicoherent X.ringCatSheaf) T.obj₁)
-    (h₂ : DerivedCategoryB.derivedCategoryB (A := X.Modules)
+    (h₂ : Stacks.DerivedCategoryB.derivedCategoryB (A := X.Modules)
       (SheafOfModules.isQuasicoherent X.ringCatSheaf) T.obj₂) :
-    DerivedCategoryB.derivedCategoryB (A := X.Modules)
+    Stacks.DerivedCategoryB.derivedCategoryB (A := X.Modules)
       (SheafOfModules.isQuasicoherent X.ringCatSheaf) T.obj₃ := by
-  have hiso := DerivedCategoryB.derivedCategoryB_isClosedUnderIsomorphisms
+  have hiso := Stacks.DerivedCategoryB.derivedCategoryB_isClosedUnderIsomorphisms
     (A := X.Modules) (SheafOfModules.isQuasicoherent X.ringCatSheaf)
     (Stacks.AlgebraicGeometry.QuasicoherentWeakSerre.isQuasicoherent_isWeakSerre X)
   exact ObjectProperty.ext_of_isTriangulatedClosed₃ _ T hT h₁ h₂
@@ -182,13 +182,13 @@ Derived sheafification `(tilde.functor R).mapDerivedCategory` is fully faithful 
 termwise sheafification by `AlgebraicGeometry.derivedTildeFactors`; so a morphism out of a shift
 of `Q C` is carried to a morphism out of the corresponding shift of the sheafified complex, and
 faithfulness carries the vanishing back. -/
-theorem hom_eq_zero_of_hom_mapHomologicalComplex_eq_zero (R : CommRingCat.{u})
+theorem _root_.Stacks.AlgebraicGeometry.hom_eq_zero_of_hom_mapHomologicalComplex_eq_zero (R : CommRingCat.{u})
     (C : CochainComplex (ModuleCat.{u} R) ℤ) (N : DerivedCategory (ModuleCat.{u} R))
-    (Z : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
+    (Z : (Stacks.DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
       (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory)
-    (e : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
+    (e : (Stacks.DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
         (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι.obj
-      ((derivedTilde R).obj N) ≅ Z.obj)
+      ((Stacks.AlgebraicGeometry.derivedTilde R).obj N) ≅ Z.obj)
     (n : ℤ)
     (h : ∀ g : (DerivedCategory.Q.obj
         (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj C))⟦n⟧ ⟶ Z.obj,
@@ -196,9 +196,9 @@ theorem hom_eq_zero_of_hom_mapHomologicalComplex_eq_zero (R : CommRingCat.{u})
     (g : (DerivedCategory.Q.obj C)⟦n⟧ ⟶ N) :
     g = 0 := by
   have hfaithful : (tilde.functor R).mapDerivedCategory.Faithful :=
-    Functor.Faithful.of_iso (derivedTildeCompι R)
+    Functor.Faithful.of_iso (Stacks.AlgebraicGeometry.derivedTildeCompι R)
   let δ : (tilde.functor R).mapDerivedCategory.obj N ≅ Z.obj :=
-    ((derivedTildeCompι R).app N).symm ≪≫ e
+    ((Stacks.AlgebraicGeometry.derivedTildeCompι R).app N).symm ≪≫ e
   let α : (tilde.functor R).mapDerivedCategory.obj ((DerivedCategory.Q.obj C)⟦n⟧) ≅
       (DerivedCategory.Q.obj
         (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj C))⟦n⟧ :=
@@ -211,10 +211,10 @@ theorem hom_eq_zero_of_hom_mapHomologicalComplex_eq_zero (R : CommRingCat.{u})
 /-- **The counit of the affine derived Spec–Γ adjunction is invertible**, derived sheafification
 being an equivalence. Stated at an opaque `R` so that instance synthesis succeeds; at a literal
 `CommRingCat.of A` it does not. -/
-theorem isIso_derivedTildeQuasicoherentAdjunction_counit_app (R : CommRingCat.{u})
-    (Z : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
+theorem _root_.Stacks.AlgebraicGeometry.isIso_derivedTildeQuasicoherentAdjunction_counit_app (R : CommRingCat.{u})
+    (Z : (Stacks.DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
       (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory) :
-    IsIso ((derivedTildeQuasicoherentAdjunction R).counit.app Z) :=
+    IsIso ((Stacks.AlgebraicGeometry.derivedTildeQuasicoherentAdjunction R).counit.app Z) :=
   inferInstance
 
 end AlgebraicGeometry
@@ -223,7 +223,7 @@ end AlgebraicGeometry
 
 section Pushforward
 
-open RingedSpaceModuleAdjunction Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 namespace DerivedCategoryB
 
@@ -231,19 +231,19 @@ variable {A : Type u₁} [Category.{v₁} A] [Abelian A] [HasDerivedCategory.{w�
 
 /-- **An object property holds of every cohomology object of `Q K` exactly when it holds of every
 cohomology object of the complex `K`.** -/
-theorem derivedCategoryB_q_obj_iff (P : ObjectProperty A) (hP : P.IsClosedUnderIsomorphisms)
+theorem _root_.Stacks.DerivedCategoryB.derivedCategoryB_q_obj_iff (P : ObjectProperty A) (hP : P.IsClosedUnderIsomorphisms)
     (K : CochainComplex A ℤ) :
-    DerivedCategoryB.derivedCategoryB P (DerivedCategory.Q.obj K) ↔
+    Stacks.DerivedCategoryB.derivedCategoryB P (DerivedCategory.Q.obj K) ↔
       ∀ n : ℤ, P (K.homology n) := by
   have := hP
   exact ⟨fun h n => P.prop_of_iso ((DerivedCategory.homologyFunctorFactors A n).app K) (h n),
     fun h n => P.prop_of_iso ((DerivedCategory.homologyFunctorFactors A n).app K).symm (h n)⟩
 
 /-- **`D_P(A)` is closed under isomorphism as soon as `P` is.** -/
-theorem derivedCategoryB_of_iso (P : ObjectProperty A) (hP : P.IsClosedUnderIsomorphisms)
+theorem _root_.Stacks.DerivedCategoryB.derivedCategoryB_of_iso (P : ObjectProperty A) (hP : P.IsClosedUnderIsomorphisms)
     {E F : DerivedCategory A} (e : E ≅ F)
-    (h : DerivedCategoryB.derivedCategoryB P E) :
-    DerivedCategoryB.derivedCategoryB P F := by
+    (h : Stacks.DerivedCategoryB.derivedCategoryB P E) :
+    Stacks.DerivedCategoryB.derivedCategoryB P F := by
   have := hP
   exact fun n => P.prop_of_iso ((DerivedCategory.homologyFunctor A n).mapIso e) (h n)
 
@@ -339,19 +339,19 @@ to objects with quasi-coherent cohomology sheaves.
 
 The tag is proved in the library at `CategoryTheory.HasDerivedCategory.standard`; this transports
 it by `Stacks.DerivedModel.derivedCategoryB_derivedPushforward_of_model`. -/
-theorem derivedCategoryB_derivedPushforward_of_qcqs {X S : Scheme.{u}} (g : X ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.derivedCategoryB_derivedPushforward_of_qcqs {X S : Scheme.{u}} (g : X ⟶ S)
     [QuasiCompact g] [QuasiSeparated g] (E : DerivedCategory X.Modules)
-    (hE : DerivedCategoryB.derivedCategoryB (A := X.Modules)
+    (hE : Stacks.DerivedCategoryB.derivedCategoryB (A := X.Modules)
       (SheafOfModules.isQuasicoherent X.ringCatSheaf) E) :
-    DerivedCategoryB.derivedCategoryB (A := S.Modules)
+    Stacks.DerivedCategoryB.derivedCategoryB (A := S.Modules)
       (SheafOfModules.isQuasicoherent S.ringCatSheaf)
       ((Stacks.Duality.derivedPushforward g).obj E) := by
   refine Stacks.DerivedModel.derivedCategoryB_derivedPushforward_of_model g.toLRSHom.toShHom
-    (Scheme.Modules.hasDerivedCategory X) (Scheme.Modules.hasDerivedCategory S)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) (Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory S)
     (HasDerivedCategory.standard _) (HasDerivedCategory.standard _)
     (SheafOfModules.isQuasicoherent X.ringCatSheaf) ?_
     (SheafOfModules.isQuasicoherent S.ringCatSheaf) ?_
-    (fun E₂ hE₂ => AlgebraicGeometry.isQuasicoherent_derivedPushforward g ⟨E₂, hE₂⟩) E hE
+    (fun E₂ hE₂ => Stacks.AlgebraicGeometry.isQuasicoherent_derivedPushforward g ⟨E₂, hE₂⟩) E hE
   · exact inferInstanceAs
       (SheafOfModules.isQuasicoherent X.ringCatSheaf).IsClosedUnderIsomorphisms
   · exact inferInstanceAs
@@ -436,7 +436,7 @@ theorem nonempty_homology_derivedTilde_iso {A : Type u} [CommRing A]
     Nonempty ((DerivedCategory.homologyFunctor (Spec (CommRingCat.of A)).Modules m).obj
         ((DerivedCategoryB.derivedCategoryB (A := (Spec (CommRingCat.of A)).Modules)
           (SheafOfModules.isQuasicoherent (Spec (CommRingCat.of A)).ringCatSheaf)).ι.obj
-            ((derivedTilde (CommRingCat.of A)).obj N)) ≅
+            ((AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj N)) ≅
       (tilde.functor (CommRingCat.of A)).obj
         ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) m).obj N)) := by
   have : (tilde.functor (CommRingCat.of A)).Additive :=
@@ -445,8 +445,8 @@ theorem nonempty_homology_derivedTilde_iso {A : Type u} [CommRing A]
     AlgebraicGeometry.tilde.preservesFiniteLimits _
   have : (tilde.functor (CommRingCat.of A)).IsLeftAdjoint := tilde.adjunction.isLeftAdjoint
   exact ⟨(DerivedCategory.homologyFunctor (Spec (CommRingCat.of A)).Modules m).mapIso
-      ((derivedTildeCompι (CommRingCat.of A)).app N) ≪≫
-    ((tilde.functor (CommRingCat.of A)).mapDerivedCategoryHomologyIso m).app N⟩
+      ((AlgebraicGeometry.derivedTildeCompι (CommRingCat.of A)).app N) ≪≫
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (tilde.functor (CommRingCat.of A)) m)).app N⟩
 
 /-! ### Detection on `Spec A` -/
 
@@ -478,15 +478,15 @@ theorem isZero_homology_of_forall_hom_koszulObject_eq_zero {A : Type u} [CommRin
   let Z : (DerivedCategoryB.derivedCategoryB (A := (Spec (CommRingCat.of A)).Modules)
     (SheafOfModules.isQuasicoherent (Spec (CommRingCat.of A)).ringCatSheaf)).FullSubcategory :=
     ⟨M, hM⟩
-  let N := (derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj Z
+  let N := (AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj Z
   have hcounit :=
     AlgebraicGeometry.isIso_derivedTildeQuasicoherentAdjunction_counit_app (CommRingCat.of A) Z
   let eZ : (DerivedCategoryB.derivedCategoryB (A := (Spec (CommRingCat.of A)).Modules)
       (SheafOfModules.isQuasicoherent (Spec (CommRingCat.of A)).ringCatSheaf)).ι.obj
-        ((derivedTilde (CommRingCat.of A)).obj N) ≅ Z.obj :=
+        ((AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj N) ≅ Z.obj :=
     (DerivedCategoryB.derivedCategoryB (A := (Spec (CommRingCat.of A)).Modules)
       (SheafOfModules.isQuasicoherent (Spec (CommRingCat.of A)).ringCatSheaf)).ι.mapIso
-        (asIso ((derivedTildeQuasicoherentAdjunction (CommRingCat.of A)).counit.app Z))
+        (asIso ((AlgebraicGeometry.derivedTildeQuasicoherentAdjunction (CommRingCat.of A)).counit.app Z))
   have hN : ∀ g : (derivedKoszul f)⟦-q⟧ ⟶ N, g = 0 :=
     fun g => AlgebraicGeometry.hom_eq_zero_of_hom_mapHomologicalComplex_eq_zero
       (CommRingCat.of A) ((Koszul.seqComplex f).extend ComplexShape.embeddingDownNat) N Z eZ

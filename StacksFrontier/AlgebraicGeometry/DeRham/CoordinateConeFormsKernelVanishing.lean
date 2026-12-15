@@ -38,25 +38,25 @@ variable {R : Type u} [CommRing R] {A : Type u} [CommRing A] [Algebra R A]
 
 /-- **The identification `M_g ≃ Ω_{A_g/R}` commutes with the transition maps of the Čech
 complex**: `M_{g_s} → M_{g_t}` becomes the restriction of forms along `A_{g_s} → A_{g_t}`. -/
-theorem locFormsEquiv_cechι {r : ℕ} (f : Fin r → A) (a : ℕ) {s t : Finset (Fin r)} (h : s ⊆ t)
-    (z : Cech.cechMod f (⋀[A]^a (Ω[A⁄R])) s) :
-    locFormsEquiv a (∏ i ∈ t, f i) (Cech.cechι f _ h z) =
-      formsₛₗ (Stacks.ProjConeChartForms.locMap (R := R) (Finset.prod_dvd_prod_of_subset s t f h))
-        a (locFormsEquiv a (∏ i ∈ s, f i) z) := by
+theorem _root_.Stacks.Cech.WeightedVariables.locFormsEquiv_cechι {r : ℕ} (f : Fin r → A) (a : ℕ) {s t : Finset (Fin r)} (h : s ⊆ t)
+    (z : Stacks.Cech.cechMod f (⋀[A]^a (Ω[A⁄R])) s) :
+    Stacks.Cech.WeightedVariables.locFormsEquiv a (∏ i ∈ t, f i) (Stacks.Cech.cechι f _ h z) =
+      Stacks.KaehlerDifferential.formsₛₗ (Stacks.ProjConeChartForms.locMap (R := R) (Finset.prod_dvd_prod_of_subset s t f h))
+        a (Stacks.Cech.WeightedVariables.locFormsEquiv a (∏ i ∈ s, f i) z) := by
   set S := ∏ i ∈ s, f i
   set T := ∏ i ∈ t, f i
   have hdiv : S ∣ T := Finset.prod_dvd_prod_of_subset s t f h
   -- the forms map along `A_S → A_T` on forms pulled back from `A`
   have hcomp : ∀ x : ⋀[A]^a (Ω[A⁄R]),
-      formsₛₗ (Stacks.ProjConeChartForms.locMap (R := R) hdiv) a
-        (mapExteriorPower R A (Localization.Away S) a x) =
-        mapExteriorPower R A (Localization.Away T) a x := by
+      Stacks.KaehlerDifferential.formsₛₗ (Stacks.ProjConeChartForms.locMap (R := R) hdiv) a
+        (Stacks.KaehlerDifferential.mapExteriorPower R A (Localization.Away S) a x) =
+        Stacks.KaehlerDifferential.mapExteriorPower R A (Localization.Away T) a x := by
     intro x
     have hc : (Stacks.ProjConeChartForms.locMap (R := R) hdiv).comp
         (IsScalarTower.toAlgHom R A (Localization.Away S)) =
         IsScalarTower.toAlgHom R A (Localization.Away T) :=
       AlgHom.ext fun b => Stacks.ProjConeChartForms.locMap_algebraMap (R := R) hdiv b
-    rw [← formsₛₗ_toAlgHom, formsₛₗ_comp, ← formsₛₗ_toAlgHom, hc]
+    rw [← Stacks.KaehlerDifferential.formsₛₗ_toAlgHom, Stacks.KaehlerDifferential.formsₛₗ_comp, ← Stacks.KaehlerDifferential.formsₛₗ_toAlgHom, hc]
   induction z using LocalizedModule.induction_on with
   | h m u =>
     have hu : IsUnit (algebraMap A (Localization.Away T) (u : A)) := by
@@ -75,12 +75,12 @@ theorem locFormsEquiv_cechι {r : ℕ} (f : Fin r → A) (a : ℕ) {s t : Finset
         LocalizedModule.mk m (1 : Submonoid.powers S) := by
       rw [LocalizedModule.smul'_mk]
       exact LocalizedModule.mk_cancel u m
-    have h2 : Cech.cechι f _ h ((u : A) • LocalizedModule.mk m u) =
+    have h2 : Stacks.Cech.cechι f _ h ((u : A) • LocalizedModule.mk m u) =
         LocalizedModule.mk m (1 : Submonoid.powers T) := by
       rw [h1]
-      exact Cech.cechι_mk f _ h m
-    rw [algebraMap_smul, ← LinearEquiv.map_smul, ← LinearMap.map_smul, h2, locFormsEquiv_mk,
-      locFormsEquiv_mk, map_smulₛₗ, hcomp, smul_smul]
+      exact Stacks.Cech.cechι_mk f _ h m
+    rw [algebraMap_smul, ← LinearEquiv.map_smul, ← LinearMap.map_smul, h2, Stacks.Cech.WeightedVariables.locFormsEquiv_mk,
+      Stacks.Cech.WeightedVariables.locFormsEquiv_mk, map_smulₛₗ, hcomp, smul_smul]
     congr 1
     rw [← Stacks.ProjConeChartForms.locMap_algebraMap (R := R) hdiv]
     have e : ((Stacks.ProjConeChartForms.locMap (R := R) hdiv :
@@ -285,7 +285,7 @@ end Stacks.ConeKernelSections
 
 namespace Stacks.DeRham.CoordinateCone
 
-open Cech.WeightedVariables Stacks.ProjConeChartForms Stacks.Truncation Stacks.Truncation.Chart
+open _root_.Cech.WeightedVariables Stacks.ProjConeChartForms Stacks.Truncation Stacks.Truncation.Chart
 open Stacks.AlgebraicGeometry.ProjAndSpec Stacks.AlgebraicGeometry.ProjAndSpecTruncation
 
 variable (R : Type u) [CommRing R] (m n : ℕ) (a : ℕ)
@@ -301,71 +301,71 @@ variable {R m n}
 
 /-- For `j ∈ t`, the product `∏_{k ∈ t} yₖ` is homogeneous of degree `|t \ {j}| + 1`. -/
 theorem prodY_mem {t : Finset (Fin n)} {j : Fin n} (hj : j ∈ t) :
-    (∏ k ∈ t, yVar R m n k) ∈ yGrading R m n ((∑ _i ∈ t.erase j, 1) + 1) :=
-  prod_yVar_mem_succ hj
+    (∏ k ∈ t, Cech.WeightedVariables.yVar R m n k) ∈ yGrading R m n ((∑ _i ∈ t.erase j, 1) + 1) :=
+  Cech.WeightedVariables.prod_yVar_mem_succ hj
 
 /-- The variable `yⱼ` is homogeneous of degree `1`. -/
-theorem yVar_mem_yGrading (j : Fin n) : yVar R m n j ∈ yGrading R m n 1 :=
-  yVar_mem R m n j
+theorem yVar_mem_yGrading (j : Fin n) : Cech.WeightedVariables.yVar R m n j ∈ yGrading R m n 1 :=
+  Cech.WeightedVariables.yVar_mem R m n j
 
 /-- The product `∏_{k ∈ s} yₖ` is homogeneous of degree `|s|`. -/
 theorem prod_yVar_mem_yGrading (s : Finset (Fin n)) :
-    (∏ k ∈ s, yVar R m n k) ∈ yGrading R m n (∑ _i ∈ s, 1) :=
-  prod_yVar_mem_natGrading s
+    (∏ k ∈ s, Cech.WeightedVariables.yVar R m n k) ∈ yGrading R m n (∑ _i ∈ s, 1) :=
+  Cech.WeightedVariables.prod_yVar_mem_natGrading s
 
 /-- The Laurent chart of the punctured cone over `D₊(∏_{j ∈ t} yⱼ)` is the one of
 `Cech.WeightedVariables.chartLaurent`: the forms of positive weight agree. -/
 theorem posForms_eq {t : Finset (Fin n)} {j : Fin n} (hj : j ∈ t) :
     PolynomialDeRham.Chart.posForms (laurentAlgEquiv (𝒜 := yGrading R m n) (yVar_mem_yGrading j)
-      (prod_yVar_mem_yGrading (t.erase j)) (yVar_mul_prod_erase hj)) a =
-    PolynomialDeRham.Chart.posForms (chartLaurent R m hj) a :=
+      (prod_yVar_mem_yGrading (t.erase j)) (Cech.WeightedVariables.yVar_mul_prod_erase hj)) a =
+    PolynomialDeRham.Chart.posForms (Cech.WeightedVariables.chartLaurent R m hj) a :=
   rfl
 
 /-- **The coordinates of a form on `L` over `D₊(∏_{j ∈ t} yⱼ)`**: the localized form of
 `Ω^a_{A/R}` it restricts to on the punctured cone. -/
 def formChart {t : Finset (Fin n)} {j : Fin n} (hj : j ∈ t)
-    (ω : Γ(Scheme.Hom.relativeDifferentialForms (coneToBase R m n) (a : ℤ),
-      chartOpen (yGrading R m n) (∏ k ∈ t, yVar R m n k))) :
-    Cech.cechMod (yVar R m n) (Forms R m n a) t :=
-  (locFormsEquiv a (∏ k ∈ t, yVar R m n k)).symm
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coneToBase R m n) (a : ℤ),
+      chartOpen (yGrading R m n) (∏ k ∈ t, Cech.WeightedVariables.yVar R m n k))) :
+    Cech.cechMod (Cech.WeightedVariables.yVar R m n) (Cech.WeightedVariables.Forms R m n a) t :=
+  (Cech.WeightedVariables.locFormsEquiv a (∏ k ∈ t, Cech.WeightedVariables.yVar R m n k)).symm
     (KaehlerDifferential.formsₛₗ (restrictAlg (𝒜 := yGrading R m n) (prodY_mem hj)) a
       (chartForms (𝒜 := yGrading R m n) (coneToBase R m n) rfl (prodY_mem hj) (Nat.add_one_pos _) a
         ω))
 
 /-- `formChart` of a form with given image under `chartForms`. -/
 private theorem formChart_eq_of_chartForms_eq {t : Finset (Fin n)} {j : Fin n} (hj : j ∈ t)
-    {ω : Γ(Scheme.Hom.relativeDifferentialForms (coneToBase R m n) (a : ℤ),
-      chartOpen (yGrading R m n) (∏ k ∈ t, yVar R m n k))}
+    {ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coneToBase R m n) (a : ℤ),
+      chartOpen (yGrading R m n) (∏ k ∈ t, Cech.WeightedVariables.yVar R m n k))}
     {η : _}
     (h : chartForms (𝒜 := yGrading R m n) (coneToBase R m n) rfl (prodY_mem hj)
       (Nat.add_one_pos _) a ω = η) :
-    formChart a hj ω = (locFormsEquiv a (∏ k ∈ t, yVar R m n k)).symm
+    formChart a hj ω = (Cech.WeightedVariables.locFormsEquiv a (∏ k ∈ t, Cech.WeightedVariables.yVar R m n k)).symm
       (KaehlerDifferential.formsₛₗ (restrictAlg (𝒜 := yGrading R m n) (prodY_mem hj)) a η) := by
   subst h
   rfl
 
 /-- `formChart` is additive. -/
 theorem formChart_add {t : Finset (Fin n)} {j : Fin n} (hj : j ∈ t)
-    (ω ω' : Γ(Scheme.Hom.relativeDifferentialForms (coneToBase R m n) (a : ℤ),
-      chartOpen (yGrading R m n) (∏ k ∈ t, yVar R m n k))) :
+    (ω ω' : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coneToBase R m n) (a : ℤ),
+      chartOpen (yGrading R m n) (∏ k ∈ t, Cech.WeightedVariables.yVar R m n k))) :
     formChart a hj (ω + ω') = formChart a hj ω + formChart a hj ω' := by
   refine (formChart_eq_of_chartForms_eq a hj (chartForms_add (𝒜 := yGrading R m n)
     (coneToBase R m n) rfl (prodY_mem hj) (Nat.add_one_pos _) a ω ω')).trans ?_
   unfold formChart
-  exact (congrArg (locFormsEquiv a (∏ k ∈ t, yVar R m n k)).symm (LinearMap.map_add _ _ _)).trans
+  exact (congrArg (Cech.WeightedVariables.locFormsEquiv a (∏ k ∈ t, Cech.WeightedVariables.yVar R m n k)).symm (LinearMap.map_add _ _ _)).trans
     (LinearEquiv.map_add _ _ _)
 
 /-- `formChart` as an additive map. -/
 def formChartHom {t : Finset (Fin n)} {j : Fin n} (hj : j ∈ t) :
-    Γ(Scheme.Hom.relativeDifferentialForms (coneToBase R m n) (a : ℤ),
-      chartOpen (yGrading R m n) (∏ k ∈ t, yVar R m n k)) →+
-    Cech.cechMod (yVar R m n) (Forms R m n a) t :=
+    Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coneToBase R m n) (a : ℤ),
+      chartOpen (yGrading R m n) (∏ k ∈ t, Cech.WeightedVariables.yVar R m n k)) →+
+    Cech.cechMod (Cech.WeightedVariables.yVar R m n) (Cech.WeightedVariables.Forms R m n a) t :=
   AddMonoidHom.mk' (formChart a hj) (formChart_add a hj)
 
 /-- `formChartHom` is `formChart`. -/
 theorem formChartHom_apply {t : Finset (Fin n)} {j : Fin n} (hj : j ∈ t)
-    (ω : Γ(Scheme.Hom.relativeDifferentialForms (coneToBase R m n) (a : ℤ),
-      chartOpen (yGrading R m n) (∏ k ∈ t, yVar R m n k))) :
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coneToBase R m n) (a : ℤ),
+      chartOpen (yGrading R m n) (∏ k ∈ t, Cech.WeightedVariables.yVar R m n k))) :
     formChartHom a hj ω = formChart a hj ω :=
   rfl
 
@@ -377,14 +377,14 @@ theorem formChart_injective {t : Finset (Fin n)} {j : Fin n} (hj : j ∈ t) :
   exact chartForms_injective (𝒜 := yGrading R m n) (coneToBase R m n) rfl (prodY_mem hj)
     (Nat.add_one_pos _) a (PolynomialDeRham.Chart.injective_formsₛₗ_restrict
       (restrictAlg_comp_polyAlgEquiv (𝒜 := yGrading R m n) (yVar_mem_yGrading j)
-        (prod_yVar_mem_yGrading (t.erase j)) (yVar_mul_prod_erase hj)) a
-      ((locFormsEquiv a _).symm.injective h))
+        (prod_yVar_mem_yGrading (t.erase j)) (Cech.WeightedVariables.yVar_mul_prod_erase hj)) a
+      ((Cech.WeightedVariables.locFormsEquiv a _).symm.injective h))
 
 open Stacks.ConeKernelSections in
 /-- **A section of `K` restricts to zero on the zero section**, in the chart. -/
 theorem formChart_kernel_zeroAlg {t : Finset (Fin n)} {j : Fin n} (hj : j ∈ t)
     (U : (coneBundle R m n).Opens)
-    (i : chartOpen (yGrading R m n) (∏ k ∈ t, yVar R m n k) ⟶
+    (i : chartOpen (yGrading R m n) (∏ k ∈ t, Cech.WeightedVariables.yVar R m n k) ⟶
       coneProjection R m n ⁻¹ᵁ U)
     (x : Γ(kernel ((Scheme.Modules.pushforward (coneProjection R m n)).map
       (coneFormsRestriction R m n (a : ℤ))), U)) :
@@ -399,28 +399,28 @@ theorem formChart_kernel_zeroAlg {t : Finset (Fin n)} {j : Fin n} (hj : j ∈ t)
 /-- **The coordinates of a section of `K` are forms of positive weight.** -/
 theorem formChart_kernel_mem {t : Finset (Fin n)} {j : Fin n} (hj : j ∈ t)
     (U : (coneBundle R m n).Opens)
-    (i : chartOpen (yGrading R m n) (∏ k ∈ t, yVar R m n k) ⟶
+    (i : chartOpen (yGrading R m n) (∏ k ∈ t, Cech.WeightedVariables.yVar R m n k) ⟶
       coneProjection R m n ⁻¹ᵁ U)
     (x : Γ(kernel ((Scheme.Modules.pushforward (coneProjection R m n)).map
       (coneFormsRestriction R m n (a : ℤ))), U)) :
     formChart a hj (Stacks.ConeKernelSections.restrictedKernelHom (coneProjection R m n)
-      (coneFormsRestriction R m n (a : ℤ)) U i x) ∈ posPart R m n a t := by
-  rw [mem_posPart_iff a hj, formChart_eq_of_chartForms_eq a hj rfl, LinearEquiv.apply_symm_apply]
+      (coneFormsRestriction R m n (a : ℤ)) U i x) ∈ Cech.WeightedVariables.posPart R m n a t := by
+  rw [Cech.WeightedVariables.mem_posPart_iff a hj, formChart_eq_of_chartForms_eq a hj rfl, LinearEquiv.apply_symm_apply]
   exact (posForms_eq a hj).le <| PolynomialDeRham.Chart.mem_posForms
     (restrictAlg_comp_polyAlgEquiv (𝒜 := yGrading R m n) (yVar_mem_yGrading j)
-      (prod_yVar_mem_yGrading (t.erase j)) (yVar_mul_prod_erase hj))
+      (prod_yVar_mem_yGrading (t.erase j)) (Cech.WeightedVariables.yVar_mul_prod_erase hj))
     (zeroAlg_comp_polyAlgEquiv (𝒜 := yGrading R m n) (yVar_mem_yGrading j)
-      (prod_yVar_mem_yGrading (t.erase j)) (yVar_mul_prod_erase hj))
+      (prod_yVar_mem_yGrading (t.erase j)) (Cech.WeightedVariables.yVar_mul_prod_erase hj))
     (formChart_kernel_zeroAlg a hj U i x)
 
 /-- **A form on a chart of the cone restricts to zero on the zero section exactly when its chart
 form does.** -/
 theorem comparison_app_eq_zero_iff {t : Finset (Fin n)} {j : Fin n} (hj : j ∈ t)
-    (ω : Γ(Scheme.Hom.relativeDifferentialForms (coneToBase R m n) (a : ℤ),
-      chartOpen (yGrading R m n) (∏ k ∈ t, yVar R m n k))) :
-    Scheme.Modules.Hom.app (Scheme.Hom.formsDirectImageComparison
-        (zeroSection (truncationConeData (yGrading R m n))) (coneToBase R m n) (a : ℤ))
-        (chartOpen (yGrading R m n) (∏ k ∈ t, yVar R m n k)) ω = 0 ↔
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coneToBase R m n) (a : ℤ),
+      chartOpen (yGrading R m n) (∏ k ∈ t, Cech.WeightedVariables.yVar R m n k))) :
+    Scheme.Modules.Hom.app (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison
+        (AlgebraicGeometry.ProjAndSpec.zeroSection (truncationConeData (yGrading R m n))) (coneToBase R m n) (a : ℤ))
+        (chartOpen (yGrading R m n) (∏ k ∈ t, Cech.WeightedVariables.yVar R m n k)) ω = 0 ↔
       KaehlerDifferential.formsₛₗ (zeroAlg (𝒜 := yGrading R m n) (prodY_mem hj)) a
         (chartForms (𝒜 := yGrading R m n) (coneToBase R m n) rfl (prodY_mem hj)
           (Nat.add_one_pos _) a ω) = 0 :=
@@ -429,32 +429,32 @@ theorem comparison_app_eq_zero_iff {t : Finset (Fin n)} {j : Fin n} (hj : j ∈ 
 /-- A Čech cochain in the positive part corresponds to a form of positive weight on the Laurent
 chart. -/
 theorem mem_posForms_of_mem_posPart {t : Finset (Fin n)} {j : Fin n} (hj : j ∈ t)
-    {z : Cech.cechMod (yVar R m n) (Forms R m n a) t} (hz : z ∈ posPart R m n a t) :
-    locFormsEquiv a (∏ k ∈ t, yVar R m n k) z ∈
+    {z : Cech.cechMod (Cech.WeightedVariables.yVar R m n) (Cech.WeightedVariables.Forms R m n a) t} (hz : z ∈ Cech.WeightedVariables.posPart R m n a t) :
+    Cech.WeightedVariables.locFormsEquiv a (∏ k ∈ t, Cech.WeightedVariables.yVar R m n k) z ∈
       PolynomialDeRham.Chart.posForms (laurentAlgEquiv (𝒜 := yGrading R m n) (yVar_mem_yGrading j)
-        (prod_yVar_mem_yGrading (t.erase j)) (yVar_mul_prod_erase hj)) a :=
-  (posForms_eq a hj).ge ((mem_posPart_iff a hj z).1 hz)
+        (prod_yVar_mem_yGrading (t.erase j)) (Cech.WeightedVariables.yVar_mul_prod_erase hj)) a :=
+  (posForms_eq a hj).ge ((Cech.WeightedVariables.mem_posPart_iff a hj z).1 hz)
 
 /-- **A form of positive weight on the punctured chart extends over the chart of the cone,
 vanishing on the zero section.** -/
 theorem exists_chart_form_of_mem_posPart {t : Finset (Fin n)} {j : Fin n} (hj : j ∈ t)
-    {z : Cech.cechMod (yVar R m n) (Forms R m n a) t} (hz : z ∈ posPart R m n a t) :
+    {z : Cech.cechMod (Cech.WeightedVariables.yVar R m n) (Cech.WeightedVariables.Forms R m n a) t} (hz : z ∈ Cech.WeightedVariables.posPart R m n a t) :
     ∃ ω₀, KaehlerDifferential.formsₛₗ (zeroAlg (𝒜 := yGrading R m n) (prodY_mem hj)) a ω₀ = 0 ∧
       KaehlerDifferential.formsₛₗ (restrictAlg (𝒜 := yGrading R m n) (prodY_mem hj)) a ω₀ =
-        locFormsEquiv a (∏ k ∈ t, yVar R m n k) z :=
+        Cech.WeightedVariables.locFormsEquiv a (∏ k ∈ t, Cech.WeightedVariables.yVar R m n k) z :=
   PolynomialDeRham.Chart.exists_of_mem_posForms
     (restrictAlg_comp_polyAlgEquiv (𝒜 := yGrading R m n) (yVar_mem_yGrading j)
-      (prod_yVar_mem_yGrading (t.erase j)) (yVar_mul_prod_erase hj))
+      (prod_yVar_mem_yGrading (t.erase j)) (Cech.WeightedVariables.yVar_mul_prod_erase hj))
     (zeroAlg_comp_polyAlgEquiv (𝒜 := yGrading R m n) (yVar_mem_yGrading j)
-      (prod_yVar_mem_yGrading (t.erase j)) (yVar_mul_prod_erase hj))
+      (prod_yVar_mem_yGrading (t.erase j)) (Cech.WeightedVariables.yVar_mul_prod_erase hj))
     (mem_posForms_of_mem_posPart a hj hz)
 
 /-- **Every form of positive weight is the coordinate of a form on the chart which vanishes on the
 zero section.** -/
 theorem exists_formChart_eq {t : Finset (Fin n)} {j : Fin n} (hj : j ∈ t)
-    (z : Cech.cechMod (yVar R m n) (Forms R m n a) t) (hz : z ∈ posPart R m n a t) :
-    ∃ ω : Γ(Scheme.Hom.relativeDifferentialForms (coneToBase R m n) (a : ℤ),
-        chartOpen (yGrading R m n) (∏ k ∈ t, yVar R m n k)),
+    (z : Cech.cechMod (Cech.WeightedVariables.yVar R m n) (Cech.WeightedVariables.Forms R m n a) t) (hz : z ∈ Cech.WeightedVariables.posPart R m n a t) :
+    ∃ ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coneToBase R m n) (a : ℤ),
+        chartOpen (yGrading R m n) (∏ k ∈ t, Cech.WeightedVariables.yVar R m n k)),
       KaehlerDifferential.formsₛₗ (zeroAlg (𝒜 := yGrading R m n) (prodY_mem hj)) a
         (chartForms (𝒜 := yGrading R m n) (coneToBase R m n) rfl (prodY_mem hj)
           (Nat.add_one_pos _) a ω) = 0 ∧ formChart a hj ω = z := by
@@ -464,17 +464,17 @@ theorem exists_formChart_eq {t : Finset (Fin n)} {j : Fin n} (hj : j ∈ t)
   refine ⟨e2.choose, (congrArg (KaehlerDifferential.formsₛₗ
     (zeroAlg (𝒜 := yGrading R m n) (prodY_mem hj)) a) e2.choose_spec).trans e.choose_spec.1, ?_⟩
   exact (formChart_eq_of_chartForms_eq a hj e2.choose_spec).trans
-    ((congrArg (locFormsEquiv a (∏ k ∈ t, yVar R m n k)).symm e.choose_spec.2).trans
+    ((congrArg (Cech.WeightedVariables.locFormsEquiv a (∏ k ∈ t, Cech.WeightedVariables.yVar R m n k)).symm e.choose_spec.2).trans
       (LinearEquiv.symm_apply_apply _ _))
 
 /-- **A form on the chart vanishing on the zero section is the restriction of a section of `K`**,
 when the chart is the whole preimage of the open. -/
 theorem exists_restrictedKernelHom_eq_of_zeroAlg {t : Finset (Fin n)} {j : Fin n} (hj : j ∈ t)
     (U : (coneBundle R m n).Opens)
-    (i : chartOpen (yGrading R m n) (∏ k ∈ t, yVar R m n k) ⟶ coneProjection R m n ⁻¹ᵁ U)
-    (hV : chartOpen (yGrading R m n) (∏ k ∈ t, yVar R m n k) = coneProjection R m n ⁻¹ᵁ U)
-    (ω : Γ(Scheme.Hom.relativeDifferentialForms (coneToBase R m n) (a : ℤ),
-        chartOpen (yGrading R m n) (∏ k ∈ t, yVar R m n k)))
+    (i : chartOpen (yGrading R m n) (∏ k ∈ t, Cech.WeightedVariables.yVar R m n k) ⟶ coneProjection R m n ⁻¹ᵁ U)
+    (hV : chartOpen (yGrading R m n) (∏ k ∈ t, Cech.WeightedVariables.yVar R m n k) = coneProjection R m n ⁻¹ᵁ U)
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coneToBase R m n) (a : ℤ),
+        chartOpen (yGrading R m n) (∏ k ∈ t, Cech.WeightedVariables.yVar R m n k)))
     (h0 : KaehlerDifferential.formsₛₗ (zeroAlg (𝒜 := yGrading R m n) (prodY_mem hj)) a
         (chartForms (𝒜 := yGrading R m n) (coneToBase R m n) rfl (prodY_mem hj)
           (Nat.add_one_pos _) a ω) = 0) :
@@ -488,9 +488,9 @@ theorem exists_restrictedKernelHom_eq_of_zeroAlg {t : Finset (Fin n)} {j : Fin n
 the whole preimage of the open. -/
 theorem exists_formChart_kernel_eq {t : Finset (Fin n)} {j : Fin n} (hj : j ∈ t)
     (U : (coneBundle R m n).Opens)
-    (i : chartOpen (yGrading R m n) (∏ k ∈ t, yVar R m n k) ⟶ coneProjection R m n ⁻¹ᵁ U)
-    (hV : chartOpen (yGrading R m n) (∏ k ∈ t, yVar R m n k) = coneProjection R m n ⁻¹ᵁ U)
-    (z : Cech.cechMod (yVar R m n) (Forms R m n a) t) (hz : z ∈ posPart R m n a t) :
+    (i : chartOpen (yGrading R m n) (∏ k ∈ t, Cech.WeightedVariables.yVar R m n k) ⟶ coneProjection R m n ⁻¹ᵁ U)
+    (hV : chartOpen (yGrading R m n) (∏ k ∈ t, Cech.WeightedVariables.yVar R m n k) = coneProjection R m n ⁻¹ᵁ U)
+    (z : Cech.cechMod (Cech.WeightedVariables.yVar R m n) (Cech.WeightedVariables.Forms R m n a) t) (hz : z ∈ Cech.WeightedVariables.posPart R m n a t) :
     ∃ x, formChart a hj (Stacks.ConeKernelSections.restrictedKernelHom (coneProjection R m n)
       (coneFormsRestriction R m n (a : ℤ)) U i x) = z := by
   obtain ⟨ω, h0, rfl⟩ := exists_formChart_eq a hj z hz
@@ -501,20 +501,20 @@ theorem exists_formChart_kernel_eq {t : Finset (Fin n)} {j : Fin n} (hj : j ∈ 
 the chart of `t ⊇ t'` is the transition map of the Čech complex on coordinates. -/
 theorem formChart_restrict {t' t : Finset (Fin n)} (hst : t' ⊆ t) {j' j : Fin n} (hj' : j' ∈ t')
     (hj : j ∈ t)
-    (hle : chartOpen (yGrading R m n) (∏ k ∈ t, yVar R m n k) ≤
-      chartOpen (yGrading R m n) (∏ k ∈ t', yVar R m n k))
-    (ω : Γ(Scheme.Hom.relativeDifferentialForms (coneToBase R m n) (a : ℤ),
-      chartOpen (yGrading R m n) (∏ k ∈ t', yVar R m n k))) :
-    formChart a hj ((Scheme.Hom.relativeDifferentialForms (coneToBase R m n) (a : ℤ)).presheaf.map
+    (hle : chartOpen (yGrading R m n) (∏ k ∈ t, Cech.WeightedVariables.yVar R m n k) ≤
+      chartOpen (yGrading R m n) (∏ k ∈ t', Cech.WeightedVariables.yVar R m n k))
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coneToBase R m n) (a : ℤ),
+      chartOpen (yGrading R m n) (∏ k ∈ t', Cech.WeightedVariables.yVar R m n k))) :
+    formChart a hj ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coneToBase R m n) (a : ℤ)).presheaf.map
         (homOfLE hle).op ω) =
-      Cech.cechι (yVar R m n) (Forms R m n a) hst (formChart a hj' ω) := by
-  have hx : (∏ k ∈ t, yVar R m n k) = (∏ k ∈ t', yVar R m n k) * ∏ k ∈ t \ t', yVar R m n k := by
+      Cech.cechι (Cech.WeightedVariables.yVar R m n) (Cech.WeightedVariables.Forms R m n a) hst (formChart a hj' ω) := by
+  have hx : (∏ k ∈ t, Cech.WeightedVariables.yVar R m n k) = (∏ k ∈ t', Cech.WeightedVariables.yVar R m n k) * ∏ k ∈ t \ t', Cech.WeightedVariables.yVar R m n k := by
     rw [← Finset.prod_sdiff hst, mul_comm]
   have key := chartForms_restrict (𝒜 := yGrading R m n) (coneToBase R m n) rfl (prodY_mem hj')
     (Nat.add_one_pos _) (prod_yVar_mem_yGrading (t \ t')) (prodY_mem hj) (Nat.add_one_pos _) hx
     hle a ω
-  refine (locFormsEquiv a (∏ k ∈ t, yVar R m n k)).injective ?_
-  rw [locFormsEquiv_cechι]
+  refine (Cech.WeightedVariables.locFormsEquiv a (∏ k ∈ t, Cech.WeightedVariables.yVar R m n k)).injective ?_
+  rw [Cech.WeightedVariables.locFormsEquiv_cechι]
   unfold formChart
   exact (LinearEquiv.apply_symm_apply _ _).trans ((congrArg
     (KaehlerDifferential.formsₛₗ (restrictAlg (𝒜 := yGrading R m n) (prodY_mem hj)) a) key).trans

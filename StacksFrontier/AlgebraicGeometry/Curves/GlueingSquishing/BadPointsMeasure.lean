@@ -166,7 +166,7 @@ the finite-length conclusion is then
 applied at the generic point `x` of that component. -/
 @[ega "IV 4.7.7" "special case"]
 theorem isFiniteLength_stalk_of_isClosed_of_forall_specializes_eq {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (F : X.Modules) [F.IsCoherent] {x : X}
+    [IsLocallyNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] {x : X}
     (hxsupp : x ∈ SheafOfModules.supp F) (hxclosed : IsClosed ({x} : Set X))
     (huniq : ∀ η : X, η ⤳ x → η ∈ SheafOfModules.supp F → η = x) :
     IsFiniteLength (X.presheaf.stalk x) (F.presheaf.stalk x) := by

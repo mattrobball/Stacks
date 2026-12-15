@@ -64,8 +64,8 @@ variable {X Y Z A B B' C : Scheme.{u}}
 
 /-- Composition of two blocks pushed forward from open and closed pieces of the parts, through
 the same piece `B` of `Y_M`: the pushforward of the composite. -/
-theorem comp_lof_prodHomPushforward (hA : RelativeDimension sA D) (hB : RelativeDimension sB M)
-    (hC : RelativeDimension sC F) (r s : ℤ)
+theorem comp_lof_prodHomPushforward (hA : AlgebraicGeometry.RelativeDimension sA D) (hB : AlgebraicGeometry.RelativeDimension sB M)
+    (hC : AlgebraicGeometry.RelativeDimension sC F) (r s : ℤ)
     (x : Correspondence (fieldChowSituation k) sA sB M r)
     (y : Correspondence (fieldChowSituation k) sB sC F s) :
     comp k sX sY sZ (canonicalDiagonalClassFamily k) r s
@@ -84,7 +84,7 @@ omit [IsProper sB] [IsSeparated sC] [IsOpenImmersion iC] in
 `B' ⊆ Y_{M'}` with disjoint images in `Y` vanishes. -/
 theorem comp_lof_prodHomPushforward_of_disjoint
     (hdisj : ∀ (p : B) (q : B'), (iB ≫ (dimPart sY M).ι) p ≠ (iB' ≫ (dimPart sY M').ι) q)
-    (hA : RelativeDimension sA D) (hB : RelativeDimension sB M) (r s : ℤ)
+    (hA : AlgebraicGeometry.RelativeDimension sA D) (hB : AlgebraicGeometry.RelativeDimension sB M) (r s : ℤ)
     (x : Correspondence (fieldChowSituation k) sA sB M r)
     (y : Correspondence (fieldChowSituation k) sB' sC F s) :
     comp k sX sY sZ (canonicalDiagonalClassFamily k) r s
@@ -112,12 +112,12 @@ theorem comp_lof_prodHomPushforward_tensorBlock {A A' B₁ B₁' C₁ C₁' : Sc
     [Smooth sA] [IsSeparated sA] [Smooth sA'] [IsSeparated sA'] [Smooth sB₁] [IsSeparated sB₁]
     [IsProper sB₁] [Smooth sB₁'] [IsSeparated sB₁'] [IsProper sB₁'] [Smooth sC₁]
     [IsSeparated sC₁] [Smooth sC₁'] [IsSeparated sC₁']
-    {d d' e e' f f' : ℕ} (hA : RelativeDimension sA d) (hA' : RelativeDimension sA' d')
-    (hB : RelativeDimension sB₁ e) (hB' : RelativeDimension sB₁' e')
-    (hC : RelativeDimension sC₁ f) (hC' : RelativeDimension sC₁' f')
-    (hP : RelativeDimension (prodBase sA sA') (d + d'))
-    (hQ : RelativeDimension (prodBase sB₁ sB₁') (e + e'))
-    (hR : RelativeDimension (prodBase sC₁ sC₁') (f + f'))
+    {d d' e e' f f' : ℕ} (hA : AlgebraicGeometry.RelativeDimension sA d) (hA' : AlgebraicGeometry.RelativeDimension sA' d')
+    (hB : AlgebraicGeometry.RelativeDimension sB₁ e) (hB' : AlgebraicGeometry.RelativeDimension sB₁' e')
+    (hC : AlgebraicGeometry.RelativeDimension sC₁ f) (hC' : AlgebraicGeometry.RelativeDimension sC₁' f')
+    (hP : AlgebraicGeometry.RelativeDimension (prodBase sA sA') (d + d'))
+    (hQ : AlgebraicGeometry.RelativeDimension (prodBase sB₁ sB₁') (e + e'))
+    (hR : AlgebraicGeometry.RelativeDimension (prodBase sC₁ sC₁') (f + f'))
     (iA : Limits.pullback sA sA' ⟶ (dimPart sX (d + d')).toScheme) [IsOpenImmersion iA]
     [IsProper iA]
     (iB : Limits.pullback sB₁ sB₁' ⟶ (dimPart sY (e + e')).toScheme) [IsOpenImmersion iB]

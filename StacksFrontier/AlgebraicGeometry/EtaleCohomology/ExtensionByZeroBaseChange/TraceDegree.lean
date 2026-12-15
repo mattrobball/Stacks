@@ -37,23 +37,25 @@ pullback of a section `s` of `ℱ` each restriction is `s`, so the trace returns
 * [Stacks Project, Tag 03SH](https://stacks.math.columbia.edu/tag/03SH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) {T' T : B.Scheme} (f : T' ⟶ T) [Etale (B.inclusion.map f)]
-  [IsFinite (B.inclusion.map f)]
+variable (B : BigEtaleSite.{u}) {T' T : B.Scheme} (f : T' ⟶ T) [AlgebraicGeometry.Etale (B.inclusion.map f)]
+  [AlgebraicGeometry.IsFinite (B.inclusion.map f)]
 
 /-- The finiteness of `f`, read on the étale object of `T` it defines. -/
 instance isFinite_ofEtaleHom :
-    IsFinite (B.inclusion.map (SmallEtale.ofEtaleHom B f).obj.hom) :=
-  inferInstanceAs (IsFinite (B.inclusion.map f))
+    AlgebraicGeometry.IsFinite (B.inclusion.map (SmallEtale.ofEtaleHom B f).obj.hom) :=
+  inferInstanceAs (AlgebraicGeometry.IsFinite (B.inclusion.map f))
 
-omit [IsFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.IsFinite (B.inclusion.map f)] in
 /-- The graph of an étale object over `T'` is the unit of the adjunction between composition
 with `f` and base change along `f`. -/
 theorem smallEtaleGraph_ofEtaleHom_eq_unit (W : SmallEtale B T'.obj T'.property) :
@@ -73,7 +75,7 @@ theorem smallEtaleGraph_ofEtaleHom_eq_unit (W : SmallEtale B T'.obj T'.property)
     | exact (pullback.lift_fst _ _ _).symm
     | exact (pullback.lift_snd _ _ _).symm
 
-omit [IsFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.IsFinite (B.inclusion.map f)] in
 /-- Composition with `f` carries the graph of `W` to a section of the counit at the composite:
 the triangle identity of the adjunction between composition with `f` and base change. -/
 theorem map_smallEtaleGraph_comp_counit (W : SmallEtale B T'.obj T'.property) :
@@ -95,14 +97,14 @@ theorem unit_comp_abelianTrace_app_of_cover
     (hcov : ∀ z : ((smallEtaleBaseChange B (SmallEtale.ofEtaleHom B f).obj.hom).obj Q).obj.left.obj,
       ∃ i, z ∈ Set.range (B.inclusion.map
         (smallEtaleLiftGraph B T.obj T.property (SmallEtale.ofEtaleHom B f) Q (φ i)).hom.left))
-    (hd : Pairwise (fun i j => smallEtaleArrowsDisjoint B T.obj T.property
+    (hd : _root_.Pairwise (fun i j => smallEtaleArrowsDisjoint B T.obj T.property
       (SmallEtale.ofEtaleHom B f) Q (φ i) (φ j)))
     (t : F.obj.obj (op Q)) :
     ((smallEtalePostcomposePushforwardAdjunction B f AddCommGrpCat.{u + 1}).unit.app F ≫
         (abelianTrace B T.obj T.property (SmallEtale.ofEtaleHom B f)).app F).hom.app (op Q) t =
       Fintype.card ι • t := by
-  have : IsSeparated (B.inclusion.map (SmallEtale.ofEtaleHom B f).obj.hom) :=
-    IsSeparated.of_isAffineHom _
+  have : AlgebraicGeometry.IsSeparated (B.inclusion.map (SmallEtale.ofEtaleHom B f).obj.hom) :=
+    AlgebraicGeometry.IsSeparated.of_isAffineHom _
   let U := SmallEtale.ofEtaleHom B f
   let F' := (abelianRestriction B T.obj T.property U).obj F
   let adjE := abelianExtensionByZeroAdjunction B T.obj T.property U
@@ -110,7 +112,7 @@ theorem unit_comp_abelianTrace_app_of_cover
   let H := ((abelianExtensionByZero B T.obj T.property U).obj F').obj
   let u := ((smallEtalePostcomposePushforwardAdjunction B f AddCommGrpCat.{u + 1}).unit.app
     F).hom.app (op Q) t
-  have hsum := Presheaf.app_sum_eq_of_graphCover (smallEtalePostcompose B T.obj T.property U)
+  have hsum := CategoryTheory.Presheaf.app_sum_eq_of_graphCover (smallEtalePostcompose B T.obj T.property U)
     (smallEtaleBaseChange B U.obj.hom) (SmallEtale.topology B T'.obj T'.property) F'.obj
     F'.isSeparated H ((abelianExtensionByZeroToPushforward B T.obj T.property U).app F').hom
     (fun W => (adjE.unit.app F').hom.app (op W)) (smallEtaleGraph B T.obj T.property U)
@@ -201,3 +203,4 @@ theorem unit_comp_abelianTrace_eq_nsmul (d : ℕ)
 end AlgebraicGeometry
 
 end
+end Stacks

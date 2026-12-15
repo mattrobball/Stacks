@@ -82,18 +82,18 @@ public theorem algebraPushforward_pushforwardAlgebra {Y : Scheme.{u}} (q : Y ⟶
 /-- The structural map `g⁻¹ 𝒪_S ⟶ 𝒪_T` is adjoint to the comorphism `g.c`. -/
 public theorem unit_comp_map_inverseImageStructureMap :
     (TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat g.base).unit.app S.sheaf ≫
-        (TopCat.Sheaf.pushforward CommRingCat g.base).map (inverseImageStructureMap g) =
+        (TopCat.Sheaf.pushforward CommRingCat g.base).map (AlgebraicGeometry.inverseImageStructureMap g) =
       (⟨g.c⟩ : S.sheaf ⟶ (TopCat.Sheaf.pushforward CommRingCat g.base).obj T.sheaf) :=
   Eq.trans
     (Adjunction.homEquiv_apply (TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat g.base)
-      S.sheaf T.sheaf (inverseImageStructureMap g)).symm
+      S.sheaf T.sheaf (AlgebraicGeometry.inverseImageStructureMap g)).symm
     (((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat g.base).homEquiv
       S.sheaf T.sheaf).apply_symm_apply _)
 
 /-- The right adjoint produced by composing the two Mathlib adjunctions is the direct image of
 algebra sheaves. -/
 public noncomputable def rightIso :
-    Under.map (inverseImageStructureMap g) ⋙
+    Under.map (AlgebraicGeometry.inverseImageStructureMap g) ⋙
         Under.post (TopCat.Sheaf.pushforward CommRingCat g.base) ⋙
           Under.map ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat g.base).unit.app
             S.sheaf) ≅
@@ -103,7 +103,7 @@ public noncomputable def rightIso :
       (Eq.trans (congrArg (fun k ↦ (TopCat.Sheaf.pullbackPushforwardAdjunction
           CommRingCat g.base).unit.app S.sheaf ≫ k)
         ((TopCat.Sheaf.pushforward CommRingCat g.base).map_comp
-          (inverseImageStructureMap g) B.hom))
+          (AlgebraicGeometry.inverseImageStructureMap g) B.hom))
         (Eq.trans (Category.assoc _ _ _).symm
           (congrArg (fun k ↦ k ≫ (TopCat.Sheaf.pushforward CommRingCat g.base).map B.hom)
             (unit_comp_map_inverseImageStructureMap g)))))) (by
@@ -117,7 +117,7 @@ public noncomputable def algebraPullbackPushforwardAdjunction :
     algebraPullback g ⊣ algebraPushforward g :=
   ((Under.postAdjunctionLeft (Y := S.sheaf)
       (TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat g.base)).comp
-    (Under.mapPushoutAdj (inverseImageStructureMap g))).ofNatIsoRight (rightIso g)
+    (Under.mapPushoutAdj (AlgebraicGeometry.inverseImageStructureMap g))).ofNatIsoRight (rightIso g)
 
 /-- The bijection of the adjunction, read on underlying sheaves of rings: it is the bijection
 of the pullback--pushforward adjunction for sheaves of rings, applied to the restriction of the

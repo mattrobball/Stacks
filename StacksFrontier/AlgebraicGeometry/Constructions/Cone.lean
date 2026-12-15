@@ -44,15 +44,17 @@ The name `AbstractCone` avoids the clash with `CategoryTheory.Limits.Cone`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- The sum of a finitely supported family of homogeneous sections of a graded algebra on the
 ringed site of `S`, taken inside `π_* 𝒪_C`. -/
-public noncomputable def pushforwardHomogeneousSum {C S : Scheme.{u}} (π : C ⟶ S)
+public noncomputable def pushforwardHomogeneousSum {C S : AlgebraicGeometry.Scheme.{u}} (π : C ⟶ S)
     (A : SheafOfModules.GradedAlgebra S.ringCatSheaf)
     (ι : ∀ n, A.piece n ⟶ Stacks.Morphisms.pushforwardStructureSheaf π) (U : S.Opens) :
     (Π₀ n : ℤ, (A.piece n).val.obj (op U)) →+
@@ -62,13 +64,13 @@ public noncomputable def pushforwardHomogeneousSum {C S : Scheme.{u}} (π : C �
 /-- A cone over `S`: an affine morphism whose direct-image algebra is nonnegatively graded and
 has degree-zero part `𝒪_S`. -/
 @[stacks 062R "cones"]
-public structure AbstractCone (S : Scheme.{u}) where
+public structure AbstractCone (S : AlgebraicGeometry.Scheme.{u}) where
   /-- The total space. -/
-  C : Scheme.{u}
+  C : AlgebraicGeometry.Scheme.{u}
   /-- The projection to the base. -/
   π : C ⟶ S
   /-- The projection is affine. -/
-  isAffine : IsAffineHom π
+  isAffine : AlgebraicGeometry.IsAffineHom π
   /-- The homogeneous pieces and their multiplication. -/
   grading : SheafOfModules.GradedAlgebra S.ringCatSheaf
   /-- Inclusion of every homogeneous piece in `π_* 𝒪_C`. -/
@@ -114,7 +116,7 @@ namespace AbstractCone
 /-- A morphism of cones.  The map on direct images is the pullback on functions induced by the
 displayed morphism of total spaces. -/
 @[stacks 062R "morphisms of cones"]
-public structure Hom {S : Scheme.{u}} (X Y : AbstractCone S) where
+public structure Hom {S : AlgebraicGeometry.Scheme.{u}} (X Y : AbstractCone S) where
   /-- The morphism of total spaces. -/
   f : X.C ⟶ Y.C
   /-- The morphism lies over `S`. -/
@@ -133,3 +135,4 @@ public structure Hom {S : Scheme.{u}} (X Y : AbstractCone S) where
 end AbstractCone
 
 end AlgebraicGeometry
+end Stacks

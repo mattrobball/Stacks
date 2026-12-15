@@ -51,20 +51,23 @@ source's hypotheses, is
 * [Stacks Project, Tag 0BDP](https://stacks.math.columbia.edu/tag/0BDP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace SheafOfModules
+open scoped _root_.AlgebraicGeometry.SheafOfModules
 
 /-- The free module on `r` generators over a scheme is finite locally free: it is finite locally
 free of rank `r`, and a module of fixed finite rank is finite locally free. -/
-theorem isFiniteLocallyFree_free (T : Scheme.{u}) (r : ℕ) :
+theorem isFiniteLocallyFree_free (T : AlgebraicGeometry.Scheme.{u}) (r : ℕ) :
     IsFiniteLocallyFree.{u, u, u}
       (_root_.SheafOfModules.free (R := structureSheafRing T.toRingedSpace) (ULift.{u} (Fin r))) :=
   IsFiniteLocallyFreeOfRank.isFiniteLocallyFree
@@ -74,7 +77,7 @@ theorem isFiniteLocallyFree_free (T : Scheme.{u}) (r : ℕ) :
 end SheafOfModules
 
 /-- Pulling back along a composite of scheme morphisms is pulling back along each in turn. -/
-private noncomputable def modulePullbackIsoOfComp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+private noncomputable def modulePullbackIsoOfComp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (h : X ⟶ Z) (hfg : f ≫ g = h)
     (N : _root_.SheafOfModules.{u} (structureSheafRing Z.toRingedSpace)) :
     (modulePullback h.toLRSHom.toShHom).obj N ≅
@@ -90,9 +93,9 @@ to the free module on the same index type.
 
 This is the implication by which the fibrewise hypothesis of Stacks Tag 0EX7 puts every residue
 field of the base in the descent locus. -/
-theorem descendsFromBase_of_nonempty_iso_free {X S : Scheme.{u}} (f : X ⟶ S)
+theorem descendsFromBase_of_nonempty_iso_free {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (E : _root_.SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-    {T : Scheme.{u}} (g : T ⟶ S) (r : ℕ)
+    {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) (r : ℕ)
     (h : Nonempty ((modulePullback (pullback.fst f g).toLRSHom.toShHom).obj E ≅
       _root_.SheafOfModules.free (ULift.{u} (Fin r)))) :
     DescendsFromBase f E g :=
@@ -103,7 +106,7 @@ theorem descendsFromBase_of_nonempty_iso_free {X S : Scheme.{u}} (f : X ⟶ S)
 
 namespace IsDescentLocus
 
-variable {X S : Scheme.{u}} {f : X ⟶ S}
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
   {E : _root_.SheafOfModules.{u} (structureSheafRing X.toRingedSpace)} {Z : Over S}
 
 /-- **A descent locus containing every residue field of the base is surjective onto it.** If the
@@ -116,12 +119,12 @@ theorem range_hom_eq_univ_of_forall_descendsFromBase (hZ : IsDescentLocus f E Z)
   obtain ⟨k, hk⟩ := (hZ.factorsThrough_iff (S.fromSpecResidueField s)).2 (hs s)
   refine ⟨k (IsLocalRing.closedPoint (S.residueField s)), ?_⟩
   have hk' := congrArg
-    (fun m : Spec (S.residueField s) ⟶ S => m (IsLocalRing.closedPoint (S.residueField s))) hk
+    (fun m : AlgebraicGeometry.Spec (S.residueField s) ⟶ S => m (IsLocalRing.closedPoint (S.residueField s))) hk
   calc Z.hom (k (IsLocalRing.closedPoint (S.residueField s)))
       = (k ≫ Z.hom) (IsLocalRing.closedPoint (S.residueField s)) :=
-        (Scheme.Hom.comp_apply k Z.hom _).symm
+        (AlgebraicGeometry.Scheme.Hom.comp_apply k Z.hom _).symm
     _ = S.fromSpecResidueField s (IsLocalRing.closedPoint (S.residueField s)) := hk'
-    _ = s := Scheme.fromSpecResidueField_apply s _
+    _ = s := AlgebraicGeometry.Scheme.fromSpecResidueField_apply s _
 
 /-- **Over a reduced base, a descent locus containing every residue field is the whole base.**
 The locus is immersed with full image, hence a surjective closed immersion, and a surjective
@@ -129,15 +132,15 @@ closed immersion into a reduced scheme is an isomorphism.
 
 Reducedness is used only here, and it is the hypothesis of Stacks Tag 0EX7 that cannot be
 dropped: a surjective closed immersion into a non-reduced scheme need not be an isomorphism. -/
-theorem isIso_hom_of_forall_descendsFromBase (hZ : IsDescentLocus f E Z) [IsReduced S]
+theorem isIso_hom_of_forall_descendsFromBase (hZ : IsDescentLocus f E Z) [AlgebraicGeometry.IsReduced S]
     (hs : ∀ s : S, DescendsFromBase f E (S.fromSpecResidueField s)) :
     IsIso Z.hom := by
   have hrange := hZ.range_hom_eq_univ_of_forall_descendsFromBase hs
   have := hZ.isImmersion
-  have : IsClosedImmersion Z.hom :=
-    IsClosedImmersion.of_isPreimmersion Z.hom (hrange ▸ isClosed_univ)
-  have : Surjective Z.hom := ⟨Set.range_eq_univ.mp hrange⟩
-  exact isIso_of_isClosedImmersion_of_surjective Z.hom
+  have : AlgebraicGeometry.IsClosedImmersion Z.hom :=
+    AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion Z.hom (hrange ▸ isClosed_univ)
+  have : AlgebraicGeometry.Surjective Z.hom := ⟨Set.range_eq_univ.mp hrange⟩
+  exact AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective Z.hom
 
 /-- **A module descends from the base when its descent locus is the whole base.** An inverse of
 the structure morphism of the locus factors the identity of `S` through it, so the descent
@@ -165,7 +168,7 @@ theorem exists_finiteLocallyFree_iso_of_isIso_hom (hZ : IsDescentLocus f E Z) [I
 /-- **Stacks Tag 0EX7 for a given descent locus.** A finite locally free module whose
 restriction to every fibre of `f` is free of finite rank is the pullback of a finite locally free
 module on the reduced base `S`, provided the descent condition for it is represented by `Z`. -/
-theorem exists_finiteLocallyFree_iso_of_fiberwiseFree (hZ : IsDescentLocus f E Z) [IsReduced S]
+theorem exists_finiteLocallyFree_iso_of_fiberwiseFree (hZ : IsDescentLocus f E Z) [AlgebraicGeometry.IsReduced S]
     (hfiber : ∀ s : S, ∃ r : ℕ,
       Nonempty ((modulePullback
           (pullback.fst f (S.fromSpecResidueField s)).toLRSHom.toShHom).obj E ≅
@@ -187,10 +190,10 @@ pullback of `N` along `g`.
 This records that the representability hypothesis of
 `AlgebraicGeometry.exists_finiteLocallyFree_iso_of_fiberwiseFree` is implied by its conclusion,
 so assuming it is weaker than assuming what is to be proved. -/
-theorem hasDescentLocus_of_exists_finiteLocallyFree_iso {X S : Scheme.{u}} (f : X ⟶ S)
+theorem hasDescentLocus_of_exists_finiteLocallyFree_iso {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (E : _root_.SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
     (N : _root_.SheafOfModules.{u} (structureSheafRing S.toRingedSpace))
-    (hN : ∀ T : Scheme.{u}, ∀ g : T ⟶ S,
+    (hN : ∀ T : AlgebraicGeometry.Scheme.{u}, ∀ g : T ⟶ S,
       SheafOfModules.IsFiniteLocallyFree.{u, u, u}
         ((modulePullback g.toLRSHom.toShHom).obj N))
     (e : (modulePullback f.toLRSHom.toShHom).obj N ≅ E) :
@@ -215,9 +218,9 @@ No hypothesis on `f` is needed beyond that representability. For `f` flat, prope
 presentation and with `f_*𝒪_X = 𝒪_S` after every base change, representability is
 `AlgebraicGeometry.hasDescentLocus_of_flat_of_isProper`, and the resulting statement, Stacks
 Tag 0EX7, is `AlgebraicGeometry.exists_finiteLocallyFree_iso_of_fiberwiseFree_of_isReduced`. -/
-theorem exists_finiteLocallyFree_iso_of_fiberwiseFree {X S : Scheme.{u}} (f : X ⟶ S)
+theorem exists_finiteLocallyFree_iso_of_fiberwiseFree {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (E : _root_.SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-    (hD : HasDescentLocus f E) [IsReduced S]
+    (hD : HasDescentLocus f E) [AlgebraicGeometry.IsReduced S]
     (hfiber : ∀ s : S, ∃ r : ℕ,
       Nonempty ((modulePullback
           (pullback.fst f (S.fromSpecResidueField s)).toLRSHom.toShHom).obj E ≅
@@ -230,3 +233,4 @@ theorem exists_finiteLocallyFree_iso_of_fiberwiseFree {X S : Scheme.{u}} (f : X 
 end AlgebraicGeometry
 
 end
+end Stacks

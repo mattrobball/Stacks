@@ -35,18 +35,20 @@ pullback of an invertible `𝒪_Y`-module is invertible (Stacks 0B8L).  The comp
 * [Stacks Project, Tag 0B8L](https://stacks.math.columbia.edu/tag/0B8L)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **Stacks 03EL for algebraic spaces**: `f^*(M ⊗ N) ≅ f^*M ⊗ f^*N`. -/
@@ -83,3 +85,4 @@ theorem isInvertible_modulePullback (f : X ⟶ Y) (L : Modules.{u, u} B S hS Y.o
 end AlgebraicGeometry.Space
 
 end
+end Stacks

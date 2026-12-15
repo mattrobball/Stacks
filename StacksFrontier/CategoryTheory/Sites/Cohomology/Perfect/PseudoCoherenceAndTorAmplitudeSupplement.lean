@@ -30,13 +30,15 @@ The declarations below restate, under weaker hypotheses or at more general unive
 of this file whose statements are kept as they are above. Each carries the name of the declaration
 it generalizes with the suffix `_univ` (or `Univ` for a definition). -/
 
+namespace Stacks
 universe u v w m d
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, v, w})
 variable [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{m}]
@@ -64,3 +66,4 @@ end AlgebraicGeometry.RingedSite
 /-! ### Locally finite Tor dimension -/
 
 end
+end Stacks

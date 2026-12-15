@@ -74,7 +74,7 @@ universe u m
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}}
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
 
 /-- Pushouts of commutative algebras are computed on the underlying commutative rings: the
 forgetful functor preserves them. Both factors of the identification of `CommAlgCat A` with the
@@ -102,17 +102,17 @@ fully faithful inclusion, so it reflects fibre products; on the schemes the squa
 commutative rings. -/
 public theorem isPullback_affineSpecOver_map (B : BigSite τ S) (A : CommRingCat.{u})
     (f : Spec A ⟶ S)
-    {C₀ C₁ C₂ : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)}
+    {C₀ C₁ C₂ : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)}
     (iB : C₀ ⟶ C₁) (jB q : C₁ ⟶ C₂)
     (h : IsPushout
-      ((AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)).map iB)
-      ((AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)).map iB)
-      ((AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)).map jB)
-      ((AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)).map q)) :
+      ((AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).map iB)
+      ((AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).map iB)
+      ((AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).map jB)
+      ((AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).map q)) :
     IsPullback ((affineSpecOver B A f).map jB.op) ((affineSpecOver B A f).map q.op)
       ((affineSpecOver B A f).map iB.op) ((affineSpecOver B A f).map iB.op) := by
   have hD : iB ≫ jB = iB ≫ q :=
-    (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)).map_injective
+    (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).map_injective
       (by rw [Functor.map_comp, Functor.map_comp, h.w])
   refine IsPullback.of_map (B.toOver ⋙ Over.forget S) ?_ ?_
   · rw [← Functor.map_comp, ← Functor.map_comp, ← op_comp, ← op_comp, hD]
@@ -134,16 +134,16 @@ values of the sheaf, so it is independent of adequacy of the kernels on the site
 public theorem cechExactOn_affineSectionFunctor (B : BigSite τ S)
     (F : SheafOfModules.{max u m} B.structureSheaf)
     (A : CommRingCat.{u}) (f : Spec A ⟶ S)
-    (A' : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff))
-    (hsf : ∀ {C₀ C₁ : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)}
+    (A' : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff))
+    (hsf : ∀ {C₀ C₁ : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)}
       (iB : C₀ ⟶ C₁) (iA : A' ⟶ C₁),
       IsColimit (BinaryCofan.mk
-        ((AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)).map iB)
-        ((AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)).map iA)) →
+        ((AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).map iB)
+        ((AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).map iA)) →
       Presieve.IsSheafFor (F.val.presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{max u m})
         (Presieve.singleton ((affineSpecOver B A f).map iB.op))) :
     AdequateFunctor.CechExactOn
-      (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff))
+      (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff))
       (affineSectionFunctor B F A f) A' :=
   AdequateFunctor.cechExactOn_of_isSheafFor _ (affineSectionFunctor B F A f) A'
     (affineSpecOver B A f) (F.val.presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{max u m})
@@ -152,11 +152,11 @@ public theorem cechExactOn_affineSectionFunctor (B : BigSite τ S)
 
 /-- The spectra of the site algebras are affine. -/
 private instance isAffine_left_toOver_affineSpecOver (B : BigSite τ S) (A : CommRingCat.{u})
-    (f : Spec A ⟶ S) (C : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)) :
+    (f : Spec A ⟶ S) (C : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :
     IsAffine ((B.toOver.obj ((affineSpecOver B A f).obj (op C))).left) := by
   have he : (B.toOver.obj ((affineSpecOver B A f).obj (op C))).left =
       Spec (CommRingCat.of
-        ((AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)).obj C)) := rfl
+        ((AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).obj C)) := rfl
   rw [he]
   infer_instance
 
@@ -173,23 +173,23 @@ the base-changed morphisms `Spec (B ⊗_A A') → Spec B`, which is the shape in
 public theorem cechExactOn_affineSectionFunctor_of_isAffineSingletonSheaf (B : BigSite τ S)
     (F : SheafOfModules.{max u m} B.structureSheaf)
     (A : CommRingCat.{u}) (f : Spec A ⟶ S)
-    (A' : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff))
+    (A' : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff))
     (hF : IsAffineSingletonSheaf B
       (F.val.presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{max u m}))
-    (hflat : ∀ {C₀ C₁ : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)}
+    (hflat : ∀ {C₀ C₁ : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)}
       (iB : C₀ ⟶ C₁) (iA : A' ⟶ C₁),
       IsColimit (BinaryCofan.mk
-        ((AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)).map iB)
-        ((AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)).map iA)) →
+        ((AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).map iB)
+        ((AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).map iA)) →
       Flat ((B.toOver.map ((affineSpecOver B A f).map iB.op)).left))
-    (hsurj : ∀ {C₀ C₁ : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)}
+    (hsurj : ∀ {C₀ C₁ : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)}
       (iB : C₀ ⟶ C₁) (iA : A' ⟶ C₁),
       IsColimit (BinaryCofan.mk
-        ((AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)).map iB)
-        ((AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)).map iA)) →
+        ((AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).map iB)
+        ((AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).map iA)) →
       Surjective ((B.toOver.map ((affineSpecOver B A f).map iB.op)).left)) :
     AdequateFunctor.CechExactOn
-      (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff))
+      (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff))
       (affineSectionFunctor B F A f) A' :=
   cechExactOn_affineSectionFunctor B F A f A' fun iB iA hc =>
     hF _ (isAffine_left_toOver_affineSpecOver B A f _)

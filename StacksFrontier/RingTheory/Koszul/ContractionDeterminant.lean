@@ -71,6 +71,7 @@ acts first.
 * [Stacks Project, Tag 0622](https://stacks.math.columbia.edu/tag/0622)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped ExteriorAlgebra
@@ -190,3 +191,4 @@ theorem listContractionDual_dualBasis_apply_ιMulti {n : ℕ} (b : Module.Basis 
 end Koszul
 
 end
+end Stacks

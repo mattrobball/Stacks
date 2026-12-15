@@ -57,18 +57,18 @@ def extensionByZeroDirectImageRestrictIso (V : W.Opens)
 at `(V → W → X̄)_! (i|_V)_* G|_{i⁻¹ V}` for every finite intersection `V` of members of a finite
 family of opens of `W` covering `T`, then duality holds at `j_! i_* G`. -/
 theorem isDualityPerfect_of_cover (D : EtaleModules.{u, 0} (ZMod ℓ) X) {N : ℕ}
-    (t : Ext (unitSheaf (X := X) ℓ) D N →+ ZMod ℓ) (G : EtaleModules.{u, 0} (ZMod ℓ) T)
+    (t : Abelian.Ext (unitSheaf (X := X) ℓ) D N →+ ZMod ℓ) (G : EtaleModules.{u, 0} (ZMod ℓ) T)
     {ι : Type*} {s : Finset ι} (hs : s.Nonempty) (V : ι → W.Opens)
     (hcov : ∀ x : T, ∃ a ∈ s, i x ∈ V a)
-    (hvan : ∀ A : T.Opens, Subsingleton (Ext (unitSheaf (X := X) ℓ)
+    (hvan : ∀ A : T.Opens, Subsingleton (Abelian.Ext (unitSheaf (X := X) ℓ)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) j).obj
         ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj
         ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) A.ι).obj G))) (N + 1)))
-    (hloc : ∀ K ⊆ s, ∀ hK : K.Nonempty, Ext.IsDualityPerfect (unitSheaf (X := X) ℓ) D N t
+    (hloc : ∀ K ⊆ s, ∀ hK : K.Nonempty, CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := X) ℓ) D N t
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) ((K.inf' hK V).ι ≫ j)).obj
         ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) (i ∣_ (K.inf' hK V))).obj
           ((etaleModuleRestriction.{u, 0} (ZMod ℓ) (i ⁻¹ᵁ (K.inf' hK V)).ι).obj G)))) :
-    Ext.IsDualityPerfect (unitSheaf (X := X) ℓ) D N t
+    CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := X) ℓ) D N t
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) j).obj
         ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj G)) := by
   have := (exactFunctor_iff _).1 (etaleModuleDirectImage_exact_of_isIntegralHom (ZMod ℓ) i)
@@ -87,11 +87,11 @@ theorem isDualityPerfect_of_cover (D : EtaleModules.{u, 0} (ZMod ℓ) X) {N : �
     exact Finset.le_sup' A ha hx
   have hglue := isDualityPerfect_extensionByZero_sup' N D t Φ G hs A hvan (fun K hKs hK => by
     rw [hA K hK]
-    exact Ext.isDualityPerfect_of_iso
+    exact CategoryTheory.Abelian.Ext.isDualityPerfect_of_iso
       (extensionByZeroDirectImageRestrictIso i j (K.inf' hK V) _).symm (hloc K hKs hK))
   rw [htop] at hglue
   have := isIso_etaleModuleExtensionByZeroAdj_counit_app_top (ZMod ℓ) G
-  exact Ext.isDualityPerfect_of_iso
+  exact CategoryTheory.Abelian.Ext.isDualityPerfect_of_iso
     (Φ.mapIso
       (asIso ((etaleModuleExtensionByZeroAdj.{u, 0} (ZMod ℓ) (⊤ : T.Opens).ι).counit.app G)))
     hglue

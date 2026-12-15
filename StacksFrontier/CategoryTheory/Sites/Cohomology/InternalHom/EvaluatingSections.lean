@@ -54,9 +54,10 @@ transparency option.
 * [Stacks Project, Tag 0A92](https://stacks.math.columbia.edu/tag/0A92)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory Opposite CochainComplex.HomComplex
 
 universe u
 
@@ -337,3 +338,4 @@ lemma evaluateHomSectionMap_app_id (U : X.C) (n p q : ℤ) (hpq : p + n = q)
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

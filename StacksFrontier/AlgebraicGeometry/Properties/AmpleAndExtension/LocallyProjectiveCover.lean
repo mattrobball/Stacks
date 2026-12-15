@@ -49,9 +49,10 @@ Tag 01P7, and the formal-glueing input is
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 open TopologicalSpace
-open scoped AlgebraicGeometry TensorProduct
+open scoped _root_.AlgebraicGeometry TensorProduct
 
 universe u
 
@@ -211,3 +212,4 @@ theorem isLocallyProjective_tilde_iff_projective (R : CommRingCat.{u})
         fun _ => hq.2 this⟩
 
 end AlgebraicGeometry
+end Stacks

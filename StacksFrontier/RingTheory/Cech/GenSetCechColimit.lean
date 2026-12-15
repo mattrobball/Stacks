@@ -161,7 +161,7 @@ theorem cechGenRingMap_id_f {r : ℕ} (f : Fin r → A)
     (hf : ∀ i : Fin r, ∃ n : ℕ, (RingHom.id A) (f (id i)) ∣ f i ^ n) (n : ℕ) :
     (Cech.cechGenRingMap (RingHom.id A) f f id hf).f n =
       (ModuleCat.restrictScalarsId' (RingHom.id A) rfl).inv.app
-        (ModuleCat.of A (Cech.cechTerm f A n)) := by
+        (ModuleCat.of A (Root.Cech.cechTerm f A n)) := by
   refine ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
   change Cech.genRingTerm (RingHom.id A) f f id hf n x = x
   rw [Cech.genRingTerm_id_ring, Cech.genTerm_id]
@@ -177,7 +177,7 @@ theorem cechGenRingMap_comp_f {r : ℕ} (φ : A →+* B) (ψ : B →+* C) (f : F
       (Cech.cechGenRingMap φ f g id hg).f n ≫
         (ModuleCat.restrictScalars φ).map ((Cech.cechGenRingMap ψ g h id hh).f n) ≫
           (ModuleCat.restrictScalarsComp' φ ψ (ψ.comp φ) rfl).inv.app
-            (ModuleCat.of C (Cech.cechTerm h C n)) := by
+            (ModuleCat.of C (Root.Cech.cechTerm h C n)) := by
   refine ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
   exact (LinearMap.congr_fun (Cech.genRingTerm_comp φ ψ f g h id id hg hh hgh n) x).symm
 
@@ -193,8 +193,8 @@ theorem cechGenRingMap_comm_f {r s : ℕ} (φ : A →+* B) (f : Fin r → A) (g 
 /-- The Čech differentials compose to zero, as maps of module objects. -/
 theorem cechD_comp_cechD_ofHom {r : ℕ} (f : Fin r → A) (n : ℕ) :
     ModuleCat.ofHom (Cech.cechD f A n) ≫ ModuleCat.ofHom (Cech.cechD f A (n + 1)) =
-      (0 : ModuleCat.of A (Cech.cechTerm f A n) ⟶
-        ModuleCat.of A (Cech.cechTerm f A (n + 1 + 1))) :=
+      (0 : ModuleCat.of A (Root.Cech.cechTerm f A n) ⟶
+        ModuleCat.of A (Root.Cech.cechTerm f A (n + 1 + 1))) :=
   ModuleCat.hom_ext (Cech.cechD_comp_cechD f A n)
 
 /-! ### The filtered diagram of Čech complexes -/
@@ -204,7 +204,7 @@ extended alternating Čech complex of the product family of `S`, with the compar
 system as transitions. -/
 def cechDiagram (A : Type u) [CommRing A] (I : Ideal A) :
     GenSet A I ⥤ CochainComplex (ModuleCat.{u} A) ℕ where
-  obj S := Cech.cechComplex (fam S) A
+  obj S := Root.Cech.cechComplex (fam S) A
   map {_ _} h := Cech.cechGenMap (fam _) (fam _) (idxLe (leOfHom h))
     (exists_dvd_fam_of_le (leOfHom h)) A
   map_id S := by
@@ -227,7 +227,7 @@ def cechDiagram (A : Type u) [CommRing A] (I : Ideal A) :
 /-- The diagram sends a generating set `S` to the Čech complex of its product family. -/
 @[simp]
 theorem cechDiagram_obj (S : GenSet A I) :
-    (cechDiagram A I).obj S = Cech.cechComplex (fam S) A := rfl
+    (cechDiagram A I).obj S = Root.Cech.cechComplex (fam S) A := rfl
 
 /-- The diagram sends `S ≤ T` to the comparison map of Čech complexes `Cech.cechGenMap`. -/
 theorem cechDiagram_map {S T : GenSet A I} (h : S ⟶ T) :
@@ -278,9 +278,9 @@ theorem exists_dvd_idxLe_idxMap (φ : A →+* B) (hJ : J = Ideal.map φ I) {S T 
 followed by the same-ring comparison from the image of the product family of `S` to the product
 family of the transported index — the composite being `Cech.cechGenRingMap` in one step. -/
 def cechTransport (φ : A →+* B) (hJ : J = Ideal.map φ I) (S : GenSet A I) :
-    Cech.cechComplex (fam S) A ⟶
+    Root.Cech.cechComplex (fam S) A ⟶
       ((ModuleCat.restrictScalars φ).mapHomologicalComplex (ComplexShape.up ℕ)).obj
-        (Cech.cechComplex (fam (GenSet.map φ hJ S)) B) :=
+        (Root.Cech.cechComplex (fam (GenSet.map φ hJ S)) B) :=
   Cech.cechGenRingMap φ (fam S) (fam (GenSet.map φ hJ S)) (idxMap φ hJ S)
     (exists_dvd_map_fam φ hJ S)
 
@@ -443,7 +443,7 @@ theorem ι_transportDesc (φ : A →+* B) (hJ : J = Ideal.map φ I) (n : ℕ) (S
 inclusion `S ≤ GenSet.map (RingHom.id A) S`, which is an equality of indices but only
 propositionally, `Finset.image` of the identity not being the identity on the nose. -/
 theorem cechTransport_id_apply (hI : I = Ideal.map (RingHom.id A) I) (S : GenSet A I) (n : ℕ)
-    (x : Cech.cechTerm (fam S) A n) :
+    (x : Root.Cech.cechTerm (fam S) A n) :
     ((cechTransport (RingHom.id A) hI S).f n).hom x =
       (((cechDiagram A I).map (homOfLE (GenSet.map_id S hI).ge)).f n).hom x := by
   refine Eq.trans (LinearMap.congr_fun (Cech.genRingTerm_id_ring (fam S)
@@ -472,7 +472,7 @@ theorem exists_dvd_idxMap_idxMap (φ : A →+* B) (ψ : B →+* C) (hJ : J = Ide
 `GenSet.map (ψ ∘ φ) S ≤ GenSet.map ψ (GenSet.map φ S)`; the first half, computing the composite
 of the two transports as a single comparison. -/
 theorem cechTransport_comp_apply₁ (φ : A →+* B) (ψ : B →+* C) (hJ : J = Ideal.map φ I)
-    (hK : K = Ideal.map ψ J) (S : GenSet A I) (n : ℕ) (x : Cech.cechTerm (fam S) A n) :
+    (hK : K = Ideal.map ψ J) (S : GenSet A I) (n : ℕ) (x : Root.Cech.cechTerm (fam S) A n) :
     ((cechTransport ψ hK (GenSet.map φ hJ S)).f n).hom
         (((cechTransport φ hJ S).f n).hom x) =
       Cech.genRingTerm (ψ.comp φ) (fam S) (fam (GenSet.map ψ hK (GenSet.map φ hJ S)))
@@ -487,7 +487,7 @@ theorem cechTransport_comp_apply₁ (φ : A →+* B) (ψ : B →+* C) (hJ : J = 
 /-- The second half: the single comparison factors through the transport along `ψ ∘ φ`. -/
 theorem cechTransport_comp_apply₂ (φ : A →+* B) (ψ : B →+* C) (hJ : J = Ideal.map φ I)
     (hK : K = Ideal.map ψ J) (hKA : K = Ideal.map (ψ.comp φ) I) (S : GenSet A I) (n : ℕ)
-    (x : Cech.cechTerm (fam S) A n) :
+    (x : Root.Cech.cechTerm (fam S) A n) :
     Cech.genRingTerm (ψ.comp φ) (fam S) (fam (GenSet.map ψ hK (GenSet.map φ hJ S)))
         (idxMap φ hJ S ∘ idxMap ψ hK (GenSet.map φ hJ S))
         (exists_dvd_idxMap_idxMap φ ψ hJ hK S) n x =
@@ -507,7 +507,7 @@ theorem cechTransport_comp_apply₂ (φ : A →+* B) (ψ : B →+* C) (hJ : J = 
 `GenSet.map (ψ ∘ φ) S ≤ GenSet.map ψ (GenSet.map φ S)`. -/
 theorem cechTransport_comp_apply (φ : A →+* B) (ψ : B →+* C) (hJ : J = Ideal.map φ I)
     (hK : K = Ideal.map ψ J) (hKA : K = Ideal.map (ψ.comp φ) I) (S : GenSet A I) (n : ℕ)
-    (x : Cech.cechTerm (fam S) A n) :
+    (x : Root.Cech.cechTerm (fam S) A n) :
     ((cechTransport ψ hK (GenSet.map φ hJ S)).f n).hom
         (((cechTransport φ hJ S).f n).hom x) =
       (((cechDiagram C K).map

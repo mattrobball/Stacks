@@ -272,9 +272,9 @@ omit [IsSeparated sA] [IsSeparated sA'] [IsSeparated sB] [IsSeparated sB'] [IsPr
   [IsProper sB'] in
 /-- The tensor product, unfolded: `x ⊗ x' = pr₁₃^* x · pr₂₄^* x'`, up to the transport of
 degrees. -/
-theorem tensorInt_heq {d d' e e' : ℕ} (hA : RelativeDimension sA d)
-    (hA' : RelativeDimension sA' d') (hB : RelativeDimension sB e)
-    (hB' : RelativeDimension sB' e') (r r' : ℤ)
+theorem tensorInt_heq {d d' e e' : ℕ} (hA : AlgebraicGeometry.RelativeDimension sA d)
+    (hA' : AlgebraicGeometry.RelativeDimension sA' d') (hB : AlgebraicGeometry.RelativeDimension sB e)
+    (hB' : AlgebraicGeometry.RelativeDimension sB' e') (r r' : ℤ)
     (x : chowGroup (fieldChowSituation k) (prodBase sA sB) ((e : ℤ) - r))
     (x' : chowGroup (fieldChowSituation k) (prodBase sA' sB') ((e' : ℤ) - r')) :
     tensorInt k sA sA' sB sB' Δ hA hA' hB hB' r r' x x' ≍
@@ -299,12 +299,12 @@ of diagonal classes satisfying Stacks 0FFB for flat morphisms, the projection fo
 0FFC, associativity (Stacks 0FC1) and commutativity of the intersection product. -/
 theorem compositionInt_tensorInt_heq (hmul : Δ.FlatPullbackMul) (hproj : Δ.ProjectionFormula)
     (hassoc : Δ.IntersectionAssoc) (hsymm : Δ.IsSymmetric) {d d' e e' f f' : ℕ}
-    (hA : RelativeDimension sA d) (hA' : RelativeDimension sA' d')
-    (hB : RelativeDimension sB e) (hB' : RelativeDimension sB' e')
-    (hC : RelativeDimension sC f) (hC' : RelativeDimension sC' f')
-    (hP : RelativeDimension (prodBase sA sA') (d + d'))
-    (hQ : RelativeDimension (prodBase sB sB') (e + e'))
-    (hR : RelativeDimension (prodBase sC sC') (f + f')) (r r' s s' : ℤ)
+    (hA : AlgebraicGeometry.RelativeDimension sA d) (hA' : AlgebraicGeometry.RelativeDimension sA' d')
+    (hB : AlgebraicGeometry.RelativeDimension sB e) (hB' : AlgebraicGeometry.RelativeDimension sB' e')
+    (hC : AlgebraicGeometry.RelativeDimension sC f) (hC' : AlgebraicGeometry.RelativeDimension sC' f')
+    (hP : AlgebraicGeometry.RelativeDimension (prodBase sA sA') (d + d'))
+    (hQ : AlgebraicGeometry.RelativeDimension (prodBase sB sB') (e + e'))
+    (hR : AlgebraicGeometry.RelativeDimension (prodBase sC sC') (f + f')) (r r' s s' : ℤ)
     (x : chowGroup (fieldChowSituation k) (prodBase sA sB) ((e : ℤ) - r))
     (x' : chowGroup (fieldChowSituation k) (prodBase sA' sB') ((e' : ℤ) - r'))
     (y : chowGroup (fieldChowSituation k) (prodBase sB sC) ((f : ℤ) - s))
@@ -317,11 +317,11 @@ theorem compositionInt_tensorInt_heq (hmul : Δ.FlatPullbackMul) (hproj : Δ.Pro
         (compositionInt k sA' sB' sC' Δ hA' hB' hC' r' s' x' y') := by
   have hT := relativeDimension_tripleBase k (prodBase sA sA') (prodBase sB sB')
     (prodBase sC sC') hP hQ hR
-  have hq₁ : RelativeDimension (sixfoldPr₁ sA sA' sB sB' sC sC') (f' + (e' + d')) :=
-    RelativeDimension.of_isPullback (isPullback_sixfoldPr sA sA' sB sB' sC sC').flip
+  have hq₁ : AlgebraicGeometry.RelativeDimension (sixfoldPr₁ sA sA' sB sB' sC sC') (f' + (e' + d')) :=
+    AlgebraicGeometry.RelativeDimension.of_isPullback (isPullback_sixfoldPr sA sA' sB sB' sC sC').flip
       (relativeDimension_tripleBase k sA' sB' sC' hA' hB' hC')
-  have hq₂ : RelativeDimension (sixfoldPr₂ sA sA' sB sB' sC sC') (f + (e + d)) :=
-    RelativeDimension.of_isPullback (isPullback_sixfoldPr sA sA' sB sB' sC sC')
+  have hq₂ : AlgebraicGeometry.RelativeDimension (sixfoldPr₂ sA sA' sB sB' sC sC') (f + (e + d)) :=
+    AlgebraicGeometry.RelativeDimension.of_isPullback (isPullback_sixfoldPr sA sA' sB sB' sC sC')
       (relativeDimension_tripleBase k sA sB sC hA hB hC)
   have h₁₂ := (flatPullbackChow_heq_congr _ _ _
       (pr₁₂ (prodBase sA sA') (prodBase sB sB') (prodBase sC sC'))
@@ -435,12 +435,12 @@ The two sides are compared through the identification of degrees
 `(r + s) + (r' + s') = (r + r') + (s + s')`. -/
 theorem composition_tensorBlock (hmul : Δ.FlatPullbackMul) (hproj : Δ.ProjectionFormula)
     (hassoc : Δ.IntersectionAssoc) (hsymm : Δ.IsSymmetric) {d d' e e' f f' : ℕ}
-    (hA : RelativeDimension sA d) (hA' : RelativeDimension sA' d')
-    (hB : RelativeDimension sB e) (hB' : RelativeDimension sB' e')
-    (hC : RelativeDimension sC f) (hC' : RelativeDimension sC' f')
-    (hP : RelativeDimension (prodBase sA sA') (d + d'))
-    (hQ : RelativeDimension (prodBase sB sB') (e + e'))
-    (hR : RelativeDimension (prodBase sC sC') (f + f')) (r r' s s' : ℤ)
+    (hA : AlgebraicGeometry.RelativeDimension sA d) (hA' : AlgebraicGeometry.RelativeDimension sA' d')
+    (hB : AlgebraicGeometry.RelativeDimension sB e) (hB' : AlgebraicGeometry.RelativeDimension sB' e')
+    (hC : AlgebraicGeometry.RelativeDimension sC f) (hC' : AlgebraicGeometry.RelativeDimension sC' f')
+    (hP : AlgebraicGeometry.RelativeDimension (prodBase sA sA') (d + d'))
+    (hQ : AlgebraicGeometry.RelativeDimension (prodBase sB sB') (e + e'))
+    (hR : AlgebraicGeometry.RelativeDimension (prodBase sC sC') (f + f')) (r r' s s' : ℤ)
     (x : Correspondence (fieldChowSituation k) sA sB e r)
     (x' : Correspondence (fieldChowSituation k) sA' sB' e' r')
     (y : Correspondence (fieldChowSituation k) sB sC f s)
@@ -480,12 +480,12 @@ theorem composition_tensorBlock (hmul : Δ.FlatPullbackMul) (hproj : Δ.Projecti
 
 /-- `Stacks.WeilCohomology.composition_tensorBlock` for the canonical diagonal classes. -/
 theorem composition_tensorBlock_canonical {d d' e e' f f' : ℕ}
-    (hA : RelativeDimension sA d) (hA' : RelativeDimension sA' d')
-    (hB : RelativeDimension sB e) (hB' : RelativeDimension sB' e')
-    (hC : RelativeDimension sC f) (hC' : RelativeDimension sC' f')
-    (hP : RelativeDimension (prodBase sA sA') (d + d'))
-    (hQ : RelativeDimension (prodBase sB sB') (e + e'))
-    (hR : RelativeDimension (prodBase sC sC') (f + f')) (r r' s s' : ℤ)
+    (hA : AlgebraicGeometry.RelativeDimension sA d) (hA' : AlgebraicGeometry.RelativeDimension sA' d')
+    (hB : AlgebraicGeometry.RelativeDimension sB e) (hB' : AlgebraicGeometry.RelativeDimension sB' e')
+    (hC : AlgebraicGeometry.RelativeDimension sC f) (hC' : AlgebraicGeometry.RelativeDimension sC' f')
+    (hP : AlgebraicGeometry.RelativeDimension (prodBase sA sA') (d + d'))
+    (hQ : AlgebraicGeometry.RelativeDimension (prodBase sB sB') (e + e'))
+    (hR : AlgebraicGeometry.RelativeDimension (prodBase sC sC') (f + f')) (r r' s s' : ℤ)
     (x : Correspondence (fieldChowSituation k) sA sB e r)
     (x' : Correspondence (fieldChowSituation k) sA' sB' e' r')
     (y : Correspondence (fieldChowSituation k) sB sC f s)

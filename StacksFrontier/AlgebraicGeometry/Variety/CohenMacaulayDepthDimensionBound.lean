@@ -59,9 +59,9 @@ theorem ringKrullDim_stalk_add_dimClosureAt
     ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
   have hclosure : dimClosureAt X x =
       (Cardinal.toENat (Algebra.trdeg k (X.residueField x)) : WithBot ℕ∞) :=
-    topologicalKrullDim_closure_singleton_eq_trdeg k X f x
-  rw [hclosure, add_comm, topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k X f x,
-    topologicalKrullDimAt_eq_trdeg_add_krullDim_stalk k X f x]
+    AlgebraicGeometry.topologicalKrullDim_closure_singleton_eq_trdeg k X f x
+  rw [hclosure, add_comm, AlgebraicGeometry.topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k X f x,
+    AlgebraicGeometry.topologicalKrullDimAt_eq_trdeg_add_krullDim_stalk k X f x]
 
 /-! ### The stalk of a finite locally free module -/
 
@@ -69,21 +69,21 @@ theorem ringKrullDim_stalk_add_dimClosureAt
 module.** -/
 @[sga "2 X 2.1" "inequality depth O_{U"]
 theorem depth_stalk_le_sheafDepthAt {X : Scheme.{u}} [IsLocallyNoetherian X] (E : X.Modules)
-    [hE : _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] (x : X) :
+    [hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] (x : X) :
     Module.depth (X.presheaf.stalk x) (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
       (X.presheaf.stalk x) ≤ sheafDepthAt E x := by
   let : Module (X.presheaf.stalk x) (E.presheaf.stalk x) :=
     PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
       (R := X.presheaf) E.val x
   obtain ⟨-, hfreeAll⟩ :=
-    ((Scheme.Modules.flat_finitePresentation_locallyFree_fiberRank_tfae E).out 4 2).mp hE
+    ((AlgebraicGeometry.Scheme.Modules.flat_finitePresentation_locallyFree_fiberRank_tfae E).out 4 2).mp hE
   obtain ⟨-, hftE⟩ :=
-    ((Scheme.Modules.flat_finitePresentation_locallyFree_fiberRank_tfae E).out 4 3).mp hE
+    ((AlgebraicGeometry.Scheme.Modules.flat_finitePresentation_locallyFree_fiberRank_tfae E).out 4 3).mp hE
   have hfree : Module.Free (X.presheaf.stalk x) (E.presheaf.stalk x) := hfreeAll x
   have hft : E.IsFiniteType := hftE
   have hfin : Module.Finite (X.presheaf.stalk x) (E.presheaf.stalk x) :=
-    _root_.SheafOfModules.finite_stalk X.sheaf E x
-  exact _root_.AlgebraicGeometry.depth_le_depth_of_free _ _
+    SheafOfModules.finite_stalk X.sheaf E x
+  exact AlgebraicGeometry.depth_le_depth_of_free _ _
 
 /-! ### The arithmetic of the truncation -/
 
@@ -153,12 +153,12 @@ hypothesis. -/
 theorem intCast_le_sheafDepthAt_add_dimClosureAt_of_isCohenMacaulay
     (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [IrreducibleSpace X] (E : X.Modules)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
     (hCM : AlgebraicGeometry.IsCohenMacaulay X) (d : ℕ)
     (hdim : ((d : ℕ) : WithBot ℕ∞) ≤ topologicalKrullDim X) (x : X) :
     ((d : ℤ) : EInt) ≤ enatToEInt (sheafDepthAt E x) + krullDimToEInt (dimClosureAt X x) := by
-  obtain ⟨hLN, -⟩ := ((isCohenMacaulay_tfae_stalk X).out 1 2).mp hCM
-  have hSk : HasPropertySk X d := (isCohenMacaulay_iff_forall_hasPropertySk X).mp hCM d
+  obtain ⟨hLN, -⟩ := ((AlgebraicGeometry.isCohenMacaulay_tfae_stalk X).out 1 2).mp hCM
+  have hSk : AlgebraicGeometry.HasPropertySk X d := (AlgebraicGeometry.isCohenMacaulay_iff_forall_hasPropertySk X).mp hCM d
   refine intCast_le_enatToEInt_add_krullDimToEInt ?_
   refine natCast_le_add_of_min_le (ringKrullDim_stalk_add_dimClosureAt k X f x) hdim ?_
   exact (hSk x).trans (WithBot.coe_le_coe.mpr (depth_stalk_le_sheafDepthAt E x))

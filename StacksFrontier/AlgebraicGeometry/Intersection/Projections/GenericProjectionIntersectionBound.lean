@@ -110,9 +110,10 @@ source have a Noetherian space and not that it be a variety.
 * [Stacks Project, Tag 05F7](https://stacks.math.columbia.edu/tag/05F7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ProjShared
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
@@ -341,3 +342,4 @@ public theorem exists_isOpen_inter_projectionCone_eq_of_isClosed [IsAlgClosed k]
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

@@ -47,20 +47,22 @@ relative to `T`, `Stacks.AmpleExternalTensor.isRelativelyAmple_tensorModules_of_
 * [Stacks Project, Tag 0D34](https://stacks.math.columbia.edu/tag/0D34)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Z X Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (z : Z ⟶ Q) (x : X ⟶ Q)
     (hZ : IsAlgebraicSpace B S hS Z) (hX : IsAlgebraicSpace B S hS X)
     (hQ : IsAlgebraicSpace B S hS Q)
@@ -143,10 +145,10 @@ def baseChangeModuleGraphAmbientTensorIso (U : BigFppfOver B S hS)
         modulePullbackTensorIso B S hS hp A A') ≪≫
     restrictToChartSchemeIdEtaleChartTensorIso B S hS U _ _ qA qA' ≪≫
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedSite.toRingedTopos.O).mapIso
+        (AlgebraicGeometry.Scheme.zariskiRingedSite ((BigFppfOver.toScheme B S hS).obj U)).toRingedTopos.O).mapIso
         (baseChangeModuleCompIso B S hS (graphAmbientFst z x hZ hX hQ) N U p).symm).app _ ≪≫
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedSite.toRingedTopos.O).obj _).mapIso
+        (AlgebraicGeometry.Scheme.zariskiRingedSite ((BigFppfOver.toScheme B S hS).obj U)).toRingedTopos.O).obj _).mapIso
         (baseChangeModuleCompIso B S hS (graphAmbientSnd z x hZ hX hQ) L U p).symm
 
 /-- A map `u` from a representable presheaf with `u ≫ z = yoneda.map q ≫ g`, for `z` relatively
@@ -224,3 +226,4 @@ theorem isRelativelyAmple_graphAmbientTensor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

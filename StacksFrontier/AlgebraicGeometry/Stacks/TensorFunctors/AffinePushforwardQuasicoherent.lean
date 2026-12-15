@@ -33,29 +33,31 @@ All names are in the namespace `AlgebraicGeometry.Stack`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 local notation "𝒪[" Y "]" => AlgebraicStacks.fppfStructureRingSheaf _ _ _ Y
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {U : BigFppfOver B S hS} {𝒳 : AlgebraicStacks.{u, w} B S hS}
   (g : schemeStack.{u, w} B S hS U ⟶ 𝒳) (hg : AlgebraicStacks.IsAffineHom B S hS g)
 
 /-- The projection `U ×_𝒳 x ⟶ p x` underlying the counit of `g ⊣ r`. -/
 noncomputable abbrev affineProjection (x : 𝒳.val.val.obj) :
     ((affineRightAdjoint g hg).obj x).left ⟶ 𝒳.val.val.p.obj x :=
-  Functor.counitBase 𝒳.val.val.p g.hom.hom.toFunctor g.hom.hom.w (affineAdjunction g hg) x
+  CategoryTheory.Functor.counitBase 𝒳.val.val.p g.hom.hom.toFunctor g.hom.hom.w (affineAdjunction g hg) x
 
 /-- The projection `U ×_𝒳 x ⟶ p x` is an affine morphism of schemes. -/
 theorem isAffineHom_affineProjection (x : 𝒳.val.val.obj) :
     _root_.AlgebraicGeometry.IsAffineHom
       ((BigFppfOver.toScheme B S hS).map (affineProjection g hg x)) := by
   have := isAffineHom_map_affineAdjunction_counit g hg x
-  simp only [affineProjection, Functor.counitBase, Functor.map_comp]
+  simp only [affineProjection, CategoryTheory.Functor.counitBase, Functor.map_comp]
   infer_instance
 
 /-- **`U ×_𝒳 x` is affine as soon as `x` lies over an affine scheme.** -/
@@ -63,8 +65,8 @@ theorem isAffineOver_affineRightAdjoint_obj (x : 𝒳.val.val.obj)
     (hx : IsAffineOver B S hS (𝒳.val.val.p.obj x)) :
     IsAffineOver B S hS ((affineRightAdjoint g hg).obj x).left := by
   have := isAffineHom_affineProjection g hg x
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) := hx
-  exact isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map (affineProjection g hg x))
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) := hx
+  exact AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map (affineProjection g hg x))
 
 /-- **The square `U ×_𝒳 x' ⟶ U ×_𝒳 x` over `p x' ⟶ p x` is a pullback of schemes.** -/
 theorem isPullback_toScheme_affineProjection {x x' : 𝒳.val.val.obj} (φ : x' ⟶ x) :
@@ -72,7 +74,7 @@ theorem isPullback_toScheme_affineProjection {x x' : 𝒳.val.val.obj} (φ : x' 
       ((BigFppfOver.toScheme B S hS).map ((affineRightAdjoint g hg).map φ).left)
       ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map φ))
       ((BigFppfOver.toScheme B S hS).map (affineProjection g hg x)) :=
-  ((Functor.isPullback_counitBase 𝒳.val.val.p g.hom.hom.toFunctor g.hom.hom.w
+  ((CategoryTheory.Functor.isPullback_counitBase 𝒳.val.val.p g.hom.hom.toFunctor g.hom.hom.w
     (affineAdjunction g hg) 𝒳.val.isFiberedInGroupoids φ).map
       (BigFppfOver.toScheme B S hS)).flip
 
@@ -90,8 +92,8 @@ theorem pushforwardCommRingHom_app (x : 𝒳.val.val.obj) :
     ((pushforwardCommRingHom g hg).app (op x)).hom =
       ((BigFppfOver.toScheme B S hS).map (affineProjection g hg x)).appTop.hom := by
   simp only [pushforwardCommRingHom, NatTrans.comp_app, Functor.whiskerRight_app,
-    NatTrans.op_app, eqToHom_app, affineProjection, Functor.counitBase, Functor.map_comp,
-    Scheme.Hom.comp_appTop, appTop_toScheme_map_eqToHom]
+    NatTrans.op_app, eqToHom_app, affineProjection, CategoryTheory.Functor.counitBase, Functor.map_comp,
+    AlgebraicGeometry.Scheme.Hom.comp_appTop, appTop_toScheme_map_eqToHom]
   rfl
 
 /-- The comorphisms of `r` are natural: `𝒪(x) ⟶ 𝒪(r x)` commutes with restriction. -/
@@ -141,9 +143,9 @@ theorem isCartesianOnAffines_affinePushforward
       Γ((BigFppfOver.toScheme B S hS).obj (r.obj x').left, ⊤) :=
     IsScalarTower.of_algebraMap_eq (fun c =>
       DFunLike.congr_fun (pushforwardCommRingHom_naturality g hg φ) c)
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) := hx
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x')) := hx'
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (r.obj x).left) := hA
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) := hx
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x')) := hx'
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (r.obj x).left) := hA
   have : Algebra.IsPushout Γ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x), ⊤)
       Γ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x'), ⊤)
       Γ((BigFppfOver.toScheme B S hS).obj (r.obj x).left, ⊤)
@@ -190,18 +192,19 @@ theorem isCartesianOnAffines_affinePushforward
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 local notation "𝒪[" Y "]" => AlgebraicStacks.fppfStructureRingSheaf _ _ _ Y
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {U : BigFppfOver B S hS} {𝒳 : AlgebraicStacks.{u, w} B S hS}
   (g : schemeStack.{u, w} B S hS U ⟶ 𝒳) (hg : AlgebraicStacks.IsAffineHom B S hS g)
 
 /-- **The direct image along an affine morphism out of a scheme preserves quasi-coherence**
 (Stacks 0GQY, the part used by Stacks 0GRK). -/
 theorem isQuasicoherentOnSite_affinePushforward
-    (N : SheafOfModules.{u} 𝒪[schemeStack.{u, w} B S hS U]) (hN : N.IsQuasicoherentOnSite) :
-    ((affinePushforward.{u, w, u} g hg).obj N).IsQuasicoherentOnSite :=
+    (N : SheafOfModules.{u} 𝒪[schemeStack.{u, w} B S hS U]) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((affinePushforward.{u, w, u} g hg).obj N)) :=
   FibredSite.isQuasicoherentOnSite_of_isCartesianOnAffines 𝒳.val.isFiberedInGroupoids _
     (isCartesianOnAffines_affinePushforward g hg N
       (FibredSite.isCartesianOnAffines_of_isQuasicoherentOnSite
@@ -226,3 +229,4 @@ noncomputable def affineQuasicoherentPushforwardCompι :
   ObjectProperty.liftCompιIso _ _ _
 
 end AlgebraicGeometry.Stack
+end Stacks

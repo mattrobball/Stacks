@@ -43,15 +43,17 @@ presheaves; the structure morphisms to `B` and the composition play no part.
 * [Stacks Project, Tag 04TH](https://stacks.math.columbia.edu/tag/04TH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {Z : AlgebraicSpaces B S hS}
 
 /-- **Stacks 04TH.** A groupoid `(U, R, s, t, c)` in algebraic spaces over `B` is *smooth* when
@@ -75,3 +77,4 @@ theorem IsSmooth.target {G : GroupoidInAlgebraicSpaces B S hS Z} (hG : IsSmooth 
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

@@ -85,13 +85,15 @@ Stacks 0B7Z, where the reducedness half of the source proof uses neither.
 * [Stacks Project, Tag 0B7Z](https://stacks.math.columbia.edu/tag/0B7Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A subfunctor of the source of a morphism which is injective in every degree is recovered
 from its image. -/
@@ -105,14 +107,14 @@ theorem preimage_image_of_injective {C : Type w} [Category.{v} C]
   rintro ⟨y, hy, hxy⟩
   exact hp i hxy ▸ hy
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The chain step of Stacks 0B7Y.** The infimum of a nonempty chain of closed subspaces of a
 quasi-compact quasi-separated algebraic space, none of which is a scheme, is not a scheme.
 
 The infimum is the inverse limit of the chain, so Stacks 07SR — carried here as `h07SR` — would
 make one member of the chain a scheme. -/
-theorem not_isRepresentable_sInf_of_isChain (hT : B.Contains (⊤_ Scheme.{u}))
+theorem not_isRepresentable_sInf_of_isChain (hT : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hqc : IsQuasiCompactSpace B S hS X)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hT X)
@@ -160,3 +162,4 @@ theorem not_isRepresentable_sInf_of_isChain (hT : B.Contains (⊤_ Scheme.{u}))
 end AlgebraicGeometry.Space
 
 end
+end Stacks

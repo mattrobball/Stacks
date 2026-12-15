@@ -63,13 +63,14 @@ finiteness, surjectivity, flatness, finite type, flatness together with finite p
 * [Stacks Project, Tag 0F9R](https://stacks.math.columbia.edu/tag/0F9R)
 -/
 
+namespace Stacks
 universe u v w x
 
 @[expose] public section
 
 namespace BeauvilleLaszlo
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 variable {R : Type u} {R' : Type v} {A : Type w}
   [CommRing R] [CommRing R'] [CommRing A] [Algebra R R'] [Algebra R A]
@@ -1090,3 +1091,4 @@ end Fullness
 end BeauvilleLaszlo
 
 end
+end Stacks

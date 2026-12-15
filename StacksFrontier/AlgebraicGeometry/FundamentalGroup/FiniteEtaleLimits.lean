@@ -73,12 +73,12 @@ universe u
 namespace AlgebraicGeometry
 
 /-- The forgetful functor from finite étale covers of `X` to schemes over `X`. -/
-abbrev finiteEtaleOverForgetOver (X : Scheme.{u}) : FiniteEtaleOver X ⥤ Over X :=
-  MorphismProperty.Over.forget finiteEtale ⊤ X
+abbrev _root_.Stacks.AlgebraicGeometry.finiteEtaleOverForgetOver (X : Scheme.{u}) : Stacks.AlgebraicGeometry.FiniteEtaleOver X ⥤ Over X :=
+  MorphismProperty.Over.forget Stacks.AlgebraicGeometry.finiteEtale ⊤ X
 
 /-- The forgetful functor from finite étale covers of `X` to schemes. -/
-abbrev finiteEtaleOverForget (X : Scheme.{u}) : FiniteEtaleOver X ⥤ Scheme.{u} :=
-  finiteEtaleOverForgetOver X ⋙ Over.forget X
+abbrev _root_.Stacks.AlgebraicGeometry.finiteEtaleOverForget (X : Scheme.{u}) : Stacks.AlgebraicGeometry.FiniteEtaleOver X ⥤ Scheme.{u} :=
+  Stacks.AlgebraicGeometry.finiteEtaleOverForgetOver X ⋙ Over.forget X
 
 end AlgebraicGeometry
 
@@ -89,16 +89,16 @@ coequalizers which is what Tag 0BNA uses. The covering is a covering of the unde
 of the coequalizer, obtained by pulling back a trivializing covering of the base; its index
 universe is that of the schemes involved, as for a covering indexed by points of the base. -/
 class HasFiniteColimitsWithLocalCoequalizers (X : Scheme.{u}) : Prop
-    extends HasFiniteColimits (FiniteEtaleOver X) where
+    extends HasFiniteColimits (AlgebraicGeometry.FiniteEtaleOver X) where
   /-- The underlying cofork of schemes is a coequalizer over each member of an fpqc covering
   of its target and over each pairwise overlap, for the canonical base-changed coforks of
   Tag 0BMN. -/
   exists_fpqcCover_isColimit_baseChangeCofork
-    {Y Z : FiniteEtaleOver X} (a b : Y ⟶ Z) (c : Cofork a b) (hc : IsColimit c) :
+    {Y Z : AlgebraicGeometry.FiniteEtaleOver X} (a b : Y ⟶ Z) (c : Cofork a b) (hc : IsColimit c) :
     ∃ (𝒰 : Scheme.Cover.{u} Scheme.fpqcPrecoverage c.pt.left),
-      (∀ i, Nonempty (IsColimit (baseChangeCofork a.left b.left c.π.left
+      (∀ i, Nonempty (IsColimit (AlgebraicGeometry.baseChangeCofork a.left b.left c.π.left
         (congrArg (fun k => k.left) c.condition) (𝒰.f i)))) ∧
-      (∀ i j, Nonempty (IsColimit (baseChangeCofork a.left b.left c.π.left
+      (∀ i j, Nonempty (IsColimit (AlgebraicGeometry.baseChangeCofork a.left b.left c.π.left
         (congrArg (fun k => k.left) c.condition)
         (pullback.fst (𝒰.f i) (𝒰.f j) ≫ 𝒰.f i))))
 
@@ -111,21 +111,21 @@ finite limits. -/
 -- finite colimits, is open for a general morphism; the tag is therefore PARTIAL.
 @[stacks 0BN9 "finite limits"]
 noncomputable instance hasFiniteLimits_finiteEtaleOver (X : Scheme.{u}) :
-    HasFiniteLimits (FiniteEtaleOver X) :=
+    HasFiniteLimits (AlgebraicGeometry.FiniteEtaleOver X) :=
   MorphismProperty.Over.hasFiniteLimits _ X
 
 /-- The canonical comparison between base change and forgetting finite étaleness. As a natural
 isomorphism it identifies both objects and arrows. -/
 noncomputable def finiteEtaleBaseChangeForgetIso
     {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    finiteEtaleBaseChange f ⋙ MorphismProperty.Over.forget finiteEtale ⊤ X ≅
-      MorphismProperty.Over.forget finiteEtale ⊤ Y ⋙ Over.pullback f :=
+    AlgebraicGeometry.finiteEtaleBaseChange f ⋙ MorphismProperty.Over.forget AlgebraicGeometry.finiteEtale ⊤ X ≅
+      MorphismProperty.Over.forget AlgebraicGeometry.finiteEtale ⊤ Y ⋙ Over.pullback f :=
   MorphismProperty.Over.pullbackCompForgetIso f
 
 /-- The base-change comparison uses the identity of the chosen pullback, so it preserves the
 specified cofork maps under forgetting. -/
 theorem finiteEtaleBaseChangeForgetIso_hom_app
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (Z : FiniteEtaleOver Y) :
+    {X Y : Scheme.{u}} (f : X ⟶ Y) (Z : AlgebraicGeometry.FiniteEtaleOver Y) :
     (finiteEtaleBaseChangeForgetIso f).hom.app Z = 𝟙 _ := rfl
 
 /-- **Stacks Project, Tag 0BN9.** Base change of finite étale schemes preserves finite
@@ -133,8 +133,8 @@ limits. -/
 @[stacks 0BN9 "base change preserves finite limits"]
 noncomputable instance preservesFiniteLimits_finiteEtaleBaseChange
     {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    PreservesFiniteLimits (finiteEtaleBaseChange f) :=
+    PreservesFiniteLimits (AlgebraicGeometry.finiteEtaleBaseChange f) :=
   inferInstanceAs (PreservesFiniteLimits
-    (MorphismProperty.Over.pullback (finiteEtale : MorphismProperty Scheme.{u}) ⊤ f))
+    (MorphismProperty.Over.pullback (AlgebraicGeometry.finiteEtale : MorphismProperty Scheme.{u}) ⊤ f))
 
 end Stacks.FundamentalGroup

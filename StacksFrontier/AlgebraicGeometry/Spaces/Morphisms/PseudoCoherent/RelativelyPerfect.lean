@@ -23,21 +23,23 @@ its base changes to the later stages and to the limit.
 * [Stacks Project, Tag 0DKU](https://stacks.math.columbia.edu/tag/0DKU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A directed inverse system of quasi-compact, quasi-separated algebraic spaces with affine
 transition morphisms, together with its limit, a flat algebraic space of finite presentation
 over one chosen stage, and the base changes of that space to every later stage and to the
 limit. -/
 @[stacks 0DKU]
-structure RelativeDescentSituation (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{u})) (I : Type v) [Preorder I]
+structure RelativeDescentSituation (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (I : Type v) [Preorder I]
     [IsDirected I (· ≤ ·)] where
   /-- The inverse system of algebraic spaces. -/
   Y : Iᵒᵖ ⥤ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
@@ -110,3 +112,4 @@ structure RelativeDescentSituation (B : BigFppfSite.{u}) (S : Scheme.{u})
 end AlgebraicGeometry.Space
 
 end
+end Stacks

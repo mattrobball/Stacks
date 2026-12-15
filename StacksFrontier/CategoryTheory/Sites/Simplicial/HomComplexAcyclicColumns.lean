@@ -36,9 +36,10 @@ columns is `HomologicalComplex₂.acyclic_productTotal`; the `p`-th column of th
 `CochainComplex.homProductDoubleComplex_X`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v u
 
@@ -50,6 +51,7 @@ private lemma isZero_shift {A : Type*} [Category A] [Preadditive A] [HasZeroObje
     (IsZero.iff_id_eq_zero _).mp hZ, CategoryTheory.Functor.map_zero]
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -108,3 +110,4 @@ theorem acyclic_homComplex_extend_of_isKInjective_of_acyclic [HasDerivedCategory
 end CochainComplex
 
 end
+end Stacks

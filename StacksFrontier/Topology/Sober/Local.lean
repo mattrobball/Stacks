@@ -50,6 +50,7 @@ quasi-sober exactly when every `U i` is, and the same holds for soberness.
 
 @[expose] public section
 
+namespace Stacks
 open Set Topology
 
 variable {X : Type*} [TopologicalSpace X]
@@ -105,3 +106,4 @@ theorem sober_iff_of_open_cover
   exact ⟨fun ⟨hT, hQ⟩ i => ⟨hT i, hQ i⟩,
          fun h => ⟨fun i => (h i).1, fun i => (h i).2⟩⟩
 
+end Stacks

@@ -24,4 +24,4 @@ sheaves. They are recorded in their general form rather than wrapped for this pa
 
 add_to_stacks 0788 "lisse_sets_shriek"
   CategoryTheory.Functor.sheafPullbackConstruction.sheafPullback
-add_to_stacks 0788 "lisse_sets_shriek" CategoryTheory.Functor.sheafAdjunctionLowerShriek
+add_to_stacks 0788 "lisse_sets_shriek" Stacks.CategoryTheory.Functor.sheafAdjunctionLowerShriek

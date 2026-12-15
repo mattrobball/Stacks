@@ -40,15 +40,17 @@ from an affine formal algebraic space.
 * [Stacks Project, Tag 0AJ9](https://stacks.math.columbia.edu/tag/0AJ9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Reductions of affine formal algebraic spaces -/
 
@@ -62,7 +64,7 @@ theorem affineReductionsQuasiCompact : AffineReductionsQuasiCompact B S hS := by
   obtain ⟨e⟩ := hi'.nonempty_iso hiY
   refine Space.isQuasiCompactSpaceULift_of_iso B S hS
     (eT ≪≫ (sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))).mapIso e) ?_
-  exact ⟨T, 𝟙 _, @Scheme.compactSpace_of_isAffine _ hTaffine,
+  exact ⟨T, 𝟙 _, @AlgebraicGeometry.Scheme.compactSpace_of_isAffine _ hTaffine,
     Space.relative_id_surjective B S hS T, fun _ φ hφ ↦ by simpa using hφ⟩
 
 /-! ### The implication (3) ⇒ (1) -/
@@ -105,10 +107,10 @@ theorem exists_finite_subfamily_jointly_surjective_of_isQuasiCompactSpaceULift_r
         (fun _ _ g ↦ Space.IsEtaleULift.{u + 1} B S hS g.hom) (f i).hom hfi)
     (hsurjective : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc f)) :
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc f)) :
     ∃ (K : Type (u + 1)) (_ : Finite K) (k : K → I),
       letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc fun j ↦ f (k j)) := by
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc fun j ↦ f (k j)) := by
   classical
   let _ : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   obtain ⟨U, g, hUcompact, hgsurj, -⟩ := hQC
@@ -189,3 +191,4 @@ theorem tfae_isQuasiCompactSpace'
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

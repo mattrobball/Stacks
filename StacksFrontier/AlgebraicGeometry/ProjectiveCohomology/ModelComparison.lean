@@ -165,10 +165,10 @@ public theorem isZero_Hgroup_iff_pushforward_of_isIso {X Y : Scheme.{u}} (f : X 
   exact ⟨fun h ↦ IsZero.of_iso
       ((Stacks.ProjectiveCohomology.isZero_restrictScalars_iff
         (f.app (⊤ : Y.Opens)).hom _).mpr h)
-      (rightDerivedEvaluationTopPushforwardIso f M q).symm,
+      (AlgebraicGeometry.rightDerivedEvaluationTopPushforwardIso f M q).symm,
     fun h ↦ (Stacks.ProjectiveCohomology.isZero_restrictScalars_iff
       (f.app (⊤ : Y.Opens)).hom _).mp
-      (IsZero.of_iso h (rightDerivedEvaluationTopPushforwardIso f M q))⟩
+      (IsZero.of_iso h (AlgebraicGeometry.rightDerivedEvaluationTopPushforwardIso f M q))⟩
 
 /-- For an isomorphism of schemes, the direct image of an inverse image is the module itself:
 `Stacks.Modules.pushforwardIsoPullbackInv` turns the direct image into the inverse image along
@@ -177,7 +177,7 @@ the other direction, and the two inverse images cancel by
 public def pushforwardPullbackIso {X Y : Scheme.{u}} (e : X ≅ Y) (F : Y.Modules) :
     (Scheme.Modules.pushforward e.hom).obj ((Scheme.Modules.pullback e.hom).obj F) ≅ F :=
   (Stacks.Modules.pushforwardIsoPullbackInv e).app _ ≪≫
-    ((Scheme.Modules.pullbackEquivOfIso e).unitIso.app F).symm
+    ((AlgebraicGeometry.Scheme.Modules.pullbackEquivOfIso e).unitIso.app F).symm
 
 /-- **Cohomology is invariant under an isomorphism of schemes, inverse-image form.** For an
 isomorphism `e : X ≅ Y` of schemes and a module `ℱ` on `Y`, `Hᵍ(X, e^* ℱ)` vanishes exactly when
@@ -241,7 +241,7 @@ public theorem isAffineOpen_iInf_basicOpenXAtUniverse (n r : ℕ)
 /-- A twisting sheaf on `Proj R[T₀, …, Tₙ]` is quasi-coherent: it is invertible, a polynomial
 ring being generated in degree one. -/
 public theorem isQuasicoherent_twistingSheaf (n : ℕ) (d : ℤ) :
-    (ProjectiveSpectrum.Proj.twistingSheaf
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
       (polyGrading R n) d).IsQuasicoherent := by
   have h : Stacks.SheafOfModules.IsInvertible
       (AlgebraicGeometry.Proj
@@ -249,13 +249,13 @@ public theorem isQuasicoherent_twistingSheaf (n : ℕ) (d : ℤ) :
       (structureSheafRing
         (AlgebraicGeometry.Proj
           (polyGrading R n)).toRingedSpace).property
-      (ProjectiveSpectrum.Proj.twistingSheaf
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
         (polyGrading R n) d) :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).2
-      (ProjectiveSpectrum.Proj.projectiveSpace_isInvertible_twistingSheaf R (n + 1) d)
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.projectiveSpace_isInvertible_twistingSheaf R (n + 1) d)
   exact Stacks.SheafOfModules.Scheme.isQuasicoherent_of_isInvertible
     (AlgebraicGeometry.Proj (polyGrading R n))
-    (ProjectiveSpectrum.Proj.twistingSheaf
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
       (polyGrading R n) d)
 
 /-- **The cohomology of a twist on `Proj R[T₀, …, Tₙ]` is the homology of the explicit Čech
@@ -265,13 +265,13 @@ are affine, which are the two hypotheses of the vanishing form of [Stacks, Tag 0
 public theorem isZero_Hgroup_twistingSheaf_iff (n : ℕ) (d : ℤ) (q : ℕ) :
     IsZero (Hgroup (AlgebraicGeometry.Proj
           (polyGrading R n)).ringCatSheaf ⊤ q
-        (ProjectiveSpectrum.Proj.twistingSheaf
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
           (polyGrading R n) d)) ↔
       IsZero ((cechComplex.{u, u, u, u}
         (⊤ : (AlgebraicGeometry.Proj
           (polyGrading R n)).Opens)
         (basicOpenXAtUniverse R n) (iSup_basicOpenXAtUniverse_eq_top R n).symm
-        (ProjectiveSpectrum.Proj.twistingSheaf
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
           (polyGrading R n) d)).homology q) :=
   @Stacks.Cohomology.CechVanishing.isZero_Hgroup_iff_isZero_cechHomology
     (AlgebraicGeometry.Proj (polyGrading R n)) _ ⊤
@@ -309,15 +309,15 @@ end ProjModel
 `n`-space over `S` is the fibre product of `S` and the integral model over the terminal scheme;
 if `S` is itself terminal the first leg is an isomorphism, hence so is the second projection. -/
 public theorem isIso_toIntegralAtUniverse_of_isTerminal (n : ℕ) {S : Scheme.{u}}
-    (hS : IsTerminal S) : IsIso (projectiveSpaceOver.toIntegralAtUniverse n S) := by
+    (hS : IsTerminal S) : IsIso (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S) := by
   have : IsIso (terminal.from S) := isIso_of_isTerminal hS terminalIsTerminal _
-  dsimp [projectiveSpaceOver.toIntegralAtUniverse]
+  dsimp [AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse]
   infer_instance
 
 /-- **The comparison of the two models over a terminal base**, whose underlying morphism is the
 projection to the integral model. -/
 public def projectiveSpaceOverIsoAtUniverse (n : ℕ) {S : Scheme.{u}} (hS : IsTerminal S) :
-    projectiveSpaceOver n S ≅ projectiveSpaceAtUniverse.{u} n :=
+    AlgebraicGeometry.projectiveSpaceOver n S ≅ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n :=
   @asIso _ _ _ _ _ (isIso_toIntegralAtUniverse_of_isTerminal n hS)
 
 /-- The comparison over a terminal base is the projection to the integral model. -/
@@ -325,7 +325,7 @@ public def projectiveSpaceOverIsoAtUniverse (n : ℕ) {S : Scheme.{u}} (hS : IsT
 public theorem projectiveSpaceOverIsoAtUniverse_hom (n : ℕ) {S : Scheme.{u}}
     (hS : IsTerminal S) :
     (projectiveSpaceOverIsoAtUniverse n hS).hom =
-      projectiveSpaceOver.toIntegralAtUniverse n S := rfl
+      AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S := rfl
 
 /-- The library's name for the integral model and the `Proj` of the integral polynomial ring are
 the same term. Recorded so that a statement at either spelling is visibly a statement about the
@@ -339,7 +339,7 @@ public theorem projectiveSpaceAtUniverse_eq (n : ℕ) :
 `ℙⁿ` over `ULift ℤ` is `Proj (ULift ℤ)[T₀, …, Tₙ]`, the source's definition, and the
 isomorphism is the projection to the integral model. -/
 public def integralModelIso (n : ℕ) :
-    projectiveSpaceOverRing n (CommRingCat.of (ULift.{u} ℤ)) ≅
+    AlgebraicGeometry.projectiveSpaceOverRing n (CommRingCat.of (ULift.{u} ℤ)) ≅
       AlgebraicGeometry.Proj
         (polyGrading (ULift.{u} ℤ) n) :=
   projectiveSpaceOverIsoAtUniverse n AlgebraicGeometry.specULiftZIsTerminal.{u}
@@ -349,7 +349,7 @@ public def integralModelIso (n : ℕ) :
 @[simp]
 public theorem integralModelIso_hom (n : ℕ) :
     (integralModelIso.{u} n).hom =
-      projectiveSpaceOver.toIntegralAtUniverse n
+      AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n
         (Spec (CommRingCat.of (ULift.{u} ℤ))) := rfl
 
 /-- `𝒪(d)` on the library's projective `n`-space over the integers. This is both the second
@@ -358,22 +358,22 @@ twisting sheaf along `Stacks.ProjectiveCohomology.integralModelIso`: the two are
 since the library's twist is defined by pulling back along the projection to the integral model
 and that projection is the comparison isomorphism. -/
 public abbrev integralTwist (n : ℕ) (d : ℤ) :
-    (projectiveSpaceOverRing n (CommRingCat.of (ULift.{u} ℤ))).Modules :=
-  (Scheme.Modules.pullback (projectiveSpaceOver.toIntegralAtUniverse n
+    (AlgebraicGeometry.projectiveSpaceOverRing n (CommRingCat.of (ULift.{u} ℤ))).Modules :=
+  (Scheme.Modules.pullback (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n
     (Spec (CommRingCat.of (ULift.{u} ℤ))))).obj
-    (ProjectiveSpectrum.Proj.twistingSheaf
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
       (polyGrading (ULift.{u} ℤ) n) d)
 
 /-- `𝒪(d)` on projective `n`-space over the integers is quasi-coherent: it is the inverse image
 of the invertible twisting sheaf of the `Proj` model, hence invertible. -/
 public instance isQuasicoherent_integralTwist (n : ℕ) (d : ℤ) :
     (integralTwist.{u} n d).IsQuasicoherent := by
-  have h0 := isInvertible_pullback_projectiveSpaceAtUniverseTwistingSheaf
+  have h0 := AlgebraicGeometry.isInvertible_pullback_projectiveSpaceAtUniverseTwistingSheaf
     (R := ULift.{u} ℤ) n d
   have h : Stacks.SheafOfModules.IsInvertible
-      (projectiveSpaceOverRing n (CommRingCat.of (ULift.{u} ℤ))).presheaf
+      (AlgebraicGeometry.projectiveSpaceOverRing n (CommRingCat.of (ULift.{u} ℤ))).presheaf
       (structureSheafRing
-        (projectiveSpaceOverRing n (CommRingCat.of (ULift.{u} ℤ))).toRingedSpace).property
+        (AlgebraicGeometry.projectiveSpaceOverRing n (CommRingCat.of (ULift.{u} ℤ))).toRingedSpace).property
       (integralTwist.{u} n d) :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).2 h0
   exact Stacks.SheafOfModules.Scheme.isQuasicoherent_of_isInvertible _ (integralTwist.{u} n d)
@@ -385,18 +385,18 @@ to the integral model, and over a terminal base that projection is the compariso
 public theorem integralTwist_eq_pullback_integralModelIso (n : ℕ) (d : ℤ) :
     integralTwist.{u} n d =
       (Scheme.Modules.pullback (integralModelIso.{u} n).hom).obj
-        (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading (ULift.{u} ℤ) n) d) :=
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading (ULift.{u} ℤ) n) d) :=
   rfl
 
 /-- **The twisting sheaves correspond, half two:** `AlgebraicGeometry.projectiveTwist` over the
 integers is the tensor product with that same module, so a statement about the `Proj`-model
 `𝒪(d)` is a statement about the twisting operation the development already uses. -/
 public theorem projectiveTwist_eq_integralTwist (n : ℕ) (d : ℤ)
-    (F : (projectiveSpaceOverRing n (CommRingCat.of (ULift.{u} ℤ))).Modules) :
-    projectiveTwist n F d =
+    (F : (AlgebraicGeometry.projectiveSpaceOverRing n (CommRingCat.of (ULift.{u} ℤ))).Modules) :
+    AlgebraicGeometry.projectiveTwist n F d =
       ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
-          ⟨(((projectiveSpaceOverRing n (CommRingCat.of (ULift.{u} ℤ))).toSheafedSpace)).presheaf,
-          (((projectiveSpaceOverRing n
+          ⟨(((AlgebraicGeometry.projectiveSpaceOverRing n (CommRingCat.of (ULift.{u} ℤ))).toSheafedSpace)).presheaf,
+          (((AlgebraicGeometry.projectiveSpaceOverRing n
             (CommRingCat.of (ULift.{u} ℤ))).toSheafedSpace)).IsSheaf⟩))).obj
         (F, integralTwist.{u} n d) :=
   rfl
@@ -406,14 +406,14 @@ side is the library's `Hᵍ(ℙⁿ_ℤ, 𝒪(d))`, the right-hand side the `Proj
 agree because the models are isomorphic and the library's twist is the inverse image of the
 `Proj`-model twist along that isomorphism. -/
 public theorem isZero_Hgroup_integralTwist_iff (n : ℕ) (d : ℤ) (q : ℕ) :
-    IsZero (Hgroup (projectiveSpaceOverRing n (CommRingCat.of (ULift.{u} ℤ))).ringCatSheaf
+    IsZero (Hgroup (AlgebraicGeometry.projectiveSpaceOverRing n (CommRingCat.of (ULift.{u} ℤ))).ringCatSheaf
         ⊤ q (integralTwist.{u} n d)) ↔
       IsZero (Hgroup (AlgebraicGeometry.Proj
           (polyGrading (ULift.{u} ℤ) n)).ringCatSheaf ⊤ q
-        (ProjectiveSpectrum.Proj.twistingSheaf
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
           (polyGrading (ULift.{u} ℤ) n) d)) :=
   Stacks.Cohomology.SchemeIso.isZero_Hgroup_pullback_iff (integralModelIso.{u} n)
-    (ProjectiveSpectrum.Proj.twistingSheaf
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
       (polyGrading (ULift.{u} ℤ) n) d) q
 
 /-! ### The top-degree object of the projective situation -/
@@ -425,11 +425,11 @@ and this feeds the model comparison into it directly, with no bridging lemma. -/
 public theorem not_isZero_topDirectImage_of_not_isZero_Hgroup_twistingSheaf (n : ℕ) (d : ℤ)
     (h : ¬ IsZero (Hgroup (AlgebraicGeometry.Proj
       (polyGrading (ULift.{u} ℤ) n)).ringCatSheaf ⊤ n
-      (ProjectiveSpectrum.Proj.twistingSheaf
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
         (polyGrading (ULift.{u} ℤ) n) d))) :
-    ¬ IsZero (((Scheme.Modules.pushforward
-      (ofProjectiveSpaceSelf n (CommRingCat.of (ULift.{u} ℤ))).f').rightDerivedPlus
-      (((ofProjectiveSpaceSelf n (CommRingCat.of (ULift.{u} ℤ))).d : ℕ) : ℤ)).obj
+    ¬ IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward
+      (ofProjectiveSpaceSelf n (CommRingCat.of (ULift.{u} ℤ))).f')
+      (((ofProjectiveSpaceSelf n (CommRingCat.of (ULift.{u} ℤ))).d : ℕ) : ℤ))).obj
       (integralTwist.{u} n d)) :=
   not_isZero_topDirectImage_of_not_isZero_Hgroup n (CommRingCat.of (ULift.{u} ℤ))
     (integralTwist.{u} n d) fun hz => h ((isZero_Hgroup_integralTwist_iff.{u} n d n).mp hz)
@@ -454,11 +454,11 @@ public theorem not_isZero_topDirectImage_of_not_isZero_cechHomology_twistingShea
         (polyGrading (ULift.{u} ℤ) n)).Opens)
       (basicOpenXAtUniverse (ULift.{u} ℤ) n)
       (iSup_basicOpenXAtUniverse_eq_top (ULift.{u} ℤ) n).symm
-      (ProjectiveSpectrum.Proj.twistingSheaf
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
         (polyGrading (ULift.{u} ℤ) n) d)).homology n)) :
-    ¬ IsZero (((Scheme.Modules.pushforward
-      (ofProjectiveSpaceSelf n (CommRingCat.of (ULift.{u} ℤ))).f').rightDerivedPlus
-      (((ofProjectiveSpaceSelf n (CommRingCat.of (ULift.{u} ℤ))).d : ℕ) : ℤ)).obj
+    ¬ IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward
+      (ofProjectiveSpaceSelf n (CommRingCat.of (ULift.{u} ℤ))).f')
+      (((ofProjectiveSpaceSelf n (CommRingCat.of (ULift.{u} ℤ))).d : ℕ) : ℤ))).obj
       (integralTwist.{u} n d)) :=
   not_isZero_topDirectImage_of_not_isZero_Hgroup_twistingSheaf n d
     fun hz => h ((isZero_Hgroup_twistingSheaf_iff (ULift.{u} ℤ) n d n).mp hz)

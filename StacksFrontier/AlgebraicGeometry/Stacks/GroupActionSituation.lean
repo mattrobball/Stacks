@@ -33,9 +33,10 @@ of algebraic spaces.
 * [Stacks Project, Tag 04WL](https://stacks.math.columbia.edu/tag/04WL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
@@ -68,3 +69,4 @@ structure GroupActionSituation where
 end AlgebraicGeometry.Space
 
 end
+end Stacks

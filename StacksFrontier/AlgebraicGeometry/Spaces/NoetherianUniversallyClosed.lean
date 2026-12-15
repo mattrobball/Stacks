@@ -83,9 +83,10 @@ of `T`, hence lies in `T`, and lies over the given point.
 * [Stacks Project, Tag 0A3X](https://stacks.math.columbia.edu/tag/0A3X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -129,8 +130,9 @@ theorem IsDiscreteValuationRing.of_isLocalHom_of_finite
   exact h.mpr (inferInstanceAs (ValuationRing A'))
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -225,24 +227,24 @@ theorem exists_mem_pointsMap_eq_of_discreteValuationSpecialization
   let p : FieldValuedPoint B S hS X := FieldValuedPoint.map B S hS Z i d.generic
   -- The structure morphism of the generic point factors through the valuation ring.
   have hbase : d.generic.toBase =
-      Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ d.toBase := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ d.toBase := by
     have hw := congrArg (fun t ↦ B.inclusion.map t) (Over.w d.genericToValuation)
     simp only [Functor.map_comp] at hw
     have hleft : B.inclusion.map d.genericToValuation.left =
-        Spec.map (CommRingCat.ofHom (algebraMap A K)) := d.genericToValuation_spec
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)) := d.genericToValuation_spec
     rw [hleft] at hw
     exact hw.symm
   let k : siteObject B S hS d.generic.contained
-      (Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ d.toBase) ⟶
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ d.toBase) ⟶
         d.generic.siteObject B S hS Z :=
     Over.homMk (𝟙 (B.obj d.generic.contained)) (by
       apply ObjectProperty.hom_ext
       simp only [ObjectProperty.FullSubcategory.comp_hom, ObjectProperty.FullSubcategory.id_hom]
       exact hbase)
   let fracHom : siteObject B S hS d.generic.contained
-      (Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ d.toBase) ⟶
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)) ≫ d.toBase) ⟶
         siteObject B S hS d.valuation_contained d.toBase :=
-    Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap A K))) :
+    Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K))) :
       B.obj d.generic.contained ⟶ B.obj d.valuation_contained)
   have hk : k ≫ d.genericToValuation = fracHom := by
     apply Over.OverMorphism.ext
@@ -277,7 +279,7 @@ reached by a discrete valuation ring through that composite by Stacks 0CMC. -/
 theorem isClosedMorphism_of_discreteExistence {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hf : IsFiniteType B S hS f)
-    (hNoeth : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
+    (hNoeth : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
     (hval : ∀ q : ValuativeSquare f, IsDiscreteValuationRing q.R →
       ∃ e : q.DominatingExtension, Nonempty e.square.Lift) :
     IsClosedMorphism B S hS f := by
@@ -316,7 +318,7 @@ type over a locally Noetherian scheme and inherits the hypothesis, so
 theorem universallyClosed_of_discreteExistence {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hf : IsFiniteType B S hS f)
-    (hNoeth : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
+    (hNoeth : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
     (hval : ∀ q : ValuativeSquare f, IsDiscreteValuationRing q.R →
       ∃ e : q.DominatingExtension, Nonempty e.square.Lift) :
     UniversallyClosed B S hS f := by
@@ -331,12 +333,12 @@ theorem universallyClosed_of_discreteExistence {X Y : (BigFppfOver B S hS)ᵒᵖ
   let g' := yoneda.map a ≫ g
   have sq : IsPullback (pullback.snd g' f) (pullback.fst g' f) f g' :=
     (IsPullback.of_hasPullback g' f).flip
-  have hWnoeth : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W) := by
-    let : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) := hVnoeth
-    have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map a) := by
+  have hWnoeth : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W) := by
+    let : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) := hVnoeth
+    have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map a) := by
       rw [he]
       infer_instance
-    exact LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B S hS).map a)
+    exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B S hS).map a)
   exact isClosedMorphism_of_discreteExistence B S hS
     (isAlgebraicSpace_pullback B S hS g' f hW hX hY) hW (pullback.fst g' f)
     (IsFiniteType.of_isPullback B S hS sq.flip hX hY hf)
@@ -422,7 +424,7 @@ implications that hold without decency together with this equivalence for `f` de
 theorem universallyClosed_tfae_of_isLocallyNoetherian {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (X_alg : IsAlgebraicSpace B S hS X) (Y_alg : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (decent : IsDecent B S hS f) (ft : IsFiniteType B S hS f)
-    (noeth : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} ↦ IsLocallyNoetherian T)) :
+    (noeth : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T)) :
     List.TFAE
       [UniversallyClosed B S hS f,
         ValuativeCriterion.Existence f,
@@ -453,3 +455,4 @@ theorem universallyClosed_tfae_of_isLocallyNoetherian {X Y : (BigFppfOver B S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

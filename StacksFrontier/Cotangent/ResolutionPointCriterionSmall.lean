@@ -95,13 +95,15 @@ of Tag 08Q9 being invariant under isomorphism of cosimplicial objects.
 * [Stacks Project, Tag 08QI](https://stacks.math.columbia.edu/tag/08QI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-! ### A bounded resolution as a cosimplicial object of the small model -/
 
@@ -221,7 +223,7 @@ iterate of the polynomial-algebra comonad at `B`, which is the index type of the
 That disjoint union is a `Type u`, so no cardinal arithmetic is needed to bound the terms by
 it. -/
 abbrev standardResolutionVarCardinal : Cardinal.{u} :=
-  Cardinal.mk (Σ m : ℕ, (((polynomialComonad.{u, u} A).toFunctor.iterate m).obj B : Type u))
+  Cardinal.mk (Σ m : ℕ, (((CategoryTheory.Functor.iterate (polynomialComonad.{u, u} A).toFunctor m)).obj B : Type u))
 
 /-- Every term of the standard resolution of `B` over `A` is a polynomial algebra over `A` on at
 most `CommAlgCat.standardResolutionVarCardinal A B` variables: the degree `n` term is the
@@ -231,9 +233,9 @@ theorem standardResolution_isPolynomialAlgebraBelow (n : SimplexCategoryᵒᵖ) 
     IsPolynomialAlgebraBelow A (standardResolutionVarCardinal A B)
       ((standardResolution.{u, u} A B).left.obj n) := by
   obtain ⟨m, rfl⟩ : ∃ m, n = op ⦋m⦌ := ⟨n.unop.len, by rw [SimplexCategory.mk_len]⟩
-  refine ⟨(((polynomialComonad.{u, u} A).toFunctor.iterate m).obj B : Type u), ?_, ?_⟩
+  refine ⟨(((CategoryTheory.Functor.iterate (polynomialComonad.{u, u} A).toFunctor m)).obj B : Type u), ?_, ?_⟩
   · exact Cardinal.mk_le_of_injective (f := fun x => (⟨m, x⟩ :
-      Σ k : ℕ, (((polynomialComonad.{u, u} A).toFunctor.iterate k).obj B : Type u)))
+      Σ k : ℕ, (((CategoryTheory.Functor.iterate (polynomialComonad.{u, u} A).toFunctor k)).obj B : Type u)))
       fun _ _ h => by simpa using h
   · rw [standardResolution_obj_mvPolynomial]
     exact ⟨AlgEquiv.refl⟩
@@ -290,3 +292,4 @@ def standardResolutionLeftDerivedLowerShriekNatIso (n : ℕ) :
 end CommAlgCat
 
 end
+end Stacks

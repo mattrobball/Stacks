@@ -80,14 +80,16 @@ remaining conclusions of the tag are carried in the namespace
 * [Stacks Project, Tag 03FD](https://stacks.math.columbia.edu/tag/03FD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.LerayLowDegree
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -101,7 +103,7 @@ derived functor of global sections of abelian sheaves, evaluated at the abelian 
 Both sides are the vanishing of the module-valued derived sections, read through the comparison
 of [Stacks, Tag 03FD]; `IsZero` crosses the forgetful functor on carriers. -/
 public theorem firstStructureSheafCohomologyVanishes_iff_isZero_abelianCohomology
-    (X : Scheme.{u}) :
+    (X : AlgebraicGeometry.Scheme.{u}) :
     FirstStructureSheafCohomologyVanishes X ↔
       IsZero ((abelianCohomology.{u, u} X.toTopCat ⊤ 1).obj
         ((SheafOfModules.toSheaf X.ringCatSheaf).obj (SheafOfModules.unit X.ringCatSheaf))) := by
@@ -121,7 +123,7 @@ public theorem firstStructureSheafCohomologyVanishes_iff_isZero_abelianCohomolog
 /-- **The vanishing of `H¹(𝒪)` descends along a morphism with `q_*𝒪_Z = 𝒪_Y`.** The first Leray
 edge map `H¹(Y, q_*𝒪_Z) ⟶ H¹(Z, 𝒪_Z)` is injective, so a vanishing target forces a vanishing
 source, and the source is `H¹(Y, 𝒪_Y)` because `q_*𝒪_Z = 𝒪_Y`. -/
-public theorem firstStructureSheafCohomologyVanishes_of_isIso_c {Z Y : Scheme.{u}} (q : Z ⟶ Y)
+public theorem firstStructureSheafCohomologyVanishes_of_isIso_c {Z Y : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ Y)
     (hq : IsIso q.c) (h : FirstStructureSheafCohomologyVanishes Z) :
     FirstStructureSheafCohomologyVanishes Y := by
   have := isIso_structureSheafToAbelianPushforward q hq
@@ -155,8 +157,8 @@ two-dimensional normal local domain. NOT proved, and not asserted by this entry:
 surjectivity onto H⁰(X, R¹g_*𝒪_{X'}), which rests on Tag 02V7 in fibre dimension one. The \
 tag's second and third conclusions are carried separately in \
 AlgebraicGeometry.SemistableReduction.TwoModifications"]
-public theorem firstStructureSheafCohomologyVanishes_of_isModification {Z Y : Scheme.{u}}
-    [IsIntegral Y] [IsNormal Y] {q : Z ⟶ Y} (hq : IsModification q)
+public theorem firstStructureSheafCohomologyVanishes_of_isModification {Z Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsIntegral Y] [IsNormal Y] {q : Z ⟶ Y} (hq : IsModification q)
     (h : FirstStructureSheafCohomologyVanishes Z) :
     FirstStructureSheafCohomologyVanishes Y :=
   firstStructureSheafCohomologyVanishes_of_isIso_c q hq.isIso_c_of_isNormal_target h
@@ -164,12 +166,12 @@ public theorem firstStructureSheafCohomologyVanishes_of_isModification {Z Y : Sc
 /-- **The transfer of the vanishing between two modifications of a common base.** If `g : Y ⟶ S`
 and `p : Z ⟶ S` are modifications with `Y` normal and `p` factors as `q ≫ g`, then the vanishing
 of `H¹(Z, 𝒪_Z)` implies the vanishing of `H¹(Y, 𝒪_Y)`. -/
-public theorem firstStructureSheafCohomologyVanishes_of_comp_eq {S Y Z : Scheme.{u}}
-    [IsIntegral S] (g : Y ⟶ S) (p : Z ⟶ S) (q : Z ⟶ Y) (hY : IsNormal Y)
+public theorem firstStructureSheafCohomologyVanishes_of_comp_eq {S Y Z : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsIntegral S] (g : Y ⟶ S) (p : Z ⟶ S) (q : Z ⟶ Y) (hY : IsNormal Y)
     (hg : IsModification g) (hp : IsModification p) (hqg : q ≫ g = p)
     (h : FirstStructureSheafCohomologyVanishes Z) :
     FirstStructureSheafCohomologyVanishes Y := by
-  have : IsIntegral Y := hg.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral Y := hg.source_isIntegral
   have := hY
   exact firstStructureSheafCohomologyVanishes_of_isModification
     (SeparableGoUp.isModification_of_comp hg (hqg ▸ hp)) h
@@ -177,3 +179,4 @@ public theorem firstStructureSheafCohomologyVanishes_of_comp_eq {S Y Z : Scheme.
 end AlgebraicGeometry
 
 end
+end Stacks

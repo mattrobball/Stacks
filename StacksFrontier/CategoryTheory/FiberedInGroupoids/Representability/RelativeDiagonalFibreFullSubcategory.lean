@@ -23,19 +23,21 @@ isomorphic to the one of `F` at the diagonal point `(x ⋙ P.ι, x ⋙ P.ι, id)
   the isomorphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre
+open scoped _root_.CategoryTheory
 
 open CategoryTheory.TwoFibreProductOver.DiagonalFibre
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {X : Type u₃} [Category.{v₃} X]
-  {𝒯 : Type u₂} [Category.{v₂} 𝒯] {𝒴 : Type u₄} [Category.{v₄} 𝒴]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {X : Type u₃} [CategoryTheory.Category.{v₃} X]
+  {𝒯 : Type u₂} [CategoryTheory.Category.{v₂} 𝒯] {𝒴 : Type u₄} [CategoryTheory.Category.{v₄} 𝒴]
   {p : X ⥤ 𝒞} {p𝒯 : 𝒯 ⥤ 𝒞} {q : 𝒴 ⥤ 𝒞} {F : X ⥤ 𝒴}
-  (hq : q.IsFiberedInGroupoids) (hp : p.IsFiberedInGroupoids) (hF : F ⋙ q = p)
-  (P : ObjectProperty X) (hpP : (P.ι ⋙ p).IsFiberedInGroupoids)
+  (hq : (Functor.IsFiberedInGroupoids q)) (hp : (Functor.IsFiberedInGroupoids p)) (hF : F ⋙ q = p)
+  (P : CategoryTheory.ObjectProperty X) (hpP : (Functor.IsFiberedInGroupoids (P.ι ⋙ p)))
   (x : 𝒯 ⥤ P.FullSubcategory)
   (hFP : (P.ι ⋙ F) ⋙ q = P.ι ⋙ p)
   (hxP : (x ⋙ RelDiag hFP) ⋙ RelProdP (P.ι ⋙ p) q (P.ι ⋙ F) = p𝒯)
@@ -56,10 +58,10 @@ subcategory. -/
 def relVertHomFullSubcategoryInvFun {a : 𝒯}
     (m : RelVertHom p𝒯 ((x ⋙ P.ι) ⋙ RelDiag hF) a) :
     RelVertHom p𝒯 (x ⋙ RelDiag hFP) a :=
-  ⟨⟨ObjectProperty.homMk m.val.val, by
+  ⟨⟨CategoryTheory.ObjectProperty.homMk m.val.val, by
     have h : p.IsHomLift (𝟙 (p𝒯.obj a)) m.val.val := m.val.property
-    have hfac := IsHomLift.fac' p (𝟙 (p𝒯.obj a)) m.val.val
-    exact IsHomLift.of_fac' (P.ι ⋙ p) _ _ (Functor.congr_obj hx a) (Functor.congr_obj hx a)
+    have hfac := CategoryTheory.IsHomLift.fac' p (𝟙 (p𝒯.obj a)) m.val.val
+    exact CategoryTheory.IsHomLift.of_fac' (P.ι ⋙ p) _ _ (CategoryTheory.Functor.congr_obj hx a) (CategoryTheory.Functor.congr_obj hx a)
       hfac⟩,
     m.property⟩
 
@@ -69,7 +71,7 @@ the full subcategory lying over identities of `𝒴` is isomorphic to that of `x
 noncomputable def relVertHomPresheafFullSubcategoryIso :
     relVertHomPresheaf hq hpP hxP hFP ≅
       relVertHomPresheaf hq hp hx hF :=
-  NatIso.ofComponents
+  CategoryTheory.NatIso.ofComponents
     (fun a => Equiv.toIso
       { toFun := relVertHomFullSubcategoryToFun hF P x hFP
         invFun := relVertHomFullSubcategoryInvFun hF P x hFP hx
@@ -84,8 +86,9 @@ noncomputable def relVertHomPresheafFullSubcategoryIso :
       change (RelVertHom.restrict hq hpP hxP hFP h.unop m).val.val.hom ≫
           (x.map h.unop).hom = (x.map h.unop).hom ≫ m.val.val.hom
       have := VertHom.restrict_fac hpP (h1' hxP) (h2' hxP) h.unop m.val
-      exact congrArg InducedCategory.Hom.hom this)
+      exact congrArg CategoryTheory.InducedCategory.Hom.hom this)
 
 end CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre
 
 end
+end Stacks

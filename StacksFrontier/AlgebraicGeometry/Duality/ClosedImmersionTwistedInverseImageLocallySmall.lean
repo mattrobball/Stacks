@@ -136,12 +136,12 @@ which being stated at a free model is available at this one — this is the idio
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -289,7 +289,7 @@ image it is adjoint to is the canonical
 affine; no quasi-coherence hypothesis is quantified over. -/
 def Tag0A9XHypothesis : Prop :=
   ∀ {Z W : Scheme.{u}} (j : Z ⟶ W) [IsClosedImmersion j],
-    CompactSpace W → QuasiSeparatedSpace W → PseudoCoherent j →
+    CompactSpace W → QuasiSeparatedSpace W → AlgebraicGeometry.PseudoCoherent j →
     ∀ (a : quasiCoherentDerivedCategory W ⥤ quasiCoherentDerivedCategory Z),
       (affineHomQuasiCoherentDerivedPushforward j ⊣ a) → IsDerivedSheafHomRightAdjoint j a
 
@@ -331,13 +331,13 @@ produced for every object of `FTS S` and no affineness or quasi-affineness hypot
 `Stacks.Duality.LocallySmall.upperShriek_closedImmersion_of_fts` in
 `StacksFrontier/AlgebraicGeometry/Duality/ClosedImmersionTwistedInverseImageQcqs.lean`. -/
 theorem isDerivedSheafHomRightAdjoint_of_fts (h0A9X : Tag0A9XHypothesis.{u})
-    {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (i : X ⟶ Y)
+    {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (i : X ⟶ Y)
     [IsClosedImmersion i.left]
     (a : quasiCoherentDerivedCategory Y.left ⥤ quasiCoherentDerivedCategory X.left)
     (adj : affineHomQuasiCoherentDerivedPushforward i.left ⊣ a) :
     IsDerivedSheafHomRightAdjoint i.left a :=
   h0A9X i.left inferInstance inferInstance
-    (FTS.pseudoCoherent_left_of_isClosedImmersion i) a adj
+    (AlgebraicGeometry.FTS.pseudoCoherent_left_of_isClosedImmersion i) a adj
 
 /-! ### `i^!` is no longer a parameter when the source is affine -/
 
@@ -394,7 +394,7 @@ produced for every object of `FTS S` and no affineness or quasi-affineness hypot
 `StacksFrontier/AlgebraicGeometry/Duality/ClosedImmersionTwistedInverseImageQcqs.lean`. -/
 theorem exists_isDerivedSheafHomRightAdjoint_of_fts_of_isAffine
     (h0A9X : Tag0A9XHypothesis.{u})
-    {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (i : X ⟶ Y)
+    {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (i : X ⟶ Y)
     [IsClosedImmersion i.left] [IsAffine X.left] :
     ∃ (a : quasiCoherentDerivedCategory Y.left ⥤ quasiCoherentDerivedCategory X.left),
       Nonempty (affineHomQuasiCoherentDerivedPushforward i.left ⊣ a) ∧

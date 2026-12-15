@@ -49,6 +49,7 @@ it does not reach a right derived functor presented on its own; the proofs here 
 the functor.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
@@ -99,6 +100,7 @@ variable {R : Type*} [Semiring R]
   {D : Type*} [Category* D] [Abelian D] [CategoryTheory.Linear R D]
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {ι : Type*} {c : ComplexShape ι}
 
@@ -124,6 +126,7 @@ instance linear_single (j : ℕ) :
 end HomologicalComplex
 
 namespace HomotopyCategory
+open scoped _root_.HomotopyCategory
 
 /-- **Homology on the homotopy category is `R`-linear.** The quotient functor is full and
 essentially surjective and `HomotopyCategory.homologyFunctorFactors` identifies the composite,
@@ -173,3 +176,4 @@ end CategoryTheory
 end Linear
 
 end
+end Stacks

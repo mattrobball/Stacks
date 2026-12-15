@@ -36,13 +36,15 @@ and is not proved here.
 * [Stacks Project, Tag 0E0E](https://stacks.math.columbia.edu/tag/0E0E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -154,26 +156,26 @@ theorem factors_curvesLciPlus_iff (U : BigFppfOver B integerBase hZ)
 `Curves^{lci+}` exactly when `X` is a local complete intersection over `k` and `X ⟶ Spec(k)` is
 smooth except at finitely many points. -/
 theorem isLciPlusFamily_curveFamilyOfScheme_iff
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-    (X : Over (Spec (.of k))) [IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1) :
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1) :
     IsLciPlusFamily B hZ (curveFamilyOfScheme X B hZ hk hdim) ↔
       IsLocalCompleteIntersectionMorphism X.hom ∧ (X.hom.smoothLocus : Set X.left)ᶜ.Finite := by
   let g := integerSiteMap B hZ (Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact X.hom hk) hk
     X.hom
   have hqc : Space.IsQuasiCompact B integerBase hZ (schemeSpaceMap g).hom :=
     Space.isQuasiCompact_yoneda_map_of_quasiCompact B integerBase hZ g
-      (inferInstanceAs (QuasiCompact X.hom))
+      (inferInstanceAs (AlgebraicGeometry.QuasiCompact X.hom))
   have hsep : Space.IsSeparated B integerBase hZ (schemeSpaceMap g).hom :=
-    (Space.isSeparated_yoneda_map_iff B integerBase hZ g).2 (inferInstanceAs (IsSeparated X.hom))
+    (Space.isSeparated_yoneda_map_iff B integerBase hZ g).2 (inferInstanceAs (AlgebraicGeometry.IsSeparated X.hom))
   have hqsep : Space.IsQuasiSeparated B integerBase hZ (schemeSpaceMap g).hom :=
     (Space.isQuasiSeparated_yoneda_map_iff B integerBase hZ g).2
-      (inferInstanceAs (QuasiSeparated X.hom))
+      (inferInstanceAs (AlgebraicGeometry.QuasiSeparated X.hom))
   exact and_congr (isLciFamily_curveFamilyOfSchemeMorphism_iff B hZ g
-      (inferInstanceAs (Flat X.hom)) (inferInstanceAs (IsProper X.hom))
-      (inferInstanceAs (LocallyOfFinitePresentation X.hom)) hqc hsep hqsep hdim)
+      (inferInstanceAs (AlgebraicGeometry.Flat X.hom)) (inferInstanceAs (AlgebraicGeometry.IsProper X.hom))
+      (inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation X.hom)) hqc hsep hqsep hdim)
     (isFiniteNonSmoothLocus_curveFamilyOfSchemeMorphism_iff B hZ g
-      (inferInstanceAs (Flat X.hom)) (inferInstanceAs (IsProper X.hom))
-      (inferInstanceAs (LocallyOfFinitePresentation X.hom)) hqc hsep hqsep hdim k rfl)
+      (inferInstanceAs (AlgebraicGeometry.Flat X.hom)) (inferInstanceAs (AlgebraicGeometry.IsProper X.hom))
+      (inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation X.hom)) hqc hsep hqsep hdim k rfl)
 
 /-- **Stacks 0DZX, part (3).** Let `X` be a proper scheme of dimension at most one over a field
 `k` (with `Spec k` in the site, so that the classifying morphism `Spec k ⟶ Curves` of `X` exists).
@@ -183,8 +185,8 @@ complete intersection over `k` and `X ⟶ Spec(k)` is smooth except at finitely 
 classifying morphism factors through Curves^{lci+} iff the scheme is a local complete intersection \
 over the field and is smooth over it except at finitely many points"]
 theorem factors_curvesLciPlus_over_field_iff
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-    (X : Over (Spec (.of k))) [IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1)
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1)
     (U : BigFppfOver B integerBase hZ)
     (y : BigFppfOver B U.left.obj U.left.property ⥤ CurveFamily B hZ)
     (hy : y ⋙ curvesProjectionOver B hZ = Over.map U.hom)
@@ -199,3 +201,4 @@ theorem factors_curvesLciPlus_over_field_iff
 end AlgebraicGeometry
 
 end
+end Stacks

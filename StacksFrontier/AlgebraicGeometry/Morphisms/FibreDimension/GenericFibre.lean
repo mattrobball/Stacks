@@ -47,18 +47,20 @@ morphism of a fibre is `Scheme.Hom.fiberToSpecResidueField`.
 * [Stacks Project, Tag 053R](https://stacks.math.columbia.edu/tag/053R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A dominant morphism from an irreducible scheme to an irreducible scheme carries the generic
 point to the generic point. -/
-public theorem apply_genericPoint_eq_genericPoint {X S : Scheme.{u}} (f : X ⟶ S)
-    [IrreducibleSpace X] [IrreducibleSpace S] [IsDominant f] :
+public theorem apply_genericPoint_eq_genericPoint {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [IrreducibleSpace X] [IrreducibleSpace S] [AlgebraicGeometry.IsDominant f] :
     f (genericPoint X) = genericPoint S := by
   refine IsGenericPoint.eq (S := Set.univ) ?_ (genericPoint_spec S)
   change closure {f (genericPoint X)} = (Set.univ : Set S)
@@ -69,7 +71,7 @@ public theorem apply_genericPoint_eq_genericPoint {X S : Scheme.{u}} (f : X ⟶ 
   exact specializes_iff_mem_closure.mp ((genericPoint_specializes x).map f.continuous)
 
 /-- The fibre of a morphism through the generic point of an irreducible source is irreducible. -/
-public theorem irreducibleSpace_fiber_apply_genericPoint {X S : Scheme.{u}} (f : X ⟶ S)
+public theorem irreducibleSpace_fiber_apply_genericPoint {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     [IrreducibleSpace X] :
     IrreducibleSpace (f.fiber (f (genericPoint X))) := by
   refine (f.fiberHomeo (f (genericPoint X))).irreducibleSpace_iff.mpr
@@ -99,8 +101,8 @@ private theorem le_topologicalKrullDimAt_of_forall_nat {Y : Type*} [TopologicalS
 /-- If some fibre of a dominant morphism of irreducible schemes has local dimension at most `n`
 at some point, then the generic fibre has dimension at most `n`. -/
 @[ega "IV 13.1.6"]
-private theorem topologicalKrullDim_fiber_genericPoint_le_of_le {X S : Scheme.{u}} (f : X ⟶ S)
-    [IrreducibleSpace X] [IrreducibleSpace S] [IsDominant f] [LocallyOfFiniteType f]
+private theorem topologicalKrullDim_fiber_genericPoint_le_of_le {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [IrreducibleSpace X] [IrreducibleSpace S] [AlgebraicGeometry.IsDominant f] [AlgebraicGeometry.LocallyOfFiniteType f]
     {x : X} {n : ℕ}
     (hx : topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) ≤ (n : WithBot ℕ∞)) :
     topologicalKrullDim (f.fiber (genericPoint S)) ≤ (n : WithBot ℕ∞) := by
@@ -109,8 +111,8 @@ private theorem topologicalKrullDim_fiber_genericPoint_le_of_le {X S : Scheme.{u
     (genericPoint_specializes x).mem_open (isOpen_setOf_fiberDimensionAt_le f n) hx
   have : IrreducibleSpace (f.fiber (f (genericPoint X))) :=
     irreducibleSpace_fiber_apply_genericPoint f
-  have : LocallyOfFiniteType (f.fiberToSpecResidueField (f (genericPoint X))) :=
-    (inferInstance : LocallyOfFiniteType
+  have : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField (f (genericPoint X))) :=
+    (inferInstance : AlgebraicGeometry.LocallyOfFiniteType
       (Limits.pullback.snd f (S.fromSpecResidueField (f (genericPoint X)))))
   rw [← apply_genericPoint_eq_genericPoint f,
     topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible
@@ -122,8 +124,8 @@ private theorem topologicalKrullDim_fiber_genericPoint_le_of_le {X S : Scheme.{u
 finite type between irreducible schemes, the dimension of the generic fibre is at most the local
 dimension of the fibre through any point of the source. -/
 @[ega "IV 13.1.6", ega "IV 13.2.1"]
-public theorem topologicalKrullDim_fiber_genericPoint_le {X S : Scheme.{u}} (f : X ⟶ S)
-    [IrreducibleSpace X] [IrreducibleSpace S] [IsDominant f] [LocallyOfFiniteType f] (x : X) :
+public theorem topologicalKrullDim_fiber_genericPoint_le {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [IrreducibleSpace X] [IrreducibleSpace S] [AlgebraicGeometry.IsDominant f] [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     topologicalKrullDim (f.fiber (genericPoint S)) ≤
       topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) := by
   exact le_topologicalKrullDimAt_of_forall_nat _ fun n hn ↦
@@ -132,8 +134,8 @@ public theorem topologicalKrullDim_fiber_genericPoint_le {X S : Scheme.{u}} (f :
 /-- The local dimension of the fibre through a point only grows when the point is specialized: if
 `η ⤳ x` then the fibre through `η` has local dimension at `η` at most the local dimension at `x`
 of the fibre through `x`. -/
-public theorem fiberDimensionAt_le_of_specializes {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] {η x : X} (hηx : η ⤳ x) :
+public theorem fiberDimensionAt_le_of_specializes {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] {η x : X} (hηx : η ⤳ x) :
     topologicalKrullDimAt (f.fiber (f η)) (f.asFiber η) ≤
       topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) := by
   exact le_topologicalKrullDimAt_of_forall_nat _ fun n hn ↦
@@ -142,14 +144,14 @@ public theorem fiberDimensionAt_le_of_specializes {X S : Scheme.{u}} (f : X ⟶ 
 /-- For a dominant morphism locally of finite type between irreducible schemes, a fibre whose
 dimension does not exceed that of the generic fibre has local dimension exactly the dimension of
 the generic fibre at every one of its points. -/
-public theorem topologicalKrullDimAt_fiber_eq_of_le {X S : Scheme.{u}} (f : X ⟶ S)
-    [IrreducibleSpace X] [IrreducibleSpace S] [IsDominant f] [LocallyOfFiniteType f] (s : S)
+public theorem topologicalKrullDimAt_fiber_eq_of_le {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [IrreducibleSpace X] [IrreducibleSpace S] [AlgebraicGeometry.IsDominant f] [AlgebraicGeometry.LocallyOfFiniteType f] (s : S)
     (hdim : topologicalKrullDim (f.fiber s) ≤ topologicalKrullDim (f.fiber (genericPoint S)))
     (y : f.fiber s) :
     topologicalKrullDimAt (f.fiber s) y = topologicalKrullDim (f.fiber (genericPoint S)) := by
   refine le_antisymm ((topologicalKrullDimAt_le_topologicalKrullDim y).trans hdim) ?_
   have hsy : f (f.fiberι s y) = s := by
-    simpa [Scheme.Hom.comp_apply] using congrArg (fun q : f.fiber s ⟶ S ↦ q y) (f.fiber_fac s)
+    simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun q : f.fiber s ⟶ S ↦ q y) (f.fiber_fac s)
   let e : f.fiber s ≃ₜ f.fiber (f (f.fiberι s y)) :=
     (f.fiberHomeo s).trans <| (Homeomorph.setCongr (by rw [hsy])).trans <|
       (f.fiberHomeo (f (f.fiberι s y))).symm
@@ -160,3 +162,4 @@ public theorem topologicalKrullDimAt_fiber_eq_of_le {X S : Scheme.{u}} (f : X �
 end AlgebraicGeometry
 
 end
+end Stacks

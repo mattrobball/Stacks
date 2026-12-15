@@ -59,9 +59,9 @@ closed immersion `ι`, the finiteness of `H¹(X, ℱ)` over the discrete valuati
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -181,20 +181,20 @@ theorem mulUniformizer_comp_unit (F : S.X.Modules) :
 model being flat over the discrete valuation ring. -/
 theorem injective_mul_chartHom_uniformizer (W : S.X.Opens) :
     Function.Injective (fun c : Γ(S.X, W) ↦ c * (chartHom S.X_to_R W).hom S.π) := by
-  have hinj := Scheme.Modules.injective_unitHomEquiv_symm_app_of_isRegularSection
+  have hinj := AlgebraicGeometry.Scheme.Modules.injective_unitHomEquiv_symm_app_of_isRegularSection
     (L := SheafOfModules.unit S.X.ringCatSheaf) (uniformizerSection S.X_to_R S.π)
     (isRegularSection_uniformizerSection (k := S.k) S.residueEquiv S.X_to_R S.uniformizer) W
   intro c d h
   apply hinj
-  have h1 := Scheme.Modules.unitHomEquiv_symm_app_apply (SheafOfModules.unit S.X.ringCatSheaf)
+  have h1 := AlgebraicGeometry.Scheme.Modules.unitHomEquiv_symm_app_apply (SheafOfModules.unit S.X.ringCatSheaf)
     (uniformizerSection S.X_to_R S.π) W c
-  have h2 := Scheme.Modules.unitHomEquiv_symm_app_apply (SheafOfModules.unit S.X.ringCatSheaf)
+  have h2 := AlgebraicGeometry.Scheme.Modules.unitHomEquiv_symm_app_apply (SheafOfModules.unit S.X.ringCatSheaf)
     (uniformizerSection S.X_to_R S.π) W d
   refine h1.trans (Eq.trans ?_ h2.symm)
   have hX : (Scheme.Modules.presheaf (SheafOfModules.unit S.X.ringCatSheaf)).map
       (homOfLE (le_top : W ≤ ⊤)).op ((uniformizerSection S.X_to_R S.π).eval (op ⊤)) =
       (chartHom S.X_to_R W).hom S.π :=
-    Scheme.Modules.map_eval_top (SheafOfModules.unit S.X.ringCatSheaf)
+    AlgebraicGeometry.Scheme.Modules.map_eval_top (SheafOfModules.unit S.X.ringCatSheaf)
       (uniformizerSection S.X_to_R S.π) W
   rw [hX]
   exact h
@@ -212,7 +212,7 @@ theorem injective_mulUniformizer_app (U : S.X.Opens) :
   refine TopCat.Presheaf.IsSheaf.section_ext (F := Scheme.Modules.presheaf F) F.isSheaf
     (U := op U) (s := m) (t := 0) ?_
   intro x hx
-  obtain ⟨W, hxW, hWU, ⟨e⟩⟩ := exists_affineOpens_linearEquiv_le S.X F x U hx
+  obtain ⟨W, hxW, hWU, ⟨e⟩⟩ := AlgebraicGeometry.exists_affineOpens_linearEquiv_le S.X F x U hx
   refine ⟨W.val, hWU, hxW, ?_⟩
   change F.presheaf.map (homOfLE hWU).op m = F.presheaf.map (homOfLE hWU).op 0
   rw [map_zero]
@@ -255,8 +255,8 @@ theorem shortExact_mulUniformizer :
 
 /-- `H¹` of a module pushed forward from the special fibre vanishes with `H¹` on the fibre. -/
 theorem isZero_rightDerived_pushforward_specialFiberι (n : ℕ) (G : S.specialFiber.Modules)
-    (h : IsZero (((moduleGlobalSections S.specialFiber).rightDerived n).obj G)) :
-    IsZero (((moduleGlobalSections S.X).rightDerived n).obj
+    (h : IsZero (((AlgebraicGeometry.moduleGlobalSections S.specialFiber).rightDerived n).obj G)) :
+    IsZero (((AlgebraicGeometry.moduleGlobalSections S.X).rightDerived n).obj
       ((Scheme.Modules.pushforward S.specialFiberι).obj G)) :=
   IsZero.of_iso ((ModuleCat.restrictScalars _).map_isZero h)
     (Stacks.Cohomology.ClosedImmersion.cohomologyObjIsoPushforward S.specialFiberι G n)
@@ -265,15 +265,15 @@ theorem isZero_rightDerived_pushforward_specialFiberι (n : ℕ) (G : S.specialF
 fibre.** The uniformizer sequence makes multiplication by `π` surjective on `H¹(X, ℱ)`, which is a
 finite module over the discrete valuation ring ([Stacks, Tag 02O6]); Nakayama's lemma concludes. -/
 theorem isZero_rightDerived_one_of_isZero_specialFiber
-    (h : IsZero (((moduleGlobalSections S.specialFiber).rightDerived 1).obj
+    (h : IsZero (((AlgebraicGeometry.moduleGlobalSections S.specialFiber).rightDerived 1).obj
       ((Scheme.Modules.pullback S.specialFiberι).obj F))) :
-    IsZero (((moduleGlobalSections S.X).rightDerived 1).obj F) := by
+    IsZero (((AlgebraicGeometry.moduleGlobalSections S.X).rightDerived 1).obj F) := by
   have hS := shortExact_mulUniformizer S F
   have h3 := isZero_rightDerived_pushforward_specialFiberι S 1 _ h
   have hepi := Stacks.AlgebraicGeometry.TopDegreeBaseChange.epi_map_rightDerived_f_of_isZero
     S.X hS 1 h3
-  set H := ((moduleGlobalSections S.X).rightDerived 1).obj F with hHdef
-  have hmap : ((moduleGlobalSections S.X).rightDerived 1).map (mulUniformizer S F) =
+  set H := ((AlgebraicGeometry.moduleGlobalSections S.X).rightDerived 1).obj F with hHdef
+  have hmap : ((AlgebraicGeometry.moduleGlobalSections S.X).rightDerived 1).map (mulUniformizer S F) =
       S.uniformizerFunction • 𝟙 H := by
     rw [mulUniformizer, Functor.map_smul, CategoryTheory.Functor.map_id]
   have hsurj : ∀ x : H, ∃ y : H, S.uniformizerFunction • y = x := by
@@ -281,7 +281,7 @@ theorem isZero_rightDerived_one_of_isZero_specialFiber
     obtain ⟨y, hy⟩ := (ModuleCat.epi_iff_surjective _).1 hepi x
     exact ⟨y, by rw [hmap] at hy; exact hy⟩
   have : IsLocallyNoetherian S.X := LocallyOfFiniteType.isLocallyNoetherian S.X_to_R
-  have : F.IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent F) :=
     @Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible S.X _ F ‹_›
   set φ : S.R →+* ↥Γ(S.X, ⊤) := ((Scheme.ΓSpecIso (.of S.R)).inv ≫ S.X_to_R.appTop).hom
     with hφ
@@ -314,16 +314,16 @@ of its restriction to the special fibre vanishes: `H¹(X, ℱ) = 0` by
 `isZero_rightDerived_one_of_isZero_specialFiber`, and the uniformizer sequence makes
 `H⁰(X, ℱ) ⟶ H⁰(X_k, ℱ|_{X_k})` surjective. -/
 theorem surjective_pullbackGlobalSections_specialFiberι
-    (h : IsZero (((moduleGlobalSections S.specialFiber).rightDerived 1).obj
+    (h : IsZero (((AlgebraicGeometry.moduleGlobalSections S.specialFiber).rightDerived 1).obj
       ((Scheme.Modules.pullback S.specialFiberι).obj F))) :
-    Function.Surjective (pullbackGlobalSections S.specialFiberι F) := by
+    Function.Surjective (AlgebraicGeometry.pullbackGlobalSections S.specialFiberι F) := by
   have hS := shortExact_mulUniformizer S F
   have h1 := isZero_rightDerived_one_of_isZero_specialFiber S F h
   set D := Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives
-    (moduleGlobalSections S.X)
+    (AlgebraicGeometry.moduleGlobalSections S.X)
   have hex := D.exact_δ₁ hS 0
   have hδ : D.δ hS 0 = 0 := h1.eq_of_tgt _ _
-  have hepi : Epi (((moduleGlobalSections S.X).rightDerived 0).map
+  have hepi : Epi (((AlgebraicGeometry.moduleGlobalSections S.X).rightDerived 0).map
       ((Scheme.Modules.pullbackPushforwardAdjunction S.specialFiberι).unit.app F)) :=
     hex.epi_f hδ
   refine

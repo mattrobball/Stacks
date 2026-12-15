@@ -82,9 +82,10 @@ square-zero, kernel and range conditions are stated as statements about elements
 * [Stacks Project, Tag 083Q](https://stacks.math.columbia.edu/tag/083Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -162,20 +163,21 @@ theorem RingHom.flat_of_injective_lTensor_of_flat_reduction
   have : Module.Flat A B := hflat
   have hflatQ : Module.Flat (R ⧸ J) B := Module.Flat.trans (R ⧸ J) A B
   have hrt := Submodule.injective_rTensor_subtype_of_range_eq (J := J) ι hι hrange hinj
-  have hbij : Function.Bijective (J.tensorSMulHomToKer T B) := by
-    refine ⟨fun z w h => (J.injective_tensorSMulHom_iff T).2 hrt (congrArg Subtype.val h), ?_⟩
+  have hbij : Function.Bijective ((Ideal.tensorSMulHomToKer J T B)) := by
+    refine ⟨fun z w h => ((Ideal.injective_tensorSMulHom_iff J T)).2 hrt (congrArg Subtype.val h), ?_⟩
     rintro ⟨y, hy⟩
     have hy' : y ∈ J • (⊤ : Submodule R T) := by
       rw [Ideal.smul_top_eq_map, Submodule.restrictScalars_mem]
       exact hker y hy
-    rw [← J.range_tensorSMulHom T] at hy'
+    rw [← (Ideal.range_tensorSMulHom J T)] at hy'
     obtain ⟨z, rfl⟩ := hy'
     exact ⟨z, rfl⟩
-  exact ((J.bijective_tensorSMulHomToKer_iff T B hJ2' hT hflatQ).1 hbij).1
+  exact (((Ideal.bijective_tensorSMulHomToKer_iff J T B hJ2' hT hflatQ)).1 hbij).1
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X' Y' : AlgebraicSpaces B S hS} (g : X' ⟶ Y') (Y : ClosedSubspaces B S hS Y'.obj)
 
 private theorem mul_eq_zero_of_mem_definingIdealAt_of_thickening
@@ -190,11 +192,11 @@ private theorem mul_eq_zero_of_mem_definingIdealAt_of_thickening
 chart restriction is surjective, and its kernel is the defining ideal of `Z`. -/
 private theorem isAffine_surjective_mem_ker_iff_definingIdealAt
     {W : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS W.obj) (V : SmallEtale B S hS W.obj)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (Z.property.2.rep.pullback V.obj.hom)) ∧
-      Function.Surjective (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)) :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Z.property.2.rep.pullback V.obj.hom)) ∧
+      Function.Surjective (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         (Z.property.2.rep.snd V.obj.hom)).op).hom ∧
-      ∀ x, (Scheme.Γ.map
+      ∀ x, (AlgebraicGeometry.Scheme.Γ.map
           ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd V.obj.hom)).op).hom x = 0 ↔
         x ∈ definingIdealAt B S hS W Z (op V) := by
   have hci : _root_.AlgebraicGeometry.IsClosedImmersion
@@ -216,8 +218,8 @@ Those sections are `Γ(d.U) ⊗_{Γ(d.V)} J` by the chart bijectivity of Stacks 
 `g^♯(j) · (b ⊗ s) = b ⊗ j s = 0` because `J² = 0`. -/
 theorem smul_modulePullback_definingIdealSheaf_eq_zero_of_chartDiagram
     (hY : IsFirstOrderThickening B S hS Y' Y.val) (d : ChartDiagram B S hS X'.obj Y'.obj g.hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
     (a : chartRing B S hS X'.obj X'.property d.U)
     (ha : a ∈ Ideal.map (chartDiagramRestrict B S hS g d) (definingIdealAt B S hS Y' Y (op d.V)))
     (m : ((modulePullback B S hS g).obj (definingIdealSheaf B S hS Y' Y).toSheafOfModules).val.obj
@@ -274,8 +276,8 @@ theorem annihilatedByKerIdeal_modulePullback_definingIdealSheaf
   rintro W' k ⟨W, h, k', hk', rfl⟩
   obtain ⟨hWaff, V, q, hq, hVaff⟩ := hk'
   let d : ChartDiagram B S hS X'.obj Y'.obj g.hom := ⟨W, V, q, hq.symm⟩
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left) := hVaff
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left) := hWaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left) := hVaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left) := hWaff
   have hres : (structureRingSheaf B S hS X').obj.map k'.op a ∈
       Ideal.map (chartDiagramRestrict B S hS g d) (definingIdealAt B S hS Y' Y (op d.V)) := by
     have h1 : (structureRingSheaf B S hS X').obj.map k'.op a ∈
@@ -302,11 +304,11 @@ The chart comparison of Stacks 083K is natural in the module
 (`AlgebraicGeometry.Space.bijective_modulePullbackChartBaseChange_of_isQuasicoherentOnSite`), and
 `g^*a` is injective on sections. -/
 theorem injective_lTensor_of_mono_modulePullback_map
-    {M M' : Modules.{u, u} B S hS Y'.obj Y'.property} (a : M ⟶ M') (hM : M.IsQuasicoherentOnSite)
+    {M M' : Modules.{u, u} B S hS Y'.obj Y'.property} (a : M ⟶ M') (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (hmono : Mono ((modulePullback B S hS g).map a))
     (d : ChartDiagram B S hS X'.obj Y'.obj g.hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
     letI := chartDiagramAlgebra B S hS g d
     Function.Injective (LinearMap.lTensor (chartRing B S hS X'.obj X'.property d.U)
       (a.val.app (op d.V)).hom) := by
@@ -326,14 +328,14 @@ of regular functions is flat along every diagram of étale scheme charts over `g
 are affine, then `g` is flat. -/
 theorem isFlat_of_flat_chartDiagramRestrict
     (h : ∀ d : ChartDiagram B S hS X'.obj Y'.obj g.hom,
-      IsAffine ((SmallEtale.toOver B S hS X'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U) →
-      IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V) →
         RingHom.Flat (chartDiagramRestrict B S hS g d)) :
     IsFlat B S hS g.hom := by
   intro U V a b k ha hb hcomm
   let d0 : ChartDiagram B S hS X'.obj Y'.obj g.hom :=
     ⟨⟨CostructuredArrow.mk a, ha⟩, ⟨CostructuredArrow.mk b, hb⟩, k, hcomm.symm⟩
-  rw [HasRingHomProperty.iff_appLE (P := @_root_.AlgebraicGeometry.Flat.{u})]
+  rw [AlgebraicGeometry.HasRingHomProperty.iff_appLE (P := @_root_.AlgebraicGeometry.Flat.{u})]
   intro P O e
   let d1 := d0.restrictOpens O.val P.val e
   have h1 := h d1 O.property P.property
@@ -342,7 +344,7 @@ theorem isFlat_of_flat_chartDiagramRestrict
       (openSubMap k O.val P.val e)).appTop.hom at h1
   rw [toScheme_map_openSubMap] at h1
   exact (RingHom.Flat.respectsIso.arrow_mk_iso_iff
-    (arrowResLEAppIso ((BigFppfOver.toScheme B S hS).map k) P.val O.val e)).mp h1
+    (AlgebraicGeometry.arrowResLEAppIso ((BigFppfOver.toScheme B S hS).map k) P.val O.val e)).mp h1
 
 /-- **Flatness of `g` on an affine chart diagram.**  Let `Y ⊆ Y'` be a first-order thickening,
 let the projection `g⁻¹(Y) ⟶ Y` be flat and let the inverse image along `g` of the inclusion
@@ -353,8 +355,8 @@ theorem flat_chartDiagramRestrict_of_mono
     (hf : IsFlat B S hS (preimageProjection B S hS g Y).hom)
     (hmono : Mono ((modulePullback B S hS g).map (definingIdealSheaf B S hS Y' Y).ι))
     (d : ChartDiagram B S hS X'.obj Y'.obj g.hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
     RingHom.Flat (chartDiagramRestrict B S hS g d) := by
   let T := BigFppfOver.toScheme B S hS
   let P := preimageSubspace B S hS g Y
@@ -382,8 +384,8 @@ theorem flat_chartDiagramRestrict_of_mono
       (⟨Y.val.toFunctor, Y.property.1⟩ : AlgebraicSpaces B S hS).obj (preimageProjection B S hS g
           Y).hom :=
     ⟨UP, VY, q, (hrY.lift_fst _ _ hw).symm⟩
-  have : IsAffine (T.obj d.V.obj.left) := hV
-  have : IsAffine (T.obj d.U.obj.left) := hU
+  have : AlgebraicGeometry.IsAffine (T.obj d.V.obj.left) := hV
+  have : AlgebraicGeometry.IsAffine (T.obj d.U.obj.left) := hU
   let α := chartDiagramRestrict B S hS g d
   let qR := chartDiagramRestrict B S hS iY dY
   let qT := chartDiagramRestrict B S hS iP dP
@@ -395,9 +397,9 @@ theorem flat_chartDiagramRestrict_of_mono
   have key : hrP.snd d.U.obj.hom ≫ d.g = q ≫ hrY.snd d.V.obj.hom := (hrY.lift_snd _ _ hw).symm
   have hsq : qT.comp α = dd.comp qR := by
     ext x
-    have hc : Scheme.Γ.map (T.map d.g).op ≫ Scheme.Γ.map (T.map (hrP.snd d.U.obj.hom)).op =
-        Scheme.Γ.map (T.map (hrY.snd d.V.obj.hom)).op ≫ Scheme.Γ.map (T.map q).op := by
-      rw [← Scheme.Γ.map_comp, ← Scheme.Γ.map_comp, ← op_comp, ← op_comp, ← T.map_comp,
+    have hc : AlgebraicGeometry.Scheme.Γ.map (T.map d.g).op ≫ AlgebraicGeometry.Scheme.Γ.map (T.map (hrP.snd d.U.obj.hom)).op =
+        AlgebraicGeometry.Scheme.Γ.map (T.map (hrY.snd d.V.obj.hom)).op ≫ AlgebraicGeometry.Scheme.Γ.map (T.map q).op := by
+      rw [← AlgebraicGeometry.Scheme.Γ.map_comp, ← AlgebraicGeometry.Scheme.Γ.map_comp, ← op_comp, ← op_comp, ← T.map_comp,
         ← T.map_comp, key]
     exact ConcreteCategory.congr_hom hc x
   have hflat : dd.Flat := flat_chartDiagramRestrict_of_isFlat B S hS hf df hUP hVY
@@ -426,3 +428,4 @@ theorem flat_chartDiagramRestrict_of_mono
 end AlgebraicGeometry.Space
 
 end
+end Stacks

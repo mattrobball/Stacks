@@ -87,13 +87,15 @@ as for flatness, smoothness and local finite type.
 * [Stacks Project, Tag 04R3](https://stacks.math.columbia.edu/tag/04R3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Unramifiedness descends along a surjective étale morphism of affine schemes: if `g : X' ⟶ X`
 is surjective and étale, with `X'`, `X` and `Y` affine, and `g ≫ f` is unramified, then
@@ -102,21 +104,21 @@ is surjective and étale, with `X'`, `X` and `Y` affine, and `g ≫ f` is unrami
 Both halves of the characterization of Tag 02G5 descend: local finite type by Tag 0367, and the
 vanishing of the sheaf of relative differentials by
 `AlgebraicGeometry.isZero_relativeDifferentials_of_surjective_etale`. -/
-theorem unramified_of_comp_surjective_etale_of_isAffine {X' X Y : Scheme.{u}}
-    [IsAffine X'] [IsAffine X] [IsAffine Y] (g : X' ⟶ X) (f : X ⟶ Y)
-    (hg : Surjective g) (hg' : Etale g) (hcomp : Unramified (g ≫ f)) : Unramified f := by
-  have : Surjective g := hg
-  have : Etale g := hg'
+theorem unramified_of_comp_surjective_etale_of_isAffine {X' X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X'] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (g : X' ⟶ X) (f : X ⟶ Y)
+    (hg : AlgebraicGeometry.Surjective g) (hg' : AlgebraicGeometry.Etale g) (hcomp : Unramified (g ≫ f)) : Unramified f := by
+  have : AlgebraicGeometry.Surjective g := hg
+  have : AlgebraicGeometry.Etale g := hg'
   obtain ⟨hcompFT, hcompΩ⟩ :=
     (unramified_iff_locallyOfFiniteType_and_isZero_relativeDifferentials (g ≫ f)).mp hcomp
   refine (unramified_iff_locallyOfFiniteType_and_isZero_relativeDifferentials f).mpr ⟨?_, ?_⟩
-  · rw [HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFiniteType)]
+  · rw [AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.LocallyOfFiniteType)]
     refine RingHom.finiteType_of_comp_of_faithfullyFlat_of_finitePresentation
       (f := f.appTop.hom) (g := g.appTop.hom) ?_ ?_
-      (Scheme.Hom.finitePresentation_appTop g)
-    · simpa only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using
-        HasRingHomProperty.appTop (@LocallyOfFiniteType.{u}) (g ≫ f) hcompFT
-    · exact (Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine g).mp
+      (AlgebraicGeometry.Scheme.Hom.finitePresentation_appTop g)
+    · simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using
+        AlgebraicGeometry.HasRingHomProperty.appTop (@AlgebraicGeometry.LocallyOfFiniteType.{u}) (g ≫ f) hcompFT
+    · exact (AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine g).mp
         ⟨inferInstance, inferInstance⟩
   · exact isZero_relativeDifferentials_of_surjective_etale f g hcompΩ
 
@@ -130,19 +132,19 @@ The same statement is `AlgebraicGeometry.unramified_isLocalAtSource`, which is w
 unramified clause of Tag 03YV is recorded; this instance is kept because the étale-local
 statement of Tag 04R3 below is built on it. -/
 instance Unramified.isLocalAtSource_etalePrecoverage :
-    MorphismProperty.IsLocalAtSource (@Unramified : MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage :=
-  letI : MorphismProperty.RespectsLeft (@Unramified.{u} : MorphismProperty Scheme.{u})
-      (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+    MorphismProperty.IsLocalAtSource (@Unramified : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage :=
+  letI : MorphismProperty.RespectsLeft (@Unramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     { precomp := fun i hi f hf =>
-        have : Etale i := hi
+        have : AlgebraicGeometry.Etale i := hi
         MorphismProperty.IsStableUnderComposition.comp_mem i f (unramified_of_etale i) hf }
-  letI : IsZariskiLocalAtSource (@Unramified.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource
+  letI : AlgebraicGeometry.IsZariskiLocalAtSource (@Unramified.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource
       (Q := fun {_R _S : Type u} [CommRing _R] [CommRing _S] (φ : _R →+* _S) ↦
         φ.FormallyUnramified ∧ φ.FiniteType)
-  letI : IsZariskiLocalAtTarget (@Unramified.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget (P := @Unramified.{u})
+  letI : AlgebraicGeometry.IsZariskiLocalAtTarget (@Unramified.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget (P := @Unramified.{u})
       (Q := fun {_R _S : Type u} [CommRing _R] [CommRing _S] (φ : _R →+* _S) ↦
         φ.FormallyUnramified ∧ φ.FiniteType)
   isLocalAtSource_etale_of_affine_descent (@Unramified.{u})
@@ -152,10 +154,10 @@ instance Unramified.isLocalAtSource_etalePrecoverage :
 /-- Postcomposition with an étale morphism preserves unramifiedness: an étale morphism is
 unramified (Tag 03II), and unramified morphisms are stable under composition (Tag 02G9). -/
 theorem Unramified.respectsRight_etale :
-    MorphismProperty.RespectsRight (@Unramified : MorphismProperty Scheme.{u})
-      (@Etale : MorphismProperty Scheme.{u}) where
+    MorphismProperty.RespectsRight (@Unramified : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) where
   postcomp i hi f hf :=
-    have : Etale i := hi
+    have : AlgebraicGeometry.Etale i := hi
     MorphismProperty.IsStableUnderComposition.comp_mem f i hf (unramified_of_etale i)
 
 /-- **Stacks Project, Tag 04R3, unramified case.** Being an unramified morphism of schemes is
@@ -166,7 +168,7 @@ This is the formal half of Tag 04R2 applied to unramifiedness: it is local on th
 preserved by postcomposition with an étale morphism. -/
 @[stacks 04R3 "unramified"]
 theorem Unramified.isEtaleLocalOnSourceAndTarget :
-    IsEtaleLocalOnSourceAndTarget (@Unramified : MorphismProperty Scheme.{u}) :=
+    IsEtaleLocalOnSourceAndTarget (@Unramified : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   let := Unramified.respectsRight_etale.{u}
   IsEtaleLocalOnSourceAndTarget.of_isLocalAtSource _
 
@@ -177,9 +179,10 @@ This is `AlgebraicGeometry.Unramified.isEtaleLocalOnSourceAndTarget` spelled the
 algebraic-space statements of Tag 0AML and Tag 0AMM, and the other properties in the Tag 04R3
 list, name their instances of Tag 04QZ. -/
 theorem unramified_isEtaleLocalOnSourceAndTarget :
-    IsEtaleLocalOnSourceAndTarget (@Unramified.{u} : MorphismProperty Scheme.{u}) :=
+    IsEtaleLocalOnSourceAndTarget (@Unramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   Unramified.isEtaleLocalOnSourceAndTarget.{u}
 
 end AlgebraicGeometry
 
 end
+end Stacks

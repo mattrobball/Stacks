@@ -43,9 +43,11 @@ is a triangulated subcategory.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C : Type*} [Category C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
@@ -66,9 +68,9 @@ theorem binaryProductsClosure_shiftClosure_map_ι_le (Q : ObjectProperty P.FullS
       rintro Z₁ Z₂ ⟨Y₁, hY₁, ⟨e₁⟩⟩ ⟨Y₂, hY₂, ⟨e₂⟩⟩
       exact ⟨Y₁ ⨯ Y₂, (Q.shiftClosure ℤ).binaryProductsClosure.prop_prod _ _ hY₁ hY₂,
         ⟨ιProdIso P Y₁ Y₂ ≪≫ prod.mapIso e₁ e₂⟩⟩)
-  refine limitsClosure_le ?_
+  refine CategoryTheory.ObjectProperty.limitsClosure_le ?_
   rintro Z ⟨W, a, e, ⟨Y, hY, ⟨e'⟩⟩⟩
-  exact ⟨Y⟦a⟧, le_limitsClosure _ _ _ ⟨Y, a, Iso.refl _, hY⟩,
+  exact ⟨Y⟦a⟧, CategoryTheory.ObjectProperty.le_limitsClosure _ _ _ ⟨Y, a, Iso.refl _, hY⟩,
     ⟨(P.ι.commShiftIso a).app Y ≪≫ (shiftFunctor C a).mapIso e' ≪≫ e.symm⟩⟩
 
 /-- **The `n`-fold extensions of finite sums of shifts of `ι Q` are images of those of `Q`.**
@@ -80,7 +82,7 @@ theorem extensionProductIter_map_ι_le (Q : ObjectProperty P.FullSubcategory) (n
   induction n with
   | zero => exact binaryProductsClosure_shiftClosure_map_ι_le P Q
   | succ n ih =>
-    rw [extensionProductIter_succ, extensionProductIter_succ]
+    rw [CategoryTheory.ObjectProperty.extensionProductIter_succ, CategoryTheory.ObjectProperty.extensionProductIter_succ]
     rintro Z ⟨Y₁, Y₃, f, g, h, hT, hY₁, hY₃⟩
     obtain ⟨Y₁', hY₁', ⟨e₁⟩⟩ := binaryProductsClosure_shiftClosure_map_ι_le P Q Y₁ hY₁
     obtain ⟨Y₃', hY₃', ⟨e₃⟩⟩ := ih Y₃ hY₃
@@ -94,14 +96,14 @@ theorem extensionProductIter_map_ι_le (Q : ObjectProperty P.FullSubcategory) (n
           e₃.hom ≫ h
         rw [hh']
         simp only [Category.assoc, Iso.inv_hom_id_app_assoc, ← Functor.map_comp, Iso.inv_hom_id,
-          Functor.map_id, Category.comp_id]))
+          CategoryTheory.Functor.map_id, Category.comp_id]))
 
 /-- **The stages of the envelope inside the subcategory are the traces of the ambient ones**:
 if `ι X ∈ ⟨ι Q⟩ₙ` in `C`, then `X ∈ ⟨Q⟩ₙ` in the subcategory. -/
 theorem triangEnvelopeIter_of_triangEnvelopeIter_map_ι (Q : ObjectProperty P.FullSubcategory)
     (n : ℕ) {X : P.FullSubcategory} (hX : (Q.map P.ι).triangEnvelopeIter n (P.ι.obj X)) :
     Q.triangEnvelopeIter n X := by
-  rw [triangEnvelopeIter, retractClosure_extensionProductIter_retractClosure] at hX ⊢
+  rw [CategoryTheory.ObjectProperty.triangEnvelopeIter, CategoryTheory.ObjectProperty.retractClosure_extensionProductIter_retractClosure] at hX ⊢
   obtain ⟨Z, hZ, ⟨r⟩⟩ := hX
   obtain ⟨Z', hZ', ⟨e⟩⟩ := extensionProductIter_map_ι_le P Q n Z hZ
   refine ⟨Z', hZ', ⟨⟨P.fullyFaithfulι.preimage (r.i ≫ e.inv),
@@ -118,3 +120,4 @@ theorem isStrongTriangulatedGenerator_of_triangEnvelopeIter_map_ι
   ⟨n, le_antisymm le_top fun X _ => triangEnvelopeIter_of_triangEnvelopeIter_map_ι P Q n (h X)⟩
 
 end CategoryTheory.ObjectProperty
+end Stacks

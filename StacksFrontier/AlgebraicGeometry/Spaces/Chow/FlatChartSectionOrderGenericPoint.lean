@@ -40,9 +40,10 @@ prime divisor is
 * [Stacks Project, Tag 0EQQ](https://stacks.math.columbia.edu/tag/0EQQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite IsLocalRing
+open _root_.CategoryTheory Opposite _root_.IsLocalRing
 open scoped nonZeroDivisors
 
 universe u
@@ -50,6 +51,7 @@ universe u
 /-! ### Over a field, a unit of the fraction ring is the image of a unit -/
 
 namespace Ring
+open scoped _root_.Ring
 
 /-- **Over a field, every unit of a fraction ring is the image of a unit.**  If `A` is a field
 and `Q` a ring of fractions of `A`, then every unit `x` of `Q` is `algebraMap A Q r` for some unit
@@ -70,10 +72,11 @@ theorem exists_isUnit_algebraMap_eq_of_isField {A Q : Type*} [CommRing A] [CommR
 end Ring
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The chart ratio at a point over the generic point is the image of a unit -/
 
@@ -88,7 +91,7 @@ theorem exists_isUnit_chartPointMeromorphicMap_chartRatio_of_eq_genericPoint
     (hwa : ∀ z ∈ weaklyAssociatedPointsOfSpace B S hS Y, localRingDimension B S hS z = 0)
     (hfin : HasLocallyFiniteIrreducibleComponents B S hS Y.obj)
     (L : Modules.{u, u} B S hS Y.obj Y.property) (V : SmallEtale B S hS Y.obj)
-    (hV : IsAffine (chartScheme V))
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (e : (W : SmallEtale B S hS Y.obj) → (W ⟶ V) → L.val.obj (op W))
     (hecompat : ∀ (W W' : SmallEtale B S hS Y.obj) (k : W ⟶ V) (g : W' ⟶ W),
       (L.val.map g.op).hom (e W k) = e W' (g ≫ k))
@@ -124,8 +127,8 @@ theorem exists_isUnit_chartPointMeromorphicMap_chartRatio_of_eq_genericPoint
 variable {X Y : AlgebraicSpaces B S hS}
     (hXdec : IsDecentSpace B S hS X.obj)
     (hXint : IsIntegralSpace B S hS X.obj) (hYint : IsIntegralSpace B S hS Y.obj)
-    (hXN : HasEtaleLocalProperty B S hS X.obj (fun W : Scheme.{u} ↦ IsLocallyNoetherian W))
-    (hYN : HasEtaleLocalProperty B S hS Y.obj (fun W : Scheme.{u} ↦ IsLocallyNoetherian W))
+    (hXN : HasEtaleLocalProperty B S hS X.obj (fun W : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian W))
+    (hYN : HasEtaleLocalProperty B S hS Y.obj (fun W : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian W))
 
 include hXdec hXint hYint hXN hYN in
 /-- **The dominating case of Stacks 0EQQ.**  Let `f : X ⟶ Y` be a flat morphism of decent,
@@ -149,7 +152,7 @@ theorem orderOfVanishingSection_pullbackMeromorphicSection_eq_zero_of_eq_generic
     (s : MeromorphicSection.{u, u} B S hS Y.obj Y.property L)
     (hs : IsRegularMeromorphicSection.{u, u} B S hS Y.obj Y.property L s)
     (d : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (hU : IsAffine (chartScheme d.U)) (hV : IsAffine (chartScheme d.V))
+    (hU : AlgebraicGeometry.IsAffine (chartScheme d.U)) (hV : AlgebraicGeometry.IsAffine (chartScheme d.V))
     (eM : (W : SmallEtale B S hS Y.obj) → (W ⟶ d.V) → L.val.obj (op W))
     (hMcompat : ∀ (W W' : SmallEtale B S hS Y.obj) (k : W ⟶ d.V) (g : W' ⟶ W),
       (L.val.map g.op).hom (eM W k) = eM W' (g ≫ k))
@@ -192,7 +195,7 @@ theorem orderOfVanishingSection_pullbackMeromorphicSection_eq_zero_of_eq_generic
   have : ∀ W : PrimeDivisor B S hS X.obj,
       Ring.KrullDimLE 1 ↥(W.genericHenselianLocalRing B S hS X.property hXdec) := fun W =>
     W.krullDimLE_genericHenselianLocalRing B S hS X.property hXdec hXint hXN
-  have : Flat ((BigFppfOver.toScheme B S hS).map d.g) :=
+  have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map d.g) :=
     hf d.U.obj.left d.V.obj.left d.U.obj.hom d.V.obj.hom d.g d.U.property d.V.property d.comm.symm
   have hwaX := localRingDimension_eq_zero_of_mem_weaklyAssociatedPointsOfSpace_of_isIntegralSpace
     B S hS X.property hXint
@@ -233,3 +236,4 @@ theorem orderOfVanishingSection_pullbackMeromorphicSection_eq_zero_of_eq_generic
 end AlgebraicGeometry.Space
 
 end
+end Stacks

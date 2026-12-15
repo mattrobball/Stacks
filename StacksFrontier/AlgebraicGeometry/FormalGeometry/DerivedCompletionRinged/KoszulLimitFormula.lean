@@ -136,11 +136,13 @@ sheaves.
 * [Stacks Project, Tag 08JJ](https://stacks.math.columbia.edu/tag/08JJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -170,11 +172,11 @@ theorem exists_isDerivedLimit_tensorDerivedDualSystem
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     ∃ (_ : HasProduct fun n : ℕ ↦ (tensorDerivedDualSystem X T F K).obj (op n))
       (L : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))),
-      IsDerivedLimit (tensorDerivedDualSystem X T F K) L :=
+      CategoryTheory.Pretriangulated.IsDerivedLimit (tensorDerivedDualSystem X T F K) L :=
   exists_isDerivedLimit_ringSheaf.{u, u, u} X _
 
 variable {r : ℕ} [HasWeakSheafify X.J CommRingCat.{u}]
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 omit [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
   [∀ A, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).obj A).Additive]
@@ -216,11 +218,12 @@ theorem isDerivedLimit_tensorDerivedDualSystem_completionFunctor
     (F : ℕ ⥤ DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (hdual : ∀ n : ℕ, IsIso (derivedTensorDualToSheafHom X T (F.obj n) K))
-    (hcolim : IsHomotopyColimit F
+    (hcolim : CategoryTheory.Pretriangulated.IsHomotopyColimit F
       (DerivedCategory.Q.obj (extendedAlternatingCech X f))) :
-    IsDerivedLimit (tensorDerivedDualSystem X T F K) ((completionFunctor X f).obj K) :=
+    CategoryTheory.Pretriangulated.IsDerivedLimit (tensorDerivedDualSystem X T F K) ((completionFunctor X f).obj K) :=
   isDerivedLimit_tensorDerivedDual_of_isHomotopyColimit' X T F K hdual hcolim
 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -54,7 +54,7 @@ theorem mapExactFunctor_tensorDual {F G T : C} [(MonoidalCategory.tensorRight G)
     [(MonoidalCategory.tensorRight (Φ.obj G)).Additive]
     [PreservesFiniteLimits (MonoidalCategory.tensorRight (Φ.obj G))]
     [PreservesFiniteColimits (MonoidalCategory.tensorRight (Φ.obj G))]
-    (μ : F ⊗ G ⟶ T) {i : ℕ} (a : Ext.{w} (𝟙_ C) F i) :
+    (μ : F ⊗ G ⟶ T) {i : ℕ} (a : CategoryTheory.Abelian.Ext.{w} (𝟙_ C) F i) :
     ((Ext.mk₀ (λ_ G).inv).comp
         ((a.mapExactFunctor (MonoidalCategory.tensorRight G)).comp (Ext.mk₀ μ)
           (add_zero i)) (zero_add i)).mapExactFunctor Φ =
@@ -99,27 +99,27 @@ theorem bounds_tensorDual_of_mapUnit {F G T : C} {T' : D}
     [PreservesFiniteLimits (MonoidalCategory.tensorRight (Φ.obj G))]
     [PreservesFiniteColimits (MonoidalCategory.tensorRight (Φ.obj G))]
     (μ : F ⊗ G ⟶ T) (c : Φ.obj T ≅ T') {i : ℕ} (c₁ c₂ : ℕ)
-    (hb₁ : ∀ a : Ext.{w} (𝟙_ C) F i, mapUnit Φ a = 0 → c₁ • a = 0)
-    (hb₂ : ∀ z : Ext.{w} (𝟙_ D) (Φ.obj F) i, ∃ a : Ext.{w} (𝟙_ C) F i, mapUnit Φ a = c₂ • z)
-    (hΘ : Function.Bijective (fun b : Ext.{w} (𝟙_ D) (Φ.obj F) i =>
+    (hb₁ : ∀ a : CategoryTheory.Abelian.Ext.{w} (𝟙_ C) F i, mapUnit Φ a = 0 → c₁ • a = 0)
+    (hb₂ : ∀ z : CategoryTheory.Abelian.Ext.{w} (𝟙_ D) (Φ.obj F) i, ∃ a : CategoryTheory.Abelian.Ext.{w} (𝟙_ C) F i, mapUnit Φ a = c₂ • z)
+    (hΘ : Function.Bijective (fun b : CategoryTheory.Abelian.Ext.{w} (𝟙_ D) (Φ.obj F) i =>
       (Ext.mk₀ (λ_ (Φ.obj G)).inv).comp ((b.mapExactFunctor
         (MonoidalCategory.tensorRight (Φ.obj G))).comp
           (Ext.mk₀ (Functor.LaxMonoidal.μ Φ F G ≫ Φ.map μ ≫ c.hom)) (add_zero i)) (zero_add i)))
-    (hΦ : Function.Injective (fun y : Ext.{w} G T i => y.mapExactFunctor Φ)) :
-    (∀ a : Ext.{w} (𝟙_ C) F i, (Ext.mk₀ (λ_ G).inv).comp
+    (hΦ : Function.Injective (fun y : CategoryTheory.Abelian.Ext.{w} G T i => y.mapExactFunctor Φ)) :
+    (∀ a : CategoryTheory.Abelian.Ext.{w} (𝟙_ C) F i, (Ext.mk₀ (λ_ G).inv).comp
       ((a.mapExactFunctor (MonoidalCategory.tensorRight G)).comp (Ext.mk₀ μ) (add_zero i))
         (zero_add i) = 0 → c₁ • a = 0) ∧
-    ∀ y : Ext.{w} G T i, ∃ a : Ext.{w} (𝟙_ C) F i, (Ext.mk₀ (λ_ G).inv).comp
+    ∀ y : CategoryTheory.Abelian.Ext.{w} G T i, ∃ a : CategoryTheory.Abelian.Ext.{w} (𝟙_ C) F i, (Ext.mk₀ (λ_ G).inv).comp
       ((a.mapExactFunctor (MonoidalCategory.tensorRight G)).comp (Ext.mk₀ μ) (add_zero i))
         (zero_add i) = c₂ • y := by
-  let ΘU : Ext.{w} (𝟙_ D) (Φ.obj F) i →+ Ext.{w} (Φ.obj G) T' i :=
+  let ΘU : CategoryTheory.Abelian.Ext.{w} (𝟙_ D) (Φ.obj F) i →+ CategoryTheory.Abelian.Ext.{w} (Φ.obj G) T' i :=
     ((Ext.mk₀ (λ_ (Φ.obj G)).inv).precomp _ (zero_add i)).comp
       (((Ext.mk₀ (Functor.LaxMonoidal.μ Φ F G ≫ Φ.map μ ≫ c.hom)).postcomp _ (add_zero i)).comp
         ((MonoidalCategory.tensorRight (Φ.obj G)).mapExtAddHom _ _ i))
   have hΘU : Function.Bijective ΘU := hΘ
-  let Ψ : Ext.{w} G T i →+ Ext.{w} (Φ.obj G) T' i :=
+  let Ψ : CategoryTheory.Abelian.Ext.{w} G T i →+ CategoryTheory.Abelian.Ext.{w} (Φ.obj G) T' i :=
     ((Ext.mk₀ c.hom).postcomp _ (add_zero i)).comp (Φ.mapExtAddHom G T i)
-  have hrel : ∀ a : Ext.{w} (𝟙_ C) F i, ΘU (mapUnit Φ a) =
+  have hrel : ∀ a : CategoryTheory.Abelian.Ext.{w} (𝟙_ C) F i, ΘU (mapUnit Φ a) =
       Ψ ((Ext.mk₀ (λ_ G).inv).comp ((a.mapExactFunctor (MonoidalCategory.tensorRight G)).comp
         (Ext.mk₀ μ) (add_zero i)) (zero_add i)) := fun a => by
     change _ = (Ext.mapExactFunctor Φ _).comp (Ext.mk₀ c.hom) (add_zero i)
@@ -149,31 +149,31 @@ a trace `t` with values in `ℤ/pᵐ` and that `Θ_μ : Ext^i(𝟙, F) → Ext^i
 `c₁` and image containing `c₂ Ext^i(G, T)`: the left kernel is killed by `c₁`, the right kernel
 by `c₂`. -/
 theorem cup_nondegenerate_of_bounds {p m : ℕ} [Fact p.Prime] {N : ℕ}
-    (t : Ext.{w} (𝟙_ C) T N →+ ZMod (p ^ m))
-    [∀ (j : ℕ), Module (ZMod (p ^ m)) (Ext.{w} G T j)] {i j : ℕ} (h : j + i = N) (c₁ c₂ : ℕ)
-    (hker : ∀ a : Ext.{w} (𝟙_ C) F i, (Ext.mk₀ (λ_ G).inv).comp
+    (t : CategoryTheory.Abelian.Ext.{w} (𝟙_ C) T N →+ ZMod (p ^ m))
+    [∀ (j : ℕ), Module (ZMod (p ^ m)) (CategoryTheory.Abelian.Ext.{w} G T j)] {i j : ℕ} (h : j + i = N) (c₁ c₂ : ℕ)
+    (hker : ∀ a : CategoryTheory.Abelian.Ext.{w} (𝟙_ C) F i, (Ext.mk₀ (λ_ G).inv).comp
       ((a.mapExactFunctor (MonoidalCategory.tensorRight G)).comp (Ext.mk₀ μ) (add_zero i))
         (zero_add i) = 0 → c₁ • a = 0)
-    (hrange : ∀ y : Ext.{w} G T i, ∃ a : Ext.{w} (𝟙_ C) F i, (Ext.mk₀ (λ_ G).inv).comp
+    (hrange : ∀ y : CategoryTheory.Abelian.Ext.{w} G T i, ∃ a : CategoryTheory.Abelian.Ext.{w} (𝟙_ C) F i, (Ext.mk₀ (λ_ G).inv).comp
       ((a.mapExactFunctor (MonoidalCategory.tensorRight G)).comp (Ext.mk₀ μ) (add_zero i))
         (zero_add i) = c₂ • y)
-    (hPD : Ext.IsDualityPerfect (𝟙_ C) T N t G) :
-    (∀ a : Ext.{w} (𝟙_ C) F i, (∀ b : Ext.{w} (𝟙_ C) G j, t (cup μ a b h) = 0) → c₁ • a = 0) ∧
-      (∀ b : Ext.{w} (𝟙_ C) G j, (∀ a : Ext.{w} (𝟙_ C) F i, t (cup μ a b h) = 0) →
+    (hPD : CategoryTheory.Abelian.Ext.IsDualityPerfect (𝟙_ C) T N t G) :
+    (∀ a : CategoryTheory.Abelian.Ext.{w} (𝟙_ C) F i, (∀ b : CategoryTheory.Abelian.Ext.{w} (𝟙_ C) G j, t (cup μ a b h) = 0) → c₁ • a = 0) ∧
+      (∀ b : CategoryTheory.Abelian.Ext.{w} (𝟙_ C) G j, (∀ a : CategoryTheory.Abelian.Ext.{w} (𝟙_ C) F i, t (cup μ a b h) = 0) →
         c₂ • b = 0) := by
   have hb := hPD j i h
   refine ⟨fun a ha => hker a ?_, fun b hb' => ?_⟩
   · by_contra hy
-    obtain ⟨φ, hφ⟩ := Ext.exists_addMonoidHom_zmodPow_apply_ne_zero (p := p) (m := m) hy
+    obtain ⟨φ, hφ⟩ := CategoryTheory.Abelian.Ext.exists_addMonoidHom_zmodPow_apply_ne_zero (p := p) (m := m) hy
     obtain ⟨b, hb₀⟩ := hb.2 φ
     refine hφ ?_
-    rw [← hb₀, Ext.dualityPairing_apply, ← cup_eq_comp]
+    rw [← hb₀, CategoryTheory.Abelian.Ext.dualityPairing_apply, ← cup_eq_comp]
     exact ha b
   · refine hb.1 ?_
     ext y
     rw [map_nsmul, AddMonoidHom.nsmul_apply, ← map_nsmul, map_zero, AddMonoidHom.zero_apply]
     obtain ⟨a, ha⟩ := hrange y
-    rw [← ha, Ext.dualityPairing_apply, ← cup_eq_comp]
+    rw [← ha, CategoryTheory.Abelian.Ext.dualityPairing_apply, ← cup_eq_comp]
     exact hb' a
 
 end Bounds
@@ -192,7 +192,7 @@ variable {C : Type u} [Category.{v} C] [Abelian C] {D : Type u'} [Category.{v'} 
 /-- **`R` undoes the adjunction map up to the unit**: for `e ∈ Ext^n(A, R M)`,
 `R (extMap e) ∘ η_A = e`. -/
 theorem mk₀_unit_comp_mapExactFunctor_extMap (A : C) (M : D) (n : ℕ)
-    (e : Ext.{w} A (R.obj M) n) :
+    (e : CategoryTheory.Abelian.Ext.{w} A (R.obj M) n) :
     (Ext.mk₀ (adj.unit.app A)).comp ((extMap.{w, w'} adj A M n e).mapExactFunctor R)
       (zero_add n) = e := by
   rw [extMap_apply, Ext.mapExactFunctor_comp, Ext.mapExactFunctor_mk₀,
@@ -206,13 +206,13 @@ theorem mk₀_unit_comp_mapExactFunctor_extMap (A : C) (M : D) (n : ℕ)
 `Ext^n(L A, M) → Ext^n(R L A, R M)`, `x ↦ R x`. -/
 theorem bijective_mapExactFunctor_of_isIso_unit [EnoughInjectives D] (A : C)
     [IsIso (adj.unit.app A)] (M : D) (n : ℕ) :
-    Function.Bijective (fun x : Ext.{w'} (L.obj A) M n => x.mapExactFunctor R) := by
+    Function.Bijective (fun x : CategoryTheory.Abelian.Ext.{w'} (L.obj A) M n => x.mapExactFunctor R) := by
   have hE := extMap_bijective.{w, w'} adj A M n
   have hU := Stacks.ExtFunctorial.bijective_mk₀_comp.{w} (asIso (adj.unit.app A))
     (Y := R.obj M) n
-  have hg : Function.Bijective (fun x : Ext.{w'} (L.obj A) M n =>
+  have hg : Function.Bijective (fun x : CategoryTheory.Abelian.Ext.{w'} (L.obj A) M n =>
       (Ext.mk₀ (adj.unit.app A)).comp (x.mapExactFunctor R) (zero_add n)) := by
-    have hinv : Function.LeftInverse (fun x : Ext.{w'} (L.obj A) M n =>
+    have hinv : Function.LeftInverse (fun x : CategoryTheory.Abelian.Ext.{w'} (L.obj A) M n =>
         (Ext.mk₀ (adj.unit.app A)).comp (x.mapExactFunctor R) (zero_add n))
         (extMap.{w, w'} adj A M n) :=
       fun e => mk₀_unit_comp_mapExactFunctor_extMap adj A M n e
@@ -222,7 +222,7 @@ theorem bijective_mapExactFunctor_of_isIso_unit [EnoughInjectives D] (A : C)
     rw [hinv x', hinv y'] at hxy
     rw [hxy]
   exact (Function.Bijective.of_comp_iff' hU
-    (fun x : Ext.{w'} (L.obj A) M n => x.mapExactFunctor R)).1 hg
+    (fun x : CategoryTheory.Abelian.Ext.{w'} (L.obj A) M n => x.mapExactFunctor R)).1 hg
 
 end Stacks.ExtAdjunction
 

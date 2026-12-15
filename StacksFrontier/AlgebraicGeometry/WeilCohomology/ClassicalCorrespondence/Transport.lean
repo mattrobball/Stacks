@@ -23,7 +23,7 @@ the composite of the two identifications with `G(h(X))` is an isomorphism of the
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory AlgebraicGeometry Opposite CategoryTheory.GradedCategory
+open CategoryTheory MonoidalCategory AlgebraicGeometry Opposite _root_.Stacks.CategoryTheory.GradedCategory
   Stacks.Chow
 open Stacks.WeilCohomology.ChowMotiveCat (h tate)
 
@@ -101,7 +101,7 @@ omit [IsAlgClosed k] in
 theorem Iso.app_cycleClass {R R' : ClassicalMotiveRealization k F} (e : Iso R R')
     (X : (SmoothProjective k).FullSubcategory) (r : ℤ) (α : (chowCycleData k).group X r) :
     e.iso.hom.app _ (2 * r) (R.cycleClass X r α) = R'.cycleClass X r α := by
-  exact (NatTrans.app_map_apply e.iso.hom _ _ _).trans (congrArg _
+  exact (CategoryTheory.NatTrans.app_map_apply e.iso.hom _ _ _).trans (congrArg _
     ((gradedHom_eqToHom (e.iso.hom.app _) (show -2 * -r = 2 * r by ring) (R.tateGen (-r))).trans
       (congrArg _ (e.app_tateGen (-r)))))
 
@@ -112,9 +112,9 @@ theorem Iso.trace_app {R R' : ClassicalMotiveRealization k F} (e : Iso R R')
     (hX : IsNonemptyEquidimensional ((SmoothProjective.toSchemeCat k).obj X) d) (x) :
     R'.trace X d hX (e.iso.hom.app _ (2 * d) x) = R.trace X d hX x := by
   have : NatTrans.IsMonoidal e.iso.hom := e.isMonoidal
-  exact (congrArg (fun e' ↦ R'.toWeilRealization.functorTK.gradedTrace
+  exact (congrArg (fun e' ↦ (CategoryTheory.Functor.gradedTrace R'.toWeilRealization.functorTK
     (ChowMotiveCat.fundamentalClassMot hX.relativeDimension) e' (2 * d) (by ring)
-      (e.iso.hom.app _ (2 * d) x)) (e.app_tateGen d).symm).trans
+      (e.iso.hom.app _ (2 * d) x))) (e.app_tateGen d).symm).trans
     (WeilRealization.gradedTrace_fundamentalClassMot_app e.iso.hom hX.relativeDimension
       (R.tateGen d) x)
 
@@ -210,15 +210,15 @@ theorem Corresponds.of_realizationIso (hT : T.Corresponds R)
   · change e.iso.hom.app _ n (E.iso X n _) = R'.toWeilRealization.functor.map _ n
       (e.iso.hom.app _ n (E.iso Y n a))
     rw [E.iso_pullback]
-    exact NatTrans.app_map_apply e.iso.hom _ _ _
+    exact CategoryTheory.NatTrans.app_map_apply e.iso.hom _ _ _
   · change e.iso.hom.app _ 0 (E.iso X 0 _) = _
     rw [E.iso_one]
-    exact NatTrans.app_cohomologyAlgebra_one e.iso.hom _
+    exact CategoryTheory.NatTrans.app_cohomologyAlgebra_one e.iso.hom _
   · change e.iso.hom.app _ (i + j) (E.iso X (i + j) _) =
       (R'.toWeilRealization.cohAlg _).mul i j
         (e.iso.hom.app _ i (E.iso X i a)) (e.iso.hom.app _ j (E.iso X j b))
     rw [E.iso_mul]
-    exact NatTrans.app_cohomologyAlgebra_mul e.iso.hom _ i j _ _
+    exact CategoryTheory.NatTrans.app_cohomologyAlgebra_mul e.iso.hom _ i j _ _
   · change e.iso.hom.app _ (2 * r) (E.iso X (2 * r) _) = _
     rw [E.iso_cycleClass]
     exact e.app_cycleClass X r α

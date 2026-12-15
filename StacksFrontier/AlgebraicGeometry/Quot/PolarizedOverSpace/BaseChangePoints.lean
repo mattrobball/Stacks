@@ -28,18 +28,20 @@ of Stacks 0E94.
 * `AlgebraicGeometry.PolarizedOverSpace.fibreCommaFunctor`: the same, functorial in the family.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Pseudofunctor.CoGrothendieck
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Pseudofunctor.CoGrothendieck
 
 universe u
 
 namespace AlgebraicGeometry.PolarizedOverSpace
+open scoped _root_.AlgebraicGeometry
 
 -- The points category is a plain `def`; its morphisms are morphisms of a Grothendieck construction
 -- only once it unfolds at `implicit` transparency, which rewriting with their bases needs.
 attribute [local implicit_reducible] Stack.fibredCategory BasedCategory.ofFunctor schemeSpace
-  Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete typeToGrpd Grpd.forgetToCat
+  Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete CategoryTheory.typeToGrpd Grpd.forgetToCat
   MorphismProperty
 
 variable {B : BigFppfSite.{u}} {T : AlgebraicSpaces B integerBase (hZ B)}
@@ -54,7 +56,7 @@ algebraic spaces: `(X, L)`. -/
 def familyPair : PolarizedSpacesOver B T ⥤
     Pseudofunctor.CoGrothendieck (Space.modulesPseudofunctor B integerBase (hZ B)) :=
   Core.inclusion _ ⋙ ObjectProperty.ι _ ⋙
-    forgetComp (Space.modulesPseudofunctor B integerBase (hZ B)) (familyFunctor B T)
+    CategoryTheory.Pseudofunctor.CoGrothendieck.forgetComp (Space.modulesPseudofunctor B integerBase (hZ B)) (familyFunctor B T)
 
 section Family
 
@@ -141,7 +143,7 @@ def fibreArrowFunctor : (Points T).obj ⥤ Arrow (Site B) where
 /-- The projection `yoneda Z_{(U,t)} ⟶ X`, as a morphism of algebraic spaces. -/
 abbrev fibreSpaceMap (a : (Points T).obj) :
     (arrowSpace B).obj ((fibreArrowFunctor ξ).obj a) ⟶
-      (forget (Space.modulesPseudofunctor B integerBase (hZ B))).obj ((familyPair B T).obj ξ) :=
+      (Pseudofunctor.CoGrothendieck.forget (Space.modulesPseudofunctor B integerBase (hZ B))).obj ((familyPair B T).obj ξ) :=
   ObjectProperty.homMk (fibreFst ξ a)
 
 /-- The projections `yoneda Z_{(U,t)} ⟶ X` are natural in the point. -/
@@ -152,8 +154,8 @@ theorem fibreSpaceMap_naturality {a' a : (Points T).obj} (u : a' ⟶ a) :
 /-- **The base changes of a polarized family along the points of `T`**, as triples
 `(Z_{(U,t)} ⟶ U, (X, L), yoneda Z_{(U,t)} ⟶ X)`. -/
 abbrev fibreComma : (Points T).obj ⥤
-    Comma (arrowSpace B) (forget (Space.modulesPseudofunctor B integerBase (hZ B))) :=
-  Comma.liftConst (fibreArrowFunctor ξ) ((familyPair B T).obj ξ) (fibreSpaceMap ξ)
+    Comma (arrowSpace B) (Pseudofunctor.CoGrothendieck.forget (Space.modulesPseudofunctor B integerBase (hZ B))) :=
+  CategoryTheory.Comma.liftConst (fibreArrowFunctor ξ) ((familyPair B T).obj ξ) (fibreSpaceMap ξ)
     (fibreSpaceMap_naturality ξ)
 
 end Family
@@ -213,12 +215,12 @@ def fibreArrowNatTrans : fibreArrowFunctor ξ ⟶ fibreArrowFunctor ξ' where
 theorem fibreArrowNatTrans_compat (a : (Points T).obj) :
     (arrowSpace B).map ((fibreArrowNatTrans e).app a) ≫ fibreSpaceMap ξ' a =
       fibreSpaceMap ξ a ≫
-        (forget (Space.modulesPseudofunctor B integerBase (hZ B))).map ((familyPair B T).map e) :=
+        (Pseudofunctor.CoGrothendieck.forget (Space.modulesPseudofunctor B integerBase (hZ B))).map ((familyPair B T).map e) :=
   ObjectProperty.hom_ext _ (fibreHomMap_fst e a)
 
 /-- The natural transformation of triples induced by an isomorphism of polarized families. -/
 abbrev fibreCommaNatTrans : fibreComma ξ ⟶ fibreComma ξ' :=
-  Comma.liftConstHom (fibreSpaceMap_naturality ξ) (fibreSpaceMap_naturality ξ')
+  CategoryTheory.Comma.liftConstHom (fibreSpaceMap_naturality ξ) (fibreSpaceMap_naturality ξ')
     (fibreArrowNatTrans e) ((familyPair B T).map e) (fibreArrowNatTrans_compat e)
 
 end Morphism
@@ -255,13 +257,14 @@ variable (B T) in
 /-- **The base changes of polarized families along the points of `T`, functorially in the
 family.** -/
 def fibreCommaFunctor : PolarizedSpacesOver B T ⥤ ((Points T).obj ⥤
-    Comma (arrowSpace B) (forget (Space.modulesPseudofunctor B integerBase (hZ B)))) where
+    Comma (arrowSpace B) (Pseudofunctor.CoGrothendieck.forget (Space.modulesPseudofunctor B integerBase (hZ B)))) where
   obj := fibreComma
   map := fibreCommaNatTrans
-  map_id ξ := Comma.liftConstHom_id _ _ _ _ (fibreArrowNatTrans_id ξ) ((familyPair B T).map_id ξ)
-  map_comp e e' := Comma.liftConstHom_comp _ _ _ _ _ _ _ _ _ _ _ _
+  map_id ξ := CategoryTheory.Comma.liftConstHom_id _ _ _ _ (fibreArrowNatTrans_id ξ) ((familyPair B T).map_id ξ)
+  map_comp e e' := CategoryTheory.Comma.liftConstHom_comp _ _ _ _ _ _ _ _ _ _ _ _
     (fibreArrowNatTrans_comp e e') ((familyPair B T).map_comp e e')
 
 end AlgebraicGeometry.PolarizedOverSpace
 
 end
+end Stacks

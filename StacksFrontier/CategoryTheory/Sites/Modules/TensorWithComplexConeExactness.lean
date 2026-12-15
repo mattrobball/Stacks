@@ -27,12 +27,13 @@ the same three vertices as a distinguished triangle of `D(O)`.
 * [Stacks Project, Tag 09KF](https://stacks.math.columbia.edu/tag/09KF)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated
 open DifferentialGradedModule
 
 namespace AlgebraicGeometry.RingedSite
@@ -69,3 +70,4 @@ theorem tensorWithComplexToDerivedCategory_negMor₃_distinguished
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

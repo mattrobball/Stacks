@@ -26,6 +26,7 @@ quotient by the range.
   cokernel, of a component passes to the complex.
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -35,6 +36,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u v
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {C : Type*} [Category* C] [HasZeroMorphisms C] {ι : Type*} {c : ComplexShape ι}
 
@@ -84,3 +86,4 @@ end HomologicalComplex
 end
 
 end
+end Stacks

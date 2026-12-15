@@ -70,8 +70,8 @@ theorem isTriangulated_of_isRightDerivedFunctor
     RF.IsTriangulated := by
   let _ := Functor.IsRightDerivedFunctor.commShift RF α
     (HomotopyCategory.quasiIso B (ComplexShape.up ℤ)) ℤ
-  have hα := (F.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
-    hB).2 DerivedCategory.Qh RF α
+  have hα := ((CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective F
+    hB)).2 DerivedCategory.Qh RF α
   have reps (X : DerivedCategory B) : ∃ I : CochainComplex B ℤ,
       I.IsKInjective ∧
         Nonempty (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ _).obj I) ≅ X) := by

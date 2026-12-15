@@ -101,8 +101,8 @@ product of the internal Hom complex `SheafHom^•(I, I)` read through
 identity. -/
 def extSelfGradedAlgebra (A : DerivedCategory (StructureSheafModules Rc))
     (ε : DerivedCategory.Q.obj I ≅ A) :
-    _root_.SheafOfModules.GradedAlgebra (structureSheaf Rc) :=
-  _root_.SheafOfModules.GradedAlgebra.ofPieceIso (homologyGradedAlgebra Rc I)
+    GradedAlgebra (structureSheaf Rc) :=
+  GradedAlgebra.ofPieceIso (homologyGradedAlgebra Rc I)
     (p := fun n => derivedSheafExt Rc A A n)
     (derivedSheafExtIsoEndComplexHomology Rc I A ε)
 
@@ -138,7 +138,7 @@ theorem extSelfGradedAlgebra_one_eval (A : DerivedCategory (StructureSheafModule
 /-- Sheaves of `O_X`-modules on a ringed space form a Grothendieck abelian category. -/
 local instance isGrothendieckAbelian' :
     IsGrothendieckAbelian.{u} (StructureSheafModules Rc) :=
-  _root_.SheafOfModules.isGrothendieckAbelianU.{u, u, u} (structureSheaf Rc)
+  isGrothendieckAbelianU.{u, u, u} (structureSheaf Rc)
 
 /-- **Every object of `D(O_X)` is presented by a K-injective complex.** -/
 theorem exists_kInjective_presentation (A : DerivedCategory (StructureSheafModules Rc)) :
@@ -170,7 +170,7 @@ def kInjectiveModelIso (A : DerivedCategory (StructureSheafModules Rc)) :
 `O_X`-algebras whose degree-`n` piece is `Ext^n_{O_X}(A, A)` by definition, with the
 composition product of a chosen K-injective model as its multiplication. -/
 def selfExtAlgebra (A : DerivedCategory (StructureSheafModules Rc)) :
-    _root_.SheafOfModules.GradedAlgebra (structureSheaf Rc) :=
+    GradedAlgebra (structureSheaf Rc) :=
   haveI := isKInjective_kInjectiveModel Rc A
   extSelfGradedAlgebra Rc (kInjectiveModel Rc A) A (kInjectiveModelIso Rc A)
 

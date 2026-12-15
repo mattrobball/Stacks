@@ -23,13 +23,15 @@ objects (Stacks 08FT) to `m`-pseudo-coherent objects.
 * [Stacks Project, Tag 08FT](https://stacks.math.columbia.edu/tag/08FT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe uX vX uY vY w dX dY
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules.InternalHom
 
@@ -123,3 +125,4 @@ theorem isPseudoCoherentFrom_mapDerivedCategory_pushforwardEquivalenceOfIsIso_if
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

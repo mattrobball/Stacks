@@ -27,15 +27,17 @@ point `S ⊆ S'` cut out by `ε`: on an affine open `O` of `W'`, the ring `𝒜(
 * [Stacks Project, Tag 0E41](https://stacks.math.columbia.edu/tag/0E41)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.SquareZeroExtension
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (E : SquareZeroExtension B S hS f)
   (W : SmallEtale B S hS X.obj)
   (s : unitModule B S hS X.property ⟶ E.I) (t : E.I ⟶ unitModule B S hS X.property)
@@ -51,7 +53,7 @@ theorem generator_app (V : (SmallEtale B S hS X.obj)ᵒᵖ)
 
 include hst hts in
 /-- **The affine chart data of a chart thickening with free ideal.** -/
-theorem chartData_of_generator (O : (E.chartRealizedScheme W).Opens) (hO : IsAffineOpen O)
+theorem chartData_of_generator (O : (E.chartRealizedScheme W).Opens) (hO : AlgebraicGeometry.IsAffineOpen O)
     (ε : Γ(E.chartRealizedScheme W, O))
     (hε : ε = E.ι (op ((chartOpens B S hS W).obj O))
       (s.val.app (op ((chartOpens B S hS W).obj O))
@@ -107,7 +109,7 @@ include hst hts in
 let `α : W' ⟶ S'` be a morphism from the chart thickening of an étale chart `W` of `X` to a
 one-point scheme with `Γ(S', 𝒪) ≅ k[ε]`, over `f₀ : W ⟶ S₀` and the closed immersion `S₀ ⊆ S'`
 cut out by `ε`, with `α^♯ ε = s(1)` on `W' `. Then `α` is flat and `W = S₀ ×_{S'} W'`. -/
-theorem flat_and_isPullback_of_generator {k : Type u} [Field k] {S₀ S' : Scheme.{u}}
+theorem flat_and_isPullback_of_generator {k : Type u} [Field k] {S₀ S' : AlgebraicGeometry.Scheme.{u}}
     (j : S₀ ⟶ S') [AlgebraicGeometry.IsClosedImmersion j] (f₀ : chartScheme W ⟶ S₀)
     (α : E.chartRealizedScheme W ⟶ S') (comm : E.chartInclusion W ≫ α = f₀ ≫ j)
     [Subsingleton S'] (e : TrivSqZeroExt k k ≃+* Γ(S', ⊤))
@@ -128,3 +130,4 @@ theorem flat_and_isPullback_of_generator {k : Type u} [Field k] {S₀ S' : Schem
 end AlgebraicGeometry.Space.SquareZeroExtension
 
 end
+end Stacks

@@ -69,6 +69,7 @@ declaration exists in the Lean libraries of this repository.
 * [Stacks Project, Tag 0EUS](https://stacks.math.columbia.edu/tag/0EUS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -77,6 +78,7 @@ open scoped TensorProduct
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (A B C : Type u) [CommRing A] [CommRing B] [CommRing C] [Algebra A B] [Algebra A C]
 
@@ -101,36 +103,36 @@ private lemma includeLeftRingHom_comp_tensorSection (f : B →ₐ[A] C) :
   exact AlgHom.congr_fun (tensorSection_comp_includeLeft A B C f) c
 
 /-- Each section of the projection `Spec (C ⊗[A] B) ⟶ Spec C` is a section on points. -/
-private lemma proj_tensorSection_point (f : B →ₐ[A] C) (q : Spec (CommRingCat.of C)) :
-    Spec.map (CommRingCat.ofHom
+private lemma proj_tensorSection_point (f : B →ₐ[A] C) (q : AlgebraicGeometry.Spec (CommRingCat.of C)) :
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (Algebra.TensorProduct.includeLeftRingHom (R := A) (A := C) (B := B)))
-        (Spec.map (CommRingCat.ofHom (tensorSection A B C f).toRingHom) q) = q := by
-  have hc : Spec.map (CommRingCat.ofHom (tensorSection A B C f).toRingHom) ≫
-      Spec.map (CommRingCat.ofHom
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (tensorSection A B C f).toRingHom) q) = q := by
+  have hc : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (tensorSection A B C f).toRingHom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Algebra.TensorProduct.includeLeftRingHom (R := A) (A := C) (B := B))) =
-      𝟙 (Spec (CommRingCat.of C)) := by
-    rw [← Spec.map_comp, includeLeftRingHom_comp_tensorSection A B C f, Spec.map_id]
+      𝟙 (AlgebraicGeometry.Spec (CommRingCat.of C)) := by
+    rw [← AlgebraicGeometry.Spec.map_comp, includeLeftRingHom_comp_tensorSection A B C f, AlgebraicGeometry.Spec.map_id]
   exact congrArg (fun k => k q) hc
 
 /-- **The nilpotency input to filteredness.**  If `Spec B ⟶ Spec A` is a universal
 homeomorphism, then any two `A`-algebra maps `f, g : B →ₐ[A] C` differ by a nilpotent element at
 every argument. -/
 theorem isNilpotent_sub_of_universalHomeomorphism
-    (hB : UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A B))))
+    (hB : UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))))
     (f g : B →ₐ[A] C) (b : B) : IsNilpotent (f b - g b) := by
   classical
-  let proj := Spec.map (CommRingCat.ofHom
+  let proj := AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (Algebra.TensorProduct.includeLeftRingHom (R := A) (A := C) (B := B)))
-  have hprojHome : IsHomeomorph (fun p : Spec (CommRingCat.of (C ⊗[A] B)) => proj p) :=
-    (topologically @IsHomeomorph).universally_le proj
+  have hprojHome : IsHomeomorph (fun p : AlgebraicGeometry.Spec (CommRingCat.of (C ⊗[A] B)) => proj p) :=
+    (AlgebraicGeometry.topologically @IsHomeomorph).universally_le proj
       (universalHomeomorphism_specMap_tensorProduct_includeLeft A B C hB).universally_isHomeomorph
   let φ := tensorSection A B C f
   let ψ := tensorSection A B C g
   rw [nilpotent_iff_mem_prime]
   intro J hJ
-  let q : Spec (CommRingCat.of C) := ⟨J, hJ⟩
-  let pf := Spec.map (CommRingCat.ofHom φ.toRingHom) q
-  let pg := Spec.map (CommRingCat.ofHom ψ.toRingHom) q
+  let q : AlgebraicGeometry.Spec (CommRingCat.of C) := ⟨J, hJ⟩
+  let pf := AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.toRingHom) q
+  let pg := AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ.toRingHom) q
   have hpgf : pf = pg :=
     hprojHome.injective
       ((proj_tensorSection_point A B C f q).trans (proj_tensorSection_point A B C g q).symm)
@@ -158,10 +160,10 @@ theorem exists_cocone_objs_seminormalizationIndex
   have hfp : Algebra.FinitePresentation A (B ⊗[A] C) :=
     Algebra.FinitePresentation.tensorProduct A B C
   have huh : UniversalHomeomorphism
-      (Spec.map (CommRingCat.ofHom (algebraMap A (B ⊗[A] C)))) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (B ⊗[A] C)))) :=
     universalHomeomorphism_specMap_tensorProduct A B C X.property.1 Y.property.1
-  have hres : ∀ x : Spec (CommRingCat.of (B ⊗[A] C)),
-      IsIso ((Spec.map (CommRingCat.ofHom (algebraMap A (B ⊗[A] C)))).residueFieldMap x) :=
+  have hres : ∀ x : AlgebraicGeometry.Spec (CommRingCat.of (B ⊗[A] C)),
+      IsIso ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (B ⊗[A] C)))).residueFieldMap x) :=
     fun x => isIso_residueFieldMap_specMap_tensorProduct A B C X.property.2 Y.property.2 x
   obtain ⟨Z, e⟩ := exists_seminormalizationIndex_algEquiv A (B ⊗[A] C) hfp huh hres
   exact ⟨⟨Z, ⟨CommAlgCat.ofHom (e.symm.toAlgHom.comp
@@ -193,16 +195,16 @@ theorem exists_cocone_maps_seminormalizationIndex
   have hfpE : Algebra.FinitePresentation A (C ⧸ I) :=
     Algebra.FinitePresentation.quotient hI_fg
   let qalg : C →ₐ[A] C ⧸ I := Ideal.Quotient.mkₐ A I
-  have hquot : UniversalHomeomorphism (Spec.map (CommRingCat.ofHom qalg.toRingHom)) :=
+  have hquot : UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom qalg.toRingHom)) :=
     universalHomeomorphism_specMap_quotient_of_nilpotent C I hI_nil
-  have hquotRes : ∀ x : Spec (CommRingCat.of (C ⧸ I)),
-      IsIso ((Spec.map (CommRingCat.ofHom qalg.toRingHom)).residueFieldMap x) :=
+  have hquotRes : ∀ x : AlgebraicGeometry.Spec (CommRingCat.of (C ⧸ I)),
+      IsIso ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom qalg.toRingHom)).residueFieldMap x) :=
     fun x => isIso_residueFieldMap_specMap_quotient C I x
   have huh : UniversalHomeomorphism
-      (Spec.map (CommRingCat.ofHom (algebraMap A (C ⧸ I)))) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (C ⧸ I)))) :=
     universalHomeomorphism_specMap_comp_algHom qalg Y.property.1 hquot
-  have hres : ∀ x : Spec (CommRingCat.of (C ⧸ I)),
-      IsIso ((Spec.map (CommRingCat.ofHom (algebraMap A (C ⧸ I)))).residueFieldMap x) :=
+  have hres : ∀ x : AlgebraicGeometry.Spec (CommRingCat.of (C ⧸ I)),
+      IsIso ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (C ⧸ I)))).residueFieldMap x) :=
     fun x => isIso_residueFieldMap_specMap_comp_algHom qalg Y.property.2 hquotRes x
   obtain ⟨Z, e⟩ := exists_seminormalizationIndex_algEquiv A (C ⧸ I) hfpE huh hres
   have hfgEq : qalg.comp f.hom.hom = qalg.comp g.hom.hom := by
@@ -218,17 +220,17 @@ isomorphism, so the index is nonempty. -/
 theorem nonempty_seminormalizationIndex :
     Nonempty (Algebra.SeminormalizationIndex A) := by
   have hfp : Algebra.FinitePresentation A A := Algebra.FinitePresentation.self A
-  have hspec : Spec.map (CommRingCat.ofHom (algebraMap A A)) = 𝟙 (Spec (CommRingCat.of A)) := by
+  have hspec : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A A)) = 𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)) := by
     have hA : CommRingCat.ofHom (algebraMap A A) = 𝟙 (CommRingCat.of A) := by
       apply CommRingCat.hom_ext
       ext a
       simp
-    rw [hA, Spec.map_id]
-  have huh : UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A A))) := by
+    rw [hA, AlgebraicGeometry.Spec.map_id]
+  have huh : UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A A))) := by
     rw [hspec]
     exact universalHomeomorphism_of_isIso _
-  have hres : ∀ x : Spec (CommRingCat.of A),
-      IsIso ((Spec.map (CommRingCat.ofHom (algebraMap A A))).residueFieldMap x) := by
+  have hres : ∀ x : AlgebraicGeometry.Spec (CommRingCat.of A),
+      IsIso ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A A))).residueFieldMap x) := by
     intro x
     rw [hspec]
     infer_instance
@@ -246,3 +248,4 @@ instance seminormalizationIndex_isFiltered :
 end AlgebraicGeometry
 
 end
+end Stacks

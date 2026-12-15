@@ -36,8 +36,8 @@ This is the ringed-space form of one direction of [Stacks, Tag 0653].
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry StrictlyPerfect
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules KFlat
+open AlgebraicGeometry _root_.Stacks.StrictlyPerfect
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules KFlat
   kFlat_of_boundedAbove_of_flat)
 
 universe u d

@@ -28,13 +28,15 @@ formula, Stacks 0EQV, identifies that cycle with a locally finite sum of princip
   two cap products in `CH_{n-2}(X)`, from the key formula for one family.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -125,3 +127,4 @@ theorem canonicalFirstChernCap_comm_of_keyFormula
 end AlgebraicGeometry.Space
 
 end
+end Stacks

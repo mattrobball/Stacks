@@ -45,27 +45,29 @@ up to isomorphisms, the map `ρ^*𝒪_U ⟶ ρ^*((ℰ ⊕ 𝒪_X)|_U) ⟶ 𝒪_{
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Cancellation of a monomorphism after a functor, in an abstract form that sees through any
 spelling of the categories involved. -/
-theorem _root_.CategoryTheory.Functor.map_eq_map_of_mono_map {C₀ D₀ : Type*} [Category C₀]
+theorem _root_.Stacks.CategoryTheory.Functor.map_eq_map_of_mono_map {C₀ D₀ : Type*} [Category C₀]
     [Category D₀] (R : C₀ ⥤ D₀) {x y z : C₀} (f : x ⟶ y) [Mono (R.map f)] (g h : z ⟶ x)
     (e : g ≫ f = h ≫ f) : R.map g = R.map h := by
   rw [← cancel_mono (R.map f), ← R.map_comp, ← R.map_comp, e]
 
 /-- Composing two naturality squares through a functor, in an abstract form that sees through
 any spelling of the categories involved. -/
-theorem _root_.CategoryTheory.Functor.comp_map_naturality_shape {C₀ C₁ D₀ : Type*}
+theorem _root_.Stacks.CategoryTheory.Functor.comp_map_naturality_shape {C₀ C₁ D₀ : Type*}
     [Category C₀] [Category C₁] [Category D₀] (F₁ : C₀ ⥤ C₁) (F₂ : C₁ ⥤ D₀)
     {x1 x2 x3 x4 : C₀} {a : x1 ⟶ x2} {e' : x4 ≅ x2} {e : x3 ≅ x1} {c : x3 ⟶ x4}
     (nat2 : a ≫ e'.inv = e.inv ≫ c) :
@@ -75,7 +77,7 @@ theorem _root_.CategoryTheory.Functor.comp_map_naturality_shape {C₀ C₁ D₀ 
   rw [← F₂.map_comp, ← F₁.map_comp, nat2, F₁.map_comp, F₂.map_comp]
 
 /-- Peeling an isomorphism off the front of a composite after three functors. -/
-theorem _root_.CategoryTheory.Functor.mono_map_map_map_comp_of_isIso {C₀ C₁ C₂ D₀ : Type*}
+theorem _root_.Stacks.CategoryTheory.Functor.mono_map_map_map_comp_of_isIso {C₀ C₁ C₂ D₀ : Type*}
     [Category C₀] [Category C₁] [Category C₂] [Category D₀] (G₁ : C₀ ⥤ C₁) (G₂ : C₁ ⥤ C₂)
     (G₃ : C₂ ⥤ D₀) {x y z w : C₀} (a : x ≅ y) (b : y ⟶ z) (c : z ⟶ w)
     (h : Mono (G₃.map (G₂.map (G₁.map b)) ≫ G₃.map (G₂.map (G₁.map c)))) :
@@ -85,7 +87,7 @@ theorem _root_.CategoryTheory.Functor.mono_map_map_map_comp_of_isIso {C₀ C₁ 
 
 /-- Replacing the second factor of a composite after two functors by a map it agrees with up to
 an isomorphism on the target. -/
-theorem _root_.CategoryTheory.Functor.mono_map_map_comp_of_comp_iso {C₁ C₂ D₀ : Type*}
+theorem _root_.Stacks.CategoryTheory.Functor.mono_map_map_comp_of_comp_iso {C₁ C₂ D₀ : Type*}
     [Category C₁] [Category C₂] [Category D₀] (G₂ : C₁ ⥤ C₂) (G₃ : C₂ ⥤ D₀) {x y z z' : C₁}
     (b : x ⟶ y) (c : y ⟶ z) (e : z ≅ z') (q : y ⟶ z') (hq : c ≫ e.hom = q)
     (Q : G₃.obj (G₂.obj y) ⟶ G₃.obj (G₂.obj z')) (hQ : G₃.map (G₂.map q) = Q)
@@ -97,20 +99,20 @@ theorem _root_.CategoryTheory.Functor.mono_map_map_comp_of_comp_iso {C₁ C₂ D
   exact mono_comp _ _
 
 /-- Moving a map past an isomorphism, after two functors, along a naturality square. -/
-theorem _root_.CategoryTheory.Functor.mono_map_map_comp_mapIso_of_naturality {C₁ C₂ D₀ : Type*}
+theorem _root_.Stacks.CategoryTheory.Functor.mono_map_map_comp_mapIso_of_naturality {C₁ C₂ D₀ : Type*}
     [Category C₁] [Category C₂] [Category D₀] (G₂ : C₁ ⥤ C₂) (G₃ : C₂ ⥤ D₀) {x y x' y' : C₁}
     {o1 o2 o3 : D₀} (b : x ⟶ y) (κ : y' ≅ y) (κx : x' ≅ x) (b₂ : x' ⟶ y')
     (nat : b ≫ κ.inv = κx.inv ≫ b₂) (s1 : G₃.obj (G₂.obj y') ⟶ o1) (s2 : o1 ⟶ o2) (ε : o3 ≅ o2)
     (h : Mono (G₃.map (G₂.map b₂) ≫ s1 ≫ s2)) :
     Mono (G₃.map (G₂.map b) ≫ (G₃.mapIso (G₂.mapIso κ.symm)).hom ≫ s1 ≫ s2 ≫ ε.inv) := by
-  have e := Functor.comp_map_naturality_shape G₂ G₃ nat
+  have e := CategoryTheory.Functor.comp_map_naturality_shape G₂ G₃ nat
   have := mono_comp (G₃.mapIso (G₂.mapIso κx.symm)).hom
     ((G₃.map (G₂.map b₂) ≫ s1 ≫ s2) ≫ ε.inv)
   rw [← Category.assoc, e]
   simpa only [Category.assoc] using this
 
 /-- Moving a map past an isomorphism along a naturality square. -/
-theorem _root_.CategoryTheory.mono_comp_inv_comp_of_naturality {D₀ : Type*} [Category D₀]
+theorem _root_.Stacks.CategoryTheory.mono_comp_inv_comp_of_naturality {D₀ : Type*} [Category D₀]
     {q0 q1 p1 p2 o2 : D₀} (B₂ : p1 ⟶ p2) (K' : q1 ≅ p2) (K : q0 ≅ p1) (M : q0 ⟶ q1)
     (nat3 : M ≫ K'.hom = K.hom ≫ B₂) (s2 : q1 ⟶ o2) (h : Mono (M ≫ s2)) :
     Mono (B₂ ≫ K'.inv ≫ s2) := by
@@ -122,7 +124,7 @@ theorem _root_.CategoryTheory.mono_comp_inv_comp_of_naturality {D₀ : Type*} [C
   exact mono_comp _ _
 
 /-- Replacing the source of a map by an isomorphic one, after a functor, in front of a map. -/
-theorem _root_.CategoryTheory.Functor.mono_map_comp_of_iso {C₀ D₀ : Type*} [Category C₀]
+theorem _root_.Stacks.CategoryTheory.Functor.mono_map_comp_of_iso {C₀ D₀ : Type*} [Category C₀]
     [Category D₀] (G : C₀ ⥤ D₀) {x x' z : C₀} {w : D₀} (u : x ≅ x') (m : x ⟶ z)
     (t : G.obj z ⟶ w) (h : Mono (G.map (u.inv ≫ m) ≫ t)) : Mono (G.map m ≫ t) := by
   have he : G.map m ≫ t = G.map u.hom ≫ (G.map (u.inv ≫ m) ≫ t) := by
@@ -132,7 +134,7 @@ theorem _root_.CategoryTheory.Functor.mono_map_comp_of_iso {C₀ D₀ : Type*} [
 
 /-- A retraction after three functors, conjugated by an isomorphism, in an abstract form that
 sees through any spelling of the categories involved. -/
-theorem _root_.CategoryTheory.Functor.iso_inv_comp_map_map_map_comp_eq_id {C₀ C₁ C₂ D₀ : Type*}
+theorem _root_.Stacks.CategoryTheory.Functor.iso_inv_comp_map_map_map_comp_eq_id {C₀ C₁ C₂ D₀ : Type*}
     [Category C₀] [Category C₁] [Category C₂] [Category D₀] (G₁ : C₀ ⥤ C₁) (G₂ : C₁ ⥤ C₂)
     (G₃ : C₂ ⥤ D₀) {x y : C₀} {w : D₀} (u : G₃.obj (G₂.obj (G₁.obj x)) ≅ w) (a : x ⟶ y)
     (b : y ⟶ x) (h : a ≫ b = 𝟙 x) :
@@ -141,7 +143,7 @@ theorem _root_.CategoryTheory.Functor.iso_inv_comp_map_map_map_comp_eq_id {C₀ 
   rw [← G₃.map_comp_assoc, ← G₂.map_comp, ← G₁.map_comp, h]
   simp
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
 
@@ -151,7 +153,7 @@ injective on the morphisms out of a quasi-coherent module (Stacks 03DX (2)), so 
 the kernel vanishes. -/
 theorem mono_of_mono_representedZariski_map {T : BigFppfOver B S hS}
     {M N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) (f : M ⟶ N)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (f : M ⟶ N)
     (hf : Mono ((SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property).map
         ((representedSmallEtaleModuleEquivalence B S hS T).inverse.map f))) :
@@ -162,7 +164,7 @@ theorem mono_of_mono_representedZariski_map {T : BigFppfOver B S hS}
     SheafOfModules.instAbelian.{u, u, u, u + 1}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)).O))
-  have hK : (kernel f).IsQuasicoherentOnSite :=
+  have hK : (SheafOfModules.IsQuasicoherentOnSite (kernel f)) :=
     isQuasicoherentOnSite_kernel_of_quasicoherent B S hS (yoneda.obj T)
       (isAlgebraicSpace_yoneda B S hS T) f
   refine Abelian.mono_of_kernel_ι_eq_zero _ ?_
@@ -170,9 +172,9 @@ theorem mono_of_mono_representedZariski_map {T : BigFppfOver B S hS}
   have : Mono (((representedSmallEtaleModuleEquivalence B S hS T).inverse ⋙
       SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property).map f) := hf
-  exact ((representedSmallEtaleModuleEquivalence B S hS T).inverse ⋙
+  exact (CategoryTheory.Functor.map_eq_map_of_mono_map ((representedSmallEtaleModuleEquivalence B S hS T).inverse ⋙
       SmallEtale.restrictModule (associatedBigEtaleSite B)
-        ((BigFppfOver.toScheme B S hS).obj T) T.left.property).map_eq_map_of_mono_map f _ _
+        ((BigFppfOver.toScheme B S hS).obj T) T.left.property) f _ _)
     ((kernel.condition f).trans (zero_comp (f := f)).symm)
 
 variable {X : AlgebraicSpaces B S hS}
@@ -191,9 +193,9 @@ abbrev schemeReadingMap {T : BigFppfOver B S hS} (ψ : representedAlgebraicSpace
 theorem schemeReadingPullbackIso_hom_naturality {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
     {ψ : representedAlgebraicSpace B S hS T ⟶ X} {ψ' : representedAlgebraicSpace B S hS T' ⟶ X}
     (w : representedSpaceMap B S hS g ≫ ψ = ψ') {E E' : Modules.{u, u} B S hS X.obj X.property}
-    (hE : E.IsQuasicoherentOnSite) (hE' : E'.IsQuasicoherentOnSite) (u : E ⟶ E') :
-    (Scheme.Modules.pullback
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).map
+    (hE : (SheafOfModules.IsQuasicoherentOnSite E)) (hE' : (SheafOfModules.IsQuasicoherentOnSite E')) (u : E ⟶ E') :
+    (AlgebraicGeometry.Scheme.Modules.pullback
+          (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).map
         (schemeReadingMap ψ u) ≫ (schemeReadingPullbackIso E' hE' g w).hom =
       (schemeReadingPullbackIso E hE g w).hom ≫ schemeReadingMap ψ' u := by
   rw [schemeReadingPullbackIso_eq, schemeReadingPullbackIso_eq]
@@ -207,11 +209,11 @@ theorem schemeReadingPullbackIso_hom_naturality {T' T : BigFppfOver B S hS} (g :
   have nat2 := QuasiCoherentDescent.pullbackComparison_inv_naturality B S hS
     (representedSpaceMap B S hS g) ψ ψ' w u
   rw [← Category.assoc, nat1, Category.assoc, Category.assoc,
-    Functor.comp_map_naturality_shape _ _ nat2]
+    CategoryTheory.Functor.comp_map_naturality_shape _ _ nat2]
 
 section Regular
 
-variable (E : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
+variable (E : Modules.{u, u} B S hS X.obj X.property) [hE : (SheafOfModules.IsQuasicoherentOnSite E)]
     (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
 
 /-- The reading on the presenting chart bundle of the inverse image along `P_U ⟶ P ⟶ X`, with the
@@ -290,10 +292,10 @@ theorem mono_projectiveBundleSectionHom_of_comp_eq_id
   refine mono_of_mono_representedZariski_map
     (T := (projectiveBundleChartPresentation E hfree).U)
     (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ _
-      (SheafOfModules.isQuasicoherentOnSite_unit _))
+      (Root.SheafOfModules.isQuasicoherentOnSite_unit _))
     (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ _
       (projectiveBundleTwist E hfree).property) _ ?_
-  refine Functor.mono_map_map_map_comp_of_isIso
+  refine CategoryTheory.Functor.mono_map_map_map_comp_of_isIso
     (modulePullback B S hS (projectiveBundleAtlas E hfree))
     (representedSmallEtaleModuleEquivalence B S hS
       (projectiveBundleChartPresentation E hfree).U).inverse
@@ -302,7 +304,7 @@ theorem mono_projectiveBundleSectionHom_of_comp_eq_id
       (projectiveBundleChartPresentation E hfree).U.left.property)
     (modulePullbackUnitIso B S hS (projectiveBundleProj E hfree)).symm _ _ ?_
   -- the tautological map on the atlas is the chart quotient
-  refine Functor.mono_map_map_comp_of_comp_iso _ _ _ _ (projectiveBundleTwistAtlasIso E hfree)
+  refine CategoryTheory.Functor.mono_map_map_comp_of_comp_iso _ _ _ _ (projectiveBundleTwistAtlasIso E hfree)
     (projectiveBundleChartQuotient E hfree)
     (modulePullback_map_projectiveBundleTautological E hfree)
     _ (representedZariski_map_projectiveBundleChartQuotient E hfree) ?_
@@ -311,7 +313,7 @@ theorem mono_projectiveBundleSectionHom_of_comp_eq_id
   -- move `σ` past the comparison of iterated inverse images
   have nat := QuasiCoherentDescent.pullbackComparison_inv_naturality B S hS
     (projectiveBundleAtlas E hfree) (projectiveBundleProj E hfree) _ rfl σ
-  refine Functor.mono_map_map_comp_mapIso_of_naturality _ _ _ _
+  refine CategoryTheory.Functor.mono_map_map_comp_mapIso_of_naturality _ _ _ _
     (QuasiCoherentDescent.pullbackComparison B S hS (projectiveBundleAtlas E hfree)
       (projectiveBundleProj E hfree) _ rfl
       (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -322,15 +324,15 @@ theorem mono_projectiveBundleSectionHom_of_comp_eq_id
   -- move `σ` past the comparison of readings
   have nat3 := schemeReadingPullbackIso_hom_naturality (projectiveBundleChartProj E hfree)
     (representedSpaceMap_projectiveBundleChartProj_comp E hfree)
-    (SheafOfModules.isQuasicoherentOnSite_unit _) hE σ
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit _) hE σ
   rw [schemeReadingMap_projectiveBundleAtlas_comp_eq] at nat3
-  refine mono_comp_inv_comp_of_naturality _ _
+  refine CategoryTheory.mono_comp_inv_comp_of_naturality _ _
     (schemeReadingPullbackIso (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS X.obj X.property).O)))
-            (SheafOfModules.isQuasicoherentOnSite_unit _)
+            (Root.SheafOfModules.isQuasicoherentOnSite_unit _)
       (projectiveBundleChartProj E hfree)
       (representedSpaceMap_projectiveBundleChartProj_comp E hfree))
-    ((Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+    ((AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom
       (associatedBigEtaleSite B) (projectiveBundleChartProj E hfree).left)).map
       (schemeReadingMap (chartToSpace B S hS X (bundleBaseChart X)) σ)) ?nat3 _ ?_
   case nat3 => exact nat3
@@ -342,12 +344,12 @@ theorem mono_projectiveBundleSectionHom_of_comp_eq_id
           (bundleBaseChart X)) ≅
       Scheme.unitModule (chartScheme (bundleBaseChart X)) :=
     schemeReadingChartIso _ _ ≪≫ restrictToChartSchemeUnitIso B S hS X.obj X.property _
-  refine Functor.mono_map_comp_of_iso
-    (Scheme.Modules.pullback (chartBundleToChart E (bundleBaseChart X))) uU _ _ ?_
+  refine CategoryTheory.Functor.mono_map_comp_of_iso
+    (AlgebraicGeometry.Scheme.Modules.pullback (chartBundleToChart E (bundleBaseChart X))) uU _ _ ?_
   refine Stacks.RelativeProj.mono_pullback_map_comp_tautologicalDatumUniv
     (chartBundleModule E (bundleBaseChart X)) _
     (schemeReadingMap (chartToSpace B S hS X (bundleBaseChart X)) τ ≫ uU.hom) ?_
-  refine Functor.iso_inv_comp_map_map_map_comp_eq_id _ _ _ _ _ _ ?_
+  refine CategoryTheory.Functor.iso_inv_comp_map_map_map_comp_eq_id _ _ _ _ _ _ ?_
   exact hστ
 
 end Regular
@@ -403,3 +405,4 @@ end Completion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

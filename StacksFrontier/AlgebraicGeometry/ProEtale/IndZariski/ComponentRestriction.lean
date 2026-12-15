@@ -35,6 +35,7 @@ the ring map, but is recorded explicitly as part of the result.
 * [Stacks Project, Tag 097C](https://stacks.math.columbia.edu/tag/097C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Topology TopologicalSpace
@@ -249,3 +250,4 @@ theorem exists_surjective_indZariski_range_comap_eq_preimage_components
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

@@ -34,6 +34,7 @@ maximal ideal.
 * [Stacks Project, Tag 02LK](https://stacks.math.columbia.edu/tag/02LK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -121,7 +122,7 @@ theorem exists_isIdempotentElem_finite_forall_eq_of_quasiFiniteAt (R : Type u) [
   set π : S →+* S ⧸ J := Ideal.Quotient.mk J
   have hπsurj : Function.Surjective π := Ideal.Quotient.mk_surjective
   have hJle : ∀ p : Ideal S, p.IsPrime → g ∉ p → J ≤ p := fun p hp hgp =>
-    Ideal.span_le.mpr <| Set.singleton_subset_iff.mpr <| hg.one_sub_mem_of_notMem_of_isPrime hp hgp
+    Ideal.span_le.mpr <| Set.singleton_subset_iff.mpr <| (Stacks.IsIdempotentElem.one_sub_mem_of_notMem_of_isPrime hg hp hgp)
   have hker : RingHom.ker π = J := Ideal.mk_ker
   have hmapPrime : ∀ p : Ideal S, p.IsPrime → J ≤ p → (p.map π).IsPrime :=
     fun p _ hJp => Ideal.map_isPrime_of_surjective hπsurj (by rwa [hker])
@@ -136,7 +137,7 @@ theorem exists_isIdempotentElem_finite_forall_eq_of_quasiFiniteAt (R : Type u) [
     exact hco.complete ▸ Ideal.sum_mem _ fun j _ => hall j
   obtain ⟨a, ha⟩ := hπsurj (e i)
   have hidem : IsIdempotentElem (g * a) := by
-    refine hg.mul_of_mul_self_sub_mem_span_one_sub ?_
+    refine (Stacks.IsIdempotentElem.mul_of_mul_self_sub_mem_span_one_sub hg) ?_
     change a * a - a ∈ J
     rw [← hker, RingHom.mem_ker]
     change π (a * a - a) = 0
@@ -155,7 +156,7 @@ theorem exists_isIdempotentElem_finite_forall_eq_of_quasiFiniteAt (R : Type u) [
     have hsub : ∀ p : Ideal S, p.IsPrime → a ∉ p → J ≤ p →
         Ideal.span {1 - e i} ≤ p.map π := fun p hp hap hJp =>
       Ideal.span_le.mpr <| Set.singleton_subset_iff.mpr <|
-        (hco.idem i).one_sub_mem_of_notMem_of_isPrime (hmapPrime p hp hJp) fun hmem =>
+        (Stacks.IsIdempotentElem.one_sub_mem_of_notMem_of_isPrime (hco.idem i) (hmapPrime p hp hJp)) fun hmem =>
           hap (by rwa [← hcomapMap p hJp, Ideal.mem_comap, ha])
     have : IsLocalRing ((S ⧸ J) ⧸ Ideal.span {1 - e i}) := hloc i
     have heq := Ideal.eq_of_isMaximal_of_le_of_isLocalRing_quotient
@@ -165,3 +166,4 @@ theorem exists_isIdempotentElem_finite_forall_eq_of_quasiFiniteAt (R : Type u) [
     rw [← hcomapMap q' hJq', heq, hcomapMap q hJq]
 
 end
+end Stacks

@@ -58,7 +58,7 @@ include hU hUaff in
 /-- **The theta divisor is an effective Cartier divisor.** For an invertible module `M` on
 `X ×_k T` with `T` integral, all of whose fibres have Euler characteristic zero, the Fitting ideal
 sheaf of `H¹` is an effective Cartier divisor as soon as its support is not all of `T`. -/
-theorem isEffectiveCartierDivisor_familyFitting [IsIntegral T] (M : (pullback fX tT).Modules)
+theorem isEffectiveCartierDivisor_familyFitting [AlgebraicGeometry.IsIntegral T] (M : (Limits.pullback fX tT).Modules)
     [Stacks.Ample.IsInvertibleModule _ M]
     (hχ : ∀ t : T, Module.finrank (T.residueField t) (fibreCohomology (pullback.snd fX tT) M t 0) =
       Module.finrank (T.residueField t) (fibreCohomology (pullback.snd fX tT) M t 1))

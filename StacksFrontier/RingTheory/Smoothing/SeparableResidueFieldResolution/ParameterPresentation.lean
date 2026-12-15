@@ -54,8 +54,8 @@ regular sequences of parameters.
 
 namespace Stacks.Smoothing
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u v w u' v' t
 

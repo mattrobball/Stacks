@@ -130,7 +130,7 @@ theorem finite_etale_genericFibre (hnk : IsUnit (n : k)) :
 
 section Curve
 
-variable [IsAlgClosed k] [IsCurve k f] [IsProjectiveVariety k f]
+variable [IsAlgClosed k] [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.IsProjectiveVariety k f]
 
 /-- The special case of the cyclic cover of a curve: `H⁰(X, 𝒪_X) = R` and `H⁰(X_K, 𝒪_{X_K}) = K`,
 and the genus of `X_K` is `n(g - 1) + 1`. -/
@@ -142,12 +142,12 @@ private theorem bijective_appTop_and_genus_genericFibre (hn : 1 ≤ n)
       Function.Bijective (pullback.snd
         (coverSnd f (symPowTrivialization f φ) (PowerSeries k) PowerSeries.X)
         (Spec.map (CommRingCat.ofHom (powerSeriesToLaurent k).toRingHom))).appTop ∧
-      (genus (pullback.snd
+      (AlgebraicGeometry.genus (pullback.snd
         (coverSnd f (symPowTrivialization f φ) (PowerSeries k) PowerSeries.X)
         (Spec.map (CommRingCat.ofHom (powerSeriesToLaurent k).toRingHom))) : ℤ) =
-        n * (genus f - 1) + 1 := by
+        n * (AlgebraicGeometry.genus f - 1) + 1 := by
   have := AlgebraicGeometry.isIso_globalSections_of_isAlgClosed k f
-  have hdim : topologicalKrullDim Z ≤ 1 := (IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le
+  have hdim : topologicalKrullDim Z ≤ 1 := (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le
   have hn0 : n ≠ 0 := by omega
   let ψ := symPowTrivialization f φ
   let c' := powerSeriesToLaurent k PowerSeries.X
@@ -165,7 +165,7 @@ private theorem bijective_appTop_and_genus_genericFibre (hn : 1 ≤ n)
     rw [← coverBaseChangeIso_hom_coverSnd f ψ PowerSeries.X (powerSeriesToLaurent k)]
     exact h
   · rw [← coverBaseChangeIso_hom_coverSnd f ψ PowerSeries.X (powerSeriesToLaurent k),
-      genus_comp_iso_eq (LaurentSeries k)]
+      AlgebraicGeometry.genus_comp_iso_eq (LaurentSeries k)]
     exact genus_cover f n ψ hdim hn0 hord (LaurentSeries k) c'
 
 /-- **`H⁰(X, 𝒪_X) = R` and `H⁰(X_K, 𝒪_{X_K}) = K`.** -/
@@ -186,11 +186,11 @@ theorem globalSections_cover (hn : 1 ≤ n)
 theorem genus_genericFibre (hn : 1 ≤ n)
     (hord : addOrderOf
       (Stacks.SheafOfModules.picardClass Z.presheaf (structureIsSheaf Z.toRingedSpace) L ‹_›) = n) :
-    (genus (pullback.snd
+    (AlgebraicGeometry.genus (pullback.snd
         (coverSnd f (symPowTrivialization f φ) (PowerSeries k) PowerSeries.X)
         (Spec.map (CommRingCat.ofHom (powerSeriesToLaurent k).toRingHom))) : ℤ) =
-        n * (genus f - 1) + 1 ∧
-      (genus f = 1 → genus (pullback.snd
+        n * (AlgebraicGeometry.genus f - 1) + 1 ∧
+      (AlgebraicGeometry.genus f = 1 → AlgebraicGeometry.genus (pullback.snd
         (coverSnd f (symPowTrivialization f φ) (PowerSeries k) PowerSeries.X)
         (Spec.map (CommRingCat.ofHom (powerSeriesToLaurent k).toRingHom))) = 1) := by
   have h := (bijective_appTop_and_genus_genericFibre f φ hn hord).2.2
@@ -203,7 +203,7 @@ end Curve
 /-- **The scheme `X` is regular.** -/
 @[stacks 0CEH "the scheme X is regular"]
 theorem isRegular_model [Smooth f] (hnk : IsUnit (n : k)) :
-    IsRegular (cover f (symPowTrivialization f φ) (PowerSeries k) PowerSeries.X) :=
+    AlgebraicGeometry.IsRegular (cover f (symPowTrivialization f φ) (PowerSeries k) PowerSeries.X) :=
   isRegular_cover f _ hnk.ne_zero
 
 /-- **The special fibre `X_k` is `n` times the reduced special fibre as an effective Cartier
@@ -232,14 +232,14 @@ theorem ramification_of_semistable [IsAlgClosed k] [IsProper f] [Nonempty Z] (hn
     [FiniteDimensional (LaurentSeries k) K'] [Algebra (PowerSeries k) K']
     [IsScalarTower (PowerSeries k) (LaurentSeries k) K'] :
     haveI := isDiscreteValuationRing_integralClosure (PowerSeries k) (LaurentSeries k) K'
-    haveI := _root_.isFractionRing_integralClosure (PowerSeries k) (LaurentSeries k) K'
+    haveI := isFractionRing_integralClosure (PowerSeries k) (LaurentSeries k) K'
     (∃ (Y : Scheme.{u}) (q : Y ⟶ Spec (.of (integralClosure (PowerSeries k) K')))
-      (e : pullback (coverSnd f (symPowTrivialization f φ) (PowerSeries k) PowerSeries.X)
+      (e : Limits.pullback (coverSnd f (symPowTrivialization f φ) (PowerSeries k) PowerSeries.X)
           (Spec.map (CommRingCat.ofHom (algebraMap (PowerSeries k) K'))) ≅
-        pullback q (Spec.map (CommRingCat.ofHom
+        Limits.pullback q (Spec.map (CommRingCat.ofHom
           (algebraMap (integralClosure (PowerSeries k) K') K')))),
       Stacks.Models.IsModel (pullback.snd _ _) q e ∧ IsProper q ∧
-        IsAtWorstNodalOfRelativeDimensionOne q) →
+        AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne q) →
     ∃ m : ℕ, 0 < m ∧ IsDiscreteValuationRing.addVal (integralClosure (PowerSeries k) K')
       (algebraMap (PowerSeries k) (integralClosure (PowerSeries k) K') PowerSeries.X) =
         (n * m : ℕ) :=
@@ -254,17 +254,17 @@ theorem le_finrank_of_semistable [IsAlgClosed k] [IsProper f] [Nonempty Z] (hn :
     [FiniteDimensional (LaurentSeries k) K'] [Algebra (PowerSeries k) K']
     [IsScalarTower (PowerSeries k) (LaurentSeries k) K'] :
     haveI := isDiscreteValuationRing_integralClosure (PowerSeries k) (LaurentSeries k) K'
-    haveI := _root_.isFractionRing_integralClosure (PowerSeries k) (LaurentSeries k) K'
+    haveI := isFractionRing_integralClosure (PowerSeries k) (LaurentSeries k) K'
     (∃ (Y : Scheme.{u}) (q : Y ⟶ Spec (.of (integralClosure (PowerSeries k) K')))
-      (e : pullback (coverSnd f (symPowTrivialization f φ) (PowerSeries k) PowerSeries.X)
+      (e : Limits.pullback (coverSnd f (symPowTrivialization f φ) (PowerSeries k) PowerSeries.X)
           (Spec.map (CommRingCat.ofHom (algebraMap (PowerSeries k) K'))) ≅
-        pullback q (Spec.map (CommRingCat.ofHom
+        Limits.pullback q (Spec.map (CommRingCat.ofHom
           (algebraMap (integralClosure (PowerSeries k) K') K')))),
       Stacks.Models.IsModel (pullback.snd _ _) q e ∧ IsProper q ∧
-        IsAtWorstNodalOfRelativeDimensionOne q) →
+        AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne q) →
     n ≤ Module.finrank (LaurentSeries k) K' := by
   have := isDiscreteValuationRing_integralClosure (PowerSeries k) (LaurentSeries k) K'
-  have := _root_.isFractionRing_integralClosure (PowerSeries k) (LaurentSeries k) K'
+  have := isFractionRing_integralClosure (PowerSeries k) (LaurentSeries k) K'
   have := faithfulSMul_integralClosure (PowerSeries k) (LaurentSeries k) K'
   intro hss
   obtain ⟨m, hm, hv⟩ := ramification_of_semistable f φ hn K' hss
@@ -308,11 +308,11 @@ curve attains semistable reduction: for every B there is a curve X_K over K = k(
 H⁰(X_K, O) = K and genus 1 such that every finite K'/K over which X_K attains semistable \
 reduction has [K' : K] > B"]
 theorem no_universal_bound (k : Type u) [Field k] [IsAlgClosed k] (B : ℕ) :
-    ∃ (Z : Scheme.{u}) (f : Z ⟶ Spec (.of k)) (_ : IsCurve k f) (_ : IsProjectiveVariety k f)
+    ∃ (Z : Scheme.{u}) (f : Z ⟶ Spec (.of k)) (_ : AlgebraicGeometry.IsCurve k f) (_ : AlgebraicGeometry.IsProjectiveVariety k f)
       (_ : Smooth f) (L : Z.Modules)
       (_ : SheafOfModules.IsInvertible Z.sheaf.obj Z.ringCatSheaf.property L) (n : ℕ)
       (φ : tensorPow L n ≅ SheafOfModules.unit Z.ringCatSheaf),
-      genus (pullback.snd (coverSnd f (symPowTrivialization f φ) (PowerSeries k) PowerSeries.X)
+      AlgebraicGeometry.genus (pullback.snd (coverSnd f (symPowTrivialization f φ) (PowerSeries k) PowerSeries.X)
         (Spec.map (CommRingCat.ofHom (powerSeriesToLaurent k).toRingHom))) = 1 ∧
       Function.Bijective (pullback.snd (coverSnd f (symPowTrivialization f φ) (PowerSeries k)
         PowerSeries.X) (Spec.map (CommRingCat.ofHom (powerSeriesToLaurent k).toRingHom))).appTop ∧
@@ -320,14 +320,14 @@ theorem no_universal_bound (k : Type u) [Field k] [IsAlgClosed k] (B : ℕ) :
         [FiniteDimensional (LaurentSeries k) K'] [Algebra (PowerSeries k) K']
         [IsScalarTower (PowerSeries k) (LaurentSeries k) K'],
         haveI := isDiscreteValuationRing_integralClosure (PowerSeries k) (LaurentSeries k) K'
-        haveI := _root_.isFractionRing_integralClosure (PowerSeries k) (LaurentSeries k) K'
+        haveI := isFractionRing_integralClosure (PowerSeries k) (LaurentSeries k) K'
         (∃ (Y : Scheme.{u}) (q : Y ⟶ Spec (.of (integralClosure (PowerSeries k) K')))
-          (e : pullback (coverSnd f (symPowTrivialization f φ) (PowerSeries k) PowerSeries.X)
+          (e : Limits.pullback (coverSnd f (symPowTrivialization f φ) (PowerSeries k) PowerSeries.X)
               (Spec.map (CommRingCat.ofHom (algebraMap (PowerSeries k) K'))) ≅
-            pullback q (Spec.map (CommRingCat.ofHom
+            Limits.pullback q (Spec.map (CommRingCat.ofHom
               (algebraMap (integralClosure (PowerSeries k) K') K')))),
           Stacks.Models.IsModel (pullback.snd _ _) q e ∧ IsProper q ∧
-            IsAtWorstNodalOfRelativeDimensionOne q) →
+            AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne q) →
         B < Module.finrank (LaurentSeries k) K' := by
   obtain ⟨ℓ, hℓle, hℓ⟩ := Nat.exists_infinite_primes (max B (ringChar k) + 1)
   have := Fact.mk hℓ
@@ -343,12 +343,12 @@ theorem no_universal_bound (k : Type u) [Field k] [IsAlgClosed k] (B : ℕ) :
     AlgebraicGeometry.GenusOne.exists_smooth_projective_curve_genus_one k
   obtain ⟨e⟩ :=
     Stacks.Picard.nonempty_torsionBy_addEquiv_pi_zmod_of_smoothProjectiveCurve k f ℓ hn hℓk
-  let i : Fin (2 * genus f) := ⟨0, by omega⟩
+  let i : Fin (2 * AlgebraicGeometry.genus f) := ⟨0, by omega⟩
   let x : Stacks.Picard.ofScheme Z := e.symm (Pi.single i 1)
   have hx0 : x ≠ 0 := by
     intro h
     have h1 : e.symm (Pi.single i 1) = 0 := Subtype.ext h
-    have h2 : (Pi.single i 1 : Fin (2 * genus f) → ZMod ℓ) i = 0 :=
+    have h2 : (Pi.single i 1 : Fin (2 * AlgebraicGeometry.genus f) → ZMod ℓ) i = 0 :=
       congrArg (fun y => y i) (e.symm.map_eq_zero_iff.1 h1)
     rw [Pi.single_eq_same] at h2
     exact one_ne_zero h2

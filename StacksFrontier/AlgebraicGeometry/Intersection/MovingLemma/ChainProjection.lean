@@ -77,9 +77,10 @@ contributes is `Stacks.AlgebraicGeometry.RelativeProj.mapHomOfTop` of the isomor
 * [Stacks Project, Tag 01MZ](https://stacks.math.columbia.edu/tag/01MZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 open Stacks.AlgebraicGeometry.ProjShared
 open Stacks.AlgebraicGeometry.RelativeProj
 
@@ -233,3 +234,4 @@ public theorem exists_comp_eq_projection_map_subtype (W : Submodule k V) (P : Su
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

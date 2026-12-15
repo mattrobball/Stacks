@@ -50,12 +50,14 @@ of triangulated categories, which is [Stacks, Tag 0FTE](https://stacks.math.colu
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 open CochainComplex.HomComplex
 
 universe u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 /-! ### The tensor product of a homogeneous map with the identity of a bimodule -/
 
@@ -208,8 +210,8 @@ attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] (f : RingedToposHom X Y)
-  {A A' : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
-  {B : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O)}
+  {A A' : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
+  {B : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
   (φ : B ⟶ toposPushforwardAlgebra (toposDirectImageModules f) A) (hφ : φ.IsUnital)
   (N : DifferentialGradedBimodule.{u, u, u} A A')
 
@@ -289,8 +291,8 @@ unital, as a homomorphism of differential graded algebras is in the source, and 
 @[stacks 0FTE]
 theorem exists_isTriangulated_homotopyToposPullbackTensorTopos
     {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : RingedToposHom X Y)
-    {A A' : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
-    {B : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O)}
+    {A A' : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
+    {B : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
     (φ : B ⟶ toposPushforwardAlgebra (Osharp := X.O) (Psharp := Y.O)
       (toposDirectImageModules (X := X) (Y := Y) f) A) (hφ : φ.IsUnital)
     (N : DifferentialGradedBimodule.{u, u, u} A A') :
@@ -307,3 +309,4 @@ theorem exists_isTriangulated_homotopyToposPullbackTensorTopos
 end Tag
 
 end SheafOfModules.DifferentialGradedModule
+end Stacks

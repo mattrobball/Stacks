@@ -40,7 +40,7 @@ open SmoothProjectiveScheme
 
 variable {k : Type u} [Field k] {F : Type w} [Field F] [CharZero F] {𝔇 : FirstChernClassData k F}
   {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-    VectorBundleKZero ((SmoothProjectiveScheme.toScheme k).obj X) →
+    AlgebraicGeometry.VectorBundleKZero ((SmoothProjectiveScheme.toScheme k).obj X) →
       ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
   (h : 𝔇.IsCohomologicalChernCharacter ch) (hA1 : 𝔇.CoproductAxiom)
   (hA3 : 𝔇.ProjectiveBundleAxiom)
@@ -104,7 +104,7 @@ def toWeilData : WeilData k F where
 theorem traceContract_toWeilData_trace (X : (SmoothProjectiveScheme k).FullSubcategory) (d : ℕ)
     (hX : IsNonemptyEquidimensional X d) :
     𝔇.traceContract hA5 X d ((h.toWeilData hA1 hA3 hA5 hA6).trace X d hX)
-      (h.codimensionCycleClass (prod X X) d (diagonalClass X d)) = 1 :=
+      (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d)) = 1 :=
   (hA6 X d hX).choose_spec
 
 /-- The cycle class map of `toWeilData` is `γ`. -/
@@ -128,9 +128,9 @@ theorem poincareDuality_toWeilData : (h.toWeilData hA1 hA3 hA5 hA6).PoincareDual
   set W := h.toWeilData hA1 hA3 hA5 hA6
   have hD : ∀ (X : (SmoothProjectiveScheme k).FullSubcategory) (d : ℕ)
       (hX : IsNonemptyEquidimensional X d),
-      ∃ l, DiagonalExpansion.DiagonalData (𝔇.grade X) (𝔇.grade (prod X X))
+      ∃ l, DiagonalExpansion.DiagonalData (𝔇.grade X) (𝔇.grade (WeilCohomology.SmoothProjectiveScheme.prod X X))
         (𝔇.pull (fst X X)) (𝔇.pull (snd X X)) (2 * (d : ℤ))
-        (𝔇.untwistClass X d (h.codimensionCycleClass (prod X X) d (diagonalClass X d)))
+        (𝔇.untwistClass X d (h.codimensionCycleClass (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d)))
         (𝔇.untwistTrace X d (W.trace X d hX)) l := fun X d hX ↦
     𝔇.exists_diagonalData hA5 X d _
       (𝔇.untwistClass_mem_of_mem_range X _ (h.codimensionCycleClass_mem hA1 hA3 _ _ _))

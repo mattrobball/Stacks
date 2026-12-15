@@ -24,15 +24,17 @@ a morphism of affine schemes, and a representation of the base changes along an 
 * [Stacks Project, Tag 0DLJ](https://stacks.math.columbia.edu/tag/0DLJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] CategoryTheory.Limits.comp_preservesLimitsOfShape in
 /-- The functor to schemes preserves fibre products. -/
@@ -53,24 +55,24 @@ private theorem isPullback_of_isPullback_map_yoneda {C : Type*} [Category C] {A 
 namespace ComplexesSituation
 
 variable (D : ComplexesSituation B S hS) {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
-  [Nonempty I] (hZ : B.Contains (⊤_ Scheme.{u})) (T : Iᵒᵖ ⥤ SchemesOver D.Y) (c : Cone T)
+  [Nonempty I] (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (T : Iᵒᵖ ⥤ SchemesOver D.Y) (c : Cone T)
 
 /-- **Situation 0DKU at a limit of affine test schemes is a limit of schemes on affine
 charts.** -/
 theorem isSchemeLimit_relativeDescentSituation
     (hc : IsLimit ((CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.Y ⋙
       BigFppfOver.toScheme B S hS).mapCone c))
-    (hT : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (T.obj (op i)).left)) (i₀ : I) :
+    (hT : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (T.obj (op i)).left)) (i₀ : I) :
     (D.relativeDescentSituation (hZ := hZ) (T := T) (c := c)
       (hc := hc) (hT := hT) (i₀ := i₀)).IsSchemeLimit := by
   set D' := D.relativeDescentSituation (hZ := hZ) (T := T) (c := c)
     (hc := hc) (hT := hT) (i₀ := i₀)
   let proj := CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.Y
   let F := proj ⋙ BigFppfOver.toScheme B S hS
-  have hpt : IsAffine ((BigFppfOver.toScheme B S hS).obj (proj.obj c.pt)) :=
-    @Scheme.isAffine_of_isLimit _ _ _ _ hc (fun i => hT i.unop)
+  have hpt : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (proj.obj c.pt)) :=
+    @AlgebraicGeometry.Scheme.isAffine_of_isLimit _ _ _ _ hc (fun i => hT i.unop)
   refine ⟨?_, fun Z z R => ⟨?_⟩⟩
-  · have : IsAffine ((BigFppfOver.toScheme B S hS).obj (proj.obj (T.obj (op D'.i₀)))) := hT i₀
+  · have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (proj.obj (T.obj (op D'.i₀)))) := hT i₀
     exact isAffineHom_of_presheaf
       ((presheaf_yoneda_map_iff B S hS
           (P := @_root_.AlgebraicGeometry.IsAffineHom.{u}) inferInstance _).mpr
@@ -129,3 +131,4 @@ end ComplexesSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

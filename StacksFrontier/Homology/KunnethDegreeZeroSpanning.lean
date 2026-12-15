@@ -117,9 +117,10 @@ product along the corepresentation, and that is what makes
 * [Stacks Project, Tag 068H](https://stacks.math.columbia.edu/tag/068H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open CochainComplex.DerivedTensor RingTheory.TorProducts
 
 attribute [local instance] HasDerivedCategory.standard
@@ -127,6 +128,7 @@ attribute [local instance] HasDerivedCategory.standard
 universe u
 
 namespace CochainComplex.Kunneth
+open scoped _root_.CochainComplex
 
 /-! ### Transporting a spanning set along a surjection -/
 
@@ -532,3 +534,4 @@ theorem exists_sum_unitBox (K L : DObj k)
 end CochainComplex.Kunneth
 
 end
+end Stacks

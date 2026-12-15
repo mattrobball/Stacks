@@ -763,10 +763,10 @@ private theorem finrank_cohomologyOverField_pullback_snd_unit (R K : Type u) [Co
     [Field K] [Algebra R K] [IsFractionRing R K] {X : Scheme.{u}} (iX : X ⟶ Spec (.of R))
     [IsSeparated iX] [QuasiCompact iX] (n : ℕ) :
     Module.finrank K
-        (cohomologyOverField K
+        (AlgebraicGeometry.cohomologyOverField K
           (pullback.snd iX (Spec.map (CommRingCat.ofHom (algebraMap R K))))
           (SheafOfModules.unit
-            (pullback iX (Spec.map (CommRingCat.ofHom (algebraMap R K)))).ringCatSheaf) n) =
+            (Limits.pullback iX (Spec.map (CommRingCat.ofHom (algebraMap R K)))).ringCatSheaf) n) =
       Module.finrank R
         (Stacks.LocalCohomology.cohomologyOverBase.{u, u} R iX
           (SheafOfModules.unit X.ringCatSheaf) n) := by
@@ -782,7 +782,7 @@ private theorem finrank_cohomologyOverField_pullback_snd_unit (R K : Type u) [Co
         ((Scheme.ΓSpecIso (CommRingCat.of R)).symm.commRingCatIsoToRingEquiv x) =
       (Scheme.ΓSpecIso (CommRingCat.of K)).symm.commRingCatIsoToRingEquiv (algebraMap R K x) := by
     intro x
-    rw [Scheme.Hom.appLE_top_top]
+    rw [AlgebraicGeometry.Scheme.Hom.appLE_top_top]
     exact (congrArg (fun m : CommRingCat.of R ⟶ Γ(Spec (CommRingCat.of K), ⊤) => m.hom x)
       (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (algebraMap R K)))).symm
   have eu := Stacks.AlgebraicGeometry.ProjTwistMono.pullbackObjUnitIso
@@ -871,7 +871,7 @@ variable {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) (r 
 theorem unitHomEquiv_symm_uniformizerSection :
     (SheafOfModules.unit X.ringCatSheaf).unitHomEquiv.symm
         (Stacks.Models.uniformizerSection f r) =
-      (Scheme.smulEnd X (AlgebraicGeometry.baseSection X f r)).asHom.app
+      (AlgebraicGeometry.Scheme.smulEnd X (AlgebraicGeometry.baseSection X f r)).asHom.app
         (SheafOfModules.unit X.ringCatSheaf) := by
   apply SheafOfModules.hom_ext
   apply PresheafOfModules.hom_ext
@@ -879,9 +879,9 @@ theorem unitHomEquiv_symm_uniformizerSection :
   apply ModuleCat.hom_ext
   obtain ⟨V⟩ := U
   refine LinearMap.ext fun x => ?_
-  have h1 := Scheme.Modules.unitHomEquiv_symm_app_apply
+  have h1 := AlgebraicGeometry.Scheme.Modules.unitHomEquiv_symm_app_apply
     (SheafOfModules.unit X.ringCatSheaf) (Stacks.Models.uniformizerSection f r) V x
-  rw [h1, Scheme.Modules.map_eval_top (SheafOfModules.unit X.ringCatSheaf)
+  rw [h1, AlgebraicGeometry.Scheme.Modules.map_eval_top (SheafOfModules.unit X.ringCatSheaf)
     (Stacks.Models.uniformizerSection f r) V]
   exact mul_comm (G := Γ(X, V)) x _
 
@@ -898,7 +898,7 @@ theorem rightDerived_map_uniformizerSection_apply (n : ℕ)
       ((Scheme.ΓSpecIso (.of R)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom r := by
     rw [AlgebraicGeometry.appLE_top_top_eq_appTop f (by simp)]
     rfl
-  exact (Scheme.rightDerived_sectionsFunctor_map_smulEnd_apply X
+  exact (AlgebraicGeometry.Scheme.rightDerived_sectionsFunctor_map_smulEnd_apply X
     (AlgebraicGeometry.baseSection X f r) n (SheafOfModules.unit X.ringCatSheaf) x).trans
     (by rw [hbr]; rfl)
 
@@ -963,7 +963,7 @@ abbrev specialFibreCohomology (n : ℕ) : ModuleCat.{u} Γ(S.specialFiberIdeal.s
 /-- The residue field acts on the cohomology of the special fibre. -/
 instance module_residueField_specialFibreCohomology (n : ℕ) :
     Module S.k ↥(specialFibreCohomology S n) :=
-  inferInstanceAs (Module S.k ↥(cohomologyOverField S.k
+  inferInstanceAs (Module S.k ↥(AlgebraicGeometry.cohomologyOverField S.k
     (S.fibreSubschemeToSpec S.specialFiberIdeal le_rfl) (specialFibreStructureSheaf S) n))
 
 /-- The base ring acts on the cohomology of the special fibre through the model. -/
@@ -1012,7 +1012,7 @@ theorem algebraMap_pi_eq_zero : algebraMap S.R S.k S.π = 0 :=
 /-- The cohomology of the special fibre is finite dimensional over the residue field. -/
 instance finiteDimensional_specialFibreCohomology (n : ℕ) :
     FiniteDimensional S.k ↥(specialFibreCohomology S n) :=
-  haveI : FiniteDimensional S.k ↥(cohomologyOverField S.k
+  haveI : FiniteDimensional S.k ↥(AlgebraicGeometry.cohomologyOverField S.k
       (S.fibreSubschemeToSpec S.specialFiberIdeal le_rfl)
       (SheafOfModules.unit S.specialFiberIdeal.subscheme.ringCatSheaf) n) :=
     AlgebraicGeometry.forall_finiteDimensional_cohomologyOverField_of_isProper S.k
@@ -1105,7 +1105,7 @@ theorem specialBetti_count (n : ℕ) :
 the model to the special fibre is the structure sheaf of the special fibre. -/
 theorem finrank_specialFibreCohomology_eq_specialBetti (n : ℕ) :
     Module.finrank S.k ↥(specialFibreCohomology S n) =
-      Module.finrank S.k (cohomologyOverField S.k
+      Module.finrank S.k (AlgebraicGeometry.cohomologyOverField S.k
         (S.fibreSubschemeToSpec S.specialFiberIdeal le_rfl)
         (SheafOfModules.unit S.specialFiberIdeal.subscheme.ringCatSheaf) n) :=
   AlgebraicGeometry.finrank_cohomologyOverField_eq_of_iso S.k
@@ -1188,11 +1188,11 @@ variable (S : RegularProperModelSituation.{u})
 
 /-- `dim_K Hⁿ(C, 𝒪_C)`, the `n`-th Betti number of the generic fibre. -/
 abbrev genericBetti (n : ℕ) : ℕ :=
-  Module.finrank S.K (cohomologyOverField S.K S.C_to_K (SheafOfModules.unit S.C.ringCatSheaf) n)
+  Module.finrank S.K (AlgebraicGeometry.cohomologyOverField S.K S.C_to_K (SheafOfModules.unit S.C.ringCatSheaf) n)
 
 /-- `dim_k Hⁿ(X_k, 𝒪_{X_k})`, the `n`-th Betti number of the special fibre. -/
 abbrev specialBetti (n : ℕ) : ℕ :=
-  Module.finrank S.k (cohomologyOverField S.k (S.fibreSubschemeToSpec S.specialFiberIdeal le_rfl)
+  Module.finrank S.k (AlgebraicGeometry.cohomologyOverField S.k (S.fibreSubschemeToSpec S.specialFiberIdeal le_rfl)
     (SheafOfModules.unit S.specialFiberIdeal.subscheme.ringCatSheaf) n)
 
 /-- The correction term `dim_k Hⁿ(X, 𝒪_X)[π]` measuring the `π`-torsion in degree `n`. -/
@@ -1212,7 +1212,7 @@ theorem exists_isZero_modelCohomology : ∃ N : ℕ, ∀ n, N ≤ n → IsZero (
 theorem moduleFinite_modelCohomology (n : ℕ) : Module.Finite S.R ↥(modelCohomology S n) := by
   have : IsLocallyNoetherian (Spec (CommRingCat.of S.R)) := inferInstance
   have hln : IsLocallyNoetherian S.X := LocallyOfFiniteType.isLocallyNoetherian S.X_to_R
-  have : (SheafOfModules.unit S.X.ringCatSheaf).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit S.X.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit (X := S.X)
   have h := AlgebraicGeometry.ProperCoherenceWitness.moduleFinite_cohomology S.X_to_R
     (SheafOfModules.unit S.X.ringCatSheaf) n
@@ -1262,14 +1262,14 @@ theorem specialBetti_eq (n : ℕ) :
 the special fibre of a regular proper model.** -/
 @[sga "6 X 7.5" "special case"]
 theorem eulerCharacteristic_unit_eq_eulerCharacteristic_unit_specialFibre
-    [IsProper S.C_to_K] [(SheafOfModules.unit S.C.ringCatSheaf).IsCoherent]
-    [(SheafOfModules.unit S.specialFiberIdeal.subscheme.ringCatSheaf).IsCoherent] :
-    eulerCharacteristic S.K S.C_to_K (SheafOfModules.unit S.C.ringCatSheaf) =
-      eulerCharacteristic S.k (S.fibreSubschemeToSpec S.specialFiberIdeal le_rfl)
+    [IsProper S.C_to_K] [(Root.SheafOfModules.IsCoherent (SheafOfModules.unit S.C.ringCatSheaf))]
+    [(Root.SheafOfModules.IsCoherent (SheafOfModules.unit S.specialFiberIdeal.subscheme.ringCatSheaf))] :
+    AlgebraicGeometry.eulerCharacteristic S.K S.C_to_K (SheafOfModules.unit S.C.ringCatSheaf) =
+      AlgebraicGeometry.eulerCharacteristic S.k (S.fibreSubschemeToSpec S.specialFiberIdeal le_rfl)
         (SheafOfModules.unit S.specialFiberIdeal.subscheme.ringCatSheaf) := by
   obtain ⟨N, hN⟩ := exists_isZero_modelCohomology S
-  refine (eulerCharacteristic_eq_finsum S.K S.C_to_K _).trans
-    (Eq.trans ?_ (eulerCharacteristic_eq_finsum S.k
+  refine (AlgebraicGeometry.eulerCharacteristic_eq_finsum S.K S.C_to_K _).trans
+    (Eq.trans ?_ (AlgebraicGeometry.eulerCharacteristic_eq_finsum S.k
       (S.fibreSubschemeToSpec S.specialFiberIdeal le_rfl) _).symm)
   refine (finsum_alternating_eq_of_shift (genericBetti S) (specialBetti S) (torsionBetti S) N
     (specialBetti_eq S) (torsionBetti_zero S) (fun n hn => ?_) (fun n hn => ?_)).symm

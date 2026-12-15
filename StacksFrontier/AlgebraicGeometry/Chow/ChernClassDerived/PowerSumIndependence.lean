@@ -122,7 +122,7 @@ variable (C : ChowSituation.{u}) {Y : Scheme.{u}} (sY : Y ⟶ C.S) [LocallyOfFin
 bounded complexes of finite locally free modules of constant ranks representing the same object
 have the same power sums. -/
 theorem powerSumComplexBounded_eq_of_iso {W : Scheme.{u}} (sW : W ⟶ C.S)
-    [LocallyOfFiniteType sW] [IsIntegral W] [IsLocallyNoetherian W]
+    [LocallyOfFiniteType sW] [AlgebraicGeometry.IsIntegral W] [IsLocallyNoetherian W]
     (Q Q' : CochainComplex W.Modules ℤ) (ρ σ : ℤ →₀ ℕ)
     (hQ : ∀ n, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Q.X n) (ρ n))
     (hQ' : ∀ n,
@@ -149,7 +149,7 @@ theorem powerSumComplexBounded_eq_of_iso {W : Scheme.{u}} (sW : W ⟶ C.S)
 
 /-- Stacks 0ESZ for `P_p` along a morphism from an integral scheme over which the cohomology is
 perfect of Tor dimension at most one: the two classes operate in the same way there. -/
-theorem op_powerSumComplex_eq_of_iso_of_isIntegral {W : Scheme.{u}} [IsIntegral W] (f : W ⟶ Y)
+theorem op_powerSumComplex_eq_of_iso_of_isIntegral {W : Scheme.{u}} [AlgebraicGeometry.IsIntegral W] (f : W ⟶ Y)
     [LocallyOfFiniteType f] (e : DerivedCategory.Q.obj P ≅ DerivedCategory.Q.obj P')
     (hE : ∀ i : ℤ,
       IsPerfect.{u, u, u + 1} ((DerivedCategory.singleFunctor W.Modules 0).obj
@@ -175,7 +175,7 @@ theorem op_powerSumComplex_eq_of_iso_of_isIntegral {W : Scheme.{u}} [IsIntegral 
       (TotalChowClass.op_heq_congr _ (Category.id_comp f))))
 
 /-- The proper birational modification of the proof of Stacks 0ESZ, for `P_p`. -/
-theorem exists_isBirational_op_powerSumComplex_eq_of_iso {T : Scheme.{u}} [IsIntegral T]
+theorem exists_isBirational_op_powerSumComplex_eq_of_iso {T : Scheme.{u}} [AlgebraicGeometry.IsIntegral T]
     (g : T ⟶ Y) [LocallyOfFiniteType g] (e : DerivedCategory.Q.obj P ≅ DerivedCategory.Q.obj P')
     (p : ℕ) :
     ∃ (T' : Scheme.{u}) (π : T' ⟶ T) (_ : IsProper π), AlgebraicGeometry.IsBirational π ∧
@@ -187,7 +187,7 @@ theorem exists_isBirational_op_powerSumComplex_eq_of_iso {T : Scheme.{u}} [IsInt
       Stacks.BlowUpComplexes.isPerfectComplex_of_isLocallyBoundedFiniteLocallyFree _ hPg,
       ⟨Iso.refl _⟩⟩
   obtain ⟨U, -, hU, -, T', b, hb, hE⟩ :=
-    exists_nonempty_open_admissibleBlowup_forall_isHomologyPerfectTorLEOne T
+    AlgebraicGeometry.exists_nonempty_open_admissibleBlowup_forall_isHomologyPerfectTorLEOne T
       (DerivedCategory.Q.obj (pullbackComplex g P)) hperf
   have := hb.isProper
   have := hb.isIntegral hU

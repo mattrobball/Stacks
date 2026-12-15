@@ -43,12 +43,14 @@ precoverage of index universe `u`.
 * [Stacks Project, Tag 045D](https://stacks.math.columbia.edu/tag/045D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.OverShriek
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CategoryTheory.OverShriek
 open CategoryTheory.PresheafOfCategories
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -60,29 +62,29 @@ presentation such that every algebraic space representing the base change of `f`
 `W ⟶ U ⟶ 𝒴` has structural morphism with `P`. Then every algebraic space representing the base
 change of `f` along `y` has structural morphism with `P`. -/
 theorem prop_algebraicSpaceMap_of_forall_point_local
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (P : MorphismProperty (AlgebraicSpaces B S hS)) [P.IsStableUnderBaseChange]
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage.{u, u} B S hS)]
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (f : 𝒳.val ⥤ᵇ 𝒴.val)
     (U : BigFppfOver B S hS) (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
     (hy : y ⋙ 𝒴.val.p = Over.map U.hom)
     (hloc : ∀ t : (BigFppfOver.toScheme B S hS).obj U,
-      ∃ (W : B.Schemes) (m : W ⟶ U.left), Flat (B.inclusion.map m) ∧
-        LocallyOfFinitePresentation (B.inclusion.map m) ∧ t ∈ Set.range (B.inclusion.map m) ∧
+      ∃ (W : B.Schemes) (m : W ⟶ U.left), AlgebraicGeometry.Flat (B.inclusion.map m) ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map m) ∧ t ∈ Set.range (B.inclusion.map m) ∧
         ∀ (F : (BigFppfOver B W.obj W.property)ᵒᵖ ⥤ Type u)
             (hF : IsAlgebraicSpace B W.obj W.property F),
           Nonempty (StacksRepresentableCFG.EquivalenceOver
-            (TwoFibreProductOver.fst (Over.map (m ≫ U.hom)) 𝒳.val.p 𝒴.val.p (Over.map m ⋙ y)
+            (CategoryTheory.TwoFibreProductOver.fst (Over.map (m ≫ U.hom)) 𝒳.val.p 𝒴.val.p (Over.map m ⋙ y)
               f.toFunctor)
-            (presheafOfCategories (F ⋙ typeToCat)).p) →
+            (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
           P (algebraicSpaceMap B S hS (Over.mk (m ≫ U.hom))
             ((spacesOverSmallerBaseFunctor B W.obj S W.property hS (m ≫ U.hom)).obj ⟨F, hF⟩)))
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F)
     (hE : Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y f.toFunctor)
-      (presheafOfCategories (F ⋙ typeToCat)).p)) :
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y f.toFunctor)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)) :
     P (algebraicSpaceMap B S hS U
       ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)) := by
   classical
@@ -106,7 +108,7 @@ theorem prop_algebraicSpaceMap_of_forall_point_local
   have hΛF := Space.isAlgebraicSpace_relocalizePresheaf B S hS U F hF
   have hΛFx := Space.isAlgebraicSpace_relocalizePresheaf B S hS (V' x)
     ((relocalizeRestrict (m x)).obj F) hFx
-  have hc := OverShriek.isPullback_relocalizeRestrictMap U.hom (m x) F
+  have hc := isPullback_relocalizeRestrictMap U.hom (m x) F
   have hsq : IsPullback
       (ObjectProperty.homMk (relocalizeRestrictMap U.hom (m x) F) :
         (⟨_, hΛFx⟩ : AlgebraicSpaces B S hS) ⟶ ⟨_, hΛF⟩)
@@ -127,3 +129,4 @@ theorem prop_algebraicSpaceMap_of_forall_point_local
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

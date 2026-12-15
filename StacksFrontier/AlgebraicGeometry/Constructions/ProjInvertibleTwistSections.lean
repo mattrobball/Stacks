@@ -130,17 +130,17 @@ theorem twistMap_degreeSection_pieceMap (hℓ : ℓ ∈ 𝓛 1) (n : ℕ) (a : �
     ((projMapData 𝒜 ℬ (tw.twistHomOf h𝓛 hℓ)).twistMap (n : ℤ)).val.app (.op ⊤)
         (((Scheme.Modules.pullbackPushforwardAdjunction
             (projMapData 𝒜 ℬ (tw.twistHomOf h𝓛 hℓ)).hom).unit.app
-          (twistingSheaf 𝒜 (n : ℤ))).val.app (.op ⊤) (degreeSection 𝒜 n a))
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (n : ℤ))).val.app (.op ⊤) (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 n a))
       = ((Scheme.Modules.pullbackPushforwardAdjunction
             (mapDomain 𝒜 ℬ (tw.twistHomOf h𝓛 hℓ)).ι).unit.app
-          (twistingSheaf ℬ (n : ℤ))).val.app (.op ⊤)
-          (degreeSection ℬ n (tw.pieceMap h𝓛 hℓ n a)) :=
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ℬ (n : ℤ))).val.app (.op ⊤)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection ℬ n (tw.pieceMap h𝓛 hℓ n a)) :=
   (Stacks.AlgebraicGeometry.ProjTwistTheta.twistMap_degreeSection 𝒜 ℬ
       (tw.twistHomOf h𝓛 hℓ) n a).trans
     (congrArg
       (fun b : ℬ n => ((Scheme.Modules.pullbackPushforwardAdjunction
             (mapDomain 𝒜 ℬ (tw.twistHomOf h𝓛 hℓ)).ι).unit.app
-          (twistingSheaf ℬ (n : ℤ))).val.app (.op ⊤) (degreeSection ℬ n b))
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ℬ (n : ℤ))).val.app (.op ⊤) (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection ℬ n b))
       (Subtype.ext (tw.twistHomOf_coe h𝓛 hℓ n a)))
 
 /-! ### Clause (2) at an arbitrary section of the `n`-th power
@@ -169,11 +169,11 @@ theorem twistMap_degreeSection_piece (hℓ : ℓ ∈ 𝓛 1) (n : ℕ) (a : 𝒜
     ((projMapData 𝒜 ℬ (tw.twistHomOf h𝓛 hℓ)).twistMap (n : ℤ)).val.app (.op ⊤)
         (((Scheme.Modules.pullbackPushforwardAdjunction
             (projMapData 𝒜 ℬ (tw.twistHomOf h𝓛 hℓ)).hom).unit.app
-          (twistingSheaf 𝒜 (n : ℤ))).val.app (.op ⊤) (degreeSection 𝒜 n (c • a)))
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (n : ℤ))).val.app (.op ⊤) (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 n (c • a)))
       = ((Scheme.Modules.pullbackPushforwardAdjunction
             (mapDomain 𝒜 ℬ (tw.twistHomOf h𝓛 hℓ)).ι).unit.app
-          (twistingSheaf ℬ (n : ℤ))).val.app (.op ⊤)
-          (degreeSection ℬ n (tw.piece n (a ⊗ₜ[R] l))) := by
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ℬ (n : ℤ))).val.app (.op ⊤)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection ℬ n (tw.piece n (a ⊗ₜ[R] l))) := by
   have hl' : l = c • (⟨ℓ ^ n, h𝓛.pow_mem hℓ n⟩ : 𝓛 n) := Subtype.ext hl
   have hkey : tw.pieceMap h𝓛 hℓ n (c • a) = tw.piece n (a ⊗ₜ[R] l) := by
     rw [tw.pieceMap_apply h𝓛 hℓ n (c • a), hl', TensorProduct.tmul_smul,
@@ -193,14 +193,14 @@ theorem twistMap_degreeSection_piece_of_generator (hℓ : ℓ ∈ 𝓛 1)
     ((projMapData 𝒜 ℬ (tw.twistHomOf h𝓛 hℓ)).twistMap (n : ℤ)).val.app (.op ⊤)
         (((Scheme.Modules.pullbackPushforwardAdjunction
             (projMapData 𝒜 ℬ (tw.twistHomOf h𝓛 hℓ)).hom).unit.app
-          (twistingSheaf 𝒜 (n : ℤ))).val.app (.op ⊤)
-          (degreeSection 𝒜 n
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (n : ℤ))).val.app (.op ⊤)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 n
             ((LinearEquiv.ofBijective _
               (h𝓛.bijective_toSpanSingleton_pow hℓ hgen n)).symm l • a)))
       = ((Scheme.Modules.pullbackPushforwardAdjunction
             (mapDomain 𝒜 ℬ (tw.twistHomOf h𝓛 hℓ)).ι).unit.app
-          (twistingSheaf ℬ (n : ℤ))).val.app (.op ⊤)
-          (degreeSection ℬ n (tw.piece n (a ⊗ₜ[R] l))) := by
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ℬ (n : ℤ))).val.app (.op ⊤)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection ℬ n (tw.piece n (a ⊗ₜ[R] l))) := by
   refine tw.twistMap_degreeSection_piece h𝓛 hℓ n a _ l ?_
   exact congrArg Subtype.val ((LinearEquiv.ofBijective _
     (h𝓛.bijective_toSpanSingleton_pow hℓ hgen n)).apply_symm_apply l).symm
@@ -219,12 +219,12 @@ theorem twistMap_degreeSection_piece_smul_pow (μ : (𝓛 1) →ₗ[R] R) (hℓ 
     ((projMapData 𝒜 ℬ (tw.twistHomOf h𝓛 hℓ)).twistMap (n : ℤ)).val.app (.op ⊤)
         (((Scheme.Modules.pullbackPushforwardAdjunction
             (projMapData 𝒜 ℬ (tw.twistHomOf h𝓛 hℓ)).hom).unit.app
-          (twistingSheaf 𝒜 (n : ℤ))).val.app (.op ⊤)
-          (degreeSection 𝒜 n (IsTensorPowerFamily.dualPow h𝓛 μ n l • a)))
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (n : ℤ))).val.app (.op ⊤)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 n (IsTensorPowerFamily.dualPow h𝓛 μ n l • a)))
       = ((Scheme.Modules.pullbackPushforwardAdjunction
             (mapDomain 𝒜 ℬ (tw.twistHomOf h𝓛 hℓ)).ι).unit.app
-          (twistingSheaf ℬ (n : ℤ))).val.app (.op ⊤)
-          (degreeSection ℬ n (tw.piece n (a ⊗ₜ[R] ((μ ⟨ℓ, hℓ⟩) ^ n • l)))) :=
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ℬ (n : ℤ))).val.app (.op ⊤)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection ℬ n (tw.piece n (a ⊗ₜ[R] ((μ ⟨ℓ, hℓ⟩) ^ n • l)))) :=
   tw.twistMap_degreeSection_piece h𝓛 hℓ n a _ ((μ ⟨ℓ, hℓ⟩) ^ n • l)
     (h𝓛.smul_pow_eq_dualPow_smul μ hℓ n l)
 

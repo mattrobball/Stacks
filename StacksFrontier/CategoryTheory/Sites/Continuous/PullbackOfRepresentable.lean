@@ -18,6 +18,7 @@ sheaves; with fixed concrete constructions the faithful rendering is a canonical
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 open CategoryTheory
 
@@ -255,3 +256,4 @@ theorem sheafPullback_sheafify_yoneda_natIso :
 -- sheaf represented by the same object, canonically and naturally.  For the inclusion of sites
 -- that is the theorem above, representables being written as sheafified Yoneda presheaves.
 add_to_stacks 03FP "part (1), canonical naturality" sheafPullback_sheafify_yoneda_natIso
+end Stacks

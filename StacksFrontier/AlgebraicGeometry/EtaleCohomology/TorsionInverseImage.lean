@@ -55,8 +55,8 @@ for the exact functor `f⁻¹`.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -77,7 +77,7 @@ every section of the extension over `U'` is the image, along some arrow `U' ⟶ 
 applied to a section of `P` over `V`. -/
 public theorem exists_leftKanExtension_obj_eq_map_unit
     (P : Cᵒᵖ ⥤ AddCommGrpCat.{w}) [G.op.HasPointwiseLeftKanExtension P] (U' : D)
-    [PreservesColimit (CostructuredArrow.proj G.op (op U') ⋙ P) (forget AddCommGrpCat.{w})]
+    [PreservesColimit (CostructuredArrow.proj G.op (op U') ⋙ P) (CategoryTheory.forget AddCommGrpCat.{w})]
     (x : (G.op.leftKanExtension P).obj (op U')) :
     ∃ (V : C) (a : U' ⟶ G.obj V) (y : P.obj (op V)),
       (G.op.leftKanExtension P).map a.op ((G.op.leftKanExtensionUnit P).app (op V) y) = x := by
@@ -101,7 +101,7 @@ public theorem isLocallyTorsion_lan_obj
     [∀ F : Cᵒᵖ ⥤ AddCommGrpCat.{w}, G.op.HasLeftKanExtension F]
     (hG : CoverPreserving J K G)
     (P : Cᵒᵖ ⥤ AddCommGrpCat.{w}) [G.op.HasPointwiseLeftKanExtension P]
-    [∀ U : Dᵒᵖ, PreservesColimit (CostructuredArrow.proj G.op U ⋙ P) (forget AddCommGrpCat.{w})]
+    [∀ U : Dᵒᵖ, PreservesColimit (CostructuredArrow.proj G.op U ⋙ P) (CategoryTheory.forget AddCommGrpCat.{w})]
     (hP : IsLocallyTorsion J P) : IsLocallyTorsion K (G.op.lan.obj P) := by
   change IsLocallyTorsion K (G.op.leftKanExtension P)
   rw [isLocallyTorsion_iff_torsionSieve_mem] at hP ⊢
@@ -146,15 +146,15 @@ public theorem torsionSheafProperty_etaleAbelianInverseImage {X Y : Scheme.{u}} 
       ((etaleAbelianInverseImage.{u, v} f).obj F) := by
   let G := smallEtaleBaseChange f
   have : ∀ U : Y.Etaleᵒᵖ, PreservesColimit (CostructuredArrow.proj G.op U ⋙ F.obj)
-      (forget AddCommGrpCat.{max (u + 1) v}) := by
+      (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v}) := by
     intro U
     have : IsFiltered (CostructuredArrow G.op U) :=
       IsFiltered.of_equivalence (structuredArrowOpEquivalence G U.unop)
     have : PreservesFilteredColimitsOfSize.{u, u + 1}
-        (forget AddCommGrpCat.{max (u + 1) v}) :=
+        (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v}) :=
       preservesFilteredColimitsOfSize_of_univLE.{max (u + 1) v, max (u + 1) v, u, u + 1} _
     have : PreservesColimitsOfShape (CostructuredArrow G.op U)
-        (forget AddCommGrpCat.{max (u + 1) v}) :=
+        (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v}) :=
       PreservesFilteredColimitsOfSize.preserves_filtered_colimits _
     infer_instance
   exact torsionSheafProperty_sheafify.{max (u + 1) v} Y.smallEtaleTopology _
@@ -175,7 +175,7 @@ public theorem torsionCohomologyProperty_etaleAbelianDerivedInverseImage {X Y : 
       ((etaleAbelianDerivedInverseImage.{u, v} f).obj K) := by
   intro i
   exact torsionSheafProperty_of_iso Y.smallEtaleTopology
-    (((etaleAbelianInverseImage.{u, v} f).mapDerivedCategoryHomologyIso i).app K).symm
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleAbelianInverseImage.{u, v} f) i)).app K).symm
     (torsionSheafProperty_etaleAbelianInverseImage f _ (hK i))
 
 end Stacks.EtaleCohomology

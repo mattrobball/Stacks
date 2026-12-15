@@ -75,7 +75,7 @@ theorem hasFiniteGlobalGenerators_of_epi
     [HasWeakSheafify J AddCommGrpCat.{max u v w}]
     [J.WEqualsLocallyBijective AddCommGrpCat.{max u v w}]
     {M N : SheafOfModules.{w} R} (q : M ⟶ N) [Epi q]
-    (hM : M.HasFiniteGlobalGenerators) : N.HasFiniteGlobalGenerators := by
+    (hM : (HasFiniteGlobalGenerators M)) : (HasFiniteGlobalGenerators N) := by
   have hpc : PreservesColimitsOfSize.{0, 0}
       (uliftForPresentationFunctor.{u, v, w, w, max u v w} (R := R)) :=
     have := uliftForPresentationFunctor_preservesColimits.{u, v, w, w, max u v w} (R := R)
@@ -96,7 +96,7 @@ theorem isFiniteTypeOnSite_of_epi
     [∀ U : C, HasWeakSheafify (J.over U) AddCommGrpCat.{max u v w}]
     [∀ U : C, (J.over U).WEqualsLocallyBijective AddCommGrpCat.{max u v w}]
     {M N : SheafOfModules.{w} R} (p : M ⟶ N) [Epi p]
-    (hM : M.IsFiniteTypeOnSite) : N.IsFiniteTypeOnSite := by
+    (hM : (IsFiniteTypeOnSite M)) : (IsFiniteTypeOnSite N) := by
   refine ⟨fun U => ?_⟩
   obtain ⟨I, V, f, hf, h⟩ := hM.locally_finitelyGenerated U
   refine ⟨I, V, f, hf, fun i => ?_⟩

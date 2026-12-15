@@ -36,22 +36,24 @@ Stacks 0F0V, with `A = K[t₁, …, t_{d-1}]`.
 * [Stacks Project, Tag 01JE](https://stacks.math.columbia.edu/tag/01JE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Polynomial
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Polynomial
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The affine line over a field has dimension one, after any base change to a field.** For a
 ring map `φ : A ⟶ L` to a field, the base change of `Spec A[X] ⟶ Spec A` along `Spec φ` is
 `Spec L[X]`, of dimension one. -/
 public theorem topologicalKrullDim_pullback_spec_C_le_one {A : Type u} [CommRing A]
     {L : CommRingCat.{u}} (hL : IsField L) (φ : CommRingCat.of A ⟶ L) :
-    topologicalKrullDim (pullback (Spec.map (CommRingCat.ofHom (C : A →+* A[X]))) (Spec.map φ) :
-      Scheme.{u}) ≤
+    topologicalKrullDim (Limits.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (C : A →+* A[X]))) (AlgebraicGeometry.Spec.map φ) :
+      AlgebraicGeometry.Scheme.{u}) ≤
       1 := by
   let : Field L := hL.toField
   let : Algebra A L := φ.hom.toAlgebra
@@ -60,7 +62,7 @@ public theorem topologicalKrullDim_pullback_spec_C_le_one {A : Type u} [CommRing
   let e' : A[X] ⊗[A] L ≃ₐ[A] L[X] :=
     (Algebra.TensorProduct.comm A A[X] L).trans ((polyEquivTensor A L).symm.restrictScalars A)
   rw [IsHomeomorph.topologicalKrullDim_eq _
-    (Scheme.homeoOfIso (pullbackSpecIso A A[X] L)).isHomeomorph]
+    (AlgebraicGeometry.Scheme.homeoOfIso (AlgebraicGeometry.pullbackSpecIso A A[X] L)).isHomeomorph]
   change topologicalKrullDim (PrimeSpectrum (A[X] ⊗[A] L)) ≤ 1
   rw [PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim,
     ringKrullDim_eq_of_ringEquiv e'.toRingEquiv,
@@ -72,30 +74,30 @@ section ProjectiveLine
 variable (A : Type u) [CommRing A]
 
 /-- **In the second chart of the projective line, the first chart is `D(Y)`.** -/
-public theorem projectiveLineYChart_mem_range_xChart_iff (p : Spec (.of A[X])) :
+public theorem projectiveLineYChart_mem_range_xChart_iff (p : AlgebraicGeometry.Spec (.of A[X])) :
     projectiveLineYChart A p ∈ Set.range (projectiveLineXChart A) ↔
-      (X : A[X]) ∉ p.asIdeal := by
+      (Polynomial.X : A[X]) ∉ p.asIdeal := by
   rw [← mem_range_projectiveLinePuncturedChart_iff A p]
   have h := isPullback_projectiveLineCharts' A
   have hfst : Set.range (projectiveLinePuncturedChart A) =
       Set.range (pullback.fst (projectiveLineYChart A) (projectiveLineXChart A)) := by
-    rw [← h.isoPullback_hom_fst, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
+    rw [← h.isoPullback_hom_fst, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
       show Set.range ⇑h.isoPullback.hom = Set.univ from
-        (Scheme.homeoOfIso h.isoPullback).surjective.range_eq, Set.image_univ]
-  rw [hfst, Scheme.Pullback.range_fst]
+        (AlgebraicGeometry.Scheme.homeoOfIso h.isoPullback).surjective.range_eq, Set.image_univ]
+  rw [hfst, AlgebraicGeometry.Scheme.Pullback.range_fst]
   rfl
 
 /-- The section at infinity `Spec A ⟶ ℙ¹_A`: the origin of the second chart, `Y = 0`. -/
-public def projectiveLineInfinitySection : Spec (.of A) ⟶ projectiveLine A :=
-  Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : A))) ≫ projectiveLineYChart A
+public def projectiveLineInfinitySection : AlgebraicGeometry.Spec (.of A) ⟶ projectiveLine A :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : A))) ≫ projectiveLineYChart A
 
 /-- The section at infinity is a section of the structure morphism. -/
 @[reassoc]
 public theorem projectiveLineInfinitySection_comp_structureMorphism :
-    projectiveLineInfinitySection A ≫ (projectiveLine A ↘ Spec (.of A)) = 𝟙 _ := by
+    projectiveLineInfinitySection A ≫ (projectiveLine A ↘ AlgebraicGeometry.Spec (.of A)) = 𝟙 _ := by
   rw [projectiveLineInfinitySection, Category.assoc, projectiveLineYChart_comp_structureMorphism,
-    projectiveLineAffineStructureMorphism, ← Spec.map_comp]
-  convert Spec.map_id (CommRingCat.of A)
+    projectiveLineAffineStructureMorphism, ← AlgebraicGeometry.Spec.map_comp]
+  convert AlgebraicGeometry.Spec.map_id (CommRingCat.of A)
   ext a
   simp
 
@@ -105,7 +107,7 @@ public theorem range_projectiveLineInfinitySection :
   ext x
   constructor
   · rintro ⟨z, rfl⟩
-    rw [projectiveLineInfinitySection, Scheme.Hom.comp_apply, Set.mem_compl_iff,
+    rw [projectiveLineInfinitySection, AlgebraicGeometry.Scheme.Hom.comp_apply, Set.mem_compl_iff,
       projectiveLineYChart_mem_range_xChart_iff, not_not]
     change Polynomial.X ∈ Ideal.comap (Polynomial.evalRingHom (0 : A)) z.asIdeal
     simp
@@ -114,7 +116,7 @@ public theorem range_projectiveLineInfinitySection :
     obtain ⟨i⟩ := i
     cases i
     · exact absurd ⟨y, rfl⟩ hx
-    · have hy : (X : A[X]) ∈ y.asIdeal :=
+    · have hy : (Polynomial.X : A[X]) ∈ y.asIdeal :=
         not_not.1 fun hy => hx ((projectiveLineYChart_mem_range_xChart_iff A y).2 hy)
       have hmem : y ∈ Set.range (PrimeSpectrum.comap (Polynomial.evalRingHom (0 : A))) := by
         rw [range_comap_of_surjective _ _ fun a => ⟨Polynomial.C a, by simp⟩]
@@ -124,22 +126,22 @@ public theorem range_projectiveLineInfinitySection :
       exact ⟨z, congrArg (projectiveLineYChart A) hz⟩
 
 /-- The section at infinity is a closed immersion. -/
-public instance : IsClosedImmersion (projectiveLineInfinitySection A) := by
-  have : IsClosedImmersion (Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : A)))) :=
-    IsClosedImmersion.spec_of_surjective _ fun a => ⟨Polynomial.C a, by simp⟩
-  have : IsPreimmersion (projectiveLineInfinitySection A) := by
+public instance : AlgebraicGeometry.IsClosedImmersion (projectiveLineInfinitySection A) := by
+  have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : A)))) :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ fun a => ⟨Polynomial.C a, by simp⟩
+  have : AlgebraicGeometry.IsPreimmersion (projectiveLineInfinitySection A) := by
     unfold projectiveLineInfinitySection
     infer_instance
-  refine IsClosedImmersion.of_isPreimmersion _ ?_
+  refine AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion _ ?_
   rw [range_projectiveLineInfinitySection]
   exact (projectiveLineXChart A).isOpenEmbedding.isOpen_range.isClosed_compl
 
 /-- **The fibres of the projective line over a ring have dimension at most one.** Each point of a
 fibre lies in the base change of one of the two charts, which is an open subscheme of the fibre
 isomorphic to the base change of the affine line to the residue field. -/
-public theorem topologicalKrullDim_fiber_projectiveLine_le_one (t : Spec (.of A)) :
-    topologicalKrullDim ((projectiveLine A ↘ Spec (.of A)).fiber t) ≤ 1 := by
-  let g := projectiveLine A ↘ Spec (.of A)
+public theorem topologicalKrullDim_fiber_projectiveLine_le_one (t : AlgebraicGeometry.Spec (.of A)) :
+    topologicalKrullDim ((projectiveLine A ↘ AlgebraicGeometry.Spec (.of A)).fiber t) ≤ 1 := by
+  let g := projectiveLine A ↘ AlgebraicGeometry.Spec (.of A)
   change topologicalKrullDim (g.fiber t) ≤ 1
   rw [TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
   refine iSup_le fun z => ?_
@@ -149,18 +151,18 @@ public theorem topologicalKrullDim_fiber_projectiveLine_le_one (t : Spec (.of A)
     (projectiveLineStructureMorphism A).property i
   obtain ⟨p, rfl⟩ :
       z ∈ Set.range (pullback.snd ((projectiveLineGluingData A).ι i) (g.fiberι t)) := by
-    rw [Scheme.Pullback.range_snd]
+    rw [AlgebraicGeometry.Scheme.Pullback.range_snd]
     exact ⟨w, hw⟩
-  rw [(pullback.snd ((projectiveLineGluingData A).ι i) (g.fiberι t))
-    |>.isOpenEmbedding.topologicalKrullDimAt_eq]
+  rw [Topology.IsOpenEmbedding.topologicalKrullDimAt_eq
+    (pullback.snd ((projectiveLineGluingData A).ι i) (g.fiberι t)).isOpenEmbedding]
   refine (topologicalKrullDimAt_le_topologicalKrullDim p).trans ?_
-  have e : pullback ((projectiveLineGluingData A).ι i) (g.fiberι t) ≅
-      pullback (Spec.map (CommRingCat.ofHom (C : A →+* A[X])))
-        (Spec.map (Spec.preimage ((Spec (.of A)).fromSpecResidueField t))) :=
-    pullbackRightPullbackFstIso g ((Spec (.of A)).fromSpecResidueField t)
+  have e : Limits.pullback ((projectiveLineGluingData A).ι i) (g.fiberι t) ≅
+      Limits.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (C : A →+* A[X])))
+        (AlgebraicGeometry.Spec.map (AlgebraicGeometry.Spec.preimage ((AlgebraicGeometry.Spec (.of A)).fromSpecResidueField t))) :=
+    pullbackRightPullbackFstIso g ((AlgebraicGeometry.Spec (.of A)).fromSpecResidueField t)
       ((projectiveLineGluingData A).ι i) ≪≫ pullback.congrHom hc
-        (Spec.map_preimage ((Spec (.of A)).fromSpecResidueField t)).symm
-  rw [IsHomeomorph.topologicalKrullDim_eq _ (Scheme.homeoOfIso e).isHomeomorph]
+        (AlgebraicGeometry.Spec.map_preimage ((AlgebraicGeometry.Spec (.of A)).fromSpecResidueField t)).symm
+  rw [IsHomeomorph.topologicalKrullDim_eq _ (AlgebraicGeometry.Scheme.homeoOfIso e).isHomeomorph]
   exact topologicalKrullDim_pullback_spec_C_le_one (Field.toIsField _) _
 
 end ProjectiveLine
@@ -168,3 +170,4 @@ end ProjectiveLine
 end AlgebraicGeometry
 
 end
+end Stacks

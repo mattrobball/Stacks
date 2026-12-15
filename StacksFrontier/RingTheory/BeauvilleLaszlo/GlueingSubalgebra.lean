@@ -30,13 +30,14 @@ Stacks 0F9Q.
 * [Stacks Project, Tag 0F9Q](https://stacks.math.columbia.edu/tag/0F9Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace BeauvilleLaszlo
 
 section GlueingSubalgebra
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 variable (R A' A₁ A'' : Type*) [CommRing R] [CommRing A'] [CommRing A₁] [CommRing A'']
   [Algebra R A'] [Algebra R A₁] [Algebra R A''] [Algebra A' A''] [Algebra A₁ A'']
@@ -106,8 +107,8 @@ end GlueingSubalgebra
 
 section GlueingSubalgebraSpec
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 /-- **Beauville--Laszlo glueing for algebras**, the ring-theoretic content of the proof of
 Stacks 0F9Q. Let `(R → S, f)` be a Beauville--Laszlo glueing pair, let `A₁` be an `R_f`-algebra,
@@ -209,3 +210,4 @@ end GlueingSubalgebraSpec
 end BeauvilleLaszlo
 
 end
+end Stacks

@@ -35,11 +35,13 @@ inducing the two given comparison 2-cells.
 * [Stacks Project, Tag 003Q](https://stacks.math.columbia.edu/tag/003Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Bicategory
+open scoped _root_.CategoryTheory.Bicategory
 
 universe w v u
 
@@ -52,7 +54,7 @@ def TwoCommSq.precompose (P : TwoCommSq f g) {t : B} (p : t ⟶ P.pt) : TwoCommS
   pt := t
   fst := p ≫ P.fst
   snd := p ≫ P.snd
-  iso := α_ p P.fst f ≪≫ whiskerLeftIso p P.iso ≪≫ (α_ p P.snd g).symm
+  iso := α_ p P.fst f ≪≫ CategoryTheory.Bicategory.whiskerLeftIso p P.iso ≪≫ (α_ p P.snd g).symm
 
 /-- The filler of a reindexed square, as a 2-cell: the filler of the given square whiskered by
 the reindexing 1-morphism, between the two associators. -/
@@ -121,3 +123,4 @@ theorem twoFibreProduct_twoIso_of_preHom {P : TwoCommSq f g} (hP : IsTwoFibrePro
 end CategoryTheory.Bicategory
 
 end
+end Stacks

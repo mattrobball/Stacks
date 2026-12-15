@@ -40,7 +40,7 @@ attribute [local instance] etaleModules_ab5OfSize moduleCat_hasLimitsOfSize
 /-- **The stalks of a complex in `D_ctf` are perfect.** If the image in the derived category of a
 bounded below complex `K` of sheaves of `Λ`-modules on `X_étale` lies in `D_ctf(X_étale, Λ)`, then
 the stalk complex of `K` at every geometric point of `X` is perfect. -/
-theorem hasPerfectStalks_of_isCtf (B : BigEtaleSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+theorem hasPerfectStalks_of_isCtf (B : AlgebraicGeometry.BigEtaleSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
     (Λ : Type) [Ring Λ] (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X))
     (hK : IsCtf B (B.obj X hX) Λ (DerivedCategory.Q.obj K.obj)) : HasPerfectStalks Λ K := by
   intro s

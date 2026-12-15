@@ -36,19 +36,21 @@ injections of `R`-modules to monomorphisms of `𝒪_X`-modules.
   `𝒪_X ⊗_R -` carries injections to monomorphisms.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : AlgebraicSpaces B S hS} (T : BigFppfOver B S hS)
 
 /-- The ring `R = Γ(T, 𝒪_T)` of global regular functions of an object of the site. -/
-abbrev baseRing : Type u := Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj T))
+abbrev baseRing : Type u := AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj T))
 
 variable {B S hS T}
 
@@ -75,12 +77,12 @@ theorem chartToBaseOfMap_naturality (f : X ⟶ schemeSpace T) {U V : SmallEtale 
 gives, on every étale chart `U` of `X`, its pullback along `U ⟶ T`. -/
 def globalFunctionsOfMap (f : X ⟶ schemeSpace T) :
     baseRing B S hS T →+* GlobalFunctionRing (structureSheaf B S hS X.obj X.property) where
-  toFun r := ⟨fun U => (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  toFun r := ⟨fun U => (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
       (chartToBaseOfMap f U.unop)).op).hom r, fun {U V} m => by
-    change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m.unop.hom.left).op).hom
-        ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m.unop.hom.left).op).hom
+        ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
           (chartToBaseOfMap f U.unop)).op).hom r) = _
-    rw [← CommRingCat.comp_apply, ← Scheme.Γ.map_comp, ← op_comp, ← Functor.map_comp,
+    rw [← CommRingCat.comp_apply, ← AlgebraicGeometry.Scheme.Γ.map_comp, ← op_comp, ← Functor.map_comp,
       chartToBaseOfMap_naturality]⟩
   map_one' := Subtype.ext (funext fun _ => map_one _)
   map_mul' _ _ := Subtype.ext (funext fun _ => map_mul _ _ _)
@@ -97,7 +99,7 @@ def baseRingHomOfMap (f : X ⟶ schemeSpace T) :
 étale chart of `X` to `T` is flat. -/
 theorem flat_chartToBaseOfMap (f : X ⟶ schemeSpace T) (hflat : IsFlat B S hS f.hom)
     (U : SmallEtale B S hS X.obj) :
-    Flat ((BigFppfOver.toScheme B S hS).map (chartToBaseOfMap f U)) :=
+    AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (chartToBaseOfMap f U)) :=
   hflat U.obj.left T U.obj.hom (yoneda.map (𝟙 T)) (chartToBaseOfMap f U) U.property
     (presheaf_yoneda_map_id_etale B S hS T)
     (by rw [yoneda.map_id]; exact (Category.comp_id _).trans (yoneda_map_chartToBaseOfMap f U))
@@ -105,11 +107,11 @@ theorem flat_chartToBaseOfMap (f : X ⟶ schemeSpace T) (hflat : IsFlat B S hS f
 /-- **Over an affine `T`, the sections of `𝒪_X` over every affine étale chart of `X` are flat
 over `Γ(T, 𝒪_T)` when `f : X ⟶ T` is flat**, for the algebra structure given by `f`. -/
 theorem flat_appTop_chartToBaseOfMap (f : X ⟶ schemeSpace T) (hflat : IsFlat B S hS f.hom)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (U : SmallEtale B S hS X.obj)
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (U : SmallEtale B S hS X.obj)
     (hU : IsAffineChart B S hS X.obj U) :
     ((BigFppfOver.toScheme B S hS).map (chartToBaseOfMap f U)).appTop.hom.Flat :=
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hU
-  (HasRingHomProperty.iff_of_isAffine (P := @Flat)).1 (flat_chartToBaseOfMap f hflat U)
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hU
+  (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Flat)).1 (flat_chartToBaseOfMap f hflat U)
 
 /-- A morphism into `e.inverse.obj W` is recovered from its transpose along an equivalence. -/
 private theorem unit_app_comp_inverse_map_functor_map_comp_counit {C D : Type*} [Category C]
@@ -122,7 +124,7 @@ private theorem unit_app_comp_inverse_map_functor_map_comp_counit {C D : Type*} 
 structure sheaf is flat over `Γ(T, 𝒪_T)`, when `f : X ⟶ T` is flat and `T` is affine: the
 images of the affine étale charts of `X`. -/
 theorem exists_ofArrows_mem_modelTopology_flat (f : X ⟶ schemeSpace T)
-    (hflat : IsFlat B S hS f.hom) (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hflat : IsFlat B S hS f.hom) (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (W : SmallModel.{u} (SmallEtale B S hS X.obj)) :
     ∃ (I : Type u) (Vi : I → SmallModel.{u} (SmallEtale B S hS X.obj)) (g : ∀ i, Vi i ⟶ W),
       Sieve.ofArrows Vi g ∈ smallEtaleModelTopology B S hS X.obj W ∧
@@ -140,16 +142,16 @@ theorem exists_ofArrows_mem_modelTopology_flat (f : X ⟶ schemeSpace T)
     exact ⟨_, e.functor.map (fi i) ≫ e.counit.app W, e.unit.app (Ui i),
       Sieve.ofArrows_mk _ _ i, (unit_app_comp_inverse_map_functor_map_comp_counit e (fi i)).symm⟩
   · have hV : IsAffineChart B S hS X.obj (e.inverse.obj (e.functor.obj (Ui i))) := by
-      have : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj
+      have : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj
           ((𝟭 _).obj (Ui i))) := haff i
-      exact IsAffine.of_isIso ((SmallEtale.toOver B S hS X.obj ⋙
+      exact AlgebraicGeometry.IsAffine.of_isIso ((SmallEtale.toOver B S hS X.obj ⋙
         BigFppfOver.toScheme B S hS).map (e.unitInv.app (Ui i)))
     exact flat_appTop_chartToBaseOfMap f hflat hT _ hV
 
 /-- **Stacks 0D3F, the first row: for flat `f : X ⟶ Spec(R)`, `𝒪_X ⊗_R -` carries injections
 of `R`-modules to monomorphisms of `𝒪_X`-modules.** -/
 theorem mono_baseRingTensorModule_map (f : X ⟶ schemeSpace T) (hflat : IsFlat B S hS f.hom)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     {M M' : ModuleCat.{u} (baseRing B S hS T)} (g : M ⟶ M') (hg : Function.Injective g) :
     Mono ((baseRingTensorModule B S hS X (baseRingHomOfMap f)).map g) := by
   have h : Mono ((baseRingTensorFunctor.{u, u, u, u, u} (baseRingHomOfMap f)).map g) :=
@@ -162,3 +164,4 @@ theorem mono_baseRingTensorModule_map (f : X ⟶ schemeSpace T) (hflat : IsFlat 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

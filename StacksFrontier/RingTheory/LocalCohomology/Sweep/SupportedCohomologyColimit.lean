@@ -132,7 +132,7 @@ in `T` of the module placed in degree `0`. -/
 theorem rightDerivedPlus_sectionsWithSupportInFunctor_obj (i : ℤ)
     (M : ModuleCat.{max u v} A) :
     letI : EnoughInjectives (ModuleCat.{max u v} A) := ModuleCat.enoughInjectives A
-    ((sectionsWithSupportInFunctor.{u, v} A T).rightDerivedPlus i).obj M =
+    ((CategoryTheory.Functor.rightDerivedPlus (sectionsWithSupportInFunctor.{u, v} A T) i)).obj M =
       localCohomologyWithSupportInPlus A T
         ((DerivedCategory.Plus.singleFunctor (ModuleCat.{max u v} A) 0).obj M) i :=
   rfl

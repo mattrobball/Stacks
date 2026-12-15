@@ -137,11 +137,11 @@ group acts nontrivially on the residue field at every fixed point of `U`, and `U
 compatible action together with an equivariant morphism to `U`, then the same holds on `U'`.
 The residue field map of the equivariant morphism is a homomorphism of fields, hence
 injective, so it detects the triviality of the action upstairs. -/
-theorem ActsNontriviallyOnFixedResidueFields.of_equivariant {U U' : Over S} {G : Type v}
+theorem _root_.Stacks.AlgebraicGeometry.Space.ActsNontriviallyOnFixedResidueFields.of_equivariant {U U' : Over S} {G : Type v}
     [Group G] (a : G →* Aut U) (b : G →* Aut U') (m : U' ⟶ U)
     (hm : ∀ g : G, (b g).asIso.hom ≫ m = m ≫ (a g).asIso.hom)
-    (ha : ActsNontriviallyOnFixedResidueFields U G a) :
-    ActsNontriviallyOnFixedResidueFields U' G b := by
+    (ha : Stacks.AlgebraicGeometry.Space.ActsNontriviallyOnFixedResidueFields U G a) :
+    Stacks.AlgebraicGeometry.Space.ActsNontriviallyOnFixedResidueFields U' G b := by
   intro g x hx hne hres
   have hmg : (b g).asIso.hom.left ≫ m.left = m.left ≫ (a g).asIso.hom.left := by
     rw [← Over.comp_left, ← Over.comp_left, hm g]
@@ -166,33 +166,33 @@ theorem ActsNontriviallyOnFixedResidueFields.of_equivariant {U U' : Over S} {G :
   exact hcancel.trans (Scheme.residueFieldCongr_trans_hom U.left he hpt).symm
 
 /-- The target map of the graph relation of a group action is the target of its pre-relation. -/
-private theorem actionRelation_target {U : Over S} {G : Type v} [Group G] [Small.{u} G]
+private theorem _root_.Stacks.AlgebraicGeometry.Space.actionRelation_target {U : Over S} {G : Type v} [Group G] [Small.{u} G]
     (a : G →* Aut U) :
-    (actionRelation U G a).target = actionRelationTarget U G a :=
+    (Stacks.AlgebraicGeometry.Space.actionRelation U G a).target = Stacks.AlgebraicGeometry.Space.actionRelationTarget U G a :=
   prod.lift_fst _ _
 
 /-- The source map of the graph relation of a group action is the source of its pre-relation. -/
-private theorem actionRelation_source {U : Over S} {G : Type v} [Group G] [Small.{u} G]
+private theorem _root_.Stacks.AlgebraicGeometry.Space.actionRelation_source {U : Over S} {G : Type v} [Group G] [Small.{u} G]
     (a : G →* Aut U) :
-    (actionRelation U G a).source = actionRelationSource U G :=
+    (Stacks.AlgebraicGeometry.Space.actionRelation U G a).source = Stacks.AlgebraicGeometry.Space.actionRelationSource U G :=
   prod.lift_snd _ _
 
 /-- An equivariant morphism carries the graph relation of the action upstairs into the graph
 relation of the action downstairs: the two maps of the relation on `U'`, followed by the
 morphism, are related. -/
-theorem actionRelation_rel_comp {U U' : Over S} {G : Type v} [Group G] [Small.{u} G]
+theorem _root_.Stacks.AlgebraicGeometry.Space.actionRelation_rel_comp {U U' : Over S} {G : Type v} [Group G] [Small.{u} G]
     (a : G →* Aut U) (b : G →* Aut U') (m : U' ⟶ U)
     (hm : ∀ g : G, (b g).asIso.hom ≫ m = m ≫ (a g).asIso.hom) :
-    (actionRelation U G a).Rel (actionRelationTarget U' G b ≫ m)
-      (actionRelationSource U' G ≫ m) := by
+    (Stacks.AlgebraicGeometry.Space.actionRelation U G a).Rel (Stacks.AlgebraicGeometry.Space.actionRelationTarget U' G b ≫ m)
+      (Stacks.AlgebraicGeometry.Space.actionRelationSource U' G ≫ m) := by
   refine ⟨Sigma.desc (fun g : G ↦ m ≫ Sigma.ι (fun _ : G ↦ U) g), ?_, ?_⟩
-  · rw [actionRelation_target]
+  · rw [Stacks.AlgebraicGeometry.Space.actionRelation_target]
     refine Sigma.hom_ext _ _ fun g ↦ ?_
-    simp only [actionRelationTarget, Sigma.ι_comp_desc_assoc, Category.assoc, Sigma.ι_comp_desc]
+    simp only [Stacks.AlgebraicGeometry.Space.actionRelationTarget, Sigma.ι_comp_desc_assoc, Category.assoc, Sigma.ι_comp_desc]
     rw [hm g]
-  · rw [actionRelation_source]
+  · rw [Stacks.AlgebraicGeometry.Space.actionRelation_source]
     refine Sigma.hom_ext _ _ fun g ↦ ?_
-    simp only [actionRelationSource, Sigma.ι_comp_desc_assoc, Category.assoc, Sigma.ι_comp_desc,
+    simp only [Stacks.AlgebraicGeometry.Space.actionRelationSource, Sigma.ι_comp_desc_assoc, Category.assoc, Sigma.ι_comp_desc,
       Category.comp_id, Category.id_comp]
 
 /-- **The graph relation of a group action restricts along an equivariant monomorphism.**
@@ -203,30 +203,30 @@ The witness upstairs is a morphism into the disjoint union of copies of `U` inde
 group; it decomposes the source into the clopen pieces lying over the summands, and on the
 piece indexed by `g` the two points differ by the action of `g` because the monomorphism
 intertwines the two actions. -/
-theorem actionRelation_rel_of_rel_comp {U U' : Over S} {G : Type v} [Group G] [Small.{u} G]
+theorem _root_.Stacks.AlgebraicGeometry.Space.actionRelation_rel_of_rel_comp {U U' : Over S} {G : Type v} [Group G] [Small.{u} G]
     (a : G →* Aut U) (b : G →* Aut U') (m : U' ⟶ U) [Mono m]
     (hm : ∀ g : G, (b g).asIso.hom ≫ m = m ≫ (a g).asIso.hom)
     {W : Over S} {x y : W ⟶ U'}
-    (h : (actionRelation U G a).Rel (x ≫ m) (y ≫ m)) :
-    (actionRelation U' G b).Rel x y := by
+    (h : (Stacks.AlgebraicGeometry.Space.actionRelation U G a).Rel (x ≫ m) (y ≫ m)) :
+    (Stacks.AlgebraicGeometry.Space.actionRelation U' G b).Rel x y := by
   obtain ⟨r, hrt, hrs⟩ := h
-  rw [actionRelation_target] at hrt
-  rw [actionRelation_source] at hrs
+  rw [Stacks.AlgebraicGeometry.Space.actionRelation_target] at hrt
+  rw [Stacks.AlgebraicGeometry.Space.actionRelation_source] at hrs
   set Y : G → Over S := fun _ ↦ U with hY
   set c : Cofan Y := Cofan.mk (∐ Y) (Sigma.ι Y) with hc
-  have hu : IsUniversalColimit c := isUniversalColimit_sigmaCofanOver Y
+  have hu : IsUniversalColimit c := Stacks.AlgebraicGeometry.isUniversalColimit_sigmaCofanOver Y
   have huι : ∀ g : G, c.inj g ≫ 𝟙 (∐ Y) = Sigma.ι Y g := fun g ↦ Category.comp_id _
   set e : (∐ fun g : G ↦ pullback r (Sigma.ι Y g)) ≅ pullback r (𝟙 (∐ Y)) :=
-    coproductPullbackIso Y (Sigma.ι Y) c hu (𝟙 (∐ Y)) huι r with he
+    Stacks.CategoryTheory.Limits.coproductPullbackIso Y (Sigma.ι Y) c hu (𝟙 (∐ Y)) huι r with he
   set ε : (∐ fun g : G ↦ pullback r (Sigma.ι Y g)) ≅ W :=
-    e ≪≫ (pullbackRightIdIso r).symm with hε
+    e ≪≫ (Stacks.CategoryTheory.Limits.pullbackRightIdIso r).symm with hε
   have hεhom : ∀ g : G, Sigma.ι (fun g : G ↦ pullback r (Sigma.ι Y g)) g ≫ ε.hom =
       pullback.fst r (Sigma.ι Y g) := by
     intro g
     have h1 : ε.hom = e.hom ≫ pullback.fst r (𝟙 (∐ Y)) := by
-      rw [hε, Iso.trans_hom, Iso.symm_hom, pullbackRightIdIso_inv]
+      rw [hε, Iso.trans_hom, Iso.symm_hom, Stacks.CategoryTheory.Limits.pullbackRightIdIso_inv]
     rw [h1, ← Category.assoc, Category.assoc]
-    exact coproductPullbackIso_ι_fst Y (Sigma.ι Y) c hu (𝟙 (∐ Y)) huι r g
+    exact Stacks.CategoryTheory.Limits.coproductPullbackIso_ι_fst Y (Sigma.ι Y) c hu (𝟙 (∐ Y)) huι r g
   -- On the piece indexed by `g` the two points differ by the action of `g`.
   have hpiece : ∀ g : G, pullback.fst r (Sigma.ι Y g) ≫ y ≫ (b g).asIso.hom =
       pullback.fst r (Sigma.ι Y g) ≫ x := by
@@ -248,7 +248,7 @@ theorem actionRelation_rel_of_rel_comp {U U' : Over S} {G : Type v} [Group G] [S
     simp only [Category.assoc, hm g, reassoc_of% hsrc, htgt]
   refine ⟨ε.inv ≫ Sigma.desc (fun g : G ↦ pullback.fst r (Sigma.ι Y g) ≫ y ≫
     Sigma.ι (fun _ : G ↦ U') g), ?_, ?_⟩
-  · rw [actionRelation_target, Category.assoc]
+  · rw [Stacks.AlgebraicGeometry.Space.actionRelation_target, Category.assoc]
     refine (Iso.inv_comp_eq ε).mpr ?_
     refine Sigma.hom_ext _ _ fun g ↦ ?_
     rw [← Category.assoc, Sigma.ι_comp_desc, Category.assoc, Category.assoc]
@@ -257,7 +257,7 @@ theorem actionRelation_rel_of_rel_comp {U U' : Over S} {G : Type v} [Group G] [S
     rw [Sigma.ι_comp_desc,
       ← Category.assoc (Sigma.ι (fun g : G ↦ pullback r (Sigma.ι Y g)) g) ε.hom x,
       hεhom g, hpiece g]
-  · rw [actionRelation_source, Category.assoc]
+  · rw [Stacks.AlgebraicGeometry.Space.actionRelation_source, Category.assoc]
     refine (Iso.inv_comp_eq ε).mpr ?_
     refine Sigma.hom_ext _ _ fun g ↦ ?_
     rw [← Category.assoc, Sigma.ι_comp_desc, Category.assoc, Category.assoc]
@@ -271,7 +271,7 @@ end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.AffineLineTranslation
 
-open AffineLineInvolution
+open _root_.Stacks.AlgebraicGeometry.AffineLineInvolution
 
 variable (k : Type u) [Field k]
 
@@ -279,14 +279,14 @@ variable (k : Type u) [Field k]
 
 /-- Translating the indeterminate by a sum of integers is translating by one and then the
 other. -/
-theorem genericPointTranslationIso_add (p q : ℤ) :
-    genericPointTranslationIso k (p + q) =
-      (genericPointTranslationIso k q).trans (genericPointTranslationIso k p) := by
+theorem _root_.Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationIso_add (p q : ℤ) :
+    Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationIso k (p + q) =
+      (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationIso k q).trans (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationIso k p) := by
   refine Iso.ext (Over.OverMorphism.ext ?_)
-  change (genericPointTranslationIso k (p + q)).hom.left =
-    ((genericPointTranslationIso k q).hom ≫ (genericPointTranslationIso k p).hom).left
-  rw [Over.comp_left, genericPointTranslationIso_left, genericPointTranslationIso_left,
-    genericPointTranslationIso_left, ← Spec.map_comp]
+  change (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationIso k (p + q)).hom.left =
+    ((Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationIso k q).hom ≫ (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationIso k p).hom).left
+  rw [Over.comp_left, Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationIso_left, Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationIso_left,
+    Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationIso_left, ← Spec.map_comp]
   refine congrArg Spec.map (CommRingCat.hom_ext ?_)
   ext z
   change RatFunc.laurent (((p + q : ℤ) : k)) z =
@@ -296,142 +296,142 @@ theorem genericPointTranslationIso_add (p q : ℤ) :
 
 /-- The integers act on the generic point of the affine line over `k` by translating the
 indeterminate. -/
-def genericPointTranslationAction : Multiplicative ℤ →* Aut (genericPointOver k) :=
-  MonoidHom.mk' (fun n ↦ Aut.of (genericPointTranslationIso k n.toAdd)) fun p q ↦
-    congrArg Aut.of (genericPointTranslationIso_add k p.toAdd q.toAdd)
+def _root_.Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationAction : Multiplicative ℤ →* Aut (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointOver k) :=
+  MonoidHom.mk' (fun n ↦ Aut.of (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationIso k n.toAdd)) fun p q ↦
+    congrArg Aut.of (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationIso_add k p.toAdd q.toAdd)
 
 /-- The element `g` acts on the generic point by translation by `g.toAdd`. -/
 @[simp]
-theorem genericPointTranslationAction_apply (g : Multiplicative ℤ) :
-    genericPointTranslationAction k g = Aut.of (genericPointTranslationIso k g.toAdd) :=
+theorem _root_.Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationAction_apply (g : Multiplicative ℤ) :
+    Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationAction k g = Aut.of (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationIso k g.toAdd) :=
   congrFun (MonoidHom.mk'_apply _ _) g
 
 /-- The generic point map is a monomorphism of `k`-schemes. -/
-instance mono_genericPointMap : Mono (genericPointMap k) := by
-  have hleft : Mono (genericPointMap k).left := genericPointMap_mono k
+instance _root_.Stacks.AlgebraicGeometry.AffineLineTranslation.mono_genericPointMap : Mono (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMap k) := by
+  have hleft : Mono (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMap k).left := Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMap_mono k
   constructor
   intro X f g h
   exact Over.OverMorphism.ext
-    ((cancel_mono (genericPointMap k).left).mp (congrArg Over.Hom.left h))
+    ((cancel_mono (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMap k).left).mp (congrArg Over.Hom.left h))
 
 /-- The generic point map intertwines the translation action on the generic point with the
 translation action on the affine line. -/
-theorem genericPointMap_equivariant (g : Multiplicative ℤ) :
-    (genericPointTranslationAction k g).asIso.hom ≫ genericPointMap k =
-      genericPointMap k ≫ (translationAction k g).asIso.hom := by
-  rw [genericPointTranslationAction_apply]
-  exact genericPointMap_translation k g.toAdd
+theorem _root_.Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMap_equivariant (g : Multiplicative ℤ) :
+    (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationAction k g).asIso.hom ≫ Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMap k =
+      Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMap k ≫ (Stacks.AlgebraicGeometry.AffineLineTranslation.translationAction k g).asIso.hom := by
+  rw [Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationAction_apply]
+  exact Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMap_translation k g.toAdd
 
 /-- In characteristic zero no nonzero integer translation of the indeterminate fixes the
 generic point of the affine line together with the field of rational functions: the
 corresponding statement for the affine line transports along the generic point map. -/
-theorem genericPointTranslationAction_residueFieldFaithful [CharZero k] :
-    Space.ActsNontriviallyOnFixedResidueFields (genericPointOver k) (Multiplicative ℤ)
-      (genericPointTranslationAction k) :=
-  Space.ActsNontriviallyOnFixedResidueFields.of_equivariant (translationAction k)
-    (genericPointTranslationAction k) (genericPointMap k) (genericPointMap_equivariant k)
-    (translationAction_residueFieldFaithful k)
+theorem _root_.Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationAction_residueFieldFaithful [CharZero k] :
+    Stacks.AlgebraicGeometry.Space.ActsNontriviallyOnFixedResidueFields (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointOver k) (Multiplicative ℤ)
+      (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationAction k) :=
+  Stacks.AlgebraicGeometry.Space.ActsNontriviallyOnFixedResidueFields.of_equivariant (Stacks.AlgebraicGeometry.AffineLineTranslation.translationAction k)
+    (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationAction k) (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMap k) (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMap_equivariant k)
+    (Stacks.AlgebraicGeometry.AffineLineTranslation.translationAction_residueFieldFaithful k)
 
 /-- The graph relation of the integer translation action on the affine line over a field of
 characteristic zero is an étale equivalence relation: in characteristic zero no nonidentity
 translation fixes a point of the line together with the residue field there. -/
-instance isEtaleEquivalenceRelation_translationActionRelation (k : Type u) [Field k]
+instance _root_.Stacks.AlgebraicGeometry.AffineLineTranslation.isEtaleEquivalenceRelation_translationActionRelation (k : Type u) [Field k]
     [CharZero k] :
     Stacks.Groupoids.IsEtaleEquivalenceRelation
-      (Space.actionRelation (affineLine k) (Multiplicative ℤ) (translationAction k)) :=
-  Space.actionRelation_isEtaleEquivalenceRelation _ _ _
-    (translationAction_residueFieldFaithful k)
+      (Stacks.AlgebraicGeometry.Space.actionRelation (affineLine k) (Multiplicative ℤ) (Stacks.AlgebraicGeometry.AffineLineTranslation.translationAction k)) :=
+  Stacks.AlgebraicGeometry.Space.actionRelation_isEtaleEquivalenceRelation _ _ _
+    (Stacks.AlgebraicGeometry.AffineLineTranslation.translationAction_residueFieldFaithful k)
 
 /-- The graph relation of the integer translation action on the generic point is an étale
 equivalence relation. -/
-instance isEtaleEquivalenceRelation_genericPointTranslationActionRelation [CharZero k] :
+instance _root_.Stacks.AlgebraicGeometry.AffineLineTranslation.isEtaleEquivalenceRelation_genericPointTranslationActionRelation [CharZero k] :
     Stacks.Groupoids.IsEtaleEquivalenceRelation
-      (Space.actionRelation (genericPointOver k) (Multiplicative ℤ)
-        (genericPointTranslationAction k)) :=
-  Space.actionRelation_isEtaleEquivalenceRelation _ _ _
-    (genericPointTranslationAction_residueFieldFaithful k)
+      (Stacks.AlgebraicGeometry.Space.actionRelation (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointOver k) (Multiplicative ℤ)
+        (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationAction k)) :=
+  Stacks.AlgebraicGeometry.Space.actionRelation_isEtaleEquivalenceRelation _ _ _
+    (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationAction_residueFieldFaithful k)
 
 /-! ### The generic point as a point of the quotient -/
 
-variable (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of k)))
-  [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)]
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (Spec (.of k)))
+  [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Type u)]
 
 /-- The functor presenting a big fppf site over `Spec k` as a site of `k`-schemes. -/
-abbrev siteOver : BigFppfOver B (Spec (.of k)) hS ⥤ Over (Spec (.of k)) :=
+abbrev _root_.Stacks.AlgebraicGeometry.AffineLineTranslation.siteOver : Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS ⥤ Over (Spec (.of k)) :=
   Over.post B.inclusion
 
 /-- The affine line over `k`, spelled as the `k`-scheme underlying the object of the site
 which represents it. This is the spelling in which the quotient-sheaf machinery states the
 quotient `𝔸¹_k/ℤ`, so it is the one used throughout this section. -/
-abbrev lineOver (hU : B.Contains (affineLine k).left) : Over (Spec (.of k)) :=
-  Space.underlyingOver B hS (siteAffineLine k B hS hU)
+abbrev _root_.Stacks.AlgebraicGeometry.AffineLineTranslation.lineOver (hU : B.Contains (affineLine k).left) : Over (Spec (.of k)) :=
+  Stacks.AlgebraicGeometry.Space.underlyingOver B hS (Stacks.AlgebraicGeometry.AffineLineTranslation.siteAffineLine k B hS hU)
 
 /-- The graph relation of the integer translation action on the affine line over `k`. -/
-abbrev translationActionRelation (hU : B.Contains (affineLine k).left) :
-    PreRelation (Space.actionRelationScheme (lineOver k B hS hU) (Multiplicative ℤ))
-      (lineOver k B hS hU) :=
-  Space.actionRelation (lineOver k B hS hU) (Multiplicative ℤ) (translationAction k)
+abbrev _root_.Stacks.AlgebraicGeometry.AffineLineTranslation.translationActionRelation (hU : B.Contains (affineLine k).left) :
+    PreRelation (Stacks.AlgebraicGeometry.Space.actionRelationScheme (Stacks.AlgebraicGeometry.AffineLineTranslation.lineOver k B hS hU) (Multiplicative ℤ))
+      (Stacks.AlgebraicGeometry.AffineLineTranslation.lineOver k B hS hU) :=
+  Stacks.AlgebraicGeometry.Space.actionRelation (Stacks.AlgebraicGeometry.AffineLineTranslation.lineOver k B hS hU) (Multiplicative ℤ) (Stacks.AlgebraicGeometry.AffineLineTranslation.translationAction k)
 
 /-- The generic point of the affine line over `k`, in the spelling of
 `AlgebraicGeometry.AffineLineTranslation.lineOver`. -/
-abbrev genericPointMapOver (hU : B.Contains (affineLine k).left) :
-    genericPointOver k ⟶ lineOver k B hS hU := genericPointMap k
+abbrev _root_.Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMapOver (hU : B.Contains (affineLine k).left) :
+    Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointOver k ⟶ Stacks.AlgebraicGeometry.AffineLineTranslation.lineOver k B hS hU := Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMap k
 
 /-- The generic point map, viewed as a morphism into `lineOver`, is a monomorphism. -/
-instance mono_genericPointMapOver (hU : B.Contains (affineLine k).left) :
-    Mono (genericPointMapOver k B hS hU) := mono_genericPointMap k
+instance _root_.Stacks.AlgebraicGeometry.AffineLineTranslation.mono_genericPointMapOver (hU : B.Contains (affineLine k).left) :
+    Mono (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMapOver k B hS hU) := Stacks.AlgebraicGeometry.AffineLineTranslation.mono_genericPointMap k
 
 /-- In characteristic zero, the graph relation of the integer translation action on the affine
 line over `k` is an étale equivalence relation. -/
-instance isEtaleEquivalenceRelation_translationActionRelationOver [CharZero k]
+instance _root_.Stacks.AlgebraicGeometry.AffineLineTranslation.isEtaleEquivalenceRelation_translationActionRelationOver [CharZero k]
     (hU : B.Contains (affineLine k).left) :
-    IsEtaleEquivalenceRelation (translationActionRelation k B hS hU) :=
-  Space.actionRelation_isEtaleEquivalenceRelation _ _ _
-    (translationAction_residueFieldFaithful k)
+    IsEtaleEquivalenceRelation (Stacks.AlgebraicGeometry.AffineLineTranslation.translationActionRelation k B hS hU) :=
+  Stacks.AlgebraicGeometry.Space.actionRelation_isEtaleEquivalenceRelation _ _ _
+    (Stacks.AlgebraicGeometry.AffineLineTranslation.translationAction_residueFieldFaithful k)
 
 /-- The generic point of the affine line over `k`, as a morphism `γ : Spec k(x) ⟶ X = 𝔸¹_k/ℤ`
 of fppf sheaves over `Spec k`: the generic point of the line followed by the projection onto
 the quotient. -/
 @[stacks 02Z7 "the generic point of the quotient"]
-def genericQuotientMorphism (hU : B.Contains (affineLine k).left) :
-    points (siteOver k B hS) (genericPointOver k) ⟶ translationQuotient k B hS hU :=
-  (siteOver k B hS).op.whiskerLeft (yoneda.map (genericPointMapOver k B hS hU)) ≫
-    toQuotientSheaf (BigFppfOver.topology B (Spec (.of k)) hS) (siteOver k B hS)
-      (translationActionRelation k B hS hU)
+def _root_.Stacks.AlgebraicGeometry.AffineLineTranslation.genericQuotientMorphism (hU : B.Contains (affineLine k).left) :
+    points (Stacks.AlgebraicGeometry.AffineLineTranslation.siteOver k B hS) (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointOver k) ⟶ Stacks.AlgebraicGeometry.AffineLineTranslation.translationQuotient k B hS hU :=
+  (Stacks.AlgebraicGeometry.AffineLineTranslation.siteOver k B hS).op.whiskerLeft (yoneda.map (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMapOver k B hS hU)) ≫
+    toQuotientSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Stacks.AlgebraicGeometry.AffineLineTranslation.siteOver k B hS)
+      (Stacks.AlgebraicGeometry.AffineLineTranslation.translationActionRelation k B hS hU)
 
 /-- The morphism `genericQuotientMorphism` sends a `T`-point `x` of the generic point to the
 class in the quotient of the composite of `x` with the generic point map. -/
-theorem genericQuotientMorphism_app (hU : B.Contains (affineLine k).left)
-    (T : BigFppfOver B (Spec (.of k)) hS)
-    (x : (siteOver k B hS).obj T ⟶ genericPointOver k) :
-    (genericQuotientMorphism k B hS hU).app (op T) x =
-      (toQuotientSheaf (BigFppfOver.topology B (Spec (.of k)) hS) (siteOver k B hS)
-        (translationActionRelation k B hS hU)).app (op T)
-          (x ≫ genericPointMapOver k B hS hU) := rfl
+theorem _root_.Stacks.AlgebraicGeometry.AffineLineTranslation.genericQuotientMorphism_app (hU : B.Contains (affineLine k).left)
+    (T : Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS)
+    (x : (Stacks.AlgebraicGeometry.AffineLineTranslation.siteOver k B hS).obj T ⟶ Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointOver k) :
+    (Stacks.AlgebraicGeometry.AffineLineTranslation.genericQuotientMorphism k B hS hU).app (op T) x =
+      (toQuotientSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Stacks.AlgebraicGeometry.AffineLineTranslation.siteOver k B hS)
+        (Stacks.AlgebraicGeometry.AffineLineTranslation.translationActionRelation k B hS hU)).app (op T)
+          (x ≫ Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMapOver k B hS hU) := rfl
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] in
+omit [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] in
 /-- The map of points induced by a morphism `f : Y ⟶ Z` of `k`-schemes sends a `T`-point `x`
 of `Y` to `x ≫ f`. -/
-theorem pointsMap_app {Y Z : Over (Spec (.of k))} (f : Y ⟶ Z)
-    (T : BigFppfOver B (Spec (.of k)) hS) (x : (siteOver k B hS).obj T ⟶ Y) :
-    ((siteOver k B hS).op.whiskerLeft (yoneda.map f)).app (op T) x = x ≫ f := rfl
+theorem _root_.Stacks.AlgebraicGeometry.AffineLineTranslation.pointsMap_app {Y Z : Over (Spec (.of k))} (f : Y ⟶ Z)
+    (T : Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS) (x : (Stacks.AlgebraicGeometry.AffineLineTranslation.siteOver k B hS).obj T ⟶ Y) :
+    ((Stacks.AlgebraicGeometry.AffineLineTranslation.siteOver k B hS).op.whiskerLeft (yoneda.map f)).app (op T) x = x ≫ f := rfl
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] in
+omit [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Type u)] in
 /-- The two projections of the graph relation of the translation action on the generic point
 become related by the graph relation of the translation action on the affine line once
 composed with the generic point map. -/
-theorem rel_comp_genericPointMapOver (hU : B.Contains (affineLine k).left)
+theorem _root_.Stacks.AlgebraicGeometry.AffineLineTranslation.rel_comp_genericPointMapOver (hU : B.Contains (affineLine k).left)
     {T : Over (Spec (.of k))}
-    (A : T ⟶ Space.actionRelationScheme (genericPointOver k) (Multiplicative ℤ)) :
-    (translationActionRelation k B hS hU).Rel
-      ((A ≫ Space.actionRelationTarget (genericPointOver k) (Multiplicative ℤ)
-        (genericPointTranslationAction k)) ≫ genericPointMapOver k B hS hU)
-      ((A ≫ Space.actionRelationSource (genericPointOver k) (Multiplicative ℤ)) ≫
-        genericPointMapOver k B hS hU) := by
+    (A : T ⟶ Stacks.AlgebraicGeometry.Space.actionRelationScheme (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointOver k) (Multiplicative ℤ)) :
+    (Stacks.AlgebraicGeometry.AffineLineTranslation.translationActionRelation k B hS hU).Rel
+      ((A ≫ Stacks.AlgebraicGeometry.Space.actionRelationTarget (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointOver k) (Multiplicative ℤ)
+        (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationAction k)) ≫ Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMapOver k B hS hU)
+      ((A ≫ Stacks.AlgebraicGeometry.Space.actionRelationSource (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointOver k) (Multiplicative ℤ)) ≫
+        Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMapOver k B hS hU) := by
   simpa only [Category.assoc] using rel_comp_left _ A
-    (Space.actionRelation_rel_comp (U := lineOver k B hS hU) (translationAction k)
-      (genericPointTranslationAction k) (genericPointMapOver k B hS hU)
-      (genericPointMap_equivariant k))
+    (Stacks.AlgebraicGeometry.Space.actionRelation_rel_comp (U := Stacks.AlgebraicGeometry.AffineLineTranslation.lineOver k B hS hU) (Stacks.AlgebraicGeometry.AffineLineTranslation.translationAction k)
+      (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationAction k) (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMapOver k B hS hU)
+      (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMap_equivariant k))
 
 /-- **Stacks 02Z7, the self-fibre-product of the generic point.** The fibre product
 `Spec k(x) ×_{γ, X, γ} Spec k(x)` over `X = 𝔸¹_k/ℤ` is the disjoint union of one copy of
@@ -444,67 +444,67 @@ line — this is Stacks 0265 in the form
 `Stacks.Groupoids.quotientChart_app_eq_iff_rel` — and that relation restricts along the
 monomorphism `Spec k(x) ⟶ 𝔸¹_k` to the graph relation of the action on `Spec k(x)`. -/
 @[stacks 02Z7 "the self-fibre-product of the generic point"]
-theorem isPullback_genericQuotientMorphism [CharZero k]
+theorem _root_.Stacks.AlgebraicGeometry.AffineLineTranslation.isPullback_genericQuotientMorphism [CharZero k]
     (hU : B.Contains (affineLine k).left) :
     IsPullback
-      ((siteOver k B hS).op.whiskerLeft (yoneda.map
-        (Space.actionRelationTarget (genericPointOver k) (Multiplicative ℤ)
-          (genericPointTranslationAction k))))
-      ((siteOver k B hS).op.whiskerLeft (yoneda.map
-        (Space.actionRelationSource (genericPointOver k) (Multiplicative ℤ))))
-      (genericQuotientMorphism k B hS hU) (genericQuotientMorphism k B hS hU) := by
+      ((Stacks.AlgebraicGeometry.AffineLineTranslation.siteOver k B hS).op.whiskerLeft (yoneda.map
+        (Stacks.AlgebraicGeometry.Space.actionRelationTarget (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointOver k) (Multiplicative ℤ)
+          (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationAction k))))
+      ((Stacks.AlgebraicGeometry.AffineLineTranslation.siteOver k B hS).op.whiskerLeft (yoneda.map
+        (Stacks.AlgebraicGeometry.Space.actionRelationSource (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointOver k) (Multiplicative ℤ))))
+      (Stacks.AlgebraicGeometry.AffineLineTranslation.genericQuotientMorphism k B hS hU) (Stacks.AlgebraicGeometry.AffineLineTranslation.genericQuotientMorphism k B hS hU) := by
   classical
-  have : (siteOver k B hS).Full :=
+  have : (Stacks.AlgebraicGeometry.AffineLineTranslation.siteOver k B hS).Full :=
     inferInstanceAs (Over.post (X := B.obj hS) B.inclusion).Full
-  have : (siteOver k B hS).Faithful :=
+  have : (Stacks.AlgebraicGeometry.AffineLineTranslation.siteOver k B hS).Faithful :=
     inferInstanceAs (Over.post (X := B.obj hS) B.inclusion).Faithful
-  have : Mono (translationActionRelation k B hS hU) :=
+  have : Mono (Stacks.AlgebraicGeometry.AffineLineTranslation.translationActionRelation k B hS hU) :=
     mono_of_isEtaleEquivalenceRelation _
-  have : Mono (Space.actionRelation (genericPointOver k) (Multiplicative ℤ)
-      (genericPointTranslationAction k)) := mono_of_isEtaleEquivalenceRelation _
+  have : Mono (Stacks.AlgebraicGeometry.Space.actionRelation (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointOver k) (Multiplicative ℤ)
+      (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationAction k)) := mono_of_isEtaleEquivalenceRelation _
   refine IsPullback.of_forall_isPullback_app fun T ↦ ?_
   obtain ⟨T⟩ := T
   rw [Types.isPullback_iff]
   refine ⟨?_, ?_, ?_⟩
   · refine ConcreteCategory.hom_ext _ _ fun A ↦ ?_
-    simp only [types_comp_apply, pointsMap_app, genericQuotientMorphism_app]
-    exact toQuotientSheaf_app_eq_of_rel _ _ _ (rel_comp_genericPointMapOver k B hS hU A)
+    simp only [types_comp_apply, Stacks.AlgebraicGeometry.AffineLineTranslation.pointsMap_app, Stacks.AlgebraicGeometry.AffineLineTranslation.genericQuotientMorphism_app]
+    exact toQuotientSheaf_app_eq_of_rel _ _ _ (Stacks.AlgebraicGeometry.AffineLineTranslation.rel_comp_genericPointMapOver k B hS hU A)
   · rintro A A' ⟨h₁, h₂⟩
     refine PreRelation.ext_of_target_of_source
-      (Space.actionRelation (genericPointOver k) (Multiplicative ℤ)
-        (genericPointTranslationAction k)) ?_ ?_
-    · rw [Space.actionRelation_target]
-      simpa only [pointsMap_app] using h₁
-    · rw [Space.actionRelation_source]
-      simpa only [pointsMap_app] using h₂
+      (Stacks.AlgebraicGeometry.Space.actionRelation (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointOver k) (Multiplicative ℤ)
+        (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationAction k)) ?_ ?_
+    · rw [Stacks.AlgebraicGeometry.Space.actionRelation_target]
+      simpa only [Stacks.AlgebraicGeometry.AffineLineTranslation.pointsMap_app] using h₁
+    · rw [Stacks.AlgebraicGeometry.Space.actionRelation_source]
+      simpa only [Stacks.AlgebraicGeometry.AffineLineTranslation.pointsMap_app] using h₂
   · intro x₂ x₃ h
     have hiff := toQuotientSheaf_app_eq_iff_rel
-      (BigFppfOver.topology B (Spec (.of k)) hS) (siteOver k B hS)
-      (X := siteAffineLine k B hS hU) (translationActionRelation k B hS hU)
+      (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Stacks.AlgebraicGeometry.AffineLineTranslation.siteOver k B hS)
+      (X := Stacks.AlgebraicGeometry.AffineLineTranslation.siteAffineLine k B hS hU) (Stacks.AlgebraicGeometry.AffineLineTranslation.translationActionRelation k B hS hU)
       (isPreEquivalenceRelation_of_isEtaleEquivalenceRelation _)
       (isSheaf_points B (Spec (.of k)) hS _) (isSheaf_points B (Spec (.of k)) hS _)
-      (x₂ ≫ genericPointMapOver k B hS hU) (x₃ ≫ genericPointMapOver k B hS hU)
-    have hrelm := hiff.1 (by simpa only [genericQuotientMorphism_app] using h)
-    obtain ⟨r, hr₁, hr₂⟩ := Space.actionRelation_rel_of_rel_comp (U := lineOver k B hS hU)
-      (translationAction k) (genericPointTranslationAction k) (genericPointMapOver k B hS hU)
-      (genericPointMap_equivariant k) hrelm
-    rw [Space.actionRelation_target] at hr₁
-    rw [Space.actionRelation_source] at hr₂
-    exact ⟨r, by simpa only [pointsMap_app] using hr₁,
-      by simpa only [pointsMap_app] using hr₂⟩
+      (x₂ ≫ Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMapOver k B hS hU) (x₃ ≫ Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMapOver k B hS hU)
+    have hrelm := hiff.1 (by simpa only [Stacks.AlgebraicGeometry.AffineLineTranslation.genericQuotientMorphism_app] using h)
+    obtain ⟨r, hr₁, hr₂⟩ := Stacks.AlgebraicGeometry.Space.actionRelation_rel_of_rel_comp (U := Stacks.AlgebraicGeometry.AffineLineTranslation.lineOver k B hS hU)
+      (Stacks.AlgebraicGeometry.AffineLineTranslation.translationAction k) (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationAction k) (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMapOver k B hS hU)
+      (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointMap_equivariant k) hrelm
+    rw [Stacks.AlgebraicGeometry.Space.actionRelation_target] at hr₁
+    rw [Stacks.AlgebraicGeometry.Space.actionRelation_source] at hr₂
+    exact ⟨r, by simpa only [Stacks.AlgebraicGeometry.AffineLineTranslation.pointsMap_app] using hr₁,
+      by simpa only [Stacks.AlgebraicGeometry.AffineLineTranslation.pointsMap_app] using hr₂⟩
 
 /-- Translating the indeterminate of `k(x)` by one is not the identity automorphism of the
 generic point: the indeterminate goes to `x + 1`. -/
-theorem genericPointTranslationAction_one_ne_one :
-    (genericPointTranslationAction k (Multiplicative.ofAdd (1 : ℤ))).asIso.hom ≠
-      𝟙 (genericPointOver k) := by
+theorem _root_.Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationAction_one_ne_one :
+    (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationAction k (Multiplicative.ofAdd (1 : ℤ))).asIso.hom ≠
+      𝟙 (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointOver k) := by
   intro h
-  have h' : (genericPointTranslationIso k 1).hom = 𝟙 (genericPointOver k) := by
-    rw [← h, genericPointTranslationAction_apply]
+  have h' : (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationIso k 1).hom = 𝟙 (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointOver k) := by
+    rw [← h, Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationAction_apply]
     rfl
   have hleft : Spec.map (CommRingCat.ofHom (RatFunc.laurent (((1 : ℤ) : k))).toRingHom) =
       Spec.map (𝟙 (CommRingCat.of (RatFunc k))) := by
-    rw [Spec.map_id, ← genericPointTranslationIso_left]
+    rw [Spec.map_id, ← Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationIso_left]
     simpa using congrArg Over.Hom.left h'
   have hring := congrArg
     (fun φ : CommRingCat.of (RatFunc k) ⟶ CommRingCat.of (RatFunc k) ↦ φ.hom RatFunc.X)
@@ -521,30 +521,30 @@ identity in the quotient. It is the summand indexed by `1` of the self-fibre-pro
 in `AlgebraicGeometry.AffineLineTranslation.isPullback_genericQuotientMorphism` on which the
 two projections differ. -/
 @[stacks 02Z7 "gamma is not a monomorphism"]
-theorem not_mono_genericQuotientMorphism [CharZero k]
+theorem _root_.Stacks.AlgebraicGeometry.AffineLineTranslation.not_mono_genericQuotientMorphism [CharZero k]
     (hU : B.Contains (affineLine k).left) (hG : B.Contains (Spec (.of (RatFunc k)))) :
-    ¬ Mono (genericQuotientMorphism k B hS hU) := by
+    ¬ Mono (Stacks.AlgebraicGeometry.AffineLineTranslation.genericQuotientMorphism k B hS hU) := by
   intro hmono
-  set GP : BigFppfOver B (Spec (.of k)) hS :=
-    Over.mk (⟨(genericPointOver k).hom⟩ : B.obj hG ⟶ B.obj hS)
-  have hrelone := rel_comp_genericPointMapOver k B hS hU
-    (Sigma.ι (fun _ : Multiplicative ℤ ↦ genericPointOver k) (Multiplicative.ofAdd (1 : ℤ)))
-  simp only [Space.actionRelationTarget, Space.actionRelationSource, Sigma.ι_comp_desc] at hrelone
-  let pt₁ : (points (siteOver k B hS) (genericPointOver k)).obj (op GP) :=
-    (genericPointTranslationAction k (Multiplicative.ofAdd (1 : ℤ))).asIso.hom
-  let pt₂ : (points (siteOver k B hS) (genericPointOver k)).obj (op GP) :=
-    𝟙 (genericPointOver k)
-  have hvalue : (genericQuotientMorphism k B hS hU).app (op GP) pt₁ =
-      (genericQuotientMorphism k B hS hU).app (op GP) pt₂ :=
-    (genericQuotientMorphism_app k B hS hU GP pt₁).trans
+  set GP : Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hS :=
+    Over.mk (⟨(Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointOver k).hom⟩ : B.obj hG ⟶ B.obj hS)
+  have hrelone := Stacks.AlgebraicGeometry.AffineLineTranslation.rel_comp_genericPointMapOver k B hS hU
+    (Sigma.ι (fun _ : Multiplicative ℤ ↦ Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointOver k) (Multiplicative.ofAdd (1 : ℤ)))
+  simp only [Stacks.AlgebraicGeometry.Space.actionRelationTarget, Stacks.AlgebraicGeometry.Space.actionRelationSource, Sigma.ι_comp_desc] at hrelone
+  let pt₁ : (points (Stacks.AlgebraicGeometry.AffineLineTranslation.siteOver k B hS) (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointOver k)).obj (op GP) :=
+    (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationAction k (Multiplicative.ofAdd (1 : ℤ))).asIso.hom
+  let pt₂ : (points (Stacks.AlgebraicGeometry.AffineLineTranslation.siteOver k B hS) (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointOver k)).obj (op GP) :=
+    𝟙 (Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointOver k)
+  have hvalue : (Stacks.AlgebraicGeometry.AffineLineTranslation.genericQuotientMorphism k B hS hU).app (op GP) pt₁ =
+      (Stacks.AlgebraicGeometry.AffineLineTranslation.genericQuotientMorphism k B hS hU).app (op GP) pt₂ :=
+    (Stacks.AlgebraicGeometry.AffineLineTranslation.genericQuotientMorphism_app k B hS hU GP pt₁).trans
       ((toQuotientSheaf_app_eq_of_rel _ _ _ hrelone).trans
-        (genericQuotientMorphism_app k B hS hU GP pt₂).symm)
-  have hcomp : yonedaEquiv.symm pt₁ ≫ genericQuotientMorphism k B hS hU =
-      yonedaEquiv.symm pt₂ ≫ genericQuotientMorphism k B hS hU := by
+        (Stacks.AlgebraicGeometry.AffineLineTranslation.genericQuotientMorphism_app k B hS hU GP pt₂).symm)
+  have hcomp : yonedaEquiv.symm pt₁ ≫ Stacks.AlgebraicGeometry.AffineLineTranslation.genericQuotientMorphism k B hS hU =
+      yonedaEquiv.symm pt₂ ≫ Stacks.AlgebraicGeometry.AffineLineTranslation.genericQuotientMorphism k B hS hU := by
     refine yonedaEquiv.injective ?_
     rw [yonedaEquiv_comp, yonedaEquiv_comp, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
     exact hvalue
-  exact genericPointTranslationAction_one_ne_one k
+  exact Stacks.AlgebraicGeometry.AffineLineTranslation.genericPointTranslationAction_one_ne_one k
     (yonedaEquiv.symm.injective ((cancel_mono _).mp hcomp))
 
 end AlgebraicGeometry.AffineLineTranslation

@@ -36,9 +36,10 @@ carries the first class to the second; and, for `Y` and `S` affine, computes the
   the pull-back of a global form to an affine open is the ring-level pull-back.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.CategoryTheory.CechComplex Stacks.AlgebraicGeometry.SectionsBaseChange
 open Stacks.Cohomology.CechSheaf (SectionRing coverObject sectionsPresheafFunctor)
 open Stacks.Cech.Hypercohomology (cocycleClass toMor)
@@ -49,6 +50,7 @@ universe u
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace AlgebraicGeometry.DeRhamKatzOdaCech
+open scoped _root_.AlgebraicGeometry
 
 section ExtendIso
 
@@ -58,7 +60,7 @@ variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
   (F : C ⥤ D) [F.PreservesZeroMorphisms] (K : HomologicalComplex C c)
 
 /-- The inverse of the comparison of extensions, in a degree in the image of the embedding. -/
-theorem _root_.HomologicalComplex.mapHomologicalComplexExtendIso_inv_f (e : c.Embedding c')
+theorem _root_.Stacks.HomologicalComplex.mapHomologicalComplexExtendIso_inv_f (e : c.Embedding c')
     {i : ι} {i' : ι'} (h : e.f i = i') :
     (HomologicalComplex.mapHomologicalComplexExtendIso F K e).inv.f i' =
       F.map (K.extendXIso e h).hom ≫ (((F.mapHomologicalComplex c).obj K).extendXIso e h).inv := by
@@ -71,7 +73,7 @@ end ExtendIso
 
 section Generic
 
-variable {X S : Scheme.{u}} (p : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ S)
 
 /-- The complex of global sections of the underlying complex of abelian sheaves of the
 `ℤ`-indexed de Rham complex. -/
@@ -88,14 +90,14 @@ abbrev abelianSections :=
 
 /-- The image of a global form in the complex of global sections of the underlying abelian
 sheaves is a cocycle as soon as the form is closed. -/
-theorem underlyingSections_d_globalExtend (n : ℕ) (s : (p.sectionsDeRhamComplex.X n).obj (op ⊤))
+theorem underlyingSections_d_globalExtend (n : ℕ) (s : ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p).X n).obj (op ⊤))
     (hs : ((globalSectionsComplex p).d n (n + 1)).hom (globalExtend p n s) = 0) :
     ((underlyingSections p).obj.d n (n + 1)).hom (globalExtend p n s) = 0 :=
   hs
 
 /-- The cocycle of the complex of global sections of the underlying abelian sheaves given by a
 closed global form. -/
-def underlyingCycle (n : ℕ) (s : (p.sectionsDeRhamComplex.X n).obj (op ⊤))
+def underlyingCycle (n : ℕ) (s : ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p).X n).obj (op ⊤))
     (hs : ((globalSectionsComplex p).d n (n + 1)).hom (globalExtend p n s) = 0) :
     (underlyingSections p).obj.cycles n :=
   ((underlyingSections p).obj.sc n).abCyclesIso.inv
@@ -109,21 +111,21 @@ def underlyingCycle (n : ℕ) (s : (p.sectionsDeRhamComplex.X n).obj (op ⊤))
         (ComplexShape.up ℤ).next n by rw [CochainComplex.next])).hom).hom.map_zero⟩
 
 /-- The cocycle `underlyingCycle p n s hs` is the global form `s` in degree `n`. -/
-theorem iCycles_underlyingCycle (n : ℕ) (s : (p.sectionsDeRhamComplex.X n).obj (op ⊤))
+theorem iCycles_underlyingCycle (n : ℕ) (s : ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p).X n).obj (op ⊤))
     (hs : ((globalSectionsComplex p).d n (n + 1)).hom (globalExtend p n s) = 0) :
     ((underlyingSections p).obj.iCycles n).hom (underlyingCycle p n s hs) = globalExtend p n s :=
   ShortComplex.abCyclesIso_inv_apply_iCycles _ _
 
 /-- The `extendXIso` hom, evaluated on global sections, inverts `globalExtend`. -/
 theorem evaluation_map_extendXIso_hom_globalExtend (n : ℕ)
-    (s : (p.sectionsDeRhamComplex.X n).obj (op ⊤)) :
-    ((SheafOfModules.evaluation.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (baseSheaf p))
+    (s : ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p).X n).obj (op ⊤)) :
+    ((_root_.SheafOfModules.evaluation.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (baseSheaf p))
       (op ⊤)).map
       ((SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras p)
         (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p))).extendXIso
           ComplexShape.embeddingUpNat (rfl : ComplexShape.embeddingUpNat.f n = n)).hom).hom
       (globalExtend p n s) = s :=
-  Iso.inv_hom_id_apply ((SheafOfModules.evaluation.{u}
+  Iso.inv_hom_id_apply ((_root_.SheafOfModules.evaluation.{u}
     (Stacks.SheafOfModules.Tensor.ringSheaf (baseSheaf p)) (op ⊤)).mapIso
       ((SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras p)
         (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p))).extendXIso
@@ -132,15 +134,15 @@ theorem evaluation_map_extendXIso_hom_globalExtend (n : ℕ)
 /-- The differential of the complex of global sections of the `ℤ`-indexed de Rham complex, on a
 global form: it is the de Rham differential of the form. -/
 theorem globalSectionsComplex_d_globalExtend (n : ℕ)
-    (s : (p.sectionsDeRhamComplex.X n).obj (op ⊤)) :
+    (s : ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p).X n).obj (op ⊤)) :
     ((globalSectionsComplex p).d n (n + 1)).hom (globalExtend p n s) =
-      globalExtend p (n + 1) (((p.sectionsDeRhamComplex.d n (n + 1)).app (op ⊤)).hom s) := by
+      globalExtend p (n + 1) ((((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p).d n (n + 1)).app (op ⊤)).hom s) := by
   have h := HomologicalComplex.extend_d_eq (SheafOfModules.deRhamComplex
     (Scheme.Hom.deRhamAlgebras p) (SheafOfModules.deRhamDifferential
       (Scheme.Hom.deRhamAlgebras p))) ComplexShape.embeddingUpNat
     (rfl : ComplexShape.embeddingUpNat.f n = n)
     (show ComplexShape.embeddingUpNat.f (n + 1) = (n : ℤ) + 1 by simp)
-  have h2 := congrArg (SheafOfModules.evaluation.{u}
+  have h2 := congrArg (_root_.SheafOfModules.evaluation.{u}
     (Stacks.SheafOfModules.Tensor.ringSheaf (baseSheaf p)) (op ⊤)).map h
   rw [Functor.map_comp, Functor.map_comp] at h2
   refine (ConcreteCategory.congr_hom h2 (globalExtend p n s)).trans ?_
@@ -157,9 +159,9 @@ theorem globalExtend_injective (n : ℕ) : Function.Injective (globalExtend p n)
 /-- A global form is closed in the complex of global sections of the `ℤ`-indexed de Rham
 complex if and only if it is closed. -/
 theorem globalSectionsComplex_d_globalExtend_eq_zero_iff (n : ℕ)
-    (s : (p.sectionsDeRhamComplex.X n).obj (op ⊤)) :
+    (s : ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p).X n).obj (op ⊤)) :
     ((globalSectionsComplex p).d n (n + 1)).hom (globalExtend p n s) = 0 ↔
-      ((p.sectionsDeRhamComplex.d n (n + 1)).app (op ⊤)).hom s = 0 := by
+      (((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p).d n (n + 1)).app (op ⊤)).hom s = 0 := by
   rw [globalSectionsComplex_d_globalExtend]
   refine ⟨fun h => globalExtend_injective p (n + 1) (h.trans (map_zero _).symm), fun h => ?_⟩
   rw [h]
@@ -167,7 +169,7 @@ theorem globalSectionsComplex_d_globalExtend_eq_zero_iff (n : ℕ)
 
 /-- The cocycle of the complex of global sections of the de Rham complex of abelian sheaves given
 by a closed global form. -/
-def abelianCycle (n : ℕ) (s : (p.sectionsDeRhamComplex.X n).obj (op ⊤))
+def abelianCycle (n : ℕ) (s : ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p).X n).obj (op ⊤))
     (hs : ((globalSectionsComplex p).d n (n + 1)).hom (globalExtend p n s) = 0) :
     (abelianSections p).obj.cycles n :=
   HomologicalComplex.cyclesMap ((sectionsFunctor X.carrier ⊤).mapCochainComplexPlus.map
@@ -177,7 +179,7 @@ def abelianCycle (n : ℕ) (s : (p.sectionsDeRhamComplex.X n).obj (op ⊤))
 
 /-- The comparison of the underlying and abelian de Rham complexes carries `abelianCycle p n s hs`
 to `underlyingCycle p n s hs`. -/
-theorem cyclesMap_abelianCycle (n : ℕ) (s : (p.sectionsDeRhamComplex.X n).obj (op ⊤))
+theorem cyclesMap_abelianCycle (n : ℕ) (s : ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p).X n).obj (op ⊤))
     (hs : ((globalSectionsComplex p).d n (n + 1)).hom (globalExtend p n s) = 0) :
     HomologicalComplex.cyclesMap ((sectionsFunctor X.carrier ⊤).mapCochainComplexPlus.map
       (SheafOfModules.deRhamAbelianComplexPlusIso (Scheme.Hom.deRhamAlgebras p)
@@ -194,7 +196,7 @@ theorem cyclesMap_abelianCycle (n : ℕ) (s : (p.sectionsDeRhamComplex.X n).obj 
 
 /-- A global form, read as a global section of the term of degree `n` of the `ℤ`-indexed de Rham
 complex of abelian sheaves. -/
-def abelianExtend (n : ℕ) (s : (p.sectionsDeRhamComplex.X n).obj (op ⊤)) :
+def abelianExtend (n : ℕ) (s : ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p).X n).obj (op ⊤)) :
     ((abelianSections p).obj.X n : Type u) :=
   ((sectionsFunctor X.carrier ⊤).map ((SheafOfModules.deRhamAbelianComplex
     (Scheme.Hom.deRhamAlgebras p) (SheafOfModules.deRhamDifferential
@@ -203,7 +205,7 @@ def abelianExtend (n : ℕ) (s : (p.sectionsDeRhamComplex.X n).obj (op ⊤)) :
 /-- The inverse comparison of the underlying and abelian de Rham complexes carries
 `globalExtend p n s` to `abelianExtend p n s`. -/
 theorem deRhamAbelianComplexPlusIso_inv_globalExtend (n : ℕ)
-    (s : (p.sectionsDeRhamComplex.X n).obj (op ⊤)) :
+    (s : ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p).X n).obj (op ⊤)) :
     (((sectionsFunctor X.carrier ⊤).mapCochainComplexPlus.map
       (SheafOfModules.deRhamAbelianComplexPlusIso (Scheme.Hom.deRhamAlgebras p)
         (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p))).inv).hom.f n).hom
@@ -236,7 +238,7 @@ theorem deRhamAbelianComplexPlusIso_inv_globalExtend (n : ℕ)
       rfl)
 
 /-- The cocycle `abelianCycle p n s hs` is the global form `abelianExtend p n s` in degree `n`. -/
-theorem iCycles_abelianCycle (n : ℕ) (s : (p.sectionsDeRhamComplex.X n).obj (op ⊤))
+theorem iCycles_abelianCycle (n : ℕ) (s : ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p).X n).obj (op ⊤))
     (hs : ((globalSectionsComplex p).d n (n + 1)).hom (globalExtend p n s) = 0) :
     ((abelianSections p).obj.iCycles n).hom (abelianCycle p n s hs) = abelianExtend p n s :=
   (ConcreteCategory.congr_hom (HomologicalComplex.cyclesMap_i
@@ -251,7 +253,7 @@ variable {ι : Type u} (U : ι → X.Opens) (hU : ⊤ = ⨆ i, U i)
 
 /-- **The class of the elementwise cochain of a closed global form, in the abelian realization**,
 with the cocycle of the de Rham complex of abelian sheaves written out. -/
-theorem classMap_restrictTot_abelianCycle (n : ℕ) (s : (p.sectionsDeRhamComplex.X n).obj (op ⊤))
+theorem classMap_restrictTot_abelianCycle (n : ℕ) (s : ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p).X n).obj (op ⊤))
     (hs : ((globalSectionsComplex p).d n (n + 1)).hom (globalExtend p n s) = 0) :
     (classMap p U hU n).hom ((cocycleClass n (toMor (restrictTot p U n s))
         (toMor_comp_d_eq_zero _ (restrictTot_cocycle p U hU n s hs))).hom 1) =
@@ -265,18 +267,18 @@ end Generic
 
 section Pullback
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
 
 /-- **The pull-back of a global form** of `Ω^b_{Y/S}` to a global form of `Ω^b_{X/S}`, by the
 canonical map of de Rham complexes of the square `(f, 𝟙 S)` ([Stacks, Tag 07HX]). -/
-def pullbackGlobalForm (b : ℕ) (σ : (g.sectionsDeRhamComplex.X b).obj (op ⊤)) :
-    ((f ≫ g).sectionsDeRhamComplex.X b).obj (op ⊤) :=
+def pullbackGlobalForm (b : ℕ) (σ : ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex g).X b).obj (op ⊤)) :
+    ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex (f ≫ g)).X b).obj (op ⊤) :=
   ((Scheme.Hom.deRhamFormsPushforwardHom f g (f ≫ g) (𝟙 S) (by simp)).app (b : ℤ)).val.app
     (op ⊤) σ
 
 /-- The canonical map of de Rham complexes of abelian sheaves carries `abelianExtend g b σ` to
 `abelianExtend (f ≫ g) b (pullbackGlobalForm f g b σ)`. -/
-theorem pushforwardMap_abelianExtend (b : ℕ) (σ : (g.sectionsDeRhamComplex.X b).obj (op ⊤)) :
+theorem pushforwardMap_abelianExtend (b : ℕ) (σ : ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex g).X b).obj (op ⊤)) :
     (((sectionsFunctor Y.carrier ⊤).mapCochainComplexPlus.map
       (Scheme.Hom.deRhamAbelianPushforwardMapPlus f g (f ≫ g) (𝟙 S) (by simp))).hom.f b).hom
       (abelianExtend g b σ) = abelianExtend (f ≫ g) b (pullbackGlobalForm f g b σ) := by
@@ -302,13 +304,13 @@ theorem pushforwardMap_abelianExtend (b : ℕ) (σ : (g.sectionsDeRhamComplex.X 
   exact (ConcreteCategory.comp_apply _ _ _).trans rfl
 
 /-- The pull-back of a global form commutes with the de Rham differentials. -/
-theorem d_pullbackGlobalForm (b : ℕ) (σ : (g.sectionsDeRhamComplex.X b).obj (op ⊤)) :
-    ((((f ≫ g).sectionsDeRhamComplex.d b (b + 1)).app (op ⊤)).hom (pullbackGlobalForm f g b σ)) =
-      pullbackGlobalForm f g (b + 1) (((g.sectionsDeRhamComplex.d b (b + 1)).app (op ⊤)).hom σ) :=
+theorem d_pullbackGlobalForm (b : ℕ) (σ : ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex g).X b).obj (op ⊤)) :
+    ((((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex (f ≫ g)).d b (b + 1)).app (op ⊤)).hom (pullbackGlobalForm f g b σ)) =
+      pullbackGlobalForm f g (b + 1) ((((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex g).d b (b + 1)).app (op ⊤)).hom σ) :=
   Scheme.Hom.deRhamFormsPushforwardHom_comm_d f g (f ≫ g) (𝟙 S) (by simp) b (op ⊤) σ
 
 /-- The pull-back of a closed global form is closed. -/
-theorem pullbackGlobalForm_closed (b : ℕ) (σ : (g.sectionsDeRhamComplex.X b).obj (op ⊤))
+theorem pullbackGlobalForm_closed (b : ℕ) (σ : ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex g).X b).obj (op ⊤))
     (hσ : ((globalSectionsComplex g).d b (b + 1)).hom (globalExtend g b σ) = 0) :
     ((globalSectionsComplex (f ≫ g)).d b (b + 1)).hom
       (globalExtend (f ≫ g) b (pullbackGlobalForm f g b σ)) = 0 := by
@@ -319,7 +321,7 @@ theorem pullbackGlobalForm_closed (b : ℕ) (σ : (g.sectionsDeRhamComplex.X b).
 /-- **The canonical map of de Rham complexes on the cocycle of a closed global form** is the
 cocycle of its pull-back. -/
 theorem cyclesMap_pushforwardMap_abelianCycle (b : ℕ)
-    (σ : (g.sectionsDeRhamComplex.X b).obj (op ⊤))
+    (σ : ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex g).X b).obj (op ⊤))
     (hσ : ((globalSectionsComplex g).d b (b + 1)).hom (globalExtend g b σ) = 0) :
     HomologicalComplex.cyclesMap ((sectionsFunctor Y.carrier ⊤).mapCochainComplexPlus.map
       (Scheme.Hom.deRhamAbelianPushforwardMapPlus f g (f ≫ g) (𝟙 S) (by simp))).hom b
@@ -358,7 +360,7 @@ variable {ι : Type u} (U : ι → X.Opens) (hU : ⊤ = ⨆ i, U i)
 the Čech class of the cochain `t ↦ σ|_{V_t}` of a closed global form `σ` of `Y/S` is the Čech
 class of the cochain `t ↦ (f^*σ)|_{U_t}` of its pull-back. -/
 theorem deRhamPullbackModule_classMap_restrictTot (b : ℕ)
-    (σ : (g.sectionsDeRhamComplex.X b).obj (op ⊤))
+    (σ : ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex g).X b).obj (op ⊤))
     (hσ : ((globalSectionsComplex g).d b (b + 1)).hom (globalExtend g b σ) = 0) :
     deRhamPullbackModule f g b ((classMap g V hV b).hom ((cocycleClass b
         (toMor (restrictTot g V b σ)) (toMor_comp_d_eq_zero _
@@ -380,12 +382,12 @@ end Pullback
 
 section Affine
 
-variable {Y S : Scheme.{u}} (g : Y ⟶ S) [IsAffine Y] [IsAffine S]
+variable {Y S : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ S) [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine S]
 
 /-- The closed global form of `Y/S` corresponding to a form of `Ω^•_{A/R}`, `A = Γ(Y, 𝒪_Y)`,
 `R = Γ(S, 𝒪_S)`, through `Γ(Y, Ω^•_{Y/S}) = Ω^•_{A/R}`. -/
 def affineForm (b : ℕ) (ν : (Stacks.KatzOda.ShiftedSum.intComplex (baseMap g)).X b) :
-    (g.sectionsDeRhamComplex.X b).obj (op ⊤) :=
+    ((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex g).X b).obj (op ⊤) :=
   ((globalComplexIso g).hom.f b).hom
     (((Stacks.AlgebraicGeometry.AffineDifferentialsIso.ringDeRhamComplex (baseMap g)).extendXIso
       ComplexShape.embeddingUpNat rfl).hom.hom ν)
@@ -408,12 +410,12 @@ theorem affineForm_closed (b : ℕ) (ν : (Stacks.KatzOda.ShiftedSum.intComplex 
   have h1 := ConcreteCategory.congr_hom ((affineClassComplexMap g).comm b (b + 1)) ν
   rw [ConcreteCategory.comp_apply, ConcreteCategory.comp_apply, hν, map_zero,
     affineClassComplexMap_f_apply, cechTot_d_apply' topCover _ (by rfl)] at h1
-  calc ((g.sectionsDeRhamComplex.d b (b + 1)).app (op ⊤)).hom (affineForm g b ν)
-      = ((g.sectionsDeRhamComplex.d b (b + 1)).app (op ⊤)).hom (TopCover.projX
-          g.sectionsDeRhamComplex b (restrictTot g topCover b (affineForm g b ν))) :=
-        congrArg _ (TopCover.projX_inclX g.sectionsDeRhamComplex b (affineForm g b ν)).symm
-    _ = TopCover.projX g.sectionsDeRhamComplex (b + 1) 0 :=
-        (TopCover.projX_totDTo g.sectionsDeRhamComplex b
+  calc (((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex g).d b (b + 1)).app (op ⊤)).hom (affineForm g b ν)
+      = (((AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex g).d b (b + 1)).app (op ⊤)).hom (TopCover.projX
+          (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex g) b (restrictTot g topCover b (affineForm g b ν))) :=
+        congrArg _ (TopCover.projX_inclX (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex g) b (affineForm g b ν)).symm
+    _ = TopCover.projX (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex g) (b + 1) 0 :=
+        (TopCover.projX_totDTo (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex g) b
           (restrictTot g topCover b (affineForm g b ν))).symm.trans (congrArg _ h1)
     _ = 0 := map_zero _
 
@@ -438,7 +440,7 @@ end Affine
 
 section Base
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
 
 /-- The pull-back of a global section of `Ω^b_{Y/S}` to a global section of `Ω^b_{X/S}`. -/
 def pullbackSection (b : ℕ) (σ : Γ(Scheme.Hom.relativeDifferentialForms g (b : ℤ), ⊤)) :
@@ -458,30 +460,30 @@ theorem pullbackSection_zero (b : ℕ) :
   map_zero (((Scheme.Hom.deRhamFormsPushforwardHom f g (f ≫ g) (𝟙 S) (by simp)).app
     (b : ℤ)).val.app (op ⊤)).hom
 
-variable [IsAffine Y] [IsAffine S]
+variable [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine S]
 
 /-- **The pull-back of a global form, restricted to an affine open `V` of `X`, is the ring-level
 pull-back of forms** along `Γ(Y, 𝒪_Y) ⟶ Γ(X, V)`, through the identifications of forms over
 affine opens with Kähler forms. -/
-theorem formsEquiv_restrict_pullbackGlobalForm {V : X.Opens} (hV : IsAffineOpen V) (b : ℕ)
+theorem formsEquiv_restrict_pullbackGlobalForm {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (b : ℕ)
     (σ : Γ(Scheme.Hom.relativeDifferentialForms g (b : ℤ), ⊤)) :
     formsEquiv (f ≫ g) hV b ((Scheme.Hom.relativeDifferentialForms (f ≫ g) (b : ℤ)).presheaf.map
         (homOfLE (le_top : V ≤ ⊤)).op (pullbackSection f g b σ)) =
       Stacks.AlgebraicGeometry.AffineOpenDeRham.formsMap (baseMap g) (totalChartMap f g V)
         (chartMap f V) (baseMap_comp_chartMap f g V) b
-        (formsEquiv g (isAffineOpen_top Y) b σ) := by
-  induction σ using Stacks.DeRham.FormsGenerators.induction_on_affine g (isAffineOpen_top Y)
-    (isAffineOpen_top S) (le_preimage_top g ⊤) with
+        (formsEquiv g (AlgebraicGeometry.isAffineOpen_top Y) b σ) := by
+  induction σ using Stacks.DeRham.FormsGenerators.induction_on_affine g (AlgebraicGeometry.isAffineOpen_top Y)
+    (AlgebraicGeometry.isAffineOpen_top S) (le_preimage_top g ⊤) with
   | h0 =>
     rw [pullbackSection_zero, (((Scheme.Hom.relativeDifferentialForms (f ≫ g) (b : ℤ)).presheaf.map
         (homOfLE (le_top : V ≤ ⊤)).op).hom).map_zero, (formsEquiv (f ≫ g) hV b).map_zero,
-      (formsEquiv g (isAffineOpen_top Y) b).map_zero,
+      (formsEquiv g (AlgebraicGeometry.isAffineOpen_top Y) b).map_zero,
       Stacks.AlgebraicGeometry.AffineOpenDeRham.formsMap_zero]
   | hadd x y hx hy =>
     rw [pullbackSection_add, (((Scheme.Hom.relativeDifferentialForms (f ≫ g) (b : ℤ)).presheaf.map
         (homOfLE (le_top : V ≤ ⊤)).op).hom).map_add, (formsEquiv (f ≫ g) hV b).map_add, hx, hy]
     refine (Stacks.AlgebraicGeometry.AffineOpenDeRham.formsMap_add _ _ _ _ b _ _).symm.trans ?_
-    exact congrArg _ (map_add (formsEquiv g (isAffineOpen_top Y) b) x y).symm
+    exact congrArg _ (map_add (formsEquiv g (AlgebraicGeometry.isAffineOpen_top Y) b) x y).symm
   | hgen c a =>
     have h1 : pullbackSection f g b (c • Stacks.DeRham.FormsGenerators.gen g ⊤ a) =
         (f.app ⊤).hom c • Stacks.DeRham.FormsGenerators.gen (f ≫ g) (f ⁻¹ᵁ ⊤)
@@ -491,16 +493,16 @@ theorem formsEquiv_restrict_pullbackGlobalForm {V : X.Opens} (hV : IsAffineOpen 
     have h2 := Stacks.DeRham.FormsGenerators.res_smul_gen (f ≫ g) (le_top : V ≤ f ⁻¹ᵁ ⊤)
       ((f.app ⊤).hom c) (fun i => (f.app ⊤).hom (a i))
     have h3 := Stacks.DeRham.FormsGenerators.formsSectionsIso_hom_smul_gen (f ≫ g) hV
-      (isAffineOpen_top S) (le_preimage_top (f ≫ g) V)
+      (AlgebraicGeometry.isAffineOpen_top S) (le_preimage_top (f ≫ g) V)
       (X.presheaf.map (homOfLE (le_top : V ≤ f ⁻¹ᵁ ⊤)).op ((f.app ⊤).hom c))
       (fun i => X.presheaf.map (homOfLE (le_top : V ≤ f ⁻¹ᵁ ⊤)).op ((f.app ⊤).hom (a i)))
-    have h4 := Stacks.DeRham.FormsGenerators.formsSectionsIso_hom_smul_gen g (isAffineOpen_top Y)
-      (isAffineOpen_top S) (le_preimage_top g ⊤) c a
+    have h4 := Stacks.DeRham.FormsGenerators.formsSectionsIso_hom_smul_gen g (AlgebraicGeometry.isAffineOpen_top Y)
+      (AlgebraicGeometry.isAffineOpen_top S) (le_preimage_top g ⊤) c a
     refine (congrArg (formsEquiv (f ≫ g) hV b) ((congrArg _ h1).trans h2)).trans ?_
     refine (formsEquiv_apply (f ≫ g) hV b _).trans (h3.trans ?_)
     refine Eq.trans ?_ (congrArg (Stacks.AlgebraicGeometry.AffineOpenDeRham.formsMap (baseMap g)
       (totalChartMap f g V) (chartMap f V) (baseMap_comp_chartMap f g V) b)
-        ((formsEquiv_apply g (isAffineOpen_top Y) b _).trans h4)).symm
+        ((formsEquiv_apply g (AlgebraicGeometry.isAffineOpen_top Y) b _).trans h4)).symm
     refine Eq.trans ?_ ((Stacks.AlgebraicGeometry.AffineOpenDeRham.formsMap_smul (baseMap g)
       (totalChartMap f g V) (chartMap f V) (baseMap_comp_chartMap f g V) b c _).trans
       (congrArg _ (Stacks.AlgebraicGeometry.AffineOpenDeRham.formsMap_ιMulti_d (baseMap g)
@@ -509,12 +511,12 @@ theorem formsEquiv_restrict_pullbackGlobalForm {V : X.Opens} (hV : IsAffineOpen 
 
 /-- The restriction to an affine open `V` of `X` of the pull-back of the global form corresponding
 to a Kähler form `ν`, read through `sectionsEquiv`, is the ring-level pull-back of `ν`. -/
-theorem formsEquiv_sectionsEquiv_base {V : X.Opens} (hV : IsAffineOpen V) (b : ℕ)
+theorem formsEquiv_sectionsEquiv_base {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (b : ℕ)
     (ν : ⋀[Γ(Y, ⊤)]^b ↑(CommRingCat.KaehlerDifferential (baseMap g))) :
     formsEquiv (f ≫ g) hV b (sectionsEquiv (f ≫ g) b V ((sectionsEquiv (f ≫ g) b V).symm
       ((Scheme.Hom.relativeDifferentialForms (f ≫ g) (b : ℤ)).presheaf.map
         (homOfLE (le_top : V ≤ ⊤)).op
-          (pullbackSection f g b ((formsEquiv g (isAffineOpen_top Y) b).symm ν))))) =
+          (pullbackSection f g b ((formsEquiv g (AlgebraicGeometry.isAffineOpen_top Y) b).symm ν))))) =
       Stacks.AlgebraicGeometry.AffineOpenDeRham.formsMap (baseMap g) (totalChartMap f g V)
         (chartMap f V) (baseMap_comp_chartMap f g V) b ν := by
   rw [LinearEquiv.apply_symm_apply, formsEquiv_restrict_pullbackGlobalForm,
@@ -525,3 +527,4 @@ end Base
 end AlgebraicGeometry.DeRhamKatzOdaCech
 
 end
+end Stacks

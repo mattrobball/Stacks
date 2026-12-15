@@ -28,15 +28,17 @@ predicate, as `AlgebraicGeometry.Stack.nonempty_inter_and_closure_inter_finiteTy
 * [Stacks Project, Tag 06G2](https://stacks.math.columbia.edu/tag/06G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {𝒳 : Stack.AlgebraicStacks.{u, w} B S hS}
 
@@ -69,3 +71,4 @@ theorem hasReducedInducedSubstacks_of_openSubstacks_of_reducedStructures
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

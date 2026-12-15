@@ -40,13 +40,15 @@ the globalization is that of `FormalGlueingSpacesHomSheafSizeBound`.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space.FormalGlueingSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0AF4, part (1).**  The functor of Stacks 0AF3 is an equivalence from algebraic
 spaces affine over `X` onto glueing triples whose maps `U' ⟶ U`, `V' ⟶ V` and `Y' ⟶ Y` are
@@ -71,3 +73,4 @@ theorem finiteGlueingFunctor_isEquivalence (D : FormalGlueingSituation B S hS) :
   isEquivalence_finiteGlueingFunctor_of_affineBaseEssSurj (affineBaseEssSurj B S hS) D
 
 end AlgebraicGeometry.Space.FormalGlueingSituation
+end Stacks

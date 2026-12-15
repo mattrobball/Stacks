@@ -63,15 +63,17 @@ that the unit law of Stacks 03LU can discharge the identity chart.
 * [Stacks Project, Tag 03LW](https://stacks.math.columbia.edu/tag/03LW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS) (A : SmallEtale B S hS X.obj)
 
 /-- The structure morphism of the identity chart of the algebraic space an étale scheme chart
@@ -117,8 +119,8 @@ transport of its inverse image on the chart space at the identity chart: the tra
 equivalence applied to the reading on the small étale site of the chart, and those two readings
 agree by `AlgebraicGeometry.Space.chartSmallEtaleRestrictionIdEtaleChartIso`. -/
 noncomputable def chartSchemeModuleIdEtaleChartIso
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
-    (hN : ((modulePullback B S hS (chartToSpace B S hS X A)).obj F).IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (chartToSpace B S hS X A)).obj F))) :
     chartSchemeModule B S hS X F hF A ≅
       chartSchemeModule B S hS (chartSpace B S hS X A)
         ((modulePullback B S hS (chartToSpace B S hS X A)).obj F) hN
@@ -140,12 +142,12 @@ Stacks 03LU along a chart, in the only case in which the chart restriction is a 
 along an identity chart; it is what lets a statement about the chart restriction on a chart of
 `X` be read as a statement about the represented algebraic space the chart carries. -/
 noncomputable def restrictToChartIsoChartSpaceIdEtaleChart
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     restrictToChart B S hS X.property F A ≅
       restrictToChartScheme B S hS (chartSpace B S hS X A).obj (chartSpace B S hS X A).property
         ((modulePullback B S hS (chartToSpace B S hS X A)).obj F)
         (idEtaleChart B S hS ((SmallEtale.toOver B S hS X.obj).obj A)) :=
-  have hN : ((modulePullback B S hS (chartToSpace B S hS X A)).obj F).IsQuasicoherentOnSite :=
+  have hN : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (chartToSpace B S hS X A)).obj F)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
       (chartToSpace B S hS X A) F hF
   restrictToChartIsoChartSchemeModule B S hS X F hF A ≪≫
@@ -157,3 +159,4 @@ noncomputable def restrictToChartIsoChartSpaceIdEtaleChart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

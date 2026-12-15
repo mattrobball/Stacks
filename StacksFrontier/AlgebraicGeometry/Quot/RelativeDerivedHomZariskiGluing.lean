@@ -45,6 +45,7 @@ pin the instance found for the derived category of the modules is a different on
 * [Stacks Project, Tag 0D66](https://stacks.math.columbia.edu/tag/0D66)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullbackDataTopos_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -52,7 +53,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe w u
 
@@ -133,8 +134,9 @@ end PullbackData
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The top open -/
 
@@ -283,7 +285,7 @@ theorem existsUnique_zarOpens_glue (K E : derivedModules B S hS X)
   let b : E' ≅ DerivedCategory.Qh.obj ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj J) :=
     (DerivedCategory.Q.objObjPreimageIso E').symm ≪≫ asIso (DerivedCategory.Q.map j) ≪≫
       ((DerivedCategory.quotientCompQhIso C).app J).symm
-  exact existsUnique_opensGlue_of_iso (zarRelHomIso f T h₀ K E a b) U (fun _ => le_top)
+  exact CategoryTheory.existsUnique_opensGlue_of_iso (zarRelHomIso f T h₀ K E a b) U (fun _ => le_top)
     (fun z hz => CategoryTheory.PullbackData.existsUnique_relHomFunctor_glue
       (modulePullbackDataTopos B S hS) (modulePullbackDataTopos_isCoherent B S hS)
       (derivedModulePullbackLeftDerived B S hS) (smallEtaleDerivedPullbackData_isCoherent B S hS)
@@ -396,3 +398,4 @@ theorem relativeDerivedHomRepresentableOfFibres_of_pushforwardBaseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

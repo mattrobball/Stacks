@@ -54,48 +54,48 @@ namespace AssociatedGraded
 variable {A : Type*} [CommRing A] (I : Ideal A)
 
 /-- The class in degree `n` of an element of `Iⁿ⁺¹` vanishes. -/
-theorem classOfPow_eq_zero {n : ℕ} {a : A} (ha : a ∈ I ^ n) (ha' : a ∈ I ^ (n + 1)) :
-    classOfPow I n ⟨a, ha⟩ = 0 := by
+theorem _root_.Stacks.AssociatedGraded.classOfPow_eq_zero {n : ℕ} {a : A} (ha : a ∈ I ^ n) (ha' : a ∈ I ^ (n + 1)) :
+    Stacks.AssociatedGraded.classOfPow I n ⟨a, ha⟩ = 0 := by
   change DFinsupp.single n _ = 0
   rw [DFinsupp.single_eq_zero]
   refine (Submodule.Quotient.mk_eq_zero _).2 ?_
-  change a ∈ power (M := A) I (n + 1)
-  rw [ring_power_eq]
+  change a ∈ Stacks.AssociatedGraded.power (M := A) I (n + 1)
+  rw [Stacks.AssociatedGraded.ring_power_eq]
   exact ha'
 
 /-- Two elements of `Iⁿ` congruent modulo `Iⁿ⁺¹` have the same class in degree `n`. -/
-theorem classOfPow_eq_of_sub_mem {n : ℕ} {a b : A} (ha : a ∈ I ^ n) (hb : b ∈ I ^ n)
-    (hab : a - b ∈ I ^ (n + 1)) : classOfPow I n ⟨a, ha⟩ = classOfPow I n ⟨b, hb⟩ := by
+theorem _root_.Stacks.AssociatedGraded.classOfPow_eq_of_sub_mem {n : ℕ} {a b : A} (ha : a ∈ I ^ n) (hb : b ∈ I ^ n)
+    (hab : a - b ∈ I ^ (n + 1)) : Stacks.AssociatedGraded.classOfPow I n ⟨a, ha⟩ = Stacks.AssociatedGraded.classOfPow I n ⟨b, hb⟩ := by
   rw [← sub_eq_zero, ← map_sub]
-  exact classOfPow_eq_zero I _ hab
+  exact Stacks.AssociatedGraded.classOfPow_eq_zero I _ hab
 
 /-- The map of associated graded rings induced by a ring homomorphism carries the class of `a` to
 the class of the image of `a`. -/
-theorem gradedRingMapOfRingHom_classOfPow {B : Type*} [CommRing B] (f : A →+* B)
+theorem _root_.Stacks.AssociatedGraded.gradedRingMapOfRingHom_classOfPow {B : Type*} [CommRing B] (f : A →+* B)
     {I' : Ideal B} (hI : I.map f ≤ I') (n : ℕ) (a : ↥(I ^ n)) :
-    gradedRingMapOfRingHom f hI (classOfPow I n a) =
-      classOfPow I' n ⟨f a, (Ideal.map_le_iff_le_comap.1 (Ideal.map_pow f I n ▸
+    Stacks.AssociatedGraded.gradedRingMapOfRingHom f hI (Stacks.AssociatedGraded.classOfPow I n a) =
+      Stacks.AssociatedGraded.classOfPow I' n ⟨f a, (Ideal.map_le_iff_le_comap.1 (Ideal.map_pow f I n ▸
         Ideal.pow_right_mono hI n)) a.property⟩ := by
-  change gradedRingMapOfRingHom f hI (DirectSum.of _ n _) = DirectSum.of _ n _
-  rw [gradedRingMapOfRingHom_of, pieceMapOfRingHom_mk]
+  change Stacks.AssociatedGraded.gradedRingMapOfRingHom f hI (DirectSum.of _ n _) = DirectSum.of _ n _
+  rw [Stacks.AssociatedGraded.gradedRingMapOfRingHom_of, Stacks.AssociatedGraded.pieceMapOfRingHom_mk]
 
 /-- The associated graded ring is spanned additively by the classes of elements of the powers. -/
-theorem induction_classOfPow {motive : gradedRing I → Prop} (zero : motive 0)
+theorem _root_.Stacks.AssociatedGraded.induction_classOfPow {motive : Stacks.AssociatedGraded.gradedRing I → Prop} (zero : motive 0)
     (add : ∀ x y, motive x → motive y → motive (x + y))
-    (cls : ∀ (n : ℕ) (a : ↥(I ^ n)), motive (classOfPow I n a)) (x : gradedRing I) :
+    (cls : ∀ (n : ℕ) (a : ↥(I ^ n)), motive (Stacks.AssociatedGraded.classOfPow I n a)) (x : Stacks.AssociatedGraded.gradedRing I) :
     motive x := by
   induction x using DirectSum.induction_on with
   | zero => exact zero
   | of n y =>
     induction y using Submodule.Quotient.induction_on with
-    | _ b => exact cls n ⟨b.val, by simpa only [ring_power_eq] using b.property⟩
+    | _ b => exact cls n ⟨b.val, by simpa only [Stacks.AssociatedGraded.ring_power_eq] using b.property⟩
   | add x y hx hy => exact add x y hx hy
 
 end AssociatedGraded
 
 namespace Stacks.Chow
 
-open AssociatedGraded
+open _root_.AssociatedGraded
 
 variable {A : Type*} [CommRing A] (I : Ideal A)
 
@@ -111,13 +111,13 @@ theorem X_mem_infinityChartIdeal_pow_one : (Polynomial.X : A[X]) ∈ infinityCha
   exact X_mem_infinityChartIdeal I
 
 /-- The class `s̄` of the coordinate `s` in degree one of `Gr_J(A[s])`. -/
-def infinityChartCoordinateClass : gradedRing (infinityChartIdeal I) :=
-  classOfPow (infinityChartIdeal I) 1 ⟨Polynomial.X, X_mem_infinityChartIdeal_pow_one I⟩
+def infinityChartCoordinateClass : AssociatedGraded.gradedRing (infinityChartIdeal I) :=
+  AssociatedGraded.classOfPow (infinityChartIdeal I) 1 ⟨Polynomial.X, X_mem_infinityChartIdeal_pow_one I⟩
 
 /-- **The comparison map `Gr_I(A)[T] ⟶ Gr_J(A[s])`**: the map of associated graded rings induced
 by `A ⟶ A[s]` on coefficients, and `T ↦ s̄`. -/
-def infinityChartGradedMap : (gradedRing I)[X] →+* gradedRing (infinityChartIdeal I) :=
-  eval₂RingHom (gradedRingMapOfRingHom C (map_C_le_infinityChartIdeal I))
+def infinityChartGradedMap : (AssociatedGraded.gradedRing I)[X] →+* AssociatedGraded.gradedRing (infinityChartIdeal I) :=
+  eval₂RingHom (AssociatedGraded.gradedRingMapOfRingHom C (map_C_le_infinityChartIdeal I))
     (infinityChartCoordinateClass I)
 
 /-- `a sʲ ∈ Jᵏ⁺ʲ` for `a ∈ Iᵏ`. -/
@@ -129,24 +129,24 @@ theorem C_mul_X_pow_mem {k : ℕ} {a : A} (ha : a ∈ I ^ k) (j : ℕ) :
 /-- The `j`-th power of the class of `s` is the class of `sʲ` in degree `j`. -/
 theorem infinityChartCoordinateClass_pow (j : ℕ) :
     infinityChartCoordinateClass I ^ j =
-      classOfPow (infinityChartIdeal I) j
+      AssociatedGraded.classOfPow (infinityChartIdeal I) j
         ⟨(Polynomial.X : A[X]) ^ j, X_pow_mem_pow_infinityChartIdeal I j⟩ := by
   induction j with
   | zero =>
     rw [pow_zero]
     rfl
   | succ j ih =>
-    rw [pow_succ, ih, infinityChartCoordinateClass, ← classOfPow_mul]
-    exact classOfPow_congr _ rfl (by exact (pow_succ _ _).symm)
+    rw [pow_succ, ih, infinityChartCoordinateClass, ← AssociatedGraded.classOfPow_mul]
+    exact AssociatedGraded.classOfPow_congr _ rfl (by exact (pow_succ _ _).symm)
 
 /-- **On the monomial `ā Tʲ`, `a ∈ Iᵏ`, the comparison map is the class of `a sʲ` in degree
 `k + j`.** -/
 theorem infinityChartGradedMap_monomial_classOfPow (j k : ℕ) (a : ↥(I ^ k)) :
-    infinityChartGradedMap I (monomial j (classOfPow I k a)) =
-      classOfPow (infinityChartIdeal I) (k + j)
+    infinityChartGradedMap I (monomial j (AssociatedGraded.classOfPow I k a)) =
+      AssociatedGraded.classOfPow (infinityChartIdeal I) (k + j)
         ⟨C a.val * (Polynomial.X : A[X]) ^ j, C_mul_X_pow_mem I a.property j⟩ := by
   rw [infinityChartGradedMap, coe_eval₂RingHom, eval₂_monomial,
-    gradedRingMapOfRingHom_classOfPow, infinityChartCoordinateClass_pow, ← classOfPow_mul]
+    AssociatedGraded.gradedRingMapOfRingHom_classOfPow, infinityChartCoordinateClass_pow, ← AssociatedGraded.classOfPow_mul]
 
 /-- The `j`-th coefficient of an element of `Jⁿ` lies in `Iⁿ⁻ʲ`. -/
 theorem coeff_mem_pow_sub {n : ℕ} {f : A[X]} (hf : f ∈ infinityChartIdeal I ^ n) (j : ℕ) :
@@ -155,9 +155,9 @@ theorem coeff_mem_pow_sub {n : ℕ} {f : A[X]} (hf : f ∈ infinityChartIdeal I 
 
 /-- The degree-`n` piece of the inverse comparison, on representatives: `f ∈ Jⁿ` goes to
 `∑_{j ≤ n} (class of the coefficient of sʲ in degree n - j) Tʲ`. -/
-def infinityChartGradedInvRep (n : ℕ) : ↥(infinityChartIdeal I ^ n) →+ (gradedRing I)[X] where
+def infinityChartGradedInvRep (n : ℕ) : ↥(infinityChartIdeal I ^ n) →+ (AssociatedGraded.gradedRing I)[X] where
   toFun f := ∑ j ∈ Finset.range (n + 1),
-    monomial j (classOfPow I (n - j) ⟨(f : A[X]).coeff j, coeff_mem_pow_sub I f.property j⟩)
+    monomial j (AssociatedGraded.classOfPow I (n - j) ⟨(f : A[X]).coeff j, coeff_mem_pow_sub I f.property j⟩)
   map_zero' := by
     refine Finset.sum_eq_zero fun j _ => ?_
     have h : (⟨((0 : ↥(infinityChartIdeal I ^ n)) : A[X]).coeff j,
@@ -174,14 +174,14 @@ def infinityChartGradedInvRep (n : ℕ) : ↥(infinityChartIdeal I ^ n) →+ (gr
 theorem infinityChartGradedInvRep_apply (n : ℕ) (f : ↥(infinityChartIdeal I ^ n)) :
     infinityChartGradedInvRep I n f = ∑ j ∈ Finset.range (n + 1),
       monomial j
-          (classOfPow I (n - j) ⟨(f : A[X]).coeff j, coeff_mem_pow_sub I f.property j⟩) := rfl
+          (AssociatedGraded.classOfPow I (n - j) ⟨(f : A[X]).coeff j, coeff_mem_pow_sub I f.property j⟩) := rfl
 
 /-- `infinityChartGradedInvRep` kills `Jⁿ⁺¹`. -/
 theorem infinityChartGradedInvRep_eq_zero {n : ℕ} (f : ↥(infinityChartIdeal I ^ n))
     (hf : (f : A[X]) ∈ infinityChartIdeal I ^ (n + 1)) : infinityChartGradedInvRep I n f = 0 := by
   rw [infinityChartGradedInvRep_apply]
   refine Finset.sum_eq_zero fun j hj => ?_
-  rw [classOfPow_eq_zero I _ ?_, map_zero]
+  rw [AssociatedGraded.classOfPow_eq_zero I _ ?_, map_zero]
   have := coeff_mem_pow_sub I hf j
   rwa [show n + 1 - j = n - j + 1 by
     have := Finset.mem_range.1 hj
@@ -189,7 +189,7 @@ theorem infinityChartGradedInvRep_eq_zero {n : ℕ} (f : ↥(infinityChartIdeal 
 
 /-- The degree-`n` piece of the inverse comparison `Jⁿ/Jⁿ⁺¹ ⟶ Gr_I(A)[T]`. -/
 def infinityChartGradedInvPiece (n : ℕ) :
-    piece (M := A[X]) (infinityChartIdeal I) n →+ (gradedRing I)[X] :=
+    AssociatedGraded.piece (M := A[X]) (infinityChartIdeal I) n →+ (AssociatedGraded.gradedRing I)[X] :=
   AddMonoidHom.mk'
     (fun c => Quotient.liftOn c
       (fun y => infinityChartGradedInvRep I n
@@ -197,9 +197,9 @@ def infinityChartGradedInvPiece (n : ℕ) :
       (by
         intro y z hyz
         have h : ((y : A[X]) - (z : A[X])) ∈
-            power (M := A[X]) (infinityChartIdeal I) (n + 1) :=
-          (Submodule.Quotient.eq ((power (M := A[X]) (infinityChartIdeal I) (n + 1)).comap
-            (Submodule.subtype (power (M := A[X]) (infinityChartIdeal I) n)))).mp
+            AssociatedGraded.power (M := A[X]) (infinityChartIdeal I) (n + 1) :=
+          (Submodule.Quotient.eq ((AssociatedGraded.power (M := A[X]) (infinityChartIdeal I) (n + 1)).comap
+            (Submodule.subtype (AssociatedGraded.power (M := A[X]) (infinityChartIdeal I) n)))).mp
             (Quotient.sound hyz)
         rw [← sub_eq_zero, ← map_sub]
         exact infinityChartGradedInvRep_eq_zero I _ (mem_pow_of_mem_associatedGradedPower h)))
@@ -216,12 +216,12 @@ def infinityChartGradedInvPiece (n : ℕ) :
           rfl)
 
 /-- **The inverse comparison `Gr_J(A[s]) ⟶ Gr_I(A)[T]`**, as an additive map. -/
-def infinityChartGradedInv : gradedRing (infinityChartIdeal I) →+ (gradedRing I)[X] :=
+def infinityChartGradedInv : AssociatedGraded.gradedRing (infinityChartIdeal I) →+ (AssociatedGraded.gradedRing I)[X] :=
   DirectSum.toAddMonoid (infinityChartGradedInvPiece I)
 
 /-- The inverse `Gr_J(A[s]) ⟶ Gr_I(A)[T]` on the class of a representative. -/
 theorem infinityChartGradedInv_classOfPow (n : ℕ) (f : ↥(infinityChartIdeal I ^ n)) :
-    infinityChartGradedInv I (classOfPow (infinityChartIdeal I) n f) =
+    infinityChartGradedInv I (AssociatedGraded.classOfPow (infinityChartIdeal I) n f) =
       infinityChartGradedInvRep I n f := by
   change DirectSum.toAddMonoid _ (DirectSum.of _ n _) = _
   rw [DirectSum.toAddMonoid_of]
@@ -256,7 +256,7 @@ theorem C_coeff_mul_X_pow_mem {n : ℕ} {f : A[X]} (hf : f ∈ infinityChartIdea
   · exact zero_mem _
 
 /-- `Gr_I(A)[T] ⟶ Gr_J(A[s])` is a left inverse of `infinityChartGradedInv`. -/
-theorem infinityChartGradedMap_comp_inv (x : gradedRing (infinityChartIdeal I)) :
+theorem infinityChartGradedMap_comp_inv (x : AssociatedGraded.gradedRing (infinityChartIdeal I)) :
     infinityChartGradedMap I (infinityChartGradedInv I x) = x := by
   induction x using AssociatedGraded.induction_classOfPow with
   | zero => rw [map_zero, map_zero]
@@ -265,13 +265,13 @@ theorem infinityChartGradedMap_comp_inv (x : gradedRing (infinityChartIdeal I)) 
     rw [infinityChartGradedInv_classOfPow]
     rw [infinityChartGradedInvRep_apply, map_sum]
     have key : ∀ j ∈ Finset.range (n + 1),
-        infinityChartGradedMap I (monomial j (classOfPow I (n - j)
+        infinityChartGradedMap I (monomial j (AssociatedGraded.classOfPow I (n - j)
           ⟨(f : A[X]).coeff j, coeff_mem_pow_sub I f.property j⟩)) =
-        classOfPow (infinityChartIdeal I) n ⟨C ((f : A[X]).coeff j) * (Polynomial.X : A[X]) ^ j,
+        AssociatedGraded.classOfPow (infinityChartIdeal I) n ⟨C ((f : A[X]).coeff j) * (Polynomial.X : A[X]) ^ j,
           C_coeff_mul_X_pow_mem I f.property j⟩ := by
       intro j hj
       rw [infinityChartGradedMap_monomial_classOfPow]
-      exact classOfPow_congr _ (by have := Finset.mem_range.1 hj; omega) (by rfl)
+      exact AssociatedGraded.classOfPow_congr _ (by have := Finset.mem_range.1 hj; omega) (by rfl)
     rw [Finset.sum_congr rfl key, ← map_sum]
     have hs : (∑ j ∈ Finset.range (n + 1), (⟨C ((f : A[X]).coeff j) * Polynomial.X ^ j,
         C_coeff_mul_X_pow_mem I f.property j⟩ : ↥(infinityChartIdeal I ^ n))) =
@@ -281,10 +281,10 @@ theorem infinityChartGradedMap_comp_inv (x : gradedRing (infinityChartIdeal I)) 
     have h := sub_sum_range_mem I (n := n) (f : A[X])
     rw [← neg_mem_iff, neg_sub] at h
     rw [hs]
-    exact classOfPow_eq_of_sub_mem _ _ f.property h
+    exact AssociatedGraded.classOfPow_eq_of_sub_mem _ _ f.property h
 
 /-- `infinityChartGradedInv` is a left inverse of `Gr_I(A)[T] ⟶ Gr_J(A[s])`. -/
-theorem infinityChartGradedInv_comp_map (p : (gradedRing I)[X]) :
+theorem infinityChartGradedInv_comp_map (p : (AssociatedGraded.gradedRing I)[X]) :
     infinityChartGradedInv I (infinityChartGradedMap I p) = p := by
   induction p using Polynomial.induction_on' with
   | add p q hp hq => rw [map_add, map_add, hp, hq]
@@ -296,11 +296,11 @@ theorem infinityChartGradedInv_comp_map (p : (gradedRing I)[X]) :
       rw [infinityChartGradedMap_monomial_classOfPow, infinityChartGradedInv_classOfPow]
       rw [infinityChartGradedInvRep_apply, Finset.sum_eq_single j]
       · congr 1
-        refine classOfPow_congr _ (by omega) ?_
+        refine AssociatedGraded.classOfPow_congr _ (by omega) ?_
         change (C (a : A) * Polynomial.X ^ j).coeff j = (a : A)
         rw [coeff_C_mul_X_pow, ite_eq_left rfl]
       · intro l _ hl
-        rw [classOfPow_eq_zero I _ (by
+        rw [AssociatedGraded.classOfPow_eq_zero I _ (by
           rw [coeff_C_mul_X_pow, ite_eq_right hl]
           exact zero_mem _), monomial_zero_right]
       · intro hj
@@ -312,12 +312,12 @@ theorem bijective_infinityChartGradedMap : Function.Bijective (infinityChartGrad
     Function.RightInverse.surjective (infinityChartGradedMap_comp_inv I)⟩
 
 /-- **`Gr_J(A[s]) = Gr_I(A)[T]`, as rings**, `T` corresponding to the class `s̄` of `s`. -/
-def infinityChartGradedEquiv : (gradedRing I)[X] ≃+* gradedRing (infinityChartIdeal I) :=
+def infinityChartGradedEquiv : (AssociatedGraded.gradedRing I)[X] ≃+* AssociatedGraded.gradedRing (infinityChartIdeal I) :=
   RingEquiv.ofBijective (infinityChartGradedMap I) (bijective_infinityChartGradedMap I)
 
 /-- `infinityChartGradedEquiv` is `infinityChartGradedMap`. -/
 @[simp]
-theorem infinityChartGradedEquiv_apply (p : (gradedRing I)[X]) :
+theorem infinityChartGradedEquiv_apply (p : (AssociatedGraded.gradedRing I)[X]) :
     infinityChartGradedEquiv I p = infinityChartGradedMap I p := rfl
 
 end Stacks.Chow
@@ -426,19 +426,19 @@ end Stacks.SymmetricAway
 
 namespace Stacks.Blowup
 
-open AssociatedGraded TensorProduct
+open _root_.AssociatedGraded _root_.TensorProduct
 
 variable {R : Type*} [CommRing R] (J : Ideal R)
 
 /-- The degree-`n` piece of `R[Jt] ⟶ Gr_J(R)`: the class of the coefficient. -/
-def reesPieceToGraded (n : ℕ) : reesGrading J n →+ gradedRing J :=
-  (classOfPow J n).comp (reesGradingEquivPow J n).symm.toLinearMap.toAddMonoidHom
+def reesPieceToGraded (n : ℕ) : reesGrading J n →+ AssociatedGraded.gradedRing J :=
+  (AssociatedGraded.classOfPow J n).comp (reesGradingEquivPow J n).symm.toLinearMap.toAddMonoidHom
 
 /-- The degree-`n` part of `reesToGraded` on an element. -/
 theorem reesPieceToGraded_apply (n : ℕ) (f : reesGrading J n) :
     reesPieceToGraded J n f =
-      classOfPow J n ⟨((f : reesAlgebra J) : R[X]).coeff n, (f : reesAlgebra J).property n⟩ :=
-  congrArg (classOfPow J n) (Subtype.ext (coe_reesGradingEquivPow_symm J f))
+      AssociatedGraded.classOfPow J n ⟨((f : reesAlgebra J) : R[X]).coeff n, (f : reesAlgebra J).property n⟩ :=
+  congrArg (AssociatedGraded.classOfPow J n) (Subtype.ext (coe_reesGradingEquivPow_symm J f))
 
 /-- The leading coefficient of a product of homogeneous elements of the Rees algebra. -/
 theorem coeff_mul_of_mem {i j : ℕ} {a b : reesAlgebra J} (ha : a ∈ reesGrading J i)
@@ -450,25 +450,25 @@ theorem coeff_mul_of_mem {i j : ℕ} {a b : reesAlgebra J} (ha : a ∈ reesGradi
 
 
 /-- `R[Jt] ⟶ Gr_J(R)` on the direct sum of the homogeneous pieces of the Rees algebra. -/
-def reesSumToGraded : (DirectSum ℕ fun n => reesGrading J n) →+* gradedRing J :=
+def reesSumToGraded : (DirectSum ℕ fun n => reesGrading J n) →+* AssociatedGraded.gradedRing J :=
   DirectSum.toSemiring (reesPieceToGraded J)
     ((reesPieceToGraded_apply J 0 _).trans
-      ((classOfPow_congr J rfl (by exact AddMonoidAlgebra.coeff_one_zero)).trans
+      ((AssociatedGraded.classOfPow_congr J rfl (by exact AddMonoidAlgebra.coeff_one_zero)).trans
         (AssociatedGraded.classOfPow_zero_one J (by simp))))
     (fun {i j} a b => by
       rw [reesPieceToGraded_apply, reesPieceToGraded_apply, reesPieceToGraded_apply,
-        ← classOfPow_mul]
-      exact classOfPow_congr J rfl (by exact coeff_mul_of_mem J a.property b.property))
+        ← AssociatedGraded.classOfPow_mul]
+      exact AssociatedGraded.classOfPow_congr J rfl (by exact coeff_mul_of_mem J a.property b.property))
 
 /-- **The quotient map `R[Jt] ⟶ Gr_J(R)`** of the Rees algebra onto the associated graded ring,
 `a tⁿ ↦` the class of `a ∈ Jⁿ` in degree `n`. -/
-def reesToGraded : reesAlgebra J →+* gradedRing J :=
+def reesToGraded : reesAlgebra J →+* AssociatedGraded.gradedRing J :=
   (reesSumToGraded J).comp (DirectSum.decomposeRingEquiv (reesGrading J)).toRingHom
 
 /-- `R[Jt] ⟶ Gr_J(R)` on a homogeneous element of degree `n`. -/
 theorem reesToGraded_of_mem {n : ℕ} {f : reesAlgebra J} (hf : f ∈ reesGrading J n) :
     reesToGraded J f =
-      classOfPow J n ⟨((f : reesAlgebra J) : R[X]).coeff n, f.property n⟩ := by
+      AssociatedGraded.classOfPow J n ⟨((f : reesAlgebra J) : R[X]).coeff n, f.property n⟩ := by
   change reesSumToGraded J (DirectSum.decompose (reesGrading J) f) = _
   rw [DirectSum.decompose_of_mem _ hf, reesSumToGraded, DirectSum.toSemiring_of,
     reesPieceToGraded_apply]
@@ -476,21 +476,21 @@ theorem reesToGraded_of_mem {n : ℕ} {f : reesAlgebra J} (hf : f ∈ reesGradin
 /-- `R[Jt] ⟶ Gr_J(R)` on the monomial `a tⁿ`, `a ∈ Jⁿ`. -/
 theorem reesToGraded_monomial (n : ℕ) (a : ↥(J ^ n)) :
     reesToGraded J ⟨monomial n (a : R), reesAlgebra.monomial_mem.mpr a.property⟩ =
-        classOfPow J n a :=
+        AssociatedGraded.classOfPow J n a :=
   (reesToGraded_of_mem J (reesMonomial J n a).property).trans
-    (classOfPow_congr J rfl (by exact coeff_monomial_same _ _))
+    (AssociatedGraded.classOfPow_congr J rfl (by exact coeff_monomial_same _ _))
 
 /-- The ring map `R ⟶ Gr_J(R)` onto the degree-zero part. -/
-def gradeZeroRingHom : R →+* gradedRing J :=
-  (SetLike.GradeZero.subring (grading J)).subtype.comp (gradeZeroHom J)
+def gradeZeroRingHom : R →+* AssociatedGraded.gradedRing J :=
+  (SetLike.GradeZero.subring (AssociatedGraded.grading J)).subtype.comp (AssociatedGraded.gradeZeroHom J)
 
 /-- `gradeZeroRingHom` is the inclusion of the class in degree zero. -/
 theorem gradeZeroRingHom_apply (r : R) :
-    gradeZeroRingHom J r = DirectSum.of (fun n => piece (M := R) J n) 0 (gradeZeroMk J r) := rfl
+    gradeZeroRingHom J r = DirectSum.of (fun n => AssociatedGraded.piece (M := R) J n) 0 (AssociatedGraded.gradeZeroMk J r) := rfl
 
 /-- `gradeZeroRingHom` is the class in degree zero. -/
 theorem gradeZeroRingHom_eq_classOfPow (r : R) :
-    gradeZeroRingHom J r = classOfPow J 0 ⟨r, by simp⟩ := rfl
+    gradeZeroRingHom J r = AssociatedGraded.classOfPow J 0 ⟨r, by simp⟩ := rfl
 
 /-- `reesToGraded` on scalars. -/
 theorem reesToGraded_algebraMap (r : R) :
@@ -504,10 +504,10 @@ variable {S : Type*} [CommRing S] [Algebra R S]
 
 /-- The ring map `S ⟶ Gr_J(R)` of a quotient `S` of `R` by an ideal contained in `J`. -/
 def quotientToGraded (hsurj : Function.Surjective (algebraMap R S))
-    (hker : RingHom.ker (algebraMap R S) ≤ J) : S →+* gradedRing J :=
+    (hker : RingHom.ker (algebraMap R S) ≤ J) : S →+* AssociatedGraded.gradedRing J :=
   (algebraMap R S).liftOfSurjective hsurj ⟨gradeZeroRingHom J, fun r hr => by
     rw [RingHom.mem_ker, gradeZeroRingHom_apply]
-    rw [(gradeZeroMk_eq_zero_iff J r).2 (hker hr), map_zero]⟩
+    rw [(AssociatedGraded.gradeZeroMk_eq_zero_iff J r).2 (hker hr), map_zero]⟩
 
 /-- `quotientToGraded` on the image of a scalar. -/
 theorem quotientToGraded_algebraMap (hsurj : Function.Surjective (algebraMap R S))
@@ -518,7 +518,7 @@ theorem quotientToGraded_algebraMap (hsurj : Function.Surjective (algebraMap R S
 /-- **The map `S ⊗_R R[Jt] ⟶ C`** induced by the quotient map of the Rees algebra followed by a
 ring map `ψ : Gr_J(R) ⟶ C`, for an `R`-algebra `S` which is a quotient of `R` by an ideal
 contained in `J`. -/
-def baseChangeReesToGraded {C : Type*} [CommRing C] (ψ : gradedRing J →+* C)
+def baseChangeReesToGraded {C : Type*} [CommRing C] (ψ : AssociatedGraded.gradedRing J →+* C)
     (hsurj : Function.Surjective (algebraMap R S)) (hker : RingHom.ker (algebraMap R S) ≤ J) :
     S ⊗[R] reesAlgebra J →+* C :=
   letI : Algebra R C := (ψ.comp (gradeZeroRingHom J)).toAlgebra
@@ -532,7 +532,7 @@ def baseChangeReesToGraded {C : Type*} [CommRing C] (ψ : gradedRing J →+* C)
     (fun _ _ => Commute.all _ _)).toRingHom
 
 /-- `baseChangeReesToGraded` on a pure tensor. -/
-theorem baseChangeReesToGraded_tmul {C : Type*} [CommRing C] (ψ : gradedRing J →+* C)
+theorem baseChangeReesToGraded_tmul {C : Type*} [CommRing C] (ψ : AssociatedGraded.gradedRing J →+* C)
     (hsurj : Function.Surjective (algebraMap R S)) (hker : RingHom.ker (algebraMap R S) ≤ J)
     (s : S) (f : reesAlgebra J) :
     baseChangeReesToGraded J ψ hsurj hker (s ⊗ₜ f) =
@@ -540,7 +540,7 @@ theorem baseChangeReesToGraded_tmul {C : Type*} [CommRing C] (ψ : gradedRing J 
 
 
 /-- `baseChangeReesToGraded ψ` is `baseChangeReesToGraded id` followed by `ψ`. -/
-theorem baseChangeReesToGraded_eq_comp {C : Type*} [CommRing C] (ψ : gradedRing J →+* C)
+theorem baseChangeReesToGraded_eq_comp {C : Type*} [CommRing C] (ψ : AssociatedGraded.gradedRing J →+* C)
     (hsurj : Function.Surjective (algebraMap R S)) (hker : RingHom.ker (algebraMap R S) ≤ J) :
     baseChangeReesToGraded J ψ hsurj hker =
       ψ.comp (baseChangeReesToGraded J (RingHom.id _) hsurj hker) := by
@@ -587,17 +587,17 @@ theorem gradedToBaseChangeRep_eq_zero (hJ : J ≤ RingHom.ker (algebraMap R S)) 
 
 /-- The degree-`n` piece of the inverse of `S ⊗_R R[Jt] ⟶ Gr_J(R)`. -/
 def gradedToBaseChangePiece (hJ : J ≤ RingHom.ker (algebraMap R S)) (n : ℕ) :
-    piece (M := R) J n →+ S ⊗[R] reesAlgebra J :=
+    AssociatedGraded.piece (M := R) J n →+ S ⊗[R] reesAlgebra J :=
   AddMonoidHom.mk'
     (fun c => Quotient.liftOn c
-      (fun y => gradedToBaseChangeRep J n ⟨(y : R), by simpa only [ring_power_eq] using y.property⟩)
+      (fun y => gradedToBaseChangeRep J n ⟨(y : R), by simpa only [AssociatedGraded.ring_power_eq] using y.property⟩)
       (by
         intro y z hyz
-        have h : ((y : R) - (z : R)) ∈ power (M := R) J (n + 1) :=
-          (Submodule.Quotient.eq ((power (M := R) J (n + 1)).comap
-            (Submodule.subtype (power (M := R) J n)))).mp (Quotient.sound hyz)
+        have h : ((y : R) - (z : R)) ∈ AssociatedGraded.power (M := R) J (n + 1) :=
+          (Submodule.Quotient.eq ((AssociatedGraded.power (M := R) J (n + 1)).comap
+            (Submodule.subtype (AssociatedGraded.power (M := R) J n)))).mp (Quotient.sound hyz)
         rw [← sub_eq_zero, ← map_sub]
-        have h' : ((y : R) - (z : R)) ∈ J ^ (n + 1) := by simpa only [ring_power_eq] using h
+        have h' : ((y : R) - (z : R)) ∈ J ^ (n + 1) := by simpa only [AssociatedGraded.ring_power_eq] using h
         exact gradedToBaseChangeRep_eq_zero J hJ _ h'))
     (by
       intro c d
@@ -612,12 +612,12 @@ def gradedToBaseChangePiece (hJ : J ≤ RingHom.ker (algebraMap R S)) (n : ℕ) 
 
 /-- **The inverse of `S ⊗_R R[Jt] ⟶ Gr_J(R)`**, as an additive map, `ā ↦ 1 ⊗ a tⁿ`. -/
 def gradedToBaseChange (hJ : J ≤ RingHom.ker (algebraMap R S)) :
-    gradedRing J →+ S ⊗[R] reesAlgebra J :=
+    AssociatedGraded.gradedRing J →+ S ⊗[R] reesAlgebra J :=
   DirectSum.toAddMonoid (gradedToBaseChangePiece J hJ)
 
 /-- `gradedToBaseChange` on the class of a representative. -/
 theorem gradedToBaseChange_classOfPow (hJ : J ≤ RingHom.ker (algebraMap R S)) (n : ℕ)
-    (a : ↥(J ^ n)) : gradedToBaseChange J hJ (classOfPow J n a) = gradedToBaseChangeRep J n a := by
+    (a : ↥(J ^ n)) : gradedToBaseChange J hJ (AssociatedGraded.classOfPow J n a) = gradedToBaseChangeRep J n a := by
   change DirectSum.toAddMonoid _ (DirectSum.of _ n _) = _
   rw [DirectSum.toAddMonoid_of]
   rfl

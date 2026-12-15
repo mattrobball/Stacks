@@ -27,6 +27,7 @@ localization of `A` at a submonoid `M` of nonzero elements. Then the integral cl
 * [Stacks Project, Tag 09IL](https://stacks.math.columbia.edu/tag/09IL)
 -/
 
+namespace Stacks
 public section
 
 universe t u v w
@@ -70,6 +71,7 @@ theorem isLocalization_integralClosure_primeCompl {A : Type u} {A' : Type v}
   exact p.zero_mem
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- In the situation of `isLocalization_integralClosure_primeCompl`, let `T` be an algebra over
 both integral closures, compatibly, and let `q` be a prime of `T`. If the localization
@@ -104,3 +106,4 @@ theorem formallySmoothNAdic_localRingHom_integralClosure_primeCompl {A : Type u}
 end RingHom
 
 end
+end Stacks

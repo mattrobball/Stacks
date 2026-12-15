@@ -31,30 +31,32 @@ over which `H` has a global presentation.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v v' w m
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A covering sieve of the fppf site of a category fibred in groupoids covers the points of the
 underlying scheme by flat, locally finitely presented arrows.** Every point of the scheme under
 `x` is in the image of the scheme under the source of some arrow of the sieve whose underlying
 morphism of schemes is flat and locally of finite presentation. -/
 theorem exists_mem_range_of_mem_associatedTopology_fppf {X : Type v} [Category.{v'} X]
-    (p : X ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) {x : X} {T : Sieve x}
+    (p : X ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x : X} {T : Sieve x}
     (hT : T ∈ associatedTopology B S hS p B.topology x)
     (t : (BigFppfOver.toScheme B S hS).obj (p.obj x)) :
     ∃ (z : X) (g : z ⟶ x), T g ∧
-      Flat ((BigFppfOver.toScheme B S hS).map (p.map g)) ∧
-      LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (p.map g)) ∧
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (p.map g)) ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (p.map g)) ∧
       t ∈ Set.range ((BigFppfOver.toScheme B S hS).map (p.map g)) := by
   obtain ⟨E, hE, hle⟩ := exists_chosenCovering_le_of_mem_associatedTopology B S hS p
     B.topology
-    (fun F => (∀ i, Flat ((BigFppfOver.toScheme B S hS).map (F.2.f i)) ∧
-        LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (F.2.f i))) ∧
+    (fun F => (∀ i, AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (F.2.f i)) ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (F.2.f i))) ∧
       ∀ t : (BigFppfOver.toScheme B S hS).obj F.1, ∃ i,
         t ∈ Set.range ((BigFppfOver.toScheme B S hS).map (F.2.f i)))
     (fun U R hR => by
@@ -80,13 +82,13 @@ underlying schemes, from a flat object `y` over an affine scheme with an arrow t
 which `H` has a global presentation. -/
 theorem exists_flat_lfp_affine_presented
     {R : Sheaf (topology B S hS 𝒳) RingCat.{u}} (H : SheafOfModules.{m} R)
-    (hH : H.IsQuasicoherentOnSite) (x₀ : 𝒳.val.val.obj) (hx₀ : flatObject B S hS 𝒳.val x₀)
+    (hH : (SheafOfModules.IsQuasicoherentOnSite H)) (x₀ : 𝒳.val.val.obj) (hx₀ : flatObject B S hS 𝒳.val x₀)
     (t : (BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x₀)) :
     ∃ (y V : FlatFppf B S hS 𝒳) (_ : y ⟶ V) (g : y.obj ⟶ x₀),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y.obj)) ∧
-      (H.over V).HasGlobalPresentation ∧
-      Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map g)) ∧
-      LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map g)) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y.obj)) ∧
+      (SheafOfModules.HasGlobalPresentation (H.over V)) ∧
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map g)) ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map g)) ∧
       t ∈ Set.range ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map g)) := by
   let X₀ : FlatFppf B S hS 𝒳 := ⟨x₀, hx₀⟩
   obtain ⟨I, V, fV, hcov, hpres⟩ := hH.locally_hasGlobalPresentation X₀
@@ -101,16 +103,17 @@ theorem exists_flat_lfp_affine_presented
   have hopen' : _root_.AlgebraicGeometry.IsOpenImmersion
       ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map g')) := hopen
   let G := l ≫ (objectProperty B S hS 𝒳).ι.map (m ≫ fV i)
-  obtain ⟨hflat', hlfp'⟩ : Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map (g' ≫ G))) ∧
-      LocallyOfFinitePresentation
+  obtain ⟨hflat', hlfp'⟩ : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map (g' ≫ G))) ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation
         ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map (g' ≫ G))) := by
     rw [Functor.map_comp, Functor.map_comp]
     exact ⟨inferInstance, inferInstance⟩
   refine ⟨⟨y', flatObject_of_flat B S hS 𝒳 (g' ≫ G) hflat' hx₀⟩, V i,
     ObjectProperty.homMk (g' ≫ l ≫ m.hom), g' ≫ G, haff, hpres i,
     hflat', hlfp', s', ?_⟩
-  rw [Functor.map_comp, Functor.map_comp, Scheme.Hom.comp_apply, hs', hs]
+  rw [Functor.map_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hs', hs]
 
 end FlatFppf
 
 end AlgebraicGeometry.Stack
+end Stacks

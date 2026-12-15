@@ -38,15 +38,17 @@ whose space of points `|X|` has finitely many irreducible components, that
 * [Stacks Project, Tag 0GUL](https://stacks.math.columbia.edu/tag/0GUL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -69,7 +71,7 @@ monomorphisms covering it (`AlgebraicGeometry.Space.IsEtaleSectionClosed`), such
 surjective and finite étale over the quasi-compact dense open `U`. Then a closed subspace of
 finite presentation `T ⊇ C` of `P` is a scheme `Y`, and `Y ⟶ X` is a cover as in clause (1) of
 Stacks 0GUN, over the same `U`, factoring Zariski locally through `p`. -/
-theorem exists_finiteSchemeCover_of_isEtaleSectionClosed (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_finiteSchemeCover_of_isEtaleSectionClosed (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hXqc : IsQuasiCompactSpace B S hS X) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X)
     (P : AlgebraicSpaces B S hS) (q : P.obj ⟶ X) (hqa : IsAffineHom B S hS q)
@@ -87,9 +89,9 @@ theorem exists_finiteSchemeCover_of_isEtaleSectionClosed (hZ : B.Contains (⊤_ 
     (hCUet : IsEtale B S hS (pullback.fst U.ι (C.val.ι ≫ q)))
     {Zt : BigFppfOver B S hS} [CompactSpace ((BigFppfOver.toScheme B S hS).obj Zt)]
     (ψ : yoneda.obj Zt ⟶ P.obj)
-    (hψ : MorphismProperty.presheaf (MorphismProperty.inverseImage @Etale
+    (hψ : MorphismProperty.presheaf (MorphismProperty.inverseImage @AlgebraicGeometry.Etale
       (BigFppfOver.toScheme B S hS)) ψ)
-    (Jt : ((BigFppfOver.toScheme B S hS).obj Zt).IdealSheafData) (hJt : Jt.IsFiniteType)
+    (Jt : ((BigFppfOver.toScheme B S hS).obj Zt).IdealSheafData) (hJt : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType Jt))
     (hJtC : Jt ≤ chartKer B S hS P C ψ)
     (hfinT : ∀ T : ClosedSubspaces B S hS P.obj, Jt ≤ chartKer B S hS P T ψ →
       IsFinite B S hS (T.val.ι ≫ q)) :
@@ -104,8 +106,8 @@ theorem exists_finiteSchemeCover_of_isEtaleSectionClosed (hZ : B.Contains (⊤_ 
   -- The chart over `U`, and the ideal of `C` on it.
   obtain ⟨U₀, Ũ, u₀, π, φ, hφΩ, -, hŨaff, hπ, -, hsq, hφ, hloc⟩ :=
     exists_chart_over_openSubspace B S hS hX P q hqa hqfp.1 U hU hUqc
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj Ũ) := hŨaff
-  have hJ : (chartKer B S hS P C φ).IsFiniteType :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Ũ) := hŨaff
+  have hJ : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (chartKer B S hS P C φ)) :=
     isFiniteType_chartKer_of_isEtale_pullback_fst B S hS hX P q U hU u₀ π φ hπ hsq C hCUet
   -- Two chart conditions: agreement with `C` over `U`, and the finiteness certificate.
   let Uc : Fin 2 → BigFppfOver B S hS := Fin.cons Ũ fun _ => Zt
@@ -169,12 +171,12 @@ surjective, finite étale over the quasi-compact dense open `U`, and factors thr
 neighbourhood of every point of `C`. Then a closed subspace of finite presentation `T ⊇ C` of `P`
 is a scheme `Y`, and `Y ⟶ X` is a cover as in clause (1) of Stacks 0GUN, over the same `U`,
 factoring Zariski locally through `p`. -/
-theorem exists_finiteSchemeCover_of_closedSubspace (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_finiteSchemeCover_of_closedSubspace (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hXqc : IsQuasiCompactSpace B S hS X) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X)
     (P : AlgebraicSpaces B S hS) (q : P.obj ⟶ X) (hq : IsFinite B S hS q)
     (hqfp : IsFinitePresentation B S hS q)
-    {V : BigFppfOver B S hS} (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    {V : BigFppfOver B S hS} (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (p : yoneda.obj V ⟶ X) (hp : IsEtale B S hS p) (C : ClosedSubspaces B S hS P.obj)
     (hCsurj : IsSurjective B S hS (C.val.ι ≫ q))
     (hfac : ∀ x : points B S hS C.val.toFunctor, ∃ W : Subfunctor C.val.toFunctor,
@@ -227,7 +229,7 @@ theorem exists_finiteSchemeCover_of_closedSubspace (hZ : B.Contains (⊤_ Scheme
   obtain ⟨Vt, ψt, hVtaff, -, hψte⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS P.obj P.property).1
       (isQuasiCompactSpace_source_of_isQuasiCompact B S hS hX hXqc hqfp.2.1)
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj Vt) := hVtaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Vt) := hVtaff
   exact exists_finiteSchemeCover_of_isEtaleSectionClosed B S hS hZ hX hXqc hXqs P q
     hq.isAffineHom hqfp p
     (fun j => hΓ (σ j)) (fun j => g (σ j)) (fun j => hg (σ j)) (fun j => h (σ j))
@@ -239,3 +241,4 @@ theorem exists_finiteSchemeCover_of_closedSubspace (hZ : B.Contains (⊤_ Scheme
 end AlgebraicGeometry.Space
 
 end
+end Stacks

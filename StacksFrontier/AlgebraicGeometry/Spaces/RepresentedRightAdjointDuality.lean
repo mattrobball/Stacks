@@ -22,6 +22,7 @@ Stacks 08GH, and right adjoints are unique.
 * `AlgebraicGeometry.Space.representedRightAdjointIso`: Stacks 0E6E.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
@@ -32,14 +33,15 @@ attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (hZ : B.Contains (⊤_ Scheme.{u})) {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
   (hXqc : IsQuasiCompactSpace B S hS (yoneda.obj T'))
   (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ (yoneda.obj T'))
   (hYqc : IsQuasiCompactSpace B S hS (yoneda.obj T))
@@ -63,7 +65,7 @@ theorem representedSpaceMap_isQuasiSeparated :
 /-- **Stacks 08GH, the second square, for the functor `Rf_{0,*}` of Stacks 0A9E**, for a
 quasi-compact and quasi-separated morphism of schemes with quasi-compact target. -/
 def representedQcqsRestrictedDerivedPushforwardIso [CompactSpace (B.inclusion.obj T.left)]
-    [QuasiCompact (B.inclusion.map g.left)] [QuasiSeparated (B.inclusion.map g.left)]
+    [AlgebraicGeometry.QuasiCompact (B.inclusion.map g.left)] [AlgebraicGeometry.QuasiSeparated (B.inclusion.map g.left)]
     (hfqc : IsQuasiCompact B S hS (representedSpaceMap B S hS g).hom)
     (hfqs : IsQuasiSeparated B S hS (representedSpaceMap B S hS g).hom) :
     Stacks.Duality.DerivedPushforward.qcqsRestrictedDerivedPushforward (B.inclusion.map g.left) ⋙
@@ -129,3 +131,5 @@ def representedRightAdjointIso :
         (representedSpaceMap_isQuasiSeparated hZ g hXqs))).symm⟩).iso.symm
 
 end AlgebraicGeometry.Space
+end
+end Stacks

@@ -57,7 +57,7 @@ locally small model. The chain of bijections is formed at the standard model; th
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -76,7 +76,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 /-- If the homology sheaves of `E` are coherent, they are quasi-coherent. -/
 private theorem isQuasicoherent_homology_of_isCoherent {X : Scheme.{u}}
     (E : DerivedCategory X.Modules)
-    (h : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsCoherent) (i : ℤ) :
+    (h : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj E))) (i : ℤ) :
     ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent :=
   have := h i
   (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent (X := X)
@@ -87,13 +87,13 @@ variable {X : Scheme.{u}} [IsLocallyNoetherian X]
 /-- **The dual of an object of `D^+_Coh` is pseudo-coherent** on a Noetherian scheme: it lies in
 `D^-_Coh` ([Stacks, Tag 0A89]), and on a Noetherian scheme the objects of `D^-_Coh` are the
 pseudo-coherent ones ([Stacks, Tag 08E8]). -/
-theorem isPseudoCoherent_derivedSheafHom_of_isDualizingComplex [IsNoetherian X]
+theorem isPseudoCoherent_derivedSheafHom_of_isDualizingComplex [AlgebraicGeometry.IsNoetherian X]
     {K L : DerivedCategory X.Modules} (hK : IsDualizingComplex K)
     (hL : DerivedCategoryB.derivedCategoryBPlus (A := X.Modules) (isCoherentSheaf X) L) :
-    RingedSpace.IsPseudoCoherent (X := X.toRingedSpace)
+    AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace)
       (((Stacks.SheafOfModules.derivedSheafHom X.sheaf).obj (op L)).obj K) := by
   have hc := fun i => isCoherent_homology_derivedSheafHom_of_isDualizingComplex hK hL.2 i
-  exact (isPseudoCoherent_iff_boundedAbove_coherent_homology X
+  exact (AlgebraicGeometry.isPseudoCoherent_iff_boundedAbove_coherent_homology X
     ⟨_, isQuasicoherent_homology_of_isCoherent _ hc⟩).2
     ⟨isBoundedAbove_derivedSheafHom_of_isDualizingComplex hK hL.2 hL.1, hc⟩
 
@@ -107,7 +107,7 @@ section Site
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (X : RingedSite.{u, u, u})
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u} X.O).Additive]
@@ -127,14 +127,14 @@ theorem derivedTensorSheafHomAdjunction_homEquiv_symm_naturality_middle
     (Z : DerivedCategory
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} X.O)))
     (l : B' ⟶ B)
-    (θ : A ⟶ ((RingedSite.derivedSheafHomBifunctor X).obj (op B)).obj Z) :
-    ((RingedSite.derivedTensorSheafHomAdjunction X B').homEquiv A Z).symm
-        (θ ≫ ((RingedSite.derivedSheafHomBifunctor X).map l.op).app Z) =
+    (θ : A ⟶ ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op B)).obj Z) :
+    ((AlgebraicGeometry.RingedSite.derivedTensorSheafHomAdjunction X B').homEquiv A Z).symm
+        (θ ≫ ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).map l.op).app Z) =
       ((Stacks.SheafOfModules.derivedTensorProductFunctor X).obj A).map l ≫
-        ((RingedSite.derivedTensorSheafHomAdjunction X B).homEquiv A Z).symm θ := by
-  simp only [RingedSite.derivedTensorSheafHomAdjunction, Adjunction.mkOfHomEquiv_homEquiv,
+        ((AlgebraicGeometry.RingedSite.derivedTensorSheafHomAdjunction X B).homEquiv A Z).symm θ := by
+  simp only [AlgebraicGeometry.RingedSite.derivedTensorSheafHomAdjunction, Adjunction.mkOfHomEquiv_homEquiv,
     Equiv.coe_fn_symm_mk]
-  rw [RingedSite.derivedCurryHomEquiv_dinaturality]
+  rw [AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_dinaturality]
 
 end Site
 
@@ -156,11 +156,11 @@ abbrev tensor : Std X ⥤ Std X ⥤ Std X :=
 
 /-- The derived internal Hom of `D(𝒪_X)`. -/
 abbrev sheafHom : (Std X)ᵒᵖ ⥤ Std X ⥤ Std X :=
-  RingedSite.derivedSheafHomBifunctor (Stacks.SheafOfModules.ringedSite X.sheaf)
+  AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (Stacks.SheafOfModules.ringedSite X.sheaf)
 
 /-- The adjunction `- ⊗ᴸ B ⊣ R𝓗om(B, -)` of [Stacks, Tag 08J8] on `D(𝒪_X)`. -/
 abbrev tensorHomAdjunction (B : Std X) : (tensor X).flip.obj B ⊣ (sheafHom X).obj (op B) :=
-  RingedSite.derivedTensorSheafHomAdjunction (Stacks.SheafOfModules.ringedSite X.sheaf) B
+  AlgebraicGeometry.RingedSite.derivedTensorSheafHomAdjunction (Stacks.SheafOfModules.ringedSite X.sheaf) B
 
 /-- The tensor–internal-Hom bijection of [Stacks, Tag 08J8]. -/
 def curry (A B Z : Std X) :
@@ -207,7 +207,7 @@ at the derived tensor product of [Stacks, Tag 08J8]. -/
 def projectionMap (F : Std X) (D : Std Y) :
     ((tensor Y).obj ((push f).obj F)).obj D ⟶
       (push f).obj (((tensor X).obj F).obj ((pull f).obj D)) :=
-  DualityFormula.conjugateProjection (ProjectionFormulaLocallySmall.standardTensorIso X)
+  CategoryTheory.DualityFormula.conjugateProjection (ProjectionFormulaLocallySmall.standardTensorIso X)
     (ProjectionFormulaLocallySmall.standardTensorIso Y) (push f) (pull f)
     (Stacks.Cohomology.DerivedProjectionFormula.projectionFormulaMap f.toLRSHom.toShHom) F D
 
@@ -215,7 +215,7 @@ def projectionMap (F : Std X) (D : Std Y) :
 theorem projectionMap_natural_left {F F' : Std X} (g : F' ⟶ F) (D : Std Y) :
     ((tensor Y).map ((push f).map g)).app D ≫ projectionMap f F D =
       projectionMap f F' D ≫ (push f).map (((tensor X).map g).app ((pull f).obj D)) :=
-  DualityFormula.conjugateProjection_natural_left _ _ _ _ _
+  CategoryTheory.DualityFormula.conjugateProjection_natural_left _ _ _ _ _
     (fun g D => Stacks.Cohomology.DerivedProjectionFormula.projectionFormulaMap_natural_left
       f.toLRSHom.toShHom g D) g D
 
@@ -223,7 +223,7 @@ theorem projectionMap_natural_left {F F' : Std X} (g : F' ⟶ F) (D : Std Y) :
 theorem projectionMap_natural_right (F : Std X) {D D' : Std Y} (d : D ⟶ D') :
     ((tensor Y).obj ((push f).obj F)).map d ≫ projectionMap f F D' =
       projectionMap f F D ≫ (push f).map (((tensor X).obj F).map ((pull f).map d)) :=
-  DualityFormula.conjugateProjection_natural_right _ _ _ _ _
+  CategoryTheory.DualityFormula.conjugateProjection_natural_right _ _ _ _ _
     (fun F _ _ d => Stacks.Cohomology.DerivedProjectionFormula.projectionFormulaMap_natural_right
       f.toLRSHom.toShHom F d) F d
 
@@ -233,7 +233,7 @@ theorem isIso_projectionMap [QuasiCompact f] [QuasiSeparated f] (F : Std X) (D :
     (hF : Stacks.DerivedQCoh.IsDQCoh (R := structureSheafRing X.toRingedSpace) F)
     (hD : Stacks.DerivedQCoh.IsDQCoh (R := structureSheafRing Y.toRingedSpace) D) :
     IsIso (projectionMap f F D) :=
-  DualityFormula.isIso_conjugateProjection _ _ _ _ _ F D
+  CategoryTheory.DualityFormula.isIso_conjugateProjection _ _ _ _ _ F D
     (Stacks.Cohomology.ProjectionFormulaQCoh.isIso_projectionFormulaMap_of_isDQCoh f F D hF hD)
 
 end Projection
@@ -261,7 +261,7 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
 /-- `D_QCoh` read at the standard model. -/
 abbrev qcoh (X : Scheme.{u}) : ObjectProperty (Std X) :=
-  DualityFormula.transportedProperty (comparison X) (Coherator.quasiCoherentProp X)
+  CategoryTheory.DualityFormula.transportedProperty (comparison X) (Coherator.quasiCoherentProp X)
 
 /-- `D^+_Coh(𝒪_X)` at the standard model. -/
 abbrev plusCoh (X : Scheme.{u}) : ObjectProperty (Std X) :=
@@ -280,7 +280,7 @@ theorem qcoh_iff_isDQCoh (E : Std X) :
 /-- On a locally Noetherian scheme, an object of `D(𝒪_X)` with coherent cohomology sheaves lies
 in `qcoh X`. -/
 theorem qcoh_of_isCoherent [IsLocallyNoetherian X] (E : Std X)
-    (h : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsCoherent) : qcoh X E :=
+    (h : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj E))) : qcoh X E :=
   (qcoh_iff_isDQCoh E).2 (isQuasicoherent_homology_of_isCoherent E h)
 
 /-- On a locally Noetherian scheme, `D^+_Coh(𝒪_X)` is contained in `D_QCoh(𝒪_X)`. -/
@@ -290,14 +290,14 @@ theorem plusCoh_le_qcoh [IsLocallyNoetherian X] : plusCoh X ≤ qcoh X :=
 /-- The biduality morphism `M ⟶ R𝓗om(R𝓗om(M, K), K)` of [Stacks, Tag 0A89]. -/
 def bidual (Y : Scheme.{u}) (K M : Std Y) :
     M ⟶ ((sheafHom Y).obj (op (((sheafHom Y).obj (op M)).obj K))).obj K :=
-  RingedSite.derivedBiduality (Stacks.SheafOfModules.ringedSite Y.sheaf) K M
+  AlgebraicGeometry.RingedSite.derivedBiduality (Stacks.SheafOfModules.ringedSite Y.sheaf) K M
 
 /-- The biduality morphism `bidual` is natural in `M`. -/
 theorem bidual_naturality (Y : Scheme.{u}) (K : Std Y) {M M' : Std Y} (φ : M ⟶ M') :
     φ ≫ bidual Y K M' = bidual Y K M ≫
       ((sheafHom Y).map (((sheafHom Y).map φ.op).app K).op).app K := by
   simp only [bidual]
-  rw [RingedSite.derivedBiduality_naturality]
+  rw [AlgebraicGeometry.RingedSite.derivedBiduality_naturality]
 
 /-- For a dualizing complex `K` on a locally Noetherian scheme and `M` in `D^+_Coh`, the biduality
 morphism `M ⟶ R𝓗om(R𝓗om(M, K), K)` is an isomorphism. -/
@@ -350,7 +350,7 @@ theorem isBoundedBelow_of_isDualizingComplex_standard [IsLocallyNoetherian Y] [C
 /-- **`R𝓗om(Lf^* D_Y(M), A)` has quasi-coherent cohomology** for `M` in `D^+_Coh(𝒪_Y)` and `A` in
 `D^+_QCoh(𝒪_X)`: `D_Y(M)` is pseudo-coherent, so is its derived pullback ([Stacks, Tag 09U7]),
 and [Stacks, Tag 0A6H] part (1) applies. -/
-theorem qcoh_sheafHom_pull [IsNoetherian Y] {K : Std Y} (hK : IsDualizingComplex K) (M : Std Y)
+theorem qcoh_sheafHom_pull [AlgebraicGeometry.IsNoetherian Y] {K : Std Y} (hK : IsDualizingComplex K) (M : Std Y)
     (hM : plusCoh Y M) (A : Std X)
     (hA : qcohPlusProperty X ((comparison X).functor.obj A)) :
     qcoh X (((sheafHom X).obj (op ((pull f).obj (((sheafHom Y).obj (op M)).obj K)))).obj A) := by
@@ -378,7 +378,7 @@ def pushModelIso :
 
 /-- The twisted inverse image `a` of [Stacks, Tag 0A9E], read at the standard model. -/
 abbrev rightAdjointStd : (qcoh Y).FullSubcategory ⥤ Std X :=
-  DualityFormula.transportedRightAdjoint (comparison X) (comparison Y)
+  CategoryTheory.DualityFormula.transportedRightAdjoint (comparison X) (comparison Y)
     (Coherator.quasiCoherentProp X) (Coherator.quasiCoherentProp Y)
     (twistedInverseImage f (isQuasicoherent_homology_derivedPushforward_of_qcqs f))
 
@@ -386,7 +386,7 @@ abbrev rightAdjointStd : (qcoh Y).FullSubcategory ⥤ Std X :=
 standard model. -/
 abbrev adjunctionHomEquiv (M : (qcoh Y).FullSubcategory) (F : Std X) (hF : qcoh X F) :
     ((push f).obj F ⟶ M.obj) ≃ (F ⟶ (rightAdjointStd f).obj M) :=
-  DualityFormula.transportedHomEquiv (comparison X) (comparison Y) (push f)
+  CategoryTheory.DualityFormula.transportedHomEquiv (comparison X) (comparison Y) (push f)
     (Stacks.Duality.derivedPushforward f) (pushModelIso f) (Coherator.quasiCoherentProp X)
     (Coherator.quasiCoherentProp Y)
     (quasiCoherentDerivedPushforward f (isQuasicoherent_homology_derivedPushforward_of_qcqs f))
@@ -395,7 +395,7 @@ abbrev adjunctionHomEquiv (M : (qcoh Y).FullSubcategory) (F : Std X) (hF : qcoh 
     (twistedInverseImageAdjunction f (isQuasicoherent_homology_derivedPushforward_of_qcqs f))
     M F hF
 
-variable [IsNoetherian Y] {K : Std Y} (hK : IsDualizing K)
+variable [AlgebraicGeometry.IsNoetherian Y] {K : Std Y} (hK : IsDualizing K)
 
 /-- `K` as an object of `D_QCoh(𝒪_Y)` at the standard model. -/
 abbrev dualizingObject (hK : IsDualizing K) : (qcoh Y).FullSubcategory :=
@@ -409,7 +409,7 @@ def dualityIso :
     ObjectProperty.ιOfLE plusCoh_le_qcoh ⋙ rightAdjointStd f ≅
       (plusCoh Y).ι ⋙ ((sheafHom Y).flip.obj K).rightOp ⋙ (pull f).op ⋙
         (sheafHom X).flip.obj ((rightAdjointStd f).obj (dualizingObject hK)) :=
-  DualityFormula.dualityFormulaIso (TX := tensor X) (HX := sheafHom X) (cX := curry X)
+  CategoryTheory.DualityFormula.dualityFormulaIso (TX := tensor X) (HX := sheafHom X) (cX := curry X)
     (TY := tensor Y) (HY := sheafHom Y) (cY := curry Y) (π := push f) (p := pull f)
     (PX := qcoh X) (PY := qcoh Y) (a := rightAdjointStd f) (α := adjunctionHomEquiv f)
     (ρ := projectionMap f) (K := dualizingObject hK) (β := bidual Y K) (𝓜 := plusCoh Y)
@@ -422,8 +422,8 @@ def dualityIso :
     (fun A _ _ Z l θ => curry_naturality_middle X A Z l θ)
     (fun B Z k θ => curry_naturality_left Y B Z k θ)
     (fun A _ _ Z l θ => curry_naturality_middle Y A Z l θ)
-    (fun M _ _ hF hF' g h => DualityFormula.transportedHomEquiv_naturality_left M hF hF' g h)
-    (fun φ F hF h => DualityFormula.transportedHomEquiv_naturality_right φ F hF h)
+    (fun M _ _ hF hF' g h => CategoryTheory.DualityFormula.transportedHomEquiv_naturality_left M hF hF' g h)
+    (fun φ F hF h => CategoryTheory.DualityFormula.transportedHomEquiv_naturality_right φ F hF h)
     (fun g D => projectionMap_natural_left f g D)
     (fun F _ _ d => projectionMap_natural_right f F d)
     (fun φ => bidual_naturality Y K φ)

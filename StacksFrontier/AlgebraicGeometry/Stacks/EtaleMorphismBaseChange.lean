@@ -53,15 +53,17 @@ the cospan at once, rather than for the canonical one, and the two inputs are th
 * [Stacks Project, Tag 0CIN](https://stacks.math.columbia.edu/tag/0CIN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An étale 1-morphism has étale top horizontal morphism on every étale diagram.** Let
 `f : 𝒳 ⟶ 𝒴` be étale in the sense of **Stacks 0CIL** and suppose it admits one diagram of the
@@ -94,7 +96,7 @@ The Deligne–Mumford conjunct is **Stacks 050F**; for the other, `f` passes the
 étale diagram, that test passes to `Q.fst` by pasting, and it contains the étale-smooth one. -/
 theorem isEtale_fst_of_hasSurjectiveEtaleSmoothDiagram
     {𝒳 𝒴 𝒴' : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
-    (Q : Bicategory.TwoCommSq g f) (hQ : Bicategory.IsTwoFibreProduct Q)
+    (Q : CategoryTheory.Bicategory.TwoCommSq g f) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (hex : HasSurjectiveEtaleSmoothDiagram B S hS f) (hf : IsEtale B S hS f) :
     IsEtale B S hS Q.fst :=
   ⟨AlgebraicStacks.isDM_baseChange_of_isEtale B S hS f g Q hQ hf,
@@ -115,7 +117,7 @@ of **Stacks 06N3**, is `AlgebraicGeometry.Stack.existsEtalePresentationOfIsAbsol
 @[stacks 0CIN]
 theorem isEtale_baseChange {𝒳 𝒴 𝒴' : AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
-    (Q : Bicategory.TwoCommSq g f) (hQ : Bicategory.IsTwoFibreProduct Q)
+    (Q : CategoryTheory.Bicategory.TwoCommSq g f) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (hf : IsEtale B S hS f) :
     IsEtale B S hS Q.fst :=
   isEtale_fst_of_hasSurjectiveEtaleSmoothDiagram B S hS f g Q hQ
@@ -127,3 +129,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

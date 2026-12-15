@@ -46,7 +46,7 @@ arbitrary ringed space; that file's single use of its own copy could be read off
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.TorAmplitude.BoundedFlatRepresentative
 
 universe u d
@@ -60,28 +60,28 @@ is the *exactness* of that endofunctor, which is
 this is `AlgebraicGeometry.SheafOfModules.sheafTensorRight_exact_iff_preservesMonomorphisms`,
 read at a ringed space (`OXModule.tensorBy` uses Mathlib's sheafification, `sheafTensor` the
 sealed one; `Stacks.SheafOfModules.Tensor.sheafificationIso` identifies them). -/
-theorem flat_iff_isFlat {X : RingedSpace.{u, u}} (F : OXMod.{u, u} X) :
-    OXModule.Flat F ↔ AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.sheaf) F :=
+theorem _root_.Stacks.OXModule.flat_iff_isFlat {X : RingedSpace.{u, u}} (F : OXMod.{u, u} X) :
+    Stacks.OXModule.Flat F ↔ Stacks.AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.sheaf) F :=
   (Functor.PreservesMonomorphisms.iso_iff
     (Functor.isoWhiskerLeft
-      (SheafOfModules.forget (ringSheaf X) ⋙ MonoidalCategory.tensorRight F.val)
+      (SheafOfModules.forget (Stacks.OXModule.ringSheaf X) ⋙ MonoidalCategory.tensorRight F.val)
       (Stacks.SheafOfModules.Tensor.sheafificationIso X.sheaf))).trans
-    (AlgebraicGeometry.SheafOfModules.sheafTensorRight_exact_iff_preservesMonomorphisms
+    (Stacks.AlgebraicGeometry.SheafOfModules.sheafTensorRight_exact_iff_preservesMonomorphisms
       X.sheaf F).symm
 
 /-- Exactness of the tensor endofunctor `- ⊗_{𝒪_X} ℱ` — the flatness of Tag 05ND, as
 `AlgebraicGeometry.SheafOfModules.IsFlat` states it — implies `OXModule.Flat ℱ`, the
 preservation of monomorphisms by that endofunctor. True on any ringed space. -/
-theorem flat_of_isFlat {X : RingedSpace.{u, u}} (F : OXMod.{u, u} X)
-    (hF : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.sheaf) F) :
-    OXModule.Flat F :=
-  (flat_iff_isFlat F).2 hF
+theorem _root_.Stacks.OXModule.flat_of_isFlat {X : RingedSpace.{u, u}} (F : OXMod.{u, u} X)
+    (hF : Stacks.AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.sheaf) F) :
+    Stacks.OXModule.Flat F :=
+  (Stacks.OXModule.flat_iff_isFlat F).2 hF
 
 /-- **The structure sheaf is a flat `𝒪_X`-module.** Tensoring with it is the identity
 functor, which is exact. -/
-theorem flat_structureSheafModule (X : RingedSpace.{u, u}) :
-    OXModule.Flat (structureSheafModule X) :=
-  flat_of_isFlat _ (isFlat_structureSheafModule X)
+theorem _root_.Stacks.OXModule.flat_structureSheafModule (X : RingedSpace.{u, u}) :
+    Stacks.OXModule.Flat (structureSheafModule X) :=
+  Stacks.OXModule.flat_of_isFlat _ (isFlat_structureSheafModule X)
 
 end OXModule
 

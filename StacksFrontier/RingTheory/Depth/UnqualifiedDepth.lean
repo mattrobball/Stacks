@@ -34,6 +34,7 @@ the Nakayama lemma and the definition of `moduleDepth` that are their whole cont
 importing nothing else -- so the merge costs each consumer a single module in its closure.
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- **For a nonzero finite module over a local ring the unqualified depth is the depth relative
@@ -57,3 +58,4 @@ public theorem ringDepth_eq_depth_maximalIdeal (R : Type*) [CommRing R] [IsLocal
   · rfl
 
 end
+end Stacks

@@ -143,7 +143,7 @@ theorem bijective_canonicalMap_of_numerators
     (hsurj : RestrictPowerSurjective X L s F p U) :
     Function.Bijective (canonicalMap X L s F p U) := by
   refine Stacks.SheafOfModules.bijective_degreeZeroLocalizationLiftOfDegree_of_pow
-    (sectionRingGrading (sectionSiteRing X) (sectionSiteSheaf X) L) (grading X L F p U)
+    (sectionRingGrading (sectionSiteRing X) (sectionSiteSheaf X) L) (TwistedGradedModule.grading X L F p U)
     (homogeneousSection_mem X L s) (numeratorMap X L s F p U)
     (numeratorMap_compatible X L s F p U) ?_ ?_
   · intro y

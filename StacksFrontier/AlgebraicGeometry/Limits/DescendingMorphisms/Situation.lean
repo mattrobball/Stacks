@@ -34,11 +34,13 @@ the stages `i ≥ 0` is a situation of this kind.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A directed inverse system of quasi-compact and quasi-separated schemes with affine transition
 morphisms, equipped with a chosen limit cone and a chosen index, together with a morphism of
@@ -75,21 +77,21 @@ variable {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : MorphismDescentSituation.{v, u} I)
 
 /-- The scheme `S₀` at the chosen index of the system. -/
-abbrev baseScheme : Scheme.{u} := D.system.obj (op D.base)
+abbrev baseScheme : AlgebraicGeometry.Scheme.{u} := D.system.obj (op D.base)
 
 /-- The scheme `S`, the chosen limit of the system. -/
-abbrev limitScheme : Scheme.{u} := D.limitCone.pt
+abbrev limitScheme : AlgebraicGeometry.Scheme.{u} := D.limitCone.pt
 
 /-- The transition morphism `S_i ⟶ S₀` from a stage later than the chosen index. -/
 abbrev stageMap (i : I) (h : D.base ≤ i) : D.system.obj (op i) ⟶ D.baseScheme :=
   D.system.map (Quiver.Hom.op (homOfLE h))
 
 /-- The scheme `X_i`, the base change of `X₀` to the stage `S_i`. -/
-noncomputable abbrev stageSource (i : I) (h : D.base ≤ i) : Scheme.{u} :=
+noncomputable abbrev stageSource (i : I) (h : D.base ≤ i) : AlgebraicGeometry.Scheme.{u} :=
   ((Over.pullback (D.stageMap i h)).obj D.source).left
 
 /-- The scheme `Y_i`, the base change of `Y₀` to the stage `S_i`. -/
-noncomputable abbrev stageTarget (i : I) (h : D.base ≤ i) : Scheme.{u} :=
+noncomputable abbrev stageTarget (i : I) (h : D.base ≤ i) : AlgebraicGeometry.Scheme.{u} :=
   ((Over.pullback (D.stageMap i h)).obj D.target).left
 
 /-- The morphism `f_i : X_i ⟶ Y_i`, the base change of `f₀` to the stage `S_i`. -/
@@ -100,11 +102,11 @@ noncomputable abbrev stageHom (i : I) (h : D.base ≤ i) : D.stageSource i h ⟶
 abbrev limitProjection : D.limitScheme ⟶ D.baseScheme := D.limitCone.π.app (op D.base)
 
 /-- The scheme `X`, the base change of `X₀` to the limit `S`. -/
-noncomputable abbrev limitSource : Scheme.{u} :=
+noncomputable abbrev limitSource : AlgebraicGeometry.Scheme.{u} :=
   ((Over.pullback D.limitProjection).obj D.source).left
 
 /-- The scheme `Y`, the base change of `Y₀` to the limit `S`. -/
-noncomputable abbrev limitTarget : Scheme.{u} :=
+noncomputable abbrev limitTarget : AlgebraicGeometry.Scheme.{u} :=
   ((Over.pullback D.limitProjection).obj D.target).left
 
 /-- The morphism `f : X ⟶ Y`, the base change of `f₀` to the limit `S`. -/
@@ -114,3 +116,4 @@ noncomputable abbrev limitHom : D.limitSource ⟶ D.limitTarget :=
 end MorphismDescentSituation
 
 end AlgebraicGeometry
+end Stacks

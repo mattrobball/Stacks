@@ -47,40 +47,42 @@ wrapped morphism of schemes and the two compatibility statements below hold by `
 * [Stacks Project, Tag 04T7](https://stacks.math.columbia.edu/tag/04T7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The size cutoff of a big fppf site is closed under passing to an affine scheme locally of
 finite presentation over a contained scheme. -/
 theorem BigFppfSite.contains_of_locallyOfFinitePresentation (B : BigFppfSite.{u})
-    {X Y : Scheme.{u}} [IsAffine X] (f : X ⟶ Y) [LocallyOfFinitePresentation f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (hY : B.Contains Y) : B.Contains X :=
   (Scheme.size_le_of_locallyOfFiniteType f).trans_lt hY
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A scheme contained in the site, with a morphism to the scheme underlying an object of the
 big fppf category over `S`, as an object of that category: its structure morphism to `S` is the
 composite with the structure morphism of the target. -/
-def siteObjectOver (U : BigFppfOver B S hS) {Z : Scheme.{u}} (hZ : B.Contains Z)
+def siteObjectOver (U : BigFppfOver B S hS) {Z : AlgebraicGeometry.Scheme.{u}} (hZ : B.Contains Z)
     (φ : Z ⟶ (toScheme B S hS).obj U) : BigFppfOver B S hS :=
   Over.mk (⟨φ ≫ U.hom.hom⟩ : B.obj hZ ⟶ B.obj hS)
 
 /-- The morphism of `AlgebraicGeometry.BigFppfOver.siteObjectOver` to the given object. -/
-def siteMapOver (U : BigFppfOver B S hS) {Z : Scheme.{u}} (hZ : B.Contains Z)
+def siteMapOver (U : BigFppfOver B S hS) {Z : AlgebraicGeometry.Scheme.{u}} (hZ : B.Contains Z)
     (φ : Z ⟶ (toScheme B S hS).obj U) : siteObjectOver B S hS U hZ φ ⟶ U :=
   Over.homMk (⟨φ⟩ : B.obj hZ ⟶ U.left) (by ext; rfl)
 
 /-- The scheme underlying `AlgebraicGeometry.BigFppfOver.siteObjectOver` is the given scheme. -/
 @[simp]
-theorem toScheme_obj_siteObjectOver (U : BigFppfOver B S hS) {Z : Scheme.{u}}
+theorem toScheme_obj_siteObjectOver (U : BigFppfOver B S hS) {Z : AlgebraicGeometry.Scheme.{u}}
     (hZ : B.Contains Z) (φ : Z ⟶ (toScheme B S hS).obj U) :
     (toScheme B S hS).obj (siteObjectOver B S hS U hZ φ) = Z :=
   rfl
@@ -88,7 +90,7 @@ theorem toScheme_obj_siteObjectOver (U : BigFppfOver B S hS) {Z : Scheme.{u}}
 /-- The morphism of schemes underlying `AlgebraicGeometry.BigFppfOver.siteMapOver` is the given
 morphism. -/
 @[simp]
-theorem toScheme_map_siteMapOver (U : BigFppfOver B S hS) {Z : Scheme.{u}}
+theorem toScheme_map_siteMapOver (U : BigFppfOver B S hS) {Z : AlgebraicGeometry.Scheme.{u}}
     (hZ : B.Contains Z) (φ : Z ⟶ (toScheme B S hS).obj U) :
     (toScheme B S hS).map (siteMapOver B S hS U hZ φ) = φ :=
   rfl
@@ -98,3 +100,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

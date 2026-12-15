@@ -425,7 +425,7 @@ map `κ(p) → κ(p')` induced by `R → R'` to the structure map `κ(p) → L`.
 isomorphism `e : κ(p') ≃+* L` with `e ∘ Ideal.ResidueField.map p p' (algebraMap R R') = algebraMap
 κ(p) L`. Only `Algebra.Etale R R'` is asserted, as in the source's statement; that `R'` may be
 taken standard étale is Proposition 00UE. See the module docstring.", sga "2 XIV 3.4" "affine case"]
-public theorem exists_etale_liesOver_residueFieldRingEquiv {R : Type u} [CommRing R] (p : Ideal R)
+public theorem _root_.Stacks.Algebra.exists_etale_liesOver_residueFieldRingEquiv {R : Type u} [CommRing R] (p : Ideal R)
     [p.IsPrime] (L : Type v) [Field L] [Algebra p.ResidueField L]
     [Module.Finite p.ResidueField L] [Algebra.IsSeparable p.ResidueField L] :
     ∃ (R' : Type u) (_ : CommRing R') (_ : Algebra R R') (_ : Algebra.Etale R R')
@@ -634,7 +634,7 @@ its two consequences: `Algebra.IsEtaleAt R q`, and `S_q` essentially of finite t
 source's other half `q S_q = m_{S_q}` holds for any prime and is
 `Localization.AtPrime.map_eq_maximalIdeal`. See the module docstring, which also records that the
 unramified version of this statement is the separate tag 00UW.", sga "1 I 3.1" "(i)"]
-public theorem Algebra.IsEtaleAt.map_eq_maximalIdeal_and_finite_isSeparable_residueField
+public theorem _root_.Stacks.Algebra.IsEtaleAt.map_eq_maximalIdeal_and_finite_isSeparable_residueField
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
     (p : Ideal R) [p.IsPrime] (q : Ideal S) [q.IsPrime] [q.LiesOver p]
     [Algebra (Localization.AtPrime p) (Localization.AtPrime q)]
@@ -687,7 +687,7 @@ open IsLocalRing Stacks.Etale.SeparableResidueAtPrime in
 `∃ g ∉ q, Algebra.Unramified R (Localization.Away g)`. Item (1) is both equalities
 `p S_q = q S_q` and `q S_q = m_{S_q}`; item (2) is `Module.Finite` and `Algebra.IsSeparable` for
 `κ(p) → κ(q)`, Mathlib's `Ideal.ResidueField` with the canonical map induced by `R_p → S_q`."]
-public theorem Algebra.map_eq_maximalIdeal_and_finite_isSeparable_of_unramified_away
+public theorem _root_.Stacks.Algebra.map_eq_maximalIdeal_and_finite_isSeparable_of_unramified_away
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
     (p : Ideal R) [p.IsPrime] (q : Ideal S) [q.IsPrime] [q.LiesOver p]
     [Algebra (Localization.AtPrime p) (Localization.AtPrime q)]

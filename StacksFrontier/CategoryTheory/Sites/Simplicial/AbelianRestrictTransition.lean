@@ -46,10 +46,11 @@ abelian sheaves of Stacks 04JC, in both cases of Stacks 09WE.
 * [Stacks Project, Tag 04JC](https://stacks.math.columbia.edu/tag/04JC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
-open CategoryTheory.Pseudofunctor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
+open _root_.CategoryTheory.Pseudofunctor Opposite
 
 universe u
 
@@ -147,7 +148,7 @@ theorem restrictTransitionAb_inl_arrow (C : SimplicialSite.{u})
   (A.obj.map_comp ((continuousInclusionTransition C φ).app V).op
       ((CoGrothendieck.ι C.totalPseudofunctor (op n)).map f).op).symm.trans
     (congrArg (fun k => A.obj.map (Quiver.Hom.op k))
-      (CoGrothendieck.ι_map_comp_ιNatTrans_app C.totalPseudofunctor φ.op f))
+      (Pseudofunctor.CoGrothendieck.ι_map_comp_ιNatTrans_app C.totalPseudofunctor φ.op f))
 
 /-- In case (B), restriction of an abelian sheaf along an arbitrary cross-fibre arrow of the
 total category is recovered from the Kan-extension mate. -/
@@ -291,3 +292,4 @@ add_to_stacks 09WF "cross-fibre restriction in case (B), abelian coefficients"
   CategoryTheory.SimplicialSiteSituation.restrictTransitionAb_inr_arrow
 
 end
+end Stacks

@@ -91,12 +91,12 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
 /-- The adjunction `- ⊗ ℒ' ⊣ - ⊗ ℒ` attached to a two-sided inverse `ℒ'` of `ℒ`: tensoring on
 the right by `ℒ` is an equivalence with quasi-inverse tensoring on the right by `ℒ'`. -/
-def tensorRightAdjunctionOfInverse {L : C} (h : HasInverse L) :
+def tensorRightAdjunctionOfInverse {L : C} (h : CategoryTheory.MonoidalCategory.HasInverse L) :
     tensorRight h.inv ⊣ tensorRight L :=
   h.tensorRightEquivalence.symm.toAdjunction
 
 /-- The adjunction `ℒ ⊗ - ⊣ ℒ' ⊗ -` attached to a two-sided inverse `ℒ'` of `ℒ`. -/
-def tensorLeftAdjunctionOfInverse {L : C} (h : HasInverse L) :
+def tensorLeftAdjunctionOfInverse {L : C} (h : CategoryTheory.MonoidalCategory.HasInverse L) :
     tensorLeft L ⊣ tensorLeft h.inv :=
   h.tensorLeftEquivalence.toAdjunction
 
@@ -106,7 +106,7 @@ tensor products and the unit to the unit. This is the data form of
 used, so no coherence or naturality is required. -/
 def hasInverseObjOfTensorIso {D : Type u'} [Category.{v'} D] [MonoidalCategory D] (F : C ⥤ D)
     (t : ∀ A B : C, F.obj (A ⊗ B) ≅ F.obj A ⊗ F.obj B) (e : F.obj (𝟙_ C) ≅ 𝟙_ D)
-    {L : C} (h : HasInverse L) : HasInverse (F.obj L) where
+    {L : C} (h : CategoryTheory.MonoidalCategory.HasInverse L) : CategoryTheory.MonoidalCategory.HasInverse (F.obj L) where
   inv := F.obj h.inv
   isoLeft := (t L h.inv).symm ≪≫ F.mapIso h.isoLeft ≪≫ e
   isoRight := (t h.inv L).symm ≪≫ F.mapIso h.isoRight ≪≫ e
@@ -117,7 +117,7 @@ variable [MonoidalClosed C]
 
 /-- For an invertible object `ℒ` with two-sided inverse `ℒ'`, the internal hom out of `ℒ` is
 tensoring by `ℒ'`: both are right adjoint to `ℒ ⊗ -`. -/
-def ihomIsoTensorLeftInv {L : C} (h : HasInverse L) : ihom L ≅ tensorLeft h.inv :=
+def ihomIsoTensorLeftInv {L : C} (h : CategoryTheory.MonoidalCategory.HasInverse L) : ihom L ≅ tensorLeft h.inv :=
   (ihom.adjunction L).rightAdjointUniq (tensorLeftAdjunctionOfInverse h)
 
 /-- The currying isomorphism `RHom(A ⊗ B, -) ≅ RHom(B, RHom(A, -))`: both sides are right
@@ -130,7 +130,7 @@ def ihomTensorLeftComp (A B : C) : ihom (A ⊗ B) ≅ ihom A ⋙ ihom B :=
 
 /-- **`RHom(K, -) ⊗ ℒ ≅ RHom(K, - ⊗ ℒ)` for an invertible `ℒ`.** Both sides are right adjoint to
 the two bracketings of `K ⊗ (- ⊗ ℒ')`, which the associator identifies. -/
-def ihomTensorRightComm (K : C) {L : C} (h : HasInverse L) :
+def ihomTensorRightComm (K : C) {L : C} (h : CategoryTheory.MonoidalCategory.HasInverse L) :
     ihom K ⋙ tensorRight L ≅ tensorRight L ⋙ ihom K :=
   ((tensorRightAdjunctionOfInverse h).comp (ihom.adjunction K)).rightAdjointUniq
     (((ihom.adjunction K).comp (tensorRightAdjunctionOfInverse h)).ofNatIsoLeft
@@ -138,7 +138,7 @@ def ihomTensorRightComm (K : C) {L : C} (h : HasInverse L) :
 
 /-- `RHom(K, Z ⊗ ℒ) ≅ RHom(K, Z) ⊗ ℒ`, the object form of
 `Stacks.Duality.ihomTensorRightComm`. -/
-def ihomObjTensorRightIso (K : C) {L : C} (h : HasInverse L) (Z : C) :
+def ihomObjTensorRightIso (K : C) {L : C} (h : CategoryTheory.MonoidalCategory.HasInverse L) (Z : C) :
     (ihom K).obj (Z ⊗ L) ≅ (ihom K).obj Z ⊗ L :=
   ((ihomTensorRightComm K h).app Z).symm
 
@@ -149,7 +149,7 @@ variable [BraidedCategory C]
 /-- **`RHom(A ⊗ ℒ, Z) ⊗ ℒ ≅ RHom(A, Z)` for an invertible `ℒ`.** Currying turns the twist in the
 source into `RHom(ℒ, -)`, which is tensoring by the inverse `ℒ'`; the braiding moves that factor
 outside, where it cancels against the twist by `ℒ`. -/
-def ihomTensorRightCancel {L : C} (h : HasInverse L) (A Z : C) :
+def ihomTensorRightCancel {L : C} (h : CategoryTheory.MonoidalCategory.HasInverse L) (A Z : C) :
     ((ihom (A ⊗ L)).obj Z) ⊗ L ≅ (ihom A).obj Z :=
   whiskerRightIso
       ((ihomTensorLeftComp A L).app Z ≪≫ (ihomIsoTensorLeftInv h).app ((ihom A).obj Z) ≪≫
@@ -181,7 +181,7 @@ def curriedTensorLeftAssoc (M : C) :
 `ℒ`: `Stacks.Duality.ihomTensorRightComm` made natural in the contravariant variable too. Both
 bifunctors are parametrized right adjoints of the two bracketings of `K ⊗ (T ⊗ ℒ')`, which the
 associator identifies. -/
-def ihomTensorRightCommBifunctor {L : C} (h : HasInverse L) :
+def ihomTensorRightCommBifunctor {L : C} (h : CategoryTheory.MonoidalCategory.HasInverse L) :
     (internalHom (C := C) ⋙ (Functor.whiskeringLeft C C C).obj (tensorRight L)) ≅
       (internalHom (C := C) ⋙ (Functor.whiskeringRight C C C).obj (tensorRight L)) :=
   parametrizedRightAdjointUniq
@@ -204,7 +204,7 @@ def ihomTensorLeftCompBifunctor (L : C) :
 
 /-- `ℒ' ⊗ (−) ⊗ ℒ ≅ 𝟭 C` for an invertible `ℒ` with two-sided inverse `ℒ'`: the braiding moves
 the inverse factor across, where it cancels. -/
-def tensorLeftInvTensorRightIso {L : C} (h : HasInverse L) :
+def tensorLeftInvTensorRightIso {L : C} (h : CategoryTheory.MonoidalCategory.HasInverse L) :
     tensorLeft h.inv ⋙ tensorRight L ≅ 𝟭 C :=
   Functor.isoWhiskerRight (NatIso.ofComponents (fun D => β_ h.inv D) (by intros; simp))
       (tensorRight L) ≪≫

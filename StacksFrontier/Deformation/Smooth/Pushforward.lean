@@ -61,12 +61,13 @@ and the component at `x` of the pushforward square's natural isomorphism.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Pushforwards and morphisms of cofibered categories -/
 
 section
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe vC uC vF uF vG uG
 
 /-- A morphism lying over `f` lies over `f.op` after passing to opposite categories. -/
@@ -111,10 +112,10 @@ provided the target projection is cofibered in groupoids. -/
 public lemma mapped_cocartesian
     {C : Type uC} [Category.{vC} C] {F : Type uF} [Category.{vF} F]
     {G : Type uG} [Category.{vG} G] (pF : F ⥤ C) (pG : G ⥤ C)
-    (hG : pG.op.IsFiberedInGroupoids) (φ : F ⥤ G) (hφ : φ ⋙ pG = pF)
+    (hG : (CategoryTheory.Functor.IsFiberedInGroupoids pG.op)) (φ : F ⥤ G) (hφ : φ ⋙ pG = pF)
     {B A : C} {f : B ⟶ A} {x y : F} (i : x ⟶ y)
     [pF.IsHomLift f i] : pG.IsStronglyCocartesian f (φ.map i) := by
-  have : pG.IsHomLift f (φ.map i) := Functor.isHomLift_map_of_comp_eq hφ f i
+  have : pG.IsHomLift f (φ.map i) := CategoryTheory.Functor.isHomLift_map_of_comp_eq hφ f i
   have : pG.op.IsHomLift f.op (φ.map i).op := isHomLift_op' pG f (φ.map i)
   exact stronglyCocartesian_of_op_stronglyCartesian pG f (φ.map i)
     (hG.isStronglyCartesian_homLift f.op (φ.map i).op)
@@ -518,7 +519,7 @@ end
 /-! ### The functor induced by a pushforward square -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe vC uC vF uF vG uG
 
 /-- The functor from the source fibre to the categorical pullback induced by a
@@ -555,3 +556,4 @@ public def inducedFunctorToPullback
 end
 
 end Deformation
+end Stacks

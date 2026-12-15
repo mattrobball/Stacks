@@ -50,10 +50,11 @@ of sheaf values enlarged to contain the universe of the underlying schemes.
 * [Stacks Project, Tag 0984](https://stacks.math.columbia.edu/tag/0984)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -71,12 +72,12 @@ private theorem essentiallySmall_schemeSizeBelow_max (κ : Cardinal.{u})
 
 namespace AffineIndEtaleProetale
 
-private def affineIndEtaleModelData [IsAffine S.obj] (Y : Scheme.{u}) :=
-  {f : Y ⟶ S.obj // IsAffine Y ∧ Y.size < B.cutoff ∧ WeaklyEtale f ∧
+private def affineIndEtaleModelData [AlgebraicGeometry.IsAffine S.obj] (Y : AlgebraicGeometry.Scheme.{u}) :=
+  {f : Y ⟶ S.obj // AlgebraicGeometry.IsAffine Y ∧ (AlgebraicGeometry.Scheme.size Y) < B.cutoff ∧ AlgebraicGeometry.WeaklyEtale f ∧
     ObjectProperty.ind.{u} (fun C : Under Γ(S.obj, ⊤) ↦ C.hom.hom.Etale)
       (Under.mk f.appTop)}
 
-private noncomputable def affineIndEtaleModel [IsAffine S.obj] {Y : Scheme.{u}}
+private noncomputable def affineIndEtaleModel [AlgebraicGeometry.IsAffine S.obj] {Y : AlgebraicGeometry.Scheme.{u}}
     (d : affineIndEtaleModelData B S Y) :
   AffineIndEtaleProetale B S := by
   let yB : B.Scheme := ⟨Y, d.property.2.1⟩
@@ -86,7 +87,7 @@ private noncomputable def affineIndEtaleModel [IsAffine S.obj] {Y : Scheme.{u}}
     B.inclusion.map_preimage (show B.inclusion.obj yB ⟶ B.inclusion.obj S from d.val)
   let W : SmallProetale B S.obj S.property :=
     ⟨Over.mk fB, by
-      change WeaklyEtale (B.inclusion.map fB)
+      change AlgebraicGeometry.WeaklyEtale (B.inclusion.map fB)
       rw [hfB]
       exact d.property.2.2.1⟩
   refine ⟨W, ?_⟩
@@ -98,7 +99,7 @@ private noncomputable def affineIndEtaleModel [IsAffine S.obj] {Y : Scheme.{u}}
     rw [hfB]
     exact d.property.2.2.2
 
-private theorem affineIndEtaleFiber_essentiallySmall [IsAffine S.obj] (Y : Scheme.{u}) :
+private theorem affineIndEtaleFiber_essentiallySmall [AlgebraicGeometry.IsAffine S.obj] (Y : AlgebraicGeometry.Scheme.{u}) :
     ObjectProperty.EssentiallySmall.{max u v}
       (fun U : AffineIndEtaleProetale B S ↦
         Nonempty ((toScheme B S).obj U ≅ Y)) := by
@@ -113,15 +114,15 @@ private theorem affineIndEtaleFiber_essentiallySmall [IsAffine S.obj] (Y : Schem
   let W := U.obj.obj.left
   let f₀ := B.inclusion.map U.obj.obj.hom
   let f : Y ⟶ S.obj := e.inv ≫ f₀
-  have hweak : WeaklyEtale f := by
-    have _ : WeaklyEtale e.inv := inferInstance
-    have _ : WeaklyEtale f₀ := U.obj.property
+  have hweak : AlgebraicGeometry.WeaklyEtale f := by
+    have _ : AlgebraicGeometry.WeaklyEtale e.inv := inferInstance
+    have _ : AlgebraicGeometry.WeaklyEtale f₀ := U.obj.property
     exact inferInstance
   have hind : ObjectProperty.ind.{u}
       (fun C : Under Γ(S.obj, ⊤) ↦ C.hom.hom.Etale) (Under.mk f.appTop) := by
-    have happ : ∀ {A A' : Scheme.{u}} (g : A ⟶ A') (h : A' ⟶ A), g ≫ h = 𝟙 A →
+    have happ : ∀ {A A' : AlgebraicGeometry.Scheme.{u}} (g : A ⟶ A') (h : A' ⟶ A), g ≫ h = 𝟙 A →
         h.appTop ≫ g.appTop = 𝟙 _ := fun g h H ↦ by
-      rw [← Scheme.Hom.comp_appTop, H, Scheme.Hom.id_appTop]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, H, AlgebraicGeometry.Scheme.Hom.id_appTop]
     have hs := happ _ _ e.hom_inv_id
     have hcomp : f₀.appTop ≫ e.inv.appTop = f.appTop := by
       simp [f]
@@ -137,10 +138,10 @@ private theorem affineIndEtaleFiber_essentiallySmall [IsAffine S.obj] (Y : Schem
     have hind' := indEtale_of_isSplitEpiFactorization f.appTop f₀.appTop e.hom.appTop e.inv.appTop
       hcomp'.symm hs' h₀'
     exact (MorphismProperty.ind_iff_ind_underMk f.appTop).1 hind'
-  have hsize : Y.size < B.cutoff := by
+  have hsize : (AlgebraicGeometry.Scheme.size Y) < B.cutoff := by
     rw [← Scheme.size_congr e]
     exact U.obj.obj.left.property
-  have hY : IsAffine Y := (IsAffine.iff_of_isIso e.hom).mp U.property.1
+  have hY : AlgebraicGeometry.IsAffine Y := (AlgebraicGeometry.IsAffine.iff_of_isIso e.hom).mp U.property.1
   let d : affineIndEtaleModelData B S Y := ⟨f, hY, hsize, hweak, hind⟩
   let V : AffineIndEtaleProetale B S := affineIndEtaleModel B S d
   let e' : (toScheme B S).obj U ≅
@@ -177,7 +178,7 @@ category in the universe of the underlying schemes, enlarged by any universe `v`
 An object of the site is determined by a map `Y ⟶ S` of schemes together with proofs, and the
 schemes of size below the cutoff are essentially small by
 `AlgebraicGeometry.essentiallySmall_schemeSizeBelow`. -/
-theorem essentiallySmall [IsAffine S.obj] :
+theorem essentiallySmall [AlgebraicGeometry.IsAffine S.obj] :
     EssentiallySmall.{max u v} (AffineIndEtaleProetale B S) := by
   let F := toScheme B S
   have hImage : ObjectProperty.EssentiallySmall.{max u v} F.essImage := by
@@ -195,7 +196,7 @@ variable {B S}
 /-- If the inclusion of the affine ind-étale subsite is cover dense and the topology generated
 by its finite covering families is the topology restricted from the small pro-étale site, then
 the inclusion is a dense subsite. This is the geometric input of Stacks 098X. -/
-theorem isDenseSubsite_of_restrictedTopology [IsAffine S.obj]
+theorem isDenseSubsite_of_restrictedTopology [AlgebraicGeometry.IsAffine S.obj]
     [(inclusion B S).IsCoverDense (SmallProetale.topology B S.obj S.property)]
     (htop : topology B S = (inclusion B S).restrictedTopology
       (SmallProetale.topology B S.obj S.property)) :
@@ -206,7 +207,7 @@ theorem isDenseSubsite_of_restrictedTopology [IsAffine S.obj]
 
 /-- Restriction along the inclusion of the affine ind-étale subsite takes pro-étale sheaves to
 sheaves, as soon as the inclusion is cover dense and carries the restricted topology. -/
-theorem inclusion_isContinuous_of_restrictedTopology [IsAffine S.obj]
+theorem inclusion_isContinuous_of_restrictedTopology [AlgebraicGeometry.IsAffine S.obj]
     [(inclusion B S).IsCoverDense (SmallProetale.topology B S.obj S.property)]
     (htop : topology B S = (inclusion B S).restrictedTopology
       (SmallProetale.topology B S.obj S.property)) :
@@ -225,7 +226,7 @@ inclusion, restriction of sheaves of sets along the inclusion of the affine ind-
 an equivalence of categories. Together with
 `AlgebraicGeometry.ProEtale.AffineIndEtaleProetale.isDenseSubsite_of_restrictedTopology` this is
 Stacks 098X. -/
-theorem isEquivalence_restriction_of_isDenseSubsite [IsAffine S.obj]
+theorem isEquivalence_restriction_of_isDenseSubsite [AlgebraicGeometry.IsAffine S.obj]
     [(inclusion B S).IsContinuous (topology B S)
       (SmallProetale.topology B S.obj S.property)]
     [(inclusion B S).IsDenseSubsite (topology B S)
@@ -247,3 +248,4 @@ end AffineIndEtaleProetale
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

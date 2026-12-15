@@ -89,13 +89,13 @@ private theorem subschemeι_base_mem_support {X : Scheme.{u}} (I : X.IdealSheafD
 
 /-- A point of the scheme-theoretic intersection maps into the supports of both ideal sheaves. -/
 private theorem subschemeι_base_mem_supports_intersection {X : Scheme.{u}} (I : X.IdealSheafData)
-    (w : (intersectionWithComplementaryCurveIdeal I).subscheme) :
-    (intersectionWithComplementaryCurveIdeal I).subschemeι.base w ∈ (I.support : Set X) ∧
-      (intersectionWithComplementaryCurveIdeal I).subschemeι.base w ∈
-        ((complementaryCurveIdeal I).support : Set X) := by
-  simpa only [intersectionWithComplementaryCurveIdeal, Scheme.IdealSheafData.support_sup,
+    (w : (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal I).subscheme) :
+    (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal I).subschemeι.base w ∈ (I.support : Set X) ∧
+      (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal I).subschemeι.base w ∈
+        ((AlgebraicGeometry.complementaryCurveIdeal I).support : Set X) := by
+  simpa only [AlgebraicGeometry.intersectionWithComplementaryCurveIdeal, Scheme.IdealSheafData.support_sup,
     TopologicalSpace.Closeds.coe_inf, Set.mem_inter_iff] using
-    subschemeι_base_mem_support (intersectionWithComplementaryCurveIdeal I) w
+    subschemeι_base_mem_support (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal I) w
 
 /-- **At a point where a reduced closed subcurve meets the closure of its complement, the stalks of
 the two ideal sheaves are the two minimal primes of the local ring, and they sum to the maximal
@@ -107,20 +107,20 @@ ideal. -/
 theorem stalk_mem_minimalPrimes_and_sup_eq_maximalIdeal_of_mem_intersection
     {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
     [LocallyOfFiniteType (X ↘ Spec (.of k))]
-    (hX_equidimensional : Equidimensional X)
+    (hX_equidimensional : TopologicalSpace.Equidimensional X)
     (hX_dimension : topologicalKrullDim X = 1)
     (hX_nodal : HasAtWorstNodalSingularities k X)
-    (I : X.IdealSheafData) [IsReduced I.subscheme]
-    (hY_equidimensional : Equidimensional I.subscheme)
+    (I : X.IdealSheafData) [AlgebraicGeometry.IsReduced I.subscheme]
+    (hY_equidimensional : TopologicalSpace.Equidimensional I.subscheme)
     (hY_dimension : topologicalKrullDim I.subscheme = 1)
     {x : X} (hxI : x ∈ (I.support : Set X))
-    (hxJ : x ∈ ((complementaryCurveIdeal I).support : Set X)) :
+    (hxJ : x ∈ ((AlgebraicGeometry.complementaryCurveIdeal I).support : Set X)) :
     IsNode k X x ∧ Set.encard (minimalPrimes (X.presheaf.stalk x)) = 2 ∧
-      IdealSheafData.stalk I x ∈ minimalPrimes (X.presheaf.stalk x) ∧
-      IdealSheafData.stalk (complementaryCurveIdeal I) x ∈
+      AlgebraicGeometry.IdealSheafData.stalk I x ∈ minimalPrimes (X.presheaf.stalk x) ∧
+      AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.complementaryCurveIdeal I) x ∈
         minimalPrimes (X.presheaf.stalk x) ∧
-      IdealSheafData.stalk I x ≠ IdealSheafData.stalk (complementaryCurveIdeal I) x ∧
-      IdealSheafData.stalk I x ⊔ IdealSheafData.stalk (complementaryCurveIdeal I) x =
+      AlgebraicGeometry.IdealSheafData.stalk I x ≠ AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.complementaryCurveIdeal I) x ∧
+      AlgebraicGeometry.IdealSheafData.stalk I x ⊔ AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.complementaryCurveIdeal I) x =
         IsLocalRing.maximalIdeal (X.presheaf.stalk x) := by
   classical
   have hLN : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian (X ↘ Spec (.of k))
@@ -129,12 +129,12 @@ theorem stalk_mem_minimalPrimes_and_sup_eq_maximalIdeal_of_mem_intersection
   obtain ⟨D, hD, hDI, hxD, -⟩ :=
     exists_irreducibleComponent_complementaryCurveIdeal_le_vanishingIdeal hX_nodal I hxJ
   have hCD : C ≠ (D : Set X) := fun h => hDI (h ▸ hCI)
-  have hxsup : x ∈ ((I ⊔ complementaryCurveIdeal I).support : Set X) := by
+  have hxsup : x ∈ ((I ⊔ AlgebraicGeometry.complementaryCurveIdeal I).support : Set X) := by
     rw [Scheme.IdealSheafData.support_sup]
     exact ⟨hxI, hxJ⟩
   have hnode : IsNode k X x := by
-    obtain ⟨w, rfl⟩ : ∃ w : (I ⊔ complementaryCurveIdeal I).subscheme,
-        (I ⊔ complementaryCurveIdeal I).subschemeι.base w = x := by
+    obtain ⟨w, rfl⟩ : ∃ w : (I ⊔ AlgebraicGeometry.complementaryCurveIdeal I).subscheme,
+        (I ⊔ AlgebraicGeometry.complementaryCurveIdeal I).subschemeι.base w = x := by
       rwa [← Scheme.IdealSheafData.range_subschemeι] at hxsup
     exact isNode_of_mem_intersection_complementaryCurve hX_equidimensional hX_dimension
       hX_nodal I hY_equidimensional hY_dimension w
@@ -143,23 +143,23 @@ theorem stalk_mem_minimalPrimes_and_sup_eq_maximalIdeal_of_mem_intersection
       k X hX_dimension x hnode
   have := hredA
   have htwo : Set.encard (minimalPrimes (X.presheaf.stalk x)) = 2 :=
-    encard_minimalPrimes_stalk_eq_two X x hC hD hCD hxC hxD hbr
+    AlgebraicGeometry.encard_minimalPrimes_stalk_eq_two X x hC hD hCD hxC hxD hbr
   have hthrough : {Z ∈ irreducibleComponents X | x ∈ Z} = {C, (D : Set X)} :=
     irreducibleComponentsThrough_eq_pair hC hD hCD hxC hxD
-      (by rwa [encard_irreducibleComponentsThrough_eq_minimalPrimes_stalk X x])
+      (by rwa [AlgebraicGeometry.encard_irreducibleComponentsThrough_eq_minimalPrimes_stalk X x])
   have hcomponents : LocallyFinite (fun C : irreducibleComponents X => (C : Set X)) := by
-    simpa using locallyFinite_irreducibleComponents_image (𝟙 X)
+    simpa using AlgebraicGeometry.locallyFinite_irreducibleComponents_image (𝟙 X)
   obtain ⟨V, hVopen, hxV, hVonly⟩ :=
-    exists_isOpen_mem_forall_mem_of_locallyFinite_irreducibleComponents hcomponents x
+    TopologicalSpace.exists_isOpen_mem_forall_mem_of_locallyFinite_irreducibleComponents hcomponents x
   let Vo : X.Opens := ⟨V, hVopen⟩
   have hxVo : x ∈ Vo := hxV
-  have hIeq : IdealSheafData.stalk I x =
-      IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal
+  have hIeq : AlgebraicGeometry.IdealSheafData.stalk I x =
+      AlgebraicGeometry.IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal
         ⟨C, isClosed_of_mem_irreducibleComponents C hC⟩) x := by
     have hIv : I = Scheme.IdealSheafData.vanishingIdeal I.support :=
-      Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme I I.support rfl
+      AlgebraicGeometry.Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme I I.support rfl
     rw [hIv]
-    refine IdealSheafData.stalk_vanishingIdeal_congr (V := Vo) hxVo ?_
+    refine AlgebraicGeometry.IdealSheafData.stalk_vanishingIdeal_congr (V := Vo) hxVo ?_
     refine Set.Subset.antisymm (fun z hz => ⟨?_, hz.2⟩) (fun z hz => ⟨hCI hz.1, hz.2⟩)
     obtain ⟨E, hE, hzE, hEI⟩ := exists_component_subset_support_of_mem (k := k)
       hX_equidimensional hX_dimension I hY_equidimensional hY_dimension hz.1
@@ -171,20 +171,20 @@ theorem stalk_mem_minimalPrimes_and_sup_eq_maximalIdeal_of_mem_intersection
     · exact h ▸ hzE
     · exact absurd (h ▸ hEI) hDI
   let Zcomps := {C : Set X // C ∈ irreducibleComponents X ∧ ¬ C ⊆ (I.support : Set X)}
-  have hZcomp : complementaryCurveIdeal I = Scheme.IdealSheafData.vanishingIdeal
+  have hZcomp : AlgebraicGeometry.complementaryCurveIdeal I = Scheme.IdealSheafData.vanishingIdeal
       (⨆ C : Zcomps, Closeds.closure C.val) :=
     complementaryCurveIdeal_eq_union_irreducibleComponents hX_nodal I
   have hZcomps_closed : IsClosed (⋃ C : Zcomps, (C.val : Set X)) :=
-    (locallyFinite_component_subfamily hcomponents _).isClosed_iUnion fun C =>
+    (TopologicalSpace.locallyFinite_component_subfamily hcomponents _).isClosed_iUnion fun C =>
       isClosed_of_mem_irreducibleComponents C.val C.property.1
   have hZsup : (↑(⨆ C : Zcomps, Closeds.closure C.val) : Set X) = ⋃ C : Zcomps, (C.val : Set X) :=
-    coe_iSup_closure_eq_iUnion_of_isClosed (fun C : Zcomps => C.val)
+    TopologicalSpace.coe_iSup_closure_eq_iUnion_of_isClosed (fun C : Zcomps => C.val)
       (fun C => isClosed_of_mem_irreducibleComponents C.val C.property.1) hZcomps_closed
-  have hJeq : IdealSheafData.stalk (complementaryCurveIdeal I) x =
-      IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal
+  have hJeq : AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.complementaryCurveIdeal I) x =
+      AlgebraicGeometry.IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal
         ⟨(D : Set X), isClosed_of_mem_irreducibleComponents (D : Set X) hD⟩) x := by
     rw [hZcomp]
-    refine IdealSheafData.stalk_vanishingIdeal_congr (V := Vo) hxVo ?_
+    refine AlgebraicGeometry.IdealSheafData.stalk_vanishingIdeal_congr (V := Vo) hxVo ?_
     rw [hZsup]
     refine Set.Subset.antisymm (fun z hz => ⟨?_, hz.2⟩) (fun z hz => ⟨?_, hz.2⟩)
     · obtain ⟨E, hzE⟩ := Set.mem_iUnion.mp hz.1
@@ -196,17 +196,17 @@ theorem stalk_mem_minimalPrimes_and_sup_eq_maximalIdeal_of_mem_intersection
       · exact absurd (h ▸ hCI) E.property.2
       · exact h ▸ hzE
     · exact Set.mem_iUnion.mpr ⟨⟨(D : Set X), hD, hDI⟩, hz.1⟩
-  have hpmin : IdealSheafData.stalk I x ∈ minimalPrimes (X.presheaf.stalk x) := by
+  have hpmin : AlgebraicGeometry.IdealSheafData.stalk I x ∈ minimalPrimes (X.presheaf.stalk x) := by
     rw [hIeq]
-    exact stalk_vanishingIdeal_mem_minimalPrimes x ⟨C, hC⟩ hxC
-  have hqmin : IdealSheafData.stalk (complementaryCurveIdeal I) x ∈
+    exact AlgebraicGeometry.stalk_vanishingIdeal_mem_minimalPrimes x ⟨C, hC⟩ hxC
+  have hqmin : AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.complementaryCurveIdeal I) x ∈
       minimalPrimes (X.presheaf.stalk x) := by
     rw [hJeq]
-    exact stalk_vanishingIdeal_mem_minimalPrimes x ⟨(D : Set X), hD⟩ hxD
-  have hne : IdealSheafData.stalk I x ≠
-      IdealSheafData.stalk (complementaryCurveIdeal I) x := by
+    exact AlgebraicGeometry.stalk_vanishingIdeal_mem_minimalPrimes x ⟨(D : Set X), hD⟩ hxD
+  have hne : AlgebraicGeometry.IdealSheafData.stalk I x ≠
+      AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.complementaryCurveIdeal I) x := by
     rw [hIeq, hJeq]
-    exact stalk_vanishingIdeal_ne_of_ne hC hD hCD hxC hxD
+    exact AlgebraicGeometry.stalk_vanishingIdeal_ne_of_ne hC hD hCD hxC hxD
   refine ⟨hnode, htwo, hpmin, hqmin, hne, ?_⟩
   let algStalk : Algebra k (X.presheaf.stalk x) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop ≫
@@ -225,14 +225,14 @@ and finite because the point is closed and `X` is locally of finite type over `k
 theorem isFiniteSeparable_residueField_of_mem_intersection_complementaryCurve
     {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
     [LocallyOfFiniteType (X ↘ Spec (.of k))]
-    (hX_equidimensional : Equidimensional X)
+    (hX_equidimensional : TopologicalSpace.Equidimensional X)
     (hX_dimension : topologicalKrullDim X = 1)
     (hX_nodal : HasAtWorstNodalSingularities k X)
-    (I : X.IdealSheafData) [IsReduced I.subscheme]
-    (hY_equidimensional : Equidimensional I.subscheme)
+    (I : X.IdealSheafData) [AlgebraicGeometry.IsReduced I.subscheme]
+    (hY_equidimensional : TopologicalSpace.Equidimensional I.subscheme)
     (hY_dimension : topologicalKrullDim I.subscheme = 1)
     {x : X} (hxI : x ∈ (I.support : Set X))
-    (hxJ : x ∈ ((complementaryCurveIdeal I).support : Set X)) :
+    (hxJ : x ∈ ((AlgebraicGeometry.complementaryCurveIdeal I).support : Set X)) :
     let kToStalk : k →+* X.presheaf.stalk x :=
       ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop ≫
         X.presheaf.germ ⊤ x (by simp)).hom
@@ -275,21 +275,21 @@ of `X`, and they sum to the maximal ideal. -/
 theorem stalk_intersectionWithComplementaryCurveIdeal_eq_maximalIdeal
     {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
     [LocallyOfFiniteType (X ↘ Spec (.of k))]
-    (hX_equidimensional : Equidimensional X)
+    (hX_equidimensional : TopologicalSpace.Equidimensional X)
     (hX_dimension : topologicalKrullDim X = 1)
     (hX_nodal : HasAtWorstNodalSingularities k X)
-    (I : X.IdealSheafData) [IsReduced I.subscheme]
-    (hY_equidimensional : Equidimensional I.subscheme)
+    (I : X.IdealSheafData) [AlgebraicGeometry.IsReduced I.subscheme]
+    (hY_equidimensional : TopologicalSpace.Equidimensional I.subscheme)
     (hY_dimension : topologicalKrullDim I.subscheme = 1)
     {x : X} (hxI : x ∈ (I.support : Set X))
-    (hxJ : x ∈ ((complementaryCurveIdeal I).support : Set X)) :
-    IdealSheafData.stalk (intersectionWithComplementaryCurveIdeal I) x =
+    (hxJ : x ∈ ((AlgebraicGeometry.complementaryCurveIdeal I).support : Set X)) :
+    AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal I) x =
       IsLocalRing.maximalIdeal (X.presheaf.stalk x) := by
   obtain ⟨-, -, -, -, -, hsup⟩ :=
     stalk_mem_minimalPrimes_and_sup_eq_maximalIdeal_of_mem_intersection
       hX_equidimensional hX_dimension hX_nodal I hY_equidimensional hY_dimension hxI hxJ
-  rw [show intersectionWithComplementaryCurveIdeal I = I ⊔ complementaryCurveIdeal I from rfl,
-    IdealSheafData.stalk_sup]
+  rw [show AlgebraicGeometry.intersectionWithComplementaryCurveIdeal I = I ⊔ AlgebraicGeometry.complementaryCurveIdeal I from rfl,
+    AlgebraicGeometry.IdealSheafData.stalk_sup]
   exact hsup
 
 /-! ### Part (2)(c): the subcurve is smooth at the intersection points -/
@@ -304,14 +304,14 @@ local ring, and over a field regularity with separable residue field is smoothne
 theorem smoothAt_of_mem_support_complementaryCurveIdeal
     {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
     [LocallyOfFiniteType (X ↘ Spec (.of k))]
-    (hX_equidimensional : Equidimensional X)
+    (hX_equidimensional : TopologicalSpace.Equidimensional X)
     (hX_dimension : topologicalKrullDim X = 1)
     (hX_nodal : HasAtWorstNodalSingularities k X)
-    (I : X.IdealSheafData) [IsReduced I.subscheme]
-    (hY_equidimensional : Equidimensional I.subscheme)
+    (I : X.IdealSheafData) [AlgebraicGeometry.IsReduced I.subscheme]
+    (hY_equidimensional : TopologicalSpace.Equidimensional I.subscheme)
     (hY_dimension : topologicalKrullDim I.subscheme = 1)
     (y : I.subscheme)
-    (hy : I.subschemeι.base y ∈ ((complementaryCurveIdeal I).support : Set X)) :
+    (hy : I.subschemeι.base y ∈ ((AlgebraicGeometry.complementaryCurveIdeal I).support : Set X)) :
     InfinitesimalLifting.SmoothAt (I.subschemeι ≫ (X ↘ Spec (.of k))) y := by
   classical
   set x := I.subschemeι.base y
@@ -324,40 +324,40 @@ theorem smoothAt_of_mem_support_complementaryCurveIdeal
       k X hX_dimension x hnode
   have := hredA
   have : IsNagataRing (X.presheaf.stalk x) :=
-    isNagataRing_stalk_of_locallyOfFiniteType k (X ↘ Spec (.of k)) x
-  have : (IdealSheafData.stalk I x).IsPrime := hpmin.1.1
-  have : IsDomain (X.presheaf.stalk x ⧸ IdealSheafData.stalk I x) :=
+    AlgebraicGeometry.isNagataRing_stalk_of_locallyOfFiniteType k (X ↘ Spec (.of k)) x
+  have : (AlgebraicGeometry.IdealSheafData.stalk I x).IsPrime := hpmin.1.1
+  have : IsDomain (X.presheaf.stalk x ⧸ AlgebraicGeometry.IdealSheafData.stalk I x) :=
     Ideal.Quotient.isDomain _
-  have : IsLocalRing (X.presheaf.stalk x ⧸ IdealSheafData.stalk I x) :=
+  have : IsLocalRing (X.presheaf.stalk x ⧸ AlgebraicGeometry.IdealSheafData.stalk I x) :=
     IsLocalRing.of_surjective' _ Ideal.Quotient.mk_surjective
-  have hker : RingHom.ker (I.subschemeι.stalkMap y).hom = IdealSheafData.stalk I x := by
-    rw [← IdealSheafData.stalk_ker_of_isClosedImmersion I.subschemeι y,
+  have hker : RingHom.ker (I.subschemeι.stalkMap y).hom = AlgebraicGeometry.IdealSheafData.stalk I x := by
+    rw [← AlgebraicGeometry.IdealSheafData.stalk_ker_of_isClosedImmersion I.subschemeι y,
       Scheme.IdealSheafData.ker_subschemeι]
   obtain ⟨e⟩ : Nonempty ((X.presheaf.stalk x ⧸ RingHom.ker (I.subschemeι.stalkMap y).hom) ≃+*
       I.subscheme.presheaf.stalk y) :=
     ⟨RingHom.quotientKerEquivOfSurjective (I.subschemeι.stalkMap_surjective y)⟩
   rw [hker] at e
-  have hone : 1 ≤ ringKrullDim (X.presheaf.stalk x ⧸ IdealSheafData.stalk I x) := by
-    have hJne : IdealSheafData.stalk I x ≠ IsLocalRing.maximalIdeal (X.presheaf.stalk x) :=
+  have hone : 1 ≤ ringKrullDim (X.presheaf.stalk x ⧸ AlgebraicGeometry.IdealSheafData.stalk I x) := by
+    have hJne : AlgebraicGeometry.IdealSheafData.stalk I x ≠ IsLocalRing.maximalIdeal (X.presheaf.stalk x) :=
       ne_maximalIdeal_of_mem_minimalPrimes_of_one_lt_encard hpmin (by rw [htwo]; decide)
-    have hnk : ¬ Ring.KrullDimLE 0 (X.presheaf.stalk x ⧸ IdealSheafData.stalk I x) := fun _ =>
+    have hnk : ¬ Ring.KrullDimLE 0 (X.presheaf.stalk x ⧸ AlgebraicGeometry.IdealSheafData.stalk I x) := fun _ =>
       hJne (IsLocalRing.eq_maximalIdeal ((Ideal.Quotient.maximal_ideal_iff_isField_quotient
         _).mpr Ring.KrullDimLE.isField_of_isDomain))
     rw [Ring.krullDimLE_iff] at hnk
     exact (WithBot.one_le_iff_pos _).2 (lt_of_not_ge hnk)
-  have hdimq : ringKrullDim (X.presheaf.stalk x ⧸ IdealSheafData.stalk I x) = 1 := by
+  have hdimq : ringKrullDim (X.presheaf.stalk x ⧸ AlgebraicGeometry.IdealSheafData.stalk I x) = 1 := by
     refine le_antisymm ?_ hone
     rw [ringKrullDim_eq_of_ringEquiv e, ← hY_dimension]
-    exact ringKrullDim_stalk_le_topologicalKrullDim y
+    exact AlgebraicGeometry.ringKrullDim_stalk_le_topologicalKrullDim y
   have hfin : (minimalPrimes (X.presheaf.stalk x)).Finite :=
     Set.encard_ne_top_iff.mp (by rw [htwo]; decide)
   have hab' : (⟨_, hpmin⟩ : minimalPrimes (X.presheaf.stalk x)) ≠ ⟨_, hqmin⟩ :=
     fun h => hne (Subtype.ext_iff.mp h)
   obtain ⟨hdom, hdvr⟩ :=
     Ring.isDiscreteValuationRing_quotient_minimalPrimes_of_deltaInvariant_eq_one
-      (X.presheaf.stalk x) inferInstance hfin hab' hδ ⟨IdealSheafData.stalk I x, hpmin⟩ hdimq
+      (X.presheaf.stalk x) inferInstance hfin hab' hδ ⟨AlgebraicGeometry.IdealSheafData.stalk I x, hpmin⟩ hdimq
   have := hdom
-  have : IsRegularLocalRing (X.presheaf.stalk x ⧸ IdealSheafData.stalk I x) :=
+  have : IsRegularLocalRing (X.presheaf.stalk x ⧸ AlgebraicGeometry.IdealSheafData.stalk I x) :=
     ((isDiscreteValuationRing_tfae_of_ringKrullDim_eq_one _ hdimq).out 3 1).mp hdvr
   let algX : Algebra k (X.residueField x) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop ≫ X.Γevaluation x).hom.toAlgebra
@@ -373,7 +373,7 @@ theorem smoothAt_of_mem_support_complementaryCurveIdeal
         simp only [algX, algY, RingHom.algebraMap_toAlgebra, CommRingCat.hom_comp,
           RingHom.coe_comp, Function.comp_apply, Scheme.Hom.comp_appTop]
         exact Scheme.Γevaluation_naturality_apply I.subschemeι y _)
-  exact (smoothAt_iff_isRegularLocalRing_stalk (I.subschemeι ≫ (X ↘ Spec (.of k))) y
+  exact (AlgebraicGeometry.smoothAt_iff_isRegularLocalRing_stalk (I.subschemeι ≫ (X ↘ Spec (.of k))) y
     hsepY).mpr (IsRegularLocalRing.of_ringEquiv e)
 
 /-! ### Part (2)(a): the intersection is discrete -/
@@ -419,7 +419,7 @@ theorem discreteTopology_of_forall_isClosed_singleton (W : Scheme.{u})
   have : QuasiSober (U : Type u) := U.is_open'.isOpenEmbedding_subtypeVal.quasiSober
   have : T1Space (U : Type u) := Subtype.t1Space
   have : DiscreteTopology (U : Type u) :=
-    discrete_of_noetherian_topologicalKrullDim_le_zero
+    AlgebraicGeometry.discrete_of_noetherian_topologicalKrullDim_le_zero
       (topologicalKrullDim_le_zero_of_forall_isClosed_singleton fun _ => isClosed_singleton)
   have hopen : IsOpen ({(⟨w, hwU⟩ : (U : Type u))} : Set (U : Type u)) := isOpen_discrete _
   have himg : IsOpen (Subtype.val '' ({(⟨w, hwU⟩ : (U : Type u))} : Set (U : Type u))) :=
@@ -434,27 +434,27 @@ and the intersection is a closed subscheme of `X`. -/
 theorem isClosed_singleton_intersectionWithComplementaryCurve
     {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
     [LocallyOfFiniteType (X ↘ Spec (.of k))]
-    (hX_equidimensional : Equidimensional X)
+    (hX_equidimensional : TopologicalSpace.Equidimensional X)
     (hX_dimension : topologicalKrullDim X = 1)
     (hX_nodal : HasAtWorstNodalSingularities k X)
-    (I : X.IdealSheafData) [IsReduced I.subscheme]
-    (hY_equidimensional : Equidimensional I.subscheme)
+    (I : X.IdealSheafData) [AlgebraicGeometry.IsReduced I.subscheme]
+    (hY_equidimensional : TopologicalSpace.Equidimensional I.subscheme)
     (hY_dimension : topologicalKrullDim I.subscheme = 1)
-    (w : (intersectionWithComplementaryCurveIdeal I).subscheme) :
-    IsClosed ({w} : Set (intersectionWithComplementaryCurveIdeal I).subscheme) := by
+    (w : (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal I).subscheme) :
+    IsClosed ({w} : Set (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal I).subscheme) := by
   have hxIJ := subschemeι_base_mem_supports_intersection I w
   obtain ⟨hnode, -⟩ := stalk_mem_minimalPrimes_and_sup_eq_maximalIdeal_of_mem_intersection
     hX_equidimensional hX_dimension hX_nodal I hY_equidimensional hY_dimension
     hxIJ.1 hxIJ.2
-  have hinj : Function.Injective (intersectionWithComplementaryCurveIdeal I).subschemeι.base :=
-    (intersectionWithComplementaryCurveIdeal I).subschemeι.isClosedEmbedding.injective
-  have hpre : (intersectionWithComplementaryCurveIdeal I).subschemeι.base ⁻¹'
-      {(intersectionWithComplementaryCurveIdeal I).subschemeι.base w} = {w} := by
+  have hinj : Function.Injective (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal I).subschemeι.base :=
+    (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal I).subschemeι.isClosedEmbedding.injective
+  have hpre : (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal I).subschemeι.base ⁻¹'
+      {(AlgebraicGeometry.intersectionWithComplementaryCurveIdeal I).subschemeι.base w} = {w} := by
     ext v
     simp only [Set.mem_preimage, Set.mem_singleton_iff]
     exact ⟨fun hv => hinj hv, fun hv => by rw [hv]⟩
   rw [← hpre]
-  exact hnode.1.preimage (intersectionWithComplementaryCurveIdeal I).subschemeι.continuous
+  exact hnode.1.preimage (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal I).subschemeι.continuous
 
 /-- **Stacks 0E38, part (2)(a): the scheme-theoretic intersection of a reduced closed subcurve with
 the closure of its complement is the disjoint union of the spectra of finite separable extensions
@@ -466,27 +466,27 @@ separable extension of `k`. -/
 theorem isDiscrete_and_residueField_intersectionWithComplementaryCurve
     {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
     [LocallyOfFiniteType (X ↘ Spec (.of k))]
-    (hX_equidimensional : Equidimensional X)
+    (hX_equidimensional : TopologicalSpace.Equidimensional X)
     (hX_dimension : topologicalKrullDim X = 1)
     (hX_nodal : HasAtWorstNodalSingularities k X)
-    (I : X.IdealSheafData) [IsReduced I.subscheme]
-    (hY_equidimensional : Equidimensional I.subscheme)
+    (I : X.IdealSheafData) [AlgebraicGeometry.IsReduced I.subscheme]
+    (hY_equidimensional : TopologicalSpace.Equidimensional I.subscheme)
     (hY_dimension : topologicalKrullDim I.subscheme = 1) :
-    DiscreteTopology ((intersectionWithComplementaryCurveIdeal I).subscheme : Type u) ∧
-      ∀ w : (intersectionWithComplementaryCurveIdeal I).subscheme,
-        let x := (intersectionWithComplementaryCurveIdeal I).subschemeι.base w
+    DiscreteTopology ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal I).subscheme : Type u) ∧
+      ∀ w : (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal I).subscheme,
+        let x := (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal I).subschemeι.base w
         let kToStalk : k →+* X.presheaf.stalk x :=
           ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop ≫
             X.presheaf.germ ⊤ x (by simp)).hom
         letI : Algebra k (X.presheaf.stalk x) := kToStalk.toAlgebra
         letI : Algebra k (X.residueField x) := ((X.residue x).hom.comp kToStalk).toAlgebra
-        IdealSheafData.stalk (intersectionWithComplementaryCurveIdeal I) x =
+        AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal I) x =
             IsLocalRing.maximalIdeal (X.presheaf.stalk x) ∧
           Module.Finite k (X.residueField x) ∧
             Algebra.IsTranscendentalSeparable k (X.residueField x) := by
-  have : IsLocallyNoetherian (intersectionWithComplementaryCurveIdeal I).subscheme :=
+  have : IsLocallyNoetherian (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal I).subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian
-      ((intersectionWithComplementaryCurveIdeal I).subschemeι ≫ (X ↘ Spec (.of k)))
+      ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal I).subschemeι ≫ (X ↘ Spec (.of k)))
   refine ⟨discreteTopology_of_forall_isClosed_singleton _ fun w =>
     isClosed_singleton_intersectionWithComplementaryCurve hX_equidimensional hX_dimension
       hX_nodal I hY_equidimensional hY_dimension w, fun w => ?_⟩
@@ -510,37 +510,37 @@ theorem isOpenImmersion_ι_preimage_compl_comp_subschemeι
     {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
     [LocallyOfFiniteType (X ↘ Spec (.of k))]
     (hX_nodal : HasAtWorstNodalSingularities k X)
-    (I : X.IdealSheafData) [IsReduced I.subscheme] :
+    (I : X.IdealSheafData) [AlgebraicGeometry.IsReduced I.subscheme] :
     IsOpenImmersion (Scheme.Opens.ι
-      (I.subschemeι ⁻¹ᵁ ((complementaryCurveIdeal I).support.compl : X.Opens)) ≫
+      (I.subschemeι ⁻¹ᵁ ((AlgebraicGeometry.complementaryCurveIdeal I).support.compl : X.Opens)) ≫
         I.subschemeι) := by
   classical
   have hsub := compl_support_complementaryCurveIdeal_subset_support hX_nodal I
   have hrange : Set.range (Scheme.Opens.ι
-      (I.subschemeι ⁻¹ᵁ ((complementaryCurveIdeal I).support.compl : X.Opens)) ≫
+      (I.subschemeι ⁻¹ᵁ ((AlgebraicGeometry.complementaryCurveIdeal I).support.compl : X.Opens)) ≫
         I.subschemeι).base =
-      (((complementaryCurveIdeal I).support.compl : X.Opens) : Set X) := by
+      (((AlgebraicGeometry.complementaryCurveIdeal I).support.compl : X.Opens) : Set X) := by
     rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, Scheme.Opens.range_ι]
-    have hpre : ((I.subschemeι ⁻¹ᵁ ((complementaryCurveIdeal I).support.compl : X.Opens)) :
+    have hpre : ((I.subschemeι ⁻¹ᵁ ((AlgebraicGeometry.complementaryCurveIdeal I).support.compl : X.Opens)) :
         Set I.subscheme) =
-        I.subschemeι.base ⁻¹' (((complementaryCurveIdeal I).support.compl : X.Opens) : Set X) :=
+        I.subschemeι.base ⁻¹' (((AlgebraicGeometry.complementaryCurveIdeal I).support.compl : X.Opens) : Set X) :=
       rfl
     rw [hpre, Set.image_preimage_eq_inter_range, Scheme.IdealSheafData.range_subschemeι]
     exact Set.inter_eq_left.mpr hsub
   refine IsOpenImmersion.iff_isIso_stalkMap.mpr
     ⟨⟨(Scheme.Opens.ι (I.subschemeι ⁻¹ᵁ
-      ((complementaryCurveIdeal I).support.compl : X.Opens)) ≫ I.subschemeι).isEmbedding, ?_⟩,
+      ((AlgebraicGeometry.complementaryCurveIdeal I).support.compl : X.Opens)) ≫ I.subschemeι).isEmbedding, ?_⟩,
       fun z => ?_⟩
   · rw [hrange]
-    exact ((complementaryCurveIdeal I).support.compl : X.Opens).is_open'
+    exact ((AlgebraicGeometry.complementaryCurveIdeal I).support.compl : X.Opens).is_open'
   · rw [Scheme.Hom.stalkMap_comp]
     refine IsIso.comp_isIso' ?_ inferInstance
     have hzV : I.subschemeι.base ((Scheme.Opens.ι (I.subschemeι ⁻¹ᵁ
-        ((complementaryCurveIdeal I).support.compl : X.Opens))).base z) ∉
-        ((complementaryCurveIdeal I).support : Set X) := z.property
+        ((AlgebraicGeometry.complementaryCurveIdeal I).support.compl : X.Opens))).base z) ∉
+        ((AlgebraicGeometry.complementaryCurveIdeal I).support : Set X) := z.property
     have hker : RingHom.ker (I.subschemeι.stalkMap ((Scheme.Opens.ι (I.subschemeι ⁻¹ᵁ
-        ((complementaryCurveIdeal I).support.compl : X.Opens))).base z)).hom = ⊥ := by
-      rw [← IdealSheafData.stalk_ker_of_isClosedImmersion I.subschemeι _,
+        ((AlgebraicGeometry.complementaryCurveIdeal I).support.compl : X.Opens))).base z)).hom = ⊥ := by
+      rw [← AlgebraicGeometry.IdealSheafData.stalk_ker_of_isClosedImmersion I.subschemeι _,
         Scheme.IdealSheafData.ker_subschemeι]
       exact stalk_eq_bot_of_notMem_support_complementaryCurveIdeal hX_nodal I hzV
     exact (ConcreteCategory.isIso_iff_bijective _).mpr
@@ -556,37 +556,37 @@ transports along the two étale morphisms from that open subscheme. -/
 theorem hasAtWorstNodalSingularities_subscheme
     {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
     [LocallyOfFiniteType (X ↘ Spec (.of k))]
-    (hX_equidimensional : Equidimensional X)
+    (hX_equidimensional : TopologicalSpace.Equidimensional X)
     (hX_dimension : topologicalKrullDim X = 1)
     (hX_nodal : HasAtWorstNodalSingularities k X)
-    (I : X.IdealSheafData) [IsReduced I.subscheme]
-    (hY_equidimensional : Equidimensional I.subscheme)
+    (I : X.IdealSheafData) [AlgebraicGeometry.IsReduced I.subscheme]
+    (hY_equidimensional : TopologicalSpace.Equidimensional I.subscheme)
     (hY_dimension : topologicalKrullDim I.subscheme = 1) :
     letI : I.subscheme.Over (Spec (.of k)) := ⟨I.subschemeι ≫ (X ↘ Spec (.of k))⟩
     HasAtWorstNodalSingularities k I.subscheme := by
   intro y hyc
-  by_cases hy : I.subschemeι.base y ∈ ((complementaryCurveIdeal I).support : Set X)
+  by_cases hy : I.subschemeι.base y ∈ ((AlgebraicGeometry.complementaryCurveIdeal I).support : Set X)
   · exact Or.inl (smoothAt_of_mem_support_complementaryCurveIdeal hX_equidimensional
       hX_dimension hX_nodal I hY_equidimensional hY_dimension y hy)
   · have hyW : y ∈ (I.subschemeι ⁻¹ᵁ
-        ((complementaryCurveIdeal I).support.compl : X.Opens)) := hy
+        ((AlgebraicGeometry.complementaryCurveIdeal I).support.compl : X.Opens)) := hy
     have := isOpenImmersion_ι_preimage_compl_comp_subschemeι hX_nodal I
     have : Etale (Scheme.Opens.ι (I.subschemeι ⁻¹ᵁ
-        ((complementaryCurveIdeal I).support.compl : X.Opens)) ≫ I.subschemeι) := inferInstance
+        ((AlgebraicGeometry.complementaryCurveIdeal I).support.compl : X.Opens)) ≫ I.subschemeι) := inferInstance
     have hxclosed : IsClosed ({I.subschemeι.base y} : Set X) := by
       have h := I.subschemeι.isClosedEmbedding.isClosedMap _ hyc
       rwa [Set.image_singleton] at h
     have hab : (Scheme.Opens.ι (I.subschemeι ⁻¹ᵁ
-        ((complementaryCurveIdeal I).support.compl : X.Opens)) ≫ I.subschemeι).base
+        ((AlgebraicGeometry.complementaryCurveIdeal I).support.compl : X.Opens)) ≫ I.subschemeι).base
           ⟨y, hyW⟩ = I.subschemeι.base y := rfl
     have hX := hX_nodal (I.subschemeι.base y) hxclosed
     rw [← hab] at hX
     exact smoothAt_or_isNode_of_etale_of_comm k (X ↘ Spec (.of k))
       (I.subschemeι ≫ (X ↘ Spec (.of k))) hX_dimension hY_dimension
       (Scheme.Opens.ι (I.subschemeι ⁻¹ᵁ
-        ((complementaryCurveIdeal I).support.compl : X.Opens)) ≫ I.subschemeι)
+        ((AlgebraicGeometry.complementaryCurveIdeal I).support.compl : X.Opens)) ≫ I.subschemeι)
       (Scheme.Opens.ι (I.subschemeι ⁻¹ᵁ
-        ((complementaryCurveIdeal I).support.compl : X.Opens)))
+        ((AlgebraicGeometry.complementaryCurveIdeal I).support.compl : X.Opens)))
       (Category.assoc _ _ _).symm ⟨y, hyW⟩ hX
 
 end Stacks.Curves

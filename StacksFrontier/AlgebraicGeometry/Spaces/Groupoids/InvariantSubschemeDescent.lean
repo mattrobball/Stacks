@@ -82,27 +82,29 @@ invariance under the canonical groupoid, in
 * [Stacks Project, Tag 07TW](https://stacks.math.columbia.edu/tag/07TW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Groupoids
 
 /-- The underlying scheme of an immersed subobject of a scheme of the site is itself small
 enough to lie in the site. -/
 theorem site_contains_underlying_of_isImmersion
-    (B : BigFppfSite.{u}) {U : Scheme.{u}}
+    (B : BigFppfSite.{u}) {U : AlgebraicGeometry.Scheme.{u}}
     (hU : B.Contains U) (Z : Subobject U) (hZ : _root_.AlgebraicGeometry.IsImmersion Z.arrow) :
     B.Contains (Subobject.underlying.obj Z) := by
   obtain ⟨W, i, j, hi, hj, hij⟩ :=
     (_root_.AlgebraicGeometry.IsImmersion.isImmersion_iff_exists (f := Z.arrow)).mp hZ
   exact Scheme.size_lt_of_isClosedImmersion i (Scheme.size_lt_of_isOpenImmersion j hU)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {R U : BigFppfOver B S hS}
 
 /-- The pre-relation on schemes over `S` induced by a pair of arrows of the big fppf site over
@@ -118,12 +120,12 @@ variable [IsEtaleEquivalenceRelation (sitePreRelation B S hS target source)]
 noncomputable abbrev relationGroupoid : GroupoidScheme S :=
   groupoidSchemeOfIsEquivalenceRelation (sitePreRelation B S hS target source)
 
-private theorem relationTarget_prodLift {T : Scheme.{u}} {R U : Over T} (s t : R ⟶ U) :
+private theorem relationTarget_prodLift {T : AlgebraicGeometry.Scheme.{u}} {R U : Over T} (s t : R ⟶ U) :
     PreRelation.target (prod.lift s t) = s := by
   dsimp [PreRelation.target]
   rw [prod.lift_fst]
 
-private theorem relationSource_prodLift {T : Scheme.{u}} {R U : Over T} (s t : R ⟶ U) :
+private theorem relationSource_prodLift {T : AlgebraicGeometry.Scheme.{u}} {R U : Over T} (s t : R ⟶ U) :
     PreRelation.source (prod.lift s t) = t := by
   dsimp [PreRelation.source]
   rw [prod.lift_snd]
@@ -205,7 +207,7 @@ private noncomputable def invariantGroupoidSubobject
 
 private theorem invariant_factorOfRelated
     (Z : GroupoidInvariantLocallyClosedSubscheme B S hS target source)
-    {T : Scheme.{u}} (r : T ⟶ (relationGroupoid B S hS target source).arrows.left)
+    {T : AlgebraicGeometry.Scheme.{u}} (r : T ⟶ (relationGroupoid B S hS target source).arrows.left)
     (a b : T ⟶ (relationGroupoid B S hS target source).objects.left)
     (htar : r ≫ (relationGroupoid B S hS target source).target.left = a)
     (hsrc : r ≫ (relationGroupoid B S hS target source).source.left = b)
@@ -238,7 +240,7 @@ private theorem comp_eqToHom_of_eqToHom_comp {C : Type*} [Category C] {T X X' Y 
 factors through the invariant subscheme itself factors through it. -/
 theorem invariant_factorOfSiteRelation
     (Z : GroupoidInvariantLocallyClosedSubscheme B S hS target source)
-    {T : Scheme.{u}} (r : T ⟶ (BigFppfOver.toScheme B S hS).obj R)
+    {T : AlgebraicGeometry.Scheme.{u}} (r : T ⟶ (BigFppfOver.toScheme B S hS).obj R)
     (a b : T ⟶ (BigFppfOver.toScheme B S hS).obj U)
     (htar : r ≫ ((Over.post B.inclusion).map target).left = a)
     (hsrc : r ≫ ((Over.post B.inclusion).map source).left = b)
@@ -273,7 +275,7 @@ theorem invariant_factorOfSiteRelation
 /-- An immersed subobject of a scheme of the site is small enough to be an object of the site;
 this is that object, over `S` through the inclusion. -/
 noncomputable abbrev siteObjectOfImmersedSubobject
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U : BigFppfOver B S hS}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {U : BigFppfOver B S hS}
     (Z : Subobject ((BigFppfOver.toScheme B S hS).obj U))
     (hZ : _root_.AlgebraicGeometry.IsImmersion Z.arrow) : BigFppfOver B S hS := by
   let hsize : B.Contains (Subobject.underlying.obj Z) :=
@@ -352,7 +354,7 @@ private theorem subschemePoints_mk_eq_range {V : BigFppfOver B S hS} (f : V ⟶ 
 /-- For an immersed subobject, the functor of points is the image of the corresponding morphism
 of the site. -/
 theorem subschemePoints_eq_range_of_isImmersion
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U : BigFppfOver B S hS}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {U : BigFppfOver B S hS}
     (Z : Subobject ((BigFppfOver.toScheme B S hS).obj U))
     (hZ : _root_.AlgebraicGeometry.IsImmersion Z.arrow) :
     subschemePoints B S hS Z =
@@ -368,7 +370,7 @@ theorem subschemePoints_eq_range_of_isImmersion
 
 /-- The functor of points of an immersed subobject is a sheaf for the big fppf topology. -/
 theorem subschemePoints_isSheaf
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U : BigFppfOver B S hS}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {U : BigFppfOver B S hS}
     (Z : Subobject ((BigFppfOver.toScheme B S hS).obj U))
     (hZ : _root_.AlgebraicGeometry.IsImmersion Z.arrow) :
     Presheaf.IsSheaf (BigFppfOver.topology B S hS) (subschemePoints B S hS Z).toFunctor := by
@@ -484,7 +486,7 @@ theorem isPullback_subfunctor_preimage_base {C : Type*} [Category C] {F G : Cᵒ
 /-- A representation of the descended subfunctor's base change to the atlas by an immersion of
 schemes of the site. -/
 structure InvariantDescentPullbackData
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hX : IsAlgebraicSpace B S hS X}
     (P : Presentation B S hS X hX)
     (Z : GroupoidInvariantLocallyClosedSubscheme B S hS P.target P.source) where
@@ -504,7 +506,7 @@ structure InvariantDescentPullbackData
 /-- The base change to the atlas of the descended subfunctor of an invariant subscheme is
 represented by an immersion of schemes of the site. -/
 theorem invariantDescentPullbackData_nonempty
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hX : IsAlgebraicSpace B S hS X}
     (P : Presentation B S hS X hX)
     (Z : GroupoidInvariantLocallyClosedSubscheme B S hS P.target P.source) :
@@ -550,7 +552,7 @@ theorem invariantDescentPullbackData_nonempty
 /-- A representation of a locally closed subspace's base change to the atlas by an immersion of
 schemes of the site. -/
 structure QuotientSubspacePullbackData
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hX : IsAlgebraicSpace B S hS X}
     (P : Presentation B S hS X hX) (W : LocallyClosedQuotientSubspace B S hS (X := X)) where
   /-- The representing object of the site. -/
@@ -568,7 +570,7 @@ structure QuotientSubspacePullbackData
 /-- The base change to the atlas of a locally closed subspace of the quotient is represented by
 an immersion of schemes of the site. -/
 theorem quotientSubspacePullbackData_nonempty
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hX : IsAlgebraicSpace B S hS X}
     (P : Presentation B S hS X hX) (W : LocallyClosedQuotientSubspace B S hS (X := X)) :
     Nonempty (QuotientSubspacePullbackData B S hS P W) := by
@@ -577,7 +579,7 @@ theorem quotientSubspacePullbackData_nonempty
 
 /-- The subscheme of the atlas cut out by a locally closed subspace of the quotient. -/
 noncomputable def quotientSubspacePullbackSubobject
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hX : IsAlgebraicSpace B S hS X}
     (P : Presentation B S hS X hX) (W : LocallyClosedQuotientSubspace B S hS (X := X)) :
     Subobject ((BigFppfOver.toScheme B S hS).obj P.U) := by
@@ -590,7 +592,7 @@ noncomputable def quotientSubspacePullbackSubobject
 /-- The inclusion of the subscheme of the atlas cut out by a locally closed subspace of the
 quotient is an immersion. -/
 theorem quotientSubspacePullbackSubobject_isImmersion
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hX : IsAlgebraicSpace B S hS X}
     (P : Presentation B S hS X hX) (W : LocallyClosedQuotientSubspace B S hS (X := X)) :
     _root_.AlgebraicGeometry.IsImmersion
@@ -609,7 +611,7 @@ theorem presentation_locallySurjective :
     B S hS a
   refine ⟨P.surjective.rep, ?_⟩
   intro T V q i p hp
-  have : Etale ((BigFppfOver.toScheme B S hS).map p) := P.etale.property q i p hp
+  have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) := P.etale.property q i p hp
   exact ⟨inferInstance, inferInstance, P.surjective.property q i p hp⟩
 
 /-- A locally closed subspace of the quotient is determined by its base change to the atlas. -/
@@ -681,7 +683,7 @@ theorem quotientSubspacePullbackSubobject_points
   rw [subschemePoints_mk]
   exact range_eq_preimage_of_isPullback W.val P.toSpace d.toAtlas d.toSubspace d.isPullback
 
-private theorem subobject_pullback_isImmersion {T V : Scheme.{u}} (f : T ⟶ V)
+private theorem subobject_pullback_isImmersion {T V : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ V)
     (Z : Subobject V) (h : _root_.AlgebraicGeometry.IsImmersion Z.arrow) :
     _root_.AlgebraicGeometry.IsImmersion ((Subobject.pullback f).obj Z).arrow :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback (Subobject.isPullback f Z) h
@@ -730,7 +732,7 @@ theorem quotientSubspacePullbackSubobject_invariant
     congrArg Over.left hext.arrows_eq
   have he : Subobject.mk (Z.arrow ≫ eqToHom ho.symm) =
       (Subobject.pullback (eqToHom ho)).obj Z := by
-    have hp : IsPullback (𝟙 (Z : Scheme)) (Z.arrow ≫ eqToHom ho.symm)
+    have hp : IsPullback (𝟙 (Z : AlgebraicGeometry.Scheme)) (Z.arrow ≫ eqToHom ho.symm)
         Z.arrow (eqToHom ho) := IsPullback.of_horiz_isIso ⟨by simp⟩
     simpa only [Subobject.mk_arrow] using (Subobject.pullback_obj_mk hp).symm
   have ht : G.target.left ≫ eqToHom ho =
@@ -789,3 +791,4 @@ theorem descendedInvariantSubfunctor_pullbackInvariantSubscheme
 end AlgebraicGeometry.Space
 
 end
+end Stacks

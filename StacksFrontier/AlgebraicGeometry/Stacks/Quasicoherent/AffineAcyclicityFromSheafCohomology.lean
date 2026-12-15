@@ -87,9 +87,10 @@ the carried predicate mentions the right derived functors of
 * [Stacks Project, Tag 03FD](https://stacks.math.columbia.edu/tag/03FD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.AlgebraicGeometry
 open Opposite
 
 universe u v
@@ -104,7 +105,7 @@ section Reduction
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   [HasSheafify (BigFppfOver.associatedTopology B S hS p .fppf) AddCommGrpCat.{u}]
 
 /-- **The sheaf-side instance hypothesis of this file is satisfiable.** Abelian sheaves on the
@@ -167,15 +168,15 @@ theorem exists_isDerivedLimit_truncGETower_of_isZero_sheafCohomology
     (K : DerivedCategory (fppfSiteModules B S hS p hp))
     (hK : ∀ i : ℤ, IsLocallyQuasicoherentWithFlatBaseChange B E h S hS p hp
       ((DerivedCategory.homologyFunctor (fppfSiteModules B S hS p hp) i).obj K).val)
-    (hB : (BigFppfOver.associatedTopology B S hS p .fppf).HasEnoughObjects
-      (fun x => IsAffineOver B S hS (p.obj x)))
+    (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects (BigFppfOver.associatedTopology B S hS p .fppf)
+      (fun x => IsAffineOver B S hS (p.obj x))))
     (hab : ∀ F : fppfSiteModules B S hS p hp,
       IsLocallyQuasicoherentWithFlatBaseChange B E h S hS p hp F.val →
       ∀ x : 𝒳, IsAffineOver B S hS (p.obj x) → ∀ i : ℕ, 0 < i →
         IsZero (Sheaf.H'.{max v u}
           ((SheafOfModules.toSheaf (fppfSiteRingSheaf B S hS p hp)).obj F) i x)) :
     ∃ _ : HasProduct fun n : ℕ ↦ (fppfTruncGETower B S hS p hp K).obj ⟨n⟩,
-      IsDerivedLimit (fppfTruncGETower B S hS p hp K) K :=
+      CategoryTheory.Pretriangulated.IsDerivedLimit (fppfTruncGETower B S hS p hp K) K :=
   exists_isDerivedLimit_truncGETower_of_lqcFbc B E h S hS p hp K hK hB
     (hasAffineAcyclicLqcFbcModules_of_isZero_sheafCohomology B E h S hS p hp hab)
 
@@ -184,3 +185,4 @@ end Reduction
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

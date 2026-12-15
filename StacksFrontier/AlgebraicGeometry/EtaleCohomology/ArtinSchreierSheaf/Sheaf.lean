@@ -36,7 +36,7 @@ closed point `y` acts on its stalk by the scalar `ψ(Tr_{κ(y)/𝔽_q}(g(y)))`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.SmallEtale Stacks.EtaleCohomology
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.EtaleCohomology
   Stacks.Frobenius
 
 universe u
@@ -49,19 +49,19 @@ variable (k : Type u) [Field k] [Fintype k] (A : Type u) [CommRing A] [Algebra k
 
 /-- **The Artin–Schreier character** `σ ↦ ψ(-χ(σ))` of `π₁(Spec A, x̄)`, where `χ` is the
 character of the Artin–Schreier cover `t^q - t = g`, read at a point `p₀` of the fibre at `x̄`. -/
-public def artinSchreierCharacter (x : GeometricPoint (Spec (.of A)))
-    (p₀ : (finiteEtaleFiberFunctor x).obj (cover k A g)) :
-    EtaleFundamentalGroup (Spec (.of A)) x →* Oˣ :=
+public def artinSchreierCharacter (x : AlgebraicGeometry.GeometricPoint (Spec (.of A)))
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (cover k A g)) :
+    AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of A)) x →* Oˣ :=
   ψ.toMonoidHom.toHomUnits.comp ((torsorCover k A g).character x p₀)⁻¹
 
 /-- The Artin–Schreier character at `σ` is `ψ` of minus the character of the cover at `σ`. -/
-public theorem artinSchreierCharacter_apply (x : GeometricPoint (Spec (.of A)))
-    (p₀ : (finiteEtaleFiberFunctor x).obj (cover k A g)) (σ : EtaleFundamentalGroup _ x) :
+public theorem artinSchreierCharacter_apply (x : AlgebraicGeometry.GeometricPoint (Spec (.of A)))
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (cover k A g)) (σ : AlgebraicGeometry.EtaleFundamentalGroup _ x) :
     (artinSchreierCharacter k A g ψ x p₀ σ : O) =
       ψ (-Multiplicative.toAdd ((torsorCover k A g).character x p₀ σ)) :=
   rfl
 
-variable (B : BigEtaleSite.{u}) (hX : schemeSizeBelow B.cutoff (Spec (.of A)))
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (hX : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of A)))
 
 /-- `Spec A` as an object of the big étale site. -/
 public abbrev specObject : B.Scheme := ⟨Spec (.of A), hX⟩
@@ -70,32 +70,32 @@ variable {ℓ : ℕ} [Fact ℓ.Prime] [Algebra ℤ_[ℓ] O] {d : ℕ} (b : Modul
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [∀ n : ℕ,
-      HasWeakSheafify (SmallEtale.topology B (specObject A B hX).obj (specObject A B hX).property)
+      HasWeakSheafify (topology B (specObject A B hX).obj (specObject A B hX).property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian (Spec (.of A))]
+  [AlgebraicGeometry.IsNoetherian (Spec (.of A))]
 
 omit [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [∀ n : ℕ,
-      HasWeakSheafify (SmallEtale.topology B (specObject A B hX).obj (specObject A B hX).property)
+      HasWeakSheafify (topology B (specObject A B hX).obj (specObject A B hX).property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [AlgebraicGeometry.IsNoetherian (Spec (.of A))] in
 /-- The `ℤ_ℓ`-representation of the Artin–Schreier character is continuous: it factors through
 the character of the cover, which is continuous for the discrete topology on `𝔽_q`. -/
-public theorem continuous_artinSchreierRepresentation (x : GeometricPoint (Spec (.of A)))
-    (p₀ : (finiteEtaleFiberFunctor x).obj (cover k A g)) :
+public theorem continuous_artinSchreierRepresentation (x : AlgebraicGeometry.GeometricPoint (Spec (.of A)))
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (cover k A g)) :
     Continuous (characterRepresentation B (specObject A B hX) x b
       (artinSchreierCharacter k A g ψ x p₀)) := by
   let : TopologicalSpace (Multiplicative k) := ⊥
@@ -107,15 +107,15 @@ public theorem continuous_artinSchreierRepresentation (x : GeometricPoint (Spec 
 /-- **The Artin–Schreier sheaf `L_ψ(g)`** on `Spec A`, an `O`-sheaf of rank one: the sheaf of the
 character `ψ(-χ)` of `π₁(Spec A, x̄)`, `χ` the character of the Artin–Schreier cover
 `t^q - t = g`. -/
-public def artinSchreierSheaf (x : GeometricPoint (Spec (.of A)))
-    (p₀ : (finiteEtaleFiberFunctor x).obj (cover k A g)) :
+public def artinSchreierSheaf (x : AlgebraicGeometry.GeometricPoint (Spec (.of A)))
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (cover k A g)) :
     LAdicSheaf.CoefficientSheaf B (specObject A B hX) ℓ O :=
   characterSheaf B (specObject A B hX) x b (artinSchreierCharacter k A g ψ x p₀)
     (continuous_artinSchreierRepresentation k A g ψ B hX b x p₀)
 
 /-- **`L_ψ(g)` is lisse.** -/
-public theorem artinSchreierSheaf_isLisse (x : GeometricPoint (Spec (.of A)))
-    (p₀ : (finiteEtaleFiberFunctor x).obj (cover k A g)) :
+public theorem artinSchreierSheaf_isLisse (x : AlgebraicGeometry.GeometricPoint (Spec (.of A)))
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (cover k A g)) :
     (artinSchreierSheaf k A g ψ B hX b x p₀).toLAdicSheaf.IsLisse :=
   have := additive_canonicalFiniteLocallyConstantAbelianSheafEquivalence B (specObject A B hX) x
   representationLAdicSheaf_isLisse B (specObject A B hX) x
@@ -123,9 +123,9 @@ public theorem artinSchreierSheaf_isLisse (x : GeometricPoint (Spec (.of A)))
 
 /-- **The stalks of `L_ψ(g)` are free of rank one over `O`**, along a path `t` from `s̄` to the
 base point. -/
-public def artinSchreierSheafStalkEquiv (x : GeometricPoint (Spec (.of A)))
-    (p₀ : (finiteEtaleFiberFunctor x).obj (cover k A g)) {s : GeometricPoint (Spec (.of A))}
-    (t : finiteEtaleFiberFunctor s ≅ finiteEtaleFiberFunctor x) :
+public def artinSchreierSheafStalkEquiv (x : AlgebraicGeometry.GeometricPoint (Spec (.of A)))
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (cover k A g)) {s : AlgebraicGeometry.GeometricPoint (Spec (.of A))}
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor s ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x) :
     LAdicSheaf.stalk B (specObject A B hX) ℓ (artinSchreierSheaf k A g ψ B hX b x p₀).toLAdicSheaf s
       ≃ₗ[O] O :=
   characterSheafStalkLinearEquiv B (specObject A B hX) x b _ _ t
@@ -134,15 +134,15 @@ public def artinSchreierSheafStalkEquiv (x : GeometricPoint (Spec (.of A)))
 multiplication by `ψ(Tr_{κ(y)/𝔽_q}(g(y)))`.**  The geometric Frobenius is the inverse of the
 arithmetic one, which moves the fibre of the cover by `Tr(g(y))`, and `L_ψ(g)` is the sheaf of
 `ψ(-χ)`. -/
-public theorem artinSchreierSheaf_stalkEnd_frobenius (x : GeometricPoint (Spec (.of A)))
-    (p₀ : (finiteEtaleFiberFunctor x).obj (cover k A g)) (y : closedPoints (Spec (.of A)))
+public theorem artinSchreierSheaf_stalkEnd_frobenius (x : AlgebraicGeometry.GeometricPoint (Spec (.of A)))
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (cover k A g)) (y : closedPoints (Spec (.of A)))
     [Finite ((Spec (.of A)).residueField y.val)]
-    (t : finiteEtaleFiberFunctor (geometricPointAt _ y.val) ≅ finiteEtaleFiberFunctor x) :
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor (geometricPointAt _ y.val) ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x) :
     (artinSchreierSheaf k A g ψ B hX b x p₀).stalkEnd (frobeniusPointHom _ y.val) =
       ψ (letI := residueAlgebra k A y.val; Algebra.trace k _ (residueRingHom A y.val g)) •
         LinearMap.id := by
   let := residueAlgebra k A y.val
-  set q₀ : (finiteEtaleFiberFunctor (geometricPointAt _ y.val)).obj (cover k A g) :=
+  set q₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (geometricPointAt _ y.val)).obj (cover k A g) :=
     (t.inv.app (cover k A g)).hom p₀
   have h1 := (torsorCover k A g).character_etaleFundamentalGroupMulEquiv t q₀ p₀
     (frobeniusDataOfPath x y t).localElement⁻¹

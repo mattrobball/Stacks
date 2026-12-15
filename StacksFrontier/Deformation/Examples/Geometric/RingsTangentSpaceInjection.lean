@@ -108,9 +108,10 @@ instance search for `Functor.IsHomLift` has to see through it.
 * [Stacks Project, Tag 0GPV](https://stacks.math.columbia.edu/tag/0GPV)
 * [Stacks Project, Tag 063Y](https://stacks.math.columbia.edu/tag/063Y)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TensorProduct TrivSqZeroExt Stacks.Deformation
+open _root_.CategoryTheory _root_.TensorProduct TrivSqZeroExt Stacks.Deformation
 
 universe u w
 
@@ -993,3 +994,4 @@ end TangentMap
 end Deformation.Examples
 
 end
+end Stacks

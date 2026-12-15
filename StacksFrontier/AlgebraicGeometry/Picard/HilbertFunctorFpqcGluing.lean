@@ -143,35 +143,35 @@ abbrev datumObj (i : ι) : Over (((Over.pullback (Y i).hom).obj X).left) :=
 /-- The inclusion of `Z i ×_{X_T} X_j` into `X_i ×_{X_T} X_j`. -/
 abbrev datumU (i j : ι) :
     (Over.map (covMap g i)).obj (datumObj Z i) ⨯ datumAmb g j ⟶ datumAmb g i ⨯ datumAmb g j :=
-  prod.map (structureMap (covMap g i) (datumObj Z i)) (𝟙 _)
+  prod.map (AlgebraicGeometry.structureMap (covMap g i) (datumObj Z i)) (𝟙 _)
 
 /-- The inclusion of `X_i ×_{X_T} Z j` into `X_i ×_{X_T} X_j`. -/
 abbrev datumV (i j : ι) :
     datumAmb g i ⨯ (Over.map (covMap g j)).obj (datumObj Z j) ⟶ datumAmb g i ⨯ datumAmb g j :=
-  prod.map (𝟙 _) (structureMap (covMap g j) (datumObj Z j))
+  prod.map (𝟙 _) (AlgebraicGeometry.structureMap (covMap g j) (datumObj Z j))
 
 /-- The structure map of `Z i` to `X ×_S Y i` is a closed immersion. -/
 instance isClosedImmersion_structureMap_datumObj (i : ι) :
-    IsClosedImmersion (structureMap (covMap g i) (datumObj Z i)).left :=
+    IsClosedImmersion (AlgebraicGeometry.structureMap (covMap g i) (datumObj Z i)).left :=
   inferInstanceAs (IsClosedImmersion (Z i).ideal.subschemeι)
 
 /-- The kernel of the structure map of `Z i` to `X ×_S Y i` is the ideal sheaf of `Z i`. -/
 theorem ker_structureMap_datumObj (i : ι) :
-    (structureMap (covMap g i) (datumObj Z i)).left.ker = (Z i).ideal :=
+    (AlgebraicGeometry.structureMap (covMap g i) (datumObj Z i)).left.ker = (Z i).ideal :=
   Scheme.IdealSheafData.ker_subschemeι _
 
 /-- The inclusion of `Z i ×_{X_T} X_j` into `X_i ×_{X_T} X_j` is a closed immersion. -/
 instance isClosedImmersion_datumU (i j : ι) : IsClosedImmersion (datumU g Z i j).left :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (isPullback_prodMap_left_fst (B := datumAmb g j)
-      (structureMap (covMap g i) (datumObj Z i))).flip
+      (AlgebraicGeometry.structureMap (covMap g i) (datumObj Z i))).flip
     (inferInstanceAs (IsClosedImmersion (Z i).ideal.subschemeι))
 
 /-- The inclusion of `X_i ×_{X_T} Z j` into `X_i ×_{X_T} X_j` is a closed immersion. -/
 instance isClosedImmersion_datumV (i j : ι) : IsClosedImmersion (datumV g Z i j).left :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (isPullback_prodMap_left_snd (A := datumAmb g i)
-      (structureMap (covMap g j) (datumObj Z j))).flip
+      (AlgebraicGeometry.structureMap (covMap g j) (datumObj Z j))).flip
     (inferInstanceAs (IsClosedImmersion (Z j).ideal.subschemeι))
 
 /-- The ideal sheaf of `Z i ×_{X_T} X_j` in `X_i ×_{X_T} X_j` is the pullback of that of `Z i`
@@ -179,14 +179,14 @@ along the first projection. -/
 theorem ker_datumU (i j : ι) : (datumU g Z i j).left.ker =
     (Z i).ideal.comap (prod.fst (X := datumAmb g i) (Y := datumAmb g j)).left := by
   rw [ker_of_isPullback (isPullback_prodMap_left_fst (B := datumAmb g j)
-    (structureMap (covMap g i) (datumObj Z i))), ker_structureMap_datumObj]
+    (AlgebraicGeometry.structureMap (covMap g i) (datumObj Z i))), ker_structureMap_datumObj]
 
 /-- The ideal sheaf of `X_i ×_{X_T} Z j` in `X_i ×_{X_T} X_j` is the pullback of that of `Z j`
 along the second projection. -/
 theorem ker_datumV (i j : ι) : (datumV g Z i j).left.ker =
     (Z j).ideal.comap (prod.snd (X := datumAmb g i) (Y := datumAmb g j)).left := by
   rw [ker_of_isPullback (isPullback_prodMap_left_snd (A := datumAmb g i)
-    (structureMap (covMap g j) (datumObj Z j))), ker_structureMap_datumObj]
+    (AlgebraicGeometry.structureMap (covMap g j) (datumObj Z j))), ker_structureMap_datumObj]
 
 /-- The base change of an fpqc covering of `T` to `X ×_S T` is an fpqc covering. -/
 theorem ofArrows_covMap_mem_fpqcPrecoverage (X : Over S)
@@ -247,7 +247,7 @@ first projection to `Z i` followed by its inclusion into `X_i`. -/
 @[reassoc (attr := simp)]
 theorem datumGluingOver_hom_fst (i j : ι) :
     (datumGluingOver g Z hc i j).hom ≫ prod.fst =
-      prod.fst ≫ structureMap (covMap g i) (datumObj Z i) := by
+      prod.fst ≫ AlgebraicGeometry.structureMap (covMap g i) (datumObj Z i) := by
   simpa using datumGluingOver_comp_datumV_assoc g Z hc i j prod.fst
 
 /-- The gluing isomorphism `datumGluingOver` followed by the second projection to `Z j` and its
@@ -255,7 +255,7 @@ inclusion into `X_j` is the second projection to `X_j`. -/
 @[reassoc (attr := simp)]
 theorem datumGluingOver_hom_snd (i j : ι) :
     (datumGluingOver g Z hc i j).hom ≫ prod.snd ≫
-        structureMap (covMap g j) (datumObj Z j) = prod.snd := by
+        AlgebraicGeometry.structureMap (covMap g j) (datumObj Z j) = prod.snd := by
   simpa using datumGluingOver_comp_datumV_assoc g Z hc i j prod.snd
 
 /-- The gluing isomorphism as an isomorphism over `X_i ×_{X_T} X_j`. -/
@@ -265,7 +265,7 @@ def datumGluing (i j : ι) : Over.mk (datumU g Z i j) ≅ Over.mk (datumV g Z i 
 /-- The structure map of `Z i` to `X_i`, as a morphism of schemes over `X ×_S T`, is a
 monomorphism. -/
 instance mono_structureMap_datumObj (i : ι) :
-    Mono (structureMap (covMap g i) (datumObj Z i)) :=
+    Mono (AlgebraicGeometry.structureMap (covMap g i) (datumObj Z i)) :=
   (Over.forget _).mono_of_mono_map
     (inferInstanceAs (Mono (Z i).ideal.subschemeι))
 
@@ -276,14 +276,14 @@ def familyDatum : AlgebraicGeometry.DescentData (fun i ↦ covMap (X := X) g i) 
   gluing i j := datumGluing g Z hc i j
   cocycle i j k := by
     change prod.map (datumGluingOver g Z hc i j).hom (𝟙 (datumAmb g k)) ≫
-        prodMapLastTwo (datumGluingOver g Z hc j k).hom =
-      prodMapFirstThird (datumGluingOver g Z hc i k).hom
+        CategoryTheory.Limits.prodMapLastTwo (datumGluingOver g Z hc j k).hom =
+      CategoryTheory.Limits.prodMapFirstThird (datumGluingOver g Z hc i k).hom
     refine prod.hom_ext (prod.hom_ext ?_ ?_)
-      ((cancel_mono (structureMap (covMap g k) (datumObj Z k))).mp ?_) <;>
+      ((cancel_mono (AlgebraicGeometry.structureMap (covMap g k) (datumObj Z k))).mp ?_) <;>
     simp only [prod.associator_hom, prod.associator_inv, prod.braiding_hom, Category.assoc,
       prod.comp_lift, prod.comp_lift_assoc, prod.lift_fst, prod.lift_snd, prod.lift_fst_assoc,
       prod.lift_snd_assoc, prod.map_fst, prod.map_snd, prod.map_fst_assoc, prod.map_snd_assoc,
-      Category.comp_id, prodMapLastTwo, prodMapFirstThird, datumGluingOver_hom_fst,
+      Category.comp_id, CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird, datumGluingOver_hom_fst,
       datumGluingOver_hom_snd]
 
 variable (hcov : Presieve.ofArrows (fun i ↦ (Y i).left) (fun i ↦ (g i).left) ∈

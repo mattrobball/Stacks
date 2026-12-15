@@ -58,19 +58,21 @@ No declaration here carries a `stacks` tag: this is an input to the reduction of
 * [Stacks Project, Tag 07UM](https://stacks.math.columbia.edu/tag/07UM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
     (M L N : SheafOfModules.{u} (structureRingSheaf B S hS X))
-    (hM : M.IsQuasicoherentOnSite) (hL : L.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hL : (SheafOfModules.IsQuasicoherentOnSite L))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N))
 
 /-! ### The four legs -/
 
@@ -171,3 +173,4 @@ theorem chartSchemeModuleHomEquiv_overFunctor_map_comp (A : SmallEtale B S hS X.
 end AlgebraicGeometry.Space
 
 end
+end Stacks

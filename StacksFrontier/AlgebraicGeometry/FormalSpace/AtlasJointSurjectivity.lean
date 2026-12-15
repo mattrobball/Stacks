@@ -63,9 +63,10 @@ a family which is flat and locally of finite presentation is private to
 * [Stacks Project, Tag 0GB8](https://stacks.math.columbia.edu/tag/0GB8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -184,7 +185,7 @@ theorem isLocallySurjective_sigmaDesc_of_jointly_surjective_points
       ∃ (i : I) (z : Space.pointsULift.{u + 1} B S hS (Xi i).obj),
         Space.pointsMapULift B S hS (Xi i).obj (f i).hom z = x) :
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-    Sheaf.IsLocallySurjective (Sigma.desc f) := by
+    Sheaf.IsLocallySurjective (Limits.Sigma.desc f) := by
   classical
   let _ : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   let J := BigFppfOver.topology B S hS
@@ -197,7 +198,7 @@ theorem isLocallySurjective_sigmaDesc_of_jointly_surjective_points
     intro i
     obtain ⟨hfi, he⟩ := hetale i
     exact relativelyRepresentable_of_isEtale_of_isAffineFormal B S hS (f i) (haffine i) hfi he
-  change Presheaf.IsLocallySurjective J (Sigma.desc f).hom
+  change Presheaf.IsLocallySurjective J (Limits.Sigma.desc f).hom
   refine ⟨?_⟩
   intro T y
   let c : Yo.obj T ⟶ X.obj := uliftYonedaEquiv.{u + 1}.symm y
@@ -233,12 +234,12 @@ theorem isLocallySurjective_sigmaDesc_of_jointly_surjective_points
   rw [Sieve.ofArrows, Sieve.generate_le_iff]
   rintro Z a ⟨i⟩
   refine ⟨uliftYonedaEquiv.{u + 1} (ξ i ≫ (Sigma.ι Xi i).hom), ?_⟩
-  have hid : (Sigma.ι Xi i).hom ≫ (Sigma.desc f).hom = (f i).hom :=
+  have hid : (Sigma.ι Xi i).hom ≫ (Limits.Sigma.desc f).hom = (f i).hom :=
     congrArg (fun k : Xi i ⟶ X => k.hom) (Sigma.ι_comp_desc f i)
-  calc (Sigma.desc f).hom.app (Opposite.op (V i))
+  calc (Limits.Sigma.desc f).hom.app (Opposite.op (V i))
           (uliftYonedaEquiv.{u + 1} (ξ i ≫ (Sigma.ι Xi i).hom))
       = uliftYonedaEquiv.{u + 1}
-          ((ξ i ≫ (Sigma.ι Xi i).hom) ≫ (Sigma.desc f).hom) := (uliftYonedaEquiv_comp _ _).symm
+          ((ξ i ≫ (Sigma.ι Xi i).hom) ≫ (Limits.Sigma.desc f).hom) := (uliftYonedaEquiv_comp _ _).symm
     _ = uliftYonedaEquiv.{u + 1} (ξ i ≫ (f i).hom) := by rw [Category.assoc, hid]
     _ = uliftYonedaEquiv.{u + 1} (Yo.map (q i) ≫ c) := by rw [(hsq i).w]
     _ = X.obj.map (q i).op y := by
@@ -248,3 +249,4 @@ theorem isLocallySurjective_sigmaDesc_of_jointly_surjective_points
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

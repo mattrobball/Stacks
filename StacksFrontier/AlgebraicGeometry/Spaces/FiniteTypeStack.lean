@@ -72,17 +72,19 @@ that structure without restating the instance.
 * [Stacks Project, Tag 04UD](https://stacks.math.columbia.edu/tag/04UD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Postcomposing an étale morphism with an isomorphism leaves it étale. -/
 theorem isEtale_comp_iso {F F' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -105,7 +107,7 @@ theorem isQuasiCompact_baseChange {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
 
 end Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An algebraic space over a scheme in the big fppf site of `S` whose structure morphism is of
 finite type. -/
@@ -163,7 +165,7 @@ is of finite type over its base has source of finite type over its base.
 
 This is the source's appeal to Stacks 03XH inside the proof of Stacks 04UD. -/
 theorem closedUnderStronglyCartesian_isFiniteTypeSpace :
-    Functor.ClosedUnderStronglyCartesian (spacesProjection B S hS) (isFiniteTypeSpace B S hS) := by
+    CategoryTheory.Functor.ClosedUnderStronglyCartesian (spacesProjection B S hS) (isFiniteTypeSpace B S hS) := by
   intro V U A C g m hm hC
   have hV : A.right = V := IsHomLift.domain_eq (spacesProjection B S hS) g m
   have hU : C.right = U := IsHomLift.codomain_eq (spacesProjection B S hS) g m
@@ -172,7 +174,7 @@ theorem closedUnderStronglyCartesian_isFiniteTypeSpace :
   have hg : m.right = g := by
     simpa using IsHomLift.fac' (spacesProjection B S hS) g m
   have hm' : (spacesProjection B S hS).IsStronglyCartesian m.right m := by rw [hg]; exact hm
-  refine Functor.isoOverId_of_prop (P := isFiniteTypeSpace B S hS) ?_
+  refine CategoryTheory.Functor.isoOverId_of_prop (P := isFiniteTypeSpace B S hS) ?_
   exact ⟨(Space.isLocallyOfFiniteType_isStableUnderBaseChange B S hS).of_isPullback
       (isPullback_commaHomAsSpaceMap_of_isStronglyCartesian B S hS m hm') hC.1,
     Space.isQuasiCompact_of_isPullback B S hS
@@ -184,7 +186,7 @@ varying schemes to the big fppf site of `S` is a fibred category. -/
 theorem finiteTypeSpacesProjection_isFibered :
     (finiteTypeSpacesProjection B S hS).IsFibered :=
   have := spacesProjection_isFibered B S hS
-  Functor.isFibered_restrict_of_closed (spacesProjection B S hS) (isFiniteTypeSpace B S hS)
+  CategoryTheory.Functor.isFibered_restrict_of_closed (spacesProjection B S hS) (isFiniteTypeSpace B S hS)
     (closedUnderStronglyCartesian_isFiniteTypeSpace B S hS)
 
 /-- **Condition (2) of Stacks 04UD.** Morphisms of finite-type algebraic spaces over a fixed
@@ -195,16 +197,17 @@ theorem finiteTypeSpacesProjection_isMorSheaf :
       finiteTypeSpacesProjection_isFibered B S hS
     ∀ (U : BigFppfOver B S hS)
       (X Y : (finiteTypeSpacesProjection B S hS).Fiber U),
-      (finiteTypeSpacesProjection B S hS).IsMorSheaf
-        (BigFppfOver.topology B S hS) U X Y := by
+      (CategoryTheory.Functor.IsMorSheaf (finiteTypeSpacesProjection B S hS)
+        (BigFppfOver.topology B S hS) U X Y) := by
   have := spacesProjection_isFibered B S hS
   have := finiteTypeSpacesProjection_isFibered B S hS
   intro U X Y
   exact (Presheaf.isSheaf_of_iso_iff
-      (Functor.morPresheafιIso (closedUnderStronglyCartesian_isFiniteTypeSpace B S hS) X Y)).2
+      (CategoryTheory.Functor.morPresheafιIso (closedUnderStronglyCartesian_isFiniteTypeSpace B S hS) X Y)).2
     (spacesProjection_isMorSheaf B S hS U
-      (Functor.fiberι _ _ X) (Functor.fiberι _ _ Y))
+      (CategoryTheory.Functor.fiberι _ _ X) (CategoryTheory.Functor.fiberι _ _ Y))
 
 end AlgebraicGeometry
 
 end
+end Stacks

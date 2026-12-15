@@ -62,19 +62,19 @@ variable {R K : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [F
 /-- A big fppf site containing the spectrum of a domain `R` contains the spectrum of every domain
 `R'` with an `R`-algebra embedding into an algebraic extension `K'` of the fraction field of
 `R`. -/
-theorem _root_.AlgebraicGeometry.BigFppfSite.contains_spec_of_algebra_of_isFractionRing
-    (B : BigFppfSite.{u}) (K' : Type u) [Field K'] [Algebra K K'] [Algebra R K']
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfSite.contains_spec_of_algebra_of_isFractionRing
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (K' : Type u) [Field K'] [Algebra K K'] [Algebra R K']
     [IsScalarTower R K K'] [Algebra.IsAlgebraic K K'] (R' : Type u) [CommRing R'] [Algebra R' K']
     [IsFractionRing R' K'] (hR : B.Contains (Spec (.of R))) : B.Contains (Spec (.of R')) := by
   have hκ := B.aleph0_lt_cutoff
   have : Module.IsTorsionFree R K' := .trans_faithfulSMul R K K'
   have : Algebra.IsAlgebraic R K := IsLocalization.isAlgebraic K (nonZeroDivisors R)
   have : Algebra.IsAlgebraic R K' := .trans R K K'
-  refine (schemeSizeBelow_spec_iff hκ R').2 ?_
+  refine (AlgebraicGeometry.schemeSizeBelow_spec_iff hκ R').2 ?_
   calc Cardinal.mk R' ≤ Cardinal.mk K' :=
         Cardinal.mk_le_of_injective (IsFractionRing.injective R' K')
     _ ≤ max (Cardinal.mk R) Cardinal.aleph0 := Cardinal.mk_le_max_of_isAlgebraic R K'
-    _ < B.cutoff := max_lt ((schemeSizeBelow_spec_iff hκ R).1 hR) hκ
+    _ < B.cutoff := max_lt ((AlgebraicGeometry.schemeSizeBelow_spec_iff hκ R).1 hR) hκ
 
 /-- The integral closure `A` of a discrete valuation ring `R` in a finite separable extension `L`
 of its fraction field has finitely many maximal ideals (Stacks 09E8). -/
@@ -133,7 +133,7 @@ fibre of a model `p : Y ⟶ Spec R'` of `C'` is isomorphic over `K'` to `C'`. -/
 theorem nonempty_over_iso_of_isModel {R' K' : Type u} [CommRing R'] [IsDomain R']
     [IsDiscreteValuationRing R'] [Field K'] [Algebra R' K'] [IsFractionRing R' K']
     {C' Y : Scheme.{u}} (c' : C' ⟶ Spec (.of K')) (p : Y ⟶ Spec (.of R'))
-    (e : C' ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R' K')))) (h : IsModel c' p e) :
+    (e : C' ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R' K')))) (h : IsModel c' p e) :
     Nonempty (Over.mk (pullback.snd p (Spec.map (CommRingCat.ofHom (algebraMap R' K')))) ≅
       Over.mk c') :=
   ⟨Over.isoMk e.symm (by simp [← h.2.2.2])⟩
@@ -151,23 +151,23 @@ valuation ring with fraction field `K` and let `C` be a smooth projective curve 
 @[stacks 0E98]
 theorem stableReduction (R K : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     [Field K] [Algebra R K] [IsFractionRing R K] {C : Scheme.{u}} (c : C ⟶ Spec (.of K))
-    [IsCurve K c] [Smooth c] (hproj : IsProjective c)
-    [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)] (hg : 2 ≤ genus c) (B : BigFppfSite.{u})
-    (hZ : B.Contains integerBase) (hR : B.Contains (Spec (.of R))) :
+    [AlgebraicGeometry.IsCurve K c] [Smooth c] (hproj : AlgebraicGeometry.IsProjective c)
+    [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)] (hg : 2 ≤ AlgebraicGeometry.genus c) (B : AlgebraicGeometry.BigFppfSite.{u})
+    (hZ : B.Contains AlgebraicGeometry.integerBase) (hR : B.Contains (Spec (.of R))) :
     (∃ (K' : Type u) (_ : Field K') (_ : Algebra K K') (_ : Algebra R K')
       (_ : IsScalarTower R K K'), FiniteDimensional K K' ∧ Algebra.IsSeparable K K' ∧
       ∃ (R' : Type u) (_ : CommRing R') (_ : IsDomain R') (_ : IsDiscreteValuationRing R')
         (_ : Algebra R' K') (_ : IsFractionRing R' K') (_ : Algebra R R')
         (_ : IsScalarTower R R' K'), IsLocalHom (algebraMap R R') ∧
         ∃ (hR' : B.Contains (Spec (.of R'))) (Y : Scheme.{u}) (p : Y ⟶ Spec (.of R')),
-          IsStableFamilyOfSchemesOfGenus B hZ (genus c) p hR' ∧
+          AlgebraicGeometry.IsStableFamilyOfSchemesOfGenus B hZ (AlgebraicGeometry.genus c) p hR' ∧
           Nonempty (Over.mk (pullback.snd p (Spec.map (CommRingCat.ofHom (algebraMap R' K')))) ≅
             Over.mk (pullback.snd c (Spec.map (CommRingCat.ofHom (algebraMap K K')))))) ∧
     (∃ (L : Type u) (_ : Field L) (_ : Algebra K L) (_ : Algebra R L)
       (_ : IsScalarTower R K L), FiniteDimensional K L ∧ Algebra.IsSeparable K L ∧
       ∃ (hA : B.Contains (Spec (.of (integralClosure R L)))) (Y : Scheme.{u})
         (p : Y ⟶ Spec (.of (integralClosure R L))),
-        IsStableFamilyOfSchemesOfGenus B hZ (genus c) p hA ∧
+        AlgebraicGeometry.IsStableFamilyOfSchemesOfGenus B hZ (AlgebraicGeometry.genus c) p hA ∧
         Nonempty (Over.mk (pullback.snd p
             (Spec.map (CommRingCat.ofHom (algebraMap (integralClosure R L) L)))) ≅
           Over.mk (pullback.snd c (Spec.map (CommRingCat.ofHom (algebraMap K L)))))) := by
@@ -175,33 +175,33 @@ theorem stableReduction (R K : Type u) [CommRing R] [IsDomain R] [IsDiscreteValu
   obtain ⟨h1, -, -, h3⟩ := semistableReduction R K c hproj
   constructor
   · obtain ⟨K', _, _, _, _, hfd, hsep, R', _, _, _, _, _, _, _, hloc, hss⟩ := h1
-    have hgen := (isCurve_isProjectiveVariety_genus_pullback c K').2.2
+    have hgen := (AlgebraicGeometry.isCurve_isProjectiveVariety_genus_pullback c K').2.2
     obtain ⟨Y, p, e, hmod, hprop, hnod, hfib⟩ :=
       exists_stableModel_of_hasSemistableReduction R' K' _ (hproj.pullback_snd _)
         (hgen ▸ hg) hss
     have : Algebra.IsAlgebraic K K' := Algebra.IsAlgebraic.of_finite K K'
     have hR' : B.Contains (Spec (.of R')) :=
-      BigFppfSite.contains_spec_of_algebra_of_isFractionRing (K := K) B K' R' hR
+      AlgebraicGeometry.BigFppfSite.contains_spec_of_algebra_of_isFractionRing (K := K) B K' R' hR
     have := hmod.1
     have := hmod.2.1
     have : LocallyOfFinitePresentation p := inferInstance
     exact ⟨K', inferInstance, inferInstance, inferInstance, inferInstance, hfd, hsep, R',
       inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
       inferInstance, hloc, hR', Y, p,
-      isStableFamilyOfSchemesOfGenus_of_forall_isStableFibreOfGenus B hZ p hR' hnod _
+      AlgebraicGeometry.isStableFamilyOfSchemesOfGenus_of_forall_isStableFibreOfGenus B hZ p hR' hnod _
         fun s => hgen ▸ hfib s,
       nonempty_over_iso_of_isModel _ p e hmod⟩
   · obtain ⟨L, _, _, _, _, hfd, hsep, -, hssm⟩ := h3 hg
     have : Algebra.IsAlgebraic K L := Algebra.IsAlgebraic.of_finite K L
-    have hgen := (isCurve_isProjectiveVariety_genus_pullback c L).2.2
+    have hgen := (AlgebraicGeometry.isCurve_isProjectiveVariety_genus_pullback c L).2.2
     have : IsFractionRing (integralClosure R L) L :=
       integralClosure.isFractionRing_of_finite_extension K L
     have : IsDedekindDomain (integralClosure R L) := integralClosure.isDedekindDomain R K L
     have hA : B.Contains (Spec (.of (integralClosure R L))) :=
-      BigFppfSite.contains_spec_subalgebra_of_fractionRing B R K L _ hR
+      AlgebraicGeometry.BigFppfSite.contains_spec_subalgebra_of_fractionRing B R K L _ hR
     obtain ⟨Y, p, e, he, hprop, hflat, hlfp, hnod, hfib⟩ :=
       exists_family_of_forall_isLocalization_atPrime (integralClosure R L) L
-        (finite_setOf_isMaximal_integralClosure R K L) _ (genus c) fun m _ => by
+        (finite_setOf_isMaximal_integralClosure R K L) _ (AlgebraicGeometry.genus c) fun m _ => by
           obtain ⟨A', _, _, _, _, _, _, _, _⟩ :=
             exists_isDiscreteValuationRing_isLocalization_atPrime R K L m
           obtain ⟨Y, p, e, hmod, hprop, hnod, hfib⟩ :=
@@ -212,7 +212,7 @@ theorem stableReduction (R K : Type u) [CommRing R] [IsDomain R] [IsDiscreteValu
           exact ⟨A', inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
             Y, p, e, hmod.2.2.2, hprop, hmod.1, inferInstance, hnod, fun s => hgen ▸ hfib s⟩
     exact ⟨L, inferInstance, inferInstance, inferInstance, inferInstance, hfd, hsep, hA, Y, p,
-      isStableFamilyOfSchemesOfGenus_of_forall_isStableFibreOfGenus B hZ p hA hnod _ hfib,
+      AlgebraicGeometry.isStableFamilyOfSchemesOfGenus_of_forall_isStableFibreOfGenus B hZ p hA hnod _ hfib,
       ⟨Over.isoMk e.symm (by simp [← he])⟩⟩
 
 end Stacks.Models

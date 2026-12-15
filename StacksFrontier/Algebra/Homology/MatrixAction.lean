@@ -48,6 +48,7 @@ Composition in `SingleObj A` is multiplication in the opposite order, `f ≫ g =
 is commutative this is invisible in the statements.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -276,3 +277,4 @@ end Functoriality
 end CategoryTheory.MatrixAction
 
 end
+end Stacks

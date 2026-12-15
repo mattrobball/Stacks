@@ -64,7 +64,7 @@ namespace AlgebraicGeometry
 /-! ### Flat morphisms that are surjective on local rings -/
 
 /-- A flat surjective local homomorphism of local rings is bijective. -/
-theorem bijective_of_flat_of_surjective {R S : Type u} [CommRing R] [CommRing S]
+theorem _root_.Stacks.AlgebraicGeometry.bijective_of_flat_of_surjective {R S : Type u} [CommRing R] [CommRing S]
     [IsLocalRing R] [IsLocalRing S] (φ : R →+* S) [IsLocalHom φ] (hflat : φ.Flat)
     (hsurj : Function.Surjective φ) : Function.Bijective φ := by
   let _ : Algebra R S := φ.toAlgebra
@@ -74,10 +74,10 @@ theorem bijective_of_flat_of_surjective {R S : Type u} [CommRing R] [CommRing S]
   exact ⟨FaithfulSMul.algebraMap_injective R S, hsurj⟩
 
 /-- A flat morphism that is surjective on local rings is an isomorphism on local rings. -/
-theorem isIso_stalkMap_of_flat_of_surjectiveOnStalks {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
+theorem _root_.Stacks.AlgebraicGeometry.isIso_stalkMap_of_flat_of_surjectiveOnStalks {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
     [SurjectiveOnStalks f] (x : X) : IsIso (f.stalkMap x) :=
   (ConcreteCategory.isIso_iff_bijective _).mpr
-    (bijective_of_flat_of_surjective (f.stalkMap x).hom (Flat.stalkMap f x)
+    (Stacks.AlgebraicGeometry.bijective_of_flat_of_surjective (f.stalkMap x).hom (Flat.stalkMap f x)
       (SurjectiveOnStalks.stalkMap_surjective f x))
 
 /-! ### The local rings of a generic fibre -/
@@ -86,28 +86,28 @@ variable {X Y : Scheme.{u}}
 
 /-- For an integral scheme `Y`, the morphism to `Y` from the spectrum of the residue field at its
 generic point is flat. -/
-instance flat_fromSpecResidueField_genericPoint (Y : Scheme.{u}) [IsIntegral Y] :
+instance _root_.Stacks.AlgebraicGeometry.flat_fromSpecResidueField_genericPoint (Y : Scheme.{u}) [IsIntegral Y] :
     Flat (Y.fromSpecResidueField (genericPoint Y)) := by
   refine Flat.of_stalkMap _ fun x ↦ RingHom.Flat.of_isField ?_ _
   rw [Scheme.fromSpecResidueField_apply]
   exact Field.toIsField Y.functionField
 
 /-- The inclusion of the fibre over the generic point of an integral scheme is flat. -/
-instance flat_fiberι_genericPoint (f : X ⟶ Y) [IsIntegral Y] :
+instance _root_.Stacks.AlgebraicGeometry.flat_fiberι_genericPoint (f : X ⟶ Y) [IsIntegral Y] :
     Flat (f.fiberι (genericPoint Y)) :=
   inferInstanceAs (Flat (pullback.fst f (Y.fromSpecResidueField (genericPoint Y))))
 
 /-- The inclusion of the generic fibre is an isomorphism on the local ring at every point of the
 generic fibre. -/
-theorem isIso_stalkMap_fiberι_genericPoint' (f : X ⟶ Y) [IsIntegral Y]
+theorem _root_.Stacks.AlgebraicGeometry.isIso_stalkMap_fiberι_genericPoint' (f : X ⟶ Y) [IsIntegral Y]
     (x : f.fiber (genericPoint Y)) : IsIso ((f.fiberι (genericPoint Y)).stalkMap x) :=
-  isIso_stalkMap_of_flat_of_surjectiveOnStalks (f.fiberι (genericPoint Y)) x
+  Stacks.AlgebraicGeometry.isIso_stalkMap_of_flat_of_surjectiveOnStalks (f.fiberι (genericPoint Y)) x
 
 /-- The inclusion of the generic fibre preserves the codimension of points. -/
-theorem coheight_fiberι_genericPoint (f : X ⟶ Y) [IsIntegral Y]
+theorem _root_.Stacks.AlgebraicGeometry.coheight_fiberι_genericPoint (f : X ⟶ Y) [IsIntegral Y]
     (x : f.fiber (genericPoint Y)) :
     coheight ((f.fiberι (genericPoint Y)).base x) = coheight x := by
-  have _ := isIso_stalkMap_fiberι_genericPoint' f x
+  have _ := Stacks.AlgebraicGeometry.isIso_stalkMap_fiberι_genericPoint' f x
   have h : ((coheight ((f.fiberι (genericPoint Y)).base x) : ℕ∞) : WithBot ℕ∞) =
       ((coheight x : ℕ∞) : WithBot ℕ∞) := by
     rw [← ringKrullDim_stalk_eq_coheight, ← ringKrullDim_stalk_eq_coheight]
@@ -119,43 +119,43 @@ theorem coheight_fiberι_genericPoint (f : X ⟶ Y) [IsIntegral Y]
 
 /-- The point of the generic fibre of a dominant morphism of integral schemes that lies under the
 generic point of the source. -/
-def Scheme.Hom.genericFiberPoint (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y] [IsDominant f] :
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.genericFiberPoint (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y] [IsDominant f] :
     f.fiber (genericPoint Y) :=
   (f.fiberHomeo (genericPoint Y)).symm
-    ⟨genericPoint X, ((tfae_isDominant_of_isIntegral f).out 1 2).mp (inferInstance : IsDominant f)⟩
+    ⟨genericPoint X, ((Stacks.AlgebraicGeometry.tfae_isDominant_of_isIntegral f).out 1 2).mp (inferInstance : IsDominant f)⟩
 
 /-- The inclusion of the generic fibre maps `AlgebraicGeometry.Scheme.Hom.genericFiberPoint` to
 the generic point of the source. -/
 @[simp]
-theorem Scheme.Hom.fiberι_genericFiberPoint (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.fiberι_genericFiberPoint (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y]
     [IsDominant f] :
-    (f.fiberι (genericPoint Y)).base f.genericFiberPoint = genericPoint X :=
+    (f.fiberι (genericPoint Y)).base (Stacks.AlgebraicGeometry.Scheme.Hom.genericFiberPoint f) = genericPoint X :=
   f.fiberι_fiberHomeo_symm _ _
 
 /-- Every point of the generic fibre is a specialization of
 `AlgebraicGeometry.Scheme.Hom.genericFiberPoint`. -/
-theorem specializes_genericFiberPoint (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y] [IsDominant f]
-    (z : f.fiber (genericPoint Y)) : f.genericFiberPoint ⤳ z := by
+theorem _root_.Stacks.AlgebraicGeometry.specializes_genericFiberPoint (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y] [IsDominant f]
+    (z : f.fiber (genericPoint Y)) : (Stacks.AlgebraicGeometry.Scheme.Hom.genericFiberPoint f) ⤳ z := by
   refine ((f.fiberι (genericPoint Y)).isEmbedding.isInducing.specializes_iff).mp ?_
-  rw [Scheme.Hom.fiberι_genericFiberPoint]
+  rw [Stacks.AlgebraicGeometry.Scheme.Hom.fiberι_genericFiberPoint]
   exact genericPoint_specializes _
 
 /-- The generic fibre of a dominant morphism of integral schemes is irreducible. -/
-instance irreducibleSpace_fiber_genericPoint (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y]
+instance _root_.Stacks.AlgebraicGeometry.irreducibleSpace_fiber_genericPoint (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y]
     [IsDominant f] : IrreducibleSpace (f.fiber (genericPoint Y)) := by
-  refine { toNonempty := ⟨f.genericFiberPoint⟩, toPreirreducibleSpace := ⟨?_⟩ }
+  refine { toNonempty := ⟨(Stacks.AlgebraicGeometry.Scheme.Hom.genericFiberPoint f)⟩, toPreirreducibleSpace := ⟨?_⟩ }
   rintro u v hu hv ⟨a, -, hau⟩ ⟨b, -, hbv⟩
-  exact ⟨f.genericFiberPoint, Set.mem_univ _,
-    (specializes_genericFiberPoint f a).mem_open hu hau,
-    (specializes_genericFiberPoint f b).mem_open hv hbv⟩
+  exact ⟨(Stacks.AlgebraicGeometry.Scheme.Hom.genericFiberPoint f), Set.mem_univ _,
+    (Stacks.AlgebraicGeometry.specializes_genericFiberPoint f a).mem_open hu hau,
+    (Stacks.AlgebraicGeometry.specializes_genericFiberPoint f b).mem_open hv hbv⟩
 
 /-- The generic fibre of a morphism from a reduced scheme to an integral scheme is reduced. -/
-instance isReduced_fiber_genericPoint (f : X ⟶ Y) [IsReduced X] [IsIntegral Y] :
+instance _root_.Stacks.AlgebraicGeometry.isReduced_fiber_genericPoint (f : X ⟶ Y) [IsReduced X] [IsIntegral Y] :
     IsReduced (f.fiber (genericPoint Y)) := by
   have hst : ∀ z : f.fiber (genericPoint Y),
       _root_.IsReduced ((f.fiber (genericPoint Y)).presheaf.stalk z) := by
     intro z
-    have _ := isIso_stalkMap_fiberι_genericPoint' f z
+    have _ := Stacks.AlgebraicGeometry.isIso_stalkMap_fiberι_genericPoint' f z
     set e := (asIso (Scheme.Hom.stalkMap (f.fiberι (genericPoint Y)) z)).commRingCatIsoToRingEquiv
     refine ⟨fun x hx ↦ ?_⟩
     have h0 := _root_.IsReduced.eq_zero (e.symm x) (hx.map e.symm.toRingHom)
@@ -163,17 +163,17 @@ instance isReduced_fiber_genericPoint (f : X ⟶ Y) [IsReduced X] [IsIntegral Y]
   exact @isReduced_of_isReduced_stalk _ hst
 
 /-- The generic fibre of a dominant morphism of integral schemes is integral. -/
-instance isIntegral_fiber_genericPoint (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y] [IsDominant f] :
+instance _root_.Stacks.AlgebraicGeometry.isIntegral_fiber_genericPoint (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y] [IsDominant f] :
     IsIntegral (f.fiber (genericPoint Y)) :=
-  @isIntegral_of_irreducibleSpace_of_isReduced _ (isReduced_fiber_genericPoint f) inferInstance
+  @isIntegral_of_irreducibleSpace_of_isReduced _ (Stacks.AlgebraicGeometry.isReduced_fiber_genericPoint f) inferInstance
 
 /-- The inclusion of the generic fibre of a dominant morphism of integral schemes is dominant. -/
-instance isDominant_fiberι_genericPoint (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y] [IsDominant f] :
+instance _root_.Stacks.AlgebraicGeometry.isDominant_fiberι_genericPoint (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y] [IsDominant f] :
     IsDominant (f.fiberι (genericPoint Y)) := by
   refine ⟨denseRange_iff_closure_range.mpr (Set.eq_univ_of_forall fun x ↦ ?_)⟩
   have hsub : ({genericPoint X} : Set X) ⊆ Set.range (f.fiberι (genericPoint Y)).base := by
     rintro y rfl
-    exact ⟨f.genericFiberPoint, Scheme.Hom.fiberι_genericFiberPoint f⟩
+    exact ⟨(Stacks.AlgebraicGeometry.Scheme.Hom.genericFiberPoint f), Stacks.AlgebraicGeometry.Scheme.Hom.fiberι_genericFiberPoint f⟩
   have hmono := closure_mono hsub
   rw [genericPoint_closure X] at hmono
   exact hmono (Set.mem_univ x)
@@ -232,7 +232,7 @@ theorem residueTrdeg_comp_of_surjective_residueFieldMap {X Y Z : Scheme.{u}} (p 
 /-- A morphism that is surjective on stalks is bijective on residue fields. -/
 private theorem bijective_residueFieldMap_of_surjectiveOnStalks {X Y : Scheme.{u}} (f : X ⟶ Y)
     [SurjectiveOnStalks f] (x : X) : Function.Bijective (f.residueFieldMap x).hom :=
-  have := isIso_residueFieldMap_of_surjectiveOnStalks f x
+  have := AlgebraicGeometry.isIso_residueFieldMap_of_surjectiveOnStalks f x
   ConcreteCategory.bijective_of_isIso _
 
 /-! ### The degree of a principal divisor on a generic fibre -/
@@ -252,19 +252,19 @@ theorem genericFibreDegreeVanishes : GenericFibreDegreeVanishes.{u} := by
   set c : W ⟶ AlgebraicGeometry.Spec (.of (T.residueField η)) :=
     π.fiberToSpecResidueField η
   have _ : IsProper c := inferInstanceAs (IsProper (pullback.snd π (T.fromSpecResidueField η)))
-  have _ : IsIntegral W := inferInstanceAs (IsIntegral (π.fiber (genericPoint T)))
+  have _ : AlgebraicGeometry.IsIntegral W := inferInstanceAs (AlgebraicGeometry.IsIntegral (π.fiber (genericPoint T)))
   have _ : IsDominant ι := inferInstanceAs (IsDominant (π.fiberι (genericPoint T)))
   have _ : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian c
   have hstalk : ∀ z : W, IsIso (ι.stalkMap z) := fun z ↦
-    isIso_stalkMap_fiberι_genericPoint' π z
+    AlgebraicGeometry.isIso_stalkMap_fiberι_genericPoint' π z
   have hres : ∀ z : W, Function.Bijective (ι.residueFieldMap z).hom :=
     bijective_residueFieldMap_of_surjectiveOnStalks ι
   have hco : ∀ z : W, coheight (ι.base z) = coheight z := fun z ↦
-    coheight_fiberι_genericPoint π z
+    AlgebraicGeometry.coheight_fiberι_genericPoint π z
   have hgenι : ι.base (genericPoint W) = genericPoint V :=
-    ((tfae_isDominant_of_isIntegral ι).out 1 2).mp (inferInstance : IsDominant ι)
+    ((AlgebraicGeometry.tfae_isDominant_of_isIntegral ι).out 1 2).mp (inferInstance : IsDominant ι)
   have hgenπ : π.base (genericPoint V) = η :=
-    ((tfae_isDominant_of_isIntegral π).out 1 2).mp (inferInstance : IsDominant π)
+    ((AlgebraicGeometry.tfae_isDominant_of_isIntegral π).out 1 2).mp (inferInstance : IsDominant π)
   have hVgen : relativeDimension C.dimensionFunction (π ≫ sT) (genericPoint V) = n :=
     WithBotTop.coe_injective
       ((schemeDeltaDimension_eq_genericPoint C (π ≫ sT)).symm.trans hdimV)
@@ -297,18 +297,18 @@ theorem genericFibreDegreeVanishes : GenericFibreDegreeVanishes.{u} := by
     simp
   let _ : W.Over (AlgebraicGeometry.Spec (.of (T.residueField η))) := ⟨c⟩
   have hdown : (W ↘ AlgebraicGeometry.Spec (.of (T.residueField η))) = c := rfl
-  have _ : IsVariety (T.residueField η)
+  have _ : AlgebraicGeometry.IsVariety (T.residueField η)
       (W ↘ AlgebraicGeometry.Spec (.of (T.residueField η))) := by
     rw [hdown]; exact { }
-  have _ : IsCurve (T.residueField η)
+  have _ : AlgebraicGeometry.IsCurve (T.residueField η)
       (W ↘ AlgebraicGeometry.Spec (.of (T.residueField η))) :=
     { toIsVariety := inferInstance, topologicalKrullDim_eq_one := hdimW }
   have _ : IsProper (W ↘ AlgebraicGeometry.Spec (.of (T.residueField η))) := by
     rw [hdown]; infer_instance
-  set g : W.functionField := dominantFunctionFieldMap ι f with hg
+  set g : W.functionField := AlgebraicGeometry.dominantFunctionFieldMap ι f with hg
   have hgne : g ≠ 0 := by
     rw [hg]
-    exact (map_ne_zero_iff _ (RingHom.injective (dominantFunctionFieldMap ι))).2 hf
+    exact (map_ne_zero_iff _ (RingHom.injective (AlgebraicGeometry.dominantFunctionFieldMap ι))).2 hf
   have hzero : (∑ᶠ z : W, W.ord g z * (c.residueDegree z : ℤ)) = 0 :=
     principalDivisorDegree_eq_zero (T.residueField η) W g hgne
   have hdeg : ∀ z : W, c.residueDegree z = π.residueDegree (ι.base z) := by

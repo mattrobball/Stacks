@@ -32,21 +32,23 @@ disjoint union of the two schemes.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.GradedCategory.TwistedKaroubi
+open scoped _root_.CategoryTheory
 
 open CategoryTheory.Limits
 
 universe w v u
 
-variable {R : Type w} [Ring R] {C : Type u} [Category.{v} C] [Preadditive C] [GradedCategory R C]
+variable {R : Type w} [Ring R] {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Preadditive C] [GradedCategory R C]
 
 /-- A twisted idempotent whose idempotent is zero is a zero object: every morphism into or out
 of it is fixed by the zero idempotent. -/
 theorem isZero_of_p_eq_zero (M : TwistedKaroubi R C) (hM : M.p = 0) : IsZero M := by
   refine ⟨fun N ↦ ⟨⟨⟨0⟩, fun f ↦ hom_ext ?_⟩⟩, fun N ↦ ⟨⟨⟨0⟩, fun f ↦ hom_ext ?_⟩⟩⟩
-  · rw [← (val_mem f).2.1, hM, Limits.zero_comp]
+  · rw [← (val_mem f).2.1, hM, zero_comp]
     exact (zero_val M N).symm
-  · rw [← (val_mem f).2.2, hM, Limits.comp_zero]
+  · rw [← (val_mem f).2.2, hM, comp_zero]
     exact (zero_val N M).symm
 
 /-- The data of a direct sum decomposition of an object `W` of `C` into two objects `X` and `Y`,
@@ -108,8 +110,8 @@ theorem proj_mem {p : X ⟶ X} {q : Y ⟶ Y} (hp : p ∈ grade (R := R) X X 0)
 /-- If `p` and `q` are idempotent, then so is `πₓ p iₓ + π_y q i_y`. -/
 theorem proj_idem {p : X ⟶ X} {q : Y ⟶ Y} (hp : p ≫ p = p) (hq : q ≫ q = q) :
     d.proj p q ≫ d.proj p q = d.proj p q := by
-  simp only [proj, Preadditive.add_comp, Preadditive.comp_add, Category.assoc, d.ιX_πX_assoc,
-    d.ιX_πY_assoc, d.ιY_πX_assoc, d.ιY_πY_assoc, Limits.zero_comp, Limits.comp_zero, add_zero,
+  simp only [proj, CategoryTheory.Preadditive.add_comp, CategoryTheory.Preadditive.comp_add, CategoryTheory.Category.assoc, d.ιX_πX_assoc,
+    d.ιX_πY_assoc, d.ιY_πX_assoc, d.ιY_πY_assoc, zero_comp, comp_zero, add_zero,
     zero_add, reassoc_of% hp, reassoc_of% hq]
 
 end Proj
@@ -135,8 +137,8 @@ def summandsFst : summandsObj M N d ⟶ M :=
     · have := comp_mem (R := R) M.p_mem d.πX_mem
       rw [zero_add] at this
       rwa [sub_self]
-    · rw [← Category.assoc, d.proj_πX, Category.assoc, M.idem]
-    · rw [Category.assoc, M.idem])
+    · rw [← CategoryTheory.Category.assoc, d.proj_πX, CategoryTheory.Category.assoc, M.idem]
+    · rw [CategoryTheory.Category.assoc, M.idem])
 
 /-- The projection `π_y q : (W, πₓ p iₓ + π_y q i_y, m) ⟶ (Y, q, n)`, for `m = n`. -/
 def summandsSnd (h : M.twist = N.twist) : summandsObj M N d ⟶ N :=
@@ -145,8 +147,8 @@ def summandsSnd (h : M.twist = N.twist) : summandsObj M N d ⟶ N :=
     · have := comp_mem (R := R) N.p_mem d.πY_mem
       rw [zero_add] at this
       rwa [show N.twist - M.twist = 0 by rw [h, sub_self]]
-    · rw [← Category.assoc, d.proj_πY, Category.assoc, N.idem]
-    · rw [Category.assoc, N.idem])
+    · rw [← CategoryTheory.Category.assoc, d.proj_πY, CategoryTheory.Category.assoc, N.idem]
+    · rw [CategoryTheory.Category.assoc, N.idem])
 
 /-- The inclusion `p iₓ : (X, p, m) ⟶ (W, πₓ p iₓ + π_y q i_y, m)`. -/
 def summandsInl : M ⟶ summandsObj M N d :=
@@ -155,8 +157,8 @@ def summandsInl : M ⟶ summandsObj M N d :=
     · have := comp_mem (R := R) d.ιX_mem M.p_mem
       rw [zero_add] at this
       rwa [sub_self]
-    · rw [← Category.assoc, M.idem]
-    · rw [Category.assoc, d.ιX_proj, ← Category.assoc, M.idem])
+    · rw [← CategoryTheory.Category.assoc, M.idem]
+    · rw [CategoryTheory.Category.assoc, d.ιX_proj, ← CategoryTheory.Category.assoc, M.idem])
 
 /-- The inclusion `q i_y : (Y, q, n) ⟶ (W, πₓ p iₓ + π_y q i_y, m)`, for `m = n`. -/
 def summandsInr (h : M.twist = N.twist) : N ⟶ summandsObj M N d :=
@@ -165,8 +167,8 @@ def summandsInr (h : M.twist = N.twist) : N ⟶ summandsObj M N d :=
     · have := comp_mem (R := R) d.ιY_mem N.p_mem
       rw [zero_add] at this
       rwa [show M.twist - N.twist = 0 by rw [h, sub_self]]
-    · rw [← Category.assoc, N.idem]
-    · rw [Category.assoc, d.ιY_proj, ← Category.assoc, N.idem])
+    · rw [← CategoryTheory.Category.assoc, N.idem]
+    · rw [CategoryTheory.Category.assoc, d.ιY_proj, ← CategoryTheory.Category.assoc, N.idem])
 
 /-- **The direct sum of two twisted idempotents with the same twist** through a common ambient
 object: `(W, πₓ p iₓ + π_y q i_y, m)` with projections `πₓ p`, `π_y q` and inclusions `p iₓ`,
@@ -180,20 +182,20 @@ def biproductDataOfSummands (h : M.twist = N.twist) : BinaryBiproductData M N wh
       inr := summandsInr d h
       inl_fst := hom_ext (by
         change (M.p ≫ d.ιX) ≫ d.πX ≫ M.p = M.p
-        rw [Category.assoc, d.ιX_πX_assoc, M.idem])
+        rw [CategoryTheory.Category.assoc, d.ιX_πX_assoc, M.idem])
       inl_snd := hom_ext (by
         change (M.p ≫ d.ιX) ≫ d.πY ≫ N.p = 0
-        rw [Category.assoc, d.ιX_πY_assoc, Limits.zero_comp, Limits.comp_zero])
+        rw [CategoryTheory.Category.assoc, d.ιX_πY_assoc, zero_comp, comp_zero])
       inr_fst := hom_ext (by
         change (N.p ≫ d.ιY) ≫ d.πX ≫ M.p = 0
-        rw [Category.assoc, d.ιY_πX_assoc, Limits.zero_comp, Limits.comp_zero])
+        rw [CategoryTheory.Category.assoc, d.ιY_πX_assoc, zero_comp, comp_zero])
       inr_snd := hom_ext (by
         change (N.p ≫ d.ιY) ≫ d.πY ≫ N.p = N.p
-        rw [Category.assoc, d.ιY_πY_assoc, N.idem]) }
+        rw [CategoryTheory.Category.assoc, d.ιY_πY_assoc, N.idem]) }
   isBilimit := isBinaryBilimitOfTotal _ (by
     ext
     change (d.πX ≫ M.p) ≫ M.p ≫ d.ιX + (d.πY ≫ N.p) ≫ N.p ≫ d.ιY = d.proj M.p N.p
-    rw [Category.assoc, reassoc_of% M.idem, Category.assoc, reassoc_of% N.idem]
+    rw [CategoryTheory.Category.assoc, reassoc_of% M.idem, CategoryTheory.Category.assoc, reassoc_of% N.idem]
     rfl)
 
 /-- The cone point of `biproductDataOfSummands d h` is `summandsObj M N d`. -/
@@ -204,3 +206,4 @@ theorem biproductDataOfSummands_pt (h : M.twist = N.twist) :
 end SummandData
 
 end CategoryTheory.GradedCategory.TwistedKaroubi
+end Stacks

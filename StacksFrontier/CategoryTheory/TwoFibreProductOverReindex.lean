@@ -50,12 +50,14 @@ categories over `𝒳` — in the application to Stacks 02Y9, over the slice `�
 @[expose] public section
 
 
+namespace Stacks
 namespace CategoryTheory.TwoFibreProductOver
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
-  {𝒴 : Type u₃} [Category.{v₃} 𝒴] {𝒮 : Type u₄} [Category.{v₄} 𝒮]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
+  {𝒴 : Type u₃} [CategoryTheory.Category.{v₃} 𝒴] {𝒮 : Type u₄} [CategoryTheory.Category.{v₄} 𝒮]
   {p𝒳 : 𝒳 ⥤ 𝒞} {p𝒴 : 𝒴 ⥤ 𝒞} {p𝒮 : 𝒮 ⥤ 𝒞} {F F' : 𝒳 ⥤ 𝒮} {G : 𝒴 ⥤ 𝒮}
 
 /-- Objects of the 2-fibre product agreeing in every component and with equal comparison
@@ -79,8 +81,8 @@ lemma obj_ext_of_faithful [p𝒮.Faithful] {P Q : TwoFibreProductOver p𝒳 p�
   cases hbase
   cases hx
   cases hy
-  exact obj_ext (Iso.ext (p𝒮.map_injective (by
-    rw [IsHomLift.fac' p𝒮 (𝟙 b) i.hom, IsHomLift.fac' p𝒮 (𝟙 b) j.hom])))
+  exact obj_ext (CategoryTheory.Iso.ext (p𝒮.map_injective (by
+    rw [CategoryTheory.IsHomLift.fac' p𝒮 (𝟙 b) i.hom, CategoryTheory.IsHomLift.fac' p𝒮 (𝟙 b) j.hom])))
 
 /-- A 2-isomorphism `α : F ≅ F'` of 1-morphisms over `𝒞` reindexes the 2-fibre product taken along
 `F` to the one taken along `F'`, replacing the comparison isomorphism `φ : F(x) ≅ G(y)` of an
@@ -99,10 +101,10 @@ def reindex (α : F ≅ F') (hα : ∀ x : 𝒳, p𝒮.IsHomLift (𝟙 (p𝒳.ob
         have hinv : p𝒮.IsHomLift (𝟙 P.base) (α.inv.app P.x) := by
           have : p𝒮.IsHomLift (𝟙 (p𝒳.obj P.x)) (α.app P.x).hom := hα P.x
           have h0 : p𝒮.IsHomLift (𝟙 (p𝒳.obj P.x)) (α.app P.x).inv :=
-            IsHomLift.lift_id_inv p𝒮 _ (α.app P.x)
+            CategoryTheory.IsHomLift.lift_id_inv p𝒮 _ (α.app P.x)
           rwa [P.hx] at h0
         have := P.vertical
-        exact IsHomLift.comp_lift_id_right p𝒮 (𝟙 P.base) (α.inv.app P.x) P.iso.hom }
+        exact CategoryTheory.IsHomLift.comp_lift_id_right p𝒮 (𝟙 P.base) (α.inv.app P.x) P.iso.hom }
   map {P Q} u :=
     { hbase := u.hbase
       a := u.a
@@ -111,8 +113,8 @@ def reindex (α : F ≅ F') (hα : ∀ x : 𝒳, p𝒮.IsHomLift (𝟙 (p𝒳.ob
       hb := u.hb
       w := by
         have hnat := α.inv.naturality u.a
-        dsimp only [Iso.trans_hom, Iso.symm_hom, Iso.app_inv]
-        rw [← Category.assoc, hnat, Category.assoc, u.w]
+        dsimp only [CategoryTheory.Iso.trans_hom, CategoryTheory.Iso.symm_hom, CategoryTheory.Iso.app_inv]
+        rw [← CategoryTheory.Category.assoc, hnat, CategoryTheory.Category.assoc, u.w]
         simp }
   map_id P := by apply Hom.ext <;> rfl
   map_comp u v := by apply Hom.ext <;> rfl
@@ -137,11 +139,11 @@ inverse, at an arbitrary object of the base. This is the general form: it fixes 
 base object nor the functor into which the components are taken, and
 `CategoryTheory.TwoFibreProductOver.isHomLift_inv_app` is its instance at
 `V = p𝒳.obj x` quantified over `x`. -/
-lemma isHomLift_inv_app_of_isHomLift {𝒜 : Type*} [Category 𝒜] {p𝒜 : 𝒜 ⥤ 𝒞} {D : Type*}
-    [Category D] {E E' : D ⥤ 𝒜} (e : E ≅ E') {V : 𝒞} (X : D)
+lemma isHomLift_inv_app_of_isHomLift {𝒜 : Type*} [CategoryTheory.Category 𝒜] {p𝒜 : 𝒜 ⥤ 𝒞} {D : Type*}
+    [CategoryTheory.Category D] {E E' : D ⥤ 𝒜} (e : E ≅ E') {V : 𝒞} (X : D)
     (h : p𝒜.IsHomLift (𝟙 V) (e.hom.app X)) : p𝒜.IsHomLift (𝟙 V) (e.inv.app X) :=
   have : p𝒜.IsHomLift (𝟙 V) (e.app X).hom := h
-  IsHomLift.lift_id_inv p𝒜 _ (e.app X)
+  CategoryTheory.IsHomLift.lift_id_inv p𝒜 _ (e.app X)
 
 /-- Verticality passes to the inverse of a 2-isomorphism. -/
 lemma isHomLift_inv_app (α : F ≅ F')
@@ -172,13 +174,13 @@ lemma reindexSymm_comp_fst (α : F ≅ F') (hα) :
 lemma reindexSymm_reindex_obj (α : F ≅ F') (hα) (P : TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G) :
     (reindexSymm (G := G) α hα).obj ((reindex (G := G) α hα).obj P) = P := by
   obtain ⟨base, x, y, hx, hy, iso, vertical⟩ := P
-  exact obj_ext (Iso.ext (by simp [reindex]))
+  exact obj_ext (CategoryTheory.Iso.ext (by simp [reindex]))
 
 /-- Reindexing along `α⁻¹` and then along `α` returns the original object. -/
 lemma reindex_reindexSymm_obj (α : F ≅ F') (hα) (R : TwoFibreProductOver p𝒳 p𝒴 p𝒮 F' G) :
     (reindex (G := G) α hα).obj ((reindexSymm (G := G) α hα).obj R) = R := by
   obtain ⟨base, x, y, hx, hy, iso, vertical⟩ := R
-  exact obj_ext (Iso.ext (by simp [reindexSymm, reindex]))
+  exact obj_ext (CategoryTheory.Iso.ext (by simp [reindexSymm, reindex]))
 
 /-- The `𝒳`-component of the morphism `eqToHom h` attached to an equality of objects of the
 2-fibre product is the `eqToHom` of the equality of their `𝒳`-components. This is the
@@ -186,8 +188,8 @@ lemma reindex_reindexSymm_obj (α : F ≅ F') (hα) (R : TwoFibreProductOver p�
 `StacksFrontier.CategoryTheory.TwoFibreProductOverRelocalize`, stated over an arbitrary base
 category and therefore under a name that does not collide with it. -/
 theorem Hom.a_eqToHom {P Q : TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G} (h : P = Q) :
-    (eqToHom h : P ⟶ Q).a =
-      eqToHom (congrArg (fun R : TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G => R.x) h) := by
+    (CategoryTheory.eqToHom h : P ⟶ Q).a =
+      CategoryTheory.eqToHom (congrArg (fun R : TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G => R.x) h) := by
   cases h
   rfl
 
@@ -197,8 +199,8 @@ theorem Hom.a_eqToHom {P Q : TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G} (h : P =
 `StacksFrontier.CategoryTheory.TwoFibreProductOverRelocalize`, stated over an arbitrary base
 category and therefore under a name that does not collide with it. -/
 theorem Hom.b_eqToHom {P Q : TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G} (h : P = Q) :
-    (eqToHom h : P ⟶ Q).b =
-      eqToHom (congrArg (fun R : TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G => R.y) h) := by
+    (CategoryTheory.eqToHom h : P ⟶ Q).b =
+      CategoryTheory.eqToHom (congrArg (fun R : TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G => R.y) h) := by
   cases h
   rfl
 
@@ -209,7 +211,7 @@ private theorem eq_id_of_obj_eq_of_components {Φ : TwoFibreProductOver p𝒳 p�
     (ha : ∀ {P Q} (f : P ⟶ Q), HEq (Φ.map f).a f.a)
     (hb : ∀ {P Q} (f : P ⟶ Q), HEq (Φ.map f).b f.b) :
     Φ = 𝟭 _ := by
-  refine Functor.ext hobj fun P Q f => Hom.ext' ?_ ?_
+  refine CategoryTheory.Functor.ext hobj fun P Q f => Hom.ext' ?_ ?_
   · exact eq_of_heq ((ha f).trans (by simp))
   · exact eq_of_heq ((hb f).trans (by simp))
 
@@ -236,9 +238,9 @@ reindexing along the inverse 2-isomorphism. -/
 noncomputable def reindexEquivalence (α : F ≅ F')
     (hα : ∀ x : 𝒳, p𝒮.IsHomLift (𝟙 (p𝒳.obj x)) (α.hom.app x)) :
     TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G ≌ TwoFibreProductOver p𝒳 p𝒴 p𝒮 F' G :=
-  Equivalence.mk (reindex (p𝒴 := p𝒴) (G := G) α hα) (reindexSymm (p𝒴 := p𝒴) (G := G) α hα)
-    (eqToIso (reindex_comp_reindexSymm (p𝒴 := p𝒴) (G := G) α hα).symm)
-    (eqToIso (reindexSymm_comp_reindex (p𝒴 := p𝒴) (G := G) α hα))
+  CategoryTheory.Equivalence.mk (reindex (p𝒴 := p𝒴) (G := G) α hα) (reindexSymm (p𝒴 := p𝒴) (G := G) α hα)
+    (CategoryTheory.eqToIso (reindex_comp_reindexSymm (p𝒴 := p𝒴) (G := G) α hα).symm)
+    (CategoryTheory.eqToIso (reindexSymm_comp_reindex (p𝒴 := p𝒴) (G := G) α hα))
 
 /-- Reindexing along `α` is an equivalence of categories. -/
 theorem isEquivalence_reindex (α : F ≅ F')
@@ -253,3 +255,4 @@ theorem reindexSymm_isEquivalence (α : F ≅ F')
   (reindexEquivalence (p𝒴 := p𝒴) (G := G) α hα).isEquivalence_inverse
 
 end CategoryTheory.TwoFibreProductOver
+end Stacks

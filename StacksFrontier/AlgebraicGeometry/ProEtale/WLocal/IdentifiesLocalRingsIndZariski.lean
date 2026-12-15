@@ -42,9 +42,10 @@ local rings is applied.
 * [Stacks Project, Tag 097F](https://stacks.math.columbia.edu/tag/097F)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits TopologicalSpace AlgebraicGeometry
+open CategoryTheory Limits TopologicalSpace _root_.AlgebraicGeometry
 
 universe u v
 
@@ -354,3 +355,4 @@ theorem isIndZariski_of_wLocalMap_identifiesLocalRings
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

@@ -71,25 +71,27 @@ of lifts and the uniqueness of the fill-in `ν = (h^* φ)⁻¹ ∘ ψ` are then 
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Opposite Pseudofunctor Pseudofunctor.CoGrothendieck
+open Opposite _root_.CategoryTheory.Pseudofunctor _root_.CategoryTheory.Pseudofunctor.CoGrothendieck
 
 universe v₁ v₂ u₁ u₂
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] (F : 𝒞ᵒᵖ ⥤ Grpd.{v₂, u₂})
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] (F : 𝒞ᵒᵖ ⥤ CategoryTheory.Grpd.{v₂, u₂})
 
 /-- The fibre category of `𝒮_F` over an object `U` of `𝒞` is a groupoid: it is equivalent to
 `F(U)`, which is one. -/
 theorem isGroupoid_fiber_presheafOfGroupoids (U : 𝒞) :
-    IsGroupoid ((presheafOfGroupoids F).p.Fiber U) :=
-  have : IsGroupoid ((F ⋙ Grpd.forgetToCat).toPseudofunctor'.obj ⟨op U⟩) :=
-    inferInstanceAs (IsGroupoid (Grpd.forgetToCat.obj (F.obj (op U))))
-  have key : IsGroupoid
-      ((CoGrothendieck.forget (F ⋙ Grpd.forgetToCat).toPseudofunctor').Fiber U) :=
-    isGroupoid_of_reflects_iso
-      (Functor.Fiber.inducedFunctor
-        (CoGrothendieck.comp_const (F ⋙ Grpd.forgetToCat).toPseudofunctor'
+    CategoryTheory.IsGroupoid ((presheafOfGroupoids F).p.Fiber U) :=
+  have : CategoryTheory.IsGroupoid ((F ⋙ CategoryTheory.Grpd.forgetToCat).toPseudofunctor'.obj ⟨op U⟩) :=
+    inferInstanceAs (CategoryTheory.IsGroupoid (CategoryTheory.Grpd.forgetToCat.obj (F.obj (op U))))
+  have key : CategoryTheory.IsGroupoid
+      ((CoGrothendieck.forget (F ⋙ CategoryTheory.Grpd.forgetToCat).toPseudofunctor').Fiber U) :=
+    CategoryTheory.isGroupoid_of_reflects_iso
+      (CategoryTheory.Functor.Fiber.inducedFunctor
+        (CoGrothendieck.comp_const (F ⋙ CategoryTheory.Grpd.forgetToCat).toPseudofunctor'
           U)).asEquivalence.inverse
   key
 
@@ -98,7 +100,8 @@ The category `𝒮_F` attached to a presheaf of groupoids `F : 𝒞ᵒᵖ ⥤ Gr
 over `𝒞`: every morphism of `𝒞` lifts, and every fill-in problem has a unique solution. -/
 @[stacks 0049, sga "4 VI 6.1.3" "strict, groupoid fibers", sga "7 VI 1.1(a)" "groupoid-valued F"]
 theorem isFiberedInGroupoids_presheafOfGroupoids :
-    (presheafOfGroupoids F).p.IsFiberedInGroupoids :=
+    (Functor.IsFiberedInGroupoids (presheafOfGroupoids F).p) :=
   Functor.IsFiberedInGroupoids.mk' (isGroupoid_fiber_presheafOfGroupoids F)
 
 end CategoryTheory
+end Stacks

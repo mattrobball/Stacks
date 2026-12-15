@@ -106,8 +106,8 @@ theorem nonempty_restrictIsoFree_of_range_subset {T T' S : Scheme.{u}} (g : T �
 
 /-- Finite local freeness of a sheaf of modules only depends on its isomorphism class. -/
 theorem isFiniteLocallyFree_of_iso {S : Scheme.{u}} {M N : S.Modules} (e : M ≅ N)
-    (hM : Scheme.Modules.IsFiniteLocallyFree M) :
-    Scheme.Modules.IsFiniteLocallyFree N := by
+    (hM : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree M) :
+    AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree N := by
   intro x
   obtain ⟨U, hU, I, hIfin, ⟨g⟩⟩ := hM x
   exact ⟨U, hU, I, hIfin, ⟨((restrictFunctor U.ι).mapIso e).symm ≪≫ g⟩⟩
@@ -115,8 +115,8 @@ theorem isFiniteLocallyFree_of_iso {S : Scheme.{u}} {M N : S.Modules} (e : M ≅
 /-- The restriction of a finite locally free sheaf of modules along an open immersion is finite
 locally free. -/
 theorem isFiniteLocallyFree_restrict {T S : Scheme.{u}} (g : T ⟶ S) [IsOpenImmersion g]
-    (M : S.Modules) (hM : Scheme.Modules.IsFiniteLocallyFree M) :
-    Scheme.Modules.IsFiniteLocallyFree ((restrictFunctor g).obj M) := by
+    (M : S.Modules) (hM : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree M) :
+    AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree ((restrictFunctor g).obj M) := by
   intro t
   obtain ⟨W, hW, I, hIfin, ⟨e⟩⟩ := hM (g.base t)
   refine ⟨g ⁻¹ᵁ W, hW, I, hIfin, ?_⟩
@@ -142,8 +142,8 @@ private theorem nonempty_restrictIsoFree_image {T S : Scheme.{u}} (g : T ⟶ S)
 of modules whose restrictions to the members of an open cover are finite locally free is finite
 locally free. -/
 theorem isFiniteLocallyFree_of_openCover {S : Scheme.{u}} (M : S.Modules) (𝒰 : S.OpenCover)
-    (h : ∀ i, Scheme.Modules.IsFiniteLocallyFree ((restrictFunctor (𝒰.f i)).obj M)) :
-    Scheme.Modules.IsFiniteLocallyFree M := by
+    (h : ∀ i, AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree ((restrictFunctor (𝒰.f i)).obj M)) :
+    AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree M := by
   intro x
   obtain ⟨i, y, rfl⟩ := 𝒰.exists_eq x
   obtain ⟨V, hV, I, hIfin, ⟨e⟩⟩ := h i y
@@ -154,8 +154,8 @@ restrictions to the members `U i` of a cover of the base by open subschemes are 
 free is finite locally free. -/
 theorem isFiniteLocallyFree_of_iSup_eq_top {S : Scheme.{u}} (M : S.Modules) {ι : Type*}
     (U : ι → S.Opens) (hU : iSup U = ⊤)
-    (h : ∀ i, Scheme.Modules.IsFiniteLocallyFree ((restrictFunctor (U i).ι).obj M)) :
-    Scheme.Modules.IsFiniteLocallyFree M := by
+    (h : ∀ i, AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree ((restrictFunctor (U i).ι).obj M)) :
+    AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree M := by
   intro x
   have hx : x ∈ iSup U := by rw [hU]; trivial
   rw [Opens.mem_iSup] at hx
@@ -208,7 +208,7 @@ noncomputable def pushforwardStructureSheafRestrictIso {X S : Scheme.{u}} (f : X
 finite local freeness of `f_* 𝒪_X`. -/
 theorem isFiniteLocallyFree_iff_pointwise {X S : Scheme.{u}} (f : X ⟶ S) :
     IsFiniteLocallyFree f ↔
-      IsAffineHom f ∧ Scheme.Modules.IsFiniteLocallyFree (pushforwardStructureSheaf f) := by
+      IsAffineHom f ∧ AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree (pushforwardStructureSheaf f) := by
   rw [isFiniteLocallyFree_iff, ← Stacks.Modules.isFiniteLocallyFree_iff_localGenerators]
 
 /-- `AlgebraicGeometry.IsAffineHom` is Zariski local at the target. -/

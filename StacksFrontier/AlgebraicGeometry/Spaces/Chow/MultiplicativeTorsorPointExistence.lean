@@ -17,19 +17,21 @@ trivialization of `ℒ`.
 * [Stacks Project, Tag 0EQG](https://stacks.math.columbia.edu/tag/0EQG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Morphisms of modules are étale local -/
 
 section EtaleLocality
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The étale chart `W` of an algebraic space `Z`, as a morphism of algebraic spaces from the
 space represented by its source. -/
@@ -259,7 +261,7 @@ theorem exists_torsorLift_chartDiagram {U : BigFppfOver D.site D.base D.base_mem
         (representedAlgebraicSpace D.site D.base D.base_mem U).property).O))
     (d : ChartDiagram D.site D.base D.base_mem
       (representedAlgebraicSpace D.site D.base D.base_mem U).obj X x.hom)
-    [IsAffine (chartScheme d.V)]
+    [AlgebraicGeometry.IsAffine (chartScheme d.V)]
     (e : L.over d.V ≅ SheafOfModules.unit ((tensorStructureSheaf D p hp).over d.V))
     (k : representedAlgebraicSpace D.site D.base D.base_mem d.U.obj.left ⟶
       representedAlgebraicSpace D.site D.base D.base_mem U)
@@ -344,7 +346,7 @@ theorem mem_topology_of_chartDiagrams {U : BigFppfOver D.site D.base D.base_mem}
       (⟨X, hp.1⟩ : AlgebraicSpaces D.site D.base D.base_mem)) (S : Sieve U)
     (hS : ∀ (d : ChartDiagram D.site D.base D.base_mem
       (representedAlgebraicSpace D.site D.base D.base_mem U).obj X x.hom),
-      IsAffine (chartScheme d.V) →
+      AlgebraicGeometry.IsAffine (chartScheme d.V) →
       Nonempty (L.over d.V ≅ SheafOfModules.unit ((tensorStructureSheaf D p hp).over d.V)) →
         ∀ f : d.U.obj.left ⟶ U, yoneda.map f = d.U.obj.hom → S f) :
     S ∈ BigFppfOver.topology D.site D.base D.base_mem U := by
@@ -355,9 +357,9 @@ theorem mem_topology_of_chartDiagrams {U : BigFppfOver D.site D.base D.base_mem}
   have hcov : Sieve.generate (Presieve.ofArrows (fun z => (d z).U.obj.left) f) ∈
       BigFppfOver.topology D.site D.base D.base_mem U :=
     BigFppfOver.sieve_generate_ofArrows_mem_topology _ f
-      ((Scheme.ofArrows_mem_precoverage_iff (P := @Flat ⊓ @LocallyOfFinitePresentation)).mpr
+      ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)).mpr
         ⟨fun x => ⟨x, hz x⟩, fun z => by
-          have : Etale ((BigFppfOver.toScheme D.site D.base D.base_mem).map (f z)) :=
+          have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme D.site D.base D.base_mem).map (f z)) :=
             etale_toScheme_toOver_map D.site D.base D.base_mem _ (k z)
           exact ⟨inferInstance, inferInstance⟩⟩)
   refine GrothendieckTopology.superset_covering _ ?_ hcov
@@ -381,7 +383,7 @@ theorem torsorTrivialization_eq_of_chartDiagrams {U : BigFppfOver D.site D.base 
     (ha : t ≫ torsorOfInvertibleProjection D p hp L hL = x)
     (hloc : ∀ (d : ChartDiagram D.site D.base D.base_mem
         (representedAlgebraicSpace D.site D.base D.base_mem U).obj X x.hom),
-      IsAffine (chartScheme d.V) →
+      AlgebraicGeometry.IsAffine (chartScheme d.V) →
       Nonempty (L.over d.V ≅ SheafOfModules.unit ((tensorStructureSheaf D p hp).over d.V)) →
         ∀ (f : d.U.obj.left ⟶ U) (hh : (ρ[f] ≫ t) ≫ torsorOfInvertibleProjection D p hp L hL =
           ρ[f] ≫ x), yoneda.map f = d.U.obj.hom →
@@ -555,3 +557,4 @@ end Lift
 end AlgebraicGeometry.Space
 
 end
+end Stacks

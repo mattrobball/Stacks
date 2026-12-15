@@ -24,9 +24,10 @@ Let `(f, f')` be a strict morphism of first order thickenings of ringed topoi, l
 * [Stacks Project, Tag 0CZV](https://stacks.math.columbia.edu/tag/0CZV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u w v' u' vS uS wS vS' uS' wS' e
 
@@ -34,7 +35,7 @@ namespace Deformation.ToposThickening
 
 section QuotientLiftDeformation
 
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Stacks.SheafOfModules.Tensor (sheafTensor)
@@ -353,3 +354,4 @@ end QuotientLiftDeformation
 end Deformation.ToposThickening
 
 end
+end Stacks

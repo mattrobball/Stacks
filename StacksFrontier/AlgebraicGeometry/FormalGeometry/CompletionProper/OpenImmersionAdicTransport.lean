@@ -150,7 +150,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -186,7 +186,7 @@ A section of `(U.ι)_* N` over an open missing `T` is a section of `N` over an o
 @[sga "6 IX 1.1" "partial"]
 public theorem isZero_restrictFunctor_pushforward_of_supp_subset {X : Scheme.{u}} (U : X.Opens)
     (T : Set X) (N : (U : Scheme.{u}).Modules)
-    (hN : U.ι.base '' _root_.SheafOfModules.supp N ⊆ T) (V : X.Opens)
+    (hN : U.ι.base '' SheafOfModules.supp N ⊆ T) (V : X.Opens)
     (hV : ∀ x ∈ V, x ∉ T) :
     IsZero ((Scheme.Modules.restrictFunctor V.ι).obj
       ((Scheme.Modules.pushforward U.ι).obj N)) :=
@@ -198,8 +198,8 @@ public theorem isZero_restrictFunctor_pushforward_of_supp_subset {X : Scheme.{u}
 carrying the image of the support.** -/
 public theorem supp_pushforward_subset_of_isClosed {X : Scheme.{u}} (U : X.Opens) (T : Set X)
     (hT : IsClosed T) (N : (U : Scheme.{u}).Modules)
-    (hN : U.ι.base '' _root_.SheafOfModules.supp N ⊆ T) :
-    _root_.SheafOfModules.supp ((Scheme.Modules.pushforward U.ι).obj N) ⊆ T := by
+    (hN : U.ι.base '' SheafOfModules.supp N ⊆ T) :
+    SheafOfModules.supp ((Scheme.Modules.pushforward U.ι).obj N) ⊆ T := by
   intro x hx
   by_contra hxT
   refine Stacks.Algebraization.supp_subset_compl_of_isZero_restrict
@@ -214,10 +214,10 @@ public theorem supp_pushforward_subset_of_isClosed {X : Scheme.{u}} (U : X.Opens
 over the base, contained in `U` and containing the image of every subset of `W`. -/
 private theorem exists_closeds_image_subset_of_isProperOver {X S : Scheme.{u}} (U : X.Opens)
     (p : X ⟶ S) [IsSeparated p] [LocallyOfFiniteType p] (W : Closeds (U : Scheme.{u}))
-    (hW : IsProperOver (U.ι ≫ p) W) :
-    ∃ W' : Closeds X, (W' : Set X) ⊆ (U : Set X) ∧ IsProperOver p W' ∧
+    (hW : AlgebraicGeometry.IsProperOver (U.ι ≫ p) W) :
+    ∃ W' : Closeds X, (W' : Set X) ⊆ (U : Set X) ∧ AlgebraicGeometry.IsProperOver p W' ∧
       ∀ T : Set (U : Scheme.{u}), T ⊆ W → U.ι.base '' T ⊆ (W' : Set X) := by
-  obtain ⟨W', hW'eq, hW'p⟩ := exists_closeds_image_isProperOver U.ι p W hW
+  obtain ⟨W', hW'eq, hW'p⟩ := AlgebraicGeometry.exists_closeds_image_isProperOver U.ι p W hW
   refine ⟨W', ?_, hW'p, fun T hT => ?_⟩ <;> rw [hW'eq]
   · rintro x ⟨y, -, rfl⟩
     exact y.property
@@ -237,10 +237,10 @@ applies: the two opens `U` and `X ∖ j(W)` cover `X`, the direct image is coher
 because it is a direct image from the open itself and on the second because it vanishes there. -/
 public theorem isCoherent_pushforward_opens_of_isProperOver {X S : Scheme.{u}}
     [IsLocallyNoetherian X] (U : X.Opens) (p : X ⟶ S) [IsSeparated p] [LocallyOfFiniteType p]
-    (N : (U : Scheme.{u}).Modules) [N.IsCoherent] (W : Closeds (U : Scheme.{u}))
-    (hNW : _root_.SheafOfModules.supp N ⊆ (W : Set (U : Scheme.{u})))
-    (hW : IsProperOver (U.ι ≫ p) W) :
-    ((Scheme.Modules.pushforward U.ι).obj N).IsCoherent := by
+    (N : (U : Scheme.{u}).Modules) [(Root.SheafOfModules.IsCoherent N)] (W : Closeds (U : Scheme.{u}))
+    (hNW : SheafOfModules.supp N ⊆ (W : Set (U : Scheme.{u})))
+    (hW : AlgebraicGeometry.IsProperOver (U.ι ≫ p) W) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward U.ι).obj N)) := by
   obtain ⟨W', hW'U, -, himg⟩ := exists_closeds_image_subset_of_isProperOver U p W hW
   exact Stacks.AlgebraicGeometry.CoherentPushforward.isCoherent_pushforward_of_supp_subset
     U (W' : Set X) W'.isClosed' hW'U N (himg _ hNW)
@@ -251,18 +251,18 @@ support is the image of `W`, closed and proper over `S` by
 `AlgebraicGeometry.exists_closeds_image_isProperOver`. -/
 public theorem hasProperSupport_pushforward_opens_of_isProperOver {X S : Scheme.{u}}
     [IsLocallyNoetherian X] (U : X.Opens) (p : X ⟶ S) [IsSeparated p] [LocallyOfFiniteType p]
-    (N : (U : Scheme.{u}).Modules) [N.IsCoherent] (W : Closeds (U : Scheme.{u}))
-    (hNW : _root_.SheafOfModules.supp N ⊆ (W : Set (U : Scheme.{u})))
-    (hW : IsProperOver (U.ι ≫ p) W) :
+    (N : (U : Scheme.{u}).Modules) [(Root.SheafOfModules.IsCoherent N)] (W : Closeds (U : Scheme.{u}))
+    (hNW : SheafOfModules.supp N ⊆ (W : Set (U : Scheme.{u})))
+    (hW : AlgebraicGeometry.IsProperOver (U.ι ≫ p) W) :
     HasProperSupport p ((Scheme.Modules.pushforward U.ι).obj N) := by
-  have : ((Scheme.Modules.pushforward U.ι).obj N).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward U.ι).obj N)) :=
     isCoherent_pushforward_opens_of_isProperOver U p N W hNW hW
   have : ((Scheme.Modules.pushforward U.ι).obj N).IsFiniteType :=
-    _root_.SheafOfModules.IsCoherent.isFiniteType
+    Root.SheafOfModules.IsCoherent.isFiniteType
       (M := (Scheme.Modules.pushforward U.ι).obj N)
   obtain ⟨W', -, hW'p, himg⟩ := exists_closeds_image_subset_of_isProperOver U p W hW
-  exact ⟨⟨_root_.SheafOfModules.supp ((Scheme.Modules.pushforward U.ι).obj N),
-    _root_.SheafOfModules.isClosed_supp _⟩, rfl, isProperOver_of_le p
+  exact ⟨⟨SheafOfModules.supp ((Scheme.Modules.pushforward U.ι).obj N),
+    SheafOfModules.isClosed_supp _⟩, rfl, AlgebraicGeometry.isProperOver_of_le p
     (supp_pushforward_subset_of_isClosed U (W' : Set X) W'.isClosed' N (himg _ hNW)) hW'p⟩
 
 /-! ### All terms of a coherent adic system have the same support -/
@@ -278,13 +278,13 @@ terms of a coherent adic system have the same support, which is why asking for p
 `op 0`, as `Stacks.Algebraization.HasProperSupport` does, is a condition on the whole system. -/
 public theorem supp_subset_supp_obj_zero {X : Scheme.{u}} [IsLocallyNoetherian X]
     (I : X.IdealSheafData) (F : CoherentAdicSystems I) (n : ℕ) :
-    _root_.SheafOfModules.supp (F.obj.obj (op n)) ⊆
-      _root_.SheafOfModules.supp (F.obj.obj (op 0)) := by
-  have : _root_.SheafOfModules.IsCoherent.{u} (F.obj.obj (op 0)) := F.property.isCoherent 0
+    SheafOfModules.supp (F.obj.obj (op n)) ⊆
+      SheafOfModules.supp (F.obj.obj (op 0)) := by
+  have : Root.SheafOfModules.IsCoherent.{u} (F.obj.obj (op 0)) := F.property.isCoherent 0
   have : (F.obj.obj (op 0)).IsFiniteType :=
-    _root_.SheafOfModules.IsCoherent.isFiniteType (M := F.obj.obj (op 0))
-  set V : X.Opens := ⟨(_root_.SheafOfModules.supp (F.obj.obj (op 0)))ᶜ,
-    (_root_.SheafOfModules.isClosed_supp (F.obj.obj (op 0))).isOpen_compl⟩ with hV
+    Root.SheafOfModules.IsCoherent.isFiniteType (M := F.obj.obj (op 0))
+  set V : X.Opens := ⟨(SheafOfModules.supp (F.obj.obj (op 0)))ᶜ,
+    (SheafOfModules.isClosed_supp (F.obj.obj (op 0))).isOpen_compl⟩ with hV
   have h0 : IsZero ((Scheme.Modules.restrictFunctor V.ι).obj (F.obj.obj (op 0))) :=
     isZero_restrictFunctor_of_sections_eq_zero V _ fun W hW s =>
       AlgebraicGeometry.eq_zero_of_inter_supp_eq_empty (F.obj.obj (op 0)) W
@@ -386,9 +386,9 @@ Without the support hypothesis the statement is false: `δ` for the inclusion of
 being coherent. -/
 public theorem isIso_directImageQuotientComparison_of_supp_subset {X : Scheme.{u}}
     [IsLocallyNoetherian X] (U : X.Opens) (I : X.IdealSheafData) (n : ℕ)
-    (N : (U : Scheme.{u}).Modules) [N.IsCoherent]
+    (N : (U : Scheme.{u}).Modules) [(Root.SheafOfModules.IsCoherent N)]
     (T : Set X) (hT : IsClosed T) (hTU : T ⊆ (U : Set X))
-    (hN : U.ι.base '' _root_.SheafOfModules.supp N ⊆ T) :
+    (hN : U.ι.base '' SheafOfModules.supp N ⊆ T) :
     IsIso (C := X.Modules)
       (Stacks.Coherent.directImageQuotientComparison U.ι I (n + 1) N) := by
   classical
@@ -396,12 +396,12 @@ public theorem isIso_directImageQuotientComparison_of_supp_subset {X : Scheme.{u
   set M : X.Modules := (Scheme.Modules.pushforward U.ι).obj N with hM
   set J : (U : Scheme.{u}).IdealSheafData := I.comap U.ι with hJ
   set Q : (U : Scheme.{u}).Modules := idealPowerQuotient J (n + 1) N with hQ
-  have hMcoh : M.IsCoherent :=
+  have hMcoh : (Root.SheafOfModules.IsCoherent M) :=
     Stacks.AlgebraicGeometry.CoherentPushforward.isCoherent_pushforward_of_supp_subset
       U T hT hTU N hN
-  have hMqc : M.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent M
+  have hMqc : M.IsQuasicoherent := isQuasicoherent_of_isCoherent M
   -- the support of the quotient is inside that of `N`
-  have hQsupp : U.ι.base '' _root_.SheafOfModules.supp Q ⊆ T :=
+  have hQsupp : U.ι.base '' SheafOfModules.supp Q ⊆ T :=
     (Set.image_mono (Stacks.AlgebraicGeometry.IrreducibleDevissage.supp_subset_of_epi
       (cokernel.π (C := (U : Scheme.{u}).Modules) (idealPowerMultiple J (n + 1) N).ι)
       (inferInstanceAs (Epi (cokernel.π (C := (U : Scheme.{u}).Modules)
@@ -445,11 +445,11 @@ public theorem isIso_directImageQuotientComparison_of_supp_subset {X : Scheme.{u
     have hcovU : cov ⟨false⟩ = U := rfl
     rw [hcovU]
     set R : X.Modules ⥤ (U : Scheme.{u}).Modules := Scheme.Modules.restrictFunctor U.ι with hR
-    have hRMcoh : _root_.SheafOfModules.IsCoherent.{u} (R.obj M) :=
+    have hRMcoh : Root.SheafOfModules.IsCoherent.{u} (R.obj M) :=
       @isCoherent_restrict_of_isOpenImmersion X (U : Scheme.{u}) U.ι _ _ M hMcoh
     set ε := Scheme.Modules.restrictFunctorAdjCounitIso U.ι with hε
     obtain ⟨a, ha⟩ := Stacks.Coherent.exists_idealPowerQuotientIsoOfIso J hRMcoh
-      (inferInstanceAs (_root_.SheafOfModules.IsCoherent.{u} N)) (ε.app N) n
+      (inferInstanceAs (Root.SheafOfModules.IsCoherent.{u} N)) (ε.app N) n
     set κ := restrictIdealPowerQuotientIso U.ι I (n + 1) M with hκ
     -- the normalized form of the restricted comparison
     have hnorm : cokernel.π (C := (U : Scheme.{u}).Modules)
@@ -532,21 +532,21 @@ public theorem isCoherentAdicSystem_pushforward_opens_of_isProperOver {X S : Sch
     (I : X.IdealSheafData) (F : ℕᵒᵖ ⥤ (U : Scheme.{u}).Modules)
     (hF : Stacks.Coherent.IsCoherentAdicSystem (I.comap U.ι) F)
     (W : Closeds (U : Scheme.{u}))
-    (hFW : _root_.SheafOfModules.supp (F.obj (op 0)) ⊆ (W : Set (U : Scheme.{u})))
-    (hW : IsProperOver (U.ι ≫ p) W) :
+    (hFW : SheafOfModules.supp (F.obj (op 0)) ⊆ (W : Set (U : Scheme.{u})))
+    (hW : AlgebraicGeometry.IsProperOver (U.ι ≫ p) W) :
     Stacks.Coherent.IsCoherentAdicSystem I (F ⋙ Scheme.Modules.pushforward U.ι) := by
   have hNU : IsLocallyNoetherian (U : Scheme.{u}) := inferInstance
   -- every term is supported in `W`
-  have hsupp : ∀ n : ℕ, _root_.SheafOfModules.supp (F.obj (op n)) ⊆
+  have hsupp : ∀ n : ℕ, SheafOfModules.supp (F.obj (op n)) ⊆
       (W : Set (U : Scheme.{u})) := fun n =>
     (supp_subset_supp_obj_zero (I.comap U.ι) ⟨F, hF⟩ n).trans hFW
   obtain ⟨W', hW'U, -, himg⟩ := exists_closeds_image_subset_of_isProperOver U p W hW
   refine ⟨fun n => ?_, fun n => ?_, fun n => ?_⟩
-  · have : _root_.SheafOfModules.IsCoherent.{u} (F.obj (op n)) := hF.isCoherent n
+  · have : Root.SheafOfModules.IsCoherent.{u} (F.obj (op n)) := hF.isCoherent n
     exact isCoherent_pushforward_opens_of_isProperOver U p (F.obj (op n)) W (hsupp n) hW
   · exact idealPowerMultiple_pushforward_eq_bot_of_comap U.ι I (n + 1) (F.obj (op n))
       (hF.idealPowerMultiple_eq_bot n)
-  · have : _root_.SheafOfModules.IsCoherent.{u} (F.obj (op (n + 1))) := hF.isCoherent (n + 1)
+  · have : Root.SheafOfModules.IsCoherent.{u} (F.obj (op (n + 1))) := hF.isCoherent (n + 1)
     have : IsIso (C := X.Modules)
         (Stacks.Coherent.directImageQuotientComparison U.ι I (n + 1) (F.obj (op (n + 1)))) :=
       isIso_directImageQuotientComparison_of_supp_subset U I n (F.obj (op (n + 1)))
@@ -593,7 +593,7 @@ public def pushforwardCoherentAdicSystemsProperOver {X S : Scheme.{u}} [IsLocall
           G.obj.property Z hZeq.ge hZp))
     (fun G => by
       obtain ⟨Z, hZeq, hZp⟩ := G.property
-      have : _root_.SheafOfModules.IsCoherent.{u} (G.obj.obj.obj (op 0)) :=
+      have : Root.SheafOfModules.IsCoherent.{u} (G.obj.obj.obj (op 0)) :=
         G.obj.property.isCoherent 0
       exact hasProperSupport_pushforward_opens_of_isProperOver U p
         (G.obj.obj.obj (op 0)) Z hZeq.ge hZp)
@@ -647,16 +647,16 @@ public theorem exists_iso_completionFunctor_of_isProjectiveMorphism
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
     {Y' : Scheme.{u}} (p : Y' ⟶ Spec (.of A))
     (hp : AlgebraicGeometry.IsProjectiveMorphism p) (U : Y'.Opens) :
-    letI : IsProper p := isProper_of_isProjectiveMorphism p hp
+    letI : IsProper p := AlgebraicGeometry.isProper_of_isProjectiveMorphism p hp
     letI : IsLocallyNoetherian Y' := LocallyOfFiniteType.isLocallyNoetherian p
     ∀ (𝓖 : Stacks.Coherent.CoherentAdicSystems ((baseIdealSheaf A I p).comap U.ι))
       (W : Closeds (U : Scheme.{u})),
-      _root_.SheafOfModules.supp (𝓖.obj.obj (op 0)) ⊆ (W : Set (U : Scheme.{u})) →
-      IsProperOver (U.ι ≫ p) W →
+      SheafOfModules.supp (𝓖.obj.obj (op 0)) ⊆ (W : Set (U : Scheme.{u})) →
+      AlgebraicGeometry.IsProperOver (U.ι ≫ p) W →
         ∃ G : AlgebraicGeometry.SheafOfModules.CoherentModules (U : Scheme.{u}).ringCatSheaf,
           Nonempty (𝓖.obj ≅ ((completionFunctor (U : Scheme.{u})
             ((baseIdealSheaf A I p).comap U.ι)).obj G).obj) := by
-  let : IsProper p := isProper_of_isProjectiveMorphism p hp
+  let : IsProper p := AlgebraicGeometry.isProper_of_isProjectiveMorphism p hp
   let : IsLocallyNoetherian Y' := LocallyOfFiniteType.isLocallyNoetherian p
   have : IsLocallyNoetherian (U : Scheme.{u}) := inferInstance
   intro 𝓖 W hGW hW
@@ -687,7 +687,7 @@ immersion with a proper morphism is proper. -/
 public theorem isProperOver_comp_of_isClosed_image {Y' S : Scheme.{u}} (U : Y'.Opens)
     (p : Y' ⟶ S) [IsProper p] (C : Closeds (U : Scheme.{u}))
     (hC : IsClosed (U.ι.base '' (C : Set (U : Scheme.{u})))) :
-    IsProperOver (U.ι ≫ p) C := by
+    AlgebraicGeometry.IsProperOver (U.ι ≫ p) C := by
   have hrange : Set.range ((Scheme.IdealSheafData.vanishingIdeal C).subschemeι ≫ U.ι).base =
       U.ι.base '' (C : Set (U : Scheme.{u})) := by
     have h := Set.range_comp U.ι.base (Scheme.IdealSheafData.vanishingIdeal C).subschemeι.base
@@ -732,25 +732,25 @@ public theorem exists_hasProperSupport_iso_completionFunctor_of_isProjectiveMorp
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
     {Y' : Scheme.{u}} (p : Y' ⟶ Spec (.of A))
     (hp : AlgebraicGeometry.IsProjectiveMorphism p) (U : Y'.Opens) :
-    letI : IsProper p := isProper_of_isProjectiveMorphism p hp
+    letI : IsProper p := AlgebraicGeometry.isProper_of_isProjectiveMorphism p hp
     letI : IsLocallyNoetherian Y' := LocallyOfFiniteType.isLocallyNoetherian p
     (∀ (F : AlgebraicGeometry.SheafOfModules.CoherentModules Y'.ringCatSheaf) (y : Y'),
-        y ∈ _root_.SheafOfModules.supp F.obj →
+        y ∈ SheafOfModules.supp F.obj →
         y ∈ (baseIdealSheaf A I p).support →
-          y ∈ _root_.SheafOfModules.supp
+          y ∈ SheafOfModules.supp
             (((completionFunctor Y' (baseIdealSheaf A I p)).obj F).obj.obj (op 0))) →
-    (∀ F : Y'.Modules, U.ι.base '' _root_.SheafOfModules.supp
+    (∀ F : Y'.Modules, U.ι.base '' SheafOfModules.supp
         ((Scheme.Modules.restrictFunctor U.ι).obj F) =
-        _root_.SheafOfModules.supp F ∩ (U : Set Y')) →
+        SheafOfModules.supp F ∩ (U : Set Y')) →
     ∀ (𝓖 : Stacks.Coherent.CoherentAdicSystems ((baseIdealSheaf A I p).comap U.ι))
       (W : Closeds (U : Scheme.{u})),
-      _root_.SheafOfModules.supp (𝓖.obj.obj (op 0)) ⊆ (W : Set (U : Scheme.{u})) →
-      IsProperOver (U.ι ≫ p) W →
+      SheafOfModules.supp (𝓖.obj.obj (op 0)) ⊆ (W : Set (U : Scheme.{u})) →
+      AlgebraicGeometry.IsProperOver (U.ι ≫ p) W →
         ∃ G : AlgebraicGeometry.SheafOfModules.CoherentModules (U : Scheme.{u}).ringCatSheaf,
           HasProperSupport (U.ι ≫ p) G.obj ∧
           Nonempty (𝓖.obj ≅ ((completionFunctor (U : Scheme.{u})
             ((baseIdealSheaf A I p).comap U.ι)).obj G).obj) := by
-  let : IsProper p := isProper_of_isProjectiveMorphism p hp
+  let : IsProper p := AlgebraicGeometry.isProper_of_isProjectiveMorphism p hp
   let : IsLocallyNoetherian Y' := LocallyOfFiniteType.isLocallyNoetherian p
   have : IsLocallyNoetherian (U : Scheme.{u}) := inferInstance
   set R : Y'.Modules ⥤ (U : Scheme.{u}).Modules := Scheme.Modules.restrictFunctor U.ι with hR
@@ -764,25 +764,25 @@ public theorem exists_hasProperSupport_iso_completionFunctor_of_isProjectiveMorp
     isEquivalenceCompletionFunctorOfIsProjectiveMorphism_holds A I p hp
   set G' := (completionFunctor Y' 𝓘).objPreimage 𝓗 with hG'
   set e4 := (completionFunctor Y' 𝓘).objObjPreimageIso 𝓗 with he4
-  have hG'coh : _root_.SheafOfModules.IsCoherent.{u} G'.obj := G'.property
-  have : G'.obj.IsFiniteType := _root_.SheafOfModules.IsCoherent.isFiniteType (M := G'.obj)
+  have hG'coh : Root.SheafOfModules.IsCoherent.{u} G'.obj := G'.property
+  have : G'.obj.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType (M := G'.obj)
   -- the first term of the completion of `G'` is the direct image of the first term of `𝓖`
-  have hfirst : _root_.SheafOfModules.supp
+  have hfirst : SheafOfModules.supp
       (((completionFunctor Y' 𝓘).obj G').obj.obj (op 0)) ⊆
-      _root_.SheafOfModules.supp
+      SheafOfModules.supp
         ((Scheme.Modules.pushforward U.ι).obj (𝓖.obj.obj (op 0))) :=
     Stacks.AlgebraicGeometry.IrreducibleDevissage.supp_subset_of_epi
       (((ObjectProperty.ι (Stacks.Coherent.IsCoherentAdicSystem 𝓘)).mapIso
         e4).app (op 0)).inv inferInstance
   -- the support of that direct image is inside `U`
   obtain ⟨W', hW'U, -, himg⟩ := exists_closeds_image_subset_of_isProperOver U p W hW
-  have : _root_.SheafOfModules.IsCoherent.{u} (𝓖.obj.obj (op 0)) := 𝓖.property.isCoherent 0
-  have hpushU : _root_.SheafOfModules.supp
+  have : Root.SheafOfModules.IsCoherent.{u} (𝓖.obj.obj (op 0)) := 𝓖.property.isCoherent 0
+  have hpushU : SheafOfModules.supp
       ((Scheme.Modules.pushforward U.ι).obj (𝓖.obj.obj (op 0))) ⊆ (U : Set Y') :=
     (supp_pushforward_subset_of_isClosed U (W' : Set Y') W'.isClosed' (𝓖.obj.obj (op 0))
       (himg _ hGW)).trans hW'U
   -- the escape of the support
-  have hescape : _root_.SheafOfModules.supp G'.obj ⊆ (U : Set Y') := by
+  have hescape : SheafOfModules.supp G'.obj ⊆ (U : Set Y') := by
     refine supp_subset_of_mem_zeroLocus_imp_mem A I p G'.obj U.isOpen fun y hy hyI => ?_
     exact hpushU (hfirst (hNak G' y hy
       (mem_support_baseIdealSheaf I p
@@ -790,20 +790,20 @@ public theorem exists_hasProperSupport_iso_completionFunctor_of_isProjectiveMorp
   -- the restriction of `G'` to `U`, and its proper support
   set G : AlgebraicGeometry.SheafOfModules.CoherentModules (U : Scheme.{u}).ringCatSheaf :=
     restrictCoherentModules U.ι G' with hG
-  have hGcoh : _root_.SheafOfModules.IsCoherent.{u} G.obj := G.property
-  have : G.obj.IsFiniteType := _root_.SheafOfModules.IsCoherent.isFiniteType (M := G.obj)
-  have himage : U.ι.base '' _root_.SheafOfModules.supp G.obj =
-      _root_.SheafOfModules.supp G'.obj := by
+  have hGcoh : Root.SheafOfModules.IsCoherent.{u} G.obj := G.property
+  have : G.obj.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType (M := G.obj)
+  have himage : U.ι.base '' SheafOfModules.supp G.obj =
+      SheafOfModules.supp G'.obj := by
     rw [hG, show (restrictCoherentModules U.ι G').obj = R.obj G'.obj from rfl, hR,
       hSuppRestrict G'.obj]
     exact Set.inter_eq_self_of_subset_left hescape
-  refine ⟨G, ⟨⟨_root_.SheafOfModules.supp G.obj,
-    _root_.SheafOfModules.isClosed_supp G.obj⟩, rfl, ?_⟩, ?_⟩
+  refine ⟨G, ⟨⟨SheafOfModules.supp G.obj,
+    SheafOfModules.isClosed_supp G.obj⟩, rfl, ?_⟩, ?_⟩
   · refine isProperOver_comp_of_isClosed_image U p
-      ⟨_root_.SheafOfModules.supp G.obj, _root_.SheafOfModules.isClosed_supp G.obj⟩ ?_
-    change IsClosed (U.ι.base '' _root_.SheafOfModules.supp G.obj)
+      ⟨SheafOfModules.supp G.obj, SheafOfModules.isClosed_supp G.obj⟩ ?_
+    change IsClosed (U.ι.base '' SheafOfModules.supp G.obj)
     rw [himage]
-    exact _root_.SheafOfModules.isClosed_supp G'.obj
+    exact SheafOfModules.isClosed_supp G'.obj
   · exact ⟨iso_completion_restrictCoherentModules U 𝓘 𝓖.obj 𝓗.property G' e4⟩
 
 end Stacks.Algebraization

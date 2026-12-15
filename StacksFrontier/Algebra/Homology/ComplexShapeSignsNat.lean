@@ -16,6 +16,7 @@ shape of the total complex of a tensor product of two `ℕ`-indexed cochain comp
 * [Stacks Project, Tag 012Z](https://stacks.math.columbia.edu/tag/012Z), the sign convention
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- The Koszul signs `ε p = (-1)^p` for the shape `ComplexShape.up ℕ` of nonnegatively graded
@@ -34,3 +35,4 @@ instance : ComplexShape.TensorSigns (ComplexShape.up ℕ) where
     simp [pow_succ, mul_comm]
 
 end
+end Stacks

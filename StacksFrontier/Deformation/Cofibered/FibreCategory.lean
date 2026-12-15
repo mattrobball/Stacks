@@ -44,9 +44,10 @@ construction.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
-open CategoryTheory Functor
+open _root_.CategoryTheory Functor
 
 universe v₁ v₂ u₁ u₂
 
@@ -75,7 +76,7 @@ theorem isGroupoid_fiber {p : F ⥤ C} (hp : IsCofiberedInGroupoids p) (U : C) :
   let φ₀ : x.val ⟶ y.val := Fiber.fiberInclusion.map φ
   have hφ₀ : p.IsHomLift (𝟙 U) φ₀ := φ.property
   have : IsIso φ₀ := isIso_of_isHomLift_id hp φ₀ hφ₀
-  let ψ : y ⟶ x := ⟨inv φ₀, inferInstance⟩
+  let ψ : y ⟶ x := ⟨CategoryTheory.inv φ₀, inferInstance⟩
   refine ⟨ψ, Fiber.hom_ext ?_, Fiber.hom_ext ?_⟩
   · exact IsIso.hom_inv_id φ₀
   · exact IsIso.inv_hom_id φ₀
@@ -148,7 +149,7 @@ noncomputable def ChoiceOfPushforwards.ofIsFibered (p : F ⥤ C) [p.op.IsFibered
         (congrArg Opposite.op x.property) f.op)⟩
   hom f x := (IsPreFibered.pullbackMap (p := p.op) (a := Opposite.op x.val)
     (congrArg Opposite.op x.property) f.op).unop
-  isHomLift f _ := isHomLift_unop p f.op _
+  isHomLift f _ := CategoryTheory.isHomLift_unop p f.op _
 
 /-! ### (6) The associated pseudofunctor -/
 
@@ -161,8 +162,8 @@ It is the pullback pseudofunctor of the fibred category `p.op` (Stacks 02XO), re
 @[stacks 06GK "(6) the pseudofunctor C → Groupoids attached to a choice of pushforwards"]
 noncomputable def pushforwardPseudofunctor {p : F ⥤ C} (hp : IsCofiberedInGroupoids p) :
     Pseudofunctor (LocallyDiscrete C) Cat :=
-  letI : p.op.IsFibered := IsFiberedInGroupoids.isFibered hp
-  (opOp C).toPseudofunctor.comp (IsFibered.pullbackPseudofunctor p.op)
+  letI : p.op.IsFibered := CategoryTheory.Functor.IsFiberedInGroupoids.isFibered hp
+  (opOp C).toPseudofunctor.comp (CategoryTheory.Functor.IsFibered.pullbackPseudofunctor p.op)
 
 /-- The value of the pseudofunctor of a category cofibered in groupoids at `U` is the fibre of
 `p.op` over `op U`. -/
@@ -174,7 +175,7 @@ theorem pushforwardPseudofunctor_obj {p : F ⥤ C} (hp : IsCofiberedInGroupoids 
 object `x` over `U` to its chosen pushforward along `f`. -/
 theorem pushforwardPseudofunctor_map_obj {p : F ⥤ C} (hp : IsCofiberedInGroupoids p) {U V : C}
     (f : U ⟶ V) (x : p.op.Fiber (Opposite.op U)) :
-    letI : p.op.IsFibered := IsFiberedInGroupoids.isFibered hp
+    letI : p.op.IsFibered := CategoryTheory.Functor.IsFiberedInGroupoids.isFibered hp
     ((pushforwardPseudofunctor hp).map (⟨f⟩ : (⟨U⟩ : LocallyDiscrete C) ⟶ ⟨V⟩)).toFunctor.obj x =
       ⟨Opposite.op ((ChoiceOfPushforwards.ofIsFibered p).obj f ⟨x.val.unop,
         congrArg Opposite.unop x.property⟩).val,
@@ -186,6 +187,7 @@ theorem pushforwardPseudofunctor_map_obj {p : F ⥤ C} (hp : IsCofiberedInGroupo
 @[stacks 06GK "(6) the values of the pseudofunctor are groupoids"]
 theorem isGroupoid_pushforwardPseudofunctor_obj {p : F ⥤ C} (hp : IsCofiberedInGroupoids p)
     (U : C) : IsGroupoid ((pushforwardPseudofunctor hp).obj ⟨U⟩) :=
-  IsFiberedInGroupoids.fiber_isGroupoid hp (Opposite.op U)
+  CategoryTheory.Functor.IsFiberedInGroupoids.fiber_isGroupoid hp (Opposite.op U)
 
 end Deformation
+end Stacks

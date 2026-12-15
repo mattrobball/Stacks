@@ -47,20 +47,22 @@ iterated direct image to the direct image along the single morphism.
 * [Stacks Project, Tag 03M8](https://stacks.math.columbia.edu/tag/03M8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {V W X Y Z : AlgebraicSpaces B S hS}
 
 /-- The iterated direct image along `f` and then `g`, compared with the direct image along a
 *single* morphism `k` with `f ≫ g = k`. -/
-def modulePushforwardTriangle (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+def modulePushforwardTriangle (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : AlgebraicSpaces B S hS} {f : X ⟶ Y} {g : Y ⟶ Z} {k : X ⟶ Z} (hk : f ≫ g = k) :
     modulePushforward B S hS f ⋙ modulePushforward B S hS g ≅ modulePushforward B S hS k :=
   modulePushforwardCompIso B S hS f g ≪≫ eqToIso (congrArg (modulePushforward B S hS) hk)
@@ -101,7 +103,7 @@ theorem modulePushforwardTriangle_congr_left {f f' : X ⟶ Y} (hff : f = f') {g 
 
 /-- **`AlgebraicGeometry.Space.modulePushforwardTriangle` at a single module**, with its type
 written as `g_*(f_*N) ≅ k_*N` rather than as `(f_* ⋙ g_*).obj N ≅ k_*.obj N`. -/
-def modulePushforwardTriangleApp (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+def modulePushforwardTriangleApp (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : AlgebraicSpaces B S hS} {f : X ⟶ Y} {g : Y ⟶ Z} {k : X ⟶ Z} (hk : f ≫ g = k)
     (N : Modules.{u, u} B S hS X.obj X.property) :
     (modulePushforward B S hS g).obj ((modulePushforward B S hS f).obj N) ≅
@@ -117,7 +119,7 @@ theorem modulePushforwardTriangleApp_hom {f : X ⟶ Y} {g : Y ⟶ Z} {k : X ⟶ 
 
 /-- The comparison of the two iterated direct images along the two sides of a commuting square
 `e ≫ l = r ≫ q` of morphisms of algebraic spaces. -/
-def modulePushforwardSquare (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+def modulePushforwardSquare (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {V W X Z : AlgebraicSpaces B S hS} {e : V ⟶ W} {l : W ⟶ Z} {r : V ⟶ X} {q : X ⟶ Z}
     {k : V ⟶ Z} (hk : e ≫ l = k) (hk' : r ≫ q = k) :
     modulePushforward B S hS e ⋙ modulePushforward B S hS l ≅
@@ -134,7 +136,7 @@ theorem modulePushforwardTriangle_assoc
     (hk : f ≫ g = k) (hq : g ≫ p = q) (hr : f ≫ q = r) (hkr : k ≫ p = r) :
     isoWhiskerLeft (modulePushforward B S hS f) (modulePushforwardTriangle B S hS hq) ≪≫
         modulePushforwardTriangle B S hS hr =
-      (associator (modulePushforward B S hS f) (modulePushforward B S hS g)
+      (Functor.associator (modulePushforward B S hS f) (modulePushforward B S hS g)
           (modulePushforward B S hS p)).symm ≪≫
         isoWhiskerRight (modulePushforwardTriangle B S hS hk)
           (modulePushforward B S hS p) ≪≫
@@ -157,7 +159,7 @@ theorem modulePushforwardTriangle_hom_app_assoc
         (modulePushforwardTriangle B S hS hkr).hom.app N =
       (modulePushforwardTriangle B S hS hq).hom.app ((modulePushforward B S hS f).obj N) ≫
         (modulePushforwardTriangle B S hS hr).hom.app N :=
-  Functor.cocycle_app_of_iso (modulePushforwardTriangle B S hS hk)
+  CategoryTheory.Functor.cocycle_app_of_iso (modulePushforwardTriangle B S hS hk)
     (modulePushforwardTriangle B S hS hq) (modulePushforwardTriangle B S hS hkr)
     (modulePushforwardTriangle B S hS hr)
     (modulePushforwardTriangle_assoc hk hq hr hkr) N
@@ -165,3 +167,4 @@ theorem modulePushforwardTriangle_hom_app_assoc
 end AlgebraicGeometry.Space
 
 end
+end Stacks

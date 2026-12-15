@@ -12,9 +12,10 @@ the arrow containment `AlgebraicGeometry.Space.contains_arrows_fibreValuedPoint`
 (`AlgebraicGeometry.Space.restrictedStrongSplitting`), and concludes Stacks 03FM,
 `AlgebraicGeometry.Space.exists_stronglySplit_of_strongSplittingSituation`.
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
@@ -28,7 +29,7 @@ variable {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
   (C : BigFppfSite.{u}) (hS : C.Contains S) (hU : C.Contains G.objects.left)
   (hR : C.Contains G.arrows.left) (u : G.objects.left)
   (hK : C.Contains (Spec (G.objects.left.residueField u)))
-  (hP : C.Contains (pullback G.source G.target).left)
+  (hP : C.Contains (Limits.pullback G.source G.target).left)
   (F : FinitePartUniversalOpen (G.realization C hS hU hR hP))
   (W : (G.source.left.fiber u).Opens)
   (hW : ∀ x : G.source.left.fiber u,
@@ -315,7 +316,7 @@ theorem exists_stronglySplit_of_strongSplittingSituation
     (C : BigFppfSite.{u}) (hS : C.Contains D.S)
     (hU : C.Contains D.groupoid.objects.left)
     (hR : C.Contains D.groupoid.arrows.left)
-    (hP : C.Contains (pullback D.groupoid.source D.groupoid.target).left)
+    (hP : C.Contains (Limits.pullback D.groupoid.source D.groupoid.target).left)
     (hK : C.Contains (Spec (D.groupoid.objects.left.residueField D.u))) :
     ∃ (U' : AlgebraicSpaces C D.S hS)
       (g : U' ⟶ (D.groupoid.realization C hS hU hR hP).objects),
@@ -344,3 +345,4 @@ theorem exists_stronglySplit_of_strongSplittingSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -108,13 +108,13 @@ noncomputable def degreeZeroRingToGlobalSections :
 
 /-- The value of the global section attached to `a` at a point is `a / 1`. -/
 private lemma degreeZeroRingToGlobalSections_apply (x : ProjectiveSpectrum.top 𝒮) (a : 𝒮 0) :
-    (degreeZeroRingToGlobalSections 𝒮 a).val ⟨x, trivial⟩ =
+    (degreeZeroRingToGlobalSections 𝒮 a).val ⟨x, _root_.trivial⟩ =
       HomogeneousLocalization.fromZeroRingHom 𝒮 x.asHomogeneousIdeal.toIdeal.primeCompl a := by
   unfold degreeZeroRingToGlobalSections
   dsimp
   rw [castRingHom_apply, castSection_apply (𝒮 := 𝒮) (ProjectiveSpectrum.basicOpen_one 𝒮)
     ((ProjectiveSpectrum.Proj.awayToSection 𝒮 1).hom
-      (HomogeneousLocalization.fromZeroRingHom 𝒮 (Submonoid.powers 1) a)) ⟨x, trivial⟩]
+      (HomogeneousLocalization.fromZeroRingHom 𝒮 (Submonoid.powers 1) a)) ⟨x, _root_.trivial⟩]
   exact (fromZero_mapId (𝒮 := 𝒮) (Submonoid.powers_le.mpr (one_mem _)) a).symm
 
 /-- Restricting the global section attached to `a` to `D₊(f)` gives `a / 1` in `S₍f₎`. -/
@@ -134,7 +134,7 @@ theorem degreeZeroRingToGlobalSections_stalk
     (x : ProjectiveSpectrum.top 𝒮) (a : 𝒮 0) :
     Proj.stalkIso' 𝒮 x
       ((ProjectiveSpectrum.Proj.structureSheaf 𝒮).presheaf.germ ⊤ x
-        (show x ∈ (⊤ : Opens (ProjectiveSpectrum.top 𝒮)) from trivial)
+        (show x ∈ (⊤ : Opens (ProjectiveSpectrum.top 𝒮)) from _root_.trivial)
         (degreeZeroRingToGlobalSections 𝒮 a)) =
       HomogeneousLocalization.fromZeroRingHom 𝒮
         x.asHomogeneousIdeal.toIdeal.primeCompl a := by
@@ -168,11 +168,11 @@ omit [Decomposition 𝒨] [SetLike.GradedSMul 𝒮 𝒨] in
 module fiber as the image of that element under the localization map. -/
 private theorem degreeZeroGlobalScalar_apply (a : 𝒮 0) (x : ProjectiveSpectrum.top 𝒮) :
     ProjectiveSpectrum.Proj.moduleScalarMap 𝒮 ⊤ (degreeZeroRingToGlobalSections 𝒮 a)
-      ⟨x, trivial⟩ =
+      ⟨x, _root_.trivial⟩ =
       algebraMap S (Localization x.asHomogeneousIdeal.toIdeal.primeCompl) a.val := by
   change HomogeneousLocalization.val
-    ((degreeZeroRingToGlobalSections 𝒮 a).val ⟨x, trivial⟩) = _
-  rw [← Proj.stalkIso'_germ 𝒮 ⊤ x trivial (degreeZeroRingToGlobalSections 𝒮 a),
+    ((degreeZeroRingToGlobalSections 𝒮 a).val ⟨x, _root_.trivial⟩) = _
+  rw [← Proj.stalkIso'_germ 𝒮 ⊤ x _root_.trivial (degreeZeroRingToGlobalSections 𝒮 a),
     degreeZeroRingToGlobalSections_stalk]
   change Localization.mk a.val (1 : x.asHomogeneousIdeal.toIdeal.primeCompl) = _
   exact Localization.mk_algebraMap (A := S) a.val
@@ -259,11 +259,11 @@ theorem degreeZeroToGlobalSections_stalk
     (x : ProjectiveSpectrum.top 𝒮) (m : 𝒨 0) :
     ((associatedModuleSheafStalkEquiv 𝒮 𝒨 x
       (associatedModuleSheafGerm 𝒮 𝒨 x ⊤
-        (show x ∈ (⊤ : Opens (ProjectiveSpectrum.top 𝒮)) from trivial)
+        (show x ∈ (⊤ : Opens (ProjectiveSpectrum.top 𝒮)) from _root_.trivial)
         (degreeZeroToGlobalSections 𝒮 𝒨 m)) : degreeZeroModuleAt 𝒮 𝒨 x) :
       ProjectiveSpectrum.Proj.ModuleFiber (M := M) 𝒮 x) =
         LocalizedModule.mk m.val (1 : x.asHomogeneousIdeal.toIdeal.primeCompl) :=
-  associatedModuleSheafStalkEquiv_germ 𝒮 𝒨 x ⊤ trivial
+  associatedModuleSheafStalkEquiv_germ 𝒮 𝒨 x ⊤ _root_.trivial
     (degreeZeroToGlobalSections 𝒮 𝒨 m)
 
 end Module

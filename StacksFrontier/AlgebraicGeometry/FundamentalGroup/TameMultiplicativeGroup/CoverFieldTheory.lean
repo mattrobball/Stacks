@@ -25,6 +25,7 @@ over `E`, and `E(ψ(C))` is a finite separable extension of `E`.
   over `E`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open scoped TensorProduct
@@ -111,3 +112,4 @@ theorem isSeparable_adjoin_range :
 end AlgebraicGeometry.TameMultiplicativeGroup
 
 end
+end Stacks

@@ -46,19 +46,19 @@ the second chain is a stable contraction of the tail-free curve ([Stacks, Tag 0E
 first is acyclic for the structure sheaf, so the composite is a stable contraction of `X`. -/
 theorem exists_isStableContraction (f : X ⟶ Spec (.of k)) [IsProper f]
     (hdim : topologicalKrullDim X = 1) [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
-    (hgenus : 2 ≤ genus f)
+    (hgenus : 2 ≤ AlgebraicGeometry.genus f)
     (hnodal : letI : X.Over (Spec (.of k)) := ⟨f⟩
       Stacks.Curves.HasAtWorstNodalSingularities k X) :
     ∃ (Y : Scheme.{u}) (gY : Y ⟶ Spec (.of k)) (c : X ⟶ Y), IsStableContraction f gY c := by
   obtain ⟨X₁, f₁, t, hseq, htail⟩ :=
-    IsIteratedContractionOfRationalTails.exists_forall_not_isRationalTail k f hdim hnodal
+    AlgebraicGeometry.IsIteratedContractionOfRationalTails.exists_forall_not_isRationalTail k f hdim hnodal
   have : IsProper f₁ := hseq.isProper_target hdim hnodal
   have hdim₁ := hseq.topologicalKrullDim_target hdim hnodal
   have := hseq.isIso_globalSections_target hdim hnodal
   have hnodal₁ := hseq.hasAtWorstNodalSingularities_target hdim hnodal
-  have hg₁ : 2 ≤ genus f₁ := (hseq.genus_target hdim hnodal).symm ▸ hgenus
+  have hg₁ : 2 ≤ AlgebraicGeometry.genus f₁ := (hseq.genus_target hdim hnodal).symm ▸ hgenus
   obtain ⟨Y, gY, d, hbr, -, hterm⟩ :=
-    IsIteratedContractionOfRationalBridges.exists_forall_not_isRationalBridge hdim₁ hnodal₁
+    AlgebraicGeometry.IsIteratedContractionOfRationalBridges.exists_forall_not_isRationalBridge hdim₁ hnodal₁
   have hst := hbr.isStableContraction hdim₁ hnodal₁ htail hg₁ hterm
   have ht := hseq.comp_structureMap
   have : IsProper (t ≫ f₁) := by rw [ht]; infer_instance
@@ -83,7 +83,7 @@ invertible modules. Uniqueness up to unique isomorphism: any two such morphisms 
 exactly one isomorphism of targets under `X`."]
 theorem existsUnique_isStableContraction (f : X ⟶ Spec (.of k)) [IsProper f]
     (hdim : topologicalKrullDim X = 1) [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
-    (hgenus : 2 ≤ genus f)
+    (hgenus : 2 ≤ AlgebraicGeometry.genus f)
     (hnodal : letI : X.Over (Spec (.of k)) := ⟨f⟩
       Stacks.Curves.HasAtWorstNodalSingularities k X) :
     (∃ (Y : Scheme.{u}) (gY : Y ⟶ Spec (.of k)) (c : X ⟶ Y), IsStableContraction f gY c) ∧
@@ -105,31 +105,31 @@ conditions of `IsStableContraction` is related to `c` by exactly one isomorphism
 @[stacks 0E7N]
 theorem exists_isStableContraction_comp_tails_bridges (f : X ⟶ Spec (.of k)) [IsProper f]
     (hdim : topologicalKrullDim X = 1) [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
-    (hgenus : 2 ≤ genus f)
+    (hgenus : 2 ≤ AlgebraicGeometry.genus f)
     (hnodal : letI : X.Over (Spec (.of k)) := ⟨f⟩
       Stacks.Curves.HasAtWorstNodalSingularities k X) :
     ∃ (X₁ : Scheme.{u}) (f₁ : X₁ ⟶ Spec (.of k)) (t : X ⟶ X₁) (Y : Scheme.{u})
       (gY : Y ⟶ Spec (.of k)) (d : X₁ ⟶ Y),
-      IsIteratedContractionOfRationalTails k f f₁ t ∧
-      (∀ C : X₁.IdealSheafData, ¬ @IsRationalTail k _ X₁ ⟨f₁⟩ C) ∧
-      IsIteratedContractionOfRationalBridges k f₁ gY d ∧
+      AlgebraicGeometry.IsIteratedContractionOfRationalTails k f f₁ t ∧
+      (∀ C : X₁.IdealSheafData, ¬ @AlgebraicGeometry.IsRationalTail k _ X₁ ⟨f₁⟩ C) ∧
+      AlgebraicGeometry.IsIteratedContractionOfRationalBridges k f₁ gY d ∧
       (∀ C : Y.IdealSheafData,
         letI : Y.Over (Spec (.of k)) := ⟨gY⟩
-        ∀ _ : IsProper (Y ↘ Spec (.of k)), ¬ IsRationalBridge k Y C) ∧
+        ∀ _ : IsProper (Y ↘ Spec (.of k)), ¬ AlgebraicGeometry.IsRationalBridge k Y C) ∧
       IsStableContraction f gY (t ≫ d) ∧
       IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ gY.appTop) ∧
-      genus gY = genus f ∧
+      AlgebraicGeometry.genus gY = AlgebraicGeometry.genus f ∧
       ∀ (Y' : Scheme.{u}) (gY' : Y' ⟶ Spec (.of k)) (c' : X ⟶ Y'),
         IsStableContraction f gY' c' → ∃! e : Y ≅ Y', (t ≫ d) ≫ e.hom = c' := by
   obtain ⟨X₁, f₁, t, hseq, htail⟩ :=
-    IsIteratedContractionOfRationalTails.exists_forall_not_isRationalTail k f hdim hnodal
+    AlgebraicGeometry.IsIteratedContractionOfRationalTails.exists_forall_not_isRationalTail k f hdim hnodal
   have : IsProper f₁ := hseq.isProper_target hdim hnodal
   have hdim₁ := hseq.topologicalKrullDim_target hdim hnodal
   have := hseq.isIso_globalSections_target hdim hnodal
   have hnodal₁ := hseq.hasAtWorstNodalSingularities_target hdim hnodal
-  have hg₁ : genus f₁ = genus f := hseq.genus_target hdim hnodal
+  have hg₁ : AlgebraicGeometry.genus f₁ = AlgebraicGeometry.genus f := hseq.genus_target hdim hnodal
   obtain ⟨Y, gY, d, hbr, -, hterm⟩ :=
-    IsIteratedContractionOfRationalBridges.exists_forall_not_isRationalBridge hdim₁ hnodal₁
+    AlgebraicGeometry.IsIteratedContractionOfRationalBridges.exists_forall_not_isRationalBridge hdim₁ hnodal₁
   have hst := hbr.isStableContraction hdim₁ hnodal₁ htail (hg₁.symm ▸ hgenus) hterm
   obtain ⟨-, -, hglob, -, hgY, -, -⟩ :=
     hbr.standing_target inferInstance hdim₁ inferInstance hnodal₁

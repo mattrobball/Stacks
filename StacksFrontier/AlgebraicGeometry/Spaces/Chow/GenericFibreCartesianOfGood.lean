@@ -95,13 +95,15 @@ point of a prime divisor, so that the generic fibre of `X ×_Y V ⟶ V` becomes
 * [Stacks Project, Tag 0EQ4](https://stacks.math.columbia.edu/tag/0EQ4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -166,3 +168,4 @@ theorem exists_isPullback_residueFieldMorphism_genericPoint
 end AlgebraicGeometry.Space
 
 end
+end Stacks

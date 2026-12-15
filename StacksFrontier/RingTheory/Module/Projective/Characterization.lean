@@ -87,6 +87,7 @@ Mathlib's instance `Module.Projective R (Π₀ i, A i)`, so it is recorded here 
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 variable (R : Type u) [Ring R]
@@ -149,3 +150,4 @@ theorem characterize_projective (P : Type u) [AddCommGroup P] [Module R P] :
 -- The former @[stacks 065Q] declaration is now the Mathlib instance.
 add_to_stacks 065Q "a direct sum of projective modules is projective" Module.instProjectiveDFinsupp
 
+end Stacks

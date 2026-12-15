@@ -164,60 +164,60 @@ open Stacks.EtaleCohomology
 
 section Lift
 
-variable (B : BigEtaleSite.{u}) {X X' : Scheme.{u}} (hX : B.Contains X) (hX' : B.Contains X')
-  (g : X' ⟶ X) (x' : GeometricPoint X')
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X X' : Scheme.{u}} (hX : B.Contains X) (hX' : B.Contains X')
+  (g : X' ⟶ X) (x' : Stacks.AlgebraicGeometry.GeometricPoint X')
 
 /-- **The morphism from the strict henselization into a base changed étale neighbourhood.** For
 `g : X' ⟶ X`, a geometric point `x'` of `X'` with image `x` in `X`, and an étale neighbourhood
 `W` of `x`, the unique morphism from `Spec 𝒪^{sh}_{X',x'}` into the étale neighbourhood
 `W ×_X X'` of `x'`, followed by the projection to `W`, is the induced morphism of strict
 henselizations followed by the unique morphism from `Spec 𝒪^{sh}_{X,x}` into `W`. -/
-public theorem strictHenselizationNeighborhoodLift_smallEtaleBaseChange (W : X.Etale)
+public theorem _root_.Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift_smallEtaleBaseChange (W : X.Etale)
     (v : (Scheme.pointSmallEtale (x'.map g).hom).fiber.obj W) :
-    strictHenselizationNeighborhoodLift B X' hX' x'
+    Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X' hX' x'
           ((Stacks.EtaleCohomology.smallEtaleBaseChange g).obj W)
           ((pointSmallEtaleComapFiberIso g x'.hom).hom.app W v) ≫
         pullback.fst W.hom g =
-      strictHenselizationSquareMap B hX' hX g x' ≫
-        strictHenselizationNeighborhoodLift B X hX (x'.map g) W v := by
-  have hlift : strictHenselizationNeighborhoodLift B X hX (x'.map g) W v ≫ W.hom =
-      strictHenselizationToBase B X hX (x'.map g) :=
-    strictHenselizationNeighborhoodLift_comp B X hX (x'.map g) W v
-  have hcond : (strictHenselizationSquareMap B hX' hX g x' ≫
-        strictHenselizationNeighborhoodLift B X hX (x'.map g) W v) ≫ W.hom =
-      strictHenselizationToBase B X' hX' x' ≫ g :=
+      Stacks.AlgebraicGeometry.strictHenselizationSquareMap B hX' hX g x' ≫
+        Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X hX (x'.map g) W v := by
+  have hlift : Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X hX (x'.map g) W v ≫ W.hom =
+      Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX (x'.map g) :=
+    Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift_comp B X hX (x'.map g) W v
+  have hcond : (Stacks.AlgebraicGeometry.strictHenselizationSquareMap B hX' hX g x' ≫
+        Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X hX (x'.map g) W v) ≫ W.hom =
+      Stacks.AlgebraicGeometry.strictHenselizationToBase B X' hX' x' ≫ g :=
     (comp_comp_eq_comp_of_comp_eq _ _ _ _ hlift).trans
-      (strictHenselizationSquareMap_comp B hX' hX g x')
-  have hL1 : pullback.lift (strictHenselizationSquareMap B hX' hX g x' ≫
-          strictHenselizationNeighborhoodLift B X hX (x'.map g) W v)
-        (strictHenselizationToBase B X' hX' x') hcond ≫
+      (Stacks.AlgebraicGeometry.strictHenselizationSquareMap_comp B hX' hX g x')
+  have hL1 : pullback.lift (Stacks.AlgebraicGeometry.strictHenselizationSquareMap B hX' hX g x' ≫
+          Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X hX (x'.map g) W v)
+        (Stacks.AlgebraicGeometry.strictHenselizationToBase B X' hX' x') hcond ≫
       ((Stacks.EtaleCohomology.smallEtaleBaseChange g).obj W).hom =
-      strictHenselizationToBase B X' hX' x' :=
+      Stacks.AlgebraicGeometry.strictHenselizationToBase B X' hX' x' :=
     pullback.lift_snd _ _ _
-  have hL2 : geometricPointToStrictHenselization B X' hX' x' ≫
-        pullback.lift (strictHenselizationSquareMap B hX' hX g x' ≫
-            strictHenselizationNeighborhoodLift B X hX (x'.map g) W v)
-          (strictHenselizationToBase B X' hX' x') hcond =
+  have hL2 : Stacks.AlgebraicGeometry.geometricPointToStrictHenselization B X' hX' x' ≫
+        pullback.lift (Stacks.AlgebraicGeometry.strictHenselizationSquareMap B hX' hX g x' ≫
+            Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X hX (x'.map g) W v)
+          (Stacks.AlgebraicGeometry.strictHenselizationToBase B X' hX' x') hcond =
       ((pointSmallEtaleComapFiberIso g x'.hom).hom.app W v).left := by
     refine pullback.hom_ext ?_ ?_
     · exact (comp_comp_eq_comp_of_comp_eq _ _ _ _ (pullback.lift_fst _ _ hcond)).trans
           (((Category.assoc _ _ _).symm.trans
                 (congrArg
-                  (· ≫ strictHenselizationNeighborhoodLift B X hX (x'.map g) W v)
-                  (geometricPointToStrictHenselization_strictHenselizationSquareMap
+                  (· ≫ Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X hX (x'.map g) W v)
+                  (Stacks.AlgebraicGeometry.geometricPointToStrictHenselization_strictHenselizationSquareMap
                     B hX' hX g x'))).trans
-            ((geometricPointToStrictHenselization_comp_neighborhoodLift B X hX (x'.map g)
+            ((Stacks.AlgebraicGeometry.geometricPointToStrictHenselization_comp_neighborhoodLift B X hX (x'.map g)
                   W v).trans
               (pointSmallEtaleComapFiberIso_hom_app_left_fst g x'.hom W v).symm))
     · exact (comp_comp_eq_comp_of_comp_eq _ _ _ _ (pullback.lift_snd _ _ hcond)).trans
-          ((geometricPointToStrictHenselization_comp B X' hX' x').trans
+          ((Stacks.AlgebraicGeometry.geometricPointToStrictHenselization_comp B X' hX' x').trans
             (Over.w ((pointSmallEtaleComapFiberIso g x'.hom).hom.app W v)).symm)
-  have key := strictHenselizationNeighborhoodLift_eq B X' hX' x'
+  have key := Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift_eq B X' hX' x'
     ((Stacks.EtaleCohomology.smallEtaleBaseChange g).obj W)
     ((pointSmallEtaleComapFiberIso g x'.hom).hom.app W v)
-    (pullback.lift (strictHenselizationSquareMap B hX' hX g x' ≫
-        strictHenselizationNeighborhoodLift B X hX (x'.map g) W v)
-      (strictHenselizationToBase B X' hX' x') hcond) hL1 hL2
+    (pullback.lift (Stacks.AlgebraicGeometry.strictHenselizationSquareMap B hX' hX g x' ≫
+        Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X hX (x'.map g) W v)
+      (Stacks.AlgebraicGeometry.strictHenselizationToBase B X' hX' x') hcond) hL1 hL2
   exact (congrArg (· ≫ pullback.fst W.hom g) key.symm).trans (pullback.lift_fst _ _ hcond)
 
 end Lift
@@ -226,142 +226,142 @@ end Lift
 
 section Pullback
 
-variable (B : BigEtaleSite.{u}) {X X' : Scheme.{u}} (hX : B.Contains X) (hX' : B.Contains X')
-  (g : X' ⟶ X) (x' : GeometricPoint X') {T T' : Scheme.{u}}
-  (q : T ⟶ strictHenselization B X hX (x'.map g))
-  (q' : T' ⟶ strictHenselization B X' hX' x') (ι : T' ⟶ T)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X X' : Scheme.{u}} (hX : B.Contains X) (hX' : B.Contains X')
+  (g : X' ⟶ X) (x' : Stacks.AlgebraicGeometry.GeometricPoint X') {T T' : Scheme.{u}}
+  (q : T ⟶ Stacks.AlgebraicGeometry.strictHenselization B X hX (x'.map g))
+  (q' : T' ⟶ Stacks.AlgebraicGeometry.strictHenselization B X' hX' x') (ι : T' ⟶ T)
 
 /-- The structure morphism of `T'` over `X'`, followed by `g`, is `ι` followed by the structure
 morphism of `T` over `X`. -/
-public theorem comp_strictHenselizationToBase_of_comp
-    (hι : q' ≫ strictHenselizationSquareMap B hX' hX g x' = ι ≫ q) :
-    ι ≫ q ≫ strictHenselizationToBase B X hX (x'.map g) =
-      (q' ≫ strictHenselizationToBase B X' hX' x') ≫ g := by
+public theorem _root_.Stacks.AlgebraicGeometry.comp_strictHenselizationToBase_of_comp
+    (hι : q' ≫ Stacks.AlgebraicGeometry.strictHenselizationSquareMap B hX' hX g x' = ι ≫ q) :
+    ι ≫ q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX (x'.map g) =
+      (q' ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X' hX' x') ≫ g := by
   rw [← Category.assoc ι q, ← hι, Category.assoc, Category.assoc,
-    strictHenselizationSquareMap_comp]
+    Stacks.AlgebraicGeometry.strictHenselizationSquareMap_comp]
 
 /-- The germ-level map of Tag 0GJN is restriction of sections along the structure morphism of `T`
 over the strict henselization followed by the morphism from that strict henselization into the
 étale neighbourhood, for any proof that this composite lies over the structure morphism of `T`
 over `X`. -/
-private theorem etaleStalkSectionsStage_eq_sectionsPullbackAb
+private theorem _root_.Stacks.AlgebraicGeometry.etaleStalkSectionsStage_eq_sectionsPullbackAb
     (F : Sheaf (smallEtaleTopology X) Ab.{u + 1}) (W : X.Etale)
     (v : (Scheme.pointSmallEtale (x'.map g).hom).fiber.obj W)
-    (h : (q ≫ strictHenselizationNeighborhoodLift B X hX (x'.map g) W v) ≫ W.hom =
-      q ≫ strictHenselizationToBase B X hX (x'.map g)) :
-    etaleStalkSectionsStage B X hX (x'.map g) q F W v =
-      (smallEtaleSectionsPullbackAb (q ≫ strictHenselizationToBase B X hX (x'.map g)) W
-        (q ≫ strictHenselizationNeighborhoodLift B X hX (x'.map g) W v) h).app F :=
+    (h : (q ≫ Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X hX (x'.map g) W v) ≫ W.hom =
+      q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX (x'.map g)) :
+    Stacks.AlgebraicGeometry.etaleStalkSectionsStage B X hX (x'.map g) q F W v =
+      (smallEtaleSectionsPullbackAb (q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX (x'.map g)) W
+        (q ≫ Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X hX (x'.map g) W v) h).app F :=
   rfl
 
 /-- The structure morphism of `T'` over the strict henselization at `x'`, followed by the morphism
 of that strict henselization into the base changed étale neighbourhood, lies over the structure
 morphism of `T'` over `X'`. -/
-private theorem comp_baseChangeNeighborhoodLift_comp_hom (W : X.Etale)
+private theorem _root_.Stacks.AlgebraicGeometry.comp_baseChangeNeighborhoodLift_comp_hom (W : X.Etale)
     (v : (Scheme.pointSmallEtale (x'.map g).hom).fiber.obj W) :
-    (q' ≫ strictHenselizationNeighborhoodLift B X' hX' x'
+    (q' ≫ Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X' hX' x'
           ((Stacks.EtaleCohomology.smallEtaleBaseChange g).obj W)
           ((pointSmallEtaleComapFiberIso g x'.hom).hom.app W v)) ≫
         ((Stacks.EtaleCohomology.smallEtaleBaseChange g).obj W).hom =
-      q' ≫ strictHenselizationToBase B X' hX' x' :=
-  comp_comp_eq_comp_of_comp_eq _ _ _ _ (strictHenselizationNeighborhoodLift_comp B X' hX' x'
+      q' ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X' hX' x' :=
+  comp_comp_eq_comp_of_comp_eq _ _ _ _ (Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift_comp B X' hX' x'
     ((Stacks.EtaleCohomology.smallEtaleBaseChange g).obj W)
     ((pointSmallEtaleComapFiberIso g x'.hom).hom.app W v))
 
 /-- The structure morphism of `T` over the strict henselization at `x`, followed by the morphism
 of that strict henselization into an étale neighbourhood of `x`, lies over the structure morphism
 of `T` over `X`. -/
-private theorem comp_neighborhoodLift_comp_hom (W : X.Etale)
+private theorem _root_.Stacks.AlgebraicGeometry.comp_neighborhoodLift_comp_hom (W : X.Etale)
     (v : (Scheme.pointSmallEtale (x'.map g).hom).fiber.obj W) :
-    (q ≫ strictHenselizationNeighborhoodLift B X hX (x'.map g) W v) ≫ W.hom =
-      q ≫ strictHenselizationToBase B X hX (x'.map g) :=
+    (q ≫ Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X hX (x'.map g) W v) ≫ W.hom =
+      q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX (x'.map g) :=
   comp_comp_eq_comp_of_comp_eq _ _ _ _
-    (strictHenselizationNeighborhoodLift_comp B X hX (x'.map g) W v)
+    (Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift_comp B X hX (x'.map g) W v)
 
 /-- The same composite, precomposed with `ι : T' ⟶ T`, lies over the structure morphism of `T'`
 over `X` read through `T`. -/
-private theorem comp_comp_neighborhoodLift_comp_hom (W : X.Etale)
+private theorem _root_.Stacks.AlgebraicGeometry.comp_comp_neighborhoodLift_comp_hom (W : X.Etale)
     (v : (Scheme.pointSmallEtale (x'.map g).hom).fiber.obj W) :
-    (ι ≫ q ≫ strictHenselizationNeighborhoodLift B X hX (x'.map g) W v) ≫ W.hom =
-      ι ≫ q ≫ strictHenselizationToBase B X hX (x'.map g) :=
-  comp_comp_eq_comp_of_comp_eq _ _ _ _ (comp_neighborhoodLift_comp_hom B hX g x' q W v)
+    (ι ≫ q ≫ Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X hX (x'.map g) W v) ≫ W.hom =
+      ι ≫ q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX (x'.map g) :=
+  comp_comp_eq_comp_of_comp_eq _ _ _ _ (Stacks.AlgebraicGeometry.comp_neighborhoodLift_comp_hom B hX g x' q W v)
 
 /-- The morphism `T' ⟶ W` obtained from the base changed étale neighbourhood is the one obtained
 from `W` itself through `ι`. -/
-private theorem comp_baseChangeNeighborhoodLift_comp_fst
-    (hι : q' ≫ strictHenselizationSquareMap B hX' hX g x' = ι ≫ q) (W : X.Etale)
+private theorem _root_.Stacks.AlgebraicGeometry.comp_baseChangeNeighborhoodLift_comp_fst
+    (hι : q' ≫ Stacks.AlgebraicGeometry.strictHenselizationSquareMap B hX' hX g x' = ι ≫ q) (W : X.Etale)
     (v : (Scheme.pointSmallEtale (x'.map g).hom).fiber.obj W) :
-    (q' ≫ strictHenselizationNeighborhoodLift B X' hX' x'
+    (q' ≫ Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X' hX' x'
           ((Stacks.EtaleCohomology.smallEtaleBaseChange g).obj W)
           ((pointSmallEtaleComapFiberIso g x'.hom).hom.app W v)) ≫ pullback.fst W.hom g =
-      ι ≫ q ≫ strictHenselizationNeighborhoodLift B X hX (x'.map g) W v :=
+      ι ≫ q ≫ Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X hX (x'.map g) W v :=
   (comp_comp_eq_comp_of_comp_eq _ _ _ _
-      (strictHenselizationNeighborhoodLift_smallEtaleBaseChange B hX hX' g x' W v)).trans
+      (Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift_smallEtaleBaseChange B hX hX' g x' W v)).trans
     (by rw [← Category.assoc, hι, Category.assoc])
 
 /-- The morphism `T' ⟶ W` obtained from the base changed étale neighbourhood lies over the
 structure morphism of `T'` over `X`, read through `X'`. -/
-private theorem comp_baseChangeNeighborhoodLift_comp_fst_comp_hom
-    (hι : q' ≫ strictHenselizationSquareMap B hX' hX g x' = ι ≫ q) (W : X.Etale)
+private theorem _root_.Stacks.AlgebraicGeometry.comp_baseChangeNeighborhoodLift_comp_fst_comp_hom
+    (hι : q' ≫ Stacks.AlgebraicGeometry.strictHenselizationSquareMap B hX' hX g x' = ι ≫ q) (W : X.Etale)
     (v : (Scheme.pointSmallEtale (x'.map g).hom).fiber.obj W) :
-    ((q' ≫ strictHenselizationNeighborhoodLift B X' hX' x'
+    ((q' ≫ Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X' hX' x'
             ((Stacks.EtaleCohomology.smallEtaleBaseChange g).obj W)
             ((pointSmallEtaleComapFiberIso g x'.hom).hom.app W v)) ≫
           pullback.fst W.hom g) ≫ W.hom =
-      (q' ≫ strictHenselizationToBase B X' hX' x') ≫ g :=
+      (q' ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X' hX' x') ≫ g :=
   (congrArg (· ≫ W.hom)
-      (comp_baseChangeNeighborhoodLift_comp_fst B hX hX' g x' q q' ι hι W v)).trans
-    ((comp_comp_neighborhoodLift_comp_hom B hX g x' q ι W v).trans
-      (comp_strictHenselizationToBase_of_comp B hX hX' g x' q q' ι hι))
+      (Stacks.AlgebraicGeometry.comp_baseChangeNeighborhoodLift_comp_fst B hX hX' g x' q q' ι hι W v)).trans
+    ((Stacks.AlgebraicGeometry.comp_comp_neighborhoodLift_comp_hom B hX g x' q ι W v).trans
+      (Stacks.AlgebraicGeometry.comp_strictHenselizationToBase_of_comp B hX hX' g x' q q' ι hι))
 
 /-- On the germ at `x` of a section of an abelian étale sheaf `F` over an étale neighbourhood `W`
 of `x`, the unit of the inverse-image/direct-image adjunction for `g` followed by the germ-level
 map of `T'` over `X'` for the inverse image `g⁻¹F` is the germ-level map of `T` over `X` for `F`
 followed by restriction of global sections along `ι`. -/
-public theorem etaleStalkSectionsStage_pullback
-    (hι : q' ≫ strictHenselizationSquareMap B hX' hX g x' = ι ≫ q)
+public theorem _root_.Stacks.AlgebraicGeometry.etaleStalkSectionsStage_pullback
+    (hι : q' ≫ Stacks.AlgebraicGeometry.strictHenselizationSquareMap B hX' hX g x' = ι ≫ q)
     (F : Sheaf (smallEtaleTopology X) Ab.{u + 1}) (W : X.Etale)
     (v : (Scheme.pointSmallEtale (x'.map g).hom).fiber.obj W) :
     ((smallEtaleAdjunctionAb g).unit.app F).hom.app (op W) ≫
-        etaleStalkSectionsStage B X' hX' x' q' ((smallEtalePullbackAb g).obj F)
+        Stacks.AlgebraicGeometry.etaleStalkSectionsStage B X' hX' x' q' ((smallEtalePullbackAb g).obj F)
             ((Stacks.EtaleCohomology.smallEtaleBaseChange g).obj W)
             ((pointSmallEtaleComapFiberIso g x'.hom).hom.app W v) ≫
           (Sheaf.Γ (smallEtaleTopology T') Ab.{u + 1}).map
             ((smallEtalePullbackAbCompIso
-              (q' ≫ strictHenselizationToBase B X' hX' x') g).hom.app F) =
-      etaleStalkSectionsStage B X hX (x'.map g) q F W v ≫
+              (q' ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X' hX' x') g).hom.app F) =
+      Stacks.AlgebraicGeometry.etaleStalkSectionsStage B X hX (x'.map g) q F W v ≫
         (Functor.whiskerLeft
-              (smallEtalePullbackAb (q ≫ strictHenselizationToBase B X hX (x'.map g)))
+              (smallEtalePullbackAb (q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX (x'.map g)))
               (smallEtaleGlobalSectionsRestrictionAb ι) ≫
             (Functor.associator
-                (smallEtalePullbackAb (q ≫ strictHenselizationToBase B X hX (x'.map g)))
+                (smallEtalePullbackAb (q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX (x'.map g)))
                 (smallEtalePullbackAb ι)
                 (Sheaf.Γ (smallEtaleTopology T') Ab.{u + 1})).inv ≫
               Functor.whiskerRight
                 ((smallEtalePullbackAbCompIso ι
-                    (q ≫ strictHenselizationToBase B X hX (x'.map g))).hom ≫
+                    (q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX (x'.map g))).hom ≫
                   (eqToIso (congrArg (fun m : T' ⟶ X => smallEtalePullbackAb m)
-                    (comp_strictHenselizationToBase_of_comp B hX hX' g x' q q' ι hι))).hom)
+                    (Stacks.AlgebraicGeometry.comp_strictHenselizationToBase_of_comp B hX hX' g x' q q' ι hι))).hom)
                 (Sheaf.Γ (smallEtaleTopology T') Ab.{u + 1})).app F := by
   refine (smallEtaleSectionsPullbackAb_comp_app
-    (q' ≫ strictHenselizationToBase B X' hX' x') g W
-    (q' ≫ strictHenselizationNeighborhoodLift B X' hX' x'
+    (q' ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X' hX' x') g W
+    (q' ≫ Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X' hX' x'
       ((Stacks.EtaleCohomology.smallEtaleBaseChange g).obj W)
       ((pointSmallEtaleComapFiberIso g x'.hom).hom.app W v))
-    (comp_baseChangeNeighborhoodLift_comp_hom B hX' g x' q' W v)
-    (comp_baseChangeNeighborhoodLift_comp_fst_comp_hom B hX hX' g x' q q' ι hι W v) F).trans ?_
+    (Stacks.AlgebraicGeometry.comp_baseChangeNeighborhoodLift_comp_hom B hX' g x' q' W v)
+    (Stacks.AlgebraicGeometry.comp_baseChangeNeighborhoodLift_comp_fst_comp_hom B hX hX' g x' q q' ι hι W v) F).trans ?_
   refine (congrArg (fun σ => NatTrans.app σ F)
     (smallEtaleSectionsPullbackAb_comp_base_congr
-      (q ≫ strictHenselizationToBase B X hX (x'.map g)) ι W
-      (q ≫ strictHenselizationNeighborhoodLift B X hX (x'.map g) W v)
-      (comp_neighborhoodLift_comp_hom B hX g x' q W v)
-      (comp_comp_neighborhoodLift_comp_hom B hX g x' q ι W v)
-      (comp_strictHenselizationToBase_of_comp B hX hX' g x' q q' ι hι)
-      (comp_baseChangeNeighborhoodLift_comp_fst B hX hX' g x' q q' ι hι W v).symm
-      (comp_baseChangeNeighborhoodLift_comp_fst_comp_hom B hX hX' g x' q q' ι hι W
+      (q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX (x'.map g)) ι W
+      (q ≫ Stacks.AlgebraicGeometry.strictHenselizationNeighborhoodLift B X hX (x'.map g) W v)
+      (Stacks.AlgebraicGeometry.comp_neighborhoodLift_comp_hom B hX g x' q W v)
+      (Stacks.AlgebraicGeometry.comp_comp_neighborhoodLift_comp_hom B hX g x' q ι W v)
+      (Stacks.AlgebraicGeometry.comp_strictHenselizationToBase_of_comp B hX hX' g x' q q' ι hι)
+      (Stacks.AlgebraicGeometry.comp_baseChangeNeighborhoodLift_comp_fst B hX hX' g x' q q' ι hι W v).symm
+      (Stacks.AlgebraicGeometry.comp_baseChangeNeighborhoodLift_comp_fst_comp_hom B hX hX' g x' q q' ι hι W
         v))).trans ?_
-  exact congrArg (· ≫ _) (etaleStalkSectionsStage_eq_sectionsPullbackAb B hX g x' q F W v
-    (comp_neighborhoodLift_comp_hom B hX g x' q W v)).symm
+  exact congrArg (· ≫ _) (Stacks.AlgebraicGeometry.etaleStalkSectionsStage_eq_sectionsPullbackAb B hX g x' q F W v
+    (Stacks.AlgebraicGeometry.comp_neighborhoodLift_comp_hom B hX g x' q W v)).symm
 
 /-- **The map of Tag 0GJN under inverse image along a morphism of the ambient scheme.** For
 `g : X' ⟶ X`, a geometric point `x'` of `X'` with image `x` in `X`, schemes `T` over
@@ -373,43 +373,43 @@ the map formed on `X` for `T` followed by restriction of global sections along `
 
 Both sides are read in the global sections on `T'` of the inverse image along the structure
 morphism of `T'` over `X`, which the two composition isomorphisms for inverse image provide. -/
-public theorem etaleStalkToSectionsAb_pullback
-    (hι : q' ≫ strictHenselizationSquareMap B hX' hX g x' = ι ≫ q) :
+public theorem _root_.Stacks.AlgebraicGeometry.etaleStalkToSectionsAb_pullback
+    (hι : q' ≫ Stacks.AlgebraicGeometry.strictHenselizationSquareMap B hX' hX g x' = ι ≫ q) :
     (smallEtaleStalkPullbackAbIso g x'.hom).inv ≫
         Functor.whiskerLeft (smallEtalePullbackAb g)
-            (etaleStalkToSectionsAb B X' hX' x' q') ≫
+            (Stacks.AlgebraicGeometry.etaleStalkToSectionsAb B X' hX' x' q') ≫
           (Functor.associator (smallEtalePullbackAb g)
-              (smallEtalePullbackAb (q' ≫ strictHenselizationToBase B X' hX' x'))
+              (smallEtalePullbackAb (q' ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X' hX' x'))
               (Sheaf.Γ (smallEtaleTopology T') Ab.{u + 1})).inv ≫
             Functor.whiskerRight
               (smallEtalePullbackAbCompIso
-                (q' ≫ strictHenselizationToBase B X' hX' x') g).hom
+                (q' ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X' hX' x') g).hom
               (Sheaf.Γ (smallEtaleTopology T') Ab.{u + 1}) =
-      etaleStalkToSectionsAb B X hX (x'.map g) q ≫
+      Stacks.AlgebraicGeometry.etaleStalkToSectionsAb B X hX (x'.map g) q ≫
         Functor.whiskerLeft
-            (smallEtalePullbackAb (q ≫ strictHenselizationToBase B X hX (x'.map g)))
+            (smallEtalePullbackAb (q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX (x'.map g)))
             (smallEtaleGlobalSectionsRestrictionAb ι) ≫
           (Functor.associator
-              (smallEtalePullbackAb (q ≫ strictHenselizationToBase B X hX (x'.map g)))
+              (smallEtalePullbackAb (q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX (x'.map g)))
               (smallEtalePullbackAb ι)
               (Sheaf.Γ (smallEtaleTopology T') Ab.{u + 1})).inv ≫
             Functor.whiskerRight
               ((smallEtalePullbackAbCompIso ι
-                  (q ≫ strictHenselizationToBase B X hX (x'.map g))).hom ≫
+                  (q ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase B X hX (x'.map g))).hom ≫
                 (eqToIso (congrArg (fun m : T' ⟶ X => smallEtalePullbackAb m)
-                  (comp_strictHenselizationToBase_of_comp B hX hX' g x' q q' ι hι))).hom)
+                  (Stacks.AlgebraicGeometry.comp_strictHenselizationToBase_of_comp B hX hX' g x' q q' ι hι))).hom)
               (Sheaf.Γ (smallEtaleTopology T') Ab.{u + 1}) := by
   refine NatTrans.ext (funext fun F => ?_)
   refine (Scheme.pointSmallEtale (x'.map g).hom).presheafFiber_hom_ext fun W v => ?_
   exact (comp_shuffle_source _ _ _ _ _ _ _ _
       (toPresheafFiber_comp_smallEtaleStalkPullbackAbIso_inv g x'.hom F W v)
-      (etaleStalkToSectionsAb_toPresheafFiber B X' hX' x' q'
+      (Stacks.AlgebraicGeometry.etaleStalkToSectionsAb_toPresheafFiber B X' hX' x' q'
         ((smallEtalePullbackAb g).obj F)
         ((Stacks.EtaleCohomology.smallEtaleBaseChange g).obj W)
         ((pointSmallEtaleComapFiberIso g x'.hom).hom.app W v)) rfl).trans
-    ((etaleStalkSectionsStage_pullback B hX hX' g x' q q' ι hι F W v).trans
+    ((Stacks.AlgebraicGeometry.etaleStalkSectionsStage_pullback B hX hX' g x' q q' ι hι F W v).trans
       (comp_contract_source _ _ _ _
-        (etaleStalkToSectionsAb_toPresheafFiber B X hX (x'.map g) q F W v)).symm)
+        (Stacks.AlgebraicGeometry.etaleStalkToSectionsAb_toPresheafFiber B X hX (x'.map g) q F W v)).symm)
 
 end Pullback
 

@@ -131,7 +131,7 @@ end DegreeTriple
 /-- **The set `F_d(Y)` of Section 27.12 at a fixed weight `d`**: the weight-`d` triples over `Y`
 modulo strict equivalence. -/
 def Fd (d : ℕ) (Y : Scheme.{u}) : Type (u + 1) :=
-  Quotient (DegreeTriple.setoid 𝒜 d Y)
+  _root_.Quotient (DegreeTriple.setoid 𝒜 d Y)
 
 variable {d : ℕ} {Y Y' Y'' : Scheme.{u}}
 

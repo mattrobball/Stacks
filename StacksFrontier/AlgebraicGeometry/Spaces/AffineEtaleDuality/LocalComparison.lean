@@ -33,23 +33,25 @@ change of injectives over a Noetherian ring) and `J(V)` is K-injective.
 * `AlgebraicGeometry.AffineEtaleDuality.quasiIso_compMap`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.AffineEtaleDuality.epsT_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CochainComplex.HomComplex _root_.TensorProduct
 open scoped ChangeOfRings
 
 universe u
 
 namespace AlgebraicGeometry.AffineEtaleDuality
+open scoped _root_.AlgebraicGeometry
 
-variable {A : CommRingCat.{u}} {B : BigEtaleSite.{u}} {hX : B.Contains (Spec A)}
+variable {A : CommRingCat.{u}} {B : BigEtaleSite.{u}} {hX : B.Contains (AlgebraicGeometry.Spec A)}
 
 open Stacks.FlatBaseChangeHom
 
 variable (V : Site A B hX)
-  (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B (Spec A) hX).obj V))
+  (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B (AlgebraicGeometry.Spec A) hX).obj V))
 
 /-- Sections over `V` of a complex of `𝒪_étale`-modules, as abelian groups. -/
 abbrev sectionsFunctor : SheafOfModules.{u + 1} (O A B hX) ⥤ AddCommGrpCat.{u + 1} :=
@@ -107,13 +109,13 @@ lemma square_tmul (n : ℤ) (b : (Rc A B hX).obj (op V)) (d : Cochain P I n) (p 
     (((sectionsHomIso P J V).hom.f n ((compMapSections V P I ι).f n
       ((cartComplexIso V hV P I).hom.f n (ULift.up (b ⊗ₜ[A, ρc A B hX V] d))))).down.v
         p q hpq).hom m =
-      (((homComplexMap (𝟙 P) (kappa V hV I ι)).f n
+      (((Stacks.CochainComplex.HomComplex.homComplexMap (𝟙 P) (kappa V hV I ι)).f n
         (thetaCochain (ρc A B hX V) P I b d)).v p q hpq).hom m := by
-  have hR : (((homComplexMap (𝟙 P) (kappa V hV I ι)).f n
+  have hR : (((Stacks.CochainComplex.HomComplex.homComplexMap (𝟙 P) (kappa V hV I ι)).f n
         (thetaCochain (ρc A B hX V) P I b d)).v p q hpq).hom m =
       (show (J.X q).val.obj (op V) from (b • (show evc A B hX V (J.X q) from
         (ι.f q).val.app (op V) (unitSectionAt A B hX (I.X q) V ((d.v p q hpq).hom m))))) := by
-    have h1 := cochainMap_v (𝟙 P) (kappa V hV I ι) n p q hpq (thetaCochain (ρc A B hX V) P I b d)
+    have h1 := Stacks.CochainComplex.HomComplex.cochainMap_v (𝟙 P) (kappa V hV I ι) n p q hpq (thetaCochain (ρc A B hX V) P I b d)
     rw [thetaCochain_v, HomologicalComplex.id_f, Category.id_comp] at h1
     refine (congrArg (fun f => f.hom m) h1).trans ?_
     change ((kappa V hV I ι).f q).hom ((mulApp (ρc A B hX V) b (I.X q)).hom
@@ -177,7 +179,7 @@ cartesian isomorphism and the description of the sections of the internal Hom co
 lemma compMapSections_square :
     (cartComplexIso V hV P I).hom ≫ compMapSections V P I ι ≫ (sectionsHomIso P J V).hom =
       (AddCommGrpCat.uliftFunctor.{u + 1}.mapHomologicalComplex (ComplexShape.up ℤ)).map
-        (theta (ρc A B hX V) P I ≫ homComplexMap (𝟙 P) (kappa V hV I ι)) := by
+        (theta (ρc A B hX V) P I ≫ Stacks.CochainComplex.HomComplex.homComplexMap (𝟙 P) (kappa V hV I ι)) := by
   ext n : 1
   refine AddCommGrpCat.hom_ext (AddMonoidHom.ext fun ⟨x⟩ => ?_)
   induction x using TensorProduct.inductionOn with
@@ -212,7 +214,7 @@ theorem quasiIso_compMapSections [IsNoetherianRing A] (a b : ℤ) [I.IsStrictlyG
     isKInjective_secA A B hX V J
   have := quasiIso_theta (ρc A B hX V) (flat_ρc A B hX V hV) P I a b hP
   have := quasiIso_kappa V hV I ι
-  have := homComplexMap_quasiIso (𝟙 P) (kappa V hV I ι)
+  have := Stacks.CochainComplex.HomComplex.homComplexMap_quasiIso (𝟙 P) (kappa V hV I ι)
   have hsq : QuasiIso ((cartComplexIso V hV P I).hom ≫ compMapSections V P I ι ≫
       (sectionsHomIso P J V).hom) := by
     rw [compMapSections_square]
@@ -231,7 +233,7 @@ theorem quasiIso_compMap [IsNoetherianRing A] (a b : ℤ) [I.IsStrictlyGE a]
     (hP : ∀ i, Module.Finite A (P.homology i)) :
     QuasiIso (compMap (P := P) ι) := by
   refine Stacks.SheafOfModules.quasiIso_of_hasEnoughObjects
-    (SmallEtale.hasEnoughObjects_isAffine B (Spec A) hX) (compMap ι) (fun V hV => ?_)
+    (SmallEtale.hasEnoughObjects_isAffine B (AlgebraicGeometry.Spec A) hX) (compMap ι) (fun V hV => ?_)
   exact (HomologicalComplex.quasiIso_map_iff_of_preservesHomology _
     (forget₂ (ModuleCat.{u + 1} ((O A B hX).obj.obj (op V))) AddCommGrpCat.{u + 1})).1
     (quasiIso_compMapSections V hV P I ι a b hP)
@@ -239,3 +241,4 @@ theorem quasiIso_compMap [IsNoetherianRing A] (a b : ℤ) [I.IsStrictlyGE a]
 end AlgebraicGeometry.AffineEtaleDuality
 
 end
+end Stacks

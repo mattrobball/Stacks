@@ -24,15 +24,17 @@ under composition.
 * [Stacks Project, Tag 03WH](https://stacks.math.columbia.edu/tag/03WH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of algebraic spaces is affine if each base change to an affine scheme is
 represented by an affine scheme. -/
@@ -60,3 +62,4 @@ theorem isAffineHom_comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

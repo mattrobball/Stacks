@@ -34,7 +34,7 @@ the Artin–Schreier characters agree by the trace compatibility
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 open Stacks.Frobenius
 
 universe u
@@ -42,11 +42,11 @@ universe u
 namespace AlgebraicGeometry
 
 /-- **The identity of `π₁(Y, ȳ)` is induced by the base change along `𝟙 Y`.** -/
-public theorem isEtaleFundamentalGroupHomInducedBy_id {Y : Scheme.{u}} [ConnectedSpace Y]
-    (y : GeometricPoint Y) :
-    IsEtaleFundamentalGroupHomInducedBy (finiteEtaleBaseChange (𝟙 Y))
-      (MonoidHom.id (EtaleFundamentalGroup Y y)) :=
-  IsEtaleFundamentalGroupHomInducedBy.of_iso finiteEtaleBaseChangeId.symm
+public theorem _root_.Stacks.AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_id {Y : Scheme.{u}} [ConnectedSpace Y]
+    (y : Stacks.AlgebraicGeometry.GeometricPoint Y) :
+    Stacks.AlgebraicGeometry.IsEtaleFundamentalGroupHomInducedBy (Stacks.AlgebraicGeometry.finiteEtaleBaseChange (𝟙 Y))
+      (MonoidHom.id (Stacks.AlgebraicGeometry.EtaleFundamentalGroup Y y)) :=
+  Stacks.AlgebraicGeometry.IsEtaleFundamentalGroupHomInducedBy.of_iso Stacks.AlgebraicGeometry.finiteEtaleBaseChangeId.symm
     ⟨Functor.leftUnitor _, fun _ _ _ => rfl⟩
 
 end AlgebraicGeometry
@@ -182,8 +182,8 @@ public theorem continuous_restrictScalarsRep_of_conj {ℓ : ℕ} [Fact ℓ.Prime
 
 
 variable {U : Scheme.{u}} [ConnectedSpace U] {k : Type u} [Field k] [Fintype k]
-  (e : U ⟶ Spec (.of (Polynomial k))) [IsIso e] {x : GeometricPoint U} {E : Type} [Field E]
-  {m : ℕ} (σ : EtaleFundamentalGroup U x →* GL (Fin m) E) (ψ : AddChar k E) (n : ℕ)
+  (e : U ⟶ Spec (.of (Polynomial k))) [IsIso e] {x : AlgebraicGeometry.GeometricPoint U} {E : Type} [Field E]
+  {m : ℕ} (σ : AlgebraicGeometry.EtaleFundamentalGroup U x →* GL (Fin m) E) (ψ : AddChar k E) (n : ℕ)
   {k' k₀ k'' : Type u} [Field k'] [Fintype k'] [Field k₀] [Fintype k₀] [Field k''] [Fintype k'']
   [Algebra k k'] [Algebra k k₀] [Algebra k k''] [Algebra k' k''] [Algebra k₀ k'']
   [IsScalarTower k k' k''] [IsScalarTower k k₀ k'']
@@ -196,30 +196,30 @@ conjugate to the twist of `σ` over `k''` (pulled back through `k₀`) by
 `L_{ψ ∘ Tr_{k₀/k} ∘ Tr_{k''/k₀}}(a xⁿ + c x)`: the maps to `π₁(U)` come from the same morphism,
 and the Artin–Schreier characters agree by the trace compatibility. -/
 public theorem exists_conj_characterTwist_compositum [Finite k] [Finite k₀]
-    (x' : GeometricPoint (Spec (.of (Polynomial k'))))
+    (x' : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial k'))))
     (hx' : x'.map (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k k'))) ≫
       inv e) = x)
-    (x₀ : GeometricPoint (Spec (.of (Polynomial k₀))))
+    (x₀ : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial k₀))))
     (hx₀ : x₀.map (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k k₀))) ≫
       inv e) = x)
-    (x'' : GeometricPoint (Spec (.of (Polynomial k''))))
+    (x'' : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial k''))))
     (hx'' : x''.map (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k₀ k''))) ≫
       inv (𝟙 (Spec (.of (Polynomial k₀))))) = x₀)
     (a c : k')
-    (p₀ : (finiteEtaleFiberFunctor x').obj
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor x').obj
       (Stacks.ArtinSchreier.cover k' (Polynomial k')
         (Polynomial.C a * Polynomial.X ^ n + Polynomial.C c * Polynomial.X)))
-    (p₀'' : (finiteEtaleFiberFunctor x'').obj (Stacks.ArtinSchreier.cover k'' (Polynomial k'')
+    (p₀'' : (AlgebraicGeometry.finiteEtaleFiberFunctor x'').obj (Stacks.ArtinSchreier.cover k'' (Polynomial k'')
       (Polynomial.C (algebraMap k' k'' a) * Polynomial.X ^ n +
         Polynomial.C (algebraMap k' k'' c) * Polynomial.X)))
-    (Φ : EtaleFundamentalGroup (Spec (.of (Polynomial k''))) x'' →*
-      EtaleFundamentalGroup (Spec (.of (Polynomial k'))) x')
-    (hΦ : IsEtaleFundamentalGroupHomInducedBy (finiteEtaleBaseChange
+    (Φ : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k''))) x'' →*
+      AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k'))) x')
+    (hΦ : AlgebraicGeometry.IsEtaleFundamentalGroupHomInducedBy (AlgebraicGeometry.finiteEtaleBaseChange
       (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k' k''))))) Φ) :
     ∃ g : GL (Fin m) E, ∀ γ,
-      characterTwist ((σ.comp (hx₀ ▸ (etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom
+      characterTwist ((σ.comp (hx₀ ▸ (AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom
           (Polynomial.mapRingHom (algebraMap k k₀))) ≫ inv e) x₀).toMonoidHom)).comp
-            (hx'' ▸ (etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom
+            (hx'' ▸ (AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom
               (Polynomial.mapRingHom (algebraMap k₀ k''))) ≫
                 inv (𝟙 (Spec (.of (Polynomial k₀))))) x'').toMonoidHom))
         (Stacks.ArtinSchreier.artinSchreierCharacter k'' (Polynomial k'')
@@ -227,7 +227,7 @@ public theorem exists_conj_characterTwist_compositum [Finite k] [Finite k₀]
             Polynomial.C (algebraMap k' k'' c) * Polynomial.X)
           ((ψ.compAddMonoidHom (Algebra.trace k k₀).toAddMonoidHom).compAddMonoidHom
             (Algebra.trace k₀ k'').toAddMonoidHom) x'' p₀'') γ =
-      g⁻¹ * ((characterTwist (σ.comp (hx' ▸ (etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom
+      g⁻¹ * ((characterTwist (σ.comp (hx' ▸ (AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom
           (Polynomial.mapRingHom (algebraMap k k'))) ≫ inv e) x').toMonoidHom))
         (Stacks.ArtinSchreier.artinSchreierCharacter k' (Polynomial k')
           (Polynomial.C a * Polynomial.X ^ n + Polynomial.C c * Polynomial.X)
@@ -258,7 +258,7 @@ public theorem exists_conj_characterTwist_compositum [Finite k] [Finite k₀]
     (Polynomial.C (algebraMap k' k'' a) * Polynomial.X ^ n +
       Polynomial.C (algebraMap k' k'' c) * Polynomial.X) hg x' p₀ x'' p₀''
     (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k' k'')))) (𝟙 _)
-    (by rw [Category.id_comp]; rfl) hΦ (isEtaleFundamentalGroupHomInducedBy_id x'') γ
+    (by rw [Category.id_comp]; rfl) hΦ (AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_id x'') γ
   have hcomm : Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k' k''))) ≫ gU' =
       𝟙 _ ≫ (h₀ ≫ g₀) := by
     have hcomp : (algebraMap k₀ k'').comp (algebraMap k k₀) =
@@ -267,10 +267,10 @@ public theorem exists_conj_characterTwist_compositum [Finite k] [Finite k₀]
     simp only [gU', h₀, g₀, IsIso.inv_id, Category.id_comp, Category.comp_id, ← Category.assoc,
       ← Spec.map_comp, ← CommRingCat.ofHom_comp, Polynomial.mapRingHom_comp, hcomp]
   exact exists_conj_of_isEtaleFundamentalGroupHomInducedBy σ hcomm hΦ
-    (isEtaleFundamentalGroupHomInducedBy_map_cast gU' x' hx')
-    (isEtaleFundamentalGroupHomInducedBy_id x'')
-    ((isEtaleFundamentalGroupHomInducedBy_map_cast h₀ x'' hx'').comp_baseChange
-      (isEtaleFundamentalGroupHomInducedBy_map_cast g₀ x₀ hx₀)) _ _ hχ _ _
+    (AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_map_cast gU' x' hx')
+    (AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_id x'')
+    ((AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_map_cast h₀ x'' hx'').comp_baseChange
+      (AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_map_cast g₀ x₀ hx₀)) _ _ hχ _ _
     (fun _ => rfl) (fun _ => rfl)
 
 end Twist
@@ -287,14 +287,14 @@ public theorem isPullback_specMap_polynomial_mapRingHom (k' k'' : Type u) [Field
   rw [Polynomial.algebraMap_eq, Polynomial.algebraMap_eq]
   exact (isPullback_SpecMap_of_isPushout _ _ _ _ (isPushout_C_mapRingHom k' k'')).flip
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   {E : Type} [Field E] [Algebra ℚ_[ℓ] E] {d : ℕ} (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ}
 
@@ -306,24 +306,24 @@ change `𝔸¹_{k''} → 𝔸¹_{k'}`: `𝔸¹_{k''} = 𝔸¹_{k'} ×_{k'} k''`,
 and the conjugation. -/
 public theorem exists_compositum_rationalCohomology_linearEquiv {k' k'' : Type u} [Field k']
     [Fintype k'] [Field k''] [Fintype k''] [Algebra k' k'']
-    (hX' : schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
-    (hX'' : schemeSizeBelow B.cutoff (Spec (.of (Polynomial k''))))
+    (hX' : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
+    (hX'' : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial k''))))
     [LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap k' (Polynomial k'))))]
     [QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap k' (Polynomial k'))))]
     [IsSeparated (Spec.map (CommRingCat.ofHom (algebraMap k' (Polynomial k'))))]
     [LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap k'' (Polynomial k''))))]
-    (j' : CompactificationOf (Over.mk
+    (j' : AlgebraicGeometry.CompactificationOf (Over.mk
       (Spec.map (CommRingCat.ofHom (algebraMap k' (Polynomial k'))))))
     (kbar' : Type u) [Field kbar'] [Algebra k' kbar'] [Algebra k'' kbar']
-    [IsScalarTower k' k'' kbar'] (x' : GeometricPoint (Spec (.of (Polynomial k'))))
-    (τ' : EtaleFundamentalGroup (Spec (.of (Polynomial k'))) x' →* GL (Fin m) E)
+    [IsScalarTower k' k'' kbar'] (x' : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial k'))))
+    (τ' : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k'))) x' →* GL (Fin m) E)
     (hτ : Continuous (restrictScalarsRep b τ'))
-    (x'' : GeometricPoint (Spec (.of (Polynomial k''))))
-    (τ'' : EtaleFundamentalGroup (Spec (.of (Polynomial k''))) x'' →* GL (Fin m) E)
+    (x'' : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial k''))))
+    (τ'' : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k''))) x'' →* GL (Fin m) E)
     (hτ'' : Continuous (restrictScalarsRep b τ''))
-    (hconj : ∀ Φ : EtaleFundamentalGroup (Spec (.of (Polynomial k''))) x'' →*
-        EtaleFundamentalGroup (Spec (.of (Polynomial k'))) x',
-      IsEtaleFundamentalGroupHomInducedBy (finiteEtaleBaseChange
+    (hconj : ∀ Φ : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k''))) x'' →*
+        AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k'))) x',
+      AlgebraicGeometry.IsEtaleFundamentalGroupHomInducedBy (AlgebraicGeometry.finiteEtaleBaseChange
         (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k' k''))))) Φ →
       ∃ g : GL (Fin m) E, ∀ γ, τ'' γ = g⁻¹ * (τ'.comp Φ) γ * g)
     (p n' : ℕ) [Fact p.Prime] [CharP k' p] [CharP k'' p] (hcard' : Fintype.card k' = p ^ n')
@@ -332,14 +332,14 @@ public theorem exists_compositum_rationalCohomology_linearEquiv {k' k'' : Type u
       (Stacks.ArtinSchreier.specObject (Polynomial k'') B hX'') x'' b τ''
         hτ'').rationalCohomologyModule
       (Spec.map (CommRingCat.ofHom (algebraMap k'' (Polynomial k''))))
-      (affineLineProjectiveCompactification k'') kbar' 1 E
+      (AlgebraicGeometry.affineLineProjectiveCompactification k'') kbar' 1 E
     letI := (restrictScalarsRepCoefficientSheaf B
       (Stacks.ArtinSchreier.specObject (Polynomial k') B hX') x' b τ' hτ).rationalCohomologyModule
       (Spec.map (CommRingCat.ofHom (algebraMap k' (Polynomial k')))) j' kbar' 1 E
     ∃ eY : LAdicSheaf.rationalGeometricCompactlySupportedCohomology B
         (Stacks.ArtinSchreier.specObject (Polynomial k'') B hX'') ℓ
         (Spec.map (CommRingCat.ofHom (algebraMap k'' (Polynomial k''))))
-        (affineLineProjectiveCompactification k'') kbar'
+        (AlgebraicGeometry.affineLineProjectiveCompactification k'') kbar'
         (restrictScalarsRepCoefficientSheaf B
           (Stacks.ArtinSchreier.specObject (Polynomial k'') B hX'') x'' b τ'' hτ'').toLAdicSheaf
           1 ≃ₗ[E]
@@ -352,7 +352,7 @@ public theorem exists_compositum_rationalCohomology_linearEquiv {k' k'' : Type u
           (Stacks.ArtinSchreier.specObject (Polynomial k'') B hX'') x'' b τ''
             hτ'').rationalGeometricCompactlySupportedFrobenius
           (Spec.map (CommRingCat.ofHom (algebraMap k'' (Polynomial k''))))
-          (affineLineProjectiveCompactification k'') kbar' 1 E p (n' * (m' + 1)) hcard'' w) =
+          (AlgebraicGeometry.affineLineProjectiveCompactification k'') kbar' 1 E p (n' * (m' + 1)) hcard'' w) =
         (((restrictScalarsRepCoefficientSheaf B
           (Stacks.ArtinSchreier.specObject (Polynomial k') B hX') x' b τ'
             hτ).rationalGeometricCompactlySupportedFrobenius
@@ -361,9 +361,9 @@ public theorem exists_compositum_rationalCohomology_linearEquiv {k' k'' : Type u
   have : Module.Finite k' k'' := Module.Finite.of_finite
   let X := Stacks.ArtinSchreier.specObject (Polynomial k') B hX'
   let Y := Stacks.ArtinSchreier.specObject (Polynomial k'') B hX''
-  have hXn : IsNoetherian X.obj := inferInstanceAs (IsNoetherian (Spec (.of (Polynomial k'))))
+  have hXn : AlgebraicGeometry.IsNoetherian X.obj := inferInstanceAs (AlgebraicGeometry.IsNoetherian (Spec (.of (Polynomial k'))))
   have hXc : ConnectedSpace X.obj := inferInstanceAs (ConnectedSpace (Spec (.of (Polynomial k'))))
-  have hYn : IsNoetherian Y.obj := inferInstanceAs (IsNoetherian (Spec (.of (Polynomial k''))))
+  have hYn : AlgebraicGeometry.IsNoetherian Y.obj := inferInstanceAs (AlgebraicGeometry.IsNoetherian (Spec (.of (Polynomial k''))))
   have hYc : ConnectedSpace Y.obj := inferInstanceAs (ConnectedSpace (Spec (.of (Polynomial k''))))
   let f' : X.obj ⟶ Spec (.of k') := Spec.map (CommRingCat.ofHom (algebraMap k' (Polynomial k')))
   let fY : Y.obj ⟶ Spec (.of k'') :=
@@ -377,37 +377,37 @@ public theorem exists_compositum_rationalCohomology_linearEquiv {k' k'' : Type u
   have hαf : (α.hom ≫ (fieldExtensionProj B X f' k'').hom) ≫ 𝟙 _ =
       Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k' k''))) :=
     (Category.comp_id _).trans hP.isoPullback_hom_fst
-  have : IsNoetherian (fieldExtensionScheme B X f' k'').obj :=
+  have : AlgebraicGeometry.IsNoetherian (fieldExtensionScheme B X f' k'').obj :=
     isNoetherian_fieldExtensionScheme B X f' k''
   have : ConnectedSpace (fieldExtensionScheme B X f' k'').obj :=
     @Function.Surjective.connectedSpace _ _ _ hYc _ _ (Scheme.homeoOfIso hP.isoPullback).surjective
       (Scheme.homeoOfIso hP.isoPullback).continuous
   let pr := fieldExtensionProj B X f' k''
-  obtain ⟨t⟩ := nonempty_finiteEtaleFiberFunctorIso X.obj x' ((x''.map α.hom).map pr.hom)
-  let Φ := (etaleFundamentalGroupBasePointHom t).toMonoidHom.comp
-    ((etaleFundamentalGroupMap pr.hom (x''.map α.hom)).toMonoidHom.comp
-      (etaleFundamentalGroupMap α.hom x'').toMonoidHom)
-  have hΦ : IsEtaleFundamentalGroupHomInducedBy (finiteEtaleBaseChange
+  obtain ⟨t⟩ := AlgebraicGeometry.nonempty_finiteEtaleFiberFunctorIso X.obj x' ((x''.map α.hom).map pr.hom)
+  let Φ := (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t).toMonoidHom.comp
+    ((AlgebraicGeometry.etaleFundamentalGroupMap pr.hom (x''.map α.hom)).toMonoidHom.comp
+      (AlgebraicGeometry.etaleFundamentalGroupMap α.hom x'').toMonoidHom)
+  have hΦ : AlgebraicGeometry.IsEtaleFundamentalGroupHomInducedBy (AlgebraicGeometry.finiteEtaleBaseChange
       (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k' k''))))) Φ := by
     rw [← hαf]
-    exact ((isEtaleFundamentalGroupHomInducedBy_map α.hom x'').comp_baseChange
-      (isEtaleFundamentalGroupHomInducedBy_map pr.hom (x''.map α.hom))).comp_baseChange
-        (isEtaleFundamentalGroupHomInducedBy_basePointHom_id t)
+    exact ((AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_map α.hom x'').comp_baseChange
+      (AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_map pr.hom (x''.map α.hom))).comp_baseChange
+        (AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_basePointHom_id t)
   obtain ⟨gc, hgc⟩ := hconj Φ hΦ
-  let τΦ := ((τ'.comp (etaleFundamentalGroupBasePointHom t).toMonoidHom).comp
-    (etaleFundamentalGroupMap pr.hom (x''.map α.hom)).toMonoidHom).comp
-      (etaleFundamentalGroupMap α.hom x'').toMonoidHom
+  let τΦ := ((τ'.comp (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t).toMonoidHom).comp
+    (AlgebraicGeometry.etaleFundamentalGroupMap pr.hom (x''.map α.hom)).toMonoidHom).comp
+      (AlgebraicGeometry.etaleFundamentalGroupMap α.hom x'').toMonoidHom
   have hτΦ : Continuous (restrictScalarsRep b τΦ) :=
-    ((hτ.comp (etaleFundamentalGroupBasePointHom t).continuous).comp
-      (etaleFundamentalGroupMap pr.hom (x''.map α.hom)).continuous).comp
-        (etaleFundamentalGroupMap α.hom x'').continuous
+    ((hτ.comp (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t).continuous).comp
+      (AlgebraicGeometry.etaleFundamentalGroupMap pr.hom (x''.map α.hom)).continuous).comp
+        (AlgebraicGeometry.etaleFundamentalGroupMap α.hom x'').continuous
   let := (restrictScalarsRepCoefficientSheaf B Y x'' b τΦ hτΦ).rationalCohomologyModule fY
-    (affineLineProjectiveCompactification k'') kbar' 1 E
+    (AlgebraicGeometry.affineLineProjectiveCompactification k'') kbar' 1 E
   obtain ⟨e₁, he₁⟩ := exists_fieldExtension_restrictScalarsRepCoefficientSheaf_linearEquiv B ℓ b
-    f' j' k'' kbar' fY (affineLineProjectiveCompactification k'') α hα x'' t τ' hτ hτΦ 1 p n'
+    f' j' k'' kbar' fY (AlgebraicGeometry.affineLineProjectiveCompactification k'') α hα x'' t τ' hτ hτΦ 1 p n'
       hcard' m' hcard''
   obtain ⟨e₂, he₂⟩ := exists_restrictScalarsRepCoefficientSheaf_conjLinearEquiv B Y x'' b hτΦ hτ''
-    gc hgc fY (affineLineProjectiveCompactification k'') kbar' 1 p (n' * (m' + 1)) hcard''
+    gc hgc fY (AlgebraicGeometry.affineLineProjectiveCompactification k'') kbar' 1 p (n' * (m' + 1)) hcard''
   refine ⟨e₂.symm.trans e₁, fun w => ?_⟩
   rw [LinearEquiv.trans_apply, LinearEquiv.trans_apply, ← he₁]
   congr 1
@@ -449,7 +449,7 @@ public theorem laumonFibrePureDescentInput : LaumonFibrePureDescentInput.{u} := 
   have : IsScalarTower k' k'' kbar' := IsScalarTower.of_algebraMap_eq fun a => (ιk.commutes a).symm
   have : Algebra.IsAlgebraic k' kbar' := IsAlgClosure.isAlgebraic
   have : IsAlgClosure k'' kbar' := ⟨inferInstance, Algebra.IsAlgebraic.tower_top (K := k') k''⟩
-  have hX'' : schemeSizeBelow B.cutoff (Spec (.of (Polynomial k''))) :=
+  have hX'' : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial k''))) :=
     schemeSizeBelow_spec_polynomial k'' B
   have : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap k'' (Polynomial k'')))) := by
     rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
@@ -476,16 +476,16 @@ public theorem laumonFibrePureDescentInput : LaumonFibrePureDescentInput.{u} := 
         MvPolynomial.eval_map]
     rw [h1, hDR, map_mul, map_mul, h0, zero_mul]
   have hconj := exists_conj_characterTwist_compositum e σ ψ n x' hx' x₀ hx₀ x'' hx'' a c p₀ p₀''
-  obtain ⟨t⟩ := nonempty_finiteEtaleFiberFunctorIso _ x'
+  obtain ⟨t⟩ := AlgebraicGeometry.nonempty_finiteEtaleFiberFunctorIso _ x'
     (x''.map (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k' k'')))))
-  have hΦ := (isEtaleFundamentalGroupHomInducedBy_map
+  have hΦ := (AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_map
     (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k' k'')))) x'').comp_baseChange
-      (isEtaleFundamentalGroupHomInducedBy_basePointHom_id t)
+      (AlgebraicGeometry.isEtaleFundamentalGroupHomInducedBy_basePointHom_id t)
   rw [Category.comp_id] at hΦ
   obtain ⟨gc, hgc⟩ := hconj _ hΦ
   have hτ'' := continuous_restrictScalarsRep_of_conj b hτ
-    ((etaleFundamentalGroupBasePointHom t).continuous.comp
-      (etaleFundamentalGroupMap _ x'').continuous) gc hgc
+    ((AlgebraicGeometry.etaleFundamentalGroupBasePointHom t).continuous.comp
+      (AlgebraicGeometry.etaleFundamentalGroupMap _ x'').continuous) gc hgc
   obtain ⟨eY, heY⟩ := exists_compositum_rationalCohomology_linearEquiv B ℓ b hX' hX'' j' kbar' x'
     _ hτ x'' _ hτ'' hconj p n' hcard' m' hcard''
   let Fτ' := restrictScalarsRepCoefficientSheaf B
@@ -494,7 +494,7 @@ public theorem laumonFibrePureDescentInput : LaumonFibrePureDescentInput.{u} := 
     (Stacks.ArtinSchreier.specObject (Polynomial k'') B hX'') x'' b _ hτ''
   let f' := Spec.map (CommRingCat.ofHom (algebraMap k' (Polynomial k')))
   let fY := Spec.map (CommRingCat.ofHom (algebraMap k'' (Polynomial k'')))
-  let j'' := affineLineProjectiveCompactification k''
+  let j'' := AlgebraicGeometry.affineLineProjectiveCompactification k''
   let := Fτ'.rationalCohomologyModule f' j' kbar' 1 E
   let := Fτ''.rationalCohomologyModule fY j'' kbar' 1 E
   have := Fτ'.rationalCohomologyModule_isScalarTower f' j' kbar' 1 E

@@ -29,17 +29,19 @@ as a hypothesis is
 * [M. Artin, *Algebraization of formal moduli II*, Theorem 3.1]
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Artin's contraction, separated case, with a limit preserving target.** In Situation 0GH8,
 if the local rings of `S` at finite type points are G-rings and `X'`, `W` are separated over `S`,
@@ -76,3 +78,4 @@ theorem exists_solution_of_isSeparated (c : ContractionSituation B S hS)
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

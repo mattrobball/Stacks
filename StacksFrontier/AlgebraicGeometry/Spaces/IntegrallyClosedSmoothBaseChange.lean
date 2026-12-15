@@ -193,52 +193,52 @@ end Stacks
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 section Sections
 
-variable {X Y : AlgebraicSpaces B S hS}
+variable {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- The projection of the sections of `f_* 𝒪_X` over the chart `e.V` of `Y` to the functions on
 the chart `e.U` of `X` named by the chart diagram `e`, as a ring homomorphism.  It is the
 canonical map of sections of `AlgebraicGeometry.Space.modulePushforwardCounitApp` for the
 structure sheaf, read with the ring structure of the direct-image algebra. -/
-def chartDiagramSectionsHom (f : X ⟶ Y) (e : ChartDiagram B S hS X.obj Y.obj f.hom) :
-    (pushforwardAlgebra B S hS (Over.mk f)).right.obj.obj (op e.V) →+*
-      (structureSheaf B S hS X.obj X.property).obj.obj (op e.U) :=
-  (directImageChartProjectionRingHom B S hS f e.V (indexOfChartDiagram B S hS f e)).hom
+def _root_.Stacks.AlgebraicGeometry.Space.chartDiagramSectionsHom (f : X ⟶ Y) (e : Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS X.obj Y.obj f.hom) :
+    (Stacks.AlgebraicGeometry.Space.pushforwardAlgebra B S hS (Over.mk f)).right.obj.obj (op e.V) →+*
+      (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS X.obj X.property).obj.obj (op e.U) :=
+  (Stacks.AlgebraicGeometry.Space.directImageChartProjectionRingHom B S hS f e.V (Stacks.AlgebraicGeometry.Space.indexOfChartDiagram B S hS f e)).hom
 
 /-- The projection of the sections of `f_* 𝒪_X` carries the structure-algebra map to pullback of
 functions along the vertical morphism of the chart diagram. -/
-theorem chartDiagramSectionsHom_algebraMap (f : X ⟶ Y) (e : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (r : (structureSheaf B S hS Y.obj Y.property).obj.obj (op e.V)) :
-    chartDiagramSectionsHom f e ((pushforwardAlgebra B S hS (Over.mk f)).algebraMap (op e.V) r) =
-      chartDiagramRestrict B S hS f e r := by
-  have h1 : (pushforwardAlgebra B S hS (Over.mk f)).algebraMap (op e.V) r =
-      ((structureSharp B S hS f).hom.app (op e.V)).hom r :=
-    (congrArg (fun φ : (structureSheaf B S hS Y.obj Y.property).obj.obj (op e.V) →+*
-        (pushforwardAlgebra B S hS (Over.mk f)).right.obj.obj (op e.V) => φ r)
-      (pushforwardAlgebra_algebraMap B S hS (Over.mk f) (op e.V))).trans
-      (fSharp_app_apply B S hS f (op e.V) r)
-  rw [chartDiagramSectionsHom, h1]
-  exact (congrArg (fun φ : (structureRingSheaf B S hS Y).obj.obj (op e.V) →+*
-      (structureRingSheaf B S hS X).obj.obj
-        (indexOfChartDiagram B S hS f e).right => φ r)
-    (hom_structureSharp_comp_directImageChartProjectionRingHom B S hS f e.V
-      (indexOfChartDiagram B S hS f e))).trans (chartPullback_indexOfChartDiagram B S hS f e r)
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartDiagramSectionsHom_algebraMap (f : X ⟶ Y) (e : Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS X.obj Y.obj f.hom)
+    (r : (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS Y.obj Y.property).obj.obj (op e.V)) :
+    Stacks.AlgebraicGeometry.Space.chartDiagramSectionsHom f e ((Stacks.AlgebraicGeometry.Space.pushforwardAlgebra B S hS (Over.mk f)).algebraMap (op e.V) r) =
+      Stacks.AlgebraicGeometry.Space.chartDiagramRestrict B S hS f e r := by
+  have h1 : (Stacks.AlgebraicGeometry.Space.pushforwardAlgebra B S hS (Over.mk f)).algebraMap (op e.V) r =
+      ((Stacks.AlgebraicGeometry.Space.structureSharp B S hS f).hom.app (op e.V)).hom r :=
+    (congrArg (fun φ : (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS Y.obj Y.property).obj.obj (op e.V) →+*
+        (Stacks.AlgebraicGeometry.Space.pushforwardAlgebra B S hS (Over.mk f)).right.obj.obj (op e.V) => φ r)
+      (Stacks.AlgebraicGeometry.Space.pushforwardAlgebra_algebraMap B S hS (Over.mk f) (op e.V))).trans
+      (Stacks.AlgebraicGeometry.Space.fSharp_app_apply B S hS f (op e.V) r)
+  rw [Stacks.AlgebraicGeometry.Space.chartDiagramSectionsHom, h1]
+  exact (congrArg (fun φ : (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y).obj.obj (op e.V) →+*
+      (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).obj.obj
+        (Stacks.AlgebraicGeometry.Space.indexOfChartDiagram B S hS f e).right => φ r)
+    (Stacks.AlgebraicGeometry.Space.hom_structureSharp_comp_directImageChartProjectionRingHom B S hS f e.V
+      (Stacks.AlgebraicGeometry.Space.indexOfChartDiagram B S hS f e))).trans (Stacks.AlgebraicGeometry.Space.chartPullback_indexOfChartDiagram B S hS f e r)
 
 /-- The projection of the sections of `f_* 𝒪_X` over `e.V` to a chart `e.U` covering
 `X ×_Y e.V` is injective. -/
-theorem injective_chartDiagramSectionsHom (f : X ⟶ Y) (e : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (hc : IsSurjective B S hS ((SpacesEtale.toSpaces B S hS X).map (chartLift B S hS f e)).hom) :
-    Function.Injective (chartDiagramSectionsHom f e) :=
-  injective_modulePushforwardCounitApp f (SheafOfModules.unit (structureRingSheaf B S hS X)) e hc
+theorem _root_.Stacks.AlgebraicGeometry.Space.injective_chartDiagramSectionsHom (f : X ⟶ Y) (e : Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS X.obj Y.obj f.hom)
+    (hc : Stacks.AlgebraicGeometry.Space.IsSurjective B S hS ((Stacks.AlgebraicGeometry.Space.SpacesEtale.toSpaces B S hS X).map (Stacks.AlgebraicGeometry.Space.chartLift B S hS f e)).hom) :
+    Function.Injective (Stacks.AlgebraicGeometry.Space.chartDiagramSectionsHom f e) :=
+  Stacks.AlgebraicGeometry.Space.injective_modulePushforwardCounitApp f (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)) e hc
 
 end Sections
 
 section Local
 
-variable {X X' : AlgebraicSpaces B S hS}
+variable {X X' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **Integral closedness is local on the charts carrying an affine chart diagram.**  Let `A` be
 a quasi-coherent algebra sheaf on `X` and `g : X ⟶ X'` a morphism.  If over every chart `W` of
@@ -249,24 +249,24 @@ Such charts are cover-dense (`AlgebraicGeometry.Space.mem_topology_of_hasAffineC
 so `𝒪_X ⟶ A` is a monomorphism, and on such a chart, which is affine, the sections of the
 integral closure of `𝒪_X` in `A` are the integral sections (Stacks 0820); so the integral closure
 lies locally, hence globally, in the image of `𝒪_X`. -/
-theorem AlgebraSheaf.isIntegrallyClosed_of_hasAffineChartDiagram (g : X ⟶ X')
-    (A : AlgebraSheaf.{u, u} B S hS X.obj X.property) (hA : A.IsQuasicoherent)
-    (hloc : ∀ W : SmallEtale B S hS X.obj, HasAffineChartDiagram B S hS g W →
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.isIntegrallyClosed_of_hasAffineChartDiagram (g : X ⟶ X')
+    (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS X.obj X.property) (hA : A.IsQuasicoherent)
+    (hloc : ∀ W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj, Stacks.AlgebraicGeometry.Space.HasAffineChartDiagram B S hS g W →
       Function.Injective (A.algebraMap (op W)) ∧
         ∀ x, (A.algebraMap (op W)).IsIntegralElem x → x ∈ Set.range (A.algebraMap (op W))) :
     A.IsIntegrallyClosed := by
-  have hcov : ∀ U : SmallEtale B S hS X.obj,
-      Sieve.generate (fun W (_ : W ⟶ U) => HasAffineChartDiagram B S hS g W) ∈
-        SmallEtale.topology B S hS X.obj U := fun U =>
-    mem_topology_of_hasAffineChartDiagram B S hS g U _ fun {W} a hW =>
+  have hcov : ∀ U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj,
+      Sieve.generate (fun W (_ : W ⟶ U) => Stacks.AlgebraicGeometry.Space.HasAffineChartDiagram B S hS g W) ∈
+        Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj U := fun U =>
+    Stacks.AlgebraicGeometry.Space.mem_topology_of_hasAffineChartDiagram B S hS g U _ fun {W} a hW =>
       ⟨W, 𝟙 W, a, hW, Category.id_comp a⟩
   have hmono : Mono A.hom :=
     Stacks.Sites.mono_of_locallyInjective_app _ A.hom fun U =>
-      ⟨fun W _ => HasAffineChartDiagram B S hS g W, hcov U, fun V _ hV => (hloc V hV).1⟩
-  have hiso : IsIso (pullback.fst (integralClosureInclusion A).right A.hom) :=
+      ⟨fun W _ => Stacks.AlgebraicGeometry.Space.HasAffineChartDiagram B S hS g W, hcov U, fun V _ hV => (hloc V hV).1⟩
+  have hiso : IsIso (pullback.fst (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureInclusion A).right A.hom) :=
     Stacks.Sites.isIso_pullback_fst_of_locally_range_subset _ _ _ fun U =>
-      ⟨fun W _ => HasAffineChartDiagram B S hS g W, hcov U, fun V _ hV => by
-        rw [range_integralClosureInclusion_app_eq_integralClosure' A hA V hV.1]
+      ⟨fun W _ => Stacks.AlgebraicGeometry.Space.HasAffineChartDiagram B S hS g W, hcov U, fun V _ hV => by
+        rw [Stacks.AlgebraicGeometry.Space.AlgebraSheaf.range_integralClosureInclusion_app_eq_integralClosure' A hA V hV.1]
         exact fun x hx => (hloc V hV).2 x hx⟩
   intro U
   refine ⟨Stacks.Sites.injective_app_of_mono _ A.hom U, ?_⟩
@@ -274,19 +274,19 @@ theorem AlgebraSheaf.isIntegrallyClosed_of_hasAffineChartDiagram (g : X ⟶ X')
   constructor
   · rintro ⟨r, rfl⟩
     exact A.integralSections_le_locallyIntegralSections U
-      (A.mem_integralSections.2 (AlgebraSheaf.isIntegralElem_apply _ r))
+      (A.mem_integralSections.2 (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.isIntegralElem_apply _ r))
   · intro hx
-    rw [← SetLike.mem_coe, ← range_integralClosureInclusion_app] at hx
+    rw [← SetLike.mem_coe, ← Stacks.AlgebraicGeometry.Space.AlgebraSheaf.range_integralClosureInclusion_app] at hx
     obtain ⟨y, rfl⟩ := hx
-    let z := (inv (pullback.fst (integralClosureInclusion A).right A.hom)).hom.app U y
-    refine ⟨(pullback.snd (integralClosureInclusion A).right A.hom).hom.app U z, ?_⟩
-    have h1 : (pullback.fst (integralClosureInclusion A).right A.hom).hom.app U z = y :=
+    let z := (inv (pullback.fst (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureInclusion A).right A.hom)).hom.app U y
+    refine ⟨(pullback.snd (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureInclusion A).right A.hom).hom.app U z, ?_⟩
+    have h1 : (pullback.fst (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureInclusion A).right A.hom).hom.app U z = y :=
       ConcreteCategory.congr_hom (NatTrans.congr_app (congrArg (fun m => m.hom)
-        (IsIso.inv_hom_id (pullback.fst (integralClosureInclusion A).right A.hom))) U) y
+        (IsIso.inv_hom_id (pullback.fst (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureInclusion A).right A.hom))) U) y
     have h2 := ConcreteCategory.congr_hom (NatTrans.congr_app (congrArg (fun m => m.hom)
-      (pullback.condition (f := (integralClosureInclusion A).right) (g := A.hom))) U) z
+      (pullback.condition (f := (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureInclusion A).right) (g := A.hom))) U) z
     change (A.hom.hom.app U)
-      ((pullback.snd (integralClosureInclusion A).right A.hom).hom.app U z) = _
+      ((pullback.snd (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.integralClosureInclusion A).right A.hom).hom.app U z) = _
     rw [← h1]
     exact h2.symm
 
@@ -294,197 +294,197 @@ end Local
 
 section Main
 
-variable {X Y X' Y' : AlgebraicSpaces B S hS} {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'}
+variable {X Y X' Y' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'}
   {g' : X' ⟶ X}
 
 /-- **The chartwise step.**  For a cartesian square with `f` quasi-compact and quasi-separated
 and `g` smooth, and `𝒪_Y` integrally closed in `f_* 𝒪_X`, over every diagram `d` of affine
 charts over `g` the structure-algebra map of `f'_* 𝒪_{X'}` at `d.U` is injective and every
 section integral over `𝒪(d.U)` lies in its image.  See the implementation notes. -/
-theorem isIntegrallyClosed_chart_of_isPullback_of_isSmooth (sq : IsPullback g' f' f g)
-    (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
-    (hg : IsSmooth B S hS g.hom)
-    (hcl : (pushforwardAlgebra B S hS (Over.mk f)).IsIntegrallyClosed)
-    (d : ChartDiagram B S hS Y'.obj Y.obj g.hom)
-    (hU : IsAffine (chartScheme d.U)) (hV : IsAffine (chartScheme d.V)) :
-    Function.Injective ((pushforwardAlgebra B S hS (Over.mk f')).algebraMap (op d.U)) ∧
-      ∀ x, ((pushforwardAlgebra B S hS (Over.mk f')).algebraMap (op d.U)).IsIntegralElem x →
-        x ∈ Set.range ((pushforwardAlgebra B S hS (Over.mk f')).algebraMap (op d.U)) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIntegrallyClosed_chart_of_isPullback_of_isSmooth (sq : IsPullback g' f' f g)
+    (hfqc : Stacks.AlgebraicGeometry.Space.IsQuasiCompact B S hS f.hom) (hfqs : Stacks.AlgebraicGeometry.Space.IsQuasiSeparated B S hS f.hom)
+    (hg : Stacks.AlgebraicGeometry.Space.IsSmooth B S hS g.hom)
+    (hcl : (Stacks.AlgebraicGeometry.Space.pushforwardAlgebra B S hS (Over.mk f)).IsIntegrallyClosed)
+    (d : Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS Y'.obj Y.obj g.hom)
+    (hU : IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme d.U)) (hV : IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme d.V)) :
+    Function.Injective ((Stacks.AlgebraicGeometry.Space.pushforwardAlgebra B S hS (Over.mk f')).algebraMap (op d.U)) ∧
+      ∀ x, ((Stacks.AlgebraicGeometry.Space.pushforwardAlgebra B S hS (Over.mk f')).algebraMap (op d.U)).IsIntegralElem x →
+        x ∈ Set.range ((Stacks.AlgebraicGeometry.Space.pushforwardAlgebra B S hS (Over.mk f')).algebraMap (op d.U)) := by
   obtain ⟨W, b, hb, R, R', t, s, k, hWa, hR'a, hsurj, hpb, hk⟩ :=
-    exists_affine_presentation_chartBaseChange f hfqc hfqs d.V hV
-  let e : ChartDiagram B S hS X.obj Y.obj f.hom := ⟨W, d.V, b, hb⟩
-  let bR : (SmallEtale.toOver B S hS X.obj).obj R' ⟶ (SmallEtale.toOver B S hS Y.obj).obj d.V :=
-    (SmallEtale.toOver B S hS X.obj).map (k ≫ t) ≫ b
-  have hbR : R'.obj.hom ≫ f.hom = yoneda.map bR ≫ d.V.obj.hom := chart_comp_comm f (k ≫ t) b hb
-  have hts : (SmallEtale.toOver B S hS X.obj).map (k ≫ s) ≫ b = bR := by
+    Stacks.AlgebraicGeometry.Space.exists_affine_presentation_chartBaseChange f hfqc hfqs d.V hV
+  let e : Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS X.obj Y.obj f.hom := ⟨W, d.V, b, hb⟩
+  let bR : (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj R' ⟶ (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y.obj).obj d.V :=
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).map (k ≫ t) ≫ b
+  have hbR : R'.obj.hom ≫ f.hom = yoneda.map bR ≫ d.V.obj.hom := Stacks.AlgebraicGeometry.Space.chart_comp_comm f (k ≫ t) b hb
+  have hts : (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).map (k ≫ s) ≫ b = bR := by
     simp only [bR, Functor.map_comp, Category.assoc]
-    exact congrArg (_ ≫ ·) (chartMap_comp_eq_of_isPullback f e hpb).symm
-  let eR : ChartDiagram B S hS X.obj Y.obj f.hom := ⟨R', d.V, bR, hbR⟩
-  let T := chartBaseChangeAlong sq d.g d.comm b hb
-  let TR := chartBaseChangeAlong sq d.g d.comm bR hbR
-  let e' := chartBaseChangeAlongDiagram sq d.g d.comm b hb
-  let e'R := chartBaseChangeAlongDiagram sq d.g d.comm bR hbR
-  let mt : TR ⟶ T := chartBaseChangeAlongMap sq d.g d.comm bR hbR b hb (k ≫ t) rfl
-  let ms : TR ⟶ T := chartBaseChangeAlongMap sq d.g d.comm bR hbR b hb (k ≫ s) hts
-  let κ : ChartDiagram B S hS X'.obj X.obj g'.hom :=
-    ⟨T, W, pullback.fst b d.g, chartBaseChangeAlong_fst sq d.g d.comm b hb⟩
-  let κR : ChartDiagram B S hS X'.obj X.obj g'.hom :=
-    ⟨TR, R', pullback.fst bR d.g, chartBaseChangeAlong_fst sq d.g d.comm bR hbR⟩
-  have hT : IsAffine (chartScheme T) := isAffine_chartBaseChangeAlong sq d.g d.comm b hb hWa hU hV
-  have hTR : IsAffine (chartScheme TR) :=
-    isAffine_chartBaseChangeAlong sq d.g d.comm bR hbR hR'a hU hV
+    exact congrArg (_ ≫ ·) (Stacks.AlgebraicGeometry.Space.chartMap_comp_eq_of_isPullback f e hpb).symm
+  let eR : Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS X.obj Y.obj f.hom := ⟨R', d.V, bR, hbR⟩
+  let T := Stacks.AlgebraicGeometry.Space.chartBaseChangeAlong sq d.g d.comm b hb
+  let TR := Stacks.AlgebraicGeometry.Space.chartBaseChangeAlong sq d.g d.comm bR hbR
+  let e' := Stacks.AlgebraicGeometry.Space.chartBaseChangeAlongDiagram sq d.g d.comm b hb
+  let e'R := Stacks.AlgebraicGeometry.Space.chartBaseChangeAlongDiagram sq d.g d.comm bR hbR
+  let mt : TR ⟶ T := Stacks.AlgebraicGeometry.Space.chartBaseChangeAlongMap sq d.g d.comm bR hbR b hb (k ≫ t) rfl
+  let ms : TR ⟶ T := Stacks.AlgebraicGeometry.Space.chartBaseChangeAlongMap sq d.g d.comm bR hbR b hb (k ≫ s) hts
+  let κ : Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS X'.obj X.obj g'.hom :=
+    ⟨T, W, pullback.fst b d.g, Stacks.AlgebraicGeometry.Space.chartBaseChangeAlong_fst sq d.g d.comm b hb⟩
+  let κR : Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS X'.obj X.obj g'.hom :=
+    ⟨TR, R', pullback.fst bR d.g, Stacks.AlgebraicGeometry.Space.chartBaseChangeAlong_fst sq d.g d.comm bR hbR⟩
+  have hT : IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme T) := Stacks.AlgebraicGeometry.Space.isAffine_chartBaseChangeAlong sq d.g d.comm b hb hWa hU hV
+  have hTR : IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme TR) :=
+    Stacks.AlgebraicGeometry.Space.isAffine_chartBaseChangeAlong sq d.g d.comm bR hbR hR'a hU hV
   -- the chart rings and their algebra structures
-  let A := pushforwardAlgebra B S hS (Over.mk f)
-  let A' := pushforwardAlgebra B S hS (Over.mk f')
-  let iRS := chartDiagramAlgebra B S hS g d
-  have : Algebra.Smooth (chartRing B S hS Y.obj Y.property d.V) (chartRing B S hS Y'.obj
+  let A := Stacks.AlgebraicGeometry.Space.pushforwardAlgebra B S hS (Over.mk f)
+  let A' := Stacks.AlgebraicGeometry.Space.pushforwardAlgebra B S hS (Over.mk f')
+  let iRS := Stacks.AlgebraicGeometry.Space.chartDiagramAlgebra B S hS g d
+  have : Algebra.Smooth (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property d.V) (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y'.obj
       Y'.property d.U) :=
-    smooth_chartDiagramAlgebra B S hS g hg d hU hV
-  let iRC := chartDiagramAlgebra B S hS f e
-  let iRD := chartDiagramAlgebra B S hS f eR
-  let iRA := chartSectionsAlgebra A d.V
-  let iSA := chartSectionsAlgebra A' d.U
-  let iSC := chartDiagramAlgebra B S hS f' e'
-  let iSD := chartDiagramAlgebra B S hS f' e'R
+    Stacks.AlgebraicGeometry.Space.smooth_chartDiagramAlgebra B S hS g hg d hU hV
+  let iRC := Stacks.AlgebraicGeometry.Space.chartDiagramAlgebra B S hS f e
+  let iRD := Stacks.AlgebraicGeometry.Space.chartDiagramAlgebra B S hS f eR
+  let iRA := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebra A d.V
+  let iSA := Stacks.AlgebraicGeometry.Space.chartSectionsAlgebra A' d.U
+  let iSC := Stacks.AlgebraicGeometry.Space.chartDiagramAlgebra B S hS f' e'
+  let iSD := Stacks.AlgebraicGeometry.Space.chartDiagramAlgebra B S hS f' e'R
   -- the two pushouts
-  let iCC := chartDiagramAlgebra B S hS g' κ
-  let iDD := chartDiagramAlgebra B S hS g' κR
-  let iRC' : Algebra (chartRing B S hS Y.obj Y.property d.V) (chartRing B S hS X'.obj
+  let iCC := Stacks.AlgebraicGeometry.Space.chartDiagramAlgebra B S hS g' κ
+  let iDD := Stacks.AlgebraicGeometry.Space.chartDiagramAlgebra B S hS g' κR
+  let iRC' : Algebra (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property d.V) (Stacks.AlgebraicGeometry.Space.chartRing B S hS X'.obj
       X'.property κ.U) :=
-    ((algebraMap (chartRing B S hS X.obj X.property W)
-        (chartRing B S hS X'.obj X'.property κ.U)).comp
-      (algebraMap (chartRing B S hS Y.obj Y.property d.V)
-          (chartRing B S hS X.obj X.property W))).toAlgebra
-  let iRD' : Algebra (chartRing B S hS Y.obj Y.property d.V) (chartRing B S hS X'.obj
+    ((algebraMap (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W)
+        (Stacks.AlgebraicGeometry.Space.chartRing B S hS X'.obj X'.property κ.U)).comp
+      (algebraMap (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property d.V)
+          (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W))).toAlgebra
+  let iRD' : Algebra (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property d.V) (Stacks.AlgebraicGeometry.Space.chartRing B S hS X'.obj
       X'.property κR.U) :=
-    ((algebraMap (chartRing B S hS X.obj X.property R')
-        (chartRing B S hS X'.obj X'.property κR.U)).comp
-      (algebraMap (chartRing B S hS Y.obj Y.property d.V)
-          (chartRing B S hS X.obj X.property R'))).toAlgebra
-  have : IsScalarTower (chartRing B S hS Y.obj Y.property d.V) (chartRing B S hS X.obj X.property W)
-      (chartRing B S hS X'.obj X'.property κ.U) := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  have : IsScalarTower (chartRing B S hS Y.obj Y.property d.V) (chartRing B S hS Y'.obj
+    ((algebraMap (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property R')
+        (Stacks.AlgebraicGeometry.Space.chartRing B S hS X'.obj X'.property κR.U)).comp
+      (algebraMap (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property d.V)
+          (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property R'))).toAlgebra
+  have : IsScalarTower (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property d.V) (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W)
+      (Stacks.AlgebraicGeometry.Space.chartRing B S hS X'.obj X'.property κ.U) := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : IsScalarTower (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property d.V) (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y'.obj
       Y'.property d.U)
-      (chartRing B S hS X'.obj X'.property κ.U) :=
-    IsScalarTower.of_algebraMap_eq (fun x => chartDiagramRestrict_chartBaseChangeAlong sq d b hb x)
-  have : IsScalarTower (chartRing B S hS Y.obj Y.property d.V) (chartRing B S hS X.obj
+      (Stacks.AlgebraicGeometry.Space.chartRing B S hS X'.obj X'.property κ.U) :=
+    IsScalarTower.of_algebraMap_eq (fun x => Stacks.AlgebraicGeometry.Space.chartDiagramRestrict_chartBaseChangeAlong sq d b hb x)
+  have : IsScalarTower (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property d.V) (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj
       X.property R')
-      (chartRing B S hS X'.obj X'.property κR.U) := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  have : IsScalarTower (chartRing B S hS Y.obj Y.property d.V) (chartRing B S hS Y'.obj
+      (Stacks.AlgebraicGeometry.Space.chartRing B S hS X'.obj X'.property κR.U) := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : IsScalarTower (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property d.V) (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y'.obj
       Y'.property d.U)
-      (chartRing B S hS X'.obj X'.property κR.U) :=
+      (Stacks.AlgebraicGeometry.Space.chartRing B S hS X'.obj X'.property κR.U) :=
     IsScalarTower.of_algebraMap_eq
-      (fun x => chartDiagramRestrict_chartBaseChangeAlong sq d bR hbR x)
-  have : Algebra.IsPushout (chartRing B S hS Y.obj Y.property d.V) (chartRing B S hS Y'.obj
+      (fun x => Stacks.AlgebraicGeometry.Space.chartDiagramRestrict_chartBaseChangeAlong sq d bR hbR x)
+  have : Algebra.IsPushout (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property d.V) (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y'.obj
       Y'.property d.U)
-      (chartRing B S hS X.obj X.property W) (chartRing B S hS X'.obj X'.property κ.U) := by
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj W)) :=
+      (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W) (Stacks.AlgebraicGeometry.Space.chartRing B S hS X'.obj X'.property κ.U) := by
+    have : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj W)) :=
       hWa
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj
-      ((SmallEtale.toOver B S hS Y'.obj).obj d.U)) := hU
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj
-      ((SmallEtale.toOver B S hS Y.obj).obj d.V)) := hV
-    have hpo := isPushout_appTop_of_isPullback (isPullback_chartScheme_chartBaseChangeAlong d.g b)
+    have : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+      ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y'.obj).obj d.U)) := hU
+    have : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+      ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y.obj).obj d.V)) := hV
+    have hpo := isPushout_appTop_of_isPullback (Stacks.AlgebraicGeometry.Space.isPullback_chartScheme_chartBaseChangeAlong d.g b)
     exact Algebra.IsPushout.symm (CommRingCat.isPushout_iff_isPushout.1 hpo)
-  have : Algebra.IsPushout (chartRing B S hS Y.obj Y.property d.V) (chartRing B S hS Y'.obj
+  have : Algebra.IsPushout (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property d.V) (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y'.obj
       Y'.property d.U)
-      (chartRing B S hS X.obj X.property R') (chartRing B S hS X'.obj X'.property κR.U) := by
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj
-      ((SmallEtale.toOver B S hS X.obj).obj R')) := hR'a
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj
-      ((SmallEtale.toOver B S hS Y'.obj).obj d.U)) := hU
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj
-      ((SmallEtale.toOver B S hS Y.obj).obj d.V)) := hV
-    have hpo := isPushout_appTop_of_isPullback (isPullback_chartScheme_chartBaseChangeAlong d.g bR)
+      (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property R') (Stacks.AlgebraicGeometry.Space.chartRing B S hS X'.obj X'.property κR.U) := by
+    have : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+      ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj R')) := hR'a
+    have : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+      ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y'.obj).obj d.U)) := hU
+    have : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+      ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y.obj).obj d.V)) := hV
+    have hpo := isPushout_appTop_of_isPullback (Stacks.AlgebraicGeometry.Space.isPullback_chartScheme_chartBaseChangeAlong d.g bR)
     exact Algebra.IsPushout.symm (CommRingCat.isPushout_iff_isPushout.1 hpo)
   -- the restriction maps
   let OX := (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS X.obj X.property).O)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O)
   let OX' := (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS X'.obj X'.property).O)
-  have ringX : ∀ (u : R' ⟶ W) (hu : (SmallEtale.toOver B S hS X.obj).map u ≫ b = bR) r,
-      (OX.obj.map u.op).hom (chartDiagramRestrict B S hS f e r) =
-        chartDiagramRestrict B S hS f eR r :=
-    fun u hu r => (chartDiagramPullback_comp_apply B S hS ((SmallEtale.toOver B S hS X.obj).map u)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X'.obj X'.property).O)
+  have ringX : ∀ (u : R' ⟶ W) (hu : (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).map u ≫ b = bR) r,
+      (OX.obj.map u.op).hom (Stacks.AlgebraicGeometry.Space.chartDiagramRestrict B S hS f e r) =
+        Stacks.AlgebraicGeometry.Space.chartDiagramRestrict B S hS f eR r :=
+    fun u hu r => (Stacks.AlgebraicGeometry.Space.chartDiagramPullback_comp_apply B S hS ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).map u)
       b r).trans (congrArg (fun m => ((forget₂ CommRingCat.{u} RingCat.{u}).map
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op)) r) hu)
-  have ringX' : ∀ (u : R' ⟶ W) (hu : (SmallEtale.toOver B S hS X.obj).map u ≫ b = bR) r,
-      (OX'.obj.map (chartBaseChangeAlongMap sq d.g d.comm bR hbR b hb u hu).op).hom
-        (chartDiagramRestrict B S hS f' e' r) = chartDiagramRestrict B S hS f' e'R r :=
-    fun u hu r => (chartDiagramPullback_comp_apply B S hS ((SmallEtale.toOver B S hS X'.obj).map
-      (chartBaseChangeAlongMap sq d.g d.comm bR hbR b hb u hu)) (pullback.snd b d.g) r).trans
+        (Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map m).op)) r) hu)
+  have ringX' : ∀ (u : R' ⟶ W) (hu : (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).map u ≫ b = bR) r,
+      (OX'.obj.map (Stacks.AlgebraicGeometry.Space.chartBaseChangeAlongMap sq d.g d.comm bR hbR b hb u hu).op).hom
+        (Stacks.AlgebraicGeometry.Space.chartDiagramRestrict B S hS f' e' r) = Stacks.AlgebraicGeometry.Space.chartDiagramRestrict B S hS f' e'R r :=
+    fun u hu r => (Stacks.AlgebraicGeometry.Space.chartDiagramPullback_comp_apply B S hS ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X'.obj).map
+      (Stacks.AlgebraicGeometry.Space.chartBaseChangeAlongMap sq d.g d.comm bR hbR b hb u hu)) (pullback.snd b d.g) r).trans
       (congrArg (fun m => ((forget₂ CommRingCat.{u} RingCat.{u}).map
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op)) r)
-          (chartBaseChangeAlongMap_snd sq d.g d.comm bR hbR b hb u hu))
-  let α : chartRing B S hS X.obj X.property W →ₐ[chartRing B S hS Y.obj Y.property d.V]
-      chartRing B S hS X.obj X.property R' :=
+        (Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map m).op)) r)
+          (Stacks.AlgebraicGeometry.Space.chartBaseChangeAlongMap_snd sq d.g d.comm bR hbR b hb u hu))
+  let α : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W →ₐ[Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property d.V]
+      Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property R' :=
     { toRingHom := (OX.obj.map (k ≫ t).op).hom, commutes' := ringX _ rfl }
-  let β : chartRing B S hS X.obj X.property W →ₐ[chartRing B S hS Y.obj Y.property d.V]
-      chartRing B S hS X.obj X.property R' :=
+  let β : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W →ₐ[Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property d.V]
+      Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property R' :=
     { toRingHom := (OX.obj.map (k ≫ s).op).hom, commutes' := ringX _ hts }
-  let α' : chartRing B S hS X'.obj X'.property T →ₐ[chartRing B S hS Y'.obj Y'.property d.U]
-      chartRing B S hS X'.obj X'.property TR :=
+  let α' : Stacks.AlgebraicGeometry.Space.chartRing B S hS X'.obj X'.property T →ₐ[Stacks.AlgebraicGeometry.Space.chartRing B S hS Y'.obj Y'.property d.U]
+      Stacks.AlgebraicGeometry.Space.chartRing B S hS X'.obj X'.property TR :=
     { toRingHom := (OX'.obj.map mt.op).hom, commutes' := ringX' _ rfl }
-  let β' : chartRing B S hS X'.obj X'.property T →ₐ[chartRing B S hS Y'.obj Y'.property d.U]
-      chartRing B S hS X'.obj X'.property TR :=
+  let β' : Stacks.AlgebraicGeometry.Space.chartRing B S hS X'.obj X'.property T →ₐ[Stacks.AlgebraicGeometry.Space.chartRing B S hS Y'.obj Y'.property d.U]
+      Stacks.AlgebraicGeometry.Space.chartRing B S hS X'.obj X'.property TR :=
     { toRingHom := (OX'.obj.map ms.op).hom, commutes' := ringX' _ hts }
-  let eC := Algebra.IsPushout.equiv (chartRing B S hS Y.obj Y.property d.V)
-    (chartRing B S hS Y'.obj Y'.property d.U) (chartRing B S hS X.obj X.property W) (chartRing B S
+  let eC := Algebra.IsPushout.equiv (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property d.V)
+    (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y'.obj Y'.property d.U) (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W) (Stacks.AlgebraicGeometry.Space.chartRing B S
         hS X'.obj X'.property κ.U)
-  let eD := Algebra.IsPushout.equiv (chartRing B S hS Y.obj Y.property d.V)
-    (chartRing B S hS Y'.obj Y'.property d.U) (chartRing B S hS X.obj X.property R')
-    (chartRing B S hS X'.obj X'.property κR.U)
+  let eD := Algebra.IsPushout.equiv (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property d.V)
+    (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y'.obj Y'.property d.U) (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property R')
+    (Stacks.AlgebraicGeometry.Space.chartRing B S hS X'.obj X'.property κR.U)
   -- the base change of the restriction maps
-  have hfst : ∀ (u : R' ⟶ W) (hu : (SmallEtale.toOver B S hS X.obj).map u ≫ b = bR)
-      (c : chartRing B S hS X.obj X.property W) (c' : chartRing B S hS X.obj X.property R'),
+  have hfst : ∀ (u : R' ⟶ W) (hu : (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).map u ≫ b = bR)
+      (c : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W) (c' : Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property R'),
       (OX.obj.map u.op).hom c = c' →
-      (OX'.obj.map (chartBaseChangeAlongMap sq d.g d.comm bR hbR b hb u hu).op).hom
+      (OX'.obj.map (Stacks.AlgebraicGeometry.Space.chartBaseChangeAlongMap sq d.g d.comm bR hbR b hb u hu).op).hom
         (eC (1 ⊗ₜ c)) = eD (1 ⊗ₜ c') :=
     fun u hu c c' h => by
     simp only [eC, eD, Algebra.IsPushout.equiv_tmul, map_one, one_mul]
     subst h
-    exact (chartDiagramPullback_comp_apply B S hS ((SmallEtale.toOver B S hS X'.obj).map
-      (chartBaseChangeAlongMap sq d.g d.comm bR hbR b hb u hu)) (pullback.fst b d.g) c).trans
+    exact (Stacks.AlgebraicGeometry.Space.chartDiagramPullback_comp_apply B S hS ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X'.obj).map
+      (Stacks.AlgebraicGeometry.Space.chartBaseChangeAlongMap sq d.g d.comm bR hbR b hb u hu)) (pullback.fst b d.g) c).trans
       ((congrArg (fun m => ((forget₂ CommRingCat.{u} RingCat.{u}).map
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op)) c)
-          (chartBaseChangeAlongMap_fst sq d.g d.comm bR hbR b hb u hu)).trans
-      (chartDiagramPullback_comp_apply B S hS (pullback.fst bR d.g)
-        ((SmallEtale.toOver B S hS X.obj).map u) c).symm)
+        (Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map m).op)) c)
+          (Stacks.AlgebraicGeometry.Space.chartBaseChangeAlongMap_fst sq d.g d.comm bR hbR b hb u hu)).trans
+      (Stacks.AlgebraicGeometry.Space.chartDiagramPullback_comp_apply B S hS (pullback.fst bR d.g)
+        ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).map u) c).symm)
   -- the sections of the two direct images
-  let ι : A.right.obj.obj (op d.V) →ₐ[chartRing B S hS Y.obj Y.property
-      d.V] chartRing B S hS X.obj X.property W :=
-    { toRingHom := chartDiagramSectionsHom f e
-      commutes' := chartDiagramSectionsHom_algebraMap f e }
-  let ι' : A'.right.obj.obj (op d.U) →ₐ[chartRing B S hS Y'.obj Y'.property d.U]
-      chartRing B S hS X'.obj X'.property T :=
-    { toRingHom := chartDiagramSectionsHom f' e'
-      commutes' := chartDiagramSectionsHom_algebraMap f' e' }
-  have hι : Function.Injective ι := injective_chartDiagramSectionsHom f e hsurj
-  have hι' : Function.Injective ι' := injective_chartDiagramSectionsHom f' e'
-    (isSurjective_chartLift_chartBaseChangeAlongDiagram sq d.g d.comm b hb hsurj)
+  let ι : A.right.obj.obj (op d.V) →ₐ[Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property
+      d.V] Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property W :=
+    { toRingHom := Stacks.AlgebraicGeometry.Space.chartDiagramSectionsHom f e
+      commutes' := Stacks.AlgebraicGeometry.Space.chartDiagramSectionsHom_algebraMap f e }
+  let ι' : A'.right.obj.obj (op d.U) →ₐ[Stacks.AlgebraicGeometry.Space.chartRing B S hS Y'.obj Y'.property d.U]
+      Stacks.AlgebraicGeometry.Space.chartRing B S hS X'.obj X'.property T :=
+    { toRingHom := Stacks.AlgebraicGeometry.Space.chartDiagramSectionsHom f' e'
+      commutes' := Stacks.AlgebraicGeometry.Space.chartDiagramSectionsHom_algebraMap f' e' }
+  have hι : Function.Injective ι := Stacks.AlgebraicGeometry.Space.injective_chartDiagramSectionsHom f e hsurj
+  have hι' : Function.Injective ι' := Stacks.AlgebraicGeometry.Space.injective_chartDiagramSectionsHom f' e'
+    (Stacks.AlgebraicGeometry.Space.isSurjective_chartLift_chartBaseChangeAlongDiagram sq d.g d.comm b hb hsurj)
   have heq : ∀ c, α c = β c → c ∈ Set.range ι := fun c hc =>
-    exists_modulePushforwardCounitApp_eq f (SheafOfModules.unit (structureRingSheaf B S hS X)) e
+    Stacks.AlgebraicGeometry.Space.exists_modulePushforwardCounitApp_eq f (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)) e
       hsurj t s hpb k hk c
-      (((SheafOfModules.unit (structureRingSheaf B S hS X)).val.map_comp_apply t.op k.op
+      (((SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).val.map_comp_apply t.op k.op
         c).symm.trans (hc.trans ((SheafOfModules.unit
-          (structureRingSheaf B S hS X)).val.map_comp_apply s.op k.op c)))
-  have hct : ∀ (u : R' ⟶ W) (hu : (SmallEtale.toOver B S hS X.obj).map u ≫ b = bR),
-      (SmallEtale.toOver B S hS X'.obj).map (chartBaseChangeAlongMap sq d.g d.comm bR hbR b hb u hu)
-        ≫ e'.g = e'R.g ≫ (SmallEtale.toOver B S hS Y'.obj).map (𝟙 d.U) := fun u hu =>
-    (chartBaseChangeAlongMap_snd sq d.g d.comm bR hbR b hb u hu).trans
+          (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).val.map_comp_apply s.op k.op c)))
+  have hct : ∀ (u : R' ⟶ W) (hu : (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).map u ≫ b = bR),
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X'.obj).map (Stacks.AlgebraicGeometry.Space.chartBaseChangeAlongMap sq d.g d.comm bR hbR b hb u hu)
+        ≫ e'.g = e'R.g ≫ (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y'.obj).map (𝟙 d.U) := fun u hu =>
+    (Stacks.AlgebraicGeometry.Space.chartBaseChangeAlongMap_snd sq d.g d.comm bR hbR b hb u hu).trans
       ((Category.comp_id _).symm.trans
-        (congrArg (e'R.g ≫ ·) ((SmallEtale.toOver B S hS Y'.obj).map_id d.U).symm))
+        (congrArg (e'R.g ≫ ·) ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y'.obj).map_id d.U).symm))
   have hab : ∀ x, α' (ι' x) = β' (ι' x) := fun x =>
-    (modulePushforwardCounitApp_naturality B S hS f'
-      (SheafOfModules.unit (structureRingSheaf B S hS X')) e' e'R mt (𝟙 d.U) (hct _ rfl)
+    (Stacks.AlgebraicGeometry.Space.modulePushforwardCounitApp_naturality B S hS f'
+      (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X')) e' e'R mt (𝟙 d.U) (hct _ rfl)
         x).symm.trans
-      (modulePushforwardCounitApp_naturality B S hS f'
-        (SheafOfModules.unit (structureRingSheaf B S hS X')) e' e'R ms (𝟙 d.U) (hct _ hts) x)
-  have h₀ : Function.Injective (algebraMap (chartRing B S hS Y.obj Y.property d.V)
+      (Stacks.AlgebraicGeometry.Space.modulePushforwardCounitApp_naturality B S hS f'
+        (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X')) e' e'R ms (𝟙 d.U) (hct _ hts) x)
+  have h₀ : Function.Injective (algebraMap (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property d.V)
       (A.right.obj.obj (op d.V))) := (hcl (op d.V)).1
-  have h₀' : ∀ a : A.right.obj.obj (op d.V), _root_.IsIntegral (chartRing B S hS Y.obj
+  have h₀' : ∀ a : A.right.obj.obj (op d.V), _root_.IsIntegral (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj
       Y.property d.V) a →
-      a ∈ Set.range (algebraMap (chartRing B S hS Y.obj Y.property d.V)
+      a ∈ Set.range (algebraMap (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property d.V)
           (A.right.obj.obj (op d.V))) := by
     intro a ha
     have hmem : a ∈ A.locallyIntegralSections (op d.V) :=
@@ -497,20 +497,20 @@ theorem isIntegrallyClosed_chart_of_isPullback_of_isSmooth (sq : IsPullback g' f
 change.**  For a cartesian square of algebraic spaces with `f : X ⟶ Y` quasi-compact and
 quasi-separated and `g : Y' ⟶ Y` smooth, if `𝒪_Y` is integrally closed in `f_* 𝒪_X` then
 `𝒪_{Y'}` is integrally closed in `f'_* 𝒪_{X'}`. -/
-theorem isIntegrallyClosed_pushforwardAlgebra_of_isPullback_of_isSmooth
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIntegrallyClosed_pushforwardAlgebra_of_isPullback_of_isSmooth
     (sq : IsPullback g' f' f g)
-    (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
-    (hg : IsSmooth B S hS g.hom)
-    (hcl : (pushforwardAlgebra B S hS (Over.mk f)).IsIntegrallyClosed) :
-    (pushforwardAlgebra B S hS (Over.mk f')).IsIntegrallyClosed := by
+    (hfqc : Stacks.AlgebraicGeometry.Space.IsQuasiCompact B S hS f.hom) (hfqs : Stacks.AlgebraicGeometry.Space.IsQuasiSeparated B S hS f.hom)
+    (hg : Stacks.AlgebraicGeometry.Space.IsSmooth B S hS g.hom)
+    (hcl : (Stacks.AlgebraicGeometry.Space.pushforwardAlgebra B S hS (Over.mk f)).IsIntegrallyClosed) :
+    (Stacks.AlgebraicGeometry.Space.pushforwardAlgebra B S hS (Over.mk f')).IsIntegrallyClosed := by
   have hsq : IsPullback g'.hom f'.hom f.hom g.hom := sq.map (ObjectProperty.ι _)
-  have hqc : IsQuasiCompact B S hS f'.hom := isQuasiCompact_of_isPullback B S hS hsq hfqc
-  have hqs : IsQuasiSeparated B S hS f'.hom := isQuasiSeparated_of_isPullback B S hS hsq hfqs
-  refine AlgebraSheaf.isIntegrallyClosed_of_hasAffineChartDiagram g _
-    (isQuasicoherent_pushforwardAlgebra B S hS f' hqc hqs fun hqc hqs F hF =>
-      isQuasicoherentOnSite_modulePushforward_of_qcqs B S hS f' hqc hqs F hF) ?_
+  have hqc : Stacks.AlgebraicGeometry.Space.IsQuasiCompact B S hS f'.hom := Stacks.AlgebraicGeometry.Space.isQuasiCompact_of_isPullback B S hS hsq hfqc
+  have hqs : Stacks.AlgebraicGeometry.Space.IsQuasiSeparated B S hS f'.hom := Stacks.AlgebraicGeometry.Space.isQuasiSeparated_of_isPullback B S hS hsq hfqs
+  refine Stacks.AlgebraicGeometry.Space.AlgebraSheaf.isIntegrallyClosed_of_hasAffineChartDiagram g _
+    (Stacks.AlgebraicGeometry.Space.isQuasicoherent_pushforwardAlgebra B S hS f' hqc hqs fun hqc hqs F hF =>
+      Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePushforward_of_qcqs B S hS f' hqc hqs F hF) ?_
   rintro W ⟨hWa, V, q, hcomm, hVa⟩
-  exact isIntegrallyClosed_chart_of_isPullback_of_isSmooth sq hfqc hfqs hg hcl
+  exact Stacks.AlgebraicGeometry.Space.isIntegrallyClosed_chart_of_isPullback_of_isSmooth sq hfqc hfqs hg hcl
     ⟨W, V, q, hcomm.symm⟩ hWa hVa
 
 end Main

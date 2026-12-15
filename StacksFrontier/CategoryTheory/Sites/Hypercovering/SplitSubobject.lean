@@ -48,7 +48,7 @@ written `K_n = {U_{n, i}}_{i ∈ I_n}`, the following are equivalent:
 theorem tfae_nonempty_subobjectSplitting
     (K : SimplicialObject (FormalCoproduct.{w} C)) :
     List.TFAE
-      [Nonempty K.SubobjectSplitting,
+      [Nonempty (CategoryTheory.SimplicialObject.SubobjectSplitting K),
         ∀ {m n : SimplexCategory} (φ : m ⟶ n) [Epi φ] (i : (K.obj (op n)).I),
           IsIso ((K.map φ.op).φ i),
         ∀ (n : ℕ) (j : Fin (n + 1)) (i : (K.obj (op (SimplexCategory.mk n))).I),

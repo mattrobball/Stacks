@@ -58,11 +58,12 @@ does not change it.
 
 @[expose] public section
 
+namespace Stacks
 namespace Koszul
 
 universe u v
 
-open scoped ExteriorAlgebra TensorProduct
+open scoped _root_.ExteriorAlgebra TensorProduct
 
 open DifferentialGradedAlgebra
 
@@ -140,7 +141,7 @@ end Multiplication
 
 section RestrictedModule
 
-open CategoryTheory DifferentialGradedModule DifferentialGraded.Bimodule
+open _root_.CategoryTheory DifferentialGradedModule DifferentialGraded.Bimodule
 
 variable {R : Type u} [CommRing R] {r : ℕ}
 
@@ -193,3 +194,4 @@ noncomputable def powRestrictedObject (f : Fin r → R) {t m : ℕ} (ht : 1 ≤ 
 end RestrictedModule
 
 end Koszul
+end Stacks

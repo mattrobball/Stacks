@@ -35,7 +35,8 @@ each an equivalence of `R`-linear triangulated categories. The site is `Stacks.L
 
 @[expose] public noncomputable section
 
-open CategoryTheory SheafOfModules.DifferentialGradedModule DividedPowers.TateResolution
+namespace Stacks
+open _root_.CategoryTheory SheafOfModules.DifferentialGradedModule DividedPowers.TateResolution
 
 universe u
 
@@ -48,7 +49,7 @@ variable {R : Type u} [CommRing R] {r : ℕ}
 triangulated categories**: steps (1)–(3) of the proof of Proposition 0GZK, in the generality of
 Remark 0H1E. -/
 def idealPowKoszulQCEquivalence (f : Fin r → R) (proregular : IsWeaklyProregular f) :
-    LinearTriangulatedEquivalence R
+    CategoryTheory.LinearTriangulatedEquivalence R
       (Chaotic.QC (liftedIdealPowSheafAlgebra.{u} (Ideal.span (Set.range f)))).FullSubcategory
       (Chaotic.QC (liftedPowSheafAlgebra.{u} f)).FullSubcategory :=
   (liftedPowQuotientIdealPowProIso f).qcLinearTriangulatedEquivalence.symm.trans <|
@@ -60,3 +61,4 @@ def idealPowKoszulQCEquivalence (f : Fin r → R) (proregular : IsWeaklyProregul
     (liftedKoszulTateKoszulSeqProIso f proregular).qcLinearTriangulatedEquivalence.symm
 
 end Koszul
+end Stacks

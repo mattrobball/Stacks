@@ -66,18 +66,18 @@ namespace AlgebraicGeometry.Stack.AlgebraicStacks
 
 section Mono
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 : AlgebraicStacks.{u, w} B S hS}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS}
 
 /-- **A map of quasi-coherent modules injective over the flat objects is a monomorphism.**  A map
 `φ : F ⟶ G` of `QCoh(𝒪_𝒳)` which is injective on sections over every flat object of `𝒳` is a
 monomorphism of `QCoh(𝒪_𝒳)`: maps out of a quasi-coherent module are determined by their values
 on flat objects. -/
-theorem mono_of_injective_app_flatObject {F G : quasicoherentModules B S hS 𝒳} (φ : F ⟶ G)
-    (hφ : ∀ y : 𝒳.val.val.obj, flatObject B S hS 𝒳.val y →
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.mono_of_injective_app_flatObject {F G : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentModules B S hS 𝒳} (φ : F ⟶ G)
+    (hφ : ∀ y : 𝒳.val.val.obj, Stacks.AlgebraicGeometry.Stack.flatObject B S hS 𝒳.val y →
       Function.Injective (φ.hom.val.app (op y)).hom) : Mono φ := by
   refine ⟨fun {T} g₁ g₂ h => ObjectProperty.hom_ext _ ?_⟩
-  refine hom_ext_of_isQuasicoherentOnSite_of_flat 𝒳 T.property fun y hy => ?_
+  refine Stacks.AlgebraicGeometry.Stack.hom_ext_of_isQuasicoherentOnSite_of_flat 𝒳 T.property fun y hy => ?_
   ext s
   exact hφ y hy (congrArg (fun k => (k.hom.val.app (op y)).hom s) h)
 
@@ -85,13 +85,13 @@ end Mono
 
 namespace QcohSpaceRestrictionNonExact
 
-open AssociatedModuleNotExact
+open _root_.Stacks.AlgebraicGeometry.AssociatedModuleNotExact
 
 /-! ### Rings of sections -/
 
 /-- Multiplication by `2` is injective on the global sections of a scheme flat over `Spec(ℤ)`:
 every local ring is flat over a local ring of `Spec(ℤ)`, a domain in which `2 ≠ 0`. -/
-theorem injective_add_self_of_flat {T : Scheme.{u}} (g : T ⟶ specInt.{u}) [Flat g] :
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.injective_add_self_of_flat {T : Scheme.{u}} (g : T ⟶ specInt.{u}) [Flat g] :
     Function.Injective (fun x : (Γ(T, ⊤) : Type u) => x + x) := by
   have hreg : IsSMulRegular (Γ(T, ⊤) : Type u) (2 : (Γ(T, ⊤) : Type u)) := by
     refine IsSMulRegular.of_right_eq_zero_of_smul fun z hz => ?_
@@ -119,141 +119,141 @@ theorem injective_add_self_of_flat {T : Scheme.{u}} (g : T ⟶ specInt.{u}) [Fla
   exact hab
 
 /-- `1 + 1 = 0` in the global sections of `Spec(𝔽₂)`. -/
-theorem one_add_one_gammaTop_specFTwo : (1 + 1 : (Γ(specFTwo.{u}, ⊤) : Type u)) = 0 := by
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.one_add_one_gammaTop_specFTwo : (1 + 1 : (Γ(specFTwo.{u}, ⊤) : Type u)) = 0 := by
   change (1 + 1 : (Γ(Spec (.of (ULift.{u} (ZMod 2))), ⊤) : Type u)) = 0
   apply (Scheme.ΓSpecIso (CommRingCat.of (ULift.{u} (ZMod 2)))).commRingCatIsoToRingEquiv.injective
   rw [map_add, map_one, map_zero]
   decide
 
 /-- The global sections of `Spec(𝔽₂)` are a nontrivial ring. -/
-theorem nontrivial_gammaTop_specFTwo : Nontrivial (Γ(specFTwo.{u}, ⊤) : Type u) := by
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.nontrivial_gammaTop_specFTwo : Nontrivial (Γ(specFTwo.{u}, ⊤) : Type u) := by
   change Nontrivial (Γ(Spec (.of (ULift.{u} (ZMod 2))), ⊤) : Type u)
   exact (Scheme.ΓSpecIso
     (CommRingCat.of (ULift.{u} (ZMod 2)))).commRingCatIsoToRingEquiv.toEquiv.nontrivial
 
-variable (B : BigFppfSite.{u})
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u})
 
 local notation "hZ" => contains_specInt B
 
 /-- `1 + 1 = 0` in the global sections of an object of the big site over `Spec(ℤ)` which maps to
 `Spec(𝔽₂) → Spec(ℤ)`. -/
-theorem one_add_one_gammaTop_of_hom {Z : BigFppfOver B specInt.{u} hZ} (g : Z ⟶ ftwoObject B) :
-    (1 + 1 : (Γ((BigFppfOver.toScheme B specInt.{u} hZ).obj Z, ⊤) : Type u)) = 0 := by
-  have h := congrArg ((BigFppfOver.toScheme B specInt.{u} hZ).map g).appTop.hom
-    one_add_one_gammaTop_specFTwo.{u}
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.one_add_one_gammaTop_of_hom {Z : Stacks.AlgebraicGeometry.BigFppfOver B specInt.{u} hZ} (g : Z ⟶ ftwoObject B) :
+    (1 + 1 : (Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B specInt.{u} hZ).obj Z, ⊤) : Type u)) = 0 := by
+  have h := congrArg ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B specInt.{u} hZ).map g).appTop.hom
+    Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.one_add_one_gammaTop_specFTwo.{u}
   rw [map_add, map_one, map_zero] at h
   exact h
 
 /-- The global sections of an object of the big site over `Spec(ℤ)` equal to
 `Spec(𝔽₂) → Spec(ℤ)` are a nontrivial ring. -/
-theorem nontrivial_gammaTop_of_eq {Z : BigFppfOver B specInt.{u} hZ} (h : Z = ftwoObject B) :
-    Nontrivial (Γ((BigFppfOver.toScheme B specInt.{u} hZ).obj Z, ⊤) : Type u) := by
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.nontrivial_gammaTop_of_eq {Z : Stacks.AlgebraicGeometry.BigFppfOver B specInt.{u} hZ} (h : Z = ftwoObject B) :
+    Nontrivial (Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B specInt.{u} hZ).obj Z, ⊤) : Type u) := by
   subst h
-  exact nontrivial_gammaTop_specFTwo.{u}
+  exact Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.nontrivial_gammaTop_specFTwo.{u}
 
 /-! ### The data of the example -/
 
 /-- `Spec(ℤ)` as the terminal object of the big site over `Spec(ℤ)`. -/
-abbrev intObject : BigFppfOver B specInt.{u} hZ := Over.mk (𝟙 _)
+abbrev _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.intObject : Stacks.AlgebraicGeometry.BigFppfOver B specInt.{u} hZ := Over.mk (𝟙 _)
 
 /-- The closed immersion `Spec(𝔽₂) → Spec(ℤ)`, as a morphism of the big site over `Spec(ℤ)`. -/
-def ftwoToInt : ftwoObject B ⟶ intObject B := Over.homMk (ftwoObject B).hom (Category.comp_id _)
+def _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.ftwoToInt : ftwoObject B ⟶ Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.intObject B := Over.homMk (ftwoObject B).hom (Category.comp_id _)
 
 /-- `𝒳`: the algebraic stack of the scheme `Spec(ℤ)`. -/
-abbrev intStack : AlgebraicStacks.{u, w} B specInt.{u} hZ := schemeStack.{u, w} B _ _ (intObject B)
+abbrev _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.intStack : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B specInt.{u} hZ := Stacks.AlgebraicGeometry.Stack.schemeStack.{u, w} B _ _ (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.intObject B)
 
 /-- `U = Spec(𝔽₂)`, as an algebraic space over `Spec(ℤ)`. -/
-abbrev ftwoSpace : (BigFppfOver B specInt.{u} hZ)ᵒᵖ ⥤ Type u := yoneda.obj (ftwoObject B)
+abbrev _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.ftwoSpace : (Stacks.AlgebraicGeometry.BigFppfOver B specInt.{u} hZ)ᵒᵖ ⥤ Type u := yoneda.obj (ftwoObject B)
 
 /-- `U = Spec(𝔽₂)` is an algebraic space. -/
-theorem isAlgebraicSpace_ftwoSpace : IsAlgebraicSpace B specInt.{u} hZ (ftwoSpace B) :=
-  isAlgebraicSpace_yoneda B _ _ (ftwoObject B)
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.isAlgebraicSpace_ftwoSpace : Stacks.AlgebraicGeometry.IsAlgebraicSpace B specInt.{u} hZ (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.ftwoSpace B) :=
+  Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B _ _ (ftwoObject B)
 
 /-- `f : 𝒰 ⟶ 𝒳`, the 1-morphism induced by `Spec(𝔽₂) → Spec(ℤ)`. -/
-abbrev reductionMap :
-    algebraicSpaceStack.{u, w} B specInt.{u} hZ (ftwoSpace B) (isAlgebraicSpace_ftwoSpace B) ⟶
-      intStack.{u, w} B :=
-  algebraicSpaceStackChart.{u, w} B _ _ (ftwoObject B) (schemeStackMap B _ _ (ftwoToInt B))
+abbrev _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.reductionMap :
+    Stacks.AlgebraicGeometry.Stack.algebraicSpaceStack.{u, w} B specInt.{u} hZ (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.ftwoSpace B) (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.isAlgebraicSpace_ftwoSpace B) ⟶
+      Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.intStack.{u, w} B :=
+  Stacks.AlgebraicGeometry.Stack.algebraicSpaceStackChart.{u, w} B _ _ (ftwoObject B) (Stacks.AlgebraicGeometry.Stack.schemeStackMap B _ _ (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.ftwoToInt B))
 
 /-- `𝒪_𝒳`, as an object of `QCoh(𝒪_𝒳)`. -/
-def structureQcoh : quasicoherentModules B specInt.{u} hZ (intStack.{u, w} B) :=
-  ⟨SheafOfModules.unit _, SheafOfModules.isQuasicoherentOnSite_unit _⟩
+def _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.structureQcoh : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.quasicoherentModules B specInt.{u} hZ (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.intStack.{u, w} B) :=
+  ⟨SheafOfModules.unit _, Stacks.Root.SheafOfModules.isQuasicoherentOnSite_unit _⟩
 
 /-- Multiplication by `2` on `𝒪_𝒳`, as a morphism of `QCoh(𝒪_𝒳)`. -/
-def twoQcoh : structureQcoh.{u, w} B ⟶ structureQcoh.{u, w} B :=
+def _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.twoQcoh : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.structureQcoh.{u, w} B ⟶ Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.structureQcoh.{u, w} B :=
   ObjectProperty.homMk (𝟙 _ + 𝟙 _)
 
 /-- **Multiplication by `2` on `𝒪_𝒳` is a monomorphism of `QCoh(𝒪_𝒳)`**, for `𝒳` the stack of
 `Spec(ℤ)`: over a flat object `T → Spec(ℤ)` it is multiplication by `2` on `Γ(T, 𝒪_T)`, which is
 injective. -/
-theorem mono_twoQcoh : Mono (twoQcoh.{u, w} B) := by
-  refine mono_of_injective_app_flatObject _ fun y hy => ?_
-  have hfl := (flatObject_schemeStack_iff.{u, w} B _ _ (intObject B) y).1 hy
-  have : Flat ((BigFppfOver.toScheme B specInt.{u} hZ).map y.hom : _ ⟶ specInt.{u}) := hfl
-  have hinj := injective_add_self_of_flat
-    ((BigFppfOver.toScheme B specInt.{u} hZ).map y.hom : _ ⟶ specInt.{u})
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.mono_twoQcoh : Mono (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.twoQcoh.{u, w} B) := by
+  refine Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.mono_of_injective_app_flatObject _ fun y hy => ?_
+  have hfl := (Stacks.AlgebraicGeometry.Stack.flatObject_schemeStack_iff.{u, w} B _ _ (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.intObject B) y).1 hy
+  have : Flat ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B specInt.{u} hZ).map y.hom : _ ⟶ specInt.{u}) := hfl
+  have hinj := Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.injective_add_self_of_flat
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B specInt.{u} hZ).map y.hom : _ ⟶ specInt.{u})
   exact fun a b hab => hinj hab
 
 /-! ### The image under `d` -/
 
 /-- The functor `d` of the example. -/
-abbrev d := qcohSpaceRestriction.{u, w} B specInt.{u} hZ (intStack.{u, w} B) (ftwoSpace B)
-  (isAlgebraicSpace_ftwoSpace B) (reductionMap.{u, w} B)
+abbrev _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.d := Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.qcohSpaceRestriction.{u, w} B specInt.{u} hZ (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.intStack.{u, w} B) (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.ftwoSpace B)
+  (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.isAlgebraicSpace_ftwoSpace B) (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.reductionMap.{u, w} B)
 
 /-- The functor `U_étale ⥤ 𝒳` along which `d` restricts. -/
-abbrev chartFunctor :=
-  Space.etaleChartToFibred (U := ⟨ftwoSpace B, isAlgebraicSpace_ftwoSpace B⟩) B specInt.{u} hZ
-    (algebraicSpaceStack.{u, w} B _ _ (ftwoSpace B) (isAlgebraicSpace_ftwoSpace B)).val.val.p
-    (StacksRepresentableCFG.EquivalenceOver.refl _)
-    (CatFiberedInGroupoids.homFunctor (reductionMap.{u, w} B).hom)
+abbrev _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.chartFunctor :=
+  Stacks.AlgebraicGeometry.Space.etaleChartToFibred (U := ⟨Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.ftwoSpace B, Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.isAlgebraicSpace_ftwoSpace B⟩) B specInt.{u} hZ
+    (Stacks.AlgebraicGeometry.Stack.algebraicSpaceStack.{u, w} B _ _ (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.ftwoSpace B) (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.isAlgebraicSpace_ftwoSpace B)).val.val.p
+    (Stacks.StacksRepresentableCFG.EquivalenceOver.refl _)
+    (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.reductionMap.{u, w} B).hom)
 
 /-- The object of the site underlying the image of an étale chart `W` of `U` in `𝒳` is the object
 underlying `W`. -/
-theorem p_obj_chartFunctor_obj (W : Space.SmallEtale B specInt.{u} hZ (ftwoSpace B)) :
-    (intStack.{u, w} B).val.val.p.obj ((chartFunctor.{u, w} B).obj W) =
-      (Space.SmallEtale.toOver B _ _ (ftwoSpace B)).obj W :=
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.p_obj_chartFunctor_obj (W : Stacks.AlgebraicGeometry.Space.SmallEtale B specInt.{u} hZ (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.ftwoSpace B)) :
+    (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.intStack.{u, w} B).val.val.p.obj ((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.chartFunctor.{u, w} B).obj W) =
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B _ _ (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.ftwoSpace B)).obj W :=
   Functor.congr_obj
-    (Space.etaleChartToFibred_comp (U := ⟨ftwoSpace B, isAlgebraicSpace_ftwoSpace B⟩)
+    (Stacks.AlgebraicGeometry.Space.etaleChartToFibred_comp (U := ⟨Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.ftwoSpace B, Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.isAlgebraicSpace_ftwoSpace B⟩)
     B specInt.{u} hZ
-    (algebraicSpaceStack.{u, w} B _ _ (ftwoSpace B) (isAlgebraicSpace_ftwoSpace B)).val.val.p
-    (intStack.{u, w} B).val.val.p
-    (StacksRepresentableCFG.EquivalenceOver.refl _)
-    (CatFiberedInGroupoids.homFunctor (reductionMap.{u, w} B).hom)
-    (BigFppfOver.isFibredOneMorphism_homFunctor B _ _ (reductionMap.{u, w} B).hom)) W
+    (Stacks.AlgebraicGeometry.Stack.algebraicSpaceStack.{u, w} B _ _ (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.ftwoSpace B) (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.isAlgebraicSpace_ftwoSpace B)).val.val.p
+    (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.intStack.{u, w} B).val.val.p
+    (Stacks.StacksRepresentableCFG.EquivalenceOver.refl _)
+    (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.reductionMap.{u, w} B).hom)
+    (Stacks.AlgebraicGeometry.BigFppfOver.isFibredOneMorphism_homFunctor B _ _ (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.reductionMap.{u, w} B).hom)) W
 
 /-- Over every étale chart of `U = Spec(𝔽₂)`, the sections of `d(𝒪_𝒳)` are killed by `2`. -/
-theorem add_self_eq_zero (W : Space.SmallEtale B specInt.{u} hZ (ftwoSpace B))
-    (s : (Γ((BigFppfOver.toScheme B specInt.{u} hZ).obj
-      ((intStack.{u, w} B).val.val.p.obj ((chartFunctor.{u, w} B).obj W)), ⊤) : Type u)) :
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.add_self_eq_zero (W : Stacks.AlgebraicGeometry.Space.SmallEtale B specInt.{u} hZ (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.ftwoSpace B))
+    (s : (Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B specInt.{u} hZ).obj
+      ((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.intStack.{u, w} B).val.val.p.obj ((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.chartFunctor.{u, w} B).obj W)), ⊤) : Type u)) :
     s + s = 0 := by
-  have h := one_add_one_gammaTop_of_hom B
-    (eqToHom (p_obj_chartFunctor_obj.{u, w} B W) ≫ yoneda.preimage W.obj.hom)
+  have h := Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.one_add_one_gammaTop_of_hom B
+    (eqToHom (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.p_obj_chartFunctor_obj.{u, w} B W) ≫ yoneda.preimage W.obj.hom)
   rw [← one_mul s, ← add_mul, h, zero_mul]
 
 /-- The identity chart of `U = Spec(𝔽₂)`. -/
-def identityChart : Space.SmallEtale B specInt.{u} hZ (ftwoSpace B) :=
-  ⟨CostructuredArrow.mk (𝟙 (ftwoSpace B)),
-    presheaf_id_of_iso B _ _ _ (fun X Y f _ => by
+def _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.identityChart : Stacks.AlgebraicGeometry.Space.SmallEtale B specInt.{u} hZ (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.ftwoSpace B) :=
+  ⟨CostructuredArrow.mk (𝟙 (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.ftwoSpace B)),
+    Stacks.AlgebraicGeometry.presheaf_id_of_iso B _ _ _ (fun X Y f _ => by
       dsimp only [MorphismProperty.inverseImage]
       infer_instance) (ftwoObject B)⟩
 
 /-- **The image of multiplication by `2` under `d` is not a monomorphism.** -/
-theorem not_mono_map_twoQcoh : ¬ Mono ((d.{u, w} B).map (twoQcoh.{u, w} B)) := by
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.not_mono_map_twoQcoh : ¬ Mono ((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.d.{u, w} B).map (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.twoQcoh.{u, w} B)) := by
   intro hm
-  have key : 𝟙 _ ≫ (d.{u, w} B).map (twoQcoh.{u, w} B) =
-      (d.{u, w} B).map (twoQcoh.{u, w} B) ≫ (d.{u, w} B).map (twoQcoh.{u, w} B) := by
+  have key : 𝟙 _ ≫ (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.d.{u, w} B).map (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.twoQcoh.{u, w} B) =
+      (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.d.{u, w} B).map (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.twoQcoh.{u, w} B) ≫ (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.d.{u, w} B).map (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.twoQcoh.{u, w} B) := by
     refine ObjectProperty.hom_ext _ (SheafOfModules.hom_ext (PresheafOfModules.hom_ext ?_))
     intro W
     refine ModuleCat.hom_ext (LinearMap.ext fun s => ?_)
-    exact (add_self_eq_zero.{u, w} B W.unop s).trans
-      (add_self_eq_zero.{u, w} B W.unop (s + s)).symm
+    exact (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.add_self_eq_zero.{u, w} B W.unop s).trans
+      (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.add_self_eq_zero.{u, w} B W.unop (s + s)).symm
   have hid := (cancel_mono _).1 key
-  obtain ⟨one, hone⟩ : ∃ x : (Γ((BigFppfOver.toScheme B specInt.{u} hZ).obj
-      ((intStack.{u, w} B).val.val.p.obj ((chartFunctor.{u, w} B).obj (identityChart B))), ⊤) :
+  obtain ⟨one, hone⟩ : ∃ x : (Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B specInt.{u} hZ).obj
+      ((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.intStack.{u, w} B).val.val.p.obj ((Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.chartFunctor.{u, w} B).obj (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.identityChart B))), ⊤) :
         Type u), x = 1 := ⟨_, rfl⟩
-  have h1 := congrArg (fun k => (k.hom.val.app (op (identityChart B))).hom one) hid
-  have h0 : one = 0 := h1.trans (add_self_eq_zero.{u, w} B (identityChart B) one)
-  have hnt := nontrivial_gammaTop_of_eq B (p_obj_chartFunctor_obj.{u, w} B (identityChart B))
+  have h1 := congrArg (fun k => (k.hom.val.app (op (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.identityChart B))).hom one) hid
+  have h0 : one = 0 := h1.trans (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.add_self_eq_zero.{u, w} B (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.identityChart B) one)
+  have hnt := Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.nontrivial_gammaTop_of_eq B (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.p_obj_chartFunctor_obj.{u, w} B (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.identityChart B))
   exact one_ne_zero (hone ▸ h0)
 
 end QcohSpaceRestrictionNonExact
@@ -263,27 +263,27 @@ of `Spec(ℤ)` over `Spec(ℤ)` and `f` the 1-morphism from `U = Spec(𝔽₂)` 
 immersion `Spec(𝔽₂) → Spec(ℤ)`, the functor `d : QCoh(𝒪_𝒳) ⥤ QCoh(U_étale, 𝒪_U)` does not
 preserve finite limits: it carries the monomorphism `2 : 𝒪_𝒳 → 𝒪_𝒳` to a morphism which is not a
 monomorphism. -/
-theorem not_preservesFiniteLimits_qcohSpaceRestriction_of_site (B : BigFppfSite.{u}) :
-    ¬ PreservesFiniteLimits (qcohSpaceRestriction.{u, w} B AssociatedModuleNotExact.specInt.{u}
-      (AssociatedModuleNotExact.contains_specInt B)
-      (QcohSpaceRestrictionNonExact.intStack.{u, w} B) (QcohSpaceRestrictionNonExact.ftwoSpace B)
-      (QcohSpaceRestrictionNonExact.isAlgebraicSpace_ftwoSpace B)
-      (QcohSpaceRestrictionNonExact.reductionMap.{u, w} B)) := by
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.not_preservesFiniteLimits_qcohSpaceRestriction_of_site (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) :
+    ¬ PreservesFiniteLimits (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.qcohSpaceRestriction.{u, w} B Stacks.AlgebraicGeometry.AssociatedModuleNotExact.specInt.{u}
+      (Stacks.AlgebraicGeometry.AssociatedModuleNotExact.contains_specInt B)
+      (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.intStack.{u, w} B) (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.ftwoSpace B)
+      (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.isAlgebraicSpace_ftwoSpace B)
+      (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.reductionMap.{u, w} B)) := by
   intro h
-  have := QcohSpaceRestrictionNonExact.mono_twoQcoh.{u, w} B
-  exact QcohSpaceRestrictionNonExact.not_mono_map_twoQcoh.{u, w} B inferInstance
+  have := Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.mono_twoQcoh.{u, w} B
+  exact Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.QcohSpaceRestrictionNonExact.not_mono_map_twoQcoh.{u, w} B inferInstance
 
 /-- **Stacks 0GQS, item (4): `d` is not exact in general.**  In every universe there are a big fppf
 site `B`, a scheme `S` in it, an algebraic stack `𝒳` over `S`, an algebraic space `U` over `S` and a
 1-morphism `f : 𝒰 ⟶ 𝒳` from the algebraic stack of `U` such that
 `d : QCoh(𝒪_𝒳) ⥤ QCoh(U_étale, 𝒪_U)` does not preserve finite limits. -/
-theorem not_preservesFiniteLimits_qcohSpaceRestriction :
-    ∃ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-      (𝒳 : AlgebraicStacks.{u, w} B S hS) (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-      (hU : IsAlgebraicSpace B S hS U) (f : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳),
-      ¬ PreservesFiniteLimits (qcohSpaceRestriction B S hS 𝒳 U hU f) := by
-  obtain ⟨B, -⟩ := BigFppfSite.exists_contains (AssociatedModuleNotExact.specInt.{u})
-  exact ⟨B, _, _, _, _, _, _, not_preservesFiniteLimits_qcohSpaceRestriction_of_site.{u, w} B⟩
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.not_preservesFiniteLimits_qcohSpaceRestriction :
+    ∃ (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+      (𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS) (U : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+      (hU : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS U) (f : Stacks.AlgebraicGeometry.Stack.algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳),
+      ¬ PreservesFiniteLimits (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.qcohSpaceRestriction B S hS 𝒳 U hU f) := by
+  obtain ⟨B, -⟩ := Stacks.AlgebraicGeometry.BigFppfSite.exists_contains (Stacks.AlgebraicGeometry.AssociatedModuleNotExact.specInt.{u})
+  exact ⟨B, _, _, _, _, _, _, Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.not_preservesFiniteLimits_qcohSpaceRestriction_of_site.{u, w} B⟩
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 

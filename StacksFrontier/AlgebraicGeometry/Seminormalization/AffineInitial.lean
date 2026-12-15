@@ -91,6 +91,7 @@ proves that seminormalization commutes with localization, and nothing here suppl
 * [Stacks Project, Tag 0EUS](https://stacks.math.columbia.edu/tag/0EUS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -98,10 +99,11 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Being a universal homeomorphism onto `X` which induces isomorphisms on all residue fields is
 invariant under isomorphism in `Over X`. -/
-instance isClosedUnderIsomorphisms_isSeminormalizationCandidate (X : Scheme.{u}) :
+instance isClosedUnderIsomorphisms_isSeminormalizationCandidate (X : AlgebraicGeometry.Scheme.{u}) :
     (IsSeminormalizationCandidate X).IsClosedUnderIsomorphisms where
   of_iso {Y Y'} e hY := by
     have : IsIso e.inv.left := (Over.forget X).map_isIso e.inv
@@ -116,75 +118,75 @@ candidate exactly when its structure morphism is a universal homeomorphism induc
 on all residue fields. -/
 theorem isSeminormalizationCandidate_algSpec_iff
     (Z : (CommAlgCat (CommRingCat.of A))ᵒᵖ) :
-    IsSeminormalizationCandidate (Spec (CommRingCat.of A))
-        ((algSpec (CommRingCat.of A)).obj Z) ↔
-      UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A Z.unop))) ∧
+    IsSeminormalizationCandidate (AlgebraicGeometry.Spec (CommRingCat.of A))
+        ((AlgebraicGeometry.algSpec (CommRingCat.of A)).obj Z) ↔
+      UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Z.unop))) ∧
         Scheme.Hom.InducesResidueFieldIsomorphisms
-          (Spec.map (CommRingCat.ofHom (algebraMap A Z.unop))) := by
-  rw [isSeminormalizationCandidate_iff, algSpec_obj_hom]
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Z.unop))) := by
+  rw [isSeminormalizationCandidate_iff, AlgebraicGeometry.algSpec_obj_hom]
   exact Iff.rfl
 
 /-- Uniqueness of the `A`-algebra map to the seminormalization transfers to uniqueness of the
 morphism of seminormalization categories out of `seminormalizationObject A`. -/
 theorem subsingleton_overHom_seminormalization (Z : (CommAlgCat (CommRingCat.of A))ᵒᵖ)
-    (hZ : IsSeminormalizationCandidate (Spec (CommRingCat.of A))
-      ((algSpec (CommRingCat.of A)).obj Z))
+    (hZ : IsSeminormalizationCandidate (AlgebraicGeometry.Spec (CommRingCat.of A))
+      ((AlgebraicGeometry.algSpec (CommRingCat.of A)).obj Z))
     (hss : Subsingleton ((Z.unop : CommAlgCat (CommRingCat.of A)) ⟶
       Algebra.seminormalization A)) :
     Subsingleton (seminormalizationObject A ⟶
-      (⟨_, hZ⟩ : SeminormalizationCategory (Spec (CommRingCat.of A)))) :=
+      (⟨_, hZ⟩ : SeminormalizationCategory (AlgebraicGeometry.Spec (CommRingCat.of A)))) :=
   have h1 : Subsingleton (op (Algebra.seminormalization A) ⟶ Z) :=
     ⟨fun f g => Quiver.Hom.unop_inj (hss.allEq f.unop g.unop)⟩
-  have h2 : Subsingleton ((algSpec (CommRingCat.of A)).obj (op (Algebra.seminormalization A)) ⟶
-      (algSpec (CommRingCat.of A)).obj Z) :=
-    @subsingleton_map_of_fullyFaithful _ _ _ _ (algSpec (CommRingCat.of A))
-      algSpec.fullyFaithful.full algSpec.fullyFaithful.faithful _ _ h1
+  have h2 : Subsingleton ((AlgebraicGeometry.algSpec (CommRingCat.of A)).obj (op (Algebra.seminormalization A)) ⟶
+      (AlgebraicGeometry.algSpec (CommRingCat.of A)).obj Z) :=
+    @subsingleton_map_of_fullyFaithful _ _ _ _ (AlgebraicGeometry.algSpec (CommRingCat.of A))
+      AlgebraicGeometry.algSpec.fullyFaithful.full AlgebraicGeometry.algSpec.fullyFaithful.faithful _ _ h1
   ⟨fun _ _ => ObjectProperty.hom_ext
-    (P := IsSeminormalizationCandidate (Spec (CommRingCat.of A))) (h2.allEq _ _)⟩
+    (P := IsSeminormalizationCandidate (AlgebraicGeometry.Spec (CommRingCat.of A))) (h2.allEq _ _)⟩
 
 /-- Every seminormalization candidate over `Spec A` is isomorphic to the spectrum of an
 `A`-algebra satisfying the two ring-level conditions. -/
 private theorem exists_algSpec_iso_seminormalizationCategory
-    (Y : SeminormalizationCategory (Spec (CommRingCat.of A))) :
-    ∃ (Z : (CommAlgCat (CommRingCat.of A))ᵒᵖ) (_ : (algSpec (CommRingCat.of A)).obj Z ≅ Y.obj)
-      (_ : IsSeminormalizationCandidate (Spec (CommRingCat.of A))
-        ((algSpec (CommRingCat.of A)).obj Z)),
-      UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A Z.unop))) ∧
+    (Y : SeminormalizationCategory (AlgebraicGeometry.Spec (CommRingCat.of A))) :
+    ∃ (Z : (CommAlgCat (CommRingCat.of A))ᵒᵖ) (_ : (AlgebraicGeometry.algSpec (CommRingCat.of A)).obj Z ≅ Y.obj)
+      (_ : IsSeminormalizationCandidate (AlgebraicGeometry.Spec (CommRingCat.of A))
+        ((AlgebraicGeometry.algSpec (CommRingCat.of A)).obj Z)),
+      UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Z.unop))) ∧
         Scheme.Hom.InducesResidueFieldIsomorphisms
-          (Spec.map (CommRingCat.ofHom (algebraMap A Z.unop))) := by
-  obtain ⟨Z, ⟨e⟩⟩ := essImage_algSpec.mpr (IsSeminormalizationCandidate.isAffine Y.property)
-  have hZ := (IsSeminormalizationCandidate (Spec (CommRingCat.of A))).prop_of_iso e.symm
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Z.unop))) := by
+  obtain ⟨Z, ⟨e⟩⟩ := AlgebraicGeometry.essImage_algSpec.mpr (IsSeminormalizationCandidate.isAffine Y.property)
+  have hZ := (IsSeminormalizationCandidate (AlgebraicGeometry.Spec (CommRingCat.of A))).prop_of_iso e.symm
     Y.property
   exact ⟨Z, e, hZ, (isSeminormalizationCandidate_algSpec_iff A Z).mp hZ⟩
 
 variable (h : ∀ (B : Type u) [CommRing B] [Algebra A B],
-  UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A B))) →
+  UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) →
   Scheme.Hom.InducesResidueFieldIsomorphisms
-    (Spec.map (CommRingCat.ofHom (algebraMap A B))) →
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) →
   Unique (CommAlgCat.of A B ⟶ Algebra.seminormalization A))
 
 include h in
 /-- **Stacks 0EUS**, conditionally on the ring-level universal property.  There is at most one
 morphism from the seminormalization of `A` to any seminormalization candidate over `Spec A`. -/
 theorem subsingleton_hom_seminormalizationObject_of_unique
-    (Y : SeminormalizationCategory (Spec (CommRingCat.of A))) :
+    (Y : SeminormalizationCategory (AlgebraicGeometry.Spec (CommRingCat.of A))) :
     Subsingleton (seminormalizationObject A ⟶ Y) := by
   obtain ⟨Z, e, hZ, huh, hres⟩ := exists_algSpec_iso_seminormalizationCategory A Y
   have := subsingleton_overHom_seminormalization A Z hZ
     (@Unique.instSubsingleton _ (h Z.unop huh hres))
   exact Equiv.subsingleton ((Iso.refl (seminormalizationObject A)).homCongr
-    (ObjectProperty.isoMk (P := IsSeminormalizationCandidate (Spec (CommRingCat.of A)))
+    (ObjectProperty.isoMk (P := IsSeminormalizationCandidate (AlgebraicGeometry.Spec (CommRingCat.of A)))
       (X := ⟨_, hZ⟩) (Y := Y) e)).symm
 
 include h in
 /-- **Stacks 0EUS**, conditionally on the ring-level universal property.  There is at least one
 morphism from the seminormalization of `A` to any seminormalization candidate over `Spec A`. -/
 theorem nonempty_hom_seminormalizationObject_of_unique
-    (Y : SeminormalizationCategory (Spec (CommRingCat.of A))) :
+    (Y : SeminormalizationCategory (AlgebraicGeometry.Spec (CommRingCat.of A))) :
     Nonempty (seminormalizationObject A ⟶ Y) := by
   obtain ⟨Z, e, hZ, huh, hres⟩ := exists_algSpec_iso_seminormalizationCategory A Y
   let _ := h Z.unop huh hres
-  exact ⟨ObjectProperty.homMk ((algSpec (CommRingCat.of A)).map
+  exact ⟨ObjectProperty.homMk ((AlgebraicGeometry.algSpec (CommRingCat.of A)).map
     (Quiver.Hom.op (default : (Z.unop : CommAlgCat (CommRingCat.of A)) ⟶
       Algebra.seminormalization A)) ≫ e.hom)⟩
 
@@ -194,7 +196,7 @@ Tag 0EUR: the seminormalization of `A` is an initial object of the category of u
 homeomorphisms onto `Spec A` which induce isomorphisms on all residue fields. -/
 def isInitial_seminormalizationObject_of_unique :
     IsInitial (seminormalizationObject A) :=
-  let : ∀ Y : SeminormalizationCategory (Spec (CommRingCat.of A)),
+  let : ∀ Y : SeminormalizationCategory (AlgebraicGeometry.Spec (CommRingCat.of A)),
       Unique (seminormalizationObject A ⟶ Y) := fun Y =>
     let := subsingleton_hom_seminormalizationObject_of_unique A h Y
     uniqueOfSubsingleton (nonempty_hom_seminormalizationObject_of_unique A h Y).some
@@ -207,9 +209,9 @@ fields is a filtered colimit of finitely presented such algebras, then the semin
 fields. -/
 def isInitial_seminormalizationObject_of_ind
     (hind : ∀ (B : Type u) [CommRing B] [Algebra A B],
-      UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A B))) →
+      UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) →
       Scheme.Hom.InducesResidueFieldIsomorphisms
-        (Spec.map (CommRingCat.ofHom (algebraMap A B))) →
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) →
       ObjectProperty.ind.{u} (IsFinitelyPresentedCandidateUnder A)
         (Under.mk (CommRingCat.ofHom (algebraMap A B)))) :
     IsInitial (seminormalizationObject A) :=
@@ -219,3 +221,4 @@ def isInitial_seminormalizationObject_of_ind
 end AlgebraicGeometry
 
 end
+end Stacks

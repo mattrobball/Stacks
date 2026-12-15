@@ -33,16 +33,18 @@ tested on a single set of choices.
 * [Stacks Project, Tag 06CK](https://stacks.math.columbia.edu/tag/06CK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.FiniteHilbert
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 𝒴 : StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS)}
   {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory} {d : ℕ} {P : Object B S hS 𝒳 𝒴 F d}
 
 /-- The structure morphism of the cover of a quintuple, read over its base, is the morphism to
@@ -60,8 +62,8 @@ theorem RelativeMapData.exists_iso_map_comp (D₁ D₂ : RelativeMapData P) :
   have hfib := hY.fiber_isGroupoid P.U
   have hu₁ := D₁.yUnit_over
   have hu₂ := D₂.yUnit_over
-  have : IsIso D₂.yUnit := Functor.isIso_of_fiber_isGroupoid hfib D₂.yUnit D₂.yUnit_over
-  have : IsIso D₁.yUnit := Functor.isIso_of_fiber_isGroupoid hfib D₁.yUnit D₁.yUnit_over
+  have : IsIso D₂.yUnit := CategoryTheory.Functor.isIso_of_fiber_isGroupoid hfib D₂.yUnit D₂.yUnit_over
+  have : IsIso D₁.yUnit := CategoryTheory.Functor.isIso_of_fiber_isGroupoid hfib D₁.yUnit D₁.yUnit_over
   let θ₀ : D₁.y.obj P.baseOver ≅ D₂.y.obj P.baseOver := asIso D₁.yUnit ≪≫ (asIso D₂.yUnit).symm
   have hb : (Over.map P.U.hom).obj (Over.mk (𝟙 P.U.left)) = P.U :=
     (Functor.congr_obj D₁.y_comp P.baseOver).symm.trans
@@ -78,7 +80,7 @@ theorem RelativeMapData.exists_iso_map_comp (D₁ D₂ : RelativeMapData P) :
   have hcover : θ.hom.app P.coverOver = D₁.α.hom ≫ D₂.α.inv := by
     have hc₂ : 𝒴.toBasedCategory.p.IsHomLift ((Over.map P.U.hom).map P.coverToBase)
         (D₂.y.map P.coverToBase) :=
-      Functor.isHomLift_map_of_comp_eq D₂.y_comp _ P.coverToBase
+      CategoryTheory.Functor.isHomLift_map_of_comp_eq D₂.y_comp _ P.coverToBase
     have : 𝒴.toBasedCategory.p.IsStronglyCartesian ((Over.map P.U.hom).map P.coverToBase)
         (D₂.y.map P.coverToBase) :=
       hY.isStronglyCartesian_homLift _ _
@@ -107,25 +109,25 @@ theorem RelativeMapData.exists_iso_map_comp (D₁ D₂ : RelativeMapData P) :
         relativeObj F D₂.y P.coverOver P.x P.x_over_coverOver D₂.α D₂.α_over := by
     rintro β hβ rfl
     rfl
-  refine ⟨TwoFibreProductOver.mapFstIsoPresheafIso θ hθ D₁.e D₂.e, ?_⟩
+  refine ⟨CategoryTheory.TwoFibreProductOver.mapFstIsoPresheafIso θ hθ D₁.e D₂.e, ?_⟩
   apply yonedaEquiv.injective
   rw [yonedaEquiv_comp]
-  change (TwoFibreProductOver.mapFstIsoPresheafIso θ hθ D₁.e D₂.e).hom.app (op P.coverOver)
+  change (CategoryTheory.TwoFibreProductOver.mapFstIsoPresheafIso θ hθ D₁.e D₂.e).hom.app (op P.coverOver)
       (yonedaEquiv (relativeMap F D₁.y D₁.e D₁.isAlgebraicSpace P.coverOver P.x
         P.x_over_coverOver D₁.α D₁.α_over).hom) =
     yonedaEquiv (relativeMap F D₂.y D₂.e D₂.isAlgebraicSpace P.coverOver P.x
         P.x_over_coverOver D₂.α D₂.α_over).hom
   rw [yonedaEquiv_relativeMap_hom, yonedaEquiv_relativeMap_hom]
-  refine (TwoFibreProductOver.mapFstIsoPresheafIso_hom_app_sectionOfObj θ hθ D₁.e D₂.e
+  refine (CategoryTheory.TwoFibreProductOver.mapFstIsoPresheafIso_hom_app_sectionOfObj θ hθ D₁.e D₂.e
     (relativeObj F D₁.y P.coverOver P.x P.x_over_coverOver D₁.α D₁.α_over) rfl).trans ?_
   have hobj := key ((θ.app P.coverOver).symm ≪≫ D₁.α)
-    ((TwoFibreProductOver.mapFstIso θ hθ).obj
+    ((CategoryTheory.TwoFibreProductOver.mapFstIso θ hθ).obj
       (relativeObj F D₁.y P.coverOver P.x P.x_over_coverOver D₁.α D₁.α_over)).vertical
     (Iso.ext hiso)
-  have hsec : ∀ (R R' : TwoFibreProductOver (Over.map P.U.hom) 𝒳.toBasedCategory.p
+  have hsec : ∀ (R R' : CategoryTheory.TwoFibreProductOver (Over.map P.U.hom) 𝒳.toBasedCategory.p
       𝒴.toBasedCategory.p D₂.y F.toFunctor) (hR : R = R') (h : R.x = P.coverOver)
-      (h' : R'.x = P.coverOver), PresheafOfCategories.sectionOfObj D₂.e R h =
-        PresheafOfCategories.sectionOfObj D₂.e R' h' := by
+      (h' : R'.x = P.coverOver), CategoryTheory.PresheafOfCategories.sectionOfObj D₂.e R h =
+        CategoryTheory.PresheafOfCategories.sectionOfObj D₂.e R' h' := by
     rintro R _ rfl h h'
     rfl
   exact hsec _ _ hobj _ _
@@ -147,3 +149,4 @@ theorem lciLocus_of_relativeMapData (D : RelativeMapData P)
 end AlgebraicGeometry.Stack.FiniteHilbert
 
 end
+end Stacks

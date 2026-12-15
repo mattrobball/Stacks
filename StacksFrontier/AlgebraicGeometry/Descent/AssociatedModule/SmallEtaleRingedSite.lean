@@ -120,26 +120,28 @@ naturality argument is the same, and is `AlgebraicGeometry.Scheme.Opens.topIso_i
 * [Stacks Project, Tag 03DU](https://stacks.math.columbia.edu/tag/03DU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.BigEtaleOver
+open scoped _root_.AlgebraicGeometry
 
 /-- An open subscheme of a scheme contained in a big étale site is contained in it. -/
-public theorem contains_opens (B : BigEtaleSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
-    (U : S.Opens) : B.Contains (U : Scheme.{u}) :=
+public theorem contains_opens (B : BigEtaleSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
+    (U : S.Opens) : B.Contains (U : AlgebraicGeometry.Scheme.{u}) :=
   Scheme.size_lt_of_isOpenImmersion U.ι hS
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An open of `S` as an object of the big étale category over `S`, via its open immersion. -/
 @[implicit_reducible]
 public def opensObj (U : S.Opens) : BigEtaleOver B S hS :=
   Over.mk (ObjectProperty.homMk
-    (X := B.obj (U : Scheme.{u}) (contains_opens B hS U)) U.ι)
+    (X := B.obj (U : AlgebraicGeometry.Scheme.{u}) (contains_opens B hS U)) U.ι)
 
 /-- The structure morphism of `opensObj B S hS U` is the open immersion `U.ι`. -/
 @[simp]
@@ -152,8 +154,8 @@ category over `S`. -/
 public noncomputable def opensHom {U V : S.Opens} (h : U ≤ V) :
     opensObj B S hS U ⟶ opensObj B S hS V :=
   Over.homMk (ObjectProperty.homMk
-    (X := B.obj (U : Scheme.{u}) (contains_opens B hS U))
-    (Y := B.obj (V : Scheme.{u}) (contains_opens B hS V)) (S.homOfLE h))
+    (X := B.obj (U : AlgebraicGeometry.Scheme.{u}) (contains_opens B hS U))
+    (Y := B.obj (V : AlgebraicGeometry.Scheme.{u}) (contains_opens B hS V)) (S.homOfLE h))
     (by
       apply ObjectProperty.hom_ext
       rw [ObjectProperty.FullSubcategory.comp_hom, opensObj_hom_hom, opensObj_hom_hom]
@@ -175,7 +177,7 @@ public theorem hom_hom_eq {Z : BigEtaleOver B S hS} {U : S.Opens}
 an open `U` as soon as the object has a morphism to `U`. -/
 public theorem range_le_of_hom {Z : BigEtaleOver B S hS} {U : S.Opens}
     (f : Z ⟶ opensObj B S hS U) : Set.range ⇑Z.hom.hom ⊆ (U : Set S) := by
-  rw [← Scheme.Opens.range_ι U]
+  rw [← AlgebraicGeometry.Scheme.Opens.range_ι U]
   rintro x ⟨y, rfl⟩
   exact ⟨f.left.hom y, by rw [hom_hom_eq B S hS f]; simp⟩
 
@@ -184,11 +186,11 @@ open `U` factors through `U`. -/
 public noncomputable def homOfRangeLe {Z : BigEtaleOver B S hS} (U : S.Opens)
     (h : Set.range ⇑Z.hom.hom ⊆ (U : Set S)) : Z ⟶ opensObj B S hS U :=
   Over.homMk (ObjectProperty.homMk
-      (IsOpenImmersion.lift U.ι Z.hom.hom (by rwa [Scheme.Opens.range_ι])))
+      (AlgebraicGeometry.IsOpenImmersion.lift U.ι Z.hom.hom (by rwa [AlgebraicGeometry.Scheme.Opens.range_ι])))
     (by
       apply ObjectProperty.hom_ext
       rw [ObjectProperty.FullSubcategory.comp_hom, opensObj_hom_hom]
-      exact IsOpenImmersion.lift_fac U.ι Z.hom.hom _)
+      exact AlgebraicGeometry.IsOpenImmersion.lift_fac U.ι Z.hom.hom _)
 
 /-- There is at most one morphism from an object of the big étale category over `S` to an open
 of `S`, the open immersion of that open being a monomorphism. -/
@@ -206,25 +208,26 @@ public noncomputable def opensToBigEtale : S.Opens ⥤ BigEtaleOver B S hS where
   map_id U := by
     apply Over.OverMorphism.ext; apply ObjectProperty.hom_ext
     rw [opensHom_left_hom, Over.id_left, ObjectProperty.FullSubcategory.id_hom,
-      Scheme.homOfLE_rfl]
+      AlgebraicGeometry.Scheme.homOfLE_rfl]
     rfl
   map_comp f g := by
     apply Over.OverMorphism.ext; apply ObjectProperty.hom_ext
     rw [opensHom_left_hom, Over.comp_left, ObjectProperty.FullSubcategory.comp_hom,
-      opensHom_left_hom, opensHom_left_hom, Scheme.homOfLE_homOfLE]
+      opensHom_left_hom, opensHom_left_hom, AlgebraicGeometry.Scheme.homOfLE_homOfLE]
 
 end AlgebraicGeometry.BigEtaleOver
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The small Zariski site inside the small étale site -/
 
 /-- An open of `S` is étale over `S`: its open immersion is étale. -/
 public theorem isEtaleOver_opensObj (U : S.Opens) :
     BigEtaleOver.IsEtaleOver B S hS (BigEtaleOver.opensObj B S hS U) :=
-  inferInstanceAs (Etale U.ι)
+  inferInstanceAs (AlgebraicGeometry.Etale U.ι)
 
 /-- An open of `S` as an object of the small étale site of `S`. -/
 @[implicit_reducible]
@@ -262,7 +265,7 @@ public theorem presieve₀_mem_precoverage_of_isOpenImmersion {X : SmallEtale B 
     (E : PreZeroHypercover.{u + 1} X)
     (hsurj : ∀ x : ↥((toScheme B S hS).obj X),
       ∃ i, x ∈ Set.range ⇑((E.map (toScheme B S hS)).f i))
-    (himm : ∀ i, IsOpenImmersion ((E.map (toScheme B S hS)).f i)) :
+    (himm : ∀ i, AlgebraicGeometry.IsOpenImmersion ((E.map (toScheme B S hS)).f i)) :
     E.presieve₀ ∈ precoverage B S hS X := by
   have hsmall : precoverage B S hS
       = (BigEtaleOver.precoverage B S hS).comap (inclusion B S hS) :=
@@ -275,16 +278,16 @@ public theorem presieve₀_mem_precoverage_of_isOpenImmersion {X : SmallEtale B 
     BigEtaleSite.mem_precoverage_iff]
   have het : IsEtaleCovering (κ := B.cutoff)
       ⟨_, (E.map (inclusion B S hS)).map (Over.forget (B.obj S hS))⟩ :=
-    (Scheme.presieve₀_mem_precoverage_iff _).mpr
+    (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).mpr
       ⟨fun x => hsurj x, fun i => by
         have := himm i
-        exact inferInstanceAs (Etale ((E.map (toScheme B S hS)).f i))⟩
+        exact inferInstanceAs (AlgebraicGeometry.Etale ((E.map (toScheme B S hS)).f i))⟩
   obtain ⟨W, hW, hcomb⟩ := B.exists_covering_rep _ het
   obtain ⟨W₀, F⟩ := W
   obtain ⟨hobj, hce⟩ := hcomb
   cases hobj
   dsimp only at hce
-  exact ⟨F, PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hce, hW⟩
+  exact ⟨F, CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hce, hW⟩
 
 /-- The covering family of the small étale site of `S` cut out by a covering sieve of the small
 Zariski site of `S`: the open immersions of the members of the sieve. -/
@@ -300,10 +303,10 @@ public theorem presieve₀_opensHypercover_mem_precoverage {U : S.Opens} (R : Si
     (hR : R ∈ Opens.grothendieckTopology ↥S U) :
     (opensHypercover B S hS R).presieve₀ ∈ precoverage B S hS (opensObj B S hS U) := by
   refine presieve₀_mem_precoverage_of_isOpenImmersion B S hS _ (fun x => ?_)
-    (fun i => inferInstanceAs (IsOpenImmersion (S.homOfLE (leOfHom i.down.2.val))))
+    (fun i => inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (S.homOfLE (leOfHom i.down.2.val))))
   obtain ⟨V, g, hg, hV⟩ := hR x.val x.property
   refine ⟨⟨⟨V, g, hg⟩⟩, ⟨⟨x.val, hV⟩, ?_⟩⟩
-  exact (Scheme.homOfLE_apply' (leOfHom g) x.val hV).trans (Subtype.ext rfl)
+  exact (AlgebraicGeometry.Scheme.homOfLE_apply' (leOfHom g) x.val hV).trans (Subtype.ext rfl)
 
 /-- **The small Zariski site of `S` is cover preserving into the small étale site of `S`.**  An
 open covering of an open `U` of `S` is a covering family of `U` in the small étale site, and the
@@ -391,7 +394,7 @@ public noncomputable def structureMap :
       (Opens.grothendieckTopology ↥S) (topology B S hS)).obj (structureSheaf B S hS) where
   hom :=
     { app := fun U => (CategoryTheory.forget₂ CommRingCat RingCat.{u}).map
-        (Scheme.Opens.topIso U.unop).inv
+        (AlgebraicGeometry.Scheme.Opens.topIso U.unop).inv
       naturality := fun U V h => by
         dsimp
         exact (((CategoryTheory.forget₂ CommRingCat RingCat.{u}).map_comp _ _).symm.trans
@@ -404,7 +407,7 @@ of `Scheme.Opens.topIso U.unop`. -/
 public theorem structureMap_hom_app (U : (S.Opens)ᵒᵖ) :
     (structureMap B S hS).hom.app U
       = (CategoryTheory.forget₂ CommRingCat RingCat.{u}).map
-          (Scheme.Opens.topIso U.unop).inv := rfl
+          (AlgebraicGeometry.Scheme.Opens.topIso U.unop).inv := rfl
 
 /-- The pushforward of presheaves of modules along the structure-sheaf comparison of the small
 étale site has a left adjoint. -/
@@ -458,3 +461,4 @@ public instance isIso_pullbackObjUnitToUnit :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

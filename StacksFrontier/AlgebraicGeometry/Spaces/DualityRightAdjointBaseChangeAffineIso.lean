@@ -39,6 +39,7 @@ morphisms out of the shifts of the generator `L(g')^*M` of `D_QCoh(𝒪_{X'})` (
   case (3) of Stacks 0E5I, `K` bounded below, `g` of finite Tor dimension and `Y` Noetherian.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.commShift_quasicoherentDerivedModulePullback
 attribute [local instance] AlgebraicGeometry.Space.commShift_quasicoherentDerivedPushforward
 attribute [local instance]
@@ -58,18 +59,19 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- `L(f')^*(𝒪_{Y'}[a]) ⊗^L G ≅ G[a]`: the pullback of a shift of the structure sheaf, tensored
 with `G`. -/
@@ -117,7 +119,7 @@ theorem isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_of_isIso
     (hg : IsAffineHom B S hS g.hom)
     (M : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property)
     (hM : RingedSite.IsPerfect (smallEtaleRingedSite B S hS X.obj X.property) M.obj)
-    (hMgen : (ObjectProperty.singleton M).IsWeakTriangulatedGenerator)
+    (hMgen : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton M)))
     (K : QuasicoherentDerivedCategory.{u, u} B S hS Y.obj Y.property)
     (hTr : IsIso (smallEtalePushforwardTrace hZ f hXqc hXqs hYqs M K))
     (hTr' : IsIso (smallEtalePushforwardTrace hZ f'
@@ -147,28 +149,28 @@ theorem isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_of_isIso
   have hρ' := isIso_smallEtaleDerivedPullbackSheafHomMap_of_isAffineHom g' hg' M.obj
     ((quasicoherentDerivedRightAdjoint hZ f hXqc hXqs hYqs).obj K).obj hM
     ((quasicoherentDerivedRightAdjoint hZ f hXqc hXqs hYqs).obj K).property
-  have hρA : IsIso (PullbackInternalHom.pullbackHomMap (smallEtaleDerivedTensor B S hS Y)
+  have hρA : IsIso (CategoryTheory.PullbackInternalHom.pullbackHomMap (smallEtaleDerivedTensor B S hS Y)
       (smallEtaleDerivedTensor B S hS Y') (smallEtaleDerivedPullbackTensorIso g)
       (smallEtaleDerivedSheafHom B S hS Y) (smallEtaleDerivedSheafHom B S hS Y')
       (smallEtaleDerivedTensorSheafHomAdjunction B S hS Y)
       (smallEtaleDerivedTensorSheafHomAdjunction B S hS Y')
       ((derivedModulePushforward B S hS f).obj M.obj) K.obj) :=
     (smallEtaleDerivedPullbackSheafHomMap_eq g _ _) ▸ hρ
-  have hρ'A : IsIso (PullbackInternalHom.pullbackHomMap (smallEtaleDerivedTensor B S hS X)
+  have hρ'A : IsIso (CategoryTheory.PullbackInternalHom.pullbackHomMap (smallEtaleDerivedTensor B S hS X)
       (smallEtaleDerivedTensor B S hS X') (smallEtaleDerivedPullbackTensorIso g')
       (smallEtaleDerivedSheafHom B S hS X) (smallEtaleDerivedSheafHom B S hS X')
       (smallEtaleDerivedTensorSheafHomAdjunction B S hS X)
       (smallEtaleDerivedTensorSheafHomAdjunction B S hS X') M.obj
       ((quasicoherentDerivedRightAdjoint hZ f hXqc hXqs hYqs).obj K).obj) :=
     (smallEtaleDerivedPullbackSheafHomMap_eq g' _ _) ▸ hρ'
-  have hTrA : IsIso (InternalHomTrace.pushforwardTrace (smallEtaleDerivedModuleAdjunction B S hS f)
+  have hTrA : IsIso (CategoryTheory.InternalHomTrace.pushforwardTrace (smallEtaleDerivedModuleAdjunction B S hS f)
       (smallEtaleDerivedTensor B S hS X) (smallEtaleDerivedTensor B S hS Y)
       (smallEtaleDerivedPullbackTensorIso f).hom (smallEtaleDerivedSheafHom B S hS X)
       (smallEtaleDerivedSheafHom B S hS Y)
       (smallEtaleDerivedTensorSheafHomAdjunction B S hS X)
       (smallEtaleDerivedTensorSheafHomAdjunction B S hS Y) M.obj
       ((squareAdjF hZ hXqc hXqs hYqs).counit.app K).hom) := hTr
-  have hTr'A : IsIso (InternalHomTrace.pushforwardTrace
+  have hTr'A : IsIso (CategoryTheory.InternalHomTrace.pushforwardTrace
       (smallEtaleDerivedModuleAdjunction B S hS f')
       (smallEtaleDerivedTensor B S hS X') (smallEtaleDerivedTensor B S hS Y')
       (smallEtaleDerivedPullbackTensorIso f').hom (smallEtaleDerivedSheafHom B S hS X')
@@ -190,16 +192,16 @@ theorem isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_of_isIso
   -- the generator `L(g')^*M` of `D_QCoh(𝒪_{X'})`
   let G := (quasicoherentDerivedModulePullback g').obj M
   have := (quasicoherentDerivedModuleAdjunction B S hS g' hg'qc hg'qs).left_adjoint_additive
-  have hgen : (ObjectProperty.singleton G).IsWeakTriangulatedGenerator :=
-    ObjectProperty.isWeakTriangulatedGenerator_singleton_map_of_reflects_isZero
+  have hgen : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton G)) :=
+    CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_singleton_map_of_reflects_isZero
       (quasicoherentDerivedModuleAdjunction B S hS g' hg'qc hg'qs)
       (fun E hE => (isZero_quasicoherentDerivedPushforward_obj_iff_of_isAffineHom g' hg'qc hg'qs
         hg' E).1 hE) hMgen
-  refine Pretriangulated.isIso_of_generator_hom_bijective G hgen _ fun P hP => ?_
+  refine CategoryTheory.Pretriangulated.isIso_of_generator_hom_bijective G hgen _ fun P hP => ?_
   obtain ⟨Y₀, a, e, hY₀⟩ := hP
   rw [ObjectProperty.singleton_iff] at hY₀
   subst hY₀
-  have hD := InternalHomTrace.bijective_comp_of_isIso_map
+  have hD := CategoryTheory.InternalHomTrace.bijective_comp_of_isIso_map
     ((smallEtaleDerivedModuleAdjunction B S hS f').comp
       (smallEtaleDerivedTensorSheafHomAdjunction B S hS X' G.obj)) _ h₂
     ((structureDerived Y')⟦a⟧)
@@ -228,11 +230,11 @@ end Square
 /-- A quasi-compact quasi-separated algebraic space has a perfect weak generator of
 `D_QCoh(𝒪_X)`. -/
 private theorem exists_isPerfect_isWeakTriangulatedGenerator_of_qcqs
-    (hZ : B.Contains (⊤_ Scheme.{u})) (X : AlgebraicSpaces B S hS)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (X : AlgebraicSpaces B S hS)
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj) :
     ∃ G : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property,
       RingedSite.IsPerfect (smallEtaleRingedSite B S hS X.obj X.property) G.obj ∧
-        (ObjectProperty.singleton G).IsWeakTriangulatedGenerator := by
+        (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton G)) := by
   obtain ⟨G, hGc, hG⟩ := exists_isCompactObject_isWeakTriangulatedGenerator_of_qcqs B S hS hZ X
     hXqc hXqs
   exact ⟨G, (isCompactObject_iff_isPerfect X hXqc hXqs G).1 hGc, hG⟩
@@ -303,8 +305,8 @@ with rings `R ⟶ R'` of finite Tor dimension, `U` Noetherian, and consider a ca
 perfect generator `M`, `Rf_*M` is pseudo-coherent (Stacks 08GK, 08IK) and Stacks 0GG4 (2),
 Stacks 0E4Q (3) apply. -/
 theorem isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_of_hasFiniteTorDimensionRingHom
-    {U' U : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (g₀ : U' ⟶ U)
+    {U' U : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (g₀ : U' ⟶ U)
     {X X' : AlgebraicSpaces B S hS} {f : X ⟶ ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩}
     {f' : X' ⟶ ⟨yoneda.obj U', isAlgebraicSpace_yoneda B S hS U'⟩} {g' : X' ⟶ X}
     (sq : IsPullback g' f' f (representedSpaceMap B S hS g₀)) (hf : IsProper B S hS f.hom)
@@ -371,3 +373,4 @@ theorem isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_of_hasFiniteTorD
 end AlgebraicGeometry.Space
 
 end
+end Stacks

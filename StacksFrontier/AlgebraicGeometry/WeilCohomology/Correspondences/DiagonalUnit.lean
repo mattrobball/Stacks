@@ -182,7 +182,7 @@ not yet constructed. -/
 def DiagonalClassFamily.ProperIntersectionFormula {k : Type u} [Field k]
     (Δ : DiagonalClassFamily k) : Prop :=
   ∀ {W V₁ V₂ : Scheme.{u}} (sW : W ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sW]
-    [Smooth sW] [IsSeparated sW] (N : ℕ) (hN : RelativeDimension sW N) (i₁ : V₁ ⟶ W)
+    [Smooth sW] [IsSeparated sW] (N : ℕ) (hN : AlgebraicGeometry.RelativeDimension sW N) (i₁ : V₁ ⟶ W)
     [IsClosedImmersion i₁] (i₂ : V₂ ⟶ W) [IsClosedImmersion i₂] (n₁ n₂ d : ℤ)
     (hd : n₁ + n₂ - N = d),
     (∀ T : irreducibleComponents V₁, deltaDimension (fieldChowSituation k) (i₁ ≫ sW)
@@ -362,7 +362,7 @@ of `T` has delta-dimension `m` then every irreducible component of `P` has delta
 `m + r` (Stacks 02R8). -/
 theorem deltaDimension_irreducibleComponent_of_flat {C : ChowSituation.{u}} {P T : Scheme.{u}}
     (g : P ⟶ T) [LocallyOfFiniteType g] [Flat g] (q : T ⟶ C.S) [LocallyOfFiniteType q] (r : ℕ)
-    (hg : RelativeDimension g r) {m : ℤ}
+    (hg : AlgebraicGeometry.RelativeDimension g r) {m : ℤ}
     (hT : ∀ V : irreducibleComponents T,
       deltaDimension C q ⟨V, V.property.1, isClosed_of_mem_irreducibleComponents _ V.property⟩ = m)
     (W : irreducibleComponents P) :
@@ -385,7 +385,7 @@ theorem schemeDeltaDimension_le_of_forall_irreducibleComponent {C : ChowSituatio
 delta-dimension `e`. -/
 theorem deltaDimension_irreducibleComponent_of_relativeDimension (k : Type u) [Field k]
     {T : Scheme.{u}} (q : T ⟶ Spec (.of k)) [LocallyOfFiniteType q] (e : ℕ)
-    (hq : RelativeDimension q e) (V : irreducibleComponents T) :
+    (hq : AlgebraicGeometry.RelativeDimension q e) (V : irreducibleComponents T) :
     deltaDimension (fieldChowSituation k) q
       ⟨V, V.property.1, isClosed_of_mem_irreducibleComponents _ V.property⟩ = e := by
   refine relativeDimension_of_mem_irreducibleComponents_of_relativeDimension k q e hq _ ?_
@@ -398,9 +398,9 @@ theorem isCohenMacaulayLocalRing_stalk_of_smooth (k : Type u) [Field k] {T : Sch
     (q : T ⟶ Spec (.of k)) [Smooth q] (t : T) :
     letI : IsLocallyNoetherian T := LocallyOfFiniteType.isLocallyNoetherian q
     IsCohenMacaulayLocalRing (T.presheaf.stalk t) :=
-  (Scheme.Hom.isCohenMacaulayAt_iff_of_field k q t).mp
-    (((isCohenMacaulay_iff_flat_and_fibers q _).mpr
-      ⟨inferInstance, isCohenMacaulay_fiber_of_smooth q⟩) t)
+  (AlgebraicGeometry.Scheme.Hom.isCohenMacaulayAt_iff_of_field k q t).mp
+    (((AlgebraicGeometry.isCohenMacaulay_iff_flat_and_fibers q _).mpr
+      ⟨inferInstance, AlgebraicGeometry.isCohenMacaulay_fiber_of_smooth q⟩) t)
 
 /-- Along a smooth morphism `g : P ⟶ T` of schemes locally of finite type over a field, the local
 ring of `P` at a point is Cohen–Macaulay as soon as the local ring of `T` at its image is. -/
@@ -433,7 +433,7 @@ most `n` to the class of its scheme-theoretic inverse image (Stacks 02RB). -/
 theorem flatPullbackChow_mk_cycleAssociatedToClosedSubscheme {C : ChowSituation.{u}}
     {X' X V : Scheme.{u}} (sX' : X' ⟶ C.S) [LocallyOfFiniteType sX'] (sX : X ⟶ C.S)
     [LocallyOfFiniteType sX] (q : X' ⟶ X) [LocallyOfFiniteType q] [Flat q]
-    (hbase : q ≫ sX = sX') (r : ℕ) (hq : RelativeDimension q r) (i : V ⟶ X)
+    (hbase : q ≫ sX = sX') (r : ℕ) (hq : AlgebraicGeometry.RelativeDimension q r) (i : V ⟶ X)
     [IsClosedImmersion i] (n : ℤ) (hV : schemeDeltaDimension C (i ≫ sX) ≤ (n : EInt))
     (hfac : FlatPullbackFactorsThroughRationalEquivalence C sX' sX q hbase r hq n) :
     flatPullbackChow C sX' sX q hbase r hq n hfac
@@ -450,8 +450,8 @@ sense of `Stacks.WeilCohomology.DiagonalClassFamily.ProperIntersectionFormula`, 
 of diagonal classes satisfying that formula the class `pr₁₂^*[A] · pr₂₃^*[B]` is the class of the
 scheme-theoretic intersection `pr₁₂⁻¹(A) ∩ pr₂₃⁻¹(B)`. -/
 theorem compositionCycle_closedSubscheme
-    (hΔ : Δ.ProperIntersectionFormula) {d e f : ℕ} (hX : RelativeDimension sX d)
-    (hY : RelativeDimension sY e) (hZ : RelativeDimension sZ f) (r s : ℤ) {A B : Scheme.{u}}
+    (hΔ : Δ.ProperIntersectionFormula) {d e f : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hY : AlgebraicGeometry.RelativeDimension sY e) (hZ : AlgebraicGeometry.RelativeDimension sZ f) (r s : ℤ) {A B : Scheme.{u}}
     (a : A ⟶ Limits.pullback sX sY) [IsClosedImmersion a] (b : B ⟶ Limits.pullback sY sZ)
     [IsClosedImmersion b]
     (ha : schemeDeltaDimension (fieldChowSituation k) (a ≫ prodBase sX sY) ≤
@@ -500,7 +500,7 @@ scheme-theoretic intersection `pr₁₂⁻¹(A) ∩ pr₂₃⁻¹(B)`, and the C
 to `pr₁₂⁻¹(A)` and `pr₂₃⁻¹(B)`, which are smooth over `A` and `B`. -/
 theorem DiagonalClassFamily.ProperIntersectionFormula.compositionInt_closedSubscheme
     {Δ : DiagonalClassFamily k} (hΔ : Δ.ProperIntersectionFormula) [IsProper sY] {d e f : ℕ}
-    (hX : RelativeDimension sX d) (hY : RelativeDimension sY e) (hZ : RelativeDimension sZ f)
+    (hX : AlgebraicGeometry.RelativeDimension sX d) (hY : AlgebraicGeometry.RelativeDimension sY e) (hZ : AlgebraicGeometry.RelativeDimension sZ f)
     (r s : ℤ) {A B : Scheme.{u}} (a : A ⟶ Limits.pullback sX sY) [IsClosedImmersion a]
     (b : B ⟶ Limits.pullback sY sZ) [IsClosedImmersion b]
     [IsClosedImmersion (compositionFibre.toProduct a b)]
@@ -658,7 +658,7 @@ theorem eq_genericPoint_of_relativeDimension_eq {C : ChowSituation.{u}} {T : Sch
 maximal relative dimension is Cohen–Macaulay: the point is the generic point, where the local
 ring is the function field. -/
 theorem isCohenMacaulayLocalRing_stalk_of_relativeDimension_eq (k : Type u) [Field k]
-    {T : Scheme.{u}} [IsIntegral T] (q : T ⟶ Spec (.of k)) [LocallyOfFiniteType q] {t : T}
+    {T : Scheme.{u}} [AlgebraicGeometry.IsIntegral T] (q : T ⟶ Spec (.of k)) [LocallyOfFiniteType q] {t : T}
     (h : relativeDimension (fieldChowSituation k).dimensionFunction q t =
       relativeDimension (fieldChowSituation k).dimensionFunction q (genericPoint T)) :
     letI : IsLocallyNoetherian T := LocallyOfFiniteType.isLocallyNoetherian q
@@ -687,8 +687,8 @@ subscheme `Z ⊆ X × Y` of delta-dimension `e - s`, the composition of `[Z]` wi
 diagonal of `X` is `[Z]`. The intersection `Δ × Y ∩ X × Z` is the image of `Z` under
 `(Δ, 1) : X × Y ⟶ X × X × Y`, and `pr₁₃` maps it isomorphically onto `Z`. -/
 theorem DiagonalClassFamily.ProperIntersectionFormula.compositionInt_graph_id_mk
-    (hΔ : Δ.ProperIntersectionFormula) [IsProper sX] {d e : ℕ} (hX : RelativeDimension sX d)
-    (hY : RelativeDimension sY e) (s : ℤ) {V : Scheme.{u}} [IsIntegral V]
+    (hΔ : Δ.ProperIntersectionFormula) [IsProper sX] {d e : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hY : AlgebraicGeometry.RelativeDimension sY e) (s : ℤ) {V : Scheme.{u}} [AlgebraicGeometry.IsIntegral V]
     (i : V ⟶ Limits.pullback sX sY) [IsClosedImmersion i]
     (hV : schemeDeltaDimension (fieldChowSituation k) (i ≫ prodBase sX sY) =
       (((e : ℤ) - s : ℤ) : EInt)) :
@@ -735,8 +735,8 @@ theorem DiagonalClassFamily.ProperIntersectionFormula.compositionInt_graph_id_mk
 subscheme `Z ⊆ X × Y` of delta-dimension `e - r`, the composition of the class of the diagonal of
 `Y` with `[Z]` is `[Z]`. -/
 theorem DiagonalClassFamily.ProperIntersectionFormula.compositionInt_mk_graph_id
-    (hΔ : Δ.ProperIntersectionFormula) [IsProper sY] {d e : ℕ} (hX : RelativeDimension sX d)
-    (hY : RelativeDimension sY e) (r : ℤ) {V : Scheme.{u}} [IsIntegral V]
+    (hΔ : Δ.ProperIntersectionFormula) [IsProper sY] {d e : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hY : AlgebraicGeometry.RelativeDimension sY e) (r : ℤ) {V : Scheme.{u}} [AlgebraicGeometry.IsIntegral V]
     (i : V ⟶ Limits.pullback sX sY) [IsClosedImmersion i]
     (hV : schemeDeltaDimension (fieldChowSituation k) (i ≫ prodBase sX sY) =
       (((e : ℤ) - r : ℤ) : EInt)) :
@@ -784,8 +784,8 @@ theorem DiagonalClassFamily.ProperIntersectionFormula.compositionInt_mk_graph_id
 intersection `Γ_f × Z ∩ X × Γ_g` is the image of `(f ∘ g, g, 1) : Z ⟶ X × Y × Z`, which `pr₁₃`
 maps isomorphically onto `Γ_{f ∘ g}`. -/
 theorem DiagonalClassFamily.ProperIntersectionFormula.compositionInt_graph_graph
-    (hΔ : Δ.ProperIntersectionFormula) [IsProper sY] {d e n : ℕ} (hX : RelativeDimension sX d)
-    (hY : RelativeDimension sY e) (hZ : RelativeDimension sZ n) (f : Y ⟶ X) (hf : f ≫ sX = sY)
+    (hΔ : Δ.ProperIntersectionFormula) [IsProper sY] {d e n : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hY : AlgebraicGeometry.RelativeDimension sY e) (hZ : AlgebraicGeometry.RelativeDimension sZ n) (f : Y ⟶ X) (hf : f ≫ sX = sY)
     (g : Z ⟶ Y) (hg : g ≫ sY = sZ) :
     compositionInt k sX sY sZ Δ hX hY hZ 0 0
         (QuotientAddGroup.mk (cycleAssociatedToClosedSubscheme (fieldChowSituation k)
@@ -859,7 +859,7 @@ proper-intersection formula, composing a class `c ∈ CH_{e-s}(X × Y)` with the
 diagonal of `X` returns `c`. -/
 theorem DiagonalClassFamily.ProperIntersectionFormula.compositionInt_graph_id
     (hΔ : Δ.ProperIntersectionFormula) [IsProper sX] [QuasiCompact sY] {d e : ℕ}
-    (hX : RelativeDimension sX d) (hY : RelativeDimension sY e) (s : ℤ)
+    (hX : AlgebraicGeometry.RelativeDimension sX d) (hY : AlgebraicGeometry.RelativeDimension sY e) (s : ℤ)
     (c : chowGroup (fieldChowSituation k) (prodBase sX sY) ((e : ℤ) - s)) :
     compositionInt k sX sX sY Δ hX hX hY 0 s
         (QuotientAddGroup.mk (cycleAssociatedToClosedSubscheme (fieldChowSituation k)
@@ -886,7 +886,7 @@ proper-intersection formula, composing the class of the diagonal of `Y` with a c
 `c ∈ CH_{e-r}(X × Y)` returns `c`. -/
 theorem DiagonalClassFamily.ProperIntersectionFormula.compositionInt_id_graph
     (hΔ : Δ.ProperIntersectionFormula) [QuasiCompact sX] [IsProper sY] {d e : ℕ}
-    (hX : RelativeDimension sX d) (hY : RelativeDimension sY e) (r : ℤ)
+    (hX : AlgebraicGeometry.RelativeDimension sX d) (hY : AlgebraicGeometry.RelativeDimension sY e) (r : ℤ)
     (c : chowGroup (fieldChowSituation k) (prodBase sX sY) ((e : ℤ) - r)) :
     compositionInt k sX sY sY Δ hX hY hY r 0 c
         (QuotientAddGroup.mk (cycleAssociatedToClosedSubscheme (fieldChowSituation k)
@@ -918,7 +918,7 @@ family is shown to satisfy `Stacks.WeilCohomology.DiagonalClassFamily.ProperInte
 (Stacks 0FFD); that instance is pending, as the canonical family is not yet constructed. -/
 theorem DiagonalClassFamily.ProperIntersectionFormula.composition_graph_id
     (hΔ : Δ.ProperIntersectionFormula) [IsProper sX] [QuasiCompact sY] {d e : ℕ}
-    (hX : RelativeDimension sX d) (hY : RelativeDimension sY e) (s : ℤ)
+    (hX : AlgebraicGeometry.RelativeDimension sX d) (hY : AlgebraicGeometry.RelativeDimension sY e) (s : ℤ)
     (c : Correspondence (fieldChowSituation k) sX sY e s) :
     composition k sX sX sY Δ hX hX hY 0 s
         (graphCorrespondence sX sX (𝟙 X) (Category.id_comp sX) d) c =
@@ -940,7 +940,7 @@ family is shown to satisfy `Stacks.WeilCohomology.DiagonalClassFamily.ProperInte
 (Stacks 0FFD); that instance is pending, as the canonical family is not yet constructed. -/
 theorem DiagonalClassFamily.ProperIntersectionFormula.composition_id_graph
     (hΔ : Δ.ProperIntersectionFormula) [QuasiCompact sX] [IsProper sY] {d e : ℕ}
-    (hX : RelativeDimension sX d) (hY : RelativeDimension sY e) (r : ℤ)
+    (hX : AlgebraicGeometry.RelativeDimension sX d) (hY : AlgebraicGeometry.RelativeDimension sY e) (r : ℤ)
     (c : Correspondence (fieldChowSituation k) sX sY e r) :
     composition k sX sY sY Δ hX hY hY r 0 c
         (graphCorrespondence sY sY (𝟙 Y) (Category.id_comp sY) e) =
@@ -961,8 +961,8 @@ This is the statement of the source for the canonical family of diagonal classes
 family is shown to satisfy `Stacks.WeilCohomology.DiagonalClassFamily.ProperIntersectionFormula`
 (Stacks 0FFD); that instance is pending, as the canonical family is not yet constructed. -/
 theorem DiagonalClassFamily.ProperIntersectionFormula.composition_graph_graph
-    (hΔ : Δ.ProperIntersectionFormula) [IsProper sY] {d e n : ℕ} (hX : RelativeDimension sX d)
-    (hY : RelativeDimension sY e) (hZ : RelativeDimension sZ n) (f : Y ⟶ X) (hf : f ≫ sX = sY)
+    (hΔ : Δ.ProperIntersectionFormula) [IsProper sY] {d e n : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hY : AlgebraicGeometry.RelativeDimension sY e) (hZ : AlgebraicGeometry.RelativeDimension sZ n) (f : Y ⟶ X) (hf : f ≫ sX = sY)
     (g : Z ⟶ Y) (hg : g ≫ sY = sZ) :
     composition k sX sY sZ Δ hX hY hZ 0 0 (graphCorrespondence sX sY f hf e)
         (graphCorrespondence sY sZ g hg n) =
@@ -1125,7 +1125,7 @@ the source's proof of Stacks 0FFD through Stacks 0FEA and Stacks 045J. -/
 theorem DiagonalClassFamily.ProperIntersectionFormula.of_capRegularFormula {k : Type u} [Field k]
     (Δ : DiagonalClassFamily k)
     (hΔ : ∀ {W : Scheme.{u}} (sW : W ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sW]
-      [Smooth sW] [IsSeparated sW] (N : ℕ) (hN : RelativeDimension sW N) (n : ℤ),
+      [Smooth sW] [IsSeparated sW] (N : ℕ) (hN : AlgebraicGeometry.RelativeDimension sW N) (n : ℤ),
       (Δ sW N hN).CapRegularFormula (fieldChowSituation k) (fieldGysinSystem k) sW
         (selfProductStructure (fieldChowSituation k) sW) (pullback.diagonal sW)
         (diagonal_comp_selfProductStructure (fieldChowSituation k) sW) N n) :

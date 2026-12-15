@@ -34,15 +34,17 @@ twists `tw ≫ P(g(I(ε)))` and `tw' ≫ P_Z(g'(ε))` built from a map `ε : X �
 * [Stacks Project, Tag 03UG](https://stacks.math.columbia.edu/tag/03UG), Step 8.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.FilteredDerived
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.FilteredDerived
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u v u₁ v₁
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 section IsoInvariance
 
@@ -278,3 +280,4 @@ end TwistedBaseChangeTrace
 end CategoryTheory.Functor
 
 end
+end Stacks

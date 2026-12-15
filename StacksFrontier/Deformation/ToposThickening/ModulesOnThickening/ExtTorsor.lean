@@ -56,15 +56,17 @@ of an inverse is used.
 * [Stacks Project, Tag 08ME](https://stacks.math.columbia.edu/tag/08ME)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe e v u v' u'
 
 namespace CategoryTheory
 
 namespace ShortComplex.ShortExact
+open scoped _root_.CategoryTheory.ShortComplex _root_.CategoryTheory.ShortComplex.ShortExact
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -115,7 +117,7 @@ lemma exists_hom_of_extClass_eq {A B D E T : C} {f : A ⟶ E} {g : E ⟶ B} {w :
     ∃ v : E ⟶ T, f ≫ v = f' ∧ v ≫ g' = g ≫ β := by
   let P := ShortComplex.mk (pullback.lift f' (0 : A ⟶ B) (by simp [w']))
     (pullback.snd g' β) (pullback.lift_snd _ _ _)
-  have hP : P.ShortExact := hT.shortExact_pullbackSnd β
+  have hP : P.ShortExact := (CategoryTheory.ShortComplex.ShortExact.shortExact_pullbackSnd hT β)
   have hp : hP.extClass = (Abelian.Ext.mk₀ β).comp hT.extClass (zero_add 1) := by
     have hnat := hP.extClass_naturality hT
       { τ₁ := 𝟙 A, τ₂ := pullback.fst g' β, τ₃ := β
@@ -133,6 +135,7 @@ lemma exists_hom_of_extClass_eq {A B D E T : C} {f : A ⟶ E} {g : E ⟶ B} {w :
 end ShortComplex.ShortExact
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u} [Category.{v, u} C] [Abelian C] [HasExt.{e} C]
   {D : Type u'} [Category.{v', u'} D] [Abelian D] [HasExt.{e} D]
@@ -213,6 +216,7 @@ end Functor
 end CategoryTheory
 
 namespace AddTorsor
+open scoped _root_.AddTorsor
 
 /-- **A translate of the range of an injective additive map is a torsor.** If a predicate `P` on
 `B` cuts out `b + range f` for an injective `f : A →+ B`, then `{x // P x}` is a torsor under
@@ -266,3 +270,4 @@ noncomputable def ofAddMonoidHomTranslate {A B : Type*} [AddCommGroup A] [AddCom
 end AddTorsor
 
 end
+end Stacks

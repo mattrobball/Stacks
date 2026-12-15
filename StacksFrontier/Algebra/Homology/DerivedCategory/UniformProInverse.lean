@@ -51,46 +51,48 @@ triangles `X_n ⟶ Y_n ⟶ C_n ⟶ X_n[1]` turn this into uniform inverses.
 * [Stacks Project, Tag 08Q2](https://stacks.math.columbia.edu/tag/08Q2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits Pretriangulated Opposite CategoryTheory.InverseSequence
+open _root_.CategoryTheory Limits Pretriangulated Opposite CategoryTheory.InverseSequence
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 universe w v u v' u'
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜] [HasDerivedCategory.{w} 𝒜]
 
-open TStructure
+open _root_.DerivedCategory.TStructure
 
 /-! ### Morphisms and truncations -/
 
 /-- A map of complexes vanishing on `H^d` vanishes on `H^d` in the derived category. -/
 theorem homologyFunctor_map_Q_map_eq_zero {K L : CochainComplex 𝒜 ℤ} (f : K ⟶ L) (d : ℤ)
     (hf : HomologicalComplex.homologyMap f d = 0) :
-    (homologyFunctor 𝒜 d).map (Q.map f) = 0 := by
-  refine (cancel_mono ((homologyFunctorFactors 𝒜 d).hom.app L)).1 ?_
-  rw [homologyFunctorFactors_hom_naturality, hf, zero_comp]
+    (_root_.DerivedCategory.homologyFunctor 𝒜 d).map (_root_.DerivedCategory.Q.map f) = 0 := by
+  refine (cancel_mono ((_root_.DerivedCategory.homologyFunctorFactors 𝒜 d).hom.app L)).1 ?_
+  rw [_root_.DerivedCategory.homologyFunctorFactors_hom_naturality, hf, zero_comp]
   exact comp_zero
 
 /-- A morphism between two objects of `D(𝒜)` concentrated in the degree `n` vanishes as soon as
 it vanishes on `H^n`: both are single complexes, and the single functor is fully faithful. -/
 theorem eq_zero_of_isGE_of_isLE {S T : DerivedCategory 𝒜} (n : ℤ) [S.IsGE n] [S.IsLE n]
-    [T.IsGE n] [T.IsLE n] (f : S ⟶ T) (hf : (homologyFunctor 𝒜 n).map f = 0) : f = 0 := by
-  obtain ⟨A, ⟨e⟩⟩ := exists_iso_singleFunctor_obj_of_isGE_of_isLE S n
-  obtain ⟨B, ⟨e'⟩⟩ := exists_iso_singleFunctor_obj_of_isGE_of_isLE T n
-  obtain ⟨g, hg⟩ := (singleFunctor 𝒜 n).map_surjective (e.inv ≫ f ≫ e'.hom)
+    [T.IsGE n] [T.IsLE n] (f : S ⟶ T) (hf : (_root_.DerivedCategory.homologyFunctor 𝒜 n).map f = 0) : f = 0 := by
+  obtain ⟨A, ⟨e⟩⟩ := _root_.DerivedCategory.exists_iso_singleFunctor_obj_of_isGE_of_isLE S n
+  obtain ⟨B, ⟨e'⟩⟩ := _root_.DerivedCategory.exists_iso_singleFunctor_obj_of_isGE_of_isLE T n
+  obtain ⟨g, hg⟩ := (_root_.DerivedCategory.singleFunctor 𝒜 n).map_surjective (e.inv ≫ f ≫ e'.hom)
   have hg0 : g = 0 := by
-    have h := NatIso.naturality_2 (singleFunctorCompHomologyFunctorIso 𝒜 n) g
-    have h0 : (homologyFunctor 𝒜 n).map ((singleFunctor 𝒜 n).map g) = 0 := by
+    have h := NatIso.naturality_2 (_root_.DerivedCategory.singleFunctorCompHomologyFunctorIso 𝒜 n) g
+    have h0 : (_root_.DerivedCategory.homologyFunctor 𝒜 n).map ((_root_.DerivedCategory.singleFunctor 𝒜 n).map g) = 0 := by
       rw [hg, Functor.map_comp, Functor.map_comp, hf, zero_comp, comp_zero]
     rw [Functor.comp_map, h0] at h
-    have hg' : g = (singleFunctorCompHomologyFunctorIso 𝒜 n).inv.app A ≫
-        ((singleFunctorCompHomologyFunctorIso 𝒜 n).hom.app A ≫ (𝟭 𝒜).map g ≫
-          (singleFunctorCompHomologyFunctorIso 𝒜 n).inv.app B) ≫
-        (singleFunctorCompHomologyFunctorIso 𝒜 n).hom.app B := by simp
+    have hg' : g = (_root_.DerivedCategory.singleFunctorCompHomologyFunctorIso 𝒜 n).inv.app A ≫
+        ((_root_.DerivedCategory.singleFunctorCompHomologyFunctorIso 𝒜 n).hom.app A ≫ (𝟭 𝒜).map g ≫
+          (_root_.DerivedCategory.singleFunctorCompHomologyFunctorIso 𝒜 n).inv.app B) ≫
+        (_root_.DerivedCategory.singleFunctorCompHomologyFunctorIso 𝒜 n).hom.app B := by simp
     rw [hg', h, zero_comp, comp_zero]
-  have hf' : f = e.hom ≫ (singleFunctor 𝒜 n).map g ≫ e'.inv := by
+  have hf' : f = e.hom ≫ (_root_.DerivedCategory.singleFunctor 𝒜 n).map g ≫ e'.inv := by
     rw [hg]
     simp
   rw [hf', hg0, Functor.map_zero, zero_comp, comp_zero]
@@ -98,23 +100,23 @@ theorem eq_zero_of_isGE_of_isLE {S T : DerivedCategory 𝒜} (n : ℤ) [S.IsGE n
 /-- A morphism `f : X ⟶ Y` with `X` without cohomology above `n` and `H^n(f) = 0` is killed by
 the truncation `Y ⟶ τ_{≥ n} Y`. -/
 theorem comp_truncGEπ_eq_zero {X Y : DerivedCategory 𝒜} (n : ℤ) [X.IsLE n] (f : X ⟶ Y)
-    (hf : (homologyFunctor 𝒜 n).map f = 0) : f ≫ (t.truncGEπ n).app Y = 0 := by
+    (hf : (_root_.DerivedCategory.homologyFunctor 𝒜 n).map f = 0) : f ≫ (t.truncGEπ n).app Y = 0 := by
   rw [← t.truncGEπ_naturality]
   suffices h : (t.truncGE n).map f = 0 by rw [h, comp_zero]
-  have hiso : IsIso ((homologyFunctor 𝒜 n).map ((t.truncGEπ n).app X)) :=
+  have hiso : IsIso ((_root_.DerivedCategory.homologyFunctor 𝒜 n).map ((t.truncGEπ n).app X)) :=
     isIso_homologyFunctor_map_truncGEπ n n le_rfl X
-  have hw : (homologyFunctor 𝒜 n).map ((t.truncGE n).map f) = 0 := by
-    rw [← cancel_epi ((homologyFunctor 𝒜 n).map ((t.truncGEπ n).app X)), comp_zero,
+  have hw : (_root_.DerivedCategory.homologyFunctor 𝒜 n).map ((t.truncGE n).map f) = 0 := by
+    rw [← cancel_epi ((_root_.DerivedCategory.homologyFunctor 𝒜 n).map ((t.truncGEπ n).app X)), comp_zero,
       ← Functor.map_comp, t.truncGEπ_naturality, Functor.map_comp, hf, zero_comp]
   let w' := t.liftTruncLT ((t.truncGE n).map f) n (n + 1) rfl
   have hw' : w' ≫ (t.truncLTι (n + 1)).app ((t.truncGE n).obj Y) = (t.truncGE n).map f :=
     t.liftTruncLT_ι _ _ _ _
-  have hiso' : IsIso ((homologyFunctor 𝒜 n).map
+  have hiso' : IsIso ((_root_.DerivedCategory.homologyFunctor 𝒜 n).map
       ((t.truncLTι (n + 1)).app ((t.truncGE n).obj Y))) :=
     isIso_homologyFunctor_map_truncLTι (n + 1) n (by omega) _
   have h0 : w' = 0 := by
     apply eq_zero_of_isGE_of_isLE n
-    rw [← cancel_mono ((homologyFunctor 𝒜 n).map
+    rw [← cancel_mono ((_root_.DerivedCategory.homologyFunctor 𝒜 n).map
       ((t.truncLTι (n + 1)).app ((t.truncGE n).obj Y))), zero_comp, ← Functor.map_comp, hw', hw]
   rw [← hw', h0, zero_comp]
 
@@ -128,20 +130,20 @@ theorem exists_eq_comp_truncLTι {W Y : DerivedCategory 𝒜} (n : ℤ) (f : W �
 out of an object without cohomology above `e`. -/
 theorem comp_Q_map_eq_zero_of_f_eq_zero {K L : CochainComplex 𝒜 ℤ} (f : K ⟶ L) (e : ℤ)
     (hf : ∀ i, i ≤ e → f.f i = 0) (W : DerivedCategory 𝒜) (hW : W.IsLE e)
-    (g : W ⟶ Q.obj K) : g ≫ Q.map f = 0 := by
+    (g : W ⟶ _root_.DerivedCategory.Q.obj K) : g ≫ _root_.DerivedCategory.Q.map f = 0 := by
   have hS := K.shortComplexTruncLE_shortExact e
-  have hT := triangleOfSES_distinguished hS
-  have hiso : IsIso (Q.map (K.shortComplexTruncLEX₃ToTruncGE e (e + 1) rfl)) := inferInstance
-  have hge : (Q.obj (K.shortComplexTruncLE e).X₃).IsGE (e + 1) :=
-    t.isGE_of_iso (asIso (Q.map (K.shortComplexTruncLEX₃ToTruncGE e (e + 1) rfl))).symm (e + 1)
-  obtain ⟨g', hg'⟩ : ∃ g' : W ⟶ Q.obj (K.truncLE e), g = g' ≫ Q.map (K.ιTruncLE e) :=
+  have hT := _root_.DerivedCategory.triangleOfSES_distinguished hS
+  have hiso : IsIso (_root_.DerivedCategory.Q.map (K.shortComplexTruncLEX₃ToTruncGE e (e + 1) rfl)) := inferInstance
+  have hge : (_root_.DerivedCategory.Q.obj (K.shortComplexTruncLE e).X₃).IsGE (e + 1) :=
+    t.isGE_of_iso (asIso (_root_.DerivedCategory.Q.map (K.shortComplexTruncLEX₃ToTruncGE e (e + 1) rfl))).symm (e + 1)
+  obtain ⟨g', hg'⟩ : ∃ g' : W ⟶ _root_.DerivedCategory.Q.obj (K.truncLE e), g = g' ≫ _root_.DerivedCategory.Q.map (K.ιTruncLE e) :=
     Triangle.coyoneda_exact₂ _ hT g (t.zero_of_isLE_of_isGE _ e (e + 1) (by omega) hW hge)
   have hι : K.ιTruncLE e ≫ f = 0 := by
     ext i
     by_cases hi : i ≤ e
     · simp [hf i hi]
     · exact (CochainComplex.isZero_of_isStrictlyLE (K.truncLE e) e i (by omega)).eq_of_src _ _
-  rw [hg', Category.assoc, ← Q.map_comp, hι, Q.map_zero, comp_zero]
+  rw [hg', Category.assoc, ← _root_.DerivedCategory.Q.map_comp, hι, _root_.DerivedCategory.Q.map_zero, comp_zero]
 
 /-! ### Iterated vanishing along an inverse sequence -/
 
@@ -166,7 +168,7 @@ then each composite of `k ≤ b - e` such transitions is killed by `τ_{≥ b + 
 theorem tr_comp_truncGEπ_eq_zero (b e : ℤ) (N c : ℕ)
     (hZ : ∀ n, N ≤ n → (Z.obj (op n)).IsLE b)
     (hH : ∀ d : ℤ, e < d → d ≤ b → ∀ n, N ≤ n →
-      (homologyFunctor 𝒜 d).map (tr Z (Nat.le_add_right n c)) = 0) :
+      (_root_.DerivedCategory.homologyFunctor 𝒜 d).map (tr Z (Nat.le_add_right n c)) = 0) :
     ∀ k : ℕ, k ≤ (b - e).toNat → ∀ n m : ℕ, N ≤ n → (h : n ≤ m) → n + k * c ≤ m →
       tr Z h ≫ (t.truncGEπ (b + 1 - k)).app (Z.obj (op n)) = 0 := by
   intro k
@@ -200,7 +202,7 @@ every map out of an object with no cohomology above `e`, then the transitions ov
 theorem tr_eq_zero_of_homology (b e : ℤ) (N c c₂ : ℕ)
     (hZ : ∀ n, N ≤ n → (Z.obj (op n)).IsLE b)
     (hH : ∀ d : ℤ, e < d → d ≤ b → ∀ n, N ≤ n →
-      (homologyFunctor 𝒜 d).map (tr Z (Nat.le_add_right n c)) = 0)
+      (_root_.DerivedCategory.homologyFunctor 𝒜 d).map (tr Z (Nat.le_add_right n c)) = 0)
     (htail : ∀ n, N ≤ n → ∀ (W : DerivedCategory 𝒜), W.IsLE e →
       ∀ g : W ⟶ Z.obj (op (n + c₂)), g ≫ tr Z (Nat.le_add_right n c₂) = 0) :
     ∀ n m : ℕ, N ≤ n → (h : n ≤ m) → n + c₂ + (b - e).toNat * c ≤ m → tr Z h = 0 := by
@@ -244,18 +246,18 @@ private lemma mappingCone_map_eq_comp {K₁ L₁ K₂ L₂ K₃ L₃ : CochainCo
 /-- The inverse system of the distinguished triangles `X_n ⟶ Y_n ⟶ C(α_n) ⟶ X_n[1]` in
 `D(𝒜)`, given by the mapping cones of the components of `α`. -/
 noncomputable def coneTriangleSystem : ℕᵒᵖ ⥤ Triangle (DerivedCategory 𝒜) where
-  obj n := Q.mapTriangle.obj (CochainComplex.mappingCone.triangle (α.app n))
-  map f := Q.mapTriangle.map (CochainComplex.mappingCone.triangleMap (α.app _) (α.app _)
+  obj n := _root_.DerivedCategory.Q.mapTriangle.obj (CochainComplex.mappingCone.triangle (α.app n))
+  map f := _root_.DerivedCategory.Q.mapTriangle.map (CochainComplex.mappingCone.triangleMap (α.app _) (α.app _)
     (X.map f) (Y.map f) (α.naturality f).symm)
   map_id n := by
-    rw [← Q.mapTriangle.map_id]
+    rw [← _root_.DerivedCategory.Q.mapTriangle.map_id]
     congr 1
     refine Triangle.hom_ext _ _ ?_ ?_ ?_
     · exact X.map_id n
     · exact Y.map_id n
     · exact mappingCone_map_eq_id _ _ _ (α.naturality _).symm (X.map_id n) (Y.map_id n)
   map_comp f g := by
-    rw [← Q.mapTriangle.map_comp]
+    rw [← _root_.DerivedCategory.Q.mapTriangle.map_comp]
     congr 1
     refine Triangle.hom_ext _ _ ?_ ?_ ?_
     · exact X.map_comp f g
@@ -266,24 +268,24 @@ noncomputable def coneTriangleSystem : ℕᵒᵖ ⥤ Triangle (DerivedCategory �
 /-- Each triangle `X_n ⟶ Y_n ⟶ C(α_n) ⟶ X_n[1]` of `coneTriangleSystem α` is distinguished. -/
 theorem coneTriangleSystem_distinguished (n : ℕᵒᵖ) :
     (coneTriangleSystem α).obj n ∈ distTriang (DerivedCategory 𝒜) :=
-  mappingCone_triangle_distinguished (α.app n)
+  _root_.DerivedCategory.mappingCone_triangle_distinguished (α.app n)
 
 /-- The first morphism of the `n`-th triangle of `coneTriangleSystem α` is the image of `α_n`. -/
 @[simp]
 theorem coneTriangleSystem_obj_mor₁ (n : ℕᵒᵖ) :
-    ((coneTriangleSystem α).obj n).mor₁ = Q.map (α.app n) := rfl
+    ((coneTriangleSystem α).obj n).mor₁ = _root_.DerivedCategory.Q.map (α.app n) := rfl
 
 /-- The first component of the transition map of `coneTriangleSystem α` along `f` is the image
 of `X.map f`. -/
 @[simp]
 theorem coneTriangleSystem_map_hom₁ {n n' : ℕᵒᵖ} (f : n ⟶ n') :
-    ((coneTriangleSystem α).map f).hom₁ = Q.map (X.map f) := rfl
+    ((coneTriangleSystem α).map f).hom₁ = _root_.DerivedCategory.Q.map (X.map f) := rfl
 
 /-- The second component of the transition map of `coneTriangleSystem α` along `f` is the image
 of `Y.map f`. -/
 @[simp]
 theorem coneTriangleSystem_map_hom₂ {n n' : ℕᵒᵖ} (f : n ⟶ n') :
-    ((coneTriangleSystem α).map f).hom₂ = Q.map (Y.map f) := rfl
+    ((coneTriangleSystem α).map f).hom₂ = _root_.DerivedCategory.Q.map (Y.map f) := rfl
 
 end Cones
 
@@ -308,17 +310,17 @@ variable {X Y : ℕᵒᵖ ⥤ CochainComplex 𝒜 ℤ} (α : X ⟶ Y)
 
 /-- Vanishing on `H^d` of the transitions of the cones over `c` steps persists over more steps. -/
 private lemma cone_homology_eq_zero_mono {d : ℤ} {c c' : ℕ} (hcc' : c ≤ c')
-    (h : ∀ n : ℕ, (homologyFunctor 𝒜 d).map
+    (h : ∀ n : ℕ, (_root_.DerivedCategory.homologyFunctor 𝒜 d).map
       (tr (coneTriangleSystem α) (Nat.le_add_right n c)).hom₃ = 0) (n : ℕ) :
-    (homologyFunctor 𝒜 d).map (tr (coneTriangleSystem α) (Nat.le_add_right n c')).hom₃ = 0 := by
+    (_root_.DerivedCategory.homologyFunctor 𝒜 d).map (tr (coneTriangleSystem α) (Nat.le_add_right n c')).hom₃ = 0 := by
   rw [← tr_comp _ (Nat.le_add_right n c) (by omega : n + c ≤ n + c'), comp_hom₃,
     Functor.map_comp, h, comp_zero]
 
 /-- Finitely many degrees of vanishing on cohomology hold with a common number of steps. -/
 private lemma exists_cone_homology_eq_zero_of_finite
-    (h : ∀ d : ℤ, ∃ c : ℕ, ∀ n : ℕ, (homologyFunctor 𝒜 d).map
+    (h : ∀ d : ℤ, ∃ c : ℕ, ∀ n : ℕ, (_root_.DerivedCategory.homologyFunctor 𝒜 d).map
       (tr (coneTriangleSystem α) (Nat.le_add_right n c)).hom₃ = 0) (lo : ℤ) (L : ℕ) :
-    ∃ c : ℕ, ∀ d : ℤ, lo ≤ d → d ≤ lo + L → ∀ n : ℕ, (homologyFunctor 𝒜 d).map
+    ∃ c : ℕ, ∀ d : ℤ, lo ≤ d → d ≤ lo + L → ∀ n : ℕ, (_root_.DerivedCategory.homologyFunctor 𝒜 d).map
       (tr (coneTriangleSystem α) (Nat.le_add_right n c)).hom₃ = 0 := by
   induction L with
   | zero =>
@@ -342,13 +344,13 @@ out of an object without cohomology above `e < a`, and in every degree `d` the t
 the mapping cones of the components of `α` over some number of steps vanish on `H^d`.  Then `α`
 has uniform inverses in `D(𝒜)`. -/
 theorem hasUniformInverses_whiskerRight_Q (a b e : ℤ) (hea : e < a)
-    (hYge : ∀ n, (Q.obj (Y.obj n)).IsGE a) (hYle : ∀ n, (Q.obj (Y.obj n)).IsLE b)
-    (hXle : ∀ n, (Q.obj (X.obj n)).IsLE b)
+    (hYge : ∀ n, (_root_.DerivedCategory.Q.obj (Y.obj n)).IsGE a) (hYle : ∀ n, (_root_.DerivedCategory.Q.obj (Y.obj n)).IsLE b)
+    (hXle : ∀ n, (_root_.DerivedCategory.Q.obj (X.obj n)).IsLE b)
     (htail : ∃ c₀ : ℕ, ∀ n m : ℕ, (h : n ≤ m) → n + c₀ ≤ m → ∀ (W : DerivedCategory 𝒜),
-      W.IsLE e → ∀ g : W ⟶ Q.obj (X.obj (op m)), g ≫ Q.map (tr X h) = 0)
-    (hcone : ∀ d : ℤ, ∃ c : ℕ, ∀ n : ℕ, (homologyFunctor 𝒜 d).map
+      W.IsLE e → ∀ g : W ⟶ _root_.DerivedCategory.Q.obj (X.obj (op m)), g ≫ _root_.DerivedCategory.Q.map (tr X h) = 0)
+    (hcone : ∀ d : ℤ, ∃ c : ℕ, ∀ n : ℕ, (_root_.DerivedCategory.homologyFunctor 𝒜 d).map
       (tr (coneTriangleSystem α) (Nat.le_add_right n c)).hom₃ = 0) :
-    HasUniformInverses (Functor.whiskerRight α Q) := by
+    HasUniformInverses (Functor.whiskerRight α _root_.DerivedCategory.Q) := by
   let T := coneTriangleSystem α
   let Z := T ⋙ Triangle.π₃
   have hT : ∀ n, T.obj n ∈ distTriang (DerivedCategory 𝒜) := coneTriangleSystem_distinguished α
@@ -402,11 +404,12 @@ theorem hasUniformInverses_whiskerRight_Q (a b e : ℤ) (hea : e < a)
     (tr T h₁) (tr T h₂) (hzero (n + S) m (Nat.zero_le _) h₁ (by omega))
     (hzero n (n + S) (Nat.zero_le _) h₂ (by omega))
   refine ⟨s, h₂.trans h₁, hs₁.trans ?_, hs₂.trans ?_⟩
-  · exact (Q.map_comp _ _).symm.trans (congrArg Q.map (tr_comp X h₂ h₁))
-  · exact (Q.map_comp _ _).symm.trans (congrArg Q.map (tr_comp Y h₂ h₁))
+  · exact (_root_.DerivedCategory.Q.map_comp _ _).symm.trans (congrArg _root_.DerivedCategory.Q.map (tr_comp X h₂ h₁))
+  · exact (_root_.DerivedCategory.Q.map_comp _ _).symm.trans (congrArg _root_.DerivedCategory.Q.map (tr_comp Y h₂ h₁))
 
 end Criterion
 
 end DerivedCategory
 
 end
+end Stacks

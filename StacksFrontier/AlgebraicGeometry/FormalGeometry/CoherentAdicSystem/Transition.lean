@@ -60,7 +60,7 @@ open Stacks.Algebraization
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -70,7 +70,7 @@ namespace IsCoherentAdicSystem
 
 /-- First clause: every term of a coherent adic system is coherent. -/
 public theorem isCoherent (hF : IsCoherentAdicSystem I F) (n : ℕ) :
-    _root_.SheafOfModules.IsCoherent.{u} (F.obj (op n)) :=
+    Root.SheafOfModules.IsCoherent.{u} (F.obj (op n)) :=
   hF.1 n
 
 /-- Second clause: the `n`-th term of a coherent adic system is annihilated by `ℐ ⁿ⁺¹`. -/
@@ -143,7 +143,7 @@ public theorem isIso_idealPowerQuotientMap_map (hF : IsCoherentAdicSystem I F)
       infer_instance
   | @step n hmn ih =>
       have hpow' : I ^ (n + 1) ≤ J ^ r :=
-        (Scheme.IdealSheafData.pow_le_pow_of_le I (Nat.add_le_add_right hmn 1)).trans hpow
+        (AlgebraicGeometry.Scheme.IdealSheafData.pow_le_pow_of_le I (Nat.add_le_add_right hmn 1)).trans hpow
       have : (F.obj (op (n + 1))).IsQuasicoherent := hF.isQuasicoherent (n + 1)
       have hstep : IsIso (idealPowerQuotientMap J J r r le_rfl
           (F.map (homOfLE (Nat.le_succ n)).op)) :=

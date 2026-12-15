@@ -43,32 +43,34 @@ Then the ring `Γ(X, 𝒪_X)` of global regular functions on `X` is a finite `R`
 * [Stacks Project, Tag 02O6](https://stacks.math.columbia.edu/tag/02O6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullback of global functions along a surjective morphism to a reduced scheme is injective.
 -/
-theorem Scheme.Hom.appTop_injective_of_surjective_of_isReduced {P W : Scheme.{u}} (h : P ⟶ W)
-    [Surjective h] [IsReduced W] : Function.Injective h.appTop.hom := by
+theorem Scheme.Hom.appTop_injective_of_surjective_of_isReduced {P W : AlgebraicGeometry.Scheme.{u}} (h : P ⟶ W)
+    [AlgebraicGeometry.Surjective h] [AlgebraicGeometry.IsReduced W] : Function.Injective h.appTop.hom := by
   rw [injective_iff_map_eq_zero]
   intro t ht
-  apply eq_zero_of_basicOpen_eq_bot
+  apply AlgebraicGeometry.eq_zero_of_basicOpen_eq_bot
   ext x
   simp only [TopologicalSpace.Opens.coe_bot, Set.mem_empty_iff_false, iff_false]
   intro hx
   obtain ⟨y, rfl⟩ := h.surjective x
   have hy : y ∈ h ⁻¹ᵁ W.basicOpen t := hx
-  rw [Scheme.preimage_basicOpen_top, ht, Scheme.basicOpen_zero] at hy
+  rw [AlgebraicGeometry.Scheme.preimage_basicOpen_top, ht, AlgebraicGeometry.Scheme.basicOpen_zero] at hy
   exact hy
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- Evaluation of a compatible family of regular functions on all scheme charts at one chart. -/
@@ -91,7 +93,7 @@ def globalFunctionsToChart (X : AlgebraicSpaces B S hS) {V : BigFppfOver B S hS}
 
 /-- If a morphism `k` of representable presheaves, equal to `yoneda.map m`, has a property after
 pullback to schemes, then `toScheme.map m` has that property. -/
-private theorem map_of_presheaf_yoneda_map (P : MorphismProperty Scheme.{u})
+private theorem map_of_presheaf_yoneda_map (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {V W : BigFppfOver B S hS} (m : V ⟶ W) (k : yoneda.obj V ⟶ yoneda.obj W)
     (hm : yoneda.map m = k)
     (h : (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf k) :
@@ -116,7 +118,7 @@ is injective.** Let `X` be an algebraic space which is reduced, and let `ρ : h_
 surjective. Then pullback of global functions along `ρ` is injective. -/
 theorem injective_globalFunctionsToChart_of_isSurjective (X : AlgebraicSpaces B S hS)
     (hred : HasEtaleLocalProperty B S hS X.obj
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T))
+      (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T))
     {V : BigFppfOver B S hS} (ρ : yoneda.obj V ⟶ X.obj) (hρ : IsSurjective B S hS ρ) :
     Function.Injective (globalFunctionsToChart B S hS X ρ) := by
   classical
@@ -149,9 +151,9 @@ theorem injective_globalFunctionsToChart_of_isSurjective (X : AlgebraicSpaces B 
     change yoneda.map α ≫ ρ = yoneda.map pHom ≫ φ
     rw [hpHom]
     exact hpb.w.symm)
-  have hPU : (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map pHom).op).hom (c.val (op jU)) =
+  have hPU : (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map pHom).op).hom (c.val (op jU)) =
       c.val (op jP) := c.property gPU.op
-  have hPV : (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map α).op).hom (c.val (op jV)) =
+  have hPV : (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map α).op).hom (c.val (op jV)) =
       c.val (op jP) := c.property gPV.op
   have hV0 : c.val (op jV) = 0 := hs
   have hU : c.val (op jU) = s.val (op Uc) :=
@@ -161,7 +163,7 @@ theorem injective_globalFunctionsToChart_of_isSurjective (X : AlgebraicSpaces B 
     ((BigFppfOver.toScheme B S hS).map pHom)
   rw [← hU]
   refine hinj ?_
-  change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map pHom).op).hom (c.val (op jU)) =
+  change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map pHom).op).hom (c.val (op jU)) =
     ((BigFppfOver.toScheme B S hS).map pHom).appTop.hom 0
   rw [hPU, ← hPV, hV0, map_zero, map_zero]
   rfl
@@ -170,80 +172,80 @@ theorem injective_globalFunctionsToChart_of_isSurjective (X : AlgebraicSpaces B 
 
 section Base
 
-variable (R : Type u) [CommRing R] (hR : B.Contains (Spec (.of R)))
+variable (R : Type u) [CommRing R] (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
 
 /-- The constant family of regular functions on all scheme charts of a presheaf over `Spec R`
 given by a scalar: its value on a chart is the pullback of the scalar along the structure
 morphism. -/
-def chartFunctionsOfBase (X : (BigFppfOver B (Spec (.of R)) hR)ᵒᵖ ⥤ Type u) (r : R) :
-    chartFunctions B (Spec (.of R)) hR X :=
-  ⟨fun j => (((Scheme.ΓSpecIso (.of R)).inv ≫
-      Scheme.Γ.map ((B.inclusion.map j.unop.left.hom).op)).hom r), by
+def chartFunctionsOfBase (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hR)ᵒᵖ ⥤ Type u) (r : R) :
+    chartFunctions B (AlgebraicGeometry.Spec (.of R)) hR X :=
+  ⟨fun j => (((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫
+      AlgebraicGeometry.Scheme.Γ.map ((B.inclusion.map j.unop.left.hom).op)).hom r), by
     intro j k g
     have hw : B.inclusion.map g.unop.left.left ≫ B.inclusion.map j.unop.left.hom =
         B.inclusion.map k.unop.left.hom := by
       simpa only [← Functor.map_comp] using congrArg B.inclusion.map (Over.w g.unop.left)
-    change (((Scheme.ΓSpecIso (.of R)).inv ≫
+    change (((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫
       (B.inclusion.map j.unop.left.hom).appTop ≫
       (B.inclusion.map g.unop.left.left).appTop).hom r) =
-      (((Scheme.ΓSpecIso (.of R)).inv ≫ (B.inclusion.map k.unop.left.hom).appTop).hom r)
-    rw [← Scheme.Hom.comp_appTop, hw]⟩
+      (((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ (B.inclusion.map k.unop.left.hom).appTop).hom r)
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, hw]⟩
 
 /-- The extension to all scheme charts of the image of a scalar is the constant family. -/
 theorem globalFunctionsChartEquiv_algebraMap
-    (X : AlgebraicSpaces B (Spec (.of R)) hR) (r : R) :
-    (globalFunctionsChartEquiv B (Spec (.of R)) hR X).val
-        (algebraMap R (globalFunctions B (Spec (.of R)) hR X.obj) r) =
+    (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of R)) hR) (r : R) :
+    (globalFunctionsChartEquiv B (AlgebraicGeometry.Spec (.of R)) hR X).val
+        (algebraMap R (globalFunctions B (AlgebraicGeometry.Spec (.of R)) hR X.obj) r) =
       chartFunctionsOfBase B R hR X.obj r := by
-  apply chartFunctionsToSmall_injective B (Spec (.of R)) hR X.obj X.property
-  rw [(globalFunctionsChartEquiv B (Spec (.of R)) hR X).property]
+  apply chartFunctionsToSmall_injective B (AlgebraicGeometry.Spec (.of R)) hR X.obj X.property
+  rw [(globalFunctionsChartEquiv B (AlgebraicGeometry.Spec (.of R)) hR X).property]
   rfl
 
 /-- **Pullback of global functions along a scheme chart is compatible with the base ring.** -/
-theorem algebraMap_globalFunctionsToChart (X : AlgebraicSpaces B (Spec (.of R)) hR)
-    {V : BigFppfOver B (Spec (.of R)) hR} (ρ : yoneda.obj V ⟶ X.obj) (r : R) :
-    globalFunctionsToChart B (Spec (.of R)) hR X ρ
-        (algebraMap R (globalFunctions B (Spec (.of R)) hR X.obj) r) =
+theorem algebraMap_globalFunctionsToChart (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of R)) hR)
+    {V : BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hR} (ρ : yoneda.obj V ⟶ X.obj) (r : R) :
+    globalFunctionsToChart B (AlgebraicGeometry.Spec (.of R)) hR X ρ
+        (algebraMap R (globalFunctions B (AlgebraicGeometry.Spec (.of R)) hR X.obj) r) =
       @algebraMap R _ _ _ (siteObjSectionsAlgebra R V) r := by
-  change ((globalFunctionsChartEquiv B (Spec (.of R)) hR X).val
-    (algebraMap R (globalFunctions B (Spec (.of R)) hR X.obj) r)).val
+  change ((globalFunctionsChartEquiv B (AlgebraicGeometry.Spec (.of R)) hR X).val
+    (algebraMap R (globalFunctions B (AlgebraicGeometry.Spec (.of R)) hR X.obj) r)).val
       (op (CostructuredArrow.mk ρ)) = _
   rw [globalFunctionsChartEquiv_algebraMap]
   rfl
 
 /-- Pullback along a scheme chart, as a homomorphism of `R`-algebras. -/
-def globalFunctionsToChartAlgHom (X : AlgebraicSpaces B (Spec (.of R)) hR)
-    {V : BigFppfOver B (Spec (.of R)) hR} (ρ : yoneda.obj V ⟶ X.obj) :
+def globalFunctionsToChartAlgHom (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of R)) hR)
+    {V : BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hR} (ρ : yoneda.obj V ⟶ X.obj) :
     letI := siteObjSectionsAlgebra R V
-    globalFunctions B (Spec (.of R)) hR X.obj →ₐ[R]
-      Γ((BigFppfOver.toScheme B (Spec (.of R)) hR).obj V, ⊤) :=
+    globalFunctions B (AlgebraicGeometry.Spec (.of R)) hR X.obj →ₐ[R]
+      Γ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hR).obj V, ⊤) :=
   letI := siteObjSectionsAlgebra R V
-  { globalFunctionsToChart B (Spec (.of R)) hR X ρ with
+  { globalFunctionsToChart B (AlgebraicGeometry.Spec (.of R)) hR X ρ with
     commutes' := algebraMap_globalFunctionsToChart B R hR X ρ }
 
 /-- **Chow's lemma over `Spec R`.** For an algebraic space `X` proper over `Spec R` there is an
 object `V` of the site and a proper surjective `ρ : h_V ⟶ X` whose underlying scheme is proper
 over `Spec R`. -/
-theorem exists_isProper_chowChart (X : AlgebraicSpaces B (Spec (.of R)) hR)
-    (g : X.obj ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hR)))) (hg : IsProper B (Spec (.of R)) hR g) :
-    ∃ (V : BigFppfOver B (Spec (.of R)) hR) (ρ : yoneda.obj V ⟶ X.obj),
-      IsSurjective B (Spec (.of R)) hR ρ ∧
+theorem exists_isProper_chowChart (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of R)) hR)
+    (g : X.obj ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hR)))) (hg : IsProper B (AlgebraicGeometry.Spec (.of R)) hR g) :
+    ∃ (V : BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hR) (ρ : yoneda.obj V ⟶ X.obj),
+      IsSurjective B (AlgebraicGeometry.Spec (.of R)) hR ρ ∧
       _root_.AlgebraicGeometry.IsProper (B.inclusion.map V.hom) := by
-  have hUaff : IsAffine ((BigFppfOver.toScheme B (Spec (.of R)) hR).obj
-      (Over.mk (𝟙 (B.obj hR)))) := inferInstanceAs (IsAffine (Spec (.of R)))
+  have hUaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hR).obj
+      (Over.mk (𝟙 (B.obj hR)))) := inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of R)))
   obtain ⟨V, ρ, hρP, hρS⟩ :=
-    exists_properSurjective_schemeCover_of_isProper_toAffine B (Spec (.of R)) hR _ hUaff
+    exists_properSurjective_schemeCover_of_isProper_toAffine B (AlgebraicGeometry.Spec (.of R)) hR _ hUaff
       X.property g hg
-  have hT := isAlgebraicSpace_yoneda B (Spec (.of R)) hR (Over.mk (𝟙 (B.obj hR)))
-  have hVsp := isAlgebraicSpace_yoneda B (Spec (.of R)) hR V
+  have hT := isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of R)) hR (Over.mk (𝟙 (B.obj hR)))
+  have hVsp := isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of R)) hR V
   let m : V ⟶ Over.mk (𝟙 (B.obj hR)) := yoneda.preimage (ρ ≫ g)
   have hm : yoneda.map m = ρ ≫ g := yoneda.map_preimage _
-  have hcompP : IsProper B (Spec (.of R)) hR (ρ ≫ g) :=
-    isProper_comp B (Spec (.of R)) hR hVsp X.property hT ρ g hρP hg
+  have hcompP : IsProper B (AlgebraicGeometry.Spec (.of R)) hR (ρ ≫ g) :=
+    isProper_comp B (AlgebraicGeometry.Spec (.of R)) hR hVsp X.property hT ρ g hρP hg
   have hmProper : _root_.AlgebraicGeometry.IsProper
-      ((BigFppfOver.toScheme B (Spec (.of R)) hR).map m) :=
-    map_of_presheaf_yoneda_map B (Spec (.of R)) hR _ m (ρ ≫ g) hm
-      ((presheaf_isProper_iff B (Spec (.of R)) hR (ρ ≫ g) hVsp hT
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hR).map m) :=
+    map_of_presheaf_yoneda_map B (AlgebraicGeometry.Spec (.of R)) hR _ m (ρ ≫ g) hm
+      ((presheaf_isProper_iff B (AlgebraicGeometry.Spec (.of R)) hR (ρ ≫ g) hVsp hT
         (by rw [← hm]; exact Functor.relativelyRepresentable.map yoneda m)).mp hcompP)
   have hmV : m.left = V.hom := by simpa using Over.w m
   refine ⟨V, ρ, hρS, ?_⟩
@@ -252,45 +254,45 @@ theorem exists_isProper_chowChart (X : AlgebraicSpaces B (Spec (.of R)) hR)
 
 /-- A morphism `h_V ⟶ h_{Spec R}` which is surjective on points has surjective underlying
 morphism of schemes. -/
-theorem surjective_structureHom_of_isSurjective {V : BigFppfOver B (Spec (.of R)) hR}
+theorem surjective_structureHom_of_isSurjective {V : BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hR}
     (k : yoneda.obj V ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hR))))
-    (hk : IsSurjective B (Spec (.of R)) hR k) :
+    (hk : IsSurjective B (AlgebraicGeometry.Spec (.of R)) hR k) :
     _root_.AlgebraicGeometry.Surjective (B.inclusion.map V.hom) := by
-  have hT := isAlgebraicSpace_yoneda B (Spec (.of R)) hR (Over.mk (𝟙 (B.obj hR)))
+  have hT := isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of R)) hR (Over.mk (𝟙 (B.obj hR)))
   let m : V ⟶ Over.mk (𝟙 (B.obj hR)) := yoneda.preimage k
   have hm : yoneda.map m = k := yoneda.map_preimage _
   have hmV : m.left = V.hom := by simpa using Over.w m
   change _root_.AlgebraicGeometry.Surjective (B.inclusion.map V.hom)
   rw [← hmV]
-  exact map_of_presheaf_yoneda_map B (Spec (.of R)) hR _ m k hm
-    ((presheafSurjective_iff_isSurjective_yoneda B (Spec (.of R)) hR _ hT V k).mpr hk)
+  exact map_of_presheaf_yoneda_map B (AlgebraicGeometry.Spec (.of R)) hR _ m k hm
+    ((presheafSurjective_iff_isSurjective_yoneda B (AlgebraicGeometry.Spec (.of R)) hR _ hT V k).mpr hk)
 
 /-- The structure map of the `R`-algebra of regular functions of an object of the site is
 finite when the structure morphism is proper and `R` is Noetherian. -/
-theorem module_finite_siteObjFunctions [IsNoetherianRing R] (V : BigFppfOver B (Spec (.of R)) hR)
+theorem module_finite_siteObjFunctions [IsNoetherianRing R] (V : BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hR)
     (hV : _root_.AlgebraicGeometry.IsProper (B.inclusion.map V.hom)) :
-    @Module.Finite R Γ((BigFppfOver.toScheme B (Spec (.of R)) hR).obj V, ⊤) _ _
+    @Module.Finite R Γ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hR).obj V, ⊤) _ _
       (siteObjSectionsAlgebra R V).toModule := by
   have h0 : ((B.inclusion.map V.hom).appTop.hom).Finite :=
     finiteGlobalSectionsOfProper R inferInstance (B.inclusion.map V.hom) hV
-  have hc : (((Scheme.ΓSpecIso (.of R)).inv ≫ (B.inclusion.map V.hom).appTop).hom).Finite :=
-    h0.comp (RingHom.Finite.of_surjective ((Scheme.ΓSpecIso (.of R)).inv.hom)
-      (fun x => ⟨(Scheme.ΓSpecIso (.of R)).hom.hom x, by simp⟩))
+  have hc : (((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ (B.inclusion.map V.hom).appTop).hom).Finite :=
+    h0.comp (RingHom.Finite.of_surjective ((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv.hom)
+      (fun x => ⟨(AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).hom.hom x, by simp⟩))
   exact hc
 
 /-- The structure map of the regular functions of an object of the site over `Spec R` is
 injective when the structure morphism is surjective and `R` is reduced. -/
 theorem injective_algebraMap_siteObjFunctions [_root_.IsReduced R]
-    (V : BigFppfOver B (Spec (.of R)) hR)
+    (V : BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hR)
     (hV : _root_.AlgebraicGeometry.Surjective (B.inclusion.map V.hom)) :
-    Function.Injective (@algebraMap R Γ((BigFppfOver.toScheme B (Spec (.of R)) hR).obj V, ⊤) _ _
+    Function.Injective (@algebraMap R Γ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hR).obj V, ⊤) _ _
       (siteObjSectionsAlgebra R V)) := by
   have _ : _root_.AlgebraicGeometry.IsReduced (B.inclusion.obj (B.obj hR)) :=
-    inferInstanceAs (_root_.AlgebraicGeometry.IsReduced (Spec (.of R)))
+    inferInstanceAs (_root_.AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of R)))
   have h1 : Function.Injective (B.inclusion.map V.hom).appTop.hom :=
     Scheme.Hom.appTop_injective_of_surjective_of_isReduced (B.inclusion.map V.hom)
-  have h2 : Function.Injective (Scheme.ΓSpecIso (.of R)).inv.hom :=
-    (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (.of R)).inv).1
+  have h2 : Function.Injective (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv.hom :=
+    (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv).1
   exact h1.comp h2
 
 /-- **The global functions of a reduced algebraic space proper over a Noetherian ring form a
@@ -298,32 +300,32 @@ finite module.** Let `R` be a Noetherian ring and let `X` be an algebraic space 
 whose structure morphism `g` is proper and which is reduced. Then `Γ(X, 𝒪_X)` is a finite
 `R`-module. -/
 theorem module_finite_globalFunctions_of_isProper [IsNoetherianRing R]
-    (X : AlgebraicSpaces B (Spec (.of R)) hR)
-    (g : X.obj ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hR)))) (hg : IsProper B (Spec (.of R)) hR g)
-    (hred : HasEtaleLocalProperty B (Spec (.of R)) hR X.obj
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T)) :
-    Module.Finite R (globalFunctions B (Spec (.of R)) hR X.obj) := by
+    (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of R)) hR)
+    (g : X.obj ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hR)))) (hg : IsProper B (AlgebraicGeometry.Spec (.of R)) hR g)
+    (hred : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of R)) hR X.obj
+      (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T)) :
+    Module.Finite R (globalFunctions B (AlgebraicGeometry.Spec (.of R)) hR X.obj) := by
   obtain ⟨V, ρ, hρS, hVP⟩ := exists_isProper_chowChart B R hR X g hg
   let := siteObjSectionsAlgebra R V
   have := module_finite_siteObjFunctions B R hR V hVP
   exact Module.Finite.of_injective (globalFunctionsToChartAlgHom B R hR X ρ).toLinearMap
-    (injective_globalFunctionsToChart_of_isSurjective B (Spec (.of R)) hR X hred ρ hρS)
+    (injective_globalFunctionsToChart_of_isSurjective B (AlgebraicGeometry.Spec (.of R)) hR X hred ρ hρS)
 
 /-- **A reduced base ring injects into the global functions of a proper algebraic space
 surjecting onto its spectrum.** Let `R` be a reduced ring and let `g : X ⟶ Spec R` be proper and
 surjective. Then `R ⟶ Γ(X, 𝒪_X)` is injective. -/
 theorem injective_algebraMap_globalFunctions_of_isProper [_root_.IsReduced R]
-    (X : AlgebraicSpaces B (Spec (.of R)) hR)
-    (g : X.obj ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hR)))) (hg : IsProper B (Spec (.of R)) hR g)
-    (hgs : IsSurjective B (Spec (.of R)) hR g) :
-    Function.Injective (algebraMap R (globalFunctions B (Spec (.of R)) hR X.obj)) := by
+    (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of R)) hR)
+    (g : X.obj ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hR)))) (hg : IsProper B (AlgebraicGeometry.Spec (.of R)) hR g)
+    (hgs : IsSurjective B (AlgebraicGeometry.Spec (.of R)) hR g) :
+    Function.Injective (algebraMap R (globalFunctions B (AlgebraicGeometry.Spec (.of R)) hR X.obj)) := by
   obtain ⟨V, ρ, hρS, -⟩ := exists_isProper_chowChart B R hR X g hg
   let := siteObjSectionsAlgebra R V
   have hinj := injective_algebraMap_siteObjFunctions B R hR V
     (surjective_structureHom_of_isSurjective B R hR (ρ ≫ g)
-      (isSurjective_comp B (Spec (.of R)) hR hρS hgs))
+      (isSurjective_comp B (AlgebraicGeometry.Spec (.of R)) hR hρS hgs))
   have hc : (globalFunctionsToChartAlgHom B R hR X ρ : _ →+* _).comp
-      (algebraMap R (globalFunctions B (Spec (.of R)) hR X.obj)) =
+      (algebraMap R (globalFunctions B (AlgebraicGeometry.Spec (.of R)) hR X.obj)) =
       @algebraMap R _ _ _ (siteObjSectionsAlgebra R V) :=
     (globalFunctionsToChartAlgHom B R hR X ρ).comp_algebraMap
   rw [← hc, RingHom.coe_comp] at hinj
@@ -336,3 +338,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

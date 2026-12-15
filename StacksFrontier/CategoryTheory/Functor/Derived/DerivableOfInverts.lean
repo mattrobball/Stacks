@@ -75,123 +75,125 @@ derivability statements are read off them.
   [Tag 05S9](https://stacks.math.columbia.edu/tag/05S9).
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
-variable {D : Type u₁} [Category.{v₁} D] {D' : Type u₂} [Category.{v₂} D']
+variable {D : Type u₁} [CategoryTheory.Category.{v₁} D] {D' : Type u₂} [CategoryTheory.Category.{v₂} D']
 
 /-- The cocone with vertex `F.obj X` on the ind-object
 `X/W ⟶ 𝒟'`, `(s : X ⟶ X') ↦ F(X')`
 of Stacks 05S9, available whenever `F` inverts `W`: the coprojection at `s` is the inverse of
 `F.map s`, and naturality is the triangle `s ≫ u = t` defining a morphism of `X/W`. -/
-noncomputable def valueCoconeOfInverts (F : D ⥤ D') (W : MorphismProperty D)
+noncomputable def valueCoconeOfInverts (F : D ⥤ D') (W : CategoryTheory.MorphismProperty D)
     (hW : W.IsInvertedBy F) (X : D) :
-    Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F) where
+    Cocone (CategoryTheory.MorphismProperty.Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F) where
   pt := F.obj X
   ι :=
-    { app s := (@asIso _ _ _ _ (F.map s.hom) (hW s.hom s.prop)).inv
+    { app s := (@CategoryTheory.asIso _ _ _ _ (F.map s.hom) (hW s.hom s.prop)).inv
       naturality := by
         intro s t u
         have h₁ := hW s.hom s.prop
         have h₂ := hW t.hom t.prop
         dsimp
-        rw [Category.comp_id, IsIso.comp_inv_eq, IsIso.eq_inv_comp, ← F.map_comp,
-          MorphismProperty.Under.w u] }
+        rw [CategoryTheory.Category.comp_id, CategoryTheory.IsIso.comp_inv_eq, CategoryTheory.IsIso.eq_inv_comp, ← F.map_comp,
+          CategoryTheory.MorphismProperty.Under.w u] }
 
 /-- The vertex of `valueCoconeOfInverts F W hW X` is `F.obj X`. -/
 @[simp]
-lemma valueCoconeOfInverts_pt (F : D ⥤ D') (W : MorphismProperty D)
+lemma valueCoconeOfInverts_pt (F : D ⥤ D') (W : CategoryTheory.MorphismProperty D)
     (hW : W.IsInvertedBy F) (X : D) : (valueCoconeOfInverts F W hW X).pt = F.obj X :=
   rfl
 
 /-- The coprojection of `valueCoconeOfInverts` at `s : X ⟶ X'` composed with `F.map s` is the
 identity: the coprojection is a section of `F.map s`. -/
 @[reassoc (attr := simp)]
-lemma valueCoconeOfInverts_ι_app_comp (F : D ⥤ D') (W : MorphismProperty D)
+lemma valueCoconeOfInverts_ι_app_comp (F : D ⥤ D') (W : CategoryTheory.MorphismProperty D)
     (hW : W.IsInvertedBy F) (X : D) (s : W.Under ⊤ X) :
     (valueCoconeOfInverts F W hW X).ι.app s ≫ F.map s.hom = 𝟙 (F.obj s.right) := by
   have h := hW s.hom s.prop
-  change (@asIso _ _ _ _ (F.map s.hom) h).inv ≫ F.map s.hom = _
+  change (@CategoryTheory.asIso _ _ _ _ (F.map s.hom) h).inv ≫ F.map s.hom = _
   simp
 
 /-- The cone with vertex `F.obj X` on the pro-object
 `W/X ⟶ 𝒟'`, `(s : X' ⟶ X) ↦ F(X')`
 of Stacks 05S9, available whenever `F` inverts `W`: the projection at `s` is the inverse of
 `F.map s`, and naturality is the triangle `u ≫ t = s` defining a morphism of `W/X`. -/
-noncomputable def valueConeOfInverts (F : D ⥤ D') (W : MorphismProperty D)
+noncomputable def valueConeOfInverts (F : D ⥤ D') (W : CategoryTheory.MorphismProperty D)
     (hW : W.IsInvertedBy F) (X : D) :
-    Cone (MorphismProperty.Over.forget W ⊤ X ⋙ Over.forget X ⋙ F) where
+    Cone (CategoryTheory.MorphismProperty.Over.forget W ⊤ X ⋙ CategoryTheory.Over.forget X ⋙ F) where
   pt := F.obj X
   π :=
-    { app s := (@asIso _ _ _ _ (F.map s.hom) (hW s.hom s.prop)).inv
+    { app s := (@CategoryTheory.asIso _ _ _ _ (F.map s.hom) (hW s.hom s.prop)).inv
       naturality := by
         intro s t u
         have h₁ := hW s.hom s.prop
         have h₂ := hW t.hom t.prop
         dsimp
-        rw [Category.id_comp, IsIso.eq_inv_comp, IsIso.comp_inv_eq, ← F.map_comp,
-          MorphismProperty.Over.w u] }
+        rw [CategoryTheory.Category.id_comp, CategoryTheory.IsIso.eq_inv_comp, CategoryTheory.IsIso.comp_inv_eq, ← F.map_comp,
+          CategoryTheory.MorphismProperty.Over.w u] }
 
 /-- The vertex of `valueConeOfInverts F W hW X` is `F.obj X`. -/
 @[simp]
-lemma valueConeOfInverts_pt (F : D ⥤ D') (W : MorphismProperty D)
+lemma valueConeOfInverts_pt (F : D ⥤ D') (W : CategoryTheory.MorphismProperty D)
     (hW : W.IsInvertedBy F) (X : D) : (valueConeOfInverts F W hW X).pt = F.obj X :=
   rfl
 
 /-- `F.map s` composed with the projection of `valueConeOfInverts` at `s : X' ⟶ X` is the
 identity: the projection is a retraction of `F.map s`. -/
 @[reassoc (attr := simp)]
-lemma comp_valueConeOfInverts_π_app (F : D ⥤ D') (W : MorphismProperty D)
+lemma comp_valueConeOfInverts_π_app (F : D ⥤ D') (W : CategoryTheory.MorphismProperty D)
     (hW : W.IsInvertedBy F) (X : D) (s : W.Over ⊤ X) :
     F.map s.hom ≫ (valueConeOfInverts F W hW X).π.app s = 𝟙 (F.obj s.left) := by
   have h := hW s.hom s.prop
-  change F.map s.hom ≫ (@asIso _ _ _ _ (F.map s.hom) h).inv = _
+  change F.map s.hom ≫ (@CategoryTheory.asIso _ _ _ _ (F.map s.hom) h).inv = _
   simp
 
-variable (F : D ⥤ D') (W : MorphismProperty D) [W.ContainsIdentities]
+variable (F : D ⥤ D') (W : CategoryTheory.MorphismProperty D) [W.ContainsIdentities]
 
 /-- A functor inverting `W` has a value of its right derived functor at every object, namely its
 own value there: the ind-object of Stacks 05S9 is essentially constant with index `𝟙 X` and
 retraction the identity. -/
 theorem isRightDerivedValueAt_valueCoconeOfInverts (hW : W.IsInvertedBy F) (X : D) :
-    F.IsRightDerivedValueAt W X (valueCoconeOfInverts F W hW X) := by
-  refine ⟨MorphismProperty.Under.mk ⊤ (𝟙 X) (W.id_mem X), 𝟙 _, ?_, fun s => ?_⟩
+    (IsRightDerivedValueAt F W X (valueCoconeOfInverts F W hW X)) := by
+  refine ⟨CategoryTheory.MorphismProperty.Under.mk ⊤ (𝟙 X) (W.id_mem X), 𝟙 _, ?_, fun s => ?_⟩
   · have h := hW (𝟙 X) (W.id_mem X)
-    change 𝟙 _ ≫ (@asIso _ _ _ _ (F.map (𝟙 X)) h).inv = 𝟙 _
+    change 𝟙 _ ≫ (@CategoryTheory.asIso _ _ _ _ (F.map (𝟙 X)) h).inv = 𝟙 _
     simp
-  · refine ⟨s, 𝟙 s, MorphismProperty.Under.homMk s.hom (by simp), ?_⟩
+  · refine ⟨s, 𝟙 s, CategoryTheory.MorphismProperty.Under.homMk s.hom (by simp), ?_⟩
     have h₁ := hW s.hom s.prop
-    change F.map (𝟙 s.right) = (@asIso _ _ _ _ (F.map s.hom) h₁).inv ≫ 𝟙 _ ≫ F.map s.hom
+    change F.map (𝟙 s.right) = (@CategoryTheory.asIso _ _ _ _ (F.map s.hom) h₁).inv ≫ 𝟙 _ ≫ F.map s.hom
     simp
 
 /-- A functor inverting `W` has a value of its left derived functor at every object, namely its
 own value there: the pro-object of Stacks 05S9 is essentially constant with index `𝟙 X` and
 retraction the identity. -/
 theorem isLeftDerivedValueAt_valueConeOfInverts (hW : W.IsInvertedBy F) (X : D) :
-    F.IsLeftDerivedValueAt W X (valueConeOfInverts F W hW X) := by
-  refine ⟨MorphismProperty.Over.mk ⊤ (𝟙 X) (W.id_mem X), 𝟙 _, ?_, fun s => ?_⟩
+    (IsLeftDerivedValueAt F W X (valueConeOfInverts F W hW X)) := by
+  refine ⟨CategoryTheory.MorphismProperty.Over.mk ⊤ (𝟙 X) (W.id_mem X), 𝟙 _, ?_, fun s => ?_⟩
   · have h := hW (𝟙 X) (W.id_mem X)
-    change (@asIso _ _ _ _ (F.map (𝟙 X)) h).inv ≫ 𝟙 _ = 𝟙 _
+    change (@CategoryTheory.asIso _ _ _ _ (F.map (𝟙 X)) h).inv ≫ 𝟙 _ = 𝟙 _
     simp
   · have h₁ := hW s.hom s.prop
-    refine ⟨s, 𝟙 s, MorphismProperty.Over.homMk
-      (B := MorphismProperty.Over.mk ⊤ (𝟙 X) (W.id_mem X)) s.hom (Category.comp_id _), ?_⟩
-    change F.map (𝟙 s.left) = F.map s.hom ≫ 𝟙 _ ≫ (@asIso _ _ _ _ (F.map s.hom) h₁).inv
+    refine ⟨s, 𝟙 s, CategoryTheory.MorphismProperty.Over.homMk
+      (B := CategoryTheory.MorphismProperty.Over.mk ⊤ (𝟙 X) (W.id_mem X)) s.hom (CategoryTheory.Category.comp_id _), ?_⟩
+    change F.map (𝟙 s.left) = F.map s.hom ≫ 𝟙 _ ≫ (@CategoryTheory.asIso _ _ _ _ (F.map s.hom) h₁).inv
     simp
 
 /-- A functor inverting `W` is right derivable with respect to `W`: the right derived functor
 `RF` of Stacks 05S9 is defined at every object `X`, the value being `F(X)` itself. -/
-theorem isRightDerivable_of_isInvertedBy (hW : W.IsInvertedBy F) : F.IsRightDerivable W :=
+theorem isRightDerivable_of_isInvertedBy (hW : W.IsInvertedBy F) : (IsRightDerivable F W) :=
   fun X => ⟨_, isRightDerivedValueAt_valueCoconeOfInverts F W hW X⟩
 
 /-- A functor inverting `W` is left derivable with respect to `W`: the left derived functor `LF`
 of Stacks 05S9 is defined at every object `X`, the value being `F(X)` itself. -/
-theorem isLeftDerivable_of_isInvertedBy (hW : W.IsInvertedBy F) : F.IsLeftDerivable W :=
+theorem isLeftDerivable_of_isInvertedBy (hW : W.IsInvertedBy F) : (IsLeftDerivable F W) :=
   fun X => ⟨_, isLeftDerivedValueAt_valueConeOfInverts F W hW X⟩
 
 variable {F W}
@@ -201,66 +203,67 @@ produces the derived-functor data of Stacks 0FTR at every object: a value of `RF
 isomorphism of its vertex with `G(L(X))`, and the statement that the given comparison map
 `β : F ⟶ L ⋙ G` is the coprojection of the value. Only the isomorphism `F ≅ L ⋙ G` is used; `L`
 is not required to be a localization functor. -/
-theorem exists_isRightDerivedValueAt_of_isInvertedBy {E : Type u₃} [Category.{v₃} E]
+theorem exists_isRightDerivedValueAt_of_isInvertedBy {E : Type u₃} [CategoryTheory.Category.{v₃} E]
     (hW : W.IsInvertedBy F) (L : D ⥤ E) (G : E ⥤ D') (β : F ≅ L ⋙ G) (X : D) :
-    ∃ (c : Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F))
-      (_ : F.IsRightDerivedValueAt W X c) (ε : c.pt ≅ G.obj (L.obj X)),
+    ∃ (c : Cocone (CategoryTheory.MorphismProperty.Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F))
+      (_ : (IsRightDerivedValueAt F W X c)) (ε : c.pt ≅ G.obj (L.obj X)),
       ∀ s : W.Under ⊤ X, c.ι.app s ≫ ε.hom ≫ G.map (L.map s.hom) = β.hom.app s.right := by
   refine ⟨_, isRightDerivedValueAt_valueCoconeOfInverts F W hW X, β.app X, fun s => ?_⟩
   have key : β.hom.app X ≫ G.map (L.map s.hom) = F.map s.hom ≫ β.hom.app s.right :=
     (β.hom.naturality s.hom).symm
-  rw [Iso.app_hom]
+  rw [CategoryTheory.Iso.app_hom]
   erw [key]
-  erw [← Category.assoc, valueCoconeOfInverts_ι_app_comp, Category.id_comp]
+  erw [← CategoryTheory.Category.assoc, valueCoconeOfInverts_ι_app_comp, CategoryTheory.Category.id_comp]
 
 /-- The dual of `exists_isRightDerivedValueAt_of_isInvertedBy`: a factorisation of `F` through a
 functor `L` produces a value of `LF` at every object, an isomorphism of `G(L(X))` with its
 vertex, and the statement that the given comparison map `α : L ⋙ G ⟶ F` is its projection. -/
-theorem exists_isLeftDerivedValueAt_of_isInvertedBy {E : Type u₃} [Category.{v₃} E]
+theorem exists_isLeftDerivedValueAt_of_isInvertedBy {E : Type u₃} [CategoryTheory.Category.{v₃} E]
     (hW : W.IsInvertedBy F) (L : D ⥤ E) (G : E ⥤ D') (α : L ⋙ G ≅ F) (X : D) :
-    ∃ (c : Cone (MorphismProperty.Over.forget W ⊤ X ⋙ Over.forget X ⋙ F))
-      (_ : F.IsLeftDerivedValueAt W X c) (ε : G.obj (L.obj X) ≅ c.pt),
+    ∃ (c : Cone (CategoryTheory.MorphismProperty.Over.forget W ⊤ X ⋙ CategoryTheory.Over.forget X ⋙ F))
+      (_ : (IsLeftDerivedValueAt F W X c)) (ε : G.obj (L.obj X) ≅ c.pt),
       ∀ s : W.Over ⊤ X, G.map (L.map s.hom) ≫ ε.hom ≫ c.π.app s = α.hom.app s.left := by
   refine ⟨_, isLeftDerivedValueAt_valueConeOfInverts F W hW X, α.app X, fun s => ?_⟩
   have key : G.map (L.map s.hom) ≫ α.hom.app X = α.hom.app s.left ≫ F.map s.hom :=
     α.hom.naturality s.hom
-  rw [Iso.app_hom]
-  erw [← Category.assoc, key]
-  erw [Category.assoc, comp_valueConeOfInverts_π_app, Category.comp_id]
+  rw [CategoryTheory.Iso.app_hom]
+  erw [← CategoryTheory.Category.assoc, key]
+  erw [CategoryTheory.Category.assoc, comp_valueConeOfInverts_π_app, CategoryTheory.Category.comp_id]
 
 /-- If `F` inverts `W`, then every value of the right derived functor of `F` at `X` is isomorphic
 to `F.obj X`: both are colimits of the ind-object of Stacks 05S9. -/
 noncomputable def IsRightDerivedValueAt.isoObjOfInverts (hW : W.IsInvertedBy F) {X : D}
-    {c : Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F)}
-    (hc : F.IsRightDerivedValueAt W X c) : c.pt ≅ F.obj X :=
+    {c : Cocone (CategoryTheory.MorphismProperty.Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F)}
+    (hc : (IsRightDerivedValueAt F W X c)) : c.pt ≅ F.obj X :=
   IsColimit.coconePointUniqueUpToIso hc.isColimit
     (isRightDerivedValueAt_valueCoconeOfInverts F W hW X).isColimit
 
 /-- If `F` inverts `W`, then every coprojection of a value of `RF` at `X` is an isomorphism:
 through the identification of the value with `F(X)` it is the inverse of `F(s)`. -/
 theorem IsRightDerivedValueAt.isIso_ι_app (hW : W.IsInvertedBy F) {X : D}
-    {c : Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F)}
-    (hc : F.IsRightDerivedValueAt W X c) (s : W.Under ⊤ X) : IsIso (c.ι.app s) := by
+    {c : Cocone (CategoryTheory.MorphismProperty.Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F)}
+    (hc : (IsRightDerivedValueAt F W X c)) (s : W.Under ⊤ X) : CategoryTheory.IsIso (c.ι.app s) := by
   have := hW s.hom s.prop
-  have hv : IsIso ((valueCoconeOfInverts F W hW X).ι.app s) :=
-    inferInstanceAs (IsIso (@asIso _ _ _ _ (F.map s.hom) _).inv)
+  have hv : CategoryTheory.IsIso ((valueCoconeOfInverts F W hW X).ι.app s) :=
+    inferInstanceAs (CategoryTheory.IsIso (@CategoryTheory.asIso _ _ _ _ (F.map s.hom) _).inv)
   have key : c.ι.app s ≫ (hc.isoObjOfInverts hW).hom =
       (valueCoconeOfInverts F W hW X).ι.app s :=
     IsColimit.comp_coconePointUniqueUpToIso_hom _ _ _
   have h : c.ι.app s =
       (valueCoconeOfInverts F W hW X).ι.app s ≫ (hc.isoObjOfInverts hW).inv :=
-    (Iso.eq_comp_inv _).mpr key
+    (CategoryTheory.Iso.eq_comp_inv _).mpr key
   rw [h]
-  exact IsIso.comp_isIso' hv (Iso.isIso_inv (hc.isoObjOfInverts hW))
+  exact CategoryTheory.IsIso.comp_isIso' hv (CategoryTheory.Iso.isIso_inv (hc.isoObjOfInverts hW))
 
 /-- If `F` inverts `W`, then every value of the left derived functor of `F` at `X` is isomorphic
 to `F.obj X`: both are limits of the pro-object of Stacks 05S9. -/
 noncomputable def IsLeftDerivedValueAt.isoObjOfInverts (hW : W.IsInvertedBy F) {X : D}
-    {c : Cone (MorphismProperty.Over.forget W ⊤ X ⋙ Over.forget X ⋙ F)}
-    (hc : F.IsLeftDerivedValueAt W X c) : c.pt ≅ F.obj X :=
+    {c : Cone (CategoryTheory.MorphismProperty.Over.forget W ⊤ X ⋙ CategoryTheory.Over.forget X ⋙ F)}
+    (hc : (IsLeftDerivedValueAt F W X c)) : c.pt ≅ F.obj X :=
   IsLimit.conePointUniqueUpToIso hc.isLimit
     (isLeftDerivedValueAt_valueConeOfInverts F W hW X).isLimit
 
 end CategoryTheory.Functor
 
 end
+end Stacks

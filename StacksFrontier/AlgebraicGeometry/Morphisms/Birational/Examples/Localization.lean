@@ -45,11 +45,13 @@ morphism over an open is the canonical restriction of the spectrum map.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The localization morphism of spectra is birational: both spectra are irreducible with generic
 point the zero ideal, and the local rings there agree. -/
@@ -57,17 +59,17 @@ point the zero ideal, and the local rings there agree. -/
 theorem localization_isBirational (A : Type u) [CommRing A] [IsDomain A]
     (S : Submonoid A) (hS : (0 : A) ∉ S) :
     IsBirational
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (Localization S))).op) := by
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (Localization S))).op) := by
   have hM : S ≤ nonZeroDivisors A := fun s hs =>
     mem_nonZeroDivisors_iff_ne_zero.mpr (fun hz => hS (hz ▸ hs))
   have : IsDomain (Localization S) := IsLocalization.isDomain_localization hM
-  let f : Spec (.of (Localization S)) ⟶ Spec (.of A) :=
-    Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (Localization S))).op
+  let f : AlgebraicGeometry.Spec (.of (Localization S)) ⟶ AlgebraicGeometry.Spec (.of A) :=
+    AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (Localization S))).op
   change Set.BijOn f (genericPoints _) (genericPoints _) ∧ _
-  refine ⟨?_, fun x _ => isIso_specMap_stalkMap_localization (CommRingCat.of A) S x⟩
+  refine ⟨?_, fun x _ => AlgebraicGeometry.isIso_specMap_stalkMap_localization (CommRingCat.of A) S x⟩
   rw [genericPoints_eq_singleton, genericPoints_eq_singleton]
   apply Set.bijOn_singleton.mpr
-  rw [genericPoint_eq_bot_of_affine, genericPoint_eq_bot_of_affine]
+  rw [AlgebraicGeometry.genericPoint_eq_bot_of_affine, AlgebraicGeometry.genericPoint_eq_bot_of_affine]
   change PrimeSpectrum.comap (algebraMap A (Localization S)) ⊥ = ⊥
   ext a
   change (algebraMap A (Localization S)) a = 0 ↔ a = 0
@@ -80,12 +82,12 @@ already becomes a unit on some nonempty principal open. -/
 theorem exists_nonzero_away_isUnit_of_isIso_restrict
     (A : Type u) [CommRing A] [IsDomain A]
     (S : Submonoid A) (_hS : (0 : A) ∉ S)
-    (U : (Spec (CommRingCat.of A)).Opens)
-    (hU : Set.Nonempty (U : Set (Spec (CommRingCat.of A))))
+    (U : (AlgebraicGeometry.Spec (CommRingCat.of A)).Opens)
+    (hU : Set.Nonempty (U : Set (AlgebraicGeometry.Spec (CommRingCat.of A))))
     (hiso : IsIso
-      ((Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (Localization S))).op) ∣_ U)) :
+      ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (Localization S))).op) ∣_ U)) :
     ∃ a : A, a ≠ 0 ∧ ∀ s : S, IsUnit (algebraMap A (Localization.Away a) s.val) := by
-  let Y : Scheme := Spec (CommRingCat.of A)
+  let Y : AlgebraicGeometry.Scheme := AlgebraicGeometry.Spec (CommRingCat.of A)
   obtain ⟨x, hx⟩ := hU
   obtain ⟨W, hW, hxW, hWU⟩ :=
     PrimeSpectrum.isBasis_basic_opens.exists_subset_of_mem_open hx U.is_open'
@@ -97,8 +99,8 @@ theorem exists_nonzero_away_isUnit_of_isIso_restrict
   have hax : a ≠ 0 := by
     rintro rfl
     exact hxa (by simp)
-  let f : Spec (CommRingCat.of (Localization S)) ⟶ Y :=
-    Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (Localization S))).op
+  let f : AlgebraicGeometry.Spec (CommRingCat.of (Localization S)) ⟶ Y :=
+    AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (Localization S))).op
   let V : Y.Opens := PrimeSpectrum.basicOpen a
   let V' : U.toScheme.Opens := U.ι ⁻¹ᵁ V
   have himage : U.ι ''ᵁ V' = V := by
@@ -109,15 +111,15 @@ theorem exists_nonzero_away_isUnit_of_isIso_restrict
   have hV_iso : IsIso (f ∣_ V) := by
     have : IsIso (f ∣_ U) := hiso
     exact (MorphismProperty.arrow_mk_iso_iff
-      (CategoryTheory.MorphismProperty.isomorphisms Scheme)
-      (morphismRestrictRestrict f U V' ≪≫ morphismRestrictEq f himage)).mp (by infer_instance)
-  have hSpec : IsIso (Scheme.Spec.map (CommRingCat.ofHom g).op) :=
+      (CategoryTheory.MorphismProperty.isomorphisms AlgebraicGeometry.Scheme)
+      (AlgebraicGeometry.morphismRestrictRestrict f U V' ≪≫ AlgebraicGeometry.morphismRestrictEq f himage)).mp (by infer_instance)
+  have hSpec : IsIso (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom g).op) :=
     (MorphismProperty.arrow_mk_iso_iff
-      (CategoryTheory.MorphismProperty.isomorphisms Scheme)
-      (SpecMapRestrictBasicOpenIso
+      (CategoryTheory.MorphismProperty.isomorphisms AlgebraicGeometry.Scheme)
+      (AlgebraicGeometry.SpecMapRestrictBasicOpenIso
         (CommRingCat.ofHom (algebraMap A (Localization S))) a)).mp hV_iso
   let e : Localization.Away a ≃+* Localization.Away (algebraMap A (Localization S) a) :=
-    RingEquiv.ofBijective g (isIso_SpecMap_iff.mp hSpec)
+    RingEquiv.ofBijective g (AlgebraicGeometry.isIso_SpecMap_iff.mp hSpec)
   refine ⟨a, hax, fun s => ?_⟩
   apply (isUnit_map_iff e _).mp
   have hs : IsUnit (algebraMap (Localization S)
@@ -138,9 +140,9 @@ def oddIntegers : Submonoid ℤ where
 nonempty open of its target. -/
 @[stacks 01RQ "integer_counterexample"]
 theorem localization_not_isIso_restrict_nonempty
-    (U : (Scheme.Spec.obj (Opposite.op (CommRingCat.of ℤ))).Opens) (hU : U ≠ ⊥) :
+    (U : (AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of ℤ))).Opens) (hU : U ≠ ⊥) :
     ¬ IsIso
-      ((Scheme.Spec.map
+      ((AlgebraicGeometry.Scheme.Spec.map
         (CommRingCat.ofHom (algebraMap ℤ (Localization oddIntegers))).op) ∣_ U) := by
   intro hIso
   obtain ⟨a, ha, hunit⟩ :=
@@ -157,3 +159,4 @@ theorem localization_not_isIso_restrict_nonempty
   omega
 
 end AlgebraicGeometry
+end Stacks

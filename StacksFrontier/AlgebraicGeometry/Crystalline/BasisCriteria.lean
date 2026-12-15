@@ -40,7 +40,8 @@ product, and none of them is a numbered statement of the Stacks project.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open scoped AlgebraicGeometry
 
 universe u
@@ -115,3 +116,4 @@ theorem mem_ideal_basis (X : Scheme.{u})
   exact ⟨B k, homOfLE hVU, hx k hVU, hzV⟩
 
 end Crystalline.DividedPowerScheme
+end Stacks

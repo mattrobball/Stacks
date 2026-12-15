@@ -51,7 +51,7 @@ namespace CochainComplex.ShiftSequence
 
 /-- **`H⁰(K⟦n⟧) ≅ Hⁿ(K)` on classes**: the class of a degree-`0` cycle `z` of `K⟦n⟧` goes to the
 class of the degree-`n` cycle `c` of `K` with the same underlying element. -/
-lemma shiftIso_hom_app_homologyπ (K : CochainComplex AddCommGrpCat.{w} ℤ) (n : ℤ)
+lemma _root_.Stacks.CochainComplex.ShiftSequence.shiftIso_hom_app_homologyπ (K : CochainComplex AddCommGrpCat.{w} ℤ) (n : ℤ)
     (z : (K⟦n⟧).cycles 0) (c : K.cycles n)
     (h : (K⟦n⟧).iCycles 0 z = (K.shiftFunctorObjXIso n 0 n (zero_add n).symm).inv (K.iCycles n c)) :
     ((shiftIso AddCommGrpCat.{w} n 0 n (add_zero n)).hom.app K) ((K⟦n⟧).homologyπ 0 z) =

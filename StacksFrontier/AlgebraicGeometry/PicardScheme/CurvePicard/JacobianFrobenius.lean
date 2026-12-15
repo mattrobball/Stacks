@@ -58,7 +58,7 @@ namespace Stacks.PicardFunctor
 /-- In characteristic `p`, a `p ^ n`-th power (`n ≥ 1`) of a dual number is the constant
 dual number of the `p ^ n`-th power of its constant part. -/
 @[sga "3 VIIA 4.1.2" "special case"]
-theorem _root_.TrivSqZeroExt.pow_charP_eq_inl {K : Type*} [Field K] (p : ℕ) [Fact p.Prime]
+theorem _root_.Stacks.TrivSqZeroExt.pow_charP_eq_inl {K : Type*} [Field K] (p : ℕ) [Fact p.Prime]
     [CharP K p] (n : ℕ) (hn : 0 < n) (x : DualNumber K) :
     x ^ p ^ n = TrivSqZeroExt.inl (x.fst ^ p ^ n) := by
   ext
@@ -70,31 +70,31 @@ theorem _root_.TrivSqZeroExt.pow_charP_eq_inl {K : Type*} [Field K] (p : ℕ) [F
 
 section Presheaf
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk) (p : ℕ) [Fact p.Prime]
   (hS : IsInCharacteristic (Spec (.of k)) p) (n : ℕ) (Ψ : X ⟶ X)
-  (hΨ : Ψ ≫ B.inclusion.map f = B.inclusion.map f ≫ absoluteFrobeniusPow (Spec (.of k)) p hS n)
+  (hΨ : Ψ ≫ B.inclusion.map f = B.inclusion.map f ≫ AlgebraicGeometry.absoluteFrobeniusPow (Spec (.of k)) p hS n)
 
 omit [Fact (Nat.Prime p)] in
 include hS in
 /-- The characteristic of a test scheme over `k`. -/
-theorem isInCharacteristic_testScheme (T : BigFppfOver B (Spec (.of k)) hk) :
-    IsInCharacteristic ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj T) p :=
-  isInCharacteristic_of_hom (B.inclusion.map T.hom) p hS
+theorem isInCharacteristic_testScheme (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) :
+    IsInCharacteristic ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj T) p :=
+  AlgebraicGeometry.isInCharacteristic_of_hom (B.inclusion.map T.hom) p hS
 
 /-- **The twisted Frobenius of a base change**, `Θ_T = Ψ × F_T^n : X ×_k T ⟶ X ×_k T`. -/
-def twistedBaseChangeMap (T : BigFppfOver B (Spec (.of k)) hk) :
+def twistedBaseChangeMap (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) :
     baseChange B hX hk f T ⟶ baseChange B hX hk f T :=
   pullback.map (B.inclusion.map f) (B.inclusion.map T.hom) (B.inclusion.map f)
     (B.inclusion.map T.hom) Ψ
-    (absoluteFrobeniusPow _ p (isInCharacteristic_testScheme B hk p hS T) n)
-    (absoluteFrobeniusPow (Spec (.of k)) p hS n) hΨ.symm
-    (absoluteFrobeniusPow_naturality (B.inclusion.map T.hom) p
+    (AlgebraicGeometry.absoluteFrobeniusPow _ p (isInCharacteristic_testScheme B hk p hS T) n)
+    (AlgebraicGeometry.absoluteFrobeniusPow (Spec (.of k)) p hS n) hΨ.symm
+    (AlgebraicGeometry.absoluteFrobeniusPow_naturality (B.inclusion.map T.hom) p
       (isInCharacteristic_testScheme B hk p hS T) hS n).symm
 
 /-- The first projection `X_T ⟶ X` intertwines `Θ_T` with `Ψ`. -/
 @[reassoc (attr := simp)]
-theorem twistedBaseChangeMap_fst (T : BigFppfOver B (Spec (.of k)) hk) :
+theorem twistedBaseChangeMap_fst (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) :
     twistedBaseChangeMap B hX hk f p hS n Ψ hΨ T ≫
         pullback.fst (B.inclusion.map f) (B.inclusion.map T.hom) =
       pullback.fst (B.inclusion.map f) (B.inclusion.map T.hom) ≫ Ψ :=
@@ -102,15 +102,15 @@ theorem twistedBaseChangeMap_fst (T : BigFppfOver B (Spec (.of k)) hk) :
 
 /-- The second projection `X_T ⟶ T` intertwines `Θ_T` with `F_T^n`. -/
 @[reassoc (attr := simp)]
-theorem twistedBaseChangeMap_snd (T : BigFppfOver B (Spec (.of k)) hk) :
+theorem twistedBaseChangeMap_snd (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) :
     twistedBaseChangeMap B hX hk f p hS n Ψ hΨ T ≫
         pullback.snd (B.inclusion.map f) (B.inclusion.map T.hom) =
       pullback.snd (B.inclusion.map f) (B.inclusion.map T.hom) ≫
-        absoluteFrobeniusPow _ p (isInCharacteristic_testScheme B hk p hS T) n :=
+        AlgebraicGeometry.absoluteFrobeniusPow _ p (isInCharacteristic_testScheme B hk p hS T) n :=
   pullback.lift_snd _ _ _
 
 /-- `Θ` is natural in the test scheme. -/
-theorem baseChangeMap_twistedBaseChangeMap {T U : BigFppfOver B (Spec (.of k)) hk} (g : T ⟶ U) :
+theorem baseChangeMap_twistedBaseChangeMap {T U : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (g : T ⟶ U) :
     baseChangeMap B hX hk f g ≫ twistedBaseChangeMap B hX hk f p hS n Ψ hΨ U =
       twistedBaseChangeMap B hX hk f p hS n Ψ hΨ T ≫ baseChangeMap B hX hk f g := by
   apply pullback.hom_ext
@@ -118,11 +118,11 @@ theorem baseChangeMap_twistedBaseChangeMap {T U : BigFppfOver B (Spec (.of k)) h
       pullback.lift_fst, Category.comp_id]
   · simp only [baseChangeMap, Category.assoc, twistedBaseChangeMap_snd, pullback.lift_snd_assoc,
       pullback.lift_snd, twistedBaseChangeMap_snd_assoc]
-    rw [absoluteFrobeniusPow_naturality (B.inclusion.map g.left) p
+    rw [AlgebraicGeometry.absoluteFrobeniusPow_naturality (B.inclusion.map g.left) p
       (isInCharacteristic_testScheme B hk p hS T) (isInCharacteristic_testScheme B hk p hS U) n]
 
 /-- `Θ^*` commutes with pullback along a morphism of test schemes. -/
-theorem schemePullbackClass_twistedBaseChangeMap_picardMap {T U : BigFppfOver B (Spec (.of k)) hk}
+theorem schemePullbackClass_twistedBaseChangeMap_picardMap {T U : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
     (g : T ⟶ U) (x : picardAt B hX hk f U) :
     Stacks.Picard.schemePullbackClass (twistedBaseChangeMap B hX hk f p hS n Ψ hΨ T)
         (picardMap B hX hk f g x) =
@@ -145,36 +145,36 @@ def twistedPicardPresheafMap : picardPresheaf B hX hk f ⟶ picardPresheaf B hX 
 
 /-- **`Θ^*` on the Picard functor**: the sheafification of `twistedPicardPresheafMap`. -/
 def twistedPicardMap : picardFunctor B hX hk f ⟶ picardFunctor B hX hk f :=
-  sheafifyMap (BigFppfOver.topology B (Spec (.of k)) hk)
+  sheafifyMap (AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hk)
     (twistedPicardPresheafMap B hX hk f p hS n Ψ hΨ)
 
 /-- `Θ^*` on the Picard functor extends `Θ^*` on Picard groups of base changes. -/
-theorem twistedPicardMap_toPicardFunctor (T : BigFppfOver B (Spec (.of k)) hk)
+theorem twistedPicardMap_toPicardFunctor (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     (x : picardAt B hX hk f T) :
     (twistedPicardMap B hX hk f p hS n Ψ hΨ).app (op T)
         ((toPicardFunctor B hX hk f).app (op T) x) =
       (toPicardFunctor B hX hk f).app (op T)
         (Stacks.Picard.schemePullbackClass (twistedBaseChangeMap B hX hk f p hS n Ψ hΨ T) x) :=
   (ConcreteCategory.congr_hom (NatTrans.congr_app (toSheafify_naturality
-    (BigFppfOver.topology B (Spec (.of k)) hk)
+    (AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hk)
     (twistedPicardPresheafMap B hX hk f p hS n Ψ hΨ)) (op T)) x).symm
 
 end Presheaf
 
 section Curve
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk) (p : ℕ) [Fact p.Prime]
   (hS : IsInCharacteristic (Spec (.of k)) p) (n : ℕ) (Ψ : X ⟶ X)
-  (hΨ : Ψ ≫ B.inclusion.map f = B.inclusion.map f ≫ absoluteFrobeniusPow (Spec (.of k)) p hS n)
+  (hΨ : Ψ ≫ B.inclusion.map f = B.inclusion.map f ≫ AlgebraicGeometry.absoluteFrobeniusPow (Spec (.of k)) p hS n)
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 (Spec (.of k)))
-  [IsCurve k (B.inclusion.map f)] [IsProjectiveVariety k (B.inclusion.map f)]
+  [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
   [Smooth (B.inclusion.map f)]
 
 include σ hσ in
 /-- `Θ^*` on the Picard functor of a smooth projective curve with a rational point is additive:
 every point is the class of an invertible module on the base change ([Stacks, Tag 0B9N]). -/
-theorem twistedPicardMap_add (T : BigFppfOver B (Spec (.of k)) hk)
+theorem twistedPicardMap_add (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     (a b : (picardFunctor B hX hk f).obj (op T)) :
     (twistedPicardMap B hX hk f p hS n Ψ hΨ).app (op T) (a + b) =
       (twistedPicardMap B hX hk f p hS n Ψ hΨ).app (op T) a +
@@ -191,7 +191,7 @@ theorem twistedPicardMap_add (T : BigFppfOver B (Spec (.of k)) hk)
 include σ hσ in
 /-- `Θ^*` on the Picard functor of a smooth projective curve with a rational point preserves
 zero. -/
-theorem twistedPicardMap_zero (T : BigFppfOver B (Spec (.of k)) hk) :
+theorem twistedPicardMap_zero (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) :
     (twistedPicardMap B hX hk f p hS n Ψ hΨ).app (op T) 0 = 0 := by
   have h := twistedPicardMap_add B hX hk f p hS n Ψ hΨ σ hσ T 0 0
   rw [add_zero] at h
@@ -201,10 +201,10 @@ include σ hσ in
 /-- **`Θ^*` factors through an endomorphism of the test scheme absorbed by Frobenius.** If an
 endomorphism `e` of `T` over `k` satisfies `e ≫ F_T^n = F_T^n`, then `Θ_T = e_{X} ≫ Θ_T`, so
 `Θ^*` on `Pic_{X/k}(T)` is followed by restriction along `e` without change. -/
-theorem twistedPicardMap_eq_map_of_comp_absoluteFrobeniusPow {T : BigFppfOver B (Spec (.of k)) hk}
+theorem twistedPicardMap_eq_map_of_comp_absoluteFrobeniusPow {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
     (e : T ⟶ T) (he : B.inclusion.map e.left ≫
-      absoluteFrobeniusPow _ p (isInCharacteristic_testScheme B hk p hS T) n =
-        absoluteFrobeniusPow _ p (isInCharacteristic_testScheme B hk p hS T) n)
+      AlgebraicGeometry.absoluteFrobeniusPow _ p (isInCharacteristic_testScheme B hk p hS T) n =
+        AlgebraicGeometry.absoluteFrobeniusPow _ p (isInCharacteristic_testScheme B hk p hS T) n)
     (ζ : (picardFunctor B hX hk f).obj (op T)) :
     (picardFunctor B hX hk f).map e.op ((twistedPicardMap B hX hk f p hS n Ψ hΨ).app (op T) ζ) =
       (twistedPicardMap B hX hk f p hS n Ψ hΨ).app (op T) ζ := by
@@ -234,10 +234,10 @@ def twistedPicardSchemeHom : picardSchemeOver B hX hk f ⟶ picardSchemeOver B h
   (picardHomEquiv B hX hk f).symm
     ((twistedPicardMap B hX hk f p hS n Ψ hΨ).app _ (universalPoint B hX hk f))
 
-omit [IsCurve k (B.inclusion.map f)] [IsProjectiveVariety k (B.inclusion.map f)]
+omit [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
   [Smooth (B.inclusion.map f)] in
 /-- The endomorphism of the Picard scheme classifies `Θ^*` of the classified point. -/
-theorem picardHomEquiv_comp_twistedPicardSchemeHom {T : BigFppfOver B (Spec (.of k)) hk}
+theorem picardHomEquiv_comp_twistedPicardSchemeHom {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
     (x : T ⟶ picardSchemeOver B hX hk f) :
     picardHomEquiv B hX hk f (x ≫ twistedPicardSchemeHom B hX hk f p hS n Ψ hΨ) =
       (twistedPicardMap B hX hk f p hS n Ψ hΨ).app (op T) (picardHomEquiv B hX hk f x) := by
@@ -253,13 +253,13 @@ end Curve
 
 section Jacobian
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk) (p : ℕ) [Fact p.Prime]
   (hS : IsInCharacteristic (Spec (.of k)) p) (n : ℕ) (Ψ : X ⟶ X)
-  (hΨ : Ψ ≫ B.inclusion.map f = B.inclusion.map f ≫ absoluteFrobeniusPow (Spec (.of k)) p hS n)
-  [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+  (hΨ : Ψ ≫ B.inclusion.map f = B.inclusion.map f ≫ AlgebraicGeometry.absoluteFrobeniusPow (Spec (.of k)) p hS n)
+  [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
   [Smooth (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
-  [IsProjectiveVariety k (B.inclusion.map f)]
+  [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 (Spec (.of k)))
   [(picardFunctor B hX hk f).IsRepresentable] [IsSepClosed k]
 
@@ -283,7 +283,7 @@ theorem exists_twistedJacobianHom :
         (B.inclusion.map (ιJ ≫ ν).left) (B.inclusion.map (ιJ ≫ ν).left).continuous.continuousOn
   refine hconn.subset_isClopen (isClopen_picardDegreeLocus B hX hk f σ hσ 0) ?_
   -- the zero point
-  let T₀ : BigFppfOver B (Spec (.of k)) hk := fieldObj B hk k hk
+  let T₀ : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk := fieldObj B hk k hk
   let φ₀ : T₀ ⟶ picardSchemeOver B hX hk f := (picardHomEquiv B hX hk f).symm 0
   have hφ₀ : ∀ t, curveFibreDegree B hX hk f σ hσ T₀ (picardHomEquiv B hX hk f φ₀) t = 0 := by
     rw [Equiv.apply_symm_apply]
@@ -293,7 +293,7 @@ theorem exists_twistedJacobianHom :
     apply (picardHomEquiv B hX hk f).injective
     rw [← Category.assoc, picardHomEquiv_comp_twistedPicardSchemeHom, hψ₀,
       Equiv.apply_symm_apply, twistedPicardMap_zero B hX hk f p hS n Ψ hΨ σ hσ]
-  obtain ⟨t₀⟩ : Nonempty ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj T₀) :=
+  obtain ⟨t₀⟩ : Nonempty ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj T₀) :=
     inferInstanceAs (Nonempty (Spec (.of k)))
   refine ⟨B.inclusion.map φ₀.left t₀, ⟨B.inclusion.map ψ₀.left t₀, ?_⟩, ?_⟩
   · rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, ← Over.comp_left, hfix]
@@ -314,7 +314,7 @@ theorem twistedJacobianHom_comp_ι :
 
 attribute [local instance] CartesianMonoidalCategory.ofHasFiniteProducts in
 /-- On `T`-points the twisted Frobenius of `Pic^0_{X/k}` is `Θ^*`. -/
-theorem degreeZeroHomAddEquiv_comp_twistedJacobianHom {T : BigFppfOver B (Spec (.of k)) hk}
+theorem degreeZeroHomAddEquiv_comp_twistedJacobianHom {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
     (x : T ⟶ picardSchemeDegreeComponent B hX hk f σ hσ 0) :
     letI := jacobianGrpObj B hX hk f σ hσ
     (degreeZeroHomAddEquiv B hX hk f σ hσ T
@@ -338,7 +338,7 @@ theorem isMonHom_twistedJacobianHom :
   let := jacobianGrpObj B hX hk f σ hσ
   set F := twistedJacobianHom B hX hk f p hS n Ψ hΨ σ hσ
   set N := twistedPicardMap B hX hk f p hS n Ψ hΨ
-  have key : ∀ {T : BigFppfOver B (Spec (.of k)) hk}
+  have key : ∀ {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
       (x y : T ⟶ picardSchemeDegreeComponent B hX hk f σ hσ 0)
       (h : (N.app (op T) (degreeZeroHomAddEquiv B hX hk f σ hσ T (Additive.ofMul x)) :
           (picardFunctor B hX hk f).obj (op T)) =
@@ -351,7 +351,7 @@ theorem isMonHom_twistedJacobianHom :
   constructor
   · refine key _ _ ?_
     have h1 : (η[picardSchemeDegreeComponent B hX hk f σ hσ 0] :
-        𝟙_ (BigFppfOver B (Spec (.of k)) hk) ⟶ _) = 1 := by
+        𝟙_ (AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) ⟶ _) = 1 := by
       rw [CategoryTheory.Hom.one_def, toUnit_unique (toUnit _) (𝟙 _), Category.id_comp]
     rw [h1, ofMul_one, map_zero, ZeroMemClass.coe_zero,
       twistedPicardMap_zero B hX hk f p hS n Ψ hΨ σ hσ]
@@ -379,7 +379,7 @@ attribute [local instance] CartesianMonoidalCategory.ofHasFiniteProducts
 /-- The Frobenius endomorphism of the Jacobian is a homomorphism. -/
 instance isMonHom_jacobianFrobenius :
     IsMonHom (jacobianFrobenius B hX hk f p hS n Ψ hΨ σ hσ) := by
-  have := preservesFiniteProducts_overPost_bigFppfInclusion B (Spec (.of k)) hk
+  have := AlgebraicGeometry.preservesFiniteProducts_overPost_bigFppfInclusion B (Spec (.of k)) hk
   let := jacobianGrpObj B hX hk f σ hσ
   have := isMonHom_twistedJacobianHom B hX hk f p hS n Ψ hΨ σ hσ
   exact Functor.map.instIsMonHom (F := Over.post (X := B.obj hk) B.inclusion)
@@ -388,7 +388,7 @@ instance isMonHom_jacobianFrobenius :
 attribute [local instance] CartesianMonoidalCategory.ofHasFiniteProducts
   Functor.Monoidal.ofChosenFiniteProducts in
 /-- On morphisms from a test scheme, the Frobenius of the Jacobian is `Θ^*`. -/
-theorem jacobianHomAddEquiv_comp_jacobianFrobenius (T : BigFppfOver B (Spec (.of k)) hk)
+theorem jacobianHomAddEquiv_comp_jacobianFrobenius (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     (z : (Over.post (X := B.obj hk) B.inclusion).obj T ⟶
       (Over.post (X := B.obj hk) B.inclusion).obj (picardSchemeDegreeComponent B hX hk f σ hσ 0)) :
     (jacobianHomAddEquiv B hX hk f σ hσ T
@@ -397,7 +397,7 @@ theorem jacobianHomAddEquiv_comp_jacobianFrobenius (T : BigFppfOver B (Spec (.of
           (picardFunctor B hX hk f).obj (op T)) =
       (twistedPicardMap B hX hk f p hS n Ψ hΨ).app (op T)
         (jacobianHomAddEquiv B hX hk f σ hσ T (Additive.ofMul z)) := by
-  let hF := fullyFaithful_overPost_bigFppfInclusion B (Spec (.of k)) hk
+  let hF := AlgebraicGeometry.fullyFaithful_overPost_bigFppfInclusion B (Spec (.of k)) hk
   have hpre : hF.preimage (z ≫ (Over.post (X := B.obj hk) B.inclusion).map
         (twistedJacobianHom B hX hk f p hS n Ψ hΨ σ hσ)) =
       hF.preimage z ≫ twistedJacobianHom B hX hk f p hS n Ψ hΨ σ hσ :=
@@ -411,7 +411,7 @@ theorem jacobianHomAddEquiv_comp_jacobianFrobenius (T : BigFppfOver B (Spec (.of
   rw [hpre]
   exact degreeZeroHomAddEquiv_comp_twistedJacobianHom B hX hk f p hS n Ψ hΨ σ hσ _
 
-omit [GeometricallyIrreducible (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
+omit [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
   [(picardFunctor B hX hk f).IsRepresentable] [IsSepClosed k] in
 /-- At `Spec k` the invertible module representing `Θ^*` of a point is `Θ^*` of the invertible
 module representing it. -/
@@ -449,16 +449,16 @@ theorem jacobianPointsAddEquiv_comp_jacobianFrobenius (hdim : topologicalKrullDi
   set mX := Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace
   set mK := Stacks.GluePicard.picardModelAddEquiv (baseChange B hX hk f T₀).toRingedSpace
   set fst₀ := pullback.fst (B.inclusion.map f) (B.inclusion.map T₀.hom)
-  have hE2 : ∀ c, (E2 c : schemePicard _) = mK (Stacks.Picard.schemePullbackClass fst₀
+  have hE2 : ∀ c, (E2 c : AlgebraicGeometry.schemePicard _) = mK (Stacks.Picard.schemePullbackClass fst₀
       (mX.symm c.val)) := fun c => rfl
   have hE1 : ∀ y : 𝟙_ (Over (Spec (.of k))) ⟶ (jacobianGrp B hX hk f σ hσ).X,
-      (E1 (Additive.ofMul y) : schemePicard _) =
+      (E1 (Additive.ofMul y) : AlgebraicGeometry.schemePicard _) =
         mK (eT.symm (jacobianHomAddEquiv B hX hk f σ hσ T₀
           (Additive.ofMul (Stacks.Groupoids.fieldStructureHom k ≫ y)))) := fun y => rfl
   have hEE : ∀ y, E2 (E y) = E1 y := fun y => E2.apply_symm_apply (E1 y)
   -- the comparison at `Spec k`
   have hfield : (E1 (Additive.ofMul (x ≫ jacobianFrobenius B hX hk f p hS n Ψ hΨ σ hσ)) :
-        schemePicard _) =
+        AlgebraicGeometry.schemePicard _) =
       mK (Stacks.Picard.schemePullbackClass
         (twistedBaseChangeMap B hX hk f p hS n Ψ hΨ T₀)
         (eT.symm (jacobianHomAddEquiv B hX hk f σ hσ T₀
@@ -485,9 +485,9 @@ through the closed point of `Spec κ(e)[ε]`, since the Frobenius of the dual nu
 the restriction of `v` to the closed point is the identity point. -/
 theorem tangent_comp_jacobianFrobenius [IsAlgClosed k] (hn : 0 < n) [CharP k p]
     (s : Spec (.of k))
-    (v : DottedTangentArrow (jacobianGrp B hX hk f σ hσ).X.hom
+    (v : AlgebraicGeometry.DottedTangentArrow (jacobianGrp B hX hk f σ hσ).X.hom
       ((η[(jacobianGrp B hX hk f σ hσ).X]).left s)) :
-    (Over.homMk v.val v.property.2 : Over.mk (dualNumberBasePoint
+    (Over.homMk v.val v.property.2 : Over.mk (AlgebraicGeometry.dualNumberBasePoint
         (jacobianGrp B hX hk f σ hσ).X.hom ((η[(jacobianGrp B hX hk f σ hσ).X]).left s)) ⟶
         (jacobianGrp B hX hk f σ hσ).X) ≫ jacobianFrobenius B hX hk f p hS n Ψ hΨ σ hσ = 1 := by
   let A := (jacobianGrp B hX hk f σ hσ).X
@@ -498,43 +498,43 @@ theorem tangent_comp_jacobianFrobenius [IsAlgClosed k] (hn : 0 < n) [CharP k p]
   let πK : Spec (.of (DualNumber K)) ⟶ Spec (.of K) :=
     Spec.map (CommRingCat.ofHom (algebraMap K (DualNumber K)))
   have hA : B.Contains A.left := (picardSchemeDegreeComponent B hX hk f σ hσ 0).left.property
-  have hK : B.Contains (Spec (.of K)) := BigFppfSite.residueField_spec_contains B hA e
+  have hK : B.Contains (Spec (.of K)) := AlgebraicGeometry.BigFppfSite.residueField_spec_contains B hA e
   have : Module.Finite K (DualNumber K) := inferInstanceAs (Module.Finite K (K × K))
   have : LocallyOfFiniteType πK := by
     rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
     exact RingHom.finiteType_algebraMap.mpr inferInstance
   have hD : B.Contains (Spec (.of (DualNumber K))) :=
-    (Scheme.size_le_of_locallyOfFiniteType πK).trans_lt hK
+    (AlgebraicGeometry.Scheme.size_le_of_locallyOfFiniteType πK).trans_lt hK
   -- the test schemes `Spec κ(e)` and `Spec κ(e)[ε]` over `k`
-  let T₀ : BigFppfOver B (Spec (.of k)) hk :=
+  let T₀ : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk :=
     Over.mk (ObjectProperty.homMk (X := B.obj hK) (Y := B.obj hk) ρ)
-  let T₁ : BigFppfOver B (Spec (.of k)) hk :=
+  let T₁ : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk :=
     Over.mk (ObjectProperty.homMk (X := B.obj hD) (Y := B.obj hk)
-      (dualNumberBasePoint A.hom e))
-  have hjρ : dualNumberClosedPoint A.left e ≫ dualNumberBasePoint A.hom e = ρ := by
-    change dualNumberClosedPoint A.left e ≫ πK ≫ ρ = ρ
+      (AlgebraicGeometry.dualNumberBasePoint A.hom e))
+  have hjρ : AlgebraicGeometry.dualNumberClosedPoint A.left e ≫ AlgebraicGeometry.dualNumberBasePoint A.hom e = ρ := by
+    change AlgebraicGeometry.dualNumberClosedPoint A.left e ≫ πK ≫ ρ = ρ
     rw [← Category.assoc]
     convert Category.id_comp ρ
     change Spec.map _ ≫ Spec.map _ = _
     rw [← Spec.map_comp, ← Spec.map_id]
     congr 1
-  let j : T₀ ⟶ T₁ := Over.homMk (ObjectProperty.homMk (dualNumberClosedPoint A.left e))
+  let j : T₀ ⟶ T₁ := Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.dualNumberClosedPoint A.left e))
     (B.inclusion.map_injective (by rwa [Functor.map_comp]))
   let π : T₁ ⟶ T₀ := Over.homMk (ObjectProperty.homMk πK) rfl
   -- the Frobenius of the dual numbers factors through the closed point
   have hcharK : CharP K p := charP_of_injective_ringHom
     ((Scheme.ΓSpecIso (.of k)).inv ≫ A.hom.appTop ≫ A.left.Γevaluation e).hom.injective p
   have he : B.inclusion.map (π ≫ j).left ≫
-      absoluteFrobeniusPow _ p (isInCharacteristic_testScheme B hk p hS T₁) n =
-        absoluteFrobeniusPow _ p (isInCharacteristic_testScheme B hk p hS T₁) n := by
+      AlgebraicGeometry.absoluteFrobeniusPow _ p (isInCharacteristic_testScheme B hk p hS T₁) n =
+        AlgebraicGeometry.absoluteFrobeniusPow _ p (isInCharacteristic_testScheme B hk p hS T₁) n := by
     have : CharP (DualNumber K) p := charP_of_injective_algebraMap
       (TrivSqZeroExt.inl_injective (M := K)) p
     have hD' : IsInCharacteristic (Spec (.of (DualNumber K))) p :=
-      isInCharacteristic_spec (DualNumber K) p (CharP.cast_eq_zero _ p)
-    have hF := specMap_eq_absoluteFrobeniusPow (iterateFrobenius (DualNumber K) p n) p n hD'
+      AlgebraicGeometry.isInCharacteristic_spec (DualNumber K) p (CharP.cast_eq_zero _ p)
+    have hF := AlgebraicGeometry.specMap_eq_absoluteFrobeniusPow (iterateFrobenius (DualNumber K) p n) p n hD'
       (fun a => iterateFrobenius_def p n a)
-    change (πK ≫ dualNumberClosedPoint A.left e) ≫ absoluteFrobeniusPow _ p hD' n =
-      absoluteFrobeniusPow _ p hD' n
+    change (πK ≫ AlgebraicGeometry.dualNumberClosedPoint A.left e) ≫ AlgebraicGeometry.absoluteFrobeniusPow _ p hD' n =
+      AlgebraicGeometry.absoluteFrobeniusPow _ p hD' n
     rw [← hF]
     change (Spec.map _ ≫ Spec.map _) ≫ Spec.map _ = Spec.map _
     rw [← Spec.map_comp, ← Spec.map_comp]
@@ -547,7 +547,7 @@ theorem tangent_comp_jacobianFrobenius [IsAlgClosed k] (hn : 0 < n) [CharP k p]
   have := isAbelianVariety_jacobian B hX hk f σ hσ
   -- its restriction to the closed point is the identity point
   have hpt : A.left.fromSpecResidueField e = ρ ≫ (η[A]).left := by
-    refine ext_of_apply_closedPoint_eq_of_comp_eq A.hom
+    refine AlgebraicGeometry.ext_of_apply_closedPoint_eq_of_comp_eq A.hom
       (Stacks.Groupoids.isClosed_singleton_unit_left A s) ?_ ?_ ?_
     · exact Scheme.fromSpecResidueField_apply _ _
     · change (η[A]).left (ρ (IsLocalRing.closedPoint K)) = e

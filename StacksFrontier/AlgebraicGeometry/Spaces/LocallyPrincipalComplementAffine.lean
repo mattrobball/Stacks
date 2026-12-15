@@ -93,9 +93,10 @@ descent theorem is kept in its hypothetical form because it holds for any chartw
 * [Stacks Project, Tag 07ZT](https://stacks.math.columbia.edu/tag/07ZT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -221,3 +222,4 @@ theorem isAffineHom_openComplement_of_isLocallyPrincipal_charts
 end AlgebraicGeometry.Space
 
 end
+end Stacks

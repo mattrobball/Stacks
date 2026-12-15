@@ -84,7 +84,7 @@ def exactPairingOfIsZero (X Y : C) (hX : IsZero X) (hY : IsZero Y) : ExactPairin
   coevaluation' := 0
   evaluation' := 0
   coevaluation_evaluation' :=
-    (ExactPairing.isZero_tensor_of_isZero_left Y (𝟙_ C) hY).eq_of_src _ _
+    (CategoryTheory.ExactPairing.isZero_tensor_of_isZero_left Y (𝟙_ C) hY).eq_of_src _ _
   evaluation_coevaluation' := (isZero_tensor_of_isZero_right (𝟙_ C) X hX).eq_of_src _ _
 
 variable [HasZeroObject C]

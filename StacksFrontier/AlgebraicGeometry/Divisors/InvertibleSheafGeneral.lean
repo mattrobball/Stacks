@@ -152,8 +152,8 @@ variable {X : Scheme.{u}}
 is `AlgebraicGeometry.SheafOfModules.IsInvertible` at the index `X.presheaf`, and the divisor API
 is stated at the definitionally equal index `X.sheaf.obj`; instance search does not pass between
 them. -/
-theorem isInvertible_of_isInvertibleModule (M : X.Modules) [IsInvertibleModule X M] :
-    SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property M := ‹_›
+theorem _root_.Stacks.AlgebraicGeometry.InvertibleSheafGeneral.isInvertible_of_isInvertibleModule (M : X.Modules) [IsInvertibleModule X M] :
+    Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property M := ‹_›
 
 /-! ### The quasi-affine clause, read on an affine open of `X` -/
 
@@ -167,7 +167,7 @@ identifies the two nonvanishing loci.
 
 This is step 2 of the proof of [Stacks, Tag 0AYM]: it is the quasi-affine case of that tag read
 on `X_s`, with its conclusion transported from `X_s.toScheme` to `X`. -/
-theorem exists_section_nonvanishing_of_isAffineOpen (M : X.Modules) [IsInvertibleModule X M]
+theorem _root_.Stacks.AlgebraicGeometry.InvertibleSheafGeneral.exists_section_nonvanishing_of_isAffineOpen (M : X.Modules) [IsInvertibleModule X M]
     (U : X.Opens) (hU : IsAffineOpen U) {T : Set X} (hT : T.Finite) (hTU : T ⊆ (U : Set X)) :
     ∃ t : Γ(M, U), T ⊆ nonvanishingLocusOn M U t := by
   have _ : IsAffine U.toScheme := hU
@@ -185,15 +185,15 @@ theorem exists_section_nonvanishing_of_isAffineOpen (M : X.Modules) [IsInvertibl
 
 /-- `AlgebraicGeometry.exists_effectiveCartierDivisor_of_nonvanishing` in the vocabulary the ample
 cluster produces its sections in: over `Γ(M, ⊤)` and `Stacks.Ample.nonvanishingLocus`. -/
-theorem exists_effectiveCartierDivisor_of_nonvanishingLocus [IsLocallyNoetherian X]
+theorem _root_.Stacks.AlgebraicGeometry.InvertibleSheafGeneral.exists_effectiveCartierDivisor_of_nonvanishingLocus [IsLocallyNoetherian X]
     (M : X.Modules) [IsInvertibleModule X M] (t : Γ(M, ⊤)) {E : Set X}
     (hE : E ⊆ nonvanishingLocus M t)
     (hAss : Stacks.Divisors.schemeAssociatedPoints X ⊆ nonvanishingLocus M t) :
     ∃ D : X.IdealSheafData, Stacks.Divisors.IsEffectiveCartierDivisor D ∧
       Disjoint E D.supportSet ∧ Nonempty (M ≅ Stacks.Divisors.invertibleSheaf' D) := by
-  have := isInvertible_of_isInvertibleModule M
+  have := Stacks.AlgebraicGeometry.InvertibleSheafGeneral.isInvertible_of_isInvertibleModule M
   have h := Stacks.NonvanishingSpelling.nonvanishingLocus_symm_eq X M t
-  exact exists_effectiveCartierDivisor_of_nonvanishing M
+  exact Stacks.AlgebraicGeometry.exists_effectiveCartierDivisor_of_nonvanishing M
     ((Stacks.NonvanishingSpelling.sectionsEquiv X M).symm t) (h ▸ hE) (h ▸ hAss)
 
 /-! ### The general clause of Tag 0AYM -/
@@ -208,7 +208,7 @@ form `𝒩 ⊗ 𝒪_X(D') ≅ 𝒪_X(D)`; see the module documentation. The case
 quasi-affine is
 `AlgebraicGeometry.exists_effectiveCartierDivisor_invertibleSheaf_of_isQuasiAffine`. -/
 @[stacks 0AYM]
-theorem exists_effectiveCartierDivisors_tensor_invertibleSheaf [IsNoetherian X] (L : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.InvertibleSheafGeneral.exists_effectiveCartierDivisors_tensor_invertibleSheaf [IsNoetherian X] (L : X.Modules)
     [IsInvertibleModule X L] (hL : IsAmple X L) (N : X.Modules) [IsInvertibleModule X N]
     {E : Set X} (hE : E.Finite) :
     ∃ D D' : X.IdealSheafData,
@@ -221,7 +221,7 @@ theorem exists_effectiveCartierDivisors_tensor_invertibleSheaf [IsNoetherian X] 
   have := Stacks.AmpleGlobalGeneration.isQuasicoherent_of_isInvertibleModule N
   -- the associated points of a Noetherian scheme are finite ([Stacks, Tag 05AF])
   have hassoc : (Stacks.Divisors.schemeAssociatedPoints X).Finite := by
-    have h := associatedPoints_inter_finite (SheafOfModules.unit X.ringCatSheaf) ⊤
+    have h := Stacks.AlgebraicGeometry.associatedPoints_inter_finite (SheafOfModules.unit X.ringCatSheaf) ⊤
       (by simpa using (isCompact_univ : IsCompact (Set.univ : Set X)))
     simpa [Stacks.Divisors.schemeAssociatedPoints] using h
   -- step 1: an affine `X_s` containing `E` and every associated point ([Stacks, Tag 09NV])
@@ -230,7 +230,7 @@ theorem exists_effectiveCartierDivisors_tensor_invertibleSheaf [IsNoetherian X] 
       (hE.union hassoc) ⊤ (fun _ _ => trivial)
   -- step 2: a section of `N` over `X_s` nonvanishing there ([Stacks, Tag 0F20])
   obtain ⟨t, ht⟩ :=
-    exists_section_nonvanishing_of_isAffineOpen N _ haff (hE.union hassoc) hTs
+    Stacks.AlgebraicGeometry.InvertibleSheafGeneral.exists_section_nonvanishing_of_isAffineOpen N _ haff (hE.union hassoc) hTs
   -- step 3: extend `t ⊗ σ|_{X_s}` to a global section of `N ⊗ L ^⊗ p` ([Stacks, Tag 01PW])
   obtain ⟨p, σ, τ, hUσ, heq⟩ :=
     Stacks.ModuleSectionExtension.exists_tensorPow_tensorSection_of_isAmple L hL N hn s t
@@ -256,9 +256,9 @@ theorem exists_effectiveCartierDivisors_tensor_invertibleSheaf [IsNoetherian X] 
     rw [hgerm]
     exact (mem_nonvanishingLocus_iff _ σ y).mp (hσ hy)
   -- step 5: the two divisors ([Stacks, Tags 0AYL and 01X0])
-  obtain ⟨D, hD, hDE, ⟨e⟩⟩ := exists_effectiveCartierDivisor_of_nonvanishingLocus _ τ
+  obtain ⟨D, hD, hDE, ⟨e⟩⟩ := Stacks.AlgebraicGeometry.InvertibleSheafGeneral.exists_effectiveCartierDivisor_of_nonvanishingLocus _ τ
     (Set.subset_union_left.trans hτ) (Set.subset_union_right.trans hτ)
-  obtain ⟨D', hD', hD'E, ⟨e'⟩⟩ := exists_effectiveCartierDivisor_of_nonvanishingLocus _ σ
+  obtain ⟨D', hD', hD'E, ⟨e'⟩⟩ := Stacks.AlgebraicGeometry.InvertibleSheafGeneral.exists_effectiveCartierDivisor_of_nonvanishingLocus _ σ
     (Set.subset_union_left.trans hσ) (Set.subset_union_right.trans hσ)
   exact ⟨D, D', hD, hD', hDE, hD'E, ⟨whiskerLeftIso N e'.symm ≪≫ e⟩⟩
 

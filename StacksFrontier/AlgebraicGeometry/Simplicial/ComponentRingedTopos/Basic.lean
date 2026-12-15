@@ -88,9 +88,10 @@ because those sites and the sheaf values live in one universe.
 * [Stacks Project, Tag 0D72](https://stacks.math.columbia.edu/tag/0D72)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
@@ -125,8 +126,8 @@ noncomputable def componentRingedTopos_setRestrictionIso (S : SimplicialSiteSitu
     (componentMorphism S n).inverseImage ≅
       (componentFunctor S n).sheafPushforwardContinuous (Type u)
         (S.componentTopology n) S.totalTopology :=
-  (componentFunctor S n).sheafPullbackCocontinuousIsoSheafPushforwardContinuous
-    (Type u) (S.componentTopology n) S.totalTopology
+  (Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (componentFunctor S n)
+    (Type u) (S.componentTopology n) S.totalTopology)
 
 /-- The inverse image of sheaves of commutative rings along the component morphism of topoi is
 canonically and naturally isomorphic to restriction along the component inclusion. -/
@@ -151,8 +152,8 @@ theorem componentRingedTopos_restrictionIso_forget (S : SimplicialSiteSituation.
         ((componentRingedTopos_restrictionIso S n).hom.app O) =
       (inverseImageCommRingForgetIso (S.componentTopology n)
           (componentMorphism S n)).hom.app O ≫
-        ((componentFunctor S n).sheafPullbackCocontinuousIsoSheafPushforwardContinuous
-          (Type u) (S.componentTopology n) S.totalTopology).hom.app
+        ((Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (componentFunctor S n)
+          (Type u) (S.componentTopology n) S.totalTopology)).hom.app
           ((sheafCompose S.totalTopology (forget CommRingCat.{u})).obj O) := by
   rw [componentRingedTopos_restrictionIso, Iso.trans_hom, NatTrans.comp_app,
     CategoryTheory.Functor.map_comp, pullbackCommRingSheafFunctorIsoOfNatIso_hom_app,
@@ -181,3 +182,4 @@ theorem componentRingedToposHom_toToposHom (S : SimplicialSiteSituation.{u})
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

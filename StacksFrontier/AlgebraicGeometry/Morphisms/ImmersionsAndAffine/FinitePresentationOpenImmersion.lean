@@ -22,17 +22,20 @@ left in the definition of a morphism of finite presentation is quasi-compactness
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 01TU.** An open immersion is of finite presentation if and only if
 it is quasi-compact. -/
 @[stacks 01TU, ega "IV 1.6.2"]
 theorem finitePresentation_iff_quasiCompact_of_isOpenImmersion
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsOpenImmersion f] :
-    FinitePresentation f ↔ QuasiCompact f := ⟨(·.2.1), fun h => ⟨inferInstance, h, inferInstance⟩⟩
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsOpenImmersion f] :
+    FinitePresentation f ↔ AlgebraicGeometry.QuasiCompact f := ⟨(·.2.1), fun h => ⟨inferInstance, h, inferInstance⟩⟩
 
 end AlgebraicGeometry
+end Stacks

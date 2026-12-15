@@ -66,15 +66,17 @@ and the lifted open subspace is `Z.preimage` of the comparison morphism; that th
 * [Stacks Project, Tag 04PF](https://stacks.math.columbia.edu/tag/04PF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -135,7 +137,7 @@ private lemma isIso_fromPreimage_of_factor {C : Type*} [Category C] {F G : Cᵒ�
     apply (cancel_mono Z.ι).mp
     rw [Category.assoc, Subfunctor.fromPreimage_ι, ← Category.assoc, Subfunctor.lift_ι, hb]
     simp
-  have _ : Mono (Z.fromPreimage a) := (Subfunctor.isPullback_preimage a Z).mono_fst_of_mono
+  have _ : Mono (Z.fromPreimage a) := (CategoryTheory.Subfunctor.isPullback_preimage a Z).mono_fst_of_mono
   have _ : IsSplitEpi (Z.fromPreimage a) := IsSplitEpi.mk' ⟨b', hbsec⟩
   exact isIso_of_mono_of_isSplitEpi (Z.fromPreimage a)
 
@@ -296,7 +298,7 @@ private lemma finiteOpenSubspace_le_preimage_locallyQuasiFinitePart
     q.subspace ≤
       (locallyQuasiFinitePart B S hS X.property Y.property f.hom hf).val.preimage
         (pullback.snd q.toBase.hom f.hom) := by
-  have hQ : IsAlgebraicSpace B S hS (pullback q.toBase.hom f.hom) :=
+  have hQ : IsAlgebraicSpace B S hS (Limits.pullback q.toBase.hom f.hom) :=
     isAlgebraicSpace_pullback B S hS q.toBase.hom f.hom T.property X.property Y.property
   obtain ⟨hfQ, hEq⟩ := locallyQuasiFinitePart_preimage_of_isPullback B S hS
     (IsPullback.of_hasPullback q.toBase.hom f.hom).flip hQ X.property T.property Y.property hf
@@ -360,3 +362,4 @@ noncomputable def finitePartIsoLocallyQuasiFinitePart {X Y : AlgebraicSpaces B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

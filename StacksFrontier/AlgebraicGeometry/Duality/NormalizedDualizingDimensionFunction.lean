@@ -124,8 +124,8 @@ dimension functions of the source, those attached to `ω_S^•` and `ω_X^•`; 
 that carries the tag. -/
 theorem dimensionFunction_sub_eq_trdeg {X S : Scheme.{u}}
     [IsLocallyNoetherian S] [IsLocallyNoetherian X]
-    (hS : Scheme.IsUniversallyCatenary S) (f : X ⟶ S) [LocallyOfFiniteType f]
-    (δS : DimensionFunction S) (δX : DimensionFunction X)
+    (hS : AlgebraicGeometry.Scheme.IsUniversallyCatenary S) (f : X ⟶ S) [LocallyOfFiniteType f]
+    (δS : TopologicalSpace.DimensionFunction S) (δX : TopologicalSpace.DimensionFunction X)
     (hClosedImage : ∀ y : X, IsClosed ({y} : Set X) → IsClosed ({f y} : Set S))
     (hClosedPoint : ∀ y : X, IsClosed ({y} : Set X) → IsClosed ({f y} : Set S) →
       δX y = δS (f y))
@@ -158,8 +158,8 @@ function `Stacks.Chow.relativeDimension δ_S f` of [Stacks, Tag 02JW], which at 
 `Stacks.Duality.dimensionFunction_sub_eq_trdeg`, of which this is a restatement. -/
 theorem dimensionFunction_eq_relativeDimension {X S : Scheme.{u}}
     [IsLocallyNoetherian S] [IsLocallyNoetherian X]
-    (hS : Scheme.IsUniversallyCatenary S) (f : X ⟶ S) [LocallyOfFiniteType f]
-    (δS : DimensionFunction S) (δX : DimensionFunction X)
+    (hS : AlgebraicGeometry.Scheme.IsUniversallyCatenary S) (f : X ⟶ S) [LocallyOfFiniteType f]
+    (δS : TopologicalSpace.DimensionFunction S) (δX : TopologicalSpace.DimensionFunction X)
     (hClosedImage : ∀ y : X, IsClosed ({y} : Set X) → IsClosed ({f y} : Set S))
     (hClosedPoint : ∀ y : X, IsClosed ({y} : Set X) → IsClosed ({f y} : Set S) →
       δX y = δS (f y))
@@ -211,8 +211,8 @@ theorem associatedShiftFunction_sub_eq_trdeg {X S : Scheme.{u}}
     (f : X ⟶ S) [LocallyOfFiniteType f]
     {ωS : DerivedCategory S.Modules} (hωS : IsDualizingComplex ωS)
     (ωX : DerivedCategory X.Modules)
-    (δS : DimensionFunction S) (hδS : ∀ s : S, δS s = associatedShiftFunction ωS s)
-    (δX : DimensionFunction X) (hδX : ∀ y : X, δX y = associatedShiftFunction ωX y)
+    (δS : TopologicalSpace.DimensionFunction S) (hδS : ∀ s : S, δS s = associatedShiftFunction ωS s)
+    (δX : TopologicalSpace.DimensionFunction X) (hδX : ∀ y : X, δX y = associatedShiftFunction ωX y)
     (hClosedImage : ∀ y : X, IsClosed ({y} : Set X) → IsClosed ({f y} : Set S))
     (hClosedPoint : ∀ y : X, IsClosed ({y} : Set X) → IsClosed ({f y} : Set S) →
       associatedShiftFunction ωX y = associatedShiftFunction ωS (f y))

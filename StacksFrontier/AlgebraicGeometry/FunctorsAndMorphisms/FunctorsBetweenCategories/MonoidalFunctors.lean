@@ -46,13 +46,15 @@ nonadditive and a nonidentity example.
 
 @[expose] public section
 
+namespace Stacks
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 open scoped TensorProduct
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory _root_.ModuleCat.MonoidalCategory
 
 variable {A B : Type u} [CommRing A] [CommRing B]
 
@@ -691,3 +693,4 @@ public theorem extendScalars_monoidal_preservesColimits (φ : A →+* B) :
   ⟨⟨inferInstance⟩, (ModuleCat.extendRestrictScalarsAdj φ).leftAdjoint_preservesColimits⟩
 
 end ModuleCat
+end Stacks

@@ -30,6 +30,7 @@ direct sum is represented by the product of modules.
 
 @[expose] public section
 
+namespace Stacks
 open scoped DirectSum
 
 universe u v
@@ -53,3 +54,4 @@ theorem finite_equiv_free_prod_directSum_quotient_span_singleton
       simpa [E, Ideal.submodule_span_eq] using
         h.trans ((LinearEquiv.refl R (Fin r →₀ R)).prodCongr
           (DirectSum.lequivCongrLeft R E))⟩
+end Stacks

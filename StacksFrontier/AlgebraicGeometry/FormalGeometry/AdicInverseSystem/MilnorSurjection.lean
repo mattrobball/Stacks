@@ -55,7 +55,7 @@ universe u
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
 open AlgebraicGeometry TopologicalSpace
 open scoped AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedSectionsLeray (sectionsOverOpen)
 open Stacks.Cohomology.DerivedSectionsOverBase
 
@@ -175,7 +175,7 @@ private theorem epi_of_homologyLimitLegs {R : Type u} [CommRing R]
     rw [Category.assoc, ← hd₀, ← Category.assoc, ← H.map_comp, had, H.map_zero, zero_comp]
   let q₀ := kernel.lift δ₀ (H.map a ≫ e₀.hom) ha
   let eLim : limit (F ⋙ H) ≅ kernel δ₀ :=
-    (inverseSystemLimitKernelForkIsLimit (F ⋙ H)).conePointUniqueUpToIso (limit.isLimit _)
+    (CategoryTheory.Limits.inverseSystemLimitKernelForkIsLimit (F ⋙ H)).conePointUniqueUpToIso (limit.isLimit _)
   have hcurr : (ShortComplex.mk (H.map a ≫ e₀.hom) δ₀ ha).Exact := by
     apply ShortComplex.exact_of_iso _ (DerivedCategory.HomologySequence.exact₂ T hT r)
     exact ShortComplex.isoMk (Iso.refl _) e₀ e₀ (by simp [T, H])

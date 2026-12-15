@@ -93,7 +93,7 @@ closed with `exact (limit.lift_π _ _).symm` rather than by rewriting with it.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
-open AlgebraicGeometry.ProEtale
+open _root_.Stacks.AlgebraicGeometry.ProEtale
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -189,7 +189,7 @@ theorem isIso_complementAdicQuotientToLimit_zero [IsLocalRing A] [IsNoetherianRi
     (ConcreteCategory.isIso_iff_bijective _).2
       (bijective_complementSectionsToLimit H J hJJ₀ hJ D hV hs)
   rw [complementSectionsToLimit_eq_lift_mapCone] at hiso
-  exact (isIso_limit_lift_mapCone_iff
+  exact (CategoryTheory.Limits.isIso_limit_lift_mapCone_iff
     (complementCohomologyBaseFunctor (A := CommRingCat.of A) J 0)
     (affineComplementSectionsFunctor A J)
     (complementCohomologyBaseZeroSectionsNatIso J)

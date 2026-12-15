@@ -36,23 +36,25 @@ definition rather than an instance and is made a local instance here.
 * [Stacks Project, Tag 0ABJ](https://stacks.math.columbia.edu/tag/0ABJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /-- An open immersion of schemes is an immersion, as an inequality of morphism properties. -/
 private theorem isOpenImmersion_le_isImmersion :
-    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}) ≤
-      (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u}) :=
+    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ≤
+      (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   fun _ _ f (_ : AlgebraicGeometry.IsOpenImmersion f) ↦ inferInstance
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An open immersion of algebraic spaces over `S` is an immersion. -/
 theorem isImmersion_of_isOpenImmersion {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : F ⟶ G}
@@ -105,3 +107,4 @@ theorem exists_isOpenSubspace_isQuasiCompactSpace_pointsMap_eq (hX : IsAlgebraic
 end AlgebraicGeometry.Space
 
 end
+end Stacks

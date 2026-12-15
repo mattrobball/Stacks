@@ -63,13 +63,15 @@ the general setting and then instantiating avoids the problem.
 * [Stacks Project, Tag 01SA](https://stacks.math.columbia.edu/tag/01SA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C D : Type*} [Category C] [Category D]
 
@@ -80,10 +82,10 @@ second. -/
 public theorem homEquiv_symm_eq_leftAdjointUniq_comp {F F' : C ⥤ D} {G : D ⥤ C}
     (adj1 : F ⊣ G) (adj2 : F' ⊣ G) {x : C} {y : D} (k : x ⟶ G.obj y) :
     (adj1.homEquiv x y).symm k =
-      (leftAdjointUniq adj1 adj2).hom.app x ≫ (adj2.homEquiv x y).symm k := by
+      (Adjunction.leftAdjointUniq adj1 adj2).hom.app x ≫ (adj2.homEquiv x y).symm k := by
   rw [Adjunction.homEquiv_counit, Adjunction.homEquiv_counit,
-    ← leftAdjointUniq_hom_app_counit adj1 adj2, ← Category.assoc,
-    (leftAdjointUniq adj1 adj2).hom.naturality k, Category.assoc]
+    ← Adjunction.leftAdjointUniq_hom_app_counit adj1 adj2, ← Category.assoc,
+    (Adjunction.leftAdjointUniq adj1 adj2).hom.naturality k, Category.assoc]
 
 /-- The adjunct of `k : x ⟶ G y` is an isomorphism as soon as `F k` and the counit at `y` are. -/
 public theorem isIso_homEquiv_symm_of_isIso_map {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G)
@@ -101,6 +103,7 @@ public theorem isIso_homEquiv_symm_of_isIso {F F' : C ⥤ D} {G : D ⥤ C}
 end CategoryTheory.Adjunction
 
 namespace TopCat.Sheaf
+open scoped _root_.TopCat _root_.TopCat.Sheaf
 
 /-- A morphism of sheaves of commutative rings on a topological space which is an isomorphism on
 sections over every open is an isomorphism. -/
@@ -115,6 +118,7 @@ public theorem isIso_of_isIso_app {X : TopCat.{u}} {F G : TopCat.Sheaf CommRingC
 end TopCat.Sheaf
 
 namespace Topology.IsOpenEmbedding
+open scoped _root_.Topology _root_.Topology.IsOpenEmbedding
 
 /-- For an open embedding `f`, the unit `W ⟶ f⁻¹(f(W))` of the adjunction between the image and
 the preimage functors on opens is an isomorphism: the two opens are equal, and the morphisms of a
@@ -158,7 +162,7 @@ public instance isIso_naiveInverseImageAdjunction_counit_app
     (P : TopCat.Sheaf CommRingCat.{u} U) :
     IsIso ((naiveInverseImageAdjunction j).counit.app P) := by
   refine TopCat.Sheaf.isIso_of_isIso_app _ fun W ↦ ?_
-  have _h := j.isOpenEmbedding.isIso_isOpenMap_adjunction_unit_app W
+  have _h := (Topology.IsOpenEmbedding.isIso_isOpenMap_adjunction_unit_app j.isOpenEmbedding W)
   exact (inferInstance :
     IsIso (P.obj.map (j.isOpenEmbedding.isOpenMap.adjunction.unit.app W).op))
 
@@ -193,7 +197,7 @@ public noncomputable def naiveInverseImageStructureMap :
 /-- The naive structural map is an isomorphism, being the composite of two isomorphisms. -/
 public instance isIso_naiveInverseImageStructureMap :
     IsIso (naiveInverseImageStructureMap j) :=
-  Adjunction.isIso_homEquiv_symm_of_isIso_map (naiveInverseImageAdjunction j) _
+  CategoryTheory.Adjunction.isIso_homEquiv_symm_of_isIso_map (naiveInverseImageAdjunction j) _
 
 /-- **On sections over an open `W`, the naive structural map is the canonical isomorphism
 `Γ(T, j(W)) ≅ Γ(U, W)`** of `AlgebraicGeometry.Scheme.Hom.appIso`. -/
@@ -229,10 +233,11 @@ public instance isIso_inverseImageStructureMap_of_isOpenImmersion :
     IsIso (inverseImageStructureMap j) :=
   have _h : IsIso (((naiveInverseImageAdjunction j).homEquiv T.sheaf U.sheaf).symm
       (comorphismSheafHom j)) := isIso_naiveInverseImageStructureMap j
-  Adjunction.isIso_homEquiv_symm_of_isIso
+  CategoryTheory.Adjunction.isIso_homEquiv_symm_of_isIso
     (TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} j.base)
     (naiveInverseImageAdjunction j) _
 
 end AlgebraicGeometry
 
 end
+end Stacks

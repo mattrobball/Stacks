@@ -47,21 +47,23 @@ over `W`.
 * [Stacks Project, Tag 0727](https://stacks.math.columbia.edu/tag/0727)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 open Opposite
 
-variable {C : Type u} [Category.{v} C] {W : C} {G : Type w} [Group G]
+variable {C : Type u} [CategoryTheory.Category.{v} C] {W : C} {G : Type w} [Group G]
 
 /-! ### The automorphisms attached to the group elements -/
 
 section Act
 
-variable (act : G →* Aut W)
+variable (act : G →* CategoryTheory.Aut W)
 
 /-- Acting by a product is acting by the two factors in turn. -/
 theorem act_hom_mul (g g' : G) :
@@ -78,10 +80,10 @@ theorem act_hom_one : (act (1 : G)).asIso.hom = 𝟙 W := by
 def actEnd (V : C) : G →* Function.End (V ⟶ W) where
   toFun g φ := φ ≫ (act g).asIso.hom
   map_one' := funext fun φ => by
-    simp only [act_hom_one, Category.comp_id]
+    simp only [act_hom_one, CategoryTheory.Category.comp_id]
     rfl
   map_mul' g g' := funext fun φ => by
-    simp only [act_hom_mul, ← Category.assoc]
+    simp only [act_hom_mul, ← CategoryTheory.Category.assoc]
     rfl
 
 /-- The action on morphisms into `W` is postcomposition with the automorphism. -/
@@ -118,57 +120,57 @@ end Act
 /-! ### Torsors over the final object -/
 
 /-- The sieve on `V` consisting of the arrows whose source admits a morphism to `W`. -/
-def splittingSieve (W V : C) : Sieve V where
+def splittingSieve (W V : C) : CategoryTheory.Sieve V where
   arrows Y _ := Nonempty (Y ⟶ W)
   downward_closed := fun hf k => hf.elim fun φ => ⟨k ≫ φ⟩
 
 /-- The sieve on `V` consisting of the arrows along which two morphisms `φ ψ : V ⟶ W` become
 translates of each other under the action of `G`. -/
-def translationSieve (act : G →* Aut W) {V : C} (φ ψ : V ⟶ W) : Sieve V where
+def translationSieve (act : G →* CategoryTheory.Aut W) {V : C} (φ ψ : V ⟶ W) : CategoryTheory.Sieve V where
   arrows _ f := ∃ g : G, f ≫ ψ = f ≫ φ ≫ (act g).asIso.hom
   downward_closed := by
     rintro Y Z f ⟨g, hg⟩ k
     refine ⟨g, ?_⟩
-    rw [Category.assoc, hg, Category.assoc]
+    rw [CategoryTheory.Category.assoc, hg, CategoryTheory.Category.assoc]
 
 /-- An object `W` of a site with an action of a group `G` by automorphisms is a *`G`-torsor over
 the final object* when every object is covered by objects admitting a morphism to `W`, any two
 morphisms into `W` become translates of each other locally, and the translating group element is
 unique except over the objects covered by the empty sieve. -/
 @[sga "4 IV 5.9" "special case"]
-structure IsTorsorObject (act : G →* Aut W) (J : GrothendieckTopology C) : Prop where
+structure IsTorsorObject (act : G →* CategoryTheory.Aut W) (J : CategoryTheory.GrothendieckTopology C) : Prop where
   /-- The morphisms to `W` cover every object. -/
   splittingSieve_mem (V : C) : splittingSieve W V ∈ J V
   /-- Two morphisms into `W` are translates of each other, locally on the source. -/
   translationSieve_mem {V : C} (φ ψ : V ⟶ W) : translationSieve act φ ψ ∈ J V
   /-- The action is free, over the objects that the empty sieve does not cover. -/
   eq_one_of_comp_act {V : C} (φ : V ⟶ W) (g : G) (hg : φ ≫ (act g).asIso.hom = φ) :
-    (⊥ : Sieve V) ∈ J V ∨ g = 1
+    (⊥ : CategoryTheory.Sieve V) ∈ J V ∨ g = 1
 
 namespace IsTorsorObject
 
-variable {act : G →* Aut W} {J : GrothendieckTopology C} (h : IsTorsorObject act J)
+variable {act : G →* CategoryTheory.Aut W} {J : CategoryTheory.GrothendieckTopology C} (h : IsTorsorObject act J)
   (χ : G →* ℤˣ)
 
 include h
 
 /-- **The action on the morphisms into `W` is free**, over an object that the empty sieve does
 not cover. -/
-theorem injective_comp_act {V : C} (p : V ⟶ W) (hV : (⊥ : Sieve V) ∉ J V) :
+theorem injective_comp_act {V : C} (p : V ⟶ W) (hV : (⊥ : CategoryTheory.Sieve V) ∉ J V) :
     Function.Injective fun g : G => actEnd act V g p := by
   intro g g' hgg
   have hcancel : (act g').asIso.hom ≫ (act g'⁻¹).asIso.hom = 𝟙 W := by
     rw [← act_hom_mul, inv_mul_cancel, act_hom_one]
   have hgg' : p ≫ (act g).asIso.hom = p ≫ (act g').asIso.hom := hgg
   have key : p ≫ (act (g'⁻¹ * g)).asIso.hom = p := by
-    rw [act_hom_mul, ← Category.assoc, hgg', Category.assoc, hcancel, Category.comp_id]
+    rw [act_hom_mul, ← CategoryTheory.Category.assoc, hgg', CategoryTheory.Category.assoc, hcancel, CategoryTheory.Category.comp_id]
   rcases h.eq_one_of_comp_act p _ key with hbot | hone
   · exact absurd hbot hV
   · exact (inv_mul_eq_one.mp hone).symm
 
 /-- The relations imposed by the character are killed by the weight functional at a morphism
 `p : V ⟶ W`, over an object that the empty sieve does not cover. -/
-theorem characterRelations_le_ker {V : C} (p : V ⟶ W) (hV : (⊥ : Sieve V) ∉ J V) :
+theorem characterRelations_le_ker {V : C} (p : V ⟶ W) (hV : (⊥ : CategoryTheory.Sieve V) ∉ J V) :
     characterRelations W act χ V ≤
       (FreeAddCommGroup.characterWeightHom (ρ := actEnd act V) (χ := χ) p).ker := by
   rw [characterRelations, AddSubgroup.closure_le]
@@ -180,7 +182,7 @@ theorem characterRelations_le_ker {V : C} (p : V ⟶ W) (hV : (⊥ : Sieve V) �
 /-- **The coordinate functional of the twist presheaf at a morphism `p : V ⟶ W`**, over an
 object that the empty sieve does not cover: the additive map to `ℤ` taking the class of `p` to
 `1` and the class of a morphism outside the orbit of `p` to `0`. -/
-noncomputable def twistCoordinate {V : C} (p : V ⟶ W) (hV : (⊥ : Sieve V) ∉ J V) :
+noncomputable def twistCoordinate {V : C} (p : V ⟶ W) (hV : (⊥ : CategoryTheory.Sieve V) ∉ J V) :
     (characterTwistPresheaf W act χ).obj (op V) →+ ℤ :=
   QuotientAddGroup.lift (characterRelations W act χ V)
     (FreeAddCommGroup.characterWeightHom (ρ := actEnd act V) (χ := χ) p)
@@ -188,7 +190,7 @@ noncomputable def twistCoordinate {V : C} (p : V ⟶ W) (hV : (⊥ : Sieve V) �
 
 /-- The coordinate functional at `p` takes the value `1` on the class of `p`. -/
 @[simp]
-theorem twistCoordinate_twistedGenerator_self {V : C} (p : V ⟶ W) (hV : (⊥ : Sieve V) ∉ J V) :
+theorem twistCoordinate_twistedGenerator_self {V : C} (p : V ⟶ W) (hV : (⊥ : CategoryTheory.Sieve V) ∉ J V) :
     h.twistCoordinate χ p hV (twistedGenerator W act χ p) = 1 := by
   have h1 := FreeAddCommGroup.characterWeight_of_apply (ρ := actEnd act V) (χ := χ)
     (h.injective_comp_act p hV) 1
@@ -197,7 +199,7 @@ theorem twistCoordinate_twistedGenerator_self {V : C} (p : V ⟶ W) (hV : (⊥ :
 
 /-- The class of a morphism `p : V ⟶ W` has infinite order in the twist presheaf, over an object
 that the empty sieve does not cover. -/
-theorem zsmul_twistedGenerator_injective {V : C} (p : V ⟶ W) (hV : (⊥ : Sieve V) ∉ J V) :
+theorem zsmul_twistedGenerator_injective {V : C} (p : V ⟶ W) (hV : (⊥ : CategoryTheory.Sieve V) ∉ J V) :
     Function.Injective fun n : ℤ => n • twistedGenerator W act χ p :=
   AddMonoidHom.injective_zsmul_of_eq_one _ (h.twistCoordinate_twistedGenerator_self χ p hV)
 
@@ -205,7 +207,7 @@ theorem zsmul_twistedGenerator_injective {V : C} (p : V ⟶ W) (hV : (⊥ : Siev
 over an object that the empty sieve does not cover: for every abelian group of coefficients `M`
 the map `t ↦ t ⊗ [p]` is injective. -/
 theorem injective_tmul_twistedGenerator {M : Type*} [AddCommGroup M] {V : C} (p : V ⟶ W)
-    (hV : (⊥ : Sieve V) ∉ J V) :
+    (hV : (⊥ : CategoryTheory.Sieve V) ∉ J V) :
     Function.Injective fun t : M => t ⊗ₜ[ℤ] twistedGenerator W act χ p :=
   AddMonoidHom.injective_tmul_of_eq_one _ (h.twistCoordinate_twistedGenerator_self χ p hV)
 
@@ -214,7 +216,7 @@ is, locally on an object lying over `W`, an integer multiple of the class of the
 morphism. -/
 private theorem exists_sieve_twistedGenerator_zsmul_mk {V : C} (p : V ⟶ W)
     (z : FreeAddCommGroup (V ⟶ W)) :
-    ∃ S : Sieve V, S ∈ J V ∧ ∀ ⦃V' : C⦄ (f : V' ⟶ V), S f →
+    ∃ S : CategoryTheory.Sieve V, S ∈ J V ∧ ∀ ⦃V' : C⦄ (f : V' ⟶ V), S f →
       ∃ n : ℤ, (characterTwistPresheaf W act χ).map f.op
           (twistProjection act χ V z) =
         n • twistedGenerator W act χ (f ≫ p) := by
@@ -227,7 +229,7 @@ private theorem exists_sieve_twistedGenerator_zsmul_mk {V : C} (p : V ⟶ W)
     obtain ⟨g, hg⟩ := hf
     refine ⟨(χ g : ℤ), ?_⟩
     rw [twistProjection_of, characterTwistPresheaf_map_twistedGenerator,
-      show f ≫ φ = (f ≫ p) ≫ (act g).asIso.hom by rw [hg, Category.assoc], twistedGenerator_act]
+      show f ≫ φ = (f ≫ p) ≫ (act g).asIso.hom by rw [hg, CategoryTheory.Category.assoc], twistedGenerator_act]
   | neg φ ih =>
     obtain ⟨S, hS, hfam⟩ := ih
     refine ⟨S, hS, fun V' f hf => ?_⟩
@@ -245,7 +247,7 @@ private theorem exists_sieve_twistedGenerator_zsmul_mk {V : C} (p : V ⟶ W)
 multiple of the class of the structure morphism.** -/
 theorem exists_sieve_twistedGenerator_zsmul {V : C} (p : V ⟶ W)
     (x : (characterTwistPresheaf W act χ).obj (op V)) :
-    ∃ S : Sieve V, S ∈ J V ∧ ∀ ⦃V' : C⦄ (f : V' ⟶ V), S f →
+    ∃ S : CategoryTheory.Sieve V, S ∈ J V ∧ ∀ ⦃V' : C⦄ (f : V' ⟶ V), S f →
       ∃ n : ℤ, (characterTwistPresheaf W act χ).map f.op x =
         n • twistedGenerator W act χ (f ≫ p) := by
   induction x using QuotientAddGroup.induction_on with
@@ -256,3 +258,4 @@ end IsTorsorObject
 end CategoryTheory
 
 end
+end Stacks

@@ -33,9 +33,10 @@ statements carry the transport along that equality.
 * [Stacks Project, Tag 01D3](https://stacks.math.columbia.edu/tag/01D3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 namespace AlgebraicGeometry.RingedToposHom
 
@@ -61,12 +62,12 @@ topoi, read on underlying sheaves of sets: it is the transport along the induced
 direct images of the underlying topoi. -/
 theorem pushforwardModulesUnderlyingIso_eqToHom (a b : RingedToposHom X W) (e : a = b)
     (M : SheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)) :
-    (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := W.J)) W.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := W.J)) W.O)).map
           ((eqToHom (congrArg (fun m : RingedToposHom X W => pushforwardModules m) e)).app M) ≫
         (pushforwardModulesUnderlyingIso b).hom.app M =
       (pushforwardModulesUnderlyingIso a).hom.app M ≫
         (eqToHom (congrArg (fun m : RingedToposHom X W => m.toToposHom.pushforward) e)).app
-          ((Sheaf.moduleSheafFunctor
+          ((CategoryTheory.Sheaf.moduleSheafFunctor
             ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)).obj M) := by
   subst e
   simp
@@ -88,9 +89,9 @@ the bracketing through `g ∘ f`: it is the underlying comparison for the threef
 theorem pushforwardModulesCompIso_assoc_underlying_right (f : RingedToposHom X Y)
     (g : RingedToposHom Y Z) (h : RingedToposHom Z W)
     (M : SheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)) :
-    (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := W.J)) W.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := W.J)) W.O)).map
           ((pushforwardModulesCompIso (g.comp f) h).hom.app M) ≫
-        (Sheaf.moduleSheafFunctor
+        (CategoryTheory.Sheaf.moduleSheafFunctor
             ((Stacks.SheafOfModules.Tensor.ringSheaf (J := W.J)) W.O)).map
           ((pushforwardModules h).map ((pushforwardModulesCompIso f g).hom.app M)) ≫
         (pushforwardModulesUnderlyingIso h).hom.app
@@ -112,9 +113,9 @@ comparison for the *other* bracketing of the threefold composite. -/
 theorem pushforwardModulesCompIso_assoc_underlying_mid (f : RingedToposHom X Y)
     (g : RingedToposHom Y Z) (h : RingedToposHom Z W)
     (M : SheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)) :
-    (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := W.J)) W.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := W.J)) W.O)).map
           ((pushforwardModulesCompIso f (h.comp g)).hom.app M) ≫
-        (Sheaf.moduleSheafFunctor
+        (CategoryTheory.Sheaf.moduleSheafFunctor
             ((Stacks.SheafOfModules.Tensor.ringSheaf (J := W.J)) W.O)).map
           ((pushforwardModulesCompIso g h).hom.app ((pushforwardModules f).obj M)) ≫
         (pushforwardModulesUnderlyingIso h).hom.app
@@ -137,7 +138,7 @@ theorem pushforwardModulesUnderlyingIso_eqToHom_assoc (f : RingedToposHom X Y)
     (g : RingedToposHom Y Z) (h : RingedToposHom Z W)
     (e : h.comp (g.comp f) = (h.comp g).comp f)
     (M : SheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)) :
-    (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := W.J)) W.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := W.J)) W.O)).map
           ((eqToHom (congrArg (fun m : RingedToposHom X W => pushforwardModules m) e)).app M) ≫
         (pushforwardModulesUnderlyingIso ((h.comp g).comp f)).hom.app M =
       (pushforwardModulesUnderlyingIso (h.comp (g.comp f))).hom.app M := by
@@ -295,3 +296,4 @@ end Pullback
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

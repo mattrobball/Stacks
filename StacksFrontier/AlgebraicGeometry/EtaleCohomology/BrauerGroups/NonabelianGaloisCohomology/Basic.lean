@@ -22,7 +22,8 @@ group of the matrix algebra `M_d(L)` via Skolem–Noether. It also sets up the G
 `Ksep ⊗[K] A` and on `M_d(Ksep)`, and their transport along a splitting of `A`.
 -/
 
-open scoped MatrixGroups TensorProduct
+namespace Stacks
+open scoped MatrixGroups _root_.TensorProduct
 
 universe u v
 
@@ -457,3 +458,4 @@ private theorem splitTransportAut_cocycle (K : Type u) [Field K]
     Function.comp_def, mul_assoc]
 
 end
+end Stacks

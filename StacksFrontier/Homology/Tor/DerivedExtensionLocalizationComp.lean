@@ -83,15 +83,17 @@ composites to match.
 * [The Stacks Project, Tag 0DJ8](https://stacks.math.columbia.edu/tag/0DJ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Functor
 open CochainComplex.DerivedExtensionScalars
 open scoped ChangeOfRings
 
 universe u w v₁ v₂ u₁ u₂ t
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 section Degreewise
 
@@ -117,16 +119,16 @@ private lemma mapHomologicalComplexHomologyIso_unit_comp (L : C ⥤ D) (R' : D �
     (K : HomologicalComplex C c) :
     (HomologicalComplex.homologyFunctor C c i).map
           ((NatTrans.mapHomologicalComplex adj.unit c).app K) ≫
-        (R'.mapHomologicalComplexHomologyIso c i).hom.app
+        ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso R' c i)).hom.app
             ((L.mapHomologicalComplex c).obj K) ≫
-          R'.map ((L.mapHomologicalComplexHomologyIso c i).hom.app K) =
+          R'.map (((CategoryTheory.Functor.mapHomologicalComplexHomologyIso L c i)).hom.app K) =
       adj.unit.app ((HomologicalComplex.homologyFunctor C c i).obj K) := by
-  have : (L ⋙ R').PreservesHomology := Functor.preservesHomology_comp L R'
+  have : (L ⋙ R').PreservesHomology := CategoryTheory.Functor.preservesHomology_comp L R'
   set S := (HomologicalComplex.shortComplexFunctor C c i).obj K with hS
   have hid : (S.mapHomologyIso (𝟭 C)).hom = CategoryStruct.id S.homology := by
     have hsq : (S.mapHomologyIso (𝟭 C)).hom
         = (S.mapHomologyIso (𝟭 C)).hom ≫ (S.mapHomologyIso (𝟭 C)).hom :=
-      ShortComplex.mapHomologyIso_comp_hom S (𝟭 C) (𝟭 C)
+      CategoryTheory.ShortComplex.mapHomologyIso_comp_hom S (𝟭 C) (𝟭 C)
     exact ((cancel_epi (S.mapHomologyIso (𝟭 C)).hom).mp
       ((Category.comp_id _).trans hsq)).symm
   have key : ShortComplex.homologyMap (S.mapNatTrans adj.unit) =
@@ -135,7 +137,7 @@ private lemma mapHomologicalComplexHomologyIso_unit_comp (L : C ⥤ D) (R' : D �
     ShortComplex.homologyMap_mapNatTrans S adj.unit
   have hcomp : (S.mapHomologyIso (L ⋙ R')).hom =
       ((S.map L).mapHomologyIso R').hom ≫ R'.map (S.mapHomologyIso L).hom :=
-    ShortComplex.mapHomologyIso_comp_hom S L R'
+    CategoryTheory.ShortComplex.mapHomologyIso_comp_hom S L R'
   have hgoal : ShortComplex.homologyMap (S.mapNatTrans adj.unit) ≫
       (S.mapHomologyIso (L ⋙ R')).hom = adj.unit.app S.homology := by
     rw [key, hid]
@@ -166,18 +168,18 @@ private lemma mapDerivedCategoryHomologyIso_factors_inv_comp
     (F : C₁ ⥤ C₂) [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
     (n : ℤ) (K : CochainComplex C₁ ℤ) :
     (DerivedCategory.homologyFunctor C₂ n).map (F.mapDerivedCategoryFactors.inv.app K) ≫
-        (F.mapDerivedCategoryHomologyIso n).hom.app (DerivedCategory.Q.obj K) =
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n)).hom.app (DerivedCategory.Q.obj K) =
       (DerivedCategory.homologyFunctorFactors C₂ n).hom.app
           ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≫
-        (F.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n).hom.app K ≫
+        ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso F (ComplexShape.up ℤ) n)).hom.app K ≫
           F.map ((DerivedCategory.homologyFunctorFactors C₁ n).inv.app K) := by
-  have hQ : (F.mapDerivedCategoryHomologyIso n).hom.app (DerivedCategory.Q.obj K) =
+  have hQ : ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n)).hom.app (DerivedCategory.Q.obj K) =
       (DerivedCategory.homologyFunctor C₂ n).map (F.mapDerivedCategoryFactors.hom.app K) ≫
         (DerivedCategory.homologyFunctorFactors C₂ n).hom.app
             ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≫
-          (F.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n).hom.app K ≫
+          ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso F (ComplexShape.up ℤ) n)).hom.app K ≫
             F.map ((DerivedCategory.homologyFunctorFactors C₁ n).inv.app K) := by
-    simp only [Functor.mapDerivedCategoryHomologyIso, Functor.mapDerivedCategoryHomologyIsoAux,
+    simp only [CategoryTheory.Functor.mapDerivedCategoryHomologyIso, CategoryTheory.Functor.mapDerivedCategoryHomologyIsoAux,
       Localization.liftNatIso_hom, Localization.liftNatTrans_app,
       Localization.Lifting.compLeft_iso, Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app,
       Functor.isoWhiskerLeft_hom, Functor.isoWhiskerRight_hom, Functor.whiskerLeft_app,
@@ -223,35 +225,35 @@ private lemma homology_derivedUnit_app_Q
     (χ : F.obj (DerivedCategory.Q.obj P) ⟶
       L.mapDerivedCategory.obj (DerivedCategory.Q.obj P))
     (h1 : θ = DerivedCategory.Q.map
-          ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app P) ≫
+          (((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app P) ≫
         R'.mapDerivedCategoryFactors.inv.app
             ((L.mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≫
-          R'.mapDerivedCategory.map (inv (cmp.app P)))
+          R'.mapDerivedCategory.map (CategoryTheory.inv (cmp.app P)))
     (h2 : χ ≫ L.mapDerivedCategoryFactors.hom.app P = cmp.app P) :
     (DerivedCategory.homologyFunctor A n).map θ ≫
-        (R'.mapDerivedCategoryHomologyIso n).hom.app (F.obj (DerivedCategory.Q.obj P)) ≫
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso R' n)).hom.app (F.obj (DerivedCategory.Q.obj P)) ≫
           R'.map ((DerivedCategory.homologyFunctor B n).map χ ≫
-            (L.mapDerivedCategoryHomologyIso n).hom.app (DerivedCategory.Q.obj P)) =
+            ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso L n)).hom.app (DerivedCategory.Q.obj P)) =
       adj.unit.app ((DerivedCategory.homologyFunctor A n).obj (DerivedCategory.Q.obj P)) := by
   have := hcmp
-  have hχ : inv (cmp.app P) ≫ χ = L.mapDerivedCategoryFactors.inv.app P := by
+  have hχ : CategoryTheory.inv (cmp.app P) ≫ χ = L.mapDerivedCategoryFactors.inv.app P := by
     rw [← cancel_epi (cmp.app P), ← Category.assoc, IsIso.hom_inv_id, Category.id_comp,
       ← h2, Category.assoc, Iso.hom_inv_id_app]
     exact (Category.comp_id χ).symm
-  have hB : (DerivedCategory.homologyFunctor B n).map (inv (cmp.app P)) ≫
+  have hB : (DerivedCategory.homologyFunctor B n).map (CategoryTheory.inv (cmp.app P)) ≫
         (DerivedCategory.homologyFunctor B n).map χ ≫
-          (L.mapDerivedCategoryHomologyIso n).hom.app (DerivedCategory.Q.obj P) =
+          ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso L n)).hom.app (DerivedCategory.Q.obj P) =
       (DerivedCategory.homologyFunctorFactors B n).hom.app
           ((L.mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≫
-        (L.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n).hom.app P ≫
+        ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso L (ComplexShape.up ℤ) n)).hom.app P ≫
           L.map ((DerivedCategory.homologyFunctorFactors A n).inv.app P) := by
     rw [← Category.assoc, ← CategoryTheory.Functor.map_comp, hχ]
     exact mapDerivedCategoryHomologyIso_factors_inv_comp L n P
   have hA := mapDerivedCategoryHomologyIso_factors_inv_comp R' n
     ((L.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
-  have hu : (adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app P =
+  have hu : ((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app P =
       (NatTrans.mapHomologicalComplex adj.unit (ComplexShape.up ℤ)).app P := rfl
-  have nρ := (R'.mapDerivedCategoryHomologyIso n).hom.naturality (inv (cmp.app P))
+  have nρ := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso R' n)).hom.naturality (CategoryTheory.inv (cmp.app P))
   dsimp only [Functor.comp_map] at nρ
   have nh : (DerivedCategory.homologyFunctor A n).map
           (DerivedCategory.Q.map
@@ -279,7 +281,7 @@ end Chase
 section Localization
 
 variable {A A₂ B : Type u} [CommRing A] [CommRing A₂] [CommRing B] [Algebra A A₂]
-  (S : Submonoid A) [IsLocalization S A₂] (g : A₂ →+* B)
+  (S : Submonoid A) [_root_.IsLocalization S A₂] (g : A₂ →+* B)
   [HasDerivedCategory.{w} (ModuleCat.{u} A)] [HasDerivedCategory.{w} (ModuleCat.{u} A₂)]
   [HasDerivedCategory.{w} (ModuleCat.{u} B)]
 
@@ -319,7 +321,7 @@ public def flatDerivedHomologyIso (f : R →+* T) (hf : f.Flat) (n : ℤ) :
         ModuleCat.extendScalars.{u, u, u} f :=
   letI := ModuleCat.preservesFiniteLimits_extendScalars_of_flat hf
   Functor.isoWhiskerRight (flatDerivedExtensionScalarsIso.{u, w} f hf) _ ≪≫
-    (ModuleCat.extendScalars.{u, u, u} f).mapDerivedCategoryHomologyIso n
+    (CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.extendScalars.{u, u, u} f) n)
 
 /-- **What `flatDerivedHomologyIso` does, as a morphism of functors.** For `f` flat the
 comparison `H^n(K ⊗ᴸ_R T) ≅ T ⊗_R H^n(K)` is characterized by the unit of the derived
@@ -338,7 +340,7 @@ public theorem homology_derivedUnit_comp_flatDerivedHomologyIso_hom (f : R →+*
             (totalDerivedExtensionScalars.{u, u, u} f).functor
             (totalDerivedExtensionScalars.{u, u, u} f).comparison
             (totalDerivedExtensionScalars.{u, u, u} f).isLeftDerived).unit.app N) ≫
-        ((ModuleCat.restrictScalars.{u} f).mapDerivedCategoryHomologyIso n).hom.app
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} f) n)).hom.app
             ((totalDerivedExtensionScalars.{u, u, u} f).functor.obj N) ≫
           (ModuleCat.restrictScalars.{u} f).map
             ((flatDerivedHomologyIso.{u, w} f hf n).hom.app N) =
@@ -352,7 +354,7 @@ public theorem homology_derivedUnit_comp_flatDerivedHomologyIso_hom (f : R →+*
             (totalDerivedExtensionScalars.{u, u, u} f).isLeftDerived).unit
           (DerivedCategory.homologyFunctor (ModuleCat.{u} R) n) ≫
         Functor.whiskerLeft (totalDerivedExtensionScalars.{u, u, u} f).functor
-          ((ModuleCat.restrictScalars.{u} f).mapDerivedCategoryHomologyIso n).hom ≫
+          ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} f) n)).hom ≫
         Functor.whiskerRight (flatDerivedHomologyIso.{u, w} f hf n).hom
           (ModuleCat.restrictScalars.{u} f) =
       Functor.whiskerLeft (DerivedCategory.homologyFunctor (ModuleCat.{u} R) n)
@@ -396,7 +398,7 @@ public theorem flatDerivedHomologyIso_inv_app_one_tmul (f : R →+* T) (hf : f.F
     (N : DerivedCategory (ModuleCat.{u} R))
     (z : (DerivedCategory.homologyFunctor (ModuleCat.{u} R) n).obj N) :
     ((flatDerivedHomologyIso.{u, w} f hf n).app N).inv.hom ((1 : T) ⊗ₜ[R, f] z) =
-      (((ModuleCat.restrictScalars.{u} f).mapDerivedCategoryHomologyIso n).hom.app
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars.{u} f) n)).hom.app
             ((totalDerivedExtensionScalars.{u, u, u} f).functor.obj N)).hom
         (((DerivedCategory.homologyFunctor (ModuleCat.{u} R) n).map
           ((@derivedExtensionScalarsAdjunction.{u, u, u, w, w} R T _ _ f _ _
@@ -433,3 +435,4 @@ end Colimits
 end RingTheory.TorIndependence
 
 end
+end Stacks

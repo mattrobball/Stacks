@@ -34,7 +34,8 @@ homology objects.
 * [The Stacks Project, Lemma 15.82.15 (067F)](https://stacks.math.columbia.edu/tag/067F)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open StacksDraft.PseudoCoherence
 
 namespace PseudoCoherence
@@ -100,7 +101,7 @@ private lemma relativePseudoCoherentFrom_iff
   let eH (i : ℤ) :
       (DerivedCategory.homologyFunctor (ModuleCat.{u} P) i).obj KR ≅
         F.obj ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj K) :=
-    (_root_.StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso F i).app K
+    (mapDerivedCategoryCompHomologyFunctorIso F i).app K
   have hfin (i : ℤ) :
       Module.Finite P ((DerivedCategory.homologyFunctor
         (ModuleCat.{u} P) i).obj KR) ↔
@@ -177,3 +178,4 @@ public theorem relativePseudoCoherent_iff_boundedAbove_finite_homology
   exact pseudoCoherent_iff_boundedAbove_finite_homology K m M
 
 end PseudoCoherence
+end Stacks

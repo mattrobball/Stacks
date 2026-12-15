@@ -61,15 +61,17 @@ once-pulled-back triple.
 * [Stacks Project, Tag 0F8T](https://stacks.math.columbia.edu/tag/0F8T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u d
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
+open scoped _root_.AlgebraicGeometry
 
 variable {S : ComplexAndDivisorSituation.{u, d}}
 
@@ -84,7 +86,7 @@ The pulled-back triple `(Y, h⁻¹D, Lh^*M)` is good because `h` is, so it is go
 `AlgebraicGeometry.ComplexAndDivisorSituation.isGoodOver_comp` turns that into goodness of
 `h ∘ c`.  In particular this applies to the inclusion of an open subscheme and to an
 isomorphism. -/
-theorem IsGoodOver.comp_of_flat {Y Z : Scheme.{u}} {h : Y ⟶ S.X} (hh : S.IsGoodOver h)
+theorem IsGoodOver.comp_of_flat {Y Z : AlgebraicGeometry.Scheme.{u}} {h : Y ⟶ S.X} (hh : S.IsGoodOver h)
     (c : Z ⟶ Y) [AlgebraicGeometry.Flat c] : S.IsGoodOver (c ≫ h) :=
   have hc : Stacks.Divisors.IsPullbackDefined c (S.D.comap h) :=
     Stacks.Divisors.isPullbackDefined_of_flat c (S.D.comap h) hh.pullbackDefined
@@ -103,21 +105,21 @@ For `W = X` this is `AlgebraicGeometry.ComplexAndDivisorSituation.IsGoodBlowup`,
 the open is that the blowup of an affine chart has the conditions over that chart's domain, and
 that they descend to smaller opens, which is what lets the per-chart blowups be glued. -/
 structure IsGoodBlowupOver (S : ComplexAndDivisorSituation.{u, d}) (W : S.X.Opens)
-    {P : Scheme.{u}} (p : P ⟶ S.X) : Prop where
+    {P : AlgebraicGeometry.Scheme.{u}} (p : P ⟶ S.X) : Prop where
   /-- The image of `p` lies in `W`. -/
   range_subset : Set.range p.base ⊆ (W : Set S.X)
   /-- Condition (1) of the tag: the triple pulled back along `p` is good. -/
   isGoodOver : S.IsGoodOver p
   /-- Condition (2) of the tag, for test morphisms with image in `W`. -/
-  existsUnique_lift : ∀ {T : Scheme.{u}} (t : T ⟶ S.X),
+  existsUnique_lift : ∀ {T : AlgebraicGeometry.Scheme.{u}} (t : T ⟶ S.X),
     Set.range t.base ⊆ (W : Set S.X) → S.IsGoodOver t → ∃! k : T ⟶ P, k ≫ p = t
 
 /-- A morphism whose image lies in an open `W` has image inside the image of the inclusion of
 the open subscheme `W`, hence factors through it. -/
-theorem range_subset_range_ι {P Y : Scheme.{u}} {p : P ⟶ Y} {W : Y.Opens}
+theorem range_subset_range_ι {P Y : AlgebraicGeometry.Scheme.{u}} {p : P ⟶ Y} {W : Y.Opens}
     (h : Set.range p.base ⊆ (W : Set Y)) : Set.range p.base ⊆ Set.range (W.ι).base := by
   rwa [show Set.range (W.ι).base = ((W.ι).opensRange : Set Y) from rfl,
-    Scheme.Opens.opensRange_ι]
+    AlgebraicGeometry.Scheme.Opens.opensRange_ι]
 
 /-! ### The blowup of a chart -/
 
@@ -138,15 +140,15 @@ theorem isGoodBlowupOver_chartBlowupToBase (C : AffineChart S) :
     (AlgebraicGeometry.blowUpToBase C.blowupCentreIdealSheaf z).property
   isGoodOver := C.isGoodOver_chartBlowupToBase
   existsUnique_lift {T} t ht hgood := by
-    have hfac : IsOpenImmersion.lift (C.U : S.X.Opens).ι t (range_subset_range_ι ht) ≫
+    have hfac : AlgebraicGeometry.IsOpenImmersion.lift (C.U : S.X.Opens).ι t (range_subset_range_ι ht) ≫
         (C.U : S.X.Opens).ι = t :=
-      IsOpenImmersion.lift_fac _ _ _
+      AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
     have hgood' : S.IsGoodOver
-        (IsOpenImmersion.lift (C.U : S.X.Opens).ι t (range_subset_range_ι ht) ≫
+        (AlgebraicGeometry.IsOpenImmersion.lift (C.U : S.X.Opens).ι t (range_subset_range_ι ht) ≫
           (C.U : S.X.Opens).ι) := by
       rwa [hfac]
     obtain ⟨k, hk, huniq⟩ := C.existsUnique_lift_chartBlowup
-      (IsOpenImmersion.lift (C.U : S.X.Opens).ι t (range_subset_range_ι ht)) hgood'
+      (AlgebraicGeometry.IsOpenImmersion.lift (C.U : S.X.Opens).ι t (range_subset_range_ι ht)) hgood'
     refine ⟨k, ?_, fun l hl => huniq l ?_⟩
     · change k ≫ AlgebraicGeometry.blowUpToBase C.blowupCentreIdealSheaf ≫
         (C.U : S.X.Opens).ι = t
@@ -161,7 +163,7 @@ end AffineChart
 
 namespace IsGoodBlowupOver
 
-variable {W V : S.X.Opens} {P : Scheme.{u}} {p : P ⟶ S.X}
+variable {W V : S.X.Opens} {P : AlgebraicGeometry.Scheme.{u}} {p : P ⟶ S.X}
 
 /-- **The two conditions of Stacks tag 0GTY descend to a smaller open.**  If `p : P ⟶ X` has them
 over `W` and `V ≤ W`, then the restriction of `p` to the open `p⁻¹V ⊆ P` has them over `V`.
@@ -186,12 +188,12 @@ theorem restrict (hp : S.IsGoodBlowupOver W p) (hVW : V ≤ W) :
       range_subset_range_ι (by
         rintro y ⟨z, rfl⟩
         change p.base (k.base z) ∈ V
-        rw [← Scheme.Hom.comp_apply, hk]
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hk]
         exact Set.range_subset_iff.mp ht z)
-    have hfac : IsOpenImmersion.lift ((p ⁻¹ᵁ V).ι) k hkr ≫ (p ⁻¹ᵁ V).ι = k :=
-      IsOpenImmersion.lift_fac _ _ _
-    refine ⟨IsOpenImmersion.lift ((p ⁻¹ᵁ V).ι) k hkr, ?_, fun l hl => ?_⟩
-    · change IsOpenImmersion.lift ((p ⁻¹ᵁ V).ι) k hkr ≫ (p ⁻¹ᵁ V).ι ≫ p = t
+    have hfac : AlgebraicGeometry.IsOpenImmersion.lift ((p ⁻¹ᵁ V).ι) k hkr ≫ (p ⁻¹ᵁ V).ι = k :=
+      AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
+    refine ⟨AlgebraicGeometry.IsOpenImmersion.lift ((p ⁻¹ᵁ V).ι) k hkr, ?_, fun l hl => ?_⟩
+    · change AlgebraicGeometry.IsOpenImmersion.lift ((p ⁻¹ᵁ V).ι) k hkr ≫ (p ⁻¹ᵁ V).ι ≫ p = t
       rw [← Category.assoc, hfac, hk]
     · refine (cancel_mono ((p ⁻¹ᵁ V).ι)).mp ?_
       rw [hfac]
@@ -210,7 +212,7 @@ theorem eq_id_of_comp_eq (hp : S.IsGoodBlowupOver W p) {k : P ⟶ P} (hk : k ≫
 by a unique isomorphism over `X`.**  Each factors through the other, and both composites are
 identities by
 `AlgebraicGeometry.ComplexAndDivisorSituation.IsGoodBlowupOver.eq_id_of_comp_eq`. -/
-theorem existsUnique_iso {P₁ P₂ : Scheme.{u}} {p₁ : P₁ ⟶ S.X} {p₂ : P₂ ⟶ S.X}
+theorem existsUnique_iso {P₁ P₂ : AlgebraicGeometry.Scheme.{u}} {p₁ : P₁ ⟶ S.X} {p₂ : P₂ ⟶ S.X}
     (h₁ : S.IsGoodBlowupOver W p₁) (h₂ : S.IsGoodBlowupOver W p₂) :
     ∃! e : P₁ ≅ P₂, e.hom ≫ p₂ = p₁ := by
   obtain ⟨k, hk, hkuniq⟩ := h₂.existsUnique_lift p₁ h₁.range_subset h₁.isGoodOver
@@ -226,7 +228,7 @@ end IsGoodBlowupOver
 
 /-- **Over the whole of `X` the relativised conditions are the conditions of Stacks tag 0GTY.**
 The condition on the image is vacuous and every morphism to `X` has image in `X`. -/
-theorem isGoodBlowupOver_top_iff {X' : Scheme.{u}} (b : X' ⟶ S.X) :
+theorem isGoodBlowupOver_top_iff {X' : AlgebraicGeometry.Scheme.{u}} (b : X' ⟶ S.X) :
     S.IsGoodBlowupOver ⊤ b ↔ S.IsGoodBlowup b :=
   ⟨fun h => ⟨h.isGoodOver, fun t hgood => h.existsUnique_lift t (fun _ _ => trivial) hgood⟩,
     fun h => ⟨fun _ _ => trivial, h.isGoodOver, fun t _ hgood => h.existsUnique_lift t hgood⟩⟩
@@ -234,3 +236,4 @@ theorem isGoodBlowupOver_top_iff {X' : Scheme.{u}} (b : X' ⟶ S.X) :
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

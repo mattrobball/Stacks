@@ -50,11 +50,13 @@ injectivity instances of `Scheme.Modules.restrictFunctor U.ι` are
 * [Stacks Project, Tag 0A3G](https://stacks.math.columbia.edu/tag/0A3G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -66,30 +68,30 @@ For `j : X ⟶ Y` an open immersion and `g : Y ⟶ Spec k`, evaluating a module 
 taking its global sections as a `k`-module. The only content is that the two structure maps
 `k ⟶ Γ(Y, j ''ᵁ ⊤)` and `k ⟶ Γ(X, ⊤)` agree under `Scheme.Hom.appIso`, which is
 `AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE`. -/
-def sectionsRestrictFieldIso {X Y : Scheme.{u}} (j : X ⟶ Y) [IsOpenImmersion j]
-    (g : Y ⟶ Spec (.of k)) :
-    SheafOfModules.evaluation Y.ringCatSheaf (op (j ''ᵁ ⊤)) ⋙
+def sectionsRestrictFieldIso {X Y : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion j]
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) :
+    _root_.SheafOfModules.evaluation Y.ringCatSheaf (op (j ''ᵁ ⊤)) ⋙
         ModuleCat.restrictScalars
-          ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appLE ⊤ (j ''ᵁ ⊤) (by simp)).hom ≅
-      Scheme.Modules.restrictFunctor j ⋙
-        SheafOfModules.evaluation X.ringCatSheaf (op ⊤) ⋙
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appLE ⊤ (j ''ᵁ ⊤) (by simp)).hom ≅
+      AlgebraicGeometry.Scheme.Modules.restrictFunctor j ⋙
+        _root_.SheafOfModules.evaluation X.ringCatSheaf (op ⊤) ⋙
           ModuleCat.restrictScalars
-            ((Scheme.ΓSpecIso (.of k)).inv ≫ (j ≫ g).appLE ⊤ ⊤ (by simp)).hom :=
+            ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (j ≫ g).appLE ⊤ ⊤ (by simp)).hom :=
   have h : (j.appIso ⊤).inv.hom.comp
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ (j ≫ g).appLE ⊤ ⊤ (by simp)).hom =
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appLE ⊤ (j ''ᵁ ⊤) (by simp)).hom := by
-    change (((Scheme.ΓSpecIso (.of k)).inv ≫ (j ≫ g).appLE ⊤ ⊤ (by simp)) ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (j ≫ g).appLE ⊤ ⊤ (by simp)).hom =
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appLE ⊤ (j ''ᵁ ⊤) (by simp)).hom := by
+    change (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (j ≫ g).appLE ⊤ ⊤ (by simp)) ≫
       (j.appIso ⊤).inv).hom = _
     rw [← j.appLE_comp_appLE g ⊤ (j ''ᵁ ⊤) ⊤ (by simp) (by simp),
-      ← Scheme.Hom.appIso_hom', Category.assoc, Category.assoc, Iso.hom_inv_id,
+      ← AlgebraicGeometry.Scheme.Hom.appIso_hom', Category.assoc, Category.assoc, Iso.hom_inv_id,
       Category.comp_id]
-  Functor.isoWhiskerLeft (SheafOfModules.evaluation Y.ringCatSheaf (op (j ''ᵁ ⊤)))
+  Functor.isoWhiskerLeft (_root_.SheafOfModules.evaluation Y.ringCatSheaf (op (j ''ᵁ ⊤)))
     (ModuleCat.restrictScalarsComp'
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ (j ≫ g).appLE ⊤ ⊤ (by simp)).hom
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (j ≫ g).appLE ⊤ ⊤ (by simp)).hom
       (j.appIso ⊤).inv.hom
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appLE ⊤ (j ''ᵁ ⊤) (by simp)).hom h.symm)
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appLE ⊤ (j ''ᵁ ⊤) (by simp)).hom h.symm)
 
-variable {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **The comparison.** `Hⁿ(U, ℱ)` as a `k`-vector space — that is,
 `AlgebraicGeometry.cohomologyOverFieldOnOpen`, the target of the restriction map of clause (2) of
@@ -103,71 +105,71 @@ The scalar restriction is pulled inside the derived functor on each side by
 exact, injective-preserving functor `j^{-1}` ([Stacks, Tag 01E1]). -/
 def cohomologyOverFieldOnOpenIsoRestrict (U : X.Opens) (F : X.Modules) (n : ℕ) :
     cohomologyOverFieldOnOpen k f U F n ≅
-      cohomologyOverField k (U.ι ≫ f) ((Scheme.Modules.restrictFunctor U.ι).obj F) n :=
+      cohomologyOverField k (U.ι ≫ f) ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj F) n :=
   have hU : U.ι ''ᵁ ⊤ = U := by simp
   have hV : (U.ι ''ᵁ ⊤ : X.Opens) ≤ f ⁻¹ᵁ ⊤ := by simp
   have hT : (⊤ : U.toScheme.Opens) ≤ (U.ι ≫ f) ⁻¹ᵁ ⊤ := by simp
-  have hEY : (SheafOfModules.evaluation X.ringCatSheaf (op (U.ι ''ᵁ ⊤))).Additive := by
-    unfold SheafOfModules.evaluation
+  have hEY : (_root_.SheafOfModules.evaluation X.ringCatSheaf (op (U.ι ''ᵁ ⊤))).Additive := by
+    unfold _root_.SheafOfModules.evaluation
     infer_instance
-  have hEX : (SheafOfModules.evaluation U.toScheme.ringCatSheaf
+  have hEX : (_root_.SheafOfModules.evaluation U.toScheme.ringCatSheaf
       (op (⊤ : U.toScheme.Opens))).Additive := by
-    unfold SheafOfModules.evaluation
+    unfold _root_.SheafOfModules.evaluation
     infer_instance
-  have hL : (Scheme.Modules.restrictFunctor U.ι).Additive :=
+  have hL : (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).Additive :=
     Functor.additive_of_preserves_binary_products _
-  have hEYrY : (SheafOfModules.evaluation X.ringCatSheaf (op (U.ι ''ᵁ ⊤)) ⋙
+  have hEYrY : (_root_.SheafOfModules.evaluation X.ringCatSheaf (op (U.ι ''ᵁ ⊤)) ⋙
       ModuleCat.restrictScalars
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ (U.ι ''ᵁ ⊤) hV).hom).Additive :=
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ (U.ι ''ᵁ ⊤) hV).hom).Additive :=
     ⟨by intros; rfl⟩
-  have hEXrX : (SheafOfModules.evaluation U.toScheme.ringCatSheaf (op (⊤ : U.toScheme.Opens)) ⋙
+  have hEXrX : (_root_.SheafOfModules.evaluation U.toScheme.ringCatSheaf (op (⊤ : U.toScheme.Opens)) ⋙
       ModuleCat.restrictScalars
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ (U.ι ≫ f).appLE ⊤ ⊤ hT).hom).Additive :=
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (U.ι ≫ f).appLE ⊤ ⊤ hT).hom).Additive :=
     ⟨by intros; rfl⟩
   have hrY : (ModuleCat.restrictScalars
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ (U.ι ''ᵁ ⊤) hV).hom).Additive :=
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ (U.ι ''ᵁ ⊤) hV).hom).Additive :=
     Functor.additive_of_preserves_binary_products _
   have hrX : (ModuleCat.restrictScalars
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ (U.ι ≫ f).appLE ⊤ ⊤ hT).hom).Additive :=
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (U.ι ≫ f).appLE ⊤ ⊤ hT).hom).Additive :=
     Functor.additive_of_preserves_binary_products _
   have hrYh : (ModuleCat.restrictScalars
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ (U.ι ''ᵁ ⊤) hV).hom).PreservesHomology :=
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ (U.ι ''ᵁ ⊤) hV).hom).PreservesHomology :=
     have := hrY
     Functor.preservesHomologyOfExact _
   have hrXh : (ModuleCat.restrictScalars
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ (U.ι ≫ f).appLE ⊤ ⊤ hT).hom).PreservesHomology :=
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (U.ι ≫ f).appLE ⊤ ⊤ hT).hom).PreservesHomology :=
     have := hrX
     Functor.preservesHomologyOfExact _
-  have hLEXrX : (Scheme.Modules.restrictFunctor U.ι ⋙
-      (SheafOfModules.evaluation U.toScheme.ringCatSheaf (op (⊤ : U.toScheme.Opens)) ⋙
+  have hLEXrX : (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι ⋙
+      (_root_.SheafOfModules.evaluation U.toScheme.ringCatSheaf (op (⊤ : U.toScheme.Opens)) ⋙
         ModuleCat.restrictScalars
-          ((Scheme.ΓSpecIso (.of k)).inv ≫ (U.ι ≫ f).appLE ⊤ ⊤ hT).hom)).Additive :=
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (U.ι ≫ f).appLE ⊤ ⊤ hT).hom)).Additive :=
     ⟨fun {_ _ _ _} => by
       simp only [Functor.comp_map]
       rw [hL.map_add]
       exact hEXrX.map_add⟩
   eqToIso (congrArg (fun V : X.Opens =>
       (ModuleCat.restrictScalars
-          ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ V (by simp)).hom).obj
-        (((SheafOfModules.evaluation X.ringCatSheaf (op V)).rightDerived n).obj F)) hU.symm) ≪≫
-    ((@Functor.rightDerivedCompIso _ _ _ _ _ _ _ _ _ _
-      (SheafOfModules.evaluation X.ringCatSheaf (op (U.ι ''ᵁ ⊤))) hEY
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ V (by simp)).hom).obj
+        (((_root_.SheafOfModules.evaluation X.ringCatSheaf (op V)).rightDerived n).obj F)) hU.symm) ≪≫
+    ((@CategoryTheory.Functor.rightDerivedCompIso _ _ _ _ _ _ _ _ _ _
+      (_root_.SheafOfModules.evaluation X.ringCatSheaf (op (U.ι ''ᵁ ⊤))) hEY
       (ModuleCat.restrictScalars
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ (U.ι ''ᵁ ⊤) hV).hom) hrY hrYh n).app F).symm ≪≫
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ (U.ι ''ᵁ ⊤) hV).hom) hrY hrYh n).app F).symm ≪≫
     (@Stacks.Cohomology.CompositeRightDerived.rightDerivedNatIso _ _ _ _ _ _ _ _ _ hEYrY hLEXrX
       (sectionsRestrictFieldIso k U.ι f) n).app F ≪≫
     (@Stacks.Cohomology.CompositeRightDerived.compRightDerivedNatIso _ _ _ _ _ _ _ _ _ _ _
-      (Scheme.Modules.restrictFunctor U.ι)
-      (SheafOfModules.evaluation U.toScheme.ringCatSheaf (op (⊤ : U.toScheme.Opens)) ⋙
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι)
+      (_root_.SheafOfModules.evaluation U.toScheme.ringCatSheaf (op (⊤ : U.toScheme.Opens)) ⋙
         ModuleCat.restrictScalars
-          ((Scheme.ΓSpecIso (.of k)).inv ≫ (U.ι ≫ f).appLE ⊤ ⊤ hT).hom) hL hEXrX
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (U.ι ≫ f).appLE ⊤ ⊤ hT).hom) hL hEXrX
       (Stacks.Coherent.preservesFiniteLimits_restrictFunctor_opens U)
       inferInstance inferInstance n).app F ≪≫
-    (@Functor.rightDerivedCompIso _ _ _ _ _ _ _ _ _ _
-      (SheafOfModules.evaluation U.toScheme.ringCatSheaf (op (⊤ : U.toScheme.Opens))) hEX
+    (@CategoryTheory.Functor.rightDerivedCompIso _ _ _ _ _ _ _ _ _ _
+      (_root_.SheafOfModules.evaluation U.toScheme.ringCatSheaf (op (⊤ : U.toScheme.Opens))) hEX
       (ModuleCat.restrictScalars
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ (U.ι ≫ f).appLE ⊤ ⊤ hT).hom) hrX hrXh n).app
-      ((Scheme.Modules.restrictFunctor U.ι).obj F)
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (U.ι ≫ f).appLE ⊤ ⊤ hT).hom) hrX hrXh n).app
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj F)
 
 /-- **Finiteness passes from a scheme to a quasi-compact open in the top degree.** Let `X` be of
 finite type over a field `k` with `dim X ≤ d`, let `ℱ` be any `𝒪_X`-module with `Hᵈ(X, ℱ)`
@@ -180,12 +182,12 @@ restriction `Hᵈ(X, ℱ) ⟶ Hᵈ(U, ℱ)` surjective, `cohomologyOverFieldOnOp
 its target with `Hᵈ(U, ℱ|_U)`, and a surjection out of a finite-dimensional space has
 finite-dimensional target. -/
 theorem finiteDimensional_cohomologyOverField_restrict_of_finiteType
-    [LocallyOfFiniteType f] [QuasiCompact f] (F : X.Modules) (d : ℕ)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (F : X.Modules) (d : ℕ)
     (hdim : topologicalKrullDim (X : Type u) ≤ (d : WithBot ℕ∞))
     (U : X.Opens) (hU : IsCompact (U : Set X))
     (hfin : FiniteDimensional k (cohomologyOverField k f F d)) :
     FiniteDimensional k
-      (cohomologyOverField k (U.ι ≫ f) ((Scheme.Modules.restrictFunctor U.ι).obj F) d) := by
+      (cohomologyOverField k (U.ι ≫ f) ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj F) d) := by
   have hsurj : Function.Surjective (cohomologyOverFieldRestrict k f U F d ≫
       (cohomologyOverFieldOnOpenIsoRestrict k f U F d).hom) := by
     intro z
@@ -199,3 +201,4 @@ theorem finiteDimensional_cohomologyOverField_restrict_of_finiteType
 end AlgebraicGeometry
 
 end
+end Stacks

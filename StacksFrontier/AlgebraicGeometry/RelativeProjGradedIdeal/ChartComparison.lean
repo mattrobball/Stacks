@@ -123,15 +123,15 @@ theorem mem_twistKerGradedIdeal_iff_chart [IsClosedImmersion i]
     letI := D.chartData.chart_isOpenImmersion U hU
     a ∈ ((twistKerGradedIdeal 𝒜 D i).piece (n : ℤ)).toSubmodule.obj (op U) ↔
       pullbackGlobalSections (chartRestrict ((relativeProj 𝒜).chart U hU) i)
-          (twistingSheaf (𝒜.grading U) (n : ℤ))
-          (degreeSection (𝒜.grading U) n
+          (ProjectiveSpectrum.Proj.twistingSheaf (𝒜.grading U) (n : ℤ))
+          (ProjectiveSpectrum.Proj.degreeSection (𝒜.grading U) n
             ⟨DirectSum.of (𝒜.sectionPieces U) n a, 𝒜.of_mem_grading U a⟩) = 0 := by
   let := D.chartData.chart_isOpenImmersion U hU
   have hiso := (D.chartData.chartIso U hU (n : ℤ)).isIso_hom
   rw [mem_twistKerGradedIdeal_iff 𝒜 D i n U a,
     ← Stacks.AlgebraicGeometry.TwistRigidity.iso_hom_app_inv_app
       (D.chartData.chartIso U hU (n : ℤ)) (op ⊤)
-      (degreeSection (𝒜.grading U) n
+      (ProjectiveSpectrum.Proj.degreeSection (𝒜.grading U) n
         ⟨DirectSum.of (𝒜.sectionPieces U) n a, 𝒜.of_mem_grading U a⟩),
     pullbackGlobalSections_hom_eq_zero_iff
       (chartRestrict ((relativeProj 𝒜).chart U hU) i)

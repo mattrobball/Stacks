@@ -65,11 +65,13 @@ transparency level that `rw` and `simp only` use for matching, exactly as in
 `StacksFrontier/Topology/Sheaves/Cohomology/DerivedFunctors/CompositeComparisonTransitivity.lean`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {A : Type*} [Category* A] [Abelian A] [HasInjectiveResolutions A]
   {B : Type*} [Category* B] [Abelian B] {B' : Type*} [Category* B'] [Abelian B']
@@ -180,7 +182,7 @@ comparison `(F ⋙ E).rightDerived n ≅ F.rightDerived n ⋙ E` is the five-fol
 The composite is written with the nesting `Iso.trans` produces, so that this is `rfl`. -/
 theorem rightDerivedCompIso_inv_app (F : A ⥤ B) [F.Additive] (E : B ⥤ B') [E.Additive]
     [E.PreservesHomology] (n : ℕ) (M : A) :
-    (F.rightDerivedCompIso E n).inv.app M =
+    ((rightDerivedCompIso F E n)).inv.app M =
       (((E.map ((HomotopyCategory.homologyFunctorFactors B (ComplexShape.up ℕ) n).hom.app
               ((F.mapHomologicalComplex (ComplexShape.up ℕ)).obj
                 (injectiveResolution M).cocomplex)) ≫
@@ -209,9 +211,9 @@ theorem rightDerivedCompIsoOfPreservesLeftHomology_eq_rightDerivedCompIso (P : D
       (((F.mapHomologicalComplex (ComplexShape.up ℕ)).obj
         (injectiveResolution (P.obj X)).cocomplex).sc n)) :
     rightDerivedCompIsoOfPreservesLeftHomology P F E n hE =
-      Functor.isoWhiskerLeft P (F.rightDerivedCompIso E n).symm := by
+      Functor.isoWhiskerLeft P ((rightDerivedCompIso F E n)).symm := by
   refine Iso.ext (NatTrans.ext (funext fun X ↦ ?_))
-  change _ = (F.rightDerivedCompIso E n).inv.app (P.obj X)
+  change _ = ((rightDerivedCompIso F E n)).inv.app (P.obj X)
   rw [rightDerivedCompIso_inv_app]
   with_unfolding_all
     exact (idGlue E (HomotopyCategory.homologyFunctor B' (ComplexShape.up ℕ) n) _ _ _ _ _
@@ -263,8 +265,8 @@ theorem mapHomologicalComplexHomologyIso_inv_naturality {E E' : B ⥤ B'} [E.Add
     [E.PreservesHomology] [E'.PreservesHomology] (α : E ⟶ E') {ι : Type*}
     (c : ComplexShape ι) (n : ι) (K : HomologicalComplex B c) :
     α.app ((HomologicalComplex.homologyFunctor B c n).obj K) ≫
-        (E'.mapHomologicalComplexHomologyIso c n).inv.app K =
-      (E.mapHomologicalComplexHomologyIso c n).inv.app K ≫
+        ((mapHomologicalComplexHomologyIso E' c n)).inv.app K =
+      ((mapHomologicalComplexHomologyIso E c n)).inv.app K ≫
         (HomologicalComplex.homologyFunctor B' c n).map
           ((NatTrans.mapHomologicalComplex α c).app K) :=
   mapHomologyIso_inv_naturality_natTrans α (K.sc n)
@@ -283,10 +285,10 @@ that the statement elaborates at default transparency. -/
 private theorem mapHomotopyCategoryHomologyIso_inv_app (E : B ⥤ B') [E.Additive]
     [E.PreservesHomology] {ι : Type*} (c : ComplexShape ι) (n : ι)
     (K : HomologicalComplex B c) :
-    (E.mapHomotopyCategoryHomologyIso c n).inv.app
+    ((mapHomotopyCategoryHomologyIso E c n)).inv.app
         ((HomotopyCategory.quotient B c).obj K) =
       ((E.map ((HomotopyCategory.homologyFunctorFactors B c n).hom.app K) ≫
-            (E.mapHomologicalComplexHomologyIso c n).inv.app K) ≫
+            ((mapHomologicalComplexHomologyIso E c n)).inv.app K) ≫
           (HomotopyCategory.homologyFunctorFactors B' c n).inv.app
             ((E.mapHomologicalComplex c).obj K)) ≫
         (HomotopyCategory.homologyFunctor B' c n).map
@@ -344,8 +346,8 @@ theorem mapHomotopyCategoryHomologyIso_inv_naturality {E E' : B ⥤ B'} [E.Addit
     (c : ComplexShape ι) (n : ι) (K : HomologicalComplex B c) :
     α.app ((HomotopyCategory.homologyFunctor B c n).obj
           ((HomotopyCategory.quotient B c).obj K)) ≫
-        (E'.mapHomotopyCategoryHomologyIso c n).inv.app ((HomotopyCategory.quotient B c).obj K) =
-      (E.mapHomotopyCategoryHomologyIso c n).inv.app ((HomotopyCategory.quotient B c).obj K) ≫
+        ((mapHomotopyCategoryHomologyIso E' c n)).inv.app ((HomotopyCategory.quotient B c).obj K) =
+      ((mapHomotopyCategoryHomologyIso E c n)).inv.app ((HomotopyCategory.quotient B c).obj K) ≫
         (HomotopyCategory.homologyFunctor B' c n).map
           ((NatTrans.mapHomotopyCategory α c).app ((HomotopyCategory.quotient B c).obj K)) := by
   rw [mapHomotopyCategoryHomologyIso_inv_app, mapHomotopyCategoryHomologyIso_inv_app]
@@ -374,8 +376,8 @@ the chosen injective resolution. -/
 theorem rightDerivedCompIso_inv_naturality (F : A ⥤ B) [F.Additive] {E E' : B ⥤ B'}
     [E.Additive] [E'.Additive] [E.PreservesHomology] [E'.PreservesHomology] (α : E ⟶ E')
     (n : ℕ) (M : A) :
-    α.app ((F.rightDerived n).obj M) ≫ (F.rightDerivedCompIso E' n).inv.app M =
-      (F.rightDerivedCompIso E n).inv.app M ≫
+    α.app ((F.rightDerived n).obj M) ≫ ((rightDerivedCompIso F E' n)).inv.app M =
+      ((rightDerivedCompIso F E n)).inv.app M ≫
         (NatTrans.rightDerived (Functor.whiskerLeft F α) n).app M := by
   unfold rightDerivedCompIso
   dsimp [NatTrans.rightDerived, NatTrans.rightDerivedToHomotopyCategory]
@@ -390,11 +392,11 @@ isomorphism. -/
 theorem rightDerivedCompIso_hom_naturality (F : A ⥤ B) [F.Additive] {E E' : B ⥤ B'}
     [E.Additive] [E'.Additive] [E.PreservesHomology] [E'.PreservesHomology] (α : E ⟶ E')
     (n : ℕ) (M : A) :
-    (F.rightDerivedCompIso E n).hom.app M ≫ α.app ((F.rightDerived n).obj M) =
+    ((rightDerivedCompIso F E n)).hom.app M ≫ α.app ((F.rightDerived n).obj M) =
       (NatTrans.rightDerived (Functor.whiskerLeft F α) n).app M ≫
-        (F.rightDerivedCompIso E' n).hom.app M := by
-  simpa using (F.rightDerivedCompIso E n).hom.app M ≫=
-    rightDerivedCompIso_inv_naturality F α n M =≫ (F.rightDerivedCompIso E' n).hom.app M
+        ((rightDerivedCompIso F E' n)).hom.app M := by
+  simpa using ((rightDerivedCompIso F E n)).hom.app M ≫=
+    rightDerivedCompIso_inv_naturality F α n M =≫ ((rightDerivedCompIso F E' n)).hom.app M
 
 /-- **`rightDerivedCompIso` is natural in the functor being derived**, read on the inverse of the
 comparison.  For a natural transformation `β : F ⟶ F'` of additive functors and an exact `E`, the
@@ -416,14 +418,14 @@ the morphism `CategoryTheory.NatTrans.mapHomotopyCategory β` of the chosen inje
 resolution. -/
 theorem rightDerivedCompIso_inv_naturality_inner {F F' : A ⥤ B} [F.Additive] [F'.Additive]
     (β : F ⟶ F') (E : B ⥤ B') [E.Additive] [E.PreservesHomology] (n : ℕ) (M : A) :
-    E.map ((NatTrans.rightDerived β n).app M) ≫ (F'.rightDerivedCompIso E n).inv.app M =
-      (F.rightDerivedCompIso E n).inv.app M ≫
+    E.map ((NatTrans.rightDerived β n).app M) ≫ ((rightDerivedCompIso F' E n)).inv.app M =
+      ((rightDerivedCompIso F E n)).inv.app M ≫
         (NatTrans.rightDerived (Functor.whiskerRight β E) n).app M := by
   unfold rightDerivedCompIso
   dsimp [NatTrans.rightDerived, NatTrans.rightDerivedToHomotopyCategory]
   refine naturalityGlue (HomotopyCategory.homologyFunctor B' (ComplexShape.up ℕ) n)
     _ _ _ _ _ _ rfl rfl ?_
-  exact (E.mapHomotopyCategoryHomologyIso (ComplexShape.up ℕ) n).inv.naturality
+  exact ((mapHomotopyCategoryHomologyIso E (ComplexShape.up ℕ) n)).inv.naturality
     ((NatTrans.mapHomotopyCategory β (ComplexShape.up ℕ)).app ((injectiveResolutions A).obj M))
 
 /-- **`rightDerivedCompIso` is natural in the functor being derived**, read on the comparison
@@ -431,14 +433,15 @@ itself.  This is `rightDerivedCompIso_inv_naturality_inner` conjugated by the co
 is an isomorphism. -/
 theorem rightDerivedCompIso_hom_naturality_inner {F F' : A ⥤ B} [F.Additive] [F'.Additive]
     (β : F ⟶ F') (E : B ⥤ B') [E.Additive] [E.PreservesHomology] (n : ℕ) (M : A) :
-    (F.rightDerivedCompIso E n).hom.app M ≫ E.map ((NatTrans.rightDerived β n).app M) =
+    ((rightDerivedCompIso F E n)).hom.app M ≫ E.map ((NatTrans.rightDerived β n).app M) =
       (NatTrans.rightDerived (Functor.whiskerRight β E) n).app M ≫
-        (F'.rightDerivedCompIso E n).hom.app M := by
-  simpa using (F.rightDerivedCompIso E n).hom.app M ≫=
-    rightDerivedCompIso_inv_naturality_inner β E n M =≫ (F'.rightDerivedCompIso E n).hom.app M
+        ((rightDerivedCompIso F' E n)).hom.app M := by
+  simpa using ((rightDerivedCompIso F E n)).hom.app M ≫=
+    rightDerivedCompIso_inv_naturality_inner β E n M =≫ ((rightDerivedCompIso F' E n)).hom.app M
 
 end Naturality
 
 end CategoryTheory.Functor
 
 end
+end Stacks

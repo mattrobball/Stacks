@@ -41,8 +41,8 @@ lifting first from `W` to `W ∪ Y` by `Rj_*`, which vanishes on `Y`
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -74,11 +74,11 @@ theorem exists_isPerfect_lift {S U : Scheme.{u}} [CompactSpace S] [QuasiSeparate
   let ιU := (DerivedCategoryB.derivedCategoryB (A := U.Modules)
     (SheafOfModules.isQuasicoherent U.ringCatSheaf)).ι
   let P' : Stacks.Duality.quasiCoherentDerivedCategory U :=
-    ⟨P, isQuasicoherentDerived_of_isPseudoCoherent U P
+    ⟨P, AlgebraicGeometry.isQuasicoherentDerived_of_isPseudoCoherent U P
       (show AlgebraicGeometry.RingedSpace.IsPerfect (X := U.toRingedSpace) P from
         hP).isPseudoCoherent⟩
   let E' : Stacks.Duality.quasiCoherentDerivedCategory S := ⟨E, hE⟩
-  have hP' : IsCompactObject.{u} P' :=
+  have hP' : CategoryTheory.IsCompactObject.{u} P' :=
     Stacks.Duality.QcqsPerfect.isCompactObject_of_isPerfect _ P' hP
   let α' : P' ⟶ (restrictedDerivedRestrict j).obj E' := ObjectProperty.homMk α
   obtain ⟨ι₁, K, hKc, hK0, hKdet⟩ := kernelDetected j
@@ -93,18 +93,18 @@ theorem exists_isPerfect_lift {S U : Scheme.{u}} [CompactSpace S] [QuasiSeparate
   obtain ⟨ι₀, G, hGc, hGgen⟩ :=
     Stacks.Duality.QcqsGeneration.isCompactlyGenerated_quasiCoherentDerivedCategory S
   let G' : Option ι₀ → Stacks.Duality.quasiCoherentDerivedCategory S := fun o => o.elim 0 G
-  have hG'c : ∀ o, IsCompactObject.{u} (G' o) := fun o => by
+  have hG'c : ∀ o, CategoryTheory.IsCompactObject.{u} (G' o) := fun o => by
     cases o with
-    | none => exact isCompactObject_zero' (T := Stacks.Duality.quasiCoherentDerivedCategory S)
+    | none => exact CategoryTheory.Pretriangulated.isCompactObject_zero' (T := Stacks.Duality.quasiCoherentDerivedCategory S)
     | some k => exact hGc k
-  have hG'gen : (ofObj G').IsWeakTriangulatedGenerator := fun F hF => hGgen F <| by
-    rw [rightOrthogonal_shiftClosure_ofObj_iff] at hF ⊢
+  have hG'gen : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ofObj G')) := fun F hF => hGgen F <| by
+    rw [CategoryTheory.Pretriangulated.rightOrthogonal_shiftClosure_ofObj_iff] at hF ⊢
     exact fun k n g => hF (some k) n g
   obtain ⟨c, hc, ⟨e₀⟩⟩ :=
-    exists_isCompactObject_iso_biprod_shift adj K hKc hK0 hKdet G' hG'c hG'gen P' hP'
-  have : IsCompactObject.{u} c := hc
+    CategoryTheory.Pretriangulated.exists_isCompactObject_iso_biprod_shift adj K hKc hK0 hKdet G' hG'c hG'gen P' hP'
+  have : CategoryTheory.IsCompactObject.{u} c := hc
   obtain ⟨c', s, g', hc', hs, hg'⟩ :=
-    exists_roof adj K hKc hK0 hKdet (c₁ := c) (c₂ := E') (e₀.hom ≫ biprod.fst ≫ α')
+    CategoryTheory.Pretriangulated.exists_roof adj K hKc hK0 hKdet (c₁ := c) (c₂ := E') (e₀.hom ≫ biprod.fst ≫ α')
   have := hs
   let e' : (restrictedDerivedRestrict j).obj c' ≅ P' ⊞ P'⟦(1 : ℤ)⟧ :=
     asIso ((restrictedDerivedRestrict j).map s) ≪≫ e₀
@@ -118,7 +118,7 @@ theorem exists_isPerfect_lift {S U : Scheme.{u}} [CompactSpace S] [QuasiSeparate
   rw [show (derivedRestrict j).map g'.hom = ιU.map ((restrictedDerivedRestrict j).map g') from rfl,
     hβ', ιU.map_comp, ιU.map_comp]
   simp only [e, Iso.trans_hom, Functor.mapIso_hom, Category.assoc, biprod.mapIso_hom,
-    Functor.mapBiprod_hom, biprod.lift_map_assoc, biprod.lift_fst_assoc, Iso.refl_hom,
+    Functor.mapBiprod_hom, CategoryTheory.Limits.biprod.lift_map_assoc, biprod.lift_fst_assoc, Iso.refl_hom,
     Category.comp_id]
   rfl
 
@@ -198,7 +198,7 @@ theorem exists_isPerfect_lift_of_isZero_stalk {S : Scheme.{u}} [CompactSpace S]
   have hQκ : IsZero ((derivedRestrict κ).obj ((derivedRestrict W'.ι).obj Q)) := by
     refine IsZero.of_iso ?_ ((derivedRestrict κ).mapIso e')
     refine IsZero.of_iso ?_ ((derivedRestrict κ).mapBiprod _ _)
-    exact (biprod_isZero_iff _ _).2 ⟨hgY, isZero_map_shift_of_isZero_map hgY 1⟩
+    exact (biprod_isZero_iff _ _).2 ⟨hgY, CategoryTheory.ObjectProperty.isZero_map_shift_of_isZero_map hgY 1⟩
   let e : (derivedRestrict W.ι).obj Q ≅ P ⊞ P⟦(1 : ℤ)⟧ :=
     θ.app Q ≪≫ (derivedRestrict ι).mapIso e' ≪≫ (derivedRestrict ι).mapBiprod _ _ ≪≫
       biprod.mapIso eg (((derivedRestrict ι).commShiftIso 1).app g ≪≫
@@ -210,7 +210,7 @@ theorem exists_isPerfect_lift_of_isZero_stalk {S : Scheme.{u}} [CompactSpace S]
     isZero_stalk_of_isZero_derivedRestrict Y.ι Q hQY i ⟨x, hx⟩, ?_⟩
   rw [← NatIso.naturality_2 θ β, Functor.comp_map, hβ, Functor.map_comp, Functor.map_comp, hγ]
   simp only [e, α₁, Iso.trans_hom, Iso.app_hom, Functor.mapIso_hom, Category.assoc,
-    biprod.mapIso_hom, Functor.mapBiprod_hom, biprod.lift_map_assoc, biprod.lift_fst_assoc,
+    biprod.mapIso_hom, Functor.mapBiprod_hom, CategoryTheory.Limits.biprod.lift_map_assoc, biprod.lift_fst_assoc,
     Iso.hom_inv_id_app, Category.comp_id]
 
 end Stacks.Duality.OpenImmersion

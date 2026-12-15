@@ -66,26 +66,28 @@ Nothing here carries a `@[stacks 02WQ]` attribute: that tag is attached to
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u v w
 
 namespace AlgebraicGeometry.Space.Descent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A coproduct of schemes contained in the site stays contained when the index is replaced
 by its canonical `u`-small copy.** The two coproducts are isomorphic by
 `CategoryTheory.Limits.Sigma.whiskerEquiv`, and the size of a scheme is an isomorphism
 invariant. -/
-public theorem contains_sigma_shrink {I : Type v} [Small.{u} I] (Z : I → Scheme.{u})
+public theorem contains_sigma_shrink {I : Type v} [Small.{u} I] (Z : I → AlgebraicGeometry.Scheme.{u})
     (hsum : B.Contains (∐ Z)) :
     B.Contains (∐ fun k : Shrink.{u} I => Z ((equivShrink.{u} I).symm k)) := by
   have e : (∐ Z) ≅ ∐ fun k : Shrink.{u} I => Z ((equivShrink.{u} I).symm k) :=
     Sigma.whiskerEquiv (equivShrink.{u} I) fun i => eqToIso (by simp)
-  change (∐ Z).size < B.cutoff at hsum
+  change (AlgebraicGeometry.Scheme.size (∐ Z)) < B.cutoff at hsum
   rwa [Scheme.size_congr e] at hsum
 
 section Atlas
@@ -107,18 +109,18 @@ public theorem exists_atlas_of_isColimit_cofan_spaceSheaf_of_contains
     {G : Sheaf (BigFppfOver.topology B S hS) (Type u)}
     (ι : ∀ i, spaceSheaf (X i) (hX i) ⟶ G) (hG : IsColimit (Cofan.mk G ι))
     (hsurj : ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (a i))
     (het : ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (a i))
     (hsum : B.Contains (∐ fun i => (BigFppfOver.toScheme B S hS).obj (U i))) :
     ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ G.obj),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) g ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) g :=
   AlgebraicGeometry.Space.exists_atlas_of_isColimit_of_contains B S hS
     (fun k => ι ((equivShrink.{u} I).symm k))
@@ -138,10 +140,10 @@ Stacks 02WQ in place of `AlgebraicGeometry.BigFppfSite.AdmitsCoproductIndex`, wh
 stronger of the two. -/
 public def algebraicSheafCoproductOfContainsSigma
     (hsurj : ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (a i))
     (het : ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (a i))
     (hsum : B.Contains (∐ fun i => (BigFppfOver.toScheme B S hS).obj (U i))) :
     AlgebraicSheafCoproduct X hX where
@@ -157,10 +159,10 @@ scheme atlases whose disjoint union is an object of the site, has an algebraic s
 coproduct. -/
 public theorem nonempty_algebraicSheafCoproduct_of_containsSigma
     (hsurj : ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (a i))
     (het : ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (a i))
     (hsum : B.Contains (∐ fun i => (BigFppfOver.toScheme B S hS).obj (U i))) :
     Nonempty (AlgebraicSheafCoproduct X hX) :=
@@ -171,3 +173,4 @@ end Atlas
 end AlgebraicGeometry.Space.Descent
 
 end
+end Stacks

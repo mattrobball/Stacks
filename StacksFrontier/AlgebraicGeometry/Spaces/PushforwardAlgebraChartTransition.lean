@@ -62,15 +62,17 @@ sections, and then with the chart module by `AlgebraicGeometry.Space.modulePushf
 * [Stacks Project, Tag 081V](https://stacks.math.columbia.edu/tag/081V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X : AlgebraicSpaces B S hS}
 
 /-! ### The comparison isomorphism -/
 
@@ -275,11 +277,11 @@ theorem exists_ideal_pushforwardSubmodule_eq_image_pushforwardAlgebraChartMap
     (α : pushforwardAlgebra B S hS Z₂ ⟶ pushforwardAlgebra B S hS Z₁)
     (hα : Presheaf.IsLocallySurjective (SmallEtale.topology B S hS X.obj) α.right.hom)
     (J : (SheafOfModules.unit (smallEtaleRingSheaf B S hS Z₂.left.obj Z₂.left.property)).Submodule)
-    (hM : (Stacks.SheafOfModules.ImageSubsheaf.imageSubmodule
+    (hM : (SheafOfModules.IsQuasicoherentOnSite (Stacks.SheafOfModules.ImageSubsheaf.imageSubmodule
       ((pushforwardSubmodule B S hS Z₂.hom hZ₂ _ J).ι ≫
-        pushforwardAlgebraChartMap B S hS hZ₁ hZ₂ α)).toSheafOfModules.IsQuasicoherentOnSite) :
+        pushforwardAlgebraChartMap B S hS hZ₁ hZ₂ α)).toSheafOfModules)) :
     ∃ I : (SheafOfModules.unit (smallEtaleRingSheaf B S hS Z₁.left.obj Z₁.left.property)).Submodule,
-      I.toSheafOfModules.IsQuasicoherentOnSite ∧
+      (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules) ∧
       (SheafOfModules.IsFiniteTypeOnSite
           ((Stacks.SheafOfModules.ImageSubsheaf.imageSubmodule
             ((pushforwardSubmodule B S hS Z₂.hom hZ₂ _ J).ι ≫
@@ -309,7 +311,7 @@ theorem pushforwardAlgebraModuleIso_hom_val_app_eq_sectionsIso (Z : Over X)
       (pushforwardAlgebraSectionsIso B S hS Z hZ V).hom a := by
   have := isContinuous_smallBaseChange B S hS Z.hom hZ
   refine (pushforwardAlgebraModuleIso_hom_val_app B S hS Z hZ V a).trans ?_
-  refine Eq.trans ?_ ((Sheaf.hom_congr_app_apply
+  refine Eq.trans ?_ ((CategoryTheory.Sheaf.hom_congr_app_apply
     (smallEtaleRingedToposHom_representableRing_forget B S hS Z.hom hZ
       (smallEtaleRingedTopos B S hS Z.left).O) (op V) a).trans
     (directImageChartProjection_smallEtaleRingedToposHom_representable B S hS Z.hom hZ
@@ -560,3 +562,4 @@ theorem nonempty_isColimit_chartStructureModuleCocone {K : Type u} [SmallCategor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

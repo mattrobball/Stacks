@@ -37,11 +37,13 @@ precomposed with `DirectSum.decomposeLinearEquiv`; `parity_apply_of_mem` is then
 property of that construction a client should use.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u w
 
 namespace DirectSum
+open scoped _root_.DirectSum
 
 variable {R : Type u} [Ring R] {M : Type w} [AddCommGroup M] [Module R M]
 
@@ -115,3 +117,4 @@ theorem parity_mem {n : ℤ} {x : M} (hx : x ∈ ℳ n) : parity ℳ x ∈ ℳ n
 end DirectSum
 
 end
+end Stacks

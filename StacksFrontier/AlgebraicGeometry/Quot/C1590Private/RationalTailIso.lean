@@ -35,17 +35,19 @@ and evaluation of global functions at a point and the genus are invariant under 
 * [Stacks Project, Tag 0E3H](https://stacks.math.columbia.edu/tag/0E3H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
-open Scheme.IdealSheafData
+open _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- Along an isomorphism `ψ`, the pullback of an ideal sheaf is its pushforward along `ψ⁻¹`. -/
 theorem comap_eq_map_inv (I : X.IdealSheafData) (ψ : Y ⟶ X) [IsIso ψ] :
@@ -77,8 +79,8 @@ theorem subschemeι_comapSubschemeIso_inv_apply (I : X.IdealSheafData) (ψ : Y �
     (I.comap ψ).subschemeι ((comapSubschemeIso I ψ).inv x) = inv ψ (I.subschemeι x) := by
   have h := congrArg (fun f => (f ≫ inv ψ) ((comapSubschemeIso I ψ).inv x))
     (comapSubschemeIso_hom_subschemeι I ψ)
-  simp only [Category.assoc, IsIso.hom_inv_id, Category.comp_id, Scheme.Hom.comp_apply,
-    Scheme.inv_hom_apply] at h
+  simp only [Category.assoc, IsIso.hom_inv_id, Category.comp_id, AlgebraicGeometry.Scheme.Hom.comp_apply,
+    AlgebraicGeometry.Scheme.inv_hom_apply] at h
   exact h.symm
 
 /-- The image of an open subset under `ψ⁻¹` is its preimage under `ψ`. -/
@@ -87,9 +89,9 @@ theorem inv_image_eq_preimage (ψ : Y ⟶ X) [IsIso ψ] (s : Set X) :
   ext y
   refine ⟨?_, fun hy => ⟨ψ y, hy, ?_⟩⟩
   · rintro ⟨x, hx, rfl⟩
-    have : ψ (inv ψ x) = x := Scheme.inv_hom_apply (asIso ψ) x
+    have : ψ (inv ψ x) = x := AlgebraicGeometry.Scheme.inv_hom_apply (asIso ψ) x
     simpa [Set.mem_preimage, this] using hx
-  · exact Scheme.hom_inv_apply (asIso ψ) y
+  · exact AlgebraicGeometry.Scheme.hom_inv_apply (asIso ψ) y
 
 /-- **The closure of the complement commutes with pullback along an isomorphism.** -/
 theorem complementaryCurveIdeal_comap (C : X.IdealSheafData) (ψ : Y ⟶ X) [IsIso ψ] :
@@ -101,14 +103,14 @@ theorem complementaryCurveIdeal_comap (C : X.IdealSheafData) (ψ : Y ⟶ X) [IsI
     rw [inv_image_eq_preimage]
     rfl
   rw [complementaryCurveIdeal, complementaryCurveIdeal, hU, comap_eq_map_inv, map_ker,
-    ← Scheme.Hom.isoImage_hom_ι, Scheme.Hom.ker_comp_of_isIso]
+    ← AlgebraicGeometry.Scheme.Hom.isoImage_hom_ι, AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso]
 
 /-- **Rational tails are invariant under isomorphism.** For an isomorphism `ψ : Y ⟶ X` of schemes
 over `k`, with `X` proper over `k`, the pullback along `ψ` of a rational tail of `X` is a rational
 tail of `Y`. -/
-theorem isRationalTail_comap {k : Type u} [Field k] [X.Over (Spec (.of k))]
-    [Y.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))] (ψ : Y ⟶ X) [IsIso ψ]
-    (hψ : ψ ≫ X ↘ Spec (.of k) = Y ↘ Spec (.of k)) {C : X.IdealSheafData}
+theorem isRationalTail_comap {k : Type u} [Field k] [X.Over (AlgebraicGeometry.Spec (.of k))]
+    [Y.Over (AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))] (ψ : Y ⟶ X) [IsIso ψ]
+    (hψ : ψ ≫ X ↘ AlgebraicGeometry.Spec (.of k) = Y ↘ AlgebraicGeometry.Spec (.of k)) {C : X.IdealSheafData}
     (hC : IsRationalTail k X C) : IsRationalTail k Y (C.comap ψ) := by
   obtain ⟨hint, hirr, hne, x, hx, hinter, hΓ, hg⟩ := hC
   set θ := comapSubschemeIso C ψ
@@ -116,12 +118,12 @@ theorem isRationalTail_comap {k : Type u} [Field k] [X.Over (Spec (.of k))]
     subschemeι_comapSubschemeIso_inv_apply C ψ x
   have hcl : IsClosed ({(C.comap ψ).subschemeι (θ.inv x)} : Set Y) := by
     rw [hx', ← Set.image_singleton]
-    exact (Scheme.homeoOfIso (asIso (inv ψ))).isClosedMap _ hx
-  refine ⟨IsIntegral.of_isIso θ.inv, ?_, ?_, θ.inv x, hcl, ?_, ?_, ?_⟩
+    exact (AlgebraicGeometry.Scheme.homeoOfIso (asIso (inv ψ))).isClosedMap _ hx
+  refine ⟨AlgebraicGeometry.IsIntegral.of_isIso θ.inv, ?_, ?_, θ.inv x, hcl, ?_, ?_, ?_⟩
   · rw [support_comap, TopologicalSpace.Closeds.coe_preimage]
     refine preimage_mem_irreducibleComponents hirr ψ.isOpenEmbedding ?_
     obtain ⟨z, hz⟩ := hirr.1.nonempty
-    exact ⟨z, hz, inv ψ z, Scheme.inv_hom_apply (asIso ψ) z⟩
+    exact ⟨z, hz, inv ψ z, AlgebraicGeometry.Scheme.inv_hom_apply (asIso ψ) z⟩
   · change Nonempty (complementaryCurveIdeal (C.comap ψ)).subscheme
     rw [complementaryCurveIdeal_comap]
     exact hne.map (comapSubschemeIso (complementaryCurveIdeal C) ψ).inv
@@ -135,28 +137,28 @@ theorem isRationalTail_comap {k : Type u} [Field k] [X.Over (Spec (.of k))]
       {(C.comap ψ).subschemeι (θ.inv x)}
     rw [Set.image_singleton, ← hx']
     exact hcl.closure_eq
-  · have hnat := Scheme.Γevaluation_naturality θ.hom (θ.inv x)
+  · have hnat := AlgebraicGeometry.Scheme.Γevaluation_naturality θ.hom (θ.inv x)
     have hΓ' : IsIso (C.subscheme.Γevaluation (θ.hom (θ.inv x))) := by
-      rwa [Scheme.inv_hom_apply]
+      rwa [AlgebraicGeometry.Scheme.inv_hom_apply]
     have : IsIso θ.hom.appTop := inferInstanceAs (IsIso (θ.hom.app ⊤))
     have : IsIso (θ.hom.appTop ≫ (C.comap ψ).subscheme.Γevaluation (θ.inv x)) := by
       rw [← hnat]
       infer_instance
     exact IsIso.of_isIso_comp_left θ.hom.appTop _
   · rw [← hψ, ← Category.assoc, ← comapSubschemeIso_hom_subschemeι, Category.assoc,
-      genus_comp_iso_eq k (C.subschemeι ≫ X ↘ Spec (.of k)) θ]
+      genus_comp_iso_eq k (C.subschemeι ≫ X ↘ AlgebraicGeometry.Spec (.of k)) θ]
     exact hg
 
 /-- **Isomorphic schemes have rational tails simultaneously.** For an isomorphism `ψ : Y ⟶ X` of
 proper schemes over `k`, `X` has no rational tail exactly when `Y` has none. -/
-theorem forall_not_isRationalTail_iff_of_isIso {k : Type u} [Field k] [X.Over (Spec (.of k))]
-    [Y.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))] (ψ : Y ⟶ X) [IsIso ψ]
-    (hψ : ψ ≫ X ↘ Spec (.of k) = Y ↘ Spec (.of k)) :
+theorem forall_not_isRationalTail_iff_of_isIso {k : Type u} [Field k] [X.Over (AlgebraicGeometry.Spec (.of k))]
+    [Y.Over (AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))] (ψ : Y ⟶ X) [IsIso ψ]
+    (hψ : ψ ≫ X ↘ AlgebraicGeometry.Spec (.of k) = Y ↘ AlgebraicGeometry.Spec (.of k)) :
     (∀ C : X.IdealSheafData, ¬ IsRationalTail k X C) ↔
       ∀ D : Y.IdealSheafData, ¬ IsRationalTail k Y D := by
-  have hψ' : inv ψ ≫ Y ↘ Spec (.of k) = X ↘ Spec (.of k) := by
+  have hψ' : inv ψ ≫ Y ↘ AlgebraicGeometry.Spec (.of k) = X ↘ AlgebraicGeometry.Spec (.of k) := by
     rw [← hψ, IsIso.inv_hom_id_assoc]
-  have : IsProper (Y ↘ Spec (.of k)) := by
+  have : AlgebraicGeometry.IsProper (Y ↘ AlgebraicGeometry.Spec (.of k)) := by
     rw [← hψ]
     infer_instance
   refine ⟨fun h D hD => ?_, fun h C hC => h _ (isRationalTail_comap ψ hψ hC)⟩
@@ -165,3 +167,4 @@ theorem forall_not_isRationalTail_iff_of_isIso {k : Type u} [Field k] [X.Over (S
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

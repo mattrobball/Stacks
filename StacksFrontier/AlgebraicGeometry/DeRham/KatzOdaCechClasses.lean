@@ -20,9 +20,10 @@ library's comparison with derived global sections (`Stacks.Cech.Hypercohomology.
 scalars restricted along `Γ(S, 𝒪_S) ⟶ Γ(X, p⁻¹𝒪_S)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace ComplexShape
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape
 open Stacks.AlgebraicGeometry.SectionsBaseChange
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.CechSheaf (SectionRing coverObject sectionsPresheafFunctor)
@@ -31,8 +32,9 @@ open Stacks.CategoryTheory.CechComplex
 universe u
 
 namespace AlgebraicGeometry.DeRhamKatzOdaCech
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} (p : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ S)
 
 /-- The sheaf of rings `p⁻¹𝒪_S` over which the relative de Rham complex is a complex of modules. -/
 abbrev baseSheaf : TopCat.Sheaf CommRingCat.{u} X.carrier :=
@@ -58,7 +60,7 @@ def sliceDeRhamComplex :
 `Γ(X, p⁻¹𝒪_S)` and the structure map, or through `p^♯`. -/
 theorem slice_smul (b : ℕ) (W : Over (⊤ : X.Opens)) (r : Γ(S, ⊤))
     (x : ((restrictComplex (baseRingHom p) (sliceDeRhamComplex p)).X b).obj (op W)) :
-    r • x = (show ((overComplex p.sectionsDeRhamComplex).X b).obj (op W) from
+    r • x = (show ((overComplex (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p)).X b).obj (op W) from
       letI := baseModule p (Scheme.Hom.relativeDifferentialForms p (b : ℤ)) W.left
       (r • (show Γ(Scheme.Hom.relativeDifferentialForms p (b : ℤ), W.left) from x))) := by
   change (show Γ(X, W.left) from (inverseImageStructureMap p).hom.app (op W.left)
@@ -72,12 +74,12 @@ theorem slice_smul (b : ℕ) (W : Over (⊤ : X.Opens)) (r : Γ(S, ⊤))
 restricted to the slice, in each degree. -/
 def sliceIsoX (b : ℕ) :
     (restrictComplex (baseRingHom p) (sliceDeRhamComplex p)).X b ≅
-      (overComplex p.sectionsDeRhamComplex).X b :=
+      (overComplex (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p)).X b :=
   NatIso.ofComponents
     (fun W => LinearEquiv.toModuleIso (show
         ((restrictComplex (baseRingHom p) (sliceDeRhamComplex p)).X b).obj W ≃ₗ[Γ(S, ⊤)]
-          ((overComplex p.sectionsDeRhamComplex).X b).obj W from
-      { toFun := fun x => (x : ((overComplex p.sectionsDeRhamComplex).X b).obj W)
+          ((overComplex (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p)).X b).obj W from
+      { toFun := fun x => (x : ((overComplex (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p)).X b).obj W)
         invFun := fun x =>
           (x : ((restrictComplex (baseRingHom p) (sliceDeRhamComplex p)).X b).obj W)
         map_add' := fun _ _ => rfl
@@ -90,7 +92,7 @@ def sliceIsoX (b : ℕ) :
 restricted to the slice.** -/
 def sliceIso :
     restrictComplex (baseRingHom p) (sliceDeRhamComplex p) ≅
-      overComplex p.sectionsDeRhamComplex :=
+      overComplex (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p) :=
   HomologicalComplex.Hom.isoOfComponents (sliceIsoX p) (fun _ _ _ => by
     ext W x
     rfl)
@@ -147,11 +149,11 @@ variable {ι : Type u} (U : ι → X.Opens) (hU : ⊤ = ⨆ i, U i)
 
 /-- **The elementwise total Čech complex of the de Rham complex of sections is the library's
 total Čech complex of the de Rham complex**, read over `Γ(S, 𝒪_S)`. -/
-def cechIso : cechTot U p.sectionsDeRhamComplex ≅
+def cechIso : cechTot U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p) ≅
     ((ModuleCat.restrictScalars (baseRingHom p)).mapHomologicalComplex _).obj
       ((Stacks.Cech.Hypercohomology.cech (baseSheaf p) U hU).obj (deRhamPlus p).obj) :=
   letI := Stacks.Cech.ModuleCupProduct.sectionCommRing (baseSheaf p) ⊤
-  cechTotOverIso U (fun _ => le_top) p.sectionsDeRhamComplex ≪≫
+  cechTotOverIso U (fun _ => le_top) (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p) ≪≫
     cechTotMapIso _ (sliceIso p).symm ≪≫
     cechTotRestrictIso _ (baseRingHom p) (sliceDeRhamComplex p) ≪≫
     ((ModuleCat.restrictScalars (baseRingHom p)).mapHomologicalComplex _).mapIso
@@ -168,7 +170,7 @@ def restrictScalarsHomologyIso {R R' : Type u} [CommRing R] [CommRing R'] (φ : 
 /-- **The class in `H^N_{dR}(X/S)` of a cohomology class of the elementwise total Čech
 complex**, through the library's Čech class map. -/
 def classMap (N : ℤ) :
-    (cechTot U p.sectionsDeRhamComplex).homology N ⟶ Scheme.Hom.deRhamCohomologyBaseModule p N :=
+    (cechTot U (AlgebraicGeometry.Scheme.Hom.sectionsDeRhamComplex p)).homology N ⟶ Scheme.Hom.deRhamCohomologyBaseModule p N :=
   HomologicalComplex.homologyMap (cechIso p U hU).hom N ≫
     (letI := Stacks.Cech.ModuleCupProduct.sectionCommRing (baseSheaf p) ⊤;
       restrictScalarsHomologyIso (baseRingHom p) _ N).hom ≫
@@ -181,8 +183,8 @@ attribute [local instance] HasDerivedCategory.standard in
 /-- **The terms of the de Rham complex are acyclic on the intersections of an affine covering** of
 a scheme with affine diagonal: they are quasi-coherent modules read over `p⁻¹𝒪_S`
 ([Stacks, Tag 01XB]). -/
-theorem acyclic_deRhamPlus [IsAffineHom (pullback.diagonal (terminal.from X))]
-    (hUaff : ∀ i, IsAffineOpen (U i)) (q : ℤ) (r : ℕ) (s : Fin (r + 1) → ι) (m : ℕ)
+theorem acyclic_deRhamPlus [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X))]
+    (hUaff : ∀ i, AlgebraicGeometry.IsAffineOpen (U i)) (q : ℤ) (r : ℕ) (s : Fin (r + 1) → ι) (m : ℕ)
     (hm : 0 < m) :
     IsZero (((SheafOfModules.evaluation.{u} (ringSheaf (baseSheaf p))
       (op (⨅ k, U (s k)))).rightDerived m).obj ((deRhamPlus p).obj.X q)) := by
@@ -208,8 +210,8 @@ theorem acyclic_deRhamPlus [IsAffineHom (pullback.diagonal (terminal.from X))]
 
 /-- **The class map is bijective** on a covering by affine opens of a scheme with affine
 diagonal: the Čech class map of such a covering is an isomorphism ([Stacks, Tag 0FLH]). -/
-theorem bijective_classMap [IsAffineHom (pullback.diagonal (terminal.from X))]
-    (hUaff : ∀ i, IsAffineOpen (U i)) (N : ℤ) : Function.Bijective (classMap p U hU N).hom := by
+theorem bijective_classMap [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X))]
+    (hUaff : ∀ i, AlgebraicGeometry.IsAffineOpen (U i)) (N : ℤ) : Function.Bijective (classMap p U hU N).hom := by
   have hc := Stacks.Cech.Hypercohomology.bijective_cechClass_of_acyclic (baseSheaf p) U hU
     (deRhamPlus p) (acyclic_deRhamPlus p U hUaff) N
   have h1 := ConcreteCategory.bijective_of_isIso
@@ -229,3 +231,4 @@ theorem bijective_classMap [IsAffineHom (pullback.diagonal (terminal.from X))]
 end AlgebraicGeometry.DeRhamKatzOdaCech
 
 end
+end Stacks

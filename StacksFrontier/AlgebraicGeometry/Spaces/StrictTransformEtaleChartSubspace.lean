@@ -53,15 +53,17 @@ together with the cartesian square over `u : U ⟶ X` exhibiting `U ×_𝒱 𝒱
 * [Stacks Project, Tag 085U](https://stacks.math.columbia.edu/tag/085U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0863, part (2).**  Let `b : 𝔅' ⟶ 𝔅` be the blowup of an algebraic space `𝔅` in a
 closed subspace `Z`, let `f : X ⟶ 𝔅` be an algebraic space over `𝔅`, let `u : U ⟶ X` and
@@ -98,3 +100,4 @@ theorem exists_strictTransformSubfunctor_eq_preimage
 end AlgebraicGeometry.Space
 
 end
+end Stacks

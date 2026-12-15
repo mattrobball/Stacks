@@ -34,19 +34,21 @@ this holds on the members of an affine open covering.
 * `AlgebraicGeometry.Scheme.Hom.torDimension_derivedSections_tfae`: the Tor clause of Stacks 0DI2.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 open StacksDraft.TorAmplitude
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- A property of objects that transports along isomorphisms holds for isomorphic objects
 simultaneously. -/
@@ -60,7 +62,7 @@ private theorem hasTorAmplitudeAtPoint_iff_of_iso {E E' : DerivedCategory X.Modu
   iff_of_iso_of_imp (fun e => HasTorAmplitudeAtPoint.of_iso f e) e
 
 /-- **The stalkwise condition under composition with an open immersion of the base.** -/
-theorem hasTorAmplitudeAtPoint_comp_iff {V : Scheme.{u}} (k : S ⟶ V) [IsOpenImmersion k]
+theorem hasTorAmplitudeAtPoint_comp_iff {V : AlgebraicGeometry.Scheme.{u}} (k : S ⟶ V) [AlgebraicGeometry.IsOpenImmersion k]
     (E : DerivedCategory X.Modules) (x : X) (a b : ℤ) :
     HasTorAmplitudeAtPoint (f ≫ k) E x a b ↔ HasTorAmplitudeAtPoint f E x a b := by
   let K := DerivedCategory.Q.objPreimage E
@@ -79,10 +81,10 @@ theorem hasTorAmplitudeAtPoint_comp_iff {V : Scheme.{u}} (k : S ⟶ V) [IsOpenIm
 /-- **The stalkwise condition is unchanged by restriction to an open subscheme.** For an open
 immersion `j : V ⟶ X`, a complex `K` of `𝒪_X`-modules and `y ∈ V`, the relative stalk of `j^*K`
 at `y` over `j ≫ f` has the Tor amplitude of the relative stalk of `K` at `j y` over `f`. -/
-theorem hasTorAmplitudeAtPoint_pullback_iff {V : Scheme.{u}} (j : V ⟶ X) [IsOpenImmersion j]
+theorem hasTorAmplitudeAtPoint_pullback_iff {V : AlgebraicGeometry.Scheme.{u}} (j : V ⟶ X) [AlgebraicGeometry.IsOpenImmersion j]
     (K : CochainComplex X.Modules ℤ) (y : V) (a b : ℤ) :
     HasTorAmplitudeAtPoint (j ≫ f)
-        (DerivedCategory.Q.obj (((Scheme.Modules.pullback j).mapHomologicalComplex
+        (DerivedCategory.Q.obj (((AlgebraicGeometry.Scheme.Modules.pullback j).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj K)) y a b ↔
       HasTorAmplitudeAtPoint f (DerivedCategory.Q.obj K) (j.base y) a b := by
   rw [hasTorAmplitudeAtPoint_Q_iff, hasTorAmplitudeAtPoint_Q_iff,
@@ -99,42 +101,42 @@ theorem hasTorAmplitudeAtPoint_pullback_iff {V : Scheme.{u}} (j : V ⟶ X) [IsOp
 
 /-- **The stalkwise condition is unchanged by restriction to an open subscheme**, for an object of
 the derived category restricted by `AlgebraicGeometry.Scheme.Modules.restrictFunctor`. -/
-theorem hasTorAmplitudeAtPoint_restrictFunctor_iff {V : Scheme.{u}} (j : V ⟶ X)
-    [IsOpenImmersion j] (E : DerivedCategory X.Modules) (y : V) (a b : ℤ) :
+theorem hasTorAmplitudeAtPoint_restrictFunctor_iff {V : AlgebraicGeometry.Scheme.{u}} (j : V ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion j] (E : DerivedCategory X.Modules) (y : V) (a b : ℤ) :
     HasTorAmplitudeAtPoint (j ≫ f)
-        ((Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj E) y a b ↔
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj E) y a b ↔
       HasTorAmplitudeAtPoint f E (j.base y) a b := by
   let K := DerivedCategory.Q.objPreimage E
   have eK : DerivedCategory.Q.obj K ≅ E := DerivedCategory.Q.objObjPreimageIso E
-  let eR : (Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj E ≅
-      DerivedCategory.Q.obj (((Scheme.Modules.pullback j).mapHomologicalComplex
+  let eR : (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj E ≅
+      DerivedCategory.Q.obj (((AlgebraicGeometry.Scheme.Modules.pullback j).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj K) :=
-    (Scheme.Modules.restrictFunctor j).mapDerivedCategory.mapIso eK.symm ≪≫
-      (Scheme.Modules.restrictFunctor j).mapDerivedCategoryFactors.app K ≪≫
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory.mapIso eK.symm ≪≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategoryFactors.app K ≪≫
       DerivedCategory.Q.mapIso (HomologicalComplex.Hom.isoOfComponents
-        (fun i => (Scheme.Modules.restrictFunctorIsoPullback j).app (K.X i))
+        (fun i => (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback j).app (K.X i))
         (fun i k _ =>
-          ((Scheme.Modules.restrictFunctorIsoPullback j).hom.naturality (K.d i k)).symm))
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback j).hom.naturality (K.d i k)).symm))
   rw [hasTorAmplitudeAtPoint_iff_of_iso (j ≫ f) eR, hasTorAmplitudeAtPoint_pullback_iff,
     hasTorAmplitudeAtPoint_iff_of_iso f eK.symm]
 
 /-- Restriction along an open immersion undoes pushforward along it, on derived categories. -/
-def restrictFunctorPushforwardObjIso {A B : Scheme.{u}} (g : A ⟶ B) [IsIso g]
+def restrictFunctorPushforwardObjIso {A B : AlgebraicGeometry.Scheme.{u}} (g : A ⟶ B) [IsIso g]
     (F : DerivedCategory A.Modules) :
-    (Scheme.Modules.restrictFunctor g).mapDerivedCategory.obj
-        ((Scheme.Modules.pushforward g).mapDerivedCategory.obj F) ≅ F :=
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor g).mapDerivedCategory.obj
+        ((AlgebraicGeometry.Scheme.Modules.pushforward g).mapDerivedCategory.obj F) ≅ F :=
   let L := DerivedCategory.Q.objPreimage F
   let eL : DerivedCategory.Q.obj L ≅ F := DerivedCategory.Q.objObjPreimageIso F
-  (Scheme.Modules.restrictFunctor g).mapDerivedCategory.mapIso
-      ((Scheme.Modules.pushforward g).mapDerivedCategory.mapIso eL.symm ≪≫
-        (Scheme.Modules.pushforward g).mapDerivedCategoryFactors.app L) ≪≫
-    (Scheme.Modules.restrictFunctor g).mapDerivedCategoryFactors.app _ ≪≫
+  (AlgebraicGeometry.Scheme.Modules.restrictFunctor g).mapDerivedCategory.mapIso
+      ((AlgebraicGeometry.Scheme.Modules.pushforward g).mapDerivedCategory.mapIso eL.symm ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pushforward g).mapDerivedCategoryFactors.app L) ≪≫
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor g).mapDerivedCategoryFactors.app _ ≪≫
     DerivedCategory.Q.mapIso (HomologicalComplex.Hom.isoOfComponents
-      (C₁ := ((Scheme.Modules.restrictFunctor g).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-        (((Scheme.Modules.pushforward g).mapHomologicalComplex (ComplexShape.up ℤ)).obj L))
+      (C₁ := ((AlgebraicGeometry.Scheme.Modules.restrictFunctor g).mapHomologicalComplex (ComplexShape.up ℤ)).obj
+        (((AlgebraicGeometry.Scheme.Modules.pushforward g).mapHomologicalComplex (ComplexShape.up ℤ)).obj L))
       (C₂ := L)
-      (fun i => (Scheme.Modules.restrictFunctorAdjCounitIso g).app (L.X i))
-      (fun i k _ => ((Scheme.Modules.restrictFunctorAdjCounitIso g).hom.naturality
+      (fun i => (AlgebraicGeometry.Scheme.Modules.restrictFunctorAdjCounitIso g).app (L.X i))
+      (fun i k _ => ((AlgebraicGeometry.Scheme.Modules.restrictFunctorAdjCounitIso g).hom.naturality
         (L.d i k)).symm)) ≪≫ eL
 
 /-- **Relative Tor amplitude on a compatible pair of affine opens is Tor amplitude of the derived
@@ -143,7 +145,7 @@ complex `RΓ(U, E)`, read over `Γ(S, V)`, has Tor amplitude in `[a, b]` exactly
 amplitude in `[a, b]` over `𝒪_{S, f y}` for every `y ∈ U`. -/
 theorem forall_hasTorAmplitudeAtPoint_iff_derivedSections (E : DerivedCategory X.Modules)
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent)
-    {U : X.Opens} (hU : IsAffineOpen U) {V : S.Opens} (hV : IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V)
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V)
     (a b : ℤ) :
     (∀ y : X, y ∈ U → HasTorAmplitudeAtPoint f E y a b) ↔
       HasTorAmplitudeCanonical Γ(S, V)
@@ -151,24 +153,24 @@ theorem forall_hasTorAmplitudeAtPoint_iff_derivedSections (E : DerivedCategory X
           ((derivedSectionsUnbounded X U).obj E)) a b := by
   let : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U e).hom.toAlgebra
   obtain ⟨Kd, ⟨e₁⟩, ⟨e₂⟩⟩ := affineDerivedSectionsPresentation E hE U hU
-  let E' := (Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E
+  let E' := (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E
   let M := DerivedCategory.Q.objPreimage ((derivedSectionsUnbounded X U).obj E)
   have eM : DerivedCategory.Q.obj M ≅ (derivedSectionsUnbounded X U).obj E :=
     DerivedCategory.Q.objObjPreimageIso _
   let eT : (derivedPullback hU.isoSpec.inv.toLRSHom.toShHom).obj E' ≅
       DerivedCategory.Q.obj (Stacks.AffineTilde.tildeComplex M) :=
     Scheme.Modules.derivedPullbackObjIsoRestrictFunctor hU.isoSpec.inv E' ≪≫
-      (Scheme.Modules.restrictFunctor hU.isoSpec.inv).mapDerivedCategory.mapIso e₁ ≪≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor hU.isoSpec.inv).mapDerivedCategory.mapIso e₁ ≪≫
       restrictFunctorPushforwardObjIso hU.isoSpec.inv _ ≪≫
-      (tilde.functor Γ(X, U)).mapDerivedCategory.mapIso (e₂ ≪≫ eM.symm) ≪≫
-      (tilde.functor Γ(X, U)).mapDerivedCategoryFactors.app M
+      (AlgebraicGeometry.tilde.functor Γ(X, U)).mapDerivedCategory.mapIso (e₂ ≪≫ eM.symm) ≪≫
+      (AlgebraicGeometry.tilde.functor Γ(X, U)).mapDerivedCategoryFactors.app M
   have h1 : (∀ y : X, y ∈ U → HasTorAmplitudeAtPoint f E y a b) ↔
       ∀ y : U.toScheme, HasTorAmplitudeAtPoint (U.ι ≫ f) E' y a b :=
     ⟨fun h y => (hasTorAmplitudeAtPoint_restrictFunctor_iff f U.ι E y a b).2 (h _ y.property),
       fun h y hy => (hasTorAmplitudeAtPoint_restrictFunctor_iff f U.ι E ⟨y, hy⟩ a b).1
         (h ⟨y, hy⟩)⟩
   refine h1.trans ((hasTorAmplitudeOver_iff_forall_hasTorAmplitudeAtPoint _ E' a b).symm.trans ?_)
-  rw [← Scheme.Hom.resLE_comp_ι f e, hasTorAmplitudeOver_comp_iff_of_isOpenImmersion,
+  rw [← AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f e, hasTorAmplitudeOver_comp_iff_of_isOpenImmersion,
     ← hasTorAmplitudeOver_resLE_iff f hV hU e E' a b]
   refine Iff.trans (iff_of_iso_of_imp (fun e => hasTorAmplitudeOver_of_iso e a b) eT) ?_
   refine (AffineRelativeTorAmplitude.hasTorAmplitudeOver_tildeComplex_iff
@@ -197,7 +199,7 @@ theorem torDimension_derivedSections_tfae
     List.TFAE
       [RingedSpace.LocallyHasFiniteTorDimension
           (RingedSpace.inverseImage S.toRingedSpace f.base) D ((derivedScalarRestriction f).obj E),
-        ∀ (U : X.Opens), IsAffineOpen U → ∀ (V : S.Opens), IsAffineOpen V →
+        ∀ (U : X.Opens), AlgebraicGeometry.IsAffineOpen U → ∀ (V : S.Opens), AlgebraicGeometry.IsAffineOpen V →
           ∀ e : U ≤ f ⁻¹ᵁ V, HasFiniteTorDimensionCanonical Γ(S, V)
             ((ModuleCat.restrictScalars (f.appLE V U e).hom).mapDerivedCategory.obj
               ((derivedSectionsUnbounded X U).obj E)),
@@ -220,7 +222,7 @@ theorem torDimension_derivedSections_tfae
             f y E a b).1 (hab y hy)⟩
   tfae_have 2 → 3 := by
     intro h
-    refine ⟨S.affineOpens, id, iSup_affineOpens_eq_top S, fun V => ?_⟩
+    refine ⟨S.affineOpens, id, AlgebraicGeometry.iSup_affineOpens_eq_top S, fun V => ?_⟩
     exact ⟨{U : X.affineOpens // U.val ≤ f ⁻¹ᵁ (V : S.Opens)}, fun U => U.val,
       iSup_affineOpens_subtype_eq _,
           fun U => ⟨U.property, h _ U.val.property _ V.property U.property⟩⟩
@@ -248,3 +250,4 @@ theorem torDimension_derivedSections_tfae
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

@@ -27,9 +27,10 @@ No exactness of the countable products of `A` or `B` (Grothendieck's axiom AB4*)
 * [Stacks Project, Tag 07KC](https://stacks.math.columbia.edu/tag/07KC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w₁ w₂ v₁ v₂ u₁ u₂
 
@@ -41,20 +42,21 @@ theorem isIso_piComparison_of_iso {C : Type u₁} [Category.{v₁} C] {D : Type 
     {J : Type} [HasProductsOfShape J C] [HasProductsOfShape J D] (F : C ⥤ D) {X Y : J → C}
     (e : ∀ j, X j ≅ Y j) (h : IsIso (piComparison F X)) :
     IsIso (piComparison F Y) := by
-  have hi : IsIso (Pi.map fun j ↦ (e j).hom) := by
+  have hi : IsIso (Limits.Pi.map fun j ↦ (e j).hom) := by
     change IsIso (Pi.mapIso e).hom
     infer_instance
-  have hj : IsIso (Pi.map fun j ↦ F.map (e j).hom) := by
+  have hj : IsIso (Limits.Pi.map fun j ↦ F.map (e j).hom) := by
     change IsIso (Pi.mapIso fun j ↦ F.mapIso (e j)).hom
     infer_instance
-  have hc : IsIso (F.map (Pi.map fun j ↦ (e j).hom) ≫ piComparison F Y) := by
+  have hc : IsIso (F.map (Limits.Pi.map fun j ↦ (e j).hom) ≫ piComparison F Y) := by
     rw [← Stacks.DerivedProducts.piComparison_naturality]
     infer_instance
-  exact IsIso.of_isIso_comp_left (F.map (Pi.map fun j ↦ (e j).hom)) _
+  exact IsIso.of_isIso_comp_left (F.map (Limits.Pi.map fun j ↦ (e j).hom)) _
 
 end CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {A : Type u₁} [Category.{v₁} A] [Abelian A] [HasDerivedCategory.{w₁} A]
   {B : Type u₂} [Category.{v₂} B] [Abelian B] [HasDerivedCategory.{w₂} B]
@@ -105,7 +107,7 @@ theorem preservesProducts_mapDerivedCategory_of_isKInjective
   choose I f hI hf using fun n : ℕ ↦ hres (DerivedCategory.Q.objPreimage (X n))
   have hiso (n : ℕ) : IsIso (DerivedCategory.Q.map (f n)) :=
     (DerivedCategory.isIso_Q_map_iff_quasiIso A (f n)).2 (hf n)
-  exact isIso_piComparison_of_iso _
+  exact Limits.isIso_piComparison_of_iso _
     (fun n ↦ (asIso (DerivedCategory.Q.map (f n))).symm ≪≫
       DerivedCategory.Q.objObjPreimageIso (X n))
     (isIso_piComparison_mapDerivedCategory_of_isKInjective F hKInj I hI)
@@ -113,3 +115,4 @@ theorem preservesProducts_mapDerivedCategory_of_isKInjective
 end CategoryTheory.Functor
 
 end
+end Stacks

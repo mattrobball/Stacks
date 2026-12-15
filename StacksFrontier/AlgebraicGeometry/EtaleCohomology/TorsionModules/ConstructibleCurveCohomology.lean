@@ -52,9 +52,9 @@ imposes no condition, for part (2), where `X` is proper.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -99,7 +99,7 @@ theorem section_eq_zero_of_forall_sieve_map_eq_zero
     (hx : ∀ (W : X.Etale) (f : W ⟶ V), R f → G.obj.map f.op x = 0) : x = 0 := by
   have hG := (isSheaf_iff_isSheaf_of_type X.smallEtaleTopology _).mp
     (GrothendieckTopology.HasSheafCompose.isSheaf G.obj G.property
-      (F := forget AddCommGrpCat.{max (u + 1) r}))
+      (F := CategoryTheory.forget AddCommGrpCat.{max (u + 1) r}))
   refine (hG.isSeparated _ hR).ext fun W f hf => ?_
   change G.obj.map f.op x = G.obj.map f.op 0
   exact (hx W f hf).trans (map_zero _).symm
@@ -141,14 +141,14 @@ end Sections
 
 section Generators
 
-attribute [local instance] moduleCat_hasLimitsOfSize SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+attribute [local instance] moduleCat_hasLimitsOfSize AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
 
 /-- The generator `j_!Λ̲` on Mathlib's small étale site of `X` attached to an object `U` of the
 small étale site of Tag 021B, `j` being its structure morphism. -/
-abbrev smallEtaleShriekGenerator (U : SmallEtale B X.obj X.property) :
+abbrev smallEtaleShriekGenerator (U : AlgebraicGeometry.SmallEtale B X.obj X.property) :
     EtaleModules.{u, r} Λ X.obj :=
   (@etaleModuleShriekConstant.{u, r} Λ _ _ _ (B.inclusion.map U.obj.hom) U.property).obj
     (ModuleCat.of Λ (ULift.{max (u + 1) r} Λ))
@@ -158,27 +158,27 @@ transported to Mathlib's small étale site, is `j_!` of the constant sheaf `Λ̲
 the structure morphism of `U` (`AlgebraicGeometry.SmallEtale.sheafEquivExtensionByZeroIso` and
 the restriction of a constant sheaf along the dense subsite). This is
 `AlgebraicGeometry.moduleShriekConstantTransportIso` for a ring in a universe of its own. -/
-def etaleModuleShriekConstantSheafEquivIso (U : SmallEtale B X.obj X.property) :
+def etaleModuleShriekConstantSheafEquivIso (U : AlgebraicGeometry.SmallEtale B X.obj X.property) :
     smallEtaleShriekGenerator B X Λ U ≅
-      (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) r} Λ)).functor.obj
-        (moduleShriekConstant.{u, r, r} B X Λ U) := by
+      (AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) r} Λ)).functor.obj
+        (AlgebraicGeometry.moduleShriekConstant.{u, r, r} B X Λ U) := by
   haveI : Etale (B.inclusion.map U.obj.hom) := U.property
   let A := ModuleCat.{max (u + 1) r} Λ
-  letI := SmallEtale.hasSheafify_moduleCat.{u, r, r} B X Λ
-  letI := SmallEtale.hasSheafify_moduleCat.{u, r, r} B U.obj.left Λ
-  let eW := SmallEtale.sheafEquiv B U.obj.left.obj U.obj.left.property A
-  let T := SmallEtale.sheafEquivExtensionByZeroIso B X.obj X.property U A
+  letI := AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, r, r} B X Λ
+  letI := AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, r, r} B U.obj.left Λ
+  let eW := AlgebraicGeometry.SmallEtale.sheafEquiv B U.obj.left.obj U.obj.left.property A
+  let T := AlgebraicGeometry.SmallEtale.sheafEquivExtensionByZeroIso B X.obj X.property U A
     (etaleModuleExtensionByZeroAdj.{u, r} Λ (B.inclusion.map U.obj.hom))
     (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous
-      (smallEtalePostcompose B X.obj X.property U) A
-      (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
-      (SmallEtale.topology B X.obj X.property))
+      (AlgebraicGeometry.smallEtalePostcompose B X.obj X.property U) A
+      (AlgebraicGeometry.SmallEtale.topology B U.obj.left.obj U.obj.left.property)
+      (AlgebraicGeometry.SmallEtale.topology B X.obj X.property))
   let rc := (Stacks.Cohomology.DenseSubsiteGlobal.constantSheafRestrictionIso
-    (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
+    (AlgebraicGeometry.SmallEtale.topology B U.obj.left.obj U.obj.left.property)
     U.obj.left.obj.smallEtaleTopology
-    (SmallEtale.toEtaleSite B U.obj.left.obj U.obj.left.property) A).app
+    (AlgebraicGeometry.SmallEtale.toEtaleSite B U.obj.left.obj U.obj.left.property) A).app
       (ModuleCat.of Λ (ULift.{max (u + 1) r} Λ))
-  let d : eW.functor.obj ((constantSheaf (SmallEtale.topology B U.obj.left.obj
+  let d : eW.functor.obj ((constantSheaf (AlgebraicGeometry.SmallEtale.topology B U.obj.left.obj
         U.obj.left.property) A).obj (ModuleCat.of Λ (ULift.{max (u + 1) r} Λ))) ≅
       (constantSheaf U.obj.left.obj.smallEtaleTopology A).obj
         (ModuleCat.of Λ (ULift.{max (u + 1) r} Λ)) :=
@@ -205,7 +205,7 @@ instance isClosedUnderFiniteCoproducts_isConstructibleEtaleModule :
 Tag 021B of a quasi-compact quasi-separated `X`, with `U` quasi-compact and quasi-separated and
 structure morphism `j`, the sheaf `j_!Λ̲` is constructible. -/
 theorem isConstructibleEtaleModule_etaleModuleShriekConstant [CompactSpace X.obj]
-    [QuasiSeparatedSpace X.obj] (U : SmallEtale B X.obj X.property)
+    [QuasiSeparatedSpace X.obj] (U : AlgebraicGeometry.SmallEtale B X.obj X.property)
     [CompactSpace U.obj.left.obj] [QuasiSeparatedSpace U.obj.left.obj] :
     haveI : Etale (B.inclusion.map U.obj.hom) := U.property
     IsBigSiteConstructibleEtaleModule B X Λ ((etaleModuleShriekConstant.{u, r} Λ
@@ -214,10 +214,10 @@ theorem isConstructibleEtaleModule_etaleModuleShriekConstant [CompactSpace X.obj
   have := isWeakSerreClass_isBigSiteConstructibleEtaleModule B X Λ
   refine (IsBigSiteConstructibleEtaleModule B X Λ).prop_of_iso
     (etaleModuleShriekConstantSheafEquivIso B X Λ U).symm ?_
-  change IsConstructibleModuleSheaf B X Λ ((etaleModulesToSmallEtale B X Λ).obj _)
-  exact isConstructibleModuleSheaf_congr B Λ X
-    ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) r} Λ)).unitIso.app _)
-    (isConstructibleModuleSheaf_moduleShriekConstant B X Λ U)
+  change AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ ((etaleModulesToSmallEtale B X Λ).obj _)
+  exact AlgebraicGeometry.isConstructibleModuleSheaf_congr B Λ X
+    ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) r} Λ)).unitIso.app _)
+    (AlgebraicGeometry.isConstructibleModuleSheaf_moduleShriekConstant B X Λ U)
 
 end Generators
 
@@ -242,7 +242,7 @@ theorem exists_nsmul_eq_zero_of_hom_etaleModuleShriekConstant [CompactSpace X]
   let adj := (constantSheafAdj U.smallEtaleTopology (ModuleCat.{max (u + 1) r} Λ)
     (etaleSiteTerminalIsTerminal U)).comp (etaleModuleExtensionByZeroAdj.{u, r} Λ j)
   let ĝ := adj.homEquiv _ _ g
-  let V' : X.Etale := (Scheme.Etale.smallEtaleCompose j).obj (etaleSiteTerminal U)
+  let V' : X.Etale := (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).obj (etaleSiteTerminal U)
   have : IsAffine V'.left := ‹IsAffine U›
   obtain ⟨N, hN, hNp, hx⟩ := exists_nsmul_eq_zero_of_isPrimeToCharacteristicTorsion p
     ((etaleModuleForgetAb.{u, r} Λ X).obj F) hF V' (mem_qcSeparatedOver_of_isAffine V')
@@ -269,11 +269,11 @@ end Exponent
 
 section Presentation
 
-attribute [local instance] moduleCat_hasLimitsOfSize SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
-  smallEtaleHasColimitsOfSizeModuleMax
+attribute [local instance] moduleCat_hasLimitsOfSize AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.smallEtaleHasColimitsOfSizeModuleMax
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
 
 /-- **A constructible sheaf of `Λ`-modules on Mathlib's small étale site of a quasi-compact
 quasi-separated scheme is a quotient of a finite direct sum of generators `j_{U!}Λ̲` with `U`
@@ -282,23 +282,23 @@ affine.** This is the finite generation step of Stacks 095N on the site of Tag 0
 theorem exists_epi_sigma_smallEtaleShriekGenerator [CompactSpace X.obj]
     [QuasiSeparatedSpace X.obj] (F : EtaleModules.{u, r} Λ X.obj)
     (hF : IsBigSiteConstructibleEtaleModule B X Λ F) :
-    ∃ (n : ℕ) (V : Fin n → SmallEtale B X.obj X.property),
+    ∃ (n : ℕ) (V : Fin n → AlgebraicGeometry.SmallEtale B X.obj X.property),
       (∀ i, IsAffine (V i).obj.left.obj) ∧
         ∃ φ : (∐ fun i => smallEtaleShriekGenerator B X Λ (V i)) ⟶ F, Epi φ := by
-  let E := SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) r} Λ)
-  obtain ⟨n, V, hV, f, hf⟩ := exists_finite_epi_comp_sigma_moduleShriekConstant_affine B X Λ
+  let E := AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) r} Λ)
+  obtain ⟨n, V, hV, f, hf⟩ := AlgebraicGeometry.exists_finite_epi_comp_sigma_moduleShriekConstant_affine B X Λ
     (𝟙 (E.inverse.obj F)) hF
   rw [Category.comp_id] at hf
   have := (hasFiniteCoproducts_etaleModules Λ X.obj).out n
   have hpc : PreservesColimitsOfShape (Discrete (Fin n)) E.functor :=
     E.toAdjunction.leftAdjoint_preservesColimits.preservesColimitsOfShape
-  have : PreservesColimit (Discrete.functor fun i => moduleShriekConstant.{u, r, r} B X Λ (V i))
+  have : PreservesColimit (Discrete.functor fun i => AlgebraicGeometry.moduleShriekConstant.{u, r, r} B X Λ (V i))
       E.functor := hpc.preservesColimit
   let e₁ : (∐ fun i => smallEtaleShriekGenerator B X Λ (V i)) ≅
-      ∐ fun i => E.functor.obj (moduleShriekConstant.{u, r, r} B X Λ (V i)) :=
+      ∐ fun i => E.functor.obj (AlgebraicGeometry.moduleShriekConstant.{u, r, r} B X Λ (V i)) :=
     Sigma.mapIso fun i => etaleModuleShriekConstantSheafEquivIso B X Λ (V i)
-  let e₂ : E.functor.obj (∐ fun i => moduleShriekConstant.{u, r, r} B X Λ (V i)) ≅
-      ∐ fun i => E.functor.obj (moduleShriekConstant.{u, r, r} B X Λ (V i)) :=
+  let e₂ : E.functor.obj (∐ fun i => AlgebraicGeometry.moduleShriekConstant.{u, r, r} B X Λ (V i)) ≅
+      ∐ fun i => E.functor.obj (AlgebraicGeometry.moduleShriekConstant.{u, r, r} B X Λ (V i)) :=
     PreservesCoproduct.iso E.functor _
   have : Epi (E.functor.map f) :=
     (Functor.preservesEpimorphisms_of_adjunction E.toAdjunction).preserves f
@@ -397,12 +397,12 @@ end Exponents
 
 section Main
 
-attribute [local instance] moduleCat_hasLimitsOfSize SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+attribute [local instance] moduleCat_hasLimitsOfSize AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {k : Type u} [Field k] [IsAlgClosed k] (B : BigEtaleSite.{u}) (X : B.Scheme)
+variable {k : Type u} [Field k] [IsAlgClosed k] (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
   (π : X.obj ⟶ Spec (.of k)) [IsSeparated π] [LocallyOfFiniteType π] [QuasiCompact π]
   (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
 
@@ -425,7 +425,7 @@ finiteness of `H^q(X, j_!(ℤ/ℓ))` for the primes `ℓ ∣ N`
 theorem module_finite_etaleCohomology_cokernel_nsmul_smallEtaleShriekGenerator
     (hdim : topologicalKrullDim X.obj ≤ 1) (p : ℕ)
     (hp : ∀ ℓ : ℕ, ℓ.Prime → ℓ.Coprime p → ℓ.Coprime (ringExpChar k) ∨ IsProper π)
-    (V : SmallEtale B X.obj X.property) [IsAffine V.obj.left.obj] (N : ℕ) (hN : 0 < N)
+    (V : AlgebraicGeometry.SmallEtale B X.obj X.property) [IsAffine V.obj.left.obj] (N : ℕ) (hN : 0 < N)
     (hNp : N.Coprime p) (q : ℕ) :
     Module.Finite Λ (((etaleModuleGlobalSections.{u, r} Λ X.obj).rightDerived q).obj
       (cokernel (N • 𝟙 (smallEtaleShriekGenerator B X Λ V)))) := by
@@ -469,7 +469,7 @@ theorem exists_epi_sigma_cokernel_nsmul_smallEtaleShriekGenerator [CompactSpace 
     (hc : IsBigSiteConstructibleEtaleModule B X Λ G)
     (ht : Stacks.Torsion.IsPrimeToCharacteristicTorsion X.obj.smallEtaleTopology p
       ((etaleModuleForgetAb.{u, r} Λ X.obj).obj G)) :
-    ∃ (n : ℕ) (V : Fin n → SmallEtale B X.obj X.property) (N : Fin n → ℕ),
+    ∃ (n : ℕ) (V : Fin n → AlgebraicGeometry.SmallEtale B X.obj X.property) (N : Fin n → ℕ),
       (∀ i, IsAffine (V i).obj.left.obj) ∧ (∀ i, 0 < N i) ∧ (∀ i, (N i).Coprime p) ∧
         ∃ Φ : (∐ fun i => cokernel (N i • 𝟙 (smallEtaleShriekGenerator B X Λ (V i)))) ⟶ G,
           Epi Φ := by
@@ -486,7 +486,7 @@ theorem exists_epi_sigma_cokernel_nsmul_smallEtaleShriekGenerator [CompactSpace 
   let φ' : ∀ i, Q i ⟶ G := fun i => cokernel.desc _
     (Sigma.ι (fun i => smallEtaleShriekGenerator B X Λ (V i)) i ≫ φ)
     (by rw [Preadditive.nsmul_comp, Category.id_comp, hNφ i])
-  let Φ : (∐ Q) ⟶ G := Sigma.desc φ'
+  let Φ : (∐ Q) ⟶ G := Limits.Sigma.desc φ'
   have hfac : Limits.Sigma.map (fun i => cokernel.π (N i • 𝟙 (P i))) ≫ Φ = φ := by
     refine Sigma.hom_ext _ _ fun i => ?_
     rw [Sigma.ι_map_assoc, Sigma.ι_comp_desc, cokernel.π_desc]
@@ -546,7 +546,7 @@ theorem module_finite_etaleCohomology_of_isPrimeToCharacteristicTorsion_of_foral
     have hNtK : (∏ i, N i) • 𝟙 (kernel Φ) = 0 := by
       rw [← cancel_mono (kernel.ι Φ), Preadditive.nsmul_comp, Category.id_comp, zero_comp,
         ← Category.comp_id (kernel.ι Φ), ← Preadditive.comp_nsmul, nsmul_id_sigma_eq_zero Q N
-          fun i => nsmul_id_cokernel_nsmul_id_eq_zero _ (N i), comp_zero]
+          fun i => CategoryTheory.Limits.nsmul_id_cokernel_nsmul_id_eq_zero _ (N i), comp_zero]
     have htK : Stacks.Torsion.IsPrimeToCharacteristicTorsion X.obj.smallEtaleTopology p
         ((etaleModuleForgetAb.{u, r} Λ X.obj).obj (kernel Φ)) :=
       isPrimeToCharacteristicTorsion_of_nsmul_id_eq_zero p _ (∏ i, N i)
@@ -568,12 +568,12 @@ end Main
 
 section Tag
 
-attribute [local instance] moduleCat_hasLimitsOfSize SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+attribute [local instance] moduleCat_hasLimitsOfSize AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 namespace TorsionModules
 
-variable {k : Type u} [Field k] [IsAlgClosed k] (B : BigEtaleSite.{u}) (X : B.Scheme)
+variable {k : Type u} [Field k] [IsAlgClosed k] (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
   (π : X.obj ⟶ Spec (.of k)) [IsSeparated π] [LocallyOfFiniteType π] [QuasiCompact π]
   (hdim : topologicalKrullDim X.obj ≤ 1) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
 

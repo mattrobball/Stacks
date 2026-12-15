@@ -4,6 +4,7 @@ public import StacksFrontier.Algebra.DGA.Abelian.Basic
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 /-!
 # Kernels and cokernels of differential graded modules
@@ -729,3 +730,4 @@ instance instIsNormalEpiCategory : IsNormalEpiCategory (DifferentialGradedModule
     simpa using LinearMap.congr_fun (congrArg Hom.toFun hm) x
 
 end DifferentialGradedModule
+end Stacks

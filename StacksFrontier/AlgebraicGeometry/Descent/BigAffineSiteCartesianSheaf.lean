@@ -106,7 +106,7 @@ universe u m
 
 namespace Stacks.PresheafOfModules
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 variable {C : Type (u + 1)} [Category.{u} C] [HasPullbacks C]
 
@@ -157,18 +157,18 @@ namespace AlgebraicGeometry
 
 section Fppf
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- A covering family of `(Aff/S)_fppf` is finite and is a flat covering of the underlying
 schemes: a standard fppf covering is finite, jointly surjective and flat. -/
-public theorem bigAffineFppf_covering_flat {U : BigAffineFppf B S hS}
-    (E : PreZeroHypercover.{u + 1} U) (hE : BigAffineFppf.IsCovering B S hS ⟨U, E⟩) :
-    Finite E.I₀ ∧ (E.map (BigAffineFppf.toScheme B S hS)).presieve₀ ∈
-      Scheme.precoverage @Flat ((BigAffineFppf.toScheme B S hS).obj U) := by
+public theorem _root_.Stacks.AlgebraicGeometry.bigAffineFppf_covering_flat {U : Stacks.AlgebraicGeometry.BigAffineFppf B S hS}
+    (E : PreZeroHypercover.{u + 1} U) (hE : Stacks.AlgebraicGeometry.BigAffineFppf.IsCovering B S hS ⟨U, E⟩) :
+    Finite E.I₀ ∧ (E.map (Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B S hS)).presieve₀ ∈
+      Scheme.precoverage @Flat ((Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj U) := by
   refine ⟨hE.2.finite_index, ?_⟩
   refine (Scheme.presieve₀_mem_precoverage_iff _).mpr ⟨?_, ?_⟩
   · intro x
-    have hx : x ∈ (⋃ i, Set.range ((BigAffineFppf.toScheme B S hS).map (E.f i))) := by
+    have hx : x ∈ (⋃ i, Set.range ((Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map (E.f i))) := by
       rw [hE.2.jointly_surjective]; trivial
     obtain ⟨i, y, hy⟩ := Set.mem_iUnion.mp hx
     exact ⟨i, y, hy⟩
@@ -176,12 +176,12 @@ public theorem bigAffineFppf_covering_flat {U : BigAffineFppf B S hS}
 
 /-- `AlgebraicGeometry.bigAffineFppf_covering_flat` in the form the finiteness refinement of
 quasi-coherence asks for. -/
-public theorem bigAffineFppf_covering_finite_flat {U : BigAffineFppf B S hS} (P : Presieve U)
-    (hP : P ∈ BigAffineFppf.precoverage B S hS U) :
-    P.uncurry.Finite ∧ P.map (BigAffineFppf.toScheme B S hS) ∈
-      Scheme.precoverage @Flat ((BigAffineFppf.toScheme B S hS).obj U) := by
+public theorem _root_.Stacks.AlgebraicGeometry.bigAffineFppf_covering_finite_flat {U : Stacks.AlgebraicGeometry.BigAffineFppf B S hS} (P : Presieve U)
+    (hP : P ∈ Stacks.AlgebraicGeometry.BigAffineFppf.precoverage B S hS U) :
+    P.uncurry.Finite ∧ P.map (Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B S hS) ∈
+      Scheme.precoverage @Flat ((Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj U) := by
   obtain ⟨E, rfl, hE⟩ := hP
-  obtain ⟨hfin, hflat⟩ := bigAffineFppf_covering_flat B S hS E hE
+  obtain ⟨hfin, hflat⟩ := Stacks.AlgebraicGeometry.bigAffineFppf_covering_flat B S hS E hE
   let _ := hfin
   refine ⟨Precoverage.ofArrows_mem_finite _ _, ?_⟩
   rwa [← PreZeroHypercover.presieve₀_map]
@@ -192,32 +192,32 @@ public theorem bigAffineFppf_covering_finite_flat {U : BigAffineFppf B S hS} (P 
 `(Aff/S)_fppf` are finite flat coverings of affine schemes, so this is flat descent of modules,
 Stacks 023M. -/
 @[stacks 0GZV "(1) ⇒ the sheaf conjunct of (6), at τ = fppf"]
-public theorem bigAffineFppf_isSheaf_of_cartesian
+public theorem _root_.Stacks.AlgebraicGeometry.bigAffineFppf_isSheaf_of_cartesian
     (M : PresheafOfModules.{max m u}
-      ((bigAffineFppfRingedSite B S hS).O.obj ⋙ forget₂ CommRingCat RingCat))
-    (hM : ∀ {X Y : (BigAffineFppf B S hS)ᵒᵖ} (f : X ⟶ Y),
+      ((Stacks.AlgebraicGeometry.bigAffineFppfRingedSite B S hS).O.obj ⋙ forget₂ CommRingCat RingCat))
+    (hM : ∀ {X Y : (Stacks.AlgebraicGeometry.BigAffineFppf B S hS)ᵒᵖ} (f : X ⟶ Y),
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange.{u + 1, u, u, m} M f)) :
-    Presheaf.IsSheaf (BigAffineFppf.topology B S hS) M.presheaf :=
+    Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigAffineFppf.topology B S hS) M.presheaf :=
   Stacks.PresheafOfModules.isSheaf_of_cartesian_schemeGamma
-    (BigAffineFppf.toScheme B S hS) M hM (BigAffineFppf.precoverage B S hS)
+    (Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B S hS) M hM (Stacks.AlgebraicGeometry.BigAffineFppf.precoverage B S hS)
     (fun {U} {P} hP => by
       obtain ⟨E, rfl, hE⟩ := hP
-      obtain ⟨hfin, hflat⟩ := bigAffineFppf_covering_flat B S hS E hE
+      obtain ⟨hfin, hflat⟩ := Stacks.AlgebraicGeometry.bigAffineFppf_covering_flat B S hS E hE
       exact ⟨E, rfl, hfin, hflat⟩)
 
 end Fppf
 
 section Zariski
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- A covering family of `(Aff/S)_Zar` is finite and is a flat covering of the underlying
 schemes: a standard Zariski covering is finite, and as a Zariski covering its members are
 jointly surjective open immersions, which are flat. -/
-public theorem bigAffineZariski_covering_flat {U : BigAffineZariski B S hS}
-    (E : PreZeroHypercover.{u + 1} U) (hE : BigAffineZariski.IsCovering B S hS ⟨U, E⟩) :
-    Finite E.I₀ ∧ (E.map (BigAffineZariski.toScheme B S hS)).presieve₀ ∈
-      Scheme.precoverage @Flat ((BigAffineZariski.toScheme B S hS).obj U) := by
+public theorem _root_.Stacks.AlgebraicGeometry.bigAffineZariski_covering_flat {U : Stacks.AlgebraicGeometry.BigAffineZariski B S hS}
+    (E : PreZeroHypercover.{u + 1} U) (hE : Stacks.AlgebraicGeometry.BigAffineZariski.IsCovering B S hS ⟨U, E⟩) :
+    Finite E.I₀ ∧ (E.map (Stacks.AlgebraicGeometry.BigAffineZariski.toScheme B S hS)).presieve₀ ∈
+      Scheme.precoverage @Flat ((Stacks.AlgebraicGeometry.BigAffineZariski.toScheme B S hS).obj U) := by
   obtain ⟨-, hmem, hfin, -⟩ := hE
   have hle : (@IsOpenImmersion : MorphismProperty Scheme.{u}) ≤ @Flat :=
     fun _ _ _ hf => have := hf; inferInstance
@@ -229,36 +229,36 @@ public theorem bigAffineZariski_covering_flat {U : BigAffineZariski B S hS}
 coverings of `(Aff/S)_Zar` are finite flat coverings of affine schemes, so this is flat
 descent of modules, Stacks 023M. -/
 @[stacks 0GZV "(1) ⇒ the sheaf conjunct of (2), at τ = Zariski"]
-public theorem bigAffineZariski_isSheaf_of_cartesian
+public theorem _root_.Stacks.AlgebraicGeometry.bigAffineZariski_isSheaf_of_cartesian
     (M : PresheafOfModules.{max m u}
-      ((bigAffineZariskiRingedSite B S hS).O.obj ⋙ forget₂ CommRingCat RingCat))
-    (hM : ∀ {X Y : (BigAffineZariski B S hS)ᵒᵖ} (f : X ⟶ Y),
+      ((Stacks.AlgebraicGeometry.bigAffineZariskiRingedSite B S hS).O.obj ⋙ forget₂ CommRingCat RingCat))
+    (hM : ∀ {X Y : (Stacks.AlgebraicGeometry.BigAffineZariski B S hS)ᵒᵖ} (f : X ⟶ Y),
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange.{u + 1, u, u, m} M f)) :
-    Presheaf.IsSheaf (BigAffineZariski.topology B S hS) M.presheaf :=
+    Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigAffineZariski.topology B S hS) M.presheaf :=
   Stacks.PresheafOfModules.isSheaf_of_cartesian_schemeGamma
-    (BigAffineZariski.toScheme B S hS) M hM (BigAffineZariski.precoverage B S hS)
+    (Stacks.AlgebraicGeometry.BigAffineZariski.toScheme B S hS) M hM (Stacks.AlgebraicGeometry.BigAffineZariski.precoverage B S hS)
     (fun {U} {P} hP => by
       obtain ⟨E, rfl, hE⟩ := hP
-      obtain ⟨hfin, hflat⟩ := bigAffineZariski_covering_flat B S hS E hE
+      obtain ⟨hfin, hflat⟩ := Stacks.AlgebraicGeometry.bigAffineZariski_covering_flat B S hS E hE
       exact ⟨E, rfl, hfin, hflat⟩)
 
 end Zariski
 
 section Etale
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- A covering family of `(Aff/S)_étale` is finite and is a flat covering of the underlying
 schemes: a standard étale covering is finite, and as an étale covering its members are jointly
 surjective étale morphisms, which are flat. -/
-public theorem bigAffineEtale_covering_flat {U : BigAffineEtale B S hS}
-    (E : PreZeroHypercover.{u + 1} U) (hE : BigAffineEtale.IsCovering B S hS ⟨U, E⟩) :
-    Finite E.I₀ ∧ (E.map (BigAffineEtale.toScheme B S hS)).presieve₀ ∈
-      Scheme.precoverage @Flat ((BigAffineEtale.toScheme B S hS).obj U) := by
+public theorem _root_.Stacks.AlgebraicGeometry.bigAffineEtale_covering_flat {U : Stacks.AlgebraicGeometry.BigAffineEtale B S hS}
+    (E : PreZeroHypercover.{u + 1} U) (hE : Stacks.AlgebraicGeometry.BigAffineEtale.IsCovering B S hS ⟨U, E⟩) :
+    Finite E.I₀ ∧ (E.map (Stacks.AlgebraicGeometry.BigAffineEtale.toScheme B S hS)).presieve₀ ∈
+      Scheme.precoverage @Flat ((Stacks.AlgebraicGeometry.BigAffineEtale.toScheme B S hS).obj U) := by
   obtain ⟨hcov, -, hfin, -⟩ := hE
   have hle : (@Etale : MorphismProperty Scheme.{u}) ≤ @Flat :=
     fun _ _ _ hf => have := hf; inferInstance
-  exact ⟨hfin, Scheme.precoverage_mono hle _ (BigEtaleSite.IsCovering.etale hcov)⟩
+  exact ⟨hfin, Scheme.precoverage_mono hle _ (Stacks.AlgebraicGeometry.BigEtaleSite.IsCovering.etale hcov)⟩
 
 /-- **Stacks 0GZV, condition (1) implies the sheaf conjunct of condition (3).** A presheaf of
 `𝒪_Aff`-modules on `(Aff/S)_étale` all of whose base-change comparisons
@@ -266,32 +266,32 @@ public theorem bigAffineEtale_covering_flat {U : BigAffineEtale B S hS}
 of `(Aff/S)_étale` are finite flat coverings of affine schemes, so this is flat descent of
 modules, Stacks 023M. -/
 @[stacks 0GZV "(1) ⇒ the sheaf conjunct of (3), at τ = étale"]
-public theorem bigAffineEtale_isSheaf_of_cartesian
+public theorem _root_.Stacks.AlgebraicGeometry.bigAffineEtale_isSheaf_of_cartesian
     (M : PresheafOfModules.{max m u}
-      ((bigAffineEtaleRingedSite B S hS).O.obj ⋙ forget₂ CommRingCat RingCat))
-    (hM : ∀ {X Y : (BigAffineEtale B S hS)ᵒᵖ} (f : X ⟶ Y),
+      ((Stacks.AlgebraicGeometry.bigAffineEtaleRingedSite B S hS).O.obj ⋙ forget₂ CommRingCat RingCat))
+    (hM : ∀ {X Y : (Stacks.AlgebraicGeometry.BigAffineEtale B S hS)ᵒᵖ} (f : X ⟶ Y),
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange.{u + 1, u, u, m} M f)) :
-    Presheaf.IsSheaf (BigAffineEtale.topology B S hS) M.presheaf :=
+    Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigAffineEtale.topology B S hS) M.presheaf :=
   Stacks.PresheafOfModules.isSheaf_of_cartesian_schemeGamma
-    (BigAffineEtale.toScheme B S hS) M hM (BigAffineEtale.precoverage B S hS)
+    (Stacks.AlgebraicGeometry.BigAffineEtale.toScheme B S hS) M hM (Stacks.AlgebraicGeometry.BigAffineEtale.precoverage B S hS)
     (fun {U} {P} hP => by
       obtain ⟨E, rfl, hE⟩ := hP
-      obtain ⟨hfin, hflat⟩ := bigAffineEtale_covering_flat B S hS E hE
+      obtain ⟨hfin, hflat⟩ := Stacks.AlgebraicGeometry.bigAffineEtale_covering_flat B S hS E hE
       exact ⟨E, rfl, hfin, hflat⟩)
 
 end Etale
 
 section Smooth
 
-variable (B : BigSmoothSite.{u}) (S : Scheme.{u}) (hS : S.size < B.cutoff)
+variable (B : Stacks.AlgebraicGeometry.BigSmoothSite.{u}) (S : Scheme.{u}) (hS : (Stacks.AlgebraicGeometry.Scheme.size S) < B.cutoff)
 
 /-- A covering family of `(Aff/S)_smooth` is finite and is a flat covering of the underlying
 schemes: a standard smooth covering is finite, and as a smooth covering its members are jointly
 surjective smooth morphisms, which are flat. -/
-public theorem bigAffineSmooth_covering_flat {U : BigAffineSmooth B S hS}
-    (E : PreZeroHypercover.{u + 1} U) (hE : BigAffineSmooth.IsCovering B S hS ⟨U, E⟩) :
-    Finite E.I₀ ∧ (E.map (BigAffineSmooth.toScheme B S hS)).presieve₀ ∈
-      Scheme.precoverage @Flat ((BigAffineSmooth.toScheme B S hS).obj U) := by
+public theorem _root_.Stacks.AlgebraicGeometry.bigAffineSmooth_covering_flat {U : Stacks.AlgebraicGeometry.BigAffineSmooth B S hS}
+    (E : PreZeroHypercover.{u + 1} U) (hE : Stacks.AlgebraicGeometry.BigAffineSmooth.IsCovering B S hS ⟨U, E⟩) :
+    Finite E.I₀ ∧ (E.map (Stacks.AlgebraicGeometry.BigAffineSmooth.toScheme B S hS)).presieve₀ ∈
+      Scheme.precoverage @Flat ((Stacks.AlgebraicGeometry.BigAffineSmooth.toScheme B S hS).obj U) := by
   obtain ⟨hcov, hfin, -⟩ := hE
   have hle : (@Smooth : MorphismProperty Scheme.{u}) ≤ @Flat :=
     fun _ _ _ hf => have := hf; inferInstance
@@ -303,40 +303,40 @@ public theorem bigAffineSmooth_covering_flat {U : BigAffineSmooth B S hS}
 of `(Aff/S)_smooth` are finite flat coverings of affine schemes, so this is flat descent of
 modules, Stacks 023M. -/
 @[stacks 0GZV "(1) ⇒ the sheaf conjunct of (4), at τ = smooth"]
-public theorem bigAffineSmooth_isSheaf_of_cartesian
+public theorem _root_.Stacks.AlgebraicGeometry.bigAffineSmooth_isSheaf_of_cartesian
     (M : PresheafOfModules.{max m u}
-      ((bigAffineSmoothRingedSite B S hS).O.obj ⋙ forget₂ CommRingCat RingCat))
-    (hM : ∀ {X Y : (BigAffineSmooth B S hS)ᵒᵖ} (f : X ⟶ Y),
+      ((Stacks.AlgebraicGeometry.bigAffineSmoothRingedSite B S hS).O.obj ⋙ forget₂ CommRingCat RingCat))
+    (hM : ∀ {X Y : (Stacks.AlgebraicGeometry.BigAffineSmooth B S hS)ᵒᵖ} (f : X ⟶ Y),
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange.{u + 1, u, u, m} M f)) :
-    Presheaf.IsSheaf (BigAffineSmooth.topology B S hS) M.presheaf :=
+    Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigAffineSmooth.topology B S hS) M.presheaf :=
   Stacks.PresheafOfModules.isSheaf_of_cartesian_schemeGamma
-    (BigAffineSmooth.toScheme B S hS) M hM (BigAffineSmooth.precoverage B S hS)
+    (Stacks.AlgebraicGeometry.BigAffineSmooth.toScheme B S hS) M hM (Stacks.AlgebraicGeometry.BigAffineSmooth.precoverage B S hS)
     (fun {U} {P} hP => by
       obtain ⟨E, rfl, hE⟩ := hP
-      obtain ⟨hfin, hflat⟩ := bigAffineSmooth_covering_flat B S hS E hE
+      obtain ⟨hfin, hflat⟩ := Stacks.AlgebraicGeometry.bigAffineSmooth_covering_flat B S hS E hE
       exact ⟨E, rfl, hfin, hflat⟩)
 
 end Smooth
 
 section Syntomic
 
-variable (B : BigSyntomicSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigSyntomicSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- A covering family of `(Aff/S)_syntomic` is finite and is a flat covering of the underlying
 schemes: a standard syntomic covering is finite, and as a syntomic covering its members are
 jointly surjective syntomic morphisms, which are flat by Stacks 01UL. -/
-public theorem bigAffineSyntomic_covering_flat {U : BigAffineSyntomic B S hS}
-    (E : PreZeroHypercover.{u + 1} U) (hE : BigAffineSyntomic.IsCovering B S hS ⟨U, E⟩) :
-    Finite E.I₀ ∧ (E.map (BigAffineSyntomic.toScheme B S hS)).presieve₀ ∈
-      Scheme.precoverage @Flat ((BigAffineSyntomic.toScheme B S hS).obj U) := by
+public theorem _root_.Stacks.AlgebraicGeometry.bigAffineSyntomic_covering_flat {U : Stacks.AlgebraicGeometry.BigAffineSyntomic B S hS}
+    (E : PreZeroHypercover.{u + 1} U) (hE : Stacks.AlgebraicGeometry.BigAffineSyntomic.IsCovering B S hS ⟨U, E⟩) :
+    Finite E.I₀ ∧ (E.map (Stacks.AlgebraicGeometry.BigAffineSyntomic.toScheme B S hS)).presieve₀ ∈
+      Scheme.precoverage @Flat ((Stacks.AlgebraicGeometry.BigAffineSyntomic.toScheme B S hS).obj U) := by
   obtain ⟨hcov, hstd⟩ := hE
   refine ⟨hstd.finite_index, (Scheme.presieve₀_mem_precoverage_iff _).mpr ⟨?_, ?_⟩⟩
   · intro x
-    have hx : x ∈ (⋃ i, Set.range ((BigAffineSyntomic.toScheme B S hS).map (E.f i))) := by
+    have hx : x ∈ (⋃ i, Set.range ((Stacks.AlgebraicGeometry.BigAffineSyntomic.toScheme B S hS).map (E.f i))) := by
       rw [hstd.jointly_surjective]; trivial
     obtain ⟨i, y, hy⟩ := Set.mem_iUnion.mp hx
     exact ⟨i, y, hy⟩
-  · exact fun i => AlgebraicGeometry.flat (hcov.1.1 i)
+  · exact fun i => Stacks.AlgebraicGeometry.flat (hcov.1.1 i)
 
 /-- **Stacks 0GZV, condition (1) implies the sheaf conjunct of condition (5).** A presheaf of
 `𝒪_Aff`-modules on `(Aff/S)_syntomic` all of whose base-change comparisons
@@ -344,17 +344,17 @@ public theorem bigAffineSyntomic_covering_flat {U : BigAffineSyntomic B S hS}
 coverings of `(Aff/S)_syntomic` are finite flat coverings of affine schemes, so this is flat
 descent of modules, Stacks 023M. -/
 @[stacks 0GZV "(1) ⇒ the sheaf conjunct of (5), at τ = syntomic"]
-public theorem bigAffineSyntomic_isSheaf_of_cartesian
+public theorem _root_.Stacks.AlgebraicGeometry.bigAffineSyntomic_isSheaf_of_cartesian
     (M : PresheafOfModules.{max m u}
-      ((bigAffineSyntomicRingedSite B S hS).O.obj ⋙ forget₂ CommRingCat RingCat))
-    (hM : ∀ {X Y : (BigAffineSyntomic B S hS)ᵒᵖ} (f : X ⟶ Y),
+      ((Stacks.AlgebraicGeometry.bigAffineSyntomicRingedSite B S hS).O.obj ⋙ forget₂ CommRingCat RingCat))
+    (hM : ∀ {X Y : (Stacks.AlgebraicGeometry.BigAffineSyntomic B S hS)ᵒᵖ} (f : X ⟶ Y),
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange.{u + 1, u, u, m} M f)) :
-    Presheaf.IsSheaf (BigAffineSyntomic.topology B S hS) M.presheaf :=
+    Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigAffineSyntomic.topology B S hS) M.presheaf :=
   Stacks.PresheafOfModules.isSheaf_of_cartesian_schemeGamma
-    (BigAffineSyntomic.toScheme B S hS) M hM (BigAffineSyntomic.precoverage B S hS)
+    (Stacks.AlgebraicGeometry.BigAffineSyntomic.toScheme B S hS) M hM (Stacks.AlgebraicGeometry.BigAffineSyntomic.precoverage B S hS)
     (fun {U} {P} hP => by
       obtain ⟨E, rfl, hE⟩ := hP
-      obtain ⟨hfin, hflat⟩ := bigAffineSyntomic_covering_flat B S hS E hE
+      obtain ⟨hfin, hflat⟩ := Stacks.AlgebraicGeometry.bigAffineSyntomic_covering_flat B S hS E hE
       exact ⟨E, rfl, hfin, hflat⟩)
 
 end Syntomic

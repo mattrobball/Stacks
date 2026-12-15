@@ -14,6 +14,7 @@ them. This is the contrapositive, in element form, of `Ideal.subset_union_prime_
 * `exists_mem_forall_notMem_of_forall_not_le`: prime avoidance in element form.
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- Prime avoidance, in element form: an ideal `I` contained in none of the finitely many primes
@@ -28,3 +29,4 @@ theorem exists_mem_forall_notMem_of_forall_not_le {R : Type*} [CommRing R]
   exact h q hq hle
 
 end
+end Stacks

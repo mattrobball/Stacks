@@ -41,13 +41,15 @@ to subsets of a fixed set), fed into
 
 @[expose] public section
 
-open CategoryTheory Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory Limits Opposite
 
 universe w v u
 
 /-! ## Topological modules -/
 
 namespace TopModuleCat
+open scoped _root_.TopModuleCat
 
 variable {R : Type w} [Ring R] [TopologicalSpace R]
 
@@ -96,7 +98,7 @@ lemma isClosedSub_sUnion_aux {X : Type*} [AddCommGroup X] [Module R X]
     obtain ⟨N, rfl⟩ := h S hS
     exact ⟨N, hS, hx⟩
 
-noncomputable instance : HasClosedSubobjects (TopModuleCat.{w} R) where
+noncomputable instance : CategoryTheory.HasClosedSubobjects (TopModuleCat.{w} R) where
   IsClosedSub X S := ∃ M : Submodule R X, (M : Set X) = S
   isClosedSub_range f := ⟨LinearMap.range f.hom.toLinearMap, LinearMap.coe_range _⟩
   isClosedSub_preimage f := by
@@ -139,7 +141,7 @@ noncomputable def ofStr {T : Type w} (m : Σ S : Set T, TopModuleStr R S) : TopM
   haveI := m.2.instContinuousSMul
   TopModuleCat.of R m.1
 
-noncomputable instance : HasSmallModels (TopModuleCat.{w} R) where
+noncomputable instance : CategoryTheory.HasSmallModels (TopModuleCat.{w} R) where
   Model κ := Σ S : Set κ.ord.ToType, TopModuleStr R S
   toObj m := ofStr m
   exists_iso κ X h := by
@@ -202,6 +204,7 @@ end TopAddCommGrpCat
 /-! ## Topological commutative rings -/
 
 namespace TopCommRingCat
+open scoped _root_.TopCommRingCat
 
 /-- A subring of a topological commutative ring, with the subspace topology, as an object. -/
 abbrev subObj (X : TopCommRingCat.{w}) (M : Subring X) : TopCommRingCat.{w} :=
@@ -245,7 +248,7 @@ lemma isClosedSub_sUnion_aux {X : Type*} [CommRing X]
     obtain ⟨N, rfl⟩ := h S hS
     exact ⟨N, hS, hx⟩
 
-noncomputable instance : HasClosedSubobjects TopCommRingCat.{w} where
+noncomputable instance : CategoryTheory.HasClosedSubobjects TopCommRingCat.{w} where
   IsClosedSub X S := ∃ M : Subring X, (M : Set X) = S
   isClosedSub_range f := ⟨f.val.range, RingHom.coe_range _⟩
   isClosedSub_preimage f := by
@@ -282,7 +285,7 @@ def ofStr {T : Type w} (m : Σ S : Set T, TopCommRingStr S) : TopCommRingCat.{w}
   haveI := m.2.instIsTopologicalRing
   TopCommRingCat.of m.1
 
-noncomputable instance : HasSmallModels TopCommRingCat.{w} where
+noncomputable instance : CategoryTheory.HasSmallModels TopCommRingCat.{w} where
   Model κ := Σ S : Set κ.ord.ToType, TopCommRingStr S
   toObj m := ofStr m
   exists_iso κ X h := by
@@ -475,3 +478,4 @@ theorem isIso_elementColimit_map_toSheafify_topCommRingCat
 end Point
 
 end CategoryTheory.TopologicalSheaf
+end Stacks

@@ -85,7 +85,7 @@ namespace Stacks.Chow
 open Stacks.Divisors
 
 variable (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p]
-  [IsIntegral X] [IsLocallyNoetherian X] {n : ℤ}
+  [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] {n : ℤ}
   (hn : schemeDeltaDimension C p = (n : EInt)) {L : X.Modules}
 
 /-- **The divisor cycle of a meromorphic section**, the construction of Stacks 02SJ (1) in the
@@ -103,14 +103,14 @@ No Stacks attribute is attached; see the module documentation. -/
 def meromorphicDivisorCycle (hL : ∀ x : X, IsTrivializedNear L x)
     (s : L.presheaf.stalk (genericPoint X)) :
     { c : CycleGroup C p (n - 1) //
-      IsWeilDivisorCycle C p n (fun Z : PrimeDivisor X => orderOfVanishing L s Z) c } :=
+      IsWeilDivisorCycle C p n (fun Z : AlgebraicGeometry.PrimeDivisor X => orderOfVanishing L s Z) c } :=
   weilDivisorCycleOfDeltaDimension C p hn (weilDivisorOfMeromorphicSection hL s)
 
 /-- The coefficient of the divisor cycle at the generic point of a prime divisor `Z` is the order
 of vanishing of `s` along `Z`. -/
 @[simp]
 theorem meromorphicDivisorCycle_genericPoint (hL : ∀ x : X, IsTrivializedNear L x)
-    (s : L.presheaf.stalk (genericPoint X)) (Z : PrimeDivisor X) :
+    (s : L.presheaf.stalk (genericPoint X)) (Z : AlgebraicGeometry.PrimeDivisor X) :
     ((meromorphicDivisorCycle C p hn hL s).val : AlgebraicCycle X ℤ) Z.genericPoint =
       orderOfVanishing L s Z :=
   (meromorphicDivisorCycle C p hn hL s).property.1 Z
@@ -119,7 +119,7 @@ theorem meromorphicDivisorCycle_genericPoint (hL : ∀ x : X, IsTrivializedNear 
 divisor. -/
 theorem meromorphicDivisorCycle_eq_zero (hL : ∀ x : X, IsTrivializedNear L x)
     (s : L.presheaf.stalk (genericPoint X)) (x : X)
-    (hx : ∀ Z : PrimeDivisor X, Z.genericPoint ≠ x) :
+    (hx : ∀ Z : AlgebraicGeometry.PrimeDivisor X, Z.genericPoint ≠ x) :
     ((meromorphicDivisorCycle C p hn hL s).val : AlgebraicCycle X ℤ) x = 0 :=
   (meromorphicDivisorCycle C p hn hL s).property.2 x hx
 
@@ -132,7 +132,7 @@ def meromorphicDivisorCycleOfInvertible (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (s : L.presheaf.stalk (genericPoint X)) :
     { c : CycleGroup C p (n - 1) //
-      IsWeilDivisorCycle C p n (fun Z : PrimeDivisor X => orderOfVanishing L s Z) c } :=
+      IsWeilDivisorCycle C p n (fun Z : AlgebraicGeometry.PrimeDivisor X => orderOfVanishing L s Z) c } :=
   meromorphicDivisorCycle C p hn (isTrivializedNear_of_isInvertible L) s
 
 end Stacks.Chow

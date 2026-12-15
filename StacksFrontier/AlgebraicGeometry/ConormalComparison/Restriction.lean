@@ -51,7 +51,7 @@ preserves finite limits (`Stacks.IdealSheafRestrict.preservesFiniteLimits_restri
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.IdealSheafRestrict
 
 universe u

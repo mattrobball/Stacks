@@ -41,7 +41,9 @@ diagrams, so each of the five properties is stated in the form in which it is us
 
 @[expose] public section
 
+namespace Stacks
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 universe u
 
@@ -113,3 +115,4 @@ public lemma tensorFunctor_isLeftAdjoint (K : ModuleCat.{u} (A ⊗[R] B)) :
     (tensorFunctor R A B K).IsLeftAdjoint := by unfold tensorFunctor; infer_instance
 
 end ModuleCat
+end Stacks

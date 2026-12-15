@@ -48,7 +48,7 @@ rewrite.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open SheafOfModules.GradedAlgebra
+open _root_.Stacks.SheafOfModules.GradedAlgebra
 
 universe u
 
@@ -87,7 +87,7 @@ open `V` of `X` it is the comparison `Stacks.Blowup.reesPieceComap` on that sect
 lemma reesGradedPullbackHom_pullbackSection (n : ℤ) (V : X.Opens)
     (a : (reesPiece I n).val.obj (op V)) :
     ((reesGradedPullbackHom g I).app n).val.app (op (g ⁻¹ᵁ V))
-        (Scheme.Modules.pullbackSection g (reesPiece I n) V (g ⁻¹ᵁ V) le_rfl a) =
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g (reesPiece I n) V (g ⁻¹ᵁ V) le_rfl a) =
       (reesPieceComap g I n).val.app (op V) a := by
   rw [Stacks.Conormal.pullbackSection_self g (reesPiece I n) V a]
   exact Stacks.RingedSpace.transposeApp_pullbackUnit g.toLRSHom.toShHom
@@ -99,7 +99,7 @@ lemma reesPieceAmbient_reesGradedPullbackHom_pullbackSection (n : ℤ) (V : X.Op
     (a : (reesPiece I n).val.obj (op V)) :
     reesPieceAmbient (I.comap g) n (g ⁻¹ᵁ V)
         (((reesGradedPullbackHom g I).app n).val.app (op (g ⁻¹ᵁ V))
-          (Scheme.Modules.pullbackSection g (reesPiece I n) V (g ⁻¹ᵁ V) le_rfl a)) =
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection g (reesPiece I n) V (g ⁻¹ᵁ V) le_rfl a)) =
       (g.app V) (reesPieceAmbient I n V a) :=
   (congrArg (reesPieceAmbient (I.comap g) n (g ⁻¹ᵁ V))
       (reesGradedPullbackHom_pullbackSection g I n V a)).trans

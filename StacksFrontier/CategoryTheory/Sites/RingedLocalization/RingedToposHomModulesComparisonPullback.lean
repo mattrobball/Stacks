@@ -15,12 +15,14 @@ Declarations extending
 their own module.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.ToposPullback
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 universe v u w v' u' w'
 
@@ -66,3 +68,4 @@ end Flat
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

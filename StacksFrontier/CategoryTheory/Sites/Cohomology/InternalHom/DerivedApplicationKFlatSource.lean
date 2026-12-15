@@ -27,11 +27,13 @@ No hypothesis is made on `C`.
   above.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -120,3 +122,4 @@ theorem derivedCurryHomEquiv_strictlyPerfectHomComparison
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

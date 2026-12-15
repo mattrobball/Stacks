@@ -98,13 +98,15 @@ the caller's tensor products; no instance is created here.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u v w t
 
 namespace CategoryTheory.IsPullback
+open scoped _root_.CategoryTheory.IsPullback
 
 variable {C : Type t} [Category.{v} C]
 
@@ -132,6 +134,7 @@ theorem exists_cechProjections {U W V V₃ : C} {h : W ⟶ U} {q₁ q₂ : V ⟶
 end CategoryTheory.IsPullback
 
 namespace CommRingCat
+open scoped _root_.CommRingCat
 
 variable {A B C D : Type u} [CommRing A] [CommRing B] [CommRing C] [CommRing D]
   [Algebra A B] [Algebra A C] [Algebra A D] (u : B →ₐ[A] D) (v : C →ₐ[A] D)
@@ -200,6 +203,7 @@ lemma algEquivTensorProductOfIsPushout_tmul (b : B) (c : C) :
 end CommRingCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The ring of global functions on a fibre product of affine schemes is the tensor product of
 the rings of global functions of the two factors over that of the base**, with the two maps out of
@@ -211,8 +215,8 @@ Unlike `AlgebraicGeometry.algebra_isPushout_appTop_of_isPullback` the two maps i
 functions on the fibre product are not instances, so the two factors are allowed to be the same
 scheme; `hu` and `hv` say that they are compatible with the structure map of the base, which is
 all that is needed, the maps themselves being those of the two projections. -/
-noncomputable def algEquivTensorAppTopOfIsPullback {X Y Z Pb : Scheme.{u}} [IsAffine X]
-    [IsAffine Y] [IsAffine Z] {fst : Pb ⟶ X} {snd : Pb ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z}
+noncomputable def algEquivTensorAppTopOfIsPullback {X Y Z Pb : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine Z] {fst : Pb ⟶ X} {snd : Pb ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z}
     (h : IsPullback fst snd f g)
     [Algebra Γ(Z, ⊤) Γ(X, ⊤)] [Algebra Γ(Z, ⊤) Γ(Y, ⊤)] [Algebra Γ(Z, ⊤) Γ(Pb, ⊤)]
     (hf : algebraMap Γ(Z, ⊤) Γ(X, ⊤) = f.appTop.hom)
@@ -223,12 +227,12 @@ noncomputable def algEquivTensorAppTopOfIsPullback {X Y Z Pb : Scheme.{u}} [IsAf
   refine CommRingCat.algEquivTensorProductOfIsPushout
     { fst.appTop.hom with commutes' := hu } { snd.appTop.hom with commutes' := hv } ?_
   rw [hf, hg]
-  simpa using isPushout_appTop_of_isPullback h
+  simpa using AlgebraicGeometry.isPushout_appTop_of_isPullback h
 
 /-- `AlgebraicGeometry.algEquivTensorAppTopOfIsPullback` on a pure tensor: the product of the two
 restrictions along the projections. -/
-lemma algEquivTensorAppTopOfIsPullback_tmul {X Y Z Pb : Scheme.{u}} [IsAffine X]
-    [IsAffine Y] [IsAffine Z] {fst : Pb ⟶ X} {snd : Pb ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z}
+lemma algEquivTensorAppTopOfIsPullback_tmul {X Y Z Pb : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine Z] {fst : Pb ⟶ X} {snd : Pb ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z}
     (h : IsPullback fst snd f g)
     [Algebra Γ(Z, ⊤) Γ(X, ⊤)] [Algebra Γ(Z, ⊤) Γ(Y, ⊤)] [Algebra Γ(Z, ⊤) Γ(Pb, ⊤)]
     (hf : algebraMap Γ(Z, ⊤) Γ(X, ⊤) = f.appTop.hom)
@@ -250,8 +254,8 @@ The right-associated spelling is the one the Amitsur complex of `Module.Descent`
 no associativity comparison is needed between this and
 `Module.Descent.amitsurInsert₁`, `Module.Descent.amitsurInsert₂` and
 `Module.Descent.amitsurInsert₃`. -/
-noncomputable def algEquivTensorAppTopOfIsPullback₃ {X₁ X₂ X₃ Z Pb Pb₃ : Scheme.{u}}
-    [IsAffine X₁] [IsAffine X₂] [IsAffine X₃] [IsAffine Z] [IsAffine Pb]
+noncomputable def algEquivTensorAppTopOfIsPullback₃ {X₁ X₂ X₃ Z Pb Pb₃ : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X₁] [AlgebraicGeometry.IsAffine X₂] [AlgebraicGeometry.IsAffine X₃] [AlgebraicGeometry.IsAffine Z] [AlgebraicGeometry.IsAffine Pb]
     {f₁ : X₁ ⟶ Z} {f₂ : X₂ ⟶ Z} {f₃ : X₃ ⟶ Z}
     {fst : Pb ⟶ X₂} {snd : Pb ⟶ X₃} (h : IsPullback fst snd f₂ f₃)
     {fst₃ : Pb₃ ⟶ X₁} {snd₃ : Pb₃ ⟶ Pb} (h₃ : IsPullback fst₃ snd₃ f₁ (fst ≫ f₂))
@@ -266,16 +270,16 @@ noncomputable def algEquivTensorAppTopOfIsPullback₃ {X₁ X₂ X₃ Z Pb Pb₃
     Γ(X₁, ⊤) ⊗[Γ(Z, ⊤)] (Γ(X₂, ⊤) ⊗[Γ(Z, ⊤)] Γ(X₃, ⊤)) ≃ₐ[Γ(Z, ⊤)] Γ(Pb₃, ⊤) :=
   (Algebra.TensorProduct.congr (AlgEquiv.refl (R := Γ(Z, ⊤)) (A₁ := Γ(X₁, ⊤)))
       (algEquivTensorAppTopOfIsPullback h hf₂ hf₃
-        (fun a => by rw [hf₂, hfst, Scheme.Hom.comp_appTop]; rfl)
-        (fun a => by rw [hf₃, hfst, h.w, Scheme.Hom.comp_appTop]; rfl))).trans
+        (fun a => by rw [hf₂, hfst, AlgebraicGeometry.Scheme.Hom.comp_appTop]; rfl)
+        (fun a => by rw [hf₃, hfst, h.w, AlgebraicGeometry.Scheme.Hom.comp_appTop]; rfl))).trans
     (algEquivTensorAppTopOfIsPullback h₃ hf₁ hfst
-      (fun a => by rw [hf₁, hfst₃, Scheme.Hom.comp_appTop]; rfl)
-      (fun a => by rw [hfst, hsnd₃, Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop]; rfl))
+      (fun a => by rw [hf₁, hfst₃, AlgebraicGeometry.Scheme.Hom.comp_appTop]; rfl)
+      (fun a => by rw [hfst, hsnd₃, AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.Hom.comp_appTop]; rfl))
 
 /-- `AlgebraicGeometry.algEquivTensorAppTopOfIsPullback₃` on a pure tensor: the product of the
 three restrictions along the three projections onto the factors. -/
-lemma algEquivTensorAppTopOfIsPullback₃_tmul {X₁ X₂ X₃ Z Pb Pb₃ : Scheme.{u}}
-    [IsAffine X₁] [IsAffine X₂] [IsAffine X₃] [IsAffine Z] [IsAffine Pb]
+lemma algEquivTensorAppTopOfIsPullback₃_tmul {X₁ X₂ X₃ Z Pb Pb₃ : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X₁] [AlgebraicGeometry.IsAffine X₂] [AlgebraicGeometry.IsAffine X₃] [AlgebraicGeometry.IsAffine Z] [AlgebraicGeometry.IsAffine Pb]
     {f₁ : X₁ ⟶ Z} {f₂ : X₂ ⟶ Z} {f₃ : X₃ ⟶ Z}
     {fst : Pb ⟶ X₂} {snd : Pb ⟶ X₃} (h : IsPullback fst snd f₂ f₃)
     {fst₃ : Pb₃ ⟶ X₁} {snd₃ : Pb₃ ⟶ Pb} (h₃ : IsPullback fst₃ snd₃ f₁ (fst ≫ f₂))
@@ -293,14 +297,15 @@ lemma algEquivTensorAppTopOfIsPullback₃_tmul {X₁ X₂ X₃ Z Pb Pb₃ : Sche
       fst₃.appTop.hom b₁ * ((snd₃ ≫ fst).appTop.hom b₂ * (snd₃ ≫ snd).appTop.hom b₃) := by
   simp only [algEquivTensorAppTopOfIsPullback₃, AlgEquiv.trans_apply,
     Algebra.TensorProduct.congr_apply, Algebra.TensorProduct.map_tmul, AlgEquiv.coe_refl, id_eq,
-    AlgEquiv.coe_toAlgHom, algEquivTensorAppTopOfIsPullback_tmul, Scheme.Hom.comp_appTop,
+    AlgEquiv.coe_toAlgHom, algEquivTensorAppTopOfIsPullback_tmul, AlgebraicGeometry.Scheme.Hom.comp_appTop,
     CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, map_mul]
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
 
 include hS in
@@ -309,14 +314,14 @@ square of schemes.**  The projection of the slice carries it to a fibre product 
 cospan being a connected shape; the structure functor carries that to a fibre product square of
 the big fppf category, every morphism of a category fibred in groupoids being strongly cartesian;
 and the functor to schemes preserves fibre products. -/
-theorem isPullback_toScheme_of_isPullback (hp : p.IsFiberedInGroupoids) {x : 𝒳}
+theorem isPullback_toScheme_of_isPullback (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x : 𝒳}
     {W Y Z Pb : Over x} {fst : Pb ⟶ Y} {snd : Pb ⟶ Z} {f : Y ⟶ W} {g : Z ⟶ W}
     (h : IsPullback fst snd f g) :
     IsPullback ((BigFppfOver.toScheme B S hS).map (p.map fst.left))
       ((BigFppfOver.toScheme B S hS).map (p.map snd.left))
       ((BigFppfOver.toScheme B S hS).map (p.map f.left))
       ((BigFppfOver.toScheme B S hS).map (p.map g.left)) :=
-  (Functor.IsFiberedInGroupoids.map_isPullback p hp f.left g.left _ _
+  (CategoryTheory.Functor.IsFiberedInGroupoids.map_isPullback p hp f.left g.left _ _
     (h.map (Over.forget x))).map (BigFppfOver.toScheme B S hS)
 
 include hS in
@@ -326,23 +331,23 @@ affine object is affine.**  This is
 instead of being the chosen fibre product of two morphisms, which is the form an iterated fibre
 product needs: the outer square of a triple product is over a composite, not over a chosen
 pullback. -/
-theorem isAffineOver_of_isPullback (hp : p.IsFiberedInGroupoids) {x : 𝒳} {W Y Z Pb : Over x}
+theorem isAffineOver_of_isPullback (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x : 𝒳} {W Y Z Pb : Over x}
     {fst : Pb ⟶ Y} {snd : Pb ⟶ Z} {f : Y ⟶ W} {g : Z ⟶ W} (h : IsPullback fst snd f g)
     (hW : IsAffineOver B S hS (p.obj W.left)) (hY : IsAffineOver B S hS (p.obj Y.left))
     (hZ : IsAffineOver B S hS (p.obj Z.left)) :
     IsAffineOver B S hS (p.obj Pb.left) := by
   have key {X : Over x} (hX : IsAffineOver B S hS (p.obj X.left)) :
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj X.left)) := hX
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj X.left)) := hX
   have _ := key hW
   have _ := key hY
   have _ := key hZ
-  exact IsAffine.of_isIso (isPullback_toScheme_of_isPullback B S hS p hp h).isoPullback.hom
+  exact AlgebraicGeometry.IsAffine.of_isIso (isPullback_toScheme_of_isPullback B S hS p hp h).isoPullback.hom
 
 include hS in
 /-- **An iterated fibre product of three affine objects of a slice of the associated fppf site
 over an affine object is affine**, the inner square being the fibre product of the last two
 factors and the outer one that of the first factor with it. -/
-theorem isAffineOver_of_isPullback₃ (hp : p.IsFiberedInGroupoids) {x : 𝒳}
+theorem isAffineOver_of_isPullback₃ (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x : 𝒳}
     {W Y Z T Pb Pb₃ : Over x} {fst : Pb ⟶ Z} {snd : Pb ⟶ T} {g : Z ⟶ W} {k : T ⟶ W}
     (h : IsPullback fst snd g k) {f : Y ⟶ W} {fst₃ : Pb₃ ⟶ Y} {snd₃ : Pb₃ ⟶ Pb}
     (h₃ : IsPullback fst₃ snd₃ f (fst ≫ g))
@@ -365,7 +370,7 @@ The triple product is `W ×_U (W ×_U W)`, built as the fibre product of the cov
 the first projection of the double product followed by the covering morphism, so that its ring of
 global functions is `B ⊗[A] (B ⊗[A] B)` in the right-associated spelling of the Amitsur complex.
 Everything is returned together because the equations speak of the same morphisms. -/
-theorem exists_affine_triple_self_product (hp : p.IsFiberedInGroupoids) {x : 𝒳} {U W : Over x}
+theorem exists_affine_triple_self_product (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x : 𝒳} {U W : Over x}
     (h : W ⟶ U) (hU : IsAffineOver B S hS (p.obj U.left))
     (hW : IsAffineOver B S hS (p.obj W.left)) :
     ∃ (V V₃ : Over x) (q₁ q₂ : V ⟶ W) (t₁₂ t₁₃ t₂₃ : V₃ ⟶ V),
@@ -378,7 +383,7 @@ theorem exists_affine_triple_self_product (hp : p.IsFiberedInGroupoids) {x : �
   have hV₃ : IsPullback (pullback.fst h (pullback.fst h h ≫ h))
       (pullback.snd h (pullback.fst h h ≫ h)) h (pullback.fst h h ≫ h) :=
     IsPullback.of_hasPullback h (pullback.fst h h ≫ h)
-  obtain ⟨t₁₂, t₁₃, h₁, h₂, h₃, h₄⟩ := hV.exists_cechProjections hV₃
+  obtain ⟨t₁₂, t₁₃, h₁, h₂, h₃, h₄⟩ := (CategoryTheory.IsPullback.exists_cechProjections hV hV₃)
   have hVaff := isAffineOver_of_isPullback B S hS p hp hV hU hW hW
   refine ⟨pullback h h, pullback h (pullback.fst h h ≫ h), pullback.fst h h, pullback.snd h h,
     t₁₂, t₁₃, pullback.snd h (pullback.fst h h ≫ h), hVaff,
@@ -397,7 +402,7 @@ This is `AlgebraicGeometry.algEquivTensorAppTopOfIsPullback` transported along
 companion of `AlgebraicGeometry.FibredSite.algebra_isPushout_gamma_of_isPullback`, whose
 `Algebra.IsPushout` conclusion identifies the two maps into the fibre product when the two factors
 coincide. -/
-noncomputable def algEquivTensorGammaOfIsPullback (hp : p.IsFiberedInGroupoids) {x : 𝒳}
+noncomputable def algEquivTensorGammaOfIsPullback (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x : 𝒳}
     {W Y D Pb : Over x} {fst : Pb ⟶ Y} {snd : Pb ⟶ D} {f : Y ⟶ W} {g : D ⟶ W}
     (h : IsPullback fst snd f g)
     (hW : IsAffineOver B S hS (p.obj W.left)) (hY : IsAffineOver B S hS (p.obj Y.left))
@@ -429,9 +434,9 @@ noncomputable def algEquivTensorGammaOfIsPullback (hp : p.IsFiberedInGroupoids) 
       Γ((BigFppfOver.toScheme B S hS).obj (p.obj D.left), ⊤)
         ≃ₐ[Γ((BigFppfOver.toScheme B S hS).obj (p.obj W.left), ⊤)]
       Γ((BigFppfOver.toScheme B S hS).obj (p.obj Pb.left), ⊤) :=
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj W.left)) := hW
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj Y.left)) := hY
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj D.left)) := hD
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj W.left)) := hW
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj Y.left)) := hY
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj D.left)) := hD
   algEquivTensorAppTopOfIsPullback (isPullback_toScheme_of_isPullback B S hS p hp h) hf hg hu hv
 
 include hS in
@@ -447,7 +452,7 @@ covering object, the triple tensor product is the degree-two term of the Amitsur
 ring of global functions on it over that of the object covered, and the three projections onto the
 factors induce `Module.Descent.amitsurInsert₁`, `Module.Descent.amitsurInsert₂` and
 `Module.Descent.amitsurInsert₃` after base change. -/
-noncomputable def algEquivTensorGammaOfIsPullback₃ (hp : p.IsFiberedInGroupoids) {x : 𝒳}
+noncomputable def algEquivTensorGammaOfIsPullback₃ (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x : 𝒳}
     {W Y₁ Y₂ Y₃ Pb Pb₃ : Over x} {f₁ : Y₁ ⟶ W} {f₂ : Y₂ ⟶ W} {f₃ : Y₃ ⟶ W}
     {fst : Pb ⟶ Y₂} {snd : Pb ⟶ Y₃} (h : IsPullback fst snd f₂ f₃)
     {fst₃ : Pb₃ ⟶ Y₁} {snd₃ : Pb₃ ⟶ Pb} (h₃ : IsPullback fst₃ snd₃ f₁ (fst ≫ f₂))
@@ -492,11 +497,11 @@ noncomputable def algEquivTensorGammaOfIsPullback₃ (hp : p.IsFiberedInGroupoid
         Γ((BigFppfOver.toScheme B S hS).obj (p.obj Y₃.left), ⊤))
         ≃ₐ[Γ((BigFppfOver.toScheme B S hS).obj (p.obj W.left), ⊤)]
       Γ((BigFppfOver.toScheme B S hS).obj (p.obj Pb₃.left), ⊤) :=
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj W.left)) := hW
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj Y₁.left)) := hY₁
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj Y₂.left)) := hY₂
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj Y₃.left)) := hY₃
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj Pb.left)) :=
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj W.left)) := hW
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj Y₁.left)) := hY₁
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj Y₂.left)) := hY₂
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj Y₃.left)) := hY₃
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj Pb.left)) :=
     isAffineOver_of_isPullback B S hS p hp h hW hY₂ hY₃
   have hpb₃ : IsPullback ((BigFppfOver.toScheme B S hS).map (p.map fst₃.left))
       ((BigFppfOver.toScheme B S hS).map (p.map snd₃.left))
@@ -511,3 +516,4 @@ noncomputable def algEquivTensorGammaOfIsPullback₃ (hp : p.IsFiberedInGroupoid
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

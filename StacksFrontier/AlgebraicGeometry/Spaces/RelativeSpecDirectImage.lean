@@ -60,16 +60,18 @@ section with the projection gives the factorization.
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### `Y` over itself, and `𝒪_Y` as an `𝒪_Y`-algebra -/
 
@@ -85,7 +87,7 @@ def unitAlgebra (Y : AlgebraicSpaces B S hS) : AlgebraSheaf.{u, u} B S hS Y.obj 
 /-- `𝒪_Y` is quasi-coherent as an `𝒪_Y`-algebra. -/
 theorem isQuasicoherent_unitAlgebra (Y : AlgebraicSpaces B S hS) :
     (unitAlgebra B S hS Y).IsQuasicoherent :=
-  SheafOfModules.isQuasicoherentOnSite_unit _
+  Root.SheafOfModules.isQuasicoherentOnSite_unit _
 
 /-- `𝒪_Y` as an object of the category of quasi-coherent `𝒪_Y`-algebras. -/
 def unitQuasicoherentAlgebra (Y : AlgebraicSpaces B S hS) : QuasicoherentAlgebra B S hS Y :=
@@ -309,3 +311,4 @@ theorem relativeSpecDirectImageSection_unique (f : Y ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

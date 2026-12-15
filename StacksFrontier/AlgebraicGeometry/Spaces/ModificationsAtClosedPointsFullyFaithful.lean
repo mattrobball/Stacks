@@ -55,32 +55,34 @@ neighborhoods. The functor `F` of Stacks 0BHA restricts a modification of `X` aw
 * [Stacks Project, Tag 0BHB](https://stacks.math.columbia.edu/tag/0BHB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 local instance hasPullbacks_presheaf_ModificationsAtClosedPointsFullyFaithful
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 /-- Pullbacks of presheaves on the big fppf site over `S`, as a high-priority shortcut. -/
 local instance (priority := high) hasPullback_presheaf_ModificationsAtClosedPointsFullyFaithful
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
 namespace ClosedPointNeighborhoods
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {n : ℕ}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {n : ℕ}
   (D : ClosedPointNeighborhoods B S hS n)
 
 /-! ### Sections of `X` which avoid the chosen points -/
@@ -115,8 +117,8 @@ variable (M : Over D.space.obj)
 /-- The base change to `M` of the covering of `X` by the complement of the chosen points and
 the chosen neighborhoods. -/
 abbrev coverPullbackObj : Option (Fin n) → ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-  | none => pullback M.hom D.openAwayFromPoints.ι
-  | some i => pullback M.hom (D.toSpaceHom i).hom
+  | none => Limits.pullback M.hom D.openAwayFromPoints.ι
+  | some i => Limits.pullback M.hom (D.toSpaceHom i).hom
 
 /-- The projections of the base-changed covering onto the modification. -/
 abbrev coverPullbackHom : ∀ a, D.coverPullbackObj M a ⟶ M.left
@@ -146,7 +148,7 @@ theorem app_eq_of_coverPullbackHom_app_eq {M M' : Over D.space.obj}
     (hM' : IsIso (pullback.snd M'.hom D.openAwayFromPoints.ι))
     (hM'sheaf : Presieve.IsSheaf (BigFppfOver.topology B S hS) M'.left)
     (hdec : ∀ i : Fin n,
-      ∃ C : Subfunctor (pullback (D.toSpaceHom i).hom (D.toSpaceHom i).hom),
+      ∃ C : Subfunctor (Limits.pullback (D.toSpaceHom i).hom (D.toSpaceHom i).hom),
         (Subfunctor.range (pullback.diagonal (D.toSpaceHom i).hom) ⊔ C).sheafify
             (BigFppfOver.topology B S hS) = ⊤ ∧
           C ≤ (D.openAwayFromSinglePoint i).preimage
@@ -172,20 +174,20 @@ theorem app_eq_of_coverPullbackHom_app_eq {M M' : Over D.space.obj}
       (hover A' a c) ?_
     rw [hover A' b d, ← hcd]
   have hsnd : ∀ (A' : (BigFppfOver B S hS)ᵒᵖ) {N : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-      (g : N ⟶ D.space.obj) (e : (pullback M.hom g).obj A'),
+      (g : N ⟶ D.space.obj) (e : (Limits.pullback M.hom g).obj A'),
       g.app A' ((pullback.snd M.hom g).app A' e) =
         M.hom.app A' ((pullback.fst M.hom g).app A' e) := by
     intro A' N g e
     rw [← NatTrans.comp_app_apply, ← NatTrans.comp_app_apply, pullback.condition]
   have hnone : ∀ (A' : (BigFppfOver B S hS)ᵒᵖ)
-      (e : (pullback M.hom D.openAwayFromPoints.ι).obj A'),
+      (e : (Limits.pullback M.hom D.openAwayFromPoints.ι).obj A'),
       M.hom.app A' ((pullback.fst M.hom D.openAwayFromPoints.ι).app A' e) ∈
         D.openAwayFromPoints.obj A' := by
     intro A' e
     rw [← hsnd]
     exact ((pullback.snd M.hom D.openAwayFromPoints.ι).app A' e).property
   have havoid : ∀ (A' : (BigFppfOver B S hS)ᵒᵖ) (i k : Fin n), k ≠ i →
-      ∀ e : (pullback M.hom (D.toSpaceHom i).hom).obj A',
+      ∀ e : (Limits.pullback M.hom (D.toSpaceHom i).hom).obj A',
       M.hom.app A' ((pullback.fst M.hom (D.toSpaceHom i).hom).app A' e) ∈
         (D.openAwayFromSinglePoint k).obj A' := by
     intro A' i k hki e
@@ -218,26 +220,26 @@ theorem app_eq_of_coverPullbackHom_app_eq {M M' : Over D.space.obj}
       refine (hM'sheaf _ hsieve).isSeparatedFor.ext fun Z g hg ↦ ?_
       rw [← NatTrans.naturality_apply, ← NatTrans.naturality_apply]
       have hfst : (pullback.fst (D.toSpaceHom i).hom (D.toSpaceHom i).hom).app (op Z)
-            ((pullback (D.toSpaceHom i).hom (D.toSpaceHom i).hom).map g.op s) =
+            ((Limits.pullback (D.toSpaceHom i).hom (D.toSpaceHom i).hom).map g.op s) =
           (D.neighborhoodSpace i).obj.map g.op
             ((pullback.snd M.hom (D.toSpaceHom i).hom).app A c) := by
         rw [NatTrans.naturality_apply, hs₁]
       have hsndg : (pullback.snd (D.toSpaceHom i).hom (D.toSpaceHom i).hom).app (op Z)
-            ((pullback (D.toSpaceHom i).hom (D.toSpaceHom i).hom).map g.op s) =
+            ((Limits.pullback (D.toSpaceHom i).hom (D.toSpaceHom i).hom).map g.op s) =
           (D.neighborhoodSpace i).obj.map g.op
             ((pullback.snd M.hom (D.toSpaceHom i).hom).app A d) := by
         rw [NatTrans.naturality_apply, hs₂]
       have hrestr : (pullback.fst M.hom (D.toSpaceHom i).hom).app (op Z)
-            ((pullback M.hom (D.toSpaceHom i).hom).map g.op c) =
+            ((Limits.pullback M.hom (D.toSpaceHom i).hom).map g.op c) =
           (pullback.fst M.hom (D.toSpaceHom i).hom).app (op Z)
-            ((pullback M.hom (D.toSpaceHom i).hom).map g.op d) := by
+            ((Limits.pullback M.hom (D.toSpaceHom i).hom).map g.op d) := by
         rw [NatTrans.naturality_apply (pullback.fst M.hom (D.toSpaceHom i).hom) g.op c,
           NatTrans.naturality_apply (pullback.fst M.hom (D.toSpaceHom i).hom) g.op d]
         exact congrArg (M.left.map g.op) h
       rcases hg with hΔ | hC
       · obtain ⟨w, hw⟩ := hΔ
-        have hcd : (pullback M.hom (D.toSpaceHom i).hom).map g.op c =
-            (pullback M.hom (D.toSpaceHom i).hom).map g.op d :=
+        have hcd : (Limits.pullback M.hom (D.toSpaceHom i).hom).map g.op c =
+            (Limits.pullback M.hom (D.toSpaceHom i).hom).map g.op d :=
           pullback_obj_ext M.hom (D.toSpaceHom i).hom (op Z) _ _ hrestr
             (by rw [NatTrans.naturality_apply (pullback.snd M.hom (D.toSpaceHom i).hom) g.op c,
               NatTrans.naturality_apply (pullback.snd M.hom (D.toSpaceHom i).hom) g.op d,
@@ -246,11 +248,11 @@ theorem app_eq_of_coverPullbackHom_app_eq {M M' : Over D.space.obj}
         exact congrArg ((γ (some i)).app (op Z)) hcd
       · have hmem : (pullback.fst (D.toSpaceHom i).hom (D.toSpaceHom i).hom ≫
               (D.toSpaceHom i).hom).app (op Z)
-              ((pullback (D.toSpaceHom i).hom (D.toSpaceHom i).hom).map g.op s) ∈
+              ((Limits.pullback (D.toSpaceHom i).hom (D.toSpaceHom i).hom).map g.op s) ∈
             (D.openAwayFromSinglePoint i).obj (op Z) := hCle _ hC
         rw [NatTrans.comp_app_apply, hfst] at hmem
         have hgoal : M.hom.app (op Z) ((pullback.fst M.hom (D.toSpaceHom i).hom).app (op Z)
-            ((pullback M.hom (D.toSpaceHom i).hom).map g.op c)) ∈
+            ((Limits.pullback M.hom (D.toSpaceHom i).hom).map g.op c)) ∈
               D.openAwayFromPoints.obj (op Z) := by
           refine D.mem_openAwayFromPoints_of_forall _ fun k ↦ ?_
           rcases eq_or_ne k i with rfl | hki
@@ -274,13 +276,13 @@ variable (D)
 /-- The underlying presheaf of the `i`th component of the functor of Stacks 0BHA at a
 modification is the fibre product of that modification with the `i`th neighborhood. -/
 theorem restrictionFunctor_obj_obj_left (i : Fin n) (Z : D.modificationsAwayFromPoints) :
-    (D.restrictionFunctor.obj Z i).obj.left = pullback Z.obj.hom (D.toSpaceHom i).hom := rfl
+    (D.restrictionFunctor.obj Z i).obj.left = Limits.pullback Z.obj.hom (D.toSpaceHom i).hom := rfl
 
 /-- The `i`th component of a morphism in the target of the functor of Stacks 0BHA, read as a
 morphism of fibre products. -/
 def componentLeft {Z W : D.modificationsAwayFromPoints}
     (Φ : D.restrictionFunctor.obj Z ⟶ D.restrictionFunctor.obj W) (i : Fin n) :
-    pullback Z.obj.hom (D.toSpaceHom i).hom ⟶ pullback W.obj.hom (D.toSpaceHom i).hom :=
+    Limits.pullback Z.obj.hom (D.toSpaceHom i).hom ⟶ Limits.pullback W.obj.hom (D.toSpaceHom i).hom :=
   (Φ i).hom.left
 
 /-- The `i`th component of a morphism in the target of the functor of Stacks 0BHA lies over the
@@ -326,7 +328,7 @@ theorem faithful_restrictionFunctor_of_cover
     D.restrictionFunctor.Faithful where
   map_injective {Z W} φ ψ hφψ := by
     refine ObjectProperty.hom_ext _ (Over.OverMorphism.ext ?_)
-    refine Presheaf.hom_ext_of_sheafify_iSup_range_eq_top _ (D.coverPullbackHom Z.obj)
+    refine CategoryTheory.Presheaf.hom_ext_of_sheafify_iSup_range_eq_top _ (D.coverPullbackHom Z.obj)
       (hcov Z.obj) ((isSheaf_iff_isSheaf_of_type _ _).1 W.property.1.isSheaf) fun a ↦ ?_
     cases a with
     | none => exact D.fst_comp_hom_left_eq φ ψ
@@ -342,7 +344,7 @@ theorem full_restrictionFunctor_of_cover
       (⨆ a, Subfunctor.range (D.coverPullbackHom M a)).sheafify
         (BigFppfOver.topology B S hS) = ⊤)
     (hdec : ∀ i : Fin n,
-      ∃ C : Subfunctor (pullback (D.toSpaceHom i).hom (D.toSpaceHom i).hom),
+      ∃ C : Subfunctor (Limits.pullback (D.toSpaceHom i).hom (D.toSpaceHom i).hom),
         (Subfunctor.range (pullback.diagonal (D.toSpaceHom i).hom) ⊔ C).sheafify
             (BigFppfOver.topology B S hS) = ⊤ ∧
           C ≤ (D.openAwayFromSinglePoint i).preimage
@@ -366,11 +368,11 @@ theorem full_restrictionFunctor_of_cover
         rw [Category.assoc, pullback.condition, ← Category.assoc,
           D.componentLeft_comp_snd Φ i]
     have hWsheaf := (isSheaf_iff_isSheaf_of_type _ _).1 W.property.1.isSheaf
-    obtain ⟨φ, hφ, -⟩ := Presheaf.existsUnique_hom_of_sheafify_iSup_range_eq_top _
+    obtain ⟨φ, hφ, -⟩ := CategoryTheory.Presheaf.existsUnique_hom_of_sheafify_iSup_range_eq_top _
       (D.coverPullbackHom Z.obj) (hcov Z.obj) hWsheaf γ
       (app_eq_of_coverPullbackHom_app_eq W.property.2 hWsheaf hdec γ hγ)
     have hover : φ ≫ W.obj.hom = Z.obj.hom := by
-      refine Presheaf.hom_ext_of_sheafify_iSup_range_eq_top _ (D.coverPullbackHom Z.obj)
+      refine CategoryTheory.Presheaf.hom_ext_of_sheafify_iSup_range_eq_top _ (D.coverPullbackHom Z.obj)
         (hcov Z.obj) ((isSheaf_iff_isSheaf_of_type _ _).1 D.space.property.isSheaf) fun a ↦ ?_
       rw [← Category.assoc, hφ a, hγ a, coverPullbackHom_comp_hom]
     refine ⟨ObjectProperty.homMk (Over.homMk φ hover), ?_⟩
@@ -420,7 +422,7 @@ theorem openComplement_pointSubspace_eq (i : Fin n) :
 /-- The fibre square `Uᵢ ×_X Uᵢ` is covered by the diagonal together with a subfunctor lying
 over `X ∖ {xᵢ}`. -/
 theorem exists_diagonalComplement_openAwayFromSinglePoint (i : Fin n) :
-    ∃ C : Subfunctor (pullback (D.toSpaceHom i).hom (D.toSpaceHom i).hom),
+    ∃ C : Subfunctor (Limits.pullback (D.toSpaceHom i).hom (D.toSpaceHom i).hom),
       (Subfunctor.range (pullback.diagonal (D.toSpaceHom i).hom) ⊔ C).sheafify
           (BigFppfOver.topology B S hS) = ⊤ ∧
         C ≤ (D.openAwayFromSinglePoint i).preimage
@@ -449,3 +451,4 @@ end ClosedPointNeighborhoods
 end AlgebraicGeometry.Space
 
 end
+end Stacks

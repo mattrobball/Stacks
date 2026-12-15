@@ -37,8 +37,9 @@ stated in the same context as the base file, with the same derived-category mode
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry (RingedSite RingedToposHom)
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 
 universe u v' u' w'
 
@@ -48,7 +49,7 @@ open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor inverseImageRi
 open Stacks.Sheaves.RingedToposModules (inverseImageModules extendScalarsFSharp)
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction (IsKFlat hasResolutions_isKFlat)
-open Deformation.ToposThickening.InverseImageExtension (invImage inverseImageRingedTopos
+open _root_.Stacks.Deformation.ToposThickening.InverseImageExtension (invImage inverseImageRingedTopos
   toInverseImage)
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -83,8 +84,8 @@ variable {X Y : RingedSite.{u, u, u}}
 
 section RhoEquiv
 
-open Deformation.ToposThickening.RingedToposExtensionProblem (ofTrivialBase)
-open Deformation.ToposThickening.InverseImageExtension (baseIso restrictedIdeal pushoutSolution
+open _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem (ofTrivialBase)
+open _root_.Stacks.Deformation.ToposThickening.InverseImageExtension (baseIso restrictedIdeal pushoutSolution
   pullbackSolution)
 
 variable {B : RingedSite.{u', v', w'}} [B.J.HasSheafCompose (forget RingCat.{w'})]
@@ -113,16 +114,16 @@ of the change of base ring, the inverse of the identification of Stacks 08TZ, th
 the restriction of scalars of `e`, with `res(𝒢[n]) = (res 𝒢)[n]`. In degree `1` it is
 `rhoClass`. -/
 def rhoClassShift (n : ℤ)
-    (e : DerivedCategory.Ext ((derivedPullback g).obj (DerivedCategory.Q.obj
+    (e : CategoryTheory.DerivedCategory.Ext ((derivedPullback g).obj (DerivedCategory.Q.obj
         (Stacks.SheafOfModules.naiveCotangentComplex.{u, u, u, u} X.J
           ((inverseImageCommRingFunctor f.toToposHom).obj B.O) X.O f.fSharpInverseImage)))
       ((DerivedCategory.singleFunctor _ 0).obj G) n) :
-    DerivedCategory.Ext (DerivedCategory.Q.obj
+    CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj
         (Stacks.SheafOfModules.naiveCotangentComplex.{u, u, u, u} Y.J
         ((inverseImageCommRingFunctor (f.comp (toInverseImage g)).toToposHom).obj B.O)
-        ((invImage g).obj X.O) (f.comp (toInverseImage g)).fSharpInverseImage))
+        ((InverseImageExtension.invImage g).obj X.O) (f.comp (toInverseImage g)).fSharpInverseImage))
       ((DerivedCategory.singleFunctor (SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf ((invImage g).obj X.O))) 0).obj
+        (Stacks.SheafOfModules.Tensor.ringSheaf ((InverseImageExtension.invImage g).obj X.O))) 0).obj
           (restrictedIdeal g G)) n :=
   DerivedCategory.Q.map (baseIsoChange g) ≫
     DerivedCategory.Q.map
@@ -171,16 +172,16 @@ theorem rhoClassShift_add (n : ℤ) (e e') :
 /-- **Stacks 0GQ8 in an arbitrary degree**, as an additive equivalence:
 `Ext^n_{𝒪_𝒟}(Lg^*NL_{𝒪_𝒞/𝒪_ℬ}, 𝒢) = Ext^n_{g⁻¹𝒪_𝒞}(NL_{g⁻¹𝒪_𝒞/(f ∘ g)⁻¹𝒪_ℬ}, 𝒢)`. -/
 def rhoShiftAddEquiv (n : ℤ) :
-    DerivedCategory.Ext ((derivedPullback g).obj (DerivedCategory.Q.obj
+    CategoryTheory.DerivedCategory.Ext ((derivedPullback g).obj (DerivedCategory.Q.obj
         (Stacks.SheafOfModules.naiveCotangentComplex.{u, u, u, u} X.J
           ((inverseImageCommRingFunctor f.toToposHom).obj B.O) X.O f.fSharpInverseImage)))
       ((DerivedCategory.singleFunctor _ 0).obj G) n ≃+
-    DerivedCategory.Ext (DerivedCategory.Q.obj
+    CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj
         (Stacks.SheafOfModules.naiveCotangentComplex.{u, u, u, u} Y.J
         ((inverseImageCommRingFunctor (f.comp (toInverseImage g)).toToposHom).obj B.O)
-        ((invImage g).obj X.O) (f.comp (toInverseImage g)).fSharpInverseImage))
+        ((InverseImageExtension.invImage g).obj X.O) (f.comp (toInverseImage g)).fSharpInverseImage))
       ((DerivedCategory.singleFunctor (SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf ((invImage g).obj X.O))) 0).obj
+        (Stacks.SheafOfModules.Tensor.ringSheaf ((InverseImageExtension.invImage g).obj X.O))) 0).obj
           (restrictedIdeal g G)) n :=
   { Equiv.ofBijective _ (rhoClassShift_bijective (f := f) (G := G) g n) with
     map_add' := rhoClassShift_add g n }
@@ -190,30 +191,31 @@ def rhoShiftAddEquiv (n : ℤ) :
 `(f ∘ g)⁻¹𝒪_ℬ ≅ g⁻¹f⁻¹𝒪_ℬ`, and `Ext⁰(NL_{B/A}, 𝒢) = Hom(Ω_{B/A}, 𝒢)` (the naive cotangent
 complex lives in degrees `≤ 0` and its `H⁰` is `Ω_{B/A}`, Stacks 08TY). -/
 def extZeroDifferentialsAddEquiv :
-    DerivedCategory.Ext ((derivedPullback g).obj (DerivedCategory.Q.obj
+    CategoryTheory.DerivedCategory.Ext ((derivedPullback g).obj (DerivedCategory.Q.obj
         (Stacks.SheafOfModules.naiveCotangentComplex.{u, u, u, u} X.J
           ((inverseImageCommRingFunctor f.toToposHom).obj B.O) X.O f.fSharpInverseImage)))
       ((DerivedCategory.singleFunctor _ 0).obj G) 0 ≃+
     (AlgebraicGeometry.SheafOfModules.moduleOfDifferentialsOfSite.{u, u, u, u}
-        ((invImage g).obj ((inverseImageCommRingFunctor f.toToposHom).obj B.O))
-        ((invImage g).obj X.O) ((invImage g).map f.fSharpInverseImage) ⟶
-      (show SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf ((invImage g).obj X.O)) from
+        ((InverseImageExtension.invImage g).obj ((inverseImageCommRingFunctor f.toToposHom).obj B.O))
+        ((InverseImageExtension.invImage g).obj X.O) ((InverseImageExtension.invImage g).map f.fSharpInverseImage) ⟶
+      (show SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf ((InverseImageExtension.invImage g).obj X.O)) from
         restrictedIdeal g G)) :=
   haveI : Presheaf.IsLocallySurjective Y.J (Stacks.SheafOfModules.presentation Y.J
-      ((invImage g).obj ((inverseImageCommRingFunctor f.toToposHom).obj B.O))
-      ((invImage g).obj X.O) ((invImage g).map f.fSharpInverseImage)
-      (Stacks.Sites.FreeAlgebra.underlyingPresheaf Y.J ((invImage g).obj X.O)) (𝟙 _)).hom :=
+      ((InverseImageExtension.invImage g).obj ((inverseImageCommRingFunctor f.toToposHom).obj B.O))
+      ((InverseImageExtension.invImage g).obj X.O) ((InverseImageExtension.invImage g).map f.fSharpInverseImage)
+      (Stacks.Sites.FreeAlgebra.underlyingPresheaf Y.J ((InverseImageExtension.invImage g).obj X.O)) (𝟙 _)).hom :=
     (Presheaf.isLocallySurjective_iff_whisker_forget Y.J _).mpr
       (Stacks.Sites.FreeAlgebra.canonicalPresentation_isLocallySurjective Y.J _ _ _)
   (rhoShiftAddEquiv (f := f) (G := G) g 0).trans
     ((Stacks.Cohomology.precompAddEquiv
       (DerivedCategory.Q.mapIso (asIso (baseIsoChange (f := f) g)))).trans
       (Stacks.SheafOfModules.presentationNaiveCotangentExtZeroAddEquiv.{u, u, u, u, u + 1} Y.J
-        ((invImage g).obj ((inverseImageCommRingFunctor f.toToposHom).obj B.O))
-        ((invImage g).obj X.O) ((invImage g).map f.fSharpInverseImage)
-        (Stacks.Sites.FreeAlgebra.underlyingPresheaf Y.J ((invImage g).obj X.O)) (𝟙 _)
+        ((InverseImageExtension.invImage g).obj ((inverseImageCommRingFunctor f.toToposHom).obj B.O))
+        ((InverseImageExtension.invImage g).obj X.O) ((InverseImageExtension.invImage g).map f.fSharpInverseImage)
+        (Stacks.Sites.FreeAlgebra.underlyingPresheaf Y.J ((InverseImageExtension.invImage g).obj X.O)) (𝟙 _)
         (restrictedIdeal g G)))
 
 end RhoEquiv
 
 end Deformation.ToposThickening.LiftingMorphismDerived
+end Stacks

@@ -70,15 +70,18 @@ that compatibility with base change is `pullHom_pullHom`.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite
 
 universe t v' u' v u
 
 namespace CategoryTheory.Pseudofunctor
+open scoped _root_.CategoryTheory.Pseudofunctor
 
 variable {C : Type u} [Category.{v} C] {F : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{v', u'}}
 
 namespace LocallyDiscreteOpToCat
+open scoped _root_.CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat
 
 /-- Base change of a composite is the composite of the base changes. -/
 public lemma pullHom_comp ⦃X₁ X₂ X₃ : C⦄ ⦃M₁ : F.obj (.mk (op X₁))⦄ ⦃M₂ : F.obj (.mk (op X₂))⦄
@@ -87,9 +90,9 @@ public lemma pullHom_comp ⦃X₁ X₂ X₃ : C⦄ ⦃M₁ : F.obj (.mk (op X₁
     (φ' : (F.map f₂.op.toLoc).toFunctor.obj M₂ ⟶ (F.map f₃.op.toLoc).toFunctor.obj M₃)
     ⦃Y' : C⦄ (g : Y' ⟶ Y) (gf₁ : Y' ⟶ X₁) (gf₂ : Y' ⟶ X₂) (gf₃ : Y' ⟶ X₃)
     (hgf₁ : g ≫ f₁ = gf₁) (hgf₂ : g ≫ f₂ = gf₂) (hgf₃ : g ≫ f₃ = gf₃) :
-    pullHom φ g gf₁ gf₂ hgf₁ hgf₂ ≫ pullHom φ' g gf₂ gf₃ hgf₂ hgf₃ =
-      pullHom (φ ≫ φ') g gf₁ gf₃ hgf₁ hgf₃ := by
-  simp [pullHom]
+    Pseudofunctor.LocallyDiscreteOpToCat.pullHom φ g gf₁ gf₂ hgf₁ hgf₂ ≫ Pseudofunctor.LocallyDiscreteOpToCat.pullHom φ' g gf₂ gf₃ hgf₂ hgf₃ =
+      Pseudofunctor.LocallyDiscreteOpToCat.pullHom (φ ≫ φ') g gf₁ gf₃ hgf₁ hgf₃ := by
+  simp [Pseudofunctor.LocallyDiscreteOpToCat.pullHom]
 
 /-- The base change of a morphism does not depend on the proof of the factorization. -/
 public lemma pullHom_congr ⦃X₁ X₂ : C⦄ ⦃M₁ : F.obj (.mk (op X₁))⦄ ⦃M₂ : F.obj (.mk (op X₂))⦄
@@ -97,7 +100,7 @@ public lemma pullHom_congr ⦃X₁ X₂ : C⦄ ⦃M₁ : F.obj (.mk (op X₁))�
     (φ : (F.map f₁.op.toLoc).toFunctor.obj M₁ ⟶ (F.map f₂.op.toLoc).toFunctor.obj M₂) ⦃Y' : C⦄
     {g g' : Y' ⟶ Y} (h : g = g') (gf₁ : Y' ⟶ X₁) (gf₂ : Y' ⟶ X₂) (hgf₁ : g ≫ f₁ = gf₁)
     (hgf₂ : g ≫ f₂ = gf₂) (hgf₁' : g' ≫ f₁ = gf₁) (hgf₂' : g' ≫ f₂ = gf₂) :
-    pullHom φ g gf₁ gf₂ hgf₁ hgf₂ = pullHom φ g' gf₁ gf₂ hgf₁' hgf₂' := by
+    Pseudofunctor.LocallyDiscreteOpToCat.pullHom φ g gf₁ gf₂ hgf₁ hgf₂ = Pseudofunctor.LocallyDiscreteOpToCat.pullHom φ g' gf₁ gf₂ hgf₁' hgf₂' := by
   subst h
   rfl
 
@@ -105,8 +108,8 @@ public lemma pullHom_congr ⦃X₁ X₂ : C⦄ ⦃M₁ : F.obj (.mk (op X₁))�
 @[simp]
 public lemma pullHom_id_self ⦃X₁ : C⦄ (M₁ : F.obj (.mk (op X₁))) ⦃Y : C⦄ (f₁ : Y ⟶ X₁) ⦃Y' : C⦄
     (g : Y' ⟶ Y) (gf₁ : Y' ⟶ X₁) (hgf₁ : g ≫ f₁ = gf₁) (hgf₁' : g ≫ f₁ = gf₁) :
-    pullHom (𝟙 ((F.map f₁.op.toLoc).toFunctor.obj M₁)) g gf₁ gf₁ hgf₁ hgf₁' = 𝟙 _ := by
-  simp [pullHom, ← Cat.Hom₂.comp_app]
+    Pseudofunctor.LocallyDiscreteOpToCat.pullHom (𝟙 ((F.map f₁.op.toLoc).toFunctor.obj M₁)) g gf₁ gf₁ hgf₁ hgf₁' = 𝟙 _ := by
+  simp [Pseudofunctor.LocallyDiscreteOpToCat.pullHom, ← Cat.Hom₂.comp_app]
 
 /-- Base change is natural in the two objects. -/
 public lemma pullHom_naturality ⦃X₁ X₂ : C⦄ ⦃M₁ M₁' : F.obj (.mk (op X₁))⦄
@@ -117,33 +120,33 @@ public lemma pullHom_naturality ⦃X₁ X₂ : C⦄ ⦃M₁ M₁' : F.obj (.mk (
     (w : (F.map f₁.op.toLoc).toFunctor.map u ≫ φ' = φ ≫ (F.map f₂.op.toLoc).toFunctor.map v)
     ⦃Y' : C⦄ (g : Y' ⟶ Y) (gf₁ : Y' ⟶ X₁) (gf₂ : Y' ⟶ X₂) (hgf₁ : g ≫ f₁ = gf₁)
     (hgf₂ : g ≫ f₂ = gf₂) :
-    (F.map gf₁.op.toLoc).toFunctor.map u ≫ pullHom φ' g gf₁ gf₂ hgf₁ hgf₂ =
-      pullHom φ g gf₁ gf₂ hgf₁ hgf₂ ≫ (F.map gf₂.op.toLoc).toFunctor.map v := by
-  simp only [pullHom, Category.assoc, mapComp'_hom_naturality_assoc]
-  rw [← Functor.map_comp_assoc, w, Functor.map_comp_assoc, mapComp'_inv_naturality]
+    (F.map gf₁.op.toLoc).toFunctor.map u ≫ Pseudofunctor.LocallyDiscreteOpToCat.pullHom φ' g gf₁ gf₂ hgf₁ hgf₂ =
+      Pseudofunctor.LocallyDiscreteOpToCat.pullHom φ g gf₁ gf₂ hgf₁ hgf₂ ≫ (F.map gf₂.op.toLoc).toFunctor.map v := by
+  simp only [Pseudofunctor.LocallyDiscreteOpToCat.pullHom, Category.assoc, Pseudofunctor.mapComp'_hom_naturality_assoc]
+  rw [← Functor.map_comp_assoc, w, Functor.map_comp_assoc, Pseudofunctor.mapComp'_inv_naturality]
 
 /-- Base change of the image of a morphism under a pullback functor. -/
 public lemma pullHom_map ⦃X₁ : C⦄ ⦃M₁ M₁' : F.obj (.mk (op X₁))⦄ (u : M₁ ⟶ M₁') ⦃Y : C⦄
     (f₁ : Y ⟶ X₁) ⦃Y' : C⦄ (g : Y' ⟶ Y) (gf₁ : Y' ⟶ X₁) (hgf₁ : g ≫ f₁ = gf₁)
     (hgf₁' : g ≫ f₁ = gf₁) :
-    pullHom ((F.map f₁.op.toLoc).toFunctor.map u) g gf₁ gf₁ hgf₁ hgf₁' =
+    Pseudofunctor.LocallyDiscreteOpToCat.pullHom ((F.map f₁.op.toLoc).toFunctor.map u) g gf₁ gf₁ hgf₁ hgf₁' =
       (F.map gf₁.op.toLoc).toFunctor.map u := by
-  simp only [pullHom]
-  exact mapComp'_naturality_2 F _ _ _ _ u
+  simp only [Pseudofunctor.LocallyDiscreteOpToCat.pullHom]
+  exact Pseudofunctor.mapComp'_naturality_2 F _ _ _ _ u
 
 /-- The canonical morphism `f^* M ⟶ f'^* M` attached to an equality `f = f'`, written as a base
 change so that the lemmas about `pullHom` apply to it. -/
 public def eqHom ⦃X₁ : C⦄ (M₁ : F.obj (.mk (op X₁))) ⦃Y : C⦄ {f f' : Y ⟶ X₁} (h : f = f') :
     (F.map f.op.toLoc).toFunctor.obj M₁ ⟶ (F.map f'.op.toLoc).toFunctor.obj M₁ :=
-  pullHom (𝟙 ((F.map (𝟙 X₁).op.toLoc).toFunctor.obj M₁)) f f f' (Category.comp_id f)
+  Pseudofunctor.LocallyDiscreteOpToCat.pullHom (𝟙 ((F.map (𝟙 X₁).op.toLoc).toFunctor.obj M₁)) f f f' (Category.comp_id f)
     (by rw [Category.comp_id, h])
 
 /-- The canonical morphism of an equality may be computed as a base change along any morphism. -/
 public lemma eqHom_eq_pullHom ⦃X₁ : C⦄ (M₁ : F.obj (.mk (op X₁))) ⦃Y : C⦄ {f f' : Y ⟶ X₁}
     (h : f = f') ⦃Y₀ : C⦄ (f₀ : Y₀ ⟶ X₁) (g : Y ⟶ Y₀) (hg : g ≫ f₀ = f) (hg' : g ≫ f₀ = f') :
-    eqHom M₁ h = pullHom (𝟙 ((F.map f₀.op.toLoc).toFunctor.obj M₁)) g f f' hg hg' := by
+    eqHom M₁ h = Pseudofunctor.LocallyDiscreteOpToCat.pullHom (𝟙 ((F.map f₀.op.toLoc).toFunctor.obj M₁)) g f f' hg hg' := by
   rw [eqHom, ← pullHom_id_self M₁ (𝟙 X₁) f₀ f₀ (Category.comp_id _) (Category.comp_id _),
-    pullHom_pullHom]
+    Pseudofunctor.LocallyDiscreteOpToCat.pullHom_pullHom]
   exact pullHom_congr _ hg.symm _ _ _ _ _ _
 
 /-- The canonical morphism of a reflexivity is the identity. -/
@@ -165,7 +168,7 @@ public lemma eqHom_trans ⦃X₁ : C⦄ (M₁ : F.obj (.mk (op X₁))) ⦃Y : C�
 public lemma pullHom_eqHom ⦃X₁ : C⦄ (M₁ : F.obj (.mk (op X₁))) ⦃Y : C⦄ {f f' : Y ⟶ X₁}
     (h : f = f') ⦃Y' : C⦄ (g : Y' ⟶ Y) (gf : Y' ⟶ X₁) (gf' : Y' ⟶ X₁) (hgf : g ≫ f = gf)
     (hgf' : g ≫ f' = gf') :
-    pullHom (eqHom M₁ h) g gf gf' hgf hgf' = eqHom M₁ (hgf.symm.trans (h ▸ hgf')) := by
+    Pseudofunctor.LocallyDiscreteOpToCat.pullHom (eqHom M₁ h) g gf gf' hgf hgf' = eqHom M₁ (hgf.symm.trans (h ▸ hgf')) := by
   subst h hgf hgf'
   simp
 
@@ -186,11 +189,11 @@ public lemma pullHom_conj ⦃X₁ X₂ : C⦄ (M₁ : F.obj (.mk (op X₁))) (M�
     (s : (F.map uf₁.op.toLoc).toFunctor.obj M₁ ⟶ (F.map uf₂.op.toLoc).toFunctor.obj M₂)
     ⦃W : C⦄ (g : W ⟶ V) (gu : W ⟶ Y) (guf₁ : W ⟶ X₁) (guf₂ : W ⟶ X₂) (hgu : g ≫ u = gu)
     (hg₁ : g ≫ uf₁ = guf₁) (hg₂ : g ≫ uf₂ = guf₂) :
-    pullHom (conj M₁ M₂ f₁ f₂ u uf₁ uf₂ h₁ h₂ s) g gu gu hgu hgu =
+    Pseudofunctor.LocallyDiscreteOpToCat.pullHom (conj M₁ M₂ f₁ f₂ u uf₁ uf₂ h₁ h₂ s) g gu gu hgu hgu =
       conj M₁ M₂ f₁ f₂ gu guf₁ guf₂ (by rw [← hgu, Category.assoc, h₁, hg₁])
-        (by rw [← hgu, Category.assoc, h₂, hg₂]) (pullHom s g guf₁ guf₂ hg₁ hg₂) := by
+        (by rw [← hgu, Category.assoc, h₂, hg₂]) (Pseudofunctor.LocallyDiscreteOpToCat.pullHom s g guf₁ guf₂ hg₁ hg₂) := by
   subst hgu hg₁ hg₂ h₁ h₂
-  simp only [conj, pullHom, Functor.map_comp, Category.assoc]
+  simp only [conj, Pseudofunctor.LocallyDiscreteOpToCat.pullHom, Functor.map_comp, Category.assoc]
   rw [F.mapComp'₀₁₃_inv_comp_mapComp'₀₂₃_hom_app_assoc f₁.op.toLoc u.op.toLoc g.op.toLoc
       (u ≫ f₁).op.toLoc (g ≫ u).op.toLoc (g ≫ u ≫ f₁).op.toLoc
       (by simp [← Quiver.Hom.comp_toLoc, ← op_comp]) (by simp [← Quiver.Hom.comp_toLoc, ← op_comp])
@@ -207,15 +210,15 @@ public lemma pullHom_eq_of_map_eq_conj ⦃X₁ X₂ : C⦄ (M₁ : F.obj (.mk (o
     (s : (F.map uf₁.op.toLoc).toFunctor.obj M₁ ⟶ (F.map uf₂.op.toLoc).toFunctor.obj M₂)
     (s₀ : (F.map f₁.op.toLoc).toFunctor.obj M₁ ⟶ (F.map f₂.op.toLoc).toFunctor.obj M₂)
     (h : (F.map u.op.toLoc).toFunctor.map s₀ = conj M₁ M₂ f₁ f₂ u uf₁ uf₂ h₁ h₂ s) :
-    pullHom s₀ u uf₁ uf₂ h₁ h₂ = s := by
+    Pseudofunctor.LocallyDiscreteOpToCat.pullHom s₀ u uf₁ uf₂ h₁ h₂ = s := by
   subst h₁ h₂
-  rw [pullHom, h, conj]
+  rw [Pseudofunctor.LocallyDiscreteOpToCat.pullHom, h, conj]
   simp only [Category.assoc, Cat.Hom.hom_inv_id_toNatTrans_app_assoc,
     Cat.Hom.hom_inv_id_toNatTrans_app, Category.comp_id]
 
 end LocallyDiscreteOpToCat
 
-open LocallyDiscreteOpToCat
+open LocallyDiscreteOpToCat _root_.CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat
 
 /-! ### Descent of morphisms, read through base change -/
 
@@ -310,6 +313,7 @@ section Comm
 variable {ι : Type t} {S : C} {Xi : ι → C} {f : ∀ i, Xi i ⟶ S}
 
 namespace DescentData
+open scoped _root_.CategoryTheory.Pseudofunctor.DescentData
 
 /-- The compatibility condition of a family of morphisms between two descent data, at one pair of
 morphisms to members of the family. -/
@@ -350,9 +354,9 @@ compatibility condition holds at the base changed data. -/
 private lemma pullHom_eq_pullHom_iff_isComm ⦃Y : C⦄ {q : Y ⟶ S} ⦃i₁ i₂ : ι⦄ {f₁ : Y ⟶ Xi i₁}
     {f₂ : Y ⟶ Xi i₂} {hf₁ : f₁ ≫ f i₁ = q} {hf₂ : f₂ ≫ f i₂ = q} ⦃Y' : C⦄ (g : Y' ⟶ Y)
     (gf₁ : Y' ⟶ Xi i₁) (gf₂ : Y' ⟶ Xi i₂) (hgf₁ : g ≫ f₁ = gf₁) (hgf₂ : g ≫ f₂ = gf₂) :
-    LocallyDiscreteOpToCat.pullHom ((F.map f₁.op.toLoc).toFunctor.map (h i₁) ≫
+    Pseudofunctor.LocallyDiscreteOpToCat.pullHom ((F.map f₁.op.toLoc).toFunctor.map (h i₁) ≫
         D'.hom q f₁ f₂ hf₁ hf₂) g gf₁ gf₂ hgf₁ hgf₂ =
-      LocallyDiscreteOpToCat.pullHom (D.hom q f₁ f₂ hf₁ hf₂ ≫
+      Pseudofunctor.LocallyDiscreteOpToCat.pullHom (D.hom q f₁ f₂ hf₁ hf₂ ≫
         (F.map f₂.op.toLoc).toFunctor.map (h i₂)) g gf₁ gf₂ hgf₁ hgf₂ ↔
       IsComm D D' h (g ≫ q) gf₁ gf₂ (by rw [← hgf₁, Category.assoc, hf₁])
         (by rw [← hgf₂, Category.assoc, hf₂]) := by
@@ -371,7 +375,7 @@ public lemma IsComm.pullHom ⦃Y : C⦄ {q : Y ⟶ S} ⦃i₁ i₂ : ι⦄ {f₁
       (by rw [← hq, ← hgf₂, Category.assoc, hf₂]) := by
   subst hq
   exact (pullHom_eq_pullHom_iff_isComm g gf₁ gf₂ hgf₁ hgf₂).1
-    (congrArg (fun k ↦ LocallyDiscreteOpToCat.pullHom k g gf₁ gf₂ hgf₁ hgf₂) h₁₂)
+    (congrArg (fun k ↦ Pseudofunctor.LocallyDiscreteOpToCat.pullHom k g gf₁ gf₂ hgf₁ hgf₂) h₁₂)
 
 /-- The compatibility condition is local for a sieve for which the pseudofunctor is a
 prestack. -/
@@ -763,8 +767,8 @@ public def restrictionObjDescentDataIso [F.IsPrestack J]
       rw [tau', pullHom_congr _ (hsq.hom_ext (by simp) (by simp) : hsq.lift e d hsq.w = 𝟙 E)
         e d _ _ (Category.id_comp _) (Category.id_comp _), pullHom_id]
     rw [h1]
-    exact ((congrArg (· ≫ x.iso.hom) (Functor.map_id _ _)).trans (Category.id_comp _)).trans
-      ((Category.comp_id _).symm.trans (congrArg (x.iso.hom ≫ ·) (Functor.map_id _ _).symm)))
+    exact ((congrArg (· ≫ x.iso.hom) (CategoryTheory.Functor.map_id _ _)).trans (Category.id_comp _)).trans
+      ((Category.comp_id _).symm.trans (congrArg (x.iso.hom ≫ ·) (CategoryTheory.Functor.map_id _ _).symm)))
 
 end EssSurj
 
@@ -805,3 +809,4 @@ public theorem isEquivalence_comp_restriction [Mono z] [F.IsStack J]
 end CartesianSquareDescent
 
 end CategoryTheory.Pseudofunctor
+end Stacks

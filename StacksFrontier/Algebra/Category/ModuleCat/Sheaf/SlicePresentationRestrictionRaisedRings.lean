@@ -63,16 +63,16 @@ theorem isPresentedByGlobalSections_map_pushforward_of_isTerminal
       _root_.SheafOfModules.{max u₁ v₁ r z} R'')
     (hU' : PreservesColimitsOfSize.{max u₁ v₁ r z, max u₁ v₁ r z} U')
     (hU'₀ : U'.PreservesZeroMorphisms)
-    (ηU : U'.obj (_root_.SheafOfModules.uliftForPresentation.{u₁, v₁, r, r, max u₁ v₁ z}
+    (ηU : U'.obj (uliftForPresentation.{u₁, v₁, r, r, max u₁ v₁ z}
       (_root_.SheafOfModules.unit (structureSheaf 𝒪' h𝒪'))) ≅ _root_.SheafOfModules.unit R'')
     (M : _root_.SheafOfModules.{max u₁ v₁ r z} (structureSheaf 𝒪 h𝒪))
-    (hM : (M.over y).HasGlobalPresentation) :
-    (U'.obj ((_root_.SheafOfModules.pushforward.{max u₁ v₁ r z} χ).obj
-      M)).IsPresentedByGlobalSections := by
+    (hM : (SheafOfModules.HasGlobalPresentation (M.over y))) :
+    (IsPresentedByGlobalSections (U'.obj ((_root_.SheafOfModules.pushforward.{max u₁ v₁ r z} χ).obj
+      M))) := by
   have := hχ
   have := isContinuous_equivalenceOfIsTerminal_inverse J' he
   have := isCocontinuous_equivalenceOfIsTerminal_inverse J' he
-  have := Functor.isContinuous_overPost J' J σ e
+  have := CategoryTheory.Functor.isContinuous_overPost J' J σ e
   let v : C' ⥤ Over y := (Over.equivalenceOfIsTerminal he).inverse ⋙ Over.post σ ⋙ Over.map φ
   have : v.IsContinuous J' (J.over y) := Functor.isContinuous_comp _ _ _ (J'.over e) _
   have : (Over.post σ ⋙ Over.map φ).IsCocontinuous (J'.over e) (J.over y) :=
@@ -84,12 +84,12 @@ theorem isPresentedByGlobalSections_map_pushforward_of_isTerminal
     χ
   have : IsIso ψ := inferInstanceAs (IsIso χ)
   have : HasSheafify J' AddCommGrpCat.{max u₁ v₁ r z} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u₁ v₁ r z, v₁, u₁} J'
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u₁ v₁ r z, v₁, u₁} J'
   have : J'.WEqualsLocallyBijective AddCommGrpCat.{max u₁ v₁ r z} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u₁ v₁ r z, u₁, v₁}
       J'
   have : HasSheafify (J.over y) AddCommGrpCat.{max u₁ v₁ r z} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u₁ v₁ r z, v₁, max u₁ v₁} (J.over y)
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u₁ v₁ r z, v₁, max u₁ v₁} (J.over y)
   have : (J.over y).WEqualsLocallyBijective AddCommGrpCat.{max u₁ v₁ r z} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u₁ v₁ r z,
       max u₁ v₁, v₁} (J.over y)
@@ -99,8 +99,8 @@ theorem isPresentedByGlobalSections_map_pushforward_of_isTerminal
     (J := J.over y) (𝒪 := (Over.forget y).op ⋙ 𝒪) h₁ h₂
   let Uy := E.inverse
   let Dy := E.functor
-  have h₀ : (Uy.obj (M.over y)).IsPresentedByGlobalSections :=
-    _root_.SheafOfModules.isPresentedByGlobalSections_of_hasGlobalPresentation_of_isTerminal
+  have h₀ : (IsPresentedByGlobalSections (Uy.obj (M.over y))) :=
+    Root.SheafOfModules.isPresentedByGlobalSections_of_hasGlobalPresentation_of_isTerminal
       Over.mkIdTerminal
       (Stacks.Modules.hasGlobalPresentation_sheafRingULiftUp.{max u₁ v₁, v₁, r, z}
         (J := J.over y) (𝒪 := (Over.forget y).op ⋙ 𝒪) h₁ h₂ (M.over y) hM)
@@ -125,13 +125,13 @@ theorem isPresentedByGlobalSections_map_pushforward_of_isTerminal
     isIso_of_reflects_iso _ (_root_.SheafOfModules.toSheaf.{r} (structureSheaf 𝒪' h𝒪'))
   let η₁ : (_root_.SheafOfModules.pushforward.{max u₁ v₁ r z} ψ).obj
       (Dy.obj (_root_.SheafOfModules.unit _)) ≅
-      _root_.SheafOfModules.uliftForPresentation.{u₁, v₁, r, r, max u₁ v₁ z}
+      uliftForPresentation.{u₁, v₁, r, r, max u₁ v₁ z}
         ((_root_.SheafOfModules.pushforward.{r} ψ).obj (_root_.SheafOfModules.unit _)) :=
     (_root_.SheafOfModules.fullyFaithfulForget _).preimageIso
       (PresheafOfModules.isoMk (fun _ ↦ Iso.refl _) (by intro X Y f; ext x; rfl))
   let η : G.obj (_root_.SheafOfModules.unit _) ≅ _root_.SheafOfModules.unit _ :=
     U'.mapIso (η₁ ≪≫
-      (_root_.SheafOfModules.uliftForPresentationFunctor.{u₁, v₁, r, r, max u₁ v₁ z}).mapIso
+      (uliftForPresentationFunctor.{u₁, v₁, r, r, max u₁ v₁ z}).mapIso
         (asIso (_root_.SheafOfModules.unitToPushforwardObjUnit ψ)).symm) ≪≫ ηU
   have hDU : Dy.obj (Uy.obj (M.over y)) = M.over y :=
     rfl

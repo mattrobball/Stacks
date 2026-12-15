@@ -89,9 +89,9 @@ open Stacks.AlgebraicGeometry.ModuleDescentBaseChange
 /-- A quasi-coherent descent datum isomorphic to the canonical descent datum of a quasi-coherent
 module on the base is effective. -/
 theorem isEffective_of_descentDataIso {ι : Type t} {T : Scheme.{u}} {X : ι → Scheme.{u}}
-    {f : ∀ i, X i ⟶ T} (D : QuasicoherentDescentData f)
+    {f : ∀ i, X i ⟶ T} (D : AlgebraicGeometry.QuasicoherentDescentData f)
     (M : (SheafOfModules.isQuasicoherent T.ringCatSheaf).FullSubcategory)
-    (e : (modulePullbackPseudofunctor.toDescentData f).obj M.obj ≅ D.obj) : D.IsEffective :=
+    (e : (AlgebraicGeometry.modulePullbackPseudofunctor.toDescentData f).obj M.obj ≅ D.obj) : D.IsEffective :=
   ⟨M, ⟨ObjectProperty.isoMk _ e⟩⟩
 
 /-- `CategoryTheory.Pseudofunctor.coassoc_of_descentDataCoassoc` for the pullback pseudofunctor
@@ -100,21 +100,21 @@ theorem coassoc_of_descentDataCoassoc_scheme {T Y : Scheme.{u}} {g : Y ⟶ T}
     (sq : ChosenPullback g g) {A : Y.Modules}
     {θ : (Scheme.Modules.pullback sq.p₁).obj A ⟶ (Scheme.Modules.pullback sq.p₂).obj A}
     {a : A ⟶ (Scheme.Modules.pullback g).obj ((Scheme.Modules.pushforward g).obj A)}
-    (ha : Pseudofunctor.IsTransposeOf (F := modulePullbackPseudofunctor) sq
+    (ha : CategoryTheory.Pseudofunctor.IsTransposeOf (F := AlgebraicGeometry.modulePullbackPseudofunctor) sq
       (Scheme.Modules.pullbackPushforwardAdjunction g) a θ)
-    (hiso : IsIso ((Pseudofunctor.descentBaseChange (F := modulePullbackPseudofunctor) sq
+    (hiso : IsIso ((CategoryTheory.Pseudofunctor.descentBaseChange (F := AlgebraicGeometry.modulePullbackPseudofunctor) sq
       (Scheme.Modules.pullbackPushforwardAdjunction g)
       (Scheme.Modules.pullbackPushforwardAdjunction sq.p₁)).app
         ((Scheme.Modules.pullback g).obj ((Scheme.Modules.pushforward g).obj A))))
     (hco : (Scheme.Modules.pullback sq.p₁).map a ≫
-        Pseudofunctor.descentSquareApp (F := modulePullbackPseudofunctor) sq
+        CategoryTheory.Pseudofunctor.descentSquareApp (F := AlgebraicGeometry.modulePullbackPseudofunctor) sq
           ((Scheme.Modules.pushforward g).obj A) =
       θ ≫ (Scheme.Modules.pullback sq.p₂).map a) :
     a ≫ (Scheme.Modules.pullback g).map
         ((Scheme.Modules.pullbackPushforwardAdjunction g).unit.app
           ((Scheme.Modules.pushforward g).obj A)) =
       a ≫ (Scheme.Modules.pullback g).map ((Scheme.Modules.pushforward g).map a) :=
-  Pseudofunctor.coassoc_of_descentDataCoassoc (F := modulePullbackPseudofunctor) sq
+  CategoryTheory.Pseudofunctor.coassoc_of_descentDataCoassoc (F := AlgebraicGeometry.modulePullbackPseudofunctor) sq
     (Scheme.Modules.pullbackPushforwardAdjunction g)
     (Scheme.Modules.pullbackPushforwardAdjunction sq.p₁) ha rfl hiso hco
 
@@ -127,7 +127,7 @@ def IsTransposedCocycleAt {T Y : Scheme.{u}} {g : Y ⟶ T} (sq : ChosenPullback 
     (θ : (Scheme.Modules.pullback sq.p₁).obj A ⟶ (Scheme.Modules.pullback sq.p₂).obj A)
     (a : A ⟶ (Scheme.Modules.pullback g).obj ((Scheme.Modules.pushforward g).obj A)) : Prop :=
   (Scheme.Modules.pullback sq.p₁).map a ≫
-      Pseudofunctor.descentSquareApp (F := modulePullbackPseudofunctor) sq
+      CategoryTheory.Pseudofunctor.descentSquareApp (F := AlgebraicGeometry.modulePullbackPseudofunctor) sq
         ((Scheme.Modules.pushforward g).obj A) =
     θ ≫ (Scheme.Modules.pullback sq.p₂).map a
 
@@ -137,11 +137,11 @@ of the chosen pullback `sq` of `g` with itself and of the chosen pullback `sq'` 
 projection with itself are invertible. -/
 theorem isTransposedCocycle_scheme {T Y : Scheme.{u}} {g : Y ⟶ T} (sq : ChosenPullback g g)
     {k : sq.pullback ⟶ Y} (hk : k = sq.p₁) (sq' : ChosenPullback k k)
-    {ι : Type t} [Unique ι] (D : modulePullbackPseudofunctor.DescentData (fun _ : ι ↦ g))
+    {ι : Type t} [Unique ι] (D : AlgebraicGeometry.modulePullbackPseudofunctor.DescentData (fun _ : ι ↦ g))
     {A : Y.Modules} (hA : A = D.obj default)
     {θ : (Scheme.Modules.pullback sq.p₁).obj A ⟶ (Scheme.Modules.pullback sq.p₂).obj A}
     {a : A ⟶ (Scheme.Modules.pullback g).obj ((Scheme.Modules.pushforward g).obj A)}
-    (ha : Pseudofunctor.IsTransposeOf (F := modulePullbackPseudofunctor) sq
+    (ha : CategoryTheory.Pseudofunctor.IsTransposeOf (F := AlgebraicGeometry.modulePullbackPseudofunctor) sq
       (Scheme.Modules.pullbackPushforwardAdjunction g) a θ)
     (hθ : HEq θ (D.hom (i₁ := default) (i₂ := default) sq.p sq.p₁ sq.p₂ sq.hp₁ sq.hp₂))
     (h₁ : IsIso ((Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans
@@ -153,7 +153,7 @@ theorem isTransposedCocycle_scheme {T Y : Scheme.{u}} {g : Y ⟶ T} (sq : Chosen
   subst hA
   subst hk
   obtain rfl := eq_of_heq hθ
-  refine Pseudofunctor.descentDataCoassoc_of_isTransposeOf sq
+  refine CategoryTheory.Pseudofunctor.descentDataCoassoc_of_isTransposeOf sq
     (Scheme.Modules.pullbackPushforwardAdjunction g)
     (Scheme.Modules.pullbackPushforwardAdjunction sq.p₁) sq'
     (Scheme.Modules.pullbackPushforwardAdjunction sq'.p₁) D ?_ ?_ ?_
@@ -167,24 +167,24 @@ theorem isTransposedCocycle_scheme {T Y : Scheme.{u}} {g : Y ⟶ T} (sq : Chosen
 over the chosen pullback `sq` is invertible on the component, there is a morphism
 `a : A ⟶ g^* g_* A` on the component transposing to the transition morphism of `D` over `sq`. -/
 theorem exists_isTransposeOf_scheme {T Y : Scheme.{u}} {g : Y ⟶ T} (sq : ChosenPullback g g)
-    {ι : Type t} [Unique ι] (D : modulePullbackPseudofunctor.DescentData (fun _ : ι ↦ g))
+    {ι : Type t} [Unique ι] (D : AlgebraicGeometry.modulePullbackPseudofunctor.DescentData (fun _ : ι ↦ g))
     {A : Y.Modules} (hA : A = D.obj default)
-    {θ : (modulePullbackPseudofunctor.map sq.p₁.op.toLoc).toFunctor.obj A ⟶
-      (modulePullbackPseudofunctor.map sq.p₂.op.toLoc).toFunctor.obj A}
+    {θ : (AlgebraicGeometry.modulePullbackPseudofunctor.map sq.p₁.op.toLoc).toFunctor.obj A ⟶
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map sq.p₂.op.toLoc).toFunctor.obj A}
     (hθ : HEq θ (D.hom (i₁ := default) (i₂ := default) sq.p sq.p₁ sq.p₂ sq.hp₁ sq.hp₂))
     (h₁ : IsIso ((Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans
       (sq.hp₂.trans sq.hp₁.symm)).app A)) :
-    ∃ a : A ⟶ (modulePullbackPseudofunctor.map g.op.toLoc).toFunctor.obj
+    ∃ a : A ⟶ (AlgebraicGeometry.modulePullbackPseudofunctor.map g.op.toLoc).toFunctor.obj
         ((Scheme.Modules.pushforward g).obj A),
-      Pseudofunctor.IsTransposeOf (F := modulePullbackPseudofunctor) sq
+      CategoryTheory.Pseudofunctor.IsTransposeOf (F := AlgebraicGeometry.modulePullbackPseudofunctor) sq
         (Scheme.Modules.pullbackPushforwardAdjunction g) a θ := by
   subst hA
   obtain rfl := eq_of_heq hθ
-  have hiso : IsIso ((Pseudofunctor.descentBaseChange (F := modulePullbackPseudofunctor) sq
+  have hiso : IsIso ((CategoryTheory.Pseudofunctor.descentBaseChange (F := AlgebraicGeometry.modulePullbackPseudofunctor) sq
       (Scheme.Modules.pullbackPushforwardAdjunction g)
       (Scheme.Modules.pullbackPushforwardAdjunction sq.p₁)).app (D.obj default)) := by
     rwa [descentBaseChange_eq_baseChangeNatTrans]
-  exact Pseudofunctor.exists_isTransposeOf sq
+  exact CategoryTheory.Pseudofunctor.exists_isTransposeOf sq
     (Scheme.Modules.pullbackPushforwardAdjunction g)
     (Scheme.Modules.pullbackPushforwardAdjunction sq.p₁) D
 
@@ -279,7 +279,7 @@ theorem exists_iso_pullback_of_coalgebra (hφ : φ.hom.FaithfullyFlat)
 pullback pseudofunctor writes it. -/
 theorem exists_iso_pullback_of_coalgebra' (hφ : φ.hom.FaithfullyFlat)
     (A : (Spec S).Modules) [A.IsQuasicoherent]
-    (a : A ⟶ (modulePullbackPseudofunctor.map (Spec.map φ).op.toLoc).toFunctor.obj
+    (a : A ⟶ (AlgebraicGeometry.modulePullbackPseudofunctor.map (Spec.map φ).op.toLoc).toFunctor.obj
       ((Scheme.Modules.pushforward (Spec.map φ)).obj A))
     (hcounit : a ≫ (Scheme.Modules.pullbackPushforwardAdjunction (Spec.map φ)).counit.app A =
       𝟙 A)
@@ -289,24 +289,24 @@ theorem exists_iso_pullback_of_coalgebra' (hφ : φ.hom.FaithfullyFlat)
         a ≫ (Scheme.Modules.pullback (Spec.map φ)).map
           ((Scheme.Modules.pushforward (Spec.map φ)).map a)) :
     ∃ (M : (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf).FullSubcategory)
-      (e : (modulePullbackPseudofunctor.map (Spec.map φ).op.toLoc).toFunctor.obj M.obj ≅ A),
-      (modulePullbackPseudofunctor.map (Spec.map φ).op.toLoc).toFunctor.map
+      (e : (AlgebraicGeometry.modulePullbackPseudofunctor.map (Spec.map φ).op.toLoc).toFunctor.obj M.obj ≅ A),
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map (Spec.map φ).op.toLoc).toFunctor.map
           ((Scheme.Modules.pullbackPushforwardAdjunction (Spec.map φ)).unit.app M.obj) ≫
-        (modulePullbackPseudofunctor.map (Spec.map φ).op.toLoc).toFunctor.map
+        (AlgebraicGeometry.modulePullbackPseudofunctor.map (Spec.map φ).op.toLoc).toFunctor.map
           ((Scheme.Modules.pushforward (Spec.map φ)).map e.hom) = e.hom ≫ a :=
   exists_iso_pullback_of_coalgebra φ hφ A a hcounit hcoassoc
 
 section Affine
 
 variable {P : CommRingCat.{u}} {ψ₁ ψ₂ : S ⟶ P} (hpc : IsPushout φ φ ψ₁ ψ₂)
-  {ι : Type t} [Unique ι] (D : QuasicoherentDescentData (fun _ : ι ↦ Spec.map φ))
+  {ι : Type t} [Unique ι] (D : AlgebraicGeometry.QuasicoherentDescentData (fun _ : ι ↦ Spec.map φ))
 
 /-- The transition morphism of a quasi-coherent descent datum for a one-element affine family,
 over the chosen pullback provided by a pushout square of rings. -/
 noncomputable abbrev affineTransition :
-    (modulePullbackPseudofunctor.map (specChosenPullback hpc).p₁.op.toLoc).toFunctor.obj
+    (AlgebraicGeometry.modulePullbackPseudofunctor.map (specChosenPullback hpc).p₁.op.toLoc).toFunctor.obj
         (D.component default) ⟶
-      (modulePullbackPseudofunctor.map (specChosenPullback hpc).p₂.op.toLoc).toFunctor.obj
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map (specChosenPullback hpc).p₂.op.toLoc).toFunctor.obj
         (D.component default) :=
   D.obj.hom (i₁ := default) (i₂ := default) (specChosenPullback hpc).p
     (specChosenPullback hpc).p₁ (specChosenPullback hpc).p₂ (specChosenPullback hpc).hp₁
@@ -317,7 +317,7 @@ transition morphism of `D` over the chosen pullback provided by a pushout square
 compatible with `a`, in the sense of `Stacks.Descent.IsTransposedCocycleAt`. -/
 def IsTransposedCocycle
     (a : D.component default ⟶
-      (modulePullbackPseudofunctor.map (Spec.map φ).op.toLoc).toFunctor.obj
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map (Spec.map φ).op.toLoc).toFunctor.obj
         ((Scheme.Modules.pushforward (Spec.map φ)).obj (D.component default))) : Prop :=
   IsTransposedCocycleAt (specChosenPullback hpc) (affineTransition φ hpc D) a
 
@@ -325,14 +325,14 @@ def IsTransposedCocycle
 `D`. -/
 theorem counit_affine
     (a : D.component default ⟶
-      (modulePullbackPseudofunctor.map (Spec.map φ).op.toLoc).toFunctor.obj
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map (Spec.map φ).op.toLoc).toFunctor.obj
         ((Scheme.Modules.pushforward (Spec.map φ)).obj (D.component default)))
-    (ha : Pseudofunctor.IsTransposeOf (F := modulePullbackPseudofunctor)
+    (ha : CategoryTheory.Pseudofunctor.IsTransposeOf (F := AlgebraicGeometry.modulePullbackPseudofunctor)
       (specChosenPullback hpc) (Scheme.Modules.pullbackPushforwardAdjunction (Spec.map φ)) a
       (affineTransition φ hpc D)) :
     a ≫ (Scheme.Modules.pullbackPushforwardAdjunction (Spec.map φ)).counit.app
       (D.component default) = 𝟙 (D.component default) :=
-  Pseudofunctor.counit_of_descentData (F := modulePullbackPseudofunctor)
+  CategoryTheory.Pseudofunctor.counit_of_descentData (F := AlgebraicGeometry.modulePullbackPseudofunctor)
     (specChosenPullback hpc) (Scheme.Modules.pullbackPushforwardAdjunction (Spec.map φ))
     D.obj ha
 
@@ -342,9 +342,9 @@ theorem coassoc_affine
     (hp : MilnorPatching.IsPushoutSquare φ.hom φ.hom ψ₂.hom ψ₁.hom
       (by rw [← CommRingCat.hom_comp, ← CommRingCat.hom_comp, hpc.w]))
     (a : D.component default ⟶
-      (modulePullbackPseudofunctor.map (Spec.map φ).op.toLoc).toFunctor.obj
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map (Spec.map φ).op.toLoc).toFunctor.obj
         ((Scheme.Modules.pushforward (Spec.map φ)).obj (D.component default)))
-    (ha : Pseudofunctor.IsTransposeOf (F := modulePullbackPseudofunctor)
+    (ha : CategoryTheory.Pseudofunctor.IsTransposeOf (F := AlgebraicGeometry.modulePullbackPseudofunctor)
       (specChosenPullback hpc) (Scheme.Modules.pullbackPushforwardAdjunction (Spec.map φ)) a
       (affineTransition φ hpc D))
     (hco : IsTransposedCocycle φ hpc D a) :
@@ -371,18 +371,18 @@ theorem exists_isQuasicoherent_descentDataIso (hφ : φ.hom.FaithfullyFlat)
     (hp : MilnorPatching.IsPushoutSquare φ.hom φ.hom ψ₂.hom ψ₁.hom
       (by rw [← CommRingCat.hom_comp, ← CommRingCat.hom_comp, hpc.w]))
     (a : D.component default ⟶
-      (modulePullbackPseudofunctor.map (Spec.map φ).op.toLoc).toFunctor.obj
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map (Spec.map φ).op.toLoc).toFunctor.obj
         ((Scheme.Modules.pushforward (Spec.map φ)).obj (D.component default)))
-    (ha : Pseudofunctor.IsTransposeOf (F := modulePullbackPseudofunctor)
+    (ha : CategoryTheory.Pseudofunctor.IsTransposeOf (F := AlgebraicGeometry.modulePullbackPseudofunctor)
       (specChosenPullback hpc) (Scheme.Modules.pullbackPushforwardAdjunction (Spec.map φ)) a
       (affineTransition φ hpc D))
     (hco : IsTransposedCocycle φ hpc D a) :
     ∃ M : (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf).FullSubcategory,
-      Nonempty ((modulePullbackPseudofunctor.toDescentData
+      Nonempty ((AlgebraicGeometry.modulePullbackPseudofunctor.toDescentData
         (fun _ : ι ↦ Spec.map φ)).obj M.obj ≅ D.obj) := by
   obtain ⟨M, e, heq⟩ := exists_iso_pullback_of_coalgebra' φ hφ (D.component default) a
     (counit_affine φ hpc D a ha) (coassoc_affine φ hpc D hp a ha hco)
-  exact ⟨M, ⟨Pseudofunctor.descentDataIsoOfCoalgebraIso (F := modulePullbackPseudofunctor)
+  exact ⟨M, ⟨CategoryTheory.Pseudofunctor.descentDataIsoOfCoalgebraIso (F := AlgebraicGeometry.modulePullbackPseudofunctor)
     (specChosenPullback hpc) (Scheme.Modules.pullbackPushforwardAdjunction (Spec.map φ))
     (Scheme.Modules.pullbackPushforwardAdjunction (specChosenPullback hpc).p₁) ha e heq⟩⟩
 
@@ -395,9 +395,9 @@ theorem isEffective_of_isTransposedCocycle (hφ : φ.hom.FaithfullyFlat)
     (hp : MilnorPatching.IsPushoutSquare φ.hom φ.hom ψ₂.hom ψ₁.hom
       (by rw [← CommRingCat.hom_comp, ← CommRingCat.hom_comp, hpc.w]))
     (a : D.component default ⟶
-      (modulePullbackPseudofunctor.map (Spec.map φ).op.toLoc).toFunctor.obj
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map (Spec.map φ).op.toLoc).toFunctor.obj
         ((Scheme.Modules.pushforward (Spec.map φ)).obj (D.component default)))
-    (ha : Pseudofunctor.IsTransposeOf (F := modulePullbackPseudofunctor)
+    (ha : CategoryTheory.Pseudofunctor.IsTransposeOf (F := AlgebraicGeometry.modulePullbackPseudofunctor)
       (specChosenPullback hpc) (Scheme.Modules.pullbackPushforwardAdjunction (Spec.map φ)) a
       (affineTransition φ hpc D))
     (hco : IsTransposedCocycle φ hpc D a) : D.IsEffective := by
@@ -411,9 +411,9 @@ theorem isTransposedCocycle
     (hp : MilnorPatching.IsPushoutSquare φ.hom φ.hom ψ₂.hom ψ₁.hom
       (by rw [← CommRingCat.hom_comp, ← CommRingCat.hom_comp, hpc.w]))
     (a : D.component default ⟶
-      (modulePullbackPseudofunctor.map (Spec.map φ).op.toLoc).toFunctor.obj
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map (Spec.map φ).op.toLoc).toFunctor.obj
         ((Scheme.Modules.pushforward (Spec.map φ)).obj (D.component default)))
-    (ha : Pseudofunctor.IsTransposeOf (F := modulePullbackPseudofunctor)
+    (ha : CategoryTheory.Pseudofunctor.IsTransposeOf (F := AlgebraicGeometry.modulePullbackPseudofunctor)
       (specChosenPullback hpc) (Scheme.Modules.pullbackPushforwardAdjunction (Spec.map φ)) a
       (affineTransition φ hpc D)) :
     IsTransposedCocycle φ hpc D a := by
@@ -443,9 +443,9 @@ theorem isEffective_of_isTransposeOf (hφ : φ.hom.FaithfullyFlat)
     (hp : MilnorPatching.IsPushoutSquare φ.hom φ.hom ψ₂.hom ψ₁.hom
       (by rw [← CommRingCat.hom_comp, ← CommRingCat.hom_comp, hpc.w]))
     (a : D.component default ⟶
-      (modulePullbackPseudofunctor.map (Spec.map φ).op.toLoc).toFunctor.obj
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map (Spec.map φ).op.toLoc).toFunctor.obj
         ((Scheme.Modules.pushforward (Spec.map φ)).obj (D.component default)))
-    (ha : Pseudofunctor.IsTransposeOf (F := modulePullbackPseudofunctor)
+    (ha : CategoryTheory.Pseudofunctor.IsTransposeOf (F := AlgebraicGeometry.modulePullbackPseudofunctor)
       (specChosenPullback hpc) (Scheme.Modules.pullbackPushforwardAdjunction (Spec.map φ)) a
       (affineTransition φ hpc D)) : D.IsEffective :=
   isEffective_of_isTransposedCocycle φ hpc D hφ hp a ha (isTransposedCocycle φ hpc D hp a ha)
@@ -456,9 +456,9 @@ theorem exists_isTransposeOf_affine
     (hp : MilnorPatching.IsPushoutSquare φ.hom φ.hom ψ₂.hom ψ₁.hom
       (by rw [← CommRingCat.hom_comp, ← CommRingCat.hom_comp, hpc.w])) :
     ∃ a : D.component default ⟶
-        (modulePullbackPseudofunctor.map (Spec.map φ).op.toLoc).toFunctor.obj
+        (AlgebraicGeometry.modulePullbackPseudofunctor.map (Spec.map φ).op.toLoc).toFunctor.obj
           ((Scheme.Modules.pushforward (Spec.map φ)).obj (D.component default)),
-      Pseudofunctor.IsTransposeOf (F := modulePullbackPseudofunctor)
+      CategoryTheory.Pseudofunctor.IsTransposeOf (F := AlgebraicGeometry.modulePullbackPseudofunctor)
         (specChosenPullback hpc) (Scheme.Modules.pullbackPushforwardAdjunction (Spec.map φ)) a
         (affineTransition φ hpc D) :=
   exists_isTransposeOf_scheme (specChosenPullback hpc) D.obj rfl HEq.rfl

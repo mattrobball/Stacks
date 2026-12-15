@@ -265,20 +265,20 @@ theorem polyIdeal_zeroIdeal (T : Over S) [IsAffine T.left] (P : Γ(T.left, ⊤)[
 theorem isFiniteLocallyFreeOfRank_zeroIdeal_of_isAffine (T : Over S) [IsAffine T.left] {d : ℕ}
     (c : Fin d → Γ(T.left, ⊤)) :
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank
-      ((zeroIdeal T (monicOfCoeffs c)).subschemeι ≫ proj T) d := by
+      ((zeroIdeal T (Polynomial.monicOfCoeffs c)).subschemeι ≫ proj T) d := by
   rw [isFiniteLocallyFreeOfRank_iff, polyIdeal_zeroIdeal]
-  exact isFiniteLocallyFreeOfRank_quotient_monicOfCoeffs c
+  exact Polynomial.isFiniteLocallyFreeOfRank_quotient_monicOfCoeffs c
 
 /-- Mapping the coefficients of `monicOfCoeffs c` along a ring homomorphism `f` gives
 `monicOfCoeffs (f ∘ c)`. -/
 theorem map_monicOfCoeffs {R R' : Type*} [CommRing R] [CommRing R'] (f : R →+* R') {d : ℕ}
-    (c : Fin d → R) : (monicOfCoeffs c).map f = monicOfCoeffs (fun i ↦ f (c i)) := by
-  simp [monicOfCoeffs, Polynomial.map_sum]
+    (c : Fin d → R) : (Polynomial.monicOfCoeffs c).map f = Polynomial.monicOfCoeffs (fun i ↦ f (c i)) := by
+  simp [Polynomial.monicOfCoeffs, Polynomial.map_sum]
 
 /-- **The zero scheme of a monic polynomial of degree `d` is a degree-`d` family.** -/
 theorem isFiniteLocallyFreeOfRank_zeroIdeal (T : Over S) {d : ℕ} (c : Fin d → Γ(T.left, ⊤)) :
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank
-      ((zeroIdeal T (monicOfCoeffs c)).subschemeι ≫ proj T) d := by
+      ((zeroIdeal T (Polynomial.monicOfCoeffs c)).subschemeι ≫ proj T) d := by
   refine isFiniteLocallyFreeOfRank_of_restrict (line S) _ d T.left.affineCover fun i ↦ ?_
   rw [comap_zeroIdeal, map_monicOfCoeffs]
   have : IsAffine (Over.mk (T.left.affineCover.f i ≫ T.hom)).left :=
@@ -289,7 +289,7 @@ theorem isFiniteLocallyFreeOfRank_zeroIdeal (T : Over S) {d : ℕ} (c : Fin d �
 /-- The degree-`d` Hilbert family in the affine line cut out by the monic polynomial
 `monicOfCoeffs c`. -/
 def monicFamily (T : Over S) {d : ℕ} (c : Fin d → Γ(T.left, ⊤)) : HilbertFamily (line S) T d where
-  ideal := zeroIdeal T (monicOfCoeffs c)
+  ideal := zeroIdeal T (Polynomial.monicOfCoeffs c)
   isFiniteLocallyFreeOfRank := isFiniteLocallyFreeOfRank_zeroIdeal T c
 
 /-- The base change of `monicFamily T c` along `g : T' ⟶ T` is the family cut out by the monic
@@ -305,9 +305,9 @@ the affine line is cut out by exactly one monic polynomial of degree `d`. -/
 theorem existsUnique_eq_monicFamily (T : Over S) [IsAffine T.left] {d : ℕ}
     (D : HilbertFamily (line S) T d) : ∃! c : Fin d → Γ(T.left, ⊤), monicFamily T c = D := by
   have hmod := (isFiniteLocallyFreeOfRank_iff T D.ideal d).mp D.isFiniteLocallyFreeOfRank
-  obtain ⟨c, hc, huniq⟩ := existsUnique_eq_span_monicOfCoeffs _ d hmod
+  obtain ⟨c, hc, huniq⟩ := Polynomial.existsUnique_eq_span_monicOfCoeffs _ d hmod
   have key : ∀ c' : Fin d → Γ(T.left, ⊤), monicFamily T c' = D ↔
-      polyIdeal T D.ideal = Ideal.span {monicOfCoeffs c'} := by
+      polyIdeal T D.ideal = Ideal.span {Polynomial.monicOfCoeffs c'} := by
     refine fun c' ↦ ⟨?_, fun h ↦ ?_⟩
     · rintro rfl
       exact polyIdeal_zeroIdeal T _

@@ -16,9 +16,10 @@ Finite Tor dimension at the canonical derived tensor product
   canonical derived tensor product is finite Tor dimension at the canonical certificate.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CochainComplex.DerivedTensor CochainComplex.DerivedTensor.KFlatDerived
+open _root_.CategoryTheory CochainComplex.DerivedTensor CochainComplex.DerivedTensor.KFlatDerived
 
 namespace StacksDraft.TorAmplitude
 
@@ -38,3 +39,4 @@ theorem hasFiniteTorDimensionCanonical_iff (R : Type u) [CommRing R]
 end StacksDraft.TorAmplitude
 
 end
+end Stacks

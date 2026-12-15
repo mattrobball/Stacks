@@ -50,9 +50,10 @@ augmentation site, into `Hom(-, F)` applied to the resolution of Stacks 0D78.
 * [Stacks Project, Tag 09WG](https://stacks.math.columbia.edu/tag/09WG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Topos.AbelianPushforward
 open scoped Simplicial
 
@@ -114,3 +115,4 @@ theorem cechTermAdjunction_homEquiv_symm_naturality_right
 end CategoryTheory.SimplicialSiteSituation.Augmentation
 
 end
+end Stacks

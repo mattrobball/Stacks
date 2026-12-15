@@ -63,18 +63,20 @@ why `curveDegree_pullback` is proved directly from the cohomology comparison rat
 * [Stacks Project, Tag 0E62](https://stacks.math.columbia.edu/tag/0E62)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The direct image of the structure sheaf along an isomorphism of schemes is the structure
 sheaf.** -/
-def pushforwardUnitIso {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f] :
-    (Scheme.Modules.pushforward f).obj (SheafOfModules.unit X.ringCatSheaf) ≅
+def pushforwardUnitIso {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IsIso f] :
+    (AlgebraicGeometry.Scheme.Modules.pushforward f).obj (SheafOfModules.unit X.ringCatSheaf) ≅
       SheafOfModules.unit Y.ringCatSheaf :=
   have : IsIso (SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom) :=
     (Stacks.AlgebraicGeometry.ProperFlatFamilyUnit.isIso_c_iff_isIso_unitToPushforwardObjUnit f).1
@@ -84,8 +86,8 @@ def pushforwardUnitIso {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f] :
 
 /-- The cohomology of the structure sheaf is unchanged by an isomorphism of schemes over the
 base. -/
-theorem finrank_cohomologyOverField_unit_pushforward (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [IsIso f] (g : Y ⟶ Spec (.of k)) (n : ℕ) :
+theorem finrank_cohomologyOverField_unit_pushforward (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [IsIso f] (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) (n : ℕ) :
     Module.finrank k
         (cohomologyOverField k (f ≫ g) (SheafOfModules.unit X.ringCatSheaf) n) =
       Module.finrank k (cohomologyOverField k g (SheafOfModules.unit Y.ringCatSheaf) n) :=
@@ -94,19 +96,19 @@ theorem finrank_cohomologyOverField_unit_pushforward (k : Type u) [Field k] {X Y
 
 /-- The cohomology of a pullback along an isomorphism of schemes has the dimension of the
 cohomology of the original sheaf. -/
-theorem finrank_cohomologyOverField_pullback (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [IsIso f] (g : Y ⟶ Spec (.of k)) (E : Y.Modules) (n : ℕ) :
+theorem finrank_cohomologyOverField_pullback (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [IsIso f] (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) (E : Y.Modules) (n : ℕ) :
     Module.finrank k
-        (cohomologyOverField k (f ≫ g) ((Scheme.Modules.pullback f).obj E) n) =
+        (cohomologyOverField k (f ≫ g) ((AlgebraicGeometry.Scheme.Modules.pullback f).obj E) n) =
       Module.finrank k (cohomologyOverField k g E n) :=
   (finrank_cohomologyOverField_pushforward k f g _ n).trans
     (finrank_cohomologyOverField_eq_of_iso k g
-      (asIso ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app E)).symm n)
+      (asIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app E)).symm n)
 
 /-- The degree across an isomorphism of schemes depends only on the dimensions of the cohomology
 of the sheaf and of the structure sheaf. -/
-private theorem curveDegree_eq_of_finrank_eq (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [IsIso f] (g : Y ⟶ Spec (.of k)) [IsProper (f ≫ g)] [IsProper g]
+private theorem curveDegree_eq_of_finrank_eq (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [IsIso f] (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper (f ≫ g)] [AlgebraicGeometry.IsProper g]
     (hX : topologicalKrullDim X ≤ 1) (hY : topologicalKrullDim Y ≤ 1)
     (E : X.Modules) (E' : Y.Modules) (rank : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
@@ -119,28 +121,28 @@ private theorem curveDegree_eq_of_finrank_eq (k : Type u) [Field k] {X Y : Schem
 
 /-- **The degree of a finite locally free sheaf equals the degree of its direct image along an
 isomorphism of schemes over the base.** -/
-theorem curveDegree_pushforward (k : Type u) [Field k] {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f]
-    (g : Y ⟶ Spec (.of k)) [IsProper (f ≫ g)] [IsProper g]
+theorem curveDegree_pushforward (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IsIso f]
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper (f ≫ g)] [AlgebraicGeometry.IsProper g]
     (hX : topologicalKrullDim X ≤ 1) (hY : topologicalKrullDim Y ≤ 1)
     (E : X.Modules) (rank : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pushforward f).obj E) rank] :
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj E) rank] :
     curveDegree k (f ≫ g) hX E rank =
-      curveDegree k g hY ((Scheme.Modules.pushforward f).obj E) rank :=
+      curveDegree k g hY ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj E) rank :=
   curveDegree_eq_of_finrank_eq k f g hX hY E _ rank
     (finrank_cohomologyOverField_pushforward k f g E)
 
 /-- **The degree of the pullback of a finite locally free sheaf along an isomorphism of schemes
 over the base is its degree.** -/
-theorem curveDegree_pullback (k : Type u) [Field k] {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f]
-    (g : Y ⟶ Spec (.of k)) [IsProper (f ≫ g)] [IsProper g]
+theorem curveDegree_pullback (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IsIso f]
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper (f ≫ g)] [AlgebraicGeometry.IsProper g]
     (hX : topologicalKrullDim X ≤ 1) (hY : topologicalKrullDim Y ≤ 1)
     (E : Y.Modules) (rank : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback f).obj E) rank] :
-    curveDegree k (f ≫ g) hX ((Scheme.Modules.pullback f).obj E) rank =
+      ((AlgebraicGeometry.Scheme.Modules.pullback f).obj E) rank] :
+    curveDegree k (f ≫ g) hX ((AlgebraicGeometry.Scheme.Modules.pullback f).obj E) rank =
       curveDegree k g hY E rank :=
   curveDegree_eq_of_finrank_eq k f g hX hY _ E rank
     (finrank_cohomologyOverField_pullback k f g E)
@@ -148,3 +150,4 @@ theorem curveDegree_pullback (k : Type u) [Field k] {X Y : Scheme.{u}} (f : X �
 end AlgebraicGeometry
 
 end
+end Stacks

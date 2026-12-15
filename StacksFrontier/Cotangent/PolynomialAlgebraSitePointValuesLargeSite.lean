@@ -106,14 +106,16 @@ transformations.
 * [Stacks Project, Tag 08QJ](https://stacks.math.columbia.edu/tag/08QJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicTopology
 open Stacks.CategoryHomology
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-! ### The base algebra as a terminal object of `C_{B/A}` -/
 
@@ -532,3 +534,4 @@ end Shriek
 end CommAlgCat
 
 end
+end Stacks

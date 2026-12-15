@@ -147,7 +147,7 @@ theorem nonempty_hasRightDual_of_retract_twist (h : D → Mot)
   let _dualh := hh X
   let _dualT := hasRightDualTwist T hT m
   let _dual : HasRightDual (h X ⊗ T m) := hasRightDualTensor
-  exact nonempty_hasRightDual_of_retract ρ
+  exact CategoryTheory.nonempty_hasRightDual_of_retract ρ
 
 /-- `Stacks.WeilCohomology.nonempty_hasRightDual_of_retract_twist` as data: the left dual of a
 retract of a twist `h(X)(m)`. -/

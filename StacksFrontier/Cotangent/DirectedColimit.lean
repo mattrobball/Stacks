@@ -87,9 +87,10 @@ independent.
 * [Stacks Project, Tag 08S9](https://stacks.math.columbia.edu/tag/08S9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe u v w
 
@@ -282,7 +283,7 @@ theorem mvPolynomialSystemMap_eventually_eq
         exact h.symm
       · intro x y z hxy hyz
         exact hxy.trans hyz }
-  let Q := Quotient rel
+  let Q := _root_.Quotient rel
   have hpair : ∀ x y : S,
       ∃ j, ∃ hij : i ≤ j,
         (gX i x.val = gX i y.val → fX i j hij x.val = fX i j hij y.val) := by
@@ -446,6 +447,7 @@ end PolynomialColimits
 
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable {A : Type u} [CommRing A] {A' : Type w} [CommRing A']
   {B : CommAlgCat.{max u w v} A} {B' : CommAlgCat.{max u w v} A'}
@@ -1141,6 +1143,7 @@ noncomputable def AddCommGrpCat.isColimit_of_isDirectedColimitOfTypes
 /-! ### Equality of maps of complexes of abelian groups checked on elements -/
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 universe t
 
@@ -1276,3 +1279,4 @@ noncomputable def CommAlgCat.isColimit_cotangentComplexAbCocone :
 end Diagram
 
 end
+end Stacks

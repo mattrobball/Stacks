@@ -85,17 +85,19 @@ The left vertical arrow and the equivalence of the Verdier quotients then follow
 * [Stacks Project, Tag 07B6](https://stacks.math.columbia.edu/tag/07B6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.CompareTopologies DerivedCategory.KernelColocalization
 
 universe u w t
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 attribute [local instance] hasSheafify_associatedTopology_algebraicStack
   wEqualsLocallyBijective_associatedTopology_algebraicStack
@@ -104,7 +106,7 @@ section Modules
 
 /-- `LQCoh^fbc(𝒳_étale, 𝒪_𝒳)` is a weak Serre class, via the étale associated topology. -/
 private theorem isWeakSerreClass_lqcohEtale_aux :
-    (locallyQuasicoherentSheafFlatBaseChangeEtaleModules B E h S hS 𝒳).IsWeakSerreClass :=
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (locallyQuasicoherentSheafFlatBaseChangeEtaleModules B E h S hS 𝒳)) :=
   have := hasSheafify_etaleAssociatedTopology B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
   have := wEqualsLocallyBijective_etaleAssociatedTopology B S hS 𝒳.val.val.p
     𝒳.val.isFiberedInGroupoids
@@ -262,7 +264,7 @@ for the étale site,
 `AlgebraicGeometry.Stack.isWeakSerreClass_locallyQuasicoherentSheafFlatBaseChange`), read on the
 étale site of the algebraic stack. -/
 theorem isWeakSerreClass_locallyQuasicoherentSheafFlatBaseChangeEtaleModules :
-    (locallyQuasicoherentSheafFlatBaseChangeEtaleModules B E h S hS 𝒳).IsWeakSerreClass :=
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (locallyQuasicoherentSheafFlatBaseChangeEtaleModules B E h S hS 𝒳)) :=
   isWeakSerreClass_lqcohEtale_aux B E h S hS 𝒳
 
 attribute [local instance] isWeakSerreClass_locallyQuasicoherentSheafFlatBaseChangeEtaleModules
@@ -316,8 +318,8 @@ a module is parasitic exactly when its image under the exact functor `ε^*` is, 
 intersection of `LQCoh^fbc(𝒳_étale, 𝒪_𝒳)` with the inverse image under `ε^*` of the weak Serre
 subcategory `Parasitic(𝒪_𝒳) ∩ LQCoh^fbc(𝒪_𝒳)` of `Mod(𝒪_𝒳)`. -/
 instance isWeakSerreClass_parasiticInfSheafFlatBaseChangeEtale :
-    (parasiticModules.{u, w, u} B S hS 𝒳 .etale ⊓
-      locallyQuasicoherentSheafFlatBaseChangeEtaleModules B E h S hS 𝒳).IsWeakSerreClass := by
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (parasiticModules.{u, w, u} B S hS 𝒳 .etale ⊓
+      locallyQuasicoherentSheafFlatBaseChangeEtaleModules B E h S hS 𝒳)) := by
   have heq : parasiticModules.{u, w, u} B S hS 𝒳 .etale ⊓
       locallyQuasicoherentSheafFlatBaseChangeEtaleModules B E h S hS 𝒳 =
     locallyQuasicoherentSheafFlatBaseChangeEtaleModules B E h S hS 𝒳 ⊓
@@ -397,3 +399,4 @@ end Moreover
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

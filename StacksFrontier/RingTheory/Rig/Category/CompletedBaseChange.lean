@@ -33,6 +33,7 @@ public import StacksFrontier.RingTheory.Nilpotent.Descent
 The category, the maps `Rig.completionMap`, and the functor `Rig.completedBaseChange`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -795,3 +796,4 @@ end
 end Rig
 
 end
+end Stacks

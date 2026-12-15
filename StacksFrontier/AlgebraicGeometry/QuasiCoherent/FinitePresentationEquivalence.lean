@@ -32,18 +32,20 @@ applies [Stacks, Tag 0GPE] on `X`, transports, and applies it backwards on `Y`.
 * [Stacks Project, Tag 0GPE](https://stacks.math.columbia.edu/tag/0GPE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **An equivalence of categories of quasi-coherent modules preserves finite presentation.**
 Finite presentation is categorical compactness by [Stacks, Tag 0GPE], and compactness is
 transported by any equivalence of categories. -/
-theorem isFinitePresentation_map_of_equivalence {X Y : Scheme.{u}}
+theorem isFinitePresentation_map_of_equivalence {X Y : AlgebraicGeometry.Scheme.{u}}
     [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y] [QuasiSeparatedSpace Y]
     (e : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ≌
       (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory)
@@ -57,7 +59,7 @@ theorem isFinitePresentation_map_of_equivalence {X Y : Scheme.{u}}
 /-- **An equivalence of categories of quasi-coherent modules preserves and reflects finite
 presentation.**  Rewriting both sides by [Stacks, Tag 0GPE] turns the statement into
 `CategoryTheory.isCardinalPresentable_iff_of_isEquivalence`. -/
-theorem isFinitePresentation_map_equivalence_iff {X Y : Scheme.{u}}
+theorem isFinitePresentation_map_equivalence_iff {X Y : AlgebraicGeometry.Scheme.{u}}
     [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y] [QuasiSeparatedSpace Y]
     (e : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ≌
       (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory)
@@ -71,3 +73,4 @@ theorem isFinitePresentation_map_equivalence_iff {X Y : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

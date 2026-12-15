@@ -97,10 +97,10 @@ universe u v w t
 
 /-- The cup product of even-degree classes of an externally graded algebra, graded by
 codimension: `A^{2r} × A^{2s} → A^{2(r + s)}`. -/
-def ExternallyGradedAlgebra.evenCup {F : Type v} [Field F] (A : ExternallyGradedAlgebra.{v, w} F)
+def _root_.Stacks.ExternallyGradedAlgebra.evenCup {F : Type v} [Field F] (A : Stacks.ExternallyGradedAlgebra.{v, w} F)
     (r s : ℤ) : A.piece (2 * r) →ₗ[F] A.piece (2 * s) →ₗ[F] A.piece (2 * (r + s)) :=
   (A.mul (2 * r) (2 * s)).compr₂
-    (ExternallyGraded.degreeCast (R := F) (X := A.piece) (by ring))
+    (Stacks.ExternallyGraded.degreeCast (R := F) (X := A.piece) (by ring))
 
 namespace Stacks.WeilCohomology
 

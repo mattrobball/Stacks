@@ -28,13 +28,13 @@ retraction. This file packages the three composites as maps
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction Stacks.Gysin Stacks.DeRham.GysinCohomologyBaseChange
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Gysin Stacks.DeRham.GysinCohomologyBaseChange
 open AlgebraicGeometry.Scheme.Hom Stacks.AlgebraicGeometry.ConormalEquations
 open Stacks.AlgebraicGeometry.RegularIdealSheaf Stacks.DeRham.CohomologicalGysin
 
@@ -50,7 +50,7 @@ variable {X W S : Scheme.{u}} (f : X ⟶ S) (πW : W ⟶ S)
 and a morphism `G : W ⟶ X` over `S`, the class of `Hᵠ(X, Ωᵖ_{X/S})` pulled back along `G` and
 restricted to `i_*Ωᵖ_{X/S}`. -/
 def ambientCopy (i : X ⟶ W) (G : W ⟶ X) (wG : G ≫ f = πW ≫ 𝟙 S) (p q : ℕ) :
-    Hgroup (structureSheafRing X.toRingedSpace) ⊤ q (relativeDifferentialForms f (p : ℤ)) ⟶
+    Hgroup (structureSheafRing X.toRingedSpace) ⊤ q (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)) ⟶
       Hgroup (structureSheafRing W.toRingedSpace) ⊤ q (pushforwardRelativeForms i πW (p : ℤ)) :=
   pullbackHgroup (CohomologyPullbackComparison.canonical G.toLRSHom.toShHom) 0 (q : ℤ) q
       (by simp) (formsBaseChangeHom G f πW (𝟙 S) wG (p : ℤ)) ≫
@@ -62,7 +62,7 @@ variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [Is
   (n : ℕ) [SmoothOfRelativeDimension n f] (σ : Spec (.of A) ⟶ X) (hσ : σ ≫ f = 𝟙 _)
 
 /-- The structure morphism `π_W = p₁ ≫ f` of `W = X ×_A X`. -/
-abbrev prodStructure : pullback f f ⟶ Spec (.of A) := pullback.fst f f ≫ f
+abbrev prodStructure : Limits.pullback f f ⟶ Spec (.of A) := pullback.fst f f ≫ f
 
 omit [IsProper f] in
 /-- The first projection `p₁ : W ⟶ X` is a morphism over `Spec A`: `p₁ ≫ f = π_W ≫ 𝟙`. -/
@@ -78,7 +78,7 @@ theorem snd_comp_eq_prodStructure : pullback.snd f f ≫ f = prodStructure f ≫
 instance : LocallyOfFinitePresentation (pullback.diagonal f) := by
   have : LocallyOfFinitePresentation (pullback.diagonal f ≫ pullback.fst f f) := by
     rw [pullback.diagonal_fst]; infer_instance
-  exact locallyOfFinitePresentation_of_comp _ (pullback.fst f f)
+  exact AlgebraicGeometry.locallyOfFinitePresentation_of_comp _ (pullback.fst f f)
 
 omit [IsProper f] in
 include n in
@@ -104,9 +104,9 @@ theorem smooth_prodStructure : Smooth (prodStructure f) :=
 
 /-- **The Gysin map of the diagonal on classes of `X`**: `θ ↦ γ_Δ^{p,q}(p₁^*θ|_Δ)`. -/
 def diagonalGysin (p q : ℕ) :
-    Hgroup (structureSheafRing X.toRingedSpace) ⊤ q (relativeDifferentialForms f (p : ℤ)) ⟶
-      Hgroup (structureSheafRing (pullback f f).toRingedSpace) ⊤ (q + n)
-        (relativeDifferentialForms (prodStructure f) ((p : ℤ) + (n : ℤ))) :=
+    Hgroup (structureSheafRing X.toRingedSpace) ⊤ q (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)) ⟶
+      Hgroup (structureSheafRing (Limits.pullback f f).toRingedSpace) ⊤ (q + n)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (prodStructure f) ((p : ℤ) + (n : ℤ))) :=
   haveI := smooth_prodStructure f n
   ambientCopy f (prodStructure f) (pullback.diagonal f) (pullback.fst f f)
       (fst_comp_eq_prodStructure f) p q ≫
@@ -173,9 +173,9 @@ theorem sectionSnd_koszul_and_conormalRank :
 
 /-- **The Gysin map of `j = (σ ∘ f, id)` on classes of `X`**: `θ ↦ γ_j^{p,q}(p₂^*θ|_j)`. -/
 def sectionFstGysin (p q : ℕ) :
-    Hgroup (structureSheafRing X.toRingedSpace) ⊤ q (relativeDifferentialForms f (p : ℤ)) ⟶
-      Hgroup (structureSheafRing (pullback f f).toRingedSpace) ⊤ (q + n)
-        (relativeDifferentialForms (prodStructure f) ((p : ℤ) + (n : ℤ))) :=
+    Hgroup (structureSheafRing X.toRingedSpace) ⊤ q (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)) ⟶
+      Hgroup (structureSheafRing (Limits.pullback f f).toRingedSpace) ⊤ (q + n)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (prodStructure f) ((p : ℤ) + (n : ℤ))) :=
   haveI := smooth_prodStructure f n
   ambientCopy f (prodStructure f) (sectionFst f σ hσ) (pullback.snd f f)
       (snd_comp_eq_prodStructure f) p q ≫
@@ -185,9 +185,9 @@ def sectionFstGysin (p q : ℕ) :
 
 /-- **The Gysin map of `j' = (id, σ ∘ f)` on classes of `X`**: `θ ↦ γ_{j'}^{p,q}(p₁^*θ|_{j'})`. -/
 def sectionSndGysin (p q : ℕ) :
-    Hgroup (structureSheafRing X.toRingedSpace) ⊤ q (relativeDifferentialForms f (p : ℤ)) ⟶
-      Hgroup (structureSheafRing (pullback f f).toRingedSpace) ⊤ (q + n)
-        (relativeDifferentialForms (prodStructure f) ((p : ℤ) + (n : ℤ))) :=
+    Hgroup (structureSheafRing X.toRingedSpace) ⊤ q (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)) ⟶
+      Hgroup (structureSheafRing (Limits.pullback f f).toRingedSpace) ⊤ (q + n)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (prodStructure f) ((p : ℤ) + (n : ℤ))) :=
   haveI := smooth_prodStructure f n
   ambientCopy f (prodStructure f) (sectionSnd f σ hσ) (pullback.fst f f)
       (fst_comp_eq_prodStructure f) p q ≫

@@ -321,7 +321,7 @@ and flat over A — with the finite affine cover bound inside the existential an
 properness. The closing citation to Hartshorne that flatness is essential is remark-level and \
 appears as documentation in the module docstring."]
 theorem exists_finiteProjectiveModel_homology_iso_functorial [IsNoetherianRing A] [IsProper f]
-    [F.IsCoherent] (hflat : IsFlatOver f.toLRSHom.toShHom F) :
+    [(Root.SheafOfModules.IsCoherent F)] (hflat : IsFlatOver f.toLRSHom.toShHom F) :
     haveI : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
     ∃ (M : CochainComplex (ModuleCat.{u} A) ℤ) (a b : ℤ),
       M.IsStrictlyGE a ∧ M.IsStrictlyLE b ∧

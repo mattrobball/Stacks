@@ -30,6 +30,7 @@ of Stacks 0D39 are read on the scheme `X_y`.
 * `AlgebraicGeometry.Space.generatedFrom_map_restrictToChartScheme`: and generation.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
@@ -37,15 +38,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasFiniteBiproducts.of_hasFiniteProducts
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- A finite sum of morphisms of sheaves of modules acts on sections as the sum. -/
@@ -64,15 +66,15 @@ theorem sheafOfModules_sum_val_app_apply {C : Type*} [Category C] {J : Grothendi
 surjective on the sections over every affine étale chart.** -/
 theorem exists_eq_sum_of_jointlyEpi {r : ℕ} {M : Fin r → Modules.{u, u} B S hS F hF}
     {N : Modules.{u, u} B S hS F hF} (φ : ∀ i, M i ⟶ N)
-    (hM : ∀ i, (M i).IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
+    (hM : ∀ i, (Stacks.SheafOfModules.IsQuasicoherentOnSite (M i))) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N))
     (hφ : ∀ ⦃Q : Modules.{u, u} B S hS F hF⦄ (g : N ⟶ Q), (∀ i, φ i ≫ g = 0) → g = 0)
     (W : SmallEtale B S hS F)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
     (s : N.val.obj (op W)) :
     ∃ t : ∀ i, (M i).val.obj (op W), s = ∑ i, (φ i).val.app (op W) (t i) := by
   have hd : Epi (biproduct.desc φ) := Preadditive.epi_of_cancel_zero _ fun {Q} g hg =>
     hφ g fun i => by rw [← biproduct.ι_desc_assoc φ i, hg, comp_zero]
-  have hqc : (⨁ M).IsQuasicoherentOnSite := by
+  have hqc : (Stacks.SheafOfModules.IsQuasicoherentOnSite (⨁ M)) := by
     have h := SheafOfModules.isQuasicoherentOnSite_coproduct _ M hM
     exact SheafOfModules.IsQuasicoherentOnSite.of_iso (biproduct.isoCoproduct M).symm h
   obtain ⟨t₀, ht⟩ := surjective_val_app_of_epi_of_isQuasicoherentOnSite _ hd hqc hN W hW s
@@ -91,7 +93,7 @@ affine `V` the chart is affine and every section of `N` there is a sum of images
 (`AlgebraicGeometry.Space.exists_eq_sum_of_jointlyEpi`), and the affine opens cover. -/
 theorem eq_zero_of_restrictToChartScheme_comp_eq_zero (A : SmallEtale B S hS F) {r : ℕ}
     {M : Fin r → Modules.{u, u} B S hS F hF} {N : Modules.{u, u} B S hS F hF} (φ : ∀ i, M i ⟶ N)
-    (hM : ∀ i, (M i).IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
+    (hM : ∀ i, (Stacks.SheafOfModules.IsQuasicoherentOnSite (M i))) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N))
     (hφ : ∀ ⦃Q : Modules.{u, u} B S hS F hF⦄ (g : N ⟶ Q), (∀ i, φ i ≫ g = 0) → g = 0)
     {Q : SheafOfModules.{u} (chartScheme A).ringCatSheaf}
     (g : (restrictToChartSchemeFunctor B S hS F hF A).obj N ⟶ Q)
@@ -114,10 +116,10 @@ theorem eq_zero_of_restrictToChartScheme_comp_eq_zero (A : SmallEtale B S hS F) 
   refine (adj.homEquiv _ _).injective (Eq.trans ?_ h0.symm)
   have hz : ∀ i, P.map (φ i) ≫ adj.homEquiv _ _ g = 0 := fun i => by
     rw [← adj.homEquiv_naturality_left, hg' i, adj.homEquiv_unit, Functor.map_zero, comp_zero]
-  have haff : ∀ (V : (chartScheme A).Opens), IsAffineOpen V →
+  have haff : ∀ (V : (chartScheme A).Opens), AlgebraicGeometry.IsAffineOpen V →
       ∀ x, (adj.homEquiv _ _ g).app (op V) x = 0 := by
     intro V hV x
-    have hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj
+    have hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj
         ((openChartFunctor B S hS F A).obj V)) := hV
     obtain ⟨t, ht⟩ := exists_eq_sum_of_jointlyEpi φ hM hN hφ _ hW x.down
     have hx : x = ∑ i, (P.map (φ i)).app (op V) (ULift.up (t i)) := by
@@ -139,7 +141,7 @@ theorem eq_zero_of_restrictToChartScheme_comp_eq_zero (A : SmallEtale B S hS F) 
   obtain ⟨V⟩ := V
   change (adj.homEquiv _ _ g).app (op V) x = (0 : Q.val.obj (op V))
   refine Stacks.SheafOfModules.eq_zero_of_locally_eq_zero (M := Q)
-    (S := Sieve.generate (fun (V' : (chartScheme A).Opens) (_ : V' ⟶ V) => IsAffineOpen V'))
+    (S := Sieve.generate (fun (V' : (chartScheme A).Opens) (_ : V' ⟶ V) => AlgebraicGeometry.IsAffineOpen V'))
     _ ?_ fun V' f hf => ?_
   · intro y hy
     obtain ⟨V', hV', hyV', hle⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
@@ -156,7 +158,7 @@ theorem eq_zero_of_restrictToChartScheme_comp_eq_zero (A : SmallEtale B S hS F) 
 is generated in the same degrees.** -/
 theorem generatedFrom_map_restrictToChartScheme (A : SmallEtale B S hS F) {r : ℕ}
     (G : Stacks.CommutingFamily (Modules.{u, u} B S hS F hF) r)
-    (hqc : ∀ n, (G.obj n).IsQuasicoherentOnSite) {N : ℕ} (hG : G.GeneratedFrom N) :
+    (hqc : ∀ n, (Stacks.SheafOfModules.IsQuasicoherentOnSite (G.obj n))) {N : ℕ} (hG : G.GeneratedFrom N) :
     (G.map (restrictToChartSchemeFunctor B S hS F hF A)).GeneratedFrom N :=
   fun n hn _ g hg => eq_zero_of_restrictToChartScheme_comp_eq_zero A (fun i => G.act i n)
     (fun _ => hqc n) (hqc (n + 1)) (fun _ g' hg' => hG n hn g' hg') g hg
@@ -164,3 +166,4 @@ theorem generatedFrom_map_restrictToChartScheme (A : SmallEtale B S hS F) {r : �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

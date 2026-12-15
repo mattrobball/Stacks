@@ -30,13 +30,15 @@ obtained by applying `RSheafHom(-, L)` to that of `α` (Stacks 08JC) gives the s
 * [Stacks Project, Tag 0A8Z](https://stacks.math.columbia.edu/tag/0A8Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -61,7 +63,7 @@ theorem isIso_homologyMap_derivedSheafHom_map_of_approximation
     IsIso ((DerivedCategory.homologyFunctor
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) n).map
       (((derivedSheafHomBifunctor X).map α.op).app L)) := by
-  obtain ⟨Z, g, h, hT⟩ := distinguished_cocone_triangle α
+  obtain ⟨Z, g, h, hT⟩ := Pretriangulated.distinguished_cocone_triangle α
   have hZ : Z.IsLE (m - 1) :=
     DerivedCategory.triangle_obj₃_isLE_of_approximation _ hT m hiso hepi
   have hHL : (((derivedSheafHomBifunctor X).obj (op Z)).obj L).IsGE (b - (m - 1)) :=
@@ -72,3 +74,4 @@ theorem isIso_homologyMap_derivedSheafHom_map_of_approximation
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

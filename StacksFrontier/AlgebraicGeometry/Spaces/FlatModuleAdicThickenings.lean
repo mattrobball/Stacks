@@ -68,9 +68,10 @@ The module universe is independent of the universe of the site, as it is for
 * [Stacks Project, Tag 04NG](https://stacks.math.columbia.edu/tag/04NG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u m
 
@@ -95,8 +96,9 @@ private theorem flat_of_flat_quotient_pow_of_isLocalRing
     (maximalIdeal T) hJ M LinearMap.id
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The local step of Stacks 08VP.**  Let `f : X ⟶ Y` be a morphism of algebraic spaces over
 `S`, let `F` be an `𝒪_X`-module and let `x̄` be a geometric point of `X` whose étale local ring
@@ -179,3 +181,4 @@ theorem isFlatOverAtGeometricPoint_of_flat_quotient_pow_of_ne_top
 end AlgebraicGeometry.Space
 
 end
+end Stacks

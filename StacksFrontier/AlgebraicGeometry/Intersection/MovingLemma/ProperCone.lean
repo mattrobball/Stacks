@@ -62,9 +62,10 @@ construction.
 * [Stacks Project, Tag 0AZQ](https://stacks.math.columbia.edu/tag/0AZQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -182,3 +183,4 @@ public theorem exists_coneCl_intersectProperly_inter_eq [IsAlgClosed k] [FiniteD
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

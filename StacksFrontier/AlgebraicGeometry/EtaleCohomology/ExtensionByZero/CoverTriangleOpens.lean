@@ -126,7 +126,7 @@ theorem mono_etaleModuleOpensComparison_app {V V' : X.Opens} (h : V ≤ V')
 /-- **The Mayer–Vietoris sequence of two opens, extended by zero**:
 `0 ⟶ F_{A ∩ B} ⟶ F_A ⊕ F_B ⟶ F_{A ∪ B} ⟶ 0` is short exact. -/
 theorem shortExact_etaleModuleOpensShortComplex (F : EtaleModules.{u, r} Λ X) :
-    (ShortComplex.biprodMayerVietoris
+    (CategoryTheory.ShortComplex.biprodMayerVietoris
       ((etaleModuleOpensComparison Λ (inf_le_left : A ⊓ B ≤ A)).app F)
       ((etaleModuleOpensComparison Λ (inf_le_right : A ⊓ B ≤ B)).app F)
       ((etaleModuleOpensComparison Λ (le_sup_left : A ≤ A ⊔ B)).app F)
@@ -154,20 +154,20 @@ theorem shortExact_etaleModuleOpensShortComplex (F : EtaleModules.{u, r} Λ X) :
     (isZero_map_of_not_mem Λ _ (fun hxV ↦ hx (h hxV)) F).isIso
       (isZero_map_of_not_mem Λ _ hx F) _
   refine ((jointlyReflect Λ).shortExact_iff _).2 fun x ↦ ?_
-  refine ShortComplex.shortExact_map_biprodMayerVietoris (Lf x) _ _ _ _ _ ?_
+  refine CategoryTheory.ShortComplex.shortExact_map_biprodMayerVietoris (Lf x) _ _ _ _ _ ?_
   by_cases hxA : x ∈ A
   · have h1 := hcomp (le_sup_left : A ≤ A ⊔ B) x hxA
     by_cases hxB : x ∈ B
     · have h2 := hcomp (inf_le_right : A ⊓ B ≤ B) x ⟨hxA, hxB⟩
-      exact ShortComplex.shortExact_biprodMayerVietoris_of_isIso_fst _ _ _ _ _
+      exact CategoryTheory.ShortComplex.shortExact_biprodMayerVietoris_of_isIso_fst _ _ _ _ _
     · have := hzero (inf_le_right : A ⊓ B ≤ B) x hxB
-      exact ShortComplex.shortExact_biprodMayerVietoris_of_isIso_fst _ _ _ _ _
+      exact CategoryTheory.ShortComplex.shortExact_biprodMayerVietoris_of_isIso_fst _ _ _ _ _
   · have := hzero (inf_le_left : A ⊓ B ≤ A) x hxA
     by_cases hxB : x ∈ B
     · have h2 := hcomp (le_sup_right : B ≤ A ⊔ B) x hxB
-      exact ShortComplex.shortExact_biprodMayerVietoris_of_isIso_snd _ _ _ _ _
+      exact CategoryTheory.ShortComplex.shortExact_biprodMayerVietoris_of_isIso_snd _ _ _ _ _
     · have := hzero (le_sup_right : B ≤ A ⊔ B) x
         fun h ↦ (TopologicalSpace.Opens.mem_sup.1 h).elim hxA hxB
-      exact ShortComplex.shortExact_biprodMayerVietoris_of_isIso_snd _ _ _ _ _
+      exact CategoryTheory.ShortComplex.shortExact_biprodMayerVietoris_of_isIso_snd _ _ _ _ _
 
 end Stacks.EtaleCohomology

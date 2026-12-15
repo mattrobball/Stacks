@@ -158,7 +158,7 @@ public theorem isIso_comparisonMap_of_completedComplementIsFormalSections
       ((adicCompletionUnit S.A S.I S.I.fg_of_isNoetherianRing).app
         (D.complement.obj M)))) :
     IsIso (comparisonMap S.A S.I S.a ((restrictedTildeFunctor S).obj M)) := by
-  have hc : ((restrictedTildeFunctor S).obj M).IsCoherent :=
+  have hc : (Root.SheafOfModules.IsCoherent ((restrictedTildeFunctor S).obj M)) :=
     complementTilde_eq_restrictedTildeFunctor_obj S M ▸
       Stacks.LocalCohomology.isCoherent_complementTilde S.A S.a M
   refine (@isIso_comparisonMap_iff_realized S.A _ S.I S.a
@@ -261,7 +261,7 @@ granting `Stacks.Algebraization.CompletedComplementIsFormalSections`. -/
 public theorem isIso_comparisonMap_of_serreOne_of_completedComplementIsFormalSections
     (h0BLX : CompletedComplementIsFormalSections.{u})
     {B : Type u} [CommRing B] [IsNoetherianRing B] {I a : Ideal B} (hIa : I ≤ a)
-    (G : (complementZeroLocus B a : Scheme).Modules) (hG : G.IsCoherent)
+    (G : (complementZeroLocus B a : Scheme).Modules) (hG : (Root.SheafOfModules.IsCoherent G))
     (hFSH : FormalSectionsHypotheses B I a G) (hS : IsSerreOneOffVanishing B I a G) :
     IsIso (comparisonMap B I a G) := by
   have := hG

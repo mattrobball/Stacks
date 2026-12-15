@@ -55,6 +55,7 @@ pullback of `E` is the degreewise pullback of that resolution, by Stacks 06YY.
 * [Stacks Project, Tag 06YY](https://stacks.math.columbia.edu/tag/06YY)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtaleRingedToposHom_additive
@@ -67,13 +68,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X X' : AlgebraicSpaces B S hS} (g : X' ⟶ X) (hg : yoneda.relativelyRepresentable g.hom)
 
 /-! ### The localized pullback on slices -/
@@ -166,7 +168,7 @@ theorem coversTop_smallBaseChange :
     (BigFppfOver.toScheme B S hS).map c.val.val z', ?_⟩
   have h1 : c.val.val ≫ (SmallEtale.toOver B S hS X'.obj).map ca.hom = p.val :=
     congrArg Subtype.val ca.map_val
-  rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, h1, hz]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, h1, hz]
 
 /-! ### The localized pullback is right exact and carries the unit to the unit -/
 
@@ -209,7 +211,7 @@ def baseChangeSlicePullbackUnitIso (W : SmallEtale B S hS X.obj) :
       (SheafOfModules.unit (structureRingSheaf B S hS X)) ≪≫
     (SheafOfModules.overFunctor.{u} (structureRingSheaf B S hS X')
       ((smallBaseChange B S hS g hg).obj W)).mapIso (modulePullbackUnitIso B S hS g) ≪≫
-    SheafOfModules.overFunctorUnitIso _ _
+    Root.SheafOfModules.overFunctorUnitIso _ _
 
 /-- Reading the slice at a chart on the chart carries the structure sheaf to the structure
 sheaf. -/
@@ -218,7 +220,7 @@ def chartModuleSliceReindexUnitIso {Z : AlgebraicSpaces B S hS} (W : SmallEtale 
         (SheafOfModules.unit ((structureRingSheaf B S hS Z).over W)) ≅
       SheafOfModules.unit (structureRingSheaf B S hS (chartSpace B S hS Z W)) :=
   (chartModuleSliceReindex B S hS Z W).mapIso
-      (SheafOfModules.overFunctorUnitIso (structureRingSheaf B S hS Z) W).symm ≪≫
+      (Root.SheafOfModules.overFunctorUnitIso (structureRingSheaf B S hS Z) W).symm ≪≫
     ((chartModuleRestrictionSliceIso B S hS Z W).app
       (SheafOfModules.unit (structureRingSheaf B S hS Z))).symm ≪≫
     modulePullbackUnitIso B S hS (chartToSpace B S hS Z W)
@@ -572,3 +574,4 @@ theorem isPseudoCoherent_smallEtaleDerivedModulePullback_of_representable :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

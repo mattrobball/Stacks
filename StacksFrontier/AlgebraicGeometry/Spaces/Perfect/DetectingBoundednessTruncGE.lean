@@ -79,6 +79,7 @@ a group of morphisms of `D(𝒪_X)` is `Subsingleton`, the category being preadd
 * [Stacks Project, Tag 0GEL](https://stacks.math.columbia.edu/tag/0GEL)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -88,14 +89,15 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 variable (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
 
@@ -103,10 +105,10 @@ variable (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S 
 private theorem isQuasicoherentOnSite_homology_shift
     [HasDerivedCategory.{w} (Modules.{u, u} B S hS X hX)]
     (M : DerivedCategory (Modules.{u, u} B S hS X hX))
-    (hM : ∀ j : ℤ, ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX) j).obj
-      M).IsQuasicoherentOnSite) (n j : ℤ) :
-    ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX) j).obj
-      (M⟦n⟧)).IsQuasicoherentOnSite :=
+    (hM : ∀ j : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX) j).obj
+      M))) (n j : ℤ) :
+    (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX) j).obj
+      (M⟦n⟧))) :=
   (qcohModules B S hS ⟨X, hX⟩).prop_of_iso
     (((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX) 0).shiftIso n j (n + j)
       rfl).app M).symm (hM (n + j))
@@ -129,8 +131,8 @@ theorem exists_threshold_subsingleton_hom_negShift_of_isPerfect
     (P : DerivedCategory (Modules.{u, u} B S hS X hX))
     (hP : (smallEtaleRingedSite B S hS X hX).IsPerfect P) :
     ∃ c : ℤ, ∀ M : DerivedCategory (Modules.{u, u} B S hS X hX),
-      (∀ j : ℤ, ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX) j).obj
-        M).IsQuasicoherentOnSite) →
+      (∀ j : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX) j).obj
+        M))) →
       ∀ b : ℤ, M.IsLE b → ∀ i : ℤ, b + c ≤ i → Subsingleton (P⟦-i⟧ ⟶ M) := by
   obtain ⟨a₀, b₀, -, hvan⟩ :=
     exists_window_subsingleton_hom_of_isPerfect B S hS hZ X hX hqc hqs P hP
@@ -171,16 +173,16 @@ theorem eventually_subsingleton_hom_iff_truncGE_of_isPerfect
     [HasDerivedCategory.{w} (Modules.{u, u} B S hS X hX)]
     (P E : DerivedCategory (Modules.{u, u} B S hS X hX))
     (hP : (smallEtaleRingedSite B S hS X hX).IsPerfect P)
-    (hE : ∀ j : ℤ, ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX) j).obj
-      E).IsQuasicoherentOnSite)
+    (hE : ∀ j : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX) j).obj
+      E)))
     (a : ℤ) :
     (∃ N : ℤ, ∀ i : ℤ, N ≤ i → Subsingleton (P⟦-i⟧ ⟶ E)) ↔
       ∃ N : ℤ, ∀ i : ℤ, N ≤ i →
         Subsingleton (P⟦-i⟧ ⟶ (DerivedCategory.TStructure.t.truncGE a).obj E) := by
   obtain ⟨c, hc⟩ :=
     exists_threshold_subsingleton_hom_negShift_of_isPerfect B S hS hZ X hX hqc hqs P hP
-  have hAqc : ∀ j : ℤ, ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX) j).obj
-      ((DerivedCategory.TStructure.t.truncLE (a - 1)).obj E)).IsQuasicoherentOnSite := fun j =>
+  have hAqc : ∀ j : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX) j).obj
+      ((DerivedCategory.TStructure.t.truncLE (a - 1)).obj E))) := fun j =>
     Stacks.SmallDerivedCategory.prop_homologyFunctor_truncLE_obj
       (qcohModules B S hS ⟨X, hX⟩) E (fun k => hE k) (a - 1) j
   have hiff : ∀ i : ℤ, a - 1 + c ≤ i →
@@ -205,3 +207,4 @@ theorem eventually_subsingleton_hom_iff_truncGE_of_isPerfect
 end AlgebraicGeometry.Space
 
 end
+end Stacks

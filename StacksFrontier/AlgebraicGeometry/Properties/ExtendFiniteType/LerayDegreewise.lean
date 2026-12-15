@@ -131,8 +131,8 @@ omit [EnoughInjectives D] in
 right derived functors.**  This is [Stacks, Tag 015C] part (2) read through the comparison of
 the `ℕ`-indexed and the `ℤ`-indexed right derived functors. -/
 theorem rightAcyclic_iff_isZero_rightDerived [PreservesFiniteLimits F] (M : C) :
-    F.rightAcyclic M ↔ ∀ p : ℕ, 0 < p → IsZero ((F.rightDerived p).obj M) := by
-  rw [(F.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus M).2 inferInstance]
+    (CategoryTheory.Functor.rightAcyclic F M) ↔ ∀ p : ℕ, 0 < p → IsZero ((F.rightDerived p).obj M) := by
+  rw [((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus F M)).2 inferInstance]
   refine ⟨fun h p hp => ?_, fun h i hi => ?_⟩
   · exact (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff F p M).2
       (h (p : ℤ) (by exact_mod_cast hp))
@@ -153,7 +153,7 @@ def mapHomotopyCategoryPlusSingleObjIso (n : ℤ) (X : C) :
 `F` then the bounded below right derived functor `RF` carries `M[0]` to `F(M)[0]`: the unit of
 `RF` is invertible there by definition of right acyclicity, and `F` carries `M[0]` to
 `F(M)[0]`. -/
-def rightDerivedFunctorPlusSingleObjIso (M : C) (hM : F.rightAcyclic M) :
+def rightDerivedFunctorPlusSingleObjIso (M : C) (hM : (CategoryTheory.Functor.rightAcyclic F M)) :
     F.rightDerivedFunctorPlus.obj ((DerivedCategory.Plus.singleFunctor C 0).obj M) ≅
       (DerivedCategory.Plus.singleFunctor D 0).obj (F.obj M) :=
   have : IsIso (F.rightDerivedFunctorPlusUnith.app
@@ -173,18 +173,18 @@ def rightDerivedFunctorPlusSingleObjIso (M : C) (hM : F.rightAcyclic M) :
       F.rightDerivedFunctorPlusUnith ((HomotopyCategory.Plus.singleFunctor C 0).obj M)]
     infer_instance
   F.rightDerivedFunctorPlus.mapIso
-      ((Functor.singleFunctorPlusIsoCompQh (A := C) 0).app M) ≪≫
+      ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := C) 0).app M) ≪≫
     (asIso (F.rightDerivedFunctorPlusUnith.app
       ((HomotopyCategory.Plus.singleFunctor C 0).obj M))).symm ≪≫
     DerivedCategory.Plus.Qh.mapIso (mapHomotopyCategoryPlusSingleObjIso F 0 M) ≪≫
-    ((Functor.singleFunctorPlusIsoCompQh (A := D) 0).app (F.obj M)).symm
+    ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := D) 0).app (F.obj M)).symm
 
 /-- **The degreewise right derived functors of a composite.**  Let `F : 𝒜 ⥤ ℬ` and `G : ℬ ⥤ 𝒞`
 be additive functors between abelian categories with `𝒜` and `ℬ` having enough injectives.  If
 `F` carries every injective object of `𝒜` to an object right acyclic for `G`, and `M` is an
 object of `𝒜` right acyclic for `F`, then `R^n(G ∘ F)(M) ≅ R^nG(F(M))` in every degree `n`. -/
-def rightDerivedCompObjIso (hFG : ∀ I : C, Injective I → G.rightAcyclic (F.obj I))
-    (M : C) (hM : F.rightAcyclic M) (n : ℕ) :
+def rightDerivedCompObjIso (hFG : ∀ I : C, Injective I → (CategoryTheory.Functor.rightAcyclic G (F.obj I)))
+    (M : C) (hM : (CategoryTheory.Functor.rightAcyclic F M)) (n : ℕ) :
     ((F ⋙ G).rightDerived n).obj M ≅ (G.rightDerived n).obj (F.obj M) :=
   (Stacks.DerivedIndexing.rightDerivedIso (F ⋙ G) n).app M ≪≫
     (DerivedCategory.Plus.homologyFunctor E (n : ℤ)).mapIso

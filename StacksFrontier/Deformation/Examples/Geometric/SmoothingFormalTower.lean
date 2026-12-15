@@ -32,9 +32,10 @@ the differentials is computed in the local rings.
 * [Stacks Project, Tag 06HN](https://stacks.math.columbia.edu/tag/06HN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -258,7 +259,7 @@ the special fibre of a flat essentially finite type `k⟦t⟧`-algebra `B` with 
 Fitting ideal of `Ω_{B/k⟦t⟧}`. -/
 private theorem exists_flat_specialFiber_pow_mem_fittingIdeal_stalk (k : Type u) [Field k]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f]
-    (hlci : IsLocalCompleteIntersectionOverField f) (x : X) :
+    (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionOverField f) (x : X) :
     letI : Algebra k (X.presheaf.stalk x) := stalkAlgebraOver (Over.mk f) x
     ∃ (dimA trdegR N : ℕ),
       ringKrullDim (X.presheaf.stalk x) = (dimA : WithBot ℕ∞) ∧
@@ -305,12 +306,12 @@ in the local rings of `X_n`: it is the unit ideal at the smooth points, and at `
 of `X_n` is `B_i/t^{n+1}`, where Fitting ideals commute with base change ([Stacks, Tag 07ZA]). -/
 theorem exists_formalSmoothingTower (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f]
-    (hlci : IsLocalCompleteIntersectionOverField f) (hfin : ((f.smoothLocus : Set X)ᶜ).Finite)
+    (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionOverField f) (hfin : ((f.smoothLocus : Set X)ᶜ).Finite)
     (hdim : topologicalKrullDim X ≤ 1) :
-    ∃ (Xn : ℕ → Scheme.{u}) (q : ∀ n, Xn n ⟶ adicThickening (PowerSeries k) (discIdeal k) n)
+    ∃ (Xn : ℕ → Scheme.{u}) (q : ∀ n, Xn n ⟶ AlgebraicGeometry.adicThickening (PowerSeries k) (discIdeal k) n)
       (i : ∀ n, Xn n ⟶ Xn (n + 1)),
       (∀ n, IsPullback (i n) (q n) (q (n + 1))
-        (adicThickeningSucc (PowerSeries k) (discIdeal k) n)) ∧
+        (AlgebraicGeometry.adicThickeningSucc (PowerSeries k) (discIdeal k) n)) ∧
       (∀ n, Flat (q n)) ∧
       (∃ e₀ : X ≅ Xn 0, e₀.hom ≫ q 0 ≫
           Spec.map (CommRingCat.ofHom (algebraMap k (PowerSeries k ⧸ discIdeal k ^ (0 + 1)))) =
@@ -319,7 +320,7 @@ theorem exists_formalSmoothingTower (k : Type u) [Field k] {X : Scheme.{u}}
         (q n).appLE ⊤ U.val (SmoothingCriterion.le_preimage_top (q n) U.val)
             ((Scheme.ΓSpecIso (.of (PowerSeries k ⧸ discIdeal k ^ (n + 1)))).inv
               (Ideal.Quotient.mk (discIdeal k ^ (n + 1)) (PowerSeries.X ^ n))) ∈
-          (fittingIdeal (Scheme.Hom.relativeDifferentials (q n)) (1 : ℤ)).ideal U := by
+          (AlgebraicGeometry.fittingIdeal (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (q n)) (1 : ℤ)).ideal U := by
   classical
   let X' : Over (Spec (.of k)) := Over.mk f
   have : IsSeparated X'.hom := ‹_›
@@ -370,3 +371,4 @@ theorem exists_formalSmoothingTower (k : Type u) [Field k] {X : Scheme.{u}}
 end Deformation.Examples.Smoothing
 
 end
+end Stacks

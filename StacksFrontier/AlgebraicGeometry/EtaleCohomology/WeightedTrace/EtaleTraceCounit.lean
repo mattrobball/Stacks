@@ -61,15 +61,17 @@ against its inverse.
 * [Stacks Project, Tag 03SE](https://stacks.math.columbia.edu/tag/03SE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
   (U : SmallEtale B X hX)
 
 /-- **The trace map of Stacks 0GKG for an étale morphism with its canonical weighting.** The
@@ -120,7 +122,7 @@ theorem etaleCanonicalTrace_naturality
 
 section Finite
 
-variable [IsFinite (B.inclusion.map U.obj.hom)]
+variable [AlgebraicGeometry.IsFinite (B.inclusion.map U.obj.hom)]
 
 /-- For a finite étale `j` the trace map of Stacks 03SE is defined on `j_* j^{-1}` rather than on
 `j_! j^{-1}`, through the comparison isomorphism `j_! ≅ j_*`. Composing the comparison with it
@@ -185,7 +187,7 @@ theorem moduleEtaleCanonicalTrace_naturality
 
 section Finite
 
-variable [IsFinite (B.inclusion.map U.obj.hom)]
+variable [AlgebraicGeometry.IsFinite (B.inclusion.map U.obj.hom)]
 
 /-- On sheaves of `Λ`-modules: for a finite étale `j`, composing the comparison `j_! ⟶ j_*` with
 the trace map of Stacks 03SE returns the counit of `j_! ⊣ j^{-1}`. -/
@@ -208,3 +210,4 @@ end Modules
 end AlgebraicGeometry
 
 end
+end Stacks

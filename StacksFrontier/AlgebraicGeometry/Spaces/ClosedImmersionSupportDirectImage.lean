@@ -41,15 +41,17 @@ base change of étale scheme charts; it is not identified here with
 * [Stacks Project, Tag 0EE3](https://stacks.math.columbia.edu/tag/0EE3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {Z X : AlgebraicSpaces B S hS}
 
 /-- For a closed immersion `i : Z ⟶ X` of algebraic spaces, an `𝒪_Z`-module `G` and a geometric
@@ -68,8 +70,8 @@ direct image, the image `i(z̄)` of a geometric point `z̄` of `Z` lies in `Supp
 `z̄` lies in `Supp(G)`. -/
 theorem mem_supportOfSheaf_chartDirectImage_iff (i : Z ⟶ X)
     (hi : IsClosedImmersion B S hS i.hom) (G : Modules.{u, u} B S hS Z.obj Z.property)
-    [G.IsQuasicoherentOnSite]
-    [(chartDirectImage B S hS i hi G).IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite G)]
+    [(SheafOfModules.IsQuasicoherentOnSite (chartDirectImage B S hS i hi G))]
     (zbar : GeometricPoint B S hS Z.obj) :
     (geometricPointMap i.hom zbar).image ∈ supportOfSheaf B S hS X.obj
         ((SheafOfModules.toSheaf _).obj (chartDirectImage B S hS i hi G)) ↔
@@ -83,8 +85,8 @@ theorem mem_supportOfSheaf_chartDirectImage_iff (i : Z ⟶ X)
 direct image, `|i|(Supp(G)) ⊆ Supp(i_*G)`. -/
 theorem image_supportOfSheaf_subset_supportOfSheaf_chartDirectImage (i : Z ⟶ X)
     (hi : IsClosedImmersion B S hS i.hom) (G : Modules.{u, u} B S hS Z.obj Z.property)
-    [G.IsQuasicoherentOnSite]
-    [(chartDirectImage B S hS i hi G).IsQuasicoherentOnSite] :
+    [(SheafOfModules.IsQuasicoherentOnSite G)]
+    [(SheafOfModules.IsQuasicoherentOnSite (chartDirectImage B S hS i hi G))] :
     pointsMap B S hS Z.obj i.hom '' supportOfSheaf B S hS Z.obj
         ((SheafOfModules.toSheaf _).obj G) ⊆
       supportOfSheaf B S hS X.obj
@@ -98,8 +100,8 @@ theorem image_supportOfSheaf_subset_supportOfSheaf_chartDirectImage (i : Z ⟶ X
 direct image, `Supp(i_*G) ∩ |i|(|Z|) = |i|(Supp(G))`. -/
 theorem supportOfSheaf_chartDirectImage_inter_range (i : Z ⟶ X)
     (hi : IsClosedImmersion B S hS i.hom) (G : Modules.{u, u} B S hS Z.obj Z.property)
-    [G.IsQuasicoherentOnSite]
-    [(chartDirectImage B S hS i hi G).IsQuasicoherentOnSite] :
+    [(SheafOfModules.IsQuasicoherentOnSite G)]
+    [(SheafOfModules.IsQuasicoherentOnSite (chartDirectImage B S hS i hi G))] :
     supportOfSheaf B S hS X.obj
           ((SheafOfModules.toSheaf _).obj (chartDirectImage B S hS i hi G)) ∩
         Set.range (pointsMap B S hS Z.obj i.hom) =
@@ -117,3 +119,4 @@ theorem supportOfSheaf_chartDirectImage_inter_range (i : Z ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

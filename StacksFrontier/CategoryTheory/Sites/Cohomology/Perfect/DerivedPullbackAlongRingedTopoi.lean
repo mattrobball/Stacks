@@ -66,9 +66,10 @@ assertion of Stacks 08H6 asks for none.
 * [Stacks Project, Tag 06YY](https://stacks.math.columbia.edu/tag/06YY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 open Stacks.Cohomology.DerivedPullbackOnRingedTopoi
 open Stacks.Cohomology.DerivedPullbackCompositionOnTopoi
@@ -327,3 +328,4 @@ end Main
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

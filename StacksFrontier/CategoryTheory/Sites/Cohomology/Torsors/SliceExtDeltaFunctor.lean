@@ -114,7 +114,7 @@ variable [HasSheafify K AddCommGrpCat.{t}] [HasSheafify (K.over U) AddCommGrpCat
 /-- **The `δ`-functor `G ↦ Extⁿ(ℤ, G|_U)`** on abelian sheaves on `C`: the `Ext`-groups on the
 localized site out of the constant sheaf `ℤ`, precomposed with the exact restriction functor. Its
 degree-`n` value at `G` is `CategoryTheory.Sheaf.H (G.over U) n`. -/
-def sliceExtDeltaFunctor : DeltaFunctor (Sheaf K AddCommGrpCat.{t}) AddCommGrpCat.{t} :=
+def sliceExtDeltaFunctor : CategoryTheory.DeltaFunctor (Sheaf K AddCommGrpCat.{t}) AddCommGrpCat.{t} :=
   ModuleSheafCohomology.extDeltaFunctor (K.overPullback AddCommGrpCat.{t} U) (sliceUnit K U)
 
 omit [HasSheafify K AddCommGrpCat.{t}] [HasSheafify (K.over U) AddCommGrpCat.{t}]
@@ -237,7 +237,7 @@ instance rightDerivedDeltaFunctor_sections_isUniversal [HasSheafify K AddCommGrp
     [K.WEqualsLocallyBijective AddCommGrpCat.{t}] [EnoughInjectives (Sheaf K AddCommGrpCat.{t})] :
     (Stacks.Cohomology.CechDelta.rightDerivedDeltaFunctor
       ((sheafSections K AddCommGrpCat.{t}).obj (op U))).IsUniversal :=
-  DeltaFunctor.isUniversal_of_isZero_injective _ fun n I _ ↦
+  CategoryTheory.DeltaFunctor.isUniversal_of_isZero_injective _ fun n I _ ↦
     ((sheafSections K AddCommGrpCat.{t}).obj (op U)).isZero_rightDerived_obj_injective_succ n I
 
 variable [HasSheafify K AddCommGrpCat.{max u v w}]
@@ -254,7 +254,7 @@ def sliceExtIsoRightDerived : sliceExtDeltaFunctor.{max u v w} K U ≅
     Stacks.Cohomology.CechDelta.rightDerivedDeltaFunctor
       ((sheafSections K AddCommGrpCat.{max u v w}).obj (op U)) :=
   haveI := sliceExtDeltaFunctor_isUniversal.{w} K U
-  DeltaFunctor.IsUniversal.isoOfIso (sliceExtZeroIso K U ≪≫
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso (sliceExtZeroIso K U ≪≫
     ((sheafSections K AddCommGrpCat.{max u v w}).obj (op U)).rightDerivedZeroIsoSelf.symm)
 
 /-- The degree-zero component of the inverse of `sliceExtIsoRightDerived`. -/
@@ -263,7 +263,7 @@ theorem sliceExtIsoRightDerived_inv_app_zero :
       ((sheafSections K AddCommGrpCat.{max u v w}).obj (op U)).rightDerivedZeroIsoSelf.hom ≫
         (sliceExtZeroIso K U).inv :=
   have := sliceExtDeltaFunctor_isUniversal.{w} K U
-  DeltaFunctor.IsUniversal.isoOfIso_inv_app_zero _
+  CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso_inv_app_zero _
 
 /-- The degree-`n` component of `sliceExtIsoRightDerived` at a sheaf `G`, as an isomorphism of
 abelian groups `Extⁿ(ℤ, G|_U) ≅ RⁿΓ(U, G)`. -/
@@ -288,7 +288,7 @@ of `G` over `U` (`sliceExtIsoRightDerived`), composed with the comparison
 right derived functors. -/
 @[sga "4 V 2.2" "H^q(E/X, special case"]
 def rightDerivedSectionsOneEquivSliceH (G : Sheaf K AddCommGrpCat.{max u v w}) :
-    (((sheafSections K AddCommGrpCat.{max u v w}).obj (op U)).rightDerivedPlus 1).obj G ≃+
+    ((CategoryTheory.Functor.rightDerivedPlus ((sheafSections K AddCommGrpCat.{max u v w}).obj (op U)) 1)).obj G ≃+
       Sheaf.H (G.over U) 1 :=
   ((Stacks.Cohomology.HigherDirectImagePresheaf.derivedPlusToStandard
       ((sheafSections K AddCommGrpCat.{max u v w}).obj (op U)) 1).app G ≪≫

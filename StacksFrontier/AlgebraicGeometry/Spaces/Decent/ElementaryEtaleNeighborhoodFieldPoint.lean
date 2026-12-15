@@ -25,15 +25,17 @@ residue-field objects of the big site over the morphism of neighborhoods.
   elementary étale neighborhood of `x` represents `x`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
   (x : points B S hS X)
 
@@ -66,16 +68,16 @@ theorem neighborhoodFieldPoint_class (U : ElementaryEtaleNeighborhood B S hS X h
 the site carrying a chosen point to a chosen point. -/
 def pointedResidueFieldMap {V W : BigFppfOver B S hS} (f : V ⟶ W)
     (v : V.left.obj) (w : W.left.obj) (hf : f.left.hom v = w)
-    (hv : B.Contains (Spec (.of (V.left.obj.residueField v))))
-    (hw : B.Contains (Spec (.of (W.left.obj.residueField w)))) :
+    (hv : B.Contains (AlgebraicGeometry.Spec (.of (V.left.obj.residueField v))))
+    (hw : B.Contains (AlgebraicGeometry.Spec (.of (W.left.obj.residueField w)))) :
     residueFieldObject B S hS V v hv ⟶ residueFieldObject B S hS W w hw := by
   let rV := residueFieldMap B S hS V v hv
   let rW := residueFieldMap B S hS W w hw
-  let φ := Spec.map ((W.left.obj.residueFieldCongr hf).inv ≫ f.left.hom.residueFieldMap v)
+  let φ := AlgebraicGeometry.Spec.map ((W.left.obj.residueFieldCongr hf).inv ≫ f.left.hom.residueFieldMap v)
   have hφ : φ ≫ W.left.obj.fromSpecResidueField w =
       V.left.obj.fromSpecResidueField v ≫ f.left.hom := by
     dsimp [φ]
-    rw [Spec.map_comp, Category.assoc]
+    rw [AlgebraicGeometry.Spec.map_comp, Category.assoc]
     simp
   let k₀ : (residueFieldObject B S hS V v hv).left ⟶
       (residueFieldObject B S hS W w hw).left := ⟨φ⟩
@@ -86,15 +88,15 @@ def pointedResidueFieldMap {V W : BigFppfOver B S hS} (f : V ⟶ W)
 morphism. -/
 theorem pointedResidueFieldMap_comp {V W : BigFppfOver B S hS} (f : V ⟶ W)
     (v : V.left.obj) (w : W.left.obj) (hf : f.left.hom v = w)
-    (hv : B.Contains (Spec (.of (V.left.obj.residueField v))))
-    (hw : B.Contains (Spec (.of (W.left.obj.residueField w)))) :
+    (hv : B.Contains (AlgebraicGeometry.Spec (.of (V.left.obj.residueField v))))
+    (hw : B.Contains (AlgebraicGeometry.Spec (.of (W.left.obj.residueField w)))) :
     pointedResidueFieldMap B S hS f v w hf hv hw ≫ residueFieldMap B S hS W w hw =
       residueFieldMap B S hS V v hv ≫ f := by
   apply Over.OverMorphism.ext
   apply B.inclusion.map_injective
-  change Spec.map ((W.left.obj.residueFieldCongr hf).inv ≫ f.left.hom.residueFieldMap v) ≫
+  change AlgebraicGeometry.Spec.map ((W.left.obj.residueFieldCongr hf).inv ≫ f.left.hom.residueFieldMap v) ≫
     W.left.obj.fromSpecResidueField w = V.left.obj.fromSpecResidueField v ≫ f.left.hom
-  rw [Spec.map_comp, Category.assoc]
+  rw [AlgebraicGeometry.Spec.map_comp, Category.assoc]
   simp
 
 /-- The morphism of residue-field points of the big site induced by a morphism of elementary
@@ -118,3 +120,4 @@ theorem neighborhoodResidueFieldMap_comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -65,7 +65,7 @@ and every open of `Z` is the preimage of one.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction 
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open AlgebraicGeometry AlgebraicGeometry.RingedSpace
 open Stacks.ClosedImmersion Stacks.ClosedImmersion.AffineConormal
 open Stacks.ClosedImmersion.IdealSheafAffine
@@ -127,8 +127,8 @@ namespace RingedSpaceModuleAdjunction
 definitionally equal, so this holds by `rfl`; it is stated because the two spellings are not
 syntactically equal and the definitional check is expensive when the morphism is a large
 term. -/
-theorem modulePushforward_id_map {Zr : RingedSpace.{u, u}}
-    {M N : SheafOfModules.{u} (structureSheafRing Zr)} (ψ : M ⟶ N) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.modulePushforward_id_map {Zr : RingedSpace.{u, u}}
+    {M N : SheafOfModules.{u} (Stacks.structureSheafRing Zr)} (ψ : M ⟶ N) :
     (modulePushforward (𝟙 Zr)).map ψ = ψ := rfl
 
 /-- **The unit of `(𝟙)^* ⊣ (𝟙)_*` is the inverse of
@@ -138,20 +138,20 @@ identity functor, so both sides are morphisms `M ⟶ (𝟙)^* M`.
 The mate of `modulePullbackId` under the conjugation between the two adjunctions is the inverse
 of `RingedSpaceModuleAdjunction.modulePushforwardId`, whose components are identities; so
 the unit followed by `modulePullbackId` is the identity. -/
-theorem unit_id_app (Zr : RingedSpace.{u, u}) (M : SheafOfModules.{u} (structureSheafRing Zr)) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.unit_id_app (Zr : RingedSpace.{u, u}) (M : SheafOfModules.{u} (Stacks.structureSheafRing Zr)) :
     (modulePullbackPushforwardAdjunction (𝟙 Zr)).unit.app M =
       (modulePullbackId Zr).inv.app M := by
   have hc : conjugateEquiv Adjunction.id (modulePullbackPushforwardAdjunction (𝟙 Zr))
       (modulePullbackId Zr).hom = (modulePushforwardId Zr).inv :=
-    SheafOfModules.conjugateEquiv_pullbackId_hom (structureSheafRing Zr)
-  have h := unit_conjugateEquiv (Adjunction.id (C := SheafOfModules.{u} (structureSheafRing Zr)))
+    SheafOfModules.conjugateEquiv_pullbackId_hom (Stacks.structureSheafRing Zr)
+  have h := unit_conjugateEquiv (Adjunction.id (C := SheafOfModules.{u} (Stacks.structureSheafRing Zr)))
     (modulePullbackPushforwardAdjunction (𝟙 Zr)) (modulePullbackId Zr).hom M
   rw [hc, modulePushforward_id_map] at h
   exact ((modulePullbackId Zr).app M).comp_hom_eq_id.mp (h.symm.trans (Category.id_comp _))
 
 /-- **The transpose along `(𝟙)^* ⊣ (𝟙)_*` is precomposition with
 `RingedSpaceModuleAdjunction.modulePullbackId`.** -/
-theorem homEquiv_id_eq (Zr : RingedSpace.{u, u}) (M N : SheafOfModules.{u} (structureSheafRing Zr))
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.homEquiv_id_eq (Zr : RingedSpace.{u, u}) (M N : SheafOfModules.{u} (Stacks.structureSheafRing Zr))
     (c : (modulePullback (𝟙 Zr)).obj M ⟶ N) :
     (modulePullbackPushforwardAdjunction (𝟙 Zr)).homEquiv M N c =
       (modulePullbackId Zr).inv.app M ≫ c := by
@@ -213,7 +213,7 @@ theorem exists_affineModel_of_le_coborderRange (f : Z ⟶ X) [IsImmersion f] (U 
     ∃ (I : Ideal Γ(X, U)) (e : pullback f U.ι ≅ Spec (quotRing I)),
       pullback.snd f U.ι ≫ hU.isoSpec.hom = e.hom ≫ quotImmersion Γ(X, U) I :=
   Stacks.Conormal.exists_affineModel_of_resLE f U hU
-    (isClosedImmersion_resLE_of_le_coborderRange f U hUc)
+    (AlgebraicGeometry.isClosedImmersion_resLE_of_le_coborderRange f U hUc)
 
 /-- **The map on sections of an immersion over an affine open inside the coborder of its range is
 surjective.** Over such an open the immersion is a closed immersion of affine schemes. -/

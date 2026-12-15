@@ -60,8 +60,8 @@ attribute [local instance] Stacks.Cohomology.FreeYonedaUnivLE.enoughInjectives_e
   Stacks.Cohomology.FreeYonedaUnivLE.hasExt_essentiallySmallSite
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
-variable {τ : CoveringTopology} (𝒮 : AlgebraicGeometry.BigSite.{u} τ) {S T : Scheme.{u}}
-  (hS : S.size < AlgebraicGeometry.cutoff τ 𝒮) (hT : T.size < AlgebraicGeometry.cutoff τ 𝒮)
+variable {τ : AlgebraicGeometry.CoveringTopology} (𝒮 : AlgebraicGeometry.BigSite.{u} τ) {S T : Scheme.{u}}
+  (hS : (AlgebraicGeometry.Scheme.size S) < AlgebraicGeometry.cutoff τ 𝒮) (hT : (AlgebraicGeometry.Scheme.size T) < AlgebraicGeometry.cutoff τ 𝒮)
   (g : T ⟶ S) [IsOpenImmersion g]
 
 /-! ### Exactness of restriction to an open subscheme -/
@@ -70,7 +70,7 @@ omit [IsOpenImmersion g] in
 /-- The pullback of modules along the open immersion `g`, on the small Zariski sites, is
 additive. -/
 theorem additive_zariskiOpenPullback : (zariskiOpenHom g).toModulesHom.pullbackModules.Additive :=
-  RingedToposHom.pullbackModules_additive (zariskiOpenHom g)
+  AlgebraicGeometry.RingedToposHom.pullbackModules_additive (zariskiOpenHom g)
 
 attribute [local instance] Stacks.Adequate.additive_zariskiOpenPullback
 
@@ -78,7 +78,7 @@ omit [IsOpenImmersion g] in
 /-- The pullback of modules along `g` preserves finite colimits, being a left adjoint. -/
 theorem preservesFiniteColimits_zariskiOpenPullback :
     PreservesFiniteColimits (zariskiOpenHom g).toModulesHom.pullbackModules :=
-  have := (RingedToposHom.pullbackAdjPushforwardModules
+  have := (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
     (zariskiOpenHom g)).leftAdjoint_preservesColimits.{0, 0}
   PreservesColimitsOfSize.preservesFiniteColimits _
 
@@ -89,7 +89,7 @@ the open subscheme `T`, a pushforward. -/
 theorem preservesFiniteLimits_zariskiOpenPullback :
     PreservesFiniteLimits (zariskiOpenHom g).toModulesHom.pullbackModules :=
   have : PreservesFiniteLimits (zariskiOpenRestrictFunctor g) :=
-    SheafOfModules.preservesFiniteLimits_pushforward _
+    Root.SheafOfModules.preservesFiniteLimits_pushforward _
   preservesFiniteLimits_of_natIso (zariskiOpenPullbackIso g).symm
 
 attribute [local instance] Stacks.Adequate.preservesFiniteLimits_zariskiOpenPullback
@@ -100,20 +100,20 @@ attribute [local instance] Stacks.Adequate.preservesFiniteLimits_zariskiOpenPull
 ([Stacks, Tag 06YS]). -/
 theorem exists_isKFlat_model (X : Scheme.{u})
     [HasDerivedCategory (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.toRingedTopos.O))]
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).toRingedTopos.O))]
     (K : DerivedCategory (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.toRingedTopos.O))) :
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).toRingedTopos.O))) :
     ∃ P : CochainComplex (SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.toRingedTopos.O)) ℤ,
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).toRingedTopos.O)) ℤ,
       Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.IsKFlat
-        (Y := X.zariskiRingedSite.toRingedTopos) ((HomotopyCategory.quotient _ _).obj P) ∧
+        (Y := (AlgebraicGeometry.Scheme.zariskiRingedSite X).toRingedTopos) ((HomotopyCategory.quotient _ _).obj P) ∧
       Nonempty (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ _).obj P) ≅ K) := by
   have := Localization.essSurj (DerivedCategory.Qh (C := SheafOfModules.{u}
-    (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.toRingedTopos.O)))
+    (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite X).toRingedTopos.O)))
     (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ))
   obtain ⟨N, hN, s, hs⟩ :=
     Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.hasResolutions_isKFlat
-      (Y := X.zariskiRingedSite.toRingedTopos) (DerivedCategory.Qh.objPreimage K)
+      (Y := (AlgebraicGeometry.Scheme.zariskiRingedSite X).toRingedTopos) (DerivedCategory.Qh.objPreimage K)
   have hs' : IsIso (DerivedCategory.Qh.map s) := (DerivedCategory.isIso_Qh_map_iff s).2 hs
   exact ⟨N.as, hN, ⟨@asIso _ _ _ _ (DerivedCategory.Qh.map s) hs' ≪≫
     DerivedCategory.Qh.objObjPreimageIso K⟩⟩
@@ -124,7 +124,7 @@ theorem exists_isKFlat_model (X : Scheme.{u})
 site over `T`, with the pullback to the big site over `T` of its restriction to `T`. -/
 def openSquarePullbackComplexHom
     (P : CochainComplex (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.toRingedTopos.O)) ℤ) :
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O)) ℤ) :
     ((BigSite.ofAmbient 𝒮 T hT).zariskiRingedToposHom.toModulesHom.pullbackModules
         |>.mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (((zariskiOpenHom g).toModulesHom.pullbackModules.mapHomologicalComplex
@@ -139,7 +139,7 @@ def openSquarePullbackComplexHom
 one in every degree. -/
 instance isIso_openSquarePullbackComplexHom
     (P : CochainComplex (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.toRingedTopos.O)) ℤ) :
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O)) ℤ) :
     IsIso (openSquarePullbackComplexHom 𝒮 hS hT g P) := by
   have : ∀ n, IsIso ((openSquarePullbackComplexHom 𝒮 hS hT g P).f n) := fun n ↦
     NatIso.isIso_app_of_isIso (openSquarePullbackHom 𝒮 hS hT g) (P.X n)
@@ -149,7 +149,7 @@ instance isIso_openSquarePullbackComplexHom
 the pullback to the big site over `T` of its restriction to `T`. -/
 def openSquarePullbackComplexIso
     (P : CochainComplex (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.toRingedTopos.O)) ℤ) :
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O)) ℤ) :
     ((BigSite.ofAmbient 𝒮 T hT).zariskiRingedToposHom.toModulesHom.pullbackModules
         |>.mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (((zariskiOpenHom g).toModulesHom.pullbackModules.mapHomologicalComplex
@@ -164,17 +164,17 @@ and quasi-coherent cohomology. The restriction to the big site over an affine op
 the cohomology of `f^*P` is the cohomology of `f_A^*(P|_{Spec A})`, which is adequate by the affine
 case. -/
 theorem isAdequate_openRestrict_homology {A : CommRingCat.{u}}
-    (hT : (Spec A).size < AlgebraicGeometry.cutoff τ 𝒮) (g : Spec A ⟶ S) [IsOpenImmersion g]
+    (hT : (AlgebraicGeometry.Scheme.size (Spec A)) < AlgebraicGeometry.cutoff τ 𝒮) (g : Spec A ⟶ S) [IsOpenImmersion g]
     (P : CochainComplex (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.toRingedTopos.O)) ℤ)
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O)) ℤ)
     (hP : Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.IsKFlat
-      (Y := S.zariskiRingedSite.toRingedTopos) ((HomotopyCategory.quotient _ _).obj P))
+      (Y := (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos) ((HomotopyCategory.quotient _ _).obj P))
     (hPq : ∀ n, SheafOfModules.isQuasicoherent S.ringCatSheaf (P.homology n)) (i : ℤ) :
     IsAdequate.{u, u} (BigSite.ofAmbient 𝒮 (Spec A) hT) ((openRestrict 𝒮 hS hT g).obj
       ((((BigSite.ofAmbient 𝒮 S hS).zariskiRingedToposHom.toModulesHom.pullbackModules
         |>.mapHomologicalComplex (ComplexShape.up ℤ)).obj P).homology i)) := by
   let := HasDerivedCategory.standard (SheafOfModules.{u}
-    (Stacks.SheafOfModules.Tensor.ringSheaf (Spec A).zariskiRingedSite.toRingedTopos.O))
+    (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite (Spec A)).toRingedTopos.O))
   let := HasDerivedCategory.standard (SheafOfModules.{u}
     (Stacks.SheafOfModules.Tensor.ringSheaf
       (BigSite.ofAmbient 𝒮 (Spec A) hT).ringedSite.toRingedTopos.O))
@@ -182,12 +182,12 @@ theorem isAdequate_openRestrict_homology {A : CommRingCat.{u}}
   let r := zariskiOpenHom g
   let P' := (r.toModulesHom.pullbackModules.mapHomologicalComplex (ComplexShape.up ℤ)).obj P
   have hP' : Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.IsKFlat
-      (Y := (Spec A).zariskiRingedSite.toRingedTopos) ((HomotopyCategory.quotient _ _).obj P') :=
+      (Y := (AlgebraicGeometry.Scheme.zariskiRingedSite (Spec A)).toRingedTopos) ((HomotopyCategory.quotient _ _).obj P') :=
     Stacks.Sheaves.DerivedPullback.KFlatPullbackOfToposHom.isKFlat_pullbackMapHomotopy r _ hP
   let E := DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj P')
   have hE : ∀ n : ℤ, SheafOfModules.isQuasicoherent (Spec A).ringCatSheaf
       ((DerivedCategory.homologyFunctor (SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf (Spec A).zariskiRingedSite.toRingedTopos.O)) n).obj
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite (Spec A)).toRingedTopos.O)) n).obj
           E) := by
     intro n
     have : (P.homology n).IsQuasicoherent := hPq n
@@ -233,7 +233,7 @@ attribute [local instance 2000] HasDerivedCategory.standard in
 case, `Stacks.Adequate.BigSite.isAdequate_homology_derivedZariskiPullback_of_affine`. -/
 theorem BigSite.isAdequate_homology_derivedZariskiPullback (B : BigSite τ S)
     (K : DerivedCategory (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.toRingedTopos.O)))
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O)))
     (hK : DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent S.ringCatSheaf) K)
     (i : ℤ) :
     IsAdequate.{u, u} B ((DerivedCategory.homologyFunctor (SheafOfModules.{u}
@@ -252,7 +252,7 @@ theorem BigSite.isAdequate_homology_derivedZariskiPullback (B : BigSite τ S)
     d.isIso_comparison _ hP
   have hX := isAdequate_of_openRestrict 𝒮 hS
     (fun j : ULift.{u + 1} S.affineOpenCover.I₀ ↦ Spec (S.affineOpenCover.X j.down))
-    (fun j ↦ Scheme.size_lt_of_isOpenImmersion (S.affineOpenCover.f j.down) hS)
+    (fun j ↦ AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion (S.affineOpenCover.f j.down) hS)
     (fun j ↦ S.affineOpenCover.f j.down) (iUnion_range_affineOpenCover S) _
     (fun j ↦ isAdequate_openRestrict_homology 𝒮 hS _ (S.affineOpenCover.f j.down) P hP hPq i)
   exact (adequate.{u, u} _).prop_of_iso
@@ -297,7 +297,7 @@ following it with the base change isomorphism is the unit `P|_T ⟶ f_{T,*}f_T^*
 by `f_{T,*}` of `f_T^*(P|_T) ≅ (f^*P)|_T ⟶ I|_T`. -/
 theorem openSquare_unitComplex
     (P : CochainComplex (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.toRingedTopos.O)) ℤ)
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O)) ℤ)
     (I : CochainComplex (SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (BigSite.ofAmbient 𝒮 S hS).ringedSite.toRingedTopos.O)) ℤ)
@@ -330,11 +330,11 @@ quasi-isomorphism to a K-injective complex. Over an affine open `Spec A` the com
 followed by `f_{A,*}` of a K-injective resolution, which is a quasi-isomorphism by the affine
 case. -/
 theorem isIso_homologyMap_zariskiOpenPullback_unitComplex {A : CommRingCat.{u}}
-    (hT : (Spec A).size < AlgebraicGeometry.cutoff τ 𝒮) (g : Spec A ⟶ S) [IsOpenImmersion g]
+    (hT : (AlgebraicGeometry.Scheme.size (Spec A)) < AlgebraicGeometry.cutoff τ 𝒮) (g : Spec A ⟶ S) [IsOpenImmersion g]
     (P : CochainComplex (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.toRingedTopos.O)) ℤ)
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O)) ℤ)
     (hP : Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.IsKFlat
-      (Y := S.zariskiRingedSite.toRingedTopos) ((HomotopyCategory.quotient _ _).obj P))
+      (Y := (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos) ((HomotopyCategory.quotient _ _).obj P))
     (hPq : ∀ n, SheafOfModules.isQuasicoherent S.ringCatSheaf (P.homology n))
     (I : CochainComplex (SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -349,7 +349,7 @@ theorem isIso_homologyMap_zariskiOpenPullback_unitComplex {A : CommRingCat.{u}}
           ((BigSite.ofAmbient 𝒮 S hS).zariskiRingedToposHom.pushforwardModules.mapHomologicalComplex
             (ComplexShape.up ℤ)).map s))) := by
   let := HasDerivedCategory.standard (SheafOfModules.{u}
-    (Stacks.SheafOfModules.Tensor.ringSheaf (Spec A).zariskiRingedSite.toRingedTopos.O))
+    (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite (Spec A)).toRingedTopos.O))
   let := HasDerivedCategory.standard (SheafOfModules.{u}
     (Stacks.SheafOfModules.Tensor.ringSheaf
       (BigSite.ofAmbient 𝒮 (Spec A) hT).ringedSite.toRingedTopos.O))
@@ -357,11 +357,11 @@ theorem isIso_homologyMap_zariskiOpenPullback_unitComplex {A : CommRingCat.{u}}
   let r := zariskiOpenHom g
   let P' := (r.toModulesHom.pullbackModules.mapHomologicalComplex (ComplexShape.up ℤ)).obj P
   have hP' : Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.IsKFlat
-      (Y := (Spec A).zariskiRingedSite.toRingedTopos) ((HomotopyCategory.quotient _ _).obj P') :=
+      (Y := (AlgebraicGeometry.Scheme.zariskiRingedSite (Spec A)).toRingedTopos) ((HomotopyCategory.quotient _ _).obj P') :=
     Stacks.Sheaves.DerivedPullback.KFlatPullbackOfToposHom.isKFlat_pullbackMapHomotopy r _ hP
   have hE : ∀ n : ℤ, SheafOfModules.isQuasicoherent (Spec A).ringCatSheaf
       ((DerivedCategory.homologyFunctor (SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf (Spec A).zariskiRingedSite.toRingedTopos.O)) n).obj
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite (Spec A)).toRingedTopos.O)) n).obj
           (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj P'))) := by
     intro n
     have : (P.homology n).IsQuasicoherent := hPq n
@@ -402,7 +402,7 @@ complex map `P ⟶ f_*f^*P ⟶ f_*I`, whose invertibility on cohomology sheaves 
 an affine open it is the affine case. -/
 theorem BigSite.isIso_derivedZariskiAdjunction_unit_app (B : BigSite τ S)
     (K : DerivedCategory (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.toRingedTopos.O)))
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O)))
     (hK : DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent S.ringCatSheaf) K) :
     IsIso (B.derivedZariskiAdjunction.unit.app K) := by
   obtain ⟨𝒮, hS, rfl⟩ := B.exists_eq_ofAmbient
@@ -429,10 +429,10 @@ theorem BigSite.isIso_derivedZariskiAdjunction_unit_app (B : BigSite τ S)
     (HomotopyCategory.quotient_map_mem_quasiIso_iff s).1 ((DerivedCategory.isIso_Qh_map_iff _).1 h0)
   refine ((BigSite.ofAmbient 𝒮 S hS).isIso_derivedZariskiAdjunction_unit_iff P hP I s hs).2 ?_
   refine (quasiIso_iff _).2 fun n ↦ (quasiIsoAt_iff_isIso_homologyMap _ n).2 ?_
-  refine Scheme.Modules.isIso_of_isIso_restrictFunctor_map _ (fun j ↦ S.affineOpenCover.f j)
+  refine AlgebraicGeometry.Scheme.Modules.isIso_of_isIso_restrictFunctor_map _ (fun j ↦ S.affineOpenCover.f j)
     (fun x ↦ S.affineOpenCover.openCover.exists_eq x) fun j ↦ ?_
   have h := isIso_homologyMap_zariskiOpenPullback_unitComplex 𝒮 hS
-    (Scheme.size_lt_of_isOpenImmersion (S.affineOpenCover.f j) hS) (S.affineOpenCover.f j) P hP
+    (AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion (S.affineOpenCover.f j) hS) (S.affineOpenCover.f j) P hP
     hPq I s hs n
   have h' := (NatIso.isIso_map_iff (Stacks.Homology.exactHomologyIso
     (zariskiOpenHom (S.affineOpenCover.f j)).toModulesHom.pullbackModules n) _).1 h

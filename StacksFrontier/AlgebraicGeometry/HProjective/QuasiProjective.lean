@@ -192,11 +192,11 @@ quasi-compactness is already a consequence of quasi-affineness, so only the loca
 half is a hypothesis. -/
 @[stacks 0B3H, ega "II 5.3.4" "(i)"]
 theorem isQuasiProjective_of_isQuasiAffineHom {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsQuasiAffineHom f] (hf : LocallyOfFiniteType f) : IsQuasiProjective f :=
-  ⟨⟨hf, quasiCompact_of_isQuasiAffineHom f⟩, Stacks.Ample.unitModule X,
+    [AlgebraicGeometry.IsQuasiAffineHom f] (hf : LocallyOfFiniteType f) : IsQuasiProjective f :=
+  ⟨⟨hf, AlgebraicGeometry.quasiCompact_of_isQuasiAffineHom f⟩, Stacks.Ample.unitModule X,
     Stacks.Ample.isInvertibleModule_unit X,
     (Stacks.RelativeAmple.isRelativelyAmple_unitModule_iff f).mpr
-      fun V hV => IsQuasiAffineHom.isQuasiAffine_preimage V hV⟩
+      fun V hV => AlgebraicGeometry.IsQuasiAffineHom.isQuasiAffine_preimage V hV⟩
 
 end Stacks.HProjective
 

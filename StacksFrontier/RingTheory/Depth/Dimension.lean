@@ -135,7 +135,7 @@ private theorem supportDim_add_length_le_supportDim_of_isWeaklyRegular {R : Type
 `M`-regular sequence in `I`. -/
 private theorem depth_le_of_forall_isRegular_length_le {R : Type*} [CommRing R] {I : Ideal R}
     {M : Type*} [AddCommGroup M] [Module R M] (hI : I • (⊤ : Submodule R M) ≠ ⊤) {n : ℕ∞}
-    (h : ∀ rs : List R, (∀ r ∈ rs, r ∈ I) → IsRegular M rs → (rs.length : ℕ∞) ≤ n) :
+    (h : ∀ rs : List R, (∀ r ∈ rs, r ∈ I) → Sequence.IsRegular M rs → (rs.length : ℕ∞) ≤ n) :
     Module.depth R I M ≤ n := by
   rw [Module.depth, ite_eq_right_of_eq_false _ _ (eq_false hI)]
   exact iSup₂_le fun rs hrs => h rs hrs.1 hrs.2
@@ -261,9 +261,9 @@ namespace Module
 an ideal of `R` with `I • M ≠ M`, then `depth_I(M) ≤ dim(Supp(M))`. For `R` Noetherian local,
 `I` the maximal ideal and `M` nonzero, this is `depth(M) ≤ dim(Supp(M))`. -/
 @[stacks 00LK, ega "0 16.4.5" "(16.4.5.1)"]
-public theorem depth_le_supportDim (R : Type*) [CommRing R] (I : Ideal R) (M : Type*)
+public theorem _root_.Stacks.Module.depth_le_supportDim (R : Type*) [CommRing R] (I : Ideal R) (M : Type*)
     [AddCommGroup M] [Module R M] [Module.Finite R M] (hI : I • (⊤ : Submodule R M) ≠ ⊤) :
-    (depth R I M : WithBot ℕ∞) ≤ supportDim R M := Stacks.Depth.SupportDimBound.solution R I M hI
+    (Stacks.Module.depth R I M : WithBot ℕ∞) ≤ supportDim R M := Stacks.Depth.SupportDimBound.solution R I M hI
 
 /-- **Depth is at most the Krull dimension**: for a local ring `R`, the `𝔪`-depth of `R` is at
 most the Krull dimension of `R`. This is `depth_le_supportDim` read at `I = 𝔪` and `M = R`: the
@@ -271,10 +271,10 @@ hypothesis `I • M ≠ M` becomes `𝔪 ≠ ⊤`, and `dim Supp(R) = dim R` is
 `supportDim_self_eq_ringKrullDim`. Like `depth_le_supportDim` it needs no Noetherian
 hypothesis. -/
 @[ega "IV 5.7.3" "F = O_X"]
-public theorem depth_le_ringKrullDim (R : Type*) [CommRing R] [IsLocalRing R] :
-    (depth R (IsLocalRing.maximalIdeal R) R : WithBot ℕ∞) ≤ ringKrullDim R := by
+public theorem _root_.Stacks.Module.depth_le_ringKrullDim (R : Type*) [CommRing R] [IsLocalRing R] :
+    (Stacks.Module.depth R (IsLocalRing.maximalIdeal R) R : WithBot ℕ∞) ≤ ringKrullDim R := by
   rw [← supportDim_self_eq_ringKrullDim]
-  refine depth_le_supportDim R _ R ?_
+  refine Stacks.Module.depth_le_supportDim R _ R ?_
   rw [Ideal.smul_eq_mul, Ideal.mul_top]
   exact (IsLocalRing.maximalIdeal.isMaximal R).ne_top
 
@@ -467,9 +467,9 @@ finite `R`-module and `I` is an ideal of `R` with `I • M ≠ M`, then `depth_I
 the lengths of the `M`-regular sequences contained in `I` are bounded. The hypothesis
 `I • M ≠ M` also forces `M ≠ 0`. -/
 @[stacks 0AUJ]
-public theorem depth_lt_top (R : Type*) [CommRing R] [IsNoetherianRing R] (I : Ideal R)
+public theorem _root_.Stacks.Module.depth_lt_top (R : Type*) [CommRing R] [IsNoetherianRing R] (I : Ideal R)
     (M : Type*) [AddCommGroup M] [Module R M] [Module.Finite R M]
     (hI : I • (⊤ : Submodule R M) ≠ ⊤) :
-    depth R I M < ⊤ := Stacks.Depth.Finiteness.solution R I M hI
+    Stacks.Module.depth R I M < ⊤ := Stacks.Depth.Finiteness.solution R I M hI
 
 end Module

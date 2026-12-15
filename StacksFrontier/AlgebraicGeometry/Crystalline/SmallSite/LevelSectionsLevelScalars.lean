@@ -89,6 +89,7 @@ The hypotheses carried are exactly those `...SmallSite.levelSectionsScalars` its
 * [Stacks Project, Tag 07LA](https://stacks.math.columbia.edu/tag/07LA)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -98,7 +99,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry Simplicial
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry Simplicial
 
 universe u
 
@@ -123,7 +124,7 @@ followed by the inverse of the identification
 `k = N + e` the surjection is the identity and this is `...SmallSite.levelSectionsScalars`
 factored through the quotient map. -/
 def levelSectionsScalarsAt (n : SimplexCategory) (e k : ℕ)
-    (hk : _root_.Crystalline.uniformLevel (affineSituation S hp) + e ≤ k) :
+    (hk : uniformLevel (affineSituation S hp) + e ≤ k) :
     (((wholeSpaceEnvelopeRing hp).obj n : Type u) ⧸
         DividedPowers.pAdicIdeal
             (A := ((wholeSpaceEnvelopeRing hp).obj n : Type u))
@@ -137,7 +138,7 @@ def levelSectionsScalarsAt (n : SimplexCategory) (e k : ℕ)
 class of a scalar `r` of `D(n)` is `...SmallSite.levelSectionsScalars` of `r`.  This is what makes
 the sections a module over `D(n)/(p)^k` *compatibly* with their `D(n)`-module structure. -/
 theorem levelSectionsScalarsAt_mk (n : SimplexCategory) (e k : ℕ)
-    (hk : _root_.Crystalline.uniformLevel (affineSituation S hp) + e ≤ k)
+    (hk : uniformLevel (affineSituation S hp) + e ≤ k)
     (r : ((wholeSpaceEnvelopeRing hp).obj n : Type u)) :
     levelSectionsScalarsAt hp n e k hk (Ideal.Quotient.mk _ r) =
       levelSectionsScalars hp n e r := by
@@ -149,7 +150,7 @@ theorem levelSectionsScalarsAt_mk (n : SimplexCategory) (e k : ℕ)
 /-- The factorisation of `...SmallSite.levelSectionsScalars` through the level, as an equality of
 ring maps. -/
 theorem levelSectionsScalarsAt_comp_mk (n : SimplexCategory) (e k : ℕ)
-    (hk : _root_.Crystalline.uniformLevel (affineSituation S hp) + e ≤ k) :
+    (hk : uniformLevel (affineSituation S hp) + e ≤ k) :
     (levelSectionsScalarsAt hp n e k hk).comp
         (Ideal.Quotient.mk (DividedPowers.pAdicIdeal
           (A := ((wholeSpaceEnvelopeRing hp).obj n : Type u))
@@ -166,7 +167,7 @@ This is `...SmallSite.levelSectionsScalars_restriction` read one level up: both 
 determined on the classes of scalars of `D(n)`, the quotient map being surjective, and there the
 statement is that one. -/
 theorem levelSectionsScalarsAt_restriction {n m : SimplexCategory} (φ : n ⟶ m) (e k : ℕ)
-    (hk : _root_.Crystalline.uniformLevel (affineSituation S hp) + e ≤ k)
+    (hk : uniformLevel (affineSituation S hp) + e ≤ k)
     (s : ((wholeSpaceEnvelopeRing hp).obj n : Type u) ⧸
       DividedPowers.pAdicIdeal
           (A := ((wholeSpaceEnvelopeRing hp).obj n : Type u))
@@ -193,7 +194,7 @@ the side condition `N + e ≤ k` at an opaque `k`; the two shapes of `k` that oc
 as instances below. -/
 @[instance_reducible]
 def levelSectionsModuleAt (n : SimplexCategory) (e k : ℕ)
-    (hk : _root_.Crystalline.uniformLevel (affineSituation S hp) + e ≤ k) :
+    (hk : uniformLevel (affineSituation S hp) + e ≤ k) :
     Module (((wholeSpaceEnvelopeRing hp).obj n : Type u) ⧸
         DividedPowers.pAdicIdeal
             (A := ((wholeSpaceEnvelopeRing hp).obj n : Type u))
@@ -204,7 +205,7 @@ def levelSectionsModuleAt (n : SimplexCategory) (e k : ℕ)
 /-- A scalar of `D(n)/(p)^k` acts on a section over the level `(n, e)` through
 `levelSectionsScalarsAt`. -/
 theorem levelSectionsModuleAt_smul (n : SimplexCategory) (e k : ℕ)
-    (hk : _root_.Crystalline.uniformLevel (affineSituation S hp) + e ≤ k)
+    (hk : uniformLevel (affineSituation S hp) + e ≤ k)
     (s : ((wholeSpaceEnvelopeRing hp).obj n : Type u) ⧸
       DividedPowers.pAdicIdeal
           (A := ((wholeSpaceEnvelopeRing hp).obj n : Type u))
@@ -222,7 +223,7 @@ instance levelSectionsModuleAtLevel (n : SimplexCategory) (e : ℕ) :
         DividedPowers.pAdicIdeal
             (A := ((wholeSpaceEnvelopeRing hp).obj n : Type u))
             (affineSituation S hp).p ^
-          (_root_.Crystalline.uniformLevel (affineSituation S hp) + e))
+          (uniformLevel (affineSituation S hp) + e))
       (F.val.obj (op (((wholeSpaceSystem S hp).obj (op n)).obj e))) :=
   levelSectionsModuleAt hp F n e _ le_rfl
 
@@ -235,7 +236,7 @@ instance levelSectionsModuleAtAdd (n : SimplexCategory) (e c : ℕ) :
         DividedPowers.pAdicIdeal
             (A := ((wholeSpaceEnvelopeRing hp).obj n : Type u))
             (affineSituation S hp).p ^
-          (c + (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)))
+          (c + (uniformLevel (affineSituation S hp) + e)))
       (F.val.obj (op (((wholeSpaceSystem S hp).obj (op n)).obj e))) :=
   levelSectionsModuleAt hp F n e _ (Nat.le_add_left _ c)
 
@@ -248,7 +249,7 @@ acting by a scalar of `D(n)` is acting by its class in the level.  This is
 Stated as a plain theorem for the same reason as `levelSectionsModuleAt`; the two shapes that
 occur are registered as instances below. -/
 theorem levelSectionsIsScalarTowerAt (n : SimplexCategory) (e k : ℕ)
-    (hk : _root_.Crystalline.uniformLevel (affineSituation S hp) + e ≤ k) :
+    (hk : uniformLevel (affineSituation S hp) + e ≤ k) :
     letI := levelSectionsModuleAt hp F n e k hk
     IsScalarTower ((wholeSpaceEnvelopeRing hp).obj n)
       (((wholeSpaceEnvelopeRing hp).obj n : Type u) ⧸
@@ -278,7 +279,7 @@ instance levelSectionsIsScalarTowerAtLevel (n : SimplexCategory) (e : ℕ) :
         DividedPowers.pAdicIdeal
             (A := ((wholeSpaceEnvelopeRing hp).obj n : Type u))
             (affineSituation S hp).p ^
-          (_root_.Crystalline.uniformLevel (affineSituation S hp) + e))
+          (uniformLevel (affineSituation S hp) + e))
       (F.val.obj (op (((wholeSpaceSystem S hp).obj (op n)).obj e))) :=
   levelSectionsIsScalarTowerAt hp F n e _ le_rfl
 
@@ -293,7 +294,7 @@ theorem levelSectionsScalarsAt_level (n : SimplexCategory) (e : ℕ)
       DividedPowers.pAdicIdeal
           (A := ((wholeSpaceEnvelopeRing hp).obj n : Type u))
           (affineSituation S hp).p ^
-        (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)) :
+        (uniformLevel (affineSituation S hp) + e)) :
     levelSectionsScalarsAt hp n e _ le_rfl s =
       (wholeSpaceEnvelopeRingLevelEquiv hp n.len e).symm s := by
   obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective s
@@ -330,7 +331,7 @@ instance levelSectionsIsScalarTowerAtAdd (n : SimplexCategory) (e c : ℕ) :
         DividedPowers.pAdicIdeal
             (A := ((wholeSpaceEnvelopeRing hp).obj n : Type u))
             (affineSituation S hp).p ^
-          (c + (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)))
+          (c + (uniformLevel (affineSituation S hp) + e)))
       (F.val.obj (op (((wholeSpaceSystem S hp).obj (op n)).obj e))) :=
   levelSectionsIsScalarTowerAt hp F n e _ (Nat.le_add_left _ c)
 
@@ -339,3 +340,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

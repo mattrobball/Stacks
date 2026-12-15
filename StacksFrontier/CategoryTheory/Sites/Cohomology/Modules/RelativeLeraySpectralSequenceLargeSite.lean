@@ -157,7 +157,7 @@ theorem isTotallyAcyclic_of_injective_largeSite
   intro K p hp
   obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hp)
   have hTF : ∀ U, Module.IsTorsionFree ℤ
-      (((Presheaf.freeAbelianSheaf J).obj K.obj).obj.obj U) := fun U ↦
+      (((CategoryTheory.Presheaf.freeAbelianSheaf J).obj K.obj).obj.obj U) := fun U ↦
     ModuleSheafCohomology.isTorsionFree_sheafify J (K.obj ⋙ AddCommGrpCat.free) (fun V ↦ by
       change Module.IsTorsionFree ℤ (FreeAddCommGroup (K.obj.obj V))
       exact Module.Flat.isTorsionFree) U
@@ -181,19 +181,19 @@ universes unconstrained. -/
 lemma splitEpi_moduleSheafFunctor_largeSite (R : Sheaf J RingCat.{w})
     (S : ShortComplex (SheafOfModules.{w} R)) (hS : S.ShortExact)
     (h₁ : IsTotallyAcyclic.{x} J ((SheafOfModules.toSheaf R).obj S.X₁)) :
-    Nonempty (SplitEpi ((Sheaf.moduleSheafFunctor R).map S.g)) := by
+    Nonempty (SplitEpi ((CategoryTheory.Sheaf.moduleSheafFunctor R).map S.g)) := by
   let toAb := SheafOfModules.toSheaf.{w} R
   let forgetAb := sheafCompose J (forget AddCommGrpCat.{w})
   let K : Sheaf J (Type w) := forgetAb.obj (toAb.obj S.X₃)
-  let adj := Presheaf.freeAbelianSheafAdj.{w} J
-  let a : (Presheaf.freeAbelianSheaf J).obj K.obj ⟶ toAb.obj S.X₃ :=
+  let adj := CategoryTheory.Presheaf.freeAbelianSheafAdj.{w} J
+  let a : (CategoryTheory.Presheaf.freeAbelianSheaf J).obj K.obj ⟶ toAb.obj S.X₃ :=
     (adj.homEquiv K.obj (toAb.obj S.X₃)).symm (𝟙 K.obj)
   obtain ⟨b, hb⟩ := exists_lift_of_shortExact
-    ((Presheaf.freeAbelianSheaf J).obj K.obj) (hS.map_of_exact toAb) (h₁ K 1 le_rfl) a
+    ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj K.obj) (hS.map_of_exact toAb) (h₁ K 1 le_rfl) a
   refine ⟨⟨⟨adj.homEquiv K.obj (toAb.obj S.X₂) b⟩, ?_⟩⟩
   apply Sheaf.hom_ext
   change adj.homEquiv K.obj (toAb.obj S.X₂) b ≫
-      (sheafToPresheaf J AddCommGrpCat.{w} ⋙ Presheaf.forgetAbelian).map (toAb.map S.g) = 𝟙 K.obj
+      (sheafToPresheaf J AddCommGrpCat.{w} ⋙ CategoryTheory.Presheaf.forgetAbelian).map (toAb.map S.g) = 𝟙 K.obj
   rw [← adj.homEquiv_naturality_right]
   change adj.homEquiv K.obj (toAb.obj S.X₃) (b ≫ (S.map toAb).g) = 𝟙 K.obj
   rw [hb]
@@ -205,7 +205,7 @@ end Devissage
 
 section DirectImage
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
@@ -242,13 +242,13 @@ private lemma shortExact_map_pushforwardModules_largeSite
   obtain ⟨hsplit⟩ :=
     splitEpi_moduleSheafFunctor_largeSite X.J (ringSheaf X.O) S hS h₁
   have hepi : Epi (f.toToposHom.pushforward.map
-      ((Sheaf.moduleSheafFunctor (ringSheaf X.O)).map S.g)) :=
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (ringSheaf X.O)).map S.g)) :=
     (hsplit.map f.toToposHom.pushforward).epi
-  have hepi' : Epi ((Sheaf.moduleSheafFunctor (ringSheaf Y.O)).map
+  have hepi' : Epi ((CategoryTheory.Sheaf.moduleSheafFunctor (ringSheaf Y.O)).map
       ((pushforwardModules f).map S.g)) := hepi
   refine ShortComplex.ShortExact.mk' hexact hmono ⟨fun {P} a b hab ↦ ?_⟩
   refine hom_ext_moduleSheafFunctor ((cancel_epi
-    ((Sheaf.moduleSheafFunctor (ringSheaf Y.O)).map
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (ringSheaf Y.O)).map
       ((pushforwardModules f).map S.g))).mp ?_)
   rw [← Functor.map_comp, ← Functor.map_comp]
   exact congrArg _ hab
@@ -292,8 +292,8 @@ theorem rightAcyclic_pushforwardModules_of_isTotallyAcyclic_largeSite
     (N : SheafOfModules.{w} (ringSheaf X.O))
     (hN : IsTotallyAcyclic.{x} X.J
       ((SheafOfModules.toSheaf (ringSheaf X.O)).obj N)) :
-    (pushforwardModules f).rightAcyclic N :=
-  Functor.le_rightAcyclic (pushforwardModules f)
+    (CategoryTheory.Functor.rightAcyclic (pushforwardModules f) N) :=
+  CategoryTheory.Functor.le_rightAcyclic (pushforwardModules f)
     (fun M ↦ IsTotallyAcyclic.{x} X.J
       ((SheafOfModules.toSheaf (ringSheaf X.O)).obj M))
     (fun M ↦ ⟨Injective.under M,
@@ -311,8 +311,8 @@ namespace Leray
 
 section Relative
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
-  {Z : RingedSite.{u'', v'', w''}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
+  {Z : AlgebraicGeometry.RingedSite.{u'', v'', w''}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [Z.J.HasSheafCompose (forget RingCat.{w''})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -351,14 +351,14 @@ acyclicity hypothesis of the Grothendieck spectral sequence of the composition
 @[ega "0 12.2.4" "more general"]
 theorem rightAcyclic_pushforwardModules_pushforward_of_injective_largeSite
     (I : SheafOfModules.{w} (ringSheaf X.O)) (hI : Injective I) :
-    (pushforwardModules g).rightAcyclic ((pushforwardModules f).obj I) :=
+    (CategoryTheory.Functor.rightAcyclic (pushforwardModules g) ((pushforwardModules f).obj I)) :=
   have := hI
   rightAcyclic_pushforwardModules_of_isTotallyAcyclic_largeSite g _
     (isTotallyAcyclic_pushforwardModules_of_injective_largeSource f I)
 
 variable (gf : Stacks.Sheaves.RingedToposModules.RingedToposHom X Z)
   (τ : f.toToposHom.pushforward ⋙ g.toToposHom.pushforward ≅ gf.toToposHom.pushforward)
-  (hτ : fSharpSetComp f g ≫ τ.hom.app (Sheaf.ringSheaf (ringSheaf X.O)) =
+  (hτ : fSharpSetComp f g ≫ τ.hom.app (CategoryTheory.Sheaf.ringSheaf (ringSheaf X.O)) =
     fSharpSet gf)
 
 include τ hτ in
@@ -383,8 +383,8 @@ def derivedPushforwardCompIso_largeSite :
   haveI := hasRightDerivedFunctor_pushforwardModules_largeSite f
   haveI := hasRightDerivedFunctor_pushforwardModules_largeSite g
   haveI := hasRightDerivedFunctor_pushforwardModules_largeSite gf
-  (Functor.rightDerivedFunctorPlusNatIso (pushforwardModulesCompIso f g gf τ hτ)).symm ≪≫
-    Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic _ _
+  (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso (pushforwardModulesCompIso f g gf τ hτ)).symm ≪≫
+    CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic _ _
       (rightAcyclic_pushforwardModules_pushforward_of_injective_largeSite f g)
 
 include τ hτ in
@@ -424,11 +424,11 @@ theorem exists_relativeLeraySpectralSequence_largeSite
     (K : DerivedCategory.Plus (SheafOfModules.{w} (ringSheaf X.O))) :
     ∃ E : CohomologicalSpectralSequence (SheafOfModules.{w''} (ringSheaf Z.O)) 0,
       (∀ p q : ℤ, Nonempty ((E.page 2 zero_le_two).X (p, q) ≅
-        ((pushforwardModules g).rightDerivedPlus p).obj
+        ((CategoryTheory.Functor.rightDerivedPlus (pushforwardModules g) p)).obj
           ((DerivedCategory.Plus.homologyFunctor
             (SheafOfModules.{w'} (ringSheaf Y.O)) q).obj
               ((pushforwardModules f).rightDerivedFunctorPlus.obj K)))) ∧
-      SpectralSequence.AbutsTo E (fun n =>
+      CategoryTheory.SpectralSequence.AbutsTo E (fun n =>
         (DerivedCategory.Plus.homologyFunctor
           (SheafOfModules.{w''} (ringSheaf Z.O)) n).obj
             ((pushforwardModules gf).rightDerivedFunctorPlus.obj K)) := by
@@ -442,7 +442,7 @@ theorem exists_relativeLeraySpectralSequence_largeSite
   have : HasBinaryCoproducts (SheafOfModules.{w''} (ringSheaf Z.O)) :=
     hasBinaryCoproducts_of_hasBinaryBiproducts
   obtain ⟨L, hL, hfin, hmain⟩ :=
-    Functor.exists_spectralSequence_rightDerivedFunctorPlus_comp (pushforwardModules f)
+    CategoryTheory.Functor.exists_spectralSequence_rightDerivedFunctorPlus_comp (pushforwardModules f)
       (pushforwardModules g)
       (rightAcyclic_pushforwardModules_pushforward_of_injective_largeSite f g) K
   let Fil : ∀ (_p n : ℤ), Subobject (L.X.X n) := fun p n =>
@@ -462,7 +462,7 @@ theorem exists_relativeLeraySpectralSequence_largeSite
   exact ⟨(hL n).some ≪≫
     ((DerivedCategory.Plus.homologyFunctor
       (SheafOfModules.{w''} (ringSheaf Z.O)) n).mapIso
-        ((Functor.rightDerivedFunctorPlusNatIso
+        ((CategoryTheory.Functor.rightDerivedFunctorPlusNatIso
           (pushforwardModulesCompIso f g gf τ hτ)).app K))⟩
 
 end Relative

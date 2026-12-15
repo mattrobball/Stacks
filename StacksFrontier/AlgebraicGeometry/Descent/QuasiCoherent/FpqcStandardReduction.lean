@@ -103,14 +103,14 @@ is refined by a standard fpqc covering: finitely many flat morphisms out of spec
 images cover `T`.  The refinement is recorded as the inclusion of the generated sieves, which is
 what `CategoryTheory.Pseudofunctor.IsStackFor.of_le'` and
 `CategoryTheory.Pseudofunctor.DescentData.isEquivalence_toDescentData_of_sieve_le` consume. -/
-public theorem exists_affineCover_flat_sieve_le_of_mem_fpqcPrecoverage {T : Scheme.{u}}
+public theorem _root_.Stacks.AlgebraicGeometry.exists_affineCover_flat_sieve_le_of_mem_fpqcPrecoverage {T : Scheme.{u}}
     [IsAffine T] {I : Type v} {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ T)
     (hf : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage.{u} T) :
     ∃ (K : Type) (_ : Finite K) (A : K → CommRingCat.{u}) (g : ∀ k, Spec (A k) ⟶ T),
       Presieve.ofArrows (fun k ↦ Spec (A k)) g ∈ Scheme.fpqcPrecoverage.{u} T ∧
         Sieve.ofArrows (X := T) (fun k ↦ Spec (A k)) g ≤ Sieve.ofArrows X f := by
   obtain ⟨n, 𝒱, φ, hn, hmem, -⟩ :=
-    exists_fin_affineCover_flat_hom_of_mem_fpqcPrecoverage
+    Stacks.AlgebraicGeometry.exists_fin_affineCover_flat_hom_of_mem_fpqcPrecoverage
       (⟨I, X, f⟩ : PreZeroHypercover.{v} T) hf
   refine ⟨𝒱.I₀, hn ▸ inferInstance, 𝒱.X, 𝒱.f, hmem, ?_⟩
   rw [Sieve.ofArrows, Sieve.ofArrows, Sieve.generate_le_iff]
@@ -139,7 +139,7 @@ theorem isEquivalence_qcohToDescentData_of_isAffine
     (hf : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage.{u} T) :
     (qcohPseudofunctor.toDescentData f).IsEquivalence := by
   obtain ⟨K, hK, A, g, hmem, hle⟩ :=
-    exists_affineCover_flat_sieve_le_of_mem_fpqcPrecoverage f hf
+    AlgebraicGeometry.exists_affineCover_flat_sieve_le_of_mem_fpqcPrecoverage f hf
   have := hstd T ‹_› K hK A g hmem
   exact Pseudofunctor.DescentData.isEquivalence_toDescentData_of_sieve_le
     (F := qcohPseudofunctor) (f' := g) (Precoverage.generate_mem_toGrothendieck hmem) hle

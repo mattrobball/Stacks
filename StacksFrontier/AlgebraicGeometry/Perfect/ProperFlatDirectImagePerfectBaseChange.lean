@@ -51,25 +51,27 @@ the pullback of modules (`AlgebraicGeometry.modulePullbackIsoSchemePullback`).
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
 open Stacks.Cohomology.DerivedPullbackTensor (derivedPullbackNatTrans pullbackComplex)
-open AlgebraicGeometry.ProperFlatFibreEulerCharacteristic (derivedPushforwardModule)
+open _root_.Stacks.AlgebraicGeometry.ProperFlatFibreEulerCharacteristic (derivedPushforwardModule)
 open Stacks.AlgebraicGeometry.VanishingHigherDirectImages
   (isIso_derivedBaseChangeComp_single_of_isFlatOver)
 
 universe u
 
 namespace AlgebraicGeometry.ProperFlatDirectImage
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **[Stacks, Tag 0B91], clause (2), the perfectness half.** Let `f : X ⟶ S` be a proper
 morphism of finite presentation and let `ℱ` be an `𝒪_X`-module of finite presentation, flat over
@@ -78,10 +80,10 @@ morphism of finite presentation and let `ℱ` be an `𝒪_X`-module of finite pr
 This is [Stacks, Tag 0A1H] at `E = 𝒪_X[0]` and `𝒢^• = ℱ[0]`, followed by the left unit
 constraint of [Stacks, Tag 0FPT]. -/
 public theorem isPerfect_derivedPushforwardModule (f : X ⟶ S) (hf : FinitePresentation f)
-    (hproper : IsProper f) (F : X.Modules) (hfp : F.IsFinitePresentation)
+    (hproper : AlgebraicGeometry.IsProper f) (F : X.Modules) (hfp : F.IsFinitePresentation)
     (hflat : IsFlatOver f.toLRSHom.toShHom F) :
     RingedSpace.IsPerfect (X := S.toRingedSpace) (derivedPushforwardModule f F) := by
-  let : LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
+  let : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
   have hE : RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace)
       ((DerivedCategory.singleFunctor X.Modules 0).obj
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf))) :=
@@ -120,12 +122,12 @@ of `Stacks.AlgebraicGeometry.VanishingHigherDirectImages`;
 properness is not used, only that `f` is quasi-compact and quasi-separated. -/
 public theorem nonempty_derivedPullback_derivedPushforwardModule_iso (f : X ⟶ S)
     (hf : FinitePresentation f) (F : X.Modules) (hfp : F.IsFinitePresentation)
-    (hflat : IsFlatOver f.toLRSHom.toShHom F) {X' S' : Scheme.{u}} (g : S' ⟶ S) (f' : X' ⟶ S')
+    (hflat : IsFlatOver f.toLRSHom.toShHom F) {X' S' : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S) (f' : X' ⟶ S')
     (g' : X' ⟶ X) (hsq : IsPullback g' f' f g) :
     Nonempty ((derivedPullback g.toLRSHom.toShHom).obj (derivedPushforwardModule f F) ≅
-      derivedPushforwardModule f' ((Scheme.Modules.pullback g').obj F)) := by
-  have : QuasiCompact f := hf.quasiCompact
-  have : QuasiSeparated f := hf.quasiSeparated
+      derivedPushforwardModule f' ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F)) := by
+  have : AlgebraicGeometry.QuasiCompact f := hf.quasiCompact
+  have : AlgebraicGeometry.QuasiSeparated f := hf.quasiSeparated
   have : F.IsFinitePresentation := hfp
   have h := isIso_derivedBaseChangeComp_single_of_isFlatOver f g f' g' hsq F hflat
   refine ⟨(derivedPullback g.toLRSHom.toShHom).mapIso
@@ -142,3 +144,4 @@ public theorem nonempty_derivedPullback_derivedPushforwardModule_iso (f : X ⟶ 
 end AlgebraicGeometry.ProperFlatDirectImage
 
 end
+end Stacks

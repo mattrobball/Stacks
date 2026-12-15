@@ -16,7 +16,8 @@ vanishing ideal of the closed point of a local ring is the kernel of the residue
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -67,3 +68,4 @@ theorem vanishingIdeal_closedPoint_eq_ker_residuePoint (B : Type u) [CommRing B]
   exact (supportSet_ker_residuePoint B).symm
 
 end AlgebraicGeometry
+end Stacks

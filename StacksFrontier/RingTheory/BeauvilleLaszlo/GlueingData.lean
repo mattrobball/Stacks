@@ -14,6 +14,7 @@ public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.Topology.Sheaves.Cohomology.KFlat.FlatModuleSheavesAndStalks
 public import StacksFrontier.RingTheory.BeauvilleLaszlo.TorVanishing
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -311,8 +312,8 @@ end
 
 section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u v w x
 
@@ -327,8 +328,8 @@ end
 
 section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -649,7 +650,7 @@ public theorem gluingDatum_baseChange_localizationQuotient_shortExact
       exact ⟨m, hs.symm⟩
     change (f ^ n * a) • q z = 0
     rw [mul_comm, mul_smul, hz, smul_zero]
-  have hunit := (_root_.tensorProduct_mk_bijective_of_ideal_power_torsion
+  have hunit := (tensorProduct_mk_bijective_of_ideal_power_torsion
     R (Ideal.span {f}) (AwayCokernel R S f M') hTors).1 S hmod
   let μ : (AwayCokernel R S f M') ⊗[R] S →ₗ[R] AwayCokernel R S f M' :=
     TensorProduct.lift (Algebra.lsmul R R (AwayCokernel R S f M')).toLinearMap.flip
@@ -680,3 +681,4 @@ end
 end BeauvilleLaszlo
 
 end
+end Stacks

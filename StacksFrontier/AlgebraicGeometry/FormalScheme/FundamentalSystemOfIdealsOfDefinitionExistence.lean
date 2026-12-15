@@ -89,6 +89,7 @@ localization of `A/μ → A/J` (`AlgebraicGeometry.Scheme.Hom.ker_app_pow_eq_bot
 * [Stacks Project, Tag 01P0](https://stacks.math.columbia.edu/tag/01P0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
@@ -111,19 +112,20 @@ theorem Ideal.Quotient.ker_factor_pow_eq_bot {A : Type u} [CommRing A] {I J : Id
   exact (Ideal.map_mono hm).trans (Ideal.map_quotient_self I).le
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The map `Spec.map φ` induces on global sections is `φ` read through `Γ(Spec R) = R`, so its
 kernel has vanishing `m`-th power as soon as the kernel of `φ` has. -/
 theorem ker_appTop_Spec_map_pow_eq_bot {R S : CommRingCat.{u}} (φ : R ⟶ S) {m : ℕ}
     (hm : (RingHom.ker φ.hom) ^ m = ⊥) :
-    (RingHom.ker (Spec.map φ).appTop.hom) ^ m = ⊥ := by
-  have hinj : ∀ T : CommRingCat.{u}, Function.Injective (Scheme.ΓSpecIso T).hom.hom := fun T =>
-    (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso T).hom).1
-  have hker : RingHom.ker (Spec.map φ).appTop.hom =
-      Ideal.comap (Scheme.ΓSpecIso R).hom.hom (RingHom.ker φ.hom) := by
+    (RingHom.ker (AlgebraicGeometry.Spec.map φ).appTop.hom) ^ m = ⊥ := by
+  have hinj : ∀ T : CommRingCat.{u}, Function.Injective (AlgebraicGeometry.Scheme.ΓSpecIso T).hom.hom := fun T =>
+    (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso T).hom).1
+  have hker : RingHom.ker (AlgebraicGeometry.Spec.map φ).appTop.hom =
+      Ideal.comap (AlgebraicGeometry.Scheme.ΓSpecIso R).hom.hom (RingHom.ker φ.hom) := by
     ext y
     rw [RingHom.mem_ker, Ideal.mem_comap, RingHom.mem_ker,
-      ← CategoryTheory.ConcreteCategory.comp_apply, ← Scheme.ΓSpecIso_naturality,
+      ← CategoryTheory.ConcreteCategory.comp_apply, ← AlgebraicGeometry.Scheme.ΓSpecIso_naturality,
       CategoryTheory.ConcreteCategory.comp_apply]
     exact (map_eq_zero_iff _ (hinj S)).symm
   rw [hker]
@@ -140,7 +142,7 @@ of `Y` the kernel of `Γ(Y, V) → Γ(X, f⁻¹ V)` has vanishing `m`-th power.
 Over a basic open `D(r) ⊆ V` the map is the localization at `r` of the map on global sections,
 whose kernel is the extension of the kernel on global sections; so an element of the `m`-th power
 of the kernel over `V` restricts to zero on every basic open inside `V`, hence is zero. -/
-theorem Scheme.Hom.ker_app_pow_eq_bot {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (f : X ⟶ Y)
+theorem Scheme.Hom.ker_app_pow_eq_bot {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y)
     {m : ℕ} (hm : (RingHom.ker f.appTop.hom) ^ m = ⊥) (V : Y.Opens) :
     (RingHom.ker (f.app V).hom) ^ m = ⊥ := by
   refine eq_bot_iff.mpr fun x hx => ?_
@@ -149,11 +151,11 @@ theorem Scheme.Hom.ker_app_pow_eq_bot {X Y : Scheme.{u}} [IsAffine X] [IsAffine 
       Y.presheaf.map (homOfLE hBV).op x = 0 := by
     intro p
     obtain ⟨_, ⟨r, rfl⟩, hpB, hBV⟩ :=
-      (Opens.isBasis_iff_nbhd.mp (isBasis_basicOpen Y)) p.property
+      (Opens.isBasis_iff_nbhd.mp (AlgebraicGeometry.isBasis_basicOpen Y)) p.property
     refine ⟨Y.basicOpen r, hBV, hpB, ?_⟩
-    let := (isAffineOpen_top Y).isLocalization_basicOpen r
-    let := (isAffineOpen_top X).isLocalization_basicOpen (f.appLE ⊤ ⊤ le_top r)
-    have hloc := (isAffineOpen_top Y).appLE_eq_away_map f (isAffineOpen_top X) le_top r
+    let := (AlgebraicGeometry.isAffineOpen_top Y).isLocalization_basicOpen r
+    let := (AlgebraicGeometry.isAffineOpen_top X).isLocalization_basicOpen (f.appLE ⊤ ⊤ le_top r)
+    have hloc := (AlgebraicGeometry.isAffineOpen_top Y).appLE_eq_away_map f (AlgebraicGeometry.isAffineOpen_top X) le_top r
     have htop : f.appLE ⊤ ⊤ le_top = f.appTop := f.app_eq_appLE.symm
     have hle : Ideal.map (Y.presheaf.map (homOfLE hBV).op).hom (RingHom.ker (f.app V).hom) ≤
         Ideal.map (algebraMap Γ(Y, ⊤) Γ(Y, Y.basicOpen r))
@@ -162,10 +164,10 @@ theorem Scheme.Hom.ker_app_pow_eq_bot {X Y : Scheme.{u}} [IsAffine X] [IsAffine 
       intro s hs
       rw [Ideal.mem_comap]
       have hz : (f.appLE (Y.basicOpen r) (X.basicOpen (f.appLE ⊤ ⊤ le_top r))
-          (by rw [htop, Scheme.preimage_basicOpen_top]))
+          (by rw [htop, AlgebraicGeometry.Scheme.preimage_basicOpen_top]))
             (Y.presheaf.map (homOfLE hBV).op s) = 0 := by
-        rw [← CategoryTheory.ConcreteCategory.comp_apply, Scheme.Hom.map_appLE,
-          Scheme.Hom.appLE, CategoryTheory.ConcreteCategory.comp_apply,
+        rw [← CategoryTheory.ConcreteCategory.comp_apply, AlgebraicGeometry.Scheme.Hom.map_appLE,
+          AlgebraicGeometry.Scheme.Hom.appLE, CategoryTheory.ConcreteCategory.comp_apply,
           RingHom.mem_ker.mp hs, map_zero]
       rw [hloc] at hz
       rwa [← IsLocalization.ker_map (M := Submonoid.powers r)
@@ -190,6 +192,7 @@ end AlgebraicGeometry
 /-! ### Neighbourhoods of zero in a directed limit of topological rings -/
 
 namespace TopCommRingCat
+open scoped _root_.TopCommRingCat
 
 /-- In the vertex of a limit cone of topological rings over a nonempty codirected preorder, every
 neighbourhood of zero contains the kernel of one of the projections: the vertex carries the
@@ -231,6 +234,7 @@ theorem exists_forall_π_app_eq_zero_mem_of_isLimit {J : Type u} [Preorder J] [N
 end TopCommRingCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The kernels of the projections of a formal spectrum -/
 
@@ -304,7 +308,7 @@ noncomputable def spfChartHom : spfLTRS A.α hA ⟶ X :=
   (show spfLTRS A.α hA ⟶ X.restrict U from
     { toHom := e.inv
       isLocalHom := fun x =>
-        @TopCommRingCat.isLocalHom_val_of_isIso _ _ _ (PresheafedSpace.stalkMap.isIso e.inv x) }) ≫
+        @TopCommRingCat.isLocalHom_val_of_isIso _ _ _ (AlgebraicGeometry.PresheafedSpace.stalkMap.isIso e.inv x) }) ≫
     X.ofRestrict U
 
 /-- The underlying morphism of presheafed spaces of `AlgebraicGeometry.spfChartHom`. -/
@@ -315,7 +319,7 @@ theorem spfChartHom_toHom :
 /-- The closed subscheme `Spec (A/J) ⟶ Spf A ⟶ X` of an affine formal chart attached to an ideal
 of definition `J` of `A`. -/
 noncomputable def spfChartPoint (J : IdealsOfDefinition A.α) :
-    schemeToLTRSObj (Spec (spfQuotient A.α J)) ⟶ X :=
+    schemeToLTRSObj (AlgebraicGeometry.Spec (spfQuotient A.α J)) ⟶ X :=
   spfQuotientPoint A.α hA J ≫ spfChartHom hA e
 
 /-- A section of `𝒪_X` over `W` lies in the kernel ideal sheaf of `Spec (A/J) ⟶ X` exactly when
@@ -331,7 +335,7 @@ theorem ker_spfChartPoint_ideal_eq (J : IdealsOfDefinition A.α) (W : Opens X) :
 `𝒪_{Spf A}`. -/
 theorem isIso_spfChartHom_c_app {W : Opens X} (hW : W ≤ U) :
     IsIso ((spfChartHom hA e).toHom.c.app (op W)) := by
-  rw [spfChartHom_toHom, PresheafedSpace.comp_c_app]
+  rw [spfChartHom_toHom, AlgebraicGeometry.PresheafedSpace.comp_c_app]
   have heq : U.isOpenEmbedding.isOpenMap.functor.obj ((Opens.map U.inclusion').obj W) = W := by
     rw [show U.isOpenEmbedding.isOpenMap.functor = U.isOpenEmbedding.functor from rfl,
       Opens.functor_map_eq_inf, inf_eq_left.mpr hW]
@@ -340,7 +344,7 @@ theorem isIso_spfChartHom_c_app {W : Opens X} (hW : W ≤ U) :
   have h1 : IsIso ((X.toPresheafedSpace.ofRestrict U.isOpenEmbedding).c.app (op W)) :=
     inferInstanceAs (IsIso (X.presheaf.map
       (U.isOpenEmbedding.isOpenMap.adjunction.counit.app W).op))
-  have : IsIso e.inv.c := PresheafedSpace.c_isIso_of_iso e.inv
+  have : IsIso e.inv.c := AlgebraicGeometry.PresheafedSpace.c_isIso_of_iso e.inv
   have h2 : IsIso (e.inv.c.app (op ((Opens.map
       (X.toPresheafedSpace.ofRestrict U.isOpenEmbedding).base).obj W))) :=
     NatIso.isIso_app_of_isIso e.inv.c _
@@ -354,7 +358,7 @@ theorem isCompact_of_spfChart : IsCompact (U : Set X) := by
     @isCompact_univ _ _ (compactSpace_spfSpace A.α hA)
   have h := (hc.image e.inv.base.hom.continuous).image U.inclusion'.hom.continuous
   have hsurj : Function.Surjective e.inv.base.hom :=
-    (TopCat.homeoOfIso ((PresheafedSpace.forget _).mapIso e).symm).surjective
+    (TopCat.homeoOfIso ((AlgebraicGeometry.PresheafedSpace.forget _).mapIso e).symm).surjective
   refine (show (U : Set X) = U.inclusion'.hom '' (e.inv.base.hom '' Set.univ) from ?_) ▸ h
   ext x
   constructor
@@ -405,18 +409,18 @@ theorem isOpen_ker_spfChartPoint (J : IdealsOfDefinition A.α) {W : Opens X}
     rwa [Set.preimage_inter, show U.inclusion' ⁻¹' (U : Set X) = Set.univ from
       Set.eq_univ_of_forall fun x => x.property, Set.inter_univ] at h
   have hV : IsCompact ((Opens.map (spfChartHom hA e).toHom.base).obj W).carrier :=
-    (TopCat.homeoOfIso ((PresheafedSpace.forget _).mapIso e).symm).isCompact_preimage.mpr hU
+    (TopCat.homeoOfIso ((AlgebraicGeometry.PresheafedSpace.forget _).mapIso e).symm).isCompact_preimage.mpr hU
   have hcompact : IsCompact ((((Opens.map f.toHom.base).obj W :
-      Opens ↥(schemeToLTRSObj (Spec (spfQuotient A.α J))))) :
-        Set ↥(schemeToLTRSObj (Spec (spfQuotient A.α J)))) :=
+      Opens ↥(schemeToLTRSObj (AlgebraicGeometry.Spec (spfQuotient A.α J))))) :
+        Set ↥(schemeToLTRSObj (AlgebraicGeometry.Spec (spfQuotient A.α J)))) :=
     isCompact_preimage_spfOfQuotient A.α J _ hV
-  let _ : DiscreteTopology ((schemeToLTRSObj (Spec (spfQuotient A.α J))).presheaf.obj
+  let _ : DiscreteTopology ((schemeToLTRSObj (AlgebraicGeometry.Spec (spfQuotient A.α J))).presheaf.obj
       (op ((Opens.map f.toHom.base).obj W))).α :=
-    ⟨pseudoDiscreteTopology_eq_bot (Spec (spfQuotient A.α J)).presheaf hcompact⟩
+    ⟨pseudoDiscreteTopology_eq_bot (AlgebraicGeometry.Spec (spfQuotient A.α J)).presheaf hcompact⟩
   have hpre : ((IdealSheaf.ker f).ideal W : Set (X.presheaf.obj (op W)).α) =
       (f.toHom.c.app (op W)).val ⁻¹' {0} :=
     Set.ext fun _ => IdealSheaf.mem_ker_iff
-  have hzero : IsOpen ({0} : Set ((schemeToLTRSObj (Spec (spfQuotient A.α J))).presheaf.obj
+  have hzero : IsOpen ({0} : Set ((schemeToLTRSObj (AlgebraicGeometry.Spec (spfQuotient A.α J))).presheaf.obj
       (op ((Opens.map f.toHom.base).obj W))).α) := isOpen_discrete _
   rw [hpre]
   exact hzero.preimage (f.toHom.c.app (op W)).property
@@ -582,3 +586,4 @@ theorem exists_isFundamentalSystemOfIdealsOfDefinitionOn_of_isFormalScheme
 end AlgebraicGeometry
 
 end
+end Stacks

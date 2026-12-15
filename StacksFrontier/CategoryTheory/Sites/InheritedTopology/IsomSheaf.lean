@@ -25,11 +25,13 @@ morphism as an identity, which is what makes it a fibre morphism for `F`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v₁ u₁ v₂ u₂ v₃ u₃
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type u₁} {𝒳 : Type u₂} {𝒴 : Type u₃}
   [Category.{v₁} 𝒞] [Category.{v₂} 𝒳] [Category.{v₃} 𝒴]
@@ -245,3 +247,4 @@ theorem isom_isSheaf_of_isFiberedInGroupoids
   isom_isSheaf_glue_lift J J𝒴 p q F hp hq hF₁ hJ𝒴 x y hx hy V f hf Vij pr₁ pr₂ hVij xr yr xrij yrij
 
 end CategoryTheory.Functor
+end Stacks

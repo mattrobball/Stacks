@@ -31,9 +31,10 @@ This module is a helper and carries no `@[stacks]` attribute.
 * [Stacks Project, Tag 08WA](https://stacks.math.columbia.edu/tag/08WA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Deformation.ToposThickening
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
@@ -45,6 +46,7 @@ attribute [local instance 5000] Abelian.has_kernels Abelian.has_cokernels
 universe u
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -54,7 +56,7 @@ attribute [local instance 10000] relBaseTop_hasSheafCompose_forget_ringCat
   relBaseTop_hasSheafCompose_forget₂_commRingCat relBaseTop_hasSheafCompose_forget_addCommGrpCat
   relBaseBottom_hasSheafCompose_forget_ringCat relBaseBottom_hasSheafCompose_forget₂_commRingCat
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
   {ξ : CoherentObject D} {T'₁ T'₂ : SchemesOver D.Y} (h₁ : ξ.T ⟶ T'₁) (h₂ : ξ.T ⟶ T'₂)
   (g : T'₂ ⟶ T'₁) (hg : h₂ ≫ g = h₁)
   (hh₁ : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h₁.left))
@@ -67,7 +69,7 @@ induced map of ideals of the relative square of `h₁`, the inclusion of its ide
 theorem relativeSquareIdealTranspose_idealMaps :
     RelativeSquareIdealTransposeIdealMaps h₁ h₂ g hg hh₁ hh₂ := by
   refine ⟨?_⟩
-  have hcube := Adjunction.homEquiv_symm_comp_map_comp_of_unit_maps
+  have hcube := CategoryTheory.Adjunction.homEquiv_symm_comp_map_comp_of_unit_maps
     (spaceModuleAdj (D.relativeSquareSituation.projection T'₁))
     (spaceModuleAdj (D.relativeSquareSituation.projection T'₂)) _ _ _ _ _ _ _ _ _
     (unitStructureMap_comp_map_unitStructureMap_comp_modulePushforwardCompIsoOfEq
@@ -99,3 +101,4 @@ theorem relativeSquareIdealTranspose_idealMaps :
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

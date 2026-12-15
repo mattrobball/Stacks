@@ -66,15 +66,17 @@ of Stacks 0GZX is left open at either topology.  See the coverage note of
 * [Stacks Project, Tag 04HR](https://stacks.math.columbia.edu/tag/04HR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Restriction of sheaves of modules from the small étale site of `S` to its small affine
 étale site, taken over the restricted structure sheaf.  This is the functor induced on modules
@@ -131,3 +133,4 @@ public theorem smallAffineEtale_iso_of_associatedModuleQcoh_restriction_iso
 end AlgebraicGeometry
 
 end
+end Stacks

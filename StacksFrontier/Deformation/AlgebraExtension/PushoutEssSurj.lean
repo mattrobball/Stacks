@@ -44,9 +44,10 @@ differ by `θ ∘ d`; shifting the lift to `Q` by `θ` and applying Step 3 of
 * [Stacks Project, Tag 08UJ](https://stacks.math.columbia.edu/tag/08UJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.Differentials (underlyingRingSheaf)
 open Stacks.Sites.Conormal (kernelIdeal)
 open Stacks.Sites.FreeAlgebra
@@ -60,7 +61,7 @@ namespace Deformation.AlgebraExtension
 variable {C : Type u} [SmallCategory C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] [HasWeakSheafify J CommRingCat.{u}]
   {A O : Sheaf J CommRingCat.{u}} {a : A ⟶ O}
-  {M N : SheafOfModules.{u} (underlyingRingSheaf O)}
+  {M N : SheafOfModules.{u} (Sheaves.Differentials.underlyingRingSheaf O)}
 
 /-! ### Precomposing a lift with a morphism of presentations -/
 
@@ -148,10 +149,10 @@ noncomputable def conormalPushout : PresentationPushout a M where
         (congrArg (δ.val.app V) (Stacks.Sites.Conormal.conormalClass_map.{u, u, u, u} J A _ O _ _
           f g _ rfl)).trans (PresheafOfModules.naturality_apply δ.val f _)
       smul_eq_zero := fun U g m => by
-        have h : (show (underlyingRingSheaf O).obj.obj U from
+        have h : (show (Sheaves.Differentials.underlyingRingSheaf O).obj.obj U from
             (presentation J A O a E α).hom.app U (g : (freeAlgebraSheaf J A E).obj.obj U)) = 0 :=
           RingHom.mem_ker.1 g.property
-        have h2 : (show (underlyingRingSheaf O).obj.obj U from
+        have h2 : (show (Sheaves.Differentials.underlyingRingSheaf O).obj.obj U from
               (presentation J A O a E α).hom.app U (g : (freeAlgebraSheaf J A E).obj.obj U)) •
             (show M.val.obj U from m) = 0 := by
           rw [h, zero_smul]
@@ -364,3 +365,4 @@ end EssSurj
 end Deformation.AlgebraExtension
 
 end
+end Stacks

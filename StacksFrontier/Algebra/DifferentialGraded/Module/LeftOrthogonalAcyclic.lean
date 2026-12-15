@@ -44,10 +44,11 @@ The Stacks statement carries no such restriction.
 * [Stacks Project, Tag 09KM](https://stacks.math.columbia.edu/tag/09KM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped DirectSum
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.DirectSum
 
 universe u
 
@@ -140,3 +141,4 @@ theorem leftOrthogonal_acyclic_of_propertyP {P : DifferentialGradedModule A}
 end DifferentialGradedModule
 
 end
+end Stacks

@@ -28,24 +28,26 @@ given as the vanishing of the restricted cohomology sheaves.
 * [The Stacks Project, Lemma 36.31.3 (0BDK)](https://stacks.math.columbia.edu/tag/0BDK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f]
 
 /-- The cohomology sheaves of the restriction of a derived module to an open subscheme are the
 restrictions of its cohomology sheaves. -/
 public def homologyFunctor_mapDerivedCategory_restrictFunctor_iso (j : ℤ) :
-    (restrictFunctor f).mapDerivedCategory ⋙ DerivedCategory.homologyFunctor X.Modules j ≅
-      DerivedCategory.homologyFunctor Y.Modules j ⋙ restrictFunctor f :=
-  (restrictFunctor f).mapDerivedCategoryHomologyFunctorIso j
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).mapDerivedCategory ⋙ DerivedCategory.homologyFunctor X.Modules j ≅
+      DerivedCategory.homologyFunctor Y.Modules j ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor f :=
+  (CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (AlgebraicGeometry.Scheme.Modules.restrictFunctor f) j)
 
 /-- Let `E` be an object of the derived category of sheaves of modules on a scheme `Y`, let
 `f : X ⟶ Y` be an open immersion and let `i` be an integer. If every cohomology sheaf of `E` in a
@@ -54,14 +56,15 @@ its degree-`i` cohomology sheaf placed in degree `i`. -/
 public theorem nonempty_iso_singleFunctor_homologyFunctor_restrict
     (E : DerivedCategory Y.Modules) (i : ℤ)
     (hE : ∀ j : ℤ, j ≠ i →
-      IsZero ((restrictFunctor f).obj ((DerivedCategory.homologyFunctor Y.Modules j).obj E))) :
-    Nonempty ((restrictFunctor f).mapDerivedCategory.obj E ≅
+      IsZero ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).obj ((DerivedCategory.homologyFunctor Y.Modules j).obj E))) :
+    Nonempty ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).mapDerivedCategory.obj E ≅
       (DerivedCategory.singleFunctor X.Modules i).obj
         ((DerivedCategory.homologyFunctor X.Modules i).obj
-          ((restrictFunctor f).mapDerivedCategory.obj E))) :=
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctor f).mapDerivedCategory.obj E))) :=
   DerivedCategory.nonempty_iso_singleFunctor_homologyFunctor_of_isZero _ i fun j hj ↦
     IsZero.of_iso (hE j hj) ((homologyFunctor_mapDerivedCategory_restrictFunctor_iso f j).app E)
 
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

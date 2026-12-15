@@ -41,8 +41,9 @@ base thickening `Y₀ ⊂ Spec(lim Rₙ)` is the extension of `𝒪_{Y₀}` by i
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
-open AlgebraicGeometry (RingedSite RingedToposHom)
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPullback (pullbackModuleObj pullbackRingSheafMap
   pullbackModuleUnitIso isPullback_terminal_of_sections existsUnique_sections_of_isPullback
   sections_comp_eq_zero_of_isPullback)
@@ -63,11 +64,11 @@ variable {C : Type u'} [Category.{v'} C] {J : GrothendieckTopology C}
 
 /-- **The inclusion of the kernel of an algebra extension, on underlying sheaves of sets.** -/
 noncomputable def AlgebraExtension.inclSheafSets (E : AlgebraExtension a M) :
-    Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf E.extension)
+    CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf E.extension)
         ((SheafOfModules.restrictScalars ((sheafCompose J
           (forget₂ CommRingCat.{w'} RingCat.{w'})).map E.reduction)).obj M) ⟶
-      Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf E.extension) :=
-  (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf E.extension)).map
+      CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf E.extension) :=
+  (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf E.extension)).map
     E.kernelInclusion
 
 /-- **The kernel module of an algebra extension is the kernel of its reduction**, as a pullback
@@ -76,11 +77,11 @@ theorem AlgebraExtension.isPullback_kernelInclusion (E : AlgebraExtension a M) :
     IsPullback E.inclSheafSets (terminal.from _)
       ((sheafCompose J (forget RingCat.{w'})).map
         ((Stacks.forgetCommRingSheaf J).map E.reduction))
-      (Sheaf.ringZeroHom (Stacks.SheafOfModules.Tensor.ringSheaf O)) := by
+      (CategoryTheory.Sheaf.ringZeroHom (Stacks.SheafOfModules.Tensor.ringSheaf O)) := by
   refine isPullback_terminal_of_sections _ _ _ ?_ (fun U b b' h ↦ E.incl_injective h)
     fun U x hx ↦ E.exists_incl x hx
-  refine hom_ext_sections fun U b ↦ ?_
-  rw [(Sheaf.sectionsFunctor J U).map_comp_apply]
+  refine CategoryTheory.Sheaf.hom_ext_sections fun U b ↦ ?_
+  rw [(CategoryTheory.Sheaf.sectionsFunctor J U).map_comp_apply]
   exact E.kernelZero U b
 
 end Kernel
@@ -146,7 +147,7 @@ of sets. -/
 theorem inverseImageExtensionIdealIncl_val_app (U : X.Cᵒᵖ)
     (m : (inverseImageExtensionIdeal f (M := M)).val.obj U) :
     (inverseImageExtensionIdealIncl f E).val.app U m =
-      (Sheaf.sectionsFunctor X.J U).map
+      (CategoryTheory.Sheaf.sectionsFunctor X.J U).map
         (f.toToposHom.inverseImage.map E.inclSheafSets) m :=
   congrArg (fun y ↦ (((pullbackModuleObjRestrictScalarsIso X.J f.toToposHom.inverseImage
       ((Stacks.forgetCommRingSheaf D.J).map E.reduction) M).hom ≫
@@ -177,7 +178,7 @@ theorem existsUnique_inverseImageExtensionIdeal_section (U : X.Cᵒᵖ)
     ∃! m : (inverseImageExtensionIdeal f (M := M)).val.obj U,
       (show ((inverseImageCommRingFunctor f.toToposHom).obj E.extension).obj.obj U from
         (inverseImageExtensionIdealIncl f E).val.app U m) = x := by
-  have hx' : (Sheaf.sectionsFunctor X.J U).map ((sheafCompose X.J (forget RingCat.{w})).map
+  have hx' : (CategoryTheory.Sheaf.sectionsFunctor X.J U).map ((sheafCompose X.J (forget RingCat.{w})).map
       (pullbackRingSheafMap X.J f.toToposHom.inverseImage
         ((Stacks.forgetCommRingSheaf D.J).map E.reduction))) x = 0 := by
     rw [← ringMap_inverseImage_reduction f E]
@@ -213,3 +214,4 @@ noncomputable def RingedToposExtensionProblem.ofBaseAlgebraExtension
 end InverseImage
 
 end Deformation.ToposThickening
+end Stacks

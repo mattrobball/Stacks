@@ -38,13 +38,15 @@ Nothing here proves Stacks 05U7, so nothing here carries its tag.
 * [Stacks Project, Tag 05U9](https://stacks.math.columbia.edu/tag/05U9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u v uM
 
 namespace Module
+open scoped _root_.Module
 
 /-- **Content ideals over a henselian local base, from Stacks 05U7.** Let `A → B` be a local
 homomorphism of local rings which is essentially of finite type, with `A` henselian, and let `N`
@@ -71,3 +73,4 @@ theorem exists_isContentIdeal_of_colimit_free_presentation
 end Module
 
 end
+end Stacks

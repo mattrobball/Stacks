@@ -43,8 +43,8 @@ the higher direct images `Rᵠf_*𝐆_a` and of the map `F - 1` on them. This is
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -60,16 +60,16 @@ namespace Stacks.ArtinSchreier
 /-- **`𝒪_Y ⟶ g_*𝒪_X` invertible makes `Γ(Y, 𝒪_Y) ⟶ Γ(X, 𝒪_X)` bijective**: on global sections
 the unit map is the map on global functions. -/
 theorem bijective_appTop_of_isIso_unitToPushforwardUnit {X Y : Scheme.{u}} (g : X ⟶ Y)
-    [IsIso (Scheme.Modules.unitToPushforwardUnit g)] : Function.Bijective g.appTop := by
-  have h₁ : Function.Bijective ((Scheme.Modules.unitToPushforwardUnit g).app ⊤) :=
+    [IsIso (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit g)] : Function.Bijective g.appTop := by
+  have h₁ : Function.Bijective ((AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit g).app ⊤) :=
     ConcreteCategory.bijective_of_isIso _
-  have h₂ : Function.Bijective ((Scheme.unitModule X).presheaf.map
+  have h₂ : Function.Bijective ((AlgebraicGeometry.Scheme.unitModule X).presheaf.map
       (eqToHom (show (⊤ : X.Opens) = g ⁻¹ᵁ ⊤ by simp)).op) :=
     ConcreteCategory.bijective_of_isIso _
-  have : (g.appTop : Γ(Y, ⊤) → Γ(X, ⊤)) = (Scheme.unitModule X).presheaf.map
+  have : (g.appTop : Γ(Y, ⊤) → Γ(X, ⊤)) = (AlgebraicGeometry.Scheme.unitModule X).presheaf.map
       (eqToHom (show (⊤ : X.Opens) = g ⁻¹ᵁ ⊤ by simp)).op ∘
-        (Scheme.Modules.unitToPushforwardUnit g).app ⊤ :=
-    funext fun y => (unitToPushforwardUnit_app_top g y).symm
+        (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit g).app ⊤ :=
+    funext fun y => (AlgebraicGeometry.unitToPushforwardUnit_app_top g y).symm
   rw [this]
   exact h₂.comp h₁
 

@@ -77,6 +77,7 @@ not a field. Then there exists a ring `R'` with `R ⊆ R' ⊆ K` such that:
   `R`-algebra.
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- The `R`-algebra structure on a subring `R'` of `K` that contains the image
@@ -356,3 +357,4 @@ theorem exists_localSubring_isNoetherian_ringKrullDim_eq_one
   rfl
 
 end
+end Stacks

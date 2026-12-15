@@ -32,6 +32,7 @@ algebra `End(x)`: a degree-`m` morphism `f : y ⟶ z` goes to the degree-`m` hom
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace DGCategory
@@ -205,3 +206,4 @@ noncomputable def representableDGFunctor :
     ((representableDGFunctor A x).map f).val = repPostcomp A x f := rfl
 
 end DGCategory
+end Stacks

@@ -39,14 +39,16 @@ modules, so the cocycle law is the cocycle law
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull gradedPush gradedAdj)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {W X Y Z : AlgebraicSpaces B S hS}
 
 /-- The degreewise components of the comparison of direct images of sheaves of graded algebras are
@@ -89,7 +91,7 @@ noncomputable def gradedPullRestriction (φ : P' ⟶ P) (f : P ⟶ X) (f' : P' �
         ((gradedPull (X := smallEtaleRingedTopos B S hS P') (Y := smallEtaleRingedTopos B S hS X)
           (smallEtaleRingedToposHom B S hS f')).obj A) := by
   subst h
-  exact Adjunction.unitTranspose
+  exact CategoryTheory.Adjunction.unitTranspose
     (gradedAdj (X := smallEtaleRingedTopos B S hS P) (Y := smallEtaleRingedTopos B S hS X)
       (smallEtaleRingedToposHom B S hS f))
     (gradedAdj (X := smallEtaleRingedTopos B S hS P') (Y := smallEtaleRingedTopos B S hS X)
@@ -107,7 +109,7 @@ theorem gradedPullRestriction_comp (ψ : P'' ⟶ P') (φ : P' ⟶ P) (f : P ⟶ 
         (gradedPush (X := smallEtaleRingedTopos B S hS P') (Y := smallEtaleRingedTopos B S hS P)
           (smallEtaleRingedToposHom B S hS φ)).map (gradedPullRestriction ψ f' f'' h' A) := by
   subst h h'
-  exact Adjunction.unitTranspose_comp _ _ _ _ _ _ _ _ _ _
+  exact CategoryTheory.Adjunction.unitTranspose_comp _ _ _ _ _ _ _ _ _ _
     (gradedAlgebraPushforwardCompIso_assoc B S hS ψ φ f) A
 
 /-- The unit of the graded adjunction is degreewise the unit of the module adjunction. -/
@@ -156,7 +158,7 @@ theorem gradedAdj_homEquiv_symm_app {P P' : AlgebraicSpaces B S hS} (φ : P' ⟶
     (congrArg₂ (· ≫ ·) (gradedAdj_unit_app_app φ E n) (gradedPush_map_app φ g n))
 
 /-- A component of an isomorphism of sheaves of graded algebras is an isomorphism. -/
-instance _root_.SheafOfModules.GradedAlgebra.isIso_hom_app {C : Type*} [Category C]
+instance _root_.Stacks.SheafOfModules.GradedAlgebra.isIso_hom_app {C : Type*} [Category C]
     {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
     {A A' : SheafOfModules.GradedAlgebra.{u, u} R} (e : A ≅ A') (n : ℤ) : IsIso (e.hom.app n) :=
   ⟨⟨e.inv.app n, congrArg (fun k => SheafOfModules.GradedAlgebra.Hom.app k n) e.hom_inv_id,
@@ -165,7 +167,7 @@ instance _root_.SheafOfModules.GradedAlgebra.isIso_hom_app {C : Type*} [Category
 /-- At the composite itself, the restriction map is the transposed unit. -/
 theorem gradedPullRestriction_comp_rfl (φ : P' ⟶ P) (f : P ⟶ X)
     (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS X)) :
-    gradedPullRestriction φ f (φ ≫ f) rfl A = Adjunction.unitTranspose
+    gradedPullRestriction φ f (φ ≫ f) rfl A = CategoryTheory.Adjunction.unitTranspose
       (gradedAdj (X := smallEtaleRingedTopos B S hS P) (Y := smallEtaleRingedTopos B S hS X)
         (smallEtaleRingedToposHom B S hS f))
       (gradedAdj (X := smallEtaleRingedTopos B S hS P') (Y := smallEtaleRingedTopos B S hS X)
@@ -181,7 +183,7 @@ theorem isIso_gradedPullRestriction_transpose_app (φ : P' ⟶ P) (f : P ⟶ X) 
       (Y := smallEtaleRingedTopos B S hS P) (smallEtaleRingedToposHom B S hS φ)).homEquiv _ _).symm
         (gradedPullRestriction φ f f' h A)).app n) := by
   subst h
-  have e := Adjunction.homEquiv_symm_unitTranspose
+  have e := CategoryTheory.Adjunction.homEquiv_symm_unitTranspose
     (gradedAdj (X := smallEtaleRingedTopos B S hS P) (Y := smallEtaleRingedTopos B S hS X)
       (smallEtaleRingedToposHom B S hS f))
     (gradedAdj (X := smallEtaleRingedTopos B S hS P') (Y := smallEtaleRingedTopos B S hS X)
@@ -221,3 +223,4 @@ theorem isIso_homEquiv_symm_gradedPullRestrictionApp (φ : P' ⟶ P) (f : P ⟶ 
     (isIso_gradedPullRestriction_transpose_app φ f f' h A n)
 
 end AlgebraicGeometry.Space
+end Stacks

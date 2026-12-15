@@ -35,6 +35,7 @@ projection, which is the morphism whose properness has just been established.
 * [Stacks Project, Tag 0F4J](https://stacks.math.columbia.edu/tag/0F4J)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -42,19 +43,20 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0F4J.** Properness over a base of a closed subset descends along an fpqc covering
 of the base. -/
 @[stacks 0F4J]
-public theorem isProperOver_of_fpqc {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f]
+public theorem isProperOver_of_fpqc {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f]
     (Z : Closeds X)
-    (h : ∃ (ι : Type v) (Y' : ι → Scheme.{u}) (g : ∀ i, Y' i ⟶ Y),
-      Presieve.ofArrows Y' g ∈ Scheme.fpqcPrecoverage Y ∧
+    (h : ∃ (ι : Type v) (Y' : ι → AlgebraicGeometry.Scheme.{u}) (g : ∀ i, Y' i ⟶ Y),
+      Presieve.ofArrows Y' g ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage Y ∧
         ∀ i, IsProperOver (pullback.snd f (g i))
           (Z.preimage (pullback.fst f (g i)).continuous)) :
     IsProperOver f Z := by
   obtain ⟨ι, Y', g, hg, hY'⟩ := h
-  let I : X.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal Z
+  let I : X.IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z
   apply MorphismProperty.IsLocalAtTarget.of_forall_pullbackSnd hg
   rintro U g' _ ⟨i⟩
   let p := pullback.fst f (g i)
@@ -62,22 +64,23 @@ public theorem isProperOver_of_fpqc {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfF
   let W := Z.preimage p.continuous
   let I' := I.comap p
   have hsupport : I'.support = W :=
-    Closeds.ext (by simp [I', I, W, Scheme.IdealSheafData.support_comap,
-      Scheme.IdealSheafData.coe_support_vanishingIdeal])
-  have hI' : IsProper (I'.subschemeι ≫ q) :=
+    Closeds.ext (by simp [I', I, W, AlgebraicGeometry.Scheme.IdealSheafData.support_comap,
+      AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal])
+  have hI' : AlgebraicGeometry.IsProper (I'.subschemeι ≫ q) :=
     (exists_isProper_iff_forall_isProper q W).mp
       ⟨_, Closeds.ext (by
-        simp [W, p, Scheme.IdealSheafData.coe_support_vanishingIdeal]), hY' i⟩ I' hsupport
-  have hP₁ : IsProper (pullback.fst p I.subschemeι ≫ q) := by
-    rw [← Scheme.IdealSheafData.comapIso_inv_subschemeι I p, Category.assoc]
+        simp [W, p, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]), hY' i⟩ I' hsupport
+  have hP₁ : AlgebraicGeometry.IsProper (pullback.fst p I.subschemeι ≫ q) := by
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.comapIso_inv_subschemeι I p, Category.assoc]
     exact MorphismProperty.comp_mem _ _ _ inferInstance hI'
-  have hP₂ : IsProper (pullback.snd I.subschemeι p ≫ q) := by
-    simpa using MorphismProperty.comp_mem @IsProper (pullbackSymmetry p I.subschemeι).inv _
+  have hP₂ : AlgebraicGeometry.IsProper (pullback.snd I.subschemeι p ≫ q) := by
+    simpa using MorphismProperty.comp_mem @AlgebraicGeometry.IsProper (pullbackSymmetry p I.subschemeι).inv _
       inferInstance hP₁
-  simpa [← pullbackRightPullbackFstIso_hom_snd, p, q] using MorphismProperty.comp_mem @IsProper
+  simpa [← pullbackRightPullbackFstIso_hom_snd, p, q] using MorphismProperty.comp_mem @AlgebraicGeometry.IsProper
     (pullbackRightPullbackFstIso f (g i) I.subschemeι).inv _ inferInstance hP₂
 
 end AlgebraicGeometry
 
 end
 
+end Stacks

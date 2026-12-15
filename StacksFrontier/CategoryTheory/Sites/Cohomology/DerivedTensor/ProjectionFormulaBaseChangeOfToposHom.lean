@@ -72,7 +72,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {X' X Y' Y : RingedSite.{u, u, u}}
+variable {X' X Y' Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X'.J.HasSheafCompose (forget RingCat.{u})] [X.J.HasSheafCompose (forget RingCat.{u})]
   [Y'.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -87,8 +87,8 @@ variable {X' X Y' Y : RingedSite.{u, u, u}}
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X'.J (Type u)] [HasSheafify X.J (Type u)]
   [HasSheafify Y'.J (Type u)] [HasSheafify Y.J (Type u)]
-  {f : RingedToposHom X Y} {g : RingedToposHom Y' Y} {f' : RingedToposHom X' Y'}
-  {g' : RingedToposHom X' X} (s : RingedToposHom.TwoIso (g.comp f') (f.comp g'))
+  {f : AlgebraicGeometry.RingedToposHom X Y} {g : AlgebraicGeometry.RingedToposHom Y' Y} {f' : AlgebraicGeometry.RingedToposHom X' Y'}
+  {g' : AlgebraicGeometry.RingedToposHom X' X} (s : AlgebraicGeometry.RingedToposHom.TwoIso (g.comp f') (f.comp g'))
 
 /-- **The base change map of a 2-commutative square of ringed topoi**,
 `Lg^* Rf_* E ⟶ Rf'_* L(g')^* E`: the mate, under the derived adjunctions `Lf^* ⊣ Rf_*` and
@@ -99,7 +99,7 @@ def squareBaseChangeMap
     (derivedPullback g).obj ((derivedPushforward (X := X) (Y := Y) f).obj E) ⟶
       (derivedPushforward (X := X') (Y := Y') f').obj ((derivedPullback g').obj E) :=
   Stacks.CategoryTheory.BaseChange.map (derivedAdjunction f) (derivedAdjunction f')
-    (RingedToposHom.TwoIso.derivedPullbackSquareIso s) (Iso.refl _) E
+    (AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso s) (Iso.refl _) E
 
 /-- **[Stacks, Tag 0E48] for a 2-commutative square of ringed topoi.** For `E ∈ D(𝒪_𝒞)` and
 `K ∈ D(𝒪_𝒟)`, the comparison of [Stacks, Tag 07A4] along `g`, followed by the base change map in
@@ -122,10 +122,10 @@ theorem projectionFormulaMap_baseChange_square_of_twoIso
             (E, (derivedPullback f).obj K) ≫
           (Functor.uncurry.obj (derivedTensorProductFunctor X'.O)).map
             (𝟙 ((derivedPullback g').obj E) ×ₘ
-              (RingedToposHom.TwoIso.derivedPullbackSquareIso s).inv.app K)) := by
+              (AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso s).inv.app K)) := by
   have h := Stacks.AffineProjectionFormula.adjunctionTensorMap_baseChange_square
     (derivedAdjunction f) (derivedAdjunction f')
-    (RingedToposHom.TwoIso.derivedPullbackSquareIso s) (Iso.refl _)
+    (AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso s) (Iso.refl _)
     (Functor.uncurry.obj (derivedTensorProductFunctor Y.O))
     (Functor.uncurry.obj (derivedTensorProductFunctor Y'.O))
     (Functor.uncurry.obj (derivedTensorProductFunctor X.O))
@@ -134,7 +134,7 @@ theorem projectionFormulaMap_baseChange_square_of_twoIso
     (Stacks.Sheaves.DerivedPullback.OfToposHom.derivedPullbackTensorIso f').hom
     (Stacks.Sheaves.DerivedPullback.OfToposHom.derivedPullbackTensorIso g).hom
     (Stacks.Sheaves.DerivedPullback.OfToposHom.derivedPullbackTensorIso g').hom E K
-    (RingedToposHom.TwoIso.tensorComparisonCompatible s _ _)
+    (AlgebraicGeometry.RingedToposHom.TwoIso.tensorComparisonCompatible s _ _)
   exact h.trans (by
     simp only [Stacks.AffineProjectionFormula.squareCompositeIso_inv_app, Iso.refl_hom,
       NatTrans.id_app, Category.id_comp]
@@ -171,13 +171,13 @@ theorem isIso_derivedPullback_map_projectionFormulaMap
   have := hb (((derivedTensorProductFunctor X.O).obj E).obj ((derivedPullback f).obj K))
   have := isIso_map_prod (Functor.uncurry.obj (derivedTensorProductFunctor X'.O))
     (𝟙 ((derivedPullback g').obj E))
-    ((RingedToposHom.TwoIso.derivedPullbackSquareIso s).inv.app K)
+    ((AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso s).inv.app K)
   have : IsIso ((derivedPushforward (X := X') (Y := Y') f').map
         ((Stacks.Sheaves.DerivedPullback.OfToposHom.derivedPullbackTensorIso g').hom.app
             (E, (derivedPullback f).obj K) ≫
           (Functor.uncurry.obj (derivedTensorProductFunctor X'.O)).map
             (𝟙 ((derivedPullback g').obj E) ×ₘ
-              (RingedToposHom.TwoIso.derivedPullbackSquareIso s).inv.app K))) :=
+              (AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso s).inv.app K))) :=
     Functor.map_isIso _ _
   exact (isIso_comp_right_iff _ _).1 hL
 

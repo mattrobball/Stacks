@@ -51,7 +51,8 @@ applied to `Over.map`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped ChangeOfRings
 
 namespace Deformation.Examples.FiniteProjectiveModule
@@ -822,3 +823,4 @@ public theorem isDeformationCategory_deformationCategory
     (objectsOverFunctor 𝓕.projection y) hd
 
 end Deformation.Examples.FiniteProjectiveModule
+end Stacks

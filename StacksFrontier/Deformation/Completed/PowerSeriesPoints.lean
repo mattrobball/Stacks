@@ -35,9 +35,10 @@ the maximal ideal; Krull's intersection theorem finishes. Existence is
 `Deformation.mvPowerSeriesEval`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v w
 
@@ -286,3 +287,4 @@ public theorem ringKrullDim_eq_of_isIso {R S : CompleteLocalAlgCat.{u, v, w} Λ 
 end Deformation
 
 end
+end Stacks

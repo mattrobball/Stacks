@@ -89,11 +89,12 @@ reducible transparency — the surrounding instance arguments still mention
 
 @[expose] public section
 
+namespace Stacks
 namespace Koszul
 
 universe u
 
-open scoped ExteriorAlgebra TensorProduct
+open scoped _root_.ExteriorAlgebra TensorProduct
 
 open DifferentialGradedAlgebra DividedPowers.TateResolution
 
@@ -772,3 +773,4 @@ theorem powPairToKoszul_comp_comparisonToPowPair (f : R) {N n t : ℕ} (h : t �
 end Composite
 
 end Koszul
+end Stacks

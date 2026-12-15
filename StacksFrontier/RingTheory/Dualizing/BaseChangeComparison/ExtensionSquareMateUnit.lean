@@ -58,9 +58,10 @@ Additivity of degreewise extension of scalars along a bare ring homomorphism is 
 * [Stacks Project, Tag 0E2A](https://stacks.math.columbia.edu/tag/0E2A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 open CochainComplex.DerivedExtensionScalars
 open scoped ChangeOfRings
 
@@ -107,6 +108,7 @@ theorem compComparisonOfEq_app_eq (h : R →+* B) (hfg : g.comp f = h)
 end StacksDraft.DerivedExtensionScalarsModelComp
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 universe uR uA uRp v
 
@@ -147,8 +149,8 @@ extension along `g` of the unit along `f`, followed by the first component of
 isomorphism along `R → A → A'`. -/
 theorem unit_comp_derivedBaseChangeComparison_fst_complex
     (P : CochainComplex (ModuleCat.{max v uR uA uRp} R) ℤ) :
-    ((ModuleCat.extendRestrictScalarsAdj.{max v uR uRp, uRp, max uA uRp} i).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app
+    ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max v uR uRp, uRp, max uA uRp} i)
+            (ComplexShape.up ℤ))).unit.app
           (((ModuleCat.extendScalars.{uR, uRp, max v uR uA uRp} g).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj P) ≫
         ((ModuleCat.restrictScalars.{max v uR uA uRp} i).mapHomologicalComplex
@@ -158,8 +160,8 @@ theorem unit_comp_derivedBaseChangeComparison_fst_complex
             (ComplexShape.up ℤ)).app P) =
       ((ModuleCat.extendScalars.{uR, uRp, max v uR uA uRp} g).mapHomologicalComplex
             (ComplexShape.up ℤ)).map
-          (((ModuleCat.extendRestrictScalarsAdj.{max v uR uRp, uR, uA} f).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app P) ≫
+          (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max v uR uRp, uR, uA} f)
+            (ComplexShape.up ℤ))).unit.app P) ≫
         (NatTrans.mapHomologicalComplex
             (derivedBaseChangeComparison.{uR, uA, uRp, max uA uRp, v} f g h i (h1.trans h2.symm)
               L_g L_h alpha_g alpha_h).1 (ComplexShape.up ℤ)).app
@@ -303,8 +305,8 @@ theorem unit_comp_compComparisonOfEq (P : CochainComplex (ModuleCat.{max v uR uA
     rw [CategoryTheory.Functor.map_id, Category.id_comp]
     simp only [Category.assoc]
     have hnatg := alpha_g.naturality
-      (((ModuleCat.extendRestrictScalarsAdj.{max v uR uRp, uR, uA} f).mapHomologicalComplex
-        (ComplexShape.up ℤ)).unit.app P)
+      (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max v uR uRp, uR, uA} f)
+        (ComplexShape.up ℤ))).unit.app P)
     dsimp only [Functor.comp_map, Functor.comp_obj] at hnatg
     slice_rhs 1 2 => rw [hnatg]
     slice_rhs 4 5 => rw [← hphi]
@@ -318,3 +320,4 @@ theorem unit_comp_compComparisonOfEq (P : CochainComplex (ModuleCat.{max v uR uA
 end RingTheory.TorIndependence
 
 end
+end Stacks

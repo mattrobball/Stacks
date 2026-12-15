@@ -44,6 +44,7 @@ model of the fibre product.
 * [Stacks Project, Tag 055F](https://stacks.math.columbia.edu/tag/055F)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -53,47 +54,48 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 055E.** Formation of the locus where the fibres of a scheme morphism
 are geometrically connected commutes with arbitrary base change. -/
 @[stacks 055E]
 theorem geometricallyConnected_fiber_locus_pullback
-    {X Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) :
+    {X Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) :
     {y' : Y' |
-        GeometricallyConnected ((pullback.snd f g).fiberToSpecResidueField y')} =
-      g ⁻¹' {y : Y | GeometricallyConnected (f.fiberToSpecResidueField y)} := by
+        AlgebraicGeometry.GeometricallyConnected ((pullback.snd f g).fiberToSpecResidueField y')} =
+      g ⁻¹' {y : Y | AlgebraicGeometry.GeometricallyConnected (f.fiberToSpecResidueField y)} := by
   ext y'
-  change GeometricallyConnected ((pullback.snd f g).fiberToSpecResidueField y') ↔
-    GeometricallyConnected (f.fiberToSpecResidueField (g y'))
-  have h := isPullback_fiberToSpecResidueField_of_isPullback (IsPullback.of_hasPullback f g) y'
-  have he : GeometricallyConnected ((pullback.snd f g).fiberToSpecResidueField y') ↔
-      GeometricallyConnected (pullback.snd (f.fiberToSpecResidueField (g y'))
-        (Spec.map (g.residueFieldMap y'))) := by
-    have : MorphismProperty.RespectsIso (@GeometricallyConnected : MorphismProperty Scheme.{u}) :=
+  change AlgebraicGeometry.GeometricallyConnected ((pullback.snd f g).fiberToSpecResidueField y') ↔
+    AlgebraicGeometry.GeometricallyConnected (f.fiberToSpecResidueField (g y'))
+  have h := AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback (IsPullback.of_hasPullback f g) y'
+  have he : AlgebraicGeometry.GeometricallyConnected ((pullback.snd f g).fiberToSpecResidueField y') ↔
+      AlgebraicGeometry.GeometricallyConnected (pullback.snd (f.fiberToSpecResidueField (g y'))
+        (AlgebraicGeometry.Spec.map (g.residueFieldMap y'))) := by
+    have : MorphismProperty.RespectsIso (@AlgebraicGeometry.GeometricallyConnected : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       MorphismProperty.IsStableUnderBaseChange.respectsIso
     rw [← h.isoPullback_hom_snd]
     exact MorphismProperty.cancel_left_of_respectsIso
-      (P := (@GeometricallyConnected : MorphismProperty Scheme.{u})) h.isoPullback.hom
-      (pullback.snd (f.fiberToSpecResidueField (g y')) (Spec.map (g.residueFieldMap y')))
+      (P := (@AlgebraicGeometry.GeometricallyConnected : MorphismProperty AlgebraicGeometry.Scheme.{u})) h.isoPullback.hom
+      (pullback.snd (f.fiberToSpecResidueField (g y')) (AlgebraicGeometry.Spec.map (g.residueFieldMap y')))
   let : Algebra (Y.residueField (g y')) (Y'.residueField y') := (g.residueFieldMap y').hom.toAlgebra
   exact he.trans (geometricallyConnected_iff_baseChange_fieldExtension (Y.residueField (g y'))
     (Y'.residueField y') (f.fiberToSpecResidueField (g y'))).symm
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 add_to_stacks 055F "geometric fibre" geometricFiber
 
 private lemma enatCard_connectedComponents_pullback
-    {k L : Type u} [Field k] [IsSepClosed k] [Field L] [Algebra k L] {Z : Scheme.{u}}
-    (q : Z ⟶ Spec (.of k)) :
+    {k L : Type u} [Field k] [IsSepClosed k] [Field L] [Algebra k L] {Z : AlgebraicGeometry.Scheme.{u}}
+    (q : Z ⟶ AlgebraicGeometry.Spec (.of k)) :
     ENat.card (ConnectedComponents
-      ((pullback q (Spec.map (CommRingCat.ofHom (algebraMap k L))) : Scheme))) =
+      ((pullback q (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L))) : AlgebraicGeometry.Scheme))) =
       ENat.card (ConnectedComponents Z) :=
   ENat.card_congr (Equiv.ofBijective _ (baseChange_connectedComponents_bijective k L q))
 
 /-- Isomorphic schemes have the same number of connected components. -/
 lemma enatCard_connectedComponents_iso
-    {A B : Scheme.{u}} (e : A ≅ B) :
+    {A B : AlgebraicGeometry.Scheme.{u}} (e : A ≅ B) :
     ENat.card (ConnectedComponents A) = ENat.card (ConnectedComponents B) := by
   let e' := e.hom.homeomorph
   exact ENat.card_congr (e'.isQuotientMap.isCoinducing.connectedComponentsHomeomorph
@@ -102,25 +104,25 @@ lemma enatCard_connectedComponents_iso
 private lemma enatCard_connectedComponents_pullback_assoc
     {k L M : Type u} [Field k] [Field L] [Field M]
     [Algebra k L] [Algebra k M] [Algebra L M]
-    [IsScalarTower k L M] {Z : Scheme.{u}}
-    (q : Z ⟶ Spec (.of k)) :
+    [IsScalarTower k L M] {Z : AlgebraicGeometry.Scheme.{u}}
+    (q : Z ⟶ AlgebraicGeometry.Spec (.of k)) :
     ENat.card (ConnectedComponents
-      ((pullback (pullback.snd q (Spec.map (CommRingCat.ofHom (algebraMap k L))))
-        (Spec.map (CommRingCat.ofHom (algebraMap L M))) : Scheme))) =
+      ((pullback (pullback.snd q (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L))))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L M))) : AlgebraicGeometry.Scheme))) =
       ENat.card (ConnectedComponents
-        ((pullback q (Spec.map (CommRingCat.ofHom (algebraMap k M))) : Scheme))) := by
+        ((pullback q (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k M))) : AlgebraicGeometry.Scheme))) := by
   apply enatCard_connectedComponents_iso
   convert pullbackLeftPullbackSndIso q
-    (Spec.map (CommRingCat.ofHom (algebraMap k L)))
-    (Spec.map (CommRingCat.ofHom (algebraMap L M))) using 1
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L)))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L M))) using 1
   congr 2
-  rw [← Spec.map_comp]
+  rw [← AlgebraicGeometry.Spec.map_comp]
   congr 2
   change algebraMap k M = (algebraMap L M).comp (algebraMap k L)
   exact IsScalarTower.algebraMap_eq k L M
 
 private lemma enatCard_connectedComponents_fiber_isPullback
-    {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y) (f' : X' ⟶ Y')
+    {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (f' : X' ⟶ Y')
     (i : X' ⟶ X) (g : Y' ⟶ Y) (h : IsPullback i f' f g) (y' : Y')
     (K : Type u) [Field K] [Algebra (Y'.residueField y') K]
     [Algebra (Y.residueField (g y')) K]
@@ -131,30 +133,30 @@ private lemma enatCard_connectedComponents_fiber_isPullback
       ENat.card (ConnectedComponents (geometricFiber f (g y') K)) := by
   let : Algebra (Y.residueField (g y')) (Y'.residueField y') :=
     RingHom.toAlgebra (g.residueFieldMap y').hom
-  have hf := isPullback_fiberToSpecResidueField_of_isPullback h y'
+  have hf := AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback h y'
   let e := hf.isoPullback
   let i₁ := e.hom
   let E : geometricFiber f' y' K ⟶
       (pullback (pullback.snd (f.fiberToSpecResidueField (g y'))
-        (Spec.map (g.residueFieldMap y')))
-        (Spec.map (CommRingCat.ofHom (algebraMap (Y'.residueField y') K))) : Scheme) :=
+        (AlgebraicGeometry.Spec.map (g.residueFieldMap y')))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (Y'.residueField y') K))) : AlgebraicGeometry.Scheme) :=
     pullback.map
     (f'.fiberToSpecResidueField y')
-    (Spec.map (CommRingCat.ofHom (algebraMap (Y'.residueField y') K)))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (Y'.residueField y') K)))
     (pullback.snd (f.fiberToSpecResidueField (g y'))
-      (Spec.map (g.residueFieldMap y')))
-    (Spec.map (CommRingCat.ofHom (algebraMap (Y'.residueField y') K)))
+      (AlgebraicGeometry.Spec.map (g.residueFieldMap y')))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (Y'.residueField y') K)))
     i₁ (𝟙 _) (𝟙 _) hf.isoPullback_hom_snd.symm (by simp)
   have : IsIso E := by
     dsimp only [E]
     have hi : IsIso i₁ := e.isIso_hom
     exact @CategoryTheory.Limits.pullback.map_isIso _ _ _ _ _ _ _ _
       (f'.fiberToSpecResidueField y')
-      (Spec.map (CommRingCat.ofHom (algebraMap (Y'.residueField y') K)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (Y'.residueField y') K)))
       (inferInstance)
       (pullback.snd (f.fiberToSpecResidueField (g y'))
-        (Spec.map (g.residueFieldMap y')))
-      (Spec.map (CommRingCat.ofHom (algebraMap (Y'.residueField y') K)))
+        (AlgebraicGeometry.Spec.map (g.residueFieldMap y')))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (Y'.residueField y') K)))
       (inferInstance) i₁ (𝟙 _) (𝟙 _) _ _ hi (inferInstance) (inferInstance)
   have : IsScalarTower (Y.residueField (g y')) (Y'.residueField y') K :=
     IsScalarTower.of_algebraMap_eq (fun x ↦ DFunLike.congr_fun hK x)
@@ -189,7 +191,7 @@ theorem enatCard_connectedComponents_fiberBaseChange (f : X ⟶ Y) (y : Y)
       ENat.card (ConnectedComponents (geometricFiber f y L)) =
         ENat.card (ConnectedComponents (geometricFiber f y M)) := by
     have h₁ := enatCard_connectedComponents_pullback (k := L) (L := M)
-      (pullback.snd Z (Spec.map (CommRingCat.ofHom (algebraMap (Y.residueField y) L))))
+      (pullback.snd Z (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (Y.residueField y) L))))
     have h₂ := enatCard_connectedComponents_pullback_assoc (k := Y.residueField y)
       (L := L) (M := M) Z
     dsimp [geometricFiber, Z] at h₁ h₂ ⊢
@@ -200,7 +202,7 @@ theorem enatCard_connectedComponents_fiberBaseChange (f : X ⟶ Y) (y : Y)
 change. -/
 @[stacks 055F "base change"]
 theorem numGeometricConnectedComponents_eq_of_isPullback
-    {X' Y' : Scheme.{u}} (f : X ⟶ Y) (f' : X' ⟶ Y') (i : X' ⟶ X) (g : Y' ⟶ Y)
+    {X' Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (f' : X' ⟶ Y') (i : X' ⟶ X) (g : Y' ⟶ Y)
     (h : IsPullback i f' f g) :
     numGeometricConnectedComponents f' = numGeometricConnectedComponents f ∘ g := by
   funext y'
@@ -219,3 +221,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

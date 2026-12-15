@@ -46,7 +46,7 @@ theorem image_preimage_le_proj (U : X.Opens) :
 /-- The degree-one section `ψ₁(m)` of `𝒪_E(1)` over `π⁻¹U` of a section `m` of `𝒞`. -/
 def psiInl (U : X.Opens) (m : Γ(𝒞, U)) : Γ(twist 𝒞, proj 𝒞 ⁻¹ᵁ U) :=
   ((twistData 𝒞).ψ 1).val.app (op U)
-    ((Scheme.Modules.symmetricAlgebraGen X (module 𝒞)).val.app (op U)
+    ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X (module 𝒞)).val.app (op U)
       (Scheme.Modules.Hom.app (inl 𝒞) U m))
 
 /-- The section `ψ₁(m)` is additive in `m`. -/
@@ -55,7 +55,7 @@ theorem psiInl_add (U : X.Opens) (m m' : Γ(𝒞, U)) :
   unfold psiInl
   rw [app_add]
   exact (congrArg (fun z => ((twistData 𝒞).ψ 1).val.app (op U) z)
-    (((Scheme.Modules.symmetricAlgebraGen X (module 𝒞)).val.app (op U)).hom.map_add _ _)).trans
+    (((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X (module 𝒞)).val.app (op U)).hom.map_add _ _)).trans
     ((((twistData 𝒞).ψ 1).val.app (op U)).hom.map_add _ _)
 
 /-- The section `ψ₁(m)` is `𝒪_X(U)`-linear in `m`, acting through `π`. -/
@@ -64,7 +64,7 @@ theorem psiInl_smul (U : X.Opens) (c : Γ(X, U)) (m : Γ(𝒞, U)) :
   unfold psiInl
   rw [Scheme.Modules.Hom.app_smul]
   exact (congrArg (fun z => ((twistData 𝒞).ψ 1).val.app (op U) z)
-    (((Scheme.Modules.symmetricAlgebraGen X (module 𝒞)).val.app (op U)).hom.map_smul _ _)).trans
+    (((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X (module 𝒞)).val.app (op U)).hom.map_smul _ _)).trans
     ((((twistData 𝒞).ψ 1).val.app (op U)).hom.map_smul _ _)
 
 /-- The section `ψ₁(m)` commutes with restriction to a smaller open `U' ⊆ U`. -/
@@ -77,7 +77,7 @@ theorem psiInl_res {U U' : X.Opens} (i : U' ≤ U) (m : Γ(𝒞, U)) :
     PresheafOfModules.naturality_apply (inl 𝒞).val (homOfLE i).op m
   rw [h1]
   refine (congrArg (fun z => ((twistData 𝒞).ψ 1).val.app (op U') z)
-    (PresheafOfModules.naturality_apply (Scheme.Modules.symmetricAlgebraGen X (module 𝒞)).val
+    (PresheafOfModules.naturality_apply (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X (module 𝒞)).val
       (homOfLE i).op _)).trans ?_
   exact PresheafOfModules.naturality_apply ((twistData 𝒞).ψ 1).val (homOfLE i).op _
 
@@ -146,9 +146,9 @@ theorem appIso_hom_resC (U : X.Opens) (c : Γ(space 𝒞, proj 𝒞 ⁻¹ᵁ U))
   exact congrArg (fun φ => φ c) key
 
 /-- **The morphism `𝒞 ⟶ (C ⟶ X)_* 𝒪_C`**, `m ↦ m / T`. -/
-def nu : 𝒞 ⟶ Scheme.Modules.structurePushforward (openToBase 𝒞) :=
+def nu : 𝒞 ⟶ AlgebraicGeometry.Scheme.Modules.structurePushforward (openToBase 𝒞) :=
   Stacks.AlgebraicGeometry.ModuleLimits.homOfSections
-    (fun U m => (show Γ(Scheme.Modules.structurePushforward (openToBase 𝒞), U) from
+    (fun U m => (show Γ(AlgebraicGeometry.Scheme.Modules.structurePushforward (openToBase 𝒞), U) from
       ((openT 𝒞).ι.appIso (openToBase 𝒞 ⁻¹ᵁ U)).hom (divT 𝒞 r U m)))
     (fun U m m' => by
       change ((openT 𝒞).ι.appIso (openToBase 𝒞 ⁻¹ᵁ U)).hom (divT 𝒞 r U (m + m')) = _

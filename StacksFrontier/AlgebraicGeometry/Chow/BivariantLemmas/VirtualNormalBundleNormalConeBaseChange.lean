@@ -52,7 +52,7 @@ where both are computed on degree-one classes of the associated graded rings: th
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
 open Stacks.AffineAlgebraEquivalence Stacks.SymAlgSheaf Stacks.RelativeSpec.AlgebraSheaf
 open Stacks.AlgebraicGeometry.ReflexiveModules AlgebraicGeometry.Scheme.Modules
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -120,7 +120,7 @@ theorem sheafOfModules_hom_ext_of_isBasis {T : Type u} [TopologicalSpace T]
 ringed spaces. -/
 theorem pullbackPushforwardAdjunction_unit_comp_pushforward_map {T : Scheme.{u}} (g : T ⟶ S)
     (M : S.Modules) (N : T.Modules) (φ : (modulePullback g.toLRSHom.toShHom).obj M ⟶ N) :
-    (pullbackPushforwardAdjunction g).unit.app M ≫ (pushforward g).map φ =
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).unit.app M ≫ (AlgebraicGeometry.Scheme.Modules.pushforward g).map φ =
       (modulePullbackPushforwardAdjunction g.toLRSHom.toShHom).homEquiv _ _ φ :=
   (Adjunction.homEquiv_unit _ _ _ _).symm
 
@@ -147,15 +147,15 @@ theorem conormalDegreeOneIncl_app (i : Z ⟶ X) [IsImmersion i] (W : Z.Opensᵒ�
       (Stacks.Conormal.conormalAlgebra i).algebra.ungradedIncl (1 : ℤ) x := by
   change ((SheafOfModules.GradedAlgebra.ungradedSheafMap
       (Stacks.Conormal.conormalSymmetricHom i)).hom.app W).hom
-      ((Scheme.Modules.symmetricAlgebra Z _).ungradedIncl 1
-        ((Scheme.Modules.symmetricAlgebraGen Z _).val.app W x)) = _
+      ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra Z _).ungradedIncl 1
+        ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen Z _).val.app W x)) = _
   refine (SheafOfModules.GradedAlgebra.ungradedIncl_ungradedSheafMap _ 1 _).trans ?_
   exact congrArg _ (congrArg (fun φ => φ.val.app W x) (Stacks.Conormal.conormalSymmetricHom_gen i))
 
 /-- The canonical closed immersion `C_ZX ⟶ N_ZX` of Stacks 0637, as a morphism over `Z`. -/
 abbrev normalConeToNormalBundleOver (i : Z ⟶ X) [IsImmersion i] :
     (Over.mk (Stacks.Conormal.normalConeToBase i) : Over Z) ⟶
-      vectorBundleOver Z (F := Stacks.Conormal.conormalSheafDegreeOne i) :=
+      AlgebraicGeometry.Scheme.Modules.vectorBundleOver Z (F := Stacks.Conormal.conormalSheafDegreeOne i) :=
   Over.homMk (Stacks.Conormal.normalConeToNormalBundle i)
     (Stacks.Conormal.normalConeToNormalBundle_toBase i)
 
@@ -163,26 +163,26 @@ abbrev normalConeToNormalBundleOver (i : Z ⟶ X) [IsImmersion i] :
 `Sym(𝒞_{Z/X,1}) ⟶ 𝒞_{Z/X,*}`, read through Stacks 01LX (3). -/
 theorem pushforwardAlgebraMap_normalConeToNormalBundleOver (i : Z ⟶ X) [IsImmersion i] :
     pushforwardAlgebraMap (normalConeToNormalBundleOver i) =
-      (vectorBundlePushforwardIso Z (F := Stacks.Conormal.conormalSheafDegreeOne i)).hom ≫
+      (AlgebraicGeometry.Scheme.Modules.vectorBundlePushforwardIso Z (F := Stacks.Conormal.conormalSheafDegreeOne i)).hom ≫
         Stacks.Conormal.conormalSymmetricAlgebraSheafHom i ≫
           (pushforwardAlgebraIso (Stacks.Conormal.conormalAlgebraSheaf i)).inv := by
   have h : normalConeToNormalBundleOver i =
-      relativeSpecMapOfAlgebraHom (Stacks.Conormal.normalBundleAlgebra i)
+      AlgebraicGeometry.relativeSpecMapOfAlgebraHom (Stacks.Conormal.normalBundleAlgebra i)
         (Stacks.Conormal.conormalAlgebraSheaf i)
         (Stacks.Conormal.conormalSymmetricAlgebraSheafHom i) :=
     Over.OverMorphism.ext (Stacks.RelativeSpec.relativeSpectrumMapOfAlgebraHom_eq _ _ _ _)
   rw [h]
-  exact pushforwardAlgebraMap_relativeSpecMapOfAlgebraHom _ _ _
+  exact AlgebraicGeometry.pushforwardAlgebraMap_relativeSpecMapOfAlgebraHom _ _ _
 
 /-- The classifying module map of `C_ZX ⟶ N_ZX` is the degree-one inclusion of the conormal
 algebra. -/
 theorem vectorBundleClassifyingMap_normalConeToNormalBundleOver (i : Z ⟶ X) [IsImmersion i] :
-    vectorBundleClassifyingMap (Stacks.Conormal.conormalSheafDegreeOne i)
+    AlgebraicGeometry.Scheme.Modules.vectorBundleClassifyingMap (Stacks.Conormal.conormalSheafDegreeOne i)
         (normalConeToNormalBundleOver i) =
       conormalDegreeOneIncl i ≫
         underlyingModuleMap
           (pushforwardAlgebraIso (Stacks.Conormal.conormalAlgebraSheaf i)).inv := by
-  rw [vectorBundleClassifyingMap, pushforwardAlgebraMap_normalConeToNormalBundleOver]
+  rw [AlgebraicGeometry.Scheme.Modules.vectorBundleClassifyingMap, pushforwardAlgebraMap_normalConeToNormalBundleOver]
   refine (congrArg (fun k => _ ≫ underlyingModuleMap k) (Iso.inv_hom_id_assoc _ _)).trans ?_
   exact (congrArg (_ ≫ ·) ((underlyingModuleFunctor Z).map_comp _ _)).trans
     (Category.assoc _ _ _).symm
@@ -191,11 +191,11 @@ theorem vectorBundleClassifyingMap_normalConeToNormalBundleOver (i : Z ⟶ X) [I
 `C_ZX ⟶ N_ZX ⟶ V(𝒩)`: it is `σ : 𝒩^∨ ⟶ 𝒞_{Z/X}` followed by the degree-one inclusion of the
 conormal algebra. -/
 theorem vectorBundleClassifyingMap_normalConeEmbedding (𝒩 : VirtualNormalBundle i) :
-    vectorBundleClassifyingMap (dualSheaf 𝒩.bundle)
-        (normalConeToNormalBundleOver i ≫ vectorBundleMap Z 𝒩.conormalDegreeOneSurjection) =
+    AlgebraicGeometry.Scheme.Modules.vectorBundleClassifyingMap (dualSheaf 𝒩.bundle)
+        (normalConeToNormalBundleOver i ≫ AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z 𝒩.conormalDegreeOneSurjection) =
       𝒩.conormalDegreeOneSurjection ≫ conormalDegreeOneIncl i ≫
         underlyingModuleMap (pushforwardAlgebraIso (Stacks.Conormal.conormalAlgebraSheaf i)).inv :=
-  (vectorBundleClassifyingMap_comp_vectorBundleMap (dualSheaf 𝒩.bundle)
+  (AlgebraicGeometry.Scheme.Modules.vectorBundleClassifyingMap_comp_vectorBundleMap (dualSheaf 𝒩.bundle)
     𝒩.conormalDegreeOneSurjection (normalConeToNormalBundleOver i)).trans
     (congrArg (_ ≫ ·) (vectorBundleClassifyingMap_normalConeToNormalBundleOver i))
 
@@ -303,7 +303,7 @@ end Separation
 ideal of the chart. -/
 private theorem exists_chartIdeal_affineModel {Z X : Scheme.{u}} (i : Z ⟶ X)
     [IsClosedImmersion i] (U : X.affineOpens) :
-    ∃ e : pullback i U.val.ι ≅ Spec (.of (Γ(X, U) ⧸ Stacks.Conormal.chartIdeal i U)),
+    ∃ e : Limits.pullback i U.val.ι ≅ Spec (.of (Γ(X, U) ⧸ Stacks.Conormal.chartIdeal i U)),
       pullback.snd i U.val.ι ≫ U.property.isoSpec.hom =
         e.hom ≫ Spec.map (CommRingCat.ofHom
           (Ideal.Quotient.mk (Stacks.Conormal.chartIdeal i U))) := by
@@ -523,17 +523,17 @@ abbrev normalConeBaseChangeOver :
 /-- **The compatibility of `ι` with base change, from the equality of classifying maps**: two
 morphisms over `Z` into `V(𝒩)` with the same classifying map agree. -/
 theorem normalConeBaseChangeMap_comp_normalConeEmbedding_of_classifying
-    (hcl : vectorBundleClassifyingMap (dualSheaf 𝒩.bundle)
+    (hcl : AlgebraicGeometry.Scheme.Modules.vectorBundleClassifyingMap (dualSheaf 𝒩.bundle)
         (normalConeBaseChangeOver sX i i' g f sq ≫
-          (normalConeToNormalBundleOver i ≫ vectorBundleMap Z 𝒩.conormalDegreeOneSurjection)) =
-      vectorBundleClassifyingMap (dualSheaf 𝒩.bundle)
+          (normalConeToNormalBundleOver i ≫ AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z 𝒩.conormalDegreeOneSurjection)) =
+      AlgebraicGeometry.Scheme.Modules.vectorBundleClassifyingMap (dualSheaf 𝒩.bundle)
         ((Over.map g).map (normalConeToNormalBundleOver i' ≫
-            vectorBundleMap Z' (𝒩.baseChange i i' g f sq).conormalDegreeOneSurjection) ≫
+            AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z' (𝒩.baseChange i i' g f sq).conormalDegreeOneSurjection) ≫
           𝒩.baseChangeTotalSpaceOver i i' g f sq)) :
     normalConeBaseChangeMap f sX i i' (ker_eq_comap_of_isPullback f sq) ≫
         𝒩.normalConeEmbedding =
       (𝒩.baseChange i i' g f sq).normalConeEmbedding ≫ 𝒩.baseChangeTotalSpaceMap i i' g f sq := by
-  refine (congrArg Over.Hom.left (vectorBundle_hom_ext _ hcl)).trans ?_
+  refine (congrArg Over.Hom.left (AlgebraicGeometry.Scheme.Modules.vectorBundle_hom_ext _ hcl)).trans ?_
   rw [Over.comp_left, VirtualNormalBundle.baseChangeTotalSpaceOver_left]
   rfl
 
@@ -543,24 +543,24 @@ theorem vectorBundleClassifyingMap_normalConeBaseChangeOver_eq_of
     (hkey : (𝒩.conormalDegreeOneSurjection ≫ conormalDegreeOneIncl i ≫
         underlyingModuleMap (pushforwardAlgebraIso (Stacks.Conormal.conormalAlgebraSheaf i)).inv) ≫
         underlyingModuleMap (pushforwardAlgebraMap (normalConeBaseChangeOver sX i i' g f sq)) =
-      (pullbackPushforwardAdjunction g).unit.app _ ≫
-        (pushforward g).map (pullbackDualMap g 𝒩.bundle ≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).unit.app _ ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforward g).map (pullbackDualMap g 𝒩.bundle ≫
           (𝒩.baseChange i i' g f sq).conormalDegreeOneSurjection ≫ conormalDegreeOneIncl i' ≫
             underlyingModuleMap
               (pushforwardAlgebraIso (Stacks.Conormal.conormalAlgebraSheaf i')).inv)) :
-    vectorBundleClassifyingMap (dualSheaf 𝒩.bundle)
+    AlgebraicGeometry.Scheme.Modules.vectorBundleClassifyingMap (dualSheaf 𝒩.bundle)
         (normalConeBaseChangeOver sX i i' g f sq ≫
-          (normalConeToNormalBundleOver i ≫ vectorBundleMap Z 𝒩.conormalDegreeOneSurjection)) =
-      vectorBundleClassifyingMap (dualSheaf 𝒩.bundle)
+          (normalConeToNormalBundleOver i ≫ AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z 𝒩.conormalDegreeOneSurjection)) =
+      AlgebraicGeometry.Scheme.Modules.vectorBundleClassifyingMap (dualSheaf 𝒩.bundle)
         ((Over.map g).map (normalConeToNormalBundleOver i' ≫
-            vectorBundleMap Z' (𝒩.baseChange i i' g f sq).conormalDegreeOneSurjection) ≫
+            AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z' (𝒩.baseChange i i' g f sq).conormalDegreeOneSurjection) ≫
           𝒩.baseChangeTotalSpaceOver i i' g f sq) := by
-  refine (vectorBundleClassifyingMap_comp _ _ _).trans ?_
+  refine (AlgebraicGeometry.Scheme.Modules.vectorBundleClassifyingMap_comp _ _ _).trans ?_
   refine (congrArg (· ≫ _) (vectorBundleClassifyingMap_normalConeEmbedding 𝒩)).trans ?_
   refine hkey.trans ?_
   have h2 := 𝒩.vectorBundleClassifyingMap_map_comp_baseChangeTotalSpaceOver i i' g f sq
     (normalConeToNormalBundleOver i' ≫
-      vectorBundleMap Z' (𝒩.baseChange i i' g f sq).conormalDegreeOneSurjection)
+      AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z' (𝒩.baseChange i i' g f sq).conormalDegreeOneSurjection)
   have h3 := vectorBundleClassifyingMap_normalConeEmbedding (𝒩.baseChange i i' g f sq)
   rw [h3] at h2
   exact h2.symm
@@ -626,7 +626,7 @@ theorem normalConeChart_appLE_pushforwardAlgebraMap_normalConeBaseChangeOver'
         ((((modulePullbackPushforwardAdjunction g.toLRSHom.toShHom).homEquiv _ _
           (Stacks.Immersion.immersionConormalSheafMap i' i g f
             (Stacks.Immersion.toShHom_square sq.w)) ≫
-        (pushforward g).map (Stacks.Conormal.conormalDegreeOneHom i' ≫ conormalDegreeOneIncl i' ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforward g).map (Stacks.Conormal.conormalDegreeOneHom i' ≫ conormalDegreeOneIncl i' ≫
             underlyingModuleMap
               (pushforwardAlgebraIso (Stacks.Conormal.conormalAlgebraSheaf i')).inv)).val.app
               (op (i ⁻¹ᵁ U.val))).hom c) :=
@@ -644,7 +644,7 @@ theorem conormalDegreeOneIncl_comp_pushforwardAlgebraMap_normalConeBaseChangeOve
       (((modulePullbackPushforwardAdjunction g.toLRSHom.toShHom).homEquiv _ _
           (Stacks.Immersion.immersionConormalSheafMap i' i g f
             (Stacks.Immersion.toShHom_square sq.w)) ≫
-        (pushforward g).map (Stacks.Conormal.conormalDegreeOneHom i' ≫ conormalDegreeOneIncl i' ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforward g).map (Stacks.Conormal.conormalDegreeOneHom i' ≫ conormalDegreeOneIncl i' ≫
             underlyingModuleMap
               (pushforwardAlgebraIso (Stacks.Conormal.conormalAlgebraSheaf i')).inv)).val.app
               (op (i ⁻¹ᵁ U.val))).hom c := by
@@ -675,7 +675,7 @@ theorem conormalDegreeOneIncl_comp_pushforwardAlgebraMap_normalConeBaseChangeOve
       (modulePullbackPushforwardAdjunction g.toLRSHom.toShHom).homEquiv _ _
           (Stacks.Immersion.immersionConormalSheafMap i' i g f
             (Stacks.Immersion.toShHom_square sq.w)) ≫
-        (pushforward g).map (Stacks.Conormal.conormalDegreeOneHom i' ≫ conormalDegreeOneIncl i' ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforward g).map (Stacks.Conormal.conormalDegreeOneHom i' ≫ conormalDegreeOneIncl i' ≫
             underlyingModuleMap
               (pushforwardAlgebraIso (Stacks.Conormal.conormalAlgebraSheaf i')).inv) := by
   have hB : TopologicalSpace.Opens.IsBasis (Set.range fun U : X.affineOpens => i ⁻¹ᵁ U.val) := by
@@ -695,8 +695,8 @@ theorem conormalDegreeOneIncl_comp_pushforwardAlgebraMap_normalConeBaseChangeOve
 `Stacks.Chow.conormalDegreeOneSurjection_comp_pushforwardAlgebraMap_normalConeBaseChangeOver`,
 through `σ'`, the conormal comparison map and the unit of `g^* ⊣ g_*`. -/
 theorem pullbackPushforwardAdjunction_unit_comp_baseChange_conormalDegreeOneSurjection :
-    (pullbackPushforwardAdjunction g).unit.app _ ≫
-        (pushforward g).map (pullbackDualMap g 𝒩.bundle ≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).unit.app _ ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforward g).map (pullbackDualMap g 𝒩.bundle ≫
           (𝒩.baseChange i i' g f sq).conormalDegreeOneSurjection ≫ conormalDegreeOneIncl i' ≫
             underlyingModuleMap (pushforwardAlgebraIso
               (Stacks.Conormal.conormalAlgebraSheaf i')).inv) =
@@ -749,8 +749,8 @@ theorem conormalDegreeOneSurjection_comp_pushforwardAlgebraMap_normalConeBaseCha
         underlyingModuleMap
           (pushforwardAlgebraMap (normalConeBaseChangeOver sX i i' g f sq)))).val.app
           W).hom s =
-      (((pullbackPushforwardAdjunction g).unit.app _ ≫
-        (pushforward g).map (pullbackDualMap g 𝒩.bundle ≫
+      (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).unit.app _ ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforward g).map (pullbackDualMap g 𝒩.bundle ≫
           (𝒩.baseChange i i' g f sq).conormalDegreeOneSurjection ≫ conormalDegreeOneIncl i' ≫
             underlyingModuleMap (pushforwardAlgebraIso
               (Stacks.Conormal.conormalAlgebraSheaf i')).inv)).val.app W).hom s := by
@@ -779,8 +779,8 @@ theorem conormalDegreeOneSurjection_comp_pushforwardAlgebraMap_normalConeBaseCha
     (𝒩.conormalDegreeOneSurjection ≫ conormalDegreeOneIncl i ≫
         underlyingModuleMap (pushforwardAlgebraIso (Stacks.Conormal.conormalAlgebraSheaf i)).inv) ≫
         underlyingModuleMap (pushforwardAlgebraMap (normalConeBaseChangeOver sX i i' g f sq)) =
-      (pullbackPushforwardAdjunction g).unit.app _ ≫
-        (pushforward g).map (pullbackDualMap g 𝒩.bundle ≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).unit.app _ ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforward g).map (pullbackDualMap g 𝒩.bundle ≫
           (𝒩.baseChange i i' g f sq).conormalDegreeOneSurjection ≫ conormalDegreeOneIncl i' ≫
             underlyingModuleMap
               (pushforwardAlgebraIso (Stacks.Conormal.conormalAlgebraSheaf i')).inv) := by

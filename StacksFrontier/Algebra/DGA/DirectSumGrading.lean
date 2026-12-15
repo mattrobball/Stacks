@@ -21,9 +21,11 @@ the image of the `n`-th inclusion, and these submodules decompose the direct sum
 * [Stacks Project, Tag 09MN](https://stacks.math.columbia.edu/tag/09MN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DirectSum
+open scoped _root_.DirectSum
 
 variable {R : Type*} [CommRing R]
 
@@ -52,3 +54,4 @@ def lofRangeDecomposition {ι : Type*} (V : ι → Type*) [DecidableEq ι]
 end DirectSum
 
 end
+end Stacks

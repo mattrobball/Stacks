@@ -24,6 +24,7 @@ free module, where Mathlib's `IsBaseChange.linearMapLeftRight` applies.
   faithful on elements.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
@@ -31,6 +32,7 @@ universe u
 open TensorProduct
 
 namespace IsBaseChange
+open scoped _root_.IsBaseChange
 
 variable {R : Type u} {S : Type u} [CommRing R] [CommRing S] [Algebra R S]
 
@@ -105,10 +107,10 @@ variable {M N P Q : Type u} [AddCommGroup M] [Module R M] [AddCommGroup N] [Modu
 `S`-linear map `F` with `F ∘ α = β ∘ f`. -/
 theorem linearMapLeftRight_of_projective [Module.Finite R M] [Module.Projective R M]
     {α : M →ₗ[R] P} (j : IsBaseChange S α) {β : N →ₗ[R] Q} (k : IsBaseChange S β) :
-    IsBaseChange S (linearMapLeftRightHom j β) := by
+    IsBaseChange S (_root_.IsBaseChange.linearMapLeftRightHom j β) := by
   obtain ⟨n, f, g, -, -, hfg⟩ := Module.Finite.exists_comp_eq_id_of_projective R M
   let jF := TensorProduct.isBaseChange R (Fin n → R) S
-  have hF := linearMapLeftRight jF k
+  have hF := _root_.IsBaseChange.linearMapLeftRight jF k
   -- the maps `f_S : S ⊗ F → P` and `g_S : P → S ⊗ F`
   let fS : S ⊗[R] (Fin n → R) →ₗ[S] P := jF.lift (α.comp f)
   let gS : P →ₗ[S] S ⊗[R] (Fin n → R) := j.lift ((TensorProduct.mk R S (Fin n → R) 1).comp g)
@@ -119,8 +121,8 @@ theorem linearMapLeftRight_of_projective [Module.Finite R M] [Module.Projective 
     have := jF.lift_eq (α.comp f) (g m)
     simp only [TensorProduct.mk_apply] at this
     rw [this, LinearMap.comp_apply, ← LinearMap.comp_apply f g, hfg, LinearMap.id_apply]
-  refine hF.of_retract (linearMapLeftRightHom j β) (LinearMap.lcomp R N f)
-    (LinearMap.lcomp R N g) ?_ (LinearMap.lcomp S Q fS) (LinearMap.lcomp S Q gS) ?_ ?_ ?_
+  refine (Stacks.IsBaseChange.of_retract hF (_root_.IsBaseChange.linearMapLeftRightHom j β) (LinearMap.lcomp R N f)
+    (LinearMap.lcomp R N g)) ?_ (LinearMap.lcomp S Q fS) (LinearMap.lcomp S Q gS) ?_ ?_ ?_
   · ext φ x
     simp [← LinearMap.comp_apply f g, hfg]
   · ext φ x
@@ -130,13 +132,13 @@ theorem linearMapLeftRight_of_projective [Module.Finite R M] [Module.Projective 
     simp only [LinearMap.comp_apply, LinearMap.coe_restrictScalars]
     refine jF.algHom_ext _ _ fun x => ?_
     have h1 : fS ((TensorProduct.mk R S (Fin n → R) 1) x) = α (f x) := jF.lift_eq (α.comp f) x
-    simp only [LinearMap.lcomp_apply, linearMapLeftRightHom_comp_apply, h1]
+    simp only [LinearMap.lcomp_apply, _root_.IsBaseChange.linearMapLeftRightHom_comp_apply, h1]
   · refine LinearMap.ext fun φ => ?_
     simp only [LinearMap.comp_apply, LinearMap.coe_restrictScalars]
     refine j.algHom_ext _ _ fun x => ?_
     have h1 : gS (α x) = (TensorProduct.mk R S (Fin n → R) 1) (g x) :=
       j.lift_eq ((TensorProduct.mk R S (Fin n → R) 1).comp g) x
-    simp only [LinearMap.lcomp_apply, linearMapLeftRightHom_comp_apply, h1]
+    simp only [LinearMap.lcomp_apply, _root_.IsBaseChange.linearMapLeftRightHom_comp_apply, h1]
 
 end LinearMap
 
@@ -201,7 +203,7 @@ theorem ker_restrict [Module.Projective R N] {f : M →ₗ[R] N} (f' : M' →ₗ
     (LinearMap.id - s'.comp f').codRestrict (LinearMap.ker f') fun x => by
       rw [LinearMap.mem_ker, LinearMap.sub_apply, map_sub, LinearMap.id_apply,
         LinearMap.comp_apply, ← LinearMap.comp_apply f' s', hs', LinearMap.id_apply, sub_self]
-  refine hσ.of_retract (kerRestrict f f' σ ν hc) (LinearMap.ker f).subtype p ?_
+  refine (Stacks.IsBaseChange.of_retract hσ (kerRestrict f f' σ ν hc) (LinearMap.ker f).subtype p) ?_
     (LinearMap.ker f').subtype p' ?_ ?_ ?_
   · ext x
     simp [p]
@@ -220,6 +222,7 @@ end Kernel
 end IsBaseChange
 
 namespace Module.Invertible
+open scoped _root_.Module _root_.Module.Invertible
 
 variable {R : Type u} [CommRing R] {Z W : Type u} [AddCommGroup Z] [Module R Z]
   [AddCommGroup W] [Module R W] [Module.Invertible R Z]
@@ -227,7 +230,7 @@ variable {R : Type u} [CommRing R] {Z W : Type u} [AddCommGroup Z] [Module R Z]
 /-- **Tensoring by an invertible module is faithful on elements.** If `z ⊗ w = 0` for every `z`
 in an invertible module `Z`, then `w = 0`. -/
 theorem eq_zero_of_forall_tmul_eq_zero {w : W} (h : ∀ z : Z, z ⊗ₜ[R] w = 0) : w = 0 := by
-  let e := linearEquiv R Z
+  let e := Module.Invertible.linearEquiv R Z
   let T : Module.Dual R Z ⊗[R] Z →ₗ[R] Module.Dual R Z ⊗[R] (Z ⊗[R] W) :=
     (TensorProduct.assoc R (Module.Dual R Z) Z W).toLinearMap.comp
       ((TensorProduct.mk R (Module.Dual R Z ⊗[R] Z) W).flip w)
@@ -236,10 +239,10 @@ theorem eq_zero_of_forall_tmul_eq_zero {w : W} (h : ∀ z : Z, z ⊗ₜ[R] w = 0
     induction u using TensorProduct.inductionOn with
     | tmul φ z => simp [T, h z]
     | add a b ha hb => rw [map_add, ha, hb, add_zero]
-  have hc : ∀ u, (leftCancelEquiv W e) (T u) = e u • w := by
+  have hc : ∀ u, (Module.Invertible.leftCancelEquiv W e) (T u) = e u • w := by
     intro u
     induction u using TensorProduct.inductionOn with
-    | tmul φ z => simp [T, leftCancelEquiv]
+    | tmul φ z => simp [T, Module.Invertible.leftCancelEquiv]
     | add a b ha hb => rw [map_add, map_add, ha, hb, map_add, add_smul]
   obtain ⟨u, hu⟩ := e.surjective 1
   have := hc u
@@ -249,3 +252,4 @@ theorem eq_zero_of_forall_tmul_eq_zero {w : W} (h : ∀ z : Z, z ⊗ₜ[R] w = 0
 end Module.Invertible
 
 end
+end Stacks

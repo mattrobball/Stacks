@@ -49,18 +49,20 @@ Tag 0996(3), not that clause, which is
 * [Stacks Project, Tag 03EO](https://stacks.math.columbia.edu/tag/03EO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry.SheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite AlgebraicGeometry.SheafOfModules
 open Stacks.SheafOfModules.InternalHom
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasSheafify X.J AddCommGrpCat.{u}]
-  (f g : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f g : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X.J AddCommGrpCat.{u}] in
@@ -85,3 +87,4 @@ def awayInternalHomSheafMulIso
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

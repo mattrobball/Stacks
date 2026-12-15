@@ -61,19 +61,21 @@ functor under two names, and the comparisons of `OverFibres` are stated with the
 * [Stacks Project, Tag 02XI](https://stacks.math.columbia.edu/tag/02XI)
 * [Stacks Project, Tag 004A](https://stacks.math.columbia.edu/tag/004A)
 -/
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.TwoFibreProductOver
+open scoped _root_.CategoryTheory
 
-open Limits _root_.CategoryTheory.Functor
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 
-attribute [local implicit_reducible] Functor.Fiber Functor.Fiber.fiberInclusion
+attribute [local implicit_reducible] CategoryTheory.Functor.Fiber CategoryTheory.Functor.Fiber.fiberInclusion
   Functor.fiberMap
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
-  {𝒴 : Type u₃} [Category.{v₃} 𝒴] {𝒮 : Type u₄} [Category.{v₄} 𝒮]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
+  {𝒴 : Type u₃} [CategoryTheory.Category.{v₃} 𝒴] {𝒮 : Type u₄} [CategoryTheory.Category.{v₄} 𝒮]
   (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (p𝒮 : 𝒮 ⥤ 𝒞) (F : 𝒳 ⥤ 𝒮) (G : 𝒴 ⥤ 𝒮)
 
 section Restrict
@@ -91,10 +93,10 @@ lemma restrictHom_pullbackFiberHom {U V V' : 𝒞} {x y : p.Fiber U} (ψ : x ⟶
   (Functor.SplitFiber.restrictHom_uniq (p := p) (o := ⟨U, x, h⟩) (o' := ⟨U, y, h⟩) g
     (Functor.pullbackFiberHom ψ h) _ (by
     change Fiber.fiberInclusion.map (Functor.pullbackFiberHom ψ (g ≫ h)) ≫
-        Functor.IsPreFibered.pullbackMap y.property (g ≫ h) =
+        IsPreFibered.pullbackMap y.property (g ≫ h) =
       Functor.pullbackFiberProj x h g ≫
         Fiber.fiberInclusion.map (Functor.pullbackFiberHom ψ h) ≫
-        Functor.IsPreFibered.pullbackMap y.property h
+        IsPreFibered.pullbackMap y.property h
     rw [Functor.pullbackFiberHom_fac, Functor.pullbackFiberHom_fac,
       Functor.pullbackFiberProj_fac_assoc])).symm
 
@@ -106,7 +108,7 @@ section SplitFibre
 variable [p𝒳.IsFibered] [p𝒴.IsFibered] [p𝒮.IsFibered]
   [(structureFunctor p𝒳 p𝒴 p𝒮 F G).IsFibered]
   (hF : Functor.IsFibredOneMorphism p𝒳 p𝒮 F) (hG : Functor.IsFibredOneMorphism p𝒴 p𝒮 G)
-  (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒴 : p𝒴.IsFiberedInGroupoids)
+  (h𝒳 : (Functor.IsFiberedInGroupoids p𝒳)) (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴))
 
 /-! Local notation for the five long applications this section repeats: the 2-fibre product
 `CategoryTheory.TwoFibreProductOver.structureFunctor`, the comparison
@@ -175,7 +177,7 @@ lemma mapPullbackFiberIso_conj_obj_iso {U V : 𝒞}
     (P : (𝒲).Fiber U) (f : V ⟶ U) :
     (hF.mapPullbackFiberIso
           ((𝒯 U).obj P).fst f).hom ≫
-        (fiberFunctorOfCompEq hF.comp_eq V).map
+        (Functor.fiberFunctorOfCompEq hF.comp_eq V).map
           (𝒜 P f h𝒳).inv ≫
         ((𝒯 V).obj
           (Functor.pullbackFiber (𝒲) P f)).iso.hom =
@@ -183,7 +185,7 @@ lemma mapPullbackFiberIso_conj_obj_iso {U V : 𝒞}
           ((𝒯 U).obj P).iso.hom f ≫
         (hG.mapPullbackFiberIso
             ((𝒯 U).obj P).snd f).hom ≫
-          (fiberFunctorOfCompEq hG.comp_eq V).map
+          (Functor.fiberFunctorOfCompEq hG.comp_eq V).map
             (ℬ P f h𝒴).inv := by
   refine Functor.fiber_hom_ext_of_cartesian f
     (G.map (𝔟 P f))
@@ -195,10 +197,10 @@ lemma mapPullbackFiberIso_conj_obj_iso {U V : 𝒞}
       F.map (𝔞 P f) ≫
         Fiber.fiberInclusion.map
           ((𝒯 U).obj P).iso.hom :=
-    ((Functor.IsPreFibered.pullbackMap P.property f).w).symm
-  simp only [Functor.map_comp, Category.assoc,
+    ((IsPreFibered.pullbackMap P.property f).w).symm
+  simp only [map_comp, CategoryTheory.Category.assoc,
     Functor.fiberInclusion_map_fiberFunctorOfCompEq_map, hw]
-  simp only [← Functor.map_comp_assoc, ← Functor.map_comp,
+  simp only [← map_comp_assoc, ← map_comp,
     pullbackFiberFstIsoOfFiberedInGroupoids_inv_fac p𝒳 p𝒴 p𝒮 F G hF hG h𝒳,
     pullbackFiberSndIsoOfFiberedInGroupoids_inv_fac p𝒳 p𝒴 p𝒮 F G hF hG h𝒴,
     Functor.IsFibredOneMorphism.mapPullbackFiberIso_hom_fac,
@@ -217,15 +219,15 @@ lemma mapPullbackFiberIso_inv_comp_pullbackFiberHom {U V : 𝒞}
     (P : (𝒲).Fiber U) (f : V ⟶ U) :
     (hF.mapPullbackFiberIso ((𝒯 U).obj P).fst f).inv ≫
         Functor.pullbackFiberHom ((𝒯 U).obj P).iso.hom f =
-      (fiberFunctorOfCompEq hF.comp_eq V).map (𝒜 P f h𝒳).inv ≫
+      (Functor.fiberFunctorOfCompEq hF.comp_eq V).map (𝒜 P f h𝒳).inv ≫
         ((𝒯 V).obj (Functor.pullbackFiber (𝒲) P f)).iso.hom ≫
-          (fiberFunctorOfCompEq hG.comp_eq V).map (ℬ P f h𝒴).hom ≫
+          (Functor.fiberFunctorOfCompEq hG.comp_eq V).map (ℬ P f h𝒴).hom ≫
             (hG.mapPullbackFiberIso ((𝒯 U).obj P).snd f).inv := by
   have key := mapPullbackFiberIso_conj_obj_iso p𝒳 p𝒴 p𝒮 F G hF hG h𝒳 h𝒴 P f
-  have hcancel : (fiberFunctorOfCompEq hG.comp_eq V).map (ℬ P f h𝒴).inv ≫
-      (fiberFunctorOfCompEq hG.comp_eq V).map (ℬ P f h𝒴).hom = 𝟙 _ := by
-    rw [← Functor.map_comp, Iso.inv_hom_id, CategoryTheory.Functor.map_id]
-  rw [Iso.inv_comp_eq, reassoc_of% key, reassoc_of% hcancel, Iso.hom_inv_id, Category.comp_id]
+  have hcancel : (Functor.fiberFunctorOfCompEq hG.comp_eq V).map (ℬ P f h𝒴).inv ≫
+      (Functor.fiberFunctorOfCompEq hG.comp_eq V).map (ℬ P f h𝒴).hom = 𝟙 _ := by
+    rw [← map_comp, CategoryTheory.Iso.inv_hom_id, CategoryTheory.Functor.map_id]
+  rw [CategoryTheory.Iso.inv_comp_eq, reassoc_of% key, reassoc_of% hcancel, CategoryTheory.Iso.hom_inv_id, CategoryTheory.Category.comp_id]
 
 include h𝒳 h𝒴 in
 /-- **The same identity with the two chosen-pullback comparisons replaced by the base-change
@@ -241,13 +243,13 @@ lemma mapPullbackFiberIso_inv_comp_pullbackFiberHom_proj {U V : 𝒞}
     (P : (𝒲).Fiber U) (f : V ⟶ U) :
     (hF.mapPullbackFiberIso ((𝒯 U).obj P).fst f).inv ≫
         Functor.pullbackFiberHom ((𝒯 U).obj P).iso.hom f =
-      (fiberFunctorOfCompEq hF.comp_eq V).map ((hfst.mapPullbackFiberIso P f).hom) ≫
+      (Functor.fiberFunctorOfCompEq hF.comp_eq V).map ((hfst.mapPullbackFiberIso P f).hom) ≫
         ((𝒯 V).obj (Functor.pullbackFiber (𝒲) P f)).iso.hom ≫
-          (fiberFunctorOfCompEq hG.comp_eq V).map ((hsnd.mapPullbackFiberIso P f).inv) ≫
+          (Functor.fiberFunctorOfCompEq hG.comp_eq V).map ((hsnd.mapPullbackFiberIso P f).inv) ≫
             (hG.mapPullbackFiberIso ((𝒯 U).obj P).snd f).inv := by
   rw [mapPullbackFiberIso_fst_eq p𝒳 p𝒴 p𝒮 F G hF.comp_eq hG.comp_eq P f h𝒳 hfst,
     mapPullbackFiberIso_snd_eq p𝒳 p𝒴 p𝒮 F G hF.comp_eq hG.comp_eq P f h𝒴 hsnd,
-    Iso.symm_hom, Iso.symm_inv]
+    CategoryTheory.Iso.symm_hom, CategoryTheory.Iso.symm_inv]
   exact mapPullbackFiberIso_inv_comp_pullbackFiberHom p𝒳 p𝒴 p𝒮 F G hF hG h𝒳 h𝒴 P f
 
 include h𝒳 h𝒴 in
@@ -267,7 +269,7 @@ lemma mapPullbackFiberIso_conj_obj_iso_inclusion {U V : 𝒞}
         G.map (Fiber.fiberInclusion.map (ℬ P f h𝒴).inv) := by
   have h := congrArg Fiber.fiberInclusion.map
     (mapPullbackFiberIso_conj_obj_iso p𝒳 p𝒴 p𝒮 F G hF hG h𝒳 h𝒴 P f)
-  simpa only [Functor.map_comp, Category.assoc,
+  simpa only [map_comp, CategoryTheory.Category.assoc,
     Functor.fiberInclusion_map_fiberFunctorOfCompEq_map] using h
 
 omit [p𝒳.IsFibered] [p𝒴.IsFibered] [(structureFunctor p𝒳 p𝒴 p𝒮 F G).IsFibered] in
@@ -278,10 +280,10 @@ lemma pullbackFiberHom_toFiberPullback_fac {U V : 𝒞}
     (P : (𝒲).Fiber U) (f : V ⟶ U) :
     Fiber.fiberInclusion.map
           (Functor.pullbackFiberHom ((𝒯 U).obj P).iso.hom f) ≫
-        Functor.IsPreFibered.pullbackMap
-          ((fiberFunctorOfCompEq hG.comp_eq U).obj ((𝒯 U).obj P).snd).property f =
-      Functor.IsPreFibered.pullbackMap
-          ((fiberFunctorOfCompEq hF.comp_eq U).obj ((𝒯 U).obj P).fst).property f ≫
+        IsPreFibered.pullbackMap
+          ((Functor.fiberFunctorOfCompEq hG.comp_eq U).obj ((𝒯 U).obj P).snd).property f =
+      IsPreFibered.pullbackMap
+          ((Functor.fiberFunctorOfCompEq hF.comp_eq U).obj ((𝒯 U).obj P).fst).property f ≫
         Fiber.fiberInclusion.map ((𝒯 U).obj P).iso.hom :=
   Functor.pullbackFiberHom_fac _ f
 
@@ -293,9 +295,9 @@ include h𝒳 in
 lemma map_pullbackFiberFstIsoOfFiberedInGroupoids_hom_fac {U V : 𝒞}
     (P : (𝒲).Fiber U) (f : V ⟶ U) :
     F.map (Fiber.fiberInclusion.map (𝒜 P f h𝒳).hom) ≫
-        F.map (Functor.IsPreFibered.pullbackMap ((𝒯 U).obj P).fst.property f) =
+        F.map (IsPreFibered.pullbackMap ((𝒯 U).obj P).fst.property f) =
       F.map (𝔞 P f) := by
-  rw [← Functor.map_comp, pullbackFiberFstIsoOfFiberedInGroupoids_hom_fac]
+  rw [← map_comp, pullbackFiberFstIsoOfFiberedInGroupoids_hom_fac]
 
 omit [p𝒳.IsFibered] [p𝒮.IsFibered] in
 include h𝒴 in
@@ -305,9 +307,9 @@ include h𝒴 in
 lemma map_pullbackFiberSndIsoOfFiberedInGroupoids_hom_fac {U V : 𝒞}
     (P : (𝒲).Fiber U) (f : V ⟶ U) :
     G.map (Fiber.fiberInclusion.map (ℬ P f h𝒴).hom) ≫
-        G.map (Functor.IsPreFibered.pullbackMap ((𝒯 U).obj P).snd.property f) =
+        G.map (IsPreFibered.pullbackMap ((𝒯 U).obj P).snd.property f) =
       G.map (𝔟 P f) := by
-  rw [← Functor.map_comp, pullbackFiberSndIsoOfFiberedInGroupoids_hom_fac]
+  rw [← map_comp, pullbackFiberSndIsoOfFiberedInGroupoids_hom_fac]
 
 include h𝒳 h𝒴 in
 /-- **The compatibility condition of the comparison out of the split fibre of a 2-fibre
@@ -317,25 +319,25 @@ lemma mapPullbackFiberIso_conj_w {U U' V : 𝒞}
     (P : (𝒲).Fiber U) (f : V ⟶ U) (P' : (𝒲).Fiber U') (f' : V ⟶ U')
     (α : Functor.pullbackFiber (𝒲) P f ⟶ Functor.pullbackFiber (𝒲) P' f') :
     ((hF.mapPullbackFiberIso ((𝒯 U).obj P).fst f).hom ≫
-          (fiberFunctorOfCompEq hF.comp_eq V).map
+          (Functor.fiberFunctorOfCompEq hF.comp_eq V).map
             ((𝒜 P f h𝒳).inv ≫ ((𝒯 V).map α).fst ≫ (𝒜 P' f' h𝒳).hom) ≫
           (hF.mapPullbackFiberIso ((𝒯 U').obj P').fst f').inv) ≫
         Functor.pullbackFiberHom ((𝒯 U').obj P').iso.hom f' =
       Functor.pullbackFiberHom ((𝒯 U).obj P).iso.hom f ≫
         ((hG.mapPullbackFiberIso ((𝒯 U).obj P).snd f).hom ≫
-          (fiberFunctorOfCompEq hG.comp_eq V).map
+          (Functor.fiberFunctorOfCompEq hG.comp_eq V).map
             ((ℬ P f h𝒴).inv ≫ ((𝒯 V).map α).snd ≫ (ℬ P' f' h𝒴).hom) ≫
           (hG.mapPullbackFiberIso ((𝒯 U').obj P').snd f').inv) := by
   refine Functor.fiber_hom_ext_of_cartesian f'
-    (Functor.IsPreFibered.pullbackMap
-      ((fiberFunctorOfCompEq hG.comp_eq U').obj ((𝒯 U').obj P').snd).property f')
-    (Functor.IsPreFibered.pullbackMap.IsCartesian _ f') _ _ ?_
+    (IsPreFibered.pullbackMap
+      ((Functor.fiberFunctorOfCompEq hG.comp_eq U').obj ((𝒯 U').obj P').snd).property f')
+    (IsPreFibered.pullbackMap.IsCartesian _ f') _ _ ?_
   have hwP' : F.map (𝔞 P' f') ≫
         Fiber.fiberInclusion.map ((𝒯 U').obj P').iso.hom =
       Fiber.fiberInclusion.map
           ((𝒯 V).obj (Functor.pullbackFiber (𝒲) P' f')).iso.hom ≫
         G.map (𝔟 P' f') :=
-    (Functor.IsPreFibered.pullbackMap P'.property f').w
+    (IsPreFibered.pullbackMap P'.property f').w
   have hwα : F.map (Fiber.fiberInclusion.map (((𝒯 V).map α).fst)) ≫
         Fiber.fiberInclusion.map
           ((𝒯 V).obj (Functor.pullbackFiber (𝒲) P' f')).iso.hom =
@@ -343,7 +345,7 @@ lemma mapPullbackFiberIso_conj_w {U U' V : 𝒞}
           ((𝒯 V).obj (Functor.pullbackFiber (𝒲) P f)).iso.hom ≫
         G.map (Fiber.fiberInclusion.map (((𝒯 V).map α).snd)) :=
     (Fiber.fiberInclusion.map α).w
-  simp only [Functor.map_comp, Category.assoc,
+  simp only [map_comp, CategoryTheory.Category.assoc,
     Functor.fiberInclusion_map_fiberFunctorOfCompEq_map,
     Functor.IsFibredOneMorphism.mapPullbackFiberIso_inv_fac,
     Functor.IsFibredOneMorphism.mapPullbackFiberIso_inv_fac_assoc,
@@ -356,13 +358,13 @@ lemma mapPullbackFiberIso_conj_w {U U' V : 𝒞}
 
 /-- Two composites `i ≫ s` and `t ≫ j` over `g` agree if they agree after a strongly cartesian
 morphism over `f`, where `i` and `j` lie over identities. -/
-private lemma comp_eq_comp_of_comp_eq {𝒵 : Type*} [Category 𝒵] {p : 𝒵 ⥤ 𝒞} {U V V' : 𝒞}
+private lemma comp_eq_comp_of_comp_eq {𝒵 : Type*} [CategoryTheory.Category 𝒵] {p : 𝒵 ⥤ 𝒞} {U V V' : 𝒞}
     (f : V ⟶ U) (g : V' ⟶ V) {a b c e z : 𝒵} (i : a ⟶ b) (s : b ⟶ c) (t : a ⟶ e) (j : e ⟶ c)
     (φ : c ⟶ z) [p.IsStronglyCartesian f φ] [p.IsHomLift (𝟙 V') i] [p.IsHomLift g s]
     [p.IsHomLift g t] [p.IsHomLift (𝟙 V) j] (h : (i ≫ s) ≫ φ = (t ≫ j) ≫ φ) : i ≫ s = t ≫ j := by
   have : p.IsHomLift g (i ≫ s) := by simpa using (inferInstance : p.IsHomLift (𝟙 V' ≫ g) (i ≫ s))
   have : p.IsHomLift g (t ≫ j) := by simpa using (inferInstance : p.IsHomLift (g ≫ 𝟙 V) (t ≫ j))
-  exact Functor.IsStronglyCartesian.ext p f φ g h
+  exact IsStronglyCartesian.ext p f φ g h
 
 omit [p𝒴.IsFibered] [p𝒮.IsFibered] in
 include h𝒳 in
@@ -390,7 +392,7 @@ lemma pullbackFiberFstIsoOfFiberedInGroupoids_inv_pullbackFiberProj {U V V' : �
       𝔞 P (g ≫ f) :=
     congrArg TwoFibreProductOver.Hom.a (Functor.pullbackFiberProj_fac P f g)
   refine comp_eq_comp_of_comp_eq (p := p𝒳) f g _ _ _ _ (𝔞 P f) ?_
-  rw [Category.assoc, Category.assoc, hcomp,
+  rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, hcomp,
     pullbackFiberFstIsoOfFiberedInGroupoids_inv_fac p𝒳 p𝒴 p𝒮 F G hF hG h𝒳,
     pullbackFiberFstIsoOfFiberedInGroupoids_inv_fac p𝒳 p𝒴 p𝒮 F G hF hG h𝒳,
     Functor.pullbackFiberProj_fac]
@@ -423,7 +425,7 @@ lemma restrictHom_conj_fst {U U' V V' : 𝒞}
     (o := ⟨U, ((𝒯 U).obj P).fst, f⟩) (o' := ⟨U', ((𝒯 U').obj P').fst, f'⟩)
     g _ _ ?_).symm
   dsimp only [Functor.SplitFiber.proj]
-  simp only [Functor.map_comp, Category.assoc,
+  simp only [map_comp, CategoryTheory.Category.assoc,
     pullbackFiberFstIsoOfFiberedInGroupoids_hom_fac p𝒳 p𝒴 p𝒮 F G hF.comp_eq hG.comp_eq (h𝒳 := h𝒳)]
   rw [hfac, pullbackFiberFstIsoOfFiberedInGroupoids_inv_pullbackFiberProj_assoc
     p𝒳 p𝒴 p𝒮 F G hF hG h𝒳]
@@ -456,7 +458,7 @@ lemma pullbackFiberSndIsoOfFiberedInGroupoids_inv_pullbackFiberProj {U V V' : �
       𝔟 P (g ≫ f) :=
     congrArg TwoFibreProductOver.Hom.b (Functor.pullbackFiberProj_fac P f g)
   refine comp_eq_comp_of_comp_eq (p := p𝒴) f g _ _ _ _ (𝔟 P f) ?_
-  rw [Category.assoc, Category.assoc, hcomp,
+  rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, hcomp,
     pullbackFiberSndIsoOfFiberedInGroupoids_inv_fac p𝒳 p𝒴 p𝒮 F G hF hG h𝒴,
     pullbackFiberSndIsoOfFiberedInGroupoids_inv_fac p𝒳 p𝒴 p𝒮 F G hF hG h𝒴,
     Functor.pullbackFiberProj_fac]
@@ -490,7 +492,7 @@ lemma restrictHom_conj_snd {U U' V V' : 𝒞}
     (o := ⟨U, ((𝒯 U).obj P).snd, f⟩) (o' := ⟨U', ((𝒯 U').obj P').snd, f'⟩)
     g _ _ ?_).symm
   dsimp only [Functor.SplitFiber.proj]
-  simp only [Functor.map_comp, Category.assoc,
+  simp only [map_comp, CategoryTheory.Category.assoc,
     pullbackFiberSndIsoOfFiberedInGroupoids_hom_fac p𝒳 p𝒴 p𝒮 F G hF.comp_eq hG.comp_eq (h𝒴 := h𝒴)]
   rw [hfac, pullbackFiberSndIsoOfFiberedInGroupoids_inv_pullbackFiberProj_assoc
     p𝒳 p𝒴 p𝒮 F G hF hG h𝒴]
@@ -500,3 +502,4 @@ end SplitFibre
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

@@ -42,6 +42,7 @@ public import Mathlib.Topology.Sheaves.Init
 
 @[expose] public section
 
+namespace Stacks
 /-- **Stacks 090B** (Rainwater's lemma). Let `f : X → X` be a surjective
 continuous selfmap of a Hausdorff topological space. If `f` is not `id_X`, then
 there exists a proper closed subset `E ⊂ X` such that `X = E ∪ f(E)`. -/
@@ -70,3 +71,4 @@ theorem rainwater_lemma
       obtain ⟨y, hy⟩ := hf_surj x
       exact Or.inr ⟨y, Or.inr fun hy_in => hxV (hy ▸ hy_in), hy⟩
     · exact Or.inl (Or.inl hx)
+end Stacks

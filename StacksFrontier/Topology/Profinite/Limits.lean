@@ -33,11 +33,13 @@ with the image of Mathlib's explicit limit cone `Profinite.limitCone F`, whose u
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 
 universe v u
 
 namespace Profinite
+open scoped _root_.Profinite
 
 /-- **Stacks 0ET8.** A limit of profinite spaces is profinite: for a small diagram `F` of profinite
 spaces, the point of any limit cone of the underlying diagram `F ⋙ Profinite.toTopCat` in `TopCat`
@@ -51,9 +53,10 @@ limits. -/
 theorem compactSpace_t2Space_totallyDisconnectedSpace_of_isLimit {J : Type v} [SmallCategory J]
     {F : J ⥤ Profinite.{max u v}} {c : Cone (F ⋙ Profinite.toTopCat)} (hc : IsLimit c) :
     CompactSpace c.pt ∧ T2Space c.pt ∧ TotallyDisconnectedSpace c.pt := by
-  have h : IsLimit (Profinite.toTopCat.mapCone (limitCone.{v, u} F)) :=
+  have h : IsLimit (Profinite.toTopCat.mapCone (_root_.Profinite.limitCone.{v, u} F)) :=
     TopCat.limitConeIsLimit.{v, u} (F ⋙ Profinite.toTopCat)
-  let e : (limitCone.{v, u} F).pt.toTop ≃ₜ c.pt := TopCat.homeoOfIso (h.conePointUniqueUpToIso hc)
+  let e : (_root_.Profinite.limitCone.{v, u} F).pt.toTop ≃ₜ c.pt := TopCat.homeoOfIso (h.conePointUniqueUpToIso hc)
   exact ⟨e.compactSpace, e.symm.isEmbedding.t2Space, e.totallyDisconnectedSpace⟩
 
 end Profinite
+end Stacks

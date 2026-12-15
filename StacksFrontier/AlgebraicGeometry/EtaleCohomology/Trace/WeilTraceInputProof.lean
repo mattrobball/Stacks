@@ -55,8 +55,8 @@ multiplicity, and the trace on `Pic[ℓⁿ]`.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -92,13 +92,13 @@ theorem natCard_fixedSections_eq_natCard_fixedClosedPoints (φ : C ⟶ C) (w : �
 theorem natCard_fixedSections_eq_natCard_fixedClosedPoints_of_comp_eq_absoluteFrobeniusPow
     (φ : C ⟶ C) (w : φ ≫ g = g) (p : ℕ) [Fact p.Prime]
     (hC : Stacks.Frobenius.IsInCharacteristic C p) (f : ℕ) (Ψ : C ≅ C)
-    (hφΨ : φ ≫ Ψ.hom = absoluteFrobeniusPow C p hC f) :
+    (hφΨ : φ ≫ Ψ.hom = AlgebraicGeometry.absoluteFrobeniusPow C p hC f) :
     Nat.card (fixedSections g φ) =
       Nat.card {x : C | IsClosed ({x} : Set C) ∧ Ψ.hom.base^[1] x = x} := by
   rw [natCard_fixedSections_eq_natCard_fixedClosedPoints g φ w]
   refine Nat.card_congr (Equiv.subtypeEquivRight fun x => and_congr_right fun _ => ?_)
   have hφx : φ.base x = Ψ.inv.base x := by
-    rw [show φ = absoluteFrobeniusPow C p hC f ≫ Ψ.inv by
+    rw [show φ = AlgebraicGeometry.absoluteFrobeniusPow C p hC f ≫ Ψ.inv by
         rw [← hφΨ, Category.assoc, Iso.hom_inv_id, Category.comp_id],
       Scheme.Hom.comp_base, TopCat.comp_app, AlgebraicGeometry.absoluteFrobeniusPow_base_apply]
   rw [hφx, Function.iterate_one]
@@ -197,7 +197,7 @@ theorem coeff_zero_mul_coeff_eq_of_toZModPow {ℓ : ℕ} [Fact ℓ.Prime] {F : �
 /-- If `a ≫ b = F^f`, then `a^* ∘ b^*` acts on the `m`-torsion of `Pic(S)` as `p ^ f`. -/
 theorem torsionByRestrict_schemePullbackClassHom_comp_eq_smul {S : Scheme.{u}} (p : ℕ)
     [Fact p.Prime] (hS : Stacks.Frobenius.IsInCharacteristic S p) (f : ℕ) (m : ℤ)
-    {a b : S ⟶ S} (hab : a ≫ b = absoluteFrobeniusPow S p hS f)
+    {a b : S ⟶ S} (hab : a ≫ b = AlgebraicGeometry.absoluteFrobeniusPow S p hS f)
     (x : Submodule.torsionBy ℤ (Stacks.Picard.ofScheme S) m) :
     Stacks.Picard.torsionByRestrict (A := Stacks.Picard.ofScheme S)
         (Stacks.Picard.schemePullbackClassHom a) m
@@ -277,7 +277,7 @@ theorem weilTraceInput : WeilTraceInput := by
   have hpℓ : p ≠ ℓ := fun h => hℓ (h ▸ CharP.cast_eq_zero Ω p)
   have hdim : topologicalKrullDim C ≤ 1 := Stacks.Zeta.topologicalKrullDim_le_one g
   have hΨs := Stacks.Zeta.hom_comp_eq_of_hom_comp_eq_absoluteFrobeniusPow p g φ w hC f Ψ hΨ
-  have hφΨ : φ ≫ Ψ.hom = absoluteFrobeniusPow C p hC f := by
+  have hφΨ : φ ≫ Ψ.hom = AlgebraicGeometry.absoluteFrobeniusPow C p hC f := by
     rw [← cancel_epi Ψ.hom, ← Category.assoc, hΨ,
       AlgebraicGeometry.absoluteFrobeniusPow_naturality Ψ.hom p hC hC f]
   -- the fixed points
@@ -292,7 +292,7 @@ theorem weilTraceInput : WeilTraceInput := by
     Stacks.Zeta.exists_zeta_roots_of_twistedFrobenius p g f hf halg φ w hC Ψ hΨ
   set q : ℕ := p ^ f
   have hq1 : 1 < q := Nat.one_lt_pow hf.ne' hpp.one_lt
-  set γ := genus g
+  set γ := AlgebraicGeometry.genus g
   set deg := Stacks.Picard.picardDegree g hdim
   set Pσ := Stacks.Picard.schemePullbackClassHom Ψ.hom
   set Pφ := Stacks.Picard.schemePullbackClassHom φ
@@ -326,7 +326,7 @@ theorem weilTraceInput : WeilTraceInput := by
   let τN := tN φ
   have hconj : ∀ N, (eN N).conj (Stacks.Picard.levelMap u N) = σN N := fun N =>
     LinearMap.ext fun x => Subtype.ext rfl
-  have hcomp : ∀ (N : ℕ) (a b : C ⟶ C), a ≫ b = absoluteFrobeniusPow C p hC f →
+  have hcomp : ∀ (N : ℕ) (a b : C ⟶ C), a ≫ b = AlgebraicGeometry.absoluteFrobeniusPow C p hC f →
       ∀ x, tN a N (tN b N x) = (q : ZMod (ℓ ^ N)) • x := fun N a b hab x => by
     rw [Nat.cast_smul_eq_nsmul]
     exact torsionByRestrict_schemePullbackClassHom_comp_eq_smul p hC f _ hab x

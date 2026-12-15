@@ -132,8 +132,8 @@ variable (B : Type u) [CommRing B] (b : Ideal B) (g : B) (n : ℕ) [IsNoetherian
 public def complementUnitSections :
     Γ((unitCoherentModule (complementZeroLocus B b : Scheme)).obj,
         (⊤ : (complementZeroLocus B b : Scheme).Opens)) →
-      Γ((Spec (CommRingCat.of B)).unitModule, complementZeroLocus B b) :=
-  fun x => (Spec (CommRingCat.of B)).unitModule.presheaf.map
+      Γ((AlgebraicGeometry.Scheme.unitModule (Spec (CommRingCat.of B))), complementZeroLocus B b) :=
+  fun x => (AlgebraicGeometry.Scheme.unitModule (Spec (CommRingCat.of B))).presheaf.map
     (homOfLE (Scheme.Opens.ι_image_top (complementZeroLocus B b)).ge).op
       ((complementUnitModuleIso B b).inv.app ⊤ x)
 

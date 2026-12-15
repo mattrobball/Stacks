@@ -128,13 +128,15 @@ rings are hypotheses, so that a caller supplies the structures its own consumers
 * [Stacks Project, Tag 06WV](https://stacks.math.columbia.edu/tag/06WV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe y z v w u t
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{v} C] {R : Cᵒᵖ ⥤ RingCat.{z}}
 
@@ -168,7 +170,7 @@ theorem restrictₛₗ_baseChange_tmul {N : PresheafOfModules.{y} R} {T U W : C}
     N.restrictₛₗ h.op (eU (b ⊗ₜ[A] n)) = eW (φ b ⊗ₜ[A] n) := by
   have h1 : eU (b ⊗ₜ[A] n) = b • N.restrictₛₗ gU.op n := by
     rw [← heU n, ← map_smul, TensorProduct.smul_tmul', smul_eq_mul, mul_one]
-  rw [h1, hφ, N.restrictₛₗ_restrictₛₗ_op, ← heW n, ← map_smul, TensorProduct.smul_tmul',
+  rw [h1, hφ, (restrictₛₗ_restrictₛₗ_op N), ← heW n, ← map_smul, TensorProduct.smul_tmul',
     smul_eq_mul, mul_one]
 
 /-- **The sections over an object mapping to two members of a family receive the base change of
@@ -640,9 +642,10 @@ theorem exists_familyBaseChange {N : PresheafOfModules.{y} R} {T : C} {ιi : Typ
 end PresheafOfModules
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   {x : 𝒳}
 
 variable {K I : Type y}
@@ -688,7 +691,7 @@ theorem isSheafFor_ofArrows_of_isPresheafCokernel_of_fppf {ιi : Type*} [Finite 
     (hY : ∀ i, IsAffineOver B S hS (p.obj (Y i).left))
     (hfppf : Presieve.ofArrows (fun i => (BigFppfOver.toScheme B S hS).obj (p.obj (Y i).left))
         (fun i => (BigFppfOver.toScheme B S hS).map (p.map (g i).left)) ∈
-      Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj (p.obj W.left))) :
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj (p.obj W.left))) :
     Presieve.IsSheafFor (N.presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{max t u})
       (Presieve.ofArrows Y g) := by
   have hpbs : HasPullbacks 𝒳 := BigFppfOver.hasPullbacks_of_isFiberedInGroupoids B S hS p hp
@@ -892,14 +895,14 @@ theorem isSheafFor_ofArrows_of_isPresheafCokernel_of_fppf {ιi : Type*} [Finite 
         Γ((BigFppfOver.toScheme B S hS).obj (p.obj (Pb i j).left), ⊤) :=
       IsScalarTower.of_algebraMap_eq fun c => by
         change (((BigFppfOver.toScheme B S hS).map (p.map (q₁ i j ≫ g i).left)).appTop) c = _
-        rw [Over.comp_left, Functor.map_comp, Functor.map_comp, Scheme.Hom.comp_appTop]
+        rw [Over.comp_left, Functor.map_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]
         rfl
     have t₂ : IsScalarTower Γ((BigFppfOver.toScheme B S hS).obj (p.obj W.left), ⊤)
         Γ((BigFppfOver.toScheme B S hS).obj (p.obj (Y j).left), ⊤)
         Γ((BigFppfOver.toScheme B S hS).obj (p.obj (Pb i j).left), ⊤) :=
       IsScalarTower.of_algebraMap_eq fun c => by
         change (((BigFppfOver.toScheme B S hS).map (p.map (q₁ i j ≫ g i).left)).appTop) c = _
-        rw [hq i j, Over.comp_left, Functor.map_comp, Functor.map_comp, Scheme.Hom.comp_appTop]
+        rw [hq i j, Over.comp_left, Functor.map_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]
         rfl
     have hpush : Algebra.IsPushout Γ((BigFppfOver.toScheme B S hS).obj (p.obj W.left), ⊤)
         Γ((BigFppfOver.toScheme B S hS).obj (p.obj (Y i).left), ⊤)
@@ -940,7 +943,7 @@ theorem isSheafFor_ofArrows_cokernel_of_fppf {ιi : Type*} [Finite ιi] (W : Ove
     (hY : ∀ i, IsAffineOver B S hS (p.obj (Y i).left))
     (hfppf : Presieve.ofArrows (fun i => (BigFppfOver.toScheme B S hS).obj (p.obj (Y i).left))
         (fun i => (BigFppfOver.toScheme B S hS).map (p.map (g i).left)) ∈
-      Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj (p.obj W.left))) :
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj (p.obj W.left))) :
     Presieve.IsSheafFor
       ((cokernel a.val).presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{max t u})
       (Presieve.ofArrows Y g) :=
@@ -1026,9 +1029,9 @@ itself. -/
 theorem globalSectionSpan_eq_top_of_hasGlobalPresentation_of_isAffineOver
     (hx : IsAffineOver B S hS (p.obj x))
     (M : SheafOfModules.{u} ((ringStructureSheafCore B S hS p hp .fppf).over x))
-    (hM : M.HasGlobalPresentation) (W : Over x)
+    (hM : (SheafOfModules.HasGlobalPresentation M)) (W : Over x)
     (hW : IsAffineOver B S hS (p.obj W.left)) :
-    M.globalSectionSpan (Over.mkIdTerminal (X := x)) W = ⊤ :=
+    (SheafOfModules.globalSectionSpan (N := M) (Over.mkIdTerminal (X := x)) W) = ⊤ :=
   globalSectionSpan_eq_top_of_hasGlobalPresentation B S hS p hp hx M hM
     (fun κ' ι' hQ' hP' a' V hV k Y' g' hY' hcov =>
       isSheafFor_cokernel_of_isAffineOver B S hS p hp κ' ι' hQ' hP' a' V hV k Y' g' hY' hcov) W hW
@@ -1037,3 +1040,4 @@ theorem globalSectionSpan_eq_top_of_hasGlobalPresentation_of_isAffineOver
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

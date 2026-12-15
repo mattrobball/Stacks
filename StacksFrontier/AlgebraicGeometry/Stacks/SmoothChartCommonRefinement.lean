@@ -92,15 +92,17 @@ at every use site.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 attribute [local instance] Space.pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An étale scheme chart with a closed point over a prescribed pair of closed points.** Let
 `P` be an algebraic space over `S` with two morphisms `pr : P ⟶ X` and `pr' : P ⟶ Y`, let
@@ -171,7 +173,7 @@ theorem pointsMap_representingMap_eq_of_pointsMap_eq
     (g : 𝒴 ⟶ schemeStack.{u, w} B S hS V)
     (P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eP : StacksRepresentableCFG.EquivalenceOver 𝒴.val.val.p
-      (presheafOfCategories (P ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p)
     (z : Space.points B S hS P) (v : Space.points B S hS (yoneda.obj V))
     (hz : pointsMap B S hS 𝒴.val.val 𝒴.val.property
         (schemeFibredCategory B S hS V).property g.hom.hom
@@ -200,7 +202,7 @@ theorem nonempty_twoIso_comp_schemeAlgebraicStackMap
     {𝒴 : AlgebraicStacks.{u, w} B S hS} {W V : BigFppfOver B S hS}
     (P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eP : StacksRepresentableCFG.EquivalenceOver 𝒴.val.val.p
-      (presheafOfCategories (P ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p)
     (h : schemeStack.{u, w} B S hS W ⟶ 𝒴) (g : 𝒴 ⟶ schemeStack.{u, w} B S hS V) (p : W ⟶ V)
     (hpg : representingMap B S hS (schemeFibredCategory B S hS W) 𝒴.val (yoneda.obj W) P
           (representedChart B S hS W) eP h.hom ≫
@@ -236,7 +238,7 @@ theorem isRepresentableByAlgebraicSpace_twoFibreProductSquareAlgebraicStacks_pt
   isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1} B S hS
     (schemeStack.{u, w} B S hS U').val 𝒳.val (schemeStack.{u, w} B S hS U).val
     f'.hom f.hom (twoFibreProductSquareAlgebraicStacks B S hS f f').underlying
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       f.hom f'.hom)
     (isRepresentableByAlgebraicSpaces_of_isAlgebraicStack.{u, w} B S hS 𝒳.property
       ⟨yoneda.obj U', isAlgebraicSpace_yoneda B S hS U', ⟨representedChart B S hS U'⟩⟩ f'.hom)
@@ -253,7 +255,7 @@ theorem isSmooth_representingMap_twoFibreProductFst
     (P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hP : IsAlgebraicSpace B S hS P)
     (eP : StacksRepresentableCFG.EquivalenceOver
       (twoFibreProductSquareAlgebraicStacks B S hS f f').pt.val.val.p
-      (presheafOfCategories (P ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p) :
     Space.IsSmooth B S hS
       (representingMap B S hS (twoFibreProductSquareAlgebraicStacks B S hS f f').pt.val
         (schemeFibredCategory B S hS U) P (yoneda.obj U) eP (representedChart B S hS U)
@@ -279,7 +281,7 @@ theorem isSmooth_representingMap_twoFibreProductSnd
     (P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hP : IsAlgebraicSpace B S hS P)
     (eP : StacksRepresentableCFG.EquivalenceOver
       (twoFibreProductSquareAlgebraicStacks B S hS f f').pt.val.val.p
-      (presheafOfCategories (P ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p) :
     Space.IsSmooth B S hS
       (representingMap B S hS (twoFibreProductSquareAlgebraicStacks B S hS f f').pt.val
         (schemeFibredCategory B S hS U') P (yoneda.obj U') eP (representedChart B S hS U')
@@ -292,7 +294,7 @@ theorem isSmooth_representingMap_twoFibreProductSnd
     (twoFibreProductSquareAlgebraicStacks B S hS f f').snd
     (AlgebraicStacks.isSmooth_baseChange B S hS f f'
       (twoFibreProductSquareAlgebraicStacks B S hS f f').swap
-      (Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap
         (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks.{u, w} B S hS f f')) hf)
 
 /-- The stack-free half of
@@ -306,10 +308,10 @@ private theorem exists_smoothChart_refining_aux
     {𝒳 : AlgebraicStacks.{u, w} B S hS} {U U' : BigFppfOver B S hS}
     {f : schemeStack.{u, w} B S hS U ⟶ 𝒳} {f' : schemeStack.{u, w} B S hS U' ⟶ 𝒳}
     (hf : AlgebraicStacks.IsSmooth B S hS f)
-    (Q : Bicategory.TwoCommSq f f')
+    (Q : CategoryTheory.Bicategory.TwoCommSq f f')
     {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hP : IsAlgebraicSpace B S hS P)
     (eP : StacksRepresentableCFG.EquivalenceOver Q.pt.val.val.p
-      (presheafOfCategories (P ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p)
     {pr : P ⟶ yoneda.obj U} {pr' : P ⟶ yoneda.obj U'}
     (hpr : representingMap B S hS Q.pt.val (schemeFibredCategory B S hS U) P (yoneda.obj U) eP
       (representedChart B S hS U) Q.fst.hom = pr)
@@ -414,7 +416,7 @@ theorem exists_smoothChart_refining_two_smoothCharts
     id (isRepresentableByAlgebraicSpace_twoFibreProductSquareAlgebraicStacks_pt B S hS f f')
   obtain ⟨zeta, hzeta, hzeta'⟩ := exists_point_of_isTwoFibreProduct B S hS
     (twoFibreProductSquareAlgebraicStacks B S hS f f').underlying
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       f.hom f'.hom)
     (representedChartPointMap B S hS U u) (representedChartPointMap B S hS U' u') hx
   obtain ⟨z, hz⟩ := (bijective_spacePointMap_representing B S hS P
@@ -429,3 +431,4 @@ theorem exists_smoothChart_refining_two_smoothCharts
       (twoFibreProductSquareAlgebraicStacks B S hS f f').snd P eP z u' (by rw [hz]; exact hzeta')
 
 end AlgebraicGeometry.Stack
+end Stacks

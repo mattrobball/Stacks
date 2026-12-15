@@ -60,39 +60,39 @@ variable (k : Type u) [Field k]
 section Opens
 
 /-- The complement of the origin in `Spec k[x, y]`, as an open subset. -/
-abbrev puncturedPlaneOpen : (affinePlane k).Opens := (puncturedAffinePlaneOf k).U
+abbrev puncturedPlaneOpen : (AlgebraicGeometry.affinePlane k).Opens := (AlgebraicGeometry.puncturedAffinePlaneOf k).U
 
 /-- The punctured plane over `k`. -/
 abbrev puncturedPlane : Scheme.{u} := (puncturedPlaneOpen k).toScheme
 
 /-- The punctured plane is quasi-compact. -/
 instance puncturedPlane_compactSpace : CompactSpace (puncturedPlane k) :=
-  PuncturedAffinePlane.compactSpace (puncturedAffinePlaneOf k)
+  AlgebraicGeometry.PuncturedAffinePlane.compactSpace (AlgebraicGeometry.puncturedAffinePlaneOf k)
 
 /-- The punctured plane is nonempty. -/
 instance puncturedPlane_nonempty : Nonempty (puncturedPlane k) :=
-  PuncturedAffinePlane.nonempty (puncturedAffinePlaneOf k)
+  AlgebraicGeometry.PuncturedAffinePlane.nonempty (AlgebraicGeometry.puncturedAffinePlaneOf k)
 
 /-- The punctured plane is integral. -/
-instance puncturedPlane_isIntegral : IsIntegral (puncturedPlane k) :=
-  PuncturedAffinePlane.isIntegral (puncturedAffinePlaneOf k)
+instance puncturedPlane_isIntegral : AlgebraicGeometry.IsIntegral (puncturedPlane k) :=
+  AlgebraicGeometry.PuncturedAffinePlane.isIntegral (AlgebraicGeometry.puncturedAffinePlaneOf k)
 
 /-- The punctured plane is quasi-affine. -/
 instance puncturedPlane_isQuasiAffine : (puncturedPlane k).IsQuasiAffine :=
-  PuncturedAffinePlane.isQuasiAffine (puncturedAffinePlaneOf k)
+  AlgebraicGeometry.PuncturedAffinePlane.isQuasiAffine (AlgebraicGeometry.puncturedAffinePlaneOf k)
 
 /-- The standard open of `Spec k[x, y]` on which `(x + y)(x + y³)` is invertible. It contains
 both punctured coordinate axes. -/
-abbrev pinchingAffineOpen : (affinePlane k).Opens :=
+abbrev pinchingAffineOpen : (AlgebraicGeometry.affinePlane k).Opens :=
   PrimeSpectrum.basicOpen (pinchingDenominator k)
 
 /-- Where `x + y` is invertible, at least one of `x` and `y` is. -/
 theorem basicOpen_sum_le_puncturedPlaneOpen :
-    (PrimeSpectrum.basicOpen (MvPolynomial.X 0 + MvPolynomial.X 1 : affinePlaneRing k) :
-      (affinePlane k).Opens) ≤ puncturedPlaneOpen k := by
+    (PrimeSpectrum.basicOpen (MvPolynomial.X 0 + MvPolynomial.X 1 : AlgebraicGeometry.affinePlaneRing k) :
+      (AlgebraicGeometry.affinePlane k).Opens) ≤ puncturedPlaneOpen k := by
   intro z hz
   rw [PrimeSpectrum.mem_basicOpen] at hz
-  simp only [puncturedPlaneOpen, puncturedAffinePlaneOf_U, Opens.mem_sup,
+  simp only [puncturedPlaneOpen, AlgebraicGeometry.puncturedAffinePlaneOf_U, Opens.mem_sup,
     PrimeSpectrum.mem_basicOpen]
   by_contra h
   push Not at h
@@ -112,20 +112,20 @@ section Chart
 /-- The identification of the chart `D((x + y)(x + y³))` with the spectrum of its coordinate
 ring. -/
 def pinchingChartIso : (pinchingAffineOpen k).toScheme ≅ Spec (.of (pinchingRing k)) :=
-  basicOpenIsoSpecAway (R := .of (affinePlaneRing k)) (pinchingDenominator k)
+  basicOpenIsoSpecAway (R := .of (AlgebraicGeometry.affinePlaneRing k)) (pinchingDenominator k)
 
 /-- The chart, read as a morphism into the affine plane, is the
 spectrum of the localization map. -/
 theorem pinchingChartIso_inv_ι :
     (pinchingChartIso k).inv ≫ (pinchingAffineOpen k).ι =
-      Spec.map (CommRingCat.ofHom (algebraMap (affinePlaneRing k) (pinchingRing k))) := by
-  rw [← basicOpenIsoSpecAway_hom_SpecMap (R := .of (affinePlaneRing k)) (pinchingDenominator k),
+      Spec.map (CommRingCat.ofHom (algebraMap (AlgebraicGeometry.affinePlaneRing k) (pinchingRing k))) := by
+  rw [← basicOpenIsoSpecAway_hom_SpecMap (R := .of (AlgebraicGeometry.affinePlaneRing k)) (pinchingDenominator k),
     pinchingChartIso, Iso.inv_hom_id_assoc]
 
 /-- The affine chart of the punctured plane that contains both punctured axes. -/
 def pinchingChart : Spec (.of (pinchingRing k)) ⟶ puncturedPlane k :=
   (pinchingChartIso k).inv ≫
-    (affinePlane k).homOfLE (pinchingAffineOpen_le_puncturedPlaneOpen k)
+    (AlgebraicGeometry.affinePlane k).homOfLE (pinchingAffineOpen_le_puncturedPlaneOpen k)
 
 /-- The chart is an open subscheme of the punctured plane. -/
 instance pinchingChart_isOpenImmersion : IsOpenImmersion (pinchingChart k) := by
@@ -136,7 +136,7 @@ instance pinchingChart_isOpenImmersion : IsOpenImmersion (pinchingChart k) := by
 spectrum of the localization map. -/
 theorem pinchingChart_ι :
     pinchingChart k ≫ (puncturedPlaneOpen k).ι =
-      Spec.map (CommRingCat.ofHom (algebraMap (affinePlaneRing k) (pinchingRing k))) := by
+      Spec.map (CommRingCat.ofHom (algebraMap (AlgebraicGeometry.affinePlaneRing k) (pinchingRing k))) := by
   rw [pinchingChart, Category.assoc, Scheme.homOfLE_ι, pinchingChartIso_inv_ι]
 
 end Chart
@@ -177,9 +177,9 @@ instance axesToPuncturedPlane_isPreimmersion : IsPreimmersion (axesToPuncturedPl
 /-- Both axes lie in the zero locus of `xy`. -/
 theorem axesToPuncturedPlane_mem_zeroLocus
     (z : Spec (.of (LaurentPolynomial k × LaurentPolynomial k))) :
-    (MvPolynomial.X 0 * MvPolynomial.X 1 : affinePlaneRing k) ∈
+    (MvPolynomial.X 0 * MvPolynomial.X 1 : AlgebraicGeometry.affinePlaneRing k) ∈
       ((puncturedPlaneOpen k).ι (axesToPuncturedPlane k z)).asIdeal := by
-  have h : (MvPolynomial.X 0 * MvPolynomial.X 1 : affinePlaneRing k) ∈
+  have h : (MvPolynomial.X 0 * MvPolynomial.X 1 : AlgebraicGeometry.affinePlaneRing k) ∈
       ((axesToPuncturedPlane k ≫ (puncturedPlaneOpen k).ι) z).asIdeal := by
     rw [axesToPuncturedPlane_ι]
     change (axisRestrictions k) (MvPolynomial.X 0 * MvPolynomial.X 1) ∈ z.asIdeal
@@ -193,7 +193,7 @@ abbrev pinchingChartOpen : (puncturedPlane k).Opens :=
 
 /-- The chart is an affine open of the punctured plane. -/
 theorem isAffineOpen_pinchingChartOpen : IsAffineOpen (pinchingChartOpen k) :=
-  (IsAffineOpen.Spec_basicOpen (R := .of (affinePlaneRing k))
+  (IsAffineOpen.Spec_basicOpen (R := .of (AlgebraicGeometry.affinePlaneRing k))
       (pinchingDenominator k)).preimage_of_isOpenImmersion (puncturedPlaneOpen k).ι (by
     rw [Scheme.Opens.opensRange_ι]
     exact pinchingAffineOpen_le_puncturedPlaneOpen k)
@@ -212,25 +212,25 @@ theorem axesToPuncturedPlane_mem_pinchingChartOpen
 
 /-- A point of the punctured plane at which `xy` vanishes lies in the chart: one of `x` and `y`
 vanishes there and the other does not, so both `x + y` and `x + y³` are invertible. -/
-theorem pinchingDenominator_notMem (p : PrimeSpectrum (affinePlaneRing k))
+theorem pinchingDenominator_notMem (p : PrimeSpectrum (AlgebraicGeometry.affinePlaneRing k))
     (hp : p ∈ puncturedPlaneOpen k)
-    (hxy : (MvPolynomial.X 0 * MvPolynomial.X 1 : affinePlaneRing k) ∈ p.asIdeal) :
+    (hxy : (MvPolynomial.X 0 * MvPolynomial.X 1 : AlgebraicGeometry.affinePlaneRing k) ∈ p.asIdeal) :
     pinchingDenominator k ∉ p.asIdeal := by
-  have hp' : (MvPolynomial.X 0 : affinePlaneRing k) ∉ p.asIdeal ∨
-      (MvPolynomial.X 1 : affinePlaneRing k) ∉ p.asIdeal := hp
+  have hp' : (MvPolynomial.X 0 : AlgebraicGeometry.affinePlaneRing k) ∉ p.asIdeal ∨
+      (MvPolynomial.X 1 : AlgebraicGeometry.affinePlaneRing k) ∉ p.asIdeal := hp
   have : p.asIdeal.IsPrime := p.isPrime
   have hmem : pinchingDenominator k ∈ p.asIdeal →
-      (MvPolynomial.X 0 + MvPolynomial.X 1 : affinePlaneRing k) ∈ p.asIdeal ∨
-        (MvPolynomial.X 0 + MvPolynomial.X 1 ^ 3 : affinePlaneRing k) ∈ p.asIdeal :=
+      (MvPolynomial.X 0 + MvPolynomial.X 1 : AlgebraicGeometry.affinePlaneRing k) ∈ p.asIdeal ∨
+        (MvPolynomial.X 0 + MvPolynomial.X 1 ^ 3 : AlgebraicGeometry.affinePlaneRing k) ∈ p.asIdeal :=
     fun hd => p.isPrime.mem_or_mem hd
   rcases p.isPrime.mem_or_mem hxy with hx | hy
-  · have hy : (MvPolynomial.X 1 : affinePlaneRing k) ∉ p.asIdeal :=
+  · have hy : (MvPolynomial.X 1 : AlgebraicGeometry.affinePlaneRing k) ∉ p.asIdeal :=
       hp'.resolve_left (not_not.mpr hx)
     intro hd
     rcases hmem hd with h | h
     · exact hy ((p.asIdeal.add_mem_iff_right hx).mp h)
     · exact hy (p.isPrime.mem_of_pow_mem 3 ((p.asIdeal.add_mem_iff_right hx).mp h))
-  · have hx : (MvPolynomial.X 0 : affinePlaneRing k) ∉ p.asIdeal :=
+  · have hx : (MvPolynomial.X 0 : AlgebraicGeometry.affinePlaneRing k) ∉ p.asIdeal :=
       hp'.resolve_right (not_not.mpr hy)
     intro hd
     rcases hmem hd with h | h
@@ -243,17 +243,17 @@ between the zero locus of `xy`, which is closed, and the chart, which contains t
 and inside which the axes are closed. -/
 instance axesToPuncturedPlane_isClosedImmersion :
     IsClosedImmersion (axesToPuncturedPlane k) := by
-  set V : (affinePlane k).Opens :=
-    PrimeSpectrum.basicOpen (MvPolynomial.X 0 * MvPolynomial.X 1 : affinePlaneRing k) with hV
+  set V : (AlgebraicGeometry.affinePlane k).Opens :=
+    PrimeSpectrum.basicOpen (MvPolynomial.X 0 * MvPolynomial.X 1 : AlgebraicGeometry.affinePlaneRing k) with hV
   set C : Set (puncturedPlane k) :=
     (((puncturedPlaneOpen k).ι ⁻¹ᵁ V : (puncturedPlane k).Opens) : Set (puncturedPlane k))ᶜ
     with hCdef
   have hC : IsClosed C := ((puncturedPlaneOpen k).ι ⁻¹ᵁ V).isOpen.isClosed_compl
   have hmemC (p : puncturedPlane k)
-      (hp : (MvPolynomial.X 0 * MvPolynomial.X 1 : affinePlaneRing k) ∈
+      (hp : (MvPolynomial.X 0 * MvPolynomial.X 1 : AlgebraicGeometry.affinePlaneRing k) ∈
         ((puncturedPlaneOpen k).ι p).asIdeal) : p ∈ C := fun hcon => hcon hp
   have hCmem (p : puncturedPlane k) (hp : p ∈ C) :
-      (MvPolynomial.X 0 * MvPolynomial.X 1 : affinePlaneRing k) ∈
+      (MvPolynomial.X 0 * MvPolynomial.X 1 : AlgebraicGeometry.affinePlaneRing k) ∈
         ((puncturedPlaneOpen k).ι p).asIdeal := not_not.mp hp
   apply IsClosedImmersion.of_isPreimmersion
   have hrange : Set.range (axesToPuncturedPlane k) =
@@ -261,9 +261,9 @@ instance axesToPuncturedPlane_isClosedImmersion :
     rw [← Set.range_comp]
     exact congrArg Set.range (funext fun z => Scheme.Hom.comp_apply _ _ z)
   rw [hrange]
-  refine (pinchingChart k).isOpenEmbedding.isEmbedding.isInducing
-    |>.isClosed_image_of_subset_of_subset_range
-      (axesToPinchingChart k).isClosedEmbedding.isClosed_range hC ?_ ?_
+  refine Stacks.Topology.IsInducing.isClosed_image_of_subset_of_subset_range
+    (f := fun x => pinchingChart k x) (pinchingChart k).isOpenEmbedding.isEmbedding.isInducing
+    (axesToPinchingChart k).isClosedEmbedding.isClosed_range hC ?_ ?_
   · rintro _ ⟨_, ⟨z, rfl⟩, rfl⟩
     exact hmemC _ (axesToPuncturedPlane_mem_zeroLocus k z)
   · intro p hp
@@ -275,7 +275,7 @@ instance axesToPuncturedPlane_isClosedImmersion :
     rw [Iso.hom_inv_id] at heq
     change pinchingChart k _ = p
     rw [pinchingChart, Scheme.Hom.comp_apply]
-    refine Eq.trans (congrArg ((affinePlane k).homOfLE
+    refine Eq.trans (congrArg ((AlgebraicGeometry.affinePlane k).homOfLE
       (pinchingAffineOpen_le_puncturedPlaneOpen k)) heq.symm) ?_
     exact Subtype.ext (Scheme.homOfLE_apply _ _)
 
@@ -345,7 +345,7 @@ def secondAxisToPuncturedPlane :
 restrictions to the axes is `g`. -/
 private theorem spec_map_comp_axesToPuncturedPlane_ι
     (f : LaurentPolynomial k × LaurentPolynomial k →+* LaurentPolynomial k)
-    (g : affinePlaneRing k →+* LaurentPolynomial k)
+    (g : AlgebraicGeometry.affinePlaneRing k →+* LaurentPolynomial k)
     (h : f.comp (axisRestrictions k).toRingHom = g) :
     Spec.map (CommRingCat.ofHom f) ≫ axesToPuncturedPlane k ≫ (puncturedPlaneOpen k).ι =
       Spec.map (CommRingCat.ofHom g) := by

@@ -45,13 +45,15 @@ is a monomorphism into the base.
 * [Stacks Project, Tag 05UF](https://stacks.math.columbia.edu/tag/05UF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace FreeAtGenericPointsSituation
 
@@ -84,15 +86,15 @@ theorem mem_baseRankLocus_of_condition_opens {p : ℕ} (T : Over D.S) (O : T.lef
     t ∈ D.baseRankLocus p T := by
   let g : Over.mk (O.ι ≫ T.hom) ⟶ T := Over.homMk O.ι
   have hpb := D.isPullback_transitionHom g
-  have : IsOpenImmersion (D.transitionHom g) :=
-    MorphismProperty.of_isPullback hpb.flip (inferInstanceAs (IsOpenImmersion O.ι))
+  have : AlgebraicGeometry.IsOpenImmersion (D.transitionHom g) :=
+    MorphismProperty.of_isPullback hpb.flip (inferInstanceAs (AlgebraicGeometry.IsOpenImmersion O.ι))
   have hall := (D.condition_iff_baseRankLocus_eq_univ p _).mp h
   obtain ⟨y, hy, hyt⟩ := (Set.eq_univ_iff_forall.mp hall) ⟨t, ht⟩
   refine ⟨D.transitionHom g y, ?_, ?_⟩
   · exact freeAtPointOfRank_of_isOpenImmersion (D.transitionHom g) _ y p
       (freeAtPointOfRank_of_moduleIso (D.transitionModuleIso g).symm hy)
   · have hw := congrArg (fun k : _ ⟶ T.left ↦ k.base y) (D.transitionHom_comp_snd g)
-    simp only [Scheme.Hom.comp_base, TopCat.comp_app] at hw
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app] at hw
     change (D.baseChangeMap T).base (D.transitionHom g y) = t
     rw [hw]
     change O.ι.base ((D.baseChangeMap _).base y) = t
@@ -122,21 +124,21 @@ of dimension `d`, the morphism is quasi-compact and quasi-separated and the modu
 presentation, then the base change of the module to a scheme `T` over the base is flat over `T` in
 dimensions `≥ d` exactly when every point of `T` lies in the image of the locus where the
 pulled-back module is free of some rank. -/
-theorem baseChangeFlatInDimensionsGE_iff [QuasiCompact D.f] [QuasiSeparated D.f]
+theorem baseChangeFlatInDimensionsGE_iff [AlgebraicGeometry.QuasiCompact D.f] [AlgebraicGeometry.QuasiSeparated D.f]
     [D.F.IsFinitePresentation] {d : ℕ} (hd : ∀ s, topologicalKrullDim (D.f.fiber s) = d)
     (T : Over D.S) :
     BaseChangeFlatInDimensionsGE D.f D.F d T ↔ ∀ t, ∃ r, t ∈ D.baseRankLocus r T := by
-  have hirr : ∀ t, GeometricallyIrreducible ((D.baseChangeMap T).fiberToSpecResidueField t) :=
-    (GeometricallyIrreducible.iff_geometricallyIrreducible_fiber _).mp
+  have hirr : ∀ t, AlgebraicGeometry.GeometricallyIrreducible ((D.baseChangeMap T).fiberToSpecResidueField t) :=
+    (AlgebraicGeometry.GeometricallyIrreducible.iff_geometricallyIrreducible_fiber _).mp
       (D.geometricallyIrreducible_baseChangeMap T)
   have hdim : RelativeDimension (D.baseChangeMap T) d := by
     intro t _
     have := D.irreducibleSpace_fiber_baseChangeMap T t
     refine ⟨TopologicalSpace.Equidimensional.of_preirreducibleSpace _, ?_⟩
-    have hsq := isPullback_fiberToSpecResidueField_of_isPullback
+    have hsq := AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback
       (IsPullback.of_hasPullback D.f T.hom) t
-    have hlft : LocallyOfFiniteType (D.f.fiberToSpecResidueField (T.hom t)) := by
-      change LocallyOfFiniteType (pullback.snd D.f (D.S.fromSpecResidueField (T.hom t)))
+    have hlft : AlgebraicGeometry.LocallyOfFiniteType (D.f.fiberToSpecResidueField (T.hom t)) := by
+      change AlgebraicGeometry.LocallyOfFiniteType (pullback.snd D.f (D.S.fromSpecResidueField (T.hom t)))
       infer_instance
     exact (@topologicalKrullDim_eq_of_isPullback_of_subsingleton _ _ _ _ _ _ _ _ hsq hlft _ _
       _).trans (hd _)
@@ -156,14 +158,14 @@ theorem baseChangeFlatInDimensionsGE_iff [QuasiCompact D.f] [QuasiSeparated D.f]
     exact ⟨r, (D.mem_baseRankLocus_iff r T t).mp hr ξ hξ⟩
 
 /-- A morphism into a coproduct of schemes factors, near each point, through one summand. -/
-theorem _root_.AlgebraicGeometry.Scheme.exists_opens_lift_sigmaι {ι : Type u}
-    (X : ι → Scheme.{u}) {T : Scheme.{u}} (a : T ⟶ ∐ X) (t : T) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.exists_opens_lift_sigmaι {ι : Type u}
+    (X : ι → AlgebraicGeometry.Scheme.{u}) {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ ∐ X) (t : T) :
     ∃ (p : ι) (O : T.Opens) (_ : t ∈ O) (b : O.toScheme ⟶ X p), b ≫ Sigma.ι X p = O.ι ≫ a := by
-  obtain ⟨⟨p, w⟩, hw⟩ := (sigmaMk X).surjective (a t)
-  have hp : a t ∈ (Sigma.ι X p).opensRange := ⟨w, (sigmaMk_mk X p w).symm.trans hw⟩
+  obtain ⟨⟨p, w⟩, hw⟩ := (AlgebraicGeometry.sigmaMk X).surjective (a t)
+  have hp : a t ∈ (Sigma.ι X p).opensRange := ⟨w, (AlgebraicGeometry.sigmaMk_mk X p w).symm.trans hw⟩
   let O : T.Opens := a ⁻¹ᵁ (Sigma.ι X p).opensRange
-  refine ⟨p, O, hp, IsOpenImmersion.lift (Sigma.ι X p) (O.ι ≫ a) ?_,
-    IsOpenImmersion.lift_fac _ _ _⟩
+  refine ⟨p, O, hp, AlgebraicGeometry.IsOpenImmersion.lift (Sigma.ι X p) (O.ι ≫ a) ?_,
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
   rintro _ ⟨o, rfl⟩
   exact o.property
 
@@ -172,8 +174,8 @@ coproduct agreeing over the base land, near each point, in summands of the same 
 rank at a point is determined, and each summand is a monomorphism into the base. -/
 theorem mono_sigmaDesc_of_factorizationCriterion {B : ℕ} (W : ULift.{u} (Fin (B + 1)) → Over D.S)
     [∀ p, Mono (W p).hom] (hW : ∀ p, D.FactorizationCriterion p.down.val (W p).hom) :
-    Mono (Sigma.desc fun p ↦ (W p).hom) := by
-  set i : (∐ fun p ↦ (W p).left) ⟶ D.S := Sigma.desc fun p ↦ (W p).hom
+    Mono (Limits.Sigma.desc fun p ↦ (W p).hom) := by
+  set i : (∐ fun p ↦ (W p).left) ⟶ D.S := Limits.Sigma.desc fun p ↦ (W p).hom
   have hιi : ∀ p, Sigma.ι (fun p ↦ (W p).left) p ≫ i = (W p).hom := fun p ↦
     Sigma.ι_comp_desc _ p
   refine ⟨fun {T} a b hab ↦ ?_⟩
@@ -208,17 +210,17 @@ theorem mono_sigmaDesc_of_factorizationCriterion {B : ℕ} (W : ULift.{u} (Fin (
   choose O hO hOab using key
   let 𝒰 := T.openCoverOfIsOpenCover O (IsOpenCover.of_sets (fun t ↦ (O t).isOpen)
     (Set.eq_univ_of_forall fun t ↦ Set.mem_iUnion.mpr ⟨t, hO t⟩))
-  exact Scheme.Cover.hom_ext 𝒰 _ _ fun t ↦ hOab t
+  exact AlgebraicGeometry.Scheme.Cover.hom_ext 𝒰 _ _ fun t ↦ hOab t
 
 /-- **Stacks 05UE and Stacks 05UC assembled: the case `d₁ = d` of Stacks 05UF.** Over an
 affine base, for a quasi-compact and quasi-separated family whose fibres have dimension
 `d` and a module of finite presentation, the functor `F_d` is represented by a monomorphism of
 finite presentation: the coproduct of the immersions representing the functors `H_p` for the
 finitely many ranks `p` that occur. -/
-theorem exists_mono_baseChangeFlatInDimensionsGE [IsAffine D.S] [QuasiCompact D.f]
-    [QuasiSeparated D.f] [D.F.IsFinitePresentation] {d : ℕ}
+theorem exists_mono_baseChangeFlatInDimensionsGE [AlgebraicGeometry.IsAffine D.S] [AlgebraicGeometry.QuasiCompact D.f]
+    [AlgebraicGeometry.QuasiSeparated D.f] [D.F.IsFinitePresentation] {d : ℕ}
     (hd : ∀ s, topologicalKrullDim (D.f.fiber s) = d) :
-    ∃ (Z : Scheme.{u}) (i : Z ⟶ D.S), Mono i ∧ FinitePresentation i ∧
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (i : Z ⟶ D.S), Mono i ∧ FinitePresentation i ∧
       ∀ T : Over D.S, BaseChangeFlatInDimensionsGE D.f D.F d T ↔
         ∃ g : T.left ⟶ Z, g ≫ i = T.hom := by
   obtain ⟨B, hB⟩ := D.exists_rankBound
@@ -230,23 +232,23 @@ theorem exists_mono_baseChangeFlatInDimensionsGE [IsAffine D.S] [QuasiCompact D.
     D.factorizationCriterion_of_representableBy p.down.val (hWrep p).some
   have hWfp : ∀ p, FinitePresentation (W p).hom := fun p ↦
     D.finitePresentation_hom_of_representableBy p.down.val (hWrep p).some
-  let Z : Scheme.{u} := ∐ fun p ↦ (W p).left
-  let i : Z ⟶ D.S := Sigma.desc fun p ↦ (W p).hom
+  let Z : AlgebraicGeometry.Scheme.{u} := ∐ fun p ↦ (W p).left
+  let i : Z ⟶ D.S := Limits.Sigma.desc fun p ↦ (W p).hom
   have hιi : ∀ p, Sigma.ι (fun p ↦ (W p).left) p ≫ i = (W p).hom := fun p ↦
     Sigma.ι_comp_desc _ p
   have hmono : Mono i := D.mono_sigmaDesc_of_factorizationCriterion W hWcrit
   have hcompact : CompactSpace Z := by
     have : ∀ p, CompactSpace (W p).left := fun p ↦
       have := (hWfp p).2.1
-      QuasiCompact.compactSpace_of_compactSpace (W p).hom
-    exact (sigmaMk fun p ↦ (W p).left).compactSpace
+      AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (W p).hom
+    exact (AlgebraicGeometry.sigmaMk fun p ↦ (W p).left).compactSpace
   refine ⟨Z, i, hmono, ?_, fun T ↦ ?_⟩
   · refine FinitePresentation.mk ?_ ?_ inferInstance
-    · have := HasRingHomProperty.instIsZariskiLocalAtSource (P := @LocallyOfFinitePresentation)
+    · have := AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.LocallyOfFinitePresentation)
         (Q := RingHom.FinitePresentation)
-      exact IsZariskiLocalAtSource.sigmaDesc (P := @LocallyOfFinitePresentation) fun p ↦
+      exact AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc (P := @AlgebraicGeometry.LocallyOfFinitePresentation) fun p ↦
         (hWfp p).1
-    · exact quasiCompact_of_compactSpace i
+    · exact AlgebraicGeometry.quasiCompact_of_compactSpace i
   rw [D.baseChangeFlatInDimensionsGE_iff hd]
   refine ⟨fun h ↦ ?_, fun ⟨g, hg⟩ t ↦ ?_⟩
   · have hr : ∀ t, ∃ p : ULift.{u} (Fin (B + 1)), t ∈ D.baseRankLocus p.down.val T := fun t ↦ by
@@ -274,3 +276,4 @@ end FreeAtGenericPointsSituation
 end AlgebraicGeometry
 
 end
+end Stacks

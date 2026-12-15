@@ -57,11 +57,12 @@ arrow is a genuine morphism in the homotopy category rather than a chosen chain 
 * [Stacks Project, Tag 0DIX](https://stacks.math.columbia.edu/tag/0DIX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v' u u'
 
-open CategoryTheory CategoryTheory.Functor Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Functor Limits
 open Stacks.Sheaves.RingedToposModules (extendScalars extendRestrictScalarsAdjunction
   commRingSheafMap)
 
@@ -302,9 +303,9 @@ private theorem exists_quasiIso_factorization_aux
     rw [Category.assoc, hεnat, ← Category.assoc, ← Functor.map_comp, ← hpull,
       Functor.map_comp, Category.assoc, htriangle, Category.comp_id]
   have hil₀ : i ≫ l₀ = q := hil
-  refine ⟨G, g, hg, Q.map a ≫ inv (Q.map i), ?_⟩
+  refine ⟨G, g, hg, Q.map a ≫ CategoryTheory.inv (Q.map i), ?_⟩
   change K₀ ⟶ Tcomplex.obj F at q
-  change Q.map (Tcomplex.map g) = (Q.map a ≫ inv (Q.map i)) ≫ Q.map q
+  change Q.map (Tcomplex.map g) = (Q.map a ≫ CategoryTheory.inv (Q.map i)) ≫ Q.map q
   rw [← hal₀, Functor.map_comp, ← hil₀, Functor.map_comp]
   simp [Category.assoc]
 
@@ -379,3 +380,4 @@ theorem exists_quasiIso_with_extensionOfScalars_factorization_of_hom
 end Deformation.ComplexLift
 
 end
+end Stacks

@@ -228,7 +228,7 @@ theorem adjunctionTensorMap_shiftedUnitObj_comp
           ((L.obj Z, L.obj eC) : D × D) ⟶ (L.obj Z, eD)) ≫ (ρB (L.obj Z)).hom =
         L.map (ρA Z).hom ≫ γ.app Z)
     (G : D) :
-    adjunctionTensorMap adj A B α G eC ≫
+    CategoryTheory.adjunctionTensorMap adj A B α G eC ≫
         R.map (B.map ((𝟙 G ×ₘ ν.hom) : ((G, L.obj eC) : D × D) ⟶ (G, eD)) ≫ (ρB G).hom) =
       (ρA (R.obj G)).hom ≫
         adj.homEquiv (SC.obj (R.obj G)) (SD.obj G)
@@ -244,7 +244,7 @@ theorem adjunctionTensorMap_shiftedUnitObj_comp
         ((L.obj (R.obj G), L.obj eC) : D × D) ⟶ (G, L.obj eC))), h1, Category.assoc,
       hρB (W := L.obj (R.obj G)) (W' := G) (adj.counit.app G),
       reassoc_of% (hcoh (R.obj G))]
-  unfold adjunctionTensorMap
+  unfold CategoryTheory.adjunctionTensorMap
   rw [← Adjunction.homEquiv_naturality_right, hinner, Adjunction.homEquiv_naturality_left]
 
 /-- **The projection-formula map at a shifted unit object is an isomorphism as soon as the
@@ -262,14 +262,14 @@ theorem isIso_adjunctionTensorMap_shiftedUnitObj_of_isIso_mate
     (G : D)
     (hmate : IsIso (adj.homEquiv (SC.obj (R.obj G)) (SD.obj G)
       (γ.app (R.obj G) ≫ SD.map (adj.counit.app G)))) :
-    IsIso (adjunctionTensorMap adj A B α G eC) := by
+    IsIso (CategoryTheory.adjunctionTensorMap adj A B α G eC) := by
   have : IsIso ((𝟙 G ×ₘ ν.hom) : ((G, L.obj eC) : D × D) ⟶ (G, eD)) :=
     ⟨(𝟙 G ×ₘ ν.inv), by apply Prod.ext <;> simp, by apply Prod.ext <;> simp⟩
   have : IsIso (B.map ((𝟙 G ×ₘ ν.hom) : ((G, L.obj eC) : D × D) ⟶ (G, eD)) ≫
     (ρB G).hom) := inferInstance
   have := hmate
   have h := adjunctionTensorMap_shiftedUnitObj_comp adj A B α ρA ρB γ ν hρB hcoh G
-  have h2 : adjunctionTensorMap adj A B α G eC =
+  have h2 : CategoryTheory.adjunctionTensorMap adj A B α G eC =
       ((ρA (R.obj G)).hom ≫
           adj.homEquiv (SC.obj (R.obj G)) (SD.obj G)
             (γ.app (R.obj G) ≫ SD.map (adj.counit.app G))) ≫
@@ -311,7 +311,7 @@ theorem isIso_adjunctionTensorMap_shiftedUnitObj {M : Type*} [AddGroup M]
           ((L.obj Z, L.obj eC) : D × D) ⟶ (L.obj Z, eD)) ≫ (ρB (L.obj Z)).hom =
         L.map (ρA Z).hom ≫ (L.commShiftIso a).hom.app Z)
     (G : D) :
-    IsIso (adjunctionTensorMap adj A B α G eC) := by
+    IsIso (CategoryTheory.adjunctionTensorMap adj A B α G eC) := by
   let : R.CommShift M := adj.rightAdjointCommShift M
   have : adj.CommShift M := adj.commShift_of_leftAdjoint M
   refine isIso_adjunctionTensorMap_shiftedUnitObj_of_isIso_mate adj A B α ρA ρB

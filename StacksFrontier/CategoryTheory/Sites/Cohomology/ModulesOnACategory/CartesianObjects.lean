@@ -75,7 +75,7 @@ universes the dependency determines, and none of them is a choice made in this f
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open CochainComplex.DerivedExtensionScalars
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
 open Stacks.DerivedCategoryComparisons (mapDerivedCategoryIsoOfNatIso mapDerivedCategoryCompIso
   mapDerivedCategoryCompIso_inv_app_Q)
 

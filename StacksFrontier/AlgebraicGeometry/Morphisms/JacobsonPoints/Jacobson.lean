@@ -44,7 +44,9 @@ cut out by the complement of the closed point.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory
 
@@ -64,14 +66,14 @@ add_to_ega "IV 10.7.1" "1°, partial" AlgebraicGeometry.LocallyOfFiniteType.jaco
   ega "IV 10.4.7" "base = Spec Z",
   ega "IV 10.4.6" "over Z",
   ega "IV 10.4.9" "over Z", ega "IV 10.7.1" "1° over Z"]
-theorem jacobsonSpace_of_locallyOfFiniteType_over_integers {X : Scheme.{u}}
-    (f : X ⟶ ⊤_ Scheme.{u}) [LocallyOfFiniteType f] : JacobsonSpace X := by
+theorem jacobsonSpace_of_locallyOfFiniteType_over_integers {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ ⊤_ AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.LocallyOfFiniteType f] : JacobsonSpace X := by
   have : IsJacobsonRing (ULift.{u} ℤ) :=
     (isJacobsonRing_iso (ULift.ringEquiv : ULift.{u} ℤ ≃+* ℤ)).mpr int_isJacobsonRing
-  have : JacobsonSpace (⊤_ Scheme.{u}) :=
-    JacobsonSpace.of_isClosedEmbedding (Scheme.homeoOfIso
-      (Limits.terminalIsTerminal.uniqueUpToIso specULiftZIsTerminal)).isClosedEmbedding
-  exact LocallyOfFiniteType.jacobsonSpace f
+  have : JacobsonSpace (⊤_ AlgebraicGeometry.Scheme.{u}) :=
+    JacobsonSpace.of_isClosedEmbedding (AlgebraicGeometry.Scheme.homeoOfIso
+      (Limits.terminalIsTerminal.uniqueUpToIso AlgebraicGeometry.specULiftZIsTerminal)).isClosedEmbedding
+  exact AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace f
 
 /-- A scheme locally of finite type over a one-dimensional Noetherian domain with infinitely
 many prime ideals is Jacobson. -/
@@ -81,7 +83,7 @@ many prime ideals is Jacobson. -/
 theorem jacobsonSpace_of_locallyOfFiniteType_over_oneDimensionalNoetherianDomain
     (A : Type u) [CommRing A] [IsDomain A] [IsNoetherianRing A]
     (hdim : ringKrullDim A = 1) (hprimes : {p : Ideal A | p.IsPrime}.Infinite)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f] :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType f] :
     JacobsonSpace X := by
   have : FiniteRingKrullDim A :=
     (finiteRingKrullDim_iff_ne_bot_and_top).2 ⟨by norm_num [hdim], by
@@ -99,7 +101,7 @@ theorem jacobsonSpace_of_locallyOfFiniteType_over_oneDimensionalNoetherianDomain
         rw [hdim]
         exact_mod_cast (show 1 ≤ p.height from by
           simpa using Ideal.height_add_one_le_of_lt_of_isPrime (bot_lt_iff_ne_bot.mpr hp0)))
-  exact LocallyOfFiniteType.jacobsonSpace f
+  exact AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace f
 
 /-- The punctured spectrum `Spec R \ {𝔪}` of a Noetherian local ring `R` is a Jacobson
 scheme. -/
@@ -116,8 +118,9 @@ Jacobson. -/
   ega "IV 10.4.7" "punctured spectrum base", ega "IV 10.5.7" "special case"]
 theorem jacobsonSpace_of_locallyOfFiniteType_over_puncturedSpectrum
     (R : Type u) [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
-    {X : Scheme.{u}} (f : X ⟶ (Stacks.Divisors.puncturedSpectrum R).toScheme)
-    [LocallyOfFiniteType f] : JacobsonSpace X :=
-  LocallyOfFiniteType.jacobsonSpace f
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ (Stacks.Divisors.puncturedSpectrum R).toScheme)
+    [AlgebraicGeometry.LocallyOfFiniteType f] : JacobsonSpace X :=
+  AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace f
 
 end AlgebraicGeometry
+end Stacks

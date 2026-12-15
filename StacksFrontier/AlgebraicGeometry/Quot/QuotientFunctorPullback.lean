@@ -77,18 +77,20 @@ presentation.
 * [Stacks Project, Tag 08JT](https://stacks.math.columbia.edu/tag/08JT)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The inverse image of `𝒪`-modules along any morphism of algebraic spaces preserves
 epimorphisms. -/
@@ -160,12 +162,12 @@ def quotientPullbackProjection {T' T : SchemesOver D.Y} (h : T' ⟶ T)
     (K : Subobject (D.baseChangeModule T)) :
     D.baseChangeModule T' ⟶
       (modulePullback B S hS (D.relativeMap h)).obj (D.quotientModule T K) :=
-  Functor.conjQuotientProjection (D.baseChangeComparison h) K
+  CategoryTheory.Functor.conjQuotientProjection (D.baseChangeComparison h) K
 
 /-- The projection onto the pulled-back quotient is an epimorphism. -/
 instance epi_quotientPullbackProjection {T' T : SchemesOver D.Y} (h : T' ⟶ T)
     (K : Subobject (D.baseChangeModule T)) : Epi (D.quotientPullbackProjection h K) :=
-  Functor.epi_conjQuotientProjection _ _
+  CategoryTheory.Functor.epi_conjQuotientProjection _ _
 
 /-- The pullback of a quotient of `F_T` along a morphism `h : T' ⟶ T` of test schemes,
 `Q ↦ (X_{T'} ⟶ X_T)^*Q`, recorded by its kernel. -/
@@ -173,7 +175,7 @@ instance epi_quotientPullbackProjection {T' T : SchemesOver D.Y} (h : T' ⟶ T)
 T' ⟶ T of test schemes over Y"]
 def quotientPullback {T' T : SchemesOver D.Y} (h : T' ⟶ T)
     (K : Subobject (D.baseChangeModule T)) : Subobject (D.baseChangeModule T') :=
-  Functor.conjSubobject (D.baseChangeComparison h) K
+  CategoryTheory.Functor.conjSubobject (D.baseChangeComparison h) K
 
 /-- The pulled-back quotient is the inverse image of the quotient: the quotient of
 `F_{T'}` by `quotientPullback h K` is `(X_{T'} ⟶ X_T)^*(F_T/K)`. -/
@@ -181,7 +183,7 @@ def quotientPullbackCokernelIso {T' T : SchemesOver D.Y} (h : T' ⟶ T)
     (K : Subobject (D.baseChangeModule T)) :
     D.quotientModule T' (D.quotientPullback h K) ≅
       (modulePullback B S hS (D.relativeMap h)).obj (D.quotientModule T K) :=
-  Functor.conjSubobjectCokernelIso (D.baseChangeComparison h) K
+  CategoryTheory.Functor.conjSubobjectCokernelIso (D.baseChangeComparison h) K
 
 /-- The projection onto the quotient by the pulled-back subobject is the projection onto the
 inverse image of the quotient. -/
@@ -189,19 +191,19 @@ theorem quotientProjection_comp_quotientPullbackCokernelIso_hom {T' T : SchemesO
     (h : T' ⟶ T) (K : Subobject (D.baseChangeModule T)) :
     D.quotientProjection T' (D.quotientPullback h K) ≫
         (D.quotientPullbackCokernelIso h K).hom = D.quotientPullbackProjection h K :=
-  Functor.cokernel_π_comp_conjSubobjectCokernelIso_hom (D.baseChangeComparison h) K
+  CategoryTheory.Functor.cokernel_π_comp_conjSubobjectCokernelIso_hom (D.baseChangeComparison h) K
 
 /-- Pullback of quotients along the identity of a test scheme is the identity. -/
 theorem quotientPullback_id (hc : ModulePushforwardCoherence B S hS) (T : SchemesOver D.Y)
     (K : Subobject (D.baseChangeModule T)) : D.quotientPullback (𝟙 T) K = K :=
-  Functor.conjSubobject_id _ _ (D.baseChangeComparison_id hc T) K
+  CategoryTheory.Functor.conjSubobject_id _ _ (D.baseChangeComparison_id hc T) K
 
 /-- Pullback of quotients is compatible with composition of morphisms of test schemes. -/
 theorem quotientPullback_comp (hc : ModulePushforwardCoherence B S hS)
     {T'' T' T : SchemesOver D.Y} (h : T'' ⟶ T') (k : T' ⟶ T)
     (K : Subobject (D.baseChangeModule T)) :
     D.quotientPullback (h ≫ k) K = D.quotientPullback h (D.quotientPullback k K) :=
-  Functor.conjSubobject_comp (D.baseChangeComparison k) (D.baseChangeComparison h)
+  CategoryTheory.Functor.conjSubobject_comp (D.baseChangeComparison k) (D.baseChangeComparison h)
     (D.baseChangeComparison (h ≫ k))
     (modulePullbackTriangle B S hS (baseChangeMap_comp D.f h k).symm)
     (D.baseChangeComparison_comp hc h k) K
@@ -213,7 +215,7 @@ flat over `T'`. -/
 def PullbackPreservesFlatOver : Prop :=
   ∀ {T' T : SchemesOver D.Y} (h : T' ⟶ T)
     (Q : Modules.{u, u} B S hS (D.space T).obj (D.space T).property),
-      Q.IsQuasicoherentOnSite →
+      (SheafOfModules.IsQuasicoherentOnSite Q) →
         IsFlatOver B S hS (D.space T).property (D.projection T).hom Q →
           IsFlatOver B S hS (D.space T').property (D.projection T').hom
             ((modulePullback B S hS (D.relativeMap h)).obj Q)
@@ -231,8 +233,8 @@ presentation. -/
 def PullbackPreservesFinitePresentation : Prop :=
   ∀ {T' T : SchemesOver D.Y} (h : T' ⟶ T)
     (Q : Modules.{u, u} B S hS (D.space T).obj (D.space T).property),
-      Q.IsFinitePresentationOnSite →
-        ((modulePullback B S hS (D.relativeMap h)).obj Q).IsFinitePresentationOnSite
+      (SheafOfModules.IsFinitePresentationOnSite Q) →
+        (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS (D.relativeMap h)).obj Q))
 
 /-- The quotient by the pullback of a subobject in `Q_{F/X/Y}(T)` is flat over `T'`. -/
 private theorem isFlatOver_quotientModule_quotientPullback {T' T : SchemesOver D.Y} (h : T' ⟶ T)
@@ -277,14 +279,14 @@ theorem pullbackPreservesFinitePresentation : D.PullbackPreservesFinitePresentat
 /-- The pullback of a quotient of `F_T` of finite presentation is of finite presentation. -/
 theorem isFinitePresentationOnSite_quotientPullback {T' T : SchemesOver D.Y} (h : T' ⟶ T)
     (K : Subobject (D.baseChangeModule T)) (hK : K ∈ D.finitePresentationQuotients T) :
-    (D.quotientModule T' (D.quotientPullback h K)).IsFinitePresentationOnSite :=
+    (SheafOfModules.IsFinitePresentationOnSite (D.quotientModule T' (D.quotientPullback h K))) :=
   SheafOfModules.IsFinitePresentationOnSite.of_iso (D.quotientPullbackCokernelIso h K).symm
     (D.pullbackPreservesFinitePresentation h (D.quotientModule T K) hK.2)
 
 /-- The pullback of a quotient of `F_T` of finite presentation is quasi-coherent. -/
 theorem isQuasicoherentOnSite_quotientPullback {T' T : SchemesOver D.Y} (h : T' ⟶ T)
     (K : Subobject (D.baseChangeModule T)) (hK : K ∈ D.finitePresentationQuotients T) :
-    (D.quotientModule T' (D.quotientPullback h K)).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (D.quotientModule T' (D.quotientPullback h K))) :=
   have := D.isFinitePresentationOnSite_quotientPullback h K hK
   inferInstance
 
@@ -365,3 +367,4 @@ end QuotientSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -23,7 +23,8 @@ when `c` is the prescribed class of some extension.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 namespace CategoryTheory.Pretriangulated
 
@@ -63,6 +64,7 @@ theorem shiftedHom_comp_eq_zero_iff_exists (T : Triangle 𝒯) (hT : T ∈ distT
 end CategoryTheory.Pretriangulated
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {𝒞 : Type*} [Category 𝒞] [Abelian 𝒞] [HasDerivedCategory 𝒞]
 
@@ -71,59 +73,60 @@ variable {𝒞 : Type*} [Category 𝒞] [Abelian 𝒞] [HasDerivedCategory 𝒞]
 `a : M ⟶ G` of objects of `𝒞` with `κ ≫ a[1] = 0` vanishes. The cone of `κ` lies in degrees
 `≤ -2`, and has no map to `G[1]`. -/
 theorem eq_zero_of_comp_shift_map_eq_zero {K : DerivedCategory 𝒞} {M G : 𝒞}
-    (κ : K ⟶ ((singleFunctor 𝒞 0).obj M)⟦(1 : ℤ)⟧) [K.IsLE (-1)]
-    (hκ : Epi ((homologyFunctor 𝒞 (-1)).map κ)) (a : M ⟶ G)
-    (ha : κ ≫ ((singleFunctor 𝒞 0).map a)⟦(1 : ℤ)⟧' = 0) : a = 0 := by
+    (κ : K ⟶ ((_root_.DerivedCategory.singleFunctor 𝒞 0).obj M)⟦(1 : ℤ)⟧) [K.IsLE (-1)]
+    (hκ : Epi ((_root_.DerivedCategory.homologyFunctor 𝒞 (-1)).map κ)) (a : M ⟶ G)
+    (ha : κ ≫ ((_root_.DerivedCategory.singleFunctor 𝒞 0).map a)⟦(1 : ℤ)⟧' = 0) : a = 0 := by
   obtain ⟨Z, v, w, hT⟩ := Pretriangulated.distinguished_cocone_triangle κ
-  have hM₁ : TStructure.t.IsLE (((singleFunctor 𝒞 0).obj M)⟦(1 : ℤ)⟧) (-1) :=
-    TStructure.t.isLE_shift _ 0 1 (-1)
-  have hG₁ : TStructure.t.IsGE (((singleFunctor 𝒞 0).obj G)⟦(1 : ℤ)⟧) (-1) :=
-    TStructure.t.isGE_shift _ 0 1 (-1)
+  have hM₁ : _root_.DerivedCategory.TStructure.t.IsLE (((_root_.DerivedCategory.singleFunctor 𝒞 0).obj M)⟦(1 : ℤ)⟧) (-1) :=
+    _root_.DerivedCategory.TStructure.t.isLE_shift _ 0 1 (-1)
+  have hG₁ : _root_.DerivedCategory.TStructure.t.IsGE (((_root_.DerivedCategory.singleFunctor 𝒞 0).obj G)⟦(1 : ℤ)⟧) (-1) :=
+    _root_.DerivedCategory.TStructure.t.isGE_shift _ 0 1 (-1)
   have hZ : Z.IsLE (-2) := by
-    rw [isLE_iff]
+    rw [_root_.DerivedCategory.isLE_iff]
     intro i hi
-    have hepi : Epi ((homologyFunctor 𝒞 i).map v) :=
-      (HomologySequence.exact₃ (Triangle.mk κ v w) hT i (i + 1)).epi_f
-        ((isZero_of_isLE K (-1) (i + 1) (by omega)).eq_of_tgt _ _)
-    have hv : (homologyFunctor 𝒞 i).map v = 0 := by
+    have hepi : Epi ((_root_.DerivedCategory.homologyFunctor 𝒞 i).map v) :=
+      (_root_.DerivedCategory.HomologySequence.exact₃ (Triangle.mk κ v w) hT i (i + 1)).epi_f
+        ((_root_.DerivedCategory.isZero_of_isLE K (-1) (i + 1) (by omega)).eq_of_tgt _ _)
+    have hv : (_root_.DerivedCategory.homologyFunctor 𝒞 i).map v = 0 := by
       obtain rfl | hi' := eq_or_ne i (-1)
-      · rw [← cancel_epi ((homologyFunctor 𝒞 (-1)).map κ), ← Functor.map_comp,
+      · rw [← cancel_epi ((_root_.DerivedCategory.homologyFunctor 𝒞 (-1)).map κ), ← Functor.map_comp,
           show κ ≫ v = 0 from comp_distTriang_mor_zero₁₂ _ hT, Functor.map_zero, comp_zero]
-      · exact (isZero_of_isLE _ (-1) i (by omega)).eq_of_src _ _
+      · exact (_root_.DerivedCategory.isZero_of_isLE _ (-1) i (by omega)).eq_of_src _ _
     rw [hv] at hepi
-    exact IsZero.of_epi_zero ((homologyFunctor 𝒞 i).obj (((singleFunctor 𝒞 0).obj M)⟦(1 : ℤ)⟧))
-      ((homologyFunctor 𝒞 i).obj Z)
+    exact IsZero.of_epi_zero ((_root_.DerivedCategory.homologyFunctor 𝒞 i).obj (((_root_.DerivedCategory.singleFunctor 𝒞 0).obj M)⟦(1 : ℤ)⟧))
+      ((_root_.DerivedCategory.homologyFunctor 𝒞 i).obj Z)
   obtain ⟨y, hy⟩ := Triangle.yoneda_exact₂ (Triangle.mk κ v w) hT
-    (((singleFunctor 𝒞 0).map a)⟦(1 : ℤ)⟧') ha
-  rw [TStructure.t.zero_of_isLE_of_isGE y (-2) (-1) (by omega) hZ hG₁, comp_zero] at hy
-  exact (singleFunctor 𝒞 0).map_eq_zero_iff.1
+    (((_root_.DerivedCategory.singleFunctor 𝒞 0).map a)⟦(1 : ℤ)⟧') ha
+  rw [_root_.DerivedCategory.TStructure.t.zero_of_isLE_of_isGE y (-2) (-1) (by omega) hZ hG₁, comp_zero] at hy
+  exact (_root_.DerivedCategory.singleFunctor 𝒞 0).map_eq_zero_iff.1
     ((shiftFunctor (DerivedCategory 𝒞) (1 : ℤ)).map_eq_zero_iff.1 hy)
 
 /-- **A complex in degrees `≤ 0` mapping isomorphically on `H⁰` to a complex isomorphic in the
 derived category to an object placed in degree `-1` lies in degrees `≤ -1`.** -/
 theorem isLE_negOne_Q_obj_of_iso {D N : CochainComplex 𝒞 ℤ} {M : 𝒞} (π : D ⟶ N)
-    (I : Q.obj ((HomologicalComplex.single 𝒞 (ComplexShape.up ℤ) (-1)).obj M) ≅ Q.obj N)
+    (I : _root_.DerivedCategory.Q.obj ((HomologicalComplex.single 𝒞 (ComplexShape.up ℤ) (-1)).obj M) ≅ _root_.DerivedCategory.Q.obj N)
     (hπ : IsIso (HomologicalComplex.homologyMap π 0)) (hD : ∀ i : ℤ, 0 < i → IsZero (D.X i)) :
-    (Q.obj D).IsLE (-1) := by
-  rw [isLE_Q_obj_iff, CochainComplex.isLE_iff]
+    (_root_.DerivedCategory.Q.obj D).IsLE (-1) := by
+  rw [_root_.DerivedCategory.isLE_Q_obj_iff, CochainComplex.isLE_iff]
   intro i hi
   obtain rfl | h₀ := eq_or_ne i 0
   · rw [HomologicalComplex.exactAt_iff_isZero_homology]
     refine (asIso (HomologicalComplex.homologyMap π 0)).isZero_iff.2 ?_
-    refine ((homologyFunctorFactors 𝒞 0).app N).isZero_iff.1 ?_
-    refine ((homologyFunctor 𝒞 0).mapIso I).isZero_iff.1 ?_
-    refine ((homologyFunctorFactors 𝒞 0).app _).isZero_iff.2 ?_
+    refine ((_root_.DerivedCategory.homologyFunctorFactors 𝒞 0).app N).isZero_iff.1 ?_
+    refine ((_root_.DerivedCategory.homologyFunctor 𝒞 0).mapIso I).isZero_iff.1 ?_
+    refine ((_root_.DerivedCategory.homologyFunctorFactors 𝒞 0).app _).isZero_iff.2 ?_
     exact HomologicalComplex.isZero_single_obj_homology _ _ _ _ (by decide)
   · exact HomologicalComplex.ExactAt.of_isZero (hD i (by omega))
 
 /-- **The composite `Q D ⟶ Q N ≅ Y` is an isomorphism on `H^n`** when the first map is. -/
 theorem isIso_homologyFunctor_map_Q_map_comp_iso_inv {D N : CochainComplex 𝒞 ℤ}
-    {Y : DerivedCategory 𝒞} (π : D ⟶ N) (I : Y ≅ Q.obj N) (n : ℤ)
+    {Y : DerivedCategory 𝒞} (π : D ⟶ N) (I : Y ≅ _root_.DerivedCategory.Q.obj N) (n : ℤ)
     (hπ : IsIso (HomologicalComplex.homologyMap π n)) :
-    IsIso ((homologyFunctor 𝒞 n).map (Q.map π ≫ I.inv)) := by
-  have : IsIso ((homologyFunctor 𝒞 n).map (Q.map π)) :=
-    (NatIso.isIso_map_iff (homologyFunctorFactors 𝒞 n) π).2 hπ
+    IsIso ((_root_.DerivedCategory.homologyFunctor 𝒞 n).map (_root_.DerivedCategory.Q.map π ≫ I.inv)) := by
+  have : IsIso ((_root_.DerivedCategory.homologyFunctor 𝒞 n).map (_root_.DerivedCategory.Q.map π)) :=
+    (NatIso.isIso_map_iff (_root_.DerivedCategory.homologyFunctorFactors 𝒞 n) π).2 hπ
   rw [Functor.map_comp]
   infer_instance
 
 end DerivedCategory
+end Stacks

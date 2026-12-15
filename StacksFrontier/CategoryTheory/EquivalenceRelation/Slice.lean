@@ -30,6 +30,7 @@ the conclusion is the propositional `CategoryTheory.IsEquivalenceRelation` rathe
 happens to carry.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -92,3 +93,4 @@ theorem isEquivalenceRelation_of_left {R U : Over S} (p₁ p₂ : R ⟶ U)
 end CategoryTheory
 
 end
+end Stacks

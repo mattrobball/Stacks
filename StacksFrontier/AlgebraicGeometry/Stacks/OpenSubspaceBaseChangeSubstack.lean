@@ -34,15 +34,17 @@ then the full subcategory is an open substack of `𝒳` in the sense of **Stacks
 * [Stacks Project, Tag 05UM](https://stacks.math.columbia.edu/tag/05UM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS) {P : ObjectProperty 𝒳.val.val.obj}
   (hP : ∀ {a b : 𝒳.val.val.obj}, (a ⟶ b) → P b → P a)
   (hopen : ∀ (V : BigFppfOver B S hS)
@@ -64,7 +66,7 @@ algebraic stack. -/
 theorem isAlgebraicStack_fullSubcategoryBased_of_isOpenSubspace :
     IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒳 P) :=
   isAlgebraicStack_source_of_isRepresentableByAlgebraicSpaces.{u, w} B S hS
-    (𝒳 := CatFiberedInGroupoids.mk (fullSubcategoryBased 𝒳 P)
+    (𝒳 := CategoryTheory.CatFiberedInGroupoids.mk (fullSubcategoryBased 𝒳 P)
       (isFiberedInGroupoids_fullSubcategoryBased 𝒳 hP))
     (𝒴 := 𝒳.val)
     (Bicategory.InducedBicategory.mkHom (fullSubcategoryBasedInclusion 𝒳 P))
@@ -120,13 +122,13 @@ theorem prop_of_hom_of_isFieldObject {r c : 𝒳.val.val.obj}
   have hfib := 𝒳.val.property
   set V := p.obj c
   obtain ⟨z, hz, ξ, hξ⟩ := StacksRepresentableCFG.exists_pointOverMap_of_obj p hfib V c rfl
-  have hT' : (Over.map V.hom).obj (Over.mk (𝟙 V.left)) = V := Functor.overMap_obj_mkId V
+  have hT' : (Over.map V.hom).obj (Over.mk (𝟙 V.left)) = V := CategoryTheory.Functor.overMap_obj_mkId V
   let t : p.obj r ⟶ V := p.map m
   let a : BigFppfOver B V.left.obj V.left.property := Over.mk t.left
   let ta : a ⟶ Over.mk (𝟙 V.left) := Over.homMk t.left (Category.comp_id _)
   have hlift : p.IsHomLift ((Over.map V.hom).map ta ≫ eqToHom hT') (z.map ta ≫ ξ.hom) := by
     have : p.IsHomLift ((Over.map V.hom).map ta) (z.map ta) :=
-      Functor.isHomLift_map_of_comp_eq hz ((Over.map V.hom).map ta) ta
+      CategoryTheory.Functor.isHomLift_map_of_comp_eq hz ((Over.map V.hom).map ta) ta
     have := hξ
     infer_instance
   let e : (Over.map V.hom).obj a ⟶ p.obj r := Over.homMk (𝟙 _) (by
@@ -176,3 +178,4 @@ theorem prop_of_mem_pointSet_openSubstackOfIsOpenSubspace (q : FieldValuedPoint 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

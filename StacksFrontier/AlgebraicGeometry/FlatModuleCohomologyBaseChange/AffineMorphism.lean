@@ -71,7 +71,7 @@ conditions is automatic.
 universe u
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
 namespace Stacks.AlgebraicGeometry.ModuleBaseChange
@@ -139,7 +139,7 @@ theorem rightAcyclic_totalCoefficients_of_isAffineHom (H : IsPullback g' f' f g)
     [AlgebraicGeometry.IsAffineHom f]
     (G : SheafOfModules.{u} (structureSheafRing S'.toRingedSpace)) [G.IsQuasicoherent]
     (F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) [F.IsQuasicoherent] :
-    (modulePushforward f'.toLRSHom.toShHom).rightAcyclic ((totalCoefficients g' f' G).obj F) := by
+    (CategoryTheory.Functor.rightAcyclic (modulePushforward f'.toLRSHom.toShHom) ((totalCoefficients g' f' G).obj F)) := by
   have := isAffineHom_of_isPullback H
   have := isQuasicoherent_totalCoefficients_obj g' f' G F
   have := isQuasicoherent_schemeModules ((totalCoefficients g' f' G).obj F)
@@ -168,7 +168,7 @@ theorem isIso_degreewiseComparison_app_of_isAffineHom (H : IsPullback g' f' f g)
     (i : ℕ) :
     IsIso ((degreewiseComparison H G hG i).app F) := by
   have hFsm := isQuasicoherent_schemeModules F
-  have hFac : (modulePushforward f.toLRSHom.toShHom).rightAcyclic F :=
+  have hFac : (CategoryTheory.Functor.rightAcyclic (modulePushforward f.toLRSHom.toShHom) F) :=
     AlgebraicGeometry.rightAcyclic_pushforward_of_isAffineHom f F
   have hz : ∀ n : ℤ, n ≠ 0 → IsZero (((HomotopyCategory.Plus.singleFunctor
       (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) 0).obj F).obj.as.X n) :=
@@ -176,14 +176,14 @@ theorem isIso_degreewiseComparison_app_of_isAffineHom (H : IsPullback g' f' f g)
   refine isIso_degreewiseComparison_app_of_degreewise H G hG F
     ((HomotopyCategory.Plus.singleFunctor
       (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) 0).obj F)
-    ((Functor.singleFunctorPlusIsoCompQh
+    ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh
       (A := SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) 0).app F).symm ?_ ?_ ?_ i
-  · refine Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _ fun n => ?_
+  · refine CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _ fun n => ?_
     rcases eq_or_ne n 0 with rfl | hn
-    · exact (modulePushforward f.toLRSHom.toShHom).rightAcyclic.prop_of_iso
+    · exact (CategoryTheory.Functor.rightAcyclic (modulePushforward f.toLRSHom.toShHom)).prop_of_iso
         (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 F).symm hFac
     · have := (hz n hn).injective
-      exact Functor.rightAcyclic_of_injective _ _
+      exact CategoryTheory.Functor.rightAcyclic_of_injective _ _
   · intro n
     rcases eq_or_ne n 0 with rfl | hn
     · exact (CategoryTheory.NatTrans.isIso_app_iff_of_iso (underivedComparison H.w G)
@@ -192,12 +192,12 @@ theorem isIso_degreewiseComparison_app_of_isAffineHom (H : IsPullback g' f' f g)
     · exact isIso_of_isZero (Functor.map_isZero _ (hz n hn)) (Functor.map_isZero _ (hz n hn)) _
   · intro n
     rcases eq_or_ne n 0 with rfl | hn
-    · exact (modulePushforward f'.toLRSHom.toShHom).rightAcyclic.prop_of_iso
+    · exact (CategoryTheory.Functor.rightAcyclic (modulePushforward f'.toLRSHom.toShHom)).prop_of_iso
         ((totalCoefficients g' f' G).mapIso
           (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 F).symm)
         (rightAcyclic_totalCoefficients_of_isAffineHom H G F)
     · have := (Functor.map_isZero (totalCoefficients g' f' G) (hz n hn)).injective
-      exact Functor.rightAcyclic_of_injective _ _
+      exact CategoryTheory.Functor.rightAcyclic_of_injective _ _
 
 end Stacks.AlgebraicGeometry.ModuleBaseChange
 

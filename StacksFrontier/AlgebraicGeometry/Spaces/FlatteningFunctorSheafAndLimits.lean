@@ -194,27 +194,29 @@ the schemes here is pinned by the big fppf site.
 * [Stacks Project, Tag 03LW](https://stacks.math.columbia.edu/tag/03LW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w w'
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace FlatnessSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The scheme of the big fppf site underlying a test scheme over `Y`, functorially. -/
-abbrev testScheme (D : FlatnessSituation.{u} B S hS) : SchemesOver D.Y ⥤ Scheme.{u} :=
+abbrev testScheme (D : FlatnessSituation.{u} B S hS) : SchemesOver D.Y ⥤ AlgebraicGeometry.Scheme.{u} :=
   CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.Y ⋙ BigFppfOver.toScheme B S hS
 
 /-- The fpqc precoverage on the test schemes over `Y`: a presieve covers when the family of
 underlying schemes is an fpqc covering. -/
 abbrev testFpqcPrecoverage (D : FlatnessSituation.{u} B S hS) :
     Precoverage (SchemesOver D.Y) :=
-  Scheme.fpqcPrecoverage.comap D.testScheme
+  AlgebraicGeometry.Scheme.fpqcPrecoverage.comap D.testScheme
 
 /-- **Stacks 0CWZ, part (1), the separatedness half of the fpqc sheaf property.** Two sections
 of `F_flat` over a test scheme which agree on the members of an fpqc covering presieve of that
@@ -298,11 +300,11 @@ private theorem isFlatOverAtGeometricPoint_baseChangeModule_of_mem_range
     (hx : x.image ∈ Set.range
       (pointsMap B S hS (baseChangeSpace D.f T').obj (baseChangeMap D.f g).hom)) :
     IsFlatOverAtGeometricPoint B S hS (baseChangeInclusion D.f T) (D.baseChangeModule T) x := by
-  have hqcT : (D.baseChangeModule T).IsQuasicoherentOnSite :=
+  have hqcT : (SheafOfModules.IsQuasicoherentOnSite (D.baseChangeModule T)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
       (baseChangeProjection D.f T) D.F D.quasicoherent
-  have hqc' : ((modulePullback B S hS (baseChangeMap D.f g)).obj
-      (D.baseChangeModule T)).IsQuasicoherentOnSite :=
+  have hqc' : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (baseChangeMap D.f g)).obj
+      (D.baseChangeModule T))) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
       (baseChangeMap D.f g) (D.baseChangeModule T) hqcT
   obtain ⟨q, hq⟩ := hx
@@ -342,7 +344,7 @@ theorem isFlatAfterBaseChange_of_jointlySurjective (D : FlatnessSituation.{u} B 
       fun i ↦ ((schemeSpaceFunctor B S hS).map (k i).left).hom)
     (hall : ∀ i, D.IsFlatAfterBaseChange (T' i)) :
     D.IsFlatAfterBaseChange T := by
-  have hqcT : (D.baseChangeModule T).IsQuasicoherentOnSite :=
+  have hqcT : (SheafOfModules.IsQuasicoherentOnSite (D.baseChangeModule T)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
       (baseChangeProjection D.f T) D.F D.quasicoherent
   refine (isFlatOver_iff_forall_isFlatOverAtGeometricPoint B S hS
@@ -366,7 +368,7 @@ and flatness of the base-changed module descends along such a family by
 @[stacks 0CWZ "part (1)"]
 theorem flatFunctor_isSheaf_fpqcTopology (D : FlatnessSituation.{u} B S hS) :
     Presheaf.IsSheaf (fpqcTopology D.Y) D.flatFunctor := by
-  rw [Presheaf.isSheaf_iff_nonempty_of_subsingleton]
+  rw [CategoryTheory.Presheaf.isSheaf_iff_nonempty_of_subsingleton]
   intro T R hR hne
   rw [D.nonempty_flatFunctor_obj_iff T]
   obtain ⟨I, T', k, hk, hcov, hjs⟩ :=
@@ -386,7 +388,7 @@ theorem flatFunctor_isSheafFor_fpqc (D : FlatnessSituation.{u} B S hS)
     Presieve.IsSheafFor D.flatFunctor R := by
   refine (D.flatFunctor_isSheafFor_iff R).mpr fun hall ↦ ?_
   refine (D.nonempty_flatFunctor_obj_iff T).1
-    ((Presheaf.isSheaf_iff_nonempty_of_subsingleton _ _).1 D.flatFunctor_isSheaf_fpqcTopology
+    ((CategoryTheory.Presheaf.isSheaf_iff_nonempty_of_subsingleton _ _).1 D.flatFunctor_isSheaf_fpqcTopology
       T (Sieve.generate R) (Precoverage.generate_mem_toGrothendieck hR) ?_)
   rintro T'' h ⟨W, a, b, hb, rfl⟩
   exact (D.nonempty_flatFunctor_obj_iff T'').2 (D.isFlatAfterBaseChange_of_hom a (hall hb))
@@ -466,8 +468,8 @@ theorem flatFunctor_limitPreserving_iff (D : FlatnessSituation.{u} B S hS) :
     LimitPreserving.{u, u, w, w', u + 1, u} D.testScheme D.flatFunctor ↔
       ∀ (I : Type (max w w')) [Category.{w'} I] [IsCofiltered I] (E : I ⥤ SchemesOver D.Y)
         (c : Cone E), IsLimit (D.testScheme.mapCone c) →
-          (∀ i, IsAffine (D.testScheme.obj (E.obj i))) →
-          IsAffine (D.testScheme.obj c.pt) →
+          (∀ i, AlgebraicGeometry.IsAffine (D.testScheme.obj (E.obj i))) →
+          AlgebraicGeometry.IsAffine (D.testScheme.obj c.pt) →
           D.IsFlatAfterBaseChange c.pt → ∃ i, D.IsFlatAfterBaseChange (E.obj i) := by
   constructor
   · intro H I _ _ E c hlim haff hpt hflat
@@ -485,3 +487,4 @@ end FlatnessSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

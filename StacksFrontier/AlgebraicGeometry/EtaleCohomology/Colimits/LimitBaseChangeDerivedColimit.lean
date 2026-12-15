@@ -64,14 +64,14 @@ comparisons is then a matter of instantiating `complexPullbackCompApp_assoc`.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme
-open CochainComplex (plusDerivedObj)
+open _root_.Stacks.CochainComplex (plusDerivedObj)
 
 universe u
 
@@ -323,7 +323,7 @@ theorem isIso_smallEtaleComplexPullbackComparison (a : ℤ) {X Y : Scheme.{u}} (
     (φ : ((smallEtalePullbackAb f).mapHomologicalComplex (ComplexShape.up ℤ)).obj F ⟶ G)
     [IsIso φ] : IsIso (smallEtaleComplexPullbackComparison a f F G φ) := by
   let : IsIso (smallEtalePullbackAb f).rightDerivedFunctorPlusUnith :=
-    (smallEtalePullbackAb f).isIso_rightDerivedFunctorPlusUnit_of_preservesHomology
+    (CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology (smallEtalePullbackAb f))
   have h1 : IsIso ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map φ) :=
     Functor.map_isIso _ _
   have : IsIso (ObjectProperty.homMk ((HomotopyCategory.quotient _ _).map φ) :
@@ -757,7 +757,7 @@ theorem isIso_smallEtaleDerivedBaseChangeAb_limit_of_cocone [IsDirected J (· �
     have hθ : ∀ j, IsIso (derivedLevelComparison f g h e fL hfL w ι hι ιY hιY hιYe G a p j) :=
       fun j => isIso_derivedLevelComparison f g h e fL hfL w ι hι ιY hιY hιYe G a p eG j
         (hstage j)
-    exact @IsSystemColimit.isIso_of_isIso_app _ _ _ _ _ _ _ _
+    exact @CategoryTheory.Limits.IsSystemColimit.isIso_of_isIso_app _ _ _ _ _ _ _ _
       (hcolT.map_of_isLeftAdjoint (smallEtaleAdjunctionAb fL))
       (fun c => by rw [← Functor.map_comp, hcocT c]) _ _ _ _ hcolY hcocY
       (derivedLevelComparison f g h e fL hfL w ι hι ιY hιY hιYe G a p) hθ

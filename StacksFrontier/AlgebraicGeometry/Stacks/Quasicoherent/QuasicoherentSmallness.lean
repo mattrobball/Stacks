@@ -61,9 +61,10 @@ rather than inlined.  Instance search for `CategoryTheory.Balanced` and
 the default heartbeat budget, while at an abstract `[Abelian C]` it is immediate.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -84,7 +85,7 @@ section FibredGroupoid
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] [EssentiallySmall.{u} 𝒳]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **`LQCoh^fbc(𝒪_𝒳)` is locally `u`-small**, for `𝒳` a category fibred in groupoids over the
 big fppf site of `S` which is essentially small at the universe `u` of the schemes.
@@ -155,3 +156,4 @@ end Stack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

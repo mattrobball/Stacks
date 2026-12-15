@@ -87,11 +87,11 @@ universe u r
 
 namespace AlgebraicGeometry.SmallEtale
 
-variable (B : BigEtaleSite.{u}) (Λ : Type r) [Ring Λ]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type r) [Ring Λ]
 
 /-- The forgetful functor from `Λ`-modules at the coefficient universe `max (u + 1) r` preserves
 filtered colimits indexed by the universe `u + 1`. -/
-private theorem preservesFilteredColimitsOfSize_forget_moduleCat :
+private theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.preservesFilteredColimitsOfSize_forget_moduleCat :
     PreservesFilteredColimitsOfSize.{u + 1, u + 1} (forget (ModuleCat.{max (u + 1) r} Λ)) := by
   let : PreservesColimits (forget₂ (ModuleCat.{max (u + 1) r} Λ) AddCommGrpCat) :=
     ModuleCat.forget₂PreservesColimitsOfSize.{max (u + 1) r, r, max (u + 1) r, max (u + 1) r} Λ
@@ -103,23 +103,23 @@ private theorem preservesFilteredColimitsOfSize_forget_moduleCat :
 /-- **Weak sheafification on the localizations of a small étale site, with coefficients in
 modules over an arbitrary ring**, at the coefficient universe `max (u + 1) r`. The proof is that
 of `AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat`, which uses no commutativity. -/
-public theorem hasWeakSheafify_over_moduleCat_ring (T : B.Scheme)
-    (V : SmallEtale B T.obj T.property) :
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring (T : B.Scheme)
+    (V : Stacks.AlgebraicGeometry.SmallEtale B T.obj T.property) :
+    HasWeakSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{max (u + 1) r} Λ) := by
-  have := preservesFilteredColimitsOfSize_forget_moduleCat.{u, r} Λ
+  have := Stacks.AlgebraicGeometry.SmallEtale.preservesFilteredColimitsOfSize_forget_moduleCat.{u, r} Λ
   infer_instance
 
 /-- **The direct image of sheaves of modules over an arbitrary ring between small étale sites is
 a right adjoint**, at the coefficient universe `max (u + 1) r`. The proof is that of
 `AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat`, which uses no
 commutativity. -/
-public theorem isRightAdjoint_smallEtalePushforward_moduleCat_ring (S T : B.Scheme)
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring (S T : B.Scheme)
     (g : T ⟶ S) :
-    ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{max (u + 1) r} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint := by
-  have := preservesFilteredColimitsOfSize_forget_moduleCat.{u, r} Λ
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{max (u + 1) r} Λ)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint := by
+  have := Stacks.AlgebraicGeometry.SmallEtale.preservesFilteredColimitsOfSize_forget_moduleCat.{u, r} Λ
   infer_instance
 
 end AlgebraicGeometry.SmallEtale
@@ -127,17 +127,17 @@ end AlgebraicGeometry.SmallEtale
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [Ring Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [Ring Λ]
 
 /-- The identification of the sheaves of `Λ`-modules on Mathlib's small étale site of `X` with
 those on the small étale site of Stacks 021B, in the direction from Mathlib's site. -/
 public abbrev etaleModulesToSmallEtale :
     EtaleModules.{u, r} Λ X.obj ⥤
-      Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ) :=
-  (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) r} Λ)).inverse
+      Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ) :=
+  (AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) r} Λ)).inverse
 
 /-- The functor of `AlgebraicGeometry.SmallEtale.sheafEquiv`, the inverse of
 `etaleModulesToSmallEtale`, is additive: being an equivalence, it preserves zero morphisms and
@@ -145,22 +145,22 @@ binary products. Instance search then finds `etaleModulesToSmallEtale` additive 
 `CategoryTheory.Equivalence.inverse_additive`. -/
 public instance (priority := 100) smallEtaleSheafEquiv_functor_additive (S : Scheme.{u})
     (hS : B.Contains S) :
-    (SmallEtale.sheafEquiv B S hS (ModuleCat.{max (u + 1) r} Λ)).functor.Additive :=
+    (AlgebraicGeometry.SmallEtale.sheafEquiv B S hS (ModuleCat.{max (u + 1) r} Λ)).functor.Additive :=
   Functor.additive_of_preserves_binary_products _
 
 /-- **A constructible flat sheaf of `Λ`-modules on Mathlib's small étale site.** Its transport to
 the small étale site of Stacks 021B is constructible flat: on a finite constructible
 stratification of every affine open it is locally constant with finite projective values. -/
 public def IsConstructibleFlatEtaleModule (F : EtaleModules.{u, r} Λ X.obj) : Prop :=
-  let := SmallEtale.hasSheafify_moduleCat.{u, r, r} B X Λ
-  IsConstructibleFlatModuleSheaf.{u, max (u + 1) r, r} B X Λ
+  let := AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, r, r} B X Λ
+  AlgebraicGeometry.IsConstructibleFlatModuleSheaf.{u, max (u + 1) r, r} B X Λ
     ((etaleModulesToSmallEtale B X Λ).obj F)
 
 /-- Constructible flatness on Mathlib's small étale site is invariant under isomorphism. -/
 public theorem IsConstructibleFlatEtaleModule.of_iso {F G : EtaleModules.{u, r} Λ X.obj}
     (e : F ≅ G) (hF : IsConstructibleFlatEtaleModule B X Λ F) :
     IsConstructibleFlatEtaleModule B X Λ G :=
-  isConstructibleFlatModuleSheaf_congr B X Λ ((etaleModulesToSmallEtale B X Λ).mapIso e) hF
+  AlgebraicGeometry.isConstructibleFlatModuleSheaf_congr B X Λ ((etaleModulesToSmallEtale B X Λ).mapIso e) hF
 
 /-- **Condition (2) of Tag 03TT on Mathlib's small étale site.** An object of the derived
 category of sheaves of `Λ`-modules on Mathlib's small étale site of `X` is represented by a
@@ -224,28 +224,28 @@ attribute [local instance] etaleModules_ab5OfSize
 
 /-- The étale stalk functor at a geometric point `s` of `X`, on sheaves of `Λ`-modules on Mathlib's
 small étale site: the fibre functor of the point `AlgebraicGeometry.Scheme.pointSmallEtale`. -/
-public abbrev etaleModuleStalk (s : GeometricPoint X.obj) :
+public abbrev etaleModuleStalk (s : AlgebraicGeometry.GeometricPoint X.obj) :
     EtaleModules.{u, r} Λ X.obj ⥤ ModuleCat.{max (u + 1) r} Λ :=
   (Scheme.pointSmallEtale s.hom).sheafFiber
 
 /-- The étale stalk functor is additive, being left exact. -/
-public instance etaleModuleStalk_additive (s : GeometricPoint X.obj) :
+public instance etaleModuleStalk_additive (s : AlgebraicGeometry.GeometricPoint X.obj) :
     (etaleModuleStalk.{u, r} B X Λ s).Additive :=
   Functor.additive_of_preserves_binary_products _
 
 /-- The étale stalk on Mathlib's small étale site is the stalk of the transported sheaf on the
 small étale site of Stacks 021B. -/
-public def etaleModuleStalkIsoTransport (s : GeometricPoint X.obj) :
+public def etaleModuleStalkIsoTransport (s : AlgebraicGeometry.GeometricPoint X.obj) :
     etaleModuleStalk.{u, r} B X Λ s ≅
-      etaleModulesToSmallEtale B X Λ ⋙ etaleModuleStalkFunctor.{u, max (u + 1) r, r} B X Λ s :=
+      etaleModulesToSmallEtale B X Λ ⋙ AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) r, r} B X Λ s :=
   (Functor.leftUnitor _).symm ≪≫
     Functor.isoWhiskerRight
-      (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) r} Λ)).counitIso.symm _ ≪≫
+      (AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) r} Λ)).counitIso.symm _ ≪≫
     Functor.associator _ _ _ ≪≫
-    Functor.isoWhiskerLeft _ (sheafEquivCompSheafFiberIso.{u, max (u + 1) r, r} B X Λ s)
+    Functor.isoWhiskerLeft _ (AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, max (u + 1) r, r} B X Λ s)
 
 /-- The derived étale stalk at a geometric point, on Mathlib's small étale site. -/
-public abbrev derivedEtaleModuleStalk (s : GeometricPoint X.obj) :
+public abbrev derivedEtaleModuleStalk (s : AlgebraicGeometry.GeometricPoint X.obj) :
     DerivedCategory (EtaleModules.{u, r} Λ X.obj) ⥤ DerivedCategory (ModuleCat.{max (u + 1) r} Λ) :=
   (etaleModuleStalk.{u, r} B X Λ s).mapDerivedCategory
 
@@ -254,9 +254,9 @@ small étale site: for an object of `D(X_étale, Λ)` satisfying condition (2) o
 derived stalk at every geometric point is a perfect complex of `Λ`-modules (Tag 03TR). -/
 public theorem isPerfect_derivedEtaleModuleStalk_of_isRepresentedByConstructibleFlatEtaleComplex
     (K : DerivedCategory (EtaleModules.{u, r} Λ X.obj))
-    (hK : IsRepresentedByConstructibleFlatEtaleComplex B X Λ K) (s : GeometricPoint X.obj) :
+    (hK : IsRepresentedByConstructibleFlatEtaleComplex B X Λ K) (s : AlgebraicGeometry.GeometricPoint X.obj) :
     StacksDraft.Perfect.IsPerfect ((derivedEtaleModuleStalk.{u, r} B X Λ s).obj K) := by
-  let := SmallEtale.hasSheafify_moduleCat.{u, r, r} B X Λ
+  let := AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, r, r} B X Λ
   obtain ⟨C, a, b, ha, hb, hC, ⟨e⟩⟩ := hK
   let ρ := etaleModulesToSmallEtale B X Λ
   let C' := (ρ.mapHomologicalComplex (ComplexShape.up ℤ)).obj C
@@ -269,7 +269,7 @@ public theorem isPerfect_derivedEtaleModuleStalk_of_isRepresentedByConstructible
       exact fun i hi => ρ.map_isZero (C.isZero_of_isStrictlyLE b i hi)
     exact ⟨⟨a, inferInstance⟩, ⟨b, inferInstance⟩⟩
   let eC : ((etaleModuleStalk.{u, r} B X Λ s).mapHomologicalComplex (ComplexShape.up ℤ)).obj C ≅
-      etaleModuleStalkComplex.{u, max (u + 1) r, r} B X Λ s C' :=
+      AlgebraicGeometry.etaleModuleStalkComplex.{u, max (u + 1) r, r} B X Λ s C' :=
     HomologicalComplex.Hom.isoOfComponents
       (fun i => (etaleModuleStalkIsoTransport.{u, r} B X Λ s).app (C.X i))
       (fun i j _ => ((etaleModuleStalkIsoTransport.{u, r} B X Λ s).hom.naturality (C.d i j)).symm)
@@ -277,7 +277,7 @@ public theorem isPerfect_derivedEtaleModuleStalk_of_isRepresentedByConstructible
     ((derivedEtaleModuleStalk.{u, r} B X Λ s).mapIso e.symm ≪≫
       (etaleModuleStalk.{u, r} B X Λ s).mapDerivedCategoryFactors.app C ≪≫
       DerivedCategory.Q.mapIso eC)
-    (stalk_isPerfect_of_isConstructibleFlatModuleSheaf.{u, max (u + 1) r, r} B X Λ C' hbounded hC s)
+    (AlgebraicGeometry.stalk_isPerfect_of_isConstructibleFlatModuleSheaf.{u, max (u + 1) r, r} B X Λ C' hbounded hC s)
 
 /-- **The stalks of an object of `D_ctf(X_étale, Λ)` are perfect.** For `K` in `D_ctf(X_étale, Λ)`
 and a geometric point `s` of `X`, the derived stalk `K_s` is a perfect complex of `Λ`-modules.
@@ -289,21 +289,21 @@ so `K|_W` is represented by a bounded complex of constructible flat sheaves; the
 by `isPerfect_derivedEtaleModuleStalk_of_isRepresentedByConstructibleFlatEtaleComplex`. -/
 public theorem isPerfect_derivedEtaleModuleStalk_of_isCtf
     (K : DerivedCategory (EtaleModules.{u, r} Λ X.obj)) (hK : IsCtf B X Λ K)
-    (s : GeometricPoint X.obj) :
+    (s : AlgebraicGeometry.GeometricPoint X.obj) :
     StacksDraft.Perfect.IsPerfect ((derivedEtaleModuleStalk.{u, r} B X Λ s).obj K) := by
   obtain ⟨_, ⟨W₀, hW, rfl⟩, hxW, -⟩ :=
     X.obj.isBasis_affineOpens.exists_subset_of_mem_open
       (Set.mem_univ (s.hom.base default)) isOpen_univ
   let W : X.obj.Opens := W₀
   let W' : B.Scheme :=
-    B.obj W.toScheme (lt_of_le_of_lt (Scheme.size_coe_opens_le X.obj W) X.property)
+    B.obj W.toScheme (lt_of_le_of_lt (AlgebraicGeometry.Scheme.size_coe_opens_le X.obj W) X.property)
   let j : W' ⟶ X := ObjectProperty.homMk W.ι
   have : IsAffine W'.obj := hW
   have hrange : Set.range s.hom.base ⊆ Set.range W.ι.base := by
     rw [Scheme.Opens.range_ι]
     rintro _ ⟨a, rfl⟩
     rwa [Subsingleton.elim a default]
-  let t : GeometricPoint W'.obj :=
+  let t : AlgebraicGeometry.GeometricPoint W'.obj :=
     { residueField := s.residueField, hom := IsOpenImmersion.lift W.ι s.hom hrange }
   have ht : t.hom ≫ B.inclusion.map j = s.hom := IsOpenImmersion.lift_fac W.ι s.hom hrange
   have := etaleModuleStalk_additive.{u, r} B W' Λ t
@@ -313,7 +313,7 @@ public theorem isPerfect_derivedEtaleModuleStalk_of_isCtf
       (Scheme.pointSmallEtale (t.hom ≫ g)).sheafFiber (A := ModuleCat.{max (u + 1) r} Λ) :=
     ((Scheme.pointSmallEtale t.hom).sheafFiberComapIso (smallEtaleBaseChange g)
         (coverPreserving_smallEtaleBaseChange g) (ModuleCat.{max (u + 1) r} Λ)).symm ≪≫
-      (GrothendieckTopology.Point.sheafFiberIsoOfFiberIso (A := ModuleCat.{max (u + 1) r} Λ)
+      (CategoryTheory.GrothendieckTopology.Point.sheafFiberIsoOfFiberIso (A := ModuleCat.{max (u + 1) r} Λ)
         (Scheme.pointSmallEtale (t.hom ≫ g))
         ((Scheme.pointSmallEtale t.hom).comap (smallEtaleBaseChange g)
           (coverPreserving_smallEtaleBaseChange g)) (pointSmallEtaleComapFiberIso g t.hom)).symm
@@ -347,7 +347,7 @@ computes the derived stalk. -/
 public theorem isPerfect_stalkComplex_of_isCtf
     (K : CochainComplex (EtaleModules.{u, r} Λ X.obj) ℤ)
     (hK : IsCtf B X Λ (DerivedCategory.Q.obj K))
-    (s : GeometricPoint X.obj) :
+    (s : AlgebraicGeometry.GeometricPoint X.obj) :
     StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
       (((etaleModuleStalk.{u, r} B X Λ s).mapHomologicalComplex (ComplexShape.up ℤ)).obj K)) :=
   StacksDraft.Perfect.isPerfect_of_iso

@@ -35,9 +35,9 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-variable (k' : Type u) [Field k'] [Fintype k'] (B : BigEtaleSite.{u})
-  (hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
-  (hL : schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
+variable (k' : Type u) [Field k'] [Fintype k'] (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (hS : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
+  (hL : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
 
 omit [Fintype k'] in
 /-- **The open `V' = D(P)` of the `t`-line and `U' = pr₂⁻¹(V')`, with all their structure**: for
@@ -47,14 +47,14 @@ cartesian square `jU, g'` over `pr₂` and `jV'` with `g'` separated of finite t
 compactification of `g'`, and `fV = jV' ≫ (Spec k'[t] → Spec k')` smooth of relative dimension one,
 with a compactification, and geometrically connected over every field extension of `k'`. -/
 public theorem laumonLineBasicOpen_elim {P : Polynomial k'} (hP : P ≠ 0) (C : Prop)
-    (H : ∀ (V' U' : B.Scheme) [IsNoetherian V'.obj] [IsNoetherian U'.obj] [ConnectedSpace V'.obj]
+    (H : ∀ (V' U' : B.Scheme) [AlgebraicGeometry.IsNoetherian V'.obj] [AlgebraicGeometry.IsNoetherian U'.obj] [ConnectedSpace V'.obj]
       [IrreducibleSpace V'.obj] [IsAffine V'.obj]
       (jV' : V' ⟶ Stacks.ArtinSchreier.specObject (Polynomial k') B hL)
       (jU : U' ⟶ Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS) (g' : U' ⟶ V')
       [LocallyOfFiniteType (B.inclusion.map g')] [QuasiCompact (B.inclusion.map g')]
-      [IsSeparated (B.inclusion.map g')] (_ : CompactificationOf (Over.mk (B.inclusion.map g')))
+      [IsSeparated (B.inclusion.map g')] (_ : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g')))
       (fV : V'.obj ⟶ Spec (.of k')) [LocallyOfFiniteType fV] [QuasiCompact fV] [IsSeparated fV]
-      [SmoothOfRelativeDimension 1 fV] (_ : CompactificationOf (Over.mk fV)),
+      [SmoothOfRelativeDimension 1 fV] (_ : AlgebraicGeometry.CompactificationOf (Over.mk fV)),
       IsOpenImmersion (B.inclusion.map jV') →
       Set.range (B.inclusion.map jV') =
         (PrimeSpectrum.basicOpen P : Set (PrimeSpectrum (Polynomial k'))) →
@@ -68,7 +68,7 @@ public theorem laumonLineBasicOpen_elim {P : Polynomial k'} (hP : P ≠ 0) (C : 
   have : IsDomain R := Stacks.GenericFiniteEtale.isDomain_away k' hP
   let ι : Spec (.of R) ⟶ Spec (.of (Polynomial k')) :=
     Spec.map (CommRingCat.ofHom (algebraMap (Polynomial k') R))
-  have hV : schemeSizeBelow B.cutoff (Spec (.of R)) := Scheme.size_lt_of_isOpenImmersion ι hL
+  have hV : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of R)) := AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion ι hL
   let V' : B.Scheme := Stacks.ArtinSchreier.specObject R B hV
   let jV' : V' ⟶ Stacks.ArtinSchreier.specObject (Polynomial k') B hL := ObjectProperty.homMk ι
   let π : Spec (.of (Polynomial (Polynomial k'))) ⟶ Spec (.of (Polynomial k')) :=
@@ -76,20 +76,20 @@ public theorem laumonLineBasicOpen_elim {P : Polynomial k'} (hP : P ≠ 0) (C : 
   have : LocallyOfFiniteType π := locallyOfFiniteType_laumonFamilyProjection k' B hS hL
   have : QuasiCompact π := quasiCompact_laumonFamilyProjection k' B hS hL
   have : IsSeparated π := isSeparated_laumonFamilyProjection k' B hS hL
-  have hU : schemeSizeBelow B.cutoff (pullback π ι) := Scheme.size_pullback_lt _ _ hS hV
-  let U' : B.Scheme := ⟨pullback π ι, hU⟩
+  have hU : AlgebraicGeometry.schemeSizeBelow B.cutoff (Limits.pullback π ι) := AlgebraicGeometry.Scheme.size_pullback_lt _ _ hS hV
+  let U' : B.Scheme := ⟨Limits.pullback π ι, hU⟩
   let jU : U' ⟶ Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS :=
     ObjectProperty.homMk (pullback.fst π ι)
   let g' : U' ⟶ V' := ObjectProperty.homMk (pullback.snd π ι)
-  have : IsNoetherian V'.obj := inferInstanceAs (IsNoetherian (Spec (.of R)))
+  have : AlgebraicGeometry.IsNoetherian V'.obj := inferInstanceAs (AlgebraicGeometry.IsNoetherian (Spec (.of R)))
   have : IsAffine V'.obj := inferInstanceAs (IsAffine (Spec (.of R)))
   have : IrreducibleSpace V'.obj := inferInstanceAs (IrreducibleSpace (PrimeSpectrum R))
   have : ConnectedSpace V'.obj := inferInstanceAs (ConnectedSpace (PrimeSpectrum R))
-  have : CompactSpace ↥(pullback π ι : Scheme.{u}) :=
+  have : CompactSpace ↥(Limits.pullback π ι : Scheme.{u}) :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.snd π ι)
-  have : IsLocallyNoetherian (pullback π ι : Scheme.{u}) :=
+  have : IsLocallyNoetherian (Limits.pullback π ι : Scheme.{u}) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.snd π ι)
-  have : IsNoetherian U'.obj := (⟨⟩ : IsNoetherian (pullback π ι : Scheme.{u}))
+  have : AlgebraicGeometry.IsNoetherian U'.obj := (⟨⟩ : AlgebraicGeometry.IsNoetherian (Limits.pullback π ι : Scheme.{u}))
   have : LocallyOfFiniteType (B.inclusion.map g') :=
     inferInstanceAs (LocallyOfFiniteType (pullback.snd π ι))
   have : QuasiCompact (B.inclusion.map g') := inferInstanceAs (QuasiCompact (pullback.snd π ι))
@@ -97,7 +97,7 @@ public theorem laumonLineBasicOpen_elim {P : Polynomial k'} (hP : P ≠ 0) (C : 
   have : CompactSpace ↥(B.inclusion.obj V') := inferInstanceAs (CompactSpace (PrimeSpectrum R))
   have : QuasiSeparatedSpace ↥(B.inclusion.obj V') :=
     inferInstanceAs (QuasiSeparatedSpace (Spec (.of R)))
-  obtain ⟨jg', -⟩ := hasCompactification_of_compactSpace_quasiSeparatedSpace
+  obtain ⟨jg', -⟩ := AlgebraicGeometry.hasCompactification_of_compactSpace_quasiSeparatedSpace
     (B.inclusion.map g')
   let fV : V'.obj ⟶ Spec (.of k') := Spec.map (CommRingCat.ofHom (algebraMap k' R))
   have : SmoothOfRelativeDimension 1 fV :=
@@ -108,7 +108,7 @@ public theorem laumonLineBasicOpen_elim {P : Polynomial k'} (hP : P ≠ 0) (C : 
     (QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap k' R))))
   have : IsSeparated fV := inferInstanceAs
     (IsSeparated (Spec.map (CommRingCat.ofHom (algebraMap k' R))))
-  obtain ⟨jfV, -⟩ := hasCompactification_of_compactSpace_quasiSeparatedSpace fV
+  obtain ⟨jfV, -⟩ := AlgebraicGeometry.hasCompactification_of_compactSpace_quasiSeparatedSpace fV
   refine H V' U' jV' jU g' jg' fV jfV (inferInstanceAs (IsOpenImmersion ι)) ?_ ?_
     (IsPullback.of_hasPullback π ι) (fun Ω _ _ =>
       Stacks.GenericFiniteEtale.connectedSpace_pullback_specMap_away k' hP Ω)

@@ -38,23 +38,25 @@ as `R`-modules, for every `i ≥ 0`.
 * [Stacks Project, Tag 03FD](https://stacks.math.columbia.edu/tag/03FD)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 attribute [local instance] AlgebraicGeometry.Space.spaceCohomology_linear
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.TensorProduct
 open Stacks.Cohomology.SiteModules
 open scoped IsMulCommutative
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasInjectiveResolutions_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Cohomology of an abelian sheaf isomorphic to a module -/
 
@@ -119,8 +121,8 @@ end Comparison
 
 section Affine
 
-variable {V W : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj W)] (q : W ⟶ V) {X : AlgebraicSpaces B S hS}
+variable {V W : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)] (q : W ⟶ V) {X : AlgebraicSpaces B S hS}
   (p : X ⟶ schemeSpace V) (F : Modules.{u, u} B S hS X.obj X.property)
 
 /-- The projection `pr : X' = W ×_V X ⟶ X` is affine. -/
@@ -130,10 +132,10 @@ theorem isAffineHom_pullback_snd_schemeSpaceMap :
     (IsPullback.of_hasPullback (schemeSpaceMap q) p)) (isAffineHom_yoneda_map B S hS q)
 
 /-- The isomorphism `H^i(X, ℱ ⊗_A R) ≅ H^i(X', ℱ')` for a quasi-coherent `ℱ`. -/
-abbrev cohomologySectionsTensorBaseChangeIso (hF : F.IsQuasicoherentOnSite) (i : ℕ) :
+abbrev cohomologySectionsTensorBaseChangeIso (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (i : ℕ) :
     (cohomologySectionsTensor B S hS X (baseFunctionsToGlobalSections B S hS p) F i).obj
         (baseChangeTensorModule B S hS q) ≅
-      (forget₂ _ AddCommGrpCat.{u + 1}).obj ((spaceCohomology B S hS (pullback (schemeSpaceMap q) p)
+      (forget₂ _ AddCommGrpCat.{u + 1}).obj ((spaceCohomology B S hS (Limits.pullback (schemeSpaceMap q) p)
         i).obj ((modulePullback B S hS (pullback.snd (schemeSpaceMap q) p)).obj F)) :=
   cohomologyIsoOfAbelianSheafIso B S hS (sectionsTensorPushforwardPullbackIso B S hS p q
       (pullback.fst _ _) (IsPullback.of_hasPullback (schemeSpaceMap q) p)
@@ -144,14 +146,14 @@ abbrev cohomologySectionsTensorBaseChangeIso (hF : F.IsQuasicoherentOnSite) (i :
 
 /-- `H^i(X, ℱ ⊗_A R) ≅ H^i(X', ℱ')` carries multiplication by `r` on `R` to multiplication by
 `pr'^♯ r`. -/
-theorem cohomologySectionsTensorBaseChangeIso_hom_naturality (hF : F.IsQuasicoherentOnSite)
+theorem cohomologySectionsTensorBaseChangeIso_hom_naturality (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (i : ℕ) (r : Γ((BigFppfOver.toScheme B S hS).obj W, ⊤)) :
     (cohomologySectionsTensor B S hS X (baseFunctionsToGlobalSections B S hS p) F i).map
         (baseChangeTensorModuleMul B S hS q r) ≫
         (cohomologySectionsTensorBaseChangeIso B S hS q p F hF i).hom =
       (cohomologySectionsTensorBaseChangeIso B S hS q p F hF i).hom ≫
         (forget₂ _ AddCommGrpCat.{u + 1}).map
-          ((spaceCohomology B S hS (pullback (schemeSpaceMap q) p) i).map
+          ((spaceCohomology B S hS (Limits.pullback (schemeSpaceMap q) p) i).map
             (globalSmul _ (pullbackFunction B S hS (pullback.fst (schemeSpaceMap q) p) r)
               ((modulePullback B S hS (pullback.snd (schemeSpaceMap q) p)).obj F))) := by
   have hpr := isAffineHom_pullback_snd_schemeSpaceMap B S hS q p
@@ -179,7 +181,7 @@ abbrev cohomologySectionsTensorUnitIso (i : ℕ) :
   cohomologyIsoOfAbelianSheafIso B S hS
     (sectionsTensorSheafUnitIso B S hS X (baseFunctionsToGlobalSections B S hS p) F) i
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
 /-- `H^i(X, ℱ ⊗_A A) ≅ H^i(X, ℱ)` is `A`-linear: multiplication by `a` on the factor `A` is
 multiplication by `p^♯ a`. -/
 theorem cohomologySectionsTensorUnitIso_hom_naturality (i : ℕ)
@@ -193,8 +195,8 @@ theorem cohomologySectionsTensorUnitIso_hom_naturality (i : ℕ)
   cohomologyIsoOfAbelianSheafIso_hom_naturality B S hS _ i _ _
     (sectionsTensorSheaf_map_toSpanSingleton_comp_unitIso_hom B S hS p F a)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj W)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)] in
 /-- Multiplication by `r` on `R ⊗_A M` is `μ_r ⊗ id`. -/
 theorem smul_eq_map_baseChangeTensorModuleMul (r : Γ((BigFppfOver.toScheme B S hS).obj W, ⊤))
     {M : Type*} [AddCommGroup M] [Module Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) M] :
@@ -211,14 +213,14 @@ theorem smul_eq_map_baseChangeTensorModuleMul (r : Γ((BigFppfOver.toScheme B S 
 /-- `H^i(X, ℱ ⊗_A A) ≅ H^i(X, ℱ)` as `A`-modules, `A` acting on the left through its action on
 the factor `A` and on the right through `p^♯`. -/
 def cohomologySectionsTensorUnitLinearEquiv (i : ℕ) :
-    letI := Functor.unitObjModule.{u + 1, u}
+    letI := CategoryTheory.Functor.unitObjModule.{u + 1, u}
       (cohomologySectionsTensor B S hS X (baseFunctionsToGlobalSections B S hS p) F i)
     (cohomologySectionsTensor B S hS X (baseFunctionsToGlobalSections B S hS p) F i).obj
         (ModuleCat.of Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
           Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))
       ≃ₗ[Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)]
       cohomologyRes (baseFunctionsToGlobalSections B S hS p) i F :=
-  letI := Functor.unitObjModule.{u + 1, u}
+  letI := CategoryTheory.Functor.unitObjModule.{u + 1, u}
     (cohomologySectionsTensor B S hS X (baseFunctionsToGlobalSections B S hS p) F i)
   AddEquiv.toLinearEquiv (cohomologySectionsTensorUnitIso B S hS p F i).addCommGroupIsoToAddEquiv
     fun a x => by
@@ -230,11 +232,11 @@ def cohomologySectionsTensorUnitLinearEquiv (i : ℕ) :
 /-- The `R`-linear isomorphism `R ⊗_A H^i(X, ℱ ⊗_A A) ≅ H^i(X', ℱ')`: Lazard's comparison
 `R ⊗_A H^i(X, ℱ ⊗_A A) ≅ H^i(X, ℱ ⊗_A R)` for the flat `A`-module `R`, followed by
 `AlgebraicGeometry.Space.cohomologySectionsTensorBaseChangeIso`. -/
-def cohomologySectionsTensorFlatBaseChangeEquiv [Flat ((BigFppfOver.toScheme B S hS).map q)]
+def cohomologySectionsTensorFlatBaseChangeEquiv [AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map q)]
     (hpc : IsQuasiCompact B S hS p.hom) (hps : IsQuasiSeparated B S hS p.hom)
-    (hF : F.IsQuasicoherentOnSite) (i : ℕ) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (i : ℕ) :
     letI := ((BigFppfOver.toScheme B S hS).map q).appTop.hom.toAlgebra
-    letI := Functor.unitObjModule.{u + 1, u}
+    letI := CategoryTheory.Functor.unitObjModule.{u + 1, u}
       (cohomologySectionsTensor B S hS X (baseFunctionsToGlobalSections B S hS p) F i)
     Γ((BigFppfOver.toScheme B S hS).obj W, ⊤) ⊗[Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)]
         (cohomologySectionsTensor B S hS X (baseFunctionsToGlobalSections B S hS p) F i).obj
@@ -243,11 +245,11 @@ def cohomologySectionsTensorFlatBaseChangeEquiv [Flat ((BigFppfOver.toScheme B S
       cohomologyRes (baseFunctionsToGlobalSections B S hS (pullback.fst (schemeSpaceMap q) p)) i
         ((modulePullback B S hS (pullback.snd (schemeSpaceMap q) p)).obj F) :=
   letI := ((BigFppfOver.toScheme B S hS).map q).appTop.hom.toAlgebra
-  letI := Functor.unitObjModule.{u + 1, u}
+  letI := CategoryTheory.Functor.unitObjModule.{u + 1, u}
     (cohomologySectionsTensor B S hS X (baseFunctionsToGlobalSections B S hS p) F i)
   haveI : Module.Flat Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) (baseChangeTensorModule B S hS q) :=
-    HasRingHomProperty.appTop @Flat ((BigFppfOver.toScheme B S hS).map q) inferInstance
-  have hZ : B.Contains (⊤_ Scheme.{u}) := B.contains_terminal
+    AlgebraicGeometry.HasRingHomProperty.appTop @AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map q) inferInstance
+  have hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}) := B.contains_terminal
   have hqc : IsQuasiCompactSpace B S hS X.obj :=
     isQuasiCompactSpace_source_of_isQuasiCompact B S hS (isAlgebraicSpace_yoneda B S hS V)
       (isQuasiCompactSpace_yoneda_of_isAffine B S hS V inferInstance) hpc
@@ -262,18 +264,18 @@ def cohomologySectionsTensorFlatBaseChangeEquiv [Flat ((BigFppfOver.toScheme B S
       (cohomologySectionsTensorBaseChangeIso B S hS q p F hF i).addCommGroupIsoToAddEquiv)
     fun r z => by
       have h1 := smul_eq_map_baseChangeTensorModuleMul B S hS q r z
-      have h2 := Functor.tensorUnitComparison_naturality.{u + 1, u}
+      have h2 := CategoryTheory.Functor.tensorUnitComparison_naturality.{u + 1, u}
         (cohomologySectionsTensor B S hS X (baseFunctionsToGlobalSections B S hS p) F i)
-        (fun a x => (Functor.unitObjModule_smul.{u + 1, u} _ a x).symm)
+        (fun a x => (CategoryTheory.Functor.unitObjModule_smul.{u + 1, u} _ a x).symm)
         (baseChangeTensorModuleMul B S hS q r) z
       have h3 := ConcreteCategory.congr_hom
         (cohomologySectionsTensorBaseChangeIso_hom_naturality B S hS q p F hF i r)
-        (Functor.tensorUnitComparison.{u + 1, u} _
-          (fun a x => (Functor.unitObjModule_smul.{u + 1, u} _ a x).symm) _ z)
+        (CategoryTheory.Functor.tensorUnitComparison.{u + 1, u} _
+          (fun a x => (CategoryTheory.Functor.unitObjModule_smul.{u + 1, u} _ a x).symm) _ z)
       simp only [ConcreteCategory.comp_apply] at h3
       exact (congrArg (fun w => (cohomologySectionsTensorBaseChangeIso B S hS q p F hF i).hom
-          (Functor.tensorUnitComparison.{u + 1, u} _
-            (fun a x => (Functor.unitObjModule_smul.{u + 1, u} _ a x).symm) _ w)) h1).trans
+          (CategoryTheory.Functor.tensorUnitComparison.{u + 1, u} _
+            (fun a x => (CategoryTheory.Functor.unitObjModule_smul.{u + 1, u} _ a x).symm) _ w)) h1).trans
         ((congrArg (cohomologySectionsTensorBaseChangeIso B S hS q p F hF i).hom h2).trans
           (h3.trans (spaceCohomology_map_globalSmul_apply B S hS i _ _ _)))
 
@@ -289,9 +291,9 @@ quasi-coherent `𝒪_X`-module with pullback `ℱ' = pr^* ℱ`.  Then for every 
 as `R`-modules, `A` acting on `H^i(X, ℱ)` through `p` and `R` acting on `H^i(X', ℱ')` through
 `pr'`. -/
 @[stacks 073K "part (2)"]
-def cohomologyFlatBaseChangeEquiv [Flat ((BigFppfOver.toScheme B S hS).map q)]
+def cohomologyFlatBaseChangeEquiv [AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map q)]
     (hpc : IsQuasiCompact B S hS p.hom) (hps : IsQuasiSeparated B S hS p.hom)
-    (hF : F.IsQuasicoherentOnSite) (i : ℕ) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (i : ℕ) :
     letI := ((BigFppfOver.toScheme B S hS).map q).appTop.hom.toAlgebra
     Γ((BigFppfOver.toScheme B S hS).obj W, ⊤) ⊗[Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)]
         cohomologyRes (baseFunctionsToGlobalSections B S hS p) i F
@@ -299,7 +301,7 @@ def cohomologyFlatBaseChangeEquiv [Flat ((BigFppfOver.toScheme B S hS).map q)]
       cohomologyRes (baseFunctionsToGlobalSections B S hS (pullback.fst (schemeSpaceMap q) p)) i
         ((modulePullback B S hS (pullback.snd (schemeSpaceMap q) p)).obj F) :=
   letI := ((BigFppfOver.toScheme B S hS).map q).appTop.hom.toAlgebra
-  letI := Functor.unitObjModule.{u + 1, u}
+  letI := CategoryTheory.Functor.unitObjModule.{u + 1, u}
     (cohomologySectionsTensor B S hS X (baseFunctionsToGlobalSections B S hS p) F i)
   (LinearEquiv.baseChange Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
     Γ((BigFppfOver.toScheme B S hS).obj W, ⊤) _ _
@@ -308,9 +310,9 @@ def cohomologyFlatBaseChangeEquiv [Flat ((BigFppfOver.toScheme B S hS).map q)]
 
 /-- The isomorphism `AlgebraicGeometry.Space.cohomologyFlatBaseChangeEquiv` sends `r ⊗ x` to `r`
 times the image of `1 ⊗ x`. -/
-theorem cohomologyFlatBaseChangeEquiv_tmul [Flat ((BigFppfOver.toScheme B S hS).map q)]
+theorem cohomologyFlatBaseChangeEquiv_tmul [AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map q)]
     (hpc : IsQuasiCompact B S hS p.hom) (hps : IsQuasiSeparated B S hS p.hom)
-    (hF : F.IsQuasicoherentOnSite) (i : ℕ) (r : Γ((BigFppfOver.toScheme B S hS).obj W, ⊤))
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (i : ℕ) (r : Γ((BigFppfOver.toScheme B S hS).obj W, ⊤))
     (x : cohomologyRes (baseFunctionsToGlobalSections B S hS p) i F) :
     letI := ((BigFppfOver.toScheme B S hS).map q).appTop.hom.toAlgebra
     cohomologyFlatBaseChangeEquiv B S hS q p F hpc hps hF i (r ⊗ₜ x) =
@@ -321,3 +323,5 @@ theorem cohomologyFlatBaseChangeEquiv_tmul [Flat ((BigFppfOver.toScheme B S hS).
 end Affine
 
 end AlgebraicGeometry.Space
+end
+end Stacks

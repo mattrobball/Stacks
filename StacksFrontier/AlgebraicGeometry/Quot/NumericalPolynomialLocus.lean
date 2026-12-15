@@ -30,6 +30,7 @@ is open and closed, since a polynomial of degree at most `n` is determined by it
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial
 
 namespace AlgebraicGeometry
@@ -79,3 +80,4 @@ theorem isClopen_setOf_forall_eq_of_isLocallyConstant {T : Type*} [TopologicalSp
     exact isClopen_empty
 
 end AlgebraicGeometry
+end Stacks

@@ -22,15 +22,17 @@ affine opens of `U` (compare Stacks 03FX).
 * `AlgebraicGeometry.Space.exists_isColimit_cofan_affine_etale_surjective`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A surjective étale map from a disjoint union of affines.** Every algebraic space `Y`
 over `S` receives a surjective étale morphism `b₀ : V₀ ⟶ Y` whose source is the disjoint union,
@@ -66,3 +68,4 @@ theorem exists_isColimit_cofan_affine_etale_surjective (Y : AlgebraicSpaces B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

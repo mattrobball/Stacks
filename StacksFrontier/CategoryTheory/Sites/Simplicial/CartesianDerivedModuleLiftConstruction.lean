@@ -69,13 +69,14 @@ map `X₀ ⟶ K'` fed to the tower argument is
 * [Stacks Project, Tag 0D9S](https://stacks.math.columbia.edu/tag/0D9S)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open StacksDraft.BrutalPostnikov
 open scoped Simplicial
 
@@ -163,7 +164,7 @@ theorem isHomotopyColimitWith_moduleResolutionTensorSystem
     (D : SimplicialModuleResolutionActual S
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} O))
     (K : DerivedCategory (S.totalRingedTopos O).Modules) :
-    IsHomotopyColimitWith (mapTruncTowerSystem (moduleResolutionComplex D)
+    Pretriangulated.IsHomotopyColimitWith (mapTruncTowerSystem (moduleResolutionComplex D)
         (S.moduleResolutionTensorFunctor O K)) K
       (fun n => (S.moduleResolutionTensorFunctor O K).map
           (DerivedCategory.Q.map (HomologicalComplex.ιStupidTrunc (moduleResolutionComplex D)
@@ -274,3 +275,4 @@ theorem termDiff_comp_moduleResolutionTensorAugmentation
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

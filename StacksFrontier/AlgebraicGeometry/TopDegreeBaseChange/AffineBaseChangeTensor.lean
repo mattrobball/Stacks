@@ -76,10 +76,10 @@ and `congrArg` instead.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.SheafOfModules.TensorStalkRingedSpace
-open AlgebraicGeometry.IntegralTransformQcoh
+open _root_.Stacks.AlgebraicGeometry.IntegralTransformQcoh
 open scoped ChangeOfRings CategoryTheory.Prod
 
 universe u
@@ -138,25 +138,25 @@ transpose of `γ⁺`: the symmetry of the tensor product, the sheafification uni
 tensor product, the canonical map of conclusion (b) at `h_* 𝒪_{Y''}`, the higher direct image of
 the projection formula, `Θ`, and the restriction along `⊤ ≤ h⁻¹ ⊤`. -/
 def tensorBaseChangeAddHom [IsAffineHom h] (hle : (⊤ : Y''.Opens) ≤ h ⁻¹ᵁ ⊤)
-    (Θ : ((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj
+    (Θ : ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj
         ((modulePullback h'.toLRSHom.toShHom ⋙ modulePushforward h'.toLRSHom.toShHom).obj F') ⟶
       (Scheme.Modules.pushforward h).obj
-        (((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
           ((Scheme.Modules.pullback h').obj F'))) :
     (ModuleCat.extendScalars (h.appLE ⊤ ⊤ hle).hom).obj
-        (ModuleCat.of Γ(S.Y', ⊤) Γ(((Scheme.Modules.pushforward S.f').rightDerivedPlus
-          (S.d : ℤ)).obj F', ⊤)) →+
-      Γ(((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+        (ModuleCat.of Γ(S.Y', ⊤) Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f')
+          (S.d : ℤ))).obj F', ⊤)) →+
+      Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
         ((Scheme.Modules.pullback h').obj F'), ⊤) :=
-  (((((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+  (((((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
         ((Scheme.Modules.pullback h').obj F')).presheaf.map (homOfLE hle).op).hom).comp
    ((Scheme.Modules.Hom.app Θ ⊤).hom.comp
-   ((Scheme.Modules.Hom.app (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).map
+   ((Scheme.Modules.Hom.app (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).map
       (pushforwardPullbackTensorIsoRight S.f' h' f'' h hsq F' inferInstance).hom) ⊤).hom.comp
    ((Scheme.Modules.Hom.app (higherDirectImageTensorMap S.f' F'
       ((Scheme.Modules.pushforward h).obj (Scheme.unitModule Y'')) S.d) ⊤).hom.comp
    ((Stacks.SectionTensorFormula.tensorSheafUnitAdd
-      (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F')
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F')
       ((Scheme.Modules.pushforward h).obj (Scheme.unitModule Y'')) ⊤).comp
     (extendScalarsSwapEquiv _ _ (unitPushforwardTopEquiv h hle)).toAddMonoidHom))))
 
@@ -164,15 +164,15 @@ def tensorBaseChangeAddHom [IsAffineHom h] (hle : (⊤ : Y''.Opens) ≤ h ⁻¹�
 isomorphism: each factor is. -/
 theorem bijective_tensorBaseChangeAddHom [IsAffine S.Y'] [IsAffineHom h]
     (hle : (⊤ : Y''.Opens) ≤ h ⁻¹ᵁ ⊤)
-    (Θ : ((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj
+    (Θ : ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj
         ((modulePullback h'.toLRSHom.toShHom ⋙ modulePushforward h'.toLRSHom.toShHom).obj F') ⟶
       (Scheme.Modules.pushforward h).obj
-        (((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
           ((Scheme.Modules.pullback h').obj F'))) [IsIso Θ] :
     Function.Bijective (tensorBaseChangeAddHom S F' h' f'' h hsq hle Θ) := by
   have := S.quasiCompact_f'
   have := S.quasiSeparated_f'
-  have : (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F').IsQuasicoherent :=
+  have : (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F').IsQuasicoherent :=
     AlgebraicGeometry.ProperCoherentFiniteType.isQuasicoherent_rightDerivedPlus S.f' F'
       inferInstance (S.d : ℤ)
   have : ((Scheme.Modules.pushforward h).obj (Scheme.unitModule Y'')).IsQuasicoherent :=
@@ -190,7 +190,7 @@ theorem bijective_tensorBaseChangeAddHom [IsAffine S.Y'] [IsAffineHom h]
   · exact ConcreteCategory.bijective_of_isIso _
   · exact @ConcreteCategory.bijective_of_isIso _ _ _ _ _ _ _ _ _
       (Scheme.Modules.Hom.isIso_iff_isIso_app.mp
-      (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).mapIso
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).mapIso
         (pushforwardPullbackTensorIsoRight S.f' h' f'' h hsq F' inferInstance)).isIso_hom ⊤)
   · exact @ConcreteCategory.bijective_of_isIso _ _ _ _ _ _ _ _ _
       (Scheme.Modules.Hom.isIso_iff_isIso_app.mp this ⊤)
@@ -304,13 +304,13 @@ theorem tensorGlobalSection_comp_pushforwardPullbackTensorIsoRight (hsq : IsPull
 multiplication by that function.** -/
 theorem rightDerivedPlus_pushforward_map_sectionScalar_appTop {X Y : Scheme.{u}} (f : X ⟶ Y)
     (n : ℕ) (r : Γ(Y, ⊤)) (M : X.Modules) :
-    ((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).map
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).map
         (sectionScalar X (f.appTop.hom r) M) =
-      sectionScalar Y r (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj M) := by
+      sectionScalar Y r (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj M) := by
   have e1 := (congrArg (fun z => sectionScalar X z M)
     (baseRingToSections_comp_toSpecΓ_top f r)).symm.trans
       (sectionScalar_eq_baseScalar ↑Γ(Y, ⊤) (Over.mk (f ≫ Y.toSpecΓ)) r M)
-  exact (congrArg (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).map) e1).trans
+  exact (congrArg (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).map) e1).trans
     ((SchemeHigherDirectImage.rightDerivedPlus_pushforward_map_baseScalar_toSpecΓ f n r M).trans
       (sectionScalar_eq_baseScalar_toSpecΓ Y r _).symm)
 
@@ -334,23 +334,23 @@ end Sheaf
 /-- `tensorBaseChangeAddHom` on a pure tensor `r ⊗ x`: the restriction of the value at `x` of
 `R^d f'_*(x ↦ x ⊗ (f')^* r)`, then the higher direct image of the projection formula, then `Θ`. -/
 theorem tensorBaseChangeAddHom_tmul [IsAffineHom h] (hle : (⊤ : Y''.Opens) ≤ h ⁻¹ᵁ ⊤)
-    (Θ : ((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj
+    (Θ : ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj
         ((modulePullback h'.toLRSHom.toShHom ⋙ modulePushforward h'.toLRSHom.toShHom).obj F') ⟶
       (Scheme.Modules.pushforward h).obj
-        (((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
           ((Scheme.Modules.pullback h').obj F'))) (r : Γ(Y'', ⊤))
-    (x : Γ(((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F', ⊤)) :
+    (x : Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F', ⊤)) :
     tensorBaseChangeAddHom S F' h' f'' h hsq hle Θ (r ⊗ₜ[Γ(S.Y', ⊤), (h.appLE ⊤ ⊤ hle).hom] x) =
-      (((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
         ((Scheme.Modules.pullback h').obj F')).presheaf.map (homOfLE hle).op
         (Scheme.Modules.Hom.app
-          (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).map
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).map
             (tensorGlobalSection F' ((Scheme.Modules.pullback S.f').obj
                 ((Scheme.Modules.pushforward h).obj (Scheme.unitModule Y'')))
               (unitGlobalSection S.f' ((Scheme.Modules.pushforward h).obj (Scheme.unitModule Y''))
                 (show Γ((Scheme.Modules.pushforward h).obj (Scheme.unitModule Y''), ⊤) from
                   (Y''.presheaf.map (h ⁻¹ᵁ ⊤).leTop.op).hom r))) ≫
-            ((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).map
+            ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).map
               (pushforwardPullbackTensorIsoRight S.f' h' f'' h hsq F' inferInstance).hom ≫ Θ)
           ⊤ x) := by
   have h1 := higherDirectImageTensorMap_tmul S.f' F'
@@ -363,10 +363,10 @@ theorem tensorBaseChangeAddHom_tmul [IsAffineHom h] (hle : (⊤ : Y''.Opens) ≤
                   (Y''.presheaf.map (h ⁻¹ᵁ ⊤).leTop.op).hom r) ⊤ x
   rw [globalRestrict_top] at h2
   have h3 := h1.trans h2
-  refine congrArg (fun z => (((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+  refine congrArg (fun z => (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
         ((Scheme.Modules.pullback h').obj F')).presheaf.map (homOfLE hle).op
       (Scheme.Modules.Hom.app Θ ⊤ (Scheme.Modules.Hom.app
-        (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).map
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).map
           (pushforwardPullbackTensorIsoRight S.f' h' f'' h hsq F' inferInstance).hom) ⊤ z)))
       h3 |>.trans ?_
   rfl
@@ -378,22 +378,22 @@ direct image of the unit, and which is natural in endomorphisms of `(h')^* F'`, 
 -/
 theorem isIso_topDirectImageBaseChangeMap_of_isAffine_of_tail [IsAffine S.Y'] [IsAffine Y'']
     [IsAffineHom h] [IsAffineHom h']
-    (Θ : ((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj
+    (Θ : ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj
         ((modulePullback h'.toLRSHom.toShHom ⋙ modulePushforward h'.toLRSHom.toShHom).obj F') ⟶
       (Scheme.Modules.pushforward h).obj
-        (((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
           ((Scheme.Modules.pullback h').obj F'))) [IsIso Θ]
     (hT : (Scheme.Modules.pullbackPushforwardAdjunction h).homEquiv _ _
         (topDirectImageBaseChangeMapPlus S F' h' f'' h
           (toShHom_comm_of_isPullback h' f'' h hsq)) =
-      ((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).map
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).map
           ((modulePullbackPushforwardAdjunction h'.toLRSHom.toShHom).unit.app F') ≫ Θ)
     (hTnat : ∀ φ : (modulePullback h'.toLRSHom.toShHom).obj F' ⟶
         (modulePullback h'.toLRSHom.toShHom).obj F',
-      ((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).map
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).map
           ((modulePushforward h'.toLRSHom.toShHom).map φ) ≫ Θ =
         Θ ≫ (Scheme.Modules.pushforward h).map
-          (((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).map
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).map
             (X := (Scheme.Modules.pullback h').obj F') (Y := (Scheme.Modules.pullback h').obj F')
             φ)) :
     IsIso (topDirectImageBaseChangeMap S F' h' f'' h
@@ -405,36 +405,36 @@ theorem isIso_topDirectImageBaseChangeMap_of_isAffine_of_tail [IsAffine S.Y'] [I
   refine (tensorBaseChangeAddHom_tmul S F' h' f'' h hsq hle Θ r x).trans ?_
   have s2 := tensorGlobalSection_comp_pushforwardPullbackTensorIsoRight S.f' h' f'' h hsq F'
     inferInstance r
-  have M : ((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).map
+  have M : ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).map
           (tensorGlobalSection F' ((Scheme.Modules.pullback S.f').obj
               ((Scheme.Modules.pushforward h).obj (Scheme.unitModule Y'')))
             (unitGlobalSection S.f' ((Scheme.Modules.pushforward h).obj (Scheme.unitModule Y''))
               (show Γ((Scheme.Modules.pushforward h).obj (Scheme.unitModule Y''), ⊤) from
                 (Y''.presheaf.map (h ⁻¹ᵁ ⊤).leTop.op).hom r))) ≫
-        ((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).map
+        ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).map
           (pushforwardPullbackTensorIsoRight S.f' h' f'' h hsq F' inferInstance).hom ≫ Θ =
       (Scheme.Modules.pullbackPushforwardAdjunction h).homEquiv _ _
           (topDirectImageBaseChangeMapPlus S F' h' f'' h
             (toShHom_comm_of_isPullback h' f'' h hsq)) ≫
         (Scheme.Modules.pushforward h).map
-          (((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).map
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).map
             (sectionScalar X'' (f''.appTop.hom r) ((Scheme.Modules.pullback h').obj F'))) := by
     refine (Category.assoc _ _ _).symm.trans ?_
     refine (congrArg (· ≫ Θ) (Functor.map_comp _ _ _).symm).trans ?_
-    refine (congrArg (fun z => ((Scheme.Modules.pushforward S.f').rightDerivedPlus
-      (S.d : ℤ)).map z ≫ Θ) s2).trans ?_
+    refine (congrArg (fun z => ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f')
+      (S.d : ℤ))).map z ≫ Θ) s2).trans ?_
     refine (congrArg (· ≫ Θ) (Functor.map_comp _ _ _)).trans ?_
     refine (Category.assoc _ _ _).trans ?_
-    refine (congrArg (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).map
+    refine (congrArg (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).map
           ((modulePullbackPushforwardAdjunction h'.toLRSHom.toShHom).unit.app F') ≫ ·)
       (hTnat (sectionScalar X'' (f''.appTop.hom r) ((Scheme.Modules.pullback h').obj F')))).trans ?_
     refine (Category.assoc _ _ _).symm.trans ?_
     exact congrArg (· ≫ _) hT.symm
-  refine (congrArg (fun z : ((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F' ⟶
+  refine (congrArg (fun z : ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F' ⟶
         (Scheme.Modules.pushforward h).obj
-          (((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
             ((Scheme.Modules.pullback h').obj F')) =>
-      (((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
         ((Scheme.Modules.pullback h').obj F')).presheaf.map (homOfLE hle).op
       (Scheme.Modules.Hom.app z ⊤ x)) M).trans ?_
   refine (ModuleLimits.Hom_app_presheaf_map _ hle _).trans ?_

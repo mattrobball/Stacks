@@ -41,13 +41,15 @@ map, as a whole natural transformation and by `rfl`, with the one built uniforml
 then transported by `CategoryTheory.NatTrans.isIso_app_of_heq`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtaleRingedToposHom_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -57,7 +59,7 @@ implementation notes of `ExtensionByZeroBaseChangeComparison`. -/
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance 3000] Abelian.toPreadditive
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullback of modules along the composite of the morphisms of small étale ringed topoi of two
 morphisms of algebraic spaces is additive. -/
@@ -79,7 +81,7 @@ def etaleLowerShriekMapHomotopyCategoryAdjunction {X Y : AlgebraicSpaces B S hS}
     (etaleExtensionByZero B S hS f hf).mapHomotopyCategory (ComplexShape.up ℤ) ⊣
       ((smallEtaleRingedToposHom B S hS f).toModulesHom.pullbackModules).mapHomotopyCategory
         (ComplexShape.up ℤ) :=
-  (Adjunction.mapHomotopyCategoryAdjunction (G := etaleExtensionByZero B S hS f hf)
+  (CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction (G := etaleExtensionByZero B S hS f hf)
       (F := etaleRestriction B S hS f hf) (etaleModuleLowerShriekAdjunction B S hS f hf)
       (ComplexShape.up ℤ)).ofNatIsoRight
     (Stacks.Cohomology.DerivedPullbackAlongIso.mapHomotopyCategoryIso
@@ -128,7 +130,7 @@ theorem isIso_extensionByZeroBaseChangeHomotopy_app {T T' U W : AlgebraicSpaces 
       (ComplexShape.up ℤ)) :
     IsIso ((extensionByZeroBaseChangeHomotopy u' t t' u hu hu' sq.w).app M) := by
   have hβ := isIso_extensionByZeroBaseChangeModules u' t t' u sq hu hu'
-  have key := Adjunction.isIso_mateEquiv_symm_app_of_eq_mapHomotopyCategory
+  have key := CategoryTheory.Adjunction.isIso_mateEquiv_symm_app_of_eq_mapHomotopyCategory
     (E := etaleExtensionByZero B S hS u hu) (R := etaleRestriction B S hS u hu)
     (E' := etaleExtensionByZero B S hS u' hu') (R' := etaleRestriction B S hS u' hu')
     (etaleModuleLowerShriekAdjunction B S hS u hu) (etaleModuleLowerShriekAdjunction B S hS u' hu')
@@ -152,9 +154,11 @@ theorem isIso_extensionByZeroBaseChangeHomotopy_app {T T' U W : AlgebraicSpaces 
     (etaleLowerShriekMapHomotopyCategoryAdjunction u' hu') rfl rfl
     (smallEtalePullbackMapHomotopyCategoryFactorIso t' u (u' ≫ t) sq.w.symm)
     (smallEtalePullbackMapHomotopyCategoryFactorIso u' t (u' ≫ t) rfl) rfl rfl hβ M
-  refine NatTrans.isIso_app_of_heq _ _ ?_ ?_ ?_ M key
+  refine CategoryTheory.NatTrans.isIso_app_of_heq _ _ ?_ ?_ ?_ M key
   · rfl
   · rfl
   · exact heq_of_eq (extensionByZeroBaseChangeHomotopy_eq u' t t' u hu hu' sq.w)
 
 end AlgebraicGeometry.Space
+end
+end Stacks

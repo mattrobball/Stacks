@@ -61,10 +61,10 @@ space of `F` is Artin's contraction of `C` (Stacks 0GIB), read over `Spec ℤ`. 
 contraction of the strict transform of the central fibre of the blown-up cubic surface, whose \
 total space is not isomorphic to the algebraic space of any scheme"]
 theorem exists_curveFamily_total_not_scheme :
-    ∃ (k : Type) (_ : Field k) (B : BigFppfSite.{0}) (hZ : B.Contains integerBase)
+    ∃ (k : Type) (_ : Field k) (B : AlgebraicGeometry.BigFppfSite.{0}) (hZ : B.Contains AlgebraicGeometry.integerBase)
       (F : AlgebraicGeometry.CurveFamily B hZ),
       Nonempty (F.base.left.obj ≅ Spec (CommRingCat.of (Polynomial k))) ∧
-        ¬ ∃ V : BigFppfOver B integerBase hZ, Nonempty (F.total ≅ schemeSpace V) := by
+        ¬ ∃ V : AlgebraicGeometry.BigFppfOver B AlgebraicGeometry.integerBase hZ, Nonempty (F.total ≅ AlgebraicGeometry.schemeSpace V) := by
   have h3 : ringChar ℂ ≠ 3 := by
     rw [ringChar.eq_zero]
     norm_num

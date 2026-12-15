@@ -34,12 +34,12 @@ naturality of `T_x(M) = Ext¹(𝒢, 𝒢 ⊗ M)` in `M` in the second proof of S
 -/
 
 attribute [local instance]
-  AlgebraicGeometry.Space.additive_smallEtaleRingedToposHom_pushforwardModules
+  Stacks.AlgebraicGeometry.Space.additive_smallEtaleRingedToposHom_pushforwardModules
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open Deformation.ToposThickening
+open _root_.Stacks.Deformation.ToposThickening
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
@@ -49,12 +49,12 @@ attribute [local instance 5000] Abelian.has_kernels Abelian.has_cokernels
 -- TC for (smallEtaleRingedTopos X).J.HasSheafCompose (forget RingCat) exceeds 1000
 -- heartbeats below priority 10000
 attribute [local instance 10000]
-  AlgebraicGeometry.Space.smallEtaleRingedTopos_hasSheafCompose_forget_ringCat
-  AlgebraicGeometry.Space.smallEtaleRingedTopos_hasSheafCompose_forget₂_commRingCat
-  AlgebraicGeometry.Space.smallEtaleRingedTopos_hasSheafCompose_forget_addCommGrpCat
-  AlgebraicGeometry.Space.smallEtaleRingedTopos_hasWeakSheafify_addCommGrpCat
-  AlgebraicGeometry.Space.smallEtaleRingedTopos_hasSheafify_addCommGrpCat
-  AlgebraicGeometry.Space.smallEtaleRingedTopos_wEqualsLocallyBijective_addCommGrpCat
+  Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos_hasSheafCompose_forget_ringCat
+  Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos_hasSheafCompose_forget₂_commRingCat
+  Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos_hasSheafCompose_forget_addCommGrpCat
+  Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos_hasWeakSheafify_addCommGrpCat
+  Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos_hasSheafify_addCommGrpCat
+  Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos_wEqualsLocallyBijective_addCommGrpCat
 
 universe e u
 
@@ -122,52 +122,52 @@ end Stacks.Homology
 
 namespace AlgebraicGeometry.Space.CoherentSituation
 
-attribute [local instance] pointTopology
+attribute [local instance] Stacks.AlgebraicGeometry.Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {D : CoherentSituation B S hS} {ξ : CoherentObject D} {T' T'₂ : SchemesOver D.Y}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {D : Stacks.AlgebraicGeometry.Space.CoherentSituation B S hS} {ξ : Stacks.AlgebraicGeometry.Space.CoherentObject D} {T' T'₂ : Stacks.AlgebraicGeometry.Space.SchemesOver D.Y}
   {h : ξ.T ⟶ T'} {h₂ : ξ.T ⟶ T'₂}
-  (hh : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h.left))
-  (hh₂ : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h₂.left))
+  (hh : Stacks.Thickenings.IsFirstOrderThickening ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map h.left))
+  (hh₂ : Stacks.Thickenings.IsFirstOrderThickening ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map h₂.left))
   (g : T'₂ ⟶ T') (hg : h₂ ≫ g = h)
   {r : T' ⟶ ξ.T} {r₂ : T'₂ ⟶ ξ.T} (hr : h ≫ r = 𝟙 ξ.T) (hr₂ : h₂ ≫ r₂ = 𝟙 ξ.T)
   (hgr : r₂ = g ≫ r)
-  (hfl : IsFlat B S hS (D.projection T').hom) (hfl₂ : IsFlat B S hS (D.projection T'₂).hom)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)]
+  (hfl : Stacks.AlgebraicGeometry.Space.IsFlat B S hS (D.projection T').hom) (hfl₂ : Stacks.AlgebraicGeometry.Space.IsFlat B S hS (D.projection T'₂).hom)
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj ξ.T.left)]
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T'.left)]
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T'₂.left)]
 
 /-- **`λ` through `f̃^*t̃^*𝒥̃ ≅ f_T^*𝒥`**: the map of pulled-back ideals of the relative squares
 is `λ_g` pulled back along `X_T ⟶ T`, read through
 `AlgebraicGeometry.Space.CoherentSituation.relativeSquareThickeningTestIdealIso`. -/
-theorem relativeSquareIdealMap_eq_thickeningTestIdeal :
-    relativeSquareIdealMap h h₂ g hg hh hh₂ =
-      (relativeSquareThickeningTestIdealIso h hh).hom ≫
-        ((smallEtaleRingedToposHom B S hS
+theorem _root_.Stacks.AlgebraicGeometry.Space.CoherentSituation.relativeSquareIdealMap_eq_thickeningTestIdeal :
+    Stacks.AlgebraicGeometry.Space.CoherentSituation.relativeSquareIdealMap h h₂ g hg hh hh₂ =
+      (Stacks.AlgebraicGeometry.Space.CoherentSituation.relativeSquareThickeningTestIdealIso h hh).hom ≫
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS
           (D.relativeSquareSituation.projection ξ.T)).toRingedToposModulesHom.pullbackModules).map
-          (thickeningIdealMap h.left h₂.left g.left (left_comp_left_eq_of_comp_eq g hg)
-            (isIso_toRange_testSchemeMap h hh) (isFirstOrderThickening_range_yoneda_map B S hS _ hh)
-            (isIso_toRange_testSchemeMap h₂ hh₂)
-            (isFirstOrderThickening_range_yoneda_map B S hS _ hh₂) hh hh₂) ≫
-        (relativeSquareThickeningTestIdealIso h₂ hh₂).inv := by
-  unfold relativeSquareIdealMap relativeSquareThickeningTestIdealIso thickeningTestIdeal
-    QuotientSituation.testSchemeBasePullbackIdeal Deformation.ToposThickening.basePullbackIdeal
-    QuotientSituation.testSchemeFirstOrderThickening
+          (Stacks.AlgebraicGeometry.Space.thickeningIdealMap h.left h₂.left g.left (Stacks.AlgebraicGeometry.Space.CoherentSituation.left_comp_left_eq_of_comp_eq g hg)
+            (Stacks.AlgebraicGeometry.Space.CoherentSituation.isIso_toRange_testSchemeMap h hh) (Stacks.AlgebraicGeometry.Space.isFirstOrderThickening_range_yoneda_map B S hS _ hh)
+            (Stacks.AlgebraicGeometry.Space.CoherentSituation.isIso_toRange_testSchemeMap h₂ hh₂)
+            (Stacks.AlgebraicGeometry.Space.isFirstOrderThickening_range_yoneda_map B S hS _ hh₂) hh hh₂) ≫
+        (Stacks.AlgebraicGeometry.Space.CoherentSituation.relativeSquareThickeningTestIdealIso h₂ hh₂).inv := by
+  unfold Stacks.AlgebraicGeometry.Space.CoherentSituation.relativeSquareIdealMap Stacks.AlgebraicGeometry.Space.CoherentSituation.relativeSquareThickeningTestIdealIso Stacks.AlgebraicGeometry.Space.CoherentSituation.thickeningTestIdeal
+    Stacks.AlgebraicGeometry.Space.QuotientSituation.testSchemeBasePullbackIdeal basePullbackIdeal
+    Stacks.AlgebraicGeometry.Space.QuotientSituation.testSchemeFirstOrderThickening
   with_reducible rfl
 
 /-- `AlgebraicGeometry.Space.CoherentSituation.thickeningCoefficientMap` unfolded. -/
-theorem thickeningCoefficientMap_eq_map :
-    thickeningCoefficientMap g hg hh hh₂ =
+theorem _root_.Stacks.AlgebraicGeometry.Space.CoherentSituation.thickeningCoefficientMap_eq_map :
+    Stacks.AlgebraicGeometry.Space.CoherentSituation.thickeningCoefficientMap g hg hh hh₂ =
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-      (smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space ξ.T)).O).flip.obj
-        (objectToposModule ξ)).map
-        (((smallEtaleRingedToposHom B S hS
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space ξ.T)).O).flip.obj
+        (Stacks.AlgebraicGeometry.Space.CoherentSituation.objectToposModule ξ)).map
+        (((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS
           (D.relativeSquareSituation.projection ξ.T)).toRingedToposModulesHom.pullbackModules).map
-          (thickeningIdealMap h.left h₂.left g.left (left_comp_left_eq_of_comp_eq g hg)
-            (isIso_toRange_testSchemeMap h hh) (isFirstOrderThickening_range_yoneda_map B S hS _ hh)
-            (isIso_toRange_testSchemeMap h₂ hh₂)
-            (isFirstOrderThickening_range_yoneda_map B S hS _ hh₂) hh hh₂)) := by
-  delta thickeningCoefficientMap
+          (Stacks.AlgebraicGeometry.Space.thickeningIdealMap h.left h₂.left g.left (Stacks.AlgebraicGeometry.Space.CoherentSituation.left_comp_left_eq_of_comp_eq g hg)
+            (Stacks.AlgebraicGeometry.Space.CoherentSituation.isIso_toRange_testSchemeMap h hh) (Stacks.AlgebraicGeometry.Space.isFirstOrderThickening_range_yoneda_map B S hS _ hh)
+            (Stacks.AlgebraicGeometry.Space.CoherentSituation.isIso_toRange_testSchemeMap h₂ hh₂)
+            (Stacks.AlgebraicGeometry.Space.isFirstOrderThickening_range_yoneda_map B S hS _ hh₂) hh hh₂)) := by
+  delta Stacks.AlgebraicGeometry.Space.CoherentSituation.thickeningCoefficientMap
   refine congrArg _ ?_
   refine congrArg _ ?_
   congr
@@ -176,23 +176,23 @@ section Ext
 
 variable
   {heP : HasExt.{e} (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-    ((pushforwardCommRingFunctor (smallEtaleRingedToposHom B S hS
+    ((pushforwardCommRingFunctor (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS
       (D.relativeSquareSituation.relativeMap h)).toToposHom).obj
-      (smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space ξ.T)).O)))}
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space ξ.T)).O)))}
   {heT : HasExt.{e} (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-    (smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space T')).O))}
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space T')).O))}
   {heP₂ : HasExt.{e} (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-    ((pushforwardCommRingFunctor (smallEtaleRingedToposHom B S hS
+    ((pushforwardCommRingFunctor (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS
       (D.relativeSquareSituation.relativeMap h₂)).toToposHom).obj
-      (smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space ξ.T)).O)))}
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space ξ.T)).O)))}
   {heT₂ : HasExt.{e} (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-    (smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space T'₂)).O))}
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space T'₂)).O))}
   {heX : HasExt.{e} (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-    (smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space ξ.T)).O))}
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (D.relativeSquareSituation.space ξ.T)).O))}
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)] in
+omit [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj ξ.T.left)]
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T'.left)]
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T'₂.left)] in
 include hr hr₂ in
 /-- **Pulling back lifts along a morphism of split thickenings is composition with a map of
 coefficient modules, given a morphism of the attached extensions.** Let `τ₁`, `τ₃` be maps of
@@ -203,66 +203,66 @@ images along the retractions. If on `X_T` the map of quotients is the identity o
 the map of kernels is `κ : 𝒢 ⊗ f_T^*𝒥 ⟶ 𝒢 ⊗ f_T^*𝒥₂` (`h₁`), then the difference from the
 trivial lift (`AlgebraicGeometry.Space.CoherentSituation.thickeningLiftDifference`) of the
 pullback of a class is the difference of the class followed by `κ`. -/
-theorem thickeningLiftDifference_pullback_eq_comp_of_extensionMaps
-    (cmp : (smallEtaleRingedToposHom B S hS
+theorem _root_.Stacks.AlgebraicGeometry.Space.CoherentSituation.thickeningLiftDifference_pullback_eq_comp_of_extensionMaps
+    (cmp : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS
         (D.relativeSquareSituation.relativeMap g)).pushforwardModules ⋙
-      (smallEtaleRingedToposHom B S hS
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS
         (D.relativeSquareSituation.relativeMap r)).pushforwardModules ≅
-      (smallEtaleRingedToposHom B S hS
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS
         (D.relativeSquareSituation.relativeMap r₂)).pushforwardModules)
-    (κ : thickeningCoefficient ξ h hh ⟶ thickeningCoefficient ξ h₂ hh₂)
-    (τ₁ : (structureRestrict (smallEtaleRingedToposHom B S hS
-        (D.relativeSquareSituation.relativeMap h))).obj (thickeningKernel h hh hfl) ⟶
-      (smallEtaleRingedToposHom B S hS
+    (κ : Stacks.AlgebraicGeometry.Space.CoherentSituation.thickeningCoefficient ξ h hh ⟶ Stacks.AlgebraicGeometry.Space.CoherentSituation.thickeningCoefficient ξ h₂ hh₂)
+    (τ₁ : (structureRestrict (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS
+        (D.relativeSquareSituation.relativeMap h))).obj (Stacks.AlgebraicGeometry.Space.CoherentSituation.thickeningKernel h hh hfl) ⟶
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS
           (D.relativeSquareSituation.relativeMap g)).pushforwardModules.obj
-        ((structureRestrict (smallEtaleRingedToposHom B S hS
-          (D.relativeSquareSituation.relativeMap h₂))).obj (thickeningKernel h₂ hh₂ hfl₂)))
-    (τ₃ : (structureRestrict (smallEtaleRingedToposHom B S hS
-        (D.relativeSquareSituation.relativeMap h))).obj (thickenedModule ξ h) ⟶
-      (smallEtaleRingedToposHom B S hS
+        ((structureRestrict (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS
+          (D.relativeSquareSituation.relativeMap h₂))).obj (Stacks.AlgebraicGeometry.Space.CoherentSituation.thickeningKernel h₂ hh₂ hfl₂)))
+    (τ₃ : (structureRestrict (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS
+        (D.relativeSquareSituation.relativeMap h))).obj (Stacks.AlgebraicGeometry.Space.CoherentSituation.thickenedModule ξ h) ⟶
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS
           (D.relativeSquareSituation.relativeMap g)).pushforwardModules.obj
-        ((structureRestrict (smallEtaleRingedToposHom B S hS
-          (D.relativeSquareSituation.relativeMap h₂))).obj (thickenedModule ξ h₂)))
+        ((structureRestrict (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS
+          (D.relativeSquareSituation.relativeMap h₂))).obj (Stacks.AlgebraicGeometry.Space.CoherentSituation.thickenedModule ξ h₂)))
     (hK : ∀ L : D.ThickeningLift ξ h,
-      (thickeningLiftExtension h hh L).f ≫ thickeningLiftPullbackUnit hh hh₂ g hg L =
-        τ₁ ≫ (smallEtaleRingedToposHom B S hS
+      (Stacks.AlgebraicGeometry.Space.CoherentSituation.thickeningLiftExtension h hh L).f ≫ Stacks.AlgebraicGeometry.Space.CoherentSituation.thickeningLiftPullbackUnit hh hh₂ g hg L =
+        τ₁ ≫ (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS
           (D.relativeSquareSituation.relativeMap g)).pushforwardModules.map
-          (thickeningLiftExtension h₂ hh₂ (L.pullback g hg)).f)
+          (Stacks.AlgebraicGeometry.Space.CoherentSituation.thickeningLiftExtension h₂ hh₂ (L.pullback g hg)).f)
     (hQ : ∀ L : D.ThickeningLift ξ h,
-      (thickeningLiftExtension h hh L).g ≫ τ₃ =
-        thickeningLiftPullbackUnit hh hh₂ g hg L ≫ (smallEtaleRingedToposHom B S hS
+      (Stacks.AlgebraicGeometry.Space.CoherentSituation.thickeningLiftExtension h hh L).g ≫ τ₃ =
+        Stacks.AlgebraicGeometry.Space.CoherentSituation.thickeningLiftPullbackUnit hh hh₂ g hg L ≫ (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS
           (D.relativeSquareSituation.relativeMap g)).pushforwardModules.map
-          (thickeningLiftExtension h₂ hh₂ (L.pullback g hg)).g)
-    (h₁ : (smallEtaleRingedToposHom B S hS
+          (Stacks.AlgebraicGeometry.Space.CoherentSituation.thickeningLiftExtension h₂ hh₂ (L.pullback g hg)).g)
+    (h₁ : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS
           (D.relativeSquareSituation.relativeMap r)).pushforwardModules.map τ₁ ≫
-        cmp.hom.app ((structureRestrict (smallEtaleRingedToposHom B S hS
-          (D.relativeSquareSituation.relativeMap h₂))).obj (thickeningKernel h₂ hh₂ hfl₂)) =
-      (thickeningKernelRetractionIso h r hr hh hfl).hom ≫ κ ≫
-        (thickeningKernelRetractionIso h₂ r₂ hr₂ hh₂ hfl₂).inv)
-    (h₃ : (smallEtaleRingedToposHom B S hS
+        cmp.hom.app ((structureRestrict (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS
+          (D.relativeSquareSituation.relativeMap h₂))).obj (Stacks.AlgebraicGeometry.Space.CoherentSituation.thickeningKernel h₂ hh₂ hfl₂)) =
+      (Stacks.AlgebraicGeometry.Space.CoherentSituation.thickeningKernelRetractionIso h r hr hh hfl).hom ≫ κ ≫
+        (Stacks.AlgebraicGeometry.Space.CoherentSituation.thickeningKernelRetractionIso h₂ r₂ hr₂ hh₂ hfl₂).inv)
+    (h₃ : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS
           (D.relativeSquareSituation.relativeMap r)).pushforwardModules.map τ₃ ≫
-        cmp.hom.app ((structureRestrict (smallEtaleRingedToposHom B S hS
-          (D.relativeSquareSituation.relativeMap h₂))).obj (thickenedModule ξ h₂)) =
-      (thickenedModuleRetractionIso h r hr).hom ≫ (thickenedModuleRetractionIso h₂ r₂ hr₂).inv)
+        cmp.hom.app ((structureRestrict (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS
+          (D.relativeSquareSituation.relativeMap h₂))).obj (Stacks.AlgebraicGeometry.Space.CoherentSituation.thickenedModule ξ h₂)) =
+      (Stacks.AlgebraicGeometry.Space.CoherentSituation.thickenedModuleRetractionIso h r hr).hom ≫ (Stacks.AlgebraicGeometry.Space.CoherentSituation.thickenedModuleRetractionIso h₂ r₂ hr₂).inv)
     (c : D.ThickeningLiftClass ξ h) :
-    thickeningLiftDifference h₂ r₂ hr₂ hh₂ hfl₂ (ThickeningLiftClass.pullback g hg c) =
-      (thickeningLiftDifference h r hr hh hfl c).comp (Abelian.Ext.mk₀ κ) (add_zero 1) := by
-  have := preservesFiniteLimits_retraction_pushforwardModules (D := D) r
-  have := preservesFiniteColimits_retraction_pushforwardModules h r hr hh
-  have := preservesFiniteLimits_retraction_pushforwardModules (D := D) r₂
-  have := preservesFiniteColimits_retraction_pushforwardModules h₂ r₂ hr₂ hh₂
+    Stacks.AlgebraicGeometry.Space.CoherentSituation.thickeningLiftDifference h₂ r₂ hr₂ hh₂ hfl₂ (Stacks.AlgebraicGeometry.Space.CoherentSituation.ThickeningLiftClass.pullback g hg c) =
+      (Stacks.AlgebraicGeometry.Space.CoherentSituation.thickeningLiftDifference h r hr hh hfl c).comp (Abelian.Ext.mk₀ κ) (add_zero 1) := by
+  have := Stacks.AlgebraicGeometry.Space.CoherentSituation.preservesFiniteLimits_retraction_pushforwardModules (D := D) r
+  have := Stacks.AlgebraicGeometry.Space.CoherentSituation.preservesFiniteColimits_retraction_pushforwardModules h r hr hh
+  have := Stacks.AlgebraicGeometry.Space.CoherentSituation.preservesFiniteLimits_retraction_pushforwardModules (D := D) r₂
+  have := Stacks.AlgebraicGeometry.Space.CoherentSituation.preservesFiniteColimits_retraction_pushforwardModules h₂ r₂ hr₂ hh₂
   induction c using Quotient.ind with | _ L => ?_
-  rw [ThickeningLiftClass.pullback_mk, thickeningLiftDifference_mk, thickeningLiftDifference_mk,
-    thickeningLiftExtClass_trivial, thickeningLiftExtClass_trivial, sub_zero, sub_zero]
+  rw [Stacks.AlgebraicGeometry.Space.CoherentSituation.ThickeningLiftClass.pullback_mk, Stacks.AlgebraicGeometry.Space.CoherentSituation.thickeningLiftDifference_mk, Stacks.AlgebraicGeometry.Space.CoherentSituation.thickeningLiftDifference_mk,
+    Stacks.AlgebraicGeometry.Space.CoherentSituation.thickeningLiftExtClass_trivial, Stacks.AlgebraicGeometry.Space.CoherentSituation.thickeningLiftExtClass_trivial, sub_zero, sub_zero]
   exact Stacks.Homology.extConj_mapExactFunctor_extClass_naturality
-    (smallEtaleRingedToposHom B S hS (D.relativeSquareSituation.relativeMap r)).pushforwardModules
-    (smallEtaleRingedToposHom B S hS (D.relativeSquareSituation.relativeMap r₂)).pushforwardModules
-    (smallEtaleRingedToposHom B S hS (D.relativeSquareSituation.relativeMap g)).pushforwardModules
-    cmp (yonedaExtension_shortExact (thickeningLiftExtension h hh L))
-    (yonedaExtension_shortExact (thickeningLiftExtension h₂ hh₂ (L.pullback g hg)))
-    τ₁ (thickeningLiftPullbackUnit hh hh₂ g hg L) τ₃ (hK L) (hQ L)
-    (thickenedModuleRetractionIso h r hr).symm (thickenedModuleRetractionIso h₂ r₂ hr₂).symm
-    (thickeningKernelRetractionIso h r hr hh hfl) (thickeningKernelRetractionIso h₂ r₂ hr₂ hh₂ hfl₂)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (D.relativeSquareSituation.relativeMap r)).pushforwardModules
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (D.relativeSquareSituation.relativeMap r₂)).pushforwardModules
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (D.relativeSquareSituation.relativeMap g)).pushforwardModules
+    cmp (yonedaExtension_shortExact (Stacks.AlgebraicGeometry.Space.CoherentSituation.thickeningLiftExtension h hh L))
+    (yonedaExtension_shortExact (Stacks.AlgebraicGeometry.Space.CoherentSituation.thickeningLiftExtension h₂ hh₂ (L.pullback g hg)))
+    τ₁ (Stacks.AlgebraicGeometry.Space.CoherentSituation.thickeningLiftPullbackUnit hh hh₂ g hg L) τ₃ (hK L) (hQ L)
+    (Stacks.AlgebraicGeometry.Space.CoherentSituation.thickenedModuleRetractionIso h r hr).symm (Stacks.AlgebraicGeometry.Space.CoherentSituation.thickenedModuleRetractionIso h₂ r₂ hr₂).symm
+    (Stacks.AlgebraicGeometry.Space.CoherentSituation.thickeningKernelRetractionIso h r hr hh hfl) (Stacks.AlgebraicGeometry.Space.CoherentSituation.thickeningKernelRetractionIso h₂ r₂ hr₂ hh₂ hfl₂)
     κ h₁ h₃
 
 end Ext

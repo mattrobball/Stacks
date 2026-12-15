@@ -41,6 +41,7 @@ Everything is in the namespace `Crystalline.GlobalCrystallineSituation.SmallSite
 * `isQuasicoherentOnSite_stratSheaf` — the sheaf of a stratified module is quasi-coherent.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -50,7 +51,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry Simplicial
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry Simplicial
 
 universe u
 
@@ -121,7 +122,7 @@ section Iso
 variable {S}
 
 omit [IsAffine S.X] [IsAffine S.S.scheme] in
-open scoped TensorProduct in
+open scoped _root_.TensorProduct in
 /-- **An isomorphism of presheaves of modules on the affine subsite intertwines the base changes of
 sections**, so bijectivity of one is bijectivity of the other. -/
 theorem bijective_affineBaseChange_iff_of_iso {N N' : PresheafOfModules.{u}
@@ -183,7 +184,7 @@ noncomputable def stratSheaf : SheafOfModules.{u} (structureSheaf S) :=
 /-- **The sheaf of a stratified module is quasi-coherent**: its base changes between affine
 objects are those of the descended sheaf, which are bijective, and
 `...SmallSite.isQuasicoherentOnSite_of_bijective_crysBaseChange` applies. -/
-theorem isQuasicoherentOnSite_stratSheaf : (stratSheaf E).IsQuasicoherentOnSite := by
+theorem isQuasicoherentOnSite_stratSheaf : (SheafOfModules.IsQuasicoherentOnSite (stratSheaf E)) := by
   refine isQuasicoherentOnSite_of_bijective_crysBaseChange _ fun {A B} k hA hB ↦ ?_
   let k' : (⟨A, hA⟩ : AffineCrystallineThickening S) ⟶ ⟨B, hB⟩ := ObjectProperty.homMk k
   let N := (SheafOfModules.forget _).obj ((Stacks.DenseSubsiteModules.moduleRestriction
@@ -330,3 +331,4 @@ end PairFunctor
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

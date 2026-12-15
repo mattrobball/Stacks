@@ -113,11 +113,13 @@ Grothendieck abelian category it is
 * [Stacks Project, Tag 0EX3](https://stacks.math.columbia.edu/tag/0EX3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v u vB uB wD wE
 
@@ -264,3 +266,4 @@ theorem boundedDerivedIso_hom_app
 end CategoryTheory.Functor
 
 end
+end Stacks

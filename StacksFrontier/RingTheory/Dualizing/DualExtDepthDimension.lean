@@ -44,9 +44,10 @@ covers that case as well, both sides then being `⊤`.
 * [Stacks Project, Tag 0DWZ](https://stacks.math.columbia.edu/tag/0DWZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -141,3 +142,4 @@ theorem depth_eq_iInf_nontrivial_moduleExtInto {A : Type u} [CommRing A] [IsNoet
 end Dualizing
 
 end
+end Stacks

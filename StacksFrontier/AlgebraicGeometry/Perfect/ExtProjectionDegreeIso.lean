@@ -47,7 +47,7 @@ because they are the degree-zero functors applied to shifted morphisms.
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
 open Pretriangulated
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.Cohomology.DerivedSectionsLeray
   (derivedSectionsOverOpen derivedPreimageSections derivedSectionsPushforwardIso)
@@ -259,7 +259,7 @@ def degreeMap (i : ℤ) (M : DT S) (hM : IsIso ((betaT f E G U hT hTU hN R μ).a
     ((baseCohomology (S := S)).shift i).obj ((tensorK f E G).obj M) ⟶
       ((sourceCohomology f E).shift i).obj (R.obj M) :=
   haveI := hM
-  Functor.compZigzagTransport (tensorK f E G) (baseCohomology (S := S)) R (sourceCohomology f E)
+  CategoryTheory.Functor.compZigzagTransport (tensorK f E G) (baseCohomology (S := S)) R (sourceCohomology f E)
     (alphaT f E G U hT hTU hN) (betaT f E G U hT hTU hN R μ) i M
 
 omit [QuasiCompact U.ι] [QuasiSeparated U.ι] [QuasiCompact (U.ι ≫ f)]
@@ -268,7 +268,7 @@ omit [QuasiCompact U.ι] [QuasiSeparated U.ι] [QuasiCompact (U.ι ≫ f)]
 theorem isIso_degreeMap (i : ℤ) (M : DT S) (hα : IsIso ((alphaT f E G U hT hTU hN).app (M⟦i⟧)))
     (hM : IsIso ((betaT f E G U hT hTU hN R μ).app (M⟦i⟧))) :
     IsIso (degreeMap f E G U hT hTU hN R μ i M hM) :=
-  Functor.isIso_compZigzagTransport _ _ _ _ _ _ i M
+  CategoryTheory.Functor.isIso_compZigzagTransport _ _ _ _ _ _ i M
 
 omit [QuasiCompact U.ι] [QuasiSeparated U.ι] [QuasiCompact (U.ι ≫ f)]
   [QuasiSeparated (U.ι ≫ f)] in
@@ -279,7 +279,7 @@ theorem degreeMap_naturality (i : ℤ) {M M' : DT S} (φ : M ⟶ M')
     ((baseCohomology (S := S)).shift i).map ((tensorK f E G).map φ) ≫
         degreeMap f E G U hT hTU hN R μ i M' hM' =
       degreeMap f E G U hT hTU hN R μ i M hM ≫ ((sourceCohomology f E).shift i).map (R.map φ) :=
-  Functor.compZigzagTransport_naturality (tensorK f E G) (baseCohomology (S := S)) R
+  CategoryTheory.Functor.compZigzagTransport_naturality (tensorK f E G) (baseCohomology (S := S)) R
     (sourceCohomology f E) (alphaT f E G U hT hTU hN) (betaT f E G U hT hTU hN R μ) i φ
 
 omit [QuasiCompact U.ι] [QuasiSeparated U.ι] [QuasiCompact (U.ι ≫ f)]
@@ -293,7 +293,7 @@ theorem degreeMap_comp_homologySequenceδ (T : Triangle (DT S)) (i j : ℤ) (h :
         (sourceCohomology f E).homologySequenceδ (R.mapTriangle.obj T) i j h =
       (baseCohomology (S := S)).homologySequenceδ ((tensorK f E G).mapTriangle.obj T) i j h ≫
         degreeMap f E G U hT hTU hN R μ j T.obj₁ h₁ :=
-  Functor.compZigzagTransport_comp_homologySequenceδ (tensorK f E G) (baseCohomology (S := S)) R
+  CategoryTheory.Functor.compZigzagTransport_comp_homologySequenceδ (tensorK f E G) (baseCohomology (S := S)) R
     (sourceCohomology f E) (alphaT f E G U hT hTU hN) (betaT f E G U hT hTU hN R μ) T i j h
 
 end Stacks.Cohomology.ExtProjectionDegreeIso

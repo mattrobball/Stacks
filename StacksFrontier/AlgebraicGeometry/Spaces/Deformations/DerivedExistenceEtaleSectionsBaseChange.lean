@@ -28,23 +28,25 @@ with `U` quasi-compact and quasi-separated, and let `Uₙ = U ×_X Xₙ`. Then
 * [Stacks Project, Tag 0DIP](https://stacks.math.columbia.edu/tag/0DIP)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.quasicoherentSheaves_isWeakSerreClass_schemeUniverse
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 /-- **A triangulated functor which kills the third vertex of a distinguished triangle inverts its
 first map**: it carries the triangle to a distinguished triangle with zero third vertex. -/
-theorem _root_.CategoryTheory.Functor.isIso_map_mor₁_of_isZero_map_obj₃
+theorem _root_.Stacks.CategoryTheory.Functor.isIso_map_mor₁_of_isZero_map_obj₃
     {C E : Type*} [Category* C] [Category* E] [HasZeroObject C] [HasZeroObject E]
     [HasShift C ℤ] [HasShift E ℤ] [Preadditive C] [Preadditive E]
     [∀ n : ℤ, (shiftFunctor C n).Additive] [∀ n : ℤ, (shiftFunctor E n).Additive]
@@ -121,3 +123,5 @@ theorem isQuasicoherent_cone_coheratorLimitPullbackMap (n : ℕ)
 end SeparatedDerivedExistenceSystem
 
 end AlgebraicGeometry.Space
+end
+end Stacks

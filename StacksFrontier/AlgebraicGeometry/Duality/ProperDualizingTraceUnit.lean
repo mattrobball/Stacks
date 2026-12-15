@@ -132,9 +132,9 @@ The sheafy trace `Rf_*R𝓗om_{𝒪_X}(a(K), a(K)) ⟶ R𝓗om_{𝒪_Y}(Rf_*a(K)
 [Stacks, Tag 0GEW], its source being `Rf_*R𝓗om_{𝒪_X}(L, a(K))` at `L = a(K)`; and that source is
 `Rf_*𝒪_X` by `Stacks.Duality.properRightAdjointSelfSheafHomPushforwardIso`. The hypotheses `hbm`
 and `hbb` are [Stacks, Tag 0GEW]'s own and are passed to it unchanged. -/
-def derivedPushforwardUnitIsoSheafHomPushforward [IsProper f] [IsNoetherian X] [IsNoetherian Y]
+def derivedPushforwardUnitIsoSheafHomPushforward [IsProper f] [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
     (K : quasiCoherentDerivedCategory Y)
-    (hbm : DerivedCategoryB.derivedCategoryBMinus (fun N : X.Modules => N.IsCoherent)
+    (hbm : DerivedCategoryB.derivedCategoryBMinus (fun N : X.Modules => (Root.SheafOfModules.IsCoherent N))
       ((properRightAdjoint f).obj K).obj)
     (hbb : DerivedCategoryB.IsBoundedBelow K.obj)
     (hω : IsDualizingComplex ((properRightAdjoint f).obj K).obj) :

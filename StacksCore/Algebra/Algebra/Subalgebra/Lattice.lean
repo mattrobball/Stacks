@@ -15,6 +15,7 @@ are just subfields.
 
 @[expose] public section
 
+namespace Stacks
 variable {k A : Type*} [CommSemiring k] [Semiring A] [Algebra k A]
 
 lemma Subalgebra.le_centralizer_iff_isMulCommutative (L : Subalgebra k A) :
@@ -51,3 +52,4 @@ lemma Subalgebra.maximal_comm_iff_self_centralizer (L : Subalgebra k A) :
       (Algebra.subset_adjoin (Set.mem_insert a _))
   · exact ⟨(le_centralizer_iff_isMulCommutative L).1 hL.ge,
       fun L' hL' hLL' ↦ (le_centralizer_of_le hLL').trans hL.le⟩
+end Stacks

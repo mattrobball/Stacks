@@ -15,6 +15,7 @@ Over a ring of characteristic `p`, every derivation annihilates every `p`-th pow
   `x ^ p` to `0`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- In characteristic `p` a derivation kills `p`-th powers: `D (x ^ p) = 0`. -/
@@ -25,3 +26,4 @@ public lemma Derivation.map_pow_char_eq_zero {R A M : Type*} [CommSemiring R] [C
   rw [D.leibniz_pow, ← Nat.cast_smul_eq_nsmul A, CharP.cast_eq_zero, zero_smul]
 
 end
+end Stacks

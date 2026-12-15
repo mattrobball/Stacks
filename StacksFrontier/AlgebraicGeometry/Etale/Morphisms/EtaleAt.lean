@@ -45,7 +45,8 @@ a locally Noetherian base.
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+namespace Stacks
+open CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -183,3 +184,4 @@ theorem isEtaleAt_iff_etaleAt {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
     infer_instance
 
 end AlgebraicGeometry
+end Stacks

@@ -125,7 +125,7 @@ theorem vanishingIdeal_closure_range_of_split {X Y : Scheme.{u}} (s : X ⟶ Y)
 /-- **Over a reduced scheme the scheme-theoretic image and the reduced induced structure on the
 image of a retracted closed immersion have the same inverse image.** -/
 theorem comap_vanishingIdeal_closure_range_of_split {X Y W : Scheme.{u}} (s : X ⟶ Y)
-    [IsClosedImmersion s] (p : Y ⟶ X) (hsp : s ≫ p = 𝟙 X) (ι : W ⟶ Y) [IsReduced W] :
+    [IsClosedImmersion s] (p : Y ⟶ X) (hsp : s ≫ p = 𝟙 X) (ι : W ⟶ Y) [AlgebraicGeometry.IsReduced W] :
     (Scheme.IdealSheafData.vanishingIdeal
         (⟨closure (Set.range s), isClosed_closure⟩ : Closeds Y)).comap ι =
       s.ker.comap ι := by

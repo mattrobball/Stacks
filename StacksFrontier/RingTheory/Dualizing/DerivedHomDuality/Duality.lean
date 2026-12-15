@@ -72,9 +72,10 @@ render the whole tag formalized.
 * [Stacks Project, Tag 0A7B](https://stacks.math.columbia.edu/tag/0A7B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Dualizing
 
@@ -383,3 +384,4 @@ end Duality
 end Dualizing
 
 end
+end Stacks

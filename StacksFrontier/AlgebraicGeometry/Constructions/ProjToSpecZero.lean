@@ -49,7 +49,7 @@ theorem mem_basicOpen_one (x : AlgebraicGeometry.Proj 𝒜) : x ∈ Proj.basicOp
 /-- The structure morphism `Proj 𝒜 ⟶ Spec 𝒜₀` sends the homogeneous prime `𝔭` to `𝔭 ∩ 𝒜₀`. -/
 theorem toSpecZero_apply (x : AlgebraicGeometry.Proj 𝒜) :
     Proj.toSpecZero 𝒜 x =
-      PrimeSpectrum.comap (algebraMap (𝒜 0) A) (_root_.Proj.toSpec 𝒜 x) := by
+      PrimeSpectrum.comap (algebraMap (𝒜 0) A) (Stacks.Proj.toSpec 𝒜 x) := by
   have key : Scheme.forgetToLocallyRingedSpace.map (Proj.basicOpenToSpec 𝒜 1) =
       ProjectiveSpectrum.Proj.toSpec 𝒜 1 := by
     refine Eq.trans ?_ (ΓSpec.locallyRingedSpaceAdjunction.homEquiv_apply _ _ _).symm
@@ -84,7 +84,7 @@ homogeneous spectrum: the inclusion `Proj 𝒜 ⊆ Spec S` followed by `Spec S �
 @[stacks 01ME "the canonical morphism Proj S → Spec S₀, equal on points to 𝔭 ↦ 𝔭 ∩ S₀"]
 theorem toSpecZero_base_eq :
     ⇑(Proj.toSpecZero 𝒜) =
-      PrimeSpectrum.comap (algebraMap (𝒜 0) A) ∘ _root_.Proj.toSpec 𝒜 :=
+      PrimeSpectrum.comap (algebraMap (𝒜 0) A) ∘ Stacks.Proj.toSpec 𝒜 :=
   funext (toSpecZero_apply 𝒜)
 
 /-- **The valuative criterion for `Proj 𝒜 ⟶ Spec 𝒜₀`.** If `S` is finitely generated as an

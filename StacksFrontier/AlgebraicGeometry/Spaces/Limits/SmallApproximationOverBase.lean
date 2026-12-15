@@ -56,15 +56,17 @@ quasi-separated.
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (W S : Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (W S : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
   (h : B.obj hW ⟶ B.obj hS)
 
 /-- **Affineness of a morphism of presheaves descends along the lower-shriek extension of
@@ -74,10 +76,10 @@ factoring through `W` by the base change square itself, so it is the image of an
 over `W`, and the extension reflects Cartesian squares. -/
 theorem Space.isAffineHom_of_isAffineHom_relocalizeMap {F G : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u}
     (f : F ⟶ G)
-    (hf : Space.IsAffineHom B S hS ((OverShriek.relocalizePresheafFunctor h).map f)) :
+    (hf : Space.IsAffineHom B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map f)) :
     Space.IsAffineHom B W hW f := by
   intro Z g
-  let L := OverShriek.relocalizePresheafFunctor h
+  let L := CategoryTheory.OverShriek.relocalizePresheafFunctor h
   let Zi := (BigAffineFppf.inclusion B W hW).obj Z
   obtain ⟨W', p', q', hpb⟩ := hf ⟨(Over.map h).obj Zi, Z.property⟩
     (relocalizeChart B W S hW hS h g)
@@ -87,12 +89,12 @@ theorem Space.isAffineHom_of_isAffineHom_relocalizeMap {F G : (BigFppfOver B W h
       yoneda.map (q' ≫ relocalizeOverHom B W S hW hS h Zi) := by
     calc yoneda.map (relocalizeBaseHom B W S hW hS h hψ ≫
           relocalizeOverHom B W S hW hS h (Over.mk ψ))
-        = p' ≫ OverShriek.relocalizeToYoneda h F := by
+        = p' ≫ CategoryTheory.OverShriek.relocalizeToYoneda h F := by
           rw [hσ, Category.assoc, relocalizeChart_comp_relocalizeToYoneda, yoneda.map_comp]
-      _ = p' ≫ L.map f ≫ OverShriek.relocalizeToYoneda h G := by
+      _ = p' ≫ L.map f ≫ CategoryTheory.OverShriek.relocalizeToYoneda h G := by
           rw [relocalizeToYoneda_naturality]
       _ = yoneda.map q' ≫ relocalizeChart B W S hW hS h g ≫
-            OverShriek.relocalizeToYoneda h G := by
+            CategoryTheory.OverShriek.relocalizeToYoneda h G := by
           rw [← Category.assoc, hpb.w, Category.assoc]
       _ = yoneda.map (q' ≫ relocalizeOverHom B W S hW hS h Zi) := by
           rw [relocalizeChart_comp_relocalizeToYoneda, yoneda.map_comp]
@@ -144,10 +146,10 @@ being locally of finite presentation over `Spec ℤ`), so the stages above `a₀
 same limit, are algebraic spaces over `S`; the equivalence of Stacks 04SG returns them to the big
 fppf site of `S`. -/
 theorem exists_finitePresentation_system_of_hasSmallNoetherianApproximation
-    (S : Scheme.{u}) (hS : B.Contains S) [QuasiSeparatedSpace S] [IsLocallyNoetherian S]
-    (hSfp : LocallyOfFinitePresentation (terminal.from S))
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) [QuasiSeparatedSpace S] [AlgebraicGeometry.IsLocallyNoetherian S]
+    (hSfp : AlgebraicGeometry.LocallyOfFinitePresentation (terminal.from S))
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
-    (hA : HasSmallNoetherianApproximation B (⊤_ Scheme.{u}) B.contains_terminal
+    (hA : HasSmallNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal
       B.contains_terminal (viewOverIntegers B S hS B.contains_terminal X)) :
     ∃ (I : Type u) (_ : Preorder I) (_ : Nonempty I) (_ : IsDirected I (· ≤ ·)),
       Cardinal.mk I < B.cutoff.ord.cof ∧
@@ -157,38 +159,38 @@ theorem exists_finitePresentation_system_of_hasSmallNoetherianApproximation
         (∀ i, IsFinitePresentation B S hS (toYonedaId B S hS (D.obj i))) ∧
         (∀ {i j : Iᵒᵖ} (f : i ⟶ j), IsAffineHom B S hS (D.map f)) := by
   classical
-  let hZ : B.Contains (⊤_ Scheme.{u}) := B.contains_terminal
+  let hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}) := B.contains_terminal
   let g : B.obj hS ⟶ B.obj hZ := ⟨terminal.from S⟩
-  let L := OverShriek.relocalizePresheafFunctor g
-  let YZ : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u := yoneda.obj (Over.mk g)
-  let sX : L.obj X ⟶ YZ := OverShriek.relocalizeToYoneda g X
+  let L := CategoryTheory.OverShriek.relocalizePresheafFunctor g
+  let YZ : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u := yoneda.obj (Over.mk g)
+  let sX : L.obj X ⟶ YZ := CategoryTheory.OverShriek.relocalizeToYoneda g X
   obtain ⟨A, hAs⟩ := hA
   let := A.preorder
   let := A.nonempty
   let := A.isDirected
   -- the stages of the given approximation
-  have hEft : ∀ j, IsFiniteType B (⊤_ Scheme.{u}) hZ (terminal.from (A.diagram.obj j)) := fun j =>
+  have hEft : ∀ j, IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (terminal.from (A.diagram.obj j)) := fun j =>
     isFiniteType_terminal_of_isFiniteType_viewOverIntegers B hZ (A.isFiniteTypeOverIntegers j)
-  have hEqc : ∀ j, IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ (A.diagram.obj j) := fun j =>
+  have hEqc : ∀ j, IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (A.diagram.obj j) := fun j =>
     isQuasiCompactSpace_of_isFiniteType_terminal B hZ (hEft j)
-  have hXZ : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (L.obj X) :=
-    isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ g X hX
-  have hYZ : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ YZ := isAlgebraicSpace_yoneda B _ hZ _
-  have hT := isAlgebraicSpace_terminal B (⊤_ Scheme.{u}) hZ
-  have hYZqs : IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ YZ :=
-    isAbsolutelyQuasiSeparated_of_isQuasiSeparatedScheme B (⊤_ Scheme.{u}) hZ YZ hZ
+  have hXZ : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (L.obj X) :=
+    isAlgebraicSpace_viewOver B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g X hX
+  have hYZ : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ YZ := isAlgebraicSpace_yoneda B _ hZ _
+  have hT := isAlgebraicSpace_terminal B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+  have hYZqs : IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ YZ :=
+    isAbsolutelyQuasiSeparated_of_isQuasiSeparatedScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ YZ hZ
       ⟨Over.mk g, inferInstanceAs (QuasiSeparatedSpace S), ⟨Functor.RepresentableBy.yoneda _⟩⟩
   -- the structure morphism of `S` over `Spec ℤ` is locally of finite presentation
-  have hφ : IsLocallyOfFinitePresentation B (⊤_ Scheme.{u}) hZ (terminal.from YZ) := by
-    let k : (Over.mk g : BigFppfOver B (⊤_ Scheme.{u}) hZ) ⟶ Over.mk (𝟙 (B.obj hZ)) :=
+  have hφ : IsLocallyOfFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (terminal.from YZ) := by
+    let k : (Over.mk g : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) ⟶ Over.mk (𝟙 (B.obj hZ)) :=
       Over.homMk g (by simp)
     have hterm : IsTerminal (yoneda.obj (Over.mk (𝟙 (B.obj hZ)) :
-        BigFppfOver B (⊤_ Scheme.{u}) hZ)) :=
+        BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)) :=
       (Over.mkIdTerminal (X := B.obj hZ)).isTerminalObj yoneda _
-    exact isLocallyOfFinitePresentation_of_arrowIso B (⊤_ Scheme.{u}) hZ (yoneda.map k)
+    exact isLocallyOfFinitePresentation_of_arrowIso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (yoneda.map k)
       (terminal.from YZ) (𝟙 _) (hterm.uniqueUpToIso terminalIsTerminal).hom
       (terminal.hom_ext _ _)
-      (isLocallyOfFinitePresentation_yoneda_map B (⊤_ Scheme.{u}) hZ k hSfp)
+      (isLocallyOfFinitePresentation_yoneda_map B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ k hSfp)
   have hIop : Cardinal.mk A.Iᵒᵖ < B.cutoff.ord.cof :=
     (Cardinal.mk_congr (Opposite.equivToOpposite (α := A.I))).symm.trans_lt hAs
   have hHom : ∀ a b : A.Iᵒᵖ, Cardinal.mk (a ⟶ b) < B.cutoff.ord.cof := fun a b =>
@@ -196,7 +198,7 @@ theorem exists_finitePresentation_system_of_hasSmallNoetherianApproximation
       (Cardinal.one_lt_aleph0.trans B.aleph0_lt_cutoff_cof)
   -- Stacks 0CP4: the structure morphism is defined over a stage
   obtain ⟨j, t, k, a, -, ht, -⟩ := exists_stage_map_of_relativelyLimitPreserving B
-    (⊤_ Scheme.{u}) hZ hZ A.diagram (Cone.mk _ A.π) A.isLimit hIop hHom A.isAlgebraicSpace hEqc
+    (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ A.diagram (Cone.mk _ A.π) A.isLimit hIop hHom A.isAlgebraicSpace hEqc
     A.isAbsolutelyQuasiSeparated (fun f => A.isAffineHom_map f) hXZ hYZ hT (terminal.from YZ) hφ
     sX (Classical.arbitrary _) (terminal.from _) (terminal.hom_ext _ _)
   let a₀ : A.I := k.unop
@@ -245,10 +247,10 @@ theorem exists_finitePresentation_system_of_hasSmallNoetherianApproximation
     Over.createsLimitsOfShapeForgetOfIsConnected
   have hcOv : IsLimit cOv := isLimitOfReflects (Over.forget YZ) hc'
   -- back to the big fppf site of `S` (Stacks 04SG)
-  let eqv := smallerBasePresheafEquivalence B S (⊤_ Scheme.{u}) hS hZ g
-  let α := smallerBasePresheafForgetIso B S (⊤_ Scheme.{u}) hS hZ g
+  let eqv := smallerBasePresheafEquivalence B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g
+  let α := smallerBasePresheafForgetIso B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g
   have hrel : ∀ F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u,
-      α.hom.app F ≫ OverShriek.relocalizeToYoneda g F = (eqv.functor.obj F).hom := by
+      α.hom.app F ≫ CategoryTheory.OverShriek.relocalizeToYoneda g F = (eqv.functor.obj F).hom := by
     intro F
     ext W x
     exact Over.OverMorphism.ext rfl
@@ -262,7 +264,7 @@ theorem exists_finitePresentation_system_of_hasSmallNoetherianApproximation
     IsLimit.ofIsoLimit hD (Cone.ext eX.symm (fun x => by simp [p]))
   -- the comparison of the stages with the given ones
   have hLD : ∀ x : I'ᵒᵖ, ∃ e : E.obj x ≅ L.obj (D.obj x),
-      e.hom ≫ OverShriek.relocalizeToYoneda g (D.obj x) = t' x := by
+      e.hom ≫ CategoryTheory.OverShriek.relocalizeToYoneda g (D.obj x) = t' x := by
     intro x
     refine ⟨((Over.forget YZ).mapIso (eqv.counitIso.app (Aov.obj x))).symm ≪≫
       α.app (D.obj x), ?_⟩
@@ -272,33 +274,33 @@ theorem exists_finitePresentation_system_of_hasSmallNoetherianApproximation
   refine ⟨I', inferInstance, inferInstance, inferInstance,
     (Cardinal.mk_subtype_le _).trans_lt hAs, D, p, ⟨hp⟩, fun x => ?_, fun x => ?_,
     fun {x y} f => ?_⟩
-  · exact isAlgebraicSpace_smallerBasePresheafEquivalence_inverse B S (⊤_ Scheme.{u}) hS hZ g
+  · exact isAlgebraicSpace_smallerBasePresheafEquivalence_inverse B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g
       (Aov.obj x) (A.isAlgebraicSpace _)
   · obtain ⟨e, he⟩ := hLD x
-    have hlft : IsLocallyOfFiniteType B (⊤_ Scheme.{u}) hZ (t' x) := by
-      refine isLocallyOfFiniteType_of_comp B (⊤_ Scheme.{u}) hZ (A.isAlgebraicSpace _) hYZ hT
+    have hlft : IsLocallyOfFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (t' x) := by
+      refine isLocallyOfFiniteType_of_comp B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (A.isAlgebraicSpace _) hYZ hT
         (t' x) (terminal.from YZ) ?_
       rw [terminal.hom_ext (t' x ≫ terminal.from YZ) (terminal.from _)]
       exact (hEft _).1
-    have hN : HasEtaleLocalProperty B (⊤_ Scheme.{u}) hZ YZ
-        (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+    have hN : HasEtaleLocalProperty B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ YZ
+        (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
       ⟨Over.mk g, 𝟙 _,
         presheaf_inverseImage_id_yoneda B _ hZ _ (fun _ hq => by have := hq; infer_instance) _,
         presheaf_inverseImage_id_yoneda B _ hZ _ (fun _ hq => by have := hq; infer_instance) _,
-        inferInstanceAs (IsLocallyNoetherian S)⟩
-    have hfp : IsFinitePresentation B (⊤_ Scheme.{u}) hZ (t' x) :=
-      ⟨isLocallyOfFinitePresentation_of_isLocallyOfFiniteType B (⊤_ Scheme.{u}) hZ
+        inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian S)⟩
+    have hfp : IsFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (t' x) :=
+      ⟨isLocallyOfFinitePresentation_of_isLocallyOfFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
           (A.isAlgebraicSpace _) hYZ (t' x) hN hlft,
-        isQuasiCompact_of_isQuasiCompactSpace B (⊤_ Scheme.{u}) hZ hZ hYZ hYZqs (hEqc _) (t' x),
-        isQuasiSeparated_of_isAbsolutelyQuasiSeparated_source B (⊤_ Scheme.{u}) hZ hZ
+        isQuasiCompact_of_isQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ hYZ hYZqs (hEqc _) (t' x),
+        isQuasiSeparated_of_isAbsolutelyQuasiSeparated_source B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ
           (A.isAlgebraicSpace _) (A.isAbsolutelyQuasiSeparated _) (t' x)⟩
-    have hfp' := isFinitePresentation_of_arrowIso B (⊤_ Scheme.{u}) hZ (t' x)
-      (OverShriek.relocalizeToYoneda g (D.obj x)) e.hom (𝟙 _) (by rw [he, Category.comp_id]) hfp
-    exact ⟨(Space.holdsOnEveryEtaleChart_relocalizeToYoneda_iff B S (⊤_ Scheme.{u}) hS hZ g _
+    have hfp' := isFinitePresentation_of_arrowIso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (t' x)
+      (CategoryTheory.OverShriek.relocalizeToYoneda g (D.obj x)) e.hom (𝟙 _) (by rw [he, Category.comp_id]) hfp
+    exact ⟨(Space.holdsOnEveryEtaleChart_relocalizeToYoneda_iff B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g _
         (D.obj x)).1 hfp'.1,
-      (isQuasiCompact_relocalizeToYoneda_iff B S (⊤_ Scheme.{u}) hS hZ g (D.obj x)).1 hfp'.2.1,
-      (isQuasiSeparated_relocalizeToYoneda_iff B S (⊤_ Scheme.{u}) hS hZ g (D.obj x)).1 hfp'.2.2⟩
-  · apply isAffineHom_of_isAffineHom_relocalizeMap B S (⊤_ Scheme.{u}) hS hZ g
+      (isQuasiCompact_relocalizeToYoneda_iff B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g (D.obj x)).1 hfp'.2.1,
+      (isQuasiSeparated_relocalizeToYoneda_iff B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g (D.obj x)).1 hfp'.2.2⟩
+  · apply isAffineHom_of_isAffineHom_relocalizeMap B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g
     have hL : L.map (D.map f) = α.inv.app (D.obj x) ≫
         (eqv.functor.map (eqv.inverse.map (Aov.map f))).left ≫ α.hom.app (D.obj y) :=
       (NatIso.naturality_1 α (D.map f)).symm
@@ -317,3 +319,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

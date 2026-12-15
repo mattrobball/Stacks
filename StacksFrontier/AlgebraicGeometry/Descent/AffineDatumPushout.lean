@@ -90,13 +90,15 @@ surjective flat morphism of affines is Stacks 02W3.
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.DescentDatum
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f)
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f)
 
 /-- **The `V`-component of the inverse gluing isomorphism is the action.** For a descent datum
 `(V, φ)` relative to `f : X ⟶ S`, the first component of `φ⁻¹ : X ×_S V ⟶ V ×_S X` sends a pair
@@ -118,10 +120,10 @@ lemma transition_inv_left_comp_snd :
     (Over.w D.transition.inv)
   simpa using h
 
-variable {Sa Sc : Scheme.{u}} [IsAffine Sa] [IsAffine Sc] {Q : Sc ⟶ Sa}
+variable {Sa Sc : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Sa] [AlgebraicGeometry.IsAffine Sc] {Q : Sc ⟶ Sa}
 
 /-- The product of two objects of `Over S` is a Cartesian square of the underlying schemes. -/
-private theorem isPullback_prod_left {S : Scheme.{u}} (A B : Over S) :
+private theorem isPullback_prod_left {S : AlgebraicGeometry.Scheme.{u}} (A B : Over S) :
     IsPullback (prod.fst : A ⨯ B ⟶ A).left (prod.snd : A ⨯ B ⟶ B).left A.hom B.hom :=
   Over.isPullback_of_binaryFan_isLimit (BinaryFan.mk prod.fst prod.snd) (prodIsProd A B)
 
@@ -135,11 +137,11 @@ datum in the sense of Stacks 023V. The statement proved is
 `AlgebraicGeometry.exists_descentPushout_of_isPullback`; what is done here is to produce its
 input — the three Cartesian squares, the action and the cocycle identity — from the descent
 datum. -/
-theorem exists_isPushout_appTop (hQs : Surjective Q) (hQf : Flat Q) (D : DescentDatum Q)
-    [IsAffineHom D.over.hom] :
+theorem exists_isPushout_appTop (hQs : AlgebraicGeometry.Surjective Q) (hQf : AlgebraicGeometry.Flat Q) (D : DescentDatum Q)
+    [AlgebraicGeometry.IsAffineHom D.over.hom] :
     ∃ (C : CommRingCat.{u}) (k : Γ(Sa, ⊤) ⟶ C) (p : C ⟶ Γ(D.over.left, ⊤)),
       Function.Injective p.hom ∧ IsPushout Q.appTop k D.over.hom.appTop p := by
-  have : IsAffine D.over.left := isAffine_of_isAffineHom D.over.hom
+  have : AlgebraicGeometry.IsAffine D.over.left := AlgebraicGeometry.isAffine_of_isAffineHom D.over.hom
   set A : Over Sa := (Over.map Q).obj D.over with hA
   set Xo : Over Sa := Over.mk Q with hXo
   have sq₁ : IsPullback (prod.fst : A ⨯ Xo ⟶ A).left (prod.snd : A ⨯ Xo ⟶ Xo).left
@@ -179,3 +181,4 @@ theorem exists_isPushout_appTop (hQs : Surjective Q) (hQf : Flat Q) (D : Descent
   exact ⟨C, k, p, hinj, hpush⟩
 
 end AlgebraicGeometry.DescentDatum
+end Stacks

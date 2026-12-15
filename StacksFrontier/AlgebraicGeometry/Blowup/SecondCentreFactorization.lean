@@ -169,9 +169,9 @@ type quasi-coherent ideal sheaf `ℐ` on `S` and a finite type quasi-coherent id
 the blowup of `S` in `ℐ`, there are a `d > 0` and a finite type quasi-coherent ideal sheaf
 `J ⊆ ℐ ^ d` whose inverse image on the blowup is `E ^ d · 𝒦`. -/
 theorem exists_factorization [CompactSpace S] [QuasiSeparatedSpace S]
-    (ℐ : S.IdealSheafData) (hℐ : ℐ.IsFiniteType)
-    (𝒦 : (blowUp ℐ).IdealSheafData) (h𝒦 : 𝒦.IsFiniteType) :
-    ∃ (d : ℕ) (J : S.IdealSheafData), 0 < d ∧ J.IsFiniteType ∧ J ≤ ℐ ^ d ∧
+    (ℐ : S.IdealSheafData) (hℐ : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType ℐ))
+    (𝒦 : (blowUp ℐ).IdealSheafData) (h𝒦 : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType 𝒦)) :
+    ∃ (d : ℕ) (J : S.IdealSheafData), 0 < d ∧ (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType J) ∧ J ≤ ℐ ^ d ∧
       J.supportSet ⊆ ℐ.supportSet ∪ (blowUpToBase ℐ).base '' 𝒦.supportSet ∧
       J.comap (blowUpToBase ℐ) = exceptionalIdeal ℐ ^ d * 𝒦 := by
   classical
@@ -262,19 +262,19 @@ centres `I` on `S` and `Z'` on the blowup of `I`, there are `d > 0` and a finite
 `Z'.supportSet`, whose pullback to the blowup is `exceptionalIdeal I ^ d * Z'`. -/
 theorem exists_factorization_blowUp [CompactSpace S] [QuasiSeparatedSpace S]
     (I : S.IdealSheafData)
-    (hI : FinitePresentation I.subschemeι)
+    (hI : AlgebraicGeometry.FinitePresentation I.subschemeι)
     (Z' : (AlgebraicGeometry.blowUp I).IdealSheafData)
-    (hZ' : FinitePresentation Z'.subschemeι) :
+    (hZ' : AlgebraicGeometry.FinitePresentation Z'.subschemeι) :
     ∃ (d : ℕ) (J : S.IdealSheafData), 0 < d ∧
-      Scheme.IdealSheafData.IsFiniteType J ∧ J ≤ I ^ d ∧
+      AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType J ∧ J ≤ I ^ d ∧
       (∀ x : S, x ∉ I.supportSet ∪
           (AlgebraicGeometry.blowUpToBase I).base '' Z'.supportSet →
         AlgebraicGeometry.IdealSheafData.stalk J x =
           AlgebraicGeometry.IdealSheafData.stalk (I ^ d) x) ∧
       J.comap (AlgebraicGeometry.blowUpToBase I)
         = AlgebraicGeometry.exceptionalIdeal I ^ d * Z' := by
-  have hIft : I.IsFiniteType := (Stacks.Flatness.finitePresentation_subschemeι_iff I).mp hI
-  have hZft : Z'.IsFiniteType := (Stacks.Flatness.finitePresentation_subschemeι_iff Z').mp hZ'
+  have hIft : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType I) := (Stacks.Flatness.finitePresentation_subschemeι_iff I).mp hI
+  have hZft : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType Z') := (Stacks.Flatness.finitePresentation_subschemeι_iff Z').mp hZ'
   obtain ⟨d, J, hd, hJft, hJle, hsupp, hcomap⟩ :=
     exists_factorization I hIft (Z'.comap (blowUpIso I).hom) (hZft.comap _)
   have hsurj : Function.Surjective ⇑(blowUpIso I).hom.base :=

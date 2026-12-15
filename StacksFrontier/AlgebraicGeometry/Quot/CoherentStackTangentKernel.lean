@@ -32,9 +32,10 @@ schemes is that spectrum map.
   `𝓕_{Y, k, y₀}` has a trivial base.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Deformation Deformation.Artin
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Deformation Deformation.Artin
 
 
 universe u
@@ -48,10 +49,11 @@ local instance {k : Type u} [Field k] (V : FGModuleCat.{u} k) : IsCentralScalar 
   Module.isCentralScalar_oppositeOfCommSemiring k V
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace CoherentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : CoherentSituation B S hS)
 
 attribute [local instance] cohCategory
@@ -68,9 +70,9 @@ abbrev baseQ : (Stack.fibredCategory B S hS D.Y.obj).val.obj ⥤ Over S :=
 `Coh_{X/Y}`. -/
 theorem toBaseElements_comp_baseQ : D.toBaseElements ⋙ D.baseQ = D.cohQ := rfl
 
-variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
+variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S)
   (x₀ : CoherentObject D)
-  (hx₀ : D.cohQ.obj x₀ = Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+  (hx₀ : D.cohQ.obj x₀ = Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
 
 /-- The predeformation category `𝓕_{Coh_{X/Y}, k, x₀}`. -/
 abbrev cohDef : PredeformationConstruction iΛ D.cohQ x₀ hx₀ :=
@@ -80,7 +82,7 @@ include hx₀ in
 /-- The base point of `S_Y` lies over `Spec k`. -/
 theorem baseQ_obj_toBaseElements :
     D.baseQ.obj (D.toBaseElements.obj x₀) =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) :=
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) :=
   imageBasePoint iΛ D.cohQ D.baseQ D.toBaseElements (D.toBaseElements_comp_baseQ) x₀ hx₀
 
 /-- The predeformation category `𝓕_{Y, k, y₀}` of the image of the base point. -/
@@ -92,7 +94,7 @@ abbrev baseDef : PredeformationConstruction iΛ D.baseQ (D.toBaseElements.obj x�
 omit D in
 /-- The category structure on a predeformation category. -/
 abbrev predefCategory {X : Type*} [Category X] (q : X ⥤ Over S) (y₀ : X)
-    (hy₀ : q.obj y₀ = Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) :
+    (hy₀ : q.obj y₀ = Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) :
     Category (predeformationCategory iΛ q y₀ hy₀).carrier :=
   (predeformationCategory iΛ q y₀ hy₀).category
 
@@ -107,13 +109,13 @@ abbrev cohToBase :
 
 /-- The scheme of the test scheme of a deformation is the spectrum of its algebra. -/
 theorem toScheme_deformationPoint (d : DeformationObject iΛ D.cohQ x₀ hx₀) :
-    (BigFppfOver.toScheme B S hS).obj d.point.T.left = Spec (CommRingCat.of d.algebra) :=
+    (BigFppfOver.toScheme B S hS).obj d.point.T.left = AlgebraicGeometry.Spec (CommRingCat.of d.algebra) :=
   congrArg Over.left d.base
 
 include hx₀ in
 /-- The scheme of the test scheme of the base point is `Spec k`. -/
 theorem toScheme_basePoint :
-    (BigFppfOver.toScheme B S hS).obj x₀.T.left = Spec (CommRingCat.of k) :=
+    (BigFppfOver.toScheme B S hS).obj x₀.T.left = AlgebraicGeometry.Spec (CommRingCat.of k) :=
   congrArg Over.left hx₀
 
 /-- The underlying morphism of schemes of the base of the arrow of a deformation is the
@@ -121,7 +123,7 @@ spectrum of its residue map. -/
 theorem toScheme_map_arrow_base (d : DeformationObject iΛ D.cohQ x₀ hx₀) :
     (BigFppfOver.toScheme B S hS).map (D.homOf d.arrow).base.left =
       eqToHom (D.toScheme_basePoint (k := k) iΛ x₀ hx₀) ≫
-        Spec.map (CommRingCat.ofHom (residueMap d.algebra)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (residueMap d.algebra)) ≫
           eqToHom (D.toScheme_deformationPoint iΛ x₀ hx₀ d).symm := by
   rw [← d.arrow_base]
   simp only [Category.assoc, eqToHom_trans, eqToHom_trans_assoc]
@@ -133,7 +135,7 @@ theorem toScheme_map_morphism_base {a b : DeformationObject iΛ D.cohQ x₀ hx�
     (m : DeformationMorphism iΛ D.cohQ x₀ hx₀ a b) :
     (BigFppfOver.toScheme B S hS).map (D.homOf m.arrow).base.left =
       eqToHom (D.toScheme_deformationPoint iΛ x₀ hx₀ b) ≫
-        Spec.map (CommRingCat.ofHom m.ringHom.hom.toRingHom) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom m.ringHom.hom.toRingHom) ≫
           eqToHom (D.toScheme_deformationPoint iΛ x₀ hx₀ a).symm := by
   rw [← m.arrow_base]
   simp only [Category.assoc, eqToHom_trans, eqToHom_trans_assoc]
@@ -161,16 +163,16 @@ theorem baseDef_fiber_eq {a b : DeformationObject iΛ D.baseQ (D.toBaseElements.
 
 /-- The spectrum of the ring map underlying an `eqToHom` of `𝒞_Λ` is an `eqToHom`. -/
 theorem spec_map_eqToHom {A A' : ArtinianLocalAlgCat Λ k} (h : A = A') :
-    Spec.map (CommRingCat.ofHom (eqToHom h).hom.toRingHom) =
-      eqToHom (congrArg (fun A : ArtinianLocalAlgCat Λ k => Spec (CommRingCat.of A))
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (eqToHom h).hom.toRingHom) =
+      eqToHom (congrArg (fun A : ArtinianLocalAlgCat Λ k => AlgebraicGeometry.Spec (CommRingCat.of A))
         h).symm := by
   subst h
   simp only [eqToHom_refl]
-  exact Spec.map_id _
+  exact AlgebraicGeometry.Spec.map_id _
 
 /-- A morphism of a predeformation category over an identity has an `eqToHom` as ring map. -/
 theorem ringHom_eq_eqToHom_of_isHomLift {X : Type*} [Category X] {q : X ⥤ Over S} {y₀ : X}
-    {hy₀ : q.obj y₀ = Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
+    {hy₀ : q.obj y₀ = Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
     {A : ArtinianLocalAlgCat.{u, u, u} Λ k}
     {a b : (predeformationCategory iΛ q y₀ hy₀).carrier}
     (f : a ⟶ b) [(predeformationCategory iΛ q y₀ hy₀).projection.IsHomLift (𝟙 A) f] :
@@ -188,7 +190,7 @@ theorem baseDef_toScheme_map_base {a b : DeformationObject iΛ D.baseQ (D.toBase
       (D.baseQ_obj_toBaseElements iΛ x₀ hx₀) a b) :
     (BigFppfOver.toScheme B S hS).map m.arrow.base =
       eqToHom (congrArg Over.left b.base) ≫
-        Spec.map (CommRingCat.ofHom m.ringHom.hom.toRingHom) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom m.ringHom.hom.toRingHom) ≫
           eqToHom (congrArg Over.left a.base).symm := by
   rw [← m.arrow_base]
   simp only [Category.assoc, eqToHom_trans, eqToHom_refl, Category.comp_id, eqToHom_trans_assoc,
@@ -204,7 +206,7 @@ theorem baseDef_toScheme_map_base_of_eqToHom
     (hr : m.ringHom = eqToHom h) :
     (BigFppfOver.toScheme B S hS).map m.arrow.base =
       eqToHom (((congrArg Over.left b.base).trans
-        (congrArg (fun A : ArtinianLocalAlgCat Λ k => Spec (CommRingCat.of A)) h).symm).trans
+        (congrArg (fun A : ArtinianLocalAlgCat Λ k => AlgebraicGeometry.Spec (CommRingCat.of A)) h).symm).trans
           (congrArg Over.left a.base).symm) := by
   rw [D.baseDef_toScheme_map_base iΛ x₀ hx₀ m, hr, spec_map_eqToHom]
   simp only [eqToHom_trans]
@@ -217,9 +219,9 @@ theorem toScheme_fiberPoint
     (x : (BasedCategory.ofFunctor (D.cohDef iΛ x₀ hx₀).projection).p.Fiber
       ((squareZeroExtensionArtinian.{u, u, u} Λ k).obj M)) :
     (BigFppfOver.toScheme B S hS).obj x.val.point.T.left =
-      Spec (CommRingCat.of (TrivSqZeroExt k M)) :=
+      AlgebraicGeometry.Spec (CommRingCat.of (TrivSqZeroExt k M)) :=
   (D.toScheme_deformationPoint iΛ x₀ hx₀ x.val).trans
-    (congrArg (fun A : ArtinianLocalAlgCat.{u, u, u} Λ k => Spec (CommRingCat.of A)) x.property)
+    (congrArg (fun A : ArtinianLocalAlgCat.{u, u, u} Λ k => AlgebraicGeometry.Spec (CommRingCat.of A)) x.property)
 
 /-- A deformation over `k[M]` has a *trivial base* when its test scheme maps to that of `x₀` by
 a morphism over `Y` whose underlying morphism of schemes is the spectrum of `k ⟶ k[M]`. -/
@@ -228,7 +230,7 @@ def HasTrivialBase
       ((squareZeroExtensionArtinian.{u, u, u} Λ k).obj M)) : Prop :=
   ∃ π : x.val.point.T ⟶ x₀.T, (BigFppfOver.toScheme B S hS).map π.left =
     eqToHom (D.toScheme_fiberPoint iΛ x₀ hx₀ M x) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k M))) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k M))) ≫
         eqToHom (D.toScheme_basePoint (k := k) iΛ x₀ hx₀).symm
 
 /-- Having a trivial base is invariant under isomorphism of the images in the fibre of
@@ -275,8 +277,8 @@ def HasTrivialBase' (d : DeformationObject iΛ D.cohQ x₀ hx₀)
     (h : d.algebra = (squareZeroExtensionArtinian.{u, u, u} Λ k).obj M) : Prop :=
   ∃ π : d.point.T ⟶ x₀.T, (BigFppfOver.toScheme B S hS).map π.left =
     eqToHom ((D.toScheme_deformationPoint iΛ x₀ hx₀ d).trans
-      (congrArg (fun A : ArtinianLocalAlgCat.{u, u, u} Λ k => Spec (CommRingCat.of A)) h)) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k M))) ≫
+      (congrArg (fun A : ArtinianLocalAlgCat.{u, u, u} Λ k => AlgebraicGeometry.Spec (CommRingCat.of A)) h)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k M))) ≫
         eqToHom (D.toScheme_basePoint (k := k) iΛ x₀ hx₀).symm
 
 /-- A deformation over `k[M]` receiving a reversed arrow from an object over the residue field
@@ -306,10 +308,10 @@ theorem hasTrivialBase'_of_morphism (b z : DeformationObject iΛ D.cohQ x₀ hx�
       ULift.ringEquiv.toRingHom := by
     ext a
     rfl
-  have hspec : IsIso (Spec.map (CommRingCat.ofHom
+  have hspec : IsIso (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (residueMap (Deformation.residueFieldObject.{u, u, u} Λ k)))) := by
     rw [hres]
-    exact inferInstanceAs (IsIso (Spec.map (ULift.ringEquiv (R := k)).toCommRingCatIso.hom))
+    exact inferInstanceAs (IsIso (AlgebraicGeometry.Spec.map (ULift.ringEquiv (R := k)).toCommRingCatIso.hom))
   have hiso : IsIso ((BigFppfOver.toScheme B S hS).map (D.homOf arb).base.left) := by
     rw [hσ]
     infer_instance
@@ -328,18 +330,18 @@ theorem hasTrivialBase'_of_morphism (b z : DeformationObject iΛ D.cohQ x₀ hx�
   rw [h1, hb, hr]
   simp only [hσ, IsIso.inv_comp, inv_eqToHom, Category.assoc, eqToHom_trans_assoc, eqToHom_refl,
     Category.id_comp]
-  have hc : Spec.map (CommRingCat.ofHom (squareZeroCrossUnder.{u, u, u}
+  have hc : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (squareZeroCrossUnder.{u, u, u}
       (Deformation.residueFieldObject.{u, u, u} Λ k) M).hom.hom.toRingHom) =
-      Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k M))) ≫
-        Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k M))) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (residueMap (Deformation.residueFieldObject.{u, u, u} Λ k))) := by
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
     congr 2
-  have key : Spec.map (CommRingCat.ofHom (squareZeroCrossUnder.{u, u, u}
+  have key : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (squareZeroCrossUnder.{u, u, u}
       (Deformation.residueFieldObject.{u, u, u} Λ k) M).hom.hom.toRingHom) ≫
-      inv (Spec.map (CommRingCat.ofHom
+      inv (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (residueMap (Deformation.residueFieldObject.{u, u, u} Λ k)))) =
-      Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k M))) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (TrivSqZeroExt k M))) :=
     (IsIso.comp_inv_eq _).2 hc
   exact congrArg (fun t => eqToHom _ ≫ t)
     ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ eqToHom _) key))
@@ -412,3 +414,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -63,7 +63,7 @@ theorem isIso_derived_of_isIso_restrict {X : Scheme.{u}} [HasDerivedCategory.{w}
   rw [DerivedCategory.isIso_iff]
   intro n
   refine isIso_of_isIso_restrict _ U hU fun i => ?_
-  exact ((Scheme.Modules.restrictFunctor (U i).ι).isIso_mapDerivedCategory_map_iff φ).mp (h i) n
+  exact ((CategoryTheory.Functor.isIso_mapDerivedCategory_map_iff (Scheme.Modules.restrictFunctor (U i).ι) φ)).mp (h i) n
 
 /-- The covering of a scheme by all of its affine opens, as an open covering. -/
 theorem isOpenCover_affineOpens (X : Scheme.{u}) :

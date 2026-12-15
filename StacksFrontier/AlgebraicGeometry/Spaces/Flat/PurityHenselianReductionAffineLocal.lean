@@ -50,15 +50,17 @@ The remaining three conjuncts are genuinely open here:
 * [Stacks Project, Tag 0CVE](https://stacks.math.columbia.edu/tag/0CVE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The reduction of Stacks 0CW4 to a local base, at the base change to `Spec 𝒪_{V, v}`.**
 For a module flat over `Y` along the fibre `f^{-1}(\{y\})` and pure above `y`, there is a
@@ -129,3 +131,4 @@ theorem isUniversallyPureAbove_of_isPureAbove_of_purityReductionAtSpecStalk
 end AlgebraicGeometry.Space
 
 end
+end Stacks

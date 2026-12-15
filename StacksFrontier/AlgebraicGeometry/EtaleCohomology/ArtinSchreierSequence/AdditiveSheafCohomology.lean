@@ -61,12 +61,12 @@ identification rests, is.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -84,11 +84,11 @@ sections of `𝒪_Xᵃ` over `U` are `Γ(U, U⁺ 𝒪_X)`, and `pullbackUnitIso`
 `Γ(U, 𝒪_U)`. -/
 def uliftAssociatedUnitIsoAdditiveSheafApp (U : X.Etale) :
     (((uliftSheafFunctor.{max (u + 1) v, u} X.smallEtaleTopology).obj
-      (smallEtaleAssociatedSheaf X (Scheme.unitModule X))).obj.obj (op U)) ≅
+      (AlgebraicGeometry.smallEtaleAssociatedSheaf X (AlgebraicGeometry.Scheme.unitModule X))).obj.obj (op U)) ≅
       (additiveSheaf.{u, v} X).obj.obj (op U) :=
   AddCommGrpCat.uliftFunctor.{max (u + 1) v, u}.mapIso
     (((Scheme.Modules.toPresheaf U.left).mapIso
-      (Scheme.Modules.pullbackUnitIso U.hom)).app (op ⊤))
+      (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso U.hom)).app (op ⊤))
 
 /-- **`𝐆_a` is the universe lift of the associated sheaf of the structure sheaf.** The sheaf
 `𝒪_Xᵃ`, whose sections over an étale `T ⟶ X` are `Γ(T, T⁺ 𝒪_X)` with coefficients in
@@ -96,13 +96,13 @@ def uliftAssociatedUnitIsoAdditiveSheafApp (U : X.Etale) :
 raised to `max (u + 1) v`. -/
 def uliftAssociatedUnitIsoAdditiveSheaf :
     (uliftSheafFunctor.{max (u + 1) v, u} X.smallEtaleTopology).obj
-        (smallEtaleAssociatedSheaf X (Scheme.unitModule X)) ≅ additiveSheaf.{u, v} X :=
+        (AlgebraicGeometry.smallEtaleAssociatedSheaf X (AlgebraicGeometry.Scheme.unitModule X)) ≅ additiveSheaf.{u, v} X :=
   (fullyFaithfulSheafToPresheaf _ _).preimageIso
     (NatIso.ofComponents (fun U ↦ uliftAssociatedUnitIsoAdditiveSheafApp.{v} X U.unop)
       (fun {U V} f ↦ by
         ext x
         exact congrArg ULift.up
-          (Scheme.Modules.pullbackUnitIso_app_pullbackSectionsMap
+          (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso_app_pullbackSectionsMap
             ((Scheme.Etale.forget X).map f.unop) x.down)))
 
 variable [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
@@ -126,8 +126,8 @@ def hgroupAddEquivSheafHAdditiveSheaf (n : ℕ) :
     Stacks.Topology.hasExt_sheafOpens.{u, u} X.toTopCat
   letI : HasExt.{u} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u}) :=
     IsGrothendieckAbelian.hasExt.{u} _
-  (hgroupIsoSmallEtaleGlobalCohomology X (Scheme.unitModule X) n).addCommGroupIsoToAddEquiv.trans
-    ((Scheme.smallEtaleSheafHUliftAddEquiv.{u, w, v} X _ (n + 1)).trans
+  (AlgebraicGeometry.hgroupIsoSmallEtaleGlobalCohomology X (AlgebraicGeometry.Scheme.unitModule X) n).addCommGroupIsoToAddEquiv.trans
+    ((AlgebraicGeometry.Scheme.smallEtaleSheafHUliftAddEquiv.{u, w, v} X _ (n + 1)).trans
       ((extFunctorObj.{w} _ (n + 1)).mapIso
         (uliftAssociatedUnitIsoAdditiveSheaf.{v} X)).addCommGroupIsoToAddEquiv)
 
@@ -141,8 +141,8 @@ theorem hgroupAddEquivSheafHAdditiveSheaf_apply (n : ℕ)
       IsGrothendieckAbelian.hasExt.{u} _
     hgroupAddEquivSheafHAdditiveSheaf.{w, v} X n x =
       Sheaf.H.map (uliftAssociatedUnitIsoAdditiveSheaf.{v} X).hom (n + 1)
-        (Scheme.smallEtaleSheafHUliftAddEquiv.{u, w, v} X _ (n + 1)
-          ((hgroupIsoSmallEtaleGlobalCohomology X (Scheme.unitModule X) n).hom x)) :=
+        (AlgebraicGeometry.Scheme.smallEtaleSheafHUliftAddEquiv.{u, w, v} X _ (n + 1)
+          ((AlgebraicGeometry.hgroupIsoSmallEtaleGlobalCohomology X (AlgebraicGeometry.Scheme.unitModule X) n).hom x)) :=
   rfl
 
 /-- **`hgroupAddEquivSheafHAdditiveSheaf` is natural.** Let `φ` be an endomorphism of `𝒪_X`, `ψ'`
@@ -151,13 +151,13 @@ an endomorphism of the associated sheaf `𝒪_Xᵃ` which `smallEtaleSectionsUni
 the universe lift of `ψ'`. Then the comparison carries `Hⁿ⁺¹(X, φ)` to `Hⁿ⁺¹(X_étale, ψ)`. -/
 theorem hgroupAddEquivSheafHAdditiveSheaf_naturality
     (φ : SheafOfModules.unit X.ringCatSheaf ⟶ SheafOfModules.unit X.ringCatSheaf)
-    (ψ' : smallEtaleAssociatedSheaf X (Scheme.unitModule X) ⟶
-      smallEtaleAssociatedSheaf X (Scheme.unitModule X))
+    (ψ' : AlgebraicGeometry.smallEtaleAssociatedSheaf X (AlgebraicGeometry.Scheme.unitModule X) ⟶
+      AlgebraicGeometry.smallEtaleAssociatedSheaf X (AlgebraicGeometry.Scheme.unitModule X))
     (ψ : additiveSheaf.{u, v} X ⟶ additiveSheaf.{u, v} X)
     (h₁ : (SheafOfModules.toSheaf X.ringCatSheaf).map φ ≫
-        (smallEtaleSectionsUnitIso X (Scheme.unitModule X)).hom =
-      (smallEtaleSectionsUnitIso X (Scheme.unitModule X)).hom ≫
-        (smallEtaleZariskiPushforward X).map ψ')
+        (AlgebraicGeometry.smallEtaleSectionsUnitIso X (AlgebraicGeometry.Scheme.unitModule X)).hom =
+      (AlgebraicGeometry.smallEtaleSectionsUnitIso X (AlgebraicGeometry.Scheme.unitModule X)).hom ≫
+        (AlgebraicGeometry.smallEtaleZariskiPushforward X).map ψ')
     (h₂ : (uliftSheafFunctor.{max (u + 1) v, u} X.smallEtaleTopology).map ψ' ≫
         (uliftAssociatedUnitIsoAdditiveSheaf.{v} X).hom =
       (uliftAssociatedUnitIsoAdditiveSheaf.{v} X).hom ≫ ψ)
@@ -168,17 +168,17 @@ theorem hgroupAddEquivSheafHAdditiveSheaf_naturality
     Stacks.Topology.hasExt_sheafOpens.{u, u} X.toTopCat
   let : HasExt.{u} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u}) :=
     IsGrothendieckAbelian.hasExt.{u} _
-  have e₁ : (hgroupIsoSmallEtaleGlobalCohomology X (Scheme.unitModule X) n).hom
+  have e₁ : (AlgebraicGeometry.hgroupIsoSmallEtaleGlobalCohomology X (AlgebraicGeometry.Scheme.unitModule X) n).hom
         ((Hfunctor X.ringCatSheaf ⊤ (n + 1)).map φ x) =
       Sheaf.H.map ψ' (n + 1)
-        ((hgroupIsoSmallEtaleGlobalCohomology X (Scheme.unitModule X) n).hom x) :=
+        ((AlgebraicGeometry.hgroupIsoSmallEtaleGlobalCohomology X (AlgebraicGeometry.Scheme.unitModule X) n).hom x) :=
     ConcreteCategory.congr_hom
-      (hgroupIsoSmallEtaleGlobalCohomology_hom_naturality (F := Scheme.unitModule X)
-        (G := Scheme.unitModule X) φ ψ' h₁ n) x
+      (AlgebraicGeometry.hgroupIsoSmallEtaleGlobalCohomology_hom_naturality (F := AlgebraicGeometry.Scheme.unitModule X)
+        (G := AlgebraicGeometry.Scheme.unitModule X) φ ψ' h₁ n) x
   rw [hgroupAddEquivSheafHAdditiveSheaf_apply, hgroupAddEquivSheafHAdditiveSheaf_apply]
   refine (congrArg (fun y ↦ Sheaf.H.map (uliftAssociatedUnitIsoAdditiveSheaf.{v} X).hom (n + 1)
-    (Scheme.smallEtaleSheafHUliftAddEquiv.{u, w, v} X _ (n + 1) y)) e₁).trans ?_
-  rw [Scheme.smallEtaleSheafHUliftAddEquiv_naturality, ← Sheaf.H.map_comp_apply, h₂,
+    (AlgebraicGeometry.Scheme.smallEtaleSheafHUliftAddEquiv.{u, w, v} X _ (n + 1) y)) e₁).trans ?_
+  rw [AlgebraicGeometry.Scheme.smallEtaleSheafHUliftAddEquiv_naturality, ← Sheaf.H.map_comp_apply, h₂,
     Sheaf.H.map_comp_apply]
 
 /-- **Vanishing of the cohomology of the structure sheaf in a positive degree gives vanishing of

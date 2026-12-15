@@ -463,7 +463,7 @@ end Stacks.PresheafOfModules.TensorInternalHom
 
 namespace Stacks.SheafOfModules.Invertible
 
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 open Stacks.SheafOfModules.TensorSheafification
 open Stacks.PresheafOfModules.TensorInternalHom
 

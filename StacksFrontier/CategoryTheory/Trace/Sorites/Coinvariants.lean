@@ -42,7 +42,7 @@ from linear representations using `Representation.asModuleNC`.
 
 open scoped MonoidAlgebra BigOperators
 
-open CategoryTheory.FilteredDerived
+open _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u v w x
 

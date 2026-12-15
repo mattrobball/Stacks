@@ -56,9 +56,11 @@ local instance in this file.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits Filter Topology
 
 namespace TopCat
+open scoped _root_.TopCat
 
 variable {J : Type*} [Category* J]
 
@@ -74,7 +76,7 @@ By `nhds_mono` and `nhds_induced`, `comap (C.π.app k) (𝓝 (C.π.app k x))` is
 `comap (C.π.app i) (𝓝 (C.π.app i x))` for every `x : C.pt`. -/
 theorem induced_π_app_le_induced_π_app {k i : J} (f : k ⟶ i) :
     (F.obj k).str.induced (C.π.app k).hom ≤ (F.obj i).str.induced (C.π.app i) := by
-  grw [← C.w f, coe_comp, ← induced_compose, induced_mono (F.map f).hom.continuous.le_induced]
+  grw [← C.w f, _root_.TopCat.coe_comp, ← induced_compose, induced_mono (F.map f).hom.continuous.le_induced]
 
 /-- For a cone `C` over `F : J ⥤ TopCat`, a morphism `f : k ⟶ i` and `W ⊆ C.pt`, the preimage
 under `C.π.app i` of the largest open subset of `F.obj i` whose preimage lies in `W` is contained
@@ -107,7 +109,7 @@ theorem interior_eq_iUnion_preimage_interior_kernImage (hC : IsLimit C) (W : Set
   ext x
   simp only [mem_interior_iff_mem_nhds, Set.mem_iUnion, Set.mem_preimage, ← mem_comap'',
     ← nhds_induced]
-  rw [induced_of_isLimit C hC, nhds_iInf]
+  rw [_root_.TopCat.induced_of_isLimit C hC, nhds_iInf]
   refine mem_iInf_of_directed (directed_of_isCofiltered fun k i f ↦ ?_) W
   exact nhds_mono <| induced_π_app_le_induced_π_app C f
 
@@ -152,3 +154,4 @@ theorem exists_isOpen_eq_preimage_of_isCompact_of_isOpen (hC : IsLimit C) {W : S
   exact ⟨i, U, hU, hWU.antisymm hUW⟩
 
 end TopCat
+end Stacks

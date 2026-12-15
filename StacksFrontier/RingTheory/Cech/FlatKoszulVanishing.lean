@@ -63,10 +63,11 @@ statement there is exactness of `0 → Č⁰ → Č¹`, i.e. injectivity of the 
 * [Stacks Project, Tag 0G7P](https://stacks.math.columbia.edu/tag/0G7P)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v
 
@@ -81,21 +82,21 @@ variable {R : Type u} [CommRing R] {r : ℕ} (f : Fin r → R)
 
 /-- The differential of `Cech.cechComplex` from degree `p` to degree `p + 1` is the Čech
 differential `Cech.cechD`, read on underlying linear maps. -/
-theorem hom_cechComplex_d (p : ℕ) : ((cechComplex f M).d p (p + 1)).hom = cechD f M p :=
+theorem hom_cechComplex_d (p : ℕ) : ((Root.Cech.cechComplex f M).d p (p + 1)).hom = cechD f M p :=
   congrArg ModuleCat.Hom.hom
-    (show (cechComplex f M).d p (p + 1) = ModuleCat.ofHom (cechD f M p) from by
-      simp [cechComplex])
+    (show (Root.Cech.cechComplex f M).d p (p + 1) = ModuleCat.ofHom (cechD f M p) from by
+      simp [Root.Cech.cechComplex])
 
 /-- `Cech.hom_cechComplex_d` in degree `0`, with the target degree written as the numeral `1`. -/
-theorem hom_cechComplex_d_zero : ((cechComplex f M).d 0 1).hom = cechD f M 0 :=
+theorem hom_cechComplex_d_zero : ((Root.Cech.cechComplex f M).d 0 1).hom = cechD f M 0 :=
   hom_cechComplex_d f M 0
 
 /-- Vanishing of the cohomology of `Cech.cechComplex` in degree `j` is exactness of the pair of
 linear maps underlying the differentials meeting there. -/
 private theorem isZero_homology_iff_exact_hom (i j k : ℕ)
     (hi : (ComplexShape.up ℕ).prev j = i) (hk : (ComplexShape.up ℕ).next j = k) :
-    IsZero ((cechComplex f M).homology j) ↔
-      Function.Exact ((cechComplex f M).d i j).hom ((cechComplex f M).d j k).hom :=
+    IsZero ((Root.Cech.cechComplex f M).homology j) ↔
+      Function.Exact ((Root.Cech.cechComplex f M).d i j).hom ((Root.Cech.cechComplex f M).d j k).hom :=
   (HomologicalComplex.exactAt_iff_isZero_homology _ _).symm.trans
     ((HomologicalComplex.exactAt_iff' _ i j k (by simpa using hi) (by simpa using hk)).trans
       (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _))
@@ -103,7 +104,7 @@ private theorem isZero_homology_iff_exact_hom (i j k : ℕ)
 /-- The extended alternating Čech complex has vanishing cohomology in degree `p + 1` exactly
 when the two Čech differentials meeting in that degree are an exact pair of linear maps. -/
 theorem isZero_homology_succ_iff (p : ℕ) :
-    IsZero ((cechComplex f M).homology (p + 1)) ↔
+    IsZero ((Root.Cech.cechComplex f M).homology (p + 1)) ↔
       Function.Exact (cechD f M p) (cechD f M (p + 1)) := by
   rw [isZero_homology_iff_exact_hom f M p (p + 1) (p + 2) (by simp) (by simp),
     hom_cechComplex_d, hom_cechComplex_d]
@@ -112,9 +113,9 @@ theorem isZero_homology_succ_iff (p : ℕ) :
 /-- The extended alternating Čech complex has vanishing cohomology in degree `0` exactly when
 its first differential is injective, written as exactness of the pair `0`, `Cech.cechD f M 0`. -/
 theorem isZero_homology_zero_iff :
-    IsZero ((cechComplex f M).homology 0) ↔
-      Function.Exact (0 : cechTerm f M 0 →ₗ[R] cechTerm f M 0) (cechD f M 0) := by
-  have hzero : ((cechComplex f M).d 0 0).hom = 0 := by
+    IsZero ((Root.Cech.cechComplex f M).homology 0) ↔
+      Function.Exact (0 : Root.Cech.cechTerm f M 0 →ₗ[R] Root.Cech.cechTerm f M 0) (cechD f M 0) := by
+  have hzero : ((Root.Cech.cechComplex f M).d 0 0).hom = 0 := by
     rw [HomologicalComplex.shape _ 0 0 (by simp)]
     rfl
   rw [isZero_homology_iff_exact_hom f M 0 0 1 (by simp) (by simp), hzero, hom_cechComplex_d_zero]
@@ -147,8 +148,8 @@ theorem exact_cechD_of_flat (p : ℕ)
 /-- `Cech.exact_cechD_of_flat` in degree `0`: injectivity of the first Čech differential passes
 from the coefficient module `R` to a flat module `M`. -/
 theorem exact_zero_cechD_of_flat
-    (h : Function.Exact (0 : cechTerm f R 0 →ₗ[R] cechTerm f R 0) (cechD f R 0)) :
-    Function.Exact (0 : cechTerm f M 0 →ₗ[R] cechTerm f M 0) (cechD f M 0) := by
+    (h : Function.Exact (0 : Root.Cech.cechTerm f R 0 →ₗ[R] Root.Cech.cechTerm f R 0) (cechD f R 0)) :
+    Function.Exact (0 : Root.Cech.cechTerm f M 0 →ₗ[R] Root.Cech.cechTerm f M 0) (cechD f M 0) := by
   have hT := Module.Flat.lTensor_exact M h
   rw [LinearMap.lTensor_zero] at hT
   refine Function.Exact.of_ladder_linearEquiv_of_exact
@@ -167,7 +168,7 @@ Stacks 0G6L is the case `M = R`; the complex for `M` is `M ⊗_R` the complex fo
 Stacks 0G6H, and flatness of `M` turns the vanishing for `R` into the vanishing for `M`. -/
 theorem cechComplex_homology_isZero_of_isKoszulRegular_of_flat
     (hf : Koszul.IsKoszulRegular f) (p : ℕ) (hp : p ≠ r) :
-    IsZero ((cechComplex f M).homology p) := by
+    IsZero ((Root.Cech.cechComplex f M).homology p) := by
   match p with
   | 0 =>
     exact (isZero_homology_zero_iff f M).2 (exact_zero_cechD_of_flat f M
@@ -185,11 +186,11 @@ a degree coming from `ℕ` the cohomology is transported by
 `HomologicalComplex.extendHomologyIso`. -/
 theorem extend_homology_isZero_of_isKoszulRegular_of_flat
     (hf : Koszul.IsKoszulRegular f) (q : ℤ) (hq : q ≠ (r : ℤ)) :
-    IsZero (((cechComplex f M).extend ComplexShape.embeddingUpNat).homology q) := by
-  set K := (cechComplex f M).extend ComplexShape.embeddingUpNat with hK
+    IsZero (((Root.Cech.cechComplex f M).extend ComplexShape.embeddingUpNat).homology q) := by
+  set K := (Root.Cech.cechComplex f M).extend ComplexShape.embeddingUpNat with hK
   by_cases hq0 : 0 ≤ q
   · obtain ⟨n, rfl⟩ : ∃ n : ℕ, q = n := ⟨q.toNat, by simp [hq0]⟩
-    refine IsZero.of_iso ?_ (HomologicalComplex.extendHomologyIso (cechComplex f M)
+    refine IsZero.of_iso ?_ (HomologicalComplex.extendHomologyIso (Root.Cech.cechComplex f M)
       ComplexShape.embeddingUpNat (j := n) (j' := (n : ℤ)) (by simp))
     exact cechComplex_homology_isZero_of_isKoszulRegular_of_flat f M hf n
       (by exact_mod_cast hq)
@@ -203,3 +204,4 @@ theorem extend_homology_isZero_of_isKoszulRegular_of_flat
 end Cech
 
 end
+end Stacks

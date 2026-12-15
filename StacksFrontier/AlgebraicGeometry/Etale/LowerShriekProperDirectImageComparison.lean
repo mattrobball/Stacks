@@ -54,13 +54,15 @@ shrieks are taken on derived categories by `Functor.mapDerivedCategory`, being e
 * [Stacks Project, Tag 0F51](https://stacks.math.columbia.edu/tag/0F51)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] SmallEtale.isGrothendieckAbelian_sheaf_succ
 
@@ -70,13 +72,13 @@ variable (B : BigEtaleSite.{u}) (Λ : Type u) [Ring Λ] {X Y Z : B.Scheme}
 quasi-finite and `h` proper: Stacks 0F79, `g_! ≅ h_! ∘ f_!` with `h_!` the proper-support direct
 image, followed by Stacks 0F51, `h_! = h_*`. -/
 def fShriekCompPushforwardIso (f : X ⟶ Y) (h : Y ⟶ Z) (g : X ⟶ Z) (w : f ≫ h = g)
-    [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-    [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)]
-    [IsProper (B.inclusion.map h)] :
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)]
+    [AlgebraicGeometry.IsProper (B.inclusion.map h)] :
     fShriekFunctor.{u, u} B g ≅ fShriekFunctor.{u, u} B f ⋙ etalePushforward.{u, u + 1} B h := by
   subst w
-  have : IsSeparated (B.inclusion.map h) := IsProper.toIsSeparated
-  have : LocallyOfFiniteType (B.inclusion.map h) := IsProper.toLocallyOfFiniteType
+  have : AlgebraicGeometry.IsSeparated (B.inclusion.map h) := AlgebraicGeometry.IsProper.toIsSeparated
+  have : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map h) := AlgebraicGeometry.IsProper.toLocallyOfFiniteType
   exact Iso.trans (fShriekCompProperIso.{u, u} B f h)
     (Functor.isoWhiskerLeft (fShriekFunctor.{u, u} B f)
       (properSupportIsoPushforward.{u, u + 1} B h))
@@ -84,9 +86,9 @@ def fShriekCompPushforwardIso (f : X ⟶ Y) (h : Y ⟶ Z) (g : X ⟶ Z) (w : f �
 /-- **`g_! ≅ h_* ∘ f_!` on sheaves of `Λ`-modules**: the `Λ`-linear lift of
 `AlgebraicGeometry.SmallEtale.fShriekCompPushforwardIso`. -/
 def fShriekModCompPushforwardIso (f : X ⟶ Y) (h : Y ⟶ Z) (g : X ⟶ Z) (w : f ≫ h = g)
-    [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-    [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)]
-    [IsProper (B.inclusion.map h)] :
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)]
+    [AlgebraicGeometry.IsProper (B.inclusion.map h)] :
     etaleModuleLift B Λ (fShriekFunctor.{u, u} B g) ≅
       etaleModuleLift B Λ (fShriekFunctor.{u, u} B f) ⋙ etalePushforwardMod B Λ h :=
   (etaleModuleLiftCompIso B Λ (fShriekFunctor.{u, u} B f) (etalePushforward.{u, u + 1} B h)
@@ -106,9 +108,9 @@ theorem moduleTorsionSheafProperty_of_natCast_eq_zero (m : ℕ) (hm : 0 < m) (h�
 section Derived
 
 variable (f : X ⟶ Y) (h : Y ⟶ Z) (g : X ⟶ Z) (w : f ≫ h = g)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)]
-  [IsProper (B.inclusion.map h)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)]
+  [AlgebraicGeometry.IsProper (B.inclusion.map h)]
   [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X Λ)]
   [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B Y Λ)]
   [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B Z Λ)]
@@ -163,7 +165,7 @@ change), and the composition comparison of bounded below derived functors gives 
 resolution of `f_! M` which `h_*` carries to a quasi-isomorphism
 (`Stacks.ExactCompDerived.exists_quasiIso_isKInjective_quasiIso_map_of_isStrictlyGE`). -/
 theorem isIso_lowerShriekProperDirectImageMap_app_of_isGE
-    [LocallyQuasiFinite (B.inclusion.map (f ≫ h))]
+    [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map (f ≫ h))]
     (K : DerivedCategory (ModuleSheaf.{u, u, u} B X Λ)) (n : ℤ) [K.IsGE n]
     (hK : moduleTorsionCohomologyProperty.{u, u, w, u} B X Λ K) :
     IsIso ((lowerShriekProperDirectImageMap B Λ f h g w RH αH).app K) := by
@@ -192,7 +194,7 @@ bounded dimension, so `Rh_*` has finite cohomological dimension there
 (`AlgebraicGeometry.SmallEtale.quasiIso_etalePushforwardMod_map_of_rightAcyclic`, [Stacks, Tag
 095U] and [Stacks, Tag 07K7]). -/
 theorem isIso_lowerShriekProperDirectImageMap_of_natCast_eq_zero
-    [LocallyQuasiFinite (B.inclusion.map (f ≫ h))] (m : ℕ) (hm : 0 < m) (hΛ : (m : Λ) = 0) :
+    [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map (f ≫ h))] (m : ℕ) (hm : 0 < m) (hΛ : (m : Λ) = 0) :
     IsIso (lowerShriekProperDirectImageMap B Λ f h g w RH αH) := by
   refine Stacks.ExactCompDerived.isIso_map_of_forall _ _ _ _ RH αH fun P => ?_
   obtain ⟨M⟩ := P
@@ -226,7 +228,7 @@ theorem isIso_lowerShriekProperDirectImageMap_app
     (hK : (∃ n : ℤ, K.IsGE n ∧ moduleTorsionCohomologyProperty.{u, u, w, u} B X Λ K) ∨
       ∃ m : ℕ, 0 < m ∧ (m : Λ) = 0) :
     IsIso ((lowerShriekProperDirectImageMap B Λ f h g w RH αH).app K) := by
-  have : LocallyQuasiFinite (B.inclusion.map (f ≫ h)) := by rwa [w]
+  have : AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map (f ≫ h)) := by rwa [w]
   rcases hK with ⟨n, hn, hK⟩ | ⟨m, hm, hΛ⟩
   · exact isIso_lowerShriekProperDirectImageMap_app_of_isGE B Λ f h g w RH αH K n hK
   · have := isIso_lowerShriekProperDirectImageMap_of_natCast_eq_zero B Λ f h g w RH αH m hm hΛ
@@ -237,3 +239,4 @@ end Derived
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

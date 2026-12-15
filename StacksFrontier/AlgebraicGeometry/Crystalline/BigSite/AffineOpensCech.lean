@@ -49,7 +49,8 @@ by the `U_i`, read over `Γ(S, 𝒪_S)` (`AffineOpens.cechComplexIso`).  Hence:
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
 
 universe w u
 
@@ -138,14 +139,14 @@ quasi-coherent `M`, read over `Γ(S, 𝒪_S)`: [Stacks, Tag 01XD]. -/
 def homologyIso (M : X.Modules) [M.IsQuasicoherent] (r : ℕ) :
     ((complexFunctor U (ModuleCat.{u} Γ(S, ⊤))).obj (moduleSections f M)).homology r ≅
       (ModuleCat.restrictScalars (baseHom f)).obj
-        (((SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).rightDerived r).obj M) :=
+        (((_root_.SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).rightDerived r).obj M) :=
   haveI := Stacks.Cohomology.CechAcyclic.preservesHomology_restrictScalars (baseHom f)
   (HomologicalComplex.homologyFunctor _ (ComplexShape.up ℕ) r).mapIso
       (cechComplexIso f U hU M) ≪≫
     ((Stacks.Cohomology.CechSheaf.cechComplex.{u, u, u, u} ⊤ (opens U) hU.symm M).sc
       r).mapHomologyIso (ModuleCat.restrictScalars (baseHom f)) ≪≫
     (ModuleCat.restrictScalars (baseHom f)).mapIso
-      (rightDerivedEvaluationCechHomologyIso X ⊤ (opens U) hU.symm
+      (AlgebraicGeometry.rightDerivedEvaluationCechHomologyIso X ⊤ (opens U) hU.symm
         (isAffineOpen_iInf_opens U) M r).symm
 
 include hU in
@@ -168,11 +169,11 @@ include hU in
 coherent on a scheme proper over a Noetherian affine scheme: it is `H^r(X, M)`, which is a finite
 `Γ(S, 𝒪_S)`-module by [Stacks, Tag 02O6]. -/
 theorem moduleFinite_homology_moduleSections [IsAffine S] [IsLocallyNoetherian S] [IsProper f]
-    (M : X.Modules) [M.IsCoherent] (r : ℕ) :
+    (M : X.Modules) [(Root.SheafOfModules.IsCoherent M)] (r : ℕ) :
     Module.Finite Γ(S, ⊤)
       (((complexFunctor U (ModuleCat.{u} Γ(S, ⊤))).obj (moduleSections f M)).homology r) := by
-  have : M.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent M
-  have hfin := ProperCoherenceWitness.moduleFinite_cohomology f M r
+  have : M.IsQuasicoherent := isQuasicoherent_of_isCoherent M
+  have hfin := AlgebraicGeometry.ProperCoherenceWitness.moduleFinite_cohomology f M r
   exact @Module.Finite.equiv _ _ _ _ _ _ _ _ hfin (homologyIso f U hU M r).symm.toLinearEquiv
 
 end Cover
@@ -282,7 +283,7 @@ theorem isFiniteType_sheafify (hP : IsLocalizing P) (hfin : IsFiniteOnAffines P)
 finite is coherent**, on a locally Noetherian scheme ([Stacks, Tag 01XZ]). -/
 theorem isCoherent_sheafify [IsLocallyNoetherian X] (hP : IsLocalizing P)
     (hfin : IsFiniteOnAffines P) :
-    (sheafify P).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (sheafify P)) :=
   have := isQuasicoherent_sheafify hP
   have := isFiniteType_sheafify hP hfin
   Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_isQuasicoherent_of_isFiniteType _
@@ -399,3 +400,4 @@ theorem moduleFinite_homology_presheafSections [IsAffine S] [IsLocallyNoetherian
 end CechLocalizing
 
 end Crystalline.GlobalCrystallineSituation.AffineOpens
+end Stacks

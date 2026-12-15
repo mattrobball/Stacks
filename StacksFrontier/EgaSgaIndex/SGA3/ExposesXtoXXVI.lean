@@ -460,13 +460,13 @@ add_to_sga "3 XIV 2.13" "directness clause" Submodule.supIndep_torsionBy
 add_to_sga "3 XIV 2.13" "partial" Submodule.torsionBySet_isInternal
 add_to_sga "3 XIV 2.13" "partial" Submodule.torsionBy_isInternal
 add_to_sga "3 XIV 2.15" "more general"
-  CategoryTheory.Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable
+  Stacks.CategoryTheory.Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable
 add_to_sga "3 XIV 2.17" AlgebraicGeometry.Scheme.IsRationalOver
 add_to_sga "3 XIV 2.17" "more general" LieAlgebra.exists_isRegular
 add_to_sga "3 XIV 2.17" "more general" LieAlgebra.exists_isRegular_of_finrank_le_card
 add_to_sga "3 XIV 2.17" "more general" LieModule.exists_isRegular
 add_to_sga "3 XIV 2.17" "more general" LieModule.exists_isRegular_of_finrank_le_card
-add_to_sga "3 XIV 2.17" PurelyTranscendental
+add_to_sga "3 XIV 2.17" Stacks.PurelyTranscendental
 add_to_sga "3 XIV 3.10" "more general" LieAlgebra.exists_isRegular
 add_to_sga "3 XIV 3.10" "more general" LieAlgebra.exists_isRegular_of_finrank_le_card
 add_to_sga "3 XIV 3.10" "more general" LieModule.exists_isRegular
@@ -479,7 +479,7 @@ add_to_sga "3 XIV 5.3" "h ⊆ Nil(a" LieAlgebra.toLieSubmodule_le_rootSpace_zero
 add_to_sga "3 XIV 5.3" "more general" LieAlgebra.zeroRootSubalgebra
 add_to_sga "3 XIV 5.3" LieSubalgebra.engel
 add_to_sga "3 XIV 6.1" AlgebraicGeometry.Scheme.IsRationalOver
-add_to_sga "3 XIV 6.1" PurelyTranscendental
+add_to_sga "3 XIV 6.1" Stacks.PurelyTranscendental
 add_to_sga "3 XIV Lemma5" "partial" RootPairing.Base.IsPos.reflectionPerm
 add_to_sga "3 XIV Lemma5" "sign reversal of ±a_i" RootPairing.reflection_apply_self
 add_to_sga "3 XIV Lemma5" "sign reversal of ±a_i" RootPairing.rootSpanMem_reflectionPerm_self

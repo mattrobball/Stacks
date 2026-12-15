@@ -23,11 +23,13 @@ the two colimits.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w x v u
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 /-- **The point of a colimit cocone over a diagram of acyclic complexes is acyclic**, along a
 shape whose colimits in the base category are exact. -/
@@ -39,3 +41,4 @@ lemma acyclic_of_isColimit {A : Type u} [Category.{v} A] [Abelian A] {I : Type*}
     (IsColimit.coconePointUniqueUpToIso (colimit.isColimit K) hc)
 
 end HomologicalComplex
+end Stacks

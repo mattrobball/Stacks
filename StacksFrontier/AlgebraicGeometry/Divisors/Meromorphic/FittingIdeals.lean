@@ -63,8 +63,9 @@ one and the same ideal sheaf. The left-hand side of the base-change result uses
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct TopologicalSpace
-open scoped AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TensorProduct _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -74,9 +75,9 @@ private lemma moduleFittingIdeal_eq_of_linearEquiv
     {R M N : Type u} [CommRing R] [AddCommGroup M] [Module R M]
     [Module.Finite R M] [AddCommGroup N] [Module R N] [Module.Finite R N]
     (e : M ≃ₗ[R] N) (k : ℤ) :
-    _root_.fittingIdeal (R := R) (M := M) k = _root_.fittingIdeal (R := R) (M := N) k := by
+    Stacks.fittingIdeal (R := R) (M := M) k = Stacks.fittingIdeal (R := R) (M := N) k := by
   by_cases hk : k < 0
-  · simp [_root_.fittingIdeal, hk]
+  · simp [Stacks.fittingIdeal, hk]
   · obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le (le_of_not_gt hk)
     exact fittingIdeal_eq_of_linearEquiv e n
 
@@ -84,10 +85,10 @@ private lemma moduleFittingIdeal_eq_of_linearEquiv
 private lemma moduleFittingIdeal_baseChange
     {R M S : Type u} [CommRing R] [AddCommGroup M] [Module R M] [Module.Finite R M]
     [CommRing S] [Algebra R S] (k : ℤ) :
-    _root_.fittingIdeal (R := S) (M := TensorProduct R S M) k =
-      Ideal.map (algebraMap R S) (_root_.fittingIdeal (R := R) (M := M) k) := by
+    Stacks.fittingIdeal (R := S) (M := TensorProduct R S M) k =
+      Ideal.map (algebraMap R S) (Stacks.fittingIdeal (R := R) (M := M) k) := by
   by_cases hk : k < 0
-  · simp [_root_.fittingIdeal, hk]
+  · simp [Stacks.fittingIdeal, hk]
   · obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le (le_of_not_gt hk)
     exact (fittingIdeal_basic_properties.{u, u, u, u} (R := R) (M := M)).2.2.1 S n
 
@@ -97,14 +98,14 @@ private lemma moduleFittingIdeal_map_eq_of_extendScalars_iso {R S : CommRingCat.
     {M N : Type u} [AddCommGroup M] [Module R M] [Module.Finite R M]
     [AddCommGroup N] [Module S N] [Module.Finite S N]
     (e : (ModuleCat.extendScalars α.hom).obj (ModuleCat.of R M) ≅ ModuleCat.of S N) (k : ℤ) :
-    Ideal.map α.hom (_root_.fittingIdeal (R := R) (M := M) k) =
-      _root_.fittingIdeal (R := S) (M := N) k := by
+    Ideal.map α.hom (Stacks.fittingIdeal (R := R) (M := M) k) =
+      Stacks.fittingIdeal (R := S) (M := N) k := by
   let : Algebra R S := α.hom.toAlgebra
   let ε : TensorProduct R S M ≃ₗ[S] N :=
     LinearEquiv.ofBijective e.hom.hom (ConcreteCategory.bijective_of_isIso e.hom)
   exact (moduleFittingIdeal_baseChange k).symm.trans (moduleFittingIdeal_eq_of_linearEquiv ε k)
 
-private noncomputable def moduleSectionsIsoOfIso {X : Scheme.{u}} {F G : X.Modules}
+private noncomputable def moduleSectionsIsoOfIso {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules}
     (e : F ≅ G) (U : X.Opens) : Γ(F, U) ≃ₗ[Γ(X, U)] Γ(G, U) := by
   let φ : Γ(F, U) →ₗ[Γ(X, U)] Γ(G, U) := (e.hom.val.app (Opposite.op U)).hom
   let ψ : Γ(G, U) →ₗ[Γ(X, U)] Γ(F, U) := (e.inv.val.app (Opposite.op U)).hom
@@ -116,14 +117,14 @@ private noncomputable def moduleSectionsIsoOfIso {X : Scheme.{u}} {F G : X.Modul
       e.inv_hom_id using 1 <;> rfl
   exact LinearEquiv.ofLinearMap φ ψ hright hleft
 
-private lemma moduleFittingIdeal_map_basicOpen {X : Scheme.{u}} (F : X.Modules)
+private lemma moduleFittingIdeal_map_basicOpen {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     [F.IsFiniteType] [F.IsQuasicoherent] (U : X.affineOpens) (s : Γ(X, U.val))
     [Module.Finite Γ(X, U.val) Γ(F, U.val)]
     [Module.Finite Γ(X, (X.affineBasicOpen s).val) Γ(F, (X.affineBasicOpen s).val)] (k : ℤ) :
     Ideal.map (((𝟙 X : X ⟶ X).appLE U.val (X.affineBasicOpen s).val
       (X.basicOpen_le s)).hom)
-        (_root_.fittingIdeal (M := Γ(F, U.val)) k) =
-      _root_.fittingIdeal (M := Γ(F, (X.affineBasicOpen s).val)) k := by
+        (Stacks.fittingIdeal (M := Γ(F, U.val)) k) =
+      Stacks.fittingIdeal (M := Γ(F, (X.affineBasicOpen s).val)) k := by
   classical
   let i : X ⟶ X := 𝟙 X
   let V : X.affineOpens := X.affineBasicOpen s
@@ -131,33 +132,33 @@ private lemma moduleFittingIdeal_map_basicOpen {X : Scheme.{u}} (F : X.Modules)
   exact moduleFittingIdeal_map_eq_of_extendScalars_iso (N := Γ(F, V.val))
     (i.appLE U.val V.val (X.basicOpen_le s))
     (affinePullbackSectionsBaseChangeIso i F U.property V.property (X.basicOpen_le s) ≪≫
-      (moduleSectionsIsoOfIso ((Scheme.Modules.pullbackId X).app F) V.val).toModuleIso) k
+      (moduleSectionsIsoOfIso ((AlgebraicGeometry.Scheme.Modules.pullbackId X).app F) V.val).toModuleIso) k
 
 /-- The `k`-th Fitting ideal sheaf of a sheaf of modules on a scheme. On
 affine opens it is determined by the Fitting ideals of the modules of
 sections. -/
 @[sga "7 VI 5.2" "more general", sga "7 VI 5.5" "special case"]
-noncomputable def fittingIdeal {X : Scheme.{u}} (F : X.Modules) (k : ℤ) :
+noncomputable def fittingIdeal {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (k : ℤ) :
     X.IdealSheafData := by
   classical
-  exact Scheme.IdealSheafData.ofIdeals fun U ↦
+  exact AlgebraicGeometry.Scheme.IdealSheafData.ofIdeals fun U ↦
     if h : Module.Finite Γ(X, U.val) Γ(F, U.val) then
       haveI := h
-      _root_.fittingIdeal (M := Γ(F, U.val)) k
+      Stacks.fittingIdeal (M := Γ(F, U.val)) k
     else ⊥
 
 /-- On every affine open, the Fitting ideal sheaf of a finite type
 quasi-coherent module is the module-theoretic Fitting ideal of its sections. -/
-theorem fittingIdeal_ideal {X : Scheme.{u}} (F : X.Modules)
+theorem fittingIdeal_ideal {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     [F.IsFiniteType] [F.IsQuasicoherent] (k : ℤ) (U : X.affineOpens)
     [Module.Finite Γ(X, U.val) Γ(F, U.val)] :
     (fittingIdeal F k).ideal U =
-      _root_.fittingIdeal (M := Γ(F, U.val)) k := by
+      Stacks.fittingIdeal (M := Γ(F, U.val)) k := by
   classical
   let A : ∀ V : X.affineOpens, Ideal Γ(X, V.val) := fun V ↦
     if h : Module.Finite Γ(X, V.val) Γ(F, V.val) then
       have := h
-      _root_.fittingIdeal (M := Γ(F, V.val)) k
+      Stacks.fittingIdeal (M := Γ(F, V.val)) k
     else ⊥
   have hmap (V : X.affineOpens) (s : Γ(X, V.val)) :
       (A V).map (X.presheaf.map (homOfLE (X.basicOpen_le s)).op).hom =
@@ -172,13 +173,13 @@ theorem fittingIdeal_ideal {X : Scheme.{u}} (F : X.Modules)
   let J : X.IdealSheafData :=
     { ideal := A
       map_ideal_basicOpen := hmap }
-  change (Scheme.IdealSheafData.ofIdeals J.ideal).ideal U = _
-  rw [Scheme.IdealSheafData.ofIdeals_ideal J]
+  change (AlgebraicGeometry.Scheme.IdealSheafData.ofIdeals J.ideal).ideal U = _
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.ofIdeals_ideal J]
   exact dite_eq_left ‹Module.Finite Γ(X, U.val) Γ(F, U.val)›
 
 /-- Isomorphic sheaves of modules on a scheme have the same Fitting ideal sheaves: the Fitting
 ideal sheaf is an invariant of the isomorphism class of the module. -/
-theorem fittingIdeal_eq_of_iso {X : Scheme.{u}} {F G : X.Modules} (e : F ≅ G) (k : ℤ) :
+theorem fittingIdeal_eq_of_iso {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules} (e : F ≅ G) (k : ℤ) :
     fittingIdeal F k = fittingIdeal G k := by
   classical
   unfold AlgebraicGeometry.fittingIdeal
@@ -197,18 +198,18 @@ theorem fittingIdeal_eq_of_iso {X : Scheme.{u}} {F G : X.Modules} (e : F ≅ G) 
 /-- **Stacks Project, Tag 0C3D.** Fitting ideal sheaves of finite type
 quasi-coherent modules commute with arbitrary base change. -/
 @[stacks 0C3D]
-theorem fittingIdeal_comap {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem fittingIdeal_comap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (F : Y.Modules) [F.IsFiniteType] [F.IsQuasicoherent] (k : ℤ) :
     (fittingIdeal F k).comap f =
-      fittingIdeal ((Scheme.Modules.pullback f).obj F) k := by
+      fittingIdeal ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) k := by
   classical
-  let G := (Scheme.Modules.pullback f).obj F
+  let G := (AlgebraicGeometry.Scheme.Modules.pullback f).obj F
   have : G.IsFiniteType := SheafOfModules.pullback_isFiniteType f.toLRSHom.toShHom F
   have : G.IsQuasicoherent :=
     @SheafOfModules.modulePullback_isQuasicoherent X.toRingedSpace Y.toRingedSpace
       f.toLRSHom.toShHom F ‹F.IsQuasicoherent›
   let ι := Σ U : Y.affineOpens, {V : X.affineOpens // (V : X.Opens) ≤ f ⁻¹ᵁ (U : Y.Opens)}
-  refine Scheme.IdealSheafData.ext_of_iSup_eq_top (fun i : ι ↦ i.2.val) ?_ ?_
+  refine AlgebraicGeometry.Scheme.IdealSheafData.ext_of_iSup_eq_top (fun i : ι ↦ i.2.val) ?_ ?_
   · refine top_le_iff.mp fun x _ ↦ ?_
     obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
       Y.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (f.base x)) isOpen_univ
@@ -230,23 +231,23 @@ theorem fittingIdeal_comap {X Y : Scheme.{u}} (f : X ⟶ Y)
 
 /-- A quasi-coherent ideal sheaf is of finite type when its ideal on every affine
 open is finitely generated. -/
-def Scheme.IdealSheafData.IsFiniteType {X : Scheme.{u}} (I : X.IdealSheafData) : Prop :=
+def Scheme.IdealSheafData.IsFiniteType {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) : Prop :=
   ∀ U, (I.ideal U).FG
 
 /-- The `r`-th Fitting ideal sheaf, indexed by a natural number: the specialization of the
 integer-indexed `AlgebraicGeometry.fittingIdeal`, so that the base-change and finite-type
 results are about the same ideal sheaf. -/
-noncomputable def fittingIdealOfNat {X : Scheme.{u}} (F : X.Modules) (r : ℕ) :
+noncomputable def fittingIdealOfNat {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (r : ℕ) :
     X.IdealSheafData :=
   fittingIdeal F (r : ℤ)
 
 /-- The sections of a finitely presented module on an affine open are a finitely presented
 module over the ring of functions there. -/
-theorem finitePresentation_sections_on_affine {X : Scheme.{u}}
+theorem finitePresentation_sections_on_affine {X : AlgebraicGeometry.Scheme.{u}}
     (F : X.Modules) [F.IsFinitePresentation] (U : X.affineOpens) :
     Module.FinitePresentation Γ(X, U.val) Γ(F, U.val) := by
   let f := U.property.fromSpec
-  have : IsOpenImmersion f := U.property.isOpenImmersion_fromSpec
+  have : AlgebraicGeometry.IsOpenImmersion f := U.property.isOpenImmersion_fromSpec
   let G := F.restrict f
   have : G.IsFinitePresentation := AlgebraicGeometry.finitePresentation_restrict f F
   have : G.IsQuasicoherent :=
@@ -257,7 +258,7 @@ theorem finitePresentation_sections_on_affine {X : Scheme.{u}}
 /-- The Fitting ideals of a finitely presented sheaf of modules are
 quasi-coherent ideals of finite type. -/
 @[stacks 0C3E]
-lemma fittingIdeal_isFiniteType {X : Scheme.{u}} (F : X.Modules)
+lemma fittingIdeal_isFiniteType {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     [F.IsFinitePresentation] (r : ℕ) :
     Scheme.IdealSheafData.IsFiniteType (fittingIdealOfNat F r) := by
   intro U
@@ -271,3 +272,4 @@ lemma fittingIdeal_isFiniteType {X : Scheme.{u}} (F : X.Modules)
     (M := Γ(F, U.val))).2.2.2.1 inferInstance r
 
 end AlgebraicGeometry
+end Stacks

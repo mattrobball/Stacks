@@ -9,6 +9,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 /-!
 # The exterior algebra of a direct sum
@@ -824,3 +825,4 @@ theorem contractLeft_extPow_zero {N : Type*} [AddCommGroup N] [Module R N]
   rw [pow_zero, Submodule.mem_one] at this
   obtain ⟨c, hc⟩ := this
   rw [← hc, Algebra.algebraMap_eq_smul_one, map_smul, CliffordAlgebra.contractLeft_one, smul_zero]
+end Stacks

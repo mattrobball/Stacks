@@ -74,7 +74,7 @@ theorem coefficientRingChange_relativeBase_c :
           S.sheaf)) ≫
       (TopCat.Sheaf.pushforward CommRingCat.{u} f.base).map
         (baseStructureMap f.toLRSHom.toShHom g.toLRSHom.toShHom) =
-    inverseImageStructureMap g ≫
+    AlgebraicGeometry.inverseImageStructureMap g ≫
       (TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} f.base).unit.app Y.sheaf := by
   have hL := (Adjunction.homEquiv_naturality_right_symm
       (TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} g.base)

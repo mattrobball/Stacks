@@ -46,10 +46,11 @@ definitionally equal spellings, so three of its instances are supplied positiona
 * [Stacks Project, Tag 01XJ](https://stacks.math.columbia.edu/tag/01XJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
-open TopologicalSpace AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
+open _root_.TopologicalSpace _root_.AlgebraicGeometry
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward derivedPushforwardUnit)
 open Stacks.Cohomology.DerivedSectionsLeray
@@ -77,7 +78,7 @@ public theorem isZero_rightDerivedPlus_preimageSections_of_isZero_hgroup (f : X 
       IsZero (Hgroup X.ringCatSheaf (f ⁻¹ᵁ V) q F))
     (M : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) (hM : M.IsQuasicoherent)
     (p : ℤ) (hp : (N : ℤ) ≤ p) :
-    IsZero (((preimageSections f.toLRSHom.toShHom V).rightDerivedPlus p).obj M) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (preimageSections f.toLRSHom.toShHom V) p)).obj M) := by
   have hM' : (M : X.Modules).IsQuasicoherent := hM
   obtain ⟨n, rfl⟩ : ∃ n : ℕ, p = (n : ℤ) :=
     ⟨p.toNat, (Int.toNat_of_nonneg (le_trans (Int.natCast_nonneg N) hp)).symm⟩
@@ -85,9 +86,9 @@ public theorem isZero_rightDerivedPlus_preimageSections_of_isZero_hgroup (f : X 
     (preimageSections f.toLRSHom.toShHom V) (rfl : ((n : ℕ) : ℤ) = ((n : ℕ) : ℤ)) M).2 ?_
   have hAb := @hvan M hM' n (by exact_mod_cast hp)
   exact ModuleCat.isZero_iff_subsingleton.mpr (AddCommGrpCat.subsingleton_of_isZero
-    (hAb.of_iso (((preimageSections f.toLRSHom.toShHom V).rightDerivedCompIso
+    (hAb.of_iso (((CategoryTheory.Functor.rightDerivedCompIso (preimageSections f.toLRSHom.toShHom V)
       (forget₂ (ModuleCat.{u} ((structureSheafRing Y.toRingedSpace).obj.obj (op V)))
-        AddCommGrpCat.{u}) n).app M).symm))
+        AddCommGrpCat.{u}) n)).app M).symm))
 
 /-- **[Stacks, Tag 08D4] part (3) at the functor `Γ(f⁻¹V, -)`.** Let `V ⊆ Y` be an open over
 whose inverse image the cohomology of every quasi-coherent `𝒪_X`-module vanishes in all degrees
@@ -200,3 +201,4 @@ public theorem exists_isIso_homologyFunctor_map_derivedPushforward_truncGEπ (f 
 end AlgebraicGeometry
 
 end
+end Stacks

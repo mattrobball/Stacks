@@ -98,27 +98,27 @@ structure, and does so as a ring homomorphism.
 `Stacks.Sheaves.ToposPullback.restrictionRingHom` is the case where `Φ` is restriction along a
 continuous functor of sites and `θ` is the identity. -/
 noncomputable def pullbackRingSectionsHom (X : Cᵒᵖ) (Z : Dᵒᵖ)
-    (θ : Φ ⋙ sectionsFunctor J X ⟶ sectionsFunctor K Z) :
+    (θ : Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X ⟶ CategoryTheory.Sheaf.sectionsFunctor K Z) :
     (pullbackRingSheaf J Φ O).obj.obj X ⟶ O.obj.obj Z :=
-  letI := ringObjRing O (Φ ⋙ sectionsFunctor J X)
+  letI := CategoryTheory.Sheaf.ringObjRing O (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X)
   RingCat.ofHom
-    { toFun := θ.app (Sheaf.ringSheaf O)
-      map_add' := fun x y ↦ (ringAddObj_naturality O θ x y).trans
-        (sectionsFunctor_map_ringAddHom O Z _ _)
-      map_mul' := fun x y ↦ (ringMulObj_naturality O θ x y).trans
-        (sectionsFunctor_map_ringMulHom O Z _ _)
-      map_zero' := (ringZeroObj_naturality O θ).trans
-        (sectionsFunctor_map_ringZeroHom O Z default)
-      map_one' := (ringOneObj_naturality O θ).trans
-        (sectionsFunctor_map_ringOneHom O Z default) }
+    { toFun := θ.app (CategoryTheory.Sheaf.ringSheaf O)
+      map_add' := fun x y ↦ (CategoryTheory.Sheaf.ringAddObj_naturality O θ x y).trans
+        (CategoryTheory.Sheaf.sectionsFunctor_map_ringAddHom O Z _ _)
+      map_mul' := fun x y ↦ (CategoryTheory.Sheaf.ringMulObj_naturality O θ x y).trans
+        (CategoryTheory.Sheaf.sectionsFunctor_map_ringMulHom O Z _ _)
+      map_zero' := (CategoryTheory.Sheaf.ringZeroObj_naturality O θ).trans
+        (CategoryTheory.Sheaf.sectionsFunctor_map_ringZeroHom O Z default)
+      map_one' := (CategoryTheory.Sheaf.ringOneObj_naturality O θ).trans
+        (CategoryTheory.Sheaf.sectionsFunctor_map_ringOneHom O Z default) }
 
 omit [J.HasSheafCompose (forget RingCat.{ww})] in
 /-- On sections the ring homomorphism is the given natural transformation. -/
 @[simp]
 lemma pullbackRingSectionsHom_apply (X : Cᵒᵖ) (Z : Dᵒᵖ)
-    (θ : Φ ⋙ sectionsFunctor J X ⟶ sectionsFunctor K Z)
+    (θ : Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X ⟶ CategoryTheory.Sheaf.sectionsFunctor K Z)
     (a : ToType ((pullbackRingSheaf J Φ O).obj.obj X)) :
-    (pullbackRingSectionsHom J K Φ O X Z θ).hom a = θ.app (Sheaf.ringSheaf O) a := rfl
+    (pullbackRingSectionsHom J K Φ O X Z θ).hom a = θ.app (CategoryTheory.Sheaf.ringSheaf O) a := rfl
 
 end Stacks.Sheaves.ToposPullback
 
@@ -126,56 +126,56 @@ namespace AlgebraicGeometry.Space
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X Y : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **The chart projection of the direct image of the structure sheaf is a ring
 homomorphism.**  The sections of `f_*𝒪_X` over an étale scheme chart `V` of `Y` form a ring by
 transport along the direct image; this is the projection to the regular functions on an étale
 scheme chart of `X` above `X ×_Y V`, recorded as a homomorphism of rings. -/
-noncomputable def directImageChartProjectionRingHom (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj)
-    (j : StructuredArrow (op (chartBaseChange B S hS f V)) (comparisonFunctor B S hS X).op) :
-    (structureRingSheafDirectImage B S hS f).obj.obj (op V) ⟶
-      (structureRingSheaf B S hS X).obj.obj j.right :=
-  pullbackRingSectionsHom (SmallEtale.topology B S hS Y.obj) (SmallEtale.topology B S hS X.obj)
-    (smallEtaleDirectImage B S hS f) (structureRingSheaf B S hS X) (op V) j.right
-    (directImageChartProjection B S hS f V j)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.directImageChartProjectionRingHom (f : X ⟶ Y) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)
+    (j : StructuredArrow (op (Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V)) (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).op) :
+    (Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS f).obj.obj (op V) ⟶
+      (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).obj.obj j.right :=
+  pullbackRingSectionsHom (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f) (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X) (op V) j.right
+    (Stacks.AlgebraicGeometry.Space.directImageChartProjection B S hS f V j)
 
 /-- On sections the ring homomorphism is the chart projection. -/
 @[simp]
-theorem directImageChartProjectionRingHom_apply (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj)
-    (j : StructuredArrow (op (chartBaseChange B S hS f V)) (comparisonFunctor B S hS X).op)
-    (a : ToType ((structureRingSheafDirectImage B S hS f).obj.obj (op V))) :
-    (directImageChartProjectionRingHom B S hS f V j).hom a =
-      (directImageChartProjection B S hS f V j).app (structureSetSheaf B S hS X) a := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.directImageChartProjectionRingHom_apply (f : X ⟶ Y) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)
+    (j : StructuredArrow (op (Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V)) (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).op)
+    (a : ToType ((Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS f).obj.obj (op V))) :
+    (Stacks.AlgebraicGeometry.Space.directImageChartProjectionRingHom B S hS f V j).hom a =
+      (Stacks.AlgebraicGeometry.Space.directImageChartProjection B S hS f V j).app (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X) a := rfl
 
 /-- **The structure map followed by a chart projection is pullback of regular functions along
 the induced morphism of charts**, as a homomorphism of rings: the ring-level form of
 `AlgebraicGeometry.Space.directImageChartProjection_structureSharpSet`. -/
-theorem hom_structureSharp_comp_directImageChartProjectionRingHom (f : X ⟶ Y)
-    (V : SmallEtale B S hS Y.obj)
-    (j : StructuredArrow (op (chartBaseChange B S hS f V)) (comparisonFunctor B S hS X).op) :
-    ((structureSharp B S hS f).hom.app (op V) ≫
-        directImageChartProjectionRingHom B S hS f V j).hom =
-      chartPullbackRingHom B S hS f V j :=
-  RingHom.ext fun b ↦ directImageChartProjection_structureSharpSet B S hS f V j b
+theorem _root_.Stacks.AlgebraicGeometry.Space.hom_structureSharp_comp_directImageChartProjectionRingHom (f : X ⟶ Y)
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)
+    (j : StructuredArrow (op (Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V)) (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).op) :
+    ((Stacks.AlgebraicGeometry.Space.structureSharp B S hS f).hom.app (op V) ≫
+        Stacks.AlgebraicGeometry.Space.directImageChartProjectionRingHom B S hS f V j).hom =
+      Stacks.AlgebraicGeometry.Space.chartPullbackRingHom B S hS f V j :=
+  RingHom.ext fun b ↦ Stacks.AlgebraicGeometry.Space.directImageChartProjection_structureSharpSet B S hS f V j b
 
 /-- **The ring homomorphism commutes with the direct image of a morphism of sheaves of
 rings**: the ring-level form of
 `AlgebraicGeometry.Space.directImageChartProjection_ringSheafMap`. -/
-theorem directImageChartProjectionRingHom_pullbackRingSheafMap (f : X ⟶ Y)
-    (V : SmallEtale B S hS Y.obj)
-    (j : StructuredArrow (op (chartBaseChange B S hS f V)) (comparisonFunctor B S hS X).op)
-    {O : Sheaf (SmallEtale.topology B S hS X.obj) RingCat.{u}}
-    (φ : structureRingSheaf B S hS X ⟶ O) :
-    (pullbackRingSheafMap (SmallEtale.topology B S hS Y.obj)
-          (smallEtaleDirectImage B S hS f) φ).hom.app (op V) ≫
-        pullbackRingSectionsHom (SmallEtale.topology B S hS Y.obj)
-          (SmallEtale.topology B S hS X.obj) (smallEtaleDirectImage B S hS f) O (op V) j.right
-          (directImageChartProjection B S hS f V j) =
-      directImageChartProjectionRingHom B S hS f V j ≫ φ.hom.app j.right :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.directImageChartProjectionRingHom_pullbackRingSheafMap (f : X ⟶ Y)
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)
+    (j : StructuredArrow (op (Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V)) (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).op)
+    {O : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) RingCat.{u}}
+    (φ : Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X ⟶ O) :
+    (pullbackRingSheafMap (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f) φ).hom.app (op V) ≫
+        pullbackRingSectionsHom (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj)
+          (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f) O (op V) j.right
+          (Stacks.AlgebraicGeometry.Space.directImageChartProjection B S hS f V j) =
+      Stacks.AlgebraicGeometry.Space.directImageChartProjectionRingHom B S hS f V j ≫ φ.hom.app j.right :=
   RingCat.hom_ext (RingHom.ext fun a ↦
-    directImageChartProjection_ringSheafMap B S hS f V j φ a)
+    Stacks.AlgebraicGeometry.Space.directImageChartProjection_ringSheafMap B S hS f V j φ a)
 
 end AlgebraicGeometry.Space
 

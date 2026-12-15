@@ -31,9 +31,10 @@ morphism is separated (Stacks 03HL, 01S7).
 * [Stacks Project, Tag 01S7](https://stacks.math.columbia.edu/tag/01S7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Limits
 
@@ -68,14 +69,15 @@ theorem isPullback_equalizer_pullbackDiagonal [HasEqualizer f g] [HasPullback t 
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {Y : AlgebraicSpaces B S hS}
 
 section PredicateSystem
 
-variable {I : Type u} [Category.{u} I] [IsPreconnected I]
+variable {I : Type u} [Category.{u} I] [CategoryTheory.IsPreconnected I]
   (R : I ⥤ ((SchemesOver Y)ᵒᵖ ⥤ Type (u + 1))) (h : ∀ i, IsAffineAlgebraicSpaceOver Y (R.obj i))
 
 /-- **A connected limit of functors on the test schemes over `Y`, each an algebraic space affine
@@ -101,7 +103,7 @@ theorem isAlgebraicSpace_equalizer_and_isAffineHom_ι {P Q : (BigFppfOver B S hS
     (hP : IsAlgebraicSpace B S hS P) (hQ : IsAlgebraicSpace B S hS Q) (q : Q ⟶ Y.obj)
     (hq : IsAffineHom B S hS q) (a b : P ⟶ Q) (hab : a ≫ q = b ≫ q) :
     IsAlgebraicSpace B S hS (equalizer a b) ∧ IsAffineHom B S hS (equalizer.ι a b) := by
-  have sq := isPullback_equalizer_pullbackDiagonal a b q hab
+  have sq := CategoryTheory.Limits.isPullback_equalizer_pullbackDiagonal a b q hab
   have hQQ := isAlgebraicSpace_pullback B S hS q q hQ hQ Y.property
   refine ⟨(isAlgebraicSpace_pullback B S hS (pullback.lift a b hab) (pullback.diagonal q) hP hQ
     hQQ).of_iso sq.isoPullback.symm, IsAffineHom.of_isPullback sq.flip ?_⟩
@@ -121,7 +123,7 @@ theorem isAffineAlgebraicSpaceOver_of_isLimit_fork {a b : R₁ ⟶ R₂}
     rintro ⟨_ | _⟩
     · exact h₁
     · exact h₂
-  have : IsPreconnected (AsSmall.{u} WalkingParallelPair) :=
+  have : CategoryTheory.IsPreconnected (AsSmall.{u} WalkingParallelPair) :=
     isPreconnected_of_equivalent AsSmall.equiv
   let D := predicateSystem B S hS F h
   let τ := predicateSystemProjection B S hS F h
@@ -171,3 +173,4 @@ end Equalizer
 end AlgebraicGeometry.Space
 
 end
+end Stacks

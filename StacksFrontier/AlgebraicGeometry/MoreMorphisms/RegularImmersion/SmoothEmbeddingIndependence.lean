@@ -59,7 +59,7 @@ private theorem exists_opens_isKoszulRegularImmersion_comp_of
   refine ⟨V, huV, ?_⟩
   have hcomm : (V.ι ≫ i) ≫ p = (V.ι ≫ i') ≫ p' := by
     rw [Category.assoc, Category.assoc, hi, hi']
-  let j : V.toScheme ⟶ pullback p p' := pullback.lift (V.ι ≫ i) (V.ι ≫ i') hcomm
+  let j : V.toScheme ⟶ Limits.pullback p p' := pullback.lift (V.ι ≫ i) (V.ι ≫ i') hcomm
   have hjfst : j ≫ pullback.fst p p' = V.ι ≫ i := pullback.lift_fst _ _ _
   have hjsnd : j ≫ pullback.snd p p' = V.ι ≫ i' := pullback.lift_snd _ _ _
   have hfst : IsImmersion (j ≫ pullback.fst p p') := by

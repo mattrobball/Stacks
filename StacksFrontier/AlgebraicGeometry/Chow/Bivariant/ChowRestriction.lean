@@ -80,7 +80,7 @@ given by any morphism `w` over `X` and over `e`. -/
 theorem cap_chowPushforwardOfIso (c : BivariantChowClass C sX sY f hf p) {T₁ T₂ : Scheme.{u}}
     (g₁ : T₁ ⟶ Y) [LocallyOfFiniteType g₁] (g₂ : T₂ ⟶ Y) [LocallyOfFiniteType g₂] (e : T₂ ⟶ T₁)
     [IsIso e] (he : e ≫ g₁ = g₂) (heY : e ≫ g₁ ≫ sY = g₂ ≫ sY)
-    (w : pullback f g₂ ⟶ pullback f g₁) [IsIso w]
+    (w : Limits.pullback f g₂ ⟶ Limits.pullback f g₁) [IsIso w]
     (hw₁ : w ≫ pullback.fst f g₁ = pullback.fst f g₂)
     (hw₂ : w ≫ pullback.snd f g₁ = pullback.snd f g₂ ≫ e)
     (hwX : w ≫ pullback.fst f g₁ ≫ sX = pullback.fst f g₂ ≫ sX) (k : ℤ)

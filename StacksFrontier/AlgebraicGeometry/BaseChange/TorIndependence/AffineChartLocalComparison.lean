@@ -56,22 +56,24 @@ No tag attribute is placed here: nothing below is a clause of Stacks 0DJ8.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BaseChangeChart
 
-variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
-  (ch : BaseChangeChart f g f' g') (y : Spec ch.A') (w : g' ≫ f = f' ≫ g)
-  (ε' : (Spec ch.A').presheaf.stalk y →+* X'.presheaf.stalk (ch.incU' y))
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+  (ch : BaseChangeChart f g f' g') (y : AlgebraicGeometry.Spec ch.A') (w : g' ≫ f = f' ≫ g)
+  (ε' : (AlgebraicGeometry.Spec ch.A').presheaf.stalk y →+* X'.presheaf.stalk (ch.incU' y))
   (h₁ : ∀ x, ε' ((ch.incU'.stalkMap y).hom x) = x)
   (h₂ : ∀ z, (ch.incU'.stalkMap y).hom (ε' z) = z)
 
@@ -128,3 +130,4 @@ end BaseChangeChart
 end AlgebraicGeometry
 
 end
+end Stacks

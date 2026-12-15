@@ -48,6 +48,7 @@ the underlying space.
 * [Stacks, Tag 01WM](https://stacks.math.columbia.edu/tag/01WM) for integral morphisms.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -55,58 +56,59 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {ι : Type u} [Small.{u} ι] {Y : ι → Scheme.{u}} {S : Scheme.{u}}
+variable {ι : Type u} [Small.{u} ι] {Y : ι → AlgebraicGeometry.Scheme.{u}} {S : AlgebraicGeometry.Scheme.{u}}
   (q : ∀ i, Y i ⟶ S) (W : S.Opens)
 
 /-- The part of the summand `Y i` lying over `W` is the part of `Y i` lying over the preimage of
 `W` in the coproduct. -/
 private lemma preimage_sigmaι_preimage_sigmaDesc (i : ι) :
     Sigma.ι Y i ⁻¹ᵁ (Sigma.desc q ⁻¹ᵁ W) = q i ⁻¹ᵁ W := by
-  rw [← Scheme.Hom.comp_preimage, Sigma.ι_comp_desc]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, Sigma.ι_comp_desc]
 
 /-- The image in `∐ Y` of the part of the summand `Y i` lying over `W` is contained in the part
 of `∐ Y` lying over `W`. -/
 private lemma sigmaι_image_preimage_le (i : ι) :
     Sigma.ι Y i ''ᵁ (q i ⁻¹ᵁ W) ≤ Sigma.desc q ⁻¹ᵁ W := by
   rw [← preimage_sigmaι_preimage_sigmaDesc q W i]
-  exact (Scheme.Hom.image_preimage_eq_opensRange_inf _ _).trans_le inf_le_right
+  exact (AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf _ _).trans_le inf_le_right
 
 /-- The part of `∐ Y` lying over `W` is covered by the images of the parts of the summands lying
 over `W`. -/
 private lemma iSup_sigmaι_image_preimage :
     ⨆ i, Sigma.ι Y i ''ᵁ (q i ⁻¹ᵁ W) = Sigma.desc q ⁻¹ᵁ W := by
   have htop : ⨆ i, (Sigma.ι Y i).opensRange = (⊤ : (∐ Y).Opens) := by
-    rw [← (sigmaOpenCover Y).iSup_opensRange]; rfl
+    rw [← (AlgebraicGeometry.sigmaOpenCover Y).iSup_opensRange]; rfl
   simp only [← preimage_sigmaι_preimage_sigmaDesc q W,
-    Scheme.Hom.image_preimage_eq_opensRange_inf, ← iSup_inf_eq, htop, top_inf_eq]
+    AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, ← iSup_inf_eq, htop, top_inf_eq]
 
 /-- Over `W`, the map on sections induced by `Sigma.desc q` becomes, on the image of the summand
 `Y i`, the map on sections induced by `q i`. -/
 private lemma appLE_sigmaι_image_comp_appIso_hom (i : ι) :
     (Sigma.desc q).appLE W (Sigma.ι Y i ''ᵁ (q i ⁻¹ᵁ W)) (sigmaι_image_preimage_le q W i) ≫
         ((Sigma.ι Y i).appIso (q i ⁻¹ᵁ W)).hom = (q i).app W := by
-  simp [Scheme.Hom.appIso_hom', Scheme.Hom.app_eq_appLE, Scheme.Hom.appLE_comp_appLE]
+  simp [AlgebraicGeometry.Scheme.Hom.appIso_hom', AlgebraicGeometry.Scheme.Hom.app_eq_appLE, AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE]
 
 /-- A coproduct of integral morphisms to a common target is integral, provided the family is
 locally finite over the target: every affine open of the target is met by the image of only
 finitely many members.
 
 See [Stacks, Tag 01WM](https://stacks.math.columbia.edu/tag/01WM) for integral morphisms. -/
-theorem isIntegralHom_sigmaDesc [∀ i, IsIntegralHom (q i)]
-    (hlf : ∀ U : S.Opens, IsAffineOpen U → {i : ι | (q i ⁻¹ᵁ U) ≠ ⊥}.Finite) :
-    IsIntegralHom (Sigma.desc q) := by
-  have hAP : HasAffineProperty @IsIntegralHom (affineAnd RingHom.IsIntegral) :=
-    IsIntegralHom.hasAffineProperty
-  rw [HasAffineProperty.eq_targetAffineLocally (P := @IsIntegralHom) (Q := affineAnd _),
-    targetAffineLocally_affineAnd_iff RingHom.isIntegral_respectsIso]
+theorem isIntegralHom_sigmaDesc [∀ i, AlgebraicGeometry.IsIntegralHom (q i)]
+    (hlf : ∀ U : S.Opens, AlgebraicGeometry.IsAffineOpen U → {i : ι | (q i ⁻¹ᵁ U) ≠ ⊥}.Finite) :
+    AlgebraicGeometry.IsIntegralHom (Sigma.desc q) := by
+  have hAP : AlgebraicGeometry.HasAffineProperty @AlgebraicGeometry.IsIntegralHom (AlgebraicGeometry.affineAnd RingHom.IsIntegral) :=
+    AlgebraicGeometry.IsIntegralHom.hasAffineProperty
+  rw [AlgebraicGeometry.HasAffineProperty.eq_targetAffineLocally (P := @AlgebraicGeometry.IsIntegralHom) (Q := AlgebraicGeometry.affineAnd _),
+    AlgebraicGeometry.targetAffineLocally_affineAnd_iff RingHom.isIntegral_respectsIso]
   clear hAP
   intro W hW
   set O : ι → (∐ Y).Opens := fun i ↦ Sigma.ι Y i ''ᵁ (q i ⁻¹ᵁ W) with hOdef
   have hle : ∀ i, O i ≤ Sigma.desc q ⁻¹ᵁ W := sigmaι_image_preimage_le q W
   have hsup : ⨆ i, O i = Sigma.desc q ⁻¹ᵁ W := iSup_sigmaι_image_preimage q W
   have hfin := hlf W hW
-  have haff : ∀ i, IsAffineOpen (O i) := fun i ↦
+  have haff : ∀ i, AlgebraicGeometry.IsAffineOpen (O i) := fun i ↦
     (hW.preimage (q i)).image_of_isOpenImmersion _
   have hbot : ∀ i, q i ⁻¹ᵁ W = ⊥ → O i = ⊥ := by
     intro i hi
@@ -122,9 +124,9 @@ theorem isIntegralHom_sigmaDesc [∀ i, IsIntegralHom (q i)]
         exact bot_le
       · exact le_iSup_of_le i (le_iSup_of_le hi le_rfl)
     rw [← hsup, hrestrict]
-    exact IsAffineOpen.biSup_of_disjoint hfin (fun i _ ↦ haff i) fun i _ j _ hij ↦
-      (disjoint_opensRange_sigmaι Y i j hij).mono
-        (Scheme.Hom.image_le_opensRange _ _) (Scheme.Hom.image_le_opensRange _ _)
+    exact AlgebraicGeometry.IsAffineOpen.biSup_of_disjoint hfin (fun i _ ↦ haff i) fun i _ j _ hij ↦
+      (AlgebraicGeometry.disjoint_opensRange_sigmaι Y i j hij).mono
+        (AlgebraicGeometry.Scheme.Hom.image_le_opensRange _ _) (AlgebraicGeometry.Scheme.Hom.image_le_opensRange _ _)
   · -- A section over that part is killed by a product of monic polynomials.
     intro a
     set r : ∀ i, Γ(∐ Y, Sigma.desc q ⁻¹ᵁ W) ⟶ Γ(∐ Y, O i) := fun i ↦
@@ -132,7 +134,7 @@ theorem isIntegralHom_sigmaDesc [∀ i, IsIntegralHom (q i)]
     have hcomp : ∀ i, (Sigma.desc q).app W ≫ r i =
         (Sigma.desc q).appLE W (O i) (hle i) := by
       intro i
-      rw [hrdef, Scheme.Hom.app_eq_appLE, Scheme.Hom.appLE_map]
+      rw [hrdef, AlgebraicGeometry.Scheme.Hom.app_eq_appLE, AlgebraicGeometry.Scheme.Hom.appLE_map]
     have hψ : ∀ i, RingHom.IsIntegral ((Sigma.desc q).appLE W (O i) (hle i)).hom := by
       intro i
       rw [← RingHom.isIntegral_respectsIso.cancel_right_isIso _
@@ -157,10 +159,11 @@ theorem isIntegralHom_sigmaDesc [∀ i, IsIntegralHom (q i)]
 /-- A finite coproduct of integral morphisms to a common target is integral.
 
 See [Stacks, Tag 01WM](https://stacks.math.columbia.edu/tag/01WM) for integral morphisms. -/
-theorem isIntegralHom_sigmaDesc_of_finite [Finite ι] [∀ i, IsIntegralHom (q i)] :
-    IsIntegralHom (Sigma.desc q) :=
+theorem isIntegralHom_sigmaDesc_of_finite [Finite ι] [∀ i, AlgebraicGeometry.IsIntegralHom (q i)] :
+    AlgebraicGeometry.IsIntegralHom (Sigma.desc q) :=
   isIntegralHom_sigmaDesc q fun _ _ ↦ Set.toFinite _
 
 end AlgebraicGeometry
 
 end
+end Stacks

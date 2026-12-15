@@ -41,24 +41,26 @@ then each `I j` is a quotient of a finite locally free module.
 * [Stacks Project, Tag 0F86](https://stacks.math.columbia.edu/tag/0F86)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.AlgebraicGeometry.IdealPowerColimit
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- Hypotheses (1) and (2) of [Stacks, Tag 0F89] on a scheme `X`: the `U j` are a finite affine
 open covering of `X`, and the `I j` are quasi-coherent sheaves of ideals, of finite type as
 `𝒪_X`-modules, whose vanishing locus is the complement of `U j`. -/
-structure IsIdealAffineCovering (X : Scheme.{u}) {m : ℕ} (U : Fin m → X.Opens)
+structure IsIdealAffineCovering (X : AlgebraicGeometry.Scheme.{u}) {m : ℕ} (U : Fin m → X.Opens)
     (I : Fin m → X.IdealSheafData) : Prop where
   /-- Each member of the covering is an affine open. -/
-  isAffineOpen (j : Fin m) : IsAffineOpen (U j)
+  isAffineOpen (j : Fin m) : AlgebraicGeometry.IsAffineOpen (U j)
   /-- The `U j` cover `X`. -/
   iSup_eq_top : ⨆ j, U j = ⊤
   /-- Each sheaf of ideals is of finite type as an `𝒪_X`-module. -/
@@ -68,8 +70,8 @@ structure IsIdealAffineCovering (X : Scheme.{u}) {m : ℕ} (U : Fin m → X.Open
 
 /-- On a locally Noetherian scheme the finite type condition of `IsIdealAffineCovering` is
 automatic. -/
-theorem isIdealAffineCovering_of_isLocallyNoetherian [IsLocallyNoetherian X] {m : ℕ}
-    (U : Fin m → X.Opens) (I : Fin m → X.IdealSheafData) (hU : ∀ j, IsAffineOpen (U j))
+theorem isIdealAffineCovering_of_isLocallyNoetherian [AlgebraicGeometry.IsLocallyNoetherian X] {m : ℕ}
+    (U : Fin m → X.Opens) (I : Fin m → X.IdealSheafData) (hU : ∀ j, AlgebraicGeometry.IsAffineOpen (U j))
     (hcover : ⨆ j, U j = ⊤) (hsupport : ∀ j, ((I j).support : Set X) = ((U j : Set X))ᶜ) :
     IsIdealAffineCovering X U I :=
   ⟨hU, hcover, fun j =>
@@ -80,7 +82,7 @@ theorem isIdealAffineCovering_of_isLocallyNoetherian [IsLocallyNoetherian X] {m 
 in the sense of `AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType`, that is, as soon as every
 `(I j).ideal V` is finitely generated. -/
 theorem isIdealAffineCovering_of_isFiniteType {m : ℕ} (U : Fin m → X.Opens)
-    (I : Fin m → X.IdealSheafData) (hU : ∀ j, IsAffineOpen (U j)) (hcover : ⨆ j, U j = ⊤)
+    (I : Fin m → X.IdealSheafData) (hU : ∀ j, AlgebraicGeometry.IsAffineOpen (U j)) (hcover : ⨆ j, U j = ⊤)
     (hft : ∀ (j : Fin m) (V : X.affineOpens), ((I j).ideal V).FG)
     (hsupport : ∀ j, ((I j).support : Set X) = ((U j : Set X))ᶜ) :
     IsIdealAffineCovering X U I :=
@@ -113,3 +115,4 @@ theorem exists_isFiniteLocallyFree_epi_of_isIdealAffineCovering [HasResolutionPr
 end AlgebraicGeometry
 
 end
+end Stacks

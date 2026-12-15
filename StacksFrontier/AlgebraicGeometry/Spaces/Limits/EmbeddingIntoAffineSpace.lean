@@ -78,9 +78,10 @@ it in the same place.
 * [Stacks Project, Tag 088L](https://stacks.math.columbia.edu/tag/088L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 open Stacks.Groupoids
 
 universe u
@@ -112,8 +113,8 @@ attribute [local instance] schemeProperty_baseChange
 /-- The spectrum of a polynomial ring in finitely many variables over a ring whose spectrum
 lies in a big fppf site lies in that site. -/
 private theorem polynomialSpectrum_size_lt (B : BigFppfSite.{u}) (R : Type u) [CommRing R]
-    (n : ℕ) (hR : (Spec (.of R)).size < B.cutoff) :
-    (Spec (.of (MvPolynomial (ULift.{u} (Fin n)) R))).size < B.cutoff :=
+    (n : ℕ) (hR : (AlgebraicGeometry.Scheme.size (Spec (.of R))) < B.cutoff) :
+    (AlgebraicGeometry.Scheme.size (Spec (.of (MvPolynomial (ULift.{u} (Fin n)) R)))) < B.cutoff :=
   Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
     R (MvPolynomial (ULift.{u} (Fin n)) R) hR
 
@@ -231,14 +232,14 @@ the morphism itself: for `q : A ⟶ (Over.map g).obj T` the fibre square identif
 private theorem isPullback_restrict_yoneda (B : BigFppfSite.{u}) (S S' : Scheme.{u})
     (hS : B.Contains S) (hS' : B.Contains S') (g : B.obj hS' ⟶ B.obj hS)
     (T : BigFppfOver B S' hS') (A : BigFppfOver B S hS) (q : A ⟶ (Over.map g).obj T) :
-    let R := OverShriek.relocalizeRestrict g
+    let R := CategoryTheory.OverShriek.relocalizeRestrict g
     let A' : BigFppfOver B S' hS' := Over.mk (q.left ≫ T.hom)
     let q' : A' ⟶ T := Over.homMk q.left rfl
     let i : (Over.map g).obj A' ⟶ A :=
       Over.homMk (𝟙 _) (by simpa [A', Category.assoc] using q.w.symm)
     IsPullback (yonedaEquiv.symm i) (yoneda.map q')
       (R.map (yoneda.map q)) (yonedaEquiv.symm (𝟙 ((Over.map g).obj T))) := by
-  let R := OverShriek.relocalizeRestrict g
+  let R := CategoryTheory.OverShriek.relocalizeRestrict g
   let M := Over.map g
   let A' : BigFppfOver B S' hS' := Over.mk (q.left ≫ T.hom)
   let q' : A' ⟶ T := Over.homMk q.left rfl
@@ -282,8 +283,8 @@ theorem presheaf_restrict (B : BigFppfSite.{u}) (S S' : Scheme.{u})
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
     (hf : (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf f) :
     (P.inverseImage (BigFppfOver.toScheme B S' hS')).presheaf
-      ((OverShriek.relocalizeRestrict g).map f) := by
-  let R := OverShriek.relocalizeRestrict g
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).map f) := by
+  let R := CategoryTheory.OverShriek.relocalizeRestrict g
   let M := Over.map g
   apply MorphismProperty.relative.of_exists
   intro T t
@@ -444,10 +445,10 @@ private theorem approxStage_isFiniteType (A : Type u) [CommRing A]
 finite type over `ℤ`, whose spectrum is the terminal scheme. -/
 private theorem approxStage_size_lt (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ Scheme.{u}))
     (A : Type u) [CommRing A] (i : ApproxIndex A (⊥ : Subalgebra (ULift.{u} ℤ) A)) :
-    (Spec (.of i.val)).size < B.cutoff := by
+    (AlgebraicGeometry.Scheme.size (Spec (.of i.val))) < B.cutoff := by
   let eInt : Spec (.of (ULift.{u} ℤ)) ≅ ⊤_ Scheme.{u} :=
     specULiftZIsTerminal.uniqueUpToIso terminalIsTerminal
-  have hBase : (Spec (.of (ULift.{u} ℤ))).size < B.cutoff := by
+  have hBase : (AlgebraicGeometry.Scheme.size (Spec (.of (ULift.{u} ℤ)))) < B.cutoff := by
     rw [Scheme.size_congr eInt]
     exact hZ
   let : Algebra.FiniteType (ULift.{u} ℤ) (↥i.val) := approxStage_isFiniteType A i
@@ -514,7 +515,7 @@ private noncomputable def approxRestrictionFunctor (B : BigFppfSite.{u}) (S : Sc
     (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{u})) :
     BigFppfOver B (⊤_ Scheme.{u}) hZ ⥤ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := by
   let gBase : B.obj hS ⟶ B.obj hZ := B.inclusion.preimage (terminalIsTerminal.from S)
-  exact yoneda ⋙ OverShriek.relocalizeRestrict gBase
+  exact yoneda ⋙ CategoryTheory.OverShriek.relocalizeRestrict gBase
 
 /-- The inverse system of stages, as algebraic spaces over `S`. -/
 private noncomputable abbrev approxSystemOverS (B : BigFppfSite.{u}) (S : Scheme.{u})
@@ -543,7 +544,7 @@ private theorem approxProductStage_isAlgebraicSpace (B : BigFppfSite.{u}) (S : S
 /-- `Spec A` itself, as an object of the big fppf site over the terminal scheme. -/
 private noncomputable def approxLimitObj (B : BigFppfSite.{u})
     (hZ : B.Contains (⊤_ Scheme.{u})) (A : Type u) [CommRing A]
-    (hA : (Spec (.of A)).size < B.cutoff) : BigFppfOver B (⊤_ Scheme.{u}) hZ := by
+    (hA : (AlgebraicGeometry.Scheme.size (Spec (.of A))) < B.cutoff) : BigFppfOver B (⊤_ Scheme.{u}) hZ := by
   let V : B.Schemes := ⟨Spec (.of A), hA⟩
   let q : V ⟶ B.obj hZ := B.inclusion.preimage (terminalIsTerminal.from (Spec (.of A)))
   exact Over.mk q
@@ -559,7 +560,7 @@ private theorem bigFppfInclusion_preimage_hom (B : BigFppfSite.{u}) {V W : B.Sch
 `Spec A`. -/
 private noncomputable def approxLimitCone (B : BigFppfSite.{u})
     (hZ : B.Contains (⊤_ Scheme.{u})) (A : Type u) [CommRing A]
-    (hA : (Spec (.of A)).size < B.cutoff) : Cone (approxStageDiagram B hZ A) where
+    (hA : (AlgebraicGeometry.Scheme.size (Spec (.of A))) < B.cutoff) : Cone (approxStageDiagram B hZ A) where
   pt := approxLimitObj B hZ A hA
   π :=
     { app := fun i =>
@@ -587,7 +588,7 @@ private noncomputable def approxLimitCone (B : BigFppfSite.{u})
 functor to schemes is fully faithful, so the limit statement is the one for schemes. -/
 private noncomputable def approxLimitCone_isLimit (B : BigFppfSite.{u})
     (hZ : B.Contains (⊤_ Scheme.{u})) (A : Type u) [CommRing A]
-    (hA : (Spec (.of A)).size < B.cutoff) : IsLimit (approxLimitCone B hZ A hA) := by
+    (hA : (AlgebraicGeometry.Scheme.size (Spec (.of A))) < B.cutoff) : IsLimit (approxLimitCone B hZ A hA) := by
   let F := Over.forget (B.obj hZ) ⋙ B.inclusion
   have hmap {i j : (ApproxIndex A ⊥)ᵒᵖ} (f : i ⟶ j) :
       F.map ((approxStageDiagram B hZ A).map f) = (approxSpectrumSystem A).map f := by
@@ -657,14 +658,14 @@ private noncomputable def approxLimitCone_isLimit (B : BigFppfSite.{u})
 of `Spec A`. -/
 private noncomputable def approxRestrictionCone (B : BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{u})) (A : Type u) [CommRing A]
-    (hA : (Spec (.of A)).size < B.cutoff) : Cone (approxSystemOverS B S hS hZ A) :=
+    (hA : (AlgebraicGeometry.Scheme.size (Spec (.of A))) < B.cutoff) : Cone (approxSystemOverS B S hS hZ A) :=
   (approxRestrictionFunctor B S hS hZ).mapCone (approxLimitCone B hZ A hA)
 
 /-- Restriction to the site over `S` is a composite of a Yoneda embedding and a right
 adjoint, so it preserves the limit of the stages. -/
 private noncomputable def approxRestrictionCone_isLimit (B : BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{u})) (A : Type u) [CommRing A]
-    (hA : (Spec (.of A)).size < B.cutoff) : IsLimit (approxRestrictionCone B S hS hZ A hA) := by
+    (hA : (AlgebraicGeometry.Scheme.size (Spec (.of A))) < B.cutoff) : IsLimit (approxRestrictionCone B S hS hZ A hA) := by
   let F := approxRestrictionFunctor B S hS hZ
   haveI : PreservesLimitsOfShape (ApproxIndex A (⊥ : Subalgebra (ULift.{u} ℤ) A))ᵒᵖ F := by
     dsimp [F, approxRestrictionFunctor]
@@ -875,7 +876,7 @@ private theorem exists_isImmersion_approxStage (B : BigFppfSite.{u}) (S : Scheme
   let eA : AffineSpace N (Spec (.of (ULift.{u} ℤ))) ≅ AffineSpace N (⊤_ Scheme.{u}) :=
     (AffineSpace.functor.obj (op N)).mapIso eZ
   have hW : B.Contains (AffineSpace N (⊤_ Scheme.{u})) := by
-    change (AffineSpace N (⊤_ Scheme.{u})).size < B.cutoff
+    change (AlgebraicGeometry.Scheme.size (AffineSpace N (⊤_ Scheme.{u}))) < B.cutoff
     rw [← Scheme.size_congr eA, Scheme.size_congr (AffineSpace.SpecIso N (.of (ULift.{u} ℤ)))]
     exact polynomialSpectrum_size_lt B (ULift.{u} ℤ) n (by rwa [Scheme.size_congr eZ])
   let V := approxStageObj B hZ A i
@@ -894,7 +895,7 @@ private theorem exists_isImmersion_approxStage (B : BigFppfSite.{u}) (S : Scheme
     (@_root_.AlgebraicGeometry.IsImmersion.{u})
   have hq' : P.presheaf (yoneda.map q) := P.relative_map hq
   let g : B.obj hS ⟶ B.obj hZ := B.inclusion.preimage (terminal.from S)
-  let R := OverShriek.relocalizeRestrict g
+  let R := CategoryTheory.OverShriek.relocalizeRestrict g
   have hr := presheaf_restrict B (⊤_ Scheme.{u}) S hZ hS g
     (@_root_.AlgebraicGeometry.IsImmersion.{u}) (yoneda.map q) hq'
   let WS : Over S := Over.mk (AffineSpace.over N S).hom
@@ -948,10 +949,10 @@ private theorem exists_isImmersion_prod_lift (B : BigFppfSite.{u}) (S : Scheme.{
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (f : yoneda.obj U ⟶ X)
     (hX : IsAlgebraicSpace B S hS X) (hls : IsAbsolutelyLocallySeparated B S hS hZ X)
     {A : Type u} [CommRing A] (eU : (BigFppfOver.toScheme B S hS).obj U ≅ Spec (.of A)) :
-    ∃ (hA : (Spec (.of A)).size < B.cutoff)
+    ∃ (hA : (AlgebraicGeometry.Scheme.size (Spec (.of A))) < B.cutoff)
       (j : yoneda.obj U ⟶ (prodCone X (approxRestrictionCone B S hS hZ A hA)).pt),
       j ≫ prod.fst = f ∧ IsImmersion B S hS j := by
-  have hA : (Spec (.of A)).size < B.cutoff := by
+  have hA : (AlgebraicGeometry.Scheme.size (Spec (.of A))) < B.cutoff := by
     rw [← Scheme.size_congr eU]
     exact U.left.property
   let V := approxLimitObj B hZ A hA
@@ -978,7 +979,7 @@ private theorem exists_isImmersion_prod_lift (B : BigFppfSite.{u}) (S : Scheme.{
 immersion of `Spec Aᵢ` into affine space gives the immersion into `𝔸ⁿ_X` over `X`. -/
 private theorem exists_isImmersion_affineSpaceOver_of_stage (B : BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{u})) (A : Type u)
-    [CommRing A] (hA : (Spec (.of A)).size < B.cutoff) (X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+    [CommRing A] (hA : (AlgebraicGeometry.Scheme.size (Spec (.of A))) < B.cutoff) (X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (f : Y ⟶ X) (j : Y ⟶ (prodCone X (approxRestrictionCone B S hS hZ A hA)).pt)
     (hjf : j ≫ prod.fst = f) (i : ApproxIndex A (⊥ : Subalgebra (ULift.{u} ℤ) A))
     (hi : IsImmersion B S hS (j ≫ (prodCone X (approxRestrictionCone B S hS hZ A hA)).π.app
@@ -1163,3 +1164,4 @@ theorem exists_isImmersion_affineSpaceOver_of_isAbsolutelyQuasiSeparated (B : Bi
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -35,15 +35,17 @@ the base change — the direction used in the proof of Stacks Tag 05PG — has n
 * [Stacks Project, Tag 05PG](https://stacks.math.columbia.edu/tag/05PG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v w x
 
 namespace Module
+open scoped _root_.Module
 
 section
 
@@ -154,3 +156,4 @@ end FlatAtPointSituation
 end Module
 
 end
+end Stacks

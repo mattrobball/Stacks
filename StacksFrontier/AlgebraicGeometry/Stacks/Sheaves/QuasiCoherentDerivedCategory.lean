@@ -80,19 +80,21 @@ universe of `D(O)` is `max v w u t` for a free parameter `t`.
 * [Stacks Project, Tag 06TV](https://stacks.math.columbia.edu/tag/06TV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open Stacks.ModulesOnACategory.QuasiCoherentEquivalence
 open Stacks.ModulesOnACategory.PullbackQuasiCoherentBaseChange
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u v w t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
 
 /-- The commutative-ring-valued structure presheaf of the associated affine site: an object of
@@ -101,7 +103,7 @@ underlying presheaf of the structure sheaf of Stacks 06TV, restricted along the 
 affine subcategory. -/
 def affineStructureCommPresheaf : (AffineCategory B S hS p)ᵒᵖ ⥤ CommRingCat.{u} :=
   (AffineCategory.inclusion B S hS p).op ⋙ p.op ⋙
-    (BigFppfOver.toScheme B S hS).op ⋙ Scheme.Γ
+    (BigFppfOver.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ
 
 /-- **The sheaf of rings `O` of Stacks 0H08**: the restriction of the structure sheaf of `𝒳` to
 the associated affine site `𝒳_{affine}`, as a functor `(𝒳_{affine})ᵒᵖ ⥤ RingCat`. -/
@@ -113,12 +115,12 @@ def affineStructurePresheaf : (AffineCategory B S hS p)ᵒᵖ ⥤ RingCat.{u} :=
 theorem affineStructurePresheaf_obj (x : (AffineCategory B S hS p)ᵒᵖ) :
     (affineStructurePresheaf B S hS p).obj x =
       (forget₂ CommRingCat RingCat).obj
-        (Scheme.Γ.obj (Opposite.op ((BigFppfOver.toScheme B S hS).obj (p.obj x.unop.obj)))) :=
+        (AlgebraicGeometry.Scheme.Γ.obj (Opposite.op ((BigFppfOver.toScheme B S hS).obj (p.obj x.unop.obj)))) :=
   rfl
 
 /-- `O` is the restriction of the structure sheaf of Stacks 06TV to the affine subcategory, for
 every topology `τ` coarser than the fppf one and every proof that `p` is fibred in groupoids. -/
-theorem affineStructurePresheaf_eq_restriction (hp : p.IsFiberedInGroupoids)
+theorem affineStructurePresheaf_eq_restriction (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology) :
     affineStructurePresheaf B S hS p =
       (AffineCategory.inclusion B S hS p).op ⋙
@@ -217,3 +219,4 @@ theorem nonempty_quasiCoherentDerived :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

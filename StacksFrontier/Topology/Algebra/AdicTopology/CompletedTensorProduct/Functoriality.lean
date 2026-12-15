@@ -45,6 +45,7 @@ with `@Continuous` and both topologies spelled out.
 * [Stacks Project, Tag 0AMU](https://stacks.math.columbia.edu/tag/0AMU)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -212,3 +213,4 @@ end Algebras
 end TopologicalRing
 
 end
+end Stacks

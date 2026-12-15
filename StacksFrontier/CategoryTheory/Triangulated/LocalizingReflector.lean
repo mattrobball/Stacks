@@ -49,69 +49,71 @@ local objects.
 * `CategoryTheory.ObjectProperty.exists_isTriangulated_reflector_localizingClosure`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory _root_.CategoryTheory.ObjectProperty
 
-open Category Limits Opposite Pretriangulated
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.Pretriangulated
 
-variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
-  [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [CategoryTheory.Preadditive C]
+  [∀ (n : ℤ), (CategoryTheory.shiftFunctor C n).Additive] [CategoryTheory.Pretriangulated C]
 
 section Reflector
 
-variable (B : ObjectProperty C) [B.ι.IsRightAdjoint]
+variable (B : CategoryTheory.ObjectProperty C) [B.ι.IsRightAdjoint]
 
 /-- The reflector onto a subcategory whose inclusion has a left adjoint: the left adjoint
 followed by the inclusion, as an endofunctor of the ambient category. -/
 noncomputable abbrev reflector : C ⥤ C := B.ι.leftAdjoint ⋙ B.ι
 
 /-- The unit of the reflection, `𝟭 C ⟶ B.reflector`. -/
-noncomputable abbrev reflectorUnit : 𝟭 C ⟶ B.reflector :=
-  (Adjunction.ofIsRightAdjoint B.ι).unit
+noncomputable abbrev reflectorUnit : 𝟭 C ⟶ (ObjectProperty.reflector B) :=
+  (CategoryTheory.Adjunction.ofIsRightAdjoint B.ι).unit
 
-omit [HasZeroObject C] [HasShift C ℤ] [Preadditive C] [∀ (n : ℤ), (shiftFunctor C n).Additive]
-  [Pretriangulated C] in
+omit [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [CategoryTheory.Preadditive C] [∀ (n : ℤ), (CategoryTheory.shiftFunctor C n).Additive]
+  [CategoryTheory.Pretriangulated C] in
 /-- For every object `X`, the object `B.reflector.obj X` lies in `B`. -/
-lemma prop_reflector_obj (X : C) : B (B.reflector.obj X) :=
+lemma prop_reflector_obj (X : C) : B ((ObjectProperty.reflector B).obj X) :=
   (B.ι.leftAdjoint.obj X).property
 
-omit [HasZeroObject C] [HasShift C ℤ] [Preadditive C] [∀ (n : ℤ), (shiftFunctor C n).Additive]
-  [Pretriangulated C] in
+omit [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [CategoryTheory.Preadditive C] [∀ (n : ℤ), (CategoryTheory.shiftFunctor C n).Additive]
+  [CategoryTheory.Pretriangulated C] in
 /-- **The universal property of the unit.** For an object `Y` of `B`, precomposition with
 `B.reflectorUnit.app X` is a bijection from the morphisms `B.reflector.obj X ⟶ Y` to the
 morphisms `X ⟶ Y`: it is the adjunction bijection read through the fully faithful inclusion. -/
 lemma bijective_precomp_reflectorUnit {Y : C} (hY : B Y) (X : C) :
-    Function.Bijective (fun φ : B.reflector.obj X ⟶ Y ↦ B.reflectorUnit.app X ≫ φ) := by
+    Function.Bijective (fun φ : (ObjectProperty.reflector B).obj X ⟶ Y ↦ (ObjectProperty.reflectorUnit B).app X ≫ φ) := by
   exact ((B.fullyFaithfulι.homEquiv (X := B.ι.leftAdjoint.obj X) (Y := ⟨Y, hY⟩)).symm.trans
-    ((Adjunction.ofIsRightAdjoint B.ι).homEquiv X ⟨Y, hY⟩)).bijective
+    ((CategoryTheory.Adjunction.ofIsRightAdjoint B.ι).homEquiv X ⟨Y, hY⟩)).bijective
 
 /-- **The cone of the unit lies in the left orthogonal.** If `Z ⟶ X ⟶ B.reflector.obj X ⟶ Z⟦1⟧`
 is a distinguished triangle whose second morphism is the unit, then `Z` is left orthogonal to
 `B`: this is [Stacks, Tag 0H0M] applied to that triangle, whose hypothesis is
 `ObjectProperty.bijective_precomp_reflectorUnit`. -/
 lemma leftOrthogonal_of_distTriang_reflectorUnit [B.IsStableUnderShift ℤ] {X Z : C} (f : Z ⟶ X)
-    (g : B.reflector.obj X ⟶ Z⟦(1 : ℤ)⟧)
-    (hT : Triangle.mk f (B.reflectorUnit.app X) g ∈ distTriang C) :
+    (g : (ObjectProperty.reflector B).obj X ⟶ Z⟦(1 : ℤ)⟧)
+    (hT : Triangle.mk f ((ObjectProperty.reflectorUnit B).app X) g ∈ distTriang C) :
     B.leftOrthogonal Z := by
   have hB : Stacks.Triangulated.AdmissibleSubcategories.ShiftInvariant (fun W : C ↦ B W) :=
     fun W hW n ↦ B.le_shift n W hW
   have key := (Stacks.Triangulated.AdmissibleSubcategories.isLeftOrthogonal_iff_bijective_precompMap
-      (fun W : C ↦ B W) hB (Triangle.mk f (B.reflectorUnit.app X) g) hT).2
-    (fun b hb ↦ B.bijective_precomp_reflectorUnit hb X)
+      (fun W : C ↦ B W) hB (Triangle.mk f ((ObjectProperty.reflectorUnit B).app X) g) hT).2
+    (fun b hb ↦ (ObjectProperty.bijective_precomp_reflectorUnit B hb X))
   intro Y φ hY
   exact key Y hY φ
 
 /-- The left adjoint of the inclusion carries a shift commutation making the adjunction
 triangulated. -/
 private theorem exists_commShift_isTriangulated_ofIsRightAdjoint [B.IsTriangulated] :
-    ∃ (_ : B.ι.leftAdjoint.CommShift ℤ), (Adjunction.ofIsRightAdjoint B.ι).IsTriangulated := by
-  let adj : B.ι.leftAdjoint ⊣ B.ι := Adjunction.ofIsRightAdjoint B.ι
+    ∃ (_ : B.ι.leftAdjoint.CommShift ℤ), (CategoryTheory.Adjunction.ofIsRightAdjoint B.ι).IsTriangulated := by
+  let adj : B.ι.leftAdjoint ⊣ B.ι := CategoryTheory.Adjunction.ofIsRightAdjoint B.ι
   let := adj.leftAdjointCommShift ℤ
   have := adj.commShift_of_rightAdjoint ℤ
-  exact ⟨inferInstance, Adjunction.IsTriangulated.mk'' adj⟩
+  exact ⟨inferInstance, CategoryTheory.Adjunction.IsTriangulated.mk'' adj⟩
 
 /-- **The reflector factors through an exact left adjoint of the inclusion.** This is the dual of
 [Stacks, Tag 0A8D]: a left adjoint of an exact functor between pretriangulated categories carries
@@ -120,22 +122,22 @@ triangulated. -/
 @[sga "4½ Etat_0 2.6.7" "more general"]
 theorem exists_isTriangulated_leftAdjoint_ι [B.IsTriangulated] :
     ∃ (F : C ⥤ B.FullSubcategory) (adj : F ⊣ B.ι) (_ : F.CommShift ℤ), adj.IsTriangulated := by
-  obtain ⟨_, h⟩ := B.exists_commShift_isTriangulated_ofIsRightAdjoint
+  obtain ⟨_, h⟩ := (ObjectProperty.exists_commShift_isTriangulated_ofIsRightAdjoint B)
   exact ⟨_, _, _, h⟩
 
 /-- **The reflector is exact.** -/
 theorem exists_isTriangulated_reflector [B.IsTriangulated] :
-    ∃ (_ : B.reflector.CommShift ℤ), B.reflector.IsTriangulated := by
-  obtain ⟨_, h⟩ := B.exists_commShift_isTriangulated_ofIsRightAdjoint
+    ∃ (_ : (ObjectProperty.reflector B).CommShift ℤ), (ObjectProperty.reflector B).IsTriangulated := by
+  obtain ⟨_, h⟩ := (ObjectProperty.exists_commShift_isTriangulated_ofIsRightAdjoint B)
   exact ⟨inferInstance, inferInstance⟩
 
 end Reflector
 
 section LocalizingClosure
 
-variable [IsTriangulated C] [HasCoproducts.{v} C] {ι : Type v} (G : ι → C)
+variable [CategoryTheory.IsTriangulated C] [HasCoproducts.{v} C] {ι : Type v} (G : ι → C)
   [∀ (i : ι) (α : Type v),
-    PreservesColimitsOfShape (Discrete α) (preadditiveCoyoneda.obj (op (G i)))]
+    PreservesColimitsOfShape (CategoryTheory.Discrete α) (CategoryTheory.preadditiveCoyoneda.obj (op (G i)))]
 
 /-- **Step 1 of [Stacks, Tag 09LK], with the hypothesis it leaves implicit made explicit.** Let
 `C` be a triangulated category with coproducts indexed by its morphism universe, and let `N` be
@@ -153,24 +155,25 @@ is not automatic: without it the reflector need not exist, the obstruction being
 `N ⋆ N^⊥ = ⊤` (`ObjectProperty.extensionProduct_localizingClosure_rightOrthogonal_eq_top`). -/
 theorem exists_isTriangulated_reflector_localizingClosure :
     ∃ (L : C ⥤ C) (_ : L.CommShift ℤ) (_ : L.IsTriangulated) (η : 𝟭 C ⟶ L),
-      (∀ X : C, (ofObj G).localizingClosure.{v}.rightOrthogonal (L.obj X)) ∧
-      (∀ Y : C, (ofObj G).localizingClosure.{v}.rightOrthogonal Y → ∀ X : C,
+      (∀ X : C, (ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).rightOrthogonal (L.obj X)) ∧
+      (∀ Y : C, (ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).rightOrthogonal Y → ∀ X : C,
         Function.Bijective fun φ : L.obj X ⟶ Y ↦ η.app X ≫ φ) ∧
       (∀ (X Z : C) (f : Z ⟶ X) (g : L.obj X ⟶ Z⟦(1 : ℤ)⟧),
-        Triangle.mk f (η.app X) g ∈ distTriang C → (ofObj G).localizingClosure.{v} Z) := by
+        Triangle.mk f (η.app X) g ∈ distTriang C → (ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G) Z)) := by
   have := isLeftAdmissible_rightOrthogonal_localizingClosure G
   obtain ⟨hcs, htri⟩ :=
-    (ofObj G).localizingClosure.{v}.rightOrthogonal.exists_isTriangulated_reflector
-  refine ⟨_, hcs, htri, (ofObj G).localizingClosure.{v}.rightOrthogonal.reflectorUnit,
-    (ofObj G).localizingClosure.{v}.rightOrthogonal.prop_reflector_obj,
-    fun Y hY X ↦ (ofObj G).localizingClosure.{v}.rightOrthogonal.bijective_precomp_reflectorUnit
-      hY X, fun X Z f g hT ↦ ?_⟩
+    (ObjectProperty.exists_isTriangulated_reflector (ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).rightOrthogonal)
+  refine ⟨_, hcs, htri, (ObjectProperty.reflectorUnit (ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).rightOrthogonal),
+    (ObjectProperty.prop_reflector_obj (ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).rightOrthogonal),
+    fun Y hY X ↦ (ObjectProperty.bijective_precomp_reflectorUnit (ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).rightOrthogonal
+      hY X), fun X Z f g hT ↦ ?_⟩
   rw [localizingClosure_eq_leftOrthogonal_rightOrthogonal G]
-  exact (ofObj G).localizingClosure.{v}.rightOrthogonal.leftOrthogonal_of_distTriang_reflectorUnit
-    f g hT
+  exact (ObjectProperty.leftOrthogonal_of_distTriang_reflectorUnit (ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).rightOrthogonal
+    f g hT)
 
 end LocalizingClosure
 
 end CategoryTheory.ObjectProperty
 
 end
+end Stacks

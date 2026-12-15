@@ -38,6 +38,7 @@ sections of `f_*f^*Hⁿ(L)` over `V` are those of `f^*Hⁿ(L)` over `V ×_X Y`. 
 * [Stacks Project, Tag 0GYY](https://stacks.math.columbia.edu/tag/0GYY)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_toSpacesEtaleModules
 attribute [local instance]
   AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleRingedToposHom
@@ -45,9 +46,10 @@ attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -55,7 +57,7 @@ open SimplicialSpacesEtaleSite Stacks.Cohomology.DerivedPullbackOfToposHom
 
 section Descent
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- The direct image along the spaces-étale morphism of `f` of a module with `u`-small sections
@@ -92,7 +94,7 @@ theorem small_of_small_spacesEtalePullbackModules_obj (hf : IsFlat B S hS f.hom)
 
 end Descent
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -123,8 +125,8 @@ theorem exists_smallEtaleSpacesEtaleDerivedFunctor_obj_iso_of_fppfCovering
   have := preservesFiniteColimits_toSpacesEtaleModules B S hS Y
   refine exists_smallEtaleSpacesEtaleDerivedFunctor_obj_iso_of_quasicoherent B S hS X L hL
     (fun n V ↦ small_of_small_spacesEtalePullbackModules_obj f hflat hsurj _ (fun W ↦ ?_) V)
-  let e₁ := ((spacesEtaleRingedToposHom f).toModulesHom.pullbackModules
-    |>.mapDerivedCategoryHomologyIso n).app L
+  let e₁ := (CategoryTheory.Functor.mapDerivedCategoryHomologyIso
+    (F := (spacesEtaleRingedToposHom f).toModulesHom.pullbackModules) n).app L
   let e₂ := (DerivedCategory.homologyFunctor _ n).mapIso
     ((Stacks.Homology.leftDerivedIsoMapDerivedCategory
       (spacesEtaleRingedToposHom f).toModulesHom.pullbackModules
@@ -132,7 +134,7 @@ theorem exists_smallEtaleSpacesEtaleDerivedFunctor_obj_iso_of_fppfCovering
       (derivedPullbackComparison (X := spacesEtaleRingedTopos B S hS Y)
         (Y := spacesEtaleRingedTopos B S hS X) (spacesEtaleRingedToposHom f))).app L)
   let e₃ := (DerivedCategory.homologyFunctor _ n).mapIso e
-  let e₄ := ((toSpacesEtaleRingedToposModules B S hS Y).mapDerivedCategoryHomologyIso n).app K'
+  let e₄ := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (toSpacesEtaleRingedToposModules B S hS Y) n)).app K'
   let E := e₁.symm ≪≫ e₂.symm ≪≫ e₃.symm ≪≫ e₄
   exact @small_map _ _ (small_toSpacesEtaleModules_obj B S hS Y _ W)
     ((PresheafOfModules.evaluation _ W).mapIso
@@ -141,3 +143,4 @@ theorem exists_smallEtaleSpacesEtaleDerivedFunctor_obj_iso_of_fppfCovering
 end AlgebraicGeometry.Space
 
 end
+end Stacks

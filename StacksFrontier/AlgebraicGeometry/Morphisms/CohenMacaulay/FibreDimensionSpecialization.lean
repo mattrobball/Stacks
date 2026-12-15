@@ -39,30 +39,32 @@ Noetherian space lies in every dense open subset.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 054U.** For a flat morphism locally of finite presentation, local
 dimension in the fibres is constant along a specialization whose endpoint is generic in an
 irreducible component of its fibre. -/
 @[stacks 054U, ega "IV 12.2.1.1" "partial"]
 public theorem topologicalKrullDimAt_fiber_eq_of_specialization_of_mem_genericPoints
-    {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     {x' x : X} (hxx : x' ⤳ x)
     (hx : f.asFiber x ∈ genericPoints (f.fiber (f x))) :
     topologicalKrullDimAt (f.fiber (f x')) (f.asFiber x') =
       topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) := by
-  have : LocallyOfFiniteType f := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType f := inferInstance
   obtain ⟨U, hdense, hrel⟩ := exists_open_relativeDimension_fiberwise_dense f
-  have : LocallyOfFiniteType (f.fiberToSpecResidueField (f x)) := by
-    change LocallyOfFiniteType
+  have : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField (f x)) := by
+    change AlgebraicGeometry.LocallyOfFiniteType
       (CategoryTheory.Limits.pullback.snd f (S.fromSpecResidueField (f x)))
     infer_instance
-  have : IsLocallyNoetherian (f.fiber (f x)) :=
-    LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField (f x))
+  have : AlgebraicGeometry.IsLocallyNoetherian (f.fiber (f x)) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField (f x))
   have hopen : IsOpen ((f.fiberι (f x)) ⁻¹' (((iSup U : X.Opens) : Set X))) :=
     (iSup U).is_open'.preimage (f.fiberι (f x)).continuous
   have hxm : x ∈ (((iSup U : X.Opens) : Set X)) := by
@@ -84,7 +86,7 @@ those arguments; they use nothing of the fibre dimension developed above.
 -/
 
 /-- Nowhere density in the fibre depends only on the point of the base. -/
-public theorem isNowhereDense_fiberι_preimage_congr {X Y : Scheme.{u}} (f : X ⟶ Y) (y y' : Y)
+public theorem isNowhereDense_fiberι_preimage_congr {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (y y' : Y)
     (h : y = y') (Z : Set X) (hnd : IsNowhereDense ((f.fiberι y) ⁻¹' Z)) :
     IsNowhereDense ((f.fiberι y') ⁻¹' Z) :=
   h ▸ hnd
@@ -109,7 +111,7 @@ public theorem isNowhereDense_image_homeomorph_iff {A B : Type*} [TopologicalSpa
 `f : X ⟶ Y` commute on points, and `A ⊆ X'` is the preimage of `B ⊆ X` under `a`, then `A` is
 nowhere dense in the fibre of `g` over `y'` exactly when `B` is nowhere dense in the fibre of `f`
 over `b y'`. -/
-public theorem isNowhereDense_fiberι_preimage_iff_of_isHomeomorph {X X' Y Y' : Scheme.{u}}
+public theorem isNowhereDense_fiberι_preimage_iff_of_isHomeomorph {X X' Y Y' : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (g : X' ⟶ Y') (a : X' ⟶ X) (b : Y' ⟶ Y) (ha : IsHomeomorph a)
     (hb : IsHomeomorph b) (hcomm : ∀ x', f (a x') = b (g x')) (y' : Y') (A : Set X') (B : Set X)
     (hA : ∀ x', x' ∈ A ↔ a x' ∈ B) :
@@ -125,7 +127,7 @@ public theorem isNowhereDense_fiberι_preimage_iff_of_isHomeomorph {X X' Y Y' : 
   have heval (z : g.fiber y') : f.fiberι (b y') (e z) = a (g.fiberι y' z) := by
     change f.fiberι (b y') ((f.fiberHomeo (b y')).symm
       ((aH.sets hsets) ((g.fiberHomeo y') z))) = _
-    rw [Scheme.Hom.fiberι_fiberHomeo_symm]
+    rw [AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm]
     rfl
   have himage : e '' ((g.fiberι y') ⁻¹' A) = (f.fiberι (b y')) ⁻¹' B := by
     ext z
@@ -142,3 +144,4 @@ public theorem isNowhereDense_fiberι_preimage_iff_of_isHomeomorph {X X' Y Y' : 
   exact isNowhereDense_image_homeomorph_iff e _
 
 end AlgebraicGeometry
+end Stacks

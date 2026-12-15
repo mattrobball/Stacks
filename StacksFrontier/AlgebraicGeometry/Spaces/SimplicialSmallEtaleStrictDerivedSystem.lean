@@ -23,6 +23,7 @@ transitions of the systems of `Lb^*K` and `Lb^*E` is, through the component isom
 * [Stacks Project, Tag 07TF](https://stacks.math.columbia.edu/tag/07TF)
 -/
 
+namespace Stacks
 open AlgebraicGeometry.Space.SimplicialSpacesEtaleSite in
 attribute [local instance]
   hasLeftDerivedFunctor_pullbackOnHomotopy_strictAugmentationRingedToposHom
@@ -34,7 +35,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite CategoryTheory.Limits AlgebraicGeometry.RingedToposHom
+open _root_.CategoryTheory Opposite _root_.CategoryTheory.Limits AlgebraicGeometry.RingedToposHom
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 open Stacks.Cohomology.DerivedPullbackCompositionOfToposHom
 
@@ -64,8 +65,9 @@ theorem Functor.map_inv_comp_comp_eq_of_isos {C D : Type*} [Category C] [Categor
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : SimplicialObject (AlgebraicSpaces B S hS)} {Z : AlgebraicSpaces B S hS}
   (a : X ⟶ (Functor.const _).obj Z)
 
@@ -159,3 +161,5 @@ theorem derivedPullback_map_strictTransport {m n : SimplexCategory} (φ : m ⟶ 
     Category.assoc]
 
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+end
+end Stacks

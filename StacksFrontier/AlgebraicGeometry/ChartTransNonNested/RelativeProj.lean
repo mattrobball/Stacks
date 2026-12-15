@@ -584,17 +584,17 @@ public theorem image_preimage_preimage_chart (V : (relativeProj A).scheme.Opens)
 on its pullback. -/
 public def restrictTwistIso (n : ℤ) :
     (Scheme.Modules.restrictFunctor (projInclusionMap A W U h hW hU)).obj
-        (twistingSheaf (A.grading U) n) ≅
-      twistingSheaf (A.grading W) n :=
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) ≅
+      ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n :=
   (Scheme.Modules.restrictFunctorIsoPullback (projInclusionMap A W U h hW hU)).app
-      (twistingSheaf (A.grading U) n) ≪≫
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) ≪≫
     ProjInclusionTwist.projInclusionTwistIso A W U h hW hU n
 
 /-- The restriction of the twist on the larger chart along the transition morphism, as a sheaf of
 modules on the smaller chart. -/
 public abbrev restrictedTwist (n : ℤ) :=
   (Scheme.Modules.restrictFunctor (projInclusionMap A W U h hW hU)).obj
-    (twistingSheaf (A.grading U) n)
+    (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n)
 
 /-- The unit of the restriction--pushforward adjunction at the twist on the larger chart, pushed
 forward along that chart. This is the **only** factor of the comparison which is not an
@@ -602,13 +602,13 @@ isomorphism of sheaves of modules: over an open lying in the inverse image of th
 open it becomes one, and nowhere else need it. -/
 public def pushNestedUnit (n : ℤ) :
     (Scheme.Modules.pushforward ((relativeProj A).chart U hU)).obj
-        (twistingSheaf (A.grading U) n) ⟶
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) ⟶
       (Scheme.Modules.pushforward ((relativeProj A).chart U hU)).obj
         ((Scheme.Modules.pushforward (projInclusionMap A W U h hW hU)).obj
           (restrictedTwist A W U h hW hU n)) :=
   (Scheme.Modules.pushforward ((relativeProj A).chart U hU)).map
     ((Scheme.Modules.restrictAdjunction (projInclusionMap A W U h hW hU)).unit.app
-      (twistingSheaf (A.grading U) n))
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n))
 
 /-- The three remaining factors of the comparison, all isomorphisms: pseudofunctoriality of the
 pushforward, the chart compatibility of the transition morphism, and Tag 01NO's twist
@@ -624,7 +624,7 @@ public def pushNestedTail (n : ℤ) :
         ((Scheme.Modules.pushforward (projInclusionMap A W U h hW hU)).obj
           (restrictedTwist A W U h hW hU n)) ≅
       (Scheme.Modules.pushforward ((relativeProj A).chart W hW)).obj
-        (twistingSheaf (A.grading W) n) :=
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n) :=
   tailIso (projInclusionMap A W U h hW hU) ((relativeProj A).chart U hU)
     ((relativeProj A).chart W hW) ((relativeProj A).chart_transition W U h hW hU)
     (restrictTwistIso A W U h hW hU n)
@@ -666,9 +666,9 @@ the structure sheaf there — which is the whole reason the comparison is built 
 than section by section. -/
 public def pushNested (n : ℤ) :
     (Scheme.Modules.pushforward ((relativeProj A).chart U hU)).obj
-        (twistingSheaf (A.grading U) n) ⟶
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) ⟶
       (Scheme.Modules.pushforward ((relativeProj A).chart W hW)).obj
-        (twistingSheaf (A.grading W) n) :=
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n) :=
   pushNestedUnit A W U h hW hU n ≫ (pushNestedTail A W U h hW hU n).hom
 
 /-- **Over an open lying in the inverse image of the smaller affine open, the unit factor is an
@@ -680,7 +680,7 @@ public theorem isIso_app_pushNestedUnit (n : ℤ) (V : (relativeProj A).scheme.O
     (hV : V ≤ (relativeProj A).toBase ⁻¹ᵁ W) :
     IsIso ((pushNestedUnit A W U h hW hU n).app V) :=
   isIso_presheaf_map_of_eq (X := AlgebraicGeometry.Proj (A.grading U))
-    (twistingSheaf (A.grading U) n)
+    (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n)
     (image_preimage_preimage_chart A W U h hW hU V hV) _
 
 /-- The comparison on sections, factored. Proved by *applying*
@@ -724,8 +724,8 @@ the category of sheaves of modules on the relative Proj, so both are its own nat
 only thing proved by hand is that it is bijective on the sections in question. -/
 public def cmpNested (n : ℤ) :
     TopCat.Sheaf.LocalModuleEquiv
-      (pushforwardVal ((relativeProj A).chart U hU) (twistingSheaf (A.grading U) n))
-      (pushforwardVal ((relativeProj A).chart W hW) (twistingSheaf (A.grading W) n))
+      (pushforwardVal ((relativeProj A).chart U hU) (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n))
+      (pushforwardVal ((relativeProj A).chart W hW) (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n))
       ((relativeProj A).toBase ⁻¹ᵁ W) :=
   localModuleEquivOfBijective (pushNested A W U h hW hU n).val
     ((relativeProj A).toBase ⁻¹ᵁ W) (bijective_pushNested A W U h hW hU n)
@@ -735,7 +735,7 @@ public def cmpNested (n : ℤ) :
 public theorem cmpNested_app (n : ℤ) (V : (relativeProj A).scheme.Opens)
     (hV : V ≤ (relativeProj A).toBase ⁻¹ᵁ W)
     (s : (pushforwardVal ((relativeProj A).chart U hU)
-      (twistingSheaf (A.grading U) n)).obj (op V)) :
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n)).obj (op V)) :
     (cmpNested A W U h hW hU n).app V hV s = (pushNested A W U h hW hU n).val.app (op V) s :=
   localModuleEquivOfBijective_app _ _ _ V hV s
 
@@ -788,9 +788,9 @@ public def IsNestedCocycle (n : ℤ) : Prop :=
 public theorem isSheaf_pushChart (W : S.Opens) (hW : IsAffineOpen W) (n : ℤ) :
     CategoryTheory.Presheaf.IsSheaf (Opens.grothendieckTopology (relativeProj A).scheme)
       (pushforwardVal ((relativeProj A).chart W hW)
-        (twistingSheaf (A.grading W) n)).presheaf :=
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n)).presheaf :=
   ((Scheme.Modules.pushforward ((relativeProj A).chart W hW)).obj
-    (twistingSheaf (A.grading W) n)).isSheaf
+    (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n)).isSheaf
 
 /-- **The inverse image of an open of the base is covered by the inverse images of the affine
 opens contained in it.** This is the only covering statement the glueing below uses, and it is
@@ -818,8 +818,8 @@ public abbrev meetIndex : Type u := {m : S.affineOpens // (m.val : S.Opens) ≤ 
 with the member's own chart, which is a **nested** comparison on each side. -/
 public def meetLoc (m : meetIndex W U) :
     TopCat.Sheaf.LocalModuleEquiv
-      (pushforwardVal ((relativeProj A).chart U hU) (twistingSheaf (A.grading U) n))
-      (pushforwardVal ((relativeProj A).chart W hW) (twistingSheaf (A.grading W) n))
+      (pushforwardVal ((relativeProj A).chart U hU) (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n))
+      (pushforwardVal ((relativeProj A).chart W hW) (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n))
       ((relativeProj A).toBase ⁻¹ᵁ (m.val.val : S.Opens)) :=
   modelPair
       (cmpNested A (m.val.val : S.Opens) U (m.property.trans inf_le_right) m.val.property hU n)
@@ -876,8 +876,8 @@ public theorem isComposite_meetLoc (m : meetIndex W U) (hmW : (m.val.val : S.Ope
         (cmpNested A (m.val.val : S.Opens) W hmW m.val.property hW n)
       (cmpNested A (m.val.val : S.Opens) U hmU m.val.property hU n) V hV hV :=
   cast (congrArg (fun e : TopCat.Sheaf.LocalModuleEquiv
-          (pushforwardVal ((relativeProj A).chart U hU) (twistingSheaf (A.grading U) n))
-          (pushforwardVal ((relativeProj A).chart W hW) (twistingSheaf (A.grading W) n))
+          (pushforwardVal ((relativeProj A).chart U hU) (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n))
+          (pushforwardVal ((relativeProj A).chart W hW) (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n))
           ((relativeProj A).toBase ⁻¹ᵁ (m.val.val : S.Opens)) =>
         IsComposite e (cmpNested A (m.val.val : S.Opens) W hmW m.val.property hW n)
           (cmpNested A (m.val.val : S.Opens) U hmU m.val.property hU n) V hV hV)
@@ -952,8 +952,8 @@ image of `W` exactly under that hypothesis. -/
 public def cmpGen (hpre : (relativeProj A).toBase ⁻¹ᵁ W ≤ (relativeProj A).toBase ⁻¹ᵁ U)
     (hcoc : IsNestedCocycle A n) :
     TopCat.Sheaf.LocalModuleEquiv
-      (pushforwardVal ((relativeProj A).chart U hU) (twistingSheaf (A.grading U) n))
-      (pushforwardVal ((relativeProj A).chart W hW) (twistingSheaf (A.grading W) n))
+      (pushforwardVal ((relativeProj A).chart U hU) (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n))
+      (pushforwardVal ((relativeProj A).chart W hW) (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n))
       ((relativeProj A).toBase ⁻¹ᵁ W) :=
   TopCat.Sheaf.LocalModuleEquiv.glueLE (isSheaf_pushChart A U hU n)
     (isSheaf_pushChart A W hW n) (meetLoc A W U hW hU n)
@@ -1050,14 +1050,14 @@ public def modelData (n : ℤ) (hcoc : IsNestedCocycle A n) :
       (fun i : S.affineOpens => (relativeProj A).toBase ⁻¹ᵁ (i.val : S.Opens)) where
   chart i := AlgebraicGeometry.Proj (A.grading (i.val : S.Opens))
   hom i := (relativeProj A).chart (i.val : S.Opens) i.property
-  sheaf i := twistingSheaf (A.grading (i.val : S.Opens)) n
+  sheaf i := ProjectiveSpectrum.Proj.twistingSheaf (A.grading (i.val : S.Opens)) n
   κ := S.affineOpens
   L k := (relativeProj A).toBase ⁻¹ᵁ (k.val : S.Opens)
   isRefinedBy_chartOpen i :=
     isRefinedBy_preimage_affineOpens (relativeProj A).toBase (i.val : S.Opens)
   isRefinedBy_inf k k' := isRefinedBy_inf_preimage_affineOpens (relativeProj A).toBase k k'
   model k := pushforwardVal ((relativeProj A).chart (k.val : S.Opens) k.property)
-    (twistingSheaf (A.grading (k.val : S.Opens)) n)
+    (ProjectiveSpectrum.Proj.twistingSheaf (A.grading (k.val : S.Opens)) n)
   cmp k i hi := cmpGen A (k.val : S.Opens) (i.val : S.Opens) k.property i.property n hi hcoc
   modelTrans k k' hkk' :=
       cmpGen A (k.val : S.Opens) (k'.val : S.Opens) k.property k'.property n hkk' hcoc

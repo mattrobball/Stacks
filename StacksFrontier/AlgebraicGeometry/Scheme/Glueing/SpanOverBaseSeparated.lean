@@ -32,6 +32,7 @@ finite type over a base `T` then so is the glueing, and if both pieces are separ
 * [Stacks Project, Tag 01JA](https://stacks.math.columbia.edu/tag/01JA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -39,19 +40,20 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism is separated as soon as its source is covered by the images of two open immersions
 which are separated over the base and whose fibre product over the base contains their intersection
 as a closed subscheme. -/
-theorem isSeparated_of_isOpenImmersion_cover {X S A B : Scheme.{u}} (f : X ⟶ S)
-    (a : A ⟶ X) (b : B ⟶ X) [IsOpenImmersion a] [IsOpenImmersion b]
+theorem isSeparated_of_isOpenImmersion_cover {X S A B : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (a : A ⟶ X) (b : B ⟶ X) [AlgebraicGeometry.IsOpenImmersion a] [AlgebraicGeometry.IsOpenImmersion b]
     (hcover : a.opensRange ⊔ b.opensRange = ⊤)
-    [IsSeparated (a ≫ f)] [IsSeparated (b ≫ f)]
-    (hab : IsClosedImmersion (pullback.mapDesc a b f)) : IsSeparated f := by
-  have ha : a.isoOpensRange.hom ≫ a.opensRange.ι = a := Scheme.Hom.isoOpensRange_hom_ι a
-  have hb : b.isoOpensRange.hom ≫ b.opensRange.ι = b := Scheme.Hom.isoOpensRange_hom_ι b
-  have hs : ∀ {C : Scheme.{u}} (c : C ⟶ X) [IsOpenImmersion c] [IsSeparated (c ≫ f)],
-      IsSeparated (c.opensRange.ι ≫ f) := by
+    [AlgebraicGeometry.IsSeparated (a ≫ f)] [AlgebraicGeometry.IsSeparated (b ≫ f)]
+    (hab : AlgebraicGeometry.IsClosedImmersion (pullback.mapDesc a b f)) : AlgebraicGeometry.IsSeparated f := by
+  have ha : a.isoOpensRange.hom ≫ a.opensRange.ι = a := AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι a
+  have hb : b.isoOpensRange.hom ≫ b.opensRange.ι = b := AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι b
+  have hs : ∀ {C : AlgebraicGeometry.Scheme.{u}} (c : C ⟶ X) [AlgebraicGeometry.IsOpenImmersion c] [AlgebraicGeometry.IsSeparated (c ≫ f)],
+      AlgebraicGeometry.IsSeparated (c.opensRange.ι ≫ f) := by
     intro C c _ _
     have e : c.opensRange.ι ≫ f = c.isoOpensRange.inv ≫ c ≫ f := by simp
     rw [e]; infer_instance
@@ -74,12 +76,12 @@ theorem isSeparated_of_isOpenImmersion_cover {X S A B : Scheme.{u}} (f : X ⟶ S
   have hiso : Arrow.mk (pullback.mapDesc a b f) ≅
       Arrow.mk (pullback.mapDesc a.opensRange.ι b.opensRange.ι f) :=
     Arrow.isoMk (asIso L) (asIso R) (by simpa using hcomm)
-  exact (MorphismProperty.arrow_mk_iso_iff (P := @IsClosedImmersion) hiso).mp hab
+  exact (MorphismProperty.arrow_mk_iso_iff (P := @AlgebraicGeometry.IsClosedImmersion) hiso).mp hab
 
 namespace SpanGlue
 
-variable {W Y₁ Y₂ : Scheme.{u}} (j₁ : W ⟶ Y₁) (j₂ : W ⟶ Y₂)
-  [IsOpenImmersion j₁] [IsOpenImmersion j₂]
+variable {W Y₁ Y₂ : AlgebraicGeometry.Scheme.{u}} (j₁ : W ⟶ Y₁) (j₂ : W ⟶ Y₂)
+  [AlgebraicGeometry.IsOpenImmersion j₁] [AlgebraicGeometry.IsOpenImmersion j₂]
 
 /-- The glueing of two quasi-compact schemes along a common open subscheme is quasi-compact. -/
 theorem compactSpace_glued [CompactSpace Y₁] [CompactSpace Y₂] :
@@ -96,38 +98,38 @@ theorem compactSpace_glued [CompactSpace Y₁] [CompactSpace Y₂] :
 /-- **The two charts of the glueing meet exactly in the common open subscheme**, as a cartesian
 square. -/
 theorem isPullback_ι : IsPullback j₁ j₂ (ι₁ j₁ j₂) (ι₂ j₁ j₂) :=
-  IsOpenImmersion.isPullback j₁ j₂ (ι₁ j₁ j₂) (ι₂ j₁ j₂) (glue_condition j₁ j₂).symm
+  AlgebraicGeometry.IsOpenImmersion.isPullback j₁ j₂ (ι₁ j₁ j₂) (ι₂ j₁ j₂) (glue_condition j₁ j₂).symm
     (preimage_opensRange_ι₁ j₁ j₂)
 
-variable {T : Scheme.{u}} (g₁ : Y₁ ⟶ T) (g₂ : Y₂ ⟶ T) (h : j₁ ≫ g₁ = j₂ ≫ g₂)
+variable {T : AlgebraicGeometry.Scheme.{u}} (g₁ : Y₁ ⟶ T) (g₂ : Y₂ ⟶ T) (h : j₁ ≫ g₁ = j₂ ≫ g₂)
 
 /-- **The glued scheme is locally of finite type over the base** as soon as both pieces are. -/
-theorem locallyOfFiniteType_desc [LocallyOfFiniteType g₁] [LocallyOfFiniteType g₂] :
-    LocallyOfFiniteType (desc j₁ j₂ g₁ g₂ h) := by
-  have hloc : IsZariskiLocalAtSource @LocallyOfFiniteType :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
+theorem locallyOfFiniteType_desc [AlgebraicGeometry.LocallyOfFiniteType g₁] [AlgebraicGeometry.LocallyOfFiniteType g₂] :
+    AlgebraicGeometry.LocallyOfFiniteType (desc j₁ j₂ g₁ g₂ h) := by
+  have hloc : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.LocallyOfFiniteType :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
   have key : ∀ i : WidePushoutShape Bool,
-      LocallyOfFiniteType (colimit.ι (diagram j₁ j₂) i ≫ desc j₁ j₂ g₁ g₂ h) := by
+      AlgebraicGeometry.LocallyOfFiniteType (colimit.ι (diagram j₁ j₂) i ≫ desc j₁ j₂ g₁ g₂ h) := by
     intro i
     have e : colimit.ι (diagram j₁ j₂) i ≫ desc j₁ j₂ g₁ g₂ h =
         (cocone j₁ j₂ g₁ g₂ h).ι.app i :=
       colimit.ι_desc (cocone j₁ j₂ g₁ g₂ h) i
     rw [e]
     match i with
-    | none => exact inferInstanceAs (LocallyOfFiniteType (j₁ ≫ g₁))
-    | some false => exact inferInstanceAs (LocallyOfFiniteType g₁)
-    | some true => exact inferInstanceAs (LocallyOfFiniteType g₂)
-  exact IsZariskiLocalAtSource.of_openCover (openCover j₁ j₂) fun i => key i
+    | none => exact inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (j₁ ≫ g₁))
+    | some false => exact inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType g₁)
+    | some true => exact inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType g₂)
+  exact AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover (openCover j₁ j₂) fun i => key i
 
 /-- **The glued scheme is separated over the base** as soon as both pieces are and the common
 open subscheme is closed in the fibre product of the two pieces over the base. -/
-theorem isSeparated_desc [IsSeparated g₁] [IsSeparated g₂]
-    (hcross : IsClosedImmersion (pullback.lift j₁ j₂ h)) :
-    IsSeparated (desc j₁ j₂ g₁ g₂ h) := by
+theorem isSeparated_desc [AlgebraicGeometry.IsSeparated g₁] [AlgebraicGeometry.IsSeparated g₂]
+    (hcross : AlgebraicGeometry.IsClosedImmersion (pullback.lift j₁ j₂ h)) :
+    AlgebraicGeometry.IsSeparated (desc j₁ j₂ g₁ g₂ h) := by
   have hd₁ : ι₁ j₁ j₂ ≫ desc j₁ j₂ g₁ g₂ h = g₁ := ι₁_desc j₁ j₂ g₁ g₂ h
   have hd₂ : ι₂ j₁ j₂ ≫ desc j₁ j₂ g₁ g₂ h = g₂ := ι₂_desc j₁ j₂ g₁ g₂ h
-  have hs₁ : IsSeparated (ι₁ j₁ j₂ ≫ desc j₁ j₂ g₁ g₂ h) := by rw [hd₁]; infer_instance
-  have hs₂ : IsSeparated (ι₂ j₁ j₂ ≫ desc j₁ j₂ g₁ g₂ h) := by rw [hd₂]; infer_instance
+  have hs₁ : AlgebraicGeometry.IsSeparated (ι₁ j₁ j₂ ≫ desc j₁ j₂ g₁ g₂ h) := by rw [hd₁]; infer_instance
+  have hs₂ : AlgebraicGeometry.IsSeparated (ι₂ j₁ j₂ ≫ desc j₁ j₂ g₁ g₂ h) := by rw [hd₂]; infer_instance
   refine isSeparated_of_isOpenImmersion_cover (desc j₁ j₂ g₁ g₂ h) (ι₁ j₁ j₂) (ι₂ j₁ j₂)
     (opensRange_ι₁_sup_opensRange_ι₂ j₁ j₂) ?_
   have hp : IsPullback j₁ j₂ (ι₁ j₁ j₂) (ι₂ j₁ j₂) := isPullback_ι j₁ j₂
@@ -138,16 +140,16 @@ theorem isSeparated_desc [IsSeparated g₁] [IsSeparated g₂]
       pullback.lift j₁ j₂ hw := by
     apply pullback.hom_ext <;>
       simp [pullback.mapDesc, pullback.map]
-  have hlift : IsClosedImmersion (pullback.lift j₁ j₂ hw) := by
+  have hlift : AlgebraicGeometry.IsClosedImmersion (pullback.lift j₁ j₂ hw) := by
     have e : Arrow.mk (pullback.lift (f := ι₁ j₁ j₂ ≫ desc j₁ j₂ g₁ g₂ h)
         (g := ι₂ j₁ j₂ ≫ desc j₁ j₂ g₁ g₂ h) j₁ j₂ hw) ≅
         Arrow.mk (pullback.lift j₁ j₂ h) :=
       Arrow.isoMk (Iso.refl W) (pullback.congrHom hd₁ hd₂) (by
         apply pullback.hom_ext <;>
           simp [pullback.congrHom, pullback.map])
-    exact (MorphismProperty.arrow_mk_iso_iff (P := @IsClosedImmersion) e).mpr hcross
+    exact (MorphismProperty.arrow_mk_iso_iff (P := @AlgebraicGeometry.IsClosedImmersion) e).mpr hcross
   rw [← hfac] at hlift
-  exact (MorphismProperty.cancel_left_of_respectsIso (P := @IsClosedImmersion)
+  exact (MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.IsClosedImmersion)
     hp.isoPullback.hom _).1 hlift
 
 end SpanGlue
@@ -155,3 +157,4 @@ end SpanGlue
 end AlgebraicGeometry
 
 end
+end Stacks

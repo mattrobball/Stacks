@@ -55,21 +55,21 @@ commutative `𝒪_X`-algebras. Then there are a directed set `I`, a system `(�
 presentation, such that the `φᵢ` induce an isomorphism `colim 𝒜ᵢ ≅ 𝒜`. -/
 @[stacks 05JS]
 theorem exists_directedSystem_of_isFinitePresentation (X : Scheme.{u}) [CompactSpace ↥X]
-    [QuasiSeparatedSpace ↥X] (A : X.QuasicoherentAlgebra)
-    (hA : Scheme.QuasicoherentAlgebra.IsQuasicoherent A) :
+    [QuasiSeparatedSpace ↥X] (A : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X))
+    (hA : AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsQuasicoherent A) :
     ∃ (I : Type (u + 1)) (_ : PartialOrder I) (_ : Nonempty I) (_ : IsDirected I (· ≤ ·))
-      (F : Functor I X.QuasicoherentAlgebra) (φ : F ⟶ (Functor.const I).obj A),
-      (∀ i, Scheme.QuasicoherentAlgebra.IsQuasicoherent (F.obj i) ∧
-        Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (F.obj i)) ∧
+      (F : CategoryTheory.Functor I (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)) (φ : F ⟶ (Functor.const I).obj A),
+      (∀ i, AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsQuasicoherent (F.obj i) ∧
+        AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (F.obj i)) ∧
         Nonempty (IsColimit (Cocone.mk A φ)) := by
   have hAqc : Stacks.RelativeSpec.AlgebraSheaf.IsQuasicoherent A := hA
-  have hAmod : (Scheme.QuasicoherentAlgebra.underlyingModule A).IsQuasicoherent := hA
+  have hAmod : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra.underlyingModule A).IsQuasicoherent := hA
   obtain ⟨I, _, _, _, D, φ, hfp, -, hsurj, hinj⟩ :=
     Stacks.AlgebraicGeometry.ModuleLimits.exists_directed_system_sections X
-      (Scheme.QuasicoherentAlgebra.underlyingModule A)
+      (AlgebraicGeometry.Scheme.QuasicoherentAlgebra.underlyingModule A)
   have hDfp : ∀ i, (D.obj i).IsFinitePresentation := hfp
   have hDqc : ∀ i, (D.obj i).IsQuasicoherent :=
-    fun i => _root_.isQuasicoherent_of_isFinitePresentation _
+    fun i => isQuasicoherent_of_isFinitePresentation _
   refine @exists_directedSystem_of_affineSections_of_smallIndex X A (Index (proj A φ))
     (indexPartialOrder (proj A φ)) (indexNonempty (proj A φ))
     (indexIsDirected (proj A φ) (fun _ _ h => proj_comp A φ h))

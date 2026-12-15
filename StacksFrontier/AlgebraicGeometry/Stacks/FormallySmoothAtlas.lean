@@ -61,21 +61,23 @@ along the two constructions of algebraic stacks used upstream, Stacks 05UL and S
 * [Stacks Project, Tag 06DC](https://stacks.math.columbia.edu/tag/06DC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A category fibred in groupoids over the big fppf site of `S` *has a formally smooth atlas*
 when it receives a 1-morphism from the big fppf site of an object `U` of the site which is
 representable by algebraic spaces, surjective and smooth — a scheme atlas in the sense of
 Stacks 026O — and which is moreover formally smooth on objects (Stacks 06D0). -/
-def HasFormallySmoothAtlas (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) :
+def HasFormallySmoothAtlas (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) :
     Prop :=
   ∃ (U : BigFppfOver B S hS) (a : schemeFibredCategory B S hS U ⟶ 𝒳)
     (ha : IsRepresentableByAlgebraicSpaces B S hS a.hom),
@@ -90,7 +92,7 @@ the surjective étale scheme atlas of the representing algebraic space, transpor
 equivalence; it is formally étale by Stacks 04AL, hence its base changes are formally smooth
 (Stacks 06D3, through `AlgebraicGeometry.Stack.prop_transportedPresentation`). -/
 theorem hasFormallySmoothAtlas_of_isRepresentableByAlgebraicSpace
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsRepresentableByAlgebraicSpace B S hS 𝒳) :
     HasFormallySmoothAtlas B S hS 𝒳 := by
   obtain ⟨F, hF, ⟨e⟩⟩ := id h𝒳
@@ -119,7 +121,7 @@ spaces, surjective, smooth and formally smooth on objects, and `𝒰` is represe
 algebraic space, then `𝒳` has a formally smooth atlas: the formally smooth atlas of `𝒰` followed
 by `v`, by Stacks 0301, Stacks 045B and Stacks 06D2. -/
 theorem hasFormallySmoothAtlas_of_smoothPresentation
-    {𝒰 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (v : 𝒰 ⟶ 𝒳)
+    {𝒰 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (v : 𝒰 ⟶ 𝒳)
     (h𝒰 : IsRepresentableByAlgebraicSpace B S hS 𝒰)
     (hv : IsRepresentableByAlgebraicSpaces B S hS v.hom)
     (hsurj : HasRelativeProperty.{u, u, u + 1, u + 1} B S hS
@@ -143,8 +145,8 @@ objects is the relative property of Stacks 03YK at formal smoothness (**Stacks 0
 relative property passes to the base change with no hypothesis on the property
 (`AlgebraicGeometry.Stack.relativeProperty_baseChange`). -/
 theorem isFormallySmoothOnObjects_fst_of_isTwoFibreProduct
-    {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴) (R : TwoCommSq g f) (hR : IsTwoFibreProduct R)
+    {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴) (R : CategoryTheory.Bicategory.TwoCommSq g f) (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
     (hfs : IsFormallySmoothOnObjects B S hS 𝒳 𝒴 f) :
     IsFormallySmoothOnObjects B S hS R.pt 𝒵 R.fst :=
@@ -160,7 +162,7 @@ representable by an algebraic space, then `𝒵` has a formally smooth atlas: th
 `R` to `𝒵` is a base change of `a`, hence representable by algebraic spaces, surjective and
 smooth (Stacks 0302 and Stacks 045C) and formally smooth on objects, and Stacks 05UL applies. -/
 theorem hasFormallySmoothAtlas_of_isTwoFibreProduct
-    {𝒴 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     {U : BigFppfOver B S hS} (a : schemeFibredCategory B S hS U ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴)
     (ha : IsRepresentableByAlgebraicSpaces B S hS a.hom)
     (hasurj : HasRelativeProperty.{u, u, u + 1, u + 1} B S hS
@@ -168,7 +170,7 @@ theorem hasFormallySmoothAtlas_of_isTwoFibreProduct
     (hasmooth : HasRelativeProperty.{u, u, u + 1, u + 1} B S hS
       (Space.smoothMorphismProperty B S hS) a ha)
     (hafs : IsFormallySmoothOnObjects B S hS (schemeFibredCategory B S hS U) 𝒴 a)
-    (R : TwoCommSq g a) (hR : IsTwoFibreProduct R)
+    (R : CategoryTheory.Bicategory.TwoCommSq g a) (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R)
     (hpt : IsRepresentableByAlgebraicSpace B S hS R.pt) :
     HasFormallySmoothAtlas B S hS 𝒵 :=
   hasFormallySmoothAtlas_of_smoothPresentation B S hS R.fst hpt
@@ -183,13 +185,13 @@ theorem hasFormallySmoothAtlas_of_isTwoFibreProduct
 spaces and `𝒴` has a formally smooth atlas, then so does `𝒳`: base change the atlas along `j`;
 the apex is representable by an algebraic space by Stacks 0300. -/
 theorem hasFormallySmoothAtlas_of_isRepresentableByAlgebraicSpaces
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (j : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (j : 𝒳 ⟶ 𝒴)
     (hj : IsRepresentableByAlgebraicSpaces B S hS j.hom)
     (h𝒴 : HasFormallySmoothAtlas B S hS 𝒴) :
     HasFormallySmoothAtlas B S hS 𝒳 := by
   obtain ⟨U, a, ha, hasurj, hasmooth, hafs⟩ := h𝒴
   exact hasFormallySmoothAtlas_of_isTwoFibreProduct B S hS a j ha hasurj hasmooth hafs
-    (twoFibreSquare a j).swap (isTwoFibreProduct_swap (isTwoFibreSquare a j))
+    (twoFibreSquare a j).swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap (isTwoFibreSquare a j))
     (isRepresentableByAlgebraicSpace_twoFibreProductSquare_pt B S hS j a hj
       (isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS U))
 
@@ -200,14 +202,14 @@ Stacks 04AM from local finite presentation (Stacks 06CX) and formal smoothness (
 this is the content of `AlgebraicGeometry.Stack.isAlgebraicStack_of_onObjects_schemePoint`
 before the assembly. -/
 theorem hasFormallySmoothAtlas_of_onObjects_schemePoint
-    {𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (hdiag : HasRepresentableDiagonal B S hS 𝒴)
     (U : BigFppfOver B S hS) (v : schemeFibredCategory B S hS U ⟶ 𝒴)
     (hlim : BigFppfOver.IsLimitPreservingOnObjects.{u, u, u} B S hS
       (schemeFibredCategory B S hS U) 𝒴 v)
     (hsmooth : IsFormallySmoothOnObjects B S hS (schemeFibredCategory B S hS U) 𝒴 v)
     (hsurj : IsSurjectiveOnObjects B S hS (schemeFibredCategory B S hS U).val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor v)) :
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor v)) :
     HasFormallySmoothAtlas B S hS 𝒴 := by
   have hv : IsRepresentableByAlgebraicSpaces B S hS v.hom :=
     (isAlgebraicSpaceIsomPresheaf_iff_isRepresentableFromSchemes B S hS 𝒴).mp
@@ -227,7 +229,7 @@ theorem hasFormallySmoothAtlas_of_onObjects_schemePoint
 finite presentation (Stacks 04AJ and Stacks 045F), hence limit preserving on objects by Stacks
 06CX. -/
 theorem isLimitPreservingOnObjects_of_hasRelativeProperty_smooth
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (a : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (a : 𝒳 ⟶ 𝒴)
     (ha : IsRepresentableByAlgebraicSpaces B S hS a.hom)
     (hsmooth : HasRelativeProperty.{u, u, u + 1, u + 1} B S hS
       (Space.smoothMorphismProperty B S hS) a ha) :
@@ -255,7 +257,7 @@ theorem isJointlySurjectiveOnObjects_comp
   obtain ⟨i, W, hW, g, y, hy, β, hβ⟩ := hsurj U hU z hz
   obtain ⟨V, hV, f, x, hx, α, hα⟩ := ha i W hW y hy
   let : (pY i).IsHomLift f α := hα
-  let : pZ.IsHomLift f ((π i).map α) := Functor.isHomLift_map_of_comp_eq (hπ i) f α
+  let : pZ.IsHomLift f ((π i).map α) := CategoryTheory.Functor.isHomLift_map_of_comp_eq (hπ i) f α
   let : pZ.IsHomLift g β := hβ
   exact ⟨i, V, hV, f ≫ g, x, hx, (π i).map α ≫ β, inferInstance⟩
 
@@ -276,25 +278,25 @@ and formally smooth on objects (Stacks 06CW and Stacks 06D2) and jointly surject
 `AlgebraicGeometry.Stack.isAlgebraicStack_of_jointlySurjective_forall_onObjects` glues them over
 the coproduct of their sources and concludes. -/
 theorem isAlgebraicStack_of_jointlySurjective_formallySmoothAtlas
-    {𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    (h𝒴 : 𝒴.val.p.IsStack (BigFppfOver.topology B S hS))
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    (h𝒴 : (CategoryTheory.Functor.IsStack 𝒴.val.p (BigFppfOver.topology B S hS)))
     (hdiag : HasRepresentableDiagonal B S hS 𝒴)
     {I : Type u} (hI : Cardinal.mk I < B.cutoff.ord.cof)
-    (𝒲 : I → CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒲 : I → CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (q : ∀ i, 𝒲 i ⟶ 𝒴) (h𝒲 : ∀ i, HasFormallySmoothAtlas B S hS (𝒲 i))
     (hlim : ∀ i, BigFppfOver.IsLimitPreservingOnObjects.{u, u, u} B S hS (𝒲 i) 𝒴 (q i))
     (hsm : ∀ i, IsFormallySmoothOnObjects B S hS (𝒲 i) 𝒴 (q i))
     (hsurj : IsJointlySurjectiveOnObjects B S hS (fun i => (𝒲 i).val.p) 𝒴.val.p
-      (fun i => CatFiberedInGroupoids.homFunctor (q i))) :
+      (fun i => CategoryTheory.CatFiberedInGroupoids.homFunctor (q i))) :
     IsAlgebraicStack.{u, w} B S hS 𝒴.val := by
   choose U a ha hasurj hasmooth hafs using h𝒲
   refine isAlgebraicStack_of_jointlySurjective_forall_onObjects.{u, w} B S hS h𝒴 hdiag hI U
     (fun i => a i ≫ q i) ?_ (fun i => ?_) (fun i => ?_)
   · exact isJointlySurjectiveOnObjects_comp B S hS
       (fun i => (schemeFibredCategory B S hS (U i)).val.p) (fun i => (𝒲 i).val.p) 𝒴.val.p
-      (fun i => CatFiberedInGroupoids.homFunctor (a i))
-      (fun i => CatFiberedInGroupoids.homFunctor (q i))
-      (fun i => CatFiberedInGroupoids.homFunctor_comp_p (q i))
+      (fun i => CategoryTheory.CatFiberedInGroupoids.homFunctor (a i))
+      (fun i => CategoryTheory.CatFiberedInGroupoids.homFunctor (q i))
+      (fun i => CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (q i))
       (fun i => (isSurjectiveOnObjects_iff_isRelativelySurjective.{u, u, u + 1, u + 1} B S hS
         (a i) (ha i)).mpr (hasurj i)) hsurj
   · exact BigFppfOver.isLimitPreservingOnObjects_comp B S hS _ _ _ (a i) (q i)
@@ -305,3 +307,4 @@ theorem isAlgebraicStack_of_jointlySurjective_formallySmoothAtlas
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

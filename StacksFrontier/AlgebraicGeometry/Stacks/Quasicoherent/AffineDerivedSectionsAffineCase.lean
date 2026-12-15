@@ -42,15 +42,17 @@ All in the namespace `AlgebraicGeometry.Stack.FlatFppf`:
 * [Stacks Project, Tag 07BA](https://stacks.math.columbia.edu/tag/07BA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 open Stacks.Cohomology.HypercohomologyEdge
 open Stacks.ModulesOnACategory.PullbackQuasiCoherentBaseChange
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
   wEqualsLocallyBijective_fppfAssociatedTopology_succ
@@ -68,7 +70,7 @@ attribute [local instance] isGrothendieckAbelian_ambientModulesSucc
 attribute [-instance] Stacks.ModulesOnACategory.QuasiCoherentEquivalence.derivedPresheafCategory
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- **`Lg_! H` is left orthogonal to `D_{Parasitic ∩ LQCoh^fbc}(𝒪_𝒳)`** (Stacks 07BA, at module
 universe `u + 1`): `Hom(Lg_! H, P) = Hom(H, g^* P) = 0`, `g^*` killing objects with parasitic
@@ -102,12 +104,12 @@ theorem isIso_of_isIso_derivedSections_flatAffine
     (hK : DerivedCategory.KernelColocalization.interLeftOrthogonal (parasiticModulesSucc B S hS 𝒳)
       (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳) K)
     (hφ : ∀ x : 𝒳.val.val.obj, flatObject B S hS 𝒳.val x →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) →
       IsIso ((derivedSections.{_, _, _, u + 1, u + 1} (ambientRingStructureSheaf B S hS 𝒳) x).map
         φ)) :
     IsIso φ := by
   let O := ambientRingStructureSheaf B S hS 𝒳
-  obtain ⟨C, b, c, hT⟩ := distinguished_cocone_triangle φ
+  obtain ⟨C, b, c, hT⟩ := Pretriangulated.distinguished_cocone_triangle φ
   have hCL : DerivedCategoryB.derivedCategoryB (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳) C :=
     ObjectProperty.ext_of_isTriangulatedClosed₃ _ _ hT hN.2 hK.2
   have hCo : (DerivedCategory.KernelColocalization.derivedInter (parasiticModulesSucc B S hS 𝒳)
@@ -115,7 +117,7 @@ theorem isIso_of_isIso_derivedSections_flatAffine
     ObjectProperty.ext_of_isTriangulatedClosed₃ _ _ hT hN.1 hK.1
   -- `RΓ(x, C) = 0` over flat affine objects
   have hRΓ : ∀ x : 𝒳.val.val.obj, flatObject B S hS 𝒳.val x →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) →
       IsZero ((derivedSections.{_, _, _, u + 1, u + 1} O x).obj C) := fun x hx hxa => by
     let _ := Functor.IsRightDerivedFunctor.commShift (derivedSections.{_, _, _, u + 1, u + 1} O x)
       (derivedSectionsUnit O x)
@@ -130,8 +132,8 @@ theorem isIso_of_isIso_derivedSections_flatAffine
       (hφ x hx hxa)
   -- the cohomology sheaves of `C` vanish over flat affine objects
   have hsec : ∀ (q : ℤ) (x : 𝒳.val.val.obj), flatObject B S hS 𝒳.val x →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) →
-      IsZero ((SheafOfModules.evaluation O (op x)).obj
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) →
+      IsZero ((_root_.SheafOfModules.evaluation O (op x)).obj
         ((DerivedCategory.homologyFunctor _ q).obj C)) := fun q x hx hxa => by
     have := isIso_hypercohomologyEdge_app_of_sheafFlatBaseChange B S hS 𝒳 E h C hCL x hxa q
     exact (((DerivedCategory.homologyFunctor _ q).map_isZero (hRΓ x hx hxa))).of_iso
@@ -140,7 +142,7 @@ theorem isIso_of_isIso_derivedSections_flatAffine
   have hpar : ∀ q : ℤ, parasiticModulesSucc B S hS 𝒳
       ((DerivedCategory.homologyFunctor _ q).obj C) := fun q x hx => by
     obtain ⟨I, y, f, hy, haff, hflat⟩ := exists_isAffine_covering_of_object B S hS 𝒳.val x
-    have hz := Sheaf.isZero_sections_of_isZero_sections_of_covering
+    have hz := CategoryTheory.Sheaf.isZero_sections_of_isZero_sections_of_covering
       ((SheafOfModules.toSheaf O).obj ((DerivedCategory.homologyFunctor _ q).obj C))
       (Presieve.ofArrows y f) hy (by
         rintro _ _ ⟨i⟩
@@ -165,7 +167,7 @@ theorem hasAffineDerivedSectionsBaseChange_of_isIso_derivedSections_flatAffine
     (hK : DerivedCategory.KernelColocalization.interLeftOrthogonal (parasiticModulesSucc B S hS 𝒳)
       (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳) K)
     (hφ : ∀ x : 𝒳.val.val.obj, flatObject B S hS 𝒳.val x →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) →
       IsIso ((derivedSections.{_, _, _, u + 1, u + 1} (ambientRingStructureSheaf B S hS 𝒳) x).map
         φ))
     (hbc : HasAffineDerivedSectionsBaseChange B S hS 𝒳 N) :
@@ -217,10 +219,10 @@ theorem hasAffineDerivedSectionsBaseChange_of_isIso_derivedSections_of_flat_hom
     (hK : DerivedCategory.KernelColocalization.interLeftOrthogonal (parasiticModulesSucc B S hS 𝒳)
       (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳) K)
     (hbc : HasAffineDerivedSectionsBaseChange B S hS 𝒳 N)
-    (ξ : 𝒳.val.val.obj) (hξ : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj ξ)))
+    (ξ : 𝒳.val.val.obj) (hξ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj ξ)))
     (hmap : ∀ x : 𝒳.val.val.obj, flatObject B S hS 𝒳.val x →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) →
-      ∃ a : x ⟶ ξ, Flat (B.inclusion.map (𝒳.val.val.p.map a).left))
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) →
+      ∃ a : x ⟶ ξ, AlgebraicGeometry.Flat (B.inclusion.map (𝒳.val.val.p.map a).left))
     (hφ : IsIso ((derivedSections.{_, _, _, u + 1, u + 1} (ambientRingStructureSheaf B S hS 𝒳)
       ξ).map φ)) :
     HasAffineDerivedSectionsBaseChange B S hS 𝒳 K := by
@@ -243,9 +245,10 @@ theorem exists_flat_hom_schemeStack_id (X : BigFppfOver B S hS)
     (x : (schemeStack.{u, w} B S hS X).val.val.obj)
     (hx : flatObject B S hS (schemeStack.{u, w} B S hS X).val x) :
     ∃ a : x ⟶ (Over.mk.{u, u + 1} (𝟙 X) : (schemeStack.{u, w} B S hS X).val.val.obj),
-      Flat (B.inclusion.map ((schemeStack.{u, w} B S hS X).val.val.p.map a).left) :=
+      AlgebraicGeometry.Flat (B.inclusion.map ((schemeStack.{u, w} B S hS X).val.val.p.map a).left) :=
   ⟨Over.homMk x.hom, (flatObject_schemeStack_iff.{u, w} B S hS X x).1 hx⟩
 
 end AlgebraicGeometry.Stack.FlatFppf
 
 end
+end Stacks

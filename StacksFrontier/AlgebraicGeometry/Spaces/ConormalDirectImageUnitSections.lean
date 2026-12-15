@@ -79,87 +79,87 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.obj)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj)
 
 /-- **The transported and untransported units of Stacks 03D7 agree at the defining ideal
 sheaf**, on sections: the unit of `modulePullbackAdjunction` for `subspaceInclusion` and the unit
 of `pullbackAdjPushforwardModules` for `subspaceModulesHom` take the same value on a local section
 of the defining ideal sheaf. -/
-theorem modulePullbackAdjunction_unit_definingIdealSheaf_eq (U : (SmallEtale B S hS X.obj)ᵒᵖ)
-    (x : (definingIdealSheaf B S hS X Z).toSheafOfModules.val.obj U) :
-    ((modulePullbackAdjunction B S hS (subspaceInclusion B S hS X Z)).unit.app
-        (definingIdealSheaf B S hS X Z).toSheafOfModules).val.app U x =
-      ((pullbackAdjPushforwardModules (subspaceModulesHom B S hS X Z)).unit.app
-        (definingIdealSheaf B S hS X Z).toSheafOfModules).val.app U x :=
-  (modulePullbackAdjunction_unit_val_app B S hS (subspaceInclusion B S hS X Z)
-    (definingIdealSheaf B S hS X Z).toSheafOfModules U x).trans (by rfl)
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction_unit_definingIdealSheaf_eq (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ)
+    (x : (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z).toSheafOfModules.val.obj U) :
+    ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).unit.app
+        (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z).toSheafOfModules).val.app U x =
+      ((pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Space.subspaceModulesHom B S hS X Z)).unit.app
+        (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z).toSheafOfModules).val.app U x :=
+  (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction_unit_val_app B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)
+    (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z).toSheafOfModules U x).trans (by rfl)
 
 /-- **The untransported unit of Stacks 03D7 at the defining ideal sheaf, in its two factors**:
 the unit of Stacks 03D3 followed by the direct image of the unit of Stacks 03CZ. -/
-theorem pullbackAdjPushforwardModules_unit_definingIdealSheaf_val_app
-    (U : (SmallEtale B S hS X.obj)ᵒᵖ)
-    (x : (definingIdealSheaf B S hS X Z).toSheafOfModules.val.obj U) :
-    ((pullbackAdjPushforwardModules (subspaceModulesHom B S hS X Z)).unit.app
-        (definingIdealSheaf B S hS X Z).toSheafOfModules).val.app U x =
-      (((directImageModules (subspaceModulesHom B S hS X Z).toToposHom
-            (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O)).map
+theorem _root_.Stacks.AlgebraicGeometry.Space.pullbackAdjPushforwardModules_unit_definingIdealSheaf_val_app
+    (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ)
+    (x : (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z).toSheafOfModules.val.obj U) :
+    ((pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Space.subspaceModulesHom B S hS X Z)).unit.app
+        (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z).toSheafOfModules).val.app U x =
+      (((directImageModules (Stacks.AlgebraicGeometry.Space.subspaceModulesHom B S hS X Z).toToposHom
+            (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O)).map
           ((extendRestrictScalarsAdjunction
-              (smallEtaleRingedTopos B S hS (subspaceSpace B S hS Z)).J
-              (fSharpCommRing (subspaceModulesHom B S hS X Z))
-              (inverseImageRingSheaf (subspaceModulesHom B S hS X Z).toToposHom
+              (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (Stacks.AlgebraicGeometry.Space.subspaceSpace B S hS Z)).J
+              (fSharpCommRing (Stacks.AlgebraicGeometry.Space.subspaceModulesHom B S hS X Z))
+              (inverseImageRingSheaf (Stacks.AlgebraicGeometry.Space.subspaceModulesHom B S hS X Z).toToposHom
                 (Stacks.SheafOfModules.Tensor.ringSheaf
-                  (smallEtaleRingedTopos B S hS X).O)).property
+                  (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O)).property
               (Stacks.SheafOfModules.Tensor.ringSheaf
-              (smallEtaleRingedTopos B S hS (subspaceSpace B S hS Z)).O).property).unit.app
-            ((inverseImageModules (subspaceModulesHom B S hS X Z).toToposHom
-              (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O)).obj
-              (definingIdealSheaf B S hS X Z).toSheafOfModules))).val.app U).hom
-        (((inverseImageAdjDirectImageModules (subspaceModulesHom B S hS X Z).toToposHom
-          (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O)).unit.app
-        (definingIdealSheaf B S hS X Z).toSheafOfModules).val.app U x) :=
+              (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (Stacks.AlgebraicGeometry.Space.subspaceSpace B S hS Z)).O).property).unit.app
+            ((inverseImageModules (Stacks.AlgebraicGeometry.Space.subspaceModulesHom B S hS X Z).toToposHom
+              (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O)).obj
+              (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z).toSheafOfModules))).val.app U).hom
+        (((inverseImageAdjDirectImageModules (Stacks.AlgebraicGeometry.Space.subspaceModulesHom B S hS X Z).toToposHom
+          (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O)).unit.app
+        (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z).toSheafOfModules).val.app U x) :=
   pullbackAdjPushforwardModules_unit_app_val_app_hom
-    (Xt := smallEtaleRingedTopos B S hS (subspaceSpace B S hS Z))
-    (Yt := smallEtaleRingedTopos B S hS X)
-    (subspaceModulesHom B S hS X Z) (definingIdealSheaf B S hS X Z).toSheafOfModules U x
+    (Xt := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (Stacks.AlgebraicGeometry.Space.subspaceSpace B S hS Z))
+    (Yt := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X)
+    (Stacks.AlgebraicGeometry.Space.subspaceModulesHom B S hS X Z) (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z).toSheafOfModules U x
 
 /-- **The coefficient map of Stacks 02HP is the direct image of the unit of Stacks 03CZ**: on
 sections, `AlgebraicGeometry.Space.conormalDirectImageNu` is the direct image along
 `AlgebraicGeometry.Space.subspaceModulesHom` of the unit of `extendRestrictScalarsAdjunction` at
 the inverse image of the defining ideal sheaf. -/
-theorem conormalDirectImageNu_eq_directImageModules_map (U : (SmallEtale B S hS X.obj)ᵒᵖ)
-    (y : ToType ((directImageInverseImageIdeal B S hS X Z).val.obj U)) :
-    conormalDirectImageNu B S hS X Z U y =
-      (((directImageModules (subspaceModulesHom B S hS X Z).toToposHom
-            (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O)).map
+theorem _root_.Stacks.AlgebraicGeometry.Space.conormalDirectImageNu_eq_directImageModules_map (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ)
+    (y : ToType ((Stacks.AlgebraicGeometry.Space.directImageInverseImageIdeal B S hS X Z).val.obj U)) :
+    Stacks.AlgebraicGeometry.Space.conormalDirectImageNu B S hS X Z U y =
+      (((directImageModules (Stacks.AlgebraicGeometry.Space.subspaceModulesHom B S hS X Z).toToposHom
+            (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O)).map
           ((extendRestrictScalarsAdjunction
-              (smallEtaleRingedTopos B S hS (subspaceSpace B S hS Z)).J
-              (fSharpCommRing (subspaceModulesHom B S hS X Z))
-              (inverseImageRingSheaf (subspaceModulesHom B S hS X Z).toToposHom
+              (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (Stacks.AlgebraicGeometry.Space.subspaceSpace B S hS Z)).J
+              (fSharpCommRing (Stacks.AlgebraicGeometry.Space.subspaceModulesHom B S hS X Z))
+              (inverseImageRingSheaf (Stacks.AlgebraicGeometry.Space.subspaceModulesHom B S hS X Z).toToposHom
                 (Stacks.SheafOfModules.Tensor.ringSheaf
-                  (smallEtaleRingedTopos B S hS X).O)).property
+                  (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O)).property
               (Stacks.SheafOfModules.Tensor.ringSheaf
-              (smallEtaleRingedTopos B S hS (subspaceSpace B S hS Z)).O).property).unit.app
-            ((inverseImageModules (subspaceModulesHom B S hS X Z).toToposHom
-              (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O)).obj
-              (definingIdealSheaf B S hS X Z).toSheafOfModules))).val.app U).hom y :=
-  conormalDirectImageNu_eq B S hS X Z U y
+              (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (Stacks.AlgebraicGeometry.Space.subspaceSpace B S hS Z)).O).property).unit.app
+            ((inverseImageModules (Stacks.AlgebraicGeometry.Space.subspaceModulesHom B S hS X Z).toToposHom
+              (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O)).obj
+              (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z).toSheafOfModules))).val.app U).hom y :=
+  Stacks.AlgebraicGeometry.Space.conormalDirectImageNu_eq B S hS X Z U y
 
 /-- **The unit of the adjunction of Stacks 03LU at the defining ideal sheaf, on sections.**  It
 carries a local section `x` of the defining ideal sheaf `𝓘` of a closed subspace `Z ⊆ X` to the
 coefficient map `AlgebraicGeometry.Space.conormalDirectImageNu` of Stacks 02HP applied to the
 unit of Stacks 03D3 at `x`. -/
-theorem modulePullbackAdjunction_unit_definingIdealSheaf_val_app
-    (U : (SmallEtale B S hS X.obj)ᵒᵖ)
-    (x : (definingIdealSheaf B S hS X Z).toSheafOfModules.val.obj U) :
-    ((modulePullbackAdjunction B S hS (subspaceInclusion B S hS X Z)).unit.app
-        (definingIdealSheaf B S hS X Z).toSheafOfModules).val.app U x =
-      conormalDirectImageNu B S hS X Z U
-        (directImageInverseImageIdealUnit B S hS X Z U x) :=
-  Eq.trans (modulePullbackAdjunction_unit_definingIdealSheaf_eq B S hS X Z U x)
-    (Eq.trans (pullbackAdjPushforwardModules_unit_definingIdealSheaf_val_app B S hS X Z U x)
-      (conormalDirectImageNu_eq_directImageModules_map B S hS X Z U
-        (directImageInverseImageIdealUnit B S hS X Z U x)).symm)
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction_unit_definingIdealSheaf_val_app
+    (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ)
+    (x : (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z).toSheafOfModules.val.obj U) :
+    ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).unit.app
+        (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z).toSheafOfModules).val.app U x =
+      Stacks.AlgebraicGeometry.Space.conormalDirectImageNu B S hS X Z U
+        (Stacks.AlgebraicGeometry.Space.directImageInverseImageIdealUnit B S hS X Z U x) :=
+  Eq.trans (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction_unit_definingIdealSheaf_eq B S hS X Z U x)
+    (Eq.trans (Stacks.AlgebraicGeometry.Space.pullbackAdjPushforwardModules_unit_definingIdealSheaf_val_app B S hS X Z U x)
+      (Stacks.AlgebraicGeometry.Space.conormalDirectImageNu_eq_directImageModules_map B S hS X Z U
+        (Stacks.AlgebraicGeometry.Space.directImageInverseImageIdealUnit B S hS X Z U x)).symm)
 
 end AlgebraicGeometry.Space
 

@@ -69,9 +69,10 @@ The index type of the one-element families of conditions (2)(a) and (2)(c) has t
 * [Stacks Project, Tag 0GQZ](https://stacks.math.columbia.edu/tag/0GQZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.FibredSite
 
@@ -112,7 +113,7 @@ Like the clause for all modules this carries `hX`; for a quasi-compact and quasi
 algebraic stack `hX` is discharged in
 `AlgebraicGeometry.Stack.isIso_colimit_post_hom_quasicoherent_of_isQuasiCompactStack`. -/
 theorem isIso_colimit_post_hom_quasicoherent_of_isFinitePresentation_without_inclusionColimits
-    (hp : p.IsFiberedInGroupoids) (G : quasicoherentModules.{u, u + 1, u, u} B S hS p hp)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (G : quasicoherentModules.{u, u + 1, u, u} B S hS p hp)
     (hG : G.obj.IsFinitePresentation)
     {K : Type u} [Category.{u} K] [IsFiltered K]
     (D : K ⥤ quasicoherentModules.{u, u + 1, u, u} B S hS p hp)
@@ -120,18 +121,18 @@ theorem isIso_colimit_post_hom_quasicoherent_of_isFinitePresentation_without_inc
       (∀ H : Sheaf (fppfModelRingedSite B S hS p hp).J (Type u),
           Sheaf.IsLocallySurjective (terminal.from H) →
             ∃ L ∈ T, Nonempty (L ⟶ H) ∧ Sheaf.IsLocallySurjective (terminal.from L)) ∧
-        ∀ L ∈ T, Sheaf.IsQuasiCompact (L ⨯ L))
+        ∀ L ∈ T, CategoryTheory.Sheaf.IsQuasiCompact (L ⨯ L))
     [HasColimit D] [HasColimit (D ⋙ coyoneda.obj (Opposite.op G))] :
     IsIso (colimit.post D (coyoneda.obj (Opposite.op G))) :=
   have _ : PreservesColimitsOfSize.{u, u}
       (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
         (ringStructureSheafCore B S hS p hp .fppf)).ι :=
     preservesColimitsOfSize_quasicoherentInclusion' B S hS p hp
-  have _ := (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-    (ringStructureSheafCore B S hS p hp .fppf)).preservesColimitsOfShape_coyoneda_fullSubcategory
+  have _ := (CategoryTheory.ObjectProperty.preservesColimitsOfShape_coyoneda_fullSubcategory (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+    (ringStructureSheafCore B S hS p hp .fppf))
       G K (preservesColimitsOfShape_coyoneda_fppf_of_isFinitePresentation_model
         B S hS p hp G.obj
-        (isFinitePresentation_modulesEquivFppfModelModules B S hS p hp G.obj hG) K hX)
+        (isFinitePresentation_modulesEquivFppfModelModules B S hS p hp G.obj hG) K hX))
   inferInstance
 
 end FppfSiteOfStack
@@ -152,16 +153,16 @@ inherited from the ambient big fppf site along the composite with the forgetful 
 `Over.map g ⋙ Over.forget S' = Over.forget S` on the nose. -/
 theorem fppfTopology_changeBaseFiberedInGroupoids (B : BigFppfSite.{u}) (S S' : Scheme.{u})
     (hS : B.Contains S) (hS' : B.Contains S') (g : B.obj hS ⟶ B.obj hS')
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) :
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) :
     fppfTopology B S' hS' (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳) =
       fppfTopology B S hS 𝒳 := by
   let _ : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
   let _ : (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳).val.p.IsFibered :=
     (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳).property.isFibered
-  change (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳).val.p.inheritedTopology
-      (B.topology.over (B.obj hS')) = 𝒳.val.p.inheritedTopology (B.topology.over (B.obj hS))
-  rw [← Functor.inheritedTopology_comp_overForget' (B.obj hS') _ B.topology,
-    ← Functor.inheritedTopology_comp_overForget' (B.obj hS) _ B.topology]
+  change (CategoryTheory.Functor.inheritedTopology (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳).val.p
+      (B.topology.over (B.obj hS'))) = (CategoryTheory.Functor.inheritedTopology 𝒳.val.p (B.topology.over (B.obj hS)))
+  rw [← CategoryTheory.Functor.inheritedTopology_comp_overForget' (B.obj hS') _ B.topology,
+    ← CategoryTheory.Functor.inheritedTopology_comp_overForget' (B.obj hS) _ B.topology]
   rfl
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
@@ -268,13 +269,13 @@ theorem exists_finite_affineObjects_isLocallySurjective
     ∃ (ι : Type u) (_ : Finite ι) (U : ι → SmallModel.{u} 𝒳.val.val.obj),
       (∀ i, U i ∈ affineObjects B S hS 𝒳) ∧
         Sheaf.IsLocallySurjective (terminal.from
-          (∐ fun i => (Sheaf.sheafifiedYoneda (topology B S hS 𝒳)).obj (U i))) := by
+          (∐ fun i => (CategoryTheory.Sheaf.sheafifiedYoneda (topology B S hS 𝒳)).obj (U i))) := by
   obtain ⟨x, hxaff, hcov⟩ := exists_isAffineObject_coversTop B S hS 𝒳 hqc
   refine ⟨PUnit.{u + 1}, inferInstance, fun _ => (equiv B S hS 𝒳).inverse.obj x,
     fun _ => mem_affineObjects_inverse_obj B S hS 𝒳 hxaff, ?_⟩
-  exact Sheaf.isLocallySurjective_terminal_from_sigma_sheafifiedYoneda _ _
-    (GrothendieckTopology.coversTop_punit
-      (GrothendieckTopology.coversTop_inverse_obj (equiv B S hS 𝒳) hcov))
+  exact CategoryTheory.Sheaf.isLocallySurjective_terminal_from_sigma_sheafifiedYoneda _ _
+    (CategoryTheory.GrothendieckTopology.coversTop_punit
+      (CategoryTheory.GrothendieckTopology.coversTop_inverse_obj (equiv B S hS 𝒳) hcov))
 
 /-! ### Condition (2)(b) -/
 
@@ -306,9 +307,9 @@ theorem exists_finite_affineObjects_hypercover_hom
   set f' : ∀ i, V' i ⟶ U := fun i => (equiv B S hS 𝒳).inverse.map (f i) ≫
     (equiv B S hS 𝒳).unitIso.inv.app U with hf'
   have hcov' : Sieve.ofArrows V' f' ∈ topology B S hS 𝒳 U :=
-    Sieve.ofArrows_inverse_mem (equiv B S hS 𝒳) f hcov
+    CategoryTheory.Sieve.ofArrows_inverse_mem (equiv B S hS 𝒳) f hcov
   have hle' : Sieve.ofArrows V' f' ≤ 𝒰.sieve₀ :=
-    Sieve.ofArrows_inverse_le (equiv B S hS 𝒳) f hle
+    CategoryTheory.Sieve.ofArrows_inverse_le (equiv B S hS 𝒳) f hle
   have hVaff' : ∀ i, V' i ∈ affineObjects B S hS 𝒳 := fun i =>
     mem_affineObjects_inverse_obj B S hS 𝒳 (hVaff i)
   have key : ∀ k : Fin n, ∃ (j : 𝒰.I₀) (h : V' k ⟶ 𝒰.X j), h ≫ 𝒰.f j = f' k := by
@@ -349,8 +350,8 @@ theorem exists_finite_affineObjects_isLocallySurjective_prodLift
       (a : ∀ i, V i ⟶ U) (b : ∀ i, V i ⟶ U'),
       (∀ i, V i ∈ affineObjects B S hS 𝒳) ∧
         Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
-          Limits.prod.lift ((Sheaf.sheafifiedYoneda (topology B S hS 𝒳)).map (a i))
-            ((Sheaf.sheafifiedYoneda (topology B S hS 𝒳)).map (b i))) := by
+          Limits.prod.lift ((CategoryTheory.Sheaf.sheafifiedYoneda (topology B S hS 𝒳)).map (a i))
+            ((CategoryTheory.Sheaf.sheafifiedYoneda (topology B S hS 𝒳)).map (b i))) := by
   obtain ⟨V, hVaff, p, q, hcond⟩ :=
     exists_affineObject_exists_covering_hom_pair_of_isQuasiSeparatedAbs B S hS 𝒳 h𝒳
       ((equiv B S hS 𝒳).functor.obj U) hU ((equiv B S hS 𝒳).functor.obj U') hU'
@@ -358,9 +359,9 @@ theorem exists_finite_affineObjects_isLocallySurjective_prodLift
     fun _ => (equiv B S hS 𝒳).inverse.map p ≫ (equiv B S hS 𝒳).unitIso.inv.app U,
     fun _ => (equiv B S hS 𝒳).inverse.map q ≫ (equiv B S hS 𝒳).unitIso.inv.app U',
     fun _ => mem_affineObjects_inverse_obj B S hS 𝒳 hVaff, ?_⟩
-  refine Sheaf.isLocallySurjective_sigmaDesc_prodLift_of_exists_covering_anyIndex _ _ _ ?_
+  refine CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_prodLift_of_exists_covering_anyIndex _ _ _ ?_
   intro Y α β
-  refine exists_covering_hom_pair_inverse (J := fppfTopology B S hS 𝒳.val)
+  refine CategoryTheory.exists_covering_hom_pair_inverse (J := fppfTopology B S hS 𝒳.val)
     (J' := topology B S hS 𝒳) (equiv B S hS 𝒳) (fun _ : PUnit.{u + 1} => p)
     (fun _ => q) ?_ Y α β
   intro y a b
@@ -387,8 +388,8 @@ theorem exists_set_isLocallySurjective_and_isQuasiCompact_prod_self
       (∀ H : Sheaf (topology B S hS 𝒳) (Type u),
           Sheaf.IsLocallySurjective (terminal.from H) →
             ∃ L ∈ T, Nonempty (L ⟶ H) ∧ Sheaf.IsLocallySurjective (terminal.from L)) ∧
-        ∀ L ∈ T, Sheaf.IsQuasiCompact (L ⨯ L) :=
-  Sheaf.exists_set_isLocallySurjective_and_isQuasiCompact_prod_self
+        ∀ L ∈ T, CategoryTheory.Sheaf.IsQuasiCompact (L ⨯ L) :=
+  CategoryTheory.Sheaf.exists_set_isLocallySurjective_and_isQuasiCompact_prod_self
     (B := affineObjects B S hS 𝒳)
     (exists_finite_affineObjects_isLocallySurjective B S hS 𝒳 hqc)
     (fun U hU 𝒰 h𝒰 => exists_finite_affineObjects_hypercover_hom B S hS 𝒳 U hU 𝒰 h𝒰)
@@ -418,14 +419,14 @@ private theorem preservesColimitsOfShape_coyoneda_of_isQuasiCompactStack
     (h𝒳 : IsQuasiSeparatedAbs.{u, w, w'} B S hS 𝒳)
     (G : _root_.SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids .fppf))
-    (hG : G.IsFinitePresentationOnSite)
+    (hG : (SheafOfModules.IsFinitePresentationOnSite G))
     (K : Type u) [Category.{u} K] [IsFiltered K] :
     PreservesColimitsOfShape K (coyoneda.obj (Opposite.op G)) :=
   FibredSite.preservesColimitsOfShape_coyoneda_fppf_of_isFinitePresentation_model
     B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids G
     (FibredSite.isFinitePresentation_modulesEquivFppfModelModules B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids G
-        (_root_.SheafOfModules.isFinitePresentation_of_isFinitePresentationOnSite' G hG)) K
+        (SheafOfModules.isFinitePresentation_of_isFinitePresentationOnSite' G hG)) K
     (FppfModel.exists_set_isLocallySurjective_and_isQuasiCompact_prod_self B S hS 𝒳 hqc h𝒳)
 
 /-- **Stacks 0GQZ, the displayed equality.** Let `𝒳` be a quasi-compact and quasi-separated
@@ -455,7 +456,7 @@ theorem isIso_colimit_post_hom_of_isQuasiCompactStack
     (h𝒳 : IsQuasiSeparatedAbs.{u, w, w'} B S hS 𝒳)
     (G : _root_.SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids .fppf))
-    (hG : G.IsFinitePresentationOnSite)
+    (hG : (SheafOfModules.IsFinitePresentationOnSite G))
     {K : Type u} [Category.{u} K] [IsFiltered K]
     (D : K ⥤ _root_.SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids .fppf)) :
@@ -486,19 +487,19 @@ theorem isIso_colimit_post_hom_quasicoherent_of_isQuasiCompactStack
     (h𝒳 : IsQuasiSeparatedAbs.{u, w, w'} B S hS 𝒳)
     (G : _root_.SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids .fppf))
-    (hG : G.IsFinitePresentationOnSite)
+    (hG : (SheafOfModules.IsFinitePresentationOnSite G))
     {K : Type u} [Category.{u} K] [IsFiltered K]
     (D : K ⥤ FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids) :
     letI := FibredSite.hasColimitsOfSize_quasicoherentModules' B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids
-    IsIso (colimit.post D ((_root_.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+    IsIso (colimit.post D ((SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
       (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
         .fppf)).ι ⋙ coyoneda.obj (Opposite.op G))) :=
   let := FibredSite.hasColimitsOfSize_quasicoherentModules' B S hS 𝒳.val.val.p
     𝒳.val.isFiberedInGroupoids
   have _ : PreservesColimitsOfSize.{u, u}
-      (_root_.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+      (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
         (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
           .fppf)).ι :=
     FibredSite.preservesColimitsOfSize_quasicoherentInclusion' B S hS 𝒳.val.val.p
@@ -524,7 +525,7 @@ theorem isIso_colimit_post_hom_and_quasicoherent_of_isQuasiCompactStack
     (K : Type u) [Category.{u} K] [IsFiltered K] :
     ∀ (G : _root_.SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
         𝒳.val.isFiberedInGroupoids .fppf)),
-      G.IsFinitePresentationOnSite →
+      (SheafOfModules.IsFinitePresentationOnSite G) →
         (∀ (D : K ⥤ _root_.SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS
             𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .fppf)),
           letI := FibredSite.hasColimitsOfShape_sheafOfModules_ringStructureSheafCore B S hS
@@ -534,7 +535,7 @@ theorem isIso_colimit_post_hom_and_quasicoherent_of_isQuasiCompactStack
             𝒳.val.isFiberedInGroupoids),
           letI := FibredSite.hasColimitsOfSize_quasicoherentModules' B S hS 𝒳.val.val.p
             𝒳.val.isFiberedInGroupoids
-          IsIso (colimit.post D ((_root_.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+          IsIso (colimit.post D ((SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
             (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
               .fppf)).ι ⋙ coyoneda.obj (Opposite.op G))) :=
   fun G hG =>
@@ -546,3 +547,4 @@ end QuasiCompactQuasiSeparated
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

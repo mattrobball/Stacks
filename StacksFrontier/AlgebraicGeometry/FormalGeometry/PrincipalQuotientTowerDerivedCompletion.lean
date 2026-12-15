@@ -127,7 +127,7 @@ Only the displayed equality, and the two statements that follow from it at once,
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedSectionsOverBase
   (baseSmul derivedSectionsOver isDerivedLimit_map_derivedSectionsOver)
 open Stacks.Cohomology.QuotientTowerFormalFunctions
@@ -151,7 +151,7 @@ same `Pi.lift`, so the object in question is the value of `countableMilnorFuncto
 distinguished Milnor triangle for it is the one already proved there. -/
 theorem isDerivedLimit_milnorTriangle_obj₁ (A : Type u) [CommRing A]
     (E : ℕᵒᵖ ⥤ CochainComplex (ModuleCat.{u} A) ℤ) :
-    IsDerivedLimit (E ⋙ DerivedCategory.Q)
+    CategoryTheory.Pretriangulated.IsDerivedLimit (E ⋙ DerivedCategory.Q)
       ((CompletionSequences.milnorTriangle A E).obj₁) := by
   obtain ⟨δ, hδ⟩ := CountableMilnorTower.map_quasiIso_and_milnor_triangle.2 E
   exact ⟨_, δ, hδ⟩
@@ -240,7 +240,7 @@ theorem nonempty_iso_derivedSections_limit_quotientTower_derivedCompletion
   intro P completion adj completed Fhat
   obtain ⟨e⟩ := nonempty_iso_koszulTower_comp_derivedSections X ρ f ℱ
   obtain ⟨_, hFhat⟩ := isDerivedLimit_single_limit_Csys X ρ f ℱ hℱ
-  obtain ⟨Ehat, hEhat⟩ := exists_isDerivedLimit (Ksys (mulF X ρ f ℱ))
+  obtain ⟨Ehat, hEhat⟩ := CategoryTheory.Pretriangulated.exists_isDerivedLimit (Ksys (mulF X ρ f ℱ))
   -- `Ehat ≅ lim ℱ/f^(n+1)ℱ` in degree zero, by the pro-isomorphism of Tag 0H3D.
   obtain ⟨eEF⟩ := nonempty_iso_isDerivedLimit_koszulTower_quotientTower
     X.toRingedSpace ρ f ℱ hstab _ _ hEhat hFhat
@@ -248,12 +248,12 @@ theorem nonempty_iso_derivedSections_limit_quotientTower_derivedCompletion
   obtain ⟨_, hRΓ⟩ := isDerivedLimit_map_derivedSectionsOver
     X.toRingedSpace ρ (Ksys (mulF X ρ f ℱ)) Ehat hEhat
   -- That tower is the `f`-power Koszul tower of `RΓ(X, ℱ)` over `A`, by Tag 0H3C.
-  have hRΓ' : IsDerivedLimit
+  have hRΓ' : CategoryTheory.Pretriangulated.IsDerivedLimit
       (PrincipalTorsionTower.principalDerivedTensorSystem A f (derivedSectionsModule X ρ ℱ))
       ((derivedSectionsOver X.toRingedSpace ρ).obj Ehat) :=
-    IsDerivedLimit.of_natIso e hRΓ
+    CategoryTheory.Pretriangulated.IsDerivedLimit.of_natIso e hRΓ
   -- The mapping-cocone model of the Milnor limit is another derived limit of that same tower.
-  have hmil : IsDerivedLimit
+  have hmil : CategoryTheory.Pretriangulated.IsDerivedLimit
       (PrincipalTorsionTower.principalDerivedTensorSystem A f (derivedSectionsModule X ρ ℱ))
       ((CompletionSequences.milnorTriangle A (PrincipalTorsionTower.principalComplexSystem A f
         (DerivedCategory.Q.objPreimage (derivedSectionsModule X ρ ℱ)))).obj₁) :=

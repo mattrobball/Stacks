@@ -41,9 +41,10 @@ support, with the fibre supports read as subspaces of `Spec B` and `Spec S`.
 * [Stacks Project, Tag 05I0](https://stacks.math.columbia.edu/tag/05I0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CommRingCat TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CommRingCat _root_.TopologicalSpace
 
 universe u
 
@@ -57,6 +58,7 @@ public theorem AlgebraicGeometry.topologicalKrullDim_fiber_specMap (R B : Type u
     ((Spec.map (CommRingCat.ofHom (algebraMap R B))).fiberHomeo t).isHomeomorph
 
 namespace Module.DevissageStage
+open scoped _root_.Module
 
 variable {R S N : Type u} [CommRing R] [CommRing S] [Algebra R S] [Algebra.FiniteType R S]
   [AddCommGroup N] [Module S N] [Module.Finite S N] {r : Ideal R} [r.IsPrime]
@@ -170,3 +172,4 @@ end Pointed
 end Module.DevissageStage
 
 end
+end Stacks

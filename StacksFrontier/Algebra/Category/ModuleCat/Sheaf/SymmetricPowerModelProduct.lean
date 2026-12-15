@@ -38,45 +38,47 @@ isomorphism `e`, so the generator of `Symⁿ F` has to be evaluated there.
 * [Stacks Project, Tag 01I8](https://stacks.math.columbia.edu/tag/01I8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf Opposite
 
 universe v u w
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
-open PresheafOfModules Stacks.GradedAlgebra
+open _root_.PresheafOfModules Stacks.GradedAlgebra
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  (P : PresheafOfModules.{w} (toRingCat J Osharp).obj)
+  (P : PresheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
 
 /-- **The sheafification unit on an ordered product of degree-one local sections** of the
 sectionwise symmetric algebra of an arbitrary presheaf of modules. -/
 theorem sheafifyUnit_homogeneousProd_model (n : ℕ) (X : Cᵒᵖ)
-    (z : Fin n → (symPowInt (1 : ℤ) P).obj X) :
-    Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (toRingCat J Osharp).obj)
-          (symPowInt (n : ℤ) P)) X
-        ((symPowIntGradedAlgebra P).homogeneousProd X n z) =
-      ((symPowIntGradedAlgebra P).sheafify
-          (𝟙 (toRingCat J Osharp).obj)).toPresheafGradedAlgebra.homogeneousProd X n
-        (fun i => Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (toRingCat J Osharp).obj)
-          (symPowInt (1 : ℤ) P)) X (z i)) :=
-  (symPowIntGradedAlgebra P).homogeneousProd_map
-    ((symPowIntGradedAlgebra P).sheafify
-      (𝟙 (toRingCat J Osharp).obj)).toPresheafGradedAlgebra X
-    (fun m y => Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (toRingCat J Osharp).obj)
-      (symPowInt m P)) X y)
-    ((symPowIntGradedAlgebra P).sheafify_one_eval
-      (𝟙 (toRingCat J Osharp).obj) X).symm
-    (fun i j x y => ((symPowIntGradedAlgebra P).sheafify_mul_unit
-      (𝟙 (toRingCat J Osharp).obj) i j X x y).symm)
+    (z : Fin n → (PresheafOfModules.symPowInt (1 : ℤ) P).obj X) :
+    PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
+          (PresheafOfModules.symPowInt (n : ℤ) P)) X
+        ((PresheafOfModules.symPowIntGradedAlgebra P).homogeneousProd X n z) =
+      ((PresheafOfModules.symPowIntGradedAlgebra P).sheafify
+          (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).toPresheafGradedAlgebra.homogeneousProd X n
+        (fun i => PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
+          (PresheafOfModules.symPowInt (1 : ℤ) P)) X (z i)) :=
+  (PresheafOfModules.symPowIntGradedAlgebra P).homogeneousProd_map
+    ((PresheafOfModules.symPowIntGradedAlgebra P).sheafify
+      (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).toPresheafGradedAlgebra X
+    (fun m y => PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
+      (PresheafOfModules.symPowInt m P)) X y)
+    ((PresheafOfModules.symPowIntGradedAlgebra P).sheafify_one_eval
+      (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) X).symm
+    (fun i j x y => ((PresheafOfModules.symPowIntGradedAlgebra P).sheafify_mul_unit
+      (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) i j X x y).symm)
     n z
 
-variable {F : SheafOfModules.{w} (toRingCat J Osharp)}
+variable {F : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   (A : TensorExteriorSymmetricAlgebras J F) (e : F ≅ sheafifyModulePresheaf J P)
 
 /-- **The degree-one presheaf-model comparison on a sectionwise generator.** It carries the
@@ -84,29 +86,29 @@ unit-image of the sectionwise degree-one generator at a local section `p` of `P`
 degree-one generator of `Sym(F)` at the section of `F` that `p` represents. -/
 theorem presheafModelSymmetricPowerIso_gen_unit (X : Cᵒᵖ) (p : P.obj X) :
     (presheafModelSymmetricPowerIso J P A e 1).hom.val.app X
-        (Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (toRingCat J Osharp).obj)
-          (symPowInt (1 : ℤ) P)) X (Hom.app (symPowIntGen P) X p)) =
+        (PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
+          (PresheafOfModules.symPowInt (1 : ℤ) P)) X (PresheafOfModules.Hom.app (PresheafOfModules.symPowIntGen P) X p)) =
       A.symmetricGenerator.val.app X
         (e.inv.val.app X
-          (Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (toRingCat J Osharp).obj) P) X p)) := by
+          (PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) P) X p)) := by
   set t : F.val.obj X :=
     e.inv.val.app X
-      (Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (toRingCat J Osharp).obj) P) X p) with ht
+      (PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) P) X p) with ht
   have hgen := congrArg
     (fun k : F ⟶ A.symmetric.piece 1 => k.val.app X t)
     (presheafModelSymmetricPowerIso_generator J P A e)
   have he : e.hom.val.app X t =
-      Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (toRingCat J Osharp).obj) P) X p :=
+      PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) P) X p :=
     congrArg (fun k : sheafifyModulePresheaf J P ⟶ sheafifyModulePresheaf J P =>
-      k.val.app X (Hom.app (PresheafOfModules.sheafifyUnit
-        (𝟙 (toRingCat J Osharp).obj) P) X p)) e.inv_hom_id
+      k.val.app X (PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit
+        (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) P) X p)) e.inv_hom_id
   refine Eq.trans ?_ hgen
   refine congrArg ((presheafModelSymmetricPowerIso J P A e 1).hom.val.app X) ?_
   exact Eq.trans
-    (((symPowIntGradedAlgebra P).sheafifyGen_unit (𝟙 (toRingCat J Osharp).obj)
-      (symPowIntGen P) X p).symm)
-    (congrArg (((symPowIntGradedAlgebra P).sheafifyGen
-      (𝟙 (toRingCat J Osharp).obj) (symPowIntGen P)).val.app X) he.symm)
+    (((PresheafOfModules.symPowIntGradedAlgebra P).sheafifyGen_unit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
+      (PresheafOfModules.symPowIntGen P) X p).symm)
+    (congrArg (((PresheafOfModules.symPowIntGradedAlgebra P).sheafifyGen
+      (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) (PresheafOfModules.symPowIntGen P)).val.app X) he.symm)
 
 /-- **The presheaf-model comparison on a product of degree-one generators.** For local sections
 `s i` of a presheaf model `P` of `F`, the comparison carries the unit-image of
@@ -114,8 +116,8 @@ theorem presheafModelSymmetricPowerIso_gen_unit (X : Cᵒᵖ) (p : P.obj X) :
 sections of `F` that the `s i` represent. -/
 theorem presheafModelSymmetricPowerIso_prod_ι (n : ℕ) (X : Cᵒᵖ) (s : Fin n → P.obj X) :
     (presheafModelSymmetricPowerIso J P A e (n : ℤ)).hom.val.app X
-        (Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (toRingCat J Osharp).obj)
-            (symPowInt (n : ℤ) P)) X
+        (PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
+            (PresheafOfModules.symPowInt (n : ℤ) P)) X
           (⟨∏ i : Fin n, SymmetricAlgebra.ι
               ((Osharp.obj ⋙ forget₂ CommRingCat.{w} RingCat.{w}).obj X) (P.obj X) (s i),
             SymmetricAlgebra.prod_ι_mem _ s⟩ :
@@ -123,17 +125,17 @@ theorem presheafModelSymmetricPowerIso_prod_ι (n : ℕ) (X : Cᵒᵖ) (s : Fin 
                 ((Osharp.obj ⋙ forget₂ CommRingCat.{w} RingCat.{w}).obj X) (P.obj X))) =
       A.symmetric.toPresheafGradedAlgebra.homogeneousProd X n
         (fun i => A.symmetricGenerator.val.app X
-          (e.inv.val.app X (Hom.app (PresheafOfModules.sheafifyUnit
-            (𝟙 (toRingCat J Osharp).obj) P) X (s i)))) := by
+          (e.inv.val.app X (PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit
+            (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) P) X (s i)))) := by
   refine Eq.trans (congrArg ((presheafModelSymmetricPowerIso J P A e (n : ℤ)).hom.val.app X)
-    (Eq.trans (congrArg (Hom.app (PresheafOfModules.sheafifyUnit
-        (𝟙 (toRingCat J Osharp).obj) (symPowInt (n : ℤ) P)) X)
-      (homogeneousProd_symmetricAlgebraGen P X n s).symm)
+    (Eq.trans (congrArg (PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit
+        (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) (PresheafOfModules.symPowInt (n : ℤ) P)) X)
+      (PresheafOfModules.homogeneousProd_symmetricAlgebraGen P X n s).symm)
       (sheafifyUnit_homogeneousProd_model J P n X
-        fun i => Hom.app (symPowIntGen P) X (s i)))) ?_
+        fun i => PresheafOfModules.Hom.app (PresheafOfModules.symPowIntGen P) X (s i)))) ?_
   refine Eq.trans
-    (((symPowIntGradedAlgebra P).sheafify
-        (𝟙 (toRingCat J Osharp).obj)).toPresheafGradedAlgebra.homogeneousProd_map
+    (((PresheafOfModules.symPowIntGradedAlgebra P).sheafify
+        (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).toPresheafGradedAlgebra.homogeneousProd_map
       A.symmetric.toPresheafGradedAlgebra X
       (fun m y => (presheafModelSymmetricPowerIso J P A e m).hom.val.app X y)
       (presheafModelSymmetricPowerIso_one J P A e X)
@@ -144,3 +146,4 @@ theorem presheafModelSymmetricPowerIso_prod_ι (n : ℕ) (X : Cᵒᵖ) (s : Fin 
 end SheafOfModules
 
 end
+end Stacks

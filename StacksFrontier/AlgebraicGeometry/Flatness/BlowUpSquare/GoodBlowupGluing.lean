@@ -67,15 +67,17 @@ with image in `U` is its own base change along `U ⟶ X`
 * [Stacks Project, Tag 01LH](https://stacks.math.columbia.edu/tag/01LH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u d
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (S : ComplexAndDivisorSituation.{u, d})
 
@@ -94,7 +96,7 @@ theorem opensIsBasis_chartOpens : Opens.IsBasis S.chartOpens := by
 
 /-- The opens `t⁻¹(V)`, for `V` a member of the basis of chart domains, cover the source of any
 morphism `t` to `X`. -/
-theorem exists_mem_preimage_chartOpens {T : Scheme.{u}} (t : T ⟶ S.X) (x : T) :
+theorem exists_mem_preimage_chartOpens {T : AlgebraicGeometry.Scheme.{u}} (t : T ⟶ S.X) (x : T) :
     ∃ V : S.chartOpens, x ∈ t ⁻¹ᵁ V.val := by
   obtain ⟨C, hxC⟩ := S.exists_chart_mem (t.base x)
   exact ⟨⟨(C.U : S.X.Opens), ⟨C, rfl⟩⟩, hxC⟩
@@ -123,8 +125,8 @@ theorem isGoodBlowupOver_chartPieceToBase (V : S.chartOpens) :
 
 /-- The structure morphism of the piece over `V`, as a morphism to the open subscheme `V`. -/
 def chartPieceProj (V : S.chartOpens) :
-    AlgebraicGeometry.blowUp (S.chartOf V).blowupCentreIdealSheaf ⟶ (V.val : Scheme.{u}) :=
-  IsOpenImmersion.lift V.val.ι (S.chartPieceToBase V)
+    AlgebraicGeometry.blowUp (S.chartOf V).blowupCentreIdealSheaf ⟶ (V.val : AlgebraicGeometry.Scheme.{u}) :=
+  AlgebraicGeometry.IsOpenImmersion.lift V.val.ι (S.chartPieceToBase V)
     (range_subset_range_ι (S.isGoodBlowupOver_chartPieceToBase V).range_subset)
 
 /-- The structure morphism of the piece over `V`, followed by the inclusion of `V` into `X`, is
@@ -132,7 +134,7 @@ def chartPieceProj (V : S.chartOpens) :
 @[simp]
 theorem chartPieceProj_comp_ι (V : S.chartOpens) :
     S.chartPieceProj V ≫ V.val.ι = S.chartPieceToBase V :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-! ### The restriction morphisms -/
 
@@ -196,22 +198,22 @@ theorem isPullback_chartRes_toBase {V U : S.chartOpens} (h : V.val ≤ U.val) :
     S.chartRes_eq h _ (by rw [Category.assoc]; exact he)
   have hproj : e.hom ≫ (S.chartPieceToBase U ∣_ V.val) = S.chartPieceProj V := by
     refine (cancel_mono V.val.ι).mp ?_
-    rw [Category.assoc, morphismRestrict_ι, ← Category.assoc, hres, S.chartRes_comp h,
+    rw [Category.assoc, AlgebraicGeometry.morphismRestrict_ι, ← Category.assoc, hres, S.chartRes_comp h,
       S.chartPieceProj_comp_ι]
   rw [← hres, ← hproj]
-  exact isPullback_comp_iso (isPullback_morphismRestrict (S.chartPieceToBase U) V.val).flip e
+  exact isPullback_comp_iso (AlgebraicGeometry.isPullback_morphismRestrict (S.chartPieceToBase U) V.val).flip e
 
 /-- **The restriction morphisms of the gluing datum are Cartesian**, as squares over the open
 `U`. -/
 theorem isPullback_chartRes {V U : S.chartOpens} (h : V.val ≤ U.val) :
     IsPullback (S.chartRes h) (S.chartPieceProj V) (S.chartPieceProj U) (S.X.homOfLE h) := by
   refine IsPullback.of_right ?_ ?_
-    (IsOpenImmersion.isPullback_lift_id (S.chartPieceToBase U) U.val.ι
+    (AlgebraicGeometry.IsOpenImmersion.isPullback_lift_id (S.chartPieceToBase U) U.val.ι
       (range_subset_range_ι (S.isGoodBlowupOver_chartPieceToBase U).range_subset)).flip
-  · rw [Category.comp_id, Scheme.homOfLE_ι]
+  · rw [Category.comp_id, AlgebraicGeometry.Scheme.homOfLE_ι]
     exact S.isPullback_chartRes_toBase h
   · refine (cancel_mono U.val.ι).mp ?_
-    rw [Category.assoc, Category.assoc, S.chartPieceProj_comp_ι, Scheme.homOfLE_ι,
+    rw [Category.assoc, Category.assoc, S.chartPieceProj_comp_ι, AlgebraicGeometry.Scheme.homOfLE_ι,
       S.chartPieceProj_comp_ι, S.chartRes_comp h]
 
 /-! ### The glued morphism -/
@@ -227,7 +229,7 @@ def chartGluingData : Scheme.BasisGluingData S.X S.chartOpens where
   res_trans hWV hVU := S.chartRes_trans hWV hVU
 
 /-- **The scheme `X'` of Stacks tag 0GTY.** -/
-def goodBlowup : Scheme.{u} := S.chartGluingData.glued S.opensIsBasis_chartOpens
+def goodBlowup : AlgebraicGeometry.Scheme.{u} := S.chartGluingData.glued S.opensIsBasis_chartOpens
 
 /-- **The morphism `b : X' ⟶ X` of Stacks tag 0GTY.** -/
 def goodBlowupToBase : S.goodBlowup ⟶ S.X :=
@@ -246,7 +248,7 @@ theorem isPullback_goodBlowupChart (V : S.chartOpens) :
 
 /-- The chart of `X'` over a member of the basis is an open immersion. -/
 instance isOpenImmersion_goodBlowupChart (V : S.chartOpens) :
-    IsOpenImmersion (S.goodBlowupChart V) :=
+    AlgebraicGeometry.IsOpenImmersion (S.goodBlowupChart V) :=
   MorphismProperty.of_isPullback (S.isPullback_goodBlowupChart V) inferInstance
 
 /-- **The chart of `X'` over `V`, composed with `b`, is `b_V`.** -/
@@ -261,7 +263,7 @@ theorem exists_mem_range_goodBlowupChart (y : S.goodBlowup) :
       (S.goodBlowupChart V).base z = y := by
   obtain ⟨C, hxC⟩ := S.exists_chart_mem (S.goodBlowupToBase.base y)
   refine ⟨⟨(C.U : S.X.Opens), ⟨C, rfl⟩⟩, ?_⟩
-  obtain ⟨z, -, hz⟩ := Scheme.exists_preimage_of_isPullback
+  obtain ⟨z, -, hz⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback
     (S.isPullback_goodBlowupChart ⟨(C.U : S.X.Opens), ⟨C, rfl⟩⟩)
     ⟨S.goodBlowupToBase.base y, hxC⟩ y rfl
   exact ⟨z, hz⟩
@@ -274,7 +276,7 @@ theorem isGoodOver_ι_comp_goodBlowupToBase (V : S.chartOpens) :
       (S.goodBlowupToBase ⁻¹ᵁ V.val).toScheme,
       e.hom ≫ (S.goodBlowupToBase ⁻¹ᵁ V.val).ι = S.goodBlowupChart V :=
     ⟨_, (S.isPullback_goodBlowupChart V).isoIsPullback_hom_snd _ _
-      (isPullback_morphismRestrict S.goodBlowupToBase V.val)⟩
+      (AlgebraicGeometry.isPullback_morphismRestrict S.goodBlowupToBase V.val)⟩
   have hfac : e.inv ≫ S.chartPieceToBase V =
       (S.goodBlowupToBase ⁻¹ᵁ V.val).ι ≫ S.goodBlowupToBase := by
     rw [← S.goodBlowupChart_comp_goodBlowupToBase V, ← he, Category.assoc,
@@ -285,3 +287,4 @@ theorem isGoodOver_ι_comp_goodBlowupToBase (V : S.chartOpens) :
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

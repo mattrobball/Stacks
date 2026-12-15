@@ -92,9 +92,10 @@ and `rw` refuses it.
 * [Stacks Project, Tag 06K4](https://stacks.math.columbia.edu/tag/06K4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
@@ -524,3 +525,4 @@ noncomputable def conjugationFfaIso :
 end AlgebraicGeometry.FiniteFreeAlgebra
 
 end
+end Stacks

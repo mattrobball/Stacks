@@ -30,11 +30,13 @@ standard open is the image of the global one.
 * [Stacks Project, Tag 01PB](https://stacks.math.columbia.edu/tag/01PB)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **On an affine scheme a sheaf of ideals whose global ideal is finitely generated is of
 finite type.**
@@ -46,18 +48,19 @@ generated ideal.  Two affine opens through a point share a standard open
 (`AlgebraicGeometry.exists_basicOpen_le_affine_inter`), applied here to the given affine open
 and to the whole scheme; on a standard open of the whole scheme the ideal is the image of the
 global one, hence finitely generated. -/
-theorem Scheme.IdealSheafData.isFiniteType_of_fg_ideal_top {Z : Scheme.{u}} [IsAffine Z]
-    (I : Z.IdealSheafData) (h : (I.ideal ⟨⊤, isAffineOpen_top Z⟩).FG) : I.IsFiniteType := by
+theorem Scheme.IdealSheafData.isFiniteType_of_fg_ideal_top {Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Z]
+    (I : Z.IdealSheafData) (h : (I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top Z⟩).FG) : (IsFiniteType I) := by
   refine Scheme.IdealSheafData.isFiniteType_of_forall_exists_basicOpen I fun U x hx => ?_
   obtain ⟨f, g, hfg, hxf⟩ :=
-    AlgebraicGeometry.exists_basicOpen_le_affine_inter U.property (isAffineOpen_top
+    AlgebraicGeometry.exists_basicOpen_le_affine_inter U.property (AlgebraicGeometry.isAffineOpen_top
         Z) x ⟨hx, trivial⟩
   refine ⟨f, hxf, ?_⟩
   have heq : Z.affineBasicOpen f =
-      Z.affineBasicOpen (U := ⟨⊤, isAffineOpen_top Z⟩) g := Subtype.ext hfg
-  rw [heq, ← I.map_ideal_basicOpen ⟨⊤, isAffineOpen_top Z⟩ g]
+      Z.affineBasicOpen (U := ⟨⊤, AlgebraicGeometry.isAffineOpen_top Z⟩) g := Subtype.ext hfg
+  rw [heq, ← I.map_ideal_basicOpen ⟨⊤, AlgebraicGeometry.isAffineOpen_top Z⟩ g]
   exact h.map _
 
 end AlgebraicGeometry
 
 end
+end Stacks

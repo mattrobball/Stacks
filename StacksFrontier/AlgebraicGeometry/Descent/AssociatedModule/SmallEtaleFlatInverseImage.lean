@@ -53,11 +53,13 @@ sheaves of modules lives, so the whole argument is carried out for the lifted se
 * [Stacks Project, Tag 070R](https://stacks.math.columbia.edu/tag/070R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 universe w z v₁ u₁
 
@@ -69,11 +71,11 @@ not change its equalizer sieves. -/
 public theorem equalizerSieve_whiskerRight_commRingCatULift {X : Cᵒᵖ}
     (x y : ToType (((P ⋙ AlgebraicGeometry.SheafOfModules.commRingCatULift.{w, z}) ⋙
       forget₂ CommRingCat.{max w z} RingCat.{max w z}).obj X)) :
-    equalizerSieve (F := (P ⋙ AlgebraicGeometry.SheafOfModules.commRingCatULift.{w, z}) ⋙
+    CategoryTheory.Presheaf.equalizerSieve (F := (P ⋙ AlgebraicGeometry.SheafOfModules.commRingCatULift.{w, z}) ⋙
         forget₂ CommRingCat.{max w z} RingCat.{max w z}) x y
-      = equalizerSieve (F := P) x.down y.down := by
+      = CategoryTheory.Presheaf.equalizerSieve (F := P) x.down y.down := by
   ext V i
-  simp only [equalizerSieve_apply]
+  simp only [CategoryTheory.Presheaf.equalizerSieve_apply]
   exact ⟨fun h => congrArg ULift.down h, fun h => congrArg ULift.up h⟩
 
 /-- Raising the universe of the sections of a morphism of presheaves of commutative rings does
@@ -81,11 +83,11 @@ not change its image sieves. -/
 public theorem imageSieve_whiskerRight_commRingCatULift {X : Cᵒᵖ}
     (s : ToType (((Q ⋙ AlgebraicGeometry.SheafOfModules.commRingCatULift.{w, z}) ⋙
       forget₂ CommRingCat.{max w z} RingCat.{max w z}).obj X)) :
-    imageSieve (whiskerRight (whiskerRight φ
+    CategoryTheory.Presheaf.imageSieve (whiskerRight (whiskerRight φ
         AlgebraicGeometry.SheafOfModules.commRingCatULift.{w, z})
-      (forget₂ CommRingCat.{max w z} RingCat.{max w z})) s = imageSieve φ s.down := by
+      (forget₂ CommRingCat.{max w z} RingCat.{max w z})) s = CategoryTheory.Presheaf.imageSieve φ s.down := by
   ext V i
-  simp only [imageSieve_apply]
+  simp only [CategoryTheory.Presheaf.imageSieve_apply]
   constructor
   · rintro ⟨t, ht⟩
     exact ⟨t.down, congrArg ULift.down ht⟩
@@ -93,26 +95,27 @@ public theorem imageSieve_whiskerRight_commRingCatULift {X : Cᵒᵖ}
     exact ⟨ULift.up t, congrArg ULift.up ht⟩
 
 /-- Raising the universe of the sections preserves local injectivity. -/
-public instance isLocallyInjective_whiskerRight_commRingCatULift [IsLocallyInjective J φ] :
-    IsLocallyInjective J (whiskerRight (whiskerRight φ
+public instance isLocallyInjective_whiskerRight_commRingCatULift [CategoryTheory.Presheaf.IsLocallyInjective J φ] :
+    CategoryTheory.Presheaf.IsLocallyInjective J (whiskerRight (whiskerRight φ
         AlgebraicGeometry.SheafOfModules.commRingCatULift.{w, z})
       (forget₂ CommRingCat.{max w z} RingCat.{max w z})) where
   equalizerSieve_mem x y h := by
     rw [equalizerSieve_whiskerRight_commRingCatULift]
-    exact equalizerSieve_mem J φ x.down y.down (congrArg ULift.down h)
+    exact CategoryTheory.Presheaf.equalizerSieve_mem J φ x.down y.down (congrArg ULift.down h)
 
 /-- Raising the universe of the sections preserves local surjectivity. -/
-public instance isLocallySurjective_whiskerRight_commRingCatULift [IsLocallySurjective J φ] :
-    IsLocallySurjective J (whiskerRight (whiskerRight φ
+public instance isLocallySurjective_whiskerRight_commRingCatULift [CategoryTheory.Presheaf.IsLocallySurjective J φ] :
+    CategoryTheory.Presheaf.IsLocallySurjective J (whiskerRight (whiskerRight φ
         AlgebraicGeometry.SheafOfModules.commRingCatULift.{w, z})
       (forget₂ CommRingCat.{max w z} RingCat.{max w z})) where
   imageSieve_mem s := by
     rw [imageSieve_whiskerRight_commRingCatULift]
-    exact imageSieve_mem J φ s.down
+    exact CategoryTheory.Presheaf.imageSieve_mem J φ s.down
 
 end CategoryTheory.Presheaf
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 universe w z
 
@@ -137,10 +140,11 @@ public theorem moduleFlat_compHom_commRingCatULift {A B : CommRingCat.{w}} (φ :
 end AlgebraicGeometry.SheafOfModules
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The restriction over the image open as a sections map -/
 
@@ -153,23 +157,23 @@ public theorem imageSectionsRestriction_app_eq_appLE (V : SmallEtale B S hS)
     (imageSectionsRestriction B S hS).app (op V)
       = V.obj.hom.hom.appLE (imageOpen B S hS V) ⊤ e := by
   have h0 : (imageSectionsRestriction B S hS).app (op V)
-      = (Scheme.Opens.topIso (imageOpen B S hS V)).inv ≫
+      = (AlgebraicGeometry.Scheme.Opens.topIso (imageOpen B S hS V)).inv ≫
         (commRingStructureSheaf B S hS).obj.map (toImageOpen B S hS V).op := rfl
-  have h1 : (Scheme.Opens.topIso (imageOpen B S hS V)).inv
+  have h1 : (AlgebraicGeometry.Scheme.Opens.topIso (imageOpen B S hS V)).inv
       = (imageOpen B S hS V).ι.appLE (imageOpen B S hS V) ⊤
         (imageOpen B S hS V).ι_preimage_self.ge := by
-    rw [Scheme.Opens.ι_appLE]
+    rw [AlgebraicGeometry.Scheme.Opens.ι_appLE]
     exact congrArg S.presheaf.map (Subsingleton.elim _ _)
   have h2 : (commRingStructureSheaf B S hS).obj.map (toImageOpen B S hS V).op
       = ((toImageOpen B S hS V).hom.left.hom).appTop := rfl
   have h3 : ((toImageOpen B S hS V).hom.left.hom).appTop
       = ((toImageOpen B S hS V).hom.left.hom).appLE ⊤ ⊤ (fun _ _ => trivial) :=
-    (Scheme.Hom.appLE_eq_app _).symm
+    (AlgebraicGeometry.Scheme.Hom.appLE_eq_app _).symm
   revert e
   rw [BigEtaleOver.hom_hom_eq B S hS (toImageOpen B S hS V).hom]
   intro e
   rw [h0, h1, h2, h3]
-  exact Scheme.Hom.appLE_comp_appLE ..
+  exact AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE ..
 
 /-! ### The comparison map and the module of global functions, with lifted sections -/
 
@@ -178,7 +182,7 @@ site, where the tensor product of sheaves of modules is available. -/
 public noncomputable abbrev inverseImageULift :
     Sheaf (topology B S hS) CommRingCat.{u + 1} :=
   (SheafOfModules.sheafULift.{u, u + 1, u} (topology B S hS)).obj
-    ((inverseImageCommRing B S hS).obj S.zariskiCommRingSheaf)
+    ((inverseImageCommRing B S hS).obj (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S))
 
 /-- `𝒪_{S_étale}` with its sections lifted into the universe of the objects of the small étale
 site. -/
@@ -207,7 +211,7 @@ public noncomputable abbrev imageSectionsToInverseImageRingULift :
 public instance isLocallyInjective_imageSectionsToInverseImageRingULift :
     Presheaf.IsLocallyInjective (topology B S hS)
       (imageSectionsToInverseImageRingULift B S hS) :=
-  Presheaf.isLocallyInjective_whiskerRight_commRingCatULift.{u, u + 1} (topology B S hS)
+  CategoryTheory.Presheaf.isLocallyInjective_whiskerRight_commRingCatULift.{u, u + 1} (topology B S hS)
     (imageSectionsToInverseImage B S hS)
 
 /-- `ε⁻¹𝒪_{S_Zar}` with lifted sections is a sheafification of the lifted
@@ -215,7 +219,7 @@ public instance isLocallyInjective_imageSectionsToInverseImageRingULift :
 public instance isLocallySurjective_imageSectionsToInverseImageRingULift :
     Presheaf.IsLocallySurjective (topology B S hS)
       (imageSectionsToInverseImageRingULift B S hS) :=
-  Presheaf.isLocallySurjective_whiskerRight_commRingCatULift.{u, u + 1} (topology B S hS)
+  CategoryTheory.Presheaf.isLocallySurjective_whiskerRight_commRingCatULift.{u, u + 1} (topology B S hS)
     (imageSectionsToInverseImage B S hS)
 
 /-- The restriction `𝒪_S(f(V)) ⟶ Γ(V, 𝒪_V)` with lifted sections, read on presheaves of not
@@ -364,3 +368,4 @@ public theorem isFlatMapULift_inverseImageStructureMap :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

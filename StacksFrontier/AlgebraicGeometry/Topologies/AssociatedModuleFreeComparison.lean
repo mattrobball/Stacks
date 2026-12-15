@@ -285,14 +285,14 @@ variable (S : Scheme.{u}) {C : Type (u + 1)} [Category.{u} C] [EssentiallySmall.
 `Type (u + 1)` and morphisms in `Type u`. -/
 local instance hasWeakSheafify_toGrothendieck :
     HasWeakSheafify K.toGrothendieck AddCommGrpCat.{u} :=
-  hasWeakSheafify_addCommGrpCat_of_essentiallySmall.{u} _
+  CategoryTheory.hasWeakSheafify_addCommGrpCat_of_essentiallySmall.{u} _
 
 /-- On a small site of schemes over `S` the maps of abelian presheaves inverted by
 sheafification are exactly the locally bijective ones. This is
 `CategoryTheory.wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall`. -/
 local instance wEqualsLocallyBijective_toGrothendieck :
     K.toGrothendieck.WEqualsLocallyBijective AddCommGrpCat.{u} :=
-  wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall.{u} _
+  CategoryTheory.wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall.{u} _
 
 /-- The canonical maps on global sections of pullbacks are contravariantly functorial, for an
 arbitrary module. This is the `map_comp` law of the presheaf
@@ -300,8 +300,8 @@ arbitrary module. This is the `map_comp` law of the presheaf
 `AlgebraicGeometry.pullbackSectionsMap` by construction. -/
 private lemma pullbackSectionsMap_comp_any {T : Scheme.{u}} (F : T.Modules) {X Y Z : Over T}
     (f : X ⟶ Y) (g : Y ⟶ Z) :
-    pullbackSectionsMap F (f ≫ g) = pullbackSectionsMap F g ≫ pullbackSectionsMap F f :=
-  (quasiCoherentPresheafConstruction T F).functor.map_comp g.op f.op
+    AlgebraicGeometry.pullbackSectionsMap F (f ≫ g) = AlgebraicGeometry.pullbackSectionsMap F g ≫ AlgebraicGeometry.pullbackSectionsMap F f :=
+  (AlgebraicGeometry.quasiCoherentPresheafConstruction T F).functor.map_comp g.op f.op
 
 /-- A morphism of schemes over `T` whose underlying morphism factors through `ι : U ⟶ Y.left`
 factors through `Over.mk (ι ≫ Y.hom)`, and the pullback map on sections of any module factors
@@ -309,8 +309,8 @@ accordingly. -/
 private lemma exists_comp_homMk_pullbackSectionsMap {T : Scheme.{u}} {X Y : Over T} (f : X ⟶ Y)
     {U : Scheme.{u}} (h : X.left ⟶ U) (ι : U ⟶ Y.left) (hfac : h ≫ ι = f.left) :
     ∃ g : X ⟶ Over.mk (ι ≫ Y.hom), g.left = h ∧ ∀ (F : T.Modules) s,
-      pullbackSectionsMap F f s = pullbackSectionsMap F g
-        (pullbackSectionsMap F (Over.homMk ι rfl : Over.mk (ι ≫ Y.hom) ⟶ Y) s) := by
+      AlgebraicGeometry.pullbackSectionsMap F f s = AlgebraicGeometry.pullbackSectionsMap F g
+        (AlgebraicGeometry.pullbackSectionsMap F (Over.homMk ι rfl : Over.mk (ι ≫ Y.hom) ⟶ Y) s) := by
   have hw : h ≫ (Over.mk (ι ≫ Y.hom)).hom = X.hom := by
     change h ≫ ι ≫ Y.hom = X.hom
     rw [← Category.assoc, hfac]
@@ -341,7 +341,7 @@ public noncomputable def freeAssociatedComparison :
         K.toGrothendieck hR hM :=
   (freeHomEquivSiteAssociatedModule S toOver _ K.toGrothendieck hR hM
     (isTerminalOfIsIsoHom S toOver e) L).symm
-    (Scheme.Modules.pullbackFreeIso (toOver.obj e).hom L).inv
+    (AlgebraicGeometry.Scheme.Modules.pullbackFreeIso (toOver.obj e).hom L).inv
 
 /-- The `l`-th tautological global section of `⊕_L 𝒪_S`, read as a global section of the
 associated module `(⊕_L 𝒪_S)ᵃ` on the site. On a site with a terminal object a global section
@@ -353,7 +353,7 @@ public noncomputable def freeAssociatedSection (l : L) :
       K.toGrothendieck hR hM).sections :=
   (Stacks.SheafOfModules.FiniteTypeKernel.sectionsEquivOfTerminal _
     (isTerminalOfIsIsoHom S toOver e)).symm
-    (Scheme.Modules.freeTautologicalSection (toOver.obj e).hom L l)
+    (AlgebraicGeometry.Scheme.Modules.freeTautologicalSection (toOver.obj e).hom L l)
 
 omit [EssentiallySmall.{u} C] in
 /-- The value of the `l`-th tautological section over an object of the site is the restriction
@@ -362,7 +362,7 @@ public theorem sections_eval_freeAssociatedSection (l : L) (T : C) :
     PresheafOfModules.sections.eval (freeAssociatedSection S toOver K L hR hM e l) (op T) =
       (siteAssociatedModule S (SheafOfModules.free (R := S.ringCatSheaf) L) toOver
         K.toGrothendieck hR hM).val.map ((isTerminalOfIsIsoHom S toOver e).from T).op
-          (Scheme.Modules.freeTautologicalSection (toOver.obj e).hom L l) :=
+          (AlgebraicGeometry.Scheme.Modules.freeTautologicalSection (toOver.obj e).hom L l) :=
   rfl
 
 /-- The comparison morphism is the morphism out of the free sheaf of modules belonging, under
@@ -538,11 +538,11 @@ morphism to the terminal object: without it the comparison and the affine comput
 two unrelated families of sections. -/
 public theorem sections_eval_freeAssociatedSection_eq (T : C) (l : L) :
     PresheafOfModules.sections.eval (freeAssociatedSection S toOver K L hR hM e l) (op T) =
-      Scheme.Modules.freeTautologicalSection (toOver.obj T).hom L l :=
+      AlgebraicGeometry.Scheme.Modules.freeTautologicalSection (toOver.obj T).hom L l :=
   (sections_eval_freeAssociatedSection S toOver K L hR hM e l T).trans
     ((siteAssociatedModule_map_apply _ toOver _ hR hM
         ((isTerminalOfIsIsoHom S toOver e).from T) _).trans
-      (Scheme.Modules.pullbackSectionsMap_freeTautologicalSection L
+      (AlgebraicGeometry.Scheme.Modules.pullbackSectionsMap_freeTautologicalSection L
         (toOver.map ((isTerminalOfIsIsoHom S toOver e).from T)) l))
 
 omit [EssentiallySmall.{u} C] in
@@ -553,10 +553,10 @@ tautological sections of the pullback of `⊕_L 𝒪_S` to the underlying scheme
 public theorem freeAssociatedPresheafComparison_app (T : C)
     (c : L →₀ Γ((toOver.obj T).left, ⊤)) :
     (freeAssociatedPresheafComparison S toOver K L hR hM e).app (op T) c =
-      Scheme.Modules.freeSectionsCombination (toOver.obj T).hom L c := by
+      AlgebraicGeometry.Scheme.Modules.freeSectionsCombination (toOver.obj T).hom L c := by
   have hfam : (fun l => PresheafOfModules.sections.eval
         (freeAssociatedSection S toOver K L hR hM e l) (op T)) =
-      Scheme.Modules.freeTautologicalSection (toOver.obj T).hom L :=
+      AlgebraicGeometry.Scheme.Modules.freeTautologicalSection (toOver.obj T).hom L :=
     funext fun l => sections_eval_freeAssociatedSection_eq S toOver K L hR hM e T l
   refine (Stacks.PresheafOfModules.freeConstDesc_app_apply
     (R := (siteStructureSheaf S toOver K.toGrothendieck hR).obj)
@@ -600,16 +600,16 @@ public theorem isIso_freeAssociatedComparison
     rintro Z f ⟨U, h, ι, ⟨hιo, hUaff⟩, hfac⟩
     have : IsAffine (Over.mk (ι ≫ (toOver.obj T).hom)).left := hUaff
     obtain ⟨g, rfl, hg⟩ := exists_comp_homMk_pullbackSectionsMap (toOver.map f) h ι hfac
-    obtain ⟨c₀, hc₀⟩ := (Scheme.Modules.pullbackFreeSectionsEquiv
+    obtain ⟨c₀, hc₀⟩ := (AlgebraicGeometry.Scheme.Modules.pullbackFreeSectionsEquiv
       (Over.mk (ι ≫ (toOver.obj T).hom)).hom L).surjective
-      (pullbackSectionsMap (SheafOfModules.free (R := S.ringCatSheaf) L)
+      (AlgebraicGeometry.pullbackSectionsMap (SheafOfModules.free (R := S.ringCatSheaf) L)
         (Over.homMk ι rfl : Over.mk (ι ≫ (toOver.obj T).hom) ⟶ toOver.obj T) s)
     refine ⟨Finsupp.mapRange g.left.appTop (map_zero _) c₀, ?_⟩
     refine (freeAssociatedPresheafComparison_app S toOver K L hR hM e Z _).trans ?_
-    refine (Scheme.Modules.pullbackSectionsMap_freeSectionsCombination L g c₀).symm.trans ?_
-    refine (congrArg (fun z => pullbackSectionsMap
+    refine (AlgebraicGeometry.Scheme.Modules.pullbackSectionsMap_freeSectionsCombination L g c₀).symm.trans ?_
+    refine (congrArg (fun z => AlgebraicGeometry.pullbackSectionsMap
       (SheafOfModules.free (R := S.ringCatSheaf) L) g z)
-      ((Scheme.Modules.pullbackFreeSectionsEquiv_eq
+      ((AlgebraicGeometry.Scheme.Modules.pullbackFreeSectionsEquiv_eq
         (Over.mk (ι ≫ (toOver.obj T).hom)).hom L c₀).symm.trans hc₀)).trans ?_
     exact (hg _ s).symm.trans (siteAssociatedModule_map_apply _ toOver _ hR hM f s).symm
   · intro T x y hxy
@@ -618,22 +618,22 @@ public theorem isIso_freeAssociatedComparison
     rintro Z f ⟨U, h, ι, ⟨hιo, hUaff⟩, hfac⟩
     have : IsAffine (Over.mk (ι ≫ (toOver.obj T).hom)).left := hUaff
     have hT2 : ∀ z : L →₀ Γ((toOver.obj T).left, ⊤),
-        pullbackSectionsMap (SheafOfModules.free (R := S.ringCatSheaf) L)
+        AlgebraicGeometry.pullbackSectionsMap (SheafOfModules.free (R := S.ringCatSheaf) L)
             (Over.homMk ι rfl : Over.mk (ι ≫ (toOver.obj T).hom) ⟶ toOver.obj T)
-            (Scheme.Modules.freeSectionsCombination (toOver.obj T).hom L z) =
-          Scheme.Modules.freeSectionsCombination
+            (AlgebraicGeometry.Scheme.Modules.freeSectionsCombination (toOver.obj T).hom L z) =
+          AlgebraicGeometry.Scheme.Modules.freeSectionsCombination
             (Over.mk (ι ≫ (toOver.obj T).hom)).hom L
             (Finsupp.mapRange ι.appTop (map_zero _) z) :=
-      fun z => Scheme.Modules.pullbackSectionsMap_freeSectionsCombination L
+      fun z => AlgebraicGeometry.Scheme.Modules.pullbackSectionsMap_freeSectionsCombination L
         (Over.homMk ι rfl : Over.mk (ι ≫ (toOver.obj T).hom) ⟶ toOver.obj T) z
-    have h1 : Scheme.Modules.freeSectionsCombination
+    have h1 : AlgebraicGeometry.Scheme.Modules.freeSectionsCombination
           (Over.mk (ι ≫ (toOver.obj T).hom)).hom L
           (Finsupp.mapRange ι.appTop (map_zero _) x) =
-        Scheme.Modules.freeSectionsCombination
+        AlgebraicGeometry.Scheme.Modules.freeSectionsCombination
           (Over.mk (ι ≫ (toOver.obj T).hom)).hom L
           (Finsupp.mapRange ι.appTop (map_zero _) y) :=
       (hT2 x).symm.trans
-        ((congrArg (fun z => pullbackSectionsMap
+        ((congrArg (fun z => AlgebraicGeometry.pullbackSectionsMap
               (SheafOfModules.free (R := S.ringCatSheaf) L)
               (Over.homMk ι rfl : Over.mk (ι ≫ (toOver.obj T).hom) ⟶ toOver.obj T) z)
             (((freeAssociatedPresheafComparison_app S toOver K L hR hM e T x).symm.trans
@@ -642,10 +642,10 @@ public theorem isIso_freeAssociatedComparison
           (hT2 y))
     have h2 : Finsupp.mapRange ι.appTop (map_zero _) x =
         Finsupp.mapRange ι.appTop (map_zero _) y := by
-      refine (Scheme.Modules.pullbackFreeSectionsEquiv
+      refine (AlgebraicGeometry.Scheme.Modules.pullbackFreeSectionsEquiv
         (Over.mk (ι ≫ (toOver.obj T).hom)).hom L).injective ?_
-      rw [Scheme.Modules.pullbackFreeSectionsEquiv_eq,
-        Scheme.Modules.pullbackFreeSectionsEquiv_eq]
+      rw [AlgebraicGeometry.Scheme.Modules.pullbackFreeSectionsEquiv_eq,
+        AlgebraicGeometry.Scheme.Modules.pullbackFreeSectionsEquiv_eq]
       exact h1
     have hfun : ∀ r : Γ((toOver.obj T).left, ⊤),
         ((siteStructureSheaf S toOver K.toGrothendieck hR).obj.map f.op) r =
@@ -757,15 +757,15 @@ public theorem isLocallySurjective_cokernelAssociatedPresheafComparison
   rintro Z f ⟨U, h, ι, ⟨hιo, hUaff⟩, hfac⟩
   have : IsAffine (Over.mk (ι ≫ (toOver.obj T).hom)).left := hUaff
   obtain ⟨g, rfl, hg⟩ := exists_comp_homMk_pullbackSectionsMap (toOver.map f) h ι hfac
-  obtain ⟨t₀, ht₀⟩ := Scheme.Modules.surjective_pullback_map_appTop_of_epi
+  obtain ⟨t₀, ht₀⟩ := AlgebraicGeometry.Scheme.Modules.surjective_pullback_map_appTop_of_epi
     (Over.mk (ι ≫ (toOver.obj T).hom)).hom (cokernel.π φ)
-    (pullbackSectionsMap (cokernel φ)
+    (AlgebraicGeometry.pullbackSectionsMap (cokernel φ)
       (Over.homMk ι rfl : Over.mk (ι ≫ (toOver.obj T).hom) ⟶ toOver.obj T) s)
-  refine ⟨(cokernel.π (associatedModuleMap S toOver φ)).app (op Z) (pullbackSectionsMap G g t₀),
+  refine ⟨(cokernel.π (associatedModuleMap S toOver φ)).app (op Z) (AlgebraicGeometry.pullbackSectionsMap G g t₀),
     ?_⟩
   refine (cokernelAssociatedPresheafComparison_app_cokernelπ S toOver φ Z _).trans ?_
-  exact (congr($(pullbackSectionsMap_naturality (cokernel.π φ) g) t₀)).trans
-    ((congrArg (fun z => pullbackSectionsMap (cokernel φ) g z) ht₀).trans
+  exact (congr($(AlgebraicGeometry.pullbackSectionsMap_naturality (cokernel.π φ) g) t₀)).trans
+    ((congrArg (fun z => AlgebraicGeometry.pullbackSectionsMap (cokernel φ) g z) ht₀).trans
       (hg (cokernel φ) s).symm)
 
 omit [EssentiallySmall.{u} C] in
@@ -806,21 +806,21 @@ public theorem isLocallyInjective_cokernelAssociatedPresheafComparison
   obtain ⟨g, rfl, hg⟩ := exists_comp_homMk_pullbackSectionsMap (toOver.map f) h ι hfac
   have hzeroU : ((Scheme.Modules.pullback
         (Over.mk (ι ≫ (toOver.obj T).hom)).hom).map (cokernel.π φ)).app ⊤
-      (pullbackSectionsMap G
+      (AlgebraicGeometry.pullbackSectionsMap G
         (Over.homMk ι rfl : Over.mk (ι ≫ (toOver.obj T).hom) ⟶ toOver.obj T) (x₁ - y₁)) = 0 :=
-    (congr($(pullbackSectionsMap_naturality (cokernel.π φ)
+    (congr($(AlgebraicGeometry.pullbackSectionsMap_naturality (cokernel.π φ)
         (Over.homMk ι rfl : Over.mk (ι ≫ (toOver.obj T).hom) ⟶ toOver.obj T))
       (x₁ - y₁))).trans
-      ((congrArg (fun z => pullbackSectionsMap (cokernel φ)
+      ((congrArg (fun z => AlgebraicGeometry.pullbackSectionsMap (cokernel φ)
           (Over.homMk ι rfl : Over.mk (ι ≫ (toOver.obj T).hom) ⟶ toOver.obj T) z) hzero).trans
         (map_zero _))
   obtain ⟨s₀, hs₀⟩ :=
-    Scheme.Modules.exists_pullback_map_appTop_eq_of_cokernelπ_appTop_eq_zero
+    AlgebraicGeometry.Scheme.Modules.exists_pullback_map_appTop_eq_of_cokernelπ_appTop_eq_zero
       (Over.mk (ι ≫ (toOver.obj T).hom)).hom φ _ hzeroU
   have hpush : ((Scheme.Modules.pullback (toOver.obj Z).hom).map φ).app ⊤
-        (pullbackSectionsMap F g s₀) = pullbackSectionsMap G (toOver.map f) (x₁ - y₁) :=
-    (congr($(pullbackSectionsMap_naturality φ g) s₀)).trans
-      ((congrArg (fun z => pullbackSectionsMap G g z) hs₀).trans (hg G _).symm)
+        (AlgebraicGeometry.pullbackSectionsMap F g s₀) = AlgebraicGeometry.pullbackSectionsMap G (toOver.map f) (x₁ - y₁) :=
+    (congr($(AlgebraicGeometry.pullbackSectionsMap_naturality φ g) s₀)).trans
+      ((congrArg (fun z => AlgebraicGeometry.pullbackSectionsMap G g z) hs₀).trans (hg G _).symm)
   have hnatπ := fun z => NatTrans.naturality_apply
     ((PresheafOfModules.toPresheaf (structurePresheaf S toOver)).map
       (cokernel.π (associatedModuleMap S toOver φ))) f.op z
@@ -831,7 +831,7 @@ public theorem isLocallyInjective_cokernelAssociatedPresheafComparison
   have hker : (associatedPresheaf S G toOver).map f.op (x₁ - y₁) =
       ((PresheafOfModules.toPresheaf (structurePresheaf S toOver)).map
         (associatedModuleMap S toOver φ)).app (op Z)
-        (pullbackSectionsMap F g s₀) :=
+        (AlgebraicGeometry.pullbackSectionsMap F g s₀) :=
     (associatedPresheaf_map_apply G toOver f (x₁ - y₁)).trans hpush.symm
   have hz0 : (PresheafOfModules.toPresheaf (structurePresheaf S toOver)).map
         (associatedModuleMap S toOver φ) ≫
@@ -869,7 +869,7 @@ makes the sheaves of modules on the site an abelian category, and hence balanced
 identifies the comparison of step two. -/
 local instance hasSheafify_toGrothendieck :
     HasSheafify K.toGrothendieck AddCommGrpCat.{u} :=
-  hasSheafify_addCommGrpCat_of_essentiallySmall.{u} _
+  CategoryTheory.hasSheafify_addCommGrpCat_of_essentiallySmall.{u} _
 
 variable (hF : Presheaf.IsSheaf K.toGrothendieck (associatedPresheaf S F toOver))
   (hG : Presheaf.IsSheaf K.toGrothendieck (associatedPresheaf S G toOver))
@@ -1054,7 +1054,7 @@ public theorem freeHomEquivSiteAssociatedModule_freeAssociatedComparison :
     freeHomEquivSiteAssociatedModule S toOver (SheafOfModules.free (R := S.ringCatSheaf) L)
         K.toGrothendieck hR hM (isTerminalOfIsIsoHom S toOver e) L
         (freeAssociatedComparison S toOver K L hR hM e) =
-      (Scheme.Modules.pullbackFreeIso (toOver.obj e).hom L).inv :=
+      (AlgebraicGeometry.Scheme.Modules.pullbackFreeIso (toOver.obj e).hom L).inv :=
   (freeHomEquivSiteAssociatedModule S toOver (SheafOfModules.free (R := S.ringCatSheaf) L)
     K.toGrothendieck hR hM (isTerminalOfIsIsoHom S toOver e) L).apply_symm_apply _
 
@@ -1086,7 +1086,7 @@ public theorem surjective_siteAssociatedModuleMap_free
   have := isIso_freeAssociatedComparison S toOver K L hR hM e hZariski
   obtain ⟨φ, hφ⟩ := Functor.Full.map_surjective
     (F := Scheme.Modules.pullback (toOver.obj e).hom)
-    ((Scheme.Modules.pullbackFreeIso (toOver.obj e).hom L).hom ≫
+    ((AlgebraicGeometry.Scheme.Modules.pullbackFreeIso (toOver.obj e).hom L).hom ≫
       freeHomEquivSiteAssociatedModule S toOver N K.toGrothendieck hR hN
         (isTerminalOfIsIsoHom S toOver e) L
         (freeAssociatedComparison S toOver K L hR hM e ≫ a))

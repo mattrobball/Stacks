@@ -99,46 +99,46 @@ namespace Stacks.Adequate
 
 /-- A chosen big site over `S` with the cutoff and topology of one of the
 five standard big sites. -/
-public structure BigSite (τ : CoveringTopology) (S : Scheme.{u}) where
+public structure BigSite (τ : AlgebraicGeometry.CoveringTopology) (S : Scheme.{u}) where
   /-- The cardinal cutoff defining the underlying category of schemes. -/
   cutoff : Cardinal.{u}
   /-- The base scheme belongs to the chosen category of schemes. -/
-  base_mem : schemeSizeBelow cutoff S
+  base_mem : AlgebraicGeometry.schemeSizeBelow cutoff S
   /-- The Grothendieck topology on the slice at the base scheme. -/
-  topology : GrothendieckTopology (Over (⟨S, base_mem⟩ : SchemeBelow cutoff))
+  topology : GrothendieckTopology (Over (⟨S, base_mem⟩ : AlgebraicGeometry.SchemeBelow cutoff))
   /-- The structure presheaf of global functions is a sheaf for that topology. -/
   isSheaf : Presheaf.IsSheaf topology
     (Stacks.Sites.structurePresheaf S
-      (Over.post (ObjectProperty.ι (schemeSizeBelow cutoff))))
+      (Over.post (ObjectProperty.ι (AlgebraicGeometry.schemeSizeBelow cutoff))))
   /-- The topology is the one of the corresponding accepted big-site construction. -/
   chosen :
-    (τ = .zariski ∧ ∃ B : BigZariskiSite.{u},
+    (τ = .zariski ∧ ∃ B : AlgebraicGeometry.BigZariskiSite.{u},
       ∃ hS : B.Contains S, ∃ _e : B.schemeCardinal = cutoff,
-        HEq topology (BigZariskiOver.topology B S hS)) ∨
-    (τ = .etale ∧ ∃ B : BigEtaleSite.{u},
+        HEq topology (AlgebraicGeometry.BigZariskiOver.topology B S hS)) ∨
+    (τ = .etale ∧ ∃ B : AlgebraicGeometry.BigEtaleSite.{u},
       ∃ hS : B.Contains S, ∃ _e : B.cutoff = cutoff,
-        HEq topology (BigEtaleOver.topology B S hS)) ∨
-    (τ = .fppf ∧ ∃ B : BigFppfSite.{u},
+        HEq topology (AlgebraicGeometry.BigEtaleOver.topology B S hS)) ∨
+    (τ = .fppf ∧ ∃ B : AlgebraicGeometry.BigFppfSite.{u},
       ∃ hS : B.Contains S, ∃ _e : B.cutoff = cutoff,
-        HEq topology (BigFppfOver.topology B S hS)) ∨
-    (τ = .smooth ∧ ∃ B : BigSmoothSite.{u},
-      ∃ hS : S.size < B.cutoff, ∃ _e : B.cutoff = cutoff,
-        HEq topology (BigSmoothOver.topology B S hS)) ∨
-    (τ = .syntomic ∧ ∃ B : BigSyntomicSite.{u},
+        HEq topology (AlgebraicGeometry.BigFppfOver.topology B S hS)) ∨
+    (τ = .smooth ∧ ∃ B : AlgebraicGeometry.BigSmoothSite.{u},
+      ∃ hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff, ∃ _e : B.cutoff = cutoff,
+        HEq topology (AlgebraicGeometry.BigSmoothOver.topology B S hS)) ∨
+    (τ = .syntomic ∧ ∃ B : AlgebraicGeometry.BigSyntomicSite.{u},
       ∃ hS : B.Contains S, ∃ _e : B.cutoff = cutoff,
-        HEq topology (BigSyntomicOver.topology B S hS))
+        HEq topology (AlgebraicGeometry.BigSyntomicOver.topology B S hS))
 
 /-- The underlying category of a chosen big site. -/
-public abbrev BigSite.category {τ : CoveringTopology} {S : Scheme.{u}}
-    (B : BigSite τ S) := Over (⟨S, B.base_mem⟩ : SchemeBelow B.cutoff)
+public abbrev BigSite.category {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
+    (B : BigSite τ S) := Over (⟨S, B.base_mem⟩ : AlgebraicGeometry.SchemeBelow B.cutoff)
 
 /-- The canonical functor from a chosen big site to the schemes over `S`. -/
-public abbrev BigSite.toOver {τ : CoveringTopology} {S : Scheme.{u}}
+public abbrev BigSite.toOver {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S) : B.category ⥤ Over S :=
-  Over.post (ObjectProperty.ι (schemeSizeBelow B.cutoff))
+  Over.post (ObjectProperty.ι (AlgebraicGeometry.schemeSizeBelow B.cutoff))
 
 /-- The structure sheaf of rings of a chosen big site. -/
-public noncomputable abbrev BigSite.structureSheaf {τ : CoveringTopology} {S : Scheme.{u}}
+public noncomputable abbrev BigSite.structureSheaf {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S) : Sheaf B.topology RingCat.{u} :=
   ⟨Stacks.Sites.structurePresheaf S B.toOver, B.isSheaf⟩
 
@@ -146,71 +146,71 @@ public noncomputable abbrev BigSite.structureSheaf {τ : CoveringTopology} {S : 
 
 /-- The chosen big Zariski site as a big site for adequate sheaves, given the sheaf condition
 of [Stacks, Tag 03DU]. -/
-public def BigSite.ofZariski (B : BigZariskiSite.{u})
+public def BigSite.ofZariski (B : AlgebraicGeometry.BigZariskiSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S)
-    (h : Presheaf.IsSheaf (BigZariskiOver.topology B S hS)
+    (h : Presheaf.IsSheaf (AlgebraicGeometry.BigZariskiOver.topology B S hS)
       (Stacks.Sites.structurePresheaf S
-        (Over.post (ObjectProperty.ι (schemeSizeBelow B.schemeCardinal))))) :
+        (Over.post (ObjectProperty.ι (AlgebraicGeometry.schemeSizeBelow B.schemeCardinal))))) :
     BigSite .zariski S where
   cutoff := B.schemeCardinal
   base_mem := hS
-  topology := BigZariskiOver.topology B S hS
+  topology := AlgebraicGeometry.BigZariskiOver.topology B S hS
   isSheaf := h
   chosen := Or.inl ⟨rfl, B, hS, rfl, HEq.rfl⟩
 
 /-- The chosen big étale site as a big site for adequate sheaves, given the sheaf condition
 of [Stacks, Tag 03DU]. -/
-public def BigSite.ofEtale (B : BigEtaleSite.{u})
+public def BigSite.ofEtale (B : AlgebraicGeometry.BigEtaleSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S)
-    (h : Presheaf.IsSheaf (BigEtaleOver.topology B S hS)
+    (h : Presheaf.IsSheaf (AlgebraicGeometry.BigEtaleOver.topology B S hS)
       (Stacks.Sites.structurePresheaf S
-        (Over.post (ObjectProperty.ι (schemeSizeBelow B.cutoff))))) :
+        (Over.post (ObjectProperty.ι (AlgebraicGeometry.schemeSizeBelow B.cutoff))))) :
     BigSite .etale S where
   cutoff := B.cutoff
   base_mem := hS
-  topology := BigEtaleOver.topology B S hS
+  topology := AlgebraicGeometry.BigEtaleOver.topology B S hS
   isSheaf := h
   chosen := Or.inr (Or.inl ⟨rfl, B, hS, rfl, HEq.rfl⟩)
 
 /-- The chosen big fppf site as a big site for adequate sheaves, given the sheaf condition
 of [Stacks, Tag 03DU]. -/
-public def BigSite.ofFppf (B : BigFppfSite.{u})
+public def BigSite.ofFppf (B : AlgebraicGeometry.BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S)
-    (h : Presheaf.IsSheaf (BigFppfOver.topology B S hS)
+    (h : Presheaf.IsSheaf (AlgebraicGeometry.BigFppfOver.topology B S hS)
       (Stacks.Sites.structurePresheaf S
-        (Over.post (ObjectProperty.ι (schemeSizeBelow B.cutoff))))) :
+        (Over.post (ObjectProperty.ι (AlgebraicGeometry.schemeSizeBelow B.cutoff))))) :
     BigSite .fppf S where
   cutoff := B.cutoff
   base_mem := hS
-  topology := BigFppfOver.topology B S hS
+  topology := AlgebraicGeometry.BigFppfOver.topology B S hS
   isSheaf := h
   chosen := Or.inr (Or.inr (Or.inl ⟨rfl, B, hS, rfl, HEq.rfl⟩))
 
 /-- The chosen big smooth site as a big site for adequate sheaves, given the sheaf condition
 of [Stacks, Tag 03DU]. -/
-public def BigSite.ofSmooth (B : BigSmoothSite.{u})
-    (S : Scheme.{u}) (hS : S.size < B.cutoff)
-    (h : Presheaf.IsSheaf (BigSmoothOver.topology B S hS)
+public def BigSite.ofSmooth (B : AlgebraicGeometry.BigSmoothSite.{u})
+    (S : Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff)
+    (h : Presheaf.IsSheaf (AlgebraicGeometry.BigSmoothOver.topology B S hS)
       (Stacks.Sites.structurePresheaf S
-        (Over.post (ObjectProperty.ι (schemeSizeBelow B.cutoff))))) :
+        (Over.post (ObjectProperty.ι (AlgebraicGeometry.schemeSizeBelow B.cutoff))))) :
     BigSite .smooth S where
   cutoff := B.cutoff
   base_mem := hS
-  topology := BigSmoothOver.topology B S hS
+  topology := AlgebraicGeometry.BigSmoothOver.topology B S hS
   isSheaf := h
   chosen := Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, B, hS, rfl, HEq.rfl⟩)))
 
 /-- The chosen big syntomic site as a big site for adequate sheaves, given the sheaf condition
 of [Stacks, Tag 03DU]. -/
-public def BigSite.ofSyntomic (B : BigSyntomicSite.{u})
+public def BigSite.ofSyntomic (B : AlgebraicGeometry.BigSyntomicSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S)
-    (h : Presheaf.IsSheaf (BigSyntomicOver.topology B S hS)
+    (h : Presheaf.IsSheaf (AlgebraicGeometry.BigSyntomicOver.topology B S hS)
       (Stacks.Sites.structurePresheaf S
-        (Over.post (ObjectProperty.ι (schemeSizeBelow B.cutoff))))) :
+        (Over.post (ObjectProperty.ι (AlgebraicGeometry.schemeSizeBelow B.cutoff))))) :
     BigSite .syntomic S where
   cutoff := B.cutoff
   base_mem := hS
-  topology := BigSyntomicOver.topology B S hS
+  topology := AlgebraicGeometry.BigSyntomicOver.topology B S hS
   isSheaf := h
   chosen := Or.inr (Or.inr (Or.inr (Or.inr ⟨rfl, B, hS, rfl, HEq.rfl⟩)))
 
@@ -218,17 +218,17 @@ public def BigSite.ofSyntomic (B : BigSyntomicSite.{u})
 
 /-- The canonical restriction of `Spec` to algebras whose spectra lie in the big site. -/
 @[implicit_reducible] public noncomputable def affineSpecOver
-    {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+    {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
     (A : CommRingCat.{u}) (f : Spec A ⟶ S) :
-    (AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff))ᵒᵖ ⥤
+    (AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff))ᵒᵖ ⥤
       B.category := by
-  let ι := AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)
-  let G : (AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff))ᵒᵖ ⥤
+  let ι := AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)
+  let G : (AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff))ᵒᵖ ⥤
       Over S :=
     ι.op ⋙ algSpec A ⋙ Over.map f
   refine {
     obj := fun X => Over.mk (ObjectProperty.homMk (G.obj X).hom :
-      (⟨(G.obj X).left, X.unop.property⟩ : SchemeBelow B.cutoff) ⟶
+      (⟨(G.obj X).left, X.unop.property⟩ : AlgebraicGeometry.SchemeBelow B.cutoff) ⟶
         ⟨S, B.base_mem⟩)
     map := fun {X Y} g => Over.homMk
       (ObjectProperty.homMk (G.map g).left) ?_
@@ -247,12 +247,12 @@ public def BigSite.ofSyntomic (B : BigSyntomicSite.{u})
 
 /-- The canonical scalar-ring map from each algebra to functions on its spectrum. -/
 public noncomputable def affineRingMap
-    {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+    {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
     (A : CommRingCat.{u}) (f : Spec A ⟶ S) :
     AdequateFunctor.algebraRingDiagramOn
-      (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) ⟶
+      (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) ⟶
     (affineSpecOver B A f).op ⋙ B.structureSheaf.obj := by
-  let ι := AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)
+  let ι := AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)
   refine { app := fun X => ?_, naturality := ?_ }
   · exact (forget₂ CommRingCat RingCat).map
       (Scheme.ΓSpecIso (CommRingCat.of (ι.obj X.unop.unop))).inv
@@ -270,7 +270,7 @@ public noncomputable def affineRingMap
 
 /-- The scalar identification with functions on an affine spectrum is an isomorphism. -/
 public instance affineRingMap_isIso
-    {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+    {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
     (A : CommRingCat.{u}) (f : Spec A ⟶ S) :
     IsIso (affineRingMap B A f) := by
   rw [NatTrans.isIso_iff_isIso_app]
@@ -278,48 +278,48 @@ public instance affineRingMap_isIso
   change IsIso ((forget₂ CommRingCat RingCat).map
     (Scheme.ΓSpecIso (CommRingCat.of
       ((AdequateFunctor.siteAlgebraInclusion A
-        (schemeSizeBelow B.cutoff)).obj X.unop.unop))).inv)
+        (AlgebraicGeometry.schemeSizeBelow B.cutoff)).obj X.unop.unop))).inv)
   infer_instance
 
 /-- The canonical module-valued functor of affine sections. -/
 @[implicit_reducible] public noncomputable def affineSectionFunctor
-    {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+    {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
     (F : SheafOfModules.{m} B.structureSheaf)
     (A : CommRingCat.{u}) (f : Spec A ⟶ S) :
     AdequateFunctor.ModuleValuedFunctorOn
-      (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) :=
+      (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :=
   (PresheafOfModules.pushforward (affineRingMap B A f)).obj F.val
 
 /-- The affine-section functor evaluates to sections on the spectrum. -/
 @[simp] public theorem affineSectionFunctor_obj
-    {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+    {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
     (F : SheafOfModules.{m} B.structureSheaf)
     (A : CommRingCat.{u}) (f : Spec A ⟶ S)
-    (X : (AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff))ᵒᵖᵒᵖ) :
+    (X : (AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff))ᵒᵖᵒᵖ) :
     (((affineSectionFunctor B F A f).obj X) : Type m) =
       ((F.val.obj ((affineSpecOver B A f).op.obj X)) : Type m) := rfl
 
 /-- Restriction of affine sections is the restriction map of the sheaf. -/
 @[simp] public theorem affineSectionFunctor_map
-    {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+    {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
     (F : SheafOfModules.{m} B.structureSheaf)
     (A : CommRingCat.{u}) (f : Spec A ⟶ S)
-    {X Y : (AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff))ᵒᵖᵒᵖ}
+    {X Y : (AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff))ᵒᵖᵒᵖ}
     (g : X ⟶ Y) (x : (affineSectionFunctor B F A f).obj X) :
     (affineSectionFunctor B F A f).map g x =
       F.val.map ((affineSpecOver B A f).op.map g) x := rfl
 
 /-- Adequacy of a sheaf of modules on the selected big site. -/
 @[stacks 06VG] public abbrev IsAdequate
-    {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+    {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
     (F : SheafOfModules.{m} B.structureSheaf) : Prop :=
   ∃ (I : Type (u + 1)) (A : I → CommRingCat.{u})
       (f : ∀ i, Spec (A i) ⟶ S),
-    (∀ i, coveringMorphismProperty τ (f i)) ∧
+    (∀ i, AlgebraicGeometry.coveringMorphismProperty τ (f i)) ∧
     ((⋃ i, Set.range (f i)) = Set.univ) ∧
-    (∀ i, schemeSizeBelow B.cutoff (Spec (A i)) ∧
+    (∀ i, AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (A i)) ∧
       AdequateFunctor.IsAdequate
-        (AdequateFunctor.siteAlgebraInclusion (A i) (schemeSizeBelow B.cutoff))
+        (AdequateFunctor.siteAlgebraInclusion (A i) (AlgebraicGeometry.schemeSizeBelow B.cutoff))
         (affineSectionFunctor B F (A i) (f i)))
 
 /-! ### The category of adequate modules -/
@@ -327,14 +327,14 @@ public instance affineRingMap_isIso
 /-- The category `Adeq(𝒪)` of adequate `𝒪`-modules on the selected big site: the strictly full
 subcategory of the sheaves of modules on the site cut out by adequacy. -/
 @[stacks 07AH] public abbrev adequate
-    {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S) :
+    {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S) :
     ObjectProperty (SheafOfModules.{m} B.structureSheaf) :=
   fun F ↦ IsAdequate B F
 
 /-- Adequacy is invariant under isomorphism of sheaves of modules, because the affine-section
 functors of isomorphic sheaves are isomorphic. -/
 public instance adequate_isClosedUnderIsomorphisms
-    {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S) :
+    {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S) :
     (adequate.{u, m} B).IsClosedUnderIsomorphisms where
   of_iso e hF := by
     obtain ⟨I, A, f, hcovering, hsurjective, h⟩ := hF

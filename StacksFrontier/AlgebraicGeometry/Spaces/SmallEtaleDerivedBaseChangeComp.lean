@@ -119,155 +119,155 @@ namespace AlgebraicGeometry.Space
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 section Square
 
-variable {X Y X' Y' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y')
+variable {X Y X' Y' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y')
   (g' : X' ⟶ X)
 
 /-- **The base change map attached to `φ : L(g')^*K ⟶ K'`**: the composite
 `Lg^*Rf_*K ⟶ Rf'_*L(g')^*K ⟶ Rf'_*K'` of the base change map of Stacks 07A7 with `Rf'_*φ`. -/
-def smallEtaleDerivedBaseChangeComp (w : g' ≫ f = f' ≫ g)
+def _root_.Stacks.AlgebraicGeometry.Space.smallEtaleDerivedBaseChangeComp (w : g' ≫ f = f' ≫ g)
     (K : _) (K' : _)
-    (φ : (smallEtaleDerivedModulePullback B S hS g').obj K ⟶ K') :
-    (smallEtaleDerivedModulePullback B S hS g).obj
-        ((derivedPushforward (X := smallEtaleRingedTopos B S hS _)
-          (Y := smallEtaleRingedTopos B S hS _) (smallEtaleRingedToposHom B S hS f)).obj K) ⟶
-      (derivedPushforward (X := smallEtaleRingedTopos B S hS _)
-        (Y := smallEtaleRingedTopos B S hS _) (smallEtaleRingedToposHom B S hS f')).obj K' :=
-  smallEtaleDerivedModuleBaseChangeMap B S hS f g f' g' w K ≫
-    (derivedPushforward (X := smallEtaleRingedTopos B S hS _)
-      (Y := smallEtaleRingedTopos B S hS _) (smallEtaleRingedToposHom B S hS f')).map φ
+    (φ : (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj K ⟶ K') :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g).obj
+        ((derivedPushforward (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS _)
+          (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS _) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).obj K) ⟶
+      (derivedPushforward (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS _)
+        (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS _) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f')).obj K' :=
+  Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleBaseChangeMap B S hS f g f' g' w K ≫
+    (derivedPushforward (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS _)
+      (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS _) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f')).map φ
 
 /-- At `K' = L(g')^*K` and `φ = 𝟙` the composite is the base change map of Stacks 07A7. -/
-theorem smallEtaleDerivedBaseChangeComp_id (w : g' ≫ f = f' ≫ g)
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleDerivedBaseChangeComp_id (w : g' ≫ f = f' ≫ g)
     (K : _) :
-    smallEtaleDerivedBaseChangeComp B S hS f g f' g' w K _ (𝟙 _) =
-      smallEtaleDerivedModuleBaseChangeMap B S hS f g f' g' w K := by
-  unfold smallEtaleDerivedBaseChangeComp
+    Stacks.AlgebraicGeometry.Space.smallEtaleDerivedBaseChangeComp B S hS f g f' g' w K _ (𝟙 _) =
+      Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleBaseChangeMap B S hS f g f' g' w K := by
+  unfold Stacks.AlgebraicGeometry.Space.smallEtaleDerivedBaseChangeComp
   rw [CategoryTheory.Functor.map_id, Category.comp_id]
 
 /-- **The invertibility of the composite only depends on `K`, `K'` and `φ` up to
 isomorphism**: for `e : K ≅ K₁`, `e' : K' ≅ K₁'` and `L(g')^*(e) ≫ φ₁ = φ ≫ e'`, the composite
 attached to `φ` is invertible if and only if the one attached to `φ₁` is. -/
-theorem isIso_smallEtaleDerivedBaseChangeComp_iff_of_iso (w : g' ≫ f = f' ≫ g) (K : _) (K' : _)
-    (φ : (smallEtaleDerivedModulePullback B S hS g').obj K ⟶ K') (K₁ : _) (K₁' : _)
-    (φ₁ : (smallEtaleDerivedModulePullback B S hS g').obj K₁ ⟶ K₁')
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_smallEtaleDerivedBaseChangeComp_iff_of_iso (w : g' ≫ f = f' ≫ g) (K : _) (K' : _)
+    (φ : (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj K ⟶ K') (K₁ : _) (K₁' : _)
+    (φ₁ : (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj K₁ ⟶ K₁')
     (e : K ≅ K₁) (e' : K' ≅ K₁')
-    (h : (smallEtaleDerivedModulePullback B S hS g').map e.hom ≫ φ₁ = φ ≫ e'.hom) :
-    IsIso (smallEtaleDerivedBaseChangeComp B S hS f g f' g' w K K' φ) ↔
-      IsIso (smallEtaleDerivedBaseChangeComp B S hS f g f' g' w K₁ K₁' φ₁) :=
+    (h : (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').map e.hom ≫ φ₁ = φ ≫ e'.hom) :
+    IsIso (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedBaseChangeComp B S hS f g f' g' w K K' φ) ↔
+      IsIso (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedBaseChangeComp B S hS f g f' g' w K₁ K₁' φ₁) :=
   Stacks.CategoryTheory.BaseChangeComp.isIso_comp_iff_of_iso
-    (derivedPushforward (X := smallEtaleRingedTopos B S hS _)
-      (Y := smallEtaleRingedTopos B S hS _) (smallEtaleRingedToposHom B S hS f))
-    (derivedPushforward (X := smallEtaleRingedTopos B S hS _)
-      (Y := smallEtaleRingedTopos B S hS _) (smallEtaleRingedToposHom B S hS f'))
-    (smallEtaleDerivedModulePullback B S hS g) (smallEtaleDerivedModulePullback B S hS g') e e'
-    (smallEtaleDerivedModuleBaseChangeMap B S hS f g f' g' w K)
-    (smallEtaleDerivedModuleBaseChangeMap B S hS f g f' g' w K₁) φ φ₁
-    (smallEtaleDerivedModuleBaseChangeMap_naturality B S hS f g f' g' w e.hom) h
+    (derivedPushforward (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS _)
+      (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS _) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f))
+    (derivedPushforward (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS _)
+      (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS _) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f'))
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g) (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g') e e'
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleBaseChangeMap B S hS f g f' g' w K)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleBaseChangeMap B S hS f g f' g' w K₁) φ φ₁
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleBaseChangeMap_naturality B S hS f g f' g' w e.hom) h
 
 end Square
 
 section Horizontal
 
-variable {X X' X'' Y Y' Y'' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (f' : X' ⟶ Y')
+variable {X X' X'' Y Y' Y'' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) (f' : X' ⟶ Y')
   (f'' : X'' ⟶ Y'') (g' : X' ⟶ X) (g'' : X'' ⟶ X') (g : Y' ⟶ Y) (h : Y'' ⟶ Y')
 
 /-- **The composite is compatible with horizontal pasting.** For a second square
 `g'' ≫ f' = f'' ≫ h`, the pullback along `h` of the composite attached to `φ`, followed by the
 base change map of the second square at `K'`, is the composite for the outer rectangle attached
 to `L(g'')^*φ`. -/
-theorem smallEtaleDerivedBaseChangeComp_horizontal (w : g' ≫ f = f' ≫ g)
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleDerivedBaseChangeComp_horizontal (w : g' ≫ f = f' ≫ g)
     (w' : g'' ≫ f' = f'' ≫ h)
     (K : _) (K' : _)
-    (φ : (smallEtaleDerivedModulePullback B S hS g').obj K ⟶ K') :
-    (smallEtaleDerivedModulePullbackCompIso B S hS h g).inv.app
-          ((derivedPushforward (X := smallEtaleRingedTopos B S hS _)
-            (Y := smallEtaleRingedTopos B S hS _) (smallEtaleRingedToposHom B S hS f)).obj K) ≫
-        (smallEtaleDerivedModulePullback B S hS h).map
-          (smallEtaleDerivedBaseChangeComp B S hS f g f' g' w K K' φ) ≫
-        smallEtaleDerivedModuleBaseChangeMap B S hS f' h f'' g'' w' K' =
-      smallEtaleDerivedBaseChangeComp B S hS f (h ≫ g) f'' (g'' ≫ g')
-        (comp_rectangle_smallEtaleDerivedBaseChange B S hS f f' f'' g' g'' g h w w') K
-        ((smallEtaleDerivedModulePullback B S hS g'').obj K')
-        ((smallEtaleDerivedModulePullbackCompIso B S hS g'' g').inv.app K ≫
-          (smallEtaleDerivedModulePullback B S hS g'').map φ) := by
+    (φ : (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj K ⟶ K') :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS h g).inv.app
+          ((derivedPushforward (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS _)
+            (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS _) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).obj K) ≫
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS h).map
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedBaseChangeComp B S hS f g f' g' w K K' φ) ≫
+        Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleBaseChangeMap B S hS f' h f'' g'' w' K' =
+      Stacks.AlgebraicGeometry.Space.smallEtaleDerivedBaseChangeComp B S hS f (h ≫ g) f'' (g'' ≫ g')
+        (Stacks.AlgebraicGeometry.Space.comp_rectangle_smallEtaleDerivedBaseChange B S hS f f' f'' g' g'' g h w w') K
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g'').obj K')
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS g'' g').inv.app K ≫
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g'').map φ) := by
   exact Stacks.CategoryTheory.BaseChangeComp.comp_horizontal
-    (smallEtaleDerivedModulePullback B S hS h)
-    (derivedPushforward (X := smallEtaleRingedTopos B S hS _)
-      (Y := smallEtaleRingedTopos B S hS _) (smallEtaleRingedToposHom B S hS f'))
-    (derivedPushforward (X := smallEtaleRingedTopos B S hS _)
-      (Y := smallEtaleRingedTopos B S hS _) (smallEtaleRingedToposHom B S hS f''))
-    (smallEtaleDerivedModulePullback B S hS g'') _
-    (smallEtaleDerivedModuleBaseChangeMap B S hS f g f' g' w K) _ _
-    ((smallEtaleDerivedModulePullbackCompIso B S hS g'' g').app K) _ φ
-    (smallEtaleDerivedBaseChangeMap_horizontal B S hS f f' f'' g' g'' g h w w' K)
-    (smallEtaleDerivedModuleBaseChangeMap_naturality B S hS f' h f'' g'' w' φ)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS h)
+    (derivedPushforward (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS _)
+      (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS _) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f'))
+    (derivedPushforward (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS _)
+      (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS _) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f''))
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g'') _
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleBaseChangeMap B S hS f g f' g' w K) _ _
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS g'' g').app K) _ φ
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedBaseChangeMap_horizontal B S hS f f' f'' g' g'' g h w w' K)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleBaseChangeMap_naturality B S hS f' h f'' g'' w' φ)
 
 /-- **Pasting along a square with invertible base change map.** If the base change map of the
 first square `g' ≫ f = f' ≫ g` at `K` is invertible, then the composite for the outer rectangle
 attached to `ψ` is invertible as soon as the composite for the second square at `L(g')^*K`
 attached to the corresponding map is. -/
-theorem isIso_smallEtaleDerivedBaseChangeComp_rectangle (w : g' ≫ f = f' ≫ g)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_smallEtaleDerivedBaseChangeComp_rectangle (w : g' ≫ f = f' ≫ g)
     (w' : g'' ≫ f' = f'' ≫ h) (K : _)
-    (hBC : IsIso (smallEtaleDerivedModuleBaseChangeMap B S hS f g f' g' w K)) (K'' : _)
-    (ψ : (smallEtaleDerivedModulePullback B S hS (g'' ≫ g')).obj K ⟶ K'')
-    (hψ : IsIso (smallEtaleDerivedBaseChangeComp B S hS f' h f'' g'' w'
-      ((smallEtaleDerivedModulePullback B S hS g').obj K) K''
-      ((smallEtaleDerivedModulePullbackCompIso B S hS g'' g').hom.app K ≫ ψ))) :
-    IsIso (smallEtaleDerivedBaseChangeComp B S hS f (h ≫ g) f'' (g'' ≫ g')
-      (comp_rectangle_smallEtaleDerivedBaseChange B S hS f f' f'' g' g'' g h w w') K K'' ψ) :=
+    (hBC : IsIso (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleBaseChangeMap B S hS f g f' g' w K)) (K'' : _)
+    (ψ : (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS (g'' ≫ g')).obj K ⟶ K'')
+    (hψ : IsIso (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedBaseChangeComp B S hS f' h f'' g'' w'
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj K) K''
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS g'' g').hom.app K ≫ ψ))) :
+    IsIso (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedBaseChangeComp B S hS f (h ≫ g) f'' (g'' ≫ g')
+      (Stacks.AlgebraicGeometry.Space.comp_rectangle_smallEtaleDerivedBaseChange B S hS f f' f'' g' g'' g h w w') K K'' ψ) :=
   Stacks.CategoryTheory.BaseChangeComp.isIso_comp_of_isIso_horizontal
-    (smallEtaleDerivedModulePullback B S hS h)
-    (derivedPushforward (X := smallEtaleRingedTopos B S hS _)
-      (Y := smallEtaleRingedTopos B S hS _) (smallEtaleRingedToposHom B S hS f'))
-    (derivedPushforward (X := smallEtaleRingedTopos B S hS _)
-      (Y := smallEtaleRingedTopos B S hS _) (smallEtaleRingedToposHom B S hS f''))
-    (smallEtaleDerivedModulePullback B S hS g'') _
-    (smallEtaleDerivedModuleBaseChangeMap B S hS f g f' g' w K) _
-    ((smallEtaleDerivedModulePullbackCompIso B S hS g'' g').app K) _ ψ
-    (smallEtaleDerivedBaseChangeMap_horizontal B S hS f f' f'' g' g'' g h w w' K)
-    (Iso.isIso_inv ((smallEtaleDerivedModulePullbackCompIso B S hS h g).app _)) hBC hψ
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS h)
+    (derivedPushforward (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS _)
+      (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS _) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f'))
+    (derivedPushforward (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS _)
+      (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS _) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f''))
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g'') _
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleBaseChangeMap B S hS f g f' g' w K) _
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS g'' g').app K) _ ψ
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedBaseChangeMap_horizontal B S hS f f' f'' g' g'' g h w w' K)
+    (Iso.isIso_inv ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS h g).app _)) hBC hψ
 
 end Horizontal
 
 section Local
 
-variable {X Y X' Y' : AlgebraicSpaces B S hS} {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'}
+variable {X Y X' Y' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'}
   {g' : X' ⟶ X}
 
 /-- **The invertibility of the composite is étale local on `Y'`.** If, for every affine étale
 chart `V` of `Y'` with base change `X'_V ⟶ X'`, the composite for the outer rectangle attached to
 the restriction of `φ` to `X'_V` is invertible, then so is the composite attached to `φ`. -/
-theorem isIso_smallEtaleDerivedBaseChangeComp_of_chart (w : g' ≫ f = f' ≫ g)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_smallEtaleDerivedBaseChangeComp_of_chart (w : g' ≫ f = f' ≫ g)
     (K : _) (K' : _)
-    (φ : (smallEtaleDerivedModulePullback B S hS g').obj K ⟶ K')
-    (h : ∀ V : SmallEtale B S hS Y'.obj, IsAffineChart B S hS Y'.obj V →
-      IsIso (smallEtaleDerivedBaseChangeComp B S hS f (chartToSpace B S hS Y' V ≫ g)
-        (chartBaseChangeProjection B S hS f' V) (chartBaseChangeInclusion B S hS f' V ≫ g')
-        (comp_rectangle_smallEtaleDerivedBaseChange B S hS f f' _ g' _ g _ w
-          (isPullback_chartBaseChangeInclusion B S hS f' V).w) K
-        ((smallEtaleDerivedModulePullback B S hS (chartBaseChangeInclusion B S hS f' V)).obj K')
-        ((smallEtaleDerivedModulePullbackCompIso B S hS
-            (chartBaseChangeInclusion B S hS f' V) g').inv.app K ≫
-          (smallEtaleDerivedModulePullback B S hS (chartBaseChangeInclusion B S hS f' V)).map
+    (φ : (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').obj K ⟶ K')
+    (h : ∀ V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y'.obj, Stacks.AlgebraicGeometry.Space.IsAffineChart B S hS Y'.obj V →
+      IsIso (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedBaseChangeComp B S hS f (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS Y' V ≫ g)
+        (Stacks.AlgebraicGeometry.Space.chartBaseChangeProjection B S hS f' V) (Stacks.AlgebraicGeometry.Space.chartBaseChangeInclusion B S hS f' V ≫ g')
+        (Stacks.AlgebraicGeometry.Space.comp_rectangle_smallEtaleDerivedBaseChange B S hS f f' _ g' _ g _ w
+          (Stacks.AlgebraicGeometry.Space.isPullback_chartBaseChangeInclusion B S hS f' V).w) K
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS (Stacks.AlgebraicGeometry.Space.chartBaseChangeInclusion B S hS f' V)).obj K')
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS
+            (Stacks.AlgebraicGeometry.Space.chartBaseChangeInclusion B S hS f' V) g').inv.app K ≫
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS (Stacks.AlgebraicGeometry.Space.chartBaseChangeInclusion B S hS f' V)).map
             φ))) :
-    IsIso (smallEtaleDerivedBaseChangeComp B S hS f g f' g' w K K' φ) := by
-  refine isIso_of_isIso_smallEtaleDerivedModulePullback_chartToSpace B S hS
-    (SmallEtale.coversTop_affineCharts B S hS Y'.obj) _ fun V => ?_
-  have sq := isPullback_chartBaseChangeInclusion B S hS f' V.val
-  have hBC := isIso_smallEtaleDerivedBaseChangeMap_of_isEtale B S hS f'
-    (chartToSpace B S hS Y' V.val) (chartBaseChangeProjection B S hS f' V.val)
-    (chartBaseChangeInclusion B S hS f' V.val) sq (isEtale_chartToSpace B S hS Y' V.val)
-    (relativelyRepresentable_chartToSpace B S hS Y' V.val) K'
-  have hE := smallEtaleDerivedBaseChangeComp_horizontal B S hS f f'
-    (chartBaseChangeProjection B S hS f' V.val) g' (chartBaseChangeInclusion B S hS f' V.val) g
-    (chartToSpace B S hS Y' V.val) w sq.w K K' φ
+    IsIso (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedBaseChangeComp B S hS f g f' g' w K K' φ) := by
+  refine Stacks.AlgebraicGeometry.Space.isIso_of_isIso_smallEtaleDerivedModulePullback_chartToSpace B S hS
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.coversTop_affineCharts B S hS Y'.obj) _ fun V => ?_
+  have sq := Stacks.AlgebraicGeometry.Space.isPullback_chartBaseChangeInclusion B S hS f' V.val
+  have hBC := Stacks.AlgebraicGeometry.Space.isIso_smallEtaleDerivedBaseChangeMap_of_isEtale B S hS f'
+    (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS Y' V.val) (Stacks.AlgebraicGeometry.Space.chartBaseChangeProjection B S hS f' V.val)
+    (Stacks.AlgebraicGeometry.Space.chartBaseChangeInclusion B S hS f' V.val) sq (Stacks.AlgebraicGeometry.Space.isEtale_chartToSpace B S hS Y' V.val)
+    (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_chartToSpace B S hS Y' V.val) K'
+  have hE := Stacks.AlgebraicGeometry.Space.smallEtaleDerivedBaseChangeComp_horizontal B S hS f f'
+    (Stacks.AlgebraicGeometry.Space.chartBaseChangeProjection B S hS f' V.val) g' (Stacks.AlgebraicGeometry.Space.chartBaseChangeInclusion B S hS f' V.val) g
+    (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS Y' V.val) w sq.w K K' φ
   exact Stacks.CategoryTheory.BaseChangeComp.isIso_map_of_isIso_comp _ _ _ _
-    (Iso.isIso_inv ((smallEtaleDerivedModulePullbackCompIso B S hS
-      (chartToSpace B S hS Y' V.val) g).app _)) hBC hE (h V.val V.property)
+    (Iso.isIso_inv ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS
+      (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS Y' V.val) g).app _)) hBC hE (h V.val V.property)
 
 end Local
 

@@ -32,12 +32,12 @@ with no compatible `ℓ`-adic representation.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Polynomial Stacks.Adeles Stacks.Adeles.GlobalFunctionField
-open AlgebraicGeometry.ModuliEllipticCurves.Weierstrass IntermediateField
+open _root_.Stacks.AlgebraicGeometry.ModuliEllipticCurves.Weierstrass IntermediateField
 
 namespace Stacks.Drinfeld.SupersingularCurve
 
 /-- The function field of `Spec R` is any fraction field of `R`. -/
-public def _root_.AlgebraicGeometry.specFunctionFieldEquiv (R : CommRingCat.{0}) [IsDomain R]
+public def _root_.Stacks.AlgebraicGeometry.specFunctionFieldEquiv (R : CommRingCat.{0}) [IsDomain R]
     (L : Type) [Field L] [Algebra R L] [IsFractionRing R L] : (Spec R).functionField ≃+* L :=
   (IsLocalization.algEquiv (nonZeroDivisors R) (Spec R).functionField L).toRingEquiv
 
@@ -46,7 +46,7 @@ public def _root_.AlgebraicGeometry.specFunctionFieldEquiv (R : CommRingCat.{0})
 /-- **`𝔽₂` is algebraically closed in `K`.** An element of `K` integral over `𝔽₂` lies in `𝔽₂`:
 it is a root of unity or zero, hence integral at every place, hence in `L(0) ⊆ L(2∞) = 𝔽₂ + 𝔽₂ x`,
 and it has no pole at infinity. -/
-public theorem eq_algebraMap_of_isIntegral {z : K} (hz : IsIntegral (ZMod 2) z) :
+public theorem eq_algebraMap_of_isIntegral {z : K} (hz : _root_.IsIntegral (ZMod 2) z) :
     ∃ c : ZMod 2, z = algebraMap (ZMod 2) K c := by
   classical
   have := IntermediateField.adjoin.finiteDimensional hz
@@ -85,7 +85,7 @@ public theorem separableClosure_eq_bot_of_ringEquiv {L : Type*} [Field L] [Algeb
     (e : L ≃+* K) : separableClosure (ZMod 2) L = ⊥ := by
   rw [eq_bot_iff]
   intro z hz
-  have hint : IsIntegral (ZMod 2) z := (mem_separableClosure_iff.1 hz).isIntegral
+  have hint : _root_.IsIntegral (ZMod 2) z := (mem_separableClosure_iff.1 hz).isIntegral
   let eA : L →ₐ[ZMod 2] K :=
     { e.toRingHom with
       commutes' := fun r => RingHom.congr_fun
@@ -112,9 +112,9 @@ public abbrev X₀ : Scheme.{0} := projOf W₀
 /-- The structure morphism `X₀ → Spec 𝔽₂`. -/
 public abbrev f₀ : X₀ ⟶ Spec (.of (ZMod 2)) := projectionOf W₀
 
-public instance instIsCurveF₀ : IsCurve (ZMod 2) f₀ := isCurve_projectionOf W₀
+public instance instIsCurveF₀ : AlgebraicGeometry.IsCurve (ZMod 2) f₀ := isCurve_projectionOf W₀
 
-public instance instIsIntegralX₀ : IsIntegral X₀ := instIsCurveF₀.toIsVariety.toIsIntegral
+public instance instIsIntegralX₀ : AlgebraicGeometry.IsIntegral X₀ := instIsCurveF₀.toIsVariety.toIsIntegral
 
 public instance instSmoothF₀ : Smooth f₀ :=
   haveI := smoothOfRelativeDimension_projectionOf_of_isElliptic W₀
@@ -141,11 +141,11 @@ public theorem coordHom_mk_C (p : (ZMod 2)[X]) :
     coordHom (AdjoinRoot.mk W₀.toAffine.polynomial (C p)) = aeval x p := by
   rw [AdjoinRoot.mk_C, coordHom, AdjoinRoot.lift_of]; rfl
 
-public theorem coordHom_mk_Y : coordHom (AdjoinRoot.mk W₀.toAffine.polynomial X) = y := by
+public theorem coordHom_mk_Y : coordHom (AdjoinRoot.mk W₀.toAffine.polynomial Polynomial.X) = y := by
   rw [← AdjoinRoot.root, coordHom, AdjoinRoot.lift_root]
 
 public theorem coordHom_smul_basis (p q : (ZMod 2)[X]) :
-    coordHom (p • (1 : CR) + q • WeierstrassCurve.Affine.CoordinateRing.mk W₀.toAffine X) =
+    coordHom (p • (1 : CR) + q • WeierstrassCurve.Affine.CoordinateRing.mk W₀.toAffine Polynomial.X) =
       aeval x p + aeval x q * y := by
   rw [WeierstrassCurve.Affine.CoordinateRing.smul, WeierstrassCurve.Affine.CoordinateRing.smul,
     map_add, map_mul, map_mul, map_one, mul_one, coordHom_mk_C, coordHom_mk_C, coordHom_mk_Y]
@@ -178,9 +178,9 @@ public theorem isFractionRing_CR : IsFractionRing (CommRingCat.of CR) K := by
   have h1 := aeval_ne_zero (nonZeroDivisors.ne_zero ha2)
   have h2 := aeval_ne_zero (nonZeroDivisors.ne_zero hb2)
   refine ⟨(a1 * b2) • (1 : CR) +
-      (b1 * a2) • WeierstrassCurve.Affine.CoordinateRing.mk W₀.toAffine X,
+      (b1 * a2) • WeierstrassCurve.Affine.CoordinateRing.mk W₀.toAffine Polynomial.X,
     (a2 * b2) • (1 : CR) +
-      (0 : (ZMod 2)[X]) • WeierstrassCurve.Affine.CoordinateRing.mk W₀.toAffine X,
+      (0 : (ZMod 2)[X]) • WeierstrassCurve.Affine.CoordinateRing.mk W₀.toAffine Polynomial.X,
     ?_⟩
   change _ = coordHom _ / coordHom _
   simp only [coordHom_smul_basis, map_div₀, ofR_algebraMap]
@@ -193,18 +193,18 @@ public instance : IsDominant (chartZ W₀) :=
 /-- **The function field of `X₀` is `K`.** -/
 public def functionFieldEquiv : K ≃+* X₀.functionField :=
   ((Stacks.Chow.functionFieldEquiv_openImmersion (chartZ W₀)).trans
-    (@specFunctionFieldEquiv (CommRingCat.of CR) _ K _ algebraCR isFractionRing_CR)).symm
+    (@AlgebraicGeometry.specFunctionFieldEquiv (CommRingCat.of CR) _ K _ algebraCR isFractionRing_CR)).symm
 
 /-- **`X₀` is geometrically irreducible over `𝔽₂`** (Stacks 054Q: `𝔽₂` is separably closed in
 the function field). -/
-public instance instGeometricallyIrreducibleF₀ : GeometricallyIrreducible f₀ := by
+public instance instGeometricallyIrreducibleF₀ : AlgebraicGeometry.GeometricallyIrreducible f₀ := by
   let : Algebra (ZMod 2) (X₀.residueField (genericPoint X₀)) :=
     ((Scheme.ΓSpecIso (.of (ZMod 2))).inv ≫ f₀.appTop ≫
       X₀.Γevaluation (genericPoint X₀)).hom.toAlgebra
-  exact ((geometricallyIrreducible_tfae_functionField (ZMod 2) X₀ f₀ (genericPoint X₀)
+  exact ((AlgebraicGeometry.geometricallyIrreducible_tfae_functionField (ZMod 2) X₀ f₀ (genericPoint X₀)
     (genericPoint_spec X₀)).out 1 3).2
       (separableClosure_eq_bot_of_ringEquiv
-        ((genericResidueEquiv X₀).symm.trans functionFieldEquiv.symm))
+        ((AlgebraicGeometry.genericResidueEquiv X₀).symm.trans functionFieldEquiv.symm))
 
 /-! ### The counterexample -/
 
@@ -225,15 +225,15 @@ eigenvalues `u_v` are units of `Z̄₂`, as Theorem 03VT requires, and yet no co
 `u_v = q_v⁻¹ det ρ(F_v)`. Theorem 03VT is therefore registered with the hypothesis `ℓ ≠ p`, which
 its source (Drinfeld, for `ℓ ≠ p`) uses. -/
 public theorem exists_eigenform_not_isFrobeniusCompatible :
-    IsIntegral X₀ ∧ ConnectedSpace X₀ ∧ IsCurve (ZMod 2) f₀ ∧ Smooth f₀ ∧ IsProper f₀ ∧
-      GeometricallyIrreducible f₀ ∧
-      ∀ (base : GeometricPoint X₀) (Ω : Type) [Field Ω] [Algebra ℚ_[2] Ω] [IsAlgClosure ℚ_[2] Ω]
+    AlgebraicGeometry.IsIntegral X₀ ∧ ConnectedSpace X₀ ∧ AlgebraicGeometry.IsCurve (ZMod 2) f₀ ∧ Smooth f₀ ∧ IsProper f₀ ∧
+      AlgebraicGeometry.GeometricallyIrreducible f₀ ∧
+      ∀ (base : AlgebraicGeometry.GeometricPoint X₀) (Ω : Type) [Field Ω] [Algebra ℚ_[2] Ω] [IsAlgClosure ℚ_[2] Ω]
         [Algebra ℤ_[2] Ω] [IsScalarTower ℤ_[2] ℚ_[2] Ω],
         ∃ (φ : GL (Fin 2) (AdeleRing X₀.functionField) → Ω) (t u : Place X₀.functionField → Ω),
           IsEigenform φ t u ∧
           (∀ v, ∃ w : (integralClosure ℤ_[2] Ω)ˣ, ((w : integralClosure ℤ_[2] Ω) : Ω) = u v) ∧
           ∀ (E : TopologicalFieldExtension ℚ_[2]) (j : E.carrier →ₐ[ℚ_[2]] Ω)
-            (ρ : EtaleFundamentalGroup X₀ base →* GL (Fin 2) E.carrier),
+            (ρ : AlgebraicGeometry.EtaleFundamentalGroup X₀ base →* GL (Fin 2) E.carrier),
             Continuous (fun g => (ρ g : Matrix (Fin 2) (Fin 2) E.carrier)) →
               ¬ IsFrobeniusCompatible base ρ j.toRingHom t u := by
   refine ⟨inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,

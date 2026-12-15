@@ -56,19 +56,19 @@ theorem isIso_restrictComponent_surjection [IsIso 𝒩.surjection]
     (k : _root_.ConnectedComponents Z) : IsIso (𝒩.restrictComponent k).surjection := by
   have Φ := Comparison.ofBaseChange (isPullback_componentPiece i k) 𝒩
   have hc := Stacks.Immersion.isIso_immersionConormalSheafMap_of_flat (componentPiece i k) i
-    (Z.connectedComponentOpens k).ι (componentAmbient i k).ι (isPullback_componentPiece i k)
+    ((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι (componentAmbient i k).ι (isPullback_componentPiece i k)
   have : (𝒩.restrictComponent k).surjection = inv Φ.map ≫
-      ((Scheme.Modules.pullback (Z.connectedComponentOpens k).ι).map 𝒩.surjection ≫
+      ((Scheme.Modules.pullback ((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι).map 𝒩.surjection ≫
         Stacks.Immersion.immersionConormalSheafMap (componentPiece i k) i
-          (Z.connectedComponentOpens k).ι (componentAmbient i k).ι
+          ((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι (componentAmbient i k).ι
           (Stacks.Immersion.toShHom_square (isPullback_componentPiece i k).w)) := by
     rw [← Φ.comm]
     exact (IsIso.inv_hom_id_assoc Φ.map _).symm
   rw [this]
   exact Iso.isIso_hom ((asIso Φ.map).symm ≪≫
-    (Scheme.Modules.pullback (Z.connectedComponentOpens k).ι).mapIso (asIso 𝒩.surjection) ≪≫
+    (Scheme.Modules.pullback ((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι).mapIso (asIso 𝒩.surjection) ≪≫
     @asIso _ _ _ _ (Stacks.Immersion.immersionConormalSheafMap (componentPiece i k) i
-      (Z.connectedComponentOpens k).ι (componentAmbient i k).ι
+      ((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι (componentAmbient i k).ι
       (Stacks.Immersion.toShHom_square (isPullback_componentPiece i k).w)) hc)
 
 /-- The immersion `Z_k ⟶ W_k` of a connected component of a regularly embedded closed subscheme is
@@ -109,18 +109,18 @@ of rank `r_k` on `Z_k`: if `dim_δ(A) ≤ n` and `dim_δ(Z_k) ≤ n - r_k`, the 
 theorem completedClass_rank_cap_fundamentalChowClass (k : _root_.ConnectedComponents Z) (n : ℤ)
     (hA : haveI := LocallyOfFiniteType.isLocallyNoetherian sX
       schemeDeltaDimension C
-        ((X.connectedComponentOpens (i.continuous.connectedComponentsMap k)).ι ≫ sX) ≤
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens X (i.continuous.connectedComponentsMap k))).ι ≫ sX) ≤
           (n : EInt))
     (hZk : haveI := LocallyOfFiniteType.isLocallyNoetherian sZ
-      schemeDeltaDimension C ((Z.connectedComponentOpens k).ι ≫ sZ) ≤
+      schemeDeltaDimension C (((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι ≫ sZ) ≤
         ((n - 𝒩.componentRank k : ℤ) : EInt)) :
     haveI := LocallyOfFiniteType.isLocallyNoetherian sZ
     haveI := LocallyOfFiniteType.isLocallyNoetherian sX
     (𝒩.completedClass C sX sZ hZ k (𝒩.componentRank k)).cap (𝟙 _) n
         (fundamentalChowClass C
-          (𝟙 _ ≫ ((X.connectedComponentOpens (i.continuous.connectedComponentsMap k)).ι ≫ sX)) n) =
-      fundamentalChowClass C (pullback.fst (i.resConnectedComponent k) (𝟙 _) ≫
-        ((Z.connectedComponentOpens k).ι ≫ sZ)) (n - 𝒩.componentRank k) := by
+          (𝟙 _ ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens X (i.continuous.connectedComponentsMap k))).ι ≫ sX)) n) =
+      fundamentalChowClass C (pullback.fst ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent i k)) (𝟙 _) ≫
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι ≫ sZ)) (n - 𝒩.componentRank k) := by
   have := LocallyOfFiniteType.isLocallyNoetherian sZ
   have := LocallyOfFiniteType.isLocallyNoetherian sX
   have hentry : 𝒩.completedClass C sX sZ hZ k (𝒩.componentRank k) =
@@ -131,35 +131,35 @@ theorem completedClass_rank_cap_fundamentalChowClass (k : _root_.ConnectedCompon
     exact (restriction_completedBivariantSequence C _ sZ sX i hZ _ _ _ _ _ k).symm
   rw [hentry]
   have h1 := chowGroupRestrict_bivariantPieceRestrictionCap_shrink C (gysinSystemOfInvertible C)
-    sZ sX i hZ (𝒩.componentRank k) Z.connectedComponentOpens X.connectedComponentOpens
-    i.continuous.connectedComponentsMap i.connectedComponentOpens_le_preimage
+    sZ sX i hZ (𝒩.componentRank k) (AlgebraicGeometry.Scheme.connectedComponentOpens Z) (AlgebraicGeometry.Scheme.connectedComponentOpens X)
+    i.continuous.connectedComponentsMap (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage i)
     (componentAmbient i) id (le_preimage_componentAmbient i) k (𝟙 _)
     (𝒩.degreeClass C sX sZ hZ (𝒩.componentRank k)) n
     (fundamentalChowClass C
-      (𝟙 _ ≫ ((X.connectedComponentOpens (i.continuous.connectedComponentsMap k)).ι ≫ sX)) n)
+      (𝟙 _ ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens X (i.continuous.connectedComponentsMap k))).ι ≫ sX)) n)
   rw [chowGroupRestrict_fundamentalChowClass C _ _ _ _ n
       ((schemeDeltaDimension_congr C (Category.id_comp _)).trans_le hA),
     chowGroupCongr_fundamentalChowClass, ← 𝒩.componentFamily_cap, 𝒩.componentFamily_rank] at h1
   have := 𝒩.isIso_restrictComponent_surjection k
-  have : IsLocallyNoetherian (Z.connectedComponentOpens k : Scheme.{u}) :=
-    LocallyOfFiniteType.isLocallyNoetherian ((Z.connectedComponentOpens k).ι ≫ sZ)
-  have hst : IsIso (shrinkTest X.connectedComponentOpens i.continuous.connectedComponentsMap
+  have : IsLocallyNoetherian ((AlgebraicGeometry.Scheme.connectedComponentOpens Z k) : Scheme.{u}) :=
+    LocallyOfFiniteType.isLocallyNoetherian (((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι ≫ sZ)
+  have hst : IsIso (shrinkTest (AlgebraicGeometry.Scheme.connectedComponentOpens X) i.continuous.connectedComponentsMap
       (componentAmbient i) id k (𝟙 _)) := by
     rw [isIso_iff_isOpenImmersion_and_surjective]
     refine ⟨by unfold shrinkTest; infer_instance, ⟨fun w => ?_⟩⟩
-    let a : (X.connectedComponentOpens (i.continuous.connectedComponentsMap k) : Scheme.{u}) :=
+    let a : ((AlgebraicGeometry.Scheme.connectedComponentOpens X (i.continuous.connectedComponentsMap k)) : Scheme.{u}) :=
       ⟨(componentAmbient i k).ι w, componentAmbient_le i k w.property⟩
-    have hmem : a ∈ shrinkOpens X.connectedComponentOpens i.continuous.connectedComponentsMap
+    have hmem : a ∈ shrinkOpens (AlgebraicGeometry.Scheme.connectedComponentOpens X) i.continuous.connectedComponentsMap
         (componentAmbient i) id k (𝟙 _) := w.property
     refine ⟨⟨a, hmem⟩, ?_⟩
     apply (componentAmbient i (id k)).ι.isOpenEmbedding.injective
     exact (Scheme.Hom.comp_apply _ _ _).symm.trans (congrArg (fun φ => φ.base ⟨a, hmem⟩)
-      (shrinkTest_comp_ι X.connectedComponentOpens i.continuous.connectedComponentsMap
+      (shrinkTest_comp_ι (AlgebraicGeometry.Scheme.connectedComponentOpens X) i.continuous.connectedComponentsMap
         (componentAmbient i) id k (𝟙 _)))
   have hW : schemeDeltaDimension C ((componentAmbient i k).ι ≫ sX) ≤ (n : EInt) :=
     (schemeDeltaDimension_congr C (by rw [← Category.assoc, Scheme.homOfLE_ι])).trans_le
       (Stacks.Chow.schemeDeltaDimension_comp_isOpenImmersion_le C
-        ((X.connectedComponentOpens (i.continuous.connectedComponentsMap k)).ι ≫ sX)
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens X (i.continuous.connectedComponentsMap k))).ι ≫ sX)
         (X.homOfLE (componentAmbient_le i k)) hA)
   replace h1 := h1.trans (virtualNormalClass_cap_fundamentalChowClass_of_isIso_surjection_of_isIso
     (𝒩.restrictComponent k) (isQuasiRegularImmersion_of_isH1RegularImmersion _
@@ -167,29 +167,29 @@ theorem completedClass_rank_cap_fundamentalChowClass (k : _root_.ConnectedCompon
         (isKoszulRegularImmersion_of_isRegularImmersion _
           (isRegularImmersion_componentPiece hi k))))
     C ((componentAmbient i k).ι ≫ sX)
-    ((Z.connectedComponentOpens k).ι ≫ sZ)
+    (((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι ≫ sZ)
     (baseChange_structure (isPullback_componentPiece i k) C sX sZ hZ) (𝒩.componentRank k)
-    (shrinkTest X.connectedComponentOpens i.continuous.connectedComponentsMap
+    (shrinkTest (AlgebraicGeometry.Scheme.connectedComponentOpens X) i.continuous.connectedComponentsMap
       (componentAmbient i) id k (𝟙 _)) n hW hZk)
-  have hdimT : schemeDeltaDimension C (pullback.fst (pieceMap i Z.connectedComponentOpens
-      X.connectedComponentOpens i.continuous.connectedComponentsMap
-      i.connectedComponentOpens_le_preimage k) (𝟙 _) ≫ ((Z.connectedComponentOpens k).ι ≫ sZ)) ≤
+  have hdimT : schemeDeltaDimension C (pullback.fst (pieceMap i (AlgebraicGeometry.Scheme.connectedComponentOpens Z)
+      (AlgebraicGeometry.Scheme.connectedComponentOpens X) i.continuous.connectedComponentsMap
+      (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage i) k) (𝟙 _) ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι ≫ sZ)) ≤
       ((n - 𝒩.componentRank k : ℤ) : EInt) :=
     (schemeDeltaDimension_comp_iso C (asIso (pullback.fst _ (𝟙 _))) _).trans_le hZk
   have hF := chowGroupRestrict_fundamentalChowClass C _ _ (shrinkComparison i
-    Z.connectedComponentOpens X.connectedComponentOpens i.continuous.connectedComponentsMap
-    i.connectedComponentOpens_le_preimage (componentAmbient i) id (le_preimage_componentAmbient i)
-    k (𝟙 _)) (shrinkComparison_comp_structure C sZ i Z.connectedComponentOpens
-    X.connectedComponentOpens i.continuous.connectedComponentsMap
-    i.connectedComponentOpens_le_preimage (componentAmbient i) id (le_preimage_componentAmbient i)
+    (AlgebraicGeometry.Scheme.connectedComponentOpens Z) (AlgebraicGeometry.Scheme.connectedComponentOpens X) i.continuous.connectedComponentsMap
+    (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage i) (componentAmbient i) id (le_preimage_componentAmbient i)
+    k (𝟙 _)) (shrinkComparison_comp_structure C sZ i (AlgebraicGeometry.Scheme.connectedComponentOpens Z)
+    (AlgebraicGeometry.Scheme.connectedComponentOpens X) i.continuous.connectedComponentsMap
+    (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage i) (componentAmbient i) id (le_preimage_componentAmbient i)
     k (𝟙 _)) _ hdimT
   rw [chowGroupRestrict_of_isIso] at h1 hF
-  have := isIso_shrinkComparison i Z.connectedComponentOpens X.connectedComponentOpens
-    i.continuous.connectedComponentsMap i.connectedComponentOpens_le_preimage
+  have := isIso_shrinkComparison i (AlgebraicGeometry.Scheme.connectedComponentOpens Z) (AlgebraicGeometry.Scheme.connectedComponentOpens X)
+    i.continuous.connectedComponentsMap (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage i)
     (componentAmbient i) id (le_preimage_componentAmbient i) k (𝟙 _)
-  exact (chowPushforwardOfIso_injective C (pullback.fst (pieceMap i Z.connectedComponentOpens
-      X.connectedComponentOpens i.continuous.connectedComponentsMap
-      i.connectedComponentOpens_le_preimage k) (𝟙 _) ≫ ((Z.connectedComponentOpens k).ι ≫ sZ))
+  exact (chowPushforwardOfIso_injective C (pullback.fst (pieceMap i (AlgebraicGeometry.Scheme.connectedComponentOpens Z)
+      (AlgebraicGeometry.Scheme.connectedComponentOpens X) i.continuous.connectedComponentsMap
+      (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage i) k) (𝟙 _) ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens Z k)).ι ≫ sZ))
       _ (inv _) _ _) (h1.trans hF.symm)
 
 end Stacks.Chow.VirtualNormalBundle

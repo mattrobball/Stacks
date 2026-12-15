@@ -25,7 +25,7 @@ structure of [Stacks, Tag 0FNQ]. Then the associated complex `K̃` is an inverti
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -43,9 +43,9 @@ for its transport to the module universe of `R`.** -/
 theorem isInvertible_canonical_of_isInvertible (R : Type u) [CommRing R]
     {K : DerivedCategory (ModuleCat.{u} R)}
     (hK : letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory R).choose
-      MonoidalCategory.IsInvertible K) :
+      CategoryTheory.MonoidalCategory.IsInvertible K) :
     letI := CochainComplex.DerivedTensor.canonicalDerivedMonoidalStructure.{u, u} R
-    MonoidalCategory.IsInvertible K := by
+    CategoryTheory.MonoidalCategory.IsInvertible K := by
   let m₁ := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory R).choose
   let m₂ := CochainComplex.DerivedTensor.canonicalDerivedMonoidalStructure.{u, u} R
   let T := CochainComplex.DerivedTensor.canonicalSymmetricDerivedTensorProduct R
@@ -82,13 +82,13 @@ variable (R : CommRingCat.{u})
 `D(𝒪_{Spec R})`**, for the monoidal structures of [Stacks, Tag 0FNQ] and [Stacks, Tag 0FPT]. -/
 theorem isInvertible_derivedTilde_of_isInvertible {K : DerivedCategory (ModuleCat.{u} R)}
     (hK : letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory R).choose
-      MonoidalCategory.IsInvertible K) :
-    @MonoidalCategory.IsInvertible _ _
+      CategoryTheory.MonoidalCategory.IsInvertible K) :
+    @CategoryTheory.MonoidalCategory.IsInvertible _ _
       (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal (Spec R).sheaf)
       ((derivedTildeStructureSheafModules R).obj K) := by
   let := CochainComplex.DerivedTensor.canonicalDerivedMonoidalStructure.{u, u} (R : Type u)
   let := Stacks.SheafOfModules.derivedMonoidalStructure (Spec R).sheaf
-  exact @MonoidalCategory.isInvertible_of_tensorComparison_of_braided _ _
+  exact @CategoryTheory.MonoidalCategory.isInvertible_of_tensorComparison_of_braided _ _
     (Stacks.SheafOfModules.derivedMonoidalStructure (Spec R).sheaf) _ _
     (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal (Spec R).sheaf)
     (Stacks.SheafOfModules.DerivedMonoidal.derivedSymmetric (Spec R).sheaf).toBraidedCategory
@@ -106,23 +106,23 @@ theorem isInvertible_tilde_restrict_of_isInvertible {X : Scheme.{u}} {U : X.Open
     (hU : IsAffineOpen U) {K : DerivedCategory (ModuleCat.{u} Γ(X, U))}
     (hK : letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory
         Γ(X, U)).choose
-      MonoidalCategory.IsInvertible K) :
+      CategoryTheory.MonoidalCategory.IsInvertible K) :
     letI := AlgebraicGeometry.Scheme.Modules.hasDerivedCategory U.toScheme
-    letI := Scheme.Modules.derivedMonoidal U.toScheme
-    MonoidalCategory.IsInvertible ((tilde.functor Γ(X, U) ⋙
+    letI := AlgebraicGeometry.Scheme.Modules.derivedMonoidal U.toScheme
+    CategoryTheory.MonoidalCategory.IsInvertible ((tilde.functor Γ(X, U) ⋙
       Scheme.Modules.restrictFunctor hU.isoSpec.hom).mapDerivedCategory.obj K) := by
-  have h := @MonoidalCategory.isInvertible_of_iso _ _
-    (Scheme.Modules.derivedMonoidal U.toScheme) _ _
+  have h := @CategoryTheory.MonoidalCategory.isInvertible_of_iso _ _
+    (AlgebraicGeometry.Scheme.Modules.derivedMonoidal U.toScheme) _ _
     ((Stacks.Cohomology.PerfectComplexTriangles.mapDerivedCategoryCompIso
       (tilde.functor Γ(X, U)) (Scheme.Modules.restrictFunctor hU.isoSpec.hom)).app K).symm
     (Stacks.SheafOfModules.PullbackIsoTensor.isInvertible_restrictFunctor hU.isoSpec.hom _
       (isInvertible_derivedTilde_of_isInvertible Γ(X, U) hK))
-  exact @MonoidalCategory.isInvertible_of_iso _ _
-    (@Scheme.Modules.derivedMonoidal U.toScheme
+  exact @CategoryTheory.MonoidalCategory.isInvertible_of_iso _ _
+    (@AlgebraicGeometry.Scheme.Modules.derivedMonoidal U.toScheme
       (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory U.toScheme)) _ _
     ((Stacks.Injectives.mapDerivedCategoryTargetModelIso U.toScheme.Modules
       (tilde.functor Γ(X, U) ⋙ Scheme.Modules.restrictFunctor hU.isoSpec.hom)).app K)
-    ((Scheme.Modules.isInvertible_standard_iff U.toScheme _).1 h)
+    ((AlgebraicGeometry.Scheme.Modules.isInvertible_standard_iff U.toScheme _).1 h)
 
 end Stacks.Duality
 

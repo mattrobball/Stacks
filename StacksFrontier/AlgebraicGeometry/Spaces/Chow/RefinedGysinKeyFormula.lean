@@ -37,13 +37,15 @@ All in the namespace `AlgebraicGeometry.Space`:
 * [Stacks Project, Tag 0846](https://stacks.math.columbia.edu/tag/0846)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.Opposite
 
 universe v u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -107,7 +109,7 @@ theorem modulePullbackSections_ne_zero_of_not_le
   obtain ⟨g, hg⟩ := (modulePullbackSections_eq_zero_iff_exists_comp_eq_zeroScheme D.site D.base
     D.base_mem ⟨X, hX.1⟩ ⟨V.subspace.toFunctor, V.isClosedSubspace.1⟩ L hL s
     (closedSubspaceHom D.site D.base D.base_mem hX.1 V.subspace V.isClosedSubspace)).1 h0
-  exact hV (Subfunctor.le_of_comp_eq_ι g.hom (congrArg (fun f => f.hom) hg))
+  exact hV (CategoryTheory.Subfunctor.le_of_comp_eq_ι g.hom (congrArg (fun f => f.hom) hg))
 
 variable {n : ℤ} (hn : deltaDimensionClosed D sX hX Set.univ isClosed_univ = (n : EInt))
 
@@ -633,3 +635,4 @@ end KeyFormulaGysin
 end AlgebraicGeometry.Space
 
 end
+end Stacks

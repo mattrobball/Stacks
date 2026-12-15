@@ -23,14 +23,14 @@ both fibres are empty and there is nothing to prove.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open Stacks.Chow AlgebraicGeometry.TorFormula
+open Stacks.Chow _root_.Stacks.AlgebraicGeometry.TorFormula
 
 universe u
 
 namespace Stacks.Intersection.RationalEquivalenceProduct
 
 variable (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k))
-  [IsVariety k p] [DecidableEq X] (hX : IsRegular X)
+  [AlgebraicGeometry.IsVariety k p] [DecidableEq X] (hX : AlgebraicGeometry.IsRegular X)
 
 omit [IsAlgClosed k] [DecidableEq X] in
 /-- The cycle of a closed subscheme with empty support is zero. -/
@@ -48,14 +48,14 @@ omit [IsAlgClosed k] [DecidableEq X] in
 /-- The dimension of an integral member of the family from its relative dimension. -/
 theorem topologicalKrullDim_support_of_relativeDimension
     (W : (projectiveLineProduct p).IdealSheafData)
-    [IsIntegral W.subscheme] {r : ℕ}
+    [AlgebraicGeometry.IsIntegral W.subscheme] {r : ℕ}
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension (fieldChowSituation k).dimensionFunction (familyBase p W) ξ.val = r + 1) :
     topologicalKrullDim (W.support : Set (projectiveLineProduct p)) =
       ((r + 1 : ℕ) : WithBot ℕ∞) := by
-  rw [topologicalKrullDim_support_eq, ← topologicalKrullDim_univ,
+  rw [AlgebraicGeometry.topologicalKrullDim_support_eq, ← topologicalKrullDim_univ,
     ← genericPoint_closure W.subscheme,
-    topologicalKrullDim_closure_eq_toNat_relativeDimension k (familyBase p W),
+    AlgebraicGeometry.topologicalKrullDim_closure_eq_toNat_relativeDimension k (familyBase p W),
     hDim ⟨genericPoint W.subscheme, genericPoint_mem_genericPoints W.subscheme⟩]
   norm_cast
 
@@ -65,7 +65,7 @@ the fibres `W₀` and `W_∞` properly, the product `([W₀]_r - [W_∞]_r) · [
 equivalent to zero. -/
 theorem torFormulaCycleIntersectionProduct_fibreDifference_mem_ratCycles (n r s : ℕ)
     (hn : topologicalKrullDim X = (n : WithBot ℕ∞))
-    (W : (projectiveLineProduct p).IdealSheafData) [IsIntegral W.subscheme]
+    (W : (projectiveLineProduct p).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme]
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension (fieldChowSituation k).dimensionFunction (familyBase p W) ξ.val = r + 1)
     (h₀ : ¬ Set.range W.subschemeι ⊆ Set.range (zeroSection p))
@@ -76,7 +76,7 @@ theorem torFormulaCycleIntersectionProduct_fibreDifference_mem_ratCycles (n r s 
     (hpInf : topologicalKrullDim
         ↥(closure ({z} : Set X) ∩ ((infinityFiber p W).support : Set X)) +
       (n : WithBot ℕ∞) ≤ ((s + r : ℕ) : WithBot ℕ∞)) :
-    haveI : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+    haveI : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
     torFormulaCycleIntersectionProduct (fieldChowSituation k) p hX ((r : ℤ) + s - n)
         ((cycleAssociatedToClosedSubscheme (fieldChowSituation k) p
             (zeroFiber p W).subschemeι r).val -
@@ -84,7 +84,7 @@ theorem torFormulaCycleIntersectionProduct_fibreDifference_mem_ratCycles (n r s 
             (infinityFiber p W).subschemeι r).val)
         (Function.locallyFinsuppWithin.single z 1) ∈
       ratCycles (fieldChowSituation k) p ((r : ℤ) + s - n) := by
-  have : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+  have : IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace p
   have hsub : ∀ A B : AlgebraicCycle X ℤ,
       torFormulaCycleIntersectionProduct (fieldChowSituation k) p hX ((r : ℤ) + s - n) (A - B)

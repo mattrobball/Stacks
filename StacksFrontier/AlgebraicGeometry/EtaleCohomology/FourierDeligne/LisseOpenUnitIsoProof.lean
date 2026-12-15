@@ -44,19 +44,19 @@ open immersion `h : Y ⟶ X` with `Y` nonempty into an integral normal scheme an
 of restriction against direct image is bijective on sections over `U`: it is restriction of
 locally constant maps along the dense open `U ×_X Y ⊆ U` (Tag 09Z5 (2)). -/
 theorem bijective_etaleModuleRestrictionDirectImageAdj_unit_app_of_iso {X Y : Scheme.{u}}
-    [IsIntegral X] [IsNormal X] (h : Y ⟶ X) [IsOpenImmersion h] [Nonempty Y] (Λ : Type) [Ring Λ]
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X] (h : Y ⟶ X) [IsOpenImmersion h] [Nonempty Y] (Λ : Type) [Ring Λ]
     (F : EtaleModules.{u, 0} Λ X) (U : X.Etale) (E : ModuleCat.{u + 1} Λ)
     (eU : (etaleModuleRestriction.{u, 0} Λ U.hom).obj F ≅
-      smallEtaleLocallyConstantMapsModuleSheaf.{u, 0} Λ U.left E) :
+      AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, 0} Λ U.left E) :
     Function.Bijective
       (((etaleModuleRestrictionDirectImageAdj.{u, 0} Λ h).unit.app F).hom.app (op U)) := by
-  let C := Scheme.Etale.smallEtaleCompose U.hom
+  let C := AlgebraicGeometry.Scheme.Etale.smallEtaleCompose U.hom
   let T : U.left.Etale := Scheme.Etale.mk (𝟙 U.left)
   let T' : U.left.Etale := Scheme.Etale.mk (pullback.fst U.hom h)
   let π : T' ⟶ T := MorphismProperty.Over.homMk (pullback.fst U.hom h) (Category.comp_id _) trivial
-  let c := (Scheme.Etale.smallEtaleComposeBaseChangeAdj h).counit.app U
+  let c := (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj h).counit.app U
   let a : C.obj T ≅ U := MorphismProperty.Over.isoMk (Iso.refl _)
-  let b : (Scheme.Etale.smallEtaleCompose h).obj ((smallEtaleBaseChange h).obj U) ≅ C.obj T' :=
+  let b : (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose h).obj ((smallEtaleBaseChange h).obj U) ≅ C.obj T' :=
     MorphismProperty.Over.isoMk (Iso.refl _) (by
       change 𝟙 _ ≫ pullback.fst U.hom h ≫ U.hom = pullback.snd U.hom h ≫ h
       rw [Category.id_comp, pullback.condition])
@@ -112,13 +112,13 @@ theorem lisseOpenUnitIsoInput : LisseOpenUnitIsoInput.{u} := by
     exact bijective_etaleModuleRestrictionDirectImageAdj_unit_app_of_iso h Λ F (Vi i) E
       (((etaleModuleInverseImageRestrictionIso.{u, 0} Λ (Vi i).hom).app F).symm ≪≫
         etaleModuleInverseImageIsoConstantOfOverPullback (Vi i) Λ F E e ≪≫
-        smallEtaleConstantSheafIsoLocallyConstantMapsModule.{u, 0} Λ (Vi i).left E)
+        AlgebraicGeometry.smallEtaleConstantSheafIsoLocallyConstantMapsModule.{u, 0} Λ (Vi i).left E)
   have : IsIso ((etaleModuleRestrictionDirectImageAdj.{u, 0} Λ h).unit.app F) := by
-    have : PreservesLimitsOfSize.{u, u + 1} (forget (ModuleCat.{u + 1} Λ)) :=
+    have : PreservesLimitsOfSize.{u, u + 1} (CategoryTheory.forget (ModuleCat.{u + 1} Λ)) :=
       ModuleCat.forget_preservesLimitsOfSize.{u, u + 1, u + 1, 0}
-    have : X.smallEtaleTopology.HasSheafCompose (forget (ModuleCat.{u + 1} Λ)) :=
+    have : X.smallEtaleTopology.HasSheafCompose (CategoryTheory.forget (ModuleCat.{u + 1} Λ)) :=
       CategoryTheory.hasSheafCompose_of_preservesLimitsOfSize X.smallEtaleTopology
-        (F := forget (ModuleCat.{u + 1} Λ))
+        (F := CategoryTheory.forget (ModuleCat.{u + 1} Λ))
     refine (Sheaf.isLocallyBijective_iff_isIso φ).mp ⟨⟨fun {W} x y hxy => ?_⟩, ⟨fun {W} s => ?_⟩⟩
     · obtain ⟨I, Vi, fi, hI, hb⟩ := hcov W.unop
       refine X.smallEtaleTopology.superset_covering ?_ hI

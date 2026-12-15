@@ -73,6 +73,7 @@ deduces from regularity; a regular sequence is Koszul-regular by
 * [Stacks Project, Tag 0623](https://stacks.math.columbia.edu/tag/0623)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
@@ -249,3 +250,4 @@ theorem isZero_tor_of_lt (f : Fin r → R) (hf : IsKoszulRegular f)
 end Koszul
 
 end
+end Stacks

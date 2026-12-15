@@ -45,7 +45,7 @@ direct image on `D_QCoh`. Hence `ξ` is invertible as soon as that base change m
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -251,7 +251,7 @@ theorem quasiCoherentDerivedPushforwardSquareIso_hom_eq (w : g' ≫ f = f' ≫ g
         (quasiCoherentDerivedPullbackCompIso f' g)
         (quasiCoherentDerivedPullbackCompIso g' f ≪≫
           quasiCoherentDerivedPullbackCongr w)) :=
-  ObjectProperty.eq_conjugateEquiv_restrict_comp (derivedAdjunction f) (derivedAdjunction f')
+  CategoryTheory.ObjectProperty.eq_conjugateEquiv_restrict_comp (derivedAdjunction f) (derivedAdjunction f')
     (derivedAdjunction g) (derivedAdjunction g') _ hpushf _ hpushf' _ hpushg _ hpushg' _ _
     (squareCompositeIso_quasiCoherentDerivedPullbackCompIso_hom_app_hom g' f' f g w) _
     (fun d => (quasiCoherentDerivedPushforwardSquareIso_hom_app_hom g' f' f g hpushg' hpushf

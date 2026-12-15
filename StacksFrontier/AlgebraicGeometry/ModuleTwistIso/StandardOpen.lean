@@ -35,7 +35,7 @@ The degree `d` is not assumed positive.
 open CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ProjInvertibleLocus
 open Stacks.AlgebraicGeometry.ProjShifted
 open Stacks.AlgebraicGeometry.ProjTrivialization
@@ -60,16 +60,16 @@ every graded `S`-module `M`. The second index is arbitrary throughout, and `d` i
 positive. -/
 @[stacks 01MS "the lemma's five assertions in one statement"]
 theorem twistsOnBasicOpen {f : S} {d : ℕ} (hf : f ∈ 𝒮 d) :
-    (∀ n : ℤ, _root_.AlgebraicGeometry.SheafOfModules.IsInvertible
+    (∀ n : ℤ, SheafOfModules.IsInvertible
         ((Over.forget (ProjectiveSpectrum.basicOpen 𝒮 f)).op ⋙
           (ProjectiveSpectrum.Proj.structureSheaf 𝒮).obj)
         ((projRingSheaf 𝒮).over (ProjectiveSpectrum.basicOpen 𝒮 f)).property
-        ((twistingSheaf 𝒮 (n * d)).over (ProjectiveSpectrum.basicOpen 𝒮 f))) ∧
-      (∀ n : ℤ, _root_.AlgebraicGeometry.SheafOfModules.IsTrivial
+        ((ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n * d)).over (ProjectiveSpectrum.basicOpen 𝒮 f))) ∧
+      (∀ n : ℤ, SheafOfModules.IsTrivial
         ((Over.forget (ProjectiveSpectrum.basicOpen 𝒮 f)).op ⋙
           (ProjectiveSpectrum.Proj.structureSheaf 𝒮).obj)
         ((projRingSheaf 𝒮).over (ProjectiveSpectrum.basicOpen 𝒮 f)).property
-        ((twistingSheaf 𝒮 (n * d)).over (ProjectiveSpectrum.basicOpen 𝒮 f))) ∧
+        ((ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n * d)).over (ProjectiveSpectrum.basicOpen 𝒮 f))) ∧
       (∀ n m : ℤ, IsIso
         ((Scheme.Modules.restrictFunctor (AlgebraicGeometry.Proj.basicOpen 𝒮 f).ι).map
           (twistMultiplicationMap 𝒮 ((d : ℤ) * n) m))) ∧
@@ -78,7 +78,7 @@ theorem twistsOnBasicOpen {f : S} {d : ℕ} (hf : f ∈ 𝒮 d) :
             (forget₂ CommRingCat.{u} RingCat.{u})).obj
             (ProjectiveSpectrum.Proj.structureSheaf 𝒮))) (n m : ℤ), IsIso
         ((Scheme.Modules.restrictFunctor (AlgebraicGeometry.Proj.basicOpen 𝒮 f).ι).map
-          (twistSheafMultiplicationMap 𝒮 F ((d : ℤ) * n) m))) ∧
+          (ProjectiveSpectrum.Proj.twistSheafMultiplicationMap 𝒮 F ((d : ℤ) * n) m))) ∧
       (∀ (M : Type u) [AddCommGroup M] [Module S M] (τ : Type t) [SetLike τ M]
           [AddSubgroupClass τ M] (𝒨 : ℤ → τ) [DirectSum.Decomposition 𝒨]
           [SetLike.GradedSMul 𝒮 𝒨] (n : ℤ), IsIso

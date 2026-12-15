@@ -48,13 +48,15 @@ images (`AlgebraicGeometry.SmallEtale.sheafEquivPullbackBaseChangeIso`).
 * [Stacks Project, Tag 095T](https://stacks.math.columbia.edu/tag/095T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] SmallEtale.isGrothendieckAbelian_sheaf_succ
 
@@ -108,7 +110,7 @@ theorem torsionSheafProperty_abPullback_obj {S T : B.Scheme} (b : T ⟶ S)
           (B.inclusion.map b) _ (torsionSheafProperty_sheafEquiv_functor_obj B S G hG))))
 
 variable {X Y X₁ Y₁ : B.Scheme} (a : X₁ ⟶ X) (f₁ : X₁ ⟶ Y₁) (f : X ⟶ Y) (b : Y₁ ⟶ Y)
-  (sq : IsPullback a f₁ f b) [IsProper (B.inclusion.map f)]
+  (sq : IsPullback a f₁ f b) [AlgebraicGeometry.IsProper (B.inclusion.map f)]
 
 /-- **Proper base change for higher direct images on the bounded small étale sites.** For a
 cartesian square `a ≫ f = f₁ ≫ b` of a big étale site with `f` proper and a torsion abelian
@@ -140,7 +142,7 @@ variable {S : B.Scheme} (s : S.obj)
 
 /-- The spectrum of the residue field at a point of an object of a big étale site lies in the
 site: the morphism from it is a quasi-compact monomorphism, which does not increase size. -/
-theorem contains_spec_residueField : B.Contains (Spec (S.obj.residueField s)) :=
+theorem contains_spec_residueField : B.Contains (AlgebraicGeometry.Spec (S.obj.residueField s)) :=
   (Scheme.size_le_of_mono_quasiCompact (S.obj.fromSpecResidueField s)).trans_lt S.property
 
 /-- The spectrum of the residue field at a point `s`, as an object of the big étale site. -/
@@ -153,7 +155,7 @@ abbrev residueFieldHom : residueFieldObj B s ⟶ S :=
 /-- The étale stalk functor at a geometric point, on abelian sheaves, preserves zero
 morphisms: it is the fibre functor of the point of the small étale site attached to the
 geometric point. -/
-private instance preservesZeroMorphisms_etaleStalkFunctorAbelian' (Y : Scheme.{u})
+private instance preservesZeroMorphisms_etaleStalkFunctorAbelian' (Y : AlgebraicGeometry.Scheme.{u})
     (hY : B.Contains Y) (t : GeometricPoint Y) :
     (etaleStalkFunctorAbelian B Y hY t).PreservesZeroMorphisms := by
   change ((geometricPointSitePoint B Y hY t).sheafFiber
@@ -171,12 +173,12 @@ theorem isZero_of_forall_isZero_abPullback_residueFieldHom
   let s := x.hom (IsLocalRing.closedPoint x.residueField)
   let t : GeometricPoint (residueFieldObj B s).obj :=
     { residueField := x.residueField
-      hom := Spec.map (S.obj.descResidueField (Scheme.stalkClosedPointTo x.hom)) }
+      hom := AlgebraicGeometry.Spec.map (S.obj.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo x.hom)) }
   have hx : t.map (B.inclusion.map (residueFieldHom B s)) = x := by
     change GeometricPoint.mk x.residueField
-      (Spec.map (S.obj.descResidueField (Scheme.stalkClosedPointTo x.hom)) ≫
+      (AlgebraicGeometry.Spec.map (S.obj.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo x.hom)) ≫
         S.obj.fromSpecResidueField s) = x
-    rw [Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField]
+    rw [AlgebraicGeometry.Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField]
   have e := (smallEtalePullbackStalkIsoAbelian B (residueFieldHom B s) t).app M
   rw [hx] at e
   exact ((etaleStalkFunctorAbelian B _ _ t).map_isZero (h s)).of_iso e.symm
@@ -205,7 +207,7 @@ filtered colimits**, on the bounded small étale sites: Mathlib's
 is the source's proof of [Stacks, Tag 09Z1]) conjugated by the comparison of sites. -/
 @[sga "4 VI 5.1" "Scheme case of VI 5.1"]
 theorem preservesColimitsOfShape_rightDerived_etalePushforward {T S : B.Scheme} (f : T ⟶ S)
-    [QuasiCompact (B.inclusion.map f)] [QuasiSeparated (B.inclusion.map f)] (q : ℕ)
+    [AlgebraicGeometry.QuasiCompact (B.inclusion.map f)] [AlgebraicGeometry.QuasiSeparated (B.inclusion.map f)] (q : ℕ)
     (I : Type (u + 1)) [SmallCategory I] [IsFiltered I] :
     PreservesColimitsOfShape I ((etalePushforward.{u, u + 1} B f).rightDerived q) := by
   have :=
@@ -233,7 +235,7 @@ variable {X Y Z : B.Scheme}
 /-- **`R^n (a ≫ b)_* = R^n b_* ∘ a_*` for `a` finite**: `a_*` is exact (Stacks 03QP) and carries
 injective sheaves to injective sheaves, having the exact left adjoint `a⁻¹`. -/
 def rightDerivedEtalePushforwardCompIsoOfIsFinite (a : X ⟶ Y) (b : Y ⟶ Z)
-    [IsFinite (B.inclusion.map a)] (n : ℕ) :
+    [AlgebraicGeometry.IsFinite (B.inclusion.map a)] (n : ℕ) :
     (etalePushforward.{u, u + 1} B (a ≫ b)).rightDerived n ≅
       etalePushforward.{u, u + 1} B a ⋙ (etalePushforward.{u, u + 1} B b).rightDerived n :=
   haveI hex := (exactFunctor_iff _).mp (etalePushforward_exact_of_isFinite B a)
@@ -253,7 +255,7 @@ def rightDerivedEtalePushforwardCompIsoOfIsFinite (a : X ⟶ Y) (b : Y ⟶ Z)
 
 /-- **`R^n (a ≫ b)_* = b_* ∘ R^n a_*` for `b` finite**: `b_*` is exact (Stacks 03QP). -/
 def rightDerivedEtalePushforwardCompIsoOfIsFinite' (a : X ⟶ Y) (b : Y ⟶ Z)
-    [IsFinite (B.inclusion.map b)] (n : ℕ) :
+    [AlgebraicGeometry.IsFinite (B.inclusion.map b)] (n : ℕ) :
     (etalePushforward.{u, u + 1} B a).rightDerived n ⋙ etalePushforward.{u, u + 1} B b ≅
       (etalePushforward.{u, u + 1} B (a ≫ b)).rightDerived n :=
   haveI hex := (exactFunctor_iff _).mp (etalePushforward_exact_of_isFinite B b)
@@ -268,3 +270,4 @@ end Finite
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

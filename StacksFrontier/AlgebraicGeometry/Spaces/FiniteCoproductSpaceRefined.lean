@@ -19,13 +19,15 @@ strengthened keeps its original statement there; its strengthened form lives her
 primed name.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Cartesian squares of sheaves of sets -/
 
@@ -57,7 +59,7 @@ end SheafSquares
 
 section Instances
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 end Instances
 
@@ -65,7 +67,7 @@ end Instances
 
 section Decomposition
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   [(BigFppfOver.topology B S hS).Subcanonical]
   {I : Type v} {Fi : I → Sheaf (BigFppfOver.topology B S hS) (Type u)}
   {G : Sheaf (BigFppfOver.topology B S hS) (Type u)} (ι : ∀ i, Fi i ⟶ G)
@@ -76,7 +78,7 @@ end Decomposition
 
 section Properties
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {I : Type v}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {I : Type v}
   [Small.{u} I] [B.AdmitsCoproductIndex I]
 
 end Properties
@@ -85,7 +87,7 @@ end Properties
 
 section Main
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   [(BigFppfOver.topology B S hS).Subcanonical]
   {I : Type v} [Small.{u} I] [B.AdmitsCoproductIndex I]
   {Fi : I → Sheaf (BigFppfOver.topology B S hS) (Type u)}
@@ -96,3 +98,4 @@ end Main
 end AlgebraicGeometry
 
 end
+end Stacks

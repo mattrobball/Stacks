@@ -45,19 +45,21 @@ from the first by
 * [Stacks Project, Tag 0DPE](https://stacks.math.columbia.edu/tag/0DPE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The structure sheaf of an algebraic space is of finite presentation. -/
 theorem isFinitePresentationOnSite_structureSheafModule (X : AlgebraicSpaces B S hS) :
-    (structureSheafModule B S hS X).IsFinitePresentationOnSite :=
+    (SheafOfModules.IsFinitePresentationOnSite (structureSheafModule B S hS X)) :=
   SheafOfModules.isFinitePresentationOnSite_unit
 
 /-- **Stacks 0D01 from the algebraicity of `Quot_{𝒪_X/X/B}`.** For `f : X ⟶ Y` of finite
@@ -154,3 +156,4 @@ theorem exists_hilbertModels_isOpenImmersion_of_quotAlgebraic {X Y A : Algebraic
 end AlgebraicGeometry.Space
 
 end
+end Stacks

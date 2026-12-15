@@ -22,17 +22,20 @@ application is checked at `default` transparency and so reconciles the two spell
 unfolding them.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 /-- A Cartesian square transports along equalities of its four morphisms. -/
-theorem IsPullback.of_eq {C : Type*} [Category C] {P X Y Z : C}
+theorem IsPullback.of_eq {C : Type*} [CategoryTheory.Category C] {P X Y Z : C}
     {fst fst' : P ⟶ X} {snd snd' : P ⟶ Y} {f f' : X ⟶ Z} {g g' : Y ⟶ Z}
-    (h : IsPullback fst snd f g) (e₁ : fst = fst') (e₂ : snd = snd') (e₃ : f = f')
-    (e₄ : g = g') : IsPullback fst' snd' f' g' := by
+    (h : CategoryTheory.IsPullback fst snd f g) (e₁ : fst = fst') (e₂ : snd = snd') (e₃ : f = f')
+    (e₄ : g = g') : CategoryTheory.IsPullback fst' snd' f' g' := by
   subst e₁; subst e₂; subst e₃; subst e₄; exact h
 
 end CategoryTheory
 
 end
+end Stacks

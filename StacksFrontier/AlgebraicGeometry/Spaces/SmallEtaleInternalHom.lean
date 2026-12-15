@@ -106,15 +106,17 @@ instantiation at one ringed site, not a second proof of it.
 * [Stacks Project, Tag 04M1](https://stacks.math.columbia.edu/tag/04M1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- The internal Hom sheaf `𝓗om_{𝒪_F}(G, G')` of two `𝒪_F`-modules on an algebraic space: the
@@ -173,3 +175,4 @@ theorem smallEtaleInternalHomOverIso_hom_app (G G' : Modules.{u, m} B S hS F hF)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -54,7 +54,8 @@ isomorphism on stalks.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry CategoryTheory
 
 namespace AlgebraicGeometry.NoChange
 
@@ -696,3 +697,4 @@ theorem isIso_toTotalQuotientSheaf :
   exact TopCat.Presheaf.isIso_of_stalkFunctor_map_iso _
 
 end AlgebraicGeometry.NoChange
+end Stacks

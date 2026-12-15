@@ -72,16 +72,18 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 03BS](https://stacks.math.columbia.edu/tag/03BS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **An étale chart has a represented kernel pair with étale projections.**  Let
 `p : yoneda.obj W ⟶ X` be a morphism from a representable presheaf on the big fppf site of `S`
@@ -95,12 +97,12 @@ is then a represented base change of `p` along the other, so étale by the defin
 theorem exists_etale_kernelPair {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {W : BigFppfOver B S hS} (p : yoneda.obj W ⟶ X)
     (hp : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p) :
     ∃ (T : BigFppfOver B S hS) (t s : T ⟶ W),
       IsPullback (yoneda.map t) (yoneda.map s) p p ∧
-      Etale ((BigFppfOver.toScheme B S hS).map t) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map s) := by
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map t) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map s) := by
   obtain ⟨T, t, s, hpb⟩ := exists_kernelPair_of_etale_atlas B S hS p hp
   exact ⟨T, t, s, hpb, hp.property p (yoneda.map s) t hpb.flip,
     hp.property p (yoneda.map t) s hpb⟩
@@ -122,14 +124,14 @@ theorem exists_affine_etale_selfPullback_of_isAbsolutelySeparated
     (V : BigAffineFppf B S hS)
     (f : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj V) ⟶ Y)
     (hf : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     ∃ (R : BigAffineFppf B S hS)
       (t s : (BigAffineFppf.inclusion B S hS).obj R ⟶
         (BigAffineFppf.inclusion B S hS).obj V),
       IsPullback (yoneda.map t) (yoneda.map s) f f ∧
-      Etale ((BigFppfOver.toScheme B S hS).map t) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map s) := by
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map t) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map s) := by
   obtain ⟨R, t, s, hpb⟩ :=
     exists_affine_selfPullback_of_isAbsolutelySeparated B S hS hZ hsep V f
   have hpb' : IsPullback (yoneda.map (yoneda.preimage t)) (yoneda.map s) f f := by
@@ -157,8 +159,8 @@ theorem exists_affine_etale_relationChart_of_isAbsolutelySeparated
       (t s : (BigAffineFppf.inclusion B S hS).obj R₀ ⟶
         (BigAffineFppf.inclusion B S hS).obj U₀),
       IsPullback (yoneda.map t) (yoneda.map s) f₀ f₀ ∧
-      Etale ((BigFppfOver.toScheme B S hS).map t) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map s) :=
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map t) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map s) :=
   exists_affine_etale_selfPullback_of_isAbsolutelySeparated B S hS hZ hsep U₀ f₀ hf₀
 
 end LimitSituation
@@ -166,3 +168,4 @@ end LimitSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -73,13 +73,15 @@ the other.
 * [Stacks Project, Tag 02WQ](https://stacks.math.columbia.edu/tag/02WQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section General
 
@@ -193,7 +195,7 @@ end General
 
 section ArbitraryIndex
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {I : Type v}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {I : Type v}
   (Fi : I → Sheaf (BigFppfOver.topology B S hS) (Type u))
   (G : Sheaf (BigFppfOver.topology B S hS) (Type u)) (ι : ∀ i, Fi i ⟶ G)
 
@@ -202,7 +204,7 @@ summand into a coproduct of sheaves on the big fppf site of `S` is representable
 immersions. -/
 theorem coproductIncl_isOpenImmersion (hc : IsColimit (Cofan.mk G ι)) (i : I) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (ι i).hom :=
   coproductInl_isOpenImmersion B S hS (Fi i)
     (coproductComplement (fun j => (ι j).hom) i) G (ι i)
@@ -214,7 +216,7 @@ summand into a coproduct of sheaves on the big fppf site of `S` is representable
 immersions. -/
 theorem coproductIncl_isClosedImmersion (hc : IsColimit (Cofan.mk G ι)) (i : I) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (ι i).hom :=
   coproductInl_isClosedImmersion B S hS (Fi i)
     (coproductComplement (fun j => (ι j).hom) i) G (ι i)
@@ -231,7 +233,7 @@ namespace Space
 algebraic space. -/
 @[stacks 02WP]
 theorem isAlgebraicSpace_of_coproduct
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (I : Type v)
     (Fᵢ : I → Sheaf (BigFppfOver.topology B S hS) (Type u))
     (F : Sheaf (BigFppfOver.topology B S hS) (Type u))
@@ -250,3 +252,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

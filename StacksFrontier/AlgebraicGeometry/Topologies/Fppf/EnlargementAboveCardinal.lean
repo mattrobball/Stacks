@@ -34,13 +34,15 @@ small enough index set, and neither property changes in the larger site.
 * [Stacks Project, Tag 03FO](https://stacks.math.columbia.edu/tag/03FO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Cardinal
+open _root_.CategoryTheory _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSite
+open scoped _root_.AlgebraicGeometry
 
 /-- An fppf covering family of `Sch_κ` stays an fppf covering family of `Sch_κ'` for `κ ≤ κ'`: the
 condition is on the underlying family of schemes. -/
@@ -49,8 +51,8 @@ theorem isFppfCovering_map_of_le {κ κ' : Cardinal.{u}}
     (E : Covering.{u + 1, u, u + 1} (SchemeBelow κ)) (hE : IsFppfCovering E) :
     IsFppfCovering (κ := κ') ⟨(ObjectProperty.ιOfLE hle).obj E.1,
       E.2.map (ObjectProperty.ιOfLE hle)⟩ := by
-  change E.2.presieve₀ ∈ Scheme.fppfPrecoverage.comap (schemeBelowInclusion κ) E.1 at hE
-  change (E.2.map (ObjectProperty.ιOfLE hle)).presieve₀ ∈ Scheme.fppfPrecoverage.comap
+  change E.2.presieve₀ ∈ AlgebraicGeometry.Scheme.fppfPrecoverage.comap (schemeBelowInclusion κ) E.1 at hE
+  change (E.2.map (ObjectProperty.ιOfLE hle)).presieve₀ ∈ AlgebraicGeometry.Scheme.fppfPrecoverage.comap
     (schemeBelowInclusion κ') _
   simpa [Precoverage.mem_comap_iff, PreZeroHypercover.presieve₀, PreZeroHypercover.map,
     Presieve.map_ofArrows] using hE
@@ -69,7 +71,7 @@ theorem exists_isContained_lt_cutoff (B : BigFppfSite.{u}) (μ : Cardinal.{u}) :
     ∃ C : BigFppfSite.{u}, IsContained (τ := .fppf) B C ∧ μ < C.cutoff := by
   obtain ⟨κ, hμκ, hsl, hcof⟩ := Cardinal.exists_isStrongPrelimit_gt_of_aleph0_lt_cof (max ℵ₀ μ)
   have hκ : ℵ₀ < κ := (le_max_left _ _).trans_lt hμκ
-  let B₁ := ofCutoff κ hκ hsl hcof (∅ : Set Scheme.{u}) (by simp)
+  let B₁ := ofCutoff κ hκ hsl hcof (∅ : Set AlgebraicGeometry.Scheme.{u}) (by simp)
   obtain ⟨C, hC⟩ := exists_common_bigFppfSite (ι := Bool) (fun b => if b then B else B₁)
   have hB := hC true
   have hB₁ := hC false
@@ -80,3 +82,4 @@ theorem exists_isContained_lt_cutoff (B : BigFppfSite.{u}) (μ : Cardinal.{u}) :
 end AlgebraicGeometry.BigFppfSite
 
 end
+end Stacks

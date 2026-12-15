@@ -28,19 +28,21 @@ images to `h_{T j}`.
 * [Stacks Project, Tag 01ZR](https://stacks.math.columbia.edu/tag/01ZR), part (2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open QuasiCoherentDescent
 
 attribute [local instance] IsCofiltered.isConnected preservesLimitsOfShape_walkingCospan_toScheme
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {I : Type u} [Category.{u} I] (T : I ⥤ BigFppfOver B S hS) (i₀ : I)
 
 /-! ### Systems of base changes -/
@@ -85,18 +87,18 @@ theorem isAffineHom_toScheme_postPullbackSystem_snd (k : Over i₀) :
       ((BigFppfOver.toScheme B S hS).map (T.map k.hom))))
 
 /-- Every stage of the system of base changes of an affine `U₀` is affine. -/
-instance isAffine_postPullbackSystem_obj [IsAffine ((BigFppfOver.toScheme B S hS).obj U₀)]
+instance isAffine_postPullbackSystem_obj [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀)]
     (k : Over i₀) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj ((postPullbackSystem T i₀ p).obj k)) :=
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((postPullbackSystem T i₀ p).obj k)) :=
   have := isAffineHom_toScheme_postPullbackSystem_snd T i₀ p k
-  isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map (pullback.snd _ p))
+  AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map (pullback.snd _ p))
 
 /-- Every stage of the system of base changes of a quasi-compact `U₀` is quasi-compact. -/
 instance compactSpace_postPullbackSystem_obj [CompactSpace ((BigFppfOver.toScheme B S hS).obj U₀)]
     (k : Over i₀) :
     CompactSpace ((BigFppfOver.toScheme B S hS).obj ((postPullbackSystem T i₀ p).obj k)) :=
   have := isAffineHom_toScheme_postPullbackSystem_snd T i₀ p k
-  QuasiCompact.compactSpace_of_compactSpace
+  AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace
     ((BigFppfOver.toScheme B S hS).map (pullback.snd ((Over.post T).obj k).hom p))
 
 end BaseChange
@@ -190,7 +192,7 @@ theorem isPullback_baseChangePairMap {s₀ t₀ : R₀ ⟶ U₀} (hk : IsPullbac
     (hs : s₀ ≫ p = q) (ht : t₀ ≫ p = q) (k : Over i₀) :
     IsPullback (baseChangePairMap T i₀ p s₀ hs k) (baseChangePairMap T i₀ p t₀ ht k)
       (pullback.fst ((Over.post T).obj k).hom p) (pullback.fst ((Over.post T).obj k).hom p) := by
-  refine IsPullback.of_isPullback_kernelPair hk
+  refine CategoryTheory.IsPullback.of_isPullback_kernelPair hk
     (IsPullback.of_hasPullback ((Over.post T).obj k).hom p).flip
     (ρ := pullback.snd ((Over.post T).obj k).hom q) (baseChangePairMap_snd T i₀ p s₀ hs k)
     (baseChangePairMap_snd T i₀ p t₀ ht k)
@@ -205,7 +207,7 @@ end PairMap
 /-- **A morphism of inverse images to the limit descends to a stage**, for a cofiltered system
 of schemes with affine transition morphisms whose stage `T i₀` is quasi-compact and
 quasi-separated (Stacks 01ZR (2), read on the represented algebraic spaces). -/
-theorem exists_homTransport_schemeSpaceMap_eq_of_isLimit (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_homTransport_schemeSpaceMap_eq_of_isLimit (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     [IsCofiltered I]
     [∀ {i j : I} (e : i ⟶ j),
       _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map (T.map e))]
@@ -213,8 +215,8 @@ theorem exists_homTransport_schemeSpaceMap_eq_of_isLimit (hZ : B.Contains (⊤_ 
     (hqc : IsQuasiCompactSpace B S hS (schemeSpace (T.obj i₀)).obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ (schemeSpace (T.obj i₀)).obj)
     {G H : Modules.{u, u} B S hS (schemeSpace (T.obj i₀)).obj (schemeSpace (T.obj i₀)).property}
-    (hG : G.IsQuasicoherentOnSite) (hGfp : G.IsFinitePresentationOnSite)
-    (hH : H.IsQuasicoherentOnSite) (hHfp : H.IsFinitePresentationOnSite)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (hGfp : (SheafOfModules.IsFinitePresentationOnSite G))
+    (hH : (SheafOfModules.IsQuasicoherentOnSite H)) (hHfp : (SheafOfModules.IsFinitePresentationOnSite H))
     (φ : (modulePullback B S hS (schemeSpaceMap (U := c.pt) (c.π.app i₀))).obj G ⟶
       (modulePullback B S hS (schemeSpaceMap (U := c.pt) (c.π.app i₀))).obj H) :
     ∃ (k : Over i₀) (ψ : (modulePullback B S hS (schemeSpaceMap (T.map k.hom))).obj G ⟶
@@ -227,7 +229,7 @@ theorem exists_homTransport_schemeSpaceMap_eq_of_isLimit (hZ : B.Contains (⊤_ 
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS (yoneda.obj (T.obj i₀))
       (isAlgebraicSpace_yoneda B S hS (T.obj i₀))).mp hqc
   have ha₀ := (isEtale_iff_presheaf_of_yoneda B S hS a₀).mp ha₀'
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U₀) := hU₀
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀) := hU₀
   obtain ⟨W, hW, ⟨eW⟩⟩ := (isAbsolutelyQuasiSeparated_iff_compactSpace_pullback_affine B S hS hZ
     (yoneda.obj (T.obj i₀)) (isAlgebraicSpace_yoneda B S hS (T.obj i₀))).mp hqs U₀ U₀ a₀ a₀ hU₀ hU₀
   have : CompactSpace ((BigFppfOver.toScheme B S hS).obj W) := hW
@@ -243,29 +245,29 @@ theorem exists_homTransport_schemeSpaceMap_eq_of_isLimit (hZ : B.Contains (⊤_ 
     (Yoneda.fullyFaithful.map_injective (by rw [Functor.map_comp, Functor.map_comp]; exact hk'.w))
     hk'
   have hts : t₀ ≫ w₀ = s₀ ≫ w₀ := hk.w.symm
-  have hetale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hetale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
-  have hsurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have hsurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
-  have he : ∀ k : Over i₀, (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have he : ∀ k : Over i₀, (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
         (yoneda.map (pullback.fst ((Over.post T).obj k).hom w₀)) := fun k =>
     MorphismProperty.of_isPullback
       ((IsPullback.of_hasPullback ((Over.post T).obj k).hom w₀).map yoneda).flip (hw₀ ▸ ha₀)
   have hsu : ∀ k : Over i₀, (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf
         (yoneda.map (pullback.fst ((Over.post T).obj k).hom w₀)) := fun k =>
     MorphismProperty.of_isPullback
       ((IsPullback.of_hasPullback ((Over.post T).obj k).hom w₀).map yoneda).flip (hw₀ ▸ hs₀)
-  have hec : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hec : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
         (yoneda.map (pullback.fst ((Over.conePost T i₀).obj c).pt.hom w₀)) :=
     MorphismProperty.of_isPullback
       ((IsPullback.of_hasPullback ((Over.conePost T i₀).obj c).pt.hom w₀).map yoneda).flip
       (hw₀ ▸ ha₀)
-  have hsc : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have hsc : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
         (yoneda.map (pullback.fst ((Over.conePost T i₀).obj c).pt.hom w₀)) :=
     MorphismProperty.of_isPullback
@@ -319,3 +321,4 @@ theorem exists_homTransport_schemeSpaceMap_eq_of_isLimit (hZ : B.Contains (⊤_ 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -39,15 +39,17 @@ substack followed by its inclusion, which is how the étale local chart construc
 * [Stacks Project, Tag 0DU5](https://stacks.math.columbia.edu/tag/0DU5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Groupoids.GroupoidScheme
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Groupoids.GroupoidScheme
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The 1-morphism of a field-valued point sends the tautological point of the spectrum of its
 field to the point of the field-valued point.** The image of the tautological point is the chosen
@@ -60,7 +62,7 @@ theorem pointsMap_fieldValuedPointStackMorphism_fieldSpectrumPoint
           (fieldSpectrumPoint.{u, w} B S hS (FieldValuedPoint.fieldSpectrum B S hS p))) =
       pointClass B S hS 𝒰.val.val 𝒰.val.isFiberedInGroupoids p := by
   refine (class_eq_class_iff_hasCommonExtension B S hS 𝒰.val.val _ _ _).2 ?_
-  exact ⟨_, ⟨𝟙 _⟩, ⟨(Functor.TwoYoneda.chosenLift 𝒰.val.val.p 𝒰.val.isFiberedInGroupoids p.base
+  exact ⟨_, ⟨𝟙 _⟩, ⟨(CategoryTheory.Functor.TwoYoneda.chosenLift 𝒰.val.val.p 𝒰.val.isFiberedInGroupoids p.base
     (Functor.Fiber.mk (a := p.obj) p.over) (Over.mk (𝟙 p.base))).φ⟩⟩
 
 /-- **The objects of a field-valued point's 1-morphism are presented by points over `u`.** Let
@@ -77,30 +79,30 @@ theorem exists_iso_pointwiseToQuotientStack_of_fieldValuedPoint {A : AlgebraicSp
     (j : E.obj p.obj ≅ ((pointwiseToQuotientStackFiber G p.base).obj x).val)
     (hj : (quotientStack G).p.IsHomLift (𝟙 p.base) j.hom)
     (a : (schemeStack.{u, w} B S hS p.base).val.val.obj) :
-    Nonempty (E.obj ((CatFiberedInGroupoids.homFunctor
+    Nonempty (E.obj ((CategoryTheory.CatFiberedInGroupoids.homFunctor
         (fieldValuedPointStackMorphism.{u, w} B S hS 𝒰 p).hom).obj a) ≅
       (pointwiseToQuotientStack G).obj
         ⟨a.left, G.objects.obj.map a.hom.op x⟩) := by
-  let cl := Functor.TwoYoneda.chosenLift 𝒰.val.val.p 𝒰.val.isFiberedInGroupoids p.base
+  let cl := CategoryTheory.Functor.TwoYoneda.chosenLift 𝒰.val.val.p 𝒰.val.isFiberedInGroupoids p.base
     (Functor.Fiber.mk (a := p.obj) p.over) a
   have : 𝒰.val.val.p.IsHomLift a.hom cl.φ := cl.isStronglyCartesian.toIsHomLift
   let jh : E.obj p.obj ⟶ (pointwiseToQuotientStack G).obj ⟨p.base, x⟩ := j.hom
   have hj' : (quotientStack G).p.IsHomLift (𝟙 p.base) jh := hj
   let eφ : E.obj cl.y ⟶ E.obj p.obj := E.map cl.φ
   have : (quotientStack G).p.IsHomLift a.hom eφ :=
-    Functor.isHomLift_map_of_comp_eq E.w a.hom cl.φ
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq E.w a.hom cl.φ
   obtain ⟨φ₁, h₁⟩ : ∃ φ₁ : E.obj cl.y ⟶ (pointwiseToQuotientStack G).obj ⟨p.base, x⟩,
       (quotientStack G).p.IsHomLift a.hom φ₁ :=
     ⟨eφ ≫ jh, IsHomLift.comp_lift_id_right' (quotientStack G).p a.hom eφ p.base jh⟩
-  let c : (⟨a.left, G.objects.obj.map a.hom.op x⟩ : (presheafOfGroupoids
+  let c : (⟨a.left, G.objects.obj.map a.hom.op x⟩ : (CategoryTheory.presheafOfGroupoids
       (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj) ⟶ ⟨p.base, x⟩ :=
     ⟨a.hom, 𝟙 _⟩
-  have : (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p.IsHomLift
+  have : (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p.IsHomLift
       a.hom c :=
-    IsHomLift.map (p := (presheafOfGroupoids
+    IsHomLift.map (p := (CategoryTheory.presheafOfGroupoids
       (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p) c
   have h₂ : (quotientStack G).p.IsHomLift a.hom ((pointwiseToQuotientStack G).map c) :=
-    Functor.isHomLift_map_of_comp_eq (isFibredOneMorphism_pointwiseToQuotientStack G).comp_eq
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq (isFibredOneMorphism_pointwiseToQuotientStack G).comp_eq
       a.hom c
   have hcart : ∀ {X Y} (g : X ⟶ Y), (quotientStack G).p.IsHomLift a.hom g →
       (quotientStack G).p.IsCartesian a.hom g := fun g hg =>
@@ -131,9 +133,9 @@ theorem hasSelfProductEquivalenceAt_of_quotientStackMap_realization
     {H K : Stacks.Groupoids.GroupoidScheme S} (φ : Hom H K)
     [AlgebraicGeometry.IsOpenImmersion φ.mapArrows.left]
     (hHU : B.Contains H.objects.left) (hHR : B.Contains H.arrows.left)
-    (hHP : B.Contains (pullback H.source H.target).left)
+    (hHP : B.Contains (Limits.pullback H.source H.target).left)
     (hKU : B.Contains K.objects.left) (hKR : B.Contains K.arrows.left)
-    (hKP : B.Contains (pullback K.source K.target).left)
+    (hKP : B.Contains (Limits.pullback K.source K.target).left)
     (e : H.objects = K.objects) (hφ : φ.mapObjects = eqToHom e) (u : K.objects.left)
     (hstab : ∀ r : K.arrows.left, K.source.left.base r = u → K.target.left.base r = u →
       ∃ p : H.arrows.left, φ.mapArrows.left.base p = r)
@@ -142,7 +144,7 @@ theorem hasSelfProductEquivalenceAt_of_quotientStackMap_realization
     (hE : E.toFunctor.FullyFaithful)
     (F : quotientStack (K.realization B hS hKU hKR hKP) ⥤ᵇ 𝒳.val.val)
     (hF : F.toFunctor.FullyFaithful)
-    (ι : CatFiberedInGroupoids.homFunctor f.hom ≅ E.toFunctor ⋙
+    (ι : CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ≅ E.toFunctor ⋙
       (quotientStackMap (φ.realization B hS hHU hHR hHP hKU hKR hKP)).toFunctor ⋙ F.toFunctor)
     (p : FieldValuedPoint B S hS 𝒰.val.val)
     (x : (H.realization B hS hHU hHR hHP).objects.obj.obj (op p.base))
@@ -154,11 +156,11 @@ theorem hasSelfProductEquivalenceAt_of_quotientStackMap_realization
       (pointClass B S hS 𝒰.val.val 𝒰.val.isFiberedInGroupoids p) := by
   let M := (quotientStackMap (φ.realization B hS hHU hHR hHP hKU hKR hKP)).toFunctor
   let q := fieldValuedPointStackMorphism.{u, w} B S hS 𝒰 p
-  let Q := CatFiberedInGroupoids.homFunctor q.hom
+  let Q := CategoryTheory.CatFiberedInGroupoids.homFunctor q.hom
   refine ⟨FieldValuedPoint.fieldSpectrum B S hS p, q, _,
     pointsMap_fieldValuedPointStackMorphism_fieldSpectrumPoint B S hS 𝒰 p, ?_⟩
   -- the objects of the image of `Spec k ⟶ 𝒰` are presented by points over `u`
-  have hgood : ∀ a, ∃ X : (presheafOfGroupoids (evaluationGroupoidFunctor
+  have hgood : ∀ a, ∃ X : (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor
       (H.realization B hS hHU hHR hHP).toGroupoidInFunctors)).obj,
       Hom.IsOverPoint B hS hHU hHR hHP ((eqToHom e.symm).left.base u) X.base X.fiber ∧
         Nonempty (E.obj (Q.obj a) ≅ (pointwiseToQuotientStack _).obj X) := fun a =>
@@ -178,19 +180,20 @@ theorem hasSelfProductEquivalenceAt_of_quotientStackMap_realization
     exact ⟨hE.preimage h, by simp [M]⟩
   have : F.toFunctor.Full := hF.full
   have hsurj : ∀ a b, Function.Surjective
-      ((CatFiberedInGroupoids.homFunctor f.hom).map : (Q.obj a ⟶ Q.obj b) → _) := fun a b =>
-    Functor.map_surjective_of_iso_comp (𝟭 _) F.toFunctor (E.toFunctor ⋙ M)
-      (CatFiberedInGroupoids.homFunctor f.hom) ι.symm (hEM a b)
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map : (Q.obj a ⟶ Q.obj b) → _) := fun a b =>
+    CategoryTheory.Functor.map_surjective_of_iso_comp (𝟭 _) F.toFunctor (E.toFunctor ⋙ M)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) ι.symm (hEM a b)
   have : Mono φ.mapArrows := (Over.forget S).mono_of_mono_map
     (inferInstance : Mono φ.mapArrows.left)
   have : M.Faithful := faithful_quotientStackMap_of_mono _
     (Hom.mono_realization_mapArrows B hS φ hHU hHR hHP hKU hKR hKP)
   have : E.toFunctor.Faithful := hE.faithful
   have : F.toFunctor.Faithful := hF.faithful
-  have : (CatFiberedInGroupoids.homFunctor f.hom).Faithful :=
+  have : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).Faithful :=
     Functor.Faithful.of_iso ι.symm
-  exact TwoFibreProductOver.isEquivalence_mapBase_of_surjective _ hsurj fun a b => hsurj b a
+  exact CategoryTheory.TwoFibreProductOver.isEquivalence_mapBase_of_surjective _ hsurj fun a b => hsurj b a
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

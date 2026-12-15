@@ -36,9 +36,10 @@ the functor prorepresented by `k[[t]]`.
   preservation for a prorepresentable functor.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 namespace Deformation
 
@@ -211,3 +212,4 @@ end
 end Deformation
 
 end
+end Stacks

@@ -222,7 +222,7 @@ the groupoid is a section of it, so this is
 theorem universallyInjective_openArrowSource [Subsingleton (openOver G.arrows W).left]
     (hid : ∀ y : G.objects.left, G.identity.left.base y ∈ W) :
     UniversallyInjective (openArrowSource W).left := by
-  refine universallyInjective_of_subsingleton_of_section (openArrowSource W).left
+  refine AlgebraicGeometry.universallyInjective_of_subsingleton_of_section (openArrowSource W).left
     (openArrowIdentity W hid).left ?_
   have h := congrArg Over.Hom.left (openArrowIdentity_comp_source W hid)
   rwa [Over.comp_left, Over.id_left] at h
@@ -246,7 +246,7 @@ theorem subsingleton_openArrowComposables [Subsingleton (openOver G.arrows W).le
     ⟨fun a b => (pullback.snd (openArrowSource W).left
       (openArrowTarget W).left).injective (Subsingleton.elim _ _)⟩
   refine ⟨fun a b => ?_⟩
-  exact (overPullbackLeftIso (openArrowSource W) (openArrowTarget W)).hom.homeomorph.injective
+  exact (AlgebraicGeometry.overPullbackLeftIso (openArrowSource W) (openArrowTarget W)).hom.homeomorph.injective
     (Subsingleton.elim _ _)
 
 /-- **A one-point open of the arrow scheme containing the identity arrows is a subgroupoid.** -/
@@ -306,7 +306,7 @@ universally injective, and universal injectivity is cancellable on the right. -/
 theorem universallyInjective_prodLift [Subsingleton (openOver G.arrows W).left]
     (hid : ∀ y : G.objects.left, G.identity.left.base y ∈ W) :
     UniversallyInjective (prod.lift (openArrowTarget W) (openArrowSource W)).left := by
-  refine universallyInjective_of_comp _
+  refine AlgebraicGeometry.universallyInjective_of_comp _
     (prod.snd : G.objects ⨯ G.objects ⟶ G.objects).left ?_
   have h : (prod.lift (openArrowTarget W) (openArrowSource W)).left ≫
       (prod.snd : G.objects ⨯ G.objects ⟶ G.objects).left = (openArrowSource W).left := by
@@ -324,20 +324,20 @@ injectivity comes instead from the identity section, which is what makes the sta
 unconditional, and unramifiedness of the ambient pre-relation is in the setting of Stacks 06N0
 the DM hypothesis read through **Stacks 050H**, part (4). -/
 theorem mono_prodLift_of_unramified [Subsingleton (openOver G.arrows W).left]
-    [Unramified (prod.lift G.target G.source).left]
+    [AlgebraicGeometry.Unramified (prod.lift G.target G.source).left]
     (hid : ∀ y : G.objects.left, G.identity.left.base y ∈ W) :
     Mono (prod.lift (openArrowTarget W) (openArrowSource W)) := by
-  have : Unramified (prod.lift (openArrowTarget W) (openArrowSource W)).left := by
+  have : AlgebraicGeometry.Unramified (prod.lift (openArrowTarget W) (openArrowSource W)).left := by
     rw [show (prod.lift (openArrowTarget W) (openArrowSource W)).left =
         (openOverι G.arrows W).left ≫ (prod.lift G.target G.source).left from by
       rw [← Over.comp_left, prodLift_openArrowTarget_openArrowSource]]
-    exact MorphismProperty.comp_mem (@Unramified) _ _ inferInstance inferInstance
-  have hpair : Unramified (prod.lift (openArrowTarget W) (openArrowSource W)).left ∧
+    exact MorphismProperty.comp_mem (@AlgebraicGeometry.Unramified) _ _ inferInstance inferInstance
+  have hpair : AlgebraicGeometry.Unramified (prod.lift (openArrowTarget W) (openArrowSource W)).left ∧
       UniversallyInjective (prod.lift (openArrowTarget W) (openArrowSource W)).left :=
     ⟨inferInstance, universallyInjective_prodLift W hid⟩
-  have hmono : Unramified (prod.lift (openArrowTarget W) (openArrowSource W)).left ∧
+  have hmono : AlgebraicGeometry.Unramified (prod.lift (openArrowTarget W) (openArrowSource W)).left ∧
       Mono (prod.lift (openArrowTarget W) (openArrowSource W)).left :=
-    ((universallyInjective_unramified_tfae
+    ((AlgebraicGeometry.universallyInjective_unramified_tfae
       (prod.lift (openArrowTarget W) (openArrowSource W)).left).out 2 1).mp hpair
   have : Mono (prod.lift (openArrowTarget W) (openArrowSource W)).left := hmono.2
   exact Over.mono_of_mono_left _

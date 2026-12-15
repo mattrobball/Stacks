@@ -66,16 +66,18 @@ statement rather than a definition.
 * [Stacks Project, Tag 05WD](https://stacks.math.columbia.edu/tag/05WD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (d : ℕ)
-  (𝒳 : StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (d : ℕ)
+  (𝒳 : CategoryTheory.StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS))
 
 /-- An object of the category `ℋ_d` of degree-`d` finite locally free covers in the big fppf
 site of `S`: an object `U` of the site and an object `Z` of the site which is finite locally
@@ -187,7 +189,7 @@ fppf site. A lift of a base morphism is a base change of the cover, and the uniq
 over a base morphism is its cover component, supplied by the universal property of a cartesian
 square. -/
 theorem isFiberedInGroupoids_finiteCoverProjection :
-    (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)).IsFiberedInGroupoids := by
+    (CategoryTheory.Functor.IsFiberedInGroupoids (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d))) := by
   refine ⟨FiniteCover.exists_lift, ?_⟩
   intro P Q R φ ψ f hf
   change R.U ⟶ Q.U at f
@@ -287,8 +289,8 @@ gap-filler over a base morphism has its cover component supplied by the universa
 cartesian square and its stack component by the universal property of a strongly cartesian
 morphism. -/
 theorem isFiberedInGroupoids_absoluteHilbertProjection :
-    (absoluteHilbertProjection (B := B) (S := S) (hS := hS)
-      (d := d) (𝒳 := 𝒳)).IsFiberedInGroupoids := by
+    (CategoryTheory.Functor.IsFiberedInGroupoids (absoluteHilbertProjection (B := B) (S := S) (hS := hS)
+      (d := d) (𝒳 := 𝒳))) := by
   refine ⟨AbsoluteHilbert.exists_lift, ?_⟩
   intro P Q R φ ψ f hf
   change R.U ⟶ Q.U at f
@@ -312,7 +314,7 @@ theorem isFiberedInGroupoids_absoluteHilbertProjection :
 
 /-! ### The diagram of Stacks 05WD -/
 
-variable {𝒴 : StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS)}
+variable {𝒴 : CategoryTheory.StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS)}
   {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory}
 
 /-- **Stacks 05WD.** The 1-morphism `ℋ_d(𝒳/𝒴) ⟶ ℋ_d(𝒳)` from the relative to the absolute
@@ -392,3 +394,4 @@ theorem forgetRelativeToFiniteCover_eq_comp :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

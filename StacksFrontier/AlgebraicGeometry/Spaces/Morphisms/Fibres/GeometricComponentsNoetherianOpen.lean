@@ -32,23 +32,25 @@ A constructible set stable under generalization in a Noetherian scheme is open (
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The image of the point of the spectrum of a field `κ` under `Spec κ ⟶ Spec R` is the kernel of
 the ring map `R ⟶ κ`. -/
 private theorem asIdeal_spec_map_closedPoint {R κ : Type u} [CommRing R] [Field κ] (φ : R →+* κ)
-    (x : Spec (.of κ)) :
-    ((Spec.map (CommRingCat.ofHom φ)) x : PrimeSpectrum R).asIdeal = RingHom.ker φ := by
-  rw [Spec.map_apply]
+    (x : AlgebraicGeometry.Spec (.of κ)) :
+    ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) x : PrimeSpectrum R).asIdeal = RingHom.ker φ := by
+  rw [AlgebraicGeometry.Spec.map_apply]
   change Ideal.comap φ x.asIdeal = _
   have : x.asIdeal.IsPrime := PrimeSpectrum.isPrime x
   rw [Ideal.eq_bot_of_prime x.asIdeal]
@@ -57,20 +59,20 @@ private theorem asIdeal_spec_map_closedPoint {R κ : Type u} [CommRing R] [Field
 /-- A ring whose fraction field has the cardinality of a residue field of a scheme of the site has
 its spectrum in the site. -/
 private theorem contains_spec_of_residueField_genericPoint {R : Type u} [CommRing R] [IsDomain R]
-    {T : Scheme.{u}} (hT : B.Contains T) (t : T)
-    (e : (Spec (.of R)).residueField (_root_.genericPoint (Spec (.of R))) ≃+* T.residueField t) :
-    B.Contains (Spec (.of R)) := by
-  have hκ : B.Contains (Spec (T.residueField t)) :=
+    {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (t : T)
+    (e : (AlgebraicGeometry.Spec (.of R)).residueField (_root_.genericPoint (AlgebraicGeometry.Spec (.of R))) ≃+* T.residueField t) :
+    B.Contains (AlgebraicGeometry.Spec (.of R)) := by
+  have hκ : B.Contains (AlgebraicGeometry.Spec (T.residueField t)) :=
     (Scheme.size_le_of_mono_quasiCompact (T.fromSpecResidueField t)).trans_lt hT
   refine BigFppfSite.contains_spec_of_mk_lt_cutoff B (lt_of_le_of_lt ?_
     (BigFppfSite.mk_lt_cutoff_of_contains_spec B hκ))
-  let x := _root_.genericPoint (Spec (.of R))
-  have hx : x.asIdeal = ⊥ := congrArg PrimeSpectrum.asIdeal (genericPoint_eq_bot_of_affine (.of R))
+  let x := _root_.genericPoint (AlgebraicGeometry.Spec (.of R))
+  have hx : x.asIdeal = ⊥ := congrArg PrimeSpectrum.asIdeal (AlgebraicGeometry.genericPoint_eq_bot_of_affine (.of R))
   have : x.asIdeal.IsPrime := PrimeSpectrum.isPrime x
   have hinj : Function.Injective (algebraMap R x.asIdeal.ResidueField) := by
     rw [RingHom.injective_iff_ker_eq_bot, Ideal.ker_algebraMap_residueField, hx]
   exact Cardinal.mk_le_of_injective <| e.injective.comp
-    ((Scheme.Spec.residueFieldIso (.of R) x).commRingCatIsoToRingEquiv.symm.injective.comp hinj)
+    ((AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of R) x).commRingCatIsoToRingEquiv.symm.injective.comp hinj)
 
 /-- **Geometrically reduced and connected fibres form an open set over a Noetherian base.** Let
 `f : X ⟶ U` be a proper, flat morphism of finite presentation from an algebraic space to a
@@ -113,16 +115,16 @@ theorem isOpen_setOf_isGeometricallyReducedFibreAt_and_eq_one (U : BigFppfOver B
       ).stableUnderGeneralization hspec hyE, ?_⟩
     obtain ⟨R, _, _, _, φ, hη, hcl, eR, -⟩ :=
       exists_dvr_morphism_of_specializes_with_residueField_equiv 𝒰 hspec hne (𝒰.residueField η')
-    have hV : B.Contains (Spec (.of R)) :=
+    have hV : B.Contains (AlgebraicGeometry.Spec (.of R)) :=
       contains_spec_of_residueField_genericPoint B U.left.property η' eR
     let gR : B.obj hV ⟶ B.obj hS := ObjectProperty.homMk φ ≫ U.hom
     let v : (yoneda.obj U).obj (op (Over.mk gR)) := Over.homMk (ObjectProperty.homMk φ) rfl
-    have hP : B.Contains (Spec (.of (maximalIdeal R).ResidueField)) :=
+    have hP : B.Contains (AlgebraicGeometry.Spec (.of (maximalIdeal R).ResidueField)) :=
       BigFppfSite.contains_spec_residueField_atPrime B hV (maximalIdeal R)
     let gP : B.obj hP ⟶ B.obj hV := ObjectProperty.homMk
-      (Spec.map (CommRingCat.ofHom (algebraMap R (maximalIdeal R).ResidueField)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (maximalIdeal R).ResidueField)))
     let K := AlgebraicClosure (⊥ : Ideal R).ResidueField
-    have hK : B.Contains (Spec (.of K)) := BigFppfSite.contains_spec_algebraicClosure B
+    have hK : B.Contains (AlgebraicGeometry.Spec (.of K)) := BigFppfSite.contains_spec_algebraicClosure B
       (BigFppfSite.contains_spec_residueField_atPrime B hV ⊥)
     have hinjK : Function.Injective (algebraMap R K) := by
       rw [IsScalarTower.algebraMap_eq R (⊥ : Ideal R).ResidueField K, RingHom.coe_comp]
@@ -132,14 +134,14 @@ theorem isOpen_setOf_isGeometricallyReducedFibreAt_and_eq_one (U : BigFppfOver B
       mul_left_cancel₀ ((map_ne_zero_iff _ hinjK).mpr hr.ne_zero) <| by
         simpa only [Algebra.smul_def] using hxy⟩
     let gK : B.obj hK ⟶ B.obj hV :=
-      ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R K)))
+      ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)))
     have hps : FieldValuedPoint.class B S hS (yoneda.obj U)
         { carrier := (maximalIdeal R).ResidueField, contained := hP, toBase := (gP ≫ gR).hom,
           value := (yoneda.obj U).map (Over.homMk gP rfl).op v } =
           (schemePointsHomeomorph B S hS U).symm y' := by
       apply (schemePointsHomeomorph B S hS U).injective
       rw [Homeomorph.apply_symm_apply, ← hcl, schemePointsHomeomorph_apply, pointsToScheme_class]
-      change φ ((Spec.map (CommRingCat.ofHom (algebraMap R (maximalIdeal R).ResidueField)))
+      change φ ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (maximalIdeal R).ResidueField)))
         (closedPoint (maximalIdeal R).ResidueField)) = _
       congr 1
       exact PrimeSpectrum.ext <|
@@ -151,9 +153,9 @@ theorem isOpen_setOf_isGeometricallyReducedFibreAt_and_eq_one (U : BigFppfOver B
           (schemePointsHomeomorph B S hS U).symm η' := by
       apply (schemePointsHomeomorph B S hS U).injective
       rw [Homeomorph.apply_symm_apply, ← hη, schemePointsHomeomorph_apply, pointsToScheme_class]
-      change φ ((Spec.map (CommRingCat.ofHom (algebraMap R K))) (closedPoint K)) = _
+      change φ ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K))) (closedPoint K)) = _
       congr 1
-      rw [genericPoint_eq_bot_of_affine]
+      rw [AlgebraicGeometry.genericPoint_eq_bot_of_affine]
       exact PrimeSpectrum.ext <| (asIdeal_spec_map_closedPoint (algebraMap R K) _).trans
         ((RingHom.injective_iff_ker_eq_bot _).mp hinjK)
     have key := numberGeometricConnectedComponents_eq_one_of_dvr B S hS f hX hY hf hfl hfp hV gR
@@ -161,3 +163,4 @@ theorem isOpen_setOf_isGeometricallyReducedFibreAt_and_eq_one (U : BigFppfOver B
     rwa [hpK] at key
 
 end AlgebraicGeometry.Space
+end Stacks

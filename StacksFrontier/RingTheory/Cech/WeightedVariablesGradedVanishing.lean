@@ -47,9 +47,10 @@ algebraic content of the vanishing `H^q(𝐏^{n-1}, 𝒪(e)) = 0` for `q > 0` an
 * [Stacks Project, Tag 01XT](https://stacks.math.columbia.edu/tag/01XT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 attribute [local instance] instVAddNatIntGradedLocalizedModule
 
@@ -139,7 +140,7 @@ theorem isKoszulRegular_yVar [Nontrivial R] (n' : ℕ) :
 /-- **Outside the top degree a homogeneous cocycle is a homogeneous coboundary**, in every
 weight. -/
 theorem exists_eq_cechD_of_ne [Nontrivial R] (n' : ℕ) (e : ℤ) (p : ℕ) (hp : p + 1 ≠ n' + 1)
-    {z : cechTerm (yVar R m (n' + 1)) (Ring R m (n' + 1)) (p + 1)}
+    {z : Root.Cech.cechTerm (yVar R m (n' + 1)) (Ring R m (n' + 1)) (p + 1)}
     (hz : z ∈ gradedCechTerm (natGrading R m (n' + 1)) (intGrading R m (n' + 1))
       (yVar R m (n' + 1)) e (p + 1))
     (hdz : cechD (yVar R m (n' + 1)) (Ring R m (n' + 1)) (p + 1) z = 0) :
@@ -149,7 +150,7 @@ theorem exists_eq_cechD_of_ne [Nontrivial R] (n' : ℕ) (e : ℤ) (p : ℕ) (hp 
     (isKoszulRegular_yVar R m n') (p + 1) hp
   exact exists_eq_cechD_of_exactAt (natGrading R m (n' + 1)) (intGrading R m (n' + 1))
     (yVar R m (n' + 1)) (c := fun _ => 1) (yVar_mem R m (n' + 1)) e p
-    (((cechComplex _ _).exactAt_iff_isZero_homology (p + 1)).2 h0) hz hdz
+    (((Root.Cech.cechComplex _ _).exactAt_iff_isZero_homology (p + 1)).2 h0) hz hdz
 
 /-! ### The top degree -/
 
@@ -199,7 +200,7 @@ theorem prod_yVar_mem [Nontrivial R] {N : ℕ} (s : Finset (Fin N)) :
 /-- **The top-degree statement**: in degree `n` every fraction of weight `e > -n` is the
 coboundary of a cochain of weight `e`. -/
 theorem exists_eq_cechD_top [Nontrivial R] (n' : ℕ) (e : ℤ) (he : -((n' : ℤ) + 1) < e)
-    (z : cechTerm (yVar R m (n' + 1)) (Ring R m (n' + 1)) (n' + 1))
+    (z : Root.Cech.cechTerm (yVar R m (n' + 1)) (Ring R m (n' + 1)) (n' + 1))
     (hz : z ∈ gradedCechTerm (natGrading R m (n' + 1)) (intGrading R m (n' + 1))
       (yVar R m (n' + 1)) e (n' + 1)) :
     ∃ w ∈ gradedCechTerm (natGrading R m (n' + 1)) (intGrading R m (n' + 1))
@@ -321,7 +322,7 @@ theorem exists_eq_cechD_top [Nontrivial R] (n' : ℕ) (e : ℤ) (he : -((n' : �
 
 /-- The Čech terms of a trivial ring vanish. -/
 theorem cechTerm_eq_zero_of_subsingleton [Subsingleton R] {N p : ℕ}
-    (z : cechTerm (yVar R m N) (Ring R m N) p) : z = 0 := by
+    (z : Root.Cech.cechTerm (yVar R m N) (Ring R m N) p) : z = 0 := by
   have : Subsingleton (Ring R m N) := inferInstance
   refine DFinsupp.ext fun s => ?_
   have : Subsingleton (cechMod (yVar R m N) (Ring R m N) s.val) := by
@@ -335,7 +336,7 @@ theorem cechTerm_eq_zero_of_subsingleton [Subsingleton R] {N p : ℕ}
 /-- **A homogeneous cocycle of weight `e > -n` is the coboundary of a homogeneous cochain of
 weight `e`**, in the extended Čech complex `C^•(y₁, …, y_n; A)` and in every degree `p + 1`. -/
 theorem exists_eq_cechD_of_neg_lt (e : ℤ) (he : -(n : ℤ) < e) (p : ℕ)
-    {z : cechTerm (yVar R m n) (Ring R m n) (p + 1)}
+    {z : Root.Cech.cechTerm (yVar R m n) (Ring R m n) (p + 1)}
     (hz : z ∈ gradedCechTerm (natGrading R m n) (intGrading R m n) (yVar R m n) e (p + 1))
     (hdz : cechD (yVar R m n) (Ring R m n) (p + 1) z = 0) :
     ∃ w ∈ gradedCechTerm (natGrading R m n) (intGrading R m n) (yVar R m n) e p,
@@ -359,11 +360,11 @@ theorem exists_eq_cechD_of_neg_lt (e : ℤ) (he : -(n : ℤ) < e) (p : ℕ)
 is a finite sum of homogeneous cochains of weights at least `e` is the coboundary of a finite sum
 of homogeneous cochains of the same weights. -/
 theorem exists_eq_cechD_sum (e : ℤ) (he : -(n : ℤ) < e) (p : ℕ) (t : Finset ℤ)
-    (ht : ∀ d ∈ t, e ≤ d) (z : ℤ → cechTerm (yVar R m n) (Ring R m n) (p + 1))
+    (ht : ∀ d ∈ t, e ≤ d) (z : ℤ → Root.Cech.cechTerm (yVar R m n) (Ring R m n) (p + 1))
     (hz : ∀ d ∈ t,
       z d ∈ gradedCechTerm (natGrading R m n) (intGrading R m n) (yVar R m n) d (p + 1))
     (hdz : cechD (yVar R m n) (Ring R m n) (p + 1) (∑ d ∈ t, z d) = 0) :
-    ∃ w : ℤ → cechTerm (yVar R m n) (Ring R m n) p,
+    ∃ w : ℤ → Root.Cech.cechTerm (yVar R m n) (Ring R m n) p,
       (∀ d ∈ t, w d ∈ gradedCechTerm (natGrading R m n) (intGrading R m n) (yVar R m n) d p) ∧
         cechD (yVar R m n) (Ring R m n) p (∑ d ∈ t, w d) = ∑ d ∈ t, z d := by
   classical
@@ -383,3 +384,4 @@ theorem exists_eq_cechD_sum (e : ℤ) (he : -(n : ℤ) < e) (p : ℕ) (t : Finse
 end Cech.WeightedVariables
 
 end
+end Stacks

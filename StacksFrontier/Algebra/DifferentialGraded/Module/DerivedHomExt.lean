@@ -62,9 +62,10 @@ is therefore composed with `ModuleCat.uliftFunctor`, so that both sides are func
   [Tag 0BYV](https://stacks.math.columbia.edu/tag/0BYV).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -174,3 +175,4 @@ def extComparisonUnit (n : ℤ) :
 end DifferentialGradedModule
 
 end
+end Stacks

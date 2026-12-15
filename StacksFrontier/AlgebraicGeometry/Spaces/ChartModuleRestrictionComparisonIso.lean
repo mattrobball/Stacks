@@ -136,14 +136,14 @@ namespace AlgebraicGeometry
 /-- Restricting a morphism of schemes to an open `O` of its target and the preimage of that open,
 after restricting further to an open `O'` inside that preimage, is, on global sections and read
 through `AlgebraicGeometry.Scheme.restrictFunctorΓ`, the map `appLE` between `O` and `O'`. -/
-theorem Scheme.restrictFunctorΓ_inv_app_comp_Γ_map_homOfLE_comp_morphismRestrict
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.restrictFunctorΓ_inv_app_comp_Γ_map_homOfLE_comp_morphismRestrict
     {X Y : Scheme.{u}} (f : X ⟶ Y) (O : Y.Opens) (O' : X.Opens) (hle : O' ≤ f ⁻¹ᵁ O)
     (r : Γ(Y, O)) :
     (Scheme.Γ.map (X.homOfLE hle ≫ (f ∣_ O)).op).hom
         (((Scheme.restrictFunctorΓ (X := Y)).inv.app (op O)).hom r) =
       ((Scheme.restrictFunctorΓ (X := X)).inv.app (op O')).hom (f.appLE O O' hle r) := by
   have e1 := congrArg (fun φ => CommRingCat.Hom.hom φ r)
-    (Scheme.restrictFunctorΓ_inv_app_comp_Γ_map_morphismRestrict f O)
+    (Stacks.AlgebraicGeometry.Scheme.restrictFunctorΓ_inv_app_comp_Γ_map_morphismRestrict f O)
   have e2 := congrArg (fun φ => CommRingCat.Hom.hom φ (f.app O r))
     ((Scheme.restrictFunctorΓ (X := X)).inv.naturality (homOfLE hle).op)
   have e1' : (Scheme.Γ.map (f ∣_ O).op).hom
@@ -155,7 +155,7 @@ theorem Scheme.restrictFunctorΓ_inv_app_comp_Γ_map_homOfLE_comp_morphismRestri
 /-- A morphism of modules on a scheme commutes with the action of functions on sections, with the
 action on the source read through `AlgebraicGeometry.Scheme.Modules` sections and the one on the
 target through the underlying sheaf of modules. -/
-theorem Scheme.Modules.Hom.app_smul_val {Y : Scheme.{u}} {F G : Y.Modules} (φ : F ⟶ G)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.Hom.app_smul_val {Y : Scheme.{u}} {F G : Y.Modules} (φ : F ⟶ G)
     (V : Y.Opens) (t : Γ(Y, V)) (z : Γ(F, V)) :
     (φ.val.app (op V)).hom (t • z) =
       (show Y.ringCatSheaf.obj.obj (op V) from t) • (φ.val.app (op V)).hom z :=
@@ -163,28 +163,28 @@ theorem Scheme.Modules.Hom.app_smul_val {Y : Scheme.{u}} {F G : Y.Modules} (φ :
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    (X : AlgebraicSpaces B S hS) (M : Modules.{u, u} B S hS X.obj X.property)
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
 
 /-! ### Sections of the chart restriction -/
 
 /-- A section of `M` over the étale chart cut out by a Zariski open `O` of the chart scheme of
 `U`, read as a section of the chart restriction `M|_U` over `O`: the unit of Zariski
 sheafification, after the universe lift of the sections. -/
-noncomputable def chartSectionsToRestrict (U : SmallEtale B S hS
-    X.obj) (O : (chartScheme U).Opens) :
-    M.val.obj (op (openChart B S hS X.obj U O)) →+
-      (restrictToChartScheme B S hS X.obj X.property M U).val.obj (op O) := by
-  letI : HasSheafify (Opens.grothendieckTopology (chartScheme U)) AddCommGrpCat.{u} :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartSectionsToRestrict (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS
+    X.obj) (O : (Stacks.AlgebraicGeometry.Space.chartScheme U).Opens) :
+    M.val.obj (op (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj U O)) →+
+      (Stacks.AlgebraicGeometry.Space.restrictToChartScheme B S hS X.obj X.property M U).val.obj (op O) := by
+  letI : HasSheafify (Opens.grothendieckTopology (Stacks.AlgebraicGeometry.Space.chartScheme U)) AddCommGrpCat.{u} :=
     hasSheafifyEssentiallySmallSite _ _
-  letI : (Opens.grothendieckTopology (chartScheme U)).WEqualsLocallyBijective
+  letI : (Opens.grothendieckTopology (Stacks.AlgebraicGeometry.Space.chartScheme U)).WEqualsLocallyBijective
       AddCommGrpCat.{u} :=
     GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall _
-  exact (((PresheafOfModules.sheafificationAdjunction (𝟙 (chartScheme U).ringCatSheaf.obj)).unit.app
-      ((PresheafOfModules.pushforward (chartSchemeRestrictionRingHom B S hS X.obj U)).obj
-        (SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u} M).val)).app
+  exact (((PresheafOfModules.sheafificationAdjunction (𝟙 (Stacks.AlgebraicGeometry.Space.chartScheme U).ringCatSheaf.obj)).unit.app
+      ((PresheafOfModules.pushforward (Stacks.AlgebraicGeometry.Space.chartSchemeRestrictionRingHom B S hS X.obj U)).obj
+        (Stacks.SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u} M).val)).app
           (op O)).hom.toAddMonoidHom.comp
-    (AddEquiv.ulift (α := M.val.obj (op (openChart B S hS X.obj U O)))).symm.toAddMonoidHom
+    (AddEquiv.ulift (α := M.val.obj (op (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj U O)))).symm.toAddMonoidHom
 
 /-- Abelian-group-valued presheaves on the opens of a chart scheme sheafify.
 
@@ -192,8 +192,8 @@ Not an instance: instance search finds this through Mathlib's plus construction
 (`CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover` and
 the generic `WEqualsLocallyBijective` instance), so that the abelian structures built on it have one
 elaborated form; use it by name only where a term is wanted. -/
-private theorem hasSheafify_chartScheme (U : SmallEtale B S hS X.obj) :
-    HasSheafify (Opens.grothendieckTopology (chartScheme U)) AddCommGrpCat.{u} :=
+private theorem _root_.Stacks.AlgebraicGeometry.Space.hasSheafify_chartScheme (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    HasSheafify (Opens.grothendieckTopology (Stacks.AlgebraicGeometry.Space.chartScheme U)) AddCommGrpCat.{u} :=
   hasSheafifyEssentiallySmallSite _ _
 
 /-- On the opens of a chart scheme, weak equivalences are the locally bijective maps.
@@ -202,95 +202,95 @@ Not an instance: instance search finds this through Mathlib's plus construction
 (`CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover` and
 the generic `WEqualsLocallyBijective` instance), so that the abelian structures built on it have one
 elaborated form; use it by name only where a term is wanted. -/
-private theorem wEqualsLocallyBijective_chartScheme (U : SmallEtale B S hS X.obj) :
-    (Opens.grothendieckTopology (chartScheme U)).WEqualsLocallyBijective AddCommGrpCat.{u} :=
+private theorem _root_.Stacks.AlgebraicGeometry.Space.wEqualsLocallyBijective_chartScheme (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    (Opens.grothendieckTopology (Stacks.AlgebraicGeometry.Space.chartScheme U)).WEqualsLocallyBijective AddCommGrpCat.{u} :=
   GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall _
 
 variable {X M} in
 /-- `AlgebraicGeometry.Space.chartSectionsToRestrict` is the unit of Zariski sheafification. -/
-theorem chartSectionsToRestrict_apply (U : SmallEtale B S hS X.obj) (O : (chartScheme U).Opens)
-    (x : M.val.obj (op (openChart B S hS X.obj U O))) :
-    letI : HasSheafify (Opens.grothendieckTopology (chartScheme U)) AddCommGrpCat.{u} :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartSectionsToRestrict_apply (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (O : (Stacks.AlgebraicGeometry.Space.chartScheme U).Opens)
+    (x : M.val.obj (op (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj U O))) :
+    letI : HasSheafify (Opens.grothendieckTopology (Stacks.AlgebraicGeometry.Space.chartScheme U)) AddCommGrpCat.{u} :=
       hasSheafifyEssentiallySmallSite _ _
-    letI : (Opens.grothendieckTopology (chartScheme U)).WEqualsLocallyBijective
+    letI : (Opens.grothendieckTopology (Stacks.AlgebraicGeometry.Space.chartScheme U)).WEqualsLocallyBijective
         AddCommGrpCat.{u} :=
       GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall _
-    chartSectionsToRestrict X M U O x =
-      ((PresheafOfModules.sheafificationAdjunction (𝟙 (chartScheme U).ringCatSheaf.obj)).unit.app
-        ((PresheafOfModules.pushforward (chartSchemeRestrictionRingHom B S hS X.obj U)).obj
-          (SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u} M).val)).app (op O)
+    Stacks.AlgebraicGeometry.Space.chartSectionsToRestrict X M U O x =
+      ((PresheafOfModules.sheafificationAdjunction (𝟙 (Stacks.AlgebraicGeometry.Space.chartScheme U).ringCatSheaf.obj)).unit.app
+        ((PresheafOfModules.pushforward (Stacks.AlgebraicGeometry.Space.chartSchemeRestrictionRingHom B S hS X.obj U)).obj
+          (Stacks.SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u} M).val)).app (op O)
         (ULift.up x) :=
   rfl
 
 /-- **The sections of the chart restriction over a Zariski open are the sections of `M` over the
 étale chart it cuts out**: the restricted presheaf is already a Zariski sheaf, the index functor
 being continuous, so the unit of sheafification is bijective on it. -/
-theorem bijective_chartSectionsToRestrict (U : SmallEtale B S hS X.obj)
-    (O : (chartScheme U).Opens) :
-    Function.Bijective (chartSectionsToRestrict X M U O) := by
-  have := isContinuous_openChartFunctor B S hS X U
-  have hP : Presheaf.IsSheaf (Opens.grothendieckTopology (chartScheme U))
-      ((PresheafOfModules.pushforward (chartSchemeRestrictionRingHom B S hS X.obj U)).obj
-        (SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u} M).val).presheaf :=
-    ((SheafOfModules.pushforward.{u} (chartSchemeRestrictionSheafHom B S hS X.property U)).obj
-      (SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u} M)).isSheaf
+theorem _root_.Stacks.AlgebraicGeometry.Space.bijective_chartSectionsToRestrict (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (O : (Stacks.AlgebraicGeometry.Space.chartScheme U).Opens) :
+    Function.Bijective (Stacks.AlgebraicGeometry.Space.chartSectionsToRestrict X M U O) := by
+  have := Stacks.AlgebraicGeometry.Space.isContinuous_openChartFunctor B S hS X U
+  have hP : Presheaf.IsSheaf (Opens.grothendieckTopology (Stacks.AlgebraicGeometry.Space.chartScheme U))
+      ((PresheafOfModules.pushforward (Stacks.AlgebraicGeometry.Space.chartSchemeRestrictionRingHom B S hS X.obj U)).obj
+        (Stacks.SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u} M).val).presheaf :=
+    ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.chartSchemeRestrictionSheafHom B S hS X.property U)).obj
+      (Stacks.SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u} M)).isSheaf
   have := isIso_toSheafify _ hP
   have hb := ConcreteCategory.bijective_of_isIso ((toSheafify
-      (Opens.grothendieckTopology (chartScheme U))
-      ((PresheafOfModules.pushforward (chartSchemeRestrictionRingHom B S hS X.obj U)).obj
-        (SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u} M).val).presheaf).app (op O))
-  exact hb.comp (AddEquiv.ulift (α := M.val.obj (op (openChart B S hS X.obj U O)))).symm.bijective
+      (Opens.grothendieckTopology (Stacks.AlgebraicGeometry.Space.chartScheme U))
+      ((PresheafOfModules.pushforward (Stacks.AlgebraicGeometry.Space.chartSchemeRestrictionRingHom B S hS X.obj U)).obj
+        (Stacks.SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u} M).val).presheaf).app (op O))
+  exact hb.comp (AddEquiv.ulift (α := M.val.obj (op (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj U O)))).symm.bijective
 
 /-- `AlgebraicGeometry.Space.chartSectionsToRestrict` is semilinear along the identification of
 the functions on a Zariski open with the functions on the étale chart it cuts out. -/
-theorem chartSectionsToRestrict_smul (U : SmallEtale B S hS X.obj) (O : (chartScheme U).Opens)
-    (r : (chartScheme U).ringCatSheaf.obj.obj (op O))
-    (x : M.val.obj (op (openChart B S hS X.obj U O))) :
-    chartSectionsToRestrict X M U O
-        ((show chartRing B S hS X.obj X.property (openChart B S hS X.obj U O) from
-          ((chartSchemeRestrictionRingHom B S hS X.obj U).app (op O)).hom r) • x) =
-      r • chartSectionsToRestrict X M U O x := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartSectionsToRestrict_smul (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (O : (Stacks.AlgebraicGeometry.Space.chartScheme U).Opens)
+    (r : (Stacks.AlgebraicGeometry.Space.chartScheme U).ringCatSheaf.obj.obj (op O))
+    (x : M.val.obj (op (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj U O))) :
+    Stacks.AlgebraicGeometry.Space.chartSectionsToRestrict X M U O
+        ((show Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj U O) from
+          ((Stacks.AlgebraicGeometry.Space.chartSchemeRestrictionRingHom B S hS X.obj U).app (op O)).hom r) • x) =
+      r • Stacks.AlgebraicGeometry.Space.chartSectionsToRestrict X M U O x := by
   exact (((PresheafOfModules.sheafificationAdjunction
-    (𝟙 (chartScheme U).ringCatSheaf.obj)).unit.app
-      ((PresheafOfModules.pushforward (chartSchemeRestrictionRingHom B S hS X.obj U)).obj
-        (SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u} M).val)).app
+    (𝟙 (Stacks.AlgebraicGeometry.Space.chartScheme U).ringCatSheaf.obj)).unit.app
+      ((PresheafOfModules.pushforward (Stacks.AlgebraicGeometry.Space.chartSchemeRestrictionRingHom B S hS X.obj U)).obj
+        (Stacks.SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u} M).val)).app
       (op O)).hom.map_smul r (ULift.up x)
 
 /-- `AlgebraicGeometry.Space.chartSectionsToRestrict` is natural in the Zariski open. -/
-theorem chartSectionsToRestrict_naturality (U : SmallEtale B S hS X.obj)
-    {O O' : (chartScheme U).Opens} (i : O' ⟶ O)
-    (x : M.val.obj (op (openChart B S hS X.obj U O))) :
-    (restrictToChartScheme B S hS X.obj X.property M U).val.map i.op (chartSectionsToRestrict X
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartSectionsToRestrict_naturality (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    {O O' : (Stacks.AlgebraicGeometry.Space.chartScheme U).Opens} (i : O' ⟶ O)
+    (x : M.val.obj (op (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj U O))) :
+    (Stacks.AlgebraicGeometry.Space.restrictToChartScheme B S hS X.obj X.property M U).val.map i.op (Stacks.AlgebraicGeometry.Space.chartSectionsToRestrict X
         M U O x) =
-      chartSectionsToRestrict X M U O'
-        (M.val.map ((openChartFunctor B S hS X.obj U).map i).op x) := by
+      Stacks.AlgebraicGeometry.Space.chartSectionsToRestrict X M U O'
+        (M.val.map ((Stacks.AlgebraicGeometry.Space.openChartFunctor B S hS X.obj U).map i).op x) := by
   exact (PresheafOfModules.naturality_apply ((PresheafOfModules.sheafificationAdjunction
-    (𝟙 (chartScheme U).ringCatSheaf.obj)).unit.app
-      ((PresheafOfModules.pushforward (chartSchemeRestrictionRingHom B S hS X.obj U)).obj
-        (SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u} M).val)) i.op (ULift.up x)).symm
+    (𝟙 (Stacks.AlgebraicGeometry.Space.chartScheme U).ringCatSheaf.obj)).unit.app
+      ((PresheafOfModules.pushforward (Stacks.AlgebraicGeometry.Space.chartSchemeRestrictionRingHom B S hS X.obj U)).obj
+        (Stacks.SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u} M).val)) i.op (ULift.up x)).symm
 
 /-! ### The comparison on sections -/
 
 /-- **The direct-image form of the comparison on sections**: over a Zariski open `O` of the larger
 chart scheme it is restriction of sections of `M` along the morphism of étale charts
 `AlgebraicGeometry.Space.openChartRestrict`. -/
-theorem restrictToChartSchemePushforwardComparison_chartSectionsToRestrict
-    {U V : SmallEtale B S hS X.obj} (g : V ⟶ U) (O : (chartScheme U).Opens)
-    (x : M.val.obj (op (openChart B S hS X.obj U O))) :
-    (restrictToChartSchemePushforwardComparison B S hS X.obj X.property M g).val.app (op O)
-        (chartSectionsToRestrict X M U O x) =
-      chartSectionsToRestrict X M V (chartSchemeMap g ⁻¹ᵁ O)
-        (M.val.map (openChartRestrict B S hS X.obj g O).op x) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.restrictToChartSchemePushforwardComparison_chartSectionsToRestrict
+    {U V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj} (g : V ⟶ U) (O : (Stacks.AlgebraicGeometry.Space.chartScheme U).Opens)
+    (x : M.val.obj (op (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj U O))) :
+    (Stacks.AlgebraicGeometry.Space.restrictToChartSchemePushforwardComparison B S hS X.obj X.property M g).val.app (op O)
+        (Stacks.AlgebraicGeometry.Space.chartSectionsToRestrict X M U O x) =
+      Stacks.AlgebraicGeometry.Space.chartSectionsToRestrict X M V (Stacks.AlgebraicGeometry.Space.chartSchemeMap g ⁻¹ᵁ O)
+        (M.val.map (Stacks.AlgebraicGeometry.Space.openChartRestrict B S hS X.obj g O).op x) := by
   have h := PresheafOfModules.toPresheaf_map_sheafificationHomEquiv_def
-    (𝟙 (chartScheme U).ringCatSheaf.obj)
-    (restrictToChartSchemePushforwardComparison B S hS X.obj X.property M g)
-  have h2 : PresheafOfModules.sheafificationHomEquiv (𝟙 (chartScheme U).ringCatSheaf.obj)
-      (restrictToChartSchemePushforwardComparison B S hS X.obj X.property M g) =
-      chartRestrictionPresheafComparison B S hS X.obj g
-          (SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u} M).val ≫
-        (PresheafOfModules.pushforward (chartSchemeMap g).toRingCatSheafHom.hom).map
+    (𝟙 (Stacks.AlgebraicGeometry.Space.chartScheme U).ringCatSheaf.obj)
+    (Stacks.AlgebraicGeometry.Space.restrictToChartSchemePushforwardComparison B S hS X.obj X.property M g)
+  have h2 : PresheafOfModules.sheafificationHomEquiv (𝟙 (Stacks.AlgebraicGeometry.Space.chartScheme U).ringCatSheaf.obj)
+      (Stacks.AlgebraicGeometry.Space.restrictToChartSchemePushforwardComparison B S hS X.obj X.property M g) =
+      Stacks.AlgebraicGeometry.Space.chartRestrictionPresheafComparison B S hS X.obj g
+          (Stacks.SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u} M).val ≫
+        (PresheafOfModules.pushforward (Stacks.AlgebraicGeometry.Space.chartSchemeMap g).toRingCatSheafHom.hom).map
           ((PresheafOfModules.sheafificationAdjunction
-            (𝟙 (chartScheme V).ringCatSheaf.obj)).unit.app _) :=
+            (𝟙 (Stacks.AlgebraicGeometry.Space.chartScheme V).ringCatSheaf.obj)).unit.app _) :=
     Equiv.apply_symm_apply _ _
   rw [h2] at h
   exact (ConcreteCategory.congr_hom (congrArg (NatTrans.app · (op O)) h) (ULift.up x)).symm
@@ -298,53 +298,53 @@ theorem restrictToChartSchemePushforwardComparison_chartSectionsToRestrict
 /-- **The inverse-image form of the comparison on sections**: on the pullback of a section `a`
 over `O` to an open `O'` of the preimage it is the restriction to `O'` of the direct-image form of
 the comparison at `a`. -/
-theorem restrictToChartSchemePullbackComparison_pullbackSection
-    {U V : SmallEtale B S hS X.obj} (g : V ⟶ U) (O : (chartScheme U).Opens)
-    (O' : (chartScheme V).Opens) (hle : O' ≤ chartSchemeMap g ⁻¹ᵁ O)
-    (a : (restrictToChartScheme B S hS X.obj X.property M U).val.obj (op O)) :
-    (restrictToChartSchemePullbackComparison B S hS X.obj X.property M g).val.app (op O')
-        (Scheme.Modules.pullbackSection (chartSchemeMap g)
-          (restrictToChartScheme B S hS X.obj X.property M U) O O' hle a) =
-      (restrictToChartScheme B S hS X.obj X.property M V).val.map (homOfLE hle).op
-        ((restrictToChartSchemePushforwardComparison B S hS X.obj X.property M g).val.app
+theorem _root_.Stacks.AlgebraicGeometry.Space.restrictToChartSchemePullbackComparison_pullbackSection
+    {U V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj} (g : V ⟶ U) (O : (Stacks.AlgebraicGeometry.Space.chartScheme U).Opens)
+    (O' : (Stacks.AlgebraicGeometry.Space.chartScheme V).Opens) (hle : O' ≤ Stacks.AlgebraicGeometry.Space.chartSchemeMap g ⁻¹ᵁ O)
+    (a : (Stacks.AlgebraicGeometry.Space.restrictToChartScheme B S hS X.obj X.property M U).val.obj (op O)) :
+    (Stacks.AlgebraicGeometry.Space.restrictToChartSchemePullbackComparison B S hS X.obj X.property M g).val.app (op O')
+        (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection (Stacks.AlgebraicGeometry.Space.chartSchemeMap g)
+          (Stacks.AlgebraicGeometry.Space.restrictToChartScheme B S hS X.obj X.property M U) O O' hle a) =
+      (Stacks.AlgebraicGeometry.Space.restrictToChartScheme B S hS X.obj X.property M V).val.map (homOfLE hle).op
+        ((Stacks.AlgebraicGeometry.Space.restrictToChartSchemePushforwardComparison B S hS X.obj X.property M g).val.app
             (op O) a) := by
-  have hc : (Scheme.Modules.pullbackPushforwardAdjunction (chartSchemeMap g)).unit.app
-        (restrictToChartScheme B S hS X.obj X.property M U) ≫
-      (Scheme.Modules.pushforward (chartSchemeMap g)).map
-        (restrictToChartSchemePullbackComparison B S hS X.obj X.property M g) =
-      restrictToChartSchemePushforwardComparison B S hS X.obj X.property M g :=
-    ((Scheme.Modules.pullbackPushforwardAdjunction (chartSchemeMap g)).homEquiv_unit
+  have hc : (Scheme.Modules.pullbackPushforwardAdjunction (Stacks.AlgebraicGeometry.Space.chartSchemeMap g)).unit.app
+        (Stacks.AlgebraicGeometry.Space.restrictToChartScheme B S hS X.obj X.property M U) ≫
+      (Scheme.Modules.pushforward (Stacks.AlgebraicGeometry.Space.chartSchemeMap g)).map
+        (Stacks.AlgebraicGeometry.Space.restrictToChartSchemePullbackComparison B S hS X.obj X.property M g) =
+      Stacks.AlgebraicGeometry.Space.restrictToChartSchemePushforwardComparison B S hS X.obj X.property M g :=
+    ((Scheme.Modules.pullbackPushforwardAdjunction (Stacks.AlgebraicGeometry.Space.chartSchemeMap g)).homEquiv_unit
       _ _ _).symm.trans (Equiv.apply_symm_apply _ _)
   have h1 := ConcreteCategory.congr_hom (congrArg (fun φ => φ.val.app (op O)) hc) a
-  delta Scheme.Modules.pullbackSection
+  delta Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection
   exact (PresheafOfModules.naturality_apply
-    (restrictToChartSchemePullbackComparison B S hS X.obj X.property M g).val
+    (Stacks.AlgebraicGeometry.Space.restrictToChartSchemePullbackComparison B S hS X.obj X.property M g).val
         (homOfLE hle).op _).trans
       (congrArg _ h1)
 
 /-- **The comparison on the pullback of a section of `M`**: the comparison sends the pullback to
 `O'` of the section over `O` given by a section `x` of `M` to the section over `O'` given by the
 restriction of `x` to the chart cut out by `O'`. -/
-theorem restrictToChartSchemePullbackComparison_pullbackSection_chartSectionsToRestrict
-    {U V : SmallEtale B S hS X.obj} (g : V ⟶ U) (O : (chartScheme U).Opens)
-    (O' : (chartScheme V).Opens) (hle : O' ≤ chartSchemeMap g ⁻¹ᵁ O)
-    (x : M.val.obj (op (openChart B S hS X.obj U O))) :
-    (restrictToChartSchemePullbackComparison B S hS X.obj X.property M g).val.app (op O')
-        (Scheme.Modules.pullbackSection (chartSchemeMap g)
-          (restrictToChartScheme B S hS X.obj X.property M U) O O' hle
-              (chartSectionsToRestrict X M U O x)) =
-      chartSectionsToRestrict X M V O'
-        (M.val.map ((openChartFunctor B S hS X.obj V).map (homOfLE hle) ≫
-          openChartRestrict B S hS X.obj g O).op x) := by
-  have hk : M.val.map ((openChartFunctor B S hS X.obj V).map (homOfLE hle) ≫
-      openChartRestrict B S hS X.obj g O).op x =
-        M.val.map ((openChartFunctor B S hS X.obj V).map (homOfLE hle)).op
-          (M.val.map (openChartRestrict B S hS X.obj g O).op x) :=
-    ConcreteCategory.congr_hom (M.val.map_comp (openChartRestrict B S hS X.obj g O).op
-      ((openChartFunctor B S hS X.obj V).map (homOfLE hle)).op) x
-  rw [restrictToChartSchemePullbackComparison_pullbackSection,
-    restrictToChartSchemePushforwardComparison_chartSectionsToRestrict, hk]
-  exact chartSectionsToRestrict_naturality X M V (homOfLE hle) _
+theorem _root_.Stacks.AlgebraicGeometry.Space.restrictToChartSchemePullbackComparison_pullbackSection_chartSectionsToRestrict
+    {U V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj} (g : V ⟶ U) (O : (Stacks.AlgebraicGeometry.Space.chartScheme U).Opens)
+    (O' : (Stacks.AlgebraicGeometry.Space.chartScheme V).Opens) (hle : O' ≤ Stacks.AlgebraicGeometry.Space.chartSchemeMap g ⁻¹ᵁ O)
+    (x : M.val.obj (op (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj U O))) :
+    (Stacks.AlgebraicGeometry.Space.restrictToChartSchemePullbackComparison B S hS X.obj X.property M g).val.app (op O')
+        (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection (Stacks.AlgebraicGeometry.Space.chartSchemeMap g)
+          (Stacks.AlgebraicGeometry.Space.restrictToChartScheme B S hS X.obj X.property M U) O O' hle
+              (Stacks.AlgebraicGeometry.Space.chartSectionsToRestrict X M U O x)) =
+      Stacks.AlgebraicGeometry.Space.chartSectionsToRestrict X M V O'
+        (M.val.map ((Stacks.AlgebraicGeometry.Space.openChartFunctor B S hS X.obj V).map (homOfLE hle) ≫
+          Stacks.AlgebraicGeometry.Space.openChartRestrict B S hS X.obj g O).op x) := by
+  have hk : M.val.map ((Stacks.AlgebraicGeometry.Space.openChartFunctor B S hS X.obj V).map (homOfLE hle) ≫
+      Stacks.AlgebraicGeometry.Space.openChartRestrict B S hS X.obj g O).op x =
+        M.val.map ((Stacks.AlgebraicGeometry.Space.openChartFunctor B S hS X.obj V).map (homOfLE hle)).op
+          (M.val.map (Stacks.AlgebraicGeometry.Space.openChartRestrict B S hS X.obj g O).op x) :=
+    ConcreteCategory.congr_hom (M.val.map_comp (Stacks.AlgebraicGeometry.Space.openChartRestrict B S hS X.obj g O).op
+      ((Stacks.AlgebraicGeometry.Space.openChartFunctor B S hS X.obj V).map (homOfLE hle)).op) x
+  rw [Stacks.AlgebraicGeometry.Space.restrictToChartSchemePullbackComparison_pullbackSection,
+    Stacks.AlgebraicGeometry.Space.restrictToChartSchemePushforwardComparison_chartSectionsToRestrict, hk]
+  exact Stacks.AlgebraicGeometry.Space.chartSectionsToRestrict_naturality X M V (homOfLE hle) _
 
 /-! ### The comparison is an isomorphism -/
 
@@ -353,61 +353,61 @@ open.**  The sections of the pullback are a base change of the sections over the
 the larger chart scheme, and under the identification of the sections of the chart restrictions
 with sections of `M` the comparison is the base change map of `M` along a morphism of affine étale
 charts, which is bijective by Stacks 03DX (2). -/
-theorem bijective_restrictToChartSchemePullbackComparison_app (hM : M.IsQuasicoherentOnSite)
-    {U V : SmallEtale B S hS X.obj} (g : V ⟶ U) {O : (chartScheme U).Opens} (hO : IsAffineOpen O)
-    {O' : (chartScheme V).Opens} (hO' : IsAffineOpen O') (hle : O' ≤ chartSchemeMap g ⁻¹ᵁ O) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.bijective_restrictToChartSchemePullbackComparison_app (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
+    {U V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj} (g : V ⟶ U) {O : (Stacks.AlgebraicGeometry.Space.chartScheme U).Opens} (hO : IsAffineOpen O)
+    {O' : (Stacks.AlgebraicGeometry.Space.chartScheme V).Opens} (hO' : IsAffineOpen O') (hle : O' ≤ Stacks.AlgebraicGeometry.Space.chartSchemeMap g ⁻¹ᵁ O) :
     Function.Bijective
-      ((restrictToChartSchemePullbackComparison B S hS X.obj X.property M g).val.app (op O')) := by
-  have : (restrictToChartScheme B S hS X.obj X.property M U).IsQuasicoherent :=
-    isQuasicoherent_restrictToChartScheme B S hS X M hM U
-  let k : openChart B S hS X.obj V O' ⟶ openChart B S hS X.obj U O :=
-    (openChartFunctor B S hS X.obj V).map (homOfLE hle) ≫ openChartRestrict B S hS X.obj g O
-  let eR : Γ(chartScheme U, O) ≃+* chartRing B S hS X.obj X.property (openChart B S hS X.obj U O) :=
-    ((Scheme.restrictFunctorΓ (X := chartScheme U)).app (op O)).symm.commRingCatIsoToRingEquiv
-  let eS : Γ(chartScheme V,
-      O') ≃+* chartRing B S hS X.obj X.property (openChart B S hS X.obj V O') :=
-    ((Scheme.restrictFunctorΓ (X := chartScheme V)).app (op O')).symm.commRingCatIsoToRingEquiv
-  let e₁ := AddEquiv.ofBijective (chartSectionsToRestrict X M U O)
-    (bijective_chartSectionsToRestrict X M U O)
-  let eN := AddEquiv.ofBijective (chartSectionsToRestrict X M V O')
-    (bijective_chartSectionsToRestrict X M V O')
-  let L := (ConcreteCategory.hom ((restrictToChartSchemePullbackComparison B S hS X.obj X.property M
+      ((Stacks.AlgebraicGeometry.Space.restrictToChartSchemePullbackComparison B S hS X.obj X.property M g).val.app (op O')) := by
+  have : (Stacks.AlgebraicGeometry.Space.restrictToChartScheme B S hS X.obj X.property M U).IsQuasicoherent :=
+    Stacks.AlgebraicGeometry.Space.isQuasicoherent_restrictToChartScheme B S hS X M hM U
+  let k : Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj V O' ⟶ Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj U O :=
+    (Stacks.AlgebraicGeometry.Space.openChartFunctor B S hS X.obj V).map (homOfLE hle) ≫ Stacks.AlgebraicGeometry.Space.openChartRestrict B S hS X.obj g O
+  let eR : Γ(Stacks.AlgebraicGeometry.Space.chartScheme U, O) ≃+* Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj U O) :=
+    ((Scheme.restrictFunctorΓ (X := Stacks.AlgebraicGeometry.Space.chartScheme U)).app (op O)).symm.commRingCatIsoToRingEquiv
+  let eS : Γ(Stacks.AlgebraicGeometry.Space.chartScheme V,
+      O') ≃+* Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj V O') :=
+    ((Scheme.restrictFunctorΓ (X := Stacks.AlgebraicGeometry.Space.chartScheme V)).app (op O')).symm.commRingCatIsoToRingEquiv
+  let e₁ := AddEquiv.ofBijective (Stacks.AlgebraicGeometry.Space.chartSectionsToRestrict X M U O)
+    (Stacks.AlgebraicGeometry.Space.bijective_chartSectionsToRestrict X M U O)
+  let eN := AddEquiv.ofBijective (Stacks.AlgebraicGeometry.Space.chartSectionsToRestrict X M V O')
+    (Stacks.AlgebraicGeometry.Space.bijective_chartSectionsToRestrict X M V O')
+  let L := (ConcreteCategory.hom ((Stacks.AlgebraicGeometry.Space.restrictToChartSchemePullbackComparison B S hS X.obj X.property M
     g).val.app (op O'))).toAddMonoidHom.comp (ConcreteCategory.hom
-      (affinePullbackSectionsBaseChangeIso (chartSchemeMap g)
-        (restrictToChartScheme B S hS X.obj X.property M U) hO hO' hle).hom).toAddMonoidHom
-  have hring : ∀ r : Γ(chartScheme U, O),
-      eS (chartSchemeMap g |>.appLE O O' hle r) = chartRestrict (hF :=
+      (Stacks.AlgebraicGeometry.affinePullbackSectionsBaseChangeIso (Stacks.AlgebraicGeometry.Space.chartSchemeMap g)
+        (Stacks.AlgebraicGeometry.Space.restrictToChartScheme B S hS X.obj X.property M U) hO hO' hle).hom).toAddMonoidHom
+  have hring : ∀ r : Γ(Stacks.AlgebraicGeometry.Space.chartScheme U, O),
+      eS (Stacks.AlgebraicGeometry.Space.chartSchemeMap g |>.appLE O O' hle r) = Stacks.AlgebraicGeometry.Space.chartRestrict (hF :=
           X.property) k (eR r) := fun r =>
-    (Scheme.restrictFunctorΓ_inv_app_comp_Γ_map_homOfLE_comp_morphismRestrict
-      (chartSchemeMap g) O O' hle r).symm
-  have hsmulU : ∀ (r : Γ(chartScheme U, O)) (x : M.val.obj (op (openChart B S hS X.obj U O))),
-      e₁ (eR r • x) = (show (chartScheme U).ringCatSheaf.obj.obj (op O) from r) • e₁ x :=
-    chartSectionsToRestrict_smul X M U O
-  have hsmulV : ∀ (r : Γ(chartScheme V, O')) (x : M.val.obj (op (openChart B S hS X.obj V O'))),
-      eN (eS r • x) = (show (chartScheme V).ringCatSheaf.obj.obj (op O') from r) • eN x :=
-    chartSectionsToRestrict_smul X M V O'
-  have he₁ : ∀ x, e₁ x = chartSectionsToRestrict X M U O x := fun _ => rfl
-  have heN : ∀ x, eN x = chartSectionsToRestrict X M V O' x := fun _ => rfl
-  have hLdef : ∀ z, L z = ((restrictToChartSchemePullbackComparison B S hS X.obj X.property M
-      g).val.app (op O')).hom ((ConcreteCategory.hom (affinePullbackSectionsBaseChangeIso
-        (chartSchemeMap g) (restrictToChartScheme B S hS X.obj X.property M U) hO hO'
+    (Stacks.AlgebraicGeometry.Scheme.restrictFunctorΓ_inv_app_comp_Γ_map_homOfLE_comp_morphismRestrict
+      (Stacks.AlgebraicGeometry.Space.chartSchemeMap g) O O' hle r).symm
+  have hsmulU : ∀ (r : Γ(Stacks.AlgebraicGeometry.Space.chartScheme U, O)) (x : M.val.obj (op (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj U O))),
+      e₁ (eR r • x) = (show (Stacks.AlgebraicGeometry.Space.chartScheme U).ringCatSheaf.obj.obj (op O) from r) • e₁ x :=
+    Stacks.AlgebraicGeometry.Space.chartSectionsToRestrict_smul X M U O
+  have hsmulV : ∀ (r : Γ(Stacks.AlgebraicGeometry.Space.chartScheme V, O')) (x : M.val.obj (op (Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj V O'))),
+      eN (eS r • x) = (show (Stacks.AlgebraicGeometry.Space.chartScheme V).ringCatSheaf.obj.obj (op O') from r) • eN x :=
+    Stacks.AlgebraicGeometry.Space.chartSectionsToRestrict_smul X M V O'
+  have he₁ : ∀ x, e₁ x = Stacks.AlgebraicGeometry.Space.chartSectionsToRestrict X M U O x := fun _ => rfl
+  have heN : ∀ x, eN x = Stacks.AlgebraicGeometry.Space.chartSectionsToRestrict X M V O' x := fun _ => rfl
+  have hLdef : ∀ z, L z = ((Stacks.AlgebraicGeometry.Space.restrictToChartSchemePullbackComparison B S hS X.obj X.property M
+      g).val.app (op O')).hom ((ConcreteCategory.hom (Stacks.AlgebraicGeometry.affinePullbackSectionsBaseChangeIso
+        (Stacks.AlgebraicGeometry.Space.chartSchemeMap g) (Stacks.AlgebraicGeometry.Space.restrictToChartScheme B S hS X.obj X.property M U) hO hO'
             hle).hom) z) :=
     fun _ => rfl
   have hLbij : Function.Bijective
-      (affinePullbackSectionsBaseChangeIso (chartSchemeMap g)
-        (restrictToChartScheme B S hS X.obj X.property M U) hO hO' hle).hom :=
+      (Stacks.AlgebraicGeometry.affinePullbackSectionsBaseChangeIso (Stacks.AlgebraicGeometry.Space.chartSchemeMap g)
+        (Stacks.AlgebraicGeometry.Space.restrictToChartScheme B S hS X.obj X.property M U) hO hO' hle).hom :=
     ConcreteCategory.bijective_of_isIso _
   clear_value eR eS e₁ eN L
-  let := chartAlgebra (hF := X.property) k
+  let := Stacks.AlgebraicGeometry.Space.chartAlgebra (hF := X.property) k
   have hL : Function.Bijective L := by
-    let : Module Γ(chartScheme U, O) Γ(restrictToChartScheme B S hS X.obj X.property M U, O) :=
-      ((restrictToChartScheme B S hS X.obj X.property M U).val.obj (op O)).isModule
+    let : Module Γ(Stacks.AlgebraicGeometry.Space.chartScheme U, O) Γ(Stacks.AlgebraicGeometry.Space.restrictToChartScheme B S hS X.obj X.property M U, O) :=
+      ((Stacks.AlgebraicGeometry.Space.restrictToChartScheme B S hS X.obj X.property M U).val.obj (op O)).isModule
     refine Stacks.TensorProduct.bijective_extendScalars_of_tmul_eq
-      ((chartSchemeMap g).appLE O O' hle) (ModuleCat.of Γ(chartScheme U, O)
-        Γ(restrictToChartScheme B S hS X.obj X.property M U, O))
-      eR eS.toAddEquiv e₁.symm eN ?_ ?_ L (sectionsBaseChange M k).toAddMonoidHom ?_
-      (bijective_sectionsBaseChange_of_isQuasicoherentOnSite B S hS X.obj X.property M hM
-        (U := openChart B S hS X.obj U O) (V := openChart B S hS X.obj V O') hO hO' k)
+      ((Stacks.AlgebraicGeometry.Space.chartSchemeMap g).appLE O O' hle) (ModuleCat.of Γ(Stacks.AlgebraicGeometry.Space.chartScheme U, O)
+        Γ(Stacks.AlgebraicGeometry.Space.restrictToChartScheme B S hS X.obj X.property M U, O))
+      eR eS.toAddEquiv e₁.symm eN ?_ ?_ L (Stacks.AlgebraicGeometry.Space.sectionsBaseChange M k).toAddMonoidHom ?_
+      (Stacks.AlgebraicGeometry.Space.bijective_sectionsBaseChange_of_isQuasicoherentOnSite B S hS X.obj X.property M hM
+        (U := Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj U O) (V := Stacks.AlgebraicGeometry.Space.openChart B S hS X.obj V O') hO hO' k)
     · intro r p
       exact (map_mul eS _ _).trans (congrArg (· * eS p) (hring r))
     · intro r a
@@ -417,28 +417,28 @@ theorem bijective_restrictToChartSchemePullbackComparison_app (hM : M.IsQuasicoh
     · intro p a
       obtain ⟨x, rfl⟩ := e₁.surjective a
       refine (hLdef _).trans ?_
-      have hR : eN ((sectionsBaseChange M k).toAddMonoidHom (eS.toAddEquiv p ⊗ₜ e₁.symm (e₁ x))) =
-          (show (chartScheme V).ringCatSheaf.obj.obj (op O') from p) • eN (M.val.map k.op x) := by
+      have hR : eN ((Stacks.AlgebraicGeometry.Space.sectionsBaseChange M k).toAddMonoidHom (eS.toAddEquiv p ⊗ₜ e₁.symm (e₁ x))) =
+          (show (Stacks.AlgebraicGeometry.Space.chartScheme V).ringCatSheaf.obj.obj (op O') from p) • eN (M.val.map k.op x) := by
         rw [AddEquiv.symm_apply_apply]
         exact hsmulV p _
-      have hc : ((restrictToChartSchemePullbackComparison B S hS X.obj X.property M
-          g).val.app (op O')).hom (Scheme.Modules.pullbackSection (chartSchemeMap g)
-            (restrictToChartScheme B S hS X.obj X.property M U) O O' hle (e₁ x)) =
+      have hc : ((Stacks.AlgebraicGeometry.Space.restrictToChartSchemePullbackComparison B S hS X.obj X.property M
+          g).val.app (op O')).hom (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection (Stacks.AlgebraicGeometry.Space.chartSchemeMap g)
+            (Stacks.AlgebraicGeometry.Space.restrictToChartScheme B S hS X.obj X.property M U) O O' hle (e₁ x)) =
           eN (M.val.map k.op x) := by
         rw [he₁]
-        exact (restrictToChartSchemePullbackComparison_pullbackSection_chartSectionsToRestrict
+        exact (Stacks.AlgebraicGeometry.Space.restrictToChartSchemePullbackComparison_pullbackSection_chartSectionsToRestrict
           X M g O O' hle x).trans (heN _).symm
-      rw [affinePullbackSectionsBaseChangeIso_tmul (chartSchemeMap g)
-          (restrictToChartScheme B S hS X.obj X.property M U) hO hO' hle p (e₁ x),
-        affinePullbackSectionsBaseChangeIso_one_tmul (chartSchemeMap g)
-          (restrictToChartScheme B S hS X.obj X.property M U) hO hO' hle (e₁ x)]
-      refine (Scheme.Modules.Hom.app_smul_val
-        (restrictToChartSchemePullbackComparison B S hS X.obj X.property M g) O' p _).trans ?_
-      exact (congrArg (fun y => (show (chartScheme V).ringCatSheaf.obj.obj (op O') from p) • y)
+      rw [Stacks.AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_tmul (Stacks.AlgebraicGeometry.Space.chartSchemeMap g)
+          (Stacks.AlgebraicGeometry.Space.restrictToChartScheme B S hS X.obj X.property M U) hO hO' hle p (e₁ x),
+        Stacks.AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_one_tmul (Stacks.AlgebraicGeometry.Space.chartSchemeMap g)
+          (Stacks.AlgebraicGeometry.Space.restrictToChartScheme B S hS X.obj X.property M U) hO hO' hle (e₁ x)]
+      refine (Stacks.AlgebraicGeometry.Scheme.Modules.Hom.app_smul_val
+        (Stacks.AlgebraicGeometry.Space.restrictToChartSchemePullbackComparison B S hS X.obj X.property M g) O' p _).trans ?_
+      exact (congrArg (fun y => (show (Stacks.AlgebraicGeometry.Space.chartScheme V).ringCatSheaf.obj.obj (op O') from p) • y)
         hc).trans hR.symm
-  have hfun : ⇑L = ((restrictToChartSchemePullbackComparison B S hS X.obj X.property M
-      g).val.app (op O')).hom ∘ (ConcreteCategory.hom (affinePullbackSectionsBaseChangeIso
-        (chartSchemeMap g) (restrictToChartScheme B S hS X.obj X.property M U) hO hO' hle).hom) :=
+  have hfun : ⇑L = ((Stacks.AlgebraicGeometry.Space.restrictToChartSchemePullbackComparison B S hS X.obj X.property M
+      g).val.app (op O')).hom ∘ (ConcreteCategory.hom (Stacks.AlgebraicGeometry.affinePullbackSectionsBaseChangeIso
+        (Stacks.AlgebraicGeometry.Space.chartSchemeMap g) (Stacks.AlgebraicGeometry.Space.restrictToChartScheme B S hS X.obj X.property M U) hO hO' hle).hom) :=
     funext hLdef
   rw [hfun] at hL
   exact (Function.Bijective.of_comp_iff _ hLbij).1 hL
@@ -451,39 +451,39 @@ theorem bijective_restrictToChartSchemePullbackComparison_app (hM : M.IsQuasicoh
 Both sides are quasi-coherent, and the affine opens of the smaller chart scheme lying over an
 affine open of the larger one cover it; on each of them the comparison is bijective on sections by
 `AlgebraicGeometry.Space.bijective_restrictToChartSchemePullbackComparison_app`. -/
-theorem isIso_restrictToChartSchemePullbackComparison (hM : M.IsQuasicoherentOnSite)
-    {U V : SmallEtale B S hS X.obj} (g : V ⟶ U) :
-    IsIso (restrictToChartSchemePullbackComparison B S hS X.obj X.property M g) := by
-  have : (restrictToChartScheme B S hS X.obj X.property M U).IsQuasicoherent :=
-    isQuasicoherent_restrictToChartScheme B S hS X M hM U
-  have : (restrictToChartScheme B S hS X.obj X.property M V).IsQuasicoherent :=
-    isQuasicoherent_restrictToChartScheme B S hS X M hM V
-  have := Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback (chartSchemeMap g)
-    (restrictToChartScheme B S hS X.obj X.property M U)
-  let I := {p : (chartScheme V).affineOpens × (chartScheme U).affineOpens //
-    p.1.val ≤ chartSchemeMap g ⁻¹ᵁ p.2.val}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_restrictToChartSchemePullbackComparison (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
+    {U V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj} (g : V ⟶ U) :
+    IsIso (Stacks.AlgebraicGeometry.Space.restrictToChartSchemePullbackComparison B S hS X.obj X.property M g) := by
+  have : (Stacks.AlgebraicGeometry.Space.restrictToChartScheme B S hS X.obj X.property M U).IsQuasicoherent :=
+    Stacks.AlgebraicGeometry.Space.isQuasicoherent_restrictToChartScheme B S hS X M hM U
+  have : (Stacks.AlgebraicGeometry.Space.restrictToChartScheme B S hS X.obj X.property M V).IsQuasicoherent :=
+    Stacks.AlgebraicGeometry.Space.isQuasicoherent_restrictToChartScheme B S hS X M hM V
+  have := Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback (Stacks.AlgebraicGeometry.Space.chartSchemeMap g)
+    (Stacks.AlgebraicGeometry.Space.restrictToChartScheme B S hS X.obj X.property M U)
+  let I := {p : (Stacks.AlgebraicGeometry.Space.chartScheme V).affineOpens × (Stacks.AlgebraicGeometry.Space.chartScheme U).affineOpens //
+    p.1.val ≤ Stacks.AlgebraicGeometry.Space.chartSchemeMap g ⁻¹ᵁ p.2.val}
   refine Stacks.AlgebraicGeometry.AffineBaseChange.isIso_of_bijective_app_of_isOpenCover
-    (restrictToChartSchemePullbackComparison B S hS X.obj X.property M g) (fun i : I =>
+    (Stacks.AlgebraicGeometry.Space.restrictToChartSchemePullbackComparison B S hS X.obj X.property M g) (fun i : I =>
         i.val.1.val) ?_
     (fun i => i.val.1.property) (fun i =>
-        bijective_restrictToChartSchemePullbackComparison_app X M hM g
+        Stacks.AlgebraicGeometry.Space.bijective_restrictToChartSchemePullbackComparison_app X M hM g
       i.val.2.property i.val.1.property i.property)
   refine TopologicalSpace.IsOpenCover.mk (eq_top_iff.2 fun x _ => ?_)
   obtain ⟨O, hO, hxO, -⟩ := TopologicalSpace.Opens.isBasis_iff_nbhd.1
-    (chartScheme U).isBasis_affineOpens (TopologicalSpace.Opens.mem_top (chartSchemeMap g x))
+    (Stacks.AlgebraicGeometry.Space.chartScheme U).isBasis_affineOpens (TopologicalSpace.Opens.mem_top (Stacks.AlgebraicGeometry.Space.chartSchemeMap g x))
   obtain ⟨O', hO', hxO', hle⟩ := TopologicalSpace.Opens.isBasis_iff_nbhd.1
-    (chartScheme V).isBasis_affineOpens (U := chartSchemeMap g ⁻¹ᵁ O) hxO
+    (Stacks.AlgebraicGeometry.Space.chartScheme V).isBasis_affineOpens (U := Stacks.AlgebraicGeometry.Space.chartSchemeMap g ⁻¹ᵁ O) hxO
   exact TopologicalSpace.Opens.mem_iSup.2 ⟨⟨(⟨O', hO'⟩, ⟨O, hO⟩), hle⟩, hxO'⟩
 
 /-- **The chart comparison of a quasi-coherent module, as an isomorphism**
 `(chartSchemeMap g)^* M|_U ≅ M|_V`. -/
-noncomputable def restrictToChartSchemePullbackComparisonIso (hM : M.IsQuasicoherentOnSite)
-    {U V : SmallEtale B S hS X.obj} (g : V ⟶ U) :
-    (Scheme.Modules.pullback (chartSchemeMap g)).obj (restrictToChartScheme B S hS X.obj
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.restrictToChartSchemePullbackComparisonIso (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
+    {U V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj} (g : V ⟶ U) :
+    (Scheme.Modules.pullback (Stacks.AlgebraicGeometry.Space.chartSchemeMap g)).obj (Stacks.AlgebraicGeometry.Space.restrictToChartScheme B S hS X.obj
         X.property M U) ≅
-      restrictToChartScheme B S hS X.obj X.property M V :=
-  haveI := isIso_restrictToChartSchemePullbackComparison X M hM g
-  asIso (restrictToChartSchemePullbackComparison B S hS X.obj X.property M g)
+      Stacks.AlgebraicGeometry.Space.restrictToChartScheme B S hS X.obj X.property M V :=
+  haveI := Stacks.AlgebraicGeometry.Space.isIso_restrictToChartSchemePullbackComparison X M hM g
+  asIso (Stacks.AlgebraicGeometry.Space.restrictToChartSchemePullbackComparison B S hS X.obj X.property M g)
 
 end Space
 

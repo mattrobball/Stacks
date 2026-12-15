@@ -169,10 +169,11 @@ obstruction, not a mathematical one, and says nothing about the two coprojection
 * [Stacks Project, Tag 0A70](https://stacks.math.columbia.edu/tag/0A70)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open scoped _root_.TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -449,3 +450,4 @@ end
 end Dualizing
 
 end
+end Stacks

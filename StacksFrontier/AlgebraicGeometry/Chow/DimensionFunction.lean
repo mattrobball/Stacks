@@ -50,7 +50,7 @@ namespace Stacks.Chow
 /-- The dimension function on `X` induced by the dimension function of the base along a locally
 finite-type morphism `p : X ⟶ C.S`, whose values are the relative dimensions. -/
 def deltaDimensionFunction (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S)
-    [LocallyOfFiniteType p] : DimensionFunction X :=
+    [LocallyOfFiniteType p] : TopologicalSpace.DimensionFunction X :=
   (relativeDimension_isDimensionFunction C.isUniversallyCatenary C.dimensionFunction p).choose
 
 /-- The dimension function `Stacks.Chow.deltaDimensionFunction C p` takes the value
@@ -65,7 +65,7 @@ theorem deltaDimensionFunction_apply (C : ChowSituation.{u}) {X : Scheme.{u}} (p
 /-- On an integral scheme of delta-dimension `n` over the base, an integral closed subscheme of
 codimension one has delta-dimension `n - 1`. -/
 theorem deltaDimension_closure_singleton_eq_sub_one (C : ChowSituation.{u}) {X : Scheme.{u}}
-    (p : X ⟶ C.S) [LocallyOfFiniteType p] [IsIntegral X] {n : ℤ}
+    (p : X ⟶ C.S) [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral X] {n : ℤ}
     (hn : schemeDeltaDimension C p = (n : EInt)) {x : X} (hx : coheight x = 1) :
     deltaDimension C p
         ⟨closure ({x} : Set X), isIrreducible_singleton.closure, isClosed_closure⟩ = n - 1 :=
@@ -74,16 +74,16 @@ theorem deltaDimension_closure_singleton_eq_sub_one (C : ChowSituation.{u}) {X :
 /-- On an integral scheme of delta-dimension `n` the cycle of a Weil divisor has
 delta-dimension `n - 1`. -/
 theorem weilDivisorAlgebraicCycle_mem_cyclesOfDimension_sub_one (C : ChowSituation.{u})
-    {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p] [IsIntegral X] {n : ℤ}
-    (hn : schemeDeltaDimension C p = (n : EInt)) (D : WeilDivisor X) :
+    {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral X] {n : ℤ}
+    (hn : schemeDeltaDimension C p = (n : EInt)) (D : AlgebraicGeometry.WeilDivisor X) :
     weilDivisorAlgebraicCycle D ∈ cyclesOfDimension C p (n - 1) :=
   weilDivisorAlgebraicCycle_mem_cyclesOfDimension C p hn (deltaDimensionFunction_apply C p) D
 
 /-- The cycle of a Weil divisor on an integral scheme of delta-dimension `n`, as an element of
 `Z_{n-1}(X)` together with its coefficient specification. -/
 def weilDivisorCycleOfDeltaDimension (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S)
-    [LocallyOfFiniteType p] [IsIntegral X] {n : ℤ}
-    (hn : schemeDeltaDimension C p = (n : EInt)) (D : WeilDivisor X) :
+    [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral X] {n : ℤ}
+    (hn : schemeDeltaDimension C p = (n : EInt)) (D : AlgebraicGeometry.WeilDivisor X) :
     { c : CycleGroup C p (n - 1) // IsWeilDivisorCycle C p n D.val c } :=
   weilDivisorCycle C p hn (deltaDimensionFunction_apply C p) D
 

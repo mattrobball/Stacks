@@ -52,20 +52,22 @@ comparison of the objectwise differentials with the sheaf of differentials (Stac
 * [Stacks Project, Tag 0D0V](https://stacks.math.columbia.edu/tag/0D0V)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_chartModuleLift
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.GrothendieckTopology Opposite
-  TensorProduct Stacks.Cohomology.SiteModules Algebra
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.GrothendieckTopology Opposite
+  _root_.TensorProduct Stacks.Cohomology.SiteModules _root_.Algebra _root_.TensorProduct.Algebra _root_.CategoryTheory.Algebra
 
 universe u
 
-attribute [local instance 1] Sheaf.hasWeakSheafifyCommRingCat
+attribute [local instance 1] CategoryTheory.Sheaf.hasWeakSheafifyCommRingCat
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (d : ChartDiagram B S hS X.obj Y.obj f.hom)
 
 /-! ### `Ω_{A/R}` and `𝒪_X(U) ⊗_Γ Ω_{A/R} = 𝒪_X(U) ⊗_A Ω_{A/R}` -/
@@ -438,8 +440,8 @@ theorem chartKaehlerPresheafHom_app (U : Over d.U) (t : chartGlobalKaehlerTensor
 
 /-! ### Local bijectivity of `ψ` -/
 
-variable (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-  (hW : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
+variable (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+  (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
 
 include hU hW in
 /-- **Local injectivity of `ψ`**: an element of `𝒪_X(U) ⊗_Γ Ω_{A/R}` killed by `ψ` restricts,
@@ -472,7 +474,7 @@ theorem chartKaehlerTensorVanishingSieve_mem_of_presheafHom (U : Over d.U)
     (chartKaehlerTensorVanishingSieve_mem B S hS f d hU hW V _ h2)
   intro W k hk
   change chartRestrictKaehlerTensor B S hS f d (k ≫ g) t' = 0
-  rw [Point.restrictTensor_comp]
+  rw [CategoryTheory.GrothendieckTopology.Point.restrictTensor_comp]
   exact hk
 
 include hU hW in
@@ -597,13 +599,13 @@ def naiveCotangentDifferentialsHom :
   (imageDifferentialsIso.{u, u + 1, u, u} (smallEtaleRingedTopos B S hS X).J
       (inverseImageStructureSheaf B S hS f)
       (freeAlgebraSheaf _ (inverseImageStructureSheaf B S hS f)
-        (underlyingPresheaf _ (smallEtaleRingedTopos B S hS X).O))
+        (Sites.FreeAlgebra.underlyingPresheaf _ (smallEtaleRingedTopos B S hS X).O))
       (smallEtaleRingedTopos B S hS X).O
       (freeAlgebraSheafCoefficientMap _ (inverseImageStructureSheaf B S hS f)
-        (underlyingPresheaf _ (smallEtaleRingedTopos B S hS X).O))
+        (Sites.FreeAlgebra.underlyingPresheaf _ (smallEtaleRingedTopos B S hS X).O))
       (Stacks.SheafOfModules.presentation _ (inverseImageStructureSheaf B S hS f)
         (smallEtaleRingedTopos B S hS X).O (structureSharpInverseImage B S hS f)
-        (underlyingPresheaf _ (smallEtaleRingedTopos B S hS X).O) (𝟙 _))).hom ≫
+        (Sites.FreeAlgebra.underlyingPresheaf _ (smallEtaleRingedTopos B S hS X).O) (𝟙 _))).hom ≫
     eqToHom (congrArg (fun φ => AlgebraicGeometry.SheafOfModules.moduleOfDifferentialsOfSite.{
         u, u + 1, u, u} (inverseImageStructureSheaf B S hS f)
         (smallEtaleRingedTopos B S hS X).O φ)
@@ -613,19 +615,19 @@ def naiveCotangentDifferentialsHom :
 `p`. -/
 theorem naiveCotangentDifferentialsHom_tensorDifferential (U : (SmallEtale B S hS X.obj)ᵒᵖ)
     (p : ToType ((freeAlgebraSheaf _ (inverseImageStructureSheaf B S hS f)
-        (underlyingPresheaf _ (smallEtaleRingedTopos B S hS X).O)).obj.obj U)) :
+        (Sites.FreeAlgebra.underlyingPresheaf _ (smallEtaleRingedTopos B S hS X).O)).obj.obj U)) :
     ((chartCS B S hS f).g ≫ naiveCotangentDifferentialsHom B S hS f).val.app U
         (tensorDifferential.{u, u + 1, u, u} (smallEtaleRingedTopos B S hS X).J
           (inverseImageStructureSheaf B S hS f) _ (smallEtaleRingedTopos B S hS X).O
           (freeAlgebraSheafCoefficientMap _ (inverseImageStructureSheaf B S hS f)
-            (underlyingPresheaf _ (smallEtaleRingedTopos B S hS X).O))
+            (Sites.FreeAlgebra.underlyingPresheaf _ (smallEtaleRingedTopos B S hS X).O))
           (Stacks.SheafOfModules.presentation _ (inverseImageStructureSheaf B S hS f)
             (smallEtaleRingedTopos B S hS X).O (structureSharpInverseImage B S hS f)
-            (underlyingPresheaf _ (smallEtaleRingedTopos B S hS X).O) (𝟙 _)) U p) =
+            (Sites.FreeAlgebra.underlyingPresheaf _ (smallEtaleRingedTopos B S hS X).O) (𝟙 _)) U p) =
       (spaceUniversalDerivation B S hS f).d (X := U)
         (((Stacks.SheafOfModules.presentation _ (inverseImageStructureSheaf B S hS f)
             (smallEtaleRingedTopos B S hS X).O (structureSharpInverseImage B S hS f)
-            (underlyingPresheaf _ (smallEtaleRingedTopos B S hS X).O) (𝟙 _)).hom.app U).hom p) := by
+            (Sites.FreeAlgebra.underlyingPresheaf _ (smallEtaleRingedTopos B S hS X).O) (𝟙 _)).hom.app U).hom p) := by
   refine (congrArg (fun x => (naiveCotangentDifferentialsHom B S hS f).val.app U x)
     (conormalSequence_g_differential.{u, u + 1, u, u} _ _ _ _ _ _ U p)).trans ?_
   refine (congrArg (fun x => (eqToHom (congrArg (fun φ =>
@@ -714,10 +716,10 @@ def naiveCotangentDifferentialsIsColimit :
     (conormalSequence_exact.{u, u + 1, u, u} (smallEtaleRingedTopos B S hS X).J
       (inverseImageStructureSheaf B S hS f) _ (smallEtaleRingedTopos B S hS X).O
       (freeAlgebraSheafCoefficientMap _ (inverseImageStructureSheaf B S hS f)
-        (underlyingPresheaf _ (smallEtaleRingedTopos B S hS X).O))
+        (Sites.FreeAlgebra.underlyingPresheaf _ (smallEtaleRingedTopos B S hS X).O))
       (Stacks.SheafOfModules.presentation _ (inverseImageStructureSheaf B S hS f)
         (smallEtaleRingedTopos B S hS X).O (structureSharpInverseImage B S hS f)
-        (underlyingPresheaf _ (smallEtaleRingedTopos B S hS X).O) (𝟙 _))).gIsCokernel
+        (Sites.FreeAlgebra.underlyingPresheaf _ (smallEtaleRingedTopos B S hS X).O) (𝟙 _))).gIsCokernel
     (Cofork.ext (asIso (naiveCotangentDifferentialsHom B S hS f)) rfl)
 
 /-- The differential of `NL_{X/Y}|_V`, read over the structure sheaf of the slice. -/
@@ -764,10 +766,10 @@ theorem chartTensorSection_cotangentSpaceBasis (b : chartSourceRing B S hS f d) 
       tensorDifferential.{u, u + 1, u, u} (smallEtaleRingedTopos B S hS X).J
         (inverseImageStructureSheaf B S hS f) _ (smallEtaleRingedTopos B S hS X).O
         (freeAlgebraSheafCoefficientMap _ (inverseImageStructureSheaf B S hS f)
-          (underlyingPresheaf _ (smallEtaleRingedTopos B S hS X).O))
+          (Sites.FreeAlgebra.underlyingPresheaf _ (smallEtaleRingedTopos B S hS X).O))
         (Stacks.SheafOfModules.presentation _ (inverseImageStructureSheaf B S hS f)
           (smallEtaleRingedTopos B S hS X).O (structureSharpInverseImage B S hS f)
-          (underlyingPresheaf _ (smallEtaleRingedTopos B S hS X).O) (𝟙 _)) (op d.U)
+          (Sites.FreeAlgebra.underlyingPresheaf _ (smallEtaleRingedTopos B S hS X).O) (𝟙 _)) (op d.U)
         (Stacks.SheafOfModules.freeAlgebraSectionsMap _ (inverseImageStructureSheaf B S hS f)
           (smallEtaleRingedTopos B S hS X).O (op d.U)
           (MvPolynomial.X (chartDiagramRestrictO B S hS f d (chartTop B S hS f d) b))) := by
@@ -794,10 +796,10 @@ theorem chartTensorSection_cotangentSpaceBasis (b : chartSourceRing B S hS f d) 
     c • tensorDifferential.{u, u + 1, u, u} (smallEtaleRingedTopos B S hS X).J
         (inverseImageStructureSheaf B S hS f) _ (smallEtaleRingedTopos B S hS X).O
         (freeAlgebraSheafCoefficientMap _ (inverseImageStructureSheaf B S hS f)
-          (underlyingPresheaf _ (smallEtaleRingedTopos B S hS X).O))
+          (Sites.FreeAlgebra.underlyingPresheaf _ (smallEtaleRingedTopos B S hS X).O))
         (Stacks.SheafOfModules.presentation _ (inverseImageStructureSheaf B S hS f)
           (smallEtaleRingedTopos B S hS X).O (structureSharpInverseImage B S hS f)
-          (underlyingPresheaf _ (smallEtaleRingedTopos B S hS X).O) (𝟙 _)) (op d.U)
+          (Sites.FreeAlgebra.underlyingPresheaf _ (smallEtaleRingedTopos B S hS X).O) (𝟙 _)) (op d.U)
         (Stacks.SheafOfModules.freeAlgebraSectionsMap _ (inverseImageStructureSheaf B S hS f)
           (smallEtaleRingedTopos B S hS X).O (op d.U)
           (MvPolynomial.X (chartDiagramRestrictO B S hS f d (chartTop B S hS f d) b))))
@@ -946,3 +948,5 @@ theorem isIso_chartCokernelMap :
 end Comparison
 
 end AlgebraicGeometry.Space
+end
+end Stacks

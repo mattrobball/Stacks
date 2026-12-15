@@ -57,12 +57,14 @@ commutative rings, with no Noetherian, reducedness or finiteness assumption.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The induced map on seminormalizations -/
 
@@ -118,24 +120,24 @@ theorem isSeminormalRing_seminormalization (A : Type u) [CommRing A] :
 
 /-- A ring is seminormal as soon as its spectrum is a seminormal scheme. -/
 theorem isSeminormalRing_of_isSeminormal_spec {R : Type u} [CommRing R]
-    (hR : IsSeminormal (Spec (CommRingCat.of R))) : IsSeminormalRing R :=
+    (hR : IsSeminormal (AlgebraicGeometry.Spec (CommRingCat.of R))) : IsSeminormalRing R :=
   Stacks.RingTheory.Seminormal.IsSeminormalRing.of_ringEquiv
-    (Scheme.ΓSpecIso (CommRingCat.of R)).commRingCatIsoToRingEquiv
-    ((isSeminormal_iff_forall_affineOpens _).mp hR ⟨⊤, isAffineOpen_top _⟩)
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).commRingCatIsoToRingEquiv
+    ((isSeminormal_iff_forall_affineOpens _).mp hR ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩)
 
 /-- The spectrum of a seminormal ring is a seminormal scheme. -/
 theorem isSeminormal_spec_of_isSeminormalRing {R : Type u} [CommRing R]
-    (hR : IsSeminormalRing R) : IsSeminormal (Spec (CommRingCat.of R)) := by
+    (hR : IsSeminormalRing R) : IsSeminormal (AlgebraicGeometry.Spec (CommRingCat.of R)) := by
   intro x
-  refine ⟨⟨⊤, isAffineOpen_top (Spec (CommRingCat.of R))⟩, Set.mem_univ _, ?_⟩
-  change IsSeminormalRing Γ(Spec (CommRingCat.of R), ⊤)
+  refine ⟨⟨⊤, AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (CommRingCat.of R))⟩, Set.mem_univ _, ?_⟩
+  change IsSeminormalRing Γ(AlgebraicGeometry.Spec (CommRingCat.of R), ⊤)
   exact Stacks.RingTheory.Seminormal.IsSeminormalRing.of_ringEquiv
-    (Scheme.ΓSpecIso (CommRingCat.of R)).symm.commRingCatIsoToRingEquiv hR
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).symm.commRingCatIsoToRingEquiv hR
 
 /-- A ring whose spectrum is isomorphic to an affine open subscheme of a seminormal scheme is
 seminormal. -/
-theorem isSeminormalRing_of_isoSeminormalOpen {R : Type u} [CommRing R] {Y : Scheme.{u}}
-    [IsAffine Y] (e : Spec (CommRingCat.of R) ≅ Y) (hY : IsSeminormal Y) :
+theorem isSeminormalRing_of_isoSeminormalOpen {R : Type u} [CommRing R] {Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine Y] (e : AlgebraicGeometry.Spec (CommRingCat.of R) ≅ Y) (hY : IsSeminormal Y) :
     IsSeminormalRing R :=
   isSeminormalRing_of_isSeminormal_spec (isSeminormal_of_isIso e.inv hY)
 
@@ -149,21 +151,21 @@ variable (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
 morphism is an open immersion is a seminormal ring: its spectrum is an open subscheme of
 `Spec Aˢⁿ`, which is seminormal because `Aˢⁿ` is. -/
 theorem isSeminormalRing_tensorProduct_seminormalization
-    [IsOpenImmersion (Spec.map (CommRingCat.ofHom (algebraMap A B)))] :
+    [AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))] :
     IsSeminormalRing (B ⊗[A] Algebra.seminormalization A) := by
   let N := Algebra.seminormalization A
-  let fB : Spec (CommRingCat.of B) ⟶ Spec (CommRingCat.of A) :=
-    Spec.map (CommRingCat.ofHom (algebraMap A B))
-  let fN : Spec (CommRingCat.of N) ⟶ Spec (CommRingCat.of A) :=
-    Spec.map (CommRingCat.ofHom (algebraMap A N))
-  let iso := pullbackSpecIso A B N
-  let jN : Spec (CommRingCat.of (B ⊗[A] N)) ⟶ Spec (CommRingCat.of N) :=
+  let fB : AlgebraicGeometry.Spec (CommRingCat.of B) ⟶ AlgebraicGeometry.Spec (CommRingCat.of A) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))
+  let fN : AlgebraicGeometry.Spec (CommRingCat.of N) ⟶ AlgebraicGeometry.Spec (CommRingCat.of A) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A N))
+  let iso := AlgebraicGeometry.pullbackSpecIso A B N
+  let jN : AlgebraicGeometry.Spec (CommRingCat.of (B ⊗[A] N)) ⟶ AlgebraicGeometry.Spec (CommRingCat.of N) :=
     iso.inv ≫ pullback.snd fB fN
-  let U : (Spec (CommRingCat.of N)).Opens := jN.opensRange
-  let e : Spec (CommRingCat.of (B ⊗[A] N)) ≅ U.toScheme :=
-    IsOpenImmersion.isoOfRangeEq jN U.ι
-      (by rw [Scheme.Opens.range_ι, Scheme.Hom.coe_opensRange])
-  have _ : IsAffine U.toScheme := IsAffine.of_isIso e.inv
+  let U : (AlgebraicGeometry.Spec (CommRingCat.of N)).Opens := jN.opensRange
+  let e : AlgebraicGeometry.Spec (CommRingCat.of (B ⊗[A] N)) ≅ U.toScheme :=
+    AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq jN U.ι
+      (by rw [AlgebraicGeometry.Scheme.Opens.range_ι, AlgebraicGeometry.Scheme.Hom.coe_opensRange])
+  have _ : AlgebraicGeometry.IsAffine U.toScheme := AlgebraicGeometry.IsAffine.of_isIso e.inv
   exact isSeminormalRing_of_isoSeminormalOpen e
     (isSeminormal_open
       (isSeminormal_spec_of_isSeminormalRing (isSeminormalRing_seminormalization A)) U)
@@ -173,7 +175,7 @@ ring map `A ⟶ B` whose spectrum morphism is an open immersion, the base change
 `B ⊗[A] Aˢⁿ` is the seminormalization of `B`, with the identification pinned down by the two
 canonical maps into the tensor product. -/
 theorem exists_seminormalization_tensorProduct_equiv
-    [IsOpenImmersion (Spec.map (CommRingCat.ofHom (algebraMap A B)))] :
+    [AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))] :
     ∃! e : (B ⊗[A] Algebra.seminormalization A) ≃+* Algebra.seminormalization B,
       (e.toRingHom.comp (Algebra.TensorProduct.includeLeftRingHom (R := A)
         (A := B) (B := Algebra.seminormalization A)) =
@@ -221,3 +223,4 @@ theorem exists_seminormalization_tensorProduct_equiv
 end BaseChange
 
 end AlgebraicGeometry
+end Stacks

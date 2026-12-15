@@ -76,16 +76,18 @@ passage between them is not.
 * [Stacks Project, Tag 0619](https://stacks.math.columbia.edu/tag/0619)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X' : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X'.obj)
 
 /-- **A sectionwise family with values in the defining ideal of a first order thickening is a
@@ -196,3 +198,4 @@ theorem derivationModificationHom_isLocallyRinged
 end AlgebraicGeometry.Space
 
 end
+end Stacks

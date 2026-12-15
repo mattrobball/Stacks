@@ -71,7 +71,7 @@ theorem sum_inv_card_centralizer_degreeOne {Λ : Type u} {G : Type v} {Γ : Type
     ∑ γ ∈ S, (Nat.card (centralizer E.inclusion γ) : Λ)⁻¹ = 1 := by
   classical
   have hG : (Nat.card G : Λ) ≠ 0 := NeZero.ne _
-  have hcoset (γ : Γ) : Nat.card (Quotient (QuotientGroup.rightRel
+  have hcoset (γ : Γ) : Nat.card (_root_.Quotient (QuotientGroup.rightRel
       (centralizer E.inclusion γ))) =
         (centralizer E.inclusion γ).index := by
     rw [Subgroup.index_eq_card]

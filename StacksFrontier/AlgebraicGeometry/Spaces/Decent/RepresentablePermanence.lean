@@ -70,15 +70,17 @@ points of the representing scheme.
 * [Stacks Project, Tag 0ABT](https://stacks.math.columbia.edu/tag/0ABT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03JU, condition (4), for a scheme.** Every point of the presheaf represented by
 an object of the big fppf site over `S` is the class of a field-valued point whose presenting
@@ -204,3 +206,4 @@ theorem isRepresentable_of_relativelyRepresentable_of_target
 end AlgebraicGeometry.Space
 
 end
+end Stacks

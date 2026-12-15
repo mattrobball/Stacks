@@ -36,15 +36,17 @@ property of the relative spectrum `Z = \underline{Spec}_X(π_* 𝒪_Z)`.
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Representable sources -/
 
@@ -114,10 +116,10 @@ the sections over every étale chart of `T`. -/
 theorem injective_fSharp_app {T : AlgebraicSpaces B S hS} {U : BigFppfOver B S hS}
     (a : yoneda.obj U ⟶ T.obj)
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) (V : SmallEtale B S hS T.obj) :
     Function.Injective
       ((smallEtaleRingedToposHom B S hS (objectPointHom a)).fSharp.hom.app (op V)) := by
@@ -141,10 +143,10 @@ monomorphism of sheaves of commutative rings on the small étale site of `T`. -/
 theorem mono_fSharp_of_etale_atlas {T : AlgebraicSpaces B S hS} {U : BigFppfOver B S hS}
     (a : yoneda.obj U ⟶ T.obj)
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
     Mono (smallEtaleRingedToposHom B S hS (objectPointHom a)).fSharp := by
   have happ : ∀ V : (SmallEtale B S hS T.obj)ᵒᵖ,
@@ -178,10 +180,10 @@ theorem mono_pushforwardAlgMap {A₁ A₂ X : AlgebraicSpaces B S hS} (a : A₁ 
 theorem mono_pushforwardAlgebraMap_objectPointOverHom {X : AlgebraicSpaces B S hS} (T : Over X)
     {U : BigFppfOver B S hS} (a : yoneda.obj U ⟶ T.left.obj)
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
     Mono (pushforwardAlgebraMap B S hS (objectPointOverHom T a)) := by
   have hm : Mono (pushforwardRingMap B S hS (objectPointOverHom T a)) := by
@@ -281,3 +283,4 @@ theorem overHomEquivPushforwardAlgebraHom_apply {X : AlgebraicSpaces B S hS} (T 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

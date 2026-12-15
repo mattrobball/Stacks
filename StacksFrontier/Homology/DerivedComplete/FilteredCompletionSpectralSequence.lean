@@ -38,9 +38,10 @@ associated graded of the induced filtration on cohomology.
 * [Bhatt--Scholze, *Projectivity of the Witt vector affine Grassmannian*][BS]
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
@@ -59,7 +60,7 @@ associated graded.** This is the last clause of
 @[ega "0 11.2.2" "partial", sga "4 Vbis 2.5.2" "(X)"]
 lemma nonempty_firstPage_iso_gradedPiece_homology (M : CochainComplex.Filtered C) (p q : ℤ) :
     Nonempty (((CochainComplex.Filtered.spectralSequenceFunctor.obj M).page 1).X (p, q) ≅
-      ((FilteredObject.gr p).obj M).homology (p + q)) :=
+      ((CategoryTheory.FilteredObject.gr p).obj M).homology (p + q)) :=
   (FilteredComplexSpectralSequence.exists_iso_gradedPiece_zeroPage M
     (CochainComplex.filtrationSubobject M) (fun _ _ => rfl)
     (CochainComplex.filtrationSubobject_antitone M)).choose_spec.2.2 p q (p + q) rfl
@@ -85,7 +86,7 @@ private lemma pages_isDerivedCompleteModule
   obtain ⟨hSerre, hiff⟩ :=
     AdicWeakSerre.derivedCompleteModules_isWeakSerreClass_and_homology_iff A I
   let P : ObjectProperty (ModuleCat.{v} A) := fun N => IsDerivedCompleteModule I N
-  have : P.IsWeakSerreClass := hSerre
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass P) := hSerre
   have h1 : ∀ pq : ℤ × ℤ,
       P (((CochainComplex.Filtered.spectralSequenceFunctor.obj M).page 1 (by omega)).X pq) := by
     rintro ⟨p, q⟩
@@ -111,8 +112,8 @@ private lemma derivedCompletion_spectralSequence_of_model
       (((CochainComplex.Filtered.spectralSequenceFunctor.obj M).page 1 (by omega)).X (p, q) ≅
         (DerivedCategory.homologyFunctor (ModuleCat.{v} A) (p + q)).obj
           ((completion ⋙ P.ι).obj
-            (DerivedCategory.Q.obj ((FilteredObject.gr p).obj K)))))
-    (hfinite : K.filtration.IsDegreewiseFinite → M.filtration.IsDegreewiseFinite) :
+            (DerivedCategory.Q.obj ((CategoryTheory.FilteredObject.gr p).obj K)))))
+    (hfinite : (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration) → (CategoryTheory.Filtration.IsDegreewiseFinite M.filtration)) :
     ∃ (M : CochainComplex.Filtered (ModuleCat.{v} A))
       (eTotal : DerivedCategory.Q.obj M.X ≅
         (completion ⋙ P.ι).obj (DerivedCategory.Q.obj K.X))
@@ -126,8 +127,8 @@ private lemma derivedCompletion_spectralSequence_of_model
         ((E.page 1 (by omega)).X (p, q) ≅
           (DerivedCategory.homologyFunctor (ModuleCat.{v} A) (p + q)).obj
             ((completion ⋙ P.ι).obj
-              (DerivedCategory.Q.obj ((FilteredObject.gr p).obj K))))) ∧
-      (K.filtration.IsDegreewiseFinite →
+              (DerivedCategory.Q.obj ((CategoryTheory.FilteredObject.gr p).obj K))))) ∧
+      ((CategoryTheory.Filtration.IsDegreewiseFinite K.filtration) →
         (∀ n : ℤ, {p : ℤ | ¬ IsZero ((E.page 1 (by omega)).X (p, n - p))}.Finite) ∧
         (∀ n : ℤ, ∃ a b : ℤ, a ≤ b ∧
           M.inducedFiltrationStep n a = ⊤ ∧ M.inducedFiltrationStep n b = ⊥) ∧
@@ -201,8 +202,8 @@ theorem exists_derivedCompletion_spectralSequence
         ((E.page 1 (by omega)).X (p, q) ≅
           (DerivedCategory.homologyFunctor (ModuleCat.{v} A) (p + q)).obj
             ((completion ⋙ P.ι).obj
-              (DerivedCategory.Q.obj ((FilteredObject.gr p).obj K))))) ∧
-      (K.filtration.IsDegreewiseFinite →
+              (DerivedCategory.Q.obj ((CategoryTheory.FilteredObject.gr p).obj K))))) ∧
+      ((CategoryTheory.Filtration.IsDegreewiseFinite K.filtration) →
         (∀ n : ℤ, {p : ℤ | ¬ IsZero ((E.page 1 (by omega)).X (p, n - p))}.Finite) ∧
         (∀ n : ℤ, ∃ a b : ℤ, a ≤ b ∧
           M.inducedFiltrationStep n a = ⊤ ∧ M.inducedFiltrationStep n b = ⊥) ∧
@@ -251,7 +252,7 @@ theorem exists_derivedCompletion_spectralSequence
   obtain ⟨e₁⟩ := nonempty_firstPage_iso_gradedPiece_homology (filteredCompletionModel g K) p q
   obtain ⟨eg⟩ := homModel_graded_iso g K p
   obtain ⟨ec⟩ := nonempty_iso_completion_homModel g
-    ((FilteredObject.gr p).obj K) completion adj
+    ((CategoryTheory.FilteredObject.gr p).obj K) completion adj
   exact ⟨e₁ ≪≫ (DerivedCategory.homologyFunctorFactors (ModuleCat.{v} A) (p + q)).symm.app _ ≪≫
     (DerivedCategory.homologyFunctor (ModuleCat.{v} A) (p + q)).mapIso
       (DerivedCategory.Q.mapIso eg ≪≫ ec)⟩
@@ -259,3 +260,4 @@ theorem exists_derivedCompletion_spectralSequence
 end AdicFilteredCompletion
 
 end
+end Stacks

@@ -155,8 +155,11 @@ theorem isIso_restrictNatTrans_app (G : S.Y'.Modules)
     (h : IsIso (higherDirectImageTensorMap S.f' F' G S.d)) :
     IsIso ((restrictNatTrans S F' V).app G) := by
   rw [restrictNatTrans_app]
-  have := @Functor.map_isIso _ _ _ _ _ _ (Scheme.Modules.restrictFunctor V.ι) _ h
-  infer_instance
+  have hRestricted : IsIso ((Scheme.Modules.restrictFunctor V.ι).map
+      (higherDirectImageTensorMap S.f' F' G S.d)) :=
+    @Functor.map_isIso _ _ _ _ _ _ (Scheme.Modules.restrictFunctor V.ι) _ h
+  exact IsIso.comp_isIso' (Iso.isIso_inv ((sourceRestrictIso S.f' V F' S.d).app G))
+    (IsIso.comp_isIso' hRestricted (Iso.isIso_hom ((targetRestrictIso S.f' V F' S.d).app G)))
 
 omit [SheafOfModules.IsQuasicoherent F'] in
 /-- **The canonical map whiskered into restriction is the restricted canonical map, conjugated
@@ -283,13 +286,13 @@ whose inverse satisfies the canonicity condition
 `eq_of_isHigherDirectImageTensorMap` it is the only candidate. -/
 @[stacks 0EX3 "(b)"]
 def topDirectImageTensorComparison (G : S.Y'.Modules) [G.IsQuasicoherent] :
-    { e : ((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj
+    { e : ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨S.X'.toRingedSpace.presheaf, S.X'.toRingedSpace.IsSheaf⟩).obj F').obj
               ((Scheme.Modules.pullback S.f').obj G))) ≅
       (((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨S.Y'.toRingedSpace.presheaf, S.Y'.toRingedSpace.IsSheaf⟩).obj
-            (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F')).obj G) //
+            (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F')).obj G) //
       IsHigherDirectImageTensorMap S.f' F' G S.d e.inv } :=
   haveI := isIso_higherDirectImageTensorMap S F' G
   topDirectImageTensorComparisonOfIsIso' S.f' F' G S.d

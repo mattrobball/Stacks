@@ -42,18 +42,20 @@ under separatedness and finiteness hypotheses.
 * [Stacks Project, Tag 02W8](https://stacks.math.columbia.edu/tag/02W8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Groupoids Stacks.Morphisms Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace DescentDatum.Descended
 
-variable {X B : Scheme.{u}} {f : X ⟶ B} {D : DescentDatum f}
+variable {X B : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ B} {D : DescentDatum f}
 
 /-- A generalized point of a product in a slice, read on the literal fibre product. -/
 lemma prodLift_left_comp_prodLeftIsoPullback {A A' : Over B} {T : Over B} (v : T ⟶ A)
@@ -141,7 +143,7 @@ noncomputable def transportGluing {C : Type*} [Category C] [HasBinaryProducts C]
 
 /-- The descent datum along `f` on the scheme `W` over `X` whose gluing isomorphism is
 `AlgebraicGeometry.transportGluing d`. -/
-noncomputable def transportDescentData {B X : Scheme.{u}} (f : X ⟶ B)
+noncomputable def transportDescentData {B X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ B)
     (W : Over X) (d : DescentTransport (structureMap f W)) :
     AlgebraicGeometry.DescentData (fun _ : Unit ↦ f) where
   obj _ := W
@@ -150,9 +152,9 @@ noncomputable def transportDescentData {B X : Scheme.{u}} (f : X ⟶ B)
   cocycle _ _ _ := by
     apply prod.hom_ext
     · apply prod.hom_ext <;>
-        simp [transportGluing, prodMapLastTwo, prodMapFirstThird,
+        simp [transportGluing, CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird,
           d.base, d.naturality]
-    · simp [transportGluing, prodMapLastTwo, prodMapFirstThird,
+    · simp [transportGluing, CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird,
         d.base, d.naturality, d.trans]
 
 /-- The descent transport for `F.map p` obtained from a descent transport for `p` and a right
@@ -187,7 +189,7 @@ lemma DescentTransport.mapRightAdjoint_move_map
     Functor.map_comp, ← Category.assoc, adj.right_triangle_components, Category.id_comp]
 
 /-- The gluing action of the descent datum of a descent transport is the transport. -/
-lemma transportDescentData_act {B X : Scheme.{u}} (f : X ⟶ B) (W : Over X)
+lemma transportDescentData_act {B X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ B) (W : Over X)
     (d : DescentTransport (structureMap f W)) {T : Over B}
     (v : T ⟶ (Over.map f).obj W) (x : T ⟶ Over.mk f) :
     DescentDatum.act (transportDescentData f W d) v x = d.move v x := by
@@ -200,11 +202,11 @@ locally of finite type is effective**, along a surjective flat quasi-compact cov
 scheme it is carried by descends, and the projection to the descended scheme is invariant for
 the transport. -/
 @[sga "3 X 5.4" "special case"]
-lemma exists_effectiveTransport {S : Scheme.{u}} {R X B : Over S}
+lemma exists_effectiveTransport {S : AlgebraicGeometry.Scheme.{u}} {R X B : Over S}
     (p : R ⟶ X) (f : X ⟶ B)
     (d : DescentTransport (Over.homMk p : Over.mk (p ≫ f) ⟶ Over.mk f))
-    [Surjective f.left] [Flat f.left] [QuasiCompact f.left]
-    [IsSeparated p.left] [LocallyOfFiniteType p.left] [LocallyQuasiFinite p.left] :
+    [AlgebraicGeometry.Surjective f.left] [AlgebraicGeometry.Flat f.left] [AlgebraicGeometry.QuasiCompact f.left]
+    [AlgebraicGeometry.IsSeparated p.left] [AlgebraicGeometry.LocallyOfFiniteType p.left] [AlgebraicGeometry.LocallyQuasiFinite p.left] :
     ∃ (Y : Over S) (j : Y ⟶ B) (r : R ⟶ Y), IsPullback r p j f ∧
       ∀ {T : Over B} (a : T ⟶ Over.mk (p ≫ f)) (b : T ⟶ Over.mk f),
         (d.move a b).left ≫ r = a.left ≫ r := by
@@ -214,9 +216,9 @@ lemma exists_effectiveTransport {S : Scheme.{u}} {R X B : Over S}
   obtain ⟨Q⟩ := DescentDatum.nonempty_descended_of_isEffective
     (DescentDatum.isEffective_of_isSeparated_of_locallyQuasiFinite
       (transportDescentData f.left (Over.mk p.left) d')
-      (show IsSeparated p.left from inferInstance)
-      (show LocallyQuasiFinite p.left from inferInstance)
-      (show LocallyOfFiniteType p.left from inferInstance))
+      (show AlgebraicGeometry.IsSeparated p.left from inferInstance)
+      (show AlgebraicGeometry.LocallyQuasiFinite p.left from inferInstance)
+      (show AlgebraicGeometry.LocallyOfFiniteType p.left from inferInstance))
   have hw : Q.proj ≫ Q.base.hom = p.left ≫ f.left := Q.isPullback.w.symm
   have hw2 : (p.left ≫ f.left) ≫ B.hom = R.hom := by
     rw [Category.assoc, Over.w f, Over.w p]
@@ -244,3 +246,4 @@ lemma exists_effectiveTransport {S : Scheme.{u}} {R X B : Over S}
 end AlgebraicGeometry
 
 end
+end Stacks

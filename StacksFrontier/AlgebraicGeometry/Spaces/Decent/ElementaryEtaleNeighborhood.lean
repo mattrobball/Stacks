@@ -51,25 +51,27 @@ inherited from the underlying maps of schemes over `S`.
 * [Stacks Project, Tag 0BGU](https://stacks.math.columbia.edu/tag/0BGU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The residue-field point of a scheme in the big fppf site over `S`. -/
 def residueFieldObject (U : BigFppfOver B S hS) (u : U.left.obj)
-    (hu : B.Contains (Spec (.of (U.left.obj.residueField u)))) :
+    (hu : B.Contains (AlgebraicGeometry.Spec (.of (U.left.obj.residueField u)))) :
     BigFppfOver B S hS :=
   Over.mk (⟨U.left.obj.fromSpecResidueField u ≫ U.hom.hom⟩ : B.obj hu ⟶ B.obj hS)
 
 /-- The canonical morphism from the residue-field point to its scheme. -/
 def residueFieldMap (U : BigFppfOver B S hS)
-    (u : U.left.obj) (hu : B.Contains (Spec (.of (U.left.obj.residueField u)))) :
+    (u : U.left.obj) (hu : B.Contains (AlgebraicGeometry.Spec (.of (U.left.obj.residueField u)))) :
     residueFieldObject B S hS U u hu ⟶ U :=
   Over.homMk (⟨U.left.obj.fromSpecResidueField u⟩ : B.obj hu ⟶ U.left)
 
@@ -78,12 +80,12 @@ def residueFieldObjectMap (T Q : BigFppfOver B S hS) (f : T ⟶ Q) (p : T.left.o
     residueFieldObject B S hS T p (B.residueField_spec_contains T.left.property p) ⟶
       residueFieldObject B S hS Q (f.left.hom p)
         (B.residueField_spec_contains Q.left.property (f.left.hom p)) :=
-  Over.homMk ⟨Spec.map (f.left.hom.residueFieldMap p)⟩ (by
+  Over.homMk ⟨AlgebraicGeometry.Spec.map (f.left.hom.residueFieldMap p)⟩ (by
     apply ObjectProperty.hom_ext
-    change Spec.map (f.left.hom.residueFieldMap p) ≫
+    change AlgebraicGeometry.Spec.map (f.left.hom.residueFieldMap p) ≫
       (Q.left.obj.fromSpecResidueField (f.left.hom p) ≫ Q.hom.hom) =
       T.left.obj.fromSpecResidueField p ≫ T.hom.hom
-    rw [← Category.assoc, Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField,
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField,
       Category.assoc]
     congr 1
     exact congrArg (fun k ↦ k.hom) f.w)
@@ -98,7 +100,7 @@ theorem residueFieldObjectMap_comp (T Q : BigFppfOver B S hS) (f : T ⟶ Q)
       residueFieldMap B S hS T p (B.residueField_spec_contains T.left.property p) ≫ f := by
   apply Over.OverMorphism.ext
   apply ObjectProperty.hom_ext
-  exact Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField f.left.hom p
+  exact AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField f.left.hom p
 
 /-- The induced morphism of residue-field points is an isomorphism as soon as the morphism of
 schemes induces an isomorphism of residue fields. -/
@@ -107,7 +109,7 @@ theorem isIso_residueFieldObjectMap (T Q : BigFppfOver B S hS) (f : T ⟶ Q)
     IsIso (residueFieldObjectMap B S hS T Q f p) := by
   have : IsIso (B.inclusion.map ((Over.forget (B.obj hS)).map
       (residueFieldObjectMap B S hS T Q f p))) := by
-    change IsIso (Spec.map (f.left.hom.residueFieldMap p))
+    change IsIso (AlgebraicGeometry.Spec.map (f.left.hom.residueFieldMap p))
     infer_instance
   have : IsIso ((Over.forget (B.obj hS)).map (residueFieldObjectMap B S hS T Q f p)) :=
     isIso_of_reflects_iso _ B.inclusion
@@ -118,7 +120,7 @@ theorem isIso_residueFieldObjectMap (T Q : BigFppfOver B S hS) (f : T ⟶ Q)
 This runs the other way from `AlgebraicGeometry.Space.schemePoint`, which sends a
 field-valued point of `yoneda.obj U` to a point of `U`. -/
 def presheafPoint (U : BigFppfOver B S hS) (u : U.left.obj)
-    (hu : B.Contains (Spec (.of (U.left.obj.residueField u)))) :
+    (hu : B.Contains (AlgebraicGeometry.Spec (.of (U.left.obj.residueField u)))) :
     points B S hS (yoneda.obj U) :=
   (⟨U.left.obj.residueField u, hu, U.left.obj.fromSpecResidueField u ≫ U.hom.hom,
       residueFieldMap B S hS U u hu⟩ :
@@ -135,7 +137,7 @@ structure ElementaryEtaleNeighborhood (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
   /-- The distinguished point of the scheme. -/
   point : scheme.left.obj
   /-- Its residue-field spectrum belongs to the chosen big site. -/
-  residueField_contained : B.Contains (Spec (.of (scheme.left.obj.residueField point)))
+  residueField_contained : B.Contains (AlgebraicGeometry.Spec (.of (scheme.left.obj.residueField point)))
   /-- The morphism from the scheme to the algebraic space. -/
   toSpace : yoneda.obj scheme ⟶ F
   /-- The morphism is étale. -/
@@ -194,3 +196,4 @@ end ElementaryEtaleNeighborhood
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -46,7 +46,7 @@ Then:
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace DirectSum
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf twistedGlobalSections)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf twistedGlobalSections)
 open Stacks.AlgebraicGeometry.ProjShiftedSections
   (shiftedSectionsComponent globalSectionsModuleMap degreeNToGlobalSections)
 open Stacks.AlgebraicGeometry.ProjTwistedSections (twistedGlobalSectionsModule)

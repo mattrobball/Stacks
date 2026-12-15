@@ -43,15 +43,17 @@ of `W` lies in the image of such a chart.
 * [Stacks Project, Tag 01M0](https://stacks.math.columbia.edu/tag/01M0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (W : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (W : AlgebraicSpaces B S hS)
   (F : SheafOfModules.{u} (structureRingSheaf B S hS W))
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree F]
 
@@ -59,7 +61,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (W : Algebra
 
 section Chart
 
-variable (V : SmallEtale B S hS W.obj) [IsAffine (chartScheme V)]
+variable (V : SmallEtale B S hS W.obj) [AlgebraicGeometry.IsAffine (chartScheme V)]
 
 /-- **The fibre product `E ×_W V` of the vector bundle with an affine chart**, as an object of the
 big fppf site: the spectrum of the sections of `Sym(ℰ)` over `V`. -/
@@ -67,7 +69,7 @@ abbrev vectorBundleChart : BigFppfOver B S hS :=
   affineChartSpec B S hS (symmetricAlgebraSheaf B S hS W F)
     (sectionsBelowCutoff_symmetricAlgebraSheaf B S hS W F
       (SheafOfModules.IsQuasicoherentOnSite.of_isQuasicoherent F)
-      (_root_.SheafOfModules.isFinitePresentationOnSite_of_isFiniteLocallyFreeOnSite
+      (SheafOfModules.isFinitePresentationOnSite_of_isFiniteLocallyFreeOnSite
         (Stacks.SheafOfModules.isFiniteLocallyFreeOnSite_of_isFiniteLocallyFree F
           inferInstance))) V
 
@@ -76,7 +78,7 @@ abbrev vectorBundleChartHom : vectorBundleChart B S hS W F V ⟶ V.obj.left :=
   affineChartSpecHom B S hS (symmetricAlgebraSheaf B S hS W F)
     (sectionsBelowCutoff_symmetricAlgebraSheaf B S hS W F
       (SheafOfModules.IsQuasicoherentOnSite.of_isQuasicoherent F)
-      (_root_.SheafOfModules.isFinitePresentationOnSite_of_isFiniteLocallyFreeOnSite
+      (SheafOfModules.isFinitePresentationOnSite_of_isFiniteLocallyFreeOnSite
         (Stacks.SheafOfModules.isFiniteLocallyFreeOnSite_of_isFiniteLocallyFree F
           inferInstance))) V
 
@@ -97,7 +99,7 @@ def vectorBundleChartToTotal :
   affineChartSpecToPoints B S hS (symmetricAlgebraSheaf B S hS W F)
     (sectionsBelowCutoff_symmetricAlgebraSheaf B S hS W F
       (SheafOfModules.IsQuasicoherentOnSite.of_isQuasicoherent F)
-      (_root_.SheafOfModules.isFinitePresentationOnSite_of_isFiniteLocallyFreeOnSite
+      (SheafOfModules.isFinitePresentationOnSite_of_isFiniteLocallyFreeOnSite
         (Stacks.SheafOfModules.isFiniteLocallyFreeOnSite_of_isFiniteLocallyFree F
           inferInstance))) V
     (exists_chartEval_symmetricAlgebraSheaf_eq B S hS W F V)
@@ -121,8 +123,8 @@ def vectorBundleChartIsoOfRingEquiv {n : Type u}
       (symmetricAlgebraSheaf B S hS W F).right.obj.obj (op V)) :
     (BigFppfOver.toScheme B S hS).obj (vectorBundleChart B S hS W F V) ≅
       𝔸(n; chartScheme V) :=
-  Scheme.Spec.mapIso ψ.toCommRingCatIso.op ≪≫
-    (AffineSpace.isoOfIsAffine n (chartScheme V)).symm
+  AlgebraicGeometry.Scheme.Spec.mapIso ψ.toCommRingCatIso.op ≪≫
+    (AlgebraicGeometry.AffineSpace.isoOfIsAffine n (chartScheme V)).symm
 
 /-- When `ψ` sends each constant `C r` to the image of `r` in `Γ(V, Sym(ℰ))`, the isomorphism
 `vectorBundleChartIsoOfRingEquiv` lies over `V`: it commutes with the projections of
@@ -134,11 +136,11 @@ theorem vectorBundleChartIsoOfRingEquiv_hom_over {n : Type u}
     (vectorBundleChartIsoOfRingEquiv B S hS W F V ψ).hom ≫ 𝔸(n; chartScheme V) ↘ chartScheme V =
       (BigFppfOver.toScheme B S hS).map (vectorBundleChartHom B S hS W F V) := by
   rw [toScheme_map_affineChartSpecHom, vectorBundleChartIsoOfRingEquiv, Iso.trans_hom,
-    Iso.symm_hom, Category.assoc, AffineSpace.isoOfIsAffine_inv_over, specChartMap,
+    Iso.symm_hom, Category.assoc, AlgebraicGeometry.AffineSpace.isoOfIsAffine_inv_over, specChartMap,
     ← Category.assoc]
   congr 1
-  change Spec.map _ ≫ Spec.map _ = _
-  rw [← Spec.map_comp]
+  change AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ = _
+  rw [← AlgebraicGeometry.Spec.map_comp]
   congr 1
   ext r
   exact hψ r
@@ -188,12 +190,12 @@ point, is `𝐀^n_{κ(v)}`. -/
 theorem isPullback_affineSpace_fiber_vectorBundleChartHom {n : Type u} (ε : ι ≃ n)
     (v : chartScheme V) :
     IsPullback
-      (AffineSpace.map n ((chartScheme V).fromSpecResidueField v) ≫
+      (AlgebraicGeometry.AffineSpace.map n ((chartScheme V).fromSpecResidueField v) ≫
         (vectorBundleChartIso B S hS W F V e ε).inv)
-      (𝔸(n; Spec ((chartScheme V).residueField v)) ↘ Spec ((chartScheme V).residueField v))
+      (𝔸(n; AlgebraicGeometry.Spec ((chartScheme V).residueField v)) ↘ AlgebraicGeometry.Spec ((chartScheme V).residueField v))
       ((BigFppfOver.toScheme B S hS).map (vectorBundleChartHom B S hS W F V))
       ((chartScheme V).fromSpecResidueField v) := by
-  refine (AffineSpace.isPullback_map (n := n) ((chartScheme V).fromSpecResidueField v)).of_iso
+  refine (AlgebraicGeometry.AffineSpace.isPullback_map (n := n) ((chartScheme V).fromSpecResidueField v)).of_iso
     (Iso.refl _) (vectorBundleChartIso B S hS W F V e ε).symm (Iso.refl _) (Iso.refl _)
     (by simp) (by simp) ?_ (by simp)
   rw [Iso.refl_hom, Category.comp_id, Iso.symm_hom,
@@ -202,7 +204,7 @@ theorem isPullback_affineSpace_fiber_vectorBundleChartHom {n : Type u} (ε : ι 
 
 /-- **The fibre of `E ×_W V ⟶ V` over a point of a trivializing affine chart is `𝐀^n_{κ(v)}`.** -/
 def vectorBundleChartFiberIso {n : Type u} (ε : ι ≃ n) (v : chartScheme V) :
-    𝔸(n; Spec ((chartScheme V).residueField v)) ≅
+    𝔸(n; AlgebraicGeometry.Spec ((chartScheme V).residueField v)) ≅
       ((BigFppfOver.toScheme B S hS).map (vectorBundleChartHom B S hS W F V)).fiber v :=
   (isPullback_affineSpace_fiber_vectorBundleChartHom B S hS W F V e ε v).isoPullback
 
@@ -218,7 +220,7 @@ theorem exists_affine_chartSchemeToPoints_eq_of_coversTop (X : AlgebraicSpaces B
     (hY : ∀ U : SmallEtale B S hS X.obj, Sieve.ofObjects Y U ∈ SmallEtale.topology B S hS X.obj U)
     (x : points B S hS X.obj) :
     ∃ (Q : SmallEtale B S hS X.obj) (i : I) (_ : Q ⟶ Y i) (z : chartScheme Q),
-      IsAffine (chartScheme Q) ∧ chartSchemeToPoints B S hS X.obj Q z = x := by
+      AlgebraicGeometry.IsAffine (chartScheme Q) ∧ chartSchemeToPoints B S hS X.obj Q z = x := by
   obtain ⟨V₀, hV₀⟩ := exists_isSurjective_chart B S hS X
   obtain ⟨z₀, rfl⟩ := surjective_chartSchemeToPoints B S hS X.obj V₀ hV₀ x
   obtain ⟨Q, φ, ⟨i, ⟨g⟩⟩, hQ, z, hz⟩ :=
@@ -232,7 +234,7 @@ an affine chart on which `ℰ` is free on a finite type. -/
 theorem exists_trivializing_affine_chart (x : points B S hS W.obj) :
     ∃ (V : SmallEtale B S hS W.obj) (ι : Type u) (_ : Finite ι)
       (_ : F.over V ≅ SheafOfModules.free (R := (structureRingSheaf B S hS W).over V) ι)
-      (z : chartScheme V), IsAffine (chartScheme V) ∧ chartSchemeToPoints B S hS W.obj V z = x := by
+      (z : chartScheme V), AlgebraicGeometry.IsAffine (chartScheme V) ∧ chartSchemeToPoints B S hS W.obj V z = x := by
   obtain ⟨q, hq, hfin⟩ :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.exists_isFiniteLocallyFreeData (M := F)
   obtain ⟨V, i, g, z, hV, hz⟩ :=
@@ -251,7 +253,7 @@ theorem exists_trivializing_affine_chart_of_rank (r : ℕ)
     ∃ (V : SmallEtale B S hS W.obj) (ι : Type u) (_ : Finite ι)
       (_ : F.over V ≅ SheafOfModules.free (R := (structureRingSheaf B S hS W).over V) ι)
       (_ : ι ≃ Fin r) (z : chartScheme V),
-      IsAffine (chartScheme V) ∧ chartSchemeToPoints B S hS W.obj V z = x := by
+      AlgebraicGeometry.IsAffine (chartScheme V) ∧ chartSchemeToPoints B S hS W.obj V z = x := by
   obtain ⟨q, hq, hrank⟩ := hr.exists_isFiniteLocallyFreeOfRankData
   obtain ⟨V, i, g, z, hV, hz⟩ :=
     exists_affine_chartSchemeToPoints_eq_of_coversTop B S hS W q.coversTop x
@@ -262,3 +264,4 @@ theorem exists_trivializing_affine_chart_of_rank (r : ℕ)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

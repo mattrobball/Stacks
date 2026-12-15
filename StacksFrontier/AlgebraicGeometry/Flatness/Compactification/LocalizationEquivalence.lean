@@ -55,31 +55,33 @@ equalizer refinement of two parallel morphisms of compactifications.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A scheme over `S` is compactifiable if it is isomorphic over `S` to the interior of a
 compactification. -/
-def IsCompactifyable (S : Scheme.{u}) : ObjectProperty (Over S) :=
+def IsCompactifyable (S : AlgebraicGeometry.Scheme.{u}) : ObjectProperty (Over S) :=
   fun X => ∃ C : Compactification S, Nonempty (X ≅ C.obj.left)
 
 /-- The category of compactifiable schemes over `S`. -/
-abbrev Compactifyable (S : Scheme.{u}) :=
+abbrev Compactifyable (S : AlgebraicGeometry.Scheme.{u}) :=
   (IsCompactifyable S).FullSubcategory
 
 /-- Forget the ambient proper scheme of a compactification. -/
-def compactificationInterior (S : Scheme.{u}) :
+def compactificationInterior (S : AlgebraicGeometry.Scheme.{u}) :
     Compactification S ⥤ Compactifyable S :=
   (IsCompactifyable S).lift
     ((IsCompactification S).ι ⋙ Arrow.leftFunc)
     (fun C => ⟨C, ⟨Iso.refl _⟩⟩)
 
 /-- Forgetting the ambient scheme sends interior isomorphisms to isomorphisms. -/
-lemma compactificationInterior_inverts (S : Scheme.{u}) :
+lemma compactificationInterior_inverts (S : AlgebraicGeometry.Scheme.{u}) :
     (interiorIsomorphisms S).IsInvertedBy (compactificationInterior S) := by
   intro X Y f hf
   apply (IsCompactifyable S).isIso_hom_iff ((compactificationInterior S).map f) |>.1
@@ -88,7 +90,7 @@ lemma compactificationInterior_inverts (S : Scheme.{u}) :
   exact isIso_of_reflects_iso (Arrow.Hom.left f.hom) (Over.forget S)
 
 /-- The localization lift restricts to the forgetful functor on compactifications. -/
-noncomputable def compactificationInteriorFacIso (S : Scheme.{u}) :
+noncomputable def compactificationInteriorFacIso (S : AlgebraicGeometry.Scheme.{u}) :
     (interiorIsomorphisms S).Q ⋙
       Localization.Construction.lift (compactificationInterior S)
         (compactificationInterior_inverts S) ≅ compactificationInterior S :=
@@ -97,7 +99,7 @@ noncomputable def compactificationInteriorFacIso (S : Scheme.{u}) :
 
 /-- The identification `compactificationInteriorFacIso` is natural in a right fraction. -/
 private lemma compactificationInterior_lift_fraction_naturality
-    (S : Scheme.{u}) {X Y : Compactification S}
+    (S : AlgebraicGeometry.Scheme.{u}) {X Y : Compactification S}
     (φ : (interiorIsomorphisms S).RightFraction X Y) :
     (Localization.Construction.lift (compactificationInterior S)
       (compactificationInterior_inverts S)).map (φ.map (interiorIsomorphisms S).Q
@@ -123,7 +125,7 @@ private lemma compactificationInterior_lift_fraction_naturality
   rw [hnat φ.f, reassoc_of% hstep]
 
 /-- The lift of the interior functor is essentially surjective. -/
-lemma compactificationInterior_lift_essSurj (S : Scheme.{u}) :
+lemma compactificationInterior_lift_essSurj (S : AlgebraicGeometry.Scheme.{u}) :
     (Localization.Construction.lift (compactificationInterior S)
       (compactificationInterior_inverts S)).EssSurj := by
   constructor
@@ -134,37 +136,37 @@ lemma compactificationInterior_lift_essSurj (S : Scheme.{u}) :
 
 /-- The compactification refining a compactification by the equalizer of two parallel
 morphisms of ambient schemes out of it. -/
-private noncomputable def equalizerRefinement (S : Scheme.{u})
+private noncomputable def equalizerRefinement (S : AlgebraicGeometry.Scheme.{u})
     {X Y : Compactification S} (f g : X ⟶ Y)
     (_h : (Arrow.Hom.left f.hom).left = (Arrow.Hom.left g.hom).left) :
     Compactification S := by
   let fB := Arrow.Hom.right f.hom
   let gB := Arrow.Hom.right g.hom
   let e : equalizer fB gB ⟶ X.obj.right := equalizer.ι fB gB
-  have : IsProper X.obj.right.hom := X.property.1
-  have : IsProper Y.obj.right.hom := Y.property.1
-  have : IsClosedImmersion e.left := isClosedImmersion_equalizer_ι_left fB gB
+  have : AlgebraicGeometry.IsProper X.obj.right.hom := X.property.1
+  have : AlgebraicGeometry.IsProper Y.obj.right.hom := Y.property.1
+  have : AlgebraicGeometry.IsClosedImmersion e.left := AlgebraicGeometry.isClosedImmersion_equalizer_ι_left fB gB
   let b : (equalizer fB gB).left ⟶ S := (equalizer fB gB).hom
-  have : IsProper b := by
+  have : AlgebraicGeometry.IsProper b := by
     have hb : e.left ≫ X.obj.right.hom = b := Over.w e
     rw [← hb]
     infer_instance
   let j := X.obj.hom.left
   let q := pullback.snd j e.left
-  have : IsOpenImmersion j := X.property.2.1
-  have : QuasiCompact j := X.property.2.2
-  have : IsOpenImmersion q := inferInstance
-  have : QuasiCompact q := inferInstance
+  have : AlgebraicGeometry.IsOpenImmersion j := X.property.2.1
+  have : AlgebraicGeometry.QuasiCompact j := X.property.2.2
+  have : AlgebraicGeometry.IsOpenImmersion q := inferInstance
+  have : AlgebraicGeometry.QuasiCompact q := inferInstance
   let a : pullback j e.left ⟶ S := q ≫ b
   let A : Over S := Over.mk a
   let B : Over S := Over.mk b
   let i : A ⟶ B := Over.homMk q rfl
   exact ⟨Arrow.mk i, by
-    change IsProper b ∧ IsOpenImmersion q ∧ QuasiCompact q
+    change AlgebraicGeometry.IsProper b ∧ AlgebraicGeometry.IsOpenImmersion q ∧ AlgebraicGeometry.QuasiCompact q
     exact ⟨inferInstance, inferInstance, inferInstance⟩⟩
 
 /-- The morphism from the equalizer refinement back to the original compactification. -/
-private noncomputable def equalizerRefinementToX (S : Scheme.{u})
+private noncomputable def equalizerRefinementToX (S : AlgebraicGeometry.Scheme.{u})
     {X Y : Compactification S} (f g : X ⟶ Y)
     (h : (Arrow.Hom.left f.hom).left = (Arrow.Hom.left g.hom).left) :
     equalizerRefinement S f g h ⟶ X := by
@@ -185,7 +187,7 @@ private noncomputable def equalizerRefinementToX (S : Scheme.{u})
     (Over.OverMorphism.ext pullback.condition))
 
 /-- The morphism from the equalizer refinement is an interior isomorphism. -/
-private lemma equalizerRefinementToX_mem (S : Scheme.{u})
+private lemma equalizerRefinementToX_mem (S : AlgebraicGeometry.Scheme.{u})
     {X Y : Compactification S} (f g : X ⟶ Y)
     (h : (Arrow.Hom.left f.hom).left = (Arrow.Hom.left g.hom).left) :
     interiorIsomorphisms S (equalizerRefinementToX S f g h) := by
@@ -203,9 +205,9 @@ private lemma equalizerRefinementToX_mem (S : Scheme.{u})
   have hl : l.left ≫ e.left = X.obj.hom.left := by
     simpa only [Over.comp_left] using congrArg Over.Hom.left (equalizer.lift_ι X.obj.hom heq)
   have : Mono e.left := by
-    have : IsProper X.obj.right.hom := X.property.1
-    have : IsProper Y.obj.right.hom := Y.property.1
-    have : IsClosedImmersion e.left := isClosedImmersion_equalizer_ι_left fB gB
+    have : AlgebraicGeometry.IsProper X.obj.right.hom := X.property.1
+    have : AlgebraicGeometry.IsProper Y.obj.right.hom := Y.property.1
+    have : AlgebraicGeometry.IsClosedImmersion e.left := AlgebraicGeometry.isClosedImmersion_equalizer_ι_left fB gB
     infer_instance
   dsimp only [interiorIsomorphisms, equalizerRefinementToX]
   change IsIso (pullback.fst X.obj.hom.left e.left)
@@ -213,7 +215,7 @@ private lemma equalizerRefinementToX_mem (S : Scheme.{u})
   infer_instance
 
 /-- The equalizer refinement equalizes the two parallel morphisms. -/
-private lemma equalizerRefinementToX_condition (S : Scheme.{u})
+private lemma equalizerRefinementToX_condition (S : AlgebraicGeometry.Scheme.{u})
     {X Y : Compactification S} (f g : X ⟶ Y)
     (h : (Arrow.Hom.left f.hom).left = (Arrow.Hom.left g.hom).left) :
     equalizerRefinementToX S f g h ≫ f = equalizerRefinementToX S f g h ≫ g := by
@@ -232,7 +234,7 @@ private lemma equalizerRefinementToX_condition (S : Scheme.{u})
 
 /-- Two right fractions with a common denominator whose numerators agree on interiors have
 the same image in the localization. -/
-private lemma rightFraction_map_Q_eq_of_map_eq (S : Scheme.{u}) {A B Z : Compactification S}
+private lemma rightFraction_map_Q_eq_of_map_eq (S : AlgebraicGeometry.Scheme.{u}) {A B Z : Compactification S}
     (s : Z ⟶ A) (hs : interiorIsomorphisms S s) (f₁ f₂ : Z ⟶ B)
     (h : (compactificationInterior S).map f₁ = (compactificationInterior S).map f₂) :
     (MorphismProperty.RightFraction.mk s hs f₁).map (interiorIsomorphisms S).Q
@@ -248,7 +250,7 @@ private lemma rightFraction_map_Q_eq_of_map_eq (S : Scheme.{u}) {A B Z : Compact
       (interiorIsomorphisms S).comp_mem _ _ (equalizerRefinementToX_mem S f₁ f₂ hleft) hs⟩
 
 /-- The lift of the interior functor is faithful. -/
-lemma localizedInteriorLift_faithful (S : Scheme.{u}) :
+lemma localizedInteriorLift_faithful (S : AlgebraicGeometry.Scheme.{u}) :
     (Localization.Construction.lift (compactificationInterior S)
       (compactificationInterior_inverts S)).Faithful := by
   let W := interiorIsomorphisms S
@@ -261,7 +263,7 @@ lemma localizedInteriorLift_faithful (S : Scheme.{u}) :
   obtain ⟨B, rfl⟩ : ∃ B₀, W.Q.obj B₀ = B :=
     ⟨_, Localization.Construction.objEquiv_apply_symm_apply W B⟩
   let gs : Fin 2 → (W.Q.obj A ⟶ W.Q.obj B) := fun i => if i = 0 then a else b
-  obtain ⟨Z, s, hs, n, hn⟩ := Localization.exists_common_rightFraction W gs
+  obtain ⟨Z, s, hs, n, hn⟩ := CategoryTheory.Localization.exists_common_rightFraction W gs
   let φ : W.RightFraction A B := MorphismProperty.RightFraction.mk s hs (n 0)
   let ψ : W.RightFraction A B := MorphismProperty.RightFraction.mk s hs (n 1)
   have ha : a = φ.map W.Q (Localization.inverts _ W) := by
@@ -283,10 +285,10 @@ lemma localizedInteriorLift_faithful (S : Scheme.{u}) :
 
 /-- A factorization of the interior of `A` through a proper scheme mapping to the ambient
 schemes of `A` and `B` yields a common refinement realizing `f`. -/
-private lemma exists_refinement_of_factorization (S : Scheme.{u})
-    (A B : Compactification S) (f : A.obj.left ⟶ B.obj.left) {Z : Scheme.{u}}
-    (i : A.obj.left.left ⟶ Z) (p : Z ⟶ S) (hp : IsProper p) (hio : IsOpenImmersion i)
-    (hqc : QuasiCompact i) (hi : i ≫ p = A.obj.left.hom)
+private lemma exists_refinement_of_factorization (S : AlgebraicGeometry.Scheme.{u})
+    (A B : Compactification S) (f : A.obj.left ⟶ B.obj.left) {Z : AlgebraicGeometry.Scheme.{u}}
+    (i : A.obj.left.left ⟶ Z) (p : Z ⟶ S) (hp : AlgebraicGeometry.IsProper p) (hio : AlgebraicGeometry.IsOpenImmersion i)
+    (hqc : AlgebraicGeometry.QuasiCompact i) (hi : i ≫ p = A.obj.left.hom)
     (a : Z ⟶ A.obj.right.left) (b : Z ⟶ B.obj.right.left)
     (ha : a ≫ A.obj.right.hom = p) (hb : b ≫ B.obj.right.hom = p)
     (hia : i ≫ a = A.obj.hom.left) (hib : i ≫ b = f.left ≫ B.obj.hom.left) :
@@ -296,7 +298,7 @@ private lemma exists_refinement_of_factorization (S : Scheme.{u})
   let cOver : Over S := Over.mk p
   let cImmersion : A.obj.left ⟶ cOver := Over.homMk i hi
   let C : Compactification S := ⟨Arrow.mk cImmersion, by
-    change IsProper p ∧ IsOpenImmersion i ∧ QuasiCompact i
+    change AlgebraicGeometry.IsProper p ∧ AlgebraicGeometry.IsOpenImmersion i ∧ AlgebraicGeometry.QuasiCompact i
     exact ⟨hp, hio, hqc⟩⟩
   let leftU : C.obj.left ⟶ A.obj.left := Over.homMk (𝟙 A.obj.left.left) rfl
   let rightU : cOver ⟶ A.obj.right := Over.homMk a ha
@@ -314,7 +316,7 @@ private lemma exists_refinement_of_factorization (S : Scheme.{u})
 
 /-- Every morphism between the interiors of two compactifications is realized by a common
 refinement of the two compactifications. -/
-private lemma compactification_lift_of_interior_hom (S : Scheme.{u})
+private lemma compactification_lift_of_interior_hom (S : AlgebraicGeometry.Scheme.{u})
     [CompactSpace S] [QuasiSeparatedSpace S]
     (A B : Compactification S) (f : A.obj.left ⟶ B.obj.left) :
     ∃ (C : Compactification S) (u : C ⟶ A) (v : C ⟶ B),
@@ -330,9 +332,9 @@ private lemma compactification_lift_of_interior_hom (S : Scheme.{u})
     exact (Over.w A.obj.hom).symm
   let k : A.obj.left.left ⟶ P := pullback.lift (f.left ≫ jB) jA hcomm
   let g : P ⟶ S := pB ≫ B.obj.right.hom
-  have : IsProper A.obj.right.hom := A.property.1
-  have : IsProper B.obj.right.hom := B.property.1
-  have : IsProper g := by
+  have : AlgebraicGeometry.IsProper A.obj.right.hom := A.property.1
+  have : AlgebraicGeometry.IsProper B.obj.right.hom := B.property.1
+  have : AlgebraicGeometry.IsProper g := by
     dsimp [g, pB, P]
     infer_instance
   have hk : k ≫ g = A.obj.left.hom :=
@@ -341,13 +343,13 @@ private lemma compactification_lift_of_interior_hom (S : Scheme.{u})
   let jTA : T ⟶ A.obj.right := Over.homMk jA ((Over.w A.obj.hom).trans hk.symm)
   let auxA : CompactificationOf T :=
     ⟨StructuredArrow.mk jTA, by
-      change IsOpenImmersion jA ∧ IsProper A.obj.right.hom
+      change AlgebraicGeometry.IsOpenImmersion jA ∧ AlgebraicGeometry.IsProper A.obj.right.hom
       exact ⟨A.property.2.1, A.property.1⟩⟩
   obtain ⟨J, hJ⟩ := exists_quasiCompact_compactification_over
     (f := k) (g := g) ⟨auxA, A.property.2.2⟩
   have hJbase : J.immersion ≫ J.toBase = k := Over.w J.obj.hom
-  have : IsProper J.toBase := J.property.2
-  have hJk {W : Scheme.{u}} (z : P ⟶ W) : J.immersion ≫ J.toBase ≫ z = k ≫ z := by
+  have : AlgebraicGeometry.IsProper J.toBase := J.property.2
+  have hJk {W : AlgebraicGeometry.Scheme.{u}} (z : P ⟶ W) : J.immersion ≫ J.toBase ≫ z = k ≫ z := by
     rw [← Category.assoc, hJbase]
   have hi : J.immersion ≫ J.toBase ≫ g = A.obj.left.hom := (hJk g).trans hk
   have ha : (J.toBase ≫ pA) ≫ A.obj.right.hom = J.toBase ≫ g := by
@@ -359,7 +361,7 @@ private lemma compactification_lift_of_interior_hom (S : Scheme.{u})
     J.property.1 hJ hi (J.toBase ≫ pA) (J.toBase ≫ pB) ha (Category.assoc _ _ _) hia hib
 
 /-- The lift of the interior functor is full, by the common-refinement construction. -/
-lemma localizedInteriorLift_full (S : Scheme.{u})
+lemma localizedInteriorLift_full (S : AlgebraicGeometry.Scheme.{u})
     [CompactSpace S] [QuasiSeparatedSpace S] :
     (Localization.Construction.lift (compactificationInterior S)
       (compactificationInterior_inverts S)).Full := by
@@ -390,7 +392,7 @@ lemma localizedInteriorLift_full (S : Scheme.{u})
 /-- **Stacks Project, Tag 0ATW.** The equivalence induced by forgetting the ambient proper
 scheme after localizing compactifications at interior isomorphisms. -/
 @[stacks 0ATW "the equivalence"]
-noncomputable def localizedInteriorEquivalence (S : Scheme.{u})
+noncomputable def localizedInteriorEquivalence (S : AlgebraicGeometry.Scheme.{u})
     [CompactSpace S] [QuasiSeparatedSpace S] :
     (interiorIsomorphisms S).Localization ≌ Compactifyable S := by
   let L := Localization.Construction.lift (compactificationInterior S)
@@ -404,10 +406,11 @@ noncomputable def localizedInteriorEquivalence (S : Scheme.{u})
 /-- **Stacks Project, Tag 0ATW.** The equivalence extends the forgetful functor from
 compactifications, up to a canonical natural isomorphism. -/
 @[stacks 0ATW "the forgetful functor"]
-noncomputable def localizedInteriorEquivalenceCompQ (S : Scheme.{u})
+noncomputable def localizedInteriorEquivalenceCompQ (S : AlgebraicGeometry.Scheme.{u})
     [CompactSpace S] [QuasiSeparatedSpace S] :
     (interiorIsomorphisms S).Q ⋙
         (localizedInteriorEquivalence S).functor ≅ compactificationInterior S :=
   compactificationInteriorFacIso S
 
 end AlgebraicGeometry
+end Stacks

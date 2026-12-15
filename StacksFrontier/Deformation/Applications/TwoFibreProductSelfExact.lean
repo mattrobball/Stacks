@@ -50,6 +50,7 @@ the linear map is already the image of the map of sets.
 * [Stacks Project, Tag 06L6](https://stacks.math.columbia.edu/tag/06L6)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
@@ -57,7 +58,7 @@ namespace Deformation
 /-! ### Comparison isomorphisms over thin leg fibres -/
 
 section Comparison
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe vC uC vX uX vY uY vS uS
 
 variable {C : Type uC} [Category.{vC} C] {X : Type uX} [Category.{vX} X]
@@ -74,12 +75,12 @@ public theorem iso_hom_eq_of_isThin
     (hX : Quiver.IsThin (pX.Fiber U)) (hY : Quiver.IsThin (pY.Fiber U))
     {x : X} {y : Y} (hx : pX.obj x = U) (hy : pY.obj y = U) {ι ι' : Φ.obj x ≅ Ψ.obj y}
     (hι : pS.IsHomLift (𝟙 U) ι.hom) (hι' : pS.IsHomLift (𝟙 U) ι'.hom)
-    (φ : (⟨U, x, y, hx, hy, ι, hι⟩ : TwoFibreProductOver pX pY pS Φ Ψ) ⟶
+    (φ : (⟨U, x, y, hx, hy, ι, hι⟩ : CategoryTheory.TwoFibreProductOver pX pY pS Φ Ψ) ⟶
       ⟨U, x, y, hx, hy, ι', hι'⟩)
-    (hφ : (TwoFibreProductOver.structureFunctor pX pY pS Φ Ψ).IsHomLift (𝟙 U) φ) :
+    (hφ : (CategoryTheory.TwoFibreProductOver.structureFunctor pX pY pS Φ Ψ).IsHomLift (𝟙 U) φ) :
     ι.hom = ι'.hom := by
-  have hfa : pX.IsHomLift (𝟙 U) φ.a := TwoFibreProductOver.isHomLift_a φ (𝟙 U) hφ
-  have hgb : pY.IsHomLift (𝟙 U) φ.b := TwoFibreProductOver.isHomLift_b φ (𝟙 U) hφ
+  have hfa : pX.IsHomLift (𝟙 U) φ.a := CategoryTheory.TwoFibreProductOver.isHomLift_a φ (𝟙 U) hφ
+  have hgb : pY.IsHomLift (𝟙 U) φ.b := CategoryTheory.TwoFibreProductOver.isHomLift_b φ (𝟙 U) hφ
   have hXsub := hX (Functor.Fiber.mk hx) (Functor.Fiber.mk hx)
   have hYsub := hY (Functor.Fiber.mk hy) (Functor.Fiber.mk hy)
   have hane : (⟨φ.a, hfa⟩ : Functor.Fiber.mk hx ⟶ Functor.Fiber.mk hx) =
@@ -99,7 +100,7 @@ end Comparison
 /-! ### Injectivity of the boundary map over thin leg fibres -/
 
 section Injective
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe u v w u₁ v₁ u₂ v₂ u₃ v₃
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -159,7 +160,7 @@ end Injective
 /-! ### Transport of automorphisms along an isomorphism of coordinate objects -/
 
 section Transport
-open CategoryTheory
+open _root_.CategoryTheory
 universe v₁ v₂ u₁ u₂
 
 variable {F : Type u₁} [Category.{v₁} F] {C : Type u₂} [Category.{v₂} C] {p : F ⥤ C} {x : F}
@@ -183,7 +184,7 @@ end Transport
 /-! ### The exact sequence of `k`-vector spaces -/
 
 section Exact
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe z u v w u₁ v₁ u₂ v₂ u₃ v₃
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -322,7 +323,7 @@ end Exact
 /-! ### Tag 06L6, part (2): the self 2-fibre product of a deformation functor -/
 
 section SelfFibreProduct
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe u v w t u₃ v₃
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -414,3 +415,4 @@ end SelfFibreProduct
 end Deformation
 
 end
+end Stacks

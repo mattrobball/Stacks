@@ -56,23 +56,25 @@ coming from the site, which is the direction needed here.
 * [Stacks Project, Tag 04AL](https://stacks.math.columbia.edu/tag/04AL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 04AL, part (1).** A smooth representable transformation on the big fppf site is
 formally smooth. -/
 @[stacks 04AL "part (1)"]
 public theorem formallySmooth_of_smooth
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (a : F ⟶ G)
     (ha : (MorphismProperty.inverseImage
-      (@Smooth.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
     FormallySmooth a := by
   intro T T' hT hT' i hi x y hxy
@@ -121,3 +123,4 @@ public theorem formallySmooth_of_smooth
 end AlgebraicGeometry.Space
 
 end
+end Stacks

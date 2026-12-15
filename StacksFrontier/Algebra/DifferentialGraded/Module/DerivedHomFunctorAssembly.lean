@@ -80,12 +80,14 @@ docstring says all of this at the hypothesis.
   [Tag 09LE](https://stacks.math.columbia.edu/tag/09LE), the functor `X ↦ C(K, X)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
-open CategoryTheory.Pretriangulated CategoryTheory.ObjectProperty
+open _root_.CategoryTheory CategoryTheory.Category _root_.CategoryTheory.Limits
+open _root_.CategoryTheory.Pretriangulated _root_.CategoryTheory.ObjectProperty
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -103,22 +105,23 @@ theorem isRightDerivedFunctor_of_isRightDerivedValueAt_derivedUnitCocone
     {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] {H : Type u₃} [Category.{v₃} H]
     (F : C ⥤ H) (W : MorphismProperty C) [W.HasLeftCalculusOfFractions] (L : C ⥤ D)
     [L.IsLocalization W] (F' : D ⥤ H) (α : F ⟶ L ⋙ F')
-    (hval : ∀ X, F.IsRightDerivedValueAt W X (derivedUnitCocone F W L F' α X)) :
+    (hval : ∀ X, (IsRightDerivedValueAt F W X (derivedUnitCocone F W L F' α X))) :
     F'.IsRightDerivedFunctor α W := by
   have := Localization.essSurj L W
-  have hpt : ∀ X : C, (LeftExtension.mk F' α).IsPointwiseLeftKanExtensionAt (L.obj X) := by
+  have hpt : ∀ X : C, (Functor.LeftExtension.mk F' α).IsPointwiseLeftKanExtensionAt (L.obj X) := by
     intro X
-    letI := W.final_underToCostructuredArrow L X
-    exact Final.isColimitWhiskerEquiv (W.underToCostructuredArrow L X)
-      ((LeftExtension.mk F' α).coconeAt (L.obj X)) (hval X).isColimit
-  have hall : (LeftExtension.mk F' α).IsPointwiseLeftKanExtension := fun Y =>
-    LeftExtension.isPointwiseLeftKanExtensionAtOfIso' _ (hpt (L.objPreimage Y))
+    letI := (CategoryTheory.MorphismProperty.final_underToCostructuredArrow W L X)
+    exact Functor.Final.isColimitWhiskerEquiv ((CategoryTheory.MorphismProperty.underToCostructuredArrow W L X))
+      ((Functor.LeftExtension.mk F' α).coconeAt (L.obj X)) (hval X).isColimit
+  have hall : (Functor.LeftExtension.mk F' α).IsPointwiseLeftKanExtension := fun Y =>
+    Functor.LeftExtension.isPointwiseLeftKanExtensionAtOfIso' _ (hpt (L.objPreimage Y))
       (L.objObjPreimageIso Y)
-  exact (isRightDerivedFunctor_iff_isLeftKanExtension F' α W).2 hall.isLeftKanExtension
+  exact (Functor.isRightDerivedFunctor_iff_isLeftKanExtension F' α W).2 hall.isLeftKanExtension
 
 end CategoryTheory.Functor
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 universe w v
 
@@ -316,8 +319,8 @@ pointwise values at the comparison cocones are a left Kan extension
 theorem isRightDerivedFunctor_derivedHomReflectorFunctor
     (β : derivedHomReflectorSource A K ⟶
       DerivedCategory.Qh ⋙ derivedHomReflectorFunctor A K)
-    (h : (derivedHomReflectorSource A K ⋙ derivedHomReflectorForget A K).IsRightDerivable
-      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))
+    (h : (CategoryTheory.Functor.IsRightDerivable (derivedHomReflectorSource A K ⋙ derivedHomReflectorForget A K)
+      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))))
     (hstep3 : (derivedHomReflectorFunctor A K ⋙ derivedHomReflectorForget A K).IsRightDerivedFunctor
       (derivedHomReflectorForgetUnit A K β)
       (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))
@@ -325,28 +328,29 @@ theorem isRightDerivedFunctor_derivedHomReflectorFunctor
       (c : Limits.Cocone (MorphismProperty.Under.forget
           (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) ⊤ X ⋙
         Under.forget X ⋙ derivedHomReflectorSource A K)),
-      (derivedHomReflectorSource A K ⋙ derivedHomReflectorForget A K).IsRightDerivedValueAt
+      (CategoryTheory.Functor.IsRightDerivedValueAt (derivedHomReflectorSource A K ⋙ derivedHomReflectorForget A K)
           (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) X
-          ((derivedHomReflectorForget A K).mapCocone c) →
-        (derivedHomReflectorSource A K).IsRightDerivedValueAt
-          (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) X c) :
+          ((derivedHomReflectorForget A K).mapCocone c)) →
+        (CategoryTheory.Functor.IsRightDerivedValueAt (derivedHomReflectorSource A K)
+          (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) X c)) :
     (derivedHomReflectorFunctor A K).IsRightDerivedFunctor β
       (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) := by
   have := hstep3
-  refine Functor.isRightDerivedFunctor_of_isRightDerivedValueAt_derivedUnitCocone
+  refine CategoryTheory.Functor.isRightDerivedFunctor_of_isRightDerivedValueAt_derivedUnitCocone
     (derivedHomReflectorSource A K) (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))
     DerivedCategory.Qh (derivedHomReflectorFunctor A K) β fun X => hU X _ ?_
-  refine Functor.isRightDerivedValueAt_of_isColimit
+  refine CategoryTheory.Functor.isRightDerivedValueAt_of_isColimit
     (derivedHomReflectorSource A K ⋙ derivedHomReflectorForget A K)
     (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) X (h X) ?_
-  refine Limits.IsColimit.ofIsoColimit (Functor.isRightDerivedValueAt_derivedUnitCocone
+  refine Limits.IsColimit.ofIsoColimit (CategoryTheory.Functor.isRightDerivedValueAt_derivedUnitCocone
     (derivedHomReflectorSource A K ⋙ derivedHomReflectorForget A K)
     (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) DerivedCategory.Qh
     (derivedHomReflectorFunctor A K ⋙ derivedHomReflectorForget A K)
     (derivedHomReflectorForgetUnit A K β) h X).isColimit
     (Limits.Cocone.ext (Iso.refl _) fun s => ?_)
-  simp [Functor.derivedUnitCocone_ι_app, derivedHomReflectorForgetUnit]
+  simp [CategoryTheory.Functor.derivedUnitCocone_ι_app, derivedHomReflectorForgetUnit]
 
 end CochainComplex
 
 end
+end Stacks

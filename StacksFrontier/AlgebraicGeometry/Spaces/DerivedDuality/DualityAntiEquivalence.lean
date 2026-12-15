@@ -22,6 +22,7 @@ We also transport a duality and its biduality along an equivalence `P : C ≌ C'
 * `CategoryTheory.Equivalence.conjDual`, `CategoryTheory.Equivalence.conjBiduality`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite
@@ -67,7 +68,7 @@ def dualityUnitIso :
 /-- **The anti-equivalence induced by a duality functor**: if `D` exchanges `Q₁` and `Q₂` and the
 biduality is invertible on both, then `D` restricts to an equivalence `Q₁ᵒᵖ ≌ Q₂`. -/
 def dualityAntiEquivalence : Q₁.FullSubcategoryᵒᵖ ≌ Q₂.FullSubcategory :=
-  Equivalence.mk (dualityRestrict D Q₁ Q₂ h₁) (dualityRestrict D Q₂ Q₁ h₂).rightOp
+  CategoryTheory.Equivalence.mk (dualityRestrict D Q₁ Q₂ h₁) (dualityRestrict D Q₂ Q₁ h₂).rightOp
     (dualityUnitIso D β Q₁ Q₂ h₁ h₂ hβ₁) (dualityCounitIso D β Q₁ Q₂ h₁ h₂ hβ₂)
 
 /-- The functor of `dualityAntiEquivalence` is `dualityRestrict D Q₁ Q₂ h₁`. -/
@@ -92,6 +93,7 @@ theorem dualityBidualityIso_hom_app (Q : ObjectProperty C) (h : ∀ L, Q L → Q
   rfl
 
 namespace Equivalence
+open scoped _root_.CategoryTheory.Equivalence
 
 variable {C' : Type*} [Category C'] (P : C ≌ C') (D' : C'ᵒᵖ ⥤ C')
   (β' : 𝟭 C' ⟶ D'.rightOp ⋙ D')
@@ -129,3 +131,4 @@ end Equivalence
 end CategoryTheory
 
 end
+end Stacks

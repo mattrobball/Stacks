@@ -63,15 +63,17 @@ product.
 * [Stacks Project, Tag 04TF](https://stacks.math.columbia.edu/tag/04TF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.PolarizedFamilyOver
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 variable (B S hS A) in
@@ -106,7 +108,7 @@ open SiteLift in
 point, and fill-ins are those of the polarized families, the compatibility with the points being
 automatic. -/
 theorem siteProjection_isFiberedInGroupoids :
-    (AlgebraicGeometry.PolarizedFamilyOver.projection B S hS A).IsFiberedInGroupoids :=
+    (CategoryTheory.Functor.IsFiberedInGroupoids (AlgebraicGeometry.PolarizedFamilyOver.projection B S hS A)) :=
   projection_isFiberedInGroupoids
 
 /-! ### The 2-fibre product with the stack of the algebraic space -/
@@ -122,13 +124,13 @@ abbrev terminalObj : BigFppfOver B S hS := Over.mk (𝟙 (B.obj hS))
 variable (B hS A) in
 /-- The objects of the stack `𝒮_A`: the elements of `A`. -/
 abbrev SpaceObj :=
-  Pseudofunctor.CoGrothendieck ((A ⋙ typeToGrpd) ⋙ Grpd.forgetToCat).toPseudofunctor'
+  Pseudofunctor.CoGrothendieck ((A ⋙ CategoryTheory.typeToGrpd) ⋙ Grpd.forgetToCat).toPseudofunctor'
 
 variable (B hS A) in
 /-- The 2-fibre product, over the stack of the terminal object of the site, of `𝒫olarized` with
 the stack `𝒮_A` of the presheaf `A`. -/
 abbrev TwoFibreProductPt :=
-  TwoFibreProductOver (polarizedSliceProjection B hS hT) (spaceForget B hS A)
+  CategoryTheory.TwoFibreProductOver (polarizedSliceProjection B hS hT) (spaceForget B hS A)
     (Over.forget (terminalObj B S hS))
     (polarizedSliceProjection B hS hT ⋙ toTerminalSlice B S hS)
     ((spaceForget B hS A) ⋙ toTerminalSlice B S hS)
@@ -136,7 +138,7 @@ abbrev TwoFibreProductPt :=
 /-- Over a terminal base the comparison functor lies over the big fppf site: its composite with
 the projection of the 2-fibre product is the projection of the polarized families over `A`. -/
 theorem toTwoFibreProduct_comp_structureFunctor :
-    toTwoFibreProduct hT ⋙ TwoFibreProductOver.structureFunctor _ _ _ _ _ =
+    toTwoFibreProduct hT ⋙ CategoryTheory.TwoFibreProductOver.structureFunctor _ _ _ _ _ =
       AlgebraicGeometry.PolarizedFamilyOver.projection B S hS A :=
   AlgebraicGeometry.PolarizedFamilyOver.toTwoFibreProduct_comp_structureFunctor hT
 
@@ -144,7 +146,7 @@ theorem toTwoFibreProduct_comp_structureFunctor :
 by its morphism of polarized families. -/
 instance : (toTwoFibreProduct (A := A) hT).Faithful where
   map_injective {_ _} _ _ h :=
-    Hom.ext (congrArg TwoFibreProductOver.Hom.a h)
+    Hom.ext (congrArg CategoryTheory.TwoFibreProductOver.Hom.a h)
 
 /-- The comparison functor is full. -/
 instance : (toTwoFibreProduct (A := A) hT).Full where
@@ -185,8 +187,8 @@ instance : (toTwoFibreProduct (A := A) hT).Full where
         point_comm :=
           ((A.mapIso (eqToIso (sliceProjection_obj_polarized hT X)).op).toEquiv.injective
             hpt).symm }
-    exact ⟨u, TwoFibreProductOver.Hom.ext' rfl
-      (PresheafOfCategories.elements_hom_ext (G := A) _ _ (sliceProjection_map_a_eq_base hT h))⟩
+    exact ⟨u, CategoryTheory.TwoFibreProductOver.Hom.ext' rfl
+      (CategoryTheory.PresheafOfCategories.elements_hom_ext (G := A) _ _ (sliceProjection_map_a_eq_base hT h))⟩
 
 /-- The comparison isomorphism from the image of `ofTwoFibreProduct P` to `P`. -/
 def ofTwoFibreProductHom (P : TwoFibreProductPt B hS A hT) :
@@ -221,7 +223,7 @@ instance (P : TwoFibreProductPt B hS A hT) : IsIso (ofTwoFibreProductHom hT P) :
   have : IsIso (ofTwoFibreProductHom hT P).hbase := by
     change IsIso (eqToHom P.hx)
     infer_instance
-  exact TwoFibreProductOver.isIso_of_components _
+  exact CategoryTheory.TwoFibreProductOver.isIso_of_components _
 
 /-- The comparison functor is essentially surjective. -/
 instance : (toTwoFibreProduct (A := A) hT).EssSurj where
@@ -248,3 +250,4 @@ theorem isAlgebraicStack_siteProjection_of_isAlgebraicStack (hT : IsTerminal (B.
 end AlgebraicGeometry.PolarizedFamilyOver
 
 end
+end Stacks

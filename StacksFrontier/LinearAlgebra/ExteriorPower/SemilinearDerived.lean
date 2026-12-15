@@ -125,7 +125,7 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
 
 /-- The cokernel of an arrow, as a functor on the category of arrows. -/
 @[simps]
-def cokernelFunctor : ComposableArrows C 1 ⥤ C where
+def _root_.Stacks.CategoryTheory.ComposableArrows.cokernelFunctor : ComposableArrows C 1 ⥤ C where
   obj X := cokernel X.hom
   map {X Y} φ := cokernel.desc _ (app' φ 1 ≫ cokernel.π Y.hom)
     (by rw [← Category.assoc, naturality' φ 0 1, Category.assoc, cokernel.condition,
@@ -139,7 +139,7 @@ def cokernelFunctor : ComposableArrows C 1 ⥤ C where
     simp
 
 /-- The cokernel functor is additive. -/
-instance additive_cokernelFunctor : (cokernelFunctor (C := C)).Additive where
+instance _root_.Stacks.CategoryTheory.ComposableArrows.additive_cokernelFunctor : (Stacks.CategoryTheory.ComposableArrows.cokernelFunctor (C := C)).Additive where
   map_add {X Y f g} := by
     change (cokernel.desc X.hom ((f + g).app 1 ≫ cokernel.π Y.hom) _ :
         cokernel X.hom ⟶ cokernel Y.hom) = cokernel.desc X.hom (f.app 1 ≫ cokernel.π Y.hom) _ +
@@ -149,25 +149,25 @@ instance additive_cokernelFunctor : (cokernelFunctor (C := C)).Additive where
 
 /-- The projection of the target of an arrow onto its cokernel, as a natural transformation. -/
 @[simps]
-def cokernelFunctorπ : (evaluation (Fin 2) C).obj 1 ⟶ cokernelFunctor where
+def _root_.Stacks.CategoryTheory.ComposableArrows.cokernelFunctorπ : (evaluation (Fin 2) C).obj 1 ⟶ Stacks.CategoryTheory.ComposableArrows.cokernelFunctor where
   app X := cokernel.π (hom (n := 1) X)
   naturality _ _ _ := (cokernel.π_desc _ _ _).symm
 
 /-- The arrow itself, as a natural transformation from the evaluation at the source to the
 evaluation at the target. -/
-abbrev evaluationHom : (evaluation (Fin 2) C).obj 0 ⟶ (evaluation (Fin 2) C).obj 1 :=
+abbrev _root_.Stacks.CategoryTheory.ComposableArrows.evaluationHom : (evaluation (Fin 2) C).obj 0 ⟶ (evaluation (Fin 2) C).obj 1 :=
   (evaluation (Fin 2) C).map (homOfLE (by decide))
 
 /-- An arrow composed with the projection onto its cokernel is zero, as natural
 transformations. -/
 @[reassoc (attr := simp)]
-lemma evaluationHom_comp_cokernelFunctorπ :
-    evaluationHom (C := C) ≫ cokernelFunctorπ = 0 := by
+lemma _root_.Stacks.CategoryTheory.ComposableArrows.evaluationHom_comp_cokernelFunctorπ :
+    Stacks.CategoryTheory.ComposableArrows.evaluationHom (C := C) ≫ Stacks.CategoryTheory.ComposableArrows.cokernelFunctorπ = 0 := by
   ext X
   exact cokernel.condition (hom (n := 1) X)
 
 /-- A morphism of arrows with epimorphic components is an epimorphism. -/
-private lemma epi_homMk₁ {F G : ComposableArrows C 1} (a : F.obj' 0 ⟶ G.obj' 0)
+private lemma _root_.Stacks.CategoryTheory.ComposableArrows.epi_homMk₁ {F G : ComposableArrows C 1} (a : F.obj' 0 ⟶ G.obj' 0)
     (b : F.obj' 1 ⟶ G.obj' 1) (w : F.map' 0 1 ≫ b = a ≫ G.map' 0 1) (ha : Epi a) (hb : Epi b) :
     Epi (homMk₁ a b w) := by
   rw [NatTrans.epi_iff_epi_app' C]
@@ -177,7 +177,7 @@ private lemma epi_homMk₁ {F G : ComposableArrows C 1} (a : F.obj' 0 ⟶ G.obj'
 
 /-- **Projective arrows.** An arrow which is a monomorphism with projective source and projective
 cokernel is a projective object of the category of arrows. -/
-theorem projective_of_mono (X : ComposableArrows C 1) [Mono X.hom] [Projective X.left]
+theorem _root_.Stacks.CategoryTheory.ComposableArrows.projective_of_mono (X : ComposableArrows C 1) [Mono X.hom] [Projective X.left]
     [Projective (cokernel X.hom)] : Projective X := by
   let S := ShortComplex.mk X.hom (cokernel.π X.hom) (cokernel.condition _)
   let sp : S.Splitting := ShortComplex.Splitting.ofExactOfSection S
@@ -206,28 +206,28 @@ theorem projective_of_mono (X : ComposableArrows C 1) [Mono X.hom] [Projective X
       ← Category.assoc, ← Preadditive.add_comp, hid, Category.id_comp]
 
 /-- The source of a projective arrow is projective. -/
-theorem projective_left (X : ComposableArrows C 1) [Projective X] : Projective X.left := by
+theorem _root_.Stacks.CategoryTheory.ComposableArrows.projective_left (X : ComposableArrows C 1) [Projective X] : Projective X.left := by
   refine ⟨fun {E Z} f e he => ?_⟩
   let e' : mk₁ (0 : E ⟶ X.right) ⟶ mk₁ (0 : Z ⟶ X.right) := homMk₁ e (𝟙 _) (by simp)
-  have : Epi e' := epi_homMk₁ _ _ _ ‹_› inferInstance
+  have : Epi e' := Stacks.CategoryTheory.ComposableArrows.epi_homMk₁ _ _ _ ‹_› inferInstance
   obtain ⟨g, hg⟩ := Projective.factors (homMk₁ f 0 (by simp) : X ⟶ mk₁ (0 : Z ⟶ X.right)) e'
   exact ⟨g.app 0, congrArg (fun φ => φ.app 0) hg⟩
 
 /-- The target of a projective arrow is projective. -/
-theorem projective_right (X : ComposableArrows C 1) [Projective X] : Projective X.right := by
+theorem _root_.Stacks.CategoryTheory.ComposableArrows.projective_right (X : ComposableArrows C 1) [Projective X] : Projective X.right := by
   refine ⟨fun {E Z} f e he => ?_⟩
   let e' : mk₁ (𝟙 E) ⟶ mk₁ (𝟙 Z) := homMk₁ e e (by simp)
-  have : Epi e' := epi_homMk₁ _ _ _ ‹_› ‹_›
+  have : Epi e' := Stacks.CategoryTheory.ComposableArrows.epi_homMk₁ _ _ _ ‹_› ‹_›
   obtain ⟨g, hg⟩ := Projective.factors (homMk₁ (X.hom ≫ f) f (by simp) : X ⟶ mk₁ (𝟙 Z)) e'
   exact ⟨g.app 1, congrArg (fun φ => φ.app 1) hg⟩
 
 /-- **The map of a projective arrow is a split monomorphism.** Lift the identity along the
 epimorphism `(X₀ → X₀ ⊞ X₁) ⟶ X` given by `𝟙` and `(X.hom, 𝟙)`. -/
-theorem isSplitMono_hom (X : ComposableArrows C 1) [Projective X] : IsSplitMono X.hom := by
+theorem _root_.Stacks.CategoryTheory.ComposableArrows.isSplitMono_hom (X : ComposableArrows C 1) [Projective X] : IsSplitMono X.hom := by
   let e : mk₁ (biprod.inl : X.left ⟶ X.left ⊞ X.right) ⟶ X :=
     homMk₁ (𝟙 _) (biprod.desc X.hom (𝟙 _)) (by simp)
   have : Epi e :=
-    epi_homMk₁ _ _ _ inferInstance (epi_of_epi_fac (f := biprod.inr) (biprod.inr_desc _ _))
+    Stacks.CategoryTheory.ComposableArrows.epi_homMk₁ _ _ _ inferInstance (epi_of_epi_fac (f := biprod.inr) (biprod.inr_desc _ _))
   obtain ⟨s, hs⟩ := Projective.factors (𝟙 X) e
   have h₀ : s.app 0 = 𝟙 X.left := (Category.comp_id _).symm.trans (congrArg (fun φ => φ.app 0) hs)
   refine IsSplitMono.mk' ⟨s.app 1 ≫ biprod.fst, ?_⟩
@@ -236,11 +236,11 @@ theorem isSplitMono_hom (X : ComposableArrows C 1) [Projective X] : IsSplitMono 
   simp
 
 /-- The cokernel of a projective arrow is projective. -/
-theorem projective_cokernel (X : ComposableArrows C 1) [Projective X] :
+theorem _root_.Stacks.CategoryTheory.ComposableArrows.projective_cokernel (X : ComposableArrows C 1) [Projective X] :
     Projective (cokernel X.hom) := by
   refine ⟨fun {E Z} f e he => ?_⟩
   let e' : mk₁ (0 : X.left ⟶ E) ⟶ mk₁ (0 : X.left ⟶ Z) := homMk₁ (𝟙 _) e (by simp)
-  have : Epi e' := epi_homMk₁ _ _ _ inferInstance ‹_›
+  have : Epi e' := Stacks.CategoryTheory.ComposableArrows.epi_homMk₁ _ _ _ inferInstance ‹_›
   obtain ⟨g, hg⟩ := Projective.factors
     (homMk₁ (𝟙 _) (cokernel.π X.hom ≫ f) (by simp) : X ⟶ mk₁ (0 : X.left ⟶ Z)) e'
   have hg₁ : g.app 1 ≫ e = cokernel.π X.hom ≫ f := congrArg (fun φ => φ.app 1) hg
@@ -249,28 +249,28 @@ theorem projective_cokernel (X : ComposableArrows C 1) [Projective X] :
 
 /-- **Projective arrows**, characterized: an arrow is a projective object of the category of
 arrows if and only if it is a monomorphism with projective source and projective cokernel. -/
-theorem projective_iff (X : ComposableArrows C 1) :
+theorem _root_.Stacks.CategoryTheory.ComposableArrows.projective_iff (X : ComposableArrows C 1) :
     Projective X ↔ Projective X.left ∧ Mono X.hom ∧ Projective (cokernel X.hom) :=
-  ⟨fun _ => ⟨projective_left X, (isSplitMono_hom X).mono, projective_cokernel X⟩,
-    fun ⟨_, _, _⟩ => projective_of_mono X⟩
+  ⟨fun _ => ⟨Stacks.CategoryTheory.ComposableArrows.projective_left X, (Stacks.CategoryTheory.ComposableArrows.isSplitMono_hom X).mono, Stacks.CategoryTheory.ComposableArrows.projective_cokernel X⟩,
+    fun ⟨_, _, _⟩ => Stacks.CategoryTheory.ComposableArrows.projective_of_mono X⟩
 
 /-- Evaluation at the source preserves projective objects. -/
-instance preservesProjectiveObjects_evaluation_zero :
+instance _root_.Stacks.CategoryTheory.ComposableArrows.preservesProjectiveObjects_evaluation_zero :
     ((evaluation (Fin 2) C).obj 0).PreservesProjectiveObjects :=
-  ⟨fun {X} _ => projective_left X⟩
+  ⟨fun {X} _ => Stacks.CategoryTheory.ComposableArrows.projective_left X⟩
 
 /-- Evaluation at the target preserves projective objects. -/
-instance preservesProjectiveObjects_evaluation_one :
+instance _root_.Stacks.CategoryTheory.ComposableArrows.preservesProjectiveObjects_evaluation_one :
     ((evaluation (Fin 2) C).obj 1).PreservesProjectiveObjects :=
-  ⟨fun {X} _ => projective_right X⟩
+  ⟨fun {X} _ => Stacks.CategoryTheory.ComposableArrows.projective_right X⟩
 
 /-- The cokernel functor preserves projective objects. -/
-instance preservesProjectiveObjects_cokernelFunctor :
-    (cokernelFunctor (C := C)).PreservesProjectiveObjects :=
-  ⟨fun {X} _ => projective_cokernel X⟩
+instance _root_.Stacks.CategoryTheory.ComposableArrows.preservesProjectiveObjects_cokernelFunctor :
+    (Stacks.CategoryTheory.ComposableArrows.cokernelFunctor (C := C)).PreservesProjectiveObjects :=
+  ⟨fun {X} _ => Stacks.CategoryTheory.ComposableArrows.projective_cokernel X⟩
 
 /-- **The category of arrows has enough projectives** when `C` has. -/
-instance enoughProjectives [EnoughProjectives C] : EnoughProjectives (ComposableArrows C 1) :=
+instance _root_.Stacks.CategoryTheory.ComposableArrows.enoughProjectives [EnoughProjectives C] : EnoughProjectives (ComposableArrows C 1) :=
   Stacks.CategoryHomology.diagramsEnoughProjectives _ _
 
 end CategoryTheory.ComposableArrows
@@ -299,7 +299,7 @@ abbrev rightResolution (P : SimplicialProjectiveResolution X) :
 degree by the arrow `Pₙ`. -/
 def leftToRight (P : SimplicialProjectiveResolution X) :
     P.leftResolution.obj ⟶ P.rightResolution.obj :=
-  Functor.whiskerLeft P.obj evaluationHom
+  Functor.whiskerLeft P.obj CategoryTheory.ComposableArrows.evaluationHom
 
 /-- The morphism `leftToRight` is given in each degree by the arrow `Pₙ`. -/
 lemma leftToRight_app (P : SimplicialProjectiveResolution X) (n : SimplexCategoryᵒᵖ) :
@@ -317,13 +317,13 @@ split monomorphisms. -/
 instance isSplitMono_leftToRight_app (P : SimplicialProjectiveResolution X)
     (n : SimplexCategoryᵒᵖ) : IsSplitMono (P.leftToRight.app n) :=
   have : Projective (P.obj.obj n) := P.projective n.unop.len
-  isSplitMono_hom (P.obj.obj n)
+  CategoryTheory.ComposableArrows.isSplitMono_hom (P.obj.obj n)
 
 /-- The degreewise cokernel sequence `0 → P₀ → P₁ → coker → 0` of a simplicial projective
 resolution of an arrow. -/
 abbrev cokernelSequence (P : SimplicialProjectiveResolution X) :
     ShortComplex (SimplicialObject C) :=
-  ShortComplex.mk P.leftToRight (Functor.whiskerLeft P.obj cokernelFunctorπ)
+  ShortComplex.mk P.leftToRight (Functor.whiskerLeft P.obj CategoryTheory.ComposableArrows.cokernelFunctorπ)
     (by ext n : 2; exact cokernel.condition _)
 
 /-- The degreewise cokernel sequence is short exact in each degree. -/
@@ -345,7 +345,7 @@ lemma shortExact_cokernelSequence_map (P : SimplicialProjectiveResolution X) :
 resolution of the cokernel: by the long exact homology sequence of the degreewise cokernel
 sequence. -/
 instance quasiIso_mapπ_cokernelFunctor [Mono X.hom] (P : SimplicialProjectiveResolution X) :
-    QuasiIso (P.mapπ cokernelFunctor) := by
+    QuasiIso (P.mapπ CategoryTheory.ComposableArrows.cokernelFunctor) := by
   let S : ShortComplex C := ShortComplex.mk X.hom (cokernel.π X.hom) (cokernel.condition _)
   have hS : S.ShortExact :=
     { exact := ShortComplex.cokernelSequence_exact X.hom
@@ -355,15 +355,15 @@ instance quasiIso_mapπ_cokernelFunctor [Mono X.hom] (P : SimplicialProjectiveRe
       S.map (ChainComplex.single₀ C) :=
     { τ₁ := P.leftResolution.π
       τ₂ := P.rightResolution.π
-      τ₃ := P.mapπ cokernelFunctor
+      τ₃ := P.mapπ CategoryTheory.ComposableArrows.cokernelFunctor
       comm₁₂ := P.isLift_leftToRight.symm
       comm₂₃ := HomologicalComplex.to_single_hom_ext (by
         change (P.mapπ ((evaluation (Fin 2) C).obj 1)).f 0 ≫
             ((ChainComplex.single₀ C).map (cokernel.π X.hom)).f 0 =
-          (Functor.whiskerLeft P.obj cokernelFunctorπ).app (op ⦋0⦌) ≫
-            (P.mapπ cokernelFunctor).f 0
+          (Functor.whiskerLeft P.obj CategoryTheory.ComposableArrows.cokernelFunctorπ).app (op ⦋0⦌) ≫
+            (P.mapπ CategoryTheory.ComposableArrows.cokernelFunctor).f 0
         rw [mapπ_f_zero, mapπ_f_zero, ChainComplex.single₀_map_f_zero]
-        exact cokernelFunctorπ.naturality P.ε) }
+        exact CategoryTheory.ComposableArrows.cokernelFunctorπ.naturality P.ε) }
   exact HomologicalComplex.HomologySequence.quasiIso_τ₃ φ P.shortExact_cokernelSequence_map
     (hS.map_of_exact _) (inferInstanceAs (QuasiIso (P.mapπ _)))
     (inferInstanceAs (QuasiIso (P.mapπ _)))
@@ -372,23 +372,23 @@ instance quasiIso_mapπ_cokernelFunctor [Mono X.hom] (P : SimplicialProjectiveRe
 simplicial projective resolution of the cokernel. -/
 abbrev cokernelResolution [Mono X.hom] (P : SimplicialProjectiveResolution X) :
     SimplicialProjectiveResolution (cokernel X.hom) :=
-  P.mapOfQuasiIso cokernelFunctor (fun _ => cokernelFunctor.projective_obj _) inferInstance
+  P.mapOfQuasiIso CategoryTheory.ComposableArrows.cokernelFunctor (fun _ => CategoryTheory.ComposableArrows.cokernelFunctor.projective_obj _) inferInstance
 
 /-- The morphism from the resolution of the target to the resolution of the cokernel given in
 each degree by the projection onto the cokernel of the arrow `Pₙ`. -/
 def rightToCokernel [Mono X.hom] (P : SimplicialProjectiveResolution X) :
     P.rightResolution.obj ⟶ P.cokernelResolution.obj :=
-  Functor.whiskerLeft P.obj cokernelFunctorπ
+  Functor.whiskerLeft P.obj CategoryTheory.ComposableArrows.cokernelFunctorπ
 
 /-- The morphism `rightToCokernel` lies over the projection onto the cokernel. -/
 lemma isLift_rightToCokernel [Mono X.hom] (P : SimplicialProjectiveResolution X) :
     IsLift P.rightResolution P.cokernelResolution (cokernel.π X.hom) P.rightToCokernel := by
   refine (isLift_iff _ _).2 ?_
-  have h₁ : P.cokernelResolution.ε = cokernelFunctor.map P.ε := mapOfQuasiIso_ε _ _ _ _
+  have h₁ : P.cokernelResolution.ε = CategoryTheory.ComposableArrows.cokernelFunctor.map P.ε := mapOfQuasiIso_ε _ _ _ _
   have h₂ : P.rightResolution.ε = ((evaluation (Fin 2) C).obj 1).map P.ε :=
     mapOfQuasiIso_ε _ _ _ _
   exact (congrArg (P.rightToCokernel.app (op ⦋0⦌) ≫ ·) h₁).trans
-    ((cokernelFunctorπ.naturality P.ε).symm.trans (congrArg (· ≫ cokernel.π X.hom) h₂.symm))
+    ((CategoryTheory.ComposableArrows.cokernelFunctorπ.naturality P.ε).symm.trans (congrArg (· ≫ cokernel.π X.hom) h₂.symm))
 
 /-- The degreewise cokernel sequence of a simplicial projective resolution of an arrow is a short
 exact sequence of simplicial objects. -/
@@ -526,8 +526,8 @@ def alternatingFaceMapHomologyMap {H : D' ⥤ D} [H.Additive] [H.PreservesHomolo
     ((alternatingFaceMapComplex D).obj K).homology i ⟶
       H.obj (((alternatingFaceMapComplex D').obj L).homology i) :=
   HomologicalComplex.homologyMap ((alternatingFaceMapComplex D).map α ≫
-    (alternatingFaceMapComplexCompIso L H).hom) i ≫
-      (((alternatingFaceMapComplex D').obj L).mapHomologyIso H i).hom
+    (AlgebraicTopology.alternatingFaceMapComplexCompIso L H).hom) i ≫
+      ((HomologicalComplex.mapHomologyIso ((alternatingFaceMapComplex D').obj L) H i)).hom
 
 variable {H : D' ⥤ D} [H.Additive] [H.PreservesHomology] {K K₀ : SimplicialObject D}
   {L L' : SimplicialObject D'}
@@ -547,7 +547,7 @@ lemma alternatingFaceMapHomologyMap_comp_whiskerRight (α : K ⟶ L ⋙ H) (γ :
       alternatingFaceMapHomologyMap α i ≫
         H.map (HomologicalComplex.homologyMap ((alternatingFaceMapComplex D').map γ) i) := by
   have h : (alternatingFaceMapComplex D).map (Functor.whiskerRight γ H) ≫
-      (alternatingFaceMapComplexCompIso L' H).hom = (alternatingFaceMapComplexCompIso L H).hom ≫
+      (AlgebraicTopology.alternatingFaceMapComplexCompIso L' H).hom = (AlgebraicTopology.alternatingFaceMapComplexCompIso L H).hom ≫
         (H.mapHomologicalComplex _).map ((alternatingFaceMapComplex D').map γ) := by
     ext n
     simp
@@ -562,7 +562,7 @@ lemma alternatingFaceMapHomologyMap_comp_whiskerLeft {H' : D' ⥤ D} [H'.Additiv
     alternatingFaceMapHomologyMap (α ≫ Functor.whiskerLeft L τ) i =
       alternatingFaceMapHomologyMap α i ≫ τ.app _ := by
   have h : (alternatingFaceMapComplex D).map (Functor.whiskerLeft L τ) ≫
-      (alternatingFaceMapComplexCompIso L H').hom = (alternatingFaceMapComplexCompIso L H).hom ≫
+      (AlgebraicTopology.alternatingFaceMapComplexCompIso L H').hom = (AlgebraicTopology.alternatingFaceMapComplexCompIso L H).hom ≫
         (NatTrans.mapHomologicalComplex τ _).app ((alternatingFaceMapComplex D').obj L) := by
     ext n
     simp
@@ -576,9 +576,9 @@ lemma alternatingFaceMapHomologyMap_comp {H₂ : D'' ⥤ D'} [H₂.Additive] [H�
     alternatingFaceMapHomologyMap (H := H₂ ⋙ H) (α ≫ Functor.whiskerRight β H) i =
       alternatingFaceMapHomologyMap α i ≫ H.map (alternatingFaceMapHomologyMap β i) := by
   have h : (alternatingFaceMapComplex D).map (Functor.whiskerRight β H) ≫
-      (alternatingFaceMapComplexCompIso M (H₂ ⋙ H)).hom =
-        (alternatingFaceMapComplexCompIso L H).hom ≫ (H.mapHomologicalComplex _).map
-          ((alternatingFaceMapComplex D').map β ≫ (alternatingFaceMapComplexCompIso M H₂).hom) := by
+      (AlgebraicTopology.alternatingFaceMapComplexCompIso M (H₂ ⋙ H)).hom =
+        (AlgebraicTopology.alternatingFaceMapComplexCompIso L H).hom ≫ (H.mapHomologicalComplex _).map
+          ((alternatingFaceMapComplex D').map β ≫ (AlgebraicTopology.alternatingFaceMapComplexCompIso M H₂).hom) := by
     ext n
     simp
   simp only [alternatingFaceMapHomologyMap, Functor.map_comp, Category.assoc, h,
@@ -589,7 +589,7 @@ lemma alternatingFaceMapHomologyMap_comp {H₂ : D'' ⥤ D'} [H₂.Additive] [H�
 lemma alternatingFaceMapHomologyMap_id {K' : SimplicialObject D} (α : K ⟶ K') (i : ℕ) :
     alternatingFaceMapHomologyMap (H := 𝟭 D) α i =
       HomologicalComplex.homologyMap ((alternatingFaceMapComplex D).map α) i := by
-  have h : (alternatingFaceMapComplex D).map α ≫ (alternatingFaceMapComplexCompIso K' (𝟭 D)).hom =
+  have h : (alternatingFaceMapComplex D).map α ≫ (AlgebraicTopology.alternatingFaceMapComplexCompIso K' (𝟭 D)).hom =
       (alternatingFaceMapComplex D).map α := by
     ext n
     simp
@@ -604,12 +604,12 @@ lemma homEquiv_symm_alternatingFaceMapHomologyMap {F : D ⥤ D'} {G : D' ⥤ D} 
     [G.Additive] [F.PreservesHomology] [G.PreservesHomology] (adj : F ⊣ G) (α : K ⟶ L ⋙ G)
     (i : ℕ) :
     (adj.homEquiv _ _).symm (alternatingFaceMapHomologyMap α i) =
-      (((alternatingFaceMapComplex D).obj K).mapHomologyIso F i).inv ≫
-        HomologicalComplex.homologyMap ((alternatingFaceMapComplexCompIso K F).inv ≫
+      ((HomologicalComplex.mapHomologyIso ((alternatingFaceMapComplex D).obj K) F i)).inv ≫
+        HomologicalComplex.homologyMap ((AlgebraicTopology.alternatingFaceMapComplexCompIso K F).inv ≫
           (alternatingFaceMapComplex D').map
             (((adj.whiskerRight SimplexCategoryᵒᵖ).homEquiv K L).symm α)) i := by
-  have hc : (((G.mapHomologicalComplex _).obj ((alternatingFaceMapComplex D').obj L)).mapHomologyIso
-      F i).hom ≫ F.map (((alternatingFaceMapComplex D').obj L).mapHomologyIso G i).hom ≫
+  have hc : ((HomologicalComplex.mapHomologyIso ((G.mapHomologicalComplex _).obj ((alternatingFaceMapComplex D').obj L))
+      F i)).hom ≫ F.map ((HomologicalComplex.mapHomologyIso ((alternatingFaceMapComplex D').obj L) G i)).hom ≫
         adj.counit.app _ = HomologicalComplex.homologyMap
           ((NatTrans.mapHomologicalComplex adj.counit _).app ((alternatingFaceMapComplex D').obj L))
             i := by
@@ -623,8 +623,8 @@ lemma homEquiv_symm_alternatingFaceMapHomologyMap {F : D ⥤ D'} {G : D' ⥤ D} 
   congr 1
   ext n
   simp only [HomologicalComplex.comp_f, Functor.mapHomologicalComplex_map_f,
-    alternatingFaceMapComplex_map_f, alternatingFaceMapComplexCompIso_hom_f,
-    alternatingFaceMapComplexCompIso_inv_f, NatTrans.mapHomologicalComplex_app_f,
+    alternatingFaceMapComplex_map_f, AlgebraicTopology.alternatingFaceMapComplexCompIso_hom_f,
+    AlgebraicTopology.alternatingFaceMapComplexCompIso_inv_f, NatTrans.mapHomologicalComplex_app_f,
     Category.comp_id, Category.id_comp, Adjunction.homEquiv_counit, NatTrans.comp_app,
     Functor.whiskeringRight_obj_map, Functor.whiskerRight_app,
     Adjunction.whiskerRight_counit_app_app]
@@ -917,7 +917,7 @@ end Stacks
 
 /-- The components of the adjoint, for the adjunction of whiskered functors, of a natural
 transformation `K ⟶ L ⋙ G` are the adjoints of its components. -/
-lemma CategoryTheory.Adjunction.whiskerRight_homEquiv_symm_app {C D E : Type*} [Category C]
+lemma _root_.Stacks.CategoryTheory.Adjunction.whiskerRight_homEquiv_symm_app {C D E : Type*} [Category C]
     [Category D] [Category E] {F : D ⥤ E} {G : E ⥤ D} (adj : F ⊣ G) {K : C ⥤ D} {L : C ⥤ E}
     (β : K ⟶ L ⋙ G) (c : C) :
     (((adj.whiskerRight C).homEquiv K L).symm β).app c = (adj.homEquiv _ _).symm (β.app c) := by
@@ -1196,7 +1196,7 @@ theorem isIso_homEquiv_symm_derivedBaseChange (hΦ : Φ.HasFlatBaseChange)
             P.obj))).app n =
       ((ModuleCat.extendRestrictScalarsAdj φ.hom).homEquiv _ _).symm
         ((Φ.baseChange φ).app (P.obj.obj n)) := by
-    refine (Adjunction.whiskerRight_homEquiv_symm_app _ _ n).trans (congrArg _ ?_)
+    refine (CategoryTheory.Adjunction.whiskerRight_homEquiv_symm_app _ _ n).trans (congrArg _ ?_)
     simp [simplicialMap, baseChange, extendRestrictScalarsArrowAdj]
     rfl
   rw [e]

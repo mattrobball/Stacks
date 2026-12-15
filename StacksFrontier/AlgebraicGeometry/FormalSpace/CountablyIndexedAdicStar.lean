@@ -71,11 +71,13 @@ the same topology.
 * [Stacks Project, Tag 0APW](https://stacks.math.columbia.edu/tag/0APW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open Filter Topology CategoryTheory CategoryTheory.Limits
+open Filter _root_.Topology _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -860,8 +862,8 @@ theorem exists_countableCompletionKernel_le (J' : ℕ → Ideal A)
 cutting out the same closed set: the `n`-th stage is `Spec (A ⧸ J' n)` and the transitions are
 the canonical closed immersions coming from the inclusions `J' (n + 1) ≤ J' n`. Unlike
 `infinitesimalNeighbourhoodDiagram`, no shift of the index is needed. -/
-def countableNeighbourhoodDiagram (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (f : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A))) (J' : ℕ → Ideal A)
+def countableNeighbourhoodDiagram (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (f : AlgebraicGeometry.Spec (.of A) ⟶ S) (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (J' : ℕ → Ideal A)
     (hJ'dec : ∀ n, J' (n + 1) ≤ J' n) : ULift.{u + 1} ℕ ⥤ BigAffineFppf B S hS where
   obj n := quotientOver B S hS f hA (J' n.down)
   map {n m} g := quotientOverTransition B S hS f hA
@@ -872,14 +874,14 @@ def countableNeighbourhoodDiagram (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B
 /-- The completion of `Spec A` along a closed set `T`, presented by a countable decreasing
 sequence of ideals cofinal among those cutting out `T`: the colimit, in fppf sheaves over `S`,
 of the quotients `Spec (A ⧸ J' n)`. -/
-def countableCompletion (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (f : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A))) (J' : ℕ → Ideal A)
+def countableCompletion (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (f : AlgebraicGeometry.Spec (.of A) ⟶ S) (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (J' : ℕ → Ideal A)
     (hJ'dec : ∀ n, J' (n + 1) ≤ J' n) : FppfSheaf B S hS :=
   colimit (countableNeighbourhoodDiagram B S hS f hA J' hJ'dec ⋙
-    BigAffineFppf.inclusion B S hS ⋙ Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+    BigAffineFppf.inclusion B S hS ⋙ CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
 
-private theorem isThickening_countableNeighbourhood_map (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (f : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
+private theorem isThickening_countableNeighbourhood_map (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (f : AlgebraicGeometry.Spec (.of A) ⟶ S) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
     {T : Set (PrimeSpectrum A)} (J' : ℕ → Ideal A) (hJ'dec : ∀ n, J' (n + 1) ≤ J' n)
     (hJ'zero : ∀ n, PrimeSpectrum.zeroLocus (J' n : Set A) = T) {n m : ULift.{u + 1} ℕ}
     (g : n ⟶ m) :
@@ -891,7 +893,7 @@ private theorem isThickening_countableNeighbourhood_map (B : BigFppfSite.{u}) (S
   have hker : RingHom.ker q ≤ nilradical (A ⧸ J' m.down) :=
     ker_factor_le_nilradical hle ((hJ'zero n.down).trans (hJ'zero m.down).symm)
   have hqSurj : Function.Surjective q := Ideal.Quotient.factor_surjective hle
-  have hsurj : Function.Surjective (Spec.map (CommRingCat.ofHom q)).base := by
+  have hsurj : Function.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom q)).base := by
     change Function.Surjective (PrimeSpectrum.comap q)
     intro p
     refine ⟨⟨p.asIdeal.map q, Ideal.map_isPrime_of_surjective hqSurj
@@ -900,14 +902,14 @@ private theorem isThickening_countableNeighbourhood_map (B : BigFppfSite.{u}) (S
     change (p.asIdeal.map q).comap q = p.asIdeal
     rw [Ideal.comap_map_of_surjective q hqSurj p.asIdeal, ← RingHom.ker_eq_comap_bot,
       sup_eq_left.mpr (hker.trans (nilradical_le_prime p.asIdeal))]
-  change Stacks.Thickenings.IsThickening (Spec.map (CommRingCat.ofHom q))
-  exact ⟨IsClosedImmersion.spec_of_surjective (CommRingCat.ofHom q) hqSurj, hsurj⟩
+  change Stacks.Thickenings.IsThickening (AlgebraicGeometry.Spec.map (CommRingCat.ofHom q))
+  exact ⟨AlgebraicGeometry.IsClosedImmersion.spec_of_surjective (CommRingCat.ofHom q) hqSurj, hsurj⟩
 
 /-- The completion of `Spec A` along `T`, presented by a countable cofinal sequence of ideals,
 satisfies the set-theoretic condition of Stacks 0AIS, the colimit defining it being
 countable. -/
 theorem satisfiesSetTheoreticCondition_countableCompletion (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (f : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (f : AlgebraicGeometry.Spec (.of A) ⟶ S) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
     {T : Set (PrimeSpectrum A)} (J' : ℕ → Ideal A) (hJ'dec : ∀ n, J' (n + 1) ≤ J' n)
     (hJ'zero : ∀ n, PrimeSpectrum.zeroLocus (J' n : Set A) = T) :
     SatisfiesSetTheoreticCondition B S hS (countableCompletion B S hS f hA J' hJ'dec) :=
@@ -921,8 +923,8 @@ A monotone reindexing `idx` of `ℕ` with `n ≤ idx n` induces a final functor 
 category, so the colimit over the reindexed stages is the colimit over all of them: the
 neighbourhood diagram of the subsequence `n ↦ J (idx n)` is literally the composite of the
 reindexing functor with the neighbourhood diagram of `J`. -/
-def countableCompletionReindexIso (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (f : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A))) (J : ℕ → Ideal A)
+def countableCompletionReindexIso (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (f : AlgebraicGeometry.Spec (.of A) ⟶ S) (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (J : ℕ → Ideal A)
     (hJdec : ∀ n, J (n + 1) ≤ J n) {idx : ℕ → ℕ} (hmono : Monotone idx)
     (hle : ∀ n, n ≤ idx n) (hdec : ∀ n, J (idx (n + 1)) ≤ J (idx n)) :
     countableCompletion B S hS f hA (fun n => J (idx n)) hdec ≅
@@ -932,7 +934,7 @@ def countableCompletionReindexIso (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B
   haveI : hmono'.functor.Final := hmono'.final_functor_iff.mpr fun n => ⟨n, hle n.down⟩
   Functor.Final.colimitIso hmono'.functor
     (countableNeighbourhoodDiagram B S hS f hA J hJdec ⋙
-      BigAffineFppf.inclusion B S hS ⋙ Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      BigAffineFppf.inclusion B S hS ⋙ CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
 
 end Geometry
 
@@ -973,8 +975,8 @@ private theorem countableCompletionQuotientEquiv_comp_mk_comp_diagonal (J' : ℕ
 set `T`, with its limit topology, presented as a topological ring over `S`: the spectrum of
 each of its quotients by a weak ideal of definition lies in the site and carries the structure
 morphism induced by `Spec A ⟶ S`. -/
-def countableCompletionQuotientSystem (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (f : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A))) (J' : ℕ → Ideal A)
+def countableCompletionQuotientSystem (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (f : AlgebraicGeometry.Spec (.of A) ⟶ S) (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (J' : ℕ → Ideal A)
     (hJ'dec : ∀ n, J' (n + 1) ≤ J' n) :
     QuotientSystem B S hS (IdealSequenceLimit A J' hJ'dec) where
   inSite := by
@@ -1007,21 +1009,21 @@ def countableCompletionQuotientSystem (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS
           = 0
         rw [map_sub, hof, ← ha, sub_self]
       simpa [neg_sub] using L.val.neg_mem hdiff
-    let _ : IsClosedImmersion (Spec.map (CommRingCat.ofHom g)) :=
-      IsClosedImmersion.spec_of_surjective _ hgsurj
-    exact Scheme.size_lt_of_isClosedImmersion (Spec.map (CommRingCat.ofHom g))
+    let _ : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom g)) :=
+      AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ hgsurj
+    exact Scheme.size_lt_of_isClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom g))
       (contains_spec_quotient B hA (J' n))
   overS := fun L ↦
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk L.val)) ≫
-      Spec.map (CommRingCat.ofHom (idealSequenceLimitDiagonal J' hJ'dec)) ≫ f
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk L.val)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (idealSequenceLimitDiagonal J' hJ'dec)) ≫ f
   compatible := by
     intro L M h
-    have hstage : Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)) ≫
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk L.val)) =
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk M.val)) := by
-      rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, Ideal.Quotient.factor_comp_mk]
+    have hstage : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk L.val)) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk M.val)) := by
+      rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, Ideal.Quotient.factor_comp_mk]
     exact congrArg (fun k ↦ k ≫
-      Spec.map (CommRingCat.ofHom (idealSequenceLimitDiagonal J' hJ'dec)) ≫ f) hstage
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (idealSequenceLimitDiagonal J' hJ'dec)) ≫ f) hstage
 
 /-- The kernels of the projections of the inverse limit of a decreasing sequence of ideals, as
 a monotone map from `ULift ℕ` to the weak ideals of definition ordered by reverse inclusion. -/
@@ -1048,33 +1050,33 @@ theorem final_countableCompletionKernelIndex {T : Set (PrimeSpectrum A)} (J' : �
 
 /-- The `n`-th quotient stage of the completion is the quotient spectrum of the inverse limit
 by the kernel of its `n`-th projection. -/
-def countableKernelStageIso (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (f : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A))) {T : Set (PrimeSpectrum A)}
+def countableKernelStageIso (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (f : AlgebraicGeometry.Spec (.of A) ⟶ S) (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) {T : Set (PrimeSpectrum A)}
     (J' : ℕ → Ideal A) (hJ'dec : ∀ n, J' (n + 1) ≤ J' n)
     (hJ'zero : ∀ n, PrimeSpectrum.zeroLocus (J' n : Set A) = T) (n : ULift.{u + 1} ℕ) :
     (countableNeighbourhoodDiagram B S hS f hA J' hJ'dec).obj n ≅
       ((countableCompletionKernelIndex J' hJ'dec hJ'zero).monotone.functor ⋙
         (countableCompletionQuotientSystem B S hS f hA J' hJ'dec).diagram).obj n :=
   ObjectProperty.isoMk _ <| Over.isoMk
-    (ObjectProperty.isoMk _ (Scheme.Spec.mapIso
+    (ObjectProperty.isoMk _ (AlgebraicGeometry.Scheme.Spec.mapIso
       (countableCompletionQuotientEquiv J' hJ'dec n.down).toCommRingCatIso.op)) (by
     apply ObjectProperty.hom_ext
-    change Spec.map (CommRingCat.ofHom
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (countableCompletionQuotientEquiv J' hJ'dec n.down).toRingHom) ≫
-        (Spec.map (CommRingCat.ofHom
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (Ideal.Quotient.mk (countableCompletionKernel J' hJ'dec n.down))) ≫
-          Spec.map (CommRingCat.ofHom (idealSequenceLimitDiagonal J' hJ'dec)) ≫ f) =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (J' n.down))) ≫ f
-    rw [← Category.assoc, ← Category.assoc, ← Spec.map_comp, ← Spec.map_comp,
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (idealSequenceLimitDiagonal J' hJ'dec)) ≫ f) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (J' n.down))) ≫ f
+    rw [← Category.assoc, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp,
       ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
-    exact congrArg (fun k ↦ Spec.map (CommRingCat.ofHom k) ≫ f)
+    exact congrArg (fun k ↦ AlgebraicGeometry.Spec.map (CommRingCat.ofHom k) ≫ f)
       (countableCompletionQuotientEquiv_comp_mk_comp_diagonal J' hJ'dec n.down))
 
 /-- The identifications of the quotient stages with the quotient spectra of the inverse limit
 commute with the transition morphisms. -/
-theorem countableKernelStageIso_naturality (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem countableKernelStageIso_naturality (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S)
-    (f : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A))) {T : Set (PrimeSpectrum A)}
+    (f : AlgebraicGeometry.Spec (.of A) ⟶ S) (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) {T : Set (PrimeSpectrum A)}
     (J' : ℕ → Ideal A) (hJ'dec : ∀ n, J' (n + 1) ≤ J' n)
     (hJ'zero : ∀ n, PrimeSpectrum.zeroLocus (J' n : Set A) = T) {n m : ULift.{u + 1} ℕ}
     (g : n ⟶ m) :
@@ -1091,14 +1093,14 @@ theorem countableKernelStageIso_naturality (B : BigFppfSite.{u}) (S : Scheme.{u}
   apply ObjectProperty.hom_ext
   apply Over.OverMorphism.ext
   apply ObjectProperty.hom_ext
-  change Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hle)) ≫
-      Spec.map (CommRingCat.ofHom
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hle)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (countableCompletionQuotientEquiv J' hJ'dec m.down).toRingHom) =
-    Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (countableCompletionQuotientEquiv J' hJ'dec n.down).toRingHom) ≫
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hK))
-  rw [← Spec.map_comp, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
-    ← CommRingCat.ofHom_comp, Spec.map_inj]
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hK))
+  rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
+    ← CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_inj]
   apply CommRingCat.hom_ext
   refine RingHom.ext fun y ↦ ?_
   obtain ⟨c, rfl⟩ := Ideal.Quotient.mk_surjective y
@@ -1112,8 +1114,8 @@ theorem countableKernelStageIso_naturality (B : BigFppfSite.{u}) (S : Scheme.{u}
 
 /-- The diagram of quotient spectra of a countable cofinal sequence of ideals is the diagram of
 quotient spectra of the inverse limit along the kernels of its projections. -/
-def countableNeighbourhoodDiagramIso (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (f : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A))) {T : Set (PrimeSpectrum A)}
+def countableNeighbourhoodDiagramIso (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (f : AlgebraicGeometry.Spec (.of A) ⟶ S) (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) {T : Set (PrimeSpectrum A)}
     (J' : ℕ → Ideal A) (hJ'dec : ∀ n, J' (n + 1) ≤ J' n)
     (hJ'zero : ∀ n, PrimeSpectrum.zeroLocus (J' n : Set A) = T) :
     countableNeighbourhoodDiagram B S hS f hA J' hJ'dec ≅
@@ -1126,8 +1128,8 @@ def countableNeighbourhoodDiagramIso (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS 
 cofinal sequence of ideals, is the formal spectrum of the inverse limit `Q = lim A ⧸ J' n`: the
 kernels of the projections of `Q` are cofinal among its weak ideals of definition, and the
 corresponding quotient spectra are the stages of the completion. -/
-def countableCompletionIsoFormalSpectrum (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (f : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
+def countableCompletionIsoFormalSpectrum (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (f : AlgebraicGeometry.Spec (.of A) ⟶ S) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
     {T : Set (PrimeSpectrum A)} (J' : ℕ → Ideal A) (hJ'dec : ∀ n, J' (n + 1) ≤ J' n)
     (hJ'zero : ∀ n, PrimeSpectrum.zeroLocus (J' n : Set A) = T) :
     countableCompletion B S hS f hA J' hJ'dec ≅
@@ -1137,15 +1139,15 @@ def countableCompletionIsoFormalSpectrum (B : BigFppfSite.{u}) (S : Scheme.{u})
   HasColimit.isoOfNatIso (Functor.isoWhiskerRight
       (countableNeighbourhoodDiagramIso B S hS f hA J' hJ'dec hJ'zero)
       (BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) ≪≫
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) ≪≫
     Functor.Final.colimitIso (countableCompletionKernelIndex J' hJ'dec hJ'zero).monotone.functor
       (formalSpectrumDiagram (countableCompletionQuotientSystem B S hS f hA J' hJ'dec))
 
 /-- The inverse limit of a countable cofinal sequence of ideals presents the completion of
 `Spec A` along `T` as the colimit of the spectra of its quotients by weak ideals of
 definition. -/
-def countableCompletionWeakIdealPresentation (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (f : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
+def countableCompletionWeakIdealPresentation (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (f : AlgebraicGeometry.Spec (.of A) ⟶ S) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
     {T : Set (PrimeSpectrum A)} (J' : ℕ → Ideal A) (hJ'dec : ∀ n, J' (n + 1) ≤ J' n)
     (hJ'zero : ∀ n, PrimeSpectrum.zeroLocus (J' n : Set A) = T) :
     WeakIdealColimitPresentation B S hS (IdealSequenceLimit A J' hJ'dec)
@@ -1176,7 +1178,7 @@ variable {A : Type u} [CommRing A]
 
 /-- A presentation of a sheaf as the colimit of the quotient spectra of a topological ring
 transports along an isomorphism of sheaves. -/
-private def transferWeakIdealColimitPresentation (B : BigFppfSite.{u}) (S : Scheme.{u})
+private def transferWeakIdealColimitPresentation (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (Q : Type u) [CommRing Q] [TopologicalSpace Q]
     {X Y : FppfSheaf B S hS} (P : WeakIdealColimitPresentation B S hS Q X) (h : Y ≅ X) :
     WeakIdealColimitPresentation B S hS Q Y where
@@ -1189,8 +1191,8 @@ private def transferWeakIdealColimitPresentation (B : BigFppfSite.{u}) (S : Sche
 presented by a square-cofinal sequence: the inverse limit `Q = lim A ⧸ J' n` is adic with a
 finitely generated ideal of definition by the ring-level clause (1), and presents the sheaf as
 the colimit of the spectra of its quotients by weak ideals of definition. -/
-theorem isAdicStar_of_squareCofinal (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (f : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A))) {T : Set (PrimeSpectrum A)}
+theorem isAdicStar_of_squareCofinal (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (f : AlgebraicGeometry.Spec (.of A) ⟶ S) (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) {T : Set (PrimeSpectrum A)}
     (J' : ℕ → Ideal A) (hJ'dec : ∀ n, J' (n + 1) ≤ J' n)
     (hJ'zero : ∀ n, PrimeSpectrum.zeroLocus (J' n : Set A) = T)
     (hJ'cofinal : ∀ L : Ideal A, PrimeSpectrum.zeroLocus (L : Set A) = T → ∃ n, J' n ≤ L)
@@ -1226,8 +1228,8 @@ This takes the cofinal sequence as data rather than the countable indexedness of
 concludes for the colimit rather than for `X_{/T}`. Stacks 0APW (1) as stated, for the formal
 completion with the hypothesis of Stacks 0AIJ, is
 `AlgebraicGeometry.FormalSpace.isAdicStar_zeroLocusCompletion_of_isCountablyIndexed`. -/
-theorem isAdicStar_countableCompletion (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (f : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
+theorem isAdicStar_countableCompletion (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (f : AlgebraicGeometry.Spec (.of A) ⟶ S) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
     {T : Set (PrimeSpectrum A)} (J : ℕ → Ideal A) (hJ : IsCofinalVanishingSequence A T J)
     (e : ℕ → A) (heT : T = PrimeSpectrum.zeroLocus (Set.range e)) :
     IsAdicStar B S hS (countableCompletion B S hS f hA J hJ.1) := by
@@ -1243,3 +1245,4 @@ end CountableCase
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

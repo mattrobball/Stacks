@@ -52,9 +52,10 @@ in the import order; the two cases are assembled downstream into the situation-l
 * [Stacks Project, Tag 0D72](https://stacks.math.columbia.edu/tag/0D72)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -100,3 +101,4 @@ theorem moduleSumFormulaLegEq_situation :
 end CategoryTheory.SimplicialSite
 
 end
+end Stacks

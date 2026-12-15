@@ -64,13 +64,14 @@ records the universe-invariance implicit in the statement.
 * [Stacks Project, Tag 09QA](https://stacks.math.columbia.edu/tag/09QA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace LocalCompleteIntersection
 
 universe u v w
 
-open IsLocalRing RingTheory.Sequence
+open _root_.IsLocalRing _root_.RingTheory.Sequence
 
 /-! The proof works by reducing to complete factorizations, taking a common refinement, and
 comparing factorizations which are related by a surjection.  The following small bridges package
@@ -206,11 +207,11 @@ private theorem exists_regular_kernel_of_surj_regular_fibres
     [IsRegularLocalRing (T ⧸ (maximalIdeal A).map (algebraMap A T))]
     [IsRegularLocalRing (S ⧸ (maximalIdeal A).map (algebraMap A S))]
     (φ : T →ₐ[A] S) (hφ : Function.Surjective φ) :
-    ∃ rs : List T, IsRegular T rs ∧ Ideal.ofList rs = RingHom.ker φ.toRingHom := by
+    ∃ rs : List T, RingTheory.Sequence.IsRegular T rs ∧ Ideal.ofList rs = RingHom.ker φ.toRingHom := by
   let I : Ideal T := (maximalIdeal A).map (algebraMap A T)
   let K : Ideal T := RingHom.ker φ.toRingHom
   obtain ⟨ψ, hψsurj, hψker⟩ := exists_surjective_fibre_map φ hφ
-  have hregker : ∃ rs : List (T ⧸ I), IsRegular (T ⧸ I) rs ∧
+  have hregker : ∃ rs : List (T ⧸ I), RingTheory.Sequence.IsRegular (T ⧸ I) rs ∧
       Ideal.ofList rs = RingHom.ker ψ := by
     apply (IsRegularLocalRing.exists_isRegular_ker_tfae
       (f := ψ) (g := RingHom.id _) hψsurj Function.surjective_id).out 3 1 |>.mp
@@ -229,9 +230,9 @@ private theorem exists_regular_kernel_of_surj_regular_fibres
 
 private theorem isRegular_append_iff_ofList_quotient
     {R : Type*} [CommRing R] (xs ys : List R) :
-    IsRegular R (xs ++ ys) ↔
-      IsRegular R xs ∧
-        IsRegular (R ⧸ Ideal.ofList xs)
+    RingTheory.Sequence.IsRegular R (xs ++ ys) ↔
+      RingTheory.Sequence.IsRegular R xs ∧
+        RingTheory.Sequence.IsRegular (R ⧸ Ideal.ofList xs)
           (ys.map (Ideal.Quotient.mk (Ideal.ofList xs))) := by
   let q := Ideal.ofList xs
   let r := Ideal.ofList ys
@@ -256,7 +257,7 @@ private theorem isRegular_append_iff_ofList_quotient
   · intro h
     have hw := h.toIsWeaklyRegular
     rw [RingTheory.Sequence.isWeaklyRegular_append_iff'] at hw
-    have hxs : IsRegular R xs := by
+    have hxs : RingTheory.Sequence.IsRegular R xs := by
       refine ⟨hw.1, fun htop => ?_⟩
       apply h.top_ne_smul
       have hxstop : Ideal.ofList xs = ⊤ := by
@@ -272,14 +273,14 @@ private theorem isRegular_append_iff_ofList_quotient
       (AddEquiv.isWeaklyRegular_congr (e := eQ) hrel).mp hw.2
     have hnonQ : Nontrivial ((R ⧸ q) ⧸ Ideal.map (Ideal.Quotient.mk q) r) :=
       e.nontrivial_congr.mpr hnon
-    have hys : IsRegular (R ⧸ q) (ys.map (Ideal.Quotient.mk q)) := by
+    have hys : RingTheory.Sequence.IsRegular (R ⧸ q) (ys.map (Ideal.Quotient.mk q)) := by
       refine ⟨hwys, fun htop => ?_⟩
       have htop' : Ideal.map (Ideal.Quotient.mk q) r = ⊤ := by
         simpa [r, Ideal.map_ofList, Ideal.smul_top_eq_map] using htop.symm
       exact (Ideal.Quotient.nontrivial_iff.mp hnonQ) htop'
     exact ⟨hxs, hys⟩
   · rintro ⟨hxs, hys⟩
-    have hysM : IsRegular (R ⧸ (Ideal.ofList xs • (⊤ : Submodule R R)))
+    have hysM : RingTheory.Sequence.IsRegular (R ⧸ (Ideal.ofList xs • (⊤ : Submodule R R)))
         (ys.map (Ideal.Quotient.mk q)) :=
       (AddEquiv.isRegular_congr
         (e := (Submodule.quotEquivOfEq _ _ hq).toAddEquiv) hrel).mpr hys
@@ -298,16 +299,16 @@ private theorem isRegular_append_iff_ofList_quotient
 
 /-- Regularity of a list is transported along a ring isomorphism. -/
 private theorem isRegular_map_ringEquiv_iff {R S : Type*} [CommRing R] [CommRing S]
-    (e : R ≃+* S) (xs : List R) : IsRegular S (xs.map e) ↔ IsRegular R xs :=
+    (e : R ≃+* S) (xs : List R) : RingTheory.Sequence.IsRegular S (xs.map e) ↔ RingTheory.Sequence.IsRegular R xs :=
   (e.toAddEquiv.isRegular_congr (List.forall₂_map_right_iff.mpr
     (List.forall₂_same.mpr fun r _ x => by simp))).symm
 
 private theorem exists_regular_kernel_comp_of_surjective_regular_kernels
     {T S B : Type*} [CommRing T] [CommRing S] [CommRing B]
     (q : T →+* S) (g : S →+* B) (hq : Function.Surjective q)
-    (hgreg : ∃ ys : List S, IsRegular S ys ∧ Ideal.ofList ys = RingHom.ker g)
-    (hqreg : ∃ xs : List T, IsRegular T xs ∧ Ideal.ofList xs = RingHom.ker q) :
-    ∃ zs : List T, IsRegular T zs ∧ Ideal.ofList zs = RingHom.ker (g.comp q) := by
+    (hgreg : ∃ ys : List S, RingTheory.Sequence.IsRegular S ys ∧ Ideal.ofList ys = RingHom.ker g)
+    (hqreg : ∃ xs : List T, RingTheory.Sequence.IsRegular T xs ∧ Ideal.ofList xs = RingHom.ker q) :
+    ∃ zs : List T, RingTheory.Sequence.IsRegular T zs ∧ Ideal.ofList zs = RingHom.ker (g.comp q) := by
   classical
   obtain ⟨ys, hys, hysker⟩ := hgreg
   obtain ⟨xs, hxs, hxsker⟩ := hqreg
@@ -323,7 +324,7 @@ private theorem exists_regular_kernel_comp_of_surjective_regular_kernels
       _ = ys.map id := List.map_congr_left fun s _ => hlift s
       _ = ys := by simp
   let e := RingHom.quotientKerEquivOfSurjective (f := q) hq
-  have hysbar : IsRegular (T ⧸ RingHom.ker q)
+  have hysbar : RingTheory.Sequence.IsRegular (T ⧸ RingHom.ker q)
       (zs.map (Ideal.Quotient.mk (RingHom.ker q))) := by
     have heq : (zs.map (Ideal.Quotient.mk (RingHom.ker q))).map e = ys := by
       rw [List.map_map]
@@ -335,7 +336,7 @@ private theorem exists_regular_kernel_comp_of_surjective_regular_kernels
   let L := Ideal.ofList zs
   have hLmap : L.map q = RingHom.ker g := by
     rw [Ideal.map_ofList, hseq, hysker]
-  have hysbar' : IsRegular (T ⧸ Ideal.ofList xs)
+  have hysbar' : RingTheory.Sequence.IsRegular (T ⧸ Ideal.ofList xs)
       (zs.map (Ideal.Quotient.mk (Ideal.ofList xs))) := by
     rw [hxsker]
     exact hysbar
@@ -366,7 +367,7 @@ public def IsCompleteIntersectionHom
     (h : A →+* B) : Prop :=
   ∃ (S : Type (max u v)) (_ : CommRing S) (_ : IsNoetherianRing S) (_ : IsLocalRing S)
       (f : A →+* S) (g : S →+* B),
-    IsGoodFactorization h f g ∧ (RingHom.ker g).IsGeneratedByRegularSequence
+    IsGoodFactorization h f g ∧ (Stacks.Ideal.IsGeneratedByRegularSequence (RingHom.ker g))
 
 /-- A list of the minimal length generating an ideal. -/
 private theorem exists_list_spanFinrank {R : Type*} [CommRing R]
@@ -382,7 +383,7 @@ private theorem exists_list_spanFinrank {R : Type*} [CommRing R]
 
 private theorem length_eq_spanFinrank_of_isRegular
     {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
-    (rs : List R) (hrs : IsRegular R rs) : rs.length = (Ideal.ofList rs).spanFinrank := by
+    (rs : List R) (hrs : RingTheory.Sequence.IsRegular R rs) : rs.length = (Ideal.ofList rs).spanFinrank := by
   let I := Ideal.ofList rs
   have hI : I ≠ ⊤ := by
     intro ht
@@ -414,8 +415,8 @@ private theorem ofList_ofFn {R : Type*} [CommRing R] {n : ℕ} (f : Fin n → R)
 
 private theorem isRegular_of_length_eq_of_ofList_eq
     {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
-    (xs ys : List R) (hreg : IsRegular R xs) (hlen : xs.length = ys.length)
-    (hgen : Ideal.ofList xs = Ideal.ofList ys) : IsRegular R ys := by
+    (xs ys : List R) (hreg : RingTheory.Sequence.IsRegular R xs) (hlen : xs.length = ys.length)
+    (hgen : Ideal.ofList xs = Ideal.ofList ys) : RingTheory.Sequence.IsRegular R ys := by
   let f : Fin xs.length → R := fun i => ys[i.val]'(by omega)
   have hf : List.ofFn f = ys := by
     apply List.ext_getElem
@@ -428,7 +429,7 @@ private theorem isRegular_of_length_eq_of_ofList_eq
     exact hreg.top_ne_smul (by simp [ht])
   have hmem (i : Fin xs.length) : xs.get i ∈ maximalIdeal R :=
     hI (Ideal.subset_span (List.get_mem ..))
-  have hq : IsQuasiRegular R (List.ofFn xs.get) :=
+  have hq : RingTheory.Sequence.IsQuasiRegular R (List.ofFn xs.get) :=
     ((Koszul.regular_koszulRegular_h1Regular_quasiRegular_tfae (M := R)
       xs.get hmem).2.out 1 4).mp (by simpa using hreg)
   have hspan : Ideal.span (Set.range f) = Ideal.ofList xs := by
@@ -436,7 +437,7 @@ private theorem isRegular_of_length_eq_of_ofList_eq
   have hqf := (Koszul.regularity_of_generators_of_eq_span_range
     (Ideal.ofList xs) f hspan).1 ⟨xs.get, by rw [← ofList_ofFn, List.ofFn_get], hq⟩
   rw [hf] at hqf
-  refine IsRegular.of_isQuasiRegular_of_mem_maximalIdeal (fun x hx => hI ?_) hqf
+  refine RingTheory.Sequence.IsRegular.of_isQuasiRegular_of_mem_maximalIdeal (fun x hx => hI ?_) hqf
   rw [hgen]
   exact Ideal.subset_span hx
 
@@ -444,21 +445,21 @@ private theorem isRegular_of_minimal_generators
     {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
     (I : Ideal R) (xs : List R) (hgen : Ideal.ofList xs = I)
     (hlen : xs.length = I.spanFinrank)
-    (hreg : ∃ ys : List R, IsRegular R ys ∧ Ideal.ofList ys = I) : IsRegular R xs := by
+    (hreg : ∃ ys : List R, RingTheory.Sequence.IsRegular R ys ∧ Ideal.ofList ys = I) : RingTheory.Sequence.IsRegular R xs := by
   obtain ⟨ys, hy, hygen⟩ := hreg
   apply isRegular_of_length_eq_of_ofList_eq ys xs hy
   · rw [length_eq_spanFinrank_of_isRegular ys hy, hygen, hlen]
   · exact hygen.trans hgen.symm
 
-open TensorProduct in
-open TensorProduct in
-open TensorProduct in
+open _root_.TensorProduct in
+open _root_.TensorProduct in
+open _root_.TensorProduct in
 private theorem exists_regular_generators_map_iff
     {R S : Type*} [CommRing R] [CommRing S] [IsNoetherianRing R] [IsNoetherianRing S]
     [IsLocalRing R] [IsLocalRing S] [Algebra R S] [IsLocalHom (algebraMap R S)]
     [Module.FaithfullyFlat R S] (I : Ideal R) :
-    (∃ xs : List S, IsRegular S xs ∧ Ideal.ofList xs = I.map (algebraMap R S)) ↔
-      ∃ xs : List R, IsRegular R xs ∧ Ideal.ofList xs = I := by
+    (∃ xs : List S, RingTheory.Sequence.IsRegular S xs ∧ Ideal.ofList xs = I.map (algebraMap R S)) ↔
+      ∃ xs : List R, RingTheory.Sequence.IsRegular R xs ∧ Ideal.ofList xs = I := by
   constructor
   · intro h
     obtain ⟨xs, hlen, hgen⟩ := exists_list_spanFinrank I (IsNoetherian.noetherian I)
@@ -470,7 +471,7 @@ private theorem exists_regular_generators_map_iff
         Stacks.CompleteIntersection.BaseChange.spanFinrank_map_of_flat_of_isLocalHom I
           (IsNoetherian.noetherian I)]
     have hx := isRegular_of_minimal_generators _ _ hmap hlenmap h
-    exact ⟨xs, (isRegular_map_algebraMap_iff_of_faithfullyFlat_of_isBaseChange
+    exact ⟨xs, (RingTheory.Sequence.isRegular_map_algebraMap_iff_of_faithfullyFlat_of_isBaseChange
       (IsBaseChange.linearMap R S) xs).mp hx, hgen⟩
   · rintro ⟨xs, hx, hgen⟩
     exact ⟨xs.map (algebraMap R S), hx.of_faithfullyFlat,
@@ -479,8 +480,8 @@ private theorem exists_regular_generators_map_iff
 private theorem regular_kernel_of_equiv
     {R S B : Type*} [CommRing R] [CommRing S] [CommRing B]
     (e : R ≃+* S) (g : S →+* B)
-    (h : ∃ rs : List S, IsRegular S rs ∧ Ideal.ofList rs = RingHom.ker g) :
-    ∃ rs : List R, IsRegular R rs ∧ Ideal.ofList rs = RingHom.ker (g.comp e) := by
+    (h : ∃ rs : List S, RingTheory.Sequence.IsRegular S rs ∧ Ideal.ofList rs = RingHom.ker g) :
+    ∃ rs : List R, RingTheory.Sequence.IsRegular R rs ∧ Ideal.ofList rs = RingHom.ker (g.comp e) := by
   obtain ⟨rs, hrs, hgen⟩ := h
   refine ⟨rs.map e.symm, ?_, ?_⟩
   · exact (isRegular_map_ringEquiv_iff e.symm rs).mpr hrs
@@ -524,9 +525,9 @@ private theorem exists_complete_goodFactorization
     (h : A →+* B) (f : A →+* S) (g : S →+* B) (hg : IsGoodFactorization h f g) :
     ∃ (p : AdicCompletion (maximalIdeal S) S →+* B),
       IsGoodFactorization h ((algebraMap S (AdicCompletion (maximalIdeal S) S)).comp f) p ∧
-      ((∃ xs : List S, IsRegular S xs ∧ Ideal.ofList xs = RingHom.ker g) ↔
+      ((∃ xs : List S, RingTheory.Sequence.IsRegular S xs ∧ Ideal.ofList xs = RingHom.ker g) ↔
         ∃ xs : List (AdicCompletion (maximalIdeal S) S),
-          IsRegular (AdicCompletion (maximalIdeal S) S) xs ∧ Ideal.ofList xs = RingHom.ker p) := by
+          RingTheory.Sequence.IsRegular (AdicCompletion (maximalIdeal S) S) xs ∧ Ideal.ofList xs = RingHom.ker p) := by
   obtain ⟨hc, hf, hg, hsurj, hflat, hreg⟩ := hg
   have : IsLocalHom f := hf
   have : IsLocalHom g := hg
@@ -779,8 +780,8 @@ private theorem regular_kernel_of_minimal_append
     (xs ys : List T) (hxs : Ideal.ofList xs = RingHom.ker q)
     (hgen : Ideal.ofList (xs ++ ys) = RingHom.ker (g.comp q))
     (hlen : (xs ++ ys).length = (RingHom.ker (g.comp q)).spanFinrank)
-    (hreg : ∃ zs : List T, IsRegular T zs ∧ Ideal.ofList zs = RingHom.ker (g.comp q)) :
-    ∃ zs : List S, IsRegular S zs ∧ Ideal.ofList zs = RingHom.ker g := by
+    (hreg : ∃ zs : List T, RingTheory.Sequence.IsRegular T zs ∧ Ideal.ofList zs = RingHom.ker (g.comp q)) :
+    ∃ zs : List S, RingTheory.Sequence.IsRegular S zs ∧ Ideal.ofList zs = RingHom.ker g := by
   have hr := isRegular_of_minimal_generators _ _ hgen hlen hreg
   have hy := ((isRegular_append_iff_ofList_quotient xs ys).mp hr).2
   rw [hxs] at hy
@@ -788,7 +789,7 @@ private theorem regular_kernel_of_minimal_append
   have he : (ys.map (Ideal.Quotient.mk (RingHom.ker q))).map e = ys.map q := by
     rw [List.map_map]
     exact List.map_congr_left fun x _ => RingHom.quotientKerEquivOfSurjective_apply_mk hq x
-  have hy' : IsRegular S ((ys.map (Ideal.Quotient.mk (RingHom.ker q))).map e) :=
+  have hy' : RingTheory.Sequence.IsRegular S ((ys.map (Ideal.Quotient.mk (RingHom.ker q))).map e) :=
     (isRegular_map_ringEquiv_iff e _).mpr hy
   rw [he] at hy'
   refine ⟨ys.map q, hy', ?_⟩
@@ -864,8 +865,8 @@ private theorem regular_kernel_comp_iff_of_goodFactorization
     (h : A →+* B) (fS : A →+* S) (fT : A →+* T) (g : S →+* B)
     (q : T →+* S) (hq : Function.Surjective q) (hqf : q.comp fT = fS)
     (hS : IsGoodFactorization h fS g) (hT : IsGoodFactorization h fT (g.comp q)) :
-    (∃ xs : List S, IsRegular S xs ∧ Ideal.ofList xs = RingHom.ker g) ↔
-      ∃ xs : List T, IsRegular T xs ∧ Ideal.ofList xs = RingHom.ker (g.comp q) := by
+    (∃ xs : List S, RingTheory.Sequence.IsRegular S xs ∧ Ideal.ofList xs = RingHom.ker g) ↔
+      ∃ xs : List T, RingTheory.Sequence.IsRegular T xs ∧ Ideal.ofList xs = RingHom.ker (g.comp q) := by
   let : Algebra A S := fS.toAlgebra
   let : Algebra A T := fT.toAlgebra
   have : IsLocalHom (algebraMap A S) := hS.2.1
@@ -960,7 +961,7 @@ public theorem isCompleteIntersectionHom_iff_forall_goodFactorization
     IsCompleteIntersectionHom h ↔
       ∀ (S : Type (max u v w)) [CommRing S] [IsNoetherianRing S] [IsLocalRing S]
         (f : A →+* S) (g : S →+* B),
-        IsGoodFactorization h f g → (RingHom.ker g).IsGeneratedByRegularSequence := by
+        IsGoodFactorization h f g → (Stacks.Ideal.IsGeneratedByRegularSequence (RingHom.ker g)) := by
   constructor
   · intro hCI S _ _ _ f g hgood
     obtain ⟨R, _, _, _, fR, gR, hR, hregR⟩ := hCI
@@ -995,8 +996,8 @@ public theorem isCompleteIntersectionHom_iff_forall_goodFactorization
       simp
     -- `Ideal.IsGeneratedByRegularSequence` is a `def`, so `simp` will not unfold it; state the
     -- transported fact at the folded type and rewrite there.
-    have hker : (RingHom.ker
-        ((g.comp e.symm.toRingHom).comp (e : S →+* ULift.{w} S))).IsGeneratedByRegularSequence :=
+    have hker : (Stacks.Ideal.IsGeneratedByRegularSequence (RingHom.ker
+        ((g.comp e.symm.toRingHom).comp (e : S →+* ULift.{w} S)))) :=
       regular_kernel_of_equiv e (g.comp e.symm.toRingHom) hreg
     simpa only [he] using hker
 
@@ -1004,3 +1005,4 @@ public theorem isCompleteIntersectionHom_iff_forall_goodFactorization
 end LocalCompleteIntersection
 
 end
+end Stacks

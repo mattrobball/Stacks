@@ -76,7 +76,7 @@ namespace Stacks.Chow
 
 /-- Restricting a section to a smaller dense open does not change the rational function it
 represents: both have the same germ at the generic point. -/
-theorem ofSection_res {X : Scheme.{u}} [IsIntegral X] {U D : X.Opens} (h : D ≤ U)
+theorem ofSection_res {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] {U D : X.Opens} (h : D ≤ U)
     (hU : Dense (U : Set X)) (hD : Dense (D : Set X)) (s : Γ(X, U)) :
     ofSection X ⟨D, hD⟩ (X.presheaf.map (homOfLE h).op s) = ofSection X ⟨U, hU⟩ s := by
   have hηD : genericPoint X ∈ D :=
@@ -103,7 +103,7 @@ function field for two invertible global sections `u`, `u'` then the order of va
 is zero at every point: the orders of `u` and of `u'` vanish everywhere by
 `AlgebraicGeometry.Scheme.ord_of_isUnit`, applied on the whole of `X`, and the order of a
 product is the sum of the orders. -/
-theorem principalCycle_eq_zero_of_mul_germToFunctionField_top (Y : Scheme.{u}) [IsIntegral Y]
+theorem principalCycle_eq_zero_of_mul_germToFunctionField_top (Y : Scheme.{u}) [AlgebraicGeometry.IsIntegral Y]
     [IsLocallyNoetherian Y] {a : Y.functionField} (ha : a ≠ 0) {u u' : Γ(Y, ⊤)}
     (hu : IsUnit u) (hu' : IsUnit u')
     (h : a * Y.germToFunctionField ⊤ u' = Y.germToFunctionField ⊤ u) :
@@ -125,7 +125,7 @@ units there, then `gg` is the restriction of the global unit `t/t'` of `Γ(V, �
 pushforward of its principal divisor is the zero cycle. -/
 theorem principalDivisorPushforward_eq_zero_of_baseSectionOn_mul (C : ChowSituation.{u})
     {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (V : X.IdealSheafData)
-    (hV : IsIntegral V.subscheme) (gg : (rationalFunctions V.subscheme)ˣ)
+    (hV : AlgebraicGeometry.IsIntegral V.subscheme) (gg : (rationalFunctions V.subscheme)ˣ)
     (U : V.subscheme.Opens) (hU : Dense (U : Set V.subscheme))
     (s : (Γ(V.subscheme, U))ˣ)
     (hs : ofSection V.subscheme ⟨U, hU⟩ (s : Γ(V.subscheme, U)) =
@@ -134,7 +134,7 @@ theorem principalDivisorPushforward_eq_zero_of_baseSectionOn_mul (C : ChowSituat
     (hrel : baseSectionOn (V.subschemeι ≫ f) U t =
       (s : Γ(V.subscheme, U)) * baseSectionOn (V.subschemeι ≫ f) U t') :
     principalDivisorPushforward C f V hV gg = 0 := by
-  have hVint : IsIntegral V.subscheme := hV
+  have hVint : AlgebraicGeometry.IsIntegral V.subscheme := hV
   have : IsLocallyNoetherian V.subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian (V.subschemeι ≫ f)
   have hUne : Nonempty U.toScheme := Set.nonempty_coe_sort.mpr hU.nonempty
@@ -182,13 +182,13 @@ member at the pair `(t, t')` and with `pr_{X,*}(div_V(gg)) = [W_t]_k - [W_{t'}]_
 Only the degenerate branch uses that every nonzero global function on the base is invertible. -/
 theorem exists_pointGraphFamilyMember_or_eq_zero (C : ChowSituation.{u}) {X : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f] (k : ℤ) (V : X.IdealSheafData)
-    (hV : IsIntegral V.subscheme)
+    (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     (hdim : schemeDeltaDimension C (V.subschemeι ≫ f) = ((k + 1 : ℤ) : EInt))
     (gg : (rationalFunctions V.subscheme)ˣ) (t t' : Γ(C.S, ⊤)) (hne : IsUnit (t - t'))
     (hbase : ∀ c : Γ(C.S, ⊤), c ≠ 0 → IsUnit c) :
     (∀ x : X, principalDivisorPushforward C f V hV gg x = 0) ∨
       ∃ W : (projectiveLineProduct f).IdealSheafData,
-        IsIntegral W.subscheme ∧
+        AlgebraicGeometry.IsIntegral W.subscheme ∧
         (∀ ξ : genericPoints W.subscheme,
           relativeDimension C.dimensionFunction (familyBase f W) ξ.val = k + 1) ∧
         ¬ Set.range W.subschemeι ⊆ Set.range (pointSection f t) ∧
@@ -198,7 +198,7 @@ theorem exists_pointGraphFamilyMember_or_eq_zero (C : ChowSituation.{u}) {X : Sc
         (∀ x : X, principalDivisorPushforward C f V hV gg x =
           (cycleAssociatedToClosedSubscheme C f (pointFiber f t W).subschemeι k).val x -
             (cycleAssociatedToClosedSubscheme C f (pointFiber f t' W).subschemeι k).val x) := by
-  have hVint : IsIntegral V.subscheme := hV
+  have hVint : AlgebraicGeometry.IsIntegral V.subscheme := hV
   have : IsLocallyNoetherian V.subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian (V.subschemeι ≫ f)
   obtain ⟨U, hUaff, hU, s, hs⟩ := exists_unit_section V.subscheme gg
@@ -337,7 +337,7 @@ theorem exists_pointFamilyFibreDifferences (C : ChowSituation.{u}) {X : Scheme.{
     (hα : IsRationallyEquivalentToZero C f k α) (t t' : Γ(C.S, ⊤)) (hne : IsUnit (t - t'))
     (hbase : ∀ c : Γ(C.S, ⊤), c ≠ 0 → IsUnit c) :
     ∃ (J : Type u) (W : J → (projectiveLineProduct f).IdealSheafData)
-      (_ : ∀ j, IsIntegral (W j).subscheme)
+      (_ : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
       (_ : ∀ j, ∀ ξ : genericPoints (W j).subscheme,
         relativeDimension C.dimensionFunction (familyBase f (W j)) ξ.val = k + 1),
       (∀ j, ¬ Set.range (W j).subschemeι ⊆ Set.range (pointSection f t)) ∧
@@ -411,7 +411,7 @@ sections. This is `Stacks.Chow.fibreDifferences` of Tag 0AZG without the traditi
 def pointFibreDifferences (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S)
     [LocallyOfFiniteType p] (k : ℤ) (t t' : Γ(C.S, ⊤)) : Set (CycleGroup C p k) :=
   {γ | ∃ W : (projectiveLineProduct p).IdealSheafData,
-    IsIntegral W.subscheme ∧
+    AlgebraicGeometry.IsIntegral W.subscheme ∧
     (∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1) ∧
     (¬ Set.range W.subschemeι ⊆ Set.range (pointSection p t)) ∧
@@ -422,7 +422,7 @@ def pointFibreDifferences (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.
 /-- A basic rational equivalence at the pair `(t, t')` generates. -/
 theorem sub_cycleAssociatedToPointFibres_mem_closure (C : ChowSituation.{u}) {X : Scheme.{u}}
     (p : X ⟶ C.S) [LocallyOfFiniteType p] (k : ℤ) (t t' : Γ(C.S, ⊤))
-    (W : (projectiveLineProduct p).IdealSheafData) (hW : IsIntegral W.subscheme)
+    (W : (projectiveLineProduct p).IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1)
     (hT : ¬ Set.range W.subschemeι ⊆ Set.range (pointSection p t))

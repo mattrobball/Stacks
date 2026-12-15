@@ -81,15 +81,17 @@ Nothing is granted.
 * [Stacks Project, Tag 08IB](https://stacks.math.columbia.edu/tag/08IB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.PerfectComplexes (IsPerfect)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -101,7 +103,7 @@ variable {C : Type u'} [Category.{v'} C] [HasPullbacks C] {X B S : C}
   (a : X ⟶ B) (q : S ⟶ B) (t : B ⟶ S) (ht : t ≫ q = 𝟙 B)
 
 /-- The morphism `X ⟶ X ×_B S` given by `𝟙 X` and `X ⟶ B ⟶ S`, for a section `t` of `q`. -/
-def sectionLift : X ⟶ pullback a q :=
+def sectionLift : X ⟶ Limits.pullback a q :=
   pullback.lift (𝟙 X) (a ≫ t) (by rw [Category.id_comp, Category.assoc, ht, Category.comp_id])
 
 /-- The composite of `sectionLift a q t ht` with the first projection is `𝟙 X`. -/
@@ -126,7 +128,7 @@ end Section
 
 section Transport
 
-variable {U V : Scheme.{u}}
+variable {U V : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Derived pullback along a composite equal to the identity.** If `p ≫ r = 𝟙 U` then
 `L p^* L r^* E ≅ E`, by [Stacks, Tag 0D5S] and `L(𝟙)^* ≅ 𝟭`. -/
@@ -141,8 +143,8 @@ end Transport
 
 section RationalPoint
 
-variable {k : Type u} [Field k] {S X Y : Scheme.{u}}
-  (a : X ⟶ Spec (.of k)) (q : S ⟶ Spec (.of k)) (g : Y ⟶ S) (t : Spec (.of k) ⟶ S)
+variable {k : Type u} [Field k] {S X Y : AlgebraicGeometry.Scheme.{u}}
+  (a : X ⟶ AlgebraicGeometry.Spec (.of k)) (q : S ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ S) (t : AlgebraicGeometry.Spec (.of k) ⟶ S)
 
 /-- The comparison `Y_s ×_k Y_s ⟶ (Y_s ×_k S) ×_S Y` of [Stacks, Tag 0G0R] is the base-change
 comparison of the two cartesian squares exhibiting `Y_s` as the fibre at `s` of the constant
@@ -167,7 +169,7 @@ lemma fibreSquareToProductComparison_eq_bcMap (ht : t ≫ q = 𝟙 _) :
       rw [hc, ← Category.assoc, ← hd, Category.assoc]
   · rw [baseChangePullbackMap_snd, fibreSquareToProductComparison_comp_snd]
 
-variable [Smooth a] [IsProper a] [LocallyOfFiniteType q] [QuasiCompact q] [Smooth g] [IsProper g]
+variable [AlgebraicGeometry.Smooth a] [AlgebraicGeometry.IsProper a] [AlgebraicGeometry.LocallyOfFiniteType q] [AlgebraicGeometry.QuasiCompact q] [AlgebraicGeometry.Smooth g] [AlgebraicGeometry.IsProper g]
 
 /-- **[Stacks, Tag 0G0S] at one `k`-rational point.** Let `X ⟶ Spec k` and
 `g : Y ⟶ S` be smooth and proper, `S` of finite type over `k`, and `K` the Fourier-Mukai kernel
@@ -179,7 +181,7 @@ No algebraic closedness is needed at a rational point. The proof is the source's
 module docstring. -/
 theorem exists_opens_iso_constantFamily_of_rationalPoint
     (ht : t ≫ q = 𝟙 _)
-    (K : DerivedCategory (pullback (pullback.snd a q) g).Modules)
+    (K : DerivedCategory (Limits.pullback (pullback.snd a q) g).Modules)
     (hK : IsRelativeEquivalenceKernel (pullback.snd a q) g K) :
     ∃ U : S.Opens, Set.range t.base ⊆ (U : Set S) ∧
       Nonempty ((Over.pullback U.ι).obj (Over.mk g) ≅
@@ -198,18 +200,18 @@ theorem exists_opens_iso_constantFamily_of_rationalPoint
   -- `K'₀` on `Y_s ×_k X`, and `M` on `(Y_s ×_k S) ×_S (X ×_k S)`
   let K'₀ := (dpull (baseChangePullbackMap hYt.toCommSq hXt.toCommSq)).obj K'
   let M := (dpull (baseChangePullbackMap hCq.toCommSq hXq.toCommSq)).obj K'₀
-  have hMp : IsPerfect (X := (pullback (constantFamilyπ q g t) (pullback.snd a q)).toRingedSpace)
+  have hMp : IsPerfect (X := (Limits.pullback (constantFamilyπ q g t) (pullback.snd a q)).toRingedSpace)
       M :=
     RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _
       (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ K' hK'p)
   have hMq : IsQCohAll M := isQCohAll_dpull _ (isQCohAll_dpull _ hK'q)
   -- the new kernel
   let Knew := fourierMukaiConvolution (constantFamilyπ q g t) (pullback.snd a q) g M K
-  have hnoeth : IsNoetherian (pullback (constantFamilyπ q g t) g) := by
+  have hnoeth : AlgebraicGeometry.IsNoetherian (Limits.pullback (constantFamilyπ q g t) g) := by
     have := isLocallyNoetherian_fibreProduct q g t
-    have : CompactSpace S := QuasiCompact.compactSpace_of_compactSpace q
+    have : CompactSpace S := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace q
     have := isProper_constantFamilyProductToBase q g t
-    have := QuasiCompact.compactSpace_of_compactSpace (constantFamilyProductToBase q g t)
+    have := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (constantFamilyProductToBase q g t)
     exact ⟨⟩
   -- the restriction of `M` to the fibre is `K'₀`
   have hcomp : baseChangePullbackMap hCt.toCommSq hXt.toCommSq ≫
@@ -240,23 +242,23 @@ At each `k`-rational point `s` this is `exists_opens_iso_constantFamily_of_ratio
 are `k`-rational). -/
 @[stacks 0G0S]
 theorem exists_opens_iso_constantFamily_of_isRelativeEquivalenceKernel [IsAlgClosed k]
-    (K : DerivedCategory (pullback (pullback.snd a q) g).Modules)
+    (K : DerivedCategory (Limits.pullback (pullback.snd a q) g).Modules)
     (hK : IsRelativeEquivalenceKernel (pullback.snd a q) g K) :
-    ∀ x : S, ∃ U : S.Opens, x ∈ U ∧ ∃ Y₀ : Over (Spec (.of k)),
-      Smooth Y₀.hom ∧ IsProper Y₀.hom ∧
+    ∀ x : S, ∃ U : S.Opens, x ∈ U ∧ ∃ Y₀ : Over (AlgebraicGeometry.Spec (.of k)),
+      AlgebraicGeometry.Smooth Y₀.hom ∧ AlgebraicGeometry.IsProper Y₀.hom ∧
         Nonempty ((Over.pullback U.ι).obj (Over.mk g) ≅ (Over.pullback (U.ι ≫ q)).obj Y₀) := by
   refine exists_mem_opens_of_rationalPoints q _ fun t ht => ?_
   obtain ⟨U, hU, e⟩ := exists_opens_iso_constantFamily_of_rationalPoint a q g t ht K hK
   exact ⟨U, hU, Over.mk (fibreAtRationalPointπ g t),
-    (inferInstance : Smooth (fibreAtRationalPointπ g t)),
-    (inferInstance : IsProper (fibreAtRationalPointπ g t)), e⟩
+    (inferInstance : AlgebraicGeometry.Smooth (fibreAtRationalPointπ g t)),
+    (inferInstance : AlgebraicGeometry.IsProper (fibreAtRationalPointπ g t)), e⟩
 
 /-- **[Stacks, Tag 0G0S] as a locally constant family**: in the situation of
 `exists_opens_iso_constantFamily_of_isRelativeEquivalenceKernel`, `Y ⟶ S` is an
 `AlgebraicGeometry.IsLocallyConstantFamily` over `k`. This forgets that the fibres `Y₀` are smooth
 and proper, which the counting of [Stacks, Tag 0G11] does not use. -/
 theorem isLocallyConstantFamily_of_isRelativeEquivalenceKernel [IsAlgClosed k]
-    (K : DerivedCategory (pullback (pullback.snd a q) g).Modules)
+    (K : DerivedCategory (Limits.pullback (pullback.snd a q) g).Modules)
     (hK : IsRelativeEquivalenceKernel (pullback.snd a q) g K) :
     IsLocallyConstantFamily q (Over.mk g) := fun x =>
   (exists_opens_iso_constantFamily_of_isRelativeEquivalenceKernel a q g K hK x).imp
@@ -267,3 +269,4 @@ end RationalPoint
 end AlgebraicGeometry
 
 end
+end Stacks

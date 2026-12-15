@@ -37,9 +37,10 @@ supply the last two.  The same shape is used by
   biproducts.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe w v₁ u₁ v₂ u₂
 
@@ -104,3 +105,4 @@ theorem ShiftedIsColim.biprod (hP : P.IsCoherent) {X X' Y : D b} [HasBinaryBipro
 end CategoryTheory.PullbackData.LimitSystem
 
 end
+end Stacks

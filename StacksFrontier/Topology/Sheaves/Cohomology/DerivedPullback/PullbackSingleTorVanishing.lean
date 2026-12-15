@@ -38,8 +38,8 @@ All names below are in the namespace `Stacks.Cohomology.PullbackSingleTor`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry RingedSpaceModuleAdjunction
-open AlgebraicGeometry.SheafOfModules
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules
 
 universe u w₁ w₂
 

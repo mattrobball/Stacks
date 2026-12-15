@@ -43,23 +43,23 @@ subscheme `i : Z ⟶ B.left` of dimension at most `d`, there is `P ∈ ℚ[c_j :
 at most `2 d` with `((∏ a_j ^ c_j)^* L)^d · Z) = P(c)` for all `c : σ → ℤ`. -/
 theorem exists_mvPolynomial_picardIntersection_pullbackPicardClass_prod_zpow
     (L : SheafOfModules.{u} (structureSheafRing A.left.toRingedSpace))
-    (hL : Stacks.SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatIsSheaf L)
+    (hL : Stacks.SheafOfModules.IsInvertible A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L)
     {B : Over (Spec (.of k))} [IsProper B.hom] {Z : Scheme.{u}} (i : Z ⟶ B.left)
     [IsClosedImmersion i] (d : ℕ) (hd : topologicalKrullDim Z ≤ (d : WithBot ℕ∞))
     {σ : Type*} [LinearOrder σ] [Fintype σ] (a : σ → (B ⟶ A)) :
     ∃ P : MvPolynomial σ ℚ, P.totalDegree ≤ 2 * d ∧ ∀ c : σ → ℤ,
-      ((picardIntersection k B.hom i d hd (fun _ =>
+      ((AlgebraicGeometry.picardIntersection k B.hom i d hd (fun _ =>
           Stacks.SheafOfModules.pullbackPicardClass (∏ j, a j ^ c j).left L hL) : ℤ) : ℚ) =
         MvPolynomial.eval (fun j => (c j : ℚ)) P := by
   let Q : Additive (B ⟶ A) →
-      Stacks.SheafOfModules.PicardGroup B.left.presheaf B.left.ringCatIsSheaf :=
+      Stacks.SheafOfModules.PicardGroup B.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf B.left) :=
     fun x => Stacks.SheafOfModules.pullbackPicardClass (Additive.toMul x).left L hL
   have hQ : ∀ x y z : Additive (B ⟶ A),
       Q (x + y + z) + Q x + Q y + Q z = Q (x + y) + Q (x + z) + Q (y + z) := fun x y z =>
     pullbackPicardClass_cubeRelation A (hasTheoremOfTheCube k A) L hL
       (Additive.toMul x) (Additive.toMul y) (Additive.toMul z)
   obtain ⟨P, hP, hPc⟩ := Stacks.QuadraticMap.exists_mvPolynomial_multilinear_eq hQ d
-    (picardIntersection k B.hom i d hd) (fun j => Additive.ofMul (a j))
+    (AlgebraicGeometry.picardIntersection k B.hom i d hd) (fun j => Additive.ofMul (a j))
   refine ⟨P, hP, fun c => ?_⟩
   rw [← hPc c]
   congr 3

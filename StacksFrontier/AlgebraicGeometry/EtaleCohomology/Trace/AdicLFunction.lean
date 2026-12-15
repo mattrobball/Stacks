@@ -38,7 +38,7 @@ is the L-function `L(X, F ⊗ ℚ_ℓ)` of Tag 03UX, and its reduction modulo `�
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry AlgebraicGeometry.SmallEtale CategoryTheory CategoryTheory.Limits
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale CategoryTheory CategoryTheory.Limits
   CategoryTheory.Abelian Stacks.Frobenius
 
 universe u
@@ -90,18 +90,18 @@ public theorem charPowerSeries_conj {Λ : Type*} [CommRing Λ] {M N : Type*} [Ad
 
 /-! ### The L-function -/
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
   ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.obj X.property)
+  (topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
@@ -109,7 +109,7 @@ variable {B X ℓ} in
 /-- The trivialisation `F_x̄ ≅ ℤ_ℓ^r` of the ℓ-adic stalk of an ℓ-adic sheaf with flat levels, from
 compatible bases of the finite-level stalks. -/
 public def LAdicSheaf.flatStalkEquiv (F : LAdicSheaf B X ℓ)
-    (hF : ∀ n, PowExact ℓ (n + 1) (F.level n)) (s : GeometricPoint X.obj) :
+    (hF : ∀ n, CategoryTheory.Abelian.PowExact ℓ (n + 1) (F.level n)) (s : AlgebraicGeometry.GeometricPoint X.obj) :
     LAdicSheaf.stalk B X ℓ F s ≃ₗ[ℤ_[ℓ]] (Fin (LAdicSheaf.flatStalkRank F s) → ℤ_[ℓ]) :=
   (LAdicSheaf.flatLevelTrivialization F s
     fun n => LAdicSheaf.isPowExact_finiteLevelStalk F s n (hF n)).stalkEquiv
@@ -119,7 +119,7 @@ variable {k : Type u} [Field k] [Finite k]
 /-- The matrices of the geometric Frobenius `π_x^*` acting on the ℓ-adic stalks of an ℓ-adic sheaf
 with flat levels at the closed points of `X`, in the trivialisations `flatStalkEquiv`. -/
 public def LAdicSheaf.adicFrobeniusMatrices (F : LAdicSheaf B X ℓ)
-    (hF : ∀ n, PowExact ℓ (n + 1) (F.level n)) (f : X.obj ⟶ Spec (.of k))
+    (hF : ∀ n, CategoryTheory.Abelian.PowExact ℓ (n + 1) (F.level n)) (f : X.obj ⟶ Spec (.of k))
     [LocallyOfFiniteType f] : FrobeniusMatrices f ℤ_[ℓ] where
   rank x := LAdicSheaf.flatStalkRank F (geometricPointAt X.obj x.val)
   matrix x :=
@@ -131,13 +131,13 @@ public def LAdicSheaf.adicFrobeniusMatrices (F : LAdicSheaf B X ℓ)
 `L_{ℤ_ℓ}(X, F) = ∏_{x ∈ |X|} det(1 - π_x^* T ^ (deg x) | F_x̄) ⁻¹ ∈ ℤ_ℓ⟦T⟧`, the local factors
 being those of the geometric Frobenius on the ℓ-adic stalks `F_x̄ ≅ ℤ_ℓ^r`. -/
 public def LAdicSheaf.adicLFunction (F : LAdicSheaf B X ℓ)
-    (hF : ∀ n, PowExact ℓ (n + 1) (F.level n)) (f : X.obj ⟶ Spec (.of k))
+    (hF : ∀ n, CategoryTheory.Abelian.PowExact ℓ (n + 1) (F.level n)) (f : X.obj ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] : PowerSeries ℤ_[ℓ] :=
   (LAdicSheaf.adicFrobeniusMatrices B X ℓ F hF f).lFunction
 
 /-- The local factor at a closed point `x` of `L_{ℤ_ℓ}(X, F)` is `det(1 - π_x^* T ^ d | F_x̄)`. -/
 public theorem LAdicSheaf.localCharSeries_adicFrobeniusMatrices (F : LAdicSheaf B X ℓ)
-    (hF : ∀ n, PowExact ℓ (n + 1) (F.level n)) (f : X.obj ⟶ Spec (.of k))
+    (hF : ∀ n, CategoryTheory.Abelian.PowExact ℓ (n + 1) (F.level n)) (f : X.obj ⟶ Spec (.of k))
     [LocallyOfFiniteType f] (x : closedPoints X.obj) (d : ℕ) :
     haveI := finite_residueField f x.val x.property
     localCharSeries ((LAdicSheaf.adicFrobeniusMatrices B X ℓ F hF f).matrix x) d =
@@ -146,7 +146,7 @@ public theorem LAdicSheaf.localCharSeries_adicFrobeniusMatrices (F : LAdicSheaf 
 
 /-- **The image of `L_{ℤ_ℓ}(X, F)` in `ℚ_ℓ⟦T⟧` is the L-function `L(X, F ⊗ ℚ_ℓ)` of Tag 03UX.** -/
 public theorem LAdicSheaf.map_adicLFunction_padic (F : LAdicSheaf B X ℓ)
-    (hF : ∀ n, PowExact ℓ (n + 1) (F.level n)) (f : X.obj ⟶ Spec (.of k))
+    (hF : ∀ n, CategoryTheory.Abelian.PowExact ℓ (n + 1) (F.level n)) (f : X.obj ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] :
     PowerSeries.map (algebraMap ℤ_[ℓ] ℚ_[ℓ]) (LAdicSheaf.adicLFunction B X ℓ F hF f) =
       LAdicSheaf.rationalLFunction B X ℓ F f := by
@@ -173,8 +173,8 @@ public theorem LAdicSheaf.map_adicLFunction_padic (F : LAdicSheaf B X ℓ)
 /-- In the compatible bases of the finite-level stalks, an endomorphism `a` of the geometric point
 acts on the level-`n` stalk by the reduction modulo `ℓⁿ⁺¹` of its matrix on the ℓ-adic stalk. -/
 public theorem LAdicSheaf.conj_finiteLevelStalkEnd (F : LAdicSheaf B X ℓ)
-    (hF : ∀ n, PowExact ℓ (n + 1) (F.level n)) {s : GeometricPoint X.obj}
-    (a : GeometricPoint.Hom s s) (n : ℕ) :
+    (hF : ∀ n, CategoryTheory.Abelian.PowExact ℓ (n + 1) (F.level n)) {s : AlgebraicGeometry.GeometricPoint X.obj}
+    (a : AlgebraicGeometry.GeometricPoint.Hom s s) (n : ℕ) :
     (LAdicSheaf.flatLevelBasis F s
         (fun n => LAdicSheaf.isPowExact_finiteLevelStalk F s n (hF n)) n).equivFun.conj
         (finiteLevelStalkEnd B X ℓ F a n).hom =
@@ -214,8 +214,8 @@ public theorem LAdicSheaf.conj_finiteLevelStalkEnd (F : LAdicSheaf B X ℓ)
 /-- The local factor of an endomorphism of the geometric point on the level-`n` stalk is the
 reduction modulo `ℓⁿ⁺¹` of its local factor on the ℓ-adic stalk. -/
 public theorem LAdicSheaf.charPowerSeries_finiteLevelStalkEnd (F : LAdicSheaf B X ℓ)
-    (hF : ∀ n, PowExact ℓ (n + 1) (F.level n)) {s : GeometricPoint X.obj}
-    (a : GeometricPoint.Hom s s) (n d : ℕ) :
+    (hF : ∀ n, CategoryTheory.Abelian.PowExact ℓ (n + 1) (F.level n)) {s : AlgebraicGeometry.GeometricPoint X.obj}
+    (a : AlgebraicGeometry.GeometricPoint.Hom s s) (n d : ℕ) :
     charPowerSeries (finiteLevelStalkEnd B X ℓ F a n).hom d =
       PowerSeries.map (PadicInt.toZModPow (n + 1))
         (charPowerSeries (LAdicSheaf.stalkEnd B X ℓ F a) d) := by
@@ -229,20 +229,20 @@ public theorem LAdicSheaf.charPowerSeries_finiteLevelStalkEnd (F : LAdicSheaf B 
 a closed point, has the local factor of `frobeniusPointHom` acting on the finite-level stalk of
 the bounded site: the two stalks are identified compatibly with the two actions. -/
 public theorem LAdicSheaf.charPowerSeries_frobeniusStalkEnd_level (F : LAdicSheaf B X ℓ)
-    (hF : ∀ n, PowExact ℓ (n + 1) (F.level n)) (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
+    (hF : ∀ n, CategoryTheory.Abelian.PowExact ℓ (n + 1) (F.level n)) (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
     (n : ℕ) (x : closedPoints X.obj) (d : ℕ) :
     haveI := finite_residueField f x.val x.property
     charPowerSeries (frobeniusStalkEnd B X (ZMod (ℓ ^ (n + 1))) (F.level n) f x) d =
       charPowerSeries (finiteLevelStalkEnd B X ℓ F (frobeniusPointHom X.obj x.val) n).hom d := by
   have := finite_residueField f x.val x.property
   let s := geometricPointAt X.obj x.val
-  let e := (sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) s).app (F.level n)
+  let e := (AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) s).app (F.level n)
   have hnat : e.inv ≫ frobeniusStalk (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1)))) X.obj x.val
-      ((SmallEtale.sheafEquiv B X.obj X.property
+      ((sheafEquiv B X.obj X.property
           (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).functor.obj
         (F.level n)) =
       finiteLevelStalkEnd B X ℓ F (frobeniusPointHom X.obj x.val) n ≫ e.inv := by
-    have h := NatTrans.congr_app (sheafEquivCompSheafFiberIso_inv_naturality.{u, u + 1, 0} B X
+    have h := NatTrans.congr_app (AlgebraicGeometry.sheafEquivCompSheafFiberIso_inv_naturality.{u, u + 1, 0} B X
       (ZMod (ℓ ^ (n + 1))) (frobeniusPointHom X.obj x.val)) (F.level n)
     simp only [NatTrans.comp_app, Functor.whiskerLeft_app] at h
     exact h
@@ -260,12 +260,12 @@ public theorem LAdicSheaf.charPowerSeries_frobeniusStalkEnd_level (F : LAdicShea
 `Fₙ`** (Tag 03UV), the Euler product of the local factors of the geometric Frobenius on the stalks
 of `Fₙ`. -/
 public theorem LAdicSheaf.map_adicLFunction_toZModPow (F : LAdicSheaf B X ℓ)
-    (hF : ∀ n, PowExact ℓ (n + 1) (F.level n)) (f : X.obj ⟶ Spec (.of k))
+    (hF : ∀ n, CategoryTheory.Abelian.PowExact ℓ (n + 1) (F.level n)) (f : X.obj ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] (n : ℕ)
-    (hfin : ∀ s : GeometricPoint X.obj, Module.Finite (ZMod (ℓ ^ (n + 1)))
-      ((etaleModuleStalkFunctor.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) s).obj (F.level n)))
-    (hproj : ∀ s : GeometricPoint X.obj, Module.Projective (ZMod (ℓ ^ (n + 1)))
-      ((etaleModuleStalkFunctor.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) s).obj (F.level n))) :
+    (hfin : ∀ s : AlgebraicGeometry.GeometricPoint X.obj, Module.Finite (ZMod (ℓ ^ (n + 1)))
+      ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) s).obj (F.level n)))
+    (hproj : ∀ s : AlgebraicGeometry.GeometricPoint X.obj, Module.Projective (ZMod (ℓ ^ (n + 1)))
+      ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) s).obj (F.level n))) :
     haveI := zmod_pow_succ_isLocalRing (ℓ := ℓ) n
     PowerSeries.map (PadicInt.toZModPow (n + 1)) (LAdicSheaf.adicLFunction B X ℓ F hF f) =
       lFunctionOfSheaf B X (ZMod (ℓ ^ (n + 1))) (F.level n) f hfin hproj := by

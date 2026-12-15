@@ -38,6 +38,7 @@ instance. The rings of `Ideal.localIntersectionMultiplicity_map_of_flat` live in
 * [Stacks Project, Tag 0AZR](https://stacks.math.columbia.edu/tag/0AZR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory IsLocalRing
@@ -48,7 +49,7 @@ universe u
 lengths of `Tor_i^A(A ⧸ I, A ⧸ J)` and of `Tor_i^A(A ⧸ J, A ⧸ I)` agree. -/
 theorem Ideal.localIntersectionMultiplicity_quotient_comm {A : Type u} [CommRing A]
     (I J : Ideal A) :
-    I.localIntersectionMultiplicity (A ⧸ J) = J.localIntersectionMultiplicity (A ⧸ I) := by
+    (localIntersectionMultiplicity I (A ⧸ J)) = (localIntersectionMultiplicity J (A ⧸ I)) := by
   refine tsum_congr fun i => ?_
   obtain ⟨e⟩ := tor_symm_canonically_iso A i
   rw [((e.app _).app _).toLinearEquiv.length_eq]
@@ -86,8 +87,8 @@ that of the modules `Tor_i^A(A ⧸ I, A ⧸ J)`. -/
 theorem Ideal.localIntersectionMultiplicity_map_of_flat {A B : Type} [CommRing A] [CommRing B]
     [IsLocalRing A] [IsLocalRing B] (f : A →+* B) (hf : f.Flat) [IsLocalHom f]
     (hm : (maximalIdeal A).map f = maximalIdeal B) (I J : Ideal A) :
-    (I.map f).localIntersectionMultiplicity (B ⧸ J.map f) =
-      I.localIntersectionMultiplicity (A ⧸ J) := by
+    (localIntersectionMultiplicity (I.map f) (B ⧸ J.map f)) =
+      (localIntersectionMultiplicity I (A ⧸ J)) := by
   let := f.toAlgebra
   have : Module.Flat A B := hf
   have : IsLocalHom (algebraMap A B) := ‹IsLocalHom f›
@@ -102,3 +103,4 @@ theorem Ideal.localIntersectionMultiplicity_map_of_flat {A B : Type} [CommRing A
     (IsLocalRing.length_baseChange_eq_of_map_maximalIdeal_eq hm _)
 
 end
+end Stacks

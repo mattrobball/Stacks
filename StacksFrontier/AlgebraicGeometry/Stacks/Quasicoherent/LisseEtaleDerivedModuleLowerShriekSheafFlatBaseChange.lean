@@ -26,12 +26,14 @@ quasi-coherent module with the flat base change property on `𝒳`.
 * [Stacks Project, Tag 07AV](https://stacks.math.columbia.edu/tag/07AV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedLowerShriek
 
 namespace AlgebraicGeometry.Stack.LisseEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -39,7 +41,7 @@ attribute [local instance] isContinuous_inclusion' isCocontinuous_inclusion'
   Stacks.hasSheafCompose_forget₂_commRingCat Stacks.essentiallySmall_over
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 /-- **Stacks 07B3, part (1).** Let `H` be a quasi-coherent module on the lisse-étale site of an
 algebraic stack `𝒳`. For every `p`, the cohomology sheaf `H^p(Lg_! H)` of the derived lower shriek
@@ -52,7 +54,7 @@ the flat base change property, the class `LQCoh^fbc` of Stacks 0762 read with th
 sheaves, for the actual derived lower shriek `Lg_!` of Stacks 07AS (2) at the universe of the \
 rings, with no hypothesis"]
 theorem isLocallyQuasicoherentWithSheafFlatBaseChange_homology_derivedModuleLowerShriek
-    (H : SheafOfModules.{u} (lisseEtaleModuleRing B S hS 𝒳)) (hH : H.IsQuasicoherentOnSite)
+    (H : SheafOfModules.{u} (lisseEtaleModuleRing B S hS 𝒳)) (hH : (Stacks.SheafOfModules.IsQuasicoherentOnSite H))
     (p : ℤ) :
     letI := abelianEtaleModules B S hS 𝒳
     letI := abelianLisseEtaleModules B S hS 𝒳
@@ -71,7 +73,7 @@ theorem isLocallyQuasicoherentWithSheafFlatBaseChange_homology_derivedModuleLowe
   let f := objectStackMap B S hS 𝒳 y.obj
   let U := 𝒳.val.val.p.obj y.obj
   let 𝒵 := schemeStack.{u, w} B S hS U
-  have hpres : ((lisseEtaleModuleInverseImage f y.property).obj H).IsPresentedByGlobalSections := by
+  have hpres : (Stacks.SheafOfModules.IsPresentedByGlobalSections ((lisseEtaleModuleInverseImage f y.property).obj H)) := by
     have := isContinuous_subsiteFunctor.{u, w} B S hS f y.property
     have := isCocontinuous_subsiteFunctor.{u, w} B S hS f y.property
     have := hasSheafify_inclusionTopology B S hS 𝒵
@@ -95,14 +97,14 @@ theorem isLocallyQuasicoherentWithSheafFlatBaseChange_homology_derivedModuleLowe
   have := hasSheafify_etaleAssociatedTopology B S hS 𝒵.val.val.p 𝒵.val.isFiberedInGroupoids
   have := wEqualsLocallyBijective_etaleAssociatedTopology B S hS 𝒵.val.val.p
     𝒵.val.isFiberedInGroupoids
-  have : @ObjectProperty.IsWeakSerreClass (SheafOfModules.{u}
+  have : @CategoryTheory.ObjectProperty.IsWeakSerreClass (SheafOfModules.{u}
       (SmallModel.targetRing (associatedTopology B S hS 𝒵.val.val.p (etaleTopology B))
         (associatedRingedTopos B S hS 𝒵.val.val.p 𝒵.val.isFiberedInGroupoids (etaleTopology B)
           (etaleTopology_le_topology B)).O)) _
       (abelianEtaleModules B S hS 𝒵)
       (fun F => IsLocallyQuasicoherentWithSheafFlatBaseChange.{u, u + 1, u, u} B E h S hS
         𝒵.val.val.p 𝒵.val.isFiberedInGroupoids F.val) :=
-    ObjectProperty.isWeakSerreClass_of_abelian _ _ _
+    CategoryTheory.ObjectProperty.isWeakSerreClass_of_abelian _ _ _
       (isWeakSerreClass_locallyQuasicoherentSheafFlatBaseChange B E h S hS
         𝒵.val.val.p 𝒵.val.isFiberedInGroupoids)
   have hF := ObjectProperty.prop_of_iso
@@ -119,3 +121,4 @@ theorem isLocallyQuasicoherentWithSheafFlatBaseChange_homology_derivedModuleLowe
 end AlgebraicGeometry.Stack.LisseEtale
 
 end
+end Stacks

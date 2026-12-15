@@ -68,7 +68,7 @@ theorem qcohFilteredColimitFinitePresentation_of_extension :
     QcohFilteredColimitFinitePresentation.{u} := by
   intro Z _ _ N hN
   have : N.IsQuasicoherent := hN
-  exact _root_.AlgebraicGeometry.exists_filtered_diagram_of_isFinitePresentation Z N
+  exact exists_filtered_diagram_of_isFinitePresentation Z N
 
 end Stacks.AlgebraicGeometry.ModuleLimits
 

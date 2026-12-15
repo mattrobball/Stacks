@@ -61,21 +61,21 @@ theorem injective_presheaf_map {Z : Scheme.{u}} {V W : Z.Opens} (hle : W ≤ V) 
 /-- **The surjection `Sym(ℱ) ⟶ Sym(ℱ)/ℐ` on sections over an open of `X`** is the map on
 sections of the closed immersion `𝐙(ℐ) ⟶ 𝐕(ℱ)` over the preimage of that open. -/
 theorem quotIncl_right_app (E : SheafOfModules.{u} X.ringCatSheaf) [E.IsQuasicoherent]
-    (J : (Scheme.Modules.vectorBundle X E).IdealSheafData) (U : X.Opens) :
+    (J : (AlgebraicGeometry.Scheme.Modules.vectorBundle X E).IdealSheafData) (U : X.Opens) :
     (pushforwardAlgebraMap (quotIncl E J)).right.hom.app (op U) =
-      J.subschemeι.app (Scheme.Modules.vectorBundleToBase X E ⁻¹ᵁ U) := by
+      J.subschemeι.app (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X E ⁻¹ᵁ U) := by
   rw [pushforwardAlgebraMap_app (quotIncl E J) U (preimage_le_preimage_preimage _ _)]
   exact Scheme.Hom.appLE_eq_app _
 
 /-- **The surjection `Sym(ℱ) ⟶ Sym(ℱ)/ℐ` is surjective on sections over an affine open.** -/
 theorem surjective_quotIncl_right_app (E : SheafOfModules.{u} X.ringCatSheaf)
-    [E.IsQuasicoherent] (J : (Scheme.Modules.vectorBundle X E).IdealSheafData) (U : X.Opens)
+    [E.IsQuasicoherent] (J : (AlgebraicGeometry.Scheme.Modules.vectorBundle X E).IdealSheafData) (U : X.Opens)
     (hU : IsAffineOpen U) :
     Function.Surjective ((pushforwardAlgebraMap (quotIncl E J)).right.hom.app (op U)).hom := by
-  have := Scheme.Modules.isAffineHom_vectorBundleToBase X E
-  have hV : IsAffineOpen (Scheme.Modules.vectorBundleToBase X E ⁻¹ᵁ U) := hU.preimage _
+  have := AlgebraicGeometry.Scheme.Modules.isAffineHom_vectorBundleToBase X E
+  have hV : IsAffineOpen (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X E ⁻¹ᵁ U) := hU.preimage _
   have hs := Scheme.Hom.app_surjective J.subschemeι
-    (Scheme.Modules.vectorBundleToBase X E ⁻¹ᵁ U) hV
+    (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X E ⁻¹ᵁ U) hV
   intro z
   obtain ⟨w, hw⟩ := hs z
   refine ⟨w, Eq.trans ?_ hw⟩
@@ -85,8 +85,8 @@ theorem surjective_quotIncl_right_app (E : SheafOfModules.{u} X.ringCatSheaf)
 stage of the system of modules, the surjection onto the smaller quotient followed by the
 transition morphism is the surjection onto the larger quotient. -/
 theorem quotIncl_comp_systemMap {E : SheafOfModules.{u} X.ringCatSheaf} [E.IsQuasicoherent]
-    {J J' : (Scheme.Modules.vectorBundle X E).IdealSheafData} (g : E ⟶ E) (hg : g = 𝟙 E)
-    (h : J ≤ J'.map (Scheme.Modules.vectorBundleMap X g).left) :
+    {J J' : (AlgebraicGeometry.Scheme.Modules.vectorBundle X E).IdealSheafData} (g : E ⟶ E) (hg : g = 𝟙 E)
+    (h : J ≤ J'.map (AlgebraicGeometry.Scheme.Modules.vectorBundleMap X g).left) :
     pushforwardAlgebraMap (quotIncl E J) ≫ symQuotientAlgebraMap E E g J J' h =
       pushforwardAlgebraMap (quotIncl E J') := by
   refine (pushforwardAlgebraMap_comp (symQuotientOverMap E E g J J' h)
@@ -95,12 +95,12 @@ theorem quotIncl_comp_systemMap {E : SheafOfModules.{u} X.ringCatSheaf} [E.IsQua
   change (symQuotientOverMap E E g J J' h).left ≫ J.subschemeι = J'.subschemeι
   refine (symQuotientOverMap_left_subschemeι E E g J J' h).trans ?_
   subst hg
-  rw [Scheme.Modules.vectorBundleMap_id, Over.id_left]
+  rw [AlgebraicGeometry.Scheme.Modules.vectorBundleMap_id, Over.id_left]
   exact Category.comp_id _
 
 
 /-- An isomorphism of algebra sheaves is injective on sections over an open. -/
-theorem injective_iso_right_app {A B : X.QuasicoherentAlgebra} (e : A ≅ B) (U : X.Opens) :
+theorem injective_iso_right_app {A B : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)} (e : A ≅ B) (U : X.Opens) :
     Function.Injective (e.hom.right.hom.app (op U)).hom :=
   injective_of_comp_eq_id _ (e.inv.right.hom.app (op U))
     (congrArg (fun k : A ⟶ A => k.right.hom.app (op U)) e.hom_inv_id)
@@ -117,11 +117,11 @@ theorem comp_app_apply_eq_of_eq_comp {A B C D : Stacks.RelativeSpec.AlgebraSheaf
 
 /-! ### Eventual injectivity -/
 
-variable (𝒜 : X.QuasicoherentAlgebra) [Stacks.RelativeSpec.AlgebraSheaf.IsQuasicoherent 𝒜]
+variable (𝒜 : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)) [Stacks.RelativeSpec.AlgebraSheaf.IsQuasicoherent 𝒜]
   {I : Type u} [PartialOrder I] {D : I ⥤ SheafOfModules.{u} X.ringCatSheaf}
   [∀ i, (D.obj i).IsQuasicoherent]
   (φ : D ⟶ (Functor.const I).obj
-    (Scheme.QuasicoherentAlgebra.underlyingModule 𝒜 : SheafOfModules.{u} X.ringCatSheaf))
+    (AlgebraicGeometry.Scheme.QuasicoherentAlgebra.underlyingModule 𝒜 : SheafOfModules.{u} X.ringCatSheaf))
 
 /-- The component of the cocone at an index, for the projections `pᵢ` and the identification
 `relativeSpecOverIso 𝒜`, unfolded: the factorisation of `pᵢ` through `𝐙(ℐ)` followed by that
@@ -139,7 +139,7 @@ theorem pushforwardAlgebraMap_proj_eq (U : X.Opens) (a : Index (proj 𝒜 φ))
     (hxy : ((coconeApp (proj 𝒜 φ) 𝒜 (relativeSpecOverIso 𝒜) a).right.hom.app (op U)).hom x =
       ((coconeApp (proj 𝒜 φ) 𝒜 (relativeSpecOverIso 𝒜) a).right.hom.app (op U)).hom y)
     (x' y' : (pushforwardAlgebra
-      (Scheme.Modules.vectorBundleOver X (F := D.obj a.idx)).hom).right.obj.obj (op U))
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleOver X (F := D.obj a.idx)).hom).right.obj.obj (op U))
     (hx' : ((pushforwardAlgebraMap
       (quotIncl (D.obj a.idx) a.ideal)).right.hom.app (op U)).hom x' = x)
     (hy' : ((pushforwardAlgebraMap
@@ -161,14 +161,14 @@ pushed-forward structure sheaves induced by `pᵢ` have the same image under the
 `pᵢ` over the preimage of `U` in `𝐕(ℱᵢ)`. -/
 theorem app_eq_of_pushforwardAlgebraMap_proj_eq (U : X.Opens) (i : I)
     (x' y' : (pushforwardAlgebra
-      (Scheme.Modules.vectorBundleOver X (F := D.obj i)).hom).right.obj.obj (op U))
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleOver X (F := D.obj i)).hom).right.obj.obj (op U))
     (hproj : ((pushforwardAlgebraMap (proj 𝒜 φ i)).right.hom.app (op U)).hom x' =
       ((pushforwardAlgebraMap (proj 𝒜 φ i)).right.hom.app (op U)).hom y') :
-    ((proj 𝒜 φ i).left.app (Scheme.Modules.vectorBundleToBase X (D.obj i) ⁻¹ᵁ U)).hom x' =
-      ((proj 𝒜 φ i).left.app (Scheme.Modules.vectorBundleToBase X (D.obj i) ⁻¹ᵁ U)).hom y' := by
+    ((proj 𝒜 φ i).left.app (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X (D.obj i) ⁻¹ᵁ U)).hom x' =
+      ((proj 𝒜 φ i).left.app (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X (D.obj i) ⁻¹ᵁ U)).hom y' := by
   have hle := preimage_le_preimage_preimage (proj 𝒜 φ i) U
   have hpre : (proj 𝒜 φ i).left ⁻¹ᵁ
-      (Scheme.Modules.vectorBundleToBase X (D.obj i) ⁻¹ᵁ U) =
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X (D.obj i) ⁻¹ᵁ U) =
       (relativeSpecOver 𝒜).hom ⁻¹ᵁ U :=
     congrArg (fun f => f ⁻¹ᵁ U) (Over.w (proj 𝒜 φ i))
   have hpfa := pushforwardAlgebraMap_app (proj 𝒜 φ i) U hle
@@ -180,51 +180,51 @@ theorem app_eq_of_pushforwardAlgebraMap_proj_eq (U : X.Opens) (i : I)
 type sheaf of ideals below the kernel of `pᵢ`**, over a quasi-compact quasi-separated `X` and an
 open whose preimage in `𝐕(ℱᵢ)` is affine. -/
 theorem exists_isFiniteType_le_sub_mem [CompactSpace ↥X] [QuasiSeparatedSpace ↥X] (U : X.Opens)
-    (i : I) (hV : IsAffineOpen (Scheme.Modules.vectorBundleToBase X (D.obj i) ⁻¹ᵁ U))
+    (i : I) (hV : IsAffineOpen (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X (D.obj i) ⁻¹ᵁ U))
     (x' y' : (pushforwardAlgebra
-      (Scheme.Modules.vectorBundleOver X (F := D.obj i)).hom).right.obj.obj (op U))
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleOver X (F := D.obj i)).hom).right.obj.obj (op U))
     (happ : ((proj 𝒜 φ i).left.app
-        (Scheme.Modules.vectorBundleToBase X (D.obj i) ⁻¹ᵁ U)).hom x' =
+        (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X (D.obj i) ⁻¹ᵁ U)).hom x' =
       ((proj 𝒜 φ i).left.app
-        (Scheme.Modules.vectorBundleToBase X (D.obj i) ⁻¹ᵁ U)).hom y') :
-    ∃ K : (Scheme.Modules.vectorBundle X (D.obj i)).IdealSheafData, K.IsFiniteType ∧
+        (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X (D.obj i) ⁻¹ᵁ U)).hom y') :
+    ∃ K : (AlgebraicGeometry.Scheme.Modules.vectorBundle X (D.obj i)).IdealSheafData, (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType K) ∧
       K ≤ (proj 𝒜 φ i).left.ker ∧ x' - y' ∈ K.ideal
-        ⟨Scheme.Modules.vectorBundleToBase X (D.obj i) ⁻¹ᵁ U, hV⟩ := by
+        ⟨AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X (D.obj i) ⁻¹ᵁ U, hV⟩ := by
   have hqcp := quasiCompact_proj_left 𝒜 φ i
   have hmem : x' - y' ∈ (proj 𝒜 φ i).left.ker.ideal
-      ⟨Scheme.Modules.vectorBundleToBase X (D.obj i) ⁻¹ᵁ U, hV⟩ := by
+      ⟨AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X (D.obj i) ⁻¹ᵁ U, hV⟩ := by
     rw [Scheme.Hom.ker_apply]
     refine RingHom.mem_ker.mpr ((map_sub _ x' y').trans ?_)
     exact (congrArg (fun z => z - ((proj 𝒜 φ i).left.app
-      (Scheme.Modules.vectorBundleToBase X (D.obj i) ⁻¹ᵁ U)).hom y') happ).trans (sub_self _)
-  have hcs : CompactSpace ↥(Scheme.Modules.vectorBundleOver X (F := D.obj i)).left :=
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X (D.obj i) ⁻¹ᵁ U)).hom y') happ).trans (sub_self _)
+  have hcs : CompactSpace ↥(AlgebraicGeometry.Scheme.Modules.vectorBundleOver X (F := D.obj i)).left :=
     compactSpace_vectorBundle (D.obj i)
-  have hqs : QuasiSeparatedSpace ↥(Scheme.Modules.vectorBundleOver X (F := D.obj i)).left :=
+  have hqs : QuasiSeparatedSpace ↥(AlgebraicGeometry.Scheme.Modules.vectorBundleOver X (F := D.obj i)).left :=
     quasiSeparatedSpace_vectorBundle (D.obj i)
   exact Stacks.FiniteTypeIdealSheaf.exists_isFiniteType_le_mem ((proj 𝒜 φ i).left.ker)
-    ⟨Scheme.Modules.vectorBundleToBase X (D.obj i) ⁻¹ᵁ U, hV⟩ (x' - y') hmem
+    ⟨AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X (D.obj i) ⁻¹ᵁ U, hV⟩ (x' - y') hmem
 
 /-- **Two sections of `Sym(ℱᵢ)` whose difference lies in `ℐ ⊔ 𝒦` have the same image in
 `Sym(ℱᵢ)/(ℐ ⊔ 𝒦)`.** -/
 theorem quotIncl_app_eq_of_sub_mem (U : X.Opens) (i : I)
-    (hV : IsAffineOpen (Scheme.Modules.vectorBundleToBase X (D.obj i) ⁻¹ᵁ U))
-    (J : (Scheme.Modules.vectorBundle X (D.obj i)).IdealSheafData)
+    (hV : IsAffineOpen (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X (D.obj i) ⁻¹ᵁ U))
+    (J : (AlgebraicGeometry.Scheme.Modules.vectorBundle X (D.obj i)).IdealSheafData)
     (x' y' : (pushforwardAlgebra
-      (Scheme.Modules.vectorBundleOver X (F := D.obj i)).hom).right.obj.obj (op U))
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleOver X (F := D.obj i)).hom).right.obj.obj (op U))
     (hmemb : x' - y' ∈ J.ideal
-      ⟨Scheme.Modules.vectorBundleToBase X (D.obj i) ⁻¹ᵁ U, hV⟩) :
+      ⟨AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X (D.obj i) ⁻¹ᵁ U, hV⟩) :
     ((pushforwardAlgebraMap (quotIncl (D.obj i) J)).right.hom.app (op U)).hom x' =
       ((pushforwardAlgebraMap (quotIncl (D.obj i) J)).right.hom.app (op U)).hom y' := by
   have hk := Scheme.Hom.ker_apply J.subschemeι
-    ⟨Scheme.Modules.vectorBundleToBase X (D.obj i) ⁻¹ᵁ U, hV⟩
+    ⟨AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X (D.obj i) ⁻¹ᵁ U, hV⟩
   rw [Scheme.IdealSheafData.ker_subschemeι] at hk
   have hz : (J.subschemeι.app
-      (Scheme.Modules.vectorBundleToBase X (D.obj i) ⁻¹ᵁ U)).hom (x' - y') = 0 :=
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X (D.obj i) ⁻¹ᵁ U)).hom (x' - y') = 0 :=
     RingHom.mem_ker.mp (hk ▸ hmemb)
   have hz' : (J.subschemeι.app
-        (Scheme.Modules.vectorBundleToBase X (D.obj i) ⁻¹ᵁ U)).hom x' =
+        (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X (D.obj i) ⁻¹ᵁ U)).hom x' =
       (J.subschemeι.app
-        (Scheme.Modules.vectorBundleToBase X (D.obj i) ⁻¹ᵁ U)).hom y' :=
+        (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X (D.obj i) ⁻¹ᵁ U)).hom y' :=
     sub_eq_zero.mp ((map_sub _ x' y').symm.trans hz)
   have e1 := quotIncl_right_app (D.obj i) J U
   exact (congrArg (fun k => (CommRingCat.Hom.hom k) x') e1).trans
@@ -242,8 +242,8 @@ theorem exists_map_eq_of_coconeApp_eq [CompactSpace ↥X] [QuasiSeparatedSpace �
     ∃ (b : Index (proj 𝒜 φ)) (h : a ≤ b),
       (((system (proj 𝒜 φ)).map (homOfLE h)).right.hom.app (op U)).hom x =
         (((system (proj 𝒜 φ)).map (homOfLE h)).right.hom.app (op U)).hom y := by
-  have haff := Scheme.Modules.isAffineHom_vectorBundleToBase X (D.obj a.idx)
-  have hV : IsAffineOpen (Scheme.Modules.vectorBundleToBase X (D.obj a.idx) ⁻¹ᵁ U) :=
+  have haff := AlgebraicGeometry.Scheme.Modules.isAffineHom_vectorBundleToBase X (D.obj a.idx)
+  have hV : IsAffineOpen (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X (D.obj a.idx) ⁻¹ᵁ U) :=
     hU.preimage _
   obtain ⟨x', hx'⟩ := surjective_quotIncl_right_app (D.obj a.idx) a.ideal U hU x
   obtain ⟨y', hy'⟩ := surjective_quotIncl_right_app (D.obj a.idx) a.ideal U hU y
@@ -259,7 +259,7 @@ theorem exists_map_eq_of_coconeApp_eq [CompactSpace ↥X] [QuasiSeparatedSpace �
     IndexLe.idx (proj 𝒜 φ) (leOfHom (homOfLE hab))
   have hbideal : a.ideal ≤ ((⟨a.idx, a.ideal ⊔ K, a.isFiniteType.sup hKft,
       sup_le a.le_ker hKle⟩ : Index (proj 𝒜 φ)).ideal).map
-        (Scheme.Modules.vectorBundleMap X (D.map (homOfLE hbidx))).left :=
+        (AlgebraicGeometry.Scheme.Modules.vectorBundleMap X (D.map (homOfLE hbidx))).left :=
     IndexLe.ideal (proj 𝒜 φ) (leOfHom (homOfLE hab))
   have hgid := (congrArg D.map (Subsingleton.elim (homOfLE hbidx) (𝟙 a.idx))).trans
     (D.map_id a.idx)

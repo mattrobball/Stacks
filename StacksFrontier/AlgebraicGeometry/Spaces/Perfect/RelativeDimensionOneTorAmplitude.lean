@@ -39,6 +39,7 @@ No declaration here carries a `stacks` attribute: these are steps of the proof o
 The derived categories are those of the standard model, fixed by `letI` inside the statements.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -48,22 +49,23 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 attribute [-instance] SheafOfModules.hasBinBiprod
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **`RΓ(U, Rf_*𝒪_X)` has Tor amplitude in `[0, 1]`** over `A = Γ(U, 𝒪)`, for `f : X ⟶ U` proper,
 flat, of finite presentation and of relative dimension at most one, `U` affine (Stacks 068V
 applied to the derived fibres). -/
 theorem
     hasTorAmplitudeCanonical_derivedSections_derivedModulePushforward_of_hasRelativeDimensionLE_one
-    (U : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    (U : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     {X : AlgebraicSpaces B S hS} (f : X ⟶ ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
     (hf : IsProper B S hS f.hom) (hfl : IsFlat B S hS f.hom)
     (hfp : IsFinitePresentation B S hS f.hom) (hd : HasRelativeDimensionLE 1 B S hS f.hom) :
@@ -103,7 +105,7 @@ theorem
 /-- **`Rf_*𝒪_X` has Tor amplitude in `[0, 1]`** for `f : X ⟶ Y` proper, flat, of finite
 presentation and of relative dimension at most one, with `Y` represented by an affine scheme. -/
 theorem hasTorAmplitude_derivedModulePushforward_structureModule_of_hasRelativeDimensionLE_one
-    (U : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    (U : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     {X : AlgebraicSpaces B S hS} (f : X ⟶ ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
     (hf : IsProper B S hS f.hom) (hfl : IsFlat B S hS f.hom)
     (hfp : IsFinitePresentation B S hS f.hom) (hd : HasRelativeDimensionLE 1 B S hS f.hom) :
@@ -138,7 +140,7 @@ theorem hasTorAmplitude_derivedModulePushforward_structureModule_of_hasRelativeD
 flat, of finite presentation and of relative dimension at most one, with `Y` represented by an
 affine scheme. -/
 theorem isZero_homology_derivedTensor_pushforward_structureModule_of_hasRelativeDimensionLE_one
-    (U : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    (U : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     {X : AlgebraicSpaces B S hS} (f : X ⟶ ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
     (hf : IsProper B S hS f.hom) (hfl : IsFlat B S hS f.hom)
     (hfp : IsFinitePresentation B S hS f.hom) (hd : HasRelativeDimensionLE 1 B S hS f.hom)
@@ -161,3 +163,4 @@ theorem isZero_homology_derivedTensor_pushforward_structureModule_of_hasRelative
 end AlgebraicGeometry.Space
 
 end
+end Stacks

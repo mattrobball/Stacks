@@ -28,6 +28,7 @@ completions over `A` is a morphism of rings with forms
 * [Stacks Project, Lemma 60.21.4, Tag 07LH](https://stacks.math.columbia.edu/tag/07LH)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -37,7 +38,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open DividedPowers
+open _root_.DividedPowers
 
 universe u
 
@@ -99,8 +100,8 @@ variable (p : ℕ) (A : Type u) [CommRing A]
 /-- **A divided power morphism of the completions as a morphism of rings with forms**, the forms
 being compared by `Crystalline.completedFormsMapOfCompletion`. -/
 abbrev Hom.ofCompletion
-    (φ : AdicCompletion (pAdicIdeal (A := B₁) p) B₁ →ₐ[A]
-      AdicCompletion (pAdicIdeal (A := B₂) p) B₂)
+    (φ : AdicCompletion (DividedPowers.pAdicIdeal (A := B₁) p) B₁ →ₐ[A]
+      AdicCompletion (DividedPowers.pAdicIdeal (A := B₂) p) B₂)
     (hφ : IsDPMorphism (completionDividedPowers p h₁ hp₁) (completionDividedPowers p h₂ hp₂)
       φ.toRingHom) :
     Hom (ofDividedPowers p A h₁) (ofDividedPowers p A h₂) where
@@ -112,20 +113,20 @@ abbrev Hom.ofCompletion
 
 /-- The ring map of `Crystalline.FormsData.Hom.ofCompletion` is the given morphism. -/
 @[simp] theorem Hom.ofCompletion_toRingHom
-    (φ : AdicCompletion (pAdicIdeal (A := B₁) p) B₁ →ₐ[A]
-      AdicCompletion (pAdicIdeal (A := B₂) p) B₂)
+    (φ : AdicCompletion (DividedPowers.pAdicIdeal (A := B₁) p) B₁ →ₐ[A]
+      AdicCompletion (DividedPowers.pAdicIdeal (A := B₂) p) B₂)
     (hφ : IsDPMorphism (completionDividedPowers p h₁ hp₁) (completionDividedPowers p h₂ hp₂)
       φ.toRingHom) :
     (Hom.ofCompletion p A h₁ hp₁ h₂ hp₂ φ hφ).toRingHom = φ.toRingHom := rfl
 
 /-- **Composites of morphisms of completions are morphisms of completions.** -/
 theorem Hom.ofCompletion_comp
-    (φ : AdicCompletion (pAdicIdeal (A := B₁) p) B₁ →ₐ[A]
-      AdicCompletion (pAdicIdeal (A := B₂) p) B₂)
+    (φ : AdicCompletion (DividedPowers.pAdicIdeal (A := B₁) p) B₁ →ₐ[A]
+      AdicCompletion (DividedPowers.pAdicIdeal (A := B₂) p) B₂)
     (hφ : IsDPMorphism (completionDividedPowers p h₁ hp₁) (completionDividedPowers p h₂ hp₂)
       φ.toRingHom)
-    (ψ : AdicCompletion (pAdicIdeal (A := B₂) p) B₂ →ₐ[A]
-      AdicCompletion (pAdicIdeal (A := B₃) p) B₃)
+    (ψ : AdicCompletion (DividedPowers.pAdicIdeal (A := B₂) p) B₂ →ₐ[A]
+      AdicCompletion (DividedPowers.pAdicIdeal (A := B₃) p) B₃)
     (hψ : IsDPMorphism (completionDividedPowers p h₂ hp₂) (completionDividedPowers p h₃ hp₃)
       ψ.toRingHom)
     (hψφ : IsDPMorphism (completionDividedPowers p h₁ hp₁) (completionDividedPowers p h₃ hp₃)
@@ -138,14 +139,14 @@ theorem Hom.ofCompletion_comp
 /-- **The identity of the completion is the identity morphism.** -/
 theorem Hom.ofCompletion_id
     (hid : IsDPMorphism (completionDividedPowers p h₁ hp₁) (completionDividedPowers p h₁ hp₁)
-      (AlgHom.id A (AdicCompletion (pAdicIdeal (A := B₁) p) B₁)).toRingHom) :
+      (AlgHom.id A (AdicCompletion (DividedPowers.pAdicIdeal (A := B₁) p) B₁)).toRingHom) :
     Hom.ofCompletion p A h₁ hp₁ h₁ hp₁ (AlgHom.id A _) hid = Hom.id _ :=
   Hom.ext rfl fun i ω ↦ completedFormsMapOfCompletion_id p A h₁ hp₁ hid i ω
 
 /-- Equal ring maps give equal morphisms. -/
 theorem Hom.ofCompletion_congr
-    {φ φ' : AdicCompletion (pAdicIdeal (A := B₁) p) B₁ →ₐ[A]
-      AdicCompletion (pAdicIdeal (A := B₂) p) B₂} (h : φ = φ')
+    {φ φ' : AdicCompletion (DividedPowers.pAdicIdeal (A := B₁) p) B₁ →ₐ[A]
+      AdicCompletion (DividedPowers.pAdicIdeal (A := B₂) p) B₂} (h : φ = φ')
     (hφ : IsDPMorphism (completionDividedPowers p h₁ hp₁) (completionDividedPowers p h₂ hp₂)
       φ.toRingHom)
     (hφ' : IsDPMorphism (completionDividedPowers p h₁ hp₁) (completionDividedPowers p h₂ hp₂)
@@ -157,8 +158,8 @@ theorem Hom.ofCompletion_congr
 /-- **The morphism of completions extending a morphism of the uncompleted rings compares the
 forms by the comparison along that morphism.** -/
 theorem Hom.ofCompletion_psi_eq
-    (φ : AdicCompletion (pAdicIdeal (A := B₁) p) B₁ →ₐ[A]
-      AdicCompletion (pAdicIdeal (A := B₂) p) B₂)
+    (φ : AdicCompletion (DividedPowers.pAdicIdeal (A := B₁) p) B₁ →ₐ[A]
+      AdicCompletion (DividedPowers.pAdicIdeal (A := B₂) p) B₂)
     (hφ : IsDPMorphism (completionDividedPowers p h₁ hp₁) (completionDividedPowers p h₂ hp₂)
       φ.toRingHom) (g : B₁ →ₐ[A] B₂) (hg : IsDPMorphism h₁ h₂ g.toRingHom)
     (hφg : ∀ b, φ (AdicCompletion.of _ B₁ b) = AdicCompletion.of _ B₂ (g b)) (i : ℕ)
@@ -169,16 +170,16 @@ theorem Hom.ofCompletion_psi_eq
 
 /-- **A composite of morphisms of completions equal to a third one.** -/
 theorem Hom.ofCompletion_comp_eq
-    {φ : AdicCompletion (pAdicIdeal (A := B₁) p) B₁ →ₐ[A]
-      AdicCompletion (pAdicIdeal (A := B₂) p) B₂}
+    {φ : AdicCompletion (DividedPowers.pAdicIdeal (A := B₁) p) B₁ →ₐ[A]
+      AdicCompletion (DividedPowers.pAdicIdeal (A := B₂) p) B₂}
     (hφ : IsDPMorphism (completionDividedPowers p h₁ hp₁) (completionDividedPowers p h₂ hp₂)
       φ.toRingHom)
-    {ψ : AdicCompletion (pAdicIdeal (A := B₂) p) B₂ →ₐ[A]
-      AdicCompletion (pAdicIdeal (A := B₃) p) B₃}
+    {ψ : AdicCompletion (DividedPowers.pAdicIdeal (A := B₂) p) B₂ →ₐ[A]
+      AdicCompletion (DividedPowers.pAdicIdeal (A := B₃) p) B₃}
     (hψ : IsDPMorphism (completionDividedPowers p h₂ hp₂) (completionDividedPowers p h₃ hp₃)
       ψ.toRingHom)
-    {χ : AdicCompletion (pAdicIdeal (A := B₁) p) B₁ →ₐ[A]
-      AdicCompletion (pAdicIdeal (A := B₃) p) B₃}
+    {χ : AdicCompletion (DividedPowers.pAdicIdeal (A := B₁) p) B₁ →ₐ[A]
+      AdicCompletion (DividedPowers.pAdicIdeal (A := B₃) p) B₃}
     (hχ : IsDPMorphism (completionDividedPowers p h₁ hp₁) (completionDividedPowers p h₃ hp₃)
       χ.toRingHom) (h : ψ.comp φ = χ) :
     (Hom.ofCompletion p A h₂ hp₂ h₃ hp₃ ψ hψ).comp (Hom.ofCompletion p A h₁ hp₁ h₂ hp₂ φ hφ) =
@@ -193,3 +194,4 @@ end FormsData
 end Crystalline
 
 end
+end Stacks

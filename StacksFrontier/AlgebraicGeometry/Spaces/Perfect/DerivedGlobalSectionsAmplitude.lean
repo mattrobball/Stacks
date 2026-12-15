@@ -36,18 +36,20 @@ one.
 * [Stacks Project, Tag 0CTM](https://stacks.math.columbia.edu/tag/0CTM)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
-  CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.ObjectProperty
+  _root_.CategoryTheory.Pretriangulated
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] etaleModulePullback_additive
@@ -84,7 +86,7 @@ theorem isLE_mapDerivedCategory_obj_of_exact {C D : Type*} [Category* C] [Abelia
   exact (F.map_isZero (hE i hi)).of_iso
     ((StacksDraft.DerivedCategoryHomology.mapDerivedCategoryHomologyIso F i).app E)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Square
 
@@ -163,7 +165,7 @@ that for every affine `Y` étale over `X` along `y`, every right derived functor
 every `E` in `𝓔_X` living in degrees `≤ c`, the object `G(R E)` lives in degrees `≤ c + N`.
 This is the induction principle of Stacks 08GP run with the relative Mayer–Vietoris triangle of
 Stacks 08JK (`AlgebraicGeometry.Space.isLE_obj_derivedPushforward_of_square`). -/
-theorem exists_isLE_derivedPushforward_of_affine (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_isLE_derivedPushforward_of_affine (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X Z : AlgebraicSpaces B S hS} (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj) (x : X ⟶ Z)
     {D : Type v} [Category.{w} D] [Abelian D] [HasDerivedCategory D]
@@ -270,3 +272,4 @@ end Induction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

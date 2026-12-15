@@ -39,15 +39,17 @@ deformations used in the proof of [Stacks Project, Tag 0D1K].
 * [Stacks Project, Tag 0D1K](https://stacks.math.columbia.edu/tag/0D1K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {W X Y Z : AlgebraicSpaces B S hS}
 
 /-- **The map `(u ≫ h)⁻¹𝒪_Y ⟶ u⁻¹𝒪_X`**: the inverse image along `u` of `h^♯`, read through
@@ -187,3 +189,4 @@ theorem inverseImageStructureSheafMap_inverseImage (u : W ⟶ X) (h : X ⟶ Y) (
 end AlgebraicGeometry.Space
 
 end
+end Stacks

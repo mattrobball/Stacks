@@ -299,18 +299,18 @@ end Sections
 
 section Canonical
 
-variable {X : Scheme.{u}} [IsNoetherian X] {I : X.IdealSheafData}
-  (hdual : HasDualizingComplexOnAffineCover X) (F : Stacks.Coherent.CoherentAdicSystems I)
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {I : X.IdealSheafData}
+  (hdual : AlgebraicGeometry.HasDualizingComplexOnAffineCover X) (F : Stacks.Coherent.CoherentAdicSystems I)
   {T T' : Set X} (hT : StableUnderSpecialization T) (hT' : StableUnderSpecialization T')
   (hTY : T ⊆ I.support) (hTT' : T' ⊆ T)
-  (himm : ∀ x x' : X, x ∈ I.support → IsImmediateSpecialization x x' → x' ∈ T' → x ∈ T)
+  (himm : ∀ x x' : X, x ∈ I.support → TopologicalSpace.IsImmediateSpecialization x x' → x' ∈ T' → x ∈ T)
 
 /-- The terms of the depth-one quotient system are annihilated by the same powers of `ℐ` as those
 of the coherent adic system. -/
 theorem idealPowerMultiple_improvedSystem_eq_bot (n : ℕ) :
     idealPowerMultiple I (n + 1) ((improvedSystem T hT F.obj).obj (op n)) = ⊥ := by
   have hq := isDepthOneQuotient_toImprovedSystem_app T hT F.obj (op n)
-  have : ((improvedSystem T hT F.obj).obj (op n)).IsCoherent := hq.1
+  have : (Root.SheafOfModules.IsCoherent ((improvedSystem T hT F.obj).obj (op n))) := hq.1
   have : (F.obj.obj (op n)).IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent _).1
   have : ((improvedSystem T hT F.obj).obj (op n)).IsQuasicoherent :=
@@ -334,10 +334,10 @@ public theorem idealPowerMultiple_canonicalImprovedSystem_eq_bot (n : ℕ) :
       ⊥ := by
   set S := canonicalDepthTwoImprovement hdual F hT hT' hTY himm
   have hq := isDepthOneQuotient_toImprovedSystem_app T hT F.obj (op n)
-  have : ((improvedSystem T hT F.obj).obj (op n)).IsCoherent := hq.1
+  have : (Root.SheafOfModules.IsCoherent ((improvedSystem T hT F.obj).obj (op n))) := hq.1
   have : ((improvedSystem T hT F.obj).obj (op n)).IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent _).1
-  have hc : _root_.SheafOfModules.IsCoherent.{u}
+  have hc : Root.SheafOfModules.IsCoherent.{u}
       ((canonicalImprovedSystem hdual F hT hT' hTY himm).obj (op n)) :=
     (S.extend_isDepthTwoExtension (op n)).1
   have : ((canonicalImprovedSystem hdual F hT hT' hTY himm).obj (op n)).IsQuasicoherent :=
@@ -355,8 +355,8 @@ along `T` which is an isomorphism on the stalks away from `T` is a monomorphism.
 public theorem mono_canonicalExtend (n : ℕᵒᵖ) :
     Mono ((canonicalDepthTwoImprovement hdual F hT hT' hTY himm).extend n) := by
   set S := canonicalDepthTwoImprovement hdual F hT hT' hTY himm
-  have : (S.term n).IsCoherent := (S.extend_isDepthTwoExtension n).1
-  exact mono_of_depthOneQuotient_source _ (isDepthOneQuotient_toImprovedSystem_app T hT F.obj n)
+  have : (Root.SheafOfModules.IsCoherent (S.term n)) := (S.extend_isDepthTwoExtension n).1
+  exact AlgebraicGeometry.mono_of_depthOneQuotient_source _ (isDepthOneQuotient_toImprovedSystem_app T hT F.obj n)
     (S.extend n) fun x hx => (ConcreteCategory.isIso_iff_bijective _).2
       (bijective_stalkMapLinear_canonicalExtend hdual F hT hT' hTY himm n x fun h => hx (hTT' h))
 

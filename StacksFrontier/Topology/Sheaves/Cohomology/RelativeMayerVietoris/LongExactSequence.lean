@@ -64,7 +64,7 @@ identified.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.AbsoluteMayerVietoris
   (evalBiprodIso evalBiprodIso_hom_lift evalBiprodIso_inv_desc)
 open Stacks.Cohomology.HigherDirectImage
@@ -232,7 +232,7 @@ public theorem pushforwardToCover_comp_toIntersection :
 module. -/
 public theorem pushforward_shortExact_on_injectives (hUV : U ⊔ V = ⊤)
     (I : SheafOfModules (structureSheafRing X)) (hI : Injective I) :
-    (NatTrans.appShortComplex (pushforwardToCover f U V)
+    (CategoryTheory.NatTrans.appShortComplex (pushforwardToCover f U V)
       (pushforwardToIntersection f U V)
       (pushforwardToCover_comp_toIntersection f U V) I).ShortExact := by
   let O := structureSheafRing X
@@ -289,7 +289,7 @@ public theorem pushforward_shortExact_on_injectives (hUV : U ⊔ V = ⊤)
     (Category.assoc mb.hom ev.inv _).trans
       ((congrArg (fun t => mb.hom ≫ t) h3).trans h4)
   have e : (S.map Gf) ≅
-      NatTrans.appShortComplex (pushforwardToCover f U V)
+      CategoryTheory.NatTrans.appShortComplex (pushforwardToCover f U V)
         (pushforwardToIntersection f U V)
         (pushforwardToCover_comp_toIntersection f U V) I :=
     ShortComplex.isoMk (Iso.refl _) α (Iso.refl _)
@@ -362,7 +362,7 @@ short complex of functors which is short exact on injectives. -/
 private theorem morphismPairExact_rightDerived_chain {A B : Type*} [Category A] [Category B]
     [Abelian A] [Abelian B] [HasInjectiveResolutions A] {F G H : A ⥤ B}
     [F.Additive] [G.Additive] [H.Additive] (i : F ⟶ G) (q : G ⟶ H) (hiq : i ≫ q = 0)
-    (hinj : ∀ X : A, Injective X → (NatTrans.appShortComplex i q hiq X).ShortExact)
+    (hinj : ∀ X : A, Injective X → (CategoryTheory.NatTrans.appShortComplex i q hiq X).ShortExact)
     (n : ℕ) (M : A) :
     MorphismPairExact ((NatTrans.rightDerived i n).app M) ((NatTrans.rightDerived q n).app M) ∧
       MorphismPairExact ((NatTrans.rightDerived q n).app M)
@@ -406,7 +406,7 @@ public theorem relativeMayerVietoris
   let q := pushforwardToIntersection f (immImage iU) (immImage iV)
   let hiq := pushforwardToCover_comp_toIntersection f (immImage iU) (immImage iV)
   have hinj : ∀ M : SheafOfModules (structureSheafRing X), Injective M →
-      (NatTrans.appShortComplex i q hiq M).ShortExact :=
+      (CategoryTheory.NatTrans.appShortComplex i q hiq M).ShortExact :=
     fun M hM =>
       pushforward_shortExact_on_injectives f (immImage iU) (immImage iV) hcover M hM
   let δ := CategoryTheory.rightDerivedDelta i q hiq hinj
@@ -415,7 +415,7 @@ public theorem relativeMayerVietoris
       (restrictedPushforwardOpen f (immImage iU) ⊞
         restrictedPushforwardOpen f (immImage iV)).rightDerived n ≅
           restrictedHigherDirectImage f iU n ⊞ restrictedHigherDirectImage f iV n :=
-    Functor.rightDerivedBiprodIso (restrictedPushforwardOpen f (immImage iU))
+    CategoryTheory.Functor.rightDerivedBiprodIso (restrictedPushforwardOpen f (immImage iU))
         (restrictedPushforwardOpen f (immImage iV)) n ≪≫
       biprod.mapIso (restrictedPushforwardRightDerivedIso f iU n)
         (restrictedPushforwardRightDerivedIso f iV n)
@@ -469,7 +469,7 @@ The relative Mayer--Vietoris sequence for the `ℤ`-indexed higher direct images
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -509,7 +509,7 @@ attribute [local instance 2000] CategoryTheory.Abelian.hasBinaryBiproducts
 below derived functor of pushforward and indexed by the integers. -/
 public noncomputable abbrev higherDirectImagePlus {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
     (n : ℤ) : SheafOfModules (structureSheafRing X) ⥤ SheafOfModules (structureSheafRing Y) :=
-  (modulePushforward f).rightDerivedPlus n
+  (CategoryTheory.Functor.rightDerivedPlus (modulePushforward f) n)
 
 /-- Integer-indexed higher direct image after restricting a module along an open immersion. -/
 public noncomputable abbrev restrictedHigherDirectImagePlus
@@ -727,7 +727,7 @@ maps.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.HigherDirectImage
 open Stacks.Cohomology.RestrictionCover
 
@@ -806,7 +806,7 @@ public noncomputable def coverRightDerivedIso (n : ℕ) :
     (restrictedPushforwardOpen f (immImage iU) ⊞
         restrictedPushforwardOpen f (immImage iV)).rightDerived n ≅
       restrictedHigherDirectImage f iU n ⊞ restrictedHigherDirectImage f iV n :=
-  Functor.rightDerivedBiprodIso (restrictedPushforwardOpen f (immImage iU))
+  CategoryTheory.Functor.rightDerivedBiprodIso (restrictedPushforwardOpen f (immImage iU))
       (restrictedPushforwardOpen f (immImage iV)) n ≪≫
     biprod.mapIso (restrictedPushforwardRightDerivedIso f iU n)
       (restrictedPushforwardRightDerivedIso f iV n)
@@ -928,7 +928,7 @@ public theorem relativeMayerVietorisSequence_toCover_zero_comp_fst :
         (relativeMayerVietorisSequence f iU iV iW cover intersection).toCover 0 ≫ biprod.fst =
       pushforwardCoverUnit f (immImage iU) ≫ restrictedPushforwardToZero f iU := by
   dsimp only [relativeMayerVietorisSequence, coverRightDerivedIso, Iso.trans_hom]
-  rw [Functor.rightDerivedBiprodIso_hom]
+  rw [CategoryTheory.Functor.rightDerivedBiprodIso_hom]
   simp only [Category.assoc, biprod.mapIso_hom, biprod.map_fst, biprod.lift_fst_assoc]
   rw [← NatTrans.rightDerived_comp_assoc, pushforwardToCover_comp_fst, ← Category.assoc,
     ← ModuleSheafCohomology.toRightDerivedZero_naturality_functor, Category.assoc,
@@ -940,7 +940,7 @@ public theorem relativeMayerVietorisSequence_toCover_zero_comp_snd :
         (relativeMayerVietorisSequence f iU iV iW cover intersection).toCover 0 ≫ biprod.snd =
       pushforwardCoverUnit f (immImage iV) ≫ restrictedPushforwardToZero f iV := by
   dsimp only [relativeMayerVietorisSequence, coverRightDerivedIso, Iso.trans_hom]
-  rw [Functor.rightDerivedBiprodIso_hom]
+  rw [CategoryTheory.Functor.rightDerivedBiprodIso_hom]
   simp only [Category.assoc, biprod.mapIso_hom, biprod.map_snd, biprod.lift_snd_assoc]
   rw [← NatTrans.rightDerived_comp_assoc, pushforwardToCover_comp_snd, ← Category.assoc,
     ← ModuleSheafCohomology.toRightDerivedZero_naturality_functor, Category.assoc,
@@ -967,7 +967,7 @@ public theorem relativeMayerVietorisSequence_toIntersection_zero :
       pushforwardToIntersection f (immImage iU) (immImage iV) ≫
         intersectionPushforwardToZero f iU iV iW cover intersection := by
   dsimp only [relativeMayerVietorisSequence, coverRightDerivedIso, Iso.trans_inv]
-  rw [Functor.rightDerivedBiprodIso_inv]
+  rw [CategoryTheory.Functor.rightDerivedBiprodIso_inv]
   refine biprod.hom_ext' _ _ ?_ ?_ <;>
   · simp only [Category.assoc, biprod.mapIso_inv, biprod.inl_map_assoc, biprod.inl_desc_assoc,
       biprod.inr_map_assoc, biprod.inr_desc_assoc]

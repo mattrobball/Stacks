@@ -57,13 +57,15 @@ It also verifies, for these coverings, the hypotheses of the Čech-vanishing cri
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (S : Scheme.{u})
+variable (S : AlgebraicGeometry.Scheme.{u})
 
 /-! ### Standard coverings in the small étale site -/
 
@@ -71,14 +73,14 @@ variable (S : Scheme.{u})
 target has affine total space and the family of schemes underlying it is a standard étale
 covering of that total space. -/
 public def IsSmallEtaleStandardCovering {U : S.Etale} (E : PreZeroHypercover.{v} U) : Prop :=
-  ∃ h : IsAffine U.left,
+  ∃ h : AlgebraicGeometry.IsAffine U.left,
     @IsStandardCovering .etale U.left h E.I₀ (fun i ↦ (E.X i).left) (fun i ↦ (E.f i).left)
 
 /-- The target of a small-étale-standard covering, and each of its members, has affine total
 space. -/
 public theorem IsSmallEtaleStandardCovering.isAffine {U : S.Etale}
     {E : PreZeroHypercover.{v} U} (h : IsSmallEtaleStandardCovering S E) :
-    IsAffine U.left ∧ ∀ i, IsAffine (E.X i).left := by
+    AlgebraicGeometry.IsAffine U.left ∧ ∀ i, AlgebraicGeometry.IsAffine (E.X i).left := by
   obtain ⟨hU, hstd⟩ := h
   let := hU
   exact ⟨hU, hstd.affine_source⟩
@@ -95,36 +97,36 @@ sieve of that object. -/
 @[sga "4 VII 1.2" "special case"]
 public theorem IsSmallEtaleStandardCovering.sieve₀_mem_smallEtaleTopology {U : S.Etale}
     (E : PreZeroHypercover.{v} U) (h : IsSmallEtaleStandardCovering S E) :
-    E.sieve₀ ∈ Scheme.smallEtaleTopology S U := by
+    E.sieve₀ ∈ AlgebraicGeometry.Scheme.smallEtaleTopology S U := by
   obtain ⟨hU, hstd⟩ := h
-  rw [PreZeroHypercover.sieve₀, Scheme.ofArrows_mem_smallEtaleTopology_iff]
+  rw [PreZeroHypercover.sieve₀, AlgebraicGeometry.Scheme.ofArrows_mem_smallEtaleTopology_iff]
   exact hstd.jointly_surjective
 
 /-- The family in the small étale site attached to a family of étale morphisms into the scheme
 underlying an object `U`: its members are the sources, étale over `S` through `U`. -/
-public def smallEtaleStandardHypercover {U : S.Etale} {I : Type v} {V : I → Scheme.{u}}
-    (g : ∀ i, V i ⟶ U.left) (hg : ∀ i, Etale (g i)) : PreZeroHypercover.{v} U where
+public def smallEtaleStandardHypercover {U : S.Etale} {I : Type v} {V : I → AlgebraicGeometry.Scheme.{u}}
+    (g : ∀ i, V i ⟶ U.left) (hg : ∀ i, AlgebraicGeometry.Etale (g i)) : PreZeroHypercover.{v} U where
   I₀ := I
-  X i := haveI := hg i; Scheme.Etale.mk (g i ≫ U.hom)
+  X i := haveI := hg i; AlgebraicGeometry.Scheme.Etale.mk (g i ≫ U.hom)
   f i := MorphismProperty.Over.homMk (g i)
 
 /-- The total space of the `i`-th member of `smallEtaleStandardHypercover S g hg` is `V i`. -/
 @[simp]
 public theorem smallEtaleStandardHypercover_X_left {U : S.Etale} {I : Type v}
-    {V : I → Scheme.{u}} (g : ∀ i, V i ⟶ U.left) (hg : ∀ i, Etale (g i)) (i : I) :
+    {V : I → AlgebraicGeometry.Scheme.{u}} (g : ∀ i, V i ⟶ U.left) (hg : ∀ i, AlgebraicGeometry.Etale (g i)) (i : I) :
     ((smallEtaleStandardHypercover S g hg).X i).left = V i := rfl
 
 /-- The morphism of schemes underlying the `i`-th map of `smallEtaleStandardHypercover S g hg`
 is `g i`. -/
 @[simp]
 public theorem smallEtaleStandardHypercover_f_left {U : S.Etale} {I : Type v}
-    {V : I → Scheme.{u}} (g : ∀ i, V i ⟶ U.left) (hg : ∀ i, Etale (g i)) (i : I) :
+    {V : I → AlgebraicGeometry.Scheme.{u}} (g : ∀ i, V i ⟶ U.left) (hg : ∀ i, AlgebraicGeometry.Etale (g i)) (i : I) :
     ((smallEtaleStandardHypercover S g hg).f i).left = g i := rfl
 
 /-- The family attached to a standard étale covering of the scheme underlying an object is a
 small-étale-standard covering. -/
 public theorem isSmallEtaleStandardCovering_smallEtaleStandardHypercover {U : S.Etale}
-    [hU : IsAffine U.left] {I : Type v} {V : I → Scheme.{u}} {g : ∀ i, V i ⟶ U.left}
+    [hU : AlgebraicGeometry.IsAffine U.left] {I : Type v} {V : I → AlgebraicGeometry.Scheme.{u}} {g : ∀ i, V i ⟶ U.left}
     (hg : IsStandardCovering .etale V g) :
     IsSmallEtaleStandardCovering S (smallEtaleStandardHypercover S g fun i ↦ hg.standard i) :=
   ⟨hU, hg⟩
@@ -132,14 +134,14 @@ public theorem isSmallEtaleStandardCovering_smallEtaleStandardHypercover {U : S.
 /-- Every covering sieve of an object of the small étale site with affine total space contains
 a small-étale-standard covering. -/
 public theorem exists_isSmallEtaleStandardCovering_sieve₀_le {U : S.Etale}
-    (hU : IsAffine U.left) {R : Sieve U} (hR : R ∈ Scheme.smallEtaleTopology S U) :
+    (hU : AlgebraicGeometry.IsAffine U.left) {R : Sieve U} (hR : R ∈ AlgebraicGeometry.Scheme.smallEtaleTopology S U) :
     ∃ E : PreZeroHypercover.{u} U, IsSmallEtaleStandardCovering S E ∧ E.sieve₀ ≤ R := by
   classical
   have := hU
-  have : MorphismProperty.RespectsIso (@Etale : MorphismProperty Scheme.{u}) :=
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  obtain ⟨𝒰, h𝒰, hp, hle⟩ := (Scheme.mem_smallGrothendieckTopology U R).mp hR
-  let : Category.{u} (MorphismProperty.Over (@Etale : MorphismProperty Scheme.{u}) ⊤ S) :=
+  obtain ⟨𝒰, h𝒰, hp, hle⟩ := (AlgebraicGeometry.Scheme.mem_smallGrothendieckTopology U R).mp hR
+  let : Category.{u} (MorphismProperty.Over (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊤ S) :=
     inferInstanceAs (Category S.Etale)
   obtain ⟨W, r, hW⟩ := exists_standardCovering_refinement .etale 𝒰.toPreZeroHypercover
     (by simpa [coveringMorphismProperty] using 𝒰.mem₀)
@@ -154,43 +156,43 @@ public theorem exists_isSmallEtaleStandardCovering_sieve₀_le {U : S.Etale}
   let Z : S.Etale := (𝒰.X (r.s₀ i)).asOverProp S (hp (r.s₀ i))
   let c : Z ⟶ U := (𝒰.f (r.s₀ i)).asOverProp S
   have hcR : R.arrows c := hle _ _ ⟨r.s₀ i⟩
-  have hw : r.h₀ i ≫ ((Scheme.Etale.forget S).obj Z).hom =
-      ((Scheme.Etale.forget S).obj (E.X i)).hom := by
+  have hw : r.h₀ i ≫ ((AlgebraicGeometry.Scheme.Etale.forget S).obj Z).hom =
+      ((AlgebraicGeometry.Scheme.Etale.forget S).obj (E.X i)).hom := by
     change r.h₀ i ≫ (𝒰.X (r.s₀ i) ↘ S) = W.f i ≫ U.hom
     rw [← comp_over (𝒰.f (r.s₀ i)) S, ← Category.assoc, hfac]
     rfl
-  let g : (Scheme.Etale.forget S).obj (E.X i) ⟶ (Scheme.Etale.forget S).obj Z :=
+  let g : (AlgebraicGeometry.Scheme.Etale.forget S).obj (E.X i) ⟶ (AlgebraicGeometry.Scheme.Etale.forget S).obj Z :=
     CategoryTheory.Over.homMk (r.h₀ i) hw
-  let a : E.X i ⟶ Z := (Scheme.Etale.forgetFullyFaithful S).preimage g
+  let a : E.X i ⟶ Z := (AlgebraicGeometry.Scheme.Etale.forgetFullyFaithful S).preimage g
   have haleft : a.left = r.h₀ i :=
-    congrArg (fun k ↦ k.left) ((Scheme.Etale.forgetFullyFaithful S).map_preimage g)
+    congrArg (fun k ↦ k.left) ((AlgebraicGeometry.Scheme.Etale.forgetFullyFaithful S).map_preimage g)
   have hleft : a.left ≫ 𝒰.f (r.s₀ i) = W.f i :=
     (congrArg (fun k ↦ k ≫ 𝒰.f (r.s₀ i)) haleft).trans hfac
   have heq : a ≫ c = E.f i :=
-    (Scheme.Etale.forget S).map_injective (CategoryTheory.Over.OverMorphism.ext hleft)
+    (AlgebraicGeometry.Scheme.Etale.forget S).map_injective (CategoryTheory.Over.OverMorphism.ext hleft)
   exact heq ▸ R.downward_closed hcR a
 
 /-! ### The data of the Čech-vanishing criterion -/
 
 /-- The objects of the small étale site with affine total space. -/
 public def smallEtaleAffineObjects : Set S.Etale :=
-  {U | IsAffine U.left}
+  {U | AlgebraicGeometry.IsAffine U.left}
 
 /-- Membership in `AlgebraicGeometry.smallEtaleAffineObjects` is affineness of the total
 space. -/
 public theorem mem_smallEtaleAffineObjects_iff (U : S.Etale) :
-    U ∈ smallEtaleAffineObjects S ↔ IsAffine U.left := Iff.rfl
+    U ∈ smallEtaleAffineObjects S ↔ AlgebraicGeometry.IsAffine U.left := Iff.rfl
 
 /-- The small-étale-standard coverings of an object of the small étale site, as coverings of
 its topology. -/
 public def smallEtaleStandardCoverings (U : S.Etale) :
-    Set { E : PreZeroHypercover.{u} U // E.sieve₀ ∈ Scheme.smallEtaleTopology S U } :=
+    Set { E : PreZeroHypercover.{u} U // E.sieve₀ ∈ AlgebraicGeometry.Scheme.smallEtaleTopology S U } :=
   {E | IsSmallEtaleStandardCovering S E.val}
 
 /-- The target of a small-étale-standard covering, and each of its members, is an object with
 affine total space. -/
 public theorem mem_smallEtaleAffineObjects_of_mem_smallEtaleStandardCoverings (U : S.Etale)
-    (E : { E : PreZeroHypercover.{u} U // E.sieve₀ ∈ Scheme.smallEtaleTopology S U })
+    (E : { E : PreZeroHypercover.{u} U // E.sieve₀ ∈ AlgebraicGeometry.Scheme.smallEtaleTopology S U })
     (hE : E ∈ smallEtaleStandardCoverings S U) :
     U ∈ smallEtaleAffineObjects S ∧ ∀ i, E.val.X i ∈ smallEtaleAffineObjects S :=
   IsSmallEtaleStandardCovering.isAffine S hE
@@ -205,37 +207,37 @@ public instance hasFiniteWidePullbacks_over : HasFiniteWidePullbacks (Over S) :=
 
 /-- The functor from the small étale site of `S` to all schemes, taking an object to the total
 space of its structure morphism. -/
-public abbrev smallEtaleToScheme : S.Etale ⥤ Scheme.{u} :=
-  Scheme.Etale.forget S ⋙ Over.forget S
+public abbrev smallEtaleToScheme : S.Etale ⥤ AlgebraicGeometry.Scheme.{u} :=
+  AlgebraicGeometry.Scheme.Etale.forget S ⋙ Over.forget S
 
 /-- An iterated fibre product, in the small étale site, of objects with affine total space over
 an object with affine total space again has affine total space. -/
-public theorem isAffine_left_piObj {U : S.Etale} (hU : IsAffine U.left)
-    (E : PreZeroHypercover.{u} U) (hX : ∀ i, IsAffine (E.X i).left) (p : ℕ)
+public theorem isAffine_left_piObj {U : S.Etale} (hU : AlgebraicGeometry.IsAffine U.left)
+    (E : PreZeroHypercover.{u} U) (hX : ∀ i, AlgebraicGeometry.IsAffine (E.X i).left) (p : ℕ)
     (i : Fin (p + 1) → E.I₀) :
-    IsAffine ((∏ᶜ (fun a ↦ Over.mk (E.f (i a)))).left).left := by
-  let u : S.Etale ⥤ Scheme.{u} := smallEtaleToScheme S
+    AlgebraicGeometry.IsAffine ((∏ᶜ (fun a ↦ Over.mk (E.f (i a)))).left).left := by
+  let u : S.Etale ⥤ AlgebraicGeometry.Scheme.{u} := smallEtaleToScheme S
   let A : Fin (p + 1) → Over U := fun a ↦ Over.mk (E.f (i a))
-  let : IsAffine (u.obj U) := hU
+  let : AlgebraicGeometry.IsAffine (u.obj U) := hU
   let : PreservesLimit (Discrete.functor A) (Over.post (X := U) u) :=
     Stacks.Sites.preservesLimit_fibreProducts_overPost u E
       (fun _ _ _ ↦ inferInstance) (fun _ _ _ ↦ inferInstance) p i
-  have hF : ∀ a, IsAffineHom ((Over.post (X := U) u).obj (A a)).hom := fun a ↦ by
-    let : IsAffine ((Over.post (X := U) u).obj (A a)).left := hX (i a)
-    exact isAffineHom_of_isAffine _
-  let : IsAffineHom (∏ᶜ (fun a ↦ (Over.post (X := U) u).obj (A a))).hom :=
+  have hF : ∀ a, AlgebraicGeometry.IsAffineHom ((Over.post (X := U) u).obj (A a)).hom := fun a ↦ by
+    let : AlgebraicGeometry.IsAffine ((Over.post (X := U) u).obj (A a)).left := hX (i a)
+    exact AlgebraicGeometry.isAffineHom_of_isAffine _
+  let : AlgebraicGeometry.IsAffineHom (∏ᶜ (fun a ↦ (Over.post (X := U) u).obj (A a))).hom :=
     isAffineHom_over_finiteProduct _ hF
-  have := isAffine_of_isAffineHom (∏ᶜ (fun a ↦ (Over.post (X := U) u).obj (A a))).hom
+  have := AlgebraicGeometry.isAffine_of_isAffineHom (∏ᶜ (fun a ↦ (Over.post (X := U) u).obj (A a))).hom
   have e : ((∏ᶜ (fun a ↦ Over.mk (E.f (i a)))).left).left ≅
       (∏ᶜ (fun a ↦ (Over.post (X := U) u).obj (A a))).left :=
     (Over.forget (u.obj U)).mapIso (PreservesProduct.iso (Over.post (X := U) u) A)
-  exact IsAffine.of_isIso e.hom
+  exact AlgebraicGeometry.IsAffine.of_isIso e.hom
 
 /-- The iterated fibre products of a small-étale-standard covering of an object of the small
 étale site exist. -/
 public theorem smallEtaleStandardCoverings_hasProducts :
     ∀ {U : S.Etale}
-      (E : { E : PreZeroHypercover.{u} U // E.sieve₀ ∈ Scheme.smallEtaleTopology S U }),
+      (E : { E : PreZeroHypercover.{u} U // E.sieve₀ ∈ AlgebraicGeometry.Scheme.smallEtaleTopology S U }),
       E ∈ smallEtaleStandardCoverings S U → ∀ (p : ℕ) (i : Fin (p + 1) → E.val.I₀),
         HasProduct (fun a ↦ Over.mk (E.val.f (i a))) :=
   fun _ _ _ _ ↦ inferInstance
@@ -244,17 +246,17 @@ public theorem smallEtaleStandardCoverings_hasProducts :
 small-étale-standard covering exist. -/
 public theorem smallEtaleStandardCoverings_hasImageProducts :
     ∀ {U : S.Etale}
-      (E : { E : PreZeroHypercover.{u} U // E.sieve₀ ∈ Scheme.smallEtaleTopology S U }),
+      (E : { E : PreZeroHypercover.{u} U // E.sieve₀ ∈ AlgebraicGeometry.Scheme.smallEtaleTopology S U }),
       E ∈ smallEtaleStandardCoverings S U → ∀ (p : ℕ)
-        (i : Fin (p + 1) → (E.val.map (Scheme.Etale.forget S)).I₀),
-        HasProduct (fun a ↦ Over.mk ((E.val.map (Scheme.Etale.forget S)).f (i a))) :=
+        (i : Fin (p + 1) → (E.val.map (AlgebraicGeometry.Scheme.Etale.forget S)).I₀),
+        HasProduct (fun a ↦ Over.mk ((E.val.map (AlgebraicGeometry.Scheme.Etale.forget S)).f (i a))) :=
   fun _ _ _ _ ↦ inferInstance
 
 /-- The target of a small-étale-standard covering, each of its members, and each of its iterated
 fibre products is an object with affine total space. -/
 public theorem smallEtaleStandardCoverings_covObjects :
     ∀ {U : S.Etale}
-      (E : { E : PreZeroHypercover.{u} U // E.sieve₀ ∈ Scheme.smallEtaleTopology S U })
+      (E : { E : PreZeroHypercover.{u} U // E.sieve₀ ∈ AlgebraicGeometry.Scheme.smallEtaleTopology S U })
       (hE : E ∈ smallEtaleStandardCoverings S U),
       U ∈ smallEtaleAffineObjects S ∧ (∀ i, E.val.X i ∈ smallEtaleAffineObjects S) ∧
         ∀ (p : ℕ) (i : Fin (p + 1) → E.val.I₀),
@@ -269,11 +271,12 @@ public theorem smallEtaleStandardCoverings_covObjects :
 /-- Every covering sieve of an object with affine total space of the small étale site contains a
 small-étale-standard covering. -/
 public theorem smallEtaleStandardCoverings_cofinal :
-    ∀ U ∈ smallEtaleAffineObjects S, ∀ R ∈ Scheme.smallEtaleTopology S U,
-      ∃ E : { E : PreZeroHypercover.{u} U // E.sieve₀ ∈ Scheme.smallEtaleTopology S U },
+    ∀ U ∈ smallEtaleAffineObjects S, ∀ R ∈ AlgebraicGeometry.Scheme.smallEtaleTopology S U,
+      ∃ E : { E : PreZeroHypercover.{u} U // E.sieve₀ ∈ AlgebraicGeometry.Scheme.smallEtaleTopology S U },
         E ∈ smallEtaleStandardCoverings S U ∧ E.val.sieve₀ ≤ R := by
   intro U hU R hR
   obtain ⟨E, hEstd, hER⟩ := exists_isSmallEtaleStandardCovering_sieve₀_le S hU hR
   exact ⟨⟨E, IsSmallEtaleStandardCovering.sieve₀_mem_smallEtaleTopology S E hEstd⟩, hEstd, hER⟩
 
 end AlgebraicGeometry
+end Stacks

@@ -75,9 +75,10 @@ Both of those inputs are already in the library; what is missing is the two redu
 * [Stacks Project, Tag 055R](https://stacks.math.columbia.edu/tag/055R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -102,17 +103,18 @@ theorem isClosed_sdiff_connectedComponentIn {α : Type*} [TopologicalSpace α] {
     isOpen_connectedComponent.isClosed_compl
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Every fibre of a morphism locally of finite type is a locally connected space: it is a
 locally Noetherian scheme. -/
-theorem locallyConnectedSpace_preimage_singleton {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (y : Y) :
+theorem locallyConnectedSpace_preimage_singleton {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (y : Y) :
     LocallyConnectedSpace ↥(f ⁻¹' {y} : Set X) := by
-  have h1 : LocallyOfFiniteType (f.fiberToSpecResidueField y) :=
-    MorphismProperty.of_isPullback (P := @LocallyOfFiniteType)
+  have h1 : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField y) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFiniteType)
       (IsPullback.of_hasPullback f (Y.fromSpecResidueField y)) inferInstance
-  have h2 : IsLocallyNoetherian (f.fiber y) :=
-    LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField y)
+  have h2 : AlgebraicGeometry.IsLocallyNoetherian (f.fiber y) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField y)
   have h3 : LocallyConnectedSpace (f.fiber y) :=
     (isLocallyNoetherianSpace_of_isLocallyNoetherian (f.fiber y)).locallyConnectedSpace _
   exact Homeomorph.locallyConnectedSpace (f.fiberHomeo y).symm
@@ -194,35 +196,35 @@ theorem isClosed_singleton_closedPoint :
 /-- Stacks 055J, read as a statement about subsets of the source: the part over the generic
 point of an open connected subset of a flat scheme over a discrete valuation ring with reduced
 closed fibre is connected. -/
-theorem isConnected_inter_preimage_bot_of_isConnected {X : Scheme.{u}} (f : X ⟶ Spec (.of R))
-    [Flat f] [IsReduced (f.fiber (IsLocalRing.closedPoint R))]
+theorem isConnected_inter_preimage_bot_of_isConnected {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R))
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsReduced (f.fiber (IsLocalRing.closedPoint R))]
     (W : Set X) (hWopen : IsOpen W) (hWconn : _root_.IsConnected W) :
     _root_.IsConnected (W ∩ f ⁻¹' {(⟨⊥, inferInstance⟩ : PrimeSpectrum R)}) := by
   let Wo : X.Opens := ⟨W, hWopen⟩
   have hWrange : Set.range ⇑Wo.ι = W := Wo.range_ι
   have hconn : ConnectedSpace ↥Wo.toScheme := isConnected_iff_connectedSpace.mp hWconn
-  have hred : IsReduced ((Wo.ι ≫ f).fiber (IsLocalRing.closedPoint R)) :=
+  have hred : AlgebraicGeometry.IsReduced ((Wo.ι ≫ f).fiber (IsLocalRing.closedPoint R)) :=
     isReduced_fiber_opens_ι_comp Wo f _
   have hgen := connectedSpace_fiber_bot_of_isReduced_fiber_closedPoint (Wo.ι ≫ f)
   have hc := isConnected_range
     (f := ⇑((Wo.ι ≫ f).fiberι (⟨⊥, inferInstance⟩ : PrimeSpectrum R) ≫ Wo.ι))
-    (Scheme.Hom.continuous _)
+    (AlgebraicGeometry.Scheme.Hom.continuous _)
   have h1 : Set.range ⇑((Wo.ι ≫ f).fiberι (⟨⊥, inferInstance⟩ : PrimeSpectrum R))
       = (Wo.ι ≫ f) ⁻¹' {(⟨⊥, inferInstance⟩ : PrimeSpectrum R)} :=
-    Scheme.Hom.range_fiberι _ _
+    AlgebraicGeometry.Scheme.Hom.range_fiberι _ _
   have heq : Set.range ⇑((Wo.ι ≫ f).fiberι (⟨⊥, inferInstance⟩ : PrimeSpectrum R) ≫ Wo.ι)
       = W ∩ f ⁻¹' {(⟨⊥, inferInstance⟩ : PrimeSpectrum R)} := by
     ext x
-    simp only [Set.mem_range, Set.mem_inter_iff, Set.mem_preimage, Scheme.Hom.comp_apply]
+    simp only [Set.mem_range, Set.mem_inter_iff, Set.mem_preimage, AlgebraicGeometry.Scheme.Hom.comp_apply]
     constructor
     · rintro ⟨z, rfl⟩
       refine ⟨hWrange ▸ Set.mem_range_self _, ?_⟩
-      simpa [Scheme.Hom.comp_apply] using h1.subset (Set.mem_range_self z)
+      simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using h1.subset (Set.mem_range_self z)
     · rintro ⟨hxW, hx⟩
       obtain ⟨w, hw⟩ : x ∈ Set.range ⇑Wo.ι := by rwa [hWrange]
       have hmem : w ∈ (Wo.ι ≫ f) ⁻¹' {(⟨⊥, inferInstance⟩ : PrimeSpectrum R)} := by
         change (Wo.ι ≫ f) w = _
-        rw [Scheme.Hom.comp_apply, hw]
+        rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hw]
         exact hx
       rw [← h1] at hmem
       obtain ⟨z, hz⟩ := hmem
@@ -231,12 +233,12 @@ theorem isConnected_inter_preimage_bot_of_isConnected {X : Scheme.{u}} (f : X �
 
 /-- The component, through a point `x` of the closed fibre, of the complement of the part of the
 closed fibre missed by the component of `x` is open. -/
-private theorem isOpen_connectedComponentIn_compl_sdiff_closedFibre {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of R)) [LocallyOfFiniteType f] {x : X}
+private theorem isOpen_connectedComponentIn_compl_sdiff_closedFibre {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.LocallyOfFiniteType f] {x : X}
     (hx : x ∈ (f ⁻¹' {IsLocalRing.closedPoint R} : Set X)) :
     IsOpen (connectedComponentIn ((f ⁻¹' {IsLocalRing.closedPoint R} \
       connectedComponentIn (f ⁻¹' {IsLocalRing.closedPoint R}) x)ᶜ) x) := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have : LocallyConnectedSpace ↥X :=
     (isLocallyNoetherianSpace_of_isLocallyNoetherian X).locallyConnectedSpace _
   have : LocallyConnectedSpace ↥(f ⁻¹' {IsLocalRing.closedPoint R} : Set X) :=
@@ -249,17 +251,17 @@ private theorem isOpen_connectedComponentIn_compl_sdiff_closedFibre {X : Scheme.
 components of fibres meeting the section is the connected component, through the section, of the
 complement of the part of the closed fibre that the section's component misses. -/
 theorem locus_eq_connectedComponentIn_of_isDiscreteValuationRing
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) (sec : Spec (.of R) ⟶ X)
-    (hsec : sec ≫ f = 𝟙 _) [Flat f] [LocallyOfFiniteType f]
-    [IsReduced (f.fiber (IsLocalRing.closedPoint R))] :
-    ConnectedAlongSection.locus ⟨X, Spec (.of R), f, sec, hsec⟩ =
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R)) (sec : AlgebraicGeometry.Spec (.of R) ⟶ X)
+    (hsec : sec ≫ f = 𝟙 _) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFiniteType f]
+    [AlgebraicGeometry.IsReduced (f.fiber (IsLocalRing.closedPoint R))] :
+    ConnectedAlongSection.locus ⟨X, AlgebraicGeometry.Spec (.of R), f, sec, hsec⟩ =
       connectedComponentIn
         ((f ⁻¹' {IsLocalRing.closedPoint R} \
           connectedComponentIn (f ⁻¹' {IsLocalRing.closedPoint R})
             (sec (IsLocalRing.closedPoint R)))ᶜ)
         (sec (IsLocalRing.closedPoint R)) := by
   have hsm : sec (IsLocalRing.closedPoint R) ∈ (f ⁻¹' {IsLocalRing.closedPoint R} : Set X) :=
-    ConnectedAlongSection.section_mem_preimage ⟨X, Spec (.of R), f, sec, hsec⟩ _
+    ConnectedAlongSection.section_mem_preimage ⟨X, AlgebraicGeometry.Spec (.of R), f, sec, hsec⟩ _
   have hscmU : sec (IsLocalRing.closedPoint R) ∈
       ((f ⁻¹' {IsLocalRing.closedPoint R} \
         connectedComponentIn (f ⁻¹' {IsLocalRing.closedPoint R})
@@ -276,7 +278,7 @@ theorem locus_eq_connectedComponentIn_of_isDiscreteValuationRing
     exact absurd (hx.symm.trans hxm) (genericPoint_ne_closedPoint (R := R))
   rw [ConnectedAlongSection.locus_eq_iUnion_connectedComponentIn]
   refine ConnectedAlongSection.locus_eq_of_two_point_base ⇑f ⇑sec
-    (fun q => congrArg (fun g : Spec (.of R) ⟶ Spec (.of R) => g q) hsec)
+    (fun q => congrArg (fun g : AlgebraicGeometry.Spec (.of R) ⟶ AlgebraicGeometry.Spec (.of R) => g q) hsec)
     (⟨⊥, inferInstance⟩ : PrimeSpectrum R) (IsLocalRing.closedPoint R)
     primeSpectrum_eq_bot_or_closedPoint _ _ ?_ hUe rfl ?_
     (isConnected_inter_preimage_bot_of_isConnected f _
@@ -290,7 +292,7 @@ theorem locus_eq_connectedComponentIn_of_isDiscreteValuationRing
     rintro x ⟨q, rfl⟩
     rcases primeSpectrum_eq_bot_or_closedPoint q with rfl | rfl
     · exact hUe (ConnectedAlongSection.section_mem_preimage
-        ⟨X, Spec (.of R), f, sec, hsec⟩ _)
+        ⟨X, AlgebraicGeometry.Spec (.of R), f, sec, hsec⟩ _)
     · exact hscmU
 
 /-- **Stacks 055R over a discrete valuation ring base.** The locus `X⁰` of connected components
@@ -300,13 +302,13 @@ of the source that pass from a general base to this one are not proved here. -/
 @[stacks 055R "the case of a discrete valuation ring base; the source's reduction to this case,
 and hence the statement for a general base, is not proved here", ega "IV 15.6.5" "DVR base"]
 theorem isOpen_locus_of_isDiscreteValuationRing
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) (sec : Spec (.of R) ⟶ X)
-    (hsec : sec ≫ f = 𝟙 _) [Flat f] [LocallyOfFiniteType f]
-    [IsReduced (f.fiber (IsLocalRing.closedPoint R))] :
-    IsOpen (ConnectedAlongSection.locus ⟨X, Spec (.of R), f, sec, hsec⟩) := by
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R)) (sec : AlgebraicGeometry.Spec (.of R) ⟶ X)
+    (hsec : sec ≫ f = 𝟙 _) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFiniteType f]
+    [AlgebraicGeometry.IsReduced (f.fiber (IsLocalRing.closedPoint R))] :
+    IsOpen (ConnectedAlongSection.locus ⟨X, AlgebraicGeometry.Spec (.of R), f, sec, hsec⟩) := by
   rw [locus_eq_connectedComponentIn_of_isDiscreteValuationRing f sec hsec]
   exact isOpen_connectedComponentIn_compl_sdiff_closedFibre f
-    (ConnectedAlongSection.section_mem_preimage ⟨X, Spec (.of R), f, sec, hsec⟩ _)
+    (ConnectedAlongSection.section_mem_preimage ⟨X, AlgebraicGeometry.Spec (.of R), f, sec, hsec⟩ _)
 
 /-- Over a discrete valuation ring base the locus `X⁰` is stable under generalization: if a
 point of `X⁰` is a specialization of `x`, then `x` lies in `X⁰` too. This is the form in which
@@ -314,11 +316,11 @@ the source's topological reduction of Stacks 055Q to the discrete valuation ring
 this case: it is applied to the base change of `f` along a morphism `Spec R ⟶ Y` out of the
 discrete valuation ring supplied by Stacks 054F for a specialization in `X`. -/
 theorem stableUnderGeneralization_locus_of_isDiscreteValuationRing
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) (sec : Spec (.of R) ⟶ X)
-    (hsec : sec ≫ f = 𝟙 _) [Flat f] [LocallyOfFiniteType f]
-    [IsReduced (f.fiber (IsLocalRing.closedPoint R))] :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R)) (sec : AlgebraicGeometry.Spec (.of R) ⟶ X)
+    (hsec : sec ≫ f = 𝟙 _) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFiniteType f]
+    [AlgebraicGeometry.IsReduced (f.fiber (IsLocalRing.closedPoint R))] :
     StableUnderGeneralization
-      (ConnectedAlongSection.locus ⟨X, Spec (.of R), f, sec, hsec⟩) :=
+      (ConnectedAlongSection.locus ⟨X, AlgebraicGeometry.Spec (.of R), f, sec, hsec⟩) :=
   (isOpen_locus_of_isDiscreteValuationRing f sec hsec).stableUnderGeneralization
 
 /-- **Stacks 055Q over a discrete valuation ring base.** The locus `X⁰` is a neighbourhood of
@@ -326,16 +328,17 @@ every point of the connected component of the closed fibre containing the sectio
 @[stacks 055Q "the case of a discrete valuation ring base; the source's reduction to this case,
 and hence the statement for a general base, is not proved here", ega "IV 15.6.5" "DVR base"]
 theorem locus_mem_nhds_of_isDiscreteValuationRing
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) (sec : Spec (.of R) ⟶ X)
-    (hsec : sec ≫ f = 𝟙 _) [Flat f] [LocallyOfFiniteType f]
-    [IsReduced (f.fiber (IsLocalRing.closedPoint R))]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R)) (sec : AlgebraicGeometry.Spec (.of R) ⟶ X)
+    (hsec : sec ≫ f = 𝟙 _) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFiniteType f]
+    [AlgebraicGeometry.IsReduced (f.fiber (IsLocalRing.closedPoint R))]
     {x : X} (hx : x ∈ connectedComponentIn (f ⁻¹' {IsLocalRing.closedPoint R} : Set X)
       (sec (IsLocalRing.closedPoint R))) :
-    ConnectedAlongSection.locus ⟨X, Spec (.of R), f, sec, hsec⟩ ∈ nhds x := by
+    ConnectedAlongSection.locus ⟨X, AlgebraicGeometry.Spec (.of R), f, sec, hsec⟩ ∈ nhds x := by
   refine (isOpen_locus_of_isDiscreteValuationRing f sec hsec).mem_nhds ?_
   exact ((ConnectedAlongSection.locus_inter_preimage
-    ⟨X, Spec (.of R), f, sec, hsec⟩ (IsLocalRing.closedPoint R)).symm.subset hx).1
+    ⟨X, AlgebraicGeometry.Spec (.of R), f, sec, hsec⟩ (IsLocalRing.closedPoint R)).symm.subset hx).1
 
 end AlgebraicGeometry
 
 end
+end Stacks

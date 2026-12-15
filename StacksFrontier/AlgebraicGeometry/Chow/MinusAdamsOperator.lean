@@ -108,18 +108,20 @@ geometric content, `f^*(ℰ^∨) ≅ (f^*ℰ)^∨`, is `pullbackDualSheafIso`, t
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open Stacks.FiniteLocallyFree Stacks.SheafOfModules.TensorStalkRingedSpace
 
 universe u
 
 namespace AlgebraicGeometry.VectorBundleKZero
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules.OnSpace
 
 attribute [local instance] Stacks.SheafOfModules.OnSpace.monoidal
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-- The dual `ℰ^∨ = SheafHom(ℰ, 𝒪_X)` of a sheaf of modules on a scheme is the dual formed over
 the underlying ringed space: the two constructions are definitionally equal. -/
@@ -310,7 +312,7 @@ noncomputable def dualRingHom (h₁ : DualPreservesFiniteLocallyFree X)
 /-- **The minus-one Adams operation, granted the two properties of duality.** There is a ring
 endomorphism `ψ^{-1}` of `K₀(Vect(X))` which sends the class of a finite locally free module to
 the class of its dual. -/
-theorem exists_dualRingHom (X : Scheme.{u}) (h₁ : DualPreservesFiniteLocallyFree X)
+theorem exists_dualRingHom (X : AlgebraicGeometry.Scheme.{u}) (h₁ : DualPreservesFiniteLocallyFree X)
     (h₂ : DualShortExact X) :
     ∃ ψ : VectorBundleKZero X →+* VectorBundleKZero X,
       ∀ M : X.Modules, IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M →
@@ -320,7 +322,7 @@ theorem exists_dualRingHom (X : Scheme.{u}) (h₁ : DualPreservesFiniteLocallyFr
 /-- **Duality preserves finite local freeness.** The dual of a finite locally free module on `X`
 is finite locally free. -/
 @[ega "IV 16.5.8" "dual-local-freeness", ega "IV 18.5.1" "partial"]
-theorem dualPreservesFiniteLocallyFree (X : Scheme.{u}) :
+theorem dualPreservesFiniteLocallyFree (X : AlgebraicGeometry.Scheme.{u}) :
     DualPreservesFiniteLocallyFree X := by
   intro M hM
   let _ := hM
@@ -334,7 +336,7 @@ theorem dualPreservesFiniteLocallyFree (X : Scheme.{u}) :
 /-- **The minus-one Adams operation, granted that duality is exact.** If duality is exact on
 short exact sequences of finite locally free modules, there is a ring endomorphism `ψ^{-1}` of
 `K₀(Vect(X))` sending the class of a finite locally free module to the class of its dual. -/
-theorem exists_dualRingHom_of_dualShortExact (X : Scheme.{u}) (h₂ : DualShortExact X) :
+theorem exists_dualRingHom_of_dualShortExact (X : AlgebraicGeometry.Scheme.{u}) (h₂ : DualShortExact X) :
     ∃ ψ : VectorBundleKZero X →+* VectorBundleKZero X,
       ∀ M : X.Modules, IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M →
         ψ (classOf X M) = classOf X (dualSheaf X.toRingedSpace M) :=
@@ -343,7 +345,7 @@ theorem exists_dualRingHom_of_dualShortExact (X : Scheme.{u}) (h₂ : DualShortE
 /-- **Duality is exact on short exact sequences of finite locally free modules.** A short exact
 sequence `0 → ℰ → ℱ → 𝒢 → 0` of finite locally free modules on `X` gives rise to a short exact
 sequence `0 → 𝒢^∨ → ℱ^∨ → ℰ^∨ → 0`. -/
-theorem dualShortExact (X : Scheme.{u}) : DualShortExact X := by
+theorem dualShortExact (X : AlgebraicGeometry.Scheme.{u}) : DualShortExact X := by
   intro E F G f g w hE hF hG hmono hepi hex
   obtain ⟨w', hSE⟩ := Stacks.AlgebraicGeometry.ReflexiveModules.exists_dualSheaf_shortExact
     f g w hmono hepi hex hE hF hG
@@ -356,11 +358,11 @@ section Pullback
 
 /-- **The pullback of a finite locally free module is finite locally free**, at the spelling of
 finite local freeness that `K₀(Vect(X))` is built over. -/
-theorem isFiniteLocallyFree_pullback {Y : Scheme.{u}} (f : Y ⟶ X) (M : X.Modules)
+theorem isFiniteLocallyFree_pullback {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (M : X.Modules)
     (hM : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M) :
-    IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) ((Scheme.Modules.pullback f).obj M) :=
+    IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M) :=
   @Stacks.StalkFreeBridge.finiteLocallyFree_isFiniteLocallyFree Y
-    ((Scheme.Modules.pullback f).obj M)
+    ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M)
     (Stacks.Chow.isFiniteLocallyFree_pullback f M
       (@Stacks.StalkFreeBridge.isFiniteLocallyFree_of_finiteLocallyFree X M hM))
 
@@ -372,22 +374,22 @@ internal-Hom base-change comparison of Tag 0GMX. -/
   ega "III 7.7.9" "(i)",
   ega "IV 18.5.1" "base change of the dual",
   sga "3 I 4.6.5" "Case F′ = O_S"]
-noncomputable def pullbackDualSheafIso {Y : Scheme.{u}} (f : Y ⟶ X) (M : X.Modules)
+noncomputable def pullbackDualSheafIso {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (M : X.Modules)
     (hM : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M) :
-    (Scheme.Modules.pullback f).obj (dualSheaf X.toRingedSpace M) ≅
-      dualSheaf Y.toRingedSpace ((Scheme.Modules.pullback f).obj M) :=
+    (AlgebraicGeometry.Scheme.Modules.pullback f).obj (dualSheaf X.toRingedSpace M) ≅
+      dualSheaf Y.toRingedSpace ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M) :=
   @asIso _ _ _ _ (Stacks.Chow.pullbackDualMap f M) (Stacks.Chow.pullbackDualMap_isIso f M
     (@Stacks.StalkFreeBridge.isFiniteLocallyFree_of_finiteLocallyFree X M hM))
 
 /-- **The minus-one Adams operation is compatible with pullback.** Let `f : Y ⟶ X` be a morphism
 of schemes and let `p` be a ring homomorphism `K₀(Vect(X)) → K₀(Vect(Y))` sending the class of a
 finite locally free module `ℰ` to the class of `f^*ℰ`. Then duality commutes with `p`. -/
-theorem dualAddHom_pullback {Y : Scheme.{u}} (f : Y ⟶ X)
+theorem dualAddHom_pullback {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     (h₁ : DualPreservesFiniteLocallyFree X) (h₂ : DualShortExact X)
     (k₁ : DualPreservesFiniteLocallyFree Y) (k₂ : DualShortExact Y)
     (p : VectorBundleKZero X →+* VectorBundleKZero Y)
     (hp : ∀ M : X.Modules, IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M →
-      p (classOf X M) = classOf Y ((Scheme.Modules.pullback f).obj M))
+      p (classOf X M) = classOf Y ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M))
     (a : VectorBundleKZero X) :
     dualAddHom k₁ k₂ (p a) = p (dualAddHom h₁ h₂ a) := by
   have hcomp : (dualAddHom k₁ k₂).comp (p : VectorBundleKZero X →+ VectorBundleKZero Y) =
@@ -408,13 +410,13 @@ commutes with duality along any ring map `p : K₀(Vect(X)) → K₀(Vect(Y))` s
 finite locally free module `ℰ` to the class of `f^*ℰ`, for a morphism `f : Y ⟶ X`. -/
 @[stacks 0FV8 "the ring map, its values on finite locally free modules and its compatibility \
   with pullback", sga "6 VIII 3.4" "more general"]
-theorem exists_minusOneAdamsOperator (X : Scheme.{u}) :
+theorem exists_minusOneAdamsOperator (X : AlgebraicGeometry.Scheme.{u}) :
     ∃ ψ : VectorBundleKZero X →+* VectorBundleKZero X,
       (∀ M : X.Modules, IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M →
           ψ (classOf X M) = classOf X (dualSheaf X.toRingedSpace M)) ∧
-        ∀ (Y : Scheme.{u}) (f : Y ⟶ X) (p : VectorBundleKZero X →+* VectorBundleKZero Y),
+        ∀ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ X) (p : VectorBundleKZero X →+* VectorBundleKZero Y),
           (∀ M : X.Modules, IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M →
-              p (classOf X M) = classOf Y ((Scheme.Modules.pullback f).obj M)) →
+              p (classOf X M) = classOf Y ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M)) →
             ∀ a : VectorBundleKZero X,
               dualAddHom (dualPreservesFiniteLocallyFree Y) (dualShortExact Y) (p a) = p (ψ a) :=
   ⟨dualRingHom (dualPreservesFiniteLocallyFree X) (dualShortExact X),
@@ -423,3 +425,4 @@ theorem exists_minusOneAdamsOperator (X : Scheme.{u}) :
       (dualShortExact X) (dualPreservesFiniteLocallyFree _) (dualShortExact _) p hp a⟩
 
 end AlgebraicGeometry.VectorBundleKZero
+end Stacks

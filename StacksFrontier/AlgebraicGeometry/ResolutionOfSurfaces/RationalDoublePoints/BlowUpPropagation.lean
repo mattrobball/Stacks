@@ -33,13 +33,15 @@ of a Situation 0BGC.
 * [Stacks Project, Tag 0BG7](https://stacks.math.columbia.edu/tag/0BG7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace RationalDoublePointSituation
 
@@ -125,3 +127,4 @@ end RationalDoublePointSituation
 end AlgebraicGeometry
 
 end
+end Stacks

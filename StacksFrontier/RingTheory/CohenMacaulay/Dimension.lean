@@ -169,11 +169,11 @@ only if `M/xM` is, Cohen-Macaulayness of a module `N` being the equality
   hypothesis of Stacks 0BUS; the two differ by unfolding a definition. It is not spelled as \
   the existence of an `M`-regular sequence of length `dim Supp(M)`, which needs Stacks \
   090R(2) to be the same condition."]
-public theorem depth_eq_supportDim_iff_quotSMulTop {R : Type*} [CommRing R] [IsNoetherianRing R]
+public theorem _root_.Stacks.Module.depth_eq_supportDim_iff_quotSMulTop {R : Type*} [CommRing R] [IsNoetherianRing R]
     [IsLocalRing R] {M : Type*} [AddCommGroup M] [Module R M] [Module.Finite R M] {x : R}
     (hx : x ∈ IsLocalRing.maximalIdeal R) (hreg : IsSMulRegular M x) :
-    (depth R (IsLocalRing.maximalIdeal R) M : WithBot ℕ∞) = supportDim R M ↔
-      (depth R (IsLocalRing.maximalIdeal R) (QuotSMulTop x M) : WithBot ℕ∞) =
+    (Stacks.Module.depth R (IsLocalRing.maximalIdeal R) M : WithBot ℕ∞) = supportDim R M ↔
+      (Stacks.Module.depth R (IsLocalRing.maximalIdeal R) (QuotSMulTop x M) : WithBot ℕ∞) =
         supportDim R (QuotSMulTop x M) :=
           by exact Stacks.CohenMacaulay.QuotientByRegular.solution hx hreg
 
@@ -382,10 +382,10 @@ In particular `M` has no embedded associated primes: since `Ass(M) ⊆ Supp(M)`,
   ega "0 16.5.4",
   ega "IV 15.4.1" "local form",
   ega "IV 7.2.1.1" "more general"]
-public theorem ringKrullDim_quotient_eq_supportDim_and_minimal_support_of_mem_associatedPrimes
+public theorem _root_.Stacks.Module.ringKrullDim_quotient_eq_supportDim_and_minimal_support_of_mem_associatedPrimes
     {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R] {M : Type*} [AddCommGroup M]
     [Module R M] [Module.Finite R M]
-    (hCM : (depth R (IsLocalRing.maximalIdeal R) M : WithBot ℕ∞) = supportDim R M)
+    (hCM : (Stacks.Module.depth R (IsLocalRing.maximalIdeal R) M : WithBot ℕ∞) = supportDim R M)
     {p : PrimeSpectrum R} (hp : p.asIdeal ∈ associatedPrimes R M) :
     ringKrullDim (R ⧸ p.asIdeal) = supportDim R M ∧ Minimal (· ∈ support R M) p :=
     by exact Stacks.CohenMacaulay.MinimalAssociated.solution hCM hp
@@ -465,7 +465,7 @@ coincide by Stacks 0BUS and 02CE, so nothing is lost.
 -/
 namespace Stacks.CohenMacaulay.ChainsFullSupport
 
-open Ideal IsLocalRing Module PrimeSpectrum
+open Ideal IsLocalRing _root_.Module _root_.PrimeSpectrum _root_.IsLocalRing.PrimeSpectrum
 
 /-- **Prime avoidance.** An ideal that is contained in none of finitely many prime ideals
 contains an element lying in none of them. -/
@@ -743,9 +743,9 @@ at a minimal prime and ending at a maximal ideal — has length `dim(R)`. -/
 maximal chain of primes is a `RelSeries` for the covering relation `⋖` on `PrimeSpectrum R` whose
 head is minimal and whose last is maximal. See the module docstring.",
   ega "IV 15.4.1" "special case"]
-public theorem Module.IsMaximalCohenMacaulay.length_eq_ringKrullDim_of_support_eq_univ
+public theorem _root_.Stacks.Module.IsMaximalCohenMacaulay.length_eq_ringKrullDim_of_support_eq_univ
     {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R] {M : Type*} [AddCommGroup M]
-    [Module R M] [Module.Finite R M] (hM : Module.IsMaximalCohenMacaulay R M)
+    [Module R M] [Module.Finite R M] (hM : Stacks.Module.IsMaximalCohenMacaulay R M)
     (hsupp : Module.support R M = Set.univ)
     (s : RelSeries {(p, q) : PrimeSpectrum R × PrimeSpectrum R | p ⋖ q})
     (hmin : IsMin s.head) (hmax : IsMax s.last) :
@@ -894,9 +894,9 @@ the maximal ideal — has length `dim(R)`. -/
 of primes is a `RelSeries` for the covering relation `⋖` on `PrimeSpectrum R` whose head is
 minimal and whose last is maximal; the source's name `d` for `dim R` is dropped. See the module
 docstring.", ega "IV 15.4.1" "special case"]
-public theorem Module.IsMaximalCohenMacaulay.length_eq_ringKrullDim
+public theorem _root_.Stacks.Module.IsMaximalCohenMacaulay.length_eq_ringKrullDim
     {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
-    (hR : Module.IsMaximalCohenMacaulay R R)
+    (hR : Stacks.Module.IsMaximalCohenMacaulay R R)
     (s : RelSeries {(p, q) : PrimeSpectrum R × PrimeSpectrum R | p ⋖ q})
     (hmin : IsMin s.head) (hmax : IsMax s.last) :
     (s.length : WithBot ℕ∞) = ringKrullDim R :=
@@ -1022,7 +1022,7 @@ end Ring
 then every prime `𝔭` of `R` satisfies `dim(R) = height(𝔭) + dim(R/𝔭)`. -/
 public theorem solution {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R] {M : Type*}
     [AddCommGroup M] [Module R M] [Module.Finite R M] (hM : Module.IsMaximalCohenMacaulay R M)
-    (hsupp : Module.support R M = Set.univ) (p : Ideal R) [p.IsPrime] :
+    (hsupp : Module.support R M = Set.univ) (p : _root_.Ideal R) [p.IsPrime] :
     ringKrullDim R = p.height + ringKrullDim (R ⧸ p) := by
   have := FiniteDimensionalOrder.wellFoundedLT (PrimeSpectrum R)
   have := FiniteDimensionalOrder.wellFoundedGT (PrimeSpectrum R)
@@ -1151,9 +1151,9 @@ written as the height of `𝔭`. -/
 `dim(R_𝔭)` is written `𝔭.height`. See the module docstring.",
   ega "0 16.5.11",
   ega "0 16.5.10" "(ii), Supp M = Spec A", ega "IV 15.4.1" "special case"]
-public theorem ringKrullDim_eq_height_add_ringKrullDim_quotient_of_support_eq_univ
+public theorem _root_.Stacks.Module.IsMaximalCohenMacaulay.ringKrullDim_eq_height_add_ringKrullDim_quotient_of_support_eq_univ
     {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R] {M : Type*} [AddCommGroup M]
-    [Module R M] [Module.Finite R M] (hM : Module.IsMaximalCohenMacaulay R M)
+    [Module R M] [Module.Finite R M] (hM : Stacks.Module.IsMaximalCohenMacaulay R M)
     (hsupp : Module.support R M = Set.univ) (p : Ideal R) [p.IsPrime] :
     ringKrullDim R = p.height + ringKrullDim (R ⧸ p) :=
     by exact Stacks.CohenMacaulay.SupportDimFormula.solution (M := M) hM hsupp p
@@ -1299,9 +1299,9 @@ i.e. `depth_𝔪(R) = dim R` (Definition 00N8); `dim(R_𝔭)` is written `𝔭.h
   ega "0 16.5.11" "case M = R",
   ega "0 16.5.10" "(ii) for M = A",
   ega "IV 15.4.1" "special case"]
-public theorem Module.IsMaximalCohenMacaulay.ringKrullDim_eq_height_add_ringKrullDim_quotient
+public theorem _root_.Stacks.Module.IsMaximalCohenMacaulay.ringKrullDim_eq_height_add_ringKrullDim_quotient
     {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
-    (hR : Module.IsMaximalCohenMacaulay R R) (p : Ideal R) [p.IsPrime] :
+    (hR : Stacks.Module.IsMaximalCohenMacaulay R R) (p : Ideal R) [p.IsPrime] :
     ringKrullDim R = p.height + ringKrullDim (R ⧸ p) :=
       by exact Stacks.CohenMacaulay.DimensionFormula.solution hR p
 

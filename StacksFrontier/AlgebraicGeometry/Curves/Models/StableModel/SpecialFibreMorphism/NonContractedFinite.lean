@@ -29,14 +29,16 @@ for some invertible `L`: an ample module has positive degree on every one-dimens
 * [Stacks Project, Tag 02OH](https://stacks.math.columbia.edu/tag/02OH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Topology
+open _root_.CategoryTheory _root_.Topology
 open Stacks.AlgebraicGeometry.ComponentDegrees Stacks.AlgebraicGeometry.BirationalCurveFinite
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- **A proper morphism out of a scheme of dimension at most one which maps no one-dimensional
 irreducible component to a point is finite.** Each fibre is `T1`: if `a ⤳ b` are distinct points
@@ -44,10 +46,10 @@ of a fibre over `y`, then `a` is the generic point of a one-dimensional componen
 closed point (a non-closed `b` would be the generic point of a component inside the closure of
 `a`, hence equal to `a`), so `y = f b` is closed and `f` maps the closure of `a` to `y`. A `T1`
 scheme has dimension at most zero, and a proper morphism with zero-dimensional fibres is finite. -/
-theorem isFinite_of_forall_genericPointsOne_exists_ne {X' X : Scheme.{u}} (f : X' ⟶ X)
-    [IsProper f] (hdim : topologicalKrullDim X' ≤ 1)
+theorem isFinite_of_forall_genericPointsOne_exists_ne {X' X : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ X)
+    [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim X' ≤ 1)
     (hnc : ∀ ξ ∈ genericPointsOne X', ∃ z ∈ closure ({ξ} : Set X'), f.base z ≠ f.base ξ) :
-    IsFinite f := by
+    AlgebraicGeometry.IsFinite f := by
   refine isFinite_of_isProper_of_forall_topologicalKrullDim_fiber_le_zero f fun y => ?_
   have hT1 : T1Space (f.base ⁻¹' {y}) := by
     rw [t1Space_iff_specializes_imp_eq]
@@ -87,14 +89,14 @@ scheme proper of dimension at most one over a field. Let `g : X' ⟶ Spec k` be 
 mapped a one-dimensional component `E` of `X'` to a point, `L₀|_E ≅ (f|_E)^*L` would be trivial,
 of degree zero; but an ample module has positive degree on `E` ([Stacks, Tag 0B5Y]). So
 `isFinite_of_forall_genericPointsOne_exists_ne` applies. -/
-theorem isFinite_of_pullback_iso_of_isAmple (k : Type u) [Field k] {X' X : Scheme.{u}}
-    (g : X' ⟶ Spec (.of k)) [IsProper g] (hdim : topologicalKrullDim X' ≤ 1)
-    (f : X' ⟶ X) [IsProper f] (L : X.Modules)
+theorem isFinite_of_pullback_iso_of_isAmple (k : Type u) [Field k] {X' X : AlgebraicGeometry.Scheme.{u}}
+    (g : X' ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g] (hdim : topologicalKrullDim X' ≤ 1)
+    (f : X' ⟶ X) [AlgebraicGeometry.IsProper f] (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (L₀ : X'.Modules)
     [SheafOfModules.IsInvertible X'.presheaf X'.ringCatSheaf.property L₀]
-    (hL₀ : Scheme.Modules.IsAmple X' L₀) (e : (Scheme.Modules.pullback f).obj L ≅ L₀) :
-    IsFinite f := by
-  refine f.isFinite_of_forall_genericPointsOne_exists_ne hdim fun ξ hξ => ?_
+    (hL₀ : Scheme.Modules.IsAmple X' L₀) (e : (AlgebraicGeometry.Scheme.Modules.pullback f).obj L ≅ L₀) :
+    AlgebraicGeometry.IsFinite f := by
+  refine (Hom.isFinite_of_forall_genericPointsOne_exists_ne f hdim) fun ξ hξ => ?_
   by_contra hcon'
   have hcon : ∀ z ∈ closure ({ξ} : Set X'), f.base z = f.base ξ := fun z hz =>
     by_contra fun h => hcon' ⟨z, hz, h⟩
@@ -105,15 +107,16 @@ theorem isFinite_of_pullback_iso_of_isAmple (k : Type u) [Field k] {X' X : Schem
   have hpos := invertibleCurveDegree_reducedComponent_pos_of_isAmple k g hdim L₀ hL₀ ξ'
   have hmem : ∀ w, ι.base w ∈ closure ({ξ} : Set X') := fun w => by
     have hw : ι.base w ∈ Set.range ι.base := ⟨w, rfl⟩
-    rw [Scheme.IdealSheafData.range_subschemeι] at hw
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι] at hw
     exact hw
   have hzero := invertibleCurveDegree_pullback_eq_zero_of_forall_eq k (ι ≫ g) hdimE (ι ≫ f) L
     (f.base ξ) fun w => hcon _ (hmem w)
-  let e' : (Scheme.Modules.pullback (ι ≫ f)).obj L ≅ (Scheme.Modules.pullback ι).obj L₀ :=
-    ((Scheme.Modules.pullbackComp ι f).app L).symm ≪≫ (Scheme.Modules.pullback ι).mapIso e
+  let e' : (AlgebraicGeometry.Scheme.Modules.pullback (ι ≫ f)).obj L ≅ (AlgebraicGeometry.Scheme.Modules.pullback ι).obj L₀ :=
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp ι f).app L).symm ≪≫ (AlgebraicGeometry.Scheme.Modules.pullback ι).mapIso e
   rw [invertibleCurveDegree_eq_of_iso k (ι ≫ g) hdimE e'] at hzero
   exact hpos.ne' hzero
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

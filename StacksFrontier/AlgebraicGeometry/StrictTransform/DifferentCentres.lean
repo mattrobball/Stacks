@@ -111,19 +111,19 @@ restriction of `F` to `U` has no nonzero sections supported in the inverse image
 the converse direction of
 `AlgebraicGeometry.Scheme.Modules.supportedSections_eq_zero_of_restrict`, read at the top open of
 `U`. -/
-public theorem supportedSections_eq_zero_of_restrict_open (G : X.Modules) (Z : Set X)
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.supportedSections_eq_zero_of_restrict_open (G : X.Modules) (Z : Set X)
     (U : X.Opens)
     (h : ∀ (U' : U.toScheme.Opens) (t : Γ(G.restrict U.ι, U')),
-      t ∈ (supportedSectionsSubmodule (U.ι.base ⁻¹' Z)
+      t ∈ (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule (U.ι.base ⁻¹' Z)
         (G.restrict U.ι)).toSubmodule.obj (op U') → t = 0)
-    (s : Γ(G, U)) (hs : s ∈ (supportedSectionsSubmodule Z G).toSubmodule.obj (op U)) :
+    (s : Γ(G, U)) (hs : s ∈ (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule Z G).toSubmodule.obj (op U)) :
     s = 0 := by
   have himg : U.ι ''ᵁ (⊤ : U.toScheme.Opens) = U := Scheme.Opens.ι_image_top U
-  replace hs := (mem_supportedSectionsSubmodule_iff Z G U s).mp hs
+  replace hs := (Stacks.AlgebraicGeometry.Scheme.Modules.mem_supportedSectionsSubmodule_iff Z G U s).mp hs
   have hmem : G.presheaf.map (eqToHom himg).op s ∈
-      (supportedSectionsSubmodule (U.ι.base ⁻¹' Z)
+      (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule (U.ι.base ⁻¹' Z)
         (G.restrict U.ι)).toSubmodule.obj (op (⊤ : U.toScheme.Opens)) := by
-    refine (mem_supportedSectionsSubmodule_iff (U.ι.base ⁻¹' Z) (G.restrict U.ι) ⊤ _).mpr ?_
+    refine (Stacks.AlgebraicGeometry.Scheme.Modules.mem_supportedSectionsSubmodule_iff (U.ι.base ⁻¹' Z) (G.restrict U.ι) ⊤ _).mpr ?_
     intro x hx hxZ
     have hxImg : U.ι.base x ∈ U.ι ''ᵁ (⊤ : U.toScheme.Opens) := ⟨x, trivial, rfl⟩
     have h0 := ConcreteCategory.congr_hom (germ_restrictStalkNatIso_hom_app U.ι x G hx)
@@ -144,18 +144,18 @@ public theorem supportedSections_eq_zero_of_restrict_open (G : X.Modules) (Z : S
 
 /-- Over an open `U` on which `p` is an open immersion, the restriction of `p^* F` to `U` has no
 nonzero sections supported in the inverse image of a subset in which `F` has none. -/
-public theorem supportedSections_restrict_pullback_eq_zero {Y : Scheme.{u}} (p : X ⟶ Y)
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.supportedSections_restrict_pullback_eq_zero {Y : Scheme.{u}} (p : X ⟶ Y)
     (Z : Set Y) (F : Y.Modules)
     (hF : ∀ (U : Y.Opens) (s : Γ(F, U)),
-      s ∈ (supportedSectionsSubmodule Z F).toSubmodule.obj (op U) → s = 0)
+      s ∈ (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule Z F).toSubmodule.obj (op U) → s = 0)
     (U : X.Opens) [IsOpenImmersion (U.ι ≫ p)]
     (U' : U.toScheme.Opens) (t : Γ(((Scheme.Modules.pullback p).obj F).restrict U.ι, U'))
-    (ht : t ∈ (supportedSectionsSubmodule (U.ι.base ⁻¹' (p.base ⁻¹' Z))
+    (ht : t ∈ (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule (U.ι.base ⁻¹' (p.base ⁻¹' Z))
       (((Scheme.Modules.pullback p).obj F).restrict U.ι)).toSubmodule.obj (op U')) : t = 0 := by
   have hset : (U.ι ≫ p).base ⁻¹' Z = U.ι.base ⁻¹' (p.base ⁻¹' Z) := rfl
-  have h0 := supportedSections_eq_zero_of_pullback (U.ι ≫ p) Z F hF
+  have h0 := Stacks.AlgebraicGeometry.Scheme.Modules.supportedSections_eq_zero_of_pullback (U.ι ≫ p) Z F hF
   rw [hset] at h0
-  exact supportedSections_eq_zero_of_mono _
+  exact Stacks.AlgebraicGeometry.Scheme.Modules.supportedSections_eq_zero_of_mono _
     (((restrictFunctorIsoPullback U.ι).app ((Scheme.Modules.pullback p).obj F)).hom ≫
       ((Scheme.Modules.pullbackComp U.ι p).app F).hom) inferInstance h0 U' t ht
 
@@ -163,22 +163,23 @@ public theorem supportedSections_restrict_pullback_eq_zero {Y : Scheme.{u}} (p :
 morphism, over an open on which that morphism is an open immersion. Generalizes
 `AlgebraicGeometry.Scheme.Modules.supportedSections_eq_zero_of_pullback`, which is the case
 `U = ⊤`. -/
-public theorem supportedSections_eq_zero_of_pullback_on_open {Y : Scheme.{u}} (p : X ⟶ Y)
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.supportedSections_eq_zero_of_pullback_on_open {Y : Scheme.{u}} (p : X ⟶ Y)
     (Z : Set Y) (F : Y.Modules)
     (hF : ∀ (U : Y.Opens) (s : Γ(F, U)),
-      s ∈ (supportedSectionsSubmodule Z F).toSubmodule.obj (op U) → s = 0)
+      s ∈ (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule Z F).toSubmodule.obj (op U) → s = 0)
     (U : X.Opens) [IsOpenImmersion (U.ι ≫ p)]
     (s : Γ((Scheme.Modules.pullback p).obj F, U))
-    (hs : s ∈ (supportedSectionsSubmodule (p.base ⁻¹' Z)
+    (hs : s ∈ (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule (p.base ⁻¹' Z)
       ((Scheme.Modules.pullback p).obj F)).toSubmodule.obj (op U)) : s = 0 :=
-  supportedSections_eq_zero_of_restrict_open _ _ U
-    (supportedSections_restrict_pullback_eq_zero p Z F hF U) s hs
+  Stacks.AlgebraicGeometry.Scheme.Modules.supportedSections_eq_zero_of_restrict_open _ _ U
+    (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSections_restrict_pullback_eq_zero p Z F hF U) s hs
 
 end AlgebraicGeometry.Scheme.Modules
 
 namespace Stacks.StrictTransform
 
-open AlgebraicGeometry.Scheme.Modules hiding pullback
+open _root_.AlgebraicGeometry.Scheme.Modules hiding pullback
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules
 
 variable {X S S' S'' : Scheme.{u}}
 

@@ -55,29 +55,29 @@ variable {D₀ D 𝒜 : Type*} [Category* D₀] [Category* D] [Category* 𝒜]
 preserving homology and `g` preserving injectives, given `g ⋙ Δ₀ ≅ Δ`: `RΔ₀` of the unit of the
 derived adjunction `Rf ⊣ Rg`, followed by the inverse of the Leray factorization
 `RΔ ≅ Rg ⋙ RΔ₀`. -/
-def rightDerivedFunctorPlusSectionsPullback :
+def _root_.Stacks.CategoryTheory.Adjunction.rightDerivedFunctorPlusSectionsPullback :
     Δ₀.rightDerivedFunctorPlus ⟶ f.rightDerivedFunctorPlus ⋙ Δ.rightDerivedFunctorPlus :=
   (Functor.leftUnitor _).inv ≫
-    Functor.whiskerRight adj.rightDerivedFunctorPlus.unit Δ₀.rightDerivedFunctorPlus ≫
+    Functor.whiskerRight (Stacks.CategoryTheory.Adjunction.rightDerivedFunctorPlus adj).unit Δ₀.rightDerivedFunctorPlus ≫
     (Functor.associator _ _ _).hom ≫
     Functor.whiskerLeft f.rightDerivedFunctorPlus
       (Stacks.LerayPullbackComparison.lerayIso Δ₀ Δ e).inv
 
 /-- The pullback on derived sections at `K` is `RΔ₀` of the derived unit at `K` followed by the
 inverse of the Leray factorization at `Rf K`. -/
-theorem rightDerivedFunctorPlusSectionsPullback_app (K : DerivedCategory.Plus D₀) :
-    (adj.rightDerivedFunctorPlusSectionsPullback Δ₀ Δ e).app K =
-      Δ₀.rightDerivedFunctorPlus.map (adj.rightDerivedFunctorPlus.unit.app K) ≫
+theorem _root_.Stacks.CategoryTheory.Adjunction.rightDerivedFunctorPlusSectionsPullback_app (K : DerivedCategory.Plus D₀) :
+    ((Stacks.CategoryTheory.Adjunction.rightDerivedFunctorPlusSectionsPullback adj Δ₀ Δ e)).app K =
+      Δ₀.rightDerivedFunctorPlus.map ((Stacks.CategoryTheory.Adjunction.rightDerivedFunctorPlus adj).unit.app K) ≫
         (Stacks.LerayPullbackComparison.lerayIso Δ₀ Δ e).inv.app
           (f.rightDerivedFunctorPlus.obj K) := by
-  simp [rightDerivedFunctorPlusSectionsPullback]
+  simp [Stacks.CategoryTheory.Adjunction.rightDerivedFunctorPlusSectionsPullback]
 
 /-- **The pullback on derived sections is invertible wherever the derived unit is**: if
 `K ⟶ Rg(Rf K)` is an isomorphism, then `RΔ₀(K) ≅ RΔ(Rf K)`. -/
-theorem isIso_rightDerivedFunctorPlusSectionsPullback_app (K : DerivedCategory.Plus D₀)
-    [IsIso (adj.rightDerivedFunctorPlus.unit.app K)] :
-    IsIso ((adj.rightDerivedFunctorPlusSectionsPullback Δ₀ Δ e).app K) := by
-  rw [rightDerivedFunctorPlusSectionsPullback_app]
+theorem _root_.Stacks.CategoryTheory.Adjunction.isIso_rightDerivedFunctorPlusSectionsPullback_app (K : DerivedCategory.Plus D₀)
+    [IsIso ((Stacks.CategoryTheory.Adjunction.rightDerivedFunctorPlus adj).unit.app K)] :
+    IsIso (((Stacks.CategoryTheory.Adjunction.rightDerivedFunctorPlusSectionsPullback adj Δ₀ Δ e)).app K) := by
+  rw [Stacks.CategoryTheory.Adjunction.rightDerivedFunctorPlusSectionsPullback_app]
   infer_instance
 
 end CategoryTheory.Adjunction

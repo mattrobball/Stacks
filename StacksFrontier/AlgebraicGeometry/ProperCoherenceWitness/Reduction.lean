@@ -40,10 +40,11 @@ All of the following live in the namespace `AlgebraicGeometry.ProperCoherenceWit
 * [Stacks Project, Tag 0EE3](https://stacks.math.columbia.edu/tag/0EE3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
 open Stacks.Ample
 open Stacks.Cohomology.AffineBase
 
@@ -65,7 +66,7 @@ every `π : Y ⟶ Z` which is an isomorphism above a dense open of `Z`, every in
 one. -/
 def ChowTwistGenericStalk : Prop :=
   ∀ (X Z Y : Scheme.{u}) (i : Z ⟶ X) (π : Y ⟶ Z) (U : Z.Opens) (M : Y.Modules),
-    IsClosedImmersion i → IsIntegral Z → Dense (U : Set Z) → IsIso (π ∣_ U) →
+    IsClosedImmersion i → AlgebraicGeometry.IsIntegral Z → Dense (U : Set Z) → IsIso (π ∣_ U) →
       IsInvertibleModule Y M →
       ∀ ξ : X, IsGenericPoint ξ (Set.range i.base) →
         SheafOfModules.supp ((Scheme.Modules.pushforward (π ≫ i)).obj M) = Set.range i.base ∧
@@ -91,8 +92,8 @@ theorem hasGenericCoherentWitness_of_chowTwistGenericStalk
   have : IsLocallyNoetherian S := hSnoeth
   have : IsProper f := hfproper
   have : IsClosedImmersion i := hi
-  have : IsIntegral Z := hZ
-  have hNX : IsNoetherian X := isNoetherian_of_isProper_of_isAffine f
+  have : AlgebraicGeometry.IsIntegral Z := hZ
+  have hNX : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isProper_of_isAffine f
   have hLNX : IsLocallyNoetherian X := inferInstance
   obtain ⟨Y, π, U, M, -, hdense, hisoU, hMinv, hMcoh, hπMcoh, hcoh⟩ :=
     exists_chowTwist_forall_isCoherent haffine f i
@@ -138,7 +139,7 @@ affine locally Noetherian base and `F` coherent, `Hⁱ(X, F)` is a finite `Γ(S,
 theorem moduleFinite_cohomology_of_chowTwistGenericStalk
     (haffine : Stacks.AlgebraicGeometry.RelativeAmpleTwistVanishing.VanishingOverAffineBase.{u})
     (hstalk : ChowTwistGenericStalk.{u}) {X S : Scheme.{u}} (f : X ⟶ S) [IsProper f]
-    [IsAffine S] [IsLocallyNoetherian S] (F : X.Modules) [F.IsCoherent] (i : ℕ) :
+    [IsAffine S] [IsLocallyNoetherian S] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (i : ℕ) :
     Module.Finite Γ(S, ⊤) ((ModuleCat.restrictScalars f.appTop.hom).obj
       (((moduleGlobalSections X).rightDerived i).obj F)) :=
   moduleFinite_cohomology_of_genericWitness
@@ -147,3 +148,4 @@ theorem moduleFinite_cohomology_of_chowTwistGenericStalk
 end AlgebraicGeometry.ProperCoherenceWitness
 
 end
+end Stacks

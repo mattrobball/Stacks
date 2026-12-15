@@ -67,30 +67,32 @@ No `@[stacks]` attribute is attached: this is a step inside the proof of Tag 0FD
 * [Stacks Project, Tag 0FD6](https://stacks.math.columbia.edu/tag/0FD6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u v w
 
 namespace AlgebraicGeometry.AffineSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.AffineSpace
 
-variable (n : Type u) {X : Scheme.{u}} (x : X)
+variable (n : Type u) {X : AlgebraicGeometry.Scheme.{u}} (x : X)
 
 /-- **`𝔸^n` over the residue field at `x` is the fibre of `𝔸^n_X → X` over `x`**, so the
 projection to it is a preimmersion: preimmersions are stable under base change and
 `Spec κ(x) ⟶ X` is one. -/
 instance isPreimmersion_map_fromSpecResidueField :
-    IsPreimmersion (map n (X.fromSpecResidueField x)) :=
-  MorphismProperty.of_isPullback (isPullback_map (X.fromSpecResidueField x)).flip inferInstance
+    AlgebraicGeometry.IsPreimmersion (AlgebraicGeometry.AffineSpace.map n (X.fromSpecResidueField x)) :=
+  MorphismProperty.of_isPullback (AlgebraicGeometry.AffineSpace.isPullback_map (X.fromSpecResidueField x)).flip inferInstance
 
 /-- **The chart of the fibre of `𝔸^n_X → X` over `x`**: the spectrum of the polynomial ring over
 the residue field at `x`, mapping to `𝔸^n_X`. -/
-def residueFibreChart : Spec (.of (MvPolynomial n ↥(X.residueField x))) ⟶ 𝔸(n; X) :=
-  (SpecIso n (X.residueField x)).inv ≫ map n (X.fromSpecResidueField x)
+def residueFibreChart : AlgebraicGeometry.Spec (.of (MvPolynomial n ↥(X.residueField x))) ⟶ 𝔸(n; X) :=
+  (AlgebraicGeometry.AffineSpace.SpecIso n (X.residueField x)).inv ≫ AlgebraicGeometry.AffineSpace.map n (X.fromSpecResidueField x)
 
 /-- The chart of the fibre of `𝔸^n_X → X` over `x` is a preimmersion. -/
-instance isPreimmersion_residueFibreChart : IsPreimmersion (residueFibreChart n x) := by
+instance isPreimmersion_residueFibreChart : AlgebraicGeometry.IsPreimmersion (residueFibreChart n x) := by
   rw [residueFibreChart]
   infer_instance
 
@@ -98,19 +100,19 @@ instance isPreimmersion_residueFibreChart : IsPreimmersion (residueFibreChart n 
 `Spec κ(x) ⟶ X` precomposed with the projection of the chart. -/
 theorem residueFibreChart_comp_over :
     residueFibreChart n x ≫ (𝔸(n; X) ↘ X) =
-      (SpecIso n (X.residueField x)).inv ≫ (𝔸(n; Spec (X.residueField x)) ↘
-        Spec (X.residueField x)) ≫ X.fromSpecResidueField x := by
-  rw [residueFibreChart, Category.assoc, map_over]
+      (AlgebraicGeometry.AffineSpace.SpecIso n (X.residueField x)).inv ≫ (𝔸(n; AlgebraicGeometry.Spec (X.residueField x)) ↘
+        AlgebraicGeometry.Spec (X.residueField x)) ≫ X.fromSpecResidueField x := by
+  rw [residueFibreChart, Category.assoc, AlgebraicGeometry.AffineSpace.map_over]
 
 /-- **The chart carries the `i`-th coordinate function to the `i`-th variable.** This is what
 identifies a linear form in the variables with the corresponding combination of coordinate
 functions. -/
 @[simp]
 theorem residueFibreChart_appTop_coord (i : n) :
-    (residueFibreChart n x).appTop (coord X i) =
-      (Scheme.ΓSpecIso _).inv (MvPolynomial.X i) := by
-  simp only [residueFibreChart, Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
-    map_appTop_coord, SpecIso_inv_appTop_coord]
+    (residueFibreChart n x).appTop (AlgebraicGeometry.AffineSpace.coord X i) =
+      (AlgebraicGeometry.Scheme.ΓSpecIso _).inv (MvPolynomial.X i) := by
+  simp only [residueFibreChart, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
+    AlgebraicGeometry.AffineSpace.map_appTop_coord, AlgebraicGeometry.AffineSpace.SpecIso_inv_appTop_coord]
 
 /-- **The chart is a topological embedding**, being a preimmersion. -/
 theorem isEmbedding_residueFibreChart :
@@ -122,28 +124,28 @@ is what lets a containment hypothesis about the chart image be discharged for a 
 lying over `x`. -/
 theorem range_residueFibreChart :
     Set.range (residueFibreChart n x) = (𝔸(n; X) ↘ X) ⁻¹' {x} := by
-  have hsurj : Function.Surjective (SpecIso n (X.residueField x)).inv :=
-    (Scheme.homeoOfIso (SpecIso n (X.residueField x)).symm).surjective
-  have hmap : Set.range (map n (X.fromSpecResidueField x)) =
+  have hsurj : Function.Surjective (AlgebraicGeometry.AffineSpace.SpecIso n (X.residueField x)).inv :=
+    (AlgebraicGeometry.Scheme.homeoOfIso (AlgebraicGeometry.AffineSpace.SpecIso n (X.residueField x)).symm).surjective
+  have hmap : Set.range (AlgebraicGeometry.AffineSpace.map n (X.fromSpecResidueField x)) =
       (𝔸(n; X) ↘ X) ⁻¹' {x} := by
-    set h := isPullback_map (n := n) (X.fromSpecResidueField x) with hdef
+    set h := AlgebraicGeometry.AffineSpace.isPullback_map (n := n) (X.fromSpecResidueField x) with hdef
     have hs : Function.Surjective h.isoPullback.hom :=
-      (Scheme.homeoOfIso h.isoPullback).surjective
-    have happ : ∀ p, (map n (X.fromSpecResidueField x)) p =
+      (AlgebraicGeometry.Scheme.homeoOfIso h.isoPullback).surjective
+    have happ : ∀ p, (AlgebraicGeometry.AffineSpace.map n (X.fromSpecResidueField x)) p =
         (Limits.pullback.fst (𝔸(n; X) ↘ X) (X.fromSpecResidueField x))
           (h.isoPullback.hom p) := fun p =>
-      (congrArg (fun m : 𝔸(n; Spec (X.residueField x)) ⟶ 𝔸(n; X) => m p)
-        h.isoPullback_hom_fst).symm.trans (Scheme.Hom.comp_apply _ _ p)
-    have hfun : (fun p => (map n (X.fromSpecResidueField x)) p) =
+      (congrArg (fun m : 𝔸(n; AlgebraicGeometry.Spec (X.residueField x)) ⟶ 𝔸(n; X) => m p)
+        h.isoPullback_hom_fst).symm.trans (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ p)
+    have hfun : (fun p => (AlgebraicGeometry.AffineSpace.map n (X.fromSpecResidueField x)) p) =
         (Limits.pullback.fst (𝔸(n; X) ↘ X) (X.fromSpecResidueField x)) ∘ h.isoPullback.hom :=
       funext happ
-    rw [show Set.range (map n (X.fromSpecResidueField x)) =
+    rw [show Set.range (AlgebraicGeometry.AffineSpace.map n (X.fromSpecResidueField x)) =
       Set.range ((Limits.pullback.fst (𝔸(n; X) ↘ X) (X.fromSpecResidueField x)) ∘
         h.isoPullback.hom) from congrArg Set.range hfun, hs.range_comp,
-      Scheme.Pullback.range_fst, Scheme.range_fromSpecResidueField]
+      AlgebraicGeometry.Scheme.Pullback.range_fst, AlgebraicGeometry.Scheme.range_fromSpecResidueField]
   rw [show Set.range (residueFibreChart n x) =
-    Set.range ((map n (X.fromSpecResidueField x)) ∘
-      (SpecIso n (X.residueField x)).inv) from rfl, hsurj.range_comp, hmap]
+    Set.range ((AlgebraicGeometry.AffineSpace.map n (X.fromSpecResidueField x)) ∘
+      (AlgebraicGeometry.AffineSpace.SpecIso n (X.residueField x)).inv) from rfl, hsurj.range_comp, hmap]
 
 /-- **A subset of `𝔸^n_X` inside the chart image of a closed subscheme `V(I)` of `𝔸^n_{κ(x)}` has
 dimension at most that of `V(I)`.** The chart is an embedding, so it preserves the dimension of
@@ -207,3 +209,4 @@ theorem exists_coords_of_isClosed_singleton {κ : Type v} [Field κ] [IsAlgClose
 end AlgebraicGeometry.AffineSpace
 
 end
+end Stacks

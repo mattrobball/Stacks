@@ -75,7 +75,7 @@ variable {X : Scheme.{u}}
 
 /-- On an affine open disjoint from the support of a quasi-coherent sheaf of ideals, the ideal
 is the unit ideal: its zero locus in the spectrum of the sections is empty. -/
-public lemma ideal_eq_top_of_disjoint_support (I : X.IdealSheafData) (U : X.affineOpens)
+public lemma _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.ideal_eq_top_of_disjoint_support (I : X.IdealSheafData) (U : X.affineOpens)
     (hU : Disjoint (U.val : Set X) (I.support : Set X)) : I.ideal U = ⊤ := by
   apply PrimeSpectrum.zeroLocus_empty_iff_eq_top.mp
   apply (Set.image_eq_empty (f := U.property.fromSpec)).mp
@@ -101,8 +101,8 @@ public lemma mem_idealPowerMultiple_of_disjoint_support (I : X.IdealSheafData) (
   refine ⟨W, homOfLE hWV, ?_, hxW⟩
   change M.val.map (homOfLE hWV).op s ∈ (idealPowerMultiple I n M).toSubmodule.obj (op W)
   have hg := (idealPowerMultiple_le_iff I n M (idealPowerMultiple I n M)).mp le_rfl ⟨W, hW⟩
-  rw [I.ideal_eq_top_of_disjoint_support ⟨W, hW⟩
-    (Set.disjoint_left.mpr fun y hy => hV y (hWV hy)), Ideal.top_pow,
+  rw [(Scheme.IdealSheafData.ideal_eq_top_of_disjoint_support I ⟨W, hW⟩
+    (Set.disjoint_left.mpr fun y hy => hV y (hWV hy))), Ideal.top_pow,
     Submodule.top_smul] at hg
   exact hg Submodule.mem_top
 

@@ -39,6 +39,7 @@ to unfold seminormality.
 * [Stacks Project, Tag 0EUQ](https://stacks.math.columbia.edu/tag/0EUQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- A commutative ring is seminormal if every `x, y` with `x ^ 3 = y ^ 2` are uniquely the
@@ -108,3 +109,4 @@ theorem absolutelyWeaklyNormalRing_isReduced {A : Type*} [CommRing A]
   seminormalRing_isReduced hA.isSeminormalRing
 
 end
+end Stacks

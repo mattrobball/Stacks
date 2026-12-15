@@ -25,18 +25,20 @@ image `p_* 𝒪_W` is a sheaf of modules of finite presentation on `T`, with no 
 * [Stacks Project, Tag 05P2](https://stacks.math.columbia.edu/tag/05P2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For `p : W ⟶ T` finite locally free with `T` affine, `Γ(W, 𝒪_W)` is a finitely presented
 module over `Γ(T, 𝒪_T)` for the algebra structure induced by `p`. -/
-public theorem finitePresentation_appTop_of_isFiniteLocallyFree {W T : Scheme.{u}} (p : W ⟶ T)
-    [IsAffine T] [Stacks.Morphisms.IsFiniteLocallyFree p] :
+public theorem finitePresentation_appTop_of_isFiniteLocallyFree {W T : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ T)
+    [AlgebraicGeometry.IsAffine T] [Stacks.Morphisms.IsFiniteLocallyFree p] :
     letI := p.appTop.hom.toAlgebra
     Module.FinitePresentation Γ(T, ⊤) Γ(W, ⊤) := by
   let : Algebra Γ(T, ⊤) Γ(W, ⊤) := p.appTop.hom.toAlgebra
@@ -48,7 +50,7 @@ public theorem finitePresentation_appTop_of_isFiniteLocallyFree {W T : Scheme.{u
 
 /-- For `p : W ⟶ T` finite locally free, the direct image `p_* 𝒪_W` of the structure sheaf is a
 sheaf of modules of finite presentation. -/
-public theorem isFinitePresentation_pushforwardStructureSheaf {W T : Scheme.{u}} (p : W ⟶ T)
+public theorem isFinitePresentation_pushforwardStructureSheaf {W T : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ T)
     [Stacks.Morphisms.IsFiniteLocallyFree p] :
     (Stacks.Morphisms.pushforwardStructureSheaf p).IsFinitePresentation :=
   AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.isFinitePresentation _
@@ -58,3 +60,4 @@ public theorem isFinitePresentation_pushforwardStructureSheaf {W T : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

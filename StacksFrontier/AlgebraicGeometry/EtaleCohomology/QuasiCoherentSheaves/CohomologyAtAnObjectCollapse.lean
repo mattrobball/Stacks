@@ -194,12 +194,13 @@ functors recorded there.  They are about `smallEtaleCompose` alone and could mov
 * [Stacks Project, Tag 03DS](https://stacks.math.columbia.edu/tag/03DS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Adequate
 open Stacks.Cohomology.HigherDirectImageOnACover
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -212,8 +213,8 @@ attribute [local instance] Stacks.Cohomology.FreeYonedaUnivLE.enoughInjectives_e
 
 namespace AlgebraicGeometry
 
-variable {S Y : Scheme.{u}} (F : S.Modules) [F.IsQuasicoherent] {τ : CoveringTopology}
-  {B : BigSite.{u} τ} (hS : S.size < cutoff τ B) (hY : Y.size < cutoff τ B) (f : Y ⟶ S)
+variable {S Y : AlgebraicGeometry.Scheme.{u}} (F : S.Modules) [F.IsQuasicoherent] {τ : CoveringTopology}
+  {B : BigSite.{u} τ} (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B) (hY : (AlgebraicGeometry.Scheme.size Y) < cutoff τ B) (f : Y ⟶ S)
 
 /-! ### The small Zariski site of an object of the site -/
 
@@ -257,7 +258,7 @@ public instance isContinuous_opensBelowToOverAlong :
 `f : Y ⟶ S`, has affine total space.**  The total space of the resulting object is the open
 subscheme itself, so this is `AlgebraicGeometry.IsAffineOpen` unfolded, exactly as for
 `AlgebraicGeometry.mem_overAffineObjects_opensBelowToOver`. -/
-public theorem mem_overAffineObjects_opensBelowToOverAlong {V : Y.Opens} (hV : IsAffineOpen V) :
+public theorem mem_overAffineObjects_opensBelowToOverAlong {V : Y.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) :
     (opensBelowToOverAlong hS hY f).obj V ∈ overAffineObjects τ B S hS := hV
 
 /-- **The higher direct images of `Fᵃ` along `AlgebraicGeometry.opensBelowToOverAlong`
@@ -294,11 +295,11 @@ schemes over `S` — `Over.map` into the localization at `S` followed by
 `AlgebraicGeometry.overToSlice`, and `overToSlice` over `Y` followed by `Over.map f` — are the
 same functor, so no transport between them appears. -/
 public def opensBelowToOverAlongSectionsIso :
-    (SheafOfModules.toSheaf Y.ringCatSheaf).obj ((Scheme.Modules.pullback f).obj F) ≅
+    (SheafOfModules.toSheaf Y.ringCatSheaf).obj ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) ≅
       ((opensBelowToOverAlong hS hY f).sheafPushforwardContinuous AddCommGrpCat.{u}
         (Opens.grothendieckTopology ↥Y) (overTopology τ B S hS)).obj
           (bigOverAssociatedSheaf S F τ B hS) :=
-  bigOverSectionsUnitIso Y ((Scheme.Modules.pullback f).obj F) τ B hY ≪≫
+  bigOverSectionsUnitIso Y ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) τ B hY ≪≫
     (fullyFaithfulSheafToPresheaf (Opens.grothendieckTopology ↥Y) AddCommGrpCat.{u}).preimageIso
       (Functor.isoWhiskerLeft
         ((opensBelowToOver (κ := cutoff τ B) hY).op ⋙ (overToSlice τ B Y hY).op)
@@ -311,9 +312,9 @@ identifies it with `f` itself.  This is what makes
 object of the localized big site. -/
 public def objAtTopIso :
     (opensBelowToOverAlong hS hY f).obj ⊤ ≅ Over.mk (schemeBelowHom hS hY f) :=
-  Over.isoMk ((schemeSizeBelow (cutoff τ B)).isoMk (Scheme.topIso Y))
+  Over.isoMk ((schemeSizeBelow (cutoff τ B)).isoMk (AlgebraicGeometry.Scheme.topIso Y))
     (ObjectProperty.hom_ext _ (by
-      change (Scheme.topIso Y).hom ≫ f = (⊤ : Y.Opens).ι ≫ f
+      change (AlgebraicGeometry.Scheme.topIso Y).hom ≫ f = (⊤ : Y.Opens).ι ≫ f
       simp))
 
 /-! ### Remark 03P3, second assertion -/
@@ -342,7 +343,7 @@ side through `AlgebraicGeometry.opensBelowToOverAlongSectionsIso`.  At `f = 𝟙
 arbitrary open of `S`. -/
 public def bigOverQuasiCoherentCohomologyIsoAlong (p : ℕ) (V : Y.Opens) :
     Sheaf.H' ((SheafOfModules.toSheaf Y.ringCatSheaf).obj
-        ((Scheme.Modules.pullback f).obj F)) p V ≅
+        ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F)) p V ≅
       Sheaf.H' (bigOverAssociatedSheaf S F τ B hS) p ((opensBelowToOverAlong hS hY f).obj V) :=
   ((Sheaf.cohomologyPresheafFunctor (Opens.grothendieckTopology ↥Y) p).mapIso
       (opensBelowToOverAlongSectionsIso F hS hY f)).app (op V) ≪≫
@@ -373,7 +374,7 @@ opensBelowToOverAlong, which lands at the object Z.  The case 𝒞 = S_étale is
 smallEtaleQuasiCoherentCohomologyIsoAtObject"]
 public def bigOverQuasiCoherentCohomologyIsoAtObject (p : ℕ) (Z : Over (base B S hS)) :
     Sheaf.H' ((SheafOfModules.toSheaf (Z.left.obj).ringCatSheaf).obj
-        ((Scheme.Modules.pullback Z.hom.hom).obj F)) p (⊤ : (Z.left.obj).Opens) ≅
+        ((AlgebraicGeometry.Scheme.Modules.pullback Z.hom.hom).obj F)) p (⊤ : (Z.left.obj).Opens) ≅
       Sheaf.H' (bigOverAssociatedSheaf S F τ B hS) p Z :=
   bigOverQuasiCoherentCohomologyIsoAlong F hS Z.left.property Z.hom.hom p ⊤ ≪≫
     (((bigOverAssociatedSheaf S F τ B hS).cohomologyPresheaf p).mapIso
@@ -405,8 +406,8 @@ along `f`, which is continuous by
 `AlgebraicGeometry.Scheme.Etale.smallEtaleCompose_isContinuous`. -/
 public instance isContinuous_opensToEtaleAlong :
     (opensToEtaleAlong f).IsContinuous (Opens.grothendieckTopology ↥Y)
-      (Scheme.smallEtaleTopology S) :=
-  Functor.isContinuous_comp _ _ _ (Scheme.smallEtaleTopology Y) _
+      (AlgebraicGeometry.Scheme.smallEtaleTopology S) :=
+  Functor.isContinuous_comp _ _ _ (AlgebraicGeometry.Scheme.smallEtaleTopology Y) _
 
 /-- **Composition with an étale morphism preserves fibre products of small étale sites.**  Fibre
 products are connected limits, so they are computed on underlying schemes on both sides:
@@ -416,11 +417,11 @@ them, and `Scheme.Etale.forget S` is fully faithful and hence reflects them. -/
 public instance smallEtaleCompose_preservesLimitsOfShape_walkingCospan :
     PreservesLimitsOfShape WalkingCospan (Scheme.Etale.smallEtaleCompose f) :=
   have : PreservesLimitsOfShape WalkingCospan
-      (Scheme.Etale.smallEtaleCompose f ⋙ Scheme.Etale.forget S) :=
+      (Scheme.Etale.smallEtaleCompose f ⋙ AlgebraicGeometry.Scheme.Etale.forget S) :=
     inferInstanceAs (PreservesLimitsOfShape WalkingCospan
-      (Scheme.Etale.forget Y ⋙ Over.map f))
+      (AlgebraicGeometry.Scheme.Etale.forget Y ⋙ Over.map f))
   preservesLimitsOfShape_of_reflects_of_preserves (Scheme.Etale.smallEtaleCompose f)
-    (Scheme.Etale.forget S)
+    (AlgebraicGeometry.Scheme.Etale.forget S)
 
 /-- **Composition with an étale morphism preserves equalizers of small étale sites**, for the
 reason of `AlgebraicGeometry.smallEtaleCompose_preservesLimitsOfShape_walkingCospan`: a parallel
@@ -428,18 +429,18 @@ pair is a connected diagram too. -/
 public instance smallEtaleCompose_preservesLimitsOfShape_walkingParallelPair :
     PreservesLimitsOfShape WalkingParallelPair (Scheme.Etale.smallEtaleCompose f) :=
   have : PreservesLimitsOfShape WalkingParallelPair
-      (Scheme.Etale.smallEtaleCompose f ⋙ Scheme.Etale.forget S) :=
+      (Scheme.Etale.smallEtaleCompose f ⋙ AlgebraicGeometry.Scheme.Etale.forget S) :=
     inferInstanceAs (PreservesLimitsOfShape WalkingParallelPair
-      (Scheme.Etale.forget Y ⋙ Over.map f))
+      (AlgebraicGeometry.Scheme.Etale.forget Y ⋙ Over.map f))
   preservesLimitsOfShape_of_reflects_of_preserves (Scheme.Etale.smallEtaleCompose f)
-    (Scheme.Etale.forget S)
+    (AlgebraicGeometry.Scheme.Etale.forget S)
 
 /-- **An affine open of `Y`, read as an object of the small étale site of `S` along an étale
 `f : Y ⟶ S`, has affine total space.**  The total space of the resulting object is the open
 subscheme itself, so this is `AlgebraicGeometry.IsAffineOpen` unfolded, exactly as for
 `AlgebraicGeometry.mem_smallEtaleAffineObjects_opensToEtale`. -/
 public theorem mem_smallEtaleAffineObjects_opensToEtaleAlong {V : Y.Opens}
-    (hV : IsAffineOpen V) : (opensToEtaleAlong f).obj V ∈ smallEtaleAffineObjects S := hV
+    (hV : AlgebraicGeometry.IsAffineOpen V) : (opensToEtaleAlong f).obj V ∈ smallEtaleAffineObjects S := hV
 
 /-- **The higher direct images of `Fᵃ` along `AlgebraicGeometry.opensToEtaleAlong` vanish.**
 This is the hypothesis of the Leray collapse of [Stacks, Tag 03P2] in the case `𝒞 = S_étale`,
@@ -451,7 +452,7 @@ object of the small étale site of `S` by
 `Fᵃ` there vanishes by `AlgebraicGeometry.isZero_sheafCohomology_succ_smallEtaleAffine`. -/
 public theorem isZero_rightDerived_pushforward_opensToEtaleAlong (p : ℕ) (hp : 0 < p) :
     IsZero ((((opensToEtaleAlong f).sheafPushforwardContinuous AddCommGrpCat.{u}
-        (Opens.grothendieckTopology ↥Y) (Scheme.smallEtaleTopology S)).rightDerived p).obj
+        (Opens.grothendieckTopology ↥Y) (AlgebraicGeometry.Scheme.smallEtaleTopology S)).rightDerived p).obj
       (smallEtaleAssociatedSheaf S F)) := by
   refine isZero_rightDerived_pushforward_of_presieve (opensToEtaleAlong f) p
     (smallEtaleAssociatedSheaf S F) (fun V ↦ ?_)
@@ -459,7 +460,7 @@ public theorem isZero_rightDerived_pushforward_opensToEtaleAlong (p : ℕ) (hp :
   exact (isZero_sheafCohomology_succ_smallEtaleAffine S F ((opensToEtaleAlong f).obj W)
       (mem_smallEtaleAffineObjects_opensToEtaleAlong f hg) p hp).of_iso
     (Stacks.Cohomology.FreeYonedaUnivLE.sheafCohomologyIsoRightDerivedSections
-      (Scheme.smallEtaleTopology S) _ p ((opensToEtaleAlong f).obj W)).symm
+      (AlgebraicGeometry.Scheme.smallEtaleTopology S) _ p ((opensToEtaleAlong f).obj W)).symm
 
 /-- **`ℱ_{f^*F} ≅ ε_* Fᵃ` along `AlgebraicGeometry.opensToEtaleAlong`**, the degree-zero input of
 [Stacks, Tag 03P2] read over the object `f` of the small étale site.  The abelian sheaf on the
@@ -474,13 +475,13 @@ two functors into the schemes over `S` — composition along `f` followed by
 `AlgebraicGeometry.Scheme.Etale.forget` over `S`, and `Scheme.Etale.forget` over `Y` followed by
 `Over.map f` — are the same functor, so no transport between them appears. -/
 public def opensToEtaleAlongSectionsIso :
-    (SheafOfModules.toSheaf Y.ringCatSheaf).obj ((Scheme.Modules.pullback f).obj F) ≅
+    (SheafOfModules.toSheaf Y.ringCatSheaf).obj ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) ≅
       ((opensToEtaleAlong f).sheafPushforwardContinuous AddCommGrpCat.{u}
-        (Opens.grothendieckTopology ↥Y) (Scheme.smallEtaleTopology S)).obj
+        (Opens.grothendieckTopology ↥Y) (AlgebraicGeometry.Scheme.smallEtaleTopology S)).obj
           (smallEtaleAssociatedSheaf S F) :=
-  smallEtaleSectionsUnitIso Y ((Scheme.Modules.pullback f).obj F) ≪≫
+  smallEtaleSectionsUnitIso Y ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) ≪≫
     (fullyFaithfulSheafToPresheaf (Opens.grothendieckTopology ↥Y) AddCommGrpCat.{u}).preimageIso
-      (Functor.isoWhiskerLeft ((opensToEtale Y).op ⋙ (Scheme.Etale.forget Y).op)
+      (Functor.isoWhiskerLeft ((opensToEtale Y).op ⋙ (AlgebraicGeometry.Scheme.Etale.forget Y).op)
         (Stacks.Sites.quasiCoherentPresheafBaseChangeIso F (Over.mk f)).symm)
 
 /-- **The whole of `Y` goes to the object `f : Y ⟶ S` of the small étale site.**  The object
@@ -488,8 +489,8 @@ public def opensToEtaleAlongSectionsIso :
 with `f` itself.  This is what makes
 `AlgebraicGeometry.smallEtaleQuasiCoherentCohomologyIsoAtObject` a statement about an arbitrary
 object of the small étale site. -/
-public def smallEtaleObjAtTopIso : (opensToEtaleAlong f).obj ⊤ ≅ Scheme.Etale.mk f :=
-  MorphismProperty.Over.isoMk (Scheme.topIso Y) rfl
+public def smallEtaleObjAtTopIso : (opensToEtaleAlong f).obj ⊤ ≅ AlgebraicGeometry.Scheme.Etale.mk f :=
+  MorphismProperty.Over.isoMk (AlgebraicGeometry.Scheme.topIso Y) rfl
 
 -- `CategoryTheory.Sheaf.H'` carries its `Ext` universe as a parameter, and on the small étale
 -- site instance search resolves it to `u + 1` rather than to the morphism universe `u`, because
@@ -516,12 +517,12 @@ arbitrary open of `S` — runs along `AlgebraicGeometry.opensToEtale`, which is 
 `f = 𝟙 S`. -/
 public def smallEtaleQuasiCoherentCohomologyIsoAlong (p : ℕ) (V : Y.Opens) :
     Sheaf.H' ((SheafOfModules.toSheaf Y.ringCatSheaf).obj
-        ((Scheme.Modules.pullback f).obj F)) p V ≅
+        ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F)) p V ≅
       Sheaf.H' (smallEtaleAssociatedSheaf S F) p ((opensToEtaleAlong f).obj V) :=
   ((Sheaf.cohomologyPresheafFunctor (Opens.grothendieckTopology ↥Y) p).mapIso
       (opensToEtaleAlongSectionsIso F f)).app (op V) ≪≫
     Stacks.Cohomology.BiggerSite.sheafCohomologyPushforwardIso
-      (Opens.grothendieckTopology ↥Y) (Scheme.smallEtaleTopology S) (opensToEtaleAlong f)
+      (Opens.grothendieckTopology ↥Y) (AlgebraicGeometry.Scheme.smallEtaleTopology S) (opensToEtaleAlong f)
       (smallEtaleAssociatedSheaf S F) V p
       (fun q hq _ ↦ isZero_rightDerived_pushforward_opensToEtaleAlong F f q hq)
 
@@ -550,7 +551,7 @@ structure morphism of Z, which lands at the object Z.  The case 𝒞 = (Sch/S)_�
 bigOverQuasiCoherentCohomologyIsoAtObject"]
 public def smallEtaleQuasiCoherentCohomologyIsoAtObject (p : ℕ) (Z : S.Etale) :
     Sheaf.H' ((SheafOfModules.toSheaf Z.left.ringCatSheaf).obj
-        ((Scheme.Modules.pullback Z.hom).obj F)) p (⊤ : Z.left.Opens) ≅
+        ((AlgebraicGeometry.Scheme.Modules.pullback Z.hom).obj F)) p (⊤ : Z.left.Opens) ≅
       Sheaf.H' (smallEtaleAssociatedSheaf S F) p Z :=
   smallEtaleQuasiCoherentCohomologyIsoAlong F Z.hom p ⊤ ≪≫
     (((smallEtaleAssociatedSheaf S F).cohomologyPresheaf p).mapIso
@@ -597,13 +598,14 @@ right-hand side of Tag 03P2 is derived global sections.  The object is the very 
 smallEtaleQuasiCoherentGlobalCohomologyIso lands at, and it is final by \
 isTerminal_opensToEtale_top.  The case 𝒞 = (Sch/S)_τ is \
 bigOverAssociatedSheafGlobalCohomologyIso"]
-public def smallEtaleAssociatedSheafGlobalCohomologyIso (S : Scheme.{u}) (F : S.Modules)
+public def smallEtaleAssociatedSheafGlobalCohomologyIso (S : AlgebraicGeometry.Scheme.{u}) (F : S.Modules)
     [F.IsQuasicoherent] (p : ℕ) :
     Sheaf.H' (smallEtaleAssociatedSheaf S F) p ((opensToEtale S).obj ⊤) ≅
       AddCommGrpCat.of (Sheaf.H.{u} (smallEtaleAssociatedSheaf S F) p) :=
-  Stacks.Cohomology.TerminalCohomology.h'IsoH (Scheme.smallEtaleTopology S)
+  Stacks.Cohomology.TerminalCohomology.h'IsoH (AlgebraicGeometry.Scheme.smallEtaleTopology S)
     (smallEtaleAssociatedSheaf S F) p _ (isTerminal_opensToEtale_top S)
 
 end AlgebraicGeometry
 
 end
+end Stacks

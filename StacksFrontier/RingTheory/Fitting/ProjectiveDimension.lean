@@ -41,8 +41,9 @@ every prime is finite locally free, so the local splittings assemble and the ext
 * [Stacks Project, Tag 0F7M](https://stacks.math.columbia.edu/tag/0F7M)
 -/
 
-open CategoryTheory
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u v uR uU uV
 
@@ -1099,3 +1100,5 @@ public theorem hasProjectiveDimensionLE_one_and_split_of_fittingIdeal_eq_span_si
   fittingIdeal_pair_conclusion_of_projectiveDimensionLE_one k f hf hk hkm1
     (hasProjectiveDimensionLE_one_of_fittingIdeal_pair k f hf hk hkm1)
 
+end
+end Stacks

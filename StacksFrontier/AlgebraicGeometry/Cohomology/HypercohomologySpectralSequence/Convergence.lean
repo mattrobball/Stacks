@@ -56,10 +56,11 @@ bidegree `(i, j) ↦ (-j, i + 2j)`.
 * [Stacks Project, Tag 071L](https://stacks.math.columbia.edu/tag/071L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.SpectralSequence Opposite
-open TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.SpectralSequence Opposite
+open _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.FilteredComplex
 
@@ -73,8 +74,9 @@ universe u
 attribute [local instance 2000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-- A zero sheaf of modules is quasi-coherent. -/
 private theorem isQuasicoherent_of_isZero
@@ -165,7 +167,7 @@ theorem isQuasicoherent_homology_representative (j : ℤ) :
 bound of [Stacks, Tag 08D4] puts its hypercohomology in degrees `≤ -p + N - 1`. -/
 theorem exists_isZero_hypercohomology_filtration_obj (N : ℕ)
     (hN : ∀ (M : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)), M.IsQuasicoherent →
-      ∀ p : ℤ, (N : ℤ) ≤ p → IsZero (((groupSections X).rightDerivedPlus p).obj M))
+      ∀ p : ℤ, (N : ℤ) ≤ p → IsZero (((CategoryTheory.Functor.rightDerivedPlus (groupSections X) p)).obj M))
     (n : ℤ) :
     ∃ p₀ : ℤ, ∀ p : ℤ, p₀ ≤ p →
       IsZero (hypercohomology X.toRingedSpace S.truncation.RΓ
@@ -208,7 +210,7 @@ theorem exists_isIso_hypercohomologyMap_filtration_ι (n : ℤ) :
 spectral sequence. -/
 theorem isZero_hypercohomology_single (N : ℕ)
     (hN : ∀ (M : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)), M.IsQuasicoherent →
-      ∀ p : ℤ, (N : ℤ) ≤ p → IsZero (((groupSections X).rightDerivedPlus p).obj M))
+      ∀ p : ℤ, (N : ℤ) ≤ p → IsZero (((CategoryTheory.Functor.rightDerivedPlus (groupSections X) p)).obj M))
     (M : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) (hM : M.IsQuasicoherent) (n : ℤ)
     (hn : n < 0 ∨ (N : ℤ) ≤ n) :
     IsZero ((DerivedCategory.homologyFunctor
@@ -248,10 +250,10 @@ for `N ≤ p`; the column index alone decides, whatever the row `j`.
 
 This is the band hypothesis that the construction of the filtration of [Stacks, Tag 0GA1] out of
 this spectral sequence asks for, at `j := -i - p`. -/
-theorem isZero_hypercohomologySpectralSequence_page_two (X : Scheme.{u}) [CompactSpace X]
+theorem isZero_hypercohomologySpectralSequence_page_two (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X]
     [QuasiSeparatedSpace X] (K : QuasicoherentDerivedCategory X) (N : ℕ)
     (hN : ∀ (M : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)), M.IsQuasicoherent →
-      ∀ p : ℤ, (N : ℤ) ≤ p → IsZero (((groupSections X).rightDerivedPlus p).obj M))
+      ∀ p : ℤ, (N : ℤ) ≤ p → IsZero (((CategoryTheory.Functor.rightDerivedPlus (groupSections X) p)).obj M))
     (p j : ℤ) (hp : p < 0 ∨ (N : ℤ) ≤ p) :
     IsZero (((hypercohomologySpectralSequence X.toRingedSpace K.obj).spectralSequence.page 2).X
       (p, j)) := by
@@ -272,7 +274,7 @@ The second page in bidegree `(i, j)` is `H^i(X, H^j(K))`, and `H^j(K)` is quasi-
 the uniform vanishing of the cohomology of quasi-coherent modules the term is zero unless
 `0 ≤ i ≤ N - 1`. -/
 @[stacks 0G9Q "boundedness"]
-theorem hypercohomologySpectralSequence_isBounded (X : Scheme.{u}) [CompactSpace X]
+theorem hypercohomologySpectralSequence_isBounded (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X]
     [QuasiSeparatedSpace X] (K : QuasicoherentDerivedCategory X) :
     IsBounded (hypercohomologySpectralSequence X.toRingedSpace K.obj).spectralSequence := by
   obtain ⟨N, hN⟩ := exists_isZero_rightDerivedPlus_groupSections X
@@ -297,20 +299,20 @@ the abutment of the unrenumbered spectral sequence to the hypercohomology of the
 complex of the filtration, which is transported to `K` along the representative and then along
 the two renumberings. -/
 @[stacks 0G9Q "convergence"]
-theorem hypercohomologySpectralSequence_abutsTo (X : Scheme.{u}) [CompactSpace X]
+theorem hypercohomologySpectralSequence_abutsTo (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X]
     [QuasiSeparatedSpace X] (K : QuasicoherentDerivedCategory X) :
-    (hypercohomologySpectralSequence X.toRingedSpace K.obj).spectralSequence.AbutsTo
+    (CategoryTheory.SpectralSequence.AbutsTo (hypercohomologySpectralSequence X.toRingedSpace K.obj).spectralSequence
       (fun n => (DerivedCategory.homologyFunctor
         (ModuleCat.{u} ((structureSheafRing X.toRingedSpace).obj.obj
           (op (⊤ : Opens X.carrier)))) n).obj
-        ((hypercohomologySpectralSequence X.toRingedSpace K.obj).truncation.RΓ.obj K.obj)) := by
+        ((hypercohomologySpectralSequence X.toRingedSpace K.obj).truncation.RΓ.obj K.obj))) := by
   obtain ⟨N, hN⟩ := exists_isZero_rightDerivedPlus_groupSections X
   set S := hypercohomologySpectralSequence X.toRingedSpace K.obj with hS
   obtain ⟨-, F, hF, -, hfinite, hInf, hgraded⟩ := S.truncation.convergence
     (fun n => exists_isZero_hypercohomology_filtration_obj X K S N hN n)
     (fun n => exists_isIso_hypercohomologyMap_filtration_ι X K S n)
-  have hAbuts : S.truncation.spectralSequence.AbutsTo
-      (fun n => hypercohomology X.toRingedSpace S.truncation.RΓ S.truncation.filtered.X n) :=
+  have hAbuts : (CategoryTheory.SpectralSequence.AbutsTo S.truncation.spectralSequence
+      (fun n => hypercohomology X.toRingedSpace S.truncation.RΓ S.truncation.filtered.X n)) :=
     ⟨hInf, F, hF, hfinite, hgraded⟩
   exact ((hAbuts.of_iso fun n => (DerivedCategory.homologyFunctor
     (ModuleCat.{u}
@@ -321,3 +323,4 @@ theorem hypercohomologySpectralSequence_abutsTo (X : Scheme.{u}) [CompactSpace X
 end AlgebraicGeometry
 
 end
+end Stacks

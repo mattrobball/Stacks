@@ -54,11 +54,13 @@ composition laws of the pushforwards.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe v v₁ v₂ u₁ u₂ u u₃ u₄ v₃ v₄
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {F : C ⥤ D} {R : Dᵒᵖ ⥤ RingCat.{v}} {S : Cᵒᵖ ⥤ RingCat.{v}}
@@ -67,19 +69,20 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 functors is conjugate, with respect to the two pullback-pushforward adjunctions, to the `eqToHom`
 of the resulting equality of the two pushforward functors. -/
 public theorem conjugateEquiv_pullbackCongr_inv {φ ψ : S ⟶ F.op ⋙ R} (hφψ : φ = ψ)
-    [(pushforward.{v} φ).IsRightAdjoint] [(pushforward.{v} ψ).IsRightAdjoint] :
-    conjugateEquiv (pullbackPushforwardAdjunction.{v} φ)
-        (pullbackPushforwardAdjunction.{v} ψ) (pullbackCongr.{v} hφψ).inv =
-      eqToHom (congrArg (fun k => pushforward.{v} k) hφψ) := by
+    [(PresheafOfModules.pushforward.{v} φ).IsRightAdjoint] [(PresheafOfModules.pushforward.{v} ψ).IsRightAdjoint] :
+    conjugateEquiv (PresheafOfModules.pullbackPushforwardAdjunction.{v} φ)
+        (PresheafOfModules.pullbackPushforwardAdjunction.{v} ψ) (pullbackCongr.{v} hφψ).inv =
+      eqToHom (congrArg (fun k => PresheafOfModules.pushforward.{v} k) hφψ) := by
   have h := Stacks.CategoryTheory.conjugateEquiv_leftAdjointUniq_ofNatIsoRight_hom
-    (pullbackPushforwardAdjunction.{v} ψ)
-    (eqToIso (congrArg (fun k ↦ pushforward.{v} k) hφψ.symm))
-    (pullbackPushforwardAdjunction.{v} φ)
+    (PresheafOfModules.pullbackPushforwardAdjunction.{v} ψ)
+    (eqToIso (congrArg (fun k ↦ PresheafOfModules.pushforward.{v} k) hφψ.symm))
+    (PresheafOfModules.pullbackPushforwardAdjunction.{v} φ)
   exact Eq.trans (congrArg _ (NatTrans.ext (funext fun _ ↦ rfl))) h
 
 end PresheafOfModules
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section PullbackIso
 
@@ -93,10 +96,10 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 /-- The identification of the pullback of sheaves of modules with the sheafification of the
 pullback of presheaves of modules is conjugate to the identity of the pushforward. -/
 public theorem conjugateEquiv_pullbackIso_hom :
-    conjugateEquiv (PullbackConstruction.adjunction.{v} φ)
-        (pullbackPushforwardAdjunction.{v} φ) (pullbackIso.{v} φ).hom = 𝟙 _ :=
+    conjugateEquiv (SheafOfModules.PullbackConstruction.adjunction.{v} φ)
+        (SheafOfModules.pullbackPushforwardAdjunction.{v} φ) (SheafOfModules.pullbackIso.{v} φ).hom = 𝟙 _ :=
   Stacks.CategoryTheory.conjugateEquiv_leftAdjointUniq_hom
-    (pullbackPushforwardAdjunction.{v} φ) (PullbackConstruction.adjunction.{v} φ)
+    (SheafOfModules.pullbackPushforwardAdjunction.{v} φ) (SheafOfModules.PullbackConstruction.adjunction.{v} φ)
 
 end PullbackIso
 
@@ -115,8 +118,8 @@ variable {C : Type u₁} [Category.{v₁} C] {C' : Type u₂} [Category.{v₂} C
   (φb : RC' ⟶ (b.sheafPushforwardContinuous RingCat.{u} J' K').obj RD')
   (φc : RC ⟶ (c.sheafPushforwardContinuous RingCat.{u} J K).obj RD)
   (φd : RD ⟶ (d.sheafPushforwardContinuous RingCat.{u} K K').obj RD')
-  [(pushforward.{v} φa).IsRightAdjoint] [(pushforward.{v} φb).IsRightAdjoint]
-  [(pushforward.{v} φc).IsRightAdjoint] [(pushforward.{v} φd).IsRightAdjoint]
+  [(SheafOfModules.pushforward.{v} φa).IsRightAdjoint] [(SheafOfModules.pushforward.{v} φb).IsRightAdjoint]
+  [(SheafOfModules.pushforward.{v} φc).IsRightAdjoint] [(SheafOfModules.pushforward.{v} φd).IsRightAdjoint]
 
 /-- Round a commuting square of morphisms of ringed sites, the comparison of the two composite
 pullbacks is conjugate to the comparison of the two composite pushforwards that the square
@@ -127,22 +130,23 @@ public theorem conjugateEquiv_pullbackSquareIso_inv (e : a ⋙ b ≅ c ⋙ d)
         (Functor.sheafPushforwardContinuousNatTrans e.hom RingCat.{u} J K').app RD' =
       comparisonComp φa φb) :
     conjugateEquiv
-        ((pullbackPushforwardAdjunction.{v} φa).comp (pullbackPushforwardAdjunction.{v} φb))
-        ((pullbackPushforwardAdjunction.{v} φc).comp (pullbackPushforwardAdjunction.{v} φd))
+        ((SheafOfModules.pullbackPushforwardAdjunction.{v} φa).comp (SheafOfModules.pullbackPushforwardAdjunction.{v} φb))
+        ((SheafOfModules.pullbackPushforwardAdjunction.{v} φc).comp (SheafOfModules.pullbackPushforwardAdjunction.{v} φd))
         (pullbackSquareIso.{v} φa φb φc φd e he).inv =
-      (pushforwardComp.{v} φc φd ≪≫ pushforwardCongr₂.{v} _ e he ≪≫
-        (pushforwardComp.{v} φa φb).symm).inv :=
+      (SheafOfModules.pushforwardComp.{v} φc φd ≪≫ SheafOfModules.pushforwardCongr₂.{v} _ e he ≪≫
+        (SheafOfModules.pushforwardComp.{v} φa φb).symm).inv :=
   Stacks.CategoryTheory.conjugateEquiv_leftAdjointUniq_ofNatIsoRight_hom
-    ((pullbackPushforwardAdjunction.{v} φc).comp (pullbackPushforwardAdjunction.{v} φd))
-    (pushforwardComp.{v} φc φd ≪≫ pushforwardCongr₂.{v} _ e he ≪≫
-      (pushforwardComp.{v} φa φb).symm)
-    ((pullbackPushforwardAdjunction.{v} φa).comp (pullbackPushforwardAdjunction.{v} φb))
+    ((SheafOfModules.pullbackPushforwardAdjunction.{v} φc).comp (SheafOfModules.pullbackPushforwardAdjunction.{v} φd))
+    (SheafOfModules.pushforwardComp.{v} φc φd ≪≫ SheafOfModules.pushforwardCongr₂.{v} _ e he ≪≫
+      (SheafOfModules.pushforwardComp.{v} φa φb).symm)
+    ((SheafOfModules.pullbackPushforwardAdjunction.{v} φa).comp (SheafOfModules.pullbackPushforwardAdjunction.{v} φb))
 
 end SquareIso
 
 end SheafOfModules
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y Z : B.Scheme} (a : X ⟶ Y) (b : Y ⟶ Z)
 
@@ -236,10 +240,11 @@ public theorem conjugateEquiv_smallEtalePullbackCompIso_inv :
 end AlgebraicGeometry.SmallEtale
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{v₁} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{v₁} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
   {x y z : 𝒳} (φ : x ⟶ y) (ψ : y ⟶ z)
 
@@ -356,3 +361,4 @@ public theorem conjugateEquiv_smallEtalePullbackComparisonCompIso_inv :
   exact Stacks.CategoryTheory.conjugateEquiv_leftAdjointUniq_ofNatIsoRight_hom _ _ _
 
 end AlgebraicGeometry.Stack
+end Stacks

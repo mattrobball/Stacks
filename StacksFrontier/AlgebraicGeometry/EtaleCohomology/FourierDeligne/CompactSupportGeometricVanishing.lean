@@ -83,7 +83,7 @@ end SepClosed
 section Comparison
 
 variable (Λ : Type) [Ring Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
   [Algebra k kbar]
 
 /-- **`Hⁱ_c(X_k̄, G)` is the compactly supported cohomology of `G|_{X_k̄}` over `k̄`**, computed
@@ -115,7 +115,7 @@ attribute [local instance] etaleModuleInverseImage_preservesFiniteLimits
 
 variable (Λ : Type) [Ring Λ] [Finite Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
   (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f))
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 omit [Fintype k] in
 /-- The spectrum of a field extension surjects onto the spectrum of the base field. -/

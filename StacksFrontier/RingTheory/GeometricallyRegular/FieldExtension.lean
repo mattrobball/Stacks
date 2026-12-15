@@ -60,7 +60,7 @@ universe u v w
 
 /-- **A localization of a regular ring is a regular ring.** If `R` is a regular ring and `S` is a
 localization of `R` at a submonoid `M`, then `S` is a regular ring. -/
-public theorem IsRegularRing.of_isLocalization {R : Type u} [CommRing R] [IsRegularRing R]
+public theorem _root_.Stacks.IsRegularRing.of_isLocalization {R : Type u} [CommRing R] [IsRegularRing R]
     (M : Submonoid R) (S : Type v) [CommRing S] [Algebra R S] [IsLocalization M S] :
     IsRegularRing S := by
   have : IsNoetherianRing S := IsLocalization.isNoetherianRing M S inferInstance
@@ -69,12 +69,12 @@ public theorem IsRegularRing.of_isLocalization {R : Type u} [CommRing R] [IsRegu
   have : IsLocalization.AtPrime (Localization.AtPrime q) (q.comap (algebraMap R S)) :=
     IsLocalization.isLocalization_isLocalization_atPrime_isLocalization M
       (T := Localization.AtPrime q) q
-  exact _root_.IsRegularRing.isRegularLocalRing_of_isLocalization (q.comap (algebraMap R S))
+  exact Stacks.IsRegularRing.isRegularLocalRing_of_isLocalization (q.comap (algebraMap R S))
     (Localization.AtPrime q)
 
 namespace Stacks.GeometricallyRegular.Criterion
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- Let `C` be a regular `R`-algebra, let `B` be a smooth `R`-algebra and let `L` be a localization
 of `B` at a submonoid `M`. Then `C ⊗[R] L` is a regular ring. -/
@@ -100,7 +100,7 @@ private theorem isRegularRing_tensorProduct_of_smooth_of_isLocalization (R : Typ
       (C ⊗[R] L) :=
     IsLocalization.tensorProduct_tensorProduct_right R C M L
       (by ext r; simp [RingHom.algebraMap_toAlgebra, F])
-  exact _root_.IsRegularRing.of_isLocalization
+  exact Stacks.IsRegularRing.of_isLocalization
     (M.map (Algebra.TensorProduct.includeRight (R := R) (A := C))) (C ⊗[R] L)
 
 /-- For field extensions `F/k` and `K'/F`, the ring `(F ⊗[k] A) ⊗[F] K'` is regular if and only
@@ -134,7 +134,7 @@ private theorem isRegularRing_tensorProduct_of_isTranscendentalSeparable (k : Ty
       ((isRegularRing_tensorProduct_cancel_iff k A k' K').mp
         (isRegularRing_tensorProduct_of_smooth_of_isLocalization k' (k' ⊗[k] A) ↥B K'
           (nonZeroDivisors ↥B)))
-  exact _root_.IsRegularRing.of_faithfullyFlat ((K ⊗[k] A) ⊗[K] K')
+  exact Stacks.IsRegularRing.of_faithfullyFlat ((K ⊗[k] A) ⊗[K] K')
 
 end Stacks.GeometricallyRegular.Criterion
 
@@ -157,7 +157,7 @@ with `IsPurelyInseparable`. The source's hypothesis that `A` be Noetherian is no
 implied by either side, since `A ≃ₐ[k] k ⊗[k] A`. The extension fields range over a single free
 universe, `w := u` giving the source's statement in full. See the module docstring.",
   ega "0 22.5.8" "b) ⇔ b')", ega "IV 6.7.7" "(b) ⇔ (c), special case"]
-public theorem forall_isRegularRing_tensorProduct_essFiniteType_iff_finite_isPurelyInseparable
+public theorem _root_.Stacks.Algebra.forall_isRegularRing_tensorProduct_essFiniteType_iff_finite_isPurelyInseparable
     (k : Type u) (A : Type v) [Field k] [CommRing A] [Algebra k A] :
     (∀ (K : Type w) [Field K] [Algebra k K] [Algebra.EssFiniteType k K],
         IsRegularRing (K ⊗[k] A)) ↔
@@ -165,7 +165,7 @@ public theorem forall_isRegularRing_tensorProduct_essFiniteType_iff_finite_isPur
         IsRegularRing (K ⊗[k] A) := by
   refine ⟨fun h K _ _ _ _ => h K, fun h K _ _ _ => ?_⟩
   obtain ⟨K', k', _, -, _, _, hsep, -, -, -⟩ :=
-    exists_isPurelyInseparable_and_isTranscendentalSeparable_of_essFiniteType k K
+    Stacks.exists_isPurelyInseparable_and_isTranscendentalSeparable_of_essFiniteType k K
       (AlgebraicClosure K)
   have : IsRegularRing (↥k' ⊗[k] A) := h ↥k'
   have : Algebra.EssFiniteType K ↥K' := inferInstance
@@ -177,12 +177,12 @@ public theorem forall_isRegularRing_tensorProduct_essFiniteType_iff_finite_isPur
 
 /-- Geometric regularity can be tested after an essentially finite type field extension in any
 universe. -/
-public theorem isRegularRing_tensorProduct_of_isGeometricallyRegular
+public theorem _root_.Stacks.Algebra.isRegularRing_tensorProduct_of_isGeometricallyRegular
     (k : Type u) (R : Type v) [Field k] [CommRing R] [Algebra k R]
-    [Algebra.IsGeometricallyRegular k R]
+    [Stacks.Algebra.IsGeometricallyRegular k R]
     (K : Type w) [Field K] [Algebra k K] [Algebra.EssFiniteType k K] :
     IsRegularRing (K ⊗[k] R) := by
-  refine (Algebra.forall_isRegularRing_tensorProduct_essFiniteType_iff_finite_isPurelyInseparable
+  refine (Stacks.Algebra.forall_isRegularRing_tensorProduct_essFiniteType_iff_finite_isPurelyInseparable
     k R).mpr (fun L _ _ _ _ => ?_) K
   have : Algebra.IsAlgebraic k L := Algebra.IsAlgebraic.of_finite k L
   let f : L →ₐ[k] AlgebraicClosure k := IsAlgClosed.lift

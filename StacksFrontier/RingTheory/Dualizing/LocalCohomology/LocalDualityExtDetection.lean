@@ -47,9 +47,10 @@ objects in the image of `Dualizing.localCohomologyFunctor`.
 * [Stacks Project, Tag 0A06](https://stacks.math.columbia.edu/tag/0A06)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance] HasDerivedCategory.standard
   Dualizing.hasProductsOfShape_nat_derivedCategory
@@ -230,3 +231,4 @@ theorem homologyMap_localCohomology_eq_zero_of_forall_comp_eq_zero_of_bounded
 end Dualizing.LocalDuality
 
 end
+end Stacks

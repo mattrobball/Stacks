@@ -17,9 +17,10 @@ and the coordinates agree (Stacks 0ERW, proof).
 * [Stacks Project, Tag 0ERW](https://stacks.math.columbia.edu/tag/0ERW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
@@ -28,6 +29,7 @@ attribute [local instance] HasBinaryBiproducts.of_hasBinaryProducts
 attribute [-instance] CategoryTheory.catToReflQuiver
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
   AlgebraicGeometry.Space.CartesianChartFamily.site
@@ -36,9 +38,9 @@ attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSit
   AlgebraicGeometry.BigFppfOver.siteMapOver
 
 /-- The chart readings of `ℰ ⊕ 𝒪` and `ℰ` are quasi-coherent, and `ℰ ⊕ 𝒪 ⟶ ℰ` is an epi. -/
-private theorem chart_instances {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+private theorem chart_instances {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X : AlgebraicSpaces B S hS} (E : Modules.{u, u} B S hS X.obj X.property)
-    (hE : (addUnit X.property E).IsQuasicoherentOnSite) (hE' : E.IsQuasicoherentOnSite)
+    (hE : (SheafOfModules.IsQuasicoherentOnSite (addUnit X.property E))) (hE' : (SheafOfModules.IsQuasicoherentOnSite E))
     (V : SmallEtale B S hS X.obj) :
     (chartBundleModule (addUnit X.property E) V).IsQuasicoherent ∧
       (chartBundleModule E V).IsQuasicoherent ∧
@@ -47,15 +49,15 @@ private theorem chart_instances {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.C
     @isQuasicoherent_chartBundleModule B S hS X E hE' V,
     epi_chartModuleMap (biprod.fst : addUnit X.property E ⟶ E) biprod.inl biprod.inl_fst V⟩
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
     (E : Modules.{u, u} B S hS X.obj X.property) {r : ℕ}
     (hr : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS X.obj X.property) E r)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
       (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)]
-    {V : SmallEtale B S hS X.obj} (m : V ⟶ bundleBaseChart X) [IsAffine (chartScheme V)]
+    {V : SmallEtale B S hS X.obj} (m : V ⟶ bundleBaseChart X) [AlgebraicGeometry.IsAffine (chartScheme V)]
 
 omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
-  (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] [IsAffine (chartScheme V)] in
+  (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] [AlgebraicGeometry.IsAffine (chartScheme V)] in
 /-- The value of a ratio of inverse images along `ι : U ⟶ P` does not depend on the spelling of
 `P`, of `ι`, `π` and of the two numerators. -/
 theorem ratio_val_app_congr {U P P' : AlgebraicSpaces B S hS} (hP : P = P') {ι : U ⟶ P}
@@ -86,7 +88,7 @@ theorem ratio_val_app_congr {U P P' : AlgebraicSpaces B S hS} (hP : P = P') {ι 
   rfl
 
 omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
-  (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] [IsAffine (chartScheme V)] in
+  (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] [AlgebraicGeometry.IsAffine (chartScheme V)] in
 /-- `m ↦ (m, 0)` on `π^*ℰ`, in the spelling of the projective bundle. -/
 theorem projectiveCompletionTautologicalInl_eq_bundle :
     projectiveCompletionTautologicalInl E hr =
@@ -99,7 +101,7 @@ theorem projectiveCompletionTautologicalInl_eq_bundle :
   with_reducible rfl
 
 omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
-  (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] [IsAffine (chartScheme V)] in
+  (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] [AlgebraicGeometry.IsAffine (chartScheme V)] in
 /-- `AlgebraicGeometry.Space.projectiveCompletionTautologicalInl_eq_bundle` across the two
 spellings of the source and target. -/
 theorem heq_projectiveCompletionTautologicalInl_bundle :
@@ -113,7 +115,7 @@ theorem heq_projectiveCompletionTautologicalInl_bundle :
   (heq_of_eq (projectiveCompletionTautologicalInl_eq_bundle E hr)).symm
 
 omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
-  (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] [IsAffine (chartScheme V)] in
+  (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] [AlgebraicGeometry.IsAffine (chartScheme V)] in
 /-- `AlgebraicGeometry.Space.projectiveCompletionSectionHom_eq_bundle` across the two spellings
 of the source and target. -/
 theorem heq_projectiveCompletionSectionHom_bundle :
@@ -132,7 +134,7 @@ theorem heq_projectiveCompletionSectionHom_bundle :
   (heq_of_eq (projectiveCompletionSectionHom_eq_bundle E hr)).symm
 
 omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
-  (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] [IsAffine (chartScheme V)] in
+  (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] [AlgebraicGeometry.IsAffine (chartScheme V)] in
 /-- The inverse image of a section of `ℰ` at the chart `U_V`, in the spelling of the projective
 bundle. -/
 theorem modulePullbackChartSection_affinePartChart_eq_bundle (x : E.val.obj (op V)) :
@@ -164,7 +166,7 @@ theorem modulePullbackChartSection_affinePartChart_eq_bundle (x : E.val.obj (op 
   rfl
 
 omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
-  (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] [IsAffine (chartScheme V)] in
+  (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] [AlgebraicGeometry.IsAffine (chartScheme V)] in
 /-- `AlgebraicGeometry.Space.modulePullbackChartSection_affinePartChart_eq_bundle` across the two
 spellings of the module. -/
 theorem heq_modulePullbackChartSection_bundle (x : E.val.obj (op V)) :
@@ -195,7 +197,7 @@ theorem heq_modulePullbackChartSection_bundle (x : E.val.obj (op V)) :
   (heq_of_eq (modulePullbackChartSection_affinePartChart_eq_bundle E hr m x)).symm
 
 omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree
-  (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] [IsAffine (chartScheme V)] in
+  (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E)] [AlgebraicGeometry.IsAffine (chartScheme V)] in
 /-- The value of `q` on a chart section, in the spelling of the projective bundle. -/
 theorem projectiveCompletionAffinePartQuotient_val_app_eq_bundle (x : E.val.obj (op V)) :
     ((modulePullbackCompIso B S hS (projectiveCompletionAffinePartHomBundle E hr)
@@ -284,7 +286,7 @@ theorem affinePartOverChartIsoComplement_splitQuotientComplementIso_appTop_coord
         ((completionChartUnitSplitting E V).splitQuotientComplementIso
             (chartBundleModuleFreeIso E V e
             (isQuasicoherentOnSite_of_isFiniteLocallyFreeOfRank X.property hr))).hom).appTop
-        (AffineSpace.coord (chartScheme V) j) =
+        (AlgebraicGeometry.AffineSpace.coord (chartScheme V) j) =
       Stacks.RelativeProj.UnitSplitting.coordVector
           (chartBundleModuleFreeIso E V e
           (isQuasicoherentOnSite_of_isFiniteLocallyFreeOfRank X.property hr))
@@ -331,7 +333,7 @@ theorem affinePartOverChartIsoComplement_splitQuotientComplementIso_appTop_coord
         _ (chartBundleHomOfSite_comp_chartBundleToChart
       (hE := isQuasicoherentOnSite_addUnit hr) _ _ _)
     (range_chartBundleHomOfSite_affinePart_subset E hr m)
-  rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply, h1]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply, h1]
   exact h2.symm.trans ((congrFun h3 j).trans (congrFun h4 j).symm)
 
 /-- The coordinates of `U ×_X V ⟶ E ×_X V ≅ 𝐀^n_V` are the values of `q` on the inverse images
@@ -344,7 +346,7 @@ theorem projectiveCompletionAffinePartChartToVectorBundleChart_vectorBundleChart
             (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E) V
           (polynomialChartRingEquiv B S hS X
               (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E) V e)).hom).appTop
-        (AffineSpace.coord (chartScheme V) j) =
+        (AlgebraicGeometry.AffineSpace.coord (chartScheme V) j) =
       (projectiveCompletionAffinePartQuotient E hr
           (isIso_modulePullback_projectiveCompletionAffinePartHom_projectiveCompletionSectionHom E
             hr)).val.app (Opposite.op (affinePartChartOverChart E hr m))
@@ -354,7 +356,7 @@ theorem projectiveCompletionAffinePartChartToVectorBundleChart_vectorBundleChart
             affinePartChartOverChart_comm E hr m⟩
           (SymAlgSections.sectionsBasis B S hS X
               (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E) V e j)) := by
-  rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
       vectorBundleChartIsoOfRingEquiv_hom_appTop_coord,
     polynomialChartRingEquiv_X]
   exact appTop_projectiveCompletionAffinePartChartToVectorBundleChart_gen E hr m _
@@ -380,7 +382,7 @@ theorem isIso_toScheme_map_projectiveCompletionAffinePartChartToVectorBundleChar
         ((completionChartUnitSplitting E V).splitQuotientComplementIso
             (chartBundleModuleFreeIso E V e
             (isQuasicoherentOnSite_of_isFiniteLocallyFreeOfRank X.property hr))).hom := by
-    refine AffineSpace.hom_ext ?_ (fun j => ?_)
+    refine AlgebraicGeometry.AffineSpace.hom_ext ?_ (fun j => ?_)
     · have h1 := vectorBundleChartIsoOfRingEquiv_hom_over B S hS X
         (show SheafOfModules.{u} (structureRingSheaf B S hS X) from E) V
         (polynomialChartRingEquiv B S hS X
@@ -423,3 +425,4 @@ end Chart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -84,17 +84,19 @@ discharging a bound.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars
 
 universe u
 
 namespace CochainComplex.KFlat
+open scoped _root_.CochainComplex
 
 /-- **A bounded-above complex of projective modules is K-flat.** Projective modules are flat, so
 this is the projective case of [Stacks, Tag 064K], `CochainComplex.KFlat.kFlat_of_flat`. -/
@@ -215,3 +217,4 @@ def derivedPullbackTildeExtendScalarsIsoTwoTerm (P : CochainComplex (ModuleCat.{
 end AlgebraicGeometry
 
 end
+end Stacks

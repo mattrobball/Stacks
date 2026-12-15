@@ -162,7 +162,7 @@ def map : Proj (grading 𝒜 S) ⟶ Proj 𝒜 :=
 theorem map_toSpecZero :
     map 𝒜 S ≫ Proj.toSpecZero 𝒜 = Proj.toSpecZero (grading 𝒜 S) ≫
       Spec.map (CommRingCat.ofHom (includeRight 𝒜 S).gradedZeroRingHom) :=
-  Proj.map_toSpecZero _ _
+  AlgebraicGeometry.Proj.map_toSpecZero _ _
 
 /-! ### The comparison on a standard affine chart -/
 

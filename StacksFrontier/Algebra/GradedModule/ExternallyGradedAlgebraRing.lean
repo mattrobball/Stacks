@@ -36,9 +36,10 @@ instance by a monoid object of graded vector spaces) to the graded algebra `H^*(
 * `ExternallyGradedAlgebra.totalMap_id`, `ExternallyGradedAlgebra.totalMap_comp`: functoriality.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open DirectSum
+open _root_.DirectSum
 
 universe u v
 
@@ -220,3 +221,4 @@ theorem totalMap_comp (f : ∀ n, A.piece n →ₗ[R] B.piece n) (hf₁ hf₂)
 end ExternallyGradedAlgebra
 
 end
+end Stacks

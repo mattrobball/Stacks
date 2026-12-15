@@ -92,9 +92,10 @@ a `Deformation.Artin.FormalBase` carries exactly those two conditions on
 * [Stacks Project, Tag 0DQZ](https://stacks.math.columbia.edu/tag/0DQZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 namespace AlgebraicGeometry.Stack
 
@@ -262,7 +263,7 @@ end ChartPoint
 section HatX
 
 variable (D : AlgebraicGeometry.Stack.VersalSituation.{u, w}) (x : D.𝒳.val.val.obj)
-  (c : D.𝒳.val.val.p.ChoiceOfPullbacks)
+  (c : (CategoryTheory.Functor.ChoiceOfPullbacks D.𝒳.val.val.p))
   (u₀ : ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x).left)
   {Λ : Type u} [CommRing Λ] (iΛ : Spec (.of Λ) ⟶ D.S) [IsOpenImmersion iΛ]
   [Algebra Λ (((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x).left.residueField u₀)]
@@ -419,3 +420,4 @@ theorem exists_isVersalRingAt_completion_of_isVersalAt
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

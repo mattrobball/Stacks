@@ -25,6 +25,7 @@ universe. This file identifies the subcategory of the derived category of sheave
   subcategory is equivalent to `D_QCoh(𝒪_F)`.**
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -35,15 +36,16 @@ attribute [local instance]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AffineSiteBaseChange
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **The affine étale site of `F` is flatly cofinal for its underlying scheme functor**: every
@@ -69,14 +71,14 @@ theorem AffineEtale.isFlatCofinal :
 `AlgebraicGeometry.Space.affineEtaleLiftedSite`: the scheme of the affine étale chart it
 corresponds to in the small model. -/
 noncomputable abbrev affineEtaleLiftedToScheme :
-    (affineEtaleLiftedSite.{u, m} B S hS F hF).C ⥤ Scheme.{u} :=
-  haveI := essentiallySmall_lift.{m, u} (AffineEtale B S hS F)
+    (affineEtaleLiftedSite.{u, m} B S hS F hF).C ⥤ AlgebraicGeometry.Scheme.{u} :=
+  haveI := CategoryTheory.essentiallySmall_lift.{m, u} (AffineEtale B S hS F)
   (equivSmallModel.{max u m} (AffineEtale B S hS F)).inverse ⋙ AffineEtale.toScheme B S hS F
 
 /-- The schemes underlying the objects of the lifted affine étale site are affine. -/
 theorem isAffine_affineEtaleLiftedToScheme
     (y : (affineEtaleLiftedSite.{u, m} B S hS F hF).C) :
-    IsAffine ((affineEtaleLiftedToScheme.{u, m} B S hS F hF).obj y) :=
+    AlgebraicGeometry.IsAffine ((affineEtaleLiftedToScheme.{u, m} B S hS F hF).obj y) :=
   AffineEtale.isAffine_toScheme B S hS F _
 
 attribute [local instance] AlgebraicGeometry.Space.isAffine_affineEtaleLiftedToScheme
@@ -86,7 +88,7 @@ the affine étale site, transported along its small model. -/
 theorem isFlatCofinal_affineEtaleLiftedSite :
     IsFlatCofinal (affineEtaleLiftedToScheme.{u, m} B S hS F hF)
       (affineEtaleLiftedSite.{u, m} B S hS F hF).J :=
-  have := essentiallySmall_lift.{m, u} (AffineEtale B S hS F)
+  have := CategoryTheory.essentiallySmall_lift.{m, u} (AffineEtale B S hS F)
   (AffineEtale.isFlatCofinal B S hS F).inducedTopology
     (equivSmallModel.{max u m} (AffineEtale B S hS F))
 
@@ -114,7 +116,7 @@ theorem isCartesianPushforward_affineEtaleLiftedSite_iff
       DerivedCategoryB.derivedCategoryB (cartesianSheaves.{max u m}
         (Stacks.SheafOfModules.Tensor.ringSheaf
           (affineEtaleLiftedSite.{u, m} B S hS F hF).O)) K :=
-  have := essentiallySmall_lift.{m, u} (AffineEtale B S hS F)
+  have := CategoryTheory.essentiallySmall_lift.{m, u} (AffineEtale B S hS F)
   isCartesianPushforward_iff_of_ringTransport.{u, m}
     (affineEtaleLiftedSite.{u, m} B S hS F hF) (affineEtaleLiftedToScheme.{u, m} B S hS F hF)
     (isFlatCofinal_affineEtaleLiftedSite.{u, m} B S hS F hF)
@@ -168,3 +170,4 @@ noncomputable def cartesianPushforwardEquivalenceQuasicoherentDerived :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

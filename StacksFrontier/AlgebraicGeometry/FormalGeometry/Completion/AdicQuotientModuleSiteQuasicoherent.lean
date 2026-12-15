@@ -160,7 +160,7 @@ end Powers
 
 section Quotient
 
-variable {X : RingedSite.{u, u, u}}
+variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
@@ -175,7 +175,7 @@ omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrp
 theorem isFiniteType_idealPow
     (hI : PresheafOfModules.IsFiniteType X.J I.toPresheafOfModules) (n : ℕ) :
     (idealPow I n).toSheafOfModules.IsFiniteType :=
-  _root_.SheafOfModules.isFiniteType_of_presheaf_isFiniteType _
+  SheafOfModules.isFiniteType_of_presheaf_isFiniteType _
     (presheafIsFiniteType_idealPow I hI n)
 
 /-- **`𝒪/ℐⁿ` is quasi-coherent**, for a sheaf of ideals of finite type on a ringed site.
@@ -266,7 +266,7 @@ Quasi-coherence of the cohomology sheaves of `K` is free from pseudo-coherence b
 [Stacks, Tag 08E5], so a pseudo-coherent `K` — which is what [Stacks, Tag 0A0K] part (2) assumes
 — needs nothing further. -/
 theorem isQuasicoherent_homology_adicReductionTower_of_isPseudoCoherent
-    (hK : RingedSpace.IsPseudoCoherent (X := Y.toRingedSpace) K) (n : ℕᵒᵖ) (p : ℤ) :
+    (hK : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := Y.toRingedSpace) K) (n : ℕᵒᵖ) (p : ℤ) :
     ((DerivedCategory.homologyFunctor Y.Modules p).obj
       ((AlgebraicGeometry.RingedSite.adicReductionTower
         (Stacks.SheafOfModules.opensRingedSite Y.sheaf)

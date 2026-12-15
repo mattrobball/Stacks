@@ -98,7 +98,7 @@ public def overMapPullbackConstantSheafIso {X Y : C} (f : X ⟶ Y) :
     constantSheaf (J.over Y) A ⋙ J.overMapPullback A f ≅ constantSheaf (J.over X) A :=
   have hadj : J.overMapPullback A f ⊣
       (Over.pullback f).sheafPushforwardContinuous A (J.over Y) (J.over X) :=
-    (Over.mapPullbackAdj f).sheafPushforwardAdjunction A
+    (CategoryTheory.Adjunction.sheafPushforwardAdjunction (adj := (Over.mapPullbackAdj f)) A)
   have : ((Over.pullback f).sheafPushforwardContinuous A
       (J.over Y) (J.over X)).IsRightAdjoint := ⟨_, ⟨hadj⟩⟩
   (((constantSheafAdj (J.over Y) A Over.mkIdTerminal).comp hadj).ofNatIsoRight

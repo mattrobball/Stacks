@@ -25,18 +25,20 @@ through `AlgebraicGeometry.geometricQuotientGaloisEquiv_spec`; `δ γ⁻¹` then
 by Tag 0BTX. The path is chosen inside the proof only.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Sections
 
-variable {Y : Scheme.{u}} [ConnectedSpace Y] (y : GeometricPoint Y)
+variable {Y : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace Y] (y : GeometricPoint Y)
 
 /-- The point of the geometric fibre of the terminal cover `Y ⟶ Y`. -/
 def terminalCoverPoint : (finiteEtaleFiberFunctor y).obj (terminalCover Y) :=
@@ -78,7 +80,7 @@ end Sections
 
 section Path
 
-variable {Y S : Scheme.{u}} [ConnectedSpace Y] [ConnectedSpace S] (pr : Y ⟶ S) (s : Y ⟶ Y)
+variable {Y S : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace Y] [ConnectedSpace S] (pr : Y ⟶ S) (s : Y ⟶ Y)
   (hs : s ≫ pr = pr) (y : GeometricPoint Y)
 
 /-- The geometric fibre functors of `S` at `(y.map s).map pr` and at `y.map pr` agree when
@@ -129,8 +131,8 @@ end Path
 
 section Galois
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar]
   (y : GeometricPoint (fieldBaseChange (Over.mk f) kbar))
 
@@ -157,7 +159,7 @@ def fieldBaseChangeCoverPoint (V : FiniteEtaleOver X.obj)
     change (y.hom ≫ s ≫ τ) ≫ V.hom = y.hom ≫ fieldBaseChangeProj (Over.mk f) kbar
     rw [Category.assoc, Category.assoc, hτ, hs]⟩
 
-omit [GeometricallyConnected f] [IsAlgClosed kbar] in
+omit [AlgebraicGeometry.GeometricallyConnected f] [IsAlgClosed kbar] in
 /-- **The monodromy of a path on the point of an `X`-morphism.** For an endomorphism `s` of `X_k̄`
 over `X` and an `X`-morphism `τ : X_k̄ ⟶ W`, the monodromy `selfMapPathAut` of a path from `η̄` to
 its translate by `s` carries the point `τ` of the fibre of `W` to the point `τ ∘ s`. -/
@@ -188,12 +190,12 @@ theorem selfMapPathAut_app_fieldBaseChangeCoverPoint [ConnectedSpace X.obj]
   change y.hom ≫ s ≫ pullback.lift τ (𝟙 _) _ ≫ pullback.fst W.hom _ = y.hom ≫ s ≫ τ
   exact congrArg (fun z => y.hom ≫ s ≫ z) (pullback.lift_fst _ _ _)
 
-omit [GeometricallyConnected f] [IsAlgClosed kbar] in
+omit [AlgebraicGeometry.GeometricallyConnected f] [IsAlgClosed kbar] in
 /-- A point `q` of the fibre of a finite étale `k`-scheme `Y` at the image of `η̄` which factors
 through a `k̄`-point `e` of `Y` corresponds, in the fibre of the base change of `Y` to `X`, to the
 point of the `X`-morphism `X_k̄ ⟶ X ×_k Y` induced by `e`. -/
 theorem finiteEtaleFiberProjectionEquiv_symm_eq_fieldBaseChangeCoverPoint
-    (Y : FiniteEtaleOver (Spec (.of k))) (e : Spec (.of kbar) ⟶ Y.left)
+    (Y : FiniteEtaleOver (AlgebraicGeometry.Spec (.of k))) (e : AlgebraicGeometry.Spec (.of kbar) ⟶ Y.left)
     (he : e ≫ Y.hom = specAlgebraMap k kbar)
     (q : finiteEtaleFiber ((y.map (fieldBaseChangeObjProj B X f kbar
       (contains_fieldBaseChange_of_isCurve B X f kbar)).hom).map f) Y)
@@ -319,8 +321,8 @@ theorem fieldBaseChangeCoverPoint_galoisBaseChange
           (fieldBaseChangeCoverPoint B X f kbar y W (𝟙 _) (Category.id_comp _) τ' hτ') =
         fieldBaseChangeCoverPoint B X f kbar y W s hs τ' hτ' :=
     selfMapPathAut_app_fieldBaseChangeCoverPoint B X f kbar y s hs π
-  have : CompactSpace X.obj := QuasiCompact.compactSpace_of_compactSpace f
-  have : QuasiSeparatedSpace X.obj := quasiSeparatedSpace_of_quasiSeparated f
+  have : CompactSpace X.obj := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : QuasiSeparatedSpace X.obj := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   have hker := range_etaleFundamentalGroupMap_eq_ker_of_isPullback_isAlgClosed k kbar f
     (fieldBaseChangeObjProj B X f kbar (contains_fieldBaseChange_of_isCurve B X f kbar)).hom
     (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))
@@ -340,3 +342,4 @@ end Galois
 end AlgebraicGeometry
 
 end
+end Stacks

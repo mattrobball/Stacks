@@ -149,20 +149,20 @@ def HasIrreducibleHigherRankCriterion (X : Scheme.{u}) : Prop :=
   ∀ (Z₀ : Set X), IsClosed Z₀ → ∀ ξ : X, IsGenericPoint ξ Z₀ →
     ∀ P : X.Modules → Prop, P (⊤_ X.Modules) →
       (∀ S : ShortComplex X.Modules, S.ShortExact →
-        S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent → P S.X₁ → P S.X₃ → P S.X₂) →
-      (∀ F : X.Modules, F.IsCoherent →
+        (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) → P S.X₁ → P S.X₃ → P S.X₂) →
+      (∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) →
         (∃ n : ℕ, P (∏ᶜ fun _ : Fin (n + 1) => F)) → P F) →
-      (∀ (I : X.IdealSheafData) [IsIntegral I.subscheme],
+      (∀ (I : X.IdealSheafData) [AlgebraicGeometry.IsIntegral I.subscheme],
         (I.support : Set X) ⊆ Z₀ → (I.support : Set X) ≠ Z₀ →
         ∀ (H : (SheafOfModules.unit I.subscheme.ringCatSheaf).Submodule)
           [H.toSheafOfModules.IsQuasicoherent],
           P ((Scheme.Modules.pushforward I.subschemeι).obj H.toSheafOfModules)) →
-      (∃ G : X.Modules, G.IsCoherent ∧
+      (∃ G : X.Modules, (Root.SheafOfModules.IsCoherent G) ∧
         (∀ x : X, x ∈ Z₀ ↔ Nontrivial (G.presheaf.stalk x)) ∧
         Tag01YEStalkBridge.IsMaximalIdealAnnihilated G ξ ∧
         (∀ J : X.IdealSheafData, ξ ∉ J.support →
           ∃ G' : G.Submodule,
-            G'.toSheafOfModules.IsCoherent ∧
+            (Root.SheafOfModules.IsCoherent G'.toSheafOfModules) ∧
             (∀ (U : X.affineOpens) (s : Γ(G'.toSheafOfModules, U.val)),
               (Scheme.Modules.Hom.app G'.ι U.val s : Γ(G, U.val)) ∈
                 J.ideal U • (⊤ : Submodule Γ(X, U.val) Γ(G, U.val))) ∧
@@ -170,7 +170,7 @@ def HasIrreducibleHigherRankCriterion (X : Scheme.{u}) : Prop :=
               (((TopCat.Presheaf.stalkFunctor Ab ξ).map
                 (Scheme.Modules.Hom.mapPresheaf G'.ι)).hom) ∧
             P G'.toSheafOfModules)) →
-      ∀ F : X.Modules, F.IsCoherent →
+      ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) →
         (∀ x : X, Nontrivial (F.presheaf.stalk x) → x ∈ Z₀) → P F
 
 /-! ### [Stacks, Tag 01YM] -/
@@ -185,24 +185,24 @@ The proof is the source's: the reduction of [Stacks, Tag 01YG] brings the goal d
 images of quasi-coherent ideal sheaves off integral closed subschemes, and those are handled by
 well-founded induction on their closed ranges, each step being [Stacks, Tag 01YL] applied to that
 range with the inductive hypothesis supplying 01YL's `hproper`. -/
-theorem property_higher_rank_of_criteria (X : Scheme.{u}) [IsNoetherian X]
+theorem property_higher_rank_of_criteria (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (h01YE : Tag01YEStalkBridge.HasGenericStalkIdealCoproductSub X)
     (h01YL : HasIrreducibleHigherRankCriterion X)
     (P : X.Modules → Prop)
     (hzero : P (⊤_ X.Modules))
     (hext : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent → P S.X₁ → P S.X₃ → P S.X₂)
-    (hsum : ∀ F : X.Modules, F.IsCoherent →
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) → P S.X₁ → P S.X₃ → P S.X₂)
+    (hsum : ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) →
       (∃ n : ℕ, P (∏ᶜ fun _ : Fin (n + 1) => F)) → P F)
-    (hgeneric : ∀ (I : X.IdealSheafData) [IsIntegral I.subscheme],
-      ∃ G : X.Modules, G.IsCoherent ∧
+    (hgeneric : ∀ (I : X.IdealSheafData) [AlgebraicGeometry.IsIntegral I.subscheme],
+      ∃ G : X.Modules, (Root.SheafOfModules.IsCoherent G) ∧
         (∀ x : X, x ∈ I.support ↔ Nontrivial (G.presheaf.stalk x)) ∧
         Tag01YEStalkBridge.IsMaximalIdealAnnihilated G
           (I.subschemeι (genericPoint I.subscheme)) ∧
         (∀ J : X.IdealSheafData,
           I.subschemeι (genericPoint I.subscheme) ∉ J.support →
           ∃ G' : G.Submodule,
-            G'.toSheafOfModules.IsCoherent ∧
+            (Root.SheafOfModules.IsCoherent G'.toSheafOfModules) ∧
             (∀ (U : X.affineOpens) (s : Γ(G'.toSheafOfModules, U.val)),
               (Scheme.Modules.Hom.app G'.ι U.val s : Γ(G, U.val)) ∈
                 J.ideal U • (⊤ : Submodule Γ(X, U.val) Γ(G, U.val))) ∧
@@ -211,12 +211,12 @@ theorem property_higher_rank_of_criteria (X : Scheme.{u}) [IsNoetherian X]
                 (I.subschemeι (genericPoint I.subscheme))).map
                   (Scheme.Modules.Hom.mapPresheaf G'.ι)).hom) ∧
             P G'.toSheafOfModules)) :
-    ∀ F : X.Modules, F.IsCoherent → P F := by
+    ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → P F := by
   classical
   -- The statement of the Noetherian induction: `P` for the direct images of quasi-coherent
   -- ideal sheaves off the integral closed subschemes whose range is `C`.
   let motive : Closeds X → Prop := fun C =>
-    ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z],
+    ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z],
       (Scheme.Hom.ker i).support = C →
       ∀ H : (SheafOfModules.unit Z.ringCatSheaf).Submodule,
         H.toSheafOfModules.IsQuasicoherent →
@@ -227,7 +227,7 @@ theorem property_higher_rank_of_criteria (X : Scheme.{u}) [IsNoetherian X]
       (C := motive) C ?_
     intro C ih Z i hi hZ hirange H hH
     let I : X.IdealSheafData := Scheme.Hom.ker i
-    have : IsIntegral I.subscheme := IsIntegral.of_isIso i.toImage
+    have : AlgebraicGeometry.IsIntegral I.subscheme := IsIntegral.of_isIso i.toImage
     have hIC : I.support = C := hirange
     have hrange : Set.range i.base = C := by
       rw [← hirange, Scheme.Hom.support_ker, i.isClosedEmbedding.isClosed_range.closure_eq]
@@ -238,7 +238,7 @@ theorem property_higher_rank_of_criteria (X : Scheme.{u}) [IsNoetherian X]
         Scheme.IdealSheafData.range_subschemeι] at hξ'
       simpa [hIC] using hξ'
     -- 01YL's `hproper`, from the inductive hypothesis.
-    have hproper : ∀ (J : X.IdealSheafData) [IsIntegral J.subscheme],
+    have hproper : ∀ (J : X.IdealSheafData) [AlgebraicGeometry.IsIntegral J.subscheme],
         (J.support : Set X) ⊆ (C : Set X) → (J.support : Set X) ≠ (C : Set X) →
         ∀ (H' : (SheafOfModules.unit J.subscheme.ringCatSheaf).Submodule)
           [H'.toSheafOfModules.IsQuasicoherent],
@@ -252,7 +252,7 @@ theorem property_higher_rank_of_criteria (X : Scheme.{u}) [IsNoetherian X]
       ⟨G, hGc, by rw [← hIC]; exact hGsupport, hGann, hGJ⟩ _
       (ClosedImmersionCoherentImage.isCoherent_pushforward_submodule_unit i H hH)
       fun x hx => hrange ▸ supp_pushforward_subset_range i H.toSheafOfModules x hx
-  have hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+  have hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
       (H : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
       H.toSheafOfModules.IsQuasicoherent →
       P ((Scheme.Modules.pushforward i).obj H.toSheafOfModules) := by

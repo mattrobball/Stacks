@@ -108,7 +108,8 @@ provides.
 
 @[expose] public section
 
-open IsLocalRing
+namespace Stacks
+open _root_.IsLocalRing
 
 universe u
 
@@ -411,6 +412,7 @@ end IsLocalRing.IsHenselization
 /-! ### Strict henselizations and tensor products (Stacks 0GIP) -/
 
 namespace IntermediateField
+open scoped _root_.IntermediateField
 
 /-- Let `K / K₀` be an algebraic extension of a separably closed field, and let `K₁ → K` be a
 field map over which `K` is separable. An intermediate field `K₀ ⊆ F ⊆ K` containing the image
@@ -437,7 +439,7 @@ end IntermediateField
 
 namespace IsLocalRing.IsHenselization
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 open CategoryTheory Limits
 
 /-- The algebra structures `R → S_q`, `R_p → S_q` and `R_p → S^sh` induced by a ring map
@@ -592,7 +594,7 @@ theorem finite_and_isPurelyInseparable_of_quasiFiniteAt
 
 /-- The multiplication map `B ⊗_R A → A ⊗_R B`, for `A ⊗_R B` a `B`-algebra on the right, is
 surjective. -/
-theorem _root_.Algebra.TensorProduct.productMap_rightAlgebra_surjective (R A B : Type*)
+theorem _root_.Stacks.Algebra.TensorProduct.productMap_rightAlgebra_surjective (R A B : Type*)
     [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [Algebra R B] :
     letI : Algebra B (A ⊗[R] B) := Algebra.TensorProduct.rightAlgebra
     letI : IsScalarTower R B (A ⊗[R] B) := Algebra.TensorProduct.right_isScalarTower
@@ -865,7 +867,7 @@ theorem forall_finset_of_ind {R S : Type u} [CommRing R] [CommRing S] [Algebra R
     fun x hx => hj x hx⟩
 
 /-- The residue field extension of an integral local homomorphism is integral. -/
-theorem _root_.Algebra.IsIntegral.residueField {R S : Type*} [CommRing R] [CommRing S]
+theorem _root_.Stacks.Algebra.IsIntegral.residueField {R S : Type*} [CommRing R] [CommRing S]
     [IsLocalRing R] [IsLocalRing S] [Algebra R S] [IsLocalHom (algebraMap R S)]
     [Algebra.IsIntegral R S] : Algebra.IsIntegral (ResidueField R) (ResidueField S) := by
   refine ⟨fun y => ?_⟩
@@ -1350,3 +1352,4 @@ theorem bijective_tensorProduct_lift_of_isIntegral
     (forall_finset_of_isIntegral (P.under B))
 
 end IsLocalRing.IsHenselization
+end Stacks

@@ -293,7 +293,7 @@ the corresponding field of `Stacks.Chow.BivariantClass` is. -/
 theorem flatPullbackBivariantCap_flat_naturality {T T' : Scheme.{u}} (g : T ⟶ Y)
     [LocallyOfFiniteType g] (h : T' ⟶ T) [LocallyOfFiniteType h] [Flat h] (s : ℕ)
     (hs : AlgebraicGeometry.RelativeDimension h s)
-    (h' : pullback f (h ≫ g) ⟶ pullback f g) [LocallyOfFiniteType h'] [Flat h']
+    (h' : Limits.pullback f (h ≫ g) ⟶ Limits.pullback f g) [LocallyOfFiniteType h'] [Flat h']
     (sq : IsPullback (pullback.snd f (h ≫ g)) h' h (pullback.snd f g))
     (hfst : h' ≫ pullback.fst f g = pullback.fst f (h ≫ g)) (k : ℤ)
     (hs' : AlgebraicGeometry.RelativeDimension h' s)

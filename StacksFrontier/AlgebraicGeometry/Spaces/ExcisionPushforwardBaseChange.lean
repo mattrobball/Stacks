@@ -59,19 +59,21 @@ section.
 * [Stacks Project, Tag 0BGY](https://stacks.math.columbia.edu/tag/0BGY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance high] hasPullbacks_presheaf_ExcisionPushforwardGluing
   hasPullback_presheaf_ExcisionPushforwardGluing
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {V W Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : V ⟶ W) (h : Y ⟶ V)
   (hV : IsAlgebraicSpace B S hS V) (hW : IsAlgebraicSpace B S hS W)
   (hY : IsAlgebraicSpace B S hS Y) (T W₀ : Subfunctor W)
@@ -92,7 +94,7 @@ include hV hW hY hf hsep hT hcompl hiso in
 diagonal piece of `V ×_W V` it is the first projection, and on the complementary piece it is the
 unique lift of the second projection. -/
 theorem exists_excisionDiagLift :
-    ∃ b : pullback (h ≫ f) f ⟶ Y, b ≫ h = pullback.snd (h ≫ f) f ∧
+    ∃ b : Limits.pullback (h ≫ f) f ⟶ Y, b ≫ h = pullback.snd (h ≫ f) f ∧
       graphSection B S hS f h ≫ b = 𝟙 Y := by
   have hdiag := diagPreimage_comp_fst_eq_snd B S hS f hV hW hf (graphKappa B S hS f h)
   simp only [graphKappa_fst, graphKappa_snd] at hdiag
@@ -124,7 +126,7 @@ theorem exists_excisionDiagLift :
     _ = 𝟙 Y := graphSection_fst B S hS f h
 
 /-- The morphism `Y ×_W V ⟶ Y` over `V` which is the identity on the graph of `h`. -/
-noncomputable def excisionDiagLift : pullback (h ≫ f) f ⟶ Y :=
+noncomputable def excisionDiagLift : Limits.pullback (h ≫ f) f ⟶ Y :=
   (exists_excisionDiagLift B S hS f h hV hW hY T W₀ hT hcompl hf hsep hiso).choose
 
 /-- The morphism `Y ×_W V ⟶ Y` is a morphism over `V`. -/
@@ -202,7 +204,7 @@ theorem pairEval_restrict_excisionUnitPair {A : (BigFppfOver B S hS)ᵒᵖ}
 
 /-- The morphism `Y ⟶ X ×_{g, W} V` induced by the canonical morphism and `h`. -/
 noncomputable def excisionBaseChangeHom :
-    Y ⟶ pullback (excisionProj B S hS f h hV hW hY) f :=
+    Y ⟶ Limits.pullback (excisionProj B S hS f h hV hW hY) f :=
   pullback.lift (excisionUnit B S hS f h hV hW hY T W₀ hT hcompl hf hsep hiso) h
     (excisionUnit_comp_excisionProj B S hS f h hV hW hY T W₀ hT hcompl hf hsep hiso)
 
@@ -262,7 +264,7 @@ include hV hW hY hf hsep hT hcompl hiso in
 /-- **Surjectivity on sections of the morphism to the base change.** Every pair over a section
 of `V` is the restriction of the canonical pair at the evaluation of its second component. -/
 theorem excisionBaseChangeHom_surjective {A : (BigFppfOver B S hS)ᵒᵖ}
-    (ψ : yoneda.obj A.unop ⟶ pullback (excisionProj B S hS f h hV hW hY) f) :
+    (ψ : yoneda.obj A.unop ⟶ Limits.pullback (excisionProj B S hS f h hV hW hY) f) :
     ∃ φ : yoneda.obj A.unop ⟶ Y,
       φ ≫ excisionBaseChangeHom B S hS f h hV hW hY T W₀ hT hcompl hf hsep hiso = ψ := by
   set α := ψ ≫ pullback.fst (excisionProj B S hS f h hV hW hY) f with hα
@@ -346,3 +348,4 @@ noncomputable def excisionBaseChangeIso :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -73,16 +73,16 @@ and `F` quasi-coherent, `R^n f_* F = 0` for every `n ≥ 2`.
 Over the affine base `Spec(k)` the module `R^n f_* F` is quasi-coherent ([Stacks, Tag 01XJ]) and
 so vanishes as soon as its global sections do; those are `H^n(X, F)` by [Stacks, Tag 01XK], and
 `H^n(X, F) = 0` for `n` above the dimension by [Stacks, Tag 02UZ]. -/
-theorem isZero_rightDerived_pushforward_of_topologicalKrullDim_le (k : Type u) [Field k]
+theorem _root_.Stacks.AlgebraicGeometry.isZero_rightDerived_pushforward_of_topologicalKrullDim_le (k : Type u) [Field k]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (F : X.Modules) [hF : F.IsQuasicoherent]
     (hdim : topologicalKrullDim X ≤ (1 : WithBot ℕ∞)) {n : ℕ} (hn : 1 < n) :
     IsZero (((Scheme.Modules.pushforward f).rightDerived n).obj F) := by
   apply Stacks.AlgebraicGeometry.TopDegreeBaseChange.isZero_of_isZero_sections_of_isAffine
   refine IsZero.of_iso ?_
     ((Stacks.Cohomology.AffineBase.affineBaseHigherDirectImageIso f n).app ⟨F, hF⟩).symm
-  have h0 : IsZero (cohomologyOverField k f F n) :=
-    isZero_cohomologyOverField_of_topologicalKrullDim_le k f F (d := 1) hdim hn
-  have hsub : Subsingleton (cohomologyOverField k f F n) :=
+  have h0 : IsZero (Stacks.AlgebraicGeometry.cohomologyOverField k f F n) :=
+    Stacks.AlgebraicGeometry.isZero_cohomologyOverField_of_topologicalKrullDim_le k f F (d := 1) hdim hn
+  have hsub : Subsingleton (Stacks.AlgebraicGeometry.cohomologyOverField k f F n) :=
     ModuleCat.isZero_iff_subsingleton.mp h0
   exact ModuleCat.isZero_iff_subsingleton.mpr hsub
 

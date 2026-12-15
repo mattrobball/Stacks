@@ -7,7 +7,8 @@ import StacksCore.FieldTheory.IntermediateField.Adjoin.Defs
 
 @[expose] public section
 
-open IntermediateField
+namespace Stacks
+open _root_.IntermediateField
 
 @[stacks 0BR3]
 theorem normal_iff_splits_minpoly_of_adjoin_eq_top
@@ -30,21 +31,23 @@ theorem AlgHom.fieldRange_eq_of_normal'
   let e : K ≃ₐ[F] K' := AlgEquiv.ofInjectiveField f₂
   have : Normal F K' := e.transfer_normal.mp ‹_›
   let f' := f₁.comp e.symm.toAlgHom
-  simpa [f', fieldRange_comp, e.symm.fieldRange_eq_top, K', ← AlgHom.fieldRange_eq_map]
+  simpa [f', IntermediateField.fieldRange_comp, e.symm.fieldRange_eq_top, K', ← AlgHom.fieldRange_eq_map]
     using f'.fieldRange_of_normal
 
 variable [Algebra K L] [IsScalarTower F K L]
 
 theorem AlgHom.fieldRange_of_normal'
     [Normal F K] (f : K →ₐ[F] L) : f.fieldRange = (Algebra.algHom F K L).fieldRange :=
-  f.fieldRange_eq_of_normal' _
+  (fieldRange_eq_of_normal' f _)
 
 theorem AlgHom.mem_range_of_normal
     [Normal F K] (f : K →ₐ[F] L) (x : K) : f x ∈ Set.range (algebraMap K L) := by
   change f x ∈ (Algebra.algHom F K L).fieldRange
-  rw [← f.fieldRange_of_normal']
+  rw [← (fieldRange_of_normal' f)]
   simp
 
 theorem AlgHom.exists_algebraMap_of_normal
     [Normal F K] (f : K →ₐ[F] L) (x : K) : ∃ y, f x = algebraMap K L y := by
-  simpa [eq_comm] using f.mem_range_of_normal x
+  simpa [eq_comm] using (mem_range_of_normal f x)
+end fieldRange_of_normal
+end Stacks

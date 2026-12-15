@@ -60,8 +60,8 @@ change `q` of `X ⟶ S`). The composite is then bijective, every other step bein
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -81,11 +81,11 @@ is tensoring with `P` for the monoidal structure
 comparison is a monoidal functor
 (`AlgebraicGeometry.Scheme.Modules.derivedMonoidalModelComparison`). -/
 def derivedTensorRightIso (P : DerivedCategory X.Modules) :
-    letI := Scheme.Modules.canonicalDerivedMonoidal X
+    letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
     derivedTensorRight P ≅ MonoidalCategory.tensorRight P :=
-  letI := Scheme.Modules.standardDerivedMonoidal X
-  letI := Scheme.Modules.canonicalDerivedMonoidal X
-  letI := Scheme.Modules.derivedMonoidalModelComparison X
+  letI := AlgebraicGeometry.Scheme.Modules.standardDerivedMonoidal X
+  letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
+  letI := AlgebraicGeometry.Scheme.Modules.derivedMonoidalModelComparison X
   let E := StacksDraft.DerivedModel.schemeModulesComparison X
   let P₀ := E.inverse.obj P
   let μ : MonoidalCategory.tensorRight P₀ ⋙ E.functor ≅
@@ -102,7 +102,7 @@ def derivedTensorRightIso (P : DerivedCategory X.Modules) :
 `P` for `AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal` is left adjoint to
 `R𝓗om(P, -)`. -/
 def tensorRightSheafHomAdjunction (P : DerivedCategory X.Modules) :
-    letI := Scheme.Modules.canonicalDerivedMonoidal X
+    letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
     MonoidalCategory.tensorRight P ⊣ derivedSheafHom P :=
   (derivedTensorSheafHomAdjunction P).ofNatIsoLeft (derivedTensorRightIso P)
 
@@ -117,15 +117,15 @@ models. -/
 @[instance_reducible]
 def exactPairingDerivedDualLocallySmall {X : Scheme.{u}} (E : DerivedCategory X.Modules)
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) E) :
-    letI := Scheme.Modules.canonicalDerivedMonoidal X
+    letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
     ExactPairing E (Stacks.SheafOfModules.derivedDual X.sheaf E) :=
-  Scheme.Modules.exactPairingOfStandard X E _
+  AlgebraicGeometry.Scheme.Modules.exactPairingOfStandard X E _
     (exactPairingDerivedDualStandard E
       ((AlgebraicGeometry.PerfectApproximation.isPerfect_standard_iff E).2 hE))
 
 /-- In a full subcategory, the morphism with a given underlying morphism is compatible with
 precomposition. -/
-theorem _root_.CategoryTheory.ObjectProperty.fullyFaithfulι_homEquiv_symm_comp {C : Type*}
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.fullyFaithfulι_homEquiv_symm_comp {C : Type*}
     [Category* C] (P : ObjectProperty C) {A B D : P.FullSubcategory} (w : A ⟶ B)
     (z : P.ι.obj B ⟶ P.ι.obj D) :
     P.fullyFaithfulι.homEquiv.symm (P.ι.map w ≫ z) = w ≫ P.fullyFaithfulι.homEquiv.symm z :=
@@ -136,12 +136,12 @@ section RightAdjoint
 variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
   [QuasiCompact f] [QuasiSeparated f] [QuasiCompact g] [QuasiSeparated g]
   [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y] [QuasiSeparatedSpace Y]
-  [CompactSpace (pullback f g : Scheme.{u})] [QuasiSeparatedSpace (pullback f g : Scheme.{u})]
+  [CompactSpace (Limits.pullback f g : Scheme.{u})] [QuasiSeparatedSpace (Limits.pullback f g : Scheme.{u})]
 
 /-- The right adjoint `a` of `Rq_* : D_QCoh(𝒪_{X ×_S Y}) ⥤ D_QCoh(𝒪_Y)`, `q` the second
 projection ([Stacks, Tag 0A9E]). -/
 abbrev secondProjectionTwistedInverseImage :
-    quasiCoherentDerivedCategory Y ⥤ quasiCoherentDerivedCategory (pullback f g) :=
+    quasiCoherentDerivedCategory Y ⥤ quasiCoherentDerivedCategory (Limits.pullback f g) :=
   twistedInverseImage (pullback.snd f g) (isQuasicoherent_homology_derivedPushforward_of_qcqs _)
 
 /-- The adjunction `Rq_* ⊣ a`. -/
@@ -153,14 +153,14 @@ abbrev secondProjectionTwistedAdjunction :
     (isQuasicoherent_homology_derivedPushforward_of_qcqs _)
 
 /-- `a(𝒪_Y)`. -/
-abbrev twistedUnit : quasiCoherentDerivedCategory (pullback f g) :=
+abbrev twistedUnit : quasiCoherentDerivedCategory (Limits.pullback f g) :=
   (secondProjectionTwistedInverseImage f g).obj (𝟙_ _)
 
 omit [QuasiCompact g] [QuasiSeparated g] [CompactSpace X] [QuasiSeparatedSpace X] in
 /-- `a(𝒪_Y)` lies in `D⁺_QCoh` ([Stacks, Tag 0A9I]). -/
 theorem twistedUnit_mem_derivedCategoryBPlus :
-    DerivedCategoryB.derivedCategoryBPlus (A := (pullback f g).Modules)
-      (SheafOfModules.isQuasicoherent (pullback f g).ringCatSheaf) (twistedUnit f g).obj :=
+    DerivedCategoryB.derivedCategoryBPlus (A := (Limits.pullback f g).Modules)
+      (SheafOfModules.isQuasicoherent (Limits.pullback f g).ringCatSheaf) (twistedUnit f g).obj :=
   ⟨isBoundedBelow_twistedInverseImage_obj (pullback.snd f g) (𝟙_ _)
     (KoszulRegular.isBoundedBelow_singleFunctor_obj (SheafOfModules.unit Y.ringCatSheaf)),
     (twistedUnit f g).property⟩
@@ -168,9 +168,9 @@ theorem twistedUnit_mem_derivedCategoryBPlus :
 /-- **The kernel `R𝓗om(K, a(𝒪_Y))` on `X ×_S Y`**, at the locally small model, for `K`
 pseudo-coherent: it has quasi-coherent cohomology sheaves by [Stacks, Tag 0A6H], `a(𝒪_Y)` being
 in `D⁺_QCoh` by [Stacks, Tag 0A9I]. -/
-def dualKernel (K : quasiCoherentDerivedCategory (pullback f g))
-    (hK : RingedSpace.IsPseudoCoherent (X := (pullback f g).toRingedSpace) K.obj) :
-    quasiCoherentDerivedCategory (pullback f g) :=
+def dualKernel (K : quasiCoherentDerivedCategory (Limits.pullback f g))
+    (hK : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := (Limits.pullback f g).toRingedSpace) K.obj) :
+    quasiCoherentDerivedCategory (Limits.pullback f g) :=
   ⟨(InternalHom.derivedSheafHom K.obj).obj (twistedUnit f g).obj, fun i =>
     InternalHom.isQuasicoherent_homology_derivedSheafHom_of_isPseudoCoherent K.obj _ hK
       (twistedUnit_mem_derivedCategoryBPlus f g) i⟩
@@ -181,37 +181,37 @@ def twistedComparison :
     quasiCoherentDerivedPullback' (pullback.snd f g) ⋙
         MonoidalCategory.tensorRight (twistedUnit f g) ⟶
       secondProjectionTwistedInverseImage f g :=
-  (quasiCoherentDerivedAdjunction (pullback.snd f g)
+  (CategoryTheory.Adjunction.comparisonNatTrans (quasiCoherentDerivedAdjunction (pullback.snd f g)
       (isQuasicoherent_homology_derivedPullback' _)
-      (isQuasicoherent_homology_derivedPushforward_of_qcqs _)).comparisonNatTrans
+      (isQuasicoherent_homology_derivedPushforward_of_qcqs _)))
     (secondProjectionTwistedAdjunction f g) (𝟙_ _) ≫
     Functor.whiskerRight (rightUnitorNatIso _).hom _
 
 /-- **The map `γ`**: `Lq^*N ⊗ᴸ R𝓗om(K, a(𝒪_Y)) ⟶ R𝓗om(K, a(N))`, the map `α` of
 [Stacks, Tag 0BYS] (in its adjunction-theoretic form, the strength of `- ⊗ᴸ K ⊣ R𝓗om(K, -)`)
 followed by `R𝓗om(K, -)` of the map `β` of [Stacks, Tag 0A9S]. -/
-def dualKernelPairing (K : quasiCoherentDerivedCategory (pullback f g))
-    (hK : RingedSpace.IsPseudoCoherent (X := (pullback f g).toRingedSpace) K.obj)
+def dualKernelPairing (K : quasiCoherentDerivedCategory (Limits.pullback f g))
+    (hK : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := (Limits.pullback f g).toRingedSpace) K.obj)
     (N : quasiCoherentDerivedCategory Y) :
     (((quasiCoherentDerivedPullback' (pullback.snd f g)).obj N) ⊗ dualKernel f g K hK).obj ⟶
       (InternalHom.derivedSheafHom K.obj).obj
         ((secondProjectionTwistedInverseImage f g).obj N).obj :=
-  letI := Scheme.Modules.canonicalDerivedMonoidal (pullback f g)
-  internalHomStrength (InternalHom.tensorRightSheafHomAdjunction K.obj)
+  letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal (Limits.pullback f g)
+  CategoryTheory.MonoidalCategory.internalHomStrength (InternalHom.tensorRightSheafHomAdjunction K.obj)
       ((quasiCoherentDerivedPullback' (pullback.snd f g)).obj N).obj (twistedUnit f g).obj ≫
     (InternalHom.derivedSheafHom K.obj).map ((twistedComparison f g).app N).hom
 
 omit [QuasiCompact g] [QuasiSeparated g] [CompactSpace X] [QuasiSeparatedSpace X] in
 /-- **`γ` is natural in `N`.** -/
-theorem dualKernelPairing_naturality (K : quasiCoherentDerivedCategory (pullback f g))
-    (hK : RingedSpace.IsPseudoCoherent (X := (pullback f g).toRingedSpace) K.obj)
+theorem dualKernelPairing_naturality (K : quasiCoherentDerivedCategory (Limits.pullback f g))
+    (hK : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := (Limits.pullback f g).toRingedSpace) K.obj)
     {N N' : quasiCoherentDerivedCategory Y} (n : N ⟶ N') :
     ((quasiCoherentDerivedPullback' (pullback.snd f g)).map n ▷ dualKernel f g K hK).hom ≫
         dualKernelPairing f g K hK N' =
       dualKernelPairing f g K hK N ≫
         (InternalHom.derivedSheafHom K.obj).map
           ((secondProjectionTwistedInverseImage f g).map n).hom := by
-  let := Scheme.Modules.canonicalDerivedMonoidal (pullback f g)
+  let := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal (Limits.pullback f g)
   have hβ := congrArg InducedCategory.Hom.hom ((twistedComparison f g).naturality n)
   change ((quasiCoherentDerivedPullback' (pullback.snd f g)).map n).hom ▷ (twistedUnit f g).obj ≫
       ((twistedComparison f g).app N').hom =
@@ -220,18 +220,18 @@ theorem dualKernelPairing_naturality (K : quasiCoherentDerivedCategory (pullback
   dsimp only [dualKernelPairing]
   change ((quasiCoherentDerivedPullback' (pullback.snd f g)).map n).hom ▷
       (InternalHom.derivedSheafHom K.obj).obj (twistedUnit f g).obj ≫ _ ≫ _ = _
-  rw [← Category.assoc, internalHomStrength_naturality_left, Category.assoc, ← Functor.map_comp,
+  rw [← Category.assoc, CategoryTheory.MonoidalCategory.internalHomStrength_naturality_left, Category.assoc, ← Functor.map_comp,
     hβ, Functor.map_comp]
   exact (Category.assoc _ _ _).symm
 
 omit [QuasiCompact g] [QuasiSeparated g] [CompactSpace X] [QuasiSeparatedSpace X] in
 /-- `γ` is invertible when the strength `α` and the comparison `β` are. -/
 private theorem isIso_dualKernelPairing_of_isIso_of_isIso
-    (K : quasiCoherentDerivedCategory (pullback f g))
-    (hK : RingedSpace.IsPseudoCoherent (X := (pullback f g).toRingedSpace) K.obj)
+    (K : quasiCoherentDerivedCategory (Limits.pullback f g))
+    (hK : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := (Limits.pullback f g).toRingedSpace) K.obj)
     (N : quasiCoherentDerivedCategory Y)
-    (h₁ : letI := Scheme.Modules.canonicalDerivedMonoidal (pullback f g)
-      IsIso (internalHomStrength (InternalHom.tensorRightSheafHomAdjunction K.obj)
+    (h₁ : letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal (Limits.pullback f g)
+      IsIso (CategoryTheory.MonoidalCategory.internalHomStrength (InternalHom.tensorRightSheafHomAdjunction K.obj)
         ((quasiCoherentDerivedPullback' (pullback.snd f g)).obj N).obj (twistedUnit f g).obj))
     (h₂ : IsIso ((twistedComparison f g).app N)) :
     IsIso (dualKernelPairing f g K hK N) := by
@@ -244,31 +244,31 @@ omit [QuasiCompact g] [QuasiSeparated g] [CompactSpace X] [QuasiSeparatedSpace X
 /-- **`γ` is invertible on perfect objects**: the map `α` of [Stacks, Tag 0BYS] is invertible
 when the tensor factor `Lq^*N` is perfect ([Stacks, Tag 0ATN], [Stacks, Tag 09UA]), and the map
 `β` of [Stacks, Tag 0A9S] is invertible on perfect objects ([Stacks, Tag 0A9T]). -/
-theorem isIso_dualKernelPairing_of_isPerfect (K : quasiCoherentDerivedCategory (pullback f g))
-    (hK : RingedSpace.IsPseudoCoherent (X := (pullback f g).toRingedSpace) K.obj)
+theorem isIso_dualKernelPairing_of_isPerfect (K : quasiCoherentDerivedCategory (Limits.pullback f g))
+    (hK : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := (Limits.pullback f g).toRingedSpace) K.obj)
     (N : quasiCoherentDerivedCategory Y)
     (hN : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := Y.toRingedSpace) N.obj) :
     IsIso (dualKernelPairing f g K hK N) := by
-  let := Scheme.Modules.canonicalDerivedMonoidal (pullback f g)
+  let := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal (Limits.pullback f g)
   have : ExactPairing ((quasiCoherentDerivedPullback' (pullback.snd f g)).obj N).obj
-      (Stacks.SheafOfModules.derivedDual (pullback f g).sheaf
+      (Stacks.SheafOfModules.derivedDual (Limits.pullback f g).sheaf
         ((quasiCoherentDerivedPullback' (pullback.snd f g)).obj N).obj) :=
     exactPairingDerivedDualLocallySmall _
-      (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback
-        (hX := Scheme.Modules.hasDerivedCategory (pullback f g))
-        (hY := Scheme.Modules.hasDerivedCategory Y) (pullback.snd f g).toLRSHom.toShHom N.obj hN)
-  have h₁ := isIso_internalHomStrength_of_dual (InternalHom.tensorRightSheafHomAdjunction K.obj)
+      (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback
+        (hX := AlgebraicGeometry.Scheme.Modules.hasDerivedCategory (Limits.pullback f g))
+        (hY := AlgebraicGeometry.Scheme.Modules.hasDerivedCategory Y) (pullback.snd f g).toLRSHom.toShHom N.obj hN)
+  have h₁ := CategoryTheory.MonoidalCategory.isIso_internalHomStrength_of_dual (InternalHom.tensorRightSheafHomAdjunction K.obj)
     ((quasiCoherentDerivedPullback' (pullback.snd f g)).obj N).obj
-    (Stacks.SheafOfModules.derivedDual (pullback f g).sheaf
+    (Stacks.SheafOfModules.derivedDual (Limits.pullback f g).sheaf
       ((quasiCoherentDerivedPullback' (pullback.snd f g)).obj N).obj) (twistedUnit f g).obj
   let := exactPairingPerfectDual N hN
   have h₂ : IsIso ((twistedComparison f g).app N) := by
-    have := (quasiCoherentDerivedAdjunction (pullback.snd f g)
+    have := (CategoryTheory.Adjunction.isIso_comparisonMap_of_exactPairing (quasiCoherentDerivedAdjunction (pullback.snd f g)
       (isQuasicoherent_homology_derivedPullback' _)
-      (isQuasicoherent_homology_derivedPushforward_of_qcqs _)).isIso_comparisonMap_of_exactPairing
+      (isQuasicoherent_homology_derivedPushforward_of_qcqs _)))
       (secondProjectionTwistedAdjunction f g) N (perfectDual N hN) (𝟙_ _)
     dsimp only [twistedComparison, NatTrans.comp_app, Functor.whiskerRight_app,
-      Adjunction.comparisonNatTrans]
+      CategoryTheory.Adjunction.comparisonNatTrans]
     infer_instance
   exact isIso_dualKernelPairing_of_isIso_of_isIso f g K hK N h₁ h₂
 
@@ -279,16 +279,16 @@ internal Hom is perfect ([Stacks, Tag 0ATN]), and the map `β` of [Stacks, Tag 0
 for the second projection, which is proper, flat and of finite presentation as a base change of
 `f` ([Stacks, Tag 0E4K]). -/
 theorem isIso_dualKernelPairing_of_isPerfect_of_flat [IsProper f] [Flat f]
-    [LocallyOfFinitePresentation f] (K : quasiCoherentDerivedCategory (pullback f g))
-    (hK : RingedSpace.IsPseudoCoherent (X := (pullback f g).toRingedSpace) K.obj)
-    (hKp : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := (pullback f g).toRingedSpace) K.obj)
+    [LocallyOfFinitePresentation f] (K : quasiCoherentDerivedCategory (Limits.pullback f g))
+    (hK : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := (Limits.pullback f g).toRingedSpace) K.obj)
+    (hKp : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := (Limits.pullback f g).toRingedSpace) K.obj)
     (N : quasiCoherentDerivedCategory Y) :
     IsIso (dualKernelPairing f g K hK N) := by
-  let := Scheme.Modules.canonicalDerivedMonoidal (pullback f g)
-  have : ExactPairing K.obj (Stacks.SheafOfModules.derivedDual (pullback f g).sheaf K.obj) :=
+  let := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal (Limits.pullback f g)
+  have : ExactPairing K.obj (Stacks.SheafOfModules.derivedDual (Limits.pullback f g).sheaf K.obj) :=
     exactPairingDerivedDualLocallySmall K.obj hKp
-  have h₁ := isIso_internalHomStrength_of_source_dual (M := K.obj)
-    (N := Stacks.SheafOfModules.derivedDual (pullback f g).sheaf K.obj)
+  have h₁ := CategoryTheory.MonoidalCategory.isIso_internalHomStrength_of_source_dual (M := K.obj)
+    (N := Stacks.SheafOfModules.derivedDual (Limits.pullback f g).sheaf K.obj)
     (InternalHom.tensorRightSheafHomAdjunction K.obj)
     ((quasiCoherentDerivedPullback' (pullback.snd f g)).obj N).obj (twistedUnit f g).obj
   have : IsProper (pullback.snd f g) :=
@@ -301,7 +301,7 @@ theorem isIso_dualKernelPairing_of_isPerfect_of_flat [IsProper f] [Flat f]
   have h₂ : IsIso ((twistedComparison f g).app N) := by
     have := isIso_comparisonMap_of_flat (pullback.snd f g) N (𝟙_ _)
     dsimp only [twistedComparison, NatTrans.comp_app, Functor.whiskerRight_app,
-      Adjunction.comparisonNatTrans]
+      CategoryTheory.Adjunction.comparisonNatTrans]
     infer_instance
   exact isIso_dualKernelPairing_of_isIso_of_isIso f g K hK N h₁ h₂
 
@@ -312,8 +312,8 @@ abbrev firstProjectionAdjunction :=
 
 /-- The first half of the comparison: `Hom(M, Rp_*(Lq^*N ⊗ᴸ K')) ≃ Hom(Lp^*M, Lq^*N ⊗ᴸ K')`,
 by the adjunction `Lp^* ⊣ Rp_*` ([Stacks, Tag 079W]), read in `D(𝒪_{X ×_S Y})`. -/
-def rightAdjointComparisonSource (K : quasiCoherentDerivedCategory (pullback f g))
-    (hK : RingedSpace.IsPseudoCoherent (X := (pullback f g).toRingedSpace) K.obj)
+def rightAdjointComparisonSource (K : quasiCoherentDerivedCategory (Limits.pullback f g))
+    (hK : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := (Limits.pullback f g).toRingedSpace) K.obj)
     (M : quasiCoherentDerivedCategory X) (N : quasiCoherentDerivedCategory Y) :
     (M ⟶ (fourierMukaiDualLocallySmall f g (dualKernel f g K hK)).obj N) ≃
       (((quasiCoherentDerivedPullback' (pullback.fst f g)).obj M).obj ⟶
@@ -325,13 +325,13 @@ def rightAdjointComparisonSource (K : quasiCoherentDerivedCategory (pullback f g
 `Hom(Lp^*M, R𝓗om(K, a(N))) ≃ Hom(Lp^*M ⊗ᴸ K, a(N)) ≃ Hom(Rq_*(Lp^*M ⊗ᴸ K), N)`, by the
 tensor–internal-Hom adjunction ([Stacks, Tag 08J8]) and the adjunction `Rq_* ⊣ a`
 ([Stacks, Tag 0A9E]). -/
-def rightAdjointComparisonTarget (K : quasiCoherentDerivedCategory (pullback f g))
+def rightAdjointComparisonTarget (K : quasiCoherentDerivedCategory (Limits.pullback f g))
     (M : quasiCoherentDerivedCategory X) (N : quasiCoherentDerivedCategory Y) :
     (((quasiCoherentDerivedPullback' (pullback.fst f g)).obj M).obj ⟶
         (InternalHom.derivedSheafHom K.obj).obj
           ((secondProjectionTwistedInverseImage f g).obj N).obj) ≃
       ((fourierMukaiLocallySmall f g K).obj M ⟶ N) :=
-  letI := Scheme.Modules.canonicalDerivedMonoidal (pullback f g)
+  letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal (Limits.pullback f g)
   ((InternalHom.tensorRightSheafHomAdjunction K.obj).homEquiv _ _).symm.trans
     (((ObjectProperty.fullyFaithfulι _).homEquiv
         (X := (MonoidalCategory.tensorRight K).obj
@@ -342,8 +342,8 @@ def rightAdjointComparisonTarget (K : quasiCoherentDerivedCategory (pullback f g
 /-- **The comparison map of [Stacks, Tag 0FYW] at the locally small model**,
 `Hom_X(M, Φ'(N)) ⟶ Hom_Y(Φ(M), N)`: the adjunction `Lp^* ⊣ Rp_*`, the map `γ`, the
 tensor–internal-Hom adjunction and the adjunction `Rq_* ⊣ a`. -/
-def rightAdjointComparison (K : quasiCoherentDerivedCategory (pullback f g))
-    (hK : RingedSpace.IsPseudoCoherent (X := (pullback f g).toRingedSpace) K.obj)
+def rightAdjointComparison (K : quasiCoherentDerivedCategory (Limits.pullback f g))
+    (hK : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := (Limits.pullback f g).toRingedSpace) K.obj)
     (M : quasiCoherentDerivedCategory X) (N : quasiCoherentDerivedCategory Y)
     (v : M ⟶ (fourierMukaiDualLocallySmall f g (dualKernel f g K hK)).obj N) :
     (fourierMukaiLocallySmall f g K).obj M ⟶ N :=
@@ -353,19 +353,19 @@ def rightAdjointComparison (K : quasiCoherentDerivedCategory (pullback f g))
 omit [QuasiCompact g] [QuasiSeparated g] [CompactSpace X] [QuasiSeparatedSpace X] in
 /-- The second half of the comparison is natural in `M`. -/
 theorem rightAdjointComparisonTarget_symm_naturality_left
-    (K : quasiCoherentDerivedCategory (pullback f g))
+    (K : quasiCoherentDerivedCategory (Limits.pullback f g))
     {M M' : quasiCoherentDerivedCategory X} (m : M' ⟶ M) (N : quasiCoherentDerivedCategory Y)
     (t : (fourierMukaiLocallySmall f g K).obj M ⟶ N) :
     (rightAdjointComparisonTarget f g K M' N).symm ((fourierMukaiLocallySmall f g K).map m ≫ t) =
       ((quasiCoherentDerivedPullback' (pullback.fst f g)).map m).hom ≫
         (rightAdjointComparisonTarget f g K M N).symm t := by
-  let := Scheme.Modules.canonicalDerivedMonoidal (pullback f g)
+  let := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal (Limits.pullback f g)
   have hw : (ObjectProperty.ι _).map
       ((MonoidalCategory.tensorRight K).map
         ((quasiCoherentDerivedPullback' (pullback.fst f g)).map m)) =
       (MonoidalCategory.tensorRight K.obj).map
         ((quasiCoherentDerivedPullback' (pullback.fst f g)).map m).hom :=
-    whiskerRight_hom_quasiCoherentDerivedCategory (pullback f g) _ K
+    whiskerRight_hom_quasiCoherentDerivedCategory (Limits.pullback f g) _ K
   dsimp only [rightAdjointComparisonTarget, Equiv.symm_trans_apply, Equiv.symm_symm]
   rw [show (fourierMukaiLocallySmall f g K).map m = (quasiCoherentDerivedPushforward
       (pullback.snd f g) (isQuasicoherent_homology_derivedPushforward_of_qcqs _)).map
@@ -378,13 +378,13 @@ theorem rightAdjointComparisonTarget_symm_naturality_left
 omit [QuasiSeparatedSpace X] in
 /-- **The comparison map is natural in `M`.** -/
 theorem rightAdjointComparison_naturality_left
-    (K : quasiCoherentDerivedCategory (pullback f g))
-    (hK : RingedSpace.IsPseudoCoherent (X := (pullback f g).toRingedSpace) K.obj)
+    (K : quasiCoherentDerivedCategory (Limits.pullback f g))
+    (hK : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := (Limits.pullback f g).toRingedSpace) K.obj)
     {M M' : quasiCoherentDerivedCategory X} (m : M' ⟶ M) (N : quasiCoherentDerivedCategory Y)
     (v : M ⟶ (fourierMukaiDualLocallySmall f g (dualKernel f g K hK)).obj N) :
     rightAdjointComparison f g K hK M' N (m ≫ v) =
       (fourierMukaiLocallySmall f g K).map m ≫ rightAdjointComparison f g K hK M N v := by
-  let := Scheme.Modules.canonicalDerivedMonoidal (pullback f g)
+  let := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal (Limits.pullback f g)
   have h₁ : rightAdjointComparisonSource f g K hK M' N (m ≫ v) =
       ((quasiCoherentDerivedPullback' (pullback.fst f g)).map m).hom ≫
         rightAdjointComparisonSource f g K hK M N v := by
@@ -400,14 +400,14 @@ theorem rightAdjointComparison_naturality_left
 omit [QuasiCompact g] [QuasiSeparated g] [CompactSpace X] [QuasiSeparatedSpace X] in
 /-- The second half of the comparison is natural in `N`. -/
 theorem rightAdjointComparisonTarget_symm_naturality_right
-    (K : quasiCoherentDerivedCategory (pullback f g)) (M : quasiCoherentDerivedCategory X)
+    (K : quasiCoherentDerivedCategory (Limits.pullback f g)) (M : quasiCoherentDerivedCategory X)
     {N N' : quasiCoherentDerivedCategory Y} (n : N ⟶ N')
     (t : (fourierMukaiLocallySmall f g K).obj M ⟶ N) :
     (rightAdjointComparisonTarget f g K M N').symm (t ≫ n) =
       (rightAdjointComparisonTarget f g K M N).symm t ≫
         (InternalHom.derivedSheafHom K.obj).map
           ((secondProjectionTwistedInverseImage f g).map n).hom := by
-  let := Scheme.Modules.canonicalDerivedMonoidal (pullback f g)
+  let := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal (Limits.pullback f g)
   dsimp only [rightAdjointComparisonTarget, Equiv.symm_trans_apply, Equiv.symm_symm]
   rw [(secondProjectionTwistedAdjunction f g).homEquiv_naturality_right,
     Functor.FullyFaithful.homEquiv_apply, Functor.FullyFaithful.homEquiv_apply, Functor.map_comp,
@@ -417,14 +417,14 @@ theorem rightAdjointComparisonTarget_symm_naturality_right
 omit [QuasiSeparatedSpace X] in
 /-- **The comparison map is natural in `N`.** -/
 theorem rightAdjointComparison_naturality_right
-    (K : quasiCoherentDerivedCategory (pullback f g))
-    (hK : RingedSpace.IsPseudoCoherent (X := (pullback f g).toRingedSpace) K.obj)
+    (K : quasiCoherentDerivedCategory (Limits.pullback f g))
+    (hK : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := (Limits.pullback f g).toRingedSpace) K.obj)
     (M : quasiCoherentDerivedCategory X) {N N' : quasiCoherentDerivedCategory Y} (n : N ⟶ N')
     (v : M ⟶ (fourierMukaiDualLocallySmall f g (dualKernel f g K hK)).obj N) :
     rightAdjointComparison f g K hK M N'
         (v ≫ (fourierMukaiDualLocallySmall f g (dualKernel f g K hK)).map n) =
       rightAdjointComparison f g K hK M N v ≫ n := by
-  let := Scheme.Modules.canonicalDerivedMonoidal (pullback f g)
+  let := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal (Limits.pullback f g)
   have h₁ : rightAdjointComparisonSource f g K hK M N'
         (v ≫ (fourierMukaiDualLocallySmall f g (dualKernel f g K hK)).map n) =
       rightAdjointComparisonSource f g K hK M N v ≫
@@ -445,8 +445,8 @@ theorem rightAdjointComparison_naturality_right
 omit [QuasiSeparatedSpace X] in
 /-- The comparison map is bijective as soon as `γ` is invertible. -/
 theorem bijective_rightAdjointComparison_of_isIso
-    (K : quasiCoherentDerivedCategory (pullback f g))
-    (hK : RingedSpace.IsPseudoCoherent (X := (pullback f g).toRingedSpace) K.obj)
+    (K : quasiCoherentDerivedCategory (Limits.pullback f g))
+    (hK : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := (Limits.pullback f g).toRingedSpace) K.obj)
     (M : quasiCoherentDerivedCategory X) (N : quasiCoherentDerivedCategory Y)
     [IsIso (dualKernelPairing f g K hK N)] :
     Function.Bijective (rightAdjointComparison f g K hK M N) := by

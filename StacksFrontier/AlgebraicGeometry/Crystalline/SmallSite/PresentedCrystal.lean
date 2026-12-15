@@ -46,9 +46,10 @@ same two files for the big site are named in the big site's module documentation
 * [Stacks Project, Tag 03DE](https://stacks.math.columbia.edu/tag/03DE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe m u u₁ v₁
 
@@ -91,12 +92,12 @@ theorem preservesColimitsOfSize_moduleRestrictionSheafFunctor (A : CrystallineTh
           SheafOfModules.{u + 1} (Thickening.ringRestrictionSheaf A.obj) from
         moduleRestrictionSheafFunctor.{u + 1} A) := by
   have _ : HasSheafify (smallTopology S) AddCommGrpCat.{u + 1} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
   have _ : (smallTopology S).WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1, u} _
   have _ : HasSheafify (Opens.grothendieckTopology A.obj.thickening.target.scheme)
       AddCommGrpCat.{u + 1} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u} _
   have _ : GrothendieckTopology.WEqualsLocallyBijective
       (Opens.grothendieckTopology A.obj.thickening.target.scheme) AddCommGrpCat.{u + 1} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u, u} _
@@ -244,7 +245,7 @@ theorem bijective_fmapComp_uliftForPresentation_iff (N : SheafOfModules.{u} (str
 composition**, by the computation the source of [Stacks, Tag 07IT] performs for the implication
 (1) ⇒ (2)(b). -/
 theorem bijective_fmapCompLift_of_hasGlobalPresentation
-    (M : SheafOfModules.{u} (structureSheaf S)) (hM : M.HasGlobalPresentation) (g : A ⟶ B)
+    (M : SheafOfModules.{u} (structureSheaf S)) (hM : (Stacks.SheafOfModules.HasGlobalPresentation M)) (g : A ⟶ B)
     (Z : SheafOfModules.{u} (Thickening.ringRestrictionSheaf A.obj)) :
     Function.Bijective (fmapCompLift M g Z) := by
   have hA := preservesColimitsOfSize_moduleRestrictionSheafFunctor.{u} A
@@ -297,7 +298,7 @@ namespace Crystalline.GlobalCrystallineSituation.SmallSite
 `Cris(X/S)`:** a sheaf of `𝒪_{X/S}`-modules on the small crystalline site with a global
 presentation is a crystal in `𝒪_{X/S}`-modules. -/
 theorem isSheafCrystal_of_hasGlobalPresentation {S : GlobalCrystallineSituation.{u}}
-    (M : SheafOfModules.{u} (structureSheaf S)) (hM : M.HasGlobalPresentation) :
+    (M : SheafOfModules.{u} (structureSheaf S)) (hM : (Stacks.SheafOfModules.HasGlobalPresentation M)) :
     IsSheafCrystal M := fun _ _ g ↦
   (CohomologyRestriction.isIso_moduleComparisonSheaf_iff_bijective_fmapComp M g).2 fun Z ↦
     (CohomologyRestriction.bijective_fmapCompLift_iff M g Z).1
@@ -306,3 +307,4 @@ theorem isSheafCrystal_of_hasGlobalPresentation {S : GlobalCrystallineSituation.
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

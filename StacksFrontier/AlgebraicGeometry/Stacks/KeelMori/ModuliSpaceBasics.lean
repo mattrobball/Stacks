@@ -32,16 +32,18 @@ Three consequences of the definitions of Stacks 0DUG used in the proof of the Ke
 * [Stacks Project, Tag 0DUG](https://stacks.math.columbia.edu/tag/0DUG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-variable {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+variable {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- The 1-morphism attached to the identity of a presheaf is the identity. -/
 theorem associatedMap_id_eq (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
@@ -54,12 +56,12 @@ theorem isCategoricalModuliSpace_of_isUniformCategoricalModuliSpace {Y : Algebra
     {f : 𝒳 ⟶ fibredCategory B S hS Y.obj}
     (hf : IsUniformCategoricalModuliSpace B S hS Y f) : IsCategoricalModuliSpace B S hS Y f := by
   have key := hf Y (𝟙 Y) (Space.isFlat_id B S hS Y.property)
-  change ∀ P : Bicategory.TwoCommSq (associatedMap B S hS (𝟙 Y.obj)).val f,
-    Bicategory.IsTwoFibreProduct P → IsCategoricalModuliSpace B S hS Y P.fst at key
+  change ∀ P : CategoryTheory.Bicategory.TwoCommSq (associatedMap B S hS (𝟙 Y.obj)).val f,
+    CategoryTheory.Bicategory.IsTwoFibreProduct P → IsCategoricalModuliSpace B S hS Y P.fst at key
   rw [associatedMap_id_eq] at key
-  exact key (Bicategory.trivialBaseChangeSquare f).swap
-    (Bicategory.isTwoFibreProduct_swap (Bicategory.isTwoFibreProduct_trivialBaseChangeSquare f
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f (𝟙 _))))
+  exact key (CategoryTheory.Bicategory.trivialBaseChangeSquare f).swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap (CategoryTheory.Bicategory.isTwoFibreProduct_trivialBaseChangeSquare f
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f (𝟙 _))))
 
 /-- **The base change of a uniform categorical moduli space along a flat morphism is a uniform
 categorical moduli space.** A further flat base change of the base change is, by pasting, a flat
@@ -67,16 +69,16 @@ base change of the original one. -/
 theorem isUniformCategoricalModuliSpace_fst {Y Y' : AlgebraicSpaces B S hS}
     {f : 𝒳 ⟶ fibredCategory B S hS Y.obj}
     (hf : IsUniformCategoricalModuliSpace B S hS Y f) (a : Y' ⟶ Y)
-    (ha : Space.IsFlat B S hS a.hom) (P : Bicategory.TwoCommSq (associatedMap B S hS a.hom).val f)
-    (hP : Bicategory.IsTwoFibreProduct P) :
+    (ha : Space.IsFlat B S hS a.hom) (P : CategoryTheory.Bicategory.TwoCommSq (associatedMap B S hS a.hom).val f)
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) :
     IsUniformCategoricalModuliSpace B S hS Y' P.fst := by
   intro Y'' b hb Q hQ
   have key := hf Y'' (b ≫ a) (Space.isFlat_comp B S hS Y''.property Y'.property Y.property
     b.hom a.hom hb ha)
-  change ∀ P : Bicategory.TwoCommSq (associatedMap B S hS (b.hom ≫ a.hom)).val f,
-    Bicategory.IsTwoFibreProduct P → IsCategoricalModuliSpace B S hS Y'' P.fst at key
+  change ∀ P : CategoryTheory.Bicategory.TwoCommSq (associatedMap B S hS (b.hom ≫ a.hom)).val f,
+    CategoryTheory.Bicategory.IsTwoFibreProduct P → IsCategoricalModuliSpace B S hS Y'' P.fst at key
   rw [associatedMap_comp] at key
-  exact key (P.pasteFst Q) (Bicategory.isTwoFibreProduct_pasteFst P hP Q hQ)
+  exact key (P.pasteFst Q) (CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst P hP Q hQ)
 
 /-- **Two categorical moduli spaces of the same category fibred in groupoids are isomorphic**, by
 an isomorphism under which the two 1-morphisms correspond. -/
@@ -105,3 +107,4 @@ theorem exists_iso_of_isCategoricalModuliSpace {Y Y' : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

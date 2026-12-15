@@ -54,10 +54,11 @@ of a coherent module, the second is [Stacks, Tag 0GQM] transported along
 * [Stacks Project, Tag 02OJ](https://stacks.math.columbia.edu/tag/02OJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 open Stacks.AlgebraicGeometry.ProjTwistTensorPow
 open Stacks.ProjectiveCohomology (polyGrading)
 
@@ -87,7 +88,7 @@ attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModul
   Stacks.SheafInternalHom.schemeMonoidalCategory
   Stacks.SectionRingGeometric.schemeBraidedCategory
 
-open CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory.MonoidalCategory
 open Stacks.AlgebraicGeometry.ProjectiveSpaceSectionMultiplication
 open Stacks.AlgebraicGeometry.ProjectiveSpaceHyperplaneSection
   (shortExact_hyperplaneUnit_of_nonvanishing)
@@ -106,7 +107,7 @@ One `s` works for all `d` because the condition on it does not depend on `d`: th
 `AlgebraicGeometry.associatedPoints_projectiveTwist` identifies that set with `Ass(ℱ)`. So the
 choice of [Stacks, Tag 08A0] is made once, at `ℱ` itself. -/
 theorem exists_section_forall_twist_shortExact_hyperplaneUnit (k : Type u) [Field k] [Infinite k]
-    (n : ℕ) (F : (projectiveSpaceOverRing n (CommRingCat.of k)).Modules) [F.IsCoherent] :
+    (n : ℕ) (F : (projectiveSpaceOverRing n (CommRingCat.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)] :
     ∃ s : (twistOver n (Spec (CommRingCat.of k)) 1).sections,
       PresheafOfModules.sections.eval s (op ⊤) ≠ 0 ∧
       ∀ d : ℤ, ∃ w : twistSectionMulNegOne n (Spec (CommRingCat.of k))
@@ -136,9 +137,9 @@ theorem exists_section_forall_twist_shortExact_hyperplaneUnit (k : Type u) [Fiel
     refine degreeSection_one_ne_zero k n hf hf0 ?_
     rw [← hv, h0]
     exact map_zero _
-  · have hFd : (projectiveTwist n F d).IsCoherent := isCoherent_projectiveTwist n F d
+  · have hFd : (Root.SheafOfModules.IsCoherent (projectiveTwist n F d)) := isCoherent_projectiveTwist n F d
     have : (projectiveTwist n F d).IsQuasicoherent := isQuasicoherent_of_isCoherent _
-    have : (projectiveTwist n (projectiveTwist n F d) (-1)).IsCoherent :=
+    have : (Root.SheafOfModules.IsCoherent (projectiveTwist n (projectiveTwist n F d) (-1))) :=
       isCoherent_projectiveTwist n (projectiveTwist n F d) (-1)
     have hA : Stacks.Divisors.associatedPoints
         (Stacks.RelativeVeryAmple.tensorModules
@@ -180,3 +181,4 @@ end Sequence
 end AlgebraicGeometry
 
 end
+end Stacks

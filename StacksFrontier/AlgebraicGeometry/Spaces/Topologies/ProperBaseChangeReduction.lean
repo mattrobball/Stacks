@@ -42,15 +42,17 @@ faithfulness of descent along proper surjections of schemes
 * [Stacks Project, Tag 089J](https://stacks.math.columbia.edu/tag/089J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe t u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Invertibility of the base-change map of a cartesian square does not depend on how its top
 and bottom arrows are written. -/
@@ -71,7 +73,7 @@ theorem isIso_of_isIso_spacesEtaleInverseImage_map {Y : AlgebraicSpaces B S hS} 
     (hc : IsEtaleCovering B S hS (fun k ↦ (V k).obj) (fun k ↦ (c k).hom))
     {M N : spacesEtaleSheafCat B S hS Y} (φ : M ⟶ N)
     (h : ∀ k, IsIso ((spacesEtaleInverseImage B S hS (c k)).map φ)) : IsIso φ :=
-  Pseudofunctor.isIso_of_descent_components _ c
+  CategoryTheory.Pseudofunctor.isIso_of_descent_components _ c
     (SpacesEtale.isEquivalence_toDescentData_spacesEtalePseudofunctor_of_isEtaleCovering
       B S hS V c hc) φ h
 
@@ -102,7 +104,7 @@ theorem isIso_singletonDescentAdjunction_unit_app
     (H : ProperSurjectivePrestackOverSchemes B S hS) {X₁ X : AlgebraicSpaces B S hS}
     (h : X₁ ⟶ X) (hp : IsProper B S hS h.hom) (hs : IsSurjective B S hS h.hom)
     (XX : ChosenPullback h h) (N : (spacesEtalePseudofunctor B S hS).obj (.mk (op X))) :
-    IsIso ((Pseudofunctor.singletonDescentAdjunction (spacesEtalePseudofunctor B S hS) h XX
+    IsIso ((CategoryTheory.Pseudofunctor.singletonDescentAdjunction (spacesEtalePseudofunctor B S hS) h XX
       (spacesEtalePseudofunctorAdjunction B S hS h)
       (spacesEtalePseudofunctorAdjunction B S hS XX.p)).unit.app N) := by
   have hpre := isPrestackFor_of_isProper_isSurjective H h hp hs
@@ -134,13 +136,13 @@ theorem isIso_mateEquiv_of_properSurjective
     (w₁ : P.p₁ ≫ h ≫ f = (P.p₂ ≫ f') ≫ g) (w₂ : j ≫ XX.p ≫ f = (QQ.p ≫ f') ≫ g)
     (hout₁ : IsIso (mateEquiv (spacesEtalePseudofunctorAdjunction B S hS (h ≫ f))
       (spacesEtalePseudofunctorAdjunction B S hS (P.p₂ ≫ f'))
-      (Pseudofunctor.commSqTwoSquare (spacesEtalePseudofunctor B S hS) w₁)))
+      (CategoryTheory.Pseudofunctor.commSqTwoSquare (spacesEtalePseudofunctor B S hS) w₁)))
     (hout₂ : IsIso (mateEquiv (spacesEtalePseudofunctorAdjunction B S hS (XX.p ≫ f))
       (spacesEtalePseudofunctorAdjunction B S hS (QQ.p ≫ f'))
-      (Pseudofunctor.commSqTwoSquare (spacesEtalePseudofunctor B S hS) w₂))) :
+      (CategoryTheory.Pseudofunctor.commSqTwoSquare (spacesEtalePseudofunctor B S hS) w₂))) :
     IsIso (mateEquiv (spacesEtalePseudofunctorAdjunction B S hS f)
       (spacesEtalePseudofunctorAdjunction B S hS f')
-      (Pseudofunctor.commSqTwoSquare (spacesEtalePseudofunctor B S hS) w)) := by
+      (CategoryTheory.Pseudofunctor.commSqTwoSquare (spacesEtalePseudofunctor B S hS) w)) := by
   have hp' : IsProper B S hS P.p₂.hom := isProper_of_isPullback_of_isProper B S hS P.isPullback hp
   have hs' : IsSurjective B S hS P.p₂.hom := isSurjective_of_isPullback B S hS P.isPullback hs
   let Rf : (spacesEtalePseudofunctor B S hS).obj (.mk (op X)) ⥤
@@ -149,13 +151,13 @@ theorem isIso_mateEquiv_of_properSurjective
       (spacesEtalePseudofunctor B S hS).obj (.mk (op Y')) := spacesEtaleSheafPushforward B S hS f'
   have : Rf.IsRightAdjoint := (spacesEtalePseudofunctorAdjunction B S hS f).isRightAdjoint
   have : Rf'.IsRightAdjoint := (spacesEtalePseudofunctorAdjunction B S hS f').isRightAdjoint
-  have hcol₁ := Pseudofunctor.isIso_mateEquiv_commSqTwoSquare_comp_of_paste_vert
+  have hcol₁ := CategoryTheory.Pseudofunctor.isIso_mateEquiv_commSqTwoSquare_comp_of_paste_vert
     (spacesEtalePseudofunctor B S hS) i f' f g P.p₁ P.p₂ h w P.condition w₁
     (spacesEtalePseudofunctorAdjunction B S hS f) (spacesEtalePseudofunctorAdjunction B S hS f')
     (spacesEtalePseudofunctorAdjunction B S hS h) (spacesEtalePseudofunctorAdjunction B S hS P.p₂)
     (spacesEtalePseudofunctorAdjunction B S hS (h ≫ f))
     (spacesEtalePseudofunctorAdjunction B S hS (P.p₂ ≫ f')) hout₁
-  have hcol₂ := Pseudofunctor.isIso_mateEquiv_commSqTwoSquare_comp_of_paste_vert
+  have hcol₂ := CategoryTheory.Pseudofunctor.isIso_mateEquiv_commSqTwoSquare_comp_of_paste_vert
     (spacesEtalePseudofunctor B S hS) i f' f g j QQ.p XX.p w hj w₂
     (spacesEtalePseudofunctorAdjunction B S hS f) (spacesEtalePseudofunctorAdjunction B S hS f')
     (spacesEtalePseudofunctorAdjunction B S hS XX.p)
@@ -163,7 +165,7 @@ theorem isIso_mateEquiv_of_properSurjective
     (spacesEtalePseudofunctorAdjunction B S hS (XX.p ≫ f))
     (spacesEtalePseudofunctorAdjunction B S hS (QQ.p ≫ f')) hout₂
   rw [NatTrans.isIso_iff_isIso_app]
-  exact fun N ↦ Pseudofunctor.isIso_app_of_isIso_descentUnit (spacesEtalePseudofunctor B S hS) h i
+  exact fun N ↦ CategoryTheory.Pseudofunctor.isIso_app_of_isIso_descentUnit (spacesEtalePseudofunctor B S hS) h i
     P XX QQ P.condition j hj hs₁ hs₂
     (spacesEtalePseudofunctorAdjunction B S hS h) (spacesEtalePseudofunctorAdjunction B S hS XX.p)
     (spacesEtalePseudofunctorAdjunction B S hS P.p₂)
@@ -193,16 +195,16 @@ theorem isIso_spacesToposBaseChangeSquare_of_properSurjective
   let P := spacesChosenPullback B S hS h i
   let XX := spacesChosenPullback B S hS h h
   let ZZ := spacesChosenPullback B S hS XX.p i
-  let QQ := ChosenPullback.baseChangedSelf h i P XX ZZ
-  have hQp : QQ.p = ZZ.p₂ := ChosenPullback.baseChangedSelf_p h i P XX ZZ
+  let QQ := CategoryTheory.Limits.ChosenPullback.baseChangedSelf h i P XX ZZ
+  have hQp : QQ.p = ZZ.p₂ := CategoryTheory.Limits.ChosenPullback.baseChangedSelf_p h i P XX ZZ
   have hj : ZZ.p₁ ≫ XX.p = QQ.p ≫ i := hQp ▸ ZZ.condition
   have hZ : IsPullback ZZ.p₁ QQ.p XX.p i := hQp ▸ ZZ.isPullback
   have hout₂ := (isIso_spacesToposBaseChangeSquare_congr B S hS rfl
     (congrArg (· ≫ f') hQp.symm) rfl _ (hZ.paste_vert sq)).mp h₂
   rw [spacesToposBaseChangeSquare_eq_mateEquiv] at h₁ hout₂ ⊢
   exact isIso_mateEquiv_of_properSurjective B S hS H i f' f g sq.w h hp hs P XX QQ ZZ.p₁ hj
-    (ChosenPullback.baseChangedSelf_p₁_fst h i P XX ZZ)
-    (ChosenPullback.baseChangedSelf_p₂_fst h i P XX ZZ) _ _ h₁ hout₂
+    (CategoryTheory.Limits.ChosenPullback.baseChangedSelf_p₁_fst h i P XX ZZ)
+    (CategoryTheory.Limits.ChosenPullback.baseChangedSelf_p₂_fst h i P XX ZZ) _ _ h₁ hout₂
 
 section Reduction
 
@@ -218,7 +220,7 @@ scheme of the site and `Y'` is representable, the base-change map of a cartesian
 proper right edge is invertible. -/
 theorem isIso_spacesToposBaseChangeSquare_of_isProper_of_isAffine_of_isRepresentable
     {X X' Y' : AlgebraicSpaces B S hS} {V : BigFppfOver B S hS}
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (i : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ schemeSpace V) (g : Y' ⟶ schemeSpace V)
     (sq : IsPullback i f' f g) (hY' : Y'.obj.IsRepresentable) (hf : IsProper B S hS f.hom) :
     IsIso (spacesToposBaseChangeSquare B S hS i f' f g sq) := by
@@ -247,7 +249,7 @@ include H Hrep in
 base-change map of a cartesian square with proper right edge is invertible. -/
 theorem isIso_spacesToposBaseChangeSquare_of_isProper_of_isAffine
     {X X' Y' : AlgebraicSpaces B S hS} {V : BigFppfOver B S hS}
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (i : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ schemeSpace V) (g : Y' ⟶ schemeSpace V)
     (sq : IsPullback i f' f g) (hf : IsProper B S hS f.hom) :
     IsIso (spacesToposBaseChangeSquare B S hS i f' f g sq) := by
@@ -295,3 +297,4 @@ end Reduction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

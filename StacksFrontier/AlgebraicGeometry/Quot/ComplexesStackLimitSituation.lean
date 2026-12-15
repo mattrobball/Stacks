@@ -60,15 +60,17 @@ embedding preserves limits.
 * [Stacks Project, Tag 0DLJ](https://stacks.math.columbia.edu/tag/0DLJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace ComplexesSituation
 
@@ -84,7 +86,7 @@ def isLimitYonedaMapCone
     (hc : IsLimit ((CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.Y ⋙
       BigFppfOver.toScheme B S hS).mapCone c)) :
     IsLimit ((CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.Y ⋙ yoneda).mapCone c) := by
-  have : IsConnected Iᵒᵖ := IsCofiltered.isConnected Iᵒᵖ
+  have : CategoryTheory.IsConnected Iᵒᵖ := IsCofiltered.isConnected Iᵒᵖ
   have : ReflectsLimitsOfShape Iᵒᵖ (BigFppfOver.toScheme B S hS) := by
     dsimp [BigFppfOver.toScheme, BigFppfOver.forget]
     infer_instance
@@ -92,7 +94,7 @@ def isLimitYonedaMapCone
     isLimitOfReflects (BigFppfOver.toScheme B S hS) hc
   exact isLimitOfPreserves yoneda hc'
 
-variable (D) (hZ : B.Contains (⊤_ Scheme.{u})) (T) (c)
+variable (D) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (T) (c)
 
 /-- **Situation 0DKU for the base changes along a directed limit of affine test schemes.**
 For a directed inverse system `{Tᵢ}` of affine test schemes over `Y` with limit `T` and a stage
@@ -102,7 +104,7 @@ base change to the limit is `X_T`. -/
 def relativeDescentSituation
     (hc : IsLimit ((CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.Y ⋙
       BigFppfOver.toScheme B S hS).mapCone c))
-    (hT : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (T.obj (op i)).left)) (i₀ : I) :
+    (hT : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (T.obj (op i)).left)) (i₀ : I) :
     RelativeDescentSituation B S hS hZ I where
   Y := T ⋙ CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.Y ⋙ yoneda
   limitCone := (CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.Y ⋙ yoneda).mapCone c
@@ -111,13 +113,13 @@ def relativeDescentSituation
   limit_isAlgebraicSpace := isAlgebraicSpace_yoneda B S hS _
   stage_isQuasiCompact i := isQuasiCompactSpace_yoneda_of_isAffine B S hS _ (hT i)
   stage_isQuasiSeparated i := by
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.Y).obj (T.obj (op i)))) := hT i
     exact isAbsolutelyQuasiSeparated_yoneda_obj B S hS hZ _ inferInstance
   transition_isAffine i j hij := by
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.Y).obj (T.obj (op i)))) := hT i
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.Y).obj (T.obj (op j)))) := hT j
     exact isAffineHom_of_presheaf
       ((presheaf_yoneda_map_iff B S hS
@@ -185,8 +187,8 @@ variable {Y : AlgebraicSpaces B S hS}
   (hY : IsLocallyOfFinitePresentation B S hS (terminal.from Y.obj))
   {J : Type u} [Category.{u} J] [IsCofiltered J] {F : J ⥤ BigFppfOver B S hS} {c : Cone F}
   (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c))
-  (hF : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (F.obj j)))
-  (hpt : IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt))
+  (hF : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (F.obj j)))
+  (hpt : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt))
 include hY hc hF hpt
 
 /-- **Existence half of the stage factorization of Stacks 05N0.** Let `T = lim Tᵢ` be a
@@ -232,3 +234,4 @@ end StageFactorization
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -63,11 +63,13 @@ for the big fppf site of `S` is stated here, since the site has both kinds of li
 * [Stacks Project, Tag 03XZ](https://stacks.math.columbia.edu/tag/03XZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -75,7 +77,7 @@ universe u
 representable by algebraic spaces *has property `P`* when, for every object `U` of the site
 and every `ξ : h_U ⟶ G`, the morphism of algebraic spaces `U ×_G F ⟶ U` has `P`. -/
 @[stacks 03XZ]
-abbrev HasProperty (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev HasProperty (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (P : MorphismProperty (AlgebraicSpaces B S hS))
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : F ⟶ G)
     (ha : IsRepresentableByAlgebraicSpaces B S hS a) : Prop :=
@@ -87,6 +89,7 @@ abbrev HasProperty (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -104,8 +107,8 @@ add_to_stacks 025W
 *has property `P`*, for `P` a property of morphisms of schemes, when for every object `U` of
 the site and every `ξ : h_U ⟶ G` the resulting morphism of schemes `V_ξ ⟶ U` has `P`. -/
 @[stacks 025V]
-abbrev Space.HasSchemeProperty (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (P : MorphismProperty Scheme.{u}) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : F ⟶ G) :
+abbrev Space.HasSchemeProperty (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : F ⟶ G) :
     Prop :=
   (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf a
 
@@ -114,7 +117,7 @@ diagonal of `F`, representability of every scheme-valued point of `F`, and repre
 the fibre product of every pair of scheme-valued points of `F` are equivalent. -/
 @[stacks 025W]
 theorem yoneda_relativelyRepresentable_diag_tfae_bigFppfOver
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
     List.TFAE
       [yoneda.relativelyRepresentable (Limits.diag F),
@@ -130,3 +133,4 @@ theorem yoneda_relativelyRepresentable_diag_tfae_bigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

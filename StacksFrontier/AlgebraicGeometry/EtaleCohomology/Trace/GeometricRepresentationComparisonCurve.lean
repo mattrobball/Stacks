@@ -23,16 +23,18 @@ derived functors of `M ↦ M^{π₁(X_K)}`.
 * `AlgebraicGeometry.isUniversal_geometricRepresentationCohomology_of_smoothCurve`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.GroupCohomology Stacks.ContinuousCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.GroupCohomology Stacks.ContinuousCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (K : Type u) [Field K] [Algebra k K]
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] (K : Type u) [Field K] [Algebra k K]
   [IsAlgClosure k K] (Λ : Type) [Ring Λ] [Finite Λ]
   [ConnectedSpace X.obj] [ConnectedSpace (Stacks.Frobenius.fieldBaseChange (Over.mk f) K)]
   [CompactSpace X.obj] [QuasiSeparatedSpace X.obj]
@@ -47,18 +49,18 @@ omit [IsAlgClosure k K] [ConnectedSpace X.obj]
 irreducible. -/
 theorem isCurve_fieldBaseChange_of_smooth :
     IsCurve K (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K)) := by
-  have : Smooth (Over.mk f).hom := ‹Smooth f›
+  have : AlgebraicGeometry.Smooth (Over.mk f).hom := ‹AlgebraicGeometry.Smooth f›
   have : IsCurve k (Over.mk f).hom := ‹IsCurve k f›
-  have : GeometricallyIrreducible (Over.mk f).hom :=
+  have : AlgebraicGeometry.GeometricallyIrreducible (Over.mk f).hom :=
     geometricallyIrreducible_of_geometricallyConnected_of_smooth (Over.mk f).hom
-      ‹GeometricallyConnected f›
+      ‹AlgebraicGeometry.GeometricallyConnected f›
   exact Stacks.Picard.isCurve_baseChange_of_geometricallyIrreducible (Over.mk f) K
 
 /-- **`H^i(π₁(X_K), M) ⟶ H^i(X_K, ℱ_M)` is an isomorphism of δ-functors** for a smooth
 geometrically connected curve `X` over `k` whose base change `X_K` to an algebraic closure is
 either affine or of genus at least one, `#Λ` invertible in `k`. -/
 theorem isIso_geometricComparison_of_smoothCurve (hΛ : IsUnit ((Nat.card Λ : ℕ) : k))
-    (hg : IsProper (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K)) →
+    (hg : AlgebraicGeometry.IsProper (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K)) →
       1 ≤ genus (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K))) :
     IsIso (geometricComparison B X Λ f K hK y) := by
   have hΛK : IsUnit ((Nat.card Λ : ℕ) : K) := by
@@ -68,15 +70,15 @@ theorem isIso_geometricComparison_of_smoothCurve (hΛ : IsUnit ((Nat.card Λ : �
   have := isCurve_fieldBaseChange_of_smooth B X f K
   rcases isAffine_or_isProjectiveMorphism K
       (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K)) with h | h
-  · have : IsAffine (Stacks.Frobenius.fieldBaseChange (Over.mk f) K) := h
+  · have : AlgebraicGeometry.IsAffine (Stacks.Frobenius.fieldBaseChange (Over.mk f) K) := h
     rw [← geometricComparisonIsoOfIsAffine_hom B X Λ f K hK y hcurve]
     infer_instance
-  · have : IsProper (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K)) :=
+  · have : AlgebraicGeometry.IsProper (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K)) :=
       isProper_of_isProjectiveMorphism _ h
-    have : Smooth (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K)) :=
-      MorphismProperty.of_isPullback (P := @Smooth)
+    have : AlgebraicGeometry.Smooth (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K)) :=
+      MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Smooth)
         (IsPullback.of_hasPullback (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K))
-        (‹Smooth f› : Smooth (Over.mk f).hom)
+        (‹AlgebraicGeometry.Smooth f› : AlgebraicGeometry.Smooth (Over.mk f).hom)
     rw [← geometricComparisonIsoOfGenus_hom B X Λ f K hK y hcurve (hg inferInstance) hΛK]
     infer_instance
 
@@ -85,14 +87,15 @@ theorem isIso_geometricComparison_of_smoothCurve (hΛ : IsUnit ((Nat.card Λ : �
 `AlgebraicGeometry.isIso_geometricComparison_of_smoothCurve`. -/
 theorem isUniversal_geometricRepresentationCohomology_of_smoothCurve
     (hΛ : IsUnit ((Nat.card Λ : ℕ) : k))
-    (hg : IsProper (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K)) →
+    (hg : AlgebraicGeometry.IsProper (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K)) →
       1 ≤ genus (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K))) :
     (geometricRepresentationCohomology.{u, 0} B X (y.map (fieldBaseChangeObjProj B X f K hK).hom)
       Λ f K).IsUniversal := by
   have := isUniversal_geometricGroupCohomology B X Λ f K hK y
   have := isIso_geometricComparison_of_smoothCurve B X f K Λ hK y hΛ hg
-  exact DeltaFunctor.IsUniversal.of_iso (asIso (geometricComparison B X Λ f K hK y))
+  exact CategoryTheory.DeltaFunctor.IsUniversal.of_iso (asIso (geometricComparison B X Λ f K hK y))
 
 end AlgebraicGeometry
 
 end
+end Stacks

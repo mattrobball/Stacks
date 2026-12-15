@@ -38,14 +38,14 @@ variable (n d e₁ m e₂ N e : ℕ)
 
 /-- The further parameters of the matrix family: the coefficients of the entries of a square
 `N × N` matrix of polynomials of degree at most `e` in `N` variables. -/
-abbrev matrixτ : Type := (Fin N × Fin N) × MultiIndex N e
+abbrev matrixτ : Type := (Fin N × Fin N) × AlgebraicGeometry.MultiIndex N e
 
 /-- The generic square matrix of polynomials of degree at most `e`, over the parameter ring of the
 side family with the matrix parameters. -/
 noncomputable def matrixGen :
     Matrix (Fin N) (Fin N) (MvPolynomial (Fin N) (sideBase.{u} n d e₁ m e₂ (matrixτ N e))) :=
   Matrix.of fun i j ↦ MvPolynomial.map (rename (Sum.inr ∘ Sum.inr) :
-    MvPolynomial ((Fin N × Fin N) × MultiIndex N e) (univBase.{u} n d) →ₐ[_]
+    MvPolynomial ((Fin N × Fin N) × AlgebraicGeometry.MultiIndex N e) (univBase.{u} n d) →ₐ[_]
       sideBase.{u} n d e₁ m e₂ (matrixτ N e)).toRingHom
     (genPoly (univBase.{u} n d) (Fin N × Fin N) N e (i, j))
 
@@ -54,7 +54,7 @@ variable {n d e₁ m e₂ N e}
 /-- The specialization of the matrix parameters to the coefficients of a matrix `M`. -/
 noncomputable def matrixSpec {A : Type u} [CommRing A]
     (M : Matrix (Fin N) (Fin N) (MvPolynomial (Fin N) A)) : matrixτ N e → A :=
-  fun x ↦ (M x.1.1 x.1.2).coeff (multiIndexExponent N e x.2)
+  fun x ↦ (M x.1.1 x.1.2).coeff (AlgebraicGeometry.multiIndexExponent N e x.2)
 
 /-- **The generic matrix specializes to `M`** if every entry of `M` has total degree at most
 `e`. -/
@@ -67,10 +67,10 @@ theorem map_sideSpec_matrixGen {A : Type u} [CommRing A] (φ : univBase.{u} n d 
   let := φ.toAlgebra
   have : (sideSpec n d e₁ m e₂ (matrixτ N e) φ p ψ (matrixSpec M)).comp
       (rename (Sum.inr ∘ Sum.inr) :
-        MvPolynomial ((Fin N × Fin N) × MultiIndex N e) (univBase.{u} n d) →ₐ[_]
+        MvPolynomial ((Fin N × Fin N) × AlgebraicGeometry.MultiIndex N e) (univBase.{u} n d) →ₐ[_]
           sideBase.{u} n d e₁ m e₂ (matrixτ N e)).toRingHom =
       (genSpec (e := e) (R := univBase.{u} n d) (fun ij : Fin N × Fin N ↦ M ij.1 ij.2) :
-        MvPolynomial ((Fin N × Fin N) × MultiIndex N e) (univBase.{u} n d) →+* A) := by
+        MvPolynomial ((Fin N × Fin N) × AlgebraicGeometry.MultiIndex N e) (univBase.{u} n d) →+* A) := by
     refine MvPolynomial.ringHom_ext (fun c ↦ ?_) (fun iα ↦ ?_)
     · simp [sideSpec, genSpec, RingHom.algebraMap_toAlgebra]
     · simp [sideSpec, genSpec, matrixSpec]
@@ -146,14 +146,14 @@ theorem presRel_matrix {n d : ℕ} [NeZero d] (k : MvPolynomial (Fin n) (univBas
     intro i
     rw [map_globalRelations, hH']
     congr 1
-    exact funext hfa₀
+    exact _root_.funext hfa₀
   have hfa : ∀ c, MvPolynomial.map ε (sideRel n d k eE m eψ (matrixτ N eM) eV c) =
       graphRelations eV eV 1 (globalRelations H f) ψ 0 c := by
     intro c
     rw [sideRel, map_graphRelations, map_one]
     congr 1
-    · exact funext hgl
-    · exact funext hψ'
+    · exact _root_.funext hgl
+    · exact _root_.funext hψ'
   -- the generic matrix specializes to `M`
   set Mg := matrixGen.{u} n d eE m eψ N eM
   have hMg : ∀ i j, MvPolynomial.map ε (Mg i j) = M i j :=
@@ -222,7 +222,7 @@ theorem presRel_matrix {n d : ℕ} [NeZero d] (k : MvPolynomial (Fin n) (univBas
   rw [lciMatrixEquiv_symm_lciMk, classificationAlgebra_lciMk_X]
   change _ = ((lciMatrixEquiv M.det _ M (isUnit_lciMk _ _)).symm.trans
       ((lciDetEquiv M.det _ hD).trans
-        ((globalGraphEquiv eV H f ψ).symm.trans e₂.symm))) (lciMk _ _ (X j))
+        ((globalGraphEquiv eV H f ψ).symm.trans e₂.symm))) (lciMk _ _ (_root_.MvPolynomial.X j))
   rw [AlgEquiv.trans_apply, lciMatrixEquiv_symm_lciMk]
   rfl
 

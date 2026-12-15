@@ -55,6 +55,7 @@ and (4) with (1) recorded here are reflexivities.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace AlgebraicGeometry Opposite
 
 /-- Restriction of a presheaf to an open subset: precomposition with the
@@ -140,3 +141,4 @@ theorem restrictPresheafOfModules_presheaf_iso
       restrictPresheaf M.presheaf U) :=
   Iso.nonempty_iso_refl _
 
+end Stacks

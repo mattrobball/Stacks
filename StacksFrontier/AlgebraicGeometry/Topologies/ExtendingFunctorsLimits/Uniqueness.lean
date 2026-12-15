@@ -33,15 +33,17 @@ extension.
 * [Stacks Project, Tag 0EUW](https://stacks.math.columbia.edu/tag/0EUW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 namespace AlgebraicGeometry.ExtendingFunctors
+open scoped _root_.AlgebraicGeometry
 
 universe v w u
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Condition (a) for a covering whose intersections are covered -/
 
@@ -53,8 +55,8 @@ variable {P : ObjectProperty (Over S)}
 such an object. -/
 lemma isAffineOverAffineOpen_of_iso {X Y : Over S} (e : X ≅ Y)
     (hX : IsAffineOverAffineOpen X) : IsAffineOverAffineOpen Y :=
-  have : IsAffine X.left := hX.1
-  isAffineOverAffineOpen_of_hom e.inv hX (IsAffine.of_isIso e.inv.left)
+  have : AlgebraicGeometry.IsAffine X.left := hX.1
+  isAffineOverAffineOpen_of_hom e.inv hX (AlgebraicGeometry.IsAffine.of_isIso e.inv.left)
 
 /-- **Condition (a) of Stacks 0EUW for a covering of an object of the subcategory by affine opens
 whose pairwise intersections are themselves covered by affine opens.** The intersection of two
@@ -82,8 +84,8 @@ theorem existsUnique_glue_of_cover {F : P.FullSubcategoryᵒᵖ ⥤ Type w}
     rw [openLEHom_comp_openSubHom, openLEHom_comp_openSubHom]
   · intro i j
     simp only [opensRange_left_openLEHom, opensRange_left_openSubHom,
-      left_openSubHom hZ (e i), Scheme.Hom.comp_preimage]
-    rw [← Scheme.Hom.preimage_iSup, h₃ i j]
+      left_openSubHom hZ (e i), AlgebraicGeometry.Scheme.Hom.comp_preimage]
+    rw [← AlgebraicGeometry.Scheme.Hom.preimage_iSup, h₃ i j]
   · intro i j k
     exact hs i j k
 
@@ -145,8 +147,8 @@ theorem exists_coveringData (hP1 : HasAffineOpens P) {Z : Over S} (hZ : P Z)
     have hcovinf : ⨆ k : ↥(V i ⊓ V j), V₂ i j k = V i ⊓ V j := by
       refine le_antisymm (iSup_le fun k => hV₂le i j k) fun z hz => ?_
       exact TopologicalSpace.Opens.mem_iSup.mpr ⟨⟨z, hz⟩, hzV₂ i j ⟨z, hz⟩⟩
-    rw [← Scheme.Hom.preimage_iSup, hcovinf, Scheme.Hom.preimage_inf,
-      Scheme.Opens.ι_preimage_self, top_inf_eq]
+    rw [← AlgebraicGeometry.Scheme.Hom.preimage_iSup, hcovinf, AlgebraicGeometry.Scheme.Hom.preimage_inf,
+      AlgebraicGeometry.Scheme.Opens.ι_preimage_self, top_inf_eq]
   · intro i j
     refine le_antisymm (iSup_le fun k => hV₂le i j k) fun z hz => ?_
     exact TopologicalSpace.Opens.mem_iSup.mpr ⟨⟨z, hz⟩, hzV₂ i j ⟨z, hz⟩⟩
@@ -271,7 +273,7 @@ lemma restriction_spec_of_cover (hP1 : HasAffineOpens P)
     F.map g.op s = affineExtensionToF F B (extensionπ P F hB (P.ι.map g) t) := by
   classical
   have hcov : ⨆ i, (P.ι.map g).left ⁻¹ᵁ V i = (⊤ : B.obj.left.Opens) := by
-    rw [← Scheme.Hom.preimage_iSup, hVcov]
+    rw [← AlgebraicGeometry.Scheme.Hom.preimage_iSup, hVcov]
     simp
   obtain ⟨ι', V', A', e', cv', K', V₂', A₂', e₂', h₁', h₂', hV'cov, hV'over, hV'le, h₃', -, -⟩ :=
     exists_coveringData hP1 B.property (fun i => (P.ι.map g).left ⁻¹ᵁ V i) hcov
@@ -284,7 +286,7 @@ lemma restriction_spec_of_cover (hP1 : HasAffineOpens P)
     have hz : ((e' i').inv.left ≫ (V' i').ι).base y ∈ V' i' := by
       have h : ((V' i').ι).base ((e' i').inv.left.base y) ∈ Set.range (⇑(V' i').ι) :=
         Set.mem_range_self _
-      rwa [Scheme.Opens.range_ι] at h
+      rwa [AlgebraicGeometry.Scheme.Opens.range_ι] at h
     have h2 : (P.ι.map (openSubHom B.property (e' i') ≫ g)).left.base y
         = (P.ι.map g).left.base (((e' i').inv.left ≫ (V' i').ι).base y) := by
       rw [Functor.map_comp]
@@ -494,10 +496,10 @@ lemma restrictionApp_surjective (hP1 : HasAffineOpens P)
         (overOpenLE Z.obj (inf_le_right : V i ⊓ V j ≤ V j)).op (tt j) := by
     intro i j
     refine extension_ext P F _ _ fun W hW f => ?_
-    have hWaff : IsAffine W.left := hW.1
+    have hWaff : AlgebraicGeometry.IsAffine W.left := hW.1
     have hcovW : ⨆ k, (f ≫ overOpenι Z.obj (V i ⊓ V j)).left ⁻¹ᵁ V₂ i j k
         = (⊤ : W.left.Opens) := by
-      rw [← Scheme.Hom.preimage_iSup, hV₂cov i j]
+      rw [← AlgebraicGeometry.Scheme.Hom.preimage_iSup, hV₂cov i j]
       simp
     obtain ⟨κ', hκ', U, cc, hUaff, hUle, hUcov⟩ := exists_finite_affine_refinement
       (fun k => (f ≫ overOpenι Z.obj (V i ⊓ V j)).left ⁻¹ᵁ V₂ i j k) hcovW
@@ -515,7 +517,7 @@ lemma restrictionApp_surjective (hP1 : HasAffineOpens P)
       rintro _ ⟨y, rfl⟩
       have hy : (U a).ι.base y ∈ U a := by
         have h : (U a).ι.base y ∈ Set.range (⇑(U a).ι) := Set.mem_range_self y
-        rwa [Scheme.Opens.range_ι] at h
+        rwa [AlgebraicGeometry.Scheme.Opens.range_ι] at h
       exact hUle a hy
     have hfac : ∀ (i' : κ) (hle : V₂ i j (cc a) ≤ V i')
         (hle₂ : V i ⊓ V j ≤ V i'),
@@ -766,3 +768,4 @@ end Uniqueness
 end AlgebraicGeometry.ExtendingFunctors
 
 end
+end Stacks

@@ -43,15 +43,17 @@ modules to this file's import closure, against 49 the other way, so the two name
 * [Stacks Project, Tag 08HE](https://stacks.math.columbia.edu/tag/08HE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u d d'
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   [HasDerivedCategory.{d} (SheafOfModules.{u} S.ringCatSheaf)]
   [HasDerivedCategory.{d'} (SheafOfModules.{u} (structureSheaf B S hS))]
 
@@ -69,10 +71,11 @@ public theorem isZero_homology_associatedModule_iff
       ((associatedModuleOfSheaf B S hS).mapDerivedCategory.obj E)) ↔
       IsZero ((DerivedCategory.homologyFunctor
         (SheafOfModules.{u} S.ringCatSheaf) n).obj E) := by
-  refine (((associatedModuleOfSheaf B S hS).mapDerivedCategoryHomologyIso n).app E).isZero_iff.trans
+  refine (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (associatedModuleOfSheaf B S hS) n)).app E).isZero_iff.trans
     ⟨isZero_of_isZero_associatedModule_zariskiModules B S hS _,
       (associatedModuleOfSheaf B S hS).map_isZero⟩
 
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

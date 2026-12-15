@@ -79,7 +79,7 @@ omit [E.IsQuasicoherent] in
 definition. -/
 theorem schemeSheafGradedAlgebra_eq_toSheafGradedAlgebra :
     schemeSheafGradedAlgebra E hqc =
-      toSheafGradedAlgebra (Scheme.Modules.symmetricAlgebra X E)
+      toSheafGradedAlgebra (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E)
         (isCommutative_symmetricAlgebra E)
         (vanishesInNegativeDegrees_symmetricAlgebra E) hqc := rfl
 
@@ -88,7 +88,7 @@ scheme and the graded algebra agree on the nose, and the remaining three fields 
 `Stacks.RelativeProj.Situation` are proofs of propositions. -/
 theorem symmetricSituationOfQuasicoherent_eq_situationOfGradedAlgebra :
     RelativeProj.symmetricSituationOfQuasicoherent X E =
-      situationOfGradedAlgebra (Scheme.Modules.symmetricAlgebra X E)
+      situationOfGradedAlgebra (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E)
         (isCommutative_symmetricAlgebra E)
         (vanishesInNegativeDegrees_symmetricAlgebra E) hqc := rfl
 
@@ -109,7 +109,7 @@ either substrate**, for an arbitrary quasi-coherent `E`. -/
 def symmetricSectionRingEquiv (U : X.Opens) :
     (schemeSheafGradedAlgebra E hqc).sectionRing U ≃+*
       (RelativeProj.symmetricSituationOfQuasicoherent X E).sectionRing U :=
-  situationSectionRingEquiv (Scheme.Modules.symmetricAlgebra X E)
+  situationSectionRingEquiv (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E)
     (isCommutative_symmetricAlgebra E)
     (vanishesInNegativeDegrees_symmetricAlgebra E) hqc U
 
@@ -119,7 +119,7 @@ theorem symmetricSectionRingEquiv_of (U : X.Opens) (k : ℕ)
     symmetricSectionRingEquiv E hqc U (DirectSum.of _ k y) =
       DirectSum.of
         ((RelativeProj.symmetricSituationOfQuasicoherent X E).sectionPieces U) k y :=
-  situationSectionRingEquiv_of (Scheme.Modules.symmetricAlgebra X E)
+  situationSectionRingEquiv_of (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E)
     (isCommutative_symmetricAlgebra E)
     (vanishesInNegativeDegrees_symmetricAlgebra E) hqc U k y
 
@@ -127,7 +127,7 @@ theorem symmetricSectionRingEquiv_of (U : X.Opens) (k : ℕ)
 def symmetricSectionGradedHom (U : X.Opens) :
     (schemeSheafGradedAlgebra E hqc).grading U →+*ᵍ
       (RelativeProj.symmetricSituationOfQuasicoherent X E).sectionRingGrading U :=
-  situationSectionGradedHom (Scheme.Modules.symmetricAlgebra X E)
+  situationSectionGradedHom (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E)
     (isCommutative_symmetricAlgebra E)
     (vanishesInNegativeDegrees_symmetricAlgebra E) hqc U
 
@@ -135,7 +135,7 @@ def symmetricSectionGradedHom (U : X.Opens) :
 def symmetricSectionGradedInv (U : X.Opens) :
     (RelativeProj.symmetricSituationOfQuasicoherent X E).sectionRingGrading U →+*ᵍ
       (schemeSheafGradedAlgebra E hqc).grading U :=
-  situationSectionGradedInv (Scheme.Modules.symmetricAlgebra X E)
+  situationSectionGradedInv (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E)
     (isCommutative_symmetricAlgebra E)
     (vanishesInNegativeDegrees_symmetricAlgebra E) hqc U
 
@@ -145,7 +145,7 @@ theorem symmetricSectionGradedHom_comp_inv (U : X.Opens) :
     (symmetricSectionGradedHom E hqc U).comp (symmetricSectionGradedInv E hqc U) =
       GradedRingHom.id
         ((RelativeProj.symmetricSituationOfQuasicoherent X E).sectionRingGrading U) :=
-  situationSectionGradedHom_comp_inv (Scheme.Modules.symmetricAlgebra X E)
+  situationSectionGradedHom_comp_inv (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E)
     (isCommutative_symmetricAlgebra E)
     (vanishesInNegativeDegrees_symmetricAlgebra E) hqc U
 
@@ -154,7 +154,7 @@ is the identity. -/
 theorem symmetricSectionGradedInv_comp_hom (U : X.Opens) :
     (symmetricSectionGradedInv E hqc U).comp (symmetricSectionGradedHom E hqc U) =
       GradedRingHom.id ((schemeSheafGradedAlgebra E hqc).grading U) :=
-  situationSectionGradedInv_comp_hom (Scheme.Modules.symmetricAlgebra X E)
+  situationSectionGradedInv_comp_hom (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E)
     (isCommutative_symmetricAlgebra E)
     (vanishesInNegativeDegrees_symmetricAlgebra E) hqc U
 
@@ -164,7 +164,7 @@ theorem symmetricSectionGradedInv_comp_hom (U : X.Opens) :
 theorem symmetricSectionRingEquiv_strHom (U : X.Opens) (r : Γ(X, U)) :
     symmetricSectionRingEquiv E hqc U ((schemeSheafGradedAlgebra E hqc).strHom U r) =
       (RelativeProj.symmetricSituationOfQuasicoherent X E).sectionRingBaseMap U r :=
-  situationSectionRingEquiv_strHom (Scheme.Modules.symmetricAlgebra X E)
+  situationSectionRingEquiv_strHom (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E)
     (isCommutative_symmetricAlgebra E)
     (vanishesInNegativeDegrees_symmetricAlgebra E) hqc U r
 
@@ -174,7 +174,7 @@ theorem symmetricSectionRingEquiv_resRingHom {U V : X.Opens} (h : U ≤ V)
     symmetricSectionRingEquiv E hqc U ((schemeSheafGradedAlgebra E hqc).resRingHom h x) =
       (RelativeProj.symmetricSituationOfQuasicoherent X E).sectionRingRestrict U V h
         (symmetricSectionRingEquiv E hqc V x) :=
-  situationSectionRingEquiv_resRingHom (Scheme.Modules.symmetricAlgebra X E)
+  situationSectionRingEquiv_resRingHom (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E)
     (isCommutative_symmetricAlgebra E)
     (vanishesInNegativeDegrees_symmetricAlgebra E) hqc h x
 

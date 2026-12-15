@@ -32,22 +32,24 @@ This file adds two facts about that same open subscheme which need less than ét
 * [Stacks Project, Tag 04DZ](https://stacks.math.columbia.edu/tag/04DZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} (g : X ⟶ S) (s : S ⟶ X)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ S) (s : S ⟶ X)
 
 /-- The image of a section and its complement are complementary open subschemes of the source:
 the source is their disjoint union. For an unramified separated `g` both are genuinely open, the
 image by Stacks Project, Tag 024T part (1). -/
-theorem isCompl_opensRange_sectionComplement [IsSeparated g] [IsOpenImmersion s]
+theorem isCompl_opensRange_sectionComplement [AlgebraicGeometry.IsSeparated g] [AlgebraicGeometry.IsOpenImmersion s]
     (hs : s ≫ g = 𝟙 S) :
     IsCompl s.opensRange (sectionComplement g s hs) := by
   refine ⟨disjoint_iff.mpr (TopologicalSpace.Opens.ext ?_),
@@ -60,17 +62,18 @@ theorem isCompl_opensRange_sectionComplement [IsSeparated g] [IsOpenImmersion s]
 /-- The complement of a section of a separated unramified morphism is open and closed, hence
 affine when the source is affine. This is `AlgebraicGeometry.isAffine_sectionComplement` with
 `[Etale g]` weakened to `[Unramified g]`. -/
-theorem isAffine_sectionComplement_of_unramified [Unramified g] [IsSeparated g] (hs : s ≫ g = 𝟙 S)
-    [IsAffine X] : IsAffine (sectionComplement g s hs).toScheme := by
+theorem isAffine_sectionComplement_of_unramified [Unramified g] [AlgebraicGeometry.IsSeparated g] (hs : s ≫ g = 𝟙 S)
+    [AlgebraicGeometry.IsAffine X] : AlgebraicGeometry.IsAffine (sectionComplement g s hs).toScheme := by
   have hclosed : IsClosed ((sectionComplement g s hs : X.Opens) : Set X) := by
     rw [coe_sectionComplement]
     exact (isOpenImmersion_of_isSection g s hs).base_open.isOpen_range.isClosed_compl
-  have : IsClosedImmersion (sectionComplement g s hs).ι :=
-    IsClosedImmersion.of_isPreimmersion _ (by simpa using hclosed)
-  exact isAffine_of_isAffineHom (sectionComplement g s hs).ι
+  have : AlgebraicGeometry.IsClosedImmersion (sectionComplement g s hs).ι :=
+    AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion _ (by simpa using hclosed)
+  exact AlgebraicGeometry.isAffine_of_isAffineHom (sectionComplement g s hs).ι
 
 end AlgebraicGeometry
 
 end
 
 end
+end Stacks

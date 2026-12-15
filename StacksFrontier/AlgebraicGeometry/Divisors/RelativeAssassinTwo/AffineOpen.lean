@@ -52,6 +52,7 @@ implication and the locally Noetherian equivalence.
 * [Stacks Project, Tag 0CU5](https://stacks.math.columbia.edu/tag/0CU5)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TensorProduct Opposite TopologicalSpace
@@ -59,6 +60,7 @@ open CategoryTheory CategoryTheory.Limits TensorProduct Opposite TopologicalSpac
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The annihilator of `m`, written as a colon ideal against the cyclic submodule it generates,
 is the colon ideal against the singleton `{m}`. -/
@@ -307,25 +309,25 @@ private lemma isAssociatedPrimeStacks_iff_comap
     rw [← h, ← l.apply_symm_apply n, ← hl, map_eq_zero_iff _ l.injective]
     simp
 
-private lemma primeIdealOf_spec_top (R : CommRingCat.{u}) (p : Spec R) :
-    (isAffineOpen_top (Spec R)).primeIdealOf ⟨p, trivial⟩ =
-      p.comap (Scheme.ΓSpecIso R).hom.hom := by
-  apply (isAffineOpen_top (Spec R)).fromSpec.isOpenEmbedding.injective
-  rw [IsAffineOpen.fromSpec_primeIdealOf, IsAffineOpen.fromSpec_top,
-    Scheme.isoSpec_Spec_inv]
-  change p = (Spec.map (Scheme.ΓSpecIso R).hom ≫
-    Spec.map (Scheme.ΓSpecIso R).inv) p
+private lemma primeIdealOf_spec_top (R : CommRingCat.{u}) (p : AlgebraicGeometry.Spec R) :
+    (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec R)).primeIdealOf ⟨p, trivial⟩ =
+      p.comap (AlgebraicGeometry.Scheme.ΓSpecIso R).hom.hom := by
+  apply (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec R)).fromSpec.isOpenEmbedding.injective
+  rw [AlgebraicGeometry.IsAffineOpen.fromSpec_primeIdealOf, AlgebraicGeometry.IsAffineOpen.fromSpec_top,
+    AlgebraicGeometry.Scheme.isoSpec_Spec_inv]
+  change p = (AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.ΓSpecIso R).hom ≫
+    AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.ΓSpecIso R).inv) p
   simp
 
 private lemma isAssociatedPrimeStacks_restrict_iff
-    {X : Scheme.{u}} {R : CommRingCat.{u}} (g : Spec R ⟶ X) [IsOpenImmersion g]
-    (F : X.Modules) (p : Spec R) :
+    {X : AlgebraicGeometry.Scheme.{u}} {R : CommRingCat.{u}} (g : AlgebraicGeometry.Spec R ⟶ X) [AlgebraicGeometry.IsOpenImmersion g]
+    (F : X.Modules) (p : AlgebraicGeometry.Spec R) :
     IsAssociatedPrimeStacks R Γ(F.restrict g, ⊤) p.asIdeal ↔
       IsAssociatedPrimeStacks Γ(X, g ''ᵁ ⊤) Γ(F, g ''ᵁ ⊤)
-        (((isAffineOpen_top (Spec R)).image_of_isOpenImmersion g).primeIdealOf
+        (((AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec R)).image_of_isOpenImmersion g).primeIdealOf
           ⟨g p, by exact ⟨p, trivial, rfl⟩⟩).asIdeal := by
-  let W := g ''ᵁ (⊤ : (Spec R).Opens)
-  let e : Γ(X, W) ≅ R := (g.appIso ⊤) ≪≫ Scheme.ΓSpecIso R
+  let W := g ''ᵁ (⊤ : (AlgebraicGeometry.Spec R).Opens)
+  let e : Γ(X, W) ≅ R := (g.appIso ⊤) ≪≫ AlgebraicGeometry.Scheme.ΓSpecIso R
   let l : Γ(F.restrict g, ⊤) ≃+ Γ(F, W) :=
     { toFun := (F.restrictAppIso g ⊤).hom
       invFun := (F.restrictAppIso g ⊤).inv
@@ -334,23 +336,23 @@ private lemma isAssociatedPrimeStacks_restrict_iff
       map_add' := map_add _ }
   have hl (s : Γ(X, W)) (m : Γ(F.restrict g, ⊤)) :
       l (e.hom s • m) = s • l m := by
-    rw [Scheme.Modules.smul_Spec_def]
+    rw [AlgebraicGeometry.Scheme.Modules.smul_Spec_def]
     simp only [Opens.leTop, homOfLE_refl, op_id]
     change (F.restrictAppIso g ⊤).hom
-      ((Scheme.ΓSpecIso R).inv (e.hom s) • m) = _
-    rw [Scheme.Modules.smul_restrictAppIso_hom_apply]
+      ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv (e.hom s) • m) = _
+    rw [AlgebraicGeometry.Scheme.Modules.smul_restrictAppIso_hom_apply]
     simp only [e, Iso.trans_hom, ← CommRingCat.comp_apply, Category.assoc,
       Iso.hom_inv_id, Category.id_comp]
     rfl
-  have hprime := IsAffineOpen.comap_primeIdealOf_appLE (f := g)
-    W ((isAffineOpen_top (Spec R)).image_of_isOpenImmersion g)
-    ⊤ (isAffineOpen_top (Spec R)) (by simp [W]) (x := p) trivial
+  have hprime := AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE (f := g)
+    W ((AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec R)).image_of_isOpenImmersion g)
+    ⊤ (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec R)) (by simp [W]) (x := p) trivial
   rw [primeIdealOf_spec_top] at hprime
   have hmap : g.appLE W ⊤ (by simp [W]) = (g.appIso ⊤).hom := by
-    rw [Scheme.Hom.appIso_hom']
+    rw [AlgebraicGeometry.Scheme.Hom.appIso_hom']
   rw [hmap] at hprime
   have heq : (p.comap e.hom.hom).asIdeal =
-      (((isAffineOpen_top (Spec R)).image_of_isOpenImmersion g).primeIdealOf
+      (((AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec R)).image_of_isOpenImmersion g).primeIdealOf
         ⟨g p, ⟨p, trivial, rfl⟩⟩).asIdeal :=
     congrArg PrimeSpectrum.asIdeal hprime
   rw [← heq]
@@ -359,142 +361,142 @@ private lemma isAssociatedPrimeStacks_restrict_iff
 /-- Global sections of the pullback of a quasi-coherent module along a morphism of affine
 schemes are the extension of scalars of its global sections. -/
 public noncomputable def specPullbackSectionsIso
-    (A B : CommRingCat.{u}) (g : A ⟶ B) (G : (Spec A).Modules)
+    (A B : CommRingCat.{u}) (g : A ⟶ B) (G : (AlgebraicGeometry.Spec A).Modules)
     [G.IsQuasicoherent] :
-    (moduleSpecΓFunctor (R := B)).obj ((Scheme.Modules.pullback (Spec.map g)).obj G) ≅
-      (ModuleCat.extendScalars g.hom).obj ((moduleSpecΓFunctor (R := A)).obj G) := by
-  let M := (modulesSpecToSheaf.obj G).presheaf.obj (Opposite.op ⊤)
+    (AlgebraicGeometry.moduleSpecΓFunctor (R := B)).obj ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map g)).obj G) ≅
+      (ModuleCat.extendScalars g.hom).obj ((AlgebraicGeometry.moduleSpecΓFunctor (R := A)).obj G) := by
+  let M := (AlgebraicGeometry.modulesSpecToSheaf.obj G).presheaf.obj (Opposite.op ⊤)
   have hG : IsIso G.fromTildeΓ := inferInstance
-  let eG : (tilde.functor (R := A)).obj M ≅ G :=
+  let eG : (AlgebraicGeometry.tilde.functor (R := A)).obj M ≅ G :=
     @CategoryTheory.asIso _ _ _ _ G.fromTildeΓ hG
-  let e : (Scheme.Modules.pullback (Spec.map g)).obj G ≅
-      (tilde.functor (R := B)).obj ((ModuleCat.extendScalars g.hom).obj M) :=
-    (Scheme.Modules.pullback (Spec.map g)).mapIso eG.symm ≪≫
+  let e : (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map g)).obj G ≅
+      (AlgebraicGeometry.tilde.functor (R := B)).obj ((ModuleCat.extendScalars g.hom).obj M) :=
+    (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map g)).mapIso eG.symm ≪≫
       (pullbackTildeIso A B g).app M
-  exact (moduleSpecΓFunctor (R := B)).mapIso e ≪≫
-    (tilde.toTildeΓNatIso (R := B)).symm.app ((ModuleCat.extendScalars g.hom).obj M)
+  exact (AlgebraicGeometry.moduleSpecΓFunctor (R := B)).mapIso e ≪≫
+    (AlgebraicGeometry.tilde.toTildeΓNatIso (R := B)).symm.app ((ModuleCat.extendScalars g.hom).obj M)
 
 /-- Global sections of the restriction of a pullback to an affine chart of the source, as the
 base change of the sections over an affine open of the target. -/
 private noncomputable def chartPullbackSectionsIso
-    {X Y : Scheme.{u}} (g : Y ⟶ X) (F : X.Modules) [F.IsQuasicoherent]
-    (U : X.Opens) (hU : IsAffineOpen U) (B : CommRingCat.{u})
-    (a : Γ(X, U) ⟶ B) (j : Spec B ⟶ Y) [IsOpenImmersion j]
-    (hj : j ≫ g = Spec.map a ≫ hU.fromSpec) :
-    moduleSpecΓFunctor.obj (((Scheme.Modules.pullback g).obj F).restrict j) ≅
+    {X Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X) (F : X.Modules) [F.IsQuasicoherent]
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (B : CommRingCat.{u})
+    (a : Γ(X, U) ⟶ B) (j : AlgebraicGeometry.Spec B ⟶ Y) [AlgebraicGeometry.IsOpenImmersion j]
+    (hj : j ≫ g = AlgebraicGeometry.Spec.map a ≫ hU.fromSpec) :
+    AlgebraicGeometry.moduleSpecΓFunctor.obj (((AlgebraicGeometry.Scheme.Modules.pullback g).obj F).restrict j) ≅
       (ModuleCat.extendScalars a.hom).obj (ModuleCat.of Γ(X, U) Γ(F, U)) := by
   let G := F.restrict hU.fromSpec
-  let e : ((Scheme.Modules.pullback g).obj F).restrict j ≅
-      (Scheme.Modules.pullback (Spec.map a)).obj G :=
-    (Scheme.Modules.restrictFunctorIsoPullback j).app _ ≪≫
-    (Scheme.Modules.pullbackComp j g).app F ≪≫
-    (Scheme.Modules.pullbackCongr hj).app F ≪≫
-    ((Scheme.Modules.pullbackComp (Spec.map a) hU.fromSpec).app F).symm ≪≫
-    (Scheme.Modules.pullback (Spec.map a)).mapIso
-      ((Scheme.Modules.restrictFunctorIsoPullback hU.fromSpec).app F).symm
-  exact moduleSpecΓFunctor.mapIso e ≪≫
+  let e : ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F).restrict j ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map a)).obj G :=
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback j).app _ ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp j g).app F ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr hj).app F ≪≫
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp (AlgebraicGeometry.Spec.map a) hU.fromSpec).app F).symm ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map a)).mapIso
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback hU.fromSpec).app F).symm
+  exact AlgebraicGeometry.moduleSpecΓFunctor.mapIso e ≪≫
     specPullbackSectionsIso Γ(X, U) B a G ≪≫
     (ModuleCat.extendScalars a.hom).mapIso (affineSectionsLinearEquiv F hU).toModuleIso
 
-private lemma SpecMap_algebraMap_residueField_comp_fromSpec {S : Scheme.{u}} {V : S.Opens}
-    (hV : IsAffineOpen V) (p : PrimeSpectrum Γ(S, V)) :
-    letI pt : Spec Γ(S, V) := p
-    Spec.map (CommRingCat.ofHom (algebraMap Γ(S, V) p.asIdeal.ResidueField)) ≫ hV.fromSpec =
-      Spec.map (asIso (hV.fromSpec.residueFieldMap pt) ≪≫
-        Scheme.Spec.residueFieldIso Γ(S, V) pt).hom ≫ S.fromSpecResidueField (hV.fromSpec pt) := by
+private lemma SpecMap_algebraMap_residueField_comp_fromSpec {S : AlgebraicGeometry.Scheme.{u}} {V : S.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) (p : PrimeSpectrum Γ(S, V)) :
+    letI pt : AlgebraicGeometry.Spec Γ(S, V) := p
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, V) p.asIdeal.ResidueField)) ≫ hV.fromSpec =
+      AlgebraicGeometry.Spec.map (asIso (hV.fromSpec.residueFieldMap pt) ≪≫
+        AlgebraicGeometry.Scheme.Spec.residueFieldIso Γ(S, V) pt).hom ≫ S.fromSpecResidueField (hV.fromSpec pt) := by
   let R := Γ(S, V)
-  let pt : ↥(Spec R) := p
+  let pt : ↥(AlgebraicGeometry.Spec R) := p
   let K := p.asIdeal.ResidueField
   let s := hV.fromSpec pt
-  let b : Spec (.of K) ⟶ Spec (S.residueField s) :=
-    Spec.map (asIso (hV.fromSpec.residueFieldMap pt) ≪≫ Scheme.Spec.residueFieldIso R pt).hom
-  have h1 : Spec.map (Scheme.Spec.residueFieldIso R pt).inv ≫
-      Spec.map (CommRingCat.ofHom (algebraMap R K)) = (Spec R).fromSpecResidueField pt :=
-    Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField R pt
-  have h2 : Spec.map (hV.fromSpec.residueFieldMap pt) ≫ S.fromSpecResidueField s =
-      (Spec R).fromSpecResidueField pt ≫ hV.fromSpec :=
-    Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField hV.fromSpec pt
-  have hbeq : b = Spec.map (Scheme.Spec.residueFieldIso R pt).hom ≫
-      Spec.map (hV.fromSpec.residueFieldMap pt) := by
-    rw [show b = Spec.map (hV.fromSpec.residueFieldMap pt ≫
-      (Scheme.Spec.residueFieldIso R pt).hom) from rfl, Spec.map_comp]
-  have hid : Spec.map (Scheme.Spec.residueFieldIso R pt).hom ≫
-      Spec.map (Scheme.Spec.residueFieldIso R pt).inv = 𝟙 _ := by
-    rw [← Spec.map_comp, Iso.inv_hom_id, Spec.map_id]
-  calc Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ hV.fromSpec
-      = (Spec.map (Scheme.Spec.residueFieldIso R pt).hom ≫
-          Spec.map (Scheme.Spec.residueFieldIso R pt).inv) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ hV.fromSpec := by
+  let b : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (S.residueField s) :=
+    AlgebraicGeometry.Spec.map (asIso (hV.fromSpec.residueFieldMap pt) ≪≫ AlgebraicGeometry.Scheme.Spec.residueFieldIso R pt).hom
+  have h1 : AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Spec.residueFieldIso R pt).inv ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) = (AlgebraicGeometry.Spec R).fromSpecResidueField pt :=
+    AlgebraicGeometry.Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField R pt
+  have h2 : AlgebraicGeometry.Spec.map (hV.fromSpec.residueFieldMap pt) ≫ S.fromSpecResidueField s =
+      (AlgebraicGeometry.Spec R).fromSpecResidueField pt ≫ hV.fromSpec :=
+    AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField hV.fromSpec pt
+  have hbeq : b = AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Spec.residueFieldIso R pt).hom ≫
+      AlgebraicGeometry.Spec.map (hV.fromSpec.residueFieldMap pt) := by
+    rw [show b = AlgebraicGeometry.Spec.map (hV.fromSpec.residueFieldMap pt ≫
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso R pt).hom) from rfl, AlgebraicGeometry.Spec.map_comp]
+  have hid : AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Spec.residueFieldIso R pt).hom ≫
+      AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Spec.residueFieldIso R pt).inv = 𝟙 _ := by
+    rw [← AlgebraicGeometry.Spec.map_comp, Iso.inv_hom_id, AlgebraicGeometry.Spec.map_id]
+  calc AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ hV.fromSpec
+      = (AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Spec.residueFieldIso R pt).hom ≫
+          AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Spec.residueFieldIso R pt).inv) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ hV.fromSpec := by
         rw [hid, Category.id_comp]
-    _ = Spec.map (Scheme.Spec.residueFieldIso R pt).hom ≫
-          (Spec.map (Scheme.Spec.residueFieldIso R pt).inv ≫
-            Spec.map (CommRingCat.ofHom (algebraMap R K))) ≫ hV.fromSpec := by
+    _ = AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Spec.residueFieldIso R pt).hom ≫
+          (AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Spec.residueFieldIso R pt).inv ≫
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K))) ≫ hV.fromSpec := by
         simp only [Category.assoc]
-    _ = Spec.map (Scheme.Spec.residueFieldIso R pt).hom ≫
-          (Spec R).fromSpecResidueField pt ≫ hV.fromSpec := by rw [h1]
-    _ = Spec.map (Scheme.Spec.residueFieldIso R pt).hom ≫
-          Spec.map (hV.fromSpec.residueFieldMap pt) ≫ S.fromSpecResidueField s := by rw [h2]
+    _ = AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Spec.residueFieldIso R pt).hom ≫
+          (AlgebraicGeometry.Spec R).fromSpecResidueField pt ≫ hV.fromSpec := by rw [h1]
+    _ = AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Spec.residueFieldIso R pt).hom ≫
+          AlgebraicGeometry.Spec.map (hV.fromSpec.residueFieldMap pt) ≫ S.fromSpecResidueField s := by rw [h2]
     _ = b ≫ S.fromSpecResidueField s := by rw [hbeq, Category.assoc]
 
-private lemma exists_fiberChart {X S : Scheme.{u}} (f : X ⟶ S)
-    (U : X.Opens) (V : S.Opens) (hU : IsAffineOpen U) (hV : IsAffineOpen V)
+private lemma exists_fiberChart {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (U : X.Opens) (V : S.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V)
     (hUV : U ≤ f ⁻¹ᵁ V) (q : PrimeSpectrum Γ(X, U)) :
     letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
     let p := PrimeSpectrum.comap (algebraMap Γ(S, V) Γ(X, U)) q
     let C := Γ(X, U) ⊗[Γ(S, V)] p.asIdeal.ResidueField
-    ∃ (s : S) (j : Spec (.of C) ⟶ f.fiber s),
-      s = f (hU.fromSpec q) ∧ IsOpenImmersion j ∧
-      j ≫ f.fiberι s = Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U) C)) ≫ hU.fromSpec ∧
+    ∃ (s : S) (j : AlgebraicGeometry.Spec (.of C) ⟶ f.fiber s),
+      s = f (hU.fromSpec q) ∧ AlgebraicGeometry.IsOpenImmersion j ∧
+      j ≫ f.fiberι s = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U) C)) ≫ hU.fromSpec ∧
       Set.range (j ≫ f.fiberι s) = Set.range hU.fromSpec ∩ f ⁻¹' {s} := by
   let R := Γ(S, V)
   let A := Γ(X, U)
   let : Algebra R A := (f.appLE V U hUV).hom.toAlgebra
   let p := PrimeSpectrum.comap (algebraMap R A) q
-  let pt : ↥(Spec R) := p
+  let pt : ↥(AlgebraicGeometry.Spec R) := p
   let K := p.asIdeal.ResidueField
   let C := A ⊗[R] K
   let s := hV.fromSpec pt
   let e : S.residueField s ≅ CommRingCat.of K :=
-    asIso (hV.fromSpec.residueFieldMap pt) ≪≫ Scheme.Spec.residueFieldIso R pt
-  let b : Spec (.of K) ⟶ Spec (S.residueField s) := Spec.map e.hom
-  have hb : Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ hV.fromSpec =
+    asIso (hV.fromSpec.residueFieldMap pt) ≪≫ AlgebraicGeometry.Scheme.Spec.residueFieldIso R pt
+  let b : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (S.residueField s) := AlgebraicGeometry.Spec.map e.hom
+  have hb : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ hV.fromSpec =
       b ≫ S.fromSpecResidueField s :=
     SpecMap_algebraMap_residueField_comp_fromSpec hV p
-  have ha : Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ hV.fromSpec = hU.fromSpec ≫ f :=
-    IsAffineOpen.SpecMap_appLE_fromSpec f hV hU hUV
+  have ha : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ hV.fromSpec = hU.fromSpec ≫ f :=
+    AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f hV hU hUV
   have hbiso : IsIso b := by
-    rw [show b = (Scheme.Spec.mapIso e.op).hom from rfl]
+    rw [show b = (AlgebraicGeometry.Scheme.Spec.mapIso e.op).hom from rfl]
     infer_instance
-  have : IsOpenImmersion b := inferInstance
-  let m := pullback.map (Spec.map (CommRingCat.ofHom (algebraMap R A)))
-    (Spec.map (CommRingCat.ofHom (algebraMap R K))) f (S.fromSpecResidueField s)
+  have : AlgebraicGeometry.IsOpenImmersion b := inferInstance
+  let m := pullback.map (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K))) f (S.fromSpecResidueField s)
     hU.fromSpec b hV.fromSpec ha hb
-  have hmopen : IsOpenImmersion m := inferInstance
-  let j := (pullbackSpecIso R A K).inv ≫ m
-  have hjopen : IsOpenImmersion j := inferInstance
+  have hmopen : AlgebraicGeometry.IsOpenImmersion m := inferInstance
+  let j := (AlgebraicGeometry.pullbackSpecIso R A K).inv ≫ m
+  have hjopen : AlgebraicGeometry.IsOpenImmersion j := inferInstance
   have hj : j ≫ f.fiberι s =
-      Spec.map (CommRingCat.ofHom (algebraMap A C)) ≫ hU.fromSpec := by
-    dsimp only [j, m, Scheme.Hom.fiberι, pullback.map]
-    rw [Category.assoc, pullback.lift_fst, ← Category.assoc, pullbackSpecIso_inv_fst']
-  refine ⟨s, j, congrArg (fun k : Spec A ⟶ S => k q) ha, hjopen, hj, ?_⟩
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A C)) ≫ hU.fromSpec := by
+    dsimp only [j, m, AlgebraicGeometry.Scheme.Hom.fiberι, pullback.map]
+    rw [Category.assoc, pullback.lift_fst, ← Category.assoc, AlgebraicGeometry.pullbackSpecIso_inv_fst']
+  refine ⟨s, j, congrArg (fun k : AlgebraicGeometry.Spec A ⟶ S => k q) ha, hjopen, hj, ?_⟩
   have hm : Set.range m =
       (f.fiberι s) ⁻¹' Set.range hU.fromSpec := by
-    rw [Scheme.Pullback.range_map]
+    rw [AlgebraicGeometry.Scheme.Pullback.range_map]
     have hrb : Set.range b = Set.univ :=
-      (Scheme.Spec.mapIso e.op).schemeIsoToHomeo.surjective.range_eq
+      (AlgebraicGeometry.Scheme.Spec.mapIso e.op).schemeIsoToHomeo.surjective.range_eq
     rw [hrb]
     exact Set.inter_univ _
   have hr : Set.range j = Set.range m := by
-    have hsurj : Function.Surjective (pullbackSpecIso R A K).inv :=
-      (pullbackSpecIso R A K).schemeIsoToHomeo.symm.surjective
-    rw [show (j : Spec (.of C) → f.fiber s) = m ∘ (pullbackSpecIso R A K).inv from rfl,
+    have hsurj : Function.Surjective (AlgebraicGeometry.pullbackSpecIso R A K).inv :=
+      (AlgebraicGeometry.pullbackSpecIso R A K).schemeIsoToHomeo.symm.surjective
+    rw [show (j : AlgebraicGeometry.Spec (.of C) → f.fiber s) = m ∘ (AlgebraicGeometry.pullbackSpecIso R A K).inv from rfl,
       Set.range_comp, hsurj.range_eq, Set.image_univ]
   have hrj : Set.range (j ≫ f.fiberι s) = f.fiberι s '' Set.range j := by
     apply Set.eq_of_subset_of_subset
     · rintro y ⟨z, hz⟩
-      exact ⟨j z, ⟨z, rfl⟩, (Scheme.Hom.comp_apply j (f.fiberι s) z).symm.trans hz⟩
+      exact ⟨j z, ⟨z, rfl⟩, (AlgebraicGeometry.Scheme.Hom.comp_apply j (f.fiberι s) z).symm.trans hz⟩
     · rintro y ⟨w, ⟨z, hz⟩, hw⟩
-      exact ⟨z, (Scheme.Hom.comp_apply j (f.fiberι s) z).trans
+      exact ⟨z, (AlgebraicGeometry.Scheme.Hom.comp_apply j (f.fiberι s) z).trans
         ((congrArg (fun t => f.fiberι s t) hz).trans hw)⟩
   have hkey : f.fiberι s '' (⇑(f.fiberι s) ⁻¹' Set.range hU.fromSpec) =
       Set.range hU.fromSpec ∩ f ⁻¹' {s} := by
@@ -520,34 +522,34 @@ private lemma isAssociatedPrimeStacks_iff_of_linearEquiv
     isAssociatedPrimeStacks_iff_comap (RingEquiv.refl R) e.toAddEquiv e.map_smul p
 
 private lemma isAssociatedPoint_of_isAssociatedPrimeStacks_restrict
-    {X : Scheme.{u}} {R : CommRingCat.{u}} (g : Spec R ⟶ X) [IsOpenImmersion g]
-    (F : X.Modules) [F.IsQuasicoherent] (p : Spec R)
+    {X : AlgebraicGeometry.Scheme.{u}} {R : CommRingCat.{u}} (g : AlgebraicGeometry.Spec R ⟶ X) [AlgebraicGeometry.IsOpenImmersion g]
+    (F : X.Modules) [F.IsQuasicoherent] (p : AlgebraicGeometry.Spec R)
     (h : IsAssociatedPrimeStacks R Γ(F.restrict g, ⊤) p.asIdeal) :
     Stacks.Divisors.IsAssociatedPoint F (g p) :=
   isAssociatedPoint_of_isAssociatedPrime_sections F (g ''ᵁ ⊤)
-    ((isAffineOpen_top (Spec R)).image_of_isOpenImmersion g) ⟨p, trivial, rfl⟩
+    ((AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec R)).image_of_isOpenImmersion g) ⟨p, trivial, rfl⟩
     ((isAssociatedPrimeStacks_restrict_iff g F p).mp h)
 
 private lemma isAssociatedPrimeStacks_restrict_of_isAssociatedPoint
-    {X : Scheme.{u}} [IsLocallyNoetherian X] {R : CommRingCat.{u}}
-    (g : Spec R ⟶ X) [IsOpenImmersion g]
-    (F : X.Modules) [F.IsQuasicoherent] (p : Spec R)
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] {R : CommRingCat.{u}}
+    (g : AlgebraicGeometry.Spec R ⟶ X) [AlgebraicGeometry.IsOpenImmersion g]
+    (F : X.Modules) [F.IsQuasicoherent] (p : AlgebraicGeometry.Spec R)
     (h : Stacks.Divisors.IsAssociatedPoint F (g p)) :
     IsAssociatedPrimeStacks R Γ(F.restrict g, ⊤) p.asIdeal :=
   (isAssociatedPrimeStacks_restrict_iff g F p).mpr
     ((isAssociatedPrime_sections_iff_isAssociatedPoint_of_isLocallyNoetherian
-      F (g ''ᵁ ⊤) ((isAffineOpen_top (Spec R)).image_of_isOpenImmersion g)
+      F (g ''ᵁ ⊤) ((AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec R)).image_of_isOpenImmersion g)
       ⟨p, trivial, rfl⟩).mpr h)
 
 /-- Associated primes of the sections of the restriction of a pullback to an affine chart are
 those of the base change of the sections over an affine open. -/
 private lemma isAssociatedPrimeStacks_chart_iff
-    {X Y : Scheme.{u}} (g : Y ⟶ X) (F : X.Modules) [F.IsQuasicoherent]
-    (U : X.Opens) (hU : IsAffineOpen U) (C : CommRingCat.{u}) [Algebra Γ(X, U) C]
-    (j : Spec C ⟶ Y) [IsOpenImmersion j]
-    (hj : j ≫ g = Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U) C)) ≫ hU.fromSpec)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X) (F : X.Modules) [F.IsQuasicoherent]
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (C : CommRingCat.{u}) [Algebra Γ(X, U) C]
+    (j : AlgebraicGeometry.Spec C ⟶ Y) [AlgebraicGeometry.IsOpenImmersion j]
+    (hj : j ≫ g = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U) C)) ≫ hU.fromSpec)
     (Q : Ideal C) :
-    IsAssociatedPrimeStacks C Γ(((Scheme.Modules.pullback g).obj F).restrict j, ⊤) Q ↔
+    IsAssociatedPrimeStacks C Γ(((AlgebraicGeometry.Scheme.Modules.pullback g).obj F).restrict j, ⊤) Q ↔
       IsAssociatedPrimeStacks C (C ⊗[Γ(X, U)] Γ(F, U)) Q :=
   isAssociatedPrimeStacks_iff_of_linearEquiv
     (chartPullbackSectionsIso g F U hU C (CommRingCat.ofHom (algebraMap Γ(X, U) C)) j hj ≪≫
@@ -555,19 +557,19 @@ private lemma isAssociatedPrimeStacks_chart_iff
 
 /-- A point of a chart of the fibre maps to the point of `X` given by the contraction. -/
 private lemma apply_eq_fromSpec_comap
-    {X Y : Scheme.{u}} (g : Y ⟶ X) (U : X.Opens) (hU : IsAffineOpen U) (C : CommRingCat.{u})
-    [Algebra Γ(X, U) C] (j : Spec C ⟶ Y)
-    (hj : j ≫ g = Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U) C)) ≫ hU.fromSpec)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X) (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (C : CommRingCat.{u})
+    [Algebra Γ(X, U) C] (j : AlgebraicGeometry.Spec C ⟶ Y)
+    (hj : j ≫ g = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U) C)) ≫ hU.fromSpec)
     (Q : PrimeSpectrum C) :
     g (j Q) = hU.fromSpec (PrimeSpectrum.comap (algebraMap Γ(X, U) C) Q) :=
-  congrArg (fun k : Spec (CommRingCat.of C) ⟶ X => k Q) hj
+  congrArg (fun k : AlgebraicGeometry.Spec (CommRingCat.of C) ⟶ X => k Q) hj
 
 /-- **Stacks Project, Tag 0CU5.** A relative associated prime of the sections on an affine open
 gives a relative associated point of the sheaf. -/
 @[stacks 0CU5 "forward implication"]
 public theorem mem_relativeAssassin_of_mem_relativeAssassin_sections
-    {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) [F.IsQuasicoherent]
-    (U : X.Opens) (V : S.Opens) (hU : IsAffineOpen U) (hV : IsAffineOpen V)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) [F.IsQuasicoherent]
+    (U : X.Opens) (V : S.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V)
     (hUV : U ≤ f ⁻¹ᵁ V) {x : X} (hx : x ∈ U) :
     letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
     letI : Module Γ(S, V) Γ(F, U) :=
@@ -587,9 +589,9 @@ public theorem mem_relativeAssassin_of_mem_relativeAssassin_sections
   let C := Γ(X, U) ⊗[Γ(S, V)] p.asIdeal.ResidueField
   obtain ⟨Q, hQ, hcomap⟩ := relativeAssassin_exists_fiber_associatedPrimeStacks h
   obtain ⟨s, j, -, hjopen, hj, -⟩ := exists_fiberChart f U V hU hV hUV q
-  change Spec (CommRingCat.of C) ⟶ f.fiber s at j
+  change AlgebraicGeometry.Spec (CommRingCat.of C) ⟶ f.fiber s at j
   let := hjopen
-  let G := (Scheme.Modules.pullback (f.fiberι s)).obj F
+  let G := (AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj F
   have : G.IsQuasicoherent :=
     Stacks.Modules.isQuasicoherent_pullback (f.fiberι s) F inferInstance
   have hQ' := (isAssociatedPrimeStacks_chart_iff (f.fiberι s) F U hU (.of C) j hj Q.asIdeal).mpr hQ
@@ -603,9 +605,9 @@ public theorem mem_relativeAssassin_of_mem_relativeAssassin_sections
 primes of affine sections are exactly the relative associated points of the sheaf. -/
 @[stacks 0CU5 "locally Noetherian equivalence"]
 public theorem mem_relativeAssassin_sections_iff_of_locallyNoetherian_fibers
-    {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) [F.IsQuasicoherent]
-    (U : X.Opens) (V : S.Opens) (hU : IsAffineOpen U) (hV : IsAffineOpen V)
-    (hUV : U ≤ f ⁻¹ᵁ V) (hf : ∀ s : S, IsLocallyNoetherian (f.fiber s))
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) [F.IsQuasicoherent]
+    (U : X.Opens) (V : S.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V)
+    (hUV : U ≤ f ⁻¹ᵁ V) (hf : ∀ s : S, AlgebraicGeometry.IsLocallyNoetherian (f.fiber s))
     {x : X} (hx : x ∈ U) :
     letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
     letI : Module Γ(S, V) Γ(F, U) :=
@@ -624,7 +626,7 @@ public theorem mem_relativeAssassin_sections_iff_of_locallyNoetherian_fibers
   let p := PrimeSpectrum.comap (algebraMap Γ(S, V) Γ(X, U)) q
   let C := Γ(X, U) ⊗[Γ(S, V)] p.asIdeal.ResidueField
   obtain ⟨s, j, hs, hjopen, hj, hrange⟩ := exists_fiberChart f U V hU hV hUV q
-  change Spec (CommRingCat.of C) ⟶ f.fiber s at j
+  change AlgebraicGeometry.Spec (CommRingCat.of C) ⟶ f.fiber s at j
   let := hjopen
   obtain ⟨t, z, hz, hzx⟩ := (Stacks.Divisors.mem_relativeAssassin f F x).mp h
   have hxt : f x = t := by
@@ -641,10 +643,10 @@ public theorem mem_relativeAssassin_sections_iff_of_locallyNoetherian_fibers
     hU.fromSpec.isOpenEmbedding.injective
       (hproj.symm.trans (hQx.trans (hU.fromSpec_primeIdealOf ⟨x, hx⟩).symm))
   have hjQz : j Q = z := (f.fiberι s).isEmbedding.injective (hQx.trans hzx.symm)
-  let G := (Scheme.Modules.pullback (f.fiberι s)).obj F
+  let G := (AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj F
   have : G.IsQuasicoherent :=
     Stacks.Modules.isQuasicoherent_pullback (f.fiberι s) F inferInstance
-  have : IsLocallyNoetherian (f.fiber s) := hf s
+  have : AlgebraicGeometry.IsLocallyNoetherian (f.fiber s) := hf s
   have hQ' := isAssociatedPrimeStacks_restrict_of_isAssociatedPoint j G Q (hjQz.symm ▸ hz)
   exact relativeAssassin_of_fiber_associatedPrimeStacks Q
     ((isAssociatedPrimeStacks_chart_iff (f.fiberι s) F U hU (.of C) j hj Q.asIdeal).mp hQ') hcomap
@@ -652,3 +654,4 @@ public theorem mem_relativeAssassin_sections_iff_of_locallyNoetherian_fibers
 end AlgebraicGeometry
 
 end
+end Stacks

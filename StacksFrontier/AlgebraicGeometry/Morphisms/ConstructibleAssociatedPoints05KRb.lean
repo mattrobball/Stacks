@@ -123,9 +123,9 @@ with `Spec κ(z)` over `Spec κ(g z)`, followed by the first projection.
 
 Both sides are the first leg of the pullback square
 `AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback`. -/
-theorem baseChangeFiberMap_eq_fiberPullbackIso_hom_comp {X Y Y' : Scheme.{u}} (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.baseChangeFiberMap_eq_fiberPullbackIso_hom_comp {X Y Y' : Scheme.{u}} (f : X ⟶ Y)
     (g : Y' ⟶ Y) (z : Y') :
-    baseChangeFiberMap f g z = (fiberPullbackIso f g z).hom ≫
+    Stacks.AlgebraicGeometry.baseChangeFiberMap f g z = (Stacks.AlgebraicGeometry.fiberPullbackIso f g z).hom ≫
       pullback.fst (f.fiberToSpecResidueField (g z)) (Spec.map (g.residueFieldMap z)) :=
   ((isPullback_fiberToSpecResidueField_of_isPullback
     (IsPullback.of_hasPullback f g) z).isoPullback_hom_fst).symm
@@ -153,11 +153,11 @@ private theorem mem_associatedPoints_of_baseChange_field
     rw [RingHom.algebraMap_toAlgebra]
     ext
     rfl
-  have h := isWeaklyAssociatedPoint_of_baseChange (k := k) (K := K) p G
+  have h := AlgebraicGeometry.isWeaklyAssociatedPoint_of_baseChange (k := k) (K := K) p G
   rw [hφ] at h
   rw [mem_associatedPoints_iff, ← mem_associatedPoints_iff,
-    associatedPoints_eq_weaklyAssociatedPoints]
-  exact h w _ rfl (associatedPoints_subset_weaklyAssociatedPoints _ hw)
+    AlgebraicGeometry.associatedPoints_eq_weaklyAssociatedPoints]
+  exact h w _ rfl (AlgebraicGeometry.associatedPoints_subset_weaklyAssociatedPoints _ hw)
 
 variable {X Y Y' : Scheme.{u}}
 
@@ -173,14 +173,14 @@ theorem associatedPoints_fiber_baseChange_eq_preimage (f : X ⟶ Y) (g : Y' ⟶ 
     (z : Y') :
     associatedPoints ((Scheme.Modules.pullback ((pullback.snd f g).fiberι z)).obj
         ((Scheme.Modules.pullback (pullback.fst f g)).obj F)) =
-      (fiberPullbackIso f g z).hom ⁻¹' associatedPoints
+      (AlgebraicGeometry.fiberPullbackIso f g z).hom ⁻¹' associatedPoints
         ((Scheme.Modules.pullback (pullback.fst (f.fiberToSpecResidueField (g z))
           (Spec.map (g.residueFieldMap z)))).obj
           ((Scheme.Modules.pullback (f.fiberι (g z))).obj F)) := by
-  rw [associatedPoints_pullback_comp, ← baseChangeFiberMap_comp_fiberι,
-    ← associatedPoints_pullback_comp, baseChangeFiberMap_eq_fiberPullbackIso_hom_comp,
+  rw [associatedPoints_pullback_comp, ← AlgebraicGeometry.baseChangeFiberMap_comp_fiberι,
+    ← associatedPoints_pullback_comp, AlgebraicGeometry.baseChangeFiberMap_eq_fiberPullbackIso_hom_comp,
     ← associatedPoints_pullback_comp]
-  exact associatedPoints_pullback_of_iso (fiberPullbackIso f g z) _
+  exact associatedPoints_pullback_of_iso (AlgebraicGeometry.fiberPullbackIso f g z) _
 
 /-- **Half of Stacks Project, Tag 05KQ, pointwise.** For `f` locally of finite type and `F`
 quasi-coherent, an associated point of the fibre at `z` of the pullback of `F` along the base
@@ -195,16 +195,16 @@ theorem mem_associatedPoints_fiber_of_baseChange (f : X ⟶ Y) [LocallyOfFiniteT
     (x' : (pullback.snd f g).fiber z)
     (hx' : x' ∈ associatedPoints ((Scheme.Modules.pullback ((pullback.snd f g).fiberι z)).obj
         ((Scheme.Modules.pullback (pullback.fst f g)).obj F))) :
-    baseChangeFiberMap f g z x' ∈
+    AlgebraicGeometry.baseChangeFiberMap f g z x' ∈
       associatedPoints ((Scheme.Modules.pullback (f.fiberι (g z))).obj F) := by
   let : IsLocallyNoetherian (f.fiber (g z)) :=
-    isLocallyNoetherian_fiber_of_locallyOfFiniteType f (g z)
+    AlgebraicGeometry.isLocallyNoetherian_fiber_of_locallyOfFiniteType f (g z)
   rw [associatedPoints_fiber_baseChange_eq_preimage f g F z] at hx'
   have hw := mem_associatedPoints_of_baseChange_field
     (f.fiberToSpecResidueField (g z)) (g.residueFieldMap z)
     ((Scheme.Modules.pullback (f.fiberι (g z))).obj F)
-    ((fiberPullbackIso f g z).hom x') hx'
-  rw [baseChangeFiberMap_eq_fiberPullbackIso_hom_comp, Scheme.Hom.comp_apply]
+    ((AlgebraicGeometry.fiberPullbackIso f g z).hom x') hx'
+  rw [AlgebraicGeometry.baseChangeFiberMap_eq_fiberPullbackIso_hom_comp, Scheme.Hom.comp_apply]
   exact hw
 
 /-- **Half of Stacks Project, Tag 05KQ.** For `f` locally of finite type, `F` quasi-coherent and
@@ -228,7 +228,7 @@ theorem associatedPoints_fiber_subset_of_baseChange (f : X ⟶ Y) [LocallyOfFini
   rw [show ((pullback.fst f g ⁻¹ᵁ U : (pullback f g).Opens) : Set ↥(pullback f g)) =
     pullback.fst f g ⁻¹' (U : Set X) from rfl, Set.mem_preimage]
   have hmem : x' ∈ (pullback.snd f g).fiberι z ⁻¹' (pullback.fst f g ⁻¹' (U : Set X)) := by
-    rw [preimage_baseChangeFiberMap_eq f g z U]
+    rw [AlgebraicGeometry.preimage_baseChangeFiberMap_eq f g z U]
     exact h (mem_associatedPoints_fiber_of_baseChange f g F z x' hx')
   exact hmem
 

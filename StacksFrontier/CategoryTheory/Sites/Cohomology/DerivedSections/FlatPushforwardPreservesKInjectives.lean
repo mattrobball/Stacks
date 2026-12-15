@@ -32,6 +32,7 @@ a flat morphism preserves K-injective complexes.
 * [Stacks Project, Tag 070G and Tag 093Y][stacks-project]
 -/
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe v u
@@ -116,3 +117,4 @@ theorem rightAdjoint_preserves_isKInjective
     rw [HomotopyCategory.quotient_map_eq_zero_iff]
     exact ⟨hh⟩
   rw [← hg, hgeq, Qb.map_comp, huzero, comp_zero]
+end Stacks

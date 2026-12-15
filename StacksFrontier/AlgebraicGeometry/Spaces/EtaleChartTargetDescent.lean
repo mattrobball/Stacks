@@ -27,16 +27,18 @@ This applies in particular to `AlgebraicGeometry.Space.IsUnramified` (Stacks 03Z
   hypothesis of `AlgebraicGeometry.Stack.prop_comp_of_atlasDescent` at unramifiedness.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (P : MorphismProperty Scheme.{u}) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 -- Instance search for pullbacks of presheaves times out under Lean v4.35.0: use the shortcuts
 -- declared in `Spaces.Morphisms.Unramified`.
@@ -49,14 +51,14 @@ theorem holdsOnEveryEtaleChart_of_etaleChart (hP : IsEtaleLocalOnSourceAndTarget
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G) (f : F ⟶ G)
     {T : BigFppfOver B S hS} {a : yoneda.obj T ⟶ G}
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (h : HoldsOnEveryEtaleChart B S hS P (pullback.snd f a)) :
     HoldsOnEveryEtaleChart B S hS P f := by
-  have hbc (Q : MorphismProperty Scheme.{u}) :
+  have hbc (Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) :
       (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).presheaf
         |>.IsStableUnderBaseChange := MorphismProperty.relative_isStableUnderBaseChange _
   have hmulE := Space.isMultiplicative_presheaf_etale B S hS
@@ -64,22 +66,22 @@ theorem holdsOnEveryEtaleChart_of_etaleChart (hP : IsEtaleLocalOnSourceAndTarget
   have := hmulE.toContainsIdentities
   have hcs : MorphismProperty.IsStableUnderComposition
       ((MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf) := by
     have : MorphismProperty.IsStableUnderComposition (@AlgebraicGeometry.Surjective.{u}) :=
       MorphismProperty.IsMultiplicative.toIsStableUnderComposition
     have : MorphismProperty.IsStableUnderComposition
         (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)) :=
       MorphismProperty.IsStableUnderComposition.inverseImage _
     infer_instance
   have hT : IsAlgebraicSpace B S hS (yoneda.obj T) := isAlgebraicSpace_yoneda B S hS T
-  have hPB : IsAlgebraicSpace B S hS (pullback f a) :=
+  have hPB : IsAlgebraicSpace B S hS (Limits.pullback f a) :=
     isAlgebraicSpace_pullback B S hS f a hF hT hG
   obtain ⟨U, b, hbsurj, hbetale⟩ := hPB.exists_atlas
   have hsq : IsPullback (pullback.fst f a) (pullback.snd f a) f a := IsPullback.of_hasPullback f a
-  have hfst : ∀ Q : MorphismProperty Scheme.{u},
+  have hfst : ∀ Q : MorphismProperty AlgebraicGeometry.Scheme.{u},
       (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).presheaf a →
         (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).presheaf
           (pullback.fst f a) := fun Q hQ =>
@@ -101,10 +103,10 @@ theorem isUnramified_of_etaleChart (hF : IsAlgebraicSpace B S hS F)
     (hG : IsAlgebraicSpace B S hS G) (f : F ⟶ G)
     {T : BigFppfOver B S hS} {a : yoneda.obj T ⟶ G}
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (h : IsUnramified B S hS (pullback.snd f a)) :
     IsUnramified B S hS f :=
@@ -156,10 +158,10 @@ a surjective étale scheme chart of the target. -/
 theorem unramifiedMorphismProperty_of_pullbackSnd_atlas (k : X ⟶ Y)
     {T : BigFppfOver B S hS} {a : yoneda.obj T ⟶ Y.obj}
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (h : unramifiedMorphismProperty B S hS (Limits.pullback.snd k
       (ObjectProperty.homMk a : (⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩ :
@@ -171,3 +173,4 @@ theorem unramifiedMorphismProperty_of_pullbackSnd_atlas (k : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

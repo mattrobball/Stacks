@@ -54,7 +54,8 @@ clients use the existing API of `CategoryTheory.Over` directly.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u w
 
@@ -192,7 +193,7 @@ theorem flatAlgebraCategory_projection_isCofiberedInGroupoids
   classical
   let _ : Category (FlatAlgebraCategory.{u, w} Λ k) := FlatAlgebraCategory.instCategory
   let p := FlatAlgebraCategory.projection (Λ := Λ) (k := k)
-  change p.op.IsFiberedInGroupoids
+  change (CategoryTheory.Functor.IsFiberedInGroupoids p.op)
   constructor
   · intro V U f x hx
     cases hx; cases V
@@ -275,3 +276,4 @@ add_to_stacks 0DY1 "flat_algebra_category" FlatAlgebraCategory.projection
 add_to_stacks 0DY1 "flat_algebra_category" residueFieldAlgebra
 
 end Deformation.Examples
+end Stacks

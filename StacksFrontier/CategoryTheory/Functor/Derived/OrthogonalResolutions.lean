@@ -59,9 +59,10 @@ consumes; for a saturated triangulated subcategory it is supplied by
   is Tag 05SV, "computes" is Tag 05SX, and the situation is Tag 05S8.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -113,6 +114,7 @@ lemma hasPointwiseLeftKanExtensionAt_of_bijective (L : C ⥤ D) (F : C ⥤ H) (I
   ⟨_, colimitOfDiagramTerminal (costructuredArrowMkIdIsTerminal L I h) _⟩
 
 namespace ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 section Sums
 
@@ -137,13 +139,13 @@ lemma rightOrthogonal_of_jointlyMono {ι : Type*} {X : ι → C} {S : C} (p : �
 a morphism out of the coproduct into an object of `𝒩` vanishes on every coprojection. -/
 lemma leftOrthogonal_sigma {ι : Type*} (X : ι → C) [HasCoproduct X]
     (hX : ∀ i, 𝒩.leftOrthogonal (X i)) : 𝒩.leftOrthogonal (∐ X) :=
-  𝒩.leftOrthogonal_of_jointlyEpi (fun i => Sigma.ι X i) (fun _ _ h => Sigma.hom_ext _ _ h) hX
+  (ObjectProperty.leftOrthogonal_of_jointlyEpi 𝒩 (fun i => Sigma.ι X i) (fun _ _ h => Sigma.hom_ext _ _ h) hX)
 
 /-- A product of objects of the right orthogonal of `𝒩` lies in the right orthogonal of `𝒩`:
 a morphism from an object of `𝒩` into the product vanishes in every projection. -/
 lemma rightOrthogonal_pi {ι : Type*} (X : ι → C) [HasProduct X]
     (hX : ∀ i, 𝒩.rightOrthogonal (X i)) : 𝒩.rightOrthogonal (∏ᶜ X) :=
-  𝒩.rightOrthogonal_of_jointlyMono (fun i => Pi.π X i) (fun _ _ h => Pi.hom_ext _ _ h) hX
+  (ObjectProperty.rightOrthogonal_of_jointlyMono 𝒩 (fun i => Pi.π X i) (fun _ _ h => Pi.hom_ext _ _ h) hX)
 
 end Sums
 
@@ -166,9 +168,9 @@ lemma isIso_of_trW_of_leftOrthogonal {X Y : C} (f : X ⟶ Y) (hf : 𝒩.trW f)
     (hX : 𝒩.leftOrthogonal X) (hY : 𝒩.leftOrthogonal Y) : IsIso f :=
   have : IsIso (𝒩.trW.Q.map f) := Localization.inverts 𝒩.trW.Q 𝒩.trW f hf
   isIso_of_map_injective_of_surjective (L := 𝒩.trW.Q) f
-    (leftOrthogonal.map_bijective_of_isTriangulated hY 𝒩.trW.Q X).surjective
-    (leftOrthogonal.map_bijective_of_isTriangulated hX 𝒩.trW.Q X).injective
-    (leftOrthogonal.map_bijective_of_isTriangulated hY 𝒩.trW.Q Y).injective
+    (ObjectProperty.leftOrthogonal.map_bijective_of_isTriangulated hY 𝒩.trW.Q X).surjective
+    (ObjectProperty.leftOrthogonal.map_bijective_of_isTriangulated hX 𝒩.trW.Q X).injective
+    (ObjectProperty.leftOrthogonal.map_bijective_of_isTriangulated hY 𝒩.trW.Q Y).injective
 
 /-- A morphism of `𝒩.trW` between two objects of the right orthogonal of `𝒩` is an isomorphism
 of `C`. -/
@@ -176,9 +178,9 @@ lemma isIso_of_trW_of_rightOrthogonal {X Y : C} (f : X ⟶ Y) (hf : 𝒩.trW f)
     (hX : 𝒩.rightOrthogonal X) (hY : 𝒩.rightOrthogonal Y) : IsIso f :=
   have : IsIso (𝒩.trW.Q.map f) := Localization.inverts 𝒩.trW.Q 𝒩.trW f hf
   isIso_of_map_injective_of_surjective (L := 𝒩.trW.Q) f
-    (rightOrthogonal.map_bijective_of_isTriangulated hX 𝒩.trW.Q Y).surjective
-    (rightOrthogonal.map_bijective_of_isTriangulated hX 𝒩.trW.Q X).injective
-    (rightOrthogonal.map_bijective_of_isTriangulated hY 𝒩.trW.Q Y).injective
+    (ObjectProperty.rightOrthogonal.map_bijective_of_isTriangulated hX 𝒩.trW.Q Y).surjective
+    (ObjectProperty.rightOrthogonal.map_bijective_of_isTriangulated hX 𝒩.trW.Q X).injective
+    (ObjectProperty.rightOrthogonal.map_bijective_of_isTriangulated hY 𝒩.trW.Q Y).injective
 
 section Left
 
@@ -191,19 +193,19 @@ include hres
 morphism of `𝒩.trW` from an object of the left orthogonal of `𝒩`, then the left derived functor
 of any `F` is everywhere defined, and every object of the left orthogonal computes it. -/
 lemma isLeftDerivable_and_computesLeftDerived_of_leftOrthogonal_resolutions
-    (hSat : 𝒩.trW.IsSaturatedMultiplicative) :
-    F.IsLeftDerivable 𝒩.trW ∧
-      ∀ P : C, 𝒩.leftOrthogonal P → F.ComputesLeftDerived 𝒩.trW P :=
+    (hSat : (MorphismProperty.IsSaturatedMultiplicative 𝒩.trW)) :
+    (Functor.IsLeftDerivable F 𝒩.trW) ∧
+      ∀ P : C, 𝒩.leftOrthogonal P → (Functor.ComputesLeftDerived F 𝒩.trW P) :=
   Stacks.DerivedFunctor.Computing.leftDerived_everywhereDefined_and_computes F 𝒩.trW hSat
     {P | 𝒩.leftOrthogonal P} hres
     (fun {_ _} s hs hX hX' =>
-      have := 𝒩.isIso_of_trW_of_leftOrthogonal s hs hX hX'; inferInstance)
+      have := (ObjectProperty.isIso_of_trW_of_leftOrthogonal 𝒩 s hs hX hX'); inferInstance)
 
 /-- The left derived functor of any `F` is everywhere defined in the sense of Stacks 05SV as
 soon as the left orthogonal of `𝒩` is resolving. -/
 lemma isLeftDerivable_of_leftOrthogonal_resolutions
-    (hSat : 𝒩.trW.IsSaturatedMultiplicative) : F.IsLeftDerivable 𝒩.trW :=
-  (𝒩.isLeftDerivable_and_computesLeftDerived_of_leftOrthogonal_resolutions F hres hSat).1
+    (hSat : (MorphismProperty.IsSaturatedMultiplicative 𝒩.trW)) : (Functor.IsLeftDerivable F 𝒩.trW) :=
+  ((isLeftDerivable_and_computesLeftDerived_of_leftOrthogonal_resolutions 𝒩 F hres hSat)).1
 
 /-- Any `F` has a pointwise left derived functor with respect to `𝒩.trW` as soon as the left
 orthogonal of `𝒩` is resolving. -/
@@ -214,13 +216,13 @@ lemma hasPointwiseLeftDerivedFunctor_of_leftOrthogonal_resolutions :
   rw [← F.hasPointwiseLeftDerivedFunctorAt_iff_of_mem 𝒩.trW s hs,
     F.hasPointwiseLeftDerivedFunctorAt_iff 𝒩.trW.Q 𝒩.trW P]
   exact hasPointwiseRightKanExtensionAt_of_bijective 𝒩.trW.Q F P
-    (leftOrthogonal.map_bijective_of_isTriangulated hP 𝒩.trW.Q)
+    (ObjectProperty.leftOrthogonal.map_bijective_of_isTriangulated hP 𝒩.trW.Q)
 
 /-- Any `F` has a left derived functor with respect to `𝒩.trW`, i.e. a right Kan extension
 along a localization functor, as soon as the left orthogonal of `𝒩` is resolving. -/
 lemma hasLeftDerivedFunctor_of_leftOrthogonal_resolutions :
     F.HasLeftDerivedFunctor 𝒩.trW :=
-  have := 𝒩.hasPointwiseLeftDerivedFunctor_of_leftOrthogonal_resolutions F hres
+  have := (ObjectProperty.hasPointwiseLeftDerivedFunctor_of_leftOrthogonal_resolutions 𝒩 F hres)
   F.hasLeftDerivedFunctor_of_hasPointwiseLeftDerivedFunctor 𝒩.trW
 
 end Left
@@ -237,19 +239,19 @@ morphism of `𝒩.trW` into an object of the right orthogonal of `𝒩`, then th
 functor of any `F` is everywhere defined, and every object of the right orthogonal computes
 it. -/
 lemma isRightDerivable_and_computesRightDerived_of_rightOrthogonal_resolutions
-    (hSat : 𝒩.trW.IsSaturatedMultiplicative) :
-    F.IsRightDerivable 𝒩.trW ∧
-      ∀ I : C, 𝒩.rightOrthogonal I → F.ComputesRightDerived 𝒩.trW I :=
+    (hSat : (MorphismProperty.IsSaturatedMultiplicative 𝒩.trW)) :
+    (Functor.IsRightDerivable F 𝒩.trW) ∧
+      ∀ I : C, 𝒩.rightOrthogonal I → (Functor.ComputesRightDerived F 𝒩.trW I) :=
   Stacks.DerivedFunctor.Computing.rightDerived_everywhereDefined_and_computes F 𝒩.trW hSat
     {I | 𝒩.rightOrthogonal I} hres
     (fun {_ _} s hs hX hX' =>
-      have := 𝒩.isIso_of_trW_of_rightOrthogonal s hs hX hX'; inferInstance)
+      have := (ObjectProperty.isIso_of_trW_of_rightOrthogonal 𝒩 s hs hX hX'); inferInstance)
 
 /-- The right derived functor of any `F` is everywhere defined in the sense of Stacks 05SV as
 soon as the right orthogonal of `𝒩` is resolving. -/
 lemma isRightDerivable_of_rightOrthogonal_resolutions
-    (hSat : 𝒩.trW.IsSaturatedMultiplicative) : F.IsRightDerivable 𝒩.trW :=
-  (𝒩.isRightDerivable_and_computesRightDerived_of_rightOrthogonal_resolutions F hres hSat).1
+    (hSat : (MorphismProperty.IsSaturatedMultiplicative 𝒩.trW)) : (Functor.IsRightDerivable F 𝒩.trW) :=
+  ((isRightDerivable_and_computesRightDerived_of_rightOrthogonal_resolutions 𝒩 F hres hSat)).1
 
 /-- Any `F` has a pointwise right derived functor with respect to `𝒩.trW` as soon as the right
 orthogonal of `𝒩` is resolving. -/
@@ -260,13 +262,13 @@ lemma hasPointwiseRightDerivedFunctor_of_rightOrthogonal_resolutions :
   rw [F.hasPointwiseRightDerivedFunctorAt_iff_of_mem 𝒩.trW s hs,
     F.hasPointwiseRightDerivedFunctorAt_iff 𝒩.trW.Q 𝒩.trW I]
   exact hasPointwiseLeftKanExtensionAt_of_bijective 𝒩.trW.Q F I
-    (rightOrthogonal.map_bijective_of_isTriangulated hI 𝒩.trW.Q)
+    (ObjectProperty.rightOrthogonal.map_bijective_of_isTriangulated hI 𝒩.trW.Q)
 
 /-- Any `F` has a right derived functor with respect to `𝒩.trW`, i.e. a left Kan extension
 along a localization functor, as soon as the right orthogonal of `𝒩` is resolving. -/
 lemma hasRightDerivedFunctor_of_rightOrthogonal_resolutions :
     F.HasRightDerivedFunctor 𝒩.trW :=
-  have := 𝒩.hasPointwiseRightDerivedFunctor_of_rightOrthogonal_resolutions F hres
+  have := (ObjectProperty.hasPointwiseRightDerivedFunctor_of_rightOrthogonal_resolutions 𝒩 F hres)
   F.hasRightDerivedFunctor_of_hasPointwiseRightDerivedFunctor 𝒩.trW
 
 end Right
@@ -276,3 +278,4 @@ end ObjectProperty
 end CategoryTheory
 
 end
+end Stacks

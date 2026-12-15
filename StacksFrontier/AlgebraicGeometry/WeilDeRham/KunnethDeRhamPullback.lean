@@ -38,7 +38,7 @@ This is the shape in which the de Rham pullback meets the pullback legs of the K
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange AlgebraicGeometry.ProperSmoothDeRham
+open Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange _root_.Stacks.AlgebraicGeometry.ProperSmoothDeRham
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.CupProductAndDerivedPushforwardOnRingedSpaces
 open Stacks.Cohomology.GlobalKunneth Stacks.Cohomology.LerayCupPairing
@@ -84,19 +84,19 @@ by derived global sections of modules, is the pullback of classes along `g₀` o
 `Stacks.Cohomology.HomologyPullback.homologyPullback` followed by `RΓ` of the comparison
 `Lg₀^*Ω^•_{X/S} ⟶ Ω^•_{X'/S'}`. -/
 theorem deRhamCohomologyPullback_eq_homologyPullback (m : ℤ)
-    (ξ : Scheme.Hom.deRhamCohomology f m) :
+    (ξ : AlgebraicGeometry.Scheme.Hom.deRhamCohomology f m) :
     letI := @HasDerivedCategory.standard.{u, u + 1}
     (AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-        (Scheme.Hom.deRhamAlgebras f')
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f'))
-        m).hom.hom ((Scheme.Hom.deRhamCohomologyPullback g' f f' g w m).hom ξ) =
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f'))
+        m).hom.hom ((AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback g' f f' g w m).hom ξ) =
       ((DerivedCategory.homologyFunctor _ m).map ((baseSections (inverseImageBase f')).map
           (deRhamPullbackComparisonQ g' f' f g w))).hom
         (Stacks.Cohomology.HomologyPullback.homologyPullback (inverseImageBaseMap g' f' f g w)
           (DerivedCategory.Q.obj (deRhamComplexInt f)) m
           ((AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-            (Scheme.Hom.deRhamAlgebras f)
-            (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f))
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+            (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f))
             m).hom.hom ξ)) := by
   let := @HasDerivedCategory.standard.{u, u + 1}
   refine (deRhamCohomologyAbelianIsoDeRhamCohomology_deRhamCohomologyPullback g' f' f g w m

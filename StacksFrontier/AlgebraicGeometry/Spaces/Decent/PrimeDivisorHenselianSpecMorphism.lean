@@ -61,17 +61,19 @@ the cutoff of the site is a separate question which this library does not settle
 * [Stacks Project, Tag 0BGW](https://stacks.math.columbia.edu/tag/0BGW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (Z : PrimeDivisor B S hS X)
 
@@ -86,7 +88,7 @@ variable (R : Type u) [CommRing R] [IsLocalRing R]
     (IsLocalRing.ResidueField
       ((Z.genericChart B S hS hX hdec).scheme.left.obj.presheaf.stalk
         (Z.genericChart B S hS hX hdec).point)) R]
-  (hR : B.Contains (Spec (.of R)))
+  (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
 
 /-- `Spec(𝒪^h_{X, ξ})` at the generic point of a prime divisor, as an algebraic space over the
 base. -/
@@ -152,7 +154,7 @@ It is read over `Spec(𝒪^h_{X, ξ})` itself, taken as the identity étale char
 space it represents; the structure sheaf there has `Γ(Spec(R)) ≅ R` for its sections, and the
 scalars are restricted along that isomorphism. -/
 def PrimeDivisor.genericModuleStalk (L : Modules.{u, u} B S hS X hX) : ModuleCat.{u} R :=
-  (ModuleCat.restrictScalars (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom).obj
+  (ModuleCat.restrictScalars (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom).obj
     ((Z.genericHenselianPullback B S hS hX hdec R hR L).val.obj
       (op (idEtaleChart B S hS ((Z.genericChart B S hS hX hdec).henselianObj R hR))))
 
@@ -161,3 +163,4 @@ end Generic
 end AlgebraicGeometry.Space
 
 end
+end Stacks

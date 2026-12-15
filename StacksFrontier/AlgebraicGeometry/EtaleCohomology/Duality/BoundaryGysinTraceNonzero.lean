@@ -156,7 +156,7 @@ class `γ ∈ Ext²_X̄(i_* Λ_Z, f̄⁻¹ Λ)` with `t ∘ Rf̄_*(γ) = 0`, and
 `A ≅ i_* i⁻¹ A`, every `c ∈ Ext²_X̄(A, f̄⁻¹ Λ)` has `t[2] ∘ Rf̄_*(c) = 0`: by purity
 `c = i_*(m) ∘ γ` up to `A ≅ i_* i⁻¹ A`, for some `m ∈ Ext⁰_Z(i⁻¹ A, Λ_Z)`. -/
 theorem traceMap_eq_zero_of_gysinTrace_eq_zero
-    (γ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := Z) ℓ))
+    (γ : CategoryTheory.Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := Z) ℓ))
       ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) fbar).obj (unitSheaf (X := S) ℓ)) 2)
     (hγ : IsPurityClass i _ γ)
     (t : ShiftedHom ((etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) fbar ⋙
@@ -204,9 +204,9 @@ and finite étale over `S`. For a purity class `γ ∈ Ext²_X̄(i_* Λ_Z, f̄�
 `t : Rf̄_*(f̄⁻¹ Λ) ⟶ Λ[-2]` inducing an isomorphism on `R²`, `t ∘ Rf̄_*(γ) ≠ 0`. -/
 theorem boundaryGysinTrace_ne_zero (k : Type u) [Field k] (hℓ : IsUnit (ℓ : k))
     {S Xbar Z : Scheme.{u}} (q : S ⟶ Spec (.of k)) [Smooth q] (fbar : Xbar ⟶ S)
-    [SmoothOfRelativeDimension 1 fbar] [IsProper fbar] [GeometricallyIrreducible fbar]
+    [SmoothOfRelativeDimension 1 fbar] [IsProper fbar] [AlgebraicGeometry.GeometricallyIrreducible fbar]
     (i : Z ⟶ Xbar) [IsClosedImmersion i] [IsFinite (i ≫ fbar)] [Etale (i ≫ fbar)] [Nonempty Z]
-    (γ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := Z) ℓ))
+    (γ : CategoryTheory.Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := Z) ℓ))
       ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) fbar).obj (unitSheaf (X := S) ℓ)) 2)
     (hγ : IsPurityClass i _ γ)
     (t : ShiftedHom ((etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) fbar ⋙
@@ -220,7 +220,7 @@ theorem boundaryGysinTrace_ne_zero (k : Type u) [Field k] (hℓ : IsUnit (ℓ : 
   have : NeZero ℓ := ⟨(Fact.out : ℓ.Prime).ne_zero⟩
   obtain ⟨z⟩ := ‹Nonempty Z›
   let y := (i ≫ fbar).base z
-  let s := (GeometricPoint.ofPoint S y).hom
+  let s := (AlgebraicGeometry.GeometricPoint.ofPoint S y).hom
   let Gs := etaleModuleInverseImage.{u, 0} (ZMod ℓ) s
   -- the complement of `Z`
   let O : Xbar.Opens := ⟨(Set.range i.base)ᶜ, i.isClosedEmbedding.isClosed_range.isOpen_compl⟩
@@ -238,7 +238,7 @@ theorem boundaryGysinTrace_ne_zero (k : Type u) [Field k] (hℓ : IsUnit (ℓ : 
     fbar i j hj H hH
   have hP2 := Purity.purityHigherDirectImageVanishing_of_affineLine k ℓ hℓ
     (Purity.affineLineTorsionVanishing k) q fbar i j hj H hH
-  have : X.IsGE 0 := Functor.isGE_rightDerivedFunctorPlus_obj _ _ 0
+  have : X.IsGE 0 := CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj _ _ 0
   have : X.IsLE 1 := by
     have h := Stacks.BoundedCohomologicalDimension.isLE_rightDerivedFunctorPlus_single
       (etaleModuleDirectImage.{u, 0} (ZMod ℓ) j)
@@ -254,7 +254,7 @@ theorem boundaryGysinTrace_ne_zero (k : Type u) [Field k] (hℓ : IsUnit (ℓ : 
   have hT : T ∈ distTriang _ := F.map_distinguished _ hT₀
   -- `τ^{<1} τ^{<2} X ≅ H⁰(X)[0] ≅ f̄⁻¹ Λ[0]`
   let e₀ : (DerivedCategory.Plus.homologyFunctor _ 0).obj X ≅ H :=
-    (((etaleModuleDirectImage.{u, 0} (ZMod ℓ) j).isoRightDerivedPlusSingle 0).app _).symm ≪≫
+    (((CategoryTheory.Functor.isoRightDerivedPlusSingle (etaleModuleDirectImage.{u, 0} (ZMod ℓ) j) 0)).app _).symm ≪≫
       (asIso ((etaleModuleRestrictionDirectImageAdj.{u, 0} (ZMod ℓ) j).unit.app H)).symm
   let e₁ : T₀.obj₁ ≅ B :=
     (@asIso _ _ _ _ ((DerivedCategory.Plus.truncationConnectingTargetMap).app X)
@@ -326,7 +326,7 @@ theorem boundaryGysinTrace_ne_zero (k : Type u) [Field k] (hℓ : IsUnit (ℓ : 
   let e₅ := (etaleModuleInverseImageConstantIso.{u, 0} (ZMod ℓ) s).app
     (ModuleCat.of (ZMod ℓ) (ULift.{u + 1} (ZMod ℓ)))
   have hzero := hL.of_iso (Gs.mapIso e₄ ≪≫ e₅).symm
-  have h1' : (1 : ZMod ℓ) • 𝟙 (unitSheaf (X := Spec (.of (GeometricPoint.ofPoint S y).residueField))
+  have h1' : (1 : ZMod ℓ) • 𝟙 (unitSheaf (X := Spec (.of (AlgebraicGeometry.GeometricPoint.ofPoint S y).residueField))
       ℓ) = 0 := by
     rw [one_smul]
     exact hzero.eq_of_src _ _
@@ -340,10 +340,10 @@ theorem boundaryGysinTrace_ne_zero (k : Type u) [Field k] (hℓ : IsUnit (ℓ : 
 theorem isIso_boundaryGysinTraceAdjoint_of_irreducibleSpace (k : Type u) [Field k]
     (hℓ : IsUnit (ℓ : k)) {S Xbar Z : Scheme.{u}} (q : S ⟶ Spec (.of k)) (e : ℕ)
     [SmoothOfRelativeDimension e q] (fbar : Xbar ⟶ S) (i : Z ⟶ Xbar)
-    [SmoothOfRelativeDimension 1 fbar] [GeometricallyIrreducible fbar] [IsClosedImmersion i]
+    [SmoothOfRelativeDimension 1 fbar] [AlgebraicGeometry.GeometricallyIrreducible fbar] [IsClosedImmersion i]
     [IsFinite (i ≫ fbar)] [Etale (i ≫ fbar)] [IrreducibleSpace Z]
-    (hproj : IsProjectiveMorphism fbar)
-    (γ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := Z) ℓ))
+    (hproj : AlgebraicGeometry.IsProjectiveMorphism fbar)
+    (γ : CategoryTheory.Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := Z) ℓ))
       ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) fbar).obj (unitSheaf (X := S) ℓ)) 2)
     (hγ : IsPurityClass i _ γ)
     (t : ShiftedHom ((etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) fbar ⋙
@@ -353,7 +353,7 @@ theorem isIso_boundaryGysinTraceAdjoint_of_irreducibleSpace (k : Type u) [Field 
     (ht : IsIso ((DerivedCategory.homologyFunctor _ 2).map t)) :
     IsIso (boundaryGysinTraceAdjoint ℓ fbar i γ t) := by
   have : Smooth q := SmoothOfRelativeDimension.smooth e q
-  have : IsProper fbar := isProper_of_isProjectiveMorphism fbar hproj
+  have : IsProper fbar := AlgebraicGeometry.isProper_of_isProjectiveMorphism fbar hproj
   have : Nonempty Z := (inferInstance : IrreducibleSpace Z).toNonempty
   exact isIso_boundaryGysinTraceAdjoint_of_ne_zero ℓ fbar i γ t
     (boundaryGysinTrace_ne_zero ℓ k hℓ q fbar i γ hγ t ht)

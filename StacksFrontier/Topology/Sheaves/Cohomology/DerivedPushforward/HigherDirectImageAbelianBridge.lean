@@ -27,7 +27,7 @@ naturally, so the vanishing of the last implies that of the first.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
   TopologicalSpace
 
 namespace Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
@@ -75,7 +75,7 @@ theorem homologyFunctor_map_derivedPushforward_singleFunctor_map_eq_zero
       f n
     exact eq_zero_of_comp_hom_eq_hom_comp (e.app M) (e.app M') (e.hom.naturality φ) hab
   -- the right derived functor on bounded below derived categories
-  have hplus : ((modulePushforward f).rightDerivedPlus (n : ℤ)).map φ = 0 := by
+  have hplus : ((CategoryTheory.Functor.rightDerivedPlus (modulePushforward f) (n : ℤ))).map φ = 0 := by
     let e := Stacks.Cohomology.HigherDirectImagePresheaf.derivedPlusToStandard
       (modulePushforward f) n
     exact eq_zero_of_comp_hom_eq_hom_comp (e.app M) (e.app M') (e.hom.naturality φ) hstd

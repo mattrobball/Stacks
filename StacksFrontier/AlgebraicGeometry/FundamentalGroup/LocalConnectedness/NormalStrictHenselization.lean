@@ -29,11 +29,13 @@ the two notions of strict henselization in the library.
 
 @[expose] public noncomputable section
 
-open IsLocalRing
+namespace Stacks
+open _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Normal local domains -/
 
@@ -102,3 +104,4 @@ theorem isConnectedPuncturedStrictHenselization_of_isIntegrallyClosed
     hne hopen (fun _ ↦ id) (by simp)).isConnected
 
 end AlgebraicGeometry
+end Stacks

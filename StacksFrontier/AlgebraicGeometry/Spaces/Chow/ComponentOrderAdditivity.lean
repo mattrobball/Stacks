@@ -46,11 +46,13 @@ which is the order of vanishing of `a / b` read on `A` and on each component.
 * [Stacks Project, Tag 0EQQ](https://stacks.math.columbia.edu/tag/0EQQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped nonZeroDivisors
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The colength of `(x, q)` is an order of vanishing on the component cut out by `q`.** The
 length over `A` of `A ⧸ ((x) + q)` is the order of vanishing of the image of `x` in `A ⧸ q`. -/
@@ -204,3 +206,4 @@ theorem natCast_ord_sub_eq_finsum_components_mul
 end AlgebraicGeometry
 
 end
+end Stacks

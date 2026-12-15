@@ -261,9 +261,9 @@ public theorem exists_regularSequence_of_injective_resid
       ((IsLocalRing.maximalIdeal A • (⊤ : Submodule A I)).mapQ
         (IsLocalRing.maximalIdeal A • (⊤ : Submodule A J)) (Submodule.inclusion hIJ)
         (Submodule.smul_top_le_comap_smul_top _ (Submodule.inclusion hIJ))))
-    (hreg : ∃ rs : List A, IsRegular A rs ∧ Ideal.ofList rs = J) :
-    (∃ rs : List A, IsRegular A rs ∧ Ideal.ofList rs = I) ∧
-      ∃ rs : List (A ⧸ I), IsRegular (A ⧸ I) rs ∧
+    (hreg : ∃ rs : List A, RingTheory.Sequence.IsRegular A rs ∧ Ideal.ofList rs = J) :
+    (∃ rs : List A, RingTheory.Sequence.IsRegular A rs ∧ Ideal.ofList rs = I) ∧
+      ∃ rs : List (A ⧸ I), RingTheory.Sequence.IsRegular (A ⧸ I) rs ∧
         Ideal.ofList rs = J.map (Ideal.Quotient.mk I) := by
   obtain ⟨fs, hfsreg, hfsJ⟩ := hreg
   obtain ⟨as, cs, hasI, hacJ, hle⟩ := exists_adapted_generators hJ hIJ hinj hfsJ

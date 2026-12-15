@@ -30,9 +30,10 @@ reduction triangle of `Q(P)` along `f : O ⟶ O₀` to the one of `Q(O' ⊗_O P)
 * [Stacks Project, Tag 0DIY](https://stacks.math.columbia.edu/tag/0DIY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe d d' d₀ v' u u'
 
@@ -797,3 +798,4 @@ end Vertices
 end Deformation.ComplexLift
 
 end
+end Stacks

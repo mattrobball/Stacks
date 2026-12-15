@@ -33,7 +33,7 @@ isomorphism `Q ⋙ R ≅ Ψ ⋙ Q` as the three components.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
   Pretriangulated
 
 namespace Stacks.Cohomology.FlatPullbackTensor
@@ -42,7 +42,7 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
 
 variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y) (G : CochainComplex (Modules X) ℤ)
 

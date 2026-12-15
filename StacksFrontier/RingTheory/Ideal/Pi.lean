@@ -25,7 +25,9 @@ turns a representation of `x i` by the chosen generators of `I i` into one of `P
 
 @[expose] public section
 
+namespace Stacks
 namespace Ideal
+open scoped _root_.Ideal
 
 /-- A product of finitely generated ideals, indexed by a finite type, is finitely generated. -/
 theorem fg_pi {ι : Type*} [Finite ι] {R : ι → Type*} [∀ i, CommRing (R i)]
@@ -59,3 +61,4 @@ theorem fg_pi {ι : Type*} [Finite ι] {R : ι → Type*} [∀ i, CommRing (R i)
     exact Ideal.mul_mem_left _ _ (Ideal.subset_span ((hmemT _).mpr ⟨i, y, hy, rfl⟩))
 
 end Ideal
+end Stacks

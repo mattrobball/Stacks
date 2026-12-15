@@ -68,11 +68,13 @@ points do. Over a field that is not algebraically closed a closed point of `P(V)
 a hyperplane of degree-one forms, and rationality is exactly what repairs that.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -80,38 +82,38 @@ universe u v
 
 section RationalPoint
 
-variable {k : Type u} [Field k] {X : Scheme.{u}}
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- A point `x` of a `k`-scheme is a **`k`-rational point** when the canonical map from the base
 field to the residue field `κ(x)` is an isomorphism, i.e. `κ(x) = k`. -/
 @[ega "I 3.4.5", sga "3 V 4.1.2" "special case"]
-def IsRationalPoint (f : X ⟶ Spec (.of k)) (x : X) : Prop :=
-  IsIso (Spec.preimage (X.fromSpecResidueField x ≫ f))
+def IsRationalPoint (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) : Prop :=
+  IsIso (AlgebraicGeometry.Spec.preimage (X.fromSpecResidueField x ≫ f))
 
-variable (f : X ⟶ Spec (.of k)) (x : X) (hx : IsRationalPoint f x)
+variable (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) (hx : IsRationalPoint f x)
 
 /-- The residue field at a `k`-rational point, identified with `k`. -/
 def residueFieldIsoOfIsRationalPoint : X.residueField x ≅ .of k :=
-  have : IsIso (Spec.preimage (X.fromSpecResidueField x ≫ f)) := hx
-  (asIso (Spec.preimage (X.fromSpecResidueField x ≫ f))).symm
+  have : IsIso (AlgebraicGeometry.Spec.preimage (X.fromSpecResidueField x ≫ f)) := hx
+  (asIso (AlgebraicGeometry.Spec.preimage (X.fromSpecResidueField x ≫ f))).symm
 
 @[simp]
 lemma SpecMap_residueFieldIsoOfIsRationalPoint_inv :
-    Spec.map (residueFieldIsoOfIsRationalPoint f x hx).inv =
+    AlgebraicGeometry.Spec.map (residueFieldIsoOfIsRationalPoint f x hx).inv =
       X.fromSpecResidueField x ≫ f :=
-  Spec.map_preimage _
+  AlgebraicGeometry.Spec.map_preimage _
 
 /-- The `k`-point of `X` attached to a `k`-rational point. -/
-def ptOfIsRationalPoint : Spec (.of k) ⟶ X :=
-  Spec.map (residueFieldIsoOfIsRationalPoint f x hx).hom ≫ X.fromSpecResidueField x
+def ptOfIsRationalPoint : AlgebraicGeometry.Spec (.of k) ⟶ X :=
+  AlgebraicGeometry.Spec.map (residueFieldIsoOfIsRationalPoint f x hx).hom ≫ X.fromSpecResidueField x
 
 @[simp]
 lemma ptOfIsRationalPoint_comp : ptOfIsRationalPoint f x hx ≫ f = 𝟙 _ := by
   rw [ptOfIsRationalPoint, Category.assoc, ← SpecMap_residueFieldIsoOfIsRationalPoint_inv f x hx,
-    ← Spec.map_comp, Iso.inv_hom_id, Spec.map_id]
+    ← AlgebraicGeometry.Spec.map_comp, Iso.inv_hom_id, AlgebraicGeometry.Spec.map_id]
 
 @[simp]
-lemma ptOfIsRationalPoint_apply (a : Spec (.of k)) : (ptOfIsRationalPoint f x hx).base a = x := by
+lemma ptOfIsRationalPoint_apply (a : AlgebraicGeometry.Spec (.of k)) : (ptOfIsRationalPoint f x hx).base a = x := by
   simp [ptOfIsRationalPoint]
 
 end RationalPoint
@@ -120,7 +122,7 @@ end RationalPoint
 
 namespace ProjectiveSpaceOfModule
 
-open HomogeneousLocalization
+open _root_.HomogeneousLocalization
 
 variable (k V : Type u) [Field k] [AddCommGroup V] [Module k V]
 
@@ -194,30 +196,30 @@ theorem exists_dual_pointSubmodule_eq_ker (k V : Type u) [Field k] [AddCommGroup
     ∃ φ : Module.Dual k V, φ ≠ 0 ∧ pointSubmodule k V q = LinearMap.ker φ := by
   classical
   obtain ⟨v₀, hv₀⟩ := exists_ι_notMem k V q
-  obtain ⟨cp⟩ : Nonempty (Spec (CommRingCat.of k)) := ⟨IsLocalRing.closedPoint k⟩
+  obtain ⟨cp⟩ : Nonempty (AlgebraicGeometry.Spec (CommRingCat.of k)) := ⟨IsLocalRing.closedPoint k⟩
   have hdeg : SymmetricAlgebra.ι k V v₀ ∈ SymPow.symmetricPower 1 k V :=
     ι_mem_symmetricPower_one k V v₀
   -- the affine chart `D₊(ι v₀)` around the point
   have hrange : Set.range (ptOfIsRationalPoint (projectiveSpaceOfModuleToSpec k V) q hq).base ⊆
-      Set.range (Proj.awayι (fun n => SymPow.symmetricPower n k V)
+      Set.range (AlgebraicGeometry.Proj.awayι (fun n => SymPow.symmetricPower n k V)
         (SymmetricAlgebra.ι k V v₀) hdeg Nat.one_pos).base := by
     rintro _ ⟨a, rfl⟩
     rw [ptOfIsRationalPoint_apply]
-    have hmem : q ∈ (↑(Proj.awayι (fun n => SymPow.symmetricPower n k V)
+    have hmem : q ∈ (↑(AlgebraicGeometry.Proj.awayι (fun n => SymPow.symmetricPower n k V)
         (SymmetricAlgebra.ι k V v₀) hdeg Nat.one_pos).opensRange :
           Set (projectiveSpaceOfModule k V)) := by
-      rw [Proj.opensRange_awayι]
+      rw [AlgebraicGeometry.Proj.opensRange_awayι]
       exact hv₀
     exact hmem
   -- the rational point, read on that chart as a `k`-algebra map `ψ` to `k`
   obtain ⟨ψ, hψ⟩ : ∃ ψ : CommRingCat.of (Away (fun n => SymPow.symmetricPower n k V)
         (SymmetricAlgebra.ι k V v₀)) ⟶ CommRingCat.of k,
-      Spec.map ψ ≫ Proj.awayι (fun n => SymPow.symmetricPower n k V)
+      AlgebraicGeometry.Spec.map ψ ≫ AlgebraicGeometry.Proj.awayι (fun n => SymPow.symmetricPower n k V)
           (SymmetricAlgebra.ι k V v₀) hdeg Nat.one_pos =
         ptOfIsRationalPoint (projectiveSpaceOfModuleToSpec k V) q hq :=
-    ⟨Spec.preimage (IsOpenImmersion.lift _ _ hrange),
-      by rw [Spec.map_preimage]; exact IsOpenImmersion.lift_fac _ _ hrange⟩
-  have hqψ : (Spec.map ψ ≫ Proj.awayι (fun n => SymPow.symmetricPower n k V)
+    ⟨AlgebraicGeometry.Spec.preimage (AlgebraicGeometry.IsOpenImmersion.lift _ _ hrange),
+      by rw [AlgebraicGeometry.Spec.map_preimage]; exact AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ hrange⟩
+  have hqψ : (AlgebraicGeometry.Spec.map ψ ≫ AlgebraicGeometry.Proj.awayι (fun n => SymPow.symmetricPower n k V)
       (SymmetricAlgebra.ι k V v₀) hdeg Nat.one_pos).base cp = q := by
     rw [hψ, ptOfIsRationalPoint_apply]
   -- `ψ` is a `k`-algebra map: the point is a point over `Spec k`
@@ -227,15 +229,15 @@ theorem exists_dual_pointSubmodule_eq_ker (k V : Type u) [Field k] [AddCommGroup
     have hcomp : CommRingCat.ofHom (algebraMap k (SymPow.symmetricPower 0 k V)) ≫
         CommRingCat.ofHom (fromZeroRingHom (fun n => SymPow.symmetricPower n k V)
           (Submonoid.powers (SymmetricAlgebra.ι k V v₀))) ≫ ψ = 𝟙 (CommRingCat.of k) := by
-      apply Spec.map_injective
-      rw [Spec.map_id, Spec.map_comp, Spec.map_comp,
-        ← Proj.awayι_toSpecZero (fun n => SymPow.symmetricPower n k V)
+      apply AlgebraicGeometry.Spec.map_injective
+      rw [AlgebraicGeometry.Spec.map_id, AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_comp,
+        ← AlgebraicGeometry.Proj.awayι_toSpecZero (fun n => SymPow.symmetricPower n k V)
           (SymmetricAlgebra.ι k V v₀) hdeg Nat.one_pos, Category.assoc, Category.assoc,
-        ← Category.assoc (Spec.map ψ), hψ]
+        ← Category.assoc (AlgebraicGeometry.Spec.map ψ), hψ]
       exact ptOfIsRationalPoint_comp _ _ hq
     exact fun c => congrArg (fun g : CommRingCat.of k ⟶ CommRingCat.of k => g.hom c) hcomp
   -- the fraction `ι v / ι v₀` is killed by `ψ` exactly when `ι v` lies in the prime of `q`
-  have hbot : ∀ (b : Spec (CommRingCat.of k)) (z : k), z ∈ b.asIdeal ↔ z = 0 := by
+  have hbot : ∀ (b : AlgebraicGeometry.Spec (CommRingCat.of k)) (z : k), z ∈ b.asIdeal ↔ z = 0 := by
     intro b z
     rw [(Ideal.eq_bot_or_top b.asIdeal).resolve_right b.isPrime.ne_top, Ideal.mem_bot]
   have hmem : ∀ v : V, ψ.hom (awayFraction k hdeg v) = 0 ↔
@@ -249,31 +251,31 @@ theorem exists_dual_pointSubmodule_eq_ker (k V : Type u) [Field k] [AddCommGroup
       rw [val_awayFraction]
       change Localization.mk _ _ = Localization.mk _ _
       simp only [pow_one]
-    have hpre : Proj.awayι (fun n => SymPow.symmetricPower n k V)
+    have hpre : AlgebraicGeometry.Proj.awayι (fun n => SymPow.symmetricPower n k V)
           (SymmetricAlgebra.ι k V v₀) hdeg Nat.one_pos ⁻¹ᵁ
-            Proj.basicOpen (fun n => SymPow.symmetricPower n k V) (SymmetricAlgebra.ι k V v) =
+            AlgebraicGeometry.Proj.basicOpen (fun n => SymPow.symmetricPower n k V) (SymmetricAlgebra.ι k V v) =
         PrimeSpectrum.basicOpen (awayFraction k hdeg v) := by
       rw [← hiso]
-      exact Proj.awayι_preimage_basicOpen (𝒜 := fun n => SymPow.symmetricPower n k V)
+      exact AlgebraicGeometry.Proj.awayι_preimage_basicOpen (𝒜 := fun n => SymPow.symmetricPower n k V)
         (f := SymmetricAlgebra.ι k V v₀) (g := SymmetricAlgebra.ι k V v)
         (f_deg := hdeg) (hm := Nat.one_pos) (g_deg := hdv) (hm' := Nat.one_pos)
-    have h1 : q ∈ Proj.basicOpen (fun n => SymPow.symmetricPower n k V)
+    have h1 : q ∈ AlgebraicGeometry.Proj.basicOpen (fun n => SymPow.symmetricPower n k V)
           (SymmetricAlgebra.ι k V v) ↔
-        (Spec.map ψ).base cp ∈ Proj.awayι (fun n => SymPow.symmetricPower n k V)
+        (AlgebraicGeometry.Spec.map ψ).base cp ∈ AlgebraicGeometry.Proj.awayι (fun n => SymPow.symmetricPower n k V)
           (SymmetricAlgebra.ι k V v₀) hdeg Nat.one_pos ⁻¹ᵁ
-            Proj.basicOpen (fun n => SymPow.symmetricPower n k V)
+            AlgebraicGeometry.Proj.basicOpen (fun n => SymPow.symmetricPower n k V)
               (SymmetricAlgebra.ι k V v) :=
       Iff.of_eq (congrArg (fun y : projectiveSpaceOfModule k V =>
-        y ∈ Proj.basicOpen (fun n => SymPow.symmetricPower n k V)
+        y ∈ AlgebraicGeometry.Proj.basicOpen (fun n => SymPow.symmetricPower n k V)
           (SymmetricAlgebra.ι k V v)) hqψ.symm)
-    have h2 : awayFraction k hdeg v ∈ ((Spec.map ψ).base cp).asIdeal ↔
+    have h2 : awayFraction k hdeg v ∈ ((AlgebraicGeometry.Spec.map ψ).base cp).asIdeal ↔
         ψ.hom (awayFraction k hdeg v) = 0 := by
       change awayFraction k hdeg v ∈ Ideal.comap ψ.hom cp.asIdeal ↔ _
       rw [Ideal.mem_comap]
       exact hbot cp _
     have h4 : SymmetricAlgebra.ι k V v ∉ q.asHomogeneousIdeal ↔
         ψ.hom (awayFraction k hdeg v) ≠ 0 := by
-      rw [← Proj.mem_basicOpen, h1, hpre]
+      rw [← AlgebraicGeometry.Proj.mem_basicOpen, h1, hpre]
       exact (PrimeSpectrum.mem_basicOpen _ _).trans (not_congr h2)
     exact (not_iff_not.mp h4).symm
   -- assemble the functional
@@ -406,3 +408,4 @@ end ProjectiveSpaceOfModule
 end AlgebraicGeometry
 
 end
+end Stacks

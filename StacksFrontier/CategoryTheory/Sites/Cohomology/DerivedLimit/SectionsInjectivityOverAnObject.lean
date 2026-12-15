@@ -68,7 +68,7 @@ namespace Stacks.Cohomology.DerivedLimitSectionsInjectivity
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (X : RingedSite.{u, u, u})
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u})
 
 /-- **Derived sections of a ringed site is a triangulated functor.**  The forgetful functor from
 sheaves of modules to presheaves of modules is additive and its source is Grothendieck abelian,

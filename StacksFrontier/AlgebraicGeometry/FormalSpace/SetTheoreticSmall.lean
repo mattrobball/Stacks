@@ -37,11 +37,13 @@ the universe lift of a sheaf with values in the universe of the schemes.
 * [Stacks Project, Tag 0AIM](https://stacks.math.columbia.edu/tag/0AIM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -74,7 +76,7 @@ lemma small_sections_of_locallySurjective
   exact (CategoryTheory.injective_of_mono (F.map e.inv.op))
     (by simpa only [encode, op_comp, F.map_comp, types_comp_apply] using hx.symm.trans hy)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An fppf sheaf on the big fppf site of `S` which satisfies the set-theoretic condition of
 [Stacks, Tag 0AIS] has pointwise `u`-small sections, `u` being the universe of the schemes. -/
@@ -131,3 +133,4 @@ theorem exists_comp_uliftFunctor_iso_of_satisfiesSetTheoreticCondition
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

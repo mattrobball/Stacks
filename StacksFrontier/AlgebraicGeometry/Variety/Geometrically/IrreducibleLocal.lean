@@ -39,66 +39,68 @@ localizes the condition on the scheme.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- The restriction of a structure morphism to a nonempty open is surjective onto the
 spectrum of a field. -/
-private lemma surjective_open_comp (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (U : X.Opens) (hU : Nonempty U) :
-    Surjective (U.ι ≫ f) :=
+private lemma surjective_open_comp (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (U : X.Opens) (hU : Nonempty U) :
+    AlgebraicGeometry.Surjective (U.ι ≫ f) :=
   ⟨fun _ ↦ ⟨hU.some, Subsingleton.elim _ _⟩⟩
 
 /-- The source of a geometrically irreducible morphism to the spectrum of a field is nonempty. -/
-private lemma nonempty_of_geometricallyIrreducible (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [GeometricallyIrreducible f] : Nonempty X :=
+private lemma nonempty_of_geometricallyIrreducible (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.GeometricallyIrreducible f] : Nonempty X :=
   ⟨(f.surjective (Classical.choice inferInstance)).choose⟩
 
 /-- Geometric irreducibility of the sections over an affine open is geometric irreducibility
 of the restricted structure morphism. -/
 private lemma isGeometricallyIrreducible_sections_iff (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (U : X.Opens) (hU : IsAffineOpen U) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
     let : Algebra k Γ(X, U) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U (by simp)).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U (by simp)).hom.toAlgebra
     Algebra.IsGeometricallyIrreducible k Γ(X, U) ↔
-      GeometricallyIrreducible (U.ι ≫ f) := by
+      AlgebraicGeometry.GeometricallyIrreducible (U.ι ≫ f) := by
   let : Algebra k Γ(X, U) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U (by simp)).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U (by simp)).hom.toAlgebra
   dsimp only [Algebra.IsGeometricallyIrreducible]
-  let : MorphismProperty.RespectsIso (@GeometricallyIrreducible) :=
+  let : MorphismProperty.RespectsIso (@AlgebraicGeometry.GeometricallyIrreducible) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have heq : Spec.map (CommRingCat.ofHom (algebraMap k Γ(X, U))) = hU.fromSpec ≫ f := by
-    change Spec.map ((Scheme.ΓSpecIso (.of k)).inv ≫
+  have heq : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Γ(X, U))) = hU.fromSpec ≫ f := by
+    change AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
       f.appLE ⊤ U (by simp)) = hU.fromSpec ≫ f
-    rw [← IsAffineOpen.SpecMap_appLE_fromSpec f (isAffineOpen_top _) hU (by simp), Spec.map_comp,
-      IsAffineOpen.fromSpec_top]
+    rw [← AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f (AlgebraicGeometry.isAffineOpen_top _) hU (by simp), AlgebraicGeometry.Spec.map_comp,
+      AlgebraicGeometry.IsAffineOpen.fromSpec_top]
     congr 1
-    rw [← cancel_mono (Spec (.of k)).toSpecΓ]
+    rw [← cancel_mono (AlgebraicGeometry.Spec (.of k)).toSpecΓ]
     simp
   rw [heq, ← hU.isoSpec_inv_ι_assoc]
   exact MorphismProperty.cancel_left_of_respectsIso
-    (@GeometricallyIrreducible) hU.isoSpec.inv _
+    (@AlgebraicGeometry.GeometricallyIrreducible) hU.isoSpec.inv _
 
 /-- A scheme over a field covered by pairwise-intersecting opens, each geometrically irreducible,
 is geometrically irreducible. -/
-private lemma geometricallyIrreducible_of_iSup_eq_top (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) {I : Type u} [Nonempty I] (U : I → X.Opens)
-    (hcover : ⨆ i, U i = ⊤) (hU : ∀ i, GeometricallyIrreducible ((U i).ι ≫ f))
-    (hinter : ∀ i j, U i ⊓ U j ≠ ⊥) : GeometricallyIrreducible f := by
+private lemma geometricallyIrreducible_of_iSup_eq_top (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) {I : Type u} [Nonempty I] (U : I → X.Opens)
+    (hcover : ⨆ i, U i = ⊤) (hU : ∀ i, AlgebraicGeometry.GeometricallyIrreducible ((U i).ι ≫ f))
+    (hinter : ∀ i j, U i ⊓ U j ≠ ⊥) : AlgebraicGeometry.GeometricallyIrreducible f := by
   refine ⟨fun K _ y Z fst snd hsquare ↦ ?_⟩
-  have : Surjective y := ⟨fun _ ↦ ⟨Classical.choice inferInstance, Subsingleton.elim _ _⟩⟩
+  have : AlgebraicGeometry.Surjective y := ⟨fun _ ↦ ⟨Classical.choice inferInstance, Subsingleton.elim _ _⟩⟩
   have hfst : Function.Surjective fst :=
-    (show Surjective fst from
-      MorphismProperty.of_isPullback (P := @Surjective) hsquare.flip inferInstance).surj
+    (show AlgebraicGeometry.Surjective fst from
+      MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Surjective) hsquare.flip inferInstance).surj
   let V : I → Z.Opens := fun i ↦ fst ⁻¹ᵁ U i
   have hVcover : (⨆ i, V i) = ⊤ := fst.iSup_preimage_eq_top hcover
   have hVirred (i : I) : IrreducibleSpace (V i) :=
     (hU i).geometrically_irreducibleSpace y (fst ∣_ U i) ((V i).ι ≫ snd)
-      ((isPullback_morphismRestrict fst (U i)).paste_vert hsquare)
-  have hVinter : Pairwise (Function.onFun (¬ Disjoint · ·) V) := by
+      ((AlgebraicGeometry.isPullback_morphismRestrict fst (U i)).paste_vert hsquare)
+  have hVinter : _root_.Pairwise (Function.onFun (¬ Disjoint · ·) V) := by
     intro i j hij hd
     have hn : Set.Nonempty ((U i : Set X) ∩ (U j : Set X)) :=
       Set.ne_empty_iff_nonempty.mp fun heq ↦
@@ -116,13 +118,13 @@ private lemma geometricallyIrreducible_of_iSup_eq_top (k : Type u) [Field k] {X 
 equivalent to each of the three stated local criteria. -/
 @[stacks 038G "equivalent conditions"]
 public theorem geometricallyIrreducible_tfae_local
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) :
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
     let geometricallyIrreducibleSections := fun U : X.Opens ↦
       let : Algebra k Γ(X, U) :=
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U (by simp)).hom.toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U (by simp)).hom.toAlgebra
       Algebra.IsGeometricallyIrreducible k Γ(X, U)
     List.TFAE
-      [ GeometricallyIrreducible f,
+      [ AlgebraicGeometry.GeometricallyIrreducible f,
         Nonempty X ∧ ∀ U : X.affineOpens,
           Nonempty (U : Set X) → geometricallyIrreducibleSections U.val,
         IrreducibleSpace X ∧
@@ -130,7 +132,7 @@ public theorem geometricallyIrreducible_tfae_local
             (⨆ i, (U i).val) = ⊤ ∧ ∀ i, geometricallyIrreducibleSections (U i).val,
         ∃ (I : Type u) (_ : Nonempty I) (U : I → X.Opens),
           (⨆ i, U i) = ⊤ ∧
-            (∀ i, GeometricallyIrreducible ((U i).ι ≫ f)) ∧
+            (∀ i, AlgebraicGeometry.GeometricallyIrreducible ((U i).ι ≫ f)) ∧
             ∀ i j, U i ⊓ U j ≠ ⊥ ] := by
   classical
   tfae_have 1 → 2 := by
@@ -144,12 +146,12 @@ public theorem geometricallyIrreducible_tfae_local
       apply ((Scheme.irreducibleSpace_tfae X).out 3 1).mp
       refine ⟨hX, fun U hU hne ↦ ?_⟩
       have := (isGeometricallyIrreducible_sections_iff k f U hU).mp (h ⟨U, hU⟩ hne)
-      exact GeometricallyIrreducible.irreducibleSpace_of_subsingleton (f := U.ι ≫ f)
+      exact AlgebraicGeometry.GeometricallyIrreducible.irreducibleSpace_of_subsingleton (f := U.ι ≫ f)
     refine ⟨hIrred, ?_⟩
     let I := { U : X.affineOpens // Nonempty (U : Set X) }
     refine ⟨I, fun i ↦ i.val, ?_, fun i ↦ h i.val i.property⟩
     apply le_antisymm le_top
-    rw [← iSup_affineOpens_eq_top X]
+    rw [← AlgebraicGeometry.iSup_affineOpens_eq_top X]
     refine iSup_le fun U ↦ ?_
     by_cases hne : Nonempty (U : Set X)
     · exact le_iSup (fun i : I ↦ (i.val : X.Opens)) ⟨U, hne⟩
@@ -185,10 +187,11 @@ public theorem geometricallyIrreducible_tfae_local
 scheme over a field is geometrically irreducible. -/
 @[stacks 038G "nonempty open subschemes"]
 public theorem geometricallyIrreducible_open
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [GeometricallyIrreducible f] (U : X.Opens) (hU : Nonempty U) :
-    GeometricallyIrreducible (U.ι ≫ f) := by
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.GeometricallyIrreducible f] (U : X.Opens) (hU : Nonempty U) :
+    AlgebraicGeometry.GeometricallyIrreducible (U.ι ≫ f) := by
   let := surjective_open_comp k f U hU
   infer_instance
 
 end AlgebraicGeometry
+end Stacks

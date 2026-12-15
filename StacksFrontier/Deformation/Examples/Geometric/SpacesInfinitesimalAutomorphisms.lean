@@ -44,9 +44,10 @@ structure rings, and so does the coefficient `𝒪_X` of its `Ext` groups
 * [Stacks Project, Tag 06JS](https://stacks.math.columbia.edu/tag/06JS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open AlgebraicGeometry.Space Stacks.Cohomology.SiteModules
 open scoped IsMulCommutative
 
@@ -55,10 +56,10 @@ universe w u
 namespace Deformation.Examples
 
 variable {Λ : Type u} {k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-variable (B : BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
 variable (hSpec : ∀ A : ArtinianLocalAlgCat.{u, u, u} Λ k, B.Contains (Spec (.of A)))
-variable (X : (BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
-  (hX : IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
+variable (X : (AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
+  (hX : AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
   (toK : X ⟶ yoneda.obj (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)))
 
 /-- **The first display of [Stacks Project, Tag 0E41].**  In Example 0E3Z, let `X` be an
@@ -113,7 +114,7 @@ def spaceInfinitesimalAutomorphismGroupChain
     (infinitesimalAutomorphismGroup
         (isPredeformationCategory_spaceDeformationProjection B hΛ hSpec X hX toK) g e hpair i hi ≃*
       Multiplicative (SpaceDerivations B hΛ (spaceStructureMap B hΛ hSpec X hX toK))) ×
-    (DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B (Spec (.of Λ)) hΛ
+    (CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj (naiveCotangentComplex B (Spec (.of Λ)) hΛ
         (spaceStructureMap B hΛ hSpec X hX toK)))
         ((DerivedCategory.singleFunctor _ 0).obj
           (naiveCotangentCoefficient B (Spec (.of Λ)) hΛ
@@ -130,3 +131,4 @@ def spaceInfinitesimalAutomorphismGroupChain
 end Deformation.Examples
 
 end
+end Stacks

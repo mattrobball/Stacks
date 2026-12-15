@@ -65,25 +65,25 @@ namespace ExternallyGradedAlgebra
 
 /-- Transport of the degree of the right factor of a product may be moved out of the product:
 both bracketings become the same element of the piece of degree `p`. -/
-theorem degreeCast_mul_degreeCast {R : Type v} [CommRing R]
-    {A : ExternallyGradedAlgebra.{v, w} R} {n m m' p : ℤ} (h : m = m') (h₁ : n + m' = p)
+theorem _root_.Stacks.ExternallyGradedAlgebra.degreeCast_mul_degreeCast {R : Type v} [CommRing R]
+    {A : Stacks.ExternallyGradedAlgebra.{v, w} R} {n m m' p : ℤ} (h : m = m') (h₁ : n + m' = p)
     (h₂ : n + m = p) (a : A.piece n) (y : A.piece m) :
-    ExternallyGraded.degreeCast (R := R) (X := A.piece) h₁
-        (A.mul n m' a (ExternallyGraded.degreeCast (R := R) (X := A.piece) h y)) =
-      ExternallyGraded.degreeCast (R := R) (X := A.piece) h₂ (A.mul n m a y) :=
+    Stacks.ExternallyGraded.degreeCast (R := R) (X := A.piece) h₁
+        (A.mul n m' a (Stacks.ExternallyGraded.degreeCast (R := R) (X := A.piece) h y)) =
+      Stacks.ExternallyGraded.degreeCast (R := R) (X := A.piece) h₂ (A.mul n m a y) :=
   eq_of_heq <|
-    (ExternallyGraded.degreeCast_heq (R := R) (X := A.piece) h₁ _).trans <|
-      (mul_degreeCast_heq n m m' h a y).trans
-        (ExternallyGraded.degreeCast_heq (R := R) (X := A.piece) h₂ _).symm
+    (Stacks.ExternallyGraded.degreeCast_heq (R := R) (X := A.piece) h₁ _).trans <|
+      (Stacks.ExternallyGradedAlgebra.mul_degreeCast_heq n m m' h a y).trans
+        (Stacks.ExternallyGraded.degreeCast_heq (R := R) (X := A.piece) h₂ _).symm
 
 /-- Cup product with the unit transported into degree `m` is the identity, after transporting
 the degree `n + m` of the product back to `n`. -/
-theorem degreeCast_mul_degreeCast_one {R : Type v} [CommRing R]
-    {A : ExternallyGradedAlgebra.{v, w} R} {n m p : ℤ} (h : (0 : ℤ) = m) (h₁ : n + m = p)
+theorem _root_.Stacks.ExternallyGradedAlgebra.degreeCast_mul_degreeCast_one {R : Type v} [CommRing R]
+    {A : Stacks.ExternallyGradedAlgebra.{v, w} R} {n m p : ℤ} (h : (0 : ℤ) = m) (h₁ : n + m = p)
     (h₂ : n = p) (a : A.piece n) :
-    ExternallyGraded.degreeCast (R := R) (X := A.piece) h₁
-        (A.mul n m a (ExternallyGraded.degreeCast (R := R) (X := A.piece) h A.one)) =
-      ExternallyGraded.degreeCast (R := R) (X := A.piece) h₂ a := by
+    Stacks.ExternallyGraded.degreeCast (R := R) (X := A.piece) h₁
+        (A.mul n m a (Stacks.ExternallyGraded.degreeCast (R := R) (X := A.piece) h A.one)) =
+      Stacks.ExternallyGraded.degreeCast (R := R) (X := A.piece) h₂ a := by
   subst h h₂
   exact A.degreeCast_mul_one n a
 

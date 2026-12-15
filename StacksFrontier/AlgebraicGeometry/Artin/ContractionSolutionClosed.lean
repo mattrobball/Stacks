@@ -34,17 +34,19 @@ space locally of finite type over `S`, `T` is closed in the point space `|X|` of
 * [Stacks Project, Tag 0GHC](https://stacks.math.columbia.edu/tag/0GHC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- An étale chart of a presheaf locally of finite type over `S` is locally of finite type
@@ -53,17 +55,17 @@ property. -/
 theorem locallyOfFiniteType_hom_of_presheafEtale
     (hft : IsLocallyOfFiniteType B S hS (terminal.from X)) (U : BigFppfOver B S hS)
     (a : yoneda.obj U ⟶ X)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
-    LocallyOfFiniteType (B.inclusion.map U.hom) := by
+    AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map U.hom) := by
   have hterm : IsTerminal (yoneda.obj (⊤_ (BigFppfOver B S hS))) :=
     isTerminal_yoneda_obj_terminal B S hS
   have hft' : HoldsOnEveryEtaleChart B S hS
-      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (hterm.from X) :=
     holdsOnEveryEtaleChart_of_isTerminal B S hS terminalIsTerminal hterm
       (terminal.from X) (hterm.from X) hft
-  have hmap : LocallyOfFiniteType
+  have hmap : AlgebraicGeometry.LocallyOfFiniteType
       ((BigFppfOver.toScheme B S hS).map (terminal.from U)) :=
     hft' U (⊤_ (BigFppfOver B S hS)) a (yoneda.map (𝟙 _)) (terminal.from U) ha
       (presheaf_yoneda_map_id_etale B S hS _) (hterm.hom_ext _ _)
@@ -72,15 +74,15 @@ theorem locallyOfFiniteType_hom_of_presheafEtale
 
 /-- An étale chart of a presheaf locally of finite type over a locally Noetherian base is a
 locally Noetherian scheme, by Stacks 01T8. -/
-theorem isLocallyNoetherian_of_presheafEtale [IsLocallyNoetherian S]
+theorem isLocallyNoetherian_of_presheafEtale [AlgebraicGeometry.IsLocallyNoetherian S]
     (hft : IsLocallyOfFiniteType B S hS (terminal.from X)) (U : BigFppfOver B S hS)
     (a : yoneda.obj U ⟶ X)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
-    IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
+    AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
   have _ := locallyOfFiniteType_hom_of_presheafEtale B S hS hft U a ha
-  have _ : IsLocallyNoetherian (B.inclusion.obj (B.obj hS)) := ‹IsLocallyNoetherian S›
-  LocallyOfFiniteType.isLocallyNoetherian (B.inclusion.map U.hom)
+  have _ : AlgebraicGeometry.IsLocallyNoetherian (B.inclusion.obj (B.obj hS)) := ‹AlgebraicGeometry.IsLocallyNoetherian S›
+  AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (B.inclusion.map U.hom)
 
 end Space
 
@@ -90,7 +92,7 @@ attribute [local instance] Space.pointTopology
 
 namespace ContractionSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (c : ContractionSituation B S hS)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (α : contractionFunctor c ≅ morOnLocallyNoetherian B S hS X)
@@ -100,7 +102,7 @@ Stacks 0GHC is closed in the point space of Stacks 03BY. -/
 theorem isClosed_contractedLocus (hX : IsAlgebraicSpace B S hS X)
     (hft : Space.IsLocallyOfFiniteType B S hS (terminal.from X)) :
     IsClosed (contractedLocus c α) := by
-  have _ : IsLocallyNoetherian S := c.isLocallyNoetherian_base
+  have _ : AlgebraicGeometry.IsLocallyNoetherian S := c.isLocallyNoetherian_base
   obtain ⟨U, a, haSurj, haEtale⟩ := hX.exists_atlas
   have hq := Space.isQuotientMap_pointsMap_of_presheafEtale B S hS a haEtale
     ((Space.surjective_iff_surjective_pointsMap B S hS X hX U a).mp haSurj)
@@ -115,3 +117,4 @@ end Artin
 end AlgebraicGeometry
 
 end
+end Stacks

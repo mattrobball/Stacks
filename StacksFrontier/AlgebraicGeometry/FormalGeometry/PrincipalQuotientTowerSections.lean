@@ -52,7 +52,7 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretr
 open Stacks.InverseSystems.EndIterate (iterate iterate_zero iterate_succ iterate_succ' iterate_add)
 open Opposite TopologicalSpace
 open Stacks.InverseSystems.EndIterate (iterate iterate_zero iterate_succ iterate_succ' iterate_add)
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.InverseSystems.EndIterate (iterate iterate_zero iterate_succ iterate_succ' iterate_add)
 open Stacks.Cohomology.DerivedSectionsOverBase (baseSmul derivedSectionsOver)
 open Stacks.InverseSystems.EndIterate (iterate iterate_zero iterate_succ iterate_succ' iterate_add)
@@ -70,7 +70,7 @@ attribute [local instance] HasDerivedCategory.standard
 private lemma isDerivedLimit_of_natIso {D : Type*} [Category D] [HasZeroObject D] [HasShift D ℤ]
     [Preadditive D] [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
     (E E' : ℕᵒᵖ ⥤ D) [HasProduct fun n : ℕ ↦ E.obj ⟨n⟩] [HasProduct fun n : ℕ ↦ E'.obj ⟨n⟩]
-    (e : E ≅ E') (K : D) (hK : IsDerivedLimit E K) : IsDerivedLimit E' K := by
+    (e : E ≅ E') (K : D) (hK : CategoryTheory.Pretriangulated.IsDerivedLimit E K) : CategoryTheory.Pretriangulated.IsDerivedLimit E' K := by
   obtain ⟨a, b, hT⟩ := hK
   let P := ∏ᶜ fun n : ℕ ↦ E.obj ⟨n⟩
   let P' := ∏ᶜ fun n : ℕ ↦ E'.obj ⟨n⟩
@@ -95,7 +95,7 @@ private lemma isDerivedLimit_of_natIso {D : Type*} [Category D] [HasZeroObject D
           (e.app ⟨n + 1⟩).hom ≫ E'.map (homOfLE (Nat.le_succ n)).op := e.hom.naturality _
       rw [hn, ← Category.assoc pe.hom, peπ, Category.assoc]
   refine ⟨a ≫ pe.hom, pe.inv ≫ b, ?_⟩
-  refine isomorphic_distinguished (Triangle.mk a d b) hT _
+  refine Pretriangulated.isomorphic_distinguished (Triangle.mk a d b) hT _
     (Triangle.isoMk _ _ (Iso.refl _) pe.symm pe.symm ?_ ?_ ?_)
   · dsimp only [Triangle.mk]; simp
   · dsimp only [Triangle.mk, Iso.symm_hom]
@@ -195,7 +195,7 @@ theorem isDerivedLimit_single_limit_quotientTower :
     ∃ h : HasProduct (fun n : ℕ ↦ (quotientTower X ρ f ℱ ⋙
         DerivedCategory.singleFunctor
           (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) 0).obj ⟨n⟩),
-      @IsDerivedLimit (DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)))
+      @CategoryTheory.Pretriangulated.IsDerivedLimit (DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)))
         _ _ _ _ _ _ (quotientTower X ρ f ℱ ⋙
           DerivedCategory.singleFunctor
             (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) 0) h
@@ -215,7 +215,7 @@ include hℱ in
 system of the quotients `ℱ/f^(n+1)ℱ` in the derived category. -/
 theorem isDerivedLimit_single_limit_Csys :
     ∃ h : HasProduct (fun n : ℕ ↦ (Csys (mulF X ρ f ℱ)).obj ⟨n⟩),
-      @IsDerivedLimit (DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)))
+      @CategoryTheory.Pretriangulated.IsDerivedLimit (DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)))
         _ _ _ _ _ _ (Csys (mulF X ρ f ℱ)) h
         ((DerivedCategory.singleFunctor
           (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) 0).obj
@@ -249,7 +249,7 @@ theorem exists_shortExact_homology_derivedSections_limit_quotientTower
       (Csys (mulF X ρ f ℱ) ⋙ derivedSectionsOver X.toRingedSpace ρ).obj ⟨n⟩]
     [HasProduct fun n : ℕ ↦ (Ksys (mulF X ρ f ℱ)).obj ⟨n⟩]
     (Ehat : DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)))
-    (hEhat : IsDerivedLimit (Ksys (mulF X ρ f ℱ)) Ehat) :
+    (hEhat : CategoryTheory.Pretriangulated.IsDerivedLimit (Ksys (mulF X ρ f ℱ)) Ehat) :
     let Fhat : DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) :=
       (DerivedCategory.singleFunctor
         (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) 0).obj

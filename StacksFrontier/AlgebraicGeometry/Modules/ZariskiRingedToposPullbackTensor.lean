@@ -95,12 +95,12 @@ theorem sheafTensor_uncurry_map_val_app_unit_tmul
         ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction R).unit.app
           (PresheafOfModules.tensorObj (O := R.obj) A₂.val B₂.val)) U
         (_root_.PresheafOfModules.Hom.app f₁.val U x ⊗ₜ Hom.app f₂.val U y) := by
-  refine (_root_.PresheafOfModules.hom_congr_apply'
+  refine (PresheafOfModules.hom_congr_apply'
     (congrArg (fun morphism => SheafOfModules.Hom.val morphism)
       (sheafTensor_uncurry_map R f₁ f₂)) U _).trans ?_
   exact (Stacks.SheafOfModules.Tensor.unit_naturality_apply
-    (_root_.PresheafOfModules.tensorHom (O := R.obj) f₁.val f₂.val) U (x ⊗ₜ y)).trans
-    (congrArg _ (_root_.PresheafOfModules.tensorHom_tmul (O := R.obj) f₁.val f₂.val U x y))
+    (PresheafOfModules.tensorHom (O := R.obj) f₁.val f₂.val) U (x ⊗ₜ y)).trans
+    (congrArg _ (PresheafOfModules.tensorHom_tmul (O := R.obj) f₁.val f₂.val U x y))
 
 end Stacks.SheafOfModules.Tensor
 
@@ -154,77 +154,77 @@ variable {X Y : Scheme.{u}} (g : X ⟶ Y)
 
 /-- The tensor product of the two comparisons of the two pullbacks of `F` and `G`, from the
 ringed-space pullbacks to the four-field ones. -/
-abbrev zariskiPullbackModulesIsoInvTensor (F G : Y.Modules) :=
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIsoInvTensor (F G : Y.Modules) :=
   (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
-      X.zariskiRingedSite.toRingedTopos.O)).map
+      (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite X).toRingedTopos.O)).map
     (X := ((Stacks.RingedSpace.pullbackFunctor g.toLRSHom.toShHom).obj F,
       (Stacks.RingedSpace.pullbackFunctor g.toLRSHom.toShHom).obj G))
-    (Y := (g.zariskiRingedToposModulesHom.pullbackModules.obj F,
-      g.zariskiRingedToposModulesHom.pullbackModules.obj G))
-    (g.zariskiPullbackModulesIso.inv.app F, g.zariskiPullbackModulesIso.inv.app G)
+    (Y := ((Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom g).pullbackModules.obj F,
+      (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom g).pullbackModules.obj G))
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIso g).inv.app F, (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIso g).inv.app G)
 
 /-- The comparison of Stacks 01CD for `g`, read on the four-field pullbacks through the
 comparison of the two pullbacks. -/
-abbrev zariskiComparisonTransport (F G : Y.Modules) :
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Hom.zariskiComparisonTransport (F G : Y.Modules) :
     ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
-        Y.zariskiRingedSite.toRingedTopos.O)) ⋙
-        g.zariskiRingedToposModulesHom.pullbackModules).obj (F, G) ⟶
+        (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite Y).toRingedTopos.O)) ⋙
+        (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom g).pullbackModules).obj (F, G) ⟶
       ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
-        X.zariskiRingedSite.toRingedTopos.O))).obj
-        (g.zariskiRingedToposModulesHom.pullbackModules.obj F,
-          g.zariskiRingedToposModulesHom.pullbackModules.obj G) :=
-  g.zariskiPullbackModulesIso.hom.app _ ≫ Stacks.RingedSpace.comparison g.toLRSHom.toShHom F G ≫
-    g.zariskiPullbackModulesIsoInvTensor F G
+        (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite X).toRingedTopos.O))).obj
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom g).pullbackModules.obj F,
+          (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom g).pullbackModules.obj G) :=
+  (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIso g).hom.app _ ≫ Stacks.RingedSpace.comparison g.toLRSHom.toShHom F G ≫
+    (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIsoInvTensor g F G)
 
 /-- The ringed-space transpose of the comparison of Stacks 01CD read on the four-field pullbacks is
 `comparisonTranspose` followed by the direct image of the comparison of the two pullbacks. -/
-theorem pullbackAdjunction_homEquiv_inv_app_comp_hom_app_comp_comparison
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.pullbackAdjunction_homEquiv_inv_app_comp_hom_app_comp_comparison
     (F G : Y.Modules) :
     ((Stacks.RingedSpace.pullbackAdjunction g.toLRSHom.toShHom).homEquiv _ _)
-        (g.zariskiPullbackModulesIso.inv.app _ ≫
-          (g.zariskiPullbackModulesIso.hom.app _ ≫
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIso g).inv.app _ ≫
+          ((Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIso g).hom.app _ ≫
             Stacks.RingedSpace.comparison g.toLRSHom.toShHom F G ≫
-              g.zariskiPullbackModulesIsoInvTensor F G)) =
+              (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIsoInvTensor g F G))) =
       Stacks.RingedSpace.comparisonTranspose g.toLRSHom.toShHom F G ≫
         (Stacks.RingedSpace.pushforwardFunctor g.toLRSHom.toShHom).map
-          (g.zariskiPullbackModulesIsoInvTensor F G) := by
+          ((Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIsoInvTensor g F G)) := by
   refine (congrArg ((Stacks.RingedSpace.pullbackAdjunction g.toLRSHom.toShHom).homEquiv _ _)
-    (Iso.inv_hom_id_app_assoc g.zariskiPullbackModulesIso _ _)).trans ?_
+    (Iso.inv_hom_id_app_assoc (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIso g) _ _)).trans ?_
   refine ((Stacks.RingedSpace.pullbackAdjunction g.toLRSHom.toShHom).homEquiv_naturality_right
     _ _).trans ?_
   exact congrArg (· ≫ _) (Stacks.RingedSpace.homEquiv_comparison g.toLRSHom.toShHom F G)
 
 /-- `homEquiv_zariskiPullbackModulesIso_inv_app_comp_zariskiComparisonTransport` with its
 left-hand side at the spelling of the tensor products of the modules development. -/
-theorem homEquiv_zariskiPullbackModulesIso_inv_app_comp_zariskiComparisonTransport
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.homEquiv_zariskiPullbackModulesIso_inv_app_comp_zariskiComparisonTransport
     (F G : Y.Modules) :
     ((Stacks.RingedSpace.pullbackAdjunction g.toLRSHom.toShHom).homEquiv
         (((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
-            Y.zariskiRingedSite.toRingedTopos.O))).obj (F, G))
+            (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite Y).toRingedTopos.O))).obj (F, G))
         (((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
-            X.zariskiRingedSite.toRingedTopos.O))).obj
-          (g.zariskiRingedToposModulesHom.pullbackModules.obj F,
-            g.zariskiRingedToposModulesHom.pullbackModules.obj G)))
-        (g.zariskiPullbackModulesIso.inv.app
+            (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite X).toRingedTopos.O))).obj
+          ((Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom g).pullbackModules.obj F,
+            (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom g).pullbackModules.obj G)))
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIso g).inv.app
             (((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
-              Y.zariskiRingedSite.toRingedTopos.O))).obj (F, G)) ≫
-          g.zariskiComparisonTransport F G) =
+              (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite Y).toRingedTopos.O))).obj (F, G)) ≫
+          (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiComparisonTransport g F G)) =
       Stacks.RingedSpace.comparisonTranspose g.toLRSHom.toShHom F G ≫
         (Stacks.RingedSpace.pushforwardFunctor g.toLRSHom.toShHom).map
-          (g.zariskiPullbackModulesIsoInvTensor F G) :=
-  g.pullbackAdjunction_homEquiv_inv_app_comp_hom_app_comp_comparison F G
+          ((Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIsoInvTensor g F G)) :=
+  (Stacks.AlgebraicGeometry.Scheme.Hom.pullbackAdjunction_homEquiv_inv_app_comp_hom_app_comp_comparison g F G)
 
 /-- `Stacks.RingedSpace.comparisonTranspose_unit_tmul` at the spelling of the tensor products of
 the modules development. -/
-theorem comparisonTranspose_val_app_unit_tmul (F G : Y.Modules) (V : Y.Opensᵒᵖ)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.comparisonTranspose_val_app_unit_tmul (F G : Y.Modules) (V : Y.Opensᵒᵖ)
     (x : F.val.obj V) (y : G.val.obj V) :
     (Stacks.RingedSpace.comparisonTranspose g.toLRSHom.toShHom F G).val.app V
       (((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
-          Y.zariskiRingedSite.toRingedTopos.O).unit.app (F.val ⊗ G.val)).app V
-          (x ⊗ₜ[(Y.zariskiRingedSite.toRingedTopos.O.obj ⋙ forget₂ CommRingCat RingCat).obj V] y)) =
+          (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite Y).toRingedTopos.O).unit.app (F.val ⊗ G.val)).app V
+          (x ⊗ₜ[((Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite Y).toRingedTopos.O.obj ⋙ forget₂ CommRingCat RingCat).obj V] y)) =
       PresheafOfModules.Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
-          X.zariskiRingedSite.toRingedTopos.O).unit.app
-        (PresheafOfModules.tensorObj (O := X.zariskiRingedSite.toRingedTopos.O.obj)
+          (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite X).toRingedTopos.O).unit.app
+        (Stacks.PresheafOfModules.tensorObj (O := (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite X).toRingedTopos.O.obj)
           ((Stacks.RingedSpace.pullbackFunctor g.toLRSHom.toShHom).obj F).val
           ((Stacks.RingedSpace.pullbackFunctor g.toLRSHom.toShHom).obj G).val))
         ((Opens.map g.base).op.obj V)
@@ -234,113 +234,109 @@ theorem comparisonTranspose_val_app_unit_tmul (F G : Y.Modules) (V : Y.Opensᵒ�
 
 /-- `zariskiPullbackModulesIso_inv_app_unit` with both sides read as sections of the four-field
 pullback over the preimage. -/
-theorem zariskiPullbackModulesIso_inv_app_unit_sections (M : Y.Modules) (V : Y.Opensᵒᵖ)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIso_inv_app_unit_sections (M : Y.Modules) (V : Y.Opensᵒᵖ)
     (x : M.val.obj V) :
-    (g.zariskiPullbackModulesIso.inv.app M).val.app ((Opens.map g.base).op.obj V)
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIso g).inv.app M).val.app ((Opens.map g.base).op.obj V)
         (((Stacks.RingedSpace.pullbackAdjunction g.toLRSHom.toShHom).unit.app M).val.app V x) =
-      (show (g.zariskiRingedToposModulesHom.pullbackModules.obj M).val.obj
+      (show ((Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom g).pullbackModules.obj M).val.obj
           ((Opens.map g.base).op.obj V) from
-        ((pullbackAdjPushforwardModules g.zariskiRingedToposModulesHom).unit.app M).val.app V x) :=
-  g.zariskiPullbackModulesIso_inv_app_unit M V x
+        ((pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom g)).unit.app M).val.app V x) :=
+  (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIso_inv_app_unit g M V x)
 
 /-- The four-field transpose of the transported comparison, on the image of a pure tensor. -/
-theorem zariskiComparisonTransport_transpose_unit_tmul (F G : Y.Modules) (V : Y.Opensᵒᵖ)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.zariskiComparisonTransport_transpose_unit_tmul (F G : Y.Modules) (V : Y.Opensᵒᵖ)
     (x : F.val.obj V) (y : G.val.obj V) :
-    ((pullbackAdjPushforwardModules g.zariskiRingedToposModulesHom).unit.app
+    ((pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom g)).unit.app
           (((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
-            Y.zariskiRingedSite.toRingedTopos.O))).obj (F, G)) ≫
-        (pushforwardModules g.zariskiRingedToposModulesHom).map
-          (g.zariskiComparisonTransport F G)).val.app V
+            (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite Y).toRingedTopos.O))).obj (F, G)) ≫
+        (pushforwardModules (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom g)).map
+          ((Stacks.AlgebraicGeometry.Scheme.Hom.zariskiComparisonTransport g F G))).val.app V
         (((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
-          Y.zariskiRingedSite.toRingedTopos.O).unit.app (F.val ⊗ G.val)).app V
-          (x ⊗ₜ[(Y.zariskiRingedSite.toRingedTopos.O.obj ⋙ forget₂ CommRingCat RingCat).obj V] y)) =
+          (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite Y).toRingedTopos.O).unit.app (F.val ⊗ G.val)).app V
+          (x ⊗ₜ[((Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite Y).toRingedTopos.O.obj ⋙ forget₂ CommRingCat RingCat).obj V] y)) =
       PresheafOfModules.Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
-          X.zariskiRingedSite.toRingedTopos.O).unit.app
-        (PresheafOfModules.tensorObj (O := X.zariskiRingedSite.toRingedTopos.O.obj)
-          (g.zariskiRingedToposModulesHom.pullbackModules.obj F).val
-          (g.zariskiRingedToposModulesHom.pullbackModules.obj G).val))
+          (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite X).toRingedTopos.O).unit.app
+        (Stacks.PresheafOfModules.tensorObj (O := (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite X).toRingedTopos.O.obj)
+          ((Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom g).pullbackModules.obj F).val
+          ((Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom g).pullbackModules.obj G).val))
         ((Opens.map g.base).op.obj V)
-        (((pullbackAdjPushforwardModules g.zariskiRingedToposModulesHom).unit.app F).val.app V x ⊗ₜ
+        (((pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom g)).unit.app F).val.app V x ⊗ₜ
           ((pullbackAdjPushforwardModules
-            g.zariskiRingedToposModulesHom).unit.app G).val.app V y) := by
-  refine (zariskiPullbackAdjunction_transpose_val_app g _ _ (g.zariskiComparisonTransport F G) V
+            (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom g)).unit.app G).val.app V y) := by
+  refine (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackAdjunction_transpose_val_app g _ _ ((Stacks.AlgebraicGeometry.Scheme.Hom.zariskiComparisonTransport g F G)) V
     _).trans ?_
-  rw [g.homEquiv_zariskiPullbackModulesIso_inv_app_comp_zariskiComparisonTransport F G]
-  have hB := g.comparisonTranspose_val_app_unit_tmul F G V x y
+  rw [(Stacks.AlgebraicGeometry.Scheme.Hom.homEquiv_zariskiPullbackModulesIso_inv_app_comp_zariskiComparisonTransport g F G)]
+  have hB := (Stacks.AlgebraicGeometry.Scheme.Hom.comparisonTranspose_val_app_unit_tmul g F G V x y)
   have hC := Stacks.SheafOfModules.Tensor.sheafTensor_uncurry_map_val_app_unit_tmul
-    X.zariskiRingedSite.toRingedTopos.O
-    (g.zariskiPullbackModulesIso.inv.app F) (g.zariskiPullbackModulesIso.inv.app G)
+    (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite X).toRingedTopos.O
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIso g).inv.app F) ((Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIso g).inv.app G)
     ((Opens.map g.base).op.obj V)
     (((Stacks.RingedSpace.pullbackAdjunction g.toLRSHom.toShHom).unit.app F).val.app V x)
     (((Stacks.RingedSpace.pullbackAdjunction g.toLRSHom.toShHom).unit.app G).val.app V y)
-  refine (congrArg ((g.zariskiPullbackModulesIsoInvTensor F G).val.app
+  refine (congrArg (((Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIsoInvTensor g F G)).val.app
     ((Opens.map g.base).op.obj V)) hB).trans (hC.trans ?_)
   exact congrArg (PresheafOfModules.Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
-          X.zariskiRingedSite.toRingedTopos.O).unit.app
-        (PresheafOfModules.tensorObj (O := X.zariskiRingedSite.toRingedTopos.O.obj)
-          (g.zariskiRingedToposModulesHom.pullbackModules.obj F).val
-          (g.zariskiRingedToposModulesHom.pullbackModules.obj G).val))
+          (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite X).toRingedTopos.O).unit.app
+        (Stacks.PresheafOfModules.tensorObj (O := (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite X).toRingedTopos.O.obj)
+          ((Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom g).pullbackModules.obj F).val
+          ((Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom g).pullbackModules.obj G).val))
         ((Opens.map g.base).op.obj V))
-    (congrArg₂ (TensorProduct.tmul _) (g.zariskiPullbackModulesIso_inv_app_unit_sections F V x)
-      (g.zariskiPullbackModulesIso_inv_app_unit_sections G V y))
+    (congrArg₂ (TensorProduct.tmul _) ((Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIso_inv_app_unit_sections g F V x))
+      ((Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIso_inv_app_unit_sections g G V y)))
 
 /-- The left-hand side of the characterization of Stacks 03EL at the transported comparison,
 on a pair of local sections. -/
-theorem pairingApp_zariskiComparisonTransport_transpose (F G : Y.Modules) (V : Y.Opensᵒᵖ)
-    (x : (Sheaf.sectionsFunctor Y.zariskiRingedSite.toRingedTopos.J V).obj
-      ((Stacks.SheafOfModules.Tensor.ringSheaf Y.zariskiRingedSite.toRingedTopos.O).moduleSheaf F))
-    (y : (Sheaf.sectionsFunctor Y.zariskiRingedSite.toRingedTopos.J V).obj
-      ((Stacks.SheafOfModules.Tensor.ringSheaf
-        Y.zariskiRingedSite.toRingedTopos.O).moduleSheaf G)) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.pairingApp_zariskiComparisonTransport_transpose (F G : Y.Modules) (V : Y.Opensᵒᵖ)
+    (x : F.val.obj V) (y : G.val.obj V) :
     Stacks.SheafOfModules.pairingApp
-        (Stacks.SheafOfModules.Tensor.ringSheaf Y.zariskiRingedSite.toRingedTopos.O)
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite Y).toRingedTopos.O)
         (Stacks.SheafOfModules.pairingOfTensorHom
           (hO := (Stacks.SheafOfModules.Tensor.ringSheaf
-            Y.zariskiRingedSite.toRingedTopos.O).property)
+            (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite Y).toRingedTopos.O).property)
           ((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
-              Y.zariskiRingedSite.toRingedTopos.O).unit.app (F.val ⊗ G.val) ≫
-            ((pullbackAdjPushforwardModules g.zariskiRingedToposModulesHom).unit.app
+              (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite Y).toRingedTopos.O).unit.app (F.val ⊗ G.val) ≫
+            ((pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom g)).unit.app
                 (((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
-                  Y.zariskiRingedSite.toRingedTopos.O))).obj (F, G)) ≫
-              (pushforwardModules g.zariskiRingedToposModulesHom).map
-                (g.zariskiComparisonTransport F G)).val)) V x y =
+                  (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite Y).toRingedTopos.O))).obj (F, G)) ≫
+              (pushforwardModules (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom g)).map
+                ((Stacks.AlgebraicGeometry.Scheme.Hom.zariskiComparisonTransport g F G))).val)) V x y =
       PresheafOfModules.Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
-          X.zariskiRingedSite.toRingedTopos.O).unit.app
-        (PresheafOfModules.tensorObj (O := X.zariskiRingedSite.toRingedTopos.O.obj)
-          (g.zariskiRingedToposModulesHom.pullbackModules.obj F).val
-          (g.zariskiRingedToposModulesHom.pullbackModules.obj G).val))
+          (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite X).toRingedTopos.O).unit.app
+        (Stacks.PresheafOfModules.tensorObj (O := (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite X).toRingedTopos.O.obj)
+          ((Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom g).pullbackModules.obj F).val
+          ((Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom g).pullbackModules.obj G).val))
         ((Opens.map g.base).op.obj V)
-        (((pullbackAdjPushforwardModules g.zariskiRingedToposModulesHom).unit.app F).val.app V x ⊗ₜ
+        (((pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom g)).unit.app F).val.app V x ⊗ₜ
           ((pullbackAdjPushforwardModules
-            g.zariskiRingedToposModulesHom).unit.app G).val.app V y) :=
+            (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom g)).unit.app G).val.app V y) :=
   (Stacks.SheafOfModules.pairingApp_pairingOfTensorHom
-      (hO := (Stacks.SheafOfModules.Tensor.ringSheaf Y.zariskiRingedSite.toRingedTopos.O).property)
-      _ V x y).trans (g.zariskiComparisonTransport_transpose_unit_tmul F G V x y)
+      (hO := (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite Y).toRingedTopos.O).property)
+      _ V x y).trans ((Stacks.AlgebraicGeometry.Scheme.Hom.zariskiComparisonTransport_transpose_unit_tmul g F G V x y))
 
 /-- **The comparison of Stacks 03EL for the Zariski morphism of a morphism of schemes is the
 comparison of Stacks 01CD**, read on the four-field pullbacks through the comparison of the two
 pullbacks. The proof checks the characterization
 `Stacks.SheafOfModules.eq_pullbackTensorIso_hom_app_iff` on local sections: both pairings send
 `(s, t)` to the tensor of the four-field unit images of `s` and `t`. -/
-theorem pullbackTensorIso_hom_app_eq_zariskiComparisonTransport (F G : Y.Modules) :
-    (Stacks.SheafOfModules.pullbackTensorIso g.zariskiRingedToposModulesHom).hom.app (F, G) =
-      g.zariskiComparisonTransport F G := by
-  refine ((Stacks.SheafOfModules.eq_pullbackTensorIso_hom_app_iff g.zariskiRingedToposModulesHom
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.pullbackTensorIso_hom_app_eq_zariskiComparisonTransport (F G : Y.Modules) :
+    (Stacks.SheafOfModules.pullbackTensorIso (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom g)).hom.app (F, G) =
+      (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiComparisonTransport g F G) := by
+  refine ((Stacks.SheafOfModules.eq_pullbackTensorIso_hom_app_iff (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom g)
     F G _).mpr ?_).symm
   refine Stacks.SheafOfModules.pairing_ext
-    (Stacks.SheafOfModules.Tensor.ringSheaf Y.zariskiRingedSite.toRingedTopos.O) (fun V x y => ?_)
-  refine (g.pairingApp_zariskiComparisonTransport_transpose F G V x y).trans ?_
-  exact (g.zariskiRingedSiteHom.pairingApp_prodMap_comp_pushforward_tensorSectionPairing
-    ((pullbackAdjPushforwardModules g.zariskiRingedToposModulesHom).unit.app F)
-    ((pullbackAdjPushforwardModules g.zariskiRingedToposModulesHom).unit.app G) V x y).symm
+    (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite Y).toRingedTopos.O) (fun V x y => ?_)
+  refine ((Stacks.AlgebraicGeometry.Scheme.Hom.pairingApp_zariskiComparisonTransport_transpose g F G V x y)).trans ?_
+  exact ((Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedSiteHom g).pairingApp_prodMap_comp_pushforward_tensorSectionPairing
+    ((pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom g)).unit.app F)
+    ((pullbackAdjPushforwardModules (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom g)).unit.app G) V x y).symm
 
 /-- The comparison of Stacks 01CD for `g`, with source and target spelled with the tensor products
 of the modules development. -/
-abbrev zariskiComparison (F G : Y.Modules) :
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Hom.zariskiComparison (F G : Y.Modules) :
     (Stacks.RingedSpace.pullbackFunctor g.toLRSHom.toShHom).obj
-        (((Stacks.SheafOfModules.Tensor.sheafTensor Y.zariskiRingedSite.toRingedTopos.O).obj F).obj
+        (((Stacks.SheafOfModules.Tensor.sheafTensor (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite Y).toRingedTopos.O).obj F).obj
           G) ⟶
-      ((Stacks.SheafOfModules.Tensor.sheafTensor X.zariskiRingedSite.toRingedTopos.O).obj
+      ((Stacks.SheafOfModules.Tensor.sheafTensor (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite X).toRingedTopos.O).obj
         ((Stacks.RingedSpace.pullbackFunctor g.toLRSHom.toShHom).obj F)).obj
         ((Stacks.RingedSpace.pullbackFunctor g.toLRSHom.toShHom).obj G) :=
   Stacks.RingedSpace.comparison g.toLRSHom.toShHom F G
@@ -348,44 +344,44 @@ abbrev zariskiComparison (F G : Y.Modules) :
 /-- `pullbackTensorIso_hom_app_eq_zariskiComparisonTransport` with the two comparisons of the
 pullbacks written as whiskerings, the shape
 `Stacks.SheafOfModules.pullbackTensorIsoTransport_hom_eq_of_pullbackTensorIso_hom_app` asks for. -/
-theorem pullbackTensorIso_hom_app_eq_whiskerLeft_comp_zariskiComparison (F G : Y.Modules) :
-    (Stacks.SheafOfModules.pullbackTensorIso g.zariskiRingedToposModulesHom).hom.app (F, G) =
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.pullbackTensorIso_hom_app_eq_whiskerLeft_comp_zariskiComparison (F G : Y.Modules) :
+    (Stacks.SheafOfModules.pullbackTensorIso (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom g)).hom.app (F, G) =
       (Functor.whiskerLeft (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
-          Y.zariskiRingedSite.toRingedTopos.O)) g.zariskiPullbackModulesIso.hom).app (F, G) ≫
-        g.zariskiComparison F G ≫
-        (Functor.whiskerRight (NatTrans.prod g.zariskiPullbackModulesIso.inv
-            g.zariskiPullbackModulesIso.inv)
+          (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite Y).toRingedTopos.O)) (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIso g).hom).app (F, G) ≫
+        (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiComparison g F G) ≫
+        (Functor.whiskerRight (NatTrans.prod (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIso g).inv
+            (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIso g).inv)
           (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
-            X.zariskiRingedSite.toRingedTopos.O))).app (F, G) :=
-  g.pullbackTensorIso_hom_app_eq_zariskiComparisonTransport F G
+            (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite X).toRingedTopos.O))).app (F, G) :=
+  (Stacks.AlgebraicGeometry.Scheme.Hom.pullbackTensorIso_hom_app_eq_zariskiComparisonTransport g F G)
 
 /-- **Stacks 03EL for the Zariski morphism of ringed topoi of a morphism of schemes `g`, read
 through the identification of its pullback with the ringed-space pullback, is the comparison of
 Stacks 01CD for `g`.** -/
-theorem pullbackTensorIsoTransport_zariskiPullbackModulesIso_hom (F G : Y.Modules) :
-    (Stacks.SheafOfModules.pullbackTensorIsoTransport g.zariskiRingedToposModulesHom
-      g.zariskiPullbackModulesIso F G).hom =
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.pullbackTensorIsoTransport_zariskiPullbackModulesIso_hom (F G : Y.Modules) :
+    (Stacks.SheafOfModules.pullbackTensorIsoTransport (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom g)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIso g) F G).hom =
       Stacks.RingedSpace.comparison g.toLRSHom.toShHom F G :=
   Stacks.SheafOfModules.pullbackTensorIsoTransport_hom_eq_of_pullbackTensorIso_hom_app
-    g.zariskiRingedToposModulesHom g.zariskiPullbackModulesIso F G
-    (g.zariskiComparison F G)
-    (g.pullbackTensorIso_hom_app_eq_whiskerLeft_comp_zariskiComparison F G)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom g) (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIso g) F G
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.zariskiComparison g F G))
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackTensorIso_hom_app_eq_whiskerLeft_comp_zariskiComparison g F G))
 
 /-- **Stacks 03EL for the Zariski morphism of ringed topoi of a morphism of schemes is Stacks
 01CD**, as isomorphisms. -/
-theorem pullbackTensorIsoTransport_zariskiPullbackModulesIso (F G : Y.Modules) :
-    Stacks.SheafOfModules.pullbackTensorIsoTransport g.zariskiRingedToposModulesHom
-      g.zariskiPullbackModulesIso F G =
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.pullbackTensorIsoTransport_zariskiPullbackModulesIso (F G : Y.Modules) :
+    Stacks.SheafOfModules.pullbackTensorIsoTransport (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom g)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIso g) F G =
       Stacks.RingedSpace.pullbackTensorIsoApp g.toLRSHom.toShHom F G :=
-  Iso.ext (g.pullbackTensorIsoTransport_zariskiPullbackModulesIso_hom F G)
+  Iso.ext ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackTensorIsoTransport_zariskiPullbackModulesIso_hom g F G))
 
 /-- `pullbackTensorIsoTransport_zariskiPullbackModulesIso` at the scheme-level spelling of
 Stacks 01CD, `Stacks.AlgebraicGeometry.ModuleLimits.pullbackTensorIso`. -/
-theorem pullbackTensorIsoTransport_zariskiPullbackModulesIso_eq_moduleLimits (F G : Y.Modules) :
-    Stacks.SheafOfModules.pullbackTensorIsoTransport g.zariskiRingedToposModulesHom
-      g.zariskiPullbackModulesIso F G =
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.pullbackTensorIsoTransport_zariskiPullbackModulesIso_eq_moduleLimits (F G : Y.Modules) :
+    Stacks.SheafOfModules.pullbackTensorIsoTransport (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom g)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIso g) F G =
       Stacks.AlgebraicGeometry.ModuleLimits.pullbackTensorIso g F G :=
-  g.pullbackTensorIsoTransport_zariskiPullbackModulesIso F G
+  (Stacks.AlgebraicGeometry.Scheme.Hom.pullbackTensorIsoTransport_zariskiPullbackModulesIso g F G)
 
 end AlgebraicGeometry.Scheme.Hom
 

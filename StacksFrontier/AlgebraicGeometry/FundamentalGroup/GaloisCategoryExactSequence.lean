@@ -55,14 +55,14 @@ namespace Stacks.FundamentalGroup
 monomorphism once the fibre of their pullback is nonempty. -/
 private theorem exists_comp_eq_of_nonempty_pullback
     {C : Type u} [Category.{v, u} C] (F : C ⥤ FintypeCat.{w})
-    [IsGaloisCategory (setValuedFiberFunctor F)] {X Y A : C} (i : X ⟶ Y) [Mono i] (f : A ⟶ Y)
+    [CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F)] {X Y A : C} (i : X ⟶ Y) [Mono i] (f : A ⟶ Y)
     (hA : PreGaloisCategory.IsConnected A)
-    (hne : Nonempty ((setValuedFiberFunctor F).obj (pullback i f))) :
+    (hne : Nonempty ((CategoryTheory.setValuedFiberFunctor F).obj (pullback i f))) :
     ∃ q : A ⟶ X, q ≫ i = f := by
   have : IsIso (pullback.snd i f) := by
     refine hA.noTrivialComponent (pullback i f) (pullback.snd i f) fun h0 => ?_
     exact ((Types.initial_iff_empty _).mp
-      ⟨h0.isInitialObj (setValuedFiberFunctor F) _⟩).false hne.some
+      ⟨h0.isInitialObj (CategoryTheory.setValuedFiberFunctor F) _⟩).false hne.some
   refine ⟨inv (pullback.snd i f) ≫ pullback.fst i f, ?_⟩
   rw [Category.assoc, pullback.condition, ← Category.assoc, IsIso.inv_hom_id, Category.id_comp]
 
@@ -70,12 +70,12 @@ private theorem exists_comp_eq_of_nonempty_pullback
 direct summand. -/
 private theorem exists_isColimit_binaryCofan_of_mono
     {C : Type u} [Category.{v, u} C] (F : C ⥤ FintypeCat.{w})
-    [IsGaloisCategory (setValuedFiberFunctor F)] {X Y : C} (i : X ⟶ Y) [Mono i] :
+    [CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F)] {X Y : C} (i : X ⟶ Y) [Mono i] :
     ∃ (Z : C) (u : Z ⟶ Y), Nonempty (IsColimit (BinaryCofan.mk i u)) := by
   classical
-  let G := setValuedFiberFunctor F
+  let G := CategoryTheory.setValuedFiberFunctor F
   obtain ⟨ι, A, f, hc, hfin, hconn⟩ :=
-    IsGaloisCategory.exists_finite_coproduct_connected (F := G) Y
+    CategoryTheory.IsGaloisCategory.exists_finite_coproduct_connected (F := G) Y
   let J : Set ι := {j | Nonempty (G.obj (pullback i (f j)))}
   let B : {j // j ∉ J} → C := fun j => A j.val
   let Z := ∐ B
@@ -123,7 +123,7 @@ private theorem exists_isColimit_binaryCofan_of_mono
 /-- The axioms of `IsGaloisCategory` imply Mathlib's `PreGaloisCategory`. -/
 private theorem preGaloisOfAxioms
     {C : Type u} [Category.{v, u} C] (F : C ⥤ FintypeCat.{w})
-    [IsGaloisCategory (setValuedFiberFunctor F)] :
+    [CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F)] :
     PreGaloisCategory C := by
   refine {
     hasQuotientsByFiniteGroups := ?_
@@ -136,7 +136,7 @@ private theorem preGaloisOfAxioms
 Mathlib's sense. -/
 private theorem fiberFunctorOfAxioms
     {C : Type u} [Category.{v, u} C] (F : C ⥤ FintypeCat.{w})
-    [IsGaloisCategory (setValuedFiberFunctor F)]
+    [CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F)]
     [PreGaloisCategory C] : PreGaloisCategory.FiberFunctor F := by
   have : PreservesFiniteLimits F :=
     preservesFiniteLimits_of_reflects_of_preserves F FintypeCat.incl
@@ -151,7 +151,7 @@ private theorem fiberFunctorOfAxioms
 /-- The axioms of `IsGaloisCategory` imply Mathlib's `GaloisCategory`, with `F` a fibre functor. -/
 private theorem exists_galoisCategory_fiberFunctor
     {C : Type u} [Category.{v, u} C] (F : C ⥤ FintypeCat.{w})
-    [IsGaloisCategory (setValuedFiberFunctor F)] :
+    [CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F)] :
     ∃ h : GaloisCategory C, @PreGaloisCategory.FiberFunctor C _ h.toPreGaloisCategory F := by
   let : PreGaloisCategory C := preGaloisOfAxioms F
   let : PreGaloisCategory.FiberFunctor F := fiberFunctorOfAxioms F
@@ -162,10 +162,10 @@ final. -/
 private theorem nonempty_isTerminal_of_injective_of_trivialAutAction
     {C : Type u} [Category.{v, u} C] [GaloisCategory C] (F : C ⥤ FintypeCat.{w})
     [PreGaloisCategory.FiberFunctor F] {A X : C} [PreGaloisCategory.IsConnected A] (f : A ⟶ X)
-    (hinj : Function.Injective ((setValuedFiberFunctor F).map f))
+    (hinj : Function.Injective ((CategoryTheory.setValuedFiberFunctor F).map f))
     (htriv : ∀ g : Aut F, ∀ x : F.obj X, g • x = x) :
     Nonempty (IsTerminal A) := by
-  let G := setValuedFiberFunctor F
+  let G := CategoryTheory.setValuedFiberFunctor F
   have hsub : Subsingleton (F.obj A) := by
     refine ⟨fun a b => ?_⟩
     obtain ⟨g, hg⟩ := MulAction.exists_smul_eq (Aut F) a b
@@ -195,14 +195,14 @@ private theorem nonempty_isTerminal_of_injective_of_trivialAutAction
 automorphism group of the fibre functor acts trivially on its fibre. -/
 private theorem finiteCoproductOfTerminal_iff_trivialAutAction
     {C : Type u} [Category.{v, u} C] (F : C ⥤ FintypeCat.{w})
-    [IsGaloisCategory (setValuedFiberFunctor F)] (X : C) :
-    IsFiniteCoproductOfTerminal X ↔
+    [CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F)] (X : C) :
+    CategoryTheory.IsFiniteCoproductOfTerminal X ↔
       ∀ g : Aut F, ∀ x : F.obj X, g • x = x := by
   classical
   obtain ⟨_, _⟩ := exists_galoisCategory_fiberFunctor F
   constructor
   · rintro ⟨n, A, f, hA, hc⟩ g x
-    let G := setValuedFiberFunctor F
+    let G := CategoryTheory.setValuedFiberFunctor F
     have hcG : IsColimit (Cofan.mk (G.obj X) (fun i => G.map (f i))) :=
       isColimitCofanMkObjOfIsColimit G A f hc.some
     obtain ⟨i, a, rfl⟩ := Cofan.inj_jointly_surjective_of_isColimit hcG x
@@ -217,9 +217,9 @@ private theorem finiteCoproductOfTerminal_iff_trivialAutAction
     rwa [hfix] at hn
   · intro htriv
     obtain ⟨ι, A, f, hc, hfin, hconn⟩ :=
-      IsGaloisCategory.exists_finite_coproduct_connected
-        (F := setValuedFiberFunctor F) X
-    let G := setValuedFiberFunctor F
+      CategoryTheory.IsGaloisCategory.exists_finite_coproduct_connected
+        (F := CategoryTheory.setValuedFiberFunctor F) X
+    let G := CategoryTheory.setValuedFiberFunctor F
     have hcG : IsColimit (Cofan.mk (G.obj X) (fun i => G.map (f i))) :=
       isColimitCofanMkObjOfIsColimit G A f hc
     have hterminal (i : ι) : Nonempty (IsTerminal (A i)) := by
@@ -365,10 +365,10 @@ corresponding continuous action is restricted along the induced homomorphism. -/
 private theorem essImage_iff_res_essImage
     {C : Type u} [Category.{v, u} C] {C' : Type u'} [Category.{v', u'} C']
     (F : C ⥤ FintypeCat.{w}) (F' : C' ⥤ FintypeCat.{w})
-    [IsGaloisCategory (setValuedFiberFunctor F)]
-    [IsGaloisCategory (setValuedFiberFunctor F')]
+    [CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F)]
+    [CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F')]
     (H : C ⥤ C') (t : H ⋙ F' ≅ F)
-    (d : GaloisFunctorData F F' H t) (X' : C') :
+    (d : CategoryTheory.GaloisFunctorData F F' H t) (X' : C') :
     H.essImage X' ↔
       (ContAction.res FintypeCat d.hom).essImage
         ((PreGaloisCategory.functorToContAction F').obj X') := by
@@ -408,15 +408,15 @@ private theorem quotientContActionSwitch_basepoint_fixed
     {G : Type uG} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [CompactSpace G] (U : OpenSubgroup G) {N : Subgroup G} [N.Normal]
     (hNU : N ≤ U.toSubgroup) (g : G) (hg : g ∈ N) :
-    let Q0 := quotientContAction U
-    let q : (quotientContActionSwitch U).obj.V :=
+    let Q0 := CategoryTheory.quotientContAction U
+    let q : (CategoryTheory.quotientContActionSwitch U).obj.V :=
       (FintypeCat.uSwitchEquiv Q0.obj.V).symm (⟦1⟧ : G ⧸ U.toSubgroup)
     g • q = q := by
   dsimp only
-  let Q0 := quotientContAction U
+  let Q0 := CategoryTheory.quotientContAction U
   let e := FintypeCat.uSwitchEquiv Q0.obj.V
   let : MulAction G (G ⧸ U.toSubgroup) := MulAction.quotient G U.toSubgroup
-  let q : (quotientContActionSwitch U).obj.V := e.symm (⟦1⟧ : G ⧸ U.toSubgroup)
+  let q : (CategoryTheory.quotientContActionSwitch U).obj.V := e.symm (⟦1⟧ : G ⧸ U.toSubgroup)
   change (FintypeCat.uSwitch.map (Q0.obj.ρ g).asHom) q = q
   apply e.injective
   rw [← FintypeCat.uSwitchEquiv_naturality]
@@ -433,14 +433,14 @@ private theorem quotientContActionSwitch_fixed
     {G : Type uG} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [CompactSpace G] (U : OpenSubgroup G) {N : Subgroup G} [N.Normal]
     (hNU : N ≤ U.toSubgroup) {g : G} (hg : g ∈ N) :
-    ∀ x : (quotientContActionSwitch U).obj.V, g • x = x := by
-  let Q0 := quotientContAction U
+    ∀ x : (CategoryTheory.quotientContActionSwitch U).obj.V, g • x = x := by
+  let Q0 := CategoryTheory.quotientContAction U
   have : MulAction.IsPretransitive G Q0.obj.V := by
     let : MulAction G (G ⧸ U.toSubgroup) := MulAction.quotient G U.toSubgroup
     exact MulAction.isPretransitive_quotient G U.toSubgroup
-  have : MulAction.IsPretransitive G (quotientContActionSwitch U).obj.V :=
-    pretransitive_uSwitch (A := Q0.obj)
-  let q : (quotientContActionSwitch U).obj.V :=
+  have : MulAction.IsPretransitive G (CategoryTheory.quotientContActionSwitch U).obj.V :=
+    CategoryTheory.pretransitive_uSwitch (A := Q0.obj)
+  let q : (CategoryTheory.quotientContActionSwitch U).obj.V :=
     (FintypeCat.uSwitchEquiv Q0.obj.V).symm (⟦1⟧ : G ⧸ U.toSubgroup)
   intro x
   obtain ⟨a, ha⟩ := MulAction.exists_smul_eq G q x
@@ -454,14 +454,14 @@ private theorem quotientContActionSwitch_fixed
 private theorem quotientContActionSwitch_not_fixed
     {G : Type uG} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [CompactSpace G] (U : OpenSubgroup G) {g : G} (hg : g ∉ U) :
-    let Q := quotientContAction U
-    let q : (quotientContActionSwitch U).obj.V :=
+    let Q := CategoryTheory.quotientContAction U
+    let q : (CategoryTheory.quotientContActionSwitch U).obj.V :=
       (FintypeCat.uSwitchEquiv Q.obj.V).symm (⟦1⟧ : G ⧸ U.toSubgroup)
     g • q ≠ q := by
   dsimp only
-  let Q0 := quotientContAction U
+  let Q0 := CategoryTheory.quotientContAction U
   let e := FintypeCat.uSwitchEquiv Q0.obj.V
-  let q : (quotientContActionSwitch U).obj.V := e.symm (⟦1⟧ : G ⧸ U.toSubgroup)
+  let q : (CategoryTheory.quotientContActionSwitch U).obj.V := e.symm (⟦1⟧ : G ⧸ U.toSubgroup)
   let : MulAction G (G ⧸ U.toSubgroup) := MulAction.quotient G U.toSubgroup
   have hmove : g • (⟦1⟧ : G ⧸ U.toSubgroup) ≠ ⟦1⟧ := by
     intro heq
@@ -558,10 +558,10 @@ private theorem essImage_iff_d_kernel_fixes
     {C : Type u} [Category.{v, u} C]
     {C' : Type u'} [Category.{v', u'} C']
     (F : C ⥤ FintypeCat.{w}) (F' : C' ⥤ FintypeCat.{w})
-    [IsGaloisCategory (setValuedFiberFunctor F)]
-    [IsGaloisCategory (setValuedFiberFunctor F')]
+    [CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F)]
+    [CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F')]
     (H : C ⥤ C') (t : H ⋙ F' ≅ F)
-    (d : GaloisFunctorData F F' H t)
+    (d : CategoryTheory.GaloisFunctorData F F' H t)
     (hd : Function.Surjective d.hom) (X' : C') :
     H.essImage X' ↔
       ∀ k : Aut F', k ∈ MonoidHom.ker d.hom.toMonoidHom →
@@ -576,11 +576,11 @@ private theorem terminalCoproduct_iff_dprime_fixes
     {C' : Type u'} [Category.{v', u'} C']
     {C'' : Type u''} [Category.{v'', u''} C'']
     (F' : C' ⥤ FintypeCat.{w}) (F'' : C'' ⥤ FintypeCat.{w})
-    [IsGaloisCategory (setValuedFiberFunctor F')]
-    [IsGaloisCategory (setValuedFiberFunctor F'')]
+    [CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F')]
+    [CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F'')]
     (H' : C' ⥤ C'') (t' : H' ⋙ F'' ≅ F')
-    (d' : GaloisFunctorData F' F'' H' t') (X' : C') :
-    IsFiniteCoproductOfTerminal (H'.obj X') ↔
+    (d' : CategoryTheory.GaloisFunctorData F' F'' H' t') (X' : C') :
+    CategoryTheory.IsFiniteCoproductOfTerminal (H'.obj X') ↔
       ∀ a : Aut F'', ∀ x : ((PreGaloisCategory.functorToContAction F').obj X').obj.V,
         d'.hom a • x = x := by
   classical
@@ -598,15 +598,15 @@ private theorem surjective_iff_fullyFaithful
     {C : Type u} [Category.{v, u} C]
     {C' : Type u'} [Category.{v', u'} C']
     (F : C ⥤ FintypeCat.{w}) (F' : C' ⥤ FintypeCat.{w})
-    [IsGaloisCategory (setValuedFiberFunctor F)]
-    [IsGaloisCategory (setValuedFiberFunctor F')]
+    [CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F)]
+    [CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F')]
     (H : C ⥤ C') (hH : exactFunctor C C' H) (t : H ⋙ F' ≅ F)
-    (d : GaloisFunctorData F F' H t) :
+    (d : CategoryTheory.GaloisFunctorData F F' H t) :
     Function.Surjective d.hom ↔ Nonempty H.FullyFaithful := by
   obtain ⟨_, _⟩ := exists_galoisCategory_fiberFunctor F
   obtain ⟨_, _⟩ := exists_galoisCategory_fiberFunctor F'
   let : PreservesFiniteLimits H := (exactFunctor_iff H).mp hH |>.1
-  exact (surjective_inducedHom_tfae F F' H hH t d (⊤_ C) (⊤_ C') terminalIsTerminal
+  exact (CategoryTheory.surjective_inducedHom_tfae F F' H hH t d (⊤_ C) (⊤_ C') terminalIsTerminal
     terminalIsTerminal (terminalIsTerminal.isTerminalObj H (⊤_ C))).out 1 2
 
 /-- If the essential image of `H` is cut out by triviality of the action of the image of `h'`,
@@ -615,9 +615,9 @@ image. -/
 private theorem ker_le_topologicalClosure_normalClosure_range
     {C : Type u} [Category.{v, u} C] {C' : Type u'} [Category.{v', u'} C']
     (F : C ⥤ FintypeCat.{w}) (F' : C' ⥤ FintypeCat.{w})
-    [IsGaloisCategory (setValuedFiberFunctor F)]
-    [IsGaloisCategory (setValuedFiberFunctor F')]
-    (H : C ⥤ C') (t : H ⋙ F' ≅ F) (d : GaloisFunctorData F F' H t)
+    [CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F)]
+    [CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F')]
+    (H : C ⥤ C') (t : H ⋙ F' ≅ F) (d : CategoryTheory.GaloisFunctorData F F' H t)
     (hsurj : Function.Surjective d.hom)
     {G'' : Type*} [Group G''] [TopologicalSpace G''] [IsTopologicalGroup G'']
     (h' : G'' →ₜ* Aut F')
@@ -637,14 +637,14 @@ private theorem ker_le_topologicalClosure_normalClosure_range
   obtain ⟨U, hNU, hkU⟩ := openSubgroup_separates_closedSubgroup L hkn
   have hrangeN (a : G'') : h' a ∈ N :=
     Subgroup.le_topologicalClosure _ (Subgroup.subset_normalClosure ⟨a, rfl⟩)
-  let Q := quotientContActionSwitch U
+  let Q := CategoryTheory.quotientContActionSwitch U
   obtain ⟨X', ⟨e⟩⟩ := Functor.EssSurj.mem_essImage B Q
   have hQfix (a : G'') : ∀ x : Q.obj.V, h' a • x = x :=
     quotientContActionSwitch_fixed U hNU (g := h' a) (hrangeN a)
   obtain ⟨Y, ⟨eY⟩⟩ := (essImage_iff_res_essImage F F' H t d X').mp
     ((hP X').mpr ((fixes_iff_of_iso h' e).mpr hQfix))
   have hQker := (contAction_res_essImage_iff_kernel_fixes d.hom hsurj Q).mp ⟨Y, ⟨eY ≪≫ e⟩⟩
-  let Q0 := quotientContAction U
+  let Q0 := CategoryTheory.quotientContAction U
   let q : Q.obj.V := (FintypeCat.uSwitchEquiv Q0.obj.V).symm (⟦1⟧ : Aut F' ⧸ U.toSubgroup)
   have hnot : k • q ≠ q := by
     simpa [q] using quotientContActionSwitch_not_fixed U hkU (g := k)
@@ -658,22 +658,22 @@ private theorem isExactSequence_of_essImage_iff
     {C'' : Type u''} [Category.{v''} C'']
     (F : C ⥤ FintypeCat.{w}) (F' : C' ⥤ FintypeCat.{w})
     (F'' : C'' ⥤ FintypeCat.{w})
-    [IsGaloisCategory (setValuedFiberFunctor F)]
-    [IsGaloisCategory (setValuedFiberFunctor F')]
-    [IsGaloisCategory (setValuedFiberFunctor F'')]
+    [CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F)]
+    [CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F')]
+    [CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F'')]
     (H : C ⥤ C') (H' : C' ⥤ C'')
     (t : H ⋙ F' ≅ F) (t' : H' ⋙ F'' ≅ F')
-    (d : GaloisFunctorData F F' H t)
-    (d' : GaloisFunctorData F' F'' H' t')
+    (d : CategoryTheory.GaloisFunctorData F F' H t)
+    (d' : CategoryTheory.GaloisFunctorData F' F'' H' t')
     (hsurj : Function.Surjective d.hom)
-    (hcrit : ∀ X' : C', H.essImage X' ↔ IsFiniteCoproductOfTerminal (H'.obj X')) :
+    (hcrit : ∀ X' : C', H.essImage X' ↔ CategoryTheory.IsFiniteCoproductOfTerminal (H'.obj X')) :
     IsExactSequence d'.hom d.hom := by
   classical
   obtain ⟨_, _⟩ := exists_galoisCategory_fiberFunctor F
   obtain ⟨_, _⟩ := exists_galoisCategory_fiberFunctor F'
   obtain ⟨_, _⟩ := exists_galoisCategory_fiberFunctor F''
   have hcomp : d.hom.toMonoidHom.comp d'.hom.toMonoidHom = 1 :=
-    (comp_hom_eq_one_iff_forall_isFiniteCoproductOfTerminal F F' F'' H H' t t' d d').mpr
+    (CategoryTheory.comp_hom_eq_one_iff_forall_isFiniteCoproductOfTerminal F F' F'' H H' t t' d d').mpr
       fun X => (hcrit (H.obj X)).mp ⟨X, ⟨Iso.refl _⟩⟩
   have hkerClosed : IsClosed (MonoidHom.ker d.hom.toMonoidHom : Set (Aut F')) := by
     change IsClosed {g : Aut F' | d.hom.toMonoidHom g = 1}
@@ -696,9 +696,9 @@ image of `H` lies in the essential image of `H`. -/
 private theorem essImage_of_epi
     {C : Type u} [Category.{v, u} C] {C' : Type u'} [Category.{v', u'} C']
     (F : C ⥤ FintypeCat.{w}) (F' : C' ⥤ FintypeCat.{w})
-    [IsGaloisCategory (setValuedFiberFunctor F)]
-    [IsGaloisCategory (setValuedFiberFunctor F')]
-    (H : C ⥤ C') (t : H ⋙ F' ≅ F) (d : GaloisFunctorData F F' H t)
+    [CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F)]
+    [CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F')]
+    (H : C ⥤ C') (t : H ⋙ F' ≅ F) (d : CategoryTheory.GaloisFunctorData F F' H t)
     (hsurj : Function.Surjective d.hom) {X : C} {X' : C'} (f : H.obj X ⟶ X') [Epi f] :
     H.essImage X' := by
   classical
@@ -728,22 +728,22 @@ theorem galoisExact_iff_categorical_conditions
     {C'' : Type u''} [Category.{v''} C'']
     (F : C ⥤ FintypeCat.{w}) (F' : C' ⥤ FintypeCat.{w})
     (F'' : C'' ⥤ FintypeCat.{w})
-    [IsGaloisCategory (setValuedFiberFunctor F)]
-    [IsGaloisCategory (setValuedFiberFunctor F')]
-    [IsGaloisCategory (setValuedFiberFunctor F'')]
+    [CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F)]
+    [CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F')]
+    [CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F'')]
     (H : C ⥤ C') (H' : C' ⥤ C'')
     (_hH : exactFunctor C C' H) (_hH' : exactFunctor C' C'' H')
     (t : H ⋙ F' ≅ F) (t' : H' ⋙ F'' ≅ F')
-    (d : GaloisFunctorData F F' H t)
-    (d' : GaloisFunctorData F' F'' H' t') :
+    (d : CategoryTheory.GaloisFunctorData F F' H t)
+    (d' : CategoryTheory.GaloisFunctorData F' F'' H' t') :
     List.TFAE
       [ IsExactSequence d'.hom d.hom,
         Nonempty H.FullyFaithful ∧
           ∀ X' : C',
-            (H.essImage X' ↔ IsFiniteCoproductOfTerminal (H'.obj X')),
+            (H.essImage X' ↔ CategoryTheory.IsFiniteCoproductOfTerminal (H'.obj X')),
         Nonempty H.FullyFaithful ∧
-          (∀ X : C, IsFiniteCoproductOfTerminal ((H ⋙ H').obj X)) ∧
-          (∀ X' : C', IsFiniteCoproductOfTerminal (H'.obj X') →
+          (∀ X : C, CategoryTheory.IsFiniteCoproductOfTerminal ((H ⋙ H').obj X)) ∧
+          (∀ X' : C', CategoryTheory.IsFiniteCoproductOfTerminal (H'.obj X') →
             ∃ (X : C) (f : H.obj X ⟶ X'), Epi f) ] := by
   classical
   obtain ⟨_, _⟩ := exists_galoisCategory_fiberFunctor F
@@ -764,7 +764,7 @@ theorem galoisExact_iff_categorical_conditions
         essImage_iff_d_kernel_fixes F F' H t d hsurj X'
       _ ↔ ∀ a : Aut F'', ∀ x : (B.obj X').obj.V, d'.hom a • x = x :=
         kernel_fixes_iff_range_fixes d'.hom d.hom hcomp hker (B.obj X')
-      _ ↔ IsFiniteCoproductOfTerminal (H'.obj X') :=
+      _ ↔ CategoryTheory.IsFiniteCoproductOfTerminal (H'.obj X') :=
         (terminalCoproduct_iff_dprime_fixes F' F'' H' t' d' X').symm
   tfae_have h21 : 2 → 1 := fun ⟨hff, hcrit⟩ =>
     isExactSequence_of_essImage_iff F F' F'' H H' t t' d d' (hsff.mpr hff) hcrit
@@ -801,23 +801,23 @@ theorem galoisExact_iff_categorical_conditions_of_fiberIso
     {C'' : Type u''} [Category.{v''} C'']
     (F : C ⥤ FintypeCat.{w}) (F' : C' ⥤ FintypeCat.{w})
     (F'' : C'' ⥤ FintypeCat.{w})
-    [IsGaloisCategory (setValuedFiberFunctor F)]
-    [IsGaloisCategory (setValuedFiberFunctor F')]
-    [IsGaloisCategory (setValuedFiberFunctor F'')]
+    [CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F)]
+    [CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F')]
+    [CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F'')]
     (H : C ⥤ C') (H' : C' ⥤ C'')
     (hH : exactFunctor C C' H) (hH' : exactFunctor C' C'' H')
     (t : H ⋙ F' ≅ F) (t' : H' ⋙ F'' ≅ F') :
     List.TFAE
-      [ IsExactSequence (galoisFunctorDataOfFiberIso F' F'' H' t').hom
-          (galoisFunctorDataOfFiberIso F F' H t).hom,
+      [ IsExactSequence (CategoryTheory.galoisFunctorDataOfFiberIso F' F'' H' t').hom
+          (CategoryTheory.galoisFunctorDataOfFiberIso F F' H t).hom,
         Nonempty H.FullyFaithful ∧
           ∀ X' : C',
-            (H.essImage X' ↔ IsFiniteCoproductOfTerminal (H'.obj X')),
+            (H.essImage X' ↔ CategoryTheory.IsFiniteCoproductOfTerminal (H'.obj X')),
         Nonempty H.FullyFaithful ∧
-          (∀ X : C, IsFiniteCoproductOfTerminal ((H ⋙ H').obj X)) ∧
-          (∀ X' : C', IsFiniteCoproductOfTerminal (H'.obj X') →
+          (∀ X : C, CategoryTheory.IsFiniteCoproductOfTerminal ((H ⋙ H').obj X)) ∧
+          (∀ X' : C', CategoryTheory.IsFiniteCoproductOfTerminal (H'.obj X') →
             ∃ (X : C) (f : H.obj X ⟶ X'), Epi f) ] :=
   galoisExact_iff_categorical_conditions F F' F'' H H' hH hH' t t'
-    (galoisFunctorDataOfFiberIso F F' H t) (galoisFunctorDataOfFiberIso F' F'' H' t')
+    (CategoryTheory.galoisFunctorDataOfFiberIso F F' H t) (CategoryTheory.galoisFunctorDataOfFiberIso F' F'' H' t')
 
 end Stacks.FundamentalGroup

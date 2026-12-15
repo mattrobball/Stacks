@@ -185,15 +185,17 @@ are the arrows inverted by the forgetful functor to the derived category of shea
 * [Stacks Project, Tag 07RB](https://stacks.math.columbia.edu/tag/07RB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w t a m v u
 
 /-! ### An adjunction with invertible unit and conservative right adjoint -/
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- **An adjunction whose unit is invertible and whose right adjoint reflects isomorphisms is an
 equivalence.** The triangle identity `η_{G Y} ≫ G(ε_Y) = 𝟙` exhibits `G(ε_Y)` as the inverse of
@@ -226,6 +228,7 @@ theorem isEquivalence_of_isIso_unit_of_reflects_isIso {D : Type u} [Category.{v}
 end CategoryTheory.Adjunction
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -403,7 +406,7 @@ theorem isEquivalence_of_isIso_unit_derivedRestriction
     (adj : T ⊣ derivedRestriction.{t, a, m} φ hφ)
     (hu : ∀ X : derivedCategory.{t, a, m} A, IsIso (adj.unit.app X)) :
     T.IsEquivalence :=
-  Adjunction.isEquivalence_of_isIso_unit_of_reflects_isIso adj hu
+  CategoryTheory.Adjunction.isEquivalence_of_isIso_unit_of_reflects_isIso adj hu
     fun _ _ g hg => isIso_of_isIso_derivedRestriction_map.{w} φ hφ g hg
 
 end Conservative
@@ -542,3 +545,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

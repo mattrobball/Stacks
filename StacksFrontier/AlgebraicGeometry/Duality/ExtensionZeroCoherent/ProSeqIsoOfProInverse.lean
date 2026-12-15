@@ -18,9 +18,10 @@ interleaving the maps `φ` and `s` along a strictly increasing sequence of indic
 * `CategoryTheory.ProSeq.isoOfProInverse`: the isomorphism of pro-objects.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite InverseSequence
+open _root_.CategoryTheory Opposite InverseSequence
 
 universe v u
 
@@ -137,3 +138,4 @@ lemma proInverse_of_natIso {A' B' : ℕᵒᵖ ⥤ 𝒟} (α' : A' ⟶ B') (eA : 
 end CategoryTheory.ProSeq
 
 end
+end Stacks

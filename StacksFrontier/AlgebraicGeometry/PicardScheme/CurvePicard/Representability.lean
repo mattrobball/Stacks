@@ -34,27 +34,27 @@ universe u
 
 namespace Stacks.PicardFunctor
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
-  [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+  [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
   [Smooth (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
-  [IsProjectiveVariety k (B.inclusion.map f)]
+  [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
 
 include hk in
 /-- **A scheme of finite type over `k` lies in the site.** -/
 theorem contains_of_isProper {Y : Scheme.{u}} (g : Y ⟶ Spec (.of k)) [IsProper g] :
     B.Contains Y :=
-  lt_of_le_of_lt (Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact g) hk
+  lt_of_le_of_lt (AlgebraicGeometry.Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact g) hk
 
-omit [GeometricallyIrreducible (B.inclusion.map f)]
-  [IsProjectiveVariety k (B.inclusion.map f)] in
+omit [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
+  [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)] in
 /-- **The degree-`g` Hilbert scheme of the curve, as an object of the site, with its universal
 property** ([Stacks, Tag 0B9I]). -/
-theorem exists_hilbertScheme : ∃ (H : BigFppfOver B (Spec (.of k)) hk),
+theorem exists_hilbertScheme : ∃ (H : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk),
     Nonempty (Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk (B.inclusion.map f))
-      (Over.mk (B.inclusion.map H.hom)) (genus (B.inclusion.map f))) := by
+      (Over.mk (B.inclusion.map H.hom)) (AlgebraicGeometry.genus (B.inclusion.map f))) := by
   obtain ⟨⟨H₀, hH₀⟩⟩ := Stacks.Hilbert.nonempty_representsHilbertFunctorOfRank_of_isCurve k
-    (B.inclusion.map f) (genus (B.inclusion.map f))
+    (B.inclusion.map f) (AlgebraicGeometry.genus (B.inclusion.map f))
   have : IsProper H₀.hom := (Stacks.Hilbert.smoothOfRelativeDimension_and_isProper_of_isCurve k
     (B.inclusion.map f) _ H₀ hH₀).2
   exact ⟨Over.mk (ObjectProperty.homMk (X := B.obj (contains_of_isProper B hk H₀.hom))
@@ -63,9 +63,9 @@ theorem exists_hilbertScheme : ∃ (H : BigFppfOver B (Spec (.of k)) hk),
 /-- The base change `X_k = X ×_k k` of the curve to the base object of the site. -/
 abbrev baseCurve : Scheme.{u} := baseChange B hX hk f (baseObj B hk)
 
-omit [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+omit [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
   [Smooth (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
-  [IsProjectiveVariety k (B.inclusion.map f)] in
+  [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)] in
 /-- The first projection `X ×_k k ⟶ X` of the base change of the curve along the identity of
 `Spec k` is an isomorphism. -/
 theorem isIso_baseCurve_fst : IsIso (pullback.fst (B.inclusion.map f)
@@ -73,17 +73,17 @@ theorem isIso_baseCurve_fst : IsIso (pullback.fst (B.inclusion.map f)
   change IsIso (pullback.fst (B.inclusion.map f) (𝟙 _))
   infer_instance
 
-omit [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+omit [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
   [Smooth (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
-  [IsProjectiveVariety k (B.inclusion.map f)] in
+  [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)] in
 /-- The base change `X ×_k k` has the same size as the curve `X`. -/
-theorem size_baseCurve : (baseCurve B hX hk f).size = X.size :=
+theorem size_baseCurve : (AlgebraicGeometry.Scheme.size (baseCurve B hX hk f)) = (AlgebraicGeometry.Scheme.size X) :=
   have := isIso_baseCurve_fst B hX hk f
-  Scheme.size_congr (asIso (pullback.fst (B.inclusion.map f) (B.inclusion.map (baseObj B hk).hom)))
+  AlgebraicGeometry.Scheme.size_congr (asIso (pullback.fst (B.inclusion.map f) (B.inclusion.map (baseObj B hk).hom)))
 
-omit [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+omit [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
   [Smooth (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
-  [IsProjectiveVariety k (B.inclusion.map f)] in
+  [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)] in
 /-- The base change `X ×_k k` is the pullback of the structure morphism `X ⟶ Spec k` along the
 morphism `Spec k ⟶ Spec k` induced by `algebraMap k k`. -/
 theorem isPullback_baseCurve : IsPullback
@@ -97,28 +97,28 @@ theorem isPullback_baseCurve : IsPullback
   rw [h]
   exact IsPullback.of_hasPullback _ _
 
-omit [IsCurve k (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
-  [IsProjectiveVariety k (B.inclusion.map f)] in
+omit [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
+  [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)] in
 /-- The base change `X ×_k k` of the curve is an integral scheme. -/
-theorem isIntegral_baseCurve : IsIntegral (baseCurve B hX hk f) :=
+theorem isIntegral_baseCurve : AlgebraicGeometry.IsIntegral (baseCurve B hX hk f) :=
   Stacks.AbelMap.isIntegral_of_isPullback (K := k) (B.inclusion.map f) _ _
     (isPullback_baseCurve B hX hk f)
 
-omit [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
-  [IsProper (B.inclusion.map f)] [IsProjectiveVariety k (B.inclusion.map f)] in
+omit [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
+  [IsProper (B.inclusion.map f)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)] in
 /-- The base change `X ×_k k` of the curve is locally Noetherian. -/
 theorem isLocallyNoetherian_baseCurve : IsLocallyNoetherian (baseCurve B hX hk f) := by
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B _ hk).obj (baseObj B hk)) :=
+  have : IsLocallyNoetherian ((AlgebraicGeometry.BigFppfOver.toScheme B _ hk).obj (baseObj B hk)) :=
     inferInstanceAs (IsLocallyNoetherian (Spec (.of k)))
   exact LocallyOfFiniteType.isLocallyNoetherian (baseChangeProj B hX hk f (baseObj B hk))
 
-omit [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
-  [IsProper (B.inclusion.map f)] [IsProjectiveVariety k (B.inclusion.map f)] in
+omit [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
+  [IsProper (B.inclusion.map f)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)] in
 /-- The base change `X ×_k k` of the curve is a normal scheme. -/
-theorem isNormal_baseCurve : IsNormal (baseCurve B hX hk f) :=
-  have : IsNormal ((BigFppfOver.toScheme B _ hk).obj (baseObj B hk)) :=
-    isNormal_spec_of_isNormalRing (R := k) (IsNormalRing.of_isIntegrallyClosed k)
-  isNormal_of_smooth (baseChangeProj B hX hk f (baseObj B hk))
+theorem isNormal_baseCurve : AlgebraicGeometry.IsNormal (baseCurve B hX hk f) :=
+  have : AlgebraicGeometry.IsNormal ((AlgebraicGeometry.BigFppfOver.toScheme B _ hk).obj (baseObj B hk)) :=
+    AlgebraicGeometry.isNormal_spec_of_isNormalRing (R := k) (IsNormalRing.of_isIntegrallyClosed k)
+  AlgebraicGeometry.isNormal_of_smooth (baseChangeProj B hX hk f (baseObj B hk))
 
 variable (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 _)
 
@@ -127,7 +127,7 @@ include σ hσ in
 /-- **The `k`-points of the Picard functor of the curve are bounded below the cutoff.** -/
 theorem mk_picardFunctor_baseObj_le :
     #((picardFunctor B hX hk f).obj (op (baseObj B hk))) ≤
-      Cardinal.lift.{u + 1} ((2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ X.size) := by
+      Cardinal.lift.{u + 1} ((2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ (AlgebraicGeometry.Scheme.size X)) := by
   have := isIntegral_baseCurve B hX hk f
   have := isLocallyNoetherian_baseCurve B hX hk f
   have := isNormal_baseCurve B hX hk f
@@ -138,7 +138,7 @@ theorem mk_picardFunctor_baseObj_le :
 
 /-- The open of a test scheme over which a point of the Picard functor of the curve is
 normalized. -/
-def curveNormalizedLocus (T : BigFppfOver B (Spec (.of k)) hk)
+def curveNormalizedLocus (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     (ξ : (picardFunctor B hX hk f).obj (op T)) : T.left.obj.Opens :=
   haveI := isSeparated_of_isCurve B hX hk f
   haveI := isNoetherian_of_isCurve B hX hk f
@@ -151,8 +151,8 @@ include σ hσ in
 `Pic_{X/k}` is, near every point of its base, translated into the normalized subfunctor by a
 `k`-rational point, then `Pic_{X/k}` is representable. -/
 theorem isRepresentable_picardFunctor_of_translates
-    (htrans : ∀ (T : BigFppfOver B (Spec (.of k)) hk)
-      (ξ : (picardFunctor B hX hk f).obj (op T)) (t : (BigFppfOver.toScheme B _ hk).obj T),
+    (htrans : ∀ (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
+      (ξ : (picardFunctor B hX hk f).obj (op T)) (t : (AlgebraicGeometry.BigFppfOver.toScheme B _ hk).obj T),
       ∃ g, t ∈ curveNormalizedLocus B hX hk f σ hσ T ((translate B hX hk f g).hom.app (op T) ξ)) :
     (picardFunctor B hX hk f).IsRepresentable := by
   have := isSeparated_of_isCurve B hX hk f
@@ -160,8 +160,8 @@ theorem isRepresentable_picardFunctor_of_translates
   obtain ⟨H, ⟨hH⟩⟩ := exists_hilbertScheme B hX hk f
   let W := normalizedHilbertOpen B hX hk f σ hσ H hH
   let c : Cardinal.{u} :=
-    max ((2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ X.size)
-      ((BigFppfOver.toScheme B _ hk).obj W).size
+    max ((2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ (AlgebraicGeometry.Scheme.size X))
+      (AlgebraicGeometry.Scheme.size ((AlgebraicGeometry.BigFppfOver.toScheme B _ hk).obj W))
   have hc : c < B.cutoff := max_lt (B.cutoff_isStrongPrelimit (B.cutoff_isStrongPrelimit hX))
     W.left.property
   exact isRepresentable_picardFunctor_of_normalized B hX hk f σ hσ
@@ -179,15 +179,15 @@ def TwistToNormalized : Prop :=
       (Spec.map (CommRingCat.ofHom (algebraMap k K))) →
     ∀ (L : X'.Modules), Stacks.Ample.IsInvertibleModule X' L →
       ∃ L₀ : X.Modules, Stacks.Ample.IsInvertibleModule X L₀ ∧
-        Module.finrank K (cohomologyOverField K f' (baseChangeTwist p L L₀) 0) = 1 ∧
-        Module.finrank K (cohomologyOverField K f' (baseChangeTwist p L L₀) 1) = 0
+        Module.finrank K (AlgebraicGeometry.cohomologyOverField K f' (AlgebraicGeometry.baseChangeTwist p L L₀) 0) = 1 ∧
+        Module.finrank K (AlgebraicGeometry.cohomologyOverField K f' (AlgebraicGeometry.baseChangeTwist p L L₀) 1) = 0
 
-omit [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+omit [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
   [Smooth (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
-  [IsProjectiveVariety k (B.inclusion.map f)] in
+  [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)] in
 /-- Translation by the class of a point `x₀` of `Pic(X_k)` sends the class of `x ∈ Pic(X_T)` to
 the class of the sum of `x` and the pullback of `x₀`. -/
-theorem translate_toPicardFunctorHom (T : BigFppfOver B (Spec (.of k)) hk)
+theorem translate_toPicardFunctorHom (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     (x₀ : picardAt B hX hk f (baseObj B hk)) (x : picardAt B hX hk f T) :
     (translate B hX hk f (toPicardFunctorHom B hX hk f (baseObj B hk) x₀)).hom.app (op T)
       (toPicardFunctorHom B hX hk f T x) =
@@ -196,13 +196,13 @@ theorem translate_toPicardFunctorHom (T : BigFppfOver B (Spec (.of k)) hk)
   congr 1
   exact (toPicardFunctor_app_naturality B hX hk f (toBaseObj B hk T) x₀).symm
 
-omit [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+omit [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
   [Smooth (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
-  [IsProjectiveVariety k (B.inclusion.map f)] in
+  [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)] in
 /-- The restriction to the fibre of `X_T` at `t` of the pullback to `T` of the class of `L₀`
 on `X_k` is the class of the pullback of `L₀` to that fibre. -/
-theorem schemePullbackClass_fiberι_picardMap (T : BigFppfOver B (Spec (.of k)) hk)
-    (t : (BigFppfOver.toScheme B _ hk).obj T) (L₀ : X.Modules)
+theorem schemePullbackClass_fiberι_picardMap (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
+    (t : (AlgebraicGeometry.BigFppfOver.toScheme B _ hk).obj T) (L₀ : X.Modules)
     (hL₀q : Stacks.Ample.IsInvertibleModule _ ((Scheme.Modules.pullback
       (pullback.fst (B.inclusion.map f) (B.inclusion.map (baseObj B hk).hom))).obj L₀))
     (hpL₀ : Stacks.SheafOfModules.IsInvertible ((baseChangeProj B hX hk f T).fiber t).presheaf
@@ -237,12 +237,12 @@ theorem schemePullbackClass_fiberι_picardMap (T : BigFppfOver B (Spec (.of k)) 
     (Scheme.Modules.pullbackComp g q).app L₀ ≪≫ (Scheme.Modules.pullbackCongr hpq).app L₀
   exact e₁ ≪≫ e₂
 
-omit [GeometricallyIrreducible (B.inclusion.map f)] [IsProper (B.inclusion.map f)] in
+omit [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)] [IsProper (B.inclusion.map f)] in
 include σ hσ in
 /-- The fibre ranks at `t` of the class of `y ∈ Pic(X_T)` are the cohomology dimensions of any
 invertible module representing its restriction to the fibre at `t`. -/
-theorem fibreRank_eq_finrank_of_schemePullbackClass_eq (T : BigFppfOver B (Spec (.of k)) hk)
-    (t : (BigFppfOver.toScheme B _ hk).obj T) {y : picardAt B hX hk f T}
+theorem fibreRank_eq_finrank_of_schemePullbackClass_eq (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
+    (t : (AlgebraicGeometry.BigFppfOver.toScheme B _ hk).obj T) {y : picardAt B hX hk f T}
     {M : ((baseChangeProj B hX hk f T).fiber t).Modules}
     (hM : Stacks.SheafOfModules.IsInvertible ((baseChangeProj B hX hk f T).fiber t).presheaf
       (Stacks.RingedSpace.structureIsSheaf ((baseChangeProj B hX hk f T).fiber t).toRingedSpace) M)
@@ -251,7 +251,7 @@ theorem fibreRank_eq_finrank_of_schemePullbackClass_eq (T : BigFppfOver B (Spec 
     fibreRank B hX hk f σ hσ (isIso_c_of_isCurve B hX hk f σ hσ) T
       (toPicardFunctorHom B hX hk f T y) t n =
       Module.finrank ((B.inclusion.obj T.left).residueField t)
-        (cohomologyOverField ((B.inclusion.obj T.left).residueField t)
+        (AlgebraicGeometry.cohomologyOverField ((B.inclusion.obj T.left).residueField t)
           ((baseChangeProj B hX hk f T).fiberToSpecResidueField t) M n) := by
   rw [fibreRank_eq, classFibreRank_eq_fibre]
   have h' : Stacks.Picard.schemePullbackClass
@@ -261,14 +261,14 @@ theorem fibreRank_eq_finrank_of_schemePullbackClass_eq (T : BigFppfOver B (Spec 
   exact LinearEquiv.finrank_eq (Stacks.FibreCohomology.cohomologyOverFieldMapIso _ _
     (nonempty_rep_picardClass_iso _ _).some n).toLinearEquiv
 
-omit [GeometricallyIrreducible (B.inclusion.map f)] in
+omit [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)] in
 include σ hσ in
 /-- **[Stacks, Tag 0B9Y] gives the translation property of the proof of [Stacks, Tag 0B9Z]**:
 near every point of its base, every point of `Pic_{X/k}` is translated into the normalized
 subfunctor by a `k`-rational point. -/
 theorem exists_translate_mem_curveNormalizedLocus (htw : TwistToNormalized B hX hk f)
-    (T : BigFppfOver B (Spec (.of k)) hk) (ξ : (picardFunctor B hX hk f).obj (op T))
-    (t : (BigFppfOver.toScheme B _ hk).obj T) :
+    (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) (ξ : (picardFunctor B hX hk f).obj (op T))
+    (t : (AlgebraicGeometry.BigFppfOver.toScheme B _ hk).obj T) :
     ∃ g, t ∈ curveNormalizedLocus B hX hk f σ hσ T ((translate B hX hk f g).hom.app (op T) ξ) := by
   have := isSeparated_of_isCurve B hX hk f
   have := isNoetherian_of_isCurve B hX hk f
@@ -298,12 +298,12 @@ theorem exists_translate_mem_curveNormalizedLocus (htw : TwistToNormalized B hX 
       (Stacks.RingedSpace.structureIsSheaf (fT.fiber t).toRingedSpace) L :=
     (Stacks.Picard.picardRepresentative _ _).property
   have hTw : Stacks.SheafOfModules.IsInvertible (fT.fiber t).presheaf
-      (Stacks.RingedSpace.structureIsSheaf (fT.fiber t).toRingedSpace) (baseChangeTwist p L L₀) :=
+      (Stacks.RingedSpace.structureIsSheaf (fT.fiber t).toRingedSpace) (AlgebraicGeometry.baseChangeTwist p L L₀) :=
     @Stacks.SheafOfModules.isInvertible_tensorSheaf _ _ _ (fT.fiber t).presheaf
       (Stacks.RingedSpace.structureIsSheaf (fT.fiber t).toRingedSpace) _ _ _ _ hLinv hpL₀
   have hcls : Stacks.Picard.schemePullbackClass (fT.fiberι t)
       (picardMap B hX hk f (toBaseObj B hk T) x₀ + x) =
-      Stacks.SheafOfModules.picardClass _ _ (baseChangeTwist p L L₀) hTw := by
+      Stacks.SheafOfModules.picardClass _ _ (AlgebraicGeometry.baseChangeTwist p L L₀) hTw := by
     rw [Stacks.Picard.schemePullbackClass_add, add_comm]
     have hB : Stacks.Picard.schemePullbackClass (fT.fiberι t) x =
         Stacks.SheafOfModules.picardClass _ _ L hLinv :=

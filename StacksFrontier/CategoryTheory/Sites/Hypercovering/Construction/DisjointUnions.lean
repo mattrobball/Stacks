@@ -158,7 +158,7 @@ lemma isHypercovering_whiskerLift (P : ObjectProperty (FormalCoproduct.{w} (Over
     let : ∀ (F : SimplicialObject.Truncated P.FullSubcategory n),
         L.HasPointwiseRightKanExtension F := by
       intro F
-      let h := hasPointwiseRightKanExtension_of_hasBinaryProducts_or_hasFiniteConnectedLimits
+      let h := SimplicialObject.Truncated.hasPointwiseRightKanExtension_of_hasBinaryProducts_or_hasFiniteConnectedLimits
         (C := P.FullSubcategory)
       rcases n with _ | n
       · exact h.1 (by infer_instance) F

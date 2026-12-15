@@ -155,17 +155,19 @@ covering set sits.
 * [Stacks Project, Tag 07UK](https://stacks.math.columbia.edu/tag/07UK)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-! ### Charts on which a sheaf of ideals is the whole structure sheaf -/
@@ -203,7 +205,7 @@ theorem unitIdealSieve_mem_topology (I : IdealSheaves B S hS X.obj X.property)
       (fun w ↦ (BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj (V w)))
       (fun w ↦ (BigFppfOver.toScheme B S hS).map
         ((SmallEtale.toOver B S hS X.obj).map (g w))) ∈
-      Scheme.etalePrecoverage.coverings
+      AlgebraicGeometry.Scheme.etalePrecoverage.coverings
         ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj W)) := by
     refine Scheme.ofArrows_mem_etalePrecoverage_iff.2
       ⟨fun x ↦ ?_, fun w ↦ etale_toScheme_toOver_map B S hS X.obj (g w)⟩
@@ -593,15 +595,15 @@ quasi-coherence; it is folded into the tagged
 `AlgebraicGeometry.Space.canonicalMapToHomRestrict_bijective` of
 `StacksFrontier/AlgebraicGeometry/Spaces/CoherentHomColimitBijective.lean`. -/
 theorem exists_idealPowModuleHomOfLE_comp_eq_zero
-    (hTop : B.Contains (⊤_ Scheme.{u})) (hN : IsNoetherian B S hS hTop X.obj)
-    (I : IdealSheaves B S hS X.obj X.property) (hI : I.toSheafOfModules.IsQuasicoherentOnSite)
+    (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hN : IsNoetherian B S hS hTop X.obj)
+    (I : IdealSheaves B S hS X.obj X.property) (hI : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules))
     (n : ℕ) (M N : Modules.{u, u} B S hS X.obj X.property)
     (hM : IsCoherent B S hS X.obj X.property M) (hNc : IsCoherent B S hS X.obj X.property N)
     (φ : idealPowModule I n M ⟶ N)
     (hφ : ∀ W : SmallEtale B S hS X.obj, I.obj (op W) = ⊤ → φ.val.app (op W) = 0) :
     ∃ k : ℕ, idealPowModuleHomOfLE I M (Nat.le_add_left n k) ≫ φ = 0 := by
   have _ : Fact (HasEtaleLocalProperty B S hS X.obj
-    (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨hN.2.2⟩
+    (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hN.2.2⟩
   have hAc : IsCoherent B S hS X.obj X.property (idealPowModule I n M) := by
     have h := isCoherent_idealPowerMultiple B S hS X.obj X.property I hI M hM n
     rwa [idealPowerMultiple_eq_idealPowSubmodule] at h
@@ -632,3 +634,4 @@ end AlgebraicGeometry.Space
 
 
 end
+end Stacks

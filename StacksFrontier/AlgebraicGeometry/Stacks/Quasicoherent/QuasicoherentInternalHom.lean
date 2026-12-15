@@ -51,7 +51,8 @@ canonical coherator `AlgebraicGeometry.Stack.AlgebraicStacks.coheratorAdjunction
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u w
 
@@ -159,3 +160,4 @@ def quasicoherentHomEquiv (F G : Stack.fppfModules B S hS 𝒳)
   quasicoherentHomOfEquiv B S hS (coheratorAdjunction B S hS 𝒳) F G H
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

@@ -45,9 +45,10 @@ transport along the equality of points is needed.
 * [Stacks Project, Tag 0B1J](https://stacks.math.columbia.edu/tag/0B1J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -97,7 +98,7 @@ public theorem map_stalkMap_localIdealAt_le (f : X ⟶ S) {c ξ : X}
   have hrange : Set.range (J.subschemeι ≫ f).base ⊆ closure ({f.base ξ} : Set S) := by
     rintro _ ⟨w, rfl⟩
     exact himg ⟨J.subschemeι.base w, by rw [← hrangeJ]; exact ⟨w, rfl⟩, rfl⟩
-  have : IsIntegral J.subscheme := Stacks.Chow.isIntegral_integralComponentAt c
+  have : AlgebraicGeometry.IsIntegral J.subscheme := Stacks.Chow.isIntegral_integralComponentAt c
   have hker : I.subschemeι.ker ≤ (J.subschemeι ≫ f).ker := by
     rw [Scheme.IdealSheafData.ker_subschemeι,
       Scheme.Hom.ker_eq_vanishingIdeal_closure_range (J.subschemeι ≫ f),
@@ -121,3 +122,4 @@ public theorem map_stalkMap_localIdealAt_le (f : X ⟶ S) {c ξ : X}
 end AlgebraicGeometry.TorFormula
 
 end
+end Stacks

@@ -60,9 +60,10 @@ which the library has for a spectrum; in [Stacks, Tag 089J] the base is `Spec A`
 * [Stacks Project, Tag 089J](https://stacks.math.columbia.edu/tag/089J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -288,3 +289,4 @@ theorem isProper_and_isHQuasiProjective_chowCoverHom (X : AlgebraicSpaces B (Spe
 end AlgebraicGeometry.Space
 
 end
+end Stacks

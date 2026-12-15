@@ -99,15 +99,15 @@ omit [GradedRing 𝒮] in
 /-- The degree-`i` piece of the twist `𝒮(n)` is the homogeneous piece `𝒮 k`, for `i + n = k`. -/
 public theorem mem_twistGradingAddSubgroup_iff {n i : ℤ} {k : ℕ} (h : i + n = (k : ℤ)) {x : S} :
     x ∈ twistGradingAddSubgroup 𝒮 n i ↔ x ∈ 𝒮 k := by
-  have h1 : x ∈ twistGradingAddSubgroup 𝒮 n i ↔ x ∈ twistGrading (S := S) 𝒮 n i := Iff.rfl
-  rw [h1, twistGrading_apply, h, integerGrading_natCast, mem_homogeneousSubmodule]
+  have h1 : x ∈ twistGradingAddSubgroup 𝒮 n i ↔ x ∈ ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 n i := Iff.rfl
+  rw [h1, ProjectiveSpectrum.Proj.twistGrading_apply, h, ProjectiveSpectrum.Proj.integerGrading_natCast, ProjectiveSpectrum.Proj.mem_homogeneousSubmodule]
 
 omit [GradedRing 𝒮] in
 /-- In a degree `i` with `i + n < 0` the twist `𝒮(n)` vanishes. -/
 public theorem eq_zero_of_mem_twistGradingAddSubgroup {n i : ℤ} (h : i + n < 0) {x : S}
     (hx : x ∈ twistGradingAddSubgroup 𝒮 n i) : x = 0 := by
-  have h1 : x ∈ twistGrading (S := S) 𝒮 n i := hx
-  rw [twistGrading_apply, integerGrading_neg (S := S) 𝒮 _ h] at h1
+  have h1 : x ∈ ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 n i := hx
+  rw [ProjectiveSpectrum.Proj.twistGrading_apply, ProjectiveSpectrum.Proj.integerGrading_neg (S := S) 𝒮 _ h] at h1
   simpa using h1
 
 omit [GradedRing 𝒮] in
@@ -176,7 +176,7 @@ public theorem moduleDegreeZeroExtension_toSemilinearMap (f : A) :
   congrArg (fun F => (ModuleCat.extendScalars (Away.map ψ f)).map F ≫
       (ModuleCat.extendRestrictScalarsAdj (Away.map ψ f)).counit.app
         (ModuleCat.of (Away ℬ (ψ f))
-          (GradedModuleDegreeZeroLocalization ℬ (twistGrading (S := B) ℬ n) (ψ f))))
+          (GradedModuleDegreeZeroLocalization ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ f))))
     (ModuleCat.hom_ext (LinearMap.ext fun z =>
       congrArg (fun F => F z) (moduleDegreeZeroMap_toSemilinearMap ψ n f)))
 

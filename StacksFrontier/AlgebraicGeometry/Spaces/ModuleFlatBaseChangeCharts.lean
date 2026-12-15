@@ -34,15 +34,17 @@ chart `T = W ×_V U'` of `X'`, together with its two chart diagrams `T ⟶ W` ov
   `U'` over `V` in the big fppf category.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y X' Y' : AlgebraicSpaces B S hS} {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'} {g' : X' ⟶ X}
   (sq : IsPullback g' f' f g) {U' : SmallEtale B S hS Y'.obj} {V : SmallEtale B S hS Y.obj}
   (d : (SmallEtale.toOver B S hS Y'.obj).obj U' ⟶ (SmallEtale.toOver B S hS Y.obj).obj V)
@@ -284,14 +286,15 @@ theorem isPullback_chartScheme_chartBaseChangeAlong :
   (IsPullback.of_hasPullback b d).map (BigFppfOver.toScheme B S hS)
 
 /-- **The base change of an affine chart along a diagram of affine charts is affine.** -/
-theorem isAffine_chartBaseChangeAlong (hW : IsAffine (chartScheme W))
-    (hU : IsAffine (chartScheme U')) (hV : IsAffine (chartScheme V)) :
-    IsAffine (chartScheme (chartBaseChangeAlong sq d hd b hb)) := by
+theorem isAffine_chartBaseChangeAlong (hW : AlgebraicGeometry.IsAffine (chartScheme W))
+    (hU : AlgebraicGeometry.IsAffine (chartScheme U')) (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
+    AlgebraicGeometry.IsAffine (chartScheme (chartBaseChangeAlong sq d hd b hb)) := by
   have := hW
   have := hU
   have := hV
-  exact IsAffine.of_isPullback (isPullback_chartScheme_chartBaseChangeAlong d b)
+  exact AlgebraicGeometry.IsAffine.of_isPullback (isPullback_chartScheme_chartBaseChangeAlong d b)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -45,23 +45,25 @@ every degree — is not available in this repository; see the module documentati
 * [Stacks Project, Tag 0787](https://stacks.math.columbia.edu/tag/0787)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of a category over the big fppf category of `S` which lies over a smooth morphism
 of the base lies over a smooth morphism of schemes itself. -/
 private theorem smooth_map_of_isHomLift {C : Type*} [Category C]
     (p : C ⥤ BigFppfOver B S hS) {U V : BigFppfOver B S hS} {x y : C}
     (k : U ⟶ V) (a : x ⟶ y) [p.IsHomLift k a]
-    [Smooth ((BigFppfOver.toScheme B S hS).map k)] :
-    Smooth ((BigFppfOver.toScheme B S hS).map (p.map a)) := by
+    [AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map k)] :
+    AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (p.map a)) := by
   rw [IsHomLift.fac' p k a]
   simp only [Functor.map_comp]
   infer_instance
@@ -71,8 +73,8 @@ the base lies over a flat morphism of schemes itself. -/
 private theorem flat_map_of_isHomLift {C : Type*} [Category C]
     (p : C ⥤ BigFppfOver B S hS) {U V : BigFppfOver B S hS} {x y : C}
     (k : U ⟶ V) (a : x ⟶ y) [p.IsHomLift k a]
-    [Flat ((BigFppfOver.toScheme B S hS).map k)] :
-    Flat ((BigFppfOver.toScheme B S hS).map (p.map a)) := by
+    [AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map k)] :
+    AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (p.map a)) := by
   rw [IsHomLift.fac' p k a]
   simp only [Functor.map_comp]
   infer_instance
@@ -86,35 +88,35 @@ namespace LisseEtale
 2-fibre product lying over a smooth morphism of schemes. -/
 theorem isClosedUnderSitePullback_primedObjectProperty (y : LisseEtale.{u, w} B S hS 𝒴) :
     IsClosedUnderSitePullback B S hS
-      (SubsitePushforward.ambientStructureFunctor 𝒳.val.val.p 𝒴.val.val.p
+      (CategoryTheory.SubsitePushforward.ambientStructureFunctor 𝒳.val.val.p 𝒴.val.val.p
         f.hom.hom.toFunctor (ambientChoiceOfPullbacks B S hS 𝒴) y)
       (primedObjectProperty B S hS f y) .etale := by
   refine Or.inl ⟨rfl, ?_⟩
   intro a b k hk hb
   refine smoothObject_of_smooth B S hS 𝒳 k.b ?_ hb
-  let : Smooth ((BigFppfOver.toScheme B S hS).map k.hbase) := hk
+  let : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map k.hbase) := hk
   let := k.hb
   exact smooth_map_of_isHomLift B S hS 𝒳.val.val.p k.hbase k.b
 
 /-- **Stacks 07AK, continuity, for the primed 2-fibre product in the smooth case.** -/
 theorem isContinuous_primedInclusion (y : LisseEtale.{u, w} B S hS 𝒴) :
     (primedObjectProperty B S hS f y).ι.IsContinuous
-      ((primedObjectProperty B S hS f y).ι.inheritedTopology
-        (ambientTwoFibreProductTopology B S hS f y .etale))
+      ((CategoryTheory.Functor.inheritedTopology (primedObjectProperty B S hS f y).ι
+        (ambientTwoFibreProductTopology B S hS f y .etale)))
       (ambientTwoFibreProductTopology B S hS f y .etale) :=
   isContinuous_ι_associatedTopology_of_isClosedUnderSitePullback B S hS _ _ .etale
-    (SubsitePushforward.isFiberedInGroupoids_ambientStructureFunctor _ _ _ _ _
+    (CategoryTheory.SubsitePushforward.isFiberedInGroupoids_ambientStructureFunctor _ _ _ _ _
       𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids f.hom.hom.w)
     (isClosedUnderSitePullback_primedObjectProperty B S hS f y)
 
 /-- **Stacks 07AK, cocontinuity, for the primed 2-fibre product in the smooth case.** -/
 theorem isCocontinuous_primedInclusion (y : LisseEtale.{u, w} B S hS 𝒴) :
     (primedObjectProperty B S hS f y).ι.IsCocontinuous
-      ((primedObjectProperty B S hS f y).ι.inheritedTopology
-        (ambientTwoFibreProductTopology B S hS f y .etale))
+      ((CategoryTheory.Functor.inheritedTopology (primedObjectProperty B S hS f y).ι
+        (ambientTwoFibreProductTopology B S hS f y .etale)))
       (ambientTwoFibreProductTopology B S hS f y .etale) :=
   isCocontinuous_ι_associatedTopology_of_isClosedUnderSitePullback B S hS _ _ .etale
-    (SubsitePushforward.isFiberedInGroupoids_ambientStructureFunctor _ _ _ _ _
+    (CategoryTheory.SubsitePushforward.isFiberedInGroupoids_ambientStructureFunctor _ _ _ _ _
       𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids f.hom.hom.w)
     (isClosedUnderSitePullback_primedObjectProperty B S hS f y)
 
@@ -128,35 +130,35 @@ namespace FlatFppf
 of the source is not needed. -/
 theorem isClosedUnderSitePullback_primedObjectProperty (y : FlatFppf B S hS 𝒴) :
     IsClosedUnderSitePullback B S hS
-      (SubsitePushforward.ambientStructureFunctor 𝒳.val.val.p 𝒴.val.val.p
+      (CategoryTheory.SubsitePushforward.ambientStructureFunctor 𝒳.val.val.p 𝒴.val.val.p
         f.hom.hom.toFunctor (ambientChoiceOfPullbacks B S hS 𝒴) y)
       (primedObjectProperty B S hS f y) .fppf := by
   refine Or.inr ⟨rfl, ?_⟩
   intro a b k hk _ hb
   refine flatObject_of_flat B S hS 𝒳 k.b ?_ hb
-  let : Flat ((BigFppfOver.toScheme B S hS).map k.hbase) := hk
+  let : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map k.hbase) := hk
   let := k.hb
   exact flat_map_of_isHomLift B S hS 𝒳.val.val.p k.hbase k.b
 
 /-- **Stacks 07AK, continuity, for the primed 2-fibre product in the flat case.** -/
 theorem isContinuous_primedInclusion (y : FlatFppf B S hS 𝒴) :
     (primedObjectProperty B S hS f y).ι.IsContinuous
-      ((primedObjectProperty B S hS f y).ι.inheritedTopology
-        (ambientTwoFibreProductTopology B S hS f y .fppf))
+      ((CategoryTheory.Functor.inheritedTopology (primedObjectProperty B S hS f y).ι
+        (ambientTwoFibreProductTopology B S hS f y .fppf)))
       (ambientTwoFibreProductTopology B S hS f y .fppf) :=
   isContinuous_ι_associatedTopology_of_isClosedUnderSitePullback B S hS _ _ .fppf
-    (SubsitePushforward.isFiberedInGroupoids_ambientStructureFunctor _ _ _ _ _
+    (CategoryTheory.SubsitePushforward.isFiberedInGroupoids_ambientStructureFunctor _ _ _ _ _
       𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids f.hom.hom.w)
     (isClosedUnderSitePullback_primedObjectProperty B S hS f y)
 
 /-- **Stacks 07AK, cocontinuity, for the primed 2-fibre product in the flat case.** -/
 theorem isCocontinuous_primedInclusion (y : FlatFppf B S hS 𝒴) :
     (primedObjectProperty B S hS f y).ι.IsCocontinuous
-      ((primedObjectProperty B S hS f y).ι.inheritedTopology
-        (ambientTwoFibreProductTopology B S hS f y .fppf))
+      ((CategoryTheory.Functor.inheritedTopology (primedObjectProperty B S hS f y).ι
+        (ambientTwoFibreProductTopology B S hS f y .fppf)))
       (ambientTwoFibreProductTopology B S hS f y .fppf) :=
   isCocontinuous_ι_associatedTopology_of_isClosedUnderSitePullback B S hS _ _ .fppf
-    (SubsitePushforward.isFiberedInGroupoids_ambientStructureFunctor _ _ _ _ _
+    (CategoryTheory.SubsitePushforward.isFiberedInGroupoids_ambientStructureFunctor _ _ _ _ _
       𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids f.hom.hom.w)
     (isClosedUnderSitePullback_primedObjectProperty B S hS f y)
 
@@ -165,3 +167,4 @@ end FlatFppf
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

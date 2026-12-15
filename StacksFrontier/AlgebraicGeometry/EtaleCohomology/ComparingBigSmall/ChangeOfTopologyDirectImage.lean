@@ -61,14 +61,16 @@ deduce these from proper base change alone, through
 * [Stacks Project, Tag 0DDL](https://stacks.math.columbia.edu/tag/0DDL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor CategoryTheory.TwoSquare
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor CategoryTheory.TwoSquare
 open Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Change of topology along the identity -/
 
@@ -249,7 +251,7 @@ an isomorphism — for `f` proper this is proper base change, Stacks 0A3U — th
 map `a_Y⁻¹ ∘ f_{small,*} ⟶ f_{big,fppf,*} ∘ a_X⁻¹` is an isomorphism. The second input, that
 `π_X⁻¹G` is an fppf sheaf, is Stacks 0DDL, `AlgebraicGeometry.isIso_fppfToBigEtale_unit_app`. -/
 public theorem isIso_bigFppfSmallEtaleBaseChange_of_isIso_smallEtaleSetBaseChange
-    (hbc : ∀ ⦃X' Y' : Scheme.{u}⦄ (g : Y' ⟶ Y.obj) (g' : X' ⟶ X.obj) (f' : X' ⟶ Y')
+    (hbc : ∀ ⦃X' Y' : AlgebraicGeometry.Scheme.{u}⦄ (g : Y' ⟶ Y.obj) (g' : X' ⟶ X.obj) (f' : X' ⟶ Y')
       (sq : IsPullback g' f' ((associatedBigEtaleSite B).inclusion.map f) g),
       IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f'
         ((associatedBigEtaleSite B).inclusion.map f) g sq.w)) :
@@ -265,9 +267,9 @@ public theorem isIso_bigFppfSmallEtaleBaseChange_of_isIso_smallEtaleSetBaseChang
 right side is an isomorphism — the conclusion of Stacks 0A3U — then for `f` proper the base change
 map `a_Y⁻¹ ∘ f_{small,*} ⟶ f_{big,fppf,*} ∘ a_X⁻¹` is an isomorphism. -/
 public theorem isIso_bigFppfSmallEtaleBaseChange_of_properBaseChange
-    [IsProper ((associatedBigEtaleSite B).inclusion.map f)]
-    (h0A3U : ∀ {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
-      (sq : IsPullback g' f' f g), IsProper f →
+    [AlgebraicGeometry.IsProper ((associatedBigEtaleSite B).inclusion.map f)]
+    (h0A3U : ∀ {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
+      (sq : IsPullback g' f' f g), AlgebraicGeometry.IsProper f →
         IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f' f g sq.w)) :
     IsIso (bigFppfSmallEtaleBaseChange B f) :=
   isIso_bigFppfSmallEtaleBaseChange_of_isIso_smallEtaleSetBaseChange B f
@@ -279,7 +281,7 @@ Stacks 0DDJ (1) is one for finite `f` by Stacks 0959,
 `AlgebraicGeometry.isIso_bigSmallEtaleBaseChange_of_isFinite`, and `π_X⁻¹G` is an fppf sheaf by
 Stacks 0DDL. This is the case used in the proof of Stacks 0DEU. -/
 public theorem isIso_bigFppfSmallEtaleBaseChange_of_isFinite
-    [IsFinite ((associatedBigEtaleSite B).inclusion.map f)] :
+    [AlgebraicGeometry.IsFinite ((associatedBigEtaleSite B).inclusion.map f)] :
     IsIso (bigFppfSmallEtaleBaseChange B f) :=
   isIso_changeOfTopologySmallEtaleBaseChange (associatedBigEtaleSite B) f (B.topology.over X)
     (B.topology.over Y) (fppfToBigEtaleAdjunction B X) (fppfToBigEtaleAdjunction B Y)
@@ -332,7 +334,7 @@ public theorem isIso_bigPHSmallEtaleBaseChange_of_isIso_smallEtaleSetBaseChange
         ((bigEtaleToSmallEtaleMorphism (phAssociatedBigEtaleSite B) X.obj
             X.property).inverseImage.obj
           G).obj)
-    (hbc : ∀ ⦃X' Y' : Scheme.{u}⦄ (g : Y' ⟶ Y.obj) (g' : X' ⟶ X.obj) (f' : X' ⟶ Y')
+    (hbc : ∀ ⦃X' Y' : AlgebraicGeometry.Scheme.{u}⦄ (g : Y' ⟶ Y.obj) (g' : X' ⟶ X.obj) (f' : X' ⟶ Y')
       (sq : IsPullback g' f' ((phAssociatedBigEtaleSite B).inclusion.map f) g),
       IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f'
         ((phAssociatedBigEtaleSite B).inclusion.map f) g sq.w)) :
@@ -392,7 +394,7 @@ public theorem isIso_bigHSmallEtaleBaseChange_of_isIso_smallEtaleSetBaseChange
         ((bigEtaleToSmallEtaleMorphism (hAssociatedBigEtaleSite B) X.obj
             X.property).inverseImage.obj
           G).obj)
-    (hbc : ∀ ⦃X' Y' : Scheme.{u}⦄ (g : Y' ⟶ Y.obj) (g' : X' ⟶ X.obj) (f' : X' ⟶ Y')
+    (hbc : ∀ ⦃X' Y' : AlgebraicGeometry.Scheme.{u}⦄ (g : Y' ⟶ Y.obj) (g' : X' ⟶ X.obj) (f' : X' ⟶ Y')
       (sq : IsPullback g' f' ((hAssociatedBigEtaleSite B).inclusion.map f) g),
       IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f'
         ((hAssociatedBigEtaleSite B).inclusion.map f) g sq.w)) :
@@ -409,3 +411,4 @@ end H
 end AlgebraicGeometry
 
 end
+end Stacks

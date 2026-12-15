@@ -76,16 +76,16 @@ canonical point of the fibre of `fU` through `x` to the canonical point of the f
 through `j x`, transported along the equality `f (j x) = i (fU x)` of base points. -/
 theorem restrictedFiberMap_asFiber {X Y U V : Scheme.{u}} (f : X ⟶ Y) (fU : U ⟶ V)
     (j : U ⟶ X) (i : V ⟶ Y) (h : j ≫ f = fU ≫ i) (x : U) :
-    restrictedFiberMap f fU j i h (fU x) (fU.asFiber x) =
+    AlgebraicGeometry.restrictedFiberMap f fU j i h (fU x) (fU.asFiber x) =
       eqToHom (congrArg (fun t : Y => f.fiber t)
         (congrArg (fun g : U ⟶ Y => g x) h)) (f.asFiber (j x)) := by
   have hp : f (j x) = i (fU x) := congrArg (fun g : U ⟶ Y => g x) h
   apply (f.fiberι (i (fU x))).isEmbedding.injective
   calc
-    f.fiberι (i (fU x)) (restrictedFiberMap f fU j i h (fU x) (fU.asFiber x)) =
+    f.fiberι (i (fU x)) (AlgebraicGeometry.restrictedFiberMap f fU j i h (fU x) (fU.asFiber x)) =
         j (fU.fiberι (fU x) (fU.asFiber x)) :=
       congrArg (fun q : fU.fiber (fU x) ⟶ X => q (fU.asFiber x))
-        (restrictedFiberMap_fiberι f fU j i h (fU x))
+        (AlgebraicGeometry.restrictedFiberMap_fiberι f fU j i h (fU x))
     _ = j x := by rw [Scheme.Hom.fiberι_asFiber]
     _ = (eqToHom (congrArg (fun t : Y => f.fiber t) hp) ≫ f.fiberι (i (fU x)))
           (f.asFiber (j x)) := by

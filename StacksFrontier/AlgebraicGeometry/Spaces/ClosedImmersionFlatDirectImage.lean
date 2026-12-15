@@ -117,15 +117,17 @@ uses at the points in the image.
 * [Stacks Project, Tag 0EE3](https://stacks.math.columbia.edu/tag/0EE3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {Z X T : AlgebraicSpaces B S hS}
 
 /-- **Relative flatness at a geometric point is unchanged by a closed immersion.**  Let
@@ -187,7 +189,7 @@ towards the implication opposite to
 `X` outside the image of `i` are not reached by it. -/
 theorem isFlatOverAtGeometricPoint_chartDirectImage_of_isFlatOver (i : Z ⟶ X)
     (hi : IsClosedImmersion B S hS i.hom) (g : X ⟶ T)
-    (G : Modules.{u, u} B S hS Z.obj Z.property) [G.IsQuasicoherentOnSite]
+    (G : Modules.{u, u} B S hS Z.obj Z.property) [(SheafOfModules.IsQuasicoherentOnSite G)]
     (h : IsFlatOver B S hS Z.property (i ≫ g).hom G) (zbar : GeometricPoint B S hS Z.obj) :
     IsFlatOverAtGeometricPoint B S hS g (chartDirectImage B S hS i hi G)
       (geometricPointMap i.hom zbar) := by
@@ -210,8 +212,8 @@ Quasi-coherence of both modules is the hypothesis of Stacks 05VU, used once on e
 is not an input to the pointwise equivalence. -/
 theorem isFlatOver_of_isFlatOver_chartDirectImage (i : Z ⟶ X)
     (hi : IsClosedImmersion B S hS i.hom) (g : X ⟶ T)
-    (G : Modules.{u, u} B S hS Z.obj Z.property) [G.IsQuasicoherentOnSite]
-    [(chartDirectImage B S hS i hi G).IsQuasicoherentOnSite]
+    (G : Modules.{u, u} B S hS Z.obj Z.property) [(SheafOfModules.IsQuasicoherentOnSite G)]
+    [(SheafOfModules.IsQuasicoherentOnSite (chartDirectImage B S hS i hi G))]
     (h : IsFlatOver B S hS X.property g.hom (chartDirectImage B S hS i hi G)) :
     IsFlatOver B S hS Z.property (i ≫ g).hom G := by
   intro d z
@@ -232,3 +234,4 @@ theorem isFlatOver_of_isFlatOver_chartDirectImage (i : Z ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

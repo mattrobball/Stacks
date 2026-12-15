@@ -38,6 +38,7 @@ an `F` is isomorphic to the field of real algebraic numbers.
   `algebraicClosure ℚ ℝ` of real algebraic numbers.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Polynomial IntermediateField Module
@@ -73,6 +74,7 @@ theorem Algebra.norm_eq_coeff_zero_of_irreducible_quadratic (F : Type u) (E : Ty
     (PowerBasis.ofAdjoinSimpleEqTop (_root_.IsIntegral.of_finite F z) hgen)
 
 namespace IsAlgClosed
+open scoped _root_.IsAlgClosed
 
 variable (F : Type u) (E : Type v) [Field F] [Field E] [Algebra F E]
 
@@ -289,3 +291,4 @@ def algEquivOfAlgebraicClosureHom (L : Type u) [Field L] [Algebra ℚ L] [Algebr
   exact (AlgEquiv.ofBijective j IsAlgClosed.algebraMap_bijective_of_isIntegral).symm
 
 end
+end Stacks

@@ -80,9 +80,11 @@ and the separability required to even state tame ramification, depend on them.
 
 @[expose] public noncomputable section
 
-open Polynomial TensorProduct Stacks.KummerExtension
+namespace Stacks
+open _root_.Polynomial TensorProduct Stacks.KummerExtension
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -408,3 +410,4 @@ public theorem standardTamelyRamifiedGenericFibreFactor_isTamelyRamified
 end
 
 end AlgebraicGeometry
+end Stacks

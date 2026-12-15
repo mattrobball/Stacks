@@ -48,7 +48,7 @@ theorem externalTensorSection_presheaf_map {S P Q : Scheme.{u}} (p : P ⟶ S) (q
     {W W' : (pullback p q).Opens} (hW₁ : W ≤ pullback.fst p q ⁻¹ᵁ U)
     (hW₂ : W ≤ pullback.snd p q ⁻¹ᵁ V) (hW'₁ : W' ≤ pullback.fst p q ⁻¹ᵁ U)
     (hW'₂ : W' ≤ pullback.snd p q ⁻¹ᵁ V) (i : W' ⟶ W) :
-    (externalTensorProduct p q F G).presheaf.map i.op
+    (AlgebraicGeometry.externalTensorProduct p q F G).presheaf.map i.op
         (externalTensorSection p q F G x y W hW₁ hW₂)
       = externalTensorSection p q F G x y W' hW'₁ hW'₂ := by
   have h1 := toTensorSheafSection_presheaf_map
@@ -126,7 +126,7 @@ theorem restrictFunctorIsoPullback_hom_externalTensorSection (U' : X.Opens) (V' 
         Γ(Y, c.right)))).Opens) ≤ pullback.snd a b ⁻¹ᵁ V') :
     Scheme.Modules.Hom.app
         ((Scheme.Modules.restrictFunctorIsoPullback ((c.specIso hl hr).inv ≫ c.ι)).app
-          (externalTensorProduct a b F G)).hom ⊤
+          (AlgebraicGeometry.externalTensorProduct a b F G)).hom ⊤
         (externalTensorSection a b F G s t (((c.specIso hl hr).inv ≫ c.ι) ''ᵁ ⊤) h₁ h₂)
       = c.boxSectionLocal hl hr F G U' V' hU hV s t := by
   have h3a := externalTensorSection_presheaf_map a b F G s t
@@ -134,7 +134,7 @@ theorem restrictFunctorIsoPullback_hom_externalTensorSection (U' : X.Opens) (V' 
     (inf_le_right (a := pullback.fst a b ⁻¹ᵁ U') (b := pullback.snd a b ⁻¹ᵁ V'))
     h₁ h₂ (homOfLE (le_inf h₁ h₂))
   have h3b := modulesPullbackUnitTop_restrictFunctorIsoPullback
-    ((c.specIso hl hr).inv ≫ c.ι) (externalTensorProduct a b F G)
+    ((c.specIso hl hr).inv ≫ c.ι) (AlgebraicGeometry.externalTensorProduct a b F G)
     (pullback.fst a b ⁻¹ᵁ U' ⊓ pullback.snd a b ⁻¹ᵁ V')
     (c.preimage_specIso_inv_ι_inf_eq_top hl hr U' V' hU hV)
     (externalTensorSection a b F G s t
@@ -144,7 +144,7 @@ theorem restrictFunctorIsoPullback_hom_externalTensorSection (U' : X.Opens) (V' 
   exact (congrArg
     (fun w ↦ Scheme.Modules.Hom.app
       ((Scheme.Modules.restrictFunctorIsoPullback ((c.specIso hl hr).inv ≫ c.ι)).app
-        (externalTensorProduct a b F G)).hom ⊤ w) h3a).symm.trans h3b.symm
+        (AlgebraicGeometry.externalTensorProduct a b F G)).hom ⊤ w) h3a).symm.trans h3b.symm
 
 end Chart
 

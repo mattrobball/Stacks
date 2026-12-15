@@ -177,7 +177,7 @@ def inverseImageSheafHClass (G : EtaleModules.{u, 0} Λ X) (q : ℕ)
 
 /-- Postcomposing an `Ext` class with a threefold composite of morphisms, one at a time. -/
 private lemma ext_comp_mk₀_comp_comp {𝒞 : Type*} [Category* 𝒞] [Abelian 𝒞] {_ : HasExt.{u + 1} 𝒞}
-    {A B C D E : 𝒞} {q : ℕ} (x : Ext.{u + 1} A B q) (a : B ⟶ C) (b : C ⟶ D) (r : D ⟶ E) :
+    {A B C D E : 𝒞} {q : ℕ} (x : CategoryTheory.Abelian.Ext.{u + 1} A B q) (a : B ⟶ C) (b : C ⟶ D) (r : D ⟶ E) :
     x.comp (Ext.mk₀ (a ≫ b ≫ r)) (add_zero q) =
       ((x.comp (Ext.mk₀ a) (add_zero q)).comp (Ext.mk₀ b) (add_zero q)).comp (Ext.mk₀ r)
         (add_zero q) := by

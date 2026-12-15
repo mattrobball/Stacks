@@ -78,17 +78,19 @@ still unbounded, so the time is the elaborator's.
 * [Stacks Project, Proposition 56.6.6 (Tag 0GPJ)](https://stacks.math.columbia.edu/tag/0GPJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Reconstruction
 
-variable {X Y : Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
   [QuasiSeparatedSpace Y]
   (e : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ≌
     (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory)
@@ -105,11 +107,11 @@ Finite presentation of `G` is an explicit hypothesis rather than an instance bin
 an instance in the proof, so that the indexed form below can hand it over one index at a time
 after `choose`. -/
 theorem exists_eq_compl_supportSet_schemeIso_invertibleSheaf (U : X.Opens)
-    (hUaff : IsAffineOpen U)
+    (hUaff : AlgebraicGeometry.IsAffineOpen U)
     (G : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory)
     (hGfp : SheafOfModules.IsFinitePresentation (R := X.ringCatSheaf) G.obj)
     (hG : supportSet G.obj = (U : Set X)ᶜ) :
-    ∃ V : Y.Opens, (V : Set Y) = (supportSet (e.functor.obj G).obj)ᶜ ∧ IsAffineOpen V ∧
+    ∃ V : Y.Opens, (V : Set Y) = (supportSet (e.functor.obj G).obj)ᶜ ∧ AlgebraicGeometry.IsAffineOpen V ∧
       IsCompact (V : Set Y) ∧
       ∃ (F : (SheafOfModules.isQuasicoherent U.toScheme.ringCatSheaf).FullSubcategory ⥤
           (SheafOfModules.isQuasicoherent V.toScheme.ringCatSheaf).FullSubcategory)
@@ -151,12 +153,12 @@ The chart `V i` is the complement of the support of `e.functor.obj (G i)`, as in
 is new here is that these opens cover `Y`, which is
 `AlgebraicGeometry.isOpenCover_of_supportedCorrespondence`. -/
 theorem exists_isOpenCover_schemeIso_invertibleSheaf_of_isFinitePresentation {ι : Type u}
-    (U : ι → X.Opens) (hUaff : ∀ i, IsAffineOpen (U i)) (hUcover : IsOpenCover U)
+    (U : ι → X.Opens) (hUaff : ∀ i, AlgebraicGeometry.IsAffineOpen (U i)) (hUcover : IsOpenCover U)
     (G : ι → (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory)
     [∀ i, SheafOfModules.IsFinitePresentation (R := X.ringCatSheaf) (G i).obj]
     (hG : ∀ i, supportSet (G i).obj = (U i : Set X)ᶜ) :
     ∃ V : ι → Y.Opens, IsOpenCover V ∧
-      ∀ i, IsAffineOpen (V i) ∧ IsCompact (V i : Set Y) ∧
+      ∀ i, AlgebraicGeometry.IsAffineOpen (V i) ∧ IsCompact (V i : Set Y) ∧
         ∃ (F : (SheafOfModules.isQuasicoherent (U i).toScheme.ringCatSheaf).FullSubcategory ⥤
             (SheafOfModules.isQuasicoherent (V i).toScheme.ringCatSheaf).FullSubcategory)
           (f : (V i).toScheme ≅ (U i).toScheme)
@@ -231,9 +233,9 @@ The module family is kept opaque, by `choose` against the single-index statement
 reason recorded in the implementation notes: handing over an explicit composite instead makes
 the conclusion unfold definitionally once per index and per conjunct. -/
 theorem exists_isOpenCover_schemeIso_invertibleSheaf_of_isAffineOpenCover {ι : Type u}
-    (U : ι → X.Opens) (hUaff : ∀ i, IsAffineOpen (U i)) (hUcover : IsOpenCover U) :
+    (U : ι → X.Opens) (hUaff : ∀ i, AlgebraicGeometry.IsAffineOpen (U i)) (hUcover : IsOpenCover U) :
     ∃ V : ι → Y.Opens, IsOpenCover V ∧
-      ∀ i, IsAffineOpen (V i) ∧ IsCompact (V i : Set Y) ∧
+      ∀ i, AlgebraicGeometry.IsAffineOpen (V i) ∧ IsCompact (V i : Set Y) ∧
         ∃ (F : (SheafOfModules.isQuasicoherent (U i).toScheme.ringCatSheaf).FullSubcategory ⥤
             (SheafOfModules.isQuasicoherent (V i).toScheme.ringCatSheaf).FullSubcategory)
           (f : (V i).toScheme ≅ (U i).toScheme)
@@ -257,3 +259,4 @@ end Reconstruction
 end AlgebraicGeometry
 
 end
+end Stacks

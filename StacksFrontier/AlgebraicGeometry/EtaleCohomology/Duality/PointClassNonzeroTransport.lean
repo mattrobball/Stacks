@@ -41,13 +41,13 @@ namespace AlgebraicGeometry
 /-- **A point over a separably closed field is the spectrum of the field**: an irreducible `P`
 smooth of relative dimension zero over a separably closed `k` has a section `Spec k → P` of its
 structure morphism which is an isomorphism. -/
-theorem exists_isIso_section_of_smoothOfRelativeDimension_zero {k : Type u} [Field k]
+theorem _root_.Stacks.AlgebraicGeometry.exists_isIso_section_of_smoothOfRelativeDimension_zero {k : Type u} [Field k]
     [IsSepClosed k] {P : Scheme.{u}} (π : P ⟶ Spec (.of k)) [SmoothOfRelativeDimension 0 π]
     [IrreducibleSpace P] : ∃ s : Spec (.of k) ⟶ P, s ≫ π = 𝟙 _ ∧ IsIso s := by
   have : Smooth π := SmoothOfRelativeDimension.smooth 0 π
   have : Nonempty P := IrreducibleSpace.toNonempty
   have := Stacks.EtaleCohomology.subsingleton_of_smoothOfRelativeDimension_zero π
-  obtain ⟨s, hs, -⟩ := exists_section_of_isSepClosed π
+  obtain ⟨s, hs, -⟩ := Stacks.AlgebraicGeometry.exists_section_of_isSepClosed π
   have : IsClosedImmersion s := isClosedImmersion_of_comp_eq_id π s hs
   have : Surjective s := ⟨fun x => ⟨IsLocalRing.closedPoint k, Subsingleton.elim _ _⟩⟩
   have : IsReduced P := Stacks.SectionsVanishingOnSubscheme.isReduced_of_smooth_over_field k π
@@ -92,7 +92,7 @@ variable (ℓ : ℕ) [Fact ℓ.Prime] {k : Type u} [Field k]
 /-- **The class of a point does not change along an isomorphism of the point**: for
 `s : P' ≅ P`, if the class of `s ≫ i` is nonzero, so is the class of `i`. -/
 theorem pointClassNonzeroAt_of_comp_isIso (e : ℕ) {W : Scheme.{u}} (f : W ⟶ Spec (.of k))
-    (jc : CompactificationOf (Over.mk f)) {N P P' : Scheme.{u}} (n : N ⟶ W) [IsOpenImmersion n]
+    (jc : AlgebraicGeometry.CompactificationOf (Over.mk f)) {N P P' : Scheme.{u}} (n : N ⟶ W) [IsOpenImmersion n]
     (i : P ⟶ N) (s : P' ⟶ P) [IsIso s] (h : PointClassNonzeroAt ℓ e f jc n (s ≫ i)) :
     PointClassNonzeroAt ℓ e f jc n i := by
   have hℓ : ℓ.Prime := Fact.out
@@ -104,7 +104,7 @@ theorem pointClassNonzeroAt_of_comp_isIso (e : ℕ) {W : Scheme.{u}} (f : W ⟶ 
     ((etaleModuleDirectImageComp (ZMod ℓ) s i (s ≫ i) rfl).app _).symm ≪≫
       (etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).mapIso (unitSheafDirectImageIsoOfIsIso ℓ s)
   have key : ∀ {X₁ X₂ : EtaleModules.{u, 0} (ZMod ℓ) N} (a : X₁ ⟶ X₂)
-      (γ : Ext X₂ ((etaleModuleRestriction.{u, 0} (ZMod ℓ) (n ≫ jc.immersion)).obj
+      (γ : Abelian.Ext X₂ ((etaleModuleRestriction.{u, 0} (ZMod ℓ) (n ≫ jc.immersion)).obj
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj
           (unitSheaf (X := W) ℓ))) (2 * e)),
       Stacks.ExtAdjunction.extMap (etaleModuleExtensionByZeroAdj.{u, 0} (ZMod ℓ)

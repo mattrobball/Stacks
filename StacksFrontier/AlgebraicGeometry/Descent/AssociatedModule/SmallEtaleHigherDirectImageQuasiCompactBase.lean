@@ -56,18 +56,20 @@ quasi-coherent cohomology, so the Čech terms need not be acyclic.
 * [Stacks Project, Tag 071N](https://stacks.math.columbia.edu/tag/071N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- Products of `𝒪`-modules on the small étale site, supplied directly: instance search for
 them times out under Lean v4.35.0. -/
 private instance (priority := high) hasProducts_smallEtaleHigherDirectImageQuasiCompactBase
-    (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasProducts.{u} (SheafOfModules.{u} (structureSheaf B S hS)) :=
   ⟨fun J => SheafOfModules.hasLimitsOfShape (Discrete J) _⟩
 
@@ -89,11 +91,11 @@ public theorem sheafLevelCechComplex_obj_X
 whose members are affine over `Y`, with coefficients in a module quasi-coherent on the site, are
 acyclic for `(ε_a)_*`. -/
 public theorem acyclic_pushforward_sheafLevelCechComplex_X_of_isSeparatedHom
-    [IsSeparated (schemeHom B a)]
+    [AlgebraicGeometry.IsSeparated (schemeHom B a)]
     (E : PreZeroHypercover.{u} (final B X.obj X.property)) [Finite E.I₀]
-    (hE : ∀ j, IsAffineHom (toBaseHom B a (E.X j)))
+    (hE : ∀ j, AlgebraicGeometry.IsAffineHom (toBaseHom B a (E.X j)))
     (𝓕 : SheafOfModules.{u} (structureSheaf B X.obj X.property))
-    (h𝓕 : 𝓕.IsQuasicoherentOnSite) (q : ℕ) :
+    (h𝓕 : (Stacks.SheafOfModules.IsQuasicoherentOnSite 𝓕)) (q : ℕ) :
     Stacks.RightDerivedComp.acyclic
       (SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a))
       (((sheafLevelCechComplex B X.obj X.property E).obj 𝓕).X q) := by
@@ -110,13 +112,13 @@ public theorem acyclic_pushforward_sheafLevelCechComplex_X_of_isSeparatedHom
 complex of a finite covering family whose members are affine over `Y`, with coefficients in a
 module quasi-coherent on the site, are quasi-coherent on the site. -/
 public theorem isQuasicoherentOnSite_pushforward_sheafLevelCechComplex_X_of_isSeparatedHom
-    [IsSeparated (schemeHom B a)]
+    [AlgebraicGeometry.IsSeparated (schemeHom B a)]
     (E : PreZeroHypercover.{u} (final B X.obj X.property)) [Finite E.I₀]
-    (hE : ∀ j, IsAffineHom (toBaseHom B a (E.X j)))
+    (hE : ∀ j, AlgebraicGeometry.IsAffineHom (toBaseHom B a (E.X j)))
     (𝓕 : SheafOfModules.{u} (structureSheaf B X.obj X.property))
-    (h𝓕 : 𝓕.IsQuasicoherentOnSite) (q : ℕ) :
-    ((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).obj
-      (((sheafLevelCechComplex B X.obj X.property E).obj 𝓕).X q)).IsQuasicoherentOnSite := by
+    (h𝓕 : (Stacks.SheafOfModules.IsQuasicoherentOnSite 𝓕)) (q : ℕ) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).obj
+      (((sheafLevelCechComplex B X.obj X.property E).obj 𝓕).X q))) := by
   exact (SheafOfModules.isQuasicoherentOnSite _).prop_of_iso
     (PreservesProduct.iso (SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a))
       (fun i : Fin (q + 1) → E.I₀ ↦
@@ -130,9 +132,9 @@ on the site, every higher direct image `R ⁿ (ε_a)_*(𝓕)` is cartesian betwe
 of `Y_étale`. -/
 public theorem
     isCartesianOnAffines_rightDerived_pushforward_of_compactSpace_of_isSeparated_of_isSeparatedHom
-    [CompactSpace ↥X.obj] [Y.obj.IsSeparated] [IsSeparated (schemeHom B a)]
+    [CompactSpace ↥X.obj] [Y.obj.IsSeparated] [AlgebraicGeometry.IsSeparated (schemeHom B a)]
     (𝓕 : SheafOfModules.{u} (structureSheaf B X.obj X.property))
-    (h𝓕 : 𝓕.IsQuasicoherentOnSite) (n : ℕ) :
+    (h𝓕 : (Stacks.SheafOfModules.IsQuasicoherentOnSite 𝓕)) (n : ℕ) :
     IsCartesianOnAffines B Y.obj Y.property
       (((SheafOfModules.pushforward.{u}
         (smallEtaleStructureMapRing B a)).rightDerived n).obj 𝓕) := by
@@ -149,11 +151,11 @@ public theorem
 on the site, every higher direct image `R ⁿ (ε_a)_*(𝓕)` is quasi-coherent on the site. -/
 public theorem
     isQuasicoherentOnSite_rightDerived_pushforward_of_compactSpace_of_isSeparated_of_isSeparatedHom
-    [CompactSpace ↥X.obj] [Y.obj.IsSeparated] [IsSeparated (schemeHom B a)]
+    [CompactSpace ↥X.obj] [Y.obj.IsSeparated] [AlgebraicGeometry.IsSeparated (schemeHom B a)]
     (𝓕 : SheafOfModules.{u} (structureSheaf B X.obj X.property))
-    (h𝓕 : 𝓕.IsQuasicoherentOnSite) (n : ℕ) :
-    (((SheafOfModules.pushforward.{u}
-      (smallEtaleStructureMapRing B a)).rightDerived n).obj 𝓕).IsQuasicoherentOnSite :=
+    (h𝓕 : (Stacks.SheafOfModules.IsQuasicoherentOnSite 𝓕)) (n : ℕ) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (((SheafOfModules.pushforward.{u}
+      (smallEtaleStructureMapRing B a)).rightDerived n).obj 𝓕)) :=
   (isQuasicoherentOnSite_iff_isCartesianOnAffines B Y.obj Y.property _).2
     (isCartesianOnAffines_rightDerived_pushforward_of_compactSpace_of_isSeparated_of_isSeparatedHom
       B a 𝓕 h𝓕 n)
@@ -163,18 +165,19 @@ every higher direct image `R ⁿ (ε_a)_*(𝓕)` is cartesian between the affine
 `Y_étale`. -/
 public theorem
     isCartesianOnAffines_rightDerived_pushforward_of_isAffine_of_quasiCompact_of_isSeparatedHom
-    [AlgebraicGeometry.IsAffine Y.obj] [QuasiCompact (schemeHom B a)]
-    [IsSeparated (schemeHom B a)]
+    [AlgebraicGeometry.IsAffine Y.obj] [AlgebraicGeometry.QuasiCompact (schemeHom B a)]
+    [AlgebraicGeometry.IsSeparated (schemeHom B a)]
     (𝓕 : SheafOfModules.{u} (structureSheaf B X.obj X.property))
-    (h𝓕 : 𝓕.IsQuasicoherentOnSite) (n : ℕ) :
+    (h𝓕 : (Stacks.SheafOfModules.IsQuasicoherentOnSite 𝓕)) (n : ℕ) :
     IsCartesianOnAffines B Y.obj Y.property
       (((SheafOfModules.pushforward.{u}
         (smallEtaleStructureMapRing B a)).rightDerived n).obj 𝓕) :=
   have : CompactSpace ↥X.obj :=
-    QuasiCompact.compactSpace_of_compactSpace (schemeHom B a)
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (schemeHom B a)
   isCartesianOnAffines_rightDerived_pushforward_of_compactSpace_of_isSeparated_of_isSeparatedHom
     B a 𝓕 h𝓕 n
 
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

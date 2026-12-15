@@ -78,8 +78,9 @@ representing equivalences; see its docstring.
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace StacksRepresentableCFG
 
@@ -273,8 +274,8 @@ thin. A morphism over `𝟙 U` between two objects `a, b : U ⟶ X` of the fibre
 by its underlying `𝒞`-morphism, which is forced to be `𝟙 U`, so there is at most one such
 morphism. -/
 lemma over_isFiberedInSetoids (X : 𝒞) :
-    (Over.forget X).IsFiberedInSetoids := by
-  have hfib : (Over.forget X).IsFiberedInGroupoids := by
+    (CategoryTheory.Functor.IsFiberedInSetoids (Over.forget X)) := by
+  have hfib : (CategoryTheory.Functor.IsFiberedInGroupoids (Over.forget X)) := by
     constructor
     · intro V W f x1 hx
       exact ⟨Over.mk (f ≫ eqToHom hx.symm ≫ x1.hom),
@@ -299,13 +300,13 @@ along an equivalence over `𝒞`: a lift of `f` into `e.hom.functor.obj x` suppl
 carried back by `e.inv.functor` and corrected by the unit. -/
 lemma exists_lift_of_equivalenceOver {𝒯 : Type w} [Category.{v''} 𝒯]
     {p : 𝒮 ⥤ 𝒞} {q : 𝒯 ⥤ 𝒞} (e : EquivalenceOver (𝒞 := 𝒞) p q)
-    (hq : q.IsFiberedInGroupoids) {V W : 𝒞} (f : V ⟶ W) (x : 𝒮) (hx : p.obj x = W) :
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) {V W : 𝒞} (f : V ⟶ W) (x : 𝒮) (hx : p.obj x = W) :
     ∃ (y : 𝒮) (φ : y ⟶ x), p.IsHomLift f φ := by
   obtain ⟨t, ψ, hqψ⟩ :=
     hq.exists_lift f (e.hom.functor.obj x) ((Functor.congr_obj e.hom.w x).trans hx)
   have hyV : p.obj (e.inv.functor.obj t) = V :=
     (Functor.congr_obj e.inv.w t).trans (IsHomLift.domain_eq q f ψ)
-  have hpGψ : p.IsHomLift f (e.inv.functor.map ψ) := Functor.isHomLift_map_of_comp_eq e.inv.w f ψ
+  have hpGψ : p.IsHomLift f (e.inv.functor.map ψ) := CategoryTheory.Functor.isHomLift_map_of_comp_eq e.inv.w f ψ
   have hu := e.isHomLift_unitIso_inv_app x
   refine ⟨e.inv.functor.obj t, e.inv.functor.map ψ ≫ e.unitIso.inv.app x,
     IsHomLift.of_fac' p f (e.inv.functor.map ψ ≫ e.unitIso.inv.app x) hyV hx ?_⟩
@@ -318,7 +319,7 @@ transports backwards along an equivalence over `𝒞`: the fill-in is obtained d
 and pulled back through the fully faithful `e.hom.functor`. -/
 lemma unique_lift_of_equivalenceOver {𝒯 : Type w} [Category.{v''} 𝒯]
     {p : 𝒮 ⥤ 𝒞} {q : 𝒯 ⥤ 𝒞} (e : EquivalenceOver (𝒞 := 𝒞) p q)
-    (hq : q.IsFiberedInGroupoids) {x y z : 𝒮} (φ : y ⟶ x) (ψ : z ⟶ x)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) {x y z : 𝒮} (φ : y ⟶ x) (ψ : z ⟶ x)
     (h : p.obj z ⟶ p.obj y) (hh : h ≫ p.map φ = p.map ψ) :
     ∃! χ : z ⟶ y, p.map χ = h ∧ χ ≫ φ = ψ := by
   have ff : e.hom.functor.FullyFaithful := e.toEquivalence.fullyFaithfulFunctor
@@ -355,13 +356,13 @@ lemma unique_lift_of_equivalenceOver {𝒯 : Type w} [Category.{v''} 𝒯]
 /-- Being fibred in groupoids transports backwards along an equivalence over `𝒞`. -/
 lemma isFiberedInGroupoids_of_equivalenceOver {𝒯 : Type w} [Category.{v''} 𝒯]
     {p : 𝒮 ⥤ 𝒞} {q : 𝒯 ⥤ 𝒞} (e : EquivalenceOver (𝒞 := 𝒞) p q)
-    (hq : q.IsFiberedInGroupoids) : p.IsFiberedInGroupoids where
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) : (CategoryTheory.Functor.IsFiberedInGroupoids p) where
   exists_lift f x hx := exists_lift_of_equivalenceOver e hq f x hx
   unique_lift φ ψ h hh := unique_lift_of_equivalenceOver e hq φ ψ h hh
 
 /-- In a fibred-in-setoids category, two morphisms lying over the same `𝟙 U` are equal
 (fibre thinness). -/
-private lemma eq_of_isHomLift_id {p : 𝒮 ⥤ 𝒞} (hset : p.IsFiberedInSetoids) (U : 𝒞) {a b : 𝒮}
+private lemma eq_of_isHomLift_id {p : 𝒮 ⥤ 𝒞} (hset : (CategoryTheory.Functor.IsFiberedInSetoids p)) (U : 𝒞) {a b : 𝒮}
     (φ ψ : a ⟶ b) [p.IsHomLift (𝟙 U) φ] [p.IsHomLift (𝟙 U) ψ] : φ = ψ :=
   have := hset.fiber_isThin U
   congrArg Functor.Fiber.fiberInclusion.map
@@ -374,16 +375,16 @@ over `𝒞` and the unit/counit 2-cells live over `𝟙`), and thinness is invar
 equivalence of categories. -/
 lemma isFiberedInSetoids_of_equivalenceOver {𝒯 : Type w} [Category.{v''} 𝒯]
     {p : 𝒮 ⥤ 𝒞} {q : 𝒯 ⥤ 𝒞}
-    (e : EquivalenceOver (𝒞 := 𝒞) p q) (hq : q.IsFiberedInSetoids) :
-    p.IsFiberedInSetoids := by
+    (e : EquivalenceOver (𝒞 := 𝒞) p q) (hq : (CategoryTheory.Functor.IsFiberedInSetoids q)) :
+    (CategoryTheory.Functor.IsFiberedInSetoids p) := by
   have hfib := isFiberedInGroupoids_of_equivalenceOver e hq.isFiberedInGroupoids
   refine ⟨hfib, fun U _ _ => ⟨fun φ ψ => ?_⟩⟩
   apply Functor.Fiber.hom_ext
   apply e.toEquivalence.fullyFaithfulFunctor.map_injective
   have hqφ : q.IsHomLift (𝟙 U) (e.hom.functor.map (Functor.Fiber.fiberInclusion.map φ)) :=
-    Functor.isHomLift_map_of_comp_eq e.hom.w (𝟙 U) (Functor.Fiber.fiberInclusion.map φ)
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq e.hom.w (𝟙 U) (Functor.Fiber.fiberInclusion.map φ)
   have hqψ : q.IsHomLift (𝟙 U) (e.hom.functor.map (Functor.Fiber.fiberInclusion.map ψ)) :=
-    Functor.isHomLift_map_of_comp_eq e.hom.w (𝟙 U) (Functor.Fiber.fiberInclusion.map ψ)
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq e.hom.w (𝟙 U) (Functor.Fiber.fiberInclusion.map ψ)
   exact eq_of_isHomLift_id hq U (e.hom.functor.map _) (e.hom.functor.map _)
 
 /-- The fibre inclusion sends an object of the fibre to its underlying object. -/
@@ -429,7 +430,7 @@ private lemma sliceHomOfFiber_comp_aux {X : 𝒞} {p : 𝒮 ⥤ 𝒞}
   have hy : (Over.forget X).obj (e.hom.functor.obj y.val) = V :=
     (Functor.congr_obj e.hom.w y.val).trans y.property
   have hl : (Over.forget X).IsHomLift f (e.hom.functor.map φ) :=
-    Functor.isHomLift_map_of_comp_eq e.hom.w f φ
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq e.hom.w f φ
   have hwφ := Over.w (e.hom.functor.map φ)
   have hfac := IsHomLift.fac' (Over.forget X) f (e.hom.functor.map φ)
   simp only [Over.forget_map] at hfac
@@ -498,7 +499,7 @@ lemma isoClass_fiberOfSliceHom_sliceHomOfFiber {X : 𝒞} {p : 𝒮 ⥤ 𝒞}
     simp [hj]
   -- transport along `e.inv.functor`, then correct by the unit at `a.1`
   have hivl : p.IsHomLift (𝟙 U) (e.inv.functor.map j) :=
-    Functor.isHomLift_map_of_comp_eq e.inv.w (𝟙 U) j
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq e.inv.w (𝟙 U) j
   have : IsIso (e.inv.functor.map j) := Functor.map_isIso e.inv.functor j
   have hul : p.IsHomLift (𝟙 U) (e.unitIso.hom.app a.val) := by
     have := e.isHomLift_unitIso_hom_app a.val
@@ -573,7 +574,7 @@ category of elements of `h_X` is equivalent over `𝒞` to `Over X`.
 The forward functor `𝒮 ⥤ Over X` sends `a` to `Over.mk (hrep.equiv (p.obj a) [⟨a, rfl⟩])`
 and `g` to `Over.homMk (p.map g)`; the triangle commutes by `hrep.naturality`. -/
 def toOver {X : 𝒞} {p : 𝒮 ⥤ 𝒞}
-    (hset : p.IsFiberedInSetoids) (hrep : IsoClassRepresentableBy p X) :
+    (hset : (CategoryTheory.Functor.IsFiberedInSetoids p)) (hrep : IsoClassRepresentableBy p X) :
     𝒮 ⥤ Over X where
   obj a := Over.mk (hrep.equiv (p.obj a) (IsoClass.mk p ⟨a, rfl⟩))
   map {a b} g := Over.homMk (p.map g) (by
@@ -592,19 +593,19 @@ def toOver {X : 𝒞} {p : 𝒮 ⥤ 𝒞}
 
 /-- `toOver` is a 1-morphism over `𝒞`: it commutes strictly with the structure functors. -/
 lemma toOver_comp_forget {X : 𝒞} {p : 𝒮 ⥤ 𝒞}
-    (hset : p.IsFiberedInSetoids) (hrep : IsoClassRepresentableBy p X) :
+    (hset : (CategoryTheory.Functor.IsFiberedInSetoids p)) (hrep : IsoClassRepresentableBy p X) :
     toOver hset hrep ⋙ Over.forget X = p :=
   rfl
 
 /-- In a fibred-in-setoids category, an endomorphism lying over `𝟙 (p.obj a)` is the
 identity (fibre thinness). -/
-lemma endo_id {p : 𝒮 ⥤ 𝒞} (hset : p.IsFiberedInSetoids) {a : 𝒮}
+lemma endo_id {p : 𝒮 ⥤ 𝒞} (hset : (CategoryTheory.Functor.IsFiberedInSetoids p)) {a : 𝒮}
     (ρ : a ⟶ a) [p.IsHomLift (𝟙 (p.obj a)) ρ] : ρ = 𝟙 a := by
   exact eq_of_isHomLift_id hset (p.obj a) ρ (𝟙 a)
 
 /-- A fibred-in-setoids `p` is faithful: two morphisms with equal image are equal. -/
 @[sga "4 I 6.5" "(ii)⇒(i)", sga "4 I 6.5.2" "(ii), special case"]
-lemma pfaithful {p : 𝒮 ⥤ 𝒞} (hset : p.IsFiberedInSetoids)
+lemma pfaithful {p : 𝒮 ⥤ 𝒞} (hset : (CategoryTheory.Functor.IsFiberedInSetoids p))
     {a b : 𝒮} (χ χ' : a ⟶ b) (h : p.map χ = p.map χ') : χ = χ' := by
   obtain ⟨ρ, ⟨hρ1, hρ2⟩, huniq⟩ :=
     hset.isFiberedInGroupoids.unique_lift χ χ' (𝟙 (p.obj a)) (by rw [Category.id_comp, h])
@@ -615,7 +616,7 @@ lemma pfaithful {p : 𝒮 ⥤ 𝒞} (hset : p.IsFiberedInSetoids)
 
 /-- Faithfulness phrased for two hom-lifts over the same base morphism. -/
 @[sga "4 I 6.5.2" "(ii), special case"]
-lemma pfaithful_lift {p : 𝒮 ⥤ 𝒞} (hset : p.IsFiberedInSetoids)
+lemma pfaithful_lift {p : 𝒮 ⥤ 𝒞} (hset : (CategoryTheory.Functor.IsFiberedInSetoids p))
     {R S : 𝒞} {a b : 𝒮} (f : R ⟶ S) (χ χ' : a ⟶ b)
     [p.IsHomLift f χ] [p.IsHomLift f χ'] : χ = χ' := by
   apply pfaithful hset
@@ -624,7 +625,7 @@ lemma pfaithful_lift {p : 𝒮 ⥤ 𝒞} (hset : p.IsFiberedInSetoids)
 /-- Lift along a base-relation: given fibre objects `xs : p.Fiber V`, `xt : p.Fiber U`
 and `f : V ⟶ U` with `equiv V [xs] = f ≫ equiv U [xt]`, there is a morphism
 `χ : xs.1 ⟶ xt.1` lying over `f`. -/
-lemma exists_map {p : 𝒮 ⥤ 𝒞} {X : 𝒞} (hset : p.IsFiberedInGroupoids)
+lemma exists_map {p : 𝒮 ⥤ 𝒞} {X : 𝒞} (hset : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hrep : IsoClassRepresentableBy p X) {U V : 𝒞} (f : V ⟶ U)
     (xt : p.Fiber U) (xs : p.Fiber V)
     (heq : hrep.equiv V (IsoClass.mk p xs) = f ≫ hrep.equiv U (IsoClass.mk p xt)) :
@@ -652,7 +653,7 @@ lemma repr_equiv (p : 𝒮 ⥤ 𝒞) {X : 𝒞} (hrep : IsoClassRepresentableBy 
 /-- Existence of the lift realizing a morphism `m : t ⟶ s` in `Over X` between the chosen
 representatives, lying over the base `m.left`. -/
 lemma bwdMap_exists {X : 𝒞} {p : 𝒮 ⥤ 𝒞}
-    (hset : p.IsFiberedInSetoids) (hrep : IsoClassRepresentableBy p X)
+    (hset : (CategoryTheory.Functor.IsFiberedInSetoids p)) (hrep : IsoClassRepresentableBy p X)
     {t s : Over X} (m : t ⟶ s) :
     ∃ χ : (repr p hrep t).val ⟶ (repr p hrep s).val, p.IsHomLift m.left χ :=
   exists_map hset.isFiberedInGroupoids hrep m.left (repr p hrep s) (repr p hrep t)
@@ -660,13 +661,13 @@ lemma bwdMap_exists {X : 𝒞} {p : 𝒮 ⥤ 𝒞}
 
 /-- The chosen lift of a morphism `m : t ⟶ s` in `Over X`. -/
 noncomputable def bwdMap {X : 𝒞} {p : 𝒮 ⥤ 𝒞}
-    (hset : p.IsFiberedInSetoids) (hrep : IsoClassRepresentableBy p X)
+    (hset : (CategoryTheory.Functor.IsFiberedInSetoids p)) (hrep : IsoClassRepresentableBy p X)
     {t s : Over X} (m : t ⟶ s) : (repr p hrep t).val ⟶ (repr p hrep s).val :=
   (bwdMap_exists hset hrep m).choose
 
 /-- `bwdMap m` lies over `m.left`. -/
 lemma bwdMap_homlift {X : 𝒞} {p : 𝒮 ⥤ 𝒞}
-    (hset : p.IsFiberedInSetoids) (hrep : IsoClassRepresentableBy p X)
+    (hset : (CategoryTheory.Functor.IsFiberedInSetoids p)) (hrep : IsoClassRepresentableBy p X)
     {t s : Over X} (m : t ⟶ s) : p.IsHomLift m.left (bwdMap hset hrep m) :=
   (bwdMap_exists hset hrep m).choose_spec
 
@@ -674,7 +675,7 @@ lemma bwdMap_homlift {X : 𝒞} {p : 𝒮 ⥤ 𝒞}
 the isomorphism class `(hrep.equiv t.left).symm t.hom`. A morphism is sent to the unique lift
 supplied by `bwdMap`, which exists by `exists_map` and is unique by faithfulness on fibres. -/
 noncomputable def fromOver {X : 𝒞} {p : 𝒮 ⥤ 𝒞}
-    (hset : p.IsFiberedInSetoids) (hrep : IsoClassRepresentableBy p X) :
+    (hset : (CategoryTheory.Functor.IsFiberedInSetoids p)) (hrep : IsoClassRepresentableBy p X) :
     Over X ⥤ 𝒮 where
   obj t := (repr p hrep t).val
   map {t s} m := bwdMap hset hrep m
@@ -693,7 +694,7 @@ noncomputable def fromOver {X : 𝒞} {p : 𝒮 ⥤ 𝒞}
 
 /-- `fromOver` is a 1-morphism over `𝒞`: it commutes strictly with the structure functors. -/
 lemma fromOver_comp_proj {X : 𝒞} {p : 𝒮 ⥤ 𝒞}
-    (hset : p.IsFiberedInSetoids) (hrep : IsoClassRepresentableBy p X) :
+    (hset : (CategoryTheory.Functor.IsFiberedInSetoids p)) (hrep : IsoClassRepresentableBy p X) :
     fromOver hset hrep ⋙ p = Over.forget X := by
   apply CategoryTheory.Functor.ext
   case h_map =>
@@ -708,14 +709,14 @@ lemma fromOver_comp_proj {X : 𝒞} {p : 𝒮 ⥤ 𝒞}
 
 /-- The class of `repr p hrep (toOver.obj a)` agrees with the class of `⟨a, rfl⟩`. -/
 lemma isoClass_repr_toOver {X : 𝒞} {p : 𝒮 ⥤ 𝒞}
-    (hset : p.IsFiberedInSetoids) (hrep : IsoClassRepresentableBy p X) (a : 𝒮) :
+    (hset : (CategoryTheory.Functor.IsFiberedInSetoids p)) (hrep : IsoClassRepresentableBy p X) (a : 𝒮) :
     IsoClass.mk p (⟨a, rfl⟩ : p.Fiber (p.obj a)) =
       IsoClass.mk p (repr p hrep ((toOver hset hrep).obj a)) :=
   (hrep.equiv (p.obj a)).injective (repr_equiv p hrep ((toOver hset hrep).obj a)).symm
 
 /-- Existence of a lift `a ⟶ (toOver ⋙ fromOver).obj a` over `𝟙 (p.obj a)`. -/
 lemma unitHom_exists {X : 𝒞} {p : 𝒮 ⥤ 𝒞}
-    (hset : p.IsFiberedInSetoids) (hrep : IsoClassRepresentableBy p X) (a : 𝒮) :
+    (hset : (CategoryTheory.Functor.IsFiberedInSetoids p)) (hrep : IsoClassRepresentableBy p X) (a : 𝒮) :
     ∃ χ : a ⟶ (toOver hset hrep ⋙ fromOver hset hrep).obj a, p.IsHomLift (𝟙 (p.obj a)) χ :=
   exists_map hset.isFiberedInGroupoids hrep (𝟙 (p.obj a))
     (repr p hrep ((toOver hset hrep).obj a)) ⟨a, rfl⟩ (by
@@ -724,19 +725,19 @@ lemma unitHom_exists {X : 𝒞} {p : 𝒮 ⥤ 𝒞}
 
 /-- The chosen lift `a ⟶ (toOver ⋙ fromOver).obj a` over `𝟙 (p.obj a)`. -/
 noncomputable def unitHom {X : 𝒞} {p : 𝒮 ⥤ 𝒞}
-    (hset : p.IsFiberedInSetoids) (hrep : IsoClassRepresentableBy p X) (a : 𝒮) :
+    (hset : (CategoryTheory.Functor.IsFiberedInSetoids p)) (hrep : IsoClassRepresentableBy p X) (a : 𝒮) :
     a ⟶ (toOver hset hrep ⋙ fromOver hset hrep).obj a :=
   (unitHom_exists hset hrep a).choose
 
 /-- `unitHom a` lies over `𝟙 (p.obj a)`. -/
 instance unitHom_homlift {X : 𝒞} {p : 𝒮 ⥤ 𝒞}
-    (hset : p.IsFiberedInSetoids) (hrep : IsoClassRepresentableBy p X) (a : 𝒮) :
+    (hset : (CategoryTheory.Functor.IsFiberedInSetoids p)) (hrep : IsoClassRepresentableBy p X) (a : 𝒮) :
     p.IsHomLift (𝟙 (p.obj a)) (unitHom hset hrep a) :=
   (unitHom_exists hset hrep a).choose_spec
 
 /-- `unitHom a` is an isomorphism (a strongly-cartesian lift of `𝟙`). -/
 instance unitHom_isIso {X : 𝒞} {p : 𝒮 ⥤ 𝒞}
-    (hset : p.IsFiberedInSetoids) (hrep : IsoClassRepresentableBy p X) (a : 𝒮) :
+    (hset : (CategoryTheory.Functor.IsFiberedInSetoids p)) (hrep : IsoClassRepresentableBy p X) (a : 𝒮) :
     IsIso (unitHom hset hrep a) := by
   have : p.IsStronglyCartesian (𝟙 (p.obj a)) (unitHom hset hrep a) :=
     hset.isFiberedInGroupoids.isStronglyCartesian_homLift (𝟙 (p.obj a)) (unitHom hset hrep a)
@@ -747,7 +748,7 @@ instance unitHom_isIso {X : 𝒞} {p : 𝒮 ⥤ 𝒞}
 `unitHom` of an identity, which is an isomorphism because a strongly cartesian lift of an
 isomorphism is one. -/
 noncomputable def unitIso {X : 𝒞} {p : 𝒮 ⥤ 𝒞}
-    (hset : p.IsFiberedInSetoids) (hrep : IsoClassRepresentableBy p X) :
+    (hset : (CategoryTheory.Functor.IsFiberedInSetoids p)) (hrep : IsoClassRepresentableBy p X) :
     𝟭 𝒮 ≅ toOver hset hrep ⋙ fromOver hset hrep := by
   refine NatIso.ofComponents
     (fun a => @asIso _ _ _ _ (unitHom hset hrep a) (unitHom_isIso hset hrep a)) ?_
@@ -775,7 +776,7 @@ noncomputable def unitIso {X : 𝒞} {p : 𝒮 ⥤ 𝒞}
 /-- Transport lemma: for a fibre object `r : p.Fiber W`, the class of `⟨r.1, rfl⟩` over
 `p.obj r.1` corresponds to `eqToHom r.2` followed by the class of `r` over `W`. -/
 lemma counit_transport {X : 𝒞} {p : 𝒮 ⥤ 𝒞}
-    (hset : p.IsFiberedInSetoids) (hrep : IsoClassRepresentableBy p X)
+    (hset : (CategoryTheory.Functor.IsFiberedInSetoids p)) (hrep : IsoClassRepresentableBy p X)
     {W : 𝒞} (r : p.Fiber W) :
     hrep.equiv (p.obj r.val) (IsoClass.mk p ⟨r.val, rfl⟩) =
       eqToHom r.property ≫ hrep.equiv W (IsoClass.mk p r) := by
@@ -790,7 +791,7 @@ lemma counit_transport {X : 𝒞} {p : 𝒮 ⥤ 𝒞}
 /-- The counit 2-isomorphism `fromOver ⋙ toOver ≅ 𝟭 (Over X)`, dual to `unitIso`: its
 component at `t` is induced by the defining equation of the chosen representative `repr t`. -/
 noncomputable def counitIso {X : 𝒞} {p : 𝒮 ⥤ 𝒞}
-    (hset : p.IsFiberedInSetoids) (hrep : IsoClassRepresentableBy p X) :
+    (hset : (CategoryTheory.Functor.IsFiberedInSetoids p)) (hrep : IsoClassRepresentableBy p X) :
     fromOver hset hrep ⋙ toOver hset hrep ≅ 𝟭 (Over X) := by
   refine NatIso.ofComponents
     (fun t => Over.isoMk (eqToIso (repr p hrep t).property) ?_) ?_
@@ -813,7 +814,7 @@ with the unit and counit above, whose whiskerings are identity 2-cells because e
 component lies over an identity of `𝒞`. -/
 @[sga "4 I 6.5" "(ii)⇒(iv), special case"]
 noncomputable def representableBy_of_setoid_and_isoClassRepr {X : 𝒞}
-    {p : 𝒮 ⥤ 𝒞} (hset : p.IsFiberedInSetoids) (hrep : IsoClassRepresentableBy p X) :
+    {p : 𝒮 ⥤ 𝒞} (hset : (CategoryTheory.Functor.IsFiberedInSetoids p)) (hrep : IsoClassRepresentableBy p X) :
     RepresentableBy p X :=
   { hom := ⟨toOver hset hrep, toOver_comp_forget hset hrep⟩
     inv := ⟨fromOver hset hrep, fromOver_comp_proj hset hrep⟩
@@ -841,7 +842,7 @@ if and only if `S` is fibred in setoids and its presheaf of isomorphism classes
 `\overline{S}` is representable. -/
 @[stacks 02Y3 "(1)", sga "4 I 6.5" "(ii)⇔(iv), special case"]
 theorem representable_iff (p : 𝒮 ⥤ 𝒞) :
-    IsRepresentable p ↔ (p.IsFiberedInSetoids ∧ IsoClassRepresentable p) :=
+    IsRepresentable p ↔ ((CategoryTheory.Functor.IsFiberedInSetoids p) ∧ IsoClassRepresentable p) :=
   ⟨fun ⟨X, ⟨j⟩⟩ ↦ ⟨isFiberedInSetoids_of_equivalenceOver j (over_isFiberedInSetoids X),
       X, ⟨isoClassRepresentableBy_of_equivalenceOver j⟩⟩,
     fun ⟨hset, X, ⟨hrep⟩⟩ ↦ ⟨X, ⟨representableBy_of_setoid_and_isoClassRepr hset hrep⟩⟩⟩
@@ -868,3 +869,4 @@ noncomputable def representing_object_unique (p : 𝒮 ⥤ 𝒞)
     ((Over.mkIdTerminal.isTerminalObj e.functor _).uniqueUpToIso Over.mkIdTerminal)
 
 end StacksRepresentableCFG
+end Stacks

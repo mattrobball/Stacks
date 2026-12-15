@@ -42,6 +42,7 @@ model of `D(𝒪_T)`, and on its small étale site.
 * [Stacks Project, Tag 0CR0](https://stacks.math.columbia.edu/tag/0CR0)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.additive_etaleModulePullbackEquivalenceOfIso_functor
 attribute [local instance]
@@ -51,11 +52,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C C' D : Type*} [Category* C] [Category* C'] [Category* D]
 
@@ -103,19 +105,20 @@ theorem isLeftAdjoint_ι_derivedCategoryB_of_model (B : ObjectProperty A)
   have : (@DerivedCategoryB.derivedCategoryB A _ _ h₂ B).IsClosedUnderIsomorphisms :=
     ⟨fun {_ _} e hK n ↦ B.prop_of_iso
       ((@DerivedCategory.homologyFunctor A _ _ h₂ n).mapIso e) (hK n)⟩
-  exact ObjectProperty.isLeftAdjoint_ι_of_equivalence (modelEquiv h₁ h₂)
+  exact CategoryTheory.ObjectProperty.isLeftAdjoint_ι_of_equivalence (modelEquiv h₁ h₂)
     (@DerivedCategoryB.derivedCategoryB A _ _ h₁ B) (@DerivedCategoryB.derivedCategoryB A _ _ h₂ B)
     (fun K => (derivedCategoryB_modelEquiv_functor_obj_iff B h₁ h₂ K).symm)
 
 end StacksDraft.DerivedModel
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe w
 
 /-- **The coherator of an affine scheme, at any model of its derived category**:
 `D_QCoh(𝒪_X) ⥤ D(𝒪_X)` has a right adjoint for an affine scheme `X`. -/
-theorem isLeftAdjoint_ι_derivedCategoryB_isQuasicoherent_of_isAffine (X : Scheme.{u}) [IsAffine X]
+theorem isLeftAdjoint_ι_derivedCategoryB_isQuasicoherent_of_isAffine (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X]
     (h : HasDerivedCategory.{w} (SheafOfModules.{u} X.ringCatSheaf)) :
     (@DerivedCategoryB.derivedCategoryB _ _ _ h
       (SheafOfModules.isQuasicoherent X.ringCatSheaf)).ι.IsLeftAdjoint :=
@@ -125,14 +128,14 @@ theorem isLeftAdjoint_ι_derivedCategoryB_isQuasicoherent_of_isAffine (X : Schem
 /-- **The coherator of the small étale site of an affine scheme.**  For an affine scheme `T`
 the inclusion `D_QCoh(T_étale, 𝒪) ⥤ D(T_étale, 𝒪)` has a right adjoint. -/
 theorem SmallEtale.isLeftAdjoint_ι_derivedCategoryB_qcohOnSite (BE : BigEtaleSite.{u})
-    (T : Scheme.{u}) (hT : BE.Contains T) [_root_.AlgebraicGeometry.IsAffine T]
+    (T : AlgebraicGeometry.Scheme.{u}) (hT : BE.Contains T) [_root_.AlgebraicGeometry.IsAffine T]
     (hZ : HasDerivedCategory.{w} (SheafOfModules.{u} T.ringCatSheaf))
     (hE : HasDerivedCategory.{w} (SheafOfModules.{u} (SmallEtale.structureSheaf BE T hT))) :
     (DerivedCategoryB.derivedCategoryB (SmallEtale.qcohOnSite BE T hT)).ι.IsLeftAdjoint := by
   have := isLeftAdjoint_ι_derivedCategoryB_isQuasicoherent_of_isAffine T hZ
   have := (SmallEtale.derivedAssociatedModuleAdjunction BE T hT).isLeftAdjoint
   have := SmallEtale.derivedAssociatedModule_isEquivalence.{w} BE T hT
-  exact ObjectProperty.isLeftAdjoint_ι_of_isEquivalence _
+  exact CategoryTheory.ObjectProperty.isLeftAdjoint_ι_of_isEquivalence _
     ((DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent T.ringCatSheaf)).ι ⋙
       (SmallEtale.associatedModuleOfSheaf BE T hT).mapDerivedCategory)
     (SmallEtale.derivedAssociatedModule.{w} BE T hT) (ObjectProperty.liftCompιIso _ _ _)
@@ -140,10 +143,11 @@ theorem SmallEtale.isLeftAdjoint_ι_derivedCategoryB_qcohOnSite (BE : BigEtaleSi
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] etaleModulePullback_additive
@@ -165,7 +169,7 @@ theorem isLeftAdjoint_ι_of_iso (e : X ≅ Y)
   let E := Stacks.DerivedQCoh.Equivalence.mapDerivedCategory
     (etaleModulePullbackEquivalenceOfIso B S hS e)
   have := hY
-  refine ObjectProperty.isLeftAdjoint_ι_of_equivalence E
+  refine CategoryTheory.ObjectProperty.isLeftAdjoint_ι_of_equivalence E
     (DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
       (ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O)))
     (DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
@@ -187,7 +191,7 @@ section Represented
 underlying `U` is affine, then the inclusion `D_QCoh ⥤ D` on the small étale site of the algebraic
 space `yoneda.obj U` has a right adjoint. -/
 theorem isLeftAdjoint_ι_yoneda_of_isAffine (U : BigFppfOver B S hS)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)) :
     (DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
       (ringSheaf (smallEtaleRingedSite B S hS (yoneda.obj U)
         (isAlgebraicSpace_yoneda B S hS U)).O))).ι.IsLeftAdjoint := by
@@ -205,7 +209,7 @@ theorem isLeftAdjoint_ι_yoneda_of_isAffine (U : BigFppfOver B S hS)
           (isAlgebraicSpace_yoneda B S hS U)).O))).IsClosedUnderIsomorphisms :=
     isClosedUnderIsomorphisms_derivedCategoryB_isQuasicoherentOnSite B S hS (yoneda.obj U)
       (isAlgebraicSpace_yoneda B S hS U)
-  refine @ObjectProperty.isLeftAdjoint_ι_of_equivalence _ _ _ _
+  refine @CategoryTheory.ObjectProperty.isLeftAdjoint_ι_of_equivalence _ _ _ _
     (Stacks.DerivedQCoh.Equivalence.mapDerivedCategory e)
     (DerivedCategoryB.derivedCategoryB (AlgebraicGeometry.SmallEtale.qcohOnSite
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property))
@@ -215,7 +219,7 @@ theorem isLeftAdjoint_ι_yoneda_of_isAffine (U : BigFppfOver B S hS)
     inferInstance
   have h₁ := ObjectProperty.prop_iff_of_iso (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
       (ringSheaf (smallEtaleRingedSite B S hS (yoneda.obj U)
-        (isAlgebraicSpace_yoneda B S hS U)).O)) ((e.functor.mapDerivedCategoryHomologyIso n).app M)
+        (isAlgebraicSpace_yoneda B S hS U)).O)) (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso e.functor n)).app M)
   have h₂ := isQuasicoherentOnSite_representedSmallEtaleModule_iff B S hS U
     ((DerivedCategory.homologyFunctor _ n).obj M)
   exact h₂.symm.trans h₁.symm
@@ -237,3 +241,4 @@ end Represented
 end AlgebraicGeometry.Space
 
 end
+end Stacks

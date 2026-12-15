@@ -62,9 +62,10 @@ All universes of the ringed space coincide, as they must for `StrictlyPerfect.OX
 * [Stacks Project, Tag 08CR](https://stacks.math.columbia.edu/tag/08CR)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 namespace CategoryTheory
 
@@ -103,10 +104,11 @@ theorem quasiIso_mapOfHomotopy {P E A B : CochainComplex C ℤ} {γ : P ⟶ E} {
 end CategoryTheory
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-! ### Restriction and quasi-isomorphisms -/
 
@@ -117,7 +119,7 @@ theorem quasiIso_restrictComplexMap {A B : CochainComplex (OXMod.{u, u} X) ℤ} 
     isIso_homologyMap_restrictComplexMap g U j ((quasiIso_iff_isIso_homologyMap g).1 hg j)
 
 /-- Restriction to an open subspace carries a roof of quasi-isomorphisms to one, being exact. -/
-theorem _root_.CochainComplex.QuasiIsoRoof.restrict {K L : CochainComplex (OXMod.{u, u} X) ℤ}
+theorem _root_.Stacks.CochainComplex.QuasiIsoRoof.restrict {K L : CochainComplex (OXMod.{u, u} X) ℤ}
     (h : CochainComplex.QuasiIsoRoof K L) (U : Opens X.carrier) :
     CochainComplex.QuasiIsoRoof (restrictComplex K U) (restrictComplex L U) := by
   obtain ⟨G, f, s, hf, hs⟩ := CochainComplex.quasiIsoRoof_iff.1 h
@@ -130,7 +132,7 @@ theorem quasiIso_restrictModulesOfLE_map {U V : Opens X.carrier} (h : V ≤ U)
     (hg : QuasiIso g) :
     QuasiIso (((restrictModulesOfLE X h).mapHomologicalComplex (ComplexShape.up ℤ)).map g) :=
   (quasiIso_iff_isIso_homologyMap _).2 fun j =>
-    isIso_homologyMap_mapHomologicalComplex _ g j ((quasiIso_iff_isIso_homologyMap g).1 hg j)
+    CategoryTheory.isIso_homologyMap_mapHomologicalComplex _ g j ((quasiIso_iff_isIso_homologyMap g).1 hg j)
 
 /-- A quasi-isomorphism from a strictly perfect complex onto the restriction of a complex to `U`
 restricts to one onto its restriction to any smaller open `V ≤ U`. -/
@@ -144,7 +146,7 @@ theorem exists_restricted_quasiIso {U V : Opens X.carrier} (h : V ≤ U)
     isStrictlyPerfect_restrictModulesOfLE h hP,
     ((restrictModulesOfLE X h).mapHomologicalComplex (ComplexShape.up ℤ)).map α ≫
       (restrictComplexOfLEIso X h A).hom,
-    quasiIso_comp_iso_hom (quasiIso_restrictModulesOfLE_map h α hα) _⟩
+    CategoryTheory.quasiIso_comp_iso_hom (quasiIso_restrictModulesOfLE_map h α hα) _⟩
 
 /-! ### Perfectness is local -/
 
@@ -186,11 +188,11 @@ theorem exists_local_strictlyPerfect_quasiIso {K : CochainComplex (OXMod.{u, u} 
   obtain ⟨W, hWU, hxW, β, ⟨H⟩⟩ := exists_local_lift_homotopy_of_le α f a hP ha
     (fun j _ => (quasiIso_iff_isIso_homologyMap f).1 hf j)
     (by have := (quasiIso_iff_isIso_homologyMap f).1 hf a; exact IsIso.epi_of_iso _) x hxU
-  have hβ := quasiIso_left_of_homotopy_comp H (quasiIso_restrictModulesOfLE_map hWU f hf)
+  have hβ := CategoryTheory.quasiIso_left_of_homotopy_comp H (quasiIso_restrictModulesOfLE_map hWU f hf)
     (quasiIso_restrictModulesOfLE_map hWU α hα)
   exact ⟨W, hxW, _, isStrictlyPerfect_restrictModulesOfLE hWU hP,
     β ≫ (restrictComplexOfLEIso X hWU K).hom,
-    quasiIso_comp_iso_hom hβ _⟩
+    CategoryTheory.quasiIso_comp_iso_hom hβ _⟩
 
 /-! ### Invariance under quasi-isomorphisms -/
 
@@ -263,13 +265,13 @@ theorem isPerfectComplex_mappingCone {A B : CochainComplex (OXMod.{u, u} X) ℤ}
     (fun j _ => (quasiIso_iff_isIso_homologyMap q).1 hq j)
     (by have := (quasiIso_iff_isIso_homologyMap q).1 hq a; exact IsIso.epi_of_iso _) x ⟨hx₁, hx₂⟩
   have H' := H.trans (Homotopy.ofEq (Functor.map_comp _ _ _))
-  have hcone := quasiIso_mapOfHomotopy H' (quasiIso_restrictModulesOfLE_map hWU p hp)
+  have hcone := CategoryTheory.quasiIso_mapOfHomotopy H' (quasiIso_restrictModulesOfLE_map hWU p hp)
     (quasiIso_restrictModulesOfLE_map hWU q hq)
   exact ⟨W, hxW, CochainComplex.mappingCone γ,
     isStrictlyPerfect_mappingCone γ (isStrictlyPerfect_restrictModulesOfLE hWU hP)
       (isStrictlyPerfect_restrictModulesOfLE hWU hQ),
     CochainComplex.mappingCone.mapOfHomotopy H' ≫ (mappingConeRestrictComplexOfLEIso X hWU f).hom,
-    quasiIso_comp_iso_hom hcone _⟩
+    CategoryTheory.quasiIso_comp_iso_hom hcone _⟩
 
 /-! ### Perfectness through opens of opens -/
 
@@ -294,3 +296,4 @@ theorem isPerfectComplex_of_forall_isPerfectComplex_restrict
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

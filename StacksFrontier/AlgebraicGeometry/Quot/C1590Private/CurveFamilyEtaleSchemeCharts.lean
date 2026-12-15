@@ -35,11 +35,13 @@ presentation, proper) are those of the family by base change.
 * [Stacks Project, Tag 0DQ0](https://stacks.math.columbia.edu/tag/0DQ0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -52,10 +54,11 @@ def HasEtaleLocalSchemeCharts : Prop :=
   ∀ (X : CurveFamily B hZ) (s : (BigFppfOver.toScheme B integerBase hZ).obj X.base),
     ∃ (U Z : BigFppfOver B integerBase hZ) (φ : U ⟶ X.base) (q : Z ⟶ U)
       (p : schemeSpace Z ⟶ X.total),
-      Etale ((BigFppfOver.toScheme B integerBase hZ).map φ) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map φ) ∧
         s ∈ Set.range ((BigFppfOver.toScheme B integerBase hZ).map φ) ∧
         IsPullback p (schemeSpaceMap q) X.toBase (schemeSpaceMap φ)
 
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

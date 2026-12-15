@@ -128,16 +128,18 @@ propagation runs through the surjections `π_*ℐ ⊗_{𝒪_X} π_*(ℐ^n) → �
   spaces.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 attribute [local instance] pointTopology
 
@@ -152,7 +154,7 @@ Noetherian.**  The morphism `π : Y → X` is finite, hence locally of finite ty
 Noetherianity passes to the source of a morphism locally of finite type by Stacks 04ZK. -/
 theorem hasEtaleLocalProperty_isLocallyNoetherian_of_resolutionSituation
     (hX : IsNoetherian B S hS hZ X.obj) :
-    HasEtaleLocalProperty B S hS D.Y.obj (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+    HasEtaleLocalProperty B S hS D.Y.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
   isLocallyNoetherian_of_isLocallyOfFiniteType B S hS D.Y.property X.property D.π
     (isLocallyOfFiniteType_of_isFinite B S hS D.Y.property X.property D.isFinite_π) hX.2.2
 
@@ -211,7 +213,7 @@ theorem isCoherent_idealSheafPow_of_resolutionSituation (hX : IsNoetherian B S h
     IsCoherent B S hS D.Y.obj D.Y.property (SheafOfModules.idealSheafPow D.I
         n).toSheafOfModules := by
   have : Fact (HasEtaleLocalProperty B S hS D.Y.obj
-      (fun T : Scheme.{u} => IsLocallyNoetherian T)) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) :=
     ⟨hasEtaleLocalProperty_isLocallyNoetherian_of_resolutionSituation B S hS hZ X hqc hqs D hX⟩
   have hcoh : SheafOfModules.IsCoherentOnSite
       (SheafOfModules.idealSheafPow D.I n).toSheafOfModules :=
@@ -304,3 +306,4 @@ theorem smul_eq_zero_of_idealSmul_idealPow_top_eq_bot (Z : AlgebraicSpaces B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

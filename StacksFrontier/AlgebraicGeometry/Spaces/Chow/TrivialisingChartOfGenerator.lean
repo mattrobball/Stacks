@@ -51,15 +51,17 @@ of this statement here, the charts cut out by affine opens of a chart scheme bei
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A section generating the sections of a module over a chart freely gives a basis of them
 indexed by `Fin 1`: the map `r ↦ r • t` is then a linear isomorphism from the regular functions,
@@ -86,7 +88,7 @@ the slice at `V` as a single copy of the structure sheaf, and
 family. -/
 theorem isTrivialisingChart_of_bijective_smul {Y : AlgebraicSpaces B S hS}
     (G : Modules.{u, u} B S hS Y.obj Y.property) (hG : IsCartesianOnAffineCharts G)
-    (V : SmallEtale B S hS Y.obj) (hV : IsAffine (chartScheme V))
+    (V : SmallEtale B S hS Y.obj) (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (t : G.val.obj (op V))
     (ht : Function.Bijective fun r : chartRing B S hS Y.obj Y.property V ↦ r • t) :
     IsTrivialisingChart B S hS G V := by
@@ -102,7 +104,7 @@ theorem isTrivialisingChart_of_bijective_smul_of_isInvertible {Y : AlgebraicSpac
     (G : Modules.{u, u} B S hS Y.obj Y.property)
     (hG : AlgebraicGeometry.SheafOfModules.IsInvertible (structureCommRings B S hS Y)
       (structureRingSheaf B S hS Y).property G)
-    (V : SmallEtale B S hS Y.obj) (hV : IsAffine (chartScheme V))
+    (V : SmallEtale B S hS Y.obj) (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (t : G.val.obj (op V))
     (ht : Function.Bijective fun r : chartRing B S hS Y.obj Y.property V ↦ r • t) :
     IsTrivialisingChart B S hS G V :=
@@ -112,3 +114,4 @@ theorem isTrivialisingChart_of_bijective_smul_of_isInvertible {Y : AlgebraicSpac
 end AlgebraicGeometry.Space
 
 end
+end Stacks

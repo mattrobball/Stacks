@@ -118,9 +118,10 @@ definitionally equal, so no bridge is needed between the local criterion and the
 * [Stacks Project, Tag 08CR](https://stacks.math.columbia.edu/tag/08CR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 
 universe u d w
 
@@ -333,3 +334,4 @@ theorem isPerfect_derivedEta_obj (S : ComplexAndDivisorSituation.{u, d})
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

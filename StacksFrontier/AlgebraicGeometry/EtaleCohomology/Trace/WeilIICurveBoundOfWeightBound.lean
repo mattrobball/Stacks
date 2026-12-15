@@ -27,7 +27,7 @@ of the curve case to opens of the affine line, in the proof of
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -38,18 +38,18 @@ smooth separated geometrically connected curve over a finite field satisfies the
 lisse ℓ-adic sheaves (`ℓ` prime to the characteristic), then `WeilIICurveBound` holds, by
 applying it to `ℱ_ρ`. -/
 public theorem weilIICurveBound_of_satisfiesWeightBound
-    (hS : ∀ (B : BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
+    (hS : ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
       [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
         ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
           (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-          (SmallEtale.topology B S.obj S.property)
-          (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-      [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-        HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+          (topology B S.obj S.property)
+          (topology B T.obj T.property)).IsRightAdjoint]
+      [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+        HasWeakSheafify ((topology B T.obj T.property).over V)
           (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-      [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+      [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-      [IsNoetherian U.obj] [Fact ℓ.Prime] [ConnectedSpace U.obj]
+      [AlgebraicGeometry.IsNoetherian U.obj] [Fact ℓ.Prime] [ConnectedSpace U.obj]
       (k : Type u) [Field k] [Fintype k] (f : U.obj ⟶ Spec (.of k))
       [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [SmoothOfRelativeDimension 1 f]
       (kbar : Type u) [Field kbar] [Algebra k kbar] [IsAlgClosure k kbar]
@@ -59,7 +59,7 @@ public theorem weilIICurveBound_of_satisfiesWeightBound
     WeilIICurveBound.{u} := by
   intro B U ℓ i1 i2 _ _ _ _ k _ _ f _ _ _ _ j kbar _ _ _ _ p n _ _ hcard hℓ x r ρ hρ ι w hmix hreal
     i _ z hz
-  have i3 : ∀ (m : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  have i3 : ∀ (m : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (m + 1)))) := fun m T =>
     AlgebraicGeometry.hasWeakSheafify_smallEtale_of_scheme B
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (m + 1)))) T

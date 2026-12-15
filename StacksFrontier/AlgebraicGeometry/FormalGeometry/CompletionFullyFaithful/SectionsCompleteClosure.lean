@@ -109,12 +109,12 @@ compatible. -/
 private lemma pullbackMap_app_compatible {F G : X.Modules} (φ : F ⟶ G)
     (x : ∀ n : ℕ, Γ((Scheme.Modules.pullback (nthInfinitesimalNeighbourhoodι i n)).obj F, ⊤))
     (hx : ∀ (n m : ℕ) (h : n ≤ m),
-      pullbackSectionsMap F (nthInfinitesimalNeighbourhoodTransition i h) (x m) = x n)
+      AlgebraicGeometry.pullbackSectionsMap F (nthInfinitesimalNeighbourhoodTransition i h) (x m) = x n)
     (n m : ℕ) (h : n ≤ m) :
-    pullbackSectionsMap G (nthInfinitesimalNeighbourhoodTransition i h)
+    AlgebraicGeometry.pullbackSectionsMap G (nthInfinitesimalNeighbourhoodTransition i h)
         (((Scheme.Modules.pullback (nthInfinitesimalNeighbourhoodι i m)).map φ).app ⊤ (x m)) =
       ((Scheme.Modules.pullback (nthInfinitesimalNeighbourhoodι i n)).map φ).app ⊤ (x n) :=
-  (pullbackSectionsMap_natural φ (nthInfinitesimalNeighbourhoodTransition i h) (x m)).trans
+  (AlgebraicGeometry.pullbackSectionsMap_natural φ (nthInfinitesimalNeighbourhoodTransition i h) (x m)).trans
     (congrArg (fun z => ((Scheme.Modules.pullback
       (nthInfinitesimalNeighbourhoodι i n)).map φ).app ⊤ z) (hx n m h))
 
@@ -122,10 +122,10 @@ private lemma pullbackMap_app_compatible {F G : X.Modules} (φ : F ⟶ G)
 correspondingly pushed-forward pullbacks. -/
 private lemma pullbackGlobalSections_app_eq {W : Scheme.{u}} (g : W ⟶ X) {F G : X.Modules}
     (φ : F ⟶ G) {y : Γ(F, ⊤)} {z : Γ((Scheme.Modules.pullback g).obj F, ⊤)}
-    (h : pullbackGlobalSections g F y = z) :
-    pullbackGlobalSections g G (φ.app ⊤ y) =
+    (h : AlgebraicGeometry.pullbackGlobalSections g F y = z) :
+    AlgebraicGeometry.pullbackGlobalSections g G (φ.app ⊤ y) =
       ((Scheme.Modules.pullback g).map φ).app ⊤ z :=
-  (pullbackGlobalSections_natural g φ y).trans
+  (AlgebraicGeometry.pullbackGlobalSections_natural g φ y).trans
     (congrArg (fun z => ((Scheme.Modules.pullback g).map φ).app ⊤ z) h)
 
 /-- A module split off a finite family of complete modules by a total decomposition of its
@@ -143,7 +143,7 @@ private theorem isInfinitesimalSectionsComplete_of_total {κ : Type*} [Fintype �
   choose t ht htuniq using H
   refine ⟨∑ j, (q j).app ⊤ (t j), fun n => ?_, fun y hy => ?_⟩
   · refine (map_sum (ConcreteCategory.hom
-      (pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) P))
+      (AlgebraicGeometry.pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) P))
       (fun j => (q j).app ⊤ (t j)) Finset.univ).trans ?_
     refine (Finset.sum_congr rfl (fun j _ =>
       (pullbackGlobalSections_app_eq _ (q j) (ht j n)).trans
@@ -219,18 +219,18 @@ public theorem isInfinitesimalSectionsComplete_of_sectionsKernel {E A B : X.Modu
   obtain ⟨w, -, hwuniq⟩ := hB
     (fun n => (0 : Γ((Scheme.Modules.pullback (nthInfinitesimalNeighbourhoodι i n)).obj B, ⊤)))
     (fun n m h => map_zero (ConcreteCategory.hom
-      (pullbackSectionsMap B (nthInfinitesimalNeighbourhoodTransition i h))))
+      (AlgebraicGeometry.pullbackSectionsMap B (nthInfinitesimalNeighbourhoodTransition i h))))
   have hbu : b.app ⊤ u = 0 :=
     (hwuniq (b.app ⊤ u) (fun n =>
       (pullbackGlobalSections_app_eq _ b (hu n)).trans
         ((appMap_comp _ ψ b (s n)).trans
           ((appMap_eq_of_eq _ _ _ hzero (s n)).trans (appMap_zero _ (s n)))))).trans
       (hwuniq 0 (fun n => map_zero (ConcreteCategory.hom
-        (pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) B)))).symm
+        (AlgebraicGeometry.pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) B)))).symm
   obtain ⟨t, htu⟩ := hex u hbu
   refine ⟨t, fun n => hmono n ?_, fun y hy => ?_⟩
-  · exact (pullbackGlobalSections_natural _ ψ t).symm.trans
-      ((congrArg (fun z => pullbackGlobalSections
+  · exact (AlgebraicGeometry.pullbackGlobalSections_natural _ ψ t).symm.trans
+      ((congrArg (fun z => AlgebraicGeometry.pullbackGlobalSections
         (nthInfinitesimalNeighbourhoodι i n) A z) htu).trans (hu n))
   · exact hinj ((huniq (ψ.app ⊤ y) (fun n =>
       pullbackGlobalSections_app_eq _ ψ (hy n))).trans htu.symm)

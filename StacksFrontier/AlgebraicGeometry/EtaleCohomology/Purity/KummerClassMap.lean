@@ -63,9 +63,9 @@ sheaf of `μ_N` as a sheaf of `ℤ/N`-modules. -/
 def kummerDivisorPullbackSection :
     ToType ((((smallEtalePushforwardAb j).rightDerived 1).obj ((smallEtalePullbackAb j).obj
       (smallEtaleModuleSheafForgetAb (ZMod N) (rootsOfUnityModule.{u, 0} U N)))).obj.obj
-        (op ((opensToEtale U).obj ⊤))) :=
+        (op ((AlgebraicGeometry.opensToEtale U).obj ⊤))) :=
   (((smallEtalePushforwardAb j).rightDerived 1).map
-      (pullbackRootsOfUnityIso j N hNU).inv).hom.app (op ((opensToEtale U).obj ⊤))
+      (pullbackRootsOfUnityIso j N hNU).inv).hom.app (op ((AlgebraicGeometry.opensToEtale U).obj ⊤))
     (kummerDivisorSection j (NeZero.ne N) hN hNU i hj hcov)
 
 /-- **The purity map on underlying abelian sheaves**: `𝓗om(μ_N, H) ⟶ R¹ j_*(j⁻¹ H)`,
@@ -74,7 +74,7 @@ def kummerClassMapAb (H : Sheaf (smallEtaleTopology U) (ModuleCat.{u + 1} (ZMod 
     smallEtaleModuleSheafForgetAb (ZMod N) (twistNegOneModule.{u, 0} U N H) ⟶
       ((smallEtalePushforwardAb j).rightDerived 1).obj
         ((smallEtalePullbackAb j).obj (smallEtaleModuleSheafForgetAb (ZMod N) H)) :=
-  higherDirectImageClassMap j 1 (isTerminal_opensToEtale_top U)
+  higherDirectImageClassMap j 1 (AlgebraicGeometry.isTerminal_opensToEtale_top U)
     (kummerDivisorPullbackSection j N hN hNU i hj hcov)
 
 /-- The underlying abelian sheaf of `R¹ j_*(j⁻¹ H)`, for `H` a sheaf of `ℤ/N`-modules, is

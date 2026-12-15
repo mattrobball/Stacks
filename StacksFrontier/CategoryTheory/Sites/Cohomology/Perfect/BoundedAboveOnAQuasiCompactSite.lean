@@ -68,13 +68,15 @@ has zero homology in degree `n`, by `CategoryTheory.ShortComplex.isZero_homology
 * [Stacks Project, Tag 090H](https://stacks.math.columbia.edu/tag/090H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u})
 variable [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{u}]
@@ -93,7 +95,7 @@ The covering perfectness supplies at `U` is cut down to finitely many arrows, wh
 quasi-compactness permits, and the finitely many degrees above which the chosen models vanish
 are dominated by a single one. -/
 theorem exists_coversTop_isStrictlyPerfect_uniformBound
-    (U : X.C) (hU : IsTerminal U) (hqc : X.J.IsQuasiCompactObject U)
+    (U : X.C) (hU : IsTerminal U) (hqc : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject X.J U))
     (E : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     (hE : X.IsPerfectComplex E) :
     ∃ (ι : Type u) (_ : Finite ι) (V : ι → X.C) (b : ℤ), X.J.CoversTop V ∧
@@ -105,7 +107,7 @@ theorem exists_coversTop_isStrictlyPerfect_uniformBound
   classical
   obtain ⟨S, hScov, hmodels⟩ := hE U
   obtain ⟨ι, hιfin, V, f, hfS, hcov⟩ :=
-    GrothendieckTopology.exists_finite_ofArrows_mem_of_isQuasiCompactObject hqc S hScov
+    CategoryTheory.GrothendieckTopology.exists_finite_ofArrows_mem_of_isQuasiCompactObject hqc S hScov
   have : Finite ι := hιfin
   choose P hP q hq using fun i : ι => hmodels (f i) (hfS i)
   have hlocal : ∀ i : ι, ∃ b : ℤ, ∀ n : ℤ, b < n → IsZero ((P i).X n) := by
@@ -134,7 +136,7 @@ and over each of them a strictly perfect model computes `E` and vanishes above o
 `b`. Above `b` the cohomology sheaves of `E` therefore restrict to zero on a family covering the
 final object, so they vanish. -/
 theorem exists_isLE_of_isPerfect
-    (U : X.C) (hU : IsTerminal U) (hqc : X.J.IsQuasiCompactObject U)
+    (U : X.C) (hU : IsTerminal U) (hqc : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject X.J U))
     (E : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (hE : X.IsPerfect E) : ∃ b : ℤ, E.IsLE b := by
   obtain ⟨Ecpx, hEcpx, ⟨e⟩⟩ := hE
@@ -164,3 +166,4 @@ theorem exists_isLE_of_isPerfect
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

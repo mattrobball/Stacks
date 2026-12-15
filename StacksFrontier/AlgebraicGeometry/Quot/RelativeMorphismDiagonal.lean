@@ -33,15 +33,17 @@ In this development `Y ⟶ B` is `z : Z ⟶ Q` and `X ⟶ B` is `x : X ⟶ Q`.
 * [Stacks Project, Tag 0DM6](https://stacks.math.columbia.edu/tag/0DM6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Z X Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {z : Z ⟶ Q} {x : X ⟶ Q}
     (hZ : IsAlgebraicSpace B S hS Z) (hX : IsAlgebraicSpace B S hS X)
     (hQ : IsAlgebraicSpace B S hS Q)
@@ -96,7 +98,7 @@ theorem diagonal_relativeHomProjection (hsep : IsSeparated B S hS x)
     (hflat : IsFlat B S hS z) (hproper : IsProper B S hS z) :
     (closedImmersionFinitePresentation (B := B) (S := S) (hS := hS)).presheaf
       (pullback.diagonal (relativeHomProjection B S hS Z X Q z x hZ hX hQ)) :=
-  MorphismProperty.presheaf_pullbackDiagonal_of_equalizerLoci _ _
+  CategoryTheory.MorphismProperty.presheaf_pullbackDiagonal_of_equalizerLoci _ _
     fun a p q hpq =>
       exists_equalizerLocus_relativeHom hZ hX hQ hsep hxfp hfp hflat hproper a p q hpq
 
@@ -112,3 +114,4 @@ theorem isSeparated_relativeHomProjection (hsep : IsSeparated B S hS x)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

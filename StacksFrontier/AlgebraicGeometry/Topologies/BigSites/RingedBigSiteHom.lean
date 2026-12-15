@@ -93,22 +93,24 @@ sites, which the `Type (u + 1)` site condition cannot carry.
 * [Stacks Project, Tag 03FE](https://stacks.math.columbia.edu/tag/03FE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {τ : CoveringTopology} (B : BigSite.{u} τ)
 
 /-- The inclusion of the chosen category of schemes of a big site into all schemes, uniformly
 in the topology. -/
-public abbrev bigSiteInclusion : siteCategory B ⥤ Scheme.{u} :=
+public abbrev bigSiteInclusion : siteCategory B ⥤ AlgebraicGeometry.Scheme.{u} :=
   schemeBelowInclusion (cutoff τ B)
 
-variable (S : Scheme.{u}) (hS : S.size < cutoff τ B)
+variable (S : AlgebraicGeometry.Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B)
 
 /-- The localization at `S` of a big site, presented as in Stacks 03DU by the functor to the
 schemes over `S` recording the structure morphism of each object. -/
@@ -141,7 +143,7 @@ public noncomputable abbrev bigSiteRingedSite : RingedSite.{u + 1, u, u} :=
   ChangeOfSites.ringedSite S (overTopology τ B S hS) (bigSiteToOver B S hS)
     (bigSite_structure_isSheaf B S hS)
 
-variable {S} {T : Scheme.{u}} {hS} {hT : T.size < cutoff τ B}
+variable {S} {T : AlgebraicGeometry.Scheme.{u}} {hS} {hT : (AlgebraicGeometry.Scheme.size T) < cutoff τ B}
   (f : base B T hT ⟶ base B S hS)
 
 /-- Base change along `f` is continuous for the two localized topologies: a localized big site
@@ -177,7 +179,7 @@ public theorem isMorphismOfSites_bigSiteBaseChange :
 public noncomputable def bigSiteBaseChangeProjections :
     Over.pullback f ⋙ bigSiteToOver B T hT ⋙ Over.forget T ⟶
       bigSiteToOver B S hS ⋙ Over.forget S :=
-  Functor.whiskerRight (Over.pullbackForget f) (bigSiteInclusion B)
+  Functor.whiskerRight (CategoryTheory.Over.pullbackForget f) (bigSiteInclusion B)
 
 /-- At an object `S'/S`, the projection transformation is the first projection
 `T ×_S S' ⟶ S'` of the underlying schemes. -/
@@ -207,7 +209,7 @@ the projection `T ×_S S' ⟶ S'`. -/
 @[simp]
 public theorem bigSiteStructureSharp_hom_app (X : Over (base B S hS)) :
     (bigSiteStructureSharp B f).hom.app (op X) =
-      Scheme.Γ.map (op ((bigSiteInclusion B).map (pullback.fst X.hom f))) := rfl
+      AlgebraicGeometry.Scheme.Γ.map (op ((bigSiteInclusion B).map (pullback.fst X.hom f))) := rfl
 
 /-- **Stacks 070R, part (1), in all five topologies at once.**  A morphism of schemes of a big
 `τ`-site makes the morphism of big sites `f_big : (\Sch/T)_τ ⟶ (\Sch/S)_τ` a morphism of ringed
@@ -239,3 +241,4 @@ public theorem bigSiteRingedSiteHom_fsharp :
 end AlgebraicGeometry
 
 end
+end Stacks

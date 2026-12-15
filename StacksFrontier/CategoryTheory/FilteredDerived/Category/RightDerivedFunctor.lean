@@ -40,9 +40,10 @@ built directly rather than by passing to opposite categories.
 * [Stacks Project, Tag 03TD](https://stacks.math.columbia.edu/tag/03TD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe vA vB uA uB
 
@@ -97,3 +98,4 @@ noncomputable def filteredRightDerivedFunctorComparison (T : A ⥤ B) [T.Additiv
 end CategoryTheory.FilteredDerived
 
 end
+end Stacks

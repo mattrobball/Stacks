@@ -110,7 +110,7 @@ theorem terminal (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L] :
     Stacks.HighTwistDevissage.additive_hfunctor X ⊤ q
   have : ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).flip.obj
       (Stacks.Ample.tensorPowModule X L (n : ℤ))).Additive :=
-    Functor.flip_obj_additive
+    CategoryTheory.Functor.flip_obj_additive
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf)
       (Stacks.Ample.tensorPowModule X L (n : ℤ))
   exact (Hfunctor X.ringCatSheaf ⊤ q).map_isZero

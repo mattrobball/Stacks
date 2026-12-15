@@ -109,7 +109,7 @@ public theorem isIso_restrictFunctor_map_rightDerivedPlus_map {X Y : Scheme.{u}}
     (V : Y.Opens) (p : ℕ) {G H : X.Modules} (φ : G ⟶ H)
     [IsIso ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).map φ)] :
     IsIso ((Scheme.Modules.restrictFunctor V.ι).map
-      (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).map φ)) := by
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).map φ)) := by
   have hι := Stacks.DerivedIndexing.rightDerivedIso (Scheme.Modules.pushforward f) p
   have hnat := hι.hom.naturality φ
   have h1 : IsIso ((Scheme.Modules.restrictFunctor V.ι).map
@@ -122,7 +122,7 @@ public theorem isIso_restrictFunctor_map_rightDerivedPlus_map {X Y : Scheme.{u}}
   exact IsIso.of_isIso_comp_left
     ((Scheme.Modules.restrictFunctor V.ι).map (hι.hom.app G))
     ((Scheme.Modules.restrictFunctor V.ι).map
-      (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).map φ))
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).map φ))
 
 /-- The unit `𝒢 ⟶ (j_U)_*(𝒢|_U)` of `AlgebraicGeometry.Scheme.Modules.restrictAdjunction`
 becomes an isomorphism after restriction to `U`.
@@ -159,7 +159,7 @@ away over `V`. -/
 public instance isIso_restrictFunctor_map_rightDerivedPlus_unit {X Y : Scheme.{u}} (f : X ⟶ Y)
     (V : Y.Opens) (p : ℕ) (G : X.Modules) :
     IsIso ((Scheme.Modules.restrictFunctor V.ι).map
-      (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).map
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).map
         ((Scheme.Modules.restrictAdjunction (f ⁻¹ᵁ V).ι).unit.app G))) :=
   isIso_restrictFunctor_map_rightDerivedPlus_map f V p _
 

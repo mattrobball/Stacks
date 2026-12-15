@@ -39,6 +39,7 @@ content of Stacks 04Q0.
 * [Stacks Project, Tag 04Q7](https://stacks.math.columbia.edu/tag/04Q7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
@@ -46,6 +47,7 @@ open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 universe u
 
 namespace CategoryTheory.IsPullback
+open scoped _root_.CategoryTheory.IsPullback
 
 /-- A cartesian square stays cartesian after composing both legs of its cospan with a single
 isomorphism. -/
@@ -58,14 +60,15 @@ theorem comp_isIso {C : Type*} [Category C] {W X Y Z Z' : C} {fst : W ⟶ X} {sn
 end CategoryTheory.IsPullback
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 04Q7.** For a morphism of groupoid schemes over a field which is the
 identity on the common scheme of objects, the closure of the image on arrows is stable under
 composition. -/
 @[stacks 04Q7]
-theorem comp_mapsTo_closure_range_mapArrows {S : Scheme.{u}} {k : Type u} [Field k]
+theorem comp_mapsTo_closure_range_mapArrows {S : AlgebraicGeometry.Scheme.{u}} {k : Type u} [Field k]
     {G₁ G₂ : GroupoidScheme S} (F : GroupoidScheme.Hom G₁ G₂)
-    (hobjects : G₁.objects = G₂.objects) (hfield : G₁.objects.left = Spec (.of k))
+    (hobjects : G₁.objects = G₂.objects) (hfield : G₁.objects.left = AlgebraicGeometry.Spec (.of k))
     (hmapObjects : F.mapObjects = eqToHom hobjects) :
     Set.MapsTo G₂.comp.left.base
       ((pullback.fst G₂.source G₂.target).left.base ⁻¹'
@@ -73,11 +76,11 @@ theorem comp_mapsTo_closure_range_mapArrows {S : Scheme.{u}} {k : Type u} [Field
         (pullback.snd G₂.source G₂.target).left.base ⁻¹'
           closure (Set.range F.mapArrows.left.base))
       (closure (Set.range F.mapArrows.left.base)) := by
-  have hfield₂ : G₂.objects.left = Spec (.of k) := by rw [← hobjects]; exact hfield
-  let pA : G₁.arrows.left ⟶ Spec (.of k) := G₁.source.left ≫ eqToHom hfield
-  let pB : G₁.arrows.left ⟶ Spec (.of k) := G₁.target.left ≫ eqToHom hfield
-  let pX : G₂.arrows.left ⟶ Spec (.of k) := G₂.source.left ≫ eqToHom hfield₂
-  let pY : G₂.arrows.left ⟶ Spec (.of k) := G₂.target.left ≫ eqToHom hfield₂
+  have hfield₂ : G₂.objects.left = AlgebraicGeometry.Spec (.of k) := by rw [← hobjects]; exact hfield
+  let pA : G₁.arrows.left ⟶ AlgebraicGeometry.Spec (.of k) := G₁.source.left ≫ eqToHom hfield
+  let pB : G₁.arrows.left ⟶ AlgebraicGeometry.Spec (.of k) := G₁.target.left ≫ eqToHom hfield
+  let pX : G₂.arrows.left ⟶ AlgebraicGeometry.Spec (.of k) := G₂.source.left ≫ eqToHom hfield₂
+  let pY : G₂.arrows.left ⟶ AlgebraicGeometry.Spec (.of k) := G₂.target.left ≫ eqToHom hfield₂
   have hmapObjects' : F.mapObjects.left ≫ eqToHom hfield₂ = eqToHom hfield := by
     rw [show F.mapObjects.left = (eqToHom hobjects).left from
       congrArg Over.Hom.left hmapObjects]
@@ -91,11 +94,11 @@ theorem comp_mapsTo_closure_range_mapArrows {S : Scheme.{u}} {k : Type u} [Field
       G₁.target.left ≫ eqToHom hfield
     rw [← Category.assoc, F.map_target_left, Category.assoc, hmapObjects']
   let i₁ : (pullback G₁.source G₁.target).left ≅ pullback pA pB :=
-    ((overFibreProduct_isPullback G₁.source G₁.target).comp_isIso
-      (eqToHom hfield)).isoPullback
+    ((CategoryTheory.IsPullback.comp_isIso (overFibreProduct_isPullback G₁.source G₁.target)
+      (eqToHom hfield))).isoPullback
   let i₂ : (pullback G₂.source G₂.target).left ≅ pullback pX pY :=
-    ((overFibreProduct_isPullback G₂.source G₂.target).comp_isIso
-      (eqToHom hfield₂)).isoPullback
+    ((CategoryTheory.IsPullback.comp_isIso (overFibreProduct_isPullback G₂.source G₂.target)
+      (eqToHom hfield₂))).isoPullback
   have hi₁fst : i₁.hom ≫ pullback.fst pA pB = (pullback.fst G₁.source G₁.target).left :=
     IsPullback.isoPullback_hom_fst _
   have hi₁snd : i₁.hom ≫ pullback.snd pA pB = (pullback.snd G₁.source G₁.target).left :=
@@ -145,7 +148,7 @@ theorem comp_mapsTo_closure_range_mapArrows {S : Scheme.{u}} {k : Type u} [Field
           f.base (i₁.inv.base z₀)) hcomm
     have hcomp : G₂.comp.left.base (F.mapComposable.left.base (i₁.inv.base z₀)) =
         F.mapArrows.left.base (G₁.comp.left.base (i₁.inv.base z₀)) := by
-      simpa only [Over.comp_left, Scheme.Hom.comp_apply] using
+      simpa only [Over.comp_left, AlgebraicGeometry.Scheme.Hom.comp_apply] using
         congrArg (fun f : (pullback G₁.source G₁.target).left ⟶ G₂.arrows.left =>
           f.base (i₁.inv.base z₀)) (congrArg Over.Hom.left F.comp_mapArrows.symm)
     rw [hpt]
@@ -155,8 +158,8 @@ theorem comp_mapsTo_closure_range_mapArrows {S : Scheme.{u}} {k : Type u} [Field
   have hmem : i₂.hom.base x ∈ closure (Set.range m.base) := by
     rw [← hprod]
     refine ⟨?_, ?_⟩
-    · simpa only [Set.mem_preimage, ← Scheme.Hom.comp_apply, hi₂fst] using hx.1
-    · simpa only [Set.mem_preimage, ← Scheme.Hom.comp_apply, hi₂snd] using hx.2
+    · simpa only [Set.mem_preimage, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hi₂fst] using hx.1
+    · simpa only [Set.mem_preimage, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hi₂snd] using hx.2
   have hresult := ((image_closure_subset_closure_image c.continuous).trans
     (closure_mono himage)) ⟨i₂.hom.base x, hmem, rfl⟩
   have hcancel : c.base (i₂.hom.base x) = G₂.comp.left.base x := by
@@ -167,3 +170,4 @@ theorem comp_mapsTo_closure_range_mapArrows {S : Scheme.{u}} {k : Type u} [Field
 end AlgebraicGeometry
 
 end
+end Stacks

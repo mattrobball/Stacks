@@ -80,7 +80,7 @@ universe v u w z
 
 namespace Stacks.NaiveCotangentDegreeZero
 
-open AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite universalDerivationOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite universalDerivationOfSite)
 
 /-! ### Derivations along a locally surjective homomorphism -/
 
@@ -166,7 +166,7 @@ end Homology
 
 section Schemes
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 /-- For a morphism of schemes that is surjective on stalks, the structural homomorphism
 `i^{-1}𝒪_X ⟶ 𝒪_Z` is locally surjective.  Its stalk at `z` is, up to the canonical
@@ -202,9 +202,9 @@ assertion is the conjunction of the two degreewise statements `H⁻¹(NL_{Z/X}) 
 anywhere in this library, and the attribute is scoped accordingly. -/
 @[stacks 0FV2 "degreewise form of the shift statement, degree 0 clause only: \
 H^0(NL_{Z/X}) = 0; NOT the identification of H^{-1}(NL_{Z/X}) with the conormal sheaf"]
-theorem isZero_homology_zero_naiveCotangentComplex_of_isImmersion {Z X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isZero_homology_zero_naiveCotangentComplex_of_isImmersion {Z X : Scheme.{u}}
     (i : Z ⟶ X) [IsImmersion i] :
-    Limits.IsZero ((naiveCotangentComplex i).homology 0) := by
+    Limits.IsZero ((Stacks.AlgebraicGeometry.Scheme.naiveCotangentComplex i).homology 0) := by
   have : CategoryTheory.Presheaf.IsLocallySurjective
       (Opens.grothendieckTopology Z.toRingedSpace.carrier)
       (Stacks.Sheaves.RingedSpaceDifferentials.inverseImageStructureMap

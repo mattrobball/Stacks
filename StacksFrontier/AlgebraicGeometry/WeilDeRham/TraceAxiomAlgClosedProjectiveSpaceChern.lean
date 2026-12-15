@@ -87,7 +87,7 @@ theorem coord_c₁_twistingSheaf_pow_ne_zero (hA2 : 𝔇.PullbackAxiom)
       (Stacks.Chow.bundleTwist M)) (isInvertible_pullback_obj _ _
         (Stacks.Chow.isInvertible_bundleTwist M))
   obtain ⟨m, hm⟩ := Stacks.PicardUFD.twistPicardHom_surjective_general k d L
-  have hm' : (L : ((toScheme k).obj P).picardGroup) =
+  have hm' : (L : (AlgebraicGeometry.Scheme.picardGroup ((toScheme k).obj P))) =
       m • Stacks.PicardUFD.twistPicardHom k d 1 := by
     rw [← map_zsmul, smul_eq_mul, mul_one]
     exact hm.symm
@@ -110,7 +110,7 @@ theorem coord_c₁_twistingSheaf_pow_ne_zero (hA2 : 𝔇.PullbackAxiom)
 theorem coeff_cohomologicalChernCharacter_projectiveSpaceTwistClass_ne_zero [CharZero F]
     {𝔇 : FirstChernClassData k F}
     {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-      VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
+      AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
     (h : 𝔇.IsCohomologicalChernCharacter ch) (hA1 : 𝔇.CoproductAxiom)
     (hA2 : 𝔇.PullbackAxiom) (hA3 : 𝔇.ProjectiveBundleAxiom) (hA5 : 𝔇.KunnethAxiom) (d : ℕ) :
     PowerSeries.coeff d (h.lift (projectiveSpace k d) (projectiveSpaceTwistClass k d)) ≠ 0 := by
@@ -118,7 +118,7 @@ theorem coeff_cohomologicalChernCharacter_projectiveSpaceTwistClass_ne_zero [Cha
     _).mp (Stacks.PicardUFD.isInvertible_twistingSheaf k (n := d) 1)
   intro h0
   have hch := h.lift_classOf hA1 hA3 (projectiveSpace k d)
-    (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1) hL
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1) hL
   have h2 := (Weak.coeff_expFirstChernClass (𝔚 := 𝔇.toChernSetup hA1 hA3) (projectiveSpace k d)
     (Stacks.PicardUFD.twistPicardHom k d 1) d).symm.trans
       ((congrArg (PowerSeries.coeff d) hch).symm.trans h0)
@@ -137,7 +137,7 @@ of `Stacks.WeilDeRham.coeff_cohomologicalChernCharacter_projectiveSpaceTwistClas
 theorem cohomologicalChernCharacter_projectiveSpaceTwistClass_ne_zero [CharZero F]
     {𝔇 : FirstChernClassData k F}
     {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,
-      VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
+      AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj X) → ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n}
     (h : 𝔇.IsCohomologicalChernCharacter ch) (hA1 : 𝔇.CoproductAxiom)
     (hA2 : 𝔇.PullbackAxiom) (hA3 : 𝔇.ProjectiveBundleAxiom) (hA5 : 𝔇.KunnethAxiom) (d : ℕ) :
     ch (projectiveSpace k d) (projectiveSpaceTwistClass k d) d ≠ 0 := by

@@ -55,21 +55,23 @@ since a lift is only ever used up to isomorphism.
 * [Stacks Project, Tag 04XD](https://stacks.math.columbia.edu/tag/04XD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The fibres of a category representable by an algebraic space are essentially small**: such
 a category is an algebraic stack by Stacks 026O, so
 `AlgebraicGeometry.Stack.essentiallySmall_fiber_algebraicStack` applies. -/
 theorem essentiallySmall_fiber_of_isRepresentableByAlgebraicSpace
-    (𝒱 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒱 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒱 : IsRepresentableByAlgebraicSpace B S hS 𝒱) (V : BigFppfOver B S hS) :
     EssentiallySmall.{u} (𝒱.val.p.Fiber V) :=
   essentiallySmall_fiber_algebraicStack B S hS
@@ -77,7 +79,7 @@ theorem essentiallySmall_fiber_of_isRepresentableByAlgebraicSpace
       AlgebraicStacks.{u, u} B S hS) V
 
 variable {B S hS}
-variable {𝒱 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒱 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- **Essential smallness of fibres descends along a locally essentially surjective
 1-morphism.** Let `f : 𝒱 ⟶ 𝒳` be a 1-morphism of categories fibred in groupoids over the big
@@ -89,12 +91,12 @@ This is the descent bound `CategoryTheory.Functor.essentiallySmall_fiber_of_exis
 with the skeleta of the fibres of `𝒱` as its small family; the sheaf condition it needs is
 condition (2) of Stacks 026F, a projection of the stack hypothesis on `𝒳`. -/
 theorem essentiallySmall_fiber_of_localEssSurj (f : 𝒱 ⟶ 𝒳)
-    (h𝒳 : Functor.IsStack 𝒳.val.p (BigFppfOver.topology B S hS))
+    (h𝒳 : CategoryTheory.Functor.IsStack 𝒳.val.p (BigFppfOver.topology B S hS))
     (hess : ∀ V : BigFppfOver B S hS, EssentiallySmall.{u} (𝒱.val.p.Fiber V))
     (hlift : ∀ (V : BigFppfOver B S hS) (y : 𝒳.val.p.Fiber V),
       ∃ R ∈ BigFppfOver.topology B S hS V,
         ∀ ⦃T : BigFppfOver B S hS⦄ ⦃k : T ⟶ V⦄, R.arrows k →
-          ∃ (z : 𝒱.val.obj) (φ : (CatFiberedInGroupoids.homFunctor f).obj z ⟶ y.val),
+          ∃ (z : 𝒱.val.obj) (φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj z ⟶ y.val),
             𝒳.val.p.IsHomLift k φ)
     (U : BigFppfOver B S hS) : EssentiallySmall.{u} (𝒳.val.p.Fiber U) := by
   classical
@@ -102,11 +104,11 @@ theorem essentiallySmall_fiber_of_localEssSurj (f : 𝒱 ⟶ 𝒳)
   have := essentiallySmall_bigFppfOver B S hS
   have hsmall : ∀ V : BigFppfOver B S hS, Small.{u} (Skeleton (𝒱.val.p.Fiber V)) :=
     fun V => ((essentiallySmall_iff (𝒱.val.p.Fiber V)).1 (hess V)).1
-  set G := CatFiberedInGroupoids.homFunctor f
-  have hG : G ⋙ 𝒳.val.p = 𝒱.val.p := CatFiberedInGroupoids.homFunctor_comp_p f
-  refine Functor.essentiallySmall_fiber_of_exists_localIso 𝒳.val.p
+  set G := CategoryTheory.CatFiberedInGroupoids.homFunctor f
+  have hG : G ⋙ 𝒳.val.p = 𝒱.val.p := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f
+  refine CategoryTheory.Functor.essentiallySmall_fiber_of_exists_localIso 𝒳.val.p
     (Zs := fun V => Skeleton (𝒱.val.p.Fiber V))
-    (fun V z => (Functor.Fiber.mapOfComp 𝒱.val.p 𝒳.val.p G hG V).obj
+    (fun V z => (CategoryTheory.Functor.Fiber.mapOfComp 𝒱.val.p 𝒳.val.p G hG V).obj
       ((fromSkeleton (𝒱.val.p.Fiber V)).obj z))
     (fun V a b => h𝒳.isMorSheaf V a b) ?_ U
   intro V x
@@ -117,11 +119,11 @@ theorem essentiallySmall_fiber_of_localEssSurj (f : 𝒱 ⟶ 𝒳)
   have hcart : 𝒳.val.p.IsStronglyCartesian k φ :=
     𝒳.isFiberedInGroupoids.isStronglyCartesian_homLift k φ
   set zT : 𝒱.val.p.Fiber T := Functor.Fiber.mk ((Functor.congr_obj hG z).symm.trans hzb)
-  have hmk : (Functor.Fiber.mapOfComp 𝒱.val.p 𝒳.val.p G hG T).obj zT
+  have hmk : (CategoryTheory.Functor.Fiber.mapOfComp 𝒱.val.p 𝒳.val.p G hG T).obj zT
       = (Functor.Fiber.mk hzb : 𝒳.val.p.Fiber T) := rfl
-  exact ⟨toSkeleton zT, ⟨(Functor.Restriction.ofCartesian hzb x.property φ hcart).fiberIso ≪≫
+  exact ⟨toSkeleton zT, ⟨(CategoryTheory.Functor.Restriction.ofCartesian hzb x.property φ hcart).fiberIso ≪≫
     eqToIso hmk.symm ≪≫
-    ((Functor.Fiber.mapOfComp 𝒱.val.p 𝒳.val.p G hG T).mapIso
+    ((CategoryTheory.Functor.Fiber.mapOfComp 𝒱.val.p 𝒳.val.p G hG T).mapIso
       (fromSkeletonToSkeletonIso zT)).symm⟩⟩
 
 /-- **Essential smallness of fibres descends along a flat presentation.** Let `f : 𝒱 ⟶ 𝒳` be a
@@ -133,7 +135,7 @@ locally of finite presentation. Then every fibre of `𝒳` is essentially small.
 Stacks 04XD makes such an `f` locally essentially surjective, so
 `AlgebraicGeometry.Stack.essentiallySmall_fiber_of_localEssSurj` applies. -/
 theorem essentiallySmall_fiber_of_flatPresentation (f : 𝒱 ⟶ 𝒳)
-    (h𝒳 : Functor.IsStack 𝒳.val.p (BigFppfOver.topology B S hS))
+    (h𝒳 : CategoryTheory.Functor.IsStack 𝒳.val.p (BigFppfOver.topology B S hS))
     (hess : ∀ V : BigFppfOver B S hS, EssentiallySmall.{u} (𝒱.val.p.Fiber V))
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
     (hprop : ∀ (V : BigFppfOver B S hS)
@@ -142,9 +144,9 @@ theorem essentiallySmall_fiber_of_flatPresentation (f : 𝒱 ⟶ 𝒳)
       (F : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B V.left.obj V.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map V.hom) 𝒱.val.p 𝒳.val.p y
-          (CatFiberedInGroupoids.homFunctor f))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) 𝒱.val.p 𝒳.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       (let g := (algebraicSpaceMap B S hS V
         ((spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj ⟨F, hF⟩)).hom
        Space.IsSurjective B S hS g ∧ Space.IsFlat B S hS g ∧
@@ -156,3 +158,4 @@ theorem essentiallySmall_fiber_of_flatPresentation (f : 𝒱 ⟶ 𝒳)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

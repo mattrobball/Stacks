@@ -24,15 +24,17 @@ over `S`.
 * [Stacks Project, Tag 0GIB](https://stacks.math.columbia.edu/tag/0GIB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (c : ContractionSituation B S hS)
 
 /-- **Axiom `[-1]` for Artin's contraction functor.** There is an object `T₀` of the big fppf
@@ -40,10 +42,10 @@ site of `S` such that the triples over any locally Noetherian object `U` whose u
 is the spectrum of a field locally of finite type over `S` number at most `size T₀`. -/
 theorem contractionFunctor_sizeBounded :
     ∃ T₀ : BigFppfOver B S hS, ∀ (U : LocallyNoetherianOver B S hS) (K : Type u) [Field K],
-      Nonempty ((LocallyNoetherianOver.toScheme B S hS).obj U ≅ Spec (.of K)) →
-      LocallyOfFiniteType (B.inclusion.map U.obj.hom) →
+      Nonempty ((LocallyNoetherianOver.toScheme B S hS).obj U ≅ AlgebraicGeometry.Spec (.of K)) →
+      AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map U.obj.hom) →
       #((contractionFunctor c).obj (op U)) ≤
-        Cardinal.lift.{u + 1} ((BigFppfOver.toScheme B S hS).obj T₀).size := by
+        Cardinal.lift.{u + 1} (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T₀)) := by
   classical
   obtain ⟨ν₁, h₁S, h₁c, h₁⟩ := Space.exists_cardinal_bound_fieldPoints.{u + 1}
     ((Space.isAlgebraicSpaceULift_comp_uliftFunctor_iff.{u + 1} B S hS c.X').2
@@ -55,9 +57,9 @@ theorem contractionFunctor_sizeBounded :
   refine ⟨T₀, fun U K _ ⟨e⟩ hlft => ?_⟩
   let V := U.obj
   have : Subsingleton ((BigFppfOver.toScheme B S hS).obj V) :=
-    ⟨fun a b => (Scheme.homeoOfIso e).injective (Subsingleton.elim _ _)⟩
-  have : IsReduced ((BigFppfOver.toScheme B S hS).obj V) :=
-    isReduced_of_isOpenImmersion e.hom
+    ⟨fun a b => (AlgebraicGeometry.Scheme.homeoOfIso e).injective (Subsingleton.elim _ _)⟩
+  have : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj V) :=
+    AlgebraicGeometry.isReduced_of_isOpenImmersion e.hom
   have hred := c.isReduction_WredInclusion.bijective_app V inferInstance
   let eW := Equiv.ofBijective _ hred
   let ψ : Triple c V → ULift.{u + 1} (c.X'.obj (op V)) ⊕ c.Wred.obj.obj (op V) := fun t =>
@@ -73,7 +75,7 @@ theorem contractionFunctor_sizeBounded :
   have hne : Nonempty ((BigFppfOver.toScheme B S hS).obj V) :=
     ⟨e.inv (Nonempty.some inferInstance)⟩
   have hℵ : ℵ₀ ≤ Cardinal.lift.{u + 1} (max ν₁ ν₂) :=
-    aleph0_le_lift.mpr (S.aleph0_le_size.trans (h₁S.trans (le_max_left _ _)))
+    aleph0_le_lift.mpr ((AlgebraicGeometry.Scheme.aleph0_le_size S).trans (h₁S.trans (le_max_left _ _)))
   calc #(Triple c V) ≤ #(ULift.{u + 1} (c.X'.obj (op V)) ⊕ c.Wred.obj.obj (op V)) :=
         mk_le_of_injective hψ
     _ = #(ULift.{u + 1} (c.X'.obj (op V))) + #(c.Wred.obj.obj (op V)) := mk_sum _ _ |>.trans
@@ -82,9 +84,10 @@ theorem contractionFunctor_sizeBounded :
         add_le_add ((h₁ V K ⟨e⟩ hlft).trans (lift_le.mpr (le_max_left _ _)))
           ((h₂ V K ⟨e⟩ hlft).trans (lift_le.mpr (le_max_right _ _)))
     _ = Cardinal.lift.{u + 1} (max ν₁ ν₂) := add_eq_self hℵ
-    _ ≤ Cardinal.lift.{u + 1} ((BigFppfOver.toScheme B S hS).obj T₀).size :=
+    _ ≤ Cardinal.lift.{u + 1} (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T₀)) :=
         lift_le.mpr (hT₀ V hne)
 
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

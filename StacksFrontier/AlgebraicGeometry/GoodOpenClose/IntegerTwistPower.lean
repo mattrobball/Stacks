@@ -154,7 +154,7 @@ multiplications and is not needed by `theta_mul_one`.
 open CategoryTheory TopologicalSpace Opposite MonoidalCategory
 open AlgebraicGeometry
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample
 open Stacks.AlgebraicGeometry.CommonDegreeTwist
 open Stacks.AlgebraicGeometry.ProjInvertibleLocus
@@ -212,7 +212,7 @@ commutes the restriction past the tensor product, and the canonical multiplicati
 `Stacks.AlgebraicGeometry.ProjInvertibleLocus.twistMultiplicationMap` of Stacks Tag 01MO is an
 isomorphism on `W₁`. No transport appears: the target degree is the degree `n + m`. -/
 def twistMulIso (n m : ℤ) : twist 𝒮 n ⊗ twist 𝒮 m ≅ twist 𝒮 (n + m) :=
-  (pullbackTensorModulesIso (goodOpen 𝒮).ι (twistingSheaf 𝒮 n) (twistingSheaf 𝒮 m)).symm ≪≫
+  (pullbackTensorModulesIso (goodOpen 𝒮).ι (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 m)).symm ≪≫
     @asIso _ _ _ _ _ (isIso_twistMul 𝒮 n m)
 
 /-- **`𝒪_{W₁}(0) ≅ 𝒪_{W₁}`.** The zeroth twist of `Proj 𝒮` is its structure sheaf, by
@@ -228,7 +228,7 @@ def twistZeroIsoUnit : twist 𝒮 0 ≅ unitModule (goodOpen 𝒮).toScheme :=
 /-- **`𝒪_{W₁}(-1)` is a two-sided tensor inverse of `𝒪_{W₁}(1)`**, in the sense of Stacks Tag
 0FFN: the two multiplication isomorphisms at `(1, -1)` and `(-1, 1)`, followed by
 `𝒪_{W₁}(0) ≅ 𝒪_{W₁}`. -/
-def twistHasInverse : HasInverse (twist 𝒮 1) where
+def twistHasInverse : CategoryTheory.MonoidalCategory.HasInverse (twist 𝒮 1) where
   inv := twist 𝒮 (-1)
   isoLeft := twistMulIso 𝒮 1 (-1) ≪≫
     twistCongr 𝒮 (show (1 : ℤ) + (-1) = 0 from by ring) ≪≫ twistZeroIsoUnit 𝒮

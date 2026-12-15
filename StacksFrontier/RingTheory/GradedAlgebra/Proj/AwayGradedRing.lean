@@ -52,8 +52,8 @@ The grading hypothesis `f ∈ 𝒜 d` cannot be found by instance search, so
 
 namespace Stacks.ProjStandardOpenBaseChange
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
-open HomogeneousLocalization
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.HomogeneousLocalization
 open Stacks.AlgebraicGeometry.TwistAwayBridge
 open Stacks.ProjectiveCohomology
 
@@ -67,7 +67,7 @@ localization is homogeneous of degree `t` exactly when it can be written as one 
 `a / f ᵐ` whose numerator is homogeneous of degree `m * d + t`; no sums are needed. -/
 public theorem mem_twistAway_iff_exists (hf : f ∈ 𝒜 d) (t : ℤ) (z : Localization.Away f) :
     z ∈ twistAway 𝒜 f d t ↔
-      ∃ (m : ℕ) (a : A), a ∈ integerGrading (S := A) 𝒜 ((m * d : ℕ) + t) ∧
+      ∃ (m : ℕ) (a : A), a ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading (S := A) 𝒜 ((m * d : ℕ) + t) ∧
         z = Localization.mk a
           (⟨f ^ m, Submonoid.pow_mem _ (Submonoid.mem_powers f) m⟩ : Submonoid.powers f) := by
   constructor
@@ -89,7 +89,7 @@ public theorem mem_twistAway_iff_exists (hf : f ∈ 𝒜 d) (t : ℤ) (z : Local
 
 /-- The image of a homogeneous element of degree `t` is homogeneous of degree `t` in `A[1/f]`. -/
 private theorem algebraMap_mem_twistAway (hf : f ∈ 𝒜 d) {t : ℤ} {a : A}
-    (ha : a ∈ integerGrading (S := A) 𝒜 t) : algebraMap A (Localization.Away f) a ∈
+    (ha : a ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading (S := A) 𝒜 t) : algebraMap A (Localization.Away f) a ∈
       twistAway 𝒜 f d t := by
   refine (mem_twistAway_iff_exists 𝒜 hf t _).mpr ⟨0, a, by simpa using ha, ?_⟩
   rw [← Localization.mk_one_eq_algebraMap]
@@ -99,9 +99,9 @@ private theorem algebraMap_mem_twistAway (hf : f ∈ 𝒜 d) {t : ℤ} {a : A}
 /-- `1` is homogeneous of degree `0` in `A[1/f]`. -/
 public theorem one_mem_twistAway (hf : f ∈ 𝒜 d) :
     (1 : Localization.Away f) ∈ twistAway 𝒜 f d 0 := by
-  have h1 : (1 : A) ∈ integerGrading (S := A) 𝒜 ((0 : ℕ) : ℤ) := by
-    rw [integerGrading_natCast]
-    exact (mem_homogeneousSubmodule (S := A) 𝒜 0 1).mpr SetLike.GradedOne.one_mem
+  have h1 : (1 : A) ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading (S := A) 𝒜 ((0 : ℕ) : ℤ) := by
+    rw [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_natCast]
+    exact (AlgebraicGeometry.ProjectiveSpectrum.Proj.mem_homogeneousSubmodule (S := A) 𝒜 0 1).mpr SetLike.GradedOne.one_mem
   simpa using algebraMap_mem_twistAway 𝒜 hf h1
 
 /-- **The degree parts of `A[1/f]` multiply.** A fraction of degree `s` times a fraction of

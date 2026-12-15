@@ -61,14 +61,16 @@ The proof is the source's induction on `d`.
 * [Stacks Project, Tag 0BLS](https://stacks.math.columbia.edu/tag/0BLS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 open Stacks.FundamentalGroup (essSurj_finiteEtaleBaseChange_iff_exists_isPullback)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Purity descends from the completion.** If purity holds for the `𝔪`-adic completion of a
 Noetherian local ring `A`, it holds for `A`. This is the "if" direction of Stacks 0BLL, read
@@ -78,17 +80,17 @@ theorem hasPurity_of_hasPurity_adicCompletion (A : Type u) [CommRing A] [IsLocal
     [IsNoetherianRing A] (h : HasPurity (AdicCompletion (maximalIdeal A) A)) :
     HasPurity A := by
   let Ahat := AdicCompletion (maximalIdeal A) A
-  let c : Spec (.of Ahat) ⟶ Spec (.of A) := Spec.map (CommRingCat.ofHom (algebraMap A Ahat))
+  let c : AlgebraicGeometry.Spec (.of Ahat) ⟶ AlgebraicGeometry.Spec (.of A) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ahat))
   let U := Stacks.puncturedSpectrum A
   have hW : (finiteEtaleBaseChange (c ⁻¹ᵁ U).ι).EssSurj := by
     have hpre : c ⁻¹ᵁ U = Stacks.puncturedSpectrum Ahat :=
       Stacks.LocalCohomology.preimage_puncturedSpectrum_adicCompletion (CommRingCat.of A)
     rwa [hpre]
-  have hpb := isPullback_morphismRestrict c U
-  let e : (c ⁻¹ᵁ U).toScheme ≅ pullback U.ι c := hpb.isoPullback
+  have hpb := AlgebraicGeometry.isPullback_morphismRestrict c U
+  let e : (c ⁻¹ᵁ U).toScheme ≅ Limits.pullback U.ι c := hpb.isoPullback
   refine (essSurj_finiteEtaleBaseChange_iff_exists_isPullback _).2 fun V pi _ _ => ?_
   refine (exists_finiteEtale_extension_iff_completion A V pi).2 ?_
-  let pihat : pullback pi (pullback.fst U.ι c) ⟶ pullback U.ι c := pullback.snd _ _
+  let pihat : Limits.pullback pi (pullback.fst U.ι c) ⟶ Limits.pullback U.ι c := pullback.snd _ _
   obtain ⟨Y, f, g, hf, hf', hYpb⟩ :=
     (essSurj_finiteEtaleBaseChange_iff_exists_isPullback _).1 hW _ (pihat ≫ e.inv)
   refine ⟨Y, f, g, hf, hf', ?_⟩
@@ -116,7 +118,7 @@ theorem hasPurity_of_hasPurity_quotientRing (S : LocalLefschetzSituation.{u})
   refine (essSurj_finiteEtaleBaseChange_iff_exists_isPullback _).2 fun V pi _ _ => ?_
   obtain ⟨Y₀, f₀, g₀, hfin₀, het₀, hpb₀⟩ :=
     (essSurj_finiteEtaleBaseChange_iff_exists_isPullback S.U₀Open.ι).1 hquot
-      (pullback pi S.U₀ToU) (pullback.snd pi S.U₀ToU)
+      (Limits.pullback pi S.U₀ToU) (pullback.snd pi S.U₀ToU)
   have := hfin₀
   have := het₀
   exact S.exists_finiteEtale_extension_of_isAdicComplete_of_three_le_depth hdepth hcomplete
@@ -134,9 +136,9 @@ theorem isNormalRing_of_isRegularLocalRing (A : Type u) [CommRing A] [IsRegularL
 
 /-- Étaleness of the restriction `f ∣_ U` of a morphism to an open of its target is étaleness of
 the base change of `f` along the open immersion `U ⟶ Y`. -/
-private lemma etale_morphismRestrict_of_etale_pullback_snd {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (U : Y.Opens) (h : Etale (pullback.snd f U.ι)) : Etale (f ∣_ U) := by
-  rw [← (isPullback_morphismRestrict f U).flip.isoPullback_hom_snd]
+private lemma etale_morphismRestrict_of_etale_pullback_snd {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (U : Y.Opens) (h : AlgebraicGeometry.Etale (pullback.snd f U.ι)) : AlgebraicGeometry.Etale (f ∣_ U) := by
+  rw [← (AlgebraicGeometry.isPullback_morphismRestrict f U).flip.isoPullback_hom_snd]
   infer_instance
 
 /-- **Purity for a regular local ring of dimension two.** This is the base case of the
@@ -237,3 +239,4 @@ theorem purityAtRegularLocalRings : PurityAtRegularLocalRings.{u} :=
 end AlgebraicGeometry
 
 end
+end Stacks

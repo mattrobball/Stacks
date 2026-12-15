@@ -39,20 +39,22 @@ epimorphism of quasi-coherent modules.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A morphism of presheaves of rings on the small étale site of `X` which is surjective on the
 sections over every affine étale chart is locally surjective. -/
 theorem isLocallySurjective_of_surjective_affine {X : AlgebraicSpaces B S hS}
     {P Q : (SmallEtale B S hS X.obj)ᵒᵖ ⥤ CommRingCat.{u}} (φ : P ⟶ Q)
     (hφ : ∀ W : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
         Function.Surjective (φ.app (op W))) :
     Presheaf.IsLocallySurjective (SmallEtale.topology B S hS X.obj) φ := by
   refine ⟨fun {W} s => ?_⟩
@@ -94,8 +96,8 @@ theorem symmetricAlgebraGen_app_eq (V : (SmallEtale B S hS W.obj)ᵒᵖ) (m : G.
     (𝟙 (structureRingSheaf B S hS W).obj) (PresheafOfModules.symPowIntGen G.val) V m
   rwa [← hinv] at hu
 
-variable (hG : G.IsQuasicoherentOnSite) (V : SmallEtale B S hS W.obj)
-  (hV : IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
+variable (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (V : SmallEtale B S hS W.obj)
+  (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
 
 /-- **The identification of the sections of `Sym(𝒢)` over an affine chart with the symmetric
 algebra of the sections of `𝒢` carries the degree-one generator `ι m` to the degree-one generator
@@ -184,3 +186,4 @@ theorem isLocallySurjective_algebraLift (h𝒜 : 𝒜.IsQuasicoherent) (hp : Epi
   exact ⟨_, (SymAlgSheaf.algebraLift_ungradedIncl_gen B S hS W 𝒜 G p (op V) m).trans hm⟩
 
 end AlgebraicGeometry.Space
+end Stacks

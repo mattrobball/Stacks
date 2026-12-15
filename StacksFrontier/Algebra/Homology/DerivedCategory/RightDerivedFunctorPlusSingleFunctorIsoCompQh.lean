@@ -30,13 +30,15 @@ of `DerivedCategory.Plus.singleFunctorIsoCompQh` through
 * [Stacks Project, Tag 013K](https://stacks.math.columbia.edu/tag/013K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Category Limits Opposite
+open _root_.CategoryTheory Category Limits Opposite
 
 universe v w u
 
 namespace DerivedCategory.Plus
+open scoped _root_.DerivedCategory _root_.DerivedCategory.Plus
 
 variable {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
 
@@ -87,3 +89,4 @@ lemma singleFunctorIsoCompQh_inv_app_eq (Z : A) :
 end DerivedCategory.Plus
 
 end
+end Stacks

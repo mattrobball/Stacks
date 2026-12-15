@@ -47,9 +47,10 @@ functor: `CategoryTheory.Functor.rightDerived` is computed from an injective res
 * [Stacks Project, Tag 079B](https://stacks.math.columbia.edu/tag/079B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace Rlim
 
@@ -109,3 +110,4 @@ theorem acyclic_lim_of_isMittagLeffler (A : Rlim.InvSystemAb.{u})
 end Rlim
 
 end
+end Stacks

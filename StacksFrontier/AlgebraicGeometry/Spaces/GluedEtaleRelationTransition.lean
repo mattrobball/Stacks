@@ -76,6 +76,7 @@ whose legs are jointly surjective is a pushout square.
 * [Stacks Project, Tag 01JA](https://stacks.math.columbia.edu/tag/01JA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -83,11 +84,12 @@ open CategoryTheory CategoryTheory.Limits
 universe v₁ v₂ u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Pushout
 
-variable {W X Y P : Scheme.{u}} {f : W ⟶ X} {g : W ⟶ Y}
-  [IsOpenImmersion f] [IsOpenImmersion g] {a : X ⟶ P} {b : Y ⟶ P}
+variable {W X Y P : AlgebraicGeometry.Scheme.{u}} {f : W ⟶ X} {g : W ⟶ Y}
+  [AlgebraicGeometry.IsOpenImmersion f] [AlgebraicGeometry.IsOpenImmersion g] {a : X ⟶ P} {b : Y ⟶ P}
 
 private lemma pushout_inl_comp_isoPushout_inv (h : IsPushout f g a b) :
     pushout.inl f g ≫ h.isoPushout.inv = a := by
@@ -98,12 +100,12 @@ private lemma pushout_inr_comp_isoPushout_inv (h : IsPushout f g a b) :
   rw [← h.inr_isoPushout_hom, Category.assoc, Iso.hom_inv_id, Category.comp_id]
 
 /-- A leg of a pushout square of a span of open immersions of schemes is an open immersion. -/
-lemma isOpenImmersion_inl_of_isPushout (h : IsPushout f g a b) : IsOpenImmersion a := by
+lemma isOpenImmersion_inl_of_isPushout (h : IsPushout f g a b) : AlgebraicGeometry.IsOpenImmersion a := by
   rw [← pushout_inl_comp_isoPushout_inv h]
   infer_instance
 
 /-- A leg of a pushout square of a span of open immersions of schemes is an open immersion. -/
-lemma isOpenImmersion_inr_of_isPushout (h : IsPushout f g a b) : IsOpenImmersion b := by
+lemma isOpenImmersion_inr_of_isPushout (h : IsPushout f g a b) : AlgebraicGeometry.IsOpenImmersion b := by
   rw [← pushout_inr_comp_isoPushout_inv h]
   infer_instance
 
@@ -120,7 +122,7 @@ surjective. -/
 lemma exists_eq_of_isPushout_of_isOpenImmersion (h : IsPushout f g a b) (x : P) :
     (∃ y, a y = x) ∨ (∃ y, b y = x) := by
   have hinj : ∀ z : P, h.isoPushout.inv (h.isoPushout.hom z) = z := fun z ↦ by
-    rw [← Scheme.Hom.comp_apply, Iso.hom_inv_id]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Iso.hom_inv_id]
     rfl
   have hmem : h.isoPushout.hom x ∈
       (pushout.inl f g).opensRange ⊔ (pushout.inr f g).opensRange := by
@@ -129,31 +131,31 @@ lemma exists_eq_of_isPushout_of_isOpenImmersion (h : IsPushout f g a b) (x : P) 
   have hx : (∃ y, pushout.inl f g y = h.isoPushout.hom x) ∨
       (∃ y, pushout.inr f g y = h.isoPushout.hom x) := by simpa using hmem
   rcases hx with ⟨y, hy⟩ | ⟨y, hy⟩
-  · exact Or.inl ⟨y, by rw [← pushout_inl_comp_isoPushout_inv h, Scheme.Hom.comp_apply, hy, hinj]⟩
-  · exact Or.inr ⟨y, by rw [← pushout_inr_comp_isoPushout_inv h, Scheme.Hom.comp_apply, hy, hinj]⟩
+  · exact Or.inl ⟨y, by rw [← pushout_inl_comp_isoPushout_inv h, AlgebraicGeometry.Scheme.Hom.comp_apply, hy, hinj]⟩
+  · exact Or.inr ⟨y, by rw [← pushout_inr_comp_isoPushout_inv h, AlgebraicGeometry.Scheme.Hom.comp_apply, hy, hinj]⟩
 
 /-- The binary open cover of a scheme given by two jointly surjective open immersions. -/
-private def binaryOpenCover {A B R : Scheme.{u}} (p : A ⟶ R) (q : B ⟶ R)
-    [IsOpenImmersion p] [IsOpenImmersion q]
+private def binaryOpenCover {A B R : AlgebraicGeometry.Scheme.{u}} (p : A ⟶ R) (q : B ⟶ R)
+    [AlgebraicGeometry.IsOpenImmersion p] [AlgebraicGeometry.IsOpenImmersion q]
     (h : ∀ x : R, (∃ y, p y = x) ∨ (∃ y, q y = x)) : R.OpenCover where
   I₀ := Bool
   X i := if i then A else B
   f i := by cases i <;> dsimp <;> assumption
   mem₀ := by
-    rw [Scheme.presieve₀_mem_precoverage_iff]
+    rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
     refine ⟨fun x ↦ ?_, fun i ↦ by cases i <;> dsimp <;> infer_instance⟩
     rcases h x with ⟨y, rfl⟩ | ⟨y, rfl⟩
     exacts [⟨true, y, rfl⟩, ⟨false, y, rfl⟩]
 
-omit [IsOpenImmersion f] [IsOpenImmersion g] in
+omit [AlgebraicGeometry.IsOpenImmersion f] [AlgebraicGeometry.IsOpenImmersion g] in
 /-- A cartesian square of open immersions of schemes whose legs are jointly surjective is a
 pushout square: the target is glued from the two charts along their intersection. -/
 lemma isPushout_of_isPullback_of_jointly_surjective {a : X ⟶ P} {b : Y ⟶ P}
-    [IsOpenImmersion a] [IsOpenImmersion b] (hp : IsPullback f g a b)
+    [AlgebraicGeometry.IsOpenImmersion a] [AlgebraicGeometry.IsOpenImmersion b] (hp : IsPullback f g a b)
     (hc : ∀ x : P, (∃ y, a y = x) ∨ (∃ y, b y = x)) :
     IsPushout f g a b := by
   let C := binaryOpenCover a b hc
-  have compatible {T : Scheme.{u}} (x : X ⟶ T) (y : Y ⟶ T) (h : f ≫ x = g ≫ y) :
+  have compatible {T : AlgebraicGeometry.Scheme.{u}} (x : X ⟶ T) (y : Y ⟶ T) (h : f ≫ x = g ≫ y) :
       ∀ i j, pullback.fst (C.f i) (C.f j) ≫
         (show C.X i ⟶ T from by cases i <;> dsimp [C, binaryOpenCover] <;> assumption) =
       pullback.snd (C.f i) (C.f j) ≫
@@ -253,28 +255,28 @@ section Glued
 /-- In a cartesian square whose two vertical arrows are open immersions, the image of the
 upper one is the inverse image of the image of the lower one. -/
 private lemma range_eq_preimage_base_of_isPullback
-    {A B X Y : Scheme.{u}} {f : A ⟶ B} {iA : A ⟶ X} {iB : B ⟶ Y} {g : X ⟶ Y}
-    [IsOpenImmersion iA] [IsOpenImmersion iB] (h : IsPullback f iA iB g) :
+    {A B X Y : AlgebraicGeometry.Scheme.{u}} {f : A ⟶ B} {iA : A ⟶ X} {iB : B ⟶ Y} {g : X ⟶ Y}
+    [AlgebraicGeometry.IsOpenImmersion iA] [AlgebraicGeometry.IsOpenImmersion iB] (h : IsPullback f iA iB g) :
     g.base ⁻¹' Set.range iB.base = Set.range iA.base := by
   have hr : iA.opensRange = g ⁻¹ᵁ iB.opensRange := by
-    simpa using IsOpenImmersion.image_preimage_eq_preimage_image_of_isPullback h (⊤ : B.Opens)
-  simpa [Scheme.Hom.coe_opensRange] using (congrArg (fun O : X.Opens ↦ (O : Set X)) hr).symm
+    simpa using AlgebraicGeometry.IsOpenImmersion.image_preimage_eq_preimage_image_of_isPullback h (⊤ : B.Opens)
+  simpa [AlgebraicGeometry.Scheme.Hom.coe_opensRange] using (congrArg (fun O : X.Opens ↦ (O : Set X)) hr).symm
 
-variable {U U' V V' W W' Q Q' R R' : Scheme.{u}}
+variable {U U' V V' W W' Q Q' R R' : AlgebraicGeometry.Scheme.{u}}
 
 /-- If `c` is an open immersion into `R'` and `l` lifts `m ≫ c` and `e` to the pullback of `s'`
 and `v`, with the outer square cartesian, then `l` is the base change of `c`: it is an open
 immersion, and its range is the inverse image of the range of `c`. -/
-private lemma isPullback_lift_of_isPullback_comp {X X' V V' R' : Scheme.{u}}
+private lemma isPullback_lift_of_isPullback_comp {X X' V V' R' : AlgebraicGeometry.Scheme.{u}}
     {s' : R' ⟶ V'} {v : V ⟶ V'} {m : X ⟶ X'} {c : X' ⟶ R'} {e : X ⟶ V}
-    {l : X ⟶ pullback s' v} [IsOpenImmersion c] (h₁ : l ≫ pullback.fst s' v = m ≫ c)
+    {l : X ⟶ pullback s' v} [AlgebraicGeometry.IsOpenImmersion c] (h₁ : l ≫ pullback.fst s' v = m ≫ c)
     (h₂ : l ≫ pullback.snd s' v = e) (H : IsPullback m e (c ≫ s') v) :
-    IsPullback m l c (pullback.fst s' v) ∧ IsOpenImmersion l ∧
+    IsPullback m l c (pullback.fst s' v) ∧ AlgebraicGeometry.IsOpenImmersion l ∧
       ∀ x, (∃ y, c y = pullback.fst s' v x) → ∃ y, l y = x := by
   have hpb : IsPullback m l c (pullback.fst s' v) := by
     rw [← h₂] at H
     exact H.of_bot h₁.symm (IsPullback.of_hasPullback s' v)
-  have hl : IsOpenImmersion l := MorphismProperty.of_isPullback hpb inferInstance
+  have hl : AlgebraicGeometry.IsOpenImmersion l := MorphismProperty.of_isPullback hpb inferInstance
   exact ⟨hpb, hl, fun x hx ↦ (range_eq_preimage_base_of_isPullback hpb).subset hx⟩
 
 /-- **Stacks Project, Tag 07SV.** The displayed square of the proof of absolute Noetherian
@@ -301,8 +303,8 @@ is cartesian. Nothing is assumed about the base over which `Q` and `Q'` are fibr
 so this applies verbatim when that base is an algebraic space, as it is in the source. -/
 @[stacks 07SV "the displayed square is cartesian, for any base-changed fibre square over W"]
 theorem isPullback_gluedRelationSource_of_isPullback
-    {v : V ⟶ V'} {k : W ⟶ W'} {j : W ⟶ V} {j' : W' ⟶ V'} [IsOpenImmersion j']
-    {p : Q ⟶ W} {p' : Q' ⟶ W'} {d : W ⟶ Q} {d' : W' ⟶ Q'} [IsOpenImmersion d']
+    {v : V ⟶ V'} {k : W ⟶ W'} {j : W ⟶ V} {j' : W' ⟶ V'} [AlgebraicGeometry.IsOpenImmersion j']
+    {p : Q ⟶ W} {p' : Q' ⟶ W'} {d : W ⟶ Q} {d' : W' ⟶ Q'} [AlgebraicGeometry.IsOpenImmersion d']
     {q : Q ⟶ Q'} (hj : IsPullback k j j' v) (hQ : IsPullback q p p' k)
     (hd : d ≫ p = 𝟙 W) (hdq : d ≫ q = k ≫ d')
     {a : V ⟶ R} {b : Q ⟶ R} {a' : V' ⟶ R'} {b' : Q' ⟶ R'}
@@ -324,8 +326,8 @@ theorem isPullback_gluedRelationSource_of_isPullback
   have haPsnd : aP ≫ pullback.snd s' v = 𝟙 V := hP.lift_snd _ _ _
   have hbPfst : bP ≫ pullback.fst s' v = q ≫ b' := hP.lift_fst _ _ _
   have hbPsnd : bP ≫ pullback.snd s' v = p ≫ j := hP.lift_snd _ _ _
-  have ha' : IsOpenImmersion a' := isOpenImmersion_inl_of_isPushout hR'
-  have hb' : IsOpenImmersion b' := isOpenImmersion_inr_of_isPushout hR'
+  have ha' : AlgebraicGeometry.IsOpenImmersion a' := isOpenImmersion_inl_of_isPushout hR'
+  have hb' : AlgebraicGeometry.IsOpenImmersion b' := isOpenImmersion_inr_of_isPushout hR'
   obtain ⟨haPpb, haPopen, haPc⟩ := isPullback_lift_of_isPullback_comp haPfst haPsnd (by
     rw [hsa']
     exact IsPullback.of_vert_isIso ⟨by simp⟩)
@@ -375,8 +377,8 @@ the chart `V`, resp. `V'`, and the first projection on the chart `W ×_U W`, res
 `W' ×_{U'} W'`. If `r : R ⟶ R'` is the morphism induced by `v` on the glueings, then the
 square formed by `r`, `s`, `s'` and `v` is cartesian. -/
 @[stacks 07SV "the displayed square for R_i glued from V_i and W_i x_{U_i} W_i is cartesian"]
-theorem isPullback_gluedRelationSource {u : U ⟶ U'} {v : V ⟶ V'} {w' : W' ⟶ U'} [Etale w']
-    {j' : W' ⟶ V'} [IsOpenImmersion j'] {j : pullback w' u ⟶ V}
+theorem isPullback_gluedRelationSource {u : U ⟶ U'} {v : V ⟶ V'} {w' : W' ⟶ U'} [AlgebraicGeometry.Etale w']
+    {j' : W' ⟶ V'} [AlgebraicGeometry.IsOpenImmersion j'] {j : pullback w' u ⟶ V}
     (hj : IsPullback (pullback.fst w' u) j j' v)
     {a : V ⟶ R} {b : pullback (pullback.snd w' u) (pullback.snd w' u) ⟶ R}
     {a' : V' ⟶ R'} {b' : pullback w' w' ⟶ R'}
@@ -397,9 +399,9 @@ theorem isPullback_gluedRelationSource {u : U ⟶ U'} {v : V ⟶ V'} {w' : W' �
 charts into `V'`, `V`, one can glue `V` to `W ×_U W` and `V'` to `W' ×_{U'} W'`, obtain the
 source maps and the induced transition morphism, and the resulting square is cartesian. -/
 theorem exists_gluedRelation_of_isPullback {u : U ⟶ U'} {v : V ⟶ V'} {w' : W' ⟶ U'}
-    [Etale w'] {j' : W' ⟶ V'} [IsOpenImmersion j'] {j : pullback w' u ⟶ V} [IsOpenImmersion j]
+    [AlgebraicGeometry.Etale w'] {j' : W' ⟶ V'} [AlgebraicGeometry.IsOpenImmersion j'] {j : pullback w' u ⟶ V} [AlgebraicGeometry.IsOpenImmersion j]
     (hj : IsPullback (pullback.fst w' u) j j' v) :
-    ∃ (R R' : Scheme.{u}) (a : V ⟶ R)
+    ∃ (R R' : AlgebraicGeometry.Scheme.{u}) (a : V ⟶ R)
       (b : pullback (pullback.snd w' u) (pullback.snd w' u) ⟶ R)
       (a' : V' ⟶ R') (b' : pullback w' w' ⟶ R') (s : R ⟶ V) (s' : R' ⟶ V') (r : R ⟶ R'),
       IsPushout j (pullback.diagonal (pullback.snd w' u)) a b ∧
@@ -435,3 +437,4 @@ end Glued
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -65,17 +65,19 @@ about the subspace being an algebraic space, which is part of the hypothesis
 * [Stacks Project, Tag 03BZ](https://stacks.math.columbia.edu/tag/03BZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The open subspace of a chart cut out by an open of the representing scheme is
 representable.** It is the image of the open immersion
@@ -199,3 +201,4 @@ theorem exists_openImmersion_of_isOpenSubspace (U : BigFppfOver B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

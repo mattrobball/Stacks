@@ -68,7 +68,7 @@ zero scheme of a section of an invertible module is equivalent to regularity of 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open scoped AlgebraicGeometry
 
 universe u
@@ -131,7 +131,7 @@ primes of `Γ(Y, V)` are the associated points of `Y` lying in `V`, and a point 
 étale lies outside the support of the different by [Stacks, Tag 0BW9], hence outside the zero
 locus of the generator. -/
 theorem mem_nonZeroDivisors_of_differentIdealSheaf_ideal_eq_span
-    (hét : ∀ y ∈ Stacks.Divisors.schemeAssociatedPoints Y, EtaleAt f y)
+    (hét : ∀ y ∈ Stacks.Divisors.schemeAssociatedPoints Y, AlgebraicGeometry.EtaleAt f y)
     (V : Y.affineOpens) (h : Γ(Y, V.val))
     (hh : (differentIdealSheaf ω τ).ideal V = Ideal.span {h}) :
     h ∈ nonZeroDivisors Γ(Y, V.val) := by
@@ -163,7 +163,7 @@ By [Stacks, Tag 0C17 (1)] the different is locally principal, and the local gene
 nonzerodivisor because it does not vanish at any associated point of `Y`. -/
 @[stacks 0BWA "part (3), R is an effective Cartier divisor"]
 theorem isEffectiveCartierDivisor_differentIdealSheaf
-    (hét : ∀ y ∈ Stacks.Divisors.schemeAssociatedPoints Y, EtaleAt f y) :
+    (hét : ∀ y ∈ Stacks.Divisors.schemeAssociatedPoints Y, AlgebraicGeometry.EtaleAt f y) :
     Stacks.Divisors.IsEffectiveCartierDivisor (differentIdealSheaf ω τ) := by
   refine Stacks.Divisors.isEffectiveCartierDivisor_of_forall_mem_support _ fun x _ => ?_
   obtain ⟨V, hxV, hprinc⟩ := isLocallyPrincipal_differentIdealSheaf ω τ x
@@ -180,7 +180,7 @@ section of `ω_{Y/X}` ([Stacks, Tag 02OR]), and [Stacks, Tag 01X0] trivializes `
 along it. -/
 @[stacks 0BWA "part (3), O_Y(R) = omega_{Y/X}"]
 theorem existsUnique_invertibleSheafIso_differentIdealSheaf
-    (hét : ∀ y ∈ Stacks.Divisors.schemeAssociatedPoints Y, EtaleAt f y) :
+    (hét : ∀ y ∈ Stacks.Divisors.schemeAssociatedPoints Y, AlgebraicGeometry.EtaleAt f y) :
     ∃! e : Stacks.Divisors.invertibleSheaf' (differentIdealSheaf ω τ) ≅ ω.sheaf,
       Scheme.Modules.Hom.app e.hom ⊤
         ((Stacks.Divisors.canonicalSection' (differentIdealSheaf ω τ)).eval (op ⊤)) = τ.sect := by

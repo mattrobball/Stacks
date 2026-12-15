@@ -26,13 +26,15 @@ topologies induced by the limit projections `|X| → |D i|`.
   space is hit by an étale chart whose source is an affine object of the site.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -75,12 +77,12 @@ private theorem exists_nbhd_of_chart {ι : Type*} {A X : Type*} {Aₛ : ι → T
 /-- In a cofiltered limit of schemes with affine transition morphisms, the preimages of the
 open sets of the stages form a neighbourhood basis. -/
 private theorem exists_stage_nbhd_of_isLimit {J : Type u} [Category.{u} J] [IsCofiltered J]
-    (E : J ⥤ Scheme.{u})
+    (E : J ⥤ AlgebraicGeometry.Scheme.{u})
     [∀ {j k : J} (g : j ⟶ k), _root_.AlgebraicGeometry.IsAffineHom (E.map g)]
     (c : Cone E) (hc : IsLimit c) (a : c.pt) (U : Set c.pt) (hU : IsOpen U) (ha : a ∈ U) :
     ∃ (j : J) (V : Set (E.obj j)), IsOpen V ∧ c.π.app j a ∈ V ∧
       ∀ a', c.π.app j a' ∈ V → a' ∈ U := by
-  have hbasis := isBasis_preimage_isAffineOpen E c hc
+  have hbasis := AlgebraicGeometry.isBasis_preimage_isAffineOpen E c hc
   rw [TopologicalSpace.Opens.isBasis_iff_nbhd] at hbasis
   obtain ⟨W, hW, haW, hWU⟩ := hbasis (U := ⟨U, hU⟩) ha
   obtain ⟨j, V, -, rfl⟩ := hW
@@ -90,7 +92,7 @@ private theorem exists_stage_nbhd_of_isLimit {J : Type u} [Category.{u} J] [IsCo
 open sets of the stages form a neighbourhood basis. -/
 alias exists_isOpen_stage_nbhd_of_isLimit := exists_stage_nbhd_of_isLimit
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Affine étale charts through a point -/
 
@@ -100,17 +102,17 @@ theorem exists_affine_etale_chart_point (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type
     (hX : IsAlgebraicSpace B S hS X) (x : points B S hS X) :
     ∃ (U : BigAffineFppf B S hS)
       (f : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj U) ⟶ X),
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf f ∧
         ∃ y, pointsMap B S hS
           (yoneda.obj ((BigAffineFppf.inclusion B S hS).obj U)) f y = x := by
   classical
   obtain ⟨V, g, hgSurj, hgEtale⟩ := hX.exists_atlas
   obtain ⟨y, hy⟩ := (surjective_iff_surjective_pointsMap B S hS X hX V g).mp hgSurj x
-  obtain ⟨R, j, hj, hrange, -⟩ := Scheme.exists_affine_mem_range_and_range_subset
+  obtain ⟨R, j, hj, hrange, -⟩ := AlgebraicGeometry.Scheme.exists_affine_mem_range_and_range_subset
     (x := pointsToScheme B S hS V y) (U := ⊤) (by simp)
   obtain ⟨z₀, hz₀⟩ := hrange
-  let Usite : B.Schemes := ⟨Spec R, Scheme.size_lt_of_isOpenImmersion j V.left.property⟩
+  let Usite : B.Schemes := ⟨AlgebraicGeometry.Spec R, Scheme.size_lt_of_isOpenImmersion j V.left.property⟩
   let jsite : Usite ⟶ V.left :=
     B.inclusion.preimage (show B.inclusion.obj Usite ⟶ B.inclusion.obj V.left from j)
   let V₀ : BigFppfOver B S hS := Over.mk (jsite ≫ V.hom)
@@ -118,8 +120,8 @@ theorem exists_affine_etale_chart_point (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type
   have hmap : (BigFppfOver.toScheme B S hS).map a = j := by
     change B.inclusion.map jsite = j
     exact B.inclusion.map_preimage _
-  have haffine : IsAffine ((BigFppfOver.toScheme B S hS).obj V₀) := by
-    change IsAffine (Spec R)
+  have haffine : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀) := by
+    change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec R)
     infer_instance
   refine ⟨⟨V₀, haffine⟩, yoneda.map a ≫ g, ?_, (pointsEquivScheme B S hS V₀).symm z₀, ?_⟩
   · refine etale_comp_of_scheme B S hS a g ?_ hgEtale
@@ -197,7 +199,7 @@ theorem pointTopology_limit_of_limitBridge
   have _ : ∀ {j k : Over i₀} (g : j ⟶ k),
       _root_.AlgebraicGeometry.IsAffineHom (C.schemeDiagram.map g) := fun g ↦ C.isAffineHom_map g
   have hf : ∀ j : Over i₀, (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (C.stageMap j) := fun j ↦
     presheaf_of_isPullback B S hS (C.isPullback j).flip hf₀
   obtain ⟨j, V, hV, hxV, hsub⟩ := exists_nbhd_of_chart
@@ -268,7 +270,7 @@ theorem pointTopology_limit_of_chartLimit
     (hAffine : ∀ {i j : I} (f : i ⟶ j), IsAffineHom B S hS (D.map f))
     (hchart : ∀ (i₀ : I) (U₀ : BigAffineFppf B S hS)
       (f₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj U₀) ⟶ D.obj i₀),
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf f₀ →
       ∃ L : AffineChartSystem.ChartLimit (affineChartSystem B S hS i₀ D U₀ f₀ hAffine),
         ∀ (a : points B S hS (yoneda.obj L.cone.pt))
@@ -295,7 +297,7 @@ theorem pointTopology_limit_of_chartLimit
   obtain ⟨L, hbasis⟩ := hchart i₀ U₀ f₀ hf₀
   obtain ⟨a, ha, -⟩ := exists_points_of_isPullback B S hS L.isPullback x a₀ ha₀.symm
   have hf : ∀ j : Over i₀, (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (C.stageMap j) := fun j ↦
     presheaf_of_isPullback B S hS (C.isPullback j).flip hf₀
   obtain ⟨j, V, hV, hxV, hsub⟩ := exists_nbhd_of_chart
@@ -316,10 +318,11 @@ theorem pointTopology_limit_of_chartLimit
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {I : Type u} [Category.{u} I] [IsCofiltered I]
   (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
@@ -349,7 +352,7 @@ theorem pointTopology_limit_of_siteContainsBaseChangeLimits
   have _ : ∀ {j k : Over i₀} (g : j ⟶ k),
       _root_.AlgebraicGeometry.IsAffineHom (C.schemeDiagram.map g) := fun g ↦ C.isAffineHom_map g
   have hf : ∀ j : Over i₀, (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (C.stageMap j) := fun j ↦
     presheaf_of_isPullback B S hS (C.isPullback j).flip hf₀
   obtain ⟨j, V, hV, hxV, hsub⟩ := exists_nbhd_of_chart
@@ -384,3 +387,4 @@ theorem pointTopology_limit_of_isSiteSmall (hb : IsSiteSmall B S hS D)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

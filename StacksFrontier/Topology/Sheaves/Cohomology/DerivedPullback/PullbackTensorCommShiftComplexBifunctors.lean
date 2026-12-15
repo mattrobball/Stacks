@@ -79,7 +79,7 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
 
 attribute [local implicit_reducible] structureSheafRing
   StacksDraft.KFlat.modulePullback
@@ -127,7 +127,7 @@ def curryComplexesPullbackOfTensor_commShift₂Int :
     (Functor.curry.obj
       (DerivedCategory.Q.prod DerivedCategory.Q ⋙ pullbackOfTensor f)).CommShift₂Int :=
   haveI := curriedComplexesPullbackOfTensor_commShift₂Int f
-  Functor.CommShift₂.ofIsoInt (curryComplexesPullbackOfTensorIso f)
+  CategoryTheory.Functor.CommShift₂.ofIsoInt (curryComplexesPullbackOfTensorIso f)
 
 /-! ### `Lf^*(Q(-)) ⊗^L Lf^*(Q(-))`, curried -/
 
@@ -165,7 +165,7 @@ def curryComplexesTensorOfPullbacks_commShift₂Int :
     (Functor.curry.obj
       (DerivedCategory.Q.prod DerivedCategory.Q ⋙ tensorOfPullbacks f)).CommShift₂Int :=
   haveI := curriedComplexesTensorOfPullbacks_commShift₂Int f
-  Functor.CommShift₂.ofIsoInt (curryComplexesTensorOfPullbacksIso f)
+  CategoryTheory.Functor.CommShift₂.ofIsoInt (curryComplexesTensorOfPullbacksIso f)
 
 /-! ### `Q(f^*Tot(- ⊗ -))`, curried -/
 
@@ -195,7 +195,7 @@ def curriedComplexesTotalPullback :
 @[instance_reducible]
 def curriedComplexesTotalPullback_commShift₂Int :
     (curriedComplexesTotalPullback f).CommShift₂Int :=
-  Functor.CommShift₂.postcompInt (tensorComplexBifunctor (Y := Y))
+  CategoryTheory.Functor.CommShift₂.postcompInt (tensorComplexBifunctor (Y := Y))
     (pullbackComplex f ⋙ DerivedCategory.Q)
 
 /-- **The pinned complex-level form is the currying of
@@ -205,7 +205,7 @@ def curryComplexesTotalPullbackIso :
       Functor.curry.obj
         (totalComplexPair (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.sheaf) ⋙
           pullbackComplex f ⋙ DerivedCategory.Q) :=
-  Functor.curryObjUncurryObjCompIso (tensorComplexBifunctor (Y := Y))
+  CategoryTheory.Functor.curryObjUncurryObjCompIso (tensorComplexBifunctor (Y := Y))
     (pullbackComplex f ⋙ DerivedCategory.Q)
 
 /-- **The common target of the two comparisons, curried, commutes with the shifts in both
@@ -216,7 +216,7 @@ def curryComplexesTotalPullback_commShift₂Int :
       (totalComplexPair (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.sheaf) ⋙
         pullbackComplex f ⋙ DerivedCategory.Q)).CommShift₂Int :=
   haveI := curriedComplexesTotalPullback_commShift₂Int f
-  Functor.CommShift₂.ofIsoInt (curryComplexesTotalPullbackIso f)
+  CategoryTheory.Functor.CommShift₂.ofIsoInt (curryComplexesTotalPullbackIso f)
 
 /-! ### `Q(-) ⊗^L Q(-)` and `Q(Tot(- ⊗ -))` on one ringed space, curried
 
@@ -269,7 +269,7 @@ def curryComplexesDerivedTensor_commShift₂Int :
     (Functor.curry.obj (DerivedCategory.Q.prod DerivedCategory.Q ⋙ Functor.uncurry.obj
       (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Z.sheaf))).CommShift₂Int :=
   haveI := curriedComplexesDerivedTensor_commShift₂Int Z
-  Functor.CommShift₂.ofIsoInt (curryComplexesDerivedTensorIso Z)
+  CategoryTheory.Functor.CommShift₂.ofIsoInt (curryComplexesDerivedTensorIso Z)
 
 /-- `Tot(- ⊗_{𝒪_Z} -)` on pairs of cochain complexes, with the structure sheaf of `Z` named at
 the pullback development's spelling; the one-space analogue of `tensorComplexBifunctor`. -/
@@ -289,7 +289,7 @@ def curriedComplexesTotal :
 @[instance_reducible]
 def curriedComplexesTotal_commShift₂Int :
     (curriedComplexesTotal Z).CommShift₂Int :=
-  Functor.CommShift₂.postcompInt (tensorComplexBifunctorOn Z) DerivedCategory.Q
+  CategoryTheory.Functor.CommShift₂.postcompInt (tensorComplexBifunctorOn Z) DerivedCategory.Q
 
 /-- **The pinned complex-level form is the currying of `totalComplexPair ⋙ Q`.** -/
 def curryComplexesTotalIso :
@@ -297,7 +297,7 @@ def curryComplexesTotalIso :
       Functor.curry.obj
         (totalComplexPair (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.sheaf) ⋙
           DerivedCategory.Q) :=
-  Functor.curryObjUncurryObjCompIso (tensorComplexBifunctorOn Z) DerivedCategory.Q
+  CategoryTheory.Functor.curryObjUncurryObjCompIso (tensorComplexBifunctorOn Z) DerivedCategory.Q
 
 /-- **The target of `derivedToTensorNatTrans`, curried, commutes with the shifts in both
 variables.** -/
@@ -307,7 +307,7 @@ def curryComplexesTotal_commShift₂Int :
       (totalComplexPair (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.sheaf) ⋙
         DerivedCategory.Q)).CommShift₂Int :=
   haveI := curriedComplexesTotal_commShift₂Int Z
-  Functor.CommShift₂.ofIsoInt (curryComplexesTotalIso Z)
+  CategoryTheory.Functor.CommShift₂.ofIsoInt (curryComplexesTotalIso Z)
 
 end OneSpace
 
@@ -370,7 +370,7 @@ def curryComplexesTensorOfPullbackComplexes_commShift₂Int :
       DerivedCategory.Q.prod DerivedCategory.Q ⋙ Functor.uncurry.obj
         (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.sheaf))).CommShift₂Int :=
   haveI := curriedComplexesTensorOfPullbackComplexes_commShift₂Int f
-  Functor.CommShift₂.ofIsoInt (curryComplexesTensorOfPullbackComplexesIso f)
+  CategoryTheory.Functor.CommShift₂.ofIsoInt (curryComplexesTensorOfPullbackComplexesIso f)
 
 /-- `(K, L) ↦ Q(Tot(f^*K ⊗_{𝒪_X} f^*L))` on pairs of cochain complexes of `𝒪_Y`-modules, in
 curried form: the complex-level total tensor complex of `X` precomposed with the degreewise
@@ -418,7 +418,7 @@ def curryComplexesTotalOfPullbackComplexes_commShift₂Int :
       totalComplexPair (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf) ⋙
         DerivedCategory.Q)).CommShift₂Int :=
   haveI := curriedComplexesTotalOfPullbackComplexes_commShift₂Int f
-  Functor.CommShift₂.ofIsoInt (curryComplexesTotalOfPullbackComplexesIso f)
+  CategoryTheory.Functor.CommShift₂.ofIsoInt (curryComplexesTotalOfPullbackComplexesIso f)
 
 end Stacks.Cohomology.DerivedPullbackTensor
 

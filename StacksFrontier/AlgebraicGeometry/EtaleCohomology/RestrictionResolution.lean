@@ -23,7 +23,7 @@ resolution of `Q` over `g`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian AlgebraicGeometry Opposite
-open ModuleSheafCohomology Stacks.Cohomology.ModuleComparison Stacks.Cohomology.ExtComparison
+open _root_.Stacks.ModuleSheafCohomology Stacks.Cohomology.ModuleComparison Stacks.Cohomology.ExtComparison
 
 universe u
 

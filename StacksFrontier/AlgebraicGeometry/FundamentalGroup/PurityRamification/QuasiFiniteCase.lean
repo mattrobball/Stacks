@@ -49,16 +49,18 @@ does not occur.  The source excludes it through a minimal resolution of `𝒪_{X
 * [Stacks Project, Tag 0BMB](https://stacks.math.columbia.edu/tag/0BMB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Points of `Spec A` have prime ideals. -/
-private instance isPrime_asIdeal_spec {A : Type u} [CommRing A] (p : Spec (.of A)) :
+private instance isPrime_asIdeal_spec {A : Type u} [CommRing A] (p : AlgebraicGeometry.Spec (.of A)) :
     p.asIdeal.IsPrime := p.isPrime
 
 /-- Over a domain `A`, the stalk map `𝒪_{Spec A, f x} ⟶ 𝒪_{X, x}` is injective as soon as `f` is
@@ -66,13 +68,13 @@ private instance isPrime_asIdeal_spec {A : Type u} [CommRing A] (p : Spec (.of A
 (`AlgebraicGeometry.baseToStalk_injective_of_etaleAt_generization`), and every element of the
 source of the stalk map is a fraction `a / s` with `s` mapping to a unit. -/
 theorem stalkMap_injective_of_etaleAt_generization {A : Type u} [CommRing A] [IsDomain A]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) {x z : X} (h : z ⤳ x) (hz : EtaleAt f z) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) {x z : X} (h : z ⤳ x) (hz : EtaleAt f z) :
     Function.Injective (f.stalkMap x).hom := by
   have hinj := baseToStalk_injective_of_etaleAt_generization f h hz
-  let _ : Algebra A ((Spec (.of A)).presheaf.stalk (f x)) :=
-    (StructureSheaf.toStalk A (f x)).hom.toAlgebra
-  have _ : IsLocalization.AtPrime ((Spec (.of A)).presheaf.stalk (f x)) (f x).asIdeal :=
-    StructureSheaf.IsLocalization.to_stalk A (f x)
+  let _ : Algebra A ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f x)) :=
+    (AlgebraicGeometry.StructureSheaf.toStalk A (f x)).hom.toAlgebra
+  have _ : IsLocalization.AtPrime ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f x)) (f x).asIdeal :=
+    AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk A (f x)
   refine (injective_iff_map_eq_zero _).mpr fun b hb => ?_
   obtain ⟨⟨a, s⟩, rfl⟩ := IsLocalization.mk'_surjective (f x).asIdeal.primeCompl b
   have ha : toStalkStalkMap f x a = 0 := by
@@ -94,29 +96,29 @@ universally catenary, and the dimension formula for the quasi-finite local homom
 `𝒪_{Spec A, f x} ⟶ 𝒪_{X, x}` is `AlgebraicGeometry.ringKrullDim_eq_of_local_quasiFinite`. -/
 @[ega "IV 13.2.5" "(iv), special case"]
 theorem ringKrullDim_stalk_eq_of_quasiFiniteAt_of_injective {A : Type u} [CommRing A]
-    (hA : IsExcellent A) {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f] (x : X)
-    [IsDomain (X.presheaf.stalk x)] [IsDomain ((Spec (.of A)).presheaf.stalk (f x))]
+    (hA : IsExcellent A) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X)
+    [IsDomain (X.presheaf.stalk x)] [IsDomain ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f x))]
     (hi : Function.Injective (f.stalkMap x).hom) (hqf : f.QuasiFiniteAt x) :
     ringKrullDim (X.presheaf.stalk x) =
-      ringKrullDim ((Spec (.of A)).presheaf.stalk (f x)) := by
-  let R : Type u := (Spec (.of A)).presheaf.stalk (f x)
+      ringKrullDim ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f x)) := by
+  let R : Type u := (AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f x)
   let S : Type u := X.presheaf.stalk x
-  let _ : Algebra A R := (StructureSheaf.toStalk A (f x)).hom.toAlgebra
-  have _ : IsLocalization.AtPrime R (f x).asIdeal := StructureSheaf.IsLocalization.to_stalk A (f x)
+  let _ : Algebra A R := (AlgebraicGeometry.StructureSheaf.toStalk A (f x)).hom.toAlgebra
+  have _ : IsLocalization.AtPrime R (f x).asIdeal := AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk A (f x)
   have _ : Algebra.EssFiniteType A R := .of_isLocalization R (f x).asIdeal.primeCompl
   have hR := (isQuasiExcellent_and_isExcellent_of_essFiniteType (R := A) (S := R)).2 hA
   have _ : IsNoetherianRing R := hR.1.1
   let _ : Algebra R S := (f.stalkMap x).hom.toAlgebra
   have _ : IsLocalHom (algebraMap R S) := f.prop x
   have _ : FaithfulSMul R S := (faithfulSMul_iff_algebraMap_injective R S).mpr hi
-  have _ : Algebra.EssFiniteType R S := LocallyOfFiniteType.stalkMap f x
+  have _ : Algebra.EssFiniteType R S := AlgebraicGeometry.LocallyOfFiniteType.stalkMap f x
   have _ : Algebra.QuasiFinite R S := hqf
   exact ringKrullDim_eq_of_local_quasiFinite
     (Ring.isUniversallyCatenary_iff_isUniversallyCatenary.mp hR.2)
 
 /-- A generization of `x` other than `x` lies outside the closure of `x`: a point specializing
 to `x` and lying in the closure of `x` is equal to `x`. -/
-theorem notMem_closure_singleton_of_specializes {X : Scheme.{u}} {x z : X} (h : z ⤳ x)
+theorem notMem_closure_singleton_of_specializes {X : AlgebraicGeometry.Scheme.{u}} {x z : X} (h : z ⤳ x)
     (hne : z ≠ x) : z ∉ closure ({x} : Set X) := fun hz =>
   hne (h.antisymm (specializes_iff_mem_closure.mpr hz)).eq
 
@@ -130,17 +132,17 @@ lie outside the closure of `x`, so `f` is étale, hence unramified, there; such 
 makes the stalk map at `x` injective, and then the dimension formula over the excellent base
 gives `dim 𝒪_{X, x} = dim 𝒪_{Spec A, f x}`. -/
 theorem etaleAt_of_quasiFiniteAt_of_etaleAt_outside_closure {A : Type u} [CommRing A]
-    [IsRegularLocalRing A] (hA : IsExcellent A) {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
-    [LocallyOfFiniteType f] (x : X) (hX : IsNormalRing (X.presheaf.stalk x))
+    [IsRegularLocalRing A] (hA : IsExcellent A) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) (hX : IsNormalRing (X.presheaf.stalk x))
     (hdim : ringKrullDim (X.presheaf.stalk x) = 2)
     (het : ∀ z : X, z ∉ closure ({x} : Set X) → EtaleAt f z) (hqf : quasiFiniteAt f x) :
     EtaleAt f x := by
-  have _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have _ : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have _ : IsDomain A := IsRegularLocalRing.isDomain A
   have _ : IsDomain (X.presheaf.stalk x) := hX.of_isLocalRing.1
-  have hY : IsRegularLocalRing ((Spec (.of A)).presheaf.stalk (f x)) :=
+  have hY : IsRegularLocalRing ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f x)) :=
     isRegularLocalRing_stalk_spec A (f x)
-  have _ : IsDomain ((Spec (.of A)).presheaf.stalk (f x)) := IsRegularLocalRing.isDomain _
+  have _ : IsDomain ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f x)) := IsRegularLocalRing.isDomain _
   have hone : 1 ≤ ringKrullDim (X.presheaf.stalk x) := by rw [hdim]; norm_num
   have hcodim : ∀ z : X, z ⤳ x → ringKrullDim (X.presheaf.stalk z) = 1 → EtaleAt f z := by
     intro z hz hdz
@@ -162,12 +164,12 @@ residue field extension makes it a closed point of the fibre as well, so `f` is 
 `x` (`AlgebraicGeometry.quasiFiniteAt_of_finite_residueField_of_etaleAt_generizations`) and
 `AlgebraicGeometry.etaleAt_of_quasiFiniteAt_of_etaleAt_outside_closure` applies. -/
 theorem etaleAt_iff_finite_residueField_of_etaleAt_outside_closure {A : Type u} [CommRing A]
-    [IsRegularLocalRing A] (hA : IsExcellent A) {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
-    [LocallyOfFiniteType f] (x : X) (hX : IsNormalRing (X.presheaf.stalk x))
+    [IsRegularLocalRing A] (hA : IsExcellent A) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) (hX : IsNormalRing (X.presheaf.stalk x))
     (hdim : ringKrullDim (X.presheaf.stalk x) = 2)
     (het : ∀ z : X, z ∉ closure ({x} : Set X) → EtaleAt f z) :
     EtaleAt f x ↔ letI := (f.residueFieldMap x).hom.toAlgebra
-      Module.Finite ((Spec (.of A)).residueField (f x)) (X.residueField x) :=
+      Module.Finite ((AlgebraicGeometry.Spec (.of A)).residueField (f x)) (X.residueField x) :=
   ⟨fun hx => residueField_finite_of_quasiFiniteAt f x (quasiFiniteAt_of_etaleAt f x hx).2,
     fun hfin => etaleAt_of_quasiFiniteAt_of_etaleAt_outside_closure hA f x hX hdim het
       (quasiFiniteAt_of_finite_residueField_of_etaleAt_generizations f x hfin
@@ -176,3 +178,4 @@ theorem etaleAt_iff_finite_residueField_of_etaleAt_outside_closure {A : Type u} 
 end AlgebraicGeometry
 
 end
+end Stacks

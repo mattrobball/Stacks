@@ -43,15 +43,17 @@ colimit of `𝒪_Y`-algebras is shown to be the limit, in presheaves, of the rel
 * [Stacks Project, Tag 05Z2](https://stacks.math.columbia.edu/tag/05Z2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Functoriality of the relative spectrum in the algebra -/
 
@@ -218,7 +220,7 @@ theorem isAffineSpace_of_isSurjective_of_universallyClosed_of_isAffineSpace (f :
     (hsurj : IsSurjective B S hS f) (hclosed : UniversallyClosed B S hS f)
     (haff : IsAffineSpace B S hS X) :
     IsAffineSpace B S hS Y := by
-  have hZ : B.Contains (⊤_ Scheme.{u}) := B.contains_terminal
+  have hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}) := B.contains_terminal
   let Xs : AlgebraicSpaces B S hS := ⟨X, hX⟩
   let Ys : AlgebraicSpaces B S hS := ⟨Y, hY⟩
   let V : SpacesEtale B S hS Xs := ⟨Over.mk (𝟙 Xs), fun U φ hφ ↦ hφ⟩
@@ -251,7 +253,7 @@ theorem isAffineSpace_of_isSurjective_of_universallyClosed_of_isAffineSpace (f :
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS Y hY).mp hYqc
   let U₀ : SmallEtale B S hS Ys.obj := ⟨CostructuredArrow.mk q,
       presheaf_etale_of_isEtale B S hS hqe⟩
-  have hU₀ : IsAffine (chartScheme U₀) := hU
+  have hU₀ : AlgebraicGeometry.IsAffine (chartScheme U₀) := hU
   have hsurj₀ : IsSurjective B S hS U₀.obj.hom :=
     (presheafSurjective_iff_isSurjective_yoneda B S hS Y hY U q).1 hqs'
   have := FiniteTypeSubalgebraIndex.isDirected (U₀ := U₀) hAqc
@@ -301,12 +303,12 @@ theorem isAffineSpace_of_isSurjective_of_universallyClosed_of_isAffineSpace (f :
       base := Classical.arbitrary _ }
   have hJ : Cardinal.mk (FiniteTypeSubalgebraIndex A U₀) < B.cutoff :=
     FiniteTypeSubalgebraIndex.mk_le.trans_lt (B.cutoff_isStrongPrelimit (hAbd U₀))
-  have hle : (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u}) ≤
-      (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) := fun _ _ g hg => by
+  have hle : (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ≤
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) := fun _ _ g hg => by
     have : _root_.AlgebraicGeometry.IsFinite g := hg
     infer_instance
   have htr : ∀ {i j : (FiniteTypeSubalgebraIndex A U₀)ᵒᵖ} (g : i ⟶ j),
-      (MorphismProperty.inverseImage (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (E.system.map g) := fun g =>
     MorphismProperty.relative_monotone
       (MorphismProperty.monotone_inverseImage (BigFppfOver.toScheme B S hS) hle) _
@@ -327,3 +329,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

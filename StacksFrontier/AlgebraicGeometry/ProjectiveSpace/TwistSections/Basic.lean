@@ -108,12 +108,12 @@ localization at `f` of the `d`-th shift of `R[Xⱼ : j ∈ σ]`. -/
 abbrev twistDegreeZero (R : Type u) [CommRing R] {σ : Type v} (f : MvPolynomial σ R) (d : ℤ) :
     Submodule (Away (homogeneousSubmodule σ R) f) (chartLocalization R f) :=
   GradedModuleDegreeZeroLocalization (homogeneousSubmodule σ R)
-    (Proj.twistGrading (homogeneousSubmodule σ R) d) f
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (homogeneousSubmodule σ R) d) f
 
 /-- The sections of the `d`-th twisting sheaf on `Proj R[Xⱼ : j ∈ σ]` over the standard open
 `D₊(f)`. -/
 abbrev twistSections (R : Type u) [CommRing R] {σ : Type v} (f : MvPolynomial σ R) (d : ℤ) :=
-  (Proj.twistingSheaf (homogeneousSubmodule σ R) d).val.obj
+  (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (homogeneousSubmodule σ R) d).val.obj
     (Opposite.op (ProjectiveSpectrum.basicOpen (homogeneousSubmodule σ R) f))
 
 /-- The section `Xᵢ^d` of `𝒪(d)` over `D₊(f)`, read as a fraction with denominator `1`. -/
@@ -159,17 +159,17 @@ theorem degree_mul_eq_mul {e e' n : ℕ} (hf : f ∈ homogeneousSubmodule σ R e
 /-- In nonnegative degree `d`, the degree-`n` part of the `d`-th shift of `R[Xⱼ : j ∈ σ]` is the
 space of homogeneous polynomials of degree `n + d`. -/
 theorem mem_twistGrading_natCast_iff {d : ℤ} (hd : 0 ≤ d) {n : ℕ} {x : MvPolynomial σ R} :
-    x ∈ Proj.twistGrading (homogeneousSubmodule σ R) d (n : ℤ) ↔
+    x ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (homogeneousSubmodule σ R) d (n : ℤ) ↔
       x ∈ homogeneousSubmodule σ R (n + d.toNat) := by
   have hcast : (n : ℤ) + d = ((n + d.toNat : ℕ) : ℤ) := by push_cast; omega
-  rw [Proj.twistGrading_apply, hcast, Proj.integerGrading_natCast,
-    Proj.mem_homogeneousSubmodule]
+  rw [AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading_apply, hcast, AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_natCast,
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.mem_homogeneousSubmodule]
 
 /-- The degree appearing in a degree-zero fraction is a natural number once
 `Stacks.ProjectiveSpace.TwistSections.degree_mul_eq_mul` has pinned it. -/
 theorem twistGrading_nsmul_eq_natCast {e n m : ℕ} (h : n * e = m) (d : ℤ) :
-    Proj.twistGrading (homogeneousSubmodule σ R) d (n • (e : ℤ)) =
-      Proj.twistGrading (homogeneousSubmodule σ R) d (m : ℤ) := by
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (homogeneousSubmodule σ R) d (n • (e : ℤ)) =
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (homogeneousSubmodule σ R) d (m : ℤ) := by
   congr 1
   rw [nsmul_eq_mul, ← Nat.cast_mul, h]
 
@@ -285,7 +285,7 @@ def twistSectionsEquivAway {i : σ} (hg : g ∈ homogeneousSubmodule σ R k) (hf
     {d : ℤ} (hd : 0 ≤ d) :
     twistSections R f d ≃ₗ[Away (homogeneousSubmodule σ R) f]
       Away (homogeneousSubmodule σ R) f :=
-  (Proj.associatedModuleSheafStandardOpenEquiv _ _ (factor_mem hg hfac) k.succ_pos).trans
+  (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv _ _ (factor_mem hg hfac) k.succ_pos).trans
     (awayEquivTwistDegreeZero hg hfac hd).symm
 
 /-- **The sections of `𝒪(d)` over a standard affine chart `D₊(Xᵢ)` are free of rank one over the

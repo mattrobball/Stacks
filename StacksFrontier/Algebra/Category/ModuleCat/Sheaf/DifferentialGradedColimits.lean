@@ -28,13 +28,15 @@ type larger than `m` need not exist, because `SheafOfModules.{m} R` itself has c
 shapes small relative to `m`.
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe t a m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -56,3 +58,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

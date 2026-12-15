@@ -72,9 +72,10 @@ exactly when `N(f)_m` has it for every `m`.
 * [Stacks, Tag 017W](https://stacks.math.columbia.edu/tag/017W)
 -/
 
+namespace Stacks
 section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits Opposite SimplexCategory
+open _root_.CategoryTheory CategoryTheory.Category CategoryTheory.Limits Opposite SimplexCategory
 open AlgebraicTopology AlgebraicTopology.DoldKan AlgebraicTopology.NormalizedMooreComplex
 open CategoryTheory.Idempotents CategoryTheory.SimplicialObject
 
@@ -98,6 +99,7 @@ structure SubobjectSplitting (X : SimplicialObject C) extends X.Splitting where
   mono_ι : ∀ n, Mono (toSplitting.ι n)
 
 namespace Truncated
+open scoped _root_.CategoryTheory.SimplicialObject.Truncated
 
 namespace SubobjectSplitting
 
@@ -532,6 +534,7 @@ end CategoryTheory.SimplicialObject
 /-! ### Uniqueness of the splitting of a simplicial set -/
 
 namespace SSet
+open scoped _root_.SSet
 
 section Splitting
 
@@ -633,7 +636,7 @@ end HomologicalComplex
 /-- The normalized Moore complex functor of an abelian category is an equivalence of categories. -/
 public theorem isEquivalence_normalizedMooreComplex (A : Type u) [Category.{v} A] [Abelian A] :
     (normalizedMooreComplex A).IsEquivalence :=
-  Functor.isEquivalence_of_iso (eqToIso (Abelian.DoldKan.equivalence_functor (A := A)))
+  Functor.isEquivalence_of_iso (CategoryTheory.eqToIso (Abelian.DoldKan.equivalence_functor (A := A)))
 
 section Statement
 
@@ -713,13 +716,14 @@ section
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 /-- The subobject `U'_m = Σ_{φ : [m] → [i], i ≤ n} Im(U(φ))` of `U_m`, the supremum in the
 lattice of subobjects of `U_m` of the images of `U(φ) : U_i → U_m` over all integers
@@ -849,7 +853,7 @@ theorem Usub_le_degenerate (U : SimplicialObject C) (n m : ℕ) (h : n < m) :
 
 section Reversal
 
-open AlgebraicTopology SimplexCategory AlgebraicTopology.DoldKan
+open AlgebraicTopology _root_.AlgebraicTopology SimplexCategory AlgebraicTopology.DoldKan
 
 omit [Abelian C] in
 /-- The action of `revObj U` on `f.op` is the action of `U` on `(rev.map f).op`. -/
@@ -992,7 +996,7 @@ theorem sub_eq_bot_of_arrow_zero {Y : C} (S : Subobject Y) (h : S.arrow = 0) : S
 
 end Reversal
 
-open AlgebraicTopology SimplexCategory AlgebraicTopology.DoldKan
+open AlgebraicTopology _root_.AlgebraicTopology SimplexCategory AlgebraicTopology.DoldKan
 
 /-- If an endomorphism `e` of `Y` annihilates the subobject `S` and fixes the subobject `T`,
 then `S ⊓ T = ⊥`. -/
@@ -1039,3 +1043,4 @@ end CategoryTheory.SimplicialObject
 end
 
 end
+end Stacks

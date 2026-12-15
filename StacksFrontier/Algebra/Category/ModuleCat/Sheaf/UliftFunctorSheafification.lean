@@ -46,6 +46,7 @@ This is the same point as in
 *sets* is for the same reason parametrized by the level the universe is raised by.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Limits
@@ -53,15 +54,16 @@ open CategoryTheory Limits
 universe w m i t v u r
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable (Λ : Type r) [Ring Λ]
 
 /-- **The universe lift of modules preserves limits** indexed by a category in `Type i` whose
 size the module universe dominates. Mathlib's instance is the case `i = m`. -/
 theorem uliftFunctor_preservesLimitsOfSize [UnivLE.{i, m}] :
-    PreservesLimitsOfSize.{t, i} (uliftFunctor.{w, m} Λ) :=
+    PreservesLimitsOfSize.{t, i} (ModuleCat.uliftFunctor.{w, m} Λ) :=
   let : PreservesLimitsOfSize.{t, i}
-      (uliftFunctor.{w, m} Λ ⋙ forget₂ (ModuleCat.{max m w} Λ) AddCommGrpCat.{max m w}) := by
+      (ModuleCat.uliftFunctor.{w, m} Λ ⋙ forget₂ (ModuleCat.{max m w} Λ) AddCommGrpCat.{max m w}) := by
     change PreservesLimitsOfSize.{t, i}
       (forget₂ (ModuleCat.{m} Λ) AddCommGrpCat.{m} ⋙ AddCommGrpCat.uliftFunctor.{w, m})
     infer_instance
@@ -72,10 +74,10 @@ theorem uliftFunctor_preservesLimitsOfSize [UnivLE.{i, m}] :
 them in both module universes. -/
 theorem uliftFunctor_preservesColimitsOfShape (I : Type i) [Category.{t} I]
     [HasColimitsOfShape I AddCommGrpCat.{m}] [HasColimitsOfShape I AddCommGrpCat.{max m w}] :
-    PreservesColimitsOfShape I (uliftFunctor.{w, m} Λ) where
+    PreservesColimitsOfShape I (ModuleCat.uliftFunctor.{w, m} Λ) where
   preservesColimit {K} :=
     let : PreservesColimit K
-        (uliftFunctor.{w, m} Λ ⋙ forget₂ (ModuleCat.{max m w} Λ) AddCommGrpCat.{max m w}) := by
+        (ModuleCat.uliftFunctor.{w, m} Λ ⋙ forget₂ (ModuleCat.{max m w} Λ) AddCommGrpCat.{max m w}) := by
       change PreservesColimit K
         (forget₂ (ModuleCat.{m} Λ) AddCommGrpCat.{m} ⋙ AddCommGrpCat.uliftFunctor.{w, m})
       infer_instance
@@ -86,15 +88,15 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 
 /-- **The universe lift of modules carries sheaves of modules to sheaves of modules.** -/
 instance hasSheafCompose_uliftFunctor [UnivLE.{max u v, m}] :
-    J.HasSheafCompose (uliftFunctor.{w, m} Λ) where
+    J.HasSheafCompose (ModuleCat.uliftFunctor.{w, m} Λ) where
   isSheaf P hP :=
-    letI : PreservesLimitsOfSize.{v, max u v} (uliftFunctor.{w, m} Λ) :=
+    letI : PreservesLimitsOfSize.{v, max u v} (ModuleCat.uliftFunctor.{w, m} Λ) :=
       uliftFunctor_preservesLimitsOfSize.{w, m, max u v, v, r} Λ
     Presheaf.isSheaf_comp_of_isSheaf J P _ hP
 
 /-- **The universe lift of sheaves of modules commutes with sheafification.** -/
 instance preservesSheafification_uliftFunctor [UnivLE.{max u v, m}] :
-    J.PreservesSheafification (uliftFunctor.{w, m} Λ) :=
+    J.PreservesSheafification (ModuleCat.uliftFunctor.{w, m} Λ) :=
   letI : UnivLE.{max u v, max m w} := ⟨fun α ↦ small_lift.{max u v, w, m} α⟩
   letI : ∀ X : C, PreservesColimitsOfShape (J.Cover X)ᵒᵖ (forget (ModuleCat.{m} Λ)) := fun X ↦
     letI := Stacks.ConstantSheaf.preservesColimitsOfShape_forget_addCommGrp_of_univLE.{u, v, m} J X
@@ -106,16 +108,17 @@ instance preservesSheafification_uliftFunctor [UnivLE.{max u v, m}] :
         max m w} J X
       comp_preservesColimitsOfShape (forget₂ (ModuleCat.{max m w} Λ) AddCommGrpCat.{max m w})
         (forget AddCommGrpCat.{max m w})
-  letI : PreservesLimitsOfSize.{max u v, max u v} (uliftFunctor.{w, m} Λ) :=
+  letI : PreservesLimitsOfSize.{max u v, max u v} (ModuleCat.uliftFunctor.{w, m} Λ) :=
     uliftFunctor_preservesLimitsOfSize.{w, m, max u v, max u v, r} Λ
-  letI : ∀ X : C, PreservesColimitsOfShape (J.Cover X)ᵒᵖ (uliftFunctor.{w, m} Λ) := fun X ↦
+  letI : ∀ X : C, PreservesColimitsOfShape (J.Cover X)ᵒᵖ (ModuleCat.uliftFunctor.{w, m} Λ) := fun X ↦
     uliftFunctor_preservesColimitsOfShape.{w, m, max u v, max u v, r} Λ (J.Cover X)ᵒᵖ
   letI : HasLimitsOfSize.{max u v, max u v} (ModuleCat.{m} Λ) :=
     ModuleCat.hasLimitsOfSize.{max u v, max u v, m, r}
   letI : HasLimitsOfSize.{max u v, max u v} (ModuleCat.{max m w} Λ) :=
     ModuleCat.hasLimitsOfSize.{max u v, max u v, max m w, r}
-  GrothendieckTopology.instPreservesSheafification J (uliftFunctor.{w, m} Λ)
+  GrothendieckTopology.instPreservesSheafification J (ModuleCat.uliftFunctor.{w, m} Λ)
 
 end ModuleCat
 
 end
+end Stacks

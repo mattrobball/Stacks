@@ -29,7 +29,8 @@ universe.
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -40,11 +41,12 @@ enough points. -/
 @[stacks 06VX "big_fppf"]
 public theorem bigFppf_hasConservativeFamily
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
-    (AlgebraicGeometry.BigFppfOver.topology B S hS).HasConservativeFamily.{u + 1} :=
-  hasConservativeFamily_of_denseSubsite.{u + 1, u + 1, u + 1}
+    (CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u + 1} (AlgebraicGeometry.BigFppfOver.topology B S hS)) :=
+  CategoryTheory.hasConservativeFamily_of_denseSubsite.{u + 1, u + 1, u + 1}
     (AlgebraicGeometry.BigAffineFppf.topology B S hS)
     (AlgebraicGeometry.BigFppfOver.topology B S hS)
     (AlgebraicGeometry.BigAffineFppf.inclusion B S hS)
     (AlgebraicGeometry.bigAffineFppf_hasConservativeFamily B S hS)
 
 end AlgebraicGeometry
+end Stacks

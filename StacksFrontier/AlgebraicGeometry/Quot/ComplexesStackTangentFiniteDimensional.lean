@@ -22,9 +22,10 @@ presented as in Stacks Section 07T2, with `Λ → k` finite and `Spec Λ ⟶ S` 
 * [Stacks Project, Tag 0DLL](https://stacks.math.columbia.edu/tag/0DLL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Deformation Deformation.Artin Deformation.ComplexLift
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Deformation Deformation.Artin Deformation.ComplexLift
 
 universe u
 
@@ -44,8 +45,9 @@ theorem AlgebraicGeometry.locallyOfFiniteType_specMap_comp_of_isOpenImmersion
   infer_instance
 
 namespace AlgebraicGeometry.Space.ComplexesSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /- The instances under which `finiteDimensional_tangentSpaceModuleOfSatisfiesRS_proved` is stated.
 `AlgebraicGeometry.Space.instModulesHasDerivedCategory` is the model of the derived category of
@@ -85,12 +87,12 @@ theorem finiteDimensional_tangentSpace_infinitesimalAutomorphisms_complexes
     (D : ComplexesSituation B S hS) [_root_.AlgebraicGeometry.IsLocallyNoetherian S]
     (hY : IsLocallyOfFinitePresentation B S hS (terminal.from D.Y.obj))
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] [Module.Finite Λ k]
-    (iΛ : Spec (.of Λ) ⟶ S) (hiΛ : _root_.AlgebraicGeometry.IsOpenImmersion iΛ)
+    (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S) (hiΛ : _root_.AlgebraicGeometry.IsOpenImmersion iΛ)
     (x₀ : ComplexesObject D)
     (hx₀ : (complexesFunctor D ⋙ Over.post B.inclusion).obj x₀ =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) :
-    SatisfiesRS B S hS (complexesFunctor D) (complexesFunctor_isFiberedInGroupoids D) ∧
-      ∀ hRS : SatisfiesRS B S hS (complexesFunctor D) (complexesFunctor_isFiberedInGroupoids D),
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) :
+    Artin.SatisfiesRS B S hS (complexesFunctor D) (complexesFunctor_isFiberedInGroupoids D) ∧
+      ∀ hRS : Artin.SatisfiesRS B S hS (complexesFunctor D) (complexesFunctor_isFiberedInGroupoids D),
         FiniteDimensional k (tangentSpaceModuleOfSatisfiesRS B S hS (complexesFunctor D)
             (complexesFunctor_isFiberedInGroupoids D) hRS iΛ x₀ hx₀
             (locallyOfFiniteType_specMap_comp_of_isOpenImmersion iΛ hiΛ)
@@ -108,3 +110,4 @@ theorem finiteDimensional_tangentSpace_infinitesimalAutomorphisms_complexes
 end AlgebraicGeometry.Space.ComplexesSituation
 
 end
+end Stacks

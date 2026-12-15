@@ -71,7 +71,7 @@ theorem idealPowerSmulTop_comp_idealPowerMultipleMap {k m j : ℕ} (hm : m ≤ k
     (hj' : j ≤ k) (a : A) (ha : a ∈ I ^ k) :
     idealPowerSmulTop I X F hm a ha ≫ idealPowerMultipleMap (baseIdealSheaf A I X.hom) F hj =
       idealPowerSmulTop I X F hj' a ha :=
-  cancel_sheafSubmodule_ι _ _ _
+  AlgebraicGeometry.cancel_sheafSubmodule_ι _ _ _
     (((Category.assoc _ _ _).trans
         ((congrArg (fun ψ ↦ idealPowerSmulTop I X F hm a ha ≫ ψ)
             (idealPowerMultipleMap_comp_ι (baseIdealSheaf A I X.hom) F hj)).trans
@@ -83,7 +83,7 @@ taken in. -/
 theorem idealPowerSmulTop_congr {k k' m : ℕ} (hm : m ≤ k) (hm' : m ≤ k') {a a' : A}
     (ha : a ∈ I ^ k) (ha' : a' ∈ I ^ k') (e : a = a') :
     idealPowerSmulTop I X F hm a ha = idealPowerSmulTop I X F hm' a' ha' :=
-  cancel_sheafSubmodule_ι _ _ _
+  AlgebraicGeometry.cancel_sheafSubmodule_ι _ _ _
     (((idealPowerSmulTop_comp_ι I X F hm a ha).trans
         (congrArg (fun c : A ↦ c • 𝟙 F) e)).trans
       (idealPowerSmulTop_comp_ι I X F hm' a' ha').symm)
@@ -93,14 +93,14 @@ theorem idealPowerSmulTop_add {k m : ℕ} (hm : m ≤ k) (a a' : A) (ha : a ∈ 
     (ha' : a' ∈ I ^ k) :
     idealPowerSmulTop I X F hm (a + a') (Ideal.add_mem _ ha ha') =
       idealPowerSmulTop I X F hm a ha + idealPowerSmulTop I X F hm a' ha' :=
-  cancel_sheafSubmodule_ι _ _ _ (hom_ext_of_sections X fun U x ↦
+  AlgebraicGeometry.cancel_sheafSubmodule_ι _ _ _ (hom_ext_of_sections X fun U x ↦
     apply_congr X (add_smul a a' (𝟙 F)) U x)
 
 /-- Multiplication out of `ℱ` is `A`-linear in the function. -/
 theorem idealPowerSmulTop_smul {k m : ℕ} (hm : m ≤ k) (r a : A) (ha : a ∈ I ^ k) :
     idealPowerSmulTop I X F hm (r * a) (Ideal.mul_mem_left _ r ha) =
       r • idealPowerSmulTop I X F hm a ha :=
-  cancel_sheafSubmodule_ι _ _ _ (hom_ext_of_sections X fun U x ↦
+  AlgebraicGeometry.cancel_sheafSubmodule_ι _ _ _ (hom_ext_of_sections X fun U x ↦
     apply_congr X
       (((smul_id_comp_smul_id X F a r).trans
         (congrArg (fun c : A ↦ c • 𝟙 F) (mul_comm a r))).symm) U x)

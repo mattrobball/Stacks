@@ -188,10 +188,10 @@ theorem isLE_derivedTensor (K L : DerivedCategory (Sheaf J (ModuleCat.{u} Λ))) 
     [K.IsLE a] [L.IsLE b] : (((derivedTensor Λ R α).obj K).obj L).IsLE (a + b) := by
   have h (M : DerivedCategory (Sheaf J (ModuleCat.{u} Λ))) (c : ℤ) [M.IsLE c] :
       ((tensorBackward Λ R α).obj M).IsLE c :=
-    Functor.isLE_mapDerivedCategory (tensorEquiv Λ R α).inverse M c
+    CategoryTheory.Functor.isLE_mapDerivedCategory (tensorEquiv Λ R α).inverse M c
   let _ := isLE_derivedTensorProductFunctor R ((tensorBackward Λ R α).obj K)
     ((tensorBackward Λ R α).obj L) a b
-  exact Functor.isLE_mapDerivedCategory (tensorEquiv Λ R α).functor
+  exact CategoryTheory.Functor.isLE_mapDerivedCategory (tensorEquiv Λ R α).functor
     (((canonicalDerivedTensorProduct R).tensor.obj ((tensorBackward Λ R α).obj K)).obj
       ((tensorBackward Λ R α).obj L)) (a + b)
 

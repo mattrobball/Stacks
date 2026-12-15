@@ -35,10 +35,11 @@ each use site rather than declared as an instance.
 
 @[expose] public section
 
+namespace Stacks
 variable {k A L : Type*} [Field k] [Ring A] [Algebra k A] [Module.Finite k A]
   [Field L] [Algebra k L] (f : L →ₐ[k] A)
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 private abbrev rightMod : Module L A where
   smul l a := a * f l
@@ -101,7 +102,7 @@ public lemma Algebra.IsCentralSimple.split_of_finrank [IsSimpleRing A] [Algebra.
     commutes' r := by ext; simp [Algebra.smul_def] }
   let φ : L ⊗[k] A →ₐ[L] Module.End L A := Algebra.TensorProduct.lift (Algebra.ofId L _) φ1 <| by
     simp [commute_iff_eq, LinearMap.ext_iff]
-  refine AlgEquiv.ofBijective φ (φ.bijective_of_finrank_eq ?_)
+  refine AlgEquiv.ofBijective φ ((AlgHom.bijective_of_finrank_eq φ) ?_)
   simp [Module.finrank_linearMap, finrank_eq_deg f hL, ← pow_two, degree_sq_eq_finrank k A]
 
 include f in
@@ -204,3 +205,4 @@ public theorem Algebra.IsSplit.dvd_finrank_of_sq_eq {D : Type*} [DivisionRing D]
     (hd : d ^ 2 = Module.finrank k D) (h : Algebra.IsSplit k D L) :
     d ∣ Module.finrank k L := by
   exact eq_degree_of_sq_eq hd ▸ h.degree_dvd_finrank
+end Stacks

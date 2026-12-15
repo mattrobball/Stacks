@@ -126,7 +126,7 @@ theorem isPullback_branchComapToBranch₁ :
     IsPullback (decompositionComap L₁ L₂ s R W).D₁.subschemeι
       (branchComapToBranch₁ L₁ L₂ s R W) (W.comap R.normalize.p).subschemeι
       R.normalize.D₁.subschemeι :=
-  Scheme.IdealSheafData.isPullback_subschemeMap_of_comap (W.comap R.normalize.p).subschemeι
+  AlgebraicGeometry.Scheme.IdealSheafData.isPullback_subschemeMap_of_comap (W.comap R.normalize.p).subschemeι
     (comap_branch₁_decompositionComap L₁ L₂ s R W).symm
 
 include h₁ h₂ in

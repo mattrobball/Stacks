@@ -78,7 +78,7 @@ clause is read on.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction (modulePushforward)
+open _root_.Stacks.RingedSpaceModuleAdjunction (modulePushforward)
 
 universe u
 
@@ -129,7 +129,7 @@ theorem restrictCollapse_inv_eq (p : ℕ) :
             (moduleRestriction X (preimageOpen f V) ⋙
               modulePushforward (restrictedMorphism f V) ⋙ P) p).inv :=
   Stacks.RightDerivedComp.objIso_inv_eq _ _ _ _ _ _ (restrictChosenResolutionComparison f V M)
-    (InjectiveResolution.desc_mapOfPreservesInjectives_f_zero _ _ _)
+    (CategoryTheory.InjectiveResolution.desc_mapOfPreservesInjectives_f_zero _ _ _)
 
 end Stacks.Cohomology.HigherDirectImage
 

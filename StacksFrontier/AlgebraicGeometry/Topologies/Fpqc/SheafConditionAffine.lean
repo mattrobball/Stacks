@@ -38,15 +38,17 @@ the standard fpqc coverings of Tag 022F.
 * [Stacks Project, Tag 0APL](https://stacks.math.columbia.edu/tag/0APL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace BigFppfOver
 
@@ -58,7 +60,7 @@ theorem sieve_generate_ofArrows_mem_topology {X : BigFppfOver B S hS} {ι : Type
     (Z : ι → BigFppfOver B S hS) (u : ∀ j, Z j ⟶ X)
     (h : Presieve.ofArrows (fun j => (toScheme B S hS).obj (Z j))
         (fun j => (toScheme B S hS).map (u j))
-        ∈ Scheme.fppfPrecoverage ((toScheme B S hS).obj X)) :
+        ∈ AlgebraicGeometry.Scheme.fppfPrecoverage ((toScheme B S hS).obj X)) :
     Sieve.generate (Presieve.ofArrows Z u) ∈ BigFppfOver.topology B S hS X := by
   have hB : Presieve.ofArrows (fun j => (Z j).left) (fun j => (u j).left) ∈
       B.precoverage X.left := by
@@ -78,32 +80,32 @@ theorem sieve_generate_ofArrows_mem_topology {X : BigFppfOver B S hS} {ι : Type
 again an fpqc covering of `Y`. -/
 @[sga "3 IV 6.3.1" "(i), special case"]
 theorem exists_finite_affine_flat_refinement {Y : BigFppfOver B S hS}
-    (hY : IsAffine ((toScheme B S hS).obj Y)) (R : Presieve Y)
-    (hR : R ∈ Scheme.fpqcPrecoverage.comap (toScheme B S hS) Y) :
+    (hY : AlgebraicGeometry.IsAffine ((toScheme B S hS).obj Y)) (R : Presieve Y)
+    (hR : R ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (toScheme B S hS) Y) :
     ∃ (m : ℕ) (W : Fin m → BigFppfOver B S hS) (w : ∀ i, W i ⟶ Y),
-      (∀ i, IsAffine ((toScheme B S hS).obj (W i))) ∧
-      (∀ i, Flat ((toScheme B S hS).map (w i))) ∧
-      Presieve.ofArrows W w ∈ Scheme.fpqcPrecoverage.comap (toScheme B S hS) Y ∧
+      (∀ i, AlgebraicGeometry.IsAffine ((toScheme B S hS).obj (W i))) ∧
+      (∀ i, AlgebraicGeometry.Flat ((toScheme B S hS).map (w i))) ∧
+      Presieve.ofArrows W w ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (toScheme B S hS) Y ∧
       Sieve.generate (Presieve.ofArrows W w) ≤ Sieve.generate R := by
   classical
   obtain ⟨ι, Z, g, rfl⟩ := R.exists_eq_ofArrows
   rw [Precoverage.mem_comap_iff, Presieve.map_ofArrows] at hR
   obtain ⟨hqc, hfl⟩ := hR
-  have hflat : ∀ i, Flat ((toScheme B S hS).map (g i)) :=
-    fun i => ((Scheme.ofArrows_mem_precoverage_iff _).mp hfl).2 i
+  have hflat : ∀ i, AlgebraicGeometry.Flat ((toScheme B S hS).map (g i)) :=
+    fun i => ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).mp hfl).2 i
   let E : PreZeroHypercover _ :=
     ⟨ι, fun i => (toScheme B S hS).obj (Z i), fun i => (toScheme B S hS).map (g i)⟩
-  have hEqc : QuasiCompactCover E := Scheme.presieve₀_mem_qcPrecoverage_iff.mp hqc
-  obtain ⟨m, a, V, hVaff, hVcov⟩ := QuasiCompactCover.exists_isAffineOpen_of_isCompact E
-    (U := ⊤) (isAffineOpen_top ((toScheme B S hS).obj Y)).isCompact
-  let Wo : Fin m → BigFppfOver B S hS := fun i => Over.mk (Y := (⟨((V i : Scheme.{u})),
+  have hEqc : AlgebraicGeometry.QuasiCompactCover E := AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff.mp hqc
+  obtain ⟨m, a, V, hVaff, hVcov⟩ := AlgebraicGeometry.QuasiCompactCover.exists_isAffineOpen_of_isCompact E
+    (U := ⊤) (AlgebraicGeometry.isAffineOpen_top ((toScheme B S hS).obj Y)).isCompact
+  let Wo : Fin m → BigFppfOver B S hS := fun i => Over.mk (Y := (⟨((V i : AlgebraicGeometry.Scheme.{u})),
       Scheme.size_lt_of_isOpenImmersion (V i).ι (Z (a i)).left.property⟩ : B.Schemes))
         (ObjectProperty.homMk ((V i).ι ≫ (Z (a i)).hom.hom))
   let v : ∀ i, Wo i ⟶ Z (a i) := fun i => Over.homMk (ObjectProperty.homMk (V i).ι)
     (by apply ObjectProperty.hom_ext; rfl)
-  have hvflat : ∀ i, Flat ((toScheme B S hS).map (v i)) := fun i =>
-    inferInstanceAs (Flat (V i).ι)
-  have hwflat : ∀ i, Flat ((toScheme B S hS).map (v i ≫ g (a i))) := fun i => by
+  have hvflat : ∀ i, AlgebraicGeometry.Flat ((toScheme B S hS).map (v i)) := fun i =>
+    inferInstanceAs (AlgebraicGeometry.Flat (V i).ι)
+  have hwflat : ∀ i, AlgebraicGeometry.Flat ((toScheme B S hS).map (v i ≫ g (a i))) := fun i => by
     rw [Functor.map_comp]
     have := hvflat i
     have := hflat (a i)
@@ -114,7 +116,7 @@ theorem exists_finite_affine_flat_refinement {Y : BigFppfOver B S hS}
     have hmem : y ∈ ((⊤ : ((toScheme B S hS).obj Y).Opens) : Set _) := trivial
     rw [← hVcov] at hmem
     obtain ⟨i, p, hp, hpe⟩ := Set.mem_iUnion.1 hmem
-    obtain ⟨q, hq⟩ : ∃ q : ((V i : Scheme.{u})), (V i).ι q = p := by
+    obtain ⟨q, hq⟩ : ∃ q : ((V i : AlgebraicGeometry.Scheme.{u})), (V i).ι q = p := by
       rwa [← (V i).range_ι] at hp
     refine ⟨i, q, ?_⟩
     rw [Functor.map_comp]
@@ -123,7 +125,7 @@ theorem exists_finite_affine_flat_refinement {Y : BigFppfOver B S hS}
   refine ⟨m, Wo, fun i => v i ≫ g (a i), fun i => hVaff i, hwflat, ?_, ?_⟩
   · rw [Precoverage.mem_comap_iff, Presieve.map_ofArrows]
     exact Scheme.ofArrows_mem_fpqcPrecoverage_of_finite hY
-      (fun i => ((V i : Scheme.{u}))) _ (fun i => hVaff i) hwflat hcov
+      (fun i => ((V i : AlgebraicGeometry.Scheme.{u}))) _ (fun i => hVaff i) hwflat hcov
   · rw [Sieve.generate_le_iff]
     rintro T f ⟨i⟩
     exact ⟨Z (a i), v i, g (a i), ⟨a i⟩, rfl⟩
@@ -138,7 +140,7 @@ variable {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 space. -/
 private theorem isSeparatedFor_pullback_generate (hF : IsAlgebraicSpace B S hS F)
     {X Y : BigFppfOver B S hS} {R : Presieve X}
-    (hR : R ∈ Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) X) (f : Y ⟶ X) :
+    (hR : R ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) X) (f : Y ⟶ X) :
     Presieve.IsSeparatedFor F (Sieve.pullback f (Sieve.generate R)).arrows := by
   rw [← Sieve.pullbackArrows_comm, ← Presieve.isSeparatedFor_iff_generate]
   exact hF.isSeparatedFor_fpqc (Precoverage.pullbackArrows_mem f hR)
@@ -147,7 +149,7 @@ private theorem isSeparatedFor_pullback_generate (hF : IsAlgebraicSpace B S hS F
 sheaf condition for any fpqc covering presieve refining it, for an algebraic space `F`. -/
 theorem isSheafFor_fpqc_of_isSheafFor_refinement (hF : IsAlgebraicSpace B S hS F)
     {X : BigFppfOver B S hS} {R R' : Presieve X}
-    (hR' : R' ∈ Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) X)
+    (hR' : R' ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) X)
     (hle : Sieve.generate R' ≤ Sieve.generate R) (hsheaf : Presieve.IsSheafFor F R') :
     Presieve.IsSheafFor F R := by
   rw [Presieve.isSheafFor_iff_generate]
@@ -160,11 +162,11 @@ theorem isSheafFor_fpqc_of_isSheafFor_refinement (hF : IsAlgebraicSpace B S hS F
 whose underlying scheme is *affine*. -/
 theorem isSheaf_fpqc_of_isSheafFor_of_isAffine (hF : IsAlgebraicSpace B S hS F)
     (h : ∀ ⦃Y : BigFppfOver B S hS⦄ (R : Presieve Y),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Y) →
-      R ∈ Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) Y →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y) →
+      R ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) Y →
       Presieve.IsSheafFor F R) :
     Presheaf.IsSheaf
-      ((Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) F := by
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) F := by
   have hFsheaf : Presieve.IsSheaf (BigFppfOver.topology B S hS) F :=
     (isSheaf_iff_isSheaf_of_type _ _).mp hF.isSheaf
   refine isSheaf_fpqc_of_isSheafFor fun {X} R hR => ?_
@@ -173,7 +175,7 @@ theorem isSheaf_fpqc_of_isSheafFor_of_isAffine (hF : IsAlgebraicSpace B S hS F)
   have hmem₀ : Sieve.generate (Presieve.ofArrows Z u) ∈ BigFppfOver.topology B S hS X := by
     refine BigFppfOver.sieve_generate_ofArrows_mem_topology Z u ?_
     rw [Precoverage.mem_comap_iff, Presieve.map_ofArrows] at hzar
-    exact Scheme.zariskiPrecoverage_le_fppfPrecoverage _ hzar
+    exact AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fppfPrecoverage _ hzar
   let E₀ : PreZeroHypercover.{u} X := ⟨J, Z, u⟩
   let E : (BigFppfOver.topology B S hS).OneHypercover X :=
     GrothendieckTopology.OneHypercover.mk' E₀.toPreOneHypercover hmem₀ (fun i j =>
@@ -191,14 +193,14 @@ theorem isSheaf_fpqc_of_isSheafFor_of_isAffine (hF : IsAlgebraicSpace B S hS F)
 whose underlying scheme is affine: that is, for the standard fpqc coverings of Tag 022F. -/
 theorem isSheaf_fpqc_of_isSheafFor_affine_flat_finite (hF : IsAlgebraicSpace B S hS F)
     (h : ∀ ⦃Y : BigFppfOver B S hS⦄ (m : ℕ) (W : Fin m → BigFppfOver B S hS)
-      (w : ∀ i, W i ⟶ Y), IsAffine ((BigFppfOver.toScheme B S hS).obj Y) →
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (W i))) →
-      (∀ i, Flat ((BigFppfOver.toScheme B S hS).map (w i))) →
+      (w : ∀ i, W i ⟶ Y), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y) →
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (W i))) →
+      (∀ i, AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (w i))) →
       Presieve.ofArrows W w ∈
-        Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) Y →
+        AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) Y →
       Presieve.IsSheafFor F (Presieve.ofArrows W w)) :
     Presheaf.IsSheaf
-      ((Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) F := by
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) F := by
   refine hF.isSheaf_fpqc_of_isSheafFor_of_isAffine fun {Y} R hYaff hR => ?_
   obtain ⟨m, W, w, hWaff, hwflat, hmem, hle⟩ :=
     BigFppfOver.exists_finite_affine_flat_refinement hYaff R hR
@@ -210,3 +212,4 @@ end IsAlgebraicSpace
 end AlgebraicGeometry
 
 end
+end Stacks

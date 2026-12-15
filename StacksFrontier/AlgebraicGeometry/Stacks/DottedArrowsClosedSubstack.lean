@@ -81,15 +81,17 @@ hypotheses that mention it, as in
 * [Stacks Project, Tag 04YM](https://stacks.math.columbia.edu/tag/04YM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.DottedArrow
+open scoped _root_.CategoryTheory
 
-open CategoryTheory.Bicategory
+open _root_.CategoryTheory.Bicategory
 
 universe w v u
 
-variable {Bc : Type u} [Bicategory.{w, v} Bc]
+variable {Bc : Type u} [CategoryTheory.Bicategory.{w, v} Bc]
 
 variable {s t G Pp Y : Bc}
 
@@ -135,19 +137,20 @@ def ofFactorization (x : s ⟶ G) (j : s ⟶ t) (i : G ⟶ Pp) (f : Pp ⟶ Y)
   β := (d.congrDiagonal ψ).β ≫ (α_ g i f).hom
   compat := by
     have hα' : (j ◁ ψ.hom) ≫ d.α = (α_ j g i).inv ≫ (α ▷ i) := by rw [hα]; simp
-    refine (cancel_mono (α_ x i f).inv).1 (((d.congrDiagonal ψ).compat).trans ?_)
+    refine (CategoryTheory.cancel_mono (α_ x i f).inv).1 (((d.congrDiagonal ψ).compat).trans ?_)
     rw [congrDiagonal_α, congrDiagonal_β, hα']
     bicategory
 
 end CategoryTheory.DottedArrow
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Bicategory
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Whiskering by the inclusion of a substack is surjective on 2-morphisms.** Every
 2-morphism between the composites of two 1-morphisms into the full subcategory of `𝒳` cut out by
@@ -258,27 +261,28 @@ fraction field has dense image on points: its image on schemes is the generic po
 closure is everything because the spectrum of a domain is irreducible. -/
 theorem dense_range_pointsMap_schemeStackMap_fractionField
     {R K : Type u} [CommRing R] [IsDomain R] [Field K] [Algebra R K] [IsFractionRing R K]
-    (hR : B.Contains (Spec (.of R))) (hK : B.Contains (Spec (.of K)))
-    (base : Spec (.of R) ⟶ S)
-    (g : siteObject B S hS hK (Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ base) ⟶
+    (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+    (base : AlgebraicGeometry.Spec (.of R) ⟶ S)
+    (g : siteObject B S hS hK (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ base) ⟶
       siteObject B S hS hR base)
-    (hg : (B.inclusion).map g.left = Spec.map (CommRingCat.ofHom (algebraMap R K))) :
+    (hg : (B.inclusion).map g.left = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K))) :
     @Dense _ (pointTopology B S hS (schemeStack.{u, w} B S hS (siteObject B S hS hR base)).val)
       (Set.range (AlgebraicStacks.pointsMap B S hS (schemeStackMap.{u, w} B S hS g))) := by
   refine dense_range_pointsMap_schemeStackMap.{u, w} B S hS g ?_
   rw [show ((BigFppfOver.toScheme B S hS).map g) =
-    Spec.map (CommRingCat.ofHom (algebraMap R K)) from hg]
-  have hgen : (Spec.map (CommRingCat.ofHom (algebraMap R K)) :
-      Spec (.of K) ⟶ Spec (.of R)) (IsLocalRing.closedPoint K) =
-      genericPoint (Spec (.of R)) := by
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) from hg]
+  have hgen : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) :
+      AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of R)) (IsLocalRing.closedPoint K) =
+      genericPoint (AlgebraicGeometry.Spec (.of R)) := by
     apply PrimeSpectrum.ext
     change Ideal.comap (algebraMap R K) (IsLocalRing.maximalIdeal K) = _
-    rw [genericPoint_eq_bot_of_affine, IsLocalRing.maximalIdeal_eq_bot,
+    rw [AlgebraicGeometry.genericPoint_eq_bot_of_affine, IsLocalRing.maximalIdeal_eq_bot,
       Ideal.comap_bot_of_injective _ (IsFractionRing.injective R K)]
     rfl
   exact Dense.mono (Set.singleton_subset_iff.2 ⟨IsLocalRing.closedPoint K, hgen⟩)
-    (dense_iff_closure_eq.2 (genericPoint_closure (Spec (.of R))))
+    (dense_iff_closure_eq.2 (genericPoint_closure (AlgebraicGeometry.Spec (.of R))))
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

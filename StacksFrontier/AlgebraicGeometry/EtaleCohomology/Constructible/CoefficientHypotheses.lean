@@ -30,13 +30,15 @@ of sets and the zero sheaf of modules over a Noetherian ring are constructible.
 * [Stacks Project, Tag 093U](https://stacks.math.columbia.edu/tag/093U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits ZeroObject
 
 universe w r u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The forgetful functor from `ModuleCat.{max (u + 1) r w} R` preserves `u + 1`-small filtered
 colimits. -/
@@ -100,3 +102,4 @@ public theorem isConstructibleModuleSheaf_zero (B : BigEtaleSite.{u}) (X : B.Sch
 end AlgebraicGeometry
 
 end
+end Stacks

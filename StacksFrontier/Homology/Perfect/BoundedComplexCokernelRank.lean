@@ -160,41 +160,41 @@ open Stacks.CokernelRank
 
 namespace BoundedComplex
 
-variable {A : Type u} [CommRing A] (C : BoundedComplex A)
+variable {A : Type u} [CommRing A] (C : Stacks.BoundedComplex A)
 
 /-- The cokernel `A^{r_{i+1}} / d^i(A^{r_i})` of the `i`th differential of a bounded complex of
 finite free modules. -/
-abbrev cokernelD (i : ℤ) : Type u :=
+abbrev _root_.Stacks.BoundedComplex.cokernelD (i : ℤ) : Type u :=
   (Fin (C.rank (i + 1)) → A) ⧸ LinearMap.range (C.d i).mulVecLin
 
 /-- The Fitting ideal of the cokernel of `d^i` at the index `r_{i+1} - n` is the ideal of
 `n × n` minors of the matrix of `d^i`. -/
-theorem fittingIdeal_cokernelD (i : ℤ) {n : ℕ} (hn : n ≤ C.rank (i + 1)) :
-    fittingIdeal (R := A) (M := C.cokernelD i) ((C.rank (i + 1) - n : ℕ) : ℤ) =
-      minorIdeal (C.d i) n := by
+theorem _root_.Stacks.BoundedComplex.fittingIdeal_cokernelD (i : ℤ) {n : ℕ} (hn : n ≤ C.rank (i + 1)) :
+    Stacks.fittingIdeal (R := A) (M := C.cokernelD i) ((C.rank (i + 1) - n : ℕ) : ℤ) =
+      Stacks.minorIdeal (C.d i) n := by
   let e : ((Fin (C.rank (i + 1)) → A) ⧸ Submodule.span A
       (Set.range (fun j : Fin (C.rank i) => fun k => C.d i k j))) ≃ₗ[A] C.cokernelD i :=
     Submodule.quotEquivOfEq _ _ (by rw [Matrix.range_mulVecLin]; rfl)
-  rw [fittingIdeal_eq_minorIdeal_of_presentation (C.d i) _ e, Nat.sub_sub_self hn]
+  rw [Stacks.fittingIdeal_eq_minorIdeal_of_presentation (C.d i) _ e, Nat.sub_sub_self hn]
 
 /-- The Fitting ideal of the cokernel of `d^i` at the index `r_{i+1} - n - 1` is the ideal of
 `(n + 1) × (n + 1)` minors of the matrix of `d^i`; for `n = r_{i+1}` both sides vanish. -/
-theorem fittingIdeal_cokernelD_sub_one (i : ℤ) {n : ℕ} (hn : n ≤ C.rank (i + 1)) :
-    fittingIdeal (R := A) (M := C.cokernelD i) ((C.rank (i + 1) : ℤ) - n - 1) =
-      minorIdeal (C.d i) (n + 1) := by
+theorem _root_.Stacks.BoundedComplex.fittingIdeal_cokernelD_sub_one (i : ℤ) {n : ℕ} (hn : n ≤ C.rank (i + 1)) :
+    Stacks.fittingIdeal (R := A) (M := C.cokernelD i) ((C.rank (i + 1) : ℤ) - n - 1) =
+      Stacks.minorIdeal (C.d i) (n + 1) := by
   rcases hn.lt_or_eq with hlt | heq
   · have h : ((C.rank (i + 1) : ℤ) - n - 1) = ((C.rank (i + 1) - (n + 1) : ℕ) : ℤ) := by omega
     rw [h, C.fittingIdeal_cokernelD i hlt]
-  · rw [fittingIdeal_eq_bot_of_lt_zero (by omega),
-      minorIdeal_eq_bot_of_card_lt _ _ (Or.inl (by simp [heq]))]
+  · rw [Stacks.fittingIdeal_eq_bot_of_lt_zero (by omega),
+      Stacks.minorIdeal_eq_bot_of_card_lt _ _ (Or.inl (by simp [heq]))]
 
 /-- The cokernel of a differential is finitely presented. -/
-instance (i : ℤ) : Module.FinitePresentation A (C.cokernelD i) :=
+instance _root_.Stacks.BoundedComplex.instFinitePresentationCokernelD (i : ℤ) : Module.FinitePresentation A (C.cokernelD i) :=
   Module.finitePresentation_of_surjective _ (Submodule.mkQ_surjective _)
     (by rw [Submodule.ker_mkQ]; exact Submodule.fg_range _)
 
 /-- Consecutive differentials compose to zero. -/
-theorem mulVecLin_d_comp_mulVecLin_d (i : ℤ) :
+theorem _root_.Stacks.BoundedComplex.mulVecLin_d_comp_mulVecLin_d (i : ℤ) :
     (C.d (i + 1)).mulVecLin ∘ₗ (C.d i).mulVecLin = 0 := by
   rw [← Matrix.mulVecLin_mul, C.dd]
   ext
@@ -202,7 +202,7 @@ theorem mulVecLin_d_comp_mulVecLin_d (i : ℤ) :
 
 /-- The short complex `A^{r_i} → A^{r_{i+1}} → A^{r_{i+2}}` of the differentials `d^i`
 and `d^{i+1}`. -/
-abbrev shortComplexD (i : ℤ) : ShortComplex (ModuleCat.{u} A) :=
+abbrev _root_.Stacks.BoundedComplex.shortComplexD (i : ℤ) : ShortComplex (ModuleCat.{u} A) :=
   ModuleCat.shortComplexOfCompEqZero (C.d i).mulVecLin (C.d (i + 1)).mulVecLin (by
     rw [← Matrix.mulVecLin_mul, C.dd]
     ext
@@ -210,7 +210,7 @@ abbrev shortComplexD (i : ℤ) : ShortComplex (ModuleCat.{u} A) :=
 
 /-- The cohomology of a bounded complex of finite free modules in degree `i + 1` is the
 homology of the short complex `shortComplexD i`. -/
-def homologyIsoShortComplexD (i : ℤ) :
+def _root_.Stacks.BoundedComplex.homologyIsoShortComplexD (i : ℤ) :
     C.toCochainComplex.homology (i + 1) ≅ (C.shortComplexD i).homology :=
   C.toCochainComplex.homologyIsoSc' i (i + 1) (i + 1 + 1) (by simp) (by simp) ≪≫
     ShortComplex.homologyMapIso
@@ -221,24 +221,24 @@ def homologyIsoShortComplexD (i : ℤ) :
 /-! ### The induced map out of the cokernel -/
 
 /-- The image of `d^i` lies in the kernel of `d^{i+1}`. -/
-theorem range_d_le_ker_d (i : ℤ) :
+theorem _root_.Stacks.BoundedComplex.range_d_le_ker_d (i : ℤ) :
     LinearMap.range (C.d i).mulVecLin ≤ LinearMap.ker (C.d (i + 1)).mulVecLin :=
   LinearMap.range_le_ker_iff.2 (C.mulVecLin_d_comp_mulVecLin_d i)
 
 /-- The surjection `coker d^i → im d^{i+1}` induced by `d^{i+1}`. -/
-def cokernelDToRange (i : ℤ) :
+def _root_.Stacks.BoundedComplex.cokernelDToRange (i : ℤ) :
     C.cokernelD i →ₗ[A] LinearMap.range (C.d (i + 1)).mulVecLin :=
   (LinearMap.range (C.d i).mulVecLin).liftQ (C.d (i + 1)).mulVecLin.rangeRestrict (by
     rw [LinearMap.ker_rangeRestrict]
     exact C.range_d_le_ker_d i)
 
 /-- The map `coker d^i → im d^{i+1}` is surjective. -/
-theorem cokernelDToRange_surjective (i : ℤ) : Function.Surjective (C.cokernelDToRange i) :=
+theorem _root_.Stacks.BoundedComplex.cokernelDToRange_surjective (i : ℤ) : Function.Surjective (C.cokernelDToRange i) :=
   Function.Surjective.of_comp (g := (LinearMap.range (C.d i).mulVecLin).mkQ)
     (LinearMap.surjective_rangeRestrict _)
 
 /-- The cohomology `H^{i+1}` is the kernel of the surjection `coker d^i → im d^{i+1}`. -/
-def homologyEquivKerCokernelDToRange (i : ℤ) :
+def _root_.Stacks.BoundedComplex.homologyEquivKerCokernelDToRange (i : ℤ) :
     C.toCochainComplex.homology (i + 1) ≃ₗ[A] LinearMap.ker (C.cokernelDToRange i) :=
   (C.homologyIsoShortComplexD i).toLinearEquiv ≪≫ₗ
     homologyEquivQuotientComap (C.shortComplexD i) ≪≫ₗ
@@ -246,14 +246,14 @@ def homologyEquivKerCokernelDToRange (i : ℤ) :
     ≪≫ₗ LinearEquiv.ofEq _ _ (by
       ext x
       obtain ⟨y, rfl⟩ := (LinearMap.range (C.d i).mulVecLin).mkQ_surjective x
-      simp [cokernelDToRange, Subtype.ext_iff])
+      simp [Stacks.BoundedComplex.cokernelDToRange, Subtype.ext_iff])
 
 /-! ### The rank of the cokernel of a differential -/
 
 open Stacks.FittingComplex
 
 /-- The tail Euler characteristic vanishes above the degrees where the complex lives. -/
-theorem tailEulerCharacteristic_eq_zero_of_lt {m i : ℤ} (hm : ∀ j, m < j → C.rank j = 0)
+theorem _root_.Stacks.BoundedComplex.tailEulerCharacteristic_eq_zero_of_lt {m i : ℤ} (hm : ∀ j, m < j → C.rank j = 0)
     (hi : m < i) : C.tailEulerCharacteristic i = 0 := by
   refine Finset.sum_eq_zero fun j hj => ?_
   rw [Finset.mem_filter] at hj
@@ -262,10 +262,10 @@ theorem tailEulerCharacteristic_eq_zero_of_lt {m i : ℤ} (hm : ∀ j, m < j →
 
 /-- Two consecutive tail Euler characteristics add up to a rank:
 `χ_{≥ i} + χ_{≥ i+1} = r_i`. -/
-theorem tailEulerCharacteristic_add_tailEulerCharacteristic_succ (i : ℤ) :
+theorem _root_.Stacks.BoundedComplex.tailEulerCharacteristic_add_tailEulerCharacteristic_succ (i : ℤ) :
     C.tailEulerCharacteristic i + C.tailEulerCharacteristic (i + 1) = C.rank i := by
   classical
-  unfold tailEulerCharacteristic
+  unfold Stacks.BoundedComplex.tailEulerCharacteristic
   rw [Finset.sum_filter, Finset.sum_filter, ← Finset.sum_add_distrib,
     Finset.sum_congr rfl (g := fun j => if i = j then (C.rank j : ℤ) else 0), Finset.sum_ite_eq]
   · split_ifs with h
@@ -285,7 +285,7 @@ theorem tailEulerCharacteristic_add_tailEulerCharacteristic_succ (i : ℤ) :
 
 /-- Two consecutive alternating rank sums add up to a rank: below the bound `m`,
 `r_{i+1} - r_{i+2} + ⋯` plus `r_{i+2} - r_{i+3} + ⋯` is `r_{i+1}`. -/
-theorem alternatingRankSum_add_alternatingRankSum_succ (r : ℤ → ℕ) {m i : ℤ} (hi : i < m) :
+theorem _root_.Stacks.BoundedComplex.alternatingRankSum_add_alternatingRankSum_succ (r : ℤ → ℕ) {m i : ℤ} (hi : i < m) :
     alternatingRankSum r m i + alternatingRankSum r m (i + 1) = r (i + 1) := by
   unfold alternatingRankSum
   have h : (m - i).toNat = (m - (i + 1)).toNat + 1 := by omega
@@ -300,14 +300,14 @@ theorem alternatingRankSum_add_alternatingRankSum_succ (r : ℤ → ℕ) {m i : 
 
 /-- The invariant of the descending induction: the cokernel of `d^i` is projective, of rank
 `r_{i+1} - ρ_i` at every prime, where `ρ_i = χ_{≥ i+1} - (h_{i+1} - h_{i+2} + ⋯)`. -/
-private def CokernelGood (r : ℤ → ℕ) (m i : ℤ) : Prop :=
+private def _root_.Stacks.BoundedComplex.CokernelGood (r : ℤ → ℕ) (m i : ℤ) : Prop :=
   Module.Projective A (C.cokernelD i) ∧ ∀ p : PrimeSpectrum A,
     (Module.rankAtStalk (R := A) (C.cokernelD i) p : ℤ) =
       C.rank (i + 1) - (C.tailEulerCharacteristic (i + 1) - alternatingRankSum r m i)
 
 /-- If the cokernel of `d^i` is projective then so is the image of `d^i`, and the ranks of the
 image and the cokernel add up to `r_{i+1}`. -/
-theorem projective_range_d_and_rankAtStalk (i : ℤ) [Module.Projective A (C.cokernelD i)] :
+theorem _root_.Stacks.BoundedComplex.projective_range_d_and_rankAtStalk (i : ℤ) [Module.Projective A (C.cokernelD i)] :
     Module.Projective A (LinearMap.range (C.d i).mulVecLin) ∧ ∀ p : PrimeSpectrum A,
       Module.rankAtStalk (R := A) (LinearMap.range (C.d i).mulVecLin) p +
         Module.rankAtStalk (R := A) (C.cokernelD i) p = C.rank (i + 1) := by
@@ -320,7 +320,7 @@ theorem projective_range_d_and_rankAtStalk (i : ℤ) [Module.Projective A (C.cok
   exact this.symm
 
 /-- The start of the induction: above the top degree the cokernel of `d^i` is zero. -/
-private theorem cokernelGood_of_le (r : ℤ → ℕ) {m i : ℤ} (hm : ∀ j, m < j → C.rank j = 0)
+private theorem _root_.Stacks.BoundedComplex.cokernelGood_of_le (r : ℤ → ℕ) {m i : ℤ} (hm : ∀ j, m < j → C.rank j = 0)
     (hi : m ≤ i) : C.CokernelGood r m i := by
   have h0 : C.rank (i + 1) = 0 := hm _ (by omega)
   have : IsEmpty (Fin (C.rank (i + 1))) := by rw [h0]; infer_instance
@@ -331,8 +331,8 @@ private theorem cokernelGood_of_le (r : ℤ → ℕ) {m i : ℤ} (hm : ∀ j, m 
   simp
 
 /-- The inductive step, along `0 → H^{i+1} → coker d^i → im d^{i+1} → 0`. -/
-private theorem cokernelGood_of_succ {r : ℤ → ℕ} {m i : ℤ}
-    (hr : Module.IsFiniteLocallyFreeOfRank A (C.toCochainComplex.homology (i + 1)) (r (i + 1)))
+private theorem _root_.Stacks.BoundedComplex.cokernelGood_of_succ {r : ℤ → ℕ} {m i : ℤ}
+    (hr : Stacks.Module.IsFiniteLocallyFreeOfRank A (C.toCochainComplex.homology (i + 1)) (r (i + 1)))
     (hi : i < m) (h : C.CokernelGood r m (i + 1)) : C.CokernelGood r m i := by
   obtain ⟨hQ, hQr⟩ := h
   obtain ⟨hB, hBr⟩ := C.projective_range_d_and_rankAtStalk (i + 1)
@@ -341,7 +341,7 @@ private theorem cokernelGood_of_succ {r : ℤ → ℕ} {m i : ℤ}
     Module.finitePresentation_of_projective_of_exact _ _ (Submodule.injective_subtype _)
       (C.cokernelDToRange_surjective i) (LinearMap.exact_subtype_ker_map _)
   have : Module.Flat A (C.toCochainComplex.homology (i + 1)) :=
-    Module.flat_of_isFiniteLocallyFreeOfRank hr
+    Stacks.Module.flat_of_isFiniteLocallyFreeOfRank hr
   have : Module.Flat A (LinearMap.ker (C.cokernelDToRange i)) := Module.Flat.of_linearEquiv eH.symm
   have : Module.Projective A (LinearMap.ker (C.cokernelDToRange i)) :=
     Module.Flat.projective_of_finitePresentation
@@ -351,18 +351,18 @@ private theorem cokernelGood_of_succ {r : ℤ → ℕ} {m i : ℤ}
   refine ⟨hproj, fun p => ?_⟩
   have h1 := congrFun hrank p
   rw [Pi.add_apply, ← Module.rankAtStalk_eq_of_equiv eH,
-    Module.rankAtStalk_eq_of_isFiniteLocallyFreeOfRank _ hr] at h1
+    Stacks.Module.rankAtStalk_eq_of_isFiniteLocallyFreeOfRank _ hr] at h1
   have h2 := hBr p
   have h3 := hQr p
   have h4 := C.tailEulerCharacteristic_add_tailEulerCharacteristic_succ (i + 1)
-  have h5 := alternatingRankSum_add_alternatingRankSum_succ r hi
+  have h5 := Stacks.BoundedComplex.alternatingRankSum_add_alternatingRankSum_succ r hi
   rw [h1]
   push_cast
   omega
 
 /-- The invariant holds in every degree, by descending induction from the top degree. -/
-private theorem cokernelGood (r : ℤ → ℕ) {m : ℤ} (hm : ∀ j, m < j → C.rank j = 0)
-    (hr : ∀ j, Module.IsFiniteLocallyFreeOfRank A (C.toCochainComplex.homology j) (r j))
+private theorem _root_.Stacks.BoundedComplex.cokernelGood (r : ℤ → ℕ) {m : ℤ} (hm : ∀ j, m < j → C.rank j = 0)
+    (hr : ∀ j, Stacks.Module.IsFiniteLocallyFreeOfRank A (C.toCochainComplex.homology j) (r j))
     (i : ℤ) : C.CokernelGood r m i := by
   suffices H : ∀ k : ℕ, ∀ i, m - k ≤ i → C.CokernelGood r m i from
     H (m - i).toNat i (by omega)
@@ -379,23 +379,23 @@ private theorem cokernelGood (r : ℤ → ℕ) {m : ℤ} (hm : ∀ j, m < j → 
 modules, of ranks `r_j`, vanishing above degree `m`, whose cohomology modules `H^j` are finite
 locally free of rank `h_j`. Then the cokernel of `d^i` is finite locally free of rank
 `r_{i+1} - ρ_i`, where `ρ_i = χ_{≥ i+1}(C) - (h_{i+1} - h_{i+2} + ⋯)`. -/
-theorem isFiniteLocallyFreeOfRank_cokernelD {m : ℤ} (hm : ∀ j, m < j → C.rank j = 0)
+theorem _root_.Stacks.BoundedComplex.isFiniteLocallyFreeOfRank_cokernelD {m : ℤ} (hm : ∀ j, m < j → C.rank j = 0)
     (r : ℤ → ℕ)
-    (hr : ∀ j, Module.IsFiniteLocallyFreeOfRank A (C.toCochainComplex.homology j) (r j))
+    (hr : ∀ j, Stacks.Module.IsFiniteLocallyFreeOfRank A (C.toCochainComplex.homology j) (r j))
     (i : ℤ) :
-    Module.IsFiniteLocallyFreeOfRank A (C.cokernelD i)
+    Stacks.Module.IsFiniteLocallyFreeOfRank A (C.cokernelD i)
       ((C.rank (i + 1) : ℤ) -
         (C.tailEulerCharacteristic (i + 1) - alternatingRankSum r m i)).toNat := by
   obtain ⟨hproj, hrank⟩ := C.cokernelGood r hm hr i
-  refine Module.isFiniteLocallyFreeOfRank_of_rankAtStalk_eq _ fun p => ?_
+  refine Stacks.Module.isFiniteLocallyFreeOfRank_of_rankAtStalk_eq _ fun p => ?_
   have := hrank p
   omega
 
 /-- Over a nontrivial ring, the integer `ρ_i = χ_{≥ i+1}(C) - (h_{i+1} - h_{i+2} + ⋯)` lies
 between `0` and `r_{i+1}`: it is the rank of the image of `d^i`. -/
-theorem tailEulerCharacteristic_sub_alternatingRankSum_mem_Icc [Nontrivial A] {m : ℤ}
+theorem _root_.Stacks.BoundedComplex.tailEulerCharacteristic_sub_alternatingRankSum_mem_Icc [Nontrivial A] {m : ℤ}
     (hm : ∀ j, m < j → C.rank j = 0) (r : ℤ → ℕ)
-    (hr : ∀ j, Module.IsFiniteLocallyFreeOfRank A (C.toCochainComplex.homology j) (r j))
+    (hr : ∀ j, Stacks.Module.IsFiniteLocallyFreeOfRank A (C.toCochainComplex.homology j) (r j))
     (i : ℤ) :
     0 ≤ C.tailEulerCharacteristic (i + 1) - alternatingRankSum r m i ∧
       C.tailEulerCharacteristic (i + 1) - alternatingRankSum r m i ≤ C.rank (i + 1) := by
@@ -410,19 +410,19 @@ theorem tailEulerCharacteristic_sub_alternatingRankSum_mem_Icc [Nontrivial A] {m
 `ρ_i = χ_{≥ i+1}(C) - (h_{i+1} - h_{i+2} + ⋯)` as in `isFiniteLocallyFreeOfRank_cokernelD`, the
 `ρ_i × ρ_i` minors of the matrix of `d^i` generate the unit ideal and its `(ρ_i + 1) × (ρ_i + 1)`
 minors vanish. -/
-theorem minorIdeal_d_eq_top_and_minorIdeal_d_succ_eq_bot {m : ℤ}
+theorem _root_.Stacks.BoundedComplex.minorIdeal_d_eq_top_and_minorIdeal_d_succ_eq_bot {m : ℤ}
     (hm : ∀ j, m < j → C.rank j = 0) (r : ℤ → ℕ)
-    (hr : ∀ j, Module.IsFiniteLocallyFreeOfRank A (C.toCochainComplex.homology j) (r j))
+    (hr : ∀ j, Stacks.Module.IsFiniteLocallyFreeOfRank A (C.toCochainComplex.homology j) (r j))
     (i : ℤ) :
-    minorIdeal (C.d i) (C.tailEulerCharacteristic (i + 1) - alternatingRankSum r m i).toNat = ⊤ ∧
-      minorIdeal (C.d i)
+    Stacks.minorIdeal (C.d i) (C.tailEulerCharacteristic (i + 1) - alternatingRankSum r m i).toNat = ⊤ ∧
+      Stacks.minorIdeal (C.d i)
         ((C.tailEulerCharacteristic (i + 1) - alternatingRankSum r m i).toNat + 1) = ⊥ := by
   rcases subsingleton_or_nontrivial A with hA | hA
   · exact ⟨Subsingleton.elim _ _, Subsingleton.elim _ _⟩
   set ρ := C.tailEulerCharacteristic (i + 1) - alternatingRankSum r m i with hρ
   obtain ⟨h0, hle⟩ := C.tailEulerCharacteristic_sub_alternatingRankSum_mem_Icc hm r hr i
   have hn : ρ.toNat ≤ C.rank (i + 1) := by omega
-  have hfit := ((finiteLocallyFreeOfRank_fittingIdeal_tfae (R := A) (M := C.cokernelD i)
+  have hfit := ((Stacks.finiteLocallyFreeOfRank_fittingIdeal_tfae (R := A) (M := C.cokernelD i)
     ((C.rank (i + 1) : ℤ) - ρ).toNat).out 1 2).1 (C.isFiniteLocallyFreeOfRank_cokernelD hm r hr i)
   have hc : (((C.rank (i + 1) : ℤ) - ρ).toNat : ℤ) = ((C.rank (i + 1) - ρ.toNat : ℕ) : ℤ) := by
     omega
@@ -436,21 +436,21 @@ theorem minorIdeal_d_eq_top_and_minorIdeal_d_succ_eq_bot {m : ℤ}
 /-- If the `ρ × ρ` minors of the matrix of `d^i` generate an ideal `(g)` with `g` a
 nonzerodivisor and its `(ρ + 1) × (ρ + 1)` minors vanish, then the image of `d^i` is a projective
 module: by [Stacks, Tag 0F7M] the cokernel of `d^i` has projective dimension at most one. -/
-theorem projective_range_d_of_minorIdeal (i : ℤ) {ρ : ℕ} {g : A} (hg : IsRegular g)
-    (hρ : minorIdeal (C.d i) ρ = Ideal.span {g}) (hρ' : minorIdeal (C.d i) (ρ + 1) = ⊥) :
+theorem _root_.Stacks.BoundedComplex.projective_range_d_of_minorIdeal (i : ℤ) {ρ : ℕ} {g : A} (hg : IsRegular g)
+    (hρ : Stacks.minorIdeal (C.d i) ρ = Ideal.span {g}) (hρ' : Stacks.minorIdeal (C.d i) (ρ + 1) = ⊥) :
     Module.Projective A (LinearMap.range (C.d i).mulVecLin) := by
   by_cases hle : ρ ≤ C.rank (i + 1)
   · have hk := C.fittingIdeal_cokernelD i hle
     have hk1 := C.fittingIdeal_cokernelD_sub_one i hle
     rw [hρ] at hk
     rw [hρ'] at hk1
-    have hk1' : fittingIdeal (R := A) (M := C.cokernelD i)
+    have hk1' : Stacks.fittingIdeal (R := A) (M := C.cokernelD i)
         (((C.rank (i + 1) - ρ : ℕ) : ℤ) - 1) = ⊥ := by
       rw [← hk1]
       congr 1
       omega
     obtain ⟨hpd, -⟩ :=
-      hasProjectiveDimensionLE_one_and_split_of_fittingIdeal_eq_span_singleton _ g hg hk hk1'
+      Stacks.hasProjectiveDimensionLE_one_and_split_of_fittingIdeal_eq_span_singleton _ g hg hk hk1'
     have hpd' : HasProjectiveDimensionLE (ModuleCat.of A (C.cokernelD i)) 1 :=
       hasProjectiveDimensionLT_of_iso (ULift.moduleEquiv.toModuleIso) _
     let S := (LinearMap.range (C.d i).mulVecLin).mkQ.shortComplexKer
@@ -460,8 +460,8 @@ theorem projective_range_d_of_minorIdeal (i : ℤ) {ρ : ℕ} {g : A} (hg : IsRe
     have : Projective S.X₁ := projective_iff_hasProjectiveDimensionLT_one.2 hX₁
     rw [← Submodule.ker_mkQ (LinearMap.range (C.d i).mulVecLin)]
     exact (IsProjective.iff_projective _).2 this
-  · have hbot : minorIdeal (C.d i) ρ = ⊥ :=
-      minorIdeal_eq_bot_of_card_lt _ _ (Or.inl (by simp only [Fintype.card_fin]; omega))
+  · have hbot : Stacks.minorIdeal (C.d i) ρ = ⊥ :=
+      Stacks.minorIdeal_eq_bot_of_card_lt _ _ (Or.inl (by simp only [Fintype.card_fin]; omega))
     rw [hbot, eq_comm, Ideal.span_singleton_eq_bot] at hρ
     subst hρ
     have : Subsingleton A := by
@@ -473,7 +473,7 @@ theorem projective_range_d_of_minorIdeal (i : ℤ) {ρ : ℕ} {g : A} (hg : IsRe
 
 /-- If the image of `d^i` is projective then the kernel of `d^i` is finite and projective: it is
 the kernel of the split surjection `A^{r_i} → im d^i`. -/
-theorem finite_projective_ker_d (i : ℤ) [Module.Projective A (LinearMap.range (C.d i).mulVecLin)] :
+theorem _root_.Stacks.BoundedComplex.finite_projective_ker_d (i : ℤ) [Module.Projective A (LinearMap.range (C.d i).mulVecLin)] :
     Module.Finite A (LinearMap.ker (C.d i).mulVecLin) ∧
       Module.Projective A (LinearMap.ker (C.d i).mulVecLin) := by
   obtain ⟨hfin, hproj, -⟩ := finite_projective_ker_and_rankAtStalk_of_surjective
@@ -483,7 +483,7 @@ theorem finite_projective_ker_d (i : ℤ) [Module.Projective A (LinearMap.range 
 
 /-- If the images of `d^i` and `d^{i+1}` are projective, the cohomology `H^{i+1}` has the
 resolution `0 → im d^i → ker d^{i+1} → H^{i+1} → 0` by finite projective modules. -/
-theorem exists_shortExact_homology_succ (i : ℤ)
+theorem _root_.Stacks.BoundedComplex.exists_shortExact_homology_succ (i : ℤ)
     [Module.Projective A (LinearMap.range (C.d i).mulVecLin)]
     [Module.Projective A (LinearMap.range (C.d (i + 1)).mulVecLin)] :
     ∃ S : ShortComplex (ModuleCat.{u} A), S.ShortExact ∧
@@ -507,9 +507,9 @@ theorem exists_shortExact_homology_succ (i : ℤ)
 modules, and suppose that for every `i` the `ρ_i × ρ_i` minors of the matrix of `d^i` generate the
 ideal `(g_i)` of a nonzerodivisor `g_i` while its `(ρ_i + 1) × (ρ_i + 1)` minors vanish. Then every
 cohomology module `H^i` has a resolution `0 → P₁ → P₀ → H^i → 0` by finite projective modules. -/
-theorem exists_shortExact_homology_of_minorIdeal (ρ : ℤ → ℕ) (g : ℤ → A)
-    (hg : ∀ i, IsRegular (g i)) (hρ : ∀ i, minorIdeal (C.d i) (ρ i) = Ideal.span {g i})
-    (hρ' : ∀ i, minorIdeal (C.d i) (ρ i + 1) = ⊥) (i : ℤ) :
+theorem _root_.Stacks.BoundedComplex.exists_shortExact_homology_of_minorIdeal (ρ : ℤ → ℕ) (g : ℤ → A)
+    (hg : ∀ i, IsRegular (g i)) (hρ : ∀ i, Stacks.minorIdeal (C.d i) (ρ i) = Ideal.span {g i})
+    (hρ' : ∀ i, Stacks.minorIdeal (C.d i) (ρ i + 1) = ⊥) (i : ℤ) :
     ∃ S : ShortComplex (ModuleCat.{u} A), S.ShortExact ∧
       Module.Finite A S.X₁ ∧ Module.Projective A S.X₁ ∧
       Module.Finite A S.X₂ ∧ Module.Projective A S.X₂ ∧

@@ -64,28 +64,30 @@ relations are arbitrary.
 * [Stacks Project, Tag 0DSA](https://stacks.math.columbia.edu/tag/0DSA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The target map of a presented self-intersection -/
 
 section TargetMap
 
 variable {𝒳 : AlgebraicStacks.{u, w} B S hS} (U : BigFppfOver B S hS)
-  (f : schemeStack.{u, w} B S hS U ⟶ 𝒳) (sq : Bicategory.TwoCommSq f f)
+  (f : schemeStack.{u, w} B S hS U ⟶ 𝒳) (sq : CategoryTheory.Bicategory.TwoCommSq f f)
   (R : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (eU : StacksRepresentableCFG.EquivalenceOver
     (schemeStack.{u, w} B S hS U).val.val.p
-    (presheafOfCategories (yoneda.obj U ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (yoneda.obj U ⋙ typeToCat)).p)
   (eR : StacksRepresentableCFG.EquivalenceOver
-    sq.pt.val.val.p (presheafOfCategories (R ⋙ typeToCat)).p)
+    sq.pt.val.val.p (CategoryTheory.presheafOfCategories (R ⋙ typeToCat)).p)
 
 /-- The **target morphism** `t : R ⟶ U` of a presented self-intersection `R = U ×_𝒳 U`: the
 morphism of representing presheaves induced by the *first* leg `pr₀` of the 2-fibre product
@@ -97,7 +99,7 @@ noncomputable abbrev selfIntersectionTargetMap : R ⟶ yoneda.obj U :=
 /-- **The diagonal `e : U ⟶ R` of a presented self-intersection is a section of the target
 morphism `t : R ⟶ U`.** -/
 theorem selfIntersectionDiagonalMap_comp_selfIntersectionTargetMap
-    (δ : Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS U f) sq) :
+    (δ : CategoryTheory.Bicategory.TwoCommSq.PreHom (selfIntersectionDiagonalSquare B S hS U f) sq) :
     selfIntersectionDiagonalMap B S hS U f sq R eU eR δ ≫
         selfIntersectionTargetMap B S hS U f sq R eU eR = 𝟙 (yoneda.obj U) :=
   calc selfIntersectionDiagonalMap B S hS U f sq R eU eR δ ≫
@@ -111,7 +113,7 @@ theorem selfIntersectionDiagonalMap_comp_selfIntersectionTargetMap
           (schemeStack.{u, w} B S hS U).val (yoneda.obj U) (yoneda.obj U) eU eU
           (𝟙 (schemeStack.{u, w} B S hS U).val) :=
         representingMap_congr_twoIso B S hS (yoneda.obj U) (yoneda.obj U) eU eU
-          (Bicategory.InducedBicategory.isoHom
+          (CategoryTheory.Bicategory.InducedBicategory.isoHom
             (f := δ.hom ≫ sq.fst) (g := 𝟙 (schemeStack.{u, w} B S hS U)) δ.isoFst.symm)
     _ = 𝟙 (yoneda.obj U) :=
         representingMap_id B S hS (schemeStack.{u, w} B S hS U).val (yoneda.obj U) eU
@@ -122,7 +124,7 @@ end TargetMap
 algebraic space is a natural number. -/
 private theorem exists_natCast_eq_ringKrullDim_etaleLocalRing
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
-    (hN : Space.HasEtaleLocalProperty B S hS F (fun X : Scheme.{u} => IsLocallyNoetherian X))
+    (hN : Space.HasEtaleLocalProperty B S hS F (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X))
     (x : Space.GeometricPoint B S hS F) :
     ∃ n : ℕ, ringKrullDim (Space.etaleLocalRing B S hS F x) = (n : WithBot ℕ∞) := by
   let : IsLocalRing (Space.etaleLocalRing B S hS F x) :=
@@ -137,8 +139,8 @@ Noetherian. -/
 private theorem hasEtaleLocalProperty_isLocallyNoetherian_of_isSmooth
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (hG : IsAlgebraicSpace B S hS G) (g : F ⟶ G) (hg : Space.IsSmooth B S hS g)
-    (hN : Space.HasEtaleLocalProperty B S hS G (fun X : Scheme.{u} => IsLocallyNoetherian X)) :
-    Space.HasEtaleLocalProperty B S hS F (fun X : Scheme.{u} => IsLocallyNoetherian X) :=
+    (hN : Space.HasEtaleLocalProperty B S hS G (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X)) :
+    Space.HasEtaleLocalProperty B S hS F (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X) :=
   Space.isLocallyNoetherian_of_isLocallyOfFiniteType B S hS hF hG g
     (Space.isLocallyOfFiniteType_of_isSmooth B S hS hg) hN
 
@@ -150,14 +152,14 @@ square `T` of the second base change. It is a base change of `h`. -/
 noncomputable abbrev relationRefinementFst
     {𝒳 : AlgebraicStacks.{u, w} B S hS} {U U' : BigFppfOver B S hS}
     {f : schemeStack.{u, w} B S hS U ⟶ 𝒳} {h : U' ⟶ U}
-    (sq : Bicategory.TwoCommSq f f)
-    (Q : Bicategory.TwoCommSq (schemeStackMap.{u, w} B S hS h) sq.fst)
-    (T : Bicategory.TwoCommSq (sq.pasteFst Q).snd (schemeStackMap.{u, w} B S hS h))
+    (sq : CategoryTheory.Bicategory.TwoCommSq f f)
+    (Q : CategoryTheory.Bicategory.TwoCommSq (schemeStackMap.{u, w} B S hS h) sq.fst)
+    (T : CategoryTheory.Bicategory.TwoCommSq (sq.pasteFst Q).snd (schemeStackMap.{u, w} B S hS h))
     (P W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eP : StacksRepresentableCFG.EquivalenceOver
-      Q.pt.val.val.p (presheafOfCategories (P ⋙ typeToCat)).p)
+      Q.pt.val.val.p (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p)
     (eW : StacksRepresentableCFG.EquivalenceOver
-      T.pt.val.val.p (presheafOfCategories (W ⋙ typeToCat)).p) :
+      T.pt.val.val.p (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p) :
     W ⟶ P :=
   representingMap B S hS T.pt.val Q.pt.val W P eW eP T.fst.hom
 
@@ -167,13 +169,13 @@ of the first base change. It is a base change of `h` along the target map. -/
 noncomputable abbrev relationRefinementSnd
     {𝒳 : AlgebraicStacks.{u, w} B S hS} {U U' : BigFppfOver B S hS}
     {f : schemeStack.{u, w} B S hS U ⟶ 𝒳} {h : U' ⟶ U}
-    (sq : Bicategory.TwoCommSq f f)
-    (Q : Bicategory.TwoCommSq (schemeStackMap.{u, w} B S hS h) sq.fst)
+    (sq : CategoryTheory.Bicategory.TwoCommSq f f)
+    (Q : CategoryTheory.Bicategory.TwoCommSq (schemeStackMap.{u, w} B S hS h) sq.fst)
     (R P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eR : StacksRepresentableCFG.EquivalenceOver
-      sq.pt.val.val.p (presheafOfCategories (R ⋙ typeToCat)).p)
+      sq.pt.val.val.p (CategoryTheory.presheafOfCategories (R ⋙ typeToCat)).p)
     (eP : StacksRepresentableCFG.EquivalenceOver
-      Q.pt.val.val.p (presheafOfCategories (P ⋙ typeToCat)).p) :
+      Q.pt.val.val.p (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p) :
     P ⟶ R :=
   representingMap B S hS Q.pt.val sq.pt.val P R eP eR Q.snd.hom
 
@@ -181,14 +183,14 @@ noncomputable abbrev relationRefinementSnd
 noncomputable abbrev relationRefinementMidFst
     {𝒳 : AlgebraicStacks.{u, w} B S hS} {U U' : BigFppfOver B S hS}
     {f : schemeStack.{u, w} B S hS U ⟶ 𝒳} {h : U' ⟶ U}
-    (sq : Bicategory.TwoCommSq f f)
-    (Q : Bicategory.TwoCommSq (schemeStackMap.{u, w} B S hS h) sq.fst)
+    (sq : CategoryTheory.Bicategory.TwoCommSq f f)
+    (Q : CategoryTheory.Bicategory.TwoCommSq (schemeStackMap.{u, w} B S hS h) sq.fst)
     (P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eP : StacksRepresentableCFG.EquivalenceOver
-      Q.pt.val.val.p (presheafOfCategories (P ⋙ typeToCat)).p) :
+      Q.pt.val.val.p (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p) :
     P ⟶ yoneda.obj U' :=
   representingMap B S hS Q.pt.val (schemeStack.{u, w} B S hS U').val P (yoneda.obj U') eP
-    (PresheafOfCategories.sliceElementsEquivalenceOver U') Q.fst.hom
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U') Q.fst.hom
 
 /-- The **second `U'`-coordinate**, `W ⟶ h_{U'}`: the other leg of the second base change. This
 is the *source map of the refined relation*, that is
@@ -197,15 +199,15 @@ is the *source map of the refined relation*, that is
 noncomputable abbrev relationRefinementRight
     {𝒳 : AlgebraicStacks.{u, w} B S hS} {U U' : BigFppfOver B S hS}
     {f : schemeStack.{u, w} B S hS U ⟶ 𝒳} {h : U' ⟶ U}
-    (sq : Bicategory.TwoCommSq f f)
-    (Q : Bicategory.TwoCommSq (schemeStackMap.{u, w} B S hS h) sq.fst)
-    (T : Bicategory.TwoCommSq (sq.pasteFst Q).snd (schemeStackMap.{u, w} B S hS h))
+    (sq : CategoryTheory.Bicategory.TwoCommSq f f)
+    (Q : CategoryTheory.Bicategory.TwoCommSq (schemeStackMap.{u, w} B S hS h) sq.fst)
+    (T : CategoryTheory.Bicategory.TwoCommSq (sq.pasteFst Q).snd (schemeStackMap.{u, w} B S hS h))
     (W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eW : StacksRepresentableCFG.EquivalenceOver
-      T.pt.val.val.p (presheafOfCategories (W ⋙ typeToCat)).p) :
+      T.pt.val.val.p (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p) :
     W ⟶ yoneda.obj U' :=
   representingMap B S hS T.pt.val (schemeStack.{u, w} B S hS U').val W (yoneda.obj U') eW
-    (PresheafOfCategories.sliceElementsEquivalenceOver U') T.snd.hom
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U') T.snd.hom
 
 /-! ### The dimension comparison for a refinement of charts -/
 
@@ -213,29 +215,29 @@ section Refinement
 
 variable {𝒳 : AlgebraicStacks.{u, w} B S hS} {U U' : BigFppfOver B S hS}
   {f : schemeStack.{u, w} B S hS U ⟶ 𝒳} {h : U' ⟶ U}
-  (sq : Bicategory.TwoCommSq f f)
-  (Q : Bicategory.TwoCommSq (schemeStackMap.{u, w} B S hS h) sq.fst)
-  (T : Bicategory.TwoCommSq (sq.pasteFst Q).snd (schemeStackMap.{u, w} B S hS h))
+  (sq : CategoryTheory.Bicategory.TwoCommSq f f)
+  (Q : CategoryTheory.Bicategory.TwoCommSq (schemeStackMap.{u, w} B S hS h) sq.fst)
+  (T : CategoryTheory.Bicategory.TwoCommSq (sq.pasteFst Q).snd (schemeStackMap.{u, w} B S hS h))
   (R P W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (eR : StacksRepresentableCFG.EquivalenceOver
-    sq.pt.val.val.p (presheafOfCategories (R ⋙ typeToCat)).p)
+    sq.pt.val.val.p (CategoryTheory.presheafOfCategories (R ⋙ typeToCat)).p)
   (eP : StacksRepresentableCFG.EquivalenceOver
-    Q.pt.val.val.p (presheafOfCategories (P ⋙ typeToCat)).p)
+    Q.pt.val.val.p (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p)
   (eW : StacksRepresentableCFG.EquivalenceOver
-    T.pt.val.val.p (presheafOfCategories (W ⋙ typeToCat)).p)
+    T.pt.val.val.p (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p)
 
 /-- The presenting algebraic space of the self-intersection of a smooth chart of a locally
 Noetherian stack has the étale local property of being locally Noetherian. -/
 private theorem hasEtaleLocalProperty_isLocallyNoetherian_selfIntersection
     (eR : StacksRepresentableCFG.EquivalenceOver
-      sq.pt.val.val.p (presheafOfCategories (R ⋙ typeToCat)).p)
-    (hf : AlgebraicStacks.IsSmooth B S hS f) (hsq : Bicategory.IsTwoFibreProduct sq)
+      sq.pt.val.val.p (CategoryTheory.presheafOfCategories (R ⋙ typeToCat)).p)
+    (hf : AlgebraicStacks.IsSmooth B S hS f) (hsq : CategoryTheory.Bicategory.IsTwoFibreProduct sq)
     (h𝒳 : IsLocallyNoetherianStack.{u, w} B S hS 𝒳) (hR : IsAlgebraicSpace B S hS R) :
-    Space.HasEtaleLocalProperty B S hS R (fun X : Scheme.{u} => IsLocallyNoetherian X) :=
+    Space.HasEtaleLocalProperty B S hS R (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X) :=
   hasEtaleLocalProperty_isLocallyNoetherian_of_isSmooth B S hS hR
     (isAlgebraicSpace_yoneda B S hS U) _
     (isSmooth_selfIntersectionSourceMap B S hS U f sq R
-      (PresheafOfCategories.sliceElementsEquivalenceOver U) eR hf hsq hR)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eR hf hsq hR)
     (hasEtaleLocalProperty_isLocallyNoetherian_chart B S hS U f hf h𝒳)
 
 /-- **The source map of the refined relation, followed by `h`, is the projection onto the
@@ -254,19 +256,19 @@ theorem relationRefinementRight_comp_yoneda_map :
       relationRefinementFst B S hS sq Q T P W eP eW ≫
         (relationRefinementSnd B S hS sq Q R P eR eP ≫
           selfIntersectionSourceMap B S hS U f sq R
-            (PresheafOfCategories.sliceElementsEquivalenceOver U) eR) := by
+            (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eR) := by
   have hiso := representingMap_congr_twoIso B S hS W (yoneda.obj U) eW
-    (PresheafOfCategories.sliceElementsEquivalenceOver U)
-    (Bicategory.InducedBicategory.isoHom (f := T.fst ≫ (sq.pasteFst Q).snd)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
+    (CategoryTheory.Bicategory.InducedBicategory.isoHom (f := T.fst ≫ (sq.pasteFst Q).snd)
       (g := T.snd ≫ schemeStackMap.{u, w} B S hS h) T.iso)
   have ecomp1 := representingMap_comp (𝒜 := T.pt.val) (ℬ := Q.pt.val)
     (𝒞 := (schemeStack.{u, w} B S hS U).val) B S hS W P (yoneda.obj U) eW eP
-    (PresheafOfCategories.sliceElementsEquivalenceOver U) T.fst.hom (sq.pasteFst Q).snd.hom
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) T.fst.hom (sq.pasteFst Q).snd.hom
   have ecomp2 := representingMap_comp (𝒜 := T.pt.val)
     (ℬ := (schemeStack.{u, w} B S hS U').val) (𝒞 := (schemeStack.{u, w} B S hS U).val)
     B S hS W (yoneda.obj U') (yoneda.obj U) eW
-    (PresheafOfCategories.sliceElementsEquivalenceOver U')
-    (PresheafOfCategories.sliceElementsEquivalenceOver U) T.snd.hom
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U')
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) T.snd.hom
     (schemeStackMap.{u, w} B S hS h).hom
   have step1 := congrArg (fun k => relationRefinementRight B S hS sq Q T W eW ≫ k)
     (representingMap_schemeStackMap.{u, w} B S hS h)
@@ -280,15 +282,15 @@ theorem relationRefinementFst_comp_relationRefinementMidFst :
     relationRefinementFst B S hS sq Q T P W eP eW ≫ relationRefinementMidFst B S hS sq Q P eP =
       selfIntersectionTargetMap B S hS U' (schemeStackMap.{u, w} B S hS h ≫ f)
         (refinedSelfIntersectionSquare B S hS sq Q T) W
-        (PresheafOfCategories.sliceElementsEquivalenceOver U') eW := by
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U') eW := by
   exact (representingMap_comp (𝒜 := T.pt.val) (ℬ := Q.pt.val)
     (𝒞 := (schemeStack.{u, w} B S hS U').val) B S hS W P (yoneda.obj U') eW eP
-    (PresheafOfCategories.sliceElementsEquivalenceOver U') T.fst.hom Q.fst.hom).symm
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U') T.fst.hom Q.fst.hom).symm
 
 /-- **At a point of the diagonal the two `U'`-coordinates of the refined relation agree**, both
 being the point of the chart it comes from. -/
 theorem geometricPointMap_relationRefinement_coord_eq_of_diagonal
-    (δ' : Bicategory.TwoCommSq.PreHom
+    (δ' : CategoryTheory.Bicategory.TwoCommSq.PreHom
       (selfIntersectionDiagonalSquare B S hS U' (schemeStackMap.{u, w} B S hS h ≫ f))
       (refinedSelfIntersectionSquare B S hS sq Q T))
     (ν : Space.GeometricPoint B S hS (yoneda.obj U')) :
@@ -296,30 +298,30 @@ theorem geometricPointMap_relationRefinement_coord_eq_of_diagonal
         (Space.geometricPointMap (relationRefinementFst B S hS sq Q T P W eP eW)
           (Space.geometricPointMap (selfIntersectionDiagonalMap B S hS U'
             (schemeStackMap.{u, w} B S hS h ≫ f) (refinedSelfIntersectionSquare B S hS sq Q T)
-            W (PresheafOfCategories.sliceElementsEquivalenceOver U') eW δ') ν)) =
+            W (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U') eW δ') ν)) =
       Space.geometricPointMap (relationRefinementRight B S hS sq Q T W eW)
         (Space.geometricPointMap (selfIntersectionDiagonalMap B S hS U'
           (schemeStackMap.{u, w} B S hS h ≫ f) (refinedSelfIntersectionSquare B S hS sq Q T)
-          W (PresheafOfCategories.sliceElementsEquivalenceOver U') eW δ') ν) := by
+          W (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U') eW δ') ν) := by
   have htgt : selfIntersectionDiagonalMap B S hS U' (schemeStackMap.{u, w} B S hS h ≫ f)
         (refinedSelfIntersectionSquare B S hS sq Q T) W
-        (PresheafOfCategories.sliceElementsEquivalenceOver U') eW δ' ≫
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U') eW δ' ≫
       (relationRefinementFst B S hS sq Q T P W eP eW ≫
         relationRefinementMidFst B S hS sq Q P eP) = 𝟙 (yoneda.obj U') :=
     (congrArg (fun k => selfIntersectionDiagonalMap B S hS U'
         (schemeStackMap.{u, w} B S hS h ≫ f) (refinedSelfIntersectionSquare B S hS sq Q T) W
-        (PresheafOfCategories.sliceElementsEquivalenceOver U') eW δ' ≫ k)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U') eW δ' ≫ k)
       (relationRefinementFst_comp_relationRefinementMidFst B S hS sq Q T P W eP eW)).trans
       (selfIntersectionDiagonalMap_comp_selfIntersectionTargetMap B S hS U'
         (schemeStackMap.{u, w} B S hS h ≫ f) (refinedSelfIntersectionSquare B S hS sq Q T) W
-        (PresheafOfCategories.sliceElementsEquivalenceOver U') eW δ')
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U') eW δ')
   have hsrc : selfIntersectionDiagonalMap B S hS U' (schemeStackMap.{u, w} B S hS h ≫ f)
         (refinedSelfIntersectionSquare B S hS sq Q T) W
-        (PresheafOfCategories.sliceElementsEquivalenceOver U') eW δ' ≫
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U') eW δ' ≫
       relationRefinementRight B S hS sq Q T W eW = 𝟙 (yoneda.obj U') :=
     selfIntersectionDiagonalMap_comp_selfIntersectionSourceMap B S hS U'
       (schemeStackMap.{u, w} B S hS h ≫ f) (refinedSelfIntersectionSquare B S hS sq Q T) W
-      (PresheafOfCategories.sliceElementsEquivalenceOver U') eW δ'
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U') eW δ'
   exact (congrArg (fun k => Space.geometricPointMap k ν) htgt).trans
     (congrArg (fun k => Space.geometricPointMap k ν) hsrc).symm
 
@@ -336,10 +338,10 @@ differences cleared, `ringKrullDim` being valued in `WithBot ℕ∞`. Here `ū'`
 The hypothesis `hcoord` identifies the two `U'`-coordinates of `r`, and `hcl₁`, `hcl₂` are the
 closedness of the chart point in its chart fibres, one for each leg. -/
 theorem ringKrullDim_etaleLocalRing_refinement_stepC
-    (hf : AlgebraicStacks.IsSmooth B S hS f) (hsq : Bicategory.IsTwoFibreProduct sq)
+    (hf : AlgebraicStacks.IsSmooth B S hS f) (hsq : CategoryTheory.Bicategory.IsTwoFibreProduct sq)
     (h𝒳 : IsLocallyNoetherianStack.{u, w} B S hS 𝒳)
     (hhsm : Space.IsSmooth B S hS (yoneda.map h))
-    (hQ : Bicategory.IsTwoFibreProduct Q) (hT : Bicategory.IsTwoFibreProduct T)
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q) (hT : CategoryTheory.Bicategory.IsTwoFibreProduct T)
     (hR : IsAlgebraicSpace B S hS R) (hP : IsAlgebraicSpace B S hS P)
     (hW : IsAlgebraicSpace B S hS W)
     (r : Space.GeometricPoint B S hS W)
@@ -370,16 +372,16 @@ theorem ringKrullDim_etaleLocalRing_refinement_stepC
   have hUy : IsAlgebraicSpace B S hS (yoneda.obj U) := isAlgebraicSpace_yoneda B S hS U
   have hUy' : IsAlgebraicSpace B S hS (yoneda.obj U') := isAlgebraicSpace_yoneda B S hS U'
   have hNU : Space.HasEtaleLocalProperty B S hS (yoneda.obj U)
-      (fun X : Scheme.{u} => IsLocallyNoetherian X) :=
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X) :=
     hasEtaleLocalProperty_isLocallyNoetherian_chart B S hS U f hf h𝒳
   have hNR := hasEtaleLocalProperty_isLocallyNoetherian_selfIntersection B S hS sq R eR hf hsq
     h𝒳 hR
   exact Space.ringKrullDim_etaleLocalRing_stepC_isPullback_of_isClosed B S hS hUy hUy' hR hP hW
     (yoneda.map h)
     (selfIntersectionSourceMap B S hS U f sq R
-      (PresheafOfCategories.sliceElementsEquivalenceOver U) eR)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eR)
     (selfIntersectionTargetMap B S hS U f sq R
-      (PresheafOfCategories.sliceElementsEquivalenceOver U) eR)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eR)
     (relationRefinementSnd B S hS sq Q R P eR eP)
     (relationRefinementMidFst B S hS sq Q P eP)
     (relationRefinementFst B S hS sq Q T P W eP eW)
@@ -397,10 +399,10 @@ the image `ρ` of `r` in the relation, whose image under the source map of the r
 `h(ū')`. The hypotheses `hcoord`, `hcl₁` and `hcl₂` are those of
 `AlgebraicGeometry.Stack.ringKrullDim_etaleLocalRing_refinement_stepC`. -/
 theorem hasChartLocalRingDimension_refinement_iff
-    (hf : AlgebraicStacks.IsSmooth B S hS f) (hsq : Bicategory.IsTwoFibreProduct sq)
+    (hf : AlgebraicStacks.IsSmooth B S hS f) (hsq : CategoryTheory.Bicategory.IsTwoFibreProduct sq)
     (h𝒳 : IsLocallyNoetherianStack.{u, w} B S hS 𝒳)
     (hhsm : Space.IsSmooth B S hS (yoneda.map h))
-    (hQ : Bicategory.IsTwoFibreProduct Q) (hT : Bicategory.IsTwoFibreProduct T)
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q) (hT : CategoryTheory.Bicategory.IsTwoFibreProduct T)
     (hR : IsAlgebraicSpace B S hS R) (hP : IsAlgebraicSpace B S hS P)
     (hW : IsAlgebraicSpace B S hS W)
     (r : Space.GeometricPoint B S hS W)
@@ -417,9 +419,9 @@ theorem hasChartLocalRingDimension_refinement_iff
     (d : ℤ) :
     HasChartLocalRingDimension B S hS U' (schemeStackMap.{u, w} B S hS h ≫ f)
         (refinedSelfIntersectionSquare B S hS sq Q T) W
-        (PresheafOfCategories.sliceElementsEquivalenceOver U') eW r d ↔
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U') eW r d ↔
       HasChartLocalRingDimension B S hS U f sq R
-        (PresheafOfCategories.sliceElementsEquivalenceOver U) eR
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eR
         (Space.geometricPointMap (relationRefinementSnd B S hS sq Q R P eR eP)
           (Space.geometricPointMap (relationRefinementFst B S hS sq Q T P W eP eW) r)) d := by
   have hUy : IsAlgebraicSpace B S hS (yoneda.obj U) := isAlgebraicSpace_yoneda B S hS U
@@ -428,7 +430,7 @@ theorem hasChartLocalRingDimension_refinement_iff
     hf hsq h𝒳 hhsm hQ hT hR hP hW r hcoord hcl₁ hcl₂
   have hchart : Space.geometricPointMap
         (selfIntersectionSourceMap B S hS U f sq R
-          (PresheafOfCategories.sliceElementsEquivalenceOver U) eR)
+          (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eR)
         (Space.geometricPointMap (relationRefinementSnd B S hS sq Q R P eR eP)
           (Space.geometricPointMap (relationRefinementFst B S hS sq Q T P W eP eW) r)) =
       Space.geometricPointMap (yoneda.map h)
@@ -436,7 +438,7 @@ theorem hasChartLocalRingDimension_refinement_iff
     (congrArg (fun k => Space.geometricPointMap k r)
       (relationRefinementRight_comp_yoneda_map.{u, w} B S hS sq Q T R P W eR eP eW)).symm
   have hNU : Space.HasEtaleLocalProperty B S hS (yoneda.obj U)
-      (fun X : Scheme.{u} => IsLocallyNoetherian X) :=
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X) :=
     hasEtaleLocalProperty_isLocallyNoetherian_chart B S hS U f hf h𝒳
   have hNR := hasEtaleLocalProperty_isLocallyNoetherian_selfIntersection B S hS sq R eR hf hsq
     h𝒳 hR
@@ -461,7 +463,7 @@ theorem hasChartLocalRingDimension_refinement_iff
     (Space.geometricPointMap (relationRefinementSnd B S hS sq Q R P eR eP)
       (Space.geometricPointMap (relationRefinementFst B S hS sq Q T P W eP eW) r))
   have ha₂ : ringKrullDim (chartEtaleLocalRing B S hS U f sq R
-        (PresheafOfCategories.sliceElementsEquivalenceOver U) eR
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eR
         (Space.geometricPointMap (relationRefinementSnd B S hS sq Q R P eR eP)
           (Space.geometricPointMap (relationRefinementFst B S hS sq Q T P W eP eW) r)))
       = (a : WithBot ℕ∞) :=
@@ -486,3 +488,4 @@ end Refinement
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -72,20 +72,21 @@ so both have to be carried: the resolution as `D`, the coprojections as `c` toge
 * [Stacks Project, Tag 09WE](https://stacks.math.columbia.edu/tag/09WE)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open scoped Simplicial
 
 universe u
 
 namespace CategoryTheory.SimplicialSiteSituation
 
-open AlgebraicGeometry Stacks.Cohomology.DerivedPushforward
+open _root_.AlgebraicGeometry Stacks.Cohomology.DerivedPushforward
 open StacksDraft.BrutalPostnikov
 
 attribute [local instance] HasDerivedCategory.standard
@@ -190,7 +191,7 @@ theorem exists_hom_of_moduleResolution_termDiff_comp_eq_zero
           (S.derivedComponentModuleRestriction O ⦋i⦌).obj K', g = 0)
     {c : ∀ n, (mapTruncTowerSystem (moduleResolutionComplex D)
       (S.moduleResolutionTensorFunctor O K)).obj n ⟶ K}
-    (hc : IsHomotopyColimitWith (mapTruncTowerSystem (moduleResolutionComplex D)
+    (hc : Pretriangulated.IsHomotopyColimitWith (mapTruncTowerSystem (moduleResolutionComplex D)
       (S.moduleResolutionTensorFunctor O K)) K c)
     (b : S.componentModuleLowerShriekDerivedTensorTerm O K 0 ⟶ K')
     (hb : (S.moduleResolutionTensorFunctor O K).map (moduleResolutionTermDiff D 0) ≫
@@ -215,3 +216,4 @@ theorem exists_hom_of_moduleResolution_termDiff_comp_eq_zero
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

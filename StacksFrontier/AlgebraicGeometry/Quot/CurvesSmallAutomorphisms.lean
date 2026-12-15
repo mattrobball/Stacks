@@ -53,11 +53,13 @@ property of the one is a property of the other.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -98,7 +100,7 @@ private theorem isIso_uns {X Y : (curvesSmall B hZ).val.obj} (f : X ⟶ Y) [IsIs
 
 /-- The chosen pullback of `y` along `g`, as a family of curves. -/
 private noncomputable abbrev pb (g : Over U) : CurveFamily B hZ :=
-  ShrinkHoms.fromShrinkHoms (Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom).val
+  ShrinkHoms.fromShrinkHoms (CategoryTheory.Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom).val
 
 /-- The chosen cartesian arrow from the pullback of `y` along `g`, as a morphism of families. -/
 private noncomputable abbrev pbMap (g : Over U) :
@@ -107,8 +109,8 @@ private noncomputable abbrev pbMap (g : Over U) :
 
 /-- A morphism of the fibre over `g.left`, as an endomorphism of the family `pb y g`. -/
 private noncomputable abbrev unshrink {g : Over U}
-    (m : Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom ⟶
-      Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom) : pb y g ⟶ pb y g :=
+    (m : CategoryTheory.Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom ⟶
+      CategoryTheory.Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom) : pb y g ⟶ pb y g :=
   uns m.val
 
 /-- The base map of a morphism of the small model lying over `f`, read in the fibre. -/
@@ -122,13 +124,13 @@ private theorem eqToHom_uns_baseMap {X Y : (curvesSmall B hZ).val.obj} (φ : X �
   exact (eqToHom_trans_assoc _ _ _).trans (by rw [eqToHom_refl]; exact Category.id_comp _)
 
 private theorem pbMap_baseMap (g : Over U) :
-    eqToHom (Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom).property.symm ≫
+    eqToHom (CategoryTheory.Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom).property.symm ≫
       (pbMap y g).baseMap = g.hom ≫ eqToHom y.property.symm :=
   eqToHom_uns_baseMap _ g.hom
 
 private theorem unshrink_baseMap {g : Over U}
-    (m : Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom ⟶
-      Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom) :
+    (m : CategoryTheory.Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom ⟶
+      CategoryTheory.Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom) :
     (unshrink y m).baseMap = 𝟙 _ := by
   have := m.property
   have h := (eqToHom_uns_baseMap m.val (𝟙 g.left)).trans (Category.id_comp _)
@@ -155,7 +157,7 @@ private theorem isPullback_pb (g : Over U) {W : BigFppfOver B integerBase hZ}
 /-- The identification of the base change of `fam y` along `W ⟶ fam y` with `pb y g`. -/
 private noncomputable abbrev κ (g : Over U) {W : BigFppfOver B integerBase hZ}
     (e : W ≅ (pb y g).base) :
-    pullback (pairBase y g e) (fam y).toBase.hom ⟶
+    Limits.pullback (pairBase y g e) (fam y).toBase.hom ⟶
       (pb y g).total.obj :=
   (isPullback_pb y g e).isoPullback.inv
 
@@ -168,8 +170,8 @@ private theorem κ_snd (g : Over U) {W : BigFppfOver B integerBase hZ} (e : W �
   IsPullback.isoPullback_inv_snd _
 
 private theorem unshrink_totalMap_comp_toBase {g : Over U}
-    (m : Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom ⟶
-      Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom) :
+    (m : CategoryTheory.Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom ⟶
+      CategoryTheory.Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom) :
     (unshrink y m).totalMap.hom ≫ (pb y g).toBase.hom = (pb y g).toBase.hom := by
   have h := (isPullback_totalMap_hom (unshrink y m)).w
   rw [unshrink_baseMap, CategoryTheory.Functor.map_id] at h
@@ -180,8 +182,8 @@ private theorem unshrink_totalMap_comp_toBase {g : Over U}
 arrow to `y`, read on the base change of `fam y`. -/
 private noncomputable def pair (g : Over U) {W : BigFppfOver B integerBase hZ}
     (e : W ≅ (pb y g).base)
-    (m : Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom ⟶
-      Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom) :
+    (m : CategoryTheory.Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom ⟶
+      CategoryTheory.Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom) :
     Space.RelativeMorphism B integerBase hZ (fam y).total.obj (fam y).total.obj
       (schemeSpace (fam y).base).obj (fam y).toBase.hom (fam y).toBase.hom (yoneda.obj W) where
   base := pairBase y g e
@@ -195,8 +197,8 @@ attribute [local implicit_reducible] pair
 
 private theorem pair_baseChangeMap_comp_κ (g : Over U) {W : BigFppfOver B integerBase hZ}
     (e : W ≅ (pb y g).base)
-    (m : Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom ⟶
-      Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom) :
+    (m : CategoryTheory.Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom ⟶
+      CategoryTheory.Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom) :
     (pair y g e m).baseChangeMap ≫ κ y g e = κ y g e ≫ (unshrink y m).totalMap.hom := by
   apply (isPullback_pb y g e).hom_ext
   · simp only [Category.assoc, κ_fst, reassoc_of% (unshrink_totalMap_comp_toBase y m)]
@@ -212,8 +214,8 @@ private theorem isIso_totalMap {X Y : CurveFamily B hZ} (f : X ⟶ Y) [IsIso f] 
 
 private theorem pair_isRelativeIso (g : Over U) {W : BigFppfOver B integerBase hZ}
     (e : W ≅ (pb y g).base)
-    (m : Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom ⟶
-      Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom) [IsIso m] :
+    (m : CategoryTheory.Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom ⟶
+      CategoryTheory.Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom) [IsIso m] :
     (pair y g e m).IsRelativeIso := by
   have : IsIso m.val := inferInstanceAs (IsIso (Functor.Fiber.fiberInclusion.map m))
   have : IsIso (unshrink y m) := isIso_uns m.val
@@ -227,26 +229,26 @@ private theorem pair_isRelativeIso (g : Over U) {W : BigFppfOver B integerBase h
 
 /-- The restriction map of the chosen pullbacks of `y`, as a morphism of families. -/
 private noncomputable abbrev pbRestrict {g₁ g₂ : Over U} (H : g₁ ⟶ g₂) : pb y g₁ ⟶ pb y g₂ :=
-  uns (Functor.pullbackFiberMap _ y H)
+  uns (CategoryTheory.Functor.pullbackFiberMap _ y H)
 
 private theorem pbRestrict_comp_pbMap {g₁ g₂ : Over U} (H : g₁ ⟶ g₂) :
     pbRestrict y H ≫ pbMap y g₂ = pbMap y g₁ :=
-  (uns_comp _ _).symm.trans (congrArg uns (Functor.pullbackFiberMap_fac _ y H))
+  (uns_comp _ _).symm.trans (congrArg uns (CategoryTheory.Functor.pullbackFiberMap_fac _ y H))
 
 private theorem pbRestrict_baseMap {g₁ g₂ : Over U} (H : g₁ ⟶ g₂) :
-    eqToHom (Functor.pullbackFiber (curvesSmall B hZ).val.p y g₁.hom).property.symm ≫
+    eqToHom (CategoryTheory.Functor.pullbackFiber (curvesSmall B hZ).val.p y g₁.hom).property.symm ≫
       (pbRestrict y H).baseMap =
-      H.left ≫ eqToHom (Functor.pullbackFiber (curvesSmall B hZ).val.p y g₂.hom).property.symm :=
+      H.left ≫ eqToHom (CategoryTheory.Functor.pullbackFiber (curvesSmall B hZ).val.p y g₂.hom).property.symm :=
   eqToHom_uns_baseMap _ H.left
 
 private theorem unshrink_morRestrict {g₁ g₂ : Over U} (H : g₁ ⟶ g₂)
-    (m : Functor.pullbackFiber (curvesSmall B hZ).val.p y g₂.hom ⟶
-      Functor.pullbackFiber (curvesSmall B hZ).val.p y g₂.hom) :
-    unshrink y (Functor.morRestrict _ y y H m) ≫ pbMap y g₁ =
+    (m : CategoryTheory.Functor.pullbackFiber (curvesSmall B hZ).val.p y g₂.hom ⟶
+      CategoryTheory.Functor.pullbackFiber (curvesSmall B hZ).val.p y g₂.hom) :
+    unshrink y (CategoryTheory.Functor.morRestrict _ y y H m) ≫ pbMap y g₁ =
       pbRestrict y H ≫ unshrink y m ≫ pbMap y g₂ := by
-  have h := congrArg uns (Functor.morRestrict_fac _ y y H m)
+  have h := congrArg uns (CategoryTheory.Functor.morRestrict_fac _ y y H m)
   exact (uns_comp _ _).symm.trans (h.trans ((uns_comp _ _).trans
-    (congrArg (uns (Functor.pullbackFiberMap _ y H) ≫ ·) (uns_comp _ _))))
+    (congrArg (uns (CategoryTheory.Functor.pullbackFiberMap _ y H) ≫ ·) (uns_comp _ _))))
 
 private theorem κ_toBase (g : Over U) {W : BigFppfOver B integerBase hZ}
     (e : W ≅ (pb y g).base) :
@@ -273,9 +275,9 @@ private theorem pair_morRestrict {g₁ g₂ : Over U} (H : g₁ ⟶ g₂)
     {W₁ W₂ : BigFppfOver B integerBase hZ}
     (f : W₁ ⟶ W₂) (e₁ : W₁ ≅ (pb y g₁).base) (e₂ : W₂ ≅ (pb y g₂).base)
     (hcomp : e₁.hom ≫ (pbRestrict y H).baseMap = f ≫ e₂.hom)
-    (m : Functor.pullbackFiber (curvesSmall B hZ).val.p y g₂.hom ⟶
-      Functor.pullbackFiber (curvesSmall B hZ).val.p y g₂.hom) :
-    pair y g₁ e₁ (Functor.morRestrict _ y y H m) =
+    (m : CategoryTheory.Functor.pullbackFiber (curvesSmall B hZ).val.p y g₂.hom ⟶
+      CategoryTheory.Functor.pullbackFiber (curvesSmall B hZ).val.p y g₂.hom) :
+    pair y g₁ e₁ (CategoryTheory.Functor.morRestrict _ y y H m) =
       Space.RelativeMorphism.restrict (yoneda.map f) (pair y g₂ e₂ m) := by
   have hb : pairBase y g₁ e₁ = yoneda.map f ≫ pairBase y g₂ e₂ := by
     change yoneda.map (e₁.hom ≫ (pbMap y g₁).baseMap) =
@@ -298,10 +300,10 @@ private theorem pair_morRestrict {g₁ g₂ : Over U} (H : g₁ ⟶ g₂)
     · simp only [Category.assoc, κ_snd]
       rw [← comp_totalMap_hom, pbRestrict_comp_pbMap, κ_snd]
       simp
-  change κ y g₁ e₁ ≫ (unshrink y (Functor.morRestrict _ y y H m)).totalMap.hom ≫
+  change κ y g₁ e₁ ≫ (unshrink y (CategoryTheory.Functor.morRestrict _ y y H m)).totalMap.hom ≫
       (pbMap y g₁).totalMap.hom = _ ≫ _ ≫ κ y g₂ e₂ ≫ (unshrink y m).totalMap.hom ≫
       (pbMap y g₂).totalMap.hom
-  have h : (unshrink y (Functor.morRestrict _ y y H m)).totalMap.hom ≫ (pbMap y g₁).totalMap.hom =
+  have h : (unshrink y (CategoryTheory.Functor.morRestrict _ y y H m)).totalMap.hom ≫ (pbMap y g₁).totalMap.hom =
       (pbRestrict y H).totalMap.hom ≫ (unshrink y m).totalMap.hom ≫ (pbMap y g₂).totalMap.hom :=
     congrArg (fun k : pb y g₁ ⟶ fam y => k.totalMap.hom) (unshrink_morRestrict y H m)
   rw [h, reassoc_of% hK]
@@ -309,8 +311,8 @@ private theorem pair_morRestrict {g₁ g₂ : Over U} (H : g₁ ⟶ g₂)
 
 private theorem pair_morphism (g : Over U) {W : BigFppfOver B integerBase hZ}
     (e : W ≅ (pb y g).base)
-    (m : Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom ⟶
-      Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom) :
+    (m : CategoryTheory.Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom ⟶
+      CategoryTheory.Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom) :
     (pair y g e m).morphism = κ y g e ≫ (unshrink y m).totalMap.hom ≫ (pbMap y g).totalMap.hom :=
   rfl
 
@@ -374,13 +376,13 @@ private theorem exists_pair_eq (g : Over U) {W : BigFppfOver B integerBase hZ}
     { baseMap := 𝟙 _
       totalMap := ObjectProperty.homMk t
       cartesian := hsq.of_map (ObjectProperty.ι _) (ObjectProperty.hom_ext _ hsq.w) }
-  let m₀ : (Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom).val ⟶
-      (Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom).val := equivShrink _ u
+  let m₀ : (CategoryTheory.Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom).val ⟶
+      (CategoryTheory.Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom).val := equivShrink _ u
   have hm₀ : uns m₀ = u := (equivShrink _).symm_apply_apply u
   have hlift : (curvesSmall B hZ).val.p.IsHomLift (𝟙 g.left) m₀ := by
     refine IsHomLift.of_fac' _ (𝟙 g.left) m₀
-      (Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom).property
-      (Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom).property ?_
+      (CategoryTheory.Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom).property
+      (CategoryTheory.Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom).property ?_
     change (uns m₀).baseMap = _
     rw [hm₀, Category.id_comp, eqToHom_trans, eqToHom_refl]
     rfl
@@ -393,7 +395,7 @@ private theorem exists_pair_eq (g : Over U) {W : BigFppfOver B integerBase hZ}
 /-- The presheaf `Isom_𝒳(y, y)` on the site of `U`, viewed on the site of `Spec(ℤ)` over `U`
 (Stacks 04SG). -/
 private noncomputable abbrev isomRel : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u :=
-  (OverShriek.relocalizePresheafFunctor U.hom).obj
+  (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj
     (Stack.isomSpace B integerBase hZ (curvesSmall B hZ) U y y)
 
 /-- The object of `𝒮/U` a section of `isomRel y` over `W` lives over. -/
@@ -409,7 +411,7 @@ private noncomputable def secIso' {W : BigFppfOver B integerBase hZ} (ψ : W.lef
     (Iso.refl W.left) (by
     change 𝟙 _ ≫ ψ ≫ U.hom = W.hom
     exact (Category.id_comp _).trans h) ≪≫
-  eqToIso (Functor.pullbackFiber (curvesSmall B hZ).val.p y
+  eqToIso (CategoryTheory.Functor.pullbackFiber (curvesSmall B hZ).val.p y
     ((Over.iteratedSliceBackward U).obj (Over.mk ψ)).hom).property.symm
 
 private theorem secIso'_hom_pbRestrict {W W' : BigFppfOver B integerBase hZ} (f : W' ⟶ W)
@@ -437,7 +439,7 @@ private theorem secIso'_hom_pbRestrict {W W' : BigFppfOver B integerBase hZ} (f 
 /-- The identification of `W` with the base of the chosen pullback a section lives on. -/
 private noncomputable abbrev secIso {W : BigFppfOver B integerBase hZ}
     (x : (isomRel y).obj (op W)) : W ≅ (pb y (secObj y x)).base :=
-  secIso' y x.val.1 (OverShriek.relocalizeFactors U.hom _ x)
+  secIso' y x.val.1 (CategoryTheory.OverShriek.relocalizeFactors U.hom _ x)
 
 /-- The component at `W` of the transport: a section `(ψ, m)` of `isomRel y` goes to the relative
 automorphism of `fam y` over `W` that `m` is. -/
@@ -508,7 +510,7 @@ private theorem toAutApp_surjective (W : BigFppfOver B integerBase hZ) :
   obtain ⟨m, hm⟩ := exists_pair_eq y _ (secIso' y k.left (Over.w k)) r hr hb
   have := (curvesSmall B hZ).isFiberedInGroupoids.fiber_isGroupoid
     ((Over.iteratedSliceBackward U).obj (Over.mk k.left)).left
-  refine ⟨OverShriek.relocalizeMk U.hom _ k.left ⟨m, (inferInstance : IsIso m)⟩ (Over.w k), ?_⟩
+  refine ⟨CategoryTheory.OverShriek.relocalizeMk U.hom _ k.left ⟨m, (inferInstance : IsIso m)⟩ (Over.w k), ?_⟩
   apply Subtype.ext
   change equivShrink _ (pair y _ (secIso' y k.left (Over.w k)) m) = s
   rw [hm]
@@ -528,13 +530,13 @@ private noncomputable def isomRelIsoAutFunctor :
 
 private theorem isomRelIsoAutFunctor_hom_comp_projection :
     (isomRelIsoAutFunctor y).hom ≫ CurveFamily.autFunctorProjection (fam y) =
-      OverShriek.relocalizeToYoneda U.hom
+      CategoryTheory.OverShriek.relocalizeToYoneda U.hom
           (Stack.isomSpace B integerBase hZ (curvesSmall B hZ) U y y) ≫
         yoneda.map (eqToHom y.property.symm) := by
   ext W x
   change yonedaEquiv (Space.RelativeMorphism.base ((equivShrink _).symm
       (equivShrink _ (pair y _ (secIso y x) x.val.2.val)))) =
-    (Over.homMk x.val.1 (OverShriek.relocalizeFactors U.hom _ x) : W.unop ⟶
+    (Over.homMk x.val.1 (CategoryTheory.OverShriek.relocalizeFactors U.hom _ x) : W.unop ⟶
         U) ≫ eqToHom y.property.symm
   rw [Equiv.symm_apply_apply]
   change yonedaEquiv (pairBase y _ (secIso' y x.val.1 _)) = _
@@ -548,7 +550,7 @@ isomorphic as an arrow to the projection `Aut_U(X) ⟶ U` of the automorphism fu
 family (Stacks 0DPP): an automorphism of the pullback of `y` to `V ⟶ U` in the small model is an
 automorphism of the base change `X_V` over `V`. -/
 theorem nonempty_arrowIso_autFunctorProjection :
-    Nonempty (Arrow.mk (OverShriek.relocalizeToYoneda U.hom
+    Nonempty (Arrow.mk (CategoryTheory.OverShriek.relocalizeToYoneda U.hom
           (Stack.isomSpace B integerBase hZ (curvesSmall B hZ) U y y) ≫
         yoneda.map (eqToHom y.property.symm)) ≅
       Arrow.mk (CurveFamily.autFunctorProjection
@@ -560,7 +562,7 @@ private theorem pair_id (g : Over U) {W : BigFppfOver B integerBase hZ}
     (e : W ≅ (pb y g).base) :
     pair y g e (𝟙 _) = Space.RelativeMorphism.identity _ (pairBase y g e) := by
   refine Space.RelativeMorphism.mk_eq_mk ?_
-  have h1 : (unshrink y (𝟙 (Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom))) = 𝟙 _ :=
+  have h1 : (unshrink y (𝟙 (CategoryTheory.Functor.pullbackFiber (curvesSmall B hZ).val.p y g.hom))) = 𝟙 _ :=
     (ShrinkHoms.inverse (CurveFamily B hZ)).map_id _
   change κ y g e ≫ (unshrink y (𝟙 _)).totalMap.hom ≫ (pbMap y g).totalMap.hom = pullback.snd _ _
   rw [h1]
@@ -572,21 +574,21 @@ presheaf `Aut_U(X)` of automorphisms of the family `X` that `y` is, by an isomor
 `U` which sends a section `(ψ, m)` whose automorphism `m` is the identity to the identity
 automorphism of the base change of `X` along `ψ`. -/
 theorem exists_isomSpaceRelocalizeIso_autFunctor :
-    ∃ e : (OverShriek.relocalizePresheafFunctor U.hom).obj
+    ∃ e : (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj
         (Stack.isomSpace B integerBase hZ (curvesSmall B hZ) U y y) ≅
       (CurveFamily.autFunctor (ShrinkHoms.fromShrinkHoms y.val : CurveFamily B hZ)).toFunctor,
       e.hom ≫ CurveFamily.autFunctorProjection (ShrinkHoms.fromShrinkHoms
           y.val : CurveFamily B hZ) =
-          OverShriek.relocalizeToYoneda U.hom
+          CategoryTheory.OverShriek.relocalizeToYoneda U.hom
               (Stack.isomSpace B integerBase hZ (curvesSmall B hZ) U y y) ≫
             yoneda.map (eqToHom y.property.symm) ∧
         ∀ {W : BigFppfOver B integerBase hZ}
-          (x : ((OverShriek.relocalizePresheafFunctor U.hom).obj
+          (x : ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj
             (Stack.isomSpace B integerBase hZ (curvesSmall B hZ) U y y)).obj (op W)),
           x.val.2.val = 𝟙 _ →
             Space.relativeHomSections B integerBase hZ _ _ _ _ _ _ _ _ W (e.hom.app (op W) x).val =
               Space.RelativeMorphism.identity _
-                (yoneda.map ((Over.homMk x.val.1 (OverShriek.relocalizeFactors U.hom _ x) :
+                (yoneda.map ((Over.homMk x.val.1 (CategoryTheory.OverShriek.relocalizeFactors U.hom _ x) :
                   W ⟶ U) ≫ eqToHom y.property.symm)) := by
   refine ⟨isomRelIsoAutFunctor y, isomRelIsoAutFunctor_hom_comp_projection y, fun x hx => ?_⟩
   change (equivShrink _).symm (equivShrink _ (pair y (secObj y x) (secIso y x) x.val.2.val)) = _
@@ -595,7 +597,7 @@ theorem exists_isomSpaceRelocalizeIso_autFunctor :
     (congrArg (Space.RelativeMorphism.identity _) (pairBase_secIso' y x.val.1 _))
 
 /-- Étale-chart conditions on morphisms of presheaves are invariant under isomorphism of arrows. -/
-private theorem holdsOnEveryEtaleChart_iff_of_arrowIso (P : MorphismProperty Scheme.{u})
+private theorem holdsOnEveryEtaleChart_iff_of_arrowIso (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {F G F' G' : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u} {f : F ⟶ G} {f' : F' ⟶ G'}
     (e : Arrow.mk f ≅ Arrow.mk f') :
     Space.HoldsOnEveryEtaleChart B integerBase hZ P f ↔
@@ -609,7 +611,7 @@ private theorem holdsOnEveryEtaleChart_iff_of_arrowIso (P : MorphismProperty Sch
 `P` of morphisms of schemes, the structure morphism of the automorphism group algebraic space
 (Stacks 04YP) of an object `y` of the stack of curves over `U` satisfies `P` on every étale chart
 exactly when the projection `Aut_U(X) ⟶ U` of the family `X` that `y` is does. -/
-theorem holdsOnEveryEtaleChart_automorphismGroupSpace_iff.{w} (P : MorphismProperty Scheme.{u})
+theorem holdsOnEveryEtaleChart_automorphismGroupSpace_iff.{w} (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (h𝒳 : Stack.IsAlgebraicStack.{u, w} B integerBase hZ (curvesSmall B hZ).val) :
     Space.HoldsOnEveryEtaleChart B U.left.obj U.left.property P
         (Stack.automorphismGroupSpace B integerBase hZ (curvesSmall B hZ) h𝒳 U y).obj.X.hom ↔
@@ -640,11 +642,11 @@ private abbrev fiberOf (F : CurveFamily B hZ) : (curvesSmall B hZ).val.p.Fiber F
 
 private theorem isUnramified_autFunctorProjection_iff (F : CurveFamily B hZ) :
     Space.IsUnramified B integerBase hZ (CurveFamily.autFunctorProjection F) ↔
-      Space.IsUnramified B integerBase hZ (OverShriek.relocalizeToYoneda F.base.hom
+      Space.IsUnramified B integerBase hZ (CategoryTheory.OverShriek.relocalizeToYoneda F.base.hom
         (Stack.isomSpace B integerBase hZ (curvesSmall B hZ) F.base (fiberOf F) (fiberOf F))) := by
   obtain ⟨e⟩ := nonempty_arrowIso_autFunctorProjection (fiberOf F)
   refine (holdsOnEveryEtaleChart_iff_of_arrowIso
-    (@AlgebraicGeometry.Unramified : MorphismProperty Scheme.{u}) e).symm.trans ?_
+    (@AlgebraicGeometry.Unramified : MorphismProperty AlgebraicGeometry.Scheme.{u}) e).symm.trans ?_
   exact Space.holdsOnEveryEtaleChart_comp_iso_iff B integerBase hZ _ _ _
 
 /-- **Unramified automorphism groups are inherited along morphisms of families.** If
@@ -671,7 +673,7 @@ theorem isUnramified_autFunctorProjection_of_hom.{w}
     isAlgebraicSpace_of_iso B F.base.left.obj F.base.left.property c.symm hIF
   rw [isUnramified_autFunctorProjection_iff] at hG ⊢
   rw [← Over.w e]
-  have sq := OverShriek.isPullback_relocalizeRestrictMap G.base.hom e.left IG
+  have sq := CategoryTheory.OverShriek.isPullback_relocalizeRestrictMap G.base.hom e.left IG
   let A : AlgebraicSpaces B integerBase hZ :=
     ⟨_, isAlgebraicSpace_viewOver B _ integerBase _ hZ (e.left ≫ G.base.hom) _ hRF⟩
   let A' : AlgebraicSpaces B integerBase hZ :=
@@ -681,27 +683,28 @@ theorem isUnramified_autFunctorProjection_of_hom.{w}
   let Y' : AlgebraicSpaces B integerBase hZ := ⟨_, isAlgebraicSpace_yoneda B integerBase hZ
     (Over.mk G.base.hom)⟩
   have sq' : IsPullback
-      (ObjectProperty.homMk (OverShriek.relocalizeRestrictMap G.base.hom e.left IG) : A ⟶ A')
-      (ObjectProperty.homMk (OverShriek.relocalizeToYoneda (e.left ≫ G.base.hom)
-          ((OverShriek.relocalizeRestrict e.left).obj IG)) : A ⟶ Y)
-      (ObjectProperty.homMk (OverShriek.relocalizeToYoneda G.base.hom IG) : A' ⟶ Y')
+      (ObjectProperty.homMk (CategoryTheory.OverShriek.relocalizeRestrictMap G.base.hom e.left IG) : A ⟶ A')
+      (ObjectProperty.homMk (CategoryTheory.OverShriek.relocalizeToYoneda (e.left ≫ G.base.hom)
+          ((CategoryTheory.OverShriek.relocalizeRestrict e.left).obj IG)) : A ⟶ Y)
+      (ObjectProperty.homMk (CategoryTheory.OverShriek.relocalizeToYoneda G.base.hom IG) : A' ⟶ Y')
       (ObjectProperty.homMk (yoneda.map (Over.homMk e.left rfl :
           Over.mk (e.left ≫ G.base.hom) ⟶ Over.mk G.base.hom)) : Y ⟶ Y') :=
     IsPullback.of_map (ObjectProperty.ι _) (ObjectProperty.hom_ext _ sq.w) sq
-  have hR : Space.IsUnramified B integerBase hZ (OverShriek.relocalizeToYoneda (e.left ≫ G.base.hom)
-      ((OverShriek.relocalizeRestrict e.left).obj IG)) :=
+  have hR : Space.IsUnramified B integerBase hZ (CategoryTheory.OverShriek.relocalizeToYoneda (e.left ≫ G.base.hom)
+      ((CategoryTheory.OverShriek.relocalizeRestrict e.left).obj IG)) :=
     (Space.isUnramified_isStableUnderBaseChange B integerBase hZ).of_isPullback sq' hG
-  have hc : (OverShriek.relocalizePresheafFunctor (e.left ≫ G.base.hom)).map c.hom ≫
-      OverShriek.relocalizeToYoneda (e.left ≫ G.base.hom)
-        ((OverShriek.relocalizeRestrict e.left).obj IG) =
-      OverShriek.relocalizeToYoneda (e.left ≫ G.base.hom) IF := by
+  have hc : (CategoryTheory.OverShriek.relocalizePresheafFunctor (e.left ≫ G.base.hom)).map c.hom ≫
+      CategoryTheory.OverShriek.relocalizeToYoneda (e.left ≫ G.base.hom)
+        ((CategoryTheory.OverShriek.relocalizeRestrict e.left).obj IG) =
+      CategoryTheory.OverShriek.relocalizeToYoneda (e.left ≫ G.base.hom) IF := by
     ext V x
     exact Over.OverMorphism.ext rfl
   exact (holdsOnEveryEtaleChart_iff_of_arrowIso
-    (@AlgebraicGeometry.Unramified : MorphismProperty Scheme.{u})
-    (Arrow.isoMk ((OverShriek.relocalizePresheafFunctor (e.left ≫ G.base.hom)).mapIso c)
+    (@AlgebraicGeometry.Unramified : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (Arrow.isoMk ((CategoryTheory.OverShriek.relocalizePresheafFunctor (e.left ≫ G.base.hom)).mapIso c)
       (Iso.refl _) (hc.trans (Category.comp_id _).symm))).2 hR
 
 end curvesSmall
 
 end AlgebraicGeometry
+end Stacks

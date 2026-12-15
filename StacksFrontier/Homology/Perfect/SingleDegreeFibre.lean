@@ -49,9 +49,10 @@ and rank loci of a perfect complex are described.
 * [The Stacks Project, Lemma 36.31.3 (0BDK)](https://stacks.math.columbia.edu/tag/0BDK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
 
 universe u v
 
@@ -126,3 +127,4 @@ public theorem isOpen_fibre_finrank_eq {R : Type u} [CommRing R] (M : Type v) [A
 end StacksDraft.Perfect
 
 end
+end Stacks

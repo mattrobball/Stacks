@@ -83,21 +83,23 @@ three are available in the tree.
   of the associated module.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (E : BigEtaleSite.{u}) (T : Scheme.{u}) (hT : E.Contains T) (I : T.IdealSheafData)
+variable (E : BigEtaleSite.{u}) (T : AlgebraicGeometry.Scheme.{u}) (hT : E.Contains T) (I : T.IdealSheafData)
 
 /-- **The inverse image along `ε` of the inclusion of a sheaf of ideals into the structure
 sheaf.**  The associated-module functor of Stacks 03DU (4) at `τ = étale` applied to the
 inclusion `I ⊆ 𝒪_T`, followed by the comparison `ε^*𝒪_T ≅ 𝒪` of Stacks 070R. -/
 public noncomputable def idealAssociatedMap :
-    (associatedModule E T hT).obj I.unitSubmodule.toSheafOfModules ⟶
+    (associatedModule E T hT).obj (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules ⟶
       SheafOfModules.unit (structureSheaf E T hT) :=
   (associatedModule E T hT).map (Stacks.ClosedSubscheme.idealIota I) ≫
     SheafOfModules.pullbackObjUnitToUnit (structureMap E T hT)
@@ -123,13 +125,13 @@ public theorem homEquiv_idealAssociatedMap :
 the unit of the adjunction followed by restriction along the inclusion of the small Zariski
 site.  This is the form that can be read on the sections over an open. -/
 public theorem unit_comp_restrictModule_map_idealAssociatedMap :
-    (associatedModuleAdjunction E T hT).unit.app I.unitSubmodule.toSheafOfModules ≫
+    (associatedModuleAdjunction E T hT).unit.app (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules ≫
         (restrictModule E T hT).map (idealAssociatedMap E T hT I) =
       Stacks.ClosedSubscheme.idealIota I ≫
         SheafOfModules.unitToPushforwardObjUnit (structureMap E T hT) :=
   Eq.trans
     (Eq.symm (Adjunction.homEquiv_unit (associatedModuleAdjunction E T hT)
-      I.unitSubmodule.toSheafOfModules _ (idealAssociatedMap E T hT I)))
+      (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules _ (idealAssociatedMap E T hT I)))
     (homEquiv_idealAssociatedMap E T hT I)
 
 /-- **The unit of the associated-module adjunction is invertible at a sheaf of ideals.**  The
@@ -139,14 +141,14 @@ invertible at every quasi-coherent module by
 `AlgebraicGeometry.SmallEtale.unitIsoOnQuasicoherent`. -/
 public instance isIso_unit_app_unitSubmodule :
     IsIso ((associatedModuleAdjunction E T hT).unit.app
-      I.unitSubmodule.toSheafOfModules) :=
-  unitIsoOnQuasicoherent E T hT ⟨I.unitSubmodule.toSheafOfModules, inferInstance⟩
+      (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules) :=
+  unitIsoOnQuasicoherent E T hT ⟨(AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules, inferInstance⟩
 
 /-- `AlgebraicGeometry.SmallEtale.unit_comp_restrictModule_map_idealAssociatedMap` read on the
 sections over an open of `T`. -/
 public theorem unit_comp_restrictModule_map_idealAssociatedMap_app (V : (T.Opens)ᵒᵖ) :
     ((associatedModuleAdjunction E T hT).unit.app
-          I.unitSubmodule.toSheafOfModules).val.app V ≫
+          (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules).val.app V ≫
         ((restrictModule E T hT).map (idealAssociatedMap E T hT I)).val.app V =
       (Stacks.ClosedSubscheme.idealIota I).val.app V ≫
         (SheafOfModules.unitToPushforwardObjUnit (structureMap E T hT)).val.app V :=
@@ -158,12 +160,12 @@ sections over an open, being invertible. -/
 public theorem surjective_unit_app_unitSubmodule_app (V : (T.Opens)ᵒᵖ) :
     Function.Surjective (ConcreteCategory.hom
       (((associatedModuleAdjunction E T hT).unit.app
-        I.unitSubmodule.toSheafOfModules).val.app V)) := fun m =>
+        (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules).val.app V)) := fun m =>
   ⟨ConcreteCategory.hom ((inv ((associatedModuleAdjunction E T hT).unit.app
-      I.unitSubmodule.toSheafOfModules)).val.app V) m,
+      (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules)).val.app V) m,
     ConcreteCategory.congr_hom (congrArg (fun k => k.val.app V)
       (IsIso.inv_hom_id ((associatedModuleAdjunction E T hT).unit.app
-        I.unitSubmodule.toSheafOfModules))) m⟩
+        (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).toSheafOfModules))) m⟩
 
 /-- **Over an open of `T` the sections of `ε^*I ⟶ 𝒪` hit exactly the sections of `I` there**,
 read through the comparison of structure sheaves.
@@ -177,7 +179,7 @@ public theorem exists_restrictModule_map_idealAssociatedMap_app_eq (V : (T.Opens
       (SheafOfModules.unit (structureSheaf E T hT))).val.obj V)) :
     (∃ m, ConcreteCategory.hom
         (((restrictModule E T hT).map (idealAssociatedMap E T hT I)).val.app V) m = a) ↔
-      ∃ b, b ∈ I.unitSubmodule.obj V ∧
+      ∃ b, b ∈ (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I).obj V ∧
         ConcreteCategory.hom
           ((SheafOfModules.unitToPushforwardObjUnit (structureMap E T hT)).val.app V) b = a := by
   have key := ConcreteCategory.congr_hom
@@ -219,9 +221,10 @@ public theorem exists_idealAssociatedMap_app_eq_of_isAffineOpen (V : T.affineOpe
         ConcreteCategory.hom ((structureMap E T hT).hom.app (op V.val)) b = a := by
   refine (exists_restrictModule_map_idealAssociatedMap_app_eq E T hT I (op V.val) a).trans
     (exists_congr fun b => and_congr_left' ?_)
-  rw [I.unitSubmodule_obj_affine V]
+  rw [(AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule_obj_affine I V)]
   exact Iff.rfl
 
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

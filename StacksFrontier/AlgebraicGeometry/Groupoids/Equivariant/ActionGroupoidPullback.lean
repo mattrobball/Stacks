@@ -47,6 +47,7 @@ are those of that functor.
 * [Stacks Project, Tag 03LG](https://stacks.math.columbia.edu/tag/03LG)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
@@ -55,6 +56,7 @@ open scoped CategoryTheory.MonObj
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The composite of two morphisms conjugated by `eqToHom` transports is the conjugate of their
 composite. -/
@@ -67,7 +69,7 @@ theorem eqToHom_comp_conj {C : Type*} [Category C] {A A' B B' D D' : C}
   subst hA hB hD
   simp
 
-variable {S : Scheme.{u}} (B : Over S) (G X Y : Over B.left)
+variable {S : AlgebraicGeometry.Scheme.{u}} (B : Over S) (G X Y : Over B.left)
   [GrpObj G] [ModObj G X] [ModObj G Y]
 
 /-- An equivariant morphism intertwines the composition morphisms of the two action
@@ -312,3 +314,4 @@ noncomputable def equivariantPullback (f : Y ⟶ X) [IsModHom G f] :
 end AlgebraicGeometry
 
 end
+end Stacks

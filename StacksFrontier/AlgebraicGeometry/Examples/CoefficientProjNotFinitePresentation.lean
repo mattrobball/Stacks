@@ -33,7 +33,7 @@ presentation when `I` is not finitely generated.
 
 namespace Stacks.CoefficientProj
 
-open AlgebraicGeometry CategoryTheory MvPolynomial HomogeneousLocalization
+open _root_.AlgebraicGeometry CategoryTheory MvPolynomial _root_.HomogeneousLocalization
 open Stacks.GradedModel
 
 universe u
@@ -175,7 +175,7 @@ theorem chartHom_eq :
 /-- The presentation `chartHom` of the chart `D₊(X j)` is surjective. -/
 theorem surjective_chartHom : Function.Surjective (chartHom K j) := by
   intro z
-  obtain ⟨y, hy⟩ := Proj.surjective_awayMap (quotientMkGraded K)
+  obtain ⟨y, hy⟩ := AlgebraicGeometry.Proj.surjective_awayMap (quotientMkGraded K)
     (.of_surjective (surjective_quotientMkGraded K)) Nat.one_pos (X j)
     ((mem_homogeneousSubmodule 1 _).2 (isHomogeneous_X R j)) z
   obtain ⟨q, rfl⟩ := Stacks.SymmetricAway.toChart_surjective j y

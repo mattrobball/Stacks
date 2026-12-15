@@ -80,7 +80,7 @@ variable {C : Type u} [Category.{v} C]
 
 section Sheaves
 
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 
 /-- The underlying morphisms of presheaves of a commutative square of morphisms of sheaves of
 commutative rings. -/
@@ -312,7 +312,7 @@ end PresheafComp
 
 section SheavesComp
 
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 
 variable (J : GrothendieckTopology C) [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
 
@@ -419,7 +419,7 @@ end SheavesComp
 
 section Congr
 
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 
 variable (J : GrothendieckTopology C) [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
 

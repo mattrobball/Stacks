@@ -21,25 +21,27 @@ This is the step "descending `Z`" of the proof of Stacks 0GI5 (there quoted from
 * [Stacks Project, Tag 0GI5](https://stacks.math.columbia.edu/tag/0GI5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A closed subset of a Noetherian limit of affine objects is the inverse image of a closed
 subset of a stage.** -/
 theorem exists_stage_preimage_eq_of_isClosed
     {I : Type u} [Category.{u} I] [IsCofiltered I] {E : I ⥤ BigFppfOver B S hS} {c : Cone E}
     (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c))
-    (hE : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
-    (hpt : IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt))
+    (hE : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i)))
+    (hpt : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt))
     (hNoeth : IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj c.pt, ⊤))
     {Z : Set (points B S hS (yoneda.obj c.pt))} (hZ : IsClosed Z) :
     ∃ (k : I) (Zk : Set (points B S hS (yoneda.obj (E.obj k)))), IsClosed Zk ∧
@@ -47,15 +49,15 @@ theorem exists_stage_preimage_eq_of_isClosed
   classical
   let T := BigFppfOver.toScheme B S hS
   let D := E ⋙ T
-  have : ∀ i, IsAffine (D.obj i) := hE
+  have : ∀ i, AlgebraicGeometry.IsAffine (D.obj i) := hE
   have : ∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f) :=
-    fun _ => isAffineHom_of_isAffine _
-  have : IsAffine (T.obj c.pt) := hpt
+    fun _ => AlgebraicGeometry.isAffineHom_of_isAffine _
+  have : AlgebraicGeometry.IsAffine (T.obj c.pt) := hpt
   obtain ⟨Iid, hI⟩ := exists_ideal_mem_iff_mem_zeroLocus B S hS c.pt hZ
   obtain ⟨gens, hgens⟩ := (IsNoetherian.noetherian Iid : Iid.FG)
   -- each generator comes from a stage
   have hlift : ∀ g : gens, ∃ (i : I) (t : Γ(D.obj i, ⊤)), g.val = (T.map (c.π.app i)).appTop t :=
-    fun g => exists_appTop_π_eq_of_isLimit D (T.mapCone c) hc g.val
+    fun g => AlgebraicGeometry.exists_appTop_π_eq_of_isLimit D (T.mapCone c) hc g.val
   choose ig tg htg using hlift
   -- a common stage
   let Os : Finset I := Finset.univ.image ig
@@ -63,32 +65,32 @@ theorem exists_stage_preimage_eq_of_isClosed
   have hk : ∀ g, ig g ∈ Os := fun g => Finset.mem_image_of_mem _ (Finset.mem_univ g)
   let t' : gens → Γ(D.obj k, ⊤) := fun g => (T.map (E.map (Tm (hk g)))).appTop (tg g)
   have ht' : ∀ g, g.val = (T.map (c.π.app k)).appTop (t' g) := fun g => by
-    rw [htg g, ← c.w (Tm (hk g)), T.map_comp, Scheme.Hom.comp_appTop]
+    rw [htg g, ← c.w (Tm (hk g)), T.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]
     rfl
   have hgz : (T.obj c.pt).zeroLocus (Iid : Set Γ(T.obj c.pt, ⊤)) =
       (T.obj c.pt).zeroLocus (gens : Set Γ(T.obj c.pt, ⊤)) := by
-    rw [← hgens, Scheme.zeroLocus_span]
+    rw [← hgens, AlgebraicGeometry.Scheme.zeroLocus_span]
   refine ⟨k, schemePointsHomeomorph B S hS (E.obj k) ⁻¹'
     (T.obj (E.obj k)).zeroLocus (Set.range t'),
-    (Scheme.zeroLocus_isClosed _ _).preimage (schemePointsHomeomorph B S hS _).continuous, ?_⟩
+    (AlgebraicGeometry.Scheme.zeroLocus_isClosed _ _).preimage (schemePointsHomeomorph B S hS _).continuous, ?_⟩
   ext x
   rw [Set.mem_preimage, Set.mem_preimage, hI x, hgz, schemePointsHomeomorph_apply,
-    pointsToScheme_pointsMap_yoneda, Scheme.mem_zeroLocus_iff, Scheme.mem_zeroLocus_iff]
+    pointsToScheme_pointsMap_yoneda, AlgebraicGeometry.Scheme.mem_zeroLocus_iff, AlgebraicGeometry.Scheme.mem_zeroLocus_iff]
   constructor
   · intro h f hf hx
     refine h (t' ⟨f, hf⟩) ⟨_, rfl⟩ ?_
     have e : f = (T.map (c.π.app k)).appTop (t' ⟨f, hf⟩) := ht' ⟨f, hf⟩
-    rwa [e, ← Scheme.preimage_basicOpen_top] at hx
+    rwa [e, ← AlgebraicGeometry.Scheme.preimage_basicOpen_top] at hx
   · rintro h _ ⟨g, rfl⟩ hx
     refine h g.val g.property ?_
-    rwa [ht' g, ← Scheme.preimage_basicOpen_top]
+    rwa [ht' g, ← AlgebraicGeometry.Scheme.preimage_basicOpen_top]
 
 /-- **A subset of `|V_i| ∖ Z` closed there, with empty inverse image in the limit, has empty
 inverse image at a later stage** (Stacks 01Z4 applied to `C ∪ Z` and `Z`). -/
 theorem exists_stage_preimage_eq_empty
     {I : Type u} [Category.{u} I] [IsCofiltered I] {D : I ⥤ LocallyNoetherianOver B S hS}
     {c : Cone D} (hc : IsLimit ((LocallyNoetherianOver.toScheme B S hS).mapCone c))
-    (hD : ∀ i, IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i))) (i : I)
+    (hD : ∀ i, AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i))) (i : I)
     {Z C : Set (points B S hS (yoneda.obj (D.obj i).obj))} (hZ : IsClosed Z)
     (hCZ : IsClosed (C ∪ Z)) (hdisj : Disjoint C Z)
     (h : pointsMap B S hS (yoneda.obj c.pt.obj) (yoneda.map (c.π.app i).hom) ⁻¹' C = ∅) :
@@ -103,3 +105,4 @@ theorem exists_stage_preimage_eq_empty
 end AlgebraicGeometry.Space
 
 end
+end Stacks

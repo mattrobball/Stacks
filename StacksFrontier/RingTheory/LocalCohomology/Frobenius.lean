@@ -50,7 +50,7 @@ is `Stacks.LocalCohomology.localCohomologyDerived` applied to `A` placed in degr
 public noncomputable section
 
 open CategoryTheory
-open CochainComplex.DerivedExtensionScalars
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
 

@@ -41,15 +41,17 @@ property along that covering.
 * [Stacks Project, Tag 03FV](https://stacks.math.columbia.edu/tag/03FV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Étaleness of a morphism out of a universe-lifted representable presheaf is local on the
 source.** Let `g : uliftYoneda.obj V ⟶ Z` be a morphism of presheaves on the big fppf site of
@@ -74,9 +76,10 @@ theorem relative_etaleOnSite_of_openCover_source
       ((uliftYoneda.{w}).map (p k) ≫ g)) :
     (etaleOnSite B S hS).relative (uliftYoneda.{w}) g :=
   relative_inverseImage_of_openCover_source
-    (HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale) (Q := RingHom.Etale))
+    (AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale) (Q := RingHom.Etale))
     hrep p hoi hcov h
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

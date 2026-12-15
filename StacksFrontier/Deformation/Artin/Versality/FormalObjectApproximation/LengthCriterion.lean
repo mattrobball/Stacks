@@ -12,9 +12,10 @@ the adic quotients is bijective, respectively an isomorphism; the lengths are co
 through the associated graded pieces and the completed localization.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 attribute [local implicit_reducible] CategoryTheory.BasedCategory.ofFunctor
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
@@ -242,7 +243,7 @@ private theorem exists_surjective_formal_lift_of_second_reduction
 /-- A surjection between modules of the same finite length is injective. -/
 private theorem injective_of_surjective_of_length_eq
     {R M N : Type*} [Ring R] [AddCommGroup M] [Module R M]
-    [AddCommGroup N] [Module R N] [IsArtinian R M] [IsNoetherian R M]
+    [AddCommGroup N] [Module R N] [IsArtinian R M] [_root_.IsNoetherian R M]
     (f : M →ₗ[R] N) (hf : Function.Surjective f)
     (hlen : Module.length R M = Module.length R N) : Function.Injective f := by
   apply LinearMap.ker_eq_bot.mp
@@ -733,11 +734,11 @@ theorem contains_spec_adicCompletion
     (B : AlgebraicGeometry.BigFppfSite.{u}) {R : Type u} [CommRing R]
     (hR : B.Contains (Spec (.of R))) (I : Ideal R) :
     B.Contains (Spec (.of (AdicCompletion I R))) := by
-  apply Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
+  apply AlgebraicGeometry.Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
     (.of (AdicCompletion I R)) hR
-  apply (cardinal_mk_adicCompletion_le I).trans
+  apply (AlgebraicGeometry.cardinal_mk_adicCompletion_le I).trans
   apply Cardinal.power_le_power_right
-  rw [Scheme.size_Spec]
+  rw [AlgebraicGeometry.Scheme.size_Spec]
   exact le_max_right _ _
 
 /-- The map on complete local bases respects composition of formal-object maps. -/
@@ -836,3 +837,4 @@ noncomputable def formalBaseMapIso
 end Deformation.Artin
 
 end
+end Stacks

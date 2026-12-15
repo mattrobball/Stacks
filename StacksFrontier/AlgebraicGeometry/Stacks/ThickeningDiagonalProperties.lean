@@ -69,16 +69,18 @@ the corresponding property of morphisms of algebraic spaces; (a) is representabi
 * [Stacks Project, Tag 0BPV](https://stacks.math.columbia.edu/tag/0BPV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Thickenings
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {𝒳 𝒳' 𝒴 𝒴' : AlgebraicStacks.{u, w} B S hS}
   {i : 𝒳 ⟶ 𝒳'} {j : 𝒴 ⟶ 𝒴'} {hi : IsThickening i} {hj : IsThickening j}
@@ -100,11 +102,11 @@ theorem thickeningMorphism_relativeDiagonal_inner_iff_outer (m : ThickeningMorph
     -- (a) representable by schemes
     (Stacks.RepresentableMorphism.IsRepresentableMorphism 𝒳.val.val.p
         (AlgebraicStacks.twoFibreProduct B S hS m.inner m.inner).val.val.p
-        (CatFiberedInGroupoids.homFunctor
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor
           (AlgebraicStacks.relativeDiagonal B S hS m.inner).hom) ↔
       Stacks.RepresentableMorphism.IsRepresentableMorphism 𝒳'.val.val.p
         (AlgebraicStacks.twoFibreProduct B S hS m.outer m.outer).val.val.p
-        (CatFiberedInGroupoids.homFunctor
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor
           (AlgebraicStacks.relativeDiagonal B S hS m.outer).hom)) ∧
     -- (b) affine
     (Stack.IsAffineHom B S hS (AlgebraicStacks.relativeDiagonal B S hS m.inner).hom ↔
@@ -204,3 +206,4 @@ theorem thickeningMorphism_relativeDiagonal_inner_iff_outer (m : ThickeningMorph
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

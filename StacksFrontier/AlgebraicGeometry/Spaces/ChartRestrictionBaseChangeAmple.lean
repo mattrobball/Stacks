@@ -91,15 +91,17 @@ which needs no algebraic-space hypothesis) followed by
 * [Stacks Project, Tag 0B8Q](https://stacks.math.columbia.edu/tag/0B8Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS)
 
 /-- **The reading of a quasi-coherent `𝒪_X`-module on the scheme of an étale chart along the
@@ -108,7 +110,7 @@ chart's structure morphism is its chart restriction.**
 This is `AlgebraicGeometry.Space.restrictToChartIsoChartSpaceIdEtaleChart` with its right-hand
 side spelled as `AlgebraicGeometry.Space.baseChangeModule`, which it is by definition. -/
 def baseChangeModuleIsoChartRestrictionSchemeModule (A : SmallEtale B S hS X.obj)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     baseChangeModule B S hS F ((SmallEtale.toOver B S hS X.obj).obj A) A.obj.hom ≅
       chartRestrictionSchemeModule B S hS X F A :=
   (restrictToChartIsoChartSpaceIdEtaleChart B S hS X A F hF).symm
@@ -118,7 +120,7 @@ scheme.**  Transport along
 `AlgebraicGeometry.Space.baseChangeModuleIsoChartRestrictionSchemeModule`. -/
 theorem isInvertibleModule_chartRestrictionSchemeModule_of_baseChangeModule
     (A : SmallEtale B S hS X.obj) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (hinv : Stacks.Ample.IsInvertibleModule (chartScheme A)
       (baseChangeModule B S hS F ((SmallEtale.toOver B S hS X.obj).obj A) A.obj.hom)) :
     Stacks.Ample.IsInvertibleModule (chartScheme A)
@@ -132,7 +134,7 @@ Transport along `AlgebraicGeometry.Space.baseChangeModuleIsoChartRestrictionSche
 `Stacks.RelativeVeryAmple.isAmple_congr`. -/
 theorem isAmple_chartRestrictionSchemeModule_of_baseChangeModule
     (A : SmallEtale B S hS X.obj) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (hinv : Stacks.Ample.IsInvertibleModule (chartScheme A)
       (baseChangeModule B S hS F ((SmallEtale.toOver B S hS X.obj).obj A) A.obj.hom))
     (hamp : @Stacks.Ample.IsAmple (chartScheme A)
@@ -196,14 +198,14 @@ quasi-coherence, through Stacks 0B8Q. -/
 theorem isAmple_chartRestrictionSchemeModule_of_isRelativelyAmple
     (L : Modules.{u, u} B S hS X.obj X.property) (hLinv : IsInvertibleModule X L)
     (hL : IsRelativelyAmple B S hS f L)
-    (hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     {g : yoneda.obj V ⟶ Y.obj} (hg : IsEtale B S hS g)
     {p : yoneda.obj U ⟶ X.obj} {q : U ⟶ V} (hsq : IsPullback p (yoneda.map q) f.hom g) :
     letI A := etaleChartOfIsPullback B S hS X hg hsq
     ∃ hinv : Stacks.Ample.IsInvertibleModule (chartScheme A)
         (chartRestrictionSchemeModule B S hS X L A),
       @Stacks.Ample.IsAmple (chartScheme A) (chartRestrictionSchemeModule B S hS X L A) hinv := by
-  have hLqc : L.IsQuasicoherentOnSite :=
+  have hLqc : (SheafOfModules.IsQuasicoherentOnSite L) :=
     isQuasicoherentOnSite_of_isInvertible B S hS X L (hLinv.toAlgebraicGeometry _ _ _)
   obtain ⟨hinv, hamp⟩ := isAmple_baseChangeModule_of_isRelativelyAmple hL V U hVaff g p q hsq
   exact ⟨isInvertibleModule_chartRestrictionSchemeModule_of_baseChangeModule
@@ -224,7 +226,7 @@ to the base change by Stacks 03MH, here in the presheaf form
 `AlgebraicGeometry.Space.isSurjective_of_isPullback_presheaf`. -/
 theorem isSurjective_etaleChartOfIsPullback {g : yoneda.obj V ⟶ Y.obj} (hg : IsEtale B S hS g)
     (hgsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g)
     {p : yoneda.obj U ⟶ X.obj} {q : U ⟶ V} (hsq : IsPullback p (yoneda.map q) f.hom g) :
     IsSurjective B S hS (etaleChartOfIsPullback B S hS X hg hsq).obj.hom :=
@@ -238,7 +240,7 @@ cover.  This is `AlgebraicGeometry.Space.SmallEtale.coversTop_of_isSurjective` f
 `AlgebraicGeometry.Space.isSurjective_etaleChartOfIsPullback`. -/
 theorem coversTop_etaleChartOfIsPullback {g : yoneda.obj V ⟶ Y.obj} (hg : IsEtale B S hS g)
     (hgsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g)
     {p : yoneda.obj U ⟶ X.obj} {q : U ⟶ V} (hsq : IsPullback p (yoneda.map q) f.hom g) :
     (SmallEtale.topology B S hS X.obj).CoversTop
@@ -251,13 +253,14 @@ theorem coversTop_etaleChartOfIsPullback {g : yoneda.obj V ⟶ Y.obj} (hg : IsEt
 `AlgebraicGeometry.Space.chartScheme`, which is the same scheme on the nose. -/
 theorem hasResolutionProperty_chartScheme_of_isRelativelyAmple
     {L : Modules.{u, u} B S hS X.obj X.property} (hL : IsRelativelyAmple B S hS f L)
-    (hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     {g : yoneda.obj V ⟶ Y.obj} (hg : IsEtale B S hS g)
     {p : yoneda.obj U ⟶ X.obj} {q : U ⟶ V} (hsq : IsPullback p (yoneda.map q) f.hom g) :
-    _root_.AlgebraicGeometry.HasResolutionProperty
+    AlgebraicGeometry.HasResolutionProperty
       (chartScheme (etaleChartOfIsPullback B S hS X hg hsq)) :=
   hasResolutionProperty_baseChange_of_isRelativelyAmple hL V U hVaff g p q hsq
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

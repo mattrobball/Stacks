@@ -42,11 +42,13 @@ prime spectrum is used by both tags, so it is proved once here.
 * [Stacks Project, Tag 02J0](https://stacks.math.columbia.edu/tag/02J0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open TopologicalSpace IrreducibleClosedsCodim
+open _root_.TopologicalSpace IrreducibleClosedsCodim
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -62,7 +64,7 @@ public theorem catenaryOrder_of_ringIsCatenary {R : Type*} [CommRing R]
 
 /-- Catenarity of a ring, stated with `Ring.IsCatenary`, agrees with `IsCatenaryRing`. -/
 public theorem ringIsCatenary_iff_primeChain (R : Type*) [CommRing R] :
-    Ring.IsCatenary R ↔ _root_.IsCatenaryRing R := by
+    Ring.IsCatenary R ↔ IsCatenaryRing R := by
   classical
   constructor
   · intro h p q hpq
@@ -133,7 +135,7 @@ private theorem ringIsCatenary_iff_primeSpectrum (R : Type*) [CommRing R] :
       ((Catenary.isCatenaryRing_iff_isCatenarySpace_primeSpectrum R).mpr
         (catenaryOrder_of_catenarySpace h))⟩
 
-private theorem isCatenarySpace_affineOpen_iff_ring (S : Scheme.{u}) (U : S.affineOpens) :
+private theorem isCatenarySpace_affineOpen_iff_ring (S : AlgebraicGeometry.Scheme.{u}) (U : S.affineOpens) :
     IsCatenarySpace (U : S.Opens).toScheme ↔ Ring.IsCatenary Γ(S, U) := by
   let e := U.property.isoSpec.hom.homeomorph
   exact ⟨fun h => (ringIsCatenary_iff_primeSpectrum _).mpr
@@ -141,7 +143,7 @@ private theorem isCatenarySpace_affineOpen_iff_ring (S : Scheme.{u}) (U : S.affi
     fun h => CatenaryTopologicalSpace.isCatenary_of_homeomorph e.symm
       ((ringIsCatenary_iff_primeSpectrum _).mp h)⟩
 
-private theorem isCatenarySpace_iff_openCover (S : Scheme.{u}) :
+private theorem isCatenarySpace_iff_openCover (S : AlgebraicGeometry.Scheme.{u}) :
     IsCatenarySpace S ↔
       ∃ (ι : Type u) (U : ι → S.Opens), IsOpenCover U ∧
         ∀ i, IsCatenarySpace (U i).toScheme := by
@@ -157,7 +159,7 @@ private theorem isCatenarySpace_iff_openCover (S : Scheme.{u}) :
     simpa only [Opens.coe_iSup, Opens.coe_top] using
       congrArg (fun W : S.Opens => (W : Set S)) hUcover
 
-private theorem openCover_iff_allAffineCatenary (S : Scheme.{u}) :
+private theorem openCover_iff_allAffineCatenary (S : AlgebraicGeometry.Scheme.{u}) :
     (∃ (ι : Type u) (U : ι → S.Opens), IsOpenCover U ∧
       ∀ i, IsCatenarySpace (U i).toScheme) ↔
     (∀ U : S.affineOpens, Ring.IsCatenary Γ(S, U)) := by
@@ -166,16 +168,16 @@ private theorem openCover_iff_allAffineCatenary (S : Scheme.{u}) :
     exact (isCatenarySpace_affineOpen_iff_ring S V).mp
       (CatenaryTopologicalSpace.isCatenary_of_isOpen
         ((isCatenarySpace_iff_openCover S).mpr ⟨ι, U, hcov, hcat⟩) (V : Set S) V.val.is_open')
-  · exact fun h => ⟨S.affineOpens, fun V => (V : S.Opens), iSup_affineOpens_eq_top S,
+  · exact fun h => ⟨S.affineOpens, fun V => (V : S.Opens), AlgebraicGeometry.iSup_affineOpens_eq_top S,
       fun V => (isCatenarySpace_affineOpen_iff_ring S V).mpr (h V)⟩
 
-private theorem allAffineCatenary_iff_affineCover (S : Scheme.{u}) :
+private theorem allAffineCatenary_iff_affineCover (S : AlgebraicGeometry.Scheme.{u}) :
     (∀ U : S.affineOpens, Ring.IsCatenary Γ(S, U)) ↔
       ∃ (ι : Type u) (U : ι → S.affineOpens),
         IsOpenCover (fun i => (U i : S.Opens)) ∧
           ∀ i, Ring.IsCatenary Γ(S, U i) := by
   constructor
-  · exact fun h => ⟨S.affineOpens, fun U => U, iSup_affineOpens_eq_top S, h⟩
+  · exact fun h => ⟨S.affineOpens, fun U => U, AlgebraicGeometry.iSup_affineOpens_eq_top S, h⟩
   · rintro ⟨ι, U, hcov, hcat⟩ V
     exact (openCover_iff_allAffineCatenary S).mp ⟨ι, fun i => (U i : S.Opens), hcov,
       fun i => (isCatenarySpace_affineOpen_iff_ring S (U i)).mpr (hcat i)⟩ V
@@ -183,7 +185,7 @@ private theorem allAffineCatenary_iff_affineCover (S : Scheme.{u}) :
 /-- A scheme is catenary exactly when this holds on an open covering, or when the rings of
 sections of every affine open (equivalently, of one affine open covering) are catenary. -/
 @[stacks 02IX "local criteria"]
-public theorem isCatenarySpace_tfae (S : Scheme.{u}) :
+public theorem isCatenarySpace_tfae (S : AlgebraicGeometry.Scheme.{u}) :
     List.TFAE [
       IsCatenarySpace S,
       ∃ (ι : Type u) (U : ι → S.Opens),
@@ -206,8 +208,8 @@ public theorem isCatenarySpace_tfae (S : Scheme.{u}) :
 
 /-- A locally closed subscheme of a catenary scheme is catenary. -/
 @[stacks 02IX "locally closed subschemes"]
-public theorem IsCatenarySpace.of_isImmersion {S Z : Scheme.{u}} (i : Z ⟶ S)
-    [IsImmersion i] (hS : IsCatenarySpace S) : IsCatenarySpace Z :=
+public theorem IsCatenarySpace.of_isImmersion {S Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ S)
+    [AlgebraicGeometry.IsImmersion i] (hS : IsCatenarySpace S) : IsCatenarySpace Z :=
   CatenaryTopologicalSpace.isCatenary_of_homeomorph i.isEmbedding.toHomeomorph.symm
     (CatenaryTopologicalSpace.isCatenary_of_isLocallyClosed S hS (Set.range i)
       i.isLocallyClosed_range)
@@ -274,7 +276,7 @@ public theorem ringIsCatenary_of_isLocalization {R S : Type u} [CommRing R] [Com
   · exact catenaryOrder_of_ringIsCatenary hR
 
 /-- The local rings of a catenary scheme are catenary. -/
-private theorem stalk_isCatenary_of_isCatenarySpace {X : Scheme.{u}}
+private theorem stalk_isCatenary_of_isCatenarySpace {X : AlgebraicGeometry.Scheme.{u}}
     (hX : IrreducibleClosedsCodim.IsCatenarySpace X) (x : X) :
     Ring.IsCatenary (X.presheaf.stalk x) := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, _⟩ :=
@@ -289,7 +291,7 @@ private theorem stalk_isCatenary_of_isCatenarySpace {X : Scheme.{u}}
     (hAll ⟨U, hU⟩)
 
 /-- A scheme all of whose local rings are catenary is catenary. -/
-private theorem isCatenarySpace_of_stalk_isCatenary {X : Scheme.{u}}
+private theorem isCatenarySpace_of_stalk_isCatenary {X : AlgebraicGeometry.Scheme.{u}}
     (h : ∀ x : X, Ring.IsCatenary (X.presheaf.stalk x)) :
     IrreducibleClosedsCodim.IsCatenarySpace X := by
   refine ((isCatenarySpace_tfae X).out 1 3).mpr fun U =>
@@ -305,7 +307,7 @@ private theorem isCatenarySpace_of_stalk_isCatenary {X : Scheme.{u}}
 
 /-- A scheme is catenary if and only if each of its local rings is catenary. -/
 @[stacks 02J0]
-public theorem isCatenarySpace_iff_stalk_isCatenary (X : Scheme.{u}) :
+public theorem isCatenarySpace_iff_stalk_isCatenary (X : AlgebraicGeometry.Scheme.{u}) :
     IrreducibleClosedsCodim.IsCatenarySpace X ↔
       ∀ x : X, Ring.IsCatenary (X.presheaf.stalk x) :=
   ⟨stalk_isCatenary_of_isCatenarySpace, isCatenarySpace_of_stalk_isCatenary⟩
@@ -313,3 +315,4 @@ public theorem isCatenarySpace_iff_stalk_isCatenary (X : Scheme.{u}) :
 end AlgebraicGeometry
 
 end
+end Stacks

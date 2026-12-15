@@ -90,8 +90,8 @@ namespace Stacks.Sheaves.UniverseLift
 left exact sheafification. -/
 theorem largeAbSheafify {C : Type u} [SmallCategory C]
     (J : GrothendieckTopology C) : HasSheafify J AddCommGrpCat.{max u w} :=
-  have _ : EssentiallySmall.{max u w} C := essentiallySmall_lift.{w, u} C
-  GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{max u w, u, u} J
+  have _ : EssentiallySmall.{max u w} C := CategoryTheory.essentiallySmall_lift.{w, u} C
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{max u w, u, u} J
 
 attribute [local instance] largeAbSheafify
 

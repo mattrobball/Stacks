@@ -48,16 +48,16 @@ omit [IsDiscreteValuationRing R] in
 fraction field `K` and `C` a smooth proper curve over `K` with `K = H⁰(C, 𝒪_C)` and genus `g`. If
 `X` and `X'` are models of `C` which are stable families of genus `g` curves over `R`, there is at
 most one isomorphism of models `X ≅ X'`. -/
-theorem subsingleton_isModelHom_iso_of_isStableFamilyOfSchemesOfGenus (B : BigFppfSite.{u})
-    (hZ : B.Contains integerBase) (hR : B.Contains (Spec (.of R))) {C : Scheme.{u}}
-    (C_to_K : C ⟶ Spec (.of K)) [IsCurve K C_to_K] [Smooth C_to_K] [IsProper C_to_K]
-    [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ C_to_K.appTop)] (g : ℕ) (_hg : genus C_to_K = g)
+theorem subsingleton_isModelHom_iso_of_isStableFamilyOfSchemesOfGenus (B : AlgebraicGeometry.BigFppfSite.{u})
+    (hZ : B.Contains AlgebraicGeometry.integerBase) (hR : B.Contains (Spec (.of R))) {C : Scheme.{u}}
+    (C_to_K : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K C_to_K] [Smooth C_to_K] [IsProper C_to_K]
+    [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ C_to_K.appTop)] (g : ℕ) (_hg : AlgebraicGeometry.genus C_to_K = g)
     {X X' : Scheme.{u}} {p : X ⟶ Spec (.of R)} {p' : X' ⟶ Spec (.of R)}
-    {e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))}
-    {e' : C ≅ pullback p' (Spec.map (CommRingCat.ofHom (algebraMap R K)))}
+    {e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))}
+    {e' : C ≅ Limits.pullback p' (Spec.map (CommRingCat.ofHom (algebraMap R K)))}
     (hX : IsModel C_to_K p e) (_hX' : IsModel C_to_K p' e')
-    (_hst : IsStableFamilyOfSchemesOfGenus B hZ g p hR)
-    (hst' : IsStableFamilyOfSchemesOfGenus B hZ g p' hR) :
+    (_hst : AlgebraicGeometry.IsStableFamilyOfSchemesOfGenus B hZ g p hR)
+    (hst' : AlgebraicGeometry.IsStableFamilyOfSchemesOfGenus B hZ g p' hR) :
     {f : X ≅ X' | IsModelHom p p' e e' f.hom}.Subsingleton := by
   have : IsProper p' := hst'.isProper
   exact subsingleton_isModelHom_iso hX
@@ -76,39 +76,39 @@ theorem existsUnique_isModelHom_iso_of_specialFibre_of_isAdicComplete
     (h0A42 : ∀ (A : Type u) [CommRing A] (I : Ideal A) {X Y : Scheme.{u}} [IsNoetherianRing A]
       (_hcomplete : IsAdicComplete I A) (fX : X ⟶ Spec (.of A)) (fY : Y ⟶ Spec (.of A))
       [IsProper fX] [IsSeparated fY] [LocallyOfFiniteType fY] [QuasiCompact fY]
-      (g : ∀ n, adicBaseChange A I fX n ⟶ adicBaseChange A I fY n)
-      (_g_over : ∀ n, g n ≫ pullback.snd fY (adicThickeningι A I n) =
-        pullback.snd fX (adicThickeningι A I n))
-      (_g_compatible : ∀ n, adicBaseChangeSucc A I fX n ≫ g (n + 1) =
-        g n ≫ adicBaseChangeSucc A I fY n),
+      (g : ∀ n, AlgebraicGeometry.adicBaseChange A I fX n ⟶ AlgebraicGeometry.adicBaseChange A I fY n)
+      (_g_over : ∀ n, g n ≫ pullback.snd fY (AlgebraicGeometry.adicThickeningι A I n) =
+        pullback.snd fX (AlgebraicGeometry.adicThickeningι A I n))
+      (_g_compatible : ∀ n, AlgebraicGeometry.adicBaseChangeSucc A I fX n ≫ g (n + 1) =
+        g n ≫ AlgebraicGeometry.adicBaseChangeSucc A I fY n),
       ∃! algebraization : {h : X ⟶ Y // h ≫ fY = fX},
-        ∀ n, adicBaseChangeMap A I algebraization.val algebraization.property n = g n)
+        ∀ n, AlgebraicGeometry.adicBaseChangeMap A I algebraization.val algebraization.property n = g n)
     (hc : IsAdicComplete (maximalIdeal R) R)
     {V W X X' : Scheme.{u}} {v : V ⟶ Spec (.of K)} {pW : W ⟶ Spec (.of R)}
     {p : X ⟶ Spec (.of R)} {p' : X' ⟶ Spec (.of R)}
-    {eW : V ≅ pullback pW (genericPointInclusion R K)}
-    {e : V ≅ pullback p (genericPointInclusion R K)}
-    {e' : V ≅ pullback p' (genericPointInclusion R K)}
+    {eW : V ≅ Limits.pullback pW (genericPointInclusion R K)}
+    {e : V ≅ Limits.pullback p (genericPointInclusion R K)}
+    {e' : V ≅ Limits.pullback p' (genericPointInclusion R K)}
     (hW : IsModel v pW eW) (hX : IsModel v p e) (hX' : IsModel v p' e')
     [IsProper pW] [IsProper p] [IsProper p']
     {c : W ⟶ X} {c' : W ⟶ X'} (hcX : IsModelHom pW p eW e c) (hcX' : IsModelHom pW p' eW e' c')
-    (φ : pullback p (ContractionUniquenessComplete.closedPoint R) ≅
-      pullback p' (ContractionUniquenessComplete.closedPoint R))
+    (φ : Limits.pullback p (AlgebraicGeometry.ContractionUniquenessComplete.closedPoint R) ≅
+      Limits.pullback p' (AlgebraicGeometry.ContractionUniquenessComplete.closedPoint R))
     (hφ : φ.hom ≫ pullback.snd _ _ = pullback.snd _ _)
-    (hφc : ContractionUniquenessComplete.specialMap pW p c hcX.1 ≫ φ.hom =
-      ContractionUniquenessComplete.specialMap pW p' c' hcX'.1)
-    (h0 : IsIso (C := (pullback p (ContractionUniquenessComplete.closedPoint R)).Modules)
-      (Scheme.Modules.unitToPushforwardUnit
-        (ContractionUniquenessComplete.specialMap pW p c hcX.1)))
+    (hφc : AlgebraicGeometry.ContractionUniquenessComplete.specialMap pW p c hcX.1 ≫ φ.hom =
+      AlgebraicGeometry.ContractionUniquenessComplete.specialMap pW p' c' hcX'.1)
+    (h0 : IsIso (C := (Limits.pullback p (AlgebraicGeometry.ContractionUniquenessComplete.closedPoint R)).Modules)
+      (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit
+        (AlgebraicGeometry.ContractionUniquenessComplete.specialMap pW p c hcX.1)))
     (hR : IsZero (((Scheme.Modules.pushforward
-        (ContractionUniquenessComplete.specialMap pW p c hcX.1)).rightDerived 1).obj
+        (AlgebraicGeometry.ContractionUniquenessComplete.specialMap pW p c hcX.1)).rightDerived 1).obj
       (SheafOfModules.unit
-        (pullback pW (ContractionUniquenessComplete.closedPoint R)).ringCatSheaf))) :
+        (Limits.pullback pW (AlgebraicGeometry.ContractionUniquenessComplete.closedPoint R)).ringCatSheaf))) :
     ∃! f : X ≅ X', IsModelHom p p' e e' f.hom := by
   have : Flat pW := hW.1
   have : Flat p := hX.1
   have : Flat p' := hX'.1
-  obtain ⟨ψ, hψ, hcψ, -⟩ := exists_iso_comp_eq_of_specialFibre_of_isAdicComplete h0A42 hc pW p p'
+  obtain ⟨ψ, hψ, hcψ, -⟩ := AlgebraicGeometry.exists_iso_comp_eq_of_specialFibre_of_isAdicComplete h0A42 hc pW p p'
     c hcX.1 c' hcX'.1 φ hφ hφc h0 hR
   exact existsUnique_isModelHom_iso_of_comp_eq hX hcX hcX' ψ hψ hcψ
 
@@ -126,24 +126,24 @@ theorem existsUnique_isModelHom_iso_of_specialFibre_of_isAdicComplete_holds
     (hc : IsAdicComplete (maximalIdeal R) R)
     {V W X X' : Scheme.{u}} {v : V ⟶ Spec (.of K)} {pW : W ⟶ Spec (.of R)}
     {p : X ⟶ Spec (.of R)} {p' : X' ⟶ Spec (.of R)}
-    {eW : V ≅ pullback pW (genericPointInclusion R K)}
-    {e : V ≅ pullback p (genericPointInclusion R K)}
-    {e' : V ≅ pullback p' (genericPointInclusion R K)}
+    {eW : V ≅ Limits.pullback pW (genericPointInclusion R K)}
+    {e : V ≅ Limits.pullback p (genericPointInclusion R K)}
+    {e' : V ≅ Limits.pullback p' (genericPointInclusion R K)}
     (hW : IsModel v pW eW) (hX : IsModel v p e) (hX' : IsModel v p' e')
     [IsProper pW] [IsProper p] [IsProper p']
     {c : W ⟶ X} {c' : W ⟶ X'} (hcX : IsModelHom pW p eW e c) (hcX' : IsModelHom pW p' eW e' c')
-    (φ : pullback p (ContractionUniquenessComplete.closedPoint R) ≅
-      pullback p' (ContractionUniquenessComplete.closedPoint R))
+    (φ : Limits.pullback p (AlgebraicGeometry.ContractionUniquenessComplete.closedPoint R) ≅
+      Limits.pullback p' (AlgebraicGeometry.ContractionUniquenessComplete.closedPoint R))
     (hφ : φ.hom ≫ pullback.snd _ _ = pullback.snd _ _)
-    (hφc : ContractionUniquenessComplete.specialMap pW p c hcX.1 ≫ φ.hom =
-      ContractionUniquenessComplete.specialMap pW p' c' hcX'.1)
-    (h0 : IsIso (C := (pullback p (ContractionUniquenessComplete.closedPoint R)).Modules)
-      (Scheme.Modules.unitToPushforwardUnit
-        (ContractionUniquenessComplete.specialMap pW p c hcX.1)))
+    (hφc : AlgebraicGeometry.ContractionUniquenessComplete.specialMap pW p c hcX.1 ≫ φ.hom =
+      AlgebraicGeometry.ContractionUniquenessComplete.specialMap pW p' c' hcX'.1)
+    (h0 : IsIso (C := (Limits.pullback p (AlgebraicGeometry.ContractionUniquenessComplete.closedPoint R)).Modules)
+      (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit
+        (AlgebraicGeometry.ContractionUniquenessComplete.specialMap pW p c hcX.1)))
     (hR : IsZero (((Scheme.Modules.pushforward
-        (ContractionUniquenessComplete.specialMap pW p c hcX.1)).rightDerived 1).obj
+        (AlgebraicGeometry.ContractionUniquenessComplete.specialMap pW p c hcX.1)).rightDerived 1).obj
       (SheafOfModules.unit
-        (pullback pW (ContractionUniquenessComplete.closedPoint R)).ringCatSheaf))) :
+        (Limits.pullback pW (AlgebraicGeometry.ContractionUniquenessComplete.closedPoint R)).ringCatSheaf))) :
     ∃! f : X ≅ X', IsModelHom p p' e e' f.hom :=
   existsUnique_isModelHom_iso_of_specialFibre_of_isAdicComplete
     (@fun A _ I _ _ _ hcA fX fY _ _ _ _ g go gc =>

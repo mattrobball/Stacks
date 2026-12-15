@@ -57,9 +57,10 @@ composite; those are Stacks 03Y0 and Stacks 03Y1, so the two tags are recorded o
 * [Stacks Project, Tag 046H](https://stacks.math.columbia.edu/tag/046H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
@@ -175,11 +176,11 @@ theorem hasProperty_pullback_fst_of_isAlgebraicSpace
     (ha : IsRepresentableByAlgebraicSpaces B S hS a)
     (hP : HasProperty B S hS P a ha) :
     P (ObjectProperty.homMk (pullback.fst r a) :
-      (⟨pullback r a,
+      (⟨Limits.pullback r a,
           isAlgebraicSpace_pullback_of_isRepresentableByAlgebraicSpaces B S hS a r ha hX⟩ :
         AlgebraicSpaces B S hS) ⟶ (⟨X, hX⟩ : AlgebraicSpaces B S hS)) := by
   let XObj : AlgebraicSpaces B S hS := ⟨X, hX⟩
-  let A := pullback r a
+  let A := Limits.pullback r a
   let AObj : AlgebraicSpaces B S hS :=
     ⟨A, isAlgebraicSpace_pullback_of_isRepresentableByAlgebraicSpaces B S hS a r ha hX⟩
   let q : AObj ⟶ XObj := ObjectProperty.homMk (pullback.fst r a)
@@ -196,7 +197,7 @@ theorem hasProperty_pullback_fst_of_isAlgebraicSpace
     (P := P) (K := K) (f := q) (R := R) hR
   intro Z w _ hw
   obtain ⟨⟨⟩⟩ := hw
-  let T := pullback (f ≫ r) a
+  let T := Limits.pullback (f ≫ r) a
   let TObj : AlgebraicSpaces B S hS := ⟨T, ha V (f ≫ r)⟩
   let z : TObj ⟶ VObj := ObjectProperty.homMk (pullback.fst (f ≫ r) a)
   let sRaw : T ⟶ A := pullback.lift (pullback.fst (f ≫ r) a ≫ f) (pullback.snd (f ≫ r) a)
@@ -232,13 +233,13 @@ theorem hasProperty_comp (P : MorphismProperty (AlgebraicSpaces B S hS))
     HasProperty B S hS P (a ≫ b)
       (isRepresentableByAlgebraicSpaces_comp B S hS a b ha hb) := by
   intro U ξ
-  let X := pullback ξ b
+  let X := Limits.pullback ξ b
   let hX : IsAlgebraicSpace B S hS X := hb U ξ
   let XObj : AlgebraicSpaces B S hS := ⟨X, hX⟩
   let UObj : AlgebraicSpaces B S hS := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩
   let t : XObj ⟶ UObj := ObjectProperty.homMk (pullback.fst ξ b)
   let r : X ⟶ G := pullback.snd ξ b
-  let A := pullback r a
+  let A := Limits.pullback r a
   let AObj : AlgebraicSpaces B S hS :=
     ⟨A, isAlgebraicSpace_pullback_of_isRepresentableByAlgebraicSpaces B S hS a r ha hX⟩
   let q : AObj ⟶ XObj := ObjectProperty.homMk (pullback.fst r a)
@@ -272,14 +273,15 @@ lemma hasProperty_prod_map (P : MorphismProperty (AlgebraicSpaces B S hS))
         (IsPullback.of_prod_fst_with_id a₁ F₂) h₁)
       (isRepresentableByAlgebraicSpaces_of_isPullback B S hS
         prod.snd (prod.map (𝟙 G₁) a₂) a₂ prod.snd
-        (IsPullback.of_prod_snd_with_id a₂ G₁) h₂)
+        (CategoryTheory.IsPullback.of_prod_snd_with_id a₂ G₁) h₂)
       (hasProperty_of_isPullback B S hS P
         prod.fst (prod.map a₁ (𝟙 F₂)) a₁ prod.fst
         (IsPullback.of_prod_fst_with_id a₁ F₂) h₁ ha₁)
       (hasProperty_of_isPullback B S hS P
         prod.snd (prod.map (𝟙 G₁) a₂) a₂ prod.snd
-        (IsPullback.of_prod_snd_with_id a₂ G₁) h₂ ha₂))
+        (CategoryTheory.IsPullback.of_prod_snd_with_id a₂ G₁) h₂ ha₂))
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

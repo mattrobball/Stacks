@@ -64,9 +64,10 @@ functors which holds at arbitrary universes and for sheaves valued in any catego
 * [Stacks Project, Tag 04J0](https://stacks.math.columbia.edu/tag/04J0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w uX vX uY vY u
 
@@ -129,7 +130,7 @@ hypothesis of `AlgebraicGeometry.RingedSite.HomGeneral.localized` on the range w
 `AlgebraicGeometry.RingedSite.Hom` is defined. -/
 theorem isMorphismOfSites_overPost :
     IsMorphismOfSites.{u} (Over.post (X := V) f.u) (Y.J.over V) (X.J.over (f.u.obj V)) :=
-  (Functor.isMorphismOfSites_overPost_of_isMorphismOfSites Y.J X.J f.u V
+  (CategoryTheory.Functor.isMorphismOfSites_overPost_of_isMorphismOfSites Y.J X.J f.u V
     f.isMorphismOfSites).toIsMorphismOfSites
 
 /-- **The localization at independent universes extends the localization of Stacks 04J0.**  The
@@ -146,3 +147,4 @@ end Hom
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -55,16 +55,16 @@ public theorem fromSpecResidueField_comp_eq_iff (x : X)
     (σ : X.residueField x ⟶ CommRingCat.of K) :
     (Spec.map σ ≫ X.fromSpecResidueField x) ≫ f =
         Spec.map (CommRingCat.ofHom (algebraMap k K)) ↔
-      fieldToResidue f x ≫ σ = CommRingCat.ofHom (algebraMap k K) := by
+      AlgebraicGeometry.fieldToResidue f x ≫ σ = CommRingCat.ofHom (algebraMap k K) := by
   have key : (Spec.map σ ≫ X.fromSpecResidueField x) ≫ f =
-      Spec.map (fieldToResidue f x ≫ σ) := by
+      Spec.map (AlgebraicGeometry.fieldToResidue f x ≫ σ) := by
     let : Field ↑(CommRingCat.of k) := inferInstanceAs (Field k)
     let : (f x).asIdeal.IsPrime := (f x).isPrime
     rw [Category.assoc, ← Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField,
       ← Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField, ← Category.assoc,
       ← Spec.map_comp, ← Category.assoc, ← Spec.map_comp, ← Spec.map_comp]
     congr 1
-    rw [fieldToResidue_eq_specGammaResidue_comp_residueFieldMap f x,
+    rw [AlgebraicGeometry.fieldToResidue_eq_specGammaResidue_comp_residueFieldMap f x,
       ← Scheme.Spec.algebraMap_residueFieldIso_inv]
     simp only [Category.assoc]
   rw [key, Spec.map_inj]
@@ -72,14 +72,14 @@ public theorem fromSpecResidueField_comp_eq_iff (x : X)
 /-- The `k`-embeddings `κ(x) → K` of the residue field at `x`, as morphisms of rings under `k`. -/
 public def residueEmbeddings (x : X) : Type u :=
   { σ : X.residueField x ⟶ CommRingCat.of K //
-      fieldToResidue f x ≫ σ = CommRingCat.ofHom (algebraMap k K) }
+      AlgebraicGeometry.fieldToResidue f x ≫ σ = CommRingCat.ofHom (algebraMap k K) }
 
 /-- A morphism `σ : κ(x) ⟶ K` under `k` is a `k`-algebra map, `κ(x)` being a `k`-algebra
 through the structure morphism. -/
 def residueEmbeddingsEquivAlgHom (x : X) :
-    letI : Algebra k (X.residueField x) := (fieldToResidue f x).hom.toAlgebra
+    letI : Algebra k (X.residueField x) := (AlgebraicGeometry.fieldToResidue f x).hom.toAlgebra
     residueEmbeddings f K x ≃ (X.residueField x →ₐ[k] K) :=
-  let : Algebra k (X.residueField x) := (fieldToResidue f x).hom.toAlgebra
+  let : Algebra k (X.residueField x) := (AlgebraicGeometry.fieldToResidue f x).hom.toAlgebra
   { toFun := fun σ =>
       { toRingHom := σ.val.hom
         commutes' := fun r => by
@@ -98,7 +98,7 @@ public def fieldValuedPointsEquiv :
     fieldValuedPoints f K ≃ Σ x : X, residueEmbeddings f K x :=
   ((Scheme.SpecToEquivOfField K X).subtypeEquiv
       (q := fun a : Σ x : X, X.residueField x ⟶ CommRingCat.of K =>
-        fieldToResidue f a.1 ≫ a.2 = CommRingCat.ofHom (algebraMap k K))
+        AlgebraicGeometry.fieldToResidue f a.1 ≫ a.2 = CommRingCat.ofHom (algebraMap k K))
       fun g => by
         conv_lhs => rw [← (Scheme.SpecToEquivOfField K X).symm_apply_apply g]
         exact fromSpecResidueField_comp_eq_iff f K _ _).trans
@@ -118,7 +118,7 @@ variable [Finite K]
 public theorem natCard_residueEmbeddings (x : X) :
     Nat.card (residueEmbeddings f K x) =
       if residueDegree f x ∣ Module.finrank k K then residueDegree f x else 0 := by
-  let : Algebra k (X.residueField x) := (fieldToResidue f x).hom.toAlgebra
+  let : Algebra k (X.residueField x) := (AlgebraicGeometry.fieldToResidue f x).hom.toAlgebra
   rw [Nat.card_congr (residueEmbeddingsEquivAlgHom f K x)]
   change _ = if Module.finrank k (X.residueField x) ∣ Module.finrank k K then
     Module.finrank k (X.residueField x) else 0
@@ -141,17 +141,17 @@ closed point, of residue degree dividing `[K : k]`. -/
 public theorem isClosed_and_dvd_of_residueEmbeddings [LocallyOfFiniteType f] (x : X)
     (σ : residueEmbeddings f K x) :
     IsClosed ({x} : Set X) ∧ residueDegree f x ∣ Module.finrank k K := by
-  let : Algebra k (X.residueField x) := (fieldToResidue f x).hom.toAlgebra
+  let : Algebra k (X.residueField x) := (AlgebraicGeometry.fieldToResidue f x).hom.toAlgebra
   have hdvd : residueDegree f x ∣ Module.finrank k K :=
     FiniteField.nonempty_algHom_iff_finrank_dvd.1 ⟨residueEmbeddingsEquivAlgHom f K x σ⟩
   refine ⟨?_, hdvd⟩
   have hfin : Module.Finite k (X.residueField x) :=
     Module.finite_of_finrank_pos
       (Nat.pos_of_ne_zero (residueDegree_ne_zero_of_dvd_finrank f K hdvd))
-  refine isClosed_singleton_of_module_finite_residueField f x ?_
+  refine AlgebraicGeometry.isClosed_singleton_of_module_finite_residueField f x ?_
   have hbridge : (Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ f.appTop ≫ X.Γevaluation x =
-      fieldToResidue f x := by
-    simp only [fieldToResidue, fieldToStalk, Scheme.Γevaluation, Scheme.evaluation,
+      AlgebraicGeometry.fieldToResidue f x := by
+    simp only [AlgebraicGeometry.fieldToResidue, AlgebraicGeometry.fieldToStalk, Scheme.Γevaluation, Scheme.evaluation,
       Category.assoc]
   rw [hbridge]
   exact hfin

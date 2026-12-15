@@ -634,7 +634,7 @@ private lemma stepGraphTransition_comp_stepGraph [IsGrothendieckAbelian.{w'} A]
   apply biprod.hom_ext
   · rw [Category.assoc, stepGraph_fst, ← Category.assoc,
       stepGraphTransition_fst, Category.assoc, ← R.functor.map_comp,
-      K.filtration.diagram_map_comp_ι_app]
+      (CategoryTheory.Filtration.diagram_map_comp_ι_app K.filtration)]
     exact (stepGraph_fst K R p').symm
   · apply Pi.hom_ext
     intro q
@@ -739,7 +739,7 @@ private lemma stepData_correction_le [IsGrothendieckAbelian.{w'} A]
       R.inclusion.app (K.filtration.obj (op p)) ≫
         R.functor.map (K.filtration.diagram.map (opHomOfLE h)) ≫
           (stepData K R q).t := by
-  rw [← K.filtration.diagram_map_comp_ι_app (opHomOfLE h)]
+  rw [← (CategoryTheory.Filtration.diagram_map_comp_ι_app K.filtration (opHomOfLE h))]
   simp only [Category.assoc, stepData_correction K R q]
   have hn := R.inclusion.naturality (K.filtration.diagram.map (opHomOfLE h))
   simpa only [Functor.id_map, Functor.const_obj_obj, Category.assoc] using

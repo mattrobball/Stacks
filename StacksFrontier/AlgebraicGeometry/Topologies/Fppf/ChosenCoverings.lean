@@ -49,11 +49,13 @@ Grothendieck topology each generates.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSite
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u})
 
@@ -134,9 +136,9 @@ abbrev syntomicTopology : GrothendieckTopology B.Schemes :=
 /-- A Zariski covering family of `Sch_κ` is an fppf covering family. -/
 theorem isFppfCovering_of_isZariskiCovering {E : Covering B.Schemes}
     (hE : IsZariskiCovering E) : IsFppfCovering (κ := B.cutoff) E := by
-  change E.2.presieve₀ ∈ Scheme.fppfPrecoverage.comap B.inclusion E.1
+  change E.2.presieve₀ ∈ AlgebraicGeometry.Scheme.fppfPrecoverage.comap B.inclusion E.1
   rw [Precoverage.mem_comap_iff, ← PreZeroHypercover.presieve₀_map]
-  exact Scheme.zariskiPrecoverage_le_fppfPrecoverage _ hE
+  exact AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fppfPrecoverage _ hE
 
 /-- Every Zariski covering family of `Sch_κ` is combinatorially equivalent to a chosen Zariski
 covering family. -/
@@ -151,10 +153,10 @@ theorem zariskiCovering_has_representative (E : Covering B.Schemes)
   obtain ⟨W, F'⟩ := E'
   obtain ⟨hobj, hce⟩ := hcomb
   cases hobj
-  change (F'.map B.inclusion).presieve₀ ∈ Scheme.zariskiPretopology U.obj
-  change (F.map B.inclusion).presieve₀ ∈ Scheme.zariskiPretopology U.obj at hE
+  change (F'.map B.inclusion).presieve₀ ∈ AlgebraicGeometry.Scheme.zariskiPretopology U.obj
+  change (F.map B.inclusion).presieve₀ ∈ AlgebraicGeometry.Scheme.zariskiPretopology U.obj at hE
   rw [PreZeroHypercover.presieve₀_map] at hE ⊢
-  rwa [← PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hce]
+  rwa [← CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hce]
 
 /-! ### The projections of the four sub-collections -/
 
@@ -191,3 +193,4 @@ theorem syntomicCovering_of_syntomicCovering {E : Covering B.Schemes}
     (hE : B.syntomicCovering E) : SyntomicCovering B.cutoff E := hE.2
 
 end AlgebraicGeometry.BigFppfSite
+end Stacks

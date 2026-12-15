@@ -56,9 +56,10 @@ presentation with a lift, by comparing both with the fibre product of the two pr
 * [Stacks Project, Tag 08TY](https://stacks.math.columbia.edu/tag/08TY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.Differentials (underlyingRingSheaf)
 open Stacks.Sites.FreeAlgebra
 open Stacks.SheafOfModules (presentation presentationConormalSequence naiveCotangentComplex
@@ -75,12 +76,12 @@ variable {C : Type u} [SmallCategory C] {J : GrothendieckTopology C}
   [(forget CommRingCat.{u}).ReflectsIsomorphisms]
   {A O : Sheaf J CommRingCat.{u}} {a : A ⟶ O}
   [HasDerivedCategory.{t} (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O))]
-  {M N : SheafOfModules.{u} (underlyingRingSheaf O)}
+  {M N : SheafOfModules.{u} (Sheaves.Differentials.underlyingRingSheaf O)}
 
 variable (a) in
 /-- The target `Ext¹(NL_{𝒪/𝒜}, ℳ) = Hom(NL_{𝒪/𝒜}, ℳ[1])` of the class of an extension by `ℳ`,
 in the derived category of `𝒪`-modules. -/
-abbrev ExtOne (M : SheafOfModules.{u} (underlyingRingSheaf O)) : Type _ :=
+abbrev ExtOne (M : SheafOfModules.{u} (Sheaves.Differentials.underlyingRingSheaf O)) : Type _ :=
   DerivedCategory.Q.obj (naiveCotangentComplex.{u, u, u, u} J A O a) ⟶
     ((DerivedCategory.singleFunctor
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O)) 0).obj
@@ -256,7 +257,7 @@ The source takes `𝒜 = f⁻¹𝒪_ℬ` for a morphism of ringed topoi `f`; onl
 `f⁻¹𝒪_ℬ ⟶ 𝒪` enters, and the statement here is for any morphism `a : 𝒜 ⟶ 𝒪` of sheaves of
 commutative rings on a small site. -/
 noncomputable def extClassEquiv :
-    Quotient (isIsomorphicSetoid (AlgebraExtension a M)) ≃ ExtOne a M :=
+    _root_.Quotient (isIsomorphicSetoid (AlgebraExtension a M)) ≃ ExtOne a M :=
   Equiv.ofBijective
     (Quotient.lift extClass fun _ _ ⟨e⟩ => extClass_eq_of_iso e)
     ⟨fun P Q h => by
@@ -307,3 +308,4 @@ end Scalars
 end Deformation.AlgebraExtension
 
 end
+end Stacks

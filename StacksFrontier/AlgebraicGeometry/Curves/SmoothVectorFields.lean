@@ -83,17 +83,17 @@ instance instZero : Zero (SheafDerivationOf g) :=
 /-- **The morphism `θ : Ω_{X/k} ⟶ 𝒪_X` attached to a vector field `D`**, the unique one with
 `D = θ ∘ d` for the universal derivation `d : 𝒪_X ⟶ Ω_{X/k}`. -/
 def differentialsHom (D : SheafDerivationOf g) :
-    Scheme.Hom.relativeDifferentials g ⟶ Stacks.UnitStalk.unitModule X :=
-  (Scheme.Hom.existsUnique_hom_relativeDifferentials g _ D).exists.choose
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentials g ⟶ Stacks.UnitStalk.unitModule X :=
+  (AlgebraicGeometry.Scheme.Hom.existsUnique_hom_relativeDifferentials g _ D).exists.choose
 
 /-- `D = θ ∘ d`. -/
 theorem postcomp_differentialsHom (D : SheafDerivationOf g) :
-    (Scheme.Hom.universalRelativeDerivation g).postcomp D.differentialsHom.val = D :=
-  (Scheme.Hom.existsUnique_hom_relativeDifferentials g _ D).exists.choose_spec
+    (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation g).postcomp D.differentialsHom.val = D :=
+  (AlgebraicGeometry.Scheme.Hom.existsUnique_hom_relativeDifferentials g _ D).exists.choose_spec
 
 /-- `θ (d a) = D a` on local sections. -/
 theorem differentialsHom_app_d (D : SheafDerivationOf g) (U : X.Opens) (a : Γ(X, U)) :
-    D.differentialsHom.app U ((Scheme.Hom.universalRelativeDerivation g).d (X := op U) a) =
+    D.differentialsHom.app U ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation g).d (X := op U) a) =
       D.onSections a :=
   PresheafOfModulesOfCommRing.Derivation.congr_d D.postcomp_differentialsHom a
 
@@ -109,8 +109,8 @@ theorem differentialsHom_ne_zero {D : SheafDerivationOf g} (hD : D ≠ 0) :
 theorem mapFun_differentialsHom_germ (D : SheafDerivationOf g) (x : X) (U : X.Opens)
     (hxU : x ∈ U) (a : Γ(X, U)) :
     mapFun D.differentialsHom x
-        ((Scheme.Modules.presheaf (Scheme.Hom.relativeDifferentials g)).germ U x hxU
-          ((Scheme.Hom.universalRelativeDerivation g).d (X := op U) a)) =
+        ((Scheme.Modules.presheaf (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g)).germ U x hxU
+          ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation g).d (X := op U) a)) =
       Stacks.UnitStalk.unitStalkLinearEquiv X x
         ((X.presheaf.germ U x hxU).hom (D.onSections a)) := by
   refine (mapFun_germ D.differentialsHom x U hxU _).trans ?_
@@ -128,8 +128,8 @@ theorem fixes_of_not_surjective (D : SheafDerivationOf g) (x : X) (hx : IsClosed
   apply h
   intro b
   obtain ⟨r, rfl⟩ := (Stacks.UnitStalk.unitStalkLinearEquiv X x).surjective b
-  refine ⟨(r * ↑c⁻¹) • (Scheme.Modules.presheaf (Scheme.Hom.relativeDifferentials g)).germ
-    (V : X.Opens) x hxV ((Scheme.Hom.universalRelativeDerivation g).d (X := op (V : X.Opens)) s),
+  refine ⟨(r * ↑c⁻¹) • (Scheme.Modules.presheaf (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g)).germ
+    (V : X.Opens) x hxV ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation g).d (X := op (V : X.Opens)) s),
     ?_⟩
   rw [mapFun_smul, mapFun_differentialsHom_germ, ← map_smul, ← hc, smul_eq_mul, mul_assoc,
     Units.inv_mul, mul_one]
@@ -148,7 +148,7 @@ theorem germ_onSections_mem_maximalIdeal_of_fixes [IsAlgClosed k] [LocallyOfFini
   have hVU' : V ≤ U := hVU
   let : Algebra k (X.residueField x) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ X.Γevaluation x).hom.toAlgebra
-  obtain ⟨c, hc⟩ := (bijective_algebraMap_residueField_of_isClosed g x hx).2
+  obtain ⟨c, hc⟩ := (AlgebraicGeometry.bijective_algebraMap_residueField_of_isClosed g x hx).2
     (X.evaluation U x hxU a)
   let b : Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom c
   let res : Γ(X, U) ⟶ Γ(X, V) := X.presheaf.map (homOfLE hVU').op
@@ -180,11 +180,11 @@ theorem not_surjective_of_fixes [IsAlgClosed k] [LocallyOfFiniteType g]
     ¬ Function.Surjective (mapFun D.differentialsHom x) := by
   let : Algebra k (X.presheaf.stalk x) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ X.presheaf.germ ⊤ x trivial).hom.toAlgebra
-  obtain ⟨E, hE⟩ := exists_relativeDifferentialStalk_kaehlerEquiv g x
+  obtain ⟨E, hE⟩ := AlgebraicGeometry.exists_relativeDifferentialStalk_kaehlerEquiv g x
   let ψ : TopCat.Presheaf.stalk (C := Ab.{u})
-      (Scheme.Modules.presheaf (Scheme.Hom.relativeDifferentials g)) x →ₗ[X.presheaf.stalk x]
+      (Scheme.Modules.presheaf (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g)) x →ₗ[X.presheaf.stalk x]
       X.presheaf.stalk x :=
-    (Stacks.UnitStalk.unitStalkLinearEquiv X x).symm.toLinearMap ∘ₗ map D.differentialsHom x
+    (Stacks.UnitStalk.unitStalkLinearEquiv X x).symm.toLinearMap ∘ₗ ModuleStalk.map D.differentialsHom x
   have hψ : ∀ ω, ψ ω ∈ maximalIdeal (X.presheaf.stalk x) := by
     have htop : Submodule.span (X.presheaf.stalk x)
         (Set.range (KaehlerDifferential.D k (X.presheaf.stalk x))) ≤
@@ -193,8 +193,8 @@ theorem not_surjective_of_fixes [IsAlgClosed k] [LocallyOfFiniteType g]
       rintro _ ⟨r, rfl⟩
       obtain ⟨U, hxU, a, rfl⟩ := TopCat.Presheaf.exists_germ_eq X.presheaf r
       rw [SetLike.mem_coe, Submodule.mem_comap, ← hE U hxU a]
-      have key : ψ (((Scheme.Modules.presheaf (Scheme.Hom.relativeDifferentials g)).germ U x
-          hxU).hom ((Scheme.Hom.universalRelativeDerivation g).d (X := op U) a)) ∈
+      have key : ψ (((Scheme.Modules.presheaf (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g)).germ U x
+          hxU).hom ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation g).d (X := op U) a)) ∈
           maximalIdeal (X.presheaf.stalk x) := by
         change (Stacks.UnitStalk.unitStalkLinearEquiv X x).symm (mapFun D.differentialsHom x _) ∈ _
         rw [mapFun_differentialsHom_germ, LinearEquiv.symm_apply_apply]
@@ -218,7 +218,7 @@ algebraically closed field: at such a point the stalk of `θ` is not surjective.
 theorem mem_supp_cokernel_of_fixes [IsAlgClosed k] [LocallyOfFiniteType g]
     (D : SheafDerivationOf g) (x : X) (hx : IsClosed ({x} : Set X)) (hfix : D.Fixes x hx) :
     x ∈ SheafOfModules.supp (cokernel D.differentialsHom) :=
-  (mem_supp_cokernel_iff_not_surjective _ x).mpr (not_surjective_of_fixes D x hx hfix)
+  (AlgebraicGeometry.mem_supp_cokernel_iff_not_surjective _ x).mpr (not_surjective_of_fixes D x hx hfix)
 
 /-! ### Restriction along an open immersion -/
 
@@ -356,7 +356,7 @@ variable (g)
 
 /-- **A smooth curve over a field is smooth of relative dimension one**: its fibre over the
 unique point of `Spec k` is the whole curve, of dimension one at every point. -/
-theorem smoothOfRelativeDimension_one_of_isCurve [IsCurve k g] [Smooth g] :
+theorem smoothOfRelativeDimension_one_of_isCurve [AlgebraicGeometry.IsCurve k g] [Smooth g] :
     SmoothOfRelativeDimension 1 g := by
   refine Stacks.Smooth.smoothOfRelativeDimension_of_fiberDimensionAt_eq g 1 fun x => ?_
   have heq : (g ⁻¹' {g x}) = (Set.univ : Set X) :=
@@ -365,35 +365,35 @@ theorem smoothOfRelativeDimension_one_of_isCurve [IsCurve k g] [Smooth g] :
     (g.fiberHomeo (g x)).trans ((Homeomorph.setCongr heq).trans (Homeomorph.Set.univ X))
   rw [topologicalKrullDimAt_eq_of_homeomorph e,
     ← AlgebraicGeometry.topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k X g]
-  exact_mod_cast IsCurve.topologicalKrullDim_eq_one g
+  exact_mod_cast AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one g
 
 /-- **The sheaf of differentials of a smooth curve is invertible.** -/
-instance isInvertible_relativeDifferentials_of_isCurve [IsCurve k g] [Smooth g] :
+instance isInvertible_relativeDifferentials_of_isCurve [AlgebraicGeometry.IsCurve k g] [Smooth g] :
     SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
-      (Scheme.Hom.relativeDifferentials g) :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g) :=
   haveI := smoothOfRelativeDimension_one_of_isCurve g
   Stacks.ModuleDescent.isInvertible_of_isFiniteLocallyFreeOfRank_one X _
-    (Scheme.Hom.isFiniteLocallyFreeOfRank_one_relativeDifferentials g)
+    (AlgebraicGeometry.Scheme.Hom.isFiniteLocallyFreeOfRank_one_relativeDifferentials g)
 
 /-- A curve has dimension at most one. -/
-theorem topologicalKrullDim_le_one_of_isCurve [IsCurve k g] : topologicalKrullDim X ≤ 1 :=
-  (IsCurve.topologicalKrullDim_eq_one g).le
+theorem topologicalKrullDim_le_one_of_isCurve [AlgebraicGeometry.IsCurve k g] : topologicalKrullDim X ≤ 1 :=
+  (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one g).le
 
 /-- **The normalization of a curve over an algebraically closed field is a smooth curve**: it is
 a normal curve, hence regular, and regular schemes of finite type over a perfect field are
 smooth. -/
 @[ega "II 7.4.6" "partial"]
-theorem smooth_normalizationOverField_of_isCurve [IsAlgClosed k] [IsCurve k g] :
-    Smooth (normalizationOverField k g ≫ g) := by
-  have hC := isCurve_normalizationOverField_comp k g
-  have : LocallyOfFiniteType (normalizationOverField k g ≫ g) := hC.toLocallyOfFiniteType
-  have : IsLocallyNoetherian (normalizationSchemeOverField k g) :=
-    LocallyOfFiniteType.isLocallyNoetherian (normalizationOverField k g ≫ g)
-  have : IsNormal (normalizationSchemeOverField k g) :=
-    Scheme.isNormal_normalizationScheme X (finite_irreducibleComponents_of_locallyOfFiniteType k g)
-  exact smooth_of_isRegular_over_perfectField _
-    (isRegular_of_isNormal_of_topologicalKrullDim_le_one _
-      (topologicalKrullDim_le_one_of_isCurve (normalizationOverField k g ≫ g)))
+theorem smooth_normalizationOverField_of_isCurve [IsAlgClosed k] [AlgebraicGeometry.IsCurve k g] :
+    Smooth (AlgebraicGeometry.normalizationOverField k g ≫ g) := by
+  have hC := AlgebraicGeometry.isCurve_normalizationOverField_comp k g
+  have : LocallyOfFiniteType (AlgebraicGeometry.normalizationOverField k g ≫ g) := hC.toLocallyOfFiniteType
+  have : IsLocallyNoetherian (AlgebraicGeometry.normalizationSchemeOverField k g) :=
+    LocallyOfFiniteType.isLocallyNoetherian (AlgebraicGeometry.normalizationOverField k g ≫ g)
+  have : AlgebraicGeometry.IsNormal (AlgebraicGeometry.normalizationSchemeOverField k g) :=
+    AlgebraicGeometry.Scheme.isNormal_normalizationScheme X (AlgebraicGeometry.finite_irreducibleComponents_of_locallyOfFiniteType k g)
+  exact AlgebraicGeometry.smooth_of_isRegular_over_perfectField _
+    (AlgebraicGeometry.isRegular_of_isNormal_of_topologicalKrullDim_le_one _
+      (topologicalKrullDim_le_one_of_isCurve (AlgebraicGeometry.normalizationOverField k g ≫ g)))
 
 variable {g}
 
@@ -401,14 +401,14 @@ variable {g}
 most `-deg(Ω_{X/k})` closed points**, and in particular `deg(Ω_{X/k}) ≤ 0`. The fixed points lie
 in the support of the cokernel of `θ : Ω_{X/k} ⟶ 𝒪_X`, which has at most `-deg(Ω_{X/k})` points
 (`AlgebraicGeometry.encard_supp_cokernel_toUnit_le`). -/
-theorem SheafDerivationOf.encard_setOf_fixes_le [IsAlgClosed k] [IsCurve k g] [Smooth g]
+theorem SheafDerivationOf.encard_setOf_fixes_le [IsAlgClosed k] [AlgebraicGeometry.IsCurve k g] [Smooth g]
     [IsProper g] (D : SheafDerivationOf g) (hD : D ≠ 0) :
-    0 ≤ -invertibleCurveDegree k g (topologicalKrullDim_le_one_of_isCurve g)
-        (Scheme.Hom.relativeDifferentials g) ∧
+    0 ≤ -AlgebraicGeometry.invertibleCurveDegree k g (topologicalKrullDim_le_one_of_isCurve g)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g) ∧
       {x : X | ∃ hx : IsClosed ({x} : Set X), D.Fixes x hx}.encard ≤
-        ((-invertibleCurveDegree k g (topologicalKrullDim_le_one_of_isCurve g)
-          (Scheme.Hom.relativeDifferentials g)).toNat : ℕ∞) := by
-  obtain ⟨h0, h1⟩ := encard_supp_cokernel_toUnit_le k g (topologicalKrullDim_le_one_of_isCurve g)
+        ((-AlgebraicGeometry.invertibleCurveDegree k g (topologicalKrullDim_le_one_of_isCurve g)
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g)).toNat : ℕ∞) := by
+  obtain ⟨h0, h1⟩ := AlgebraicGeometry.encard_supp_cokernel_toUnit_le k g (topologicalKrullDim_le_one_of_isCurve g)
     D.differentialsHom (SheafDerivationOf.differentialsHom_ne_zero hD)
   exact ⟨h0, le_trans (Set.encard_le_encard fun x ⟨hcl, hfix⟩ =>
     D.mem_supp_cokernel_of_fixes x hcl hfix) h1⟩

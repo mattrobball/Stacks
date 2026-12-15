@@ -17,6 +17,7 @@ public import StacksFrontier.Homology.TorAmplitude.FaithfullyFlat
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.Homology.TorAmplitude.ProjResKFlat
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -56,7 +57,7 @@ identifies the two termwise complexes.
 * [The Stacks Project, Tag 0H82](https://stacks.math.columbia.edu/tag/0H82)
 -/
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -213,7 +214,7 @@ open CochainComplex.DerivedTensor in
 /-- Tensoring on the right with a K-flat complex and totalizing preserves
 quasi-isomorphisms of cochain complexes; the cochain-level form of Stacks 06Y0. -/
 private lemma quasiIso_trightCochain_map {R : Type u} [CommRing R]
-    (G : CochainComplex (ModuleCat.{u} R) ℤ) (hG : G.KFlat)
+    (G : CochainComplex (ModuleCat.{u} R) ℤ) (hG : (Stacks.CochainComplex.KFlat G))
     {A B : CochainComplex (ModuleCat.{u} R) ℤ} (f : A ⟶ B) [QuasiIso f] :
     QuasiIso ((TrightCochain G).map f) := by
   have hf : HomotopyCategory.quasiIso (ModuleCat.{u} R) (ComplexShape.up ℤ)
@@ -257,7 +258,7 @@ private lemma derivedTensor_single_iso_projRes {R : Type u} [CommRing R]
           (P ⊗ StacksDraft.TorAmplitude.FaithfullyFlat.projResComplex N)) := by
   obtain ⟨F, g, hF, -, hg, -⟩ := CochainComplex.KFlat.exists_kFlat_resolution.{u, u} P
   have hgi : QuasiIso g := hg
-  have hFflat : F.KFlat := hF
+  have hFflat : (Stacks.CochainComplex.KFlat F) := hF
   let eQ : DerivedCategory.Q.obj F ≅ DerivedCategory.Q.obj P := asIso (DerivedCategory.Q.map g)
   have := quasiIso_trightCochain_map
     (StacksDraft.TorAmplitude.FaithfullyFlat.projResComplex N)
@@ -299,7 +300,7 @@ private lemma isLE_derivedTensor_single {R : Type u} [CommRing R]
 /-- For a K-flat representative `P` of `K`, the derived tensor product of `K` with a module `N`
 is computed by tensoring `P` termwise with `N`. -/
 private lemma derivedTensor_single_iso_termwise {R : Type u} [CommRing R]
-    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat)
+    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P))
     (K : CochainComplex.DerivedTensor.DObj R) (e : DerivedCategory.Q.obj P ≅ K)
     (N : ModuleCat.{u} R) :
     Nonempty
@@ -510,7 +511,7 @@ complex along `R → R / I` is again K-flat. Since derived tensoring with a modu
 `t`-exact, the vanishing over `R / I` propagates to every `R / I`-module. -/
 
 private lemma isZero_homology_termwiseTensor_of_isTorsionBySet {R : Type u} [CommRing R]
-    (I : Ideal R) (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat) (b : ℤ)
+    (I : Ideal R) (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) (b : ℤ)
     (hI : ∀ i : ℤ, b < i →
       IsZero ((((tensorLeft (ModuleCat.of R (R ⧸ I))).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj P).homology i))
@@ -519,7 +520,7 @@ private lemma isZero_homology_termwiseTensor_of_isTorsionBySet {R : Type u} [Com
       IsZero ((((tensorLeft M).mapHomologicalComplex (ComplexShape.up ℤ)).obj P).homology i) := by
   let := hM.module
   let C := (CochainComplex.extendScalars (algebraMap R (R ⧸ I))).obj P
-  have hC : C.KFlat := kFlat_baseChange (algebraMap R (R ⧸ I)) P hP
+  have hC : (Stacks.CochainComplex.KFlat C) := kFlat_baseChange (algebraMap R (R ⧸ I)) P hP
   have hCLE : (DerivedCategory.Q.obj C).IsLE b := by
     rw [isLE_Q_obj_iff]
     intro i hi
@@ -616,7 +617,7 @@ private lemma isLE_derivedTensor_single_of_isIPowerTorsion {R : Type u} [CommRin
   obtain ⟨P, f, hP, hflat, hf, -⟩ :=
     CochainComplex.KFlat.exists_kFlat_resolution.{u, u} (DerivedCategory.Q.objPreimage K)
   have hfi : QuasiIso f := hf
-  have hPK : P.KFlat := hP
+  have hPK : (Stacks.CochainComplex.KFlat P) := hP
   have : IsIso (DerivedCategory.Q.map f) := (DerivedCategory.isIso_Q_map_iff_quasiIso _ f).2 hfi
   let eP : DerivedCategory.Q.obj P ≅ K :=
     asIso (DerivedCategory.Q.map f) ≪≫ DerivedCategory.Q.objObjPreimageIso K
@@ -721,3 +722,4 @@ public theorem positive_homology_derivedTensorProduct_isZero_of_mod_ideal
 end StacksDraft.PowerTorsionVanishing
 
 end
+end Stacks

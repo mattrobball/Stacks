@@ -72,17 +72,20 @@ universes.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 namespace Comma
+open scoped _root_.CategoryTheory.Comma
 
 universe v vb v₁ u₁ u₂ u₃ u₄ u₅
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒟 : Type u₂} [Category.{vb} 𝒟]
-  {𝒮 : Type u₃} [Category.{v} 𝒮]
-  {J : GrothendieckTopology 𝒞} {K : GrothendieckTopology 𝒟}
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒟 : Type u₂} [CategoryTheory.Category.{vb} 𝒟]
+  {𝒮 : Type u₃} [CategoryTheory.Category.{v} 𝒮]
+  {J : CategoryTheory.GrothendieckTopology 𝒞} {K : CategoryTheory.GrothendieckTopology 𝒟}
 
 section Fibered
 
@@ -113,13 +116,13 @@ maps of morphism presheaves, and local essential surjectivity on fibres. Relativ
 `f⁻¹𝒮` is `q`. -/
 @[stacks 04WJ]
 def pullbackStack (p : 𝒮 ⥤ 𝒞) (u : 𝒞 ⥤ 𝒟) [p.IsFibered] [HasFiniteLimits 𝒞]
-    [PreservesFiniteLimits u] [u.IsContinuous J K] {𝒳 : Type u₄} [Category.{max u₂ u₃ vb v} 𝒳]
+    [PreservesFiniteLimits u] [u.IsContinuous J K] {𝒳 : Type u₄} [CategoryTheory.Category.{max u₂ u₃ vb v} 𝒳]
     {q : 𝒳 ⥤ 𝒟} [q.IsFibered] {G : pullbackLocalization p u ⥤ 𝒳}
-    (_hs : p.IsStack J) (_hq : q.IsStack K)
-    (hG : (pullbackProj p u).IsFibredOneMorphism q G)
+    (_hs : (Functor.IsStack p J)) (_hq : (Functor.IsStack q K))
+    (hG : (Functor.IsFibredOneMorphism (pullbackProj p u) q G))
     (_hmor : ∀ (V : 𝒟) (x y : (pullbackProj p u).Fiber V),
-      Presheaf.IsLocallyInjective (K.over V) (hG.morPresheafMap x y) ∧
-        Presheaf.IsLocallySurjective (K.over V) (hG.morPresheafMap x y))
+      CategoryTheory.Presheaf.IsLocallyInjective (K.over V) (hG.morPresheafMap x y) ∧
+        CategoryTheory.Presheaf.IsLocallySurjective (K.over V) (hG.morPresheafMap x y))
     (_hobj : ∀ (V : 𝒟) (x' : q.Fiber V), ∃ R ∈ K V, ∀ ⦃W : 𝒟⦄ ⦃g : W ⟶ V⦄, R.arrows g →
       (Functor.fiberFunctorOfCompEq hG.comp_eq W).essImage (Functor.pullbackFiber q x' g)) :
     𝒳 ⥤ 𝒟 :=
@@ -129,13 +132,13 @@ def pullbackStack (p : 𝒮 ⥤ 𝒞) (u : 𝒞 ⥤ 𝒟) [p.IsFibered] [HasFini
 along `f` as the stackification of `u_p 𝒮`. -/
 @[stacks 04WJ]
 def pullbackStackMap (p : 𝒮 ⥤ 𝒞) (u : 𝒞 ⥤ 𝒟) [p.IsFibered] [HasFiniteLimits 𝒞]
-    [PreservesFiniteLimits u] [u.IsContinuous J K] {𝒳 : Type u₄} [Category.{max u₂ u₃ vb v} 𝒳]
+    [PreservesFiniteLimits u] [u.IsContinuous J K] {𝒳 : Type u₄} [CategoryTheory.Category.{max u₂ u₃ vb v} 𝒳]
     {q : 𝒳 ⥤ 𝒟} [q.IsFibered] {G : pullbackLocalization p u ⥤ 𝒳}
-    (_hs : p.IsStack J) (_hq : q.IsStack K)
-    (hG : (pullbackProj p u).IsFibredOneMorphism q G)
+    (_hs : (Functor.IsStack p J)) (_hq : (Functor.IsStack q K))
+    (hG : (Functor.IsFibredOneMorphism (pullbackProj p u) q G))
     (_hmor : ∀ (V : 𝒟) (x y : (pullbackProj p u).Fiber V),
-      Presheaf.IsLocallyInjective (K.over V) (hG.morPresheafMap x y) ∧
-        Presheaf.IsLocallySurjective (K.over V) (hG.morPresheafMap x y))
+      CategoryTheory.Presheaf.IsLocallyInjective (K.over V) (hG.morPresheafMap x y) ∧
+        CategoryTheory.Presheaf.IsLocallySurjective (K.over V) (hG.morPresheafMap x y))
     (_hobj : ∀ (V : 𝒟) (x' : q.Fiber V), ∃ R ∈ K V, ∀ ⦃W : 𝒟⦄ ⦃g : W ⟶ V⦄, R.arrows g →
       (Functor.fiberFunctorOfCompEq hG.comp_eq W).essImage (Functor.pullbackFiber q x' g)) :
     pullbackLocalization p u ⥤ 𝒳 :=
@@ -143,13 +146,13 @@ def pullbackStackMap (p : 𝒮 ⥤ 𝒞) (u : 𝒞 ⥤ 𝒟) [p.IsFibered] [HasF
 
 variable (p : 𝒮 ⥤ 𝒞) (u : 𝒞 ⥤ 𝒟) [p.IsFibered] [HasFiniteLimits 𝒞] [PreservesFiniteLimits u]
   [u.IsContinuous J K]
-  {𝒳 : Type u₄} [Category.{max u₂ u₃ vb v} 𝒳] {q : 𝒳 ⥤ 𝒟} [q.IsFibered]
+  {𝒳 : Type u₄} [CategoryTheory.Category.{max u₂ u₃ vb v} 𝒳] {q : 𝒳 ⥤ 𝒟} [q.IsFibered]
   {G : pullbackLocalization p u ⥤ 𝒳}
-  (hs : p.IsStack J) (hq : q.IsStack K)
-  (hG : (pullbackProj p u).IsFibredOneMorphism q G)
+  (hs : (Functor.IsStack p J)) (hq : (Functor.IsStack q K))
+  (hG : (Functor.IsFibredOneMorphism (pullbackProj p u) q G))
   (hmor : ∀ (V : 𝒟) (x y : (pullbackProj p u).Fiber V),
-    Presheaf.IsLocallyInjective (K.over V) (hG.morPresheafMap x y) ∧
-      Presheaf.IsLocallySurjective (K.over V) (hG.morPresheafMap x y))
+    CategoryTheory.Presheaf.IsLocallyInjective (K.over V) (hG.morPresheafMap x y) ∧
+      CategoryTheory.Presheaf.IsLocallySurjective (K.over V) (hG.morPresheafMap x y))
   (hobj : ∀ (V : 𝒟) (x' : q.Fiber V), ∃ R ∈ K V, ∀ ⦃W : 𝒟⦄ ⦃g : W ⟶ V⦄, R.arrows g →
     (Functor.fiberFunctorOfCompEq hG.comp_eq W).essImage (Functor.pullbackFiber q x' g))
 
@@ -165,20 +168,20 @@ lemma pullbackStack_eq : pullbackStack p u hs hq hG hmor hobj = q := rfl
 lemma pullbackStackMap_eq : pullbackStackMap p u hs hq hG hmor hobj = G := rfl
 
 /-- **`f⁻¹𝒮` is a stack over `(𝒟, K)`.** -/
-lemma pullbackStack_isStack : (pullbackStack p u hs hq hG hmor hobj).IsStack K := hq
+lemma pullbackStack_isStack : (Functor.IsStack (pullbackStack p u hs hq hG hmor hobj) K) := hq
 
 /-- The canonical morphism `u_p 𝒮 ⥤ f⁻¹𝒮` is a 1-morphism of fibred categories over `𝒟`. -/
 lemma isFibredOneMorphism_pullbackStackMap :
-    (pullbackProj p u).IsFibredOneMorphism (pullbackStack p u hs hq hG hmor hobj)
-      (pullbackStackMap p u hs hq hG hmor hobj) := hG
+    (Functor.IsFibredOneMorphism (pullbackProj p u) (pullbackStack p u hs hq hG hmor hobj)
+      (pullbackStackMap p u hs hq hG hmor hobj)) := hG
 
 /-- **Clause (1) of Stacks 02ZN for `u_p 𝒮 ⥤ f⁻¹𝒮`**: the induced maps of the morphism presheaves
 of Stacks 02ZB are locally injective and locally surjective, that is, they identify the morphism
 presheaves of `f⁻¹𝒮` with the sheafifications of those of `u_p 𝒮`. -/
 lemma pullbackStackMap_locallyBijective (V : 𝒟) (x y : (pullbackProj p u).Fiber V) :
-    Presheaf.IsLocallyInjective (K.over V)
+    CategoryTheory.Presheaf.IsLocallyInjective (K.over V)
         ((isFibredOneMorphism_pullbackStackMap p u hs hq hG hmor hobj).morPresheafMap x y) ∧
-      Presheaf.IsLocallySurjective (K.over V)
+      CategoryTheory.Presheaf.IsLocallySurjective (K.over V)
         ((isFibredOneMorphism_pullbackStackMap p u hs hq hG hmor hobj).morPresheafMap x y) :=
   hmor V x y
 
@@ -193,13 +196,13 @@ lemma pullbackStackMap_locally_essImage (V : 𝒟) (x' : q.Fiber V) :
 
 /-! ### The universal property of the pullback -/
 
-variable {𝒯 : Type u₅} [Category.{max u₂ u₃ vb v} 𝒯] {t : 𝒯 ⥤ 𝒟}
+variable {𝒯 : Type u₅} [CategoryTheory.Category.{max u₂ u₃ vb v} 𝒯] {t : 𝒯 ⥤ 𝒟}
 
 /-- **The universal property of `f⁻¹𝒮`**, Stacks 04W9 for the stackification `u_p 𝒮 ⥤ f⁻¹𝒮`.
 For every stack `t : 𝒯 ⥤ 𝒟` over `(𝒟, K)`, restriction along the canonical 1-morphism
 `u_p 𝒮 ⥤ f⁻¹𝒮` is an equivalence from the category of 1-morphisms `f⁻¹𝒮 ⥤ 𝒯` of fibred
 categories over `𝒟` onto the category of 1-morphisms `u_p 𝒮 ⥤ 𝒯`. -/
-theorem restrictMor_pullbackStack_isEquivalence (ht : t.IsStack K) :
+theorem restrictMor_pullbackStack_isEquivalence (ht : (Functor.IsStack t K)) :
     (Functor.restrictMor (q := t)
       (isFibredOneMorphism_pullbackStackMap p u hs hq hG hmor hobj)).IsEquivalence :=
   have := ht.isFibered
@@ -208,7 +211,7 @@ theorem restrictMor_pullbackStack_isEquivalence (ht : t.IsStack K) :
 /-- **The universal property of `f⁻¹𝒮` as an equivalence of morphism categories**,
 `Mor_{Stacks/𝒟}(f⁻¹𝒮, 𝒯) ≌ Mor_{Fib/𝒟}(u_p 𝒮, 𝒯)`, whose functor is restriction along the
 canonical 1-morphism `u_p 𝒮 ⥤ f⁻¹𝒮`. -/
-noncomputable def pullbackStackEquivalence (ht : t.IsStack K) :
+noncomputable def pullbackStackEquivalence (ht : (Functor.IsStack t K)) :
     Functor.FibredMor (pullbackStack p u hs hq hG hmor hobj) t ≌
       Functor.FibredMor (pullbackProj p u) t :=
   haveI := ht.isFibered
@@ -219,3 +222,4 @@ end Pullback
 end Comma
 
 end CategoryTheory
+end Stacks

@@ -132,7 +132,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 /-! ### Chow's lemma for a proper morphism, with an H-projective modification -/
 
@@ -151,19 +151,19 @@ projective space over `S`, over `S`, is exactly H-projectivity of `π ≫ f`. -/
 @[ega "II 5.6.1" "(i), special case, (ii)",
   ega "II 5.6.2" "partial",
   sga "4½ Arcata 3.4.3" "partial"]
-public theorem exists_isProjectiveMorphism_denseChowModification {X S : Scheme.{u}} (f : X ⟶ S)
+public theorem _root_.Stacks.AlgebraicGeometry.exists_isProjectiveMorphism_denseChowModification {X S : Scheme.{u}} (f : X ⟶ S)
     [IsNoetherian S] [IsProper f] :
     ∃ (X' : Scheme.{u}) (π : X' ⟶ X) (U : X.Opens),
-      IsProper π ∧ Surjective π ∧ IsProjectiveMorphism (π ≫ f) ∧
+      IsProper π ∧ Surjective π ∧ Stacks.AlgebraicGeometry.IsProjectiveMorphism (π ≫ f) ∧
         Dense (U : Set X) ∧ IsIso (π ∣_ U) := by
-  obtain ⟨n, X', π, i, U, hπ, hsurj, himm, hcomm, hU, hiso⟩ := hasDenseChowModification f
+  obtain ⟨n, X', π, i, U, hπ, hsurj, himm, hcomm, hU, hiso⟩ := Stacks.AlgebraicGeometry.hasDenseChowModification f
   have hπ' : IsProper π := hπ
   have himm' : IsImmersion i := himm
-  have hcomp : IsProper (i ≫ (ProjectiveSpace n S ↘ S)) := by
+  have hcomp : IsProper (i ≫ (Stacks.AlgebraicGeometry.ProjectiveSpace n S ↘ S)) := by
     rw [← hcomm]; infer_instance
-  have hi : IsProper i := IsProper.of_comp i (ProjectiveSpace n S ↘ S)
+  have hi : IsProper i := IsProper.of_comp i (Stacks.AlgebraicGeometry.ProjectiveSpace n S ↘ S)
   exact ⟨X', π, U, hπ, hsurj,
-    ⟨n, i, isClosedImmersion_of_isImmersion_of_isProper i, hcomm.symm⟩, hU, hiso⟩
+    ⟨n, i, Stacks.AlgebraicGeometry.isClosedImmersion_of_isImmersion_of_isProper i, hcomm.symm⟩, hU, hiso⟩
 
 end AlgebraicGeometry
 
@@ -190,7 +190,7 @@ has. -/
 public def IsEquivalenceCompletionFunctorOfIsProjectiveMorphism
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A] : Prop :=
   ∀ {X' : Scheme.{u}} (g : X' ⟶ Spec (.of A)) (hg : AlgebraicGeometry.IsProjectiveMorphism g),
-    letI : IsProper g := isProper_of_isProjectiveMorphism g hg
+    letI : IsProper g := AlgebraicGeometry.isProper_of_isProjectiveMorphism g hg
     letI : IsLocallyNoetherian X' := LocallyOfFiniteType.isLocallyNoetherian g
     (completionFunctor X' (baseIdealSheaf A I g)).IsEquivalence
 
@@ -241,7 +241,7 @@ public theorem exists_chowModification_isEquivalence_completionFunctor
     ∃ (X' : Scheme.{u}) (π : X' ⟶ X) (U : X.Opens) (_ : IsProper π)
       (hproj : AlgebraicGeometry.IsProjectiveMorphism (π ≫ f)),
       Surjective π ∧ Dense (U : Set X) ∧ IsIso (π ∣_ U) ∧
-        letI : IsProper (π ≫ f) := isProper_of_isProjectiveMorphism (π ≫ f) hproj
+        letI : IsProper (π ≫ f) := AlgebraicGeometry.isProper_of_isProjectiveMorphism (π ≫ f) hproj
         letI : IsLocallyNoetherian X' := LocallyOfFiniteType.isLocallyNoetherian (π ≫ f)
         (completionFunctor X' (baseIdealSheaf A I (π ≫ f))).IsEquivalence := by
   obtain ⟨X', π, U, hπ, hsurj, hproj, hU, hiso⟩ :=

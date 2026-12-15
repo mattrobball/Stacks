@@ -60,20 +60,20 @@ and the direct image of its structure sheaf is a finite locally free module. -/
 @[stacks 02KA "finite locally free", sga "1 I 4.10" "more general"]
 class IsFiniteLocallyFree {X S : Scheme.{u}} (f : X ⟶ S) : Prop
     extends IsAffineHom f,
-      SheafOfModules.IsFiniteLocallyFree.{u, u, u} (pushforwardStructureSheaf.{u} f)
+      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (pushforwardStructureSheaf.{u} f)
 
 /-- **Stacks Project, Tag 02KA.** A finite locally free morphism has rank (or degree) `r` if
 the direct image of its structure sheaf is finite locally free of rank `r`. -/
 @[stacks 02KA "rank or degree"]
 class IsFiniteLocallyFreeOfRank {X S : Scheme.{u}} (f : X ⟶ S) (r : ℕ) : Prop
     extends IsAffineHom f,
-      SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (pushforwardStructureSheaf.{u} f) r
+      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (pushforwardStructureSheaf.{u} f) r
 
 /-- The definition of a finite locally free morphism, expressed as a conjunction. -/
 theorem isFiniteLocallyFree_iff {X S : Scheme.{u}} (f : X ⟶ S) :
     IsFiniteLocallyFree f ↔
       IsAffineHom f ∧
-        SheafOfModules.IsFiniteLocallyFree.{u, u, u} (pushforwardStructureSheaf.{u} f) :=
+        AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (pushforwardStructureSheaf.{u} f) :=
   ⟨fun h ↦ ⟨h.toIsAffineHom, h.toIsFiniteLocallyFree⟩, fun ⟨h₁, h₂⟩ ↦
     .mk (toIsAffineHom := h₁) (toIsFiniteLocallyFree := h₂)⟩
 
@@ -82,7 +82,7 @@ conjunction. -/
 theorem isFiniteLocallyFreeOfRank_iff {X S : Scheme.{u}} (f : X ⟶ S) (r : ℕ) :
     IsFiniteLocallyFreeOfRank f r ↔
       IsAffineHom f ∧
-        SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (pushforwardStructureSheaf.{u} f) r :=
+        AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (pushforwardStructureSheaf.{u} f) r :=
   ⟨fun h ↦ ⟨h.toIsAffineHom, h.toIsFiniteLocallyFreeOfRank⟩, fun ⟨h₁, h₂⟩ ↦
     .mk (toIsAffineHom := h₁) (toIsFiniteLocallyFreeOfRank := h₂)⟩
 
@@ -92,7 +92,7 @@ theorem IsFiniteLocallyFreeOfRank.isFiniteLocallyFree {X S : Scheme.{u}} (f : X 
     [h : IsFiniteLocallyFreeOfRank f r] : IsFiniteLocallyFree f :=
   .mk (toIsAffineHom := h.toIsAffineHom)
     (toIsFiniteLocallyFree :=
-      SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree.{u, u, u} _ r)
+      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree.{u, u, u} _ r)
 
 end Stacks.Morphisms
 

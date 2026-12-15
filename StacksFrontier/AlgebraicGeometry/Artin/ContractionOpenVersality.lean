@@ -30,15 +30,17 @@ satisfies openness of versality, axiom [5] of Section 0GE6,
 * [Stacks Project, Tag 0GIA](https://stacks.math.columbia.edu/tag/0GIA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (c : ContractionSituation B S hS)
 
 /-- If every adic morphism `g : V_{/Z} ⟶ W` out of the completion of a scheme `V` locally of
@@ -49,7 +51,7 @@ theorem hasOpenVersality_of_formallySmooth_near
     (hsm : ∀ (V : BigFppfOver B S hS) (Z : Set (Space.points B S hS (yoneda.obj V)))
       (g : Space.completionSheaf B S hS (yoneda.obj V) Z ⟶ c.W)
       (v : ((Over.post B.inclusion).obj V).left),
-      LocallyOfFiniteType ((Over.post B.inclusion).obj V).hom →
+      AlgebraicGeometry.LocallyOfFiniteType ((Over.post B.inclusion).obj V).hom →
       @IsClosed _ (Space.pointTopology B S hS (yoneda.obj V)) Z →
       Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS g.hom →
       IsFiniteTypePoint v → (Space.pointsEquivScheme B S hS V).symm v ∈ Z →
@@ -78,7 +80,7 @@ theorem hasOpenVersality_of_formallySmooth_near_closedPoint
     (hsm : ∀ (V : BigFppfOver B S hS) (Z : Set (Space.points B S hS (yoneda.obj V)))
       (g : Space.completionSheaf B S hS (yoneda.obj V) Z ⟶ c.W)
       (v : ((Over.post B.inclusion).obj V).left),
-      LocallyOfFiniteType ((Over.post B.inclusion).obj V).hom →
+      AlgebraicGeometry.LocallyOfFiniteType ((Over.post B.inclusion).obj V).hom →
       @IsClosed _ (Space.pointTopology B S hS (yoneda.obj V)) Z →
       Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS g.hom →
       IsClosed ({v} : Set ((Over.post B.inclusion).obj V).left) →
@@ -103,14 +105,14 @@ theorem hasOpenVersality_of_formallySmooth_near_closedPoint
       inferInstanceAs (_root_.AlgebraicGeometry.IsOpenImmersion O.ι)
     let u₁ : ((LocallyNoetherianOver.elementsToOver B S hS (contractionFunctor c)).obj x₁).left := p
     have hju : j u₁ = u₀ := hpu
-    have hU₁ : LocallyOfFiniteType
+    have hU₁ : AlgebraicGeometry.LocallyOfFiniteType
         ((LocallyNoetherianOver.elementsToOver B S hS (contractionFunctor c)).obj x₁).hom := by
       have hjU : j ≫ ((LocallyNoetherianOver.elementsToOver B S hS (contractionFunctor c)).obj
           x).hom = ((LocallyNoetherianOver.elementsToOver B S hS (contractionFunctor c)).obj
             x₁).hom := Over.w ((Over.post B.inclusion).map ι₁)
       rw [← hjU]
-      exact @locallyOfFiniteType_comp _ _ _ j _
-        (inferInstanceAs (LocallyOfFiniteType O.ι)) hU
+      exact @AlgebraicGeometry.locallyOfFiniteType_comp _ _ _ j _
+        (inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType O.ι)) hU
     have hZ₁ : (Space.pointsEquivScheme B S hS x₁.unop.obj.unop.obj).symm u₁ ∈
         (x₁.unop.val : Triple c x₁.unop.obj.unop.obj).Z := by
       change Space.pointsMap B S hS _ (yoneda.map ι₁)
@@ -143,8 +145,9 @@ theorem hasOpenVersality_of_formallySmooth_near_closedPoint
 end AlgebraicGeometry.Artin.ContractionSituation
 
 namespace AlgebraicGeometry.Artin
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 open ContractionSituation in
 /-- In the situation of Stacks 0GH8 the functor `F` of Stacks 0GHA satisfies openness of versality:
@@ -167,3 +170,4 @@ theorem contractionFunctor_hasOpenVersality (c : ContractionSituation B S hS) :
 end AlgebraicGeometry.Artin
 
 end
+end Stacks

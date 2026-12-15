@@ -21,6 +21,7 @@ arbitrary cofan with no `HasCoproduct` hypothesis.
   family of isomorphisms of the summands.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -43,3 +44,4 @@ def Cofan.isColimitCompIso {D : Type*} [Category* D] {ι : Type*}
 end CategoryTheory.Limits
 
 end
+end Stacks

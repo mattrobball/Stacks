@@ -71,15 +71,17 @@ only.
 * [Stacks Project, Tag 0AM4](https://stacks.math.columbia.edu/tag/0AM4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- For a morphism of fppf sheaves on the big fppf site of `S` which is representable by
 algebraic spaces, a fibre product of it with a scheme-valued point of its target is a
@@ -92,7 +94,7 @@ theorem isQuasiCompactSpace_iff_isQuasiCompactSpaceULift' {X Y : FppfSheaf B S h
     {T : BigFppfOver B S hS} {g : yonedaSheaf B S hS T ⟶ Y} {W : FppfSheaf B S hS}
     {p : W ⟶ yonedaSheaf B S hS T} {q : W ⟶ X} (sq : IsPullback p q g f) :
     IsQuasiCompactSpace B S hS W ↔
-      Space.IsQuasiCompactSpaceULift.{u + 1} B S hS (pullback g.hom f.hom) := by
+      Space.IsQuasiCompactSpaceULift.{u + 1} B S hS (Limits.pullback g.hom f.hom) := by
   have hsq : IsPullback p.hom q.hom g.hom f.hom :=
     sq.map (sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
   refine (quasiCompactSpaceAgreesOnAlgebraicSpaces B S hS W
@@ -126,11 +128,11 @@ theorem isQuasiCompact_iff_hasPropertyULift' {X Y : FppfSheaf B S hS} (f : X ⟶
   have qcOfCompact : ∀ {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} (p : F ⟶ G),
       (∀ (V : BigFppfOver B S hS), CompactSpace ((BigFppfOver.toScheme B S hS).obj V) →
         ∀ η : (uliftYoneda.{u + 1}).obj V ⟶ G,
-          Space.IsQuasiCompactSpaceULift.{u + 1} B S hS (pullback η p)) →
+          Space.IsQuasiCompactSpaceULift.{u + 1} B S hS (Limits.pullback η p)) →
       Space.IsQuasiCompactULift.{u + 1} B S hS p := by
     rintro F G p h Z _ ⟨V, c, hVc, hcSurj, hcEtale⟩ g
     have hcE := (Space.isEtaleULift_iff_relative_etale B S hS c).mp hcEtale
-    let k : pullback (c ≫ g) p ⟶ pullback g p :=
+    let k : Limits.pullback (c ≫ g) p ⟶ Limits.pullback g p :=
       pullback.lift (pullback.fst (c ≫ g) p ≫ c) (pullback.snd (c ≫ g) p)
         (by rw [Category.assoc]; exact pullback.condition)
     have hbig : IsPullback (pullback.fst (c ≫ g) p) (k ≫ pullback.snd g p) (c ≫ g) p := by
@@ -161,7 +163,7 @@ theorem isQuasiCompact_iff_hasPropertyULift' {X Y : FppfSheaf B S hS} (f : X ⟶
       (IsPullback.of_id_snd (f := pullback.fst g.hom f.hom)).isoPullback.symm ?_
     exact h T g.hom _ (Space.isAlgebraicSpaceULift_uliftYoneda.{u + 1} B S hS T)
       (Space.isQuasiCompactSpaceULift_uliftYoneda.{u + 1} B S hS T
-        (@Scheme.compactSpace_of_isAffine ((BigFppfOver.toScheme B S hS).obj T) hT)) (𝟙 _)
+        (@AlgebraicGeometry.Scheme.compactSpace_of_isAffine ((BigFppfOver.toScheme B S hS).obj T) hT)) (𝟙 _)
 
 /-! ### Stacks 0AJJ -/
 
@@ -195,3 +197,4 @@ theorem isFiniteType_iff_isBootstrapFiniteType {X Y : FppfSheaf B S hS} (f : X �
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

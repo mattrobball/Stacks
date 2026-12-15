@@ -40,13 +40,15 @@ This is the identification `Mod(O, 0) = Comp(O)` of the Stacks project, Section 
   `O`-modules.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe a m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -920,3 +922,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

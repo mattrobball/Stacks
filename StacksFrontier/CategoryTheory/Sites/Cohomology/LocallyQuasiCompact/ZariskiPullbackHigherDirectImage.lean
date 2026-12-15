@@ -74,10 +74,10 @@ private def exactDerivedSingleIso
     [IsIso F.rightDerivedFunctorPlusUnith] (M : A) :
     F.rightDerivedFunctorPlus.obj ((DerivedCategory.Plus.singleFunctor A 0).obj M) ≅
       (DerivedCategory.Plus.singleFunctor B 0).obj (F.obj M) :=
-  F.rightDerivedFunctorPlus.mapIso ((Functor.singleFunctorPlusIsoCompQh 0).app M) ≪≫
+  F.rightDerivedFunctorPlus.mapIso ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh 0).app M) ≪≫
     ((asIso F.rightDerivedFunctorPlusUnith).app
       ((HomotopyCategory.Plus.singleFunctor A 0).obj M)).symm ≪≫
-    (Functor.mapSingleFunctorCompQhIso F).app M
+    (CategoryTheory.Functor.mapSingleFunctorCompQhIso F).app M
 
 /-- For a functor which preserves homology and whose right derived unit on `D⁺` is invertible,
 degree-`n` homology of `RF(M)` is `F` of degree-`n` homology of `M`. -/

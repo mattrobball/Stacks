@@ -52,9 +52,10 @@ the standard model of the derived categories only, so the declarations of the se
 stated at that model, scoped to each declaration.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace StacksDraft.TopDegreeExtendScalars
 
@@ -67,7 +68,7 @@ the transpose of the map `Hᵗ(K) ⟶ Hᵗ(G F K) ≅ G(Hᵗ(F K))` induced by t
 def homologyComparison (K : CochainComplex C ℤ) (t : ℤ) :
     F.obj (K.homology t) ⟶ ((F.mapHomologicalComplex _).obj K).homology t :=
   (adj.homEquiv _ _).symm
-    (HomologicalComplex.homologyMap ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app K) t ≫
+    (HomologicalComplex.homologyMap (((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app K) t ≫
       (Stacks.DerivedIndexing.mapExactHomologyIso G ((F.mapHomologicalComplex _).obj K) t).hom)
 
 /-- The inclusion of the cycles is an isomorphism in degree `t` when `K` has nothing in
@@ -123,7 +124,7 @@ theorem map_topHomologyπ_comp_homologyComparison (K : CochainComplex C ℤ) (t 
     F.map (topHomologyπ K t hK) ≫ homologyComparison adj K t =
       topHomologyπ ((F.mapHomologicalComplex _).obj K) t hFK := by
   set L := (F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K
-  set u := (adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app K
+  set u := ((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app K
   have := isIso_iCycles_of_isZero K t hK
   have := isIso_iCycles_of_isZero L t hFK
   have := isIso_iCycles_of_isZero ((G.mapHomologicalComplex _).obj L) t (G.map_isZero hFK)
@@ -220,7 +221,7 @@ def topDegreeComparison (N : DerivedCategory (ModuleCat.{u} R)) (t : ℤ) :
           f).functor.obj N) :=
   ((ModuleCat.extendRestrictScalarsAdj f).homEquiv _ _).symm
     ((DerivedCategory.homologyFunctor _ t).map ((extAdj f).unit.app N) ≫
-      ((ModuleCat.restrictScalars f).mapDerivedCategoryHomologyIso t).hom.app _)
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars f) t)).hom.app _)
 
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- The top-degree comparison against the cohomology of a derived base-change map. -/
@@ -231,14 +232,14 @@ theorem topDegreeComparison_comp {N : DerivedCategory (ModuleCat.{u} R)}
         (StacksDraft.DerivedInverseLimit.derivedBaseChangeComparison f g) =
       ((ModuleCat.extendRestrictScalarsAdj f).homEquiv _ _).symm
         ((DerivedCategory.homologyFunctor _ t).map g ≫
-          ((ModuleCat.restrictScalars f).mapDerivedCategoryHomologyIso t).hom.app E) := by
+          ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars f) t)).hom.app E) := by
   rw [derivedBaseChangeComparison_eq, topDegreeComparison,
     ← Adjunction.homEquiv_naturality_right_symm]
   congr 1
   conv_rhs => rw [← ((extAdj f).homEquiv N E).apply_symm_apply g, Adjunction.homEquiv_unit]
   rw [Functor.map_comp, Category.assoc, Category.assoc]
   congr 1
-  exact (((ModuleCat.restrictScalars f).mapDerivedCategoryHomologyIso t).hom.naturality _).symm
+  exact (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars f) t)).hom.naturality _).symm
 
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- The top-degree comparison is natural in the derived object. -/
@@ -286,15 +287,15 @@ theorem isIso_topDegreeComparison_Q (P : CochainComplex (ModuleCat.{u} R) ℤ)
     rw [hcomp, topDegreeComparison_comp]
     have hunit' : (extAdj f).unit.app (DerivedCategory.Q.obj P) ≫
         (ModuleCat.restrictScalars f).mapDerivedCategory.map (D.comparison.app P) =
-      DerivedCategory.Q.map ((adjM.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app P) ≫
+      DerivedCategory.Q.map (((CategoryTheory.Adjunction.mapHomologicalComplex adjM (ComplexShape.up ℤ))).unit.app P) ≫
         G.mapDerivedCategoryFactors.inv.app ((F.mapHomologicalComplex _).obj P) := hunit
     rw [hunit']
-    have hQ := G.mapDerivedCategoryHomologyIso_hom_app_Q t
-      ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
+    have hQ := (CategoryTheory.Functor.mapDerivedCategoryHomologyIso_hom_app_Q G t
+      ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj P))
     have hnat := (DerivedCategory.homologyFunctorFactors (ModuleCat.{u} R) t).hom.naturality
-      ((adjM.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app P)
+      (((CategoryTheory.Adjunction.mapHomologicalComplex adjM (ComplexShape.up ℤ))).unit.app P)
     simp only [Functor.comp_map] at hnat
-    let u := (adjM.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app P
+    let u := ((CategoryTheory.Adjunction.mapHomologicalComplex adjM (ComplexShape.up ℤ))).unit.app P
     let FP := (F.mapHomologicalComplex (ComplexShape.up ℤ)).obj P
     let H := DerivedCategory.homologyFunctor (ModuleCat.{u} R) t
     let a := H.map (DerivedCategory.Q.map u)
@@ -302,14 +303,14 @@ theorem isIso_topDegreeComparison_Q (P : CochainComplex (ModuleCat.{u} R) ℤ)
     let c' := H.map (G.mapDerivedCategoryFactors.hom.app FP)
     let r := (DerivedCategory.homologyFunctorFactors (ModuleCat.{u} R) t).hom.app
           ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj FP) ≫
-        (G.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) t).hom.app FP ≫
+        ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso G (ComplexShape.up ℤ) t)).hom.app FP ≫
           G.map ((DerivedCategory.homologyFunctorFactors (ModuleCat.{u} A) t).inv.app FP)
     have e2 : b ≫ c' = 𝟙 _ := by
       simp only [b, c', H, ← Functor.map_comp, Iso.inv_hom_id_app, Functor.comp_obj]
       exact H.map_id _
     have key2 : (DerivedCategory.homologyFunctor (ModuleCat.{u} R) t).map
           (DerivedCategory.Q.map u ≫ G.mapDerivedCategoryFactors.inv.app FP) ≫
-          (G.mapDerivedCategoryHomologyIso t).hom.app (DerivedCategory.Q.obj FP) =
+          ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G t)).hom.app (DerivedCategory.Q.obj FP) =
         (DerivedCategory.homologyFunctorFactors (ModuleCat.{u} R) t).hom.app P ≫
           (HomologicalComplex.homologyMap u t ≫
             (Stacks.DerivedIndexing.mapExactHomologyIso G FP t).hom) ≫
@@ -320,12 +321,12 @@ theorem isIso_topDegreeComparison_Q (P : CochainComplex (ModuleCat.{u} R) ℤ)
         _ = a ≫ r := congrArg (a ≫ ·) ((congrArg (· ≫ r) e2).trans (Category.id_comp r))
         _ = (a ≫ (DerivedCategory.homologyFunctorFactors (ModuleCat.{u} R) t).hom.app
               ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj FP)) ≫
-            (G.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) t).hom.app FP ≫
+            ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso G (ComplexShape.up ℤ) t)).hom.app FP ≫
               G.map ((DerivedCategory.homologyFunctorFactors (ModuleCat.{u} A) t).inv.app FP) :=
             (Category.assoc _ _ _).symm
         _ = ((DerivedCategory.homologyFunctorFactors (ModuleCat.{u} R) t).hom.app P ≫
               HomologicalComplex.homologyMap u t) ≫
-            (G.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) t).hom.app FP ≫
+            ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso G (ComplexShape.up ℤ) t)).hom.app FP ≫
               G.map ((DerivedCategory.homologyFunctorFactors (ModuleCat.{u} A) t).inv.app FP) :=
             congrArg (· ≫ _) hnat
         _ = _ := (Category.assoc _ _ _).trans (congrArg (_ ≫ ·) (Category.assoc _ _ _).symm)
@@ -366,3 +367,4 @@ end Derived
 end StacksDraft.TopDegreeExtendScalars
 
 end
+end Stacks

@@ -49,7 +49,8 @@ fill-in `α` of `1 - φ` on a distinguished triangle `X ⟶ P ⟶φ P ⟶ X⟦1�
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 namespace DerivedCompletionReflection
 
@@ -517,3 +518,4 @@ theorem isRightAdjoint_ι_isDerivedComplete (I : Ideal A) (hI : I.FG) :
 end Triangulated
 
 end DerivedCompletionReflection
+end Stacks

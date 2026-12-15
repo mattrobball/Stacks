@@ -28,10 +28,11 @@ both extensions and cokernels along admissible short exact sequences, holds at `
 * [Stacks Project, Tag 0FQE](https://stacks.math.columbia.edu/tag/0FQE), dévissage.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped DirectSum
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.DirectSum
 
 universe u
 
@@ -105,3 +106,4 @@ theorem propertyPFiltration_induction (property : DifferentialGradedModule A →
 end DifferentialGradedModule
 
 end
+end Stacks

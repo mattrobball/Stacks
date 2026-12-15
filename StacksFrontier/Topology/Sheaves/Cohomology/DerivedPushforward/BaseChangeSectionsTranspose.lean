@@ -53,7 +53,7 @@ compare two spellings of the same derived-functor object.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory
-open RingedSpaceModuleAdjunction Stacks.DerivedPullback.Composition
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.DerivedPullback.Composition
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u

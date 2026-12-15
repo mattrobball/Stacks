@@ -201,8 +201,8 @@ end Stacks
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (X : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X)
 
 /-! ### The right factor of Stacks 05VP and the support on the chart -/
 
@@ -213,13 +213,13 @@ chart at the point of the Zariski site attached to
 `AlgebraicGeometry.Space.chartPoint`, with its scalars restricted; restriction of scalars does
 not change the underlying type, so the criterion is
 `Stacks.mem_supp_iff_nontrivial_moduleStalkLarge`. -/
-theorem nontrivial_chartZariskiModuleStalk_iff_mem_supp
-    {x : GeometricPoint B S hS X} (V : SmallEtaleNeighborhood x)
-    (F : Modules.{u, u} B S hS X hX) :
-    Nontrivial (chartZariskiModuleStalk.{u, u} B S hS X hX V F) ↔
-      chartPoint B S hS X V ∈ SheafOfModules.supp (restrictToChart B S hS hX F V.chart) :=
-  (Stacks.mem_supp_iff_nontrivial_moduleStalkLarge (chartScheme V.chart)
-    (restrictToChart B S hS hX F V.chart) (chartPoint B S hS X V)).symm
+theorem _root_.Stacks.AlgebraicGeometry.Space.nontrivial_chartZariskiModuleStalk_iff_mem_supp
+    {x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X} (V : Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood x)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX) :
+    Nontrivial (Stacks.AlgebraicGeometry.Space.chartZariskiModuleStalk.{u, u} B S hS X hX V F) ↔
+      Stacks.AlgebraicGeometry.Space.chartPoint B S hS X V ∈ Stacks.SheafOfModules.supp (Stacks.AlgebraicGeometry.Space.restrictToChart B S hS hX F V.chart) :=
+  (Stacks.mem_supp_iff_nontrivial_moduleStalkLarge (Stacks.AlgebraicGeometry.Space.chartScheme V.chart)
+    (Stacks.AlgebraicGeometry.Space.restrictToChart B S hS hX F V.chart) (Stacks.AlgebraicGeometry.Space.chartPoint B S hS X V)).symm
 
 /-! ### Faithful flatness of the base change of Stacks 05VP -/
 
@@ -231,28 +231,28 @@ at the geometric point — vanishes exactly when the Zariski stalk itself vanish
 ring map along which the base change is taken is faithfully flat
 (`AlgebraicGeometry.Space.faithfullyFlat_chartLocalRingToEtaleLocalRing`, which is Stacks 04KF
 together with faithful flatness of a strict henselization). -/
-theorem subsingleton_chartStalkTensorEtaleLocalRing_iff
-    {x : GeometricPoint B S hS X} (V : SmallEtaleNeighborhood x)
-    (F : Modules.{u, u} B S hS X hX) :
-    Subsingleton (chartStalkTensorEtaleLocalRing.{u, u} B S hS X hX V F) ↔
-      Subsingleton (chartZariskiModuleStalk.{u, u} B S hS X hX V F) := by
-  let _ : Algebra ↥(chartLocalRing B S hS X V) ↥(etaleLocalRing B S hS X x) :=
-    (chartLocalRingToEtaleLocalRing B S hS X hX V).toAlgebra
-  have _ : Module.FaithfullyFlat ↥(chartLocalRing B S hS X V)
-      ↥(etaleLocalRing B S hS X x) :=
-    faithfullyFlat_chartLocalRingToEtaleLocalRing B S hS X hX V
+theorem _root_.Stacks.AlgebraicGeometry.Space.subsingleton_chartStalkTensorEtaleLocalRing_iff
+    {x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X} (V : Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood x)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX) :
+    Subsingleton (Stacks.AlgebraicGeometry.Space.chartStalkTensorEtaleLocalRing.{u, u} B S hS X hX V F) ↔
+      Subsingleton (Stacks.AlgebraicGeometry.Space.chartZariskiModuleStalk.{u, u} B S hS X hX V F) := by
+  let _ : Algebra ↥(Stacks.AlgebraicGeometry.Space.chartLocalRing B S hS X V) ↥(Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X x) :=
+    (Stacks.AlgebraicGeometry.Space.chartLocalRingToEtaleLocalRing B S hS X hX V).toAlgebra
+  have _ : Module.FaithfullyFlat ↥(Stacks.AlgebraicGeometry.Space.chartLocalRing B S hS X V)
+      ↥(Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X x) :=
+    Stacks.AlgebraicGeometry.Space.faithfullyFlat_chartLocalRingToEtaleLocalRing B S hS X hX V
   exact Module.FaithfullyFlat.subsingleton_tensorProduct_iff_right
-    ↥(chartLocalRing B S hS X V) ↥(etaleLocalRing B S hS X x)
+    ↥(Stacks.AlgebraicGeometry.Space.chartLocalRing B S hS X V) ↥(Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X x)
 
 /-- The nonvanishing form of
 `AlgebraicGeometry.Space.subsingleton_chartStalkTensorEtaleLocalRing_iff`. -/
-theorem nontrivial_chartStalkTensorEtaleLocalRing_iff
-    {x : GeometricPoint B S hS X} (V : SmallEtaleNeighborhood x)
-    (F : Modules.{u, u} B S hS X hX) :
-    Nontrivial (chartStalkTensorEtaleLocalRing.{u, u} B S hS X hX V F) ↔
-      Nontrivial (chartZariskiModuleStalk.{u, u} B S hS X hX V F) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.nontrivial_chartStalkTensorEtaleLocalRing_iff
+    {x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X} (V : Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood x)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX) :
+    Nontrivial (Stacks.AlgebraicGeometry.Space.chartStalkTensorEtaleLocalRing.{u, u} B S hS X hX V F) ↔
+      Nontrivial (Stacks.AlgebraicGeometry.Space.chartZariskiModuleStalk.{u, u} B S hS X hX V F) := by
   rw [← not_subsingleton_iff_nontrivial, ← not_subsingleton_iff_nontrivial,
-    subsingleton_chartStalkTensorEtaleLocalRing_iff B S hS X hX V F]
+    Stacks.AlgebraicGeometry.Space.subsingleton_chartStalkTensorEtaleLocalRing_iff B S hS X hX V F]
 
 /-- **The left-hand side of Stacks 05VP is nonzero exactly when the chart point lies in the
 support of the chart restriction.**  This is the whole of the proof of Stacks 07TY except for
@@ -261,20 +261,20 @@ the comparison asserted by Stacks 05VP itself
 side is the
 geometric stalk, whose nonvanishing is membership in the support of Stacks 04KA by
 `AlgebraicGeometry.Space.mem_supportOfSheaf_iff_nontrivial_geometricModuleStalk`. -/
-theorem nontrivial_chartStalkTensorEtaleLocalRing_iff_mem_supp
-    {x : GeometricPoint B S hS X} (V : SmallEtaleNeighborhood x)
-    (F : Modules.{u, u} B S hS X hX) :
-    Nontrivial (chartStalkTensorEtaleLocalRing.{u, u} B S hS X hX V F) ↔
-      chartPoint B S hS X V ∈ SheafOfModules.supp (restrictToChart B S hS hX F V.chart) :=
-  (nontrivial_chartStalkTensorEtaleLocalRing_iff B S hS X hX V F).trans
-    (nontrivial_chartZariskiModuleStalk_iff_mem_supp B S hS X hX V F)
+theorem _root_.Stacks.AlgebraicGeometry.Space.nontrivial_chartStalkTensorEtaleLocalRing_iff_mem_supp
+    {x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X} (V : Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood x)
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX) :
+    Nontrivial (Stacks.AlgebraicGeometry.Space.chartStalkTensorEtaleLocalRing.{u, u} B S hS X hX V F) ↔
+      Stacks.AlgebraicGeometry.Space.chartPoint B S hS X V ∈ Stacks.SheafOfModules.supp (Stacks.AlgebraicGeometry.Space.restrictToChart B S hS hX F V.chart) :=
+  (Stacks.AlgebraicGeometry.Space.nontrivial_chartStalkTensorEtaleLocalRing_iff B S hS X hX V F).trans
+    (Stacks.AlgebraicGeometry.Space.nontrivial_chartZariskiModuleStalk_iff_mem_supp B S hS X hX V F)
 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (X : AlgebraicSpaces B S hS) (U : SmallEtale B S hS X.obj)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
 
 /-! ### Small étale neighbourhoods from geometric points of a chart -/
 
@@ -285,9 +285,9 @@ image geometric point of `X` is the section defining `y`.
 This inverts `AlgebraicGeometry.Space.neighborhoodPoint`, which reads off from a small étale
 neighbourhood the geometric point of its chart; see
 `AlgebraicGeometry.Space.neighborhoodPoint_ofChartGeometricPoint`. -/
-noncomputable def SmallEtaleNeighborhood.ofChartGeometricPoint
-    (y : GeometricPoint B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj U))) :
-    SmallEtaleNeighborhood (geometricPointMap U.obj.hom y) where
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood.ofChartGeometricPoint
+    (y : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS (yoneda.obj ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj U))) :
+    Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood (Stacks.AlgebraicGeometry.Space.geometricPointMap U.obj.hom y) where
   chart := U
   point := y.val.value
   point_comp := rfl
@@ -295,28 +295,28 @@ noncomputable def SmallEtaleNeighborhood.ofChartGeometricPoint
 /-- The chart of `AlgebraicGeometry.Space.SmallEtaleNeighborhood.ofChartGeometricPoint` is the
 chart it was built from. -/
 @[simp]
-theorem SmallEtaleNeighborhood.ofChartGeometricPoint_chart
-    (y : GeometricPoint B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj U))) :
-    (SmallEtaleNeighborhood.ofChartGeometricPoint B S hS X U y).chart = U :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood.ofChartGeometricPoint_chart
+    (y : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS (yoneda.obj ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj U))) :
+    (Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood.ofChartGeometricPoint B S hS X U y).chart = U :=
   rfl
 
 /-- `AlgebraicGeometry.Space.SmallEtaleNeighborhood.ofChartGeometricPoint` is a section of
 `AlgebraicGeometry.Space.neighborhoodPoint`. -/
 @[simp]
-theorem neighborhoodPoint_ofChartGeometricPoint
-    (y : GeometricPoint B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj U))) :
-    neighborhoodPoint B S hS X.obj
-        (SmallEtaleNeighborhood.ofChartGeometricPoint B S hS X U y) = y :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.neighborhoodPoint_ofChartGeometricPoint
+    (y : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS (yoneda.obj ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj U))) :
+    Stacks.AlgebraicGeometry.Space.neighborhoodPoint B S hS X.obj
+        (Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood.ofChartGeometricPoint B S hS X U y) = y :=
   rfl
 
 /-- The point of the chart scheme at which
 `AlgebraicGeometry.Space.SmallEtaleNeighborhood.ofChartGeometricPoint` takes its Zariski stalk
 is the point of the chart scheme underlying the geometric point it was built from. -/
 @[simp]
-theorem chartPoint_ofChartGeometricPoint
-    (y : GeometricPoint B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj U))) :
-    chartPoint B S hS X.obj (SmallEtaleNeighborhood.ofChartGeometricPoint B S hS X U y) =
-      pointsToScheme B S hS ((SmallEtale.toOver B S hS X.obj).obj U) y.image :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartPoint_ofChartGeometricPoint
+    (y : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS (yoneda.obj ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj U))) :
+    Stacks.AlgebraicGeometry.Space.chartPoint B S hS X.obj (Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood.ofChartGeometricPoint B S hS X U y) =
+      Stacks.AlgebraicGeometry.Space.pointsToScheme B S hS ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj U) y.image :=
   rfl
 
 /-! ### The support equality of Stacks 07TY under the comparison of Stacks 05VP -/
@@ -342,50 +342,50 @@ representative of a point of the chart for one inclusion
 (`AlgebraicGeometry.Space.exists_geometricRepresentative`), and the étale lift of a geometric
 point, Stacks 05VN, for the other
 (`AlgebraicGeometry.Space.exists_geometricPoint_lift_of_isEtale`). -/
-theorem supp_restrictToChart_eq_preimage_supportOfSheaf
-    (F : Modules.{u, u} B S hS X.obj X.property)
-    (hcomp : ∀ (x : GeometricPoint B S hS X.obj) (V : SmallEtaleNeighborhood x),
-      Nonempty (chartStalkTensorEtaleLocalRing.{u, u} B S hS X.obj X.property V F ≅
-        geometricModuleStalk B S hS X x F)) :
-    SheafOfModules.supp (restrictToChart B S hS X.property F U) =
-      (fun u => pointsMap B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj U))
+theorem _root_.Stacks.AlgebraicGeometry.Space.supp_restrictToChart_eq_preimage_supportOfSheaf
+    (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (hcomp : ∀ (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj) (V : Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood x),
+      Nonempty (Stacks.AlgebraicGeometry.Space.chartStalkTensorEtaleLocalRing.{u, u} B S hS X.obj X.property V F ≅
+        Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X x F)) :
+    Stacks.SheafOfModules.supp (Stacks.AlgebraicGeometry.Space.restrictToChart B S hS X.property F U) =
+      (fun u => Stacks.AlgebraicGeometry.Space.pointsMap B S hS (yoneda.obj ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj U))
           U.obj.hom
-          ((pointsEquivScheme B S hS ((SmallEtale.toOver B S hS X.obj).obj U)).symm u)) ⁻¹'
-        supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj F) := by
-  have key : ∀ (y : GeometricPoint B S hS
-        (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj U))),
-      Nontrivial (geometricModuleStalk B S hS X (geometricPointMap U.obj.hom y) F) ↔
-        pointsToScheme B S hS ((SmallEtale.toOver B S hS X.obj).obj U) y.image ∈
-          SheafOfModules.supp (restrictToChart B S hS X.property F U) := by
+          ((Stacks.AlgebraicGeometry.Space.pointsEquivScheme B S hS ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj U)).symm u)) ⁻¹'
+        Stacks.AlgebraicGeometry.Space.supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj F) := by
+  have key : ∀ (y : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS
+        (yoneda.obj ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj U))),
+      Nontrivial (Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X (Stacks.AlgebraicGeometry.Space.geometricPointMap U.obj.hom y) F) ↔
+        Stacks.AlgebraicGeometry.Space.pointsToScheme B S hS ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj U) y.image ∈
+          Stacks.SheafOfModules.supp (Stacks.AlgebraicGeometry.Space.restrictToChart B S hS X.property F U) := by
     intro y
     refine Iff.trans ?_
-      (nontrivial_chartStalkTensorEtaleLocalRing_iff_mem_supp B S hS X.obj X.property
-        (SmallEtaleNeighborhood.ofChartGeometricPoint B S hS X U y) F)
+      (Stacks.AlgebraicGeometry.Space.nontrivial_chartStalkTensorEtaleLocalRing_iff_mem_supp B S hS X.obj X.property
+        (Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood.ofChartGeometricPoint B S hS X U y) F)
     exact (Equiv.ofBijective _ (ConcreteCategory.bijective_of_isIso
-      (hcomp (geometricPointMap U.obj.hom y)
-          (SmallEtaleNeighborhood.ofChartGeometricPoint B S hS X U y)).some.hom)
+      (hcomp (Stacks.AlgebraicGeometry.Space.geometricPointMap U.obj.hom y)
+          (Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood.ofChartGeometricPoint B S hS X U y)).some.hom)
       ).nontrivial_congr.symm
   ext u
-  have hyu : pointsToScheme B S hS ((SmallEtale.toOver B S hS X.obj).obj U)
-      ((pointsEquivScheme B S hS ((SmallEtale.toOver B S hS X.obj).obj U)).symm u) = u :=
-    (pointsEquivScheme B S hS ((SmallEtale.toOver B S hS X.obj).obj U)).apply_symm_apply u
+  have hyu : Stacks.AlgebraicGeometry.Space.pointsToScheme B S hS ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj U)
+      ((Stacks.AlgebraicGeometry.Space.pointsEquivScheme B S hS ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj U)).symm u) = u :=
+    (Stacks.AlgebraicGeometry.Space.pointsEquivScheme B S hS ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj U)).apply_symm_apply u
   constructor
   · intro hu
-    obtain ⟨ybar, hybar⟩ := exists_geometricRepresentative B S hS
-      (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj U))
-      ((pointsEquivScheme B S hS ((SmallEtale.toOver B S hS X.obj).obj U)).symm u)
-    refine (mem_supportOfSheaf_iff_nontrivial_geometricModuleStalk B S hS X F _).mpr
-      ⟨geometricPointMap U.obj.hom ybar, ?_, (key ybar).mpr ?_⟩
-    · exact (geometricPointMap_image U.obj.hom ybar).trans (congrArg _ hybar)
+    obtain ⟨ybar, hybar⟩ := Stacks.AlgebraicGeometry.Space.exists_geometricRepresentative B S hS
+      (yoneda.obj ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj U))
+      ((Stacks.AlgebraicGeometry.Space.pointsEquivScheme B S hS ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj U)).symm u)
+    refine (Stacks.AlgebraicGeometry.Space.mem_supportOfSheaf_iff_nontrivial_geometricModuleStalk B S hS X F _).mpr
+      ⟨Stacks.AlgebraicGeometry.Space.geometricPointMap U.obj.hom ybar, ?_, (key ybar).mpr ?_⟩
+    · exact (Stacks.AlgebraicGeometry.Space.geometricPointMap_image U.obj.hom ybar).trans (congrArg _ hybar)
     · rw [hybar, hyu]
       exact hu
   · intro hu
     obtain ⟨xbar, hlies, hnt⟩ :=
-      (mem_supportOfSheaf_iff_nontrivial_geometricModuleStalk B S hS X F _).mp hu
-    obtain ⟨ybar, hyb, hval⟩ := exists_geometricPoint_lift_of_isEtale B S hS
-      (isAlgebraicSpace_yoneda B S hS ((SmallEtale.toOver B S hS X.obj).obj U)) X.property
-      U.obj.hom (isEtale_chartToSpace B S hS X U) xbar _ hlies.symm
-    have hxy : geometricPointMap U.obj.hom ybar = xbar := Subtype.ext hval
+      (Stacks.AlgebraicGeometry.Space.mem_supportOfSheaf_iff_nontrivial_geometricModuleStalk B S hS X F _).mp hu
+    obtain ⟨ybar, hyb, hval⟩ := Stacks.AlgebraicGeometry.Space.exists_geometricPoint_lift_of_isEtale B S hS
+      (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj U)) X.property
+      U.obj.hom (Stacks.AlgebraicGeometry.Space.isEtale_chartToSpace B S hS X U) xbar _ hlies.symm
+    have hxy : Stacks.AlgebraicGeometry.Space.geometricPointMap U.obj.hom ybar = xbar := Subtype.ext hval
     have hmem := (key ybar).mp (hxy ▸ hnt)
     rwa [hyb, hyu] at hmem
 

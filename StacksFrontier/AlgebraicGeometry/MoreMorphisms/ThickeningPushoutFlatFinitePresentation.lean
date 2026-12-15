@@ -226,10 +226,10 @@ private theorem appLE_properties_of_cube
   have hVRa : IsAffineOpen (d ⁻¹ᵁ V) := hV.preimage d
   have hVQ'a : IsAffineOpen (c ⁻¹ᵁ V) := hV.preimage c
   -- the two cocartesian squares of rings of sections
-  have hPushL := isPushout_appLE_of_isPullback hv (V := b ⁻¹ᵁ U)
+  have hPushL := AlgebraicGeometry.isPushout_appLE_of_isPullback hv (V := b ⁻¹ᵁ U)
     (U := d ⁻¹ᵁ V) (V' := f ⁻¹ᵁ (b ⁻¹ᵁ U)) (U' := g ⁻¹ᵁ (d ⁻¹ᵁ V))
     hUY hVRa hVR hUX le_rfl (le_antisymm (le_inf le_rfl hVQ) inf_le_left)
-  have hPushR := isPushout_appLE_of_isPullback hw (V := a ⁻¹ᵁ U)
+  have hPushR := AlgebraicGeometry.isPushout_appLE_of_isPullback hw (V := a ⁻¹ᵁ U)
     (U := c ⁻¹ᵁ V) (V' := f ⁻¹ᵁ (b ⁻¹ᵁ U)) (U' := g ⁻¹ᵁ (d ⁻¹ᵁ V))
     hUX' hVQ'a hVQ' hUX hiS.ge
     (by

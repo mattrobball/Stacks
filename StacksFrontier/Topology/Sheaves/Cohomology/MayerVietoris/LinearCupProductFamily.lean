@@ -104,8 +104,8 @@ agrees by `openSections_eq`.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
 open TopologicalSpace
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedSectionsLeray (sectionsOverOpen)
 open Stacks.Cohomology.GlobalKunneth (baseRing)
 open Stacks.Cohomology.LinearDerivedSections
@@ -595,7 +595,7 @@ structure CupData (K M : CochainComplex (Modules X) ℤ) where
   /-- A complex of `A`-modules. -/
   T : CochainComplex (ModuleCat.{u} (baseRing X)) ℤ
   /-- `T` is K-flat. -/
-  T_kFlat : T.KFlat
+  T_kFlat : (Stacks.CochainComplex.KFlat T)
   /-- The terms of `T` are flat `A`-modules. -/
   T_flat : ∀ i : ℤ, Module.Flat (baseRing X) (T.X i)
   /-- A complex of `𝒪_X`-modules. -/

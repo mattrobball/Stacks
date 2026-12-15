@@ -15,7 +15,7 @@ public import StacksFrontier.AlgebraicGeometry.BaseChange.FlatSource.Global
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedBaseChange
-open DerivedCategory RingedSpaceModuleAdjunction
+open DerivedCategory _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -56,7 +56,7 @@ variable (S : Stacks.AlgebraicGeometry.TopDegreeBaseChangeSituation.{u})
 /-- In a top-degree base-change situation the higher direct images along `f'` of quasi-coherent
 modules vanish above `d`, in the shape the amplitude lemmas consume. -/
 theorem vanishes_above_f' : ∀ i : ℤ, (S.d : ℤ) < i → ∀ F : S.X'.Modules, F.IsQuasicoherent →
-    IsZero (((Scheme.Modules.pushforward S.f').rightDerivedPlus i).obj F) := fun i hi F hF =>
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') i)).obj F) := fun i hi F hF =>
   have : F.IsQuasicoherent := hF
   isZero_rightDerivedPlus_pushforward_baseChange S i hi F
 

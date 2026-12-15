@@ -63,14 +63,14 @@ variable {X : Scheme.{u}}
 /-- **Every reflexive power of a coherent module on a locally Noetherian scheme is coherent**,
 the index `0` included. -/
 theorem isCoherent_reflexivePower' [IsLocallyNoetherian X] (F : X.Modules)
-    (hF : _root_.SheafOfModules.IsCoherent F) :
-    ∀ n : ℕ, _root_.SheafOfModules.IsCoherent (reflexivePower F n)
+    (hF : Root.SheafOfModules.IsCoherent F) :
+    ∀ n : ℕ, Root.SheafOfModules.IsCoherent (reflexivePower F n)
   | 0 => Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
   | n + 1 => isCoherent_reflexivePower F hF n
 
 /-- **Every reflexive power of a coherent reflexive module is reflexive.** -/
-theorem isReflexive_reflexivePower [IsIntegral X] [IsLocallyNoetherian X] (F : X.Modules)
-    (hc : _root_.SheafOfModules.IsCoherent F) (hF : IsReflexive F) :
+theorem isReflexive_reflexivePower [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] (F : X.Modules)
+    (hc : Root.SheafOfModules.IsCoherent F) (hF : IsReflexive F) :
     ∀ n : ℕ, IsReflexive (reflexivePower F n)
   | 0 => isReflexive_unit X
   | 1 => hF
@@ -84,13 +84,13 @@ theorem isReflexive_reflexivePower [IsIntegral X] [IsLocallyNoetherian X] (F : X
 /-- **Every reflexive power is recovered from its restriction to an open whose complement has
 codimension at least two**: for a coherent reflexive `ℱ` on an integral, locally Noetherian, normal
 scheme, the canonical map `ℱ^{[n]} ⟶ i_*(ℱ^{[n]}|_V)` is an isomorphism. -/
-theorem isIso_unit_reflexivePower [IsIntegral X] [IsLocallyNoetherian X] [IsNormal X]
-    (F : X.Modules) (hc : _root_.SheafOfModules.IsCoherent F) (hF : IsReflexive F) (V : X.Opens)
+theorem isIso_unit_reflexivePower [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] [IsNormal X]
+    (F : X.Modules) (hc : Root.SheafOfModules.IsCoherent F) (hF : IsReflexive F) (V : X.Opens)
     (hV : ∀ x : X, x ∉ V →
-      (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x)) (n : ℕ) :
+      (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x)) (n : ℕ) :
     IsIso ((Scheme.Modules.pullbackPushforwardAdjunction V.ι).unit.app
       (reflexivePower F n)) := by
-  have : _root_.SheafOfModules.IsCoherent (reflexivePower F n) := isCoherent_reflexivePower' F hc n
+  have : Root.SheafOfModules.IsCoherent (reflexivePower F n) := isCoherent_reflexivePower' F hc n
   refine isIso_unit_restrict_pushforward_of_depth_ge_two X (reflexivePower F n) V fun x hx => ?_
   exact two_le_depth_stalk_of_isCoherent_of_isReflexive (reflexivePower F n) ‹_›
     (isReflexive_reflexivePower F hc hF n) x
@@ -99,11 +99,11 @@ theorem isIso_unit_reflexivePower [IsIntegral X] [IsLocallyNoetherian X] [IsNorm
 /-- For a coherent reflexive `ℱ` on an integral, locally Noetherian, normal scheme there is an
 open `V` whose complement has codimension at least two, on which `ℱ` is finite locally free, and
 from whose restrictions all the reflexive powers are recovered. -/
-theorem exists_open_isIso_unit_forall_reflexivePower [IsIntegral X] [IsLocallyNoetherian X]
-    [IsNormal X] (F : X.Modules) [_root_.SheafOfModules.IsCoherent F] (hF : IsReflexive F) :
+theorem exists_open_isIso_unit_forall_reflexivePower [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
+    [IsNormal X] (F : X.Modules) [Root.SheafOfModules.IsCoherent F] (hF : IsReflexive F) :
     ∃ V : X.Opens,
       (∀ x : X, x ∉ V →
-        (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x)) ∧
+        (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x)) ∧
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree (F.restrict V.ι) ∧
       ∀ n : ℕ, IsIso ((Scheme.Modules.pullbackPushforwardAdjunction V.ι).unit.app
         (reflexivePower F n)) := by
@@ -115,11 +115,11 @@ theorem exists_open_isIso_unit_forall_reflexivePower [IsIntegral X] [IsLocallyNo
 codimension at least two, restriction `Γ(W, ℱ^{[n]}) → Γ(V ⊓ W, ℱ^{[n]})` is bijective for every
 open `W` and every `n`. -/
 @[sga "6 II 2.2.7.2" "more general"]
-theorem bijective_resF_inf_reflexivePower [IsIntegral X] [IsLocallyNoetherian X] [IsNormal X]
-    (F : X.Modules) (hc : _root_.SheafOfModules.IsCoherent F) (hF : IsReflexive F)
+theorem bijective_resF_inf_reflexivePower [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] [IsNormal X]
+    (F : X.Modules) (hc : Root.SheafOfModules.IsCoherent F) (hF : IsReflexive F)
     (V : X.Opens)
     (hV : ∀ x : X, x ∉ V →
-      (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x)) (n : ℕ)
+      (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x)) (n : ℕ)
     (W : X.Opens) :
     Function.Bijective fun ξ : Γ(reflexivePower F n, W) =>
       Stacks.AlgebraicGeometry.PushforwardRegularity.resF (reflexivePower F n)

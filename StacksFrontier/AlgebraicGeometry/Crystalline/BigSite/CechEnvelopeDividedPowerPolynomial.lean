@@ -46,6 +46,7 @@ section of its retraction onto `Γ(U_0 ∩ ⋯ ∩ U_n)`
 * [Stacks Project, Tag 07K4](https://stacks.math.columbia.edu/tag/07K4)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -58,13 +59,13 @@ attribute [local instance high]
 
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace Crystalline
 
-open DividedPowers
+open _root_.DividedPowers
 
 section Unramified
 
@@ -72,7 +73,7 @@ section Unramified
 finite type: two algebra maps which agree modulo a locally nilpotent ideal are equal. -/
 theorem algHom_ext_of_isLocallyNilpotent {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
     [Algebra R S] [Algebra R T] [Algebra.FormallyUnramified R S] [Algebra.FiniteType R S]
-    (L : Ideal T) (hL : L.IsLocallyNilpotent) (g₁ g₂ : S →ₐ[R] T)
+    (L : Ideal T) (hL : (Stacks.Ideal.IsLocallyNilpotent L)) (g₁ g₂ : S →ₐ[R] T)
     (h : ∀ x, g₁ x - g₂ x ∈ L) : g₁ = g₂ := by
   classical
   obtain ⟨s, hs⟩ := Algebra.FiniteType.out (R := R) (A := S)
@@ -127,7 +128,7 @@ include ht' in
 /-- **Uniqueness of lifts for an algebra with étale coordinates**: two algebra maps out of `B'`
 which agree on the coordinates and agree modulo a locally nilpotent ideal are equal. -/
 theorem algHom_ext_of_etaleCoordinates {Q : Type*} [CommRing Q] [Algebra R Q] (L : Ideal Q)
-    (hL : L.IsLocallyNilpotent) (g₁ g₂ : B' →ₐ[R] Q) (hg : ∀ i, g₁ (t' i) = g₂ (t' i))
+    (hL : (Stacks.Ideal.IsLocallyNilpotent L)) (g₁ g₂ : B' →ₐ[R] Q) (hg : ∀ i, g₁ (t' i) = g₂ (t' i))
     (h : ∀ x, g₁ x - g₂ x ∈ L) : g₁ = g₂ := by
   let : Algebra (MvPolynomial (Fin m) R) B' := (MvPolynomial.aeval t').toRingHom.toAlgebra
   have : Algebra.Etale (MvPolynomial (Fin m) R) B' := ht'
@@ -150,7 +151,7 @@ include ht' in
 nilpotent kernel, with prescribed values on the coordinates. -/
 theorem exists_algHom_lift_of_etaleCoordinates {Q Q' : Type u} [CommRing Q] [CommRing Q']
     [Algebra R Q] [Algebra R Q'] (f : Q →ₐ[R] Q') (hf : Function.Surjective f)
-    (hker : (RingHom.ker (f : Q →+* Q')).IsLocallyNilpotent) (g : B' →ₐ[R] Q') (v : Fin m → Q)
+    (hker : (Stacks.Ideal.IsLocallyNilpotent (RingHom.ker (f : Q →+* Q')))) (g : B' →ₐ[R] Q') (v : Fin m → Q)
     (hv : ∀ i, f (v i) = g (t' i)) :
     ∃ ρ : B' →ₐ[R] Q, f.comp ρ = g ∧ ∀ i, ρ (t' i) = v i := by
   let : Algebra (MvPolynomial (Fin m) R) B' := (MvPolynomial.aeval t').toRingHom.toAlgebra
@@ -189,37 +190,37 @@ variable (C : DividedPowerRing.{u}) (W : Type u)
 /-- An element of the divided power polynomial algebra lies in its divided power ideal exactly
 when its augmentation lies in the divided power ideal of the coefficients. -/
 theorem mem_dividedPowerPolynomialIdeal_iff (x : DividedPowerAlgebra C (W →₀ C)) :
-    x ∈ dividedPowerPolynomialIdeal C.ideal W ↔
-      dividedPowerPolynomialAugmentation C W x ∈ C.ideal := by
+    x ∈ DividedPowers.dividedPowerPolynomialIdeal C.ideal W ↔
+      DividedPowers.dividedPowerPolynomialAugmentation C W x ∈ C.ideal := by
   refine ⟨fun hx => ?_, fun hx => ?_⟩
-  · have hle : dividedPowerPolynomialIdeal C.ideal W ≤
-        C.ideal.comap (dividedPowerPolynomialAugmentation C W).toRingHom := by
+  · have hle : DividedPowers.dividedPowerPolynomialIdeal C.ideal W ≤
+        C.ideal.comap (DividedPowers.dividedPowerPolynomialAugmentation C W).toRingHom := by
       apply sup_le
       · rw [Ideal.map_le_iff_le_comap]
         intro a ha
-        change dividedPowerPolynomialAugmentation C W (algebraMap C _ a) ∈ C.ideal
+        change DividedPowers.dividedPowerPolynomialAugmentation C W (algebraMap C _ a) ∈ C.ideal
         rw [AlgHom.commutes]
         exact ha
       · intro z hz
-        change dividedPowerPolynomialAugmentation C W z ∈ C.ideal
-        rw [show dividedPowerPolynomialAugmentation C W z = 0 from hz]
+        change DividedPowers.dividedPowerPolynomialAugmentation C W z ∈ C.ideal
+        rw [show DividedPowers.dividedPowerPolynomialAugmentation C W z = 0 from hz]
         exact C.ideal.zero_mem
     exact hle hx
-  · rw [show x = algebraMap C _ (dividedPowerPolynomialAugmentation C W x) +
-        (x - algebraMap C _ (dividedPowerPolynomialAugmentation C W x)) by ring]
+  · rw [show x = algebraMap C _ (DividedPowers.dividedPowerPolynomialAugmentation C W x) +
+        (x - algebraMap C _ (DividedPowers.dividedPowerPolynomialAugmentation C W x)) by ring]
     refine Submodule.add_mem_sup (Ideal.mem_map_of_mem _ hx) ?_
-    change dividedPowerPolynomialAugmentation C W _ = 0
+    change DividedPowers.dividedPowerPolynomialAugmentation C W _ = 0
     rw [map_sub, AlgHom.commutes, Algebra.algebraMap_self, RingHom.id_apply, sub_self]
 
 /-- The augmentation is a retraction of the coefficients. -/
 theorem dividedPowerPolynomialAugmentation_algebraMap (c : C) :
-    dividedPowerPolynomialAugmentation C W (algebraMap C _ c) = c := by
+    DividedPowers.dividedPowerPolynomialAugmentation C W (algebraMap C _ c) = c := by
   rw [AlgHom.commutes, Algebra.algebraMap_self, RingHom.id_apply]
 
 /-- The augmentation kills the variables. -/
 theorem dividedPowerPolynomialAugmentation_variable (w : W) :
-    dividedPowerPolynomialAugmentation C W (dividedPowerPolynomialVariable C w) = 0 :=
-  variable_mem_positiveIdeal C w
+    DividedPowers.dividedPowerPolynomialAugmentation C W (DividedPowers.dividedPowerPolynomialVariable C w) = 0 :=
+  DividedPowers.variable_mem_positiveIdeal C w
 
 end Augmentation
 
@@ -276,12 +277,12 @@ theorem exists_dpPolynomial_equiv_chartEnvelope {p : ℕ} (hp : p.Prime)
     ∃ (e : DPMorphism (polyRing C₀ (chartVariables d)).dividedPowers D.object.dividedPowers)
       (e' : DPMorphism D.object.dividedPowers (polyRing C₀ (chartVariables d)).dividedPowers),
       (∀ c, e.toRingHom (algebraMap C₀ _ c) = σ c) ∧
-      (∀ w, e.toRingHom (dividedPowerPolynomialVariable C₀ w) = chartTau C₀ t D σ w) ∧
+      (∀ w, e.toRingHom (DividedPowers.dividedPowerPolynomialVariable C₀ w) = chartTau C₀ t D σ w) ∧
       (∀ x, e.toRingHom (e'.toRingHom x) = x) ∧ (∀ y, e'.toRingHom (e.toRingHom y) = y) := by
   classical
   set W := chartVariables d
   set P := polyRing C₀ W
-  set aug := dividedPowerPolynomialAugmentation C₀ W
+  set aug := DividedPowers.dividedPowerPolynomialAugmentation C₀ W
   -- nilpotence
   have hpC₀ : IsNilpotent (p : C₀) := by simpa using hpA.map (algebraMap A C₀)
   have hnilC₀ := locallyNilpotent_dpIdeal hp C₀ hpC₀
@@ -290,7 +291,7 @@ theorem exists_dpPolynomial_equiv_chartEnvelope {p : ℕ} (hp : p.Prime)
   have hnilP := locallyNilpotent_dpIdeal hp P (by simpa using hpC₀.map (algebraMap C₀ P))
   have hkeraug : ∀ x : P, aug x = 0 → x ∈ P.ideal := fun x hx =>
     (mem_dividedPowerPolynomialIdeal_iff C₀ W x).mpr (by rw [hx]; exact C₀.ideal.zero_mem)
-  have hnilaug : (RingHom.ker aug.toRingHom).IsLocallyNilpotent :=
+  have hnilaug : (Stacks.Ideal.IsLocallyNilpotent (RingHom.ker aug.toRingHom)) :=
     fun x hx => hnilP x (hkeraug x hx)
   -- `σ` and the variables `τ`
   have hσdp : IsDPMorphism C₀.dividedPowers D.object.dividedPowers σ :=
@@ -304,11 +305,11 @@ theorem exists_dpPolynomial_equiv_chartEnvelope {p : ℕ} (hp : p.Prime)
     intro w
     have h2 := D.object.ideal.neg_mem (hσ_single w.down.1.succ (t _ w.down.2))
     rwa [neg_sub] at h2
-  obtain ⟨φ, hφ, -⟩ := existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial C₀ W
+  obtain ⟨φ, hφ, -⟩ := DividedPowers.existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial C₀ W
     D.object σDP (fun w => ⟨_, hτ w⟩)
   have hφcoeff : ∀ c, φ.toRingHom (algebraMap C₀ P c) = σ c := fun c =>
     congrArg (fun q => q.toRingHom c) hφ.1
-  have hφvar : ∀ w, φ.toRingHom (dividedPowerPolynomialVariable C₀ w) = chartTau C₀ t D σ w :=
+  have hφvar : ∀ w, φ.toRingHom (DividedPowers.dividedPowerPolynomialVariable C₀ w) = chartTau C₀ t D σ w :=
     hφ.2
   -- the lifts `ρ_k : B_k → C₀⟨τ⟩`
   let augA : P →ₐ[A] C₀ := aug.restrictScalars A
@@ -316,11 +317,11 @@ theorem exists_dpPolynomial_equiv_chartEnvelope {p : ℕ} (hp : p.Prime)
     ⟨algebraMap C₀ P c, dividedPowerPolynomialAugmentation_algebraMap C₀ W c⟩
   have hρ : ∀ k : Fin n, ∃ ρ : B k.succ →ₐ[A] P, augA.comp ρ = r k.succ ∧
       ∀ i, ρ (t k.succ i) = algebraMap C₀ P (r k.succ (t k.succ i)) +
-        dividedPowerPolynomialVariable C₀ (⟨⟨k, i⟩⟩ : W) := by
+        DividedPowers.dividedPowerPolynomialVariable C₀ (⟨⟨k, i⟩⟩ : W) := by
     intro k
     refine exists_algHom_lift_of_etaleCoordinates (t k.succ) (ht k.succ) augA haug_surj
       hnilaug (r k.succ) _ (fun i => ?_)
-    change aug (algebraMap C₀ P _ + dividedPowerPolynomialVariable C₀ _) = _
+    change aug (algebraMap C₀ P _ + DividedPowers.dividedPowerPolynomialVariable C₀ _) = _
     rw [map_add, dividedPowerPolynomialAugmentation_algebraMap,
       dividedPowerPolynomialAugmentation_variable, add_zero]
   choose ρs hρaug hρt using hρ
@@ -342,11 +343,11 @@ theorem exists_dpPolynomial_equiv_chartEnvelope {p : ℕ} (hp : p.Prime)
   have hΦJ : (etaleChartIdeal C₀ r).map (Φ : (⨂[A] k, B k) →+* P) ≤ P.ideal := by
     rw [Ideal.map_le_iff_le_comap]
     intro x hx
-    change Φ x ∈ dividedPowerPolynomialIdeal C₀.ideal W
+    change Φ x ∈ DividedPowers.dividedPowerPolynomialIdeal C₀.ideal W
     rw [mem_dividedPowerPolynomialIdeal_iff, hΦaug']
     exact Ideal.Quotient.eq_zero_iff_mem.mp hx
   let a : DPMorphism A.dividedPowers P.dividedPowers :=
-    (setIndexedDividedPowerPolynomialCoefficientDPMorphism C₀ W).comp (DPMorphism.mk' hC₀dp)
+    (DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism C₀ W).comp (DPMorphism.mk' hC₀dp)
   have hΦa : (Φ : (⨂[A] k, B k) →+* P).comp (algebraMap A (⨂[A] k, B k)) = a.toRingHom := by
     ext z
     change Φ (algebraMap A _ z) = algebraMap C₀ P (algebraMap A C₀ z)
@@ -405,15 +406,15 @@ theorem exists_dpPolynomial_equiv_chartEnvelope {p : ℕ} (hp : p.Prime)
     exact fun c => congrArg (fun f => f c) this
   -- `ψ ∘ φ` is the identity of `C₀⟨τ⟩`
   have hψφ : ψ.comp φ = DPMorphism.id P.dividedPowers := by
-    have hu := existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial C₀ W P
-      (setIndexedDividedPowerPolynomialCoefficientDPMorphism C₀ W)
-      (fun w => ⟨_, variable_mem_polynomialIdeal C₀ w⟩)
+    have hu := DividedPowers.existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial C₀ W P
+      (DividedPowers.setIndexedDividedPowerPolynomialCoefficientDPMorphism C₀ W)
+      (fun w => ⟨_, DividedPowers.variable_mem_polynomialIdeal C₀ w⟩)
     refine hu.unique ⟨?_, fun w => ?_⟩ ⟨?_, fun w => rfl⟩
     · apply DPMorphism.ext
       funext c
       change ψ.toRingHom (φ.toRingHom (algebraMap C₀ P c)) = algebraMap C₀ P c
       rw [hφcoeff, hψσ]
-    · change ψ.toRingHom (φ.toRingHom (dividedPowerPolynomialVariable C₀ w)) = _
+    · change ψ.toRingHom (φ.toRingHom (DividedPowers.dividedPowerPolynomialVariable C₀ w)) = _
       rw [hφvar, chartTau, map_sub, hψalg, hψσ]
       change piLift ρ _ - _ = _
       rw [piLift_single, hρsucc, hρt, add_sub_cancel_left]
@@ -482,7 +483,7 @@ end Crystalline
 
 namespace Crystalline.GlobalCrystallineSituation.CechEnvelope
 
-open CategoryTheory AlgebraicGeometry DividedPowers DeRhamPair
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.DividedPowers DeRhamPair
 
 section SingleLift
 
@@ -556,7 +557,7 @@ theorem exists_dpPolynomial_equiv_envelope_const {p : ℕ} (hp : p.Prime)
         (envelope (U := fun _ : Fin (n + 1) => U₀) (fun _ => L₀)).algebraMap.toRingHom
           (PiTensorProduct.singleAlgHom 0 b)) ∧
       (∀ w : chartVariables (fun _ : Fin (n + 1) => d),
-        e.toRingHom (dividedPowerPolynomialVariable L₀.dividedPowerRing w) =
+        e.toRingHom (DividedPowers.dividedPowerPolynomialVariable L₀.dividedPowerRing w) =
           (envelope (U := fun _ : Fin (n + 1) => U₀) (fun _ => L₀)).algebraMap.toRingHom
             (PiTensorProduct.singleAlgHom w.down.1.succ (t w.down.2)) -
           (envelope (U := fun _ : Fin (n + 1) => U₀) (fun _ => L₀)).algebraMap.toRingHom
@@ -697,7 +698,7 @@ theorem exists_dpPolynomial_equiv_envelope_of_ideal_eq_bot {p : ℕ} (hp : p.Pri
           (polyRing (interDividedPowerRing (U := U) hI) (chartVariables d)).dividedPowers),
         (∀ c, e.toRingHom (algebraMap (interDividedPowerRing (U := U) hI) _ c) = σ c) ∧
         (∀ w : chartVariables d,
-          e.toRingHom (dividedPowerPolynomialVariable (interDividedPowerRing (U := U) hI) w) =
+          e.toRingHom (DividedPowers.dividedPowerPolynomialVariable (interDividedPowerRing (U := U) hI) w) =
             (envelope L).algebraMap.toRingHom
               (PiTensorProduct.singleAlgHom w.down.1.succ (t _ w.down.2)) -
             σ (component L w.down.1.succ (t _ w.down.2))) ∧
@@ -770,3 +771,5 @@ theorem baseSectionsRing_trivialBaseSituation_ideal :
 end TrivialBase
 
 end Crystalline.GlobalCrystallineSituation.CechEnvelope
+end
+end Stacks

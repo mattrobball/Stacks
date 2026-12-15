@@ -57,13 +57,15 @@ type form: each stage is a polynomial algebra in finitely many variables.
 * [Stacks Project, Tag 08PX](https://stacks.math.columbia.edu/tag/08PX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Simplicial
+open _root_.CategoryTheory Opposite Simplicial
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-- Forgetting the map to `B` turns a simplicial object of `A`-algebras over `B` into an
 augmented simplicial `A`-algebra. The augmentation on underlying simplicial sets is exactly the
@@ -310,7 +312,7 @@ lemma cosk_isCoskeletal {C : Type*} [Category C]
     [CategoryTheory.Limits.HasLimits C] (X : SimplicialObject C) (n : ℕ) :
     ((SimplicialObject.cosk n).obj X).IsCoskeletal n :=
   (SimplicialObject.isCoskeletal_iff_isIso _ n).mpr
-    ((SimplicialObject.nonempty_truncCoskAdj_and_isIso_coskAdj_unit_app
+    ((CategoryTheory.SimplicialObject.nonempty_truncCoskAdj_and_isIso_coskAdj_unit_app
       (C := C) (Nat.le_refl n)).2.1 _)
 
 private lemma over_augmentation_naturality {B : Type u} [CommRing B] [Algebra A B]
@@ -338,7 +340,7 @@ private lemma exists_next_stage {B : Type u} [CommRing B] [Algebra A B]
   let R := (SimplicialObject.cosk n).obj X
   have hR : R.IsCoskeletal n := cosk_isCoskeletal X n
   have hRn : IsIso ((SimplicialObject.coskAdj (n + 1)).unit.app R) :=
-    (SimplicialObject.nonempty_truncCoskAdj_and_isIso_coskAdj_unit_app
+    (CategoryTheory.SimplicialObject.nonempty_truncCoskAdj_and_isIso_coskAdj_unit_app
       (C := Over (CommAlgCat.of A B)) (Nat.le_succ n)).2.2 R inferInstance
   have hRn' : R.IsCoskeletal (n + 1) :=
     (SimplicialObject.isCoskeletal_iff_isIso _ _).mpr hRn
@@ -532,3 +534,4 @@ theorem exists_trivialKanFibration_from_finiteType_polynomial_simplicialAlgebra
 end CommAlgCat
 
 end
+end Stacks

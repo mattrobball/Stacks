@@ -470,7 +470,7 @@ end Glue
 
 section IndexHomUniverse
 
-open CategoryTheory.Functor CategoryTheory.Functor.FullImage
+open _root_.CategoryTheory.Functor CategoryTheory.Functor.FullImage
 
 variable {I : Type u} [Category.{v} I] [IsCofiltered I] (D : I ⥤ Scheme.{u})
   [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)] (c : Cone D)
@@ -490,11 +490,11 @@ theorem exists_map_of_pullback_canonical_of_isLimit' (hc : IsLimit c) (i : I)
       (Scheme.Modules.pullback (c.π.app j)).map φj ≫
           canHom (c.π.app j) (D.map e) (c.π.app i) (c.w e) G
         = canHom (c.π.app j) (D.map e) (c.π.app i) (c.w e) F ≫ φ := by
-  obtain ⟨j, gm, hgm⟩ := @exists_map_of_pullback_canonical_of_isLimit (FullImage D) _ _
+  obtain ⟨j, gm, hgm⟩ := @exists_map_of_pullback_canonical_of_isLimit (CategoryTheory.Functor.FullImage D) _ _
     (ι D) _ (cone D c) (isLimitCone D hc) ⟨i⟩ ‹_› ‹_› F G ‹_› ‹_› φ
-  refine ⟨j.as, hom D gm, ?_⟩
+  refine ⟨j.as, CategoryTheory.Functor.FullImage.hom D gm, ?_⟩
   exact exists_canonical_congr (c.π.app j.as) (map_hom D gm) (c.π.app i)
-    (c.w (hom D gm)) ((cone D c).w gm) F G φ hgm
+    (c.w (CategoryTheory.Functor.FullImage.hom D gm)) ((cone D c).w gm) F G φ hgm
 
 /-- **[Stacks Project, Tag 01ZR] (2), with the canonical identifications written out.**  This is
 the statement of the clause of the tag verbatim, obtained from

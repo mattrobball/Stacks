@@ -15,7 +15,7 @@ The chain of isomorphisms in the proof of [Stacks, Tag 0BRT], read from the rigi
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -49,7 +49,7 @@ variable (d : ℕ) [SmoothOfRelativeDimension d f]
     ((DerivedCategory.homologyFunctor S.Modules i).obj
       ((derivedPushforward f).obj K.obj)).IsQuasicoherent)
   (hΔ : ∀ (K : quasiCoherentDerivedCategory X) (i : ℤ),
-    ((DerivedCategory.homologyFunctor (pullback f f).Modules i).obj
+    ((DerivedCategory.homologyFunctor (Limits.pullback f f).Modules i).obj
       ((derivedPushforward (pullback.diagonal f)).obj K.obj)).IsQuasicoherent)
   [(quasiCoherentDerivedPushforward f hf).IsLeftAdjoint]
   [(quasiCoherentDerivedPushforward (pullback.diagonal f) hΔ).IsLeftAdjoint]
@@ -68,17 +68,17 @@ def isoSingleFunctorExteriorPowerOfDiagonal
           ((quasiCoherentDerivedPullback' (pullback.fst f f)).obj
             ((twistedInverseImage f hf).obj (DerivedPushforward.derivedStructureSheaf S))))).obj
         ((twistedInverseImage (pullback.diagonal f) hΔ).obj
-          (DerivedPushforward.derivedStructureSheaf (pullback f f))) ≅
+          (DerivedPushforward.derivedStructureSheaf (Limits.pullback f f))) ≅
       (twistedInverseImage (pullback.diagonal f) hΔ).obj
         ((quasiCoherentDerivedPullback' (pullback.fst f f)).obj
           ((twistedInverseImage f hf).obj (DerivedPushforward.derivedStructureSheaf S))))
     (eK : ((twistedInverseImage (pullback.diagonal f) hΔ).obj
-        (DerivedPushforward.derivedStructureSheaf (pullback f f))).obj ≅
+        (DerivedPushforward.derivedStructureSheaf (Limits.pullback f f))).obj ≅
       (DerivedCategory.singleFunctor X.Modules d).obj
-        (Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf (pullback.diagonal f)) d)) :
+        (AlgebraicGeometry.Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf (pullback.diagonal f)) d)) :
     ((twistedInverseImage f hf).obj (DerivedPushforward.derivedStructureSheaf S)).obj ≅
       (DerivedCategory.singleFunctor X.Modules (-d)).obj
-        (Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials f) d) :=
+        (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) d) :=
   let ω := (twistedInverseImage f hf).obj (DerivedPushforward.derivedStructureSheaf S)
   isoSingleFunctorExteriorPowerOfDerivedTensorIso f d ω.obj
     (((derivedTensor X).mapIso ((derivedPullbackDiagonalFstIso f).app ω.obj).symm).app _ ≪≫

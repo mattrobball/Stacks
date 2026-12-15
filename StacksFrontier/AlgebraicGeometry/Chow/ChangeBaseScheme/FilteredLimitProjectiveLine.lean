@@ -182,9 +182,9 @@ def projectiveLineSystem : FilteredBaseChangeSystem.{w, v, u} I :=
 /-- The projection `(X ×_S 𝐏¹_S) ×_S S' ⟶ (X ×_S 𝐏¹_S) ×_S S_i` of the projective-line system,
 with the structure morphism of the family written out. -/
 def plStageProjection (i : I) :
-    pullback (pullback.fst s.X.hom (relativeProjectiveLine s.limitBaseChange.base.S ↘
+    Limits.pullback (pullback.fst s.X.hom (relativeProjectiveLine s.limitBaseChange.base.S ↘
         s.limitBaseChange.base.S) ≫ s.X.hom) s.limitBaseChange.g ⟶
-      pullback (pullback.fst s.X.hom (relativeProjectiveLine s.limitBaseChange.base.S ↘
+      Limits.pullback (pullback.fst s.X.hom (relativeProjectiveLine s.limitBaseChange.base.S ↘
         s.limitBaseChange.base.S) ≫ s.X.hom) (s.stageToBase i) :=
   s.projectiveLineSystem.stageProjection i
 

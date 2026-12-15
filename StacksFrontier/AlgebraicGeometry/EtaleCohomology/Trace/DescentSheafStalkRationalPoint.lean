@@ -52,29 +52,31 @@ source omits.
 * [Stacks Project, Tag 03SW](https://stacks.math.columbia.edu/tag/03SW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Frobenius IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Frobenius _root_.IsLocalRing
 
 universe u r w v
 
 namespace AlgebraicGeometry.EtaleGaloisCovering
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} {H : Type w} [Group H] (C : EtaleGaloisCovering X H)
+variable {X : AlgebraicGeometry.Scheme.{u}} {H : Type w} [Group H] (C : EtaleGaloisCovering X H)
 
 section Comparison
 
-variable {K : Type u} [Field K] (y : Spec (.of K) ⟶ X) (Ω : Type u) [Field Ω] [IsAlgClosed Ω]
+variable {K : Type u} [Field K] (y : AlgebraicGeometry.Spec (.of K) ⟶ X) (Ω : Type u) [Field Ω] [IsAlgClosed Ω]
   [Algebra K Ω]
 
 /-- The residue field at the image of a point `y` with values in a field `K` maps to `K`. -/
 public def residueFieldToField : X.residueField (y (closedPoint K)) ⟶ CommRingCat.of K :=
-  X.descResidueField (Scheme.stalkClosedPointTo y)
+  X.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo y)
 
 /-- The point `y` factors as `Spec K ⟶ Spec κ(x) ⟶ X` through `residueFieldToField y`. -/
 public theorem spec_residueFieldToField_fromSpecResidueField :
-    Spec.map (residueFieldToField y) ≫ X.fromSpecResidueField (y (closedPoint K)) = y :=
-  Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField K X y
+    AlgebraicGeometry.Spec.map (residueFieldToField y) ≫ X.fromSpecResidueField (y (closedPoint K)) = y :=
+  AlgebraicGeometry.Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField K X y
 
 /-- The embedding over `κ(x)` of the algebraic closure of the residue field `κ(x)` at the image
 `x` of `y` into an algebraically closed extension `Ω` of `K`. -/
@@ -99,7 +101,7 @@ to the geometric point at the image `x` of `y`, by the embedding of the algebrai
 `κ(x)` into `Ω`. -/
 public def rationalPointHom :
     GeometricPoint.Hom (rationalGeometricPoint Ω y) (geometricPointAt X (y (closedPoint K))) where
-  hom := Spec.map (CommRingCat.ofHom (algebraicClosureEmbedding y Ω))
+  hom := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraicClosureEmbedding y Ω))
   comm := by
     have h : CommRingCat.ofHom (algebraMap (X.residueField (y (closedPoint K)))
           (AlgebraicClosure (X.residueField (y (closedPoint K))))) ≫
@@ -107,28 +109,28 @@ public def rationalPointHom :
         residueFieldToField y ≫ CommRingCat.ofHom (algebraMap K Ω) := by
       ext z
       exact algebraicClosureEmbedding_algebraMap y Ω z
-    change Spec.map _ ≫ Spec.map _ ≫ X.fromSpecResidueField _ = Spec.map _ ≫ y
+    change AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ ≫ X.fromSpecResidueField _ = AlgebraicGeometry.Spec.map _ ≫ y
     conv_rhs => rw [← spec_residueFieldToField_fromSpecResidueField y]
-    rw [← Category.assoc, ← Spec.map_comp, ← Category.assoc, ← Spec.map_comp, h]
+    rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, h]
 
 /-- The `n`-th power of the endomorphism `Spec σ` of the spectrum of a field is `Spec σⁿ`. -/
 public theorem spec_algEquiv_pow {k L : Type u} [Field k] [Field L] [Algebra k L] (σ : L ≃ₐ[k] L)
     (n : ℕ) :
-    End.asHom (End.of (Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom)) ^ n) =
-      Spec.map (CommRingCat.ofHom (σ ^ n).toAlgHom.toRingHom) := by
+    End.asHom (End.of (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom)) ^ n) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (σ ^ n).toAlgHom.toRingHom) := by
   induction n with
   | zero =>
     rw [pow_zero, pow_zero]
-    exact (Spec.map_id _).symm
+    exact (AlgebraicGeometry.Spec.map_id _).symm
   | succ n ih =>
-    calc End.asHom (End.of (Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom)) ^ (n + 1))
-        = Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫
-            End.asHom (End.of (Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom)) ^ n) := by
+    calc End.asHom (End.of (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom)) ^ (n + 1))
+        = AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫
+            End.asHom (End.of (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom)) ^ n) := by
           rw [pow_succ, End.mul_asHom]
-      _ = Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫
-            Spec.map (CommRingCat.ofHom (σ ^ n).toAlgHom.toRingHom) := by rw [ih]
-      _ = Spec.map (CommRingCat.ofHom (σ ^ (n + 1)).toAlgHom.toRingHom) := by
-          rw [← Spec.map_comp, pow_succ']
+      _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom (σ ^ n).toAlgHom.toRingHom) := by rw [ih]
+      _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (σ ^ (n + 1)).toAlgHom.toRingHom) := by
+          rw [← AlgebraicGeometry.Spec.map_comp, pow_succ']
           rfl
 
 variable [Fintype K] (p f : ℕ) [Fact p.Prime] [CharP Ω p]
@@ -159,8 +161,8 @@ public theorem galoisPointHom_comp_rationalPointHom (hcard : Fintype.card K = p 
     intro z
     rw [arithmeticFrobenius_apply, ← map_pow, hn, ← hG n, inv_pow, ← AlgEquiv.mul_apply,
       inv_mul_cancel, AlgEquiv.one_apply]
-  change Spec.map _ ≫ Spec.map _ = Spec.map _ ≫ _
-  rw [frobeniusPointHom_hom, spec_algEquiv_pow F n, ← Spec.map_comp, ← Spec.map_comp]
+  change AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ = AlgebraicGeometry.Spec.map _ ≫ _
+  rw [frobeniusPointHom_hom, spec_algEquiv_pow F n, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
   congr 1
   ext z
   change A.symm (ι z) = ι ((F ^ n) z)
@@ -202,7 +204,7 @@ public theorem stalkLinearEquiv_geometricFrobeniusStalk (hcard : Fintype.card K 
     (hn : Fintype.card K = Nat.card (X.residueField (y (closedPoint K))) ^ n)
     (a : (geometricPointAt X (y (closedPoint K))).source ⟶ C.cover.left)
     (ha : a ≫ C.cover.hom = (geometricPointAt X (y (closedPoint K))).hom)
-    (m : ((Scheme.pointSmallEtale (rationalGeometricPoint Ω y).hom).sheafFiber
+    (m : ((AlgebraicGeometry.Scheme.pointSmallEtale (rationalGeometricPoint Ω y).hom).sheafFiber
       (A := ModuleCat.{max (u + 1) v} Λ)).obj (C.descentSheaf Λ N ρ)) :
     C.stalkLinearEquiv Λ N ρ ((rationalPointHom y Ω).hom ≫ a)
         (C.rationalPointHom_comp_cover_hom y Ω a ha)
@@ -221,7 +223,7 @@ public theorem stalkLinearEquivOfIso_geometricFrobeniusStalk (hcard : Fintype.ca
     {F : Sheaf X.smallEtaleTopology (ModuleCat.{max (u + 1) v} Λ)} (e : F ≅ C.descentSheaf Λ N ρ)
     (a : (geometricPointAt X (y (closedPoint K))).source ⟶ C.cover.left)
     (ha : a ≫ C.cover.hom = (geometricPointAt X (y (closedPoint K))).hom)
-    (m : ((Scheme.pointSmallEtale (rationalGeometricPoint Ω y).hom).sheafFiber
+    (m : ((AlgebraicGeometry.Scheme.pointSmallEtale (rationalGeometricPoint Ω y).hom).sheafFiber
       (A := ModuleCat.{max (u + 1) v} Λ)).obj F) :
     C.stalkLinearEquivOfIso Λ N ρ e ((rationalPointHom y Ω).hom ≫ a)
         (C.rationalPointHom_comp_cover_hom y Ω a ha)
@@ -238,7 +240,7 @@ section InverseImage
 
 open Stacks.EtaleCohomology
 
-variable {X' : Scheme.{u}} (g : X' ⟶ X) {K : Type u} [Field K] [Fintype K] (y' : Spec (.of K) ⟶ X')
+variable {X' : AlgebraicGeometry.Scheme.{u}} (g : X' ⟶ X) {K : Type u} [Field K] [Fintype K] (y' : AlgebraicGeometry.Spec (.of K) ⟶ X')
   (Ω : Type u) [Field Ω] [IsAlgClosed Ω] [Algebra K Ω] (p f : ℕ) [Fact p.Prime] [CharP Ω p]
   (Λ : Type r) [Ring Λ] (N : Type (max (u + 1) r)) [AddCommGroup N] [Module Λ N]
   (ρ : H →* Module.End Λ N)
@@ -280,3 +282,4 @@ end InverseImage
 end AlgebraicGeometry.EtaleGaloisCovering
 
 end
+end Stacks

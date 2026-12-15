@@ -35,27 +35,29 @@ stack nor the source and target.
 * [Stacks Project, Tag 0DUS](https://stacks.math.columbia.edu/tag/0DUS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace FlatChart
 
 variable {𝒳 : AlgebraicStacks.{u, w} B S hS} {W V : BigFppfOver B S hS}
   {f : schemeStack.{u, w} B S hS W ⟶ 𝒳}
   (eU : StacksRepresentableCFG.EquivalenceOver (schemeStack.{u, w} B S hS W).val.val.p
-    (presheafOfCategories
+    (CategoryTheory.presheafOfCategories
       ((⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩ : AlgebraicSpaces B S hS).obj ⋙
         typeToCat)).p)
   (eR : StacksRepresentableCFG.EquivalenceOver
     (SelfIntersection.relation B S hS (schemeStack.{u, w} B S hS W).val 𝒳.val f.hom.hom).val.p
-    (presheafOfCategories
+    (CategoryTheory.presheafOfCategories
       ((⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ : AlgebraicSpaces B S hS).obj ⋙
         typeToCat)).p)
 
@@ -88,7 +90,7 @@ theorem groupoid_target_hom :
 variable {eU eR} in
 /-- The canonical 1-morphism `[W/R] ⟶ 𝒳` is an equivalence when it is one over the site. -/
 theorem isEquivalence_canonical
-    (hE : Functor.IsEquivalenceOver (quotientStack (presentation eU eR).groupoid).p 𝒳.val.val.p
+    (hE : CategoryTheory.Functor.IsEquivalenceOver (quotientStack (presentation eU eR).groupoid).p 𝒳.val.val.p
       (presentation eU eR).canonicalMap.toFunctor) :
     (canonical eU eR).IsEquivalence :=
   (CategoryTheory.Equivalence.mk (canonical eU eR) hE.inv hE.unitIso.symm
@@ -107,7 +109,7 @@ The open substack is the one of Stacks 0507 for the presentation `[W/R] ≃ 𝒳
 through the comparison of the projection of `[W/R]` with `f` that the presentation datum
 carries. -/
 theorem exists_openSubstack
-    (hE : Functor.IsEquivalenceOver (quotientStack (presentation eU eR).groupoid).p 𝒳.val.val.p
+    (hE : CategoryTheory.Functor.IsEquivalenceOver (quotientStack (presentation eU eR).groupoid).p 𝒳.val.val.p
       (presentation eU eR).canonicalMap.toFunctor)
     (Z : Subfunctor (yoneda.obj W))
     (hZ : Space.IsSubspaceWith B S hS (@AlgebraicGeometry.IsOpenImmersion.{u}) Z)
@@ -143,7 +145,7 @@ of `h_W` which jointly cover `h_W` in the fppf topology, then the `𝒰 i` cover
 (`AlgebraicGeometry.Stack.exists_local_hom_from_presentation`), the lift lies locally in some
 `Z i`, and an object mapping to an object of an open substack lies in it. -/
 theorem isOpenSubstackCover_of_presentation
-    (hE : Functor.IsEquivalenceOver (quotientStack (presentation eU eR).groupoid).p 𝒳.val.val.p
+    (hE : CategoryTheory.Functor.IsEquivalenceOver (quotientStack (presentation eU eR).groupoid).p 𝒳.val.val.p
       (presentation eU eR).canonicalMap.toFunctor)
     {I : Type*} (𝒰 : I → OpenSubstack 𝒳) (Z : I → Subfunctor (yoneda.obj W))
     (hchar : ∀ i (y : (fibredCategory B S hS (groupoid eU eR).objects.obj).val.obj),
@@ -159,7 +161,7 @@ theorem isOpenSubstackCover_of_presentation
   intro T x
   -- the sieve of arrows along which the pullback of `x` lies in one of the substacks
   let R' : Sieve T :=
-    { arrows := fun V f => ∃ i, (𝒰 i).property (Functor.pullbackFiber 𝒳.val.val.p x f).val
+    { arrows := fun V f => ∃ i, (𝒰 i).property (CategoryTheory.Functor.pullbackFiber 𝒳.val.val.p x f).val
       downward_closed := by
         rintro V V' f ⟨i, hi⟩ g
         exact ⟨i, (𝒰 i).prop_of_hom B S hS (Functor.IsStronglyCartesian.map 𝒳.val.val.p f
@@ -192,3 +194,4 @@ end FlatChart
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

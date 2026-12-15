@@ -58,9 +58,10 @@ degree zero and `ω` is dualizing, so that those cohomology modules are the fini
 * [Stacks Project, Tag 0A06](https://stacks.math.columbia.edu/tag/0A06)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance] HasDerivedCategory.standard
   Dualizing.hasProductsOfShape_nat_derivedCategory
@@ -204,3 +205,4 @@ theorem comp_eq_zero_of_homologyMap_localCohomology_eq_zero_of_bounded
 end Dualizing.LocalDuality
 
 end
+end Stacks

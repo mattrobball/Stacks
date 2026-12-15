@@ -35,9 +35,11 @@ power base into nilpotent thickenings of the closed fibre `S₀ = Spec(A / I)`.
 
 @[expose] public section
 
+namespace Stacks
 open Nat
 
 namespace DividedPowers
+open scoped _root_.DividedPowers
 
 variable {A : Type*} [CommRing A] {I : Ideal A} (hI : DividedPowers I) {p : ℕ}
 
@@ -54,24 +56,24 @@ include hI in
 theorem pow_mem_span_pow (hp : 0 < p) (N : ℕ) {x : A} (hx : x ∈ I) :
     x ^ (p * N) ∈ Ideal.span {(p : A) ^ N} := by
   rw [pow_mul, ← Ideal.span_singleton_pow]
-  exact Ideal.pow_mem_pow (hI.pow_mem_span_natCast hp hx) N
+  exact Ideal.pow_mem_pow ((Stacks.DividedPowers.pow_mem_span_natCast hI hp hx)) N
 
 include hI in
 /-- **A divided power ideal lies in the radical of `p ^ N A`.** -/
 theorem le_radical_span_pow (hp : 0 < p) (N : ℕ) : I ≤ (Ideal.span {(p : A) ^ N}).radical :=
-  fun _ hx ↦ ⟨p * N, hI.pow_mem_span_pow hp N hx⟩
+  fun _ hx ↦ ⟨p * N, (Stacks.DividedPowers.pow_mem_span_pow hI hp N hx)⟩
 
 include hI in
 /-- **Some power of a finitely generated divided power ideal lies in `p ^ N A`.** -/
 theorem exists_pow_le_span_pow (hfg : I.FG) (hp : 0 < p) (N : ℕ) :
     ∃ M : ℕ, I ^ M ≤ Ideal.span {(p : A) ^ N} :=
-  Ideal.exists_pow_le_of_le_radical_of_fg (hI.le_radical_span_pow hp N) hfg
+  Ideal.exists_pow_le_of_le_radical_of_fg ((Stacks.DividedPowers.le_radical_span_pow hI hp N)) hfg
 
 include hI in
 /-- **Some power of a divided power ideal of a Noetherian ring lies in `p ^ N A`.** -/
 theorem exists_pow_le_span_pow_of_noetherian [IsNoetherianRing A] (hp : 0 < p) (N : ℕ) :
     ∃ M : ℕ, I ^ M ≤ Ideal.span {(p : A) ^ N} :=
-  hI.exists_pow_le_span_pow (IsNoetherian.noetherian I) hp N
+  (Stacks.DividedPowers.exists_pow_le_span_pow hI (IsNoetherian.noetherian I) hp N)
 
 include hI in
 /-- **The kernel of `A / p ^ N A ⟶ A / I` is nilpotent** when `p ^ N A ⊆ I` and `I` is finitely
@@ -79,7 +81,7 @@ generated: it is the image of `I`, and some power of `I` lies in `p ^ N A`. -/
 theorem isNilpotent_ker_factor_span_pow (hfg : I.FG) (hp : 0 < p) (N : ℕ)
     (h : Ideal.span {(p : A) ^ N} ≤ I) :
     IsNilpotent (RingHom.ker (Ideal.Quotient.factor h)) := by
-  obtain ⟨M, hM⟩ := hI.exists_pow_le_span_pow hfg hp N
+  obtain ⟨M, hM⟩ := (Stacks.DividedPowers.exists_pow_le_span_pow hI hfg hp N)
   refine ⟨M, ?_⟩
   rw [Ideal.Quotient.factor_ker, ← Ideal.map_pow, Ideal.zero_eq_bot, eq_bot_iff]
   exact (Ideal.map_mono hM).trans (Ideal.map_quotient_self _).le
@@ -90,7 +92,7 @@ include hI in
 theorem isNilpotent_ker_factor_span_pow_of_noetherian [IsNoetherianRing A] (hp : 0 < p) (N : ℕ)
     (h : Ideal.span {(p : A) ^ N} ≤ I) :
     IsNilpotent (RingHom.ker (Ideal.Quotient.factor h)) :=
-  hI.isNilpotent_ker_factor_span_pow (IsNoetherian.noetherian I) hp N h
+  (Stacks.DividedPowers.isNilpotent_ker_factor_span_pow hI (IsNoetherian.noetherian I) hp N h)
 
 end DividedPowers
 
@@ -100,3 +102,4 @@ theorem isNilpotent_natCast_quotient_span_pow {A : Type*} [CommRing A] (p N : �
   ⟨N, by
     rw [← map_natCast (Ideal.Quotient.mk _), ← map_pow, Ideal.Quotient.eq_zero_iff_mem]
     exact Ideal.mem_span_singleton_self _⟩
+end Stacks

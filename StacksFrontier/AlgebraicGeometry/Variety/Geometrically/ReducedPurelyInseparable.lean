@@ -32,9 +32,11 @@ without making a noncanonical choice of that unique point.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits CommRingCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open scoped TensorProduct
 
@@ -50,33 +52,33 @@ after passing to a perfect closure. -/
   ega "IV 4.6.12" "special case"]
 public theorem isGeometricallyReducedAt_tfae
     {k : Type u} [Field k] (p : ℕ) [CharP k p] (hp : p ≠ 0)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (x : X) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) :
     [IsGeometricallyReducedAt f x,
       ∀ (k' : Type u) [Field k'] [Algebra k k'] [FiniteDimensional k k']
           [IsPurelyInseparable k k'],
-        let g : Spec (.of k') ⟶ Spec (.of k) :=
-          Spec.map (CommRingCat.ofHom (algebraMap k k'))
-        ∀ x' : (pullback f g : Scheme), pullback.fst f g x' = x →
+        let g : AlgebraicGeometry.Spec (.of k') ⟶ AlgebraicGeometry.Spec (.of k) :=
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))
+        ∀ x' : (pullback f g : AlgebraicGeometry.Scheme), pullback.fst f g x' = x →
           _root_.IsReduced ((pullback f g).presheaf.stalk x'),
-      let g : Spec (.of (AdjoinPthRoots k)) ⟶ Spec (.of k) :=
-        Spec.map (CommRingCat.ofHom (algebraMap k (AdjoinPthRoots k)))
-      ∀ x' : (pullback f g : Scheme), pullback.fst f g x' = x →
+      let g : AlgebraicGeometry.Spec (.of (AdjoinPthRoots k)) ⟶ AlgebraicGeometry.Spec (.of k) :=
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AdjoinPthRoots k)))
+      ∀ x' : (pullback f g : AlgebraicGeometry.Scheme), pullback.fst f g x' = x →
         _root_.IsReduced ((pullback f g).presheaf.stalk x'),
-      let g : Spec (.of (perfectClosure k (AlgebraicClosure k))) ⟶ Spec (.of k) :=
-        Spec.map (CommRingCat.ofHom
+      let g : AlgebraicGeometry.Spec (.of (perfectClosure k (AlgebraicClosure k))) ⟶ AlgebraicGeometry.Spec (.of k) :=
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap k (perfectClosure k (AlgebraicClosure k))))
-      ∀ x' : (pullback f g : Scheme), pullback.fst f g x' = x →
+      ∀ x' : (pullback f g : AlgebraicGeometry.Scheme), pullback.fst f g x' = x →
         _root_.IsReduced ((pullback f g).presheaf.stalk x')].TFAE := by
   have expCharK : ExpChar k p :=
     ExpChar.prime ((CharP.char_is_prime_or_zero k p).resolve_right hp)
   have expCharPerf : ExpChar (perfectClosure k (AlgebraicClosure k)) p :=
     expChar_of_injective_algebraMap
       (algebraMap k (perfectClosure k (AlgebraicClosure k))).injective p
-  let algebraKS : Algebra k ((Spec (.of k)).presheaf.stalk (f.base x)) :=
-    StructureSheaf.stalkAlgebra k (f.base x)
+  let algebraKS : Algebra k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)) :=
+    AlgebraicGeometry.StructureSheaf.stalkAlgebra k (f.base x)
   let algebraKX : Algebra k (X.presheaf.stalk x) :=
     ((f.stalkMap x).hom.comp
-      (algebraMap k ((Spec (.of k)).presheaf.stalk (f.base x)))).toAlgebra
+      (algebraMap k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)))).toAlgebra
   have hring := Algebra.isGeometricallyReduced_tfae k p (X.presheaf.stalk x)
     (perfectClosure k (AlgebraicClosure k)) (AlgebraicClosure k)
   have hgeo := isGeometricallyReducedAt_iff_isGeometricallyReduced_stalk f x
@@ -96,3 +98,4 @@ public theorem isGeometricallyReducedAt_tfae
   tfae_finish
 
 end AlgebraicGeometry
+end Stacks

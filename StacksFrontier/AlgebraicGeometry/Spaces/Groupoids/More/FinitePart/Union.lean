@@ -79,19 +79,21 @@ argument.
 * [Stacks Project, Tag 0CZ2](https://stacks.math.columbia.edu/tag/0CZ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 open scoped symmDiff
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The inclusion of a subfunctor into a larger one is injective on sections. -/
 theorem injective_homOfLe_app {C : Type*} [Category C] {F : Cᵒᵖ ⥤ Type u}
@@ -266,7 +268,7 @@ theorem isOpen_pointSet (Z : FinitePartFibre B S hS f a) : IsOpen Z.pointSet :=
 /-- A section of the finite part is the open subspace of `T ×_Y X` cut out by its own set of
 points, by the correspondence of Stacks 03BZ. -/
 theorem subspace_eq_openSubspaceOfPoints (Z : FinitePartFibre B S hS f a) :
-    Z.subspace = openSubspaceOfPoints B S hS (pullback a.hom f.hom) Z.pointSet :=
+    Z.subspace = openSubspaceOfPoints B S hS (Limits.pullback a.hom f.hom) Z.pointSet :=
   eq_openSubspaceOfPoints_range_pointsMap B S hS (isAlgebraicSpace_ambient B S hS f a)
     Z.subspace Z.isOpen
 
@@ -282,7 +284,7 @@ pieces `Z₁` and `Z₂ ∖ Z₁`, hence their coproduct as a sheaf, and a morph
 coproduct whose restriction to each summand is finite is finite. -/
 @[stacks 04PI "star_1_on_sections"]
 def star₁ : FinitePartFibre B S hS f a where
-  subspace := openSubspaceOfPoints B S hS (pullback a.hom f.hom) (Z₁.pointSet ∪ Z₂.pointSet)
+  subspace := openSubspaceOfPoints B S hS (Limits.pullback a.hom f.hom) (Z₁.pointSet ∪ Z₂.pointSet)
   isOpen := isOpenSubspace_openSubspaceOfPoints B S hS (isAlgebraicSpace_ambient B S hS f a) _
     (Z₁.isOpen_pointSet.union Z₂.isOpen_pointSet)
   finite_projection := by
@@ -305,7 +307,7 @@ def star₁ : FinitePartFibre B S hS f a where
     · intro b
       cases b
       · exact (star₄ hf Z₁ Z₂).finite_projection
-      · change IsFinite B S hS ((openSubspaceOfPoints B S hS (pullback a.hom f.hom)
+      · change IsFinite B S hS ((openSubspaceOfPoints B S hS (Limits.pullback a.hom f.hom)
             Z₁.pointSet).ι ≫ pullback.fst a.hom f.hom)
         rw [← Z₁.subspace_eq_openSubspaceOfPoints]
         exact Z₁.finite_projection
@@ -402,3 +404,4 @@ end FinitePartFibre
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -81,13 +81,15 @@ identifies it before and after a locally quasi-finite morphism.
 * [Stacks Project, Tag 0BDS](https://stacks.math.columbia.edu/tag/0BDS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -100,7 +102,7 @@ function induced on `Y` through `g`, evaluated at the image of `x`.
 
 The base contributions agree because the two points have the same image in `Z`, and the two
 relative transcendence degrees agree by Stacks 06RX. -/
-theorem inducedDimensionValue_comp_of_isLocallyQuasiFinite (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem inducedDimensionValue_comp_of_isLocallyQuasiFinite (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hZ : IsAlgebraicSpace B S hS Z) (δ : points B S hS Z → ℤ) (f : X ⟶ Y) (g : Y ⟶ Z)
@@ -151,7 +153,7 @@ theorem BaseSpaceDimensionSituation.deltaValue_comp_of_isLocallyQuasiFinite
 
 section GenericPoint
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The point space of an integral closed subspace is quasi-sober: an integral algebraic space
@@ -345,3 +347,4 @@ end Cycles
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -35,15 +35,17 @@ maps to `Z` through the second projection.
 * [Stacks Project, Tag 083K](https://stacks.math.columbia.edu/tag/083K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The ring of sections of the structure sheaf of the small étale site over a chart is the ring
 of global functions of the chart's scheme. -/
@@ -53,13 +55,13 @@ theorem chartRing_eq_gammaTop (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- An object of the big fppf category over `S` mapping to the closed subscheme cut out by `I`
 has `I` in the kernel of its structure morphism on global functions. -/
-theorem le_ker_appTop_of_hom_specQuotientOver [IsAffine S] (I : Ideal Γ(S, ⊤))
+theorem le_ker_appTop_of_hom_specQuotientOver [AlgebraicGeometry.IsAffine S] (I : Ideal Γ(S, ⊤))
     {W : BigFppfOver B S hS} (ψ : W ⟶ specQuotientOver B S hS I) :
     I ≤ RingHom.ker (B.inclusion.map W.hom).appTop.hom := by
   intro a ha
   have hzero : (B.inclusion.map (specQuotientOver B S hS I).hom).appTop.hom a = 0 :=
     (ker_appTop_specQuotientToBase S I).ge ha
-  rw [RingHom.mem_ker, ← Over.w ψ, Functor.map_comp, Scheme.Hom.comp_appTop,
+  rw [RingHom.mem_ker, ← Over.w ψ, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop,
     CommRingCat.hom_comp, RingHom.comp_apply, hzero, map_zero]
 
 /-- The object of the big fppf category over `S` underlying an étale scheme chart of the
@@ -71,7 +73,7 @@ def chartToTest (D : ModuleMapSituation.{u, u} B S hS) (T : D.SchemesOver)
 
 /-- The ideal cutting out a closed subscheme of the affine base lies in the kernel of the
 structure morphism to the base of every étale scheme chart of `X ×_S Z`. -/
-theorem le_ker_appTop_chartToBase_baseChangeSpace [IsAffine S]
+theorem le_ker_appTop_chartToBase_baseChangeSpace [AlgebraicGeometry.IsAffine S]
     (D : ModuleMapFlatTargetSituation B S hS) (I : Ideal Γ(S, ⊤))
     (U : SmallEtale B S hS ((D.toModuleMapSituation B S hS).baseChangeSpace
       (D.specQuotientTest B S hS I)).obj) :
@@ -89,7 +91,7 @@ theorem le_ker_appTop_chartToBase_baseChangeSpace [IsAffine S]
 /-- The ideal cutting out a closed subscheme of the affine base acts by zero on the ring of
 functions of every étale scheme chart of `X ×_S Z`, the scalars acting through the structure
 morphism of the chart on global functions. -/
-theorem smul_chartRing_baseChangeSpace_eq_zero [IsAffine S]
+theorem smul_chartRing_baseChangeSpace_eq_zero [AlgebraicGeometry.IsAffine S]
     (D : ModuleMapFlatTargetSituation B S hS) (I : Ideal Γ(S, ⊤))
     (U : SmallEtale B S hS ((D.toModuleMapSituation B S hS).baseChangeSpace
       (D.specQuotientTest B S hS I)).obj) :
@@ -105,3 +107,4 @@ theorem smul_chartRing_baseChangeSpace_eq_zero [IsAffine S]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

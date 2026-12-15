@@ -87,13 +87,15 @@ apply to whichever proof a consumer has at hand; the morphism does not depend on
 * [Stacks Project, Tag 01N0](https://stacks.math.columbia.edu/tag/01N0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite HomogeneousLocalization
-open AlgebraicGeometry
+open _root_.CategoryTheory TopologicalSpace Opposite _root_.HomogeneousLocalization
+open _root_.AlgebraicGeometry
 open Stacks.HomogeneousIdeal
 
 namespace AlgebraicGeometry.ProjectiveSpectrum.Proj
+open scoped _root_.AlgebraicGeometry.ProjectiveSpectrum _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 universe u
 
@@ -266,7 +268,7 @@ equations is saturated; the other takes `Z = V₊(I)` and reads off the saturati
 @[stacks 0BXK "saturated_ideals"]
 theorem exists_closedImmersion_idealOfClosedSubscheme_eq_iff [IsNoetherianRing S]
     (hgen : Algebra.adjoin (𝒮 0) ((𝒮 1 : Set S)) = ⊤) :
-    (∃ (Z : Scheme.{u}) (i : Z ⟶ Proj 𝒮) (_ : IsClosedImmersion i),
+    (∃ (Z : Scheme.{u}) (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) (_ : IsClosedImmersion i),
         idealOfClosedSubscheme 𝒮 i = I.toIdeal) ↔
       (I.toIdeal : Set S) = {x : S | ∃ N : ℕ, ∀ y : S, y ∈ 𝒮 N → y * x ∈ I.toIdeal} := by
   constructor
@@ -275,10 +277,11 @@ theorem exists_closedImmersion_idealOfClosedSubscheme_eq_iff [IsNoetherianRing S
     rw [← hIeq] at hx ⊢
     exact saturated_idealOfClosedSubscheme 𝒮 hgen i x hx
   · intro hsat
-    exact ⟨Proj (quotientGrading I), Proj.map (quotientMk I) hq,
+    exact ⟨AlgebraicGeometry.Proj (quotientGrading I), Proj.map (quotientMk I) hq,
       AlgebraicGeometry.Proj.isClosedImmersion_map_quotientMk I,
       idealOfClosedSubscheme_projMap_quotientMk_eq 𝒮 I hq hgen fun _ hx => hsat.ge hx⟩
 
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 end
+end Stacks

@@ -29,6 +29,7 @@ genus*, is nonnegative because the graph is connected.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry.NumericalType
 
 /-- The number of pairs of components `i < j` whose intersection number is
@@ -98,3 +99,4 @@ public lemma one_sub_componentCount_add_edgeCount_nonneg (T : NumericalType) :
   omega
 
 end AlgebraicGeometry.NumericalType
+end Stacks

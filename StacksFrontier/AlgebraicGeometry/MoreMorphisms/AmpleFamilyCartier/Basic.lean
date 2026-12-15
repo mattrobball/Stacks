@@ -201,8 +201,8 @@ theorem exists_isAmpleFamily_of_pointwise_affine_nonvanishing (X : Scheme.{u}) [
     (hpt : ∀ x : X, ∃ (M : X.Modules)
       (_ : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M)
       (σ : M.sections) (V : X.Opens),
-      (V : Set X) = X.nonvanishingSet M σ ∧ x ∈ V ∧ IsAffineOpen V) :
-    ∃ (I : Type u) (M : I → X.Modules), X.IsAmpleFamily M := by
+      (V : Set X) = (AlgebraicGeometry.Scheme.nonvanishingSet X M σ) ∧ x ∈ V ∧ IsAffineOpen V) :
+    ∃ (I : Type u) (M : I → X.Modules), (AlgebraicGeometry.Scheme.IsAmpleFamily X M) := by
   choose M hMinv σ V hV hxV hVaff using hpt
   exact ⟨X, M, hMinv, inferInstance,
     fun x => ⟨x, 1, le_rfl, σ x, V x, hV x, hxV x, hVaff x⟩⟩

@@ -99,7 +99,7 @@ open Stacks.SheafOfModules
 open Stacks.SheafOfModules.Invertible (tensorPower tensorPower_isInvertible)
 open Stacks.AlgebraicGeometry.SectionsBaseChange (pullbackUnitSections le_preimage_top
   pullbackSectionsHom_top pullbackSectionsHom_apply pullbackUnitSections_naturality_module)
-open AlgebraicGeometry.Scheme.Modules (pullbackSection pullbackTensorPowerIso pullbackUnitIso)
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules (pullbackSection pullbackTensorPowerIso pullbackUnitIso)
 
 universe v u
 
@@ -480,7 +480,7 @@ is the corresponding tensor power of the pullback
 `Stacks.AlgebraicGeometry.ModuleLimits.exists_nonvanishingLocus_eq_preimage_of_isLimit` applies,
 and that is [Stacks Project, Tag 01ZR] (2). -/
 theorem nonvanishingLocusDescent_of_isLimit (hc : IsLimit c) (j : I) (M : (D.obj j).Modules)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsInvertible (D.obj j).toRingedSpace.presheaf
+    [SheafOfModules.IsInvertible (D.obj j).toRingedSpace.presheaf
       (structureSheafRing (D.obj j).toRingedSpace).property M] :
     NonvanishingLocusDescent D c j M := by
   intro n s
@@ -488,7 +488,7 @@ theorem nonvanishingLocusDescent_of_isLimit (hc : IsLimit c) (j : I) (M : (D.obj
     (structureSheafRing (D.obj j).toRingedSpace).property M (n : ℤ)
   have hG : (tensorPower (D.obj j).toRingedSpace.presheaf
       (structureSheafRing (D.obj j).toRingedSpace).property M (n : ℤ)).IsFinitePresentation :=
-    @_root_.AlgebraicGeometry.SheafOfModules.isFinitePresentation_of_isInvertible
+    @SheafOfModules.isFinitePresentation_of_isInvertible
       (D.obj j) _ hGinv
   obtain ⟨k, e, t, hloc⟩ :=
     Stacks.AlgebraicGeometry.ModuleLimits.exists_nonvanishingLocus_eq_preimage_of_isLimit
@@ -510,7 +510,7 @@ This is `exists_isAmple_pullback_map_of_isLimit` with its hypothesis `hdesc` dis
 @[stacks 09MT]
 theorem exists_isAmple_pullback_map_of_isLimit_of_qcqs (hc : IsLimit c) (j : I)
     (M : (D.obj j).Modules)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsInvertible (D.obj j).toRingedSpace.presheaf
+    [SheafOfModules.IsInvertible (D.obj j).toRingedSpace.presheaf
       (structureSheafRing (D.obj j).toRingedSpace).property M]
     (hample : Scheme.Modules.IsAmple c.pt ((Scheme.Modules.pullback (c.π.app j)).obj M)) :
     ∃ (j' : I) (g : j' ⟶ j),

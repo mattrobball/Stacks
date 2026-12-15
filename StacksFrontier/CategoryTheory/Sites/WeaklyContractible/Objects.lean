@@ -238,7 +238,7 @@ be an object of `C`. The following are equivalent.
 2. For every surjection (locally surjective morphism) of sheaves of sets `φ : F ⟶ G`,
    the induced map on sections over `U`, `φ_U : F(U) → G(U)`, is surjective. -/
 @[stacks 090K]
-theorem hasRightInverse_iff_isLocallySurjective_surjective :
+theorem _root_.Stacks.hasRightInverse_iff_isLocallySurjective_surjective :
     (∀ (I : Type v) (Ui : I → C) (f : ∀ i, Ui i ⟶ U),
         (Sieve.ofArrows Ui f) ∈ J U → Stacks.WeaklyContractible.HasRightInverse J Ui f) ↔
     (∀ (F G : Sheaf J (Type v)) (φ : F ⟶ G), Sheaf.IsLocallySurjective φ →

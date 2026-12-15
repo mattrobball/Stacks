@@ -39,15 +39,17 @@ finite presentation and surjective). So by [Stacks, Tag 0CQ6] there is a finite 
 * [Stacks Project, Tag 0CPR](https://stacks.math.columbia.edu/tag/0CPR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Bicategory Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A section of a gerbe is surjective.** The gerbe is injective on points (Stacks 06R9), and
 the section followed by the gerbe is the identity on points. -/
@@ -94,8 +96,8 @@ theorem isGerbeOver_baseChangeSquare_fst (V : Subfunctor Y) (hV : Space.IsOpenSu
     IsGerbeOver B S hS (baseChangeSquare hY hU φ f).fst := by
   let Q := twoFibreProductSquareAlgebraicStacks B S hS
     (algebraicSpaceStackMap.{u, w} B S hS hV.1 hY V.ι) f
-  have hQ : IsTwoFibreProduct Q.swap :=
-    isTwoFibreProduct_swap (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS _ f)
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q.swap :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS _ f)
   let θ : algebraicSpaceStackMap.{u, w} B S hS hU hV.1 k ≫
       algebraicSpaceStackMap.{u, w} B S hS hV.1 hY V.ι ≅
         algebraicSpaceStackMap.{u, w} B S hS hU hY φ :=
@@ -106,7 +108,7 @@ theorem isGerbeOver_baseChangeSquare_fst (V : Subfunctor Y) (hV : Space.IsOpenSu
     (inferInstanceAs (𝟭 _).IsEquivalence)
     (λ_ _ ≪≫ innerSquareOfOuter_snd_iso B S hS Q.swap hQ θ N)
     (isGerbeOver_of_isTwoFibreProduct B S hS inner (isTwoFibreProduct_innerSquareOfOuter B S hS
-      Q.swap hQ θ N (isTwoFibreProduct_swap (isTwoFibreProduct_twoFibreProductSquare B S hS _ f)))
+      Q.swap hQ θ N (CategoryTheory.Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_twoFibreProductSquare B S hS _ f)))
       hG)
 
 end BaseChange
@@ -114,7 +116,7 @@ end BaseChange
 section LocalIso
 
 /-- A morphism `ι` whose composite with `g` factors through `V` has range inside `V.preimage g`. -/
-theorem _root_.CategoryTheory.Subfunctor.range_le_preimage_of_comp_eq.{v} {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Subfunctor.range_le_preimage_of_comp_eq.{v} {C : Type*} [Category C]
     {F G H : C ⥤ Type v} (V : Subfunctor G) {ι : H ⟶ F} {g : F ⟶ G} {q : H ⟶ V.toFunctor}
     (h : ι ≫ g = q ≫ V.ι) : Subfunctor.range ι ≤ V.preimage g := by
   rintro T _ ⟨y, rfl⟩
@@ -124,10 +126,10 @@ theorem _root_.CategoryTheory.Subfunctor.range_le_preimage_of_comp_eq.{v} {C : T
 
 /-- For a mono `ι` with `ι ≫ g = q ≫ V.ι`, the inclusion of the range of `ι` into `V.preimage g`
 followed by `V.fromPreimage g` is `q` transported along `range ι ≅ H`. -/
-theorem _root_.CategoryTheory.Subfunctor.homOfLe_fromPreimage_eq.{v} {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Subfunctor.homOfLe_fromPreimage_eq.{v} {C : Type*} [Category C]
     {F G H : C ⥤ Type v} (V : Subfunctor G) {ι : H ⟶ F} [Mono ι] {g : F ⟶ G}
     {q : H ⟶ V.toFunctor} (h : ι ≫ g = q ≫ V.ι) :
-    Subfunctor.homOfLe (V.range_le_preimage_of_comp_eq h) ≫ V.fromPreimage g =
+    Subfunctor.homOfLe ((CategoryTheory.Subfunctor.range_le_preimage_of_comp_eq V h)) ≫ V.fromPreimage g =
       inv (Subfunctor.toRange ι) ≫ q := by
   rw [← cancel_mono V.ι, ← cancel_epi (Subfunctor.toRange ι)]
   simp only [Category.assoc, IsIso.hom_inv_id_assoc, Subfunctor.fromPreimage_ι]
@@ -227,7 +229,7 @@ theorem exists_finite_cover_iso_of_isGerbeOver (V : Subfunctor Y)
       whiskerLeftIso _ (baseChangeSectionFst hY hV'a (V'.ι ≫ p) f (ρ ≫ xb) (e' xb eb)) ≪≫ ρ_ _)
   refine ⟨Y'', hY'', g, hgf, hgs, J, fun j => Subfunctor.range (ι j),
     fun j => Space.isOpenSubspace_subfunctorRange B S hS (hWj j) (hι j),
-    fun j => V'.range_le_preimage_of_comp_eq (hιq j), ?_, fun j => ?_⟩
+    fun j => (CategoryTheory.Subfunctor.range_le_preimage_of_comp_eq V' (hιq j)), ?_, fun j => ?_⟩
   · intro y hy
     obtain ⟨j, z, rfl⟩ := hcov y (by rwa [Space.range_pointsMap_preimage_ι] at hy)
     refine Set.mem_iUnion.2 ⟨j, Space.pointsMap B S hS _ (Subfunctor.toRange (ι j)) z, ?_⟩
@@ -242,10 +244,11 @@ theorem exists_finite_cover_iso_of_isGerbeOver (V : Subfunctor Y)
       (ρ ≫ xa) (ρ ≫ xb) (e' xa ea) (e' xb eb) θ
     exact nonempty_iso_algebraicSpaceStackMap_of_eq_comp _ (hWj j) hV'a hU.1 xa xb
       (inv (Subfunctor.toRange (ι j))) (q j) (Subfunctor.homOfLe hV'U) θ'
-      (by rw [← Category.assoc, V'.homOfLe_fromPreimage_eq (hιq j), Category.assoc])
+      (by rw [← Category.assoc, (CategoryTheory.Subfunctor.homOfLe_fromPreimage_eq V' (hιq j)), Category.assoc])
 
 end LocalIso
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

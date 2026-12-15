@@ -63,8 +63,8 @@ theorem shrinkTest_comp_ι :
 
 /-- The comparison `X_i ×_{V'} T' ⟶ X_i ×_V T`. -/
 def shrinkComparison :
-    pullback (pieceMap f UX UY' a' ha' i) (shrinkTest UY a UY' a' i t) ⟶
-      pullback (pieceMap f UX UY a ha i) t :=
+    Limits.pullback (pieceMap f UX UY' a' ha' i) (shrinkTest UY a UY' a' i t) ⟶
+      Limits.pullback (pieceMap f UX UY a ha i) t :=
   pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ (shrinkOpens UY a UY' a' i t).ι) (by
     rw [← cancel_mono (UY (a i)).ι, Category.assoc, pieceMap_comp_ι,
       ← pieceMap_comp_ι f UX UY' a' ha' i, pullback.condition_assoc, shrinkTest_comp_ι]
@@ -101,8 +101,8 @@ theorem range_pullbackSnd_subset :
 
 /-- The inverse of `Stacks.Chow.shrinkComparison`. -/
 def shrinkComparisonInv :
-    pullback (pieceMap f UX UY a ha i) t ⟶
-      pullback (pieceMap f UX UY' a' ha' i) (shrinkTest UY a UY' a' i t) :=
+    Limits.pullback (pieceMap f UX UY a ha i) t ⟶
+      Limits.pullback (pieceMap f UX UY' a' ha' i) (shrinkTest UY a UY' a' i t) :=
   pullback.lift (pullback.fst _ _)
     (IsOpenImmersion.lift (shrinkOpens UY a UY' a' i t).ι (pullback.snd _ _)
       (range_pullbackSnd_subset f UX UY a ha UY' a' ha' i t)) (by
@@ -278,8 +278,8 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) {I J J' : Type u} (UX : I → X.Opens)
 
 /-- The comparison `X_i ×_{V'} T ⟶ X_i ×_V T` for a test scheme `T ⟶ V' ⊆ V`. -/
 def growComparison :
-    pullback (pieceMap f UX UY' a' ha' i) s ⟶
-      pullback (pieceMap f UX UY a ha i) (s ≫ Y.homOfLE hle) :=
+    Limits.pullback (pieceMap f UX UY' a' ha' i) s ⟶
+      Limits.pullback (pieceMap f UX UY a ha i) (s ≫ Y.homOfLE hle) :=
   pullback.lift (pullback.fst _ _) (pullback.snd _ _) (by
     rw [← cancel_mono (UY (a i)).ι, Category.assoc, pieceMap_comp_ι,
       ← pieceMap_comp_ι f UX UY' a' ha' i, pullback.condition_assoc]
@@ -299,8 +299,8 @@ theorem growComparison_snd :
 
 /-- The inverse of `Stacks.Chow.growComparison`. -/
 def growComparisonInv :
-    pullback (pieceMap f UX UY a ha i) (s ≫ Y.homOfLE hle) ⟶
-      pullback (pieceMap f UX UY' a' ha' i) s :=
+    Limits.pullback (pieceMap f UX UY a ha i) (s ≫ Y.homOfLE hle) ⟶
+      Limits.pullback (pieceMap f UX UY' a' ha' i) s :=
   pullback.lift (pullback.fst _ _) (pullback.snd _ _) (by
     rw [← cancel_mono (UY' (a' i)).ι, Category.assoc, pieceMap_comp_ι,
       ← pieceMap_comp_ι f UX UY a ha i, pullback.condition_assoc]

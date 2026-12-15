@@ -87,13 +87,14 @@ category, so both functoriality statements are three applications of `CategoryTh
 * [Stacks Project, Lemma 36.3.5 (Tag 06Z0)](https://stacks.math.columbia.edu/tag/06Z0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
+open _root_.CategoryTheory
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
-open AlgebraicGeometry.StandardModel (specDerivedPullback)
-open scoped TensorProduct
+open _root_.Stacks.AlgebraicGeometry.StandardModel (specDerivedPullback)
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -163,12 +164,13 @@ theorem detBaseChangeIso_natural (φ : R →+* A)
 end TwoTermDeterminant
 
 namespace AlgebraicGeometry.DeterminantTwoTerm
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 open TwoTermDeterminant
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The chart complex is functorial in the complex -/
 
@@ -232,7 +234,7 @@ def chartComplexIso {L K : PerfectTwoTermAmplitude X} (a : L.obj ≅ K.obj) (V :
 theorem chartComplexIso_refl (L : PerfectTwoTermAmplitude X) (V : X.affineOpens) :
     chartComplexIso (Iso.refl L.obj) V = Iso.refl _ :=
   liftIso_refl (derivedPullback V.property.fromSpec.toLRSHom.toShHom)
-    (IsPerfectTwoTermAmplitude (Spec Γ(X, (V.val : X.Opens))))
+    (IsPerfectTwoTermAmplitude (AlgebraicGeometry.Spec Γ(X, (V.val : X.Opens))))
     (tildeSourceEquivalence Γ(X, (V.val : X.Opens))).inverse
     (perfectTwoTermComplexProperty Γ(X, (V.val : X.Opens))).ι
     L.obj (derivedPullbackObj V.property.fromSpec L).property
@@ -243,7 +245,7 @@ theorem chartComplexIso_trans {L K M : PerfectTwoTermAmplitude X} (a : L.obj ≅
     (b : K.obj ≅ M.obj) (V : X.affineOpens) :
     chartComplexIso (a ≪≫ b) V = chartComplexIso a V ≪≫ chartComplexIso b V :=
   liftIso_trans (derivedPullback V.property.fromSpec.toLRSHom.toShHom)
-    (IsPerfectTwoTermAmplitude (Spec Γ(X, (V.val : X.Opens))))
+    (IsPerfectTwoTermAmplitude (AlgebraicGeometry.Spec Γ(X, (V.val : X.Opens))))
     (tildeSourceEquivalence Γ(X, (V.val : X.Opens))).inverse
     (perfectTwoTermComplexProperty Γ(X, (V.val : X.Opens))).ι
     (derivedPullbackObj V.property.fromSpec L).property
@@ -263,13 +265,13 @@ pushed into the derived category by the inclusion of the source category; the in
 subcategory sends a composite to the composite definitionally, so no splitting step is needed. -/
 theorem tildeChartComplexIso_natural {L K : PerfectTwoTermAmplitude X} (a : L.obj ≅ K.obj)
     (V : X.affineOpens) :
-    (tilde.functor Γ(X, (V.val : X.Opens))).mapDerivedCategory.map (chartComplexIso a V).hom ≫
+    (AlgebraicGeometry.tilde.functor Γ(X, (V.val : X.Opens))).mapDerivedCategory.map (chartComplexIso a V).hom ≫
         (tildeChartComplexIso V.property K).hom =
       (tildeChartComplexIso V.property L).hom ≫
         (derivedPullback V.property.fromSpec.toLRSHom.toShHom).map a.hom :=
   let e : chartObj L V ≅ chartObj K V :=
     ObjectProperty.isoMk _ ((derivedPullback V.property.fromSpec.toLRSHom.toShHom).mapIso a)
-  (IsPerfectTwoTermAmplitude (Spec Γ(X, (V.val : X.Opens)))).ι.congr_map
+  (IsPerfectTwoTermAmplitude (AlgebraicGeometry.Spec Γ(X, (V.val : X.Opens)))).ι.congr_map
     ((tildeSourceEquivalence Γ(X, (V.val : X.Opens))).counitIso.hom.naturality e.hom)
 
 /-- **The factorisation of the restriction to a chart through a larger chart is natural in the
@@ -283,7 +285,7 @@ derived pullback along `Spec ρ`, which is the one
 `AlgebraicGeometry.DeterminantTwoTerm.mapDerivedCategory_map_sourceComplexRestrictionIso` uses,
 while the naturality discharging it is in the ringed-space spelling; the two are definitionally
 equal and writing the type out is what retypes the term. -/
-theorem chartPullbackObjIso_natural {V W : X.Opens} (hV : IsAffineOpen V) (hW : IsAffineOpen W)
+theorem chartPullbackObjIso_natural {V W : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hW : AlgebraicGeometry.IsAffineOpen W)
     (h : V ≤ W) {K K' : DerivedCategory X.Modules} (a : K ⟶ K') :
     (chartPullbackObjIso hV hW h K).hom ≫
         (specDerivedPullback (chartRestriction X h)).map
@@ -371,9 +373,9 @@ theorem sourceComplexRestrictionIso_natural {L K : PerfectTwoTermAmplitude X}
             K).hom := by
   refine (AlgebraicGeometry.StandardModel.mapDerivedCategoryFullyFaithful
     Γ(X, (V.val : X.Opens))).map_injective ?_
-  refine (mapCompTwo (tilde.functor Γ(X, (V.val : X.Opens))).mapDerivedCategory _ _).trans
+  refine (mapCompTwo (AlgebraicGeometry.tilde.functor Γ(X, (V.val : X.Opens))).mapDerivedCategory _ _).trans
     (Eq.trans ?_
-      (mapCompTwo (tilde.functor Γ(X, (V.val : X.Opens))).mapDerivedCategory _ _).symm)
+      (mapCompTwo (AlgebraicGeometry.tilde.functor Γ(X, (V.val : X.Opens))).mapDerivedCategory _ _).symm)
   exact naturalChase (specDerivedPullback (affineRestriction X h))
     (mapDerivedCategory_map_sourceComplexRestrictionIso V.property W.property
         (AffineOpensGlue.coe_le_coe h) L)
@@ -405,14 +407,14 @@ theorem chartDetModuleIso_natural {L K : PerfectTwoTermAmplitude X} (a : L.obj �
     letI : Algebra Γ(X, (W.val : X.Opens)) Γ(X, (V.val : X.Opens)) :=
       (affineRestriction X h).hom.toAlgebra
     haveI : Module.Flat Γ(X, (W.val : X.Opens)) Γ(X, (V.val : X.Opens)) :=
-      V.property.moduleFlat_presheaf_map W.property (AffineOpensGlue.coe_le_coe h)
+      (AlgebraicGeometry.IsAffineOpen.moduleFlat_presheaf_map V.property W.property (AffineOpensGlue.coe_le_coe h))
     (chartDetModuleIso K h).toLinearMap ∘ₗ
         LinearMap.baseChange Γ(X, (V.val : X.Opens))
           (detLinearEquivOfIso (chartComplexIso a W)).toLinearMap =
       (detLinearEquivOfIso (chartComplexIso a V)).toLinearMap ∘ₗ
         (chartDetModuleIso L h).toLinearMap :=
   detBaseChangeIso_natural (affineRestriction X h).hom
-    (V.property.moduleFlat_presheaf_map W.property (AffineOpensGlue.coe_le_coe h))
+    ((AlgebraicGeometry.IsAffineOpen.moduleFlat_presheaf_map V.property W.property (AffineOpensGlue.coe_le_coe h)))
     (chartComplex L W) (chartComplex K W) (chartComplex L V) (chartComplex K V)
     (sourceComplexRestrictionIso V.property W.property (AffineOpensGlue.coe_le_coe h) L)
     (sourceComplexRestrictionIso V.property W.property (AffineOpensGlue.coe_le_coe h) K)
@@ -422,3 +424,4 @@ theorem chartDetModuleIso_natural {L K : PerfectTwoTermAmplitude X} (a : L.obj �
 end AlgebraicGeometry.DeterminantTwoTerm
 
 end
+end Stacks

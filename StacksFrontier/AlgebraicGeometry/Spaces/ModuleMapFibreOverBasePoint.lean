@@ -60,15 +60,17 @@ mismatch to accommodate.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- `Spec κ(s)`, for a point `s` of the base, as an object of the big fppf site over the base;
 its structure morphism is `AlgebraicGeometry.Scheme.fromSpecResidueField`. -/
@@ -77,7 +79,7 @@ def specResidueFieldOver (s : S) : BigFppfOver B S hS :=
 
 namespace ModuleMapFlatTargetSituation
 
-variable [IsAffine S] (D : ModuleMapFlatTargetSituation B S hS)
+variable [AlgebraicGeometry.IsAffine S] (D : ModuleMapFlatTargetSituation B S hS)
 
 /-- `Spec κ(s)`, for a point `s` of the base, read as a test scheme over the target algebraic
 space of the situation of Stacks 083F attached to the situation of Stacks 0CWA. That target is
@@ -107,3 +109,4 @@ end ModuleMapFlatTargetSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -103,7 +103,7 @@ variable {A : Type u₁} [Category.{v₁} A] {D : Type u₂} [Category.{v₂} D]
 
 /-- Restricting a presheaf along `h` is restricting along `g` and then along `f`, when
 `f ≫ g = h`. -/
-private lemma map_op_eq_comp_of_comp_eq (P : (D × C)ᵒᵖ ⥤ A) {X Y Z : D × C} {f : X ⟶ Y}
+private lemma _root_.Stacks.CategoryTheory.map_op_eq_comp_of_comp_eq (P : (D × C)ᵒᵖ ⥤ A) {X Y Z : D × C} {f : X ⟶ Y}
     {g : Y ⟶ Z} {h : X ⟶ Z} (e : f ≫ g = h) : P.map h.op = P.map g.op ≫ P.map f.op := by
   rw [← e, op_comp, P.map_comp]
 
@@ -111,24 +111,24 @@ private lemma map_op_eq_comp_of_comp_eq (P : (D × C)ᵒᵖ ⥤ A) {X Y Z : D ×
 `(φ, 𝟙 V)` and then along `(𝟙 d, ψ)`: the two factorisations of `(φ, ψ)` through the two
 "corners" `(d, V)` and `(d', U)` give this and
 `CategoryTheory.Functor.map_op_prod_snd_comp_fst`. -/
-lemma Functor.map_op_prod_fst_comp_snd (P : (D × C)ᵒᵖ ⥤ A) {d d' : D} (φ : d ⟶ d') {U V : C}
+lemma _root_.Stacks.CategoryTheory.Functor.map_op_prod_fst_comp_snd (P : (D × C)ᵒᵖ ⥤ A) {d d' : D} (φ : d ⟶ d') {U V : C}
     (ψ : U ⟶ V) :
     P.map (φ ×ₘ ψ).op = P.map (φ ×ₘ 𝟙 V).op ≫ P.map (𝟙 d ×ₘ ψ).op := by
-  exact map_op_eq_comp_of_comp_eq P (by ext <;> simp)
+  exact Stacks.CategoryTheory.map_op_eq_comp_of_comp_eq P (by ext <;> simp)
 
 /-- Restricting a presheaf on `D × C` along `(φ, ψ) : (d, U) ⟶ (d', V)` is restricting along
 `(𝟙 d', ψ)` and then along `(φ, 𝟙 U)`, the other factorisation of
 `CategoryTheory.Functor.map_op_prod_fst_comp_snd`. -/
-lemma Functor.map_op_prod_snd_comp_fst (P : (D × C)ᵒᵖ ⥤ A) {d d' : D} (φ : d ⟶ d') {U V : C}
+lemma _root_.Stacks.CategoryTheory.Functor.map_op_prod_snd_comp_fst (P : (D × C)ᵒᵖ ⥤ A) {d d' : D} (φ : d ⟶ d') {U V : C}
     (ψ : U ⟶ V) :
     P.map (φ ×ₘ ψ).op = P.map (𝟙 d' ×ₘ ψ).op ≫ P.map (φ ×ₘ 𝟙 U).op := by
-  exact map_op_eq_comp_of_comp_eq P (by ext <;> simp)
+  exact Stacks.CategoryTheory.map_op_eq_comp_of_comp_eq P (by ext <;> simp)
 
 /-- Restricting a presheaf on `D × C` along a composition in the first coordinate. -/
-lemma Functor.map_op_prod_comp_fst (P : (D × C)ᵒᵖ ⥤ A) {d d' d'' : D} (φ : d ⟶ d')
+lemma _root_.Stacks.CategoryTheory.Functor.map_op_prod_comp_fst (P : (D × C)ᵒᵖ ⥤ A) {d d' d'' : D} (φ : d ⟶ d')
     (φ' : d' ⟶ d'') (U : C) :
     P.map ((φ ≫ φ') ×ₘ 𝟙 U).op = P.map (φ' ×ₘ 𝟙 U).op ≫ P.map (φ ×ₘ 𝟙 U).op := by
-  exact map_op_eq_comp_of_comp_eq P (by ext <;> simp)
+  exact Stacks.CategoryTheory.map_op_eq_comp_of_comp_eq P (by ext <;> simp)
 
 /-- Restricting a presheaf of types on `D × C` along a factored morphism, on elements: if
 `a ≫ b = c` then the restriction of `z` along `c` is the restriction along `a` of its restriction
@@ -140,7 +140,7 @@ applied rather than rewritten with: the factorisations of an arrow of `D × C` t
 coordinate sections are composable only after unfolding
 `CategoryTheory.Functor.prodSectionFst` and `CategoryTheory.Functor.prodSectionSnd`, so the
 composites are not type-correct at the transparency `rw` uses. -/
-lemma Functor.map_op_apply_comp (Q : (D × C)ᵒᵖ ⥤ Type w₁) {W X Z : D × C} {a : W ⟶ X}
+lemma _root_.Stacks.CategoryTheory.Functor.map_op_apply_comp (Q : (D × C)ᵒᵖ ⥤ Type w₁) {W X Z : D × C} {a : W ⟶ X}
     {b : X ⟶ Z} {c : W ⟶ Z} (h : a ≫ b = c) {z : Q.obj (op Z)} {u : Q.obj (op X)}
     (hu : Q.map b.op z = u) : Q.map c.op z = Q.map a.op u := by
   subst h
@@ -156,13 +156,13 @@ strongly cartesian arrows lying over the sieve
 (`CategoryTheory.Prod.isStronglyCartesian_snd_iff_isIso_fst`), their images are the arrows of the
 sieve, and the sieve they generate is the preimage by
 `CategoryTheory.Sieve.generate_eq_functorPullback_generate_map`. -/
-theorem Prod.functorPullback_snd_mem_inheritedTopology (J : GrothendieckTopology C) (d : D)
+theorem _root_.Stacks.CategoryTheory.Prod.functorPullback_snd_mem_inheritedTopology (J : GrothendieckTopology C) (d : D)
     {U : C} {S : Sieve U} (hS : S ∈ J U) :
     Sieve.functorPullback (Prod.snd D C) (X := ((d, U) : D × C)) S ∈
-      (Prod.snd D C).inheritedTopology J ((d, U) : D × C) := by
+      (Stacks.CategoryTheory.Functor.inheritedTopology (Prod.snd D C) J ((d, U) : D × C)) := by
   have hcart : ∀ ⦃Y : D × C⦄ (g : Y ⟶ ((d, U) : D × C)), (S.arrows g.2 ∧ IsIso g.1) →
       (Prod.snd D C).IsStronglyCartesian ((Prod.snd D C).map g) g :=
-    fun _ g hg => (Prod.isStronglyCartesian_snd_iff_isIso_fst g).2 hg.2
+    fun _ g hg => (Stacks.CategoryTheory.Prod.isStronglyCartesian_snd_iff_isIso_fst g).2 hg.2
   have hmap : Presieve.map (Prod.snd D C)
       (fun ⦃Y : D × C⦄ (g : Y ⟶ ((d, U) : D × C)) => S.arrows g.2 ∧ IsIso g.1) = S.arrows := by
     refine le_antisymm (fun Z b hb => ?_) (fun Z b hb => ?_)
@@ -172,10 +172,10 @@ theorem Prod.functorPullback_snd_mem_inheritedTopology (J : GrothendieckTopology
   have hgen : Sieve.generate
       (fun ⦃Y : D × C⦄ (g : Y ⟶ ((d, U) : D × C)) => S.arrows g.2 ∧ IsIso g.1)
       = Sieve.functorPullback (Prod.snd D C) (X := ((d, U) : D × C)) S := by
-    rw [Sieve.generate_eq_functorPullback_generate_map (Prod.snd D C)
+    rw [Stacks.CategoryTheory.Sieve.generate_eq_functorPullback_generate_map (Prod.snd D C)
       (fun ⦃Y : D × C⦄ (g : Y ⟶ ((d, U) : D × C)) => S.arrows g.2 ∧ IsIso g.1) hcart, hmap,
       Sieve.generate_sieve]
-  rw [← hgen, Functor.inheritedTopology_eq]
+  rw [← hgen, Stacks.CategoryTheory.Functor.inheritedTopology_eq]
   refine Precoverage.generate_mem_toGrothendieck ⟨hcart, ?_⟩
   rw [GrothendieckTopology.mem_toPrecoverage_iff, hmap, Sieve.generate_sieve]
   exact hS
@@ -187,35 +187,35 @@ This is the converse of `CategoryTheory.Presieve.isSheafFor_functorPullback_snd`
 family `y` for `S` on the restricted presheaf is spread over the whole preimage of `S` by
 `x (c, b) := Q(c, 𝟙)(y b)`, and the two sheaf conditions have the same amalgamations because
 every arrow `g` of `D × C` into `(d, U)` factors as `(g.1, 𝟙) ≫ (𝟙 d, g.2)`. -/
-theorem Presieve.isSheafFor_prodSectionSnd_of_isSheafFor_functorPullback_snd
+theorem _root_.Stacks.CategoryTheory.Presieve.isSheafFor_prodSectionSnd_of_isSheafFor_functorPullback_snd
     (Q : (D × C)ᵒᵖ ⥤ Type w₁) (d : D) {U : C} (S : Sieve U)
     (hS : Presieve.IsSheafFor Q
       (Sieve.functorPullback (Prod.snd D C) (X := ((d, U) : D × C)) S).arrows) :
-    Presieve.IsSheafFor ((Functor.prodSectionSnd d).op ⋙ Q) S.arrows := by
+    Presieve.IsSheafFor ((Stacks.CategoryTheory.Functor.prodSectionSnd d).op ⋙ Q) S.arrows := by
   intro y hy
   have hys := hy.to_sieveCompatible
   have hfac : ∀ {Y : D × C} (g : Y ⟶ ((d, U) : D × C)),
-      (Functor.prodSectionFst Y.2).map g.1 ≫ (Functor.prodSectionSnd d).map g.2 = g :=
+      (Stacks.CategoryTheory.Functor.prodSectionFst Y.2).map g.1 ≫ (Stacks.CategoryTheory.Functor.prodSectionSnd d).map g.2 = g :=
     fun g => Prod.ext (Category.comp_id _) (Category.id_comp _)
   have hcomp : Presieve.FamilyOfElements.Compatible (P := Q)
       (R := (Sieve.functorPullback (Prod.snd D C) (X := ((d, U) : D × C)) S).arrows)
-      (fun Y g hg => Q.map ((Functor.prodSectionFst Y.2).map g.1).op (y g.2 hg)) := by
+      (fun Y g hg => Q.map ((Stacks.CategoryTheory.Functor.prodSectionFst Y.2).map g.1).op (y g.2 hg)) := by
     refine (Presieve.compatible_iff_sieveCompatible _).2 ?_
     intro Y Z g f hg
-    have h1 : (Functor.prodSectionFst Z.2).map (f ≫ g).1 ≫ (Functor.prodSectionSnd d).map f.2
-        = f ≫ (Functor.prodSectionFst Y.2).map g.1 :=
+    have h1 : (Stacks.CategoryTheory.Functor.prodSectionFst Z.2).map (f ≫ g).1 ≫ (Stacks.CategoryTheory.Functor.prodSectionSnd d).map f.2
+        = f ≫ (Stacks.CategoryTheory.Functor.prodSectionFst Y.2).map g.1 :=
       Prod.ext (Category.comp_id _) ((Category.id_comp f.2).trans (Category.comp_id f.2).symm)
-    exact (Functor.map_op_apply_comp Q h1 (hys g.2 f.2 hg).symm).symm.trans
-      (Functor.map_op_apply_comp Q (a := f) (b := (Functor.prodSectionFst Y.2).map g.1)
+    exact (Stacks.CategoryTheory.Functor.map_op_apply_comp Q h1 (hys g.2 f.2 hg).symm).symm.trans
+      (Stacks.CategoryTheory.Functor.map_op_apply_comp Q (a := f) (b := (Stacks.CategoryTheory.Functor.prodSectionFst Y.2).map g.1)
         (z := y g.2 hg) rfl rfl)
   obtain ⟨t, ht, ht'⟩ := hS _ hcomp
   refine ⟨t, ?_, ?_⟩
   · intro V b hb
-    refine (ht ((Functor.prodSectionSnd d).map b) hb).trans ?_
+    refine (ht ((Stacks.CategoryTheory.Functor.prodSectionSnd d).map b) hb).trans ?_
     change Q.map (𝟙 ((d, V) : D × C)).op (y b hb) = y b hb
     exact Q.map_id_apply _ _
   · intro t' ht2
-    exact ht' t' fun Y g hg => Functor.map_op_apply_comp Q (hfac g) (ht2 g.2 hg)
+    exact ht' t' fun Y g hg => Stacks.CategoryTheory.Functor.map_op_apply_comp Q (hfac g) (ht2 g.2 hg)
 
 /-- **The sheaf condition on `D × C` is the levelwise sheaf condition.** A presheaf on `D × C`
 which is a sheaf for the topology inherited from `(C, J)` along the second projection restricts
@@ -228,12 +228,12 @@ being a sheaf for the original sieve on the slice
 (`CategoryTheory.Presieve.isSheafFor_prodSectionSnd_of_isSheafFor_functorPullback_snd`). As in
 `isSheaf_inheritedTopology_prodSnd`, coefficients in an arbitrary category reduce to
 `Type`-valued coefficients by the definition of a sheaf with values in a category. -/
-theorem Presheaf.isSheaf_prodSectionSnd_of_isSheaf_inheritedTopology (J : GrothendieckTopology C)
-    (P : (D × C)ᵒᵖ ⥤ A) (h : Presheaf.IsSheaf ((Prod.snd D C).inheritedTopology J) P) (d : D) :
-    Presheaf.IsSheaf J ((Functor.prodSectionSnd d).op ⋙ P) := by
+theorem _root_.Stacks.CategoryTheory.Presheaf.isSheaf_prodSectionSnd_of_isSheaf_inheritedTopology (J : GrothendieckTopology C)
+    (P : (D × C)ᵒᵖ ⥤ A) (h : Presheaf.IsSheaf ((Stacks.CategoryTheory.Functor.inheritedTopology (Prod.snd D C) J)) P) (d : D) :
+    Presheaf.IsSheaf J ((Stacks.CategoryTheory.Functor.prodSectionSnd d).op ⋙ P) := by
   intro E U S hS
-  exact Presieve.isSheafFor_prodSectionSnd_of_isSheafFor_functorPullback_snd _ d S
-    (h E _ (Prod.functorPullback_snd_mem_inheritedTopology J d hS))
+  exact Stacks.CategoryTheory.Presieve.isSheafFor_prodSectionSnd_of_isSheafFor_functorPullback_snd _ d S
+    (h E _ (Stacks.CategoryTheory.Prod.functorPullback_snd_mem_inheritedTopology J d hS))
 
 end ProductSite
 
@@ -268,12 +268,12 @@ presheaf is the underlying presheaf of the sheaf `G n`. This is
 `Stacks.SimplicialModules.isSheaf_associatedRingPresheaf` with its coefficients left free. -/
 theorem isSheaf_associatedPresheaf {A : Type u₁} [Category.{v₁} A]
     (G : CategoryTheory.SimplicialObject (Sheaf J A)) :
-    Presheaf.IsSheaf ((CategoryTheory.Prod.snd SimplexCategory C).inheritedTopology J)
+    Presheaf.IsSheaf ((CategoryTheory.Functor.inheritedTopology (CategoryTheory.Prod.snd SimplexCategory C) J))
       (associatedPresheaf J G) := by
-  refine Presheaf.isSheaf_inheritedTopology_prodSnd J _ fun n => ?_
+  refine CategoryTheory.Presheaf.isSheaf_inheritedTopology_prodSnd J _ fun n => ?_
   refine (Presheaf.isSheaf_of_iso_iff
-    (NatIso.ofComponents (fun _ => Iso.refl _) (by intros; simp [Functor.prodSectionSnd]) :
-      (Functor.prodSectionSnd n).op ⋙ associatedPresheaf J G ≅ (G.obj (op n)).obj)).2
+    (NatIso.ofComponents (fun _ => Iso.refl _) (by intros; simp [CategoryTheory.Functor.prodSectionSnd]) :
+      (CategoryTheory.Functor.prodSectionSnd n).op ⋙ associatedPresheaf J G ≅ (G.obj (op n)).obj)).2
     (G.obj (op n)).property
 
 /-- **Stacks 09D0.** A sheaf on `Δ × C` read as a simplicial sheaf on `C`: the level `n` is the
@@ -281,22 +281,22 @@ restriction of `F` to the fibre `{n} × C`, which is a sheaf by
 `CategoryTheory.Presheaf.isSheaf_prodSectionSnd_of_isSheaf_inheritedTopology`, and the structure
 map of `φ : m ⟶ n` is the restriction of `F` along `(φ, 𝟙)`. -/
 def fibrewise (A : Type u₁) [Category.{v₁} A] :
-    Sheaf ((CategoryTheory.Prod.snd SimplexCategory C).inheritedTopology J) A ⥤
+    Sheaf ((CategoryTheory.Functor.inheritedTopology (CategoryTheory.Prod.snd SimplexCategory C) J)) A ⥤
       CategoryTheory.SimplicialObject (Sheaf J A) where
   obj F :=
-    { obj := fun n => ⟨(Functor.prodSectionSnd n.unop).op ⋙ F.obj,
-        Presheaf.isSheaf_prodSectionSnd_of_isSheaf_inheritedTopology J F.obj F.property n.unop⟩
+    { obj := fun n => ⟨(CategoryTheory.Functor.prodSectionSnd n.unop).op ⋙ F.obj,
+        CategoryTheory.Presheaf.isSheaf_prodSectionSnd_of_isSheaf_inheritedTopology J F.obj F.property n.unop⟩
       map := fun φ => ObjectProperty.homMk
         { app := fun U => F.obj.map (φ.unop ×ₘ 𝟙 U.unop).op
           naturality := fun _ _ ψ =>
-            (Functor.map_op_prod_snd_comp_fst F.obj φ.unop ψ.unop).symm.trans
-              (Functor.map_op_prod_fst_comp_snd F.obj φ.unop ψ.unop) }
+            (CategoryTheory.Functor.map_op_prod_snd_comp_fst F.obj φ.unop ψ.unop).symm.trans
+              (CategoryTheory.Functor.map_op_prod_fst_comp_snd F.obj φ.unop ψ.unop) }
       map_id := fun _ => Sheaf.hom_ext (NatTrans.ext (funext fun _ => F.obj.map_id _))
       map_comp := fun φ ψ => Sheaf.hom_ext (NatTrans.ext (funext fun U =>
-        Functor.map_op_prod_comp_fst F.obj ψ.unop φ.unop U.unop)) }
+        CategoryTheory.Functor.map_op_prod_comp_fst F.obj ψ.unop φ.unop U.unop)) }
   map α :=
     { app := fun n => ObjectProperty.homMk
-        (Functor.whiskerLeft (Functor.prodSectionSnd n.unop).op α.hom)
+        (Functor.whiskerLeft (CategoryTheory.Functor.prodSectionSnd n.unop).op α.hom)
       naturality := fun _ _ _ => Sheaf.hom_ext (NatTrans.ext (funext fun _ =>
         α.hom.naturality _)) }
   map_id _ := rfl
@@ -306,7 +306,7 @@ def fibrewise (A : Type u₁) [Category.{v₁} A] :
 the inverse of `Stacks.SimplicialModules.fibrewise`. -/
 def sheafUncurry (A : Type u₁) [Category.{v₁} A] :
     CategoryTheory.SimplicialObject (Sheaf J A) ⥤
-      Sheaf ((CategoryTheory.Prod.snd SimplexCategory C).inheritedTopology J) A :=
+      Sheaf ((CategoryTheory.Functor.inheritedTopology (CategoryTheory.Prod.snd SimplexCategory C) J)) A :=
   ObjectProperty.lift _
     ((Functor.whiskeringRight _ _ _).obj (sheafToPresheaf J A) ⋙ Functor.uncurry ⋙
       (Functor.whiskeringLeft _ _ _).obj (prodOpEquiv SimplexCategory (D := C)).functor)
@@ -316,7 +316,7 @@ def sheafUncurry (A : Type u₁) [Category.{v₁} A] :
 on underlying presheaves, and the only thing to check is that the identity is natural, which is
 the factorisation `CategoryTheory.Functor.map_op_prod_fst_comp_snd`. -/
 def sheafUncurryFibrewiseIso (A : Type u₁) [Category.{v₁} A] :
-    𝟭 (Sheaf ((CategoryTheory.Prod.snd SimplexCategory C).inheritedTopology J) A) ≅
+    𝟭 (Sheaf ((CategoryTheory.Functor.inheritedTopology (CategoryTheory.Prod.snd SimplexCategory C) J)) A) ≅
       fibrewise J A ⋙ sheafUncurry J A :=
   NatIso.ofComponents
     (fun F => ObjectProperty.isoMk _ (NatIso.ofComponents (fun _ => Iso.refl _) (by
@@ -324,7 +324,7 @@ def sheafUncurryFibrewiseIso (A : Type u₁) [Category.{v₁} A] :
       change F.obj.map f ≫ 𝟙 _
         = 𝟙 _ ≫ (associatedPresheaf J ((fibrewise J A).obj F)).map f
       rw [Category.comp_id, Category.id_comp]
-      exact Functor.map_op_prod_fst_comp_snd F.obj f.unop.1 f.unop.2)))
+      exact CategoryTheory.Functor.map_op_prod_fst_comp_snd F.obj f.unop.1 f.unop.2)))
     (by
       intro F F' α
       refine Sheaf.hom_ext (NatTrans.ext (funext fun X => ?_))
@@ -360,7 +360,7 @@ the fibres and uncurrying are an equivalence of categories. -/
 @[stacks 09D0 "a simplicial sheaf on C is the same thing as a sheaf on Δ × C for the topology \
   inherited along π"]
 def simplicialSheafEquivalence (A : Type u₁) [Category.{v₁} A] :
-    Sheaf ((CategoryTheory.Prod.snd SimplexCategory C).inheritedTopology J) A ≌
+    Sheaf ((CategoryTheory.Functor.inheritedTopology (CategoryTheory.Prod.snd SimplexCategory C) J)) A ≌
       CategoryTheory.SimplicialObject (Sheaf J A) :=
   CategoryTheory.Equivalence.mk (fibrewise J A) (sheafUncurry J A)
     (sheafUncurryFibrewiseIso J A) (fibrewiseSheafUncurryIso J A)

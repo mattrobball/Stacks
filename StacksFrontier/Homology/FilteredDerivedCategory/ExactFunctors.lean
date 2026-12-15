@@ -49,20 +49,22 @@ category `D(Gr(𝒜))` is formed under `[HasDerivedCategory (GradedObject ℤ �
 
 @[expose] public section
 
+namespace Stacks
 universe w w' v' u' v u
 
-open CategoryTheory Limits Pretriangulated Opposite HomologicalComplex
+open _root_.CategoryTheory Limits Pretriangulated Opposite _root_.HomologicalComplex
 
 noncomputable section
 
 namespace CategoryTheory.GradedObject
+open scoped _root_.CategoryTheory.GradedObject
 
 /-- A morphism of complexes of graded objects of an abelian category is a quasi-isomorphism as
 soon as it is one in each degree `b` of the grading: homology of graded objects is computed
 componentwise, the evaluation functors being exact. -/
 lemma quasiIso_of_forall_quasiIso_map_eval {β : Type*} {C : Type*} [Category* C] [Abelian C]
     {ι : Type*} {c : ComplexShape ι} {K L : HomologicalComplex (GradedObject β C) c}
-    (φ : K ⟶ L) (h : ∀ b, QuasiIso (((eval b).mapHomologicalComplex c).map φ)) :
+    (φ : K ⟶ L) (h : ∀ b, QuasiIso (((CategoryTheory.GradedObject.eval b).mapHomologicalComplex c).map φ)) :
     QuasiIso φ := by
   rw [quasiIso_iff]
   intro i
@@ -74,20 +76,21 @@ lemma quasiIso_of_forall_quasiIso_map_eval {β : Type*} {C : Type*} [Category* C
   have hb : ∀ b, IsIso (γ.φH b) := fun b => by
     have hb := (h b).quasiIsoAt i
     rw [quasiIsoAt_iff] at hb
-    have h' := (γ.map (eval b)).quasiIso_iff.1 hb
+    have h' := (γ.map (CategoryTheory.GradedObject.eval b)).quasiIso_iff.1 hb
     rwa [ShortComplex.LeftHomologyMapData.map_φH] at h'
-  exact isIso_of_isIso_apply _
+  exact CategoryTheory.GradedObject.isIso_of_isIso_apply _
 
 end CategoryTheory.GradedObject
 
 namespace CochainComplex.FilteredDerivedCategory
+open scoped _root_.CochainComplex
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
 section Lift
 
 variable {B : Type u'} [Category.{v'} B] [Abelian B] [HasDerivedCategory.{w'} B]
-  (G : FiniteFilteredObject 𝒜 ⥤ B) [G.Additive]
+  (G : CategoryTheory.FiniteFilteredObject 𝒜 ⥤ B) [G.Additive]
   (hG : (HomotopyCategory.filteredQuasiIso 𝒜).IsInvertedBy
     (G.mapHomotopyCategory (.up ℤ) ⋙ DerivedCategory.Qh))
 
@@ -120,12 +123,12 @@ filtered quasi-isomorphisms: `gr(α)` is a quasi-isomorphism of complexes of gra
 because each of its pieces `gr^p(α)` is a quasi-isomorphism. -/
 lemma gr_inverts [HasDerivedCategory.{w'} (GradedObject ℤ 𝒜)] :
     (HomotopyCategory.filteredQuasiIso 𝒜).IsInvertedBy
-      ((FiniteFilteredObject.gr (𝒜 := 𝒜)).mapHomotopyCategory (.up ℤ) ⋙ DerivedCategory.Qh) := by
+      ((CategoryTheory.FiniteFilteredObject.gr (𝒜 := 𝒜)).mapHomotopyCategory (.up ℤ) ⋙ DerivedCategory.Qh) := by
   rintro ⟨K⟩ ⟨L⟩ f hf
   obtain ⟨g, rfl⟩ := (HomotopyCategory.quotient _ _).map_surjective f
   have hg := (filteredQuasiIso_quotient_map_iff g).1 hf
-  have : QuasiIso ((FiniteFilteredObject.gr.mapHomologicalComplex _).map g) :=
-    GradedObject.quasiIso_of_forall_quasiIso_map_eval _ fun p => hg p
+  have : QuasiIso ((CategoryTheory.FiniteFilteredObject.gr.mapHomologicalComplex _).map g) :=
+    CategoryTheory.GradedObject.quasiIso_of_forall_quasiIso_map_eval _ fun p => hg p
   exact Localization.inverts DerivedCategory.Qh (HomotopyCategory.quasiIso _ _) _
     ((HomotopyCategory.quotient_map_mem_quasiIso_iff _).2 this)
 
@@ -152,15 +155,15 @@ finitely filtered objects is a quasi-isomorphism
 theorem isTriangulated_grDF_forgetDF_grGradedDF :
     (∀ p : ℤ, (grDF (𝒜 := 𝒜) p).IsTriangulated ∧
       ∃ e : Qh (𝒜 := 𝒜) ⋙ grDF p ≅
-          (FiniteFilteredObject.grP p).mapHomotopyCategory _ ⋙ DerivedCategory.Qh,
+          (CategoryTheory.FiniteFilteredObject.grP p).mapHomotopyCategory _ ⋙ DerivedCategory.Qh,
         NatTrans.CommShift e.hom ℤ) ∧
     ((forgetDF (𝒜 := 𝒜)).IsTriangulated ∧
       ∃ e : Qh (𝒜 := 𝒜) ⋙ forgetDF ≅
-          FiniteFilteredObject.forget.mapHomotopyCategory _ ⋙ DerivedCategory.Qh,
+          CategoryTheory.FiniteFilteredObject.forget.mapHomotopyCategory _ ⋙ DerivedCategory.Qh,
         NatTrans.CommShift e.hom ℤ) ∧
     ((grGradedDF (𝒜 := 𝒜)).IsTriangulated ∧
       ∃ e : Qh (𝒜 := 𝒜) ⋙ grGradedDF (𝒜 := 𝒜) ≅
-          FiniteFilteredObject.gr.mapHomotopyCategory _ ⋙ DerivedCategory.Qh,
+          CategoryTheory.FiniteFilteredObject.gr.mapHomotopyCategory _ ⋙ DerivedCategory.Qh,
         NatTrans.CommShift e.hom ℤ) :=
   ⟨fun _ => ⟨inferInstance, Localization.fac _ _ _, inferInstance⟩,
     ⟨inferInstance, Localization.fac _ _ _, inferInstance⟩,
@@ -170,3 +173,4 @@ end CochainComplex.FilteredDerivedCategory
 
 
 end
+end Stacks

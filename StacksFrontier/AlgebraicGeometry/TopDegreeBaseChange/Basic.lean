@@ -71,7 +71,7 @@ public structure TopDegreeBaseChangeSituation where
   /-- Above `d`, every quasi-coherent module has zero higher direct image. -/
   vanishes_above : ∀ (i : ℤ), (d : ℤ) < i → ∀ (F : X.Modules),
     F.IsQuasicoherent →
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F)
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F)
   /-- The source of the base-changed morphism. -/
   X' : Scheme.{u}
   /-- The target of the base-changed morphism. -/

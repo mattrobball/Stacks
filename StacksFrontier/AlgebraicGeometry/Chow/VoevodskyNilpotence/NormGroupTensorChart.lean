@@ -34,7 +34,7 @@ that is, `Stacks.Divisors.HasNormGroupProductTensor` holds.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules
 open Stacks.Norm (MorphismNorm MorphismNormMap)
 

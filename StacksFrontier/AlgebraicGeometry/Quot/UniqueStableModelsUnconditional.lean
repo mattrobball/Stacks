@@ -29,11 +29,13 @@ Nothing here carries a `stacks` attribute.
 * [Stacks Project, Tag 0E97](https://stacks.math.columbia.edu/tag/0E97)
 -/
 
+namespace Stacks
 public section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -48,3 +50,4 @@ theorem uniqueStableModels (g : ℕ) : UniqueStableModels B hZ g :=
 end AlgebraicGeometry
 
 end
+end Stacks

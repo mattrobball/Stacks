@@ -24,7 +24,8 @@ of `Stacks.MonicExtension.retraction`.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Functor Polynomial
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor _root_.Polynomial _root_.AlgebraicGeometry.Polynomial
 
 namespace Deformation.Artin
 
@@ -50,8 +51,8 @@ theorem specMap_algHom_comp {Λ R T : Type u} [CommRing Λ] [CommRing R] [CommRi
 abbrev specAlgSiteHom {Λ R T : Type u} [CommRing Λ] [CommRing R] [CommRing T]
     [Algebra Λ R] [Algebra Λ T] (iΛ : Spec (.of Λ) ⟶ S)
     (hT : B.Contains (Spec (.of T))) (hR : B.Contains (Spec (.of R))) (g : R →ₐ[Λ] T) :
-    siteObject B S hS hT (Spec.map (CommRingCat.ofHom (algebraMap Λ T)) ≫ iΛ) ⟶
-      siteObject B S hS hR (Spec.map (CommRingCat.ofHom (algebraMap Λ R)) ≫ iΛ) :=
+    AlgebraicGeometry.siteObject B S hS hT (Spec.map (CommRingCat.ofHom (algebraMap Λ T)) ≫ iΛ) ⟶
+      AlgebraicGeometry.siteObject B S hS hR (Spec.map (CommRingCat.ofHom (algebraMap Λ R)) ≫ iΛ) :=
   specSiteHom B S hS hT hR _ _ (Spec.map (CommRingCat.ofHom g.toRingHom)) (by
     rw [← Category.assoc, specMap_algHom_comp])
 
@@ -60,7 +61,7 @@ the site lies in the site. -/
 theorem contains_spec_adjoinRoot {R : Type u} [CommRing R] (hR : B.Contains (Spec (.of R)))
     {g : R[X]} (hg : g.Monic) : B.Contains (Spec (.of (AdjoinRoot g))) := by
   refine lt_of_le_of_lt ?_ hR
-  rw [Scheme.size_Spec, Scheme.size_Spec]
+  rw [AlgebraicGeometry.Scheme.size_Spec, AlgebraicGeometry.Scheme.size_Spec]
   let pb := AdjoinRoot.powerBasis' hg
   have hcard : Cardinal.mk (AdjoinRoot g) = Cardinal.mk (Fin pb.dim → R) :=
     Cardinal.mk_congr pb.basis.equivFun.toEquiv
@@ -119,7 +120,7 @@ def extAlgHom {Λ A A' : Type u} [CommRing Λ] [CommRing A] [CommRing A'] [Algeb
 change of `a`, then `i` admits `b : z ⟶ x` extending `a`. -/
 theorem exists_lift_of_monicExtension
     {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp)
     {Λ : Type u} [CommRing Λ] (iΛ : Spec (.of Λ) ⟶ S) [IsOpenImmersion iΛ]
     {A A' R₀ : Type u} [CommRing A] [CommRing A'] [CommRing R₀] [Algebra Λ A] [Algebra Λ A']
     [Algebra Λ R₀]
@@ -130,7 +131,7 @@ theorem exists_lift_of_monicExtension
     (hA'' : B.Contains (Spec (.of (AdjoinRoot (G.map f.toRingHom)))))
     (hB'' : B.Contains (Spec (.of (AdjoinRoot G))))
     {x y z y'' z'' : X}
-    (hx : p.obj x = siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ))
+    (hx : p.obj x = AlgebraicGeometry.siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ))
     (i : y ⟶ z) (hi : p.IsHomLift (specAlgSiteHom B S hS iΛ hA hA' f) i) (a : y ⟶ x)
     (py : y'' ⟶ y) (hpy : p.IsHomLift (specAlgSiteHom B S hS iΛ hA'' hA
       (IsScalarTower.toAlgHom Λ A (AdjoinRoot (G.map f.toRingHom)))) py)
@@ -164,7 +165,7 @@ theorem exists_lift_of_monicExtension
   have hD : B.Contains (Spec (.of D)) := by
     refine lt_of_le_of_lt ?_ (max_lt hB'' hA)
     have hmk : Cardinal.mk D ≤ Cardinal.mk (AdjoinRoot G × A) := Cardinal.mk_subtype_le _
-    rw [Scheme.size_Spec, Scheme.size_Spec, Scheme.size_Spec]
+    rw [AlgebraicGeometry.Scheme.size_Spec, AlgebraicGeometry.Scheme.size_Spec, AlgebraicGeometry.Scheme.size_Spec]
     refine (max_le_max le_rfl hmk).trans ?_
     rw [Cardinal.mk_prod, Cardinal.lift_id, Cardinal.lift_id]
     refine (max_le_max le_rfl (Cardinal.mul_le_max _ _)).trans ?_
@@ -174,7 +175,7 @@ theorem exists_lift_of_monicExtension
   -- the five affine objects and the maps between them
   let ob : ∀ {T : Type u} [CommRing T] [Algebra Λ T], B.Contains (Spec (.of T)) →
       AlgebraicGeometry.BigAffineFppf B S hS := fun {T} _ _ hT =>
-    ⟨siteObject B S hS hT (Spec.map (CommRingCat.ofHom (algebraMap Λ T)) ≫ iΛ),
+    ⟨AlgebraicGeometry.siteObject B S hS hT (Spec.map (CommRingCat.ofHom (algebraMap Λ T)) ≫ iΛ),
       inferInstanceAs (IsAffine (Spec _))⟩
   let mk : ∀ {T T' : Type u} [CommRing T] [Algebra Λ T] [CommRing T'] [Algebra Λ T']
       (hT : B.Contains (Spec (.of T))) (hT' : B.Contains (Spec (.of T'))),
@@ -283,7 +284,7 @@ extensions given up to equality, and the three arrows of the site over which `py
 `i''` lie given up to the corresponding `eqToHom`s. -/
 theorem exists_lift_of_monicExtension'
     {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp)
     {Λ : Type u} [CommRing Λ] (iΛ : Spec (.of Λ) ⟶ S) [IsOpenImmersion iΛ]
     {A A' R₀ : Type u} [CommRing A] [CommRing A'] [CommRing R₀] [Algebra Λ A] [Algebra Λ A']
     [Algebra Λ R₀]
@@ -294,12 +295,12 @@ theorem exists_lift_of_monicExtension'
     (hA'' : B.Contains (Spec (.of (AdjoinRoot (G.map f.toRingHom)))))
     (hB'' : B.Contains (Spec (.of (AdjoinRoot G))))
     {x y z y'' z'' : X}
-    (hx : p.obj x = siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ))
+    (hx : p.obj x = AlgebraicGeometry.siteObject B S hS hR₀ (Spec.map (CommRingCat.ofHom (algebraMap Λ R₀)) ≫ iΛ))
     (i : y ⟶ z) (hi : p.IsHomLift (specAlgSiteHom B S hS iΛ hA hA' f) i) (a : y ⟶ x)
     {Y'' Z'' : AlgebraicGeometry.BigFppfOver B S hS}
-    (hY : Y'' = siteObject B S hS hA''
+    (hY : Y'' = AlgebraicGeometry.siteObject B S hS hA''
       (Spec.map (CommRingCat.ofHom (algebraMap Λ (AdjoinRoot (G.map f.toRingHom)))) ≫ iΛ))
-    (hZ : Z'' = siteObject B S hS hB''
+    (hZ : Z'' = AlgebraicGeometry.siteObject B S hS hB''
       (Spec.map (CommRingCat.ofHom (algebraMap Λ (AdjoinRoot G))) ≫ iΛ))
     (py : y'' ⟶ y) (hpy : p.IsHomLift (eqToHom hY ≫ specAlgSiteHom B S hS iΛ hA'' hA
       (IsScalarTower.toAlgHom Λ A (AdjoinRoot (G.map f.toRingHom)))) py)
@@ -315,3 +316,4 @@ theorem exists_lift_of_monicExtension'
     hx i hi a py hpy pz hpz i'' hi'' hcomm b'' hb''
 
 end Deformation.Artin
+end Stacks

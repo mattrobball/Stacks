@@ -52,27 +52,29 @@ affineness of its inclusion, and the stratification of its closed complement.
 * [Stacks Project, Tag 0F2Y](https://stacks.math.columbia.edu/tag/0F2Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 open Stacks.ZariskiAndSeparation.ReducedInducedLocallyClosed
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- `Hᵖ(X, F) = 0` for every quasi-coherent `𝒪_X`-module `F` and every `p > n`. -/
-def QuasicoherentCohomologyVanishesAbove (X : Scheme.{u}) (n : ℕ) : Prop :=
+def QuasicoherentCohomologyVanishesAbove (X : AlgebraicGeometry.Scheme.{u}) (n : ℕ) : Prop :=
   ∀ F : X.Modules, F.IsQuasicoherent → ∀ p : ℕ, n < p →
     IsZero (Hgroup X.ringCatSheaf ⊤ p F)
 
 /-- On an affine scheme the cohomology of a quasi-coherent module vanishes in positive degrees,
 which is the vanishing above the affine stratification number zero. -/
 @[ega "II 5.2.4"]
-theorem quasicoherentCohomologyVanishesAbove_zero_of_isAffine (X : Scheme.{u}) [IsAffine X] :
+theorem quasicoherentCohomologyVanishesAbove_zero_of_isAffine (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X] :
     QuasicoherentCohomologyVanishesAbove X 0 := by
   intro F _ p hp
-  exact Stacks.Cohomology.Cech.isZero_hgroup_of_isAffineOpen X F ⊤ (isAffineOpen_top X) p hp
+  exact Stacks.Cohomology.Cech.isZero_hgroup_of_isAffineOpen X F ⊤ (AlgebraicGeometry.isAffineOpen_top X) p hp
 
 /-! ### The length of a finite nonempty poset -/
 
@@ -98,7 +100,7 @@ private theorem exists_krullDim_eq_natCast (I : Type v) [PartialOrder I] [Finite
 `Fin (n + 1)` for `n` its affine stratification number: a finite affine stratification exists by
 [Stacks, Tag 0F2U], is reindexed by an interval by [Stacks, Tag 0F2T], and the infimum defining
 the affine stratification number is therefore attained. -/
-theorem nonempty_affineStratification_affineStratificationNumber (X : Scheme.{u})
+theorem nonempty_affineStratification_affineStratificationNumber (X : AlgebraicGeometry.Scheme.{u})
     [CompactSpace X] [QuasiSeparatedSpace X] :
     Nonempty (AffineStratification X (Fin (affineStratificationNumber X + 1))) := by
   classical
@@ -116,7 +118,7 @@ theorem nonempty_affineStratification_affineStratificationNumber (X : Scheme.{u}
 /-- A stratum of an affine stratification is the complement of the union of the strata below an
 index `i`, as soon as the indices below `i` are exactly the indices other than the given one:
 the strata are pairwise disjoint and cover the space. -/
-theorem AffineStratification.strata_eq_compl_biUnion_le {X : Scheme.{u}} {I : Type v}
+theorem AffineStratification.strata_eq_compl_biUnion_le {X : AlgebraicGeometry.Scheme.{u}} {I : Type v}
     [PartialOrder I] (s : AffineStratification X I) (i k : I) (h : ∀ j, j ≤ i ↔ j ≠ k) :
     s.strata k = (⋃ j ∈ {j | j ≤ i}, s.strata j)ᶜ := by
   have hpart := s.isLocallyFiniteStratification.isStratification.isPartition
@@ -131,7 +133,7 @@ theorem AffineStratification.strata_eq_compl_biUnion_le {X : Scheme.{u}} {I : Ty
 /-- The top stratum of an affine stratification indexed by `Fin (n + 1)` is open: it is the
 complement of the union of the strata below it, which is closed because the family of strata is
 a locally finite stratification. -/
-theorem AffineStratification.isOpen_strata_last {X : Scheme.{u}} {n : ℕ}
+theorem AffineStratification.isOpen_strata_last {X : AlgebraicGeometry.Scheme.{u}} {n : ℕ}
     (s : AffineStratification X (Fin (n + 1))) : IsOpen (s.strata (Fin.last n)) := by
   classical
   rcases n with _ | m
@@ -160,23 +162,23 @@ theorem AffineStratification.isOpen_strata_last {X : Scheme.{u}} {n : ℕ}
 
 /-- The complement of the top stratum of an affine stratification indexed by `Fin (n + 1)`, a
 closed subset of `X`. -/
-def AffineStratification.topComplement {X : Scheme.{u}} {n : ℕ}
+def AffineStratification.topComplement {X : AlgebraicGeometry.Scheme.{u}} {n : ℕ}
     (s : AffineStratification X (Fin (n + 1))) : Closeds X :=
   ⟨(s.strata (Fin.last n))ᶜ, s.isOpen_strata_last.isClosed_compl⟩
 
 /-- The reduced closed subscheme of `X` on the complement of the top stratum of an affine
 stratification indexed by `Fin (n + 1)`. -/
-noncomputable abbrev AffineStratification.complement {X : Scheme.{u}} {n : ℕ}
-    (s : AffineStratification X (Fin (n + 1))) : Scheme.{u} :=
-  (Scheme.IdealSheafData.vanishingIdeal s.topComplement).subscheme
+noncomputable abbrev AffineStratification.complement {X : AlgebraicGeometry.Scheme.{u}} {n : ℕ}
+    (s : AffineStratification X (Fin (n + 1))) : AlgebraicGeometry.Scheme.{u} :=
+  (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal s.topComplement).subscheme
 
 /-- The closed immersion of the complement of the top stratum into `X`. -/
-noncomputable abbrev AffineStratification.complementι {X : Scheme.{u}} {n : ℕ}
+noncomputable abbrev AffineStratification.complementι {X : AlgebraicGeometry.Scheme.{u}} {n : ℕ}
     (s : AffineStratification X (Fin (n + 1))) : s.complement ⟶ X :=
-  (Scheme.IdealSheafData.vanishingIdeal s.topComplement).subschemeι
+  (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal s.topComplement).subschemeι
 
 /-- The range of the closed immersion `complementι` is the complement of the top stratum. -/
-theorem AffineStratification.range_complementι {X : Scheme.{u}} {n : ℕ}
+theorem AffineStratification.range_complementι {X : AlgebraicGeometry.Scheme.{u}} {n : ℕ}
     (s : AffineStratification X (Fin (n + 1))) :
     Set.range s.complementι = (s.strata (Fin.last n))ᶜ :=
   Scheme.IdealSheafData.range_subschemeι_vanishingIdeal _
@@ -199,7 +201,7 @@ the reduced closed subscheme on the complement of the top stratum.
 This is the geometric half of the induction of [Stacks, Tag 0F2Y]: the top stratum is an open
 whose reduced induced scheme is affine with affine inclusion, and its closed complement carries a
 stratification one shorter. -/
-theorem AffineStratification.nonempty_complement {X : Scheme.{u}} {m : ℕ}
+theorem AffineStratification.nonempty_complement {X : AlgebraicGeometry.Scheme.{u}} {m : ℕ}
     (s : AffineStratification X (Fin (m + 2))) :
     Nonempty (AffineStratification s.complement (Fin (m + 1))) := by
   classical
@@ -234,45 +236,45 @@ theorem AffineStratification.nonempty_complement {X : Scheme.{u}} {m : ℕ}
         rw [Fin.castSucc_castPred]
         exact hgj
   have hAff : ∀ i : Fin (m + 1),
-      IsAffine (reducedInducedScheme (T i) (hlf.isStratification.isPartition.locallyClosed i)) ∧
-        IsAffineHom
+      AlgebraicGeometry.IsAffine (reducedInducedScheme (T i) (hlf.isStratification.isPartition.locallyClosed i)) ∧
+        AlgebraicGeometry.IsAffineHom
           (reducedInducedInclusion (T i) (hlf.isStratification.isPartition.locallyClosed i)) := by
     intro i
     have hTX := hpart.locallyClosed i.castSucc
-    have : IsAffine (reducedInducedScheme (s.strata i.castSucc) hTX) := s.isAffine i.castSucc
-    have : IsAffineHom (reducedInducedInclusion (s.strata i.castSucc) hTX) :=
+    have : AlgebraicGeometry.IsAffine (reducedInducedScheme (s.strata i.castSucc) hTX) := s.isAffine i.castSucc
+    have : AlgebraicGeometry.IsAffineHom (reducedInducedInclusion (s.strata i.castSucc) hTX) :=
       s.isAffineHom i.castSucc
-    set J := Scheme.IdealSheafData.vanishingIdeal
+    set J := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⊤ : Closeds (reducedInducedScheme (s.strata i.castSucc) hTX)) with hJdef
-    have : IsAffine J.subscheme := isAffine_of_isAffineHom J.subschemeι
+    have : AlgebraicGeometry.IsAffine J.subscheme := AlgebraicGeometry.isAffine_of_isAffineHom J.subschemeι
     set f := J.subschemeι ≫ reducedInducedInclusion (s.strata i.castSucc) hTX with hfdef
     have hfrange : Set.range f = s.strata i.castSucc := by
       change Set.range ((reducedInducedInclusion (s.strata i.castSucc) hTX).base ∘
         J.subschemeι.base) = _
       rw [Set.range_comp, Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]
       simpa using range_reducedInducedInclusion (s.strata i.castSucc) hTX
-    have : IsImmersion f := inferInstance
-    have : IsAffineHom f := inferInstance
+    have : AlgebraicGeometry.IsImmersion f := inferInstance
+    have : AlgebraicGeometry.IsAffineHom f := inferInstance
     have hsub : Set.range f ⊆
-        ((Scheme.IdealSheafData.vanishingIdeal s.topComplement).support : Set X) := by
+        ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal s.topComplement).support : Set X) := by
       have hine : i.castSucc ≠ Fin.last (m + 1) := (Fin.castSucc_lt_last i).ne
-      rw [Scheme.IdealSheafData.coe_support_vanishingIdeal, hfrange]
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal, hfrange]
       intro x hx
       exact Set.mem_compl fun hxlast =>
         (hpart.disjoint i.castSucc (Fin.last (m + 1)) hine).le_bot ⟨hx, hxlast⟩
     obtain ⟨h, hh⟩ := (Scheme.IdealSheafData.exists_lift_subschemeι_iff_range_subset_support
-      (Scheme.IdealSheafData.vanishingIdeal s.topComplement) f).2 hsub
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal s.topComplement) f).2 hsub
     have hcomp : ∀ z, g (h z) = f z := fun z => by
-      simpa only [← Scheme.Hom.comp_apply] using congrArg (fun k => k z) hh
-    have : IsImmersion (h ≫ g) := by rw [hgdef, hh]; infer_instance
-    have : IsImmersion h := IsImmersion.of_comp h g
-    have : IsAffineHom h := by
-      refine isAffineHom_of_forall_exists_isAffineOpen h fun y => ?_
+      simpa only [← AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun k => k z) hh
+    have : AlgebraicGeometry.IsImmersion (h ≫ g) := by rw [hgdef, hh]; infer_instance
+    have : AlgebraicGeometry.IsImmersion h := AlgebraicGeometry.IsImmersion.of_comp h g
+    have : AlgebraicGeometry.IsAffineHom h := by
+      refine AlgebraicGeometry.isAffineHom_of_forall_exists_isAffineOpen h fun y => ?_
       obtain ⟨-, ⟨V, hV, rfl⟩, hyV, -⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open
         (Set.mem_univ (g y)) isOpen_univ
       refine ⟨g ⁻¹ᵁ (V : X.Opens), hyV, hV.preimage g, ?_⟩
       have hpre : h ⁻¹ᵁ (g ⁻¹ᵁ (V : X.Opens)) = f ⁻¹ᵁ (V : X.Opens) := by
-        rw [← Scheme.Hom.comp_preimage, hgdef, hh]
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, hgdef, hh]
       rw [hpre]
       exact hV.preimage f
     have hhrange : Set.range h = T i := by
@@ -298,34 +300,34 @@ affine scheme is affine. A surjective immersion is a surjective closed immersion
 exactly the source's statement that a scheme with an affine closed subscheme carrying the whole
 underlying space is affine. -/
 def IsAffineOfSurjectiveImmersion : Prop :=
-  ∀ (Y Z : Scheme.{u}) (g : Z ⟶ Y), IsImmersion g → Set.range g.base = Set.univ →
-    IsAffine Z → IsAffine Y
+  ∀ (Y Z : AlgebraicGeometry.Scheme.{u}) (g : Z ⟶ Y), AlgebraicGeometry.IsImmersion g → Set.range g.base = Set.univ →
+    AlgebraicGeometry.IsAffine Z → AlgebraicGeometry.IsAffine Y
 
 /-- An open subset whose reduced induced scheme is affine is an affine open, granted
 [Stacks, Tag 06AD]: the reduced induced scheme on `U` factors through `U` as a surjective
 immersion. -/
 theorem isAffineOpen_of_isAffine_reducedInduced (haffine : IsAffineOfSurjectiveImmersion.{u})
-    {X : Scheme.{u}} (U : X.Opens)
-    (hU : IsAffine (reducedInducedScheme (U : Set X) U.isOpen.isLocallyClosed)) :
-    IsAffineOpen U := by
-  have hιinj : Function.Injective U.ι.base := (IsPreimmersion.isEmbedding U.ι).injective
+    {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens)
+    (hU : AlgebraicGeometry.IsAffine (reducedInducedScheme (U : Set X) U.isOpen.isLocallyClosed)) :
+    AlgebraicGeometry.IsAffineOpen U := by
+  have hιinj : Function.Injective U.ι.base := (AlgebraicGeometry.IsPreimmersion.isEmbedding U.ι).injective
   have hrange : Set.range (reducedInducedInclusion (U : Set X) U.isOpen.isLocallyClosed).base =
       (U : Set X) := range_reducedInducedInclusion _ _
   have hsub : Set.range (reducedInducedInclusion (U : Set X) U.isOpen.isLocallyClosed).base ≤
       Set.range U.ι.base := by
-    rw [hrange, Scheme.Opens.range_ι]
-  set L := IsOpenImmersion.lift U.ι
+    rw [hrange, AlgebraicGeometry.Scheme.Opens.range_ι]
+  set L := AlgebraicGeometry.IsOpenImmersion.lift U.ι
     (reducedInducedInclusion (U : Set X) U.isOpen.isLocallyClosed) hsub with hLdef
   have hL : L ≫ U.ι = reducedInducedInclusion (U : Set X) U.isOpen.isLocallyClosed :=
-    IsOpenImmersion.lift_fac _ _ _
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   have hLcomp : ∀ z, U.ι (L z) =
       reducedInducedInclusion (U : Set X) U.isOpen.isLocallyClosed z := fun z => by
-    simpa only [← Scheme.Hom.comp_apply] using congrArg (fun k => k z) hL
-  have : IsImmersion (L ≫ U.ι) := by rw [hL]; infer_instance
-  have : IsImmersion L := IsImmersion.of_comp L U.ι
+    simpa only [← AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun k => k z) hL
+  have : AlgebraicGeometry.IsImmersion (L ≫ U.ι) := by rw [hL]; infer_instance
+  have : AlgebraicGeometry.IsImmersion L := AlgebraicGeometry.IsImmersion.of_comp L U.ι
   have hLrange : Set.range L.base = Set.univ := by
     refine Set.eq_univ_of_forall fun y => ?_
-    obtain ⟨z, hz⟩ := hrange.ge ((Scheme.Opens.range_ι U).le ⟨y, rfl⟩)
+    obtain ⟨z, hz⟩ := hrange.ge ((AlgebraicGeometry.Scheme.Opens.range_ι U).le ⟨y, rfl⟩)
     exact ⟨z, hιinj (by rw [hLcomp z, hz])⟩
   exact haffine U.toScheme _ L inferInstance hLrange hU
 
@@ -334,26 +336,26 @@ whose own inclusion is an affine morphism, granted [Stacks, Tag 06AD]: the reduc
 on the intersection of `U` with an affine open `V` of `X` receives an affine immersion from the
 affine open `V` of the reduced induced scheme on `U`, so `U ⊓ V` is affine. -/
 theorem isAffineHom_ι_of_isAffineHom_reducedInducedInclusion
-    (haffine : IsAffineOfSurjectiveImmersion.{u}) {X : Scheme.{u}} (U : X.Opens)
-    (hU : IsAffine (reducedInducedScheme (U : Set X) U.isOpen.isLocallyClosed))
-    (hUhom : IsAffineHom (reducedInducedInclusion (U : Set X) U.isOpen.isLocallyClosed)) :
-    IsAffineHom U.ι := by
+    (haffine : IsAffineOfSurjectiveImmersion.{u}) {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens)
+    (hU : AlgebraicGeometry.IsAffine (reducedInducedScheme (U : Set X) U.isOpen.isLocallyClosed))
+    (hUhom : AlgebraicGeometry.IsAffineHom (reducedInducedInclusion (U : Set X) U.isOpen.isLocallyClosed)) :
+    AlgebraicGeometry.IsAffineHom U.ι := by
   classical
   set incl := reducedInducedInclusion (U : Set X) U.isOpen.isLocallyClosed with hinclDef
-  refine isAffineHom_of_forall_exists_isAffineOpen U.ι fun x => ?_
+  refine AlgebraicGeometry.isAffineHom_of_forall_exists_isAffineOpen U.ι fun x => ?_
   obtain ⟨-, ⟨V, hV, rfl⟩, hxV, -⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open
     (Set.mem_univ x) isOpen_univ
-  have : IsAffine (incl ⁻¹ᵁ (V : X.Opens)).toScheme := hV.preimage incl
+  have : AlgebraicGeometry.IsAffine (incl ⁻¹ᵁ (V : X.Opens)).toScheme := hV.preimage incl
   set k := (incl ⁻¹ᵁ (V : X.Opens)).ι ≫ incl with hkDef
-  have : IsImmersion k := inferInstance
-  have : IsAffineHom k := inferInstance
+  have : AlgebraicGeometry.IsImmersion k := inferInstance
+  have : AlgebraicGeometry.IsAffineHom k := inferInstance
   have hkrange : Set.range k.base = ((U ⊓ (V : X.Opens) : X.Opens) : Set X) := by
     change Set.range (incl.base ∘ ((incl ⁻¹ᵁ (V : X.Opens)).ι).base) = _
-    rw [Set.range_comp, Scheme.Opens.range_ι]
+    rw [Set.range_comp, AlgebraicGeometry.Scheme.Opens.range_ι]
     change incl '' (incl ⁻¹' (V : Set X)) = _
     rw [Set.image_preimage_eq_inter_range, range_reducedInducedInclusion, Opens.coe_inf]
     exact Set.inter_comm _ _
-  have hUV : IsAffineOpen (U ⊓ (V : X.Opens)) :=
+  have hUV : AlgebraicGeometry.IsAffineOpen (U ⊓ (V : X.Opens)) :=
     isAffineOpen_of_isAffine_reducedInduced haffine _
       (isAffine_reducedInduced_of_range_eq ((U ⊓ (V : X.Opens) : X.Opens) : Set X)
         (U ⊓ (V : X.Opens)).isOpen.isLocallyClosed k hkrange).1
@@ -391,18 +393,18 @@ a closed subscheme with the same underlying space as the complement of the top s
 with an affine stratification of the same length. -/
 theorem isZero_cohomology_of_affineStratificationNumber_lt_of_devissage
     (haffine : IsAffineOfSurjectiveImmersion.{u})
-    (hdevissage : ∀ (m : ℕ) (Y : Scheme.{u}) (U : Y.Opens), IsAffineOpen U → IsAffineHom U.ι →
-      ∀ (V : Scheme.{u}) (j : V ⟶ Y), IsClosedImmersion j →
+    (hdevissage : ∀ (m : ℕ) (Y : AlgebraicGeometry.Scheme.{u}) (U : Y.Opens), AlgebraicGeometry.IsAffineOpen U → AlgebraicGeometry.IsAffineHom U.ι →
+      ∀ (V : AlgebraicGeometry.Scheme.{u}) (j : V ⟶ Y), AlgebraicGeometry.IsClosedImmersion j →
         Set.range j.base = (U : Set Y)ᶜ →
         Nonempty (AffineStratification V (Fin (m + 1))) →
-        (∀ W : Scheme.{u}, Nonempty (AffineStratification W (Fin (m + 1))) →
+        (∀ W : AlgebraicGeometry.Scheme.{u}, Nonempty (AffineStratification W (Fin (m + 1))) →
           QuasicoherentCohomologyVanishesAbove W m) →
         QuasicoherentCohomologyVanishesAbove Y (m + 1))
-    (X : Scheme.{u}) [Nonempty X] [CompactSpace X] [QuasiSeparatedSpace X]
+    (X : AlgebraicGeometry.Scheme.{u}) [Nonempty X] [CompactSpace X] [QuasiSeparatedSpace X]
     (F : X.Modules) [F.IsQuasicoherent] (p : ℕ)
     (hp : affineStratificationNumber X < p) :
     IsZero (Hgroup X.ringCatSheaf ⊤ p F) := by
-  have key : ∀ (n : ℕ) (Y : Scheme.{u}), Nonempty (AffineStratification Y (Fin (n + 1))) →
+  have key : ∀ (n : ℕ) (Y : AlgebraicGeometry.Scheme.{u}), Nonempty (AffineStratification Y (Fin (n + 1))) →
       QuasicoherentCohomologyVanishesAbove Y n := by
     intro n
     induction n with
@@ -416,17 +418,17 @@ theorem isZero_cohomology_of_affineStratificationNumber_lt_of_devissage
         obtain ⟨j, hxj⟩ := Set.mem_iUnion.mp
           (t.isLocallyFiniteStratification.isStratification.isPartition.cover ▸ Set.mem_univ x)
         exact (Subsingleton.elim j 0) ▸ hxj
-      have : IsAffine (reducedInducedScheme (t.strata 0) hLC) := t.isAffine 0
-      have : IsAffine Y :=
+      have : AlgebraicGeometry.IsAffine (reducedInducedScheme (t.strata 0) hLC) := t.isAffine 0
+      have : AlgebraicGeometry.IsAffine Y :=
         haffine Y _ (reducedInducedInclusion (t.strata 0) hLC) inferInstance hrange inferInstance
       exact quasicoherentCohomologyVanishesAbove_zero_of_isAffine Y
     | succ m ih =>
       rintro Y ⟨t⟩
       set U : Y.Opens := ⟨t.strata (Fin.last (m + 1)), t.isOpen_strata_last⟩ with hUdef
-      have hUred : IsAffine (reducedInducedScheme (U : Set Y) U.isOpen.isLocallyClosed) :=
+      have hUred : AlgebraicGeometry.IsAffine (reducedInducedScheme (U : Set Y) U.isOpen.isLocallyClosed) :=
         t.isAffine (Fin.last (m + 1))
       have hUredHom :
-          IsAffineHom (reducedInducedInclusion (U : Set Y) U.isOpen.isLocallyClosed) :=
+          AlgebraicGeometry.IsAffineHom (reducedInducedInclusion (U : Set Y) U.isOpen.isLocallyClosed) :=
         t.isAffineHom (Fin.last (m + 1))
       exact hdevissage m Y U (isAffineOpen_of_isAffine_reducedInduced haffine U hUred)
         (isAffineHom_ι_of_isAffineHom_reducedInducedInclusion haffine U hUred hUredHom)
@@ -437,3 +439,4 @@ theorem isZero_cohomology_of_affineStratificationNumber_lt_of_devissage
 end AlgebraicGeometry
 
 end
+end Stacks

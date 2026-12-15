@@ -43,11 +43,13 @@ on the chosen pushout square and are not global instances; they must be introduc
   extension of the base field.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Algebra TensorProduct
 
 namespace Ideal.Fiber
+open scoped _root_.Ideal _root_.Ideal.Fiber
 
 variable (R R' S S' : Type*) [CommRing R] [CommRing R'] [CommRing S] [CommRing S']
   [Algebra R R'] [Algebra R S] [Algebra R S'] [Algebra R' S'] [Algebra S S']
@@ -139,3 +141,4 @@ end
 end Ideal.Fiber
 
 end
+end Stacks

@@ -70,16 +70,18 @@ substack of the second (Stacks 0D03).
 * [Stacks Project, Tag 0DMB](https://stacks.math.columbia.edu/tag/0DMB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Bicategory
+open _root_.CategoryTheory Bicategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w} (BigFppfOver B S hS)}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w} (BigFppfOver B S hS)}
 
 /-- **The comparison `𝒳 ×_𝒴 𝒳 ⟶ 𝒳 ×_𝒵 𝒳` of Stacks 050H** for `j : 𝒳 ⟶ 𝒴` and `π : 𝒴 ⟶ 𝒵`:
 it is the identity on both factors and applies `π` to the comparison isomorphism. -/
@@ -87,9 +89,9 @@ def relativeDiagonalMapBase (j : 𝒳 ⟶ 𝒴) (π : 𝒴 ⟶ 𝒵) :
     twoFibreProduct B S hS 𝒴 𝒳 𝒳 j.hom j.hom ⟶
       twoFibreProduct B S hS 𝒵 𝒳 𝒳 (j ≫ π).hom (j ≫ π).hom :=
   InducedBicategory.mkHom
-    { toFunctor := TwoFibreProductOver.mapBaseOver 𝒳.val.p 𝒳.val.p 𝒴.val.p 𝒵.val.p
+    { toFunctor := CategoryTheory.TwoFibreProductOver.mapBaseOver 𝒳.val.p 𝒳.val.p 𝒴.val.p 𝒵.val.p
         j.hom.toFunctor j.hom.toFunctor π.hom.toFunctor
-        (CatFiberedInGroupoids.homFunctor_comp_p π)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p π)
       w := rfl }
 
 /-- **The 1-morphism `j × j : 𝒳 ×_𝒵 𝒳 ⟶ 𝒴 ×_𝒵 𝒴`**, which applies `j` to both factors; it is the
@@ -98,16 +100,16 @@ def relativeDiagonalMapBoth (j : 𝒳 ⟶ 𝒴) (π : 𝒴 ⟶ 𝒵) :
     twoFibreProduct B S hS 𝒵 𝒳 𝒳 (j ≫ π).hom (j ≫ π).hom ⟶
       twoFibreProduct B S hS 𝒵 𝒴 𝒴 π.hom π.hom :=
   InducedBicategory.mkHom
-    { toFunctor := TwoFibreProductOver.mapBothOver 𝒳.val.p 𝒳.val.p 𝒴.val.p 𝒵.val.p
+    { toFunctor := CategoryTheory.TwoFibreProductOver.mapBothOver 𝒳.val.p 𝒳.val.p 𝒴.val.p 𝒵.val.p
         j.hom.toFunctor j.hom.toFunctor π.hom.toFunctor
-        (CatFiberedInGroupoids.homFunctor_comp_p j) (CatFiberedInGroupoids.homFunctor_comp_p j)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p j) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p j)
       w := rfl }
 
 /-- The first projection `𝒳 ×_𝒴 𝒳 ⟶ 𝒳`. -/
 def relativeDiagonalFst (j : 𝒳 ⟶ 𝒴) : twoFibreProduct B S hS 𝒴 𝒳 𝒳 j.hom j.hom ⟶ 𝒳 :=
   InducedBicategory.mkHom
-    { toFunctor := TwoFibreProductOver.fst _ _ _ _ _
-      w := TwoFibreProductOver.fst_comp_eq }
+    { toFunctor := CategoryTheory.TwoFibreProductOver.fst _ _ _ _ _
+      w := CategoryTheory.TwoFibreProductOver.fst_comp_eq }
 
 /-- **The square of Stacks 04Z1** for `j`, `j` and `π`:
 
@@ -123,50 +125,50 @@ def relativeDiagonalFst (j : 𝒳 ⟶ 𝒴) : twoFibreProduct B S hS 𝒴 𝒳 �
 whose left leg is the first projection followed by `j`. The filler is
 `CategoryTheory.TwoFibreProductOver.relativeDiagonalSquareIsoOver`. -/
 def relativeDiagonalComparisonSquare (j : 𝒳 ⟶ 𝒴) (π : 𝒴 ⟶ 𝒵) :
-    TwoCommSq (relativeDiagonalMapBoth B S hS j π) (relativeDiagonal B S hS 𝒴 𝒵 π) where
+    CategoryTheory.Bicategory.TwoCommSq (relativeDiagonalMapBoth B S hS j π) (relativeDiagonal B S hS 𝒴 𝒵 π) where
   pt := twoFibreProduct B S hS 𝒴 𝒳 𝒳 j.hom j.hom
   fst := relativeDiagonalMapBase B S hS j π
   snd := relativeDiagonalFst B S hS j ≫ j
   iso := InducedBicategory.isoMk (BasedNatIso.mkNatIso
-    (TwoFibreProductOver.relativeDiagonalSquareIsoOver
+    (CategoryTheory.TwoFibreProductOver.relativeDiagonalSquareIsoOver
       𝒳.val.p 𝒳.val.p 𝒴.val.p 𝒵.val.p
       j.hom.toFunctor j.hom.toFunctor π.hom.toFunctor
-      (CatFiberedInGroupoids.homFunctor_comp_p j)
-      (CatFiberedInGroupoids.homFunctor_comp_p j)
-      (CatFiberedInGroupoids.homFunctor_comp_p π))
-    (TwoFibreProductOver.isHomLift_relativeDiagonalSquareIsoOver
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p j)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p j)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p π))
+    (CategoryTheory.TwoFibreProductOver.isHomLift_relativeDiagonalSquareIsoOver
       𝒳.val.p 𝒳.val.p 𝒴.val.p 𝒵.val.p
       j.hom.toFunctor j.hom.toFunctor π.hom.toFunctor
-      (CatFiberedInGroupoids.homFunctor_comp_p j)
-      (CatFiberedInGroupoids.homFunctor_comp_p j)
-      (CatFiberedInGroupoids.homFunctor_comp_p π)))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p j)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p j)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p π)))
 
 /-- The canonical pre-morphism from the square of Stacks 04Z1 to the canonical 2-fibre product
 square of its cospan; its 1-morphism is the comparison functor of Stacks 04Z1. -/
 def relativeDiagonalComparisonPreHom (j : 𝒳 ⟶ 𝒴) (π : 𝒴 ⟶ 𝒵) :
-    TwoCommSq.PreHom (relativeDiagonalComparisonSquare B S hS j π)
-      (CatFiberedInGroupoids.twoFibreProductSquare (relativeDiagonalMapBoth B S hS j π)
+    CategoryTheory.Bicategory.TwoCommSq.PreHom (relativeDiagonalComparisonSquare B S hS j π)
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare (relativeDiagonalMapBoth B S hS j π)
         (relativeDiagonal B S hS 𝒴 𝒵 π)) where
   hom := InducedBicategory.mkHom
-    { toFunctor := TwoFibreProductOver.toRelativeDiagonalPullbackOver
+    { toFunctor := CategoryTheory.TwoFibreProductOver.toRelativeDiagonalPullbackOver
         𝒳.val.p 𝒳.val.p 𝒴.val.p 𝒵.val.p
         j.hom.toFunctor j.hom.toFunctor π.hom.toFunctor
-        (CatFiberedInGroupoids.homFunctor_comp_p j)
-        (CatFiberedInGroupoids.homFunctor_comp_p j)
-        (CatFiberedInGroupoids.homFunctor_comp_p π)
-      w := TwoFibreProductOver.toRelativeDiagonalPullbackOver_comp_structureFunctor
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p j)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p j)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p π)
+      w := CategoryTheory.TwoFibreProductOver.toRelativeDiagonalPullbackOver_comp_structureFunctor
         𝒳.val.p 𝒳.val.p 𝒴.val.p 𝒵.val.p
         j.hom.toFunctor j.hom.toFunctor π.hom.toFunctor
-        (CatFiberedInGroupoids.homFunctor_comp_p j)
-        (CatFiberedInGroupoids.homFunctor_comp_p j)
-        (CatFiberedInGroupoids.homFunctor_comp_p π) }
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p j)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p j)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p π) }
   isoFst := Iso.refl _
   isoSnd := Iso.refl _
   compat := by
     apply InducedBicategory.hom₂_ext
     apply BasedNatTrans.ext
     ext x
-    exact CatFiberedInGroupoids.map_id_comp_id_eq
+    exact CategoryTheory.CatFiberedInGroupoids.map_id_comp_id_eq
       (relativeDiagonalMapBoth B S hS j π).hom.toFunctor
       (relativeDiagonal B S hS 𝒴 𝒵 π).hom.toFunctor
       ((relativeDiagonalComparisonSquare B S hS j π).iso.hom.hom.toNatTrans.app x)
@@ -175,30 +177,30 @@ def relativeDiagonalComparisonPreHom (j : 𝒳 ⟶ 𝒴) (π : 𝒴 ⟶ 𝒵) :
 2-fibre product: the comparison functor into the canonical 2-fibre product of its cospan is an
 equivalence (`CategoryTheory.TwoFibreProductOver.isEquivalence_toRelativeDiagonalPullbackOver`). -/
 def isTwoFibreProduct_relativeDiagonalComparisonSquare (j : 𝒳 ⟶ 𝒴) (π : 𝒴 ⟶ 𝒵) :
-    IsTwoFibreProduct (relativeDiagonalComparisonSquare B S hS j π) :=
-  isTwoFibreProduct_of_isEquivalence_to
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare
+    CategoryTheory.Bicategory.IsTwoFibreProduct (relativeDiagonalComparisonSquare B S hS j π) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare
       (relativeDiagonalMapBoth B S hS j π) (relativeDiagonal B S hS 𝒴 𝒵 π))
     (relativeDiagonalComparisonPreHom B S hS j π)
-    (TwoFibreProductOver.isEquivalence_toRelativeDiagonalPullbackOver
+    (CategoryTheory.TwoFibreProductOver.isEquivalence_toRelativeDiagonalPullbackOver
       𝒳.val.p 𝒳.val.p 𝒴.val.p 𝒵.val.p
       j.hom.toFunctor j.hom.toFunctor π.hom.toFunctor
-      (CatFiberedInGroupoids.homFunctor_comp_p j)
-      (CatFiberedInGroupoids.homFunctor_comp_p j)
-      (CatFiberedInGroupoids.homFunctor_comp_p π))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p j)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p j)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p π))
 
 /-- **The relative diagonal of a composite factors through the diagonal of the first factor**:
 `Δ_{j ≫ π} = Δ_j ≫ Θ`, where `Θ` is `AlgebraicGeometry.Stack.relativeDiagonalMapBase`. -/
 theorem relativeDiagonal_comp_eq (j : 𝒳 ⟶ 𝒴) (π : 𝒴 ⟶ 𝒵) :
     relativeDiagonal B S hS 𝒳 𝒵 (j ≫ π) =
       relativeDiagonal B S hS 𝒳 𝒴 j ≫ relativeDiagonalMapBase B S hS j π :=
-  InducedBicategory.hom_ext <| BasedCategory.BasedFunctor.ext' <|
-    TwoFibreProductOver.diagonal_comp_mapBaseOver
+  InducedBicategory.hom_ext <| CategoryTheory.BasedCategory.BasedFunctor.ext' <|
+    CategoryTheory.TwoFibreProductOver.diagonal_comp_mapBaseOver
       𝒳.val.p 𝒴.val.p 𝒵.val.p
       j.hom.toFunctor π.hom.toFunctor
-      (CatFiberedInGroupoids.homFunctor_comp_p j)
-      (CatFiberedInGroupoids.homFunctor_comp_p π)
-      (CatFiberedInGroupoids.homFunctor_comp_p (j ≫ π))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p j)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p π)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (j ≫ π))
 
 /-- **The square of Stacks 0CBB** for `j : 𝒳 ⟶ 𝒴` and `π : 𝒴 ⟶ 𝒵`:
 
@@ -213,7 +215,7 @@ theorem relativeDiagonal_comp_eq (j : 𝒳 ⟶ 𝒴) (π : 𝒴 ⟶ 𝒵) :
 It is the square of Stacks 04Z1 precomposed with `Δ_j`, along the factorization
 `AlgebraicGeometry.Stack.relativeDiagonal_comp_eq`. -/
 def relativeDiagonalCompSquare (j : 𝒳 ⟶ 𝒴) (π : 𝒴 ⟶ 𝒵) :
-    TwoCommSq (relativeDiagonalMapBoth B S hS j π) (relativeDiagonal B S hS 𝒴 𝒵 π) :=
+    CategoryTheory.Bicategory.TwoCommSq (relativeDiagonalMapBoth B S hS j π) (relativeDiagonal B S hS 𝒴 𝒵 π) :=
   (relativeDiagonalComparisonSquare B S hS j π).precomposeLegs
     (relativeDiagonal B S hS 𝒳 𝒴 j) (relativeDiagonal B S hS 𝒳 𝒵 (j ≫ π)) j
     (eqToIso (relativeDiagonal_comp_eq B S hS j π)) (Iso.refl _)
@@ -230,21 +232,21 @@ functor underlying `j : 𝒳 ⟶ 𝒴` is full and faithful, the square
 (Stacks 04ZZ, `CategoryTheory.TwoFibreProductOver.full_and_faithful_iff_isEquivalence_diagonal`),
 and the square is the 2-fibre product of Stacks 04Z1 precomposed with it. -/
 def isTwoFibreProduct_relativeDiagonalCompSquare (j : 𝒳 ⟶ 𝒴) (π : 𝒴 ⟶ 𝒵)
-    (hj : (CatFiberedInGroupoids.homFunctor j).Full ∧
-      (CatFiberedInGroupoids.homFunctor j).Faithful) :
-    IsTwoFibreProduct (relativeDiagonalCompSquare B S hS j π) :=
-  isTwoFibreProduct_of_isEquivalence_to
+    (hj : (CategoryTheory.CatFiberedInGroupoids.homFunctor j).Full ∧
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor j).Faithful) :
+    CategoryTheory.Bicategory.IsTwoFibreProduct (relativeDiagonalCompSquare B S hS j π) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
     (isTwoFibreProduct_relativeDiagonalComparisonSquare B S hS j π)
-    (TwoCommSq.PreHom.ofPrecomposeLegs _ _ _ _ _ _)
-    ((TwoFibreProductOver.full_and_faithful_iff_isEquivalence_diagonal
+    (CategoryTheory.Bicategory.TwoCommSq.PreHom.ofPrecomposeLegs _ _ _ _ _ _)
+    ((CategoryTheory.TwoFibreProductOver.full_and_faithful_iff_isEquivalence_diagonal
       𝒳.isFiberedInGroupoids 𝒴.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor_comp_p j)).mp hj)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p j)).mp hj)
 
 /-- **The relative diagonal of `j ≫ π` is representable by algebraic spaces when that of `π` is
 and `j` is fully faithful**: by Stacks 0CBB it is a base change of `Δ_π`. -/
 theorem isRepresentableByAlgebraicSpaces_relativeDiagonal_comp (j : 𝒳 ⟶ 𝒴) (π : 𝒴 ⟶ 𝒵)
-    (hj : (CatFiberedInGroupoids.homFunctor j).Full ∧
-      (CatFiberedInGroupoids.homFunctor j).Faithful)
+    (hj : (CategoryTheory.CatFiberedInGroupoids.homFunctor j).Full ∧
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor j).Faithful)
     (hΔ : IsRepresentableByAlgebraicSpaces B S hS (relativeDiagonal B S hS 𝒴 𝒵 π).hom) :
     IsRepresentableByAlgebraicSpaces B S hS (relativeDiagonal B S hS 𝒳 𝒵 (j ≫ π)).hom :=
   isRepresentableByAlgebraicSpaces_baseChange.{u, v, w} B S hS 𝒴 _ _
@@ -258,8 +260,8 @@ the relative diagonal of `j ≫ π` is a base change of that of `π`, and Stacks
 (`AlgebraicGeometry.Stack.relativeProperty_baseChange`). -/
 theorem relativeProperty_relativeDiagonal_comp (P : MorphismProperty (AlgebraicSpaces B S hS))
     (j : 𝒳 ⟶ 𝒴) (π : 𝒴 ⟶ 𝒵)
-    (hj : (CatFiberedInGroupoids.homFunctor j).Full ∧
-      (CatFiberedInGroupoids.homFunctor j).Faithful)
+    (hj : (CategoryTheory.CatFiberedInGroupoids.homFunctor j).Full ∧
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor j).Faithful)
     (hΔ : ∀ (U : BigFppfOver B S hS)
       (y : BigFppfOver B U.left.obj U.left.property ⥤
           (twoFibreProduct B S hS 𝒵 𝒴 𝒴 π.hom π.hom).val.obj)
@@ -267,10 +269,10 @@ theorem relativeProperty_relativeDiagonal_comp (P : MorphismProperty (AlgebraicS
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒴.val.p
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒴.val.p
           (twoFibreProduct B S hS 𝒵 𝒴 𝒴 π.hom π.hom).val.p y
-          (CatFiberedInGroupoids.homFunctor (relativeDiagonal B S hS 𝒴 𝒵 π)))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor (relativeDiagonal B S hS 𝒴 𝒵 π)))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       P (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩))) :
     ∀ (U : BigFppfOver B S hS)
@@ -280,10 +282,10 @@ theorem relativeProperty_relativeDiagonal_comp (P : MorphismProperty (AlgebraicS
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p
           (twoFibreProduct B S hS 𝒵 𝒳 𝒳 (j ≫ π).hom (j ≫ π).hom).val.p z
-          (CatFiberedInGroupoids.homFunctor (relativeDiagonal B S hS 𝒳 𝒵 (j ≫ π))))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor (relativeDiagonal B S hS 𝒳 𝒵 (j ≫ π))))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       P (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)) :=
   relativeProperty_baseChange.{u, v, w} B S hS P 𝒴 _ _
@@ -294,8 +296,8 @@ theorem relativeProperty_relativeDiagonal_comp (P : MorphismProperty (AlgebraicS
 /-- **`Δ_{j ≫ π}` is quasi-compact when `Δ_π` is and `j` is fully faithful**, in the sense of
 Properties of Stacks, Section 04XB. -/
 theorem isQuasiCompact_relativeDiagonal_comp (j : 𝒳 ⟶ 𝒴) (π : 𝒴 ⟶ 𝒵)
-    (hj : (CatFiberedInGroupoids.homFunctor j).Full ∧
-      (CatFiberedInGroupoids.homFunctor j).Faithful)
+    (hj : (CategoryTheory.CatFiberedInGroupoids.homFunctor j).Full ∧
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor j).Faithful)
     (hΔ : IsQuasiCompact B S hS (relativeDiagonal B S hS 𝒴 𝒵 π)) :
     IsQuasiCompact B S hS (relativeDiagonal B S hS 𝒳 𝒵 (j ≫ π)) :=
   relativeProperty_relativeDiagonal_comp B S hS
@@ -304,8 +306,8 @@ theorem isQuasiCompact_relativeDiagonal_comp (j : 𝒳 ⟶ 𝒴) (π : 𝒴 ⟶ 
 /-- **`Δ_{j ≫ π}` is quasi-separated when `Δ_π` is and `j` is fully faithful**, in the sense of
 Properties of Stacks, Section 04XB. -/
 theorem isQuasiSeparated_relativeDiagonal_comp (j : 𝒳 ⟶ 𝒴) (π : 𝒴 ⟶ 𝒵)
-    (hj : (CatFiberedInGroupoids.homFunctor j).Full ∧
-      (CatFiberedInGroupoids.homFunctor j).Faithful)
+    (hj : (CategoryTheory.CatFiberedInGroupoids.homFunctor j).Full ∧
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor j).Faithful)
     (hΔ : IsQuasiSeparated B S hS (relativeDiagonal B S hS 𝒴 𝒵 π)) :
     IsQuasiSeparated B S hS (relativeDiagonal B S hS 𝒳 𝒵 (j ≫ π)) :=
   relativeProperty_relativeDiagonal_comp B S hS
@@ -314,3 +316,4 @@ theorem isQuasiSeparated_relativeDiagonal_comp (j : 𝒳 ⟶ 𝒴) (π : 𝒴 �
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -22,8 +22,9 @@ invariant ring along a flat ring map creates no new invariant functions.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
-open scoped TensorProduct
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -277,3 +278,4 @@ theorem canonicalMapToInvariantFunctions_bijective_of_flat
   exact (eInv.bijective.of_comp_iff' _).mp hfinal
 
 end AlgebraicGeometry
+end Stacks

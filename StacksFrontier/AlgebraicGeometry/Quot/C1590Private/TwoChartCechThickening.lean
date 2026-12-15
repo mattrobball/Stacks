@@ -42,6 +42,7 @@ and three statements about modules over `R'`, used for the section modules:
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace AlgebraicGeometry.C1590Private
 
 section CechAlgebra
@@ -338,3 +339,4 @@ theorem projective_of_flat_of_ker_le_smul (hg : Function.Surjective (algebraMap 
 end ModuleAlgebra
 
 end AlgebraicGeometry.C1590Private
+end Stacks

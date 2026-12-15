@@ -51,16 +51,18 @@ registered on `AlgebraicGeometry.Space.isLocallyOfFinitePresentation_tfae_qcqsLi
 * [Stacks Project, Tag 06BC](https://stacks.math.columbia.edu/tag/06BC)
 * [Stacks Project, Tag 07SF](https://stacks.math.columbia.edu/tag/07SF)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u v z z'
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
@@ -319,3 +321,4 @@ theorem exists_stage_eq_of_relativelyLimitPreserving_of_isCutoffBoundedSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -159,7 +159,7 @@ theorem HasDimensionDecomposition.of_isLocallyEquidimensional {X : Scheme.{u}}
     have hη := genericPoints.isGenericPoint_ofComponent C
     exact (hg x C C.property hx _ hη).symm.trans (hg y C C.property hy _ hη)
   have hfinite : LocallyFinite fun C : irreducibleComponents X ↦ (C : Set X) := by
-    simpa using locallyFinite_irreducibleComponents_image (𝟙 X)
+    simpa using AlgebraicGeometry.locallyFinite_irreducibleComponents_image (𝟙 X)
   have hcontinuous : Continuous g := by
     refine hfinite.continuous ?_
         (fun C ↦ isClosed_of_mem_irreducibleComponents (C : Set X) C.property)

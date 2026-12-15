@@ -261,14 +261,14 @@ include sq in
 functor: `x ↦ x.mapExactFunctor (etaleModuleRestriction Λ ψ)` is injective. -/
 theorem injective_mapExactFunctor_restriction_of_isPullback (M : EtaleModules.{u, 0} Λ Z)
     (A : EtaleModules.{u, 0} Λ X) (n : ℕ) :
-    Function.Injective (fun x : Ext ((etaleModuleDirectImage.{u, 0} Λ z).obj M) A n =>
+    Function.Injective (fun x : Abelian.Ext ((etaleModuleDirectImage.{u, 0} Λ z).obj M) A n =>
       x.mapExactFunctor (etaleModuleRestriction.{u, 0} Λ ψ)) := by
   let adjL := etaleModuleExtensionByZeroAdj.{u, 0} Λ ψ
   let R := etaleModuleRestriction.{u, 0} Λ ψ
   let L := etaleModuleExtensionByZero.{u, 0} Λ ψ
   let F := (etaleModuleDirectImage.{u, 0} Λ z).obj M
   have hε := isIso_extensionByZeroAdj_counit_app_directImage Λ ψ z k ψT sq M
-  have key : ∀ x : Ext F A n, (Ext.mk₀ (adjL.counit.app F)).comp x (zero_add n) =
+  have key : ∀ x : Abelian.Ext F A n, (Ext.mk₀ (adjL.counit.app F)).comp x (zero_add n) =
       ((x.mapExactFunctor R).mapExactFunctor L).comp (Ext.mk₀ (adjL.counit.app A))
         (add_zero n) := by
     intro x
@@ -286,7 +286,7 @@ include sq in
 `ψ⁻¹ : Ext^n_X(z_* M, A) ⟶ Ext^n_U(ψ⁻¹ z_* M, ψ⁻¹ A)` is injective. -/
 theorem injective_mapExactFunctor_inverseImage_of_isPullback (M : EtaleModules.{u, 0} Λ Z)
     (A : EtaleModules.{u, 0} Λ X) (n : ℕ) :
-    Function.Injective (fun x : Ext ((etaleModuleDirectImage.{u, 0} Λ z).obj M) A n =>
+    Function.Injective (fun x : Abelian.Ext ((etaleModuleDirectImage.{u, 0} Λ z).obj M) A n =>
       x.mapExactFunctor (etaleModuleInverseImage.{u, 0} Λ ψ)) := by
   let e := etaleModuleInverseImageRestrictionIso.{u, 0} Λ ψ
   let F := (etaleModuleDirectImage.{u, 0} Λ z).obj M

@@ -70,7 +70,7 @@ only one direction is an application of injectivity: the other is the evaluation
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MonoidalCategory CategoryTheory.Sheaf
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
 open Stacks.PresheafOfModules.ChangeOfRings
 
 namespace Stacks.SheafOfModules
@@ -79,7 +79,7 @@ universe w w' v u v' u'
 
 section StepTarget
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -103,10 +103,10 @@ morphism out of the objectwise tensor product that `c` produces,
 This is the whole content of the fourth link, with no `Equiv` left unexpanded and no reference
 to sections. -/
 theorem unit_comp_pullbackTensorStepTarget_val
-    (c : { q : moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+    (c : { q : CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
           ((f.pullbackModules).obj F) ⨯
-        moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj G) ⟶
-        moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N //
+        CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj G) ⟶
+        CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N //
       IsBilinearPairing (Stacks.SheafOfModules.Tensor.ringSheaf X.O) q }) :
     (Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction X.O).unit.app
           (((f.pullbackModules).obj F).val ⊗ ((f.pullbackModules).obj G).val) ≫
@@ -125,10 +125,10 @@ section to the value of `c` on `a` and `b`.
 The pairing `c` is arbitrary, so this formula composes with evaluations of the other three links
 of the regrouped chain by rewriting. -/
 theorem pullbackTensorStepTarget_val_app_unit_tmul
-    (c : { q : moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+    (c : { q : CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
           ((f.pullbackModules).obj F) ⨯
-        moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj G) ⟶
-        moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N //
+        CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj G) ⟶
+        CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N //
       IsBilinearPairing (Stacks.SheafOfModules.Tensor.ringSheaf X.O) q })
     (U : X.Cᵒᵖ) (a : ((f.pullbackModules).obj F).val.obj U)
     (b : ((f.pullbackModules).obj G).val.obj U) :
@@ -171,10 +171,10 @@ direction is `Stacks.SheafOfModules.pullbackTensorStepTarget_val_app_unit_tmul`,
 one is that direction together with the injectivity of the fourth link, through the pairing it
 recovers from `t`. -/
 theorem pullbackTensorStepTarget_eq_iff_pairingApp
-    (c : { q : moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+    (c : { q : CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
           ((f.pullbackModules).obj F) ⨯
-        moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj G) ⟶
-        moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N //
+        CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ((f.pullbackModules).obj G) ⟶
+        CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N //
       IsBilinearPairing (Stacks.SheafOfModules.Tensor.ringSheaf X.O) q })
     (t : ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor X.O))).obj
         ((f.pullbackModules).obj F, (f.pullbackModules).obj G) ⟶ N) :

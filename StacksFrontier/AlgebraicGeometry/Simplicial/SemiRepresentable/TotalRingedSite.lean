@@ -52,9 +52,10 @@ structure map down rather than leaving it an arbitrary isomorphism.
 * [Stacks Project, Tag 0D9W](https://stacks.math.columbia.edu/tag/0D9W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 open CategoryTheory.SemiRepresentable.Simplicial
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
@@ -149,3 +150,4 @@ def ringedAugmentation (X : AlgebraicGeometry.RingedSite.{u, v, w})
 end AlgebraicGeometry.SemiRepresentable.Simplicial
 
 end
+end Stacks

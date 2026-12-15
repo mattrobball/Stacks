@@ -48,17 +48,19 @@ target of the induced isomorphism be spelled `chartDetSpec`.
 * [Stacks Project, Section 15.124 (Tag 0FJI)](https://stacks.math.columbia.edu/tag/0FJI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TwoTermDeterminant
+open _root_.CategoryTheory TwoTermDeterminant
 
 universe u
 
 namespace AlgebraicGeometry.DeterminantTwoTerm
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The determinant module over `Γ(X, V)` of the chart complex of `L` on an affine open `V`: the
 invertible module of More on Algebra, Section 0FJI whose associated sheaf is
@@ -72,7 +74,7 @@ equivalence of the determinant modules.** -/
 def chartDetSpecOfEquiv {L K : PerfectTwoTermAmplitude X} (V : X.affineOpens)
     (e : chartDetModule L V ≃ₗ[Γ(X, (V.val : X.Opens))] chartDetModule K V) :
     chartDetSpec L V ≅ chartDetSpec K V :=
-  (tilde.functor Γ(X, (V.val : X.Opens))).mapIso e.toModuleIso
+  (AlgebraicGeometry.tilde.functor Γ(X, (V.val : X.Opens))).mapIso e.toModuleIso
 
 /-- **The isomorphism of the determinants on an affine open induced by a linear equivalence of the
 determinant modules**, obtained from `chartDetSpecOfEquiv` by pullback along
@@ -80,7 +82,7 @@ determinant modules**, obtained from `chartDetSpecOfEquiv` by pullback along
 def chartDetOfEquiv {L K : PerfectTwoTermAmplitude X} (V : X.affineOpens)
     (e : chartDetModule L V ≃ₗ[Γ(X, (V.val : X.Opens))] chartDetModule K V) :
     chartDet L V ≅ chartDet K V :=
-  (Scheme.Modules.pullback V.property.isoSpec.hom).mapIso (chartDetSpecOfEquiv V e)
+  (AlgebraicGeometry.Scheme.Modules.pullback V.property.isoSpec.hom).mapIso (chartDetSpecOfEquiv V e)
 
 /-- A functor sends an isomorphism equal to the identity to the identity. -/
 private theorem mapIso_eq_refl {C D : Type*} [Category C] [Category D] (F : C ⥤ D) {A : C}
@@ -130,7 +132,7 @@ rank-zero hypotheses in sight are propositions and so are interchangeable. -/
 theorem chartDelta_eq {L : PerfectTwoTermAmplitude X} (hL : IsRankZeroOn L)
     (V : X.affineOpens) :
     chartDelta hL V =
-      (tilde.toOpen (chartDetModule L V) ⊤).hom (delta (chartComplex L V) (hL V)) :=
+      (AlgebraicGeometry.tilde.toOpen (chartDetModule L V) ⊤).hom (delta (chartComplex L V) (hL V)) :=
   rfl
 
 /-- **A linear equivalence carrying the canonical element to the canonical element induces an
@@ -147,12 +149,13 @@ theorem chartDetSpecOfEquiv_chartDelta {L K : PerfectTwoTermAmplitude X} (hL : I
     (hK : IsRankZeroOn K) (V : X.affineOpens)
     (e : chartDetModule L V ≃ₗ[Γ(X, (V.val : X.Opens))] chartDetModule K V)
     (he : e (delta (chartComplex L V) (hL V)) = delta (chartComplex K V) (hK V)) :
-    Scheme.Modules.Hom.app (chartDetSpecOfEquiv V e).hom ⊤ (chartDelta hL V) =
+    AlgebraicGeometry.Scheme.Modules.Hom.app (chartDetSpecOfEquiv V e).hom ⊤ (chartDelta hL V) =
       chartDelta hK V :=
   (app_tilde_toOpen Γ(X, (V.val : X.Opens)) e.toModuleIso.hom
       (delta (chartComplex L V) (hL V))).trans
-    (congrArg (tilde.toOpen (chartDetModule K V) ⊤).hom he)
+    (congrArg (AlgebraicGeometry.tilde.toOpen (chartDetModule K V) ⊤).hom he)
 
 end AlgebraicGeometry.DeterminantTwoTerm
 
 end
+end Stacks

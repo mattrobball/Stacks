@@ -61,15 +61,17 @@ is a choice of universe for the quotient presheaf rather than an open assumption
 * [Stacks Project, Tag 02WW](https://stacks.math.columbia.edu/tag/02WW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 0BGQ.** A sheaf `F` on the big fppf site over `S` admitting a representable,
@@ -85,9 +87,9 @@ theorem isAlgebraicSpace_of_surjective_etale_atlas
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     (U : BigFppfOver B S hS) (f : yoneda.obj U ⟶ F)
     (hsurj : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)) f)
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)) f)
     (hetale : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)) f) :
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)) f) :
     IsAlgebraicSpace B S hS F :=
   isAlgebraicSpace_of_surjective_etale_atlas_of_descent B S hS hF U f hsurj hetale
     (Space.isEffectiveDescentAlongCoveringSieve_monomorphisms_inf_lft B S hS)
@@ -103,9 +105,9 @@ theorem isAlgebraicSpace_of_relativelyRepresentable_surjective_etale
     {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hG : IsAlgebraicSpace B S hS G)
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F) (a : G ⟶ F)
     (hs : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)) a)
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)) a)
     (he : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)) a) :
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)) a) :
     IsAlgebraicSpace B S hS F :=
   isAlgebraicSpace_of_relativelyRepresentable_surjective_etale_of_descent B S hS hG hF a hs he
     (Space.isEffectiveDescentAlongCoveringSieve_monomorphisms_inf_lft B S hS)
@@ -113,3 +115,4 @@ theorem isAlgebraicSpace_of_relativelyRepresentable_surjective_etale
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -29,12 +29,12 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 namespace Stacks.LinearSystemScheme
 
 variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [IsAlgClosed k] [IsCurve k f] [IsProjectiveVariety k f] [Smooth f]
+  [IsAlgClosed k] [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.IsProjectiveVariety k f] [Smooth f]
   (D : X.IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor D]
   {n : ℕ} (w : letI := baseModule f (Stacks.Divisors.modulesInvertibleSheaf D) ⊤;
     Module.Basis (Fin (n + 1)) Γ(Spec (.of k), ⊤) Γ(Stacks.Divisors.modulesInvertibleSheaf D, ⊤))
   (hdim : topologicalKrullDim X ≤ 1) {d : ℕ}
-  (hd : invertibleCurveDegree k f hdim (Stacks.Divisors.modulesInvertibleSheaf D) = d)
+  (hd : AlgebraicGeometry.invertibleCurveDegree k f hdim (Stacks.Divisors.modulesInvertibleSheaf D) = d)
 
 /-- The family over `T` classified by `g : T ⟶ Q`, as a point of the fibre of the Abel map. -/
 def familyPoint {T : Over (Spec (.of k))} (g : T ⟶ projOver k (n := n)) : abelFibre f D d T :=

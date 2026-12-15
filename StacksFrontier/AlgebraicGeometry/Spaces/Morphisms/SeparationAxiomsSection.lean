@@ -31,9 +31,9 @@ section tag is registered on these declarations; the lemmas of the section are i
 @[expose] public section
 
 add_to_stacks 03HJ "the relative diagonal is representable"
-  AlgebraicGeometry.relativelyRepresentable_pullbackDiagonal
-add_to_stacks 03HJ "separated morphisms" AlgebraicGeometry.Space.IsSeparated
-add_to_stacks 03HJ "locally separated morphisms" AlgebraicGeometry.Space.IsLocallySeparated
-add_to_stacks 03HJ "quasi-separated morphisms" AlgebraicGeometry.Space.IsQuasiSeparated
+  Stacks.AlgebraicGeometry.relativelyRepresentable_pullbackDiagonal
+add_to_stacks 03HJ "separated morphisms" Stacks.AlgebraicGeometry.Space.IsSeparated
+add_to_stacks 03HJ "locally separated morphisms" Stacks.AlgebraicGeometry.Space.IsLocallySeparated
+add_to_stacks 03HJ "quasi-separated morphisms" Stacks.AlgebraicGeometry.Space.IsQuasiSeparated
 add_to_stacks 03HJ "agreement with the notions for representable morphisms"
-  AlgebraicGeometry.Space.separationProperties_of_relativelyRepresentable
+  Stacks.AlgebraicGeometry.Space.separationProperties_of_relativelyRepresentable

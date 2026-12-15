@@ -62,9 +62,10 @@ made a local instance here.
 * [Stacks Project, Tag 0ED2](https://stacks.math.columbia.edu/tag/0ED2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -336,3 +337,4 @@ theorem jacobsonSpace_properGeneralizations (hX : IsAlgebraicSpace B S hS X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

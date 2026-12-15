@@ -46,22 +46,24 @@ triple fibre product `X ×_S X ×_S X`.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace DescentDatum
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **The base change of `W` along the second projection of `X ×_S X` is `X ×_S W`.** This is
 the second projection's counterpart of `CategoryTheory.Limits.pullbackRightPullbackFstIso`. -/
 def sndProjPastingIso (W : Over X) :
-    pullback W.hom (pullback.snd f f) ≅ pullback f (W.hom ≫ f) :=
+    Limits.pullback W.hom (pullback.snd f f) ≅ Limits.pullback f (W.hom ≫ f) :=
   pullbackSymmetry _ _ ≪≫ pullbackLeftPullbackSndIso f f W.hom
 
 /-- The first component of `AlgebraicGeometry.DescentDatum.sndProjPastingIso` is the first
@@ -144,7 +146,7 @@ lemma transitionBaseChangeIso_hom_left (D : DescentDatum f) :
 `AlgebraicGeometry.DescentDatum.ofPullbackIso` asks for. -/
 def pullbackIsoOfBaseChangeIso (W : Over X)
     (ψ : (Over.pullback (pullback.fst f f)).obj W ≅ (Over.pullback (pullback.snd f f)).obj W) :
-    pullback (W.hom ≫ f) f ≅ pullback f (W.hom ≫ f) :=
+    Limits.pullback (W.hom ≫ f) f ≅ Limits.pullback f (W.hom ≫ f) :=
   (pullbackRightPullbackFstIso f f W.hom).symm ≪≫ (Over.forget _).mapIso ψ ≪≫
     sndProjPastingIso f W
 
@@ -196,15 +198,15 @@ attribute [local implicit_reducible] tripleObj
 
 /-- The first of the three projections of `X ×_S X ×_S X` to `X`, in the bracketing
 `(X ×_S X) ×_S X`. -/
-def tripleBaseFst : pullback (pullback.fst f f ≫ f) f ⟶ X :=
+def tripleBaseFst : Limits.pullback (pullback.fst f f ≫ f) f ⟶ X :=
   pullback.fst (pullback.fst f f ≫ f) f ≫ pullback.fst f f
 
 /-- The second of the three projections of `X ×_S X ×_S X` to `X`. -/
-def tripleBaseSnd : pullback (pullback.fst f f ≫ f) f ⟶ X :=
+def tripleBaseSnd : Limits.pullback (pullback.fst f f ≫ f) f ⟶ X :=
   pullback.fst (pullback.fst f f ≫ f) f ≫ pullback.snd f f
 
 /-- The third of the three projections of `X ×_S X ×_S X` to `X`. -/
-def tripleBaseThd : pullback (pullback.fst f f ≫ f) f ⟶ X :=
+def tripleBaseThd : Limits.pullback (pullback.fst f f ≫ f) f ⟶ X :=
   pullback.snd (pullback.fst f f ≫ f) f
 
 /-- The first and third projections of `X ×_S X ×_S X` agree over `S`. -/
@@ -221,7 +223,7 @@ lemma tripleBaseSnd_comp : tripleBaseSnd f ≫ f = tripleBaseThd f ≫ f := by
 
 /-- Two generalized points of the triple fibre product agree as soon as their three
 components do. -/
-lemma tripleBase_hom_ext {Z : Scheme.{u}} {m n : Z ⟶ pullback (pullback.fst f f ≫ f) f}
+lemma tripleBase_hom_ext {Z : AlgebraicGeometry.Scheme.{u}} {m n : Z ⟶ Limits.pullback (pullback.fst f f ≫ f) f}
     (h₁ : m ≫ tripleBaseFst f = n ≫ tripleBaseFst f)
     (h₂ : m ≫ tripleBaseSnd f = n ≫ tripleBaseSnd f)
     (h₃ : m ≫ tripleBaseThd f = n ≫ tripleBaseThd f) : m = n := by
@@ -231,32 +233,32 @@ lemma tripleBase_hom_ext {Z : Scheme.{u}} {m n : Z ⟶ pullback (pullback.fst f 
 
 /-- The generalized point of the triple fibre product named by three points of `X` lying over
 one point of `S`. -/
-def tripleBaseLift {Z : Scheme.{u}} (x y z : Z ⟶ X) (hxz : x ≫ f = z ≫ f)
-    (hyz : y ≫ f = z ≫ f) : Z ⟶ pullback (pullback.fst f f ≫ f) f :=
+def tripleBaseLift {Z : AlgebraicGeometry.Scheme.{u}} (x y z : Z ⟶ X) (hxz : x ≫ f = z ≫ f)
+    (hyz : y ≫ f = z ≫ f) : Z ⟶ Limits.pullback (pullback.fst f f ≫ f) f :=
   pullback.lift (pullback.lift x y (hxz.trans hyz.symm)) z
     (by rw [← Category.assoc, pullback.lift_fst]; exact hxz)
 
 /-- The first component of `AlgebraicGeometry.DescentDatum.tripleBaseLift f x y z` is `x`. -/
 @[reassoc (attr := simp)]
-lemma tripleBaseLift_fst {Z : Scheme.{u}} (x y z : Z ⟶ X) (hxz : x ≫ f = z ≫ f)
+lemma tripleBaseLift_fst {Z : AlgebraicGeometry.Scheme.{u}} (x y z : Z ⟶ X) (hxz : x ≫ f = z ≫ f)
     (hyz : y ≫ f = z ≫ f) : tripleBaseLift f x y z hxz hyz ≫ tripleBaseFst f = x := by
   rw [tripleBaseFst, tripleBaseLift, ← Category.assoc, pullback.lift_fst, pullback.lift_fst]
 
 /-- The second component of `AlgebraicGeometry.DescentDatum.tripleBaseLift f x y z` is `y`. -/
 @[reassoc (attr := simp)]
-lemma tripleBaseLift_snd {Z : Scheme.{u}} (x y z : Z ⟶ X) (hxz : x ≫ f = z ≫ f)
+lemma tripleBaseLift_snd {Z : AlgebraicGeometry.Scheme.{u}} (x y z : Z ⟶ X) (hxz : x ≫ f = z ≫ f)
     (hyz : y ≫ f = z ≫ f) : tripleBaseLift f x y z hxz hyz ≫ tripleBaseSnd f = y := by
   rw [tripleBaseSnd, tripleBaseLift, ← Category.assoc, pullback.lift_fst, pullback.lift_snd]
 
 /-- The third component of `AlgebraicGeometry.DescentDatum.tripleBaseLift f x y z` is `z`. -/
 @[reassoc (attr := simp)]
-lemma tripleBaseLift_thd {Z : Scheme.{u}} (x y z : Z ⟶ X) (hxz : x ≫ f = z ≫ f)
+lemma tripleBaseLift_thd {Z : AlgebraicGeometry.Scheme.{u}} (x y z : Z ⟶ X) (hxz : x ≫ f = z ≫ f)
     (hyz : y ≫ f = z ≫ f) : tripleBaseLift f x y z hxz hyz ≫ tripleBaseThd f = z :=
   pullback.lift_snd _ _ _
 
 /-- Two generalized points of `AlgebraicGeometry.DescentDatum.tripleObj` agree as soon as their
 three components do. -/
-lemma tripleObj_hom_ext {V : Over X} {Z : Scheme.{u}} {m n : Z ⟶ tripleObj V (f := f)}
+lemma tripleObj_hom_ext {V : Over X} {Z : AlgebraicGeometry.Scheme.{u}} {m n : Z ⟶ tripleObj V (f := f)}
     (h₁ : m ≫ tripleV V (f := f) = n ≫ tripleV V (f := f))
     (h₂ : m ≫ tripleX V (f := f) = n ≫ tripleX V (f := f))
     (h₃ : m ≫ tripleY V (f := f) = n ≫ tripleY V (f := f)) : m = n := by
@@ -281,7 +283,7 @@ lemma tripleObjIso_cond₂ (V : Over X) :
 /-- **The base change of `V` along the first projection of `X ×_S X ×_S X` is the triple
 product `V ×_S X ×_S X`** on which the cocycle condition of a descent datum lives. -/
 def tripleObjIso (V : Over X) :
-    pullback V.hom (tripleBaseFst f) ≅ tripleObj V (f := f) where
+    Limits.pullback V.hom (tripleBaseFst f) ≅ tripleObj V (f := f) where
   hom := tripleLift V (pullback.fst V.hom (tripleBaseFst f))
     (pullback.snd V.hom (tripleBaseFst f) ≫ tripleBaseSnd f)
     (pullback.snd V.hom (tripleBaseFst f) ≫ tripleBaseThd f)
@@ -371,9 +373,9 @@ theorem actPullbackLaw_transitionPullbackIso (D : DescentDatum f) :
 /-- **The result of acting twice** — in turn with the second and with the third of the three
 universal points of `X` — on the universal point of `V`, read over the base change of `V` along
 the first projection of `X ×_S X ×_S X`. -/
-def triActTwice (V : Over X) (ι : pullback (V.hom ≫ f) f ⟶ pullback f (V.hom ≫ f))
+def triActTwice (V : Over X) (ι : Limits.pullback (V.hom ≫ f) f ⟶ Limits.pullback f (V.hom ≫ f))
     (hι : ι ≫ pullback.snd f (V.hom ≫ f) ≫ V.hom = pullback.snd (V.hom ≫ f) f) :
-    pullback V.hom (tripleBaseFst f) ⟶ V.left :=
+    Limits.pullback V.hom (tripleBaseFst f) ⟶ V.left :=
   actPullback V ι
     (actPullback V ι (pullback.fst V.hom (tripleBaseFst f))
       (pullback.snd V.hom (tripleBaseFst f) ≫ tripleBaseSnd f) (tripleObjIso_cond₁ f V))
@@ -382,8 +384,8 @@ def triActTwice (V : Over X) (ι : pullback (V.hom ≫ f) f ⟶ pullback f (V.ho
 
 /-- **The result of acting once**, with the third universal point of `X`, on the universal point
 of `V`. -/
-def triActOnce (V : Over X) (ι : pullback (V.hom ≫ f) f ⟶ pullback f (V.hom ≫ f)) :
-    pullback V.hom (tripleBaseFst f) ⟶ V.left :=
+def triActOnce (V : Over X) (ι : Limits.pullback (V.hom ≫ f) f ⟶ Limits.pullback f (V.hom ≫ f)) :
+    Limits.pullback V.hom (tripleBaseFst f) ⟶ V.left :=
   actPullback V ι (pullback.fst V.hom (tripleBaseFst f))
     (pullback.snd V.hom (tripleBaseFst f) ≫ tripleBaseThd f)
     ((tripleObjIso_cond₁ f V).trans (tripleObjIso_cond₂ f V))
@@ -391,7 +393,7 @@ def triActOnce (V : Over X) (ι : pullback (V.hom ≫ f) f ⟶ pullback f (V.hom
 /-- `AlgebraicGeometry.DescentDatum.triActTwice` lies over the third projection of the triple
 fibre product. -/
 @[reassoc]
-lemma triActTwice_comp_hom (V : Over X) (ι : pullback (V.hom ≫ f) f ⟶ pullback f (V.hom ≫ f))
+lemma triActTwice_comp_hom (V : Over X) (ι : Limits.pullback (V.hom ≫ f) f ⟶ Limits.pullback f (V.hom ≫ f))
     (hι : ι ≫ pullback.snd f (V.hom ≫ f) ≫ V.hom = pullback.snd (V.hom ≫ f) f) :
     triActTwice f V ι hι ≫ V.hom =
       pullback.snd V.hom (tripleBaseFst f) ≫ tripleBaseThd f :=
@@ -400,14 +402,14 @@ lemma triActTwice_comp_hom (V : Over X) (ι : pullback (V.hom ≫ f) f ⟶ pullb
 /-- `AlgebraicGeometry.DescentDatum.triActOnce` lies over the third projection of the triple
 fibre product. -/
 @[reassoc]
-lemma triActOnce_comp_hom (V : Over X) (ι : pullback (V.hom ≫ f) f ⟶ pullback f (V.hom ≫ f))
+lemma triActOnce_comp_hom (V : Over X) (ι : Limits.pullback (V.hom ≫ f) f ⟶ Limits.pullback f (V.hom ≫ f))
     (hι : ι ≫ pullback.snd f (V.hom ≫ f) ≫ V.hom = pullback.snd (V.hom ≫ f) f) :
     triActOnce f V ι ≫ V.hom = pullback.snd V.hom (tripleBaseFst f) ≫ tripleBaseThd f :=
   actPullback_comp_hom V ι hι _ _ _
 
 /-- Acting commutes with change of test scheme, with the two points given up to equality. -/
-private lemma comp_actPullback_eq (V : Over X) (ι : pullback (V.hom ≫ f) f ⟶ pullback f (V.hom ≫ f))
-    {Z Z' : Scheme.{u}} (k : Z' ⟶ Z) (v : Z ⟶ V.left) (x : Z ⟶ X) (h : v ≫ V.hom ≫ f = x ≫ f)
+private lemma comp_actPullback_eq (V : Over X) (ι : Limits.pullback (V.hom ≫ f) f ⟶ Limits.pullback f (V.hom ≫ f))
+    {Z Z' : AlgebraicGeometry.Scheme.{u}} (k : Z' ⟶ Z) (v : Z ⟶ V.left) (x : Z ⟶ X) (h : v ≫ V.hom ≫ f = x ≫ f)
     {v' : Z' ⟶ V.left} {x' : Z' ⟶ X} (hv : k ≫ v = v') (hx : k ≫ x = x')
     (h' : v' ≫ V.hom ≫ f = x' ≫ f) :
     k ≫ actPullback V ι v x h = actPullback V ι v' x' h' := by
@@ -415,9 +417,9 @@ private lemma comp_actPullback_eq (V : Over X) (ι : pullback (V.hom ≫ f) f �
   exact comp_actPullback V ι k v x h h'
 
 /-- **Acting twice commutes with change of test scheme.** -/
-lemma comp_triActTwice (V : Over X) (ι : pullback (V.hom ≫ f) f ⟶ pullback f (V.hom ≫ f))
+lemma comp_triActTwice (V : Over X) (ι : Limits.pullback (V.hom ≫ f) f ⟶ Limits.pullback f (V.hom ≫ f))
     (hι : ι ≫ pullback.snd f (V.hom ≫ f) ≫ V.hom = pullback.snd (V.hom ≫ f) f)
-    {Z : Scheme.{u}} (H : Z ⟶ pullback V.hom (tripleBaseFst f)) (v : Z ⟶ V.left) (x y : Z ⟶ X)
+    {Z : AlgebraicGeometry.Scheme.{u}} (H : Z ⟶ Limits.pullback V.hom (tripleBaseFst f)) (v : Z ⟶ V.left) (x y : Z ⟶ X)
     (hHv : H ≫ pullback.fst V.hom (tripleBaseFst f) = v)
     (hHx : H ≫ pullback.snd V.hom (tripleBaseFst f) ≫ tripleBaseSnd f = x)
     (hHy : H ≫ pullback.snd V.hom (tripleBaseFst f) ≫ tripleBaseThd f = y)
@@ -432,8 +434,8 @@ lemma comp_triActTwice (V : Over X) (ι : pullback (V.hom ≫ f) f ⟶ pullback 
   exact comp_actPullback_eq f V ι H _ _ _ hinner hHy _
 
 /-- **Acting once commutes with change of test scheme.** -/
-lemma comp_triActOnce (V : Over X) (ι : pullback (V.hom ≫ f) f ⟶ pullback f (V.hom ≫ f))
-    {Z : Scheme.{u}} (H : Z ⟶ pullback V.hom (tripleBaseFst f)) (v : Z ⟶ V.left) (y : Z ⟶ X)
+lemma comp_triActOnce (V : Over X) (ι : Limits.pullback (V.hom ≫ f) f ⟶ Limits.pullback f (V.hom ≫ f))
+    {Z : AlgebraicGeometry.Scheme.{u}} (H : Z ⟶ Limits.pullback V.hom (tripleBaseFst f)) (v : Z ⟶ V.left) (y : Z ⟶ X)
     (hHv : H ≫ pullback.fst V.hom (tripleBaseFst f) = v)
     (hHy : H ≫ pullback.snd V.hom (tripleBaseFst f) ≫ tripleBaseThd f = y)
     (hvy : v ≫ V.hom ≫ f = y ≫ f) :
@@ -443,7 +445,7 @@ lemma comp_triActOnce (V : Over X) (ι : pullback (V.hom ≫ f) f ⟶ pullback f
 /-- **The cocycle condition, read over the triple fibre product**: for a gluing isomorphism
 satisfying the action law the two sides agree. -/
 lemma triActTwice_eq_triActOnce (V : Over X)
-    (ι : pullback (V.hom ≫ f) f ⟶ pullback f (V.hom ≫ f))
+    (ι : Limits.pullback (V.hom ≫ f) f ⟶ Limits.pullback f (V.hom ≫ f))
     (hι : ι ≫ pullback.snd f (V.hom ≫ f) ≫ V.hom = pullback.snd (V.hom ≫ f) f)
     (hlaw : ActPullbackLaw V ι) : triActTwice f V ι hι = triActOnce f V ι :=
   hlaw _ _ _ (tripleObjIso_cond₁ f V) (tripleObjIso_cond₂ f V) _
@@ -451,7 +453,7 @@ lemma triActTwice_eq_triActOnce (V : Over X)
 /-- **An action-like morphism over the triple fibre product, read as a morphism of base
 changes** from the base change of `V` along the first projection to the base change along the
 third. -/
-def triOverHom (V : Over X) (w : pullback V.hom (tripleBaseFst f) ⟶ V.left)
+def triOverHom (V : Over X) (w : Limits.pullback V.hom (tripleBaseFst f) ⟶ V.left)
     (hw : w ≫ V.hom = pullback.snd V.hom (tripleBaseFst f) ≫ tripleBaseThd f) :
     (Over.pullback (tripleBaseFst f)).obj V ⟶ (Over.pullback (tripleBaseThd f)).obj V :=
   Over.homMk (pullback.lift w (pullback.snd V.hom (tripleBaseFst f)) hw)
@@ -459,7 +461,7 @@ def triOverHom (V : Over X) (w : pullback V.hom (tripleBaseFst f) ⟶ V.left)
 
 /-- The `V`-component of `AlgebraicGeometry.DescentDatum.triOverHom f V w hw` is `w`. -/
 @[reassoc (attr := simp)]
-lemma triOverHom_left_fst (V : Over X) (w : pullback V.hom (tripleBaseFst f) ⟶ V.left)
+lemma triOverHom_left_fst (V : Over X) (w : Limits.pullback V.hom (tripleBaseFst f) ⟶ V.left)
     (hw : w ≫ V.hom = pullback.snd V.hom (tripleBaseFst f) ≫ tripleBaseThd f) :
     (triOverHom f V w hw).left ≫ pullback.fst V.hom (tripleBaseThd f) = w :=
   pullback.lift_fst _ _ _
@@ -469,7 +471,7 @@ morphisms over the triple fibre product.** The two sides are
 `AlgebraicGeometry.DescentDatum.triActTwice` and
 `AlgebraicGeometry.DescentDatum.triActOnce`. -/
 theorem actPullbackLaw_of_triAct_eq (V : Over X)
-    (ι : pullback (V.hom ≫ f) f ⟶ pullback f (V.hom ≫ f))
+    (ι : Limits.pullback (V.hom ≫ f) f ⟶ Limits.pullback f (V.hom ≫ f))
     (hι : ι ≫ pullback.snd f (V.hom ≫ f) ≫ V.hom = pullback.snd (V.hom ≫ f) f)
     (h : triActTwice f V ι hι = triActOnce f V ι) : ActPullbackLaw V ι := by
   refine actPullbackLaw_of_universal V ι hι ?_
@@ -495,3 +497,4 @@ end DescentDatum
 end AlgebraicGeometry
 
 end
+end Stacks

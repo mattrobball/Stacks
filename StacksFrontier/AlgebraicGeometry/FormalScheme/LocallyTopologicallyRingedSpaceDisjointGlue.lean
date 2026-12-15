@@ -30,6 +30,7 @@ each member of an infinite disjoint union.
 * [Stacks Project, Tag 0AIW](https://stacks.math.columbia.edu/tag/0AIW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite
@@ -37,6 +38,7 @@ open CategoryTheory TopologicalSpace Opposite
 universe u
 
 namespace AlgebraicGeometry.LocallyTopologicallyRingedSpace
+open scoped _root_.AlgebraicGeometry
 
 variable {Y : LTRS.{u}} {ι : Type u} (V : ι → Opens Y)
 
@@ -64,7 +66,7 @@ theorem hom_ext_of_comp_ofRestrict {Z : LTRS.{u}} {W : Opens Y} {f g : Z ⟶ Y.r
     rintro _ ⟨z, rfl⟩; exact ⟨_, rfl⟩
   have key : ∀ k : Z ⟶ Y.restrict W, k ≫ Y.ofRestrict W = f ≫ Y.ofRestrict W →
       liftToRestrict W (f ≫ Y.ofRestrict W) hr = k := fun k hk =>
-    (Hom.ext' (PresheafedSpace.IsOpenImmersion.lift_uniq (Y.ofRestrict W).toHom
+    (Hom.ext' (AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.lift_uniq (Y.ofRestrict W).toHom
       (f ≫ Y.ofRestrict W).toHom hr k.toHom (congrArg Hom.toHom hk))).symm
   exact (key f rfl).symm.trans (key g h.symm)
 
@@ -93,7 +95,7 @@ theorem disjointGluePiece_comp_ofRestrict (i : ι) :
       (Y.restrict (iSup V)).ofRestrict (disjointGlueCover V i) ≫ Y.ofRestrict (iSup V) ≫ σ i :=
   liftToRestrict_comp_ofRestrict _ _ _
 
-variable (hV : Pairwise fun i j => V i ⊓ V j = ⊥)
+variable (hV : _root_.Pairwise fun i j => V i ⊓ V j = ⊥)
 
 include hV in
 /-- The pieces agree on the overlaps, which are empty for distinct members. -/
@@ -190,3 +192,4 @@ noncomputable def disjointGlueIso (σ : ι → (Y ≅ Y)) (hσ : ∀ i y, (σ i)
 end AlgebraicGeometry.LocallyTopologicallyRingedSpace
 
 end
+end Stacks

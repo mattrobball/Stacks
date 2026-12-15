@@ -38,19 +38,19 @@ universe u v w d u' v' w' d'
 -- sheaf-condition composition that `AlgebraicGeometry.SheafOfModules.IsFlat` is stated through.
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [HasSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-  [HasDerivedCategory.{d} (RingedSite.Modules.{u, v, w} X)]
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} X.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, v, w} X) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
   [HasSheafify Y.J AddCommGrpCat.{w'}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w'}]
-  [HasDerivedCategory.{d'} (RingedSite.Modules.{u', v', w'} Y)]
+  [HasDerivedCategory.{d'} (AlgebraicGeometry.RingedSite.Modules.{u', v', w'} Y)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u', v', w', w', w'} Y.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u', v', w', w', w'} Y.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u', v', w'} Y) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u', v', w'} Y) ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor Y.O)
       (ComplexShape.up ℤ)]
 
@@ -64,16 +64,16 @@ representative, and such a representative gives Tor amplitude.  A degenerate int
 says that the Tor amplitude of `E` lies in the one-point interval `[i + 1, i + 1]` for whichever
 degree `i` is being examined. -/
 theorem hasTorAmplitude_obj_of_preservesFlatRepresentatives
-    (L : RingedSite.DerivedModules.{u', v', w', d'} Y ⥤ RingedSite.DerivedModules.{u, v, w, d} X)
-    (hL : ∀ (a b : ℤ), a ≤ b → ∀ K : CochainComplex (RingedSite.Modules.{u', v', w'} Y) ℤ,
+    (L : AlgebraicGeometry.RingedSite.DerivedModules.{u', v', w', d'} Y ⥤ AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} X)
+    (hL : ∀ (a b : ℤ), a ≤ b → ∀ K : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u', v', w'} Y) ℤ,
       (∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{v', u', w', w'} (O := Y.O) (K.X i)) →
       (∀ i : ℤ, i ∉ Set.Icc a b → IsZero (K.X i)) →
-      ∃ K' : CochainComplex (RingedSite.Modules.{u, v, w} X) ℤ,
+      ∃ K' : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ,
         (∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{v, u, w, w} (O := X.O) (K'.X i)) ∧
         (∀ i : ℤ, i ∉ Set.Icc a b → IsZero (K'.X i)) ∧
         Nonempty (DerivedCategory.Q.obj K' ≅ L.obj (DerivedCategory.Q.obj K)))
     (T : DerivedTensorProduct.{u', v', w', d'} Y) (T' : DerivedTensorProduct.{u, v, w, d} X)
-    (E : RingedSite.DerivedModules.{u', v', w', d'} Y) (a b : ℤ)
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u', v', w', d'} Y) (a b : ℤ)
     (hamp : HasTorAmplitude T E a b) :
     HasTorAmplitude T' (L.obj E) a b := by
   have key : ∀ a b : ℤ, a ≤ b → HasTorAmplitude T E a b → HasTorAmplitude T' (L.obj E) a b := by
@@ -92,16 +92,16 @@ theorem hasTorAmplitude_obj_of_preservesFlatRepresentatives
 /-- **Finite Tor dimension along a functor carrying bounded flat representatives to bounded flat
 representatives**: an interval containing the Tor amplitude of `E` contains that of `L E`. -/
 theorem hasFiniteTorDimension_obj_of_preservesFlatRepresentatives
-    (L : RingedSite.DerivedModules.{u', v', w', d'} Y ⥤ RingedSite.DerivedModules.{u, v, w, d} X)
-    (hL : ∀ (a b : ℤ), a ≤ b → ∀ K : CochainComplex (RingedSite.Modules.{u', v', w'} Y) ℤ,
+    (L : AlgebraicGeometry.RingedSite.DerivedModules.{u', v', w', d'} Y ⥤ AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} X)
+    (hL : ∀ (a b : ℤ), a ≤ b → ∀ K : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u', v', w'} Y) ℤ,
       (∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{v', u', w', w'} (O := Y.O) (K.X i)) →
       (∀ i : ℤ, i ∉ Set.Icc a b → IsZero (K.X i)) →
-      ∃ K' : CochainComplex (RingedSite.Modules.{u, v, w} X) ℤ,
+      ∃ K' : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ,
         (∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{v, u, w, w} (O := X.O) (K'.X i)) ∧
         (∀ i : ℤ, i ∉ Set.Icc a b → IsZero (K'.X i)) ∧
         Nonempty (DerivedCategory.Q.obj K' ≅ L.obj (DerivedCategory.Q.obj K)))
     (T : DerivedTensorProduct.{u', v', w', d'} Y) (T' : DerivedTensorProduct.{u, v, w, d} X)
-    (E : RingedSite.DerivedModules.{u', v', w', d'} Y) (h : HasFiniteTorDimension T E) :
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u', v', w', d'} Y) (h : HasFiniteTorDimension T E) :
     HasFiniteTorDimension T' (L.obj E) := by
   obtain ⟨a, b, hamp⟩ := h
   exact ⟨a, b, hasTorAmplitude_obj_of_preservesFlatRepresentatives L hL T T' E a b hamp⟩
@@ -122,7 +122,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
@@ -139,14 +139,14 @@ a fixed interval, for any derived tensor product data on the two sides.
 A complex `K` of flat `O'`-modules concentrated in `[a, b]` is bounded above, hence K-flat by
 Stacks 06YQ, so `Lf^* K ≅ f^* K` by the computation clause of Stacks 06YY; `f^* K` has flat
 terms by Stacks 05VD and still vanishes outside `[a, b]`. -/
-theorem hasTorAmplitude_derivedPullbackOfToposHom (f : RingedToposHom X Y)
+theorem hasTorAmplitude_derivedPullbackOfToposHom (f : AlgebraicGeometry.RingedToposHom X Y)
     (T : DerivedTensorProduct Y) (T' : DerivedTensorProduct X)
-    (E : RingedSite.DerivedModules Y) (a b : ℤ)
+    (E : AlgebraicGeometry.RingedSite.DerivedModules Y) (a b : ℤ)
     (hamp : HasTorAmplitude T E a b) :
     HasTorAmplitude T' ((derivedPullback f).obj E) a b := by
   refine hasTorAmplitude_obj_of_preservesFlatRepresentatives (derivedPullback f)
     (fun a b _ K hflat hzero => ?_) T T' E a b hamp
-  have := RingedToposHom.pullbackModules_additive f
+  have := AlgebraicGeometry.RingedToposHom.pullbackModules_additive f
   have hKLE : K.IsStrictlyLE b := by
     rw [CochainComplex.isStrictlyLE_iff]
     exact fun i hi => hzero i (by simp only [Set.mem_Icc]; omega)
@@ -169,9 +169,9 @@ theorem hasTorAmplitude_derivedPullbackOfToposHom (f : RingedToposHom X Y)
 
 /-- **Finite Tor dimension is preserved by derived pullback along an arbitrary morphism of
 ringed topoi**, Stacks 08H5 for the predicate of Stacks 08FZ (2). -/
-theorem hasFiniteTorDimension_derivedPullbackOfToposHom (f : RingedToposHom X Y)
+theorem hasFiniteTorDimension_derivedPullbackOfToposHom (f : AlgebraicGeometry.RingedToposHom X Y)
     (T : DerivedTensorProduct Y) (T' : DerivedTensorProduct X)
-    (E : RingedSite.DerivedModules Y) (h : HasFiniteTorDimension T E) :
+    (E : AlgebraicGeometry.RingedSite.DerivedModules Y) (h : HasFiniteTorDimension T E) :
     HasFiniteTorDimension T' ((derivedPullback f).obj E) := by
   obtain ⟨a, b, hamp⟩ := h
   exact ⟨a, b, hasTorAmplitude_derivedPullbackOfToposHom f T T' E a b hamp⟩

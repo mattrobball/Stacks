@@ -51,7 +51,7 @@ universe u
 
 namespace Stacks.PicardFunctor
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
 
 section Representable
@@ -60,14 +60,14 @@ variable [(picardFunctor B hX hk f).IsRepresentable]
 
 /-- **`Pic_{X/S}`, the Picard scheme**: the scheme of the site representing the Picard functor,
 when it is representable ([Stacks, Tag 0B9Z]). -/
-abbrev picardSchemeOver : BigFppfOver B (Spec (.of k)) hk := (picardFunctor B hX hk f).reprX
+abbrev picardSchemeOver : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk := (picardFunctor B hX hk f).reprX
 
 /-- The underlying scheme of `Pic_{X/S}`. -/
 abbrev picardScheme : Scheme.{u} := B.inclusion.obj (picardSchemeOver B hX hk f).left
 
 /-- The identification of the morphisms into the Picard scheme with the values of the Picard
 functor, `Hom_S(T, Pic_{X/S}) ≃ Pic_{X/S}(T)`. -/
-abbrev picardHomEquiv {T : BigFppfOver B (Spec (.of k)) hk} :
+abbrev picardHomEquiv {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} :
     (T ⟶ picardSchemeOver B hX hk f) ≃ (picardFunctor B hX hk f).obj (op T) :=
   (picardFunctor B hX hk f).representableBy.homEquiv
 
@@ -81,17 +81,17 @@ A `ℤ`-indexed family of open subschemes of `Pic_{X/k}` with pairwise disjoint 
 — the degree decomposition into the components `Pic^d_{X/k}` of [Stacks, Tag 0BA0] (1) — has
 every member closed as well as open. -/
 theorem isClosedImmersion_of_degreeDecomposition [∀ d, IsOpenImmersion (j d)]
-    (hdisj : Pairwise fun d e => Disjoint (Set.range (j d).base) (Set.range (j e).base))
+    (hdisj : _root_.Pairwise fun d e => Disjoint (Set.range (j d).base) (Set.range (j e).base))
     (hcover : ⋃ d, Set.range (j d).base = Set.univ) (d : ℤ) :
     IsClosedImmersion (j d) :=
   IsClosedImmersion.of_isPreimmersion _
-    (isClosed_range_of_pairwiseDisjoint_of_iUnion_range_eq_univ j hdisj hcover d)
+    (AlgebraicGeometry.isClosed_range_of_pairwiseDisjoint_of_iUnion_range_eq_univ j hdisj hcover d)
 
 /-- **`Pic_{X/k}` is the disjoint union of its degree components.** A `ℤ`-indexed family of open
 subschemes of `Pic_{X/k}` with pairwise disjoint ranges covering it exhibits `Pic_{X/k}` as the
 coproduct `∐_{d ∈ ℤ} Pic^d_{X/k}` of its members ([Stacks, Tag 0BA0] (1)). -/
 theorem nonempty_isColimit_cofanMk_of_degreeDecomposition [∀ d, IsOpenImmersion (j d)]
-    (hdisj : Pairwise fun d e => Disjoint (Set.range (j d).base) (Set.range (j e).base))
+    (hdisj : _root_.Pairwise fun d e => Disjoint (Set.range (j d).base) (Set.range (j e).base))
     (hcover : ⋃ d, Set.range (j d).base = Set.univ) :
     Nonempty (IsColimit (Cofan.mk (picardScheme B hX hk f) j)) :=
   nonempty_isColimit_cofanMk_of j (Opens.ext (by rwa [Opens.coe_iSup, Opens.coe_top]))
@@ -108,7 +108,7 @@ variable [(picardFunctor B hX hk f).IsRepresentable]
 
 /-- A morphism of test schemes of the big fppf site, read as a morphism of schemes over the
 base. -/
-abbrev testMap {T U : BigFppfOver B (Spec (.of k)) hk} (t : T ⟶ U) :
+abbrev testMap {T U : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (t : T ⟶ U) :
     (Over.mk (B.inclusion.map T.hom) : Over (B.inclusion.obj (B.obj hk))) ⟶
       Over.mk (B.inclusion.map U.hom) :=
   Over.homMk (B.inclusion.map t.left) (by
@@ -118,12 +118,12 @@ omit [(picardFunctor B hX hk f).IsRepresentable]
   [SmoothOfRelativeDimension 1 (B.inclusion.map f)] in
 /-- The transition map of the base changes that the Picard presheaf restricts along is the one
 the Hilbert functor restricts families along. -/
-theorem familyBaseChangeMap_testMap {T U : BigFppfOver B (Spec (.of k)) hk} (t : T ⟶ U) :
+theorem familyBaseChangeMap_testMap {T U : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (t : T ⟶ U) :
     Stacks.Hilbert.familyBaseChangeMap (Over.mk (B.inclusion.map f)) (testMap B hk t) =
       baseChangeMap B hX hk f t :=
   rfl
 
-variable {d : ℕ} (H : BigFppfOver B (Spec (.of k)) hk)
+variable {d : ℕ} (H : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
   (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk (B.inclusion.map f))
     (Over.mk (B.inclusion.map H.hom)) d)
 
@@ -160,7 +160,7 @@ omit [(picardFunctor B hX hk f).IsRepresentable]
   [SmoothOfRelativeDimension 1 (B.inclusion.map f)] in
 /-- The ideal of the family that a `T`-point `t` of `H` classifies is the inverse image of the
 ideal of the universal family along the base change by `t`. -/
-private theorem naturality_baseChangeMap {T : BigFppfOver B (Spec (.of k)) hk} (t : T ⟶ H) :
+private theorem naturality_baseChangeMap {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (t : T ⟶ H) :
     (hH.family (testMap B hk t)).ideal =
       (hH.family (𝟙 (Over.mk (B.inclusion.map H.hom)))).ideal.comap
         (baseChangeMap B hX hk f t) := by
@@ -170,7 +170,7 @@ private theorem naturality_baseChangeMap {T : BigFppfOver B (Spec (.of k)) hk} (
 omit [(picardFunctor B hX hk f).IsRepresentable] in
 /-- **Restricting the universal class along a `T`-point of `H` gives the class of the family that
 point classifies.** -/
-theorem picardMap_universalHilbertPicardClass {T : BigFppfOver B (Spec (.of k)) hk} (t : T ⟶ H) :
+theorem picardMap_universalHilbertPicardClass {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (t : T ⟶ H) :
     picardMap B hX hk f t (universalHilbertPicardClass B hX hk f H hH) =
       (hH.family (testMap B hk t)).picardClass :=
   Stacks.Hilbert.HilbertFamily.schemePullbackClass_picardClass
@@ -180,7 +180,7 @@ theorem picardMap_universalHilbertPicardClass {T : BigFppfOver B (Spec (.of k)) 
 /-- **The defining property of `γ_d` in [Stacks, Tag 0BA0] (4).** The point of `Pic_{X/k}` that
 `γ_d` assigns to a `T`-point `t` of `Hilb^d_{X/k}` — that is, to a degree-`d` family `D_t` on
 `X ×_k T` — is the class of the invertible sheaf `𝒪(D_t)`. -/
-theorem homEquiv_comp_hilbertToPicard {T : BigFppfOver B (Spec (.of k)) hk} (t : T ⟶ H) :
+theorem homEquiv_comp_hilbertToPicard {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (t : T ⟶ H) :
     picardHomEquiv B hX hk f (t ≫ hilbertToPicard B hX hk f H hH) =
       (toPicardFunctor B hX hk f).app (op T) (hH.family (testMap B hk t)).picardClass := by
   refine ((picardFunctor B hX hk f).representableBy.homEquiv_comp t

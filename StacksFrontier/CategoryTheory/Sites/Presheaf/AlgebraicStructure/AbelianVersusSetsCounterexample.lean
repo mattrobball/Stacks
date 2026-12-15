@@ -75,7 +75,7 @@ open CategoryTheory CategoryTheory.Limits
 value at `V` of the left Kan extension along `u'.op` of a `Type`-valued presheaf
 is itself empty: the defining colimit is taken over an empty diagram, hence its
 cocone point is the initial (empty) type. -/
-theorem isEmpty_lan_obj {C D : Type} [SmallCategory C] [SmallCategory D]
+theorem _root_.Stacks.isEmpty_lan_obj {C D : Type} [SmallCategory C] [SmallCategory D]
     (u' : C ⥤ D) (G : Cᵒᵖ ⥤ Type) (V : Dᵒᵖ)
     [IsEmpty (CostructuredArrow u'.op V)] :
     IsEmpty ((u'.op.lan.obj G).obj V) := by

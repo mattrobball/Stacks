@@ -43,6 +43,7 @@ be re-indexed, `DGCategory.comp_cast` and `DGCategory.comp_heq` from
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace DGCategory
@@ -332,3 +333,4 @@ modules. -/
     (representableModule A x y).d = repDifferential A x y := rfl
 
 end DGCategory
+end Stacks

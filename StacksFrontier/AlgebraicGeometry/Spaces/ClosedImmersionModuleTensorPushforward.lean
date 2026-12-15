@@ -148,17 +148,19 @@ unless it is representable.
 * [Stacks Project, Tag 04EQ](https://stacks.math.columbia.edu/tag/04EQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.CategoryTheory
+open _root_.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
 open Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The small étale topos of an algebraic space, made into a ringed topos by an arbitrary sheaf
 of commutative rings on its small étale site. `smallEtaleRingedTopos` is the case of the
@@ -246,7 +248,7 @@ def ringedToposHomOfSharp (i : Z ⟶ X)
     {ℬ : Sheaf (SmallEtale.topology B S hS Z.obj) CommRingCat.{u}}
     (φ : 𝒜 ⟶ (pushforwardCommRingFunctor.{u, u, u, u + 1, u, u + 1}
       (smallToposMorphismTypeU B S hS i)).obj ℬ) :
-    _root_.AlgebraicGeometry.RingedToposHom (smallEtaleRingedToposOfRings B S hS Z ℬ)
+    RingedToposHom (smallEtaleRingedToposOfRings B S hS Z ℬ)
       (smallEtaleRingedToposOfRings B S hS X 𝒜) where
   toToposHom := smallToposMorphismTypeU B S hS i
   fSharp := φ
@@ -297,3 +299,4 @@ theorem isIso_counit_of_isClosedImmersion (i : Z ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -72,15 +72,17 @@ nothing else.
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v v₁ v₂ w w₁ w₂
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Choice
 
@@ -105,8 +107,8 @@ first projection of the 2-fibre product `(Sch/U)_fppf ×_{y, 𝒴} 𝒳`. -/
 @[stacks 0402 "F_y represents the 2-fibre product"]
 theorem nonempty_equivalenceOver_baseChangeSpace :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y f.toFunctor)
-      (presheafOfCategories ((baseChangeSpace B S hS f hf U y hy).obj ⋙ typeToCat)).p) :=
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y f.toFunctor)
+      (CategoryTheory.presheafOfCategories ((baseChangeSpace B S hS f hf U y hy).obj ⋙ typeToCat)).p) :=
   (hf U y hy).choose_spec.2
 
 /-- The algebraic space `F_y` of `AlgebraicGeometry.Stack.baseChangeSpace`, read as an algebraic
@@ -139,7 +141,7 @@ legitimate for any choice because the condition quantifies over all of them. -/
 theorem prop_baseChangeStructureMap
     (P : MorphismProperty (AlgebraicSpaces B S hS))
     [P.IsStableUnderBaseChange] [P.IsLocalAtTarget (Space.Topology.fppf.precoverage B S hS)]
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
     (hP : HasRelativeProperty B S hS P f hf)
     (U : BigFppfOver B S hS) (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
@@ -151,3 +153,4 @@ theorem prop_baseChangeStructureMap
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -77,9 +77,10 @@ is `Stacks.AlgebraicGeometry.QcohRestrictEquiv.isIso_val_app_of_iso`.
 * [Stacks Project, Tag 07IQ](https://stacks.math.columbia.edu/tag/07IQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
 
@@ -204,13 +205,13 @@ theorem preservesColimitsOfSize_pushforward_ambientOverStructureHom (X : Over B)
           SheafOfModules.{u + 1} ((Thickening.ringRestrictionSheaf X.left.obj).over ⊤) from
         SheafOfModules.pushforward.{u + 1} (ambientOverStructureHom B X)) := by
   have _ : HasSheafify ((smallTopology S).over B) AddCommGrpCat.{u + 1} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
   have _ : ((smallTopology S).over B).WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1, u} _
   have _ : HasSheafify
       ((Opens.grothendieckTopology X.left.obj.thickening.target.scheme).over ⊤)
       AddCommGrpCat.{u + 1} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u} _
   have _ : GrothendieckTopology.WEqualsLocallyBijective
       ((Opens.grothendieckTopology X.left.obj.thickening.target.scheme).over ⊤)
       AddCommGrpCat.{u + 1} :=
@@ -256,7 +257,7 @@ noncomputable def isColimitCokernelCoforkOfForallAmbientOver
           SheafOfModules.pushforward.{u + 1} (ambientOverStructureHom B X)) :=
       preservesColimitsOfSize_shrink _
     infer_instance
-  isColimitCokernelCoforkOfConservativeFamily hab
+  CategoryTheory.Limits.isColimitCokernelCoforkOfConservativeFamily hab
     (fun X : Over B ↦
       show SheafOfModules.{u + 1} ((structureSheaf S).over B) ⥤
           SheafOfModules.{u + 1} ((Thickening.ringRestrictionSheaf X.left.obj).over ⊤) from
@@ -268,3 +269,4 @@ end CrystallineThickening
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

@@ -32,7 +32,8 @@ and down a field extension (Stacks 07WB).
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 namespace Deformation
 
@@ -147,3 +148,4 @@ theorem finiteDimensional_tangentModuleAt_uLift_iff (h𝓕 : IsDeformationCatego
 end
 
 end Deformation
+end Stacks

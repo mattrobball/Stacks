@@ -90,7 +90,8 @@ and only instantiated at the Koszul algebras.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 /- This file is stated against the admissible-sequence pretriangulated structure of Tag 09KH,
 which is not an instance; it is activated here explicitly. -/
@@ -99,6 +100,7 @@ attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHom
 universe u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {C : Type*} [Category C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
   {A : SheafOfModules.DifferentialGradedAlgebra.{u, u} R}
@@ -254,7 +256,7 @@ def StrictBimoduleSystem.ofFlip (A : ℕ → DifferentialGradedAlgebra.{u, u} R)
       restrictScalarsFun (g (h.trans h')) y =
         restrictScalarsFun (g h) (restrictScalarsFun (g h') y)) :
     StrictBimoduleSystem (StrictAlgebraSystem.opp A τ hτ) (degreeZero R R) where
-  bimod n := flip (N n)
+  bimod n := Bimodule.flip (N n)
   trans h := flipSemilinear (τ h) (g h)
   trans_comp h h' y := hg h h' y
 
@@ -297,7 +299,7 @@ theorem powStrictAlgebraSystem_eq_opp :
 
 section Strict
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 variable {B : DifferentialGradedAlgebra.{u, u} R}
   (M : StrictBimoduleSystem (powStrictAlgebraSystem f ht) B)
@@ -314,9 +316,9 @@ theorem nonempty_iso_of_isDerivedLimit_powKoszulTensorBalance_of_strict
     [HasProduct fun n : ℕ => (powBaseDegreeZeroDerivedTensorTower f t ht M.toBimoduleSystem.obj
       (fun n => M.trans (Nat.le_succ n))).tower.obj (op n)]
     (K K' : derivedCategory' B)
-    (hK : Pretriangulated.IsDerivedLimit
+    (hK : CategoryTheory.Pretriangulated.IsDerivedLimit
       (M.toBimoduleSystem.tower (powRestrictedModuleSystem f ht)) K)
-    (hK' : Pretriangulated.IsDerivedLimit (powBaseDegreeZeroDerivedTensorTower f t ht
+    (hK' : CategoryTheory.Pretriangulated.IsDerivedLimit (powBaseDegreeZeroDerivedTensorTower f t ht
       M.toBimoduleSystem.obj (fun n => M.trans (Nat.le_succ n))).tower K') :
     Nonempty (K ≅ K') :=
   nonempty_iso_of_isDerivedLimit_powKoszulTensorBalance f ht M.toBimoduleSystem
@@ -465,7 +467,7 @@ def liftedPowSectionBimoduleSystem :
 /-- The `n`-th bimodule of the system is the flip of the sections of `𝓜` over the stage carrying
 `K_{t+n}`. -/
 @[simp] theorem liftedPowSectionBimoduleSystem_bimod (n : ℕ) :
-    (liftedPowSectionBimoduleSystem f ht 𝓜).bimod n = flip (liftedPowSectionModule f ht 𝓜 n) :=
+    (liftedPowSectionBimoduleSystem f ht 𝓜).bimod n = Bimodule.flip (liftedPowSectionModule f ht 𝓜 n) :=
   rfl
 
 /-- The transitions of the system are the flips of the restriction maps of `𝓜`. -/
@@ -528,3 +530,4 @@ theorem liftedPowSectionBimoduleMap_toFun (φ : 𝓜 ⟶ 𝓝) (n : ℕ)
 end Sheaf
 
 end Koszul
+end Stacks

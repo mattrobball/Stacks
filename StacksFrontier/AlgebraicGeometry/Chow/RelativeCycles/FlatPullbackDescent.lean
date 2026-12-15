@@ -136,8 +136,8 @@ the base change of `p i`, since the image of a base change is the inverse image 
 theorem exists_pullbackRestrict_eq {Idx : Type v} {X S T : Scheme.{u}} {Y : Idx → Scheme.{u}}
     (f : X ⟶ S) (fY : ∀ i, Y i ⟶ S) (p : ∀ i, Y i ⟶ X) (hY : ∀ i, p i ≫ f = fY i)
     (hsurj : ∀ x : X, ∃ i, ∃ y : Y i, (p i).base y = x) (g : T ⟶ S)
-    (w : (pullback f g : Scheme.{u})) :
-    ∃ i, ∃ v : (pullback (fY i) g : Scheme.{u}),
+    (w : (Limits.pullback f g : Scheme.{u})) :
+    ∃ i, ∃ v : (Limits.pullback (fY i) g : Scheme.{u}),
       (pullbackRestrict f (fY i) (p i) (hY i) g).base v = w := by
   obtain ⟨i, y, hy⟩ := hsurj ((pullback.fst f g).base w)
   refine ⟨i, ?_⟩

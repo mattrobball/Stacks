@@ -62,10 +62,10 @@ the sections of the sheaf rather than through the transpose of the affine adjunc
 theorem tildeExteriorPowerIso_hom_app_ιMulti (P : ModuleCat.{u} R) (n : ℕ)
     (A : SheafOfModules.TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology ↥(Spec R)) (tilde P)) (s : Fin n → ↥P) :
-    (tildeExteriorPowerIso P A n).hom.val.app (specGlobalOpen R)
+    (tildeExteriorPowerIso P A n).hom.val.app (AlgebraicGeometry.specGlobalOpen R)
         ((tilde.toOpen (ModuleCat.of ↥R ↥(⋀[↥R]^n ↥P)) ⊤).hom (exteriorPower.ιMulti ↥R n s)) =
-      A.exterior.toPresheafGradedAlgebra.homogeneousProd (specGlobalOpen R) n
-        (fun i => A.exteriorGenerator.val.app (specGlobalOpen R)
+      A.exterior.toPresheafGradedAlgebra.homogeneousProd (AlgebraicGeometry.specGlobalOpen R) n
+        (fun i => A.exteriorGenerator.val.app (AlgebraicGeometry.specGlobalOpen R)
           ((tilde.toOpen P ⊤).hom (s i))) :=
   tildeExteriorPowerIso_hom_ιMulti P n A s
 
@@ -75,10 +75,10 @@ theorem hom_ext_ιMulti {n : ℕ} {F : (Spec R).Modules}
     {h₁ h₂ : (tilde (ModuleCat.of ↥R ↥(⋀[↥R]^n ↥M)) :
         SheafOfModules.{u} (Spec R).ringCatSheaf) ⟶ F}
     (H : ∀ s : Fin n → ↥M,
-      h₁.val.app (specGlobalOpen R)
+      h₁.val.app (AlgebraicGeometry.specGlobalOpen R)
           ((tilde.toOpen (ModuleCat.of ↥R ↥(⋀[↥R]^n ↥M)) ⊤).hom
             (exteriorPower.ιMulti ↥R n s)) =
-        h₂.val.app (specGlobalOpen R)
+        h₂.val.app (AlgebraicGeometry.specGlobalOpen R)
           ((tilde.toOpen (ModuleCat.of ↥R ↥(⋀[↥R]^n ↥M)) ⊤).hom
             (exteriorPower.ιMulti ↥R n s))) :
     h₁ = h₂ :=
@@ -101,18 +101,18 @@ theorem tildeExteriorPowerIso_natural_left (n : ℕ)
     (tilde.map (ModuleCat.ofHom (R := R)
           (X := ModuleCat.of ↥R ↥(⋀[↥R]^n ↥M)) (Y := ModuleCat.of ↥R ↥(⋀[↥R]^n ↥N))
           (exteriorPower.map n f.hom)) ≫ (tildeExteriorPowerIso N B n).hom).val.app
-        (specGlobalOpen R)
+        (AlgebraicGeometry.specGlobalOpen R)
         ((tilde.toOpen (ModuleCat.of ↥R ↥(⋀[↥R]^n ↥M)) ⊤).hom (exteriorPower.ιMulti ↥R n s)) =
-      B.exterior.toPresheafGradedAlgebra.homogeneousProd (specGlobalOpen R) n
-        (fun i => B.exteriorGenerator.val.app (specGlobalOpen R)
+      B.exterior.toPresheafGradedAlgebra.homogeneousProd (AlgebraicGeometry.specGlobalOpen R) n
+        (fun i => B.exteriorGenerator.val.app (AlgebraicGeometry.specGlobalOpen R)
           ((tilde.toOpen N ⊤).hom (f.hom (s i)))) := by
-  change (tildeExteriorPowerIso N B n).hom.val.app (specGlobalOpen R)
+  change (tildeExteriorPowerIso N B n).hom.val.app (AlgebraicGeometry.specGlobalOpen R)
       ((tilde.map (ModuleCat.ofHom (R := R)
           (X := ModuleCat.of ↥R ↥(⋀[↥R]^n ↥M)) (Y := ModuleCat.of ↥R ↥(⋀[↥R]^n ↥N))
-          (exteriorPower.map n f.hom))).val.app (specGlobalOpen R) _) = _
+          (exteriorPower.map n f.hom))).val.app (AlgebraicGeometry.specGlobalOpen R) _) = _
   rw [tilde_map_app_toOpen]
   refine Eq.trans (congrArg (fun x : ↥(⋀[↥R]^n ↥N) =>
-      (tildeExteriorPowerIso N B n).hom.val.app (specGlobalOpen R)
+      (tildeExteriorPowerIso N B n).hom.val.app (AlgebraicGeometry.specGlobalOpen R)
         ((tilde.toOpen (ModuleCat.of ↥R ↥(⋀[↥R]^n ↥N)) ⊤).hom x))
     (exteriorPower.map_apply_ιMulti (R := ↥R) (n := n) f.hom s)) ?_
   exact tildeExteriorPowerIso_hom_app_ιMulti N n B _
@@ -129,21 +129,21 @@ theorem tildeExteriorPowerIso_natural_right (n : ℕ)
     (g : SheafOfModules.GradedAlgebra.UnitalHom A.exterior B.exterior)
     (hg : A.exteriorGenerator ≫ g.app 1 = tilde.map f ≫ B.exteriorGenerator)
     (s : Fin n → ↥M) :
-    ((tildeExteriorPowerIso M A n).hom ≫ g.app (n : ℤ)).val.app (specGlobalOpen R)
+    ((tildeExteriorPowerIso M A n).hom ≫ g.app (n : ℤ)).val.app (AlgebraicGeometry.specGlobalOpen R)
         ((tilde.toOpen (ModuleCat.of ↥R ↥(⋀[↥R]^n ↥M)) ⊤).hom (exteriorPower.ιMulti ↥R n s)) =
-      B.exterior.toPresheafGradedAlgebra.homogeneousProd (specGlobalOpen R) n
-        (fun i => B.exteriorGenerator.val.app (specGlobalOpen R)
+      B.exterior.toPresheafGradedAlgebra.homogeneousProd (AlgebraicGeometry.specGlobalOpen R) n
+        (fun i => B.exteriorGenerator.val.app (AlgebraicGeometry.specGlobalOpen R)
           ((tilde.toOpen N ⊤).hom (f.hom (s i)))) := by
-  change (g.app (n : ℤ)).val.app (specGlobalOpen R)
-      ((tildeExteriorPowerIso M A n).hom.val.app (specGlobalOpen R) _) = _
+  change (g.app (n : ℤ)).val.app (AlgebraicGeometry.specGlobalOpen R)
+      ((tildeExteriorPowerIso M A n).hom.val.app (AlgebraicGeometry.specGlobalOpen R) _) = _
   rw [tildeExteriorPowerIso_hom_app_ιMulti]
   refine Eq.trans (SheafOfModules.GradedAlgebra.UnitalHom.app_homogeneousProd g
-    (specGlobalOpen R) n _) ?_
-  refine congrArg (B.exterior.toPresheafGradedAlgebra.homogeneousProd (specGlobalOpen R) n)
+    (AlgebraicGeometry.specGlobalOpen R) n _) ?_
+  refine congrArg (B.exterior.toPresheafGradedAlgebra.homogeneousProd (AlgebraicGeometry.specGlobalOpen R) n)
     (funext fun i => ?_)
   refine Eq.trans (congrArg (fun k : (tilde M : SheafOfModules.{u} (Spec R).ringCatSheaf) ⟶
-      B.exterior.piece 1 => k.val.app (specGlobalOpen R) ((tilde.toOpen M ⊤).hom (s i))) hg) ?_
-  exact congrArg (B.exteriorGenerator.val.app (specGlobalOpen R))
+      B.exterior.piece 1 => k.val.app (AlgebraicGeometry.specGlobalOpen R) ((tilde.toOpen M ⊤).hom (s i))) hg) ?_
+  exact congrArg (B.exteriorGenerator.val.app (AlgebraicGeometry.specGlobalOpen R))
     (tilde_map_app_toOpen f ⊤ (s i))
 
 /-! ### Naturality -/

@@ -48,6 +48,7 @@ the source's "the right adjoint" means exactly this.
 * [Stacks Project, Tag 09TG](https://stacks.math.columbia.edu/tag/09TG)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
@@ -55,17 +56,18 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
   isClosedUnderKernels_quasicoherentSheaves_schemeUniverse
   isClosedUnderCokernels_quasicoherentSheaves quasicoherentSheaves_abelian_of_closure
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- The inclusion `QCoh(𝒪_X) ⥤ Mod(𝒪_X)` is a left adjoint, at the module universe of the
@@ -162,3 +164,4 @@ def comparisonDerivedCoheratorAdjunctionOfCoherator :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

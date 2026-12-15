@@ -38,24 +38,26 @@ Subcanonicity of the slice is subcanonicity of the topology of `B`, which is
 `CategoryTheory.GrothendieckTopology.subcanonical_over`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits
+open _root_.Cardinal _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The affine schemes whose coordinate ring has cardinality below a cardinal `κ` form an
 essentially small object property: every such scheme is the spectrum of a commutative ring
 structure on a subset of a fixed set of cardinality `κ`. -/
 theorem essentiallySmall_affineSchemes_of_cardinalLT (κ : Cardinal.{u}) :
     ObjectProperty.EssentiallySmall.{u}
-      (fun X : Scheme.{u} => ∃ A : CommRingCat.{u}, #A < κ ∧ Nonempty (X ≅ Spec A)) := by
+      (fun X : AlgebraicGeometry.Scheme.{u} => ∃ A : CommRingCat.{u}, #A < κ ∧ Nonempty (X ≅ AlgebraicGeometry.Spec A)) := by
   classical
   let A := Σ T : Set κ.out, CommRing T
-  let D : A → Scheme.{u} := fun a =>
-    @Scheme.Spec.obj (Opposite.op (@CommRingCat.of a.1 a.2))
+  let D : A → AlgebraicGeometry.Scheme.{u} := fun a =>
+    @AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (@CommRingCat.of a.1 a.2))
   refine ⟨ObjectProperty.ofObj D, inferInstance, ?_⟩
   intro X ⟨R, hκ, ⟨hX⟩⟩
   obtain ⟨f⟩ : Nonempty (R ↪ κ.out) := by
@@ -65,10 +67,10 @@ theorem essentiallySmall_affineSchemes_of_cardinalLT (κ : Cardinal.{u}) :
   let : CommRing (Set.range f) := e.commRing
   let a : A := ⟨Set.range f, e.commRing⟩
   refine ⟨D a, ⟨a⟩, ⟨?_⟩⟩
-  exact hX ≪≫ Scheme.Spec.mapIso e.ringEquiv.toCommRingCatIso.op
+  exact hX ≪≫ AlgebraicGeometry.Scheme.Spec.mapIso e.ringEquiv.toCommRingCatIso.op
 
 /-- The topology of the big fppf category over `S` is subcanonical. -/
-theorem bigFppfOver_subcanonical (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem bigFppfOver_subcanonical (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : (BigFppfOver.topology B S hS).Subcanonical := by
   let : B.topology.Subcanonical := BigFppfSite.subcanonical_topology B
   exact GrothendieckTopology.subcanonical_over B.topology (B.obj hS)
@@ -76,3 +78,4 @@ theorem bigFppfOver_subcanonical (B : BigFppfSite.{u}) (S : Scheme.{u})
 end AlgebraicGeometry
 
 end
+end Stacks

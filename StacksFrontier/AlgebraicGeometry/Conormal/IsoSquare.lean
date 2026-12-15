@@ -113,7 +113,7 @@ open-immersion case.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open AlgebraicGeometry AlgebraicGeometry.RingedSpace
 
 universe u
@@ -127,7 +127,7 @@ variable {X Y : RingedSpace.{u, u}}
 /-- Pushforward of sheaves of modules preserves zero morphisms: it does not change the underlying
 maps on sections, only the opens they are indexed by. This is
 `RingedSpaceModuleAdjunction.modulePushforward_map_zero` as an instance. -/
-instance modulePushforward_preservesZeroMorphisms (f : X ⟶ Y) :
+instance _root_.Stacks.RingedSpaceModuleAdjunction.modulePushforward_preservesZeroMorphisms (f : X ⟶ Y) :
     (modulePushforward f).PreservesZeroMorphisms where
   map_zero _ _ := rfl
 
@@ -139,8 +139,8 @@ pushforwards along `b ≫ b⁻¹` and `b⁻¹ ≫ b`, and
 `RingedSpaceModuleAdjunction.modulePushforwardComp` and
 `RingedSpaceModuleAdjunction.modulePushforwardId` have identity components, so the two
 unit and counit isomorphisms are assembled from `CategoryTheory.eqToIso` alone. -/
-def modulePushforwardEquivalenceOfIso (b : X ≅ Y) :
-    SheafOfModules.{u} (structureSheafRing X) ≌ SheafOfModules.{u} (structureSheafRing Y) :=
+def _root_.Stacks.RingedSpaceModuleAdjunction.modulePushforwardEquivalenceOfIso (b : X ≅ Y) :
+    SheafOfModules.{u} (Stacks.structureSheafRing X) ≌ SheafOfModules.{u} (Stacks.structureSheafRing Y) :=
   .mk (modulePushforward b.hom) (modulePushforward b.inv)
     ((modulePushforwardId X).symm ≪≫ eqToIso (congrArg modulePushforward b.hom_inv_id.symm) ≪≫
       (modulePushforwardComp b.hom b.inv).symm)
@@ -150,25 +150,25 @@ def modulePushforwardEquivalenceOfIso (b : X ≅ Y) :
 /-- The functor of `RingedSpaceModuleAdjunction.modulePushforwardEquivalenceOfIso` is the
 pushforward along `b`. -/
 @[simp]
-theorem modulePushforwardEquivalenceOfIso_functor (b : X ≅ Y) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.modulePushforwardEquivalenceOfIso_functor (b : X ≅ Y) :
     (modulePushforwardEquivalenceOfIso b).functor = modulePushforward b.hom :=
   rfl
 
 /-- The inverse of `RingedSpaceModuleAdjunction.modulePushforwardEquivalenceOfIso` is the
 pushforward along `b⁻¹`. -/
 @[simp]
-theorem modulePushforwardEquivalenceOfIso_inverse (b : X ≅ Y) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.modulePushforwardEquivalenceOfIso_inverse (b : X ≅ Y) :
     (modulePushforwardEquivalenceOfIso b).inverse = modulePushforward b.inv :=
   rfl
 
 /-- Pushforward along an isomorphism of ringed spaces is an equivalence, as an instance. -/
-instance isEquivalence_modulePushforward_hom (b : X ≅ Y) :
+instance _root_.Stacks.RingedSpaceModuleAdjunction.isEquivalence_modulePushforward_hom (b : X ≅ Y) :
     (modulePushforward b.hom).IsEquivalence :=
   (modulePushforwardEquivalenceOfIso b).isEquivalence_functor
 
 /-- Pushforward along the inverse of an isomorphism of ringed spaces is an equivalence, as an
 instance. -/
-instance isEquivalence_modulePushforward_inv (b : X ≅ Y) :
+instance _root_.Stacks.RingedSpaceModuleAdjunction.isEquivalence_modulePushforward_inv (b : X ≅ Y) :
     (modulePushforward b.inv).IsEquivalence :=
   (modulePushforwardEquivalenceOfIso b).isEquivalence_inverse
 
@@ -179,7 +179,7 @@ Both are left adjoint to `b_*`: the first by
 `RingedSpaceModuleAdjunction.modulePushforwardEquivalenceOfIso` exhibits `b_*` and
 `(b⁻¹)_*` as inverse equivalences. Pinned by
 `RingedSpaceModuleAdjunction.unit_modulePullbackIsoPushforwardInv_hom_app`. -/
-def modulePullbackIsoPushforwardInv (b : X ≅ Y) :
+def _root_.Stacks.RingedSpaceModuleAdjunction.modulePullbackIsoPushforwardInv (b : X ≅ Y) :
     modulePullback b.hom ≅ modulePushforward b.inv :=
   (modulePullbackPushforwardAdjunction b.hom).leftAdjointUniq
     (modulePushforwardEquivalenceOfIso b).symm.toAdjunction
@@ -188,8 +188,8 @@ def modulePullbackIsoPushforwardInv (b : X ≅ Y) :
 `RingedSpaceModuleAdjunction.modulePullbackIsoPushforwardInv`.** Composed with the unit
 of `b^* ⊣ b_*` it is the unit of `(b⁻¹)_* ⊣ b_*`; since a unit determines its left adjoint up to
 unique isomorphism, this fixes the isomorphism completely. -/
-theorem unit_modulePullbackIsoPushforwardInv_hom_app (b : X ≅ Y)
-    (M : SheafOfModules.{u} (structureSheafRing Y)) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.unit_modulePullbackIsoPushforwardInv_hom_app (b : X ≅ Y)
+    (M : SheafOfModules.{u} (Stacks.structureSheafRing Y)) :
     (modulePullbackPushforwardAdjunction b.hom).unit.app M ≫
         (modulePushforward b.hom).map ((modulePullbackIsoPushforwardInv b).hom.app M) =
       (modulePushforwardEquivalenceOfIso b).symm.toAdjunction.unit.app M :=
@@ -197,13 +197,13 @@ theorem unit_modulePullbackIsoPushforwardInv_hom_app (b : X ≅ Y)
 
 /-- **Pullback along an isomorphism of ringed spaces is an equivalence**, being isomorphic to the
 pushforward along the inverse isomorphism. This is what makes it exact. -/
-instance isEquivalence_modulePullback_of_iso (b : X ≅ Y) :
+instance _root_.Stacks.RingedSpaceModuleAdjunction.isEquivalence_modulePullback_of_iso (b : X ≅ Y) :
     (modulePullback b.hom).IsEquivalence :=
   Functor.isEquivalence_of_iso (modulePullbackIsoPushforwardInv b).symm
 
 /-- Pullback along an isomorphism of ringed spaces preserves zero morphisms, being isomorphic to
 a pushforward. -/
-instance modulePullback_preservesZeroMorphisms_of_iso (b : X ≅ Y) :
+instance _root_.Stacks.RingedSpaceModuleAdjunction.modulePullback_preservesZeroMorphisms_of_iso (b : X ≅ Y) :
     (modulePullback b.hom).PreservesZeroMorphisms :=
   Functor.preservesZeroMorphisms_of_iso (modulePullbackIsoPushforwardInv b).symm
 
@@ -213,8 +213,8 @@ an isomorphism, because its right adjoint `b_*` is an equivalence and therefore 
 The isomorphism is packaged rather than left to instance search, which cannot reach
 `CategoryTheory.Adjunction.counit_isIso_of_R_fully_faithful` from the goal `IsIso (ε.app N)`
 because an adjunction is not a class. -/
-def modulePullbackPushforwardCounitIsoOfIso (b : X ≅ Y)
-    (N : SheafOfModules.{u} (structureSheafRing X)) :
+def _root_.Stacks.RingedSpaceModuleAdjunction.modulePullbackPushforwardCounitIsoOfIso (b : X ≅ Y)
+    (N : SheafOfModules.{u} (Stacks.structureSheafRing X)) :
     (modulePullback b.hom).obj ((modulePushforward b.hom).obj N) ≅ N :=
   haveI : IsIso (modulePullbackPushforwardAdjunction b.hom).counit :=
     Adjunction.counit_isIso_of_R_fully_faithful _
@@ -223,16 +223,16 @@ def modulePullbackPushforwardCounitIsoOfIso (b : X ≅ Y)
 /-- `RingedSpaceModuleAdjunction.modulePullbackPushforwardCounitIsoOfIso` is the counit of
 `b^* ⊣ b_*`. -/
 @[simp]
-theorem modulePullbackPushforwardCounitIsoOfIso_hom (b : X ≅ Y)
-    (N : SheafOfModules.{u} (structureSheafRing X)) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.modulePullbackPushforwardCounitIsoOfIso_hom (b : X ≅ Y)
+    (N : SheafOfModules.{u} (Stacks.structureSheafRing X)) :
     (modulePullbackPushforwardCounitIsoOfIso b N).hom =
       (modulePullbackPushforwardAdjunction b.hom).counit.app N :=
   rfl
 
 /-- **`N ≅ b_* (b^* N)`** for an isomorphism `b` of ringed spaces: the unit of `b^* ⊣ b_*` is an
 isomorphism, because its left adjoint `b^*` is an equivalence and therefore fully faithful. -/
-def modulePullbackPushforwardUnitIsoOfIso (b : X ≅ Y)
-    (N : SheafOfModules.{u} (structureSheafRing Y)) :
+def _root_.Stacks.RingedSpaceModuleAdjunction.modulePullbackPushforwardUnitIsoOfIso (b : X ≅ Y)
+    (N : SheafOfModules.{u} (Stacks.structureSheafRing Y)) :
     N ≅ (modulePushforward b.hom).obj ((modulePullback b.hom).obj N) :=
   haveI : IsIso (modulePullbackPushforwardAdjunction b.hom).unit :=
     Adjunction.unit_isIso_of_L_fully_faithful _
@@ -241,8 +241,8 @@ def modulePullbackPushforwardUnitIsoOfIso (b : X ≅ Y)
 /-- `RingedSpaceModuleAdjunction.modulePullbackPushforwardUnitIsoOfIso` is the unit of
 `b^* ⊣ b_*`. -/
 @[simp]
-theorem modulePullbackPushforwardUnitIsoOfIso_hom (b : X ≅ Y)
-    (N : SheafOfModules.{u} (structureSheafRing Y)) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.modulePullbackPushforwardUnitIsoOfIso_hom (b : X ≅ Y)
+    (N : SheafOfModules.{u} (Stacks.structureSheafRing Y)) :
     (modulePullbackPushforwardUnitIsoOfIso b N).hom =
       (modulePullbackPushforwardAdjunction b.hom).unit.app N :=
   rfl
@@ -252,10 +252,10 @@ theorem modulePullbackPushforwardUnitIsoOfIso_hom (b : X ≅ Y)
 /-- **The structure-sheaf map is the unit followed by the pushforward of its own transpose.**
 This is `RingedSpaceModuleAdjunction.homEquiv_modulePullbackUnitToUnit` written out
 through `CategoryTheory.Adjunction.homEquiv_unit`. -/
-theorem structureSheafModuleHom_eq_unit_comp (f : X ⟶ Y) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.structureSheafModuleHom_eq_unit_comp (f : X ⟶ Y) :
     structureSheafModuleHom f =
       (modulePullbackPushforwardAdjunction f).unit.app
-          (SheafOfModules.unit (structureSheafRing Y)) ≫
+          (SheafOfModules.unit (Stacks.structureSheafRing Y)) ≫
         (modulePushforward f).map (modulePullbackUnitToUnit f) :=
   (homEquiv_modulePullbackUnitToUnit f).symm.trans (Adjunction.homEquiv_unit ..)
 
@@ -265,7 +265,7 @@ theorem structureSheafModuleHom_eq_unit_comp (f : X ⟶ Y) :
 isomorphism for every morphism by
 `RingedSpaceModuleAdjunction.isIso_modulePullbackUnitToUnit`, and the former because
 `b^*` is an equivalence. -/
-instance isIso_structureSheafModuleHom_of_iso (b : X ≅ Y) :
+instance _root_.Stacks.RingedSpaceModuleAdjunction.isIso_structureSheafModuleHom_of_iso (b : X ≅ Y) :
     IsIso (structureSheafModuleHom b.hom) := by
   rw [structureSheafModuleHom_eq_unit_comp]
   infer_instance
@@ -284,11 +284,11 @@ This is `Stacks.ClosedImmersion.modulePullback_structureSheafModuleHom_comp_coun
 immersion `ι_U` replaced by an arbitrary morphism of ringed spaces `b`. That proof used nothing
 about open immersions, so the generalisation costs nothing; what it buys is the case of `b` an
 isomorphism, where the counit is again invertible. -/
-theorem modulePullback_map_structureSheafModuleHom_comp_counit {Z : RingedSpace.{u, u}}
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.modulePullback_map_structureSheafModuleHom_comp_counit {Z : RingedSpace.{u, u}}
     (b : X ⟶ Y) (j : Z ⟶ X) :
     (modulePullback b).map (structureSheafModuleHom (j ≫ b)) ≫
         (modulePullbackPushforwardAdjunction b).counit.app
-          ((modulePushforward j).obj (SheafOfModules.unit (structureSheafRing Z))) =
+          ((modulePushforward j).obj (SheafOfModules.unit (Stacks.structureSheafRing Z))) =
       modulePullbackUnitToUnit b ≫ structureSheafModuleHom j := by
   refine ((modulePullbackPushforwardAdjunction b).homEquiv _ _).injective ?_
   rw [Adjunction.homEquiv_naturality_right, homEquiv_modulePullbackUnitToUnit]
@@ -299,7 +299,7 @@ end RingedSpaceModuleAdjunction
 
 namespace Stacks.ClosedImmersion
 
-open RingedSpaceModuleAdjunction
+open _root_.RingedSpaceModuleAdjunction
 
 variable {Z₁ Z₂ X₁ X₂ : RingedSpace.{u, u}}
 

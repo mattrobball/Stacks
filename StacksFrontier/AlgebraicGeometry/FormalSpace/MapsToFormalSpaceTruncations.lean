@@ -25,15 +25,17 @@ complete, over `Spec R`.
 * [Stacks Project, Tag 0AIP](https://stacks.math.columbia.edu/tag/0AIP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing Deformation.Artin
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.IsLocalRing Deformation.Artin
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A section of the underlying scheme morphism of a morphism of the site is a section in the
 site. -/
@@ -67,48 +69,48 @@ theorem eq_of_forall_restrictionToBase_eq {W : FppfSheaf B S hS}
   let V := baseOver B S hS A hRS
   let J := BigFppfOver.topology B S hS
   let hrep := relativelyRepresentable_diag_of_isFormalAlgebraicSpace B S hS hW
-  let α : (Sheaf.sheafifiedYoneda J).obj V ⟶ W := (Sheaf.sectionEquiv J).symm x
-  let β : (Sheaf.sheafifiedYoneda J).obj V ⟶ W := (Sheaf.sectionEquiv J).symm y
-  let g : (Sheaf.sheafifiedYoneda J).obj V ⟶ W ⨯ W := prod.lift α β
+  let α : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj V ⟶ W := (CategoryTheory.Sheaf.sectionEquiv J).symm x
+  let β : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj V ⟶ W := (CategoryTheory.Sheaf.sectionEquiv J).symm y
+  let g : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj V ⟶ W ⨯ W := prod.lift α β
   have hmono : Mono ((BigFppfOver.toScheme B S hS).map (hrep.snd g)) := by
     have hdiag : (MorphismProperty.monomorphisms _) (diag W) :=
       inferInstanceAs (Mono (diag W))
-    have : Mono ((Sheaf.sheafifiedYoneda J).map (hrep.snd g)) :=
+    have : Mono ((CategoryTheory.Sheaf.sheafifiedYoneda J).map (hrep.snd g)) :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback (hrep.isPullback g) hdiag
-    have : Mono (hrep.snd g) := (Sheaf.sheafifiedYoneda J).mono_of_mono_map this
+    have : Mono (hrep.snd g) := (CategoryTheory.Sheaf.sheafifiedYoneda J).mono_of_mono_map this
     exact preserves_mono_of_preservesLimit _ (hrep.snd g)
   -- a section of the projection over every truncation
-  have hsec : ∀ n : ℕ, ∃ s : Spec (.of (A.R ⧸ maximalIdeal A.R ^ n)) ⟶
+  have hsec : ∀ n : ℕ, ∃ s : AlgebraicGeometry.Spec (.of (A.R ⧸ maximalIdeal A.R ^ n)) ⟶
       (BigFppfOver.toScheme B S hS).obj (hrep.pullback g),
       s ≫ (BigFppfOver.toScheme B S hS).map (hrep.snd g) =
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal A.R ^ n))) := by
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal A.R ^ n))) := by
     intro n
     let ι := restrictionToBase B S hS A hRS hA n
-    have hab : (Sheaf.sheafifiedYoneda J).map ι ≫ α = (Sheaf.sheafifiedYoneda J).map ι ≫ β := by
-      apply (Sheaf.sectionEquiv J).injective
-      rw [Sheaf.sectionEquiv_map_comp, Sheaf.sectionEquiv_map_comp]
+    have hab : (CategoryTheory.Sheaf.sheafifiedYoneda J).map ι ≫ α = (CategoryTheory.Sheaf.sheafifiedYoneda J).map ι ≫ β := by
+      apply (CategoryTheory.Sheaf.sectionEquiv J).injective
+      rw [CategoryTheory.Sheaf.sectionEquiv_map_comp, CategoryTheory.Sheaf.sectionEquiv_map_comp]
       simpa only [α, β, Equiv.apply_symm_apply] using h n
-    have hi : ((Sheaf.sheafifiedYoneda J).map ι ≫ α) ≫ diag W =
-        (Sheaf.sheafifiedYoneda J).map ι ≫ g := by
+    have hi : ((CategoryTheory.Sheaf.sheafifiedYoneda J).map ι ≫ α) ≫ diag W =
+        (CategoryTheory.Sheaf.sheafifiedYoneda J).map ι ≫ g := by
       refine prod.hom_ext ?_ ?_
       · simp only [g, Category.assoc, diag, prod.lift_fst, Category.comp_id]
       · simpa only [g, Category.assoc, diag, prod.lift_snd, Category.comp_id] using hab
-    refine ⟨Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor
+    refine ⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor
         (Ideal.pow_le_pow_right (Nat.le_succ n)))) ≫
       (BigFppfOver.toScheme B S hS).map (hrep.lift _ ι hi), ?_⟩
     have e1 : (BigFppfOver.toScheme B S hS).map (hrep.lift _ ι hi) ≫
         (BigFppfOver.toScheme B S hS).map (hrep.snd g) = (BigFppfOver.toScheme B S hS).map ι := by
       rw [← Functor.map_comp, hrep.lift_snd]
     have e2 : (BigFppfOver.toScheme B S hS).map ι =
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal A.R ^ (n + 1)))) := rfl
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal A.R ^ (n + 1)))) := rfl
     refine (Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) (e1.trans e2)).trans ?_)
-    exact (Spec.map_comp _ _).symm
+    exact (AlgebraicGeometry.Spec.map_comp _ _).symm
   choose s hs using hsec
   obtain ⟨σ, hσ⟩ := @exists_section_of_mono_of_forall_section_quotient_pow A.R _
     (maximalIdeal A.R) (maximalIdeal.isMaximal A.R) _ _
     ((BigFppfOver.toScheme B S hS).map (hrep.snd g)) hmono s hs
   obtain ⟨τ, hτ⟩ := exists_siteHom_section_of_toScheme (hrep.snd g) σ hσ
-  have hfac : ((Sheaf.sheafifiedYoneda J).map τ ≫ hrep.fst g) ≫ diag W = g := by
+  have hfac : ((CategoryTheory.Sheaf.sheafifiedYoneda J).map τ ≫ hrep.fst g) ≫ diag W = g := by
     rw [Category.assoc, (hrep.isPullback g).w, ← Category.assoc, ← Functor.map_comp, hτ,
       CategoryTheory.Functor.map_id, Category.id_comp]
   have hαβ : α = β := by
@@ -116,8 +118,9 @@ theorem eq_of_forall_restrictionToBase_eq {W : FppfSheaf B S hS}
     have h₂ := congrArg (fun t => t ≫ Limits.prod.snd) hfac
     simp only [g, Category.assoc, prod.lift_fst, prod.lift_snd, diag, Category.comp_id] at h₁ h₂
     exact h₁.symm.trans h₂
-  exact (Sheaf.sectionEquiv J).symm.injective hαβ
+  exact (CategoryTheory.Sheaf.sectionEquiv J).symm.injective hαβ
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

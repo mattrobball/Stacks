@@ -50,7 +50,7 @@ def UnitCohomologicalDimensionInput : Prop :=
   ∀ (X : Scheme.{u}) (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] [IsSeparated p]
     [CompactSpace X] (n : ℕ), topologicalKrullDim X ≤ n →
     ∀ (G : EtaleModules.{u, 0} (ZMod ℓ) X) (q : ℕ), 2 * n < q →
-      Subsingleton (Ext (unitSheaf (X := X) ℓ) G q)
+      Subsingleton (Abelian.Ext (unitSheaf (X := X) ℓ) G q)
 
 /-- **`CohomologicalDimensionInput` from its case `F = ℤ/ℓ`.** If `H^q(X, G) = 0` for `q > 2 dim X`
 on every `X` separated, quasi-compact and locally of finite type over `k`, then
@@ -59,14 +59,14 @@ theorem cohomologicalDimensionInput_of_unitCohomologicalDimensionInput [IsAlgClo
     (h : UnitCohomologicalDimensionInput ℓ k) : CohomologicalDimensionInput ℓ k := by
   intro X p _ _ _ n hn F G hF q hq
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian p
-  have : IsNoetherian X := {}
+  have : AlgebraicGeometry.IsNoetherian X := {}
   have := Stacks.AlgebraicGeometry.ProperGeomConnected.finite_connectedComponents_of_noetherianSpace
     (α := X)
   refine subsingleton_ext_of_isFiniteTypeLocallyConstant q (fun W _ T π _ _ K ↦ ?_) F hF G
   have : CompactSpace W :=
     isCompact_iff_compactSpace.1 (TopologicalSpace.NoetherianSpace.isCompact (W : Set X))
   have : CompactSpace T := QuasiCompact.compactSpace_of_compactSpace π
-  exact h T (π ≫ W.ι ≫ p) n ((topologicalKrullDim_le_of_etale (π ≫ W.ι)).trans hn) K q hq
+  exact h T (π ≫ W.ι ≫ p) n ((AlgebraicGeometry.topologicalKrullDim_le_of_etale (π ≫ W.ι)).trans hn) K q hq
 
 end Stacks.EtaleCohomology
 

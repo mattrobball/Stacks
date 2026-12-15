@@ -40,19 +40,21 @@ every point of `X ×_R Y` is such an image.
 * [Stacks Project, Tag 01U4](https://stacks.math.columbia.edu/tag/01U4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The composite of an exact functor with the inverse image along a flat morphism is exact.
 Inverse image along a flat morphism is left exact, and right exact because it is a left
 adjoint. -/
-theorem exactFunctor_comp_quasicoherentPullback {X V Y : Scheme.{u}}
-    (F : Scheme.QuasicoherentModules X ⥤ Scheme.QuasicoherentModules Y) (j : V ⟶ Y) [Flat j]
+theorem exactFunctor_comp_quasicoherentPullback {X V Y : AlgebraicGeometry.Scheme.{u}}
+    (F : Scheme.QuasicoherentModules X ⥤ Scheme.QuasicoherentModules Y) (j : V ⟶ Y) [AlgebraicGeometry.Flat j]
     (hF : exactFunctor _ _ F) :
     exactFunctor _ _ (F ⋙ quasicoherentPullback j) := by
   have : PreservesFiniteLimits F := ((exactFunctor_iff F).mp hF).1
@@ -74,9 +76,9 @@ such a piece the kernel is the inverse image of `K`, and by Tag 0FZF it is the k
 followed by the inverse image along `V ⟶ Y`, which is exact, so the case of an affine target
 applies. -/
 theorem isFlatOver_of_exactFunctor (R : Type u) [CommRing R]
-    (X Y : Over (Spec (.of R))) [IsAffine X.left]
+    (X Y : Over (AlgebraicGeometry.Spec (.of R))) [AlgebraicGeometry.IsAffine X.left]
     (K : (SheafOfModules.isQuasicoherent
-      (pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).FullSubcategory)
     (F : (SheafOfModules.isQuasicoherent X.left.ringCatSheaf).FullSubcategory ⥤
       (SheafOfModules.isQuasicoherent Y.left.ringCatSheaf).FullSubcategory)
     (hFK : F ≅ quasicoherentIntegralTransform R X Y K)
@@ -84,15 +86,15 @@ theorem isFlatOver_of_exactFunctor (R : Type u) [CommRing R]
     IsFlatOver (pullback.fst X.hom Y.hom).toLRSHom.toShHom K.obj := by
   intro x
   obtain ⟨V, hV, hxV, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (U := (⊤ : Y.left.Opens))
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := (⊤ : Y.left.Opens))
       (x := (pullback.snd X.hom Y.hom).base x) (by simp)
-  have : IsAffine V.toScheme := hV
-  set V' : Over (Spec (.of R)) := Over.mk (V.ι ≫ Y.hom) with hV'
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
+  set V' : Over (AlgebraicGeometry.Spec (.of R)) := Over.mk (V.ι ≫ Y.hom) with hV'
   set g : V' ⟶ Y := Over.homMk V.ι rfl with hg
-  have : IsAffine V'.left := hV
-  have : Flat g.left := inferInstanceAs (Flat V.ι)
-  set q : pullback X.hom V'.hom ⟶ pullback X.hom Y.hom := targetChangeMap R X Y V' g with hq
-  have : IsOpenImmersion q := by
+  have : AlgebraicGeometry.IsAffine V'.left := hV
+  have : AlgebraicGeometry.Flat g.left := inferInstanceAs (AlgebraicGeometry.Flat V.ι)
+  set q : Limits.pullback X.hom V'.hom ⟶ Limits.pullback X.hom Y.hom := targetChangeMap R X Y V' g with hq
+  have : AlgebraicGeometry.IsOpenImmersion q := by
     rw [hq]
     exact isOpenImmersion_openTargetChangeMap R X Y V.ι
   have haff : IsFlatOver (pullback.fst X.hom V'.hom).toLRSHom.toShHom
@@ -105,9 +107,9 @@ theorem isFlatOver_of_exactFunctor (R : Type u) [CommRing R]
   have hqp : q ≫ pullback.fst X.hom Y.hom = pullback.fst X.hom V'.hom :=
     targetChangeMap_comp_fst R X Y V' g
   have hx : x ∈ Set.range (pullback.fst (pullback.snd X.hom Y.hom) V.ι) := by
-    rw [IsOpenImmersion.range_pullbackFst V.ι (pullback.snd X.hom Y.hom)]
+    rw [AlgebraicGeometry.IsOpenImmersion.range_pullbackFst V.ι (pullback.snd X.hom Y.hom)]
     change (pullback.snd X.hom Y.hom).base x ∈ V.ι.opensRange
-    rw [Scheme.Opens.opensRange_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι]
     exact hxV
   obtain ⟨w, hw⟩ := hx
   have hpb := isPullback_targetChangeMap R X Y V' g
@@ -117,10 +119,11 @@ theorem isFlatOver_of_exactFunctor (R : Type u) [CommRing R]
     exact hw
   rw [← hxz]
   refine (isFlatOverAt_iff_modulePullback_isFlatOverAt q (pullback.fst X.hom Y.hom) K.obj
-    (hpb.isoPullback.inv w) (Flat.stalkMap q _)).mpr ?_
+    (hpb.isoPullback.inv w) (AlgebraicGeometry.Flat.stalkMap q _)).mpr ?_
   rw [hqp]
   exact haff _
 
 end AlgebraicGeometry
 
 end
+end Stacks

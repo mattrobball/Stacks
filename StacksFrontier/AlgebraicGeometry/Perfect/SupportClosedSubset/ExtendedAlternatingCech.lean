@@ -72,6 +72,7 @@ The cochain-level operations on ordered Čech cochains (`CechCochains.OrdCochain
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 open scoped AlgebraicGeometry
 
@@ -1011,3 +1012,4 @@ public def functor : FunctorData f := private_decl% (by
 public abbrev data (F : X.Modules) : Data f F := (functor f).obj F
 
 end AlgebraicGeometry.ExtendedAlternatingCech
+end Stacks

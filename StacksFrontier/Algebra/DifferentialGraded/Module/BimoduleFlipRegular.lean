@@ -45,9 +45,10 @@ the target is tensored with the graded opposite of `A₀` itself.
   restriction of scalars.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -428,3 +429,4 @@ end Transpose
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

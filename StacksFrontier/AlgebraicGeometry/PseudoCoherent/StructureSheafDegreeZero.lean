@@ -103,14 +103,16 @@ the unconditional `AlgebraicGeometry.pseudoCoherent_tfae_three`.
 * [The Stacks Project, Lemma 36.37.3 (0E2K)](https://stacks.math.columbia.edu/tag/0E2K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe v u d
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 /-- The map on degree-`j` homology induced by `g` placed in degree `j` is an epimorphism whenever
 `g` is: the composite of `HomologicalComplex.single` with homology in degree `j` is isomorphic to
@@ -119,10 +121,10 @@ to one preserving epimorphisms preserves them. -/
 public theorem epi_homologyMap_single_map {C : Type u} [Category.{v} C] [HasZeroMorphisms C]
     [HasZeroObject C] [CategoryWithHomology C] {ι : Type*} [DecidableEq ι] (c : ComplexShape ι)
     (j : ι) {A B : C} (g : A ⟶ B) [Epi g] :
-    Epi (homologyMap ((single C c j).map g) j) :=
-  have : (single C c j ⋙ homologyFunctor C c j).PreservesEpimorphisms :=
-    Functor.PreservesEpimorphisms.of_iso (homologyFunctorSingleIso C c j).symm
-  Functor.map_epi (single C c j ⋙ homologyFunctor C c j) g
+    Epi (HomologicalComplex.homologyMap ((HomologicalComplex.single C c j).map g) j) :=
+  have : (HomologicalComplex.single C c j ⋙ HomologicalComplex.homologyFunctor C c j).PreservesEpimorphisms :=
+    Functor.PreservesEpimorphisms.of_iso (HomologicalComplex.homologyFunctorSingleIso C c j).symm
+  Functor.map_epi (HomologicalComplex.single C c j ⋙ HomologicalComplex.homologyFunctor C c j) g
 
 end HomologicalComplex
 
@@ -157,6 +159,7 @@ public theorem isDirectSummandOfFiniteFree_structureModule
 end StrictlyPerfect
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 open StrictlyPerfect
 
@@ -170,7 +173,7 @@ isomorphism between zero objects; in degree zero the map on homology is the give
 `HomologicalComplex.epi_homologyMap_single_map`, followed by the identification of the restriction
 of a complex concentrated in degree zero with the restriction placed in degree zero. -/
 public theorem isPseudoCoherentComplexFrom_single_zero_of_exists_epi
-    {X : RingedSpace.{u, u}} (B : OXMod.{u, u} X)
+    {X : AlgebraicGeometry.RingedSpace.{u, u}} (B : OXMod.{u, u} X)
     (h : ∀ x : X.carrier, ∃ W : Opens X.carrier, x ∈ W ∧
       ∃ A : OXMod.{u, u} (X.restrict W.isOpenEmbedding), IsDirectSummandOfFiniteFree A ∧
         ∃ q : A ⟶ (restrictModules X W).obj B, Epi q) :
@@ -204,7 +207,7 @@ The representing complex is the sheaf placed in degree zero, which
 `AlgebraicGeometry.RingedSpace.isPseudoCoherentComplexFrom_single_zero_of_exists_epi` shows is
 `0`-pseudo-coherent as a complex. -/
 public theorem isPseudoCoherentFrom_singleFunctor_zero_of_exists_epi
-    {X : RingedSpace.{u, u}} [HasDerivedCategory.{d} (OXMod.{u, u} X)] (B : OXMod.{u, u} X)
+    {X : AlgebraicGeometry.RingedSpace.{u, u}} [HasDerivedCategory.{d} (OXMod.{u, u} X)] (B : OXMod.{u, u} X)
     (h : ∀ x : X.carrier, ∃ W : Opens X.carrier, x ∈ W ∧
       ∃ A : OXMod.{u, u} (X.restrict W.isOpenEmbedding), IsDirectSummandOfFiniteFree A ∧
         ∃ q : A ⟶ (restrictModules X W).obj B, Epi q) :
@@ -218,7 +221,7 @@ public theorem isPseudoCoherentFrom_singleFunctor_zero_of_exists_epi
 from a direct summand of a finite free module: the whole space serves as the open neighbourhood of
 every point, and restriction to it preserves both being a direct summand of a finite free module
 and epimorphy. -/
-public theorem isPseudoCoherentFrom_singleFunctor_zero_of_epi {X : RingedSpace.{u, u}}
+public theorem isPseudoCoherentFrom_singleFunctor_zero_of_epi {X : AlgebraicGeometry.RingedSpace.{u, u}}
     [HasDerivedCategory.{d} (OXMod.{u, u} X)] {A B : OXMod.{u, u} X}
     (hA : IsDirectSummandOfFiniteFree A) (q : A ⟶ B) (hq : Epi q) :
     IsPseudoCoherentFrom ((DerivedCategory.singleFunctor (OXMod.{u, u} X) 0).obj B) 0 := by
@@ -233,6 +236,7 @@ public theorem isPseudoCoherentFrom_singleFunctor_zero_of_epi {X : RingedSpace.{
 end AlgebraicGeometry.RingedSpace
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -246,8 +250,8 @@ on sections of the comorphism, whose local surjectivity is
 `Stacks.ClosedImmersion.isLocallySurjective_c_toShHom`; the image sieves of
 `CategoryTheory.Presheaf.imageSieve` are therefore the same sieves and the covering condition
 transfers. -/
-public theorem epi_unitToPushforwardObjUnit {Z Y : Scheme.{u}} (i : Z ⟶ Y)
-    [IsClosedImmersion i] :
+public theorem epi_unitToPushforwardObjUnit {Z Y : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ Y)
+    [AlgebraicGeometry.IsClosedImmersion i] :
     Epi (SheafOfModules.unitToPushforwardObjUnit i.toRingCatSheafHom) :=
   Stacks.SheafOfModules.EpiMono.epi_of_isLocallySurjective _
     ⟨fun {V} s ↦ (Stacks.ClosedImmersion.isLocallySurjective_c_toShHom i).imageSieve_mem (U := V) s⟩
@@ -260,8 +264,8 @@ Pushforward along a closed immersion is exact, so by
 `0`-pseudo-coherence of `i_*𝒪_U`, which is concentrated in degree zero
 (`CategoryTheory.Functor.mapDerivedCategorySingleFunctor`) and receives an epimorphism from `𝒪_Y`
 by `AlgebraicGeometry.Scheme.Modules.epi_unitToPushforwardObjUnit`. -/
-public theorem isPseudoCoherentFromAfterPushforward_singleFunctor_unit_zero {U Y : Scheme.{u}}
-    (i : U ⟶ Y) [IsClosedImmersion i] :
+public theorem isPseudoCoherentFromAfterPushforward_singleFunctor_unit_zero {U Y : AlgebraicGeometry.Scheme.{u}}
+    (i : U ⟶ Y) [AlgebraicGeometry.IsClosedImmersion i] :
     IsPseudoCoherentFromAfterPushforward i
       ((DerivedCategory.singleFunctor U.Modules 0).obj
         (SheafOfModules.unit U.ringCatSheaf)) 0 := by
@@ -271,12 +275,13 @@ public theorem isPseudoCoherentFromAfterPushforward_singleFunctor_unit_zero {U Y
       (StrictlyPerfect.isDirectSummandOfFiniteFree_structureModule Y.toRingedSpace)
       (SheafOfModules.unitToPushforwardObjUnit i.toRingCatSheafHom)
       (epi_unitToPushforwardObjUnit i))
-    ((Functor.mapDerivedCategorySingleFunctor (pushforward i) 0).app
+    ((Functor.mapDerivedCategorySingleFunctor (AlgebraicGeometry.Scheme.Modules.pushforward i) 0).app
       (SheafOfModules.unit U.ringCatSheaf)).symm
 
 end AlgebraicGeometry.Scheme.Modules
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -291,10 +296,10 @@ them is
 `AlgebraicGeometry.Scheme.Modules.isPseudoCoherentFromAfterPushforward_singleFunctor_unit_zero`,
 transported along `AlgebraicGeometry.Scheme.Modules.restrictUnitIso`, which identifies the
 restriction of `𝒪_X` to an open subscheme with the structure sheaf of that subscheme. -/
-public theorem isModulePseudoCoherentFrom_unit_zero {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] :
+public theorem isModulePseudoCoherentFrom_unit_zero {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] :
     IsModulePseudoCoherentFrom f (SheafOfModules.unit X.ringCatSheaf) 0 := by
-  refine ⟨S.affineOpens, id, iSup_affineOpens_eq_top S, fun V ↦ ?_⟩
+  refine ⟨S.affineOpens, id, AlgebraicGeometry.iSup_affineOpens_eq_top S, fun V ↦ ?_⟩
   refine ⟨{U : X.affineOpens // U.val ≤ f ⁻¹ᵁ (V : S.affineOpens).val}, fun u ↦ u.val, ?_,
       fun u ↦ ?_⟩
   · refine le_antisymm (iSup_le fun u ↦ u.property) fun x hx ↦ ?_
@@ -305,12 +310,12 @@ public theorem isModulePseudoCoherentFrom_unit_zero {X S : Scheme.{u}} (f : X �
     refine ⟨u.property, n, i, hi, hover,
       Scheme.Modules.IsPseudoCoherentFromAfterPushforward.of_iso i ?_
         ((Functor.mapDerivedCategorySingleFunctor
-          (Scheme.Modules.restrictFunctor (u.val).val.ι) 0).app
+          (AlgebraicGeometry.Scheme.Modules.restrictFunctor (u.val).val.ι) 0).app
             (SheafOfModules.unit X.ringCatSheaf)).symm⟩
     exact Scheme.Modules.IsPseudoCoherentFromAfterPushforward.of_iso i
       (Scheme.Modules.isPseudoCoherentFromAfterPushforward_singleFunctor_unit_zero i)
       ((DerivedCategory.singleFunctor _ 0).mapIso
-        (Scheme.Modules.restrictUnitIso (u.val).val.ι)).symm
+        (AlgebraicGeometry.Scheme.Modules.restrictUnitIso (u.val).val.ι)).symm
 
 end AlgebraicGeometry.Scheme.Hom
 
@@ -318,14 +323,14 @@ namespace AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **The comparison of Stacks 09VF and Stacks 09UJ at the structure sheaf holds in degree
 zero.** Both sides of `AlgebraicGeometry.RelativeStructureSheafComparisonAt f hft 0` hold
 outright: the left-hand side is
 `AlgebraicGeometry.Scheme.Hom.isModulePseudoCoherentFrom_unit_zero` and the right-hand side is
 `AlgebraicGeometry.isModuleRelativelyPseudoCoherentFrom_appLE_of_nonneg` at `m = 0`. -/
-public theorem relativeStructureSheafComparisonAt_zero (hft : LocallyOfFiniteType f) :
+public theorem relativeStructureSheafComparisonAt_zero (hft : AlgebraicGeometry.LocallyOfFiniteType f) :
     RelativeStructureSheafComparisonAt f hft 0 := by
   have := hft
   exact iff_of_true (Scheme.Hom.isModulePseudoCoherentFrom_unit_zero f)
@@ -342,7 +347,7 @@ degrees are the whole content of the comparison, and they are proved in
 `StacksFrontier.AlgebraicGeometry.PseudoCoherent.StructureSheafComparison`, by
 `AlgebraicGeometry.relativeStructureSheafComparison`. -/
 public theorem relativeStructureSheafComparison_of_neg
-    (h : ∀ (hft : LocallyOfFiniteType f) (m : ℤ), m < 0 →
+    (h : ∀ (hft : AlgebraicGeometry.LocallyOfFiniteType f) (m : ℤ), m < 0 →
       RelativeStructureSheafComparisonAt f hft m) :
     RelativeStructureSheafComparison f := by
   refine relativeStructureSheafComparison_of_nonpos f fun hft m hm ↦ ?_
@@ -357,10 +362,10 @@ hypothesis reduced by `AlgebraicGeometry.relativeStructureSheafComparison_of_neg
 the degrees in which the comparison is actually used. The unconditional form is
 `AlgebraicGeometry.pseudoCoherent_iff_isModulePseudoCoherent`. -/
 public theorem pseudoCoherent_iff_isModulePseudoCoherent_of_neg
-    (h : ∀ (hft : LocallyOfFiniteType f) (m : ℤ), m < 0 →
+    (h : ∀ (hft : AlgebraicGeometry.LocallyOfFiniteType f) (m : ℤ), m < 0 →
       RelativeStructureSheafComparisonAt f hft m) :
     PseudoCoherent f ↔
-      ∃ hft : LocallyOfFiniteType f,
+      ∃ hft : AlgebraicGeometry.LocallyOfFiniteType f,
         letI := hft
         Scheme.Hom.IsModulePseudoCoherent f (SheafOfModules.unit X.ringCatSheaf) :=
   pseudoCoherent_iff_isModulePseudoCoherent_of_relativeComparison f
@@ -369,3 +374,4 @@ public theorem pseudoCoherent_iff_isModulePseudoCoherent_of_neg
 end AlgebraicGeometry
 
 end
+end Stacks

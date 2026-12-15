@@ -39,9 +39,10 @@ soon as it is bijective on the Hom-sets between objects presented at one and the
 * [Stacks Project, Tag 0EXB](https://stacks.math.columbia.edu/tag/0EXB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u u₂
 
@@ -53,15 +54,15 @@ variable {C : Type u} [Category.{v} C] {F : C ⥤ C}
 
 /-- **The iterates of an endofunctor absorb one application of it**: `F^a (F E) = F^{a + 1}E`. -/
 lemma Functor.endoIter_obj_obj (F : C ⥤ C) (a : ℕ) (E : C) :
-    (F.endoIter a).obj (F.obj E) = (F.endoIter (a + 1)).obj E := by
+    ((endoIter F a)).obj (F.obj E) = ((endoIter F (a + 1))).obj E := by
   induction a with
   | zero => rfl
   | succ a ih => exact congrArg F.obj ih
 
 /-- **The comparison of `F^a (F E)` with `F^{a + 1}E` is natural in `E`.** -/
 lemma Functor.endoIter_map_comp_eqToHom (F : C ⥤ C) (a : ℕ) {E G : C} (f : E ⟶ G) :
-    (F.endoIter a).map (F.map f) ≫ eqToHom (F.endoIter_obj_obj a G) =
-      eqToHom (F.endoIter_obj_obj a E) ≫ (F.endoIter (a + 1)).map f := by
+    ((endoIter F a)).map (F.map f) ≫ eqToHom ((endoIter_obj_obj F a G)) =
+      eqToHom ((endoIter_obj_obj F a E)) ≫ ((endoIter F (a + 1))).map f := by
   induction a with
   | zero => exact (Category.comp_id _).trans (Category.id_comp _).symm
   | succ a ih =>
@@ -74,14 +75,14 @@ lemma Functor.endoIter_map_comp_eqToHom (F : C ⥤ C) (a : ℕ) {E G : C} (f : E
 /-- An equality between iterates of `F` evaluated at two objects, raised by adding to both
 exponents. -/
 lemma endoIter_obj_eq_raise {E G : C} {m n : ℕ}
-    (q : (F.endoIter m).obj E = (F.endoIter n).obj G) :
-    ∀ i : ℕ, (F.endoIter (m + i)).obj E = (F.endoIter (n + i)).obj G
+    (q : ((Functor.endoIter F m)).obj E = ((Functor.endoIter F n)).obj G) :
+    ∀ i : ℕ, ((Functor.endoIter F (m + i))).obj E = ((Functor.endoIter F (n + i))).obj G
   | 0 => q
   | i + 1 => congrArg F.obj (endoIter_obj_eq_raise q i)
 
 /-- **Raising a transport of objects gives a transport of objects.** -/
 lemma endoRaise_eqToHom {E G : C} {m n : ℕ}
-    (q : (F.endoIter m).obj E = (F.endoIter n).obj G) :
+    (q : ((Functor.endoIter F m)).obj E = ((Functor.endoIter F n)).obj G) :
     ∀ i : ℕ, endoRaise (eqToHom q) i = eqToHom (endoIter_obj_eq_raise q i)
   | 0 => rfl
   | i + 1 => by
@@ -90,9 +91,9 @@ lemma endoRaise_eqToHom {E G : C} {m n : ℕ}
 
 /-- **Transporting the exponents of a transport of objects gives a transport of objects.** -/
 lemma endoHomCast_eqToHom {E G : C} {m n m' n' : ℕ} (hm : m = m') (hn : n = n')
-    (q : (F.endoIter m).obj E = (F.endoIter n).obj G) :
+    (q : ((Functor.endoIter F m)).obj E = ((Functor.endoIter F n)).obj G) :
     endoHomCast hm hn (eqToHom q) =
-      eqToHom (show (F.endoIter m').obj E = (F.endoIter n').obj G by
+      eqToHom (show ((Functor.endoIter F m')).obj E = ((Functor.endoIter F n')).obj G by
         subst hm; subst hn; exact q) := by
   subst hm; subst hn; rfl
 
@@ -102,7 +103,7 @@ namespace EndoColim
 
 /-- **The identity of `(E, n)` presented at any level.** -/
 lemma Hom.of_id (A : EndoColim F) (k : ℕ) :
-    Hom.of k (𝟙 ((F.endoIter (A.stage + k)).obj A.obj)) = 𝟙 A := by
+    Hom.of k (𝟙 (((Functor.endoIter F (A.stage + k))).obj A.obj)) = 𝟙 A := by
   change Hom.of k _ = Hom.of 0 _
   refine Hom.of_eq_of _ _ 0 k (by omega) ?_
   rw [endoRaise_zero, endoRaise_id]
@@ -114,13 +115,13 @@ lemma Hom.of_id (A : EndoColim F) (k : ℕ) :
 comparison of `F^{n}(F E)` with `F^{n + 1}E`. -/
 def shiftStepHom (F : C ⥤ C) (n : ℕ) (E : C) :
     (⟨F.obj E, n + 1⟩ : EndoColim F) ⟶ ⟨E, n⟩ :=
-  Hom.of 0 (eqToHom (F.endoIter_obj_obj (n + 0) E))
+  Hom.of 0 (eqToHom ((Functor.endoIter_obj_obj F (n + 0) E)))
 
 /-- The morphism `(E, n) ⟶ (F E, n + 1)` of `colim_F C`, presented at level `0` by the
 comparison of `F^{n + 1}E` with `F^{n}(F E)`. -/
 def shiftStepInv (F : C ⥤ C) (n : ℕ) (E : C) :
     (⟨E, n⟩ : EndoColim F) ⟶ ⟨F.obj E, n + 1⟩ :=
-  Hom.of 0 (eqToHom (F.endoIter_obj_obj (n + 0) E).symm)
+  Hom.of 0 (eqToHom ((Functor.endoIter_obj_obj F (n + 0) E)).symm)
 
 /-- The two morphisms between `(F E, n + 1)` and `(E, n)` compose to the identity of
 `(F E, n + 1)`. -/
@@ -154,9 +155,9 @@ def shiftStepIso (F : C ⥤ C) (n : ℕ) (E : C) :
 /-- **The object `(F^k E, n + k)` of `colim_F C` is isomorphic to `(E, n)`**, by the one-step
 isomorphism iterated. -/
 def objShiftIso (F : C ⥤ C) (n : ℕ) : ∀ (k : ℕ) (E : C),
-    (⟨(F.endoIter k).obj E, n + k⟩ : EndoColim F) ≅ ⟨E, n⟩
+    (⟨((Functor.endoIter F k)).obj E, n + k⟩ : EndoColim F) ≅ ⟨E, n⟩
   | 0, E => Iso.refl (⟨E, n⟩ : EndoColim F)
-  | k + 1, E => shiftStepIso F (n + k) ((F.endoIter k).obj E) ≪≫ objShiftIso F n k E
+  | k + 1, E => shiftStepIso F (n + k) (((Functor.endoIter F k)).obj E) ≪≫ objShiftIso F n k E
 
 /-- Two objects of `colim_F C` with the same underlying object and equal stages are
 isomorphic. -/
@@ -177,8 +178,8 @@ theorem bijective_desc_map (K : EndoColim F ⥤ D)
   obtain ⟨E, n⟩ := A
   obtain ⟨G, m⟩ := B
   exact Functor.bijective_map_of_isos K (objShiftIso F n m E)
-    (stageCastIso F ((F.endoIter n).obj G) (Nat.add_comm n m) ≪≫ objShiftIso F m n G)
-    (h (n + m) ((F.endoIter m).obj E) ((F.endoIter n).obj G))
+    (stageCastIso F (((Functor.endoIter F n)).obj G) (Nat.add_comm n m) ≪≫ objShiftIso F m n G)
+    (h (n + m) (((Functor.endoIter F m)).obj E) (((Functor.endoIter F n)).obj G))
 
 namespace Pseudococone
 
@@ -207,3 +208,4 @@ end EndoColim
 end CategoryTheory
 
 end
+end Stacks

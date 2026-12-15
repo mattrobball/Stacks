@@ -39,13 +39,14 @@ homotopies.
 * [Stacks Project, Tag 09LK](https://stacks.math.columbia.edu/tag/09LK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DGCategory
 
 universe v u r
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 variable {R : Type r} [CommRing R] {C : DGCategory.{v, u} R}
 
@@ -98,3 +99,4 @@ instance faithful_yonedaOnK : ((yonedaDGFunctor C).onK).Faithful where
 end DGCategory
 
 end
+end Stacks

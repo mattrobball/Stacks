@@ -77,11 +77,13 @@ morphism — together with `AlgebraicGeometry.Stack.quotientStackMap_commutes`.
 * [Stacks Project, Tag 04Y4](https://stacks.math.columbia.edu/tag/04Y4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace CategoryTheory.BasedCategory
+open scoped _root_.CategoryTheory.BasedCategory
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
@@ -91,8 +93,8 @@ variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : BasedCategory.{v₂, 
 /-- Left-whiskering an isomorphism of 1-morphisms over the base. -/
 def whiskerLeftIso (F : 𝒳 ⥤ᵇ 𝒴) {H K : 𝒴 ⥤ᵇ 𝒵} (α : H ≅ K) :
     BasedFunctor.comp F H ≅ BasedFunctor.comp F K where
-  hom := whiskerLeft F α.hom
-  inv := whiskerLeft F α.inv
+  hom := CategoryTheory.BasedCategory.whiskerLeft F α.hom
+  inv := CategoryTheory.BasedCategory.whiskerLeft F α.inv
   hom_inv_id :=
     BasedNatTrans.homCategory.ext _ _ (NatTrans.ext (funext fun a =>
       congrArg (fun β : H ⟶ H => β.toNatTrans.app (F.obj a)) α.hom_inv_id))
@@ -103,8 +105,8 @@ def whiskerLeftIso (F : 𝒳 ⥤ᵇ 𝒴) {H K : 𝒴 ⥤ᵇ 𝒵} (α : H ≅ K
 /-- Right-whiskering an isomorphism of 1-morphisms over the base. -/
 def whiskerRightIso {F H : 𝒳 ⥤ᵇ 𝒴} (α : F ≅ H) (K : 𝒴 ⥤ᵇ 𝒵) :
     BasedFunctor.comp F K ≅ BasedFunctor.comp H K where
-  hom := whiskerRight α.hom K
-  inv := whiskerRight α.inv K
+  hom := CategoryTheory.BasedCategory.whiskerRight α.hom K
+  inv := CategoryTheory.BasedCategory.whiskerRight α.inv K
   hom_inv_id := by
     refine BasedNatTrans.homCategory.ext _ _ (NatTrans.ext (funext fun a => ?_))
     have h : α.hom.toNatTrans.app a ≫ α.inv.toNatTrans.app a = 𝟙 (F.obj a) :=
@@ -125,12 +127,13 @@ def whiskerRightIso {F H : 𝒳 ⥤ᵇ 𝒴} (α : F ≅ H) (K : 𝒴 ⥤ᵇ �
 end CategoryTheory.BasedCategory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-- A composite of morphisms of algebraic spaces acts on the points over a test object as the
 composite of the two actions. -/
@@ -153,7 +156,7 @@ end AlgebraicSpaces
 
 namespace Stack
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} {G G' : GroupoidInAlgebraicSpaces C S hS B}
 
 open GroupoidInAlgebraicSpaces
@@ -200,16 +203,16 @@ attribute [local implicit_reducible] CategoryTheory.Functor.toPseudofunctor'
 /-- The composite `U'' ⟶ U ⟶ U'` of the pointwise groupoid presentations: on a point `(u, r')`
 of `U''` over a test object it is `f(u)`. -/
 noncomputable def auxPointwiseMap (φ : Hom G G') :
-    presheafOfGroupoids (evaluationGroupoidFunctor (auxGroupoid φ).toGroupoidInFunctors) ⥤ᵇ
-      presheafOfGroupoids (evaluationGroupoidFunctor G'.toGroupoidInFunctors) :=
+    CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor (auxGroupoid φ).toGroupoidInFunctors) ⥤ᵇ
+      CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G'.toGroupoidInFunctors) :=
   BasedFunctor.comp (quotientPointwiseMap (auxHom φ)) (quotientPointwiseMap φ)
 
 /-- The invariant morphism `U'' ⟶ U'`, `(u, r') ↦ s'(r')`, read from the pointwise groupoid
 presentation of `[U''/R'']` into that of `[U'/R']`: it sends every arrow of `R''` to an
 identity. -/
 noncomputable def auxPointwiseToObjects (φ : Hom G G') :
-    presheafOfGroupoids (evaluationGroupoidFunctor (auxGroupoid φ).toGroupoidInFunctors) ⥤ᵇ
-      presheafOfGroupoids (evaluationGroupoidFunctor G'.toGroupoidInFunctors) :=
+    CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor (auxGroupoid φ).toGroupoidInFunctors) ⥤ᵇ
+      CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G'.toGroupoidInFunctors) :=
   BasedFunctor.comp
     (pointwiseOfInvariant (auxGroupoid φ) (auxToTargetObjects φ).hom
       (hom_comp_eq_of_invariant (auxGroupoid φ) (auxToTargetObjects_invariant φ)))
@@ -218,7 +221,7 @@ noncomputable def auxPointwiseToObjects (φ : Hom G G') :
 /-- The map of pointwise groupoid fibrations induced by a morphism of groupoids in algebraic
 spaces acts on the underlying element of the arrow space by the map on arrows. -/
 theorem quotientPointwiseMap_arrow {H H' : GroupoidInAlgebraicSpaces C S hS B} (f : Hom H H')
-    {X Y : (presheafOfGroupoids (evaluationGroupoidFunctor H.toGroupoidInFunctors)).obj}
+    {X Y : (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor H.toGroupoidInFunctors)).obj}
     (m : X ⟶ Y) :
     (H'.toGroupoidInFunctors.evaluationArrowEquiv (op X.base) _ _
         ((quotientPointwiseMap f).toFunctor.map m).fiber).val =
@@ -236,7 +239,7 @@ theorem quotientPointwiseMap_arrow {H H' : GroupoidInAlgebraicSpaces C S hS B} (
 /-- On an arrow `(r, r')` of `R''` the composite `U'' ⟶ U ⟶ U'` of the presentations is the arrow
 `f(r)` of `G'`. -/
 theorem auxPointwiseMap_arrow (φ : Hom G G')
-    {X Y : (presheafOfGroupoids
+    {X Y : (CategoryTheory.presheafOfGroupoids
       (evaluationGroupoidFunctor (auxGroupoid φ).toGroupoidInFunctors)).obj}
     (m : X ⟶ Y) :
     (G'.toGroupoidInFunctors.evaluationArrowEquiv (op X.base) _ _
@@ -250,7 +253,7 @@ theorem auxPointwiseMap_arrow (φ : Hom G G')
 
 /-- The invariant morphism `U'' ⟶ U'` sends every arrow of `R''` to an identity arrow of `G'`. -/
 theorem auxPointwiseToObjects_arrow (φ : Hom G G')
-    {X Y : (presheafOfGroupoids
+    {X Y : (CategoryTheory.presheafOfGroupoids
       (evaluationGroupoidFunctor (auxGroupoid φ).toGroupoidInFunctors)).obj}
     (m : X ⟶ Y) :
     (G'.toGroupoidInFunctors.evaluationArrowEquiv (op X.base) _ _
@@ -278,7 +281,7 @@ theorem auxComp_action_eq (φ : Hom G G') (T : (BigFppfOver C S hS)ᵒᵖ)
 of `U''` over a test object it is the arrow `r'` of the groupoid `G'(T)`, which runs from `s'(r')`
 to `t'(r') = f(u)`. -/
 noncomputable def auxComparisonArrow (φ : Hom G G')
-    (X : (presheafOfGroupoids
+    (X : (CategoryTheory.presheafOfGroupoids
       (evaluationGroupoidFunctor (auxGroupoid φ).toGroupoidInFunctors)).obj) :
     (auxPointwiseToObjects φ).toFunctor.obj X ⟶ (auxPointwiseMap φ).toFunctor.obj X :=
   ⟨𝟙 X.base,
@@ -290,13 +293,13 @@ noncomputable def auxComparisonArrow (φ : Hom G G')
 
 /-- The comparison arrow lies in a single fibre. -/
 theorem auxComparisonArrow_base (φ : Hom G G')
-    (X : (presheafOfGroupoids
+    (X : (CategoryTheory.presheafOfGroupoids
       (evaluationGroupoidFunctor (auxGroupoid φ).toGroupoidInFunctors)).obj) :
     (auxComparisonArrow φ X).base = 𝟙 X.base := rfl
 
 /-- The underlying element of the arrow space of the comparison arrow at `(u, r')` is `r'`. -/
 theorem auxComparisonArrow_arrow (φ : Hom G G')
-    (X : (presheafOfGroupoids
+    (X : (CategoryTheory.presheafOfGroupoids
       (evaluationGroupoidFunctor (auxGroupoid φ).toGroupoidInFunctors)).obj) :
     (G'.toGroupoidInFunctors.evaluationArrowEquiv (op X.base) _ _
         (auxComparisonArrow φ X).fiber).val =
@@ -307,7 +310,7 @@ theorem auxComparisonArrow_arrow (φ : Hom G G')
 `(u₁, r'₁)` the naturality square is the identity `c'(f(r), r'₂) = r'₁`, which is the second
 component of the formula `t''(r, r') = (t(r), c'(f(r), r'))`. -/
 theorem auxComparisonArrow_naturality (φ : Hom G G')
-    {X Y : (presheafOfGroupoids
+    {X Y : (CategoryTheory.presheafOfGroupoids
       (evaluationGroupoidFunctor (auxGroupoid φ).toGroupoidInFunctors)).obj}
     (m : X ⟶ Y) :
     (auxPointwiseToObjects φ).toFunctor.map m ≫ auxComparisonArrow φ Y =
@@ -361,11 +364,11 @@ noncomputable def auxComparisonTrans (φ : Hom G G') :
 
 /-- Each comparison arrow lies over an identity of the site. -/
 theorem isHomLift_auxComparisonArrow (φ : Hom G G')
-    (X : (presheafOfGroupoids
+    (X : (CategoryTheory.presheafOfGroupoids
       (evaluationGroupoidFunctor (auxGroupoid φ).toGroupoidInFunctors)).obj) :
-    (presheafOfGroupoids (evaluationGroupoidFunctor G'.toGroupoidInFunctors)).p.IsHomLift
+    (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G'.toGroupoidInFunctors)).p.IsHomLift
       (𝟙 X.base) (auxComparisonArrow φ X) := by
-  have h : (presheafOfGroupoids (evaluationGroupoidFunctor G'.toGroupoidInFunctors)).p.map
+  have h : (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G'.toGroupoidInFunctors)).p.map
       (auxComparisonArrow φ X) = 𝟙 X.base := auxComparisonArrow_base φ X
   rw [← h]
   exact Functor.IsHomLift.map _
@@ -373,16 +376,16 @@ theorem isHomLift_auxComparisonArrow (φ : Hom G G')
 /-- Each comparison arrow is invertible: it lies over an identity of the site, and the pointwise
 groupoid fibration is fibred in groupoids. -/
 instance isIso_auxComparisonArrow (φ : Hom G G')
-    (X : (presheafOfGroupoids
+    (X : (CategoryTheory.presheafOfGroupoids
       (evaluationGroupoidFunctor (auxGroupoid φ).toGroupoidInFunctors)).obj) :
     IsIso (auxComparisonArrow φ X) := by
   have hlift := isHomLift_auxComparisonArrow φ X
-  have hcart := (isFiberedInGroupoids_presheafOfGroupoids
+  have hcart := (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids
     (evaluationGroupoidFunctor G'.toGroupoidInFunctors)).isStronglyCartesian_homLift
       (𝟙 X.base) (auxComparisonArrow φ X)
   have := hcart
   exact Functor.IsStronglyCartesian.isIso_of_base_isIso
-    (p := (presheafOfGroupoids (evaluationGroupoidFunctor G'.toGroupoidInFunctors)).p)
+    (p := (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G'.toGroupoidInFunctors)).p)
     (f := 𝟙 X.base) (auxComparisonArrow φ X)
 
 /-- **The two legs agree on the presentation of `[U''/R'']`**, through the arrow `r'` at the point
@@ -415,7 +418,7 @@ noncomputable def auxLiftedQuotientStackToObjects (φ : Hom G G') :
     quotientStack (auxGroupoid φ) ⥤ᵇ liftedFibredCategory G'.objects :=
   ⟨liftedQuotientStackOfInvariant (auxGroupoid φ) (auxToTargetObjects φ)
       (auxToTargetObjects_invariant φ),
-    Functor.Stackification.extendGroupoid_comp_eq
+    CategoryTheory.Functor.Stackification.extendGroupoid_comp_eq
       (isFiberedInGroupoids_quotientPrestack (auxGroupoid φ))
       (isFiberedInGroupoids_quotientStack (auxGroupoid φ))
       (isStack_quotientStack (auxGroupoid φ))
@@ -430,8 +433,8 @@ noncomputable def auxLiftedQuotientStackToObjects (φ : Hom G G') :
 /-- A 1-morphism from the presentation of `[U''/R'']` to `[U'/R']` built from one of the two legs
 read on the presentations. -/
 noncomputable def auxPresentationComposite (φ : Hom G G')
-    (N : presheafOfGroupoids (evaluationGroupoidFunctor (auxGroupoid φ).toGroupoidInFunctors) ⥤ᵇ
-      presheafOfGroupoids (evaluationGroupoidFunctor G'.toGroupoidInFunctors)) :
+    (N : CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor (auxGroupoid φ).toGroupoidInFunctors) ⥤ᵇ
+      CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G'.toGroupoidInFunctors)) :
     quotientPrestack (auxGroupoid φ) ⥤ᵇ quotientStack G' :=
   BasedFunctor.comp (quotientPrestackDown (auxGroupoid φ))
     (BasedFunctor.comp N (pointwiseToQuotientStackBased G'))
@@ -450,7 +453,7 @@ noncomputable def auxRestrictedUpperIso (φ : Hom G G') :
         (auxToTargetObjects_invariant φ))
       (isHomLift_quotientStackOfInvariantUnit_app (auxGroupoid φ) (auxToTargetObjects φ)
         (auxToTargetObjects_invariant φ))
-  BasedCategory.whiskerRightIso unitU
+  CategoryTheory.BasedCategory.whiskerRightIso unitU
     (BasedFunctor.comp (liftedFibredCategoryDown G'.objects) (quotientStackProjection G'))
 
 /-- The left and lower legs, restricted to the presentation of `[U''/R'']`: the universal property
@@ -471,10 +474,10 @@ noncomputable def auxRestrictedLowerIso (φ : Hom G G') :
         (BasedFunctor.comp (pointwiseToQuotientStackBased G) (quotientStackMap φ)))
   let s₁ : BasedFunctor.comp (toQuotientStackBased (auxGroupoid φ))
       (auxQuotientStackLower φ) ≅ mid :=
-    BasedCategory.whiskerRightIso unitL (quotientStackMap φ)
+    CategoryTheory.BasedCategory.whiskerRightIso unitL (quotientStackMap φ)
   let s₂ : mid ≅ auxPresentationComposite φ (auxPointwiseMap φ) :=
-    BasedCategory.whiskerLeftIso (quotientPrestackDown (auxGroupoid φ))
-      (BasedCategory.whiskerLeftIso (quotientPointwiseMap (auxHom φ))
+    CategoryTheory.BasedCategory.whiskerLeftIso (quotientPrestackDown (auxGroupoid φ))
+      (CategoryTheory.BasedCategory.whiskerLeftIso (quotientPointwiseMap (auxHom φ))
         (quotientStackMap_commutes φ).symm)
   s₁.trans s₂
 
@@ -483,8 +486,8 @@ presentations and carried into the quotient stack of `G'`. -/
 noncomputable def auxRestrictedMiddleIso (φ : Hom G G') :
     auxPresentationComposite φ (auxPointwiseToObjects φ) ≅
       auxPresentationComposite φ (auxPointwiseMap φ) :=
-  BasedCategory.whiskerLeftIso (quotientPrestackDown (auxGroupoid φ))
-    (BasedCategory.whiskerRightIso (auxComparisonBasedIso φ)
+  CategoryTheory.BasedCategory.whiskerLeftIso (quotientPrestackDown (auxGroupoid φ))
+    (CategoryTheory.BasedCategory.whiskerRightIso (auxComparisonBasedIso φ)
       (pointwiseToQuotientStackBased G'))
 
 /-- The component of `AlgebraicGeometry.Stack.auxRestrictedMiddleIso` at a point of the
@@ -529,36 +532,36 @@ theorem auxRestrictedSquare_inv_app (φ : Hom G G')
 /-- The upper and right legs of the square, as an object of the morphism category of
 Stacks 02ZG. -/
 noncomputable def auxUpperFibredMor (φ : Hom G G') :
-    Functor.FibredMor (quotientStack (auxGroupoid φ)).p (quotientStack G').p :=
+    CategoryTheory.Functor.FibredMor (quotientStack (auxGroupoid φ)).p (quotientStack G').p :=
   ⟨(auxQuotientStackUpper φ).toFunctor,
     (isFiberedInGroupoids_quotientStack G').isFibredOneMorphism (auxQuotientStackUpper φ).w⟩
 
 /-- The left and lower legs of the square, as an object of the morphism category of
 Stacks 02ZG. -/
 noncomputable def auxLowerFibredMor (φ : Hom G G') :
-    Functor.FibredMor (quotientStack (auxGroupoid φ)).p (quotientStack G').p :=
+    CategoryTheory.Functor.FibredMor (quotientStack (auxGroupoid φ)).p (quotientStack G').p :=
   ⟨(auxQuotientStackLower φ).toFunctor,
     (isFiberedInGroupoids_quotientStack G').isFibredOneMorphism (auxQuotientStackLower φ).w⟩
 
 /-- Restriction of 1-morphisms into `[U'/R']` along the stackification map of the presentation of
 `[U''/R'']`, the functor of Stacks 04W9 through which the filler of the square is produced. -/
 noncomputable abbrev auxRestrictMor (φ : Hom G G') :
-    Functor.FibredMor (quotientStack (auxGroupoid φ)).p (quotientStack G').p ⥤
-      Functor.FibredMor (quotientPrestack (auxGroupoid φ)).p (quotientStack G').p :=
-  Functor.restrictMor (q := (quotientStack G').p)
+    CategoryTheory.Functor.FibredMor (quotientStack (auxGroupoid φ)).p (quotientStack G').p ⥤
+      CategoryTheory.Functor.FibredMor (quotientPrestack (auxGroupoid φ)).p (quotientStack G').p :=
+  CategoryTheory.Functor.restrictMor (q := (quotientStack G').p)
     (isFibredOneMorphism_toQuotientStack (auxGroupoid φ))
 
 /-- **Stacks 04W9**: restriction along the stackification map of the presentation of `[U''/R'']`
 is full on 1-morphisms into the stack `[U'/R']`. -/
 theorem full_auxRestrictMor (φ : Hom G G') : (auxRestrictMor φ).Full :=
-  Functor.Stackification.restrict_full (isFibredOneMorphism_toQuotientStack (auxGroupoid φ))
+  CategoryTheory.Functor.Stackification.restrict_full (isFibredOneMorphism_toQuotientStack (auxGroupoid φ))
     (isLocallyBijective_toQuotientStack (auxGroupoid φ)) (isStack_quotientStack G').isMorSheaf
     (essImage_toQuotientStack (auxGroupoid φ))
 
 /-- **Stacks 04W9**: restriction along the stackification map of the presentation of `[U''/R'']`
 is faithful on 1-morphisms into the stack `[U'/R']`. -/
 theorem faithful_auxRestrictMor (φ : Hom G G') : (auxRestrictMor φ).Faithful :=
-  Functor.Stackification.restrict_faithful
+  CategoryTheory.Functor.Stackification.restrict_faithful
     (isFibredOneMorphism_toQuotientStack (auxGroupoid φ))
     (isStack_quotientStack G').isMorSheaf (essImage_toQuotientStack (auxGroupoid φ))
 
@@ -567,7 +570,7 @@ category of Stacks 02ZG. -/
 noncomputable def auxRestrictedSquareMor (φ : Hom G G') :
     (auxRestrictMor φ).obj (auxUpperFibredMor φ) ≅
       (auxRestrictMor φ).obj (auxLowerFibredMor φ) :=
-  Functor.FibredMor.isoMk
+  CategoryTheory.Functor.FibredMor.isoMk
     ((BasedNatTrans.forgetful (quotientPrestack (auxGroupoid φ)) (quotientStack G')).mapIso
       (auxRestrictedSquare φ))
     (fun A => (auxRestrictedSquare φ).hom.isHomLift' A)
@@ -589,13 +592,13 @@ agrees with the composite `[U''/R''] ⟶ [U/R] ⟶ [U'/R']` of the two quotient 
 arrow `r'` of `G'` at the point `(u, r')` of `U''`. -/
 noncomputable def auxQuotientStackSquare (φ : Hom G G') :
     auxQuotientStackUpper φ ≅ auxQuotientStackLower φ :=
-  BasedNatIso.mkNatIso (Functor.fibredMorNatIso (auxSquareFibredMorIso φ))
+  BasedNatIso.mkNatIso (CategoryTheory.Functor.fibredMorNatIso (auxSquareFibredMorIso φ))
     (fun A => (auxSquareFibredMorIso φ).hom.isHomLift A)
 
 /-- The preimage of a morphism under the restriction functor has the same component at the image of
 a point of the presentation as the morphism itself. -/
 private theorem auxRestrictMor_preimage_app (φ : Hom G G') [(auxRestrictMor φ).Full]
-    {A B : Functor.FibredMor (quotientStack (auxGroupoid φ)).p (quotientStack G').p}
+    {A B : CategoryTheory.Functor.FibredMor (quotientStack (auxGroupoid φ)).p (quotientStack G').p}
     (f : (auxRestrictMor φ).obj A ⟶ (auxRestrictMor φ).obj B)
     (X : (quotientPrestack (auxGroupoid φ)).obj) :
     ((auxRestrictMor φ).preimage f).trans.app ((toQuotientStack (auxGroupoid φ)).obj X) =
@@ -631,3 +634,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

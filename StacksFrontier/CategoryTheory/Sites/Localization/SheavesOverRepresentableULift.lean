@@ -44,9 +44,10 @@ two set-theoretic bijections of the source, and each construction carries sheave
 * [Stacks Project, Tag 03CD](https://stacks.math.columbia.edu/tag/03CD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe w v u
 
@@ -378,3 +379,4 @@ end Sheaves
 end CategoryTheory.OverShriek
 
 end
+end Stacks

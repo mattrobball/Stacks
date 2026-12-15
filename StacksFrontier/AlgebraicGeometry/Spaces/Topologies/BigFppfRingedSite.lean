@@ -26,15 +26,17 @@ associated sheaf of rings, and the category of sheaves of `𝒪_X`-modules on it
 * [Stacks Project, Tag 0DBW](https://stacks.math.columbia.edu/tag/0DBW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u m
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S)
 
 /-- The big fppf site of an algebraic space `X` of the site, together with its sheaf of global
 regular functions, as a ringed site. -/
@@ -67,3 +69,4 @@ abbrev BigFppfModules (X : T.Spaces) := SheafOfModules.{m} (bigFppfRingSheaf T X
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

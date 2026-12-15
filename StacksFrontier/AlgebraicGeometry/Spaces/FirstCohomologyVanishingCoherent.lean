@@ -127,12 +127,13 @@ missing, and the second of them is missing from the development entirely.
 * [Stacks Project, Tag 07V6](https://stacks.math.columbia.edu/tag/07V6)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.SiteModules
 
 attribute [local instance] HasDerivedCategory.standard
@@ -142,8 +143,9 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- Vanishing of the first cohomology of a single `𝒪_X`-module, read at the module universe of
@@ -164,7 +166,7 @@ is the pointwise vanishing `AlgebraicGeometry.Space.FirstCohomologyVanishes` qua
 quasi-coherent modules. -/
 theorem firstCohomologyVanishingAtRingUniverse_iff :
     FirstCohomologyVanishingAtRingUniverse B S hS X ↔
-      ∀ M : Modules.{u, u} B S hS X.obj X.property, M.IsQuasicoherentOnSite →
+      ∀ M : Modules.{u, u} B S hS X.obj X.property, (SheafOfModules.IsQuasicoherentOnSite M) →
         FirstCohomologyVanishes B S hS X M :=
   Iff.rfl
 
@@ -214,7 +216,7 @@ theorem isZero_firstCohomology_of_isCoherent_of_hasGenericSubsheaves
     set Φ := (globalSectionsFunctor.{u + 1, u, u, u}
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS X.obj X.property).O)).rightDerived 1 with hΦ
-    exact IsZero.of_retract h
+    exact CategoryTheory.Limits.IsZero.of_retract h
       { i := Φ.map (biproduct.ι (fun _ : Fin r => G) ⟨0, hr⟩)
         r := Φ.map (biproduct.π (fun _ : Fin r => G) ⟨0, hr⟩)
         retract := by rw [← Φ.map_comp, biproduct.ι_π_self, Φ.map_id] }
@@ -224,3 +226,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

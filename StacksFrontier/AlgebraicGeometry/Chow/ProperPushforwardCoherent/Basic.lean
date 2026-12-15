@@ -59,7 +59,7 @@ private theorem relativeDimension_image_le {C : ChowSituation.{u}} {sX : X ⟶ C
 delta-dimension `k` as well, when the support of `F` has delta-dimension at most `k`. -/
 theorem relativeDimension_eq_of_mem_supp_of_mem_fibre (C : ChowSituation.{u}) (sX : X ⟶ C.S)
     [LocallyOfFiniteType sX] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (hf : f ≫ sY = sX) (F : X.Modules) [F.IsCoherent] {k : ℤ}
+    [LocallyOfFiniteType f] (hf : f ≫ sY = sX) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] {k : ℤ}
     (hFk : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ sX) ≤ (k : EInt)) {y : Y}
     (hy : relativeDimension C.dimensionFunction sY y = k) {x : X} (hxy : f x = y)
     (hx : x ∈ SheafOfModules.supp F) :
@@ -73,7 +73,7 @@ theorem relativeDimension_eq_of_mem_supp_of_mem_fibre (C : ChowSituation.{u}) (s
 delta-dimension `k` and the support of `F` has delta-dimension at most `k`. -/
 theorem finite_supportFibre (C : ChowSituation.{u}) (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
     (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (f : X ⟶ Y) [IsProper f] (hf : f ≫ sY = sX)
-    (F : X.Modules) [F.IsCoherent] {k : ℤ}
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] {k : ℤ}
     (hFk : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ sX) ≤ (k : EInt)) (y : Y)
     (hy : relativeDimension C.dimensionFunction sY y = k) :
     {x : X | f x = y ∧ x ∈ SheafOfModules.supp F}.Finite := by
@@ -108,8 +108,8 @@ theorem finite_supportFibre (C : ChowSituation.{u}) (sX : X ⟶ C.S) [LocallyOfF
 `F`. -/
 theorem schemeDeltaDimension_reducedSupport_pushforward_le (C : ChowSituation.{u})
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
-    (f : X ⟶ Y) [IsProper f] (hf : f ≫ sY = sX) (F : X.Modules) [F.IsCoherent]
-    [((Scheme.Modules.pushforward f).obj F).IsCoherent] {k : ℤ}
+    (f : X ⟶ Y) [IsProper f] (hf : f ≫ sY = sX) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F))] {k : ℤ}
     (hFk : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ sX) ≤ (k : EInt)) :
     schemeDeltaDimension C
         ((reducedSupport ((Scheme.Modules.pushforward f).obj F)).subschemeι ≫ sY)
@@ -128,8 +128,8 @@ the fibre of the support of the multiplicities of `F`, each weighted by the degr
 residue-field extension of `f` at the point. -/
 theorem sheafMultiplicity_pushforward_eq_finsum (C : ChowSituation.{u}) (sX : X ⟶ C.S)
     [LocallyOfFiniteType sX] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (f : X ⟶ Y) [IsProper f]
-    (hf : f ≫ sY = sX) (F : X.Modules) [F.IsCoherent]
-    [((Scheme.Modules.pushforward f).obj F).IsCoherent] {k : ℤ}
+    (hf : f ≫ sY = sX) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F))] {k : ℤ}
     (hFk : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ sX) ≤ (k : EInt)) (y : Y)
     (hy : relativeDimension C.dimensionFunction sY y = k) :
     sheafMultiplicity ((Scheme.Modules.pushforward f).obj F) y =
@@ -197,8 +197,8 @@ cycle of the direct image: `f_* [F]_k = [f_* F]_k`. -/
 @[stacks 02R6 "part (2)"]
 theorem properPushforward_cycleAssociatedToCoherentSheaf (C : ChowSituation.{u}) (sX : X ⟶ C.S)
     [LocallyOfFiniteType sX] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (f : X ⟶ Y) [IsProper f]
-    (hf : f ≫ sY = sX) (F : X.Modules) [F.IsCoherent]
-    [((Scheme.Modules.pushforward f).obj F).IsCoherent] (k : ℤ)
+    (hf : f ≫ sY = sX) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F))] (k : ℤ)
     (hFk : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ sX) ≤ (k : EInt)) :
     properPushforward C sX sY f hf k (cycleAssociatedToCoherentSheaf C sX F k hFk) =
       cycleAssociatedToCoherentSheaf C sY ((Scheme.Modules.pushforward f).obj F) k
@@ -255,8 +255,8 @@ theorem properPushforward_cycleAssociatedToClosedSubscheme (C : ChowSituation.{u
     [LocallyOfFiniteType sY] (f : X ⟶ Y) [IsProper f] (hf : f ≫ sY = sX) (i : Z ⟶ X)
     [IsClosedImmersion i] (k : ℤ) (hZ : schemeDeltaDimension C (i ≫ sX) ≤ (k : EInt)) :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
-    ∀ [((Scheme.Modules.pushforward f).obj
-      ((Scheme.Modules.pushforward i).obj (Ample.unitModule Z))).IsCoherent],
+    ∀ [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj
+      ((Scheme.Modules.pushforward i).obj (Ample.unitModule Z))))],
     properPushforward C sX sY f hf k (cycleAssociatedToClosedSubscheme C sX i k) =
       cycleAssociatedToCoherentSheaf C sY
         ((Scheme.Modules.pushforward f).obj

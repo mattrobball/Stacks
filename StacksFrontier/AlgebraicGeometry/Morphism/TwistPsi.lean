@@ -199,7 +199,7 @@ open Stacks.AlgebraicGeometry.RelativeProjInvertibleMorphism.GradedPowerMap (psi
 open Stacks.AlgebraicGeometry.ProjShared (mapDomain)
 open Stacks.AlgebraicGeometry.ProjTwistChain (mapHom)
 open Stacks.AlgebraicGeometry.ProjTwistCompare (twistMap projMapData)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf degreeSection)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf degreeSection)
 
 variable {S : Scheme.{u}}
 

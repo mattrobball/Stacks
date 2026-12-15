@@ -43,38 +43,40 @@ neighbourhood disjoint from `E` is expressed by `Eᶜ ∈ 𝓝 ξ`.
 * [Stacks Project, Tag 0AAW](https://stacks.math.columbia.edu/tag/0AAW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Topology TopologicalSpace
+open _root_.Topology TopologicalSpace
 open scoped Set.Notation
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An affine open of a scheme is a spectral space: it is quasi-compact, quasi-separated,
 sober and prespectral, each inherited from the affine scheme it carries. -/
-public theorem spectralSpace_affineOpen {X : Scheme.{u}} (U : X.affineOpens) :
+public theorem spectralSpace_affineOpen {X : AlgebraicGeometry.Scheme.{u}} (U : X.affineOpens) :
     SpectralSpace (U.val : Set X) :=
-  let : IsAffine (U : Scheme) := U.property
+  let : AlgebraicGeometry.IsAffine (U : AlgebraicGeometry.Scheme) := U.property
   { toT0Space := (U : X.Opens).is_open'.isOpenEmbedding_subtypeVal.isEmbedding.t0Space
     toCompactSpace := isCompact_iff_compactSpace.mp U.property.isCompact
     toQuasiSober := (U : X.Opens).is_open'.isOpenEmbedding_subtypeVal.quasiSober
-    toQuasiSeparatedSpace := AlgebraicGeometry.quasiSeparatedSpace_of_isAffine (U : Scheme)
+    toQuasiSeparatedSpace := AlgebraicGeometry.quasiSeparatedSpace_of_isAffine (U : AlgebraicGeometry.Scheme)
     toPrespectralSpace := (U : X.Opens).is_open'.isOpenEmbedding_subtypeVal.prespectralSpace }
 
 /-- A subset of a scheme is locally constructible if and only if
 its restriction to every affine open subscheme is constructible. -/
 @[stacks 054C, sga "3 VIB 3.7" "(iii), special case"]
 public theorem isLocallyConstructible_iff_forall_affineOpens
-    {X : Scheme.{u}} (E : Set X) :
+    {X : AlgebraicGeometry.Scheme.{u}} (E : Set X) :
     Topology.IsLocallyConstructible E ↔
       ∀ U : X.affineOpens, Topology.IsConstructible ((U.val : Set X) ↓∩ E) := by
   rw [Topology.IsLocallyConstructible.iff_of_isOpenCover
-    (U := fun U : X.affineOpens ↦ U) (by exact iSup_affineOpens_eq_top X)]
+    (U := fun U : X.affineOpens ↦ U) (by exact AlgebraicGeometry.iSup_affineOpens_eq_top X)]
   refine ⟨fun h i ↦ ?_, fun h i ↦ (h i).isLocallyConstructible⟩
   have := Topology.IsOpenEmbedding.prespectralSpace i.val.is_open'.isOpenEmbedding_subtypeVal
-  have : QuasiSeparatedSpace (i.val : Set X) := @quasiSeparatedSpace_of_isAffine _ i.property
+  have : QuasiSeparatedSpace (i.val : Set X) := @AlgebraicGeometry.quasiSeparatedSpace_of_isAffine _ i.property
   have := isCompact_iff_compactSpace.mp i.property.isCompact
   exact (h i).isConstructible
 
@@ -89,11 +91,11 @@ private lemma eq_of_specializes_genericPoint {X : Type*} [TopologicalSpace X]
 locally constructible subset has an open neighbourhood disjoint from that subset. -/
 @[stacks 0AAW "neighborhood_disjoint"]
 public theorem compl_mem_nhds_of_isLocallyConstructible_of_mem_genericPoints
-    {X : Scheme.{u}} {E : Set X} {ξ : X} (hE : IsLocallyConstructible E)
+    {X : AlgebraicGeometry.Scheme.{u}} {E : Set X} {ξ : X} (hE : IsLocallyConstructible E)
     (hξ : ξ ∈ genericPoints X) (hξE : ξ ∉ E) :
     Eᶜ ∈ 𝓝 ξ := by
   obtain ⟨U, hξU⟩ := TopologicalSpace.Opens.mem_iSup.mp
-    ((iSup_affineOpens_eq_top X).ge (Set.mem_univ ξ))
+    ((AlgebraicGeometry.iSup_affineOpens_eq_top X).ge (Set.mem_univ ξ))
   let : SpectralSpace (U.val : Set X) := spectralSpace_affineOpen U
   let F : Set (U.val : Set X) := (Subtype.val : ↥(U.val : Set X) → X) ⁻¹' E
   have hEc : IsConstructible F :=
@@ -122,7 +124,7 @@ public theorem compl_mem_nhds_of_isLocallyConstructible_of_mem_genericPoints
 contains an open neighbourhood of that point. -/
 @[stacks 0AAW "neighborhood_contained"]
 public theorem mem_nhds_of_isLocallyConstructible_of_mem_genericPoints
-    {X : Scheme.{u}} {E : Set X} {ξ : X} (hE : IsLocallyConstructible E)
+    {X : AlgebraicGeometry.Scheme.{u}} {E : Set X} {ξ : X} (hE : IsLocallyConstructible E)
     (hξ : ξ ∈ genericPoints X) (hξE : ξ ∈ E) :
     E ∈ 𝓝 ξ := by
   simpa only [compl_compl] using
@@ -135,9 +137,10 @@ public theorem mem_nhds_of_isLocallyConstructible_of_mem_genericPoints
 quasi-separated scheme is a spectral space: it is sober and quasi-compact, the quasi-compact
 opens form a basis, and any two of them meet in a quasi-compact open. -/
 @[stacks 094L, sga "4 IV 4.2.1" "special case"]
-public instance spectralSpace_of_compactSpace_of_quasiSeparatedSpace (X : Scheme.{u})
+public instance spectralSpace_of_compactSpace_of_quasiSeparatedSpace (X : AlgebraicGeometry.Scheme.{u})
     [CompactSpace X] [QuasiSeparatedSpace X] : SpectralSpace X where
 
 end AlgebraicGeometry
 
 end
+end Stacks

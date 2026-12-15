@@ -39,10 +39,11 @@ commutes with the sign operator `DifferentialGradedModule.absKoszulSign` as well
   [Tag 065W](https://stacks.math.columbia.edu/tag/065W) the signed tensor differential.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped TensorProduct DirectSum
+open _root_.CategoryTheory
+open scoped TensorProduct _root_.DirectSum
 
 universe u
 
@@ -167,3 +168,4 @@ theorem absoluteTensorLeftFunctor_map {L L' : DifferentialGradedModule.{u, u, u}
 end DifferentialGradedModule
 
 end
+end Stacks

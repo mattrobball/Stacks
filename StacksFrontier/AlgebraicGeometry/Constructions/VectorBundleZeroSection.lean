@@ -113,62 +113,62 @@ of rings onto the structure sheaf of the base: the degree-zero component, which 
 homomorphism because the negative pieces of `Sym(ℰ)` vanish and degree zero is free of rank one
 on the algebra unit. It is `Stacks.RelativeSpec.ungradedCommAugmentation` with commutativity
 forgotten. -/
-def symmetricAlgebraTotalAugmentation :
-    (symmetricAlgebra S E).toPresheafGradedAlgebra.totalPresheaf ⟶ S.ringCatSheaf.obj :=
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraTotalAugmentation :
+    (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra S E).toPresheafGradedAlgebra.totalPresheaf ⟶ S.ringCatSheaf.obj :=
   Functor.whiskerRight
-    (Stacks.RelativeSpec.ungradedCommAugmentation (symmetricAlgebra S E)
-      (symmetricAlgebra_mul_comm S E) (symmetricAlgebraPieceZeroIso S E)
-      (symmetricAlgebraPieceZeroIso_hom_one S E) (isZero_symmetricAlgebra_piece S E))
+    (Stacks.RelativeSpec.ungradedCommAugmentation (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra S E)
+      (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm S E) (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraPieceZeroIso S E)
+      (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraPieceZeroIso_hom_one S E) (Stacks.AlgebraicGeometry.Scheme.Modules.isZero_symmetricAlgebra_piece S E))
     (forget₂ CommRingCat.{u} RingCat.{u})
 
 /-- The augmentation of `Sym(ℰ)` retracts the structure map `r ↦ r • 1` of the presheaf of direct
 sums: `Stacks.RelativeSpec.ungradedCommStructureMap_comp_ungradedCommAugmentation` with
 commutativity forgotten. -/
-lemma structureHom_comp_symmetricAlgebraTotalAugmentation :
-    (symmetricAlgebra S E).toPresheafGradedAlgebra.structureHom ≫
-        symmetricAlgebraTotalAugmentation S E = 𝟙 S.ringCatSheaf.obj :=
+lemma _root_.Stacks.AlgebraicGeometry.Scheme.Modules.structureHom_comp_symmetricAlgebraTotalAugmentation :
+    (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra S E).toPresheafGradedAlgebra.structureHom ≫
+        Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraTotalAugmentation S E = 𝟙 S.ringCatSheaf.obj :=
   congrArg (fun φ => Functor.whiskerRight φ (forget₂ CommRingCat.{u} RingCat.{u}))
     (Stacks.RelativeSpec.ungradedCommStructureMap_comp_ungradedCommAugmentation
-      (symmetricAlgebra S E) (symmetricAlgebra_mul_comm S E) (symmetricAlgebraPieceZeroIso S E)
-      (symmetricAlgebraPieceZeroIso_hom_one S E) (isZero_symmetricAlgebra_piece S E))
+      (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra S E) (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm S E) (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraPieceZeroIso S E)
+      (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraPieceZeroIso_hom_one S E) (Stacks.AlgebraicGeometry.Scheme.Modules.isZero_symmetricAlgebra_piece S E))
 
 /-- **The augmentation `Sym(ℰ) ⟶ 𝒪_S`, as a morphism of sheaves of rings.** -/
-def symmetricAlgebraRingAugmentation :
-    (symmetricAlgebra S E).ungradedSheaf ⟶ S.ringCatSheaf :=
-  Stacks.GradedAlgebra.totalSheafLift _ _ S.ringCatSheaf (symmetricAlgebraTotalAugmentation S E)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraRingAugmentation :
+    (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra S E).ungradedSheaf ⟶ S.ringCatSheaf :=
+  Stacks.GradedAlgebra.totalSheafLift _ _ S.ringCatSheaf (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraTotalAugmentation S E)
 
 /-- The augmentation `Sym(ℰ) ⟶ 𝒪_S` retracts the structure morphism of the ungraded realization
 of `Sym(ℰ)`, as morphisms of presheaves of rings. -/
-lemma structureSheafHom_comp_symmetricAlgebraRingAugmentation :
-    (symmetricAlgebra S E).toPresheafGradedAlgebra.structureSheafHom
+lemma _root_.Stacks.AlgebraicGeometry.Scheme.Modules.structureSheafHom_comp_symmetricAlgebraRingAugmentation :
+    (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra S E).toPresheafGradedAlgebra.structureSheafHom
           (Opens.grothendieckTopology (S : TopCat)) ≫
-        (symmetricAlgebraRingAugmentation S E).hom = 𝟙 S.ringCatSheaf.obj := by
-  change (symmetricAlgebra S E).toPresheafGradedAlgebra.structureHom ≫
-      (symmetricAlgebra S E).toPresheafGradedAlgebra.toTotalSheaf
+        (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraRingAugmentation S E).hom = 𝟙 S.ringCatSheaf.obj := by
+  change (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra S E).toPresheafGradedAlgebra.structureHom ≫
+      (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra S E).toPresheafGradedAlgebra.toTotalSheaf
           (Opens.grothendieckTopology (S : TopCat)) ≫
-        (symmetricAlgebraRingAugmentation S E).hom = _
-  exact (congrArg (fun k => (symmetricAlgebra S E).toPresheafGradedAlgebra.structureHom ≫ k)
+        (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraRingAugmentation S E).hom = _
+  exact (congrArg (fun k => (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra S E).toPresheafGradedAlgebra.structureHom ≫ k)
       (Stacks.GradedAlgebra.toTotalSheaf_totalSheafLift
-        (symmetricAlgebra S E).toPresheafGradedAlgebra _ S.ringCatSheaf
-        (symmetricAlgebraTotalAugmentation S E))).trans
-    (structureHom_comp_symmetricAlgebraTotalAugmentation S E)
+        (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebra S E).toPresheafGradedAlgebra _ S.ringCatSheaf
+        (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraTotalAugmentation S E))).trans
+    (Stacks.AlgebraicGeometry.Scheme.Modules.structureHom_comp_symmetricAlgebraTotalAugmentation S E)
 
 /-- **The augmentation `Sym(ℰ) ⟶ 𝒪_S`**, in the shape
 `Stacks.RelativeSpec.retractionSection` consumes: a morphism of the presheaves of commutative
 rings underlying the algebra sheaf of `𝐕(ℰ)` and the structure sheaf of the base. -/
-def symmetricAlgebraSheafAugmentation :
-    (symmetricAlgebraSheaf S E).right.obj ⟶ S.presheaf :=
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafAugmentation :
+    (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf S E).right.obj ⟶ S.presheaf :=
   Stacks.CommRingSheaf.presheafHomOut _ S.presheaf
-    (symmetricAlgebraRingAugmentation S E).hom
+    (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraRingAugmentation S E).hom
 
 /-- **The augmentation `Sym(ℰ) ⟶ 𝒪_S` retracts the structure morphism `𝒪_S ⟶ Sym(ℰ)`** of the
 algebra sheaf of `𝐕(ℰ)`. -/
-lemma hom_comp_symmetricAlgebraSheafAugmentation :
-    (symmetricAlgebraSheaf S E).hom.hom ≫ symmetricAlgebraSheafAugmentation S E =
+lemma _root_.Stacks.AlgebraicGeometry.Scheme.Modules.hom_comp_symmetricAlgebraSheafAugmentation :
+    (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf S E).hom.hom ≫ Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafAugmentation S E =
       𝟙 S.presheaf := by
   refine NatTrans.ext (funext fun W => CommRingCat.hom_ext (RingHom.ext fun r => ?_))
   have h := NatTrans.congr_app
-    (structureSheafHom_comp_symmetricAlgebraRingAugmentation S E) W
+    (Stacks.AlgebraicGeometry.Scheme.Modules.structureSheafHom_comp_symmetricAlgebraRingAugmentation S E) W
   exact congrArg (fun φ => RingCat.Hom.hom φ r) h
 
 section
@@ -177,53 +177,53 @@ variable [E.IsQuasicoherent]
 
 /-- The relative-spectrum situation whose relative spectrum is `𝐕(ℰ)`: the base `S` with the
 quasi-coherent algebra sheaf `Sym(ℰ)`. -/
-def vectorBundleSituation : Stacks.RelativeSpec.RelativeSpecSituation.{u} where
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleSituation : Stacks.RelativeSpec.RelativeSpecSituation.{u} where
   base := S
-  algebra := symmetricAlgebraSheaf S E
+  algebra := Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf S E
 
 /-- **The zero section `S ⟶ 𝐕(ℰ)` of the vector bundle of a quasi-coherent module**: the section
 of the projection cut out by the augmentation `Sym(ℰ) ⟶ 𝒪_S`.
 
 `ℰ` is quasi-coherent and nothing more, and `S` is an arbitrary scheme. -/
 @[ega "II 1.7.9", sga "6 IX 1.6"]
-def vectorBundleZeroSection : S ⟶ vectorBundle S E :=
-  Stacks.RelativeSpec.retractionSection (vectorBundleSituation S E)
-    (symmetricAlgebraSheafAugmentation S E)
-    (hom_comp_symmetricAlgebraSheafAugmentation S E)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleZeroSection : S ⟶ Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundle S E :=
+  Stacks.RelativeSpec.retractionSection (Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleSituation S E)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafAugmentation S E)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.hom_comp_symmetricAlgebraSheafAugmentation S E)
 
 /-- **The zero section splits the projection `𝐕(ℰ) ⟶ S`.** -/
 @[ega "II 1.7.9" "partial", sga "6 IX 1.6" "partial"]
-theorem vectorBundleZeroSection_comp_vectorBundleToBase :
-    vectorBundleZeroSection S E ≫ vectorBundleToBase S E = 𝟙 S :=
-  Stacks.RelativeSpec.retractionSection_comp_toBase (vectorBundleSituation S E)
-    (symmetricAlgebraSheafAugmentation S E)
-    (hom_comp_symmetricAlgebraSheafAugmentation S E)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleZeroSection_comp_vectorBundleToBase :
+    Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleZeroSection S E ≫ Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleToBase S E = 𝟙 S :=
+  Stacks.RelativeSpec.retractionSection_comp_toBase (Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleSituation S E)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafAugmentation S E)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.hom_comp_symmetricAlgebraSheafAugmentation S E)
 
 /-- **The zero section of `𝐕(ℰ)` is a closed immersion**, being a section of an affine, hence
 separated, morphism. -/
-instance isClosedImmersion_vectorBundleZeroSection :
-    IsClosedImmersion (vectorBundleZeroSection S E) :=
-  Stacks.RelativeSpec.isClosedImmersion_retractionSection (vectorBundleSituation S E)
-    (symmetricAlgebraSheafAugmentation S E)
-    (hom_comp_symmetricAlgebraSheafAugmentation S E)
+instance _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isClosedImmersion_vectorBundleZeroSection :
+    IsClosedImmersion (Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleZeroSection S E) :=
+  Stacks.RelativeSpec.isClosedImmersion_retractionSection (Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleSituation S E)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafAugmentation S E)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.hom_comp_symmetricAlgebraSheafAugmentation S E)
 
 /-- **Over an affine open `U` of the base the zero section of `𝐕(ℰ)` is the spectrum of the
 augmentation of `Sym(ℰ)` on sections over `U`**, read in the chart of `U`. -/
-theorem ι_vectorBundleZeroSection (U : S.affineOpens) :
-    U.val.ι ≫ vectorBundleZeroSection S E =
-      U.val.toSpecΓ ≫ Spec.map ((symmetricAlgebraSheafAugmentation S E).app (op U.val)) ≫
-        (Stacks.RelativeSpec.gluedSpectrum (vectorBundleSituation S E)).chart U :=
-  Stacks.RelativeSpec.ι_retractionSection (vectorBundleSituation S E)
-    (symmetricAlgebraSheafAugmentation S E)
-    (hom_comp_symmetricAlgebraSheafAugmentation S E) U
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.ι_vectorBundleZeroSection (U : S.affineOpens) :
+    U.val.ι ≫ Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleZeroSection S E =
+      U.val.toSpecΓ ≫ Spec.map ((Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafAugmentation S E).app (op U.val)) ≫
+        (Stacks.RelativeSpec.gluedSpectrum (Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleSituation S E)).chart U :=
+  Stacks.RelativeSpec.ι_retractionSection (Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleSituation S E)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafAugmentation S E)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.hom_comp_symmetricAlgebraSheafAugmentation S E) U
 
 /-- **The open complement of the zero section of `𝐕(ℰ)`**: the vector bundle with its zero
 section deleted. -/
 @[sga "3 XIX 4.3" "more general"]
-def vectorBundleZeroSectionComplement : (vectorBundle S E).Opens :=
-  Stacks.RelativeSpec.retractionComplement (vectorBundleSituation S E)
-    (symmetricAlgebraSheafAugmentation S E)
-    (hom_comp_symmetricAlgebraSheafAugmentation S E)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleZeroSectionComplement : (Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundle S E).Opens :=
+  Stacks.RelativeSpec.retractionComplement (Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleSituation S E)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafAugmentation S E)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.hom_comp_symmetricAlgebraSheafAugmentation S E)
 
 end
 

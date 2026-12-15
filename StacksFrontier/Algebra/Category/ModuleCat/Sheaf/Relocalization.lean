@@ -55,11 +55,13 @@ and both are `noncomputable` because `CategoryTheory.Sheaf.createsLimitsOfShape`
 * [Stacks Project, Tag 04J4](https://stacks.math.columbia.edu/tag/04J4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe w w' v u v' u'
 
@@ -94,3 +96,4 @@ noncomputable instance preservesFiniteLimits_sheafPushforwardContinuous [HasFini
 end CategoryTheory.Functor
 
 end
+end Stacks

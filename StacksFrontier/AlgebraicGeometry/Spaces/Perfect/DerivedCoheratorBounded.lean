@@ -47,6 +47,7 @@ over `X` and every `i ∉ [a, b]`, the cohomology sheaves of `DQ_X(K)` vanish ou
 * [Stacks Project, Tag 08F4](https://stacks.math.columbia.edu/tag/08F4)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.isTriangulated_derivedCategoryB_isQuasicoherentOnSite
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
@@ -56,14 +57,15 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] HasDerivedCategory.standard isGrothendieckAbelian_modules
   enoughInjectives_modules
@@ -78,12 +80,12 @@ variable (Y : AlgebraicSpaces B S hS) (V : SmallEtale B S hS Y.obj)
 modules. -/
 theorem isZero_rightDerivedPlus_chartSectionsAb_of_isAffineChart
     (hV : IsAffineChart B S hS Y.obj V) (M : Modules.{u, u} B S hS Y.obj Y.property)
-    (hM : M.IsQuasicoherentOnSite) (p : ℤ) (hp : (1 : ℕ) ≤ p) :
-    IsZero (((chartSectionsAb B S hS Y V).rightDerivedPlus p).obj M) := by
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (p : ℤ) (hp : (1 : ℕ) ≤ p) :
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (chartSectionsAb B S hS Y V) p)).obj M) := by
   obtain ⟨k, rfl⟩ : ∃ k : ℕ, p = k := ⟨p.toNat, by omega⟩
   refine (Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff _ rfl M).2 ?_
   refine IsZero.of_iso ?_ ((Stacks.Cohomology.ColimitsOfCohomology.rightDerivedCompExactIso
-    (SheafOfModules.evaluation (ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O) (op V))
+    (_root_.SheafOfModules.evaluation (ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O) (op V))
     (forget₂ (ModuleCat.{u} _) AddCommGrpCat.{u}) k).app M)
   exact (forget₂ (ModuleCat.{u} _) AddCommGrpCat.{u}).map_isZero
     (isZero_rightDerived_evaluation_of_isQuasicoherentOnSite B S hS Y.obj Y.property V hV M hM k
@@ -101,8 +103,8 @@ variable (RF : DerivedCategory (Modules.{u, u} B S hS Y.obj Y.property) ⥤ Deri
 `i`. -/
 def homologyRightDerivedChartSectionsIso (hV : IsAffineChart B S hS Y.obj V)
     (E : DerivedCategory (Modules.{u, u} B S hS Y.obj Y.property))
-    (hcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS Y.obj Y.property) i).obj E).IsQuasicoherentOnSite) (i : ℤ) :
+    (hcoh : ∀ i : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS Y.obj Y.property) i).obj E))) (i : ℤ) :
     (DerivedCategory.homologyFunctor AddCommGrpCat.{u} i).obj (RF.obj E) ≅
       (chartSectionsAb B S hS Y V).obj
         ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS Y.obj Y.property) i).obj E) := by
@@ -151,7 +153,7 @@ theorem hasRightDerivedFunctor_chartSectionsAb :
     ((chartSectionsAb B S hS Y V).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh).HasRightDerivedFunctor
       (HomotopyCategory.quasiIso (Modules.{u, u} B S hS Y.obj Y.property) (ComplexShape.up ℤ)) :=
-  have := (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  have := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       u + 1, u + 1, u + 1, u + 1, u + 1, u + 1}
     ((chartSectionsAb B S hS Y V).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
     (exists_quasiIso_isKInjective_modules B S hS Y.obj Y.property)).1
@@ -161,9 +163,9 @@ theorem hasRightDerivedFunctor_chartSectionsAb :
 `H^i(Γ(V, J^•)) ≅ Γ(V, H^i(J))`. -/
 def homologyChartSectionsIsoOfIsKInjective (hV : IsAffineChart B S hS Y.obj V)
     (J : CochainComplex (Modules.{u, u} B S hS Y.obj Y.property) ℤ) (hJ : J.IsKInjective)
-    (hcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
+    (hcoh : ∀ i : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
       (Modules.{u, u} B S hS Y.obj Y.property) i).obj
-          (DerivedCategory.Q.obj J)).IsQuasicoherentOnSite)
+          (DerivedCategory.Q.obj J))))
     (i : ℤ) :
     ((((chartSectionsAb B S hS Y V).mapHomologicalComplex (ComplexShape.up ℤ)).obj J).homology
         i) ≅
@@ -199,7 +201,7 @@ end ChartSections
 /-- **A quasi-coherent module with no sections over an affine terminal chart is zero.** -/
 theorem isZero_of_isZero_chartSectionsAb_of_isTerminal (Y : AlgebraicSpaces B S hS)
     {T : SmallEtale B S hS Y.obj} (hT : IsTerminal T) (hTa : IsAffineChart B S hS Y.obj T)
-    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (h : IsZero ((chartSectionsAb B S hS Y T).obj M)) : IsZero M := by
   have hT0 : Subsingleton (M.val.obj (op T)) := AddCommGrpCat.subsingleton_of_isZero h
   have hcart := isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS Y.obj Y.property M hM
@@ -220,7 +222,7 @@ theorem isZero_of_isZero_chartSectionsAb_of_isTerminal (Y : AlgebraicSpaces B S 
       (ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O)).map_injective
     ?_
   rw [Functor.map_zero]
-  refine Sheaf.hom_eq_zero_of_isCoveringFamily _ (isCoveringFamily_isAffineChart B S hS Y)
+  refine CategoryTheory.Sheaf.hom_eq_zero_of_isCoveringFamily _ (isCoveringFamily_isAffineChart B S hS Y)
     fun W hWa => ?_
   ext x
   exact (hW W hWa).elim _ _
@@ -340,9 +342,9 @@ theorem isZero_homology_coherator_obj_of_isTerminal (Y : AlgebraicSpaces B S hS)
     CategoryTheory.PushforwardMayerVietoris.exists_isKInjective_representative_of_universe
     (exists_quasiIso_isKInjective_modules B S hS Y.obj Y.property)
     ((qcohDerivedCategoryB B S hS Y).ι.obj (DQ.obj L))
-  have hcohJ : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
+  have hcohJ : ∀ i : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
       (Modules.{u, u} B S hS Y.obj Y.property) i).obj
-          (DerivedCategory.Q.obj J)).IsQuasicoherentOnSite :=
+          (DerivedCategory.Q.obj J))) :=
     fun i => PA.prop_of_iso ((DerivedCategory.homologyFunctor _ i).mapIso eJ.symm)
       ((DQ.obj L).property i)
   have hO : qcohDerivedCategoryB B S hS Y
@@ -352,7 +354,7 @@ theorem isZero_homology_coherator_obj_of_isTerminal (Y : AlgebraicSpaces B S hS)
     · subst hk
       exact PA.prop_of_iso
         ((DerivedCategory.singleFunctorCompHomologyFunctorIso _ k).app O).symm
-        (SheafOfModules.isQuasicoherentOnSite_unit _)
+        (Root.SheafOfModules.isQuasicoherentOnSite_unit _)
     · rcases lt_or_gt_of_ne hk with hk | hk
       · exact PA.prop_of_isZero
           (((DerivedCategory.singleFunctor (Modules.{u, u} B S hS Y.obj Y.property) n).obj
@@ -678,7 +680,7 @@ theorem isGE_isLE_coherator_derivedPushforward_restrictPush {X Y W : AlgebraicSp
   let eK := DerivedCategory.Q.objObjPreimageIso K
   let e₂ : Fj.mapDerivedCategory.obj (Fw.mapDerivedCategory.obj K) ≅
       Fjw.mapDerivedCategory.obj K :=
-    ((Functor.mapDerivedCategoryComp Fw Fj).app K).symm ≪≫
+    ((CategoryTheory.Functor.mapDerivedCategoryComp Fw Fj).app K).symm ≪≫
       (Fw ⋙ Fj).mapDerivedCategory.mapIso eK.symm ≪≫
       (Fw ⋙ Fj).mapDerivedCategoryFactors.app K₀ ≪≫
       DerivedCategory.Q.mapIso ((NatIso.mapHomologicalComplex
@@ -854,3 +856,4 @@ theorem exists_isZero_homology_coherator_obj (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

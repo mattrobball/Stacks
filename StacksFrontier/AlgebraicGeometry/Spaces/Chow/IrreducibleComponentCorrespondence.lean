@@ -46,13 +46,15 @@ to those subsets which are irreducible components, as in Stacks 0EDV.
 * [Stacks Project, Tag 0ENF](https://stacks.math.columbia.edu/tag/0ENF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -179,3 +181,4 @@ theorem existsUnique_isIrreducibleComponent_isGenericPointOf (hf : D.IsGood f)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

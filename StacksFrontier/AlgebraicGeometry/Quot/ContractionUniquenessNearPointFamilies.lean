@@ -28,17 +28,19 @@ the conclusion is stated with `AlgebraicGeometry.AlgebraicSpaces.fiberProduct` a
 * [Stacks Project, Tag 0E89](https://stacks.math.columbia.edu/tag/0E89)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The base change of `c` over `Z` along `h`, as a morphism of presheaves, is the morphism of
 fibre products induced by `c`. -/
@@ -83,7 +85,7 @@ theorem curveFamilyConditions_toBase_comp_eqToHom (Y : CurveFamily B hZ)
 integers. -/
 def pointFieldObjectIso (Q : BigFppfOver B integerBase hZ) (s : Q.left.obj) :
     Space.pointFieldObject Q s ≅ (residueFieldValuedPoint B hZ Q s).siteObject :=
-  Over.isoMk (Iso.refl _) (ObjectProperty.hom_ext _ (specULiftZIsTerminal.hom_ext _ _))
+  Over.isoMk (Iso.refl _) (ObjectProperty.hom_ext _ (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _))
 
 /-- The residue field point of `s` is `Space.pointFieldMap` through `pointFieldObjectIso`. -/
 theorem pointFieldObjectIso_hom_value (Q : BigFppfOver B integerBase hZ) (s : Q.left.obj) :
@@ -158,11 +160,11 @@ theorem exists_iso_near_point_of_isPullback_fibres (Q : BigFppfOver B integerBas
     (hqa₁ : qX ≫ c₁ = yoneda.map a₁ ≫ q₁) (hqa₂ : qX ≫ c₂ = yoneda.map a₂ ≫ q₂)
     (φ : V₁ ≅ V₂) (hφv : φ.hom ≫ v₂ = v₁) (hφa : a₁ ≫ φ.hom = a₂)
     (h0 : IsIso (SheafOfModules.unitToPushforwardObjUnit ((𝒯).map a₁).toRingCatSheafHom))
-    (hR : IsZero (((Scheme.Modules.pushforward ((𝒯).map a₁)).rightDerived 1).obj
+    (hR : IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward ((𝒯).map a₁)).rightDerived 1).obj
       (SheafOfModules.unit ((𝒯).obj VX).ringCatSheaf))) :
     ∃ (W : BigFppfOver B integerBase hZ) (j : W ⟶ Q),
-      IsOpenImmersion ((𝒯).map j) ∧ s ∈ Set.range ((𝒯).map j) ∧
-      ∃ ψ : pullback g₁ (yoneda.map j) ≅ pullback g₂ (yoneda.map j),
+      AlgebraicGeometry.IsOpenImmersion ((𝒯).map j) ∧ s ∈ Set.range ((𝒯).map j) ∧
+      ∃ ψ : Limits.pullback g₁ (yoneda.map j) ≅ Limits.pullback g₂ (yoneda.map j),
         ψ.hom ≫ pullback.snd g₂ (yoneda.map j) = pullback.snd g₁ (yoneda.map j) ∧
         pullback.map f (yoneda.map j) g₁ (yoneda.map j) c₁ (𝟙 _) (𝟙 _) (by simp [hc₁])
             (by simp) ≫ ψ.hom =
@@ -180,7 +182,7 @@ theorem exists_iso_near_point_of_isPullback_fibres (Q : BigFppfOver B integerBas
     let := HasDerivedCategory.standard ((𝒯).obj VX).Modules
     let := HasDerivedCategory.standard ((𝒯).obj V₁).Modules
     exact (Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff
-      (Scheme.Modules.pushforward ((𝒯).map a₁)) (m := (1 : ℤ)) (n := 1) rfl _).2 hR
+      (AlgebraicGeometry.Scheme.Modules.pushforward ((𝒯).map a₁)) (m := (1 : ℤ)) (n := 1) rfl _).2 hR
   let φ' := s₁.isoPullback.symm ≪≫ yoneda.mapIso φ ≪≫ s₂.isoPullback
   have hφ' : φ'.hom ≫ pullback.snd g₂ (yoneda.map (Space.pointFieldMap Q s)) =
       pullback.snd g₁ (yoneda.map (Space.pointFieldMap Q s)) := by
@@ -230,3 +232,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

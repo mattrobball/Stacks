@@ -60,8 +60,8 @@ compared with the right derived functors of global sections by
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -79,14 +79,14 @@ sheaves of abelian groups, is a right adjoint. Stated pointwise so that instance
 for the quantified instance argument of `AlgebraicGeometry.IsConstructibleAbelianSheaf`, which
 it does not find from Mathlib's general instance directly. -/
 instance isRightAdjoint_sheafPushforwardContinuous_addCommGrpCat_containing (X : Scheme.{u})
-    (S T : (BigEtaleSite.containing X).Scheme) (f : T ⟶ S) :
+    (S T : (AlgebraicGeometry.BigEtaleSite.containing X).Scheme) (f : T ⟶ S) :
     (Functor.sheafPushforwardContinuous
-      (AlgebraicGeometry.smallEtaleBaseChange (BigEtaleSite.containing X) f)
+      (AlgebraicGeometry.smallEtaleBaseChange (AlgebraicGeometry.BigEtaleSite.containing X) f)
       AddCommGrpCat.{max (u + 1) r}
-      (AlgebraicGeometry.SmallEtale.topology (BigEtaleSite.containing X) S.obj S.property)
-      (AlgebraicGeometry.SmallEtale.topology (BigEtaleSite.containing X) T.obj
+      (AlgebraicGeometry.SmallEtale.topology (AlgebraicGeometry.BigEtaleSite.containing X) S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology (AlgebraicGeometry.BigEtaleSite.containing X) T.obj
         T.property)).IsRightAdjoint :=
-  SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, r} (BigEtaleSite.containing X)
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, r} (AlgebraicGeometry.BigEtaleSite.containing X)
     S T f
 
 /-- **Constructible abelian sheaves** (Tag 03RW part (2)) on Mathlib's small étale site: the
@@ -95,10 +95,10 @@ transport of the sheaf to the small étale site of Tag 021B of the canonical big
 `AlgebraicGeometry.IsConstructibleAbelianSheaf`. -/
 abbrev IsConstructibleSmallEtaleAbelianSheaf {X : Scheme.{u}}
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) r}) : Prop :=
-  haveI := SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, r} (BigEtaleSite.containing X)
-  IsConstructibleAbelianSheaf.{u, max (u + 1) r} (BigEtaleSite.containing X)
-    ((BigEtaleSite.containing X).obj X (BigEtaleSite.contains_containing X))
-    ((SmallEtale.sheafEquiv (BigEtaleSite.containing X) X (BigEtaleSite.contains_containing X)
+  haveI := AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, r} (AlgebraicGeometry.BigEtaleSite.containing X)
+  AlgebraicGeometry.IsConstructibleAbelianSheaf.{u, max (u + 1) r} (AlgebraicGeometry.BigEtaleSite.containing X)
+    ((AlgebraicGeometry.BigEtaleSite.containing X).obj X (AlgebraicGeometry.BigEtaleSite.contains_containing X))
+    ((AlgebraicGeometry.SmallEtale.sheafEquiv (AlgebraicGeometry.BigEtaleSite.containing X) X (AlgebraicGeometry.BigEtaleSite.contains_containing X)
       AddCommGrpCat.{max (u + 1) r}).inverse.obj F)
 
 /-- **A finite constant abelian sheaf is constructible.** Transported to the small étale site of
@@ -109,38 +109,38 @@ theorem isConstructibleEtaleAbelianSheaf_constantSheaf (X : Scheme.{u})
     (A : AddCommGrpCat.{max (u + 1) r}) [Finite A] :
     IsConstructibleSmallEtaleAbelianSheaf.{u, r}
       ((constantSheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) r}).obj A) := by
-  let B := BigEtaleSite.containing X
-  let hX := BigEtaleSite.contains_containing X
-  let J := SmallEtale.topology B X hX
+  let B := AlgebraicGeometry.BigEtaleSite.containing X
+  let hX := AlgebraicGeometry.BigEtaleSite.contains_containing X
+  let J := AlgebraicGeometry.SmallEtale.topology B X hX
   have : HasSheafify J AddCommGrpCat.{max (u + 1) r} :=
     Stacks.SheafOfModules.coefficientSheafification.{u + 1, u, max (u + 1) r} J
-  have := SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, r} B
-  have : ∀ U : SmallEtale B X hX, HasWeakSheafify (J.over U) AddCommGrpCat.{max (u + 1) r} :=
+  have := AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, r} B
+  have : ∀ U : AlgebraicGeometry.SmallEtale B X hX, HasWeakSheafify (J.over U) AddCommGrpCat.{max (u + 1) r} :=
     fun U =>
       have := Stacks.SheafOfModules.coefficientSheafification.{u + 1, u, max (u + 1) r} (J.over U)
       inferInstance
   have hlim : ∀ T : (X.Etale)ᵒᵖ, HasLimitsOfShape
-      (StructuredArrow T (SmallEtale.toEtaleSite B X hX).op) AddCommGrpCat.{max (u + 1) r} :=
+      (StructuredArrow T (AlgebraicGeometry.SmallEtale.toEtaleSite B X hX).op) AddCommGrpCat.{max (u + 1) r} :=
     fun _ => hasLimitsOfShape_of_essentiallySmall.{u} _ _
-  have hT : IsTerminal ((SmallEtale.toEtaleSite B X hX).obj (SmallEtale.final B X hX)) :=
+  have hT : IsTerminal ((AlgebraicGeometry.SmallEtale.toEtaleSite B X hX).obj (AlgebraicGeometry.SmallEtale.final B X hX)) :=
     have : MorphismProperty.ContainsIdentities (@Etale : MorphismProperty Scheme.{u}) :=
       ⟨fun _ => inferInstance⟩
     MorphismProperty.Over.mkIdTerminal _ _
-  let e : (SmallEtale.sheafEquiv B X hX AddCommGrpCat.{max (u + 1) r}).inverse.obj
+  let e : (AlgebraicGeometry.SmallEtale.sheafEquiv B X hX AddCommGrpCat.{max (u + 1) r}).inverse.obj
       ((constantSheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) r}).obj A) ≅
       (constantSheaf J AddCommGrpCat.{max (u + 1) r}).obj A :=
     ((equivCommuteConstant' J AddCommGrpCat.{max (u + 1) r} X.smallEtaleTopology
-      (SmallEtale.toEtaleSite B X hX) (SmallEtale.finalIsTerminal B X hX) hT).app A).symm
+      (AlgebraicGeometry.SmallEtale.toEtaleSite B X hX) (AlgebraicGeometry.SmallEtale.finalIsTerminal B X hX) hT).app A).symm
   have hF : Stacks.ConstantSheaf.IsFiniteLocallyConstant J
       ((constantSheaf J AddCommGrpCat.{max (u + 1) r}).obj A) :=
     ⟨fun U => ⟨PUnit, fun _ => U, fun _ => 𝟙 U, Stacks.ConstantSheaf.sieve_ofArrows_id_mem J U,
       fun _ => ⟨A, inferInstance, ⟨(Stacks.ConstantSheaf.overPullbackConstantSheafIso J
         AddCommGrpCat.{max (u + 1) r} U).app A⟩⟩⟩⟩
   have hF' : Stacks.ConstantSheaf.IsFiniteLocallyConstant J
-      ((SmallEtale.sheafEquiv B X hX AddCommGrpCat.{max (u + 1) r}).inverse.obj
+      ((AlgebraicGeometry.SmallEtale.sheafEquiv B X hX AddCommGrpCat.{max (u + 1) r}).inverse.obj
         ((constantSheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) r}).obj A)) :=
     Stacks.ConstantSheaf.IsFiniteLocallyConstant.of_iso J e.symm hF
-  exact isConstructibleAbelianSheaf_of_isFiniteLocallyConstant B _ _
+  exact AlgebraicGeometry.isConstructibleAbelianSheaf_of_isFiniteLocallyConstant B _ _
 
 /-- **The eight statements of Situation 0A52 for one abelian sheaf** ([Stacks, Tag 0A52],
 statements 0A53 to 0A5A), on Mathlib's small étale site with coefficients in

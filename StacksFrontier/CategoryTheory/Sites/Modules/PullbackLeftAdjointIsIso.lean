@@ -48,7 +48,7 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 /-- **The map on kernels induced by a square out of `F` is an adjunct**: if `F` preserves the
 kernel of `d₀`, the map `ker (F d₀) ⟶ ker d` induced by `α₁, α₂` is an isomorphism as soon as
 the adjunct of any `κ : ker d₀ ⟶ G (ker d)` lifting `ι ≫ α₁♭` is. -/
-theorem isIso_kernel_map_of_isIso_homEquiv_symm [HasKernel d₀] [HasKernel (F.map d₀)]
+theorem _root_.Stacks.CategoryTheory.Adjunction.isIso_kernel_map_of_isIso_homEquiv_symm [HasKernel d₀] [HasKernel (F.map d₀)]
     [HasKernel d] [PreservesLimit (parallelPair d₀ 0) F]
     (κ : kernel d₀ ⟶ G.obj (kernel d))
     (hκ : κ ≫ G.map (kernel.ι d) = kernel.ι d₀ ≫ adj.homEquiv _ _ α₁)
@@ -68,7 +68,7 @@ theorem isIso_kernel_map_of_isIso_homEquiv_symm [HasKernel d₀] [HasKernel (F.m
 /-- **The map on cokernels induced by a square out of `F` is an adjunct**: the map
 `coker (F d₀) ⟶ coker d` induced by `α₁, α₂` is an isomorphism as soon as the adjunct of any
 `κ : coker d₀ ⟶ G (coker d)` with `π ≫ κ = α₂♭ ≫ G π` is. -/
-theorem isIso_cokernel_map_of_isIso_homEquiv_symm (w' : α₁ ≫ d = F.map d₀ ≫ α₂)
+theorem _root_.Stacks.CategoryTheory.Adjunction.isIso_cokernel_map_of_isIso_homEquiv_symm (w' : α₁ ≫ d = F.map d₀ ≫ α₂)
     [HasCokernel d₀] [HasCokernel (F.map d₀)] [HasCokernel d]
     (κ : cokernel d₀ ⟶ G.obj (cokernel d))
     (hκ : cokernel.π d₀ ≫ κ = adj.homEquiv _ _ α₂ ≫ G.map (cokernel.π d))
@@ -90,11 +90,11 @@ end CategoryTheory.Adjunction
 
 /-- Whether an inverse transpose is an isomorphism may be tested in either of two adjunctions
 with the same right adjoint. -/
-private theorem isIso_homEquiv_symm_of_leftAdjointUniq {C : Type*} [Category C] {D : Type*}
+private theorem _root_.Stacks.isIso_homEquiv_symm_of_leftAdjointUniq {C : Type*} [Category C] {D : Type*}
     [Category D] {L L' : C ⥤ D} {R : D ⥤ C} (adj₁ : L ⊣ R) (adj₂ : L' ⊣ R) {X : C} {Y : D}
     (t : X ⟶ R.obj Y) (h : IsIso ((adj₂.homEquiv X Y).symm t)) :
     IsIso ((adj₁.homEquiv X Y).symm t) := by
-  rw [← adj₁.leftAdjointUniq_hom_app_comp_homEquiv_symm adj₂ t]
+  rw [← (Stacks.CategoryTheory.Adjunction.leftAdjointUniq_hom_app_comp_homEquiv_symm adj₁ adj₂ t)]
   infer_instance
 
 namespace Stacks.PullbackLeftAdjoint
@@ -189,7 +189,7 @@ theorem isIso_homEquiv_symm_of_isLocallyBijective
   let g₀ := (P.homEquiv M.val N.val).symm κ.val
   have hg₀ : (P.leftAdjointUniq Q).hom.app M.val ≫ (Q.homEquiv M.val N.val).symm κ.val =
       (P.homEquiv M.val N.val).symm κ.val :=
-    Adjunction.leftAdjointUniq_hom_app_comp_homEquiv_symm P Q κ.val
+    CategoryTheory.Adjunction.leftAdjointUniq_hom_app_comp_homEquiv_symm P Q κ.val
   let h := (A.homEquiv ((_root_.PresheafOfModules.pullback.{w} φ.hom).obj M.val) N).symm g₀
   have hh : (adjPC.homEquiv M N).symm κ = h := by
     simp only [adjPC, _root_.SheafOfModules.PullbackConstruction.adjunction,

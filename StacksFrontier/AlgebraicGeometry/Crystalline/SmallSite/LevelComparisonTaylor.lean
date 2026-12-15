@@ -144,6 +144,7 @@ fields — `levels`, `transition`, `shift`, `level_annihilate` and `levelEquiv` 
 * [Stacks Project, Proposition 60.21.3, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -153,8 +154,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry
-open scoped TensorProduct
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry
+open scoped _root_.TensorProduct
 
 universe u uI
 
@@ -331,7 +332,7 @@ theorem isHausdorff_wholeSpaceLevelScalars_sections (n : ℕ) (F : QuasiCoherent
       (DividedPowers.pAdicIdeal (A := ((wholeSpaceSystemEnvelope hp n).ring : Type u)) S.p)
       ((wholeSpaceLevelScalars hp n).sections F) :=
   (wholeSpaceLevelScalars hp n).isHausdorff_sections S.p F
-    (_root_.Crystalline.uniformLevel (affineSituation S hp))
+    (uniformLevel (affineSituation S hp))
     (pow_smul_eq_zero_wholeSpaceLevelSections hp n · F)
 
 section Comparison
@@ -379,7 +380,7 @@ def taylorCrystalWholeSpaceLevelSections (F : QuasiCoherentCrystal S)
     (hdx : ∀ i, dx i = b i) :
     TaylorCrystal.{u, u, u, uI, u} A (wholeSpaceSystemEnvelope hp n).ring g Omega d S.p dx b hdx :=
   (wholeSpaceLevelScalars hp n).taylorCrystal F
-    (_root_.Crystalline.uniformLevel (affineSituation S hp))
+    (uniformLevel (affineSituation S hp))
     (pow_smul_eq_zero_wholeSpaceLevelSections hp n · F) c theta thetaPow hfam hco hfin b hdx
 
 /-- **A term of `Crystalline.GlobalCrystallineSituation.SmallSite.LevelComparison07JG` over the
@@ -433,7 +434,7 @@ def levelComparison07JGWholeSpaceOfTaylor
     LevelComparison07JG S A (wholeSpaceSystemEnvelope hp n).ring g Omega d S.p dx
       (wholeSpaceLevelScalars hp n) :=
   levelComparison07JGOfTaylor (wholeSpaceLevelScalars hp n)
-    (_root_.Crystalline.uniformLevel (affineSituation S hp)) comparison comparison_naturality
+    (uniformLevel (affineSituation S hp)) comparison comparison_naturality
     theta thetaPow hfam hco hfin
     (fun Fr e ↦ pow_smul_eq_zero_wholeSpaceLevelSections hp n e Fr) b hdx
 
@@ -446,3 +447,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

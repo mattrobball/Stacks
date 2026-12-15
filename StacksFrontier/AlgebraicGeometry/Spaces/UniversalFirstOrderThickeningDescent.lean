@@ -154,16 +154,18 @@ square.  Only the first assertion of Stacks 060D, formal unramifiedness of `f`, 
 * [Stacks Project, Tag 04G8](https://stacks.math.columbia.edu/tag/04G8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An étale morphism of algebraic spaces is formally étale, by Stacks 0616. -/
 private theorem formallyEtale_of_isEtale' {A C : AlgebraicSpaces B S hS} (f : A ⟶ C)
@@ -191,7 +193,7 @@ theorem IsUniversalFirstOrderThickening.etalePullback {X Y' Z' : AlgebraicSpaces
   -- The cartesian square identifies `Z` with the inverse image of `Y`, which is a first-order
   -- thickening because `g` is étale.
   have hZeq : Z = Y.preimage g.hom := by
-    have h := Subfunctor.range_eq_preimage_of_isPullback hsq.flip
+    have h := CategoryTheory.Subfunctor.range_eq_preimage_of_isPullback hsq.flip
     rwa [Subfunctor.range_ι, Subfunctor.range_ι] at h
   have hZfirst : IsFirstOrderThickening B S hS Z' Z := by
     rw [hZeq]
@@ -222,11 +224,11 @@ theorem IsUniversalFirstOrderThickening.etalePullback {X Y' Z' : AlgebraicSpaces
 /-! ### Stacks 0605, part (2) -/
 
 /-- An isomorphism of schemes is surjective on points. -/
-private theorem isoSurjective {A C : Scheme.{u}} (e : A ≅ C) :
+private theorem isoSurjective {A C : AlgebraicGeometry.Scheme.{u}} (e : A ≅ C) :
     Function.Surjective e.hom.base := fun y => ⟨e.inv.base y, by simp⟩
 
 /-- A scheme receiving a surjective morphism from a quasi-compact scheme is quasi-compact. -/
-private theorem compactSpace_of_surjective_hom {A C : Scheme.{u}} (f : A ⟶ C)
+private theorem compactSpace_of_surjective_hom {A C : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ C)
     (hf : Function.Surjective f.base) (_h : CompactSpace ↥A) : CompactSpace ↥C := by
   have _ := _h
   rw [← isCompact_univ_iff, ← Set.range_eq_univ.2 hf]
@@ -251,11 +253,11 @@ private theorem comp_eq_comp_of_chart
     (a : T.toFunctor ⟶ Y.toFunctor) (b : T'.obj ⟶ X.obj)
     {V R : BigFppfOver B S hS} (w : yoneda.obj V ⟶ T'.obj)
     (hwE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) w)
     (s t : R ⟶ V) (hpb : IsPullback (yoneda.map s) (yoneda.map t) w w)
     (hsE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (yoneda.map s))
     (cW : (T.preimage w).toFunctor ⟶ Z.toFunctor)
     (hcW : cW ≫ a₀ = T.fromPreimage w ≫ a)
@@ -269,7 +271,7 @@ private theorem comp_eq_comp_of_chart
       yoneda.map s ≫ w = u ∧ yoneda.map t ≫ w = u :=
     ⟨yoneda.map s ≫ w, rfl, hpb.w.symm⟩
   have huE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) u := by
     rw [← hus]
     exact MorphismProperty.comp_mem _ _ _ hsE hwE
@@ -307,7 +309,7 @@ private theorem comp_eq_comp_of_chart
   let pr₂ : P' ⟶ Z' := ObjectProperty.homMk (pullback.snd g.hom g.hom)
   let P : Subfunctor P'.obj := Z.preimage pr₁.hom
   have hPpb : IsPullback (Z.fromPreimage pr₁.hom) P.ι Z.ι pr₁.hom :=
-    Subfunctor.isPullback_preimage pr₁.hom Z
+    CategoryTheory.Subfunctor.isPullback_preimage pr₁.hom Z
   have hPuniv : IsUniversalFirstOrderThickening B S hS P (pr₁ ≫ (g ≫ p)) :=
     IsUniversalFirstOrderThickening.etalePullback B S hS Z (g ≫ p) hZ pr₁ hq₁ P
       (Z.fromPreimage pr₁.hom) hPpb
@@ -366,10 +368,10 @@ private theorem existsUnique_lift_of_chart
     (hcomm : T.ι ≫ b = a ≫ Y.ι ≫ p.hom)
     {V : BigFppfOver B S hS} (w : yoneda.obj V ⟶ T'.obj)
     (hwS : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) w)
     (hwE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) w)
     (cW : (T.preimage w).toFunctor ⟶ Z.toFunctor)
     (hcW : cW ≫ a₀ = T.fromPreimage w ≫ a) :
@@ -406,11 +408,11 @@ private theorem existsUnique_lift_of_chart
       ∃ (R : BigFppfOver B S hS) (s t : R ⟶ V),
         IsPullback (yoneda.map s) (yoneda.map t) w w ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) (yoneda.map s) :=
     ⟨hrep.pullback w, hrep.snd w, hrep.fst' w, (hrep.isPullback' w).flip,
       (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (hrep.snd w)).2
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (hrep.snd w)).2
         (hwE.2 w (hrep.fst w) (hrep.snd w) (hrep.isPullback w))⟩
   have hcoc := comp_eq_comp_of_chart B S hS hcompat hZ hq₁ T hT a b w hwE s t hpb hsE cW hcW
     hc'.1 hc'.2
@@ -441,15 +443,15 @@ private theorem existsUnique_lift_of_chart
   -- the descended arrow restricts to `a` on `T`
   obtain ⟨V₂, e, heSurj, heEtale⟩ := hTV.1.1.1.exists_atlas
   have hqSurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (T.fromPreimage w) :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
-      (Subfunctor.isPullback_preimage w T).flip hwS
+      (CategoryTheory.Subfunctor.isPullback_preimage w T).flip hwS
   have hqEtale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (T.fromPreimage w) :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
-      (Subfunctor.isPullback_preimage w T).flip hwE
+      (CategoryTheory.Subfunctor.isPullback_preimage w T).flip hwE
   have hrestr : T.ι ≫ cfin = a ≫ Y.ι := by
     refine eq_of_comp_eq_of_surjectiveEtale B S hS hT.1.1.1 Y'.property.isSheaf
       (e ≫ T.fromPreimage w) (MorphismProperty.comp_mem _ _ _ heSurj hqSurj)
@@ -529,15 +531,15 @@ theorem IsUniversalFirstOrderThickening.of_surjectiveEtale
   rw [isUniversalFirstOrderThickening_iff_affine_lifting B S hS Y p hY]
   intro T' hT' T hT a b hcomm
   obtain ⟨U', hU'aff, ⟨eT'⟩⟩ := hT'
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U') := hU'aff
-  have heE : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U') := hU'aff
+  have heE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf eT'.inv :=
     presheaf_etale_of_isEtale B S hS (isEtale_of_iso B S hS eT'.symm)
   obtain ⟨U₀, j, pT, hpbT, hjci, hjker⟩ :=
     exists_nthOrderThickening_chart_pullback B S hS hT U' eT'.inv heE
   have : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map j) := hjci
-  have hU₀aff : IsAffine ((BigFppfOver.toScheme B S hS).obj U₀) :=
-    isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map j)
+  have hU₀aff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀) :=
+    AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map j)
   have hjsurj : Function.Surjective ((BigFppfOver.toScheme B S hS).map j).base :=
     (Stacks.Thickenings.IsNthOrderThickening.isThickening (n := 1) ⟨hjci, hjker⟩).2
   -- `W = U₀ ×_Y Z`, and an étale surjective chart of it by a scheme
@@ -556,10 +558,10 @@ theorem IsUniversalFirstOrderThickening.of_surjectiveEtale
   obtain ⟨W₁, μ₀, hμS, hμE⟩ := (AlgebraicSpaces.fiberProduct B S hS γ a₀m).property.exists_atlas
   obtain ⟨μ, hμeq⟩ : ∃ μ : yoneda.obj W₁ ⟶ Limits.pullback γ.hom a₀m.hom, μ = μ₀ := ⟨μ₀, rfl⟩
   rw [← hμeq] at hμS hμE
-  have hπE : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hπE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (μ ≫ pullback.fst γ.hom a₀m.hom) :=
     hfstE W₁ μ hμE
-  have hπS : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have hπS : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (μ ≫ pullback.fst γ.hom a₀m.hom) := by
     refine (presheafSurjective_iff_isSurjective_yoneda B S hS (yoneda.obj U₀)
       (isAlgebraicSpace_yoneda B S hS U₀) W₁ _).2 ?_
@@ -597,25 +599,25 @@ theorem IsUniversalFirstOrderThickening.of_surjectiveEtale
   have : Finite { i : ((BigFppfOver.toScheme B S hS).obj W₁).affineOpens // i ∈ sfin } :=
     sfin.finite_toSet
   let Yfam : { i : ((BigFppfOver.toScheme B S hS).obj W₁).affineOpens // i ∈ sfin } →
-      Scheme.{u} := fun i => i.val.val.toScheme
+      AlgebraicGeometry.Scheme.{u} := fun i => i.val.val.toScheme
   have instAff (i : { i : ((BigFppfOver.toScheme B S hS).obj W₁).affineOpens // i ∈ sfin }) :
-      IsAffine (Yfam i) := i.val.property
+      AlgebraicGeometry.IsAffine (Yfam i) := i.val.property
   let d : (∐ Yfam) ⟶ (BigFppfOver.toScheme B S hS).obj W₁ :=
     Limits.Sigma.desc (fun i => i.val.val.ι)
-  have : IsZariskiLocalAtSource (@Etale.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Etale)
-  have hdE : Etale d :=
-    IsZariskiLocalAtSource.sigmaDesc (fun i => by change Etale i.val.val.ι; infer_instance)
+  have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Etale.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Etale)
+  have hdE : AlgebraicGeometry.Etale d :=
+    AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc (fun i => by change AlgebraicGeometry.Etale i.val.val.ι; infer_instance)
   have hYc : B.Contains (∐ Yfam) := Scheme.size_sigmaObj_lt B.aleph0_lt_cutoff
     B.aleph0_lt_cutoff_cof Cardinal.mk_le_aleph0 Yfam (fun i => hv i.val)
   obtain ⟨Au, kA', eA, hkA'⟩ := exists_siteObject_toScheme_map_eq B S hS hYc d
-  have : IsAffine (∐ Yfam) := inferInstance
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj Au) := isAffine_of_isAffineHom eA.hom
+  have : AlgebraicGeometry.IsAffine (∐ Yfam) := inferInstance
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Au) := AlgebraicGeometry.isAffine_of_isAffineHom eA.hom
   let kA : Au ⟶ U₀ := kA' ≫ jW
   have hkAmap : (BigFppfOver.toScheme B S hS).map kA =
       eA.hom ≫ d ≫ (BigFppfOver.toScheme B S hS).map jW := by
     rw [Functor.map_comp, hkA', Category.assoc]
-  have hkAE : Etale ((BigFppfOver.toScheme B S hS).map kA) := by
+  have hkAE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map kA) := by
     rw [hkAmap]; infer_instance
   have hkAS : Function.Surjective ((BigFppfOver.toScheme B S hS).map kA).base := by
     rw [hkAmap]
@@ -633,18 +635,18 @@ theorem IsUniversalFirstOrderThickening.of_surjectiveEtale
     Stacks.Etale.exists_etale_pullback_iso_of_isClosedImmersion_of_surjective
       ((BigFppfOver.toScheme B S hS).map j) hjsurj
       ((BigFppfOver.toScheme B S hS).obj Au) ((BigFppfOver.toScheme B S hS).map kA) hkAE
-  have : Etale q := hqE
+  have : AlgebraicGeometry.Etale q := hqE
   have hjsurj' : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map j) := ⟨hjsurj⟩
   have hfstsurj : Function.Surjective
       (Limits.pullback.fst q ((BigFppfOver.toScheme B S hS).map j)).base :=
-    (MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Surjective.{u})
+    (MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.Surjective.{u})
       (IsPullback.of_hasPullback q ((BigFppfOver.toScheme B S hS).map j)).flip hjsurj').surj
   have : CompactSpace ↥(Limits.pullback q ((BigFppfOver.toScheme B S hS).map j)) :=
     compactSpace_of_surjective_hom eP.inv (isoSurjective eP.symm) inferInstance
   have hVcpt : CompactSpace ↥Vs :=
     compactSpace_of_surjective_hom
       (Limits.pullback.fst q ((BigFppfOver.toScheme B S hS).map j)) hfstsurj inferInstance
-  have : QuasiCompact q := inferInstance
+  have : AlgebraicGeometry.QuasiCompact q := inferInstance
   have hVc : B.Contains Vs := contains_of_locallyOfFiniteType_of_quasiCompact B S hS q
   obtain ⟨Vu, ν, eV, hν⟩ := exists_siteObject_toScheme_map_eq B S hS hVc q
   -- the chart of the test object, and the scheme-level cartesian square over it
@@ -661,7 +663,7 @@ theorem IsUniversalFirstOrderThickening.of_surjectiveEtale
     obtain ⟨y, hy⟩ := hjsurj x
     obtain ⟨t, ht⟩ := hsnd y
     refine ⟨(Limits.pullback.fst q ((BigFppfOver.toScheme B S hS).map j)).base t, ?_⟩
-    rw [← Scheme.Hom.comp_apply, Limits.pullback.condition, Scheme.Hom.comp_apply, ht, hy]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Limits.pullback.condition, AlgebraicGeometry.Scheme.Hom.comp_apply, ht, hy]
   have hνS : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map ν) := by
     refine ⟨fun x ↦ ?_⟩
     obtain ⟨y, hy⟩ := hqsurj x
@@ -707,11 +709,11 @@ theorem IsUniversalFirstOrderThickening.of_surjectiveEtale
   have hsite : IsPullback ιA kA ν j :=
     IsPullback.of_map_of_faithful (BigFppfOver.toScheme B S hS) hsq1
   -- the chart of the test object
-  have hwE : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hwE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map ν ≫ eT'.inv) :=
     MorphismProperty.comp_mem _ _ _
       ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ ν).2 hνE) heE
-  have hinvS : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have hinvS : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf eT'.inv := by
     refine (presheafSurjective_iff_isSurjective_yoneda B S hS T'.obj T'.property U'
       eT'.inv).2 ?_
@@ -720,7 +722,7 @@ theorem IsUniversalFirstOrderThickening.of_surjectiveEtale
     have hid : Function.Surjective (pointsMap B S hS (yoneda.obj U') eT'.inv ∘
         pointsMap B S hS T'.obj eT'.hom) := by rw [← hc]; exact Function.surjective_id
     exact Function.Surjective.of_comp hid
-  have hwS : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have hwS : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map ν ≫ eT'.inv) :=
     have := isStableUnderComposition_presheaf_surjective B S hS
     MorphismProperty.comp_mem _ _ _
@@ -728,7 +730,7 @@ theorem IsUniversalFirstOrderThickening.of_surjectiveEtale
   -- the restriction of the test thickening to the chart, and its morphism to `Z`
   have hApb : IsPullback (yoneda.map kA ≫ pT) (yoneda.map ιA) T.ι (yoneda.map ν ≫ eT'.inv) :=
     (hsite.flip.map yoneda).paste_horiz hpbT
-  let iso := (Subfunctor.isPullback_preimage (yoneda.map ν ≫ eT'.inv) T).isoIsPullback _ _ hApb
+  let iso := (CategoryTheory.Subfunctor.isPullback_preimage (yoneda.map ν ≫ eT'.inv) T).isoIsPullback _ _ hApb
   have hisofst : iso.hom ≫ (yoneda.map kA ≫ pT) = T.fromPreimage (yoneda.map ν ≫ eT'.inv) :=
     IsPullback.isoIsPullback_hom_fst _ _ _ _
   refine existsUnique_lift_of_chart B S hS hg hcompat hZ hq₁ T hT a b hcomm
@@ -751,3 +753,4 @@ theorem IsUniversalFirstOrderThickening.of_surjectiveEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

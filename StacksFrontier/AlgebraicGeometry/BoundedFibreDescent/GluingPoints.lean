@@ -36,9 +36,10 @@ existence of a point of a fibre product above any pair of points with the same i
 separatedness or finiteness hypothesis is used.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -94,3 +95,4 @@ theorem exists_structureMap_eq (D : DescentData f) (i j : ι)
 end AlgebraicGeometry.DescentData
 
 end
+end Stacks

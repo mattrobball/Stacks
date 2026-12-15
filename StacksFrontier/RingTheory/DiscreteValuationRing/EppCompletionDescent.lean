@@ -63,9 +63,11 @@ independent.
 
 @[expose] public section
 
-open scoped TensorProduct
+namespace Stacks
+open scoped _root_.TensorProduct
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 universe uA uAc uB uBc uK uKc uL uLc uK₁ uM w₁ w₂ w₃ x₁ x₂ x₃ y₁ y₂ y₃ z₁ z₂ z₃
 
@@ -222,3 +224,4 @@ theorem isWeakSolution_of_isWeakSolution_completion_of_tensorProduct_algEquiv
     (IntegralClosureBaseChange.nonempty_algEquiv_l₁_of_tensorProduct_algEquiv D_AAc e)
 
 end IsDiscreteValuationRing
+end Stacks

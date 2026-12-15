@@ -177,7 +177,7 @@ theorem IsChart.baseChange {T' T : Over S} [IsAffine T.left] [IsAffine T'.left] 
 
 /-! ### Fibres of a cokernel and its support -/
 
-open TensorProduct
+open _root_.TensorProduct
 
 section Fibre
 
@@ -615,7 +615,7 @@ theorem span_monomialFun_eq_top [IsAffine S] {T : Over S} [IsAffine T.left]
   rintro y -
   have : IsAffineHom (affineSpaceOver S n).hom := inferInstanceAs (IsAffineHom (𝔸(n; S) ↘ S))
   have : IsAffine ((Over.pullback T.hom).obj (affineSpaceOver S n)).left :=
-    inferInstanceAs (IsAffine (pullback _ _))
+    inferInstanceAs (IsAffine (Limits.pullback _ _))
   obtain ⟨a, rfl⟩ := Z.ideal.subschemeι_app_surjective
     ⟨⊤, isAffineOpen_top ((Over.pullback T.hom).obj (affineSpaceOver S n)).left⟩ y
   have hpo := isPushout_appTop_of_isPullback

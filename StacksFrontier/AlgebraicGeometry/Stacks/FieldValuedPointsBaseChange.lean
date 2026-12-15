@@ -59,9 +59,10 @@ isomorphism of fibre objects back to the apex.
 * [Stacks Project, Tag 04SD](https://stacks.math.columbia.edu/tag/04SD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -160,7 +161,7 @@ theorem nonempty_iso_of_iso_components (hF : F ⋙ p𝒮 = p𝒳) (hG : G ⋙ p�
   set ε : G.obj B.val.y ≅ G.obj B.val.y :=
     (F.mapIso a ≪≫ B.val.iso).symm ≪≫ (A.val.iso ≪≫ G.mapIso b) with hεdef
   have hεlift : p𝒮.IsHomLift (𝟙 U) ε.hom := isHomLift_discrepancy_hom hF hG a b α.inv.property hbhom
-  have hεmem : Aut.of ε ∈ p𝒮.verticalAut (G.obj B.val.y) := by
+  have hεmem : Aut.of ε ∈ (Functor.verticalAut p𝒮 (G.obj B.val.y)) := by
     refine (Functor.mem_verticalAut_iff p𝒮 (Aut.of ε)).mpr ?_
     rw [IsHomLift.fac' p𝒮 (𝟙 U) ε.hom]
     simp
@@ -170,7 +171,7 @@ theorem nonempty_iso_of_iso_components (hF : F ⋙ p𝒮 = p𝒳) (hG : G ⋙ p�
   let b' : A.val.y ≅ B.val.y := b ≪≫ γ'.symm
   have hγhom : G.map γ'.hom = ε.hom := by
     simpa using congrArg
-      (fun z : p𝒮.verticalAut (G.obj B.val.y) => (z : Aut (G.obj B.val.y)).asIso.hom) hγ
+      (fun z : (Functor.verticalAut p𝒮 (G.obj B.val.y)) => (z : Aut (G.obj B.val.y)).asIso.hom) hγ
   have hγinv : G.map γ'.inv = ε.inv := (Iso.inv_eq_inv (G.mapIso γ') ε).2 hγhom
   have hγlift : p𝒴.IsHomLift (𝟙 U) γ'.hom := by
     refine IsHomLift.of_fac' p𝒴 (𝟙 U) γ'.hom hBy hBy ?_
@@ -186,12 +187,13 @@ theorem nonempty_iso_of_iso_components (hF : F ⋙ p𝒮 = p𝒳) (hG : G ⋙ p�
 end CategoryTheory.TwoFibreProductOver
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Bicategory
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 𝒴' : AlgebraicStacks.{u, w} B S hS}
 
 /-- **Stacks 0DUC.** Let `𝒳'` be the apex of a 2-cartesian square of algebraic stacks with
@@ -210,7 +212,7 @@ theorem isoClassMk_eq_of_isoClassMk_eq_components (f : 𝒳 ⟶ 𝒴) (g : 𝒴'
     (hf : ∀ q : points B S hS 𝒳.val.val 𝒳.val.isFiberedInGroupoids,
       InducesIsomorphismAt B S hS f q)
     (k : Type u) [Field k] (U : BigFppfOver B S hS)
-    (hU : (BigFppfOver.toScheme B S hS).obj U ≅ Spec (.of k))
+    (hU : (BigFppfOver.toScheme B S hS).obj U ≅ AlgebraicGeometry.Spec (.of k))
     (a b : P.pt.val.val.p.Fiber U)
     (hfst : Functor.isoClassMk 𝒴'.val.val.p
         ((Functor.fiberMap P.pt.val.val.p 𝒴'.val.val.p
@@ -275,3 +277,4 @@ theorem isoClassMk_eq_of_isoClassMk_eq_components (f : 𝒳 ⟶ 𝒴) (g : 𝒴'
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

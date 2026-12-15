@@ -44,6 +44,7 @@ the comparison of direct images is `AlgebraicGeometry.Space.smallerBasePushforwa
 * [Stacks Project, Tag 0DKX](https://stacks.math.columbia.edu/tag/0DKX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
@@ -52,13 +53,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) {W S : Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
+variable (B : BigFppfSite.{u}) {W S : AlgebraicGeometry.Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
   (h : B.obj hW ⟶ B.obj hS)
 
 /-! ### Spaces and morphisms over the larger base -/
@@ -116,10 +118,10 @@ maps `f^♯`; on derived categories it follows from the uniqueness of right deri
 change of base being exact. -/
 def SmallerBaseDerivedPushforwardComparison : Prop :=
   ∀ {Z₁ Z₂ : AlgebraicSpaces B W hW} {Y₁ Y₂ : AlgebraicSpaces B S hS}
-    (ε₁ : (OverShriek.relocalizePresheafFunctor h).obj Z₁.obj ≅ Y₁.obj)
-    (ε₂ : (OverShriek.relocalizePresheafFunctor h).obj Z₂.obj ≅ Y₂.obj)
+    (ε₁ : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z₁.obj ≅ Y₁.obj)
+    (ε₂ : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z₂.obj ≅ Y₂.obj)
     {f : Z₁ ⟶ Z₂} {g : Y₁ ⟶ Y₂},
-    ε₁.hom ≫ g.hom = (OverShriek.relocalizePresheafFunctor h).map f.hom ≫ ε₂.hom →
+    ε₁.hom ≫ g.hom = (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map f.hom ≫ ε₂.hom →
     Nonempty (derivedModulePushforward B S hS g ⋙ (smallerBaseDerivedEquivalence B h ε₂).functor ≅
       (smallerBaseDerivedEquivalence B h ε₁).functor ⋙ derivedModulePushforward B W hW f)
 
@@ -131,7 +133,7 @@ equivalence of ringed sites which carries the structure sheaf to the structure s
 and reflects strictly perfect local models. -/
 def SmallerBasePerfectComparison : Prop :=
   ∀ {Z : AlgebraicSpaces B W hW} {Y : AlgebraicSpaces B S hS}
-    (ε : (OverShriek.relocalizePresheafFunctor h).obj Z.obj ≅ Y.obj)
+    (ε : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z.obj ≅ Y.obj)
     (K : DerivedCategory (Modules.{u, u} B S hS Y.obj Y.property)),
     (smallEtaleRingedSite B W hW Z.obj Z.property).IsPerfect
         ((smallerBaseDerivedEquivalence B h ε).functor.obj K) ↔
@@ -162,3 +164,4 @@ end Derived
 end AlgebraicGeometry.Space
 
 end
+end Stacks

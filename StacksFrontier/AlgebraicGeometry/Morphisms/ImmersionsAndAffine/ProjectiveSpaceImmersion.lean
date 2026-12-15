@@ -31,6 +31,7 @@ consumed. The tag 01VS itself is reserved for the general statement, see
 * [Stacks Project, Tag 01NG](https://stacks.math.columbia.edu/tag/01NG)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -38,6 +39,7 @@ open CategoryTheory CategoryTheory.Limits
 noncomputable section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -54,14 +56,14 @@ No Tag 01VS attribute is attached: the full tag asserts, for an arbitrary ample 
 `StacksFrontier.AlgebraicGeometry.AmpleImmersionReduction.Basic` reserves the tag for the
 declaration that will prove that. Neither the ampleness nor the twist is used below. -/
 @[ega "II 5.3.3" "special case"]
-theorem exists_immersion_projectiveSpace {X S : Scheme.{u}} (f : X ⟶ S) [X.IsQuasiAffine]
-    [LocallyOfFiniteType f] :
+theorem exists_immersion_projectiveSpace {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [X.IsQuasiAffine]
+    [AlgebraicGeometry.LocallyOfFiniteType f] :
     ∃ (n : ℕ) (i : X ⟶ ProjectiveSpace n S),
-      IsImmersion i ∧ i ≫ (ProjectiveSpace n S ↘ S) = f := by
+      AlgebraicGeometry.IsImmersion i ∧ i ≫ (ProjectiveSpace n S ↘ S) = f := by
   obtain ⟨n, j, hj, hjf⟩ := exists_immersion_affineSpace f
   refine ⟨n, j ≫ ProjectiveSpace.affineChart n S, ?_, ?_⟩
-  · have : IsImmersion j := hj
-    exact inferInstanceAs (IsImmersion (_ ≫ _))
+  · have : AlgebraicGeometry.IsImmersion j := hj
+    exact inferInstanceAs (AlgebraicGeometry.IsImmersion (_ ≫ _))
   · rw [Category.assoc, ProjectiveSpace.affineChart_over, hjf]
 
 end AlgebraicGeometry
@@ -69,3 +71,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

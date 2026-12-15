@@ -94,16 +94,18 @@ quasi-separated — which is clause (2) of Stacks 07SU and a field of
 * [Stacks Project, Tag 07ST](https://stacks.math.columbia.edu/tag/07ST)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- The two cardinality conditions Stacks 07SF asks of the index category of an inverse system,
 transported from the directed index set `I` to the index category `Iᵒᵖ` of the system. -/
@@ -129,7 +131,7 @@ noncomputable def noetherianApproximationLimit {I : Type u} [Preorder I] [Nonemp
     (hD : ∀ j, IsAlgebraicSpace B S hS (D.obj j))
     (hAffine : ∀ {j j' : Iᵒᵖ} (g : j ⟶ j'), IsAffineHom B S hS (D.map g))
     (hqs : ∀ j, IsAbsolutelyQuasiSeparated B S hS hZ (D.obj j))
-    (hft : ∀ j, IsFiniteType B (⊤_ Scheme.{u}) hZ
+    (hft : ∀ j, IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (terminal.from (viewOverIntegers B S hS hZ (D.obj j)))) :
     NoetherianApproximation B S hS hZ (limit D) where
   I := I
@@ -177,7 +179,7 @@ theorem hasNoetherianApproximation_of_isomorphicPresentation_limit
             (∀ j, IsAlgebraicSpace B S hS (D.obj j)) ∧
             (∀ {j j' : Iᵒᵖ} (g : j ⟶ j'), IsAffineHom B S hS (D.map g)) ∧
             (∀ j, IsAbsolutelyQuasiSeparated B S hS hZ (D.obj j)) ∧
-            (∀ j, IsFiniteType B (⊤_ Scheme.{u}) hZ
+            (∀ j, IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
               (terminal.from (viewOverIntegers B S hS hZ (D.obj j)))) ∧
             ∃ (R R' U : BigFppfOver B S hS) (s t : R ⟶ U) (s' t' : R' ⟶ U)
               (a : yoneda.obj U ⟶ Z) (a' : yoneda.obj U ⟶ limit D) (e : R ≅ R'),
@@ -185,16 +187,16 @@ theorem hasNoetherianApproximation_of_isomorphicPresentation_limit
               IsPullback (yoneda.map s') (yoneda.map t') a' a' ∧
               e.hom ≫ s' = s ∧ e.hom ≫ t' = t ∧
               (MorphismProperty.presheaf (MorphismProperty.inverseImage
-                (@Surjective.{u} : MorphismProperty Scheme.{u})
+                (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
                 (BigFppfOver.toScheme B S hS))) a ∧
               (MorphismProperty.presheaf (MorphismProperty.inverseImage
-                (@Etale.{u} : MorphismProperty Scheme.{u})
+                (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
                 (BigFppfOver.toScheme B S hS))) a ∧
               (MorphismProperty.presheaf (MorphismProperty.inverseImage
-                (@Surjective.{u} : MorphismProperty Scheme.{u})
+                (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
                 (BigFppfOver.toScheme B S hS))) a' ∧
               (MorphismProperty.presheaf (MorphismProperty.inverseImage
-                (@Etale.{u} : MorphismProperty Scheme.{u})
+                (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
                 (BigFppfOver.toScheme B S hS))) a')
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hqc : IsQuasiCompactSpace B S hS X)
@@ -218,3 +220,4 @@ theorem hasNoetherianApproximation_of_isomorphicPresentation_limit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

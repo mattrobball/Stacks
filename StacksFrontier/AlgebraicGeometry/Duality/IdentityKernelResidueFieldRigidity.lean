@@ -70,13 +70,15 @@ point, and `Stacks.Duality.comp_fst_eq_id_of_representsIdentityOnPerfect` is the
 * [Stacks Project, Tag 0569](https://stacks.math.columbia.edu/tag/0569)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A self-map of a reduced scheme with Jacobson underlying space which fixes the residue-field
 point of every closed point is the identity.**
@@ -89,12 +91,12 @@ The closed points of a Jacobson space are dense, so this is
 `AlgebraicGeometry.ext_of_fromSpecResidueField_eq` at the set of closed points.  Neither
 `IsIso g` nor any hypothesis on the dimension of `X` is needed. -/
 theorem eq_id_of_forall_mem_closedPoints_fromSpecResidueField_comp_eq
-    {X Z : Scheme.{u}} [IsReduced X] [JacobsonSpace X] (p : X ⟶ Z) [IsSeparated p]
+    {X Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced X] [JacobsonSpace X] (p : X ⟶ Z) [AlgebraicGeometry.IsSeparated p]
     (g : X ⟶ X) (hp : g ≫ p = p)
     (h : ∀ x : X, x ∈ closedPoints X →
       X.fromSpecResidueField x ≫ g = X.fromSpecResidueField x) :
     g = 𝟙 X := by
-  refine ext_of_fromSpecResidueField_eq g (𝟙 X) p (closedPoints X : Set X)
+  refine AlgebraicGeometry.ext_of_fromSpecResidueField_eq g (𝟙 X) p (closedPoints X : Set X)
     (dense_iff_closure_eq.2 closure_closedPoints) (fun x hx => ?_) ?_
   · simpa using h x hx
   · simpa using hp
@@ -109,15 +111,15 @@ the form `Rs_*𝒪_X` into `Δ_*𝒪_X`: a morphism sectioning both projections 
 hypothesis is supplied by `Stacks.Duality.fromSpecResidueField_comp_eq_of_natIso`; see the
 implementation notes of this file. -/
 theorem comp_fst_eq_id_of_forall_closedPoint_fromSpecResidueField
-    {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [Smooth f] [IsProper f]
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f]
     (s : X ⟶ Limits.pullback f f) (hsnd : s ≫ Limits.pullback.snd f f = 𝟙 X)
     (h : ∀ x : X, x ∈ closedPoints X →
       X.fromSpecResidueField x ≫ (s ≫ Limits.pullback.fst f f) =
         X.fromSpecResidueField x) :
     s ≫ Limits.pullback.fst f f = 𝟙 X := by
   have : IsNormal X := isNormal_of_isRegular X (isRegular_of_smooth_over_field f)
-  have : IsReduced X := isReduced_of_isNormal X
-  have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace f
+  have : AlgebraicGeometry.IsReduced X := isReduced_of_isNormal X
+  have : JacobsonSpace X := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace f
   refine eq_id_of_forall_mem_closedPoints_fromSpecResidueField_comp_eq f _ ?_ h
   calc (s ≫ Limits.pullback.fst f f) ≫ f
       = s ≫ Limits.pullback.fst f f ≫ f := by rw [Category.assoc]
@@ -128,3 +130,4 @@ theorem comp_fst_eq_id_of_forall_closedPoint_fromSpecResidueField
 end AlgebraicGeometry
 
 end
+end Stacks

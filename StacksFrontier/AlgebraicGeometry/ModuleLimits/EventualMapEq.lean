@@ -42,7 +42,7 @@ universe v u
 
 namespace Stacks.AlgebraicGeometry.ModuleLimits
 
-open Scheme.Modules
+open _root_.AlgebraicGeometry.Scheme.Modules
 
 /-! ### Transporting an equality of images along a natural isomorphism -/
 
@@ -205,7 +205,7 @@ end
 
 section IndexHomUniverse
 
-open CategoryTheory.Functor CategoryTheory.Functor.FullImage
+open _root_.CategoryTheory.Functor CategoryTheory.Functor.FullImage
 
 variable {I : Type u} [Category.{v} I] [IsCofiltered I] (D : I ⥤ Scheme.{u})
   [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)] (c : Cone D)
@@ -224,9 +224,9 @@ theorem exists_pullback_map_eq_of_isLimit' (hc : IsLimit c) (i : I) [CompactSpac
       (Scheme.Modules.pullback (D.map e)).map ψ₁ =
         (Scheme.Modules.pullback (D.map e)).map ψ₂ := by
   obtain ⟨j, gm, hj⟩ :=
-    @exists_pullback_map_eq_of_isLimit (FullImage D) _ _ (ι D) _ (cone D c) (isLimitCone D hc)
+    @exists_pullback_map_eq_of_isLimit (CategoryTheory.Functor.FullImage D) _ _ (ι D) _ (cone D c) (isLimitCone D hc)
       ⟨i⟩ ‹_› F G ‹_› ‹_› ψ₁ ψ₂ h
-  refine ⟨j.as, hom D gm, ?_⟩
+  refine ⟨j.as, CategoryTheory.Functor.FullImage.hom D gm, ?_⟩
   rwa [map_hom D gm]
 
 end IndexHomUniverse

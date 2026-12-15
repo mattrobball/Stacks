@@ -31,9 +31,10 @@ import closure is large; a consumer needing only the `stalkHomAt`-free helpers i
 * [Stacks Project, Tag 0CAW](https://stacks.math.columbia.edu/tag/0CAW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing AdicCompletion
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.IsLocalRing _root_.AdicCompletion
 
 universe u
 
@@ -50,7 +51,7 @@ public theorem stalkClosedPointTo_comp_stalkHomAt {W X : Scheme.{u}} {R : CommRi
     (f : X.presheaf.stalk x ⟶ R) [IsLocalHom f.hom]
     (hmk : m ≫ k = Spec.map f ≫ X.fromSpecStalk x)
     (hk : k (m (closedPoint R)) = x) :
-    (Scheme.stalkClosedPointTo m).hom.comp (k.stalkHomAt hk) = f.hom := by
+    (Scheme.stalkClosedPointTo m).hom.comp ((AlgebraicGeometry.Scheme.Hom.stalkHomAt k hk)) = f.hom := by
   have hpoint : (Spec.map f ≫ X.fromSpecStalk x) (closedPoint R) = x :=
     specMap_fromSpecStalk_closedPoint f
   apply CommRingCat.hom_ext_iff.mp
@@ -63,10 +64,11 @@ public theorem stalkClosedPointTo_comp_stalkHomAt {W X : Scheme.{u}} {R : CommRi
 /-- The induced map of local rings depends only on the morphism, so an equality of morphisms
 transports it. -/
 public theorem stalkHomAt_congr {W V : Scheme.{u}} {m₁ m₂ : W ⟶ V} (hm : m₁ = m₂) {w : W} {v : V}
-    (h₁ : m₁ w = v) (h₂ : m₂ w = v) : m₁.stalkHomAt h₁ = m₂.stalkHomAt h₂ := by
+    (h₁ : m₁ w = v) (h₂ : m₂ w = v) : (AlgebraicGeometry.Scheme.Hom.stalkHomAt m₁ h₁) = (AlgebraicGeometry.Scheme.Hom.stalkHomAt m₂ h₂) := by
   subst hm
   rfl
 
 end StacksDraft.ArtinApproximation
 
 end
+end Stacks

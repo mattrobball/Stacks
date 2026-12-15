@@ -41,15 +41,17 @@ a morphism of strict henselizations `Spec 𝒪^{sh}_{X,x} ⟶ Spec 𝒪^{sh}_{S,
 
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section SiteChange
 
-variable (B B' : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (hS' : B'.Contains S)
+variable (B B' : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B'.Contains S)
   (s : GeometricPoint S)
 
 /-- **The étale local rings at a geometric point formed in two big étale sites are isomorphic**:
@@ -107,14 +109,14 @@ theorem toGeometricField_comp_etaleLocalRingSiteChange :
 formed in `B`, the spectrum of `AlgebraicGeometry.etaleLocalRingSiteChange`. -/
 def strictHenselizationSiteChange :
     strictHenselization B' S hS' s ⟶ strictHenselization B S hS s :=
-  Spec.map (CommRingCat.ofHom (etaleLocalRingSiteChange B B' S hS hS' s).toRingHom)
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (etaleLocalRingSiteChange B B' S hS hS' s).toRingHom)
 
 /-- The change of site lies over `S`. -/
 theorem strictHenselizationSiteChange_comp :
     strictHenselizationSiteChange B B' S hS hS' s ≫ strictHenselizationToBase B S hS s =
       strictHenselizationToBase B' S hS' s := by
   simp only [strictHenselizationSiteChange, strictHenselizationToBase]
-  rw [← Spec.map_comp_assoc, ← CommRingCat.ofHom_comp,
+  rw [← AlgebraicGeometry.Spec.map_comp_assoc, ← CommRingCat.ofHom_comp,
     etaleLocalRingSiteChange_comp_fromLocalRing]
 
 /-- The change of site carries the canonical geometric point to the canonical geometric point. -/
@@ -122,13 +124,13 @@ theorem geometricPointToStrictHenselization_strictHenselizationSiteChange :
     geometricPointToStrictHenselization B' S hS' s ≫ strictHenselizationSiteChange B B' S hS hS' s =
       geometricPointToStrictHenselization B S hS s := by
   simp only [strictHenselizationSiteChange, geometricPointToStrictHenselization]
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, toGeometricField_comp_etaleLocalRingSiteChange]
+  rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, toGeometricField_comp_etaleLocalRingSiteChange]
 
 end SiteChange
 
 section Square
 
-variable (B₁ B₂ B : BigEtaleSite.{u}) {X S : Scheme.{u}} (hX : B₁.Contains X)
+variable (B₁ B₂ B : BigEtaleSite.{u}) {X S : AlgebraicGeometry.Scheme.{u}} (hX : B₁.Contains X)
   (hS : B₂.Contains S) (hXB : B.Contains X) (hSB : B.Contains S) (f : X ⟶ S)
   (x : GeometricPoint X)
 
@@ -165,3 +167,4 @@ theorem geometricPointToStrictHenselization_strictHenselizationSquareMapVia :
 end Square
 
 end AlgebraicGeometry
+end Stacks

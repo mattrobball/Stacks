@@ -66,7 +66,7 @@ of [Stacks, Tag 02N7] is an isomorphism in the bounded below derived category of
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace TopCat
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.Cohomology.ProperBaseChange
 
@@ -391,7 +391,7 @@ private theorem isIso_pullbackUnderlyingSheafMap_fiberι
     (M : _root_.SheafOfModules.{u} (structureSheafRing X)) :
     IsIso (Stacks.RingedSpace.pullbackUnderlyingSheafMap (Stacks.Topology.fiberι f y) M) :=
   Stacks.RingedSpace.isIso_pullbackUnderlyingSheafMap _ _ (fun x =>
-    RingedSpace.isIso_stalkMap_inverseImageProjection X _ x)
+    AlgebraicGeometry.RingedSpace.isIso_stalkMap_inverseImageProjection X _ x)
 
 /-- **The comparison is an isomorphism in degree zero.** For a closed separated morphism with
 quasi-compact fibre over `y`, the stalk at `y` of `f_* M` is the module of sections of `M` on the
@@ -619,7 +619,7 @@ theorem isIso_baseChangeDerived
     (e : G.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh ≅
       DerivedCategory.Plus.Qh ⋙ G.rightDerivedFunctorPlus)
     [IsIso G'.rightDerivedFunctorPlusUnith]
-    (hacyclic : ∀ M : A, Injective M → F'.rightAcyclic (G'.obj M)) :
+    (hacyclic : ∀ M : A, Injective M → (CategoryTheory.Functor.rightAcyclic F' (G'.obj M))) :
     IsIso (Stacks.Cohomology.BaseChange.derived F F' G G' τ e) := by
   have hK (K : HomotopyCategory.Plus A) (hinj : ∀ n, Injective (K.obj.as.X n)) :
       IsIso ((Stacks.Cohomology.BaseChange.onHomotopy F F' G G' τ e).app K) := by
@@ -628,7 +628,7 @@ theorem isIso_baseChangeDerived
     have htot : IsIso (((F'.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerivedUnit
         DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso C)).app
           (G'.mapHomotopyCategoryPlus.obj K)) :=
-      Functor.isIso_totalRightDerivedUnit_app_of_rightAcyclic F'
+      CategoryTheory.Functor.isIso_totalRightDerivedUnit_app_of_rightAcyclic F'
         (G'.mapHomotopyCategoryPlus.obj K).obj.as
         ((HomotopyCategory.plus_quotient_obj_iff _).1
           (G'.mapHomotopyCategoryPlus.obj K).property)
@@ -686,8 +686,8 @@ theorem fiberSections_rightAcyclic
     (hsep : IsSeparatedMap (ConcreteCategory.hom f.hom.base))
     (hcompact : IsCompact ((ConcreteCategory.hom f.hom.base) ⁻¹' ({y} : Set Y)))
     (M : _root_.SheafOfModules.{u} (structureSheafRing X)) [Injective M] :
-    (fiberSections f y).rightAcyclic
-      ((modulePullback (Stacks.Topology.fiberι f y)).obj M) := by
+    (CategoryTheory.Functor.rightAcyclic (fiberSections f y)
+      ((modulePullback (Stacks.Topology.fiberι f y)).obj M)) := by
   have hinj := Stacks.Cohomology.FlatBaseChange.enoughInjectives_ringSheaf
     (Stacks.Topology.fiberRingedSpace f y)
   have hT1 := (exact_restrictScalars (fiberCoefficients f y).hom).1

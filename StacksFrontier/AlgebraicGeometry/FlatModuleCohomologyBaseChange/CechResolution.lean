@@ -82,7 +82,7 @@ base change genuinely fails at its direct image.
 universe u
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.RelativeCech
 open Stacks.AlgebraicGeometry.RelativeCechComplex
 open Stacks.AlgebraicGeometry.Tag01XLDerivedIso
@@ -129,8 +129,8 @@ private theorem rightAcyclic_obj_pi {C C' D : Type*} [Category* C] [Category* C'
     [Preadditive C] [Abelian C'] [Abelian D] [HasDerivedCategory C'] [HasDerivedCategory D]
     (Ψ : C ⥤ C') [Ψ.Additive] (F' : C' ⥤ D) [F'.Additive] [EnoughInjectives C']
     [PreservesFiniteLimits F'] {ι : Type*} (A : ι → C) [Finite ι] [HasProductsOfShape ι C]
-    [HasProductsOfShape ι C'] (h : ∀ k, F'.rightAcyclic (Ψ.obj (A k))) :
-    F'.rightAcyclic (Ψ.obj (∏ᶜ A)) :=
+    [HasProductsOfShape ι C'] (h : ∀ k, (CategoryTheory.Functor.rightAcyclic F' (Ψ.obj (A k)))) :
+    (CategoryTheory.Functor.rightAcyclic F' (Ψ.obj (∏ᶜ A))) :=
   Stacks.RightAcyclicProduct.rightAcyclic_of_iso F'
     (@asIso _ _ _ _ (piComparison Ψ A) inferInstance).symm
     (Stacks.RightAcyclicProduct.rightAcyclic_pi F' _ h)
@@ -141,7 +141,7 @@ private theorem rightAcyclic_obj_of_isLimitFan {C C' D : Type*} [Category* C] [C
     [HasDerivedCategory D] (Ψ : C ⥤ C') [Ψ.Additive] (F' : C' ⥤ D) [F'.Additive]
     [EnoughInjectives C'] [PreservesFiniteLimits F'] {ι : Type*} (A : ι → C) {c : Fan A}
     (hc : IsLimit c) [Finite ι] [HasProductsOfShape ι C] [HasProductsOfShape ι C']
-    (h : ∀ k, F'.rightAcyclic (Ψ.obj (A k))) : F'.rightAcyclic (Ψ.obj c.pt) :=
+    (h : ∀ k, (CategoryTheory.Functor.rightAcyclic F' (Ψ.obj (A k)))) : (CategoryTheory.Functor.rightAcyclic F' (Ψ.obj c.pt)) :=
   Stacks.RightAcyclicProduct.rightAcyclic_of_iso F'
     (Ψ.mapIso (hc.conePointUniqueUpToIso (productIsProduct A))).symm
     (rightAcyclic_obj_pi Ψ F' A h)
@@ -192,10 +192,10 @@ private theorem isIso_and_rightAcyclic_overAffine (H : IsPullback g' f' f g)
     IsIso ((underivedComparison H.w G).app
       ((modulePushforward A.hom.toLRSHom.toShHom).obj
         ((modulePullback A.hom.toLRSHom.toShHom).obj F))) ∧
-    (modulePushforward f'.toLRSHom.toShHom).rightAcyclic
+    (CategoryTheory.Functor.rightAcyclic (modulePushforward f'.toLRSHom.toShHom)
       ((totalCoefficients g' f' G).obj
         ((modulePushforward A.hom.toLRSHom.toShHom).obj
-          ((modulePullback A.hom.toLRSHom.toShHom).obj F))) := by
+          ((modulePullback A.hom.toLRSHom.toShHom).obj F)))) := by
   have := hF
   have : AlgebraicGeometry.IsAffineHom A.hom := isAffineHom_of_isAffine_source _
   have : AlgebraicGeometry.IsAffineHom (A.hom ≫ f) := isAffineHom_of_isAffine_source _
@@ -257,8 +257,8 @@ theorem rightAcyclic_totalCoefficients_absoluteCechComplex (H : IsPullback g' f'
     (T : X.AffineOpenCover.{u, u}) [Fintype T.I₀]
     (G : SheafOfModules.{u} (structureSheafRing S'.toRingedSpace)) (hG : G.IsQuasicoherent)
     (Fq : (_root_.SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) (n : ℤ) :
-    (modulePushforward f'.toLRSHom.toShHom).rightAcyclic
-      ((totalCoefficients g' f' G).obj (((absoluteCechComplexPlus T).obj Fq).obj.X n)) := by
+    (CategoryTheory.Functor.rightAcyclic (modulePushforward f'.toLRSHom.toShHom)
+      ((totalCoefficients g' f' G).obj (((absoluteCechComplexPlus T).obj Fq).obj.X n))) := by
   rcases Int.lt_or_le n 0 with hn | hn
   · exact Stacks.RightAcyclicProduct.rightAcyclic_of_isZero _
       (Functor.map_isZero (totalCoefficients g' f' G)

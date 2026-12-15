@@ -34,13 +34,15 @@ flat closed immersions or by open and closed immersions, are properties of
 * [Stacks Project, Tag 083Q](https://stacks.math.columbia.edu/tag/083Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w u
 
 namespace CategoryTheory.MorphismProperty
+open scoped _root_.CategoryTheory.MorphismProperty
 
 variable {C : Type*} [Category C] {E : Type*} [Category E] {F : C ⥤ (Eᵒᵖ ⥤ Type w)}
   {P : MorphismProperty C}
@@ -54,8 +56,9 @@ theorem relative_preimage_ι {X Y : Eᵒᵖ ⥤ Type w} {G : Subfunctor X} (p : 
 end CategoryTheory.MorphismProperty
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
   (f : X ⟶ Y) (hf : IsFinitePresentation B S hS f.hom)
   {Q : CoherentObject (structureSheafQuotSituation f hf).toCoherentSituation → Prop}
   (hQ : ∀ {A' A : CoherentObject (structureSheafQuotSituation f hf).toCoherentSituation},
@@ -76,8 +79,9 @@ theorem relative_hilbertCondition_ι_of_relative_quotCondition_ι
     {P : MorphismProperty (BigFppfOver B S hS)}
     (h : P.relative uliftYoneda.{u + 1} ((structureSheafQuotSituation f hf).quotCondition Q hQ).ι) :
     P.relative uliftYoneda.{u + 1} (hilbertCondition f hf Q hQ).ι :=
-  MorphismProperty.relative_preimage_ι _ h
+  CategoryTheory.MorphismProperty.relative_preimage_ι _ h
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

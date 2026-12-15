@@ -65,12 +65,13 @@ argument by argument, never unfolded.
 * [Stacks Project, Tag 01NR](https://stacks.math.columbia.edu/tag/01NR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u m
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open AlgebraicGeometry.Scheme.Modules (pullbackSection)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules (pullbackSection)
 open Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist (basePsi)
 open Stacks.AlgebraicGeometry.ModuleLimits (pullbackComp_inv_val_app_pullbackSection)
 
@@ -425,13 +426,13 @@ theorem spaceBaseDescent_comp_modulePullbackCompIso {A : AlgebraicSpaces B S hS}
     (φ : G.objects ⟶ P) (hφ : G.target ≫ φ = G.source ≫ φ) (π : P ⟶ X) {Q : G.arrows ⟶ X}
     (ht : (G.target ≫ φ) ≫ π = Q) (hs : (G.source ≫ φ) ≫ π = Q)
     (M : Modules.{u, u} B S hS X.obj X.property) :
-    comp₂ (spaceBaseDescent B S hS G φ hφ ((modulePullback B S hS π).obj M))
-        (comp₂ ((modulePullbackCompIso B S hS G.source φ).hom.app
+    CategoryTheory.comp₂ (spaceBaseDescent B S hS G φ hφ ((modulePullback B S hS π).obj M))
+        (CategoryTheory.comp₂ ((modulePullbackCompIso B S hS G.source φ).hom.app
             ((modulePullback B S hS π).obj M))
-          (comp₂ ((modulePullbackCompIso B S hS (G.source ≫ φ) π).hom.app M)
+          (CategoryTheory.comp₂ ((modulePullbackCompIso B S hS (G.source ≫ φ) π).hom.app M)
             (pullbackTransport M hs))) =
-      comp₂ ((modulePullbackCompIso B S hS G.target φ).hom.app ((modulePullback B S hS π).obj M))
-        (comp₂ ((modulePullbackCompIso B S hS (G.target ≫ φ) π).hom.app M)
+      CategoryTheory.comp₂ ((modulePullbackCompIso B S hS G.target φ).hom.app ((modulePullback B S hS π).obj M))
+        (CategoryTheory.comp₂ ((modulePullbackCompIso B S hS (G.target ≫ φ) π).hom.app M)
           (pullbackTransport M ht)) :=
   modulePullbackUnflatten_pullbackTransport_comp_modulePullbackCompIso G.target G.source φ hφ π
     ht hs M
@@ -441,11 +442,11 @@ variables. -/
 private theorem comp_map_eq_of_chartSquares {C D : Type*} [Category C] [Category D]
     (Pt Ps : C ⥤ D) {F G : C} {Ct Cs Q M : D} (δ : Pt.obj F ⟶ Ps.obj F) (ι : F ⟶ G)
     (C3t : Pt.obj G ≅ Ct) (C3s : Ps.obj G ≅ Cs) (chT : Ct ⟶ M) (chS : Cs ⟶ M) (chSi : M ⟶ Cs)
-    (hchS : comp₂ chS chSi = 𝟙 _) (canT : Pt.obj F ⟶ Q) (canS : Ps.obj F ⟶ Q) (ιR : Q ⟶ M)
-    (hCoh : comp₂ δ canS = canT) (hsqT : comp₂ (Pt.map ι) (comp₂ C3t.hom chT) = comp₂ canT ιR)
-    (hsqS : comp₂ (Ps.map ι) (comp₂ C3s.hom chS) = comp₂ canS ιR) :
+    (hchS : CategoryTheory.comp₂ chS chSi = 𝟙 _) (canT : Pt.obj F ⟶ Q) (canS : Ps.obj F ⟶ Q) (ιR : Q ⟶ M)
+    (hCoh : CategoryTheory.comp₂ δ canS = canT) (hsqT : CategoryTheory.comp₂ (Pt.map ι) (CategoryTheory.comp₂ C3t.hom chT) = CategoryTheory.comp₂ canT ιR)
+    (hsqS : CategoryTheory.comp₂ (Ps.map ι) (CategoryTheory.comp₂ C3s.hom chS) = CategoryTheory.comp₂ canS ιR) :
     δ ≫ Ps.map ι = Pt.map ι ≫ C3t.hom ≫ chT ≫ chSi ≫ C3s.inv := by
-  simp only [comp₂_eq] at hchS hCoh hsqT hsqS
+  simp only [CategoryTheory.comp₂_eq] at hchS hCoh hsqT hsqS
   have hsqS' : Ps.map ι = canS ≫ ιR ≫ chSi ≫ C3s.inv := by
     rw [← reassoc_of% hsqS]
     simp only [reassoc_of% hchS, Iso.hom_inv_id, Category.comp_id]
@@ -463,17 +464,17 @@ theorem transitionCommutes_of_chartSquares {U V : AlgebraicSpaces B S hS} {a b :
     {Ct Cs Q M : Modules.{u, u} B S hS V.obj V.property}
     (δ : (modulePullback B S hS a).obj F ⟶ (modulePullback B S hS b).obj F) (ι : F ⟶ G)
     (C3t : (modulePullback B S hS a).obj G ≅ Ct) (C3s : (modulePullback B S hS b).obj G ≅ Cs)
-    (chT : Ct ⟶ M) (chS : Cs ⟶ M) (chSi : M ⟶ Cs) (hchS : comp₂ chS chSi = 𝟙 _)
+    (chT : Ct ⟶ M) (chS : Cs ⟶ M) (chSi : M ⟶ Cs) (hchS : CategoryTheory.comp₂ chS chSi = 𝟙 _)
     (canT : (modulePullback B S hS a).obj F ⟶ Q) (canS : (modulePullback B S hS b).obj F ⟶ Q)
-    (ιR : Q ⟶ M) (hCoh : comp₂ δ canS = canT)
-    (hsqT : comp₂ ((modulePullback B S hS a).map ι) (comp₂ C3t.hom chT) = comp₂ canT ιR)
-    (hsqS : comp₂ ((modulePullback B S hS b).map ι) (comp₂ C3s.hom chS) = comp₂ canS ιR)
+    (ιR : Q ⟶ M) (hCoh : CategoryTheory.comp₂ δ canS = canT)
+    (hsqT : CategoryTheory.comp₂ ((modulePullback B S hS a).map ι) (CategoryTheory.comp₂ C3t.hom chT) = CategoryTheory.comp₂ canT ιR)
+    (hsqS : CategoryTheory.comp₂ ((modulePullback B S hS b).map ι) (CategoryTheory.comp₂ C3s.hom chS) = CategoryTheory.comp₂ canS ιR)
     (τ : (modulePullback B S hS a).obj G ⟶ (modulePullback B S hS b).obj G)
-    (hτ : τ = comp₂ C3t.hom (comp₂ chT (comp₂ chSi C3s.inv))) :
+    (hτ : τ = CategoryTheory.comp₂ C3t.hom (CategoryTheory.comp₂ chT (CategoryTheory.comp₂ chSi C3s.inv))) :
     TransitionCommutes B S hS δ τ ι := by
   subst hτ
   unfold TransitionCommutes
-  simp only [comp₂_eq]
+  simp only [CategoryTheory.comp₂_eq]
   exact comp_map_eq_of_chartSquares _ _ δ ι C3t C3s chT chS chSi hchS canT canS ιR hCoh hsqT hsqS
 
 /-- The transport of `π^*M` along `a = b`, between the contractions along `a ≫ π` and `b ≫ π`, is
@@ -720,3 +721,4 @@ end RelativeProjSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

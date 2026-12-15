@@ -50,7 +50,8 @@ fibred category `Under.post p` of lifts. Condition (RS*) enters through
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local implicit_reducible] Deformation.Artin.squareZeroRing
   CategoryTheory.Functor.Fiber
@@ -62,9 +63,9 @@ universe u v w
 namespace Deformation.Artin
 
 variable (A : Type u) [CommRing A]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
 
 /-- An `S`-algebra `C` whose spectrum lies in the chosen big fppf site, augmented to `A`: a ring
@@ -89,7 +90,7 @@ variable {A B S hS toS hA}
 
 /-- `Spec C` as an object of the big fppf site over `S`. -/
 public abbrev siteOver (D : AugmentedSiteRing A B S hS toS hA) :=
-  (Over.mk D.structureMap : BigFppfOver B S hS)
+  (Over.mk D.structureMap : AlgebraicGeometry.BigFppfOver B S hS)
 
 /-- The augmentation `Spec A ⟶ Spec C`, as an object under `Spec A`. -/
 public abbrev under (D : AugmentedSiteRing A B S hS toS hA) := Under.mk D.arrow
@@ -131,30 +132,30 @@ public def underMap {D E : AugmentedSiteRing A B S hS toS hA} (f : Hom D E) :
     rw [Category.assoc]
     exact congrArg (fun k => eqToHom hx ≫ k) (Under.w f))
 
-variable (hp : p.IsFiberedInGroupoids)
+variable (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- Pullback of lift classes along a morphism of augmented rings `C → D`. -/
 public def map {D E : AugmentedSiteRing A B S hS toS hA} (f : Hom D E) :
     classes p x hx D → classes p x hx E :=
   letI := underPost_isFibered p hp x
-  (Under.post p).isoClassPresheaf.map (underMap p x hx f).op
+  (CategoryTheory.Functor.isoClassPresheaf (Under.post p)).map (underMap p x hx f).op
 
 /-- Pullback of lift classes is functorial. -/
 public theorem map_comp {D E F : AugmentedSiteRing A B S hS toS hA}
     (f : Hom D E) (g : Hom E F) (z : classes p x hx D) :
     map p x hx hp (g ≫ f) z = map p x hx hp g (map p x hx hp f z) := by
   let := underPost_isFibered p hp x
-  change (Under.post p).isoClassPresheaf.map ((underMap p x hx g) ≫
+  change (CategoryTheory.Functor.isoClassPresheaf (Under.post p)).map ((underMap p x hx g) ≫
     (underMap p x hx f)).op z = _
   exact ConcreteCategory.congr_hom
-    ((Under.post p).isoClassPresheaf.map_comp (underMap p x hx f).op
+    ((CategoryTheory.Functor.isoClassPresheaf (Under.post p)).map_comp (underMap p x hx f).op
       (underMap p x hx g).op) z
 
 /-- Pullback of lift classes along the identity is the identity. -/
 public theorem map_id (D : AugmentedSiteRing A B S hS toS hA)
     (z : classes p x hx D) : map p x hx hp (𝟙 D.under) z = z := by
   let := underPost_isFibered p hp x
-  change (Under.post p).isoClassPresheaf.map (𝟙 _) z = z
+  change (CategoryTheory.Functor.isoClassPresheaf (Under.post p)).map (𝟙 _) z = z
   simp
 
 /-- Pullback along an isomorphism of augmented rings is a bijection of lift classes. -/
@@ -185,7 +186,7 @@ public theorem map_eq_of_lift {D E : AugmentedSiteRing A B S hS toS hA}
       Under.eqToHom_right d.property] using IsHomLift.fac' p f.right φ
   have hc := (underPost_isFiberedInGroupoids p hp x).isStronglyCartesian_homLift
     (underMap p x hx f) ψ
-  exact (Functor.isoClassMk_eq_pullbackFiber_of_isCartesian _ d e ψ hψ
+  exact (CategoryTheory.Functor.isoClassMk_eq_pullbackFiber_of_isCartesian _ d e ψ hψ
     hc.isCartesian_of_isStronglyCartesian).symm
 
 /-- Every pullback of a lift class has a representative with a strongly cartesian arrow to the
@@ -198,7 +199,7 @@ public theorem representative_map {D E : AugmentedSiteRing A B S hS toS hA}
       p.IsStronglyCartesian f.right φ ∧ e.val.hom ≫ φ = d.val.hom ∧
       map p x hx hp f (Quotient.mk _ d) = Quotient.mk _ e := by
   let := underPost_isFibered p hp x
-  let c := Functor.chosenPullbacks (Under.post p : Under x ⥤ Under (p.obj x))
+  let c := CategoryTheory.Functor.chosenPullbacks (Under.post p : Under x ⥤ Under (p.obj x))
   let e := c.obj (underMap p x hx f) d
   let φ := c.map (underMap p x hx f) d
   have hφ : p.IsHomLift f.right φ.right :=
@@ -216,33 +217,33 @@ variable {A B S hS toS hA}
 
 /-- **Condition (RS*) on lift classes.** For a fibre product `P = D ×_A E` of augmented rings with
 `E → A` surjective with square-zero kernel, `Lift(x, P) → Lift(x, D) × Lift(x, E)` is bijective. -/
-public theorem pair_bijective (hp : p.IsFiberedInGroupoids)
+public theorem pair_bijective (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hRS : SatisfiesRSStar B S hS p hp)
     (D E P : AugmentedSiteRing A B S hS toS hA)
     (i : Hom P D) (j : Hom P E)
     (hpb : IsPullback
-      ((BigFppfOver.toScheme B S hS).map i.right).appTop
-      ((BigFppfOver.toScheme B S hS).map j.right).appTop
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i.right).appTop
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j.right).appTop
       (Spec.map (CommRingCat.ofHom D.aug)).appTop
       (Spec.map (CommRingCat.ofHom E.aug)).appTop)
     (hsurj : Function.Surjective E.aug) (hsq : (RingHom.ker E.aug) ^ 2 = ⊥) :
     Function.Bijective (fun z : classes p x hx P =>
       (map p x hx hp i z, map p x hx hp j z)) := by
   let : p.IsFibered := hp.isFibered
-  let c := Functor.chosenPullbacks p
-  let U : BigFppfOver B S hS :=
+  let c := CategoryTheory.Functor.chosenPullbacks p
+  let U : AlgebraicGeometry.BigFppfOver B S hS :=
     algebraOver A B S hS toS hA
-  let V : BigFppfOver B S hS := D.siteOver
-  let W : BigFppfOver B S hS := E.siteOver
-  let Z : BigFppfOver B S hS := P.siteOver
+  let V : AlgebraicGeometry.BigFppfOver B S hS := D.siteOver
+  let W : AlgebraicGeometry.BigFppfOver B S hS := E.siteOver
+  let Z : AlgebraicGeometry.BigFppfOver B S hS := P.siteOver
   let f : U ⟶ V := D.arrow
   let g : U ⟶ W := E.arrow
   let ii : V ⟶ Z := i.right
   let jj : W ⟶ Z := j.right
   have h : f ≫ ii = g ≫ jj := (Under.w i).trans (Under.w j).symm
-  have hf : (BigFppfOver.toScheme B S hS).map f =
+  have hf : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f =
       Spec.map (CommRingCat.ofHom D.aug) := D.arrow_eq
-  have hg : (BigFppfOver.toScheme B S hS).map g =
+  have hg : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g =
       Spec.map (CommRingCat.ofHom E.aug) := E.arrow_eq
   obtain ⟨e, he₁, _, he₃⟩ :=
     exists_squareZeroLiftEquivalenceOnBigFppfOver
@@ -265,7 +266,7 @@ public theorem pair_bijective (hp : p.IsFiberedInGroupoids)
       (e.functor.obj t).2 = isoFiberRestrict p c E.arrow ⟨x, hx⟩
         j.right (D.arrow ≫ i.right) ((Under.w j).trans (Under.w i).symm) t := by
     intro t
-    refine ⟨Functor.IsoFiber.ext (he₁ t).1 ?_, Functor.IsoFiber.ext (he₁ t).2 (he₃ t).2⟩
+    refine ⟨CategoryTheory.Functor.IsoFiber.ext (he₁ t).1 ?_, CategoryTheory.Functor.IsoFiber.ext (he₁ t).2 (he₃ t).2⟩
     refine (he₃ t).1.trans (heq_of_eq ?_)
     change ((c.pullbackFunctorCompIso D.arrow i.right).symm.app t.obj.left).hom ≫
         t.obj.hom =
@@ -294,9 +295,9 @@ public theorem contains_pullback {R T : CommRingCat.{u}}
           ((le_max_right _ _).trans (le_max_right _ _)) zero_le zero_le
       _ = _ := Cardinal.mul_eq_self (le_max_left _ _)
   rcases le_total (Cardinal.mk R) (Cardinal.mk T) with h | h
-  · exact Scheme.size_Spec_lt_of_mk_le_max (R := T) B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
+  · exact AlgebraicGeometry.Scheme.size_Spec_lt_of_mk_le_max (R := T) B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
       hT (by simpa [max_eq_right h] using hbound)
-  · exact Scheme.size_Spec_lt_of_mk_le_max (R := R) B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
+  · exact AlgebraicGeometry.Scheme.size_Spec_lt_of_mk_le_max (R := R) B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
       hR (by simpa [max_eq_left h] using hbound)
 
 namespace AugmentedSiteRing
@@ -393,13 +394,13 @@ public abbrev classes {R : AugmentedSiteRing A B S hS toS hA}
   AugmentedSiteRing.classes p x hx D.toAffine
 
 /-- Pullback of lift classes along a ring map under `R`. -/
-public abbrev map {R : AugmentedSiteRing A B S hS toS hA} (hp : p.IsFiberedInGroupoids)
+public abbrev map {R : AugmentedSiteRing A B S hS toS hA} (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {D E : BasedSiteRing A B S hS toS hA R} (f : RingMap D E) :
     classes p x hx D → classes p x hx E :=
   AugmentedSiteRing.map p x hx hp f.toHom
 
 /-- Pullback of lift classes along ring maps under `R` is functorial. -/
-public theorem map_comp {R : AugmentedSiteRing A B S hS toS hA} (hp : p.IsFiberedInGroupoids)
+public theorem map_comp {R : AugmentedSiteRing A B S hS toS hA} (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {D E F : BasedSiteRing A B S hS toS hA R}
     (g : RingMap E F) (f : RingMap D E) (z : classes p x hx D) :
     map p x hx hp (g.comp f) z = map p x hx hp g (map p x hx hp f z) := by
@@ -453,7 +454,7 @@ public def lift {R : AugmentedSiteRing A B S hS toS hA} {D E F : BasedSiteRing A
 
 /-- **Condition (RS*) on lift classes, for rings under `R`.** If `E → A` is surjective with
 square-zero kernel, `Lift(x, D ×_A E) → Lift(x, D) × Lift(x, E)` is bijective. -/
-public theorem pair_bijective {R : AugmentedSiteRing A B S hS toS hA} (hp : p.IsFiberedInGroupoids)
+public theorem pair_bijective {R : AugmentedSiteRing A B S hS toS hA} (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hRS : SatisfiesRSStar B S hS p hp)
     (D E : BasedSiteRing A B S hS toS hA R)
     (hsurj : Function.Surjective E.aug) (hsq : (RingHom.ker E.aug) ^ 2 = ⊥) :
@@ -526,7 +527,7 @@ public theorem squareZeroMap_right (R : AugmentedSiteRing A B S hS toS hA) {M N 
 
 /-- The identification of the tangent functor with lift classes over `A[M]` is natural for
 pullback along `A[M] → A[N]`. -/
-public theorem tangent_natural (R : AugmentedSiteRing A B S hS toS hA) (hp : p.IsFiberedInGroupoids)
+public theorem tangent_natural (R : AugmentedSiteRing A B S hS toS hA) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (T : TangentFunctorData A B S hS toS hA p x hx)
     {M N : SiteModule A B} (f : M ⟶ N)
     (a : T.functor.obj M) :
@@ -545,7 +546,7 @@ public def RingMap.id (R : AugmentedSiteRing A B S hS toS hA)
   base_fac := rfl
 
 /-- Pullback along the identity is the identity. -/
-public theorem map_id (R : AugmentedSiteRing A B S hS toS hA) (hp : p.IsFiberedInGroupoids)
+public theorem map_id (R : AugmentedSiteRing A B S hS toS hA) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (D : BasedSiteRing A B S hS toS hA R) (z : classes p x hx D) :
     map p x hx hp (RingMap.id R D) z = z := by
   have h : (RingMap.id R D).toHom = 𝟙 D.toAffine.under :=
@@ -571,7 +572,7 @@ public def RingMap.inverse (R : AugmentedSiteRing A B S hS toS hA)
     simpa [he] using (RingHom.congr_fun f.base_fac r).symm
 
 /-- Pullback along a ring isomorphism under `R` is a bijection of lift classes. -/
-public def equivOfRingEquiv (R : AugmentedSiteRing A B S hS toS hA) (hp : p.IsFiberedInGroupoids)
+public def equivOfRingEquiv (R : AugmentedSiteRing A B S hS toS hA) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {D E : BasedSiteRing A B S hS toS hA R}
     (f : RingMap D E) (e : D.ring ≃+* E.ring) (he : f.hom = e.toRingHom) :
     classes p x hx D ≃ classes p x hx E where
@@ -589,3 +590,4 @@ public def equivOfRingEquiv (R : AugmentedSiteRing A B S hS toS hA) (hp : p.IsFi
 end BasedSiteRing
 
 end Deformation.Artin
+end Stacks

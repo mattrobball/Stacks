@@ -57,20 +57,22 @@ dimension of its local ring is [Stacks, Tag 0A21] applied to the fibre.
 * [Stacks Project, Tag 0A21](https://stacks.math.columbia.edu/tag/0A21)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The case `dim_x(X_s) = 0` of [Stacks, Tag 0570]**, in the weakened form
 `AlgebraicGeometry.HasQuasiFiniteSlice`. A point at which a morphism locally of finite
 presentation is flat and whose fibre has local dimension zero there has an open neighbourhood
 which is flat, locally of finite presentation and locally quasi-finite over the base. -/
-theorem hasQuasiFiniteSlice_of_fiberDimensionAt_eq_zero {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFinitePresentation f] (x : X) (hflat : IsFlatAt f.toLRSHom.toShHom x)
+theorem hasQuasiFiniteSlice_of_fiberDimensionAt_eq_zero {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (x : X) (hflat : IsFlatAt f.toLRSHom.toShHom x)
     (hdim : topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = 0) :
     HasQuasiFiniteSlice f x := by
   have hqf : quasiFiniteAt f x := (quasiFiniteAt_iff_fiberDimensionAt_eq_zero f x).mpr hdim
@@ -78,7 +80,7 @@ theorem hasQuasiFiniteSlice_of_fiberDimensionAt_eq_zero {X S : Scheme.{u}} (f : 
   let F : X.Opens := ⟨{y : X | IsFlatAt f.toLRSHom.toShHom y}, isOpen_setOf_isFlatAt f⟩
   let Z : X.Opens := Q ⊓ F
   have hxZ : x ∈ Z := ⟨(mem_quasiFiniteLocus_iff f x).mpr hqf, hflat⟩
-  have hqfZ : LocallyQuasiFinite (Z.ι ≫ f) := by
+  have hqfZ : AlgebraicGeometry.LocallyQuasiFinite (Z.ι ≫ f) := by
     rw [← X.homOfLE_ι (inf_le_left : Z ≤ Q), Category.assoc]
     infer_instance
   exact ⟨Z.toScheme, Z.ι, ⟨x, hxZ⟩, inferInstance, rfl,
@@ -87,13 +89,13 @@ theorem hasQuasiFiniteSlice_of_fiberDimensionAt_eq_zero {X S : Scheme.{u}} (f : 
 /-- **[Stacks, Tag 0A21] applied to a fibre.** At a point which is closed in its fibre, the local
 dimension of the fibre is the Krull dimension of the local ring of the fibre there: the fibre is
 locally of finite type over the residue field of its base point. -/
-theorem topologicalKrullDimAt_fiber_eq_ringKrullDim_stalk {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (x : X)
+theorem topologicalKrullDimAt_fiber_eq_ringKrullDim_stalk {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X)
     (hclosed : IsClosed ({f.asFiber x} : Set (f.fiber (f x)))) :
     topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) =
       ringKrullDim ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) := by
-  have hft : LocallyOfFiniteType (f.fiberToSpecResidueField (f x)) := by
-    change LocallyOfFiniteType (Limits.pullback.snd f (S.fromSpecResidueField (f x)))
+  have hft : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField (f x)) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (Limits.pullback.snd f (S.fromSpecResidueField (f x)))
     infer_instance
   exact topologicalKrullDimAt_eq_krullDimOfRing_stalk (S.residueField (f x)) (f.fiber (f x))
     (f.fiberToSpecResidueField (f x)) (f.asFiber x) hclosed
@@ -103,9 +105,9 @@ theorem topologicalKrullDimAt_fiber_eq_ringKrullDim_stalk {X S : Scheme.{u}} (f 
 `AlgebraicGeometry.HasQuasiFiniteSlices`: a point which is closed in its fibre, at which a
 locally finitely presented morphism is Cohen–Macaulay, and whose fibre has a zero-dimensional
 local ring there, admits a locally quasi-finite slice. -/
-theorem hasQuasiFiniteSlice_of_isCohenMacaulayAt_of_ringKrullDim_eq_zero {X S : Scheme.{u}}
-    (f : X ⟶ S) [LocallyOfFinitePresentation f] (x : X)
-    (hf : ∀ y : S, IsLocallyNoetherian (f.fiber y)) (hCM : f.IsCohenMacaulayAt hf x)
+theorem hasQuasiFiniteSlice_of_isCohenMacaulayAt_of_ringKrullDim_eq_zero {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation f] (x : X)
+    (hf : ∀ y : S, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y)) (hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulayAt f hf x))
     (hclosed : IsClosed ({f.asFiber x} : Set (f.fiber (f x))))
     (hdim : ringKrullDim ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) = 0) :
     HasQuasiFiniteSlice f x :=
@@ -115,3 +117,4 @@ theorem hasQuasiFiniteSlice_of_isCohenMacaulayAt_of_ringKrullDim_eq_zero {X S : 
 end AlgebraicGeometry
 
 end
+end Stacks

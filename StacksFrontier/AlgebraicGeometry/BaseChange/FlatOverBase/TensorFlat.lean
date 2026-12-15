@@ -41,12 +41,14 @@ charts: there `P` becomes `M̃` for a K-flat complex `M` of modules over `A = �
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPullbackTensor (pullbackComplex)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -59,9 +61,9 @@ attribute [local instance 10000] HasDerivedCategory.standard
 of `tensorFlatBaseChangeMap`, with the ordinary pullback of `𝒢^•` on the right, is an
 isomorphism. -/
 @[stacks 0A1D]
-theorem isIso_tensorFlatBaseChangeMap_of_isPullback {X X' S S' : Scheme.{u}} (f : X ⟶ S)
+theorem isIso_tensorFlatBaseChangeMap_of_isPullback {X X' S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X) (hsq : IsPullback g' f' f g)
-    (hqc : QuasiCompact f) (hqs : QuasiSeparated f)
+    (hqc : AlgebraicGeometry.QuasiCompact f) (hqs : AlgebraicGeometry.QuasiSeparated f)
     (sq : g'.toLRSHom.toShHom ≫ f.toLRSHom.toShHom =
       f'.toLRSHom.toShHom ≫ g.toLRSHom.toShHom)
     (E : DerivedCategory X.Modules)
@@ -84,3 +86,4 @@ theorem isIso_tensorFlatBaseChangeMap_of_isPullback {X X' S S' : Scheme.{u}} (f 
   exact (isIso_derivedBaseChangeComp_tensor_iff_of_iso f g f' g' sq e _ _ _).1 k₂
 
 end AlgebraicGeometry
+end Stacks

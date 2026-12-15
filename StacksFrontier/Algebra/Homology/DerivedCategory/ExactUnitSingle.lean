@@ -109,7 +109,7 @@ variable {C : Type u} {D : Type u'} [Category.{v} C] [Category.{v'} D] [Abelian 
 restriction of its action on the unbounded one.** It is defined as a
 `CategoryTheory.ObjectProperty.lift` of that action, so this holds by definition. -/
 public theorem ι_map_mapDerivedCategoryPlus_map {K L : DerivedCategory.Plus C} (f : K ⟶ L) :
-    DerivedCategory.Plus.ι.map (F.mapDerivedCategoryPlus.map f) =
+    DerivedCategory.Plus.ι.map ((CategoryTheory.Functor.mapDerivedCategoryPlus F).map f) =
       F.mapDerivedCategory.map (DerivedCategory.Plus.ι.map f) :=
   rfl
 
@@ -202,11 +202,11 @@ Both sides are `DerivedCategory.Plus.ι`-preimages; the identity is
 `exactSingleFunctorRightDerivedPlusIso_residual_unbounded`. -/
 public theorem exactSingleFunctorRightDerivedPlusIso_residual (X : C) :
     (exactMapDerivedCategoryPlusSingle F 0).inv.app X ≫
-        F.mapDerivedCategoryPlus.map
-            ((Functor.singleFunctorPlusIsoCompQh (A := C) 0).hom.app X) ≫
-          F.mapDerivedCategoryPlusFactorsh.hom.app
+        (CategoryTheory.Functor.mapDerivedCategoryPlus F).map
+            ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := C) 0).hom.app X) ≫
+          (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh F).hom.app
             ((HomotopyCategory.Plus.singleFunctor C 0).obj X) =
-      (Functor.mapSingleFunctorCompQhIso F).inv.app X := by
+      (CategoryTheory.Functor.mapSingleFunctorCompQhIso F).inv.app X := by
   refine DerivedCategory.Plus.ι.map_injective ?_
   refine Eq.trans (DerivedCategory.Plus.ι.map_comp _ _) ?_
   refine Eq.trans (CategoryTheory.whisker_eq _ (DerivedCategory.Plus.ι.map_comp _ _)) ?_
@@ -237,23 +237,23 @@ public theorem exactSingleFunctorRightDerivedPlusIso_hom :
       Stacks.DerivedIndexing.rightDerivedPlusUnitSingle F := by
   refine NatTrans.ext (funext fun X => ?_)
   refine (cancel_mono (F.rightDerivedFunctorPlus.map
-    ((Functor.singleFunctorPlusIsoCompQh (A := C) 0).hom.app X))).1 ?_
+    ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := C) 0).hom.app X))).1 ?_
   have hL : (exactSingleFunctorRightDerivedPlusIso F 0).hom.app X =
       (exactMapDerivedCategoryPlusSingle F 0).inv.app X ≫
         (exactMapDerivedCategoryPlusIso F).hom.app
           ((DerivedCategory.Plus.singleFunctor C 0).obj X) := rfl
   have hQh : (exactMapDerivedCategoryPlusIso F).hom.app
         (DerivedCategory.Plus.Qh.obj ((HomotopyCategory.Plus.singleFunctor C 0).obj X)) =
-      F.mapDerivedCategoryPlusFactorsh.hom.app
+      (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh F).hom.app
           ((HomotopyCategory.Plus.singleFunctor C 0).obj X) ≫
         F.rightDerivedFunctorPlusUnith.app ((HomotopyCategory.Plus.singleFunctor C 0).obj X) :=
     exactMapDerivedCategoryPlusIso_hom_app_Qh F _
   have hnat := ((exactMapDerivedCategoryPlusIso F).hom.naturality
-    ((Functor.singleFunctorPlusIsoCompQh (A := C) 0).hom.app X)).symm
+    ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := C) 0).hom.app X)).symm
   have e₁ : (exactSingleFunctorRightDerivedPlusIso F 0).hom.app X ≫
         F.rightDerivedFunctorPlus.map
-          ((Functor.singleFunctorPlusIsoCompQh (A := C) 0).hom.app X) =
-      (Functor.mapSingleFunctorCompQhIso F).inv.app X ≫
+          ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := C) 0).hom.app X) =
+      (CategoryTheory.Functor.mapSingleFunctorCompQhIso F).inv.app X ≫
         F.rightDerivedFunctorPlusUnith.app
           ((HomotopyCategory.Plus.singleFunctor C 0).obj X) := by
     refine Eq.trans (CategoryTheory.eq_whisker hL _) ?_
@@ -266,8 +266,8 @@ public theorem exactSingleFunctorRightDerivedPlusIso_hom :
       (exactSingleFunctorRightDerivedPlusIso_residual F X) _
   have e₂ : (Stacks.DerivedIndexing.rightDerivedPlusUnitSingle F).app X ≫
         F.rightDerivedFunctorPlus.map
-          ((Functor.singleFunctorPlusIsoCompQh (A := C) 0).hom.app X) =
-      (Functor.mapSingleFunctorCompQhIso F).inv.app X ≫
+          ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := C) 0).hom.app X) =
+      (CategoryTheory.Functor.mapSingleFunctorCompQhIso F).inv.app X ≫
         F.rightDerivedFunctorPlusUnith.app
           ((HomotopyCategory.Plus.singleFunctor C 0).obj X) := by
     refine Eq.trans (CategoryTheory.eq_whisker

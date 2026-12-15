@@ -46,6 +46,7 @@ the maximal ideal to pull back into the maximal ideal.
 * [Stacks Project, Tag 00HR](https://stacks.math.columbia.edu/tag/00HR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -53,6 +54,7 @@ open scoped TensorProduct
 universe u v w t
 
 namespace Module
+open scoped _root_.Module
 
 variable {R : Type u} [CommRing R] [IsLocalRing R] {T : Type v} [CommRing T] [IsLocalRing T]
   [Algebra R T] [Module.Flat R T] [IsLocalHom (algebraMap R T)]
@@ -100,3 +102,4 @@ public theorem FinitePresentation.of_tensorProduct_of_flat_of_isLocalHom
 end Module
 
 end
+end Stacks

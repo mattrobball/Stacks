@@ -24,6 +24,7 @@ localization at the nonzerodivisors.
 
 @[expose] public section
 
+namespace Stacks
 variable {R : Type*} [CommRing R]
 
 /-- **In a reduced ring an element outside every minimal prime is a nonzerodivisor**: anything it
@@ -42,22 +43,23 @@ theorem mem_nonZeroDivisors_of_forall_notMem_minimalPrimes [IsReduced R] {d : R}
   exact IsReduced.eq_zero x ⟨n, by simpa using hn⟩
 
 namespace IsLocalRing
+open scoped _root_.IsLocalRing
 
 variable [IsLocalRing R]
 
 /-- In a local ring of dimension one the maximal ideal has height one. -/
 private theorem height_maximalIdeal_eq_one (hdim : ringKrullDim R = 1) :
-    (maximalIdeal R).height = 1 := by
-  have := maximalIdeal_height_eq_ringKrullDim (R := R)
+    (IsLocalRing.maximalIdeal R).height = 1 := by
+  have := IsLocalRing.maximalIdeal_height_eq_ringKrullDim (R := R)
   rw [hdim] at this
   exact_mod_cast this
 
 /-- In a local ring of dimension one every prime other than the maximal ideal is minimal, and
 the maximal ideal is not. -/
 theorem mem_minimalPrimes_of_ne_maximalIdeal (hdim : ringKrullDim R = 1) {p : Ideal R}
-    [p.IsPrime] (hp : p ≠ maximalIdeal R) : p ∈ minimalPrimes R := by
+    [p.IsPrime] (hp : p ≠ IsLocalRing.maximalIdeal R) : p ∈ minimalPrimes R := by
   rw [← Ideal.height_eq_zero_iff]
-  have hlt : p < maximalIdeal R := lt_of_le_of_ne (le_maximalIdeal (Ideal.IsPrime.ne_top ‹_›)) hp
+  have hlt : p < IsLocalRing.maximalIdeal R := lt_of_le_of_ne (IsLocalRing.le_maximalIdeal (Ideal.IsPrime.ne_top ‹_›)) hp
   have h := Ideal.height_add_one_le_of_lt_of_isPrime hlt
   rw [height_maximalIdeal_eq_one hdim] at h
   have h' : p.height + 1 ≤ 0 + 1 := by simpa using h
@@ -66,7 +68,7 @@ theorem mem_minimalPrimes_of_ne_maximalIdeal (hdim : ringKrullDim R = 1) {p : Id
 /-- In a local ring of dimension one the maximal ideal is not a minimal prime, since its height
 is one. -/
 theorem maximalIdeal_notMem_minimalPrimes (hdim : ringKrullDim R = 1) :
-    maximalIdeal R ∉ minimalPrimes R := by
+    IsLocalRing.maximalIdeal R ∉ minimalPrimes R := by
   intro h
   have := height_maximalIdeal_eq_one hdim
   rw [Ideal.height_eq_zero_iff.mpr h] at this
@@ -79,25 +81,25 @@ fractions: every nonzerodivisor lies in no minimal prime, so its radical is the 
 and it divides a power of `d`. -/
 theorem exists_mem_maximalIdeal_isLocalization_nonZeroDivisors [IsNoetherianRing R] [IsReduced R]
     (hdim : ringKrullDim R = 1) :
-    ∃ d ∈ maximalIdeal R, (∀ p : Ideal R, p.IsPrime → d ∈ p → p = maximalIdeal R) ∧
+    ∃ d ∈ IsLocalRing.maximalIdeal R, (∀ p : Ideal R, p.IsPrime → d ∈ p → p = IsLocalRing.maximalIdeal R) ∧
       ∀ (L : Type*) [CommRing L] [Algebra R L] [IsLocalization.Away d L],
         IsLocalization (nonZeroDivisors R) L := by
   classical
   let S : Finset (Ideal R) := (Ideal.finite_minimalPrimes_of_isNoetherianRing R ⊥).toFinset
   have hS : ∀ p ∈ S, p ∈ minimalPrimes R := fun p hp => by
     simpa [S, minimalPrimes] using hp
-  have hnot : ¬ ((maximalIdeal R : Set R) ⊆ ⋃ p ∈ (↑S : Set (Ideal R)), (p : Set R)) := by
+  have hnot : ¬ ((IsLocalRing.maximalIdeal R : Set R) ⊆ ⋃ p ∈ (↑S : Set (Ideal R)), (p : Set R)) := by
     intro hsub
     obtain ⟨p, hpS, hle⟩ := (Ideal.subset_union_prime (f := fun p : Ideal R => p) ⊥ ⊥
       (fun p hp _ _ => (hS p hp).1.1)).mp hsub
-    have hpm : p = maximalIdeal R :=
-      le_antisymm (le_maximalIdeal (hS p hpS).1.1.ne_top) hle
+    have hpm : p = IsLocalRing.maximalIdeal R :=
+      le_antisymm (IsLocalRing.le_maximalIdeal (hS p hpS).1.1.ne_top) hle
     exact maximalIdeal_notMem_minimalPrimes hdim (hpm ▸ hS p hpS)
   obtain ⟨d, hdm, hdS⟩ := Set.not_subset.mp hnot
   have hdmin : ∀ p ∈ minimalPrimes R, d ∉ p := by
     intro p hp hdp
     exact hdS (Set.mem_biUnion (x := p) (by simpa [S, minimalPrimes] using hp) hdp)
-  have hprime : ∀ p : Ideal R, p.IsPrime → d ∈ p → p = maximalIdeal R := by
+  have hprime : ∀ p : Ideal R, p.IsPrime → d ∈ p → p = IsLocalRing.maximalIdeal R := by
     intro p hp hdp
     by_contra hne
     exact hdmin p (mem_minimalPrimes_of_ne_maximalIdeal hdim hne) hdp
@@ -108,7 +110,7 @@ theorem exists_mem_maximalIdeal_isLocalization_nonZeroDivisors [IsNoetherianRing
   have hrad : d ∈ (Ideal.span {n}).radical := by
     rw [Ideal.radical_eq_sInf, Submodule.mem_sInf]
     rintro J ⟨hnJ, hJ⟩
-    have hJm : J = maximalIdeal R := by
+    have hJm : J = IsLocalRing.maximalIdeal R := by
       by_contra hne
       have hmin := mem_minimalPrimes_of_ne_maximalIdeal hdim hne
       exact Set.disjoint_left.mp (Ideal.disjoint_nonZeroDivisors_of_mem_minimalPrimes hmin)
@@ -118,3 +120,4 @@ theorem exists_mem_maximalIdeal_isLocalization_nonZeroDivisors [IsNoetherianRing
   exact ⟨d ^ k, ⟨k, rfl⟩, Ideal.mem_span_singleton.mp hk⟩
 
 end IsLocalRing
+end Stacks

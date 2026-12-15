@@ -55,15 +55,17 @@ hypothesis here.
 * [Stacks Project, Tag 0EMY](https://stacks.math.columbia.edu/tag/0EMY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The elementary étale neighborhood of the image of `x` in `X` obtained from an elementary étale
@@ -148,3 +150,4 @@ noncomputable def henselianLocalRingRingEquivOfIsOpenImmersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

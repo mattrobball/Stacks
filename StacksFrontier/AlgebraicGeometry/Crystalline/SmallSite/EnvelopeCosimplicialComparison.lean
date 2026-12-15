@@ -50,6 +50,7 @@ two.
 * [Stacks Project, Tag 07LF](https://stacks.math.columbia.edu/tag/07LF)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -59,7 +60,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry
 
 universe u v w r
 
@@ -304,11 +305,11 @@ omit [IsAffine S.X] [IsAffine S.S.scheme] in
 theorem wholeSpaceSystemEnvelopeRingEquiv_map {n m : SimplexCategory} (φ : n ⟶ m)
     (x : ((wholeSpaceSystemEnvelope hp n.len).ring : Type u)) :
     wholeSpaceSystemEnvelopeRingEquiv hp m.len
-        (((_root_.Crystalline.envelopeCosimplicial (affineSituation S hp)
+        (((Crystalline.envelopeCosimplicial (affineSituation S hp)
           (wholeSpacePresentation S hp)
           (wholeSpacePresentation_surjective S hp)).map φ).hom.toRingHom x) =
       (wholeSpaceEnvelopeRing hp).map φ (wholeSpaceSystemEnvelopeRingEquiv hp n.len x) :=
-  _root_.Crystalline.tensorPowerEnvelopeThickeningRingEquiv_envelopeCosimplicial_map
+  tensorPowerEnvelopeThickeningRingEquiv_envelopeCosimplicial_map
     (affineSituation S hp) (wholeSpacePresentation S hp)
     (wholeSpacePresentation_surjective S hp) φ x
 
@@ -325,7 +326,7 @@ theorem wholeSpaceSystemEnvelope_pAdicIdeal_pow_map (n k : ℕ) :
       (DividedPowers.pAdicIdeal (A := ((wholeSpaceSystemEnvelope hp n).ring : Type u))
           (affineSituation S hp).p ^ k).map
         (wholeSpaceSystemEnvelopeRingEquiv hp n : _ →+* _) := by
-  rw [Ideal.map_pow, _root_.Crystalline.pAdicIdeal_map_ringHom]
+  rw [Ideal.map_pow, pAdicIdeal_map_ringHom]
 
 /-- **The section ring of the level `(n, e)` of the system of [Stacks, Tag 07JN] is the finite
 level `N + e` of the degree `n` of the cosimplicial ring `...SmallSite.wholeSpaceEnvelopeRing`.**
@@ -340,7 +341,7 @@ def wholeSpaceEnvelopeRingLevelEquiv (n e : ℕ) :
         DividedPowers.pAdicIdeal
             (A := ((wholeSpaceEnvelopeRing hp).obj (SimplexCategory.mk n) : Type u))
             (affineSituation S hp).p ^
-          (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)) :=
+          (uniformLevel (affineSituation S hp) + e)) :=
   (wholeSpaceSystemLevelRingEquiv hp n e).trans
     (Ideal.quotientEquiv _ _ (wholeSpaceSystemEnvelopeRingEquiv hp n)
       (wholeSpaceSystemEnvelope_pAdicIdeal_pow_map hp n _))
@@ -366,7 +367,7 @@ theorem wholeSpaceEnvelopeRing_map_pAdicIdeal_pow_le {n m : SimplexCategory} (φ
         (affineSituation S hp).p ^ k ≤
       (DividedPowers.pAdicIdeal (A := ((wholeSpaceEnvelopeRing hp).obj m : Type u))
           (affineSituation S hp).p ^ k).comap ((wholeSpaceEnvelopeRing hp).map φ).hom := by
-  rw [← Ideal.map_le_iff_le_comap, Ideal.map_pow, _root_.Crystalline.pAdicIdeal_map_ringHom]
+  rw [← Ideal.map_le_iff_le_comap, Ideal.map_pow, pAdicIdeal_map_ringHom]
 
 /-- **The identification of the section rings of the levels with the finite levels of `D(*)` is
 natural in the cosimplicial direction.**
@@ -395,3 +396,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

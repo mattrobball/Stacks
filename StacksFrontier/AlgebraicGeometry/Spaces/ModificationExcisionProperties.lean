@@ -51,15 +51,17 @@ the statements are correspondingly stronger.
 * [Stacks Project, Tag 0BGZ](https://stacks.math.columbia.edu/tag/0BGZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Transporting a property between base changes -/
 
@@ -254,13 +256,13 @@ theorem isSeparated_iff_baseChangeFunctor_obj :
       IsSeparated B S hS
         ((baseChangeFunctor B S hS f (openComplement B S hS T)).1.obj g).obj.hom := by
   have _hci : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have hbc : StableUnderAlgebraicBaseChange B S hS (fun _ _ k => IsSeparated B S hS k) :=
     fun _ _ _ _ sq hk => (MorphismProperty.IsStableUnderBaseChange.diagonal
       (P := MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)))).of_isPullback sq hk
   refine prop_iff_prop_baseChangeFunctor_obj B S hS hbc ?_ ?_ ?_ f T hT hfT hf g
   · intro F G k _ _ hk
@@ -293,7 +295,7 @@ theorem isLocallyOfFinitePresentation_iff_baseChangeFunctor_obj :
       exact ⟨U, q, hqs, hqe, prop_pullback_fst_of_snd hbc k q hF hG
         (isAlgebraicSpace_yoneda B S hS U) h⟩)
   · intro F G k hF hG J Uj hU h
-    have hPB : ∀ j, IsAlgebraicSpace B S hS (pullback k (Uj j).ι) := fun j =>
+    have hPB : ∀ j, IsAlgebraicSpace B S hS (Limits.pullback k (Uj j).ι) := fun j =>
       isAlgebraicSpace_pullback B S hS k (Uj j).ι hF (hU.1 j).1 hG
     refine ((isLocallyOfFinitePresentation_tfae B S hS hF hG k).out 9 1).mp (by
       refine ⟨J, Uj, fun _ => PUnit.{u + 1}, fun _ _ => ⊤, hU,
@@ -324,7 +326,7 @@ theorem isLocallyOfFiniteType_iff_baseChangeFunctor_obj :
   · intro F G k hF hG J Uj hU h
     refine ((isLocallyOfFiniteType_tfae B S hS hF hG k).out 9 1).mp (by
       refine ⟨J, Uj, hU, fun j => ?_⟩
-      have hsq := Subfunctor.isPullback_preimage k (Uj j)
+      have hsq := CategoryTheory.Subfunctor.isPullback_preimage k (Uj j)
       have hP : IsAlgebraicSpace B S hS ((Uj j).preimage k).toFunctor :=
         (isAlgebraicSpace_pullback B S hS (Uj j).ι k (hU.1 j).1 hF hG).of_iso
           hsq.isoPullback.symm
@@ -420,3 +422,4 @@ theorem isFinite_iff_baseChangeFunctor_obj :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

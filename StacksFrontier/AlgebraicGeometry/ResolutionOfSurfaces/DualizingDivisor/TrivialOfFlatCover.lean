@@ -20,24 +20,26 @@ proof of the second sentence of [Stacks, Tag 0EA2].
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public section
 
-open CategoryTheory Limits Stacks.Duality
+open _root_.CategoryTheory Limits Stacks.Duality
 
 universe u
 
 namespace AlgebraicGeometry.DualizingDivisor
+open scoped _root_.AlgebraicGeometry
 
-variable {X Z₁ Z₂ : Scheme.{u}} (g₁ : Z₁ ⟶ X) (g₂ : Z₂ ⟶ X) [Flat g₁] [Flat g₂]
+variable {X Z₁ Z₂ : AlgebraicGeometry.Scheme.{u}} (g₁ : Z₁ ⟶ X) (g₂ : Z₂ ⟶ X) [AlgebraicGeometry.Flat g₁] [AlgebraicGeometry.Flat g₂]
 
 /-- The cohomology sheaves of `Lg^*K` are those of `𝒪_Z[0]` when `Lg^*K ≅ 𝒪_Z[0]`, read as
 `g^*H^i(K)`. -/
-noncomputable def pullbackHomologyIsoOfIso {Z : Scheme.{u}} (g : Z ⟶ X) [Flat g]
+noncomputable def pullbackHomologyIsoOfIso {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X) [AlgebraicGeometry.Flat g]
     (K : quasiCoherentDerivedCategory X) (e : (quasiCoherentDerivedPullback' g).obj K ≅ unitQC Z)
     (i : ℤ) :
-    (Scheme.Modules.pullback g).obj ((DerivedCategory.homologyFunctor X.Modules i).obj K.obj) ≅
+    (AlgebraicGeometry.Scheme.Modules.pullback g).obj ((DerivedCategory.homologyFunctor X.Modules i).obj K.obj) ≅
       (DerivedCategory.homologyFunctor Z.Modules i).obj
         ((DerivedCategory.singleFunctor Z.Modules 0).obj (SheafOfModules.unit Z.ringCatSheaf)) :=
   (homologyQuasiCoherentDerivedPullbackIso g K i).symm ≪≫
@@ -51,11 +53,11 @@ theorem exists_iso_singleQuasiCoherent_of_pullback_iso
     (e₂ : (quasiCoherentDerivedPullback' g₂).obj K ≅ unitQC Z₂) :
     ∃ (L : X.Modules) (hL : L.IsQuasicoherent),
       Nonempty (K ≅ singleQuasiCoherent L hL 0) ∧
-      Nonempty ((Scheme.Modules.pullback g₁).obj L ≅ SheafOfModules.unit Z₁.ringCatSheaf) ∧
-      Nonempty ((Scheme.Modules.pullback g₂).obj L ≅ SheafOfModules.unit Z₂.ringCatSheaf) := by
+      Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback g₁).obj L ≅ SheafOfModules.unit Z₁.ringCatSheaf) ∧
+      Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback g₂).obj L ≅ SheafOfModules.unit Z₂.ringCatSheaf) := by
   have hz : ∀ i : ℤ, i ≠ 0 → IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj K.obj) := by
     intro i hi
-    have hs : ∀ (Z : Scheme.{u}), IsZero ((DerivedCategory.homologyFunctor Z.Modules i).obj
+    have hs : ∀ (Z : AlgebraicGeometry.Scheme.{u}), IsZero ((DerivedCategory.homologyFunctor Z.Modules i).obj
         ((DerivedCategory.singleFunctor Z.Modules 0).obj (Scheme.unitModule Z))) :=
       fun Z => by
         rcases hi.lt_or_gt with h | h
@@ -72,13 +74,14 @@ theorem exists_iso_singleQuasiCoherent_of_pullback_iso
       (DerivedCategory.homologyFunctor X.Modules 0).mapIso φ.symm
   have hY : Y.IsQuasicoherent := (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso ψ.symm
     (K.property 0)
-  let pu : ∀ {Z : Scheme.{u}} (g : Z ⟶ X) [Flat g],
+  let pu : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X) [AlgebraicGeometry.Flat g],
       ((quasiCoherentDerivedPullback' g).obj K ≅ unitQC Z) →
-      ((Scheme.Modules.pullback g).obj Y ≅ SheafOfModules.unit Z.ringCatSheaf) :=
-    fun {Z} g _ e => (Scheme.Modules.pullback g).mapIso ψ ≪≫ pullbackHomologyIsoOfIso g K e 0 ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.pullback g).obj Y ≅ SheafOfModules.unit Z.ringCatSheaf) :=
+    fun {Z} g _ e => (AlgebraicGeometry.Scheme.Modules.pullback g).mapIso ψ ≪≫ pullbackHomologyIsoOfIso g K e 0 ≪≫
       (DerivedCategory.singleFunctorCompHomologyFunctorIso Z.Modules 0).app _
   exact ⟨Y, hY, ⟨(ObjectProperty.fullyFaithfulι _).preimageIso φ⟩, ⟨pu g₁ e₁⟩, ⟨pu g₂ e₂⟩⟩
 
 end AlgebraicGeometry.DualizingDivisor
 
 end
+end Stacks

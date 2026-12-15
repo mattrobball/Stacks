@@ -42,6 +42,7 @@ proves none of those three; it records the corollary of the third that Stacks 0E
 * [Stacks Project, Tag 0EII](https://stacks.math.columbia.edu/tag/0EII)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
@@ -49,12 +50,13 @@ open TensorProduct
 universe u
 
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 /-- The canonical map `R → R^∧` sends `a` to `a • 1`: it is the structure map of the
 `R`-algebra `AdicCompletion I R`. -/
 private lemma of_eq_smul_one {R : Type u} [CommRing R] (I : Ideal R) (a : R) :
-    of I R a = a • (1 : AdicCompletion I R) := by
-  have h : algebraMap R (AdicCompletion I R) a = of I R a := by
+    _root_.AdicCompletion.of I R a = a • (1 : AdicCompletion I R) := by
+  have h : algebraMap R (AdicCompletion I R) a = _root_.AdicCompletion.of I R a := by
     rw [AdicCompletion.algebraMap_apply (S := R)]
     simp
   rw [← h, Algebra.algebraMap_eq_smul_one]
@@ -66,7 +68,7 @@ private lemma exists_one_tmul {R : Type u} [CommRing R] (I : Ideal R) [IsAdicCom
     ∃ x : M, s = (1 : AdicCompletion I R) ⊗ₜ[R] x := by
   induction s using TensorProduct.inductionOn with
   | tmul r x =>
-      obtain ⟨a, rfl⟩ := (of_bijective I R).surjective r
+      obtain ⟨a, rfl⟩ := (_root_.AdicCompletion.of_bijective I R).surjective r
       exact ⟨a • x, by rw [of_eq_smul_one I a, TensorProduct.smul_tmul]⟩
   | add s₁ s₂ h₁ h₂ =>
       obtain ⟨x₁, rfl⟩ := h₁
@@ -83,13 +85,14 @@ public theorem isAdicComplete_of_finite_of_isNoetherianRing {R : Type u} [CommRi
     (I : Ideal R) [IsNoetherianRing R] [IsAdicComplete I R] (M : Type u) [AddCommGroup M]
     [Module R M] [Module.Finite R M] :
     IsAdicComplete I M := by
-  refine of_bijective_iff.mp
-    ⟨of_injective_iff.mpr (IsHausdorff.of_le_jacobson I M (IsAdicComplete.le_jacobson I)),
+  refine _root_.AdicCompletion.of_bijective_iff.mp
+    ⟨_root_.AdicCompletion.of_injective_iff.mpr (IsHausdorff.of_le_jacobson I M (IsAdicComplete.le_jacobson I)),
       fun y ↦ ?_⟩
-  obtain ⟨t, ht⟩ := (ofTensorProduct_bijective_of_finite_of_isNoetherian I M).surjective y
+  obtain ⟨t, ht⟩ := (_root_.AdicCompletion.ofTensorProduct_bijective_of_finite_of_isNoetherian I M).surjective y
   obtain ⟨x, rfl⟩ := exists_one_tmul I t
-  exact ⟨x, by rw [← ht, ofTensorProduct_tmul, one_smul]⟩
+  exact ⟨x, by rw [← ht, _root_.AdicCompletion.ofTensorProduct_tmul, one_smul]⟩
 
 end AdicCompletion
 
 end
+end Stacks

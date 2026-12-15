@@ -42,58 +42,60 @@ point, so the stalk there is `𝒪_{X,x} ⧸ (t)`. Mathlib's dimension drop for 
 nonzerodivisor of the maximal ideal then gives the drop.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For a scheme `X` over `Spec A`, the structure map `A →+* 𝒪_{X,x}`. -/
-noncomputable abbrev toStalkStalkMap {A : Type u} [CommRing A] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of A)) (x : X) : A →+* X.presheaf.stalk x :=
-  (StructureSheaf.toStalk A (f x) ≫ f.stalkMap x).hom
+noncomputable abbrev toStalkStalkMap {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (x : X) : A →+* X.presheaf.stalk x :=
+  (AlgebraicGeometry.StructureSheaf.toStalk A (f x) ≫ f.stalkMap x).hom
 
 /-- The structure maps to the local rings are compatible with generization. -/
-theorem baseToStalk_specializes {A : Type u} [CommRing A] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of A)) {x z : X} (h : z ⤳ x) :
+theorem baseToStalk_specializes {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) {x z : X} (h : z ⤳ x) :
     (X.presheaf.stalkSpecializes h).hom.comp (toStalkStalkMap f x) = toStalkStalkMap f z := by
   have h1 := f.stalkSpecializes_stalkMap z x h
-  have h2 : StructureSheaf.toStalk A (f x) ≫
-      (Spec (.of A)).presheaf.stalkSpecializes (f.base.hom.map_specializes h) =
-      StructureSheaf.toStalk A (f z) :=
-    StructureSheaf.toStalk_stalkSpecializes (f.base.hom.map_specializes h)
-  have key : (StructureSheaf.toStalk A (f x) ≫ f.stalkMap x) ≫
-      X.presheaf.stalkSpecializes h = StructureSheaf.toStalk A (f z) ≫ f.stalkMap z :=
+  have h2 : AlgebraicGeometry.StructureSheaf.toStalk A (f x) ≫
+      (AlgebraicGeometry.Spec (.of A)).presheaf.stalkSpecializes (f.base.hom.map_specializes h) =
+      AlgebraicGeometry.StructureSheaf.toStalk A (f z) :=
+    AlgebraicGeometry.StructureSheaf.toStalk_stalkSpecializes (f.base.hom.map_specializes h)
+  have key : (AlgebraicGeometry.StructureSheaf.toStalk A (f x) ≫ f.stalkMap x) ≫
+      X.presheaf.stalkSpecializes h = AlgebraicGeometry.StructureSheaf.toStalk A (f z) ≫ f.stalkMap z :=
     (Category.assoc _ _ _).trans
-      ((congrArg (fun m ↦ StructureSheaf.toStalk A (f x) ≫ m) h1.symm).trans
+      ((congrArg (fun m ↦ AlgebraicGeometry.StructureSheaf.toStalk A (f x) ≫ m) h1.symm).trans
         ((Category.assoc _ _ _).symm.trans (congrArg (fun m ↦ m ≫ f.stalkMap z) h2)))
   exact congrArg CommRingCat.Hom.hom key
 
 /-- The structure map of a scheme over `Spec A` is compatible with a morphism of such schemes. -/
-theorem baseToStalk_comp {A : Type u} [CommRing A] {X Z : Scheme.{u}} (j : Z ⟶ X)
-    (f : X ⟶ Spec (.of A)) (z : Z) :
+theorem baseToStalk_comp {A : Type u} [CommRing A] {X Z : AlgebraicGeometry.Scheme.{u}} (j : Z ⟶ X)
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (z : Z) :
     (j.stalkMap z).hom.comp (toStalkStalkMap f (j z)) = toStalkStalkMap (j ≫ f) z := by
-  simp only [toStalkStalkMap, Scheme.Hom.stalkMap_comp]
+  simp only [toStalkStalkMap, AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
   rfl
 
 /-- The structure map for a base changed along a ring map is the composite with that map. -/
-theorem baseToStalk_specMap {A B : Type u} [CommRing A] [CommRing B] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of B)) (φ : A →+* B) (x : X) :
-    toStalkStalkMap (f ≫ Spec.map (CommRingCat.ofHom φ)) x = (toStalkStalkMap f x).comp φ := by
-  have he : StructureSheaf.toStalk A ((Spec.map (CommRingCat.ofHom φ)) (f x)) ≫
-      (Spec.map (CommRingCat.ofHom φ)).stalkMap (f x) =
-      CommRingCat.ofHom φ ≫ StructureSheaf.toStalk B (f x) :=
-    stalkMap_toStalk (CommRingCat.ofHom φ) (f x)
-  have hcomp : (f ≫ Spec.map (CommRingCat.ofHom φ)).stalkMap x =
-      (Spec.map (CommRingCat.ofHom φ)).stalkMap (f x) ≫ f.stalkMap x :=
-    Scheme.Hom.stalkMap_comp f (Spec.map (CommRingCat.ofHom φ)) x
-  have key : StructureSheaf.toStalk A ((Spec.map (CommRingCat.ofHom φ)) (f x)) ≫
-      (f ≫ Spec.map (CommRingCat.ofHom φ)).stalkMap x =
-      CommRingCat.ofHom φ ≫ (StructureSheaf.toStalk B (f x) ≫ f.stalkMap x) :=
+theorem baseToStalk_specMap {A B : Type u} [CommRing A] [CommRing B] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of B)) (φ : A →+* B) (x : X) :
+    toStalkStalkMap (f ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) x = (toStalkStalkMap f x).comp φ := by
+  have he : AlgebraicGeometry.StructureSheaf.toStalk A ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) (f x)) ≫
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).stalkMap (f x) =
+      CommRingCat.ofHom φ ≫ AlgebraicGeometry.StructureSheaf.toStalk B (f x) :=
+    AlgebraicGeometry.stalkMap_toStalk (CommRingCat.ofHom φ) (f x)
+  have hcomp : (f ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).stalkMap x =
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).stalkMap (f x) ≫ f.stalkMap x :=
+    AlgebraicGeometry.Scheme.Hom.stalkMap_comp f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) x
+  have key : AlgebraicGeometry.StructureSheaf.toStalk A ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) (f x)) ≫
+      (f ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).stalkMap x =
+      CommRingCat.ofHom φ ≫ (AlgebraicGeometry.StructureSheaf.toStalk B (f x) ≫ f.stalkMap x) :=
     (congrArg
-      (fun m ↦ StructureSheaf.toStalk A ((Spec.map (CommRingCat.ofHom φ)) (f x)) ≫ m)
+      (fun m ↦ AlgebraicGeometry.StructureSheaf.toStalk A ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) (f x)) ≫ m)
       hcomp).trans
       ((Category.assoc _ _ _).symm.trans
         ((congrArg (fun m ↦ m ≫ f.stalkMap x) he).trans (Category.assoc _ _ _)))
@@ -101,47 +103,47 @@ theorem baseToStalk_specMap {A B : Type u} [CommRing A] [CommRing B] {X : Scheme
 
 /-- `Spec` of the structure map `A →+* 𝒪_{X,x}` is the canonical morphism from the spectrum of
 the local ring, followed by the structure morphism. -/
-theorem specMap_baseToStalk {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+theorem specMap_baseToStalk {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
     (x : X) :
-    Spec.map (CommRingCat.ofHom (toStalkStalkMap f x)) = X.fromSpecStalk x ≫ f := by
-  have h1 := Scheme.SpecMap_stalkMap_fromSpecStalk f (x := x)
-  have h2 := Spec.fromSpecStalk_eq' (CommRingCat.of A) (f x)
-  have h3 : Spec.map (StructureSheaf.toStalk A (f x) ≫ f.stalkMap x) =
-      Spec.map (f.stalkMap x) ≫ Spec.map (StructureSheaf.toStalk A (f x)) :=
-    Spec.map_comp _ _
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (toStalkStalkMap f x)) = X.fromSpecStalk x ≫ f := by
+  have h1 := AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk f (x := x)
+  have h2 := AlgebraicGeometry.Spec.fromSpecStalk_eq' (CommRingCat.of A) (f x)
+  have h3 : AlgebraicGeometry.Spec.map (AlgebraicGeometry.StructureSheaf.toStalk A (f x) ≫ f.stalkMap x) =
+      AlgebraicGeometry.Spec.map (f.stalkMap x) ≫ AlgebraicGeometry.Spec.map (AlgebraicGeometry.StructureSheaf.toStalk A (f x)) :=
+    AlgebraicGeometry.Spec.map_comp _ _
   exact h3.trans
-    ((congrArg (fun m ↦ Spec.map (f.stalkMap x) ≫ m) h2).symm.trans h1)
+    ((congrArg (fun m ↦ AlgebraicGeometry.Spec.map (f.stalkMap x) ≫ m) h2).symm.trans h1)
 
 /-- Over a domain, the structure map `A →+* 𝒪_{X,x}` is injective at a point of étaleness: the
 stalk map of an étale morphism is faithfully flat, hence injective, and the canonical map from
 `A` to the local ring of `Spec A` is injective because the complement of a prime consists of
 nonzerodivisors. -/
-theorem baseToStalk_injective_of_etaleAt {A : Type u} [CommRing A] [IsDomain A] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of A)) (x : X) (hx : EtaleAt f x) :
+theorem baseToStalk_injective_of_etaleAt {A : Type u} [CommRing A] [IsDomain A] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (x : X) (hx : EtaleAt f x) :
     Function.Injective (toStalkStalkMap f x) := by
   obtain ⟨U, hxU, hU⟩ := (etaleAt_iff_exists_open f x).mp hx
   let xU : U.toScheme := ⟨x, hxU⟩
   let g := U.ι ≫ f
-  have _ : Etale g := hU
-  let _ : Algebra ((Spec (.of A)).presheaf.stalk (g xU)) (U.toScheme.presheaf.stalk xU) :=
+  have _ : AlgebraicGeometry.Etale g := hU
+  let _ : Algebra ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (g xU)) (U.toScheme.presheaf.stalk xU) :=
     (g.stalkMap xU).hom.toAlgebra
-  have _ : Module.Flat ((Spec (.of A)).presheaf.stalk (g xU))
-      (U.toScheme.presheaf.stalk xU) := Flat.stalkMap g xU
-  have _ : IsLocalHom (algebraMap ((Spec (.of A)).presheaf.stalk (g xU))
+  have _ : Module.Flat ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (g xU))
+      (U.toScheme.presheaf.stalk xU) := AlgebraicGeometry.Flat.stalkMap g xU
+  have _ : IsLocalHom (algebraMap ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (g xU))
       (U.toScheme.presheaf.stalk xU)) := g.prop xU
-  have _ : Module.FaithfullyFlat ((Spec (.of A)).presheaf.stalk (g xU))
+  have _ : Module.FaithfullyFlat ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (g xU))
       (U.toScheme.presheaf.stalk xU) := Module.FaithfullyFlat.of_flat_of_isLocalHom
   have hg : Function.Injective (g.stalkMap xU).hom :=
     (RingHom.faithfullyFlat_algebraMap_iff.mpr
-      (inferInstance : Module.FaithfullyFlat ((Spec (.of A)).presheaf.stalk (g xU))
+      (inferInstance : Module.FaithfullyFlat ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (g xU))
         (U.toScheme.presheaf.stalk xU))).injective
   have _ : (g xU).asIdeal.IsPrime := (g xU).isPrime
-  let _ : Algebra A ((Spec (.of A)).presheaf.stalk (g xU)) :=
-    (StructureSheaf.toStalk A (g xU)).hom.toAlgebra
-  have _ : IsLocalization.AtPrime ((Spec (.of A)).presheaf.stalk (g xU)) (g xU).asIdeal :=
-    StructureSheaf.IsLocalization.to_stalk A (g xU)
-  have hA : Function.Injective (StructureSheaf.toStalk A (g xU)).hom := by
-    change Function.Injective (algebraMap A ((Spec (.of A)).presheaf.stalk (g xU)))
+  let _ : Algebra A ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (g xU)) :=
+    (AlgebraicGeometry.StructureSheaf.toStalk A (g xU)).hom.toAlgebra
+  have _ : IsLocalization.AtPrime ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (g xU)) (g xU).asIdeal :=
+    AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk A (g xU)
+  have hA : Function.Injective (AlgebraicGeometry.StructureSheaf.toStalk A (g xU)).hom := by
+    change Function.Injective (algebraMap A ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (g xU)))
     exact IsLocalization.injective _ ((g xU).asIdeal.primeCompl_le_nonZeroDivisors)
   have hinj : Function.Injective (toStalkStalkMap g xU) := hg.comp hA
   rw [← baseToStalk_comp U.ι f xU] at hinj
@@ -150,23 +152,23 @@ theorem baseToStalk_injective_of_etaleAt {A : Type u} [CommRing A] [IsDomain A] 
 /-- Over a domain, the structure map `A →+* 𝒪_{X,x}` is injective as soon as the morphism is
 étale at some generization of `x`: the structure maps are compatible with generization. -/
 theorem baseToStalk_injective_of_etaleAt_generization {A : Type u} [CommRing A] [IsDomain A]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) {x z : X} (h : z ⤳ x) (hz : EtaleAt f z) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) {x z : X} (h : z ⤳ x) (hz : EtaleAt f z) :
     Function.Injective (toStalkStalkMap f x) := by
   have hinj := baseToStalk_injective_of_etaleAt f z hz
   rw [← baseToStalk_specializes f h] at hinj
   exact Function.Injective.of_comp (f := (X.presheaf.stalkSpecializes h).hom) hinj
 
 /-- Cutting the base by `t` kills the image of `t` in the local rings of the base change. -/
-theorem baseToStalk_pullback_quotient_eq_zero {A : Type u} [CommRing A] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of A)) (t : A)
-    (x : (pullback f (Spec.map (CommRingCat.ofHom
-      (Ideal.Quotient.mk (Ideal.span {t})))) : Scheme.{u})) :
-    (pullback.fst f (Spec.map (CommRingCat.ofHom
+theorem baseToStalk_pullback_quotient_eq_zero {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (t : A)
+    (x : (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+      (Ideal.Quotient.mk (Ideal.span {t})))) : AlgebraicGeometry.Scheme.{u})) :
+    (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Ideal.Quotient.mk (Ideal.span {t}))))).stalkMap x
-        (toStalkStalkMap f ((pullback.fst f (Spec.map (CommRingCat.ofHom
+        (toStalkStalkMap f ((pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (Ideal.Quotient.mk (Ideal.span {t})))) : _ ⟶ X) x) t) = 0 := by
-  let q := Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {t})))
-  let j : pullback f q ⟶ X := pullback.fst f q
+  let q := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {t})))
+  let j : Limits.pullback f q ⟶ X := pullback.fst f q
   change (j.stalkMap x).hom.comp (toStalkStalkMap f (j x)) t = 0
   rw [baseToStalk_comp, pullback.condition, baseToStalk_specMap]
   simp only [RingHom.comp_apply, Ideal.Quotient.eq_zero_iff_mem.mpr
@@ -175,21 +177,21 @@ theorem baseToStalk_pullback_quotient_eq_zero {A : Type u} [CommRing A] {X : Sch
 /-- **The dimension drop under cutting the base by one parameter.** If the image of `t` in
 `𝒪_{X,x}` is a nonzerodivisor, then the local ring of `X ×_{Spec A} Spec (A ⧸ (t))` at a point
 over `x` has dimension one less than `𝒪_{X,x}`. -/
-theorem ringKrullDim_stalk_pullback_quotient_add_one {A : Type u} [CommRing A] {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (f : X ⟶ Spec (.of A)) (t : A)
-    (z : (pullback f (Spec.map (CommRingCat.ofHom
-      (Ideal.Quotient.mk (Ideal.span {t})))) : Scheme.{u}))
-    (hnz : toStalkStalkMap f ((pullback.fst f (Spec.map (CommRingCat.ofHom
+theorem ringKrullDim_stalk_pullback_quotient_add_one {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (t : A)
+    (z : (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+      (Ideal.Quotient.mk (Ideal.span {t})))) : AlgebraicGeometry.Scheme.{u}))
+    (hnz : toStalkStalkMap f ((pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Ideal.Quotient.mk (Ideal.span {t})))) : _ ⟶ X) z) t ∈
-      nonZeroDivisors (X.presheaf.stalk ((pullback.fst f (Spec.map (CommRingCat.ofHom
+      nonZeroDivisors (X.presheaf.stalk ((pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Ideal.Quotient.mk (Ideal.span {t})))) : _ ⟶ X) z))) :
-    ringKrullDim ((pullback f (Spec.map (CommRingCat.ofHom
+    ringKrullDim ((Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Ideal.Quotient.mk (Ideal.span {t}))))).presheaf.stalk z) + 1 =
-      ringKrullDim (X.presheaf.stalk ((pullback.fst f (Spec.map (CommRingCat.ofHom
+      ringKrullDim (X.presheaf.stalk ((pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Ideal.Quotient.mk (Ideal.span {t})))) : _ ⟶ X) z)) := by
   let I := Ideal.span {t}
-  let q := Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))
-  let j : pullback f q ⟶ X := pullback.fst f q
+  let q := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))
+  let j : Limits.pullback f q ⟶ X := pullback.fst f q
   let x := j z
   let R : Type u := X.presheaf.stalk x
   let φ : A →+* R := toStalkStalkMap f x
@@ -206,9 +208,9 @@ theorem ringKrullDim_stalk_pullback_quotient_add_one {A : Type u} [CommRing A] {
   have hIJ : I ≤ Ideal.comap φ J :=
     (Ideal.span_singleton_le_iff_mem _).mpr (Ideal.subset_span (Set.mem_singleton (φ t)))
   let ψ := Ideal.quotientMap J φ hIJ
-  let p : Spec (.of (R ⧸ J)) ⟶ Spec (.of R) := Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))
-  let b : Spec (.of (R ⧸ J)) ⟶ Spec (.of (A ⧸ I)) :=
-    Spec.map (CommRingCat.ofHom ψ)
+  let p : AlgebraicGeometry.Spec (.of (R ⧸ J)) ⟶ AlgebraicGeometry.Spec (.of R) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))
+  let b : AlgebraicGeometry.Spec (.of (R ⧸ J)) ⟶ AlgebraicGeometry.Spec (.of (A ⧸ I)) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ)
   have hpo : IsPushout (CommRingCat.ofHom (Ideal.Quotient.mk I)) (CommRingCat.ofHom φ)
       (CommRingCat.ofHom ψ) (CommRingCat.ofHom (Ideal.Quotient.mk J)) := by
     apply RingedSpaceThickening.ring_isPushout_of_surjective_of_ker_eq_map
@@ -219,41 +221,41 @@ theorem ringKrullDim_stalk_pullback_quotient_add_one {A : Type u} [CommRing A] {
     · simp only [CommRingCat.hom_ofHom, Ideal.mk_ker, I, J, Ideal.map_span,
         Set.image_singleton]
   have hout : IsPullback p b (X.fromSpecStalk x ≫ f) q := by
-    have h := (isPullback_SpecMap_of_isPushout _ _ _ _ hpo).flip
-    change IsPullback p b (Spec.map (CommRingCat.ofHom φ)) q at h
+    have h := (AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _ hpo).flip
+    change IsPullback p b (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) q at h
     simpa only [φ, specMap_baseToStalk] using h
-  let k : Spec (.of (R ⧸ J)) ⟶ pullback f q :=
+  let k : AlgebraicGeometry.Spec (.of (R ⧸ J)) ⟶ Limits.pullback f q :=
     pullback.lift (p ≫ X.fromSpecStalk x) b (by simpa only [Category.assoc] using hout.w)
   have hk : k ≫ j = p ≫ X.fromSpecStalk x := pullback.lift_fst _ _ _
   have hk' : IsPullback k p j (X.fromSpecStalk x) := by
     refine IsPullback.of_right (h₁₂ := pullback.snd f q) (h₂₂ := f) (v₁₃ := q) ?_ hk ?_
     · simpa only [k, pullback.lift_snd] using hout.flip
     · exact (IsPullback.of_hasPullback f q).flip
-  have _ : Flat (X.fromSpecStalk x) := flat_fromSpecStalk X x
-  have _ : Flat k := MorphismProperty.of_isPullback hk'.flip inferInstance
-  have _ : IsPreimmersion k := MorphismProperty.of_isPullback hk'.flip inferInstance
-  have _ : IsClosedImmersion q :=
-    IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+  have _ : AlgebraicGeometry.Flat (X.fromSpecStalk x) := flat_fromSpecStalk X x
+  have _ : AlgebraicGeometry.Flat k := MorphismProperty.of_isPullback hk'.flip inferInstance
+  have _ : AlgebraicGeometry.IsPreimmersion k := MorphismProperty.of_isPullback hk'.flip inferInstance
+  have _ : AlgebraicGeometry.IsClosedImmersion q :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
   have hc : k (IsLocalRing.closedPoint (R ⧸ J)) = z := by
     refine j.isEmbedding.injective ?_
     have _ : IsLocalHom (Ideal.Quotient.mk J) :=
       IsLocalHom.of_surjective _ Ideal.Quotient.mk_surjective
     have hp : p (IsLocalRing.closedPoint (R ⧸ J)) = IsLocalRing.closedPoint R :=
-      Spec_closedPoint
+      AlgebraicGeometry.Spec_closedPoint
     calc j (k (IsLocalRing.closedPoint (R ⧸ J)))
         = (X.fromSpecStalk x) (p (IsLocalRing.closedPoint (R ⧸ J))) :=
-          congrArg (fun m : Spec (.of (R ⧸ J)) ⟶ X ↦ m (IsLocalRing.closedPoint (R ⧸ J))) hk
+          congrArg (fun m : AlgebraicGeometry.Spec (.of (R ⧸ J)) ⟶ X ↦ m (IsLocalRing.closedPoint (R ⧸ J))) hk
       _ = (X.fromSpecStalk x) (IsLocalRing.closedPoint R) :=
           congrArg (fun y ↦ (X.fromSpecStalk x) y) hp
       _ = x := X.fromSpecStalk_closedPoint
   have _ : IsIso (k.stalkMap (IsLocalRing.closedPoint (R ⧸ J))) :=
     isIso_stalkMap_of_flat_isPreimmersion k (IsLocalRing.closedPoint (R ⧸ J))
-  have heq : ringKrullDim ((pullback f q).presheaf.stalk z) = ringKrullDim (R ⧸ J) := by
+  have heq : ringKrullDim ((Limits.pullback f q).presheaf.stalk z) = ringKrullDim (R ⧸ J) := by
     rw [← hc]
     have e := (asIso (k.stalkMap (IsLocalRing.closedPoint (R ⧸ J)))).commRingCatIsoToRingEquiv
     exact e.ringKrullDim.trans
-      (stalkClosedPointIso (.of (R ⧸ J))).commRingCatIsoToRingEquiv.ringKrullDim
-  change ringKrullDim ((pullback f q).presheaf.stalk z) + 1 = ringKrullDim R
+      (AlgebraicGeometry.stalkClosedPointIso (.of (R ⧸ J))).commRingCatIsoToRingEquiv.ringKrullDim
+  change ringKrullDim ((Limits.pullback f q).presheaf.stalk z) + 1 = ringKrullDim R
   rw [heq]
   exact ringKrullDim_quotient_span_singleton_succ_eq_ringKrullDim_of_mem_nonZeroDivisors hnz ht
 
@@ -271,3 +273,4 @@ theorem exists_regular_parameter_notMem_sq_map_ne_zero {A R : Type u} [CommRing 
 end AlgebraicGeometry
 
 end
+end Stacks

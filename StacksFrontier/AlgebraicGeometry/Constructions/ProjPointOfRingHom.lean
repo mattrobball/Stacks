@@ -278,7 +278,7 @@ theorem hom_ext_of_point {Z S : Scheme.{u}} (s : Z ⟶ S) [IsSeparated s]
   change Proj.awayι 𝒜 (t i) (ht i) (hm i) ≫ f = Proj.awayι 𝒜 (t i) (ht i) (hm i) ≫ g
   have : IsDomain (Away 𝒜 (t i)) := (hinj i).isDomain _
   have : IsDominant (Spec.map (CommRingCat.ofHom (awayEval 𝒜 φ (t i) (hu i)))) :=
-    isDominant_Spec_map_of_injective (CommRingCat.ofHom (awayEval 𝒜 φ (t i) (hu i))) (hinj i)
+    AlgebraicGeometry.isDominant_Spec_map_of_injective (CommRingCat.ofHom (awayEval 𝒜 φ (t i) (hu i))) (hinj i)
   refine ext_of_isDominant_of_isSeparated s ?_ (Spec.map (CommRingCat.ofHom
     (awayEval 𝒜 φ (t i) (hu i)))) ?_
   · simp only [Category.assoc, hfg]

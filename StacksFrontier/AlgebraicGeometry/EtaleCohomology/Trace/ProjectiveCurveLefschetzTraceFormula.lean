@@ -64,7 +64,7 @@ assumes nothing of the kind, is the registration of [Stacks, Tag 03TZ].
 
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme
-open CategoryTheory.FilteredDerived
+open _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u
 
@@ -97,12 +97,12 @@ number 1, local number #E(F_5) = 6). Λ : Type as in the formalization of 03UG, 
 restriction: a finite ring is isomorphic to one in Type",
   sga "4½ Rapport 3.2" "partial",
   sga "5 IIIB 1.3" "special case"]
-theorem globalLefschetzNumberOfCtf_eq_sum_rationalPointStalkTrace (B : BigEtaleSite.{u})
+theorem globalLefschetzNumberOfCtf_eq_sum_rationalPointStalkTrace (B : AlgebraicGeometry.BigEtaleSite.{u})
     (X : B.Scheme) (Λ : Type) [Ring Λ] [Finite Λ] {k : Type u} [Field k] [Fintype k]
     (gk : X.obj ⟶ Spec (.of k)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar]
     [Algebra.IsAlgebraic k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
     (hcard : Fintype.card k = p ^ q) (hcop : Nat.Coprime (Nat.card Λ) p)
-    (hcurve : IsCurve k gk) (hproj : IsProjective gk)
+    (hcurve : AlgebraicGeometry.IsCurve k gk) (hproj : AlgebraicGeometry.IsProjective gk)
     (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X.obj))
     (hK : IsCtf.{u, 0} B X Λ (DerivedCategory.Plus.ι.obj (DerivedCategory.Plus.Q.obj K))) :
     letI : CharP kbar p := charP_of_injective_algebraMap (algebraMap k kbar).injective p
@@ -120,7 +120,7 @@ theorem globalLefschetzNumberOfCtf_eq_sum_rationalPointStalkTrace (B : BigEtaleS
   have hdim : topologicalKrullDim X.obj ≤ ((1 : ℕ) : WithBot ℕ∞) :=
     hcurve.topologicalKrullDim_eq_one.le
   obtain ⟨hX, hs, h⟩ := traceFormulaUpToDim_one B Λ kbar p q hcard hcop' X gk hdim
-    (CompactificationOf.ofProper gk) K hK
+    (AlgebraicGeometry.CompactificationOf.ofProper gk) K hK
   refine ⟨hs, ?_⟩
   rw [← h, globalLefschetzNumberOfCtf_eq_perfectDerivedTrace]
   have e := etaleModuleExtensionByZeroIdMapCochainComplexPlusIso Λ X.obj K
@@ -136,12 +136,12 @@ Lefschetz number of `K` is the sum over `X(k)` of the traces of the geometric Fr
 stalks of `C`. This is `globalLefschetzNumberOfCtf_eq_sum_rationalPointStalkTrace` transported
 along the isomorphism `Q(C) ≅ K`. -/
 @[sga "5 IIIB 1.3" "special case"]
-theorem globalLefschetzNumberOfCtf_eq_sum_rationalPointStalkTrace_of_iso (B : BigEtaleSite.{u})
+theorem globalLefschetzNumberOfCtf_eq_sum_rationalPointStalkTrace_of_iso (B : AlgebraicGeometry.BigEtaleSite.{u})
     (X : B.Scheme) (Λ : Type) [Ring Λ] [Finite Λ] {k : Type u} [Field k] [Fintype k]
     (gk : X.obj ⟶ Spec (.of k)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar]
     [Algebra.IsAlgebraic k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
     (hcard : Fintype.card k = p ^ q) (hcop : Nat.Coprime (Nat.card Λ) p)
-    (hcurve : IsCurve k gk) (hproj : IsProjective gk)
+    (hcurve : AlgebraicGeometry.IsCurve k gk) (hproj : AlgebraicGeometry.IsProjective gk)
     (K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ X.obj))
     (hK : IsCtf.{u, 0} B X Λ (DerivedCategory.Plus.ι.obj K))
     (C : CochainComplex.Plus (EtaleModules.{u, 0} Λ X.obj)) (e : DerivedCategory.Plus.Q.obj C ≅ K) :

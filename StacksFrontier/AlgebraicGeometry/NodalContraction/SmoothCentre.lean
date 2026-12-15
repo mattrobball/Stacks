@@ -40,18 +40,20 @@ on a neighbourhood of `z`.
   of relative dimension one on a neighbourhood of the contracted point.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A point of the exceptional curve is mapped to the centre of the contraction. -/
 private theorem map_subschemeι_eq_centre
-    {X X' : Scheme.{u}} (D : X.IdealSheafData) (b : X ⟶ X') {z : X'} {hz : IsClosed ({z} : Set X')}
-    (hDz : D = (Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X')).comap b)
+    {X X' : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (b : X ⟶ X') {z : X'} {hz : IsClosed ({z} : Set X')}
+    (hDz : D = (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X')).comap b)
     (x : D.subscheme) : b (D.subschemeι x) = z :=
   IsContractionOfExceptionalCurve.eq_centre_of_mem_support hDz
     (by rw [← D.range_subschemeι]; exact ⟨x, rfl⟩)
@@ -60,22 +62,22 @@ private theorem map_subschemeι_eq_centre
 image in the stalk whose quotient by it is reduced. -/
 private theorem exists_span_maximalIdeal_and_isReduced_quotient_span
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    {X : Scheme.{u}} (g : X ⟶ Spec (CommRingCat.of R))
+    {X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of R))
     (hg : IsAtWorstNodalOfRelativeDimensionOne g) (d : X) (hs : g d = closedPoint R) :
-    ∃ π : (Spec (CommRingCat.of R)).presheaf.stalk (g d), π ≠ 0 ∧
-      maximalIdeal ((Spec (CommRingCat.of R)).presheaf.stalk (g d)) = Ideal.span {π} ∧
+    ∃ π : (AlgebraicGeometry.Spec (CommRingCat.of R)).presheaf.stalk (g d), π ≠ 0 ∧
+      maximalIdeal ((AlgebraicGeometry.Spec (CommRingCat.of R)).presheaf.stalk (g d)) = Ideal.span {π} ∧
         (g.stalkMap d).hom π ≠ 0 ∧
           _root_.IsReduced (X.presheaf.stalk d ⧸ Ideal.span {(g.stalkMap d).hom π}) := by
-  have : Flat g := flat hg.1.1
+  have : AlgebraicGeometry.Flat g := flat hg.1.1
   obtain ⟨π, hπne, hπspan⟩ := exists_span_maximalIdeal_stalk_spec_of_eq_closedPoint R (g d) hs
-  have hsclosed : IsClosed ({g d} : Set (Spec (CommRingCat.of R))) := by
+  have hsclosed : IsClosed ({g d} : Set (AlgebraicGeometry.Spec (CommRingCat.of R))) := by
     rw [hs]
     exact isClosed_singleton_closedPoint R
   refine ⟨π, hπne, hπspan, fun hzero => hπne (Flat.injective_stalkMap g d
     (hzero.trans (map_zero (g.stalkMap d).hom).symm)), ?_⟩
-  have : IsReduced (g.fiber (g d)) := isReduced_fiber_of_nodal g hg (g d) ⟨g.asFiber d⟩
-  have hJ : IdealSheafData.stalk ((Scheme.IdealSheafData.vanishingIdeal
-      (⟨{g d}, hsclosed⟩ : Closeds (Spec (CommRingCat.of R)))).comap g) d =
+  have : AlgebraicGeometry.IsReduced (g.fiber (g d)) := isReduced_fiber_of_nodal g hg (g d) ⟨g.asFiber d⟩
+  have hJ : IdealSheafData.stalk ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+      (⟨{g d}, hsclosed⟩ : Closeds (AlgebraicGeometry.Spec (CommRingCat.of R)))).comap g) d =
       Ideal.span {(g.stalkMap d).hom π} := by
     rw [IdealSheafData.stalk_comap, IdealSheafData.stalk_vanishingIdeal_singleton (g d) hsclosed,
       hπspan, Stacks.Blowup.map_span_singleton]
@@ -88,15 +90,15 @@ maximal ideal whose image in the local ring of `X'` at `z` does not lie in the s
 maximal ideal. -/
 public theorem exists_span_maximalIdeal_and_notMem_sq
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    {X X' : Scheme.{u}} (D : X.IdealSheafData)
+    {X X' : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData)
     (b : X ⟶ X') (hb : IsContractionOfExceptionalCurve D b)
-    (f' : X' ⟶ Spec (CommRingCat.of R))
+    (f' : X' ⟶ AlgebraicGeometry.Spec (CommRingCat.of R))
     (hf : IsAtWorstNodalOfRelativeDimensionOne (b ≫ f'))
     (z : X') (hz : IsClosed ({z} : Set X'))
-    (hDz : D = (Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X')).comap b)
+    (hDz : D = (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X')).comap b)
     (hs : f' z = closedPoint R) (x : D.subscheme) :
-    ∃ π : (Spec (CommRingCat.of R)).presheaf.stalk (f' z), π ≠ 0 ∧
-      maximalIdeal ((Spec (CommRingCat.of R)).presheaf.stalk (f' z)) = Ideal.span {π} ∧
+    ∃ π : (AlgebraicGeometry.Spec (CommRingCat.of R)).presheaf.stalk (f' z), π ≠ 0 ∧
+      maximalIdeal ((AlgebraicGeometry.Spec (CommRingCat.of R)).presheaf.stalk (f' z)) = Ideal.span {π} ∧
         (f'.stalkMap z).hom π ∉ maximalIdeal (X'.presheaf.stalk z) ^ 2 := by
   have hbz := map_subschemeι_eq_centre D b hDz x
   subst hbz
@@ -113,7 +115,7 @@ public theorem exists_span_maximalIdeal_and_notMem_sq
     rw [← htspan, idealSheafData_stalk_eq_map_maximalIdeal D b (b d) hz hDz x]
   have hφ : ((b ≫ f').stalkMap d).hom π =
       (b.stalkMap d).hom ((f'.stalkMap (b d)).hom π) := by
-    rw [Scheme.Hom.stalkMap_comp]; rfl
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]; rfl
   rw [hφ] at hane hredq
   exact notMem_sq_of_isReduced_quotient (b.stalkMap d).hom
     (maximalIdeal (X'.presheaf.stalk (b d))) t htunit hmap _ hane
@@ -145,12 +147,12 @@ private theorem isField_quotient_of_principal_maximalIdeal
 local ring of the fibre of the contraction there is. -/
 public theorem isField_stalk_closedFibre_of_isField_stalk_fiber
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    {X X' : Scheme.{u}} (D : X.IdealSheafData)
+    {X X' : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData)
     (b : X ⟶ X') (hb : IsContractionOfExceptionalCurve D b)
-    (f' : X' ⟶ Spec (CommRingCat.of R))
+    (f' : X' ⟶ AlgebraicGeometry.Spec (CommRingCat.of R))
     (hf : IsAtWorstNodalOfRelativeDimensionOne (b ≫ f'))
     (z : X') (hz : IsClosed ({z} : Set X'))
-    (hDz : D = (Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X')).comap b)
+    (hDz : D = (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X')).comap b)
     (hs : f' z = closedPoint R) (x : D.subscheme)
     (hx : IsField ((b.fiber (b (D.subschemeι x))).presheaf.stalk
       (b.asFiber (D.subschemeι x)))) :
@@ -173,7 +175,7 @@ public theorem isField_stalk_closedFibre_of_isField_stalk_fiber
     refine ⟨⟨t, ?_⟩⟩
     rw [Ideal.submodule_span_eq, ← htspan,
       idealSheafData_stalk_eq_map_maximalIdeal D b (b d) hz hDz x, eq_maximalIdeal hmaximal]
-  have hmem : π ∈ maximalIdeal ((Spec (CommRingCat.of R)).presheaf.stalk ((b ≫ f') d)) := by
+  have hmem : π ∈ maximalIdeal ((AlgebraicGeometry.Spec (CommRingCat.of R)).presheaf.stalk ((b ≫ f') d)) := by
     rw [hπspan]; exact Ideal.subset_span (Set.mem_singleton π)
   have haunit : ¬ IsUnit (((b ≫ f').stalkMap d).hom π) :=
     (mem_maximalIdeal _).mp
@@ -185,14 +187,14 @@ public theorem isField_stalk_closedFibre_of_isField_stalk_fiber
 when the local ring of `X'` at the contracted point is regular of dimension two. -/
 public theorem isRegularLocalRing_and_ringKrullDim_fiber_stalk_at_centre
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    {X X' : Scheme.{u}} (D : X.IdealSheafData)
+    {X X' : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData)
     (b : X ⟶ X') (hb : IsContractionOfExceptionalCurve D b)
-    (f' : X' ⟶ Spec (CommRingCat.of R))
+    (f' : X' ⟶ AlgebraicGeometry.Spec (CommRingCat.of R))
     (hf : IsAtWorstNodalOfRelativeDimensionOne (b ≫ f'))
     (z : X') (hz : IsClosed ({z} : Set X'))
     (hreg : IsRegularLocalRing (X'.presheaf.stalk z))
     (hdim : ringKrullDim (X'.presheaf.stalk z) = 2)
-    (hDz : D = (Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X')).comap b)
+    (hDz : D = (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X')).comap b)
     (hs : f' z = closedPoint R) (x : D.subscheme) :
     IsRegularLocalRing ((f'.fiber (f' z)).presheaf.stalk (f'.asFiber z)) ∧
       ringKrullDim ((f'.fiber (f' z)).presheaf.stalk (f'.asFiber z)) = 1 := by
@@ -215,22 +217,22 @@ the residue field of the base**, when the local ring of the fibre of the contrac
 the exceptional curve is a field. -/
 public theorem isGeometricallyReduced_residueField_fiber_at_centre
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    {X X' : Scheme.{u}} (D : X.IdealSheafData)
+    {X X' : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData)
     (b : X ⟶ X') (hb : IsContractionOfExceptionalCurve D b)
-    (f' : X' ⟶ Spec (CommRingCat.of R))
+    (f' : X' ⟶ AlgebraicGeometry.Spec (CommRingCat.of R))
     (hf : IsAtWorstNodalOfRelativeDimensionOne (b ≫ f'))
     (z : X') (hz : IsClosed ({z} : Set X'))
-    (hDz : D = (Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X')).comap b)
+    (hDz : D = (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X')).comap b)
     (hs : f' z = closedPoint R) (x : D.subscheme)
     (hx : IsField ((b.fiber (b (D.subschemeι x))).presheaf.stalk
       (b.asFiber (D.subschemeι x)))) :
-    letI κ := (Spec (CommRingCat.of R)).residueField (f' z)
+    letI κ := (AlgebraicGeometry.Spec (CommRingCat.of R)).residueField (f' z)
     letI g := f'.fiberToSpecResidueField (f' z)
-    letI : Algebra κ ((Spec (CommRingCat.of κ)).presheaf.stalk (g (f'.asFiber z))) :=
-      StructureSheaf.stalkAlgebra κ (g (f'.asFiber z))
+    letI : Algebra κ ((AlgebraicGeometry.Spec (CommRingCat.of κ)).presheaf.stalk (g (f'.asFiber z))) :=
+      AlgebraicGeometry.StructureSheaf.stalkAlgebra κ (g (f'.asFiber z))
     letI : Algebra κ ((f'.fiber (f' z)).presheaf.stalk (f'.asFiber z)) :=
       ((g.stalkMap (f'.asFiber z)).hom.comp
-        (algebraMap κ ((Spec (CommRingCat.of κ)).presheaf.stalk
+        (algebraMap κ ((AlgebraicGeometry.Spec (CommRingCat.of κ)).presheaf.stalk
           (g (f'.asFiber z))))).toAlgebra
     Algebra.IsGeometricallyReduced κ
       (ResidueField ((f'.fiber (f' z)).presheaf.stalk (f'.asFiber z))) := by
@@ -243,9 +245,9 @@ public theorem isGeometricallyReduced_residueField_fiber_at_centre
     pullback.map _ _ _ _ b (𝟙 _) (𝟙 _) (by simp) (by simp)
   let g := f'.fiberToSpecResidueField (f' (b d))
   have hν : ν ≫ g = (b ≫ f').fiberToSpecResidueField ((b ≫ f') d) := by
-    simp only [ν, g, Scheme.Hom.fiberToSpecResidueField, pullback.map]
+    simp only [ν, g, AlgebraicGeometry.Scheme.Hom.fiberToSpecResidueField, pullback.map]
     exact pullback.lift_snd _ _ _
-  have hgr : GeometricallyReduced (ν ≫ g) := by
+  have hgr : AlgebraicGeometry.GeometricallyReduced (ν ≫ g) := by
     rw [hν]
     exact geometricallyReduced_fiber_of_nodal (b ≫ f') hf ((b ≫ f') d)
       ⟨(b ≫ f').asFiber d⟩
@@ -256,11 +258,11 @@ public theorem isGeometricallyReduced_residueField_fiber_at_centre
     calc
       f'.fiberι (f' (b d)) (ν ((b ≫ f').asFiber d)) =
           ((b ≫ f').fiberι ((b ≫ f') d) ≫ b) ((b ≫ f').asFiber d) :=
-        (Scheme.Hom.comp_apply ν (f'.fiberι (f' (b d))) ((b ≫ f').asFiber d)).symm.trans
+        (AlgebraicGeometry.Scheme.Hom.comp_apply ν (f'.fiberι (f' (b d))) ((b ≫ f').asFiber d)).symm.trans
           (congrArg (fun q : (b ≫ f').fiber ((b ≫ f') d) ⟶ X' =>
             q ((b ≫ f').asFiber d)) h1)
       _ = b d := by
-        rw [Scheme.Hom.comp_apply]
+        rw [AlgebraicGeometry.Scheme.Hom.comp_apply]
         exact congrArg b ((b ≫ f').fiberι_asFiber d)
       _ = f'.fiberι (f' (b d)) (f'.asFiber (b d)) := (f'.fiberι_asFiber (b d)).symm
   have hgeo := @isGeometricallyReduced_residueField_of_isField_stalk _ _ _ _ ν g hgr
@@ -273,28 +275,28 @@ two, and the local ring of the fibre of `b` at a point of the exceptional curve 
 `f'` is smooth of relative dimension one on an open neighbourhood of `z`. -/
 public theorem exists_smoothOfRelativeDimension_nbhd_centre
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    {X X' : Scheme.{u}} (D : X.IdealSheafData)
+    {X X' : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData)
     (b : X ⟶ X') (hb : IsContractionOfExceptionalCurve D b)
-    (f' : X' ⟶ Spec (CommRingCat.of R)) (hflat : Flat f')
-    [LocallyOfFinitePresentation f']
+    (f' : X' ⟶ AlgebraicGeometry.Spec (CommRingCat.of R)) (hflat : AlgebraicGeometry.Flat f')
+    [AlgebraicGeometry.LocallyOfFinitePresentation f']
     (hf : IsAtWorstNodalOfRelativeDimensionOne (b ≫ f'))
     (z : X') (hz : IsClosed ({z} : Set X'))
     (hreg : IsRegularLocalRing (X'.presheaf.stalk z))
     (hdim : ringKrullDim (X'.presheaf.stalk z) = 2)
-    (hDz : D = (Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X')).comap b)
+    (hDz : D = (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X')).comap b)
     (hs : f' z = closedPoint R) (x : D.subscheme)
     (hx : IsField ((b.fiber (b (D.subschemeι x))).presheaf.stalk
       (b.asFiber (D.subschemeι x)))) :
-    ∃ V : X'.Opens, z ∈ V ∧ SmoothOfRelativeDimension 1 (V.ι ≫ f') := by
+    ∃ V : X'.Opens, z ∈ V ∧ AlgebraicGeometry.SmoothOfRelativeDimension 1 (V.ι ≫ f') := by
   obtain ⟨hregFibre, hdimFibre⟩ :=
     isRegularLocalRing_and_ringKrullDim_fiber_stalk_at_centre D b hb f' hf z hz hreg hdim
       hDz hs x
   have hgeo := isGeometricallyReduced_residueField_fiber_at_centre D b hb f' hf z hz hDz hs x hx
-  have : LocallyOfFiniteType f' := inferInstance
-  have hglft : LocallyOfFiniteType (f'.fiberToSpecResidueField (f' z)) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType f' := inferInstance
+  have hglft : AlgebraicGeometry.LocallyOfFiniteType (f'.fiberToSpecResidueField (f' z)) :=
     AlgebraicGeometry.locallyOfFiniteType_isStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback f'
-        ((Spec (CommRingCat.of R)).fromSpecResidueField (f' z))) inferInstance
+        ((AlgebraicGeometry.Spec (CommRingCat.of R)).fromSpecResidueField (f' z))) inferInstance
   have := hregFibre
   have hsmFibre : InfinitesimalLifting.SmoothAt
       (f'.fiberToSpecResidueField (f' z)) (f'.asFiber z) :=
@@ -320,3 +322,4 @@ public theorem exists_smoothOfRelativeDimension_nbhd_centre
 end AlgebraicGeometry
 
 end
+end Stacks

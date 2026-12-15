@@ -94,7 +94,7 @@ def tautologicalMap :
     (Scheme.Modules.pullback (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase).obj E ⟶
       tautologicalTwist E hqc :=
   (Scheme.Modules.pullback (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase).map
-      (Scheme.Modules.symmetricAlgebraGen X E) ≫ tautologicalTwistMap E hqc 1
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E) ≫ tautologicalTwistMap E hqc 1
 
 /-- **The target of the tautological map is invertible.** This is
 `Stacks.SymGraded.isInvertible_projectiveBundleTwist` in degree one. -/

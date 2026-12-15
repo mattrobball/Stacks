@@ -13,17 +13,19 @@ Declarations supplementing `StacksFrontier.AlgebraicGeometry.Spaces.Quasicoheren
 in their own module.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **The extension clause of Stacks 03M1 at the universe of the schemes.**  The middle term of a
@@ -33,8 +35,8 @@ theorem isClosedUnderExtensions_quasicoherentSheaves_smallEtale :
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS F hF).O))).IsClosedUnderExtensions where
   prop_X₂_of_shortExact {T} hT h₁ h₃ := by
-    have : T.X₁.IsQuasicoherentOnSite := h₁
-    have : T.X₃.IsQuasicoherentOnSite := h₃
+    have : (SheafOfModules.IsQuasicoherentOnSite T.X₁) := h₁
+    have : (SheafOfModules.IsQuasicoherentOnSite T.X₃) := h₃
     exact isQuasicoherent_middle_of_shortExact T hT
       (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF)
       (fun U hU => surjective_g_val_app_of_shortExact_of_h03DW T hT
@@ -51,3 +53,4 @@ instance here. -/
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -50,11 +50,13 @@ then transported by `HasRingHomProperty.copy` along
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- A ring homomorphism is **syntomic** if it is syntomic as an algebra map for the algebra
 structure it induces. -/
@@ -64,11 +66,11 @@ def Syntomic {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S) : Prop :=
 
 /-- Unfolding of `RingHom.Syntomic`. -/
 theorem syntomic_iff {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S) :
-    f.Syntomic ↔ letI := f.toAlgebra; Algebra.Syntomic R S := Iff.rfl
+    (RingHom.Syntomic f) ↔ letI := f.toAlgebra; Algebra.Syntomic R S := Iff.rfl
 
 /-- A ring isomorphism is syntomic. -/
 theorem Syntomic.of_ringEquiv {R S : Type u} [CommRing R] [CommRing S] (e : R ≃+* S) :
-    e.toRingHom.Syntomic := by
+    (RingHom.Syntomic e.toRingHom) := by
   let : Algebra R S := e.toRingHom.toAlgebra
   have : Algebra.Smooth R S := Algebra.Smooth.of_equiv (R := R)
     (show R ≃ₐ[R] S from AlgEquiv.ofCommutes e (fun _ => rfl))
@@ -76,7 +78,7 @@ theorem Syntomic.of_ringEquiv {R S : Type u} [CommRing R] [CommRing S] (e : R �
 
 /-- The composition of syntomic ring maps is syntomic. -/
 private theorem syntomic_comp {R S T : Type u} [CommRing R] [CommRing S] [CommRing T]
-    {f : R →+* S} {g : S →+* T} (hf : f.Syntomic) (hg : g.Syntomic) : (g.comp f).Syntomic := by
+    {f : R →+* S} {g : S →+* T} (hf : (RingHom.Syntomic f)) (hg : (RingHom.Syntomic g)) : (RingHom.Syntomic (g.comp f)) := by
   let : Algebra R S := f.toAlgebra
   let : Algebra S T := g.toAlgebra
   let : Algebra R T := (g.comp f).toAlgebra
@@ -87,7 +89,7 @@ private theorem syntomic_comp {R S T : Type u} [CommRing R] [CommRing S] [CommRi
 
 /-- The structure map of a principal localization is syntomic. -/
 private theorem syntomic_algebraMap_of_away {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
-    (r : R) [IsLocalization.Away r S] : (algebraMap R S).Syntomic := by
+    (r : R) [IsLocalization.Away r S] : (RingHom.Syntomic (algebraMap R S)) := by
   have : Algebra.Smooth R S := Algebra.Smooth.of_isLocalization_Away r
   unfold Syntomic
   rw [toAlgebra_algebraMap]
@@ -144,7 +146,7 @@ theorem syntomic_ofLocalizationSpanTarget :
       rintro _ ⟨i, rfl⟩
       exact (t.equivFin.symm i).property
     rwa [hrange]
-  have hci : f.IsLocalCompleteIntersection :=
+  have hci : (IsLocalCompleteIntersection f) :=
     RingHom.isLocalCompleteIntersection_of_localization_away f g hgtop (fun i =>
       ((RingHom.syntomic_iff_flat_and_isLocalCompleteIntersection _).mp
         ((syntomic_iff _).mp (h ⟨g i, hts (t.equivFin.symm i).property⟩))).2)
@@ -221,3 +223,4 @@ instance : IsZariskiLocalAtTarget (@Syntomic.{u}) :=
   HasRingHomProperty.instIsZariskiLocalAtTarget (@Syntomic.{u})
 
 end AlgebraicGeometry
+end Stacks

@@ -22,24 +22,26 @@ spectrum of that algebra.
 * [Stacks Project, Tag 08AS](https://stacks.math.columbia.edu/tag/08AS)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u})
 
 section AffineTarget
 
-open CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory.Limits _root_.Opposite Stacks.Cohomology.SiteModules
 
-variable {S : Scheme.{u}} {hS : B.Contains S} (V : BigFppfOver B S hS)
+variable {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (V : BigFppfOver B S hS)
 
 /-- The functions on an object `V` of the site, read on the identity chart of `V`. -/
 abbrev idChartRingHom :
@@ -51,7 +53,7 @@ abbrev idChartRingHom :
 
 /-- On the identity chart of `V` the functions are those of `V`. -/
 theorem bijective_idChartRingHom : Function.Bijective (idChartRingHom B V) := by
-  change Function.Bijective (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  change Function.Bijective (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
     (yoneda.preimage (𝟙 (yoneda.obj V) ≫ 𝟙 (yoneda.obj V)))).op).hom
   rw [Category.comp_id, Functor.preimage_id, CategoryTheory.Functor.map_id, op_id,
     CategoryTheory.Functor.map_id]
@@ -81,7 +83,7 @@ abbrev pushforwardSectionsOverAffine {X : AlgebraicSpaces B S hS} (f : X ⟶ sch
     Modules.{u, u} B S hS X.obj X.property ⥤ ModuleCat.{u + 1} Γ((BigFppfOver.toScheme B S
         hS).obj V, ⊤) :=
   (modulePushforward B S hS f ⋙
-    SheafOfModules.evaluation.{u}
+    _root_.SheafOfModules.evaluation.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS
         (yoneda.obj V) (isAlgebraicSpace_yoneda B S hS V)).O)) (op (idEtaleChart B S hS V))) ⋙
     (ModuleCat.restrictScalars.{u} (idChartRingHom B V) ⋙
@@ -130,8 +132,8 @@ attribute [local instance] hasInjectiveResolutions_modules in
 Stacks 08AS with the base `Spec A` replaced by an arbitrary affine Noetherian scheme of the
 site. -/
 theorem moduleFinite_cohomology_of_isProper_of_isAffine
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
     {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace V) (hf : IsProper B S hS f.hom)
     (F : Modules.{u, u} B S hS X.obj X.property) [IsCoherent B S hS X.obj X.property F] (i : ℕ) :
     Module.Finite Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
@@ -141,7 +143,7 @@ theorem moduleFinite_cohomology_of_isProper_of_isAffine
             (smallEtaleRingedSite B S hS X.obj X.property).O))).rightDerived i).obj
             F)) := by
   have := modulePushforward_additive B S hS f
-  have : (SheafOfModules.evaluation.{u}
+  have : (_root_.SheafOfModules.evaluation.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS
         (yoneda.obj V) (isAlgebraicSpace_yoneda B S hS V)).O))
       (op (idEtaleChart B S hS V))).Additive :=
@@ -150,7 +152,7 @@ theorem moduleFinite_cohomology_of_isProper_of_isAffine
   let E := ModuleCat.restrictScalars.{u} (idChartRingHom B V) ⋙
     ModuleCat.uliftFunctor.{u + 1} Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
   let Q := modulePushforward B S hS f ⋙
-    SheafOfModules.evaluation.{u}
+    _root_.SheafOfModules.evaluation.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS
         (yoneda.obj V) (isAlgebraicSpace_yoneda B S hS V)).O)) (op (idEtaleChart B S hS V))
   have : Q.Additive := ⟨fun {M N a b} => by
@@ -159,12 +161,12 @@ theorem moduleFinite_cohomology_of_isProper_of_isAffine
     rfl⟩
   let Γ' := globalSectionsFunctor.{u + 1, u, u, u}
     ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O))
-  have e₁ := (Functor.rightDerivedCompIso Γ'
+  have e₁ := (CategoryTheory.Functor.rightDerivedCompIso Γ'
     (ModuleCat.restrictScalars.{u + 1} (pullbackRingHom B V f)) i).app F
-  have e₂ := (Functor.rightDerivedIsoOfNatIso
+  have e₂ := (CategoryTheory.Functor.rightDerivedIsoOfNatIso
     (F := Γ' ⋙ ModuleCat.restrictScalars.{u + 1} (pullbackRingHom B V f))
     (G := Q ⋙ E) (globalSectionsOverAffineIso B V f) i).app F
-  have e₃ := (Functor.rightDerivedCompIso Q E i).app F
+  have e₃ := (CategoryTheory.Functor.rightDerivedCompIso Q E i).app F
   have h₁ : Module.Finite Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
       ((ModuleCat.restrictScalars.{u} (idChartRingHom B V)).obj ((Q.rightDerived i).obj F)) := by
     let l : ((ModuleCat.restrictScalars.{u} (idChartRingHom B V)).obj
@@ -191,3 +193,4 @@ end AffineTarget
 end AlgebraicGeometry.Space
 
 end
+end Stacks

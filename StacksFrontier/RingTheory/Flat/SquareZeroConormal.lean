@@ -99,11 +99,13 @@ importing a graded-algebra file into a flatness file.
 * [Stacks Project, Tag 051C](https://stacks.math.columbia.edu/tag/051C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open TensorProduct
 
 namespace Ideal
+open scoped _root_.Ideal
 
 /-! ### The cotangent module of a square-zero ideal -/
 
@@ -124,18 +126,18 @@ theorem smul_top_eq_bot_of_pow_two_eq_bot (h : I ^ 2 = ⊥) :
 
 /-- For a square-zero ideal the cotangent module `I ⧸ I ^ 2` is `I` itself. -/
 def cotangentEquivOfSqZero (h : I ^ 2 = ⊥) : I.Cotangent ≃ₗ[R] I :=
-  Submodule.quotEquivOfEqBot _ (I.smul_top_eq_bot_of_pow_two_eq_bot h)
+  Submodule.quotEquivOfEqBot _ ((Stacks.Ideal.smul_top_eq_bot_of_pow_two_eq_bot I h))
 
 /-- The identification `I ⧸ I ^ 2 ≃ I` sends the class of `x` to `x`. -/
 @[simp]
 theorem cotangentEquivOfSqZero_toCotangent (h : I ^ 2 = ⊥) (x : I) :
-    I.cotangentEquivOfSqZero h (I.toCotangent x) = x :=
+    (Stacks.Ideal.cotangentEquivOfSqZero I h (I.toCotangent x)) = x :=
   rfl
 
 /-- The inverse of `I ⧸ I ^ 2 ≃ I` sends `x` to its class in the cotangent module. -/
 @[simp]
 theorem cotangentEquivOfSqZero_symm_apply (h : I ^ 2 = ⊥) (x : I) :
-    (I.cotangentEquivOfSqZero h).symm x = I.toCotangent x :=
+    ((Stacks.Ideal.cotangentEquivOfSqZero I h)).symm x = I.toCotangent x :=
   rfl
 
 end Cotangent
@@ -156,22 +158,22 @@ def tensorSMulHom : I ⊗[A'] B' →ₗ[A'] B' :=
 /-- The canonical map `I ⊗[A'] B' → B'` sends `x ⊗ b` to `x • b`. -/
 @[simp]
 theorem tensorSMulHom_tmul (x : I) (b : B') :
-    I.tensorSMulHom B' (x ⊗ₜ[A'] b) = (x : A') • b :=
+    (Stacks.Ideal.tensorSMulHom I B' (x ⊗ₜ[A'] b)) = (x : A') • b :=
   rfl
 
 /-- The canonical map `I ⊗[A'] B' → B'` is injective exactly when the inclusion `I → A'` stays
 injective after tensoring with `B'`, which is the condition flatness of `B'` controls. -/
 theorem injective_tensorSMulHom_iff :
-    Function.Injective (I.tensorSMulHom B') ↔
+    Function.Injective ((Stacks.Ideal.tensorSMulHom I B')) ↔
       Function.Injective (LinearMap.rTensor B' I.subtype) := by
-  have h : ⇑(I.tensorSMulHom B')
+  have h : ⇑((Stacks.Ideal.tensorSMulHom I B'))
       = (TensorProduct.lid A' B') ∘ (LinearMap.rTensor B' I.subtype) := rfl
   rw [h]
   exact (TensorProduct.lid A' B').injective.of_comp_iff _
 
 /-- The image of the canonical map `I ⊗[A'] B' → B'` is the submodule `I B'`. -/
 theorem range_tensorSMulHom :
-    LinearMap.range (I.tensorSMulHom B') = I • (⊤ : Submodule A' B') := by
+    LinearMap.range ((Stacks.Ideal.tensorSMulHom I B')) = I • (⊤ : Submodule A' B') := by
   refine le_antisymm ?_ ?_
   · intro y hy
     obtain ⟨x, rfl⟩ := hy
@@ -190,7 +192,7 @@ private theorem tmul_eq_zero_of_mem_smul_top_aux (hI2 : I ^ 2 = ⊥) (x : I) {y 
     have hrx : r • x = 0 := by
       have hm : r • x ∈ (I • ⊤ : Submodule A' I) :=
         Submodule.smul_mem_smul hr Submodule.mem_top
-      rwa [I.smul_top_eq_bot_of_pow_two_eq_bot hI2, Submodule.mem_bot] at hm
+      rwa [(Stacks.Ideal.smul_top_eq_bot_of_pow_two_eq_bot I hI2), Submodule.mem_bot] at hm
     rw [← TensorProduct.smul_tmul, hrx, TensorProduct.zero_tmul]
   · intro y z hy hz
     rw [TensorProduct.tmul_add, hy, hz, add_zero]
@@ -204,13 +206,13 @@ def tensorEquivTensorQuotSMulTop (hI2 : I ^ 2 = ⊥) :
     ⟨by
       rw [← LinearMap.ker_eq_bot, lTensor_mkQ, LinearMap.range_eq_bot]
       refine TensorProduct.ext' fun x y => ?_
-      exact I.tmul_eq_zero_of_mem_smul_top_aux B' hI2 x y.property,
+      exact (Stacks.Ideal.tmul_eq_zero_of_mem_smul_top_aux I B' hI2 x y.property),
       LinearMap.lTensor_surjective _ (Submodule.mkQ_surjective _)⟩
 
 /-- The identification `I ⊗[A'] B' ≃ I ⊗[A'] (B' ⧸ I B')` sends `x ⊗ b` to `x ⊗ [b]`. -/
 @[simp]
 theorem tensorEquivTensorQuotSMulTop_tmul (hI2 : I ^ 2 = ⊥) (x : I) (b : B') :
-    I.tensorEquivTensorQuotSMulTop B' hI2 (x ⊗ₜ[A'] b)
+    (Stacks.Ideal.tensorEquivTensorQuotSMulTop I B' hI2 (x ⊗ₜ[A'] b))
       = x ⊗ₜ[A'] (Submodule.Quotient.mk b : B' ⧸ (I • (⊤ : Submodule A' B'))) :=
   rfl
 
@@ -242,16 +244,16 @@ theorem smul_top_le_ker_algebraMap :
 codomain cut down to the conormal module of `X ⊂ X'`, that is to the kernel of `B' → B`. -/
 def tensorSMulHomToKer :
     I ⊗[A'] B' →ₗ[A'] ((RingHom.ker (algebraMap B' B)).restrictScalars A') :=
-  LinearMap.codRestrict _ (I.tensorSMulHom B') fun x => by
-    refine I.smul_top_le_ker_algebraMap B' B ?_
-    rw [← I.range_tensorSMulHom B']
+  LinearMap.codRestrict _ ((Stacks.Ideal.tensorSMulHom I B')) fun x => by
+    refine (Stacks.Ideal.smul_top_le_ker_algebraMap I B' B) ?_
+    rw [← (Stacks.Ideal.range_tensorSMulHom I B')]
     exact LinearMap.mem_range_self _ x
 
 /-- `Ideal.tensorSMulHomToKer`, followed by the inclusion of the kernel, is
 `Ideal.tensorSMulHom`. -/
 @[simp]
 theorem coe_tensorSMulHomToKer_apply (x : I ⊗[A'] B') :
-    (I.tensorSMulHomToKer B' B x : B') = I.tensorSMulHom B' x :=
+    ((Stacks.Ideal.tensorSMulHomToKer I B' B x) : B') = (Stacks.Ideal.tensorSMulHom I B' x) :=
   rfl
 
 /-- A map with values in a submodule is bijective onto that submodule exactly when it is
@@ -300,8 +302,8 @@ def quotSMulTopEquivOfKer (hsurj : Function.Surjective (algebraMap B' B))
 theorem quotSMulTopEquivOfKer_mk (hsurj : Function.Surjective (algebraMap B' B))
     (hker : (RingHom.ker (algebraMap B' B)).restrictScalars A' = I • (⊤ : Submodule A' B'))
     (b : B') :
-    I.quotSMulTopEquivOfKer B' B hsurj hker
-        (Submodule.Quotient.mk b : B' ⧸ (I • (⊤ : Submodule A' B'))) = algebraMap B' B b :=
+    (Stacks.Ideal.quotSMulTopEquivOfKer I B' B hsurj hker
+        (Submodule.Quotient.mk b : B' ⧸ (I • (⊤ : Submodule A' B')))) = algebraMap B' B b :=
   rfl
 
 /-- **The source of the canonical map.** When the kernel of `B' → B` is `I B'` and `I ^ 2 = 0`,
@@ -311,9 +313,9 @@ of `S ⊂ S'`.  Since `I ^ 2 = 0` identifies `I` with the cotangent module `I �
 def tensorEquivTensorQuot (hI2 : I ^ 2 = ⊥) (hsurj : Function.Surjective (algebraMap B' B))
     (hker : (RingHom.ker (algebraMap B' B)).restrictScalars A' = I • (⊤ : Submodule A' B')) :
     (I ⊗[A'] B') ≃ₗ[A'] (I ⊗[A'] B) :=
-  (I.tensorEquivTensorQuotSMulTop B' hI2).trans
+  ((Stacks.Ideal.tensorEquivTensorQuotSMulTop I B' hI2)).trans
     (TensorProduct.congr (LinearEquiv.refl A' I)
-      ((I.quotSMulTopEquivOfKer B' B hsurj hker).restrictScalars A'))
+      (((Stacks.Ideal.quotSMulTopEquivOfKer I B' B hsurj hker)).restrictScalars A'))
 
 /-- The identification `I ⊗[A'] B' ≃ I ⊗[A'] B` sends `x ⊗ b` to `x ⊗ b̄`, with `b̄` the image
 of `b` in `B`. -/
@@ -322,7 +324,7 @@ theorem tensorEquivTensorQuot_tmul (hI2 : I ^ 2 = ⊥)
     (hsurj : Function.Surjective (algebraMap B' B))
     (hker : (RingHom.ker (algebraMap B' B)).restrictScalars A' = I • (⊤ : Submodule A' B'))
     (x : I) (b : B') :
-    I.tensorEquivTensorQuot B' B hI2 hsurj hker (x ⊗ₜ[A'] b) = x ⊗ₜ[A'] (algebraMap B' B b) :=
+    (Stacks.Ideal.tensorEquivTensorQuot I B' B hI2 hsurj hker (x ⊗ₜ[A'] b)) = x ⊗ₜ[A'] (algebraMap B' B b) :=
   rfl
 
 /-- When the kernel of `B' → B` is `I B'`, flatness of `A' ⧸ I → B` is flatness of the fibre
@@ -332,7 +334,7 @@ theorem flat_quot_smul_top_of_ker (hflat : Module.Flat (A' ⧸ I) B)
     (hker : (RingHom.ker (algebraMap B' B)).restrictScalars A' = I • (⊤ : Submodule A' B')) :
     Module.Flat (A' ⧸ I) (B' ⧸ (I • (⊤ : Submodule A' B'))) :=
   have := hflat
-  Module.Flat.of_linearEquiv (I.quotSMulTopEquivOfKer B' B hsurj hker)
+  Module.Flat.of_linearEquiv ((Stacks.Ideal.quotSMulTopEquivOfKer I B' B hsurj hker))
 
 /-- **Stacks 063Y, the affine case.** Let `I ^ 2 = 0` in `A'`, write `A = A' ⧸ I`, let `B` be a
 quotient of the `A'`-algebra `B'` which is compatibly an `A`-algebra, and let `J` be the kernel of
@@ -345,28 +347,28 @@ The second condition says that `X = Spec B` is the fibre product `S ×_{S'} X'`,
 @[stacks 063Y "affine case", sga "3 III 0.14" "partial", sga "3 XV 2.7" "affine case"]
 theorem bijective_tensorSMulHomToKer_iff (hI2 : I ^ 2 = ⊥)
     (hsurj : Function.Surjective (algebraMap B' B)) (hflat : Module.Flat (A' ⧸ I) B) :
-    Function.Bijective (I.tensorSMulHomToKer B' B) ↔
+    Function.Bijective ((Stacks.Ideal.tensorSMulHomToKer I B' B)) ↔
       Module.Flat A' B' ∧
         (RingHom.ker (algebraMap B' B)).restrictScalars A' = I • (⊤ : Submodule A' B') := by
   rw [tensorSMulHomToKer, bijective_codRestrict_iff]
   constructor
   · intro h
     have hker : (RingHom.ker (algebraMap B' B)).restrictScalars A' = I • (⊤ : Submodule A' B') :=
-      h.2.symm.trans (I.range_tensorSMulHom B')
+      h.2.symm.trans ((Stacks.Ideal.range_tensorSMulHom I B'))
     refine ⟨?_, hker⟩
     have hrt : Function.Injective (LinearMap.rTensor B' I.subtype) :=
-      (I.injective_tensorSMulHom_iff B').mp h.1
+      ((Stacks.Ideal.injective_tensorSMulHom_iff I B')).mp h.1
     have hF : Tor1Vanishes A' A' B' :=
       Tor_iso_Tor'.tor_flat_isZero A' (ModuleCat.of A' A') (ModuleCat.of A' B') 0
     have ht : Tor1Vanishes A' (A' ⧸ I) B' :=
       tor1_vanishes_of_shortExact_rTensor_injective I.subtype I.mkQ
         (Submodule.injective_subtype I) I.mkQ_surjective
         (by rw [LinearMap.exact_iff]; simp) hF hrt
-    exact flat_of_nilpotent I (I.flat_quot_smul_top_of_ker B' B hflat hsurj hker) ht
+    exact flat_of_nilpotent I ((Stacks.Ideal.flat_quot_smul_top_of_ker I B' B hflat hsurj hker)) ht
       ⟨2, by norm_num, hI2⟩
   · intro h
-    refine ⟨(I.injective_tensorSMulHom_iff B').mpr (Module.Flat.iff_rTensor_injective'.mp h.1 I),
-      (I.range_tensorSMulHom B').trans h.2.symm⟩
+    refine ⟨((Stacks.Ideal.injective_tensorSMulHom_iff I B')).mpr (Module.Flat.iff_rTensor_injective'.mp h.1 I),
+      ((Stacks.Ideal.range_tensorSMulHom I B')).trans h.2.symm⟩
 
 /-! ### The canonical map out of the pullback to the special fibre -/
 
@@ -379,9 +381,9 @@ element of `I` gives zero. -/
 theorem smul_eq_zero_of_mem_ker (hJ2 : RingHom.ker (algebraMap B' B) ^ 2 = ⊥) (x : I) {y : B'}
     (hy : y ∈ RingHom.ker (algebraMap B' B)) : (x : A') • y = 0 := by
   have hx : algebraMap A' B' (x : A') ∈ RingHom.ker (algebraMap B' B) := by
-    have h := I.smul_top_le_ker_algebraMap B' B
+    have h := (Stacks.Ideal.smul_top_le_ker_algebraMap I B' B
       (Submodule.smul_mem_smul x.property
-          (show (1 : B') ∈ (⊤ : Submodule A' B') from Submodule.mem_top))
+          (show (1 : B') ∈ (⊤ : Submodule A' B') from Submodule.mem_top)))
     simpa [Algebra.smul_def] using h
   have hmem : (x : A') • y ∈ RingHom.ker (algebraMap B' B) ^ 2 := by
     rw [pow_two, Algebra.smul_def]
@@ -412,7 +414,7 @@ omit [Algebra (A' ⧸ I) B] [IsScalarTower A' (A' ⧸ I) B] in
 @[simp]
 theorem tensorFibreEquiv_mk (hsurj : Function.Surjective (algebraMap B' B))
     (z : I ⊗[A'] B') :
-    I.tensorFibreEquiv B' B hsurj (Submodule.Quotient.mk z) =
+    (Stacks.Ideal.tensorFibreEquiv I B' B hsurj (Submodule.Quotient.mk z)) =
       LinearMap.lTensor I ((Algebra.linearMap B' B).restrictScalars A') z :=
   rfl
 
@@ -426,21 +428,21 @@ the source in which condition (2) of [Stacks Project, Tag 063Y] is stated.  The 
 map below, and not that one, is the map whose bijectivity the source asserts. -/
 noncomputable def fibreTensorSMulHom (hJ2 : RingHom.ker (algebraMap B' B) ^ 2 = ⊥)
     (hsurj : Function.Surjective (algebraMap B' B)) : (I ⊗[A'] B) →ₗ[A'] B' :=
-  Submodule.liftQ _ (I.tensorSMulHom B')
+  Submodule.liftQ _ ((Stacks.Ideal.tensorSMulHom I B'))
       (LinearMap.range_le_ker_iff.2 (TensorProduct.ext' fun x y => by
-        simpa using I.smul_eq_zero_of_mem_ker B' B hJ2 x y.property)) ∘ₗ
-    (I.tensorFibreEquiv B' B hsurj).symm.toLinearMap
+        simpa using (Stacks.Ideal.smul_eq_zero_of_mem_ker I B' B hJ2 x y.property))) ∘ₗ
+    ((Stacks.Ideal.tensorFibreEquiv I B' B hsurj)).symm.toLinearMap
 
 /-- **The canonical map is the one on `I ⊗[A'] B'`, read on the special fibre.** Precomposing
 with the surjection `I ⊗[A'] B' → I ⊗[A'] B` returns `Ideal.tensorSMulHom`. Since that
 surjection is surjective, this pins the map down. -/
 theorem fibreTensorSMulHom_comp_lTensor (hJ2 : RingHom.ker (algebraMap B' B) ^ 2 = ⊥)
     (hsurj : Function.Surjective (algebraMap B' B)) :
-    (I.fibreTensorSMulHom B' B hJ2 hsurj) ∘ₗ
+    ((Stacks.Ideal.fibreTensorSMulHom I B' B hJ2 hsurj)) ∘ₗ
         LinearMap.lTensor I ((Algebra.linearMap B' B).restrictScalars A') =
-      I.tensorSMulHom B' := by
+      (Stacks.Ideal.tensorSMulHom I B') := by
   refine LinearMap.ext fun z => ?_
-  have h : (I.tensorFibreEquiv B' B hsurj).symm
+  have h : ((Stacks.Ideal.tensorFibreEquiv I B' B hsurj)).symm
       (LinearMap.lTensor I ((Algebra.linearMap B' B).restrictScalars A') z) =
       Submodule.Quotient.mk z := by
     rw [LinearEquiv.symm_apply_eq, tensorFibreEquiv_mk]
@@ -451,8 +453,8 @@ in `B`. -/
 @[simp]
 theorem fibreTensorSMulHom_tmul (hJ2 : RingHom.ker (algebraMap B' B) ^ 2 = ⊥)
     (hsurj : Function.Surjective (algebraMap B' B)) (x : I) (b : B') :
-    I.fibreTensorSMulHom B' B hJ2 hsurj (x ⊗ₜ[A'] algebraMap B' B b) = (x : A') • b := by
-  have h := LinearMap.congr_fun (I.fibreTensorSMulHom_comp_lTensor B' B hJ2 hsurj) (x ⊗ₜ[A'] b)
+    (Stacks.Ideal.fibreTensorSMulHom I B' B hJ2 hsurj (x ⊗ₜ[A'] algebraMap B' B b)) = (x : A') • b := by
+  have h := LinearMap.congr_fun ((Stacks.Ideal.fibreTensorSMulHom_comp_lTensor I B' B hJ2 hsurj)) (x ⊗ₜ[A'] b)
   simpa using h
 
 /-- The image of the canonical map is the submodule `I B'`, with no hypotheses beyond those
@@ -460,9 +462,9 @@ needed to form it: the same submodule as for `Ideal.tensorSMulHom`, because the 
 by a surjection. -/
 theorem range_fibreTensorSMulHom (hJ2 : RingHom.ker (algebraMap B' B) ^ 2 = ⊥)
     (hsurj : Function.Surjective (algebraMap B' B)) :
-    LinearMap.range (I.fibreTensorSMulHom B' B hJ2 hsurj) = I • (⊤ : Submodule A' B') := by
-  conv_rhs => rw [← I.range_tensorSMulHom B']
-  rw [← I.fibreTensorSMulHom_comp_lTensor B' B hJ2 hsurj, LinearMap.range_comp,
+    LinearMap.range ((Stacks.Ideal.fibreTensorSMulHom I B' B hJ2 hsurj)) = I • (⊤ : Submodule A' B') := by
+  conv_rhs => rw [← (Stacks.Ideal.range_tensorSMulHom I B')]
+  rw [← (Stacks.Ideal.fibreTensorSMulHom_comp_lTensor I B' B hJ2 hsurj), LinearMap.range_comp,
     LinearMap.range_eq_top.2 (LinearMap.lTensor_surjective I hsurj), Submodule.map_top]
 
 /-- **The canonical map of conormal modules**, with codomain cut down to the conormal module `J`
@@ -470,9 +472,9 @@ of `X ⊂ X'`, that is to the kernel of `B' → B`. -/
 noncomputable def fibreTensorSMulHomToKer (hJ2 : RingHom.ker (algebraMap B' B) ^ 2 = ⊥)
     (hsurj : Function.Surjective (algebraMap B' B)) :
     (I ⊗[A'] B) →ₗ[A'] ((RingHom.ker (algebraMap B' B)).restrictScalars A') :=
-  LinearMap.codRestrict _ (I.fibreTensorSMulHom B' B hJ2 hsurj) fun x => by
-    refine I.smul_top_le_ker_algebraMap B' B ?_
-    rw [← I.range_fibreTensorSMulHom B' B hJ2 hsurj]
+  LinearMap.codRestrict _ ((Stacks.Ideal.fibreTensorSMulHom I B' B hJ2 hsurj)) fun x => by
+    refine (Stacks.Ideal.smul_top_le_ker_algebraMap I B' B) ?_
+    rw [← (Stacks.Ideal.range_fibreTensorSMulHom I B' B hJ2 hsurj)]
     exact LinearMap.mem_range_self _ x
 
 /-- `Ideal.fibreTensorSMulHomToKer`, followed by the inclusion of the kernel, is
@@ -480,7 +482,7 @@ noncomputable def fibreTensorSMulHomToKer (hJ2 : RingHom.ker (algebraMap B' B) ^
 @[simp]
 theorem coe_fibreTensorSMulHomToKer_apply (hJ2 : RingHom.ker (algebraMap B' B) ^ 2 = ⊥)
     (hsurj : Function.Surjective (algebraMap B' B)) (x : I ⊗[A'] B) :
-    (I.fibreTensorSMulHomToKer B' B hJ2 hsurj x : B') = I.fibreTensorSMulHom B' B hJ2 hsurj x :=
+    ((Stacks.Ideal.fibreTensorSMulHomToKer I B' B hJ2 hsurj x) : B') = (Stacks.Ideal.fibreTensorSMulHom I B' B hJ2 hsurj x) :=
   rfl
 
 /-- The canonical map on the special fibre, precomposed with the surjection
@@ -488,11 +490,11 @@ theorem coe_fibreTensorSMulHomToKer_apply (hJ2 : RingHom.ker (algebraMap B' B) ^
 @[ega "0 18.2.1" "partial"]
 theorem fibreTensorSMulHomToKer_comp_lTensor (hJ2 : RingHom.ker (algebraMap B' B) ^ 2 = ⊥)
     (hsurj : Function.Surjective (algebraMap B' B)) :
-    (I.fibreTensorSMulHomToKer B' B hJ2 hsurj) ∘ₗ
+    ((Stacks.Ideal.fibreTensorSMulHomToKer I B' B hJ2 hsurj)) ∘ₗ
         LinearMap.lTensor I ((Algebra.linearMap B' B).restrictScalars A') =
-      I.tensorSMulHomToKer B' B :=
+      (Stacks.Ideal.tensorSMulHomToKer I B' B) :=
   LinearMap.ext fun z => Subtype.ext
-    (LinearMap.congr_fun (I.fibreTensorSMulHom_comp_lTensor B' B hJ2 hsurj) z)
+    (LinearMap.congr_fun ((Stacks.Ideal.fibreTensorSMulHom_comp_lTensor I B' B hJ2 hsurj)) z)
 
 /-- When the kernel of `B' → B` is `I B'` the surjection `I ⊗[A'] B' → I ⊗[A'] B` is bijective:
 it agrees on elementary tensors with the identification `Ideal.tensorEquivTensorQuot`. -/
@@ -502,11 +504,11 @@ theorem bijective_lTensor_algebraLinearMap (hI2 : I ^ 2 = ⊥)
     Function.Bijective
       (LinearMap.lTensor I ((Algebra.linearMap B' B).restrictScalars A')) := by
   have h : LinearMap.lTensor I ((Algebra.linearMap B' B).restrictScalars A') =
-      (I.tensorEquivTensorQuot B' B hI2 hsurj hker : (I ⊗[A'] B') →ₗ[A'] (I ⊗[A'] B)) :=
+      ((Stacks.Ideal.tensorEquivTensorQuot I B' B hI2 hsurj hker) : (I ⊗[A'] B') →ₗ[A'] (I ⊗[A'] B)) :=
     TensorProduct.ext' fun x b => by
-      simp [I.tensorEquivTensorQuot_tmul B' B hI2 hsurj hker x b]
+      simp [(Stacks.Ideal.tensorEquivTensorQuot_tmul I B' B hI2 hsurj hker x b)]
   rw [h]
-  exact (I.tensorEquivTensorQuot B' B hI2 hsurj hker).bijective
+  exact ((Stacks.Ideal.tensorEquivTensorQuot I B' B hI2 hsurj hker)).bijective
 
 /-- **Stacks 063Y in the affine case, with the source as the pullback of the conormal module.**
 Let `I ^ 2 = 0` in `A'`, write `A = A' ⧸ I`, let `B` be a quotient of the `A'`-algebra `B'` which
@@ -522,22 +524,22 @@ not. -/
 theorem bijective_fibreTensorSMulHomToKer_iff (hI2 : I ^ 2 = ⊥)
     (hJ2 : RingHom.ker (algebraMap B' B) ^ 2 = ⊥)
     (hsurj : Function.Surjective (algebraMap B' B)) (hflat : Module.Flat (A' ⧸ I) B) :
-    Function.Bijective (I.fibreTensorSMulHomToKer B' B hJ2 hsurj) ↔
+    Function.Bijective ((Stacks.Ideal.fibreTensorSMulHomToKer I B' B hJ2 hsurj)) ↔
       Module.Flat A' B' ∧
         (RingHom.ker (algebraMap B' B)).restrictScalars A' = I • (⊤ : Submodule A' B') := by
-  have hcomp := I.fibreTensorSMulHomToKer_comp_lTensor B' B hJ2 hsurj
+  have hcomp := (Stacks.Ideal.fibreTensorSMulHomToKer_comp_lTensor I B' B hJ2 hsurj)
   constructor
   · intro hb
     have hker : (RingHom.ker (algebraMap B' B)).restrictScalars A' =
         I • (⊤ : Submodule A' B') := by
       rw [fibreTensorSMulHomToKer, bijective_codRestrict_iff] at hb
-      exact hb.2.symm.trans (I.range_fibreTensorSMulHom B' B hJ2 hsurj)
-    refine ⟨((I.bijective_tensorSMulHomToKer_iff B' B hI2 hsurj hflat).mp ?_).1, hker⟩
+      exact hb.2.symm.trans ((Stacks.Ideal.range_fibreTensorSMulHom I B' B hJ2 hsurj))
+    refine ⟨(((Stacks.Ideal.bijective_tensorSMulHomToKer_iff I B' B hI2 hsurj hflat)).mp ?_).1, hker⟩
     rw [← hcomp]
-    exact hb.comp (I.bijective_lTensor_algebraLinearMap B' B hI2 hsurj hker)
+    exact hb.comp ((Stacks.Ideal.bijective_lTensor_algebraLinearMap I B' B hI2 hsurj hker))
   · intro h
-    have hq := I.bijective_lTensor_algebraLinearMap B' B hI2 hsurj h.2
-    have hold := (I.bijective_tensorSMulHomToKer_iff B' B hI2 hsurj hflat).mpr h
+    have hq := (Stacks.Ideal.bijective_lTensor_algebraLinearMap I B' B hI2 hsurj h.2)
+    have hold := ((Stacks.Ideal.bijective_tensorSMulHomToKer_iff I B' B hI2 hsurj hflat)).mpr h
     rw [← hcomp] at hold
     exact (Function.Bijective.of_comp_iff _ hq).mp hold
 
@@ -546,3 +548,4 @@ end Thickening
 end Ideal
 
 end
+end Stacks

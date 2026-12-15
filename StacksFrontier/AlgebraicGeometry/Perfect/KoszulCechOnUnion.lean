@@ -54,9 +54,10 @@ Tag 08C1 requires.
 * [Stacks Project, Tag 08CZ](https://stacks.math.columbia.edu/tag/08CZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.ComplexShape Opposite _root_.TopologicalSpace
 open ExtensionByZeroModules CechCochains
 
 universe u
@@ -214,3 +215,4 @@ public def alternatingCechTotalIsoOfUnion (f : Fin r → A) :
 end Koszul.DerivedSystem
 
 end
+end Stacks

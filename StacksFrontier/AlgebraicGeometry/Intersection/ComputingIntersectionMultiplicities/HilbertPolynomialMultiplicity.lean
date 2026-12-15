@@ -116,7 +116,7 @@ namespace Ideal
 
 /-! ### Shifting between the Hilbert–Samuel and the generalized Hilbert function -/
 
-private lemma degree_comp_X_add_one (P : ℚ[X]) : (P.comp (X + 1)).degree = P.degree := by
+private lemma _root_.Stacks.Ideal.degree_comp_X_add_one (P : ℚ[X]) : (P.comp (X + 1)).degree = P.degree := by
   rcases eq_or_ne P 0 with rfl | hP0
   · simp
   · have hback : (P.comp (X + 1)).comp (X - 1) = P := by
@@ -129,20 +129,20 @@ private lemma degree_comp_X_add_one (P : ℚ[X]) : (P.comp (X + 1)).degree = P.d
 
 /-- A polynomial computing the generalized Hilbert function, precomposed with `X + 1`, computes
 the Hilbert–Samuel function. -/
-theorem computesHilbertSamuelPoly_comp_X_add_one {R M : Type*} [CommRing R]
+theorem _root_.Stacks.Ideal.computesHilbertSamuelPoly_comp_X_add_one {R M : Type*} [CommRing R]
     [AddCommGroup M] [Module R M] (I : Ideal R) {P : ℚ[X]}
-    (hP : I.ComputesGeneralizedHilbertPoly M P) :
-    I.ComputesHilbertSamuelPoly M (P.comp (X + 1)) := by
+    (hP : (Stacks.Ideal.ComputesGeneralizedHilbertPoly I M P)) :
+    (Stacks.Ideal.ComputesHilbertSamuelPoly I M (P.comp (X + 1))) := by
   filter_upwards [(Filter.tendsto_add_atTop_nat 1).eventually hP] with n hn
   obtain ⟨p, hp1, hp2⟩ := hn
   exact ⟨p, hp1, by rw [Polynomial.eval_comp]; simpa using hp2⟩
 
 /-- A polynomial computing the Hilbert–Samuel function, precomposed with `X - 1`, computes the
 generalized Hilbert function. -/
-theorem computesGeneralizedHilbertPoly_comp_X_sub_one {R M : Type*} [CommRing R]
+theorem _root_.Stacks.Ideal.computesGeneralizedHilbertPoly_comp_X_sub_one {R M : Type*} [CommRing R]
     [AddCommGroup M] [Module R M] (I : Ideal R) {Q : ℚ[X]}
-    (hQ : I.ComputesHilbertSamuelPoly M Q) :
-    I.ComputesGeneralizedHilbertPoly M (Q.comp (X - 1)) := by
+    (hQ : (Stacks.Ideal.ComputesHilbertSamuelPoly I M Q)) :
+    (Stacks.Ideal.ComputesGeneralizedHilbertPoly I M (Q.comp (X - 1))) := by
   obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp hQ
   refine Filter.eventually_atTop.mpr ⟨N + 1, fun n hn => ?_⟩
   obtain ⟨k, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
@@ -154,32 +154,32 @@ theorem computesGeneralizedHilbertPoly_comp_X_sub_one {R M : Type*} [CommRing R]
 /-- The degree of a polynomial computing the Hilbert–Samuel function of `N` for an ideal of
 definition of the ring is the dimension of the support of `N`: the degree does not depend on the
 ideal of definition, so it may be compared with the one for the maximal ideal. -/
-private lemma degree_map_eq_supportDim_of_radical_eq
+private lemma _root_.Stacks.Ideal.degree_map_eq_supportDim_of_radical_eq
     {R N : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
     [AddCommGroup N] [Module R N] [Module.Finite R N]
     {I : Ideal R} (hI : I.radical = IsLocalRing.maximalIdeal R) {P : ℚ[X]}
-    (hP : I.ComputesHilbertSamuelPoly N P) :
+    (hP : (Stacks.Ideal.ComputesHilbertSamuelPoly I N P)) :
     P.degree.map (Nat.cast : ℕ → ℕ∞) = Module.supportDim R N := by
-  obtain ⟨Q, hQ⟩ := Ideal.exists_computesHilbertSamuelPoly (IsLocalRing.maximalIdeal R)
+  obtain ⟨Q, hQ⟩ := Stacks.Ideal.exists_computesHilbertSamuelPoly (IsLocalRing.maximalIdeal R)
     ((IsLocalRing.maximalIdeal.isMaximal R).isPrime.radical) N
   obtain ⟨_de, e, he⟩ :=
-    Ideal.exists_degree_eq_of_eventually_eval_eq_length_quotient_smul_pow (R := R) N
+    Stacks.Ideal.exists_degree_eq_of_eventually_eval_eq_length_quotient_smul_pow (R := R) N
   have hPI : P.degree = e := (he I hI P).2 hP
   have hQm : Q.degree = e := (he (IsLocalRing.maximalIdeal R)
     ((IsLocalRing.maximalIdeal.isMaximal R).isPrime.radical) Q).2 hQ
-  rw [hPI, ← hQm, ← Ideal.hilbertSamuelDegree_eq_degree_of_computes hQ]
-  exact Module.hilbertSamuelDegree_eq_supportDim R N
+  rw [hPI, ← hQm, ← Stacks.Ideal.hilbertSamuelDegree_eq_degree_of_computes hQ]
+  exact Stacks.Module.hilbertSamuelDegree_eq_supportDim R N
 
 /-- For a finite module `M` over a Noetherian local ring with `M ⧸ I M` of dimension zero, the
 Hilbert–Samuel function of `M` for `I` is computed by a rational polynomial, and the degree of
 any such polynomial is the dimension of the support of `M`. -/
 @[ega "0 16.2.3" "special case"]
-theorem exists_and_degree_computesHilbertSamuelPoly
+theorem _root_.Stacks.Ideal.exists_and_degree_computesHilbertSamuelPoly
     {A M : Type u} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     [AddCommGroup M] [Module A M] [Module.Finite A M] (I : Ideal A)
     (h0 : Module.supportDim A (M ⧸ I • (⊤ : Submodule A M)) = 0) :
-    (∃ Q : ℚ[X], I.ComputesHilbertSamuelPoly M Q) ∧
-      ∀ Q : ℚ[X], I.ComputesHilbertSamuelPoly M Q →
+    (∃ Q : ℚ[X], (Stacks.Ideal.ComputesHilbertSamuelPoly I M Q)) ∧
+      ∀ Q : ℚ[X], (Stacks.Ideal.ComputesHilbertSamuelPoly I M Q) →
         Q.degree.map (Nat.cast : ℕ → ℕ∞) = Module.supportDim A M := by
   have hne : Nontrivial (M ⧸ I • (⊤ : Submodule A M)) :=
     (Module.supportDim_ne_bot_iff_nontrivial A _).mp (by rw [h0]; norm_num)
@@ -202,21 +202,21 @@ theorem exists_and_degree_computesHilbertSamuelPoly
       Module.supportDim_eq_ringKrullDim_quotient_annihilator (R := A), hann]
     exact ringKrullDim_eq_of_ringEquiv (RingEquiv.quotientBot B)
   set J : Ideal B := Ideal.map (Ideal.Quotient.mk K) I with hJdef
-  have hdef : IsIdealOfDefinition J :=
-    ((Ideal.idealOfDefinition_support_length_tfae I hne).out 4 2).mp (le_of_eq h0)
+  have hdef : Stacks.IsIdealOfDefinition J :=
+    ((Stacks.Ideal.idealOfDefinition_support_length_tfae I hne).out 4 2).mp (le_of_eq h0)
   have hlen : ∀ n : ℕ, Module.length A (M ⧸ (I ^ n • (⊤ : Submodule A M))) =
       Module.length B (M ⧸ (J ^ n • (⊤ : Submodule B M))) := by
     intro n
-    have hp := Ideal.map_quotientAnnihilator_pow_smul_top (R := A) (M := M) I n
+    have hp := Stacks.Ideal.map_quotientAnnihilator_pow_smul_top (R := A) (M := M) I n
     calc
       Module.length A (M ⧸ (I ^ n • (⊤ : Submodule A M))) =
           Module.length A (M ⧸ (J ^ n • (⊤ : Submodule B M)).restrictScalars A) :=
         (Submodule.quotEquivOfEq _ _ hp.symm).length_eq
       _ = Module.length B (M ⧸ (J ^ n • (⊤ : Submodule B M))) :=
-        length_restrictScalars_eq_of_surjective A B (Ideal.Quotient.mk K)
+        Stacks.length_restrictScalars_eq_of_surjective A B (Ideal.Quotient.mk K)
           Ideal.Quotient.mk_surjective (M ⧸ (J ^ n • (⊤ : Submodule B M)))
-  have htransfer : ∀ Q : ℚ[X], I.ComputesHilbertSamuelPoly M Q ↔
-      J.ComputesHilbertSamuelPoly M Q := by
+  have htransfer : ∀ Q : ℚ[X], (Stacks.Ideal.ComputesHilbertSamuelPoly I M Q) ↔
+      (Stacks.Ideal.ComputesHilbertSamuelPoly J M Q) := by
     refine fun Q => ⟨fun hQ => ?_, fun hQ => ?_⟩
     · filter_upwards [hQ] with n hn
       obtain ⟨p, hp1, hp2⟩ := hn
@@ -225,90 +225,90 @@ theorem exists_and_degree_computesHilbertSamuelPoly
       obtain ⟨p, hp1, hp2⟩ := hn
       exact ⟨p, by rwa [hlen (n + 1)], hp2⟩
   refine ⟨?_, fun Q hQ => ?_⟩
-  · obtain ⟨Q, hQ⟩ := Ideal.exists_computesHilbertSamuelPoly J hdef M
+  · obtain ⟨Q, hQ⟩ := Stacks.Ideal.exists_computesHilbertSamuelPoly J hdef M
     exact ⟨Q, (htransfer Q).mpr hQ⟩
   · rw [← hsd]
-    exact degree_map_eq_supportDim_of_radical_eq hdef ((htransfer Q).mp hQ)
+    exact Stacks.Ideal.degree_map_eq_supportDim_of_radical_eq hdef ((htransfer Q).mp hQ)
 
 /-- For a finite module `M` over a Noetherian local ring with `M ⧸ I M` of dimension zero, the
 generalized Hilbert function of `M` for `I` is computed by a rational polynomial. -/
-theorem exists_computesGeneralizedHilbertPoly
+theorem _root_.Stacks.Ideal.exists_computesGeneralizedHilbertPoly
     {A M : Type u} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     [AddCommGroup M] [Module A M] [Module.Finite A M] (I : Ideal A)
     (h0 : Module.supportDim A (M ⧸ I • (⊤ : Submodule A M)) = 0) :
-    ∃ P : ℚ[X], I.ComputesGeneralizedHilbertPoly M P := by
-  obtain ⟨Q, hQ⟩ := (exists_and_degree_computesHilbertSamuelPoly I h0).1
-  exact ⟨Q.comp (X - 1), computesGeneralizedHilbertPoly_comp_X_sub_one I hQ⟩
+    ∃ P : ℚ[X], (Stacks.Ideal.ComputesGeneralizedHilbertPoly I M P) := by
+  obtain ⟨Q, hQ⟩ := (Stacks.Ideal.exists_and_degree_computesHilbertSamuelPoly I h0).1
+  exact ⟨Q.comp (X - 1), Stacks.Ideal.computesGeneralizedHilbertPoly_comp_X_sub_one I hQ⟩
 
 /-- The degree of a polynomial computing the generalized Hilbert function of `M` for `I` is the
 dimension of the support of `M`, provided `M ⧸ I M` has dimension zero. -/
-theorem degree_eq_supportDim_of_computesGeneralizedHilbertPoly
+theorem _root_.Stacks.Ideal.degree_eq_supportDim_of_computesGeneralizedHilbertPoly
     {A M : Type u} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     [AddCommGroup M] [Module A M] [Module.Finite A M] (I : Ideal A)
     (h0 : Module.supportDim A (M ⧸ I • (⊤ : Submodule A M)) = 0)
-    {P : ℚ[X]} (hP : I.ComputesGeneralizedHilbertPoly M P) :
+    {P : ℚ[X]} (hP : (Stacks.Ideal.ComputesGeneralizedHilbertPoly I M P)) :
     P.degree.map (Nat.cast : ℕ → ℕ∞) = Module.supportDim A M := by
-  have h := (exists_and_degree_computesHilbertSamuelPoly I h0).2 _
-    (computesHilbertSamuelPoly_comp_X_add_one I hP)
-  rwa [degree_comp_X_add_one] at h
+  have h := (Stacks.Ideal.exists_and_degree_computesHilbertSamuelPoly I h0).2 _
+    (Stacks.Ideal.computesHilbertSamuelPoly_comp_X_add_one I hP)
+  rwa [Stacks.Ideal.degree_comp_X_add_one] at h
 
 /-- The generalized Hilbert–Samuel multiplicity in degree `d` is `d !` times the coefficient of
 degree `d` of any polynomial computing the generalized Hilbert function. -/
-theorem generalizedHilbertSamuelMultiplicity_eq_factorial_mul_coeff {R : Type*} [CommRing R]
+theorem _root_.Stacks.Ideal.generalizedHilbertSamuelMultiplicity_eq_factorial_mul_coeff {R : Type*} [CommRing R]
     (I : Ideal R) (M : Type*) [AddCommGroup M] [Module R M] {P : ℚ[X]}
-    (hP : I.ComputesGeneralizedHilbertPoly M P) (d : ℕ) :
-    I.generalizedHilbertSamuelMultiplicity M d = (d.factorial : ℚ) * P.coeff d := by
+    (hP : (Stacks.Ideal.ComputesGeneralizedHilbertPoly I M P)) (d : ℕ) :
+    (Stacks.Ideal.generalizedHilbertSamuelMultiplicity I M d) = (d.factorial : ℚ) * P.coeff d := by
   classical
-  have hex : ∃ Q : ℚ[X], I.ComputesGeneralizedHilbertPoly M Q := ⟨P, hP⟩
-  rw [Ideal.generalizedHilbertSamuelMultiplicity, dite_eq_left hex]
-  rw [Ideal.ComputesGeneralizedHilbertPoly.unique hex.choose_spec hP]
+  have hex : ∃ Q : ℚ[X], (Stacks.Ideal.ComputesGeneralizedHilbertPoly I M Q) := ⟨P, hP⟩
+  rw [Stacks.Ideal.generalizedHilbertSamuelMultiplicity, dite_eq_left hex]
+  rw [Stacks.Ideal.ComputesGeneralizedHilbertPoly.unique hex.choose_spec hP]
 
 /-! ### Vanishing of the Tor modules above the length of the sequence -/
 
 /-- **The Tor modules against the quotient by a regular sequence of length `r` vanish above
 degree `r`**: the Koszul complex computing them is concentrated in degrees `0, …, r`. -/
-theorem length_tor_quotient_span_eq_zero_of_lt {A : Type u} [CommRing A] {r : ℕ} (f : Fin r → A)
+theorem _root_.Stacks.Ideal.length_tor_quotient_span_eq_zero_of_lt {A : Type u} [CommRing A] {r : ℕ} (f : Fin r → A)
     (hf : RingTheory.Sequence.IsRegular A (List.ofFn f)) (I : Ideal A)
     (hI : I = Ideal.span (Set.range f)) (M : Type u) [AddCommGroup M] [Module A M]
     {i : ℕ} (hi : r < i) :
     Module.length A (((Tor (ModuleCat.{u} A) i).obj (ModuleCat.of A (A ⧸ I))).obj
       (ModuleCat.of A M)) = 0 := by
-  have hzero : IsZero ((Koszul.seqComplexTensor f M).homology i) := by
+  have hzero : IsZero ((Stacks.Koszul.seqComplexTensor f M).homology i) := by
     rw [← HomologicalComplex.exactAt_iff_isZero_homology]
     exact HomologicalComplex.ExactAt.of_isZero
-      (ModuleCat.isZero_iff_subsingleton.mpr (koszulTensor_subsingleton_above f M i hi))
-  rw [(Koszul.torIsoHomologySeqComplexTensorOfIsRegular f hf I hI M i).toLinearEquiv.length_eq]
+      (ModuleCat.isZero_iff_subsingleton.mpr (Stacks.Ideal.koszulTensor_subsingleton_above f M i hi))
+  rw [(Stacks.Koszul.torIsoHomologySeqComplexTensorOfIsRegular f hf I hI M i).toLinearEquiv.length_eq]
   exact Module.length_eq_zero_iff.mpr (ModuleCat.isZero_iff_subsingleton.mp hzero)
 
 /-- For an ideal generated by a regular sequence of length `r`, the unbounded alternating sum
 defining the Tor-formula multiplicity is the finite alternating sum over `0, …, r`. -/
-theorem localIntersectionMultiplicity_eq_sum_tor_length {A : Type u} [CommRing A] {r : ℕ}
+theorem _root_.Stacks.Ideal.localIntersectionMultiplicity_eq_sum_tor_length {A : Type u} [CommRing A] {r : ℕ}
     (f : Fin r → A) (hf : RingTheory.Sequence.IsRegular A (List.ofFn f)) (I : Ideal A)
     (hI : I = Ideal.span (Set.range f)) (M : Type u) [AddCommGroup M] [Module A M] :
-    I.localIntersectionMultiplicity M =
+    (Stacks.Ideal.localIntersectionMultiplicity I M) =
       ∑ i : Fin (r + 1), (-1 : ℚ) ^ (i : ℕ) *
         ((Module.length A (((Tor (ModuleCat.{u} A) (i : ℕ)).obj (ModuleCat.of A (A ⧸ I))).obj
           (ModuleCat.of A M))).toNat : ℚ) := by
-  rw [Ideal.localIntersectionMultiplicity,
+  rw [Stacks.Ideal.localIntersectionMultiplicity,
     Fin.sum_univ_eq_sum_range (fun i : ℕ => (-1 : ℚ) ^ i *
       ((Module.length A (((Tor (ModuleCat.{u} A) i).obj (ModuleCat.of A (A ⧸ I))).obj
         (ModuleCat.of A M))).toNat : ℚ)) (r + 1)]
   refine tsum_eq_sum fun b hb => ?_
   rw [Finset.mem_range, not_lt] at hb
-  rw [length_tor_quotient_span_eq_zero_of_lt f hf I hI M (by omega)]
+  rw [Stacks.Ideal.length_tor_quotient_span_eq_zero_of_lt f hf I hI M (by omega)]
   simp
 
 /-- **The Tor-formula multiplicity of an ideal generated by a regular sequence is its generalized
 Hilbert–Samuel multiplicity.** This is Tag 0B03 together with the vanishing of the Tor modules
 above the length of the sequence. -/
-theorem localIntersectionMultiplicity_eq_generalizedHilbertSamuelMultiplicity
+theorem _root_.Stacks.Ideal.localIntersectionMultiplicity_eq_generalizedHilbertSamuelMultiplicity
     {A : Type u} [CommRing A] [IsNoetherianRing A] [IsLocalRing A] {r : ℕ} (f : Fin r → A)
     (I : Ideal A) (M : Type u) [AddCommGroup M] [Module A M] [Module.Finite A M]
     (hf : RingTheory.Sequence.IsRegular A (List.ofFn f)) (hI : I = Ideal.span (Set.range f))
     (hM : Module.supportDim A (M ⧸ I • (⊤ : Submodule A M)) = 0) :
-    I.localIntersectionMultiplicity M = I.generalizedHilbertSamuelMultiplicity M r := by
-  rw [localIntersectionMultiplicity_eq_sum_tor_length f hf I hI M,
-    Ideal.generalizedHilbertSamuelMultiplicity_eq_alternatingSum_tor_length I r f M hf hI hM]
+    (Stacks.Ideal.localIntersectionMultiplicity I M) = (Stacks.Ideal.generalizedHilbertSamuelMultiplicity I M r) := by
+  rw [Stacks.Ideal.localIntersectionMultiplicity_eq_sum_tor_length f hf I hI M,
+    Stacks.Ideal.generalizedHilbertSamuelMultiplicity_eq_alternatingSum_tor_length I r f M hf hI hM]
 
 /-! ### The generalized Hilbert function of a principal ideal generated by a regular element -/
 
@@ -316,12 +316,12 @@ open scoped Pointwise in
 /-- For an ideal generated by a single element `a` acting injectively on `M` with `M ⧸ a M` of
 finite length, the generalized Hilbert function of `M` is linear: `length_A (M ⧸ aⁿ M)` is
 `n · length_A (M ⧸ a M)`, so it is computed by the polynomial `length_A (M ⧸ a M) · X`. -/
-private lemma computesGeneralizedHilbertPoly_of_eq_span_singleton
+private lemma _root_.Stacks.Ideal.computesGeneralizedHilbertPoly_of_eq_span_singleton
     {A M : Type u} [CommRing A] [AddCommGroup M] [Module A M] {a : A} (I : Ideal A)
     (hIa : I = Ideal.span {a}) (ha : IsSMulRegular M a)
     (hfin : Module.length A (M ⧸ I • (⊤ : Submodule A M)) ≠ ⊤) :
-    I.ComputesGeneralizedHilbertPoly M
-      (C ((Module.length A (M ⧸ I • (⊤ : Submodule A M))).toNat : ℚ) * X) := by
+    (Stacks.Ideal.ComputesGeneralizedHilbertPoly I M
+      (C ((Module.length A (M ⧸ I • (⊤ : Submodule A M))).toNat : ℚ) * X)) := by
   have hsm : I • (⊤ : Submodule A M) = a • (⊤ : Submodule A M) := by
     rw [hIa]
     exact Submodule.ideal_span_singleton_smul a ⊤
@@ -334,7 +334,7 @@ private lemma computesGeneralizedHilbertPoly_of_eq_span_singleton
     induction n with
     | zero => simp [QuotSMulTop]
     | succ n ih =>
-      rw [pow_succ, Module.length_quotSMulTop_mul ha, ih]
+      rw [pow_succ, Stacks.Module.length_quotSMulTop_mul ha, ih]
       push_cast
       ring
   rw [hLQ, hIa]
@@ -489,9 +489,9 @@ theorem localIntersectionMultiplicity_eq_factorial_mul_leadingCoeff {A : Type u}
     (hI : I = Ideal.span (Set.range f))
     (h0 : ringKrullDim (A ⧸ (I ⊔ J)) = 0)
     (hproper : ringKrullDim A ≤ ringKrullDim (A ⧸ I) + ringKrullDim (A ⧸ J)) :
-    ∃ P : ℚ[X], I.ComputesGeneralizedHilbertPoly (A ⧸ J) P ∧
+    ∃ P : ℚ[X], (Stacks.Ideal.ComputesGeneralizedHilbertPoly I (A ⧸ J) P) ∧
       P.degree = (c : WithBot ℕ) ∧ 0 < P.leadingCoeff ∧
-      I.localIntersectionMultiplicity (A ⧸ J) = (c.factorial : ℚ) * P.leadingCoeff := by
+      (Stacks.Ideal.localIntersectionMultiplicity I (A ⧸ J)) = (c.factorial : ℚ) * P.leadingCoeff := by
   have hM0 := supportDim_quotient_smul_top_eq_zero I J h0
   have hMc : Module.supportDim A (A ⧸ J) = (c : WithBot ℕ∞) := by
     rw [Module.supportDim_quotient_eq_ringKrullDim]
@@ -547,7 +547,7 @@ theorem localIntersectionMultiplicity_eq_zero_of_isRegularSequence {A : Type u} 
     (hI : I = Ideal.span (Set.range f))
     (h0 : ringKrullDim (A ⧸ (I ⊔ J)) = 0)
     (hdef : ringKrullDim (A ⧸ J) < (c : WithBot ℕ∞)) :
-    I.localIntersectionMultiplicity (A ⧸ J) = 0 := by
+    (Stacks.Ideal.localIntersectionMultiplicity I (A ⧸ J)) = 0 := by
   have hM0 := supportDim_quotient_smul_top_eq_zero I J h0
   obtain ⟨P, hP⟩ := Ideal.exists_computesGeneralizedHilbertPoly I hM0
   have hdegmap := Ideal.degree_eq_supportDim_of_computesGeneralizedHilbertPoly I hM0 hP
@@ -592,7 +592,7 @@ theorem localIntersectionMultiplicity_eq_length_quotient_smul_of_isDomain {A : T
     (hI : I = Ideal.span (Set.range f))
     (h0 : ringKrullDim (A ⧸ (I ⊔ J)) = 0)
     (hproper : ringKrullDim A ≤ ringKrullDim (A ⧸ I) + ringKrullDim (A ⧸ J)) :
-    I.localIntersectionMultiplicity (A ⧸ J) =
+    (Stacks.Ideal.localIntersectionMultiplicity I (A ⧸ J)) =
       ((Module.length A ((A ⧸ J) ⧸ I • (⊤ : Submodule A (A ⧸ J)))).toNat : ℚ) := by
   have hM0 := supportDim_quotient_smul_top_eq_zero I J h0
   have hnt : Nontrivial ((A ⧸ J) ⧸ (I • (⊤ : Submodule A (A ⧸ J)))) :=

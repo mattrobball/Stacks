@@ -120,15 +120,17 @@ to the locality and base-change statements about them.
 * [Stacks Project, Tag 03JX](https://stacks.math.columbia.edu/tag/03JX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-! ### Condition `(α)`: finite chart fibres -/
@@ -138,10 +140,10 @@ by an affine scheme has a finite fibre. This is condition (2) of Stacks 03JS at 
 point. -/
 abbrev HasFiniteChartFibersAtEveryPoint : Prop :=
   ∀ (x : points B S hS X) (U : BigFppfOver B S hS),
-    IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
     ∀ φ : yoneda.obj U ⟶ X,
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) φ →
       (pointsMap B S hS (yoneda.obj U) φ ⁻¹' {x}).Finite
 
@@ -157,10 +159,10 @@ theorem hasFiniteChartFibersAtEveryPoint_of_isEmpty_points
 scheme has a finite fibre above `x`, and so does its self-intersection `h_U ×_X h_U`. -/
 def HasFiniteChartAndRelationFibersAt (x : points B S hS X) : Prop :=
   ∀ U : BigFppfOver B S hS,
-    IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
     ∀ φ : yoneda.obj U ⟶ X,
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) φ →
       (pointsMap B S hS (yoneda.obj U) φ ⁻¹' {x}).Finite ∧
         (pointsMap B S hS (pullback φ φ) (pullback.fst φ φ ≫ φ) ⁻¹' {x}).Finite
@@ -195,3 +197,4 @@ abbrev IsQuasiSeparatedScheme : Prop :=
 end AlgebraicGeometry.Space
 
 end
+end Stacks

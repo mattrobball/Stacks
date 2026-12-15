@@ -48,7 +48,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -80,7 +80,7 @@ public def completionTermQuotientIso (I : X.IdealSheafData) (n : ℕ) :
     completionFunctor X I ⋙ ObjectProperty.ι (IsCoherentAdicSystem I) ⋙
         (evaluation ℕᵒᵖ X.Modules).obj (op n) ≅
       coherentIdealPowerQuotientFunctor I (n + 1) ⋙
-        ObjectProperty.ι (fun P : _root_.SheafOfModules.{u} X.ringCatSheaf => P.IsCoherent) :=
+        ObjectProperty.ι (fun P : _root_.SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent P)) :=
   NatIso.ofComponents (fun M => eqToIso (completionFunctor_obj X I M n)) (by
     intro M N f
     refine (Stacks.Algebraization.epi_completionProjection X I M n).left_cancellation

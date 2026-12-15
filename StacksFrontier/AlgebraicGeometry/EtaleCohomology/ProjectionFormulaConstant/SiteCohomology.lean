@@ -74,9 +74,9 @@ instance : HasExt.{u + 1} (Sheaf (topology X) AddCommGrpCat.{u + 1}) :=
 def globalSectionsRestrictionIso :
     (siteSheafEquiv X).inverse ⋙ Sheaf.Γ (topology X) AddCommGrpCat.{u + 1} ≅
       Sheaf.Γ X.smallEtaleTopology AddCommGrpCat.{u + 1} :=
-  Functor.isoWhiskerLeft _ (Sheaf.ΓNatIsoSheafSections _ _ (terminalIsTerminal X)) ≪≫
+  Functor.isoWhiskerLeft _ (Sheaf.ΓNatIsoSheafSections _ _ (EtaleCoefficients.terminalIsTerminal X)) ≪≫
     NatIso.ofComponents (fun _ => Iso.refl _) (fun _ => rfl) ≪≫
-    (Sheaf.ΓNatIsoSheafSections _ _ ((terminalIsTerminal X).isTerminalObj (toEtale X) _)).symm
+    (Sheaf.ΓNatIsoSheafSections _ _ ((EtaleCoefficients.terminalIsTerminal X).isTerminalObj (toEtale X) _)).symm
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
@@ -88,8 +88,8 @@ def rightDerivedΓSiteIso (q : ℕ) :
       (siteSheafEquiv X).functor ⋙
         (Sheaf.Γ X.smallEtaleTopology AddCommGrpCat.{u + 1}).rightDerived q :=
   have hac : ∀ I : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}, Injective I →
-      (Sheaf.Γ (topology X) AddCommGrpCat.{u + 1}).rightAcyclic
-        ((siteSheafEquiv X).inverse.obj I) := by
+      (CategoryTheory.Functor.rightAcyclic (Sheaf.Γ (topology X) AddCommGrpCat.{u + 1})
+        ((siteSheafEquiv X).inverse.obj I)) := by
     intro I hI
     have : Injective ((siteSheafEquiv X).inverse.obj I) :=
       ((siteSheafEquiv X).symm.map_injective_iff I).2 hI
@@ -101,7 +101,7 @@ def rightDerivedΓSiteIso (q : ℕ) :
     Functor.isoWhiskerRight (siteSheafEquiv X).unitIso _ ≪≫ Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _
       ((Stacks.Cohomology.AcyclicCollapse.rightDerivedCompIsoOfAcyclic _ _ hac q).symm ≪≫
-        Functor.rightDerivedIsoOfNatIso (globalSectionsRestrictionIso X) q)
+        CategoryTheory.Functor.rightDerivedIsoOfNatIso (globalSectionsRestrictionIso X) q)
 
 /-- An additive functor carries an object whose identity is killed by `n` to one with the same
 property. -/
@@ -145,7 +145,7 @@ theorem preservesColimitsOfShape_rightDerived_Γ_site (q : ℕ) (I : Type (u + 1
 model**: if `cd(X) < ∞`, there is `d` such that `H^q(N) = 0` for every `q > d` and every abelian
 sheaf `N` on the model killed by an integer `n ≥ 1`. -/
 theorem exists_isZero_rightDerived_Γ_site
-    (hcd : Scheme.etaleCohomologicalDimension X < ⊤) :
+    (hcd : AlgebraicGeometry.Scheme.etaleCohomologicalDimension X < ⊤) :
     ∃ d : ℕ, ∀ q : ℕ, d < q → ∀ (N : Sheaf (topology X) AddCommGrpCat.{u + 1}) (n : ℕ),
       0 < n → n • 𝟙 N = 0 →
         IsZero (((Sheaf.Γ (topology X) AddCommGrpCat.{u + 1}).rightDerived q).obj N) := by
@@ -154,7 +154,7 @@ theorem exists_isZero_rightDerived_Γ_site
   have hN' := siteSheafEquiv_functor_nsmul_id X hN
   refine (Cohomology.GlobalSections.subsingleton_sheafH_iff_isZero_rightDerivedΓ.{0}
     X.smallEtaleTopology _ q).1 ?_
-  refine Scheme.isEtaleCohomologyBound_etaleCohomologicalDimension X _
+  refine AlgebraicGeometry.Scheme.isEtaleCohomologyBound_etaleCohomologicalDimension X _
     (fun U x => ⟨⊤, X.smallEtaleTopology.top_mem U, fun V g _ =>
       ⟨n, hn, nsmul_eq_zero_of_nsmul_id hN' _ _⟩⟩) q ?_
   rw [← hd]

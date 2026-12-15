@@ -39,7 +39,8 @@ target with the same shape of refinement data.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u v
 
@@ -170,3 +171,4 @@ public theorem isVCovering_of_isPHCovering {T : Scheme.{u}} {I : Type v}
   exact ⟨𝒰, hs.finite, hs.isAffine, hs.isStandardVCovering, hr⟩
 
 end AlgebraicGeometry
+end Stacks

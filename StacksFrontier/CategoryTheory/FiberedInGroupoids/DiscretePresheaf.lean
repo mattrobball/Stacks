@@ -23,19 +23,22 @@ The functoriality proofs are obtained from those of `CategoryTheory.typeToCat` b
 forgetful functor from groupoids to categories, by construction rather than by a lemma.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe u
 
 /-- A type, regarded as a groupoid: its discrete category. -/
-def typeToGrpd : Type u ⥤ Grpd.{u, u} where
-  obj X := Grpd.of (Discrete X)
-  map f := (typeToCat.map f).toFunctor
-  map_id X := congrArg Cat.Hom.toFunctor (typeToCat.map_id X)
-  map_comp f g := congrArg Cat.Hom.toFunctor (typeToCat.map_comp f g)
+def typeToGrpd : Type u ⥤ CategoryTheory.Grpd.{u, u} where
+  obj X := CategoryTheory.Grpd.of (CategoryTheory.Discrete X)
+  map f := (CategoryTheory.typeToCat.map f).toFunctor
+  map_id X := congrArg CategoryTheory.Cat.Hom.toFunctor (CategoryTheory.typeToCat.map_id X)
+  map_comp f g := congrArg CategoryTheory.Cat.Hom.toFunctor (CategoryTheory.typeToCat.map_comp f g)
 
 end CategoryTheory
 
 end
+end Stacks

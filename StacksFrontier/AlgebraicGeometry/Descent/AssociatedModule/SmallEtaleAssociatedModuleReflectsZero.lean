@@ -57,16 +57,18 @@ comparison of the two left adjoints.
 * [Stacks Project, Tag 08WK](https://stacks.math.columbia.edu/tag/08WK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The two presentations of `ε` -/
 
@@ -98,3 +100,4 @@ public theorem isZero_of_isZero_associatedModule_zariskiModules (F : S.Modules)
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

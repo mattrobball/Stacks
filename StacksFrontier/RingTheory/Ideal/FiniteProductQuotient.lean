@@ -24,7 +24,9 @@ product of the quotients of the factors, and that a finite product of étale alg
 
 @[expose] public section
 
+namespace Stacks
 namespace Ideal
+open scoped _root_.Ideal
 
 variable {ι : Type*} {R : Type*} [CommRing R] {A : ι → Type*} [∀ i, CommRing (A i)]
 
@@ -98,6 +100,7 @@ public theorem evalRingHom_comp_quotientPiEvalRingEquiv [Finite ι] (K : Ideal (
 end Ideal
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- A finite product of étale algebras is étale. -/
 public theorem Etale.pi {ι : Type*} [_root_.Finite ι] {R : Type*} [CommRing R] {A : ι → Type*}
@@ -114,3 +117,4 @@ public theorem Etale.pi {ι : Type*} [_root_.Finite ι] {R : Type*} [CommRing R]
   infer_instance
 
 end RingHom
+end Stacks

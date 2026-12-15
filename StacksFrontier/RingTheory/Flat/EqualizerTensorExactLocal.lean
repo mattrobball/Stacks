@@ -24,9 +24,11 @@ For the chart algebras of an algebraic space `X` flat over `Spec A` the hypothes
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct IsLocalRing
 
 namespace AlgHom
+open scoped _root_.AlgHom
 
 variable {A C D : Type*} [CommRing A] [CommRing C] [CommRing D] [Algebra A C] [Algebra A D]
   {p₁ p₂ : C →ₐ[A] D}
@@ -148,3 +150,4 @@ theorem mem_map_pow_of_rTensor_eq_zero (n : ℕ) {y : A' ⊗[A] C}
 end Local
 
 end AlgHom
+end Stacks

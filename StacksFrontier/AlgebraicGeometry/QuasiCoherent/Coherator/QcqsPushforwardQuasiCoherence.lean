@@ -56,10 +56,11 @@ clause of [Stacks, Tag 01XJ] are supplied explicitly rather than by `inferInstan
 * [Stacks Project, Tag 0754](https://stacks.math.columbia.edu/tag/0754)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open TopologicalSpace AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.TopologicalSpace _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
   (derivedPushforward derivedPushforwardUnit isIso_derivedPushforwardUnit_app_of_isKInjective)
 
@@ -177,3 +178,4 @@ public theorem isQuasicoherent_homologyFunctor_derivedPushforward (f : X ⟶ Y)
 end AlgebraicGeometry
 
 end
+end Stacks

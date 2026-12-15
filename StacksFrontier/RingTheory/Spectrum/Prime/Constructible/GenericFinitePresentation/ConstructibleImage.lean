@@ -24,6 +24,7 @@ to the domain case, and the quotient-spectrum homeomorphisms transport this subs
 
 @[expose] public section
 
+namespace Stacks
 open Topology
 
 /-! ### Stacks 00FG: localizing an inclusion of domains to finite presentation -/
@@ -94,7 +95,7 @@ theorem Polynomial.ker_aeval_eq_span_of_monic_of_forall_natDegree_le {D E : Type
     exact RingHom.mem_ker.1 hq
   exact (natDegree_lt_natDegree h (degree_modByMonic_lt q hp)).not_ge (hmin _ h hr)
 
-open Polynomial in
+open _root_.Polynomial in
 /-- Make a monic associate of a polynomial with unit leading coefficient over a domain. -/
 private lemma locFP_monic_associate {Au : Type*} [CommRing Au] [IsDomain Au] (q : Au[X])
     (hq0 : q ≠ 0) (hlc : IsUnit q.leadingCoeff) :
@@ -109,7 +110,7 @@ private lemma locFP_monic_associate {Au : Type*} [CommRing Au] [IsDomain Au] (q 
   · rw [Ideal.span_singleton_eq_span_singleton]
     exact associated_unit_mul_left q (C c) (hcu.map Polynomial.C)
 
-open Polynomial in
+open _root_.Polynomial in
 /-- The algebraic-case core: if `p` is a nonzero minimal-degree polynomial in the kernel of
 `aeval a`, then `B` localized away from the image of `u = p.leadingCoeff` is a finitely presented
 `A`-algebra. -/
@@ -375,9 +376,9 @@ theorem exists_finitePresentation_awayLift_comp
   obtain ⟨f₂, g₂, hf₂, hg₂, hu₂, hfp₂⟩ := h₂
   refine ⟨f₁, ψ₂ g₁ * (ψ₂ f₂ * g₂), hf₁, mul_ne_zero ((map_ne_zero_iff ψ₂ hinj₂).2 hg₁)
     (mul_ne_zero ((map_ne_zero_iff ψ₂ hinj₂).2 hf₂) hg₂), locFP_package (ψ₂.comp ψ₁) f₁ _ ?_⟩
-  refine ((finitePresentation_away_lift_iff hu₁).1 hfp₁).algebraMap_away_comp_comp
-    (((finitePresentation_away_lift_iff hu₂).1 hfp₂).algebraMap_away_comp_of_dvd
-      ((dvd_mul_left _ _).mul_left _)) ?_
+  refine (RingHom.FinitePresentation.algebraMap_away_comp_comp ((finitePresentation_away_lift_iff hu₁).1 hfp₁)
+    ((RingHom.FinitePresentation.algebraMap_away_comp_of_dvd ((finitePresentation_away_lift_iff hu₂).1 hfp₂)
+      ((dvd_mul_left _ _).mul_left _)))) ?_
   rw [RingHom.comp_apply, map_mul, ← mul_assoc]
   exact dvd_mul_right _ _
 
@@ -539,7 +540,7 @@ theorem Topology.IsConstructible.exists_isOpen_dense_subset_closure_singleton
     (hC : Topology.IsConstructible C) {ξ : X} (hξ : ξ ∈ C) :
     ∃ D : Set (closure {ξ} : Set X),
       IsOpen D ∧ Dense D ∧ Subtype.val '' D ⊆ C := by
-  obtain ⟨U, hU, hξU, hUC⟩ := hC.exists_isOpen_inter_closure_singleton_subset hξ
+  obtain ⟨U, hU, hξU, hUC⟩ := (exists_isOpen_inter_closure_singleton_subset hC hξ)
   obtain ⟨D, hD, hDd, hDs⟩ := exists_isOpen_dense_subset_closure_singleton_of_isOpen hU hξU hUC
   exact ⟨D, hD, hDd, hDs.trans Set.inter_subset_right⟩
 
@@ -637,7 +638,7 @@ theorem exists_open_dense_subset_comap_image_of_injective
     · rw [comap_comap_eq_of_comp_eq hcomp, hηB, ← hξη]
   -- apply (D) to the constructible set `C₀ ∋ ξ`
   obtain ⟨D, hDopen, hDdense, hDsub⟩ :=
-    hC₀c.exists_isOpen_dense_subset_closure_singleton hξC₀
+    (Topology.IsConstructible.exists_isOpen_dense_subset_closure_singleton hC₀c hξC₀)
   exact ⟨D, hDopen, hDdense, hDsub.trans hsub⟩
 
 /-! ### Main statement -/
@@ -772,3 +773,4 @@ theorem image_constructible_contains_open_dense_in_closure
     obtain ⟨z, hzE', hz⟩ := hD'sub ⟨y, hy, rfl⟩
     rw [← hz, hsquare z]
     exact ⟨cS z, hzE', rfl⟩
+end Stacks

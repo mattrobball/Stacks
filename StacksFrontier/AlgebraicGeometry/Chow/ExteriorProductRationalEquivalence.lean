@@ -73,7 +73,7 @@ namespace Stacks.Chow
 /-- The ideal sheaf on `X ×_S Y` cutting out `closure {x} ×_S Y`, the inverse image of the reduced
 closure of `x : X` under the first projection. -/
 private abbrev pointClosureFibre {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (x : X) :
-    (pullback f g : Scheme.{u}).IdealSheafData :=
+    (Limits.pullback f g : Scheme.{u}).IdealSheafData :=
   (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))).comap (pullback.fst f g)
 
 /-! ### Coefficients of a closed subscheme of a closed subscheme -/
@@ -173,7 +173,7 @@ subscheme of `X ×_S Y`, is the fibre product `closure {x} ×_S Y`. -/
 def pointClosureFibreIso {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (x : X) :
     (((Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({x} : Set X))).comap (pullback.fst f g)).subscheme) ≅
-      pullback ((Scheme.IdealSheafData.vanishingIdeal
+      Limits.pullback ((Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({x} : Set X))).subschemeι ≫ f) g :=
   ((Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set X))).comapIso (pullback.fst f g)).trans
@@ -238,13 +238,13 @@ theorem relativeDimension_pointClosureFibreSnd (C : ChowSituation.{u}) [Subsingl
       (((Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({x} : Set X))).comap (pullback.fst f g)).subschemeι ≫
           pullback.snd f g) k.toNat := by
-  have hint : IsIntegral (Scheme.IdealSheafData.vanishingIdeal
+  have hint : AlgebraicGeometry.IsIntegral (Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set X))).subscheme :=
-    Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
+    AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
   set I : X.IdealSheafData :=
     Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X)) with hI
   have hgen : I.subschemeι.base (genericPoint I.subscheme) = x :=
-    Scheme.IdealSheafData.subschemeι_genericPoint_vanishingIdeal_closure x
+    AlgebraicGeometry.Scheme.IdealSheafData.subschemeι_genericPoint_vanishingIdeal_closure x
   have hdim : topologicalKrullDim I.subscheme = ((k.toNat : ℕ) : WithBot ℕ∞) := by
     rw [topologicalKrullDim_eq_relativeDimension_toNat C hδ f I.subschemeι
       (genericPoint I.subscheme) (genericPoint_spec I.subscheme), hgen, hx]
@@ -274,7 +274,7 @@ private theorem comap_exteriorProductIdeal_subschemeι {S X Y : Scheme.{u}} (f :
         (((Scheme.IdealSheafData.vanishingIdeal
           (Closeds.closure ({x} : Set X))).comap (pullback.fst f g)).subschemeι ≫
             pullback.snd f g) := by
-  set K : (pullback f g : Scheme.{u}).IdealSheafData :=
+  set K : (Limits.pullback f g : Scheme.{u}).IdealSheafData :=
     (Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set X))).comap (pullback.fst f g) with hK
   have hkill : K.comap K.subschemeι = ⊥ := by
@@ -295,14 +295,14 @@ private theorem ker_pointClosureFibre_le_exteriorProductIdeal {S X Y : Scheme.{u
 /-- A point of `X ×_S Y` lies in the support of `closure {x} ×_S Y` exactly when its first
 projection lies in the closure of `x`. -/
 private theorem mem_support_pointClosureFibre_iff {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
-    (x : X) (z : (pullback f g : Scheme.{u})) :
-    z ∈ ((pointClosureFibre f g x).support : Set (pullback f g : Scheme.{u})) ↔
+    (x : X) (z : (Limits.pullback f g : Scheme.{u})) :
+    z ∈ ((pointClosureFibre f g x).support : Set (Limits.pullback f g : Scheme.{u})) ↔
       (pullback.fst f g).base z ∈ closure ({x} : Set X) := by
   simp [Scheme.IdealSheafData.support_comap, Scheme.IdealSheafData.coe_support_vanishingIdeal]
 
 /-- A generic point of the product `closure {x} ×_S closure {y}`, read first inside
 `closure {x} ×_S Y` and then inside `X ×_S Y`, projects to `x`. -/
-private theorem fst_genericPoint_of_eq_comap {S X Y : Scheme.{u}} [Subsingleton S] [IsIntegral S]
+private theorem fst_genericPoint_of_eq_comap {S X Y : Scheme.{u}} [Subsingleton S] [AlgebraicGeometry.IsIntegral S]
     (f : X ⟶ S) (g : Y ⟶ S) (x : X) (y : Y)
     (L : (((Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set X))).comap (pullback.fst f g)).subscheme).IdealSheafData)
@@ -317,9 +317,9 @@ private theorem fst_genericPoint_of_eq_comap {S X Y : Scheme.{u}} [Subsingleton 
             (Closeds.closure ({x} : Set X))).comap
           (pullback.fst f g)).subschemeι.base (L.subschemeι.base ζ.val)) = x := by
   subst hL
-  have hint : IsIntegral (Scheme.IdealSheafData.vanishingIdeal
+  have hint : AlgebraicGeometry.IsIntegral (Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set X))).subscheme :=
-    Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
+    AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
   obtain ⟨ξ, hξ⟩ := exists_genericPoints_comap_of_isIso (pointClosureFibreIso f g x)
     ((Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({y} : Set Y))).comap
       (pullback.snd ((Scheme.IdealSheafData.vanishingIdeal
@@ -335,13 +335,13 @@ private theorem fst_genericPoint_of_eq_comap {S X Y : Scheme.{u}} [Subsingleton 
   rw [← hfst, ← hξ,
     fst_genericPoint_pointClosurePullback ((Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set X))).subschemeι ≫ f) g y ξ]
-  exact Scheme.IdealSheafData.subschemeι_genericPoint_vanishingIdeal_closure x
+  exact AlgebraicGeometry.Scheme.IdealSheafData.subschemeι_genericPoint_vanishingIdeal_closure x
 
 /-- The multiplicity of `closure {x} ×_S closure {y}` at a point of `X ×_S Y` whose first
 projection is not `x` is zero. -/
 theorem exteriorProductWeight_eq_zero_of_ne (C : ChowSituation.{u}) [Subsingleton C.S]
-    [IsIntegral C.S] {X Y : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (g : Y ⟶ C.S)
-    [LocallyOfFiniteType g] (k : ℤ) (x : X) (y : Y) (z : (pullback f g : Scheme.{u}))
+    [AlgebraicGeometry.IsIntegral C.S] {X Y : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (g : Y ⟶ C.S)
+    [LocallyOfFiniteType g] (k : ℤ) (x : X) (y : Y) (z : (Limits.pullback f g : Scheme.{u}))
     (hz : (pullback.fst f g).base z ≠ x) :
     exteriorProductWeight C f g k x y z = 0 := by
   classical
@@ -371,7 +371,7 @@ theorem exteriorProductWeight_eq_zero_of_ne (C : ChowSituation.{u}) [Subsingleto
 `v_x : closure {x} ×_S Y ⟶ Y`, flat pullback of `m`-cycles along `v_x` carries cycles rationally
 equivalent to zero to cycles rationally equivalent to zero. -/
 def FlatPullbackFactorsThroughRationalEquivalenceOnPointClosureFibres (C : ChowSituation.{u})
-    [Subsingleton C.S] [IsIntegral C.S] {X Y : Scheme.{u}} (f : X ⟶ C.S)
+    [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] {X Y : Scheme.{u}} (f : X ⟶ C.S)
     [LocallyOfFiniteType f] (g : Y ⟶ C.S) [LocallyOfFiniteType g] (m : ℤ) : Prop :=
   ∀ (x : X) (r : ℕ) (hr : AlgebraicGeometry.RelativeDimension
       (((Scheme.IdealSheafData.vanishingIdeal
@@ -393,7 +393,7 @@ def FlatPullbackFactorsThroughRationalEquivalenceOnPointClosureFibres (C : ChowS
 the same property of flat pullback along every flat morphism over the base to `Y` of fixed relative
 dimension. -/
 theorem flatPullbackFactorsThroughRationalEquivalenceOnPointClosureFibres_of_forall
-    (C : ChowSituation.{u}) [Subsingleton C.S] [IsIntegral C.S] {X Y : Scheme.{u}}
+    (C : ChowSituation.{u}) [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] {X Y : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f] (g : Y ⟶ C.S) [LocallyOfFiniteType g] (m : ℤ)
     (h : ∀ {X' : Scheme.{u}} (sX' : X' ⟶ C.S) (_ : LocallyOfFiniteType sX') (v : X' ⟶ Y)
       (_ : LocallyOfFiniteType v) (_ : Flat v) (hbase : v ≫ g = sX') (r : ℕ)
@@ -406,7 +406,7 @@ theorem flatPullbackFactorsThroughRationalEquivalenceOnPointClosureFibres_of_for
 `v_x : closure {x} ×_S Y ⟶ Y` carries cycles rationally equivalent to zero to cycles rationally
 equivalent to zero. -/
 theorem flatPullbackFactorsThroughRationalEquivalenceOnPointClosureFibres_holds
-    (C : ChowSituation.{u}) [Subsingleton C.S] [IsIntegral C.S] {X Y : Scheme.{u}}
+    (C : ChowSituation.{u}) [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] {X Y : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f] (g : Y ⟶ C.S) [LocallyOfFiniteType g] (m : ℤ) :
     FlatPullbackFactorsThroughRationalEquivalenceOnPointClosureFibres C f g m :=
   flatPullbackFactorsThroughRationalEquivalenceOnPointClosureFibres_of_forall C f g m
@@ -425,7 +425,7 @@ private theorem locallyFinite_comap_pointClosure {S X Y : Scheme.{u}} (f : X ⟶
     LocallyFinite fun x : c.support ↦
       (((Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({(x : X)} : Set X))).comap
-          (pullback.fst f g)).support : Set (pullback f g : Scheme.{u})) := by
+          (pullback.fst f g)).support : Set (Limits.pullback f g : Scheme.{u})) := by
   classical
   intro z
   obtain ⟨t, ht, hfin⟩ := c.supportLocallyFiniteWithinDomain' ((pullback.fst f g).base z) trivial
@@ -447,7 +447,7 @@ open Classical in
 an `(n + m)`-cycle on `closure {x} ×_S Y`, rationally equivalent to zero, whose pushforward to
 `X ×_S Y` agrees with `α × β` at the points over `x` and vanishes elsewhere. -/
 private theorem exists_exteriorProductSummand (C : ChowSituation.{u}) [Subsingleton C.S]
-    [IsIntegral C.S] [JacobsonSpace C.S]
+    [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
     (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0)
     {X Y : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (g : Y ⟶ C.S)
     [LocallyOfFiniteType g] (n m : ℤ) (hn : 0 ≤ n)
@@ -457,7 +457,7 @@ private theorem exists_exteriorProductSummand (C : ChowSituation.{u}) [Subsingle
     ∃ a : CycleGroup C ((pointClosureFibre f g x).subschemeι ≫ (pullback.fst f g ≫ f)) (n + m),
       a ∈ rationalEquivalences C
           ((pointClosureFibre f g x).subschemeι ≫ (pullback.fst f g ≫ f)) (n + m) ∧
-        ∀ z : (pullback f g : Scheme.{u}),
+        ∀ z : (Limits.pullback f g : Scheme.{u}),
           (properPushforward C ((pointClosureFibre f g x).subschemeι ≫ (pullback.fst f g ≫ f))
             (pullback.fst f g ≫ f) (pointClosureFibre f g x).subschemeι rfl (n + m) a).val z =
             if (pullback.fst f g).base z = x then exteriorProductCoeff C f g n m α β z else 0 := by
@@ -520,7 +520,7 @@ private theorem exists_exteriorProductSummand (C : ChowSituation.{u}) [Subsingle
 equivalent to zero is rationally equivalent to zero. -/
 @[stacks 0FBV "well defined in the second variable, unconditionally"]
 theorem exteriorProduct_mem_rationalEquivalences_right (C : ChowSituation.{u}) [Subsingleton C.S]
-    [IsIntegral C.S] [JacobsonSpace C.S]
+    [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
     (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0)
     {X Y : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (g : Y ⟶ C.S)
     [LocallyOfFiniteType g] (n m : ℤ)
@@ -532,7 +532,7 @@ theorem exteriorProduct_mem_rationalEquivalences_right (C : ChowSituation.{u}) [
         ((pointClosureFibre f g x.val).subschemeι ≫ (pullback.fst f g ≫ f)) (n + m),
         a ∈ rationalEquivalences C
             ((pointClosureFibre f g x.val).subschemeι ≫ (pullback.fst f g ≫ f)) (n + m) ∧
-          ∀ z : (pullback f g : Scheme.{u}),
+          ∀ z : (Limits.pullback f g : Scheme.{u}),
             (properPushforward C
               ((pointClosureFibre f g x.val).subschemeι ≫ (pullback.fst f g ≫ f))
               (pullback.fst f g ≫ f) (pointClosureFibre f g x.val).subschemeι rfl (n + m) a).val z =
@@ -542,7 +542,7 @@ theorem exteriorProduct_mem_rationalEquivalences_right (C : ChowSituation.{u}) [
         (flatPullbackFactorsThroughRationalEquivalenceOnPointClosureFibres_holds C f g m)
         α hβ x.val x.property
     choose a hamem hapush using ha
-    have hsum : ∀ z : (pullback f g : Scheme.{u}),
+    have hsum : ∀ z : (Limits.pullback f g : Scheme.{u}),
         (exteriorProduct C f g n m α β).val z = ∑ᶠ x : α.val.support,
           (properPushforward C ((pointClosureFibre f g x.val).subschemeι ≫ (pullback.fst f g ≫ f))
             (pullback.fst f g ≫ f) (pointClosureFibre f g x.val).subschemeι rfl (n + m)
@@ -585,16 +585,16 @@ coefficient of `β × α` at the corresponding point of `Y ×_S X`, the two poin
 the isomorphism exchanging the two factors. -/
 private theorem exteriorProductCoeff_pullbackSymmetry (C : ChowSituation.{u}) {X Y : Scheme.{u}}
     (f : X ⟶ C.S) [LocallyOfFiniteType f] (g : Y ⟶ C.S) [LocallyOfFiniteType g] (n m : ℤ)
-    (α : CycleGroup C f n) (β : CycleGroup C g m) (w : (pullback g f : Scheme.{u})) :
+    (α : CycleGroup C f n) (β : CycleGroup C g m) (w : (Limits.pullback g f : Scheme.{u})) :
     exteriorProductCoeff C f g n m α β ((pullbackSymmetry f g).inv.base w) =
       exteriorProductCoeff C g f m n β α w := by
-  set e : (pullback f g : Scheme.{u}) ≅ (pullback g f : Scheme.{u}) := pullbackSymmetry f g with he
+  set e : (Limits.pullback f g : Scheme.{u}) ≅ (Limits.pullback g f : Scheme.{u}) := pullbackSymmetry f g with he
   have hfst : (pullback.fst f g).base (e.inv.base w) = (pullback.snd g f).base w := by
     simpa only [Scheme.Hom.comp_apply] using
-      congrArg (fun q : (pullback g f : Scheme.{u}) ⟶ X ↦ q w) (pullbackSymmetry_inv_comp_fst f g)
+      congrArg (fun q : (Limits.pullback g f : Scheme.{u}) ⟶ X ↦ q w) (pullbackSymmetry_inv_comp_fst f g)
   have hsnd : (pullback.snd f g).base (e.inv.base w) = (pullback.fst g f).base w := by
     simpa only [Scheme.Hom.comp_apply] using
-      congrArg (fun q : (pullback g f : Scheme.{u}) ⟶ Y ↦ q w) (pullbackSymmetry_inv_comp_snd f g)
+      congrArg (fun q : (Limits.pullback g f : Scheme.{u}) ⟶ Y ↦ q w) (pullbackSymmetry_inv_comp_snd f g)
   have hbase : e.inv ≫ (pullback.fst f g ≫ f) = pullback.fst g f ≫ g := by
     rw [← Category.assoc, pullbackSymmetry_inv_comp_fst, pullback.condition]
   have hideal : exteriorProductIdeal g f ((pullback.fst g f).base w)
@@ -618,13 +618,13 @@ private theorem exteriorProductCoeff_pullbackSymmetry (C : ChowSituation.{u}) {X
 `m`-cycle on `Y` is rationally equivalent to zero. -/
 @[stacks 0FBV "well defined in the first variable, unconditionally"]
 theorem exteriorProduct_mem_rationalEquivalences_left (C : ChowSituation.{u}) [Subsingleton C.S]
-    [IsIntegral C.S] [JacobsonSpace C.S]
+    [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
     (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0)
     {X Y : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (g : Y ⟶ C.S)
     [LocallyOfFiniteType g] (n m : ℤ)
     {α : CycleGroup C f n} (hα : α ∈ rationalEquivalences C f n) (β : CycleGroup C g m) :
     exteriorProduct C f g n m α β ∈ rationalEquivalences C (pullback.fst f g ≫ f) (n + m) := by
-  set e : (pullback f g : Scheme.{u}) ≅ (pullback g f : Scheme.{u}) := pullbackSymmetry f g with he
+  set e : (Limits.pullback f g : Scheme.{u}) ≅ (Limits.pullback g f : Scheme.{u}) := pullbackSymmetry f g with he
   have hbase : e.inv ≫ (pullback.fst f g ≫ f) = pullback.fst g f ≫ g := by
     rw [← Category.assoc, pullbackSymmetry_inv_comp_fst, pullback.condition]
   have hswap : exteriorProduct C g f m n β α ∈
@@ -706,7 +706,7 @@ theorem quotientAddSubgroupTensorMap_tmul {A B D : Type u} [AddCommGroup A] [Add
 for `X` and `Y` locally of finite type over a field: the exterior product of cycles,
 `Stacks.Chow.exteriorProduct`, read modulo rational equivalence. -/
 @[stacks 0FBV]
-def chowExteriorProduct (C : ChowSituation.{u}) [Subsingleton C.S] [IsIntegral C.S]
+def chowExteriorProduct (C : ChowSituation.{u}) [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S]
     [JacobsonSpace C.S] (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0)
     {X Y : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (g : Y ⟶ C.S)
     [LocallyOfFiniteType g] (n m : ℤ) :
@@ -720,7 +720,7 @@ def chowExteriorProduct (C : ChowSituation.{u}) [Subsingleton C.S] [IsIntegral C
 /-- On a pure tensor of cycle classes the exterior product on Chow groups is the
 class of the exterior product of the two cycles. -/
 @[simp]
-theorem chowExteriorProduct_tmul_mk (C : ChowSituation.{u}) [Subsingleton C.S] [IsIntegral C.S]
+theorem chowExteriorProduct_tmul_mk (C : ChowSituation.{u}) [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S]
     [JacobsonSpace C.S] (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0)
     {X Y : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (g : Y ⟶ C.S)
     [LocallyOfFiniteType g] (n m : ℤ)

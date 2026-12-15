@@ -35,15 +35,17 @@ All names are in the namespace `AlgebraicGeometry.Space`, except
   map at a terminal neighbourhood which maps to every neighbourhood is bijective.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.GrothendieckTopology.Point
+open scoped _root_.CategoryTheory.GrothendieckTopology _root_.CategoryTheory.GrothendieckTopology.Point
 
 universe w v' u'
 
@@ -76,10 +78,11 @@ theorem bijective_toPresheafFiber_of_isTerminal {U : C} (hU : IsTerminal U)
 end CategoryTheory.GrothendieckTopology.Point
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X : AlgebraicSpaces B S hS}
 
@@ -218,10 +221,10 @@ theorem finrank_idChart_eq_finrank_moduleStalk (p : FieldValuedPoint B S hS X.ob
     fun V y => exists_idChart_map_lift B S hS p z V y
   have hbij := fun (P : (SmallEtale B S hS (fieldValuedPointSpace B S hS p).obj)ᵒᵖ ⥤
       AddCommGrpCat.{u}) =>
-    Φ.bijective_toPresheafFiber_of_isTerminal (isTerminal_idChart B S hS p.siteObject)
-      (idChartLift B S hS z) hlift P
-  have hbijR := Φ.bijective_toPresheafFiber_of_isTerminal
-    (isTerminal_idChart B S hS p.siteObject) (idChartLift B S hS z) hlift R.obj
+    (CategoryTheory.GrothendieckTopology.Point.bijective_toPresheafFiber_of_isTerminal Φ (isTerminal_idChart B S hS p.siteObject)
+      (idChartLift B S hS z) hlift P)
+  have hbijR := (CategoryTheory.GrothendieckTopology.Point.bijective_toPresheafFiber_of_isTerminal Φ
+    (isTerminal_idChart B S hS p.siteObject) (idChartLift B S hS z) hlift R.obj)
   have h1 : Module.rank (R.obj.obj (op U)) (M.val.obj (op U)) =
       Module.rank ((Φ.presheafFiber (A := RingCat.{u})).obj R.obj)
         ((Stacks.presheafModuleFiber Φ R.obj).obj M.val) :=
@@ -249,3 +252,5 @@ theorem finrank_idChart_eq_finrank_moduleStalk (p : FieldValuedPoint B S hS X.ob
   exact congrArg Cardinal.toNat (h1.trans h2)
 
 end AlgebraicGeometry.Space
+end
+end Stacks

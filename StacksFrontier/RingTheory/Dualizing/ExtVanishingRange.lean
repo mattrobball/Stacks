@@ -54,9 +54,10 @@ through `import all` rather than restated here.
 * [Stacks Project, Tag 0DWZ](https://stacks.math.columbia.edu/tag/0DWZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -130,3 +131,4 @@ theorem subsingleton_moduleExtInto_of_ne_zero_of_isFiniteLength {A : Type u} [Co
 end Dualizing
 
 end
+end Stacks

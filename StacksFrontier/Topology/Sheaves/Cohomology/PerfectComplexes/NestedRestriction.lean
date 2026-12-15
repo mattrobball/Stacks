@@ -33,20 +33,22 @@ restriction of a complex on `X`.
 * [Stacks Project, Tag 08CB](https://stacks.math.columbia.edu/tag/08CB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 attribute [local instance 10] nestedModulesEquivalence_functor_additive
 
 /-- Restriction to an open subspace preserves homology. -/
-theorem restrictModules_preservesHomology (X : RingedSpace.{u, u}) (U : Opens X.carrier) :
+theorem restrictModules_preservesHomology (X : AlgebraicGeometry.RingedSpace.{u, u}) (U : Opens X.carrier) :
     (restrictModules.{u, u} X U).PreservesHomology := by
   have : PreservesFiniteLimits (restrictModules.{u, u} X U) :=
     restrictModules_preservesFiniteLimits X U
@@ -124,3 +126,4 @@ theorem exists_quasiIso_nestedComplex_restrictComplex (U : Opens X.carrier)
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

@@ -133,12 +133,12 @@ section Values
 
 /-- A rational function `h` *vanishes* at the closed point `y`: it is zero or has positive order
 there. -/
-def VanishesAt {C : Scheme.{u}} [IsIntegral C] [IsLocallyNoetherian C] (y : ClosedPoint C)
+def VanishesAt {C : Scheme.{u}} [AlgebraicGeometry.IsIntegral C] [IsLocallyNoetherian C] (y : ClosedPoint C)
     (h : C.functionField) : Prop :=
   h = 0 ∨ 1 ≤ C.ord h y.val
 
 variable {Ω : Type u} [Field Ω] [IsAlgClosed Ω] {C : Scheme.{u}} (g : C ⟶ Spec (.of Ω))
-  [IsProper g] [Smooth g] [IsCurve Ω g] [IsLocallyNoetherian C]
+  [IsProper g] [Smooth g] [AlgebraicGeometry.IsCurve Ω g] [IsLocallyNoetherian C]
 
 omit [IsAlgClosed Ω] [IsProper g] in
 include g in
@@ -338,15 +338,15 @@ end Values
 section Periodic
 
 variable {Ω : Type u} [Field Ω] [IsAlgClosed Ω] {C : Scheme.{u}} (g : C ⟶ Spec (.of Ω))
-  [IsProper g] [Smooth g] [IsCurve Ω g] [IsLocallyNoetherian C]
+  [IsProper g] [Smooth g] [AlgebraicGeometry.IsCurve Ω g] [IsLocallyNoetherian C]
 
 omit [IsAlgClosed Ω] [IsProper g] [Smooth g] [IsLocallyNoetherian C] in
 /-- The function field of a curve is essentially of finite type over the base field. -/
 theorem essFiniteType_ffAlg :
     letI := ffAlg g
     Algebra.EssFiniteType Ω C.functionField := by
-  have := varietyFunctionField_essFiniteType (⟨C, g⟩ : Variety Ω)
-  have h : varietyFunctionFieldAlgebra (⟨C, g⟩ : Variety Ω) = ffAlg g :=
+  have := AlgebraicGeometry.varietyFunctionField_essFiniteType (⟨C, g⟩ : AlgebraicGeometry.Variety Ω)
+  have h : AlgebraicGeometry.varietyFunctionFieldAlgebra (⟨C, g⟩ : AlgebraicGeometry.Variety Ω) = ffAlg g :=
     Algebra.algebra_ext _ _ fun c =>
       Stacks.BombieriStepanov.functionFieldAlgebraMap_eq_fieldToStalk _ c
   rwa [h] at this
@@ -385,7 +385,7 @@ theorem exists_iterate_closedPointPerm_eq
   let σ := closedPointPerm Ψ
   have := essFiniteType_ffAlg g
   obtain ⟨σ₀, hσ₀⟩ := (Algebra.essFiniteType_iff Ω C.functionField).1 inferInstance
-  obtain ⟨w, hw0, hw1⟩ := IsCurve.exists_ord_eq_one Ω g x.property (ne_genericPoint_of_isClosed g
+  obtain ⟨w, hw0, hw1⟩ := AlgebraicGeometry.IsCurve.exists_ord_eq_one Ω g x.property (ne_genericPoint_of_isClosed g
       x.property)
   let G : Finset C.functionField := insert w σ₀
   let T : Set C.functionField := ↑G

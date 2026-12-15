@@ -65,18 +65,18 @@ variable {X : Scheme.{u}} (N' N E : X.Modules)
 underlying the algebra sheaf `Sym(ℱ)`. -/
 def symGen (F : X.Modules) :
     F ⟶ Stacks.RelativeSpec.AlgebraSheaf.underlyingModule
-      (Scheme.Modules.symmetricAlgebraSheaf X F) :=
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X F) :=
   Stacks.SymAlgSheaf.symmetricAlgebraSheafι F
 
 /-- The generator of `Sym` is natural: `ι_ℱ ≫ Sym(f) = f ≫ ι_𝒢`. -/
 theorem symGen_comp_symmetricAlgebraSheafMap {F G : X.Modules} (f : F ⟶ G) :
     symGen F ≫ Stacks.RelativeSpec.AlgebraSheaf.underlyingModuleMap
-        (Scheme.Modules.symmetricAlgebraSheafMap X f) = f ≫ symGen G := by
-  have h1 : Stacks.SymAlgSheaf.algebraLift (Scheme.Modules.symmetricAlgebraSheaf X G) G
+        (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap X f) = f ≫ symGen G := by
+  have h1 : Stacks.SymAlgSheaf.algebraLift (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X G) G
       (Stacks.SymAlgSheaf.symmetricAlgebraSheafι G) = 𝟙 _ :=
     (Stacks.SymAlgSheaf.eq_algebraLift _ G (𝟙 _)).symm
-  have h2 : Scheme.Modules.symmetricAlgebraSheafMap X f =
-      Stacks.SymAlgSheaf.algebraLift (Scheme.Modules.symmetricAlgebraSheaf X G) F
+  have h2 : AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap X f =
+      Stacks.SymAlgSheaf.algebraLift (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X G) F
         (f ≫ Stacks.SymAlgSheaf.symmetricAlgebraSheafι G) :=
     ((Category.comp_id _).symm.trans (congrArg (fun t => _ ≫ t) h1.symm)).trans
       (Stacks.SymAlgSheaf.algebraLift_comp _ f _).symm
@@ -89,7 +89,7 @@ omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} N']
 /-- The morphism of algebra sheaves `Sym(ℱ) ⟶ 𝒜` lifting a morphism of modules `ℱ ⟶ 𝒜`. -/
 def symLift (𝒜 : Stacks.RelativeSpec.AlgebraSheaf X) (F : X.Modules)
     (β : F ⟶ Stacks.RelativeSpec.AlgebraSheaf.underlyingModule 𝒜) :
-    Scheme.Modules.symmetricAlgebraSheaf X F ⟶ 𝒜 :=
+    AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X F ⟶ 𝒜 :=
   Stacks.SymAlgSheaf.algebraLift 𝒜 F β
 
 omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} N']
@@ -98,7 +98,7 @@ omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} N']
 /-- **Uniqueness in the universal property of `Sym`**: a morphism of algebra sheaves out of
 `Sym(ℱ)` is the lift of its restriction to the generator. -/
 theorem eq_symLift {𝒜 : Stacks.RelativeSpec.AlgebraSheaf X} {F : X.Modules}
-    (Ψ : Scheme.Modules.symmetricAlgebraSheaf X F ⟶ 𝒜) :
+    (Ψ : AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X F ⟶ 𝒜) :
     Ψ = symLift 𝒜 F (symGen F ≫ Stacks.RelativeSpec.AlgebraSheaf.underlyingModuleMap Ψ) :=
   Stacks.SymAlgSheaf.eq_algebraLift 𝒜 F Ψ
 
@@ -109,31 +109,31 @@ omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} N']
 theorem symmetricAlgebraSheafMap_comp_symLift {𝒜 : Stacks.RelativeSpec.AlgebraSheaf X}
     {F G : X.Modules} (f : F ⟶ G)
     (β : G ⟶ Stacks.RelativeSpec.AlgebraSheaf.underlyingModule 𝒜) :
-    Scheme.Modules.symmetricAlgebraSheafMap X f ≫ symLift 𝒜 G β = symLift 𝒜 F (f ≫ β) :=
+    AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap X f ≫ symLift 𝒜 G β = symLift 𝒜 F (f ≫ β) :=
   (Stacks.SymAlgSheaf.algebraLift_comp 𝒜 f β).symm
 
 /-- The algebra `p_* 𝒪_N` of the vector bundle `N = 𝐕(𝒩^∨)`. -/
 abbrev bundleAlgebra (N : X.Modules) [N.IsQuasicoherent] : Stacks.RelativeSpec.AlgebraSheaf X :=
-  pushforwardAlgebra (Scheme.Modules.vectorBundleOver X (F := N)).hom
+  pushforwardAlgebra (AlgebraicGeometry.Scheme.Modules.vectorBundleOver X (F := N)).hom
 
 /-- **[Stacks, Tag 01LX] (3)** for `N = 𝐕(ℱ)`: `p_* 𝒪_N ≅ Sym(ℱ)`. -/
 def bundleAlgebraIso (F : X.Modules) [F.IsQuasicoherent] :
-    bundleAlgebra F ≅ Scheme.Modules.symmetricAlgebraSheaf X F :=
-  Scheme.Modules.vectorBundlePushforwardIso X
+    bundleAlgebra F ≅ AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X F :=
+  AlgebraicGeometry.Scheme.Modules.vectorBundlePushforwardIso X
 
 /-- The morphism of vector bundles over `X` induced by a morphism of quasi-coherent modules. -/
 def bundleMapOver {F G : X.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent] (f : F ⟶ G) :
-    Scheme.Modules.vectorBundleOver X (F := G) ⟶ Scheme.Modules.vectorBundleOver X (F := F) :=
-  Scheme.Modules.vectorBundleMap X f
+    AlgebraicGeometry.Scheme.Modules.vectorBundleOver X (F := G) ⟶ AlgebraicGeometry.Scheme.Modules.vectorBundleOver X (F := F) :=
+  AlgebraicGeometry.Scheme.Modules.vectorBundleMap X f
 
 /-- Under `bundleAlgebraIso`, the morphism of algebras `p_* 𝒪` induced by `bundleMapOver f` is
 `Sym(f) : Sym(ℱ) ⟶ Sym(𝒢)`. -/
 theorem pushforwardAlgebraMap_bundleMapOver {F G : X.Modules} [F.IsQuasicoherent]
     [G.IsQuasicoherent] (f : F ⟶ G) :
     pushforwardAlgebraMap (bundleMapOver f) =
-      (bundleAlgebraIso F).hom ≫ Scheme.Modules.symmetricAlgebraSheafMap X f ≫
+      (bundleAlgebraIso F).hom ≫ AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap X f ≫
         (bundleAlgebraIso G).inv :=
-  Scheme.Modules.pushforwardAlgebraMap_vectorBundleMap X f
+  AlgebraicGeometry.Scheme.Modules.pushforwardAlgebraMap_vectorBundleMap X f
 
 /-- The morphism of vector bundles induced by the dual `𝒩^∨ ⟶ (𝒩')^∨` of `inc : 𝒩' ⟶ 𝒩` is
 `subbundleEmbedding N' N inc`. -/
@@ -167,7 +167,7 @@ def subbundleSection (pr : N ⟶ E) : Γ(dualSheaf (subbundleDualPullback N E), 
 algebra map `Sym(𝒩^∨) ⟶ p_* 𝒪` induced by `g`. -/
 private theorem subbundleCosectionAdj_comp_pushforwardAlgebraMap {M F : X.Modules}
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} M] {Y : Over X} (pr : M ⟶ F)
-    (g : Y ⟶ Scheme.Modules.vectorBundleOver X (F := dualSheaf M)) :
+    (g : Y ⟶ AlgebraicGeometry.Scheme.Modules.vectorBundleOver X (F := dualSheaf M)) :
     subbundleCosectionAdj M F pr ≫
         Stacks.RelativeSpec.AlgebraSheaf.underlyingModuleMap (pushforwardAlgebraMap g) =
       dualMap pr ≫ symGen (dualSheaf M) ≫ Stacks.RelativeSpec.AlgebraSheaf.underlyingModuleMap
@@ -184,7 +184,7 @@ theorem subbundleCosectionAdj_comp_bundleMapOver (inc : N' ⟶ N) (pr : N ⟶ E)
         (pushforwardAlgebraMap (bundleMapOver (dualMap inc))) = 0 := by
   have h' : (bundleAlgebraIso (dualSheaf N)).inv ≫
       pushforwardAlgebraMap (bundleMapOver (dualMap inc)) =
-      Scheme.Modules.symmetricAlgebraSheafMap X (dualMap inc) ≫
+      AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap X (dualMap inc) ≫
         (bundleAlgebraIso (dualSheaf N')).inv := by
     rw [pushforwardAlgebraMap_bundleMapOver, Iso.inv_hom_id_assoc]
   rw [subbundleCosectionAdj_comp_pushforwardAlgebraMap, h',
@@ -265,7 +265,7 @@ does.** For `g : T ⟶ N`, `g^* s = 0` if and only if every function `φ(m) ∈ 
 to a section `m` of `ℰ^∨` pulls back to zero on `T`. -/
 theorem pullbackGlobalSections_subbundleSection_eq_zero_iff (pr : N ⟶ E) {T : Scheme.{u}}
     (g : T ⟶ dualVectorBundle N) :
-    pullbackGlobalSections g _ (subbundleSection N E pr) = 0 ↔
+    AlgebraicGeometry.pullbackGlobalSections g _ (subbundleSection N E pr) = 0 ↔
       ∀ (W : X.Opens) (m : (dualSheaf E).val.obj (op W)),
         (g.app (dualVectorBundleToBase N ⁻¹ᵁ W)).hom
           ((subbundleCosectionAdj N E pr).val.app (op W) m) = 0 := by
@@ -276,7 +276,7 @@ theorem pullbackGlobalSections_subbundleSection_eq_zero_iff (pr : N ⟶ E) {T : 
   let H := (Scheme.Modules.pullbackPushforwardAdjunction (dualVectorBundleToBase N)).homEquiv
     (dualSheaf E) ((Scheme.Modules.pushforward g).obj (SheafOfModules.unit T.ringCatSheaf))
   have hs : ∀ (W : X.Opens) (m : (dualSheaf E).val.obj (op W)),
-      (H (D (pullbackGlobalSections g _ (subbundleSection N E pr)))).val.app (op W) m =
+      (H (D (AlgebraicGeometry.pullbackGlobalSections g _ (subbundleSection N E pr)))).val.app (op W) m =
         (g.app (dualVectorBundleToBase N ⁻¹ᵁ W)).hom
           ((subbundleCosectionAdj N E pr).val.app (op W) m) := by
     intro W m
@@ -317,7 +317,7 @@ theorem zeroScheme_subbundleSection_le (inc : N' ⟶ N) (pr : N ⟶ E)
     Stacks.RegularSectionSequence.zeroScheme (dualVectorBundle N)
         (dualSheaf (subbundleDualPullback N E)) (subbundleSection N E pr) ≤
       (subbundleEmbedding N' N inc).ker := by
-  have hi : pullbackGlobalSections (subbundleEmbedding N' N inc) _ (subbundleSection N E pr) =
+  have hi : AlgebraicGeometry.pullbackGlobalSections (subbundleEmbedding N' N inc) _ (subbundleSection N E pr) =
       0 := by
     refine (pullbackGlobalSections_subbundleSection_eq_zero_iff N E e pr _).mpr fun W m => ?_
     have h1 := modules_comp_app_apply_eq_zero _ _
@@ -326,8 +326,8 @@ theorem zeroScheme_subbundleSection_le (inc : N' ⟶ N) (pr : N ⟶ E)
     rw [pushforwardAlgebraMap_app _ W (preimage_le_preimage_preimage _ W)] at h2
     rw [← bundleMapOver_left N' N inc]
     have hW : (bundleMapOver (dualMap inc)).left ⁻¹ᵁ
-        ((Scheme.Modules.vectorBundleOver X (F := dualSheaf N)).hom ⁻¹ᵁ W) =
-        (Scheme.Modules.vectorBundleOver X (F := dualSheaf N')).hom ⁻¹ᵁ W :=
+        ((AlgebraicGeometry.Scheme.Modules.vectorBundleOver X (F := dualSheaf N)).hom ⁻¹ᵁ W) =
+        (AlgebraicGeometry.Scheme.Modules.vectorBundleOver X (F := dualSheaf N')).hom ⁻¹ᵁ W :=
       congrArg (fun q => q ⁻¹ᵁ W) (Over.w (bundleMapOver (dualMap inc)))
     exact app_apply_eq_zero_of_appLE (bundleMapOver (dualMap inc)).left hW _ h2
   obtain ⟨k, hk⟩ :=
@@ -369,19 +369,19 @@ theorem ker_subbundleEmbedding_le_zeroScheme (inc : N' ⟶ N) (pr : N ⟶ E)
     (subbundleEmbedding N' N inc).ker ≤
       Stacks.RegularSectionSequence.zeroScheme (dualVectorBundle N)
         (dualSheaf (subbundleDualPullback N E)) (subbundleSection N E pr) := by
-  have := Scheme.Modules.isAffineHom_vectorBundleOver X (F := dualSheaf N)
-  have := Scheme.Modules.isAffineHom_vectorBundleOver X (F := dualSheaf N')
+  have := AlgebraicGeometry.Scheme.Modules.isAffineHom_vectorBundleOver X (F := dualSheaf N)
+  have := AlgebraicGeometry.Scheme.Modules.isAffineHom_vectorBundleOver X (F := dualSheaf N')
   have := hS.epi_g
   set Z := Stacks.RegularSectionSequence.zeroScheme (dualVectorBundle N)
     (dualSheaf (subbundleDualPullback N E)) (subbundleSection N E pr) with hZdef
-  have hZ0 : pullbackGlobalSections Z.subschemeι _ (subbundleSection N E pr) = 0 :=
+  have hZ0 : AlgebraicGeometry.pullbackGlobalSections Z.subschemeι _ (subbundleSection N E pr) = 0 :=
     Stacks.RegularSectionSequence.pullbackGlobalSections_subschemeι_eq_zero _ e _
   have hcrit := (pullbackGlobalSections_subbundleSection_eq_zero_iff N E e pr _).mp hZ0
-  let Zo : Over X := Over.mk (Z.subschemeι ≫ (Scheme.Modules.vectorBundleOver X
+  let Zo : Over X := Over.mk (Z.subschemeι ≫ (AlgebraicGeometry.Scheme.Modules.vectorBundleOver X
     (F := dualSheaf N)).hom)
-  let g' : Zo ⟶ Scheme.Modules.vectorBundleOver X (F := dualSheaf N) :=
+  let g' : Zo ⟶ AlgebraicGeometry.Scheme.Modules.vectorBundleOver X (F := dualSheaf N) :=
     Over.homMk Z.subschemeι rfl
-  let α : Scheme.Modules.symmetricAlgebraSheaf X (dualSheaf N) ⟶ pushforwardAlgebra Zo.hom :=
+  let α : AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X (dualSheaf N) ⟶ pushforwardAlgebra Zo.hom :=
     (bundleAlgebraIso (dualSheaf N)).inv ≫ pushforwardAlgebraMap g'
   have hα0 : dualMap pr ≫ symGen (dualSheaf N) ≫
       Stacks.RelativeSpec.AlgebraSheaf.underlyingModuleMap α = 0 := by
@@ -398,16 +398,16 @@ theorem ker_subbundleEmbedding_le_zeroScheme (inc : N' ⟶ N) (pr : N ⟶ E)
       symGen (dualSheaf N) ≫ Stacks.RelativeSpec.AlgebraSheaf.underlyingModuleMap α :=
     hS.exact.g_desc _ hα0
   let α' := symLift (pushforwardAlgebra Zo.hom) (dualSheaf N') β
-  have key : Scheme.Modules.symmetricAlgebraSheafMap X (dualMap inc) ≫ α' = α := by
+  have key : AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafMap X (dualMap inc) ≫ α' = α := by
     rw [symmetricAlgebraSheafMap_comp_symLift, hβ]
     exact (eq_symLift α).symm
-  let h'' : Zo ⟶ Scheme.Modules.vectorBundleOver X (F := dualSheaf N') :=
-    (overHomEquivAlgebraHom Zo (Scheme.Modules.vectorBundleOver X (F := dualSheaf N'))).symm
+  let h'' : Zo ⟶ AlgebraicGeometry.Scheme.Modules.vectorBundleOver X (F := dualSheaf N') :=
+    (overHomEquivAlgebraHom Zo (AlgebraicGeometry.Scheme.Modules.vectorBundleOver X (F := dualSheaf N'))).symm
       ((bundleAlgebraIso (dualSheaf N')).hom ≫ α')
   have hh'' : pushforwardAlgebraMap h'' = (bundleAlgebraIso (dualSheaf N')).hom ≫ α' := by
     rw [← overHomEquivAlgebraHom_apply, Equiv.apply_symm_apply]
   have hcomp : h'' ≫ bundleMapOver (dualMap inc) = g' := by
-    apply (overHomEquivAlgebraHom Zo (Scheme.Modules.vectorBundleOver X
+    apply (overHomEquivAlgebraHom Zo (AlgebraicGeometry.Scheme.Modules.vectorBundleOver X
       (F := dualSheaf N))).injective
     rw [overHomEquivAlgebraHom_apply, overHomEquivAlgebraHom_apply, pushforwardAlgebraMap_comp,
       pushforwardAlgebraMap_bundleMapOver, hh'', Category.assoc, Category.assoc,

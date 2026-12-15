@@ -86,9 +86,10 @@ of `R`-modules by `DifferentialGradedModule.degreeZeroDerivedEquivalence`.
   [Tag 0GMT](https://stacks.math.columbia.edu/tag/0GMT) for derived extension of scalars.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory DifferentialGradedModule
+open _root_.CategoryTheory DifferentialGradedModule
 
 universe u
 
@@ -337,7 +338,7 @@ variable {E}
 /-- Hypothesis (1) of [Stacks, Tag 0BZ0] for a differential graded `(B, C)`-bimodule `T`: the
 class of `T` in `D(C, d)` is a compact object. -/
 def IsCompactBimodule {B C : DifferentialGradedAlgebra.{u, u} R} (T : Bimodule B C) : Prop :=
-  IsCompactObject.{u} ((toHomotopyCategory C ⋙ (quasiIsomorphisms' C).Q).obj T.rightModule)
+  CategoryTheory.IsCompactObject.{u} ((toHomotopyCategory C ⋙ (quasiIsomorphisms' C).Q).obj T.rightModule)
 
 /-- Hypothesis (2) of [Stacks, Tag 0BZ0] for a differential graded `(B, C)`-bimodule `T`: the
 internal hom `Hom^•_C(T, C)` computes `R Hom(T, C)`, that is, the comparison map of the right
@@ -379,7 +380,7 @@ end
 
 @[expose] public section
 
-open CategoryTheory DifferentialGradedModule
+open _root_.CategoryTheory DifferentialGradedModule
 
 universe u
 
@@ -395,7 +396,7 @@ property of the resolving algebra that Situation 0BZB does not supply.
 
 section GradedDualFailure
 
-open DifferentialGradedAlgebra CategoryTheory.Pretriangulated
+open DifferentialGradedAlgebra _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHomotopyCategory'
 
@@ -444,7 +445,7 @@ degree-`n` cohomology of `Hom^•_C(N, X)` is the module `Hom_{D(C,d)}(N, Q(X)[n
 so a vanishing of the first gives a vanishing of the second. -/
 private theorem subsingleton_ext_of_isIso_comparison
     (B C : DifferentialGradedAlgebra.{u, u} R) (N : DifferentialGradedModule.{u, u, u} C)
-    (L : BimoduleStructure B C N) (n : ℤ) (X : HomotopyCategory C)
+    (L : BimoduleStructure B C N) (n : ℤ) (X : Stacks.DifferentialGradedModule.HomotopyCategory C)
     (hcomp : IsIso ((derivedHomData B C N L).comparison.app X))
     (hsub : Subsingleton ((homShiftCohomologyFunctor B C N L n).obj X)) :
     Subsingleton ((quasiIsomorphisms' C).Q.obj ((toHomotopyCategory C).obj N) ⟶
@@ -521,7 +522,7 @@ end GradedDualFailure
 
 section Witness
 
-open DifferentialGradedAlgebra CategoryTheory.Pretriangulated
+open DifferentialGradedAlgebra _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHomotopyCategory'
 
@@ -692,14 +693,14 @@ bijective on morphisms out of it. -/
 private theorem leftOrthogonal_regularModule_int : (acyclic' intBase).leftOrthogonal
     ((toHomotopyCategory intBase).obj (regularModule intBase)) := by
   intro Y f hY
-  have e := (CategoryTheory.shiftFunctorZero (HomotopyCategory intBase) ℤ).app
+  have e := (CategoryTheory.shiftFunctorZero (Stacks.DifferentialGradedModule.HomotopyCategory intBase) ℤ).app
     ((toHomotopyCategory intBase).obj (regularModule intBase))
   have h0 : e.hom ≫ f = 0 := isZero_hom_shift_regularModule intBase 0 hY _
   simpa using congrArg (e.inv ≫ ·) h0
 
 /-- The cone triangle of multiplication by two is distinguished in `K(ℤ, d)`. -/
 private theorem mem_distTriang_koszulConeTriangle :
-    mappingConeTriangle multByTwo ∈ distTriang (HomotopyCategory intBase) := by
+    mappingConeTriangle multByTwo ∈ distTriang (Stacks.DifferentialGradedModule.HomotopyCategory intBase) := by
   obtain ⟨L', M', f', g', hfg, b, hb, e, -, -⟩ :=
     exists_associatedTriangle_iso_mappingConeTriangle multByTwo
   exact Pretriangulated.isomorphic_distinguished _
@@ -821,3 +822,4 @@ end Witness
 end Dualizing
 
 end
+end Stacks

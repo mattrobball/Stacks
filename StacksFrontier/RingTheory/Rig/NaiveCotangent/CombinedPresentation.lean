@@ -112,9 +112,10 @@ stopped being proved — the statement is unchanged and is settled by a bare app
 * [Stacks Project, Tag 0AJP](https://stacks.math.columbia.edu/tag/0AJP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 namespace Rig
 
@@ -732,7 +733,7 @@ section Derivations
 omit [IsNoetherianRing A] in
 /-- **An outer variable does not occur in a polynomial in the inner variables**: the formal
 partial derivative `∂/∂y_j` kills the image of `A[x] → A[x, y]`. -/
-public theorem _root_.Rig.pderiv_natAdd_rename_castAdd {r t : ℕ} (j : Fin t)
+public theorem _root_.Stacks.Rig.pderiv_natAdd_rename_castAdd {r t : ℕ} (j : Fin t)
     (p : MvPolynomial (Fin r) A) :
     MvPolynomial.pderiv (Fin.natAdd r j) (MvPolynomial.rename (Fin.castAdd t) p) = 0 := by
   classical
@@ -950,7 +951,7 @@ the tensor product passing from outside the cokernel to inside it.  This holds w
 hypotheses: `H⁰` is a cokernel and the tensor product is right exact, which is
 `lTensor_exact` applied to `M → ⨁_{i<n} R → coker d → 0`, and the free term is identified by
 `TensorProduct.piScalarRight`. -/
-public noncomputable def _root_.Rig.tensorProductH0Equiv {R : Type*} [CommRing R]
+public noncomputable def _root_.Stacks.Rig.tensorProductH0Equiv {R : Type*} [CommRing R]
     {S : Type*} [CommRing S] [Algebra R S] {M : Type*} [AddCommGroup M] [Module R M] {n : ℕ}
     (d : M →ₗ[R] (Fin n → R)) :
     TensorProduct R S ((Fin n → R) ⧸ LinearMap.range d) ≃ₗ[S]
@@ -1239,3 +1240,4 @@ end CompletedPolynomialPresentation
 end Rig
 
 end
+end Stacks

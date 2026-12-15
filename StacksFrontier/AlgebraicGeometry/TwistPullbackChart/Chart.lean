@@ -122,7 +122,7 @@ This is the case `q = 1`, `e = 0` of
 `D₊(p · 1)` and `D₊(p)`. -/
 noncomputable def degreeOnePullbackTwistIsoUnit {p : C} (hp : p ∈ 𝒞 1) (n : ℤ) :
     (Scheme.Modules.pullback (AlgebraicGeometry.Proj.basicOpen 𝒞 p).ι).obj
-        (twistingSheaf 𝒞 n) ≅
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒞 n) ≅
       SheafOfModules.unit (AlgebraicGeometry.Proj.basicOpen 𝒞 p).toScheme.ringCatSheaf :=
   mul_one p ▸ Stacks.AlgebraicGeometry.ProjTwistMono.pullbackTwistIsoUnit 𝒞
     (p := p) (q := 1) (e := 0) (by simpa using hp) SetLike.GradedOne.one_mem n
@@ -170,7 +170,7 @@ theorem range_subset_chart {W : Scheme.{u}} (t : Fin (n + 1) → Γ(W, ⊤))
     (MvPolynomial.X i))).ge hx
 
 /-- The pinned restriction of `g` to a chart lands inside the standard chart `D₊(Tᵢ)`. -/
-theorem range_comp_subset_chart (g : X ⟶ projectiveSpaceAtUniverse.{u} n) (V : X.Opens)
+theorem range_comp_subset_chart (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) (V : X.Opens)
     (t : Fin (n + 1) → Γ(V.toScheme, ⊤)) (ht : Ideal.span (Set.range t) = ⊤)
     (i : Fin (n + 1)) (hti : t i = 1)
     (hpin : V.ι ≫ g = toProjectiveSpaceAtUniverse t ht) :
@@ -181,7 +181,7 @@ theorem range_comp_subset_chart (g : X ⟶ projectiveSpaceAtUniverse.{u} n) (V :
   exact range_subset_chart t ht i hti
 
 /-- **The pinned restriction of `g` to a chart, factored through `D₊(Tᵢ)`.** -/
-noncomputable def chartFactor (g : X ⟶ projectiveSpaceAtUniverse.{u} n) (V : X.Opens)
+noncomputable def chartFactor (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) (V : X.Opens)
     (t : Fin (n + 1) → Γ(V.toScheme, ⊤)) (ht : Ideal.span (Set.range t) = ⊤)
     (i : Fin (n + 1)) (hti : t i = 1)
     (hpin : V.ι ≫ g = toProjectiveSpaceAtUniverse t ht) :
@@ -191,7 +191,7 @@ noncomputable def chartFactor (g : X ⟶ projectiveSpaceAtUniverse.{u} n) (V : X
     (MvPolynomial.X i)).ι (V.ι ≫ g) (range_comp_subset_chart g V t ht i hti hpin)
 
 /-- The factorization is a factorization. -/
-theorem chartFactor_fac (g : X ⟶ projectiveSpaceAtUniverse.{u} n) (V : X.Opens)
+theorem chartFactor_fac (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) (V : X.Opens)
     (t : Fin (n + 1) → Γ(V.toScheme, ⊤)) (ht : Ideal.span (Set.range t) = ⊤)
     (i : Fin (n + 1)) (hti : t i = 1)
     (hpin : V.ι ≫ g = toProjectiveSpaceAtUniverse t ht) :
@@ -205,7 +205,7 @@ This is the `𝒪(1)` half of the twist comparison of [Stacks, Tag 01NE]: the ch
 carries the trivialization of `𝒪(1)` on `D₊(Tᵢ)` back along `g`, by
 `Stacks.AlgebraicGeometry.ProjTwistMono.restrictPullbackIsoUnit`. No hypothesis on `g` beyond
 the pinning is used — no ampleness, no finite type, no immersion. -/
-noncomputable def pullbackTwistRestrictIsoUnit (g : X ⟶ projectiveSpaceAtUniverse.{u} n)
+noncomputable def pullbackTwistRestrictIsoUnit (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)
     (V : X.Opens) (t : Fin (n + 1) → Γ(V.toScheme, ⊤))
     (ht : Ideal.span (Set.range t) = ⊤) (i : Fin (n + 1)) (hti : t i = 1)
     (hpin : V.ι ≫ g = toProjectiveSpaceAtUniverse t ht) :
@@ -232,7 +232,7 @@ clause of `Stacks.AmpleImmersionReduction.TwistPullback` after
 `Stacks.ProjGlobalSectionsAppTop.exists_hom_projectiveSpaceOver_of_generatesStalks` produces. -/
 noncomputable def pullbackTwistRestrictIsoUnitChart {X : Scheme.{u}} {n : ℕ} {M : X.Modules}
     [Stacks.Ample.IsInvertibleModule X M] (s : Fin (n + 1) → Γ(M, ⊤))
-    (g : X ⟶ projectiveSpaceAtUniverse.{u} n) (i : Fin (n + 1))
+    (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) (i : Fin (n + 1))
     (hpin : (nvCover s i).ι ≫ g =
       toProjectiveSpaceAtUniverse (chartRatio s i) (span_range_chartRatio s i)) :
     (Scheme.Modules.restrictFunctor (nvCover s i).ι).obj

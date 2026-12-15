@@ -28,9 +28,11 @@ the target.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- Having Noetherian target is local for commutative-ring homomorphisms. -/
 @[stacks 01SX "noetherian_target_is_local"]
@@ -56,3 +58,4 @@ theorem noetherianTarget_stableUnderComposition : RingHom.StableUnderComposition
   intro R A B _ _ _ f g h₁ h₂; exact h₂
 
 end RingHom
+end Stacks

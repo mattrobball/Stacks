@@ -44,11 +44,13 @@ differential in the first variable is the naturality of `β.hom` itself, evaluat
 `HomologicalComplex₂.hasTotal_of_iso`, exactly as in `BifunctorShift`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {C₁ C₂ D I₁ I₂ J : Type*} [Category* C₁] [Category* C₂] [Category* D]
   [HasZeroMorphisms C₁] [HasZeroMorphisms C₂] [Preadditive D]
@@ -63,8 +65,8 @@ that `F` and `G` build from a pair of complexes. -/
 def mapBifunctorHomologicalComplexNatIso (β : F ≅ G) :
     ((F.mapBifunctorHomologicalComplex c₁ c₂).obj K₁).obj K₂ ≅
       ((G.mapBifunctorHomologicalComplex c₁ c₂).obj K₁).obj K₂ :=
-  Hom.isoOfComponents
-    (fun i₁ ↦ Hom.isoOfComponents
+  _root_.HomologicalComplex.Hom.isoOfComponents
+    (fun i₁ ↦ _root_.HomologicalComplex.Hom.isoOfComponents
       (fun i₂ ↦ (β.app (K₁.X i₁)).app (K₂.X i₂))
       (fun i₂ i₂' _ ↦ ((β.hom.app (K₁.X i₁)).naturality (K₂.d i₂ i₂')).symm))
     (fun i₁ i₁' _ ↦ by
@@ -83,16 +85,16 @@ variable (c : ComplexShape J) [TotalComplexShape c₁ c₂ c]
 include K₁ K₂ in
 /-- If the total complex of the bicomplex built by `F` exists, so does the one built by any
 isomorphic bifunctor `G`. -/
-lemma hasMapBifunctor_of_natIso (β : F ≅ G) [HasMapBifunctor K₁ K₂ F c] :
-    HasMapBifunctor K₁ K₂ G c :=
+lemma hasMapBifunctor_of_natIso (β : F ≅ G) [_root_.HomologicalComplex.HasMapBifunctor K₁ K₂ F c] :
+    _root_.HomologicalComplex.HasMapBifunctor K₁ K₂ G c :=
   HomologicalComplex₂.hasTotal_of_iso (mapBifunctorHomologicalComplexNatIso K₁ K₂ β) c
 
-variable [DecidableEq J] [HasMapBifunctor K₁ K₂ F c] [HasMapBifunctor K₁ K₂ G c]
+variable [DecidableEq J] [_root_.HomologicalComplex.HasMapBifunctor K₁ K₂ F c] [_root_.HomologicalComplex.HasMapBifunctor K₁ K₂ G c]
 
 /-- An isomorphism `β : F ≅ G` of bifunctors induces an isomorphism of the total complexes
 `Tot(F(K₁, K₂)) ≅ Tot(G(K₁, K₂))`. -/
 def mapBifunctorNatIso (β : F ≅ G) :
-    mapBifunctor K₁ K₂ F c ≅ mapBifunctor K₁ K₂ G c :=
+    _root_.HomologicalComplex.mapBifunctor K₁ K₂ F c ≅ _root_.HomologicalComplex.mapBifunctor K₁ K₂ G c :=
   HomologicalComplex₂.total.mapIso (mapBifunctorHomologicalComplexNatIso K₁ K₂ β) c
 
 /-- `mapBifunctorNatIso` acts on the summand of bidegree `(i₁, i₂)` by the component of `β`
@@ -100,8 +102,8 @@ at that bidegree. -/
 @[reassoc (attr := simp)]
 lemma ι_mapBifunctorNatIso_hom (β : F ≅ G) (i₁ : I₁) (i₂ : I₂) (j : J)
     (h : ComplexShape.π c₁ c₂ c (i₁, i₂) = j) :
-    ιMapBifunctor K₁ K₂ F c i₁ i₂ j h ≫ (mapBifunctorNatIso K₁ K₂ c β).hom.f j =
-      (β.hom.app (K₁.X i₁)).app (K₂.X i₂) ≫ ιMapBifunctor K₁ K₂ G c i₁ i₂ j h :=
+    _root_.HomologicalComplex.ιMapBifunctor K₁ K₂ F c i₁ i₂ j h ≫ (mapBifunctorNatIso K₁ K₂ c β).hom.f j =
+      (β.hom.app (K₁.X i₁)).app (K₂.X i₂) ≫ _root_.HomologicalComplex.ιMapBifunctor K₁ K₂ G c i₁ i₂ j h :=
   HomologicalComplex₂.ιTotal_map _ _ (mapBifunctorHomologicalComplexNatIso K₁ K₂ β).hom c i₁ i₂ j h
 
 /-- **`mapBifunctorNatIso` is natural in both complexes.** On the summand of bidegree
@@ -111,10 +113,10 @@ is naturality of its uncurrying at the pair `(f, g)`. -/
 @[reassoc (attr := simp)]
 lemma mapBifunctorNatIso_hom_naturality (β : F ≅ G)
     {L₁ : HomologicalComplex C₁ c₁} {L₂ : HomologicalComplex C₂ c₂}
-    [HasMapBifunctor L₁ L₂ F c] [HasMapBifunctor L₁ L₂ G c]
+    [_root_.HomologicalComplex.HasMapBifunctor L₁ L₂ F c] [_root_.HomologicalComplex.HasMapBifunctor L₁ L₂ G c]
     (f : K₁ ⟶ L₁) (g : K₂ ⟶ L₂) :
-    mapBifunctorMap f g F c ≫ (mapBifunctorNatIso L₁ L₂ c β).hom =
-      (mapBifunctorNatIso K₁ K₂ c β).hom ≫ mapBifunctorMap f g G c := by
+    _root_.HomologicalComplex.mapBifunctorMap f g F c ≫ (mapBifunctorNatIso L₁ L₂ c β).hom =
+      (mapBifunctorNatIso K₁ K₂ c β).hom ≫ _root_.HomologicalComplex.mapBifunctorMap f g G c := by
   ext n i j hij
   simp only [HomologicalComplex.comp_f, HomologicalComplex.ι_mapBifunctorMap,
     ι_mapBifunctorNatIso_hom, reassoc_of% ι_mapBifunctorNatIso_hom,
@@ -122,11 +124,12 @@ lemma mapBifunctorNatIso_hom_naturality (β : F ≅ G)
   have h := (Functor.uncurry.map β.hom).naturality
     (show ((K₁.X i, K₂.X j) : C₁ × C₂) ⟶ (L₁.X i, L₂.X j) from (f.f i, g.f j))
   simpa only [Functor.uncurry_obj_map, Functor.uncurry_map_app, Category.assoc] using
-    congrArg (· ≫ ιMapBifunctor L₁ L₂ G c i j n hij) h
+    congrArg (· ≫ _root_.HomologicalComplex.ιMapBifunctor L₁ L₂ G c i j n hij) h
 
 end HomologicalComplex
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {C₁ C₂ D I₁ I₂ J : Type*} [Category* C₁] [Category* C₂] [Category* D]
   [HasZeroMorphisms C₁] [HasZeroMorphisms C₂] [Preadditive D]
@@ -138,29 +141,29 @@ variable {C₁ C₂ D I₁ I₂ J : Type*} [Category* C₁] [Category* C₂] [Ca
 
 /-- `mapBifunctorMap` of a pair of identities is the identity. -/
 @[simp]
-lemma mapBifunctorMap_id [HasMapBifunctor K₁ K₂ F c] :
-    mapBifunctorMap (𝟙 K₁) (𝟙 K₂) F c = 𝟙 _ := by
+lemma mapBifunctorMap_id [_root_.HomologicalComplex.HasMapBifunctor K₁ K₂ F c] :
+    _root_.HomologicalComplex.mapBifunctorMap (𝟙 K₁) (𝟙 K₂) F c = 𝟙 _ := by
   ext
   simp
 
 /-- `mapBifunctorMap` respects composition in both variables at once. -/
 @[reassoc (attr := simp)]
-lemma mapBifunctorMap_comp [HasMapBifunctor K₁ K₂ F c] [HasMapBifunctor L₁ L₂ F c]
-    [HasMapBifunctor M₁ M₂ F c]
+lemma mapBifunctorMap_comp [_root_.HomologicalComplex.HasMapBifunctor K₁ K₂ F c] [_root_.HomologicalComplex.HasMapBifunctor L₁ L₂ F c]
+    [_root_.HomologicalComplex.HasMapBifunctor M₁ M₂ F c]
     (f₁ : K₁ ⟶ L₁) (f₂ : K₂ ⟶ L₂) (g₁ : L₁ ⟶ M₁) (g₂ : L₂ ⟶ M₂) :
-    mapBifunctorMap f₁ f₂ F c ≫ mapBifunctorMap g₁ g₂ F c =
-      mapBifunctorMap (f₁ ≫ g₁) (f₂ ≫ g₂) F c := by
+    _root_.HomologicalComplex.mapBifunctorMap f₁ f₂ F c ≫ _root_.HomologicalComplex.mapBifunctorMap g₁ g₂ F c =
+      _root_.HomologicalComplex.mapBifunctorMap (f₁ ≫ g₁) (f₂ ≫ g₂) F c := by
   ext
   simp
 
 /-- `mapBifunctorMap f₁ f₂` is the composite of the two one-variable images of `f₁` and `f₂`
 under the induced bifunctor on homological complexes. -/
 lemma mapBifunctorMap_eq_map₂_comp [∀ (A : HomologicalComplex C₁ c₁)
-      (B : HomologicalComplex C₂ c₂), HasMapBifunctor A B F c]
+      (B : HomologicalComplex C₂ c₂), _root_.HomologicalComplex.HasMapBifunctor A B F c]
     (f₁ : K₁ ⟶ L₁) (f₂ : K₂ ⟶ L₂) :
     ((F.map₂HomologicalComplex c₁ c₂ c).map f₁).app K₂ ≫
         ((F.map₂HomologicalComplex c₁ c₂ c).obj L₁).map f₂ =
-      mapBifunctorMap f₁ f₂ F c := by
+      _root_.HomologicalComplex.mapBifunctorMap f₁ f₂ F c := by
   have h := mapBifunctorMap_comp F c f₁ (𝟙 K₂) (𝟙 L₁) f₂
   rw [Category.comp_id, Category.id_comp] at h
   rw [Functor.map₂HomologicalComplex_map_app, Functor.map₂HomologicalComplex_obj_map]
@@ -169,3 +172,4 @@ lemma mapBifunctorMap_eq_map₂_comp [∀ (A : HomologicalComplex C₁ c₁)
 end HomologicalComplex
 
 end
+end Stacks

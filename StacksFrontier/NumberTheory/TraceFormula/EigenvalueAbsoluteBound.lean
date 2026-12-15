@@ -53,7 +53,7 @@ monotonicity spreads to all degrees, contradicting unboundedness.
 
 namespace Stacks.TraceFormula
 
-open Complex Finset Polynomial
+open Complex Finset _root_.Polynomial
 
 /-! ### A sector bound on the real part -/
 

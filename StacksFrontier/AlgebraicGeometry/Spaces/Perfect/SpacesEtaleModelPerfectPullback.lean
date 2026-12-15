@@ -28,20 +28,22 @@ limits that preserves them. Stacks 08H6 therefore applies: `Lf^*` sends perfect 
 * [Stacks Project, Tag 08H6](https://stacks.math.columbia.edu/tag/08H6)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleModelHom
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
   Stacks.Cohomology.DerivedPullbackOnRingedTopoi
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance high] HasDerivedCategory.standard
 
@@ -88,3 +90,4 @@ theorem isPerfect_derivedPullback_spacesEtaleModelHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

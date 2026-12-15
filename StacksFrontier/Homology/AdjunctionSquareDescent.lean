@@ -47,9 +47,11 @@ This file records the formal half of the argument of Stacks 0DHL.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {𝒳 𝒱 𝒯 𝒴 : Type*} [Category* 𝒳] [Category* 𝒱] [Category* 𝒯] [Category* 𝒴]
   {Lₐ : 𝒳 ⥤ 𝒱} {Rₐ : 𝒱 ⥤ 𝒳} {L_h : 𝒱 ⥤ 𝒯} {R_h : 𝒯 ⥤ 𝒱}
@@ -63,18 +65,18 @@ theorem isIso_unit_app_iff_of_iso {L L' : 𝒳 ⥤ 𝒱} {R R' : 𝒱 ⥤ 𝒳} 
     (e : R ≅ R') (x : 𝒳) : IsIso (adj.unit.app x) ↔ IsIso (adj'.unit.app x) := by
   have h : (adj.ofNatIsoRight e).unit.app x = adj.unit.app x ≫ e.hom.app _ := by
     simp [Adjunction.ofNatIsoRight]
-  rw [← unit_leftAdjointUniq_hom_app (adj.ofNatIsoRight e) adj' x, h, isIso_comp_right_iff,
+  rw [← Adjunction.unit_leftAdjointUniq_hom_app (adj.ofNatIsoRight e) adj' x, h, isIso_comp_right_iff,
     isIso_comp_right_iff]
 
 /-- **Left adjoints of isomorphic right adjoints are isomorphic.** -/
 def leftAdjointIsoOfIso {L L' : 𝒳 ⥤ 𝒱} {R R' : 𝒱 ⥤ 𝒳} (adj : L ⊣ R) (adj' : L' ⊣ R')
     (e : R ≅ R') : L ≅ L' :=
-  leftAdjointUniq (adj.ofNatIsoRight e) adj'
+  Adjunction.leftAdjointUniq (adj.ofNatIsoRight e) adj'
 
 /-- **The square on left adjoints.** The left adjoints of the two composites around a square of
 right adjoints are isomorphic: `Lₐ ⋙ L_h ≅ L_c ⋙ L_b`. -/
 def leftAdjointCompIsoOfCompIso : Lₐ ⋙ L_h ≅ L_c ⋙ L_b :=
-  leftAdjointUniq (adjₐ.comp adj_h) ((adj_c.comp adj_b).ofNatIsoRight α)
+  Adjunction.leftAdjointUniq (adjₐ.comp adj_h) ((adj_c.comp adj_b).ofNatIsoRight α)
 
 include α in
 /-- **The unit of `a` from the units around a commutative square.** If the right adjoints of a
@@ -84,8 +86,8 @@ theorem isIso_unit_app_of_comp_iso (x : 𝒳) [IsIso (adj_c.unit.app x)]
     [IsIso (adj_b.unit.app (L_c.obj x))] [IsIso (adj_h.unit.app (Lₐ.obj x))] :
     IsIso (adjₐ.unit.app x) := by
   have := (isIso_unit_app_iff_of_iso (adj_c.comp adj_b) (adjₐ.comp adj_h) α x).1
-    (by rw [comp_unit_app]; infer_instance)
-  rwa [comp_unit_app, isIso_comp_right_iff] at this
+    (by rw [Adjunction.comp_unit_app]; infer_instance)
+  rwa [Adjunction.comp_unit_app, isIso_comp_right_iff] at this
 
 include α in
 /-- **The units around a commutative square**, for units invertible everywhere. -/
@@ -134,3 +136,4 @@ theorem isZero_rightDerived_of_comp_iso (x : 𝒳) [IsIso (adj_h.unit.app (Lₐ.
 end Abelian
 
 end CategoryTheory.Adjunction
+end Stacks

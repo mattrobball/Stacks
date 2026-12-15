@@ -29,7 +29,8 @@ first hypothesis it is; see `StacksFrontier.CategoryTheory.Filtered.SpanCocones`
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace CategoryTheory
 
@@ -49,3 +50,4 @@ theorem hasSpanCocone_component {J : Type u} [Category.{v} J] (h : HasSpanCocone
   exact ⟨⟨w, hw⟩, ⟨a⟩, ⟨b⟩, InducedCategory.Hom.ext hab⟩
 
 end CategoryTheory
+end Stacks

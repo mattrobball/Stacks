@@ -78,13 +78,15 @@ transparency, rather than rewriting with the general functoriality lemmas.
 * [Stacks Project, Tag 015M](https://stacks.math.columbia.edu/tag/015M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Category Limits Opposite
+open _root_.CategoryTheory Category Limits Opposite
 
 universe v v' v'' w w' w'' u u' u''
 
 namespace DerivedCategory.Plus
+open scoped _root_.DerivedCategory _root_.DerivedCategory.Plus
 
 variable (A : Type u) [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
 
@@ -92,17 +94,18 @@ variable (A : Type u) [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
 bounded-below homotopy category.** This is the bounded-below form of
 `DerivedCategory.singleFunctorIsoCompQh`. -/
 noncomputable def singleFunctorIsoCompQh (n : ℤ) :
-    singleFunctor A n ≅ HomotopyCategory.Plus.singleFunctor A n ⋙ Qh :=
-  Functor.fullyFaithfulCancelRight Plus.ι
-    (singleFunctorιIso A n ≪≫ DerivedCategory.singleFunctorIsoCompQh A n ≪≫
+    DerivedCategory.Plus.singleFunctor A n ≅ HomotopyCategory.Plus.singleFunctor A n ⋙ DerivedCategory.Plus.Qh :=
+  Functor.fullyFaithfulCancelRight DerivedCategory.Plus.ι
+    (DerivedCategory.Plus.singleFunctorιIso A n ≪≫ DerivedCategory.singleFunctorIsoCompQh A n ≪≫
       Functor.isoWhiskerRight (HomotopyCategory.Plus.singleFunctorCompιIso A n).symm
         DerivedCategory.Qh ≪≫
       Functor.isoWhiskerLeft (HomotopyCategory.Plus.singleFunctor A n)
-        (QhCompιIsoιCompQh A).symm)
+        (DerivedCategory.Plus.QhCompιIsoιCompQh A).symm)
 
 end DerivedCategory.Plus
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
@@ -126,6 +129,7 @@ lemma plus_mapHomologicalComplex_obj (T : A ⥤ B) [T.Additive]
 end CochainComplex
 
 namespace HomotopyCategory.Plus
+open scoped _root_.HomotopyCategory _root_.HomotopyCategory.Plus
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
@@ -155,6 +159,7 @@ lemma quotientHomMk_singleFunctor_map {X Y : A} (u : X ⟶ Y) :
 end HomotopyCategory.Plus
 
 namespace DerivedCategory.Plus
+open scoped _root_.DerivedCategory _root_.DerivedCategory.Plus
 
 variable {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
 
@@ -215,6 +220,7 @@ lemma singleFunctor_map_comp_qhHomMk {K : CochainComplex A ℤ} {X Y : A} (u : X
 end DerivedCategory.Plus
 
 namespace CochainComplex.InjectiveResolution
+open scoped _root_.CochainComplex
 
 variable {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
 
@@ -262,6 +268,7 @@ lemma qhHom_eq_qhHomMk (X : A)
 end CochainComplex.InjectiveResolution
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {A : Type u} {B : Type u'} [Category.{v} A] [Category.{v'} B] [Abelian A] [Abelian B]
 
@@ -291,12 +298,12 @@ noncomputable def mapHomotopyCategorySingleFunctorIso (T : A ⥤ B) [T.Additive]
 /-- The inverse of `CategoryTheory.Functor.mapHomotopyCategorySingleFunctorIso` is the image
 under the quotient of the corresponding comparison of cochain complexes. -/
 lemma mapHomotopyCategorySingleFunctorIso_inv_app (T : A ⥤ B) [T.Additive] (n : ℤ) (X : A) :
-    (T.mapHomotopyCategorySingleFunctorIso n).inv.app X =
+    ((Functor.mapHomotopyCategorySingleFunctorIso T n)).inv.app X =
       (HomotopyCategory.quotient B (ComplexShape.up ℤ)).map
         ((HomologicalComplex.singleMapHomologicalComplex T (ComplexShape.up ℤ) n).inv.app X) := by
   have hf : (T.mapHomotopyCategoryFactors (ComplexShape.up ℤ)).inv.app
       ((CochainComplex.singleFunctor A n).obj X) = 𝟙 _ := rfl
-  have hsplit : (T.mapHomotopyCategorySingleFunctorIso n).inv.app X =
+  have hsplit : ((Functor.mapHomotopyCategorySingleFunctorIso T n)).inv.app X =
       (HomotopyCategory.quotient B (ComplexShape.up ℤ)).map
           ((HomologicalComplex.singleMapHomologicalComplex T (ComplexShape.up ℤ) n).inv.app X) ≫
         (T.mapHomotopyCategoryFactors (ComplexShape.up ℤ)).inv.app
@@ -310,16 +317,16 @@ noncomputable def mapSinglePlusIso (T : A ⥤ B) [T.Additive] :
     HomotopyCategory.Plus.singleFunctor A 0 ⋙ T.mapHomotopyCategoryPlus ≅
       T ⋙ HomotopyCategory.Plus.singleFunctor B 0 :=
   Functor.fullyFaithfulCancelRight (HomotopyCategory.Plus.ι B)
-    (T.mapHomotopyCategorySingleFunctorIso 0)
+    ((Functor.mapHomotopyCategorySingleFunctorIso T 0))
 
 /-- The inverse of `CategoryTheory.Functor.mapSinglePlusIso` is, in the homotopy category,
 the image under the quotient of the comparison of cochain complexes. -/
 lemma ι_map_mapSinglePlusIso_inv_app (T : A ⥤ B) [T.Additive] (X : A) :
-    (HomotopyCategory.Plus.ι B).map (T.mapSinglePlusIso.inv.app X) =
+    (HomotopyCategory.Plus.ι B).map ((Functor.mapSinglePlusIso T).inv.app X) =
       (HomotopyCategory.quotient B (ComplexShape.up ℤ)).map
         ((HomologicalComplex.singleMapHomologicalComplex T (ComplexShape.up ℤ) 0).inv.app X) := by
-  have h : (HomotopyCategory.Plus.ι B).map (T.mapSinglePlusIso.inv.app X) =
-      (T.mapHomotopyCategorySingleFunctorIso 0).inv.app X :=
+  have h : (HomotopyCategory.Plus.ι B).map ((Functor.mapSinglePlusIso T).inv.app X) =
+      ((Functor.mapHomotopyCategorySingleFunctorIso T 0)).inv.app X :=
     (HomotopyCategory.Plus.ι B).map_preimage _
   rw [h, mapHomotopyCategorySingleFunctorIso_inv_app]
 
@@ -327,14 +334,14 @@ lemma ι_map_mapSinglePlusIso_inv_app (T : A ⥤ B) [T.Additive] (X : A) :
 cochain complexes concentrated in degree zero**, read in the bounded-below homotopy
 category. -/
 lemma mapSinglePlusIso_inv_app (T : A ⥤ B) [T.Additive] (X : A) :
-    T.mapSinglePlusIso.inv.app X =
+    (Functor.mapSinglePlusIso T).inv.app X =
       HomotopyCategory.Plus.quotientHomMk
         (CochainComplex.plus_singleFunctor_obj (T.obj X))
         (CochainComplex.plus_mapHomologicalComplex_obj T
           (CochainComplex.plus_singleFunctor_obj X))
         ((HomologicalComplex.singleMapHomologicalComplex T (ComplexShape.up ℤ) 0).inv.app X) := by
   apply (HomotopyCategory.Plus.ι B).map_injective
-  rw [T.ι_map_mapSinglePlusIso_inv_app]
+  rw [(Functor.ι_map_mapSinglePlusIso_inv_app T)]
   rfl
 
 variable [HasDerivedCategory.{w} A] [HasDerivedCategory.{w'} B]
@@ -346,16 +353,16 @@ noncomputable def mapSingleFunctorPlusCompQhIso (T : A ⥤ B) [T.Additive] :
     HomotopyCategory.Plus.singleFunctor A 0 ⋙ T.mapHomotopyCategoryPlus ⋙
         DerivedCategory.Plus.Qh ≅
       T ⋙ DerivedCategory.Plus.singleFunctor B 0 :=
-  Functor.isoWhiskerRight T.mapSinglePlusIso DerivedCategory.Plus.Qh ≪≫
+  Functor.isoWhiskerRight (Functor.mapSinglePlusIso T) DerivedCategory.Plus.Qh ≪≫
     Functor.isoWhiskerLeft T (DerivedCategory.Plus.singleFunctorIsoCompQh B 0).symm
 
 omit [HasDerivedCategory.{w} A] in
 /-- The inverse of `CategoryTheory.Functor.mapSingleFunctorPlusCompQhIso` is the comparison of
 `T(X)[0]` with `Qh(T(X[0]))` followed by the localization of the comparison of complexes. -/
 lemma mapSingleFunctorPlusCompQhIso_inv_app (T : A ⥤ B) [T.Additive] (X : A) :
-    T.mapSingleFunctorPlusCompQhIso.inv.app X =
+    (Functor.mapSingleFunctorPlusCompQhIso T).inv.app X =
       (DerivedCategory.Plus.singleFunctorIsoCompQh B 0).hom.app (T.obj X) ≫
-        DerivedCategory.Plus.Qh.map (T.mapSinglePlusIso.inv.app X) :=
+        DerivedCategory.Plus.Qh.map ((Functor.mapSinglePlusIso T).inv.app X) :=
   rfl
 
 omit [HasDerivedCategory.{w} A] in
@@ -363,14 +370,14 @@ omit [HasDerivedCategory.{w} A] in
 out of `T(X)[0]` attached to the comparison of the complexes concentrated in degree
 zero.** -/
 lemma mapSingleFunctorPlusCompQhIso_inv_app_eq_qhHomMk (T : A ⥤ B) [T.Additive] (X : A) :
-    T.mapSingleFunctorPlusCompQhIso.inv.app X =
+    (Functor.mapSingleFunctorPlusCompQhIso T).inv.app X =
       DerivedCategory.Plus.qhHomMk (T.obj X)
         (CochainComplex.plus_mapHomologicalComplex_obj T
           (CochainComplex.plus_singleFunctor_obj X))
         ((HomologicalComplex.singleMapHomologicalComplex T (ComplexShape.up ℤ) 0).inv.app X) := by
-  refine (T.mapSingleFunctorPlusCompQhIso_inv_app X).trans ?_
+  refine ((Functor.mapSingleFunctorPlusCompQhIso_inv_app T X)).trans ?_
   exact congrArg (fun g => (DerivedCategory.Plus.singleFunctorIsoCompQh B 0).hom.app (T.obj X) ≫
-    DerivedCategory.Plus.Qh.map g) (T.mapSinglePlusIso_inv_app X)
+    DerivedCategory.Plus.Qh.map g) ((Functor.mapSinglePlusIso_inv_app T X))
 
 /-- **For a bounded-below complex `K`, the two readings of the image of `T(K)` in the derived
 category agree**: the one obtained by applying `T` termwise and localizing, and the one
@@ -393,8 +400,8 @@ lemma mapHomologicalComplexQhIso_hom_naturality (T : A ⥤ B) [T.Additive]
     (hK : CochainComplex.plus A K) (hL : CochainComplex.plus A L) (g : K ⟶ L) :
     DerivedCategory.Plus.ι.map (DerivedCategory.Plus.Qh.map (T.mapHomotopyCategoryPlus.map
           (HomotopyCategory.Plus.quotientHomMk hK hL g))) ≫
-        (T.mapHomologicalComplexQhIso hL).hom =
-      (T.mapHomologicalComplexQhIso hK).hom ≫
+        ((Functor.mapHomologicalComplexQhIso T hL)).hom =
+      ((Functor.mapHomologicalComplexQhIso T hK)).hom ≫
         DerivedCategory.Q.map ((T.mapHomologicalComplex (ComplexShape.up ℤ)).map g) :=
   (Functor.isoWhiskerRight (T.mapHomotopyCategoryFactors (ComplexShape.up ℤ))
       DerivedCategory.Qh ≪≫
@@ -413,8 +420,8 @@ lemma mapHomologicalComplexQhIso_comp {C : Type u''} [Category.{v''} C] [Abelian
     DerivedCategory.Plus.ι.map (DerivedCategory.Plus.Qh.map
           ((Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (P ⋙ T))).inv.app
             ((HomotopyCategory.Plus.quotient A).obj ⟨K, hK⟩))) ≫
-        (T.mapHomologicalComplexQhIso hPK).hom =
-      ((P ⋙ T).mapHomologicalComplexQhIso hK).hom := by
+        ((Functor.mapHomologicalComplexQhIso T hPK)).hom =
+      ((Functor.mapHomologicalComplexQhIso (P ⋙ T) hK)).hom := by
   have hid : (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (P ⋙ T))).inv.app
       ((HomotopyCategory.Plus.quotient A).obj ⟨K, hK⟩) = 𝟙 _ := by
     apply ObjectProperty.hom_ext
@@ -440,14 +447,14 @@ private lemma isIso_rightDerivedFunctorPlusUnith_app_iff (T : A ⥤ B) [T.Additi
     IsIso (T.rightDerivedFunctorPlusUnith.app X) ↔
       IsIso (((T.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerivedUnit
         DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso A)).app X) := by
-  let e := rightDerivedUnique T.rightDerivedFunctorPlus
+  let e := Functor.rightDerivedUnique T.rightDerivedFunctorPlus
     ((T.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerived
       DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso A))
     T.rightDerivedFunctorPlusUnith
     ((T.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerivedUnit
       DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso A))
     (HomotopyCategory.Plus.quasiIso A)
-  have h := rightDerivedNatTrans_app T.rightDerivedFunctorPlus
+  have h := Functor.rightDerivedNatTrans_app T.rightDerivedFunctorPlus
     ((T.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerived
       DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso A))
     T.rightDerivedFunctorPlusUnith
@@ -455,7 +462,7 @@ private lemma isIso_rightDerivedFunctorPlusUnith_app_iff (T : A ⥤ B) [T.Additi
       DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso A))
     (HomotopyCategory.Plus.quasiIso A) (𝟙 _) X
   rw [NatTrans.id_app, Category.id_comp] at h
-  have : IsIso ((rightDerivedNatTrans T.rightDerivedFunctorPlus
+  have : IsIso ((Functor.rightDerivedNatTrans T.rightDerivedFunctorPlus
     ((T.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerived
       DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso A))
     T.rightDerivedFunctorPlusUnith
@@ -475,7 +482,7 @@ noncomputable def mapHomologicalComplexDerivedUnit (T : A ⥤ B) [T.Additive]
     DerivedCategory.Q.obj ((T.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ⟶
       DerivedCategory.Plus.ι.obj (T.rightDerivedFunctorPlus.obj
         (DerivedCategory.Plus.Qh.obj ((HomotopyCategory.Plus.quotient A).obj ⟨K, hK⟩))) :=
-  (T.mapHomologicalComplexQhIso hK).inv ≫
+  ((Functor.mapHomologicalComplexQhIso T hK)).inv ≫
     DerivedCategory.Plus.ι.map
       (T.rightDerivedFunctorPlusUnith.app ((HomotopyCategory.Plus.quotient A).obj ⟨K, hK⟩))
 
@@ -485,20 +492,20 @@ lemma mapHomologicalComplexDerivedUnit_naturality (T : A ⥤ B) [T.Additive]
     {K L : CochainComplex A ℤ} (hK : CochainComplex.plus A K) (hL : CochainComplex.plus A L)
     (g : K ⟶ L) :
     DerivedCategory.Q.map ((T.mapHomologicalComplex (ComplexShape.up ℤ)).map g) ≫
-        T.mapHomologicalComplexDerivedUnit hL =
-      T.mapHomologicalComplexDerivedUnit hK ≫
+        (Functor.mapHomologicalComplexDerivedUnit T hL) =
+      (Functor.mapHomologicalComplexDerivedUnit T hK) ≫
         DerivedCategory.Plus.ι.map (T.rightDerivedFunctorPlus.map
           (DerivedCategory.Plus.Qh.map (HomotopyCategory.Plus.quotientHomMk hK hL g))) := by
   have hunit := T.rightDerivedFunctorPlusUnith.naturality
     (HomotopyCategory.Plus.quotientHomMk hK hL g)
   dsimp only [Functor.comp_map] at hunit
   have hiso : DerivedCategory.Q.map ((T.mapHomologicalComplex (ComplexShape.up ℤ)).map g) ≫
-      (T.mapHomologicalComplexQhIso hL).inv =
-        (T.mapHomologicalComplexQhIso hK).inv ≫ DerivedCategory.Plus.ι.map
+      ((Functor.mapHomologicalComplexQhIso T hL)).inv =
+        ((Functor.mapHomologicalComplexQhIso T hK)).inv ≫ DerivedCategory.Plus.ι.map
           (DerivedCategory.Plus.Qh.map (T.mapHomotopyCategoryPlus.map
             (HomotopyCategory.Plus.quotientHomMk hK hL g))) := by
     rw [Iso.eq_inv_comp, ← Category.assoc, Iso.comp_inv_eq]
-    exact (T.mapHomologicalComplexQhIso_hom_naturality hK hL g).symm
+    exact ((Functor.mapHomologicalComplexQhIso_hom_naturality T hK hL g)).symm
   dsimp only [mapHomologicalComplexDerivedUnit]
   rw [← Category.assoc, hiso, Category.assoc, Category.assoc,
     ← DerivedCategory.Plus.ι.map_comp, ← DerivedCategory.Plus.ι.map_comp, hunit]
@@ -509,15 +516,15 @@ unit of the right derived functor is invertible on it. -/
 lemma rightAcyclic_of_injective (T : A ⥤ B) [T.Additive]
     [(T.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).HasRightDerivedFunctor
       (HomotopyCategory.Plus.quasiIso A)]
-    (X : A) [Injective X] : T.rightAcyclic X := by
+    (X : A) [Injective X] : (rightAcyclic T X) := by
   have hinj (j : ℤ) : Injective
       (((HomotopyCategory.Plus.singleFunctor A 0).obj X).obj.as.X j) := by
     rcases eq_or_ne j 0 with rfl | hj
     · exact Injective.of_iso
         (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 X).symm inferInstance
     · exact (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0 X j hj).injective
-  exact (T.isIso_rightDerivedFunctorPlusUnith_app_iff
-    ((HomotopyCategory.Plus.singleFunctor A 0).obj X)).1 inferInstance
+  exact ((Functor.isIso_rightDerivedFunctorPlusUnith_app_iff T
+    ((HomotopyCategory.Plus.singleFunctor A 0).obj X))).1 inferInstance
 
 /-- **A quasi-isomorphism of bounded-below complexes of right acyclic objects stays a
 quasi-isomorphism after applying an additive functor termwise.** Both ends are computed by the
@@ -528,17 +535,17 @@ lemma quasiIso_mapHomologicalComplex_of_rightAcyclic (T : A ⥤ B) [T.Additive]
       (HomotopyCategory.Plus.quasiIso A)]
     {K L : CochainComplex A ℤ} (φ : K ⟶ L) [QuasiIso φ]
     (hK : CochainComplex.plus A K) (hL : CochainComplex.plus A L)
-    (hKac : ∀ n, T.rightAcyclic (K.X n)) (hLac : ∀ n, T.rightAcyclic (L.X n)) :
+    (hKac : ∀ n, (rightAcyclic T (K.X n))) (hLac : ∀ n, (rightAcyclic T (L.X n))) :
     QuasiIso ((T.mapHomologicalComplex (ComplexShape.up ℤ)).map φ) := by
   let Kq := (HomotopyCategory.Plus.quotient A).obj ⟨K, hK⟩
   let Lq := (HomotopyCategory.Plus.quotient A).obj ⟨L, hL⟩
   let ψq : Kq ⟶ Lq := HomotopyCategory.Plus.quotientHomMk hK hL φ
   have : IsIso (T.rightDerivedFunctorPlusUnith.app Kq) :=
-    (T.isIso_rightDerivedFunctorPlusUnith_app_iff Kq).2
-      (T.isIso_totalRightDerivedUnit_app_of_rightAcyclic K hK hKac)
+    ((Functor.isIso_rightDerivedFunctorPlusUnith_app_iff T Kq)).2
+      ((isIso_totalRightDerivedUnit_app_of_rightAcyclic T K hK hKac))
   have : IsIso (T.rightDerivedFunctorPlusUnith.app Lq) :=
-    (T.isIso_rightDerivedFunctorPlusUnith_app_iff Lq).2
-      (T.isIso_totalRightDerivedUnit_app_of_rightAcyclic L hL hLac)
+    ((Functor.isIso_rightDerivedFunctorPlusUnith_app_iff T Lq)).2
+      ((isIso_totalRightDerivedUnit_app_of_rightAcyclic T L hL hLac))
   have hQ : IsIso (DerivedCategory.Plus.Qh.map ψq) :=
     Localization.inverts DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso A) _
       ((HomotopyCategory.quotient_map_mem_quasiIso_iff _).2 (by
@@ -570,15 +577,15 @@ noncomputable def rightDerivedFunctorPlusInjectiveResolutionIso (T : A ⥤ B) [T
       (T.rightDerivedFunctorPlus.mapIso (CochainComplex.InjectiveResolution.qhIso X I)) ≪≫
     (DerivedCategory.Plus.ι.mapIso (asIso (T.rightDerivedFunctorPlusUnith.app
       ((HomotopyCategory.Plus.quotient A).obj ⟨I.cocomplex, I.boundedBelow⟩)))).symm ≪≫
-    T.mapHomologicalComplexQhIso I.boundedBelow
+    (Functor.mapHomologicalComplexQhIso T I.boundedBelow)
 
 /-- The inverse of
 `CategoryTheory.Functor.rightDerivedFunctorPlusInjectiveResolutionIso`, written through the
 comparison with the right derived functor. -/
 lemma rightDerivedFunctorPlusInjectiveResolutionIso_inv (T : A ⥤ B) [T.Additive] (X : A)
     (I : CochainComplex.InjectiveResolution ((CochainComplex.singleFunctor A 0).obj X)) :
-    (T.rightDerivedFunctorPlusInjectiveResolutionIso X I).inv =
-      T.mapHomologicalComplexDerivedUnit I.boundedBelow ≫
+    ((Functor.rightDerivedFunctorPlusInjectiveResolutionIso T X I)).inv =
+      (Functor.mapHomologicalComplexDerivedUnit T I.boundedBelow) ≫
         DerivedCategory.Plus.ι.map (T.rightDerivedFunctorPlus.map
           (CochainComplex.InjectiveResolution.qhIso X I).inv) :=
   rfl
@@ -589,8 +596,8 @@ termwise image of the resolution with the right derived functor, it is the image
 localized resolution map. -/
 lemma rightDerivedFunctorPlusInjectiveResolutionIso_hom_comp (T : A ⥤ B) [T.Additive] (X : A)
     (I : CochainComplex.InjectiveResolution ((CochainComplex.singleFunctor A 0).obj X)) :
-    (T.rightDerivedFunctorPlusInjectiveResolutionIso X I).hom ≫
-        T.mapHomologicalComplexDerivedUnit I.boundedBelow =
+    ((Functor.rightDerivedFunctorPlusInjectiveResolutionIso T X I)).hom ≫
+        (Functor.mapHomologicalComplexDerivedUnit T I.boundedBelow) =
       DerivedCategory.Plus.ι.map (T.rightDerivedFunctorPlus.map
         (CochainComplex.InjectiveResolution.qhHom X I)) := by
   rw [← Iso.eq_inv_comp, rightDerivedFunctorPlusInjectiveResolutionIso_inv, Category.assoc,
@@ -600,3 +607,4 @@ lemma rightDerivedFunctorPlusInjectiveResolutionIso_hom_comp (T : A ⥤ B) [T.Ad
 end CategoryTheory.Functor
 
 end
+end Stacks

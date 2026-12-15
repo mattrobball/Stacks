@@ -65,15 +65,17 @@ have to mention the chart as an equivalence rather than as a bare 1-morphism.
 * [Stacks Project, Tag 04XL](https://stacks.math.columbia.edu/tag/04XL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The chart attached to a representing equivalence -/
 
@@ -81,17 +83,17 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 between the category of elements of `F` and `𝒳` obtained by inverting a representing equivalence.
 Its forward 1-morphism is the chart, an object of `AlgebraicGeometry.Stack.SpaceChart`. -/
 noncomputable def representingEquivalence (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (e : StacksRepresentableCFG.EquivalenceOver 𝒳.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
-    BasedCategory.Equivalence (fibredCategory B S hS F).val 𝒳.val :=
-  ((StacksRepresentableCFG.EquivalenceOver.refl
-    (fibredCategory B S hS F).val.p).trans e.symm).toBasedEquivalence
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
+    CategoryTheory.BasedCategory.Equivalence (fibredCategory B S hS F).val 𝒳.val :=
+  (CategoryTheory.StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence ((StacksRepresentableCFG.EquivalenceOver.refl
+    (fibredCategory B S hS F).val.p).trans e.symm))
 
 /-- The canonical map on points of a chart is the map on points of the underlying based functor
 after the canonical map on points of the tautological chart. -/
 private theorem spacePointMap_eq_pointsMap_comp_id (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (cf : (fibredCategory B S hS F).val ⥤ᵇ 𝒳.val) :
     spacePointMap B S hS F 𝒳 cf =
       pointsMap B S hS (fibredCategory B S hS F).val
@@ -104,9 +106,9 @@ private theorem spacePointMap_eq_pointsMap_comp_id (F : (BigFppfOver B S hS)ᵒ�
 /-- The canonical map on points of the chart of a representing equivalence factors as the
 tautological chart of `F` followed by an equivalence, so it is bijective. -/
 theorem bijective_spacePointMap_representing (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (e : StacksRepresentableCFG.EquivalenceOver 𝒳.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     Function.Bijective
       (spacePointMap B S hS F 𝒳 (representingEquivalence B S hS F 𝒳 e).functor) := by
   have hbij : Function.Bijective (pointsMap B S hS
@@ -122,9 +124,9 @@ algebraic space factors, on points, through the chart of a representing equivale
 `G` is a based functor of categories of elements once it is composed with the inverse of the
 representing equivalence, hence a morphism of presheaves `G ⟶ F`. -/
 private theorem spacePointMap_factor (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (e : StacksRepresentableCFG.EquivalenceOver 𝒳.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (cf : (fibredCategory B S hS G).val ⥤ᵇ 𝒳.val) :
     spacePointMap B S hS G 𝒳 cf =
       spacePointMap B S hS F 𝒳 (representingEquivalence B S hS F 𝒳 e).functor ∘
@@ -164,9 +166,9 @@ of the topology: the preimage of the image of an open set along an arbitrary cha
 `AlgebraicGeometry.Stack.bijective_spacePointMap_representing`, and openness of it is continuity
 of the map on points of a morphism of algebraic spaces. -/
 theorem isOpenMap_spacePointMap_representing (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (e : StacksRepresentableCFG.EquivalenceOver 𝒳.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     @IsOpenMap _ _ (Space.pointTopology B S hS F) (pointTopology B S hS 𝒳)
       (spacePointMap B S hS F 𝒳 (representingEquivalence B S hS F 𝒳 e).functor) := by
   intro V hV
@@ -183,9 +185,9 @@ that space.** The canonical map on points of the chart of a representing equival
 homeomorphism from the topology of Tag 03BX to the topology of Tag 04XL. -/
 theorem isHomeomorph_spacePointMap_representing (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (e : StacksRepresentableCFG.EquivalenceOver 𝒳.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     @IsHomeomorph _ _ (Space.pointTopology B S hS F) (pointTopology B S hS 𝒳)
       (spacePointMap B S hS F 𝒳 (representingEquivalence B S hS F 𝒳 e).functor) :=
   @IsHomeomorph.mk _ _ (Space.pointTopology B S hS F) (pointTopology B S hS 𝒳) _
@@ -200,11 +202,11 @@ in the vocabulary of `AlgebraicGeometry.Stack.representingEquivalence`, the two 
 definitionally equal. -/
 theorem spacePointMap_representing_naturality
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (eX : StacksRepresentableCFG.EquivalenceOver 𝒳.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eY : StacksRepresentableCFG.EquivalenceOver 𝒴.val.p
-      (presheafOfCategories (G ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (f : 𝒳 ⟶ 𝒴) (x : Space.points B S hS F) :
     spacePointMap B S hS G 𝒴 (representingEquivalence B S hS G 𝒴 eY).functor
         (Space.pointsMap B S hS F (representingMap B S hS 𝒳 𝒴 F G eX eY f) x) =
@@ -215,3 +217,4 @@ theorem spacePointMap_representing_naturality
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

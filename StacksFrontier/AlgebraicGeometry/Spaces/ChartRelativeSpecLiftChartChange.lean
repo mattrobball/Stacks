@@ -39,18 +39,20 @@ the chart-changed algebra map.
 * [Stacks Project, Tag 081X](https://stacks.math.columbia.edu/tag/081X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (A : AlgebraSheaf.{u, u} B S hS X.obj X.property)
     (hA : A.IsQuasicoherent) {V₁ V₂ : SmallEtale B S hS X.obj} (h : V₁ ⟶ V₂)
-    {T : Scheme.{u}} (g : T ⟶ chartScheme V₁)
+    {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ chartScheme V₁)
     (φ : chartSchemeAlgebra B S hS X A V₁ ⟶ Stacks.AffineAlgebraEquivalence.pushforwardAlgebra g)
 
 /-- The chart-changed algebra map: a map `A|_{chartScheme V₁} ⟶ g_* 𝒪_T` of algebras on the smaller
@@ -170,9 +172,9 @@ theorem chartRelativeSpecLift_comp_chartRelativeSpecChartMap :
 
 section Naturality
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) {A C : AlgebraSheaf.{u, u} B S hS X.obj X.property} (α : A ⟶ C)
-    {V₁ V₂ : SmallEtale B S hS X.obj} (h : V₁ ⟶ V₂) {T : Scheme.{u}} (g : T ⟶ chartScheme V₁)
+    {V₁ V₂ : SmallEtale B S hS X.obj} (h : V₁ ⟶ V₂) {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ chartScheme V₁)
     (φ : chartSchemeAlgebra B S hS X C V₁ ⟶ Stacks.AffineAlgebraEquivalence.pushforwardAlgebra g)
 
 /-- The chart change of an algebra map is natural in the algebra sheaf: for a morphism `α : A ⟶ C`
@@ -199,3 +201,4 @@ end Naturality
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -51,6 +51,7 @@ along any morphism (Stacks 07TZ), `x` lies in the generating locus of `s`.
 * [Stacks Project, Tag 07TZ](https://stacks.math.columbia.edu/tag/07TZ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -61,13 +62,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The pullback of `f ⊗ 𝓜` is invertible once that of `f` is**, for an arbitrary morphism of
 algebraic spaces: the inverse image commutes with tensor products naturally in both variables
@@ -118,7 +120,7 @@ along any morphism**: for `g : Y ⟶ X`, the generating locus of `g^* s` is the 
 `s`.  The pullback carries the cokernel of `𝒪_X ⟶ 𝓜` to that of `𝒪_Y ⟶ g^* 𝓜`, and the support
 of a quasi-coherent module of finite type pulls back (Stacks 07TZ). -/
 theorem sectionGeneratingLocus_modulePullback_of_isFiniteTypeOnSite {X Y : AlgebraicSpaces B S hS}
-    (g : Y ⟶ X) (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite)
+    (g : Y ⟶ X) (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (hMft : SheafOfModules.IsFiniteTypeOnSite M) (s : M.sections) :
     sectionGeneratingLocus B S hS ((modulePullback B S hS g).obj M)
         (modulePullbackSections B S hS g M s) =
@@ -139,9 +141,9 @@ theorem sectionGeneratingLocus_modulePullback_of_isFiniteTypeOnSite {X Y : Algeb
         (unitHomEquiv_symm_modulePullbackSections g M s) ≪≫
       cokernelEpiComp (C := Modules.{u, u} B S hS Y.obj Y.property) _ _ ≪≫
       (PreservesCokernel.iso (modulePullback B S hS g) φ).symm
-  have hCq : (cokernel (C := Modules.{u, u} B S hS X.obj X.property) φ).IsQuasicoherentOnSite :=
+  have hCq : (SheafOfModules.IsQuasicoherentOnSite (cokernel (C := Modules.{u, u} B S hS X.obj X.property) φ)) :=
     (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u} _).prop_cokernel φ
-      (SheafOfModules.isQuasicoherentOnSite_unit _) hM
+      (Root.SheafOfModules.isQuasicoherentOnSite_unit _) hM
   have hCft : SheafOfModules.IsFiniteTypeOnSite
       (cokernel (C := Modules.{u, u} B S hS X.obj X.property) φ) :=
     isFiniteTypeOnSite_of_epi B S hS X.obj X.property (cokernel.π φ) hMft
@@ -158,7 +160,7 @@ attribute [local instance] HasDerivedCategory.standard pointTopology
 
 /-- **Stacks 0D2W, second paragraph of the proof: a section of a power of `𝓛` generating at a
 closed point.**  See the module docstring. -/
-theorem exists_mem_sectionGeneratingLocus_of_isClosed (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_mem_sectionGeneratingLocus_of_isClosed (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hN : IsNoetherian B S hS hZ X.obj)
     (L : Modules.{u, u} B S hS X.obj X.property)
     [hL : Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS X.obj)
@@ -176,7 +178,7 @@ theorem exists_mem_sectionGeneratingLocus_of_isClosed (hZ : B.Contains (⊤_ Sch
   have := enoughInjectives_modules B S hS X.obj X.property
   have := preservesFiniteLimits_globalSectionsFunctor_structureRingSheaf B S hS X.obj X.property
   have hXN : Fact (HasEtaleLocalProperty B S hS X.obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨hN.2.2⟩
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hN.2.2⟩
   -- the closed point as a closed immersion of the spectrum of a field
   obtain ⟨p, hpx, hi⟩ := exists_fieldValuedPoint_isClosedImmersion B S hS X.property
     (isDecentSpace_of_isNoetherian B S hS hZ X.property hN) x hx
@@ -316,7 +318,7 @@ theorem exists_mem_sectionGeneratingLocus_of_isClosed (hZ : B.Contains (⊤_ Sch
   let s : M.sections := M.unitHomEquiv (σ' ≫ lam.hom)
   refine ⟨d, hd, s, ?_⟩
   -- pull back to the point
-  have hMq : M.IsQuasicoherentOnSite := isQuasicoherentOnSite_of_isInvertibleModule X M hMinv
+  have hMq : (SheafOfModules.IsQuasicoherentOnSite M) := isQuasicoherentOnSite_of_isInvertibleModule X M hMinv
   have hMft : SheafOfModules.IsFiniteTypeOnSite M :=
     have := isCoherentOnSite_of_isInvertible M hMinv
     isFiniteTypeOnSite_of_isCoherentOnSite B S hS X M
@@ -361,3 +363,4 @@ end ClosedPoint
 end AlgebraicGeometry.Space
 
 end
+end Stacks

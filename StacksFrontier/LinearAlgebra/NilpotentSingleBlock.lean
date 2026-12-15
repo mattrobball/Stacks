@@ -25,9 +25,11 @@ for the cyclic-cover argument in the duality of the first cohomology of a curve.
 * `Module.End.range_pow_eq_ker_pow_of_finrank_ker_eq_one`: `im s^{n-m} = ker sᵐ` for `m ≤ n`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Module.End
+open scoped _root_.Module _root_.Module.End
 
 open LinearMap
 
@@ -115,3 +117,4 @@ theorem exists_apply_eq_of_pow_apply_eq_zero_of_finrank_ker_eq_one
 end Module.End
 
 end
+end Stacks

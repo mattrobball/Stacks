@@ -35,11 +35,13 @@ that symbol being the top submodule.
 
 noncomputable section
 
+namespace Stacks
 open scoped TensorProduct
 
 open Module.FiniteLength
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -240,3 +242,4 @@ theorem eq_periodicDeterminant_of_symbol_eq
   exact Units.ext hunitval
 
 end AlgebraicGeometry
+end Stacks

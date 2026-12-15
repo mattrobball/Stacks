@@ -54,13 +54,15 @@ morphism on the sections over an affine chart passes to the affine charts above 
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Equalizer diagrams of functions -/
 
@@ -92,7 +94,7 @@ theorem isEqualizerDiagram_iff_of_bijective {R A Q R' A' Q' : Type*} (ι : R →
       obtain ⟨r, rfl⟩ := hR.2 r'
       exact ⟨r, hA.1 (by rw [h₁, hr'])⟩
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pulling back global functions along a morphism commutes with the inverses of the
 pullback isomorphisms of a commuting square. -/
@@ -215,7 +217,7 @@ passes to the affine charts above it (Stacks 03DX). -/
 theorem ChartGlobalFunctionsEqualizer.of_hom (hqc₀ : IsQuasiCompact B S hS p₀.hom)
     (hqs₀ : IsQuasiSeparated B S hS p₀.hom) (hqc₁ : IsQuasiCompact B S hS p₁.hom)
     (hqs₁ : IsQuasiSeparated B S hS p₁.hom) {W W' : SmallEtale B S hS X'.obj}
-    (hW : IsAffine (chartScheme W)) (hW' : IsAffine (chartScheme W')) (f : W' ⟶ W)
+    (hW : AlgebraicGeometry.IsAffine (chartScheme W)) (hW' : AlgebraicGeometry.IsAffine (chartScheme W')) (f : W' ⟶ W)
     (h : ChartGlobalFunctionsEqualizer δ₀ δ₁ W) : ChartGlobalFunctionsEqualizer δ₀ δ₁ W' := by
   rw [chartGlobalFunctionsEqualizer_iff_bijective] at h ⊢
   have hE := AlgebraSheaf.isQuasicoherent_equalizerAlgebra (pushforwardAlgebraMap B S hS δ₀)
@@ -233,3 +235,4 @@ end Chart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -114,7 +114,7 @@ def exactPairingDualGradedObject (s : Finset ℤ)
       GradedObject.HasGoodTensorTensor₂₃ X₁ X₂ X₃ := hasGoodTensorTensor₂₃ R
   letI : ∀ X₁ X₂ X₃ X₄ : GradedObject ℤ (Mod R),
       GradedObject.HasTensor₄ObjExt X₁ X₂ X₃ X₄ := hasTensor₄ObjExt R
-  exact exactPairingOfDegreewiseOfIsZero (K.X : GradedObject ℤ (Mod R)) (dualGradedObject R K) s
+  exact CategoryTheory.GradedObject.Monoidal.exactPairingOfDegreewiseOfIsZero (K.X : GradedObject ℤ (Mod R)) (dualGradedObject R K) s
     (fun n => by
       rw [dualGradedObject_neg R K n]
       exact exactPairingDualSheafOfLocalSummand R.obj (isSheaf_ringSheaf R) (K.X n) (hK n))

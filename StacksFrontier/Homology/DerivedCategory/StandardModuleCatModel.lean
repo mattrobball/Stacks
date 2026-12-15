@@ -45,6 +45,7 @@ statements written against either spelling compose.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
@@ -75,3 +76,4 @@ abbrev ringRestrictScalars {R A : Type u} [CommRing R] [CommRing A] (f : R →+*
   (ModuleCat.restrictScalars f).mapDerivedCategory
 
 end StacksDraft
+end Stacks

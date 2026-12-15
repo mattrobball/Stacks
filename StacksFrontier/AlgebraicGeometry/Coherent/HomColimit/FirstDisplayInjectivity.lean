@@ -205,7 +205,7 @@ public theorem exists_pow_smul_mem_smulKill [F.IsQuasicoherent]
 /-- On an affine open `V` of a locally Noetherian scheme, with `G` coherent, `φ` annihilates all of
 `I(V)^(n+N) Γ(G, V)` for some `N`. -/
 public theorem exists_idealPowSections_le_smulKill [AlgebraicGeometry.IsLocallyNoetherian X]
-    [G.IsCoherent] [F.IsQuasicoherent] {φ : idealPowSmul I n G ⟶ F}
+    [(Root.SheafOfModules.IsCoherent G)] [F.IsQuasicoherent] {φ : idealPowSmul I n G ⟶ F}
     (hφ : homRestrict I (disjoint_supportCompl_support I) φ = 0) (V : X.affineOpens) :
     ∃ N : ℕ, idealPowSections I (n + N) G V ≤ smulKill φ V := by
   classical
@@ -278,12 +278,12 @@ public theorem app_idealPowSmulMap_eq_zero [G.IsQuasicoherent]
 /-- For `X` Noetherian, `G` coherent and `F` quasi-coherent, a morphism `φ : Iⁿ G ⟶ F` whose
 restriction to `U = X \ V(I)` vanishes already vanishes on `I^(n+N) G` for some `N`. -/
 public theorem exists_comp_eq_zero_of_homRestrict_eq_zero [AlgebraicGeometry.IsNoetherian X]
-    [G.IsCoherent] [F.IsQuasicoherent] {φ : idealPowSmul I n G ⟶ F}
+    [(Root.SheafOfModules.IsCoherent G)] [F.IsQuasicoherent] {φ : idealPowSmul I n G ⟶ F}
     (hφ : homRestrict I (disjoint_supportCompl_support I) φ = 0) :
     ∃ N : ℕ, (idealPowSmulMap I G (Nat.le_add_right n N) ≫ φ :
       idealPowSmul I (n + N) G ⟶ F) = 0 := by
   classical
-  have hGqc : G.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent G
+  have hGqc : G.IsQuasicoherent := isQuasicoherent_of_isCoherent G
   obtain ⟨s, hsfin, hcov⟩ :=
     isCompact_and_isOpen_iff_finite_and_eq_biUnion_affineOpens.mp
       (⟨isCompact_univ, isOpen_univ⟩ :
@@ -303,7 +303,7 @@ and a quasi-coherent `𝒪_X`-module `F`, the canonical map
 
 is injective. -/
 public theorem canonicalMapToHomRestrict_injective [AlgebraicGeometry.IsNoetherian X]
-    (I : X.IdealSheafData) (G F : X.Modules) [G.IsCoherent] [F.IsQuasicoherent] :
+    (I : X.IdealSheafData) (G F : X.Modules) [(Root.SheafOfModules.IsCoherent G)] [F.IsQuasicoherent] :
     Function.Injective (canonicalMapToHomRestrict I G F) := by
   have hforget : PreservesFilteredColimitsOfSize.{0, 0} (forget AddCommGrpCat.{u}) :=
     preservesSmallestFilteredColimits_of_preservesFilteredColimits _

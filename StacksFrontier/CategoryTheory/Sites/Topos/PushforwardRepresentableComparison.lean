@@ -51,9 +51,10 @@ universes are unconstrained, so that the small étale site — whose objects are
 * [Stacks Project, Tag 04I6](https://stacks.math.columbia.edu/tag/04I6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe w u₁ u₂
 
@@ -228,3 +229,4 @@ theorem pushforwardIsoSheafPushforwardContinuous_hom_app_hom_app
 end MorphismOfTopoi
 
 end
+end Stacks

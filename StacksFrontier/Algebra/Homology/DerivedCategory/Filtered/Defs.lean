@@ -160,30 +160,33 @@ boundedness is weaker than the source's.
 * [Stacks, Tag 03TA](https://stacks.math.columbia.edu/tag/03TA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 namespace Filtration
+open scoped _root_.CategoryTheory.Filtration
 
-variable {C : Type u} [Category.{v} C] {X : C} {I : Type*} [Category I]
+variable {C : Type u} [CategoryTheory.Category.{v} C] {X : C} {I : Type*} [CategoryTheory.Category I]
 
 /-- The filtration of `X` attached to a diagram `D` in `C` over `X` all of whose structure maps
 `η i : D i ⟶ X` are monomorphisms: the inverse construction to `Filtration.diagram` together with
 `Filtration.ι`. -/
-public def ofDiagram (D : I ⥤ C) (η : D ⟶ (Functor.const I).obj X) [∀ i, Mono (η.app i)] :
-    Filtration X I where
+public def ofDiagram (D : I ⥤ C) (η : D ⟶ (CategoryTheory.Functor.const I).obj X) [∀ i, CategoryTheory.Mono (η.app i)] :
+    CategoryTheory.Filtration X I where
   toMonoOver :=
-    { obj i := MonoOver.mk (η.app i)
-      map {i j} f := MonoOver.homMk (D.map f) (by simp)
+    { obj i := CategoryTheory.MonoOver.mk (η.app i)
+      map {i j} f := CategoryTheory.MonoOver.homMk (D.map f) (by simp)
       map_id _ := Subsingleton.elim _ _
       map_comp _ _ := Subsingleton.elim _ _ }
 
-variable (D : I ⥤ C) (η : D ⟶ (Functor.const I).obj X) [∀ i, Mono (η.app i)]
+variable (D : I ⥤ C) (η : D ⟶ (CategoryTheory.Functor.const I).obj X) [∀ i, CategoryTheory.Mono (η.app i)]
 
 /-- The underlying diagram of `Filtration.ofDiagram D η` is `D`. -/
 @[simp]
@@ -195,25 +198,25 @@ public lemma ofDiagram_ι : (ofDiagram D η).ι = η := rfl
 
 namespace IsFinite
 
-variable {F : Filtration X ℤᵒᵖ}
+variable {F : CategoryTheory.Filtration X ℤᵒᵖ}
 
 /-- A finite `ℤ`-indexed filtration exhausts the ambient object at some index: the inclusion
 `F^n X ⟶ X` is an isomorphism for some `n`. -/
-public lemma exists_isIso_ι (h : F.IsFinite) : ∃ n : ℤ, IsIso (F.ι.app (op n)) :=
+public lemma exists_isIso_ι (h : (IsFinite F)) : ∃ n : ℤ, CategoryTheory.IsIso (F.ι.app (op n)) :=
   let ⟨i, hi⟩ := h.exists_isIso
   ⟨i.unop, hi⟩
 
 /-- A finite `ℤ`-indexed filtration vanishes at some index: `F^m X` is a zero object for some
 `m`. -/
-public lemma exists_isZero_obj [HasZeroMorphisms C] (h : F.IsFinite) :
+public lemma exists_isZero_obj [HasZeroMorphisms C] (h : (IsFinite F)) :
     ∃ m : ℤ, IsZero (F.obj (op m)) :=
   let ⟨j, ⟨hj⟩⟩ := h.exists_isInitial
   ⟨j.unop, hj.isZero⟩
 
 /-- A `ℤ`-indexed filtration which exhausts the ambient object at some index and vanishes at some
 index is finite. -/
-public lemma of_exists [HasZeroMorphisms C] (h₁ : ∃ n : ℤ, IsIso (F.ι.app (op n)))
-    (h₂ : ∃ m : ℤ, IsZero (F.obj (op m))) : F.IsFinite where
+public lemma of_exists [HasZeroMorphisms C] (h₁ : ∃ n : ℤ, CategoryTheory.IsIso (F.ι.app (op n)))
+    (h₂ : ∃ m : ℤ, IsZero (F.obj (op m))) : (IsFinite F) where
   exists_isIso := let ⟨n, hn⟩ := h₁; ⟨op n, hn⟩
   exists_isInitial := let ⟨m, hm⟩ := h₂; ⟨op m, ⟨hm.isInitial⟩⟩
 
@@ -224,9 +227,9 @@ if in every degree `n` the filtration `F^p K^n` of `K^n` is finite: it exhausts 
 index, in the sense that `F^p K^n ⟶ K^n` is an isomorphism for some `p`, and vanishes at some
 index, in the sense that `F^q K^n` is a zero object for some `q`. This is strictly weaker than
 `Filtration.IsFinite`, which asks for one `p` and one `q` serving all degrees at once. -/
-public abbrev IsDegreewiseFinite {A : Type*} [Category A] [HasZeroMorphisms A] {ι : Type*}
-    {c : ComplexShape ι} {K : HomologicalComplex A c} (F : Filtration K ℤᵒᵖ) : Prop :=
-  ∀ n : ι, ∃ p q : ℤ, IsIso ((F.ι.app (op p)).f n) ∧ IsZero ((F.obj (op q)).X n)
+public abbrev IsDegreewiseFinite {A : Type*} [CategoryTheory.Category A] [HasZeroMorphisms A] {ι : Type*}
+    {c : ComplexShape ι} {K : HomologicalComplex A c} (F : CategoryTheory.Filtration K ℤᵒᵖ) : Prop :=
+  ∀ n : ι, ∃ p q : ℤ, CategoryTheory.IsIso ((F.ι.app (op p)).f n) ∧ IsZero ((F.obj (op q)).X n)
 
 end Filtration
 
@@ -234,25 +237,26 @@ end Filtration
 category `Fil(C) = FilteredObject C ℤᵒᵖ` of filtered objects `(X, F)` on those whose filtration
 `F` is finite. -/
 @[stacks 05RY, ega "0 11.1.3"]
-public abbrev FiniteFilteredObject (C : Type u) [Category.{v} C] :=
-  ObjectProperty.FullSubcategory fun F : FilteredObject C ℤᵒᵖ => F.filtration.IsFinite
+public abbrev FiniteFilteredObject (C : Type u) [CategoryTheory.Category.{v} C] :=
+  CategoryTheory.ObjectProperty.FullSubcategory fun F : CategoryTheory.FilteredObject C ℤᵒᵖ => (CategoryTheory.Filtration.IsFinite F.filtration)
 
 /-- An object `I` of `Fil^f(C)` is *filtered injective* if each graded piece
 `gr^p(I) = F^p I / F^{p + 1} I` is an injective object of `C`. As a property of a filtered object
 of `C`, it records that `I` lies in `Fil^f(C)`, i.e. that its filtration is finite. -/
 @[stacks 015P]
-public structure FilteredObject.IsFilteredInjective {C : Type u} [Category.{v} C]
-    [HasZeroMorphisms C] [HasCokernels C] (I : FilteredObject C ℤᵒᵖ) : Prop where
+public structure FilteredObject.IsFilteredInjective {C : Type u} [CategoryTheory.Category.{v} C]
+    [HasZeroMorphisms C] [HasCokernels C] (I : CategoryTheory.FilteredObject C ℤᵒᵖ) : Prop where
   /-- The filtration of `I` is finite, i.e. `I` is an object of `Fil^f(C)`. -/
-  isFinite : I.filtration.IsFinite
+  isFinite : (CategoryTheory.Filtration.IsFinite I.filtration)
   /-- Every graded piece `gr^p(I)` is an injective object. -/
-  injective_gr (p : ℤ) : Injective ((FilteredObject.gr p).obj I)
+  injective_gr (p : ℤ) : CategoryTheory.Injective ((FilteredObject.gr p).obj I)
 
 end CategoryTheory
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
-open CategoryTheory Limits Opposite
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 variable (A : Type u) [Category.{v} A] [Abelian A]
 
@@ -302,7 +306,7 @@ public noncomputable def evalGradedPieceIso (M : FilteredObject (CochainComplex 
 degree `n`. -/
 public theorem isFilteredInjective_evalFil_iff
     (K : FilteredObject (CochainComplex A ℤ) ℤᵒᵖ) (n : ℤ) :
-    (evalFil K n).IsFilteredInjective ↔
+    (CategoryTheory.FilteredObject.IsFilteredInjective (evalFil K n)) ↔
       (∃ p q : ℤ, IsIso ((K.filtration.ι.app (op p)).f n) ∧
         IsZero ((K.filtration.obj (op q)).X n)) ∧
       ∀ p : ℤ, Injective (((FilteredObject.gr p).obj K).X n) := by
@@ -385,3 +389,4 @@ public def filteredBounded : ObjectProperty (FilteredObject (CochainComplex A �
 end CochainComplex
 
 end
+end Stacks

@@ -41,29 +41,29 @@ universe u
 
 namespace AlgebraicGeometry.RingedSite
 
-attribute [local instance] hasFiniteBiproducts_sheafOfModules
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasFiniteBiproducts_sheafOfModules
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- **A finite free summand satisfies the Stacks 08FL termwise condition.** A module which is a
 retract of `unitPower X r` is a direct summand of the finite free module
 `SheafOfModules.free (ULift (Fin r))`. -/
-theorem IsFiniteFreeSummand.isDirectSummandOfFiniteFree
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.IsFiniteFreeSummand.isDirectSummandOfFiniteFree
     {M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
-    (hM : IsFiniteFreeSummand X M) :
-    _root_.IsDirectSummandOfFiniteFree (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M := by
-  obtain ⟨r, ⟨ρ⟩⟩ := (isFiniteFreeSummand_iff_retract_biproduct X M).1 hM
-  exact InvertibleDerived.isDirectSummandOfFiniteFree_of_retract_biproduct
+    (hM : Stacks.AlgebraicGeometry.RingedSite.IsFiniteFreeSummand X M) :
+    Stacks.IsDirectSummandOfFiniteFree (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M := by
+  obtain ⟨r, ⟨ρ⟩⟩ := (Stacks.AlgebraicGeometry.RingedSite.isFiniteFreeSummand_iff_retract_biproduct X M).1 hM
+  exact Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.isDirectSummandOfFiniteFree_of_retract_biproduct
     (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ρ
 
 /-- **A finite free summand is of finite presentation.** -/
-theorem IsFiniteFreeSummand.isFinitePresentation
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.IsFiniteFreeSummand.isFinitePresentation
     [∀ T : X.C, HasSheafify (X.J.over T) AddCommGrpCat.{u}]
     [∀ T : X.C, (X.J.over T).WEqualsLocallyBijective AddCommGrpCat.{u}]
     {M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
-    (hM : IsFiniteFreeSummand X M) :
+    (hM : Stacks.AlgebraicGeometry.RingedSite.IsFiniteFreeSummand X M) :
     M.IsFinitePresentation :=
   Stacks.SheafOfModules.isFinitePresentation_of_isDirectSummandOfFiniteFree
     (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M (hM.isDirectSummandOfFiniteFree X)
@@ -85,9 +85,9 @@ variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
 `F_x →ₗ G_x`. -/
 @[ega "0 5.2.6" "special case"]
 def internalHomSheafStalkEquivOfIsFiniteFreeSummand
-    (hF : _root_.AlgebraicGeometry.RingedSite.IsFiniteFreeSummand (ringedSite Rc) F) (x : X) :
+    (hF : AlgebraicGeometry.RingedSite.IsFiniteFreeSummand (ringedSite Rc) F) (x : X) :
     SheafHomStalk.modStalk
-        (_root_.AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) F G) x
+        (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) F G) x
         ≃ₗ[SheafHomStalk.ringStalk Rc x]
       (SheafHomStalk.modStalk F x →ₗ[SheafHomStalk.ringStalk Rc x]
         SheafHomStalk.modStalk G x) :=

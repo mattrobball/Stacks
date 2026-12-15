@@ -57,6 +57,7 @@ and it avoids the derived direct image along `U ⟶ W`.
 * [Stacks Project, Tag 0A9A](https://stacks.math.columbia.edu/tag/0A9A)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_etaleModuleLowerShriek
@@ -68,7 +69,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated ZeroObject
 
 universe u
 
@@ -95,8 +96,9 @@ theorem forall_hom_shift_eq_zero_iff (P E : C) :
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] HasDerivedCategory.standard smallEtaleRingedSite_hasSheafify
   smallEtaleRingedSite_wEqualsLocallyBijective smallEtaleRingedSite_hasSheafify_over
@@ -220,7 +222,7 @@ theorem exists_lowerShriek_orthogonal {V W : AlgebraicSpaces B S hS} (j : V ⟶ 
     fun E hEq hEs hEK => ⟨derivedQuasicoherent_etaleModulePullback B S hS j hj E hEq,
       cohomologySupportedOn_etaleModulePullback B S hS j hj T E hEs, ?_⟩⟩
   let RV := (etaleModulePullback.{u, u} B S hS j hj).mapDerivedCategory
-  let adjf := (etaleModuleLowerShriekAdjunction B S hS j hj).mapDerivedCategory
+  let adjf := (CategoryTheory.Adjunction.mapDerivedCategory (etaleModuleLowerShriekAdjunction B S hS j hj))
   have hKV : ∀ (m : ℤ) (g : K ⟶ RV.obj (E⟦m⟧)), g = 0 := fun m g => by
     rw [← (adjf.homEquiv _ _).apply_symm_apply g, hEK m ((adjf.homEquiv _ _).symm g),
       Adjunction.homEquiv_unit, Functor.map_zero, comp_zero]
@@ -436,3 +438,4 @@ theorem exists_isPerfect_generator_of_supported (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

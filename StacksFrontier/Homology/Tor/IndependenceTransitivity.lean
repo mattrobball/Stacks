@@ -20,15 +20,17 @@ of `A` and `B ⊗_R C` over `B` gives Tor independence of `A` and `C` over `R`.
   of `B`, `C` over `R` and of `A`, `B ⊗_R C` over `B` gives Tor independence of `A`, `C` over `R`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 
 open scoped TensorProduct ChangeOfRings
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 variable {R B A C : Type u} [CommRing R] [CommRing B] [CommRing A] [CommRing C]
   [Algebra R B] [Algebra B A] [Algebra R A] [IsScalarTower R B A] [Algebra R C]
@@ -165,3 +167,4 @@ theorem torIndependent_of_torIndependent_tensorProduct (h₁ : TorIndependent R 
 end RingTheory.TorIndependence
 
 end
+end Stacks

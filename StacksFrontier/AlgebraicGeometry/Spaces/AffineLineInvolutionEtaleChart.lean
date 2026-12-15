@@ -58,26 +58,28 @@ relation needs no such hypothesis, and is stated without one.
 * [Stacks Project, Tag 0265](https://stacks.math.columbia.edu/tag/0265)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.AffineLineInvolution
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k]
 
 /-- The relation scheme of Stacks 02Z1 is affine: it is the coproduct of the affine line and of
 its puncture, both affine, and binary coproducts in `CategoryTheory.Over S` are created by the
 forgetful functor to schemes. -/
-instance isAffine_relationScheme : IsAffine (relationScheme k).left :=
-  have _h1 : IsAffine ((Over.forget (Spec (.of k))).obj (affineLine k)) :=
+instance isAffine_relationScheme : AlgebraicGeometry.IsAffine (relationScheme k).left :=
+  have _h1 : AlgebraicGeometry.IsAffine ((Over.forget (AlgebraicGeometry.Spec (.of k))).obj (affineLine k)) :=
     isAffine_affineLine k
-  have _h2 : IsAffine ((Over.forget (Spec (.of k))).obj (puncturedAffineLine k)) :=
+  have _h2 : AlgebraicGeometry.IsAffine ((Over.forget (AlgebraicGeometry.Spec (.of k))).obj (puncturedAffineLine k)) :=
     isAffine_puncturedAffineLine k
-  IsAffine.of_isIso
-    (PreservesColimitPair.iso (Over.forget (Spec (.of k)))
+  AlgebraicGeometry.IsAffine.of_isIso
+    (PreservesColimitPair.iso (Over.forget (AlgebraicGeometry.Spec (.of k)))
       (affineLine k) (puncturedAffineLine k)).inv
 
 /-- The self-product of the affine line over the ground field is affine: the binary product in
@@ -85,12 +87,12 @@ instance isAffine_relationScheme : IsAffine (relationScheme k).left :=
 `CategoryTheory.Over.prodLeftIsoPullback`, and the structure morphism of the affine line is an
 affine morphism. -/
 instance isAffine_prod_affineLine :
-    IsAffine ((affineLine k ⨯ affineLine k : Over (Spec (.of k))).left) :=
-  have _h : IsAffineHom (affineLine k).hom := inferInstance
-  IsAffine.of_isIso (Over.prodLeftIsoPullback (affineLine k) (affineLine k)).hom
+    AlgebraicGeometry.IsAffine ((affineLine k ⨯ affineLine k : Over (AlgebraicGeometry.Spec (.of k))).left) :=
+  have _h : AlgebraicGeometry.IsAffineHom (affineLine k).hom := inferInstance
+  AlgebraicGeometry.IsAffine.of_isIso (Over.prodLeftIsoPullback (affineLine k) (affineLine k)).hom
 
-variable (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
-    [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)]
+variable (B : BigFppfSite.{u}) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)]
 
 /-- **Stacks 02Z1 with no descent hypothesis.** Away from characteristic two the quotient of the
 affine line by the punctured graph of negation is an algebraic space over the ground field.
@@ -100,15 +102,15 @@ instances of `AlgebraicGeometry.Space.IsEffectiveDescentAlongCoveringSieve` disc
 possible because the relation is affine, being a morphism between affine schemes
 (`AlgebraicGeometry.isAffineHom_of_isAffine`). -/
 theorem isAlgebraicSpace_involutionQuotient_of_isAffineHom (hchar : (2 : k) ≠ 0) :
-    IsAlgebraicSpace B (Spec (.of k)) hk (involutionQuotient k B hk).obj :=
+    IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk (involutionQuotient k B hk).obj :=
   have : NeZero (2 : k) := ⟨hchar⟩
   have _hrel : Stacks.Groupoids.IsEtaleEquivalenceRelation
       (R := relationScheme k)
       (U := (Over.post B.inclusion).obj (affineLineChart k B hk))
       (involutionRelation k) := isEtaleEquivalenceRelation k
-  Space.isAlgebraicSpace_quotientSheaf_of_isAffineHom B (Spec (.of k)) hk
+  Space.isAlgebraicSpace_quotientSheaf_of_isAffineHom B (AlgebraicGeometry.Spec (.of k)) hk
     (affineLineChart k B hk) (involutionRelation k)
-    (inferInstanceAs (IsAffineHom (involutionRelation k).left))
+    (inferInstanceAs (AlgebraicGeometry.IsAffineHom (involutionRelation k).left))
 
 /-- **Stacks 05Z6, the étale presentation, surjectivity half.** The chart `𝐀¹_k ⟶ X` of the
 quotient of the affine line by the punctured graph of negation is surjective: it is
@@ -118,18 +120,18 @@ This is the surjectivity conclusion of Stacks 0265 for this example, with the ef
 hypothesis discharged by affineness of the relation. -/
 theorem presheafSurjective_quotientChart (hchar : (2 : k) ≠ 0) :
     (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (Spec (.of k)) hk)).presheaf (quotientChart k B hk) :=
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk)).presheaf (quotientChart k B hk) :=
   have : NeZero (2 : k) := ⟨hchar⟩
   have _hrel : Stacks.Groupoids.IsEtaleEquivalenceRelation
       (R := relationScheme k)
       (U := (Over.post B.inclusion).obj (affineLineChart k B hk))
       (involutionRelation k) := isEtaleEquivalenceRelation k
-  Space.presheaf_surjective_quotientChart_of_relativelyRepresentable_diag B (Spec (.of k)) hk
+  Space.presheaf_surjective_quotientChart_of_relativelyRepresentable_diag B (AlgebraicGeometry.Spec (.of k)) hk
     (affineLineChart k B hk) (involutionRelation k)
-    (Space.relativelyRepresentable_diag_quotientSheaf_of_isAffineHom B (Spec (.of k)) hk
+    (Space.relativelyRepresentable_diag_quotientSheaf_of_isAffineHom B (AlgebraicGeometry.Spec (.of k)) hk
       (affineLineChart k B hk) (involutionRelation k)
-      (inferInstanceAs (IsAffineHom (involutionRelation k).left)))
+      (inferInstanceAs (AlgebraicGeometry.IsAffineHom (involutionRelation k).left)))
 
 /-- **Stacks 05Z6, the étale presentation, étaleness half.** The chart `𝐀¹_k ⟶ X` of the quotient
 of the affine line by the punctured graph of negation is étale: it is representable, and every
@@ -141,19 +143,20 @@ the étaleness conclusion of Stacks 0265 for this example, with the effective-de
 discharged by affineness of the relation. -/
 theorem presheafEtale_quotientChart (hchar : (2 : k) ≠ 0) :
     (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (Spec (.of k)) hk)).presheaf (quotientChart k B hk) :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk)).presheaf (quotientChart k B hk) :=
   have : NeZero (2 : k) := ⟨hchar⟩
   have _hrel : Stacks.Groupoids.IsEtaleEquivalenceRelation
       (R := relationScheme k)
       (U := (Over.post B.inclusion).obj (affineLineChart k B hk))
       (involutionRelation k) := isEtaleEquivalenceRelation k
-  Space.presheaf_etale_quotientChart_of_relativelyRepresentable_diag B (Spec (.of k)) hk
+  Space.presheaf_etale_quotientChart_of_relativelyRepresentable_diag B (AlgebraicGeometry.Spec (.of k)) hk
     (affineLineChart k B hk) (involutionRelation k)
-    (Space.relativelyRepresentable_diag_quotientSheaf_of_isAffineHom B (Spec (.of k)) hk
+    (Space.relativelyRepresentable_diag_quotientSheaf_of_isAffineHom B (AlgebraicGeometry.Spec (.of k)) hk
       (affineLineChart k B hk) (involutionRelation k)
-      (inferInstanceAs (IsAffineHom (involutionRelation k).left)))
+      (inferInstanceAs (AlgebraicGeometry.IsAffineHom (involutionRelation k).left)))
 
 end AlgebraicGeometry.AffineLineInvolution
 
 end
+end Stacks

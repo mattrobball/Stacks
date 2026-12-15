@@ -14,10 +14,11 @@ A tower of finite free representatives, its limit over the limit ring, and the p
   its canonical derived base-change maps.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory Limits Opposite
+open scoped _root_.TensorProduct
 
 namespace StacksDraft.DerivedInverseLimit
 
@@ -49,7 +50,7 @@ private structure FiniteFreeRepresentative
 private lemma exists_finiteFree_tower
     (R : ℕ → Type u) [∀ n, CommRing (R n)] (f : ∀ n, R (n + 1) →+* R n)
     (hf : ∀ n, Function.Surjective (f n))
-    (hI : ∀ n, (RingHom.ker (f n)).IsLocallyNilpotent)
+    (hI : ∀ n, (Ideal.IsLocallyNilpotent (RingHom.ker (f n))))
     (K : ∀ n, DerivedCategory (ModuleCat.{max u v} (R n)))
     (hK : ∀ n, PseudoCoherence.IsPseudoCoherent (K n))
     (φ : ∀ n, K (n + 1) ⟶ (ModuleCat.restrictScalars (f n)).mapDerivedCategory.obj (K n))
@@ -176,7 +177,7 @@ set_option backward.isDefEq.respectTransparency false in
 private lemma finiteFree_limit_and_baseChange
     (A : ℕᵒᵖ ⥤ CommRingCat.{u}) (c : Cone A) (hc : IsLimit c)
     (hf : ∀ n : ℕ, Function.Surjective (A.map (homOfLE (Nat.le_succ n)).op).hom)
-    (hI : ∀ n : ℕ, (RingHom.ker (A.map (homOfLE (Nat.le_succ n)).op).hom).IsLocallyNilpotent)
+    (hI : ∀ n : ℕ, (Ideal.IsLocallyNilpotent (RingHom.ker (A.map (homOfLE (Nat.le_succ n)).op).hom)))
     (P : ∀ n : ℕ, CochainComplex (ModuleCat.{max u v} (A.obj (op n))) ℤ)
     (b : ℤ) (hb : ∀ n, (P n).IsStrictlyLE b)
     (hP : ∀ n i, Module.Finite (A.obj (op n)) ((P n).X i) ∧
@@ -414,7 +415,7 @@ public theorem derivedLimit_isPseudoCoherent_and_baseChange_iso
     (hSurjective : ∀ n : ℕ,
       Function.Surjective (A.map (homOfLE (Nat.le_succ n)).op).hom)
     (hLocallyNilpotent : ∀ n : ℕ,
-      (RingHom.ker (A.map (homOfLE (Nat.le_succ n)).op).hom).IsLocallyNilpotent)
+      (Ideal.IsLocallyNilpotent (RingHom.ker (A.map (homOfLE (Nat.le_succ n)).op).hom)))
     (hPseudoCoherent : (∀ n : ℕ, PseudoCoherence.IsPseudoCoherent (Kₙ n)) ∨
       ∃ n₀ : ℕ, PseudoCoherence.IsPseudoCoherent (Kₙ n₀) ∧
         ∀ n : ℕ, n₀ ≤ n →
@@ -487,3 +488,4 @@ public theorem derivedLimit_isPseudoCoherent_and_baseChange_iso
 end StacksDraft.DerivedInverseLimit
 
 end
+end Stacks

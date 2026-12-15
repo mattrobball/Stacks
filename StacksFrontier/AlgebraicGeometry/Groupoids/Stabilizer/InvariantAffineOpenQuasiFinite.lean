@@ -30,28 +30,30 @@ neighbourhood.
 * [Stacks Project, Tag 03JE](https://stacks.math.columbia.edu/tag/03JE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Stacks.Groupoids Stacks.Morphisms
+open _root_.CategoryTheory _root_.TopologicalSpace Stacks.Groupoids Stacks.Morphisms
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidScheme
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (G : GroupoidScheme S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
   [IsFiniteLocallyFree G.source.left] [IsFiniteLocallyFree G.target.left]
 
 /-- **Invariant affine neighbourhoods for a groupoid quasi-finite over an affine scheme.** If the
 object scheme of a finite locally free groupoid scheme has a separated, locally quasi-finite,
 locally of finite type morphism to an affine scheme, then every point of it has an invariant
 affine open neighbourhood. -/
-theorem exists_isInvariantOpen_isAffineOpen_mem_of_quasiFinite {T : Scheme.{u}} [IsAffine T]
-    (π : G.objects.left ⟶ T) [IsSeparated π] [LocallyQuasiFinite π] [LocallyOfFiniteType π]
+theorem exists_isInvariantOpen_isAffineOpen_mem_of_quasiFinite {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
+    (π : G.objects.left ⟶ T) [AlgebraicGeometry.IsSeparated π] [AlgebraicGeometry.LocallyQuasiFinite π] [AlgebraicGeometry.LocallyOfFiniteType π]
     (u : G.objects.left) :
-    ∃ V : G.objects.left.Opens, IsInvariantOpen G V ∧ IsAffineOpen V ∧ u ∈ V := by
+    ∃ V : G.objects.left.Opens, IsInvariantOpen G V ∧ AlgebraicGeometry.IsAffineOpen V ∧ u ∈ V := by
   obtain ⟨hsfin, -, -⟩ := (isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation
     G.source.left).mp inferInstance
-  have hs : IsFinite G.source.left := hsfin
+  have hs : AlgebraicGeometry.IsFinite G.source.left := hsfin
   have hfin : (G.target.left.base '' (G.source.left.base ⁻¹' {u})).Finite :=
     (G.source.left.finite_preimage_singleton u).image _
   obtain ⟨W, hW, hTW⟩ := exists_isAffineOpen_containing_finite_of_locallyQuasiFinite π hfin
@@ -60,9 +62,9 @@ theorem exists_isInvariantOpen_isAffineOpen_mem_of_quasiFinite {T : Scheme.{u}} 
 /-- **Invariant affine neighbourhoods for a groupoid separated and étale over an affine scheme.**
 The case of `exists_isInvariantOpen_isAffineOpen_mem_of_quasiFinite` for an étale morphism,
 which is locally quasi-finite and locally of finite type. -/
-theorem exists_isInvariantOpen_isAffineOpen_mem_of_etale {T : Scheme.{u}} [IsAffine T]
-    (π : G.objects.left ⟶ T) [IsSeparated π] [Etale π] (u : G.objects.left) :
-    ∃ V : G.objects.left.Opens, IsInvariantOpen G V ∧ IsAffineOpen V ∧ u ∈ V := by
+theorem exists_isInvariantOpen_isAffineOpen_mem_of_etale {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
+    (π : G.objects.left ⟶ T) [AlgebraicGeometry.IsSeparated π] [AlgebraicGeometry.Etale π] (u : G.objects.left) :
+    ∃ V : G.objects.left.Opens, IsInvariantOpen G V ∧ AlgebraicGeometry.IsAffineOpen V ∧ u ∈ V := by
   obtain ⟨h1, h2⟩ := locallyQuasiFinite_of_etale π
   exact exists_isInvariantOpen_isAffineOpen_mem_of_quasiFinite G π u
 
@@ -76,3 +78,4 @@ theorem source_preimage_eq_target_preimage_of_isInvariantOpen (V : G.objects.lef
 end AlgebraicGeometry.GroupoidScheme
 
 end
+end Stacks

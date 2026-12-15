@@ -31,13 +31,15 @@ Both results take one further result as a hypothesis: `h0EYD`, the tame half of
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Algebraization (IsInfinitesimalSectionsComplete
   CompletionFullyFaithfulOnFiniteLocallyFree)
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0EYJ, for quasi-compact `f`.** The statement of
 `exists_finiteEtaleGaloisCover_extending_genericFiber_of_isNoetherian` under the further
@@ -47,13 +49,13 @@ theorem exists_finiteEtaleGaloisCover_extending_genericFiber_of_isNoetherian_of_
       Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne S.U.ι S.f →
       Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne (pullback.fst S.g S.U.ι)
         S.pulledBackCover) :
-    ∀ {S X : Scheme.{u}} (f : X ⟶ S) [IsNoetherian S] [IsIntegral S] [IsNormal S]
-      [QuasiCompact f] [Smooth f] [GeometricallyConnected f]
+    ∀ {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsIntegral S] [IsNormal S]
+      [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f]
       (σ : S ⟶ X) (hσ : σ ≫ f = 𝟙 S)
       (G : Type v) [Group G] [Finite G]
       (_hG : ∀ s : S, IsUnit (Nat.card G : S.residueField s))
       (Z : FiniteEtaleGaloisCover (f.fiber (genericPoint S)) G)
-      (z : Spec (S.residueField (genericPoint S)) ⟶ Z.obj.left)
+      (z : AlgebraicGeometry.Spec (S.residueField (genericPoint S)) ⟶ Z.obj.left)
       (_hz : z ≫ Z.obj.hom = genericFiberSection f σ hσ),
       ∃ (Y : FiniteEtaleGaloisCover X G)
         (e : (finiteEtaleBaseChange (f.fiberι (genericPoint S))).obj Y.obj ≅ Z.obj),
@@ -77,13 +79,13 @@ theorem exists_finiteEtaleGaloisCover_extending_genericFiber_of_isNoetherian
       Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne S.U.ι S.f →
       Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne (pullback.fst S.g S.U.ι)
         S.pulledBackCover) :
-    ∀ {S X : Scheme.{u}} (f : X ⟶ S) [IsNoetherian S] [IsIntegral S] [IsNormal S]
-      [Smooth f] [GeometricallyConnected f]
+    ∀ {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsIntegral S] [IsNormal S]
+      [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f]
       (σ : S ⟶ X) (hσ : σ ≫ f = 𝟙 S)
       (G : Type v) [Group G] [Finite G]
       (_hG : ∀ s : S, IsUnit (Nat.card G : S.residueField s))
       (Z : FiniteEtaleGaloisCover (f.fiber (genericPoint S)) G)
-      (z : Spec (S.residueField (genericPoint S)) ⟶ Z.obj.left)
+      (z : AlgebraicGeometry.Spec (S.residueField (genericPoint S)) ⟶ Z.obj.left)
       (_hz : z ≫ Z.obj.hom = genericFiberSection f σ hσ),
       ∃ (Y : FiniteEtaleGaloisCover X G)
         (e : (finiteEtaleBaseChange (f.fiberι (genericPoint S))).obj Y.obj ≅ Z.obj),
@@ -94,3 +96,4 @@ theorem exists_finiteEtaleGaloisCover_extending_genericFiber_of_isNoetherian
       h0EYD)
 
 end AlgebraicGeometry
+end Stacks

@@ -72,7 +72,7 @@ finite-free representative, and the concrete presentation of their homology, are
 * [Stacks Project, Tag 0A06](https://stacks.math.columbia.edu/tag/0A06)
 -/
 
-open CategoryTheory CategoryTheory.Limits Opposite InverseSequence
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.InverseSequence
 
 universe u
 
@@ -84,7 +84,7 @@ variable {D : Type*} [Category D]
 
 /-- The transition maps of the index shift `n ↦ n + 1` of an inverse system are the transition
 maps of the system itself, between the shifted indices. -/
-theorem tr_successorOp (X : ℕᵒᵖ ⥤ D) {n m : ℕ} (h : n ≤ m) :
+theorem _root_.Stacks.InverseSequence.ProIso.tr_successorOp (X : ℕᵒᵖ ⥤ D) {n m : ℕ} (h : n ≤ m) :
     tr (successorOp ⋙ X) h = tr X (Nat.add_le_add_right h 1) := by
   change X.map (successorOp.map (homOfLE h).op) = X.map (homOfLE _).op
   exact congrArg X.map (Subsingleton.elim _ _)
@@ -92,7 +92,7 @@ theorem tr_successorOp (X : ℕᵒᵖ ⥤ D) {n m : ℕ} (h : n ≤ m) :
 /-- **A pro-isomorphism may be reindexed by the shift `n ↦ n + 1`.** Both systems are
 reindexed along the same cofinal shift, so the reindexed comparison maps are the original ones
 composed with one transition map. -/
-def reindexSuccessorOp {X Y : ℕᵒᵖ ⥤ D} (a : ProIso X Y) :
+def _root_.Stacks.InverseSequence.ProIso.reindexSuccessorOp {X Y : ℕᵒᵖ ⥤ D} (a : ProIso X Y) :
     ProIso (successorOp ⋙ X) (successorOp ⋙ Y) where
   α m := a.α (m + 1)
   β m := a.β (m + 1)
@@ -103,16 +103,16 @@ def reindexSuccessorOp {X Y : ℕᵒᵖ ⥤ D} (a : ProIso X Y) :
   φ m := tr X (Nat.le_succ (a.α (m + 1))) ≫ a.φ (m + 1)
   ψ m := tr Y (Nat.le_succ (a.β (m + 1))) ≫ a.ψ (m + 1)
   φnat {m m'} h := by
-    rw [tr_successorOp, tr_successorOp]
+    rw [Stacks.InverseSequence.ProIso.tr_successorOp, Stacks.InverseSequence.ProIso.tr_successorOp]
     calc tr X (Nat.add_le_add_right (a.αmono (Nat.add_le_add_right h 1)) 1) ≫
           tr X (Nat.le_succ (a.α (m + 1))) ≫ a.φ (m + 1)
         = tr X ((Nat.le_succ (a.α (m + 1))).trans
             (Nat.add_le_add_right (a.αmono (Nat.add_le_add_right h 1)) 1)) ≫
             a.φ (m + 1) := by
-          rw [← Category.assoc, tr_trans]
+          rw [← Category.assoc, Stacks.InverseSequence.ProIso.tr_trans]
       _ = (tr X (Nat.le_succ (a.α (m' + 1))) ≫
             tr X (a.αmono (Nat.add_le_add_right h 1))) ≫ a.φ (m + 1) := by
-          rw [tr_trans]
+          rw [Stacks.InverseSequence.ProIso.tr_trans]
       _ = tr X (Nat.le_succ (a.α (m' + 1))) ≫
             tr X (a.αmono (Nat.add_le_add_right h 1)) ≫ a.φ (m + 1) := Category.assoc _ _ _
       _ = tr X (Nat.le_succ (a.α (m' + 1))) ≫
@@ -120,16 +120,16 @@ def reindexSuccessorOp {X Y : ℕᵒᵖ ⥤ D} (a : ProIso X Y) :
           rw [a.φnat (Nat.add_le_add_right h 1)]
       _ = _ := (Category.assoc _ _ _).symm
   ψnat {m m'} h := by
-    rw [tr_successorOp, tr_successorOp]
+    rw [Stacks.InverseSequence.ProIso.tr_successorOp, Stacks.InverseSequence.ProIso.tr_successorOp]
     calc tr Y (Nat.add_le_add_right (a.βmono (Nat.add_le_add_right h 1)) 1) ≫
           tr Y (Nat.le_succ (a.β (m + 1))) ≫ a.ψ (m + 1)
         = tr Y ((Nat.le_succ (a.β (m + 1))).trans
             (Nat.add_le_add_right (a.βmono (Nat.add_le_add_right h 1)) 1)) ≫
             a.ψ (m + 1) := by
-          rw [← Category.assoc, tr_trans]
+          rw [← Category.assoc, Stacks.InverseSequence.ProIso.tr_trans]
       _ = (tr Y (Nat.le_succ (a.β (m' + 1))) ≫
             tr Y (a.βmono (Nat.add_le_add_right h 1))) ≫ a.ψ (m + 1) := by
-          rw [tr_trans]
+          rw [Stacks.InverseSequence.ProIso.tr_trans]
       _ = tr Y (Nat.le_succ (a.β (m' + 1))) ≫
             tr Y (a.βmono (Nat.add_le_add_right h 1)) ≫ a.ψ (m + 1) := Category.assoc _ _ _
       _ = tr Y (Nat.le_succ (a.β (m' + 1))) ≫
@@ -137,7 +137,7 @@ def reindexSuccessorOp {X Y : ℕᵒᵖ ⥤ D} (a : ProIso X Y) :
           rw [a.ψnat (Nat.add_le_add_right h 1)]
       _ = _ := (Category.assoc _ _ _).symm
   ψφ m := by
-    rw [tr_successorOp]
+    rw [Stacks.InverseSequence.ProIso.tr_successorOp]
     calc (tr X (Nat.le_succ (a.α (a.β (m + 1) + 1))) ≫ a.φ (a.β (m + 1) + 1)) ≫
           tr Y (Nat.le_succ (a.β (m + 1))) ≫ a.ψ (m + 1)
         = tr X (Nat.le_succ (a.α (a.β (m + 1) + 1))) ≫
@@ -153,10 +153,10 @@ def reindexSuccessorOp {X Y : ℕᵒᵖ ⥤ D} (a : ProIso X Y) :
       _ = tr X ((a.αmono (Nat.le_succ (a.β (m + 1)))).trans
             (Nat.le_succ (a.α (a.β (m + 1) + 1)))) ≫
               tr X ((a.βle (m + 1)).trans (a.αle (a.β (m + 1)))) := by
-          rw [tr_trans, a.ψφ (m + 1)]
-      _ = _ := tr_trans _ _ _
+          rw [Stacks.InverseSequence.ProIso.tr_trans, a.ψφ (m + 1)]
+      _ = _ := Stacks.InverseSequence.ProIso.tr_trans _ _ _
   φψ m := by
-    rw [tr_successorOp]
+    rw [Stacks.InverseSequence.ProIso.tr_successorOp]
     calc (tr Y (Nat.le_succ (a.β (a.α (m + 1) + 1))) ≫ a.ψ (a.α (m + 1) + 1)) ≫
           tr X (Nat.le_succ (a.α (m + 1))) ≫ a.φ (m + 1)
         = tr Y (Nat.le_succ (a.β (a.α (m + 1) + 1))) ≫
@@ -172,8 +172,8 @@ def reindexSuccessorOp {X Y : ℕᵒᵖ ⥤ D} (a : ProIso X Y) :
       _ = tr Y ((a.βmono (Nat.le_succ (a.α (m + 1)))).trans
             (Nat.le_succ (a.β (a.α (m + 1) + 1)))) ≫
               tr Y ((a.αle (m + 1)).trans (a.βle (a.α (m + 1)))) := by
-          rw [tr_trans, a.φψ (m + 1)]
-      _ = _ := tr_trans _ _ _
+          rw [Stacks.InverseSequence.ProIso.tr_trans, a.φψ (m + 1)]
+      _ = _ := Stacks.InverseSequence.ProIso.tr_trans _ _ _
 
 end InverseSequence.ProIso
 
@@ -333,7 +333,7 @@ theorem nonempty_proIso_derivedReductionHomology_adicQuotientSystem
   have : ∀ n, Module.Flat A (P.X n) := fun n => by
     have : Module.Free A (P.X n) := (hP.finiteFree n).2
     infer_instance
-  have hflat : P.KFlat := CochainComplex.KFlat.kFlat_of_flat P b
+  have hflat : (Stacks.CochainComplex.KFlat P) := CochainComplex.KFlat.kFlat_of_flat P b
   -- The tower of derived reductions of `K` is the tower of degreewise reductions of `P`,
   -- and its homology is the concrete homology of those reductions.
   let g : (NoetherianAdicCompletion.idealPowerQuotientSystem I ⋙ T.tensor.obj K) ⋙

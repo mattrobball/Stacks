@@ -71,15 +71,17 @@ the presented 1-morphism, is
 * [Stacks Project, Tag 06PJ](https://stacks.math.columbia.edu/tag/06PJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u t
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {A : AlgebraicSpaces C S hS}
 
 /-- The equivalence from the universe-raised category of elements of the algebraic space an
@@ -87,7 +89,7 @@ object `W` of the site represents to the slice of the site over `W`: lower the u
 apply the quasi-inverse of `AlgebraicGeometry.Stack.schemeFibredCategoryEquivalence`.
 
 This is the quasi-inverse of `AlgebraicGeometry.Stack.schemeStackLift`. -/
-noncomputable def schemeStackLiftInv (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+noncomputable def schemeStackLiftInv (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (W : BigFppfOver C S hS) :
     (liftedSpaceStack (schemeSpace W)).val ⥤ᵇ
       (schemeFibredCategory C S hS W).val :=
@@ -114,7 +116,7 @@ noncomputable def liftedChart {G : GroupoidInAlgebraicSpaces C S hS A}
     {W : BigFppfOver C S hS}
     (f : (schemeFibredCategory C S hS W).val ⥤ᵇ quotientStack G) :
     liftedSpaceStack (schemeSpace W) ⟶
-      CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G) :=
+      CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G) :=
   Bicategory.InducedBicategory.mkHom
     (BasedFunctor.comp (schemeStackLiftInv C S hS W) f)
 
@@ -128,9 +130,9 @@ theorem isRepresentableByAlgebraicSpaces_liftedChart
   (isRepresentableByAlgebraicSpaces_iff_of_equivalences C S hS
     (𝒳' := liftedSpaceStack (schemeSpace W))
     (𝒳 := schemeFibredCategory C S hS W)
-    (𝒴' := CatFiberedInGroupoids.mk (quotientStack G)
+    (𝒴' := CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G)
       (isFiberedInGroupoids_quotientStack G))
-    (𝒴 := CatFiberedInGroupoids.mk (quotientStack G)
+    (𝒴 := CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G)
       (isFiberedInGroupoids_quotientStack G))
     (liftedChart f).hom f (schemeStackLiftInv C S hS W)
     (BasedFunctor.id (quotientStack G))
@@ -153,18 +155,18 @@ theorem relativeProperty_liftedChart
       (F : (BigFppfOver C V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace C V.left.obj V.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map V.hom)
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom)
           (schemeFibredCategory C S hS W).val.p (quotientStack G).p y f.toFunctor)
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       P (algebraicSpaceMap C S hS V
         ((spacesOverSmallerBaseFunctor C V.left.obj S V.left.property hS V.hom).obj ⟨F, hF⟩))) :
     RelativeProperty.{u, u + 1, u + 1} C S hS P (liftedChart f) :=
   relativeProperty_of_equivalences C S hS P
     (𝒳' := liftedSpaceStack (schemeSpace W))
     (𝒳 := schemeFibredCategory C S hS W)
-    (𝒴' := CatFiberedInGroupoids.mk (quotientStack G)
+    (𝒴' := CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G)
       (isFiberedInGroupoids_quotientStack G))
-    (𝒴 := CatFiberedInGroupoids.mk (quotientStack G)
+    (𝒴 := CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G)
       (isFiberedInGroupoids_quotientStack G))
     (liftedChart f).hom f (schemeStackLiftInv C S hS W)
     (BasedFunctor.id (quotientStack G))
@@ -193,9 +195,9 @@ theorem hasRelativeProperty_liftedChart_comp_cover
       (F : (BigFppfOver C T.left.obj T.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace C T.left.obj T.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map T.hom)
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map T.hom)
           (schemeFibredCategory C S hS W).val.p (quotientStack G).p y f.toFunctor)
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       P (algebraicSpaceMap C S hS T
         ((spacesOverSmallerBaseFunctor C T.left.obj S T.left.property hS T.hom).obj ⟨F, hF⟩)))
     (b : V ⟶ W)
@@ -218,7 +220,7 @@ theorem hasRelativeProperty_liftedChart_comp_cover
   hasRelativeProperty_comp.{u, u + 1, u + 1, max u t} C S hS P
     (𝒳 := liftedSpaceStack (schemeSpace V))
     (𝒴 := liftedSpaceStack (schemeSpace W))
-    (𝒵 := CatFiberedInGroupoids.mk (quotientStack G)
+    (𝒵 := CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G)
       (isFiberedInGroupoids_quotientStack G))
     (liftedSpaceStackMap
       (X := schemeSpace V)
@@ -242,7 +244,7 @@ necessary because the slice of the site has morphisms in `u` and `[U/R]` has mor
 `u + 1`, so the two are not objects of one `CategoryTheory.CatFiberedInGroupoids`. It is the
 clause the presentation condition of Stacks 026O carries, hence the one algebraicity of `[U/R]`
 hands out for its chart. -/
-def ChartRelativeProperty (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+def ChartRelativeProperty (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     (P : MorphismProperty (AlgebraicSpaces C S hS))
     {A : AlgebraicSpaces C S hS} {G : GroupoidInAlgebraicSpaces C S hS A}
     {W : BigFppfOver C S hS}
@@ -253,9 +255,9 @@ def ChartRelativeProperty (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contain
     (F : (BigFppfOver C T.left.obj T.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace C T.left.obj T.left.property F),
     Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map T.hom)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map T.hom)
         (schemeFibredCategory C S hS W).val.p (quotientStack G).p y f.toFunctor)
-      (presheafOfCategories (F ⋙ typeToCat)).p) →
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
     P (algebraicSpaceMap C S hS T
       ((spacesOverSmallerBaseFunctor C T.left.obj S T.left.property hS T.hom).obj ⟨F, hF⟩))
 
@@ -283,9 +285,9 @@ theorem hasRelativeProperty_liftedChart_comp_fppfCover
       (fun ⦃X Y : AlgebraicSpaces C S hS⦄ (k : X ⟶ Y) =>
         Space.IsLocallyOfFinitePresentation C S hS k.hom) f)
     (b : V ⟶ W)
-    (hbsurj : Surjective ((BigFppfOver.toScheme C S hS).map b))
-    (hbflat : Flat ((BigFppfOver.toScheme C S hS).map b))
-    (hblfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme C S hS).map b)) :
+    (hbsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme C S hS).map b))
+    (hbflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme C S hS).map b))
+    (hblfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme C S hS).map b)) :
     RelativeProperty.{u, u + 1, u + 1} C S hS (Space.surjectiveMorphismProperty C S hS)
         (liftedSpaceStackMap
           (X := schemeSpace V)
@@ -319,3 +321,4 @@ theorem hasRelativeProperty_liftedChart_comp_fppfCover
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

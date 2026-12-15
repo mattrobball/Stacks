@@ -45,9 +45,10 @@ canonically isomorphic but not definitionally equal, and the separability statem
 * [Stacks Project, Tag 04HX](https://stacks.math.columbia.edu/tag/04HX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open IsLocalRing Stacks.Henselian.EtaleLifting
+open _root_.IsLocalRing Stacks.Henselian.EtaleLifting
 
 universe u
 
@@ -59,11 +60,11 @@ theorem StacksDraft.exists_isLocalHom_algHom_of_indEtale
     [CommRing C] [IsLocalRing C] [Field L]
     [Algebra A B] [IsLocalHom (algebraMap A B)]
     [Algebra (ResidueField A) L] [IsSepClosure (ResidueField A) L]
-    [Algebra A C] [IsHenselization A L C]
+    [Algebra A C] [IsLocalRing.IsHenselization A L C]
     (hAB : StacksDraft.IndEtale A B) :
     ∃ g : B →ₐ[A] C, IsLocalHom (g : B →+* C) := by
-  have : HenselianLocalRing C := IsHenselization.henselian (R := A) (L := L)
-  have : IsLocalHom (algebraMap A C) := IsHenselization.isLocalHom (R := A) (L := L)
+  have : HenselianLocalRing C := IsLocalRing.IsHenselization.henselian (R := A) (L := L)
+  have : IsLocalHom (algebraMap A C) := IsLocalRing.IsHenselization.isLocalHom (R := A) (L := L)
   have hp : maximalIdeal A = (maximalIdeal C).comap (algebraMap A C) :=
     (maximalIdeal_comap (algebraMap A C)).symm
   have hpq : maximalIdeal A = (maximalIdeal B).comap (algebraMap A B) :=
@@ -77,7 +78,7 @@ theorem StacksDraft.exists_isLocalHom_algHom_of_indEtale
       (Algebra.weaklyEtale_of_ind_etale hAB) (maximalIdeal A) (maximalIdeal B) hpq).1
   have : IsSepClosed (ResidueField C) := by
     obtain ⟨alg, -, hsep, -⟩ :=
-      IsHenselization.exists_residueFieldAlgebra (R := A) (L := L) (Rh := C)
+      IsLocalRing.IsHenselization.exists_residueFieldAlgebra (R := A) (L := L) (Rh := C)
     let := alg
     have := hsep inferInstance
     exact IsSepClosure.sep_closed (ResidueField A)
@@ -98,35 +99,36 @@ theorem StacksDraft.exists_isHenselization_of_indEtale_base
     [CommRing C] [IsLocalRing C] [Field L]
     [Algebra A B] [IsLocalHom (algebraMap A B)]
     [Algebra (ResidueField A) L] [IsSepClosure (ResidueField A) L]
-    [Algebra A C] [IsHenselization A L C]
+    [Algebra A C] [IsLocalRing.IsHenselization A L C]
     (hAB : StacksDraft.IndEtale A B) :
     ∃ (algB : Algebra B C) (algκ : Algebra (ResidueField B) L),
       letI := algB
       letI := algκ
       IsScalarTower A B C ∧ IsLocalHom (algebraMap B C) ∧
-        IsSepClosure (ResidueField B) L ∧ IsHenselization B L C := by
+        IsSepClosure (ResidueField B) L ∧ IsLocalRing.IsHenselization B L C := by
   obtain ⟨g, hg⟩ := StacksDraft.exists_isLocalHom_algHom_of_indEtale (L := L) (C := C) hAB
   let algB : Algebra B C := (g : B →+* C).toAlgebra
   have htower : IsScalarTower A B C := IsScalarTower.of_algebraMap_eq' g.comp_algebraMap.symm
   have hlocal : IsLocalHom (algebraMap B C) := hg
   obtain ⟨algκ, hH, hsc⟩ :=
     StacksDraft.exists_isHenselization_of_indEtale (A := A) (B := B) (C := C) (L := L)
-      (StacksDraft.indEtale_of_comp hAB (IsHenselization.ind_etale (R := A) (L := L) (Rh := C)))
+      (StacksDraft.indEtale_of_comp hAB (IsLocalRing.IsHenselization.ind_etale (R := A) (L := L) (Rh := C)))
   exact ⟨algB, algκ, htower, hlocal, hsc inferInstance, hH⟩
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A strict henselization `Ash` of the local ring of `X` at `f u`, for `f : U ⟶ X` étale, is
 canonically a local algebra over the local ring of `U` at `u` and is a strict henselization of
 it, with the same separably closed residue extension `L`. -/
 theorem exists_isHenselization_stalk_of_etale
-    {U X : Scheme.{u}} (f : U ⟶ X) [Etale f] (u : U)
+    {U X : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ X) [AlgebraicGeometry.Etale f] (u : U)
     (L : Type u) [Field L]
     [Algebra (ResidueField (X.presheaf.stalk (f u))) L]
     [IsSepClosure (ResidueField (X.presheaf.stalk (f u))) L]
     (Ash : Type u) [CommRing Ash] [IsLocalRing Ash]
     [Algebra (X.presheaf.stalk (f u)) Ash]
-    [IsHenselization (X.presheaf.stalk (f u)) L Ash] :
+    [IsLocalRing.IsHenselization (X.presheaf.stalk (f u)) L Ash] :
     ∃ (algB : Algebra (U.presheaf.stalk u) Ash)
       (algκ : Algebra (ResidueField (U.presheaf.stalk u)) L),
       letI : Algebra (X.presheaf.stalk (f u)) (U.presheaf.stalk u) :=
@@ -136,7 +138,7 @@ theorem exists_isHenselization_stalk_of_etale
       IsScalarTower (X.presheaf.stalk (f u)) (U.presheaf.stalk u) Ash ∧
         IsLocalHom (algebraMap (U.presheaf.stalk u) Ash) ∧
           IsSepClosure (ResidueField (U.presheaf.stalk u)) L ∧
-            IsHenselization (U.presheaf.stalk u) L Ash := by
+            IsLocalRing.IsHenselization (U.presheaf.stalk u) L Ash := by
   let : Algebra (X.presheaf.stalk (f u)) (U.presheaf.stalk u) := (f.stalkMap u).hom.toAlgebra
   have : IsLocalHom (algebraMap (X.presheaf.stalk (f u)) (U.presheaf.stalk u)) := by
     rw [RingHom.algebraMap_toAlgebra]
@@ -147,3 +149,4 @@ theorem exists_isHenselization_stalk_of_etale
 end AlgebraicGeometry
 
 end
+end Stacks

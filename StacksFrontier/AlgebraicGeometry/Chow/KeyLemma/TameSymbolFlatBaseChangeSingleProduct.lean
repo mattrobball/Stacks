@@ -200,7 +200,7 @@ presented.** Reading the preparation data at a maximal ideal `𝔮` of `B` that 
 the same factor as reading it at `𝔭 ∩ B`. -/
 theorem units_map_norm_factorizationValue_baseChangeFibreHom
     (𝔭 : MaximalSpectrum (A' ⊗[A] B)) (q : MaximalSpectrum B) (hq : baseChangeUnder 𝔭 = q)
-    {r : ℕ} {a : Fin r → A} (P : TameSymbolPreparation a B) (i j : Fin r) :
+    {r : ℕ} {a : Fin r → A} (P : AlgebraicGeometry.TameSymbolPreparation a B) (i j : Fin r) :
     Units.map (Algebra.norm (ResidueField A') :
         ResidueField (Localization.AtPrime 𝔭.asIdeal) →* ResidueField A')
         (factorizationValue (baseChangeFibreHom 𝔭 (P.parameter (baseChangeUnder 𝔭).asIdeal))
@@ -227,7 +227,7 @@ theorem units_map_norm_factorizationValue_baseChangeFibreHom
 `𝔭` lies over `𝔮`. -/
 theorem isUnit_parameter_baseChangeUnder (𝔭 : MaximalSpectrum (A' ⊗[A] B))
     (q : MaximalSpectrum B) (hq : baseChangeUnder 𝔭 = q)
-    {r : ℕ} {a : Fin r → A} (P : TameSymbolPreparation a B)
+    {r : ℕ} {a : Fin r → A} (P : AlgebraicGeometry.TameSymbolPreparation a B)
     (hu : IsUnit (P.parameter q.asIdeal)) :
     IsUnit (P.parameter (baseChangeUnder 𝔭).asIdeal) := by
   subst hq
@@ -387,7 +387,7 @@ formula Stacks 0EAQ computed in `(A' ⊗_A B)_𝔭` for the image of the factori
 `𝔭 ∩ B`"]
 theorem map_symbolValue_pow_eq_prod_maximalSpectrum
     {m : ℕ} (hm : Module.length A' (A' ⧸ extendedMaximalIdeal A A') = m)
-    {r : ℕ} {a : Fin r → A} (P : TameSymbolPreparation a B) (i j : Fin r)
+    {r : ℕ} {a : Fin r → A} (P : AlgebraicGeometry.TameSymbolPreparation a B) (i j : Fin r)
     [∀ q : MaximalSpectrum B,
       Finite (Stacks.Length.tensorSupport A A' (P.parameter q.asIdeal))] :
     Units.map (ResidueField.map (algebraMap A A')).toMonoidHom (P.symbolValue i j) ^ m =

@@ -80,7 +80,7 @@ default transparency succeeds.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.MonoidalCategory
-open CochainComplex.ExtendScalars
+open _root_.Stacks.CochainComplex.ExtendScalars
 open Stacks.DerivedHom.ScalarTransportedInternalHom
 open Stacks.DerivedHom.BaseChange
 
@@ -366,7 +366,7 @@ end Stacks.DerivedHom.BaseChange
 
 namespace CochainComplex.DerivedTensor
 
-attribute [local instance] Dualizing.extendScalarsAdditiveOfRingHom
+attribute [local instance] Stacks.Dualizing.extendScalarsAdditiveOfRingHom
 
 variable {R : Type uR} {A : Type uA} [CommRing R] [CommRing A] (f : R →+* A)
 
@@ -379,41 +379,41 @@ Naturality of the scalar-lift presentation
 `Stacks.DerivedHom.BaseChange.scalarLiftQObjIso`, read at `e.inv`, replaces that by the scalar
 lift over `A` of `DerivedCategory.Q.map e.inv`, conjugated by the presentations at the total
 tensor complex and at the base change of the total tensor complex. -/
-public theorem Q_map_transportedMonoidalInvTail
+public theorem _root_.Stacks.CochainComplex.DerivedTensor.Q_map_transportedMonoidalInvTail
     (K L : CochainComplex (ModuleCat.{max uR uA uM} R) ℤ)
-    (e : tensorComplex.{uA, max uR uM}
-        ((extensionOfScalarsCochain.{uR, uA, uM} f).obj K)
-        ((extensionOfScalarsCochain.{uR, uA, uM} f).obj L) ≅
-      (extensionOfScalarsCochain.{uR, uA, uM} f).obj (tensorComplex.{uR, max uA uM} K L)) :
-    DerivedCategory.Q.map (transportedMonoidalInvTail.{uR, uA, uM} f K L e) =
+    (e : Stacks.CochainComplex.DerivedTensor.tensorComplex.{uA, max uR uM}
+        ((Stacks.CochainComplex.DerivedTensor.extensionOfScalarsCochain.{uR, uA, uM} f).obj K)
+        ((Stacks.CochainComplex.DerivedTensor.extensionOfScalarsCochain.{uR, uA, uM} f).obj L) ≅
+      (Stacks.CochainComplex.DerivedTensor.extensionOfScalarsCochain.{uR, uA, uM} f).obj (Stacks.CochainComplex.DerivedTensor.tensorComplex.{uR, max uA uM} K L)) :
+    DerivedCategory.Q.map (Stacks.CochainComplex.DerivedTensor.transportedMonoidalInvTail.{uR, uA, uM} f K L e) =
       (scalarLiftQObjIso.{uA, max uR uA uM} A
-            ((extensionOfScalarsCochain.{uR, uA, uM} f).obj
-              (tensorComplex.{uR, max uA uM} K L))).inv ≫
+            ((Stacks.CochainComplex.DerivedTensor.extensionOfScalarsCochain.{uR, uA, uM} f).obj
+              (Stacks.CochainComplex.DerivedTensor.tensorComplex.{uR, max uA uM} K L))).inv ≫
         (scalarEquivalence.{uA, max uR uA uM} A).functor.map (DerivedCategory.Q.map e.inv) ≫
           (scalarLiftQObjIso.{uA, max uR uA uM} A
-              (tensorComplex.{uA, max uR uM}
-                ((extensionOfScalarsCochain.{uR, uA, uM} f).obj K)
-                ((extensionOfScalarsCochain.{uR, uA, uM} f).obj L))).hom ≫
+              (Stacks.CochainComplex.DerivedTensor.tensorComplex.{uA, max uR uM}
+                ((Stacks.CochainComplex.DerivedTensor.extensionOfScalarsCochain.{uR, uA, uM} f).obj K)
+                ((Stacks.CochainComplex.DerivedTensor.extensionOfScalarsCochain.{uR, uA, uM} f).obj L))).hom ≫
             DerivedCategory.Q.map
-              ((restrictScalarsTensorComplexIso
+              ((Stacks.CochainComplex.DerivedTensor.restrictScalarsTensorComplexIso
                   (ULift.ringEquiv : ULift.{max uR uA uM} A ≃+* A)
-                  ((extensionOfScalarsCochain.{uR, uA, uM} f).obj K)
-                  ((extensionOfScalarsCochain.{uR, uA, uM} f).obj L)).inv ≫
-                (MonoidalCategory.tensorIso (extendScalarsLiftChainIso.{uR, uA, uM} f K)
-                  (extendScalarsLiftChainIso.{uR, uA, uM} f L)).inv) := by
+                  ((Stacks.CochainComplex.DerivedTensor.extensionOfScalarsCochain.{uR, uA, uM} f).obj K)
+                  ((Stacks.CochainComplex.DerivedTensor.extensionOfScalarsCochain.{uR, uA, uM} f).obj L)).inv ≫
+                (MonoidalCategory.tensorIso (Stacks.CochainComplex.DerivedTensor.extendScalarsLiftChainIso.{uR, uA, uM} f K)
+                  (Stacks.CochainComplex.DerivedTensor.extendScalarsLiftChainIso.{uR, uA, uM} f L)).inv) := by
   have hb := scalarEquivalence_functor_map_Q_map_comp_scalarLiftQObjIso.{uA,
     max uR uA uM} A e.inv
-  have h1 : DerivedCategory.Q.map (transportedMonoidalInvTail.{uR, uA, uM} f K L e) =
+  have h1 : DerivedCategory.Q.map (Stacks.CochainComplex.DerivedTensor.transportedMonoidalInvTail.{uR, uA, uM} f K L e) =
       DerivedCategory.Q.map (((ModuleCat.restrictScalars.{max uR uA uM}
             (ULift.ringEquiv : ULift.{max uR uA uM} A ≃+* A).toRingHom).mapHomologicalComplex
           (ComplexShape.up ℤ)).map e.inv) ≫
         DerivedCategory.Q.map
-          ((restrictScalarsTensorComplexIso
+          ((Stacks.CochainComplex.DerivedTensor.restrictScalarsTensorComplexIso
               (ULift.ringEquiv : ULift.{max uR uA uM} A ≃+* A)
-              ((extensionOfScalarsCochain.{uR, uA, uM} f).obj K)
-              ((extensionOfScalarsCochain.{uR, uA, uM} f).obj L)).inv ≫
-            (MonoidalCategory.tensorIso (extendScalarsLiftChainIso.{uR, uA, uM} f K)
-              (extendScalarsLiftChainIso.{uR, uA, uM} f L)).inv) := by
+              ((Stacks.CochainComplex.DerivedTensor.extensionOfScalarsCochain.{uR, uA, uM} f).obj K)
+              ((Stacks.CochainComplex.DerivedTensor.extensionOfScalarsCochain.{uR, uA, uM} f).obj L)).inv ≫
+            (MonoidalCategory.tensorIso (Stacks.CochainComplex.DerivedTensor.extendScalarsLiftChainIso.{uR, uA, uM} f K)
+              (Stacks.CochainComplex.DerivedTensor.extendScalarsLiftChainIso.{uR, uA, uM} f L)).inv) := by
     rw [← CategoryTheory.Functor.map_comp]
     rfl
   refine h1.trans ?_
@@ -436,12 +436,12 @@ Chapter 47 reads it in: the prefix-pinning hypothesis of
 `Dualizing.tensorBaseChangeMor_eq_of_unit_chain_prefix` begins with `E.functor` of the unit of
 [stacks 0GMT] followed by the restriction along `f` of the transposed candidate, and the candidate
 carries `e.hom` inside the internal Hom over `A`. -/
-public theorem map_Q_map_transportedMonoidalInvTail
+public theorem _root_.Stacks.CochainComplex.DerivedTensor.map_Q_map_transportedMonoidalInvTail
     (K L : CochainComplex (ModuleCat.{max uR uA uM} R) ℤ)
-    (e : tensorComplex.{uA, max uR uM}
-        ((extensionOfScalarsCochain.{uR, uA, uM} f).obj K)
-        ((extensionOfScalarsCochain.{uR, uA, uM} f).obj L) ≅
-      (extensionOfScalarsCochain.{uR, uA, uM} f).obj (tensorComplex.{uR, max uA uM} K L)) :
+    (e : Stacks.CochainComplex.DerivedTensor.tensorComplex.{uA, max uR uM}
+        ((Stacks.CochainComplex.DerivedTensor.extensionOfScalarsCochain.{uR, uA, uM} f).obj K)
+        ((Stacks.CochainComplex.DerivedTensor.extensionOfScalarsCochain.{uR, uA, uM} f).obj L) ≅
+      (Stacks.CochainComplex.DerivedTensor.extensionOfScalarsCochain.{uR, uA, uM} f).obj (Stacks.CochainComplex.DerivedTensor.tensorComplex.{uR, max uA uM} K L)) :
     let f' : ULift.{max uR uA uM} R →+* ULift.{max uR uA uM} A :=
       (ULift.ringEquiv.symm.toRingHom.comp f).comp ULift.ringEquiv.toRingHom
     letI : (ModuleCat.restrictScalars.{max uR uA uM} f).IsRightAdjoint :=
@@ -461,29 +461,29 @@ public theorem map_Q_map_transportedMonoidalInvTail
       Iso.compInverseIso (H := E.symm)
         ((Iso.inverseCompIso (G := S.symm) δ.symm).symm ≪≫
           (Functor.associator _ _ _).symm)
-    V.map (DerivedCategory.Q.map (transportedMonoidalInvTail.{uR, uA, uM} f K L e)) =
+    V.map (DerivedCategory.Q.map (Stacks.CochainComplex.DerivedTensor.transportedMonoidalInvTail.{uR, uA, uM} f K L e)) =
       V.map (scalarLiftQObjIso.{uA, max uR uA uM} A
-              ((extensionOfScalarsCochain.{uR, uA, uM} f).obj
-                (tensorComplex.{uR, max uA uM} K L))).inv ≫
-        (τ.inv.app (DerivedCategory.Q.obj ((extensionOfScalarsCochain.{uR, uA, uM} f).obj
-              (tensorComplex.{uR, max uA uM} K L))) ≫
+              ((Stacks.CochainComplex.DerivedTensor.extensionOfScalarsCochain.{uR, uA, uM} f).obj
+                (Stacks.CochainComplex.DerivedTensor.tensorComplex.{uR, max uA uM} K L))).inv ≫
+        (τ.inv.app (DerivedCategory.Q.obj ((Stacks.CochainComplex.DerivedTensor.extensionOfScalarsCochain.{uR, uA, uM} f).obj
+              (Stacks.CochainComplex.DerivedTensor.tensorComplex.{uR, max uA uM} K L))) ≫
             E.functor.map (U.map (DerivedCategory.Q.map e.inv)) ≫
-              τ.hom.app (DerivedCategory.Q.obj (tensorComplex.{uA, max uR uM}
-                ((extensionOfScalarsCochain.{uR, uA, uM} f).obj K)
-                ((extensionOfScalarsCochain.{uR, uA, uM} f).obj L)))) ≫
+              τ.hom.app (DerivedCategory.Q.obj (Stacks.CochainComplex.DerivedTensor.tensorComplex.{uA, max uR uM}
+                ((Stacks.CochainComplex.DerivedTensor.extensionOfScalarsCochain.{uR, uA, uM} f).obj K)
+                ((Stacks.CochainComplex.DerivedTensor.extensionOfScalarsCochain.{uR, uA, uM} f).obj L)))) ≫
           V.map ((scalarLiftQObjIso.{uA, max uR uA uM} A
-                (tensorComplex.{uA, max uR uM}
-                  ((extensionOfScalarsCochain.{uR, uA, uM} f).obj K)
-                  ((extensionOfScalarsCochain.{uR, uA, uM} f).obj L))).hom ≫
+                (Stacks.CochainComplex.DerivedTensor.tensorComplex.{uA, max uR uM}
+                  ((Stacks.CochainComplex.DerivedTensor.extensionOfScalarsCochain.{uR, uA, uM} f).obj K)
+                  ((Stacks.CochainComplex.DerivedTensor.extensionOfScalarsCochain.{uR, uA, uM} f).obj L))).hom ≫
             DerivedCategory.Q.map
-              ((restrictScalarsTensorComplexIso
+              ((Stacks.CochainComplex.DerivedTensor.restrictScalarsTensorComplexIso
                   (ULift.ringEquiv : ULift.{max uR uA uM} A ≃+* A)
-                  ((extensionOfScalarsCochain.{uR, uA, uM} f).obj K)
-                  ((extensionOfScalarsCochain.{uR, uA, uM} f).obj L)).inv ≫
-                (MonoidalCategory.tensorIso (extendScalarsLiftChainIso.{uR, uA, uM} f K)
-                  (extendScalarsLiftChainIso.{uR, uA, uM} f L)).inv)) := by
+                  ((Stacks.CochainComplex.DerivedTensor.extensionOfScalarsCochain.{uR, uA, uM} f).obj K)
+                  ((Stacks.CochainComplex.DerivedTensor.extensionOfScalarsCochain.{uR, uA, uM} f).obj L)).inv ≫
+                (MonoidalCategory.tensorIso (Stacks.CochainComplex.DerivedTensor.extendScalarsLiftChainIso.{uR, uA, uM} f K)
+                  (Stacks.CochainComplex.DerivedTensor.extendScalarsLiftChainIso.{uR, uA, uM} f L)).inv)) := by
   intro f'
-  rw [Q_map_transportedMonoidalInvTail.{uR, uA, uM} f K L e]
+  rw [Stacks.CochainComplex.DerivedTensor.Q_map_transportedMonoidalInvTail.{uR, uA, uM} f K L e]
   exact transported_naturality_comp _ _ _ _ _ (DerivedCategory.Q.map e.inv) _ _
 
 end CochainComplex.DerivedTensor

@@ -36,22 +36,24 @@ one.
 * [Stacks Project, Tag 0BAC](https://stacks.math.columbia.edu/tag/0BAC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Birationality cancels on the right against a birational morphism of integral schemes.** The
 generic points of an irreducible scheme form a single point, so a birational `g : Y ⟶ S` has the
 generic point of `Y` as the exact preimage of the generic point of `S`, which is what cancelling
 `g` on the right of a birational composite asks for. -/
-theorem isBirational_of_comp_of_isIntegral {Z Y S : Scheme.{u}} [IsIntegral Y] [IsIntegral S]
+theorem isBirational_of_comp_of_isIntegral {Z Y S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsIntegral S]
     (q : Z ⟶ Y) (g : Y ⟶ S) (hqg : IsBirational (q ≫ g)) (hg : IsBirational g) :
     IsBirational q := by
-  have fin (X : Scheme.{u}) [IsIntegral X] : Finite (irreducibleComponents X) := by
+  have fin (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] : Finite (irreducibleComponents X) := by
     rw [irreducibleComponents_eq_singleton (X := X)]
     infer_instance
   have := fin Y
@@ -62,3 +64,4 @@ theorem isBirational_of_comp_of_isIntegral {Z Y S : Scheme.{u}} [IsIntegral Y] [
 end AlgebraicGeometry
 
 end
+end Stacks

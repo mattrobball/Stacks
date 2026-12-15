@@ -63,9 +63,10 @@ requires.
 * [Stacks Project, Tag 0A6U](https://stacks.math.columbia.edu/tag/0A6U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -124,7 +125,7 @@ theorem isRightDerivedFunctor_derivedPowerTorsion :
     DerivedCategory.Qh (C := P.FullSubcategory)
   let W := HomotopyCategory.quasiIso (ModuleCat.{max u v} A) (ComplexShape.up ℤ)
   let : H.HasPointwiseRightDerivedFunctor W :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
         max u v, max (u + 1) (v + 1), max (u + 1) (v + 1),
         max (u + 1) (v + 1), max (u + 1) (v + 1), max (u + 1) (v + 1)} H
       (fun K ↦ by
@@ -149,7 +150,7 @@ theorem isIso_derivedPowerTorsionUnit_app_of_isKInjective
       (derivedPowerTorsionUnit.{u, v} A I hI)
       (HomotopyCategory.quasiIso (ModuleCat.{max u v} A) (ComplexShape.up ℤ)) :=
     isRightDerivedFunctor_derivedPowerTorsion.{u, v} A I hI
-  exact (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  exact (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       max u v, max (u + 1) (v + 1), max (u + 1) (v + 1),
       max (u + 1) (v + 1), max (u + 1) (v + 1), max (u + 1) (v + 1)} H
     (fun K ↦ by
@@ -270,3 +271,4 @@ theorem isIso_derivedPowerTorsionCounit_app_iff_isIso_compareTorsionFunctors
 end Dualizing.TorsionCounit
 
 end
+end Stacks

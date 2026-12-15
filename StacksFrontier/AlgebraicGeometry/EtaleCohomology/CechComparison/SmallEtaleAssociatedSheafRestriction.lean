@@ -85,16 +85,17 @@ the source delimits, and this file is in any case only the degree-zero input to 
 * [Stacks Project, Tag 070S](https://stacks.math.columbia.edu/tag/070S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry
 
-variable (S : Scheme.{u}) (F : S.Modules) [F.IsQuasicoherent]
+variable (S : AlgebraicGeometry.Scheme.{u}) (F : S.Modules) [F.IsQuasicoherent]
 
 /-- **`Fᵃ` as an abelian sheaf on the small étale site of `S`**, obtained by restricting
 `AlgebraicGeometry.fpqcOverAssociatedSheaf` along the canonical functor from the small étale
@@ -104,9 +105,9 @@ This is the sheaf whose higher cohomology on affine objects vanishes by
 `AlgebraicGeometry.isZero_sheafCohomology_succ_smallEtaleAffine` and whose higher direct images
 along `ε : S_étale ⟶ S_Zar` vanish by
 `AlgebraicGeometry.isZero_rightDerived_pushforward_opensToEtale`. -/
-public abbrev smallEtaleAssociatedSheaf : Sheaf (Scheme.smallEtaleTopology S) AddCommGrpCat.{u} :=
-  ((Scheme.Etale.forget S).sheafPushforwardContinuous AddCommGrpCat.{u}
-    (Scheme.smallEtaleTopology S) (Scheme.fpqcTopology.{u}.over S)).obj
+public abbrev smallEtaleAssociatedSheaf : Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology S) AddCommGrpCat.{u} :=
+  ((AlgebraicGeometry.Scheme.Etale.forget S).sheafPushforwardContinuous AddCommGrpCat.{u}
+    (AlgebraicGeometry.Scheme.smallEtaleTopology S) (AlgebraicGeometry.Scheme.fpqcTopology.{u}.over S)).obj
       (fpqcOverAssociatedSheaf S F)
 
 /-- **The direct image `ε_*` of abelian sheaves along `ε : S_étale ⟶ S_Zar`**, as the sheaf
@@ -117,10 +118,10 @@ This is `AlgebraicGeometry.zariskiPushforward` one coefficient universe down; th
 comparison lives at `AddCommGrpCat.{u}`, that being where
 `AlgebraicGeometry.isZero_rightDerived_pushforward_opensToEtale` is stated. -/
 public abbrev smallEtaleZariskiPushforward :
-    Sheaf (Scheme.smallEtaleTopology S) AddCommGrpCat.{u} ⥤
+    Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology S) AddCommGrpCat.{u} ⥤
       Sheaf (Opens.grothendieckTopology S) AddCommGrpCat.{u} :=
   (opensToEtale S).sheafPushforwardContinuous AddCommGrpCat.{u}
-    (Opens.grothendieckTopology S) (Scheme.smallEtaleTopology S)
+    (Opens.grothendieckTopology S) (AlgebraicGeometry.Scheme.smallEtaleTopology S)
 
 /-- **Pulling sections back, as a morphism of abelian presheaves on the opens of `S`.**  A
 section of `F` over an open `V` of `S` pulls back to a section of `V.ι^* F` over all of the open
@@ -133,17 +134,17 @@ section before pulling it back changes nothing — and
 `AlgebraicGeometry.pullbackSectionsMap_pullbackSectionHom` — the presheaf of 03DS carries
 pullbacks of sections to pullbacks of sections. -/
 public def smallEtaleSectionsUnit :
-    Scheme.Modules.presheaf F ⟶
-      (opensToEtale S).op ⋙ (Scheme.Etale.forget S).op ⋙ quasiCoherentPresheafFunctor S F where
-  app V := pullbackSectionHom (Scheme.Opens.ι V.unop) F V.unop ⊤
+    AlgebraicGeometry.Scheme.Modules.presheaf F ⟶
+      (opensToEtale S).op ⋙ (AlgebraicGeometry.Scheme.Etale.forget S).op ⋙ quasiCoherentPresheafFunctor S F where
+  app V := pullbackSectionHom (AlgebraicGeometry.Scheme.Opens.ι V.unop) F V.unop ⊤
     (Scheme.Opens.top_le_ι_preimage le_rfl)
   naturality {U V} h := by
     ext a
     have hUV : V.unop ≤ U.unop := leOfHom h.unop
-    refine Eq.trans (pullbackSectionHom_map (Scheme.Opens.ι V.unop) F U.unop V.unop hUV ⊤
+    refine Eq.trans (pullbackSectionHom_map (AlgebraicGeometry.Scheme.Opens.ι V.unop) F U.unop V.unop hUV ⊤
       (Scheme.Opens.top_le_ι_preimage le_rfl) (Scheme.Opens.top_le_ι_preimage hUV) a) ?_
     exact (pullbackSectionsMap_pullbackSectionHom F
-      ((Scheme.Etale.forget S).map ((opensToEtale S).map h.unop))
+      ((AlgebraicGeometry.Scheme.Etale.forget S).map ((opensToEtale S).map h.unop))
       U.unop (Scheme.Opens.top_le_ι_preimage le_rfl)
       (Scheme.Opens.top_le_ι_preimage hUV) a).symm
 
@@ -152,7 +153,7 @@ which pulls a section back to the open subscheme. -/
 @[simp]
 public theorem smallEtaleSectionsUnit_app (V : (S.Opens)ᵒᵖ) :
     (smallEtaleSectionsUnit S F).app V =
-      pullbackSectionHom (Scheme.Opens.ι V.unop) F V.unop ⊤
+      pullbackSectionHom (AlgebraicGeometry.Scheme.Opens.ι V.unop) F V.unop ⊤
         (Scheme.Opens.top_le_ι_preimage le_rfl) :=
   rfl
 
@@ -182,3 +183,4 @@ public def smallEtaleSectionsUnitIso :
 end AlgebraicGeometry
 
 end
+end Stacks

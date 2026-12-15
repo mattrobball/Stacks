@@ -51,17 +51,19 @@ family whose functors agree with `c ⋙ inverseImage F G` only after unfolding i
 and morphism by morphism (`CategoryTheory.Functor.hext`), never by comparing the functors.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory.NatTrans
+open scoped _root_.CategoryTheory _root_.CategoryTheory.NatTrans
 
 /-- A natural transformation transported along equalities of its source and target functors. -/
-def transportOfEq {C D : Type*} [Category C] [Category D] {K K' L L' : C ⥤ D} (h : K = L)
+def transportOfEq {C D : Type*} [CategoryTheory.Category C] [CategoryTheory.Category D] {K K' L L' : C ⥤ D} (h : K = L)
     (h' : K' = L') (θ : K ⟶ K') : L ⟶ L' :=
-  eqToHom h.symm ≫ θ ≫ eqToHom h'
+  CategoryTheory.eqToHom h.symm ≫ θ ≫ CategoryTheory.eqToHom h'
 
 /-- The components of a transported natural transformation are those of the original one. -/
-theorem transportOfEq_app_heq {C D : Type*} [Category C] [Category D] {K K' L L' : C ⥤ D}
+theorem transportOfEq_app_heq {C D : Type*} [CategoryTheory.Category C] [CategoryTheory.Category D] {K K' L L' : C ⥤ D}
     (h : K = L) (h' : K' = L') (θ : K ⟶ K') (X : C) :
     HEq ((transportOfEq h h' θ).app X) (θ.app X) := by
   subst h h'
@@ -70,20 +72,21 @@ theorem transportOfEq_app_heq {C D : Type*} [Category C] [Category D] {K K' L L'
 end CategoryTheory.NatTrans
 
 namespace CategoryTheory.Pseudofunctor.CoGrothendieck
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Pseudofunctor _root_.CategoryTheory.Pseudofunctor.CoGrothendieck
 
-open Opposite Bicategory
+open Opposite _root_.CategoryTheory.Bicategory
 
 universe v₁ u₁ v₂ u₂ v₃ u₃ v₄ u₄
 
 /-- Cancelling two isomorphisms and their inverses after a morphism. -/
-theorem _root_.CategoryTheory.Iso.eq_comp_hom_comp_hom_comp_inv_comp_inv {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Iso.eq_comp_hom_comp_hom_comp_inv_comp_inv {C : Type*} [CategoryTheory.Category C]
     {P Q R S : C} (θ : P ⟶ Q) (e₁ : Q ≅ R) (e₂ : R ≅ S) :
     θ = (θ ≫ e₁.hom ≫ e₂.hom) ≫ e₂.inv ≫ e₁.inv := by
   simp
 
 section Generic
 
-variable {B : Type*} [Bicategory B] [Strict B] (F : Pseudofunctor B Cat.{v₂, u₂})
+variable {B : Type*} [CategoryTheory.Bicategory B] [Strict B] (F : CategoryTheory.Pseudofunctor B CategoryTheory.Cat.{v₂, u₂})
 
 /-- **The inverse image along a square with an identity side, of the identity comparison, is the
 comparison of the factorization.** -/
@@ -91,10 +94,10 @@ theorem squareFiber_mapId {x y y' : B} (q : x ⟶ y) (q' : x ⟶ y') (g : y' ⟶
     (h₁ : 𝟙 x ≫ q = k) (h₂ : q' ≫ g = k) (h : q' ≫ g = q) (Y : F.obj x) :
     squareFiber F q q' (𝟙 x) g k h₁ h₂ ((F.mapId x).inv.toNatTrans.app Y) =
       (F.mapComp' q' g q h).hom.toNatTrans.app Y := by
-  obtain rfl : k = q := h₁.symm.trans (Category.id_comp q)
+  obtain rfl : k = q := h₁.symm.trans (CategoryTheory.Category.id_comp q)
   simp only [squareFiber, F.mapComp'_id_comp_inv_app]
-  rw [← Functor.map_comp_assoc, Cat.Hom.inv_hom_id_toNatTrans_app,
-    CategoryTheory.Functor.map_id, Category.id_comp]
+  rw [← CategoryTheory.Functor.map_comp_assoc, CategoryTheory.Cat.Hom.inv_hom_id_toNatTrans_app,
+    CategoryTheory.Functor.map_id, CategoryTheory.Category.id_comp]
 
 /-- **The comparison of the two inverse images along `p₁` and `p₂` of a factorization
 `s₀ ≫ pᵢ = k`, pulled back along `v`**, is the comparison along the composites `pᵢ ≫ v`, up to
@@ -113,8 +116,8 @@ theorem map_mapComp'_inv_comp_hom {x y z t : B} (s₀ : x ⟶ y) (p₁ p₂ : y 
   have A₂ := F.mapComp'₀₂₃_hom_comp_mapComp'_hom_whiskerRight_app s₀ p₂ v k g₂ k' h₂ hg₂ hk N
   rw [← reassoc_of% A₁]
   refine congrArg (_ ≫ ·) ?_
-  rw [← cancel_epi ((F.mapComp' k v k' hk).hom.toNatTrans.app N),
-    Cat.Hom.hom_inv_id_toNatTrans_app_assoc]
+  rw [← CategoryTheory.cancel_epi ((F.mapComp' k v k' hk).hom.toNatTrans.app N),
+    CategoryTheory.Cat.Hom.hom_inv_id_toNatTrans_app_assoc]
   simpa using A₂
 
 /-- **The pairwise condition descends along a morphism inverse images along which are injective
@@ -140,36 +143,36 @@ theorem compat_of_compat_comp {x y z t : B} (s₀ : x ⟶ y) (p₁ p₂ : y ⟶ 
   have C := map_mapComp'_inv_comp_hom F s₀ p₁ p₂ k h₁ h₂ v g₁ g₂ hg₁ hg₂ k' hk h₁' h₂'
   have N₁ := F.mapComp'_hom_naturality p₁ v g₁ hg₁ w
   have N₂ := F.mapComp'_hom_naturality p₂ v g₂ hg₂ w
-  simp only [Functor.map_comp]
+  simp only [CategoryTheory.Functor.map_comp]
   rw [C N, reassoc_of% (C M)]
-  rw [← cancel_epi ((F.mapComp' p₁ v g₁ hg₁).hom.toNatTrans.app ((F.map s₀).toFunctor.obj M))]
-  simp only [← reassoc_of% N₁, Cat.Hom.hom_inv_id_toNatTrans_app_assoc]
+  rw [← CategoryTheory.cancel_epi ((F.mapComp' p₁ v g₁ hg₁).hom.toNatTrans.app ((F.map s₀).toFunctor.obj M))]
+  simp only [← reassoc_of% N₁, CategoryTheory.Cat.Hom.hom_inv_id_toNatTrans_app_assoc]
   rw [← N₂, ← reassoc_of% H]
 
 end Generic
 
 section Vertical
 
-variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {F : Pseudofunctor (LocallyDiscrete 𝒮ᵒᵖ) Cat.{v₂, u₂}}
+variable {𝒮 : Type u₁} [CategoryTheory.Category.{v₁} 𝒮] {F : CategoryTheory.Pseudofunctor (CategoryTheory.LocallyDiscrete 𝒮ᵒᵖ) CategoryTheory.Cat.{v₂, u₂}}
 
 /-- A vertical morphism followed by a morphism of `∫ᶜ F` is the morphism with the same base and
 the composite fibre. -/
 theorem ι_map_comp_eq {a : 𝒮} {M M' : F.obj ⟨op a⟩} (x : M ⟶ M') {W : ∫ᶜ F}
-    (m : (ι F a).obj M' ⟶ W) :
-    (ι F a).map x ≫ m = (⟨m.base, x ≫ m.fiber⟩ : (ι F a).obj M ⟶ W) := by
-  refine (congrArg ((ι F a).map x ≫ ·) (ι_map_fiber_comp_cartesianLift m)).symm.trans ?_
-  refine ((Category.assoc _ _ _).symm.trans
-    (congrArg (· ≫ cartesianLift W.fiber m.base) ((ι F a).map_comp x m.fiber).symm)).trans ?_
-  exact ι_map_fiber_comp_cartesianLift (⟨m.base, x ≫ m.fiber⟩ : (ι F a).obj M ⟶ W)
+    (m : (CategoryTheory.Pseudofunctor.CoGrothendieck.ι F a).obj M' ⟶ W) :
+    (CategoryTheory.Pseudofunctor.CoGrothendieck.ι F a).map x ≫ m = (⟨m.base, x ≫ m.fiber⟩ : (CategoryTheory.Pseudofunctor.CoGrothendieck.ι F a).obj M ⟶ W) := by
+  refine (congrArg ((CategoryTheory.Pseudofunctor.CoGrothendieck.ι F a).map x ≫ ·) (ι_map_fiber_comp_cartesianLift m)).symm.trans ?_
+  refine ((CategoryTheory.Category.assoc _ _ _).symm.trans
+    (congrArg (· ≫ CategoryTheory.Pseudofunctor.CoGrothendieck.cartesianLift W.fiber m.base) ((CategoryTheory.Pseudofunctor.CoGrothendieck.ι F a).map_comp x m.fiber).symm)).trans ?_
+  exact ι_map_fiber_comp_cartesianLift (⟨m.base, x ≫ m.fiber⟩ : (CategoryTheory.Pseudofunctor.CoGrothendieck.ι F a).obj M ⟶ W)
 
 /-- A morphism of `∫ᶜ F` followed by a vertical morphism is the morphism with the same base and
 the composite fibre. -/
 theorem comp_ι_map_eq {b : 𝒮} {M M' : F.obj ⟨op b⟩} (x : M ⟶ M') {V : ∫ᶜ F}
-    (m : V ⟶ (ι F b).obj M) :
-    m ≫ (ι F b).map x =
-      (⟨m.base, m.fiber ≫ (F.map m.base.op.toLoc).toFunctor.map x⟩ : V ⟶ (ι F b).obj M') := by
+    (m : V ⟶ (CategoryTheory.Pseudofunctor.CoGrothendieck.ι F b).obj M) :
+    m ≫ (CategoryTheory.Pseudofunctor.CoGrothendieck.ι F b).map x =
+      (⟨m.base, m.fiber ≫ (F.map m.base.op.toLoc).toFunctor.map x⟩ : V ⟶ (CategoryTheory.Pseudofunctor.CoGrothendieck.ι F b).obj M') := by
   refine Eq.trans (b := (⟨m.base, m.fiber ≫ (F.map m.base.op.toLoc).toFunctor.map x⟩ :
-    V ⟶ (ι F b).obj M') ≫ 𝟙 _) ?_ (Category.comp_id _)
+    V ⟶ (CategoryTheory.Pseudofunctor.CoGrothendieck.ι F b).obj M') ≫ 𝟙 _) ?_ (CategoryTheory.Category.comp_id _)
   have e : m.fiber ≫ (F.map m.base.op.toLoc).toFunctor.map
         (x ≫ (F.mapId ⟨op b⟩).inv.toNatTrans.app M') ≫
         (F.mapComp (𝟙 b).op.toLoc m.base.op.toLoc).inv.toNatTrans.app M' =
@@ -177,9 +180,9 @@ theorem comp_ι_map_eq {b : 𝒮} {M M' : F.obj ⟨op b⟩} (x : M ⟶ M') {V : 
         (F.map m.base.op.toLoc).toFunctor.map ((F.mapId ⟨op b⟩).inv.toNatTrans.app M') ≫
         (F.mapComp (𝟙 b).op.toLoc m.base.op.toLoc).inv.toNatTrans.app M' :=
     (congrArg (m.fiber ≫ ·) ((congrArg (· ≫ _)
-      ((F.map m.base.op.toLoc).toFunctor.map_comp x _)).trans (Category.assoc _ _ _))).trans
-      (Category.assoc _ _ _).symm
-  exact congrArg (fun φ => (⟨m.base ≫ 𝟙 b, φ⟩ : V ⟶ (ι F b).obj M')) e
+      ((F.map m.base.op.toLoc).toFunctor.map_comp x _)).trans (CategoryTheory.Category.assoc _ _ _))).trans
+      (CategoryTheory.Category.assoc _ _ _).symm
+  exact congrArg (fun φ => (⟨m.base ≫ 𝟙 b, φ⟩ : V ⟶ (CategoryTheory.Pseudofunctor.CoGrothendieck.ι F b).obj M')) e
 
 /-- A morphism of `∫ᶜ F` with a given fibre, over its own base. -/
 theorem hom_eq_mk_of_fiber_eq {a b : ∫ᶜ F} (m : a ⟶ b)
@@ -192,9 +195,9 @@ end Vertical
 
 section Descent
 
-variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒟 : Type u₃} [Category.{v₃} 𝒟]
-  {F : Pseudofunctor (LocallyDiscrete 𝒮ᵒᵖ) Cat.{v₂, u₂}} {G : 𝒟 ⥤ 𝒮}
-  {J : Type u₄} [Category.{v₄} J] {A A' : J ⥤ 𝒟} {Y Y' : ∫ᶜ F}
+variable {𝒮 : Type u₁} [CategoryTheory.Category.{v₁} 𝒮] {𝒟 : Type u₃} [CategoryTheory.Category.{v₃} 𝒟]
+  {F : CategoryTheory.Pseudofunctor (CategoryTheory.LocallyDiscrete 𝒮ᵒᵖ) CategoryTheory.Cat.{v₂, u₂}} {G : 𝒟 ⥤ 𝒮}
+  {J : Type u₄} [CategoryTheory.Category.{v₄} J] {A A' : J ⥤ 𝒟} {Y Y' : ∫ᶜ F}
   {s : ∀ j, G.obj (A.obj j) ⟶ Y.base} {s' : ∀ j, G.obj (A'.obj j) ⟶ Y'.base}
   {hs : ∀ {j' j : J} (u : j' ⟶ j), G.map (A.map u) ≫ s j = s j'}
   {hs' : ∀ {j' j : J} (u : j' ⟶ j), G.map (A'.map u) ≫ s' j = s' j'}
@@ -202,16 +205,16 @@ variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒟 : Type u₃} [Category.
 /-- The fibre of the inverse image of a transition morphism of a family with constant right-hand
 side is the comparison of the factorization `s j' = G (A u) ≫ s j`. -/
 theorem inverseImage_map_liftConst_fiber {j' j : J} (u : j' ⟶ j) :
-    ((inverseImage F G).map ((Comma.liftConst (R := forget F) A Y s hs).map u)).fiber =
+    ((inverseImage F G).map ((Comma.liftConst (R := CategoryTheory.Pseudofunctor.CoGrothendieck.forget F) A Y s hs).map u)).fiber =
       (F.mapComp' (s j).op.toLoc (G.map (A.map u)).op.toLoc (s j').op.toLoc
         (congrArg (fun k : G.obj (A.obj j') ⟶ Y.base => k.op.toLoc) (hs u))).hom.toNatTrans.app
           Y.fiber :=
   squareFiber_mapId F (s j').op.toLoc (s j).op.toLoc (G.map (A.map u)).op.toLoc
     (s j' ≫ 𝟙 Y.base).op.toLoc rfl
-    (inverseImage_square F G ((Comma.liftConst (R := forget F) A Y s hs).map u)) _ Y.fiber
+    (inverseImage_square F G ((Comma.liftConst (R := CategoryTheory.Pseudofunctor.CoGrothendieck.forget F) A Y s hs).map u)) _ Y.fiber
 
-variable (θ : Comma.liftConst (R := forget F) A Y s hs ⋙ inverseImage F G ⟶
-    Comma.liftConst (R := forget F) A' Y' s' hs' ⋙ inverseImage F G)
+variable (θ : Comma.liftConst (R := CategoryTheory.Pseudofunctor.CoGrothendieck.forget F) A Y s hs ⋙ inverseImage F G ⟶
+    Comma.liftConst (R := CategoryTheory.Pseudofunctor.CoGrothendieck.forget F) A' Y' s' hs' ⋙ inverseImage F G)
   (f : Y.base ⟶ Y'.base)
   (hf : ∀ j, G.map (θ.app j).base ≫ s' j = s j ≫ f)
 
@@ -234,36 +237,36 @@ def descentFiber (j : J) :
     (F.mapComp' f.op.toLoc (s j).op.toLoc (s j ≫ f).op.toLoc rfl).hom.toNatTrans.app Y'.fiber
 
 /-- The morphism read on a member is invertible when the fibre of `θ.app j` is. -/
-theorem isIso_descentFiber (j : J) (h : IsIso (θ.app j).fiber) :
-    IsIso (descentFiber θ f hf j) := by
-  have e : descentFiber θ f hf j = (asIso (θ.app j).fiber ≪≫
-      (Cat.Hom.toNatIso (F.mapComp' (s' j).op.toLoc (G.map (θ.app j).base).op.toLoc
+theorem isIso_descentFiber (j : J) (h : CategoryTheory.IsIso (θ.app j).fiber) :
+    CategoryTheory.IsIso (descentFiber θ f hf j) := by
+  have e : descentFiber θ f hf j = (CategoryTheory.asIso (θ.app j).fiber ≪≫
+      (CategoryTheory.Cat.Hom.toNatIso (F.mapComp' (s' j).op.toLoc (G.map (θ.app j).base).op.toLoc
         (s j ≫ f).op.toLoc (descentFiber_square θ f hf j))).symm.app Y'.fiber ≪≫
-      (Cat.Hom.toNatIso (F.mapComp' f.op.toLoc (s j).op.toLoc (s j ≫ f).op.toLoc rfl)).app
+      (CategoryTheory.Cat.Hom.toNatIso (F.mapComp' f.op.toLoc (s j).op.toLoc (s j ≫ f).op.toLoc rfl)).app
         Y'.fiber).hom := rfl
   rw [e]
-  exact Iso.isIso_hom _
+  exact CategoryTheory.Iso.isIso_hom _
 
 /-- The object `(X, f^* L')` of `∫ᶜ F`. -/
 abbrev descentTarget : ∫ᶜ F := ⟨Y.base, (F.map f.op.toLoc).toFunctor.obj Y'.fiber⟩
 
 /-- The family `j ↦ (A j, (X, f^* L'), s j)`. -/
-abbrev descentComma : J ⥤ Comma G (forget F) :=
-  Comma.liftConst (R := forget F) A (descentTarget f) s hs
+abbrev descentComma : J ⥤ CategoryTheory.Comma G (CategoryTheory.Pseudofunctor.CoGrothendieck.forget F) :=
+  Comma.liftConst (R := CategoryTheory.Pseudofunctor.CoGrothendieck.forget F) A (descentTarget f) s hs
 
 /-- The cartesian morphism of triples `(A j, (X, f^* L'), s j) ⟶ (A' j, (X', L'), s' j)` given by
 the base of `θ.app j` and `(f, 𝟙)`. -/
 def descentCartesian (j : J) :
     (descentComma (hs := hs) (Y' := Y') f).obj j ⟶
-      (Comma.liftConst (R := forget F) A' Y' s' hs').obj j where
+      (Comma.liftConst (R := CategoryTheory.Pseudofunctor.CoGrothendieck.forget F) A' Y' s' hs').obj j where
   left := (θ.app j).base
   right := ⟨f, 𝟙 _⟩
   w := hf j
 
 /-- The morphism of triples `(β j, (f, φ))` attached to a morphism `φ : L ⟶ f^* L'`. -/
 def descentHom (φ : Y.fiber ⟶ (F.map f.op.toLoc).toFunctor.obj Y'.fiber) (j : J) :
-    (Comma.liftConst (R := forget F) A Y s hs).obj j ⟶
-      (Comma.liftConst (R := forget F) A' Y' s' hs').obj j where
+    (Comma.liftConst (R := CategoryTheory.Pseudofunctor.CoGrothendieck.forget F) A Y s hs).obj j ⟶
+      (Comma.liftConst (R := CategoryTheory.Pseudofunctor.CoGrothendieck.forget F) A' Y' s' hs').obj j where
   left := (θ.app j).base
   right := ⟨f, φ⟩
   w := hf j
@@ -271,13 +274,13 @@ def descentHom (φ : Y.fiber ⟶ (F.map f.op.toLoc).toFunctor.obj Y'.fiber) (j :
 /-- The fibre of the inverse image of the cartesian morphism of triples `descentCartesian θ f hf j`
 is an isomorphism. -/
 theorem isIso_inverseImage_map_descentCartesian_fiber (j : J) :
-    IsIso ((inverseImage F G).map (descentCartesian θ f hf j)).fiber :=
-  isIso_squareFiber F _ _ _ _ _ _ _ _ (IsIso.id _)
+    CategoryTheory.IsIso ((inverseImage F G).map (descentCartesian θ f hf j)).fiber :=
+  isIso_squareFiber F _ _ _ _ _ _ _ _ (CategoryTheory.IsIso.id _)
 
 /-- **`θ.app j` is the vertical morphism `ψ j` followed by the inverse image of the cartesian
 morphism of triples.** -/
 theorem eq_ι_map_descentFiber_comp (j : J) :
-    θ.app j = (ι (G.op.toPseudofunctor.comp F) (A.obj j)).map (descentFiber θ f hf j) ≫
+    θ.app j = (CategoryTheory.Pseudofunctor.CoGrothendieck.ι (G.op.toPseudofunctor.comp F) (A.obj j)).map (descentFiber θ f hf j) ≫
       (inverseImage F G).map (descentCartesian θ f hf j) := by
   refine (hom_eq_mk_of_fiber_eq (θ.app j) _ ?_).trans
     (ι_map_comp_eq (F := G.op.toPseudofunctor.comp F) (descentFiber θ f hf j)
@@ -287,12 +290,12 @@ theorem eq_ι_map_descentFiber_comp (j : J) :
     (F.mapComp' (s' j).op.toLoc (G.map (θ.app j).base).op.toLoc (s j ≫ f).op.toLoc
       (descentFiber_square θ f hf j)).hom.toNatTrans.app Y'.fiber)
   refine (Iso.eq_comp_hom_comp_hom_comp_inv_comp_inv (θ.app j).fiber
-    ((Cat.Hom.toNatIso (F.mapComp' (s' j).op.toLoc (G.map (θ.app j).base).op.toLoc
+    ((CategoryTheory.Cat.Hom.toNatIso (F.mapComp' (s' j).op.toLoc (G.map (θ.app j).base).op.toLoc
       (s j ≫ f).op.toLoc (descentFiber_square θ f hf j))).symm.app Y'.fiber)
-    ((Cat.Hom.toNatIso (F.mapComp' f.op.toLoc (s j).op.toLoc (s j ≫ f).op.toLoc rfl)).app
+    ((CategoryTheory.Cat.Hom.toNatIso (F.mapComp' f.op.toLoc (s j).op.toLoc (s j ≫ f).op.toLoc rfl)).app
       Y'.fiber)).trans ?_
   exact congrArg (descentFiber θ f hf j ≫ ·)
-    ((Category.id_comp _).symm.trans (congrArg (· ≫ _)
+    ((CategoryTheory.Category.id_comp _).symm.trans (congrArg (· ≫ _)
       (CategoryTheory.Functor.map_id (F.map (s j).op.toLoc).toFunctor
         ((F.map f.op.toLoc).toFunctor.obj Y'.fiber)).symm))
 
@@ -307,37 +310,37 @@ theorem eq_inverseImage_map_of_map_eq (φ : Y.fiber ⟶ (F.map f.op.toLoc).toFun
     (F.mapComp' (s' j).op.toLoc (G.map (θ.app j).base).op.toLoc (s j ≫ f).op.toLoc
       (descentFiber_square θ f hf j)).hom.toNatTrans.app Y'.fiber
   refine (Iso.eq_comp_hom_comp_hom_comp_inv_comp_inv (θ.app j).fiber
-    ((Cat.Hom.toNatIso (F.mapComp' (s' j).op.toLoc (G.map (θ.app j).base).op.toLoc
+    ((CategoryTheory.Cat.Hom.toNatIso (F.mapComp' (s' j).op.toLoc (G.map (θ.app j).base).op.toLoc
       (s j ≫ f).op.toLoc (descentFiber_square θ f hf j))).symm.app Y'.fiber)
-    ((Cat.Hom.toNatIso (F.mapComp' f.op.toLoc (s j).op.toLoc (s j ≫ f).op.toLoc rfl)).app
+    ((CategoryTheory.Cat.Hom.toNatIso (F.mapComp' f.op.toLoc (s j).op.toLoc (s j ≫ f).op.toLoc rfl)).app
       Y'.fiber)).trans ?_
   exact congrArg (· ≫ _) h.symm
 
 /-- The cartesian morphisms of triples `descentCartesian θ f hf j` are natural in `j`. -/
 theorem descentCartesian_naturality {j' j : J} (u : j' ⟶ j) :
     (descentComma (hs := hs) (Y' := Y') f).map u ≫ descentCartesian θ f hf j =
-      descentCartesian θ f hf j' ≫ (Comma.liftConst (R := forget F) A' Y' s' hs').map u :=
-  Comma.hom_ext _ _ (congrArg Hom.base (θ.naturality u))
-    ((Category.id_comp _).trans (Category.comp_id _).symm)
+      descentCartesian θ f hf j' ≫ (Comma.liftConst (R := CategoryTheory.Pseudofunctor.CoGrothendieck.forget F) A' Y' s' hs').map u :=
+  CategoryTheory.Comma.hom_ext _ _ (congrArg CategoryTheory.Pseudofunctor.CoGrothendieck.Hom.base (θ.naturality u))
+    ((CategoryTheory.Category.id_comp _).trans (CategoryTheory.Category.comp_id _).symm)
 
 /-- **Naturality of the morphisms read on the members**, as morphisms of `∫ᶜ (F ∘ G)`. -/
 theorem ι_map_descentFiber_naturality {j' j : J} (u : j' ⟶ j) :
-    (ι (G.op.toPseudofunctor.comp F) (A.obj j')).map (descentFiber θ f hf j') ≫
+    (CategoryTheory.Pseudofunctor.CoGrothendieck.ι (G.op.toPseudofunctor.comp F) (A.obj j')).map (descentFiber θ f hf j') ≫
         (inverseImage F G).map ((descentComma (hs := hs) (Y' := Y') f).map u) =
-      (inverseImage F G).map ((Comma.liftConst (R := forget F) A Y s hs).map u) ≫
-        (ι (G.op.toPseudofunctor.comp F) (A.obj j)).map (descentFiber θ f hf j) := by
+      (inverseImage F G).map ((Comma.liftConst (R := CategoryTheory.Pseudofunctor.CoGrothendieck.forget F) A Y s hs).map u) ≫
+        (CategoryTheory.Pseudofunctor.CoGrothendieck.ι (G.op.toPseudofunctor.comp F) (A.obj j)).map (descentFiber θ f hf j) := by
   refine hom_ext_of_comp_right _ _ ((inverseImage F G).map (descentCartesian θ f hf j))
-    ((Category.id_comp (A.map u)).trans (Category.comp_id (A.map u)).symm)
+    ((CategoryTheory.Category.id_comp (A.map u)).trans (CategoryTheory.Category.comp_id (A.map u)).symm)
     (isIso_inverseImage_map_descentCartesian_fiber θ f hf j) ?_
-  refine (Category.assoc _ _ _).trans ?_
+  refine (CategoryTheory.Category.assoc _ _ _).trans ?_
   refine (congrArg (_ ≫ ·) (((inverseImage F G).map_comp _ _).symm.trans
     ((congrArg (inverseImage F G).map (descentCartesian_naturality θ f hf u)).trans
       ((inverseImage F G).map_comp _ _)))).trans ?_
-  refine (Category.assoc _ _ _).symm.trans ?_
+  refine (CategoryTheory.Category.assoc _ _ _).symm.trans ?_
   refine (congrArg (· ≫ _) (eq_ι_map_descentFiber_comp θ f hf j').symm).trans ?_
   refine (θ.naturality u).symm.trans ?_
   refine (congrArg (_ ≫ ·) (eq_ι_map_descentFiber_comp θ f hf j)).trans ?_
-  exact (Category.assoc _ _ _).symm
+  exact (CategoryTheory.Category.assoc _ _ _).symm
 
 /-- **Naturality of the morphisms read on the members**: for `u : j' ⟶ j`, the inverse image of
 `ψ j` along `G (A u)` is `ψ j'` up to the comparisons of the factorization `s j' = G (A u) ≫ s j`
@@ -353,16 +356,16 @@ theorem descentFiber_naturality {j' j : J} (u : j' ⟶ j) :
         (F.map (G.map (A.map u)).op.toLoc).toFunctor.map (descentFiber θ f hf j) := by
   have h₁ : (⟨A.map u, descentFiber θ f hf j' ≫
         ((inverseImage F G).map ((descentComma (hs := hs) (Y' := Y') f).map u)).fiber⟩ :
-      (inverseImage F G).obj ((Comma.liftConst (R := forget F) A Y s hs).obj j') ⟶
+      (inverseImage F G).obj ((Comma.liftConst (R := CategoryTheory.Pseudofunctor.CoGrothendieck.forget F) A Y s hs).obj j') ⟶
         (inverseImage F G).obj ((descentComma (hs := hs) (Y' := Y') f).obj j)) =
-      ⟨A.map u, ((inverseImage F G).map ((Comma.liftConst (R := forget F) A Y s hs).map u)).fiber ≫
+      ⟨A.map u, ((inverseImage F G).map ((Comma.liftConst (R := CategoryTheory.Pseudofunctor.CoGrothendieck.forget F) A Y s hs).map u)).fiber ≫
         (F.map (G.map (A.map u)).op.toLoc).toFunctor.map (descentFiber θ f hf j)⟩ :=
     (ι_map_comp_eq (F := G.op.toPseudofunctor.comp F) (descentFiber θ f hf j')
       ((inverseImage F G).map ((descentComma (hs := hs) (Y' := Y') f).map u))).symm.trans
       ((ι_map_descentFiber_naturality θ f hf u).trans
         (comp_ι_map_eq (F := G.op.toPseudofunctor.comp F) (descentFiber θ f hf j)
-          ((inverseImage F G).map ((Comma.liftConst (R := forget F) A Y s hs).map u))))
-  have h' := eq_of_heq (Hom.mk.inj h₁).2
+          ((inverseImage F G).map ((Comma.liftConst (R := CategoryTheory.Pseudofunctor.CoGrothendieck.forget F) A Y s hs).map u))))
+  have h' := eq_of_heq (CategoryTheory.Pseudofunctor.CoGrothendieck.Hom.mk.inj h₁).2
   refine Eq.trans ?_ (h'.trans ?_)
   · exact congrArg (descentFiber θ f hf j' ≫ ·)
       (inverseImage_map_liftConst_fiber (Y := descentTarget f) (hs := hs) u).symm
@@ -387,11 +390,11 @@ theorem descentFiber_compat {c j : J} (u₁ u₂ : c ⟶ j) :
         (F.map (G.map (A.map u₂)).op.toLoc).toFunctor.map (descentFiber θ f hf j) := by
   have h₁ := descentFiber_naturality θ f hf u₁
   have h₂ := descentFiber_naturality θ f hf u₂
-  rw [← Category.assoc, ← h₂, ← Cat.Hom.inv_hom_id_toNatTrans_app_assoc
+  rw [← CategoryTheory.Category.assoc, ← h₂, ← CategoryTheory.Cat.Hom.inv_hom_id_toNatTrans_app_assoc
     (F.mapComp' (s j).op.toLoc (G.map (A.map u₁)).op.toLoc (s c).op.toLoc
       (congrArg (fun k : G.obj (A.obj c) ⟶ Y.base => k.op.toLoc) (hs u₁))) Y.fiber
     ((F.map (G.map (A.map u₁)).op.toLoc).toFunctor.map (descentFiber θ f hf j)), ← h₁]
-  simp only [Category.assoc, Cat.Hom.hom_inv_id_toNatTrans_app_assoc]
+  simp only [CategoryTheory.Category.assoc, CategoryTheory.Cat.Hom.hom_inv_id_toNatTrans_app_assoc]
 
 /-- **The pairwise condition** (Stacks 04W3) for the morphism read on a member `j`, on two
 morphisms `p₁ p₂ : P ⟶ G (A j)` of `𝒮` through which the images of two morphisms
@@ -420,7 +423,7 @@ theorem descentFiber_compat_of_factor {c j : J} (u₁ u₂ : c ⟶ j) {P : 𝒮}
     (congrArg (fun k : P ⟶ Y.base => k.op.toLoc) hp.symm) v.op.toLoc
     (G.map (A.map u₁)).op.toLoc (G.map (A.map u₂)).op.toLoc
     (congrArg (fun k => k.op.toLoc) hv₁) (congrArg (fun k => k.op.toLoc) hv₂) (s c).op.toLoc
-    (congrArg (fun k => k.op.toLoc) ((Category.assoc _ _ _).symm.trans
+    (congrArg (fun k => k.op.toLoc) ((CategoryTheory.Category.assoc _ _ _).symm.trans
       ((congrArg (· ≫ s j) hv₁).trans (hs u₁))))
     (congrArg (fun k : G.obj (A.obj c) ⟶ Y.base => k.op.toLoc) (hs u₁))
     (congrArg (fun k : G.obj (A.obj c) ⟶ Y.base => k.op.toLoc) (hs u₂))
@@ -450,12 +453,12 @@ theorem map_map_eq_descentFiber_of_span
     fun u => F.mapComp'_hom_naturality (s _).op.toLoc (G.map (A.map u)).op.toLoc (s c).op.toLoc
       (congrArg (fun k : G.obj (A.obj c) ⟶ Y.base => k.op.toLoc) (hs u)) φ
   have hc : (F.map (s c).op.toLoc).toFunctor.map φ = descentFiber θ f hf c :=
-    (cancel_mono ((Cat.Hom.toNatIso (F.mapComp' (s j₀).op.toLoc (G.map (A.map u₂)).op.toLoc
+    (CategoryTheory.cancel_mono ((CategoryTheory.Cat.Hom.toNatIso (F.mapComp' (s j₀).op.toLoc (G.map (A.map u₂)).op.toLoc
       (s c).op.toLoc (congrArg (fun k : G.obj (A.obj c) ⟶ Y.base => k.op.toLoc) (hs u₂)))).app
         ((F.map f.op.toLoc).toFunctor.obj Y'.fiber)).hom).mp
       ((hφ u₂).trans ((congrArg (_ ≫ ·) (congrArg _ h₀)).trans
         (descentFiber_naturality θ f hf u₂).symm))
-  refine hinj _ _ ((cancel_epi ((Cat.Hom.toNatIso (F.mapComp' (s j).op.toLoc
+  refine hinj _ _ ((CategoryTheory.cancel_epi ((CategoryTheory.Cat.Hom.toNatIso (F.mapComp' (s j).op.toLoc
     (G.map (A.map u₁)).op.toLoc (s c).op.toLoc
       (congrArg (fun k : G.obj (A.obj c) ⟶ Y.base => k.op.toLoc) (hs u₁)))).app Y.fiber).hom).mp ?_)
   exact (hφ u₁).symm.trans ((congrArg (· ≫ _) hc).trans (descentFiber_naturality θ f hf u₁))
@@ -465,3 +468,4 @@ end Descent
 end CategoryTheory.Pseudofunctor.CoGrothendieck
 
 end
+end Stacks

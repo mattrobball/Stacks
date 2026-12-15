@@ -45,38 +45,40 @@ h site had no analogue.
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Objects and morphisms of the big h category over a scheme -/
 
 /-- A scheme contained in a big h site, together with a morphism to `S`, regarded as an object of
 the big h category over `S`. -/
-public def BigHOver.mk {Y : Scheme.{u}} (hY : B.Contains Y) (p : Y ⟶ S) : BigHOver B S hS :=
+public def BigHOver.mk {Y : AlgebraicGeometry.Scheme.{u}} (hY : B.Contains Y) (p : Y ⟶ S) : BigHOver B S hS :=
   Over.mk (ObjectProperty.homMk (X := B.obj Y hY) (Y := B.obj S hS) p)
 
 /-- The underlying scheme of `AlgebraicGeometry.BigHOver.mk` is the given scheme. -/
-public theorem BigHOver.toScheme_obj_mk {Y : Scheme.{u}} (hY : B.Contains Y) (p : Y ⟶ S) :
+public theorem BigHOver.toScheme_obj_mk {Y : AlgebraicGeometry.Scheme.{u}} (hY : B.Contains Y) (p : Y ⟶ S) :
     (BigHOver.toScheme B S hS).obj (BigHOver.mk B S hS hY p) = Y :=
   rfl
 
 /-- A morphism of schemes over `S` into a scheme contained in a big h site, regarded as a
 morphism of the big h category over `S`. -/
-public def BigHOver.homMk {Y : Scheme.{u}} (hY : B.Contains Y) (p : Y ⟶ S)
+public def BigHOver.homMk {Y : AlgebraicGeometry.Scheme.{u}} (hY : B.Contains Y) (p : Y ⟶ S)
     {T : BigHOver B S hS} (h : (BigHOver.toScheme B S hS).obj T ⟶ Y)
     (w : h ≫ p = B.inclusion.map T.hom) : T ⟶ BigHOver.mk B S hS hY p :=
   Over.homMk (ObjectProperty.homMk h) (by apply ObjectProperty.hom_ext; exact w)
 
 /-- The underlying morphism of schemes of `AlgebraicGeometry.BigHOver.homMk` is the given
 morphism. -/
-public theorem BigHOver.toScheme_map_homMk {Y : Scheme.{u}} (hY : B.Contains Y) (p : Y ⟶ S)
+public theorem BigHOver.toScheme_map_homMk {Y : AlgebraicGeometry.Scheme.{u}} (hY : B.Contains Y) (p : Y ⟶ S)
     {T : BigHOver B S hS} (h : (BigHOver.toScheme B S hS).obj T ⟶ Y)
     (w : h ≫ p = B.inclusion.map T.hom) :
     (BigHOver.toScheme B S hS).map (BigHOver.homMk B S hS hY p h w) = h :=
@@ -91,17 +93,18 @@ The projective hypersurface `Proj (A[T₀,T₁]/(f₂T₀ - f₁T₁))` has size
 Its structure morphism to `Spec A` is of finite presentation, hence locally of finite type and
 quasi-compact, so this is Stacks 000R (5). -/
 public theorem Scheme.size_proj_modificationGrading_lt {κ : Cardinal.{u}} (A : Type u)
-    [CommRing A] (f₁ f₂ : A) (hA : (Spec (CommRingCat.of A)).size < κ) :
+    [CommRing A] (f₁ f₂ : A) (hA : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of A))) < κ) :
     letI := (Stacks.AlmostBlowUp.twoGeneratorSquare A f₁ f₂).modificationGraded
-    (AlgebraicGeometry.Proj (Stacks.AlmostBlowUp.modificationGrading A f₁ f₂)).size < κ := by
+    (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Proj (Stacks.AlmostBlowUp.modificationGrading A f₁ f₂))) < κ := by
   let := (Stacks.AlmostBlowUp.twoGeneratorSquare A f₁ f₂).modificationGraded
   have hfp := Stacks.AlmostBlowUp.finitePresentation_modificationToBase A f₁ f₂
-  let : LocallyOfFinitePresentation (Stacks.AlmostBlowUp.modificationToBase A f₁ f₂) :=
+  let : AlgebraicGeometry.LocallyOfFinitePresentation (Stacks.AlmostBlowUp.modificationToBase A f₁ f₂) :=
     hfp.locallyOfFinitePresentation
-  let : QuasiCompact (Stacks.AlmostBlowUp.modificationToBase A f₁ f₂) := hfp.quasiCompact
+  let : AlgebraicGeometry.QuasiCompact (Stacks.AlmostBlowUp.modificationToBase A f₁ f₂) := hfp.quasiCompact
   exact Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact
     (Stacks.AlmostBlowUp.modificationToBase A f₁ f₂) hA
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -63,35 +63,37 @@ chapter on Chow homology; the degree here is its image under `Cardinal.toENat`.
 * [Stacks Project, Tag 0BAE](https://stacks.math.columbia.edu/tag/0BAE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The reduced closure of a point -/
 
-instance reducedPointClosure_isReduced (X : Scheme.{u}) (z : X) :
-    IsReduced (reducedPointClosure X z).subscheme :=
+instance reducedPointClosure_isReduced (X : AlgebraicGeometry.Scheme.{u}) (z : X) :
+    AlgebraicGeometry.IsReduced (reducedPointClosure X z).subscheme :=
   Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal ⟨closure {z}, isClosed_closure⟩
 
 /-- The closure of a point with its reduced induced structure is an integral scheme. -/
-instance reducedPointClosure_isIntegral (X : Scheme.{u}) (z : X) :
-    IsIntegral (reducedPointClosure X z).subscheme := by
+instance reducedPointClosure_isIntegral (X : AlgebraicGeometry.Scheme.{u}) (z : X) :
+    AlgebraicGeometry.IsIntegral (reducedPointClosure X z).subscheme := by
   let I := reducedPointClosure X z
   let e : I.subscheme ≃ₜ (closure {z} : Set X) :=
     Homeomorph.setCongr (reducedPointClosure_support X z)
   have : IrreducibleSpace I.subscheme :=
     e.irreducibleSpace_iff.mpr (Subtype.irreducibleSpace isIrreducible_singleton.closure)
-  exact isIntegral_of_irreducibleSpace_of_isReduced I.subscheme
+  exact AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced I.subscheme
 
 /-- A morphism of schemes carries the reduced closure of a point of its source into the reduced
 closure of the image point: the image of the closure is contained in the closure of the image,
 so the factorization criterion of Stacks 0356 applies. -/
 @[ega "IV 13.2.4" "partial"]
-theorem exists_reducedPointClosure_map {X S : Scheme.{u}} (f : X ⟶ S) (η : X) :
+theorem exists_reducedPointClosure_map {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (η : X) :
     ∃ g : (reducedPointClosure X η).subscheme ⟶ (reducedPointClosure S (f η)).subscheme,
       g ≫ (reducedPointClosure S (f η)).subschemeι =
         (reducedPointClosure X η).subschemeι ≫ f := by
@@ -108,7 +110,7 @@ theorem exists_reducedPointClosure_map {X S : Scheme.{u}} (f : X ⟶ S) (η : X)
   simpa using hclosure
 
 /-- The generic point of the reduced closure of a point is that point. -/
-theorem reducedPointClosureι_genericPoint (X : Scheme.{u}) (z : X) :
+theorem reducedPointClosureι_genericPoint (X : AlgebraicGeometry.Scheme.{u}) (z : X) :
     (reducedPointClosure X z).subschemeι
         (genericPoint (reducedPointClosure X z).subscheme) = z := by
   let I := reducedPointClosure X z
@@ -145,18 +147,18 @@ theorem ringKrullDim_eq_iSup_minimalQuotients {R : Type u} [CommRing R] :
     exact le_iSup_of_le p.val le_rfl
 
 theorem genericPointOfMinimalStalkPrime_specializes
-    {X : Scheme.{u}} (x : X)
+    {X : AlgebraicGeometry.Scheme.{u}} (x : X)
     (p : {p : PrimeSpectrum (X.presheaf.stalk x) //
       p.asIdeal ∈ (⊥ : Ideal (X.presheaf.stalk x)).minimalPrimes}) :
     (genericPointOfMinimalStalkPrime x p).val ⤳ x := by
   have hmem : (genericPointOfMinimalStalkPrime x p).val ∈ Set.range (X.fromSpecStalk x) :=
-    ⟨OrderDual.ofDual (primeSpectrumOrderIsoSpec (X.presheaf.stalk x) p.val), rfl⟩
-  rwa [Scheme.range_fromSpecStalk] at hmem
+    ⟨OrderDual.ofDual (AlgebraicGeometry.primeSpectrumOrderIsoSpec (X.presheaf.stalk x) p.val), rfl⟩
+  rwa [AlgebraicGeometry.Scheme.range_fromSpecStalk] at hmem
 
 /-- The local ring at `x` of the reduced closure of the generic point named by a minimal prime
 `p` of `𝒪_{X,x}` is `𝒪_{X,x} ⧸ p`. -/
 theorem reducedPointClosure_stalk_dim_eq_quotient
-    {X : Scheme.{u}} (x : X)
+    {X : AlgebraicGeometry.Scheme.{u}} (x : X)
     (p : {p : PrimeSpectrum (X.presheaf.stalk x) //
       p.asIdeal ∈ (⊥ : Ideal (X.presheaf.stalk x)).minimalPrimes}) :
     ∃ z : (reducedPointClosure X (genericPointOfMinimalStalkPrime x p)).subscheme,
@@ -178,31 +180,31 @@ theorem reducedPointClosure_stalk_dim_eq_quotient
   let φ : X.presheaf.stalk x →+* I.subscheme.presheaf.stalk z := φcat.hom
   have hsurj : Function.Surjective φ :=
     (I.subschemeι.stalkMap_surjective z).comp (ConcreteCategory.bijective_of_isIso eX.hom).2
-  let pSpec : Spec (CommRingCat.of (X.presheaf.stalk x)) :=
-    OrderDual.ofDual (primeSpectrumOrderIsoSpec (X.presheaf.stalk x) p.val)
-  have hdiag : Spec.map φcat ≫ X.fromSpecStalk x =
+  let pSpec : AlgebraicGeometry.Spec (CommRingCat.of (X.presheaf.stalk x)) :=
+    OrderDual.ofDual (AlgebraicGeometry.primeSpectrumOrderIsoSpec (X.presheaf.stalk x) p.val)
+  have hdiag : AlgebraicGeometry.Spec.map φcat ≫ X.fromSpecStalk x =
       I.subscheme.fromSpecStalk z ≫ I.subschemeι := by
-    have hcongr : Spec.map eX.hom ≫ X.fromSpecStalk x = X.fromSpecStalk (I.subschemeι z) := by
+    have hcongr : AlgebraicGeometry.Spec.map eX.hom ≫ X.fromSpecStalk x = X.fromSpecStalk (I.subschemeι z) := by
       simpa [eX, TopCat.Presheaf.stalkCongr] using
-        (Scheme.SpecMap_stalkSpecializes_fromSpecStalk (X := X) (Inseparable.of_eq hz.symm).ge)
-    change Spec.map (eX.hom ≫ I.subschemeι.stalkMap z) ≫ X.fromSpecStalk x = _
-    rw [Spec.map_comp, Category.assoc, hcongr,
-      Scheme.SpecMap_stalkMap_fromSpecStalk I.subschemeι]
-  have hpSpec : pSpec = (Spec.map φcat) (genericPoint (Spec (I.subscheme.presheaf.stalk z))) := by
+        (AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk (X := X) (Inseparable.of_eq hz.symm).ge)
+    change AlgebraicGeometry.Spec.map (eX.hom ≫ I.subschemeι.stalkMap z) ≫ X.fromSpecStalk x = _
+    rw [AlgebraicGeometry.Spec.map_comp, Category.assoc, hcongr,
+      AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk I.subschemeι]
+  have hpSpec : pSpec = (AlgebraicGeometry.Spec.map φcat) (genericPoint (AlgebraicGeometry.Spec (I.subscheme.presheaf.stalk z))) := by
     apply (X.fromSpecStalk x).isEmbedding.injective
     change η.val = _
     calc
       η.val = I.subschemeι (genericPoint I.subscheme) :=
         (reducedPointClosureι_genericPoint X η.val).symm
       _ = (I.subscheme.fromSpecStalk z ≫ I.subschemeι)
-            (genericPoint (Spec (I.subscheme.presheaf.stalk z))) := by
-        rw [Scheme.Hom.comp_apply, fromSpecStalk_genericPoint]
-      _ = _ := by rw [← hdiag, Scheme.Hom.comp_apply]
+            (genericPoint (AlgebraicGeometry.Spec (I.subscheme.presheaf.stalk z))) := by
+        rw [AlgebraicGeometry.Scheme.Hom.comp_apply, fromSpecStalk_genericPoint]
+      _ = _ := by rw [← hdiag, AlgebraicGeometry.Scheme.Hom.comp_apply]
   have hker : RingHom.ker φ = p.val.asIdeal := by
-    have hq : (OrderDual.ofDual (specOrderIsoPrimeSpectrum (.of (X.presheaf.stalk x))
-        ((Spec.map φcat) (genericPoint (Spec (I.subscheme.presheaf.stalk z)))))).asIdeal =
+    have hq : (OrderDual.ofDual (AlgebraicGeometry.specOrderIsoPrimeSpectrum (.of (X.presheaf.stalk x))
+        ((AlgebraicGeometry.Spec.map φcat) (genericPoint (AlgebraicGeometry.Spec (I.subscheme.presheaf.stalk z)))))).asIdeal =
         RingHom.ker φ := by
-      rw [genericPoint_eq_bot_of_affine]
+      rw [AlgebraicGeometry.genericPoint_eq_bot_of_affine]
       change (PrimeSpectrum.comap φ (⊥ : PrimeSpectrum (I.subscheme.presheaf.stalk z))).asIdeal = _
       rw [PrimeSpectrum.comap_asIdeal, RingHom.ker_eq_comap_bot]
       rfl
@@ -216,7 +218,7 @@ theorem reducedPointClosure_stalk_dim_eq_quotient
 /-- A morphism of schemes which is surjective on the stalk at a point is an isomorphism on the
 residue field there. -/
 private theorem residueFieldMap_isIso_of_stalkMap_surjective
-    {X Y : Scheme.{u}} (i : X ⟶ Y) (x : X)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ Y) (x : X)
     (hsurj : Function.Surjective (i.stalkMap x).hom) :
     IsIso (i.residueFieldMap x) := by
   let φ := (i.residueFieldMap x).hom
@@ -226,7 +228,7 @@ private theorem residueFieldMap_isIso_of_stalkMap_surjective
     obtain ⟨a, ha⟩ := hsurj b₀
     refine ⟨Y.residue (i x) a, ?_⟩
     have hnat' := congrArg (fun k : Y.presheaf.stalk (i x) →+* X.residueField x => k a)
-      (congrArg CommRingCat.Hom.hom (Scheme.residue_residueFieldMap i x))
+      (congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.residue_residueFieldMap i x))
     change φ (Y.residue (i x) a) = X.residue x ((i.stalkMap x).hom a) at hnat'
     rwa [ha, hb₀] at hnat'
   exact (ConcreteCategory.isIso_iff_bijective _).2 ⟨RingHom.injective φ, hsurj'⟩
@@ -234,7 +236,7 @@ private theorem residueFieldMap_isIso_of_stalkMap_surjective
 /-- In a commuting square whose two vertical maps are surjective on stalks, the residue-field
 transcendence degree of the top map at a point equals that of the bottom map at its image. -/
 theorem residueFieldTrdeg_eq_of_closedSquare
-    {A X B S : Scheme.{u}} (i : A ⟶ X) (j : B ⟶ S) (g : A ⟶ B)
+    {A X B S : AlgebraicGeometry.Scheme.{u}} (i : A ⟶ X) (j : B ⟶ S) (g : A ⟶ B)
     (f : X ⟶ S) (a : A) (hsq : g ≫ j = i ≫ f)
     (hi : Function.Surjective (i.stalkMap a).hom)
     (hj : Function.Surjective (j.stalkMap (g a)).hom) :
@@ -261,8 +263,8 @@ theorem residueFieldTrdeg_eq_of_closedSquare
   let χ := ((S.residueFieldCongr hp).hom).hom
   have hcat : j.residueFieldMap (g a) ≫ g.residueFieldMap a =
       (S.residueFieldCongr hp).hom ≫ f.residueFieldMap (i a) ≫ i.residueFieldMap a := by
-    have h := Scheme.Hom.residueFieldMap_congr hsq a
-    rw [Scheme.residueFieldMap_comp, Scheme.residueFieldMap_comp] at h
+    have h := AlgebraicGeometry.Scheme.Hom.residueFieldMap_congr hsq a
+    rw [AlgebraicGeometry.Scheme.residueFieldMap_comp, AlgebraicGeometry.Scheme.residueFieldMap_comp] at h
     simpa [hp] using h
   have hring : φ.comp jρ = ι.comp (ψ.comp χ) := by
     have h := congrArg CommRingCat.Hom.hom hcat
@@ -291,9 +293,9 @@ private alias functionFieldTrdeg_eq_genericResidueFieldTrdeg :=
 on stalks: with `A` and `B` integral and `g : A ⟶ B` dominant and locally of finite type, the
 dimension formula for `g` reads off the residue-field degrees of `f`. -/
 theorem integralSquare_dimension_add_residueFieldTrdeg_le
-    {A X B S : Scheme.{u}} (i : A ⟶ X) (j : B ⟶ S) (g : A ⟶ B)
-    (f : X ⟶ S) [IsIntegral A] [IsIntegral B] [IsDominant g]
-    [IsLocallyNoetherian B] [LocallyOfFiniteType g] (a : A)
+    {A X B S : AlgebraicGeometry.Scheme.{u}} (i : A ⟶ X) (j : B ⟶ S) (g : A ⟶ B)
+    (f : X ⟶ S) [AlgebraicGeometry.IsIntegral A] [AlgebraicGeometry.IsIntegral B] [AlgebraicGeometry.IsDominant g]
+    [AlgebraicGeometry.IsLocallyNoetherian B] [AlgebraicGeometry.LocallyOfFiniteType g] (a : A)
     (hsq : g ≫ j = i ≫ f)
     (hi : ∀ z : A, Function.Surjective (i.stalkMap z).hom)
     (hj : ∀ z : B, Function.Surjective (j.stalkMap z).hom) :
@@ -321,3 +323,4 @@ private alias minimalStalkComponent_dimension_add_residueFieldTrdeg_le :=
 end AlgebraicGeometry
 
 end
+end Stacks

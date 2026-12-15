@@ -30,15 +30,17 @@ their containment being carried as a hypothesis.
 * [Stacks Project, Tag 021R](https://stacks.math.columbia.edu/tag/021R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The comparison of a fibre product in the slice over `S` with the product of its two
 factors.  It is a monomorphism, because a generalized point of a fibre product is determined by
@@ -66,3 +68,4 @@ theorem contains_pullback_left (B : BigFppfSite.{u}) {X Y Z : Over S} (f : X ⟶
 end AlgebraicGeometry.BigFppfSite
 
 end
+end Stacks

@@ -24,28 +24,30 @@ sections cut out the same closed subscheme `T ×_W W_red`, whose ideal is the im
 * [Stacks Project, Tag 0GHM](https://stacks.math.columbia.edu/tag/0GHM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalRing
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] sheaf_hasColimits
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- An ideal `K` of the ring of an affine object `T` of the site is the kernel on global sections
 of a closed immersion `T' ⟶ T` of the site, namely of the closed subscheme cut out by `K`. -/
 theorem exists_siteHom_ker_appTop_eq (T : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (K : Ideal Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)) :
     ∃ (T' : BigFppfOver B S hS) (h : T' ⟶ T),
       _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map h) ∧
         RingHom.ker ((BigFppfOver.toScheme B S hS).map h).appTop.hom = K := by
   let X := (BigFppfOver.toScheme B S hS).obj T
-  let I : X.IdealSheafData := Scheme.IdealSheafData.ofIdealTop K
+  let I : X.IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop K
   let ι := I.subschemeι
   let T' : BigFppfOver B S hS := Over.mk (ObjectProperty.homMk
     (X := ⟨I.subscheme, Scheme.size_lt_of_isClosedImmersion ι T.left.property⟩) (Y := B.obj hS)
@@ -53,9 +55,9 @@ theorem exists_siteHom_ker_appTop_eq (T : BigFppfOver B S hS)
   refine ⟨T', Over.homMk (ObjectProperty.homMk ι) rfl,
     inferInstanceAs (_root_.AlgebraicGeometry.IsClosedImmersion ι), ?_⟩
   change RingHom.ker ι.appTop.hom = K
-  have h1 : ι.ker = I := Scheme.IdealSheafData.ker_subschemeι I
-  rw [Scheme.ker_of_isAffine ι] at h1
-  exact (Scheme.IdealSheafData.equivOfIsAffine (X := X)).symm.injective h1
+  have h1 : ι.ker = I := AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι I
+  rw [AlgebraicGeometry.Scheme.ker_of_isAffine ι] at h1
+  exact (AlgebraicGeometry.Scheme.IdealSheafData.equivOfIsAffine (X := X)).symm.injective h1
 
 variable {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   [IsLinearTopology A A]
@@ -74,37 +76,37 @@ theorem exists_siteHom_of_mem_range_stageIncl (D : QuotientSystem B S hS A)
     (L : { I : Ideal A // IsWeakIdealOfDefinition I }) {T : BigFppfOver B S hS}
     {x : (formalSpectrum D).obj.obj (op T)}
     (hx : x ∈ (Subfunctor.range (stageIncl D L).hom).obj (op T)) :
-    ∃ g : T ⟶ D.stageObj L, (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm x =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g ≫ stageIncl D L := by
+    ∃ g : T ⟶ D.stageObj L, (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm x =
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g ≫ stageIncl D L := by
   let Jt := BigFppfOver.topology B S hS
   have : Jt.Subcanonical := bigFppfOver_subcanonical B S hS
   obtain ⟨z₀, rfl⟩ := hx
-  refine ⟨(Sheaf.sheafifiedYoneda Jt).preimage ((Sheaf.sectionEquiv Jt).symm z₀), ?_⟩
+  refine ⟨(CategoryTheory.Sheaf.sheafifiedYoneda Jt).preimage ((CategoryTheory.Sheaf.sectionEquiv Jt).symm z₀), ?_⟩
   rw [Functor.map_preimage]
-  apply (Sheaf.sectionEquiv Jt).injective
-  rw [Sheaf.sectionEquiv_comp, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
+  apply (CategoryTheory.Sheaf.sectionEquiv Jt).injective
+  rw [CategoryTheory.Sheaf.sectionEquiv_comp, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
 
 omit [IsTopologicalRing A] [IsLinearTopology A A] in
 /-- Conversely a morphism of the site into a stage gives a section in the range of the stage. -/
 theorem mem_range_stageIncl_of_eq (D : QuotientSystem B S hS A)
     (L : { I : Ideal A // IsWeakIdealOfDefinition I }) {T : BigFppfOver B S hS}
     {x : (formalSpectrum D).obj.obj (op T)} (g : T ⟶ D.stageObj L)
-    (hg : (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm x =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g ≫ stageIncl D L) :
+    (hg : (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm x =
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g ≫ stageIncl D L) :
     x ∈ (Subfunctor.range (stageIncl D L).hom).obj (op T) := by
-  refine ⟨Sheaf.sectionEquiv _ ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g),
+  refine ⟨CategoryTheory.Sheaf.sectionEquiv _ ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g),
     ?_⟩
-  rw [← Sheaf.sectionEquiv_comp, ← hg, Equiv.apply_symm_apply]
+  rw [← CategoryTheory.Sheaf.sectionEquiv_comp, ← hg, Equiv.apply_symm_apply]
 
 omit [IsTopologicalRing A] [IsLinearTopology A A] in
 /-- A morphism `T' ⟶ Spec(A/J) ⟶ Spec A` factors through `Spec(A/L)` exactly when its ring map
 kills `L`. -/
 theorem exists_factor_stageQuotientSpecMap_iff (D : QuotientSystem B S hS A)
-    (L : { I : Ideal A // IsWeakIdealOfDefinition I }) {X : Scheme.{u}}
-    (φ : X ⟶ Spec (.of A)) :
+    (L : { I : Ideal A // IsWeakIdealOfDefinition I }) {X : AlgebraicGeometry.Scheme.{u}}
+    (φ : X ⟶ AlgebraicGeometry.Spec (.of A)) :
     (∃ l : X ⟶ (BigFppfOver.toScheme B S hS).obj (D.stageObj L),
         l ≫ stageQuotientSpecMap D L = φ) ↔
-      ∀ ξ : Γ(Spec (.of A), ⊤), (Scheme.ΓSpecIso (.of A)).hom ξ ∈ L.val → φ.appTop ξ = 0 := by
+      ∀ ξ : Γ(AlgebraicGeometry.Spec (.of A), ⊤), (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).hom ξ ∈ L.val → φ.appTop ξ = 0 := by
   have : _root_.AlgebraicGeometry.IsClosedImmersion (stageQuotientSpecMap D L) :=
     _root_.AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
   rw [Scheme.exists_factor_iff_ker_appTop_le]
@@ -123,7 +125,7 @@ theorem mem_range_powStage_of_eq_of_isAffine
     (hfrep' : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS f'.hom)
     (hfet' : Space.HasPropertyULift.{u + 1} B S hS
       (fun _ _ g ↦ Space.IsEtaleULift.{u + 1} B S hS g.hom) f'.hom hfrep')
-    (k : ℕ) {T : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    (k : ℕ) {T : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     {x : (formalSpectrum D).obj.obj (op T)}
     (hx : x ∈ (Subfunctor.range (stageIncl D (powNilWeakIdeal hopen k)).hom).obj (op T))
     (y : (formalSpectrum D').obj.obj (op T)) (hxy : f.hom.app (op T) x = f'.hom.app (op T) y) :
@@ -134,12 +136,12 @@ theorem mem_range_powStage_of_eq_of_isAffine
   let a := topologicalNilradical A
   let a' := topologicalNilradical A'
   obtain ⟨g, hg⟩ := exists_siteHom_of_mem_range_stageIncl D _ hx
-  obtain ⟨J', g', hg'₀⟩ := exists_stage_hom hA' D' T ((Sheaf.sectionEquiv Jt).symm y)
-  have hg' : (Sheaf.sectionEquiv Jt).symm y =
-      (Sheaf.sheafifiedYoneda Jt).map g' ≫ stageIncl D' J' := hg'₀
+  obtain ⟨J', g', hg'₀⟩ := exists_stage_hom hA' D' T ((CategoryTheory.Sheaf.sectionEquiv Jt).symm y)
+  have hg' : (CategoryTheory.Sheaf.sectionEquiv Jt).symm y =
+      (CategoryTheory.Sheaf.sheafifiedYoneda Jt).map g' ≫ stageIncl D' J' := hg'₀
   let ψ := (q.map g ≫ stageQuotientSpecMap D (powNilWeakIdeal hopen k)).appTop
   let ψ' := (q.map g' ≫ stageQuotientSpecMap D' J').appTop
-  let c := Ideal.comap (Scheme.ΓSpecIso (.of A)).hom.hom a
+  let c := Ideal.comap (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).hom.hom a
   let K := Ideal.map ψ.hom c
   obtain ⟨T', h₀, -, hker⟩ := exists_siteHom_ker_appTop_eq T K
   -- the restriction of `x` to `T'` lies in the reduction stage
@@ -149,12 +151,12 @@ theorem mem_range_powStage_of_eq_of_isAffine
       ((exists_factor_stageQuotientSpecMap_iff D _ _).2 fun ξ hξ => by
         have hξK : ψ ξ ∈ K := Ideal.mem_map_of_mem _ (show ξ ∈ c from hξ)
         rw [← hker] at hξK
-        rw [q.map_comp, Category.assoc, Scheme.Hom.comp_appTop]
+        rw [q.map_comp, Category.assoc, AlgebraicGeometry.Scheme.Hom.comp_appTop]
         exact hξK)
     refine mem_range_stageIncl_of_eq D _ z ?_
     rw [hz]
-    apply (Sheaf.sectionEquiv Jt).injective
-    rw [Equiv.apply_symm_apply, Functor.map_comp, Category.assoc, Sheaf.sectionEquiv_map_comp,
+    apply (CategoryTheory.Sheaf.sectionEquiv Jt).injective
+    rw [Equiv.apply_symm_apply, Functor.map_comp, Category.assoc, CategoryTheory.Sheaf.sectionEquiv_map_comp,
       ← hg, Equiv.apply_symm_apply]
   -- hence it maps into `W_red`, and so does the restriction of `y`
   obtain ⟨r, hr⟩ := exists_mapsTo_reduction_of_mem_range_nilStage hA D hred f _ hx₀
@@ -165,14 +167,14 @@ theorem mem_range_powStage_of_eq_of_isAffine
   obtain ⟨z', hz'⟩ := exists_siteHom_of_mem_range_stageIncl D' _ hy₀
   obtain ⟨l', hl'⟩ := (stage_factor_iff hA' D' J' (nilWeakIdeal hA') g' h₀).1 ⟨z', by
     rw [← hz']
-    apply (Sheaf.sectionEquiv Jt).injective
-    rw [Equiv.apply_symm_apply, Functor.map_comp, Category.assoc, Sheaf.sectionEquiv_map_comp,
+    apply (CategoryTheory.Sheaf.sectionEquiv Jt).injective
+    rw [Equiv.apply_symm_apply, Functor.map_comp, Category.assoc, CategoryTheory.Sheaf.sectionEquiv_map_comp,
       ← hg', Equiv.apply_symm_apply]⟩
-  have hψ' : Ideal.map ψ'.hom (Ideal.comap (Scheme.ΓSpecIso (.of A')).hom.hom a') ≤ K := by
+  have hψ' : Ideal.map ψ'.hom (Ideal.comap (AlgebraicGeometry.Scheme.ΓSpecIso (.of A')).hom.hom a') ≤ K := by
     rw [Ideal.map_le_iff_le_comap]
     intro ξ hξ
     have := ((exists_factor_stageQuotientSpecMap_iff D' _ _).1 ⟨l', hl'⟩) ξ hξ
-    rw [q.map_comp, Category.assoc, Scheme.Hom.comp_appTop] at this
+    rw [q.map_comp, Category.assoc, AlgebraicGeometry.Scheme.Hom.comp_appTop] at this
     change ψ' ξ ∈ K
     rw [← hker]
     exact this
@@ -181,25 +183,25 @@ theorem mem_range_powStage_of_eq_of_isAffine
     change (Ideal.map ψ.hom c) ^ (k + 1) = ⊥
     rw [← Ideal.map_pow, eq_bot_iff, Ideal.map_le_iff_le_comap]
     intro ξ hξ
-    have hξ' : ξ ∈ Ideal.comap (Scheme.ΓSpecIso (.of A)).hom.hom (a ^ (k + 1)) :=
+    have hξ' : ξ ∈ Ideal.comap (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).hom.hom (a ^ (k + 1)) :=
       Ideal.le_comap_pow _ (k + 1) hξ
     have := ((exists_factor_stageQuotientSpecMap_iff D (powNilWeakIdeal hopen k)
       (stageQuotientSpecMap D (powNilWeakIdeal hopen k))).1 ⟨𝟙 _, Category.id_comp _⟩) ξ hξ'
     change ψ ξ ∈ (⊥ : Ideal Γ((BigFppfOver.toScheme B S hS).obj T, ⊤))
-    simp only [ψ, Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply, this,
+    simp only [ψ, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply, this,
       map_zero, Submodule.zero_mem]
   -- conclude
   obtain ⟨z, hz⟩ := (stage_factor_iff hA' D' J' (powNilWeakIdeal hopen' k) g' (𝟙 T)).2
     ((exists_factor_stageQuotientSpecMap_iff D' _ _).2 fun ξ hξ => by
-      have hpow : ξ ∈ (Ideal.comap (Scheme.ΓSpecIso (.of A')).hom.hom a') ^ (k + 1) := by
-        let e := (Scheme.ΓSpecIso (.of A')).commRingCatIsoToRingEquiv
-        have h1 : Ideal.comap (Scheme.ΓSpecIso (.of A')).hom.hom (a' ^ (k + 1)) =
-            (Ideal.comap (Scheme.ΓSpecIso (.of A')).hom.hom a') ^ (k + 1) := by
+      have hpow : ξ ∈ (Ideal.comap (AlgebraicGeometry.Scheme.ΓSpecIso (.of A')).hom.hom a') ^ (k + 1) := by
+        let e := (AlgebraicGeometry.Scheme.ΓSpecIso (.of A')).commRingCatIsoToRingEquiv
+        have h1 : Ideal.comap (AlgebraicGeometry.Scheme.ΓSpecIso (.of A')).hom.hom (a' ^ (k + 1)) =
+            (Ideal.comap (AlgebraicGeometry.Scheme.ΓSpecIso (.of A')).hom.hom a') ^ (k + 1) := by
           change Ideal.comap e _ = (Ideal.comap e _) ^ (k + 1)
           rw [← Ideal.map_symm, ← Ideal.map_symm, Ideal.map_pow]
         rw [← h1]
         exact hξ
-      have hle : Ideal.map ψ'.hom ((Ideal.comap (Scheme.ΓSpecIso (.of A')).hom.hom a') ^ (k + 1))
+      have hle : Ideal.map ψ'.hom ((Ideal.comap (AlgebraicGeometry.Scheme.ΓSpecIso (.of A')).hom.hom a') ^ (k + 1))
           ≤ K ^ (k + 1) := by
         rw [Ideal.map_pow]
         exact Ideal.pow_right_mono hψ' (k + 1)
@@ -220,7 +222,7 @@ theorem isSheaf_range_stageIncl (hA : IsWeaklyAdmissible A) (D : QuotientSystem 
     mono_formalSpectrumInclusion_of_isWeaklyAdmissible hA D (OrderDual.toDual L)
   have : Mono (stageIncl D L).hom := (sheafToPresheaf Jt (Type (u + 1))).map_mono _
   exact (isSheaf_iff_isSheaf_of_type Jt _).1 ((Presheaf.isSheaf_of_iso_iff (asIso
-    (Subfunctor.toRange (stageIncl D L).hom))).1 ((Sheaf.sheafifiedYoneda Jt).obj _).property)
+    (Subfunctor.toRange (stageIncl D L).hom))).1 ((CategoryTheory.Sheaf.sheafifiedYoneda Jt).obj _).property)
 
 /-- **The `k`-th stage is independent of the chart.** -/
 theorem mem_range_powStage_of_eq
@@ -256,3 +258,4 @@ theorem mem_range_powStage_of_eq
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

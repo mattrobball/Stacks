@@ -38,17 +38,19 @@ categories of functors over the site from any category over the site.
   postcomposition with `Θ` is an equivalence.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace CategoryTheory.Functor.IsFiberedInGroupoids
+open scoped _root_.CategoryTheory.Functor
 
 /-- **In a category fibred in groupoids a morphism over an isomorphism is an isomorphism.** -/
 theorem isIso_of_isIso_map {𝒮 𝒞 : Type*} [Category 𝒮] [Category 𝒞] {p : 𝒮 ⥤ 𝒞}
-    (hp : p.IsFiberedInGroupoids) {y x : 𝒮} (φ : y ⟶ x) (hφ : IsIso (p.map φ)) : IsIso φ := by
+    (hp : (IsFiberedInGroupoids p)) {y x : 𝒮} (φ : y ⟶ x) (hφ : IsIso (p.map φ)) : IsIso φ := by
   obtain ⟨χ, ⟨hχ, hχφ⟩, -⟩ := hp.unique_lift φ (𝟙 x) (CategoryTheory.inv (p.map φ)) (by simp)
   refine ⟨χ, ?_, hχφ⟩
   exact (hp.unique_lift φ φ (𝟙 _) (by simp)).unique (y₁ := φ ≫ χ) (y₂ := 𝟙 y)
@@ -57,9 +59,10 @@ theorem isIso_of_isIso_map {𝒮 𝒞 : Type*} [Category 𝒮] [Category 𝒞] {
 end CategoryTheory.Functor.IsFiberedInGroupoids
 
 namespace AlgebraicGeometry.PolarizedOverSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local irreducible] Space.modulePullback Space.modulePullbackCompIso
-        Scheme.Modules.pullback
+        AlgebraicGeometry.Scheme.Modules.pullback
   Space.representedSmallEtaleModuleEquivalence SmallEtale.restrictModule
 
 variable {B : BigFppfSite.{u}} (P : PolarizedFamily B)
@@ -71,7 +74,7 @@ abbrev polarizedArrow : Arrow (Site B) := Arrow.mk P.structureMapOverIntegers
 abbrev polarizedEtaleModule :
     SheafOfModules.{u} (Space.representedSchemeStructureSheaf B integerBase (hZ B)
       (polarizedArrow P).left) :=
-  (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+  (SmallEtale.associatedModule (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B integerBase (hZ B)).obj (polarizedArrow P).left)
     (polarizedArrow P).left.left.property).obj P.lineBundle
 
@@ -94,18 +97,18 @@ theorem isQuasicoherentOnSite_polarizedSpaceModule :
   rw [polarizedSpaceModule, Space.representedSmallEtaleModuleEquivalence_functor_obj]
   exact (Space.isQuasicoherentOnSite_representedSmallEtaleModule_iff B integerBase (hZ B)
     (polarizedArrow P).left (polarizedEtaleModule P)).mpr
-    (_root_.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_associatedModule_of_isQuasicoherent
+    (SmallEtale.isQuasicoherentOnSite_associatedModule_of_isQuasicoherent
       (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B integerBase (hZ B)).obj (polarizedArrow P).left)
       (polarizedArrow P).left.left.property P.lineBundle (isQuasicoherent_lineBundle P))
 
 /-- The unit of the associated-module adjunction is an isomorphism at the polarization. -/
 instance isIso_unit_lineBundle :
-    IsIso ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction
+    IsIso ((SmallEtale.associatedModuleAdjunction
         (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B integerBase (hZ B)).obj (polarizedArrow P).left)
         (polarizedArrow P).left.left.property).unit.app P.lineBundle) :=
-  _root_.AlgebraicGeometry.SmallEtale.unitIsoOnQuasicoherent (associatedBigEtaleSite B)
+  SmallEtale.unitIsoOnQuasicoherent (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B integerBase (hZ B)).obj (polarizedArrow P).left)
     (polarizedArrow P).left.left.property ⟨P.lineBundle, isQuasicoherent_lineBundle P⟩
 
@@ -117,7 +120,7 @@ def zariskiPolarizedSpaceModuleIso :
   (zariskiRestriction (polarizedArrow P)).mapIso
       ((Space.representedSmallEtaleModuleEquivalence B integerBase (hZ B)
         (polarizedArrow P).left).unitIso.app (polarizedEtaleModule P)).symm ≪≫
-    (asIso ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction
+    (asIso ((SmallEtale.associatedModuleAdjunction
         (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B integerBase (hZ B)).obj (polarizedArrow P).left)
         (polarizedArrow P).left.left.property).unit.app P.lineBundle)).symm
@@ -152,7 +155,7 @@ def toPolarizedRepresentedOfPolarizedHom :
     change IsPullback (𝟙 P.total) P.toBase P.toBase (B.inclusion.map (𝟙 P.base))
     rw [B.inclusion.map_id P.base]
     exact IsPullback.id_horiz P.toBase
-  lineBundleIso := (Scheme.Modules.pullbackId P.total).app P.lineBundle ≪≫
+  lineBundleIso := (AlgebraicGeometry.Scheme.Modules.pullbackId P.total).app P.lineBundle ≪≫
     (zariskiPolarizedSpaceModuleIso P).symm
 
 /-- The comparison `Θ(x P) ⟶ P` maps to the identity of the base. -/
@@ -186,11 +189,12 @@ variable (B) in
 from any category over the site. -/
 theorem isEquivalence_postcompFunctor_toPolarizedBased
     (𝒵 : BasedCategory.{v, w} (Site B)) :
-    (BasedFunctor.postcompFunctor 𝒵 (toPolarizedBased B)).IsEquivalence :=
-  BasedCategory.Equivalence.isEquivalence_postcompFunctor_of_fullyFaithful (toPolarizedBased B)
+    (CategoryTheory.BasedFunctor.postcompFunctor 𝒵 (toPolarizedBased B)).IsEquivalence :=
+  CategoryTheory.BasedCategory.Equivalence.isEquivalence_postcompFunctor_of_fullyFaithful (toPolarizedBased B)
     (Functor.FullyFaithful.ofFullyFaithful (toPolarized B)) representedOfPolarized
     toPolarizedRepresentedOfPolarizedIso isHomLift_toPolarizedRepresentedOfPolarizedIso 𝒵
 
 end AlgebraicGeometry.PolarizedOverSpace
 
 end
+end Stacks

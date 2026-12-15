@@ -56,7 +56,7 @@ theorem eq_of_iso_free {T : Scheme.{u}} [Nonempty T] {a b : ℕ}
       SheafOfModules.free.{u} (R := T.ringCatSheaf) (ULift.{u} (Fin b))) : a = b := by
   obtain ⟨t⟩ := ‹Nonempty T›
   have : Nontrivial Γ(T, ⊤) := RingHom.domain_nontrivial (T.presheaf.Γgerm t).hom
-  let L := ((moduleGlobalSectionsFreeIso T a).symm ≪≫ (moduleGlobalSections T).mapIso e ≪≫
+  let L := ((moduleGlobalSectionsFreeIso T a).symm ≪≫ (Cohomology.AffineBase.moduleGlobalSections T).mapIso e ≪≫
     moduleGlobalSectionsFreeIso T b).toLinearEquiv
   simpa using L.finrank_eq
 
@@ -123,7 +123,7 @@ theorem exists_thickening_point {n : ℕ} (hn : 1 ≤ n) :
 /-- **The rank on the generic fibre is the rank on a thickening.** Let `f` be universally closed
 over a local domain, `E` finite locally free, free of rank `r'` on the generic fibre and of rank
 `r` on the thickening `Xₙ`, `n ≥ 1`. If the generic fibre is nonempty, `r = r'`. -/
-theorem rank_genericFibre_eq [UniversallyClosed f] (E : X.Modules) (hE : E.IsFiniteLocallyFree)
+theorem rank_genericFibre_eq [UniversallyClosed f] (E : X.Modules) (hE : (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree E))
     {r r' n : ℕ} (hn : 1 ≤ n)
     (eη : genericFibreRestrict A f E ≅ SheafOfModules.free.{u} (ULift.{u} (Fin r')))
     (en : thickeningRestrict A f n E ≅ SheafOfModules.free.{u} (ULift.{u} (Fin r)))
@@ -144,7 +144,7 @@ theorem rank_genericFibre_eq [UniversallyClosed f] (E : X.Modules) (hE : E.IsFin
 /-- **`E|_{X_η} ≅ 𝒪_X^r|_{X_η}`** for `E` as in `rank_genericFibre_eq`: if the generic fibre is
 empty both sides are zero, and else the two ranks agree. -/
 theorem nonempty_genericFibreRestrict_iso_free [UniversallyClosed f] (E : X.Modules)
-    (hE : E.IsFiniteLocallyFree) {r r' n : ℕ} (hn : 1 ≤ n)
+    (hE : (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree E)) {r r' n : ℕ} (hn : 1 ≤ n)
     (eη : genericFibreRestrict A f E ≅ SheafOfModules.free.{u} (ULift.{u} (Fin r')))
     (en : thickeningRestrict A f n E ≅ SheafOfModules.free.{u} (ULift.{u} (Fin r))) :
     Nonempty (genericFibreRestrict A f E ≅
@@ -258,13 +258,13 @@ theorem finrank_cohomologyOver_zero (F : X.Modules) :
     Module.finrank A (cohomologyOver A f 0 F) =
       Module.finrank Γ(Spec (CommRingCat.of A), ⊤) Γ(F, ⊤) := by
   let := baseModule f F ⊤
-  let j := ((moduleGlobalSections X).rightDerivedZeroIsoSelf.app F).toLinearEquiv
+  let j := ((Cohomology.AffineBase.moduleGlobalSections X).rightDerivedZeroIsoSelf.app F).toLinearEquiv
   let jA : cohomologyOver A f 0 F ≃+ Γ(F, ⊤) := j.toAddEquiv
   exact congrArg Cardinal.toNat <|
     rank_eq_of_equiv_equiv (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom jA
       (ConcreteCategory.bijective_of_isIso _) fun a m =>
         (LinearEquiv.map_smul j (((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ f.appTop).hom a)
-          (show ((moduleGlobalSections X).rightDerived 0).obj F from m)).trans
+          (show ((Cohomology.AffineBase.moduleGlobalSections X).rightDerived 0).obj F from m)).trans
           (congrArg (· • j m) (congrArg
             (fun φ => φ.hom ((Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom a))
             (Stacks.AffineAlgebraEquivalence.appLE_top_top f (le_preimage_top f ⊤))).symm)

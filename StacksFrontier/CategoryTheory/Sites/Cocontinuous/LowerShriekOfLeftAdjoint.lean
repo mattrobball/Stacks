@@ -84,7 +84,7 @@ universe v₃ v₄ v₅ u₃ u₄ u₅
 category and with no size hypothesis: restriction along a left adjoint `L` is itself a right
 adjoint, so each category of left extensions along `L`, being a structured arrow category over
 that restriction functor, has an initial object. -/
-instance hasLeftKanExtension_of_isLeftAdjoint {X : Type u₃} [Category.{v₃} X] {Y : Type u₄}
+instance _root_.Stacks.CategoryTheory.Functor.hasLeftKanExtension_of_isLeftAdjoint {X : Type u₃} [Category.{v₃} X] {Y : Type u₄}
     [Category.{v₄} Y] {A : Type u₅} [Category.{v₅} A] (L : X ⥤ Y) [L.IsLeftAdjoint] (F : X ⥤ A) :
     L.HasLeftKanExtension F :=
   have h : ((whiskeringLeft X Y A).obj L).IsRightAdjoint :=
@@ -94,7 +94,7 @@ instance hasLeftKanExtension_of_isLeftAdjoint {X : Type u₃} [Category.{v₃} X
 /-- A functor that is a right adjoint has pointwise right Kan extensions along it, with values in
 any category and with no size hypothesis: the category indexing the limit which computes the
 extension at an object has an initial object. -/
-instance hasPointwiseRightKanExtensionAt_of_isRightAdjoint {X : Type u₃} [Category.{v₃} X]
+instance _root_.Stacks.CategoryTheory.Functor.hasPointwiseRightKanExtensionAt_of_isRightAdjoint {X : Type u₃} [Category.{v₃} X]
     {Y : Type u₄} [Category.{v₄} Y] {A : Type u₅} [Category.{v₅} A] (L : X ⥤ Y) [L.IsRightAdjoint]
     (F : X ⥤ A) (Z : Y) : L.HasPointwiseRightKanExtensionAt F Z :=
   have : Limits.HasInitial (StructuredArrow Z L) :=
@@ -161,7 +161,7 @@ shriek along `G` is naturally isomorphic to the inverse-image functor associated
 noncomputable def lowerShriek_iso_sheafPullbackCocontinuous [G.IsRightAdjoint]
     [W.IsCocontinuous K J] (adj : W ⊣ G) :
     Functor.sheafPullbackConstruction.sheafPullback G AddCommGrpCat.{max u₂ v₂} J K ≅
-      W.sheafPullbackCocontinuous AddCommGrpCat.{max u₂ v₂} K J := by
+      (CategoryTheory.Functor.sheafPullbackCocontinuous W AddCommGrpCat.{max u₂ v₂}) K J := by
   let e : (Functor.whiskeringLeft Dᵒᵖ Cᵒᵖ AddCommGrpCat.{max u₂ v₂}).obj W.op ≅ G.op.lan :=
     Adjunction.leftAdjointUniq (Adjunction.whiskerLeft AddCommGrpCat.{max u₂ v₂} adj.op)
       (G.op.lanAdjunction AddCommGrpCat.{max u₂ v₂})
@@ -175,9 +175,9 @@ noncomputable def sheafPushforwardContinuous_iso_sheafPushforwardCocontinuous [W
     [W.IsCocontinuous K J] (adj : W ⊣ G) :
     G.sheafPushforwardContinuous AddCommGrpCat.{max u₂ v₂} J K ≅
       W.sheafPushforwardCocontinuous AddCommGrpCat.{max u₂ v₂} K J :=
-  (adj.sheafPushforwardCocontinuousIso (A := AddCommGrpCat.{max u₂ v₂}) (J := K) (K := J)).symm
+  ((CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := adj) (A := AddCommGrpCat.{max u₂ v₂}) (J := K) (K := J))).symm
 
-open CategoryTheory.Adjunction in
+open _root_.CategoryTheory.Adjunction in
 /-- **Stacks 08P3 (1), exactness.** The lower-shriek functor on abelian sheaves associated to
 `G` is exact. -/
 @[stacks 08P3 "part (1), exactness"]
@@ -187,7 +187,7 @@ theorem lowerShriek_exact [G.IsRightAdjoint] :
   rw [exactFunctor_iff]
   refine ⟨?_, ?_⟩
   · let h :=
-      nonempty_adjunction_preservesFiniteLimits_isRightAdjoint_and_iso_sheafPushforwardCocontinuous
+      CategoryTheory.Adjunction.nonempty_adjunction_preservesFiniteLimits_isRightAdjoint_and_iso_sheafPushforwardCocontinuous
         AddCommGrpCat.{max u₂ v₂} J K (Adjunction.ofIsRightAdjoint G)
     let : HasFiniteLimits AddCommGrpCat.{max u₂ v₂} := inferInstance
     let : PreservesFiniteLimits (presheafToSheaf K AddCommGrpCat.{max u₂ v₂}) := inferInstance

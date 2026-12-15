@@ -19,6 +19,7 @@ the Sylvester matrix by a row weight plus a column weight, and the determinant b
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial
 
 
@@ -91,3 +92,4 @@ theorem natDegree_resultant_le_of_weightedDegree_le {R : Type*} [CommRing R] {Ψ
       exact key Ψ (w * m) m hΨw _ _ hij
 
 end Polynomial
+end Stacks

@@ -164,13 +164,15 @@ finer identity in `Z_k(E)`, resp. `Z_{k+r}(E')`; applying the class map of an
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -202,7 +204,7 @@ abbrev gysinBaseChangeHom :
 theorem isPullback_gysinBaseChange :
     IsPullback (gysinBaseChangeHom D p hp p' hp' f E)
       (gysinBaseChangeSubspace D p hp p' hp' f E).val.ι E.val.ι f :=
-  Subfunctor.isPullback_preimage f E.val
+  CategoryTheory.Subfunctor.isPullback_preimage f E.val
 
 end BaseChange
 
@@ -972,3 +974,4 @@ end FlatPullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

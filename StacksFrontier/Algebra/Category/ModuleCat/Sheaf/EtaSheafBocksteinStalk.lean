@@ -650,9 +650,9 @@ private lemma stalkHomologyIso_inv_map_homologyπ (x : X)
   let := stalkModuleFunctor_preservesZeroMorphisms X x
   let := preservesHomology_stalkModuleFunctor X x
   have hcy := apply_comp_eq
-    (ShortComplex.mapCyclesIso_inv_comp_iCycles (K.sc n) (stalkModuleFunctor X x)) u
+    (CategoryTheory.ShortComplex.mapCyclesIso_inv_comp_iCycles (K.sc n) (stalkModuleFunctor X x)) u
   have hpi := apply_comp_comp
-    (ShortComplex.π_comp_mapHomologyIso_inv (K.sc n) (stalkModuleFunctor X x)) u
+    (CategoryTheory.ShortComplex.π_comp_mapHomologyIso_inv (K.sc n) (stalkModuleFunctor X x)) u
   have hmono : Function.Injective
       (((stalkComplexFunctor X x).obj K).iCycles n).hom :=
     (ModuleCat.mono_iff_injective _).mp inferInstance

@@ -117,12 +117,14 @@ functor rather than the existence of some equivalence.
 * [Stacks Project, Tag 0H11](https://stacks.math.columbia.edu/tag/0H11)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.ObjectProperty
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w t t'
 
@@ -171,7 +173,7 @@ end Transfer
 /-! ### The parasitic part and its left orthogonal -/
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
   [HasDerivedCategory.{t} (fppfModules B S hS 𝒳)]
 
 /-- The subcategory `D_{Parasitic ∩ LQCoh^fbc}(𝒪_𝒳) ⊂ D_{LQCoh^fbc}(𝒪_𝒳)`, obtained from the
@@ -296,8 +298,8 @@ private lemma admissibility_aux (hunit : IsIso adj.unit)
       derivedLocallyQuasicoherentFlatBaseChange B E h S hS 𝒳 K →
         derivedLocallyQuasicoherentFlatBaseChange B E h S hS 𝒳
           (FlatFppf.parasiticFreePart B S hS 𝒳 Lsh K)) :
-    (derivedParasiticInLQCoh B E h S hS 𝒳).IsLeftAdmissible ∧
-      ((derivedParasiticFreeInLQCoh B E h S hS 𝒳).IsRightAdmissible ∧
+    (CategoryTheory.ObjectProperty.IsLeftAdmissible (derivedParasiticInLQCoh B E h S hS 𝒳)) ∧
+      ((CategoryTheory.ObjectProperty.IsRightAdmissible (derivedParasiticFreeInLQCoh B E h S hS 𝒳)) ∧
         derivedParasiticInLQCoh B E h S hS 𝒳 =
           (derivedParasiticFreeInLQCoh B E h S hS 𝒳).rightOrthogonal) ∧
       ((derivedParasiticFreeInLQCoh B E h S hS 𝒳).ι ⋙
@@ -306,13 +308,13 @@ private lemma admissibility_aux (hunit : IsIso adj.unit)
       (derivedParasiticInLQCoh B E h S hS 𝒳).trW :=
     isLocalization_of_eq _ (derivedQuasicoherentW_eq_trW B E h S hS 𝒳)
   have hsemi := semiorthogonal_derivedParasiticInLQCoh B E h S hS 𝒳 Lsh adj hunit hshriek
-  have hmain := tfae_isRightAdmissible_isLeftAdmissible_extensionProduct_and_isEquivalence_ι_comp
+  have hmain := CategoryTheory.ObjectProperty.tfae_isRightAdmissible_isLeftAdmissible_extensionProduct_and_isEquivalence_ι_comp
     (derivedParasiticFreeInLQCoh B E h S hS 𝒳) (derivedParasiticInLQCoh B E h S hS 𝒳)
-  have h₂ : (derivedParasiticInLQCoh B E h S hS 𝒳).IsLeftAdmissible ∧
+  have h₂ : (CategoryTheory.ObjectProperty.IsLeftAdmissible (derivedParasiticInLQCoh B E h S hS 𝒳)) ∧
       derivedParasiticFreeInLQCoh B E h S hS 𝒳 =
         (derivedParasiticInLQCoh B E h S hS 𝒳).leftOrthogonal :=
     (hmain.1.out 3 2).mp hsemi
-  have h₁ : (derivedParasiticFreeInLQCoh B E h S hS 𝒳).IsRightAdmissible ∧
+  have h₁ : (CategoryTheory.ObjectProperty.IsRightAdmissible (derivedParasiticFreeInLQCoh B E h S hS 𝒳)) ∧
       derivedParasiticInLQCoh B E h S hS 𝒳 =
         (derivedParasiticFreeInLQCoh B E h S hS 𝒳).rightOrthogonal :=
     (hmain.1.out 3 1).mp hsemi
@@ -342,16 +344,16 @@ under retracts of `D_{LQCoh^fbc}(𝒪_𝒳)`. -/
 D(𝒳_fppf, 𝒪_𝒳) is a strictly full saturated triangulated subcategory there"]
 theorem isSaturated_derivedParasiticFree :
     (derivedParasiticFree B E h S hS 𝒳).IsClosedUnderIsomorphisms ∧
-      (derivedParasiticFree B E h S hS 𝒳).IsSaturated ∧
+      (CategoryTheory.ObjectProperty.IsSaturated (derivedParasiticFree B E h S hS 𝒳)) ∧
       (derivedParasiticFree B E h S hS 𝒳).IsTriangulated := by
-  have hortho := (isStableUnderRetracts_rightOrthogonal_and_leftOrthogonal
+  have hortho := (CategoryTheory.ObjectProperty.isStableUnderRetracts_rightOrthogonal_and_leftOrthogonal
     (derivedParasiticLocallyQuasicoherentFlatBaseChange B E h S hS 𝒳)).2
   have hiso : (derivedParasiticFree B E h S hS 𝒳).IsClosedUnderIsomorphisms :=
     ⟨fun e hX => ⟨prop_of_iso _ e hX.1, prop_of_iso _ e hX.2⟩⟩
   have hretract : (derivedParasiticFree B E h S hS 𝒳).IsStableUnderRetracts :=
     ⟨fun r hY => ⟨hortho.of_retract r hY.1,
       IsStableUnderRetracts.of_retract r hY.2⟩⟩
-  exact ⟨hiso, IsSaturated.of_isStableUnderRetracts _, inferInstance⟩
+  exact ⟨hiso, CategoryTheory.ObjectProperty.IsSaturated.of_isStableUnderRetracts _, inferInstance⟩
 
 /-- The inclusion `𝒜 ⟶ D_{LQCoh^fbc}(𝒪_𝒳)` of **Stacks 0H11**, with `𝒜` presented as the
 subcategory `AlgebraicGeometry.Stack.derivedParasiticFree` of `D(𝒳_{fppf}, 𝒪_𝒳)`. -/
@@ -377,3 +379,4 @@ end Ambient
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

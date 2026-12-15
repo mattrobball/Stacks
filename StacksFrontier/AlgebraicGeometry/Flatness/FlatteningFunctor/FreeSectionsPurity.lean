@@ -27,22 +27,24 @@ locally projective, the whole scheme being an affine open cover of itself.
 * [Stacks Project, Tag 0CW4](https://stacks.math.columbia.edu/tag/0CW4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A quasi-coherent module on an affine scheme whose global sections are a projective module
 over the global functions is locally projective: the whole scheme is an affine open cover of
 itself on which the sections are projective. -/
-theorem Scheme.Modules.isLocallyProjective_of_projective_globalSections {T : Scheme.{u}}
-    [IsAffine T] (M : T.Modules) [M.IsQuasicoherent]
+theorem Scheme.Modules.isLocallyProjective_of_projective_globalSections {T : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine T] (M : T.Modules) [M.IsQuasicoherent]
     (h : Module.Projective Γ(T, ⊤) Γ(M, ⊤)) : Scheme.Modules.IsLocallyProjective M := by
   refine (isLocallyProjective_iff_exists_affineOpen_cover M).2
-    ⟨PUnit, fun _ => ⊤, ?_, fun _ => isAffineOpen_top T, fun _ => h⟩
+    ⟨PUnit, fun _ => ⊤, ?_, fun _ => AlgebraicGeometry.isAffineOpen_top T, fun _ => h⟩
   change (⨆ _ : PUnit, (⊤ : T.Opens)) = ⊤
   simp
 
@@ -54,19 +56,19 @@ universally pure relative to `Spec R`.
 The direct image `f_* F` is quasi-coherent, `f` being affine, and its global sections are those of
 `F`; they are free, hence projective, over `R ≅ Γ(Spec R, ⊤)`, so `f_* F` is locally projective
 and Stacks 05K6 applies. -/
-theorem isUniversallyPureRelative_of_free_globalSections {R : CommRingCat.{u}} {X : Scheme.{u}}
-    [IsAffine X] (f : X ⟶ Spec R) [LocallyOfFiniteType f] (F : X.Modules) [F.IsFiniteType]
+theorem isUniversallyPureRelative_of_free_globalSections {R : CommRingCat.{u}} {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X] (f : X ⟶ AlgebraicGeometry.Spec R) [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) [F.IsFiniteType]
     [F.IsQuasicoherent]
     (hfree :
-      letI : Module R Γ(F, ⊤) := Module.compHom _ ((Scheme.ΓSpecIso R).inv ≫ f.appTop).hom
+      letI : Module R Γ(F, ⊤) := Module.compHom _ ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ f.appTop).hom
       Module.Free R Γ(F, ⊤)) :
     IsUniversallyPureRelative f F := by
-  let : Module R Γ(F, ⊤) := Module.compHom _ ((Scheme.ΓSpecIso R).inv ≫ f.appTop).hom
-  have : ((Scheme.Modules.pushforward f).obj F).IsQuasicoherent :=
+  let : Module R Γ(F, ⊤) := Module.compHom _ ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ f.appTop).hom
+  have : ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffinePushforward.pushforward_isQuasicoherent_of_isAffineHom f F
-  let N := Γ((Scheme.Modules.pushforward f).obj F, ⊤)
+  let N := Γ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F, ⊤)
   have : Module.Free R N := hfree
-  let e := Scheme.ΓSpecIso R
+  let e := AlgebraicGeometry.Scheme.ΓSpecIso R
   let σ := CommRingCat.Hom.hom e.inv
   let σ' := CommRingCat.Hom.hom e.hom
   let : RingHomInvPair σ σ' := by
@@ -85,3 +87,4 @@ theorem isUniversallyPureRelative_of_free_globalSections {R : CommRingCat.{u}} {
 end AlgebraicGeometry
 
 end
+end Stacks

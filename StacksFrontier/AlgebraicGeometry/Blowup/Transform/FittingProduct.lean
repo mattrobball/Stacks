@@ -116,15 +116,17 @@ Cartier divisors cut out by `g²` and `g`.
 * [Stacks Project, Tag 0H73](https://stacks.math.columbia.edu/tag/0H73)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} (F : X.Modules)
+variable {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
 
 /-- The product of the Fitting ideal sheaves of `ℱ` of index at most `N`. This is the centre of
 the blowup of tag 0ESU, cut off at `N`. -/
@@ -136,19 +138,19 @@ module is finite locally free of rank zero, that is, where it vanishes. -/
 theorem fittingIdeal_comap_eq_top_of_rank_zero [F.IsFiniteType] [F.IsQuasicoherent]
     (U : X.Opens)
     (hrank : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback U.ι).obj F) 0) (k : ℕ) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) 0) (k : ℕ) :
     (fittingIdeal F (k : ℤ)).comap U.ι = ⊤ := by
-  have hft : ((Scheme.Modules.pullback U.ι).obj F).IsFiniteType :=
+  have hft : ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F).IsFiniteType :=
     SheafOfModules.pullback_isFiniteType U.ι.toLRSHom.toShHom F
-  have hqc : ((Scheme.Modules.pullback U.ι).obj F).IsQuasicoherent :=
+  have hqc : ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F).IsQuasicoherent :=
     @SheafOfModules.modulePullback_isQuasicoherent _ _ U.ι.toLRSHom.toShHom F
       (show F.IsQuasicoherent from inferInstance)
   have hcrit : (∀ j : ℕ, j < 0 →
-        fittingIdeal ((Scheme.Modules.pullback U.ι).obj F) (j : ℤ) = ⊥) ∧
+        fittingIdeal ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) (j : ℤ) = ⊥) ∧
       ∀ j : ℕ, 0 ≤ j →
-        fittingIdeal ((Scheme.Modules.pullback U.ι).obj F) (j : ℤ) = ⊤ :=
+        fittingIdeal ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) (j : ℤ) = ⊤ :=
     ((finiteLocallyFreeOfRank_tfae_fittingIdeal
-      ((Scheme.Modules.pullback U.ι).obj F) 0).out 1 3).mp hrank
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) 0).out 1 3).mp hrank
   rw [fittingIdeal_comap U.ι F (k : ℤ)]
   exact hcrit.2 k (Nat.zero_le k)
 
@@ -157,16 +159,16 @@ vanishes. -/
 theorem disjoint_support_fittingIdeal_of_rank_zero [F.IsFiniteType] [F.IsQuasicoherent]
     (U : X.Opens)
     (hrank : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback U.ι).obj F) 0) (k : ℕ) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) 0) (k : ℕ) :
     Disjoint (U : Set X) ((fittingIdeal F (k : ℤ)).support : Set X) := by
   have hsupp : ((fittingIdeal F (k : ℤ)).comap U.ι).support = ⊥ :=
-    (Scheme.IdealSheafData.support_eq_bot_iff
+    (AlgebraicGeometry.Scheme.IdealSheafData.support_eq_bot_iff
       (I := (fittingIdeal F (k : ℤ)).comap U.ι)).mpr
       (fittingIdeal_comap_eq_top_of_rank_zero F U hrank k)
   rw [Set.disjoint_left]
   intro x hxU hxI
   have hx : (⟨x, hxU⟩ : U.toScheme) ∈ ((fittingIdeal F (k : ℤ)).comap U.ι).support := by
-    rw [Scheme.IdealSheafData.support_comap]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
     exact hxI
   rw [hsupp] at hx
   exact hx
@@ -175,7 +177,7 @@ theorem disjoint_support_fittingIdeal_of_rank_zero [F.IsFiniteType] [F.IsQuasico
 supported away from an open on which the module vanishes. -/
 theorem disjoint_support_fittingIdealProd [F.IsFiniteType] [F.IsQuasicoherent] (U : X.Opens)
     (hrank : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback U.ι).obj F) 0) (N : ℕ) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) 0) (N : ℕ) :
     Disjoint (U : Set X) ((fittingIdealProd F N).support : Set X) :=
   Stacks.Blowup.disjoint_support_prod U _ _ fun k _ =>
     disjoint_support_fittingIdeal_of_rank_zero F U hrank k
@@ -183,7 +185,7 @@ theorem disjoint_support_fittingIdealProd [F.IsFiniteType] [F.IsQuasicoherent] (
 /-- The product of the Fitting ideals of a finitely presented module is of finite type, each
 factor being of finite type by tag 0C3E. -/
 theorem isFiniteType_fittingIdealProd [F.IsFinitePresentation] (N : ℕ) :
-    (fittingIdealProd F N).IsFiniteType :=
+    (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (fittingIdealProd F N)) :=
   Stacks.Blowup.isFiniteType_prod _ _ fun k => fittingIdeal_isFiniteType F k
 
 /-- **Stacks Project, Tag 0ESU, the blowup.** For a finitely presented `𝒪_X`-module vanishing on
@@ -192,7 +194,7 @@ an open `U`, the blowup of `X` in the product of the Fitting ideals of index at 
 @[stacks 0ESU "the U-admissible blowup, in the product of the Fitting ideals up to N"]
 theorem isAdmissibleBlowup_blowUpToBase_fittingIdealProd [F.IsFinitePresentation] (U : X.Opens)
     (hrank : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback U.ι).obj F) 0) (N : ℕ) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) 0) (N : ℕ) :
     Stacks.Blowup.IsAdmissibleBlowup U (blowUpToBase (fittingIdealProd F N)) := by
   have : F.IsFiniteType := SheafOfModules.instIsFiniteTypeOfIsFinitePresentation F
   have : F.IsQuasicoherent := SheafOfModules.instIsQuasicoherentOfIsFinitePresentation F
@@ -206,7 +208,7 @@ theorem isAdmissibleBlowup_blowUpToBase_fittingIdealProd [F.IsFinitePresentation
 morphism is an effective Cartier divisor has itself an effective Cartier inverse image: the
 inverse image of the product is the product of the inverse images, and a summand of an effective
 Cartier divisor is one by tag 07ZV. -/
-theorem isEffectiveCartierDivisor_comap_of_mem_prod {Y : Scheme.{u}} (f : Y ⟶ X) {ι : Type*}
+theorem isEffectiveCartierDivisor_comap_of_mem_prod {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) {ι : Type*}
     (s : Finset ι) (I : ι → X.IdealSheafData)
     (h : Stacks.Divisors.IsEffectiveCartierDivisor ((∏ i ∈ s, I i).comap f))
     {i : ι} (hi : i ∈ s) :
@@ -226,7 +228,7 @@ Fitting ideal of the pullback is the inverse image of the `k`-th Fitting ideal b
 theorem isEffectiveCartierDivisor_fittingIdeal_pullback_fittingIdealProd
     [F.IsFinitePresentation] (N : ℕ) {k : ℕ} (hk : k ≤ N) :
     Stacks.Divisors.IsEffectiveCartierDivisor
-      (fittingIdeal ((Scheme.Modules.pullback (blowUpToBase (fittingIdealProd F N))).obj F)
+      (fittingIdeal ((AlgebraicGeometry.Scheme.Modules.pullback (blowUpToBase (fittingIdealProd F N))).obj F)
         (k : ℤ)) := by
   have : F.IsFiniteType := SheafOfModules.instIsFiniteTypeOfIsFinitePresentation F
   have : F.IsQuasicoherent := SheafOfModules.instIsQuasicoherentOfIsFinitePresentation F
@@ -240,9 +242,9 @@ theorem isEffectiveCartierDivisor_fittingIdeal_pullback_fittingIdealProd
 divisors cut out by the Fitting ideals of a module vanishing on an open are neither empty nor
 all of the scheme. -/
 theorem fittingIdeal_quotient_span_singleton_sq {R : Type u} [CommRing R] (g : R) :
-    _root_.fittingIdeal (M := (R ⧸ Ideal.span {g}) × (R ⧸ Ideal.span {g})) 0 =
+    Stacks.fittingIdeal (M := (R ⧸ Ideal.span {g}) × (R ⧸ Ideal.span {g})) 0 =
         Ideal.span {g} * Ideal.span {g} ∧
-      _root_.fittingIdeal (M := (R ⧸ Ideal.span {g}) × (R ⧸ Ideal.span {g})) 1 =
+      Stacks.fittingIdeal (M := (R ⧸ Ideal.span {g}) × (R ⧸ Ideal.span {g})) 1 =
         Ideal.span {g} := by
   obtain ⟨-, h0, h1⟩ := fittingIdeal_quotient_and_prod (Ideal.span {g}) (Ideal.span {g})
   exact ⟨h0, h1.trans (by simp)⟩
@@ -250,3 +252,4 @@ theorem fittingIdeal_quotient_span_singleton_sq {R : Type u} [CommRing R] (g : R
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -79,11 +79,13 @@ underlying ring homomorphism alone, which is what `Hom.ext` records.
 * [Stacks Project, Tag 0AN8](https://stacks.math.columbia.edu/tag/0AN8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalRing
+open _root_.CategoryTheory TopologicalRing
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -316,3 +318,4 @@ end EtaleCompletion
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -60,7 +60,8 @@ fully faithful plus essentially surjective.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -337,3 +338,4 @@ theorem isEquivalence_elementsProd : (elementsProd pF pG).IsEquivalence :=
 end Product
 
 end CategoryTheory.TwoFibreProductOver
+end Stacks

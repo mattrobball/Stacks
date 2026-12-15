@@ -31,22 +31,24 @@ projection to `h_{Spec B}` is proper when `f` is.
 * [Stacks Project, Tag 08AW](https://stacks.math.columbia.edu/tag/08AW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (T : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (T : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
   (J : Ideal Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)) (hJ : J.FG)
   {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace T)
 
 /-- `X_B = X ×_{h_T} h_{Spec A[Jt]}`. -/
 abbrev reesBaseChange : AlgebraicSpaces B S hS :=
-  pullback f (schemeSpaceMap (reesSpectrumSiteHom B S hS T J hJ))
+  Limits.pullback f (schemeSpaceMap (reesSpectrumSiteHom B S hS T J hJ))
 
 /-- The projection `X_B ⟶ X`. -/
 abbrev reesBaseChangeProjection : reesBaseChange B S hS T J hJ f ⟶ X :=
@@ -81,3 +83,4 @@ theorem isProper_reesBaseChangeStructure (hf : IsProper B S hS f.hom) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

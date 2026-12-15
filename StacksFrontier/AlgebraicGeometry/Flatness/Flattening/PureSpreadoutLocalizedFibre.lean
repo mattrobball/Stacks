@@ -59,7 +59,7 @@ universe u v w
 `f : N₀ →ₗ[B] M₁` exhibits `M₁` as the localization of `N₀` at a submonoid `T` and `J` is an
 ideal of `B`, then an element of `M₁` lies in `J • ⊤` exactly when it is a fraction `n / t` with
 `n ∈ J • ⊤` and `t ∈ T`. -/
-theorem Submodule.mem_smul_top_isLocalizedModule_iff {B : Type u} [CommRing B] (T : Submonoid B)
+theorem _root_.Stacks.Submodule.mem_smul_top_isLocalizedModule_iff {B : Type u} [CommRing B] (T : Submonoid B)
     {N₀ : Type v} {M₁ : Type w} [AddCommGroup N₀] [Module B N₀] [AddCommGroup M₁] [Module B M₁]
     (f : N₀ →ₗ[B] M₁) [IsLocalizedModule T f] (J : Ideal B) (y : M₁) :
     y ∈ J • (⊤ : Submodule B M₁) ↔
@@ -71,7 +71,7 @@ theorem Submodule.mem_smul_top_isLocalizedModule_iff {B : Type u} [CommRing B] (
 /-- **A localization at a submonoid factors through a localization at a smaller submonoid.** If
 `g ∘ f` exhibits a localization at `S` and `f` a localization at `T ≤ S`, then `g` itself is a
 localization at `S`. -/
-theorem IsLocalizedModule.of_comp_of_le {B : Type u} [CommRing B] {T S : Submonoid B} (hTS : T ≤ S)
+theorem _root_.Stacks.IsLocalizedModule.of_comp_of_le {B : Type u} [CommRing B] {T S : Submonoid B} (hTS : T ≤ S)
     {N₀ : Type v} {M₁ : Type w} {M₂ : Type*} [AddCommGroup N₀] [Module B N₀] [AddCommGroup M₁]
     [Module B M₁] [AddCommGroup M₂] [Module B M₂] (f : N₀ →ₗ[B] M₁) (g : M₁ →ₗ[B] M₂)
     [IsLocalizedModule T f] [IsLocalizedModule S (g ∘ₗ f)] : IsLocalizedModule S g where
@@ -110,7 +110,7 @@ theorem Stacks.Flatness.small_of_module_finite_of_small (A : Type v) [CommRing A
 
 /-- **Step 4 of the proof of Stacks 0AT8.** A localization away from one element of an algebra of
 finite presentation is of finite presentation over the base. -/
-theorem Algebra.FinitePresentation.of_isLocalization_away (A : Type u) [CommRing A] (B : Type v)
+theorem _root_.Stacks.Algebra.FinitePresentation.of_isLocalization_away (A : Type u) [CommRing A] (B : Type v)
     [CommRing B] [Algebra A B] [Algebra.FinitePresentation A B] (t : B) (C : Type w) [CommRing C]
     [Algebra B C] [Algebra A C] [IsScalarTower A B C] [IsLocalization.Away t C] :
     Algebra.FinitePresentation A C :=
@@ -125,7 +125,7 @@ namespace PureSpreadout
 an ideal of `B`, and let `s ∈ S` absorb every element of `S` modulo `J N₀`, as step 2 provides.
 Then *every* element of `S` acts injectively on the closed fibre of the localization of `N₀` at
 the powers of `s`. -/
-theorem fibre_smul_mem_of_absorbing {B : Type u} [CommRing B] (S : Submonoid B) (J : Ideal B)
+theorem _root_.Stacks.AlgebraicGeometry.PureSpreadout.fibre_smul_mem_of_absorbing {B : Type u} [CommRing B] (S : Submonoid B) (J : Ideal B)
     {N₀ : Type v} {M₁ : Type w} [AddCommGroup N₀] [Module B N₀] [AddCommGroup M₁] [Module B M₁]
     {s : B} (hs : s ∈ S)
     (habs : ∀ u ∈ S, ∀ n : N₀, u • n ∈ J • (⊤ : Submodule B N₀) →
@@ -137,7 +137,7 @@ theorem fibre_smul_mem_of_absorbing {B : Type u} [CommRing B] (S : Submonoid B) 
   obtain ⟨⟨n, t⟩, hy'⟩ := IsLocalizedModule.mk'_surjective (Submonoid.powers s) f y
   simp only [Function.uncurry_apply_pair] at hy'
   subst hy'
-  rw [Submodule.mem_smul_top_isLocalizedModule_iff (Submonoid.powers s) f] at hy
+  rw [Stacks.Submodule.mem_smul_top_isLocalizedModule_iff (Submonoid.powers s) f] at hy
   obtain ⟨z, hz, t', hzt⟩ := hy
   rw [show u • IsLocalizedModule.mk' f n t = IsLocalizedModule.mk' f (u • n) t from
     (IsLocalizedModule.mk'_smul (S := Submonoid.powers s) f u n t).symm,
@@ -150,14 +150,14 @@ theorem fibre_smul_mem_of_absorbing {B : Type u} [CommRing B] (S : Submonoid B) 
     exact Submodule.smul_mem _ _ (Submodule.smul_mem _ _ hz)
   have hmem : (c : B) * (t' : B) * u ∈ S :=
     S.mul_mem (S.mul_mem (hpow c.property) (hpow t'.property)) hu
-  rw [Submodule.mem_smul_top_isLocalizedModule_iff (Submonoid.powers s) f]
+  rw [Stacks.Submodule.mem_smul_top_isLocalizedModule_iff (Submonoid.powers s) f]
   exact ⟨s • n, habs _ hmem n key, ⟨s, Submonoid.mem_powers s⟩ * t,
     IsLocalizedModule.mk'_cancel_left f n ⟨s, Submonoid.mem_powers s⟩ t⟩
 
 /-- **Step 3 of the proof of Stacks 0AT8, over the local base ring.** This is
 `AlgebraicGeometry.PureSpreadout.fibre_smul_mem_of_absorbing` with both the hypothesis and the
 conclusion written over the maximal ideal of the local base ring. -/
-theorem fibre_smul_maximalIdeal_mem_of_absorbing {A : Type u} [CommRing A] [IsLocalRing A]
+theorem _root_.Stacks.AlgebraicGeometry.PureSpreadout.fibre_smul_maximalIdeal_mem_of_absorbing {A : Type u} [CommRing A] [IsLocalRing A]
     {B : Type v} [CommRing B] [Algebra A B] (S : Submonoid B)
     {N₀ : Type w} {M₁ : Type*} [AddCommGroup N₀] [Module B N₀] [Module A N₀]
     [IsScalarTower A B N₀] [AddCommGroup M₁] [Module B M₁] [Module A M₁] [IsScalarTower A B M₁]
@@ -168,15 +168,15 @@ theorem fibre_smul_maximalIdeal_mem_of_absorbing {A : Type u} [CommRing A] [IsLo
     {u : B} (hu : u ∈ S) (y : M₁)
     (hy : u • y ∈ IsLocalRing.maximalIdeal A • (⊤ : Submodule A M₁)) :
     y ∈ IsLocalRing.maximalIdeal A • (⊤ : Submodule A M₁) := by
-  rw [mem_maximalIdeal_smul_top_iff (S := B)] at hy ⊢
-  refine fibre_smul_mem_of_absorbing S
+  rw [Stacks.AlgebraicGeometry.PureSpreadout.mem_maximalIdeal_smul_top_iff (S := B)] at hy ⊢
+  refine Stacks.AlgebraicGeometry.PureSpreadout.fibre_smul_mem_of_absorbing S
     (Ideal.map (algebraMap A B) (IsLocalRing.maximalIdeal A)) hs (fun v hv n hn ↦ ?_) f hu y hy
-  rw [← mem_maximalIdeal_smul_top_iff (S := B)] at hn ⊢
+  rw [← Stacks.AlgebraicGeometry.PureSpreadout.mem_maximalIdeal_smul_top_iff (S := B)] at hn ⊢
   exact habs v hv n hn
 
 /-- The closed fibre of a module over a quotient of a local ring by an ideal inside the maximal
 ideal is the closed fibre over the local ring itself. -/
-theorem mem_maximalIdeal_smul_top_quotient_iff {A : Type u} [CommRing A] [IsLocalRing A]
+theorem _root_.Stacks.AlgebraicGeometry.PureSpreadout.mem_maximalIdeal_smul_top_quotient_iff {A : Type u} [CommRing A] [IsLocalRing A]
     (I : Ideal A) [IsLocalRing (A ⧸ I)] {M : Type v} [AddCommGroup M] [Module (A ⧸ I) M]
     [Module A M] [IsScalarTower A (A ⧸ I) M] (x : M) :
     x ∈ IsLocalRing.maximalIdeal (A ⧸ I) • (⊤ : Submodule (A ⧸ I) M) ↔
@@ -184,7 +184,7 @@ theorem mem_maximalIdeal_smul_top_quotient_iff {A : Type u} [CommRing A] [IsLoca
   have hmap : Ideal.map (algebraMap A (A ⧸ I)) (IsLocalRing.maximalIdeal A) =
       IsLocalRing.maximalIdeal (A ⧸ I) :=
     IsLocalRing.map_maximalIdeal_of_surjective (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective
-  rw [← hmap, ← mem_maximalIdeal_smul_top_iff (R := A) (S := A ⧸ I)]
+  rw [← hmap, ← Stacks.AlgebraicGeometry.PureSpreadout.mem_maximalIdeal_smul_top_iff (R := A) (S := A ⧸ I)]
 
 end PureSpreadout
 

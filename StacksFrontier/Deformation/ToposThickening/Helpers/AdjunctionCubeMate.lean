@@ -24,7 +24,8 @@ This module is a helper and carries no `@[stacks]` attribute.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 namespace Deformation.ToposThickening
 
@@ -146,7 +147,7 @@ theorem homEquiv_sq_comp_map_comp_sq_inv
         Lf₂.map ((aγ.homEquiv _ _).symm κ)) =
       (af₁.homEquiv _ _).symm (κ ≫ Rγ.map (af₂.unit.app N₂) ≫ (d₂ ≪≫ d₁.symm).hom.app _) := by
     rw [Equiv.eq_symm_apply]
-    have h1 := Adjunction.homEquiv_eq_leftAdjointCompIso af₁ aj ak d₁
+    have h1 := CategoryTheory.Adjunction.homEquiv_eq_leftAdjointCompIso af₁ aj ak d₁
       ((Adjunction.leftAdjointCompIso aγ af₂ ak d₂).inv.app N₁ ≫
         Lf₂.map ((aγ.homEquiv _ _).symm κ))
     have h2 := homEquiv_eq_homEquiv_comp_map_unit_comp_of_eq aγ af₂ ak d₂
@@ -260,3 +261,4 @@ theorem homEquiv_comp_map_eq_cubeTopTranspose_comp_of_eq
   simp only [Category.assoc]
 
 end Deformation.ToposThickening
+end Stacks

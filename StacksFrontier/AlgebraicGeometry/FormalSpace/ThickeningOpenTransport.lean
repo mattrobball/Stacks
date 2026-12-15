@@ -67,15 +67,17 @@ morphism to `S` of the open subscheme is its inclusion followed by that of the a
 * [Stacks Project, Tag 0GVN](https://stacks.math.columbia.edu/tag/0GVN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Thickenings
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Thickenings
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {Λ : Type w} [Preorder Λ] (D : Λ ⥤ BigFppfOver B S hS)
   (hD : ∀ ⦃i j : Λ⦄ (f : i ⟶ j),
     IsThickening ((BigFppfOver.toScheme B S hS).map (D.map f)))
@@ -84,33 +86,33 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 /-! ### Generic facts about `Scheme.Hom.resLE` -/
 
 /-- A restriction of the identity to one open is the identity. -/
-private theorem resLE_eq_id {X : Scheme.{u}} {s : X ⟶ X} (hs : s = 𝟙 X) {U : X.Opens}
+private theorem resLE_eq_id {X : AlgebraicGeometry.Scheme.{u}} {s : X ⟶ X} (hs : s = 𝟙 X) {U : X.Opens}
     (e : U ≤ s ⁻¹ᵁ U) : s.resLE U U e = 𝟙 U.toScheme := by
   refine (cancel_mono U.ι).mp ?_
-  rw [Scheme.Hom.resLE_comp_ι, hs, Category.comp_id, Category.id_comp]
+  rw [AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, hs, Category.comp_id, Category.id_comp]
 
 /-- Restriction depends on the morphism only through its value, the inclusion of opens being a
 proposition. -/
-private theorem resLE_congr_hom {X Y : Scheme.{u}} {s s' : X ⟶ Y} (hs : s = s') {U : Y.Opens}
+private theorem resLE_congr_hom {X Y : AlgebraicGeometry.Scheme.{u}} {s s' : X ⟶ Y} (hs : s = s') {U : Y.Opens}
     {V : X.Opens} (e : V ≤ s ⁻¹ᵁ U) (e' : V ≤ s' ⁻¹ᵁ U) : s.resLE U V e = s'.resLE U V e' := by
   subst hs
   rfl
 
 /-- The restriction of a thickening to an open and its preimage is a thickening. -/
-private theorem isThickening_resLE {X Y : Scheme.{u}} {s : X ⟶ Y} (hs : IsThickening s)
+private theorem isThickening_resLE {X Y : AlgebraicGeometry.Scheme.{u}} {s : X ⟶ Y} (hs : IsThickening s)
     {U : Y.Opens} {W : X.Opens} (h : s ⁻¹ᵁ U = W) (e : W ≤ s ⁻¹ᵁ U) :
     IsThickening (s.resLE U W e) := by
   subst h
   have key := hs.morphismRestrict U
-  rwa [← Scheme.Hom.resLE_eq_morphismRestrict] at key
+  rwa [← AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] at key
 
 /-- The square cutting an open out of the target of a morphism and its preimage out of the
 source is cartesian. -/
-private theorem isPullback_resLE {X Y : Scheme.{u}} (s : X ⟶ Y) {U : Y.Opens} {W : X.Opens}
+private theorem isPullback_resLE {X Y : AlgebraicGeometry.Scheme.{u}} (s : X ⟶ Y) {U : Y.Opens} {W : X.Opens}
     (h : s ⁻¹ᵁ U = W) (e : W ≤ s ⁻¹ᵁ U) : IsPullback (s.resLE U W e) W.ι U.ι s := by
   subst h
-  have key := isPullback_morphismRestrict s U
-  rwa [← Scheme.Hom.resLE_eq_morphismRestrict] at key
+  have key := AlgebraicGeometry.isPullback_morphismRestrict s U
+  rwa [← AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] at key
 
 /-! ### The transported open -/
 
@@ -163,14 +165,14 @@ theorem preimage_transportedOpen
       stageBase B S hS D o ho j := by
     simp only [stageBase, ← Functor.map_comp, hmap]
   change stageBase B S hS D o ho i ⁻¹ᵁ _ = stageBase B S hS D o ho i ⁻¹ᵁ _
-  rw [preimage_stageBase_transportedOpen, ← Scheme.Hom.comp_preimage, hcomp,
+  rw [preimage_stageBase_transportedOpen, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, hcomp,
     preimage_stageBase_transportedOpen]
 
 /-- The transported open is affine when `V` is: affineness of an open is detected on its
 preimage under a thickening. -/
 theorem isAffineOpen_transportedOpen
-    {V : ((BigFppfOver.toScheme B S hS).obj (D.obj o)).Opens} (hV : IsAffineOpen V) (i : Λ) :
-    IsAffineOpen (transportedOpen B S hS D hD o ho V i) := by
+    {V : ((BigFppfOver.toScheme B S hS).obj (D.obj o)).Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (i : Λ) :
+    AlgebraicGeometry.IsAffineOpen (transportedOpen B S hS D hD o ho V i) := by
   refine (isAffineOpen_iff_isAffineOpen_preimage
     (isThickening_stageBase B S hS D hD o ho i) _).mpr ?_
   rw [preimage_stageBase_transportedOpen]
@@ -247,7 +249,7 @@ def transportedOpenMap (V : ((BigFppfOver.toScheme B S hS).obj (D.obj o)).Opens)
         (transportedOpen B S hS D hD o ho V j) (transportedOpen B S hS D hD o ho V i) _ ≫
         (transportedOpen B S hS D hD o ho V j).ι ≫ B.inclusion.map (D.obj j).hom =
       (transportedOpen B S hS D hD o ho V i).ι ≫ B.inclusion.map (D.obj i).hom
-    rw [← Category.assoc, Scheme.Hom.resLE_comp_ι, Category.assoc, hw])
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, Category.assoc, hw])
 
 /-- The underlying morphism of schemes of `transportedOpenMap` is the restriction of the
 transition of `D` to the transported opens. -/
@@ -275,7 +277,7 @@ def transportedOpenDiagram (V : ((BigFppfOver.toScheme B S hS).obj (D.obj o)).Op
     apply (BigFppfOver.toScheme B S hS).map_injective
     rw [(BigFppfOver.toScheme B S hS).map_comp, toScheme_map_transportedOpenMap,
       toScheme_map_transportedOpenMap, toScheme_map_transportedOpenMap,
-      Scheme.Hom.resLE_comp_resLE]
+      AlgebraicGeometry.Scheme.Hom.resLE_comp_resLE]
     exact resLE_congr_hom
       (by rw [D.map_comp, (BigFppfOver.toScheme B S hS).map_comp]) _ _
 
@@ -301,7 +303,7 @@ def transportedOpenInclusion (V : ((BigFppfOver.toScheme B S hS).obj (D.obj o)).
   app i := transportedOpenι B S hS D hD o ho V i
   naturality i j f := by
     apply (BigFppfOver.toScheme B S hS).map_injective
-    exact Scheme.Hom.resLE_comp_ι
+    exact AlgebraicGeometry.Scheme.Hom.resLE_comp_ι
       (f := (BigFppfOver.toScheme B S hS).map (D.map f))
       (U := transportedOpen B S hS D hD o ho V j)
       (V := transportedOpen B S hS D hD o ho V i)
@@ -318,9 +320,9 @@ include hD in
 /-- The components of the inclusion are open immersions. -/
 theorem isOpenImmersion_transportedOpenι
     (V : ((BigFppfOver.toScheme B S hS).obj (D.obj o)).Opens) (i : Λ) :
-    IsOpenImmersion
+    AlgebraicGeometry.IsOpenImmersion
       ((BigFppfOver.toScheme B S hS).map (transportedOpenι B S hS D hD o ho V i)) := by
-  change IsOpenImmersion (transportedOpen B S hS D hD o ho V i).ι
+  change AlgebraicGeometry.IsOpenImmersion (transportedOpen B S hS D hD o ho V i).ι
   infer_instance
 
 include hD in
@@ -335,8 +337,8 @@ theorem isThickening_transportedOpenDiagram_map
 include hD in
 /-- The stages of the diagram of transported opens are affine when `V` is an affine open. -/
 theorem isAffine_transportedOpenDiagram_obj
-    {V : ((BigFppfOver.toScheme B S hS).obj (D.obj o)).Opens} (hV : IsAffineOpen V) (i : Λ) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj
+    {V : ((BigFppfOver.toScheme B S hS).obj (D.obj o)).Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (i : Λ) :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((transportedOpenDiagram B S hS D hD o ho V).obj i)) :=
   isAffineOpen_transportedOpen B S hS D hD o ho hV i
 
@@ -359,3 +361,4 @@ theorem isPullback_transportedOpenInclusion
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

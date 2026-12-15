@@ -20,9 +20,10 @@ component of a section of `lim ℳₙ`, included in `𝒪'ₙ`, is the `n`-th co
 * [Stacks Project, Tag 0D3X](https://stacks.math.columbia.edu/tag/0D3X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
@@ -50,3 +51,4 @@ theorem incl_idealComponent (U : Cᵒᵖ) (n : ℕ) (s : (limit (idealSystem F �
 end Deformation.AlgebraExtension.InverseLimit
 
 end
+end Stacks

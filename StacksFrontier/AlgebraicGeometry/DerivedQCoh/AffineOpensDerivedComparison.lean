@@ -122,15 +122,17 @@ statement about complexes degree by degree.
 * [Stacks Project, Tag 07A8](https://stacks.math.columbia.edu/tag/07A8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-! ### Exactness of restriction to the affine opens -/
 
@@ -138,7 +140,7 @@ variable (X : Scheme.{u})
 `SheafOfModules.pushforward` along the identity of the restricted structure sheaf, which is
 computed objectwise on sections, so it preserves addition of morphisms on the nose. -/
 theorem Scheme.additive_affineOpensModuleRestriction :
-    X.affineOpensModuleRestriction.Additive where
+    (affineOpensModuleRestriction X).Additive where
   map_add := rfl
 
 attribute [local instance] AlgebraicGeometry.Scheme.additive_affineOpensModuleRestriction
@@ -146,13 +148,13 @@ attribute [local instance] AlgebraicGeometry.Scheme.additive_affineOpensModuleRe
 /-- **Restriction of sheaves of modules to the affine opens is an equivalence**, the underlying
 functor of `AlgebraicGeometry.Scheme.affineOpensModuleRestrictionEquivalence`. -/
 theorem Scheme.isEquivalence_affineOpensModuleRestriction :
-    X.affineOpensModuleRestriction.IsEquivalence :=
-  X.affineOpensModuleRestrictionEquivalence.isEquivalence_functor
+    (affineOpensModuleRestriction X).IsEquivalence :=
+  (affineOpensModuleRestrictionEquivalence X).isEquivalence_functor
 
 /-- Restriction to the affine opens is left exact, being an equivalence. -/
 theorem Scheme.preservesFiniteLimits_affineOpensModuleRestriction :
-    PreservesFiniteLimits X.affineOpensModuleRestriction :=
-  have := X.isEquivalence_affineOpensModuleRestriction
+    PreservesFiniteLimits (affineOpensModuleRestriction X) :=
+  have := (isEquivalence_affineOpensModuleRestriction X)
   inferInstance
 
 attribute [local instance]
@@ -160,8 +162,8 @@ attribute [local instance]
 
 /-- Restriction to the affine opens is right exact, being an equivalence. -/
 theorem Scheme.preservesFiniteColimits_affineOpensModuleRestriction :
-    PreservesFiniteColimits X.affineOpensModuleRestriction :=
-  have := X.isEquivalence_affineOpensModuleRestriction
+    PreservesFiniteColimits (affineOpensModuleRestriction X) :=
+  have := (isEquivalence_affineOpensModuleRestriction X)
   inferInstance
 
 attribute [local instance]
@@ -185,7 +187,7 @@ section Derived
 
 variable [HasDerivedCategory.{w} (SheafOfModules.{u} X.ringCatSheaf)]
   [HasDerivedCategory.{w} (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-      X.affineZariskiRingedSite.O))]
+      (Scheme.affineZariskiRingedSite X).O))]
 
 /-! ### The equivalence of the ambient derived categories -/
 
@@ -201,26 +203,26 @@ an equivalence preserving all limits and colimits, so
 def Scheme.affineOpensDerivedRestrictionEquivalence :
     DerivedCategory (SheafOfModules.{u} X.ringCatSheaf) ≌
       DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-          X.affineZariskiRingedSite.O)) :=
-  have : X.affineOpensModuleRestrictionEquivalence.functor.Additive :=
-    inferInstanceAs X.affineOpensModuleRestriction.Additive
+          (affineZariskiRingedSite X).O)) :=
+  have : (affineOpensModuleRestrictionEquivalence X).functor.Additive :=
+    inferInstanceAs (affineOpensModuleRestriction X).Additive
   Stacks.DerivedQCoh.Equivalence.mapDerivedCategory
-    X.affineOpensModuleRestrictionEquivalence
+    (affineOpensModuleRestrictionEquivalence X)
 
 /-- The functor of `AlgebraicGeometry.Scheme.affineOpensDerivedRestrictionEquivalence` is the
 one induced on derived categories by restriction to the affine opens. In particular the
 comparison below is derived restriction, not merely some equivalence. -/
 @[simp]
 theorem Scheme.affineOpensDerivedRestrictionEquivalence_functor :
-    X.affineOpensDerivedRestrictionEquivalence.functor =
-      X.affineOpensModuleRestriction.mapDerivedCategory :=
+    (affineOpensDerivedRestrictionEquivalence X).functor =
+      (affineOpensModuleRestriction X).mapDerivedCategory :=
   rfl
 
 /-- Derived restriction to the affine opens commutes with the shift. -/
 @[instance_reducible]
 def Scheme.commShift_affineOpensDerivedRestrictionEquivalence_functor :
-    X.affineOpensDerivedRestrictionEquivalence.functor.CommShift ℤ :=
-  inferInstanceAs (X.affineOpensModuleRestriction.mapDerivedCategory.CommShift ℤ)
+    (affineOpensDerivedRestrictionEquivalence X).functor.CommShift ℤ :=
+  inferInstanceAs ((affineOpensModuleRestriction X).mapDerivedCategory.CommShift ℤ)
 
 attribute [local instance]
   AlgebraicGeometry.Scheme.commShift_affineOpensDerivedRestrictionEquivalence_functor
@@ -229,8 +231,8 @@ attribute [local instance]
 `AlgebraicGeometry.Scheme.affineOpensDerivedRestrictionEquivalence` is an exact equivalence of
 triangulated categories. -/
 theorem Scheme.isTriangulated_affineOpensDerivedRestrictionEquivalence_functor :
-    X.affineOpensDerivedRestrictionEquivalence.functor.IsTriangulated :=
-  inferInstanceAs X.affineOpensModuleRestriction.mapDerivedCategory.IsTriangulated
+    (affineOpensDerivedRestrictionEquivalence X).functor.IsTriangulated :=
+  inferInstanceAs (affineOpensModuleRestriction X).mapDerivedCategory.IsTriangulated
 
 attribute [local instance]
   AlgebraicGeometry.Scheme.isTriangulated_affineOpensDerivedRestrictionEquivalence_functor
@@ -253,21 +255,21 @@ theorem Scheme.derivedCategoryB_isQuasicoherentOnSite_affineOpensRestriction_iff
     (K : DerivedCategory (SheafOfModules.{u} X.ringCatSheaf)) :
     DerivedCategoryB.derivedCategoryB
         (SheafOfModules.isQuasicoherentOnSite (Stacks.SheafOfModules.Tensor.ringSheaf
-            X.affineZariskiRingedSite.O))
-        (X.affineOpensDerivedRestrictionEquivalence.functor.obj K) ↔
+            (affineZariskiRingedSite X).O))
+        ((affineOpensDerivedRestrictionEquivalence X).functor.obj K) ↔
       DerivedCategoryB.derivedCategoryB
         (SheafOfModules.isQuasicoherentOnSite X.ringCatSheaf) K := by
   have hcomp := fun n : ℤ ↦
     (CategoryTheory.Functor.mapDerivedCategoryHomologyIso
-      X.affineOpensModuleRestriction n).app K
+      (affineOpensModuleRestriction X) n).app K
   have hiso : (SheafOfModules.isQuasicoherentOnSite
       (Stacks.SheafOfModules.Tensor.ringSheaf
-          X.affineZariskiRingedSite.O)).IsClosedUnderIsomorphisms :=
+          (affineZariskiRingedSite X).O)).IsClosedUnderIsomorphisms :=
     inferInstance
-  exact ⟨fun h n ↦ X.isQuasicoherentOnSite_of_affineOpensModuleRestriction _
-      (hiso.of_iso (hcomp n) (h n)),
+  exact ⟨fun h n ↦ (isQuasicoherentOnSite_of_affineOpensModuleRestriction X _
+      (hiso.of_iso (hcomp n) (h n))),
     fun h n ↦ hiso.of_iso (hcomp n).symm
-      (X.isQuasicoherentOnSite_affineOpensModuleRestriction _ (h n))⟩
+      ((isQuasicoherentOnSite_affineOpensModuleRestriction X _ (h n)))⟩
 
 /-- **Category (3) of [Stacks, Tag 0GZZ]**: `D_QCoh(X_{affine, Zar}, 𝒪)`, the full subcategory
 of the unbounded derived category of modules on the affine Zariski site of `X` all of whose
@@ -275,7 +277,7 @@ cohomology sheaves are quasi-coherent. -/
 abbrev Scheme.affineOpensQuasicoherentDerivedCategory :=
   (DerivedCategoryB.derivedCategoryB
     (SheafOfModules.isQuasicoherentOnSite
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.affineZariskiRingedSite.O))).FullSubcategory
+      (Stacks.SheafOfModules.Tensor.ringSheaf (affineZariskiRingedSite X).O))).FullSubcategory
 
 omit [HasDerivedCategory.{w} (SheafOfModules.{u} X.ringCatSheaf)] in
 /-- `D_QCoh(X_{affine, Zar}, 𝒪)` is closed under isomorphisms in `D(X_{affine, Zar}, 𝒪)`: a
@@ -285,11 +287,11 @@ theorem Scheme.isClosedUnderIsomorphisms_derivedCategoryB_affineOpens :
     (DerivedCategoryB.derivedCategoryB
       (SheafOfModules.isQuasicoherentOnSite
         (Stacks.SheafOfModules.Tensor.ringSheaf
-            X.affineZariskiRingedSite.O))).IsClosedUnderIsomorphisms :=
+            (affineZariskiRingedSite X).O))).IsClosedUnderIsomorphisms :=
   ⟨fun {_ _} e hK n ↦
     (inferInstance : (SheafOfModules.isQuasicoherentOnSite
         (Stacks.SheafOfModules.Tensor.ringSheaf
-            X.affineZariskiRingedSite.O)).IsClosedUnderIsomorphisms).of_iso
+            (affineZariskiRingedSite X).O)).IsClosedUnderIsomorphisms).of_iso
       ((DerivedCategory.homologyFunctor _ n).mapIso e) (hK n)⟩
 
 /-- **The equivalence (1) ≃ (3) of [Stacks, Tag 0GZZ] for a scheme**: derived restriction to the
@@ -313,11 +315,11 @@ the same category of modules here, so this is the chain (1) = (2) ≃ (3)
 def Scheme.quasicoherentDerivedAffineOpensEquivalence :
     (DerivedCategoryB.derivedCategoryB
         (SheafOfModules.isQuasicoherentOnSite X.ringCatSheaf)).FullSubcategory ≌
-      X.affineOpensQuasicoherentDerivedCategory :=
-  have := X.isClosedUnderIsomorphisms_derivedCategoryB_affineOpens
-  X.affineOpensDerivedRestrictionEquivalence.congrFullSubcategory
+      (affineOpensQuasicoherentDerivedCategory X) :=
+  have := (isClosedUnderIsomorphisms_derivedCategoryB_affineOpens X)
+  (affineOpensDerivedRestrictionEquivalence X).congrFullSubcategory
     (funext fun K ↦ propext
-      (X.derivedCategoryB_isQuasicoherentOnSite_affineOpensRestriction_iff K))
+      ((derivedCategoryB_isQuasicoherentOnSite_affineOpensRestriction_iff X K)))
 
 /-- **The equivalence (1) ≃ (3) of [Stacks, Tag 0GZZ], with (1) read over Mathlib's
 quasi-coherence.** The same statement as
@@ -333,12 +335,13 @@ Mathlib's quasi-coherence predicate
 def Scheme.quasicoherentDerivedAffineOpensEquivalenceOfIsQuasicoherent :
     (DerivedCategoryB.derivedCategoryB
         (SheafOfModules.isQuasicoherent X.ringCatSheaf)).FullSubcategory ≌
-      X.affineOpensQuasicoherentDerivedCategory := by
-  rw [X.isQuasicoherent_eq_isQuasicoherentOnSite_ringCatSheaf]
-  exact X.quasicoherentDerivedAffineOpensEquivalence
+      (affineOpensQuasicoherentDerivedCategory X) := by
+  rw [(isQuasicoherent_eq_isQuasicoherentOnSite_ringCatSheaf X)]
+  exact (quasicoherentDerivedAffineOpensEquivalence X)
 
 end Derived
 
 end AlgebraicGeometry
 
 end
+end Stacks

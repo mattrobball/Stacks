@@ -121,15 +121,17 @@ the other half of the same tag.
 * [Stacks Project, Tag 07ZU](https://stacks.math.columbia.edu/tag/07ZU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The blowup of the boundary -/
 
@@ -143,9 +145,9 @@ public theorem preimage_compl_support_eq_compl_support_exceptionalIdeal (I : S.I
   have h : ((exceptionalIdeal I).support : Set (blowUp I)) =
       (blowUpToBase I).base ⁻¹' (I.support : Set S) := by
     change ((I.comap (blowUpToBase I)).support : Set (blowUp I)) = _
-    rw [Scheme.IdealSheafData.support_comap, TopologicalSpace.Closeds.coe_preimage]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap, TopologicalSpace.Closeds.coe_preimage]
   rw [show (((exceptionalIdeal I).support.compl : (blowUp I).Opens) : Set (blowUp I)) =
-      ((exceptionalIdeal I).support : Set (blowUp I))ᶜ from rfl, h, Scheme.Hom.coe_preimage,
+      ((exceptionalIdeal I).support : Set (blowUp I))ᶜ from rfl, h, AlgebraicGeometry.Scheme.Hom.coe_preimage,
     show ((I.support.compl : S.Opens) : Set S) = (I.support : Set S)ᶜ from rfl,
     Set.preimage_compl]
 
@@ -154,7 +156,7 @@ exceptional divisor is an effective Cartier divisor ([Stacks, Tag 07ZU]), hence 
 public theorem isRetrocompact_compl_support_exceptionalIdeal (I : S.IdealSheafData) :
     IsRetrocompact ((((exceptionalIdeal I).support.compl : (blowUp I).Opens)) :
       Set (blowUp I)) := by
-  have : IsAffineHom (Scheme.Opens.ι (exceptionalIdeal I).support.compl) :=
+  have : AlgebraicGeometry.IsAffineHom (AlgebraicGeometry.Scheme.Opens.ι (exceptionalIdeal I).support.compl) :=
     Stacks.Divisors.isAffineHom_compl_of_isEffectiveCartierDivisor _
       (Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal I)
   exact Stacks.StrictTransform.isRetrocompact_of_quasiCompact_ι _
@@ -176,20 +178,20 @@ public theorem isIso_morphismRestrict_strictTransformToBlowUp (f : X ⟶ S)
   -- complement of the centre.
   have hsnd : IsIso (pullback.snd f (blowUpToBase I) ∣_
       (blowUpToBase I ⁻¹ᵁ (I.support.compl : S.Opens) : (blowUp I).Opens)) := by
-    have h := Scheme.Hom.isPullback_resLE (IsPullback.of_hasPullback f (blowUpToBase I))
+    have h := AlgebraicGeometry.Scheme.Hom.isPullback_resLE (IsPullback.of_hasPullback f (blowUpToBase I))
       (US := (I.support.compl : S.Opens))
       (UT := (blowUpToBase I ⁻¹ᵁ (I.support.compl : S.Opens) : (blowUp I).Opens))
       (UX := f ⁻¹ᵁ (I.support.compl : S.Opens)) le_rfl le_rfl
       (UY := pullback.snd f (blowUpToBase I) ⁻¹ᵁ
         (blowUpToBase I ⁻¹ᵁ (I.support.compl : S.Opens) : (blowUp I).Opens))
       (by
-        rw [← Scheme.Hom.comp_preimage, ← Scheme.Hom.comp_preimage, pullback.condition]
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, pullback.condition]
         exact (inf_idem _).symm)
     have : IsIso (f.resLE (I.support.compl : S.Opens) (f ⁻¹ᵁ (I.support.compl : S.Opens))
         le_rfl) := by
-      rw [Scheme.Hom.resLE_eq_morphismRestrict]
+      rw [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]
       infer_instance
-    simpa only [Scheme.Hom.resLE_eq_morphismRestrict] using h.isIso_snd_of_isIso
+    simpa only [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] using h.isIso_snd_of_isIso
   -- The closed immersion of the strict transform is an isomorphism over the exceptional
   -- complement.
   have hfst : IsIso ((Stacks.StrictTransform.ideal f (blowUpToBase I)
@@ -201,7 +203,7 @@ public theorem isIso_morphismRestrict_strictTransformToBlowUp (f : X ⟶ S)
     exact Stacks.SchemeTheoreticImage.isIso_imageι_restrict _
   rw [show strictTransformToBlowUp f I =
       (Stacks.StrictTransform.ideal f (blowUpToBase I) (exceptionalIdeal I)).subschemeι ≫
-        pullback.snd f (blowUpToBase I) from rfl, morphismRestrict_comp]
+        pullback.snd f (blowUpToBase I) from rfl, AlgebraicGeometry.morphismRestrict_comp]
   exact @IsIso.comp_isIso _ _ _ _ _ _ _ hfst hsnd
 
 /-! ### The strict transform of a flat morphism -/
@@ -212,11 +214,11 @@ The strict transform of the structure sheaf is flat over the blowup
 [Stacks, Tag 080F] part (2) together with stability of flatness under base change), and
 `AlgebraicGeometry.flat_strictTransformToBlowUp_iff` reads that as flatness of the strict
 transform of `X`. -/
-public theorem flat_strictTransformToBlowUp_of_flat (f : X ⟶ S) [Flat f]
-    (I : S.IdealSheafData) : Flat (strictTransformToBlowUp f I) :=
+public theorem flat_strictTransformToBlowUp_of_flat (f : X ⟶ S) [AlgebraicGeometry.Flat f]
+    (I : S.IdealSheafData) : AlgebraicGeometry.Flat (strictTransformToBlowUp f I) :=
   (flat_strictTransformToBlowUp_iff f I).mpr
-    (isFlatOver_strictTransformSheaf_of_isFlatOver f I X.unitModule fun x ↦
-      (isFlatOverAt_unit_iff_isFlatAt f x).mpr ((Flat.iff_flat_stalkMap f).mp inferInstance x))
+    (isFlatOver_strictTransformSheaf_of_isFlatOver f I (Scheme.unitModule X) fun x ↦
+      (isFlatOverAt_unit_iff_isFlatAt f x).mpr ((AlgebraicGeometry.Flat.iff_flat_stalkMap f).mp inferInstance x))
 
 /-! ### Tag 081S granted the flatness of the strict transform -/
 
@@ -240,10 +242,10 @@ No `@[stacks 081S]` attribute: the flatness hypothesis is the conclusion of
 [Stacks, Tag 081R] (proved as
 `AlgebraicGeometry.exists_isAdmissibleBlowup_flat_finitePresentation_strictTransform_of_affineCase`)
 rather than the hypotheses of tag 081S. See the module documentation. -/
-public theorem strictTransformOpenImmersion_of_flat_strictTransform (f : X ⟶ S) [IsSeparated f]
-    [LocallyOfFiniteType f] (U : S.Opens) (I : S.IdealSheafData)
+public theorem strictTransformOpenImmersion_of_flat_strictTransform (f : X ⟶ S) [AlgebraicGeometry.IsSeparated f]
+    [AlgebraicGeometry.LocallyOfFiniteType f] (U : S.Opens) (I : S.IdealSheafData)
     (hIfp : FinitePresentation I.subschemeι) (hIU : U = I.support.compl)
-    (hf : IsIso (f ∣_ U)) (hflat : Flat (strictTransformToBlowUp f I)) :
+    (hf : IsIso (f ∣_ U)) (hflat : AlgebraicGeometry.Flat (strictTransformToBlowUp f I)) :
     StrictTransformOpenImmersion f U := by
   subst hIU
   let := hf
@@ -277,7 +279,7 @@ transform of a flat morphism is flat over any blowup
 No `@[stacks 081S]` attribute: flatness of `f` is an extra hypothesis the source does not make,
 and is exactly the case in which the flattening step of the source's proof is vacuous. -/
 public theorem strictTransformOpenImmersion_of_flat (f : X ⟶ S) [CompactSpace S]
-    [QuasiSeparatedSpace S] [IsSeparated f] [LocallyOfFiniteType f] [Flat f] (U : S.Opens)
+    [QuasiSeparatedSpace S] [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.Flat f] (U : S.Opens)
     (hU : IsCompact (U : Set S)) (hf : IsIso (f ∣_ U)) :
     StrictTransformOpenImmersion f U := by
   obtain ⟨I, hIft, hIsupp⟩ := exists_isFiniteType_idealSheafData_support_eq_compl U hU
@@ -304,9 +306,9 @@ public theorem exists_flat_strictTransformToBlowUp_support_eq_compl (f : X ⟶ S
     [CompactSpace S] [QuasiSeparatedSpace S] (U : S.Opens) (hU : IsCompact (U : Set S))
     (I : S.IdealSheafData) (hIfp : FinitePresentation I.subschemeι)
     (hIdisj : Disjoint (U : Set S) (I.support : Set S))
-    (hflat : Flat (strictTransformToBlowUp f I)) :
+    (hflat : AlgebraicGeometry.Flat (strictTransformToBlowUp f I)) :
     ∃ K : S.IdealSheafData, FinitePresentation K.subschemeι ∧
-      ((K.support : Set S) = (U : Set S)ᶜ) ∧ Flat (strictTransformToBlowUp f K) := by
+      ((K.support : Set S) = (U : Set S)ᶜ) ∧ AlgebraicGeometry.Flat (strictTransformToBlowUp f K) := by
   let := hflat
   obtain ⟨J, hJft, hJsupp⟩ := exists_isFiniteType_support_eq_compl S U hU
   have hcomap : J.comap (blowUpToBase I) =
@@ -325,11 +327,11 @@ public theorem exists_flat_strictTransformToBlowUp_support_eq_compl (f : X ⟶ S
   have hKsuppJ : (I * J).supportSet = J.supportSet := by
     have hmul : (I * J).supportSet = I.supportSet ∪ J.supportSet :=
       congrArg (fun C : Closeds S ↦ (C : Set S))
-        (Scheme.IdealSheafData.support_mul (I := I) (J := J)) |>.trans
+        (AlgebraicGeometry.Scheme.IdealSheafData.support_mul (I := I) (J := J)) |>.trans
         (Closeds.coe_sup _ _)
     rw [hmul, Set.union_eq_right.mpr hIsubJ]
   -- the twice-transformed scheme is flat, and flatness transports to the composite centre
-  have hflat₂ : Flat (strictTransformToBlowUp (strictTransformToBlowUp f I)
+  have hflat₂ : AlgebraicGeometry.Flat (strictTransformToBlowUp (strictTransformToBlowUp f I)
       (J.comap (blowUpToBase I))) := flat_strictTransformToBlowUp_of_flat _ _
   obtain ⟨g, -, hg⟩ :=
     Stacks.StrictTransform.strictTransform_comp_blowUp f I (I * J)
@@ -340,15 +342,15 @@ public theorem exists_flat_strictTransformToBlowUp_support_eq_compl (f : X ⟶ S
       strictTransformToBlowUp (strictTransformToBlowUp f I) (J.comap (blowUpToBase I)) ≫
         e.hom.left :=
     hg.trans (Category.assoc _ _ _).symm
-  have hrFlat : MorphismProperty.RespectsIso @Flat :=
+  have hrFlat : MorphismProperty.RespectsIso @AlgebraicGeometry.Flat :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   refine ⟨I * J, hKfp, ?_, ?_⟩
   · change (I * J).supportSet = (U : Set S)ᶜ
     rw [hKsuppJ]
     exact hJsupp
-  · rw [← MorphismProperty.cancel_left_of_respectsIso (P := @Flat) g.hom
+  · rw [← MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.Flat) g.hom
       (strictTransformToBlowUp f (I * J)), hg',
-      MorphismProperty.cancel_right_of_respectsIso (P := @Flat)]
+      MorphismProperty.cancel_right_of_respectsIso (P := @AlgebraicGeometry.Flat)]
     exact hflat₂
 
 /-! ### Tag 081S granted the cited flattening -/
@@ -363,10 +365,10 @@ The centre is first replaced by one supported on the whole of `S ∖ U`
 (`AlgebraicGeometry.exists_flat_strictTransformToBlowUp_support_eq_compl`), and then
 `AlgebraicGeometry.strictTransformOpenImmersion_of_flat_strictTransform` applies. -/
 public theorem strictTransformOpenImmersion_of_flat_strictTransform_of_disjoint (f : X ⟶ S)
-    [CompactSpace S] [QuasiSeparatedSpace S] [IsSeparated f] [LocallyOfFiniteType f]
+    [CompactSpace S] [QuasiSeparatedSpace S] [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f]
     (U : S.Opens) (hU : IsCompact (U : Set S)) (hf : IsIso (f ∣_ U)) (I : S.IdealSheafData)
     (hIfp : FinitePresentation I.subschemeι) (hIdisj : Disjoint (U : Set S) (I.support : Set S))
-    (hflat : Flat (strictTransformToBlowUp f I)) :
+    (hflat : AlgebraicGeometry.Flat (strictTransformToBlowUp f I)) :
     StrictTransformOpenImmersion f U := by
   obtain ⟨K, hKfp, hKsupp, hKflat⟩ :=
     exists_flat_strictTransformToBlowUp_support_eq_compl f U hU I hIfp hIdisj hflat
@@ -387,9 +389,9 @@ boundary, and apply [Stacks, Tag 081M].
 No `@[stacks 081S]` attribute: `AffineChartFlatteningCentre` is a hypothesis the source does not
 make, and tag 081S asserts its conclusion outright. See the module documentation. -/
 public theorem strictTransformOpenImmersion_of_affineChartFlatteningCentre (f : X ⟶ S)
-    [CompactSpace S] [QuasiSeparatedSpace S] [IsSeparated f] [LocallyOfFiniteType f]
-    [QuasiCompact f] [QuasiSeparated f] (U : S.Opens) (hU : IsCompact (U : Set S))
-    (hf : IsIso (f ∣_ U)) (H : AffineChartFlatteningCentre f X.unitModule U) :
+    [CompactSpace S] [QuasiSeparatedSpace S] [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f]
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] (U : S.Opens) (hU : IsCompact (U : Set S))
+    (hf : IsIso (f ∣_ U)) (H : AffineChartFlatteningCentre f (Scheme.unitModule X) U) :
     StrictTransformOpenImmersion f U := by
   obtain ⟨I, hIfp, hIdisj, -, hflat⟩ := exists_isAdmissibleBlowup_flat_strictTransform f U hU H
   exact strictTransformOpenImmersion_of_flat_strictTransform_of_disjoint f U hU hf I hIfp
@@ -398,3 +400,4 @@ public theorem strictTransformOpenImmersion_of_affineChartFlatteningCentre (f : 
 end AlgebraicGeometry
 
 end
+end Stacks

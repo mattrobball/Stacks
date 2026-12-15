@@ -8,9 +8,11 @@ public import StacksCore.RingTheory.NormTrace
 
 @[expose] public section
 
-open Algebra
+namespace Stacks
+open _root_.Algebra
 
 namespace QuadraticAlgebra
+open scoped _root_.QuadraticAlgebra
 
 variable {R : Type*} [CommRing R] {a b : R} (z : QuadraticAlgebra R a b)
 
@@ -27,10 +29,11 @@ variable {R : Type*} [CommRing R] {a b : R} (z : QuadraticAlgebra R a b)
 
 /-- Our `Algebra.trace'` agrees with the explicit formula in `QuadraticAlgebra.trace`. -/
 @[simp] theorem trace_eq : Algebra.trace' R _ z = z.trace := by
-  rw [← trace_eq_trace', trace_quadraticAlgebra_apply]
+  rw [← Algebra.trace_eq_trace', trace_quadraticAlgebra_apply]
 
 /-- The discriminant class of `QuadraticAlgebra R a b` is the class of `b ^ 2 + 4 * a`. -/
-@[simp] theorem discr'_eq : discr' R (QuadraticAlgebra R a b) = .mk _ (b ^ 2 + 4 * a) := by
-  rw [← mk_discr_eq_discr' (basis a b), discr_quadraticAlgebra, discr_def]
+@[simp] theorem discr'_eq : Algebra.discr' R (QuadraticAlgebra R a b) = .mk _ (b ^ 2 + 4 * a) := by
+  rw [← Algebra.mk_discr_eq_discr' (QuadraticAlgebra.basis a b), discr_quadraticAlgebra, QuadraticAlgebra.discr_def]
 
 end QuadraticAlgebra
+end Stacks

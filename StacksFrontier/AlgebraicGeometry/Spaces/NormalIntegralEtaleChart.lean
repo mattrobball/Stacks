@@ -74,13 +74,15 @@ the chart is the relatively representable étale property of Stacks 03FR, in the
 * [Stacks Project, Tag 0BAQ](https://stacks.math.columbia.edu/tag/0BAQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -88,15 +90,15 @@ attribute [local instance] pointTopology
 precoverage by Stacks 034F, and an étale morphism of schemes is smooth. -/
 @[sga "7 VIII 6.4" "special case"]
 private instance isNormal_isLocal_etalePrecoverage :
-    ObjectProperty.IsLocal (fun X : Scheme.{u} ↦ IsNormal X) Scheme.etalePrecoverage :=
+    ObjectProperty.IsLocal (fun X : AlgebraicGeometry.Scheme.{u} ↦ IsNormal X) AlgebraicGeometry.Scheme.etalePrecoverage :=
   ObjectProperty.IsLocal.of_le
-    (Scheme.precoverage_mono (P := (@Etale : MorphismProperty Scheme.{u}))
-      (Q := (@Smooth : MorphismProperty Scheme.{u}))
+    (AlgebraicGeometry.Scheme.precoverage_mono (P := (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}))
+      (Q := (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       fun _ _ f hf ↦ by
-        let _ : Etale f := hf
+        let _ : AlgebraicGeometry.Etale f := hf
         infer_instance)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Let `X` be a decent algebraic space over `S` and let `ξ` be a point of `|X|` which
@@ -110,7 +112,7 @@ theorem pointsMap_eq_of_mem_genericPoints (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) {ξ : points B S hS X}
     (hξ : ∀ y : points B S hS X, ξ ⤳ y) (U : BigFppfOver B S hS) (φ : yoneda.obj U ⟶ X)
     (hφ : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) φ)
     (u : points B S hS (yoneda.obj U))
     (hu : pointsToScheme B S hS U u ∈
@@ -129,9 +131,9 @@ decent space is finite. -/
 theorem finite_irreducibleComponents_of_isAffine_etaleChart (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) {ξ : points B S hS X}
     (hξ : ∀ y : points B S hS X, ξ ⤳ y) (U : BigFppfOver B S hS)
-    (hUaff : IsAffine ((BigFppfOver.toScheme B S hS).obj U)) (φ : yoneda.obj U ⟶ X)
+    (hUaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)) (φ : yoneda.obj U ⟶ X)
     (hφ : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) φ) :
     (irreducibleComponents ((BigFppfOver.toScheme B S hS).obj U)).Finite := by
   have hmem : ∀ η : genericPoints ((BigFppfOver.toScheme B S hS).obj U),
@@ -156,13 +158,13 @@ theorem finite_irreducibleComponents_of_isAffine_etaleChart (hX : IsAlgebraicSpa
 
 /-- Every étale scheme chart of a space with the étale-local property of normality is normal. -/
 private theorem isNormal_of_etaleChart (hX : IsAlgebraicSpace B S hS X)
-    (hnormal : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsNormal Y))
+    (hnormal : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ IsNormal Y))
     (V : BigFppfOver B S hS) (ψ : yoneda.obj V ⟶ X)
     (hψ : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) ψ) :
     IsNormal ((BigFppfOver.toScheme B S hS).obj V) :=
-  (exists_atlas_iff_forall_etale B S hS X (fun Y : Scheme.{u} ↦ IsNormal Y) hX).mp hnormal
+  (exists_atlas_iff_forall_etale B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ IsNormal Y) hX).mp hnormal
     V ψ hψ
 
 /-- **The shrinking step of Stacks 0AYH.** Let `X` be a normal integral algebraic space over
@@ -180,15 +182,15 @@ chart, so a structure carried by that chart — being an elementary étale neigh
 point of `X`, say — is inherited by the shrunken chart. -/
 theorem exists_isAffineOpen_isNormal_isIntegral_of_isAffine_etaleChart
     (hX : IsAlgebraicSpace B S hS X)
-    (hnormal : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsNormal Y))
+    (hnormal : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ IsNormal Y))
     (hintegral : IsIntegralSpace B S hS X) (V : BigFppfOver B S hS)
-    (hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) (ψ : yoneda.obj V ⟶ X)
+    (hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) (ψ : yoneda.obj V ⟶ X)
     (hψ : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) ψ)
     (a : (BigFppfOver.toScheme B S hS).obj V) :
-    ∃ W : ((BigFppfOver.toScheme B S hS).obj V).Opens, a ∈ W ∧ IsAffineOpen W ∧
-      IsNormal W.toScheme ∧ IsIntegral W.toScheme := by
+    ∃ W : ((BigFppfOver.toScheme B S hS).obj V).Opens, a ∈ W ∧ AlgebraicGeometry.IsAffineOpen W ∧
+      IsNormal W.toScheme ∧ AlgebraicGeometry.IsIntegral W.toScheme := by
   classical
   have hdec : IsDecentSpace B S hS X := IsIntegralSpace.isDecentSpace B S hS X hintegral
   have : T0Space (points B S hS X) := t0Space_points_of_isDecentSpace B S hS hX hdec
@@ -211,30 +213,30 @@ theorem exists_isAffineOpen_isNormal_isIntegral_of_isAffine_etaleChart
   -- the chart is a disjoint union of normal integral schemes
   obtain ⟨ι, Y, hYnormal, hYintegral, ⟨e⟩⟩ :=
     (isNormal_iff_exists_iso_coproduct hVfinite).mp hVnormal
-  obtain ⟨i, t, ht⟩ := (sigmaOpenCover Y).exists_eq (e.hom a)
+  obtain ⟨i, t, ht⟩ := (AlgebraicGeometry.sigmaOpenCover Y).exists_eq (e.hom a)
   have ht' : Sigma.ι Y i t = e.hom a := by
-    rw [← sigmaOpenCover_f Y i]
+    rw [← AlgebraicGeometry.sigmaOpenCover_f Y i]
     exact ht
   -- an affine open of the summand through the point
   obtain ⟨-, ⟨W, hWaff, rfl⟩, htW, -⟩ :=
     (Y i).isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ t) isOpen_univ
-  have : IsAffine (Scheme.Opens.toScheme W) := hWaff
-  have : IsIntegral (Y i) := hYintegral i
-  have hmem : a ∈ ((Scheme.Opens.ι W ≫ Sigma.ι Y i ≫ e.inv).opensRange :
+  have : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Scheme.Opens.toScheme W) := hWaff
+  have : AlgebraicGeometry.IsIntegral (Y i) := hYintegral i
+  have hmem : a ∈ ((AlgebraicGeometry.Scheme.Opens.ι W ≫ Sigma.ι Y i ≫ e.inv).opensRange :
       Set ((BigFppfOver.toScheme B S hS).obj V)) := by
-    rw [Scheme.Hom.coe_opensRange]
+    rw [AlgebraicGeometry.Scheme.Hom.coe_opensRange]
     refine ⟨⟨t, htW⟩, ?_⟩
-    change e.inv (Sigma.ι Y i (Scheme.Opens.ι W ⟨t, htW⟩)) = a
-    rw [show Scheme.Opens.ι W ⟨t, htW⟩ = t from rfl, ht']
+    change e.inv (Sigma.ι Y i (AlgebraicGeometry.Scheme.Opens.ι W ⟨t, htW⟩)) = a
+    rw [show AlgebraicGeometry.Scheme.Opens.ι W ⟨t, htW⟩ = t from rfl, ht']
     change (e.hom ≫ e.inv) a = a
     rw [e.hom_inv_id]
     rfl
-  refine ⟨(Scheme.Opens.ι W ≫ Sigma.ι Y i ≫ e.inv).opensRange, hmem,
-    isAffineOpen_opensRange (Scheme.Opens.ι W ≫ Sigma.ι Y i ≫ e.inv), isNormal_open _, ?_⟩
-  have : Nonempty (Scheme.Opens.ι W ≫ Sigma.ι Y i ≫ e.inv).opensRange.toScheme :=
+  refine ⟨(AlgebraicGeometry.Scheme.Opens.ι W ≫ Sigma.ι Y i ≫ e.inv).opensRange, hmem,
+    AlgebraicGeometry.isAffineOpen_opensRange (AlgebraicGeometry.Scheme.Opens.ι W ≫ Sigma.ι Y i ≫ e.inv), isNormal_open _, ?_⟩
+  have : Nonempty (AlgebraicGeometry.Scheme.Opens.ι W ≫ Sigma.ι Y i ≫ e.inv).opensRange.toScheme :=
     ⟨⟨a, hmem⟩⟩
-  exact isIntegral_of_isOpenImmersion
-    ((Scheme.Opens.ι W ≫ Sigma.ι Y i ≫ e.inv).isoOpensRange.inv ≫ Scheme.Opens.ι W)
+  exact AlgebraicGeometry.isIntegral_of_isOpenImmersion
+    ((AlgebraicGeometry.Scheme.Opens.ι W ≫ Sigma.ι Y i ≫ e.inv).isoOpensRange.inv ≫ AlgebraicGeometry.Scheme.Opens.ι W)
 
 /-- **Stacks 0AYH.** Let `X` be a normal integral algebraic space over `S`. Every point of
 `|X|` is in the image of an étale morphism to `X` from a normal integral affine scheme.
@@ -246,14 +248,14 @@ and that open is an object of the chosen big site by
 `AlgebraicGeometry.BigFppfOver.exists_affineOpen_restrict`. -/
 @[stacks 0AYH]
 theorem exists_isAffine_isNormal_isIntegral_etaleChart (hX : IsAlgebraicSpace B S hS X)
-    (hnormal : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsNormal Y))
+    (hnormal : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ IsNormal Y))
     (hintegral : IsIntegralSpace B S hS X) (x : points B S hS X) :
     ∃ (U : BigFppfOver B S hS) (φ : yoneda.obj U ⟶ X),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
       IsNormal ((BigFppfOver.toScheme B S hS).obj U) ∧
-      IsIntegral ((BigFppfOver.toScheme B S hS).obj U) ∧
+      AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme B S hS).obj U) ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) φ ∧
       x ∈ Set.range (pointsMap B S hS (yoneda.obj U) φ) := by
   classical
@@ -273,12 +275,13 @@ theorem exists_isAffine_isNormal_isIntegral_etaleChart (hX : IsAlgebraicSpace B 
     exact haW
   have : Nonempty ((BigFppfOver.toScheme B S hS).obj U) := ⟨hmem.choose⟩
   refine ⟨U, yoneda.map k ≫ ψ, hUaff, hUnormal, ?_, hketale, ?_⟩
-  · exact isIntegral_of_isOpenImmersion
-      (IsOpenImmersion.isoOfRangeEq ((BigFppfOver.toScheme B S hS).map k) (Scheme.Opens.ι W)
-        (hkRange.trans (Scheme.Opens.range_ι W).symm)).hom
+  · exact AlgebraicGeometry.isIntegral_of_isOpenImmersion
+      (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq ((BigFppfOver.toScheme B S hS).map k) (AlgebraicGeometry.Scheme.Opens.ι W)
+        (hkRange.trans (AlgebraicGeometry.Scheme.Opens.range_ι W).symm)).hom
   · obtain ⟨b, hb⟩ := exists_pointsMap_yonedaMap_eq_of_mem_range B S hS k a hmem
     exact ⟨b, by rw [pointsMap_comp_apply, hb, hax]⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

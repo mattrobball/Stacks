@@ -31,6 +31,7 @@ Degree `n` is the coproduct over `n`-tuples, so degree `0` is `∐ x, A x`: the 
 the augmented one, with the augmentation as `K.d 1 0`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology
@@ -158,3 +159,4 @@ public theorem acyclic_of_simplexCoproduct {α : Type u'} (I : α → Type v')
 end AlgebraicTopology.SimplexCoproductAcyclicity
 
 end
+end Stacks

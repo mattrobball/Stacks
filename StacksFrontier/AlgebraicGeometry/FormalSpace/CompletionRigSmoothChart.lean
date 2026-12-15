@@ -31,11 +31,13 @@ This is the affine case of **Stacks 0GDH**: "By Lemma 0GAK we see that `(A')^∧
 * [Stacks Project, Tag 0GDH](https://stacks.math.columbia.edu/tag/0GDH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] adicCompletionModuleTopology
   isTopologicalRing_adicCompletionModuleTopology isLinearTopology_adicCompletionModuleTopology
@@ -73,3 +75,4 @@ theorem isRigSmoothArrow_adicCompletionMap_of_smoothAwayFrom (φ : A →+* A') (
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

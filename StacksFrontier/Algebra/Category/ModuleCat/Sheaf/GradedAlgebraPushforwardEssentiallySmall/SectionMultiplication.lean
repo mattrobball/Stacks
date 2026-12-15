@@ -14,7 +14,7 @@ linear in each variable, and packages it as the bilinear map `pushforwardBilinea
 
 open CategoryTheory CategoryTheory.Limits
 
-open AlgebraicGeometry Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
+open _root_.Stacks.AlgebraicGeometry Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sites.SheafSection
 open scoped Stacks.Sites.SheafSection.OfEssentiallySmall
 
@@ -57,17 +57,17 @@ private lemma transportedModuleAddition_apply
     {C : Type u} [Category.{v, u} C] {J : GrothendieckTopology C}
     [J.HasSheafCompose (forget AddCommGrpCat.{w})]
     {O : Sheaf J RingCat.{w}} (M : SheafOfModules.{w} O)
-    [IsIso (prodComparison (Sheaf.moduleSheafFunctor O) M M)]
+    [IsIso (prodComparison (CategoryTheory.Sheaf.moduleSheafFunctor O) M M)]
     (U : Cᵒᵖ)
     (element : ((Stacks.underlyingModuleSheaf J M) ⨯
       (Stacks.underlyingModuleSheaf J M)).obj.obj U) :
-    (transportedModuleAddition (Sheaf.moduleSheafFunctor O) M).hom.app U
+    (transportedModuleAddition (CategoryTheory.Sheaf.moduleSheafFunctor O) M).hom.app U
         element =
       (show M.val.obj U from (prod.fst : Stacks.underlyingModuleSheaf J M ⨯
         Stacks.underlyingModuleSheaf J M ⟶ _).hom.app U element) +
       (show M.val.obj U from (prod.snd : Stacks.underlyingModuleSheaf J M ⨯
         Stacks.underlyingModuleSheaf J M ⟶ _).hom.app U element) := by
-  let H := Sheaf.moduleSheafFunctor O
+  let H := CategoryTheory.Sheaf.moduleSheafFunctor O
   have first : inv (prodComparison H M M) ≫ H.map prod.fst = prod.fst := by
     rw [← prodComparison_fst, IsIso.inv_hom_id_assoc]
   have second : inv (prodComparison H M M) ≫ H.map prod.snd = prod.snd := by
@@ -141,21 +141,21 @@ private lemma pushforwardModules_underlying_plus_naturality
     (f : RingedToposHom X Y)
     (M : SheafOfModules ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O))
     [IsIso (prodComparison
-      (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) ⋙
+      (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) ⋙
         f.toToposHom.pushforward) M M)] :
     transportedModuleAddition
-        (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))
+        (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))
         (f.pushforwardModules.obj M) ≫
       f.pushforwardModulesUnderlyingIso.hom.app M =
       prod.map
         (f.pushforwardModulesUnderlyingIso.hom.app M)
         (f.pushforwardModulesUnderlyingIso.hom.app M) ≫
       transportedModuleAddition
-        (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) ⋙
+        (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O) ⋙
           f.toToposHom.pushforward) M := by
   let P := f.pushforwardModules
-  let H := Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)
-  let H₀ := Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)
+  let H := CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)
+  let H₀ := CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)
   let G := H₀ ⋙ f.toToposHom.pushforward
   let α := f.pushforwardModulesUnderlyingIso
   have := f.pullbackAdjPushforwardModulesViaComparison
@@ -163,10 +163,10 @@ private lemma pushforwardModules_underlying_plus_naturality
   have : f.toToposHom.pushforward.IsRightAdjoint := f.toToposHom.adj.isRightAdjoint
   have : P.Additive := pushforwardModules_additive f
   have : PreservesFiniteLimits H := by
-    dsimp [H, Sheaf.moduleSheafFunctor]
+    dsimp [H, CategoryTheory.Sheaf.moduleSheafFunctor]
     exact comp_preservesFiniteLimits _ _
   have : PreservesFiniteLimits H₀ := by
-    dsimp [H₀, Sheaf.moduleSheafFunctor]
+    dsimp [H₀, CategoryTheory.Sheaf.moduleSheafFunctor]
     exact comp_preservesFiniteLimits _ _
   have : IsIso (prodComparison P M M) := by infer_instance
   have : IsIso (prodComparison H (P.obj M) (P.obj M)) := by infer_instance
@@ -290,19 +290,19 @@ private lemma pushedSectionEquiv_add
     pushedSectionEquiv f M U (left + right) =
       prod.lift (pushedSectionEquiv f M U left) (pushedSectionEquiv f M U right) ≫
         transportedModuleAddition
-          (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O))
+          (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O))
           M := by
-  let H := Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)
-  let H' := Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)
+  let H := CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)
+  let H' := CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)
   let P := f.pushforwardModules
   let alpha := pushedPieceUnderlyingIso f M
   let element := sheafPair (H'.obj (P.obj M)) (H'.obj (P.obj M)) U left right
   have : f.toToposHom.pushforward.IsRightAdjoint := f.toToposHom.adj.isRightAdjoint
   have : PreservesFiniteLimits H := by
-    dsimp [H, Sheaf.moduleSheafFunctor]
+    dsimp [H, CategoryTheory.Sheaf.moduleSheafFunctor]
     exact comp_preservesFiniteLimits _ _
   have : PreservesFiniteLimits H' := by
-    dsimp [H', Sheaf.moduleSheafFunctor]
+    dsimp [H', CategoryTheory.Sheaf.moduleSheafFunctor]
     exact comp_preservesFiniteLimits _ _
   have equality := pushforwardModules_underlying_plus_naturality f M
   have addition : (transportedModuleAddition H' (P.obj M)).hom.app U element =

@@ -11,13 +11,14 @@ Besides the Stacks attributions, `Limits.isPullback_biprod_desc_id_iff`: in a pr
 with the relevant binary biproducts, the fold square `𝟙 ⊕ 𝟙` over `m` is a pullback if and only if
 `m` is an isomorphism. -/
 
+namespace Stacks
 add_to_stacks 0101 CategoryTheory.Limits.HasBinaryBiproduct.of_hasBinaryProduct
 add_to_stacks 0101 CategoryTheory.Limits.HasBinaryBiproduct.of_hasBinaryCoproduct
 add_to_stacks 0103 CategoryTheory.Limits.isBinaryBilimitOfTotal
 
 @[expose] public section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 /-- Two complementary split idempotents on `Z` — split monos `iX`, `iY` with retractions `rX`, `rY`
 whose associated projections sum to the identity — assemble into a binary bicone with apex `Z`. -/
@@ -68,3 +69,5 @@ lemma isPullback_biprod_desc_id_iff {S X : C} [HasBinaryBiproduct S S]
     exact IsPullback.of_vert_isIso ⟨by simp [biprod.map_desc]⟩
 
 end CategoryTheory.Limits
+end
+end Stacks

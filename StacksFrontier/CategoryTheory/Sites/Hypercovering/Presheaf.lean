@@ -130,12 +130,12 @@ lemma hasPositiveCoskeleta [HasEqualizers C] [HasPullbacks C]
     (n : ℕ) (hn : 1 ≤ n) :
     ∀ F : SimplicialObject.Truncated (FormalCoproduct.{w} C) n,
       (SimplexCategory.Truncated.inclusion n).op.HasPointwiseRightKanExtension F := by
-  have hlim : ∀ (I : Type) [SmallCategory I] [FinCategory I] [IsConnected I],
+  have hlim : ∀ (I : Type) [SmallCategory I] [FinCategory I] [CategoryTheory.IsConnected I],
       HasLimitsOfShape I (FormalCoproduct.{w} C) :=
-    (hasLimitsOfShape_isConnected_iff_hasEqualizers_and_hasPullbacks
+    (Limits.hasLimitsOfShape_isConnected_iff_hasEqualizers_and_hasPullbacks
       (FormalCoproduct.{w} C)).2 ⟨inferInstance, inferInstance⟩
   exact
-    (hasPointwiseRightKanExtension_of_hasBinaryProducts_or_hasFiniteConnectedLimits
+    (CategoryTheory.SimplicialObject.Truncated.hasPointwiseRightKanExtension_of_hasBinaryProducts_or_hasFiniteConnectedLimits
       (C := FormalCoproduct.{w} C)).2 hlim n hn
 
 /-- The `n`-coskeleton functor on simplicial semi-representable objects, for `1 ≤ n`. -/

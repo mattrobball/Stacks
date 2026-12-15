@@ -40,20 +40,22 @@ on the model of the small étale site of `X`.
 * [Stacks Project, Tag 0D1R](https://stacks.math.columbia.edu/tag/0D1R)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.ProperFlatSpaceOfScheme
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-  {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [Flat f] [LocallyOfFinitePresentation f]
+variable (B : BigFppfSite.{u}) (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+  {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
 
 /-- **The chart structure map at the point is the morphism of represented algebraic spaces given
 by `f`**: the structure morphism of the family `point B k hk f` is `yoneda.map` of
@@ -63,22 +65,22 @@ theorem chartStructureMap_point_eq :
         (ProperFlatSpaceDeformation.obj_eq_specialFibre (point B k hk f)
           (projection_point B k hk f)) =
       schemeSpaceMap (toBaseObj B k hk f) := by
-  change commaHomAsSpaceMap _ ≫ (schemeSpaceFunctor B (Spec (.of k)) hk).map (eqToHom rfl) = _
+  change commaHomAsSpaceMap _ ≫ (schemeSpaceFunctor B (AlgebraicGeometry.Spec (.of k)) hk).map (eqToHom rfl) = _
   rw [eqToHom_refl, CategoryTheory.Functor.map_id]
   exact Category.comp_id _
 
 /-- **The sheaf of differentials of the chart structure map at the point is the étale module of
 `Ω_{X/k}`** (Stacks 04CS for the morphism of represented algebraic spaces given by `f`). -/
 def sheafOfDifferentialsChartStructureMapPointIso :
-    Space.sheafOfDifferentials B (Spec (.of k)) hk
+    Space.sheafOfDifferentials B (AlgebraicGeometry.Spec (.of k)) hk
         (Space.ProperFlatLift.chartStructureMap (point B k hk f)
           (ProperFlatSpaceDeformation.obj_eq_specialFibre (point B k hk f)
             (projection_point B k hk f))) ≅
-      (Space.representedAssociatedModule B (Spec (.of k)) hk (siteObj B k hk f)
+      (Space.representedAssociatedModule B (AlgebraicGeometry.Spec (.of k)) hk (siteObj B k hk f)
         (isAlgebraicSpace_yoneda _ _ _ _)).obj (Scheme.Hom.relativeDifferentials f) :=
-  eqToIso (congrArg (fun g => Space.sheafOfDifferentials B (Spec (.of k)) hk g)
+  eqToIso (congrArg (fun g => Space.sheafOfDifferentials B (AlgebraicGeometry.Spec (.of k)) hk g)
       (chartStructureMap_point_eq B k hk f)) ≪≫
-    Space.sheafOfDifferentialsRepresentedIso B (Spec (.of k)) hk (toBaseObj B k hk f)
+    Space.sheafOfDifferentialsRepresentedIso B (AlgebraicGeometry.Spec (.of k)) hk (toBaseObj B k hk f)
 
 /-- **`H⁰` of the cotangent complex of the chart structure map at the point is the étale module
 of `Ω_{X/k}`**, carried to the model of the small étale site of `X`: Stacks 08UR on the model
@@ -88,15 +90,16 @@ def cotangentHomologyZeroChartStructureMapPointIso :
     (Space.modelRingedToposHom (Space.ProperFlatLift.chartStructureMap (point B k hk f)
         (ProperFlatSpaceDeformation.obj_eq_specialFibre (point B k hk f)
           (projection_point B k hk f)))).cotangentComplex.homology 0 ≅
-      (Space.smallEtaleModelModulesEquiv B (Spec (.of k)) hk
+      (Space.smallEtaleModelModulesEquiv B (AlgebraicGeometry.Spec (.of k)) hk
           (point B k hk f).obj.obj.left).functor.obj
-        ((Space.representedAssociatedModule B (Spec (.of k)) hk (siteObj B k hk f)
+        ((Space.representedAssociatedModule B (AlgebraicGeometry.Spec (.of k)) hk (siteObj B k hk f)
           (isAlgebraicSpace_yoneda _ _ _ _)).obj (Scheme.Hom.relativeDifferentials f)) :=
-  Space.modelCotangentHomologyZeroIso B (Spec (.of k)) hk _ ≪≫
-    (Space.smallEtaleModelModulesEquiv B (Spec (.of k)) hk
+  Space.modelCotangentHomologyZeroIso B (AlgebraicGeometry.Spec (.of k)) hk _ ≪≫
+    (Space.smallEtaleModelModulesEquiv B (AlgebraicGeometry.Spec (.of k)) hk
       (point B k hk f).obj.obj.left).functor.mapIso
         (sheafOfDifferentialsChartStructureMapPointIso B k hk f)
 
 end AlgebraicGeometry.ProperFlatSpaceOfScheme
 
 end
+end Stacks

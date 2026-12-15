@@ -32,7 +32,7 @@ namespace Stacks.SheafOfModules
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable {Y : RingedSite.{u, v, w}}
+variable {Y : AlgebraicGeometry.RingedSite.{u, v, w}}
   [HasSheafify Y.J AddCommGrpCat.{w}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 

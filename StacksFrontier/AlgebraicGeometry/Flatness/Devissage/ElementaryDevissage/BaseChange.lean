@@ -64,34 +64,36 @@ supports correspond under it.
 * [Stacks Project, Tag 05I5](https://stacks.math.columbia.edu/tag/05I5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Fibres and fibre-module supports under a residue-field-trivial base change -/
 
 /-- The comparison of fibres attached to a cartesian square is an isomorphism as soon as the
 lower horizontal morphism induces an isomorphism of residue fields at the point: the comparison
 is the base change of `Spec κ(s') ⟶ Spec κ(h s')`. -/
-theorem isIso_fiberMapOfIsPullback {Y Y' S S' : Scheme.{u}} {pY : Y' ⟶ Y} {g' : Y' ⟶ S'}
+theorem isIso_fiberMapOfIsPullback {Y Y' S S' : AlgebraicGeometry.Scheme.{u}} {pY : Y' ⟶ Y} {g' : Y' ⟶ S'}
     {g : Y ⟶ S} {h : S' ⟶ S} (hsq : IsPullback pY g' g h) (s' : S')
     [IsIso (h.residueFieldMap s')] : IsIso (fiberMapOfIsPullback hsq s') := by
-  have hspec : IsIso (Spec.map (h.residueFieldMap s')) :=
-    (Scheme.Spec.mapIso (asIso (h.residueFieldMap s')).op).isIso_hom
-  have H := isPullback_fiberToSpecResidueField_of_isPullback hsq s'
+  have hspec : IsIso (AlgebraicGeometry.Spec.map (h.residueFieldMap s')) :=
+    (AlgebraicGeometry.Scheme.Spec.mapIso (asIso (h.residueFieldMap s')).op).isIso_hom
+  have H := AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback hsq s'
   have hhp : HasPullback (g.fiberToSpecResidueField (h s'))
-      (Spec.map (h.residueFieldMap s')) :=
+      (AlgebraicGeometry.Spec.map (h.residueFieldMap s')) :=
     hasPullback_of_right_iso _ _
   have hfst : IsIso (pullback.fst (g.fiberToSpecResidueField (h s'))
-      (Spec.map (h.residueFieldMap s'))) :=
+      (AlgebraicGeometry.Spec.map (h.residueFieldMap s'))) :=
     pullback_fst_iso_of_right_iso _ _
   have hh : H.isoPullback.hom ≫ pullback.fst (g.fiberToSpecResidueField (h s'))
-      (Spec.map (h.residueFieldMap s')) = fiberMapOfIsPullback hsq s' := H.isoPullback_hom_fst
+      (AlgebraicGeometry.Spec.map (h.residueFieldMap s')) = fiberMapOfIsPullback hsq s' := H.isoPullback_hom_fst
   rw [← hh]
   exact IsIso.comp_isIso' H.isoPullback.isIso_hom hfst
 
@@ -99,23 +101,23 @@ theorem isIso_fiberMapOfIsPullback {Y Y' S S' : Scheme.{u}} {pY : Y' ⟶ Y} {g' 
 lower horizontal morphism induces an isomorphism of residue fields at the image of the chosen
 point: the comparison of fibres is then an isomorphism of schemes, and the two supports
 correspond under it. -/
-theorem topologicalKrullDimAt_fiberSupp_of_isPullback {X X' S S' : Scheme.{u}}
+theorem topologicalKrullDimAt_fiberSupp_of_isPullback {X X' S S' : AlgebraicGeometry.Scheme.{u}}
     {pX : X' ⟶ X} {f' : X' ⟶ S'} {f : X ⟶ S} {h : S' ⟶ S} (hsq : IsPullback pX f' f h)
     (F : X.Modules) [F.IsFiniteType] (x' : X') [IsIso (h.residueFieldMap (f' x'))]
     (hx : f.asFiber (pX x') ∈ SheafOfModules.supp
-      ((Scheme.Modules.pullback (f.fiberι (f (pX x')))).obj F)) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f (pX x')))).obj F)) :
     ∃ hx' : f'.asFiber x' ∈ SheafOfModules.supp
-        ((Scheme.Modules.pullback (f'.fiberι (f' x'))).obj
-          ((Scheme.Modules.pullback pX).obj F)),
+        ((AlgebraicGeometry.Scheme.Modules.pullback (f'.fiberι (f' x'))).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback pX).obj F)),
       topologicalKrullDimAt (SheafOfModules.supp
-          ((Scheme.Modules.pullback (f'.fiberι (f' x'))).obj
-            ((Scheme.Modules.pullback pX).obj F))) ⟨f'.asFiber x', hx'⟩ =
+          ((AlgebraicGeometry.Scheme.Modules.pullback (f'.fiberι (f' x'))).obj
+            ((AlgebraicGeometry.Scheme.Modules.pullback pX).obj F))) ⟨f'.asFiber x', hx'⟩ =
         topologicalKrullDimAt (SheafOfModules.supp
-          ((Scheme.Modules.pullback (f.fiberι (f (pX x')))).obj F))
+          ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f (pX x')))).obj F))
           ⟨f.asFiber (pX x'), hx⟩ := by
   have hbase : h (f' x') = f (pX x') :=
     (congrArg (fun k : X' ⟶ S => k x') hsq.w).symm
-  have hFT : ((Scheme.Modules.pullback pX).obj F).IsFiniteType :=
+  have hFT : ((AlgebraicGeometry.Scheme.Modules.pullback pX).obj F).IsFiniteType :=
     SheafOfModules.pullback_isFiniteType pX.toLRSHom.toShHom F
   have hmapIso : IsIso (fiberMapOfIsPullback hsq (f' x')) := isIso_fiberMapOfIsPullback hsq _
   let q : f'.fiber (f' x') ⟶ f.fiber (f (pX x')) :=
@@ -128,9 +130,9 @@ theorem topologicalKrullDimAt_fiberSupp_of_isPullback {X X' S S' : Scheme.{u}}
     congrArg (fun k : f'.fiber (f' x') ⟶ X => k w) hq
   have hqOpen : Topology.IsOpenEmbedding (fun w : f'.fiber (f' x') => q w) := q.isOpenEmbedding
   set T : Set (f.fiber (f (pX x'))) :=
-    SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f (pX x')))).obj F) with hTdef
-  have hTT : SheafOfModules.supp ((Scheme.Modules.pullback (f'.fiberι (f' x'))).obj
-      ((Scheme.Modules.pullback pX).obj F)) = (q : _ → _) ⁻¹' T := by
+    SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f (pX x')))).obj F) with hTdef
+  have hTT : SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f'.fiberι (f' x'))).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback pX).obj F)) = (q : _ → _) ⁻¹' T := by
     rw [hTdef, Stacks.Modules.supp_pullback (f'.fiberι (f' x')),
       Stacks.Modules.supp_pullback pX F, Stacks.Modules.supp_pullback (f.fiberι (f (pX x'))) F]
     ext w
@@ -138,19 +140,19 @@ theorem topologicalKrullDimAt_fiberSupp_of_isPullback {X X' S S' : Scheme.{u}}
     exact Iff.of_eq (congrArg (fun p : X => p ∈ SheafOfModules.supp F) (hqw w)).symm
   have hqpt : q (f'.asFiber x') = f.asFiber (pX x') := by
     refine (f.fiberι (f (pX x'))).isEmbedding.injective ?_
-    rw [hqw, Scheme.Hom.fiberι_asFiber, Scheme.Hom.fiberι_asFiber]
+    rw [hqw, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
   have hmem' : f'.asFiber x' ∈ (q : _ → _) ⁻¹' T := by
     change q (f'.asFiber x') ∈ T
     rwa [hqpt]
   refine ⟨hTT ▸ hmem', ?_⟩
   calc
     topologicalKrullDimAt (SheafOfModules.supp
-          ((Scheme.Modules.pullback (f'.fiberι (f' x'))).obj
-            ((Scheme.Modules.pullback pX).obj F))) ⟨f'.asFiber x', hTT ▸ hmem'⟩ =
+          ((AlgebraicGeometry.Scheme.Modules.pullback (f'.fiberι (f' x'))).obj
+            ((AlgebraicGeometry.Scheme.Modules.pullback pX).obj F))) ⟨f'.asFiber x', hTT ▸ hmem'⟩ =
         topologicalKrullDimAt ((q : _ → _) ⁻¹' T) ⟨f'.asFiber x', hmem'⟩ :=
       topologicalKrullDimAt_eq_of_homeomorph (Homeomorph.setCongr hTT) _
     _ = topologicalKrullDimAt T ⟨q (f'.asFiber x'), hmem'⟩ :=
-      ((hqOpen.restrictPreimage T).topologicalKrullDimAt_eq ⟨f'.asFiber x', hmem'⟩).symm
+      ((Topology.IsOpenEmbedding.topologicalKrullDimAt_eq (hqOpen.restrictPreimage T) ⟨f'.asFiber x', hmem'⟩)).symm
     _ = topologicalKrullDimAt T ⟨f.asFiber (pX x'), hx⟩ :=
       congrArg (topologicalKrullDimAt T) (Subtype.ext hqpt)
 
@@ -158,30 +160,30 @@ namespace ElementaryDevissage
 
 /-! ### The base-changed elementary dévissage -/
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {x : X}
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {x : X}
   {hx : f.asFiber x ∈
-    SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι (f x))).obj F)}
+    SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F)}
 
 /-- The elementary dévissage obtained by base changing an elementary dévissage along a morphism
 `b : T ⟶ V` to its base neighbourhood, together with its distinguished point and the
 identifications of its relative dimension and of its base neighbourhood. -/
-structure BaseChangeData (D : ElementaryDevissage f F x hx) {T : Scheme.{u}}
+structure BaseChangeData (D : ElementaryDevissage f F x hx) {T : AlgebraicGeometry.Scheme.{u}}
     (b : T ⟶ D.V.scheme) (t : T) where
   /-- The distinguished point of the base-changed source. -/
-  point : (pullback f (b ≫ D.V.toBase) : Scheme.{u})
+  point : (Limits.pullback f (b ≫ D.V.toBase) : AlgebraicGeometry.Scheme.{u})
   /-- It lies over the original distinguished point. -/
   fst_point : pullback.fst f (b ≫ D.V.toBase) point = x
   /-- It lies over the distinguished point of the new base. -/
   snd_point : pullback.snd f (b ≫ D.V.toBase) point = t
   /-- It belongs to the support of the pulled-back module on its fibre. -/
   mem_fiber_support : (pullback.snd f (b ≫ D.V.toBase)).asFiber point ∈
-    SheafOfModules.supp ((Scheme.Modules.pullback
+    SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback
         ((pullback.snd f (b ≫ D.V.toBase)).fiberι
           (pullback.snd f (b ≫ D.V.toBase) point))).obj
-      ((Scheme.Modules.pullback (pullback.fst f (b ≫ D.V.toBase))).obj F))
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (b ≫ D.V.toBase))).obj F))
   /-- The base-changed dévissage. -/
   devissage : ElementaryDevissage (pullback.snd f (b ≫ D.V.toBase))
-    ((Scheme.Modules.pullback (pullback.fst f (b ≫ D.V.toBase))).obj F) point mem_fiber_support
+    ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (b ≫ D.V.toBase))).obj F) point mem_fiber_support
   /-- Its relative dimension is the original one. -/
   dimension_eq : devissage.n = D.n
   /-- Its base neighbourhood is the new base itself, with the identity structure morphism. -/
@@ -197,32 +199,32 @@ whose base neighbourhood is `T` itself.
 This is the step with which the first proof of Stacks 05I5 replaces `S` by the spectrum of a
 local ring before applying Stacks 057T and Stacks 057U. -/
 def baseChange (D : ElementaryDevissage f F x hx) [F.IsQuasicoherent] [F.IsFiniteType]
-    {T : Scheme.{u}} [IsAffine T] (b : T ⟶ D.V.scheme) (t : T) (hb : b t = D.V.point)
+    {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (b : T ⟶ D.V.scheme) (t : T) (hb : b t = D.V.point)
     (hres : IsIso (b.residueFieldMap t)) : D.BaseChangeData b t := by
   classical
-  have hUaff : IsAffine D.U.scheme := D.affine_U
-  have hVaff : IsAffine D.V.scheme := D.affine_V
-  have hZaff : IsAffine D.Z := D.affine_Z
-  have hYaff : IsAffine D.Y := D.affine_Y
+  have hUaff : AlgebraicGeometry.IsAffine D.U.scheme := D.affine_U
+  have hVaff : AlgebraicGeometry.IsAffine D.V.scheme := D.affine_V
+  have hZaff : AlgebraicGeometry.IsAffine D.Z := D.affine_Z
+  have hYaff : AlgebraicGeometry.IsAffine D.Y := D.affine_Y
   have hGq : D.G.IsQuasicoherent := D.quasicoherent_G
   have hGt : D.G.IsFiniteType := D.finiteType_G
-  have hiCl : IsClosedImmersion D.i := D.closedImmersion
+  have hiCl : AlgebraicGeometry.IsClosedImmersion D.i := D.closedImmersion
   -- the new base over `S`
   set bS : T ⟶ S := b ≫ D.V.toBase with hbS
-  set XT : Scheme.{u} := pullback f bS
+  set XT : AlgebraicGeometry.Scheme.{u} := Limits.pullback f bS
   set pX : XT ⟶ X := pullback.fst f bS with hpX
   set fT : XT ⟶ T := pullback.snd f bS with hfT
   have hsqX : IsPullback pX fT f bS := IsPullback.of_hasPullback f bS
   -- the base changes of the source neighbourhood, the smooth scheme and the closed subscheme
-  set UT : Scheme.{u} := pullback D.toBase b
+  set UT : AlgebraicGeometry.Scheme.{u} := Limits.pullback D.toBase b
   set pU : UT ⟶ D.U.scheme := pullback.fst D.toBase b with hpU
   set toBaseT : UT ⟶ T := pullback.snd D.toBase b with htoBaseT
   have hsqU : IsPullback pU toBaseT D.toBase b := IsPullback.of_hasPullback _ _
-  set YT : Scheme.{u} := pullback D.h b
+  set YT : AlgebraicGeometry.Scheme.{u} := Limits.pullback D.h b
   set pY : YT ⟶ D.Y := pullback.fst D.h b
   set hT : YT ⟶ T := pullback.snd D.h b with hhT
   have hsqY : IsPullback pY hT D.h b := IsPullback.of_hasPullback _ _
-  set ZT : Scheme.{u} := pullback D.π pY
+  set ZT : AlgebraicGeometry.Scheme.{u} := Limits.pullback D.π pY
   set pZ : ZT ⟶ D.Z := pullback.fst D.π pY
   set πT : ZT ⟶ YT := pullback.snd D.π pY
   have hsqZ : IsPullback pZ πT D.π pY := IsPullback.of_hasPullback _ _
@@ -240,7 +242,7 @@ def baseChange (D : ElementaryDevissage f F x hx) [F.IsQuasicoherent] [F.IsFinit
   -- the base-changed étale neighbourhood of the source
   set uTtoX : UT ⟶ XT :=
     etaleBaseChangeMap D.toBase D.U.toBase D.V.toBase f D.commutes_base b with huTtoX
-  have hEt : Etale uTtoX :=
+  have hEt : AlgebraicGeometry.Etale uTtoX :=
     etale_etaleBaseChangeMap D.toBase D.U.toBase D.V.toBase f D.commutes_base b
   have huXfst : uTtoX ≫ pX = pU ≫ D.U.toBase := by
     rw [huTtoX, hpX, hpU]
@@ -306,30 +308,30 @@ def baseChange (D : ElementaryDevissage f F x hx) [F.IsQuasicoherent] [F.IsFinit
     have hcomp : IsIso ((uTtoX ≫ pX).residueFieldMap uT) := by
       rw [huXfst]
       exact isIso_residueFieldMap_comp pU D.U.toBase uT hpUres hUres
-    rw [Scheme.residueFieldMap_comp] at hcomp
+    rw [AlgebraicGeometry.Scheme.residueFieldMap_comp] at hcomp
     have hpx : IsIso (pX.residueFieldMap (uTtoX uT)) := hpXres
     exact @IsIso.of_isIso_comp_left _ _ _ _ _ (pX.residueFieldMap (uTtoX uT))
       (uTtoX.residueFieldMap uT) hpx hcomp
   -- the base-changed finiteness properties
-  have hFTq : ((Scheme.Modules.pullback pX).obj F).IsQuasicoherent :=
+  have hFTq : ((AlgebraicGeometry.Scheme.Modules.pullback pX).obj F).IsQuasicoherent :=
     @SheafOfModules.modulePullback_isQuasicoherent _ _ pX.toLRSHom.toShHom F ‹F.IsQuasicoherent›
-  have hFTt : ((Scheme.Modules.pullback pX).obj F).IsFiniteType :=
+  have hFTt : ((AlgebraicGeometry.Scheme.Modules.pullback pX).obj F).IsFiniteType :=
     SheafOfModules.pullback_isFiniteType pX.toLRSHom.toShHom F
-  have hGTq : ((Scheme.Modules.pullback pZ).obj D.G).IsQuasicoherent :=
+  have hGTq : ((AlgebraicGeometry.Scheme.Modules.pullback pZ).obj D.G).IsQuasicoherent :=
     @SheafOfModules.modulePullback_isQuasicoherent _ _ pZ.toLRSHom.toShHom D.G hGq
-  have hGTt : ((Scheme.Modules.pullback pZ).obj D.G).IsFiniteType :=
+  have hGTt : ((AlgebraicGeometry.Scheme.Modules.pullback pZ).obj D.G).IsFiniteType :=
     SheafOfModules.pullback_isFiniteType pZ.toLRSHom.toShHom D.G
   -- the dimension of the support of the fibre module
   have hresAt : IsIso (bS.residueFieldMap (fT xT)) := by rwa [hxTsnd]
   have hxBase : f.asFiber (pX xT) ∈ SheafOfModules.supp
-      ((Scheme.Modules.pullback (f.fiberι (f (pX xT)))).obj F) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f (pX xT)))).obj F) := by
     rwa [hxTfst]
   have hdimEx :=
     @topologicalKrullDimAt_fiberSupp_of_isPullback _ _ _ _ pX fT f bS hsqX F _ xT hresAt hxBase
   have hdimBase : ∀ (y : X) (_ : y = x) (hmy : f.asFiber y ∈ SheafOfModules.supp
-      ((Scheme.Modules.pullback (f.fiberι (f y))).obj F)),
+      ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f y))).obj F)),
       topologicalKrullDimAt (SheafOfModules.supp
-        ((Scheme.Modules.pullback (f.fiberι (f y))).obj F)) ⟨f.asFiber y, hmy⟩ = D.n := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f y))).obj F)) ⟨f.asFiber y, hmy⟩ = D.n := by
     intro y hy hmy
     subst hy
     exact D.dimension
@@ -356,13 +358,13 @@ def baseChange (D : ElementaryDevissage f F x hx) [F.IsQuasicoherent] [F.IsFinit
           π := πT
           h := hT
           z := zT
-          G := (Scheme.Modules.pullback pZ).obj D.G
+          G := (AlgebraicGeometry.Scheme.Modules.pullback pZ).obj D.G
           commutes_base := huXsnd.trans (Category.comp_id toBaseT).symm
           commutes_closed := hiTsnd
           point_closed := rfl
           point_base := hpointBase
           affine_U := inferInstance
-          affine_V := (inferInstance : IsAffine T)
+          affine_V := (inferInstance : AlgebraicGeometry.IsAffine T)
           affine_Z := inferInstance
           affine_Y := inferInstance
           closedImmersion :=
@@ -376,10 +378,10 @@ def baseChange (D : ElementaryDevissage f F x hx) [F.IsQuasicoherent] [F.IsFinit
                 D.finitePresentation.2.2⟩
           sheafIso :=
             (asIso ((AffinePushforward.baseChangeNatTrans hsqI.w).app D.G)).symm ≪≫
-              (Scheme.Modules.pullback pU).mapIso D.sheafIso ≪≫
-              (Scheme.Modules.pullbackComp pU D.U.toBase).app F ≪≫
-              (Scheme.Modules.pullbackCongr huXfst.symm).app F ≪≫
-              ((Scheme.Modules.pullbackComp uTtoX pX).app F).symm
+              (AlgebraicGeometry.Scheme.Modules.pullback pU).mapIso D.sheafIso ≪≫
+              (AlgebraicGeometry.Scheme.Modules.pullbackComp pU D.U.toBase).app F ≪≫
+              (AlgebraicGeometry.Scheme.Modules.pullbackCongr huXfst.symm).app F ≪≫
+              ((AlgebraicGeometry.Scheme.Modules.pullbackComp uTtoX pX).app F).symm
           finiteType_G := hGTt
           quasicoherent_G := hGTq
           finite_π := MorphismProperty.IsStableUnderBaseChange.of_isPullback hsqZ D.finite_π
@@ -405,11 +407,11 @@ def baseChange (D : ElementaryDevissage f F x hx) [F.IsQuasicoherent] [F.IsFinit
     have hxy : pY (πT zT) = D.π D.z := by rwa [hzTsnd]
     have hE : IsIso ((D.Y.residueFieldCongr hxy).inv ≫ pY.residueFieldMap (πT zT)) := by
       have : IsIso (pY.residueFieldMap (πT zT)) :=
-        (pY.isIso_residueFieldMap_congr hzTsnd).2 hpYres
+        ((AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_congr pY hzTsnd)).2 hpYres
       infer_instance
     have hbxIso : IsIso ((D.V.scheme.residueFieldCongr hbx).inv ≫
         b.residueFieldMap (fT xT)) := by
-      have := (b.isIso_residueFieldMap_congr hxTsnd).2 hres
+      have := ((AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_congr b hxTsnd)).2 hres
       infer_instance
     let instOld : Algebra (D.V.scheme.residueField D.V.point)
         (D.Y.residueField (D.π D.z)) :=
@@ -427,13 +429,13 @@ def baseChange (D : ElementaryDevissage f F x hx) [F.IsQuasicoherent] [F.IsFinit
       (residueFieldMap_square D.h hT pY b hsqY.w (πT zT) (D.π D.z) (fT xT) D.V.point hxy hbx
         D.point_base hpointBase).symm
   · -- the base-changed structure morphism is smooth of the same relative dimension
-    have : MorphismProperty.IsStableUnderBaseChange (@SmoothOfRelativeDimension D.n) :=
-      smoothOfRelativeDimension_isStableUnderBaseChange D.n
+    have : MorphismProperty.IsStableUnderBaseChange (@AlgebraicGeometry.SmoothOfRelativeDimension D.n) :=
+      AlgebraicGeometry.smoothOfRelativeDimension_isStableUnderBaseChange D.n
     exact MorphismProperty.of_isPullback hsqY D.smooth
   · -- the fibres of the base-changed structure morphism stay geometrically integral
-    have hGI : GeometricallyIntegral D.h :=
-      (GeometricallyIntegral.iff_geometricallyIntegral_fiber D.h).2 D.integral_fibers
-    exact (GeometricallyIntegral.iff_geometricallyIntegral_fiber hT).1
+    have hGI : AlgebraicGeometry.GeometricallyIntegral D.h :=
+      (AlgebraicGeometry.GeometricallyIntegral.iff_geometricallyIntegral_fiber D.h).2 D.integral_fibers
+    exact (AlgebraicGeometry.GeometricallyIntegral.iff_geometricallyIntegral_fiber hT).1
       (MorphismProperty.of_isPullback hsqY hGI)
 
 /-- The base change of an elementary dévissage to the spectrum of the local ring of its base
@@ -442,7 +444,7 @@ neighbourhood at the distinguished point. This is literally the replacement of `
 def baseChangeStalk (D : ElementaryDevissage f F x hx) [F.IsQuasicoherent] [F.IsFiniteType] :
     D.BaseChangeData (D.V.scheme.fromSpecStalk D.V.point)
       (IsLocalRing.closedPoint (D.V.scheme.presheaf.stalk D.V.point)) :=
-  D.baseChange _ _ Scheme.fromSpecStalk_closedPoint
+  D.baseChange _ _ AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint
     (isIso_residueFieldMap_of_isPreimmersion _ _)
 
 end ElementaryDevissage
@@ -450,3 +452,4 @@ end ElementaryDevissage
 end AlgebraicGeometry
 
 end
+end Stacks

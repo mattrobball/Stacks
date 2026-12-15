@@ -52,12 +52,13 @@ categorical morphism type. The formulas say that the two maps are `f ↦ f - q` 
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Square-zero points of a prorepresentable functor -/
 
 section
-open IsLocalRing CategoryTheory
+open _root_.IsLocalRing _root_.CategoryTheory
 open scoped RightActions
 universe u v w x y
 
@@ -510,3 +511,4 @@ theorem squareZeroPointsDerivationsEquivHom_precomp
 end
 
 end Deformation
+end Stacks

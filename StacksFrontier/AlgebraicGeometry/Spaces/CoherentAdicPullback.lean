@@ -131,6 +131,7 @@ the pullback case a single instantiation.
 * [Stacks Project, Tag 03GA](https://stacks.math.columbia.edu/tag/03GA)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasBinaryBiproducts_coherentAdicSystems
 attribute [local instance] AlgebraicGeometry.Space.hasCokernels_coherentAdicSystems
 attribute [local instance] AlgebraicGeometry.Space.hasFiniteBiproducts_coherentAdicSystems
@@ -140,13 +141,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Sheaf submodules with vanishing inclusion -/
 
@@ -417,3 +419,4 @@ end Pullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

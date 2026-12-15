@@ -29,9 +29,9 @@ open AlgebraicGeometry AlgebraicGeometry.Scheme
 universe u
 
 /-- The ambient morphism of a composite of morphisms of compactifications is the composite. -/
-lemma AlgebraicGeometry.CompactificationOf.Hom.map_comp {S : Scheme.{u}} {Z : Over S}
-    {j k l : CompactificationOf Z} (g : j ⟶ k) (h : k ⟶ l) :
-    Hom.map (g ≫ h) = Hom.map g ≫ Hom.map h :=
+lemma _root_.Stacks.AlgebraicGeometry.CompactificationOf.Hom.map_comp {S : Scheme.{u}} {Z : Over S}
+    {j k l : Stacks.AlgebraicGeometry.CompactificationOf Z} (g : j ⟶ k) (h : k ⟶ l) :
+    Stacks.AlgebraicGeometry.CompactificationOf.Hom.map (g ≫ h) = Stacks.AlgebraicGeometry.CompactificationOf.Hom.map g ≫ Stacks.AlgebraicGeometry.CompactificationOf.Hom.map h :=
   rfl
 
 /-! ### Two comparisons of compactifications in the tower -/
@@ -39,95 +39,95 @@ lemma AlgebraicGeometry.CompactificationOf.Hom.map_comp {S : Scheme.{u}} {Z : Ov
 namespace AlgebraicGeometry.CompactificationOf.Tower
 
 variable {X Y Z T : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} {h : Z ⟶ T}
-  (jh : CompactificationOf (Over.mk h)) (jY : CompactificationOf (Over.mk (g ≫ jh.immersion)))
-  (jX : CompactificationOf (Over.mk (f ≫ (compOver jh jY).immersion)))
+  (jh : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk h)) (jY : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk (g ≫ jh.immersion)))
+  (jX : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ (Stacks.AlgebraicGeometry.CompactificationOf.compOver jh jY).immersion)))
 
 /-- The projection `X̄ ×_Z̄ Z ⟶ X̄` is an open immersion. -/
-instance isOpenImmersion_fst₃ : IsOpenImmersion (fst₃ jh jY jX) :=
-  isOpenImmersion_restrictBaseι jh (jXZ jh jY jX)
+instance _root_.Stacks.AlgebraicGeometry.CompactificationOf.Tower.isOpenImmersion_fst₃ : IsOpenImmersion (Stacks.AlgebraicGeometry.CompactificationOf.Tower.fst₃ jh jY jX) :=
+  Stacks.AlgebraicGeometry.CompactificationOf.isOpenImmersion_restrictBaseι jh (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jXZ jh jY jX)
 
 /-- The projection `(X̄ ×_Z̄ Z) ×_W Y ⟶ X̄ ×_Z̄ Z` is an open immersion. -/
-instance isOpenImmersion_fst₄ : IsOpenImmersion (fst₄ jh jY jX) :=
-  isOpenImmersion_restrictBaseι (jg jh jY) (jXW jh jY jX)
+instance _root_.Stacks.AlgebraicGeometry.CompactificationOf.Tower.isOpenImmersion_fst₄ : IsOpenImmersion (Stacks.AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX) :=
+  Stacks.AlgebraicGeometry.CompactificationOf.isOpenImmersion_restrictBaseι (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jg jh jY) (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX)
 
 /-- The composite `X ⟶ (X̄ ×_Z̄ Z) ×_W Y ⟶ X̄ ×_Z̄ Z` is the immersion `X ⟶ X̄ ×_Z̄ Z`. -/
-lemma jf₄_immersion_fst₄ :
-    (jf₄ jh jY jX).immersion ≫ fst₄ jh jY jX = (jfg₃ jh jY jX).immersion :=
-  restrictBase_immersion_restrictBaseι (jg jh jY) (jXW jh jY jX)
+lemma _root_.Stacks.AlgebraicGeometry.CompactificationOf.Tower.jf₄_immersion_fst₄ :
+    (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).immersion ≫ Stacks.AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX = (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jfg₃ jh jY jX).immersion :=
+  Stacks.AlgebraicGeometry.CompactificationOf.restrictBase_immersion_restrictBaseι (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jg jh jY) (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX)
 
 /-- The composite `X ⟶ (X̄ ×_Z̄ Z) ×_W Y ⟶ X̄` is the immersion `X ⟶ X̄`. -/
-lemma jf₄_immersion_fst₄_fst₃ :
-    (jf₄ jh jY jX).immersion ≫ (fst₄ jh jY jX ≫ fst₃ jh jY jX) =
-      (overBar (jgh jh jY) jX).immersion :=
-  (Category.assoc _ _ _).symm.trans ((eq_whisker (jf₄_immersion_fst₄ jh jY jX) _).trans
-    (jfg₃_immersion_fst jh jY jX))
+lemma _root_.Stacks.AlgebraicGeometry.CompactificationOf.Tower.jf₄_immersion_fst₄_fst₃ :
+    (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).immersion ≫ (Stacks.AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX ≫ Stacks.AlgebraicGeometry.CompactificationOf.Tower.fst₃ jh jY jX) =
+      (Stacks.AlgebraicGeometry.CompactificationOf.overBar (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).immersion :=
+  (Category.assoc _ _ _).symm.trans ((eq_whisker (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jf₄_immersion_fst₄ jh jY jX) _).trans
+    (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jfg₃_immersion_fst jh jY jX))
 
 /-- `X̄`, with the open immersion `X ⟶ (X̄ ×_Z̄ Z) ×_W Y ⟶ X̄`, as a compactification of
 `(f ≫ g) ≫ i_Z` over `Z̄`. -/
-abbrev jXZ₄ : CompactificationOf (Over.mk ((f ≫ g) ≫ jh.immersion)) :=
-  haveI : IsOpenImmersion ((jf₄ jh jY jX).immersion ≫ (fst₄ jh jY jX ≫ fst₃ jh jY jX)) :=
-    (congrArg (@IsOpenImmersion _ _) (jf₄_immersion_fst₄_fst₃ jh jY jX)).mpr inferInstance
-  haveI : IsProper ((overBar (jgh jh jY) jX).toBase ≫ gbar jh jY) :=
-    (inferInstance : IsProper (jXZ jh jY jX).toBase)
-  ofFactor ((jf₄ jh jY jX).immersion ≫ (fst₄ jh jY jX ≫ fst₃ jh jY jX))
-    ((overBar (jgh jh jY) jX).toBase ≫ gbar jh jY) ((f ≫ g) ≫ jh.immersion)
-    ((eq_whisker (jf₄_immersion_fst₄_fst₃ jh jY jX) _).trans (immersion_toBase (jXZ jh jY jX)))
+abbrev _root_.Stacks.AlgebraicGeometry.CompactificationOf.Tower.jXZ₄ : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk ((f ≫ g) ≫ jh.immersion)) :=
+  haveI : IsOpenImmersion ((Stacks.AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).immersion ≫ (Stacks.AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX ≫ Stacks.AlgebraicGeometry.CompactificationOf.Tower.fst₃ jh jY jX)) :=
+    (congrArg (@IsOpenImmersion _ _) (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jf₄_immersion_fst₄_fst₃ jh jY jX)).mpr inferInstance
+  haveI : IsProper ((Stacks.AlgebraicGeometry.CompactificationOf.overBar (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase ≫ Stacks.AlgebraicGeometry.CompactificationOf.Tower.gbar jh jY) :=
+    (inferInstance : IsProper (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jXZ jh jY jX).toBase)
+  Stacks.AlgebraicGeometry.CompactificationOf.ofFactor ((Stacks.AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).immersion ≫ (Stacks.AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX ≫ Stacks.AlgebraicGeometry.CompactificationOf.Tower.fst₃ jh jY jX))
+    ((Stacks.AlgebraicGeometry.CompactificationOf.overBar (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase ≫ Stacks.AlgebraicGeometry.CompactificationOf.Tower.gbar jh jY) ((f ≫ g) ≫ jh.immersion)
+    ((eq_whisker (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jf₄_immersion_fst₄_fst₃ jh jY jX) _).trans (Stacks.AlgebraicGeometry.CompactificationOf.immersion_toBase (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jXZ jh jY jX)))
 
 /-- The comparison `jXZ ⟶ jXZ₄` (the identity of `X̄`). -/
-def c₁₄' : jXZ jh jY jX ⟶ jXZ₄ jh jY jX :=
-  homOfSpaceMap _ _ (𝟙 _) ((Category.comp_id _).trans (jf₄_immersion_fst₄_fst₃ jh jY jX).symm)
+def _root_.Stacks.AlgebraicGeometry.CompactificationOf.Tower.c₁₄' : Stacks.AlgebraicGeometry.CompactificationOf.Tower.jXZ jh jY jX ⟶ Stacks.AlgebraicGeometry.CompactificationOf.Tower.jXZ₄ jh jY jX :=
+  Stacks.AlgebraicGeometry.CompactificationOf.homOfSpaceMap _ _ (𝟙 _) ((Category.comp_id _).trans (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jf₄_immersion_fst₄_fst₃ jh jY jX).symm)
     (Category.id_comp _)
 
 /-- The comparison `jXZ₄ ⟶ overBar jh jXZ` (the identity of `X̄`). -/
-def c₄₃' : jXZ₄ jh jY jX ⟶ overBar jh (jXZ jh jY jX) :=
-  homOfSpaceMap _ _ (𝟙 _)
+def _root_.Stacks.AlgebraicGeometry.CompactificationOf.Tower.c₄₃' : Stacks.AlgebraicGeometry.CompactificationOf.Tower.jXZ₄ jh jY jX ⟶ Stacks.AlgebraicGeometry.CompactificationOf.overBar jh (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jXZ jh jY jX) :=
+  Stacks.AlgebraicGeometry.CompactificationOf.homOfSpaceMap _ _ (𝟙 _)
     ((Category.comp_id _).trans ((Category.assoc _ _ _).symm.trans
-      (eq_whisker (jf₄_immersion_fst₄ jh jY jX) _)))
+      (eq_whisker (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jf₄_immersion_fst₄ jh jY jX) _)))
     (Category.id_comp _)
 
 /-- The projection `X̄ ×_Z̄ Z ⟶ X̄`, from the ambient scheme of `jXW`, is an open immersion. -/
-instance isOpenImmersion_fstXW : IsOpenImmersion (fstXW jh jY jX) :=
-  isOpenImmersion_fst₃ jh jY jX
+instance _root_.Stacks.AlgebraicGeometry.CompactificationOf.Tower.isOpenImmersion_fstXW : IsOpenImmersion (Stacks.AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX) :=
+  Stacks.AlgebraicGeometry.CompactificationOf.Tower.isOpenImmersion_fst₃ jh jY jX
 
 /-- The composite `(X̄ ×_Z̄ Z) ×_W Y ⟶ X̄ ×_Z̄ Z ⟶ X̄` is an open immersion. -/
-instance isOpenImmersion_fst₄_fstXW : IsOpenImmersion (fst₄ jh jY jX ≫ fstXW jh jY jX) :=
-  @IsOpenImmersion.comp _ _ _ _ _ (isOpenImmersion_fst₄ jh jY jX) (isOpenImmersion_fstXW jh jY jX)
+instance _root_.Stacks.AlgebraicGeometry.CompactificationOf.Tower.isOpenImmersion_fst₄_fstXW : IsOpenImmersion (Stacks.AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX ≫ Stacks.AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX) :=
+  @IsOpenImmersion.comp _ _ _ _ _ (Stacks.AlgebraicGeometry.CompactificationOf.Tower.isOpenImmersion_fst₄ jh jY jX) (Stacks.AlgebraicGeometry.CompactificationOf.Tower.isOpenImmersion_fstXW jh jY jX)
 
 /-- The comparison `X̄ ×_Ȳ Y ⟶ (X̄ ×_Z̄ Z) ×_W Y` is an open immersion, its composite with the
 open immersion `(X̄ ×_Z̄ Z) ×_W Y ⟶ X̄` being the open immersion `X̄ ×_Ȳ Y ⟶ X̄`. -/
-instance isOpenImmersion_map_r₁₄ : IsOpenImmersion (Hom.map (r₁₄ jh jY jX)) := by
-  have : IsOpenImmersion (Hom.map (r₁₄ jh jY jX) ≫ (fst₄ jh jY jX ≫ fstXW jh jY jX)) :=
-    (congrArg (@IsOpenImmersion _ _) (r₁₄_map_fst jh jY jX)).mpr
-      (@IsOpenImmersion.comp _ _ _ _ _ (isOpenImmersion_restrictBaseι (jgh jh jY) jX)
+instance _root_.Stacks.AlgebraicGeometry.CompactificationOf.Tower.isOpenImmersion_map_r₁₄ : IsOpenImmersion (Stacks.AlgebraicGeometry.CompactificationOf.Hom.map (Stacks.AlgebraicGeometry.CompactificationOf.Tower.r₁₄ jh jY jX)) := by
+  have : IsOpenImmersion (Stacks.AlgebraicGeometry.CompactificationOf.Hom.map (Stacks.AlgebraicGeometry.CompactificationOf.Tower.r₁₄ jh jY jX) ≫ (Stacks.AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX ≫ Stacks.AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX)) :=
+    (congrArg (@IsOpenImmersion _ _) (Stacks.AlgebraicGeometry.CompactificationOf.Tower.r₁₄_map_fst jh jY jX)).mpr
+      (@IsOpenImmersion.comp _ _ _ _ _ (Stacks.AlgebraicGeometry.CompactificationOf.isOpenImmersion_restrictBaseι (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX)
         (inferInstanceAs (IsOpenImmersion (𝟙 _))))
-  exact IsOpenImmersion.of_comp _ (fst₄ jh jY jX ≫ fstXW jh jY jX)
+  exact IsOpenImmersion.of_comp _ (Stacks.AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX ≫ Stacks.AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX)
 
 include jY jX in
 /-- The ambient morphism of `c₁₄'`, the identity of `X̄`. -/
-abbrev cbar₁₄ : jX.space ⟶ (overBar (jgh jh jY) jX).space :=
-  Hom.map (j := jXZ jh jY jX) (k := jXZ₄ jh jY jX) (c₁₄' jh jY jX)
+abbrev _root_.Stacks.AlgebraicGeometry.CompactificationOf.Tower.cbar₁₄ : jX.space ⟶ (Stacks.AlgebraicGeometry.CompactificationOf.overBar (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).space :=
+  Stacks.AlgebraicGeometry.CompactificationOf.Hom.map (j := Stacks.AlgebraicGeometry.CompactificationOf.Tower.jXZ jh jY jX) (k := Stacks.AlgebraicGeometry.CompactificationOf.Tower.jXZ₄ jh jY jX) (Stacks.AlgebraicGeometry.CompactificationOf.Tower.c₁₄' jh jY jX)
 
 include jY jX in
 /-- The ambient morphism of `c₄₃'`, the identity of `X̄`. -/
-abbrev cbar₄₃ : (overBar (jgh jh jY) jX).space ⟶ (overBar (jgh jh jY) jX).space :=
-  Hom.map (j := jXZ₄ jh jY jX) (k := overBar jh (jXZ jh jY jX)) (c₄₃' jh jY jX)
+abbrev _root_.Stacks.AlgebraicGeometry.CompactificationOf.Tower.cbar₄₃ : (Stacks.AlgebraicGeometry.CompactificationOf.overBar (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).space ⟶ (Stacks.AlgebraicGeometry.CompactificationOf.overBar (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).space :=
+  Stacks.AlgebraicGeometry.CompactificationOf.Hom.map (j := Stacks.AlgebraicGeometry.CompactificationOf.Tower.jXZ₄ jh jY jX) (k := Stacks.AlgebraicGeometry.CompactificationOf.overBar jh (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jXZ jh jY jX)) (Stacks.AlgebraicGeometry.CompactificationOf.Tower.c₄₃' jh jY jX)
 
 include jY jX in
 /-- The ambient morphism of `c₃₄'`, the identity of `X̄ ×_Z̄ Z`. -/
-abbrev cbar₃₄ : (jXW jh jY jX).space ⟶ (jXW jh jY jX).space :=
-  Hom.map (j := overBar (jg jh jY) (jXW jh jY jX)) (k := jXW jh jY jX) (c₃₄' jh jY jX)
+abbrev _root_.Stacks.AlgebraicGeometry.CompactificationOf.Tower.cbar₃₄ : (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX).space ⟶ (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX).space :=
+  Stacks.AlgebraicGeometry.CompactificationOf.Hom.map (j := Stacks.AlgebraicGeometry.CompactificationOf.overBar (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jg jh jY) (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX)) (k := Stacks.AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX) (Stacks.AlgebraicGeometry.CompactificationOf.Tower.c₃₄' jh jY jX)
 
 include jY jX in
 /-- The open immersion `X ⟶ (X̄ ×_Z̄ Z) ×_W Y ⟶ X̄ ×_Z̄ Z` of `overBar jg jXW`, into the ambient
 scheme of `jXW`. -/
-abbrev α₄ : X ⟶ (jXW jh jY jX).space := (overBar (jg jh jY) (jXW jh jY jX)).immersion
+abbrev _root_.Stacks.AlgebraicGeometry.CompactificationOf.Tower.α₄ : X ⟶ (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX).space := (Stacks.AlgebraicGeometry.CompactificationOf.overBar (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jg jh jY) (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX)).immersion
 
 /-- The open immersion `α₄` is an open immersion. -/
-instance isOpenImmersion_α₄ : IsOpenImmersion (α₄ jh jY jX) :=
-  (inferInstance : IsOpenImmersion (overBar (jg jh jY) (jXW jh jY jX)).immersion)
+instance _root_.Stacks.AlgebraicGeometry.CompactificationOf.Tower.isOpenImmersion_α₄ : IsOpenImmersion (Stacks.AlgebraicGeometry.CompactificationOf.Tower.α₄ jh jY jX) :=
+  (inferInstance : IsOpenImmersion (Stacks.AlgebraicGeometry.CompactificationOf.overBar (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jg jh jY) (Stacks.AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX)).immersion)
 
 /-- The comparison `c₁₃'` factors through `jXZ₄`. -/
-lemma c₁₄'_comp_c₄₃' : c₁₄' jh jY jX ≫ c₄₃' jh jY jX = c₁₃' jh jY jX :=
+lemma _root_.Stacks.AlgebraicGeometry.CompactificationOf.Tower.c₁₄'_comp_c₄₃' : Stacks.AlgebraicGeometry.CompactificationOf.Tower.c₁₄' jh jY jX ≫ Stacks.AlgebraicGeometry.CompactificationOf.Tower.c₄₃' jh jY jX = Stacks.AlgebraicGeometry.CompactificationOf.Tower.c₁₃' jh jY jX :=
   rfl
 
 end AlgebraicGeometry.CompactificationOf.Tower
@@ -136,8 +136,8 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard
 
-attribute [local instance high] CompactificationOf.etale_restrictBaseι
-  CompactificationOf.etale_overBar_immersion
+attribute [local instance high] AlgebraicGeometry.CompactificationOf.etale_restrictBaseι
+  AlgebraicGeometry.CompactificationOf.etale_overBar_immersion
 
 variable (Λ : Type) [Ring Λ]
 
@@ -332,92 +332,92 @@ section TowerSquares
 open CompactificationOf CompactificationOf.Tower
 
 variable {X Y Z T : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} {h : Z ⟶ T}
-  (jh : CompactificationOf (Over.mk h)) (jY : CompactificationOf (Over.mk (g ≫ jh.immersion)))
-  (jX : CompactificationOf (Over.mk (f ≫ (compOver jh jY).immersion)))
+  (jh : AlgebraicGeometry.CompactificationOf (Over.mk h)) (jY : AlgebraicGeometry.CompactificationOf (Over.mk (g ≫ jh.immersion)))
+  (jX : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ (AlgebraicGeometry.CompactificationOf.compOver jh jY).immersion)))
 
 /-- The square `X̄ ×_Ȳ Y ⟶ X̄` over `(X̄ ×_Z̄ Z) ×_W Y ⟶ X̄` commutes. -/
-lemma tower_w₁₄ : restrictBaseι (jgh jh jY) jX ≫ cbar₁₄ jh jY jX =
-    Hom.map (r₁₄ jh jY jX) ≫ (fst₄ jh jY jX ≫ fstXW jh jY jX) :=
-  (r₁₄_map_fst jh jY jX).symm
+lemma tower_w₁₄ : AlgebraicGeometry.CompactificationOf.restrictBaseι (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX ≫ AlgebraicGeometry.CompactificationOf.Tower.cbar₁₄ jh jY jX =
+    AlgebraicGeometry.CompactificationOf.Hom.map (AlgebraicGeometry.CompactificationOf.Tower.r₁₄ jh jY jX) ≫ (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX ≫ AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX) :=
+  (AlgebraicGeometry.CompactificationOf.Tower.r₁₄_map_fst jh jY jX).symm
 
 /-- The map of [Stacks, Tag 0F7B] of the square `X̄ ×_Ȳ Y ⟶ X̄` over `(X̄ ×_Z̄ Z) ×_W Y ⟶ X̄`, whose
 left side is the proper open immersion `X̄ ×_Ȳ Y ⟶ (X̄ ×_Z̄ Z) ×_W Y`. -/
 abbrev towerSquare₁₄ :
-    etaleModuleDirectImage.{u, 0} Λ (Hom.map (r₁₄ jh jY jX)) ⋙
-        etaleModuleExtensionByZero.{u, 0} Λ (fst₄ jh jY jX ≫ fstXW jh jY jX) ≅
-      etaleModuleExtensionByZero.{u, 0} Λ (restrictBaseι (jgh jh jY) jX) ⋙
-        etaleModuleDirectImage.{u, 0} Λ (cbar₁₄ jh jY jX) :=
-  @etaleModuleSquareIsoOfIsProperOpen Λ _ _ _ _ _ (restrictBaseι (jgh jh jY) jX)
-    (fst₄ jh jY jX ≫ fstXW jh jY jX) (isOpenImmersion_restrictBaseι (jgh jh jY) jX)
-    (isOpenImmersion_fst₄_fstXW jh jY jX) (Hom.map (r₁₄ jh jY jX))
-    (isOpenImmersion_map_r₁₄ jh jY jX) (isProper_compactificationOf_hom_map (r₁₄ jh jY jX))
-    (cbar₁₄ jh jY jX)
-    (isProper_compactificationOf_hom_map (c₁₄' jh jY jX)) (tower_w₁₄ jh jY jX)
+    etaleModuleDirectImage.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Hom.map (AlgebraicGeometry.CompactificationOf.Tower.r₁₄ jh jY jX)) ⋙
+        etaleModuleExtensionByZero.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX ≫ AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX) ≅
+      etaleModuleExtensionByZero.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.restrictBaseι (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX) ⋙
+        etaleModuleDirectImage.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.cbar₁₄ jh jY jX) :=
+  @etaleModuleSquareIsoOfIsProperOpen Λ _ _ _ _ _ (AlgebraicGeometry.CompactificationOf.restrictBaseι (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX)
+    (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX ≫ AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX) (AlgebraicGeometry.CompactificationOf.isOpenImmersion_restrictBaseι (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX)
+    (AlgebraicGeometry.CompactificationOf.Tower.isOpenImmersion_fst₄_fstXW jh jY jX) (AlgebraicGeometry.CompactificationOf.Hom.map (AlgebraicGeometry.CompactificationOf.Tower.r₁₄ jh jY jX))
+    (AlgebraicGeometry.CompactificationOf.Tower.isOpenImmersion_map_r₁₄ jh jY jX) (isProper_compactificationOf_hom_map (AlgebraicGeometry.CompactificationOf.Tower.r₁₄ jh jY jX))
+    (AlgebraicGeometry.CompactificationOf.Tower.cbar₁₄ jh jY jX)
+    (isProper_compactificationOf_hom_map (AlgebraicGeometry.CompactificationOf.Tower.c₁₄' jh jY jX)) (tower_w₁₄ jh jY jX)
 
 /-- The square `X̄ ×_Z̄ Z ⟶ X̄` over itself, with the identities of `X̄ ×_Z̄ Z` and `X̄`,
 commutes. -/
-lemma tower_w₃ : fstXW jh jY jX ≫ cbar₄₃ jh jY jX =
-    (cbar₃₄ jh jY jX) ≫ fstXW jh jY jX :=
+lemma tower_w₃ : AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX ≫ AlgebraicGeometry.CompactificationOf.Tower.cbar₄₃ jh jY jX =
+    (AlgebraicGeometry.CompactificationOf.Tower.cbar₃₄ jh jY jX) ≫ AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX :=
   (Category.comp_id _).trans (Category.id_comp _).symm
 
 /-- The map of [Stacks, Tag 0F7B] of the square `X̄ ×_Z̄ Z ⟶ X̄` over itself, through the
 identities of `X̄ ×_Z̄ Z` and of `X̄`. -/
 abbrev towerSquare₃ :
-    etaleModuleDirectImage.{u, 0} Λ (cbar₃₄ jh jY jX) ⋙
-        etaleModuleExtensionByZero.{u, 0} Λ (fstXW jh jY jX) ≅
-      etaleModuleExtensionByZero.{u, 0} Λ (fstXW jh jY jX) ⋙
-        etaleModuleDirectImage.{u, 0} Λ (cbar₄₃ jh jY jX) :=
-  @etaleModuleSquareIsoOfIsProperOpen Λ _ _ _ _ _ (fstXW jh jY jX) (fstXW jh jY jX)
-    (isOpenImmersion_fstXW jh jY jX) (isOpenImmersion_fstXW jh jY jX) (cbar₃₄ jh jY jX)
+    etaleModuleDirectImage.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.cbar₃₄ jh jY jX) ⋙
+        etaleModuleExtensionByZero.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX) ≅
+      etaleModuleExtensionByZero.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX) ⋙
+        etaleModuleDirectImage.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.cbar₄₃ jh jY jX) :=
+  @etaleModuleSquareIsoOfIsProperOpen Λ _ _ _ _ _ (AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX) (AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX)
+    (AlgebraicGeometry.CompactificationOf.Tower.isOpenImmersion_fstXW jh jY jX) (AlgebraicGeometry.CompactificationOf.Tower.isOpenImmersion_fstXW jh jY jX) (AlgebraicGeometry.CompactificationOf.Tower.cbar₃₄ jh jY jX)
     (inferInstanceAs (IsOpenImmersion (𝟙 _))) (inferInstanceAs (IsProper (𝟙 _)))
-    (cbar₄₃ jh jY jX) (inferInstanceAs (IsProper (𝟙 _))) (tower_w₃ jh jY jX)
+    (AlgebraicGeometry.CompactificationOf.Tower.cbar₄₃ jh jY jX) (inferInstanceAs (IsProper (𝟙 _))) (tower_w₃ jh jY jX)
 
 /-- **The identity of `X̄`, through `X̄ ×_Ȳ Y ⟶ (X̄ ×_Z̄ Z) ×_W Y`** ([Stacks, Tag 0F7D]): the map
 of [Stacks, Tag 0F7G] along `c₁₄'` is that along `X̄ ×_Ȳ Y ⟶ (X̄ ×_Z̄ Z) ×_W Y` followed by the map
 of the square `towerSquare₁₄`, read through the composition isomorphisms of extensions by zero. -/
 theorem tower_identity_square₁₄ (K : DerivedCategory (EtaleModules.{u, 0} Λ X)) :
-    (derivedExtensionByZeroUnboundedCompIso Λ (jf₄ jh jY jX).immersion
-        (fst₄ jh jY jX ≫ fstXW jh jY jX)).hom.app K ≫
-      (derivedRefinementComparisonUnboundedUniv.{u, 0} Λ (c₁₄' jh jY jX)).app K ≫
-      (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (Hom.map (c₁₄' jh jY jX))).map
-        ((derivedExtensionByZeroUnboundedCompIso Λ (jf₁ jh jY jX).immersion
-          (restrictBaseι (jgh jh jY) jX)).inv.app K) =
-    (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (fst₄ jh jY jX ≫ fstXW jh jY jX)).map
-        ((derivedRefinementComparisonUnboundedUniv.{u, 0} Λ (r₁₄ jh jY jX)).app K) ≫
-      (derivedExtensionByZeroSquareMap Λ (restrictBaseι (jgh jh jY) jX)
-        (fst₄ jh jY jX ≫ fstXW jh jY jX) (Hom.map (r₁₄ jh jY jX)) (cbar₁₄ jh jY jX)
+    (derivedExtensionByZeroUnboundedCompIso Λ (AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).immersion
+        (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX ≫ AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX)).hom.app K ≫
+      (derivedRefinementComparisonUnboundedUniv.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.c₁₄' jh jY jX)).app K ≫
+      (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Hom.map (AlgebraicGeometry.CompactificationOf.Tower.c₁₄' jh jY jX))).map
+        ((derivedExtensionByZeroUnboundedCompIso Λ (AlgebraicGeometry.CompactificationOf.Tower.jf₁ jh jY jX).immersion
+          (AlgebraicGeometry.CompactificationOf.restrictBaseι (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX)).inv.app K) =
+    (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX ≫ AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX)).map
+        ((derivedRefinementComparisonUnboundedUniv.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.r₁₄ jh jY jX)).app K) ≫
+      (derivedExtensionByZeroSquareMap Λ (AlgebraicGeometry.CompactificationOf.restrictBaseι (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX)
+        (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX ≫ AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX) (AlgebraicGeometry.CompactificationOf.Hom.map (AlgebraicGeometry.CompactificationOf.Tower.r₁₄ jh jY jX)) (AlgebraicGeometry.CompactificationOf.Tower.cbar₁₄ jh jY jX)
         (towerSquare₁₄ Λ jh jY jX)).app
-        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (jf₁ jh jY jX).immersion).obj K) := by
+        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.jf₁ jh jY jX).immersion).obj K) := by
   have hpaste := fun F => IsExtensionByZeroBaseChange.horizontal_paste
-    (isExtensionByZeroBaseChange_refinementSquareIso Λ (r₁₄ jh jY jX))
+    (isExtensionByZeroBaseChange_refinementSquareIso Λ (AlgebraicGeometry.CompactificationOf.Tower.r₁₄ jh jY jX))
     (@isExtensionByZeroBaseChange_etaleModuleSquareIsoOfIsProperOpen Λ _ _ _ _ _
-      (restrictBaseι (jgh jh jY) jX) (fst₄ jh jY jX ≫ fstXW jh jY jX)
-      (isOpenImmersion_restrictBaseι (jgh jh jY) jX) (isOpenImmersion_fst₄_fstXW jh jY jX)
-      (Hom.map (r₁₄ jh jY jX)) (isOpenImmersion_map_r₁₄ jh jY jX)
-      (isProper_compactificationOf_hom_map (r₁₄ jh jY jX)) (cbar₁₄ jh jY jX)
-      (isProper_compactificationOf_hom_map (c₁₄' jh jY jX)) (tower_w₁₄ jh jY jX))
-    (isExtensionByZeroBaseChange_refinementSquareIso Λ (c₁₄' jh jY jX)) F
+      (AlgebraicGeometry.CompactificationOf.restrictBaseι (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX) (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX ≫ AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX)
+      (AlgebraicGeometry.CompactificationOf.isOpenImmersion_restrictBaseι (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX) (AlgebraicGeometry.CompactificationOf.Tower.isOpenImmersion_fst₄_fstXW jh jY jX)
+      (AlgebraicGeometry.CompactificationOf.Hom.map (AlgebraicGeometry.CompactificationOf.Tower.r₁₄ jh jY jX)) (AlgebraicGeometry.CompactificationOf.Tower.isOpenImmersion_map_r₁₄ jh jY jX)
+      (isProper_compactificationOf_hom_map (AlgebraicGeometry.CompactificationOf.Tower.r₁₄ jh jY jX)) (AlgebraicGeometry.CompactificationOf.Tower.cbar₁₄ jh jY jX)
+      (isProper_compactificationOf_hom_map (AlgebraicGeometry.CompactificationOf.Tower.c₁₄' jh jY jX)) (tower_w₁₄ jh jY jX))
+    (isExtensionByZeroBaseChange_refinementSquareIso Λ (AlgebraicGeometry.CompactificationOf.Tower.c₁₄' jh jY jX)) F
   have hH := NatTrans.congr_app (derivedExtensionByZeroSquareMap_horizontal_paste Λ
-    (jf₁ jh jY jX).immersion (restrictBaseι (jgh jh jY) jX) (jf₄ jh jY jX).immersion
-    (fst₄ jh jY jX ≫ fstXW jh jY jX) (𝟙 X) (Hom.map (r₁₄ jh jY jX))
-    (cbar₁₄ jh jY jX)
-    (refinementSquareIso Λ (r₁₄ jh jY jX)) (towerSquare₁₄ Λ jh jY jX)
-    (refinementSquareIso Λ (c₁₄' jh jY jX)) hpaste) K
+    (AlgebraicGeometry.CompactificationOf.Tower.jf₁ jh jY jX).immersion (AlgebraicGeometry.CompactificationOf.restrictBaseι (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX) (AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).immersion
+    (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX ≫ AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX) (𝟙 X) (AlgebraicGeometry.CompactificationOf.Hom.map (AlgebraicGeometry.CompactificationOf.Tower.r₁₄ jh jY jX))
+    (AlgebraicGeometry.CompactificationOf.Tower.cbar₁₄ jh jY jX)
+    (refinementSquareIso Λ (AlgebraicGeometry.CompactificationOf.Tower.r₁₄ jh jY jX)) (towerSquare₁₄ Λ jh jY jX)
+    (refinementSquareIso Λ (AlgebraicGeometry.CompactificationOf.Tower.c₁₄' jh jY jX)) hpaste) K
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app,
     Functor.associator_hom_app, Functor.associator_inv_app, Category.id_comp] at hH
   have hρr := congrArg (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ
-      (fst₄ jh jY jX ≫ fstXW jh jY jX)).map
-    (derivedRefinementComparisonUnboundedUniv_app_eq_squareMap Λ (r₁₄ jh jY jX) K)
+      (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX ≫ AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX)).map
+    (derivedRefinementComparisonUnboundedUniv_app_eq_squareMap Λ (AlgebraicGeometry.CompactificationOf.Tower.r₁₄ jh jY jX) K)
   rw [Functor.map_comp] at hρr
-  have nE := (derivedExtensionByZeroUnboundedCompIso Λ (jf₄ jh jY jX).immersion
-    (fst₄ jh jY jX ≫ fstXW jh jY jX)).hom.naturality
+  have nE := (derivedExtensionByZeroUnboundedCompIso Λ (AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).immersion
+    (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX ≫ AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX)).hom.naturality
     ((etaleModuleDerivedDirectImageUnboundedIdIso.{u, 0} Λ X).inv.app K)
   simp only [Functor.comp_map] at nE
   exact identitySquare_chain _ _ _ _ _ _ _ _ _ _ _ _
-    (derivedRefinementComparisonUnboundedUniv_app_eq_squareMap Λ (c₁₄' jh jY jX) K) hH
-    ((etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (Hom.map (c₁₄' jh jY jX))).mapIso
-      ((derivedExtensionByZeroUnboundedCompIso Λ (jf₁ jh jY jX).immersion
-        (restrictBaseι (jgh jh jY) jX)).app K)).hom_inv_id
+    (derivedRefinementComparisonUnboundedUniv_app_eq_squareMap Λ (AlgebraicGeometry.CompactificationOf.Tower.c₁₄' jh jY jX) K) hH
+    ((etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Hom.map (AlgebraicGeometry.CompactificationOf.Tower.c₁₄' jh jY jX))).mapIso
+      ((derivedExtensionByZeroUnboundedCompIso Λ (AlgebraicGeometry.CompactificationOf.Tower.jf₁ jh jY jX).immersion
+        (AlgebraicGeometry.CompactificationOf.restrictBaseι (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX)).app K)).hom_inv_id
     nE (Iso.hom_inv_id_app _ _) hρr
 
 /-- **The identity of `X̄`, through the identity of `X̄ ×_Z̄ Z`** ([Stacks, Tag 0F7D]): the map of
@@ -425,53 +425,53 @@ theorem tower_identity_square₁₄ (K : DerivedCategory (EtaleModules.{u, 0} Λ
 `c₃₄'`, followed by the map of the square `towerSquare₃`, read through the composition
 isomorphisms of extensions by zero. -/
 theorem tower_identity_square₃ (K : DerivedCategory (EtaleModules.{u, 0} Λ X)) :
-    (derivedExtensionByZeroUnboundedCompIso Λ (jXW jh jY jX).immersion
-        (fstXW jh jY jX)).hom.app K ≫
-      (derivedRefinementComparisonUnboundedUniv.{u, 0} Λ (c₄₃' jh jY jX)).app K ≫
-      (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (Hom.map (c₄₃' jh jY jX))).map
+    (derivedExtensionByZeroUnboundedCompIso Λ (AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX).immersion
+        (AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX)).hom.app K ≫
+      (derivedRefinementComparisonUnboundedUniv.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.c₄₃' jh jY jX)).app K ≫
+      (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Hom.map (AlgebraicGeometry.CompactificationOf.Tower.c₄₃' jh jY jX))).map
         ((derivedExtensionByZeroUnboundedCompIso Λ
-          (α₄ jh jY jX)
-          (fstXW jh jY jX)).inv.app K) =
-    (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (fstXW jh jY jX)).map
-        ((derivedRefinementComparisonUnboundedUniv.{u, 0} Λ (c₃₄' jh jY jX)).app K) ≫
-      (derivedExtensionByZeroSquareMap Λ (fstXW jh jY jX) (fstXW jh jY jX)
-        (cbar₃₄ jh jY jX)
-        (cbar₄₃ jh jY jX)
+          (AlgebraicGeometry.CompactificationOf.Tower.α₄ jh jY jX)
+          (AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX)).inv.app K) =
+    (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX)).map
+        ((derivedRefinementComparisonUnboundedUniv.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.c₃₄' jh jY jX)).app K) ≫
+      (derivedExtensionByZeroSquareMap Λ (AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX) (AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX)
+        (AlgebraicGeometry.CompactificationOf.Tower.cbar₃₄ jh jY jX)
+        (AlgebraicGeometry.CompactificationOf.Tower.cbar₄₃ jh jY jX)
         (towerSquare₃ Λ jh jY jX)).app
         ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ
-          (overBar (jg jh jY) (jXW jh jY jX)).immersion).obj K) := by
-  have : @IsOpenImmersion (overBar (jg jh jY) (jXW jh jY jX)).space
-      (overBar (jgh jh jY) jX).space (fstXW jh jY jX) := isOpenImmersion_fstXW jh jY jX
+          (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY) (AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX)).immersion).obj K) := by
+  have : @IsOpenImmersion (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY) (AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX)).space
+      (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).space (AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX) := AlgebraicGeometry.CompactificationOf.Tower.isOpenImmersion_fstXW jh jY jX
   have hpaste := fun F => IsExtensionByZeroBaseChange.horizontal_paste
-    (isExtensionByZeroBaseChange_refinementSquareIso Λ (c₃₄' jh jY jX))
-    (@isExtensionByZeroBaseChange_etaleModuleSquareIsoOfIsProperOpen Λ _ _ _ _ _ (fstXW jh jY jX)
-      (fstXW jh jY jX) (isOpenImmersion_fstXW jh jY jX) (isOpenImmersion_fstXW jh jY jX)
-      (cbar₃₄ jh jY jX) (inferInstanceAs (IsOpenImmersion (𝟙 _)))
-      (inferInstanceAs (IsProper (𝟙 _))) (cbar₄₃ jh jY jX) (inferInstanceAs (IsProper (𝟙 _)))
+    (isExtensionByZeroBaseChange_refinementSquareIso Λ (AlgebraicGeometry.CompactificationOf.Tower.c₃₄' jh jY jX))
+    (@isExtensionByZeroBaseChange_etaleModuleSquareIsoOfIsProperOpen Λ _ _ _ _ _ (AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX)
+      (AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX) (AlgebraicGeometry.CompactificationOf.Tower.isOpenImmersion_fstXW jh jY jX) (AlgebraicGeometry.CompactificationOf.Tower.isOpenImmersion_fstXW jh jY jX)
+      (AlgebraicGeometry.CompactificationOf.Tower.cbar₃₄ jh jY jX) (inferInstanceAs (IsOpenImmersion (𝟙 _)))
+      (inferInstanceAs (IsProper (𝟙 _))) (AlgebraicGeometry.CompactificationOf.Tower.cbar₄₃ jh jY jX) (inferInstanceAs (IsProper (𝟙 _)))
       (tower_w₃ jh jY jX))
-    (isExtensionByZeroBaseChange_refinementSquareIso Λ (c₄₃' jh jY jX)) F
+    (isExtensionByZeroBaseChange_refinementSquareIso Λ (AlgebraicGeometry.CompactificationOf.Tower.c₄₃' jh jY jX)) F
   have hH := NatTrans.congr_app (derivedExtensionByZeroSquareMap_horizontal_paste Λ
-    (α₄ jh jY jX) (fstXW jh jY jX)
-    (jXW jh jY jX).immersion (fstXW jh jY jX) (𝟙 X)
-    (cbar₃₄ jh jY jX)
-    (cbar₄₃ jh jY jX)
-    (refinementSquareIso Λ (c₃₄' jh jY jX)) (towerSquare₃ Λ jh jY jX)
-    (refinementSquareIso Λ (c₄₃' jh jY jX)) hpaste) K
+    (AlgebraicGeometry.CompactificationOf.Tower.α₄ jh jY jX) (AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX)
+    (AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX).immersion (AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX) (𝟙 X)
+    (AlgebraicGeometry.CompactificationOf.Tower.cbar₃₄ jh jY jX)
+    (AlgebraicGeometry.CompactificationOf.Tower.cbar₄₃ jh jY jX)
+    (refinementSquareIso Λ (AlgebraicGeometry.CompactificationOf.Tower.c₃₄' jh jY jX)) (towerSquare₃ Λ jh jY jX)
+    (refinementSquareIso Λ (AlgebraicGeometry.CompactificationOf.Tower.c₄₃' jh jY jX)) hpaste) K
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app,
     Functor.associator_hom_app, Functor.associator_inv_app, Category.id_comp] at hH
-  have hρr := congrArg (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (fstXW jh jY jX)).map
-    (derivedRefinementComparisonUnboundedUniv_app_eq_squareMap Λ (c₃₄' jh jY jX) K)
+  have hρr := congrArg (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX)).map
+    (derivedRefinementComparisonUnboundedUniv_app_eq_squareMap Λ (AlgebraicGeometry.CompactificationOf.Tower.c₃₄' jh jY jX) K)
   rw [Functor.map_comp] at hρr
-  have nE := (derivedExtensionByZeroUnboundedCompIso Λ (jXW jh jY jX).immersion
-    (fstXW jh jY jX)).hom.naturality
+  have nE := (derivedExtensionByZeroUnboundedCompIso Λ (AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX).immersion
+    (AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX)).hom.naturality
     ((etaleModuleDerivedDirectImageUnboundedIdIso.{u, 0} Λ X).inv.app K)
   simp only [Functor.comp_map] at nE
   exact identitySquare_chain _ _ _ _ _ _ _ _ _ _ _ _
-    (derivedRefinementComparisonUnboundedUniv_app_eq_squareMap Λ (c₄₃' jh jY jX) K) hH
-    ((etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (Hom.map (c₄₃' jh jY jX))).mapIso
+    (derivedRefinementComparisonUnboundedUniv_app_eq_squareMap Λ (AlgebraicGeometry.CompactificationOf.Tower.c₄₃' jh jY jX) K) hH
+    ((etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Hom.map (AlgebraicGeometry.CompactificationOf.Tower.c₄₃' jh jY jX))).mapIso
       ((derivedExtensionByZeroUnboundedCompIso Λ
-        (α₄ jh jY jX)
-        (fstXW jh jY jX)).app K)).hom_inv_id
+        (AlgebraicGeometry.CompactificationOf.Tower.α₄ jh jY jX)
+        (AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX)).app K)).hom_inv_id
     nE (Iso.hom_inv_id_app _ _) hρr
 
 end TowerSquares
@@ -483,48 +483,48 @@ section TowerPullbacks
 open CompactificationOf CompactificationOf.Tower
 
 variable (hΛ : ∃ m : ℕ, 0 < m ∧ (m : Λ) = 0) {X Y Z T : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z}
-  {h : Z ⟶ T} (jh : CompactificationOf (Over.mk h))
-  (jY : CompactificationOf (Over.mk (g ≫ jh.immersion)))
-  (jX : CompactificationOf (Over.mk (f ≫ (compOver jh jY).immersion)))
-  [CompactSpace (jgh jh jY).space]
+  {h : Z ⟶ T} (jh : AlgebraicGeometry.CompactificationOf (Over.mk h))
+  (jY : AlgebraicGeometry.CompactificationOf (Over.mk (g ≫ jh.immersion)))
+  (jX : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ (AlgebraicGeometry.CompactificationOf.compOver jh jY).immersion)))
+  [CompactSpace (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY).space]
 
-omit [CompactSpace (jgh jh jY).space] in
+omit [CompactSpace (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY).space] in
 /-- The cartesian square `(X̄ ×_Z̄ Z) ×_W Y ⟶ X̄ ×_Z̄ Z ⟶ X̄` over `Y ⟶ W ⟶ Ȳ`. -/
-theorem tower_isPullback_rect : IsPullback (fst₄ jh jY jX ≫ fstXW jh jY jX) (jf₄ jh jY jX).toBase
-    (overBar (jgh jh jY) jX).toBase ((jg jh jY).immersion ≫ iW jh jY) :=
-  (IsPullback.of_hasPullback (jXW jh jY jX).toBase (jg jh jY).immersion).paste_horiz
-    (isPullback_pmap jh jY jX)
+theorem tower_isPullback_rect : IsPullback (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX ≫ AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX) (AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).toBase
+    (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase ((AlgebraicGeometry.CompactificationOf.Tower.jg jh jY).immersion ≫ AlgebraicGeometry.CompactificationOf.Tower.iW jh jY) :=
+  (IsPullback.of_hasPullback (AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX).toBase (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY).immersion).paste_horiz
+    (AlgebraicGeometry.CompactificationOf.Tower.isPullback_pmap jh jY jX)
 
 /-- The open immersion case of [Stacks, Tag 0F7B] on sheaves for the square `X̄ ×_Z̄ Z ⟶ X̄` over
 `W ⟶ Ȳ`. -/
 abbrev towerSheafT :
-    etaleModuleDirectImage.{u, 0} Λ (pmap jh jY jX) ⋙
-        etaleModuleExtensionByZero.{u, 0} Λ (iW jh jY) ≅
-      etaleModuleExtensionByZero.{u, 0} Λ (fst₃ jh jY jX) ⋙
-        etaleModuleDirectImage.{u, 0} Λ (overBar (jgh jh jY) jX).toBase :=
-  etaleModuleDirectImageExtensionByZeroIso Λ hΛ (overBar (jgh jh jY) jX).toBase (iW jh jY)
-    (fst₃ jh jY jX) (pmap jh jY jX) (isPullback_pmap jh jY jX)
+    etaleModuleDirectImage.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.pmap jh jY jX) ⋙
+        etaleModuleExtensionByZero.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.iW jh jY) ≅
+      etaleModuleExtensionByZero.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.fst₃ jh jY jX) ⋙
+        etaleModuleDirectImage.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase :=
+  etaleModuleDirectImageExtensionByZeroIso Λ hΛ (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase (AlgebraicGeometry.CompactificationOf.Tower.iW jh jY)
+    (AlgebraicGeometry.CompactificationOf.Tower.fst₃ jh jY jX) (AlgebraicGeometry.CompactificationOf.Tower.pmap jh jY jX) (AlgebraicGeometry.CompactificationOf.Tower.isPullback_pmap jh jY jX)
 
 /-- The open immersion case of [Stacks, Tag 0F7B] on sheaves for the square
 `(X̄ ×_Z̄ Z) ×_W Y ⟶ X̄` over `Y ⟶ Ȳ`. -/
 abbrev towerSheafRect :
-    etaleModuleDirectImage.{u, 0} Λ (jf₄ jh jY jX).toBase ⋙
-        etaleModuleExtensionByZero.{u, 0} Λ ((jg jh jY).immersion ≫ iW jh jY) ≅
-      etaleModuleExtensionByZero.{u, 0} Λ (fst₄ jh jY jX ≫ fstXW jh jY jX) ⋙
-        etaleModuleDirectImage.{u, 0} Λ (overBar (jgh jh jY) jX).toBase :=
-  etaleModuleDirectImageExtensionByZeroIso Λ hΛ (overBar (jgh jh jY) jX).toBase
-    ((jg jh jY).immersion ≫ iW jh jY) (fst₄ jh jY jX ≫ fstXW jh jY jX) (jf₄ jh jY jX).toBase
+    etaleModuleDirectImage.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).toBase ⋙
+        etaleModuleExtensionByZero.{u, 0} Λ ((AlgebraicGeometry.CompactificationOf.Tower.jg jh jY).immersion ≫ AlgebraicGeometry.CompactificationOf.Tower.iW jh jY) ≅
+      etaleModuleExtensionByZero.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX ≫ AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX) ⋙
+        etaleModuleDirectImage.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase :=
+  etaleModuleDirectImageExtensionByZeroIso Λ hΛ (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase
+    ((AlgebraicGeometry.CompactificationOf.Tower.jg jh jY).immersion ≫ AlgebraicGeometry.CompactificationOf.Tower.iW jh jY) (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX ≫ AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX) (AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).toBase
     (tower_isPullback_rect jh jY jX)
 
 /-- The map of [Stacks, Tag 0F7B] of the square `X̄ ×_Z̄ Z ⟶ X̄` over `W ⟶ Ȳ`. -/
 abbrev towerSquareMapT :=
-  derivedExtensionByZeroSquareMap Λ (fst₃ jh jY jX) (iW jh jY) (pmap jh jY jX)
-    (overBar (jgh jh jY) jX).toBase (towerSheafT Λ hΛ jh jY jX)
+  derivedExtensionByZeroSquareMap Λ (AlgebraicGeometry.CompactificationOf.Tower.fst₃ jh jY jX) (AlgebraicGeometry.CompactificationOf.Tower.iW jh jY) (AlgebraicGeometry.CompactificationOf.Tower.pmap jh jY jX)
+    (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase (towerSheafT Λ hΛ jh jY jX)
 
 /-- The map of [Stacks, Tag 0F7B] of the square `(X̄ ×_Z̄ Z) ×_W Y ⟶ X̄` over `Y ⟶ Ȳ`. -/
 abbrev towerSquareMapRect :=
-  derivedExtensionByZeroSquareMap Λ (fst₄ jh jY jX ≫ fstXW jh jY jX)
-    ((jg jh jY).immersion ≫ iW jh jY) (jf₄ jh jY jX).toBase (overBar (jgh jh jY) jX).toBase
+  derivedExtensionByZeroSquareMap Λ (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX ≫ AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX)
+    ((AlgebraicGeometry.CompactificationOf.Tower.jg jh jY).immersion ≫ AlgebraicGeometry.CompactificationOf.Tower.iW jh jY) (AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).toBase (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase
     (towerSheafRect Λ hΛ jh jY jX)
 
 end TowerPullbacks
@@ -683,11 +683,11 @@ end TowerChains
 /-- The composition comparison of [Stacks, Tag 05T2] along a composite of morphisms of
 compactifications is the Leray isomorphism. -/
 theorem derivedMapComparisonUnboundedUniv_eq_lerayIso_hom {X Y : Scheme.{u}} {f : X ⟶ Y}
-    {j k l : CompactificationOf (Over.mk f)} (g : j ⟶ k) (h : k ⟶ l) :
+    {j k l : AlgebraicGeometry.CompactificationOf (Over.mk f)} (g : j ⟶ k) (h : k ⟶ l) :
     derivedMapComparisonUnboundedUniv.{u, 0} Λ g h =
-      (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ (CompactificationOf.Hom.map g)
-        (CompactificationOf.Hom.map h) (CompactificationOf.Hom.map (g ≫ h))
-        (CompactificationOf.Hom.map_comp g h)).hom :=
+      (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Hom.map g)
+        (AlgebraicGeometry.CompactificationOf.Hom.map h) (AlgebraicGeometry.CompactificationOf.Hom.map (g ≫ h))
+        (AlgebraicGeometry.CompactificationOf.Hom.map_comp g h)).hom :=
   (etaleModuleDerivedDirectImageUnboundedLerayIso_hom_eq_compComparison Λ _ _ _ _).symm
 
 /-- The unbounded Leray isomorphisms along `A ⟶ B ⟶ C ⟶ S`, inverted. -/
@@ -708,19 +708,19 @@ theorem etaleModuleDerivedDirectImageUnboundedLerayIso_inv_assoc_app {A B C S : 
 /-- `etaleModuleDerivedDirectImageUnboundedLerayIso_inv_assoc_app` along a composite of morphisms
 of compactifications, read through their composition comparison. -/
 theorem derivedMapComparisonUnboundedUniv_leray_inv {X Y S : Scheme.{u}} {f : X ⟶ Y}
-    {j k l : CompactificationOf (Over.mk f)} (g : j ⟶ k) (h : k ⟶ l) (q : l.space ⟶ S)
-    (bq : k.space ⟶ S) (hbq : bq = CompactificationOf.Hom.map h ≫ q) (abq : j.space ⟶ S)
-    (h₁ : abq = CompactificationOf.Hom.map (g ≫ h) ≫ q)
-    (h₂ : abq = CompactificationOf.Hom.map g ≫ bq)
+    {j k l : AlgebraicGeometry.CompactificationOf (Over.mk f)} (g : j ⟶ k) (h : k ⟶ l) (q : l.space ⟶ S)
+    (bq : k.space ⟶ S) (hbq : bq = AlgebraicGeometry.CompactificationOf.Hom.map h ≫ q) (abq : j.space ⟶ S)
+    (h₁ : abq = AlgebraicGeometry.CompactificationOf.Hom.map (g ≫ h) ≫ q)
+    (h₂ : abq = AlgebraicGeometry.CompactificationOf.Hom.map g ≫ bq)
     (M : DerivedCategory (EtaleModules.{u, 0} Λ j.space)) :
     (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ q).map
         ((derivedMapComparisonUnboundedUniv.{u, 0} Λ g h).app M) ≫
-      (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ (CompactificationOf.Hom.map h) q bq
+      (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Hom.map h) q bq
           hbq).inv.app
-        ((etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (CompactificationOf.Hom.map g)).obj M) ≫
-      (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ (CompactificationOf.Hom.map g) bq
+        ((etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Hom.map g)).obj M) ≫
+      (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Hom.map g) bq
         abq h₂).inv.app M =
-    (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ (CompactificationOf.Hom.map (g ≫ h))
+    (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Hom.map (g ≫ h))
       q abq h₁).inv.app M := by
   rw [derivedMapComparisonUnboundedUniv_eq_lerayIso_hom]
   exact etaleModuleDerivedDirectImageUnboundedLerayIso_inv_assoc_app Λ _ _ q _ _ bq hbq abq h₁ h₂ M
@@ -732,303 +732,303 @@ section TowerYbar
 open CompactificationOf CompactificationOf.Tower
 
 variable (hΛ : ∃ m : ℕ, 0 < m ∧ (m : Λ) = 0) {X Y Z T : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z}
-  {h : Z ⟶ T} (jh : CompactificationOf (Over.mk h))
-  (jY : CompactificationOf (Over.mk (g ≫ jh.immersion)))
-  (jX : CompactificationOf (Over.mk (f ≫ (compOver jh jY).immersion)))
-  [CompactSpace (jgh jh jY).space] [CompactSpace (jg jh jY).space]
+  {h : Z ⟶ T} (jh : AlgebraicGeometry.CompactificationOf (Over.mk h))
+  (jY : AlgebraicGeometry.CompactificationOf (Over.mk (g ≫ jh.immersion)))
+  (jX : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ (AlgebraicGeometry.CompactificationOf.compOver jh jY).immersion)))
+  [CompactSpace (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY).space] [CompactSpace (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY).space]
 
 /-- The map of [Stacks, Tag 0F7B] of the square `X̄ ×_Ȳ Y ⟶ X̄` over `Y ⟶ Ȳ`. -/
 abbrev towerSquareMap₁ :=
-  derivedExtensionByZeroSquareMap Λ (restrictBaseι (jgh jh jY) jX) (jgh jh jY).immersion
-    (restrictBase (jgh jh jY) jX).toBase jX.toBase
-    (etaleModuleDirectImageExtensionByZeroIso Λ hΛ jX.toBase (jgh jh jY).immersion
-      (restrictBaseι (jgh jh jY) jX) (restrictBase (jgh jh jY) jX).toBase
-      (IsPullback.of_hasPullback jX.toBase (jgh jh jY).immersion))
+  derivedExtensionByZeroSquareMap Λ (AlgebraicGeometry.CompactificationOf.restrictBaseι (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX) (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY).immersion
+    (AlgebraicGeometry.CompactificationOf.restrictBase (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase jX.toBase
+    (etaleModuleDirectImageExtensionByZeroIso Λ hΛ jX.toBase (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY).immersion
+      (AlgebraicGeometry.CompactificationOf.restrictBaseι (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX) (AlgebraicGeometry.CompactificationOf.restrictBase (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase
+      (IsPullback.of_hasPullback jX.toBase (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY).immersion))
 
 /-- The map of [Stacks, Tag 0F7B] of the square `(X̄ ×_Z̄ Z) ×_W Y ⟶ X̄ ×_Z̄ Z` over `Y ⟶ W`. -/
 abbrev towerSquareMap₄ :=
-  derivedExtensionByZeroSquareMap Λ (restrictBaseι (jg jh jY) (jXW jh jY jX))
-    (jg jh jY).immersion (restrictBase (jg jh jY) (jXW jh jY jX)).toBase (jXW jh jY jX).toBase
-    (etaleModuleDirectImageExtensionByZeroIso Λ hΛ (jXW jh jY jX).toBase (jg jh jY).immersion
-      (restrictBaseι (jg jh jY) (jXW jh jY jX)) (restrictBase (jg jh jY) (jXW jh jY jX)).toBase
-      (IsPullback.of_hasPullback (jXW jh jY jX).toBase (jg jh jY).immersion))
+  derivedExtensionByZeroSquareMap Λ (AlgebraicGeometry.CompactificationOf.restrictBaseι (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY) (AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX))
+    (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY).immersion (AlgebraicGeometry.CompactificationOf.restrictBase (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY) (AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX)).toBase (AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX).toBase
+    (etaleModuleDirectImageExtensionByZeroIso Λ hΛ (AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX).toBase (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY).immersion
+      (AlgebraicGeometry.CompactificationOf.restrictBaseι (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY) (AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX)) (AlgebraicGeometry.CompactificationOf.restrictBase (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY) (AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX)).toBase
+      (IsPullback.of_hasPullback (AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX).toBase (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY).immersion))
 
 /-- The map of [Stacks, Tag 0F7B] of `towerSquare₁₄`. -/
 abbrev towerSquareMap₁₄ :=
-  derivedExtensionByZeroSquareMap Λ (restrictBaseι (jgh jh jY) jX)
-    (fst₄ jh jY jX ≫ fstXW jh jY jX) (Hom.map (r₁₄ jh jY jX)) (cbar₁₄ jh jY jX)
+  derivedExtensionByZeroSquareMap Λ (AlgebraicGeometry.CompactificationOf.restrictBaseι (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX)
+    (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX ≫ AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX) (AlgebraicGeometry.CompactificationOf.Hom.map (AlgebraicGeometry.CompactificationOf.Tower.r₁₄ jh jY jX)) (AlgebraicGeometry.CompactificationOf.Tower.cbar₁₄ jh jY jX)
     (towerSquare₁₄ Λ jh jY jX)
 
 /-- The map of [Stacks, Tag 0F7B] of `towerSquare₃`. -/
 abbrev towerSquareMap₃ :=
-  derivedExtensionByZeroSquareMap Λ (fstXW jh jY jX) (fstXW jh jY jX) (cbar₃₄ jh jY jX)
-    (cbar₄₃ jh jY jX) (towerSquare₃ Λ jh jY jX)
+  derivedExtensionByZeroSquareMap Λ (AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX) (AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX) (AlgebraicGeometry.CompactificationOf.Tower.cbar₃₄ jh jY jX)
+    (AlgebraicGeometry.CompactificationOf.Tower.cbar₄₃ jh jY jX) (towerSquare₃ Λ jh jY jX)
 
-omit [CompactSpace (jgh jh jY).space] [CompactSpace (jg jh jY).space] in
+omit [CompactSpace (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY).space] [CompactSpace (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY).space] in
 /-- **[Stacks, Tag 0F7D] for `(X̄ ×_Z̄ Z) ×_W Y ⟶ X̄ ×_Z̄ Z ⟶ X̄` over `Y ⟶ W ⟶ Ȳ`**: the map of the
 rectangle is that of `(X̄ ×_Z̄ Z) ×_W Y` over `Y ⟶ W` followed by that of `X̄ ×_Z̄ Z` over
 `W ⟶ Ȳ`. -/
-theorem tower_T2 (Q : DerivedCategory (EtaleModules.{u, 0} Λ (jf₄ jh jY jX).space)) :
-    (derivedExtensionByZeroUnboundedCompIso Λ (jg jh jY).immersion (iW jh jY)).hom.app
-        ((etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (jf₄ jh jY jX).toBase).obj Q) ≫
+theorem tower_T2 (Q : DerivedCategory (EtaleModules.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).space)) :
+    (derivedExtensionByZeroUnboundedCompIso Λ (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY).immersion (AlgebraicGeometry.CompactificationOf.Tower.iW jh jY)).hom.app
+        ((etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).toBase).obj Q) ≫
       (towerSquareMapRect Λ hΛ jh jY jX).app Q =
-    (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (iW jh jY)).map
+    (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.iW jh jY)).map
         ((towerSquareMap₄ Λ hΛ jh jY jX).app Q) ≫
       (towerSquareMapT Λ hΛ jh jY jX).app
-        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (fst₄ jh jY jX)).obj Q) ≫
-      (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (overBar (jgh jh jY) jX).toBase).map
-        ((derivedExtensionByZeroUnboundedCompIso Λ (fst₄ jh jY jX)
-          (fstXW jh jY jX)).hom.app Q) := by
+        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX)).obj Q) ≫
+      (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase).map
+        ((derivedExtensionByZeroUnboundedCompIso Λ (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX)
+          (AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX)).hom.app Q) := by
   have hpaste := fun F => IsExtensionByZeroBaseChange.horizontal_paste
     (isExtensionByZeroBaseChange_etaleModuleDirectImageExtensionByZeroIso Λ hΛ
-      (jXW jh jY jX).toBase (jg jh jY).immersion (restrictBaseι (jg jh jY) (jXW jh jY jX))
-      (restrictBase (jg jh jY) (jXW jh jY jX)).toBase
-      (IsPullback.of_hasPullback (jXW jh jY jX).toBase (jg jh jY).immersion))
+      (AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX).toBase (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY).immersion (AlgebraicGeometry.CompactificationOf.restrictBaseι (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY) (AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX))
+      (AlgebraicGeometry.CompactificationOf.restrictBase (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY) (AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX)).toBase
+      (IsPullback.of_hasPullback (AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX).toBase (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY).immersion))
     (isExtensionByZeroBaseChange_etaleModuleDirectImageExtensionByZeroIso Λ hΛ
-      (overBar (jgh jh jY) jX).toBase (iW jh jY) (fst₃ jh jY jX) (pmap jh jY jX)
-      (isPullback_pmap jh jY jX))
+      (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase (AlgebraicGeometry.CompactificationOf.Tower.iW jh jY) (AlgebraicGeometry.CompactificationOf.Tower.fst₃ jh jY jX) (AlgebraicGeometry.CompactificationOf.Tower.pmap jh jY jX)
+      (AlgebraicGeometry.CompactificationOf.Tower.isPullback_pmap jh jY jX))
     (isExtensionByZeroBaseChange_etaleModuleDirectImageExtensionByZeroIso Λ hΛ
-      (overBar (jgh jh jY) jX).toBase ((jg jh jY).immersion ≫ iW jh jY)
-      (fst₄ jh jY jX ≫ fstXW jh jY jX) (jf₄ jh jY jX).toBase (tower_isPullback_rect jh jY jX)) F
+      (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase ((AlgebraicGeometry.CompactificationOf.Tower.jg jh jY).immersion ≫ AlgebraicGeometry.CompactificationOf.Tower.iW jh jY)
+      (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX ≫ AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX) (AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).toBase (tower_isPullback_rect jh jY jX)) F
   have hH := NatTrans.congr_app (derivedExtensionByZeroSquareMap_horizontal_paste Λ
-    (fst₄ jh jY jX) (fstXW jh jY jX) (jg jh jY).immersion (iW jh jY) (jf₄ jh jY jX).toBase
-    (pmap jh jY jX) (overBar (jgh jh jY) jX).toBase
-    (etaleModuleDirectImageExtensionByZeroIso Λ hΛ (jXW jh jY jX).toBase (jg jh jY).immersion
-      (restrictBaseι (jg jh jY) (jXW jh jY jX)) (restrictBase (jg jh jY) (jXW jh jY jX)).toBase
-      (IsPullback.of_hasPullback (jXW jh jY jX).toBase (jg jh jY).immersion))
+    (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX) (AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX) (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY).immersion (AlgebraicGeometry.CompactificationOf.Tower.iW jh jY) (AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).toBase
+    (AlgebraicGeometry.CompactificationOf.Tower.pmap jh jY jX) (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase
+    (etaleModuleDirectImageExtensionByZeroIso Λ hΛ (AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX).toBase (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY).immersion
+      (AlgebraicGeometry.CompactificationOf.restrictBaseι (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY) (AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX)) (AlgebraicGeometry.CompactificationOf.restrictBase (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY) (AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX)).toBase
+      (IsPullback.of_hasPullback (AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX).toBase (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY).immersion))
     (towerSheafT Λ hΛ jh jY jX) (towerSheafRect Λ hΛ jh jY jX) hpaste) Q
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app,
     Functor.associator_hom_app, Functor.associator_inv_app, Category.id_comp] at hH
   exact cancel_left_chain _ _ _ _ hH (Iso.hom_inv_id_app _ _)
 
-omit [CompactSpace (jgh jh jY).space] [CompactSpace (jg jh jY).space] in
+omit [CompactSpace (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY).space] [CompactSpace (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY).space] in
 /-- **[Stacks, Tag 0F7C] for `X̄ ×_Ȳ Y ⟶ (X̄ ×_Z̄ Z) ×_W Y ⟶ X̄` over `Y ⟶ Ȳ`**: through the
 comparison of [Stacks, Tag 0F7I] along `X̄ ×_Ȳ Y ⟶ (X̄ ×_Z̄ Z) ×_W Y`, the map of the square
 `X̄ ×_Ȳ Y ⟶ X̄` over `Y ⟶ Ȳ` is that of `(X̄ ×_Z̄ Z) ×_W Y ⟶ X̄` over `Y ⟶ Ȳ`, followed by the
 map of `towerSquare₁₄`. -/
 theorem tower_T1 (K : DerivedCategory (EtaleModules.{u, 0} Λ X)) :
-    (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (iW jh jY)).map
-        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (jg jh jY).immersion).map
-          ((derivedLowerShriekUnboundedHomUniv.{u, 0} Λ (r₁₄ jh jY jX)).app K)) ≫
-      (derivedExtensionByZeroUnboundedCompIso Λ (jg jh jY).immersion (iW jh jY)).hom.app
-        ((derivedLowerShriekUnbounded.{u, 0} f (jf₁ jh jY jX) Λ).obj K) ≫
+    (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.iW jh jY)).map
+        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY).immersion).map
+          ((derivedLowerShriekUnboundedHomUniv.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.r₁₄ jh jY jX)).app K)) ≫
+      (derivedExtensionByZeroUnboundedCompIso Λ (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY).immersion (AlgebraicGeometry.CompactificationOf.Tower.iW jh jY)).hom.app
+        ((derivedLowerShriekUnbounded.{u, 0} f (AlgebraicGeometry.CompactificationOf.Tower.jf₁ jh jY jX) Λ).obj K) ≫
       (towerSquareMap₁ Λ hΛ jh jY jX).app
-        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (jf₁ jh jY jX).immersion).obj K) =
-    (derivedExtensionByZeroUnboundedCompIso Λ (jg jh jY).immersion (iW jh jY)).hom.app
-        ((derivedLowerShriekUnbounded.{u, 0} f (jf₄ jh jY jX) Λ).obj K) ≫
+        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.jf₁ jh jY jX).immersion).obj K) =
+    (derivedExtensionByZeroUnboundedCompIso Λ (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY).immersion (AlgebraicGeometry.CompactificationOf.Tower.iW jh jY)).hom.app
+        ((derivedLowerShriekUnbounded.{u, 0} f (AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX) Λ).obj K) ≫
       (towerSquareMapRect Λ hΛ jh jY jX).app
-        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (jf₄ jh jY jX).immersion).obj K) ≫
-      (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (overBar (jgh jh jY) jX).toBase).map
+        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).immersion).obj K) ≫
+      (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase).map
         ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ
-            (fst₄ jh jY jX ≫ fstXW jh jY jX)).map
-          ((derivedRefinementComparisonUnboundedUniv.{u, 0} Λ (r₁₄ jh jY jX)).app K) ≫
+            (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX ≫ AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX)).map
+          ((derivedRefinementComparisonUnboundedUniv.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.r₁₄ jh jY jX)).app K) ≫
         (towerSquareMap₁₄ Λ jh jY jX).app
-          ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (jf₁ jh jY jX).immersion).obj K)) ≫
-      (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ (cbar₁₄ jh jY jX)
-          (overBar (jgh jh jY) jX).toBase jX.toBase (Category.id_comp _).symm).inv.app
-        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (restrictBaseι (jgh jh jY) jX)).obj
+          ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.jf₁ jh jY jX).immersion).obj K)) ≫
+      (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.cbar₁₄ jh jY jX)
+          (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase jX.toBase (Category.id_comp _).symm).inv.app
+        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.restrictBaseι (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX)).obj
           ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ
-            (jf₁ jh jY jX).immersion).obj K)) := by
-  have n1 := (derivedExtensionByZeroUnboundedCompIso Λ (jg jh jY).immersion
-    (iW jh jY)).hom.naturality ((derivedLowerShriekUnboundedHomUniv.{u, 0} Λ (r₁₄ jh jY jX)).app K)
+            (AlgebraicGeometry.CompactificationOf.Tower.jf₁ jh jY jX).immersion).obj K)) := by
+  have n1 := (derivedExtensionByZeroUnboundedCompIso Λ (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY).immersion
+    (AlgebraicGeometry.CompactificationOf.Tower.iW jh jY)).hom.naturality ((derivedLowerShriekUnboundedHomUniv.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.r₁₄ jh jY jX)).app K)
   simp only [Functor.comp_map] at n1
   have hr := (congrArg (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ
-      ((jg jh jY).immersion ≫ iW jh jY)).map
-    (derivedLowerShriekUnboundedHomUniv_app_eq_leray Λ (r₁₄ jh jY jX) K)).trans
+      ((AlgebraicGeometry.CompactificationOf.Tower.jg jh jY).immersion ≫ AlgebraicGeometry.CompactificationOf.Tower.iW jh jY)).map
+    (derivedLowerShriekUnboundedHomUniv_app_eq_leray Λ (AlgebraicGeometry.CompactificationOf.Tower.r₁₄ jh jY jX) K)).trans
     (Functor.map_comp _ _ _)
   have VP := NatTrans.congr_app (derivedExtensionByZeroSquareMap_vertical_paste Λ
-    (restrictBaseι (jgh jh jY) jX) (fst₄ jh jY jX ≫ fstXW jh jY jX)
-    ((jg jh jY).immersion ≫ iW jh jY) (Hom.map (r₁₄ jh jY jX)) (cbar₁₄ jh jY jX)
-    (jf₄ jh jY jX).toBase (overBar (jgh jh jY) jX).toBase (jf₁ jh jY jX).toBase jX.toBase
-    (CompactificationOf.map_comp_toBase (r₁₄ jh jY jX)).symm (Category.id_comp _).symm
+    (AlgebraicGeometry.CompactificationOf.restrictBaseι (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX) (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX ≫ AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX)
+    ((AlgebraicGeometry.CompactificationOf.Tower.jg jh jY).immersion ≫ AlgebraicGeometry.CompactificationOf.Tower.iW jh jY) (AlgebraicGeometry.CompactificationOf.Hom.map (AlgebraicGeometry.CompactificationOf.Tower.r₁₄ jh jY jX)) (AlgebraicGeometry.CompactificationOf.Tower.cbar₁₄ jh jY jX)
+    (AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).toBase (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase (AlgebraicGeometry.CompactificationOf.Tower.jf₁ jh jY jX).toBase jX.toBase
+    (AlgebraicGeometry.CompactificationOf.map_comp_toBase (AlgebraicGeometry.CompactificationOf.Tower.r₁₄ jh jY jX)).symm (Category.id_comp _).symm
     (towerSquare₁₄ Λ jh jY jX) (towerSheafRect Λ hΛ jh jY jX)
-    (etaleModuleDirectImageExtensionByZeroIso Λ hΛ jX.toBase (jgh jh jY).immersion
-      (restrictBaseι (jgh jh jY) jX) (restrictBase (jgh jh jY) jX).toBase
-      (IsPullback.of_hasPullback jX.toBase (jgh jh jY).immersion))
+    (etaleModuleDirectImageExtensionByZeroIso Λ hΛ jX.toBase (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY).immersion
+      (AlgebraicGeometry.CompactificationOf.restrictBaseι (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX) (AlgebraicGeometry.CompactificationOf.restrictBase (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase
+      (IsPullback.of_hasPullback jX.toBase (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY).immersion))
     (fun F => IsExtensionByZeroBaseChange.vertical_paste _ _
       (@isExtensionByZeroBaseChange_etaleModuleSquareIsoOfIsProperOpen Λ _ _ _ _ _
-        (restrictBaseι (jgh jh jY) jX) (fst₄ jh jY jX ≫ fstXW jh jY jX)
-        (isOpenImmersion_restrictBaseι (jgh jh jY) jX) (isOpenImmersion_fst₄_fstXW jh jY jX)
-        (Hom.map (r₁₄ jh jY jX)) (isOpenImmersion_map_r₁₄ jh jY jX)
-        (isProper_compactificationOf_hom_map (r₁₄ jh jY jX)) (cbar₁₄ jh jY jX)
-        (isProper_compactificationOf_hom_map (c₁₄' jh jY jX)) (tower_w₁₄ jh jY jX))
+        (AlgebraicGeometry.CompactificationOf.restrictBaseι (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX) (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX ≫ AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX)
+        (AlgebraicGeometry.CompactificationOf.isOpenImmersion_restrictBaseι (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX) (AlgebraicGeometry.CompactificationOf.Tower.isOpenImmersion_fst₄_fstXW jh jY jX)
+        (AlgebraicGeometry.CompactificationOf.Hom.map (AlgebraicGeometry.CompactificationOf.Tower.r₁₄ jh jY jX)) (AlgebraicGeometry.CompactificationOf.Tower.isOpenImmersion_map_r₁₄ jh jY jX)
+        (isProper_compactificationOf_hom_map (AlgebraicGeometry.CompactificationOf.Tower.r₁₄ jh jY jX)) (AlgebraicGeometry.CompactificationOf.Tower.cbar₁₄ jh jY jX)
+        (isProper_compactificationOf_hom_map (AlgebraicGeometry.CompactificationOf.Tower.c₁₄' jh jY jX)) (tower_w₁₄ jh jY jX))
       (isExtensionByZeroBaseChange_etaleModuleDirectImageExtensionByZeroIso Λ hΛ
-        (overBar (jgh jh jY) jX).toBase ((jg jh jY).immersion ≫ iW jh jY)
-        (fst₄ jh jY jX ≫ fstXW jh jY jX) (jf₄ jh jY jX).toBase (tower_isPullback_rect jh jY jX))
+        (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase ((AlgebraicGeometry.CompactificationOf.Tower.jg jh jY).immersion ≫ AlgebraicGeometry.CompactificationOf.Tower.iW jh jY)
+        (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX ≫ AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX) (AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).toBase (tower_isPullback_rect jh jY jX))
       (isExtensionByZeroBaseChange_etaleModuleDirectImageExtensionByZeroIso Λ hΛ jX.toBase
-        (jgh jh jY).immersion (restrictBaseι (jgh jh jY) jX) (restrictBase (jgh jh jY) jX).toBase
-        (IsPullback.of_hasPullback jX.toBase (jgh jh jY).immersion)) F))
-    ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (jf₁ jh jY jX).immersion).obj K)
+        (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY).immersion (AlgebraicGeometry.CompactificationOf.restrictBaseι (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX) (AlgebraicGeometry.CompactificationOf.restrictBase (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase
+        (IsPullback.of_hasPullback jX.toBase (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY).immersion)) F))
+    ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.jf₁ jh jY jX).immersion).obj K)
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app,
     Functor.associator_hom_app, Functor.associator_inv_app, Category.id_comp,
     Category.comp_id] at VP
   have n2 := (towerSquareMapRect Λ hΛ jh jY jX).naturality
-    ((derivedRefinementComparisonUnboundedUniv.{u, 0} Λ (r₁₄ jh jY jX)).app K)
+    ((derivedRefinementComparisonUnboundedUniv.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.r₁₄ jh jY jX)).app K)
   simp only [Functor.comp_map] at n2
   exact t1_chain _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ n1 hr VP
     ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ
-      ((jg jh jY).immersion ≫ iW jh jY)).mapIso
-      ((etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ (Hom.map (r₁₄ jh jY jX))
-        (jf₄ jh jY jX).toBase (jf₁ jh jY jX).toBase
-        (CompactificationOf.map_comp_toBase (r₁₄ jh jY jX)).symm).app
+      ((AlgebraicGeometry.CompactificationOf.Tower.jg jh jY).immersion ≫ AlgebraicGeometry.CompactificationOf.Tower.iW jh jY)).mapIso
+      ((etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Hom.map (AlgebraicGeometry.CompactificationOf.Tower.r₁₄ jh jY jX))
+        (AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).toBase (AlgebraicGeometry.CompactificationOf.Tower.jf₁ jh jY jX).toBase
+        (AlgebraicGeometry.CompactificationOf.map_comp_toBase (AlgebraicGeometry.CompactificationOf.Tower.r₁₄ jh jY jX)).symm).app
         ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ
-          (jf₁ jh jY jX).immersion).obj K))).inv_hom_id
+          (AlgebraicGeometry.CompactificationOf.Tower.jf₁ jh jY jX).immersion).obj K))).inv_hom_id
     (Iso.hom_inv_id_app _ _) n2 (Functor.map_comp _ _ _)
 
-omit [CompactSpace (jgh jh jY).space] [CompactSpace (jg jh jY).space] in
+omit [CompactSpace (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY).space] [CompactSpace (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY).space] in
 /-- **[Stacks, Tag 0F7C] for the identity of `X̄ ×_Z̄ Z` over `X̄ ×_Z̄ Z ⟶ X̄` over `W ⟶ Ȳ`**:
 through the comparison of [Stacks, Tag 0F7I] along the identity of `X̄ ×_Z̄ Z`, the map of the
 square `X̄ ×_Z̄ Z ⟶ X̄` over `W ⟶ Ȳ` is followed by the map of `towerSquare₃`. -/
 theorem tower_T3 (K : DerivedCategory (EtaleModules.{u, 0} Λ X)) :
-    (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (iW jh jY)).map
-        ((derivedLowerShriekUnboundedHomUniv.{u, 0} Λ (c₃₄' jh jY jX)).app K) ≫
-      (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (iW jh jY)).map
-          ((etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (pmap jh jY jX)).map
-            ((derivedExtensionByZeroUnboundedCompIso Λ (jf₄ jh jY jX).immersion
-              (fst₄ jh jY jX)).inv.app K)) ≫
+    (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.iW jh jY)).map
+        ((derivedLowerShriekUnboundedHomUniv.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.c₃₄' jh jY jX)).app K) ≫
+      (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.iW jh jY)).map
+          ((etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.pmap jh jY jX)).map
+            ((derivedExtensionByZeroUnboundedCompIso Λ (AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).immersion
+              (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX)).inv.app K)) ≫
       (towerSquareMapT Λ hΛ jh jY jX).app
-        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (fst₄ jh jY jX)).obj
-          ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (jf₄ jh jY jX).immersion).obj K)) =
+        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX)).obj
+          ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).immersion).obj K)) =
     (towerSquareMapT Λ hΛ jh jY jX).app
-        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (jfg₃ jh jY jX).immersion).obj K) ≫
-      (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (overBar (jgh jh jY) jX).toBase).map
-        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (fst₃ jh jY jX)).map
-            ((derivedRefinementComparisonUnboundedUniv.{u, 0} Λ (c₃₄' jh jY jX)).app K) ≫
+        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.jfg₃ jh jY jX).immersion).obj K) ≫
+      (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase).map
+        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.fst₃ jh jY jX)).map
+            ((derivedRefinementComparisonUnboundedUniv.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.c₃₄' jh jY jX)).app K) ≫
           (towerSquareMap₃ Λ jh jY jX).app
-            ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (α₄ jh jY jX)).obj K) ≫
-          (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (cbar₄₃ jh jY jX)).map
-            ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (fstXW jh jY jX)).map
-              ((derivedExtensionByZeroUnboundedCompIso Λ (jf₄ jh jY jX).immersion
-                (fst₄ jh jY jX)).inv.app K))) ≫
-      (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ (cbar₄₃ jh jY jX)
-          (overBar (jgh jh jY) jX).toBase (overBar (jgh jh jY) jX).toBase
+            ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.α₄ jh jY jX)).obj K) ≫
+          (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.cbar₄₃ jh jY jX)).map
+            ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX)).map
+              ((derivedExtensionByZeroUnboundedCompIso Λ (AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).immersion
+                (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX)).inv.app K))) ≫
+      (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.cbar₄₃ jh jY jX)
+          (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase
           (Category.id_comp _).symm).inv.app
-        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (fstXW jh jY jX)).obj
-          ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (fst₄ jh jY jX)).obj
+        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX)).obj
+          ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX)).obj
             ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ
-              (jf₄ jh jY jX).immersion).obj K))) := by
-  have hL := (congrArg (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (iW jh jY)).map
-    (derivedLowerShriekUnboundedHomUniv_app_eq_leray Λ (c₃₄' jh jY jX) K)).trans
+              (AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).immersion).obj K))) := by
+  have hL := (congrArg (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.iW jh jY)).map
+    (derivedLowerShriekUnboundedHomUniv_app_eq_leray Λ (AlgebraicGeometry.CompactificationOf.Tower.c₃₄' jh jY jX) K)).trans
     (Functor.map_comp _ _ _)
-  have n3 := (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ (Hom.map (c₃₄' jh jY jX))
-    (jXW jh jY jX).toBase (overBar (jg jh jY) (jXW jh jY jX)).toBase
-    (CompactificationOf.map_comp_toBase (c₃₄' jh jY jX)).symm).inv.naturality
-    ((derivedExtensionByZeroUnboundedCompIso Λ (jf₄ jh jY jX).immersion
-      (fst₄ jh jY jX)).inv.app K)
+  have n3 := (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Hom.map (AlgebraicGeometry.CompactificationOf.Tower.c₃₄' jh jY jX))
+    (AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX).toBase (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY) (AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX)).toBase
+    (AlgebraicGeometry.CompactificationOf.map_comp_toBase (AlgebraicGeometry.CompactificationOf.Tower.c₃₄' jh jY jX)).symm).inv.naturality
+    ((derivedExtensionByZeroUnboundedCompIso Λ (AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).immersion
+      (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX)).inv.app K)
   have n3' := (Functor.map_comp _ _ _).symm.trans
-    ((congrArg (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (iW jh jY)).map n3).trans
+    ((congrArg (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.iW jh jY)).map n3).trans
       (Functor.map_comp _ _ _))
   have VP := NatTrans.congr_app (derivedExtensionByZeroSquareMap_vertical_paste Λ
-    (fstXW jh jY jX) (fstXW jh jY jX) (iW jh jY) (cbar₃₄ jh jY jX) (cbar₄₃ jh jY jX)
-    (pmap jh jY jX) (overBar (jgh jh jY) jX).toBase (pmap jh jY jX)
-    (overBar (jgh jh jY) jX).toBase (Category.id_comp _).symm (Category.id_comp _).symm
+    (AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX) (AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX) (AlgebraicGeometry.CompactificationOf.Tower.iW jh jY) (AlgebraicGeometry.CompactificationOf.Tower.cbar₃₄ jh jY jX) (AlgebraicGeometry.CompactificationOf.Tower.cbar₄₃ jh jY jX)
+    (AlgebraicGeometry.CompactificationOf.Tower.pmap jh jY jX) (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase (AlgebraicGeometry.CompactificationOf.Tower.pmap jh jY jX)
+    (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase (Category.id_comp _).symm (Category.id_comp _).symm
     (towerSquare₃ Λ jh jY jX) (towerSheafT Λ hΛ jh jY jX) (towerSheafT Λ hΛ jh jY jX)
     (fun F => IsExtensionByZeroBaseChange.vertical_paste _ _
       (@isExtensionByZeroBaseChange_etaleModuleSquareIsoOfIsProperOpen Λ _ _ _ _ _
-        (fstXW jh jY jX) (fstXW jh jY jX) (isOpenImmersion_fstXW jh jY jX)
-        (isOpenImmersion_fstXW jh jY jX) (cbar₃₄ jh jY jX)
+        (AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX) (AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX) (AlgebraicGeometry.CompactificationOf.Tower.isOpenImmersion_fstXW jh jY jX)
+        (AlgebraicGeometry.CompactificationOf.Tower.isOpenImmersion_fstXW jh jY jX) (AlgebraicGeometry.CompactificationOf.Tower.cbar₃₄ jh jY jX)
         (inferInstanceAs (IsOpenImmersion (𝟙 _))) (inferInstanceAs (IsProper (𝟙 _)))
-        (cbar₄₃ jh jY jX) (inferInstanceAs (IsProper (𝟙 _))) (tower_w₃ jh jY jX))
+        (AlgebraicGeometry.CompactificationOf.Tower.cbar₄₃ jh jY jX) (inferInstanceAs (IsProper (𝟙 _))) (tower_w₃ jh jY jX))
       (isExtensionByZeroBaseChange_etaleModuleDirectImageExtensionByZeroIso Λ hΛ
-        (overBar (jgh jh jY) jX).toBase (iW jh jY) (fst₃ jh jY jX) (pmap jh jY jX)
-        (isPullback_pmap jh jY jX))
+        (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase (AlgebraicGeometry.CompactificationOf.Tower.iW jh jY) (AlgebraicGeometry.CompactificationOf.Tower.fst₃ jh jY jX) (AlgebraicGeometry.CompactificationOf.Tower.pmap jh jY jX)
+        (AlgebraicGeometry.CompactificationOf.Tower.isPullback_pmap jh jY jX))
       (isExtensionByZeroBaseChange_etaleModuleDirectImageExtensionByZeroIso Λ hΛ
-        (overBar (jgh jh jY) jX).toBase (iW jh jY) (fst₃ jh jY jX) (pmap jh jY jX)
-        (isPullback_pmap jh jY jX)) F))
-    ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (fst₄ jh jY jX)).obj
-      ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (jf₄ jh jY jX).immersion).obj K))
+        (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase (AlgebraicGeometry.CompactificationOf.Tower.iW jh jY) (AlgebraicGeometry.CompactificationOf.Tower.fst₃ jh jY jX) (AlgebraicGeometry.CompactificationOf.Tower.pmap jh jY jX)
+        (AlgebraicGeometry.CompactificationOf.Tower.isPullback_pmap jh jY jX)) F))
+    ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX)).obj
+      ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).immersion).obj K))
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app,
     Functor.associator_hom_app, Functor.associator_inv_app, Category.id_comp,
     Category.comp_id] at VP
   have n4 := (towerSquareMapT Λ hΛ jh jY jX).naturality
-    ((derivedRefinementComparisonUnboundedUniv.{u, 0} Λ (c₃₄' jh jY jX)).app K ≫
-      (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (cbar₃₄ jh jY jX)).map
-        ((derivedExtensionByZeroUnboundedCompIso Λ (jf₄ jh jY jX).immersion
-          (fst₄ jh jY jX)).inv.app K))
+    ((derivedRefinementComparisonUnboundedUniv.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.c₃₄' jh jY jX)).app K ≫
+      (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.cbar₃₄ jh jY jX)).map
+        ((derivedExtensionByZeroUnboundedCompIso Λ (AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).immersion
+          (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX)).inv.app K))
   have n5 := (towerSquareMap₃ Λ jh jY jX).naturality
-    ((derivedExtensionByZeroUnboundedCompIso Λ (jf₄ jh jY jX).immersion
-      (fst₄ jh jY jX)).inv.app K)
+    ((derivedExtensionByZeroUnboundedCompIso Λ (AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).immersion
+      (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX)).inv.app K)
   exact t3_chain _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hL n3'.symm VP
-    ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (iW jh jY)).mapIso
-      ((etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ (Hom.map (c₃₄' jh jY jX))
-        (jXW jh jY jX).toBase (overBar (jg jh jY) (jXW jh jY jX)).toBase
-        (CompactificationOf.map_comp_toBase (c₃₄' jh jY jX)).symm).app
-        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (fst₄ jh jY jX)).obj
+    ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.iW jh jY)).mapIso
+      ((etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Hom.map (AlgebraicGeometry.CompactificationOf.Tower.c₃₄' jh jY jX))
+        (AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX).toBase (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY) (AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX)).toBase
+        (AlgebraicGeometry.CompactificationOf.map_comp_toBase (AlgebraicGeometry.CompactificationOf.Tower.c₃₄' jh jY jX)).symm).app
+        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX)).obj
           ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ
-            (jf₄ jh jY jX).immersion).obj K)))).inv_hom_id
+            (AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).immersion).obj K)))).inv_hom_id
     (Iso.hom_inv_id_app _ _) _
-    ((etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (pmap jh jY jX) ⋙
-      etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (iW jh jY)).map_comp _ _).symm n4
+    ((etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.pmap jh jY jX) ⋙
+      etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.iW jh jY)).map_comp _ _).symm n4
     (map_map_chain _ _ _ _ _ _ _ n5)
 
-omit [CompactSpace (jgh jh jY).space] [CompactSpace (jg jh jY).space] in
+omit [CompactSpace (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY).space] [CompactSpace (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY).space] in
 /-- **The identity of `X̄`, two ways** ([Stacks, Tag 0F7D] together with the cocycle property of
 the maps of [Stacks, Tag 0F7G]): the identity of `X̄ ×_Z̄ Z` and the comparison
 `X̄ ×_Ȳ Y ⟶ (X̄ ×_Z̄ Z) ×_W Y`, followed by the maps of `towerSquare₃` and `towerSquare₁₄`, give
 the map of [Stacks, Tag 0F7G] along the identity of `X̄`. -/
 theorem tower_T4 (K : DerivedCategory (EtaleModules.{u, 0} Λ X)) :
-    (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (fst₃ jh jY jX)).map
-        ((derivedRefinementComparisonUnboundedUniv.{u, 0} Λ (c₃₄' jh jY jX)).app K) ≫
+    (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.fst₃ jh jY jX)).map
+        ((derivedRefinementComparisonUnboundedUniv.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.c₃₄' jh jY jX)).app K) ≫
       (towerSquareMap₃ Λ jh jY jX).app
-        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (α₄ jh jY jX)).obj K) ≫
-      (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (cbar₄₃ jh jY jX)).map
-        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (fstXW jh jY jX)).map
-            ((derivedExtensionByZeroUnboundedCompIso Λ (jf₄ jh jY jX).immersion
-              (fst₄ jh jY jX)).inv.app K) ≫
-          (derivedExtensionByZeroUnboundedCompIso Λ (fst₄ jh jY jX)
-            (fstXW jh jY jX)).hom.app
-            ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (jf₄ jh jY jX).immersion).obj K) ≫
+        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.α₄ jh jY jX)).obj K) ≫
+      (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.cbar₄₃ jh jY jX)).map
+        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX)).map
+            ((derivedExtensionByZeroUnboundedCompIso Λ (AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).immersion
+              (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX)).inv.app K) ≫
+          (derivedExtensionByZeroUnboundedCompIso Λ (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX)
+            (AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX)).hom.app
+            ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).immersion).obj K) ≫
           (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ
-              (fst₄ jh jY jX ≫ fstXW jh jY jX)).map
-            ((derivedRefinementComparisonUnboundedUniv.{u, 0} Λ (r₁₄ jh jY jX)).app K) ≫
+              (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX ≫ AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX)).map
+            ((derivedRefinementComparisonUnboundedUniv.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.r₁₄ jh jY jX)).app K) ≫
           (towerSquareMap₁₄ Λ jh jY jX).app
             ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ
-              (jf₁ jh jY jX).immersion).obj K)) =
-    (derivedExtensionByZeroUnboundedCompIso Λ (jfg₃ jh jY jX).immersion
-        (fst₃ jh jY jX)).hom.app K ≫
-      (derivedRefinementComparisonUnboundedUniv.{u, 0} Λ (c₁₃' jh jY jX)).app K ≫
-      (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (Hom.map (c₁₃' jh jY jX))).map
-        ((derivedExtensionByZeroUnboundedCompIso Λ (jf₁ jh jY jX).immersion
-          (restrictBaseι (jgh jh jY) jX)).inv.app K) ≫
-      (derivedMapComparisonUnboundedUniv.{u, 0} Λ (c₁₄' jh jY jX) (c₄₃' jh jY jX)).app
-        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (restrictBaseι (jgh jh jY) jX)).obj
+              (AlgebraicGeometry.CompactificationOf.Tower.jf₁ jh jY jX).immersion).obj K)) =
+    (derivedExtensionByZeroUnboundedCompIso Λ (AlgebraicGeometry.CompactificationOf.Tower.jfg₃ jh jY jX).immersion
+        (AlgebraicGeometry.CompactificationOf.Tower.fst₃ jh jY jX)).hom.app K ≫
+      (derivedRefinementComparisonUnboundedUniv.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.c₁₃' jh jY jX)).app K ≫
+      (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Hom.map (AlgebraicGeometry.CompactificationOf.Tower.c₁₃' jh jY jX))).map
+        ((derivedExtensionByZeroUnboundedCompIso Λ (AlgebraicGeometry.CompactificationOf.Tower.jf₁ jh jY jX).immersion
+          (AlgebraicGeometry.CompactificationOf.restrictBaseι (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX)).inv.app K) ≫
+      (derivedMapComparisonUnboundedUniv.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.c₁₄' jh jY jX) (AlgebraicGeometry.CompactificationOf.Tower.c₄₃' jh jY jX)).app
+        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.restrictBaseι (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX)).obj
           ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ
-            (jf₁ jh jY jX).immersion).obj K)) := by
+            (AlgebraicGeometry.CompactificationOf.Tower.jf₁ jh jY jX).immersion).obj K)) := by
   have coc := NatTrans.congr_app (derivedRefinementComparisonUnboundedUniv_comp.{u, 0} Λ
-    (c₁₄' jh jY jX) (c₄₃' jh jY jX)) K
+    (AlgebraicGeometry.CompactificationOf.Tower.c₁₄' jh jY jX) (AlgebraicGeometry.CompactificationOf.Tower.c₄₃' jh jY jX)) K
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app] at coc
-  exact t4_chain (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (Hom.map (c₄₃' jh jY jX)))
-    (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (Hom.map (c₁₄' jh jY jX)))
-    (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (Hom.map (c₁₄' jh jY jX ≫ c₄₃' jh jY jX)))
-    (derivedMapComparisonUnboundedUniv.{u, 0} Λ (c₁₄' jh jY jX) (c₄₃' jh jY jX))
+  exact t4_chain (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Hom.map (AlgebraicGeometry.CompactificationOf.Tower.c₄₃' jh jY jX)))
+    (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Hom.map (AlgebraicGeometry.CompactificationOf.Tower.c₁₄' jh jY jX)))
+    (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Hom.map (AlgebraicGeometry.CompactificationOf.Tower.c₁₄' jh jY jX ≫ AlgebraicGeometry.CompactificationOf.Tower.c₄₃' jh jY jX)))
+    (derivedMapComparisonUnboundedUniv.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.c₁₄' jh jY jX) (AlgebraicGeometry.CompactificationOf.Tower.c₄₃' jh jY jX))
     _ _ _ _ _ _ _ _ _ _ _ _ _
     (tower_identity_square₃ Λ jh jY jX K) (tower_identity_square₁₄ Λ jh jY jX K)
     (pent_inv_chain _ _ _ _ _ _
-      (derivedExtensionByZeroUnboundedCompIso_assoc_app Λ (jf₄ jh jY jX).immersion
-        (fst₄ jh jY jX) (fstXW jh jY jX) K)
-      ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (fstXW jh jY jX)).mapIso
-        ((derivedExtensionByZeroUnboundedCompIso Λ (jf₄ jh jY jX).immersion
-          (fst₄ jh jY jX)).app K)).inv_hom_id
+      (derivedExtensionByZeroUnboundedCompIso_assoc_app Λ (AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).immersion
+        (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX) (AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX) K)
+      ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX)).mapIso
+        ((derivedExtensionByZeroUnboundedCompIso Λ (AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).immersion
+          (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX)).app K)).inv_hom_id
       (Iso.inv_hom_id_app _ _))
     coc
 
-omit [CompactSpace (jgh jh jY).space] [CompactSpace (jg jh jY).space] in
+omit [CompactSpace (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY).space] [CompactSpace (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY).space] in
 /-- **The Leray isomorphisms of the identity of `X̄`, two ways**: the inverse Leray isomorphism
 of `X̄ ⟶ X̄ ⟶ Ȳ` through `jXZ ⟶ overBar jh jXZ` is that through `jXZ₄`. -/
 theorem tower_leray_c₁₃ (M : DerivedCategory (EtaleModules.{u, 0} Λ jX.space)) :
-    (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (overBar (jgh jh jY) jX).toBase).map
-        ((derivedMapComparisonUnboundedUniv.{u, 0} Λ (c₁₄' jh jY jX) (c₄₃' jh jY jX)).app M) ≫
-      (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ (cbar₄₃ jh jY jX)
-          (overBar (jgh jh jY) jX).toBase (overBar (jgh jh jY) jX).toBase
+    (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase).map
+        ((derivedMapComparisonUnboundedUniv.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.c₁₄' jh jY jX) (AlgebraicGeometry.CompactificationOf.Tower.c₄₃' jh jY jX)).app M) ≫
+      (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.cbar₄₃ jh jY jX)
+          (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase
           (Category.id_comp _).symm).inv.app
-        ((etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (cbar₁₄ jh jY jX)).obj M) ≫
-      (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ (cbar₁₄ jh jY jX)
-          (overBar (jgh jh jY) jX).toBase jX.toBase (Category.id_comp _).symm).inv.app M =
+        ((etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.cbar₁₄ jh jY jX)).obj M) ≫
+      (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.cbar₁₄ jh jY jX)
+          (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase jX.toBase (Category.id_comp _).symm).inv.app M =
     (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ
-        (Hom.map (c₁₄' jh jY jX ≫ c₄₃' jh jY jX)) (overBar (jgh jh jY) jX).toBase jX.toBase
+        (AlgebraicGeometry.CompactificationOf.Hom.map (AlgebraicGeometry.CompactificationOf.Tower.c₁₄' jh jY jX ≫ AlgebraicGeometry.CompactificationOf.Tower.c₄₃' jh jY jX)) (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase jX.toBase
         (Category.id_comp _).symm).inv.app M :=
-  derivedMapComparisonUnboundedUniv_leray_inv Λ (c₁₄' jh jY jX) (c₄₃' jh jY jX)
-    (overBar (jgh jh jY) jX).toBase (overBar (jgh jh jY) jX).toBase (Category.id_comp _).symm
+  derivedMapComparisonUnboundedUniv_leray_inv Λ (AlgebraicGeometry.CompactificationOf.Tower.c₁₄' jh jY jX) (AlgebraicGeometry.CompactificationOf.Tower.c₄₃' jh jY jX)
+    (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase (Category.id_comp _).symm
     jX.toBase (Category.id_comp _).symm (Category.id_comp _).symm M
 
 /-- **The comparison over `Ȳ`**: through the comparisons of [Stacks, Tag 0F7I] along the
@@ -1037,70 +1037,70 @@ by `Ψ` for `X̄` over `Ȳ` is `i_{W!}` of `Ψ` for `X̄ ×_Z̄ Z` over `W`, rea
 of [Stacks, Tag 0F7I] along `X̄ ×_Ȳ Y ⟶ (X̄ ×_Z̄ Z) ×_W Y`. -/
 theorem tower_ZC (K : DerivedCategory (EtaleModules.{u, 0} Λ X)) :
     (towerSquareMapT Λ hΛ jh jY jX).app
-        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (jfg₃ jh jY jX).immersion).obj K) ≫
-      (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (overBar (jgh jh jY) jX).toBase).map
-        ((derivedExtensionByZeroUnboundedCompIso Λ (jfg₃ jh jY jX).immersion
-            (fst₃ jh jY jX)).hom.app K ≫
-          (derivedRefinementComparisonUnboundedUniv.{u, 0} Λ (c₁₃' jh jY jX)).app K) ≫
-      (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ (Hom.map (c₁₃' jh jY jX))
-          (overBar (jgh jh jY) jX).toBase (overBar (jgh jh jY) jX).toBase
+        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.jfg₃ jh jY jX).immersion).obj K) ≫
+      (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase).map
+        ((derivedExtensionByZeroUnboundedCompIso Λ (AlgebraicGeometry.CompactificationOf.Tower.jfg₃ jh jY jX).immersion
+            (AlgebraicGeometry.CompactificationOf.Tower.fst₃ jh jY jX)).hom.app K ≫
+          (derivedRefinementComparisonUnboundedUniv.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.c₁₃' jh jY jX)).app K) ≫
+      (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Hom.map (AlgebraicGeometry.CompactificationOf.Tower.c₁₃' jh jY jX))
+          (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase
           (Category.id_comp _).symm).inv.app
-        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (jXZ jh jY jX).immersion).obj K) ≫
-      (derivedLowerShriekUnboundedRestrictBaseIso Λ hΛ (jgh jh jY) jX).hom.app K ≫
-      (derivedExtensionByZeroUnboundedCompIso Λ (jg jh jY).immersion (iW jh jY)).inv.app
-        ((derivedLowerShriekUnbounded.{u, 0} f (jf₁ jh jY jX) Λ).obj K) =
-    (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (iW jh jY)).map
-      ((derivedLowerShriekUnboundedHomUniv.{u, 0} Λ (c₃₄' jh jY jX)).app K ≫
-        (derivedLowerShriekUnboundedRestrictBaseIso Λ hΛ (jg jh jY) (jXW jh jY jX)).hom.app K ≫
-        (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (jg jh jY).immersion).map
-          ((derivedLowerShriekUnboundedHomUniv.{u, 0} Λ (r₁₄ jh jY jX)).app K)) := by
-  let M := (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (restrictBaseι (jgh jh jY) jX)).obj
-    ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (jf₁ jh jY jX).immersion).obj K)
-  have nL43 := (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ (cbar₄₃ jh jY jX)
-    (overBar (jgh jh jY) jX).toBase (overBar (jgh jh jY) jX).toBase
+        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.jXZ jh jY jX).immersion).obj K) ≫
+      (derivedLowerShriekUnboundedRestrictBaseIso Λ hΛ (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).hom.app K ≫
+      (derivedExtensionByZeroUnboundedCompIso Λ (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY).immersion (AlgebraicGeometry.CompactificationOf.Tower.iW jh jY)).inv.app
+        ((derivedLowerShriekUnbounded.{u, 0} f (AlgebraicGeometry.CompactificationOf.Tower.jf₁ jh jY jX) Λ).obj K) =
+    (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.iW jh jY)).map
+      ((derivedLowerShriekUnboundedHomUniv.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.c₃₄' jh jY jX)).app K ≫
+        (derivedLowerShriekUnboundedRestrictBaseIso Λ hΛ (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY) (AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX)).hom.app K ≫
+        (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY).immersion).map
+          ((derivedLowerShriekUnboundedHomUniv.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.r₁₄ jh jY jX)).app K)) := by
+  let M := (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.restrictBaseι (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX)).obj
+    ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.jf₁ jh jY jX).immersion).obj K)
+  have nL43 := (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.cbar₄₃ jh jY jX)
+    (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase
     (Category.id_comp _).symm).inv.naturality
-    ((derivedExtensionByZeroUnboundedCompIso Λ (fst₄ jh jY jX)
-        (fstXW jh jY jX)).hom.app
-        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (jf₄ jh jY jX).immersion).obj K) ≫
+    ((derivedExtensionByZeroUnboundedCompIso Λ (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX)
+        (AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX)).hom.app
+        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).immersion).obj K) ≫
       (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ
-          (fst₄ jh jY jX ≫ fstXW jh jY jX)).map
-        ((derivedRefinementComparisonUnboundedUniv.{u, 0} Λ (r₁₄ jh jY jX)).app K) ≫
+          (AlgebraicGeometry.CompactificationOf.Tower.fst₄ jh jY jX ≫ AlgebraicGeometry.CompactificationOf.Tower.fstXW jh jY jX)).map
+        ((derivedRefinementComparisonUnboundedUniv.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.r₁₄ jh jY jX)).app K) ≫
       (towerSquareMap₁₄ Λ jh jY jX).app
-        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (jf₁ jh jY jX).immersion).obj K))
-  have nL13 := (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ (Hom.map (c₁₃' jh jY jX))
-    (overBar (jgh jh jY) jX).toBase (overBar (jgh jh jY) jX).toBase
+        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.jf₁ jh jY jX).immersion).obj K))
+  have nL13 := (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Hom.map (AlgebraicGeometry.CompactificationOf.Tower.c₁₃' jh jY jX))
+    (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase
     (Category.id_comp _).symm).inv.naturality
-    ((derivedExtensionByZeroUnboundedCompIso Λ (jf₁ jh jY jX).immersion
-      (restrictBaseι (jgh jh jY) jX)).inv.app K)
+    ((derivedExtensionByZeroUnboundedCompIso Λ (AlgebraicGeometry.CompactificationOf.Tower.jf₁ jh jY jX).immersion
+      (AlgebraicGeometry.CompactificationOf.restrictBaseι (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX)).inv.app K)
   exact zc_chain _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-    (derivedLowerShriekUnboundedRestrictBaseIso_hom_app Λ hΛ (jgh jh jY) jX K)
-    (map3_chain (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (iW jh jY)) _ _ _ _ _
-      (derivedLowerShriekUnboundedRestrictBaseIso_hom_app Λ hΛ (jg jh jY) (jXW jh jY jX) K))
+    (derivedLowerShriekUnboundedRestrictBaseIso_hom_app Λ hΛ (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX K)
+    (map3_chain (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.iW jh jY)) _ _ _ _ _
+      (derivedLowerShriekUnboundedRestrictBaseIso_hom_app Λ hΛ (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY) (AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX) K))
     (two_inv_chain _ _ _ _ (Iso.inv_hom_id_app _ _)
       (etaleModuleExtensionByZeroDirectImageUnboundedIsoE_hom_app_squareMap Λ hΛ jX.toBase
-        (jgh jh jY).immersion (restrictBaseι (jgh jh jY) jX) (restrictBase (jgh jh jY) jX).toBase
-        (IsPullback.of_hasPullback jX.toBase (jgh jh jY).immersion)
-        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (jf₁ jh jY jX).immersion).obj K)))
+        (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY).immersion (AlgebraicGeometry.CompactificationOf.restrictBaseι (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX) (AlgebraicGeometry.CompactificationOf.restrictBase (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase
+        (IsPullback.of_hasPullback jX.toBase (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY).immersion)
+        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.jf₁ jh jY jX).immersion).obj K)))
     (two_inv_chain _ _ _ _
       (squareMap_app_etaleModuleExtensionByZeroDirectImageUnboundedIsoE_hom Λ hΛ jX.toBase
-        (jgh jh jY).immersion (restrictBaseι (jgh jh jY) jX) (restrictBase (jgh jh jY) jX).toBase
-        (IsPullback.of_hasPullback jX.toBase (jgh jh jY).immersion)
-        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (jf₁ jh jY jX).immersion).obj K))
+        (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY).immersion (AlgebraicGeometry.CompactificationOf.restrictBaseι (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX) (AlgebraicGeometry.CompactificationOf.restrictBase (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase
+        (IsPullback.of_hasPullback jX.toBase (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY).immersion)
+        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.jf₁ jh jY jX).immersion).obj K))
       (Iso.hom_inv_id_app _ _))
     (tower_T1 Λ hΛ jh jY jX K)
     (tower_T2 Λ hΛ jh jY jX
-      ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (jf₄ jh jY jX).immersion).obj K))
-    (map_inv_chain (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (iW jh jY)) _ _
+      ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).immersion).obj K))
+    (map_inv_chain (etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.iW jh jY)) _ _
       (etaleModuleExtensionByZeroDirectImageUnboundedIsoE_hom_app_squareMap Λ hΛ
-        (jXW jh jY jX).toBase (jg jh jY).immersion (restrictBaseι (jg jh jY) (jXW jh jY jX))
-        (restrictBase (jg jh jY) (jXW jh jY jX)).toBase
-        (IsPullback.of_hasPullback (jXW jh jY jX).toBase (jg jh jY).immersion)
-        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (jf₄ jh jY jX).immersion).obj K)))
+        (AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX).toBase (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY).immersion (AlgebraicGeometry.CompactificationOf.restrictBaseι (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY) (AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX))
+        (AlgebraicGeometry.CompactificationOf.restrictBase (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY) (AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX)).toBase
+        (IsPullback.of_hasPullback (AlgebraicGeometry.CompactificationOf.Tower.jXW jh jY jX).toBase (AlgebraicGeometry.CompactificationOf.Tower.jg jh jY).immersion)
+        ((etaleModuleDerivedExtensionByZeroUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.jf₄ jh jY jX).immersion).obj K)))
     (tower_T3 Λ hΛ jh jY jX K)
     (nat_comp_chain _ _ _ _ _ _ nL43 (Functor.map_comp _ _ _))
     (t4map_chain
-      (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (overBar (jgh jh jY) jX).toBase)
-      (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (cbar₄₃ jh jY jX)) _ _ _ _ _ _ _ _
+      (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.overBar (AlgebraicGeometry.CompactificationOf.Tower.jgh jh jY) jX).toBase)
+      (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Tower.cbar₄₃ jh jY jX)) _ _ _ _ _ _ _ _
       (tower_T4 Λ jh jY jX K))
     (tower_leray_c₁₃ Λ jh jY jX M)
     nL13.symm

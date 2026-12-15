@@ -25,10 +25,11 @@ the complexes from `ℕ` to `ℤ` by zero.
 * `StacksDraft.ConeLift.exists_cocycle_lift_of_two_faces`: the two-map statement.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits HomologicalComplex
-open StacksDraft.Perfect (IsPerfect)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.HomologicalComplex
+open _root_.Stacks.StacksDraft.Perfect (IsPerfect)
 
 universe u
 
@@ -344,3 +345,4 @@ theorem exists_cocycle_lift_of_two_faces
 end StacksDraft.ConeLift
 
 end
+end Stacks

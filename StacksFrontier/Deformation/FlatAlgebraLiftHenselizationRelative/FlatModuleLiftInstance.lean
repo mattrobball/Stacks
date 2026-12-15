@@ -28,9 +28,10 @@ statement.
 * [Stacks Project, Tag 0DZB](https://stacks.math.columbia.edu/tag/0DZB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -451,3 +452,4 @@ theorem hasFlatAlgebraLift_adicCompletion_of_henselization_of_not_hasFlatAlgebra
 end Deformation
 
 end
+end Stacks

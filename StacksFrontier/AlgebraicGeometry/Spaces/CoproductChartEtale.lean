@@ -25,15 +25,17 @@ affine étale chart `h_W ⟶ X` glue to a surjective affine étale chart `h_{U �
   of a closed subscheme of an affine object is cut out by a basic open of the ambient object.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {σ : Type u}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {σ : Type u}
   (T' : σ → BigFppfOver B S hS) (T : BigFppfOver B S hS) (c : ∀ a, T' a ⟶ T)
   (e : (∐ fun a ↦ (BigFppfOver.toScheme B S hS).obj (T' a)) ≅ (BigFppfOver.toScheme B S hS).obj T)
 
@@ -71,20 +73,20 @@ affine and an open immersion `U ⟶ T` through which `b` factors, whose image is
 nonvanishing locus of a global function on `T`: `T` is the disjoint union of `U` and `W`. -/
 theorem exists_isAffine_atlas_of_chart {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) {U W : BigFppfOver B S hS}
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
     (b : yoneda.obj U ⟶ X) (c : yoneda.obj W ⟶ X)
-    (hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
-    (hce : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hce : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c)
-    (hcs : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hcs : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c) :
     ∃ (T : BigFppfOver B S hS) (cU : U ⟶ T) (p : yoneda.obj T ⟶ X),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧ yoneda.map cU ≫ p = b ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧ yoneda.map cU ≫ p = b ∧
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf p ∧
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf p ∧
       ∃ _ : _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map cU),
       ∃ s : Γ((BigFppfOver.toScheme B S hS).obj T, ⊤),
@@ -97,11 +99,11 @@ theorem exists_isAffine_atlas_of_chart {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
     | ⟨true⟩ => b
     | ⟨false⟩ => c
   obtain ⟨p, hp⟩ := exists_desc_yoneda_of_iso_sigma B S hS T' T ι e he hX.isSheaf f
-  have hTa : ∀ a, IsAffine ((BigFppfOver.toScheme B S hS).obj (T' a)) := fun a =>
+  have hTa : ∀ a, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (T' a)) := fun a =>
     match a with
     | ⟨true⟩ => hU
     | ⟨false⟩ => hW
-  have hTaff : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := IsAffine.of_isIso e.inv
+  have hTaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := AlgebraicGeometry.IsAffine.of_isIso e.inv
   have hpe : IsEtale B S hS p := by
     refine isEtale_of_iso_sigma B S hS T' T ι e he hX p fun a => ?_
     rw [hp a]
@@ -142,12 +144,12 @@ theorem exists_isPullback_basicOpen_of_isClosedImmersion {U T AS : BigFppfOver B
     (cU : U ⟶ T) (jT : T ⟶ AS)
     [_root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map cU)]
     [_root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map jT)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj AS)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj AS)]
     (s : Γ((BigFppfOver.toScheme B S hS).obj T, ⊤))
     (hs : ((BigFppfOver.toScheme B S hS).obj T).basicOpen s =
       ((BigFppfOver.toScheme B S hS).map cU).opensRange) :
     ∃ (V₀ : BigFppfOver B S hS) (o : V₀ ⟶ AS) (gU : U ⟶ V₀),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V₀) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀) ∧
       _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map o) ∧
       _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map gU) ∧
         IsPullback gU cU o jT := by
@@ -161,30 +163,31 @@ theorem exists_isPullback_basicOpen_of_isClosedImmersion {U T AS : BigFppfOver B
     toScheme_map_openSubobjectHom B S hS AS _ inferInstance
   have : _root_.AlgebraicGeometry.IsOpenImmersion (Q.map o) := by
     rw [ho]
-    exact inferInstanceAs (_root_.AlgebraicGeometry.IsOpenImmersion (Scheme.Opens.ι _))
+    exact inferInstanceAs (_root_.AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Scheme.Opens.ι _))
   have hR : (Q.map o).opensRange = (Q.obj AS).basicOpen f := by
     refine TopologicalSpace.Opens.ext ?_
-    rw [Scheme.Hom.coe_opensRange, ho]
-    exact Scheme.Opens.range_ι _
+    rw [AlgebraicGeometry.Scheme.Hom.coe_opensRange, ho]
+    exact AlgebraicGeometry.Scheme.Opens.range_ι _
   have H' : Q.map jT ⁻¹ᵁ (Q.map o).opensRange = (Q.map cU).opensRange := by
-    rw [hR, Scheme.preimage_basicOpen_top, hf, hs]
+    rw [hR, AlgebraicGeometry.Scheme.preimage_basicOpen_top, hf, hs]
   have hrange : Set.range (Q.map (cU ≫ jT)) ⊆ Set.range (Q.map o) := by
     rintro _ ⟨y, rfl⟩
     have hy : Q.map cU y ∈ Q.map jT ⁻¹ᵁ (Q.map o).opensRange := by
       rw [H']; exact ⟨y, rfl⟩
-    rw [Functor.map_comp, Scheme.Hom.comp_apply]
+    rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact hy
   obtain ⟨gU, hgU, -⟩ := BigFppfOver.existsUnique_lift_of_isOpenImmersion o
     inferInstance (cU ≫ jT) hrange
   have H : Q.map cU ≫ Q.map jT = Q.map gU ≫ Q.map o := by
     rw [← Functor.map_comp, ← Functor.map_comp, hgU]
-  have hsq := IsOpenImmersion.isPullback (Q.map gU) (Q.map cU) (Q.map o) (Q.map jT) H H'
+  have hsq := AlgebraicGeometry.IsOpenImmersion.isPullback (Q.map gU) (Q.map cU) (Q.map o) (Q.map jT) H H'
   let := B.hasPullbacks_schemes
   refine ⟨V₀, o, gU, ?_, inferInstance, ?_, IsPullback.of_map_of_faithful Q hsq⟩
-  · exact (isAffineOpen_top (Q.obj AS)).basicOpen f
+  · exact (AlgebraicGeometry.isAffineOpen_top (Q.obj AS)).basicOpen f
   · exact MorphismProperty.of_isPullback (P := @_root_.AlgebraicGeometry.IsClosedImmersion)
       hsq.flip inferInstance
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

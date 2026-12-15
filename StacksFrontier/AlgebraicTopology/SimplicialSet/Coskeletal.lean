@@ -45,9 +45,11 @@ and conversely every family of vertex and edge values compatible with the maps b
 * [Stacks, Tag 018E](https://stacks.math.columbia.edu/tag/018E)
 -/
 
+namespace Stacks
 open CategoryTheory Simplicial SimplexCategory Functor Limits
 
 namespace SSet
+open scoped _root_.SSet
 
 /-- The canonical map `c_X : X ⟶ cosk_1 sk_1 X`, the unit of the adjunction `sk_1 ⊣ cosk_1`
 at `X`. -/
@@ -56,6 +58,7 @@ noncomputable def cosk1Unit (X : SSet) :
   (SSet.coskAdj 1).unit.app X
 
 namespace stdSimplex
+open scoped _root_.SSet.stdSimplex
 
 namespace isPointwiseRightKanExtensionAt
 
@@ -247,3 +250,4 @@ theorem canonicalMap_stdSimplex_isIso (n : ℕ) :
   (SimplicialObject.isCoskeletal_iff_isIso _ 1).mp (stdSimplex.isCoskeletal n)
 
 end SSet
+end Stacks

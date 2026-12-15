@@ -67,24 +67,26 @@ localisation argument on a chart consumes.
 * [Stacks Project, Tag 04NM](https://stacks.math.columbia.edu/tag/04NM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Transporting a point of a fibre along an equality of base points does not change its image
 in the ambient scheme. -/
-public theorem fiberι_cast_pt {X Y : Scheme.{u}} (f : X ⟶ Y) {y z : Y} (e : y = z)
+public theorem fiberι_cast_pt {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {y z : Y} (e : y = z)
     (p : f.fiber y) : f.fiberι z (e ▸ p) = f.fiberι y p := by
   cases e
   rfl
 
 /-- Transporting a point of a fibre along an equality of base points does not change the local
 dimension of the fibre there. -/
-private theorem fiberDim_cast_pt {X Y : Scheme.{u}} (f : X ⟶ Y) {y z : Y} (e : y = z)
+private theorem fiberDim_cast_pt {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {y z : Y} (e : y = z)
     (p : f.fiber y) :
     topologicalKrullDimAt (f.fiber z) (e ▸ p) = topologicalKrullDimAt (f.fiber y) p := by
   cases e
@@ -93,15 +95,15 @@ private theorem fiberDim_cast_pt {X Y : Scheme.{u}} (f : X ⟶ Y) {y z : Y} (e :
 /-- In a commutative square of schemes whose vertical arrows are étale, the fibre of the top
 arrow at a point of its source has the same local dimension as the fibre of the bottom arrow
 at the image of that point. -/
-public theorem topologicalKrullDimAt_fiber_eq_of_etale_square {U' U V' V : Scheme.{u}}
-    (f' : U' ⟶ V') (g' : U' ⟶ U) (g : V' ⟶ V) (f : U ⟶ V) [Etale g'] [Etale g]
+public theorem topologicalKrullDimAt_fiber_eq_of_etale_square {U' U V' V : AlgebraicGeometry.Scheme.{u}}
+    (f' : U' ⟶ V') (g' : U' ⟶ U) (g : V' ⟶ V) (f : U ⟶ V) [AlgebraicGeometry.Etale g'] [AlgebraicGeometry.Etale g]
     (h : g' ≫ f = f' ≫ g) (x' : U') :
     topologicalKrullDimAt (f'.fiber (f' x')) (f'.asFiber x') =
       topologicalKrullDimAt (f.fiber (f (g' x'))) (f.asFiber (g' x')) := by
   have hg : g (f' x') = f (g' x') := by
-    simpa [Scheme.Hom.comp_apply] using (congrArg (fun q : U' ⟶ V => q x') h).symm
+    simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using (congrArg (fun q : U' ⟶ V => q x') h).symm
   let fm := fiberMap f' g' g f h (f' x')
-  have : Etale fm :=
+  have : AlgebraicGeometry.Etale fm :=
     @etale_fiberMap U' U V' V f' g' g f h (f' x') inferInstance inferInstance
   have hp : hg ▸ fm (f'.asFiber x') = f.asFiber (g' x') := by
     apply (f.fiberι (f (g' x'))).isEmbedding.injective
@@ -120,8 +122,8 @@ public theorem topologicalKrullDimAt_fiber_eq_of_etale_square {U' U V' V : Schem
     _ = topologicalKrullDimAt (f.fiber (f (g' x'))) (f.asFiber (g' x')) := by rw [hp]
 
 /-- Precomposing with an étale morphism does not change the local dimension of the fibre. -/
-private theorem topologicalKrullDimAt_fiber_comp_etale {U' U V : Scheme.{u}} (g' : U' ⟶ U)
-    (f : U ⟶ V) [Etale g'] (x' : U') :
+private theorem topologicalKrullDimAt_fiber_comp_etale {U' U V : AlgebraicGeometry.Scheme.{u}} (g' : U' ⟶ U)
+    (f : U ⟶ V) [AlgebraicGeometry.Etale g'] (x' : U') :
     topologicalKrullDimAt ((g' ≫ f).fiber ((g' ≫ f) x')) ((g' ≫ f).asFiber x') =
       topologicalKrullDimAt (f.fiber (f (g' x'))) (f.asFiber (g' x')) :=
   topologicalKrullDimAt_fiber_eq_of_etale_square (g' ≫ f) g' (𝟙 V) f (by simp) x'
@@ -145,8 +147,8 @@ public theorem topologicalKrullDimAt_fiber_eq_of_agreeNear {X Y : GermOfScheme.{
           ((X.scheme.homOfLE hWt ≫ t.hom).asFiber ⟨X.point, hxW⟩) =
         topologicalKrullDimAt (t.hom.fiber (t.hom ⟨X.point, t.mem_source⟩))
           (t.hom.asFiber ⟨X.point, t.mem_source⟩) := by
-    have hetale : Etale (X.scheme.homOfLE hWt) :=
-      HasRingHomProperty.of_isOpenImmersion RingHom.Etale.containsIdentities
+    have hetale : AlgebraicGeometry.Etale (X.scheme.homOfLE hWt) :=
+      AlgebraicGeometry.HasRingHomProperty.of_isOpenImmersion RingHom.Etale.containsIdentities
     have hpt : X.scheme.homOfLE hWt ⟨X.point, hxW⟩ = ⟨X.point, t.mem_source⟩ :=
       Subtype.ext (by simp)
     rw [topologicalKrullDimAt_fiber_comp_etale (X.scheme.homOfLE hWt) t.hom ⟨X.point, hxW⟩, hpt]
@@ -170,7 +172,7 @@ public theorem hasFiberDimensionAt_iff_of_rep {X Y : GermOfScheme.{u}} (d : ℕ�
 
 /-- The property of Tag 04NL for the germ morphism induced by a morphism of schemes at a point
 is the equation on the local dimension of the fibre of that morphism of schemes. -/
-public theorem hasFiberDimensionAt_ofSchemeHom_iff {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
+public theorem hasFiberDimensionAt_ofSchemeHom_iff {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X)
     (d : ℕ∞) :
     HasFiberDimensionAt d (MorphismOfGerms.ofSchemeHom f x) ↔
       topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = (d : WithBot ℕ∞) := by
@@ -187,7 +189,7 @@ public theorem hasFiberDimensionAt_ofSchemeHom_iff {X Y : Scheme.{u}} (f : X ⟶
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The pointed étale chart at a point of an algebraic space determined by a commuting square
@@ -195,9 +197,9 @@ of étale charts together with a field-valued point of the source chart. The poi
 is the image of the class of that field-valued point. -/
 noncomputable def EtaleChartAtPoint.ofFieldValuedPoint (f : F ⟶ G)
     (U V : BigFppfOver B S hS) (a : yoneda.obj U ⟶ F) (b : yoneda.obj V ⟶ G) (h : U ⟶ V)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (hcomm : yoneda.map h ≫ b = a ≫ f)
     (p : FieldValuedPoint B S hS (yoneda.obj U)) :
@@ -219,9 +221,9 @@ noncomputable def EtaleChartAtPoint.ofFieldValuedPoint (f : F ⟶ G)
 scheme point underlying the chosen field-valued point. -/
 theorem EtaleChartAtPoint.sourcePoint_ofFieldValuedPoint (f : F ⟶ G)
     (U V : BigFppfOver B S hS) (a : yoneda.obj U ⟶ F) (b : yoneda.obj V ⟶ G) (h : U ⟶ V)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (hcomm : yoneda.map h ≫ b = a ≫ f)
     (p : FieldValuedPoint B S hS (yoneda.obj U)) :
@@ -252,9 +254,9 @@ algebraic spaces at the point of the space below `u` is `d` exactly when the fib
 morphism has local dimension `d` at `u`. -/
 theorem hasRelativeDimensionAt_pointsMap_iff (d : ℕ∞) (f : F ⟶ G)
     (U V : BigFppfOver B S hS) (a : yoneda.obj U ⟶ F) (b : yoneda.obj V ⟶ G) (h : U ⟶ V)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (hcomm : yoneda.map h ≫ b = a ≫ f)
     (u : (BigFppfOver.toScheme B S hS).obj U) :
@@ -277,3 +279,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

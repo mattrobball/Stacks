@@ -30,9 +30,10 @@ the enlarged square.
 * [Stacks Project, Tag 089J](https://stacks.math.columbia.edu/tag/089J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -43,8 +44,8 @@ theorem spec_mem_of_injective
     (B : AlgebraicGeometry.BigFppfSite.{u}) {R T : Type u} [CommRing R] [CommRing T]
     (hT : B.Contains (Spec (.of T))) (i : R → T) (hi : Function.Injective i) :
     B.Contains (Spec (.of R)) := by
-  change (Spec (.of R)).size < B.cutoff
-  change (Spec (.of T)).size < B.cutoff at hT
+  change (AlgebraicGeometry.Scheme.size (Spec (.of R))) < B.cutoff
+  change (AlgebraicGeometry.Scheme.size (Spec (.of T))) < B.cutoff at hT
   rw [Scheme.size_Spec] at hT ⊢
   exact lt_of_le_of_lt (max_le_max_left _ (Cardinal.mk_le_of_injective hi)) hT
 
@@ -61,8 +62,8 @@ theorem spec_fractionRing_mem
     (B : AlgebraicGeometry.BigFppfSite.{u}) {R K : Type u}
     [CommRing R] [CommRing K] [Algebra R K] [IsFractionRing R K]
     (hR : B.Contains (Spec (.of R))) : B.Contains (Spec (.of K)) := by
-  change (Spec (.of K)).size < B.cutoff
-  change (Spec (.of R)).size < B.cutoff at hR
+  change (AlgebraicGeometry.Scheme.size (Spec (.of K))) < B.cutoff
+  change (AlgebraicGeometry.Scheme.size (Spec (.of R))) < B.cutoff at hR
   simpa only [Scheme.size_Spec, IsFractionRing.cardinalMk R K] using hR
 
 /-- The left column of a valuative square, as a morphism of objects of the site. -/
@@ -172,7 +173,7 @@ theorem exists_dominatingExtension_lift_of_isFlat_of_isSurjective
       (by exact IsLocalRing.comap_closedPoint (IsLocalRing.residue q.R))
       (hcs _)
   have hA : B.Contains (Spec (.of A)) := by
-    change (Spec (.of A)).size < B.cutoff
+    change (AlgebraicGeometry.Scheme.size (Spec (.of A))) < B.cutoff
     rw [← Scheme.size_congr eV]
     exact V.left.property
   let L := FractionRing A
@@ -205,3 +206,4 @@ theorem exists_dominatingExtension_lift_of_isFlat_of_isSurjective
 end AlgebraicGeometry.Space
 
 end
+end Stacks

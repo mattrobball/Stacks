@@ -46,15 +46,17 @@ equal, but the definitional check runs through
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
   (hrep : yoneda.relativelyRepresentable f.hom)
   (V : SmallEtale B S hS Y.obj)
@@ -157,3 +159,4 @@ noncomputable def chartSchemeSiteModulePushforwardIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

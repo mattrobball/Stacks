@@ -63,7 +63,7 @@ point at infinity.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry AlgebraicGeometry.TorFormula CategoryTheory CategoryTheory.Limits
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.TorFormula CategoryTheory CategoryTheory.Limits
   TopologicalSpace
 
 universe u
@@ -82,7 +82,7 @@ closed subvariety `W` of delta-dimension `k + 1` meeting it properly the local c
 part (1)(a) hold along the intersection. This is
 `Stacks.Chow.localConditions_ker_zeroSection` with the distinguished point `0` replaced by an
 arbitrary one. -/
-theorem localConditions_ker_pointSection [IsIntegral W.subscheme] {k : ℤ}
+theorem localConditions_ker_pointSection [AlgebraicGeometry.IsIntegral W.subscheme] {k : ℤ}
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1)
     (hWD : schemeDeltaDimension C ((W ⊔ (pointSection p t).ker).subschemeι ≫
@@ -91,15 +91,15 @@ theorem localConditions_ker_pointSection [IsIntegral W.subscheme] {k : ℤ}
       relativeDimension C.dimensionFunction
         (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p) z = k →
       z ∈ (W ⊔ (pointSection p t).ker).support →
-        IsDomain ((projectiveLineProduct p).presheaf.stalk z ⧸ IdealSheafData.stalk W z) ∧
+        IsDomain ((projectiveLineProduct p).presheaf.stalk z ⧸ AlgebraicGeometry.IdealSheafData.stalk W z) ∧
         (∃ g : Fin 1 → (projectiveLineProduct p).presheaf.stalk z,
           RingTheory.Sequence.IsRegular ((projectiveLineProduct p).presheaf.stalk z)
             (List.ofFn g) ∧
-            IdealSheafData.stalk (pointSection p t).ker z = Ideal.span (Set.range g)) ∧
+            AlgebraicGeometry.IdealSheafData.stalk (pointSection p t).ker z = Ideal.span (Set.range g)) ∧
         ringKrullDim ((projectiveLineProduct p).presheaf.stalk z ⧸
-          IdealSheafData.stalk ((pointSection p t).ker ⊔ W) z) = 0 ∧
+          AlgebraicGeometry.IdealSheafData.stalk ((pointSection p t).ker ⊔ W) z) = 0 ∧
         ringKrullDim ((projectiveLineProduct p).presheaf.stalk z ⧸
-          IdealSheafData.stalk W z) = 1 :=
+          AlgebraicGeometry.IdealSheafData.stalk W z) = 1 :=
   localConditions_of_isEffectiveCartierDivisor C
     (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p) W (pointSection p t).ker
     inferInstance (isEffectiveCartierDivisor_ker_pointSection p t) hDim hWD
@@ -113,7 +113,7 @@ attached to a global function `t` on the base. If `W` meets `X × a` properly, t
 Nothing pointwise is assumed: the local conditions of the clause are derived from the source's
 own hypotheses by `Stacks.Chow.localConditions_ker_pointSection`. -/
 theorem cycleAssociatedToClosedSubscheme_sup_pointSection_eq_intersectionProductCycle
-    [IsIntegral W.subscheme] (hY : IsRegular (projectiveLineProduct p)) (k : ℤ) (d : ℕ)
+    [AlgebraicGeometry.IsIntegral W.subscheme] (hY : AlgebraicGeometry.IsRegular (projectiveLineProduct p)) (k : ℤ) (d : ℕ)
     (hd : topologicalKrullDim (projectiveLineProduct p) ≤ (d : WithBot ℕ∞))
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1)
@@ -144,8 +144,8 @@ finiteness of the alternating `Tor` sum from
 theorem cycleAssociatedToClosedSubscheme_sup_pointSection_eq_intersectionProductCycle_of_isRegular
     (Kf : Type u) [Field Kf] [IsAlgClosed Kf]
     (hC : C.S = AlgebraicGeometry.Spec (CommRingCat.of Kf))
-    [AlgebraicGeometry.IsVariety Kf (p ≫ eqToHom hC)] (hX : IsRegular X) (k : ℤ)
-    [IsIntegral W.subscheme]
+    [AlgebraicGeometry.IsVariety Kf (p ≫ eqToHom hC)] (hX : AlgebraicGeometry.IsRegular X) (k : ℤ)
+    [AlgebraicGeometry.IsIntegral W.subscheme]
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1)
     (hWD : schemeDeltaDimension C ((W ⊔ (pointSection p t).ker).subschemeι ≫

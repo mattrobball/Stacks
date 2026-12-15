@@ -129,15 +129,17 @@ consumers in the formal-space tree and not a hypothesis of anything carrying the
 * [Stacks Project, Tag 09YA](https://stacks.math.columbia.edu/tag/09YA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- `AlgebraicGeometry.FormalSpace.Is07VT`, the form of **Stacks 07VT** used in the
 formal-space tree, holds granted the three hypotheses of the library's Stacks 07VT,
@@ -279,3 +281,4 @@ theorem isAffineSpace_of_is07VS (h07VS : Is07VS B S hS)
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

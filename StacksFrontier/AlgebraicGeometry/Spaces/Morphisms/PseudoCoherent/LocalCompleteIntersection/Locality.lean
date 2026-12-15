@@ -83,18 +83,20 @@ that immersion is regular by **Stacks 067T**, hence Koszul-regular by **Stacks 0
 * [Stacks Project, Tag 0CHN](https://stacks.math.columbia.edu/tag/0CHN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A syntomic morphism of algebraic spaces is Koszul -/
 
@@ -129,12 +131,12 @@ public theorem isLocalCompleteIntersection_isLocalAtSource_syntomic :
       (fun ⦃F G : AlgebraicSpaces B S hS⦄ (f : F ⟶ G) =>
         IsLocalCompleteIntersection B S hS f.hom)
       (Topology.precoverage.{u, v} .syntomic B S hS) :=
-  have := _root_.AlgebraicGeometry.isLocalAtSource_syntomic_isLocalCompleteIntersectionMorphism.{u}
+  have := isLocalAtSource_syntomic_isLocalCompleteIntersectionMorphism.{u}
   isLocalAtSource_syntomic_of_schemes B S hS
-    (@_root_.AlgebraicGeometry.IsLocalCompleteIntersectionMorphism.{u} :
-      MorphismProperty Scheme.{u})
-    (_root_.AlgebraicGeometry.isEtaleLocalOnSourceAndTarget_isLocalCompleteIntersectionMorphism
-      _root_.AlgebraicGeometry.isLocalCompleteIntersectionMorphism_isLocalAtSource_etale)
+    (@IsLocalCompleteIntersectionMorphism.{u} :
+      MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (isEtaleLocalOnSourceAndTarget_isLocalCompleteIntersectionMorphism
+      isLocalCompleteIntersectionMorphism_isLocalAtSource_etale)
 
 /-! ### Locality on the base for syntomic coverings of the target -/
 
@@ -186,7 +188,7 @@ public theorem isLocalCompleteIntersection_isLocalAtTarget_syntomic :
       (R := Presieve.ofArrows (fun i => AlgebraicSpaces.fiberProduct B S hS (gi i) f)
         (fun i => ObjectProperty.homMk (pullback.snd (gi i).hom f.hom)))
       ⟨I, _, _, rfl, hpb.target_isAlgebraicSpace, hpb.source_isAlgebraicSpace, hpb⟩ ?_
-    have hXp : ∀ i : I, IsAlgebraicSpace B S hS (pullback (gi i).hom f.hom) := fun i =>
+    have hXp : ∀ i : I, IsAlgebraicSpace B S hS (Limits.pullback (gi i).hom f.hom) := fun i =>
       isAlgebraicSpace_pullback B S hS (gi i).hom f.hom (Yi i).property X.property Y.property
     have hYp : IsAlgebraicSpace B S hS Y.obj := Y.property
     intro U g hg
@@ -235,3 +237,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

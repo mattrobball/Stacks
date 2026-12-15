@@ -46,8 +46,9 @@ of the three derived functors.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
-open CategoryTheory.Functor
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
+open _root_.CategoryTheory.Functor
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -88,7 +89,7 @@ public noncomputable def compositeDerivedSheafHomComparison
         (ComplexShape.up ℤ)).inv DerivedCategory.Qh ≫
     (Functor.associator _ _ _).hom ≫
     whiskerLeft (sheafHom.mapHomotopyCategory (ComplexShape.up ℤ))
-      (inv derivedRestrictionComparison) ≫
+      (CategoryTheory.inv derivedRestrictionComparison) ≫
     (Functor.associator _ _ _).inv ≫
     whiskerRight derivedSheafHomComparison derivedRestriction ≫
     (Functor.associator _ _ _).hom
@@ -162,7 +163,7 @@ public theorem isLeftAdjoint_derivedRestriction {X Y : Scheme.{u}} (f : Y ⟶ X)
       (SheafOfModules.{u} X.ringCatSheaf)
     exact ⟨T.functor.obj K, T.inclusion.app K, T.isKInjective K, T.quasiIso K⟩
   let : stdHomComplex.HasPointwiseRightDerivedFunctor W₀ :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u,
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u,
       u + 1, u + 1, u + 1, u + 1, u + 1} stdHomComplex hK).1
   exact (derivedRestriction_adj_derivedSheafHom f stdHom RAdj
     (stdHomComplex.totalRightDerived DerivedCategory.Qh W₀)
@@ -285,3 +286,4 @@ public theorem derivedSheafHom_comp_derivedRestriction_iso_derivedInternalHom
     e'.hom e.hom (he'.trans he.symm)⟩
 
 end AlgebraicGeometry
+end Stacks

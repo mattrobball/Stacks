@@ -27,21 +27,22 @@ itself is reduced, and then `X` is reduced too.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
 
 /-- If the image inclusion of a reduced open subscheme is an isomorphism, the open is dense. -/
-private lemma dense_of_isIso_imageι {X : Scheme.{u}} (U : X.Opens) [IsReduced U]
+private lemma dense_of_isIso_imageι {X : Scheme.{u}} (U : X.Opens) [AlgebraicGeometry.IsReduced U]
     (h : IsIso U.ι.imageι) : Dense (U : Set X) := by
   have : IsDominant U.ι.toImage := isDominant_toImage U.ι (Or.inr inferInstance)
   have : IsDominant U.ι := by rw [← U.ι.toImage_imageι]; infer_instance
   simpa only [Scheme.Opens.range_ι, DenseRange] using this.denseRange
 
 /-- A dense open subscheme is scheme-theoretically dense. -/
-private lemma isSchemeTheoreticallyDense_of_dense {X : Scheme.{u}} [IsReduced X] (U : X.Opens)
+private lemma isSchemeTheoreticallyDense_of_dense {X : Scheme.{u}} [AlgebraicGeometry.IsReduced X] (U : X.Opens)
     (hU : Dense (U : Set X)) : Scheme.Opens.IsSchemeTheoreticallyDense U := fun V ↦ by
   have : IsDominant (V.ι ⁻¹ᵁ U).ι :=
     Opens.isDominant_ι (hU.preimage V.ι.isOpenEmbedding.isOpenMap)
@@ -63,7 +64,7 @@ private lemma isSchemeTheoreticallyDominant_of_isSchemeTheoreticallyDense
 /-- For an open subscheme of a reduced scheme, topological density, having the whole scheme as
 scheme-theoretic closure, and scheme-theoretic density are equivalent. -/
 @[stacks 056D]
-theorem dense_open_tfae {X : Scheme.{u}} [IsReduced X]
+theorem dense_open_tfae {X : Scheme.{u}} [AlgebraicGeometry.IsReduced X]
     (U : X.Opens) :
     List.TFAE [
       Dense (U : Set X),
@@ -83,7 +84,7 @@ theorem dense_open_tfae {X : Scheme.{u}} [IsReduced X]
   tfae_finish
 
 private lemma isReduced_image_of_isReduced' {Z X : Scheme.{u}} (f : Z ⟶ X)
-    [IsReduced Z] : IsReduced f.image := by
+    [AlgebraicGeometry.IsReduced Z] : AlgebraicGeometry.IsReduced f.image := by
   have hker : f.ker = Scheme.IdealSheafData.vanishingIdeal
       (TopologicalSpace.Closeds.closure (Set.range f)) := by
     calc
@@ -96,7 +97,7 @@ private lemma isReduced_image_of_isReduced' {Z X : Scheme.{u}} (f : Z ⟶ X)
       _ = Scheme.IdealSheafData.vanishingIdeal
           (TopologicalSpace.Closeds.closure (Set.range f)) := by
         simpa using Scheme.IdealSheafData.map_vanishingIdeal f (⊤ : TopologicalSpace.Closeds Z)
-  change IsReduced f.ker.subscheme
+  change AlgebraicGeometry.IsReduced f.ker.subscheme
   rw [hker]
   exact Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal
     (TopologicalSpace.Closeds.closure (Set.range f))
@@ -107,8 +108,8 @@ alias isSchemeTheoreticallyDominant_of_isSchemeTheoreticallyDense' :=
   isSchemeTheoreticallyDominant_of_isSchemeTheoreticallyDense
 
 private lemma isIso_imageι_and_isReduced_of_dominant {X : Scheme.{u}} (U : X.Opens)
-    [IsReduced U] (h : IsSchemeTheoreticallyDominant U.ι) :
-    IsIso U.ι.imageι ∧ IsReduced X := by
+    [AlgebraicGeometry.IsReduced U] (h : IsSchemeTheoreticallyDominant U.ι) :
+    IsIso U.ι.imageι ∧ AlgebraicGeometry.IsReduced X := by
   have : IsIso U.ι.imageι := (Scheme.isIso_subschemeι_iff_eq_bot U.ι.ker).2 h.ker_eq_bot
   exact ⟨inferInstance, isReduced_of_isOpenImmersion (asIso U.ι.imageι).inv⟩
 
@@ -116,7 +117,7 @@ private lemma isIso_imageι_and_isReduced_of_dominant {X : Scheme.{u}} (U : X.Op
 equivalent to being scheme-theoretically dense. -/
 @[stacks 056E "equivalence"]
 lemma isSchemeTheoreticallyDominant_iff_isSchemeTheoreticallyDense
-    {X : Scheme.{u}} (U : X.Opens) [IsReduced U] :
+    {X : Scheme.{u}} (U : X.Opens) [AlgebraicGeometry.IsReduced U] :
     IsSchemeTheoreticallyDominant U.ι ↔ Scheme.Opens.IsSchemeTheoreticallyDense U := by
   refine ⟨fun hdom V ↦ ?_, isSchemeTheoreticallyDominant_of_isSchemeTheoreticallyDense U⟩
   obtain ⟨_, _⟩ := isIso_imageι_and_isReduced_of_dominant U hdom
@@ -125,9 +126,10 @@ lemma isSchemeTheoreticallyDominant_iff_isSchemeTheoreticallyDense
 /-- A scheme with a reduced scheme-theoretically dense open subscheme is reduced. -/
 @[stacks 056E "reducedness"]
 lemma isReduced_of_isSchemeTheoreticallyDense
-    {X : Scheme.{u}} (U : X.Opens) [IsReduced U]
-    (hU : Scheme.Opens.IsSchemeTheoreticallyDense U) : IsReduced X :=
+    {X : Scheme.{u}} (U : X.Opens) [AlgebraicGeometry.IsReduced U]
+    (hU : Scheme.Opens.IsSchemeTheoreticallyDense U) : AlgebraicGeometry.IsReduced X :=
   (isIso_imageι_and_isReduced_of_dominant U
     (isSchemeTheoreticallyDominant_of_isSchemeTheoreticallyDense U hU)).2
 
 end AlgebraicGeometry
+end Stacks

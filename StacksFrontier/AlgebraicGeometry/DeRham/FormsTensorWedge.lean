@@ -80,7 +80,8 @@ with the remark itself.
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory TopologicalSpace Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory _root_.TopologicalSpace Opposite
 open Stacks.PullbackTensorCoherence (tmul)
 
 universe u
@@ -88,17 +89,18 @@ universe u
 noncomputable section
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] Stacks.PullbackGradedAlgebra.monoidalCategory
   Stacks.PullbackTensorCoherence.braidedCategory
 
-variable {Y S : Scheme.{u}} (g : Y ⟶ S) (H : Y.Modules)
+variable {Y S : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ S) (H : Y.Modules)
 
 /-! ### Local pure tensors -/
 
 section Tmul
 
-variable {Z : RingedSpace.{u, u}}
+variable {Z : AlgebraicGeometry.RingedSpace.{u, u}}
   {A B : SheafOfModules.{u} (Stacks.RingedSpace.structureRingSheaf Z)}
   (U : (TopologicalSpace.Opens Z.carrier)ᵒᵖ)
 
@@ -268,7 +270,7 @@ theorem formsTensorWedgeSection_tmul (p p' : ℤ) (U : (Y.Opens)ᵒᵖ)
       (tmul Y.toRingedSpace (formsOnRing g p) (formsOnRing g p') U ω η) s)
   rw [h₁] at h₂
   unfold formsTensorWedgeSection formsTensorWedge
-  rw [SheafOfModules.comp_val_app_apply, h₂, Stacks.PullbackTensorCoherence.whiskerRight_tmul,
+  rw [Root.SheafOfModules.comp_val_app_apply, h₂, Stacks.PullbackTensorCoherence.whiskerRight_tmul,
     Stacks.PullbackTensorCoherence.mulHom_tmul]
 
 /-- `formsTensorWedgeSection_tmul`, read on the wedge pairing as a morphism. -/
@@ -336,8 +338,8 @@ theorem formsTensorWedgeSection_one (p : ℤ) (U : (Y.Opens)ᵒᵖ)
         (eqToHom (congrArg (formsTensor g H) (zero_add p))).val.app U
           (formsTensorWedgeSection g H 0 p U ((relativeDifferentialFormsAlgebra g).one.eval U)
             x) := by
-    rw [SheafOfModules.comp_val_app_apply, SheafOfModules.comp_val_app_apply,
-      SheafOfModules.comp_val_app_apply, leftUnitor_inv_app,
+    rw [Root.SheafOfModules.comp_val_app_apply, Root.SheafOfModules.comp_val_app_apply,
+      Root.SheafOfModules.comp_val_app_apply, leftUnitor_inv_app,
       Stacks.PullbackTensorCoherence.whiskerRight_tmul,
       Stacks.PullbackTensorCoherence.oneMorphism_val_app_oneSec]
     rfl
@@ -389,7 +391,7 @@ theorem relativeExteriorProductHom_tmul (q : ℕ) (U : (Y.Opens)ᵒᵖ)
         (tmul Y.toRingedSpace (differentialsOnRing g) (formsOnRing g q) U α ω) =
       relativeExteriorProduct g q U α ω := by
   unfold relativeExteriorProductHom
-  rw [SheafOfModules.comp_val_app_apply, SheafOfModules.comp_val_app_apply,
+  rw [Root.SheafOfModules.comp_val_app_apply, Root.SheafOfModules.comp_val_app_apply,
     Stacks.PullbackTensorCoherence.whiskerRight_tmul,
     Stacks.PullbackTensorCoherence.mulHom_tmul]
   exact eqToHom_val_app_relativeDifferentialForms g _ U _
@@ -441,7 +443,7 @@ theorem twistedFormsWedge_tmul (q : ℕ) (U : (Y.Opens)ᵒᵖ) (s : H.val.obj U)
           (tmul Y.toRingedSpace (modulesOnRing H) (differentialsOnRing g) U s α) ω) =
       tmul Y.toRingedSpace (modulesOnRing H) (formsOnRing g ((q + 1 : ℕ) : ℤ)) U s
         (relativeExteriorProduct g q U α ω) := by
-  rw [twistedFormsWedge, SheafOfModules.comp_val_app_apply,
+  rw [twistedFormsWedge, Root.SheafOfModules.comp_val_app_apply,
     Stacks.PullbackTensorCoherence.associator_hom_tmul,
     Stacks.PullbackTensorCoherence.whiskerLeft_tmul, relativeExteriorProductHom_tmul]
 
@@ -557,8 +559,8 @@ theorem zsmul_formsTensorWedge_comp_braiding (q : ℕ) :
       tmul Y.toRingedSpace (modulesOnRing H) (formsOnRing g ((q + 1 : ℕ) : ℤ)) U s
         (transportDifferentialForm g (show (q : ℤ) + 1 = ((q + 1 : ℕ) : ℤ) by push_cast; rfl) U
           (((relativeDifferentialFormsAlgebra g).mul q 1).app U ω a)) := by
-    rw [SheafOfModules.comp_val_app_apply, SheafOfModules.comp_val_app_apply,
-      SheafOfModules.comp_val_app_apply, Stacks.PullbackTensorCoherence.braiding_tmul,
+    rw [Root.SheafOfModules.comp_val_app_apply, Root.SheafOfModules.comp_val_app_apply,
+      Root.SheafOfModules.comp_val_app_apply, Stacks.PullbackTensorCoherence.braiding_tmul,
       formsTensorWedge_tmul, formsTensorSuccIso_hom_tmul,
       Stacks.PullbackTensorCoherence.braiding_tmul]
   have hr : ((formsTensorConnectionIso g H).hom ▷ formsOnRing g q ≫
@@ -569,7 +571,7 @@ theorem zsmul_formsTensorWedge_comp_braiding (q : ℕ) :
         (transportDifferentialForm g
           (show (1 : ℤ) + (q : ℤ) = ((q + 1 : ℕ) : ℤ) by push_cast; ring) U
           (((relativeDifferentialFormsAlgebra g).mul 1 q).app U a ω)) := by
-    rw [SheafOfModules.comp_val_app_apply, Stacks.PullbackTensorCoherence.whiskerRight_tmul,
+    rw [Root.SheafOfModules.comp_val_app_apply, Stacks.PullbackTensorCoherence.whiskerRight_tmul,
       formsTensorConnectionIso_hom_tmul_inv]
     refine (twistedFormsWedge_tmul g H q U s _ ω).trans ?_
     refine congrArg (tmul Y.toRingedSpace (modulesOnRing H) (formsOnRing g ((q + 1 : ℕ) : ℤ)) U s)
@@ -600,3 +602,5 @@ theorem braiding_formsTensorWedgeSection (q : ℕ) (U : (Y.Opens)ᵒᵖ)
         (Stacks.PullbackTensorCoherence.whiskerRight_tmul _ U y ω))
 
 end AlgebraicGeometry.Scheme.Hom
+end
+end Stacks

@@ -73,15 +73,17 @@ restriction of a restriction to be identified with a restriction.
 * [Stacks Project, Tag 04N0](https://stacks.math.columbia.edu/tag/04N0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Step 3 of the proof of [Stacks Project, Tag 0489].**
 
@@ -94,8 +96,8 @@ coproduct of the affine slices of [Stacks Project, Tag 04N0] over the finite typ
 that open. -/
 theorem exists_quasiFiniteRefinement_cohenMacaulayRestriction (G : GroupoidScheme S)
     [CategoryTheory.IsEquivalenceRelation G.target G.source]
-    [Flat G.source.left] [Flat G.target.left]
-    [LocallyOfFinitePresentation G.source.left] [LocallyOfFinitePresentation G.target.left]
+    [AlgebraicGeometry.Flat G.source.left] [AlgebraicGeometry.Flat G.target.left]
+    [AlgebraicGeometry.LocallyOfFinitePresentation G.source.left] [AlgebraicGeometry.LocallyOfFinitePresentation G.target.left]
     (hU : B.Contains G.objects.left) :
     let W := cohenMacaulayOpen G
     let gW : Over.mk (W.ι ≫ G.objects.hom) ⟶ G.objects := Over.homMk W.ι
@@ -103,31 +105,31 @@ theorem exists_quasiFiniteRefinement_cohenMacaulayRestriction (G : GroupoidSchem
       (Over.post (X := B.obj hS) B.inclusion) (GroupoidScheme.restrict G gW).groupoid) := by
   classical
   intro W gW
-  let : IsZariskiLocalAtSource (@Flat.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Flat)
-  let : IsZariskiLocalAtSource (@LocallyOfFinitePresentation.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FinitePresentation)
-  let : IsZariskiLocalAtSource (@LocallyQuasiFinite.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.QuasiFinite)
+  let : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Flat.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Flat)
+  let : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FinitePresentation)
+  let : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyQuasiFinite.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.QuasiFinite)
   set G₁ := (GroupoidScheme.restrict G gW).groupoid with hG₁
   have hrel : CategoryTheory.IsEquivalenceRelation G₁.target G₁.source :=
     isEquivalenceRelation_cohenMacaulayRestriction G
   -- the object scheme of the restriction is the Cohen-Macaulay open, hence in the site
   have hobj : B.Contains G₁.objects.left := by
-    have h : G₁.objects.left = (W : Scheme.{u}) :=
+    have h : G₁.objects.left = (W : AlgebraicGeometry.Scheme.{u}) :=
       congrArg (fun T : Over S => T.left) (GroupoidScheme.restrict G gW).objects_eq
-    rw [show B.Contains G₁.objects.left = B.Contains (W : Scheme.{u}) from by rw [h]]
+    rw [show B.Contains G₁.objects.left = B.Contains (W : AlgebraicGeometry.Scheme.{u}) from by rw [h]]
     exact Scheme.size_lt_of_isOpenImmersion W.ι hU
   have harrows : B.Contains G₁.arrows.left :=
     B.contains_arrows_of_isEquivalenceRelation G₁ hobj
   -- Steps 1 and 2: a slice at every finite type point of the Cohen-Macaulay open
   have hslice := exists_affine_slice_cohenMacaulayRestriction G
   have hfam : ∀ i : {x : G₁.objects.left // IsFiniteTypePoint x},
-      ∃ (U' : Scheme.{u}) (g : U' ⟶ G₁.objects.left) (u' : U'),
-        g u' = i.val ∧ IsAffine U' ∧ IsImmersion g ∧ LocallyOfFinitePresentation g ∧
-        Flat (pullback.snd g G₁.target.left ≫ G₁.source.left) ∧
-        LocallyOfFinitePresentation (pullback.snd g G₁.target.left ≫ G₁.source.left) ∧
-        LocallyQuasiFinite (pullback.snd g G₁.target.left ≫ G₁.source.left) := by
+      ∃ (U' : AlgebraicGeometry.Scheme.{u}) (g : U' ⟶ G₁.objects.left) (u' : U'),
+        g u' = i.val ∧ AlgebraicGeometry.IsAffine U' ∧ AlgebraicGeometry.IsImmersion g ∧ AlgebraicGeometry.LocallyOfFinitePresentation g ∧
+        AlgebraicGeometry.Flat (pullback.snd g G₁.target.left ≫ G₁.source.left) ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation (pullback.snd g G₁.target.left ≫ G₁.source.left) ∧
+        AlgebraicGeometry.LocallyQuasiFinite (pullback.snd g G₁.target.left ≫ G₁.source.left) := by
     intro i
     obtain ⟨U'', g, u', h₁, h₂, h₃, h₄, h₅, h₆, h₇, -⟩ := hslice i.val i.property
     exact ⟨U'', g, u', h₁, h₂, h₃, h₄, h₅, h₆, h₇⟩
@@ -139,19 +141,19 @@ theorem exists_quasiFiniteRefinement_cohenMacaulayRestriction (G : GroupoidSchem
     have := himm i
     infer_instance
   -- the total reach map
-  have hflat' : Flat (pullback.snd (Sigma.desc q) G₁.target.left ≫ G₁.source.left) :=
-    reachMap_sigmaDesc_mem (P := @Flat.{u}) G₁ q hflat
-  have hlfp' : LocallyOfFinitePresentation
-      (pullback.snd (Sigma.desc q) G₁.target.left ≫ G₁.source.left) :=
-    reachMap_sigmaDesc_mem (P := @LocallyOfFinitePresentation.{u}) G₁ q hlfp
-  have hlqf' : LocallyQuasiFinite
-      (pullback.snd (Sigma.desc q) G₁.target.left ≫ G₁.source.left) :=
-    reachMap_sigmaDesc_mem (P := @LocallyQuasiFinite.{u}) G₁ q hlqf
-  have hsurj' : Surjective (pullback.snd (Sigma.desc q) G₁.target.left ≫ G₁.source.left) :=
+  have hflat' : AlgebraicGeometry.Flat (pullback.snd (Limits.Sigma.desc q) G₁.target.left ≫ G₁.source.left) :=
+    reachMap_sigmaDesc_mem (P := @AlgebraicGeometry.Flat.{u}) G₁ q hflat
+  have hlfp' : AlgebraicGeometry.LocallyOfFinitePresentation
+      (pullback.snd (Limits.Sigma.desc q) G₁.target.left ≫ G₁.source.left) :=
+    reachMap_sigmaDesc_mem (P := @AlgebraicGeometry.LocallyOfFinitePresentation.{u}) G₁ q hlfp
+  have hlqf' : AlgebraicGeometry.LocallyQuasiFinite
+      (pullback.snd (Limits.Sigma.desc q) G₁.target.left ≫ G₁.source.left) :=
+    reachMap_sigmaDesc_mem (P := @AlgebraicGeometry.LocallyQuasiFinite.{u}) G₁ q hlqf
+  have hsurj' : AlgebraicGeometry.Surjective (pullback.snd (Limits.Sigma.desc q) G₁.target.left ≫ G₁.source.left) :=
     surjective_reachMap_sigmaDesc_of_finiteTypePoints G₁ q hflat hlfp
       (fun x hx => ⟨⟨x, hx⟩, u' ⟨x, hx⟩, hpt ⟨x, hx⟩⟩)
   exact ⟨quasiFiniteRefinementOfReachMap B S hS
-    (Over.homMk (Sigma.desc q) : Over.mk (Sigma.desc q ≫ G₁.objects.hom) ⟶ G₁.objects)
+    (Over.homMk (Limits.Sigma.desc q) : Over.mk (Limits.Sigma.desc q ≫ G₁.objects.hom) ⟶ G₁.objects)
     hobj hsigma harrows hflat' hlfp' hlqf' hsurj'⟩
 
 /-- **[Stacks Project, Tag 0489] for the Cohen-Macaulay restriction, unconditionally.**
@@ -171,8 +173,8 @@ with its `QuasiFiniteRefinement` hypothesis discharged by
 theorem exists_restriction_locallyQuasiFinite_isIso_quotientMap_cohenMacaulay
     (G : GroupoidScheme S)
     [CategoryTheory.IsEquivalenceRelation G.target G.source]
-    [Flat G.source.left] [Flat G.target.left]
-    [LocallyOfFinitePresentation G.source.left] [LocallyOfFinitePresentation G.target.left]
+    [AlgebraicGeometry.Flat G.source.left] [AlgebraicGeometry.Flat G.target.left]
+    [AlgebraicGeometry.LocallyOfFinitePresentation G.source.left] [AlgebraicGeometry.LocallyOfFinitePresentation G.target.left]
     (hU : B.Contains G.objects.left) :
     letI : HasSheafify (BigFppfOver.topology B S hS) (Type u) := hasSheafify_bigFppfOver B S hS
     let W := cohenMacaulayOpen G
@@ -181,14 +183,14 @@ theorem exists_restriction_locallyQuasiFinite_isIso_quotientMap_cohenMacaulay
     ∃ (U' : Over S) (g : U' ⟶ G₁.objects),
       ∀ R' : GroupoidScheme.Restriction G₁ g,
       CategoryTheory.IsEquivalenceRelation R'.groupoid.target R'.groupoid.source ∧
-      Flat R'.groupoid.source.left ∧
-      LocallyOfFinitePresentation R'.groupoid.source.left ∧
-      LocallyOfFiniteType R'.groupoid.source.left ∧
-      LocallyQuasiFinite R'.groupoid.source.left ∧
-      Flat R'.groupoid.target.left ∧
-      LocallyOfFinitePresentation R'.groupoid.target.left ∧
-      LocallyOfFiniteType R'.groupoid.target.left ∧
-      LocallyQuasiFinite R'.groupoid.target.left ∧
+      AlgebraicGeometry.Flat R'.groupoid.source.left ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation R'.groupoid.source.left ∧
+      AlgebraicGeometry.LocallyOfFiniteType R'.groupoid.source.left ∧
+      AlgebraicGeometry.LocallyQuasiFinite R'.groupoid.source.left ∧
+      AlgebraicGeometry.Flat R'.groupoid.target.left ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation R'.groupoid.target.left ∧
+      AlgebraicGeometry.LocallyOfFiniteType R'.groupoid.target.left ∧
+      AlgebraicGeometry.LocallyQuasiFinite R'.groupoid.target.left ∧
       IsIso (GroupoidScheme.restrictionQuotientMap (BigFppfOver.topology B S hS)
         (Over.post (X := B.obj hS) B.inclusion) G₁ g R') := by
   intro W gW G₁
@@ -201,3 +203,4 @@ theorem exists_restriction_locallyQuasiFinite_isIso_quotientMap_cohenMacaulay
 end AlgebraicGeometry
 
 end
+end Stacks

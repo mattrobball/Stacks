@@ -86,6 +86,7 @@ module.
 * [Stacks Project, Tag 0DZ2](https://stacks.math.columbia.edu/tag/0DZ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Polynomial
@@ -465,3 +466,4 @@ theorem not_exists_sq_eq_one_add_four_mul_ncwY : ¬ ∃ w : NCW, w * w = 1 + 4 *
 end Deformation.Examples.ArtinSchreier
 
 end
+end Stacks

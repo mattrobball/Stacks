@@ -113,11 +113,12 @@ So no part of the first conclusion is asserted here.
 * [Stacks Project, Tag 0B2K](https://stacks.math.columbia.edu/tag/0B2K)
 * [Stacks Project, Tag 02V7](https://stacks.math.columbia.edu/tag/02V7)
 -/
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.TopDegreeBaseChange
 
 universe u
@@ -157,8 +158,8 @@ private theorem one_le_ringKrullDim_stalk_of_ne_genericPoint {X : Scheme.{u}}
 generic points are single points, so a birational `f` of finite type over a locally Noetherian
 target has the generic point of `X` as the exact preimage of the generic point of `Y`, which is
 what cancelling `f` on the right of a birational composite asks for. -/
-private theorem isBirational_of_comp {X' X Y : Scheme.{u}} [IsIntegral X'] [IsIntegral X]
-    [IsIntegral Y] [IsLocallyNoetherian Y] (g : X' ⟶ X) (f : X ⟶ Y) [LocallyOfFiniteType f]
+private theorem isBirational_of_comp {X' X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral X'] [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsIntegral Y] [IsLocallyNoetherian Y] (g : X' ⟶ X) (f : X ⟶ Y) [LocallyOfFiniteType f]
     (hf : IsBirational f) (hfg : IsBirational (g ≫ f)) : IsBirational g :=
   isBirational_of_comp_of_isBirational g f hfg hf <| by
     simpa only [genericPoints_eq_singleton] using preimage_genericPoint f hf
@@ -166,8 +167,8 @@ private theorem isBirational_of_comp {X' X Y : Scheme.{u}} [IsIntegral X'] [IsIn
 /-! ### Fibre dimensions of a proper birational morphism -/
 
 /-- The generic fibre of a birational morphism is zero-dimensional. -/
-private theorem topologicalKrullDim_fiber_genericPoint_le_zero {X Y : Scheme.{u}} [IsIntegral X]
-    [IsIntegral Y] [IsLocallyNoetherian Y] (f : X ⟶ Y) [LocallyOfFiniteType f]
+private theorem topologicalKrullDim_fiber_genericPoint_le_zero {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsIntegral Y] [IsLocallyNoetherian Y] (f : X ⟶ Y) [LocallyOfFiniteType f]
     (hf : IsBirational f) : topologicalKrullDim (f.fiber (genericPoint Y)) ≤ 0 := by
   have _ : Subsingleton (f.fiber (genericPoint Y)) := subsingleton_fiber_genericPoint f hf
   exact topologicalKrullDim_zero_of_discreteTopology _
@@ -180,7 +181,7 @@ earned from birationality together with a bound on `ringKrullDim` of the local r
 /-- **The fibre dimension of a proper birational morphism is bounded by the dimension of the
 local ring of the target minus one.**  The generic fibre is a point, so [Stacks, Tag 0B2K]
 applies with generic fibre dimension zero. -/
-private theorem topologicalKrullDim_fiber_le {X' X : Scheme.{u}} [IsIntegral X'] [IsIntegral X]
+private theorem topologicalKrullDim_fiber_le {X' X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X'] [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X] (g : X' ⟶ X) [LocallyOfFiniteType g] (hg : IsBirational g)
     (x : X) (n : ℕ) (hdim : ringKrullDim (X.presheaf.stalk x) ≤ (n : WithBot ℕ∞) + 1) :
     topologicalKrullDim (g.fiber x) ≤ (n : WithBot ℕ∞) := by
@@ -228,9 +229,9 @@ private theorem topologicalKrullDim_fiber_le {X' X : Scheme.{u}} [IsIntegral X']
       simp [Scheme.Hom.fiberι_asFiber]
     rw [← hpoint, ← topologicalKrullDimAt_eq_of_homeomorph (fiberHomeomorphOfEq g hy)]
     exact hlocAt (g.fiberι x z) hy
-  rw [topologicalKrullDim_eq_iSup_localKrullDim]
+  rw [Stacks.TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
   exact iSup_le fun z => by
-    simpa only [topologicalKrullDimAt_eq_localKrullDim] using hlocal z
+    simpa only [Stacks.TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim] using hlocal z
 
 /-! ### Global generation from a finite support -/
 
@@ -398,10 +399,10 @@ abbrev closedPoint : S.base := S.situation.closedPoint
 instance isNormal_X : IsNormal S.X := S.normal
 
 /-- The intermediate scheme `X` is integral. -/
-instance isIntegral_X : IsIntegral S.X := S.situation.modification.source_isIntegral
+instance isIntegral_X : AlgebraicGeometry.IsIntegral S.X := S.situation.modification.source_isIntegral
 
 /-- The scheme `X'` is integral. -/
-instance isIntegral_X' : IsIntegral S.X' := S.modification'.source_isIntegral
+instance isIntegral_X' : AlgebraicGeometry.IsIntegral S.X' := S.modification'.source_isIntegral
 
 /-- The morphism `f : X ⟶ Spec(A)` is proper. -/
 instance isProper_f : IsProper S.f := S.situation.modification.isProper
@@ -744,3 +745,4 @@ end AlgebraicGeometry.SemistableReduction
 end
 
 end
+end Stacks

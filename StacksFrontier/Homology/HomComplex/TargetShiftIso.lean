@@ -40,6 +40,7 @@ Mathlib is stated for a linear category, so the additivity needed here is taken 
 `CochainComplex.HomComplex.Cochain.rightShiftAddEquiv` instead.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -47,16 +48,17 @@ open CategoryTheory
 universe v u
 
 namespace CochainComplex.HomComplex
+open scoped _root_.CochainComplex _root_.CochainComplex.HomComplex
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 
 /-- Shifting the target of a cochain commutes with multiplication by a unit integer. This is
 `CochainComplex.HomComplex.Cochain.rightShift_units_smul` without the linearity hypothesis:
 the `ℤˣ`-action is the `ℤ`-action, under which `rightShiftAddEquiv` is a map of modules. -/
-private lemma rightShift_units_smul {K L : CochainComplex C ℤ} {n : ℤ} (γ : Cochain K L n)
+private lemma rightShift_units_smul {K L : CochainComplex C ℤ} {n : ℤ} (γ : _root_.CochainComplex.HomComplex.Cochain K L n)
     (a n' : ℤ) (hn' : n' + a = n) (ε : ℤˣ) :
     (ε • γ).rightShift a n' hn' = ε • γ.rightShift a n' hn' :=
-  map_zsmul (Cochain.rightShiftAddEquiv K L n a n' hn') (ε : ℤ) γ
+  map_zsmul (_root_.CochainComplex.HomComplex.Cochain.rightShiftAddEquiv K L n a n' hn') (ε : ℤ) γ
 
 /-- **The target shift of a Hom complex.** For cochain complexes `K` and `L` in a preadditive
 category and `a : ℤ`, the `a`-shift of the Hom complex is the Hom complex into the `a`-shift of
@@ -69,38 +71,39 @@ def homComplexTargetShiftIso (K L : CochainComplex C ℤ) (a : ℤ) :
     (K.HomComplex L)⟦a⟧ ≅ K.HomComplex (L⟦a⟧) :=
   HomologicalComplex.Hom.isoOfComponents
     (fun n => addEquivIsoAddCommGroupIso.hom
-      (Cochain.rightShiftAddEquiv K L (n + a) a n rfl))
+      (_root_.CochainComplex.HomComplex.Cochain.rightShiftAddEquiv K L (n + a) a n rfl))
     (fun i j hij => by
       obtain rfl : i + 1 = j := hij
       ext γ
-      change δ i (i + 1) ((show Cochain K L (i + a) from γ).rightShift a i rfl) =
-        (a.negOnePow • δ (i + a) (i + 1 + a) (show Cochain K L (i + a) from γ)).rightShift
+      change _root_.CochainComplex.HomComplex.δ i (i + 1) ((show _root_.CochainComplex.HomComplex.Cochain K L (i + a) from γ).rightShift a i rfl) =
+        (a.negOnePow • _root_.CochainComplex.HomComplex.δ (i + a) (i + 1 + a) (show _root_.CochainComplex.HomComplex.Cochain K L (i + a) from γ)).rightShift
           a (i + 1) rfl
-      rw [Cochain.δ_rightShift _ a i (i + 1) rfl (i + 1 + a) rfl]
+      rw [_root_.CochainComplex.HomComplex.Cochain.δ_rightShift _ a i (i + 1) rfl (i + 1 + a) rfl]
       exact (rightShift_units_smul _ a (i + 1) rfl a.negOnePow).symm)
 
 /-- The target shift of a Hom complex is `CochainComplex.HomComplex.Cochain.rightShift` in each
 degree. -/
 lemma homComplexTargetShiftIso_hom_f_apply (K L : CochainComplex C ℤ) (a n : ℤ)
-    (γ : Cochain K L (n + a)) :
+    (γ : _root_.CochainComplex.HomComplex.Cochain K L (n + a)) :
     AddCommGrpCat.Hom.hom ((homComplexTargetShiftIso K L a).hom.f n) γ =
       γ.rightShift a n rfl := rfl
 
 /-- The homogeneous components of the target shift of a Hom complex: the evident reindexing,
 with no sign. -/
 lemma homComplexTargetShiftIso_hom_f_apply_v (K L : CochainComplex C ℤ) (a n : ℤ)
-    (γ : Cochain K L (n + a)) (p q : ℤ) (hpq : p + n = q) :
+    (γ : _root_.CochainComplex.HomComplex.Cochain K L (n + a)) (p q : ℤ) (hpq : p + n = q) :
     (AddCommGrpCat.Hom.hom ((homComplexTargetShiftIso K L a).hom.f n) γ).v p q hpq =
       γ.v p (q + a) (by omega) ≫ (L.shiftFunctorObjXIso a q (q + a) rfl).inv :=
-  Cochain.rightShift_v _ a n rfl p q hpq (q + a) (by omega)
+  _root_.CochainComplex.HomComplex.Cochain.rightShift_v _ a n rfl p q hpq (q + a) (by omega)
 
 /-- The inverse of the target shift of a Hom complex is
 `CochainComplex.HomComplex.Cochain.rightUnshift` in each degree. -/
 lemma homComplexTargetShiftIso_inv_f_apply (K L : CochainComplex C ℤ) (a n : ℤ)
-    (γ : Cochain K (L⟦a⟧) n) :
+    (γ : _root_.CochainComplex.HomComplex.Cochain K (L⟦a⟧) n) :
     AddCommGrpCat.Hom.hom ((homComplexTargetShiftIso K L a).inv.f n) γ =
       γ.rightUnshift (n + a) rfl := rfl
 
 end CochainComplex.HomComplex
 
 end
+end Stacks

@@ -111,13 +111,15 @@ the two directions together are `nonempty_globalBlowupFactorization_iff`, which 
 * [Stacks Project, Tag 041Y](https://stacks.math.columbia.edu/tag/041Y)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 /-- **Being carried isomorphically onto a subfunctor is inherited by base change.**  Let
 
@@ -163,10 +165,11 @@ theorem isIso_fromPreimage_of_le_preimage {𝒞 : Type*} [Category 𝒞] {X V W 
 end CategoryTheory.Subfunctor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Limits of cospans of presheaves on the big fppf site (instance search times out
 without this shortcut). -/
@@ -292,7 +295,7 @@ theorem exists_preimage_closedPointSubspace {Z P : AlgebraicSpaces B S hS} {i : 
   classical
   have hCred : HasEtaleLocalProperty B S hS
       (reducedClosedSubspace B S hS Z.obj Z.property {z} hz).toFunctor
-      (fun T : Scheme.{u} => IsReduced T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) :=
     hasEtaleLocalProperty_isReduced_reducedClosedSubspace B S hS Z.obj Z.property {z} hz
   have hCalg : IsAlgebraicSpace B S hS
       (reducedClosedSubspace B S hS Z.obj Z.property {z} hz).toFunctor :=
@@ -311,21 +314,21 @@ theorem exists_preimage_closedPointSubspace {Z P : AlgebraicSpaces B S hS} {i : 
   obtain ⟨m, hm⟩ := (exists_lift_closedSubspace_iff_pointsMap_range_subset B S hS
     D.space.property hCalg (D.pointSubspace i) (D.isClosedSubspace_pointSubspace i) hCred
     ((reducedClosedSubspace B S hS Z.obj Z.property {z} hz).ι ≫ g.hom)).2 hsub
-  have hlift : (Subfunctor.isPullback_preimage g.hom (D.pointSubspace i)).lift m
+  have hlift : (CategoryTheory.Subfunctor.isPullback_preimage g.hom (D.pointSubspace i)).lift m
         (reducedClosedSubspace B S hS Z.obj Z.property {z} hz).ι hm ≫
       ((D.pointSubspace i).preimage g.hom).ι =
       (reducedClosedSubspace B S hS Z.obj Z.property {z} hz).ι :=
-    (Subfunctor.isPullback_preimage g.hom (D.pointSubspace i)).lift_snd m _ hm
+    (CategoryTheory.Subfunctor.isPullback_preimage g.hom (D.pointSubspace i)).lift_snd m _ hm
   have hle : reducedClosedSubspace B S hS Z.obj Z.property {z} hz ≤
       (D.pointSubspace i).preimage g.hom := by
     have h := Subfunctor.range_comp_le
-      ((Subfunctor.isPullback_preimage g.hom (D.pointSubspace i)).lift m
+      ((CategoryTheory.Subfunctor.isPullback_preimage g.hom (D.pointSubspace i)).lift m
         (reducedClosedSubspace B S hS Z.obj Z.property {z} hz).ι hm)
       ((D.pointSubspace i).preimage g.hom).ι
     rwa [hlift, Subfunctor.range_ι, Subfunctor.range_ι] at h
   have hIso : IsIso ((reducedClosedSubspace B S hS Z.obj Z.property {z} hz).fromPreimage
       p.hom) :=
-    Subfunctor.isIso_fromPreimage_of_le_preimage (AlgebraicSpaces.isPullback_hom B S hS sq)
+    CategoryTheory.Subfunctor.isIso_fromPreimage_of_le_preimage (AlgebraicSpaces.isPullback_hom B S hS sq)
       (D.pointSubspace i) (D.isIso_fromPreimage_pointSubspace i) _ hle
   have hAcl : IsClosedSubspace B S hS
       ((reducedClosedSubspace B S hS Z.obj Z.property {z} hz).preimage p.hom) :=
@@ -518,3 +521,4 @@ end ClosedPointNeighborhoods
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -26,23 +26,25 @@ Tags covered: 04H0.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open MonoidalCategory CartesianMonoidalCategory
+open _root_.CategoryTheory.MonoidalCategory _root_.CategoryTheory.CartesianMonoidalCategory
 
 universe v u
 
-variable {E : Type u} [Category.{v} E]
+variable {E : Type u} [CategoryTheory.Category.{v} E]
 
 /-- A morphism `(Y ⟶ X) ⟶ (Z ⟶ X)` of `E/X` is a morphism `Y ⟶ Z` of `E` over `X`. -/
 def Over.mkHomEquiv {X Y Z : E} (f : Y ⟶ X) (g : Z ⟶ X) :
-    (Over.mk f ⟶ Over.mk g) ≃ { u : Y ⟶ Z // u ≫ g = f } where
-  toFun u := ⟨u.left, Over.w u⟩
-  invFun u := Over.homMk u.val u.property
+    (CategoryTheory.Over.mk f ⟶ CategoryTheory.Over.mk g) ≃ { u : Y ⟶ Z // u ≫ g = f } where
+  toFun u := ⟨u.left, CategoryTheory.Over.w u⟩
+  invFun u := CategoryTheory.Over.homMk u.val u.property
   left_inv _ := rfl
   right_inv _ := rfl
 
-variable [CartesianMonoidalCategory E] {A F G : E}
+variable [CategoryTheory.CartesianMonoidalCategory E] {A F G : E}
 
 /-- A morphism `w : F ⊗ A ⟶ G ⊗ A` of `E/A` is right inverse to `φ|_A = φ ▷ A` exactly when its
 first component `w ≫ fst G A` is a morphism `F ⊗ A ⟶ G` over `F`. -/
@@ -50,9 +52,9 @@ lemma comp_whiskerRight_eq_id_iff (φ : G ⟶ F) (w : F ⊗ A ⟶ G ⊗ A)
     (hw : w ≫ snd G A = snd F A) :
     w ≫ φ ▷ A = 𝟙 (F ⊗ A) ↔ (w ≫ fst G A) ≫ φ = fst F A := by
   refine ⟨fun h => ?_, fun h => hom_ext _ _ ?_ ?_⟩
-  · rw [Category.assoc, ← whiskerRight_fst φ A, reassoc_of% h]
-  · rw [Category.assoc, whiskerRight_fst, Category.id_comp, ← Category.assoc, h]
-  · rw [Category.assoc, whiskerRight_snd, Category.id_comp, hw]
+  · rw [CategoryTheory.Category.assoc, ← whiskerRight_fst φ A, reassoc_of% h]
+  · rw [CategoryTheory.Category.assoc, whiskerRight_fst, CategoryTheory.Category.id_comp, ← CategoryTheory.Category.assoc, h]
+  · rw [CategoryTheory.Category.assoc, whiskerRight_snd, CategoryTheory.Category.id_comp, hw]
 
 /-- A morphism `w : F ⊗ A ⟶ G ⊗ A` of `E/A` is determined by its first component. -/
 lemma eq_lift_comp_fst (w : F ⊗ A ⟶ G ⊗ A) (hw : w ≫ snd G A = snd F A) :
@@ -62,14 +64,14 @@ lemma eq_lift_comp_fst (w : F ⊗ A ⟶ G ⊗ A) (hw : w ≫ snd G A = snd F A) 
 morphisms `a : F ⊗ A ⟶ G` with `a ≫ φ = fst F A`, the bijection sending a right inverse to its
 first component. -/
 def toOverRightInverseEquiv (φ : G ⟶ F) (A : E) :
-    { α : (toOver A).obj F ⟶ (toOver A).obj G // α ≫ (toOver A).map φ = 𝟙 _ } ≃
+    { α : (CategoryTheory.toOver A).obj F ⟶ (CategoryTheory.toOver A).obj G // α ≫ (CategoryTheory.toOver A).map φ = 𝟙 _ } ≃
       { a : F ⊗ A ⟶ G // a ≫ φ = fst F A } where
   toFun α := ⟨α.val.left ≫ fst G A,
-    (comp_whiskerRight_eq_id_iff φ _ (Over.w α.val)).1 (congrArg Over.Hom.left α.property)⟩
-  invFun a := ⟨Over.homMk (lift a.val (snd F A)) (lift_snd _ _),
-    Over.OverMorphism.ext
+    (comp_whiskerRight_eq_id_iff φ _ (CategoryTheory.Over.w α.val)).1 (congrArg CategoryTheory.Over.Hom.left α.property)⟩
+  invFun a := ⟨CategoryTheory.Over.homMk (lift a.val (snd F A)) (lift_snd _ _),
+    CategoryTheory.Over.OverMorphism.ext
       ((comp_whiskerRight_eq_id_iff φ _ (lift_snd _ _)).2 (by rw [lift_fst]; exact a.property))⟩
-  left_inv α := Subtype.ext (Over.OverMorphism.ext (eq_lift_comp_fst _ (Over.w α.val)).symm)
+  left_inv α := Subtype.ext (CategoryTheory.Over.OverMorphism.ext (eq_lift_comp_fst _ (CategoryTheory.Over.w α.val)).symm)
   right_inv _ := Subtype.ext (lift_fst _ _)
 
 /-- **Stacks 04H0.** Let `E` be a topos, `F` an object of `E` and `j_{F,*} = p` a pushforward
@@ -90,16 +92,17 @@ individual section sets) being left implicit; and `F|_A` is read in the slice `E
 Stacks reads it in `Sh(C/U)` via the equivalence `Sh(C/U) ≃ Sh(C)/h_U^#` of Stacks 00Y1, which
 is not yet available. -/
 @[stacks 04H0]
-def homPushforwardEquivRightInverse [BraidedCategory E] {p : Over F ⥤ E} (adj : toOver F ⊣ p)
+def homPushforwardEquivRightInverse [CategoryTheory.BraidedCategory E] {p : CategoryTheory.Over F ⥤ E} (adj : CategoryTheory.toOver F ⊣ p)
     (φ : G ⟶ F) (A : E) :
-    (A ⟶ p.obj (Over.mk φ)) ≃
-      { α : (toOver A).obj F ⟶ (toOver A).obj G // α ≫ (toOver A).map φ = 𝟙 _ } :=
-  ((adj.homEquiv A (Over.mk φ)).symm.trans (Over.mkHomEquiv (snd A F) φ)).trans
+    (A ⟶ p.obj (CategoryTheory.Over.mk φ)) ≃
+      { α : (CategoryTheory.toOver A).obj F ⟶ (CategoryTheory.toOver A).obj G // α ≫ (CategoryTheory.toOver A).map φ = 𝟙 _ } :=
+  ((adj.homEquiv A (CategoryTheory.Over.mk φ)).symm.trans (Over.mkHomEquiv (snd A F) φ)).trans
     (((toOverRightInverseEquiv φ A).trans
-      (Equiv.subtypeEquiv (Iso.homCongr (β_ F A) (Iso.refl G)) fun a => by
-        simp only [Iso.homCongr, Equiv.coe_fn_mk, Iso.refl_hom, Category.comp_id, Category.assoc]
+      (Equiv.subtypeEquiv (CategoryTheory.Iso.homCongr (β_ F A) (CategoryTheory.Iso.refl G)) fun a => by
+        simp only [CategoryTheory.Iso.homCongr, Equiv.coe_fn_mk, CategoryTheory.Iso.refl_hom, CategoryTheory.Category.comp_id, CategoryTheory.Category.assoc]
         refine ⟨fun h => by rw [h]; simp, fun h => ?_⟩
-        rw [← cancel_epi (β_ F A).inv]
+        rw [← CategoryTheory.cancel_epi (β_ F A).inv]
         simpa using h)).symm)
 
 end CategoryTheory
+end Stacks

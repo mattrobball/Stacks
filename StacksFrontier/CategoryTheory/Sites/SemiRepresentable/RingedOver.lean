@@ -105,17 +105,19 @@ inverse image of sheaves of modules needs `C / K` to be essentially small there.
 * [Stacks Project, Tag 04JC](https://stacks.math.columbia.edu/tag/04JC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.SemiRepresentable
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.SemiRepresentable
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe w v u
 
 attribute [local instance] componentwiseTopology_hasSheafCompose_forget₂
-  GrothendieckTopology.hasSheafify_addCommGrpCat
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
   AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
 
 /-- The semi-representable object of `C` underlying a semi-representable object over `Y`: its
@@ -466,3 +468,4 @@ add_to_stacks 0D9V "part (1): the ringed site (C / K, O_K)"
 
 add_to_stacks 0D9V "part (2): the decomposition of Mod(O_K) into componentwise modules"
   AlgebraicGeometry.RingedSite.moduleSheavesProductEquivalence
+end Stacks

@@ -69,9 +69,11 @@ morphism out of a solution is determined by its charts.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -79,7 +81,7 @@ universe u
 family of morphisms between their local schemes. -/
 public structure CompatibleRelativeGluingData where
   /-- The base scheme. -/
-  base : Scheme.{u}
+  base : AlgebraicGeometry.Scheme.{u}
   /-- The locally directed open cover of the base. -/
   cover : base.OpenCover
   /-- The category structure recording inclusions among members of the cover. -/
@@ -129,8 +131,9 @@ section Basis
 open TopologicalSpace
 
 namespace Scheme.BasisGluingData
+open scoped _root_.AlgebraicGeometry.Scheme
 
-variable {S : Scheme.{u}} {B : Set S.Opens}
+variable {S : AlgebraicGeometry.Scheme.{u}} {B : Set S.Opens}
 
 /-- *Functoriality for the data of Lemma 01LH (first paragraph of Tag 01LK).* Let `S` be a scheme
 and `B` a basis for its topology, and let `D` and `D'` be gluing data over `B` as in Tag 01LH,
@@ -143,7 +146,7 @@ restricts back to the `h U`, and `k` is the only such morphism.
 Both paragraphs of Tag 01LK together are
 `Stacks.AlgebraicGeometry.RelativeSheafGluing.existsUnique_glueHom_and_pullbackHom_basis`. -/
 public theorem existsUnique_hom_of_compatible (hB : Opens.IsBasis B) (D D' : BasisGluingData S B)
-    {X Y : Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S}
+    {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S}
     {i : ∀ U : B, D.obj U ⟶ X} {j : ∀ U : B, D'.obj U ⟶ Y}
     (hi : ∀ U : B, IsPullback (D.proj U) (i U) U.val.ι f)
     (hj : ∀ U : B, IsPullback (D'.proj U) (j U) U.val.ι g)
@@ -176,3 +179,4 @@ end Scheme.BasisGluingData
 end Basis
 
 end AlgebraicGeometry
+end Stacks

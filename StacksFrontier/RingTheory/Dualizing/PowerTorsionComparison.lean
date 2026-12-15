@@ -42,7 +42,8 @@ first.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -145,3 +146,4 @@ lemma isIso_localCohomologyAdjunction_counit
 end Comparison
 
 end Dualizing
+end Stacks

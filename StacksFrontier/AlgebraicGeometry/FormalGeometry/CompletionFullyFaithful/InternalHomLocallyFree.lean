@@ -120,7 +120,7 @@ public def freeIsoOverOfLE {U V : X.Opens} (f : V ⟶ U) (M : X.Modules) {I : Ty
 some open neighbourhood of any given point: read off a member of a local free presentation
 through that point. -/
 public theorem exists_iso_free_over_of_isFiniteLocallyFree (M : X.Modules)
-    (hM : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M) (x : X) :
+    (hM : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M) (x : X) :
     ∃ (U : X.Opens) (_ : x ∈ U) (I : Type u) (_ : Finite I),
       Nonempty (SheafOfModules.free (R := X.ringCatSheaf.over U) I ≅ M.over U) := by
   obtain ⟨q, hq, hqf⟩ := hM.exists_isFiniteLocallyFreeData
@@ -152,7 +152,7 @@ public theorem nonempty_freeIsoInternalHomOver (U : X.Opens) (G F : X.Modules) {
       (schemeRingedSite X) U G F ≪≫
     ((sheafInternalHomFunctor ((Opens.grothendieckTopology ↥X).over U) (X.sheaf.over U)
         (F.over U)).mapIso eG).unop ≪≫
-    freeSheafInternalHomIso (X.sheaf.over U) (F.over U) I ≪≫ h).symm⟩
+    AlgebraicGeometry.InternalHomLocalKernel.freeSheafInternalHomIso (X.sheaf.over U) (F.over U) I ≪≫ h).symm⟩
 
 /-! ### The global statement -/
 
@@ -164,10 +164,10 @@ public theorem isFiniteLocallyFree_scheme_internalHomCoherent {X : Scheme.{u}}
     (hG : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree G.obj)
     (hF : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree F.obj) :
     AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree (internalHomCoherent X G F).obj :=
-  (Scheme.Modules.isFiniteLocallyFree_iff _).2
+  (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff _).2
     (Stacks.AlgebraicGeometry.SheafHomLocallyFree.isFiniteLocallyFree_internalHomCoherent G F
-      ((Scheme.Modules.isFiniteLocallyFree_iff _).1 hG)
-      ((Scheme.Modules.isFiniteLocallyFree_iff _).1 hF))
+      ((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff _).1 hG)
+      ((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff _).1 hF))
 
 end Stacks.Algebraization
 

@@ -42,9 +42,10 @@ universe throughout, which is where both models live.
 * [Stacks Project, Tag 091V](https://stacks.math.columbia.edu/tag/091V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open CochainComplex.DerivedTensor Stacks.LocalCohomology Stacks.LocalCohomology.CechFormula
 
 attribute [local instance] HasDerivedCategory.standard
@@ -92,7 +93,7 @@ theorem exists_iso_of_bijective_precomp {C : Type*} [Category C] {X Y : C} (a b 
 theorem exists_kFlat_representative {A : Type u} [CommRing A]
     (X : DerivedCategory (ModuleCat.{u} A)) :
     ∃ K : CochainComplex (ModuleCat.{u} A) ℤ,
-      K.KFlat ∧ Nonempty (DerivedCategory.Q.obj K ≅ X) := by
+      (Stacks.CochainComplex.KFlat K) ∧ Nonempty (DerivedCategory.Q.obj K ≅ X) := by
   obtain ⟨K, p, hK, -, hp, -⟩ :=
     CochainComplex.KFlat.exists_kFlat_resolution (DerivedCategory.Q.objPreimage X)
   exact ⟨K, hK, ⟨asIso (DerivedCategory.Q.map p) ≪≫ DerivedCategory.Q.objObjPreimageIso X⟩⟩
@@ -102,7 +103,7 @@ the canonical derived tensor product inverts it on an object exactly when the te
 underlying the tensor–Hom adjunction does: both are computed by the total tensor product of
 K-flat representatives. -/
 theorem isIso_tensor_map_app_iff {A : Type u} [CommRing A] (T : DerivedTensorProduct A)
-    {L M : CochainComplex (ModuleCat.{u} A) ℤ} (a : L ⟶ M) (hL : L.KFlat) (hM : M.KFlat)
+    {L M : CochainComplex (ModuleCat.{u} A) ℤ} (a : L ⟶ M) (hL : (Stacks.CochainComplex.KFlat L)) (hM : (Stacks.CochainComplex.KFlat M))
     (X : DerivedCategory (ModuleCat.{u} A)) :
     IsIso ((T.tensor.map (DerivedCategory.Q.map a)).app X) ↔
       IsIso ((StacksDraft.DerivedHom.derivedHomAdjunction (R := A)).tensor.map
@@ -140,7 +141,7 @@ private def extendedCechComplexULiftIso (f : Fin r → A) :
   let e : ModuleCat.of A (ULift.{u} A) ≅ 𝟙_ (ModuleCat.{u} A) := ULift.moduleEquiv.toModuleIso
   let t : tensorLeft (ModuleCat.of A (ULift.{u} A)) ≅ 𝟭 (ModuleCat.{u} A) :=
     (curriedTensor _).mapIso e ≪≫ leftUnitorNatIso _
-  let eC : Cech.cechComplex f (ULift.{u} A) ≅ Cech.cechComplex f A :=
+  let eC : Root.Cech.cechComplex f (ULift.{u} A) ≅ Root.Cech.cechComplex f A :=
     CechCompletion.cechTensorIso f (ModuleCat.of A (ULift.{u} A)) ≪≫
       (NatIso.mapHomologicalComplex t (ComplexShape.up ℕ)).app _ ≪≫
         (Functor.mapHomologicalComplexIdIso _ _).app _
@@ -228,10 +229,10 @@ private theorem isIso_tensor_cechAugmentation_of_powerTorsion (I : Ideal A) (hI 
   let a := extendedCechAugmentation f (regularModule.{u, u} A)
   let b := CechCompletion.cechAugmentation f (ModuleCat.of A A)
   have hflat : Module.Flat A (ULift.{u} A) := Module.Flat.of_linearEquiv ULift.moduleEquiv
-  have hL : (extendedCechComplex f (regularModule.{u, u} A)).KFlat :=
+  have hL : (Stacks.CochainComplex.KFlat (extendedCechComplex f (regularModule.{u, u} A))) :=
     cechRegular_isKFlat.{u, u} f
-  have hM : ((CochainComplex.singleFunctor (ModuleCat.{u} A) 0).obj
-      (ModuleCat.of A (ULift.{u} A))).KFlat :=
+  have hM : (Stacks.CochainComplex.KFlat ((CochainComplex.singleFunctor (ModuleCat.{u} A) 0).obj
+      (ModuleCat.of A (ULift.{u} A)))) :=
     single_isKFlat.{u, u} (ModuleCat.of A (ULift.{u} A)) 0
   have ha : IsIso ((T.tensor.map (Q.map a)).app X) :=
     isIso_tensor_map_extendedCechAugmentation_app A f X
@@ -354,3 +355,4 @@ end Reflection
 end Dualizing
 
 end
+end Stacks

@@ -175,7 +175,7 @@ theorem derivedSheafHomTensorEquiv_dinaturality
     ((derivedTensor Rc).obj A).map v ≫ derivedSheafHomTensorEquiv Rc A B M y =
       derivedSheafHomTensorEquiv Rc A B' M (y ≫ ((derivedSheafHom Rc).map v.op).app M) := by
   rw [derivedSheafHomTensorEquiv_eq Rc A B M, derivedSheafHomTensorEquiv_eq Rc A B' M,
-    RingedSite.derivedCurryHomEquiv_dinaturality (ringedSite Rc) A M v y]
+    AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_dinaturality (ringedSite Rc) A M v y]
 
 /-- **Contracting the right-hand tensor factor against the application morphism is a transpose
 too.**  For `v : B' ⟶ B`,
@@ -299,36 +299,36 @@ theorem derivedSheafHomComposition_structureSheafMiddle_whiskerRight_comp_counit
     (L M : DerivedCategory (StructureSheafModules Rc))
     (htr : derivedSheafHomTensorEquiv Rc
           (((derivedTensor Rc).obj (((derivedSheafHom Rc).obj
-              (op (RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj M)).obj
+              (op (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj M)).obj
             (((derivedSheafHom Rc).obj (op L)).obj
-              (RingedSite.derivedStructureSheaf (ringedSite Rc)))) L M
+              (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)))) L M
           (derivedSheafHomComposition Rc L
-            (RingedSite.derivedStructureSheaf (ringedSite Rc)) M) =
+            (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) M) =
         (α_ (((derivedSheafHom Rc).obj
-              (op (RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj M)
+              (op (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj M)
             (((derivedSheafHom Rc).obj (op L)).obj
-              (RingedSite.derivedStructureSheaf (ringedSite Rc))) L).hom ≫
+              (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))) L).hom ≫
           derivedSheafHomTensorEquiv Rc
             (((derivedSheafHom Rc).obj
-              (op (RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj M)
+              (op (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj M)
             (((derivedTensor Rc).obj (((derivedSheafHom Rc).obj (op L)).obj
-              (RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj L) M
+              (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj L) M
             (((derivedSheafHom Rc).map
               (derivedSheafHomCounit Rc L
-                (RingedSite.derivedStructureSheaf (ringedSite Rc))).op).app M)) :
+                (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))).op).app M)) :
     derivedSheafHomComposition Rc L
-          (RingedSite.derivedStructureSheaf (ringedSite Rc)) M ▷ L ≫
+          (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) M ▷ L ≫
         derivedSheafHomCounit Rc L M =
       (α_ (((derivedSheafHom Rc).obj
-            (op (RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj M)
+            (op (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj M)
           (derivedDual Rc L) L).hom ≫
         (((derivedSheafHom Rc).obj
-            (op (RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj M ◁
-          derivedSheafHomCounit Rc L (RingedSite.derivedStructureSheaf (ringedSite Rc))) ≫
+            (op (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj M ◁
+          derivedSheafHomCounit Rc L (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))) ≫
           derivedSheafHomCounit Rc
-            (RingedSite.derivedStructureSheaf (ringedSite Rc)) M :=
+            (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) M :=
   derivedSheafHomComposition_whiskerRight_comp_derivedSheafHomCounit_of_transpose Rc L
-    (RingedSite.derivedStructureSheaf (ringedSite Rc)) M htr
+    (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) M htr
 
 end Monoidal
 

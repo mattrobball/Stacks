@@ -56,12 +56,12 @@ theorem exists_linearEquiv_pi_stalk_of_pushforward_iso (J : X.IdealSheafData) {t
     (hN : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree N)
     (e : (Scheme.Modules.pushforward (J ^ t).subschemeι).obj N ≅ E) (y : X) :
     ∃ r : ℕ, Nonempty ((modulesStalkFunctor X y).obj E ≃ₗ[X.presheaf.stalk y]
-      (Fin r → (X.presheaf.stalk y ⧸ IdealSheafData.stalk J y ^ t))) := by
+      (Fin r → (X.presheaf.stalk y ⧸ AlgebraicGeometry.IdealSheafData.stalk J y ^ t))) := by
   classical
   by_cases hy : y ∈ J.support
   · have hind : Topology.IsInducing (ConcreteCategory.hom ((J ^ t).subschemeι).base) :=
       (IsClosedImmersion.isClosedEmbedding ((J ^ t).subschemeι)).isInducing
-    let z : (J ^ t).subscheme := idealPowSubschemePoint J ht y hy
+    let z : (J ^ t).subscheme := AlgebraicGeometry.idealPowSubschemePoint J ht y hy
     let _ : Module (X.presheaf.stalk y) (N.presheaf.stalk z) :=
       Module.compHom _ (((J ^ t).subschemeι).stalkMap z).hom
     have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} N :=
@@ -69,21 +69,21 @@ theorem exists_linearEquiv_pi_stalk_of_pushforward_iso (J : X.IdealSheafData) {t
     obtain ⟨hfree, hfin⟩ := Stacks.StalkFreeBridge.freeAndFinite_stalk_of_isFiniteLocallyFree N z
     obtain ⟨r, ⟨b⟩⟩ := @Stacks.FreeStalkQuotient.exists_linearEquiv_pi
       ((J ^ t).subscheme.presheaf.stalk z) _ (N.presheaf.stalk z) _ inferInstance hfree hfin
-    let eRing : (X.presheaf.stalk y ⧸ IdealSheafData.stalk J y ^ t) ≃+*
+    let eRing : (X.presheaf.stalk y ⧸ AlgebraicGeometry.IdealSheafData.stalk J y ^ t) ≃+*
         ((J ^ t).subscheme.presheaf.stalk z) :=
-      (Ideal.quotEquivOfEq (IdealSheafData.stalk_pow J t y).symm).trans
-        (IdealSheafData.subschemeStalkQuotEquiv (J ^ t) z)
+      (Ideal.quotEquivOfEq (AlgebraicGeometry.IdealSheafData.stalk_pow J t y).symm).trans
+        (AlgebraicGeometry.IdealSheafData.subschemeStalkQuotEquiv (J ^ t) z)
     have heR : ∀ a : X.presheaf.stalk y,
-        eRing (Ideal.Quotient.mk (IdealSheafData.stalk J y ^ t) a) =
+        eRing (Ideal.Quotient.mk (AlgebraicGeometry.IdealSheafData.stalk J y ^ t) a) =
           ((J ^ t).subschemeι).stalkMap z a := fun a =>
-      IdealSheafData.subschemeStalkQuotEquiv_mk (J ^ t) z a
+      AlgebraicGeometry.IdealSheafData.subschemeStalkQuotEquiv_mk (J ^ t) z a
     let f₀ : ((Scheme.Modules.pushforward ((J ^ t).subschemeι)).obj N).presheaf.stalk y
         ≃ₗ[X.presheaf.stalk y] N.presheaf.stalk z :=
       stalkPushforwardModuleLinearEquiv ((J ^ t).subschemeι) N z hind
     let f₁ : (modulesStalkFunctor X y).obj E ≃ₗ[X.presheaf.stalk y] N.presheaf.stalk z :=
       ((modulesStalkFunctor X y).mapIso e).toLinearEquiv.symm.trans f₀
     let f₂ : N.presheaf.stalk z ≃+
-        (Fin r → (X.presheaf.stalk y ⧸ IdealSheafData.stalk J y ^ t)) :=
+        (Fin r → (X.presheaf.stalk y ⧸ AlgebraicGeometry.IdealSheafData.stalk J y ^ t)) :=
       b.toAddEquiv.trans (AddEquiv.piCongrRight fun _ => eRing.symm.toAddEquiv)
     refine ⟨r, ⟨{ (f₁.toAddEquiv.trans f₂) with map_smul' := ?_ }⟩⟩
     intro c m
@@ -94,16 +94,16 @@ theorem exists_linearEquiv_pi_stalk_of_pushforward_iso (J : X.IdealSheafData) {t
     rw [b.map_smul, Pi.smul_apply, smul_eq_mul, map_mul, ← heR, RingEquiv.symm_apply_apply,
       Algebra.smul_def]
     rfl
-  · have htop : IdealSheafData.stalk J y ^ t = ⊤ := by
+  · have htop : AlgebraicGeometry.IdealSheafData.stalk J y ^ t = ⊤ := by
       rw [(Stacks.Divisors.stalk_eq_top_iff_notMem_support J y).mpr hy, Ideal.top_pow]
-    have : Subsingleton (X.presheaf.stalk y ⧸ IdealSheafData.stalk J y ^ t) :=
+    have : Subsingleton (X.presheaf.stalk y ⧸ AlgebraicGeometry.IdealSheafData.stalk J y ^ t) :=
       Ideal.Quotient.subsingleton_iff.mpr htop
     have hrange : y ∉ Set.range (ConcreteCategory.hom ((J ^ t).subschemeι).base) := by
       rw [Scheme.IdealSheafData.range_subschemeι, Scheme.IdealSheafData.support_pow J t ht]
       exact hy
     have : Subsingleton ((modulesStalkFunctor X y).obj
         ((Scheme.Modules.pushforward (J ^ t).subschemeι).obj N)) :=
-      subsingleton_stalk_pushforward_of_notMemRange' ((J ^ t).subschemeι) N y hrange
+      AlgebraicGeometry.subsingleton_stalk_pushforward_of_notMemRange' ((J ^ t).subschemeι) N y hrange
     have : Subsingleton ((modulesStalkFunctor X y).obj E) :=
       ((modulesStalkFunctor X y).mapIso e).toLinearEquiv.symm.toEquiv.subsingleton
     exact ⟨0, ⟨LinearEquiv.ofSubsingleton _ _⟩⟩

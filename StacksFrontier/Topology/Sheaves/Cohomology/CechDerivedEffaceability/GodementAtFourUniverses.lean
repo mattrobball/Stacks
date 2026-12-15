@@ -358,14 +358,14 @@ theorem godOver_smul_apply {m : ℕ} (x : Fin m → ι) (r : R.obj (op U))
 Godement presheaf of `M`. -/
 def cechCoeff {q : ℕ} (c : (godComplex.{u, r, s, w} R U obj le M).X q) (x : Fin (q + 1) → ι)
     {W : Opens X} (h : W ≤ cechOpen U obj le x) : M.obj (op W) :=
-  π (fam U obj le) (godOver.{u, r, max s w} R U M) q x c ⟨W, h⟩
+  CategoryTheory.CechComplex.π (fam U obj le) (godOver.{u, r, max s w} R U M) q x c ⟨W, h⟩
 
 /-- Sections of Čech cochains are additive. -/
 theorem cechCoeff_add {q : ℕ} (c c' : (godComplex.{u, r, s, w} R U obj le M).X q)
     (x : Fin (q + 1) → ι) {W : Opens X} (h : W ≤ cechOpen U obj le x) :
     cechCoeff R U obj le M (c + c') x h =
       cechCoeff R U obj le M c x h + cechCoeff R U obj le M c' x h :=
-  congrFun (map_add (π (fam U obj le) (godOver.{u, r, max s w} R U M) q x).hom c c') ⟨W, h⟩
+  congrFun (map_add (CategoryTheory.CechComplex.π (fam U obj le) (godOver.{u, r, max s w} R U M) q x).hom c c') ⟨W, h⟩
 
 /-- Sections of Čech cochains are semilinear: a scalar from `R(U)` acts on the section over `W`
 through its restriction to `W`. -/
@@ -374,14 +374,14 @@ theorem cechCoeff_smul {q : ℕ} (r : R.obj (op U))
     (x : Fin (q + 1) → ι) {W : Opens X} (h : W ≤ cechOpen U obj le x) :
     cechCoeff R U obj le M (r • c) x h =
       resRing R (h.trans (cechOpen_le_U U obj le x)) r • cechCoeff R U obj le M c x h :=
-  (congrFun (map_smul (π (fam U obj le) (godOver.{u, r, max s w} R U M) q x).hom r c) ⟨W, h⟩).trans
+  (congrFun (map_smul (CategoryTheory.CechComplex.π (fam U obj le) (godOver.{u, r, max s w} R U M) q x).hom r c) ⟨W, h⟩).trans
     (godOver_smul_apply R U obj le M x r _ ⟨W, h⟩)
 
 /-- Sections of Čech cochains commute with integer scalars. -/
 theorem cechCoeff_zsmul {q : ℕ} (n : ℤ) (c : (godComplex.{u, r, s, w} R U obj le M).X q)
     (x : Fin (q + 1) → ι) {W : Opens X} (h : W ≤ cechOpen U obj le x) :
     cechCoeff R U obj le M (n • c) x h = n • cechCoeff R U obj le M c x h :=
-  congrFun (map_zsmul (π (fam U obj le) (godOver.{u, r, max s w} R U M) q x).hom n c) ⟨W, h⟩
+  congrFun (map_zsmul (CategoryTheory.CechComplex.π (fam U obj le) (godOver.{u, r, max s w} R U M) q x).hom n c) ⟨W, h⟩
 
 /-- Sections of Čech cochains commute with finite sums. -/
 theorem cechCoeff_sum {q : ℕ} {κ : Type*} (s : Finset κ)
@@ -389,7 +389,7 @@ theorem cechCoeff_sum {q : ℕ} {κ : Type*} (s : Finset κ)
     {W : Opens X} (h : W ≤ cechOpen U obj le x) :
     cechCoeff R U obj le M (∑ i ∈ s, c i) x h =
       ∑ i ∈ s, cechCoeff R U obj le M (c i) x h := by
-  exact (congrFun (map_sum (π (fam U obj le) (godOver.{u, r, max s w} R U M) q x).hom c s)
+  exact (congrFun (map_sum (CategoryTheory.CechComplex.π (fam U obj le) (godOver.{u, r, max s w} R U M) q x).hom c s)
     ⟨W, h⟩).trans (Finset.sum_apply _ _ _)
 
 /-- Two morphisms into the degree-`q` Čech cochains of the Godement presheaf agree as soon as

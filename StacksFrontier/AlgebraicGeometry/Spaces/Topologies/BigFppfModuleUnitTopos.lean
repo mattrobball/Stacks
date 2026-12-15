@@ -29,13 +29,15 @@ adjunction `a_X^* ⊣ a_{X,*}` of the morphism of ringed topoi.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S) (X : T.Spaces)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S) (X : T.Spaces)
 
 /-- The morphism of ringed topoi `a_X` is the morphism of ringed topoi of the morphism of ringed
 sites `a_X`. -/
@@ -53,7 +55,7 @@ theorem isIso_fppfToSpacesEtaleRingedHom_unit_app_iff_bigFppfModuleUnitTopos
     IsIso ((fppfToSpacesEtaleRingedHom T X).pullbackAdjPushforwardModules.unit.app F) ↔
       IsIso ((fppfToSpacesEtaleRingedSiteHom T
         X).toRingedToposSiteHom.pullbackPushforwardAdjunctionTopos.unit.app F) :=
-  Adjunction.isIso_unit_app_iff_of_iso_right _ _
+  CategoryTheory.Adjunction.isIso_unit_app_iff_of_iso_right _ _
     (fppfToSpacesEtaleRingedSiteHom T X).pushforwardToposIso F
 
 variable {T X} in
@@ -63,9 +65,10 @@ theorem isIso_fppfToSpacesEtaleRingedHom_unit_app_bigFppfModuleUnitTopos
     (F : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O))
-    [F.IsQuasicoherentOnSite] :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] :
     IsIso ((fppfToSpacesEtaleRingedHom T X).pullbackAdjPushforwardModules.unit.app F) :=
   (isIso_fppfToSpacesEtaleRingedHom_unit_app_iff_bigFppfModuleUnitTopos F).mpr
     (isIso_unit_app_of_isQuasicoherentOnSite F)
 
 end AlgebraicGeometry.BigFppfSpaceSite
+end Stacks

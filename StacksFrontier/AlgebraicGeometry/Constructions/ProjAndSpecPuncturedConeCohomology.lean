@@ -83,8 +83,8 @@ attribute sits.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -174,19 +174,19 @@ the truncation algebra, with nothing assumed. -/
 def derivedPushforwardPuncturedConeIso [CompactSpace (AlgebraicGeometry.Proj 𝒜)]
     (F : (AlgebraicGeometry.Proj 𝒜).Modules) [F.IsQuasicoherent]
     (hcone : (Scheme.Modules.pushforward (puncturedConeProj c)).obj
-        (puncturedConePullback c F) ≅ ∐ fun m : ℤ => twistSheafOfModules 𝒜 F m) :
+        (puncturedConePullback c F) ≅ ∐ fun m : ℤ => ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F m) :
     (derivedPushforward (puncturedConeProj c ≫ AlgebraicGeometry.Proj.toSpecZero 𝒜)).obj
         ((DerivedCategory.singleFunctor _ 0).obj (puncturedConePullback c F)) ≅
       ∐ fun m : ℤ => (derivedPushforward (AlgebraicGeometry.Proj.toSpecZero 𝒜)).obj
-        ((DerivedCategory.singleFunctor _ 0).obj (twistSheafOfModules 𝒜 F m)) :=
+        ((DerivedCategory.singleFunctor _ 0).obj (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F m)) :=
   have : IsAffineHom (puncturedConeProj c) := isAffineHom_pi_restrict c
   have : PreservesColimitsOfShape (Discrete ℤ)
       (DerivedCategory.singleFunctor (AlgebraicGeometry.Proj 𝒜).Modules 0) :=
     Stacks.Duality.DerivedPushforward.preservesColimitsOfShape_discrete_int_singleFunctor _ 0
   have : IsIso (sigmaComparison
       (DerivedCategory.singleFunctor (AlgebraicGeometry.Proj 𝒜).Modules 0)
-      (fun m : ℤ => twistSheafOfModules 𝒜 F m)) :=
-    isIso_sigmaComparison_of_preservesColimit _ _ inferInstance
+      (fun m : ℤ => ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F m)) :=
+    CategoryTheory.Limits.isIso_sigmaComparison_of_preservesColimit _ _ inferInstance
   ((derivedPushforwardCompIso (puncturedConeProj c)
       (AlgebraicGeometry.Proj.toSpecZero 𝒜)).app _).symm ≪≫
     (derivedPushforward (AlgebraicGeometry.Proj.toSpecZero 𝒜)).mapIso
@@ -195,9 +195,9 @@ def derivedPushforwardPuncturedConeIso [CompactSpace (AlgebraicGeometry.Proj �
         (DerivedCategory.singleFunctor _ 0).mapIso hcone ≪≫
         (asIso (sigmaComparison
           (DerivedCategory.singleFunctor (AlgebraicGeometry.Proj 𝒜).Modules 0)
-          (fun m : ℤ => twistSheafOfModules 𝒜 F m))).symm) ≪≫
+          (fun m : ℤ => ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F m))).symm) ≪≫
     (Stacks.Duality.DerivedPushforward.sigmaIntSingleFunctorIso
-      (AlgebraicGeometry.Proj.toSpecZero 𝒜) 0 (fun m : ℤ => twistSheafOfModules 𝒜 F m)).symm
+      (AlgebraicGeometry.Proj.toSpecZero 𝒜) 0 (fun m : ℤ => ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F m)).symm
 
 end Stacks.AlgebraicGeometry.ProjAndSpec
 

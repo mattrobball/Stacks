@@ -37,7 +37,7 @@ Likewise for `f` flat and proper, `ω_X^• ≅ a(ω_Y^•) ≅ Lf^* ω_Y^• �
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -49,7 +49,7 @@ namespace Stacks.Duality
 
 namespace NormalizedOnOpens
 
-variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → CompactificationOf (Over.mk f))
+variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → AlgebraicGeometry.CompactificationOf (Over.mk f))
   {X Y S : Scheme.{u}} {f : X ⟶ Y} {q : Y ⟶ S} {p : X ⟶ S} (hpe : f ≫ q = p)
   {hp : IsFiniteTypeOverNoetherian p} {hq : IsFiniteTypeOverNoetherian q}
   {ωS : quasiCoherentDerivedCategoryPlusOfModel S}
@@ -64,8 +64,8 @@ theorem nonempty_iso_pullback_tensor_shift_ofCompactifications
     (𝒦X : NormalizedOnOpens (UpperShriek.ofCompactifications c) hp ωS)
     (𝒦Y : NormalizedOnOpens (UpperShriek.ofCompactifications c) hq ωS)
     (hCM : haveI := hf.target_noetherian
-      (ftsHomOf f hf.separatedFiniteType (isSeparatedFiniteType_id Y)
-        (Category.comp_id f)).left.IsCohenMacaulay (isLocallyNoetherian_fiber_left _))
+      (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay (ftsHomOf f hf.separatedFiniteType (isSeparatedFiniteType_id Y)
+        (Category.comp_id f)).left) (isLocallyNoetherian_fiber_left _))
     (d : ℕ) (hd : ∀ x : X, topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) =
       (d : WithBot ℕ∞)) :
     haveI := hf.target_noetherian
@@ -89,8 +89,8 @@ theorem exists_homology_iso_pullback_tensor_ofCompactifications
     (𝒦X : NormalizedOnOpens (UpperShriek.ofCompactifications c) hp ωS)
     (𝒦Y : NormalizedOnOpens (UpperShriek.ofCompactifications c) hq ωS)
     (hCM : haveI := hf.target_noetherian
-      (ftsHomOf f hf.separatedFiniteType (isSeparatedFiniteType_id Y)
-        (Category.comp_id f)).left.IsCohenMacaulay (isLocallyNoetherian_fiber_left _))
+      (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay (ftsHomOf f hf.separatedFiniteType (isSeparatedFiniteType_id Y)
+        (Category.comp_id f)).left) (isLocallyNoetherian_fiber_left _))
     (d : ℕ) (hd : ∀ x : X, topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) =
       (d : WithBot ℕ∞))
     [ConnectedSpace Y] (hY : AlgebraicGeometry.IsCohenMacaulay Y) :
@@ -140,7 +140,7 @@ theorem nonempty_iso_pullback_tensor_of_flat
     (ftsHomOf f hf.separatedFiniteType (isSeparatedFiniteType_id Y) (Category.comp_id f))
   have : Flat (ftsHomOf f hf.separatedFiniteType (isSeparatedFiniteType_id Y)
     (Category.comp_id f)).left := inferInstanceAs (Flat f)
-  have : Perfect (ftsHomOf f hf.separatedFiniteType (isSeparatedFiniteType_id Y)
+  have : AlgebraicGeometry.Perfect (ftsHomOf f hf.separatedFiniteType (isSeparatedFiniteType_id Y)
     (Category.comp_id f)).left := inferInstance
   obtain ⟨μ⟩ := nonempty_upperShriek_iso_pullback_tensor
     (ftsHomOf f hf.separatedFiniteType (isSeparatedFiniteType_id Y) (Category.comp_id f))

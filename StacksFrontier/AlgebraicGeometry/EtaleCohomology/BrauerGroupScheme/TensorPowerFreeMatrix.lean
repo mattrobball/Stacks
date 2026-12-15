@@ -130,7 +130,7 @@ a scoped instance, activated here by `open MonoidalCategory`. It is what `Matrix
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry TopologicalSpace
+open CategoryTheory CategoryTheory.Limits MonoidalCategory _root_.Stacks.CategoryTheory.MonoidalCategory AlgebraicGeometry TopologicalSpace
 open Stacks.SheafOfModules
 
 universe v u
@@ -145,14 +145,14 @@ variable (ι : Type*) [Fintype ι] {n : Type*} [Fintype n] {R : Type*} [CommRing
 on `ι → n` whose `(f, g)` entry is `∏ k, u (f k) (g k)`. It is the matrix by which `u` acts on the
 `#ι`-fold tensor power of `R ^ n`, written on the index type of that tensor power. For `ι = n` it
 is `Matrix.tensorPow`. -/
-def tensorPowIdx (u : Matrix n n R) : Matrix (ι → n) (ι → n) R :=
+def _root_.Stacks.Matrix.tensorPowIdx (u : Matrix n n R) : Matrix (ι → n) (ι → n) R :=
   Matrix.of fun f g ↦ ∏ k, u (f k) (g k)
 
 omit [Fintype n] in
 /-- The `(f, g)` entry of `tensorPowIdx ι u` is `∏ k, u (f k) (g k)`. -/
 @[simp]
-theorem tensorPowIdx_apply (u : Matrix n n R) (f g : ι → n) :
-    tensorPowIdx ι u f g = ∏ k, u (f k) (g k) :=
+theorem _root_.Stacks.Matrix.tensorPowIdx_apply (u : Matrix n n R) (f g : ι → n) :
+    Stacks.Matrix.tensorPowIdx ι u f g = ∏ k, u (f k) (g k) :=
   rfl
 
 variable [DecidableEq n]
@@ -160,9 +160,9 @@ variable [DecidableEq n]
 omit [Fintype n] in
 /-- The Kronecker power of the identity matrix is the identity matrix. -/
 @[simp]
-theorem tensorPowIdx_one : tensorPowIdx ι (1 : Matrix n n R) = 1 := by
+theorem _root_.Stacks.Matrix.tensorPowIdx_one : Stacks.Matrix.tensorPowIdx ι (1 : Matrix n n R) = 1 := by
   ext f g
-  simp only [tensorPowIdx_apply, Matrix.one_apply]
+  simp only [Stacks.Matrix.tensorPowIdx_apply, Matrix.one_apply]
   by_cases h : f = g
   · subst h
     simp
@@ -173,10 +173,10 @@ theorem tensorPowIdx_one : tensorPowIdx ι (1 : Matrix n n R) = 1 := by
 omit [DecidableEq n] in
 /-- The Kronecker power is multiplicative:
 `tensorPowIdx ι (u * v) = tensorPowIdx ι u * tensorPowIdx ι v`. -/
-theorem tensorPowIdx_mul [DecidableEq ι] (u v : Matrix n n R) :
-    tensorPowIdx ι (u * v) = tensorPowIdx ι u * tensorPowIdx ι v := by
+theorem _root_.Stacks.Matrix.tensorPowIdx_mul [DecidableEq ι] (u v : Matrix n n R) :
+    Stacks.Matrix.tensorPowIdx ι (u * v) = Stacks.Matrix.tensorPowIdx ι u * Stacks.Matrix.tensorPowIdx ι v := by
   ext f h
-  simp only [tensorPowIdx_apply, Matrix.mul_apply]
+  simp only [Stacks.Matrix.tensorPowIdx_apply, Matrix.mul_apply]
   rw [Finset.prod_univ_sum]
   simp only [Fintype.piFinset_univ]
   exact Finset.sum_congr rfl fun g _ ↦ Finset.prod_mul_distrib
@@ -184,7 +184,7 @@ theorem tensorPowIdx_mul [DecidableEq ι] (u v : Matrix n n R) :
 omit [DecidableEq n] in
 /-- At the index type `n` itself, the Kronecker power of `Matrix.tensorPowIdx` is the one of
 `Matrix.tensorPow`. -/
-theorem tensorPowIdx_eq_tensorPow (u : Matrix n n R) : tensorPowIdx n u = Matrix.tensorPow u :=
+theorem _root_.Stacks.Matrix.tensorPowIdx_eq_tensorPow (u : Matrix n n R) : Stacks.Matrix.tensorPowIdx n u = Stacks.Matrix.tensorPow u :=
   rfl
 
 end Matrix
@@ -196,7 +196,7 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [Preadditive C]
 
 /-- **The standard-basis reindexing `⨁_I 𝟙 ≅ ⨁_J 𝟙` along an equivalence `e : I ≃ J`** of finite
 index types: it sends `e_i` to `e_{e i}`. -/
-def unitBiproductReindexIso {I J : Type} [Finite I] [Finite J] (e : I ≃ J) :
+def _root_.Stacks.CategoryTheory.MonoidalCategory.unitBiproductReindexIso {I J : Type} [Finite I] [Finite J] (e : I ≃ J) :
     (⨁ fun _ : I => 𝟙_ C) ≅ ⨁ fun _ : J => 𝟙_ C where
   hom := biproduct.desc fun i => biproduct.ι (fun _ : J => 𝟙_ C) (e i)
   inv := biproduct.desc fun j => biproduct.ι (fun _ : I => 𝟙_ C) (e.symm j)
@@ -206,7 +206,7 @@ def unitBiproductReindexIso {I J : Type} [Finite I] [Finite J] (e : I ≃ J) :
 omit [MonoidalPreadditive C] in
 /-- The reindexing isomorphism sends the `i`-th summand to the `e i`-th summand. -/
 @[reassoc (attr := simp)]
-lemma biproduct_ι_comp_unitBiproductReindexIso_hom {I J : Type} [Finite I] [Finite J]
+lemma _root_.Stacks.CategoryTheory.MonoidalCategory.biproduct_ι_comp_unitBiproductReindexIso_hom {I J : Type} [Finite I] [Finite J]
     (e : I ≃ J) (i : I) :
     biproduct.ι (fun _ : I => 𝟙_ C) i ≫ (unitBiproductReindexIso e).hom =
       biproduct.ι (fun _ : J => 𝟙_ C) (e i) := by
@@ -216,7 +216,7 @@ omit [MonoidalPreadditive C] in
 /-- The inverse of the reindexing isomorphism sends the `j`-th summand to the `e.symm j`-th
 summand. -/
 @[reassoc (attr := simp)]
-lemma biproduct_ι_comp_unitBiproductReindexIso_inv {I J : Type} [Finite I] [Finite J]
+lemma _root_.Stacks.CategoryTheory.MonoidalCategory.biproduct_ι_comp_unitBiproductReindexIso_inv {I J : Type} [Finite I] [Finite J]
     (e : I ≃ J) (j : J) :
     biproduct.ι (fun _ : J => 𝟙_ C) j ≫ (unitBiproductReindexIso (C := C) e).inv =
       biproduct.ι (fun _ : I => 𝟙_ C) (e.symm j) := by
@@ -225,7 +225,7 @@ lemma biproduct_ι_comp_unitBiproductReindexIso_inv {I J : Type} [Finite I] [Fin
 omit [MonoidalPreadditive C] in
 /-- The standard-basis reindexing read on the projections. -/
 @[reassoc]
-lemma unitBiproductReindexIso_hom_comp_biproduct_π {I J : Type} [Finite I] [Finite J]
+lemma _root_.Stacks.CategoryTheory.MonoidalCategory.unitBiproductReindexIso_hom_comp_biproduct_π {I J : Type} [Finite I] [Finite J]
     (e : I ≃ J) (j : J) :
     (unitBiproductReindexIso (C := C) e).hom ≫ biproduct.π (fun _ : J => 𝟙_ C) j =
       biproduct.π (fun _ : I => 𝟙_ C) (e.symm j) := by
@@ -237,7 +237,7 @@ lemma unitBiproductReindexIso_hom_comp_biproduct_π {I J : Type} [Finite I] [Fin
 
 omit [MonoidalPreadditive C] in
 /-- **The matrix of a conjugate by a reindexing isomorphism is the reindexed matrix.** -/
-theorem unitMatrixEquiv_reindex {I J : Type} [Finite I] [Finite J] (e : I ≃ J)
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.unitMatrixEquiv_reindex {I J : Type} [Finite I] [Finite J] (e : I ≃ J)
     (H : (⨁ fun _ : I => 𝟙_ C) ⟶ ⨁ fun _ : I => 𝟙_ C) (j j' : J) :
     unitMatrixEquiv J ((unitBiproductReindexIso e).inv ≫ H ≫
         (unitBiproductReindexIso e).hom) j j' =

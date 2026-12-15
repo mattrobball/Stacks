@@ -41,19 +41,19 @@ universe u d
 
 namespace Stacks.SheafOfModules.DerivedTensorProduct
 
-variable {X : RingedSite.{u, u, u}}
+variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [HasDerivedCategory.{d} (RingedSite.Modules.{u, u, u} X)]
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
 
-omit [HasDerivedCategory.{d} (RingedSite.Modules.{u, u, u} X)] in
+omit [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X)] in
 /-- A flat module placed in degree `0` is a K-flat complex (Stacks 06YQ). -/
-theorem isKFlat_single_of_isFlat (P : RingedSite.Modules.{u, u, u} X)
+theorem isKFlat_single_of_isFlat (P : AlgebraicGeometry.RingedSite.Modules.{u, u, u} X)
     (hP : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.O) P) :
     IsKFlat X.O ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj P) := by
   refine kFlat_of_boundedAbove_of_flat X.O _ ⟨0, inferInstance⟩ fun i => ?_
@@ -69,8 +69,8 @@ cohomology of `W` vanishes below `b` and `P` is flat, so does that of `W ⊗^L_O
 K-flat, so the derived tensor product is the total tensor complex of a representative of `W`
 vanishing below `b` with `P[0]`. -/
 theorem isGE_tensor_singleFunctor_of_isFlat (T : DerivedTensorProduct.{u, u, u, d} X)
-    (W : RingedSite.DerivedModules.{u, u, u, d} X) (b : ℤ) (hW : W.IsGE b)
-    (P : RingedSite.Modules.{u, u, u} X)
+    (W : AlgebraicGeometry.RingedSite.DerivedModules.{u, u, u, d} X) (b : ℤ) (hW : W.IsGE b)
+    (P : AlgebraicGeometry.RingedSite.Modules.{u, u, u} X)
     (hP : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.O) P) :
     ((T.tensor.obj W).obj ((DerivedCategory.singleFunctor _ 0).obj P)).IsGE b := by
   have := hW
@@ -95,9 +95,9 @@ theorem isGE_tensor_singleFunctor_of_isFlat (T : DerivedTensorProduct.{u, u, u, 
 
 /-- The hypothesis that every module `G` has a resolution `0 ⟶ K ⟶ P ⟶ G ⟶ 0` by two flat
 modules. -/
-def HasTwoTermFlatResolutions (X : RingedSite.{u, u, u})
+def HasTwoTermFlatResolutions (X : AlgebraicGeometry.RingedSite.{u, u, u})
     [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] : Prop :=
-  ∀ G : RingedSite.Modules.{u, u, u} X, ∃ S : ShortComplex (RingedSite.Modules.{u, u, u} X),
+  ∀ G : AlgebraicGeometry.RingedSite.Modules.{u, u, u} X, ∃ S : ShortComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X),
     S.ShortExact ∧ AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.O) S.X₁ ∧
       AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.O) S.X₂ ∧ Nonempty (S.X₃ ≅ G)
 
@@ -105,7 +105,7 @@ def HasTwoTermFlatResolutions (X : RingedSite.{u, u, u})
 has a resolution by two flat modules, every object of `D(O)` whose cohomology vanishes below `b`
 has Tor amplitude in `[b - 1, ∞]`. -/
 theorem hasTorAmplitudeGE_of_isGE_of_twoTermFlat (T : DerivedTensorProduct.{u, u, u, d} X)
-    (h2 : HasTwoTermFlatResolutions X) (W : RingedSite.DerivedModules.{u, u, u, d} X) (b : ℤ)
+    (h2 : HasTwoTermFlatResolutions X) (W : AlgebraicGeometry.RingedSite.DerivedModules.{u, u, u, d} X) (b : ℤ)
     (hW : W.IsGE b) : HasTorAmplitudeGE T W (b - 1) := by
   intro G i hi
   obtain ⟨S, hS, hK, hP, ⟨e⟩⟩ := h2 G
@@ -134,7 +134,7 @@ amplitude in `[b - 1, ∞]`, so it is represented by a K-flat complex vanishing 
 (Stacks 0F1M), which computes the derived tensor product with a representative of `E` vanishing
 below `a`. -/
 theorem isGE_tensor_of_isGE_of_twoTermFlat (T : DerivedTensorProduct.{u, u, u, d} X)
-    (h2 : HasTwoTermFlatResolutions X) (E W : RingedSite.DerivedModules.{u, u, u, d} X)
+    (h2 : HasTwoTermFlatResolutions X) (E W : AlgebraicGeometry.RingedSite.DerivedModules.{u, u, u, d} X)
     (a b : ℤ) (hE : E.IsGE a) (hW : W.IsGE b) :
     ((T.tensor.obj E).obj W).IsGE (a + b - 1) := by
   obtain ⟨P, hPflat, -, hPzero, ⟨eP⟩⟩ :=

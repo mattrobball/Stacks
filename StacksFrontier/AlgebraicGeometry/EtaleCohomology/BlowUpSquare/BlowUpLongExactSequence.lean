@@ -39,9 +39,10 @@ cohomology commutes with base change along it by the proper base change theorem
 * [Stacks Project, Tag 0EW5](https://stacks.math.columbia.edu/tag/0EW5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard
@@ -49,6 +50,7 @@ attribute [local instance] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0EW3.** Let `X` be a scheme, `K` an object of `D⁺(X_étale)` (a complex
 of abelian sheaves on the small étale site, bounded below: `K.IsGE n`) with torsion cohomology
@@ -69,7 +71,7 @@ restrictions read in `H^p(E, K|_E)`, `K|_E = (j ≫ b)⁻¹ K`, through
 places for every `p`. Here `H^p(Y, M) = Hom(ℤ_Y[-p], M)` in `D(Y_étale)`
 (`Stacks.EtaleCohomology.etaleDerivedCohomology`) and `K|_Y` is the derived inverse image. -/
 @[stacks 0EW3]
-public theorem exists_longExactSequence_blowUp {X : Scheme.{u}} (I : X.IdealSheafData)
+public theorem exists_longExactSequence_blowUp {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
     (hI : ∀ U : X.affineOpens, (I.ideal U).FG)
     (K : DerivedCategory (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})) (n : ℤ)
     (hK : K.IsGE n)
@@ -111,7 +113,7 @@ public theorem exists_longExactSequence_blowUp {X : Scheme.{u}} (I : X.IdealShea
             etaleDerivedCohomologyRestriction.{u, 0} I.subschemeι (p + 1) K x)) :=
   exists_longExactSequence_of_isPullback_of_cohomologyCommutesWithBaseChange.{u, 0}
     I.subschemeι (blowUpToBase I) (exceptionalIdeal I).subschemeι (exceptionalDivisorToCenter I)
-    _ (isPullback_exceptionalDivisor I).w rfl (Scheme.Opens.ι I.support.compl)
+    _ (isPullback_exceptionalDivisor I).w rfl (AlgebraicGeometry.Scheme.Opens.ι I.support.compl)
     (range_subschemeι_compl_eq I) (isPullback_exceptionalDivisor I)
     _ _ (isPullback_blowUpToBase_restrict_compl_support I)
     (cohomologyCommutesWithBaseChange_blowUpToBase_of_fg I hI) K n hK hT
@@ -119,3 +121,4 @@ public theorem exists_longExactSequence_blowUp {X : Scheme.{u}} (I : X.IdealShea
 end AlgebraicGeometry
 
 end
+end Stacks

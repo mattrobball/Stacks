@@ -49,20 +49,20 @@ local instance (priority := 3000) etaleModules_enoughInjectives_resolutionCoeffa
 section Vanishing
 
 variable {K : Type u} [Field K] [IsAlgClosed K] {C : Scheme.{u}} (q : C ⟶ Spec (.of K))
-  [IsCurve K q] (Λ : Type) [Ring Λ] [Finite Λ]
+  [AlgebraicGeometry.IsCurve K q] (Λ : Type) [Ring Λ] [Finite Λ]
 
 include q in
 /-- **`Hⁿ(C, N) = 0` for `n > 2`** for a sheaf `N` of modules over a finite ring on a curve over
 an algebraically closed field (Tag 03SC). -/
 theorem isZero_rightDerivedPlus_of_two_lt_of_isCurve (N : EtaleModules.{u, 0} Λ C) (n : ℕ)
     (hn : 2 < n) :
-    IsZero (((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus (n : ℤ)).obj N) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) (n : ℤ))).obj N) := by
   have h : Subsingleton (Sheaf.H.{u + 1} ((etaleModuleUnderlyingAbelian C ℤ).obj
       ((etaleModuleRestrictScalars (Int.castRingHom Λ) C).obj N)) n) :=
     ({ k := K
        X := C
        structureMorphism := q
-       dimension_le_one := (IsCurve.topologicalKrullDim_eq_one (f := q)).le
+       dimension_le_one := (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := q)).le
        F := (etaleModuleUnderlyingAbelian C ℤ).obj
         ((etaleModuleRestrictScalars (Int.castRingHom Λ) C).obj N)
        isTorsion := torsionSheafProperty_etaleModuleUnderlyingAbelian Λ N } :
@@ -73,8 +73,8 @@ end Vanishing
 
 section CompactSupport
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
-  [GeometricallyConnected f] (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
+variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [Smooth f]
+  [GeometricallyConnected f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] (Λ : Type) [Ring Λ] [Finite Λ]
 
 /-- **`Hᵐ_c(X_k̄, F) = 0` for `m > 2`**, for a smooth geometrically connected curve `X` over `k`
@@ -116,23 +116,23 @@ attribute [local instance] HasDerivedCategory.standard
 
 /-- Enough injectives for sheaves of `Λ`-modules on the small étale site, pinned at the object
 universe. -/
-local instance (priority := 3000) etaleModules_enoughInjectives_compactSupportCoeffacement
+local instance (priority := 3000) _root_.Stacks.AlgebraicGeometry.etaleModules_enoughInjectives_compactSupportCoeffacement
     (Λ : Type) [Ring Λ] (Y : Scheme.{u}) : EnoughInjectives (EtaleModules.{u, 0} Λ Y) :=
   etaleModules_enoughInjectives.{u, 0} Λ Y
 
 /-- Sheafification of presheaves of `Λ`-modules on the small étale site, pinned at `u + 1`. -/
-local instance (priority := 3000) etaleModules_hasSheafify_compactSupportCoeffacement (Λ : Type)
+local instance (priority := 3000) _root_.Stacks.AlgebraicGeometry.etaleModules_hasSheafify_compactSupportCoeffacement (Λ : Type)
     [Ring Λ] (Y : Scheme.{u}) : HasSheafify Y.smallEtaleTopology (ModuleCat.{u + 1} Λ) :=
   etaleModules_hasSheafify.{u, 0} Λ Y
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj]
-  (x : GeometricPoint X.obj) (Λ : Type) [Ring Λ] [Finite Λ]
-  {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
-  [GeometricallyConnected f] (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj]
+  (x : Stacks.AlgebraicGeometry.GeometricPoint X.obj) (Λ : Type) [Ring Λ] [Finite Λ]
+  {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k)) [Stacks.AlgebraicGeometry.IsCurve k f] [Smooth f]
+  [GeometricallyConnected f] (j : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar]
 
 /-- If `a ≫ e = e' ≫ b` with `e` and `e'` isomorphisms, then `a = 0` if and only if `b = 0`. -/
-private theorem eq_zero_iff_of_comp_isIso_eq_comp {C : Type*} [Category C] [Preadditive C]
+private theorem _root_.Stacks.AlgebraicGeometry.eq_zero_iff_of_comp_isIso_eq_comp {C : Type*} [Category C] [Preadditive C]
     {A B A' B' : C} {a : A ⟶ B} {b : A' ⟶ B'} {e : B ⟶ B'} {e' : A ⟶ A'} [IsIso e] [IsIso e']
     (h : a ≫ e = e' ≫ b) : a = 0 ↔ b = 0 := by
   constructor
@@ -144,55 +144,55 @@ private theorem eq_zero_iff_of_comp_isIso_eq_comp {C : Type*} [Category C] [Prea
 /-- **A coeffacement for `Tᵢ = H_c^{2-i}(X_k̄, ℱ_-)` is zero on `H_c^{2-i}`** in the model
 `RΓ(X̄_k̄, (j_! -)|_{X̄_k̄})`: if `Tᵢ(π) = 0` then `π` induces zero on
 `galoisCompactSupportCohomologyGroup` in degree `2 - i`. -/
-theorem galoisCompactSupportCohomologyMap_representationSheaf_eq_zero (i : ℕ) (hi : i ≤ 2)
-    {M N : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj x)}
+theorem _root_.Stacks.AlgebraicGeometry.galoisCompactSupportCohomologyMap_representationSheaf_eq_zero (i : ℕ) (hi : i ≤ 2)
+    {M N : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj x)}
     (π : M ⟶ N)
-    (h : ((compactSupportRepresentationHomology B X x Λ f j kbar).functor i).map π = 0) :
+    (h : ((Stacks.AlgebraicGeometry.compactSupportRepresentationHomology B X x Λ f j kbar).functor i).map π = 0) :
     (DerivedCategory.Plus.homologyFunctor (ModuleCat.{u + 1} Λ) ((2 - i : ℕ) : ℤ)).map
       (Stacks.EtaleCohomology.galoisCompactSupportCohomologyMap Λ f j kbar
         ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).map
-          ((representationSheaf B X x Λ).map π))) = 0 := by
+          ((Stacks.AlgebraicGeometry.representationSheaf B X x Λ).map π))) = 0 := by
   have h₁ : ((Stacks.EtaleCohomology.etaleModuleGlobalSections.{u, 0} Λ
       (geometricSmoothModel f j kbar).Vb).rightDerived (2 - i)).map
-        ((compactSupportRepresentationSheaf B X x Λ f j kbar).map π) = 0 := by
+        ((Stacks.AlgebraicGeometry.compactSupportRepresentationSheaf B X x Λ f j kbar).map π) = 0 := by
     interval_cases i <;> exact h
   have h₂ := (Stacks.DerivedIndexing.rightDerivedIso
       (Stacks.EtaleCohomology.etaleModuleGlobalSections.{u, 0} Λ
         (geometricSmoothModel f j kbar).Vb) (2 - i)).hom.naturality
-        ((compactSupportRepresentationSheaf B X x Λ f j kbar).map π)
-  exact (eq_zero_iff_of_comp_isIso_eq_comp
+        ((Stacks.AlgebraicGeometry.compactSupportRepresentationSheaf B X x Λ f j kbar).map π)
+  exact (Stacks.AlgebraicGeometry.eq_zero_iff_of_comp_isIso_eq_comp
     (Stacks.EtaleCohomology.galoisCompactSupportSmoothModelIso_hom_naturality f j kbar Λ
-      ((representationSheaf B X x Λ).map π) ((2 - i : ℕ) : ℤ))).2
-    (((eq_zero_iff_of_comp_isIso_eq_comp h₂).1 h₁))
+      ((Stacks.AlgebraicGeometry.representationSheaf B X x Λ).map π) ((2 - i : ℕ) : ℤ))).2
+    (((Stacks.AlgebraicGeometry.eq_zero_iff_of_comp_isIso_eq_comp h₂).1 h₁))
 
 /-- **A coeffacement for `Tᵢ` is zero on the chain models**: for `π : M ⟶ N` with `Tᵢ(π) = 0`,
 `i ≤ 2`, and any morphism `φ : I ⟶ I'` of injective resolutions of `j_! ℱ_M` and `j_! ℱ_N` over
 `j_! ℱ_π`, the map `Γ(X̄_k̄, φ|)` is zero on `H^{2-i}`. -/
-theorem homologyMap_compactSupportResolution_eq_zero [Algebra.IsSeparable k kbar] (i : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.homologyMap_compactSupportResolution_eq_zero [Algebra.IsSeparable k kbar] (i : ℕ)
     (hi : i ≤ 2)
-    {M N : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj x)}
+    {M N : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj x)}
     (π : M ⟶ N)
-    (h : ((compactSupportRepresentationHomology B X x Λ f j kbar).functor i).map π = 0)
-    (I : CochainComplex.InjectiveResolution ((CochainComplex.singleFunctor _ 0).obj
+    (h : ((Stacks.AlgebraicGeometry.compactSupportRepresentationHomology B X x Λ f j kbar).functor i).map π = 0)
+    (I : Stacks.CochainComplex.InjectiveResolution ((CochainComplex.singleFunctor _ 0).obj
       ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj
-        ((representationSheaf B X x Λ).obj M))))
-    (I' : CochainComplex.InjectiveResolution ((CochainComplex.singleFunctor _ 0).obj
+        ((Stacks.AlgebraicGeometry.representationSheaf B X x Λ).obj M))))
+    (I' : Stacks.CochainComplex.InjectiveResolution ((CochainComplex.singleFunctor _ 0).obj
       ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj
-        ((representationSheaf B X x Λ).obj N))))
+        ((Stacks.AlgebraicGeometry.representationSheaf B X x Λ).obj N))))
     (φ : I.cocomplex ⟶ I'.cocomplex)
     (hφ : I.ι ≫ φ = (CochainComplex.singleFunctor _ 0).map
       ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).map
-        ((representationSheaf B X x Λ).map π)) ≫ I'.ι) :
+        ((Stacks.AlgebraicGeometry.representationSheaf B X x Λ).map π)) ≫ I'.ι) :
     HomologicalComplex.homologyMap
       ((etaleModuleGlobalSections.{u, 0} Λ
         (fieldBaseChange (Over.mk j.toBase) kbar)).mapHomologicalComplex _ |>.map
           ((etaleModuleInverseImage.{u, 0} Λ
             (fieldBaseChangeProj (Over.mk j.toBase) kbar)).mapHomologicalComplex _ |>.map φ))
       ((2 - i : ℕ) : ℤ) = 0 := by
-  exact (eq_zero_iff_of_comp_isIso_eq_comp
+  exact (Stacks.AlgebraicGeometry.eq_zero_iff_of_comp_isIso_eq_comp
     (galoisCompactSupportResolutionIso_hom_naturality (f := f) (kbar := kbar)
-      ((representationSheaf B X x Λ).map π) I I' φ hφ ((2 - i : ℕ) : ℤ))).2
-    (galoisCompactSupportCohomologyMap_representationSheaf_eq_zero B X x Λ f j kbar i hi π h)
+      ((Stacks.AlgebraicGeometry.representationSheaf B X x Λ).map π) I I' φ hφ ((2 - i : ℕ) : ℤ))).2
+    (Stacks.AlgebraicGeometry.galoisCompactSupportCohomologyMap_representationSheaf_eq_zero B X x Λ f j kbar i hi π h)
 
 end AlgebraicGeometry
 

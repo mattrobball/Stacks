@@ -34,15 +34,17 @@ axioms are not used.
 * [Stacks Project, Tag 043F](https://stacks.math.columbia.edu/tag/043F)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 namespace PreRelation
@@ -234,7 +236,7 @@ private theorem rel_testPointOfFieldValuedPoint (u : FieldValuedPoint B S hS R.l
 `x` is related to `y` when some point `r` of `|R|` has `t(r) = x` and `s(r) = y`. -/
 @[stacks 043F]
 theorem isPreEquivalenceRelation_sourceTargetRel (hj : IsPreEquivalenceRelation j) :
-    Equivalence
+    _root_.Equivalence
       (Function.SourceTargetRel
         (pointsMap B S hS R.left j.source.left)
         (pointsMap B S hS R.left j.target.left)) := by
@@ -329,3 +331,4 @@ end PreRelation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

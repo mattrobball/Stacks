@@ -121,7 +121,7 @@ lemma isIso_pushoutSection_of_iSup_eq
     · subst hVU; exact iSup_le_iff.mpr fun i ↦ le_iSup D.obj (.single i)
   let c₀ : Cocone D := (colimit.cocone _).extend
     (eqToIso (Y := UX) (by simpa [CompleteLattice.colimit_eq_iSup])).hom
-  have hDle : ∀ i : (Pairwise ι)ᵒᵖ, D.obj i.unop ≤ iX ⁻¹ᵁ US := fun i ↦ by
+  have hDle : ∀ i : (CategoryTheory.Pairwise ι)ᵒᵖ, D.obj i.unop ≤ iX ⁻¹ᵁ US := fun i ↦ by
     grw [← hUSX, ← h]; exact le_iSup D.obj i.unop
   let F₀ := Under.lift (D.op ⋙ X.presheaf) ((Functor.const _).map (iX.appLE US UX hUSX) ≫
     ((X.presheaf.mapCone c₀.op).π))
@@ -295,7 +295,7 @@ example : ∀ {X' X S' S : Scheme.{u}}
     (g' : X' ⟶ X) (f' : X' ⟶ S') (f : X ⟶ S) (g : S' ⟶ S)
     (h : IsPullback g' f' f g)
     [IsAffine S] [IsAffine S']
-    (_ : IsAffineHom g ∧ SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+    (_ : IsAffineHom g ∧ AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       ((Scheme.Modules.pushforward g).obj (SheafOfModules.unit _))),
     IsIso (AlgebraicGeometry.pushoutSection h
       (US := ⊤) (UT := ⊤) (UX := ⊤) (UY := ⊤)

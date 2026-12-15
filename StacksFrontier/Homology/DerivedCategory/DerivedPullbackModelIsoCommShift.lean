@@ -32,10 +32,11 @@ carrying the commutation with the shift of a total left derived functor,
   `Lf^*` commutes with the shift.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
+open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u v w
@@ -77,7 +78,7 @@ theorem leftDerivedModelIso_hom_commShift
     NatTrans.CommShift (leftDerivedModelIso W α₁ α₂ hG hF).hom M := by
   let := isLeftDerivedFunctor_comp_isEquivalence W α₂ hG
   have := transportLeftDerivedCounit_commShift M α₂ hG
-  exact Functor.leftDerivedNatTrans_commShift (LF₁ ⋙ J) (G ⋙ LF₂)
+  exact CategoryTheory.Functor.leftDerivedNatTrans_commShift (LF₁ ⋙ J) (G ⋙ LF₂)
     ((Functor.associator L₁ LF₁ J).inv ≫ whiskerRight α₁ J) (transportLeftDerivedCounit α₂ hG)
     W M hF.hom
 
@@ -96,8 +97,8 @@ theorem shrinkComparisonQhIso_hom_commShift :
     letI := Stacks.Injectives.grothendieckModelEquivCommShift.{w} C
     NatTrans.CommShift (shrinkComparisonQhIso.{u, v, w} C).hom ℤ := by
   let := Stacks.Injectives.grothendieckModelEquivCommShift.{w} C
-  refine NatTrans.commShift_of_whiskerLeft (HomotopyCategory.quotient C (ComplexShape.up ℤ)) _ ?_
-  refine NatTrans.commShift_of_eq
+  refine CategoryTheory.NatTrans.commShift_of_whiskerLeft (HomotopyCategory.quotient C (ComplexShape.up ℤ)) _ ?_
+  refine CategoryTheory.NatTrans.commShift_of_eq
     (θ := (@DerivedCategory.quotientCompQhIso C _ _
           (Stacks.Injectives.hasDerivedCategory_of_isGrothendieckAbelian.{w} C)).hom ≫
         (Localization.Lifting.iso (@DerivedCategory.Q C _ _ (HasDerivedCategory.standard C))
@@ -189,3 +190,4 @@ end RingedSpaces
 end StacksDraft.DerivedModel
 
 end
+end Stacks

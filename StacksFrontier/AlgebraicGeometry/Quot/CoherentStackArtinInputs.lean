@@ -29,12 +29,14 @@ algebraic spaces (Stacks 0CXB).
 * [Stacks Project, Tag 0CXB](https://stacks.math.columbia.edu/tag/0CXB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -48,20 +50,20 @@ spaces over coproducts of affine schemes of finite presentation over `Spec ℤ`,
 The effectivity of formal objects is Stacks 08W9 and the effectivity of square-zero towers comes
 from Stacks 0CXB. -/
 theorem isAlgebraicStack_of_diagonal_tangent_existence.{w} {B : BigFppfSite.{u}}
-    {S : Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
     (hsep : IsSeparated B S hS D.f.hom)
-    (hdiag : ∀ D : CoherentSituation B (⊤_ Scheme.{u}) B.contains_terminal,
+    (hdiag : ∀ D : CoherentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal,
       Stack.HasRepresentableDiagonal B _ B.contains_terminal D.coherentCFG)
-    (htangent : ∀ (V₀ : BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal),
-      LocallyOfFinitePresentation (B.inclusion.map V₀.hom) → IsCoproductOfAffines V₀ →
-      ∀ (D₀ : CoherentSituation B (⊤_ Scheme.{u}) B.contains_terminal),
+    (htangent : ∀ (V₀ : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal),
+      AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map V₀.hom) → IsCoproductOfAffines V₀ →
+      ∀ (D₀ : CoherentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal),
         D₀.Y = (schemeSpaceFunctor B _ B.contains_terminal).obj V₀ →
         IsSeparated B _ B.contains_terminal D₀.f.hom →
         Stack.HasFiniteDimensionalTangentSpaces B _ B.contains_terminal D₀.coherentCFG)
     (h0CXB : ∀ s : InverseSystemExistenceSituation.{u},
       ∃ F : Modules.{u, u} s.B (limitBase s.system) s.containsLimitBase s.X.left.obj
           s.X.left.property,
-          F.IsFinitePresentationOnSite ∧
+          (SheafOfModules.IsFinitePresentationOnSite F) ∧
             IsFlatOver s.B (limitBase s.system) s.containsLimitBase s.X.left.property
                 s.X.hom.hom F ∧
             ∃ hcl : IsClosed
@@ -99,3 +101,4 @@ theorem isAlgebraicStack_of_diagonal_tangent_existence.{w} {B : BigFppfSite.{u}}
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

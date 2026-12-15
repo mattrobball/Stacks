@@ -55,6 +55,7 @@ when its underlying inverse system of sets is.
   `R`-modules.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace MittagLeffler
@@ -762,3 +763,4 @@ theorem invLimit_map_surjective
     hexact.hg_surj hML
 
 end
+end Stacks

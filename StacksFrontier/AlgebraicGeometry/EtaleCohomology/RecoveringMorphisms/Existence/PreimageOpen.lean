@@ -26,24 +26,26 @@ and the square of units of a morphism of locally ringed topoi is cartesian (Stac
 * [Stacks Project, Tag 04HA](https://stacks.math.columbia.edu/tag/04HA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Limits
+open _root_.CategoryTheory Opposite Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A global function of a scheme is a unit exactly when its basic open is everything. -/
-theorem Scheme.isUnit_iff_basicOpen_eq_top {T : Scheme.{u}} (c : Γ(T, ⊤)) :
+theorem Scheme.isUnit_iff_basicOpen_eq_top {T : AlgebraicGeometry.Scheme.{u}} (c : Γ(T, ⊤)) :
     IsUnit c ↔ T.basicOpen c = ⊤ := by
-  refine ⟨Scheme.basicOpen_of_isUnit _, fun h => ?_⟩
+  refine ⟨AlgebraicGeometry.Scheme.basicOpen_of_isUnit _, fun h => ?_⟩
   refine T.toRingedSpace.isUnit_of_isUnit_germ ⊤ c fun x hx => ?_
-  exact (Scheme.mem_basicOpen T c x hx).1 (by rw [h]; trivial)
+  exact (AlgebraicGeometry.Scheme.mem_basicOpen T c x hx).1 (by rw [h]; trivial)
 
 section BasicOpen
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An object of the small étale site maps into the basic open `D(b) ⊆ V` exactly when `b`
 becomes a unit on it.** -/
@@ -56,7 +58,7 @@ theorem nonempty_hom_basicOpen_iff {V D : S.Opens}
   rw [nonempty_hom_opensToBoundedEtale_iff, Scheme.isUnit_iff_basicOpen_eq_top,
     show ((SmallEtale.toScheme B S hS).obj T).basicOpen (smallEtaleRestrict B S hS k b) =
       (SmallEtale.toScheme B S hS).map k ⁻¹ᵁ (V.toScheme.basicOpen b) from
-      (Scheme.preimage_basicOpen_top _ b).symm, ← hD]
+      (AlgebraicGeometry.Scheme.preimage_basicOpen_top _ b).symm, ← hD]
   have hk : smallEtaleMap B S hS T = (SmallEtale.toScheme B S hS).map k ≫ V.ι :=
     (smallEtaleStructureHom_comp B S hS k).symm
   rw [hk]
@@ -86,7 +88,7 @@ def basicOpenUnitsHom :
         change smallEtaleRestrict B S hS ((k.unop ≫ m) ≫ _) b =
           smallEtaleRestrict B S hS k.unop (smallEtaleRestrict B S hS (m ≫ _) b)
         rw [Category.assoc]
-        simp only [smallEtaleRestrict, Functor.map_comp, Scheme.Hom.comp_appTop,
+        simp only [smallEtaleRestrict, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop,
           CommRingCat.hom_comp, RingHom.comp_apply])) }⟩
 
 /-- Composing `basicOpenUnitsHom` with the inclusion of the units into the structure sheaf gives
@@ -219,40 +221,41 @@ theorem preimage_glueHom_eq (hg : g.IsLocallyRinged) (V : Y.obj.affineOpens) :
   refine le_antisymm ?_ (inverseImageOpen_le_preimage g V)
   intro x hx
   have hcov := iSup_eq_top_of_forall_iso_inverseImage_openRepresentableSheaf B X Y g
-    (fun V'' : Y.obj.affineOpens => (V'' : Y.obj.Opens)) (iSup_affineOpens_eq_top Y.obj)
+    (fun V'' : Y.obj.affineOpens => (V'' : Y.obj.Opens)) (AlgebraicGeometry.iSup_affineOpens_eq_top Y.obj)
     (fun V'' => inverseImageOpen B X Y g V'') (fun V'' => nonempty_iso_inverseImageOpen B X Y g V'')
   have hxtop : x ∈ (⊤ : X.obj.Opens) := trivial
   rw [← hcov] at hxtop
   obtain ⟨V'', hxV''⟩ := TopologicalSpace.Opens.mem_iSup.1 hxtop
   obtain ⟨y, rfl⟩ : x ∈ Set.range (inverseImageOpen B X Y g V'').ι := by
-    rwa [Scheme.Opens.range_ι]
+    rwa [AlgebraicGeometry.Scheme.Opens.range_ι]
   have hfy : B.inclusion.map (glueHom g) ((inverseImageOpen B X Y g V'').ι y) =
       (V'' : Y.obj.Opens).ι (openSchemeHom g V'' y) := by
-    simpa only [Scheme.Hom.comp_apply] using congrArg (fun m => m y) (glueHom_spec g V'')
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun m => m y) (glueHom_spec g V'')
   have hmem : openSchemeHom g V'' y ∈ (V'' : Y.obj.Opens).ι ⁻¹ᵁ (V : Y.obj.Opens) := by
     change (V'' : Y.obj.Opens).ι (openSchemeHom g V'' y) ∈ (V : Y.obj.Opens)
     rwa [← hfy]
   obtain ⟨_, ⟨_, ⟨b, rfl⟩, rfl⟩, hyb, hbV⟩ :=
-    (isBasis_basicOpen (V'' : Y.obj.Opens).toScheme).exists_subset_of_mem_open
+    (AlgebraicGeometry.isBasis_basicOpen (V'' : Y.obj.Opens).toScheme).exists_subset_of_mem_open
       hmem ((V'' : Y.obj.Opens).ι ⁻¹ᵁ (V : Y.obj.Opens)).isOpen
   let Db := (V'' : Y.obj.Opens).ι ''ᵁ ((V'' : Y.obj.Opens).toScheme.basicOpen b)
   let W'' := inverseImageOpen B X Y g V''
   let D' := W''.ι ''ᵁ (W''.toScheme.basicOpen (openRingHom g V'' b))
   have hDb : inverseImageOpen B X Y g Db = D' :=
-    inverseImageOpen_eq_of_basicOpen g hg (Scheme.Opens.ι_image_le _ _) b
-      ((V'' : Y.obj.Opens).ι.preimage_image_eq _) (Scheme.Opens.ι_image_le _ _)
+    inverseImageOpen_eq_of_basicOpen g hg (AlgebraicGeometry.Scheme.Opens.ι_image_le _ _) b
+      ((V'' : Y.obj.Opens).ι.preimage_image_eq _) (AlgebraicGeometry.Scheme.Opens.ι_image_le _ _)
       (W''.ι.preimage_image_eq _)
   have hDbV : Db ≤ V := ((V'' : Y.obj.Opens).ι.image_mono hbV).trans
     ((V'' : Y.obj.Opens).ι.image_preimage_le _)
   refine inverseImageOpen_mono g hDbV ?_
   rw [hDb]
   change W''.ι y ∈ W''.ι ''ᵁ _
-  rw [Scheme.Hom.apply_mem_image_iff]
+  rw [AlgebraicGeometry.Scheme.Hom.apply_mem_image_iff]
   have hy : y ∈ (openSchemeHom g V'') ⁻¹ᵁ ((V'' : Y.obj.Opens).toScheme.basicOpen b) := hyb
-  rwa [Scheme.preimage_basicOpen_top, openSchemeHom_appTop] at hy
+  rwa [AlgebraicGeometry.Scheme.preimage_basicOpen_top, openSchemeHom_appTop] at hy
 
 end Transport
 
 end AlgebraicGeometry
 
 end
+end Stacks

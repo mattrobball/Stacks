@@ -46,19 +46,21 @@ as in `AlgebraicGeometry.Space.Topology.precoverage`.
 * [Stacks Project, Tag 06EY](https://stacks.math.columbia.edu/tag/06EY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -145,7 +147,7 @@ instance universallyOpen_isLocalAtSource_fppf :
       (universallyOpen_of_isFppfCovering B S hS Xi gi hfppf i) hf
   · intro hall Z hZ g
     -- The base change `Z ×_C A` of `f` along `g`, with its two projections.
-    let P : AlgebraicSpaces B S hS := ⟨pullback g f.hom,
+    let P : AlgebraicSpaces B S hS := ⟨Limits.pullback g f.hom,
       isAlgebraicSpace_pullback B S hS g f.hom hZ A.property C.property⟩
     let x : P ⟶ A := ObjectProperty.homMk (pullback.snd g f.hom)
     let p : P ⟶ (⟨Z, hZ⟩ : AlgebraicSpaces B S hS) :=
@@ -170,3 +172,4 @@ end
 end AlgebraicGeometry.Space
 
 end
+end Stacks

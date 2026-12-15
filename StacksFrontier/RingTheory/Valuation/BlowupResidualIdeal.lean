@@ -28,11 +28,13 @@ The proof uses only that the ideals of a valuation ring are totally ordered,
 `ValuationRing.le_total_ideal`, and cancellation of a nonzero principal ideal in a domain.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Ideal
 
 namespace ValuationRing
+open scoped _root_.ValuationRing
 
 variable {A : Type*} [CommRing A] [IsDomain A] [ValuationRing A]
 
@@ -62,3 +64,4 @@ theorem eq_top_or_eq_top_of_pow_le_sup {Ia Ib Ja Jb I'a I'b : Ideal A} {ea eb : 
 end ValuationRing
 
 end
+end Stacks

@@ -22,6 +22,7 @@ satisfies that condition at every prime, with the trivial principal localization
 * [Stacks Project, Definition 10.69.1 (Tag 07CV)](https://stacks.math.columbia.edu/tag/07CV)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -50,3 +51,4 @@ theorem isQuasiregularIdeal_span_range {R : Type u} [CommRing R] {r : ℕ} (f : 
 end Quasiregular
 
 end
+end Stacks

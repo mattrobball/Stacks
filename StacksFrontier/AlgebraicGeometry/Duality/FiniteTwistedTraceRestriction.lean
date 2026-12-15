@@ -20,7 +20,7 @@ Let `h : T ⟶ T₁` be a finite morphism and `i : X ⟶ T`, `i₁ : X ⟶ T₁`
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -110,11 +110,11 @@ theorem descendedUnit_app_single (M : C₁) :
       ((congrArg (G.mapHomotopyCategory (ComplexShape.up ℤ)).map e2).trans
         (CategoryTheory.Functor.map_id _ _))).trans ((Category.comp_id _).trans e1)
   refine (congrArg (fun z => Qh.map ((HomotopyCategory.quotient C₁ (ComplexShape.up ℤ)).map
-    ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app
+    (((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app
       ((HomologicalComplex.single C₁ (ComplexShape.up ℤ) 0).obj M)) ≫ z) ≫ _) e3).trans ?_
   refine (congrArg (fun z => Qh.map z ≫ _) (Category.comp_id _)).trans ?_
-  have hu := Adjunction.mapHomologicalComplex_unit_app_single adj (ComplexShape.up ℤ) 0 M
-  have hu' : (adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app
+  have hu := CategoryTheory.Adjunction.mapHomologicalComplex_unit_app_single adj (ComplexShape.up ℤ) 0 M
+  have hu' : ((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app
       ((HomologicalComplex.single C₁ (ComplexShape.up ℤ) 0).obj M) =
       (HomologicalComplex.single C₁ (ComplexShape.up ℤ) 0).map (adj.unit.app M) ≫
         (HomologicalComplex.singleMapHomologicalComplex G (ComplexShape.up ℤ) 0).inv.app (F.obj M) ≫
@@ -716,11 +716,11 @@ theorem restrict_map_singleDerivedPushforwardHomologyIso_inv_comp (M : T.Modules
     [M.IsQuasicoherent] :
     (Scheme.Modules.restrictFunctor i₁).map
         ((FiniteTrace.singleDerivedPushforwardHomologyIso h).inv.app M) ≫
-      (((Scheme.Modules.restrictFunctor i₁).mapDerivedCategoryHomologyIso 0).inv.app
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor i₁) 0)).inv.app
         ((derivedPushforward h).obj ((singleFunctor T.Modules 0).obj M))) ≫
       (homologyFunctor X.Modules 0).map
         (restrictPushforwardBaseChange i i₁ h sq.w (singleQCoh M)).hom ≫
-      (((Scheme.Modules.restrictFunctor i).mapDerivedCategoryHomologyIso 0).hom.app
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor i) 0)).hom.app
         ((singleFunctor T.Modules 0).obj M)) ≫
       (Scheme.Modules.restrictFunctor i).map
         ((singleFunctorCompHomologyFunctorIso T.Modules 0).hom.app M) =
@@ -737,7 +737,7 @@ theorem restrict_map_singleDerivedPushforwardHomologyIso_inv_comp (M : T.Modules
   have hf5 := (singleFunctorCompHomologyFunctorIso X.Modules 0).hom.naturality
     (restrictPushforwardIsoApp sq M).hom
   have hnat := natTrans_naturality_comp
-    ((Scheme.Modules.restrictFunctor i₁).mapDerivedCategoryHomologyIso 0).inv
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor i₁) 0)).inv
     (singlePushforwardUnit h M)
   refine restrict_homology_base_change_chase (Scheme.Modules.restrictFunctor i₁)
     (s1i := (singleFunctorCompHomologyFunctorIso T₁.Modules 0).inv.app
@@ -745,9 +745,9 @@ theorem restrict_map_singleDerivedPushforwardHomologyIso_inv_comp (M : T.Modules
     (s1 := (singleFunctorCompHomologyFunctorIso T₁.Modules 0).hom.app
       ((Scheme.Modules.pushforward h).obj M))
     (Hu := (homologyFunctor T₁.Modules 0).map (singlePushforwardUnit h M))
-    (R1i_P := ((Scheme.Modules.restrictFunctor i₁).mapDerivedCategoryHomologyIso 0).inv.app
+    (R1i_P := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor i₁) 0)).inv.app
       ((singleFunctor T₁.Modules 0).obj ((Scheme.Modules.pushforward h).obj M)))
-    (R1h_P := ((Scheme.Modules.restrictFunctor i₁).mapDerivedCategoryHomologyIso 0).hom.app
+    (R1h_P := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor i₁) 0)).hom.app
       ((singleFunctor T₁.Modules 0).obj ((Scheme.Modules.pushforward h).obj M)))
     (Hdu := (homologyFunctor X.Modules 0).map
       ((OpenImmersion.derivedRestrict i₁).map (singlePushforwardUnit h M)))
@@ -924,13 +924,13 @@ variable [QuasiCompact h] [QuasiSeparated h] in
 restriction of `Tr_h`. -/
 theorem homology_map_twistedInverseImageRestrictionMap_eq_trace [IsProper h]
     (K : quasiCoherentDerivedCategory T₁) [((FiniteTrace.twisted h).obj K).obj.IsGE 0] :
-    ((Scheme.Modules.restrictFunctor i).mapDerivedCategoryHomologyIso 0).inv.app
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor i) 0)).inv.app
         ((FiniteTrace.twisted h).obj K).obj ≫
       (homologyFunctor X.Modules 0).map
         ((twistedInverseImageRestrictionMapOfIsPullback h i₁ i sq).app K ≫
           (twistedInverseImageIdIsoOfComp X).hom.app
             ((OpenImmersion.restrictedDerivedRestrict i₁).obj K)).hom ≫
-      ((Scheme.Modules.restrictFunctor i₁).mapDerivedCategoryHomologyIso 0).hom.app K.obj =
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor i₁) 0)).hom.app K.obj =
     (restrictPushforwardIsoApp sq (FiniteTrace.zeroTwisted h K)).inv ≫
       (Scheme.Modules.restrictFunctor i₁).map (FiniteTrace.trace K) := by
   have : (FiniteTrace.zeroTwisted h K).IsQuasicoherent := ((FiniteTrace.twisted h).obj K).property 0
@@ -939,10 +939,10 @@ theorem homology_map_twistedInverseImageRestrictionMap_eq_trace [IsProper h]
     (FiniteTrace.zeroTwisted h K)
   have hl := FiniteTrace.homology_map_liftSingle K (𝟙 (FiniteTrace.zeroTwisted h K))
   have hn2 := natTrans_naturality_comp
-    ((Scheme.Modules.restrictFunctor i).mapDerivedCategoryHomologyIso 0).hom
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor i) 0)).hom
     (FiniteTrace.liftSingle K (𝟙 (FiniteTrace.zeroTwisted h K)))
   have hn1 := natTrans_naturality_comp
-    ((Scheme.Modules.restrictFunctor i₁).mapDerivedCategoryHomologyIso 0).hom
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor i₁) 0)).hom
     ((derivedPushforward h).map (FiniteTrace.liftSingle K (𝟙 (FiniteTrace.zeroTwisted h K))) ≫
       ((FiniteTrace.twistedAdj h).counit.app K).hom)
   have hq : (OpenImmersion.restrictedDerivedRestrict i₁).map
@@ -983,9 +983,9 @@ theorem homology_map_twistedInverseImageRestrictionMap_eq_trace [IsProper h]
       ((derivedPushforward h).map (FiniteTrace.liftSingle K (𝟙 (FiniteTrace.zeroTwisted h K))) ≫
         ((FiniteTrace.twistedAdj h).counit.app K).hom))
     (ht := rfl)
-    (R1i := ((Scheme.Modules.restrictFunctor i₁).mapDerivedCategoryHomologyIso 0).inv.app
+    (R1i := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor i₁) 0)).inv.app
       ((derivedPushforward h).obj ((singleFunctor T.Modules 0).obj (FiniteTrace.zeroTwisted h K))))
-    (R1hP := ((Scheme.Modules.restrictFunctor i₁).mapDerivedCategoryHomologyIso 0).hom.app
+    (R1hP := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor i₁) 0)).hom.app
       ((derivedPushforward h).obj ((singleFunctor T.Modules 0).obj (FiniteTrace.zeroTwisted h K))))
     (hR1 := Iso.inv_hom_id_app _ _)
     (HdRx := (homologyFunctor X.Modules 0).map ((OpenImmersion.derivedRestrict i₁).map
@@ -997,11 +997,11 @@ theorem homology_map_twistedInverseImageRestrictionMap_eq_trace [IsProper h]
     (HdRℓ := (homologyFunctor X.Modules 0).map ((OpenImmersion.derivedRestrict i).map
           (FiniteTrace.liftSingle K (𝟙 (FiniteTrace.zeroTwisted h K)))))
     (hd := by rw [hd, Functor.map_comp, Functor.map_comp])
-    (RihM := ((Scheme.Modules.restrictFunctor i).mapDerivedCategoryHomologyIso 0).hom.app
+    (RihM := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor i) 0)).hom.app
       ((singleFunctor T.Modules 0).obj (FiniteTrace.zeroTwisted h K)))
     (resHℓ := (Scheme.Modules.restrictFunctor i).map ((homologyFunctor T.Modules 0).map
       (FiniteTrace.liftSingle K (𝟙 (FiniteTrace.zeroTwisted h K)))))
-    (RihK := ((Scheme.Modules.restrictFunctor i).mapDerivedCategoryHomologyIso 0).hom.app
+    (RihK := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor i) 0)).hom.app
       ((FiniteTrace.twisted h).obj K).obj)
     (hRi := Iso.hom_inv_id_app _ _) (hn2 := hn2)
     (rsc := (Scheme.Modules.restrictFunctor i).map

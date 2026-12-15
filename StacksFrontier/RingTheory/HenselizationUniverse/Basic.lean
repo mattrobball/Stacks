@@ -49,9 +49,10 @@ equivalence is.
 henselization, strict henselization, universal property, ind-étale, universe, ULift
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u v w
 
@@ -61,9 +62,9 @@ namespace StacksDraft
 `ind_etale` field of `IsLocalRing.IsHenselization` read through `StacksDraft.IndEtale`. -/
 theorem indEtale_of_isHenselization {R : Type u} [CommRing R] [IsLocalRing R]
     (L : Type v) [Field L] [Algebra (ResidueField R) L]
-    {Rh : Type w} [CommRing Rh] [IsLocalRing Rh] [Algebra R Rh] [IsHenselization R L Rh] :
+    {Rh : Type w} [CommRing Rh] [IsLocalRing Rh] [Algebra R Rh] [Stacks.IsLocalRing.IsHenselization R L Rh] :
     IndEtale R Rh :=
-  IsHenselization.ind_etale (R := R) (L := L) (Rh := Rh)
+  Stacks.IsLocalRing.IsHenselization.ind_etale (R := R) (L := L) (Rh := Rh)
 
 section Lift
 
@@ -153,15 +154,15 @@ theorem existsUnique_henselization_map
     [CommRing B] [HenselianLocalRing B]
     [Algebra R A] [Algebra R Ah] [Algebra A Ah] [IsScalarTower R A Ah]
     [Algebra R B] [Algebra A B] [IsScalarTower R A B]
-    [IsHenselization A (ResidueField A) Ah] [IsLocalHom (algebraMap A B)] :
+    [Stacks.IsLocalRing.IsHenselization A (ResidueField A) Ah] [IsLocalHom (algebraMap A B)] :
     ∃ f : Ah →ₐ[R] B, IsLocalHom f ∧
       f.toRingHom.comp (algebraMap A Ah) = algebraMap A B ∧
       (∀ f' : Ah →ₐ[R] B, IsLocalHom f' →
         f'.toRingHom.comp (algebraMap A Ah) = algebraMap A B → f' = f) := by
-  let : IsLocalHom (algebraMap A Ah) := IsHenselization.isLocalHom (L := ResidueField A)
+  let : IsLocalHom (algebraMap A Ah) := Stacks.IsLocalRing.IsHenselization.isLocalHom (L := ResidueField A)
   obtain ⟨f, hf, huniq⟩ := existsUnique_isLocalHom_of_indEtale (C := B)
     (indEtale_of_isHenselization (ResidueField A) (Rh := Ah))
-    (IsHenselization.residueField_map_bijective (R := A) (Rh := Ah)).2
+    (Stacks.IsLocalRing.IsHenselization.residueField_map_bijective (R := A) (Rh := Ah)).2
   refine ⟨f.restrictScalars R, ⟨hf.map_nonunit⟩, RingHom.ext fun a => f.commutes a,
     fun f' hf' hcomp => AlgHom.ext fun x => AlgHom.congr_fun (huniq
       { f'.toRingHom with commutes' := fun a => RingHom.congr_fun hcomp a }
@@ -173,7 +174,7 @@ theorem isHenselization_of_indEtale_of_surjective
     {A B : Type*} [CommRing A] [IsLocalRing A]
     [CommRing B] [HenselianLocalRing B] [Algebra A B] [IsLocalHom (algebraMap A B)]
     (h : IndEtale A B) (hs : Function.Surjective (ResidueField.map (algebraMap A B))) :
-    IsHenselization A (ResidueField A) B :=
+    Stacks.IsLocalRing.IsHenselization A (ResidueField A) B :=
   ⟨inferInstance, h,
     RingEquiv.ofBijective _ ⟨RingHom.injective _, hs⟩, fun a => ResidueField.map_residue _ a⟩
 
@@ -195,15 +196,15 @@ theorem exists_isHenselization_of_indEtale
     [CommRing C] [IsLocalRing C] [Field L] [Algebra (ResidueField A) L]
     [Algebra A B] [Algebra B C] [Algebra A C] [IsScalarTower A B C]
     [IsLocalHom (algebraMap A B)] [IsLocalHom (algebraMap B C)]
-    [IsHenselization A L C] (hi : IndEtale B C) :
+    [Stacks.IsLocalRing.IsHenselization A L C] (hi : IndEtale B C) :
     ∃ alg : Algebra (ResidueField B) L,
       letI := alg
-      IsHenselization B L C ∧
+      Stacks.IsLocalRing.IsHenselization B L C ∧
         (IsSepClosure (ResidueField A) L → IsSepClosure (ResidueField B) L) := by
-  obtain ⟨e, he⟩ := IsHenselization.exists_residueFieldEquiv (R := A) (L := L) (Rh := C)
+  obtain ⟨e, he⟩ := Stacks.IsLocalRing.IsHenselization.exists_residueFieldEquiv (R := A) (L := L) (Rh := C)
   let φ := e.symm.toRingHom.comp (ResidueField.map (algebraMap B C))
   let := φ.toAlgebra
-  refine ⟨φ.toAlgebra, ⟨IsHenselization.henselian (R := A) (L := L), hi, e, fun b => ?_⟩,
+  refine ⟨φ.toAlgebra, ⟨Stacks.IsLocalRing.IsHenselization.henselian (R := A) (L := L), hi, e, fun b => ?_⟩,
     fun hs => ?_⟩
   · change e (e.symm (ResidueField.map (algebraMap B C) (residue B b))) = _
     rw [e.apply_symm_apply, ResidueField.map_residue]
@@ -237,3 +238,4 @@ theorem residueFieldMap_surjective_of_tower
 end StacksDraft
 
 end
+end Stacks

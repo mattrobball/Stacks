@@ -52,9 +52,10 @@ homogeneous elements.
   on a homomorphism into a shift is [Tag 09LC](https://stacks.math.columbia.edu/tag/09LC).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGradedModule CochainComplex.HomComplex
+open _root_.CategoryTheory DifferentialGradedModule CochainComplex.HomComplex
 
 universe u
 
@@ -208,3 +209,4 @@ theorem cohomologyEndomorphismComparison_mk (k : ℤ) (a : A.Cocycle k) :
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

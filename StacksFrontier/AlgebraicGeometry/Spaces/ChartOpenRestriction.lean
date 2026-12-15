@@ -56,15 +56,17 @@ either side when it is applied to presheaves of modules.
 * [Stacks Project, Tag 03G6](https://stacks.math.columbia.edu/tag/03G6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 variable {B S hS F} in
@@ -113,7 +115,7 @@ theorem openSubSchemeHomOfRestrict_comp_left {A A' : BigFppfOver B S hS} (σ : A
         (openSubHom A' ((BigFppfOver.toScheme B S hS).map σ ⁻¹ᵁ O)) ≫
       (BigFppfOver.toScheme B S hS).map σ
   rw [toScheme_map_openSubHom, toScheme_map_openSubHom]
-  exact morphismRestrict_ι _ O
+  exact AlgebraicGeometry.morphismRestrict_ι _ O
 
 variable {B S hS F} in
 /-- The restriction of a morphism of the big fppf category over `S` to an open of its target
@@ -176,8 +178,8 @@ theorem openChartRestrict_naturality {U V : SmallEtale B S hS F} (g : V ⟶ U)
   change (chartScheme V).homOfLE ((Opens.map (chartSchemeMap g).base).map i).le ≫
       (chartSchemeMap g ∣_ O') =
     (chartSchemeMap g ∣_ O) ≫ (chartScheme U).homOfLE i.le
-  rw [← cancel_mono O'.ι, Category.assoc, Category.assoc, morphismRestrict_ι,
-    Scheme.homOfLE_ι, morphismRestrict_ι, ← Category.assoc, Scheme.homOfLE_ι]
+  rw [← cancel_mono O'.ι, Category.assoc, Category.assoc, AlgebraicGeometry.morphismRestrict_ι,
+    AlgebraicGeometry.Scheme.homOfLE_ι, AlgebraicGeometry.morphismRestrict_ι, ← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
 
 /-- `AlgebraicGeometry.Space.openChartRestrict` as a natural transformation: the Zariski opens
 of the smaller chart scheme obtained as preimages, read as étale charts of `F`, map naturally
@@ -191,3 +193,4 @@ noncomputable def openChartRestrictNatTrans {U V : SmallEtale B S hS F} (g : V �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

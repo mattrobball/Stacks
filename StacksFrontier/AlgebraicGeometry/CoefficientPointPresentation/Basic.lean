@@ -120,7 +120,7 @@ file:
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction Stacks.AssociatedSheaf
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.AssociatedSheaf
 
 universe u v w
 

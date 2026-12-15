@@ -23,17 +23,19 @@ first-order thickening (Stacks 0D1K) is read on the functions of the base.
 * [Stacks Project, Tag 0D1K](https://stacks.math.columbia.edu/tag/0D1K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] MorphismOfTopoi.preservesFiniteLimits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {W X Y : AlgebraicSpaces B S hS}
 
 /-- Discrete limits of presheaves of sets on the small étale site (instance search times out
@@ -61,13 +63,13 @@ the inverse image of `t` along `h` by the structure map `h^♯ : h⁻¹𝒪_Y �
 theorem globalSectionMap_comp_forget_map_inverseImageStructureSheafMap (u : W ⟶ X) (h : X ⟶ Y)
     (t : ⊤_ _ ⟶ (sheafCompose (SmallEtale.topology B S hS Y.obj) (forget CommRingCat.{u})).obj
       (smallEtaleRingedTopos B S hS Y).O) :
-    (smallEtaleRingedToposHom B S hS (u ≫ h)).toToposHom.inverseImage.globalSectionMap t ≫
+    (CategoryTheory.Functor.globalSectionMap (smallEtaleRingedToposHom B S hS (u ≫ h)).toToposHom.inverseImage t) ≫
         (sheafCompose (SmallEtale.topology B S hS W.obj) (forget CommRingCat.{u})).map
           (inverseImageStructureSheafMap B S hS u h) =
-      (smallEtaleRingedToposHom B S hS u).toToposHom.inverseImage.globalSectionMap
-        ((smallEtaleRingedToposHom B S hS h).toToposHom.inverseImage.globalSectionMap t ≫
+      (CategoryTheory.Functor.globalSectionMap (smallEtaleRingedToposHom B S hS u).toToposHom.inverseImage
+        ((CategoryTheory.Functor.globalSectionMap (smallEtaleRingedToposHom B S hS h).toToposHom.inverseImage t) ≫
           (sheafCompose (SmallEtale.topology B S hS X.obj) (forget CommRingCat.{u})).map
-            (smallEtaleRingedToposHom B S hS h).fSharpInverseImage) := by
+            (smallEtaleRingedToposHom B S hS h).fSharpInverseImage)) := by
   have hc : (sheafCompose (SmallEtale.topology B S hS W.obj) (forget CommRingCat.{u})).map
       ((smallEtaleRingedToposHom_compInverseImageRingIso B S hS u h).inv.app
         (smallEtaleRingedTopos B S hS Y).O) =
@@ -93,12 +95,13 @@ theorem globalSectionMap_comp_forget_map_inverseImageStructureSheafMap (u : W �
           (smallEtaleRingedToposHom B S hS h).fSharpInverseImage)))
   refine (congrArg (_ ≫ ·) hm).trans ?_
   refine (Category.assoc _ _ _).symm.trans ?_
-  refine (congrArg (· ≫ _) (Functor.globalSectionMap_comp_inv_app
+  refine (congrArg (· ≫ _) (CategoryTheory.Functor.globalSectionMap_comp_inv_app
     (F := (smallEtaleRingedToposHom B S hS h).toToposHom.inverseImage)
     (G := (smallEtaleRingedToposHom B S hS u).toToposHom.inverseImage)
     (smallEtaleRingedToposHom_compInverseImageIso B S hS u h) t)).trans ?_
-  exact Functor.globalSectionMap_comp _ _ _
+  exact CategoryTheory.Functor.globalSectionMap_comp _ _ _
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

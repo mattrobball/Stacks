@@ -47,11 +47,12 @@ base and the equivalences and homeomorphisms of point spaces they induce, and th
 relocalization to a smaller base.
 -/
 
+namespace Stacks
 @[expose] public section
 
 attribute [local implicit_reducible] AlgebraicGeometry.curvesProjectionOver
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
 
@@ -158,7 +159,7 @@ private noncomputable def fieldPointOverLargerBase
     (F : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (p : Space.FieldValuedPoint B S hS F) :
     Space.FieldValuedPoint B S' hS'
-      ((OverShriek.relocalizePresheafFunctor g).obj F) where
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F) where
   carrier := p.carrier
   contained := p.contained
   toBase := p.toBase ≫ g.hom
@@ -170,7 +171,7 @@ private noncomputable def fieldPointOverSmallerBase
     (g : B.obj hS ⟶ B.obj hS')
     (F : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (p : Space.FieldValuedPoint B S' hS'
-      ((OverShriek.relocalizePresheafFunctor g).obj F)) :
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F)) :
     Space.FieldValuedPoint B S hS F where
   carrier := p.carrier
   contained := p.contained
@@ -185,7 +186,7 @@ private theorem fieldPointOverLargerBase_dominates
     {p q : Space.FieldValuedPoint B S hS F}
     (h : Space.FieldValuedPoint.Dominates B S hS F p q) :
     Space.FieldValuedPoint.Dominates B S' hS'
-      ((OverShriek.relocalizePresheafFunctor g).obj F)
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F)
       (fieldPointOverLargerBase B S S' hS hS' g F p)
       (fieldPointOverLargerBase B S S' hS hS' g F q) := by
   obtain ⟨f, hf⟩ := h
@@ -194,7 +195,7 @@ private theorem fieldPointOverLargerBase_dominates
   change (⟨f.left ≫ ⟨q.toBase⟩, _⟩ : Σ a, F.obj (Opposite.op (Over.mk a))) =
     ⟨⟨p.toBase⟩, p.value⟩
   rw [← hf]
-  exact OverShriek.sigmaMk_eq F q.value _ f rfl
+  exact CategoryTheory.OverShriek.sigmaMk_eq F q.value _ f rfl
 
 private theorem fieldPointOverSmallerBase_dominates
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S S' : Scheme.{u})
@@ -202,9 +203,9 @@ private theorem fieldPointOverSmallerBase_dominates
     (g : B.obj hS ⟶ B.obj hS')
     (F : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     {p q : Space.FieldValuedPoint B S' hS'
-      ((OverShriek.relocalizePresheafFunctor g).obj F)}
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F)}
     (h : Space.FieldValuedPoint.Dominates B S' hS'
-      ((OverShriek.relocalizePresheafFunctor g).obj F) p q) :
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F) p q) :
     Space.FieldValuedPoint.Dominates B S hS F
       (fieldPointOverSmallerBase B S S' hS hS' g F p)
       (fieldPointOverSmallerBase B S S' hS hS' g F q) := by
@@ -216,7 +217,7 @@ private theorem fieldPointOverSmallerBase_dominates
     Over.homMk f.left hw
   refine ⟨f', ?_⟩
   have hh := congrArg Subtype.val hf
-  have hh' := OverShriek.sigmaMk_eq F q.value.val.2
+  have hh' := CategoryTheory.OverShriek.sigmaMk_eq F q.value.val.2
     (Over.homMk f.left rfl : Over.mk (f.left ≫ q.value.val.1) ⟶
       Over.mk q.value.val.1) f' rfl
   exact eq_of_heq ((Sigma.mk.inj_iff.mp (hh'.symm.trans hh)).2)
@@ -227,7 +228,7 @@ private noncomputable def pointsOverLargerBaseEquiv
     (g : B.obj hS ⟶ B.obj hS')
     (F : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
     AlgebraicGeometry.Space.points B S hS F ≃ AlgebraicGeometry.Space.points B S' hS'
-      ((OverShriek.relocalizePresheafFunctor g).obj F) where
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F) where
   toFun := Quot.map (fieldPointOverLargerBase B S S' hS hS' g F) (by
     rintro p q ⟨r, hp, hq⟩
     exact ⟨fieldPointOverLargerBase B S S' hS hS' g F r,
@@ -260,7 +261,7 @@ private theorem pointsOverLargerBaseEquiv_naturality
     {F G : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
     (x : AlgebraicGeometry.Space.points B S hS F) :
     pointsOverLargerBaseEquiv B S S' hS hS' g G (Space.pointsMap B S hS F f x) =
-      Space.pointsMap B S' hS' _ ((OverShriek.relocalizePresheafFunctor g).map f)
+      Space.pointsMap B S' hS' _ ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f)
         (pointsOverLargerBaseEquiv B S S' hS hS' g F x) := by
   induction x using Quot.inductionOn with | h x => rfl
 
@@ -282,7 +283,7 @@ private theorem presheaf_property_relocalize_iff
     (F : AlgebraicSpaces B S hS) (f : yoneda.obj U ⟶ F.obj) :
     (P.inverseImage (AlgebraicGeometry.BigFppfOver.toScheme B S' hS')).presheaf
       ((relocalizedYonedaIso g U).hom ≫
-        (OverShriek.relocalizePresheafFunctor g).map f) ↔
+        (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f) ↔
       (P.inverseImage (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf f := by
   let d := smallerBaseEquivalenceData B S S' hS hS' g
   let a : schemeSpace_ U ⟶ F := ObjectProperty.homMk f
@@ -290,7 +291,7 @@ private theorem presheaf_property_relocalize_iff
   let e := relocalizedYonedaIso g U ≪≫ (d.2.app (schemeSpace_ U)).symm
   have hw : e.hom ≫ (d.1.functor.map a).hom.left =
       ((relocalizedYonedaIso g U).hom ≫
-        (OverShriek.relocalizePresheafFunctor g).map f) ≫ (d.2.app F).inv := by
+        (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f) ≫ (d.2.app F).inv := by
     dsimp [e]
     simpa only [Category.assoc, Functor.comp_map, ObjectProperty.ι_map, Over.forget_map,
       ObjectProperty.homMk_hom, a] using
@@ -340,7 +341,7 @@ private theorem isQuasiCompact_relocalize_iff
     [MorphismProperty.IsLocalAtTarget (@Surjective.{u}) Scheme.fppfPrecoverage]
     (F : AlgebraicSpaces B S hS) :
     AlgebraicGeometry.Space.IsQuasiCompactSpace B S' hS'
-        ((OverShriek.relocalizePresheafFunctor g).obj F.obj) ↔
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F.obj) ↔
       AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS F.obj := by
   constructor
   · rintro ⟨U, a, hU, ha, hae⟩
@@ -348,7 +349,7 @@ private theorem isQuasiCompact_relocalize_iff
     let f := relocalizedChartMap g a
     let e := relocalizedChartIso g a
     have hfac : (relocalizedYonedaIso g T).hom ≫
-        (OverShriek.relocalizePresheafFunctor g).map f = yoneda.map e.hom ≫ a := by
+        (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f = yoneda.map e.hom ≫ a := by
       have hh := congrArg (fun k => yoneda.map e.hom ≫ k)
         (relocalizedChartMap_fac g a)
       dsimp only [e] at hh
@@ -366,7 +367,7 @@ private theorem isQuasiCompact_relocalize_iff
         ((isEtale_from_scheme_iff B S' hS' U a).mp hae)
   · rintro ⟨U, a, hU, ha, hae⟩
     let f := (relocalizedYonedaIso g U).hom ≫
-      (OverShriek.relocalizePresheafFunctor g).map a
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map a
     refine ⟨(Over.map g).obj U, f, hU, ?_, ?_⟩
     · exact (presheaf_property_relocalize_iff B S S' hS hS' g (@Surjective.{u}) U F a).mpr ha
     · exact (isEtale_from_scheme_iff B S' hS' ((Over.map g).obj U) f).mpr
@@ -463,7 +464,7 @@ private theorem pointsSchemeBaseEquiv_naturality
     (x : AlgebraicGeometry.Space.points B S hS (yoneda.obj T)) :
     pointsOverLargerBaseEquiv B S S' hS hS' g F (Space.pointsMap B S hS _ a x) =
       Space.pointsMap B S' hS' _
-        ((relocalizedYonedaIso g T).hom ≫ (OverShriek.relocalizePresheafFunctor g).map a)
+        ((relocalizedYonedaIso g T).hom ≫ (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map a)
         (pointsSchemeBaseEquiv B S S' hS hS' g T x) := by
   rw [pointsOverLargerBaseEquiv_naturality]
   change _ = Space.pointsMap B S' hS' _ _
@@ -480,11 +481,11 @@ private noncomputable def pointsOverLargerBaseHomeomorph
     (F : AlgebraicSpaces B S hS) :
     letI := spacePointTopology B S hS F.obj F.property
     letI := spacePointTopology B S' hS'
-      ((OverShriek.relocalizePresheafFunctor g).obj F.obj)
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F.obj)
       (AlgebraicGeometry.isAlgebraicSpace_viewOver B S S' hS hS' g F.obj F.property)
     AlgebraicGeometry.Space.points B S hS F.obj ≃ₜ AlgebraicGeometry.Space.points B S' hS'
-      ((OverShriek.relocalizePresheafFunctor g).obj F.obj) := by
-  let F' := (OverShriek.relocalizePresheafFunctor g).obj F.obj
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F.obj) := by
+  let F' := (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F.obj
   let hF' := AlgebraicGeometry.isAlgebraicSpace_viewOver B S S' hS hS' g F.obj F.property
   letI := spacePointTopology B S hS F.obj F.property
   letI := spacePointTopology B S' hS' F' hF'
@@ -496,7 +497,7 @@ private noncomputable def pointsOverLargerBaseHomeomorph
     let hU' := AlgebraicGeometry.isAlgebraicSpace_yoneda B S' hS' U'
     let := spacePointTopology B S hS (yoneda.obj U) hU
     let := spacePointTopology B S' hS' (yoneda.obj U') hU'
-    let a' := (relocalizedYonedaIso g U).hom ≫ (OverShriek.relocalizePresheafFunctor g).map a
+    let a' := (relocalizedYonedaIso g U).hom ≫ (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map a
     have hs' := (presheaf_property_relocalize_iff B S S' hS hS' g
       (@Surjective.{u}) U F a).mpr hs
     have he' := (presheaf_property_relocalize_iff B S S' hS hS' g
@@ -531,20 +532,20 @@ private theorem isClosed_relocalize_iff
     spaceIsClosedMorphism B S' hS'
         (AlgebraicGeometry.isAlgebraicSpace_viewOver B S S' hS hS' g F.obj F.property)
         (AlgebraicGeometry.isAlgebraicSpace_viewOver B S S' hS hS' g G.obj G.property)
-        ((OverShriek.relocalizePresheafFunctor g).map f.hom) ↔
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom) ↔
       spaceIsClosedMorphism B S hS F.property G.property f.hom := by
   let := spacePointTopology B S hS F.obj F.property
   let := spacePointTopology B S hS G.obj G.property
   let := spacePointTopology B S' hS'
-    ((OverShriek.relocalizePresheafFunctor g).obj F.obj)
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F.obj)
     (AlgebraicGeometry.isAlgebraicSpace_viewOver B S S' hS hS' g F.obj F.property)
   let := spacePointTopology B S' hS'
-    ((OverShriek.relocalizePresheafFunctor g).obj G.obj)
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj G.obj)
     (AlgebraicGeometry.isAlgebraicSpace_viewOver B S S' hS hS' g G.obj G.property)
   let EF := pointsOverLargerBaseHomeomorph B S S' hS hS' g F
   let EG := pointsOverLargerBaseHomeomorph B S S' hS hS' g G
   let p := Space.pointsMap B S hS F.obj f.hom
-  let p' := Space.pointsMap B S' hS' _ ((OverShriek.relocalizePresheafFunctor g).map f.hom)
+  let p' := Space.pointsMap B S' hS' _ ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom)
   have hw (x) : EG (p x) = p' (EF x) :=
     pointsOverLargerBaseEquiv_naturality B S S' hS hS' g f.hom x
   constructor
@@ -564,12 +565,12 @@ private theorem isClosed_relocalize_iff
 private theorem relocalizePreservesPullbacks
     {C : Type*} [Category.{u} C] {U V : C} (f : V ⟶ U) :
     PreservesLimitsOfShape WalkingCospan
-      (OverShriek.relocalizePresheafFunctor f) := by
-  let PFV := OverShriek.presheafFunctorToOver (U := V)
-  let PFU := OverShriek.presheafFunctorToOver (U := U)
-  let RF := OverShriek.relocalizePresheafFunctor f
-  let : PFV.IsEquivalence := (OverShriek.presheafEquivalence (U := V)).isEquivalence_functor
-  let : PFU.IsEquivalence := (OverShriek.presheafEquivalence (U := U)).isEquivalence_functor
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor f) := by
+  let PFV := CategoryTheory.OverShriek.presheafFunctorToOver (U := V)
+  let PFU := CategoryTheory.OverShriek.presheafFunctorToOver (U := U)
+  let RF := CategoryTheory.OverShriek.relocalizePresheafFunctor f
+  let : PFV.IsEquivalence := (CategoryTheory.OverShriek.presheafEquivalence (U := V)).isEquivalence_functor
+  let : PFU.IsEquivalence := (CategoryTheory.OverShriek.presheafEquivalence (U := U)).isEquivalence_functor
   let : PreservesLimitsOfShape WalkingCospan PFV := inferInstance
   let : PreservesLimitsOfShape WalkingCospan PFU := inferInstance
   let : ReflectsLimitsOfShape WalkingCospan PFU := inferInstance
@@ -584,7 +585,7 @@ private theorem relocalizePreservesPullbacks
       (PFV ⋙ Over.map (yoneda.map f)) := inferInstance
   let : PreservesLimitsOfShape WalkingCospan (RF ⋙ PFU) :=
     preservesLimitsOfShape_of_natIso
-      (OverShriek.relocalizePresheafFunctorToOverIso f).symm
+      (CategoryTheory.OverShriek.relocalizePresheafFunctorToOverIso f).symm
   exact preservesLimitsOfShape_of_reflects_of_preserves RF PFU
 
 attribute [local instance] relocalizePreservesPullbacks
@@ -597,11 +598,11 @@ private theorem presheaf_property_of_relocalize
     {F G : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : F ⟶ G) (hrep : yoneda.relativelyRepresentable f)
     (hf : (P.inverseImage (AlgebraicGeometry.BigFppfOver.toScheme B S' hS')).presheaf
-      ((OverShriek.relocalizePresheafFunctor g).map f)) :
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f)) :
     (P.inverseImage (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf f := by
   let Q := P.inverseImage (AlgebraicGeometry.BigFppfOver.toScheme B S hS)
   let Q' := P.inverseImage (AlgebraicGeometry.BigFppfOver.toScheme B S' hS')
-  let R := OverShriek.relocalizePresheafFunctor g
+  let R := CategoryTheory.OverShriek.relocalizePresheafFunctor g
   let j := Over.map g
   let : Q.RespectsIso := inferInstance
   change Q.presheaf f
@@ -648,9 +649,9 @@ private theorem separated_of_relocalize
     (g : B.obj hS ⟶ B.obj hS')
     {F G : AlgebraicSpaces B S hS} (f : F ⟶ G)
     (hf : AlgebraicGeometry.Space.IsSeparated B S' hS'
-      ((OverShriek.relocalizePresheafFunctor g).map f.hom)) :
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom)) :
     AlgebraicGeometry.Space.IsSeparated B S hS f.hom := by
-  let R := OverShriek.relocalizePresheafFunctor g
+  let R := CategoryTheory.OverShriek.relocalizePresheafFunctor g
   let Q := (MorphismProperty.inverseImage
     (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
     (AlgebraicGeometry.BigFppfOver.toScheme B S' hS')).presheaf
@@ -711,10 +712,10 @@ private theorem universallyClosed_of_relocalize
     (hf : spaceUniversallyClosed B S' hS'
       (AlgebraicGeometry.isAlgebraicSpace_viewOver B S S' hS hS' g F.obj F.property)
       (AlgebraicGeometry.isAlgebraicSpace_viewOver B S S' hS hS' g G.obj G.property)
-      ((OverShriek.relocalizePresheafFunctor g).map f.hom)) :
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom)) :
     spaceUniversallyClosed B S hS F.property G.property f.hom := by
   intro Z hZ a
-  let R := OverShriek.relocalizePresheafFunctor g
+  let R := CategoryTheory.OverShriek.relocalizePresheafFunctor g
   let hP := AlgebraicGeometry.isAlgebraicSpace_pullback B S hS a f.hom hZ F.property G.property
   let hZ' := AlgebraicGeometry.isAlgebraicSpace_viewOver B S S' hS hS' g Z hZ
   have h := hf (R.obj Z) hZ' (R.map a)
@@ -737,10 +738,10 @@ private theorem exists_space_over_relocalized
     (g : B.obj hS ⟶ B.obj hS') (F : AlgebraicSpaces B S hS)
     (Z : (AlgebraicGeometry.BigFppfOver B S' hS')ᵒᵖ ⥤ Type u)
     (hZ : AlgebraicGeometry.IsAlgebraicSpace B S' hS' Z)
-    (a : Z ⟶ (OverShriek.relocalizePresheafFunctor g).obj F.obj) :
+    (a : Z ⟶ (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F.obj) :
     ∃ (X : AlgebraicSpaces B S hS)
-      (e : (OverShriek.relocalizePresheafFunctor g).obj X.obj ≅ Z)
-      (b : X ⟶ F), e.hom ≫ a = (OverShriek.relocalizePresheafFunctor g).map b.hom := by
+      (e : (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X.obj ≅ Z)
+      (b : X ⟶ F), e.hom ≫ a = (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map b.hom := by
   let d := smallerBaseEquivalenceData B S S' hS hS' g
   let a₀ := a ≫ (d.2.app F).inv
   let Z₀ : SpacesOverSmallerBase B S S' hS hS' g :=
@@ -754,7 +755,7 @@ private theorem exists_space_over_relocalized
   refine ⟨X, e, b, ?_⟩
   have hn := d.2.hom.naturality b
   change (d.1.functor.map b).hom.left ≫ (d.2.app F).hom =
-    (d.2.app X).hom ≫ (OverShriek.relocalizePresheafFunctor g).map b.hom at hn
+    (d.2.app X).hom ≫ (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map b.hom at hn
   rw [show d.1.functor.map b = d.1.counitIso.hom.app Z₀ ≫ α from
     d.1.functor.map_preimage _] at hn
   have hh := congrArg (fun k => (d.2.app X).inv ≫ k) hn
@@ -765,3 +766,4 @@ end CurvesVersality
 end AlgebraicGeometry
 
 end
+end Stacks

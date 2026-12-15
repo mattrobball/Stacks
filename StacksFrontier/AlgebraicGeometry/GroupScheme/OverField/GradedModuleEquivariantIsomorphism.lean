@@ -58,9 +58,10 @@ elsewhere for this action.
 * [Stacks Project, Tag 0EKL](https://stacks.math.columbia.edu/tag/0EKL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 open MonoidalCategory CartesianMonoidalCategory
 open scoped DirectSum CategoryTheory.MonObj
 
@@ -224,3 +225,4 @@ end GmEquivariant
 end AlgebraicGeometry
 
 end
+end Stacks

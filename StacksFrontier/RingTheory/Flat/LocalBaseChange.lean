@@ -251,7 +251,7 @@ by `IsBaseChange S' f` as in the sibling 00MO, and `𝔪_R R'` by
 `Ideal.map (algebraMap R R') (IsLocalRing.maximalIdeal R)`. The source's unused hypotheses `S`
 local, `R → S` local and `S → S'` local are dropped, and `R → R'` local is implied by `hm`. See
 the module docstring."]
-public theorem baseChange_of_map_maximalIdeal_eq_maximalIdeal
+public theorem _root_.Stacks.Module.Flat.baseChange_of_map_maximalIdeal_eq_maximalIdeal
     {R S R' S' M M' : Type*} [CommRing R] [CommRing S] [CommRing R'] [CommRing S']
     [IsLocalRing R] [IsLocalRing R'] [IsLocalRing S']
     [IsNoetherianRing R'] [IsNoetherianRing S']

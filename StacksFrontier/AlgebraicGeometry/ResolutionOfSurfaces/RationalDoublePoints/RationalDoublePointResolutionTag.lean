@@ -25,13 +25,15 @@ as in Situation [Stacks, Tag 0BGC].
 * [Stacks Project, Tag 0BGC](https://stacks.math.columbia.edu/tag/0BGC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Let `(A, 𝔪, κ)` be a local normal Nagata domain of dimension two which defines a rational
 singularity, whose completion is normal, and which is Gorenstein. Then there exists a finite
@@ -46,11 +48,11 @@ theorem exists_singularPointBlowupChain_isRegular_of_definesRationalSingularity
     (hcompletion : IsNormalDomain (AdicCompletion (maximalIdeal A) A))
     (hgorenstein : letI : IsNoetherianRing A := hnagata.isNoetherianRing
       Dualizing.IsGorensteinLocalRing A) :
-    ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
       SingularPointBlowupChain (fun W => IsNormal W ∧ (singularLocus W).Finite ∧
           ∀ w ∈ singularLocus W, ∃ S : RationalDoublePointSituation.{u},
             Nonempty (S.A ≃+* W.presheaf.stalk w))
-        (Spec (.of A)) Y f ∧ IsRegular Y := by
+        (AlgebraicGeometry.Spec (.of A)) Y f ∧ IsRegular Y := by
   obtain ⟨Y, f, hchain, hreg⟩ := exists_singularPointBlowupChain_isRegular_of_levels
     rationalDoublePointLevel (fun n _ _ _ _ _ _ e x h => rationalDoublePointLevel_ringEquiv n e x h)
     (fun n R _ _ _ x h => rationalDoublePointLevel_adicCompletion n R x h)
@@ -68,8 +70,8 @@ theorem exists_singularPointBlowupChain_isNormal_isRegular (A : Type u) [CommRin
     (hdim : ringKrullDim A = 2) (hrational : DefinesRationalSingularity A)
     (hcompletion : IsNormalDomain (AdicCompletion (maximalIdeal A) A))
     (hgorenstein : Dualizing.IsGorensteinLocalRing A) :
-    ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
-      SingularPointBlowupChain IsNormal (Spec (.of A)) Y f ∧ IsRegular Y := by
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
+      SingularPointBlowupChain IsNormal (AlgebraicGeometry.Spec (.of A)) Y f ∧ IsRegular Y := by
   obtain ⟨Y, f, hchain, hreg⟩ :=
     exists_singularPointBlowupChain_isRegular_of_definesRationalSingularity A hnagata hdim
       hrational hcompletion hgorenstein
@@ -78,3 +80,4 @@ theorem exists_singularPointBlowupChain_isNormal_isRegular (A : Type u) [CommRin
 end AlgebraicGeometry
 
 end
+end Stacks

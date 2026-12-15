@@ -37,15 +37,17 @@ here.
 * [Stacks Project, Tag 06YS](https://stacks.math.columbia.edu/tag/06YS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u
 
-variable (X : RingedSpace.{u, u})
+variable (X : AlgebraicGeometry.RingedSpace.{u, u})
   [HasWeakSheafify (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}]
   [(Opens.grothendieckTopology X.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).Additive]
@@ -73,3 +75,4 @@ public theorem exists_isKFlat_isFlat_quasiIso_epi
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

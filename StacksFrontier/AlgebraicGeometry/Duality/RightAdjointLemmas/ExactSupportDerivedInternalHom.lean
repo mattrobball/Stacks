@@ -73,9 +73,10 @@ isomorphism of [Stacks, Tag 0A75] from sheaves of modules to complexes up to hom
 * [Stacks Project, Tag 079P](https://stacks.math.columbia.edu/tag/079P)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -270,3 +271,4 @@ theorem existsUnique_derivedModulePushforwardDerivedSheafHomExactSupportIso :
 end RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 
 end
+end Stacks

@@ -39,13 +39,15 @@ the structure map on a summand.
 * [Stacks Project, Tag 0FRF](https://stacks.math.columbia.edu/tag/0FRF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 attribute [local instance] GradedAlgebra.sectionsGOne GradedAlgebra.sectionsGMul
   GradedAlgebra.sectionsGRing Stacks.uliftIntAlgebra
@@ -204,3 +206,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

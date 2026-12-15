@@ -63,14 +63,16 @@ exception because the trivial range *is* its whole content.
 * [The Stacks Project, Definition 20.46.1 (08C4)](https://stacks.math.columbia.edu/tag/08C4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace ZeroObject
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace ZeroObject
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 /-- Homology is a subquotient of the term in the same degree, so it vanishes wherever that term
 does. -/
@@ -103,11 +105,12 @@ end StrictlyPerfect
 namespace AlgebraicGeometry
 
 namespace RingedSpace
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 /-- A complex of `𝒪_X`-modules all of whose terms in degrees at least `m` vanish is
 `m`-pseudo-coherent in the sense of Stacks 08CB: the zero complex, on the whole space, is an
 approximation to it in those degrees. -/
-public theorem isPseudoCoherentComplexFrom_of_isZero_X {X : RingedSpace.{u, u}}
+public theorem isPseudoCoherentComplexFrom_of_isZero_X {X : AlgebraicGeometry.RingedSpace.{u, u}}
     (E : CochainComplex (StrictlyPerfect.OXMod.{u, u} X) ℤ) (m : ℤ)
     (h : ∀ j : ℤ, m ≤ j → IsZero (E.X j)) : IsPseudoCoherentComplexFrom E m := by
   intro _
@@ -123,7 +126,7 @@ public theorem isPseudoCoherentComplexFrom_of_isZero_X {X : RingedSpace.{u, u}}
 /-- An object of the derived category of `𝒪_X`-modules concentrated in degree zero is
 `m`-pseudo-coherent for every positive `m`: it is represented by a complex supported in degree
 zero, which vanishes in all degrees at least `m`. -/
-public theorem isPseudoCoherentFrom_singleFunctor_of_pos {X : RingedSpace.{u, u}}
+public theorem isPseudoCoherentFrom_singleFunctor_of_pos {X : AlgebraicGeometry.RingedSpace.{u, u}}
     [HasDerivedCategory.{u + 1} (StrictlyPerfect.OXMod.{u, u} X)]
     (A : StrictlyPerfect.OXMod.{u, u} X) {m : ℤ} (hm : 0 < m) :
     IsPseudoCoherentFrom
@@ -138,22 +141,24 @@ end RingedSpace
 attribute [local instance] HasDerivedCategory.standard
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- For a closed immersion `i : U ⟶ Y` of schemes and a sheaf of `𝒪_U`-modules `A`, the local
 condition of Stacks 09UI holds for `A` in degree zero and every positive `m`: the derived
 pushforward along `i` is again concentrated in degree zero, because `i_*` is exact. -/
-public theorem isPseudoCoherentFromAfterPushforward_singleFunctor_of_pos {U Y : Scheme.{u}}
-    (i : U ⟶ Y) [IsClosedImmersion i] (A : U.Modules) {m : ℤ} (hm : 0 < m) :
+public theorem isPseudoCoherentFromAfterPushforward_singleFunctor_of_pos {U Y : AlgebraicGeometry.Scheme.{u}}
+    (i : U ⟶ Y) [AlgebraicGeometry.IsClosedImmersion i] (A : U.Modules) {m : ℤ} (hm : 0 < m) :
     IsPseudoCoherentFromAfterPushforward i
       ((DerivedCategory.singleFunctor U.Modules 0).obj A) m := by
   rw [isPseudoCoherentFromAfterPushforward_iff]
   exact RingedSpace.IsPseudoCoherentFrom.of_iso.{u, u + 1}
     (RingedSpace.isPseudoCoherentFrom_singleFunctor_of_pos.{u} _ hm)
-    ((Functor.mapDerivedCategorySingleFunctor (pushforward i) 0).app A).symm
+    ((Functor.mapDerivedCategorySingleFunctor (AlgebraicGeometry.Scheme.Modules.pushforward i) 0).app A).symm
 
 end Scheme.Modules
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- **Stacks 09UM, the positive degrees.** For a morphism of schemes locally of finite type,
 every sheaf of `𝒪_X`-modules is relatively `m`-pseudo-coherent whenever `0 < m`.
@@ -165,10 +170,10 @@ closed immersions into affine space are the ones produced by
 of them holds because the restriction of a sheaf of modules is still concentrated in degree
 zero. -/
 @[stacks 09UM "positive_degrees"]
-public theorem isModulePseudoCoherentFrom_of_pos {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (F : X.Modules) {m : ℤ} (hm : 0 < m) :
+public theorem isModulePseudoCoherentFrom_of_pos {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) {m : ℤ} (hm : 0 < m) :
     IsModulePseudoCoherentFrom f F m := by
-  refine ⟨S.affineOpens, id, iSup_affineOpens_eq_top S, fun V ↦ ?_⟩
+  refine ⟨S.affineOpens, id, AlgebraicGeometry.iSup_affineOpens_eq_top S, fun V ↦ ?_⟩
   refine ⟨{U : X.affineOpens // U.val ≤ f ⁻¹ᵁ (V : S.affineOpens).val}, fun u ↦ u.val, ?_,
       fun u ↦ ?_⟩
   · refine le_antisymm (iSup_le fun u ↦ u.property) fun x hx ↦ ?_
@@ -178,9 +183,9 @@ public theorem isModulePseudoCoherentFrom_of_pos {X S : Scheme.{u}} (f : X ⟶ S
     have := hi
     exact ⟨u.property, n, i, hi, hover, Scheme.Modules.IsPseudoCoherentFromAfterPushforward.of_iso i
       (Scheme.Modules.isPseudoCoherentFromAfterPushforward_singleFunctor_of_pos i
-        ((Scheme.Modules.restrictFunctor (u.val).val.ι).obj F) hm)
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (u.val).val.ι).obj F) hm)
       ((Functor.mapDerivedCategorySingleFunctor
-        (Scheme.Modules.restrictFunctor (u.val).val.ι) 0).app F).symm⟩
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor (u.val).val.ι) 0).app F).symm⟩
 
 end Scheme.Hom
 
@@ -229,17 +234,17 @@ namespace AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- The comparison of Stacks 09VF and Stacks 09UJ at the structure sheaf, in a single degree:
 `AlgebraicGeometry.RelativeStructureSheafComparison` is this statement for every witness of local
 finiteness of type and every degree, as `AlgebraicGeometry.relativeStructureSheafComparison_iff`
 records. -/
-public abbrev RelativeStructureSheafComparisonAt {X S : Scheme.{u}} (f : X ⟶ S)
-    (hft : LocallyOfFiniteType f) (m : ℤ) : Prop :=
+public abbrev RelativeStructureSheafComparisonAt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (hft : AlgebraicGeometry.LocallyOfFiniteType f) (m : ℤ) : Prop :=
   letI := hft
   Scheme.Hom.IsModulePseudoCoherentFrom f (SheafOfModules.unit X.ringCatSheaf) m ↔
-    ∀ (U : X.Opens) (hU : IsAffineOpen U) (V : S.Opens) (hV : IsAffineOpen V)
+    ∀ (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (V : S.Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
       (e : U ≤ f ⁻¹ᵁ V),
       letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U e).hom.toAlgebra
       letI : Algebra.FiniteType Γ(S, V) Γ(X, U) := algebraFiniteType_appLE f U hU V hV e
@@ -250,7 +255,7 @@ public abbrev RelativeStructureSheafComparisonAt {X S : Scheme.{u}} (f : X ⟶ S
 `AlgebraicGeometry.RelativeStructureSheafComparisonAt` asserted for every degree. -/
 public theorem relativeStructureSheafComparison_iff :
     RelativeStructureSheafComparison f ↔
-      ∀ (hft : LocallyOfFiniteType f) (m : ℤ), RelativeStructureSheafComparisonAt f hft m :=
+      ∀ (hft : AlgebraicGeometry.LocallyOfFiniteType f) (m : ℤ), RelativeStructureSheafComparisonAt f hft m :=
   Iff.rfl
 
 /-- At every compatible pair of affine opens of a morphism locally of finite type, `Γ(X, U)` is
@@ -260,8 +265,8 @@ relatively `m`-pseudo-coherent as a module over itself with respect to `Γ(S, V)
 
 The algebra and finite-type structures are repeated in the proof term so that they are available
 to instance search there, exactly as they are in the statement. -/
-public theorem isModuleRelativelyPseudoCoherentFrom_appLE_of_nonneg [LocallyOfFiniteType f]
-    (U : X.Opens) (hU : IsAffineOpen U) (V : S.Opens) (hV : IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V)
+public theorem isModuleRelativelyPseudoCoherentFrom_appLE_of_nonneg [AlgebraicGeometry.LocallyOfFiniteType f]
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (V : S.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V)
     {m : ℤ} (hm : 0 ≤ m) :
     letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U e).hom.toAlgebra
     letI : Algebra.FiniteType Γ(S, V) Γ(X, U) := algebraFiniteType_appLE f U hU V hV e
@@ -283,7 +288,7 @@ In the degrees `0 < m` both sides hold outright: the left-hand side by
 fact also holds at `m = 0`, so what the comparison still asserts at `m = 0` is exactly relative
 `0`-pseudo-coherence of `𝒪_X` over `S`. -/
 public theorem relativeStructureSheafComparison_of_nonpos
-    (h : ∀ (hft : LocallyOfFiniteType f) (m : ℤ), m ≤ 0 →
+    (h : ∀ (hft : AlgebraicGeometry.LocallyOfFiniteType f) (m : ℤ), m ≤ 0 →
       RelativeStructureSheafComparisonAt f hft m) :
     RelativeStructureSheafComparison f := by
   intro hft m
@@ -297,3 +302,4 @@ public theorem relativeStructureSheafComparison_of_nonpos
 end AlgebraicGeometry
 
 end
+end Stacks

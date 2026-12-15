@@ -79,11 +79,12 @@ between them are proved from `IsScalarTower.of_algebraMap_eq` applied to
 * [Stacks Project, Tag 04NG](https://stacks.math.columbia.edu/tag/04NG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -93,8 +94,9 @@ theorem Ideal.apply_eq_zero_of_map_eq_bot {R₀ S₀ : Type*} [CommRing R₀] [C
   simpa [hI] using Ideal.mem_map_of_mem ψ ha
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A morphism that factors through a space with field étale local ring kills the maximal
 ideal of the target**, stated for a morphism presented together with a factorisation rather than
@@ -438,7 +440,7 @@ a quasi-coherent `𝒪_X`-module `F` and a geometric point `x̄` of `X`, flatnes
 the image of `x̄` in `|X|`, in the chartwise sense of Definition 05VV, is flatness of the
 geometric stalk `F_{x̄}` over `𝒪_{Y, ȳ}`. -/
 theorem isFlatOverAtPoint_iff_isFlatOverAtGeometricPoint {Xs Ys : AlgebraicSpaces B S hS}
-    (f : Xs ⟶ Ys) (F : Modules.{u, u} B S hS Xs.obj Xs.property) [F.IsQuasicoherentOnSite]
+    (f : Xs ⟶ Ys) (F : Modules.{u, u} B S hS Xs.obj Xs.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (xbar : GeometricPoint B S hS Xs.obj) :
     IsFlatOverAtPoint B S hS Xs.property f.hom F xbar.image ↔
       IsFlatOverAtGeometricPoint B S hS f F xbar := by
@@ -509,7 +511,7 @@ over `x`". -/
 the point, as the source states condition (1)"]
 theorem isFlatOverAtGeometricPoint_fieldFibreSpace_iff_isFibreFlatOverAtGeometricPoint_of_image_eq
     {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y) (h : Y ⟶ Z)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (z : FieldValuedPoint B S hS Z.obj)
     (xz : GeometricPoint B S hS (fieldFibreSpace (f ≫ h) z).obj)
     (xbar : GeometricPoint B S hS X.obj)
@@ -538,7 +540,7 @@ cites, rather than at a geometric point. -/
 is the predicate the source cites"]
 theorem isFlatOverAtPoint_fieldFibreSpace_iff_isFibreFlatOverAtGeometricPoint
     {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y) (h : Y ⟶ Z)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (z : FieldValuedPoint B S hS Z.obj)
     (xz : GeometricPoint B S hS (fieldFibreSpace (f ≫ h) z).obj) :
     IsFlatOverAtPoint B S hS (fieldFibreSpace (f ≫ h) z).property
@@ -551,9 +553,9 @@ theorem isFlatOverAtPoint_fieldFibreSpace_iff_isFibreFlatOverAtGeometricPoint
         (geometricPointMap (ObjectProperty.homMk
           (pullback.fst (f.hom ≫ h.hom) (yonedaEquiv.symm z.value)) :
             fieldFibreSpace (f ≫ h) z ⟶ X).hom xz) := by
-  have : ((modulePullback B S hS (ObjectProperty.homMk
+  have : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (ObjectProperty.homMk
       (pullback.fst (f.hom ≫ h.hom) (yonedaEquiv.symm z.value)) :
-        fieldFibreSpace (f ≫ h) z ⟶ X)).obj F).IsQuasicoherentOnSite :=
+        fieldFibreSpace (f ≫ h) z ⟶ X)).obj F)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ F inferInstance
   exact (isFlatOverAtPoint_iff_isFlatOverAtGeometricPoint B S hS _ _ xz).trans
     (isFlatOverAtGeometricPoint_fieldFibreSpace_iff_isFibreFlatOverAtGeometricPoint B S hS f h F
@@ -568,7 +570,7 @@ flat. -/
 U above x as the source states it, read on the local rings of the charts"]
 theorem isFlatOverAtGeometricPoint_fieldFibreSpace_iff_exists_chartPoint
     {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y) (h : Y ⟶ Z)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (z : FieldValuedPoint B S hS Z.obj)
     (xz : GeometricPoint B S hS (fieldFibreSpace (f ≫ h) z).obj) :
     IsFlatOverAtGeometricPoint B S hS
@@ -596,3 +598,4 @@ theorem isFlatOverAtGeometricPoint_fieldFibreSpace_iff_exists_chartPoint
 end AlgebraicGeometry.Space
 
 end
+end Stacks

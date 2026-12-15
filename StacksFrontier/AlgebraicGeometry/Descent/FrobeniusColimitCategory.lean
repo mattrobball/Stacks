@@ -100,9 +100,10 @@ that the two categories are equivalent but not isomorphic — is
 * [Stacks Project, Tag 0EXB](https://stacks.math.columbia.edu/tag/0EXB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Frobenius
 
 universe v u
@@ -114,8 +115,8 @@ variable {C : Type u} [Category.{v} C] {F : C ⥤ C}
 /-! ### Morphisms between iterates of an endofunctor -/
 
 /-- A morphism between iterates of `F`, raised by applying `F` to it `j` more times. -/
-def endoRaise {E G : C} {m n : ℕ} (f : (F.endoIter m).obj E ⟶ (F.endoIter n).obj G) :
-    ∀ j : ℕ, ((F.endoIter (m + j)).obj E ⟶ (F.endoIter (n + j)).obj G)
+def endoRaise {E G : C} {m n : ℕ} (f : ((Functor.endoIter F m)).obj E ⟶ ((Functor.endoIter F n)).obj G) :
+    ∀ j : ℕ, (((Functor.endoIter F (m + j))).obj E ⟶ ((Functor.endoIter F (n + j))).obj G)
   | 0 => f
   | j + 1 => F.map (endoRaise f j)
 
@@ -123,71 +124,71 @@ variable {E G H : C} {m n r s m' n' r' m'' n'' : ℕ}
 
 /-- Raising by `0` leaves a morphism unchanged. -/
 @[simp]
-lemma endoRaise_zero (f : (F.endoIter m).obj E ⟶ (F.endoIter n).obj G) :
+lemma endoRaise_zero (f : ((Functor.endoIter F m)).obj E ⟶ ((Functor.endoIter F n)).obj G) :
     endoRaise f 0 = f := rfl
 
 /-- Raising by `j + 1` is applying `F` to the raise by `j`. -/
 @[simp]
-lemma endoRaise_succ (f : (F.endoIter m).obj E ⟶ (F.endoIter n).obj G) (j : ℕ) :
+lemma endoRaise_succ (f : ((Functor.endoIter F m)).obj E ⟶ ((Functor.endoIter F n)).obj G) (j : ℕ) :
     endoRaise f (j + 1) = F.map (endoRaise f j) := rfl
 
 /-- A morphism between iterates of `F`, transported along equalities of the two exponents. -/
 def endoHomCast (hm : m = m') (hn : n = n')
-    (f : (F.endoIter m).obj E ⟶ (F.endoIter n).obj G) :
-    (F.endoIter m').obj E ⟶ (F.endoIter n').obj G :=
+    (f : ((Functor.endoIter F m)).obj E ⟶ ((Functor.endoIter F n)).obj G) :
+    ((Functor.endoIter F m')).obj E ⟶ ((Functor.endoIter F n')).obj G :=
   cast (by rw [hm, hn]) f
 
 /-- Transport along reflexivity leaves a morphism unchanged. -/
 @[simp]
-lemma endoHomCast_rfl (f : (F.endoIter m).obj E ⟶ (F.endoIter n).obj G) :
+lemma endoHomCast_rfl (f : ((Functor.endoIter F m)).obj E ⟶ ((Functor.endoIter F n)).obj G) :
     endoHomCast rfl rfl f = f := rfl
 
 /-- Two successive transports are the transport along the composite equalities. -/
 lemma endoHomCast_endoHomCast (hm : m = m') (hn : n = n') (hm' : m' = m'') (hn' : n' = n'')
-    (f : (F.endoIter m).obj E ⟶ (F.endoIter n).obj G) :
+    (f : ((Functor.endoIter F m)).obj E ⟶ ((Functor.endoIter F n)).obj G) :
     endoHomCast hm' hn' (endoHomCast hm hn f) = endoHomCast (hm.trans hm') (hn.trans hn') f := by
   subst hm; subst hn; subst hm'; subst hn'; rfl
 
 /-- The transport of a composite is the composite of the transports of its factors. -/
 lemma endoHomCast_comp (hm : m = m') (hn : n = n') (hr : r = r')
-    (f : (F.endoIter m).obj E ⟶ (F.endoIter n).obj G)
-    (g : (F.endoIter n).obj G ⟶ (F.endoIter r).obj H) :
+    (f : ((Functor.endoIter F m)).obj E ⟶ ((Functor.endoIter F n)).obj G)
+    (g : ((Functor.endoIter F n)).obj G ⟶ ((Functor.endoIter F r)).obj H) :
     endoHomCast hm hr (f ≫ g) = endoHomCast hm hn f ≫ endoHomCast hn hr g := by
   subst hm; subst hn; subst hr; rfl
 
 /-- Two transports meeting at a common object merge into one transport of the composite. The
 two proofs of the middle equality are not required to be the same term. -/
 lemma endoHomCast_comp_endoHomCast (hm : m = m') (hn hn₂ : n = n') (hr : r = r')
-    (f : (F.endoIter m).obj E ⟶ (F.endoIter n).obj G)
-    (g : (F.endoIter n).obj G ⟶ (F.endoIter r).obj H) :
+    (f : ((Functor.endoIter F m)).obj E ⟶ ((Functor.endoIter F n)).obj G)
+    (g : ((Functor.endoIter F n)).obj G ⟶ ((Functor.endoIter F r)).obj H) :
     endoHomCast hm hn f ≫ endoHomCast hn₂ hr g = endoHomCast hm hr (f ≫ g) := by
   subst hm; subst hn; subst hr; rfl
 
 /-- The transport of an identity is the identity. -/
 lemma endoHomCast_id (hm : m = m') :
-    endoHomCast hm hm (𝟙 ((F.endoIter m).obj E)) = 𝟙 ((F.endoIter m').obj E) := by
+    endoHomCast hm hm (𝟙 (((Functor.endoIter F m)).obj E)) = 𝟙 (((Functor.endoIter F m')).obj E) := by
   subst hm; rfl
 
 /-- **A transport of a composite splits into transports of the two factors**, leaving the
 exponent in the middle alone. -/
 lemma endoHomCast_comp_rfl (hm : m = m') (hr : r = r')
-    (f : (F.endoIter m).obj E ⟶ (F.endoIter n).obj G)
-    (g : (F.endoIter n).obj G ⟶ (F.endoIter r).obj H) :
+    (f : ((Functor.endoIter F m)).obj E ⟶ ((Functor.endoIter F n)).obj G)
+    (g : ((Functor.endoIter F n)).obj G ⟶ ((Functor.endoIter F r)).obj H) :
     endoHomCast hm hr (f ≫ g) = endoHomCast hm rfl f ≫ endoHomCast rfl hr g := by
   subst hm; subst hr; rfl
 
 /-- Applying `F` to a transport is the transport of `F` applied to the morphism, with both
 exponents raised by one. -/
 lemma map_endoHomCast (hm : m = m') (hn : n = n')
-    (f : (F.endoIter m).obj E ⟶ (F.endoIter n).obj G) :
+    (f : ((Functor.endoIter F m)).obj E ⟶ ((Functor.endoIter F n)).obj G) :
     F.map (endoHomCast hm hn f) =
       endoHomCast (m := m + 1) (n := n + 1) (m' := m' + 1) (n' := n' + 1)
         (by omega) (by omega) (F.map f) := by
   subst hm; subst hn; rfl
 
 /-- Raising a composite is the composite of the raises. -/
-lemma endoRaise_comp (f : (F.endoIter m).obj E ⟶ (F.endoIter n).obj G)
-    (g : (F.endoIter n).obj G ⟶ (F.endoIter r).obj H) (j : ℕ) :
+lemma endoRaise_comp (f : ((Functor.endoIter F m)).obj E ⟶ ((Functor.endoIter F n)).obj G)
+    (g : ((Functor.endoIter F n)).obj G ⟶ ((Functor.endoIter F r)).obj H) (j : ℕ) :
     endoRaise (f ≫ g) j = endoRaise f j ≫ endoRaise g j := by
   induction j with
   | zero => rfl
@@ -195,21 +196,21 @@ lemma endoRaise_comp (f : (F.endoIter m).obj E ⟶ (F.endoIter n).obj G)
 
 /-- Raising an identity gives the identity. -/
 lemma endoRaise_id (j : ℕ) :
-    endoRaise (𝟙 ((F.endoIter m).obj E)) j = 𝟙 ((F.endoIter (m + j)).obj E) := by
+    endoRaise (𝟙 (((Functor.endoIter F m)).obj E)) j = 𝟙 (((Functor.endoIter F (m + j))).obj E) := by
   induction j with
   | zero => rfl
   | succ j ih => rw [endoRaise_succ, ih, F.map_id]; rfl
 
 /-- Raising a transport is the transport of the raise. -/
 lemma endoRaise_endoHomCast (hm : m = m') (hn : n = n')
-    (f : (F.endoIter m).obj E ⟶ (F.endoIter n).obj G) (j : ℕ) :
+    (f : ((Functor.endoIter F m)).obj E ⟶ ((Functor.endoIter F n)).obj G) (j : ℕ) :
     endoRaise (endoHomCast hm hn f) j =
       endoHomCast (by omega) (by omega) (endoRaise f j) := by
   subst hm; subst hn; rfl
 
 /-- Raising by `j` and then by `i` is raising by `j + i`, up to the transport comparing the
 exponents. -/
-lemma endoRaise_endoRaise (f : (F.endoIter m).obj E ⟶ (F.endoIter n).obj G) (j i : ℕ) :
+lemma endoRaise_endoRaise (f : ((Functor.endoIter F m)).obj E ⟶ ((Functor.endoIter F n)).obj G) (j i : ℕ) :
     endoRaise (endoRaise f j) i =
       endoHomCast (by omega) (by omega) (endoRaise f (j + i)) := by
   induction i with
@@ -221,12 +222,12 @@ lemma endoRaise_endoRaise (f : (F.endoIter m).obj E ⟶ (F.endoIter n).obj G) (j
 
 /-- Raising by two amounts which happen to be equal gives the same morphism, up to the
 transport comparing the two exponents. -/
-lemma endoRaise_congr (f : (F.endoIter m).obj E ⟶ (F.endoIter n).obj G) {j j' : ℕ} (h : j = j') :
+lemma endoRaise_congr (f : ((Functor.endoIter F m)).obj E ⟶ ((Functor.endoIter F n)).obj G) {j j' : ℕ} (h : j = j') :
     endoRaise f j = endoHomCast (by omega) (by omega) (endoRaise f j') := by
   subst h; rfl
 
 /-- **Raises by equal amounts, transported to the same pair of exponents, agree.** -/
-lemma endoHomCast_endoRaise_eq (f : (F.endoIter m).obj E ⟶ (F.endoIter n).obj G) {j j' : ℕ}
+lemma endoHomCast_endoRaise_eq (f : ((Functor.endoIter F m)).obj E ⟶ ((Functor.endoIter F n)).obj G) {j j' : ℕ}
     (h : j = j') {q s : ℕ} (h₁ : m + j = q) (h₂ : n + j = s) (h₃ : m + j' = q)
     (h₄ : n + j' = s) :
     endoHomCast h₁ h₂ (endoRaise f j) = endoHomCast h₃ h₄ (endoRaise f j') := by
@@ -234,7 +235,7 @@ lemma endoHomCast_endoRaise_eq (f : (F.endoIter m).obj E ⟶ (F.endoIter n).obj 
 
 /-- Raising `F.map f` by `j` is applying `F` to the raise of `f` by `j`, up to the transport
 comparing the exponents. -/
-lemma endoRaise_map (f : (F.endoIter m).obj E ⟶ (F.endoIter n).obj G) (j : ℕ) :
+lemma endoRaise_map (f : ((Functor.endoIter F m)).obj E ⟶ ((Functor.endoIter F n)).obj G) (j : ℕ) :
     endoRaise (m := m + 1) (n := n + 1) (F.map f) j =
       endoHomCast (m := m + j + 1) (n := n + j + 1) (by omega) (by omega)
         (F.map (endoRaise f j)) := by
@@ -247,25 +248,25 @@ lemma endoRaise_map (f : (F.endoIter m).obj E ⟶ (F.endoIter n).obj G) (j : ℕ
       exact map_endoHomCast _ _ _
 
 /-- **A transported identity absorbs into the transport of what follows it.** -/
-lemma endoHomCast_id_comp_eq (g : (F.endoIter n).obj E ⟶ (F.endoIter s).obj H) {i i' : ℕ}
+lemma endoHomCast_id_comp_eq (g : ((Functor.endoIter F n)).obj E ⟶ ((Functor.endoIter F s)).obj H) {i i' : ℕ}
     (hi : i = i') {q t w : ℕ} (hm : m = q) (hn : m = t)
     (a₃ : n + i = t) (a₄ : s + i = w) (b₁ : n + i' = q) (b₄ : s + i' = w) :
-    endoHomCast hm hn (𝟙 ((F.endoIter m).obj E)) ≫ endoHomCast a₃ a₄ (endoRaise g i) =
+    endoHomCast hm hn (𝟙 (((Functor.endoIter F m)).obj E)) ≫ endoHomCast a₃ a₄ (endoRaise g i) =
       endoHomCast b₁ b₄ (endoRaise g i') := by
   subst hi; subst hn; subst hm; exact Category.id_comp _
 
 /-- **A transported identity absorbs into the transport of what precedes it.** -/
-lemma endoHomCast_comp_id_eq (g : (F.endoIter n).obj E ⟶ (F.endoIter s).obj H) {i i' : ℕ}
+lemma endoHomCast_comp_id_eq (g : ((Functor.endoIter F n)).obj E ⟶ ((Functor.endoIter F s)).obj H) {i i' : ℕ}
     (hi : i = i') {q t w : ℕ} (hm : m = t) (hn : m = w)
     (a₃ : n + i = q) (a₄ : s + i = t) (b₁ : n + i' = q) (b₄ : s + i' = w) :
-    endoHomCast a₃ a₄ (endoRaise g i) ≫ endoHomCast hm hn (𝟙 ((F.endoIter m).obj H)) =
+    endoHomCast a₃ a₄ (endoRaise g i) ≫ endoHomCast hm hn (𝟙 (((Functor.endoIter F m)).obj H)) =
       endoHomCast b₁ b₄ (endoRaise g i') := by
   subst hi; subst hm; subst hn; exact Category.comp_id _
 
 /-- **Raising a morphism of `C` is applying the iterate of `F` to it.** -/
 lemma endoRaise_eq_endoIter_map (f : E ⟶ G) (j : ℕ) :
     endoRaise (m := 0) (n := 0) f j =
-      endoHomCast (by omega) (by omega) ((F.endoIter j).map f) := by
+      endoHomCast (by omega) (by omega) (((Functor.endoIter F j)).map f) := by
   induction j with
   | zero => rfl
   | succ j ih =>
@@ -276,13 +277,13 @@ lemma endoRaise_eq_endoIter_map (f : E ⟶ G) (j : ℕ) :
 
 /-- **Raising an iterate of a morphism of `C` is a higher iterate of it.** -/
 lemma endoRaise_endoIter_map (f : E ⟶ G) (m j : ℕ) :
-    endoRaise ((F.endoIter m).map f) j =
-      endoHomCast (by omega) (by omega) ((F.endoIter (m + j)).map f) := by
+    endoRaise (((Functor.endoIter F m)).map f) j =
+      endoHomCast (by omega) (by omega) (((Functor.endoIter F (m + j))).map f) := by
   induction j with
   | zero => rfl
   | succ j ih =>
-      have h : endoRaise ((F.endoIter m).map f) (j + 1) =
-          F.map (endoRaise ((F.endoIter m).map f) j) := rfl
+      have h : endoRaise (((Functor.endoIter F m)).map f) (j + 1) =
+          F.map (endoRaise (((Functor.endoIter F m)).map f) j) := rfl
       rw [h, ih]
       exact map_endoHomCast _ _ _
 
@@ -292,16 +293,16 @@ lemma endoHomCast_endoIter_map_comp_eq {K : C} (f : E ⟶ G) (g : G ⟶ K)
     {j₁ j₂ i₁ i₂ : ℕ} (hj : j₁ = j₂) (hi : i₁ = i₂) {q t t' w : ℕ}
     (a₁ : j₁ = q) (a₂ : j₁ = t) (a₃ : i₁ = t) (a₄ : i₁ = w)
     (b₁ : j₂ = q) (b₂ : j₂ = t') (b₃ : i₂ = t') (b₄ : i₂ = w) :
-    endoHomCast a₁ a₂ ((F.endoIter j₁).map f) ≫ endoHomCast a₃ a₄ ((F.endoIter i₁).map g) =
-      endoHomCast b₁ b₂ ((F.endoIter j₂).map f) ≫ endoHomCast b₃ b₄ ((F.endoIter i₂).map g) := by
+    endoHomCast a₁ a₂ (((Functor.endoIter F j₁)).map f) ≫ endoHomCast a₃ a₄ (((Functor.endoIter F i₁)).map g) =
+      endoHomCast b₁ b₂ (((Functor.endoIter F j₂)).map f) ≫ endoHomCast b₃ b₄ (((Functor.endoIter F i₂)).map g) := by
   subst hj; subst hi
   obtain rfl : t = t' := by omega
   rfl
 
 /-- **Two transported raises compose to the same morphism when the raise amounts agree.** The
 two composites may run through different exponents in the middle. -/
-lemma endoHomCast_endoRaise_comp_eq (f : (F.endoIter m).obj E ⟶ (F.endoIter n).obj G)
-    (g : (F.endoIter r).obj G ⟶ (F.endoIter s).obj H) {j j' i i' : ℕ}
+lemma endoHomCast_endoRaise_comp_eq (f : ((Functor.endoIter F m)).obj E ⟶ ((Functor.endoIter F n)).obj G)
+    (g : ((Functor.endoIter F r)).obj G ⟶ ((Functor.endoIter F s)).obj H) {j j' i i' : ℕ}
     (hj : j = j') (hi : i = i') {q t t' w : ℕ}
     (a₁ : m + j = q) (a₂ : n + j = t) (a₃ : r + i = t) (a₄ : s + i = w)
     (b₁ : m + j' = q) (b₂ : n + j' = t') (b₃ : r + i' = t') (b₄ : s + i' = w) :
@@ -313,9 +314,9 @@ lemma endoHomCast_endoRaise_comp_eq (f : (F.endoIter m).obj E ⟶ (F.endoIter n)
 
 /-- The three-factor form of `endoHomCast_endoRaise_comp_eq`. -/
 lemma endoHomCast_endoRaise_comp₃_eq {K : C} {z z' : ℕ}
-    (f : (F.endoIter m).obj E ⟶ (F.endoIter n).obj G)
-    (g : (F.endoIter r).obj G ⟶ (F.endoIter s).obj H)
-    (h : (F.endoIter z).obj H ⟶ (F.endoIter z').obj K) {j j' i i' o o' : ℕ}
+    (f : ((Functor.endoIter F m)).obj E ⟶ ((Functor.endoIter F n)).obj G)
+    (g : ((Functor.endoIter F r)).obj G ⟶ ((Functor.endoIter F s)).obj H)
+    (h : ((Functor.endoIter F z)).obj H ⟶ ((Functor.endoIter F z')).obj K) {j j' i i' o o' : ℕ}
     (hj : j = j') (hi : i = i') (ho : o = o') {q t₁ t₂ t₁' t₂' w : ℕ}
     (a₁ : m + j = q) (a₂ : n + j = t₁) (a₃ : r + i = t₁) (a₄ : s + i = t₂)
     (a₅ : z + o = t₂) (a₆ : z' + o = w)
@@ -349,7 +350,7 @@ structure HomRep (A B : EndoColim F) where
   /-- the level at which the morphism is presented -/
   level : ℕ
   /-- the morphism of `C` presenting it -/
-  hom : (F.endoIter (B.stage + level)).obj A.obj ⟶ (F.endoIter (A.stage + level)).obj B.obj
+  hom : ((Functor.endoIter F (B.stage + level))).obj A.obj ⟶ ((Functor.endoIter F (A.stage + level))).obj B.obj
 
 /-- The relation identifying a presentation with the presentation one level up obtained by
 applying `F` to it. The Hom-sets of `colim_F C` are the colimits of the Hom-sets of `C` along
@@ -365,20 +366,20 @@ def Hom (A B : EndoColim F) : Type v := Quot (α := HomRep A B) HomRep.Rel
 
 /-- The morphism of `colim_F C` presented by the morphism `f` of `C` at level `k`. -/
 def Hom.of {A B : EndoColim F} (k : ℕ)
-    (f : (F.endoIter (B.stage + k)).obj A.obj ⟶ (F.endoIter (A.stage + k)).obj B.obj) :
+    (f : ((Functor.endoIter F (B.stage + k))).obj A.obj ⟶ ((Functor.endoIter F (A.stage + k))).obj B.obj) :
     Hom A B :=
   Quot.mk _ ⟨k, f⟩
 
 /-- Every morphism of `colim_F C` is presented at some level. -/
 lemma Hom.exists_of {A B : EndoColim F} (u : Hom A B) :
-    ∃ (k : ℕ) (f : (F.endoIter (B.stage + k)).obj A.obj ⟶
-      (F.endoIter (A.stage + k)).obj B.obj), Hom.of k f = u := by
+    ∃ (k : ℕ) (f : ((Functor.endoIter F (B.stage + k))).obj A.obj ⟶
+      ((Functor.endoIter F (A.stage + k))).obj B.obj), Hom.of k f = u := by
   induction u using Quot.ind with
   | _ x => exact ⟨x.level, x.hom, rfl⟩
 
 /-- **Raising the level by one does not change the morphism presented.** -/
 lemma Hom.of_step {A B : EndoColim F} (k : ℕ)
-    (f : (F.endoIter (B.stage + k)).obj A.obj ⟶ (F.endoIter (A.stage + k)).obj B.obj) :
+    (f : ((Functor.endoIter F (B.stage + k))).obj A.obj ⟶ ((Functor.endoIter F (A.stage + k))).obj B.obj) :
     Hom.of (k + 1) (endoHomCast (by omega) (by omega) (endoRaise f 1)) = Hom.of k f :=
   (Quot.sound (r := @HomRep.Rel _ _ F A B) (a := ⟨k, f⟩)
     (b := ⟨k + 1, endoHomCast (by omega) (by omega) (endoRaise f 1)⟩) rfl).symm
@@ -386,14 +387,14 @@ lemma Hom.of_step {A B : EndoColim F} (k : ℕ)
 /-- Presenting at an equal level, through the transport comparing the two, does not change the
 morphism presented. -/
 lemma Hom.of_levelCast {A B : EndoColim F} {k l : ℕ}
-    (f : (F.endoIter (B.stage + k)).obj A.obj ⟶ (F.endoIter (A.stage + k)).obj B.obj)
+    (f : ((Functor.endoIter F (B.stage + k))).obj A.obj ⟶ ((Functor.endoIter F (A.stage + k))).obj B.obj)
     (h : k = l) :
     Hom.of l (endoHomCast (by omega) (by omega) f) = Hom.of k f := by
   subst h; rfl
 
 /-- **Raising the level does not change the morphism presented.** -/
 lemma Hom.of_raise {A B : EndoColim F} (k : ℕ)
-    (f : (F.endoIter (B.stage + k)).obj A.obj ⟶ (F.endoIter (A.stage + k)).obj B.obj) (j : ℕ) :
+    (f : ((Functor.endoIter F (B.stage + k))).obj A.obj ⟶ ((Functor.endoIter F (A.stage + k))).obj B.obj) (j : ℕ) :
     Hom.of (k + j) (endoHomCast (by omega) (by omega) (endoRaise f j)) = Hom.of k f := by
   induction j with
   | zero => rfl
@@ -406,8 +407,8 @@ lemma Hom.of_raise {A B : EndoColim F} (k : ℕ)
 
 /-- **Two presentations which agree after raising present the same morphism.** -/
 lemma Hom.of_eq_of {A B : EndoColim F} {k l : ℕ}
-    (f : (F.endoIter (B.stage + k)).obj A.obj ⟶ (F.endoIter (A.stage + k)).obj B.obj)
-    (g : (F.endoIter (B.stage + l)).obj A.obj ⟶ (F.endoIter (A.stage + l)).obj B.obj)
+    (f : ((Functor.endoIter F (B.stage + k))).obj A.obj ⟶ ((Functor.endoIter F (A.stage + k))).obj B.obj)
+    (g : ((Functor.endoIter F (B.stage + l))).obj A.obj ⟶ ((Functor.endoIter F (A.stage + l))).obj B.obj)
     (j i : ℕ) (h : k + j = l + i)
     (hfg : endoHomCast (m' := B.stage + (l + i)) (n' := A.stage + (l + i))
         (by omega) (by omega) (endoRaise f j) =
@@ -476,8 +477,8 @@ being raised to a common level.** With `CategoryTheory.EndoColim.Hom.exists_of` 
 the Hom-sets of `colim_F C` as the colimits `colim_N Hom_C(F^{N - n}E, F^{N - m}G)` of Stacks
 Tag 0EXA: nothing is identified in them beyond what raising identifies. -/
 lemma Hom.of_eq_of_iff {A B : EndoColim F} {k l : ℕ}
-    (f : (F.endoIter (B.stage + k)).obj A.obj ⟶ (F.endoIter (A.stage + k)).obj B.obj)
-    (g : (F.endoIter (B.stage + l)).obj A.obj ⟶ (F.endoIter (A.stage + l)).obj B.obj) :
+    (f : ((Functor.endoIter F (B.stage + k))).obj A.obj ⟶ ((Functor.endoIter F (A.stage + k))).obj B.obj)
+    (g : ((Functor.endoIter F (B.stage + l))).obj A.obj ⟶ ((Functor.endoIter F (A.stage + l))).obj B.obj) :
     Hom.of k f = Hom.of l g ↔ HomRep.Agree (⟨k, f⟩ : HomRep A B) ⟨l, g⟩ :=
   ⟨fun heq ↦ _root_.Quotient.exact (s := homRepSetoid A B)
     (congrArg (Quot.lift (fun x ↦ _root_.Quotient.mk (homRepSetoid A B) x)
@@ -491,10 +492,10 @@ and a morphism `(G, m) ⟶ (K, t) ` presented at level `l` are raised to the com
 level `n + m + t + k + l`, where they compose in `C`. The composite is presented at level
 `m + k + l`. -/
 def compHom {A B D : EndoColim F} (k : ℕ)
-    (f : (F.endoIter (B.stage + k)).obj A.obj ⟶ (F.endoIter (A.stage + k)).obj B.obj) (l : ℕ)
-    (g : (F.endoIter (D.stage + l)).obj B.obj ⟶ (F.endoIter (B.stage + l)).obj D.obj) :
-    (F.endoIter (D.stage + (B.stage + k + l))).obj A.obj ⟶
-      (F.endoIter (A.stage + (B.stage + k + l))).obj D.obj :=
+    (f : ((Functor.endoIter F (B.stage + k))).obj A.obj ⟶ ((Functor.endoIter F (A.stage + k))).obj B.obj) (l : ℕ)
+    (g : ((Functor.endoIter F (D.stage + l))).obj B.obj ⟶ ((Functor.endoIter F (B.stage + l))).obj D.obj) :
+    ((Functor.endoIter F (D.stage + (B.stage + k + l)))).obj A.obj ⟶
+      ((Functor.endoIter F (A.stage + (B.stage + k + l)))).obj D.obj :=
   endoHomCast (m' := D.stage + (B.stage + k + l)) (n' := A.stage + D.stage + k + l)
       (by omega) (by omega) (endoRaise f (D.stage + l)) ≫
     endoHomCast (m' := A.stage + D.stage + k + l) (n' := A.stage + (B.stage + k + l))
@@ -502,8 +503,8 @@ def compHom {A B D : EndoColim F} (k : ℕ)
 
 /-- **Raising the level of the second factor does not change the composite.** -/
 lemma Hom.of_compHom_step_right {A B D : EndoColim F} (k : ℕ)
-    (f : (F.endoIter (B.stage + k)).obj A.obj ⟶ (F.endoIter (A.stage + k)).obj B.obj) (l : ℕ)
-    (g : (F.endoIter (D.stage + l)).obj B.obj ⟶ (F.endoIter (B.stage + l)).obj D.obj) :
+    (f : ((Functor.endoIter F (B.stage + k))).obj A.obj ⟶ ((Functor.endoIter F (A.stage + k))).obj B.obj) (l : ℕ)
+    (g : ((Functor.endoIter F (D.stage + l))).obj B.obj ⟶ ((Functor.endoIter F (B.stage + l))).obj D.obj) :
     Hom.of (B.stage + k + (l + 1))
         (compHom k f (l + 1) (endoHomCast (by omega) (by omega) (endoRaise g 1))) =
       Hom.of (B.stage + k + l) (compHom k f l g) := by
@@ -514,8 +515,8 @@ lemma Hom.of_compHom_step_right {A B D : EndoColim F} (k : ℕ)
 
 /-- **Raising the level of the first factor does not change the composite.** -/
 lemma Hom.of_compHom_step_left {A B D : EndoColim F} (k : ℕ)
-    (f : (F.endoIter (B.stage + k)).obj A.obj ⟶ (F.endoIter (A.stage + k)).obj B.obj) (l : ℕ)
-    (g : (F.endoIter (D.stage + l)).obj B.obj ⟶ (F.endoIter (B.stage + l)).obj D.obj) :
+    (f : ((Functor.endoIter F (B.stage + k))).obj A.obj ⟶ ((Functor.endoIter F (A.stage + k))).obj B.obj) (l : ℕ)
+    (g : ((Functor.endoIter F (D.stage + l))).obj B.obj ⟶ ((Functor.endoIter F (B.stage + l))).obj D.obj) :
     Hom.of (B.stage + (k + 1) + l)
         (compHom (k + 1) (endoHomCast (by omega) (by omega) (endoRaise f 1)) l g) =
       Hom.of (B.stage + k + l) (compHom k f l g) := by
@@ -538,21 +539,21 @@ def Hom.comp {A B D : EndoColim F} (u : Hom A B) (v : Hom B D) : Hom A D :=
 the morphism presented by `CategoryTheory.EndoColim.compHom k f l g` at level `B.stage + k + l`. -/
 @[simp]
 lemma Hom.comp_of_of {A B D : EndoColim F} (k : ℕ)
-    (f : (F.endoIter (B.stage + k)).obj A.obj ⟶ (F.endoIter (A.stage + k)).obj B.obj) (l : ℕ)
-    (g : (F.endoIter (D.stage + l)).obj B.obj ⟶ (F.endoIter (B.stage + l)).obj D.obj) :
+    (f : ((Functor.endoIter F (B.stage + k))).obj A.obj ⟶ ((Functor.endoIter F (A.stage + k))).obj B.obj) (l : ℕ)
+    (g : ((Functor.endoIter F (D.stage + l))).obj B.obj ⟶ ((Functor.endoIter F (B.stage + l))).obj D.obj) :
     Hom.comp (Hom.of k f) (Hom.of l g) =
       Hom.of (B.stage + k + l) (compHom k f l g) :=
   rfl
 
 /-- **The identity morphism of `colim_F C`**, presented at level `0` by the identity of `C`. -/
 def Hom.id (A : EndoColim F) : Hom A A :=
-  Hom.of 0 (𝟙 ((F.endoIter (A.stage + 0)).obj A.obj))
+  Hom.of 0 (𝟙 (((Functor.endoIter F (A.stage + 0))).obj A.obj))
 
 /-- **Composition of presentations is associative.** -/
 lemma Hom.of_compHom_assoc {A B D W : EndoColim F} (k : ℕ)
-    (f : (F.endoIter (B.stage + k)).obj A.obj ⟶ (F.endoIter (A.stage + k)).obj B.obj) (l : ℕ)
-    (g : (F.endoIter (D.stage + l)).obj B.obj ⟶ (F.endoIter (B.stage + l)).obj D.obj) (o : ℕ)
-    (h : (F.endoIter (W.stage + o)).obj D.obj ⟶ (F.endoIter (D.stage + o)).obj W.obj) :
+    (f : ((Functor.endoIter F (B.stage + k))).obj A.obj ⟶ ((Functor.endoIter F (A.stage + k))).obj B.obj) (l : ℕ)
+    (g : ((Functor.endoIter F (D.stage + l))).obj B.obj ⟶ ((Functor.endoIter F (B.stage + l))).obj D.obj) (o : ℕ)
+    (h : ((Functor.endoIter F (W.stage + o))).obj D.obj ⟶ ((Functor.endoIter F (D.stage + o))).obj W.obj) :
     Hom.of (D.stage + (B.stage + k + l) + o)
         (compHom (B.stage + k + l) (compHom k f l g) o h) =
       Hom.of (B.stage + k + (D.stage + l + o))
@@ -564,9 +565,9 @@ lemma Hom.of_compHom_assoc {A B D W : EndoColim F} (k : ℕ)
 
 /-- **The identity is a left unit for composition of presentations.** -/
 lemma Hom.of_id_compHom {A B : EndoColim F} (l : ℕ)
-    (g : (F.endoIter (B.stage + l)).obj A.obj ⟶ (F.endoIter (A.stage + l)).obj B.obj) :
+    (g : ((Functor.endoIter F (B.stage + l))).obj A.obj ⟶ ((Functor.endoIter F (A.stage + l))).obj B.obj) :
     Hom.of (A.stage + 0 + l)
-        (compHom 0 (𝟙 ((F.endoIter (A.stage + 0)).obj A.obj)) l g) = Hom.of l g := by
+        (compHom 0 (𝟙 (((Functor.endoIter F (A.stage + 0))).obj A.obj)) l g) = Hom.of l g := by
   refine Hom.of_eq_of _ _ 0 A.stage (by omega) ?_
   simp only [compHom, endoRaise_zero, endoRaise_id, endoHomCast_comp_rfl,
     endoHomCast_endoHomCast]
@@ -575,9 +576,9 @@ lemma Hom.of_id_compHom {A B : EndoColim F} (l : ℕ)
 
 /-- **The identity is a right unit for composition of presentations.** -/
 lemma Hom.of_compHom_id {A B : EndoColim F} (k : ℕ)
-    (f : (F.endoIter (B.stage + k)).obj A.obj ⟶ (F.endoIter (A.stage + k)).obj B.obj) :
+    (f : ((Functor.endoIter F (B.stage + k))).obj A.obj ⟶ ((Functor.endoIter F (A.stage + k))).obj B.obj) :
     Hom.of (B.stage + k + 0)
-        (compHom k f 0 (𝟙 ((F.endoIter (B.stage + 0)).obj B.obj))) = Hom.of k f := by
+        (compHom k f 0 (𝟙 (((Functor.endoIter F (B.stage + 0))).obj B.obj))) = Hom.of k f := by
   refine Hom.of_eq_of _ _ 0 B.stage (by omega) ?_
   simp only [compHom, endoRaise_zero, endoRaise_id, endoHomCast_comp_rfl,
     endoHomCast_endoHomCast]
@@ -605,10 +606,10 @@ lemma Hom.comp_assoc {A B D W : EndoColim F} (u : Hom A B) (v : Hom B D) (w : Ho
 /-- **The iterate of a composite of morphisms of `C`, presented at level `0`, is the composite
 of the presentations.** -/
 lemma Hom.of_endoIter_map_comp (n : ℕ) {E G H : C} (f : E ⟶ G) (g : G ⟶ H) :
-    (Hom.of 0 ((F.endoIter (n + 0)).map (f ≫ g)) : Hom (⟨E, n⟩ : EndoColim F) ⟨H, n⟩) =
+    (Hom.of 0 (((Functor.endoIter F (n + 0))).map (f ≫ g)) : Hom (⟨E, n⟩ : EndoColim F) ⟨H, n⟩) =
       Hom.comp (B := (⟨G, n⟩ : EndoColim F))
-        (Hom.of 0 ((F.endoIter (n + 0)).map f))
-        (Hom.of 0 ((F.endoIter (n + 0)).map g)) := by
+        (Hom.of 0 (((Functor.endoIter F (n + 0))).map f))
+        (Hom.of 0 (((Functor.endoIter F (n + 0))).map g)) := by
   rw [Hom.comp_of_of]
   refine Hom.of_eq_of _ _ n 0 (by simp) ?_
   simp only [compHom, Functor.map_comp, endoRaise_zero, endoRaise_comp, endoRaise_endoIter_map,
@@ -631,8 +632,8 @@ object of `C` at the stage `n` and presents a morphism of `C` at level `0` by it
 iterate. -/
 def stageFunctor (F : C ⥤ C) (n : ℕ) : C ⥤ EndoColim F where
   obj E := ⟨E, n⟩
-  map f := Hom.of 0 ((F.endoIter (n + 0)).map f)
-  map_id E := congrArg (Hom.of 0) ((F.endoIter (n + 0)).map_id E)
+  map f := Hom.of 0 (((Functor.endoIter F (n + 0))).map f)
+  map_id E := congrArg (Hom.of 0) (((Functor.endoIter F (n + 0))).map_id E)
   map_comp f g := Hom.of_endoIter_map_comp n f g
 
 end EndoColim
@@ -640,20 +641,22 @@ end EndoColim
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
+variable (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
 
 /-- **The category `colim_F Vect(X)` of Stacks Tag 0EXA**, in the explicit form the tag
 describes it: an object is a finite locally free `𝒪_X`-module together with a stage `n ≥ 0`, and
 `Hom((ℰ, n), (𝒢, m))` is the colimit over `N` of `Hom_X(F^{N - n, *}ℰ, F^{N - m, *}𝒢)`. -/
 noncomputable abbrev frobeniusColimitVectModel : Type (u + 1) :=
-  EndoColim (frobeniusPullback X p hX)
+  CategoryTheory.EndoColim (frobeniusPullback X p hX)
 
 /-- The canonical functor from `Vect(X)` into `colim_F Vect(X)` at the stage `n`. -/
 noncomputable abbrev frobeniusColimitVectModelStage (n : ℕ) :
-    X.Vect ⥤ frobeniusColimitVectModel X p hX :=
-  EndoColim.stageFunctor (frobeniusPullback X p hX) n
+    (AlgebraicGeometry.Scheme.Vect X) ⥤ frobeniusColimitVectModel X p hX :=
+  CategoryTheory.EndoColim.stageFunctor (frobeniusPullback X p hX) n
 
 end AlgebraicGeometry
 
 end
+end Stacks

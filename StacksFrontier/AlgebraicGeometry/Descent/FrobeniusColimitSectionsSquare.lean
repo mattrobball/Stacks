@@ -68,21 +68,23 @@ over the centre, so its grading *is* a polynomial grading — and quasi-separate
 * [Stacks Project, Tag 0EVK](https://stacks.math.columbia.edu/tag/0EVK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open Stacks.Frobenius Stacks.AlmostBlowUp TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open Stacks.Frobenius Stacks.AlmostBlowUp _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (p : ℕ) [Fact p.Prime]
 
 /-- **Restriction of global sections of `colim_F 𝒪` along a morphism of schemes**, as a morphism
 of types. This is `AlgebraicGeometry.frobeniusColimitSectionsRestrict` read in the category of
 types, which is where a cartesian square lives. -/
-noncomputable def frobeniusColimitSectionsRestrictHom {X Y : Scheme.{u}} (f : X ⟶ Y)
+noncomputable def frobeniusColimitSectionsRestrictHom {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p) :
     ToType ((frobeniusColimitRingSheaf Y p hY).obj.obj (op ⊤)) ⟶
       ToType ((frobeniusColimitRingSheaf X p hX).obj.obj (op ⊤)) :=
@@ -90,14 +92,14 @@ noncomputable def frobeniusColimitSectionsRestrictHom {X Y : Scheme.{u}} (f : X 
 
 /-- **The comparison `colim_F Γ(X, 𝒪) ⟶ Γ(colim_F 𝒪_X, X)` as an isomorphism of types**, for a
 quasi-compact quasi-separated scheme in characteristic `p`. -/
-noncomputable def frobeniusColimitSectionsIso (X : Scheme.{u}) (hX : IsInCharacteristic X p)
+noncomputable def frobeniusColimitSectionsIso (X : AlgebraicGeometry.Scheme.{u}) (hX : IsInCharacteristic X p)
     [CompactSpace X] [QuasiSeparatedSpace X] :
     (frobeniusColimitGlobalSections.{u} p).obj (op X) ≅
       ToType ((frobeniusColimitRingSheaf X p hX).obj.obj (op ⊤)) :=
   (Equiv.ofBijective _ (bijective_frobeniusColimitSectionsComparison X p hX)).toIso
 
 /-- The forward direction of the comparison isomorphism is the comparison. -/
-lemma frobeniusColimitSectionsIso_hom_apply (X : Scheme.{u}) (hX : IsInCharacteristic X p)
+lemma frobeniusColimitSectionsIso_hom_apply (X : AlgebraicGeometry.Scheme.{u}) (hX : IsInCharacteristic X p)
     [CompactSpace X] [QuasiSeparatedSpace X]
     (x : (frobeniusColimitGlobalSections.{u} p).obj (op X)) :
     (frobeniusColimitSectionsIso p X hX).hom x =
@@ -108,7 +110,7 @@ restriction of global sections of the Frobenius colimits**, as an equation of mo
 types. This is `AlgebraicGeometry.frobeniusColimitSectionsComparison_naturality` read in the
 category of types. -/
 lemma frobeniusColimitGlobalSections_map_comp_frobeniusColimitSectionsIso
-    {X Y : Scheme.{u}} (f : X ⟶ Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p)
     [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y] [QuasiSeparatedSpace Y] :
     (frobeniusColimitGlobalSections.{u} p).map f.op ≫
@@ -125,7 +127,7 @@ corners, and natural in the scheme, so this is `CategoryTheory.IsPullback.of_iso
 
 The statement is made for an arbitrary commutative square, so that nothing about almost blowup
 squares enters; the instance it is used at is the square of Example 0EVH. -/
-theorem isPullback_frobeniusColimitSectionsRestrict_of_isPullback {X X' Z E : Scheme.{u}}
+theorem isPullback_frobeniusColimitSectionsRestrict_of_isPullback {X X' Z E : AlgebraicGeometry.Scheme.{u}}
     (b : X' ⟶ X) (z : Z ⟶ X) (d : E ⟶ X') (e : E ⟶ Z)
     (hX : IsInCharacteristic X p) (hX' : IsInCharacteristic X' p)
     (hZ : IsInCharacteristic Z p) (hE : IsInCharacteristic E p)
@@ -151,14 +153,14 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 /-- The modification of the two-generator square is quasi-compact. -/
 instance compactSpace_twoGeneratorModification (A : Type u) [CommRing A] (f₁ f₂ : A) :
     letI := (twoGeneratorSquare A f₁ f₂).modificationGraded
-    CompactSpace (Proj (modificationGrading A f₁ f₂)) :=
+    CompactSpace (AlgebraicGeometry.Proj (modificationGrading A f₁ f₂)) :=
   letI := (twoGeneratorSquare A f₁ f₂).modificationGraded
   compactSpace_proj_modificationGrading A f₁ f₂
 
 /-- The exceptional fibre of the two-generator square is quasi-compact: it is the projective
 line over the centre. -/
 instance compactSpace_twoGeneratorExceptional (A : Type u) [CommRing A] (f₁ f₂ : A) :
-    CompactSpace (Proj (exceptionalGrading A f₁ f₂)) :=
+    CompactSpace (AlgebraicGeometry.Proj (exceptionalGrading A f₁ f₂)) :=
   Stacks.ProjAmple.compactSpace_proj_polyGrading (centerRing A f₁ f₂) 1
 
 /-- **The square of `Γ(colim_F 𝒪, -)` attached to the almost blowup square of Example 0EVH is
@@ -186,7 +188,7 @@ theorem isPullback_frobeniusColimitSections_twoGenerator (hp : p.Prime)
         (isInCharacteristic_twoGeneratorExceptional A f₁ f₂ p hpA)
         (isInCharacteristic_twoGeneratorModification A f₁ f₂ p hpA)) := by
   let := (twoGeneratorSquare A f₁ f₂).modificationGraded
-  have hcast : (p : Γ(Spec (.of A), ⊤)) = 0 :=
+  have hcast : (p : Γ(AlgebraicGeometry.Spec (.of A), ⊤)) = 0 :=
     cast_eq_zero_of_isInCharacteristic (isInCharacteristic_spec A p hpA) ⊤
   refine isPullback_frobeniusColimitSectionsRestrict_of_isPullback p
     (modificationToBase A f₁ f₂) (centerToBase A f₁ f₂) (exceptionalToModification A f₁ f₂)
@@ -198,3 +200,4 @@ theorem isPullback_frobeniusColimitSections_twoGenerator (hp : p.Prime)
 end AlgebraicGeometry
 
 end
+end Stacks

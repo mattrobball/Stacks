@@ -30,15 +30,17 @@ point in the image of `a i` it is read on the inverse image along the flat morph
 * [Stacks Project, Tag 05VY](https://stacks.math.columbia.edu/tag/05VY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y Z : AlgebraicSpaces B S hS}
 
@@ -48,7 +50,7 @@ points, and the inverse image of `F` along each `a i` is isomorphic to a module 
 `a i ≫ f`, then `F` is flat over `Z` along `f`.  This is Stacks 05VY at each point. -/
 theorem isFlatOver_of_flat_covering {I : Type v} (Xi : I → AlgebraicSpaces B S hS)
     (a : ∀ i, Xi i ⟶ X) (f : X ⟶ Z) (F : Modules.{u, u} B S hS X.obj X.property)
-    [hF : F.IsQuasicoherentOnSite] (ha : ∀ i, IsFlat B S hS (a i).hom)
+    [hF : (SheafOfModules.IsQuasicoherentOnSite F)] (ha : ∀ i, IsFlat B S hS (a i).hom)
     (hsurj : ∀ x : points B S hS X.obj, ∃ i y, pointsMap B S hS (Xi i).obj (a i).hom y = x)
     (Fi : ∀ i, Modules.{u, u} B S hS (Xi i).obj (Xi i).property)
     (e : ∀ i, (modulePullback B S hS (a i)).obj F ≅ Fi i)
@@ -65,3 +67,4 @@ theorem isFlatOver_of_flat_covering {I : Type v} (Xi : I → AlgebraicSpaces B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

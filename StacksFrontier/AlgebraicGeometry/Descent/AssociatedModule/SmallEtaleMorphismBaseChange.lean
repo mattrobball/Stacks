@@ -114,13 +114,15 @@ over an open `V` of `Y` as restriction along
 * [Stacks Project, Tag 03LC](https://stacks.math.columbia.edu/tag/03LC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (a : X ⟶ Y)
 
@@ -135,12 +137,12 @@ variable (V : Y.obj.Opens)
 
 /-- The open immersion of an open `V` of `Y`, as a morphism of the big étale site. -/
 public abbrev opensSchemeι :
-    B.obj (V : Scheme.{u}) (BigEtaleOver.contains_opens B Y.property V) ⟶ Y :=
+    B.obj (V : AlgebraicGeometry.Scheme.{u}) (BigEtaleOver.contains_opens B Y.property V) ⟶ Y :=
   ObjectProperty.homMk V.ι
 
 /-- The preimage of an open `V` of `Y` along `a`, as an object of the big étale site. -/
 public abbrev preimageSchemeObj : B.Scheme :=
-  B.obj ((schemeHom B a ⁻¹ᵁ V : X.obj.Opens) : Scheme.{u})
+  B.obj ((schemeHom B a ⁻¹ᵁ V : X.obj.Opens) : AlgebraicGeometry.Scheme.{u})
     (BigEtaleOver.contains_opens B X.property (schemeHom B a ⁻¹ᵁ V))
 
 /-- The fibre product of an open of `Y` with `X`, computed in schemes: it is the preimage
@@ -148,7 +150,7 @@ open, by the pullback square of the restriction of a morphism to an open of its 
 public def openPullbackSchemeIso :
     B.inclusion.obj (preimageSchemeObj B a V) ≅
       B.inclusion.obj (pullback (opensSchemeι B V) a) :=
-  (isPullback_morphismRestrict (schemeHom B a) V).isoPullback ≪≫
+  (AlgebraicGeometry.isPullback_morphismRestrict (schemeHom B a) V).isoPullback ≪≫
     (PreservesPullback.iso B.inclusion (opensSchemeι B V) a).symm
 
 /-- The fibre product of an open of `Y` with `X`, computed in the big étale site. -/
@@ -161,7 +163,7 @@ schemes: it is the comparison of the pullback square of the restriction of `r` t
 fibre product of the big étale site. -/
 public theorem inclusion_map_openPullbackIso_hom :
     B.inclusion.map (openPullbackIso B a V).hom =
-      (isPullback_morphismRestrict (schemeHom B a) V).isoPullback.hom ≫
+      (AlgebraicGeometry.isPullback_morphismRestrict (schemeHom B a) V).isoPullback.hom ≫
         (PreservesPullback.iso B.inclusion (opensSchemeι B V) a).inv :=
   B.inclusion.map_preimage _
 
@@ -172,7 +174,7 @@ public theorem openPullbackIso_hom_snd :
   apply B.inclusion.map_injective
   rw [Functor.map_comp, inclusion_map_openPullbackIso_hom, Category.assoc,
     PreservesPullback.iso_inv_snd]
-  exact (isPullback_morphismRestrict (schemeHom B a) V).isoPullback_hom_snd
+  exact (AlgebraicGeometry.isPullback_morphismRestrict (schemeHom B a) V).isoPullback_hom_snd
 
 /-- The identification of the fibre product with the preimage open carries the projection to
 `V` to the restriction of `r` to `V`. -/
@@ -181,7 +183,7 @@ public theorem openPullbackIso_hom_fst :
         B.inclusion.map (pullback.fst (opensSchemeι B V) a) =
       schemeHom B a ∣_ V := by
   rw [inclusion_map_openPullbackIso_hom, Category.assoc, PreservesPullback.iso_inv_fst]
-  exact (isPullback_morphismRestrict (schemeHom B a) V).isoPullback_hom_fst
+  exact (AlgebraicGeometry.isPullback_morphismRestrict (schemeHom B a) V).isoPullback_hom_fst
 
 /-- **The base change of an open of `Y` is the preimage open.**  For `V` an open of `Y`, the
 base change along `a : X ⟶ Y` of the object of the small étale site of `Y` given by `V` is the
@@ -295,7 +297,7 @@ public def smallEtaleStructureMapRing :
 public theorem smallEtaleStructureMapRing_hom_app (W : SmallEtale B Y.obj Y.property) :
     (smallEtaleStructureMapRing B a).hom.app (Opposite.op W) =
       (forget₂ CommRingCat.{u} RingCat.{u}).map
-        (Scheme.Γ.map (Opposite.op (B.inclusion.map (pullback.fst W.obj.hom a)))) :=
+        (AlgebraicGeometry.Scheme.Γ.map (Opposite.op (B.inclusion.map (pullback.fst W.obj.hom a)))) :=
   rfl
 
 /-! ### The ring half of the square -/
@@ -306,7 +308,7 @@ public theorem baseChangeOpensObjIso_hom_fst_comp_ι (V : Y.obj.Opens) :
     (B.inclusion.map (baseChangeOpensObjIso B a V).hom.hom.left ≫
         B.inclusion.map (pullback.fst (opensSchemeι B V) a)) ≫ V.ι =
       (schemeHom B a ⁻¹ᵁ V).ι ≫ schemeHom B a := by
-  rw [inclusion_map_baseChangeOpensObjIso_hom_fst, morphismRestrict_ι]
+  rw [inclusion_map_baseChangeOpensObjIso_hom_fst, AlgebraicGeometry.morphismRestrict_ι]
 
 /-- **The section identity at the restriction of `r` to an open.**  Pulling a section of `𝒪_Y`
 over `V` back to a global function on the open subscheme `V` and then along the base-change
@@ -348,7 +350,7 @@ public instance pushforward_smallEtaleStructureMapRing_isRightAdjoint :
 `𝒪`-modules of a morphism of schemes, restated at the spelling the square consumes. -/
 public instance pushforward_toRingCatSheafHom_isRightAdjoint :
     (SheafOfModules.pushforward.{u} (schemeHom B a).toRingCatSheafHom).IsRightAdjoint :=
-  inferInstanceAs (Scheme.Modules.pushforward (schemeHom B a)).IsRightAdjoint
+  inferInstanceAs (AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B a)).IsRightAdjoint
 
 /-- **The associated module of a pullback is the pullback of the associated module.**  For
 `a : X ⟶ Y` a morphism of schemes of the big étale site, with `r` the underlying morphism of
@@ -387,7 +389,7 @@ opening sentence also covers are not claimed. -/
 @[stacks 03LC "part (1) at τ = étale, for the small étale sites",
   stacks 03FH "part (2), for the morphism f_small : X_étale → Y_étale of Stacks 070R (2)"]
 public def associatedModuleBaseChangeIso :
-    Scheme.Modules.pullback (schemeHom B a) ⋙ associatedModule B X.obj X.property ≅
+    AlgebraicGeometry.Scheme.Modules.pullback (schemeHom B a) ⋙ associatedModule B X.obj X.property ≅
       associatedModule B Y.obj Y.property ⋙
         SheafOfModules.pullback.{u} (smallEtaleStructureMapRing B a) :=
   SheafOfModules.pullbackSquareIso.{u} (schemeHom B a).toRingCatSheafHom
@@ -399,7 +401,7 @@ public def associatedModuleBaseChangeIso :
 `AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeIso`. -/
 public def associatedModuleObjBaseChangeIso (𝓕 : Y.obj.Modules) :
     (associatedModule B X.obj X.property).obj
-        ((Scheme.Modules.pullback (schemeHom B a)).obj 𝓕) ≅
+        ((AlgebraicGeometry.Scheme.Modules.pullback (schemeHom B a)).obj 𝓕) ≅
       (SheafOfModules.pullback.{u} (smallEtaleStructureMapRing B a)).obj
         ((associatedModule B Y.obj Y.property).obj 𝓕) :=
   (associatedModuleBaseChangeIso B a).app 𝓕
@@ -418,8 +420,8 @@ adjunct square below a statement about sections. -/
 public def baseChangeRestrictIso :
     SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a) ⋙
         restrictModule B Y.obj Y.property ≅
-      restrictModule B X.obj X.property ⋙ Scheme.Modules.pushforward (schemeHom B a) :=
-  SheafOfModules.pushforwardSquareIso.{u} (schemeHom B a).toRingCatSheafHom
+      restrictModule B X.obj X.property ⋙ AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B a) :=
+  Root.SheafOfModules.pushforwardSquareIso.{u} (schemeHom B a).toRingCatSheafHom
     (structureMap B X.obj X.property) (structureMap B Y.obj Y.property)
     (smallEtaleStructureMapRing B a) (baseChangeOpensIso B a)
     (structureMap_comp_baseChangeOpensIso B a)
@@ -440,9 +442,9 @@ public theorem baseChangeRestrictIso_hom_app_val_app
 followed by the associated-module functor of `X` is left adjoint to restriction to the small
 Zariski site of `X` followed by pushforward along `r`. -/
 public def zariskiRouteAdjunction :
-    Scheme.Modules.pullback (schemeHom B a) ⋙ associatedModule B X.obj X.property ⊣
-      restrictModule B X.obj X.property ⋙ Scheme.Modules.pushforward (schemeHom B a) :=
-  (Scheme.Modules.pullbackPushforwardAdjunction (schemeHom B a)).comp
+    AlgebraicGeometry.Scheme.Modules.pullback (schemeHom B a) ⋙ associatedModule B X.obj X.property ⊣
+      restrictModule B X.obj X.property ⋙ AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B a) :=
+  (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (schemeHom B a)).comp
     (associatedModuleAdjunction B X.obj X.property)
 
 /-- The composite adjunction round the étale side of the square: the associated-module functor of
@@ -468,7 +470,7 @@ quasi-coherence hypothesis, and it is the statement whose reading on sections is
 public theorem unit_comp_associatedModuleObjBaseChangeIso (𝓕 : Y.obj.Modules) :
     (zariskiRouteAdjunction B a).unit.app 𝓕 ≫
         (restrictModule B X.obj X.property ⋙
-            Scheme.Modules.pushforward (schemeHom B a)).map
+            AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B a)).map
           (associatedModuleObjBaseChangeIso B a 𝓕).hom =
       (etaleRouteAdjunction B a).unit.app 𝓕 ≫
         (baseChangeRestrictIso B a).hom.app
@@ -501,7 +503,7 @@ public theorem associatedModuleObjBaseChangeIso_hom_val_app_unit (𝓕 : Y.obj.M
         (((etaleRouteAdjunction B a).unit.app 𝓕).val.app (Opposite.op V) s) :=
   congrArg
     (fun m : 𝓕 ⟶ (restrictModule B X.obj X.property ⋙
-        Scheme.Modules.pushforward (schemeHom B a)).obj
+        AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B a)).obj
       ((SheafOfModules.pullback.{u} (smallEtaleStructureMapRing B a)).obj
         ((associatedModule B Y.obj Y.property).obj 𝓕)) ↦ m.val.app (Opposite.op V) s)
     (unit_comp_associatedModuleObjBaseChangeIso B a 𝓕)
@@ -509,3 +511,4 @@ public theorem associatedModuleObjBaseChangeIso_hom_val_app_unit (𝓕 : Y.obj.M
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

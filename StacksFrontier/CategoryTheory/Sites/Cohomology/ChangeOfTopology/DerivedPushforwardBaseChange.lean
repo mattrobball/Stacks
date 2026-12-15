@@ -124,7 +124,7 @@ field so that its projections reduce at reducible transparency.
 This is `ShortComplex.LeftHomologyData.map`, whose projections are behind a definition which
 reducible unfolding does not reach, with the consequence that a goal mentioning them is not
 type-correct at that transparency and rewriting inside it fails to find its patterns. -/
-noncomputable abbrev LeftHomologyData.mapExpand (h : S₂.LeftHomologyData)
+noncomputable abbrev _root_.Stacks.CategoryTheory.ShortComplex.LeftHomologyData.mapExpand (h : S₂.LeftHomologyData)
     [h.IsPreservedBy G] : (S₂.map G).LeftHomologyData where
   K := G.obj h.K
   H := G.obj h.H
@@ -137,10 +137,10 @@ noncomputable abbrev LeftHomologyData.mapExpand (h : S₂.LeftHomologyData)
 
 /-- The induced map to the cycles of `mapExpand` is the image of the induced map to the
 cycles. -/
-lemma LeftHomologyData.mapExpand_f' (h : S₂.LeftHomologyData) [h.IsPreservedBy G] :
-    (h.mapExpand (G := G)).f' = G.map h.f' := by
-  have : Mono (h.mapExpand (G := G)).i := mono_of_isLimit_fork (h.mapExpand (G := G)).hi
-  rw [← cancel_mono (h.mapExpand (G := G)).i, LeftHomologyData.f'_i]
+lemma _root_.Stacks.CategoryTheory.ShortComplex.LeftHomologyData.mapExpand_f' (h : S₂.LeftHomologyData) [h.IsPreservedBy G] :
+    ((Stacks.CategoryTheory.ShortComplex.LeftHomologyData.mapExpand h (G := G))).f' = G.map h.f' := by
+  have : Mono ((Stacks.CategoryTheory.ShortComplex.LeftHomologyData.mapExpand h (G := G))).i := mono_of_isLimit_fork ((Stacks.CategoryTheory.ShortComplex.LeftHomologyData.mapExpand h (G := G))).hi
+  rw [← cancel_mono ((Stacks.CategoryTheory.ShortComplex.LeftHomologyData.mapExpand h (G := G))).i, LeftHomologyData.f'_i]
   change (S₂.map G).f = G.map h.f' ≫ G.map h.i
   rw [← G.map_comp, LeftHomologyData.f'_i]
   rfl
@@ -154,7 +154,7 @@ homology map data relative to `h₁` and `h₂`, with components the adjoints of
 
 Every commutation is the naturality of `u` together with the corresponding commutation for
 `φ`. -/
-noncomputable def adjointLeftHomologyMapData
+noncomputable def _root_.Stacks.CategoryTheory.ShortComplex.adjointLeftHomologyMapData
     (h₁ : S₁.LeftHomologyData) (h₂ : S₂.LeftHomologyData)
     [h₂.IsPreservedBy G] {ψ : S₁ ⟶ S₂.map G}
     (u : ∀ X : A, X ⟶ G.obj (E.obj X))
@@ -166,7 +166,7 @@ noncomputable def adjointLeftHomologyMapData
     (hi : dK ≫ h₂.i = E.map h₁.i ≫ τ₂)
     (hf' : E.map h₁.f' ≫ dK = τ₁ ≫ h₂.f')
     (hπ : E.map h₁.π ≫ dH = dK ≫ h₂.π) :
-    LeftHomologyMapData ψ h₁ h₂.mapExpand where
+    LeftHomologyMapData ψ h₁ (Stacks.CategoryTheory.ShortComplex.LeftHomologyData.mapExpand h₂) where
   φK := u h₁.K ≫ G.map dK
   φH := u h₁.H ≫ G.map dH
   commi := by
@@ -174,8 +174,8 @@ noncomputable def adjointLeftHomologyMapData
     rw [hψ₂, Category.assoc, ← G.map_comp, hi, G.map_comp, ← Category.assoc (u h₁.K), hu,
       Category.assoc]
   commf' := by
-    change h₁.f' ≫ u h₁.K ≫ G.map dK = ψ.τ₁ ≫ (h₂.mapExpand (G := G)).f'
-    rw [LeftHomologyData.mapExpand_f', hψ₁, Category.assoc, ← G.map_comp, ← hf', G.map_comp,
+    change h₁.f' ≫ u h₁.K ≫ G.map dK = ψ.τ₁ ≫ ((Stacks.CategoryTheory.ShortComplex.LeftHomologyData.mapExpand h₂ (G := G))).f'
+    rw [Stacks.CategoryTheory.ShortComplex.LeftHomologyData.mapExpand_f', hψ₁, Category.assoc, ← G.map_comp, ← hf', G.map_comp,
       ← Category.assoc (u S₁.X₁), hu, Category.assoc]
   commπ := by
     change h₁.π ≫ u h₁.H ≫ G.map dH = (u h₁.K ≫ G.map dK) ≫ G.map h₂.π
@@ -196,16 +196,16 @@ is too, and `G` preserves the homology of `K` in every degree.
 
 The induction runs on the cycles, starting at the degree `n₀` where the incoming differential
 vanishes; in the degrees below `n₀` the cycles are zero, hence injective, hence acyclic. -/
-lemma rightAcyclic_cycles_and_preservesLeftHomologyOf_of_isStrictlyGE [EnoughInjectives A]
+lemma _root_.Stacks.CategoryTheory.Functor.rightAcyclic_cycles_and_preservesLeftHomologyOf_of_isStrictlyGE [EnoughInjectives A]
     (G : A ⥤ B) [G.Additive] [PreservesFiniteLimits G] (K : CochainComplex A ℤ) (n₀ : ℤ)
-    [K.IsStrictlyGE n₀] (hX : ∀ n : ℤ, G.rightAcyclic (K.X n))
-    (hH : ∀ n : ℤ, G.rightAcyclic (K.homology n)) (n : ℤ) :
-    G.rightAcyclic (K.cycles n) ∧ G.PreservesLeftHomologyOf (K.sc n) := by
+    [K.IsStrictlyGE n₀] (hX : ∀ n : ℤ, (Stacks.CategoryTheory.Functor.rightAcyclic G (K.X n)))
+    (hH : ∀ n : ℤ, (Stacks.CategoryTheory.Functor.rightAcyclic G (K.homology n))) (n : ℤ) :
+    (Stacks.CategoryTheory.Functor.rightAcyclic G (K.cycles n)) ∧ G.PreservesLeftHomologyOf (K.sc n) := by
   by_cases hn : n < n₀
   · have hzero := CochainComplex.isZero_of_isStrictlyGE K n₀ n hn
     have hcycles : IsZero (K.cycles n) := IsZero.of_mono (K.iCycles n) hzero
     have : Injective (K.cycles n) := hcycles.injective
-    exact ⟨G.rightAcyclic_of_injective _,
+    exact ⟨(Stacks.CategoryTheory.Functor.rightAcyclic_of_injective G _),
       G.preservesLeftHomology_of_zero_f (K.sc n) (hzero.eq_of_tgt _ _)⟩
   · obtain ⟨m, rfl⟩ : ∃ m : ℕ, n = n₀ + m := ⟨(n - n₀).toNat, by omega⟩
     induction m with
@@ -215,7 +215,7 @@ lemma rightAcyclic_cycles_and_preservesLeftHomologyOf_of_isStrictlyGE [EnoughInj
       have hf : (K.sc (n₀ + (0 : ℕ))).f = 0 := hz.eq_of_src _ _
       have : IsIso ((K.sc (n₀ + (0 : ℕ))).homologyπ) := ShortComplex.isIso_homologyπ _ hf
       refine ⟨?_, G.preservesLeftHomology_of_zero_f _ hf⟩
-      exact G.rightAcyclic.prop_of_iso (asIso ((K.sc (n₀ + (0 : ℕ))).homologyπ)).symm
+      exact (Stacks.CategoryTheory.Functor.rightAcyclic G).prop_of_iso (asIso ((K.sc (n₀ + (0 : ℕ))).homologyπ)).symm
         (hH (n₀ + (0 : ℕ)))
     | succ m ih =>
       have ih := ih (by omega)
@@ -244,15 +244,15 @@ lemma rightAcyclic_cycles_and_preservesLeftHomologyOf_of_isStrictlyGE [EnoughInj
         · simp [k]
       have hk := isKernelOfComp (K.sc (n₀ + (m + 1 : ℕ))).iCycles
         (K.sc (n₀ + (m + 1 : ℕ))).f hk0 w (K.sc (n₀ + (m + 1 : ℕ))).toCycles_i
-      refine G.rightAcyclic_cycles_and_preservesLeftHomologyOf _ k w hk ih.1 ?_ (hH _)
-      change G.rightAcyclic (K.X ((ComplexShape.up ℤ).prev (n₀ + (m + 1 : ℕ))))
+      refine (Stacks.CategoryTheory.Functor.rightAcyclic_cycles_and_preservesLeftHomologyOf G _ k w hk ih.1) ?_ (hH _)
+      change (Stacks.CategoryTheory.Functor.rightAcyclic G (K.X ((ComplexShape.up ℤ).prev (n₀ + (m + 1 : ℕ)))))
       rw [hp]
       exact hX _
 
 /-- **The degreewise adjoint of a map of cochain complexes.** For an adjunction `E ⊣ G` of
 additive functors and a map `φ : E(I) ⟶ J` of cochain complexes, this is the map `I ⟶ G(J)`
 whose component in degree `n` is the unit at `I_n` followed by `G(φ_n)`. -/
-def adjointCochainComplexMap {E : A ⥤ B} {G : B ⥤ A} [E.Additive] [G.Additive] (adj : E ⊣ G)
+def _root_.Stacks.CategoryTheory.Functor.adjointCochainComplexMap {E : A ⥤ B} {G : B ⥤ A} [E.Additive] [G.Additive] (adj : E ⊣ G)
     {I : CochainComplex A ℤ} {J : CochainComplex B ℤ}
     (φ : (E.mapHomologicalComplex (ComplexShape.up ℤ)).obj I ⟶ J) :
     I ⟶ (G.mapHomologicalComplex (ComplexShape.up ℤ)).obj J where
@@ -274,29 +274,29 @@ quasi-isomorphism.
 In degree `n` the map induced on homology is, under the identification `H^n(G(J)) = G(H^n(J))`
 supplied by the acyclicity hypothesis and the identification `H^n(E(I)) = E(H^n(I))` supplied by
 exactness of `E`, the unit at `H^n(I)` followed by `G` of the invertible `H^n(φ)`. -/
-lemma quasiIso_adjointCochainComplexMap [EnoughInjectives B]
+lemma _root_.Stacks.CategoryTheory.Functor.quasiIso_adjointCochainComplexMap [EnoughInjectives B]
     {E : A ⥤ B} {G : B ⥤ A} [E.Additive] [G.Additive] [E.PreservesHomology]
     [PreservesFiniteLimits G] (adj : E ⊣ G) (I : CochainComplex A ℤ) (J : CochainComplex B ℤ)
     (n₀ : ℤ) [J.IsStrictlyGE n₀]
     (φ : (E.mapHomologicalComplex (ComplexShape.up ℤ)).obj I ⟶ J) [QuasiIso φ]
-    (hX : ∀ n : ℤ, G.rightAcyclic (J.X n)) (hH : ∀ n : ℤ, G.rightAcyclic (J.homology n))
+    (hX : ∀ n : ℤ, (Stacks.CategoryTheory.Functor.rightAcyclic G (J.X n))) (hH : ∀ n : ℤ, (Stacks.CategoryTheory.Functor.rightAcyclic G (J.homology n)))
     (hunit : ∀ n : ℤ, IsIso (adj.unit.app (I.homology n))) :
-    QuasiIso (adjointCochainComplexMap adj φ) := by
+    QuasiIso (Stacks.CategoryTheory.Functor.adjointCochainComplexMap adj φ) := by
   rw [quasiIso_iff]
   intro n
   have hpres : G.PreservesLeftHomologyOf (J.sc n) :=
-    (G.rightAcyclic_cycles_and_preservesLeftHomologyOf_of_isStrictlyGE J n₀ hX hH n).2
+    ((Stacks.CategoryTheory.Functor.rightAcyclic_cycles_and_preservesLeftHomologyOf_of_isStrictlyGE G J n₀ hX hH n)).2
   let h₁ := (I.sc n).homologyData.left
   let h₂ := (J.sc n).homologyData.left
   let φ' : (I.sc n).map E ⟶ J.sc n :=
     (HomologicalComplex.shortComplexFunctor B (ComplexShape.up ℤ) n).map φ
   let ψ' : I.sc n ⟶ (J.sc n).map G :=
     (HomologicalComplex.shortComplexFunctor A (ComplexShape.up ℤ) n).map
-      (adjointCochainComplexMap adj φ)
+      (Stacks.CategoryTheory.Functor.adjointCochainComplexMap adj φ)
   let d : ShortComplex.LeftHomologyMapData φ' (h₁.map E) h₂ := default
   have hdH : IsIso d.φH :=
     d.quasiIso_iff.mp ((quasiIsoAt_iff φ n).mp ((quasiIso_iff φ).mp inferInstance n))
-  let adjData := ShortComplex.adjointLeftHomologyMapData h₁ h₂
+  let adjData := Stacks.CategoryTheory.ShortComplex.adjointLeftHomologyMapData h₁ h₂
     (ψ := ψ') (fun X => adj.unit.app X) (fun g => adj.unit_naturality g)
     d.φK d.φH φ'.τ₁ φ'.τ₂ rfl rfl d.commi
     (by rw [← ShortComplex.LeftHomologyData.map_f' h₁ E]; exact d.commf') d.commπ
@@ -408,7 +408,7 @@ theorem baseChange_mapHomologicalComplex_comp (S : CohomologyComparison C) {X Y 
             (ComplexShape.up ℤ)).map
           (((overPushforward S.coarseCoverage.toGrothendieck f).mapHomologicalComplex
             (ComplexShape.up ℤ)).map
-              (Functor.adjointCochainComplexMap (abelianComparisonAdjunction S.fineCoverage
+              (CategoryTheory.Functor.adjointCochainComplexMap (abelianComparisonAdjunction S.fineCoverage
                 S.coarseCoverage S.coarse_le_fine X) φ)) ≫
         (NatTrans.mapHomologicalComplex (abelianComparisonAdjunction S.fineCoverage
             S.coarseCoverage S.coarse_le_fine Y).counit (ComplexShape.up ℤ)).app
@@ -459,9 +459,9 @@ private lemma isIso_homotopyBaseChangeCore (S : CohomologyComparison C) {X Y : C
       (ComplexShape.up ℤ)).obj I.obj ⟶ JP.obj)
     (hψiso : IsIso ((HomotopyCategory.quotient
       (AbelianSheaves S.coarseCoverage.toGrothendieck X) (ComplexShape.up ℤ)).map
-        (Functor.adjointCochainComplexMap (abelianComparisonAdjunction S.fineCoverage
+        (CategoryTheory.Functor.adjointCochainComplexMap (abelianComparisonAdjunction S.fineCoverage
           S.coarseCoverage S.coarse_le_fine X) φ))) :
-    IsIso ((Functor.mapHomotopyCategoryPlusNatTrans (abelianComparisonBaseChange S f)).app
+    IsIso ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans (abelianComparisonBaseChange S f)).app
           ((HomotopyCategory.Plus.quotient _).obj I) ≫
         (Functor.mapHomotopyCategoryPlusCompIso
             (Iso.refl (abelianComparisonPullback S.fineCoverage S.coarseCoverage X ⋙
@@ -490,7 +490,7 @@ private lemma isIso_homotopyBaseChangeCore (S : CohomologyComparison C) {X Y : C
             (ComplexShape.up ℤ)).map
           (((overPushforward S.coarseCoverage.toGrothendieck f).mapHomologicalComplex
             (ComplexShape.up ℤ)).map
-              (Functor.adjointCochainComplexMap (abelianComparisonAdjunction S.fineCoverage
+              (CategoryTheory.Functor.adjointCochainComplexMap (abelianComparisonAdjunction S.fineCoverage
                 S.coarseCoverage S.coarse_le_fine X) φ)))
       ((NatTrans.mapHomologicalComplex (abelianComparisonAdjunction S.fineCoverage
             S.coarseCoverage S.coarse_le_fine Y).counit (ComplexShape.up ℤ)).app
@@ -543,11 +543,11 @@ private lemma isIso_derivedComparisonBaseChangeOnHomotopy_app (S : CohomologyCom
         (abelianComparisonPullback S.fineCoverage S.coarseCoverage X)).symm ≪≫
       @asIso _ _ _ _ (HomologicalComplex.homologyMap φ n) hiso
   -- the degreewise adjoint of `φ` is a quasi-isomorphism
-  have hψ : QuasiIso (Functor.adjointCochainComplexMap
+  have hψ : QuasiIso (CategoryTheory.Functor.adjointCochainComplexMap
       (abelianComparisonAdjunction S.fineCoverage S.coarseCoverage S.coarse_le_fine X) φ) :=
-    Functor.quasiIso_adjointCochainComplexMap _ I.obj J lower φ
-      (fun _ => (abelianComparisonPushforward S.fineCoverage S.coarseCoverage
-        S.coarse_le_fine X).rightAcyclic_of_injective _)
+    CategoryTheory.Functor.quasiIso_adjointCochainComplexMap _ I.obj J lower φ
+      (fun _ => (CategoryTheory.Functor.rightAcyclic_of_injective (abelianComparisonPushforward S.fineCoverage S.coarseCoverage
+        S.coarse_le_fine X) _))
       (fun n => CohomologyComparison.abelianComparisonPushforward_rightAcyclic_of_fineWeakSerre
           S hV X _ (hJhom n))
       (fun n => isIso_abelianComparisonAdjunction_unit_of_weakSerre S X _ (hI n))
@@ -564,7 +564,7 @@ private lemma isIso_derivedComparisonBaseChangeOnHomotopy_app (S : CohomologyCom
     CochainComplex.isKInjective_of_injective _ lower
   have hψiso : IsIso ((HomotopyCategory.quotient
       (AbelianSheaves S.coarseCoverage.toGrothendieck X) (ComplexShape.up ℤ)).map
-      (Functor.adjointCochainComplexMap (abelianComparisonAdjunction S.fineCoverage
+      (CategoryTheory.Functor.adjointCochainComplexMap (abelianComparisonAdjunction S.fineCoverage
         S.coarseCoverage S.coarse_le_fine X) φ)) := by
     rw [HomologicalComplex.isIso_quotient_map_iff_homotopyEquivalences,
       ← CochainComplex.IsKInjective.quasiIso_iff]
@@ -580,7 +580,7 @@ private lemma isIso_derivedComparisonBaseChangeOnHomotopy_app (S : CohomologyCom
       X).mapHomotopyCategoryPlus.obj IH ⟶ JH :=
     ObjectProperty.homMk ((HomotopyCategory.quotient
       (AbelianSheaves S.fineCoverage.toGrothendieck X) (ComplexShape.up ℤ)).map φ)
-  set b := (Functor.mapHomotopyCategoryPlusNatTrans (abelianComparisonBaseChange S f)).app IH
+  set b := (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans (abelianComparisonBaseChange S f)).app IH
   set c₂ := (Functor.mapHomotopyCategoryPlusCompIso
     (Iso.refl (abelianComparisonPullback S.fineCoverage S.coarseCoverage X ⋙
       overPushforward S.fineCoverage.toGrothendieck f))).inv.app IH

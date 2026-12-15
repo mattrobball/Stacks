@@ -90,9 +90,9 @@ theorem derivedBaseChangeHolds_of_quasiCompact (K : Type u) [Field K] {X : Schem
     (sX : X ⟶ Spec (.of K)) [LocallyOfFiniteType sX] [QuasiCompact sX] (n : ℤ)
     (hn : IsUnit (n : K)) : DerivedBaseChangeHolds sX n := by
   let φ := Spec.map (CommRingCat.ofHom (algebraMap K (AlgebraicClosure K)))
-  have : LocallyOfFiniteType ((pullback φ sX).nilradical.subschemeι ≫ pullback.fst φ sX) :=
+  have : LocallyOfFiniteType ((Limits.pullback φ sX).nilradical.subschemeι ≫ pullback.fst φ sX) :=
     inferInstance
-  have : QuasiCompact ((pullback φ sX).nilradical.subschemeι ≫ pullback.fst φ sX) :=
+  have : QuasiCompact ((Limits.pullback φ sX).nilradical.subschemeι ≫ pullback.fst φ sX) :=
     inferInstance
   have hn' : IsUnit (n : AlgebraicClosure K) := by
     simpa using hn.map (algebraMap K (AlgebraicClosure K))
@@ -113,14 +113,14 @@ to the limit by [Stacks, Tag 0EZT]
 theorem derivedBaseChangeHolds_of_compactSpace (K : Type u) [Field K] {X : Scheme.{u}}
     (sX : X ⟶ Spec (.of K)) [CompactSpace X] [QuasiSeparatedSpace X] (n : ℤ)
     (hn : IsUnit (n : K)) : DerivedBaseChangeHolds sX n := by
-  obtain ⟨I, _, _, _, D, t, pc, hlim, hpt, hfp, -, haff⟩ := exists_isLimit_finitePresentation sX
+  obtain ⟨I, _, _, _, D, t, pc, hlim, hpt, hfp, -, haff⟩ := AlgebraicGeometry.exists_isLimit_finitePresentation sX
   have hD : ∀ i, DerivedBaseChangeHolds (t.app i) n := fun i => by
     have : LocallyOfFinitePresentation (t.app i) := (hfp i).locallyOfFinitePresentation
     have : QuasiCompact (t.app i) := (hfp i).quasiCompact
     exact derivedBaseChangeHolds_of_quasiCompact K (t.app i) n hn
   refine (derivedBaseChangeHolds_iff sX n).2 fun q => ?_
   intro S' X' T Y s p f' hp g h e sq _ _ F hF r _
-  have : IsConnected Iᵒᵖ := IsCofiltered.isConnected _
+  have : CategoryTheory.IsConnected Iᵒᵖ := IsCofiltered.isConnected _
   have : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffineHom (D.map a) := fun a => haff a
   let DX := baseChangeDiagram D t s
   let fX : DX ⟶ (Functor.const Iᵒᵖ).obj S' := baseChangeStructureMap D t s
@@ -173,7 +173,7 @@ theorem derivedBaseChangeHolds_of_affineOpens {X S : Scheme.{u}} (f : X ⟶ S) (
     DerivedBaseChangeHolds f n := by
   refine (derivedBaseChangeHolds_iff f n).2 fun q => ?_
   intro S' X' T Y s p f' hp g h e sq _ _ F hF r _
-  have hcov : Presieve.ofArrows (fun U : X.affineOpens => pullback p U.val.ι)
+  have hcov : Presieve.ofArrows (fun U : X.affineOpens => Limits.pullback p U.val.ι)
       (fun U => pullback.fst p U.val.ι) ∈ Scheme.etalePrecoverage X' := by
     refine AlgebraicGeometry.ofArrows_mem_etalePrecoverage_iff.2
       ⟨fun z => ?_, fun U => inferInstance⟩
@@ -193,10 +193,10 @@ theorem derivedBaseChangeHolds_of_affineOpens {X S : Scheme.{u}} (f : X ⟶ S) (
         hF r le_rfl)
   let D : EtaleLocalBaseChangeData Ab.{u + 1} :=
     { X := X', Y := Y, S := S', T := T, f := f', h := h, e := e, g := g, cartesian := sq,
-      I := X.affineOpens, U := fun U => pullback p U.val.ι, u := fun U => pullback.fst p U.val.ι,
+      I := X.affineOpens, U := fun U => Limits.pullback p U.val.ι, u := fun U => pullback.fst p U.val.ι,
       cover := hcov, V := fun _ => S', v := fun _ => 𝟙 S', etale_v := fun _ => inferInstance,
       f_i := fun U => pullback.fst p U.val.ι ≫ f', factorization := fun U => by simp,
-      Y_i := fun U => pullback (pullback.fst p U.val.ι) h, h_i := fun U => pullback.fst _ _,
+      Y_i := fun U => Limits.pullback (pullback.fst p U.val.ι) h, h_i := fun U => pullback.fst _ _,
       toY_i := fun U => pullback.snd _ _,
       upper_cartesian := fun U => IsPullback.of_hasPullback _ _,
       T_i := fun _ => T, g_i := fun _ => g, toT_i := fun _ => 𝟙 T,
@@ -250,7 +250,7 @@ theorem isIso_smallEtaleDerivedBaseChangeAb_of_field (K : Type u) [Field K] {X :
     (f' : X' ⟶ S') (hp : IsPullback p f' πX s) (g : T ⟶ S') (h : Y ⟶ X') (e : Y ⟶ T)
     (sq : IsPullback h e f' g) [QuasiCompact g] [QuasiSeparated g]
     (𝓕 : Sheaf (smallEtaleTopology T) Ab.{u + 1})
-    (h𝓕 : ∀ (t : GeometricPoint T) (a : (smallEtaleStalkAb t.hom).obj 𝓕),
+    (h𝓕 : ∀ (t : AlgebraicGeometry.GeometricPoint T) (a : (smallEtaleStalkAb t.hom).obj 𝓕),
       ∃ n : ℕ, 0 < n ∧ IsUnit ((n : ℤ) : K) ∧ n • a = 0) :
     IsIso ((smallEtaleDerivedBaseChangeAb f' g h e sq.w).app
       ((DerivedCategory.Plus.singleFunctor _ 0).obj 𝓕)) := by

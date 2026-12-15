@@ -123,7 +123,7 @@ Mathlib states the unit law as
 transformations whose right-hand side is the pseudofunctor's structural transport between
 `(f ≫ 𝟙 Y)^*` and `f^*`.  At `f = 𝟙 W` that transport runs between two definitionally equal
 functors, so it disappears from the component equation; this is that equation. -/
-theorem pullbackComp_id_id_hom_app (W : Scheme.{u}) (𝓖 : W.Modules) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.pullbackComp_id_id_hom_app (W : Scheme.{u}) (𝓖 : W.Modules) :
     (pullbackComp (𝟙 W) (𝟙 W)).hom.app 𝓖 =
       (pullback (𝟙 W)).map ((pullbackId W).hom.app 𝓖) := by
   have h := congr_app (pseudofunctor_left_unitality (𝟙 W)) 𝓖
@@ -137,12 +137,12 @@ end AlgebraicGeometry.Scheme.Modules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
+attribute [local implicit_reducible] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite
 
 /-- Equal identifications `F ≅ 𝟭 C` give equal whiskered-and-contracted unit laws. -/
-private theorem isoWhiskerLeft_trans_rightUnitor_congr {C : Type*} [Category* C] {F : C ⥤ C}
+private theorem _root_.Stacks.AlgebraicGeometry.Space.isoWhiskerLeft_trans_rightUnitor_congr {C : Type*} [Category* C] {F : C ⥤ C}
     {e e' : F ≅ 𝟭 C} (h : e = e') :
     Functor.isoWhiskerLeft F e ≪≫ F.rightUnitor = Functor.isoWhiskerLeft F e' ≪≫ F.rightUnitor :=
   congrArg (fun e : F ≅ 𝟭 C ↦ Functor.isoWhiskerLeft F e ≪≫ F.rightUnitor) h
@@ -156,13 +156,13 @@ the unit datum of a coherence;
 `AlgebraicGeometry.Space.modulePushforwardCoherence_modulePullbackIdIso` identifies that datum,
 for the coherence this repository constructs, with the identification that carries the 03LU
 tag. -/
-theorem modulePullbackCompIso_id_id (X : AlgebraicSpaces B S hS) :
-    modulePullbackCompIso B S hS (𝟙 X) (𝟙 X) =
-      Functor.isoWhiskerLeft (modulePullback B S hS (𝟙 X)) (modulePullbackIdIso B S hS X) ≪≫
-        (modulePullback B S hS (𝟙 X)).rightUnitor :=
-  ((modulePushforwardCoherence B S hS).modulePullbackCompIso_id_left (𝟙 X)).trans
-    (isoWhiskerLeft_trans_rightUnitor_congr
-      (modulePushforwardCoherence_modulePullbackIdIso B S hS X))
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackCompIso_id_id (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) :
+    Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS (𝟙 X) (𝟙 X) =
+      Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (𝟙 X)) (Stacks.AlgebraicGeometry.Space.modulePullbackIdIso B S hS X) ≪≫
+        (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (𝟙 X)).rightUnitor :=
+  ((Stacks.AlgebraicGeometry.Space.modulePushforwardCoherence B S hS).modulePullbackCompIso_id_left (𝟙 X)).trans
+    (Stacks.AlgebraicGeometry.Space.isoWhiskerLeft_trans_rightUnitor_congr
+      (Stacks.AlgebraicGeometry.Space.modulePushforwardCoherence_modulePullbackIdIso B S hS X))
 
 /-- **The unit law of [Stacks Project, Tag 03LU] for the inverse image at a morphism presented
 as an identity.**  For `m : X ⟶ X` and an equality `hid : m = 𝟙 X`, the composition comparison
@@ -177,17 +177,17 @@ disappears.
 
 Stated between isomorphisms of functors on purpose; the implementation notes of this file record
 that the same substitution performed at a component is a kernel deterministic timeout. -/
-theorem modulePullbackCompIso_of_eq_id {X : AlgebraicSpaces B S hS} {m : X ⟶ X} (hid : m = 𝟙 X)
-    (hcc : modulePullback B S hS (m ≫ m) = modulePullback B S hS m) :
-    modulePullbackCompIso B S hS m m ≪≫ eqToIso hcc =
-      Functor.isoWhiskerLeft (modulePullback B S hS m)
-          (eqToIso (congrArg (modulePullback B S hS) hid) ≪≫ modulePullbackIdIso B S hS X) ≪≫
-        (modulePullback B S hS m).rightUnitor := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackCompIso_of_eq_id {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {m : X ⟶ X} (hid : m = 𝟙 X)
+    (hcc : Stacks.AlgebraicGeometry.Space.modulePullback B S hS (m ≫ m) = Stacks.AlgebraicGeometry.Space.modulePullback B S hS m) :
+    Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS m m ≪≫ eqToIso hcc =
+      Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.Space.modulePullback B S hS m)
+          (eqToIso (congrArg (Stacks.AlgebraicGeometry.Space.modulePullback B S hS) hid) ≪≫ Stacks.AlgebraicGeometry.Space.modulePullbackIdIso B S hS X) ≪≫
+        (Stacks.AlgebraicGeometry.Space.modulePullback B S hS m).rightUnitor := by
   subst hid
   refine (Stacks.CategoryTheory.trans_eqToIso_of_refl _ hcc).trans ?_
-  refine (modulePullbackCompIso_id_id B S hS X).trans ?_
-  exact isoWhiskerLeft_trans_rightUnitor_congr
-    (Stacks.CategoryTheory.eqToIso_of_refl_trans _ (modulePullbackIdIso B S hS X)).symm
+  refine (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso_id_id B S hS X).trans ?_
+  exact Stacks.AlgebraicGeometry.Space.isoWhiskerLeft_trans_rightUnitor_congr
+    (Stacks.CategoryTheory.eqToIso_of_refl_trans _ (Stacks.AlgebraicGeometry.Space.modulePullbackIdIso B S hS X)).symm
 
 end AlgebraicGeometry.Space
 

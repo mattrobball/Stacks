@@ -98,7 +98,7 @@ hypothesis, the reindexing being an equivalence. -/
 noncomputable def isLimitSpecDiagramCone (hc : IsColimit (ringCocone (P := P) τ)) :
     IsLimit (Cone.mk (Spec B) (specDiagramCone τ P)) :=
   IsLimit.ofIsoLimit
-    ((isLimitSpecMapCone hc).whiskerEquivalence (orderDualEquivalence (StageSubalgebra F P)))
+    ((AlgebraicGeometry.isLimitSpecMapCone hc).whiskerEquivalence (orderDualEquivalence (StageSubalgebra F P)))
     (Cone.ext (Iso.refl _) fun _ ↦ (Category.id_comp _).symm)
 
 end Stacks.StageSubalgebra

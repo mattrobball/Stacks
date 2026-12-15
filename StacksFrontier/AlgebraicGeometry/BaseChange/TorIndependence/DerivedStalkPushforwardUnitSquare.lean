@@ -85,9 +85,10 @@ through all four passages times out.  Each passage is its own lemma.
 * [Stacks Project, Tag 0E23](https://stacks.math.columbia.edu/tag/0E23)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open RingedSpaceModuleAdjunction
@@ -214,12 +215,13 @@ theorem counitChase {t₀ t₁ t₂ t₃ t₄ a₁ a₂ a₃ a₄ q₁ s₀ : C}
 end StacksDraft.DerivedStalkUnitSquareChase
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 section Underived
 
-variable {Z X : Scheme.{u}} (i : Z ⟶ X) (z : Z)
+variable {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) (z : Z)
 
 /-- **The underived unit identity at the germ map**, in the form the derived chase needs it.
 
@@ -235,12 +237,12 @@ identity and the stalk formula cancels against its inverse. -/
 theorem extendScalars_map_unit_comp_counit_comp_pullbackStalkIso_inv (N : X.Modules) :
     (ModuleCat.extendScalars.{u, u, u} (i.stalkMap z).hom).map
           ((Stacks.ModuleSkyscraper.modulesStalkFunctor X (i z)).map
-              ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app N) ≫
+              ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).unit.app N) ≫
             (Stacks.ModuleSkyscraper.pushStalkMap i z).app
-              ((Scheme.Modules.pullback i).obj N)) ≫
+              ((AlgebraicGeometry.Scheme.Modules.pullback i).obj N)) ≫
         (ModuleCat.extendRestrictScalarsAdj.{u, u, u} (i.stalkMap z).hom).counit.app
           ((Stacks.ModuleSkyscraper.modulesStalkFunctor Z z).obj
-            ((Scheme.Modules.pullback i).obj N)) ≫
+            ((AlgebraicGeometry.Scheme.Modules.pullback i).obj N)) ≫
         (Stacks.ModuleSkyscraper.pullbackStalkIso i z).inv.app N =
       CategoryStruct.id _ := by
   rw [Stacks.ModuleSkyscraper.map_unit_comp_pushStalkMap, Functor.map_comp, Category.assoc,
@@ -259,37 +261,37 @@ theorem mapHC_degreewise_glue (P : CochainComplex X.Modules ℤ) :
           (((Stacks.ModuleSkyscraper.modulesStalkFunctor X (i z)).mapHomologicalComplex
                 (ComplexShape.up ℤ)).map
               ((NatTrans.mapHomologicalComplex
-                (Scheme.Modules.pullbackPushforwardAdjunction i).unit
+                (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).unit
                   (ComplexShape.up ℤ)).app P) ≫
             (NatTrans.mapHomologicalComplex (Stacks.ModuleSkyscraper.pushStalkMap i z)
                 (ComplexShape.up ℤ)).app
-              (((Scheme.Modules.pullback i).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)) ≫
-        ((ModuleCat.extendRestrictScalarsAdj.{u, u, u} (i.stalkMap z).hom).mapHomologicalComplex
-            (ComplexShape.up ℤ)).counit.app
+              (((AlgebraicGeometry.Scheme.Modules.pullback i).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)) ≫
+        ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} (i.stalkMap z).hom)
+            (ComplexShape.up ℤ))).counit.app
           (((Stacks.ModuleSkyscraper.modulesStalkFunctor Z z).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj
-              (((Scheme.Modules.pullback i).mapHomologicalComplex
+              (((AlgebraicGeometry.Scheme.Modules.pullback i).mapHomologicalComplex
                 (ComplexShape.up ℤ)).obj P)) ≫
         (NatIso.mapHomologicalComplex (Stacks.ModuleSkyscraper.pullbackStalkIso i z).symm
           (ComplexShape.up ℤ)).hom.app P =
       CategoryStruct.id _ := by
   refine HomologicalComplex.hom_ext _ _ fun n => ?_
-  have hc : (((ModuleCat.extendRestrictScalarsAdj.{u, u, u}
-          (i.stalkMap z).hom).mapHomologicalComplex (ComplexShape.up ℤ)).counit.app
+  have hc : (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u}
+          (i.stalkMap z).hom) (ComplexShape.up ℤ))).counit.app
         (((Stacks.ModuleSkyscraper.modulesStalkFunctor Z z).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj
-            (((Scheme.Modules.pullback i).mapHomologicalComplex
+            (((AlgebraicGeometry.Scheme.Modules.pullback i).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj P))).f n =
       (ModuleCat.extendRestrictScalarsAdj.{u, u, u} (i.stalkMap z).hom).counit.app
         ((Stacks.ModuleSkyscraper.modulesStalkFunctor Z z).obj
-          ((Scheme.Modules.pullback i).obj (P.X n))) := rfl
+          ((AlgebraicGeometry.Scheme.Modules.pullback i).obj (P.X n))) := rfl
   simpa [hc] using extendScalars_map_unit_comp_counit_comp_pullbackStalkIso_inv i z (P.X n)
 
 end Underived
 
 section QhPassage
 
-variable {Z X : Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
+variable {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
 
 omit [AlgebraicGeometry.IsClosedImmersion i] in
 /-- The unfolding of `pullbackComparisonOnComplex`. -/
@@ -300,7 +302,7 @@ theorem pullbackComparisonOnComplex_eq_of_schemes (P : CochainComplex X.Modules 
         (derivedPullbackComparison i.toLRSHom.toShHom).app
             ((HomotopyCategory.quotient X.Modules (ComplexShape.up ℤ)).obj P) ≫
           (DerivedCategory.quotientCompQhIso Z.Modules).hom.app
-            (((Scheme.Modules.pullback i).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) :=
+            (((AlgebraicGeometry.Scheme.Modules.pullback i).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) :=
   (rfl : pullbackComparisonOnComplex i P = _ ≫ _ ≫ DerivedCategory.Qh.map
       (CategoryStruct.id _) ≫ _).trans
     (StacksDraft.DerivedStalkUnitSquareChase.comp_eq_id_comp _ _ _ _
@@ -351,12 +353,12 @@ theorem unit_app_Q_comp_pullbackComparison_comp_pushforwardFactors_of_kFlat
         (derivedPushforward i.toLRSHom.toShHom).map (pullbackComparisonOnComplex i P) ≫
           (Stacks.ClosedImmersion.derivedPushforwardIsoMapDerivedCategory
                 i.toLRSHom.toShHom).hom.app
-              (DerivedCategory.Q.obj (((Scheme.Modules.pullback i).mapHomologicalComplex
+              (DerivedCategory.Q.obj (((AlgebraicGeometry.Scheme.Modules.pullback i).mapHomologicalComplex
                 (ComplexShape.up ℤ)).obj P)) ≫
             (modulePushforward i.toLRSHom.toShHom).mapDerivedCategoryFactors.hom.app
-              (((Scheme.Modules.pullback i).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) =
+              (((AlgebraicGeometry.Scheme.Modules.pullback i).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) =
       DerivedCategory.Q.map
-        ((Adjunction.mapHomologicalComplexAdjunction
+        ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
           (modulePullbackPushforwardAdjunction i.toLRSHom.toShHom)
             (ComplexShape.up ℤ)).unit.app P) :=
   StacksDraft.DerivedStalkUnitSquareChase.unitChase
@@ -369,7 +371,7 @@ theorem unit_app_Q_comp_pullbackComparison_comp_pushforwardFactors_of_kFlat
     ((Stacks.ClosedImmersion.derivedPushforwardIsoMapDerivedCategory
       i.toLRSHom.toShHom).hom.naturality
         ((DerivedCategory.quotientCompQhIso Z.Modules).hom.app
-          (((Scheme.Modules.pullback i).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)))
+          (((AlgebraicGeometry.Scheme.Modules.pullback i).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)))
     (Stacks.ClosedImmersion.derivedPushforwardUnit_app_comp_derivedPushforwardIsoMapDerivedCategory
       i.toLRSHom.toShHom _)
     (derivedPushforwardFactorsh_inv_app_quotient_comp i _)
@@ -380,7 +382,7 @@ end QhPassage
 
 section StalkPassage
 
-variable {Z X : Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (z : Z)
+variable {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (z : Z)
 
 /-- **The transposed unit square, read down to `DerivedCategory.Q` of a degreewise map.** -/
 theorem derivedStalk_unit_comp_germSquare_comp_factors_of_kFlat
@@ -398,13 +400,13 @@ theorem derivedStalk_unit_comp_germSquare_comp_factors_of_kFlat
                     (i.toLRSHom.toShHom.hom.stalkMap z).hom).mapDerivedCategory.map
                   ((Stacks.ModuleSkyscraper.modulesStalkFunctor Z
                     z).mapDerivedCategoryFactors.hom.app
-                      (((Scheme.Modules.pullback i).mapHomologicalComplex
+                      (((AlgebraicGeometry.Scheme.Modules.pullback i).mapHomologicalComplex
                         (ComplexShape.up ℤ)).obj P)) ≫
                 (ModuleCat.restrictScalars.{u, u, u}
                     (i.toLRSHom.toShHom.hom.stalkMap z).hom).mapDerivedCategoryFactors.hom.app
                   (((Stacks.ModuleSkyscraper.modulesStalkFunctor Z z).mapHomologicalComplex
                     (ComplexShape.up ℤ)).obj
-                      (((Scheme.Modules.pullback i).mapHomologicalComplex
+                      (((AlgebraicGeometry.Scheme.Modules.pullback i).mapHomologicalComplex
                         (ComplexShape.up ℤ)).obj P)) =
       (Stacks.ModuleSkyscraper.modulesStalkFunctor X
           (i.toLRSHom.toShHom.hom.base z)).mapDerivedCategoryFactors.hom.app P ≫
@@ -412,12 +414,12 @@ theorem derivedStalk_unit_comp_germSquare_comp_factors_of_kFlat
           (((Stacks.ModuleSkyscraper.modulesStalkFunctor X
                   (i.toLRSHom.toShHom.hom.base z)).mapHomologicalComplex
                 (ComplexShape.up ℤ)).map
-              ((Adjunction.mapHomologicalComplexAdjunction
+              ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
                 (modulePullbackPushforwardAdjunction i.toLRSHom.toShHom)
                   (ComplexShape.up ℤ)).unit.app P) ≫
             (NatTrans.mapHomologicalComplex (Stacks.ModuleSkyscraper.pushStalkMap i z)
                 (ComplexShape.up ℤ)).app
-              (((Scheme.Modules.pullback i).mapHomologicalComplex
+              (((AlgebraicGeometry.Scheme.Modules.pullback i).mapHomologicalComplex
                 (ComplexShape.up ℤ)).obj P)) :=
   StacksDraft.DerivedStalkUnitSquareChase.stalkChase
     ((derivedStalkDerivedPushforwardIsoOfSchemesLocalRing i z).hom.naturality
@@ -442,7 +444,7 @@ end StalkPassage
 
 section Assembly
 
-variable {Z X : Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (z : Z)
+variable {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (z : Z)
 
 /-- The left-derived universal property of the germ model, re-seated at the spelling of
 `AlgebraicGeometry.germAlpha`, as `derivedStalkGermAdjunction` uses it. -/
@@ -465,7 +467,7 @@ theorem derivedStalkPushforwardUnitSquareAt_Q_of_kFlat
       (@asIso _ _ _ _ _ (isIso_pullbackComparisonOnComplex_of_kFlat i P hP))).isIso_hom
   have g₂ : IsIso ((Stacks.ModuleSkyscraper.modulesStalkFunctor Z
       z).mapDerivedCategoryFactors.hom.app
-        (((Scheme.Modules.pullback i).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)) :=
+        (((AlgebraicGeometry.Scheme.Modules.pullback i).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)) :=
     inferInstance
   have g₃ : IsIso (DerivedCategory.Q.map
       ((NatIso.mapHomologicalComplex (Stacks.ModuleSkyscraper.pullbackStalkIso i z).symm
@@ -476,7 +478,7 @@ theorem derivedStalkPushforwardUnitSquareAt_Q_of_kFlat
       ((derivedStalkFunctor z).map (pullbackComparisonOnComplex i P))).symm
     ((derivedStalkGermAdjunction i z).counit.naturality
       ((Stacks.ModuleSkyscraper.modulesStalkFunctor Z z).mapDerivedCategoryFactors.hom.app
-        (((Scheme.Modules.pullback i).mapHomologicalComplex (ComplexShape.up ℤ)).obj P))).symm
+        (((AlgebraicGeometry.Scheme.Modules.pullback i).mapHomologicalComplex (ComplexShape.up ℤ)).obj P))).symm
     (derivedExtensionScalarsAdjunction_counit_app_eq.{u, u, u} (i.stalkMap z).hom
       (totalDerivedExtensionScalars.{u, u, u} (i.stalkMap z).hom).functor (germAlpha i z) _)
     (StacksDraft.DerivedStalkUnitSquareChase.map_comp₄_of_eq
@@ -536,3 +538,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

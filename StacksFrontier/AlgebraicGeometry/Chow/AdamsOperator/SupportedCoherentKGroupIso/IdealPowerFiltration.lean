@@ -58,19 +58,21 @@ grid `ℐᵖℱ ∩ ℐ^q𝒢`.
 * [Stacks Project, Tag 087T](https://stacks.math.columbia.edu/tag/087T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.SupportedCoherentDevissage
+open scoped _root_.AlgebraicGeometry
 
-open Scheme.Modules TopologicalSpace Opposite
+open _root_.AlgebraicGeometry.Scheme.Modules _root_.TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.IdealPower (idealPowerMultiple idealPowerMultiple_le_iff)
 open Stacks.AlgebraicGeometry.CoherenceCriteria (coherent_tfae)
 open Stacks.AlgebraicGeometry.Tag087TCoherentImage (CoherentAnnihilatedModules AnnihilatedByKer)
-open scoped AlgebraicGeometry
+open scoped AlgebraicGeometry _root_.AlgebraicGeometry
 
 section
 
@@ -79,16 +81,16 @@ section
 attribute [local instance_reducible] AlgebraicGeometry.Scheme.Modules
   AlgebraicGeometry.Scheme.Modules.Hom
 
-local instance {X : Scheme.{u}} (M : X.Modules) [M.IsCoherent] : M.IsQuasicoherent :=
+local instance {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) [(Root.SheafOfModules.IsCoherent M)] : M.IsQuasicoherent :=
   isQuasicoherent_of_isCoherent M
 
-local instance {X : Scheme.{u}} (M : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf) :
-    M.obj.IsCoherent :=
+local instance {X : AlgebraicGeometry.Scheme.{u}} (M : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf) :
+    (Root.SheafOfModules.IsCoherent M.obj) :=
   CoherentAbelian.isCoherent_of_stacksIsCoherent M.property
 
 lemma support_subset_range_of_annihilated
-    {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsLocallyNoetherian X]
-    (M : X.Modules) [M.IsCoherent]
+    {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsLocallyNoetherian X]
+    (M : X.Modules) [(Root.SheafOfModules.IsCoherent M)]
     (hM : ∀ U : X.affineOpens, ∀ a : Γ(X, U), a ∈ i.ker.ideal U →
       ∀ m : Γ(M, U), a • m = 0) :
     SheafOfModules.supp M ⊆ Set.range i.base := by
@@ -108,7 +110,7 @@ lemma support_subset_range_of_annihilated
       exact hM Uaff a ha m
     have hpZero : p ∈ PrimeSpectrum.zeroLocus (i.ker.ideal Uaff : Set Γ(X, U)) :=
       hIann.trans (Module.annihilator_le_of_mem_support hpM)
-    let p' : Spec (CommRingCat.of Γ(X, U)) := p
+    let p' : AlgebraicGeometry.Spec (CommRingCat.of Γ(X, U)) := p
     have hpoint : Uaff.property.fromSpec p' = x :=
       Uaff.property.fromSpec_primeIdealOf ⟨x, hxU⟩
     have hbasic (f : Γ(X, U)) :
@@ -117,22 +119,22 @@ lemma support_subset_range_of_annihilated
       change Uaff.property.fromSpec p' ∈ X.basicOpen f ↔ x ∈ X.basicOpen f
       rw [hpoint]
     have hxZero : x ∈ X.zeroLocus (U := U) (i.ker.ideal Uaff) := by
-      apply (Scheme.mem_zeroLocus_iff X (i.ker.ideal Uaff : Set Γ(X, U)) x).2
+      apply (AlgebraicGeometry.Scheme.mem_zeroLocus_iff X (i.ker.ideal Uaff : Set Γ(X, U)) x).2
       intro f hf hxBasic
       have hpBasic : p' ∈ PrimeSpectrum.basicOpen f := hbasic f |>.2 hxBasic
       change i.ker.ideal Uaff ≤ p.asIdeal at hpZero
       exact ((PrimeSpectrum.mem_basicOpen f p).mp hpBasic) (hpZero hf)
     exact (i.ker.mem_support_iff_of_mem (U := Uaff) hxU).mpr hxZero
   have hrange : (i.ker.support : Set X) = Set.range i.base := by
-    rw [Scheme.Hom.support_ker, i.isClosedEmbedding.isClosed_range.closure_eq]
+    rw [AlgebraicGeometry.Scheme.Hom.support_ker, i.isClosedEmbedding.isClosed_range.closure_eq]
   simpa [hrange] using hs
 
 noncomputable def annihilatedToSupported
-    {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsLocallyNoetherian X] :
+    {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsLocallyNoetherian X] :
     CoherentAnnihilatedModules i ⥤
       SupportedCoherentModules i where
   obj M := by
-    letI : M.obj.IsCoherent := M.property.1
+    letI : (Root.SheafOfModules.IsCoherent M.obj) := M.property.1
     have hs' : SheafOfModules.supp M.obj ⊆ Set.range i.base :=
       support_subset_range_of_annihilated i M.obj M.property.2
     have hs :
@@ -146,8 +148,8 @@ noncomputable def annihilatedToSupported
   map_id := by intros; ext; rfl
   map_comp := by intros; ext; rfl
 
-private theorem preservesFiniteLimitsRestrictFunctor {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [IsOpenImmersion f] : PreservesFiniteLimits (restrictFunctor f) := by
+private theorem preservesFiniteLimitsRestrictFunctor {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion f] : PreservesFiniteLimits (restrictFunctor f) := by
   have : PreservesLimitsOfSize.{0, 0} (toPresheaf Y) := preservesLimitsOfSize_shrink _
   have : PreservesFiniteLimits (toPresheaf Y) := inferInstance
   have : PreservesFiniteLimits ((Functor.whiskeringLeft _ _ Ab.{u}).obj f.opensFunctor.op) :=
@@ -161,26 +163,26 @@ private theorem preservesFiniteLimitsRestrictFunctor {X Y : Scheme.{u}}
 attribute [local instance] preservesFiniteLimitsRestrictFunctor
 
 /-- On an open subscheme, the cokernel of a map into a module that vanishes there vanishes. -/
-lemma isZero_restrict_cokernel {X : Scheme.{u}} {A B : X.Modules} (f : A ⟶ B)
+lemma isZero_restrict_cokernel {X : AlgebraicGeometry.Scheme.{u}} {A B : X.Modules} (f : A ⟶ B)
     (U : X.Opens) (h : IsZero ((restrictFunctor U.ι).obj B)) :
     IsZero ((restrictFunctor U.ι).obj (cokernel f)) := by
   have : Epi ((restrictFunctor U.ι).map (cokernel.π f)) := Functor.map_epi _ _
   exact IsZero.of_epi ((restrictFunctor U.ι).map (cokernel.π f)) h
 
 /-- On an open subscheme, a submodule of a module that vanishes there vanishes. -/
-lemma isZero_restrict_of_mono {X : Scheme.{u}} {A B : X.Modules} (f : A ⟶ B)
+lemma isZero_restrict_of_mono {X : AlgebraicGeometry.Scheme.{u}} {A B : X.Modules} (f : A ⟶ B)
     (hf : Mono f) (U : X.Opens) (h : IsZero ((restrictFunctor U.ι).obj B)) :
     IsZero ((restrictFunctor U.ι).obj A) := by
   have : Mono ((restrictFunctor U.ι).map f) := Functor.map_mono _ _
   exact IsZero.of_mono ((restrictFunctor U.ι).map f) h
 
-private theorem idealPowerMultiple_isQuasicoherent {X : Scheme.{u}}
+private theorem idealPowerMultiple_isQuasicoherent {X : AlgebraicGeometry.Scheme.{u}}
     (I : X.IdealSheafData) (F : X.Modules) [F.IsQuasicoherent] (n : ℕ) :
     (idealPowerMultiple I n F).toSheafOfModules.IsQuasicoherent :=
   Stacks.AlgebraicGeometry.IdealPowerComparison.isQuasicoherent_idealPowerMultiple I n F
 
 /-- A module all of whose sections vanish is zero. -/
-private theorem isZero_of_forall_section_eq_zero {X : Scheme.{u}} (P : X.Modules)
+private theorem isZero_of_forall_section_eq_zero {X : AlgebraicGeometry.Scheme.{u}} (P : X.Modules)
     (h : ∀ (U : X.Opensᵒᵖ) (s : P.val.presheaf.obj U), s = 0) : IsZero P := by
   apply (IsZero.iff_id_eq_zero _).mpr
   apply SheafOfModules.hom_ext
@@ -190,7 +192,7 @@ private theorem isZero_of_forall_section_eq_zero {X : Scheme.{u}} (P : X.Modules
   exact h U s
 
 /-- The inclusion of a subsheaf of modules is a monomorphism of `𝒪_X`-modules. -/
-lemma mono_submodule_ι {X : Scheme.{u}} {M : X.Modules} (N : M.Submodule) :
+lemma mono_submodule_ι {X : AlgebraicGeometry.Scheme.{u}} {M : X.Modules} (N : M.Submodule) :
     Mono (C := X.Modules) N.ι := by
   constructor
   intro T a b h
@@ -203,10 +205,10 @@ lemma mono_submodule_ι {X : Scheme.{u}} {M : X.Modules} (N : M.Submodule) :
 
 attribute [local instance] mono_submodule_ι
 
-theorem idealPowerMultiple_isCoherent {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (I : X.IdealSheafData) (F : X.Modules)
-    [F.IsCoherent] (n : ℕ) :
-    (idealPowerMultiple I n F).toSheafOfModules.IsCoherent := by
+theorem idealPowerMultiple_isCoherent {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (I : X.IdealSheafData) (F : X.Modules)
+    [(Root.SheafOfModules.IsCoherent F)] (n : ℕ) :
+    (Root.SheafOfModules.IsCoherent (idealPowerMultiple I n F).toSheafOfModules) := by
   have := idealPowerMultiple_isQuasicoherent I F n
   let N := idealPowerMultiple I n F
   exact Stacks.AlgebraicGeometry.CoherentSubquotients.isCoherent_of_mono N.ι
@@ -233,57 +235,57 @@ private theorem finiteType_of_iso {C : Type u} [Category.{u} C]
     infer_instance
   exact SheafOfModules.IsFiniteType.mk.{u, u, u} ⟨τ, hτ⟩
 
-private theorem coherent_restrict {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsOpenImmersion f] [IsLocallyNoetherian Y]
-    (M : Y.Modules) [M.IsCoherent] : (M.restrict f).IsCoherent := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : M.IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
-  have : ((Scheme.Modules.pullback f).obj M).IsFiniteType :=
+private theorem coherent_restrict {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsOpenImmersion f] [AlgebraicGeometry.IsLocallyNoetherian Y]
+    (M : Y.Modules) [(Root.SheafOfModules.IsCoherent M)] : (Root.SheafOfModules.IsCoherent (M.restrict f)) := by
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : M.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M).IsFiniteType :=
     AlgebraicGeometry.SheafOfModules.pullback_isFiniteType f.toLRSHom.toShHom M
   apply ((coherent_tfae X (M.restrict f)).out 1 2 rfl rfl).mpr
   exact ⟨inferInstance,
-    finiteType_of_iso ((Scheme.Modules.restrictFunctorIsoPullback f).app M).symm⟩
+    finiteType_of_iso ((restrictFunctorIsoPullback f).app M).symm⟩
 
-private theorem supp_restrict {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsOpenImmersion f] (M : Y.Modules) :
+private theorem supp_restrict {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsOpenImmersion f] (M : Y.Modules) :
     SheafOfModules.supp (M.restrict f) = f ⁻¹' SheafOfModules.supp M := by
   ext x
-  let e := ((Scheme.Modules.restrictStalkNatIso f x).app M).addCommGroupIsoToAddEquiv
+  let e := ((restrictStalkNatIso f x).app M).addCommGroupIsoToAddEquiv
   change (∃ a, a ≠ (0 : ↑((M.restrict f).presheaf.stalk x))) ↔
     ∃ b, b ≠ (0 : ↑(M.presheaf.stalk (f x)))
   exact (exists_congr fun a => (map_ne_zero_iff e e.injective).symm).trans
     (e.surjective.exists (p := (· ≠ 0))).symm
 
-private theorem exists_idealPower_restrict_eq_bot {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (I : X.IdealSheafData) (M : X.Modules) [M.IsCoherent]
+private theorem exists_idealPower_restrict_eq_bot {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (I : X.IdealSheafData) (M : X.Modules) [(Root.SheafOfModules.IsCoherent M)]
     (hM : SheafOfModules.supp M ⊆ (I.support : Set X)) (U : X.affineOpens) :
     ∃ n : ℕ, idealPowerMultiple (I.comap U.val.ι) n
       (M.restrict U.val.ι) = ⊥ := by
-  have : IsAffine U.val.toScheme := U.property
-  have : IsLocallyNoetherian U.val.toScheme :=
-    LocallyOfFiniteType.isLocallyNoetherian U.val.ι
-  have : IsNoetherian U.val.toScheme := ⟨⟩
-  have : (M.restrict U.val.ι).IsCoherent := coherent_restrict U.val.ι M
+  have : AlgebraicGeometry.IsAffine U.val.toScheme := U.property
+  have : AlgebraicGeometry.IsLocallyNoetherian U.val.toScheme :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian U.val.ι
+  have : AlgebraicGeometry.IsNoetherian U.val.toScheme := ⟨⟩
+  have : (Root.SheafOfModules.IsCoherent (M.restrict U.val.ι)) := coherent_restrict U.val.ι M
   apply (Stacks.IdealPowerSupport.exists_idealPowerMultiple_eq_bot_iff_supp_subset
     (M.restrict U.val.ι) (I.comap U.val.ι)).mpr
-  rw [supp_restrict, Scheme.IdealSheafData.support_comap]
+  rw [supp_restrict, AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
   exact Set.preimage_mono hM
 
-theorem supp_subset_of_mono {X : Scheme.{u}}
+theorem supp_subset_of_mono {X : AlgebraicGeometry.Scheme.{u}}
     {M N : X.Modules} (f : M ⟶ N) [Mono f] :
     SheafOfModules.supp M ⊆ SheafOfModules.supp N := by
   intro x hx
   obtain ⟨a, ha⟩ := hx
-  let g := (Scheme.Modules.toPresheaf X ⋙ TopCat.Presheaf.stalkFunctor Ab.{u} x).map f
+  let g := (toPresheaf X ⋙ TopCat.Presheaf.stalkFunctor Ab.{u} x).map f
   have hg : Function.Injective g := by
     apply TopCat.Presheaf.stalkFunctor_map_injective_of_app_injective
     intro U
     exact (AddCommGrpCat.mono_iff_injective _).mp
-      ((NatTrans.mono_iff_mono_app ((Scheme.Modules.toPresheaf X).map f)).mp
-        (Functor.map_mono (Scheme.Modules.toPresheaf X) f) (op U))
+      ((NatTrans.mono_iff_mono_app ((toPresheaf X).map f)).mp
+        (Functor.map_mono (toPresheaf X) f) (op U))
   exact ⟨g a, fun h => ha (hg (h.trans g.hom.map_zero.symm))⟩
 
-private noncomputable def bottomSheafSubmodule {X : Scheme.{u}} (F : X.Modules) :
+private noncomputable def bottomSheafSubmodule {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) :
     F.Submodule := by
   let N : F.val.Submodule := ⊥
   refine { toSubmodule := N, isSheaf := ?_ }
@@ -304,7 +306,7 @@ private noncomputable def bottomSheafSubmodule {X : Scheme.{u}} (F : X.Modules) 
   change (F.val.presheaf.map f.op).hom s = (F.val.presheaf.map f.op).hom 0
   rw [hzero, map_zero]
 
-theorem bottom_toSubmodule {X : Scheme.{u}} (F : X.Modules) :
+theorem bottom_toSubmodule {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) :
     (⊥ : F.Submodule).toSubmodule = (⊥ : F.val.Submodule) := by
   let N := bottomSheafSubmodule F
   have hN : N = (⊥ : F.Submodule) := by
@@ -324,12 +326,12 @@ theorem bottom_toSubmodule {X : Scheme.{u}} (F : X.Modules) :
   simpa [N, bottomSheafSubmodule] using
     (congrArg SheafOfModules.Submodule.toSubmodule hN).symm
 
-theorem top_toSubmodule {X : Scheme.{u}} (M : X.Modules) :
+theorem top_toSubmodule {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) :
     (⊤ : M.Submodule).toSubmodule = (⊤ : M.val.Submodule) := by
   change sInf ((fun N : M.Submodule => N.toSubmodule) '' (∅ : Set M.Submodule)) = _
   rw [Set.image_empty, sInf_empty]
 
-theorem idealPowerMultiple_antitone {X : Scheme.{u}}
+theorem idealPowerMultiple_antitone {X : AlgebraicGeometry.Scheme.{u}}
     (I : X.IdealSheafData) (M : X.Modules) :
     Antitone (fun n => idealPowerMultiple I n M) := by
   intro n m hnm
@@ -338,25 +340,25 @@ theorem idealPowerMultiple_antitone {X : Scheme.{u}}
   exact (Submodule.smul_mono_left (Ideal.pow_le_pow_right hnm)).trans
     ((idealPowerMultiple_le_iff I n M _).mp le_rfl U)
 
-noncomputable def idealPowerMultipleFunctor {X : Scheme.{u}}
+noncomputable def idealPowerMultipleFunctor {X : AlgebraicGeometry.Scheme.{u}}
     (I : X.IdealSheafData) (n : ℕ) : X.Modules ⥤ X.Modules where
   obj M := (idealPowerMultiple I n M).toSheafOfModules
   map f := sheafSubmoduleMap f _ _ (idealPowerMultiple_le_comap I n f _ le_rfl)
   map_id := by intro M; ext U s; rfl
   map_comp := by intro M N P f g; ext U s; rfl
 
-lemma idealPowerMultipleFunctor_map_comp_ι {X : Scheme.{u}}
+lemma idealPowerMultipleFunctor_map_comp_ι {X : AlgebraicGeometry.Scheme.{u}}
     (I : X.IdealSheafData) (n : ℕ) {M N : X.Modules} (f : M ⟶ N) :
     (idealPowerMultipleFunctor I n).map f ≫ (idealPowerMultiple I n N).ι =
       (idealPowerMultiple I n M).ι ≫ f :=
   sheafSubmoduleMap_comp_ι f _ _ (idealPowerMultiple_le_comap I n f _ le_rfl)
 
 noncomputable def idealPowerSupported
-    {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsLocallyNoetherian X]
+    {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsLocallyNoetherian X]
     (F : SupportedCoherentModules i) (n : ℕ) :
     SupportedCoherentModules i := by
   let M := idealPowerMultiple i.ker n F.obj.obj
-  have hcoh : M.toSheafOfModules.IsCoherent :=
+  have hcoh : (Root.SheafOfModules.IsCoherent M.toSheafOfModules) :=
     idealPowerMultiple_isCoherent i.ker F.obj.obj n
   refine ⟨⟨M.toSheafOfModules, CoherentAbelian.stacksIsCoherent_of_isCoherent hcoh⟩, ?_⟩
   have hM : Mono (C := X.Modules) M.ι := by
@@ -371,7 +373,7 @@ noncomputable def idealPowerSupported
   exact hs.trans hF
 
 private noncomputable def idealPowerSupportedStep
-    {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsLocallyNoetherian X]
+    {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsLocallyNoetherian X]
     (F : SupportedCoherentModules i) (n : ℕ) :
     idealPowerSupported i F (n + 1) ⟶ idealPowerSupported i F n :=
   ObjectProperty.homMk (ObjectProperty.homMk
@@ -380,7 +382,7 @@ private noncomputable def idealPowerSupportedStep
     ⟨PresheafOfModules.Submodule.homOfLE
       ((idealPowerMultiple_antitone i.ker F.obj.obj (Nat.le_succ n)))⟩))
 
-theorem isZero_submodule_of_eq_bot {X : Scheme.{u}} {M : X.Modules}
+theorem isZero_submodule_of_eq_bot {X : AlgebraicGeometry.Scheme.{u}} {M : X.Modules}
     (N : M.Submodule) (hN : N = ⊥) : IsZero N.toSheafOfModules := by
   subst N
   refine isZero_of_forall_section_eq_zero _ fun U s => ?_
@@ -390,25 +392,25 @@ theorem isZero_submodule_of_eq_bot {X : Scheme.{u}} {M : X.Modules}
   have hs : s.val ∈ (⊥ : M.val.Submodule).obj U := hEq ▸ s.property
   exact hs
 
-noncomputable def submoduleTopIso {X : Scheme.{u}} (M : X.Modules) :
+noncomputable def submoduleTopIso {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) :
     (⊤ : M.Submodule).toSheafOfModules ≅ M := by
   let f : (⊤ : M.Submodule).toSheafOfModules ⟶ M := (⊤ : M.Submodule).ι
   have hf : IsIso f := by
-    apply Scheme.Modules.Hom.isIso_iff_isIso_app.mpr
+    apply Hom.isIso_iff_isIso_app.mpr
     intro U
-    have hm : Mono (Scheme.Modules.Hom.app (X := X) f U) := (AddCommGrpCat.mono_iff_injective _).mpr
+    have hm : Mono (Hom.app (X := X) f U) := (AddCommGrpCat.mono_iff_injective _).mpr
       (show Function.Injective (fun s : (⊤ : M.Submodule).obj (op U) => s.val) from
         Subtype.val_injective)
-    have he : Epi (Scheme.Modules.Hom.app (X := X) f U) := (AddCommGrpCat.epi_iff_surjective _).mpr
+    have he : Epi (Hom.app (X := X) f U) := (AddCommGrpCat.epi_iff_surjective _).mpr
       (fun s => ⟨⟨s, by
         change s ∈ (⊤ : M.Submodule).toSubmodule.obj (op U)
         rw [top_toSubmodule]
         trivial⟩, rfl⟩)
-    exact isIso_of_mono_of_epi (Scheme.Modules.Hom.app (X := X) f U)
+    exact isIso_of_mono_of_epi (Hom.app (X := X) f U)
   exact asIso f
 
 noncomputable def idealPowerSupportedZeroIso
-    {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsLocallyNoetherian X]
+    {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsLocallyNoetherian X]
     (F : SupportedCoherentModules i) :
     idealPowerSupported i F 0 ≅ F :=
   ObjectProperty.isoMk _ (ObjectProperty.isoMk _
@@ -421,8 +423,8 @@ private noncomputable def coproductIsoFiniteOfIsZero {C : Type*}
     (hF : ∀ n, N ≤ n → IsZero (F n)) :
     (∐ F) ≅ ∐ (fun n : Fin N => F n) := by
   classical
-  refine ⟨Sigma.desc (fun n => if h : n < N then Sigma.ι (fun j : Fin N => F j) ⟨n, h⟩ else 0),
-    Sigma.desc (fun n : Fin N => Sigma.ι F n), ?_, ?_⟩
+  refine ⟨Limits.Sigma.desc (fun n => if h : n < N then Sigma.ι (fun j : Fin N => F j) ⟨n, h⟩ else 0),
+    Limits.Sigma.desc (fun n : Fin N => Sigma.ι F n), ?_, ?_⟩
   · apply Sigma.hom_ext
     intro n
     by_cases h : n < N
@@ -436,10 +438,10 @@ private noncomputable def coproductIsoHeadTail {C : Type*} [Category.{v} C]
     (F : ℕ → C) [HasCoproduct F] [HasCoproduct (fun n => F (n + 1))]
     [HasBinaryCoproduct (F 0) (∐ fun n => F (n + 1))] :
     (∐ F) ≅ F 0 ⨿ (∐ fun n => F (n + 1)) := by
-  refine ⟨Sigma.desc (fun n => match n with
+  refine ⟨Limits.Sigma.desc (fun n => match n with
     | 0 => coprod.inl
     | n + 1 => Sigma.ι (fun j => F (j + 1)) n ≫ coprod.inr),
-    coprod.desc (Sigma.ι F 0) (Sigma.desc fun n => Sigma.ι F (n + 1)), ?_, ?_⟩
+    coprod.desc (Sigma.ι F 0) (Limits.Sigma.desc fun n => Sigma.ι F (n + 1)), ?_, ?_⟩
   · apply Sigma.hom_ext
     rintro (_ | n)
     · simp only [Sigma.ι_comp_desc_assoc, coprod.inl_desc, Category.comp_id]
@@ -452,30 +454,30 @@ private noncomputable def coproductIsoHeadTail {C : Type*} [Category.{v} C]
       simp only [coprod.inr_desc_assoc, Sigma.ι_comp_desc_assoc, Sigma.ι_comp_desc,
         Category.comp_id]
 
-private theorem coherent_finiteCoproduct {X : Scheme.{u}}
+private theorem coherent_finiteCoproduct {X : AlgebraicGeometry.Scheme.{u}}
     {J : Type*} [Finite J] (F : J → X.Modules)
-    [HasCoproduct F] (hF : ∀ j, (F j).IsCoherent) :
-    (∐ F).IsCoherent := by
-  let P : ObjectProperty X.Modules := fun M => M.IsCoherent
-  have : P.IsWeakSerreClass :=
-    _root_.SheafOfModules.coherentModules_isWeakSerreClass (R := X.ringCatSheaf)
+    [HasCoproduct F] (hF : ∀ j, (Root.SheafOfModules.IsCoherent (F j))) :
+    (Root.SheafOfModules.IsCoherent (∐ F)) := by
+  let P : ObjectProperty X.Modules := fun M => (Root.SheafOfModules.IsCoherent M)
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass P) :=
+    Root.SheafOfModules.coherentModules_isWeakSerreClass (R := X.ringCatSheaf)
   have : HasFiniteBiproducts X.Modules := HasFiniteBiproducts.of_hasFiniteProducts
   exact P.prop_of_iso
     ((biproduct.isoProduct F).symm ≪≫ biproduct.isoCoproduct F) (P.prop_product hF)
 
 theorem coherent_natCoproduct_of_eventually_isZero_restrict
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (F : ℕ → X.Modules)
-    (hF : ∀ n, (F n).IsCoherent)
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (F : ℕ → X.Modules)
+    (hF : ∀ n, (Root.SheafOfModules.IsCoherent (F n)))
     (hlocal : ∀ U : X.affineOpens, ∃ N : ℕ, ∀ n, N ≤ n →
-      IsZero ((F n).restrict U.val.ι)) : (∐ F).IsCoherent := by
+      IsZero ((F n).restrict U.val.ι)) : (Root.SheafOfModules.IsCoherent (∐ F)) := by
   apply ((coherent_tfae X (∐ F)).out 1 4 rfl rfl).mpr
   intro U hU
   obtain ⟨N, hN⟩ := hlocal ⟨U, hU⟩
   let G : Fin N → X.Modules := fun n => F n
-  have : (∐ G).IsCoherent := coherent_finiteCoproduct G (fun n => hF n)
+  have : (Root.SheafOfModules.IsCoherent (∐ G)) := coherent_finiteCoproduct G (fun n => hF n)
   obtain ⟨M, hM, ⟨e⟩⟩ :=
     (((coherent_tfae X (∐ G)).out 1 4 rfl rfl).mp inferInstance) U hU
-  let R := Scheme.Modules.restrictFunctor U.ι
+  let R := AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι
   let e' : (∐ F).restrict U.ι ≅ (∐ G).restrict U.ι :=
     PreservesCoproduct.iso R F ≪≫
       coproductIsoFiniteOfIsZero (fun n => R.obj (F n)) N hN ≪≫
@@ -503,7 +505,7 @@ private lemma kZero_mk_eq_of_shortExact_natCoproduct
   rw [kZero_mk_natCoproduct] at heq
   exact add_right_cancel (heq.trans (add_comm _ _))
 
-lemma restrict_comp_apply {X : Scheme.{u}} (M : X.Modules)
+lemma restrict_comp_apply {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules)
     {U V W : X.Opens} (hUV : U ≤ V) (hVW : V ≤ W) (s : Γ(M, W)) :
     M.presheaf.map (homOfLE hUV).op (M.presheaf.map (homOfLE hVW).op s) =
       M.presheaf.map (homOfLE (hUV.trans hVW)).op s := by
@@ -512,7 +514,7 @@ lemma restrict_comp_apply {X : Scheme.{u}} (M : X.Modules)
 
 /-- A section of `ℐⁿℳ` over `V`, for `ℳ` quasi-coherent, restricts near every point of `V` to an
 affine open on which it lies in `ℐ(U)ⁿ • Γ(ℳ, U)`. -/
-lemma exists_affine_restrict_mem_idealPow {X : Scheme.{u}}
+lemma exists_affine_restrict_mem_idealPow {X : AlgebraicGeometry.Scheme.{u}}
     (I : X.IdealSheafData) (n : ℕ) (M : X.Modules) [M.IsQuasicoherent] {V : X.Opens}
     (s : Γ(M, V)) (hs : s ∈ (idealPowerMultiple I n M).toSubmodule.obj (op V)) (x : X)
     (hx : x ∈ V) :
@@ -525,7 +527,7 @@ lemma exists_affine_restrict_mem_idealPow {X : Scheme.{u}}
   rw [Stacks.AlgebraicGeometry.IdealPowerComparison.obj_idealPowerMultiple I n M ⟨U, hU⟩] at h1
   exact h1
 
-private lemma idealPowerMultiple_section_eq_zero {X : Scheme.{u}}
+private lemma idealPowerMultiple_section_eq_zero {X : AlgebraicGeometry.Scheme.{u}}
     (I : X.IdealSheafData) (n : ℕ) (M : X.Modules) [M.IsQuasicoherent] (O : X.Opens)
     (hO : ∀ U : X.affineOpens, U.val ≤ O →
       I.ideal U ^ n • (⊤ : Submodule Γ(X, U) Γ(M, U)) = ⊥)
@@ -540,15 +542,15 @@ private lemma idealPowerMultiple_section_eq_zero {X : Scheme.{u}}
   rw [map_zero]
   exact (Submodule.mem_bot _).mp hz
 
-private lemma idealPower_sections_eq_bot_image {X Y : Scheme.{u}}
-    (f : Y ⟶ X) [IsOpenImmersion f] (I : X.IdealSheafData) (n : ℕ) (M : X.Modules)
+private lemma idealPower_sections_eq_bot_image {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : Y ⟶ X) [AlgebraicGeometry.IsOpenImmersion f] (I : X.IdealSheafData) (n : ℕ) (M : X.Modules)
     (h : idealPowerMultiple (I.comap f) n (M.restrict f) = ⊥)
     (W : Y.affineOpens) :
     let T : X.affineOpens := ⟨f ''ᵁ W.val, W.property.image_of_isOpenImmersion f⟩
     I.ideal T ^ n • (⊤ : Submodule Γ(X, T) Γ(M, T)) = ⊥ := by
   let T : X.affineOpens := ⟨f ''ᵁ W.val, W.property.image_of_isOpenImmersion f⟩
   have hJ : (I.ideal T).map (f.appIso W.val).hom.hom = (I.comap f).ideal W := by
-    rw [Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion]
     exact Ideal.map_comap_of_equiv (f.appIso W.val).commRingCatIsoToRingEquiv
   have hgen := (idealPowerMultiple_le_iff (I.comap f) n
     (M.restrict f) ⊥).mp (le_of_eq h) W
@@ -565,14 +567,14 @@ private lemma idealPower_sections_eq_bot_image {X Y : Scheme.{u}}
   change (f.appIso W.val).inv ((f.appIso W.val).hom r) • m = 0 at hz
   simpa using hz
 
-private lemma idealPower_sections_eq_bot_of_restrict {X Y : Scheme.{u}}
-    (f : Y ⟶ X) [IsOpenImmersion f] (I : X.IdealSheafData) (n : ℕ) (M : X.Modules)
+private lemma idealPower_sections_eq_bot_of_restrict {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : Y ⟶ X) [AlgebraicGeometry.IsOpenImmersion f] (I : X.IdealSheafData) (n : ℕ) (M : X.Modules)
     (h : idealPowerMultiple (I.comap f) n (M.restrict f) = ⊥)
     (U : X.affineOpens) (hU : U.val ≤ f.opensRange) :
     I.ideal U ^ n • (⊤ : Submodule Γ(X, U) Γ(M, U)) = ⊥ := by
   let W : Y.affineOpens := ⟨f ⁻¹ᵁ U.val, U.property.preimage_of_isOpenImmersion f hU⟩
   have himage : f ''ᵁ W.val = U.val := by
-    simp [W, Scheme.Hom.image_preimage_eq_opensRange_inf, inf_of_le_right hU]
+    simp [W, AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, inf_of_le_right hU]
   have heq : (⟨f ''ᵁ W.val, W.property.image_of_isOpenImmersion f⟩ : X.affineOpens) = U :=
     Subtype.ext himage
   have hz := idealPower_sections_eq_bot_image f I n M h W
@@ -582,11 +584,11 @@ private lemma idealPower_sections_eq_bot_of_restrict {X Y : Scheme.{u}}
   exact (congrArg (fun V : X.affineOpens => I.ideal V ^ n •
     (⊤ : Submodule Γ(X, V) Γ(M, V)) = ⊥) heq).mp hz
 
-private lemma idealPowerMultiple_isZero_restrict {X Y : Scheme.{u}}
-    (f : Y ⟶ X) [IsOpenImmersion f] (I : X.IdealSheafData) (n : ℕ) (M : X.Modules)
+private lemma idealPowerMultiple_isZero_restrict {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : Y ⟶ X) [AlgebraicGeometry.IsOpenImmersion f] (I : X.IdealSheafData) (n : ℕ) (M : X.Modules)
     [M.IsQuasicoherent]
     (h : idealPowerMultiple (I.comap f) n (M.restrict f) = ⊥) :
-    IsZero (Scheme.Modules.restrict (Y := X)
+    IsZero (AlgebraicGeometry.Scheme.Modules.restrict (Y := X)
       (idealPowerMultiple I n M).toSheafOfModules f) := by
   refine isZero_of_forall_section_eq_zero _ fun V s => ?_
   apply Subtype.ext
@@ -595,21 +597,21 @@ private lemma idealPowerMultiple_isZero_restrict {X Y : Scheme.{u}}
     (idealPower_sections_eq_bot_of_restrict f I n M h) (f ''ᵁ V.unop)
     (f.image_le_opensRange _) s.val s.property
 
-lemma idealPowerMultiple_eventually_isZero_restrict {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (I : X.IdealSheafData) (M : X.Modules) [M.IsCoherent]
+lemma idealPowerMultiple_eventually_isZero_restrict {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (I : X.IdealSheafData) (M : X.Modules) [(Root.SheafOfModules.IsCoherent M)]
     (hM : SheafOfModules.supp M ⊆ (I.support : Set X)) (U : X.affineOpens) :
     ∃ N : ℕ, ∀ n, N ≤ n →
-      IsZero (Scheme.Modules.restrict (Y := X)
+      IsZero (AlgebraicGeometry.Scheme.Modules.restrict (Y := X)
         (idealPowerMultiple I n M).toSheafOfModules U.val.ι) := by
   obtain ⟨N, hN⟩ := exists_idealPower_restrict_eq_bot I M hM U
   refine ⟨N, fun n hn => idealPowerMultiple_isZero_restrict U.val.ι I n M ?_⟩
   exact le_bot_iff.mp ((idealPowerMultiple_antitone (I.comap U.val.ι)
     (M.restrict U.val.ι) hn).trans_eq hN)
 
-lemma coherent_idealPowerMultiple_coproduct {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (I : X.IdealSheafData) (M : X.Modules) [M.IsCoherent]
+lemma coherent_idealPowerMultiple_coproduct {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (I : X.IdealSheafData) (M : X.Modules) [(Root.SheafOfModules.IsCoherent M)]
     (hM : SheafOfModules.supp M ⊆ (I.support : Set X)) :
-    (∐ fun n : ℕ => (idealPowerMultiple I n M).toSheafOfModules).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (∐ fun n : ℕ => (idealPowerMultiple I n M).toSheafOfModules)) :=
   coherent_natCoproduct_of_eventually_isZero_restrict _
     (idealPowerMultiple_isCoherent I M) (idealPowerMultiple_eventually_isZero_restrict I M hM)
 
@@ -622,7 +624,7 @@ lemma isZero_coproduct {C : Type*} [Category.{v} C] [HasZeroMorphisms C]
   intro j
   exact (h j).eq_of_src _ _
 
-lemma supp_natCoproduct_subset {X : Scheme.{u}}
+lemma supp_natCoproduct_subset {X : AlgebraicGeometry.Scheme.{u}}
     (F : ℕ → X.Modules) (Z : Set X)
     (h : ∀ j, SheafOfModules.supp (F j) ⊆ Z) :
     SheafOfModules.supp (∐ F) ⊆ Z := by
@@ -666,3 +668,4 @@ end
 end AlgebraicGeometry.SupportedCoherentDevissage
 
 end
+end Stacks

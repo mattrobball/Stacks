@@ -8,6 +8,7 @@ import StacksCore.Tactic.StacksAttribute
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 030M "First part of 1" separableClosure.isGalois
 add_to_stacks 09H9 "Combine with 09HA, which is covered by `Field.finSepDegree_eq_finrank_iff` and
   `Field.finSepDegree_le_finrank`. Also use `Algebra.IsSeparable.trans` to transfer the separability
@@ -21,3 +22,4 @@ open IntermediateField
 instance (F K L : Type*) [Field F] [Field K] [Field L] [Algebra F K] [Algebra F L]
     [Algebra.IsSeparable F K] : Algebra.IsSeparable F (normalClosure F K L) :=
   inferInstanceAs (Algebra.IsSeparable F (⨆ f : K →ₐ[F] L, f.fieldRange :))
+end Stacks

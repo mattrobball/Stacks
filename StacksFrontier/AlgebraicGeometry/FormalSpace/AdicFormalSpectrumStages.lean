@@ -97,12 +97,14 @@ Stacks 0AIA), followed by the cofinality of the powers of `I`.
 * [Stacks Project, Tag 07E8](https://stacks.math.columbia.edu/tag/07E8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.Topology
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -166,7 +168,7 @@ end Ideals
 
 section Fibred
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : Type u} [CommRing A] [TopologicalSpace A]
 
 /-- **Stacks 04TM for `Spf A`.** The category fibred in sets `𝒳` attached to the formal spectrum:
@@ -197,7 +199,7 @@ end Fibred
 
 section Stages
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] {I : Ideal A}
   (D : QuotientSystem B S hS A)
   (hA : TopologicalRing.IsAdic A) (hI : TopologicalRing.IsIdealOfDefinition I)
@@ -214,7 +216,7 @@ abbrev stageSiteObject (n : ℕ) : BigFppfOver B S hS :=
 
 /-- The canonical colimit injection `Spec (A ⧸ I ^ (n + 1)) → Spf A`. -/
 abbrev stageInclusion (n : ℕ) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (stageSiteObject D hA hI n) ⟶
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (stageSiteObject D hA hI n) ⟶
       formalSpectrum D :=
   formalSpectrumInclusion D (stageIndex hA hI n)
 
@@ -222,13 +224,13 @@ abbrev stageInclusion (n : ℕ) :
 injection of the tautological section of the sheafified representable. -/
 def stagePoint (n : ℕ) : (formalSpectrum D).obj.obj (op (stageSiteObject D hA hI n)) :=
   (stageInclusion D hA hI n).hom.app _
-    (Sheaf.tautologicalSection (BigFppfOver.topology B S hS) (stageSiteObject D hA hI n))
+    (CategoryTheory.Sheaf.tautologicalSection (BigFppfOver.topology B S hS) (stageSiteObject D hA hI n))
 
 /-- Under Yoneda's lemma for sheaves, the colimit injection of a stage is its point. -/
 theorem sectionEquiv_stageInclusion (n : ℕ) :
-    Sheaf.sectionEquiv (BigFppfOver.topology B S hS) (stageInclusion D hA hI n) =
+    CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) (stageInclusion D hA hI n) =
       stagePoint D hA hI n := by
-  rw [stagePoint, Sheaf.tautologicalSection, ← Sheaf.sectionEquiv_comp, Category.id_comp]
+  rw [stagePoint, CategoryTheory.Sheaf.tautologicalSection, ← CategoryTheory.Sheaf.sectionEquiv_comp, Category.id_comp]
 
 /-- **The `n`-th stage** `Spec (A ⧸ I ^ (n + 1)) → Spf A`, as an object of `𝒳_{affine}`. -/
 def stage (n : ℕ) : formalSpectrumAffine D :=
@@ -263,18 +265,18 @@ theorem formalSpectrumProjection_map_homStageMk {U : formalSpectrumAffine D} {n 
 sheaves, precomposing the colimit injection. -/
 theorem map_stagePoint {V : BigFppfOver B S hS} {n : ℕ} (g : V ⟶ stageSiteObject D hA hI n) :
     (formalSpectrum D).obj.map g.op (stagePoint D hA hI n) =
-      Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g ≫
+      CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g ≫
           stageInclusion D hA hI n) := by
-  rw [Sheaf.sectionEquiv_map_comp, sectionEquiv_stageInclusion]
+  rw [CategoryTheory.Sheaf.sectionEquiv_map_comp, sectionEquiv_stageInclusion]
 
 /-- A morphism `U ⟶ stage n` of `𝒳_{affine}` makes the triangle over `Spf A` commute: the
 colimit injection precomposed with the underlying morphism of the site is the point of `U`. -/
 theorem sheafifiedYoneda_map_comp_stageInclusion {U : formalSpectrumAffine D} {n : ℕ}
     (f : U ⟶ stage D hA hI n) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((formalSpectrumProjection D).map f.hom) ≫ stageInclusion D hA hI n =
-      (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm U.obj.unop.val := by
+      (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm U.obj.unop.val := by
   refine (Equiv.eq_symm_apply _).2 ?_
   exact (map_stagePoint _).symm.trans f.hom.unop.map_val
 
@@ -290,13 +292,13 @@ def stageSiteObjectHom {m n : ℕ} (h : I ^ (n + 1) ≤ I ^ (m + 1)) :
 /-- On schemes, the morphism between stage objects is `Spec` of the quotient map. -/
 theorem toScheme_map_stageSiteObjectHom {m n : ℕ} (h : I ^ (n + 1) ≤ I ^ (m + 1)) :
     (BigFppfOver.toScheme B S hS).map (stageSiteObjectHom D hA hI h) =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)) :=
   rfl
 
 /-- The colimit injections are compatible with the morphisms between stage objects. -/
 @[reassoc]
 theorem sheafifiedYoneda_map_stageSiteObjectHom_comp {m n : ℕ} (h : I ^ (n + 1) ≤ I ^ (m + 1)) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (stageSiteObjectHom D hA hI h) ≫
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (stageSiteObjectHom D hA hI h) ≫
       stageInclusion D hA hI n = stageInclusion D hA hI m :=
   colimit.w (formalSpectrumDiagram D)
     (homOfLE (show stageIndex hA hI m ≤ stageIndex hA hI n from h))
@@ -307,7 +309,7 @@ def stageHomOfPowLE {m n : ℕ} (h : I ^ (n + 1) ≤ I ^ (m + 1)) :
     stage D hA hI m ⟶ stage D hA hI n :=
   homStageMk (stageSiteObjectHom D hA hI h)
     ((map_stagePoint (stageSiteObjectHom D hA hI h)).trans
-      ((congrArg (Sheaf.sectionEquiv (BigFppfOver.topology B S hS))
+      ((congrArg (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS))
         (sheafifiedYoneda_map_stageSiteObjectHom_comp D hA hI h)).trans
           (sectionEquiv_stageInclusion D hA hI m)))
 
@@ -330,10 +332,10 @@ immersions. -/
 private theorem mono_formalSpectrumDiagram_map [IsLinearTopology A A]
     {i j : OrderDual { J : Ideal A // TopologicalRing.IsWeakIdealOfDefinition J }} (f : i ⟶ j) :
     Mono ((formalSpectrumDiagram D).map f) := by
-  have : IsClosedImmersion ((BigFppfOver.toScheme B S hS).map
+  have : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map
       ((BigAffineFppf.inclusion B S hS).map (D.diagram.map f))) :=
     (D.isThickening_map_diagram f).1
-  exact Sheaf.mono_sheafifiedYoneda_map_of_mono_underlying _ (BigFppfOver.toScheme B S hS)
+  exact CategoryTheory.Sheaf.mono_sheafifiedYoneda_map_of_mono_underlying _ (BigFppfOver.toScheme B S hS)
     ((BigAffineFppf.inclusion B S hS).map (D.diagram.map f)) inferInstance
 
 /-- The colimit injection of a stage is a monomorphism: the transition maps of the diagram of
@@ -350,11 +352,11 @@ instance mono_stageInclusion (n : ℕ) : Mono (stageInclusion D hA hI n) := by
       (inf_le_left : i.val ⊓ j.val ≤ i.val), (inf_le_right : i.val ⊓ j.val ≤ j.val)⟩⟩
   have : Nonempty (OrderDual { J : Ideal A // TopologicalRing.IsWeakIdealOfDefinition J }) :=
     ⟨stageIndex hA hI n⟩
-  refine Sheaf.mono_colimit_ι_of_mono_transition (formalSpectrumDiagram D) (fun i j f ↦ ?_) _
-  have hclosed : IsClosedImmersion ((BigFppfOver.toScheme B S hS).map
+  refine CategoryTheory.Sheaf.mono_colimit_ι_of_mono_transition (formalSpectrumDiagram D) (fun i j f ↦ ?_) _
+  have hclosed : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map
       ((BigAffineFppf.inclusion B S hS).map (D.diagram.map f))) :=
     (D.isThickening_map_diagram f).1
-  exact Sheaf.mono_sheafifiedYoneda_map_of_mono_underlying _ (BigFppfOver.toScheme B S hS)
+  exact CategoryTheory.Sheaf.mono_sheafifiedYoneda_map_of_mono_underlying _ (BigFppfOver.toScheme B S hS)
     ((BigAffineFppf.inclusion B S hS).map (D.diagram.map f)) inferInstance
 
 /-- **Morphisms into a stage are unique.** A morphism of `𝒳_{affine}` into a stage is a
@@ -364,7 +366,7 @@ instance subsingleton_hom_stage (U : formalSpectrumAffine D) (n : ℕ) :
   have := bigFppfOver_subcanonical B S hS
   refine ⟨fun f f' ↦ ?_⟩
   have h : (formalSpectrumProjection D).map f.hom = (formalSpectrumProjection D).map f'.hom := by
-    apply (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_injective
+    apply (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_injective
     exact (cancel_mono (stageInclusion D hA hI n)).1
       ((sheafifiedYoneda_map_comp_stageInclusion f).trans
         (sheafifiedYoneda_map_comp_stageInclusion f').symm)
@@ -388,23 +390,23 @@ theorem exists_hom_stage (U : formalSpectrumAffine D) : ∃ n, Nonempty (U ⟶ s
     obtain ⟨J, -, hJ⟩ := hA.1
     exact hJ ▸ Ideal.isLinearTopology J
   let V₀ : BigFppfOver B S hS := (formalSpectrumProjection D).obj U.obj
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj V₀) := U.property
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀) := U.property
   have hqc := isQuasiCompactObject_over_of_compact_scheme B S hS V₀
   obtain ⟨j, g, hg⟩ := compact_map_factors_through_filtered_colimit (formalSpectrumDiagram D)
     (fun _ _ f ↦ mono_formalSpectrumDiagram_map D f) V₀ hqc
-    ((Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm U.obj.unop.val)
+    ((CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm U.obj.unop.val)
   obtain ⟨m, hm0, hm⟩ :=
     TopologicalRing.CompletionOver.exists_pow_le_of_isWeakIdealOfDefinition hI
       (OrderDual.ofDual j).property
   obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hm0
   let t : j ⟶ stageIndex hA hI n := homOfLE (show j ≤ stageIndex hA hI n from hm)
-  obtain ⟨g', hg'⟩ : ∃ g' : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V₀ ⟶
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (stageSiteObject D hA hI n),
+  obtain ⟨g', hg'⟩ : ∃ g' : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V₀ ⟶
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (stageSiteObject D hA hI n),
       g' ≫ stageInclusion D hA hI n =
-        (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm U.obj.unop.val :=
+        (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm U.obj.unop.val :=
     ⟨g ≫ (formalSpectrumDiagram D).map t, (Category.assoc _ _ _).trans
       ((congrArg (g ≫ ·) (colimit.w (formalSpectrumDiagram D) t)).trans hg)⟩
-  refine ⟨n, ⟨homStageMk ((Sheaf.fullyFaithfulSheafifiedYoneda
+  refine ⟨n, ⟨homStageMk ((CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda
     (BigFppfOver.topology B S hS)).preimage g') ((map_stagePoint _).trans ?_)⟩⟩
   rw [Functor.FullyFaithful.map_preimage, hg']
   exact Equiv.apply_symm_apply _ _
@@ -418,24 +420,24 @@ theorem nonempty_hom_stage_iff {m n : ℕ} :
   have hm : I ^ (max m n + 1) ≤ I ^ (m + 1) := Ideal.pow_le_pow_right (by omega)
   have hn : I ^ (max m n + 1) ≤ I ^ (n + 1) := Ideal.pow_le_pow_right (by omega)
   obtain ⟨a, ha⟩ : ∃ a : stageSiteObject D hA hI m ⟶ stageSiteObject D hA hI n,
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map a ≫ stageInclusion D hA hI n =
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map a ≫ stageInclusion D hA hI n =
         stageInclusion D hA hI m :=
     ⟨(formalSpectrumProjection D).map f.hom, (sheafifiedYoneda_map_comp_stageInclusion f).trans
-      ((Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm_apply_eq.2
+      ((CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm_apply_eq.2
         (sectionEquiv_stageInclusion D hA hI m).symm)⟩
   have h1 : a ≫ stageSiteObjectHom D hA hI hn = stageSiteObjectHom D hA hI hm := by
-    apply (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_injective
+    apply (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_injective
     refine (cancel_mono (stageInclusion D hA hI (max m n))).1 ?_
     rw [Functor.map_comp, Category.assoc, sheafifiedYoneda_map_stageSiteObjectHom_comp,
       sheafifiedYoneda_map_stageSiteObjectHom_comp, ha]
-  obtain ⟨ψ, hψ⟩ := Spec.map_surjective (R := CommRingCat.of (A ⧸ I ^ (n + 1)))
+  obtain ⟨ψ, hψ⟩ := AlgebraicGeometry.Spec.map_surjective (R := CommRingCat.of (A ⧸ I ^ (n + 1)))
     (S := CommRingCat.of (A ⧸ I ^ (m + 1))) ((BigFppfOver.toScheme B S hS).map a)
   have h2 : CommRingCat.ofHom (Ideal.Quotient.factor hn) ≫ ψ =
       CommRingCat.ofHom (Ideal.Quotient.factor hm) := by
-    apply Spec.map_injective
+    apply AlgebraicGeometry.Spec.map_injective
     have h4 := congrArg (BigFppfOver.toScheme B S hS).map h1
     rw [Functor.map_comp, toScheme_map_stageSiteObjectHom, toScheme_map_stageSiteObjectHom] at h4
-    rw [Spec.map_comp, hψ]
+    rw [AlgebraicGeometry.Spec.map_comp, hψ]
     exact h4
   intro x hx
   have h3 := congrArg (fun φ ↦ φ.hom (Ideal.Quotient.mk (I ^ (max m n + 1)) x)) h2
@@ -477,7 +479,7 @@ theorem stageFunctor_full (hstrict : ∀ n : ℕ, I ^ (n + 1) ≠ I ^ (n + 2)) :
 of global functions on an affine scheme. -/
 def stageRingEquiv (n : ℕ) :
     (formalSpectrumAffineStructure D).obj (op (stage D hA hI n)) ≃+* A ⧸ I ^ (n + 1) :=
-  (Scheme.ΓSpecIso (CommRingCat.of (A ⧸ I ^ (n + 1)))).commRingCatIsoToRingEquiv
+  (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (A ⧸ I ^ (n + 1)))).commRingCatIsoToRingEquiv
 
 /-- The identification of the structure sheaf on the stages is natural: restriction along a
 morphism between stages is the quotient map. -/
@@ -487,7 +489,7 @@ theorem stageRingEquiv_map_stageHomOfPowLE {m n : ℕ} (h : I ^ (n + 1) ≤ I ^ 
         ((formalSpectrumAffineStructure D).map (stageHomOfPowLE D hA hI h).op x) =
       Ideal.Quotient.factor h (stageRingEquiv D hA hI n x) :=
   ConcreteCategory.congr_hom
-    (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (Ideal.Quotient.factor h))) x
+    (AlgebraicGeometry.Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (Ideal.Quotient.factor h))) x
 
 /-- The identification of the structure sheaf on the stages is natural in `n`. -/
 theorem stageRingEquiv_map {m n : ℕ} (h : m ≤ n)
@@ -591,3 +593,4 @@ end Stages
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

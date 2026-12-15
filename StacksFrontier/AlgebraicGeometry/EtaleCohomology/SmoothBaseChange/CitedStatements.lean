@@ -66,7 +66,7 @@ sets `F` on the small étale site of `T`, that is, the base change transformatio
 sets is a natural isomorphism. The sheaves take values in `Type (max (u + 1) v)`. -/
 def FlatReducedFibresBaseChangeAt.{v} : Prop :=
   ∀ ⦃X S Y T : Scheme.{u}⦄ (f : X ⟶ S) (h : Y ⟶ X) (e : Y ⟶ T) (g : T ⟶ S)
-    (sq : IsPullback h e f g) [Flat f] [LocallyOfFinitePresentation f] [GeometricallyReduced f],
+    (sq : IsPullback h e f g) [Flat f] [LocallyOfFinitePresentation f] [AlgebraicGeometry.GeometricallyReduced f],
     IsIso (smallEtaleSetBaseChange.{u, v} e h g f sq.w.symm)
 
 /-- **The statement of Stacks 0EYS** for sheaves of sets in `Type (u + 1)`, the form the proof of
@@ -144,7 +144,7 @@ def CurveCohomologyAlgClosedInvariance : Prop :=
     [QuasiCompact π], topologicalKrullDim X ≤ 1 →
     ∀ [HasExt.{u + 1} (Sheaf X.smallEtaleTopology Ab.{u + 1})]
       [HasExt.{u + 1} (Sheaf (Scheme.smallEtaleTopology
-        (pullback π (Spec.map (CommRingCat.ofHom (algebraMap k k'))))) Ab.{u + 1})]
+        (Limits.pullback π (Spec.map (CommRingCat.ofHom (algebraMap k k'))))) Ab.{u + 1})]
       (F : Sheaf X.smallEtaleTopology Ab.{u + 1}),
       (∀ (U : X.Etale) (a : F.obj.obj (Opposite.op U)), ∃ n : ℕ, 0 < n ∧
           (ringChar k = 0 ∨ n.Coprime (ringChar k)) ∧ n • a = 0) →
@@ -160,17 +160,17 @@ to `σ(η)`. Then there is a finite étale Galois cover `Y ⟶ X` with group `G`
 `X_η` is `Z`. -/
 def GaloisCoversExtendFromGenericFiber : Prop :=
   ∀ ⦃S X : Scheme.{u}⦄ (f : X ⟶ S)
-    [CompactSpace S] [QuasiSeparatedSpace S] [IsIntegral S] [IsNormal S]
+    [CompactSpace S] [QuasiSeparatedSpace S] [AlgebraicGeometry.IsIntegral S] [AlgebraicGeometry.IsNormal S]
     [QuasiCompact f] [QuasiSeparated f] [Smooth f] [GeometricallyConnected f]
     (σ : S ⟶ X) (hσ : σ ≫ f = 𝟙 S)
     (G : Type u) [Group G] [Finite G]
     (_hG : ∀ s : S, IsUnit (Nat.card G : S.residueField s))
-    (Z : FiniteEtaleGaloisCover (f.fiber (genericPoint S)) G)
+    (Z : AlgebraicGeometry.FiniteEtaleGaloisCover (f.fiber (genericPoint S)) G)
     (z : Spec (S.residueField (genericPoint S)) ⟶ Z.obj.left)
-    (_hz : z ≫ Z.obj.hom = genericFiberSection f σ hσ),
-    ∃ (Y : FiniteEtaleGaloisCover X G)
-      (e : (finiteEtaleBaseChange (f.fiberι (genericPoint S))).obj Y.obj ≅ Z.obj),
-      ∀ g : Gᵐᵒᵖ, (finiteEtaleBaseChange (f.fiberι (genericPoint S))).map (Y.action g).asIso.hom ≫
+    (_hz : z ≫ Z.obj.hom = AlgebraicGeometry.genericFiberSection f σ hσ),
+    ∃ (Y : AlgebraicGeometry.FiniteEtaleGaloisCover X G)
+      (e : (AlgebraicGeometry.finiteEtaleBaseChange (f.fiberι (genericPoint S))).obj Y.obj ≅ Z.obj),
+      ∀ g : Gᵐᵒᵖ, (AlgebraicGeometry.finiteEtaleBaseChange (f.fiberι (genericPoint S))).map (Y.action g).asIso.hom ≫
         e.hom = e.hom ≫ (Z.action g).asIso.hom
 
 end Stacks.EtaleCohomology.SmoothBaseChange

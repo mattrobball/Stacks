@@ -136,8 +136,8 @@ theorem connectedSpace_divisorOnX_of_isAmple [IsProper f] [Smooth f]
     exact fun h => hw (Submodule.coe_eq_zero.mp h)
   have H := Stacks.AmpleSectionConnected.connectedSpace_zeroScheme_of_isAmple k f
     (tensorPowModule X L n) hample s
-    (isRegularSection_of_eval_top_ne_zero (tensorPowModule X L n) s hne)
-    (two_le_depth_stalk_of_smooth_of_irreducible k f hdim)
+    (AlgebraicGeometry.isRegularSection_of_eval_top_ne_zero (tensorPowModule X L n) s hne)
+    (AlgebraicGeometry.two_le_depth_stalk_of_smooth_of_irreducible k f hdim)
   rw [hs] at H
   exact H
 
@@ -163,7 +163,7 @@ theorem irreducibleSpace_divisorOnX_of_isAmple [IsProper f] [Smooth f]
     QuasiCompact.compactSpace_of_compactSpace
       ((familyDivisorsOnX k f I (L := L) n).divisor w).subschemeι
   have := hsm
-  exact irreducibleSpace_of_smooth_of_connectedSpace_of_compactSpace
+  exact AlgebraicGeometry.irreducibleSpace_of_smooth_of_connectedSpace_of_compactSpace
     (((familyDivisorsOnX k f I (L := L) n).divisor w).subschemeι ≫ f)
 
 omit [FiniteDimensional k (vanishingSections k f I L n)] in
@@ -181,11 +181,11 @@ theorem geometricallyIrreducible_divisorOnX_of_isAmple [IsSepClosed k] [IsProper
     (hdim : (2 : WithBot ℕ∞) ≤ topologicalKrullDim X)
     (w : vanishingSections k f I L n) (hw : w ≠ 0)
     (hsm : Smooth (((familyDivisorsOnX k f I (L := L) n).divisor w).subschemeι ≫ f)) :
-    GeometricallyIrreducible
+    AlgebraicGeometry.GeometricallyIrreducible
       (((familyDivisorsOnX k f I (L := L) n).divisor w).subschemeι ≫ f) :=
   have : IrreducibleSpace ((familyDivisorsOnX k f I (L := L) n).divisor w).subscheme :=
     irreducibleSpace_divisorOnX_of_isAmple k f I n hample hdim w hw hsm
-  geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k _
+  AlgebraicGeometry.geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k _
     (((familyDivisorsOnX k f I (L := L) n).divisor w).subschemeι ≫ f)
 
 end Stacks.SectionsVanishingOnSubscheme

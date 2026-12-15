@@ -179,7 +179,7 @@ end Stacks.GradedIsomScheme
 namespace AlgHom
 
 /-- Algebra homomorphisms `A →ₐ[R] C` are the ring homomorphisms `A →+* C` under `R`. -/
-def equivRingHomUnder (R A C : Type*) [CommRing R] [CommRing A] [CommRing C] [Algebra R A]
+def _root_.Stacks.AlgHom.equivRingHomUnder (R A C : Type*) [CommRing R] [CommRing A] [CommRing C] [Algebra R A]
     [Algebra R C] :
     (A →ₐ[R] C) ≃ {f : A →+* C // f.comp (algebraMap R A) = algebraMap R C} where
   toFun φ := ⟨φ.toRingHom, φ.comp_algebraMap⟩
@@ -189,9 +189,9 @@ def equivRingHomUnder (R A C : Type*) [CommRing R] [CommRing A] [CommRing C] [Al
 
 /-- The ring homomorphism underlying an algebra homomorphism. -/
 @[simp]
-theorem equivRingHomUnder_apply_coe {R A C : Type*} [CommRing R] [CommRing A] [CommRing C]
+theorem _root_.Stacks.AlgHom.equivRingHomUnder_apply_coe {R A C : Type*} [CommRing R] [CommRing A] [CommRing C]
     [Algebra R A] [Algebra R C] (φ : A →ₐ[R] C) :
-    (equivRingHomUnder R A C φ).val = φ.toRingHom := rfl
+    (Stacks.AlgHom.equivRingHomUnder R A C φ).val = φ.toRingHom := rfl
 
 end AlgHom
 
@@ -455,7 +455,7 @@ projective pieces** as soon as the direct images `g_*ℳ^{⊗ n}`, `n ≥ e`, ar
 the degree `0` piece is `Γ(T, 𝒪)`, the pieces of degree `≥ e` are the global sections of finite
 locally free modules over an affine scheme, and the others vanish. -/
 theorem finite_projective_globalDatum_piece [IsAffine T]
-    (hlf : ∀ n : ℕ, e ≤ n → _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+    (hlf : ∀ n : ℕ, e ≤ n → SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := T.ringCatSheaf) ((Scheme.Modules.pushforward g).obj
         ((Stacks.RelativeAmple.laurentPowers M).piece (n : ℤ)))) (n : ℕ) :
     Module.Finite Γ(T, ⊤) ((tailAlgebra g M e he).globalDatum.piece n) ∧
@@ -475,7 +475,7 @@ theorem finite_projective_globalDatum_piece [IsAffine T]
         ((Scheme.Modules.pushforward g).obj
           ((Stacks.RelativeAmple.laurentPowers M).piece (n : ℤ)))
       obtain ⟨h1, h2⟩ :=
-        _root_.AlgebraicGeometry.SheafOfModules.module_finite_and_projective_sections
+        SheafOfModules.module_finite_and_projective_sections
           ((Scheme.Modules.pushforward g).obj
             ((Stacks.RelativeAmple.laurentPowers M).piece (n : ℤ))) ⟨⊤, isAffineOpen_top T⟩
       let ψ : ((tailAlgebra g M e he).piece (n : ℤ) : T.Modules) ≅
@@ -503,17 +503,17 @@ omit [QuasiCompact g] [QuasiSeparated g] in
 theorem isFlatOver_laurentPowers_piece [Flat g] (n : ℤ) :
     IsFlatOver g.toLRSHom.toShHom ((Stacks.RelativeAmple.laurentPowers M).piece n) :=
   have := isFiniteLocallyFree_laurentPowers_piece M n
-  _root_.AlgebraicGeometry.VectorBundleCodimensionOne.isFlatOver_of_isFiniteLocallyFree
+  VectorBundleCodimensionOne.isFlatOver_of_isFiniteLocallyFree
     g ((Stacks.RelativeAmple.laurentPowers M).piece n)
 
 omit [QuasiCompact g] [QuasiSeparated g] in
 /-- The tensor powers of an invertible module are supported on a closed subset proper over the
 base of a proper morphism (the whole source). -/
 theorem exists_isProperOver_laurentPowers_piece [IsProper g]
-    (hfp : _root_.AlgebraicGeometry.FinitePresentation g) (n : ℤ) :
+    (hfp : FinitePresentation g) (n : ℤ) :
     letI : LocallyOfFinitePresentation g := hfp.locallyOfFinitePresentation
     ∃ Z : TopologicalSpace.Closeds Y, IsProperOver g Z ∧
-      _root_.SheafOfModules.supp ((Stacks.RelativeAmple.laurentPowers M).piece n) ⊆
+      SheafOfModules.supp ((Stacks.RelativeAmple.laurentPowers M).piece n) ⊆
         (Z : Set Y) := by
   let _ : LocallyOfFinitePresentation g := hfp.locallyOfFinitePresentation
   refine ⟨⊤, ?_, fun x _ => trivial⟩
@@ -535,8 +535,8 @@ variable (hbij : PolarizedIsoSectionBijection.{u}) {S X Y : Scheme.{u}} (f : X �
   [IsProper f] [Flat f] [QuasiCompact f] [QuasiSeparated f]
   [IsProper g] [Flat g] [QuasiCompact g] [QuasiSeparated g]
   [Stacks.Ample.IsInvertibleModule X L] [Stacks.Ample.IsInvertibleModule Y M] [IsAffine S]
-  (hf : _root_.AlgebraicGeometry.FinitePresentation f)
-  (hg : _root_.AlgebraicGeometry.FinitePresentation g)
+  (hf : FinitePresentation f)
+  (hg : FinitePresentation g)
   (hL : Stacks.RelativeAmple.IsRelativelyAmple f L)
   (hM : Stacks.RelativeAmple.IsRelativelyAmple g M) (d₀ : ℕ) (hd₀ : 0 < d₀)
 
@@ -565,100 +565,100 @@ namespace AlgebraicGeometry.PolarizedFamily
 
 open Stacks.AlgebraicGeometry.SectionRingBaseChange Stacks.AlgebraicGeometry.ProjectiveDeformation
 
-variable {B : BigFppfSite.{u}}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}}
 
-attribute [local instance] PolarizedFamily.proper PolarizedFamily.flat PolarizedFamily.invertible
+attribute [local instance] Stacks.AlgebraicGeometry.PolarizedFamily.proper Stacks.AlgebraicGeometry.PolarizedFamily.flat Stacks.AlgebraicGeometry.PolarizedFamily.invertible
 
 /-- The structure morphism of a polarized family, read into a base scheme equal to its own. -/
-def toBaseOfEq (z : PolarizedFamily B) {s : B.Schemes} (h : z.base = s) :
+def _root_.Stacks.AlgebraicGeometry.PolarizedFamily.toBaseOfEq (z : Stacks.AlgebraicGeometry.PolarizedFamily B) {s : B.Schemes} (h : z.base = s) :
     z.total ⟶ B.inclusion.obj s :=
   z.toBase ≫ B.inclusion.map (eqToHom h)
 
 /-- The transported structure morphism is proper. -/
-instance isProper_toBaseOfEq (z : PolarizedFamily B) {s : B.Schemes} (h : z.base = s) :
+instance _root_.Stacks.AlgebraicGeometry.PolarizedFamily.isProper_toBaseOfEq (z : Stacks.AlgebraicGeometry.PolarizedFamily B) {s : B.Schemes} (h : z.base = s) :
     IsProper (z.toBaseOfEq h) := by
-  unfold toBaseOfEq
+  unfold Stacks.AlgebraicGeometry.PolarizedFamily.toBaseOfEq
   infer_instance
 
 /-- The transported structure morphism is flat. -/
-instance flat_toBaseOfEq (z : PolarizedFamily B) {s : B.Schemes} (h : z.base = s) :
+instance _root_.Stacks.AlgebraicGeometry.PolarizedFamily.flat_toBaseOfEq (z : Stacks.AlgebraicGeometry.PolarizedFamily B) {s : B.Schemes} (h : z.base = s) :
     Flat (z.toBaseOfEq h) := by
-  unfold toBaseOfEq
+  unfold Stacks.AlgebraicGeometry.PolarizedFamily.toBaseOfEq
   infer_instance
 
 /-- The transported structure morphism is of finite presentation. -/
-theorem finitePresentation_toBaseOfEq (z : PolarizedFamily B) {s : B.Schemes}
-    (h : z.base = s) : _root_.AlgebraicGeometry.FinitePresentation (z.toBaseOfEq h) := by
+theorem _root_.Stacks.AlgebraicGeometry.PolarizedFamily.finitePresentation_toBaseOfEq (z : Stacks.AlgebraicGeometry.PolarizedFamily B) {s : B.Schemes}
+    (h : z.base = s) : Stacks.AlgebraicGeometry.FinitePresentation (z.toBaseOfEq h) := by
   subst h
-  simpa [toBaseOfEq] using z.finitePresentation
+  simpa [Stacks.AlgebraicGeometry.PolarizedFamily.toBaseOfEq] using z.finitePresentation
 
 /-- The polarization is relatively ample for the transported structure morphism. -/
-theorem isRelativelyAmple_toBaseOfEq (z : PolarizedFamily B) {s : B.Schemes}
+theorem _root_.Stacks.AlgebraicGeometry.PolarizedFamily.isRelativelyAmple_toBaseOfEq (z : Stacks.AlgebraicGeometry.PolarizedFamily B) {s : B.Schemes}
     (h : z.base = s) : Stacks.RelativeAmple.IsRelativelyAmple (z.toBaseOfEq h) z.lineBundle := by
   subst h
-  simpa [toBaseOfEq] using z.relativelyAmple
+  simpa [Stacks.AlgebraicGeometry.PolarizedFamily.toBaseOfEq] using z.relativelyAmple
 
 /-- **The square of a morphism of polarized families, read over bases equal to their own**: the
 square of `c : x ⟶ y` stays cartesian over any morphism `k` of the new bases corresponding to the
 base map of `c`. -/
-theorem isPullback_toBaseOfEq {x y : PolarizedFamily B} (c : x ⟶ y) {s t : B.Schemes}
+theorem _root_.Stacks.AlgebraicGeometry.PolarizedFamily.isPullback_toBaseOfEq {x y : Stacks.AlgebraicGeometry.PolarizedFamily B} (c : x ⟶ y) {s t : B.Schemes}
     (hx : x.base = s) (hy : y.base = t) (k : s ⟶ t)
     (hk : c.baseMap ≫ eqToHom hy = eqToHom hx ≫ k) :
     IsPullback c.totalMap (x.toBaseOfEq hx) (y.toBaseOfEq hy) (B.inclusion.map k) := by
   subst hx hy
   obtain rfl : k = c.baseMap := by simpa using hk.symm
-  simpa [toBaseOfEq] using c.cartesian
+  simpa [Stacks.AlgebraicGeometry.PolarizedFamily.toBaseOfEq] using c.cartesian
 
 /-- The square of an isomorphism over the identity of the base, over the identity. -/
-theorem isPullback_isoOverBase {x y : PolarizedFamily B} {hxy : x.base = y.base}
-    (φ : IsoOverBase x y hxy) :
+theorem _root_.Stacks.AlgebraicGeometry.PolarizedFamily.isPullback_isoOverBase {x y : Stacks.AlgebraicGeometry.PolarizedFamily B} {hxy : x.base = y.base}
+    (φ : Stacks.AlgebraicGeometry.PolarizedFamily.IsoOverBase x y hxy) :
     IsPullback φ.val.totalMap (x.toBaseOfEq rfl) (y.toBaseOfEq hxy.symm) (B.inclusion.map (𝟙 _)) :=
-  isPullback_toBaseOfEq φ.val rfl hxy.symm (𝟙 _) (by simp [φ.property])
+  Stacks.AlgebraicGeometry.PolarizedFamily.isPullback_toBaseOfEq φ.val rfl hxy.symm (𝟙 _) (by simp [φ.property])
 
 /-- The map of total spaces of an isomorphism over the identity of the base is invertible: its
 square is cartesian over an isomorphism. -/
-instance isIso_totalMap_isoOverBase {x y : PolarizedFamily B} {hxy : x.base = y.base}
-    (φ : IsoOverBase x y hxy) : IsIso φ.val.totalMap :=
-  (isPullback_isoOverBase φ).isIso_fst_of_isIso
+instance _root_.Stacks.AlgebraicGeometry.PolarizedFamily.isIso_totalMap_isoOverBase {x y : Stacks.AlgebraicGeometry.PolarizedFamily B} {hxy : x.base = y.base}
+    (φ : Stacks.AlgebraicGeometry.PolarizedFamily.IsoOverBase x y hxy) : IsIso φ.val.totalMap :=
+  (Stacks.AlgebraicGeometry.PolarizedFamily.isPullback_isoOverBase φ).isIso_fst_of_isIso
 
 /-- The polarized isomorphism over the base underlying an isomorphism over the identity of the
 base. -/
-def IsoOverBase.toPolarizedIsoOver {x y : PolarizedFamily B} {hxy : x.base = y.base}
-    (φ : IsoOverBase x y hxy) :
+def _root_.Stacks.AlgebraicGeometry.PolarizedFamily.IsoOverBase.toPolarizedIsoOver {x y : Stacks.AlgebraicGeometry.PolarizedFamily B} {hxy : x.base = y.base}
+    (φ : Stacks.AlgebraicGeometry.PolarizedFamily.IsoOverBase x y hxy) :
     PolarizedIsoOver (x.toBaseOfEq rfl) (y.toBaseOfEq hxy.symm) x.lineBundle y.lineBundle where
   iso := asIso φ.val.totalMap
-  comm := by simpa using (isPullback_isoOverBase φ).w
+  comm := by simpa using (Stacks.AlgebraicGeometry.PolarizedFamily.isPullback_isoOverBase φ).w
   pol := φ.val.lineBundleIso
 
 /-- The isomorphism over the identity of the base underlying a polarized isomorphism over the
 base: its square is cartesian, both horizontal maps being isomorphisms. -/
-def ofPolarizedIsoOver {x y : PolarizedFamily B} {hxy : x.base = y.base}
+def _root_.Stacks.AlgebraicGeometry.PolarizedFamily.ofPolarizedIsoOver {x y : Stacks.AlgebraicGeometry.PolarizedFamily B} {hxy : x.base = y.base}
     (P : PolarizedIsoOver (x.toBaseOfEq rfl) (y.toBaseOfEq hxy.symm) x.lineBundle
-      y.lineBundle) : IsoOverBase x y hxy :=
+      y.lineBundle) : Stacks.AlgebraicGeometry.PolarizedFamily.IsoOverBase x y hxy :=
   ⟨{ baseMap := eqToHom hxy
      totalMap := P.iso.hom
      cartesian := IsPullback.of_horiz_isIso ⟨by
        have hc := congrArg (· ≫ B.inclusion.map (eqToHom hxy)) P.comm
-       simpa [toBaseOfEq] using hc⟩
+       simpa [Stacks.AlgebraicGeometry.PolarizedFamily.toBaseOfEq] using hc⟩
      lineBundleIso := P.pol }, rfl⟩
 
 /-- **Isomorphisms over the identity of the base are polarized isomorphisms over the base**: a
 morphism of polarized families whose base map is the identity has an invertible map of total
 spaces (its square is cartesian over an isomorphism), commuting with the structure morphisms. -/
-def isoOverBaseEquiv (x y : PolarizedFamily B) (hxy : x.base = y.base) :
-    IsoOverBase x y hxy ≃
+def _root_.Stacks.AlgebraicGeometry.PolarizedFamily.isoOverBaseEquiv (x y : Stacks.AlgebraicGeometry.PolarizedFamily B) (hxy : x.base = y.base) :
+    Stacks.AlgebraicGeometry.PolarizedFamily.IsoOverBase x y hxy ≃
       PolarizedIsoOver (x.toBaseOfEq rfl) (y.toBaseOfEq hxy.symm) x.lineBundle y.lineBundle where
   toFun φ := φ.toPolarizedIsoOver
-  invFun P := ofPolarizedIsoOver P
-  left_inv φ := Subtype.ext (Hom.ext φ.property.symm rfl HEq.rfl)
+  invFun P := Stacks.AlgebraicGeometry.PolarizedFamily.ofPolarizedIsoOver P
+  left_inv φ := Subtype.ext (Stacks.AlgebraicGeometry.PolarizedFamily.Hom.ext φ.property.symm rfl HEq.rfl)
   right_inv _ := PolarizedIsoOver.ext rfl HEq.rfl
 
 /-- `isoOverBaseEquiv` is `IsoOverBase.toPolarizedIsoOver`. -/
-theorem isoOverBaseEquiv_apply (x y : PolarizedFamily B) (hxy : x.base = y.base)
-    (φ : IsoOverBase x y hxy) : isoOverBaseEquiv x y hxy φ = φ.toPolarizedIsoOver := rfl
+theorem _root_.Stacks.AlgebraicGeometry.PolarizedFamily.isoOverBaseEquiv_apply (x y : Stacks.AlgebraicGeometry.PolarizedFamily B) (hxy : x.base = y.base)
+    (φ : Stacks.AlgebraicGeometry.PolarizedFamily.IsoOverBase x y hxy) : Stacks.AlgebraicGeometry.PolarizedFamily.isoOverBaseEquiv x y hxy φ = φ.toPolarizedIsoOver := rfl
 
 /-- Reversing a commutative square of base maps through equalities of bases. -/
-theorem comp_eqToHom_symm_eq {C : Type*} [Category C] {s t s' t' : C} (k : s ⟶ t) (k' : s' ⟶ t')
+theorem _root_.Stacks.AlgebraicGeometry.PolarizedFamily.comp_eqToHom_symm_eq {C : Type*} [Category C] {s t s' t' : C} (k : s ⟶ t) (k' : s' ⟶ t')
     (h₁ : s = s') (h₂ : t = t') (h : k ≫ eqToHom h₂ = eqToHom h₁ ≫ k') :
     k' ≫ eqToHom h₂.symm = eqToHom h₁.symm ≫ k := by
   subst h₁ h₂
@@ -669,13 +669,13 @@ theorem comp_eqToHom_symm_eq {C : Type*} [Category C] {s t s' t' : C} (k : s ⟶
 `d₀ > 0` such that, for `z ∈ {a, b}` (read over `V`), the direct images `z_*ℒ_z^{⊗ n}`,
 `n ≥ d₀`, are finite locally free and their formation commutes with every cartesian base change
 (the transposes `h^* 𝒜_n ⟶ 𝒜'_n` of the truncated section algebras are isomorphisms). -/
-structure IsomCorepresentationSetup (a b : PolarizedFamily B) (hab : a.base = b.base) where
+structure _root_.Stacks.AlgebraicGeometry.PolarizedFamily.IsomCorepresentationSetup (a b : Stacks.AlgebraicGeometry.PolarizedFamily B) (hab : a.base = b.base) where
   /-- The cut. -/
   degree : ℕ
   /-- The cut is positive. -/
   degree_pos : 0 < degree
   /-- The formation of the truncated section algebras commutes with cartesian base change. -/
-  isIso_tailPullbackHom : ∀ (z : PolarizedFamily B) (hz : z.base = a.base), (z = a ∨ z = b) →
+  isIso_tailPullbackHom : ∀ (z : Stacks.AlgebraicGeometry.PolarizedFamily B) (hz : z.base = a.base), (z = a ∨ z = b) →
     ∀ {T Y : Scheme.{u}} (q : Y ⟶ z.total) (g : Y ⟶ T) (h : T ⟶ B.inclusion.obj a.base)
       [QuasiCompact g] [QuasiSeparated g] (hpb : IsPullback q g (z.toBaseOfEq hz) h)
       (M : Y.Modules) [Stacks.Ample.IsInvertibleModule Y M]
@@ -683,8 +683,8 @@ structure IsomCorepresentationSetup (a b : PolarizedFamily B) (hab : a.base = b.
       IsIso ((tailPullbackHom q (z.toBaseOfEq hz) g h hpb.w z.lineBundle M ε degree
         degree_pos).app n)
   /-- The direct images of the powers of the polarizations are finite locally free. -/
-  isFiniteLocallyFree : ∀ (z : PolarizedFamily B) (hz : z.base = a.base), (z = a ∨ z = b) →
-    ∀ n : ℕ, degree ≤ n → _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+  isFiniteLocallyFree : ∀ (z : Stacks.AlgebraicGeometry.PolarizedFamily B) (hz : z.base = a.base), (z = a ∨ z = b) →
+    ∀ n : ℕ, degree ≤ n → Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := (B.inclusion.obj a.base).ringCatSheaf) ((Scheme.Modules.pushforward
         (z.toBaseOfEq hz)).obj ((Stacks.RelativeAmple.laurentPowers z.lineBundle).piece (n : ℤ)))
 
@@ -697,18 +697,18 @@ open Stacks.AlgebraicGeometry.VanishingHigherDirectImages
 change): over an affine, hence quasi-compact, base the higher direct images of high powers of the
 two polarizations vanish, which makes the direct images finite locally free and their formation
 compatible with base change. -/
-theorem nonempty (a b : PolarizedFamily B) (hab : a.base = b.base)
-    [IsAffine (B.inclusion.obj a.base)] : Nonempty (IsomCorepresentationSetup a b hab) := by
+theorem _root_.Stacks.AlgebraicGeometry.PolarizedFamily.IsomCorepresentationSetup.nonempty (a b : Stacks.AlgebraicGeometry.PolarizedFamily B) (hab : a.base = b.base)
+    [IsAffine (B.inclusion.obj a.base)] : Nonempty (Stacks.AlgebraicGeometry.PolarizedFamily.IsomCorepresentationSetup a b hab) := by
   obtain ⟨da, hda, hva⟩ := uniformHighTwistVanishing a.total _ (a.toBaseOfEq rfl) a.lineBundle
-    inferInstance inferInstance (finitePresentation_toBaseOfEq a rfl) inferInstance
-    (isRelativelyAmple_toBaseOfEq a rfl)
+    inferInstance inferInstance (Stacks.AlgebraicGeometry.PolarizedFamily.finitePresentation_toBaseOfEq a rfl) inferInstance
+    (Stacks.AlgebraicGeometry.PolarizedFamily.isRelativelyAmple_toBaseOfEq a rfl)
   obtain ⟨db, hdb, hvb⟩ := uniformHighTwistVanishing b.total _ (b.toBaseOfEq hab.symm)
-    b.lineBundle inferInstance inferInstance (finitePresentation_toBaseOfEq b hab.symm)
-    inferInstance (isRelativelyAmple_toBaseOfEq b hab.symm)
+    b.lineBundle inferInstance inferInstance (Stacks.AlgebraicGeometry.PolarizedFamily.finitePresentation_toBaseOfEq b hab.symm)
+    inferInstance (Stacks.AlgebraicGeometry.PolarizedFamily.isRelativelyAmple_toBaseOfEq b hab.symm)
   let := HasDerivedCategory.standard
-  have hv : ∀ (z : PolarizedFamily B) (hz : z.base = a.base), (z = a ∨ z = b) → ∀ k : ℕ,
-      max da db ≤ k → ∀ p : ℤ, 0 < p → IsZero (((Scheme.Modules.pushforward
-        (z.toBaseOfEq hz)).rightDerivedPlus p).obj
+  have hv : ∀ (z : Stacks.AlgebraicGeometry.PolarizedFamily B) (hz : z.base = a.base), (z = a ∨ z = b) → ∀ k : ℕ,
+      max da db ≤ k → ∀ p : ℤ, 0 < p → IsZero (((Stacks.CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward
+        (z.toBaseOfEq hz)) p)).obj
           (Stacks.Ample.tensorPowModule z.total z.lineBundle k)) := by
     rintro z hz (rfl | rfl) k hk p hp
     exacts [hva k (by omega) p hp, hvb k (by omega) p hp]
@@ -718,73 +718,73 @@ theorem nonempty (a b : PolarizedFamily B) (hab : a.base = b.base)
       (fun m hm => ?_) n
     obtain ⟨k, rfl⟩ : ∃ k : ℕ, m = (k : ℤ) := ⟨m.toNat, by omega⟩
     exact isIso_baseChangePowHom q (z.toBaseOfEq hz) g h z.lineBundle M ε hpb
-      (finitePresentation_toBaseOfEq z hz) (k : ℤ) fun p hp =>
+      (Stacks.AlgebraicGeometry.PolarizedFamily.finitePresentation_toBaseOfEq z hz) (k : ℤ) fun p hp =>
         (hv z hz hzab k (by omega) p hp).of_iso (Functor.mapIso _
           (Stacks.PowerFamilyBridge.tensorPowerModuleIso z.total z.lineBundle (k : ℤ)))
   · rintro z hz hzab n hn
     have := isFinitePresentation_laurentPowers_piece z.lineBundle (n : ℤ)
     exact isFiniteLocallyFree_pushforward_of_isZero_higherDirectImage
-      (z.toBaseOfEq hz) (finitePresentation_toBaseOfEq z hz) _
+      (z.toBaseOfEq hz) (Stacks.AlgebraicGeometry.PolarizedFamily.finitePresentation_toBaseOfEq z hz) _
       (isFlatOver_laurentPowers_piece _ _ _)
-      (exists_isProperOver_laurentPowers_piece _ _ (finitePresentation_toBaseOfEq z hz) _)
+      (exists_isProperOver_laurentPowers_piece _ _ (Stacks.AlgebraicGeometry.PolarizedFamily.finitePresentation_toBaseOfEq z hz) _)
       fun p hp => (hv z hz hzab n hn p hp).of_iso (Functor.mapIso _
         (Stacks.PowerFamilyBridge.tensorPowerModuleIso z.total z.lineBundle (n : ℤ)))
 
-variable {a b : PolarizedFamily B} {hab : a.base = b.base} (S : IsomCorepresentationSetup a b hab)
+variable {a b : Stacks.AlgebraicGeometry.PolarizedFamily B} {hab : a.base = b.base} (S : Stacks.AlgebraicGeometry.PolarizedFamily.IsomCorepresentationSetup a b hab)
 
 /-- The global sections datum of the truncated section algebra of `a`, over `Γ(V, 𝒪)`. -/
-abbrev datumA : GradedMulDatum Γ(B.inclusion.obj a.base, ⊤) :=
+abbrev _root_.Stacks.AlgebraicGeometry.PolarizedFamily.IsomCorepresentationSetup.datumA : GradedMulDatum Γ(B.inclusion.obj a.base, ⊤) :=
   (tailAlgebra (a.toBaseOfEq rfl) a.lineBundle S.degree S.degree_pos).globalDatum
 
 /-- The global sections datum of the truncated section algebra of `b`, read over `V`. -/
-abbrev datumB : GradedMulDatum Γ(B.inclusion.obj a.base, ⊤) :=
+abbrev _root_.Stacks.AlgebraicGeometry.PolarizedFamily.IsomCorepresentationSetup.datumB : GradedMulDatum Γ(B.inclusion.obj a.base, ⊤) :=
   (tailAlgebra (b.toBaseOfEq hab.symm) b.lineBundle S.degree S.degree_pos).globalDatum
 
 variable [IsAffine (B.inclusion.obj a.base)]
 
 /-- The pieces of the global sections datum of `a` are finite over `Γ(V, 𝒪)`. -/
-instance finite_datumA (n : ℕ) :
+instance _root_.Stacks.AlgebraicGeometry.PolarizedFamily.IsomCorepresentationSetup.finite_datumA (n : ℕ) :
     Module.Finite Γ(B.inclusion.obj a.base, ⊤) (S.datumA.piece n) :=
   (finite_projective_globalDatum_piece _ _ _ _ (S.isFiniteLocallyFree a rfl (Or.inl rfl)) n).1
 
 /-- The pieces of the global sections datum of `a` are projective over `Γ(V, 𝒪)`. -/
-instance projective_datumA (n : ℕ) :
+instance _root_.Stacks.AlgebraicGeometry.PolarizedFamily.IsomCorepresentationSetup.projective_datumA (n : ℕ) :
     Module.Projective Γ(B.inclusion.obj a.base, ⊤) (S.datumA.piece n) :=
   (finite_projective_globalDatum_piece _ _ _ _ (S.isFiniteLocallyFree a rfl (Or.inl rfl)) n).2
 
 /-- The pieces of the global sections datum of `b` are finite over `Γ(V, 𝒪)`. -/
-instance finite_datumB (n : ℕ) :
+instance _root_.Stacks.AlgebraicGeometry.PolarizedFamily.IsomCorepresentationSetup.finite_datumB (n : ℕ) :
     Module.Finite Γ(B.inclusion.obj a.base, ⊤) (S.datumB.piece n) :=
   (finite_projective_globalDatum_piece _ _ _ _
     (S.isFiniteLocallyFree b hab.symm (Or.inr rfl)) n).1
 
 /-- The pieces of the global sections datum of `b` are projective over `Γ(V, 𝒪)`. -/
-instance projective_datumB (n : ℕ) :
+instance _root_.Stacks.AlgebraicGeometry.PolarizedFamily.IsomCorepresentationSetup.projective_datumB (n : ℕ) :
     Module.Projective Γ(B.inclusion.obj a.base, ⊤) (S.datumB.piece n) :=
   (finite_projective_globalDatum_piece _ _ _ _
     (S.isFiniteLocallyFree b hab.symm (Or.inr rfl)) n).2
 
 /-- **The corepresenting algebra**: the Isom algebra of the global sections data of the truncated
 section algebras of `b` and `a` over `Γ(V, 𝒪)`. -/
-abbrev isomRing : Type u := isomAlgebra S.datumB S.datumA
+abbrev _root_.Stacks.AlgebraicGeometry.PolarizedFamily.IsomCorepresentationSetup.isomRing : Type u := isomAlgebra S.datumB S.datumA
 
 omit [IsAffine (B.inclusion.obj a.base)] in
 /-- The square of a morphism `x ⟶ a`. -/
-theorem isPullback_a {x : PolarizedFamily B} (cx : x ⟶ a) :
+theorem _root_.Stacks.AlgebraicGeometry.PolarizedFamily.IsomCorepresentationSetup.isPullback_a {x : Stacks.AlgebraicGeometry.PolarizedFamily B} (cx : x ⟶ a) :
     IsPullback cx.totalMap (x.toBaseOfEq rfl) (a.toBaseOfEq rfl) (B.inclusion.map cx.baseMap) :=
-  isPullback_toBaseOfEq cx rfl rfl cx.baseMap (by simp)
+  Stacks.AlgebraicGeometry.PolarizedFamily.isPullback_toBaseOfEq cx rfl rfl cx.baseMap (by simp)
 
 omit [IsAffine (B.inclusion.obj a.base)] in
 /-- The square of a morphism `y ⟶ b`, read over the base map of a morphism `x ⟶ a`. -/
-theorem isPullback_b {x y : PolarizedFamily B} {hxy : x.base = y.base} {cx : x ⟶ a}
+theorem _root_.Stacks.AlgebraicGeometry.PolarizedFamily.IsomCorepresentationSetup.isPullback_b {x y : Stacks.AlgebraicGeometry.PolarizedFamily B} {hxy : x.base = y.base} {cx : x ⟶ a}
     {cy : y ⟶ b} (hc : cx.baseMap ≫ eqToHom hab = eqToHom hxy ≫ cy.baseMap) :
     IsPullback cy.totalMap (y.toBaseOfEq hxy.symm) (b.toBaseOfEq hab.symm)
       (B.inclusion.map cx.baseMap) :=
-  isPullback_toBaseOfEq cy hxy.symm hab.symm cx.baseMap
-    (comp_eqToHom_symm_eq cx.baseMap cy.baseMap hxy hab hc)
+  Stacks.AlgebraicGeometry.PolarizedFamily.isPullback_toBaseOfEq cy hxy.symm hab.symm cx.baseMap
+    (Stacks.AlgebraicGeometry.PolarizedFamily.comp_eqToHom_symm_eq cx.baseMap cy.baseMap hxy hab hc)
 
 /-- **The base change isomorphism for `x ⟶ a`** of global sections data, over `Γ(x.base, 𝒪)`. -/
-def baseChangeIsoA {x : PolarizedFamily B} (hx : IsAffine (B.inclusion.obj x.base))
+def _root_.Stacks.AlgebraicGeometry.PolarizedFamily.IsomCorepresentationSetup.baseChangeIsoA {x : Stacks.AlgebraicGeometry.PolarizedFamily B} (hx : IsAffine (B.inclusion.obj x.base))
     (cx : x ⟶ a) :
     letI : Algebra Γ(B.inclusion.obj a.base, ⊤) Γ(B.inclusion.obj x.base, ⊤) :=
       ((B.inclusion.map cx.baseMap).appLE ⊤ ⊤ (top_le_preimage_top _)).hom.toAlgebra
@@ -792,12 +792,12 @@ def baseChangeIsoA {x : PolarizedFamily B} (hx : IsAffine (B.inclusion.obj x.bas
       (tailAlgebra (x.toBaseOfEq rfl) x.lineBundle S.degree S.degree_pos).globalDatum :=
   haveI := hx
   baseChangeDatumIso cx.totalMap (a.toBaseOfEq rfl) (x.toBaseOfEq rfl)
-    (B.inclusion.map cx.baseMap) (isPullback_a cx).w a.lineBundle x.lineBundle cx.lineBundleIso
+    (B.inclusion.map cx.baseMap) (Stacks.AlgebraicGeometry.PolarizedFamily.IsomCorepresentationSetup.isPullback_a cx).w a.lineBundle x.lineBundle cx.lineBundleIso
     S.degree S.degree_pos (S.isIso_tailPullbackHom a rfl (Or.inl rfl) cx.totalMap _ _
-      (isPullback_a cx) x.lineBundle cx.lineBundleIso)
+      (Stacks.AlgebraicGeometry.PolarizedFamily.IsomCorepresentationSetup.isPullback_a cx) x.lineBundle cx.lineBundleIso)
 
 /-- **The base change isomorphism for `y ⟶ b`** of global sections data, over `Γ(x.base, 𝒪)`. -/
-def baseChangeIsoB {x y : PolarizedFamily B} {hxy : x.base = y.base}
+def _root_.Stacks.AlgebraicGeometry.PolarizedFamily.IsomCorepresentationSetup.baseChangeIsoB {x y : Stacks.AlgebraicGeometry.PolarizedFamily B} {hxy : x.base = y.base}
     (hx : IsAffine (B.inclusion.obj x.base)) {cx : x ⟶ a} (cy : y ⟶ b)
     (hc : cx.baseMap ≫ eqToHom hab = eqToHom hxy ≫ cy.baseMap) :
     letI : Algebra Γ(B.inclusion.obj a.base, ⊤) Γ(B.inclusion.obj x.base, ⊤) :=
@@ -806,53 +806,53 @@ def baseChangeIsoB {x y : PolarizedFamily B} {hxy : x.base = y.base}
       (tailAlgebra (y.toBaseOfEq hxy.symm) y.lineBundle S.degree S.degree_pos).globalDatum :=
   haveI := hx
   baseChangeDatumIso cy.totalMap (b.toBaseOfEq hab.symm) (y.toBaseOfEq hxy.symm)
-    (B.inclusion.map cx.baseMap) (isPullback_b hc).w b.lineBundle y.lineBundle cy.lineBundleIso
+    (B.inclusion.map cx.baseMap) (Stacks.AlgebraicGeometry.PolarizedFamily.IsomCorepresentationSetup.isPullback_b hc).w b.lineBundle y.lineBundle cy.lineBundleIso
     S.degree S.degree_pos (S.isIso_tailPullbackHom b hab.symm (Or.inr rfl) cy.totalMap _ _
-      (isPullback_b hc) y.lineBundle cy.lineBundleIso)
+      (Stacks.AlgebraicGeometry.PolarizedFamily.IsomCorepresentationSetup.isPullback_b hc) y.lineBundle cy.lineBundleIso)
 
 variable (hbij : PolarizedIsoSectionBijection.{u})
 
 /-- **The isomorphism of section data attached to an isomorphism over the identity of the base**
 of the test families `x`, `y`. -/
-def sectionIso {x y : PolarizedFamily B} {hxy : x.base = y.base}
-    (hx : IsAffine (B.inclusion.obj x.base)) (φ : IsoOverBase x y hxy) :
+def _root_.Stacks.AlgebraicGeometry.PolarizedFamily.IsomCorepresentationSetup.sectionIso {x y : Stacks.AlgebraicGeometry.PolarizedFamily B} {hxy : x.base = y.base}
+    (hx : IsAffine (B.inclusion.obj x.base)) (φ : Stacks.AlgebraicGeometry.PolarizedFamily.IsoOverBase x y hxy) :
     GradedMulDatum.Iso
       (tailAlgebra (y.toBaseOfEq hxy.symm) y.lineBundle S.degree S.degree_pos).globalDatum
       (tailAlgebra (x.toBaseOfEq rfl) x.lineBundle S.degree S.degree_pos).globalDatum :=
   haveI := hx
   hbij.isoEquiv (x.toBaseOfEq rfl) (y.toBaseOfEq hxy.symm) x.lineBundle y.lineBundle
-    (finitePresentation_toBaseOfEq x rfl) (finitePresentation_toBaseOfEq y hxy.symm)
-    (isRelativelyAmple_toBaseOfEq x rfl) (isRelativelyAmple_toBaseOfEq y hxy.symm) S.degree
-    S.degree_pos (isoOverBaseEquiv x y hxy φ)
+    (Stacks.AlgebraicGeometry.PolarizedFamily.finitePresentation_toBaseOfEq x rfl) (Stacks.AlgebraicGeometry.PolarizedFamily.finitePresentation_toBaseOfEq y hxy.symm)
+    (Stacks.AlgebraicGeometry.PolarizedFamily.isRelativelyAmple_toBaseOfEq x rfl) (Stacks.AlgebraicGeometry.PolarizedFamily.isRelativelyAmple_toBaseOfEq y hxy.symm) S.degree
+    S.degree_pos (Stacks.AlgebraicGeometry.PolarizedFamily.isoOverBaseEquiv x y hxy φ)
 
 /-- **The corepresentation on one test datum**: isomorphisms over the identity of the base of
 `x`, `y` correspond to ring homomorphisms out of the Isom ring over `Γ(V, 𝒪)`. -/
-def isoEquiv (x y : PolarizedFamily B) (hxy : x.base = y.base)
+def _root_.Stacks.AlgebraicGeometry.PolarizedFamily.IsomCorepresentationSetup.isoEquiv (x y : Stacks.AlgebraicGeometry.PolarizedFamily B) (hxy : x.base = y.base)
     (hx : IsAffine (B.inclusion.obj x.base)) (cx : x ⟶ a) (cy : y ⟶ b)
     (hc : cx.baseMap ≫ eqToHom hab = eqToHom hxy ≫ cy.baseMap) :
-    IsoOverBase x y hxy ≃
+    Stacks.AlgebraicGeometry.PolarizedFamily.IsoOverBase x y hxy ≃
       {f : S.isomRing →+* Γ(B.inclusion.obj x.base, ⊤) //
         f.comp (algebraMap Γ(B.inclusion.obj a.base, ⊤) S.isomRing) =
           (B.inclusion.map cx.baseMap).appTop.hom} :=
   letI : Algebra Γ(B.inclusion.obj a.base, ⊤) Γ(B.inclusion.obj x.base, ⊤) :=
     ((B.inclusion.map cx.baseMap).appLE ⊤ ⊤ (top_le_preimage_top _)).hom.toAlgebra
   haveI := hx
-  ((isoOverBaseEquiv x y hxy).trans
+  ((Stacks.AlgebraicGeometry.PolarizedFamily.isoOverBaseEquiv x y hxy).trans
     (hbij.isoEquiv (x.toBaseOfEq rfl) (y.toBaseOfEq hxy.symm) x.lineBundle y.lineBundle
-      (finitePresentation_toBaseOfEq x rfl) (finitePresentation_toBaseOfEq y hxy.symm)
-      (isRelativelyAmple_toBaseOfEq x rfl) (isRelativelyAmple_toBaseOfEq y hxy.symm) S.degree
+      (Stacks.AlgebraicGeometry.PolarizedFamily.finitePresentation_toBaseOfEq x rfl) (Stacks.AlgebraicGeometry.PolarizedFamily.finitePresentation_toBaseOfEq y hxy.symm)
+      (Stacks.AlgebraicGeometry.PolarizedFamily.isRelativelyAmple_toBaseOfEq x rfl) (Stacks.AlgebraicGeometry.PolarizedFamily.isRelativelyAmple_toBaseOfEq y hxy.symm) S.degree
       S.degree_pos)).trans <|
   (GradedMulDatum.Iso.congr (S.baseChangeIsoB hx cy hc) (S.baseChangeIsoA hx cx)).trans <|
   (isomEquiv S.datumB S.datumA Γ(B.inclusion.obj x.base, ⊤)).symm.trans <|
-  (AlgHom.equivRingHomUnder _ _ _).trans <| Equiv.subtypeEquivRight fun f => by
+  (Stacks.AlgHom.equivRingHomUnder _ _ _).trans <| Equiv.subtypeEquivRight fun f => by
     rw [← appLE_top_eq_appTop]
     rfl
 
 /-- The ring homomorphism attached to an isomorphism over the base is the one classified, through
 `isomEquiv`, by the conjugate of its isomorphism of section data. -/
-theorem isoEquiv_apply_coe (x y : PolarizedFamily B) (hxy : x.base = y.base)
+theorem _root_.Stacks.AlgebraicGeometry.PolarizedFamily.IsomCorepresentationSetup.isoEquiv_apply_coe (x y : Stacks.AlgebraicGeometry.PolarizedFamily B) (hxy : x.base = y.base)
     (hx : IsAffine (B.inclusion.obj x.base)) (cx : x ⟶ a) (cy : y ⟶ b)
-    (hc : cx.baseMap ≫ eqToHom hab = eqToHom hxy ≫ cy.baseMap) (φ : IsoOverBase x y hxy) :
+    (hc : cx.baseMap ≫ eqToHom hab = eqToHom hxy ≫ cy.baseMap) (φ : Stacks.AlgebraicGeometry.PolarizedFamily.IsoOverBase x y hxy) :
     letI : Algebra Γ(B.inclusion.obj a.base, ⊤) Γ(B.inclusion.obj x.base, ⊤) :=
       ((B.inclusion.map cx.baseMap).appLE ⊤ ⊤ (top_le_preimage_top _)).hom.toAlgebra
     (S.isoEquiv hbij x y hxy hx cx cy hc φ).val =
@@ -865,61 +865,61 @@ omit [IsAffine (B.inclusion.obj a.base)] in
 /-- **Naturality of the isomorphisms of section data**: for a morphism of test data
 `(rx, ry)` compatible with isomorphisms `φ'`, `φ` over the identity of the bases, pulling sections
 back along `ry` and then along `φ'` is pulling them back along `φ` and then along `rx`. -/
-theorem sectionIso_hom_app_restrict {x y x' y' : PolarizedFamily B} {hxy : x.base = y.base}
+theorem _root_.Stacks.AlgebraicGeometry.PolarizedFamily.IsomCorepresentationSetup.sectionIso_hom_app_restrict {x y x' y' : Stacks.AlgebraicGeometry.PolarizedFamily B} {hxy : x.base = y.base}
     {hxy' : x'.base = y'.base} (hx : IsAffine (B.inclusion.obj x.base))
     (hx' : IsAffine (B.inclusion.obj x'.base)) (rx : x' ⟶ x) (ry : y' ⟶ y)
-    (hr : rx.baseMap ≫ eqToHom hxy = eqToHom hxy' ≫ ry.baseMap) (φ' : IsoOverBase x' y' hxy')
-    (φ : IsoOverBase x y hxy) (heq : φ'.val ≫ ry = rx ≫ φ.val) (n : ℕ)
+    (hr : rx.baseMap ≫ eqToHom hxy = eqToHom hxy' ≫ ry.baseMap) (φ' : Stacks.AlgebraicGeometry.PolarizedFamily.IsoOverBase x' y' hxy')
+    (φ : Stacks.AlgebraicGeometry.PolarizedFamily.IsoOverBase x y hxy) (heq : φ'.val ≫ ry = rx ≫ φ.val) (n : ℕ)
     (s : (tailAlgebra (y.toBaseOfEq hxy.symm) y.lineBundle S.degree
       S.degree_pos).globalDatum.piece n) :
     (S.sectionIso hbij hx' φ').hom.app n (globalSectionPull ry.totalMap (y.toBaseOfEq hxy.symm)
         (y'.toBaseOfEq hxy'.symm) (B.inclusion.map rx.baseMap)
-        (isPullback_toBaseOfEq ry hxy'.symm hxy.symm rx.baseMap
-          (comp_eqToHom_symm_eq _ _ _ _ hr)).w
+        (Stacks.AlgebraicGeometry.PolarizedFamily.isPullback_toBaseOfEq ry hxy'.symm hxy.symm rx.baseMap
+          (Stacks.AlgebraicGeometry.PolarizedFamily.comp_eqToHom_symm_eq _ _ _ _ hr)).w
         y.lineBundle y'.lineBundle ry.lineBundleIso S.degree S.degree_pos n s) =
       globalSectionPull rx.totalMap (x.toBaseOfEq rfl) (x'.toBaseOfEq rfl)
-        (B.inclusion.map rx.baseMap) (isPullback_toBaseOfEq rx rfl rfl rx.baseMap (by simp)).w
+        (B.inclusion.map rx.baseMap) (Stacks.AlgebraicGeometry.PolarizedFamily.isPullback_toBaseOfEq rx rfl rfl rx.baseMap (by simp)).w
         x.lineBundle x'.lineBundle rx.lineBundleIso S.degree S.degree_pos n
         ((S.sectionIso hbij hx φ).hom.app n s) := by
   have := hx
   have := hx'
   have e1 := PolarizedIsoSectionBijection.isoEquiv_hom_app hbij (x'.toBaseOfEq rfl)
-    (y'.toBaseOfEq hxy'.symm) x'.lineBundle y'.lineBundle (finitePresentation_toBaseOfEq x' rfl)
-    (finitePresentation_toBaseOfEq y' hxy'.symm) (isRelativelyAmple_toBaseOfEq x' rfl)
-    (isRelativelyAmple_toBaseOfEq y' hxy'.symm) S.degree S.degree_pos
-    (isoOverBaseEquiv x' y' hxy' φ') n
+    (y'.toBaseOfEq hxy'.symm) x'.lineBundle y'.lineBundle (Stacks.AlgebraicGeometry.PolarizedFamily.finitePresentation_toBaseOfEq x' rfl)
+    (Stacks.AlgebraicGeometry.PolarizedFamily.finitePresentation_toBaseOfEq y' hxy'.symm) (Stacks.AlgebraicGeometry.PolarizedFamily.isRelativelyAmple_toBaseOfEq x' rfl)
+    (Stacks.AlgebraicGeometry.PolarizedFamily.isRelativelyAmple_toBaseOfEq y' hxy'.symm) S.degree S.degree_pos
+    (Stacks.AlgebraicGeometry.PolarizedFamily.isoOverBaseEquiv x' y' hxy' φ') n
     (globalSectionPull ry.totalMap (y.toBaseOfEq hxy.symm)
         (y'.toBaseOfEq hxy'.symm) (B.inclusion.map rx.baseMap)
-        (isPullback_toBaseOfEq ry hxy'.symm hxy.symm rx.baseMap
-          (comp_eqToHom_symm_eq _ _ _ _ hr)).w
+        (Stacks.AlgebraicGeometry.PolarizedFamily.isPullback_toBaseOfEq ry hxy'.symm hxy.symm rx.baseMap
+          (Stacks.AlgebraicGeometry.PolarizedFamily.comp_eqToHom_symm_eq _ _ _ _ hr)).w
         y.lineBundle y'.lineBundle ry.lineBundleIso S.degree S.degree_pos n s)
   have e2 := PolarizedIsoSectionBijection.isoEquiv_hom_app hbij (x.toBaseOfEq rfl)
-    (y.toBaseOfEq hxy.symm) x.lineBundle y.lineBundle (finitePresentation_toBaseOfEq x rfl)
-    (finitePresentation_toBaseOfEq y hxy.symm) (isRelativelyAmple_toBaseOfEq x rfl)
-    (isRelativelyAmple_toBaseOfEq y hxy.symm) S.degree S.degree_pos
-    (isoOverBaseEquiv x y hxy φ) n s
+    (y.toBaseOfEq hxy.symm) x.lineBundle y.lineBundle (Stacks.AlgebraicGeometry.PolarizedFamily.finitePresentation_toBaseOfEq x rfl)
+    (Stacks.AlgebraicGeometry.PolarizedFamily.finitePresentation_toBaseOfEq y hxy.symm) (Stacks.AlgebraicGeometry.PolarizedFamily.isRelativelyAmple_toBaseOfEq x rfl)
+    (Stacks.AlgebraicGeometry.PolarizedFamily.isRelativelyAmple_toBaseOfEq y hxy.symm) S.degree S.degree_pos
+    (Stacks.AlgebraicGeometry.PolarizedFamily.isoOverBaseEquiv x y hxy φ) n s
   refine e1.trans (Eq.trans ?_ (congrArg (globalSectionPull rx.totalMap (x.toBaseOfEq rfl)
     (x'.toBaseOfEq rfl) (B.inclusion.map rx.baseMap)
-    (isPullback_toBaseOfEq rx rfl rfl rx.baseMap (by simp)).w x.lineBundle x'.lineBundle
+    (Stacks.AlgebraicGeometry.PolarizedFamily.isPullback_toBaseOfEq rx rfl rfl rx.baseMap (by simp)).w x.lineBundle x'.lineBundle
     rx.lineBundleIso S.degree S.degree_pos n) e2).symm)
   refine ((globalSectionPull_comp ry.totalMap (y.toBaseOfEq hxy.symm) (y'.toBaseOfEq hxy'.symm)
-    (B.inclusion.map rx.baseMap) (isPullback_toBaseOfEq ry hxy'.symm hxy.symm rx.baseMap
-      (comp_eqToHom_symm_eq _ _ _ _ hr)).w y.lineBundle y'.lineBundle ry.lineBundleIso
+    (B.inclusion.map rx.baseMap) (Stacks.AlgebraicGeometry.PolarizedFamily.isPullback_toBaseOfEq ry hxy'.symm hxy.symm rx.baseMap
+      (Stacks.AlgebraicGeometry.PolarizedFamily.comp_eqToHom_symm_eq _ _ _ _ hr)).w y.lineBundle y'.lineBundle ry.lineBundleIso
     S.degree S.degree_pos φ'.val.totalMap (x'.toBaseOfEq rfl) (𝟙 _)
-    ((isoOverBaseEquiv x' y' hxy' φ').comm.trans (Category.comp_id _).symm)
+    ((Stacks.AlgebraicGeometry.PolarizedFamily.isoOverBaseEquiv x' y' hxy' φ').comm.trans (Category.comp_id _).symm)
     x'.lineBundle φ'.val.lineBundleIso n s).symm).trans ?_
   refine Eq.trans ?_ (globalSectionPull_comp φ.val.totalMap (y.toBaseOfEq hxy.symm)
-    (x.toBaseOfEq rfl) (𝟙 _) ((isoOverBaseEquiv x y hxy φ).comm.trans (Category.comp_id _).symm)
+    (x.toBaseOfEq rfl) (𝟙 _) ((Stacks.AlgebraicGeometry.PolarizedFamily.isoOverBaseEquiv x y hxy φ).comm.trans (Category.comp_id _).symm)
     y.lineBundle x.lineBundle φ.val.lineBundleIso S.degree S.degree_pos rx.totalMap
     (x'.toBaseOfEq rfl) (B.inclusion.map rx.baseMap)
-    (isPullback_toBaseOfEq rx rfl rfl rx.baseMap (by simp)).w x'.lineBundle rx.lineBundleIso n s)
+    (Stacks.AlgebraicGeometry.PolarizedFamily.isPullback_toBaseOfEq rx rfl rfl rx.baseMap (by simp)).w x'.lineBundle rx.lineBundleIso n s)
   exact globalSectionPull_congr (y.toBaseOfEq hxy.symm) (x'.toBaseOfEq rfl) y.lineBundle
-    x'.lineBundle S.degree S.degree_pos _ _ (congrArg Hom.totalMap heq) (by simp)
+    x'.lineBundle S.degree S.degree_pos _ _ (congrArg Stacks.AlgebraicGeometry.PolarizedFamily.Hom.totalMap heq) (by simp)
     (congr_arg_heq (fun χ : x' ⟶ y => χ.lineBundleIso) heq) n s
 
 /-- **The base change isomorphism for `y ⟶ b` is compatible with restriction** along a morphism
 `ry : y' ⟶ y` of test families, on the elements `1 ⊗ m`. -/
-theorem baseChangeIsoB_hom_app_restrict {x y x' y' : PolarizedFamily B} {hxy : x.base = y.base}
+theorem _root_.Stacks.AlgebraicGeometry.PolarizedFamily.IsomCorepresentationSetup.baseChangeIsoB_hom_app_restrict {x y x' y' : Stacks.AlgebraicGeometry.PolarizedFamily B} {hxy : x.base = y.base}
     {hxy' : x'.base = y'.base} (hx : IsAffine (B.inclusion.obj x.base))
     (hx' : IsAffine (B.inclusion.obj x'.base)) {cx : x ⟶ a} (cy : y ⟶ b)
     (hc : cx.baseMap ≫ eqToHom hab = eqToHom hxy ≫ cy.baseMap) {rx : x' ⟶ x} (ry : y' ⟶ y)
@@ -933,8 +933,8 @@ theorem baseChangeIsoB_hom_app_restrict {x y x' y' : PolarizedFamily B} {hxy : x
     (S.baseChangeIsoB hx' (ry ≫ cy) hc').hom.app n (1 ⊗ₜ m) =
       globalSectionPull ry.totalMap (y.toBaseOfEq hxy.symm)
         (y'.toBaseOfEq hxy'.symm) (B.inclusion.map rx.baseMap)
-        (isPullback_toBaseOfEq ry hxy'.symm hxy.symm rx.baseMap
-          (comp_eqToHom_symm_eq _ _ _ _ hr)).w
+        (Stacks.AlgebraicGeometry.PolarizedFamily.isPullback_toBaseOfEq ry hxy'.symm hxy.symm rx.baseMap
+          (Stacks.AlgebraicGeometry.PolarizedFamily.comp_eqToHom_symm_eq _ _ _ _ hr)).w
         y.lineBundle y'.lineBundle ry.lineBundleIso S.degree S.degree_pos n
         ((S.baseChangeIsoB hx cy hc).hom.app n (1 ⊗ₜ m)) := by
   let : Algebra Γ(B.inclusion.obj a.base, ⊤) Γ(B.inclusion.obj x.base, ⊤) :=
@@ -942,28 +942,28 @@ theorem baseChangeIsoB_hom_app_restrict {x y x' y' : PolarizedFamily B} {hxy : x
   let : Algebra Γ(B.inclusion.obj a.base, ⊤) Γ(B.inclusion.obj x'.base, ⊤) :=
     ((B.inclusion.map (rx ≫ cx).baseMap).appLE ⊤ ⊤ (top_le_preimage_top _)).hom.toAlgebra
   refine ((baseChangeDatumHom_app_tmul (ry ≫ cy).totalMap (b.toBaseOfEq hab.symm)
-    (y'.toBaseOfEq hxy'.symm) (B.inclusion.map (rx ≫ cx).baseMap) (isPullback_b hc').w
+    (y'.toBaseOfEq hxy'.symm) (B.inclusion.map (rx ≫ cx).baseMap) (Stacks.AlgebraicGeometry.PolarizedFamily.IsomCorepresentationSetup.isPullback_b hc').w
     b.lineBundle y'.lineBundle (ry ≫ cy).lineBundleIso S.degree S.degree_pos n 1 m).trans
       (one_smul _ _)).trans ?_
   refine Eq.trans ?_ (congrArg (globalSectionPull ry.totalMap (y.toBaseOfEq hxy.symm)
         (y'.toBaseOfEq hxy'.symm) (B.inclusion.map rx.baseMap)
-        (isPullback_toBaseOfEq ry hxy'.symm hxy.symm rx.baseMap
-          (comp_eqToHom_symm_eq _ _ _ _ hr)).w
+        (Stacks.AlgebraicGeometry.PolarizedFamily.isPullback_toBaseOfEq ry hxy'.symm hxy.symm rx.baseMap
+          (Stacks.AlgebraicGeometry.PolarizedFamily.comp_eqToHom_symm_eq _ _ _ _ hr)).w
         y.lineBundle y'.lineBundle ry.lineBundleIso S.degree S.degree_pos n)
     ((baseChangeDatumHom_app_tmul cy.totalMap (b.toBaseOfEq hab.symm) (y.toBaseOfEq hxy.symm)
-      (B.inclusion.map cx.baseMap) (isPullback_b hc).w b.lineBundle y.lineBundle
+      (B.inclusion.map cx.baseMap) (Stacks.AlgebraicGeometry.PolarizedFamily.IsomCorepresentationSetup.isPullback_b hc).w b.lineBundle y.lineBundle
       cy.lineBundleIso S.degree S.degree_pos n 1 m).trans (one_smul _ _)).symm)
   refine Eq.trans ?_ (globalSectionPull_comp cy.totalMap (b.toBaseOfEq hab.symm)
-    (y.toBaseOfEq hxy.symm) (B.inclusion.map cx.baseMap) (isPullback_b hc).w b.lineBundle
+    (y.toBaseOfEq hxy.symm) (B.inclusion.map cx.baseMap) (Stacks.AlgebraicGeometry.PolarizedFamily.IsomCorepresentationSetup.isPullback_b hc).w b.lineBundle
     y.lineBundle cy.lineBundleIso S.degree S.degree_pos ry.totalMap (y'.toBaseOfEq hxy'.symm)
-    (B.inclusion.map rx.baseMap) (isPullback_toBaseOfEq ry hxy'.symm hxy.symm rx.baseMap
-      (comp_eqToHom_symm_eq _ _ _ _ hr)).w y'.lineBundle ry.lineBundleIso n m)
+    (B.inclusion.map rx.baseMap) (Stacks.AlgebraicGeometry.PolarizedFamily.isPullback_toBaseOfEq ry hxy'.symm hxy.symm rx.baseMap
+      (Stacks.AlgebraicGeometry.PolarizedFamily.comp_eqToHom_symm_eq _ _ _ _ hr)).w y'.lineBundle ry.lineBundleIso n m)
   exact globalSectionPull_congr (b.toBaseOfEq hab.symm) (y'.toBaseOfEq hxy'.symm) b.lineBundle
     y'.lineBundle S.degree S.degree_pos _ _ rfl (B.inclusion.map_comp _ _) HEq.rfl n m
 
 /-- **The base change isomorphism for `x ⟶ a` is compatible with restriction** along a morphism
 `rx : x' ⟶ x` of test families. -/
-theorem baseChangeIsoA_hom_app_restrict {x x' : PolarizedFamily B}
+theorem _root_.Stacks.AlgebraicGeometry.PolarizedFamily.IsomCorepresentationSetup.baseChangeIsoA_hom_app_restrict {x x' : Stacks.AlgebraicGeometry.PolarizedFamily B}
     (hx : IsAffine (B.inclusion.obj x.base)) (hx' : IsAffine (B.inclusion.obj x'.base))
     (cx : x ⟶ a) (rx : x' ⟶ x) (n : ℕ)
     (z : letI : Algebra Γ(B.inclusion.obj a.base, ⊤) Γ(B.inclusion.obj x.base, ⊤) :=
@@ -978,25 +978,25 @@ theorem baseChangeIsoA_hom_app_restrict {x x' : PolarizedFamily B}
           (B.inclusion.map (rx ≫ cx).baseMap) (B.inclusion.map_comp _ _)).toLinearMap.rTensor _
           z) =
       globalSectionPull rx.totalMap (x.toBaseOfEq rfl) (x'.toBaseOfEq rfl)
-        (B.inclusion.map rx.baseMap) (isPullback_toBaseOfEq rx rfl rfl rx.baseMap (by simp)).w
+        (B.inclusion.map rx.baseMap) (Stacks.AlgebraicGeometry.PolarizedFamily.isPullback_toBaseOfEq rx rfl rfl rx.baseMap (by simp)).w
         x.lineBundle x'.lineBundle rx.lineBundleIso S.degree S.degree_pos n
         ((S.baseChangeIsoA hx cx).hom.app n z) :=
   baseChangeDatumHom_restrict cx.totalMap (a.toBaseOfEq rfl) (x.toBaseOfEq rfl)
-    (B.inclusion.map cx.baseMap) (isPullback_a cx).w a.lineBundle x.lineBundle cx.lineBundleIso
+    (B.inclusion.map cx.baseMap) (Stacks.AlgebraicGeometry.PolarizedFamily.IsomCorepresentationSetup.isPullback_a cx).w a.lineBundle x.lineBundle cx.lineBundleIso
     S.degree S.degree_pos rx.totalMap (x'.toBaseOfEq rfl) (B.inclusion.map rx.baseMap)
-    (isPullback_toBaseOfEq rx rfl rfl rx.baseMap (by simp)).w x'.lineBundle rx.lineBundleIso
-    (B.inclusion.map (rx ≫ cx).baseMap) (B.inclusion.map_comp _ _) (isPullback_a (rx ≫ cx)).w n z
+    (Stacks.AlgebraicGeometry.PolarizedFamily.isPullback_toBaseOfEq rx rfl rfl rx.baseMap (by simp)).w x'.lineBundle rx.lineBundleIso
+    (B.inclusion.map (rx ≫ cx).baseMap) (B.inclusion.map_comp _ _) (Stacks.AlgebraicGeometry.PolarizedFamily.IsomCorepresentationSetup.isPullback_a (rx ≫ cx)).w n z
 
 /-- **Naturality of the corepresentation in the test datum**: restricting along a morphism of
 test data `(rx, ry)` corresponds to composing with the map of global functions along the base
 map of `rx`. -/
-theorem isoEquiv_restrict (x y : PolarizedFamily B) (hxy : x.base = y.base)
+theorem _root_.Stacks.AlgebraicGeometry.PolarizedFamily.IsomCorepresentationSetup.isoEquiv_restrict (x y : Stacks.AlgebraicGeometry.PolarizedFamily B) (hxy : x.base = y.base)
     (hx : IsAffine (B.inclusion.obj x.base)) (cx : x ⟶ a) (cy : y ⟶ b)
     (hc : cx.baseMap ≫ eqToHom hab = eqToHom hxy ≫ cy.baseMap)
-    (x' y' : PolarizedFamily B) (hxy' : x'.base = y'.base)
+    (x' y' : Stacks.AlgebraicGeometry.PolarizedFamily B) (hxy' : x'.base = y'.base)
     (hx' : IsAffine (B.inclusion.obj x'.base)) (rx : x' ⟶ x) (ry : y' ⟶ y)
     (hr : rx.baseMap ≫ eqToHom hxy = eqToHom hxy' ≫ ry.baseMap)
-    (φ' : IsoOverBase x' y' hxy') (φ : IsoOverBase x y hxy) (heq : φ'.val ≫ ry = rx ≫ φ.val)
+    (φ' : Stacks.AlgebraicGeometry.PolarizedFamily.IsoOverBase x' y' hxy') (φ : Stacks.AlgebraicGeometry.PolarizedFamily.IsoOverBase x y hxy) (heq : φ'.val ≫ ry = rx ≫ φ.val)
     (hc' : (rx ≫ cx).baseMap ≫ eqToHom hab = eqToHom hxy' ≫ (ry ≫ cy).baseMap) :
     (S.isoEquiv hbij x' y' hxy' hx' (rx ≫ cx) (ry ≫ cy) hc' φ').val =
       (B.inclusion.map rx.baseMap).appTop.hom.comp (S.isoEquiv hbij x y hxy hx cx cy hc φ).val := by
@@ -1043,13 +1043,13 @@ the global sections data of the truncated section algebras
 (`Stacks.AlgebraicGeometry.ProjectiveDeformation.PolarizedIsoSectionBijection`). The ring `H` is
 the Isom algebra of the global sections data of the truncated section algebras of `b` and `a` at a
 cut `d₀` for which [Stacks, Tag 0D4F] applies to both families. -/
-theorem exists_corepresentation_isoOverBase_of_sectionBijection
+theorem _root_.Stacks.AlgebraicGeometry.PolarizedFamily.exists_corepresentation_isoOverBase_of_sectionBijection
     (hbij : Stacks.AlgebraicGeometry.ProjectiveDeformation.PolarizedIsoSectionBijection.{u})
-    (a b : PolarizedFamily B) (hab : a.base = b.base) [IsAffine (B.inclusion.obj a.base)] :
+    (a b : Stacks.AlgebraicGeometry.PolarizedFamily B) (hab : a.base = b.base) [IsAffine (B.inclusion.obj a.base)] :
     ∃ (H : Type u) (_ : CommRing H) (ι : Γ(B.inclusion.obj a.base, ⊤) →+* H),
       Cardinal.mk H ≤ max Cardinal.aleph0 (Cardinal.mk Γ(B.inclusion.obj a.base, ⊤)) ∧
-      IsIsoOverBaseCorepresented a b hab H ι := by
-  obtain ⟨S⟩ := IsomCorepresentationSetup.nonempty a b hab
+      Stacks.AlgebraicGeometry.PolarizedFamily.IsIsoOverBaseCorepresented a b hab H ι := by
+  obtain ⟨S⟩ := Stacks.AlgebraicGeometry.PolarizedFamily.IsomCorepresentationSetup.nonempty a b hab
   exact ⟨S.isomRing, inferInstance, algebraMap _ _,
     (cardinalMk_isomAlgebra_le S.datumB S.datumA).trans (max_comm _ _).le,
     S.isoEquiv hbij, fun x y hxy hx cx cy hc x' y' hxy' hx' rx ry hr φ' φ heq =>

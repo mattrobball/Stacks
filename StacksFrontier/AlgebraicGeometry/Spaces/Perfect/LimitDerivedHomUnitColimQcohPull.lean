@@ -55,6 +55,7 @@ proved there.
 * [Stacks Project, Tag 08F4](https://stacks.math.columbia.edu/tag/08F4)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePullback
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -67,9 +68,10 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe v u
 
@@ -82,8 +84,8 @@ namespace DescentSituation
 
 section
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : DescentSituation B S hS hZ I)
 
 /-- **Stacks 09RI, clause (1), reduced to the colimit statement at the structure sheaf with the
@@ -113,14 +115,14 @@ theorem isColim_of_structureSheafAffineBaseChange_of_qcoh
     (E₀ K₀ : derivedModules B S hS (D.stage D.base))
     (hE₀ : (smallEtaleRingedSite B S hS (D.stage D.base).obj
         (D.stage D.base).property).IsPerfect E₀)
-    (hK₀ : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
+    (hK₀ : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
       (Modules.{u, u} B S hS (D.stage D.base).obj (D.stage D.base).property) n).obj
-        K₀).IsQuasicoherentOnSite)
+        K₀)))
     (hunit : ∀ {V : AlgebraicSpaces B S hS} (u : V ⟶ D.stage D.base)
       (_hu : IsEtale B S hS u.hom), IsAffineSpace B S hS V.obj →
-        (∀ n : ℤ, ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS V.obj V.property) n).obj
-          ((smallEtaleDerivedModulePullback B S hS u).obj K₀)).IsQuasicoherentOnSite) →
-        PullbackData.LimitSystem.ShiftedIsColim (baseChangeSystem u)
+        (∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS V.obj V.property) n).obj
+          ((smallEtaleDerivedModulePullback B S hS u).obj K₀)))) →
+        CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim (baseChangeSystem u)
           (smallEtaleDerivedPullbackData B S hS)
           ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS V.obj V.property) 0).obj
             (SheafOfModules.unit _))
@@ -143,15 +145,15 @@ theorem isColim_of_structureSheafAffineBaseChange_of_forall_qcoh
     (E₀ K₀ : derivedModules B S hS (D.stage D.base))
     (hE₀ : (smallEtaleRingedSite B S hS (D.stage D.base).obj
         (D.stage D.base).property).IsPerfect E₀)
-    (hK₀ : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
+    (hK₀ : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
       (Modules.{u, u} B S hS (D.stage D.base).obj (D.stage D.base).property) n).obj
-        K₀).IsQuasicoherentOnSite)
+        K₀)))
     (hunit : ∀ {V : AlgebraicSpaces B S hS} (u : V ⟶ D.stage D.base)
       (_hu : IsEtale B S hS u.hom), IsAffineSpace B S hS V.obj →
         ∀ L : derivedModules B S hS V,
-          (∀ n : ℤ, ((DerivedCategory.homologyFunctor
-            (Modules.{u, u} B S hS V.obj V.property) n).obj L).IsQuasicoherentOnSite) →
-          PullbackData.LimitSystem.ShiftedIsColim (baseChangeSystem u)
+          (∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+            (Modules.{u, u} B S hS V.obj V.property) n).obj L))) →
+          CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim (baseChangeSystem u)
             (smallEtaleDerivedPullbackData B S hS)
             ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS V.obj V.property) 0).obj
               (SheafOfModules.unit _)) L) :
@@ -163,8 +165,8 @@ end
 
 section
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : DescentSituation B S hS hZ I)
   (E₀ K₀ : derivedModules B S hS (D.stage D.base))
 
@@ -186,9 +188,9 @@ theorem isHomColimit_canonicalDerivedPullbackSystem_of_isPerfect_or_isPseudoCohe
     (hI : Cardinal.mk I < B.cutoff.ord.cof)
     (hunit : ∀ {V : AlgebraicSpaces B S hS} (u : V ⟶ D.stage D.base)
       (_hu : IsEtale B S hS u.hom), IsAffineSpace B S hS V.obj →
-        (∀ n : ℤ, ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS V.obj V.property) n).obj
-          ((smallEtaleDerivedModulePullback B S hS u).obj K₀)).IsQuasicoherentOnSite) →
-        PullbackData.LimitSystem.ShiftedIsColim (baseChangeSystem u)
+        (∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS V.obj V.property) n).obj
+          ((smallEtaleDerivedModulePullback B S hS u).obj K₀)))) →
+        CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim (baseChangeSystem u)
           (smallEtaleDerivedPullbackData B S hS)
           ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS V.obj V.property) 0).obj
             (SheafOfModules.unit _))
@@ -198,14 +200,14 @@ theorem isHomColimit_canonicalDerivedPullbackSystem_of_isPerfect_or_isPseudoCohe
     (hcase :
       ((smallEtaleRingedSite B S hS (D.stage D.base).obj
             (D.stage D.base).property).IsPerfect E₀ ∧
-          ∀ n : ℤ, ((DerivedCategory.homologyFunctor
+          ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
             (Modules.{u, u} B S hS (D.stage D.base).obj (D.stage D.base).property)
-              n).obj K₀).IsQuasicoherentOnSite) ∨
+              n).obj K₀))) ∨
         ((smallEtaleRingedSite B S hS (D.stage D.base).obj
             (D.stage D.base).property).IsPseudoCoherent E₀ ∧
-          (∀ n : ℤ, ((DerivedCategory.homologyFunctor
+          (∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
             (Modules.{u, u} B S hS (D.stage D.base).obj (D.stage D.base).property)
-              n).obj K₀).IsQuasicoherentOnSite) ∧
+              n).obj K₀))) ∧
           Stacks.SheafOfModules.DerivedTensorProduct.HasFiniteTorDimension T K₀)) :
     IsHomColimit D.canonicalDerivedPullbackSystem E₀ K₀ :=
   have hK := hcase.elim (fun h => h.2) fun h => h.2.1
@@ -221,3 +223,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

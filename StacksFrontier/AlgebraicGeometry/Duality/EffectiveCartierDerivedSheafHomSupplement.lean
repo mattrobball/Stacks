@@ -33,7 +33,7 @@ invertible `𝒪_X`-module has no nonzero morphisms in `D(𝒪_X)` from `(i_* G)
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open Opposite RingedSpaceModuleAdjunction
+open Opposite _root_.Stacks.RingedSpaceModuleAdjunction
 
 attribute [local instance] HasDerivedCategory.standard
 

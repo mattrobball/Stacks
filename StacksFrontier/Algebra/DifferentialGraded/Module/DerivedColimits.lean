@@ -58,11 +58,12 @@ the system over `ℕ` is reindexed by `ULift ℕ` where a concrete direct sum is
   of a derived colimit is [Tag 090Z](https://stacks.math.columbia.edu/tag/090Z).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open Stacks.CountableCoproducts
-open scoped DirectSum
+open scoped _root_.DirectSum
 
 universe u
 
@@ -297,7 +298,7 @@ graded module `colim Mₙ`. -/
 @[stacks 0CRL]
 theorem isHomotopyColimit_toDerivedCategory_obj_colimit
     (A : DifferentialGradedAlgebra.{u, u} R) (F : ℕ ⥤ DifferentialGradedModule.{u, u, u} A) :
-    IsHomotopyColimit (F ⋙ toDerivedCategory A) ((toDerivedCategory A).obj (colimit F)) := by
+    CategoryTheory.Pretriangulated.IsHomotopyColimit (F ⋙ toDerivedCategory A) ((toDerivedCategory A).obj (colimit F)) := by
   have : (quasiIsomorphisms.{u, u, u} A).Q.Additive :=
     Localization.functor_additive (quasiIsomorphisms A).Q (quasiIsomorphisms A)
   have : PreservesColimitsOfShape (Discrete (ULift.{u} ℕ)) (toDerivedCategory A) :=
@@ -327,3 +328,4 @@ end DerivedColimit
 end DifferentialGradedModule
 
 end
+end Stacks

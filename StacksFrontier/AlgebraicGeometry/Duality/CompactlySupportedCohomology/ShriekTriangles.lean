@@ -68,9 +68,10 @@ isomorphism. This is what makes `CategoryTheory.ProSeq.pushforwardOfIso` directl
 * [Stacks Project, Tag 0F42](https://stacks.math.columbia.edu/tag/0F42)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
 
 attribute [local instance] CategoryTheory.uliftCategory
 
@@ -154,3 +155,4 @@ public def TriangleExtension (C : Compactification 𝒞 𝒟 ℳ) : Prop :=
 end CategoryTheory.Compactification
 
 end
+end Stacks

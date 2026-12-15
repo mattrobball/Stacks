@@ -74,28 +74,30 @@ abelian inverse image of Stacks 04JC is defined in the first place.
 * [Stacks Project, Tag 09WF](https://stacks.math.columbia.edu/tag/09WF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Pseudofunctor
+open _root_.CategoryTheory _root_.CategoryTheory.Pseudofunctor
 open scoped Simplicial
 
 universe u
 
 namespace SimplexCategory
+open scoped _root_.SimplexCategory
 
 /-- The image of the vertex of `⦋0⦌` under `δ¹₁` is the vertex `0` of `⦋1⦌`; the equality is
 read in the codomain `⦋0 + 1⦌` of `δ¹₁`. -/
 theorem vertexMap_zero_comp_delta_one :
-    SimplexCategory.const (SimplexCategory.mk 0) (SimplexCategory.mk 0) 0 ≫ δ (1 : Fin 2) =
+    SimplexCategory.const (SimplexCategory.mk 0) (SimplexCategory.mk 0) 0 ≫ _root_.SimplexCategory.δ (1 : Fin 2) =
       SimplexCategory.const (SimplexCategory.mk 0) (SimplexCategory.mk 1) 0 := by
-  apply Hom.ext_zero_left; rfl
+  apply _root_.SimplexCategory.Hom.ext_zero_left; rfl
 
 /-- The image of the vertex of `⦋0⦌` under `δ¹₀` is the last vertex of `⦋1⦌`; the equality is
 read in the codomain `⦋0 + 1⦌` of `δ¹₀`. -/
 theorem vertexMap_zero_comp_delta_zero :
-    SimplexCategory.const (SimplexCategory.mk 0) (SimplexCategory.mk 0) 0 ≫ δ (0 : Fin 2) =
+    SimplexCategory.const (SimplexCategory.mk 0) (SimplexCategory.mk 0) 0 ≫ _root_.SimplexCategory.δ (0 : Fin 2) =
       SimplexCategory.const (SimplexCategory.mk 0) (SimplexCategory.mk 1) 1 := by
-  apply Hom.ext_zero_left; rfl
+  apply _root_.SimplexCategory.Hom.ext_zero_left; rfl
 
 end SimplexCategory
 
@@ -554,3 +556,4 @@ noncomputable def cartesianSheafEquivCartesianPair : CartesianSheaf S ≌ Cartes
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

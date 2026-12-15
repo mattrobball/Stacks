@@ -63,11 +63,13 @@ zero because the target is zero, hence comes from `Hⁿ(X, ℱ₁)`, which is ze
 * [Stacks Project, Tag 0BEJ](https://stacks.math.columbia.edu/tag/0BEJ)
 -/
 
+namespace Stacks
 public noncomputable section
 
-open CategoryTheory Limits Opposite TopologicalSpace
+open _root_.CategoryTheory Limits Opposite TopologicalSpace
 
 namespace Module
+open scoped _root_.Module
 
 variable {K : Type*} [Field K]
 
@@ -86,10 +88,11 @@ theorem finiteDimensional_of_exact {A B C : Type*} [AddCommGroup A] [Module K A]
 end Module
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- A cohomology group that vanishes is finite-dimensional. -/
 theorem finiteDimensional_of_isZero {M : ModuleCat.{u} k} (h : IsZero M) :
@@ -154,9 +157,9 @@ scheme over a field and a short exact sequence of coherent modules,
 below the vanishing bound and the vanishing of Tag 01XJ for `ℱ₁` and `ℱ₃`. Properness and
 coherence are hypotheses of `AlgebraicGeometry.eulerCharacteristic` and are not used in the
 proof. -/
-theorem eulerCharacteristic_add_of_shortExact_of_outer [IsProper f]
+theorem eulerCharacteristic_add_of_shortExact_of_outer [AlgebraicGeometry.IsProper f]
     {S : ShortComplex X.Modules} (hS : S.ShortExact)
-    [S.X₁.IsCoherent] [S.X₂.IsCoherent] [S.X₃.IsCoherent] (N : ℕ)
+    [(Root.SheafOfModules.IsCoherent S.X₁)] [(Root.SheafOfModules.IsCoherent S.X₂)] [(Root.SheafOfModules.IsCoherent S.X₃)] (N : ℕ)
     (hfin₁ : ∀ n < N, FiniteDimensional k (cohomologyOverField k f S.X₁ n))
     (hfin₃ : ∀ n < N, FiniteDimensional k (cohomologyOverField k f S.X₃ n))
     (hvan₁ : ∀ n, N ≤ n → IsZero (cohomologyOverField k f S.X₁ n))
@@ -170,3 +173,4 @@ theorem eulerCharacteristic_add_of_shortExact_of_outer [IsProper f]
 end AlgebraicGeometry
 
 end
+end Stacks

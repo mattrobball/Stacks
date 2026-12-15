@@ -40,9 +40,10 @@ open `D(cᵢ)`.  On `D(cᵢ)` the element `cᵢ` becomes a unit, and
 * [Stacks Project, Tag 07ZV](https://stacks.math.columbia.edu/tag/07ZV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Stacks.Divisors
+open _root_.CategoryTheory Stacks.Divisors
 
 universe u v
 
@@ -75,6 +76,7 @@ theorem Ideal.map_eq_span_singleton_of_mul_eq_span_singleton {A : Type u} {B : T
       Ideal.mem_map_of_mem ρ hx
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A nonzerodivisor generator of a product of ideals is a sum of products.**  If
 `I * J = (f)` with `f` a nonzerodivisor of a commutative ring `A`, there is a finite family of
@@ -107,7 +109,7 @@ theorem exists_finset_factorization_of_mul_eq_span_singleton {A : Type u} [CommR
       _ = f := by simpa [Finsupp.sum, smul_eq_mul] using hsum
   exact ⟨a.support, a, b, fun i _ => ha i, fun i _ => (hb i).trans (mul_comm _ _), hf.left hkey⟩
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Stacks Project, Tag 07ZV.**  If the product of the ideal sheaves of two closed subschemes
 of a scheme cuts out an effective Cartier divisor, then the first subscheme is an effective
@@ -152,3 +154,4 @@ theorem isEffectiveCartierDivisor_right_of_mul (I J : X.IdealSheafData)
 end AlgebraicGeometry
 
 end
+end Stacks

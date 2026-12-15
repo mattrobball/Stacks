@@ -38,7 +38,7 @@ for inverse images presented by any construction (for instance a comparison with
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Sites.InverseSystem
+open CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u w
 
@@ -312,7 +312,7 @@ end Colimit
 
 section Abelian
 
-open InverseSystemOfFiniteSites Stacks.WeakSites.ColimitSiteCohomology
+open InverseSystemOfFiniteSites _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites Stacks.WeakSites.ColimitSiteCohomology
 
 variable {D ht} {F₀' : Sheaf (D.J t) Ab.{max u v w}} {F' : ∀ i, Sheaf (D.J i) Ab.{max u v w}}
   {ε' : ∀ i, F₀'.obj ⟶ (D.u (ht.from i)).op ⋙ (F' i).obj}
@@ -347,7 +347,7 @@ theorem pushforwardCompIso_hom_app_app {i j k : D.I} (a : j ⟶ i) (b : k ⟶ j)
   let _ := D.continuous b
   let _ := D.continuous (b ≫ a)
   dsimp [abelianSheafPushforwardCompIso, abelianSheafPushforward]
-  exact sheafPushforwardContinuousComp'_hom_app_app.{w, max u v w} (D.comp b a).symm
+  exact CategoryTheory.sheafPushforwardContinuousComp'_hom_app_app.{w, max u v w} (D.comp b a).symm
     (D.J i) (D.J j) (D.J k) X U
 
 /-- The transition map along an identity is the isomorphism between the direct image along the

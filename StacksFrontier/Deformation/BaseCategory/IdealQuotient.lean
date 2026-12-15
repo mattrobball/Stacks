@@ -53,6 +53,7 @@ residue-field identification is defined as the inverse of the map induced on res
 by the projection, composed with the identification already chosen on `A`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
@@ -268,3 +269,4 @@ end ArtinianLocalAlgCat
 end Deformation
 
 end
+end Stacks

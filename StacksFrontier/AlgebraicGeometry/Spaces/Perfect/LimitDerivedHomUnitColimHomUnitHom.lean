@@ -56,23 +56,25 @@ reached: what is reached is the model-side Hom-group identification, which is on
 * [Stacks Project, Tag 071Q](https://stacks.math.columbia.edu/tag/071Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] RingedSite.hasSheafCompose_forget₂_ringCat
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {A : Type u} [CommRing A]
 
-variable (hA : B.Contains (Spec (CommRingCat.of A))) (p : Spec (CommRingCat.of A) ⟶ S)
+variable (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A))) (p : AlgebraicGeometry.Spec (CommRingCat.of A) ⟶ S)
   {X : AlgebraicSpaces B S hS}
   (g : X ≅ ⟨yoneda.obj (BigFppfOver.mk B S hS hA p), isAlgebraicSpace_yoneda B S hS _⟩)
 
@@ -129,3 +131,4 @@ theorem unit_pointTensor_Q_map_eq_iff (C : CochainComplex (ModuleCat.{u} A) ℤ)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

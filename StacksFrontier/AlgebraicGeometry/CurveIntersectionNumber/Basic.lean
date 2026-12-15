@@ -72,25 +72,27 @@ for every invertible module. In the source ampleness is what makes the notation 
 * [Stacks Project, Tag 0AYR](https://stacks.math.columbia.edu/tag/0AYR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.SheafOfModules.TensorSheafification
 open Stacks.SheafOfModules.Invertible (tensorProductIso tensorProductLeftUnitor)
 
 universe u
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 /-- **A rational polynomial in one variable of total degree at most one, evaluated at a constant
 tuple.** Its value is the constant coefficient plus the linear coefficient times the point. -/
 theorem eval_const_eq_of_totalDegree_le_one {P : MvPolynomial (Fin 1) ℚ}
     (h : P.totalDegree ≤ 1) (t : ℚ) :
-    eval (fun _ ↦ t) P = constantCoeff P + P.coeff (Finsupp.single 0 1) * t := by
+    MvPolynomial.eval (fun _ ↦ t) P = MvPolynomial.constantCoeff P + P.coeff (Finsupp.single 0 1) * t := by
   have hne : (Finsupp.single (0 : Fin 1) (1 : ℕ)) ≠ 0 := by simp
   have key : ∀ d : Fin 1 →₀ ℕ, d ∈ P.support → d = 0 ∨ d = Finsupp.single 0 1 := by
     intro d hdmem
-    have hsum : d.sum (fun _ e ↦ e) ≤ 1 := (le_totalDegree hdmem).trans h
+    have hsum : d.sum (fun _ e ↦ e) ≤ 1 := (MvPolynomial.le_totalDegree hdmem).trans h
     rw [Finsupp.sum_fintype _ _ (fun _ ↦ rfl)] at hsum
     simp only [Finset.univ_unique, Fin.default_eq_zero, Finset.sum_singleton] at hsum
     have hd : d = Finsupp.single 0 (d 0) := Finsupp.ext fun j ↦ by
@@ -99,25 +101,26 @@ theorem eval_const_eq_of_totalDegree_le_one {P : MvPolynomial (Fin 1) ℚ}
     rcases Nat.lt_or_ge (d 0) 1 with h0 | h1
     · exact Or.inl (by rw [hd, Nat.lt_one_iff.mp h0]; simp)
     · exact Or.inr (by rw [hd, le_antisymm hsum h1])
-  have hP : P = C (constantCoeff P) + C (P.coeff (Finsupp.single 0 1)) * X 0 := by
+  have hP : P = MvPolynomial.C (MvPolynomial.constantCoeff P) + MvPolynomial.C (P.coeff (Finsupp.single 0 1)) * MvPolynomial.X 0 := by
     ext d
     by_cases h0 : d = 0
-    · subst h0; simp [coeff_C, coeff_X, constantCoeff, hne]
+    · subst h0; simp [MvPolynomial.coeff_C, MvPolynomial.coeff_X, MvPolynomial.constantCoeff, hne]
     by_cases h1 : d = Finsupp.single 0 1
-    · subst h1; simp [coeff_C, coeff_X, Ne.symm hne]
+    · subst h1; simp [MvPolynomial.coeff_C, MvPolynomial.coeff_X, Ne.symm hne]
     · have hns : d ∉ P.support := fun hm ↦ by
         rcases key d hm with h | h
         exacts [h0 h, h1 h]
-      rw [notMem_support_iff.mp hns]
-      simp [coeff_C, coeff_X, Ne.symm h0, Ne.symm h1]
+      rw [MvPolynomial.notMem_support_iff.mp hns]
+      simp [MvPolynomial.coeff_C, MvPolynomial.coeff_X, Ne.symm h0, Ne.symm h1]
   rw [hP]
   simp [Ne.symm hne]
 
 end MvPolynomial
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
 
 /-- **The self-intersection number `(𝓛^d · X)` of [Stacks, Tag 0BEP], for the closed subscheme
 `X` of itself.** The rational number `c` is the self-intersection number of the invertible module
@@ -127,7 +130,7 @@ vectors and has `c` as the coefficient of `n₁ ⋯ n_d`. -/
 @[sga "6 XIII 2.1" "Y = X and all L_i equal"]
 def IsSelfIntersectionNumber (d : ℕ) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (c : ℚ) : Prop :=
-  haveI : (SheafOfModules.unit X.ringCatSheaf).IsCoherent :=
+  haveI : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit k f
   ∃ P : MvPolynomial (Fin d) ℚ, P.totalDegree ≤ d ∧
     (∀ n : Fin d → ℤ, MvPolynomial.eval (fun j ↦ (n j : ℚ)) P =
@@ -171,9 +174,9 @@ theorem eq_invertibleCurveDegree_of_isSelfIntersectionNumber
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] {c : ℚ}
     (hc : IsSelfIntersectionNumber k f 1 L c) :
     c = (invertibleCurveDegree k f hdim L : ℚ) := by
-  have hO : (SheafOfModules.unit X.ringCatSheaf).IsCoherent :=
+  have hO : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit k f
-  have hL : SheafOfModules.IsCoherent L :=
+  have hL : Root.SheafOfModules.IsCoherent L :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_of_isFiniteLocallyFreeOfRank k f L 1
   obtain ⟨P, hdeg, hval, hcoeff⟩ := hc
   -- The twist at the zero exponent is `𝒪_X`, and the twist at the exponent one is `𝓛`.
@@ -229,7 +232,7 @@ theorem IsSelfIntersectionNumber.unique {d : ℕ} (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] {c₁ c₂ : ℚ}
     (h₁ : IsSelfIntersectionNumber k f d L c₁) (h₂ : IsSelfIntersectionNumber k f d L c₂) :
     c₁ = c₂ := by
-  have : (SheafOfModules.unit X.ringCatSheaf).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit k f
   obtain ⟨P, -, hvalP, hP⟩ := h₁
   obtain ⟨Q, -, hvalQ, hQ⟩ := h₂
@@ -240,3 +243,4 @@ theorem IsSelfIntersectionNumber.unique {d : ℕ} (L : X.Modules)
 end AlgebraicGeometry
 
 end
+end Stacks

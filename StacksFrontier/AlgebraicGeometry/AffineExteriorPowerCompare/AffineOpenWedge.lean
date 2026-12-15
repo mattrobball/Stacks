@@ -95,7 +95,7 @@ end Stacks.PullbackExteriorAlgebra
 
 namespace Stacks.AffineExteriorPower
 
-open SheafOfModules.GradedAlgebra (IsExteriorAlgebra UnitalHom)
+open _root_.Stacks.SheafOfModules.GradedAlgebra (IsExteriorAlgebra UnitalHom)
 open Stacks.AlgebraicGeometry.AffineBaseChangeLocality (tildeΓIso)
 
 section Quasicoherent
@@ -109,22 +109,22 @@ theorem quasicoherentExteriorPowerΓIso_inv_ιMulti
     {E : SheafOfModules.GradedAlgebra.{u} (Spec R).ringCatSheaf} {gen : F ⟶ E.piece 1}
     (hE : E.IsExteriorAlgebra gen) (n : ℕ) (t : Fin n → ↥(moduleSpecΓFunctor.obj F)) :
     (quasicoherentExteriorPowerΓIso F hE n).inv.hom (exteriorPower.ιMulti ↥R n t) =
-      E.toPresheafGradedAlgebra.homogeneousProd (specGlobalOpen R) n
-        (fun i => gen.val.app (specGlobalOpen R) (t i)) := by
+      E.toPresheafGradedAlgebra.homogeneousProd (AlgebraicGeometry.specGlobalOpen R) n
+        (fun i => gen.val.app (AlgebraicGeometry.specGlobalOpen R) (t i)) := by
   rw [quasicoherentExteriorPowerΓIso_inv_eq, ModuleCat.hom_comp, LinearMap.comp_apply,
     exteriorPowerΓIso_inv_ιMulti]
   refine (UnitalHom.app_homogeneousProd
-    ((specTildeAlgebras R (moduleSpecΓFunctor.obj F)).exterior_isExteriorAlgebra.isUniversal.desc
-      E ((tildeΓIso F).hom ≫ gen) (isExteriorAlgebra_tildeΓ hE).1) (specGlobalOpen R) n _).trans ?_
-  refine congrArg (E.toPresheafGradedAlgebra.homogeneousProd (specGlobalOpen R) n)
+    ((AlgebraicGeometry.specTildeAlgebras R (moduleSpecΓFunctor.obj F)).exterior_isExteriorAlgebra.isUniversal.desc
+      E ((tildeΓIso F).hom ≫ gen) (isExteriorAlgebra_tildeΓ hE).1) (AlgebraicGeometry.specGlobalOpen R) n _).trans ?_
+  refine congrArg (E.toPresheafGradedAlgebra.homogeneousProd (AlgebraicGeometry.specGlobalOpen R) n)
     (funext fun i => ?_)
   have h := congrArg (fun k : (tilde (moduleSpecΓFunctor.obj F) : (Spec R).Modules) ⟶ E.piece 1 =>
-      k.val.app (specGlobalOpen R) ((tilde.toOpen (moduleSpecΓFunctor.obj F) ⊤).hom (t i)))
+      k.val.app (AlgebraicGeometry.specGlobalOpen R) ((tilde.toOpen (moduleSpecΓFunctor.obj F) ⊤).hom (t i)))
     (SheafOfModules.GradedAlgebra.IsUniversal.desc_extends
-      (specTildeAlgebras R (moduleSpecΓFunctor.obj F)).exterior_isExteriorAlgebra.isUniversal
+      (AlgebraicGeometry.specTildeAlgebras R (moduleSpecΓFunctor.obj F)).exterior_isExteriorAlgebra.isUniversal
       E ((tildeΓIso F).hom ≫ gen) (isExteriorAlgebra_tildeΓ hE).1)
   refine h.trans ?_
-  exact congrArg (gen.val.app (specGlobalOpen R)) (TildeTensor.toOpen_fromTildeΓ_app_top F (t i))
+  exact congrArg (gen.val.app (AlgebraicGeometry.specGlobalOpen R)) (AlgebraicGeometry.TildeTensor.toOpen_fromTildeΓ_app_top F (t i))
 
 end Quasicoherent
 
@@ -137,12 +137,12 @@ is the pullback of a section along `Spec Γ(X, U) ⟶ X`. -/
 theorem pullbackFromSpecΓIso_inv_apply
     (h : (⊤ : (Spec Γ(X, U)).Opens) ≤ hU.fromSpec ⁻¹ᵁ U) (s : Γ(F, U)) :
     (pullbackFromSpecΓIso F hU).inv.hom s =
-      Scheme.Modules.pullbackSection hU.fromSpec F U ⊤ h s := by
+      AlgebraicGeometry.Scheme.Modules.pullbackSection hU.fromSpec F U ⊤ h s := by
   change ((Scheme.Modules.restrictFunctorIsoPullback hU.fromSpec).hom.app F).val.app (op ⊤)
     ((Stacks.Modules.restrictFromSpecSectionsEquiv F hU).symm s) = _
-  rw [restrictFunctorIsoPullback_hom_app_pullbackSection F hU h]
+  rw [AlgebraicGeometry.restrictFunctorIsoPullback_hom_app_pullbackSection F hU h]
   congr 1
-  rw [affineSectionsLinearEquiv_eq_map F hU (Stacks.Modules.image_top_fromSpec hU)]
+  rw [AlgebraicGeometry.affineSectionsLinearEquiv_eq_map F hU (Stacks.Modules.image_top_fromSpec hU)]
   exact (Stacks.Modules.restrictFromSpecSectionsEquiv F hU).apply_symm_apply s
 
 variable {E : SheafOfModules.GradedAlgebra.{u, u}
@@ -155,23 +155,23 @@ image at the pulled-back sections. -/
 theorem exteriorPowerFromSpecIso_hom_pullbackSection (n : ℕ)
     (h : (⊤ : (Spec Γ(X, U)).Opens) ≤ hU.fromSpec ⁻¹ᵁ U) (s : Fin n → Γ(F, U)) :
     (exteriorPowerFromSpecIso F hU hE (n : ℤ)).hom.val.app (op ⊤)
-        (Scheme.Modules.pullbackSection hU.fromSpec (pieceModules E (n : ℤ)) U ⊤ h
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection hU.fromSpec (pieceModules E (n : ℤ)) U ⊤ h
           (E.toPresheafGradedAlgebra.homogeneousProd (op U) n
             fun i => gen.val.app (op U) (s i))) =
-      (Scheme.Modules.exteriorAlgebra
+      (AlgebraicGeometry.Scheme.Modules.exteriorAlgebra
           ((Scheme.Modules.pullback hU.fromSpec).obj F)).toPresheafGradedAlgebra.homogeneousProd
-        (op ⊤) n fun i => (Scheme.Modules.exteriorGenerator
+        (op ⊤) n fun i => (AlgebraicGeometry.Scheme.Modules.exteriorGenerator
           ((Scheme.Modules.pullback hU.fromSpec).obj F)).val.app (op ⊤)
-            (Scheme.Modules.pullbackSection hU.fromSpec F U ⊤ h (s i)) := by
+            (AlgebraicGeometry.Scheme.Modules.pullbackSection hU.fromSpec F U ⊤ h (s i)) := by
   refine (PresheafOfModules.naturality_apply (exteriorPowerFromSpecIso F hU hE (n : ℤ)).hom.val
     (homOfLE h).op _).trans ?_
   refine (congrArg _ (Stacks.PullbackExteriorAlgebra.comparisonHom_homogeneousProd
     hU.fromSpec.toLRSHom.toShHom E hE _ (op U) n s)).trans ?_
-  refine ((Scheme.Modules.exteriorAlgebra ((Scheme.Modules.pullback hU.fromSpec).obj
+  refine ((AlgebraicGeometry.Scheme.Modules.exteriorAlgebra ((Scheme.Modules.pullback hU.fromSpec).obj
     F)).toPresheafGradedAlgebra.homogeneousProd_naturality (homOfLE h).op n _).trans ?_
-  refine congrArg ((Scheme.Modules.exteriorAlgebra ((Scheme.Modules.pullback hU.fromSpec).obj
+  refine congrArg ((AlgebraicGeometry.Scheme.Modules.exteriorAlgebra ((Scheme.Modules.pullback hU.fromSpec).obj
     F)).toPresheafGradedAlgebra.homogeneousProd (op ⊤) n) (funext fun i => ?_)
-  exact (PresheafOfModules.naturality_apply (Scheme.Modules.exteriorGenerator
+  exact (PresheafOfModules.naturality_apply (AlgebraicGeometry.Scheme.Modules.exteriorGenerator
     ((Scheme.Modules.pullback hU.fromSpec).obj F)).val (homOfLE h).op _).symm
 
 variable [F.IsQuasicoherent]
@@ -190,16 +190,16 @@ theorem affineOpenExteriorPowerΓIso_hom_homogeneousProd (n : ℕ) (s : Fin n �
           fun i => gen.val.app (op U) (s i)))).trans
     (exteriorPowerFromSpecIso_hom_pullbackSection F hU hE n h s)
   have h3 := quasicoherentExteriorPowerΓIso_inv_ιMulti ((Scheme.Modules.pullback hU.fromSpec).obj F)
-    (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _) n
-    (fun i => Scheme.Modules.pullbackSection hU.fromSpec F U ⊤ h (s i))
+    (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _) n
+    (fun i => AlgebraicGeometry.Scheme.Modules.pullbackSection hU.fromSpec F U ⊤ h (s i))
   refine (congrArg (fun y => exteriorPowerCongr (pullbackFromSpecΓIso F hU).toLinearEquiv n
     ((quasicoherentExteriorPowerΓIso ((Scheme.Modules.pullback hU.fromSpec).obj F)
-      (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _) n).hom.hom y))
+      (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _) n).hom.hom y))
     (h12.trans h3.symm)).trans ?_
   refine (congrArg (exteriorPowerCongr (pullbackFromSpecΓIso F hU).toLinearEquiv n)
     (congrArg (fun k => ModuleCat.Hom.hom k _)
       (quasicoherentExteriorPowerΓIso ((Scheme.Modules.pullback hU.fromSpec).obj F)
-        (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _) n).inv_hom_id)).trans ?_
+        (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _) n).inv_hom_id)).trans ?_
   refine (exteriorPower.map_apply_ιMulti _ _).trans
     (congrArg (exteriorPower.ιMulti Γ(X, U) n) (funext fun i => ?_))
   refine (congrArg (pullbackFromSpecΓIso F hU).hom.hom

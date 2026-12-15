@@ -76,14 +76,16 @@ are no longer registered under tag 0F9Y.  The erratum for clause (9) is recorded
 * [Stacks Project, Tag 0GU0](https://stacks.math.columbia.edu/tag/0GU0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StrictlyPerfect
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u d
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] AlgebraicGeometry.RingedSpace.restrictModules_preservesFiniteLimits
@@ -98,7 +100,7 @@ theorem isIso_resLE_goodBlowupToBase_locallyFreeLocus (S : ComplexAndDivisorSitu
     IsIso (S.goodBlowupToBase.resLE S.locallyFreeLocus
       (S.goodBlowupToBase ⁻¹ᵁ S.locallyFreeLocus) le_rfl) := by
   have := S.isIso_pullback_snd_goodBlowupToBase_locallyFreeLocus
-  rw [Scheme.Hom.resLE_eq_morphismRestrict, morphismRestrict]
+  rw [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict, AlgebraicGeometry.morphismRestrict]
   infer_instance
 
 /-- **Stacks tag 0F9Y.**  Let `X` be a scheme, `D ⊆ X` an effective Cartier divisor and `M` a
@@ -135,7 +137,7 @@ clauses (1)--(9). Clause (9) is stated in its corrected form, Q represented by a
 BOUNDED complex of finite locally free modules (as tag 0GU0 gives): the printed 'bounded' is \
 false for an infinite disjoint union; see errata.md, entry 0F9Y (last sentence), 2026-10-27"]
 theorem exists_isProper_modification (S : ComplexAndDivisorSituation.{u, d}) :
-    ∃ (X' : Scheme.{u}) (b : X' ⟶ S.X), IsProper b ∧
+    ∃ (X' : AlgebraicGeometry.Scheme.{u}) (b : X' ⟶ S.X), AlgebraicGeometry.IsProper b ∧
       IsIso (b.resLE S.divisorComplement (b ⁻¹ᵁ S.divisorComplement) le_rfl) ∧
       IsIso (b.resLE S.locallyFreeLocus (b ⁻¹ᵁ S.locallyFreeLocus) le_rfl) ∧
       ∃ (hD' : Stacks.Divisors.IsEffectiveCartierDivisor (S.D.comap b))
@@ -143,7 +145,7 @@ theorem exists_isProper_modification (S : ComplexAndDivisorSituation.{u, d}) :
         Q = S.etaDerivedPullbackObject b hD' ∧
         RingedSpace.IsPerfect (X := X'.toRingedSpace) Q ∧
         (∃ T : (S.pullback b hD').D.subscheme.IdealSheafData,
-          LocallyOfFinitePresentation T.subschemeι ∧
+          AlgebraicGeometry.LocallyOfFinitePresentation T.subschemeι ∧
           T.comap ((S.pullback b hD').D.subschemeι ⁻¹ᵁ (b ⁻¹ᵁ S.locallyFreeLocus)).ι = ⊥ ∧
           (∀ n : ℤ, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
             ((DerivedCategory.homologyFunctor T.subscheme.Modules n).obj
@@ -194,3 +196,4 @@ theorem exists_isProper_modification (S : ComplexAndDivisorSituation.{u, d}) :
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

@@ -89,7 +89,7 @@ private lemma isIso_map_sigmaMap {C : Type*} [Category C] {D : Type*} [Category 
 
 /-- On an integral scheme, restriction of functions to a nonempty open subset is injective; the
 same map, read on the structure sheaf as a module over itself. -/
-private lemma unit_val_map_injective [IsIntegral Z] {V W : Z.Opens} (i : W ⟶ V) [Nonempty W] :
+private lemma unit_val_map_injective [AlgebraicGeometry.IsIntegral Z] {V W : Z.Opens} (i : W ⟶ V) [Nonempty W] :
     Function.Injective ((SheafOfModules.unit Z.ringCatSheaf).val.map i.op) :=
   map_injective_of_isIntegral (X := Z) i
 
@@ -97,7 +97,7 @@ private lemma unit_val_map_injective [IsIntegral Z] {V W : Z.Opens} (i : W ⟶ V
 point.** Two morphisms into `𝒪_Z` agreeing on sections over every open contained in a
 neighbourhood `U` of the generic point are equal: over an open meeting `U` they agree after the
 injective restriction to the intersection, and an open missing the generic point is empty. -/
-private lemma hom_eq_of_app_eq_unit [IsIntegral Z]
+private lemma hom_eq_of_app_eq_unit [AlgebraicGeometry.IsIntegral Z]
     (ξ : Z) (hξ : IsGenericPoint ξ (Set.univ : Set Z)) (U : Z.Opens) (hξU : ξ ∈ U)
     {A : Z.Modules} {f g : A ⟶ SheafOfModules.unit Z.ringCatSheaf}
     (h : ∀ W : Z.Opens, W ≤ U → f.app W = g.app W) : f = g := by
@@ -120,7 +120,7 @@ private lemma hom_eq_of_app_eq_unit [IsIntegral Z]
 /-- **A morphism into a finite sum of copies of an ideal sheaf is determined near the generic
 point.** A finite coproduct is a finite product, so such a morphism is determined by its `r`
 components followed by the inclusion of the ideal sheaf into `𝒪_Z`. -/
-private lemma hom_eq_of_app_eq_idealCoproduct [IsIntegral Z]
+private lemma hom_eq_of_app_eq_idealCoproduct [AlgebraicGeometry.IsIntegral Z]
     (ξ : Z) (hξ : IsGenericPoint ξ (Set.univ : Set Z)) (U : Z.Opens) (hξU : ξ ∈ U)
     (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule) (r : ℕ) {A : Z.Modules}
     {f g : A ⟶ ∐ fun _ : Fin r => I.toSheafOfModules}
@@ -139,7 +139,7 @@ private lemma hom_eq_of_app_eq_idealCoproduct [IsIntegral Z]
 
 /-- **A morphism out of a finite sum of copies of an ideal sheaf on an integral scheme which is
 invertible near the generic point is a monomorphism.** -/
-private lemma mono_of_isIso_restrictFunctor_idealCoproduct [IsIntegral Z]
+private lemma mono_of_isIso_restrictFunctor_idealCoproduct [AlgebraicGeometry.IsIntegral Z]
     (ξ : Z) (hξ : IsGenericPoint ξ (Set.univ : Set Z)) (U : Z.Opens) (hξU : ξ ∈ U)
     (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule) (r : ℕ) {G : Z.Modules}
     (β : (∐ fun _ : Fin r => I.toSheafOfModules) ⟶ G)
@@ -160,22 +160,22 @@ isomorphism over `U`.
 
 This is the case `Z = X` of [Stacks, Tag 01YE]; the generic freeness it assumes is where that
 proof uses that `𝒪_{Z, ξ}` is a field. -/
-theorem exists_idealCoproduct_mono_isIso_of_free [IsNoetherian Z] [IsIntegral Z]
-    (G : Z.Modules) [G.IsCoherent] (ξ : Z) (hξ : IsGenericPoint ξ (Set.univ : Set Z))
+theorem exists_idealCoproduct_mono_isIso_of_free [AlgebraicGeometry.IsNoetherian Z] [AlgebraicGeometry.IsIntegral Z]
+    (G : Z.Modules) [(Root.SheafOfModules.IsCoherent G)] (ξ : Z) (hξ : IsGenericPoint ξ (Set.univ : Set Z))
     (r : ℕ) (U : Z.Opens) (hξU : ξ ∈ U)
-    (hFr : (SheafOfModules.free.{u} (R := Z.ringCatSheaf) (ULift.{u} (Fin r))).IsCoherent)
+    (hFr : (Root.SheafOfModules.IsCoherent (SheafOfModules.free.{u} (R := Z.ringCatSheaf) (ULift.{u} (Fin r)))))
     (eC : (∐ fun _ : Fin r => SheafOfModules.unit Z.ringCatSheaf) ≅
       SheafOfModules.free.{u} (R := Z.ringCatSheaf) (ULift.{u} (Fin r)))
     (eU : (Scheme.Modules.restrictFunctor U.ι).obj
         (SheafOfModules.free.{u} (R := Z.ringCatSheaf) (ULift.{u} (Fin r))) ≅
       (Scheme.Modules.restrictFunctor U.ι).obj G) :
     ∃ I : (SheafOfModules.unit Z.ringCatSheaf).Submodule,
-      I.toSheafOfModules.IsCoherent ∧
+      (Root.SheafOfModules.IsCoherent I.toSheafOfModules) ∧
       ∃ β : (∐ fun _ : Fin r => I.toSheafOfModules) ⟶ G, Mono β ∧
         IsIso ((Scheme.Modules.restrictFunctor U.ι).map β) := by
   classical
   have hGqc : G.IsQuasicoherent := isQuasicoherent_of_isCoherent G
-  have hunit : (SheafOfModules.unit Z.ringCatSheaf).IsCoherent :=
+  have hunit : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit Z.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherentKernel.structureSheaf_isCoherent Z
   have hunitqc : (SheafOfModules.unit Z.ringCatSheaf).IsQuasicoherent :=
     isQuasicoherent_of_isCoherent _
@@ -240,10 +240,10 @@ The rank `r` is `dim_{κ(ξ)} 𝒢_ξ`: the local ring at the generic point of a
 the function field, so the stalk is a finite dimensional vector space and `𝒢` is free of rank
 `r` near `ξ`, which is `exists_isIso_restrictFunctor_free_near_genericPoint`. -/
 theorem exists_idealCoproduct_mono_isIso_near_genericPoint [AlgebraicGeometry.IsNoetherian Z]
-    [IsIntegral Z] (G : Z.Modules) [G.IsCoherent] (ξ : Z)
+    [AlgebraicGeometry.IsIntegral Z] (G : Z.Modules) [(Root.SheafOfModules.IsCoherent G)] (ξ : Z)
     (hξ : IsGenericPoint ξ (Set.univ : Set Z)) :
     ∃ (r : ℕ) (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
-      I.toSheafOfModules.IsCoherent ∧
+      (Root.SheafOfModules.IsCoherent I.toSheafOfModules) ∧
       ∃ β : (∐ fun _ : Fin r => I.toSheafOfModules) ⟶ G, Mono β ∧
         ∃ V : Z.Opens, ξ ∈ V ∧ IsIso ((Scheme.Modules.restrictFunctor V.ι).map β) := by
   have hZln : IsLocallyNoetherian Z := AlgebraicGeometry.IsNoetherian.toIsLocallyNoetherian

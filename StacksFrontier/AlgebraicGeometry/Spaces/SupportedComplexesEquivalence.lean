@@ -53,17 +53,19 @@ small étale site of an algebraic space over `Scheme.{u}` live.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z X : AlgebraicSpaces B S hS} (i : Z ⟶ X)
 
 /-! ### Exactness of the inverse image -/
@@ -147,8 +149,8 @@ theorem cohomologySupportedOn_mapDerivedCategory
       ((smallEtaleAbelianPushforward.{u + 1} B S hS i hi.rep).mapDerivedCategory.obj K) := by
   let := preservesFiniteColimits_smallEtaleAbelianPushforward_of_isClosedImmersion B S hS i hi
   exact fun n ↦ supportOfSheaf_subset_of_essImage B S hS i hi _ (Functor.essImage.ofIso
-    (((smallEtaleAbelianPushforward.{u + 1} B S hS i hi.rep).mapDerivedCategoryHomologyIso
-      n).app K).symm (Functor.obj_mem_essImage _ _))
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (smallEtaleAbelianPushforward.{u + 1} B S hS i hi.rep)
+      n)).app K).symm (Functor.obj_mem_essImage _ _))
 
 /-- On a complex supported on the closed subspace the unit of the derived adjunction is
 invertible. -/
@@ -259,3 +261,4 @@ def derivedSmallEtalePushforwardSupportedEquivalence_inverse :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

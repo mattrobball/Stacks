@@ -50,7 +50,7 @@ implicitly, is part of the conclusion.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry.TorFormula Stacks.Chow
+open _root_.Stacks.AlgebraicGeometry.TorFormula Stacks.Chow
 
 universe u
 
@@ -61,7 +61,7 @@ variable (K : Type u) [Field K]
 /-- The closure of the generic point of `C'` is its support. -/
 private theorem closure_genericPoint_subschemeι_eq_support {P : Scheme.{u}}
     (sP : P ⟶ Spec (.of K)) (C' : (projectiveLineProduct sP).IdealSheafData)
-    [IsIntegral C'.subscheme] :
+    [AlgebraicGeometry.IsIntegral C'.subscheme] :
     closure ({C'.subschemeι.base (genericPoint C'.subscheme)} :
       Set (projectiveLineProduct sP)) = (C'.support : Set (projectiveLineProduct sP)) :=
   (support_eq_closure_genericPointOf C' ‹_›).symm
@@ -77,9 +77,9 @@ private theorem familyBaseChange_zeroSection_apply {X P : Scheme.{u}}
 
 section ZeroFibre
 
-variable {K} [IsAlgClosed K] {X P : Scheme.{u}} (sP : P ⟶ Spec (.of K)) [IsVariety K sP]
-  (ι : X ⟶ P) [IsClosedImmersion ι] [IsVariety K (ι ≫ sP)]
-  (C' : (projectiveLineProduct sP).IdealSheafData) [IsIntegral C'.subscheme]
+variable {K} [IsAlgClosed K] {X P : Scheme.{u}} (sP : P ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K sP]
+  (ι : X ⟶ P) [IsClosedImmersion ι] [AlgebraicGeometry.IsVariety K (ι ≫ sP)]
+  (C' : (projectiveLineProduct sP).IdealSheafData) [AlgebraicGeometry.IsIntegral C'.subscheme]
 
 open scoped Classical in
 omit [IsAlgClosed K] in
@@ -93,7 +93,7 @@ theorem relativeDimension_add_le_of_mem_zeroFiber (d p r : ℕ)
     (hd : topologicalKrullDim X = (d : WithBot ℕ∞)) (hp : topologicalKrullDim P = (p : WithBot ℕ∞))
     (hC'r : schemeDeltaDimension (fieldChowSituation K) (familyBase sP C') = ((r + 1 : ℤ) : EInt))
     (hnot : ¬ Set.range C'.subschemeι.base ⊆ Set.range (zeroSection sP).base)
-    (h3 : AlgebraicCycle.IntersectProperly
+    (h3 : AlgebraicGeometry.AlgebraicCycle.IntersectProperly
       (cycleAssociatedToClosedSubscheme (fieldChowSituation K) sP
         (zeroFiber sP C').subschemeι (r : ℤ)).val
       (Function.locallyFinsuppWithin.single (ι.base (genericPoint X)) (1 : ℤ)))
@@ -196,7 +196,7 @@ theorem schemeDeltaDimension_familyBase_of_topologicalKrullDim (r : ℕ)
   rw [schemeDeltaDimension_eq_genericPoint, familyBase, relativeDimension_comp_closedImmersion,
     relativeDimension_genericPoint_of_topologicalKrullDim sP C' r hC']
 
-omit [IsAlgClosed K] [IsVariety K sP] [IsIntegral C'.subscheme] in
+omit [IsAlgClosed K] [AlgebraicGeometry.IsVariety K sP] [AlgebraicGeometry.IsIntegral C'.subscheme] in
 /-- If the zero fibre of `C'` has smaller dimension than `C'`, then `C'` is not contained in
 `P × 0`. -/
 theorem not_range_subset_zeroSection_of_topologicalKrullDim (r : ℕ)
@@ -224,7 +224,7 @@ theorem relativeDimension_add_le_of_mem_closure_zeroSection (d p r : ℕ)
     (hC' : topologicalKrullDim (C'.support : Set (projectiveLineProduct sP)) =
       ((r + 1 : ℕ) : WithBot ℕ∞))
     (h1 : topologicalKrullDim ((zeroFiber sP C').support : Set P) = (r : WithBot ℕ∞))
-    (h3 : AlgebraicCycle.IntersectProperly
+    (h3 : AlgebraicGeometry.AlgebraicCycle.IntersectProperly
       (cycleAssociatedToClosedSubscheme (fieldChowSituation K) sP
         (zeroFiber sP C').subschemeι (r : ℤ)).val
       (Function.locallyFinsuppWithin.single (ι.base (genericPoint X)) (1 : ℤ)))
@@ -259,7 +259,7 @@ theorem topologicalKrullDim_support_zeroFiber_inter_range_le (d p r n : ℕ)
     (hC' : topologicalKrullDim (C'.support : Set (projectiveLineProduct sP)) =
       ((r + 1 : ℕ) : WithBot ℕ∞))
     (h1 : topologicalKrullDim ((zeroFiber sP C').support : Set P) = (r : WithBot ℕ∞))
-    (h3 : AlgebraicCycle.IntersectProperly
+    (h3 : AlgebraicGeometry.AlgebraicCycle.IntersectProperly
       (cycleAssociatedToClosedSubscheme (fieldChowSituation K) sP
         (zeroFiber sP C').subschemeι (r : ℤ)).val
       (Function.locallyFinsuppWithin.single (ι.base (genericPoint X)) (1 : ℤ))) :
@@ -283,7 +283,7 @@ theorem topologicalKrullDim_inter_zeroSection_familyBaseChange_add_le (d p r n :
     (hC' : topologicalKrullDim (C'.support : Set (projectiveLineProduct sP)) =
       ((r + 1 : ℕ) : WithBot ℕ∞))
     (h1 : topologicalKrullDim ((zeroFiber sP C').support : Set P) = (r : WithBot ℕ∞))
-    (h3 : AlgebraicCycle.IntersectProperly
+    (h3 : AlgebraicGeometry.AlgebraicCycle.IntersectProperly
       (cycleAssociatedToClosedSubscheme (fieldChowSituation K) sP
         (zeroFiber sP C').subschemeι (r : ℤ)).val
       (Function.locallyFinsuppWithin.single (ι.base (genericPoint X)) (1 : ℤ))) :
@@ -315,7 +315,7 @@ theorem topologicalKrullDim_inter_zeroSection_familyBaseChange_add_le (d p r n :
 
 open scoped Classical in
 /-- **The core identity of Tag 0B1M, in nonnegative expected dimension `n`.** -/
-theorem eq_properPushforward_product_zeroSection (hX : IsRegular X) (hP : IsRegular P)
+theorem eq_properPushforward_product_zeroSection (hX : AlgebraicGeometry.IsRegular X) (hP : AlgebraicGeometry.IsRegular P)
     (d p r n : ℕ) (hd : topologicalKrullDim X = (d : WithBot ℕ∞))
     (hp : topologicalKrullDim P = (p : WithBot ℕ∞)) (hrn : r + d = p + n)
     (hC' : topologicalKrullDim (C'.support : Set (projectiveLineProduct sP)) =
@@ -326,7 +326,7 @@ theorem eq_properPushforward_product_zeroSection (hX : IsRegular X) (hP : IsRegu
         topologicalKrullDim (projectiveLineProduct sP) ≤
       topologicalKrullDim (C'.support : Set (projectiveLineProduct sP)) +
         topologicalKrullDim (Set.range (familyBaseChange sP ι).base))
-    (h3 : AlgebraicCycle.IntersectProperly
+    (h3 : AlgebraicGeometry.AlgebraicCycle.IntersectProperly
       (cycleAssociatedToClosedSubscheme (fieldChowSituation K) sP
         (zeroFiber sP C').subschemeι (r : ℤ)).val
       (Function.locallyFinsuppWithin.single (ι.base (genericPoint X)) (1 : ℤ)))
@@ -339,11 +339,11 @@ theorem eq_properPushforward_product_zeroSection (hX : IsRegular X) (hP : IsRegu
     (hβ2 : ∀ e, β.val e ≠ 0 → ¬ Set.range
       (integralComponentAt ((familyBaseChange sP ι).base e)).subschemeι.base ⊆
         Set.range (zeroSection sP).base) :
-    letI : IsLocallyNoetherian P := isLocallyNoetherian_of_isRegular hP
+    letI : IsLocallyNoetherian P := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hP
     letI : IsLocallyNoetherian (projectiveLineProduct sP) :=
-      isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct sP hP)
+      AlgebraicGeometry.isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct sP hP)
     letI : IsLocallyNoetherian (projectiveLineProduct (ι ≫ sP)) :=
-      isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct (ι ≫ sP) hX)
+      AlgebraicGeometry.isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct (ι ≫ sP) hX)
     (properPushforward (fieldChowSituation K) (ι ≫ sP) sP ι rfl _ α).val =
         torFormulaCycleIntersectionProduct (fieldChowSituation K) sP hP (n : ℤ)
           (cycleAssociatedToClosedSubscheme (fieldChowSituation K) sP
@@ -371,11 +371,11 @@ theorem eq_properPushforward_product_zeroSection (hX : IsRegular X) (hP : IsRegu
               ((zeroSection (ι ≫ sP)).base (genericPoint X)) 1),
           torFormulaCycleIntersectionProduct_mem_cyclesOfDimension _ _ _ _ _ _⟩ := by
   intro hα hβ
-  let : IsLocallyNoetherian P := isLocallyNoetherian_of_isRegular hP
+  let : IsLocallyNoetherian P := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hP
   let : IsLocallyNoetherian (projectiveLineProduct sP) :=
-    isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct sP hP)
+    AlgebraicGeometry.isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct sP hP)
   let : IsLocallyNoetherian (projectiveLineProduct (ι ≫ sP)) :=
-    isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct (ι ≫ sP) hX)
+    AlgebraicGeometry.isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct (ι ≫ sP) hX)
   have : CompactSpace (projectiveLineProduct sP) := QuasiCompact.compactSpace_of_compactSpace
     (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ sP)
   have hQ := isRegular_projectiveLineProduct sP hP
@@ -500,11 +500,11 @@ and `[X]`. The conclusion states that the two products are pushforwards of cycle
 `β` on `X × 𝐏¹`, that `β` and `X × 0` intersect properly, and that `α = pr_{X,*}(β · X × 0)` \
 for every such `α` and `β`."]
 theorem intersectionProduct_zeroFibre_eq_properPushforward_zeroSection
-    [IsAlgClosed K] {X P : Scheme.{u}} (sP : P ⟶ Spec (.of K)) [IsVariety K sP]
-    (ι : X ⟶ P) [IsClosedImmersion ι] [IsVariety K (ι ≫ sP)] (hX : IsRegular X)
-    (hP : IsRegular P) (d p r : ℕ) (hd : topologicalKrullDim X = (d : WithBot ℕ∞))
+    [IsAlgClosed K] {X P : Scheme.{u}} (sP : P ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K sP]
+    (ι : X ⟶ P) [IsClosedImmersion ι] [AlgebraicGeometry.IsVariety K (ι ≫ sP)] (hX : AlgebraicGeometry.IsRegular X)
+    (hP : AlgebraicGeometry.IsRegular P) (d p r : ℕ) (hd : topologicalKrullDim X = (d : WithBot ℕ∞))
     (hp : topologicalKrullDim P = (p : WithBot ℕ∞))
-    (C' : (projectiveLineProduct sP).IdealSheafData) [IsIntegral C'.subscheme]
+    (C' : (projectiveLineProduct sP).IdealSheafData) [AlgebraicGeometry.IsIntegral C'.subscheme]
     (hC' : topologicalKrullDim (C'.support : Set (projectiveLineProduct sP)) =
       ((r + 1 : ℕ) : WithBot ℕ∞))
     (h1 : topologicalKrullDim ((zeroFiber sP C').support : Set P) = (r : WithBot ℕ∞))
@@ -513,15 +513,15 @@ theorem intersectionProduct_zeroFibre_eq_properPushforward_zeroSection
         topologicalKrullDim (projectiveLineProduct sP) ≤
       topologicalKrullDim (C'.support : Set (projectiveLineProduct sP)) +
         topologicalKrullDim (Set.range (familyBaseChange sP ι).base))
-    (h3 : AlgebraicCycle.IntersectProperly
+    (h3 : AlgebraicGeometry.AlgebraicCycle.IntersectProperly
       (cycleAssociatedToClosedSubscheme (fieldChowSituation K) sP
         (zeroFiber sP C').subschemeι (r : ℤ)).val
       (Function.locallyFinsuppWithin.single (ι.base (genericPoint X)) (1 : ℤ))) :
-    letI : IsLocallyNoetherian P := isLocallyNoetherian_of_isRegular hP
+    letI : IsLocallyNoetherian P := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hP
     letI : IsLocallyNoetherian (projectiveLineProduct sP) :=
-      isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct sP hP)
+      AlgebraicGeometry.isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct sP hP)
     letI : IsLocallyNoetherian (projectiveLineProduct (ι ≫ sP)) :=
-      isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct (ι ≫ sP) hX)
+      AlgebraicGeometry.isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct (ι ≫ sP) hX)
     (∃ α : CycleGroup (fieldChowSituation K) (ι ≫ sP) ((r : ℤ) + d - p),
         (properPushforward (fieldChowSituation K) (ι ≫ sP) sP ι rfl _ α).val =
           torFormulaCycleIntersectionProduct (fieldChowSituation K) sP hP ((r : ℤ) + d - p)
@@ -561,7 +561,7 @@ theorem intersectionProduct_zeroFibre_eq_properPushforward_zeroSection
               (C'.subschemeι.base (genericPoint C'.subscheme)) 1)
             (Function.locallyFinsuppWithin.single
               ((familyBaseChange sP ι).base (genericPoint (projectiveLineProduct (ι ≫ sP)))) 1) →
-        AlgebraicCycle.IntersectProperly β.val
+        AlgebraicGeometry.AlgebraicCycle.IntersectProperly β.val
             (Function.locallyFinsuppWithin.single
               ((zeroSection (ι ≫ sP)).base (genericPoint X)) 1) ∧
           α = properPushforward (fieldChowSituation K)
@@ -575,11 +575,11 @@ theorem intersectionProduct_zeroFibre_eq_properPushforward_zeroSection
                 (Function.locallyFinsuppWithin.single
                   ((zeroSection (ι ≫ sP)).base (genericPoint X)) 1),
               torFormulaCycleIntersectionProduct_mem_cyclesOfDimension _ _ _ _ _ _⟩ := by
-  let : IsLocallyNoetherian P := isLocallyNoetherian_of_isRegular hP
+  let : IsLocallyNoetherian P := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hP
   let : IsLocallyNoetherian (projectiveLineProduct sP) :=
-    isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct sP hP)
+    AlgebraicGeometry.isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct sP hP)
   let : IsLocallyNoetherian (projectiveLineProduct (ι ≫ sP)) :=
-    isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct (ι ≫ sP) hX)
+    AlgebraicGeometry.isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct (ι ≫ sP) hX)
   have : CompactSpace P := QuasiCompact.compactSpace_of_compactSpace sP
   have : CompactSpace (projectiveLineProduct sP) := QuasiCompact.compactSpace_of_compactSpace
     (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ sP)

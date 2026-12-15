@@ -54,15 +54,17 @@ space underlying a closed subspace; no abbreviation for it is introduced here.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Inverse image of `ùí™`-modules preserves epimorphisms.**  Along any morphism of algebraic
 spaces the functor `f^*` is a left adjoint, by the adjunction half of Stacks 03LU, and a left
@@ -122,3 +124,4 @@ theorem epi_modulePullback_conormalMap {X X' : AlgebraicSpaces B S hS} (g : X ‚ü
 end AlgebraicGeometry.Space
 
 end
+end Stacks

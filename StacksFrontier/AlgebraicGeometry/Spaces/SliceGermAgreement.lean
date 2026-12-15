@@ -33,6 +33,7 @@ target in the lattice of opens are equal, so restricting the one-pair identity f
 `U ⊓ ⨅ i, W i ≤ W i` produces exactly the restriction along `U ⊓ ⨅ i, W i ≤ U`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite
@@ -40,8 +41,9 @@ open CategoryTheory TopologicalSpace Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} {U : X.Opens} (x : X) (hx : x ∈ U) {r : ℕ}
+variable {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens} (x : X) (hx : x ∈ U) {r : ℕ}
 
 /-- **A finite family of pairs of sections with equal germs agrees on a neighbourhood.** If the
 sections `a i` and `b i` over an open `U` have the same germ at `x ∈ U` for each of the finitely
@@ -76,3 +78,4 @@ theorem exists_le_span_range_restrict_eq_of_germ_eq (a b : Fin r → Γ(X, U))
 end AlgebraicGeometry
 
 end
+end Stacks

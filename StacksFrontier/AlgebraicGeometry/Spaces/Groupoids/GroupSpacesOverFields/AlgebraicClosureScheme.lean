@@ -89,18 +89,20 @@ separatedness.
 * [Stacks Project, Tag 03JH](https://stacks.math.columbia.edu/tag/03JH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
-open scoped CategoryTheory.MonObj Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
+open scoped CategoryTheory.MonObj _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space.GroupOverField
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An automorphism preserves the schematic locus.** The image of the schematic locus of an
 algebraic space under an automorphism of it is again contained in the schematic locus: the image
@@ -205,13 +207,13 @@ The witness is the algebraic closure of the purely transcendental extension of `
 algebraic closure does not increase the cardinality of an infinite field, by
 `Algebra.IsAlgebraic.cardinalMk_le_max`, so the size of the spectrum stays below the cutoff. -/
 private theorem exists_large_algClosed_contained
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
     (κ : Cardinal.{u}) (hκ : κ < B.cutoff) :
     ∃ (K : Type u) (_ : Field K) (_ : Algebra k K) (_ : IsAlgClosed K)
-      (_ : B.Contains (Spec (.of K))), κ < Cardinal.mk K := by
+      (_ : B.Contains (AlgebraicGeometry.Spec (.of K))), κ < Cardinal.mk K := by
   classical
   have hkcard : Cardinal.mk k < B.cutoff := by
-    have h : (Spec (CommRingCat.of k)).size < B.cutoff := hk
+    have h : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of k))) < B.cutoff := hk
     rw [AlgebraicGeometry.Scheme.size_Spec] at h
     exact lt_of_le_of_lt (le_max_right ℵ₀ (Cardinal.mk k)) h
   -- a cardinal above `κ`, above `#k`, and infinite, together with its successor
@@ -245,8 +247,8 @@ private theorem exists_large_algClosed_contained
   let L : Type u := AlgebraicClosure K₀
   have hLle : Cardinal.mk L ≤ Cardinal.mk K₀ :=
     (Algebra.IsAlgebraic.cardinalMk_le_max K₀ L).trans_eq (max_eq_left hK₀inf)
-  have hLcontained : B.Contains (Spec (.of L)) := by
-    change (Spec (CommRingCat.of L)).size < B.cutoff
+  have hLcontained : B.Contains (AlgebraicGeometry.Spec (.of L)) := by
+    change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of L))) < B.cutoff
     rw [AlgebraicGeometry.Scheme.size_Spec]
     exact max_lt B.aleph0_lt_cutoff (hLle.trans_lt (hK₀card.trans_lt hsucclt))
   let : Algebra k L := ((algebraMap K₀ L).comp (algebraMap k K₀)).toAlgebra
@@ -260,7 +262,7 @@ private theorem exists_large_algClosed_contained
 
 section Sections
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 variable (G : GroupAlgebraicSpace C S hS (yoneda.obj (⊤_ (BigFppfOver C S hS)))
   (isAlgebraicSpace_yoneda C S hS _))
 
@@ -290,8 +292,8 @@ end Sections
 
 section LargeField
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S} {k : Type u} [Field k]
-  (e : S ≅ Spec (.of k))
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S} {k : Type u} [Field k]
+  (e : S ≅ AlgebraicGeometry.Spec (.of k))
 variable (G : GroupAlgebraicSpace C S hS (yoneda.obj (⊤_ (BigFppfOver C S hS)))
   (isAlgebraicSpace_yoneda C S hS _))
 
@@ -301,30 +303,30 @@ of `x` is algebraic over `L`, then the structure map `L → κ(x)` is an isomorp
 canonical morphism `Spec κ(x) ⟶ X` becomes a section of `f` through `x`. -/
 theorem exists_section_of_isAlgebraic_residueField
     (L : Type u) [Field L] [IsAlgClosed L]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of L)) (x : X)
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of L)) (x : X)
     (hx : letI : (f x).asIdeal.IsPrime := (f x).isPrime
       letI := ((CommRingCat.ofHom (algebraMap L (f x).asIdeal.ResidueField)) ≫
-        (Scheme.Spec.residueFieldIso (.of L) (f x)).inv ≫
+        (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of L) (f x)).inv ≫
         f.residueFieldMap x).hom.toAlgebra
       Algebra.IsAlgebraic L (X.residueField x)) :
-    ∃ a : Spec (.of L) ⟶ X, a ≫ f = 𝟙 _ ∧ ∀ t, a t = x := by
+    ∃ a : AlgebraicGeometry.Spec (.of L) ⟶ X, a ≫ f = 𝟙 _ ∧ ∀ t, a t = x := by
   let : (f x).asIdeal.IsPrime := (f x).isPrime
   let ρ : CommRingCat.of L ⟶ X.residueField x :=
     CommRingCat.ofHom (algebraMap L (f x).asIdeal.ResidueField) ≫
-      (Scheme.Spec.residueFieldIso (.of L) (f x)).inv ≫ f.residueFieldMap x
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of L) (f x)).inv ≫ f.residueFieldMap x
   let : Algebra L (X.residueField x) := ρ.hom.toAlgebra
   have : Algebra.IsAlgebraic L (X.residueField x) := hx
   have : Algebra.IsIntegral L (X.residueField x) :=
     Algebra.isAlgebraic_iff_isIntegral.mp hx
   have : IsIso ρ := (ConcreteCategory.isIso_iff_bijective ρ).2
     (IsAlgClosed.algebraMap_bijective_of_isIntegral (k := L))
-  have hρ : Spec.map ρ = X.fromSpecResidueField x ≫ f := by
-    simp only [ρ, Spec.map_comp, Category.assoc]
-    rw [Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField]
+  have hρ : AlgebraicGeometry.Spec.map ρ = X.fromSpecResidueField x ≫ f := by
+    simp only [ρ, AlgebraicGeometry.Spec.map_comp, Category.assoc]
+    rw [AlgebraicGeometry.Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField]
     exact f.SpecMap_residueFieldMap_fromSpecResidueField x
-  refine ⟨Spec.map (inv ρ) ≫ X.fromSpecResidueField x, ?_,
-    fun t => Scheme.fromSpecResidueField_apply x _⟩
-  rw [Category.assoc, ← hρ, ← Spec.map_comp]
+  refine ⟨AlgebraicGeometry.Spec.map (inv ρ) ≫ X.fromSpecResidueField x, ?_,
+    fun t => AlgebraicGeometry.Scheme.fromSpecResidueField_apply x _⟩
+  rw [Category.assoc, ← hρ, ← AlgebraicGeometry.Spec.map_comp]
   simp
 
 /-- **Sections of `U ×_k Spec L` give sections of the site product.** For an object `U` of the
@@ -332,21 +334,21 @@ site over `S ≅ Spec k` and an extension `L/k`, the scheme `U ×_k Spec L` maps
 the scheme of the site product `Spec L ⨯ U`, and every section of `U ×_k Spec L ⟶ Spec L` is
 carried to the section `(id, τ)` of the site product for some `τ : Spec L ⟶ U`. -/
 private theorem exists_surjective_pullback_toScheme_prod_extObj (U : BigFppfOver C S hS)
-    (L : Type u) [Field L] [Algebra k L] (hL : C.Contains (Spec (.of L))) :
-    ∃ ψ : pullback ((BigFppfOver.toScheme C S hS).map (Over.mkIdTerminal.from U) ≫ e.hom)
-        (Spec.map (CommRingCat.ofHom (algebraMap k L))) ⟶
+    (L : Type u) [Field L] [Algebra k L] (hL : C.Contains (AlgebraicGeometry.Spec (.of L))) :
+    ∃ ψ : Limits.pullback ((BigFppfOver.toScheme C S hS).map (Over.mkIdTerminal.from U) ≫ e.hom)
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L))) ⟶
         (BigFppfOver.toScheme C S hS).obj (extObj C S hS e L hL ⨯ U),
       Function.Surjective ψ ∧
-      ∀ a : Spec (.of L) ⟶ pullback
+      ∀ a : AlgebraicGeometry.Spec (.of L) ⟶ Limits.pullback
         ((BigFppfOver.toScheme C S hS).map (Over.mkIdTerminal.from U) ≫ e.hom)
-        (Spec.map (CommRingCat.ofHom (algebraMap k L))),
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L))),
         a ≫ pullback.snd _ _ = 𝟙 _ → ∃ τ : extObj C S hS e L hL ⟶ U,
           (BigFppfOver.toScheme C S hS).map (prod.lift (𝟙 _) τ) = a ≫ ψ := by
   let E := extObj C S hS e L hL
   let sU : (BigFppfOver.toScheme C S hS).obj U ⟶ S :=
     (BigFppfOver.toScheme C S hS).map (Over.mkIdTerminal.from U)
-  let f : (BigFppfOver.toScheme C S hS).obj U ⟶ Spec (.of k) := sU ≫ e.hom
-  let φL : Spec (.of L) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k L))
+  let f : (BigFppfOver.toScheme C S hS).obj U ⟶ AlgebraicGeometry.Spec (.of k) := sU ≫ e.hom
+  let φL : AlgebraicGeometry.Spec (.of L) ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L))
   have hpb : IsPullback ((BigFppfOver.toScheme C S hS).map (prod.fst : E ⨯ U ⟶ E))
       ((BigFppfOver.toScheme C S hS).map (prod.snd : E ⨯ U ⟶ U))
       ((BigFppfOver.toScheme C S hS).map (Over.mkIdTerminal.from E))
@@ -356,11 +358,11 @@ private theorem exists_surjective_pullback_toScheme_prod_extObj (U : BigFppfOver
   have hsE : (BigFppfOver.toScheme C S hS).map (Over.mkIdTerminal.from E) ≫ e.hom = φL := by
     rw [toScheme_map_from_extObj]
     simp [φL]
-  let ψ : pullback f φL ⟶ (BigFppfOver.toScheme C S hS).obj (E ⨯ U) :=
+  let ψ : Limits.pullback f φL ⟶ (BigFppfOver.toScheme C S hS).obj (E ⨯ U) :=
     hpb.lift (pullback.snd f φL) (pullback.fst f φL) (by
       rw [← cancel_mono e.hom, Category.assoc, Category.assoc, hsE]
       exact pullback.condition.symm)
-  let θ : (BigFppfOver.toScheme C S hS).obj (E ⨯ U) ⟶ pullback f φL :=
+  let θ : (BigFppfOver.toScheme C S hS).obj (E ⨯ U) ⟶ Limits.pullback f φL :=
     pullback.lift ((BigFppfOver.toScheme C S hS).map prod.snd)
       ((BigFppfOver.toScheme C S hS).map prod.fst) (by
         rw [← hsE, ← Category.assoc, ← hpb.w]
@@ -374,7 +376,7 @@ private theorem exists_surjective_pullback_toScheme_prod_extObj (U : BigFppfOver
     rw [Over.mkIdTerminal_from_left]
     rfl
   refine ⟨ψ, fun t => ⟨θ t, by
-    rw [← Scheme.Hom.comp_apply, hθψ]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hθψ]
     rfl⟩, fun a ha => ?_⟩
   let τ : E ⟶ U := Over.homMk ⟨a ≫ pullback.fst f φL⟩ (by
     apply ObjectProperty.hom_ext
@@ -397,9 +399,9 @@ with `ψ` to the section `(id, τ)`, then the point of `h_{Spec L} × F` given b
 of the graph of `τ` followed by `q`. -/
 private theorem pointsMap_symm_eq_class_ptOf_prod_lift {U : BigFppfOver C S hS}
     {F : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (q : yoneda.obj U ⟶ F) (L : Type u) [Field L]
-    [Algebra k L] (hL : C.Contains (Spec (.of L))) {T : Scheme.{u}}
+    [Algebra k L] (hL : C.Contains (AlgebraicGeometry.Spec (.of L))) {T : AlgebraicGeometry.Scheme.{u}}
     (ψ : T ⟶ (BigFppfOver.toScheme C S hS).obj (extObj C S hS e L hL ⨯ U))
-    (a : Spec (.of L) ⟶ T) (t : T) (hat : ∀ s, a s = t) (τ : extObj C S hS e L hL ⟶ U)
+    (a : AlgebraicGeometry.Spec (.of L) ⟶ T) (t : T) (hat : ∀ s, a s = t) (τ : extObj C S hS e L hL ⟶ U)
     (hτ : (BigFppfOver.toScheme C S hS).map (prod.lift (𝟙 _) τ) = a ≫ ψ) :
     pointsMap C S hS _ ((yonedaProdIso C S hS _ U).hom ≫ prod.map (𝟙 _) q)
         ((schemePointsHomeomorph C S hS _).symm (ψ t)) =
@@ -423,20 +425,20 @@ private theorem pointsMap_symm_eq_class_ptOf_prod_lift {U : BigFppfOver C S hS}
   apply (schemePointsHomeomorph C S hS (E ⨯ U)).injective
   rw [Homeomorph.apply_symm_apply]
   change ψ t = pointsEquivScheme C S hS (E ⨯ U) _
-  rw [pointsEquivScheme_pointsMap_yoneda C S hS, hτ, Scheme.Hom.comp_apply, hat]
+  rw [pointsEquivScheme_pointsMap_yoneda C S hS, hτ, AlgebraicGeometry.Scheme.Hom.comp_apply, hat]
 
 /-- **A point over `L` is schematic exactly when it factors through the schematic locus.** For
 an algebraic space `F` and a morphism `σ : h_{Spec L} ⟶ F`, the class of the point given by `σ`
 lies in the schematic locus of `F` if and only if `σ` factors through it. -/
 private theorem class_ptOf_mem_range_schematicLocus_iff {F : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace C S hS F) (L : Type u) [Field L] [Algebra k L]
-    (hL : C.Contains (Spec (.of L))) (σ : yoneda.obj (extObj C S hS e L hL) ⟶ F) :
+    (hL : C.Contains (AlgebraicGeometry.Spec (.of L))) (σ : yoneda.obj (extObj C S hS e L hL) ⟶ F) :
     (ptOf C S hS e _ L hL σ).class C S hS _ ∈
         Set.range (pointsMap C S hS _ (schematicLocus C S hS F).ι) ↔
       ∃ z : yoneda.obj (extObj C S hS e L hL) ⟶ (schematicLocus C S hS F).toFunctor,
         z ≫ (schematicLocus C S hS F).ι = σ := by
   have : Subsingleton ((BigFppfOver.toScheme C S hS).obj (extObj C S hS e L hL)) :=
-    inferInstanceAs (Subsingleton (Spec (.of L)))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (.of L)))
   have : Subsingleton (points C S hS (yoneda.obj (extObj C S hS e L hL))) :=
     (pointsEquivScheme C S hS _).injective.subsingleton
   constructor
@@ -457,7 +459,7 @@ nonempty: it contains the preimage of the schematic locus of `G`, which is dense
 decent. -/
 private theorem nonempty_range_pointsMap_schematicLocus_prod
     (hsep : IsSeparatedOver C S hS G.obj.X.left) (L : Type u) [Field L] [Algebra k L]
-    (hL : C.Contains (Spec (.of L))) :
+    (hL : C.Contains (AlgebraicGeometry.Spec (.of L))) :
     (Set.range (pointsMap C S hS _ (schematicLocus C S hS
       (yoneda.obj (extObj C S hS e L hL) ⨯ G.obj.X.left)).ι)).Nonempty := by
   let E := extObj C S hS e L hL
@@ -481,9 +483,9 @@ private theorem nonempty_range_pointsMap_schematicLocus_prod
     (prod.snd : yoneda.obj E ⨯ G.obj.X.left ⟶ G.obj.X.left)
   have hG₁o : IsOpenSubspace C S hS G₁ := isOpenSubspace_preimage C S hS _ _ hX hY hG'o
   have hG₁r : G₁.toFunctor.IsRepresentable := by
-    have hsq := Subfunctor.isPullback_preimage
+    have hsq := CategoryTheory.Subfunctor.isPullback_preimage
       (prod.snd : yoneda.obj E ⨯ G.obj.X.left ⟶ G.obj.X.left) (schematicLocus C S hS _)
-    have hsq₂ := isPullback_prod_map_id_left (schematicLocus C S hS G.obj.X.left).ι
+    have hsq₂ := CategoryTheory.Limits.isPullback_prod_map_id_left (schematicLocus C S hS G.obj.X.left).ι
       (yoneda.obj E)
     exact Functor.IsRepresentable.mk' ((IsPullback.isoIsPullback _ _ hsq hsq₂ ≪≫
       prod.mapIso (Iso.refl _) (schematicLocus C S hS G.obj.X.left).toFunctor.reprW.symm ≪≫
@@ -499,7 +501,7 @@ the preimage of the schematic locus is open and nonempty, so it contains a close
 translations move that graph onto every other one, so the preimage contains every closed point. -/
 private theorem forall_mem_range_schematicLocus_of_jacobsonSpace
     (hsep : IsSeparatedOver C S hS G.obj.X.left) (L : Type u) [Field L] [Algebra k L]
-    (hL : C.Contains (Spec (.of L))) {T : Type*} [TopologicalSpace T] [JacobsonSpace T]
+    (hL : C.Contains (AlgebraicGeometry.Spec (.of L))) {T : Type*} [TopologicalSpace T] [JacobsonSpace T]
     (g : T → points C S hS (yoneda.obj (extObj C S hS e L hL) ⨯ G.obj.X.left))
     (hgc : Continuous g) (hgs : Function.Surjective g)
     (hsec : ∀ t ∈ closedPoints T, ∃ τ : yoneda.obj (extObj C S hS e L hL) ⟶ G.obj.X.left,
@@ -549,19 +551,19 @@ closed subset of a Jacobson space contains a closed point, so the preimage is al
 `U_L ⟶ G_L` is surjective. -/
 theorem exists_cardinal_mem_schematicLocus_prod (hsep : IsSeparatedOver C S hS G.obj.X.left) :
     ∃ κ : Cardinal.{u}, κ < C.cutoff ∧ ∀ (L : Type u) [Field L] [Algebra k L] [IsAlgClosed L]
-      (hL : C.Contains (Spec (.of L))), κ < Cardinal.mk L →
+      (hL : C.Contains (AlgebraicGeometry.Spec (.of L))), κ < Cardinal.mk L →
       ∀ x : points C S hS (yoneda.obj (extObj C S hS e L hL) ⨯ G.obj.X.left),
         x ∈ Set.range (pointsMap C S hS _
           (schematicLocus C S hS (yoneda.obj (extObj C S hS e L hL) ⨯ G.obj.X.left)).ι) := by
   classical
   have hX : IsAlgebraicSpace C S hS G.obj.X.left := G.property
   obtain ⟨U, q, hqs, -⟩ := hX.exists_atlas
-  let f : (BigFppfOver.toScheme C S hS).obj U ⟶ Spec (.of k) :=
+  let f : (BigFppfOver.toScheme C S hS).obj U ⟶ AlgebraicGeometry.Spec (.of k) :=
     (BigFppfOver.toScheme C S hS).map (Over.mkIdTerminal.from U) ≫ e.hom
-  refine ⟨((BigFppfOver.toScheme C S hS).obj U).size, U.left.property, fun L _ _ _ hL hκ x => ?_⟩
+  refine ⟨(AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme C S hS).obj U)), U.left.property, fun L _ _ _ hL hκ x => ?_⟩
   let E := extObj C S hS e L hL
   -- the scheme `T' = U ×_k Spec L`
-  let φL : Spec (.of L) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k L))
+  let φL : AlgebraicGeometry.Spec (.of L) ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L))
   have := jacobsonSpace_pullback_of_size_lt k _ f L hκ
   have hres :=
     Stacks.AlgebraicGeometry.ClosedPointResidue.isAlgebraicResidue_of_mem_closedPoints_of_size_lt
@@ -572,11 +574,11 @@ theorem exists_cardinal_mem_schematicLocus_prod (hsep : IsSeparatedOver C S hS G
     (yonedaProdIso C S hS E U).hom ≫ prod.map (𝟙 _) q
   have hqLsurj : Function.Surjective (pointsMap C S hS _ qL) := by
     rw [pointsMap_comp]
-    exact (surjective_pointsMap_of_isPullback C S hS (isPullback_prod_map_id_left q (yoneda.obj E))
+    exact (surjective_pointsMap_of_isPullback C S hS (CategoryTheory.Limits.isPullback_prod_map_id_left q (yoneda.obj E))
       (surjective_pointsMap_of_presheaf_surjective C S hS q hqs)).comp
       (pointsHomeomorphOfIso C S hS (yonedaProdIso C S hS E U)).surjective
   let H₀ := schemePointsHomeomorph C S hS (E ⨯ U)
-  let T' : Scheme.{u} := pullback f φL
+  let T' : AlgebraicGeometry.Scheme.{u} := Limits.pullback f φL
   let g : T' → points C S hS (yoneda.obj E ⨯ G.obj.X.left) :=
     fun t => pointsMap C S hS _ qL (H₀.symm (ψ t))
   have hgc : Continuous g :=
@@ -611,35 +613,35 @@ contains such fields because its cutoff is a strong limit. Then the schematic lo
 `h_{Spec L} × G` is everything, so that product is representable, and Stacks 02W6 turns this
 into representability of the restriction to the site of `Spec L`. -/
 theorem exists_isAlgClosed_isRepresentable_relocalizeRestrict (B : BigFppfSite.{u})
-    (hk : B.Contains (Spec (.of k)))
-    (G : GroupAlgebraicSpace B (Spec (.of k)) hk (yoneda.obj (⊤_ (BigFppfOver B (Spec (.of k)) hk)))
-      (isAlgebraicSpace_yoneda B (Spec (.of k)) hk _))
-    (hsep : IsSeparatedOver B (Spec (.of k)) hk G.obj.X.left) :
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (G : GroupAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj (⊤_ (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)))
+      (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of k)) hk _))
+    (hsep : IsSeparatedOver B (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.left) :
     ∃ (L : Type u) (_ : Field L) (_ : Algebra k L) (_ : IsAlgClosed L)
-      (hL : B.Contains (Spec (.of L))),
-      ((OverShriek.relocalizeRestrict (specExtensionHom k L B hk hL)).obj
+      (hL : B.Contains (AlgebraicGeometry.Spec (.of L))),
+      ((CategoryTheory.OverShriek.relocalizeRestrict (specExtensionHom k L B hk hL)).obj
         G.obj.X.left).IsRepresentable := by
   obtain ⟨κ, hκc, hκ⟩ := exists_cardinal_mem_schematicLocus_prod (Iso.refl _) G hsep
   obtain ⟨L, _, _, _, hL, hκL⟩ := exists_large_algClosed_contained B k hk κ hκc
   refine ⟨L, inferInstance, inferInstance, inferInstance, hL, ?_⟩
-  let E := extObj B (Spec (.of k)) hk (Iso.refl _) L hL
-  have hY : IsAlgebraicSpace B (Spec (.of k)) hk (yoneda.obj E ⨯ G.obj.X.left) :=
+  let E := extObj B (AlgebraicGeometry.Spec (.of k)) hk (Iso.refl _) L hL
+  have hY : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj E ⨯ G.obj.X.left) :=
     isAlgebraicSpace_prod_yoneda_obj E G.property
   obtain ⟨hZo, hZr⟩ := isOpenSubspace_and_isRepresentable_schematicLocus_of_isAlgebraicSpace
-    B (Spec (.of k)) hk hY
-  have : IsIso (schematicLocus B (Spec (.of k)) hk (yoneda.obj E ⨯ G.obj.X.left)).ι :=
-    isIso_of_isOpenImmersion_of_surjective_pointsMap B (Spec (.of k)) hk _ hZo.2
+    B (AlgebraicGeometry.Spec (.of k)) hk hY
+  have : IsIso (schematicLocus B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj E ⨯ G.obj.X.left)).ι :=
+    isIso_of_isOpenImmersion_of_surjective_pointsMap B (AlgebraicGeometry.Spec (.of k)) hk _ hZo.2
       (hκ L hL hκL)
   have hprod : (yoneda.obj E ⨯ G.obj.X.left).IsRepresentable :=
     isRepresentable_of_natIso _
-      (asIso (schematicLocus B (Spec (.of k)) hk (yoneda.obj E ⨯ G.obj.X.left)).ι)
+      (asIso (schematicLocus B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj E ⨯ G.obj.X.left)).ι)
   let eE : E ≅ Over.mk (specExtensionHom k L B hk hL) :=
     Over.isoMk (Iso.refl _) (by
       apply ObjectProperty.hom_ext
-      change 𝟙 _ ≫ Spec.map (CommRingCat.ofHom (algebraMap k L)) =
-        Spec.map (CommRingCat.ofHom (algebraMap k L)) ≫ 𝟙 _
+      change 𝟙 _ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L)) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L)) ≫ 𝟙 _
       rw [Category.id_comp, Category.comp_id])
-  exact (isRepresentable_overMap_iff (Over.mk (specExtensionHom k L B hk hL)) G.obj.X.left).2
+  exact (CategoryTheory.isRepresentable_overMap_iff (Over.mk (specExtensionHom k L B hk hL)) G.obj.X.left).2
     (isRepresentable_of_natIso _ (prod.mapIso (yoneda.mapIso eE) (Iso.refl _)))
 
 end SomeField
@@ -659,21 +661,22 @@ source's argument with translations of the group and Jacobson charts. A separate
 over the affine `Spec k` is quasi-separated, so Stacks 0B84 part (1) descends this to `k̄`. -/
 @[stacks 0B8E]
 theorem isRepresentable_relocalizeRestrict_algebraicClosure_of_isSeparatedOver
-    (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
-    (G : GroupAlgebraicSpace B (Spec (.of k)) hk (yoneda.obj (⊤_ (BigFppfOver B (Spec (.of k)) hk)))
-      (isAlgebraicSpace_yoneda B (Spec (.of k)) hk _))
-    (hsep : IsSeparatedOver B (Spec (.of k)) hk G.obj.X.left) :
-    ((OverShriek.relocalizeRestrict (specExtensionHom k (AlgebraicClosure k) B hk
+    (B : BigFppfSite.{u}) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (G : GroupAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj (⊤_ (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)))
+      (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of k)) hk _))
+    (hsep : IsSeparatedOver B (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.left) :
+    ((CategoryTheory.OverShriek.relocalizeRestrict (specExtensionHom k (AlgebraicClosure k) B hk
       (contains_spec_of_isAlgebraic B k (AlgebraicClosure k) hk))).obj
         G.obj.X.left).IsRepresentable := by
   obtain ⟨L, _, _, _, hL, hrep⟩ := exists_isAlgClosed_isRepresentable_relocalizeRestrict B hk G hsep
   exact isRepresentable_relocalizeRestrict_algebraicClosure k L B hk hL G.obj.X.left G.property
     (isAbsolutelyQuasiSeparated_of_isAbsolutelySeparated B _ hk B.contains_terminal _
       ((isAbsolutelySeparated_iff_isSeparatedOver B _ hk B.contains_terminal
-        (inferInstance : IsAffine (Spec (.of k))) G.property).2 hsep)) hrep
+        (inferInstance : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of k))) G.property).2 hsep)) hrep
 
 end AlgebraicClosure
 
 end AlgebraicGeometry.Space.GroupOverField
 
 end
+end Stacks

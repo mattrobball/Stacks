@@ -52,9 +52,10 @@ produces it: its `φ` goes from the stalk to the localization.
 * [Stacks Project, Tag 00GS](https://stacks.math.columbia.edu/tag/00GS)
 -/
 
+namespace Stacks
 public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u v w
 
@@ -110,8 +111,9 @@ theorem Ideal.isMaximal_of_isIntegral_of_ringEquiv_isDiscreteValuationRing {O : 
     fun hF => (IsDiscreteValuationRing.not_isField D) (e.isField hF)
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-open scoped nonZeroDivisors TensorProduct
+open scoped nonZeroDivisors _root_.TensorProduct
 
 variable (A O K F B L : Type u) [CommRing A] [CommRing O] [CommRing K] [CommRing F]
   [CommRing B] [CommRing L] [Algebra A O] [Algebra A K] [Algebra A F] [Algebra A B]
@@ -137,34 +139,34 @@ normalization being normal and flat over the Dedekind base there
 `IsDiscreteValuationRing.IntegralClosureBaseChange.IsSolution` quantifies over, so it is the step
 that lets the solution property be read at `p`. -/
 theorem exists_isMaximal_ringEquiv_stalk_normalizationScheme_pullback_localizationAtPrime_germ
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
-    (hW : ∀ U : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap A B))) : Scheme.{u}).Opens,
-      IsCompact (U : Set (pullback f (Spec.map (CommRingCat.ofHom (algebraMap A B)))
-        : Scheme.{u})) → (irreducibleComponents U).Finite)
-    (w : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap A B))) : Scheme.{u}))
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+    (hW : ∀ U : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) : AlgebraicGeometry.Scheme.{u}).Opens,
+      IsCompact (U : Set (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
+        : AlgebraicGeometry.Scheme.{u})) → (irreducibleComponents U).Finite)
+    (w : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) : AlgebraicGeometry.Scheme.{u}))
     (e : O ≃+* X.presheaf.stalk
-      (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A B))) w))
+      (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) w))
     (he : ∀ a : A, e (algebraMap A O a) =
-      ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤
-        (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A B))) w) trivial).hom a)
-    (y : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap A B)))
-      : Scheme.{u}).normalizationScheme hW)
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤
+        (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) w) trivial).hom a)
+    (y : (AlgebraicGeometry.Scheme.normalizationScheme (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
+      : AlgebraicGeometry.Scheme.{u}) hW))
     (hy : (normalization _ hW).base y = w)
-    [IsDomain (((pullback f (Spec.map (CommRingCat.ofHom (algebraMap A B)))
-      : Scheme.{u}).normalizationScheme hW).presheaf.stalk y)]
-    [IsDiscreteValuationRing (((pullback f
-      (Spec.map (CommRingCat.ofHom (algebraMap A B)))
-        : Scheme.{u}).normalizationScheme hW).presheaf.stalk y)] :
+    [IsDomain (((AlgebraicGeometry.Scheme.normalizationScheme (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
+      : AlgebraicGeometry.Scheme.{u}) hW)).presheaf.stalk y)]
+    [IsDiscreteValuationRing (((AlgebraicGeometry.Scheme.normalizationScheme (pullback f
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
+        : AlgebraicGeometry.Scheme.{u}) hW)).presheaf.stalk y)] :
     letI := integralClosureTensorProductAlgebra A O K F B L
     ∃ p : PrimeSpectrum ↥(integralClosure O ((F ⊗[K] L) ⧸ _root_.nilradical (F ⊗[K] L))),
       p.asIdeal.IsMaximal ∧
-      ∃ φ : ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap A B)))
-          : Scheme.{u}).normalizationScheme hW).presheaf.stalk y ≃+*
+      ∃ φ : ((AlgebraicGeometry.Scheme.normalizationScheme (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
+          : AlgebraicGeometry.Scheme.{u}) hW)).presheaf.stalk y ≃+*
           Localization.AtPrime p.asIdeal,
-        ∀ b : B, φ (((Scheme.ΓSpecIso (.of B)).inv ≫ (normalization _ hW ≫
-              pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap A B)))).appTop ≫
-            ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap A B)))
-              : Scheme.{u}).normalizationScheme hW).presheaf.germ ⊤ y trivial).hom b) =
+        ∀ b : B, φ (((AlgebraicGeometry.Scheme.ΓSpecIso (.of B)).inv ≫ (normalization _ hW ≫
+              pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))).appTop ≫
+            ((AlgebraicGeometry.Scheme.normalizationScheme (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
+              : AlgebraicGeometry.Scheme.{u}) hW)).presheaf.germ ⊤ y trivial).hom b) =
           algebraMap ↥(integralClosure O ((F ⊗[K] L) ⧸ _root_.nilradical (F ⊗[K] L)))
             (Localization.AtPrime p.asIdeal)
             (algebraMap (O ⊗[A] B)
@@ -180,3 +182,4 @@ theorem exists_isMaximal_ringEquiv_stalk_normalizationScheme_pullback_localizati
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

@@ -38,6 +38,7 @@ therefore perfect by Stacks 08CQ; and `ε^*` carries perfect objects to perfect 
 * [Stacks Project, Tag 08CQ](https://stacks.math.columbia.edu/tag/08CQ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
 attribute [local instance] AlgebraicGeometry.Space.etaleModulePullback_chartToSpace_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -56,13 +57,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -98,8 +100,8 @@ cohomology.**  If `ε^*ω ≅ E|_V` on the small étale site of the algebraic sp
 def homologyIsoChartSchemeModule (V : SmallEtale B S hS X.obj)
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
     (hqc : ∀ i : ℤ,
-      ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) i).obj
-        E).IsQuasicoherentOnSite)
+      (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) i).obj
+        E)))
     (ω : DerivedCategory
       ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj V)).Modules)
     (hωqc : ∀ i : ℤ, ((DerivedCategory.homologyFunctor _ i).obj ω).IsQuasicoherent)
@@ -147,12 +149,12 @@ theorem isPerfect_etaleModulePullback_chartToSpace_of_tensor (V : SmallEtale B S
         (isEtale_chartToSpace B S hS X V)).mapDerivedCategory.obj E) := by
   let T := (SmallEtale.toOver B S hS X.obj).obj V
   let X₀ := (BigFppfOver.toScheme B S hS).obj T
-  have hqc : ∀ i : ℤ, ((DerivedCategory.homologyFunctor
+  have hqc : ∀ i : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
       (Modules.{u, u} B S hS X.obj X.property) i).obj
-      E).IsQuasicoherentOnSite := fun i => (hcoh i).toIsQuasicoherentOnSite
+      E)) := fun i => (hcoh i).toIsQuasicoherentOnSite
   have : _root_.AlgebraicGeometry.IsNoetherian X₀ :=
     isNoetherian_chartScheme_of_isNoetherianAffineChart B S hS X V hV
-  have : IsAffine X₀ := hV.1
+  have : AlgebraicGeometry.IsAffine X₀ := hV.1
   have hN := homologyIsoChartSchemeModule B S hS X V E hqc ω hωqc eω
   have := etaleModulePullback_additive B S hS (chartToSpace B S hS X V)
     (isEtale_chartToSpace B S hS X V)
@@ -192,7 +194,7 @@ that every Zariski model `ω` of `E|_V` on the scheme `V₀` of the chart — ev
 `D_QCoh(𝒪_{V₀})` with `ε^*ω ≅ E|_V` — satisfies `Hⁱ(ω ⊗^L 𝓕) = 0` for `i < a` and every
 quasi-coherent `𝒪_{V₀}`-module `𝓕`.  Then `E` is perfect. -/
 theorem isPerfect_of_forall_affineChart_tensor
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
     (hcoh : ∀ i : ℤ,
       IsCoherent B S hS X.obj X.property ((DerivedCategory.homologyFunctor _ i).obj E))
@@ -238,3 +240,4 @@ theorem isPerfect_of_forall_affineChart_tensor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

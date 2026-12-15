@@ -25,6 +25,7 @@ identity, where `β(X_disc)` is the Stone–Čech compactification of `X` with t
 * [Stacks Project, Tag 090D](https://stacks.math.columbia.edu/tag/090D)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Function Set Topology
@@ -126,3 +127,4 @@ theorem exists_minimal_extremallyDisconnected_cover_space
   exact ⟨⟨e, he⟩, hex⟩
 
 end
+end Stacks

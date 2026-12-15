@@ -10,9 +10,10 @@ The identity blocks of the second-variable chain and the identification of the t
 `CategoryTheory.constMapDerivedCategoryLaxMonoidalCommShift`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits MonoidalCategory
+open _root_.CategoryTheory Limits MonoidalCategory
 open CochainComplex.KFlatMonoidal CochainComplex.KFlatBifunctor
 
 universe w w' v u v₁ u₁ v₂ u₂
@@ -499,3 +500,4 @@ theorem constMapDerivedCategoryLaxMonoidalCommShift :
 end CategoryTheory
 
 end
+end Stacks

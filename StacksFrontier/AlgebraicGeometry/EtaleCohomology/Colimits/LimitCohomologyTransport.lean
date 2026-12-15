@@ -38,7 +38,7 @@ injectives (`Stacks.Cohomology.CompositeRightDerived.compRightDerivedNatIso`).
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian AlgebraicGeometry Opposite
-open ModuleSheafCohomology Stacks.Cohomology.CompositeRightDerived Stacks.WeakSites.PullbackSystem
+open _root_.Stacks.ModuleSheafCohomology Stacks.Cohomology.CompositeRightDerived Stacks.WeakSites.PullbackSystem
 
 universe u
 
@@ -551,7 +551,7 @@ end Generic
 
 variable {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
   (D : Iᵒᵖ ⥤ Scheme.{u}) (c : Cone D)
-  (B : BigEtaleSite.{u})
+  (B : AlgebraicGeometry.BigEtaleSite.{u})
   (hD : ∀ i, B.Contains (D.obj i)) (hX : B.Contains c.pt)
   (hc : IsLimit c)
   [∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffineHom (D.map a)]

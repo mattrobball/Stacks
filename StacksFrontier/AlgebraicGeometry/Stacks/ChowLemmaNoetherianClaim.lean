@@ -69,20 +69,22 @@ proper `q : P ⟶ Y` and an immersion `j : V₁ ⟶ P` with `𝒲₁ ⟶ V₁ �
 * [Stacks Project, Tag 0CPT](https://stacks.math.columbia.edu/tag/0CPT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An immersion `j : V₁ ⟶ P` from a quasi-compact algebraic space into an algebraic space proper
 over a Noetherian algebraic space `Y` factors as an open immersion `V₁ ⟶ Y'` followed by a proper
 `Y' ⟶ Y` with `Y'` quasi-compact and quasi-separated. -/
-theorem _root_.AlgebraicGeometry.Space.exists_isOpenImmersion_isProper_of_isImmersion
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_isOpenImmersion_isProper_of_isImmersion
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
     (hYN : Space.IsNoetherian B S hS B.contains_terminal Y)
     {V₁ P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hV₁ : IsAlgebraicSpace B S hS V₁)
@@ -151,18 +153,18 @@ theorem exists_gerbe_claim_of_isNoetherian_of_isReducedStack
   -- Step 2: `𝒵 = Y' ×_Y 𝒳`
   let Q' := algebraicSpaceStackMap.{u, w} B S hS hY' hY q'
   let Z := twoFibreProductSquareAlgebraicStacks B S hS Q' f
-  have hZ : Bicategory.IsTwoFibreProduct Z :=
+  have hZ : CategoryTheory.Bicategory.IsTwoFibreProduct Z :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS Q' f
   have hQ'prop : IsProper B S hS Q' :=
     (isProper_algebraicSpaceStackMap_iff.{u, w} B S hS hY' hY _).2 hq'
   have hZsnd : IsProper B S hS Z.snd :=
-    isProper_baseChange B S hS Q' f Z.swap (Bicategory.isTwoFibreProduct_swap hZ) hQ'prop
+    isProper_baseChange B S hS Q' f Z.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hZ) hQ'prop
   have hZsndrep : IsRepresentableByAlgebraicSpaces B S hS Z.snd.hom.hom :=
     isRepresentableByAlgebraicSpaces_snd_of_isTwoFibreProduct B S hS Z hZ
       (isRepresentableByAlgebraicSpaces_algebraicSpaceStackMap.{u, w} B S hS hY' hY _)
   have hZfstsep : IsSeparated B S hS Z.fst :=
     isSeparated_baseChange_of_isTwoFibreProduct B S hS f Q' Z.swap
-      (Bicategory.isTwoFibreProduct_swap hZ) hsep
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hZ) hsep
   have hZfstft : IsFiniteType B S hS Z.fst := isFiniteType_baseChange B S hS f Q' Z hZ hft
   -- Step 3: the open substack `𝒱 ⊆ 𝒳` which is the image of `𝒲₁`, and a section over it
   have hι₁imm : IsImmersion B S hS ι₁ := isImmersion_of_isOpenImmersion B S hS ι₁ hι₁
@@ -176,14 +178,14 @@ theorem exists_gerbe_claim_of_isNoetherian_of_isReducedStack
   have hEι : E.hom ≫ iV ≅ ι₁ := Bicategory.InducedBicategory.isoMk
     (Bicategory.InducedBicategory.isoMk (toEssImageBasedSquareIso ι₁))
   -- `𝒱 ⟶ 𝒳` is quasi-compact, `𝒳` being locally Noetherian
-  let : ObjectProperty.IsLocal (fun T : Scheme.{u} => IsLocallyNoetherian T)
-      (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})) :=
+  let : ObjectProperty.IsLocal (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)
+      (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
     ObjectProperty.IsLocal.of_le Scheme.smoothPrecoverage_le_fppfPrecoverage
   have hYat : Stack.HasPropertyOnSomeSchemeAtlas B S hS
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) (algebraicSpaceStack.{u, w} B S hS Y hY) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) (algebraicSpaceStack.{u, w} B S hS Y hY) :=
     (Stack.scheme_atlas_iff_etaleLocalProperty B S hS _ Y hY).2 hYN.2.2
   have hXat : Stack.HasPropertyOnSomeSchemeAtlas B S hS
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒳 :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒳 :=
     isLocallyNoetherian_of_isLocallyOfFiniteType B S hS f hft.1 hYat
   have hiVim : IsImmersion B S hS iV := isImmersion_of_isOpenImmersion B S hS iV V'.isOpenImmersion
   have hiVqc : IsQuasiCompactMorphism B S hS iV :=
@@ -201,7 +203,7 @@ theorem exists_gerbe_claim_of_isNoetherian_of_isReducedStack
   have hmap : algebraicSpaceStackMap.{u, w} B S hS hV₁ hY' j' ≫ Q' =
       algebraicSpaceStackMap.{u, w} B S hS hV₁ hY (j ≫ q) :=
     (algebraicSpaceStackMap_comp B S hS hV₁ hY' hY j' q').symm.trans (congrArg _ hjq)
-  let T : Bicategory.TwoCommSq Q' f :=
+  let T : CategoryTheory.Bicategory.TwoCommSq Q' f :=
     { pt := 𝒱
       fst := g₁' ≫ algebraicSpaceStackMap.{u, w} B S hS hV₁ hY' j'
       snd := iV
@@ -240,7 +242,7 @@ theorem exists_gerbe_claim_of_isNoetherian_of_isReducedStack
   have hΦ : Φ ≫ iVs = algebraicSpaceStackMap.{u, w} B S hS hV₁ hY' j' :=
     (algebraicSpaceStackMap_comp B S hS hV₁ hV.1 hY' φ.hom V.ι).symm.trans (congrArg _ hφ)
   let Q := twoFibreProductSquareAlgebraicStacks B S hS iVs f'
-  let T₂ : Bicategory.TwoCommSq iVs f' :=
+  let T₂ : CategoryTheory.Bicategory.TwoCommSq iVs f' :=
     { pt := 𝒱
       fst := g₁' ≫ Φ
       snd := k
@@ -293,7 +295,7 @@ theorem exists_gerbe_claim_of_isNoetherian_of_isReducedStack
   have hdense : Dense (Set.range (pointsMap B S hS Q.snd)) :=
     hkdense.mono (Set.range_subset_iff.2 fun v => ⟨_, hQu v⟩)
   -- the 1-morphism `𝒱 ⟶ V ×_{Y'} 𝒳'` is an equivalence
-  have hQ : Bicategory.IsTwoFibreProduct Q :=
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS iVs f'
   have hiVs : IsOpenImmersion B S hS iVs :=
     isOpenImmersion_of_isOpenImmersion_representingMap B S hS iVs V.toFunctor Y' hV.1 hY'
@@ -307,17 +309,17 @@ theorem exists_gerbe_claim_of_isNoetherian_of_isReducedStack
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS iV b) V'.isOpenImmersion
   obtain ⟨hQfull, hQfaith⟩ := full_and_faithful_homFunctor_of_isMonomorphism B S hS Q.snd
     (isMonomorphism_of_isOpenImmersion B S hS Q.snd hQsnd)
-  have hbfaith : (CatFiberedInGroupoids.homFunctor b.hom).Faithful :=
+  have hbfaith : (CategoryTheory.CatFiberedInGroupoids.homFunctor b.hom).Faithful :=
     faithful_homFunctor_of_isRepresentableByAlgebraicSpaces B S hS b
       (isRepresentableByAlgebraicSpaces_comp B S hS incl.hom Z.snd.hom hincl.1 hZsndrep)
-  have hQbfaith : (CatFiberedInGroupoids.homFunctor Q.snd.hom ⋙
-      CatFiberedInGroupoids.homFunctor b.hom).Faithful := inferInstance
-  let ε : CatFiberedInGroupoids.homFunctor u.hom ⋙ (CatFiberedInGroupoids.homFunctor Q.snd.hom ⋙
-      CatFiberedInGroupoids.homFunctor b.hom) ≅ CatFiberedInGroupoids.homFunctor iV.hom :=
+  have hQbfaith : (CategoryTheory.CatFiberedInGroupoids.homFunctor Q.snd.hom ⋙
+      CategoryTheory.CatFiberedInGroupoids.homFunctor b.hom).Faithful := inferInstance
+  let ε : CategoryTheory.CatFiberedInGroupoids.homFunctor u.hom ⋙ (CategoryTheory.CatFiberedInGroupoids.homFunctor Q.snd.hom ⋙
+      CategoryTheory.CatFiberedInGroupoids.homFunctor b.hom) ≅ CategoryTheory.CatFiberedInGroupoids.homFunctor iV.hom :=
     underlyingIso B S hS ((Bicategory.associator _ _ _).symm ≪≫ kb)
-  have hufaith : (CatFiberedInGroupoids.homFunctor u.hom).Faithful :=
+  have hufaith : (CategoryTheory.CatFiberedInGroupoids.homFunctor u.hom).Faithful :=
     Functor.Faithful.of_comp_iso ε
-  have hufull : (CatFiberedInGroupoids.homFunctor u.hom).Full :=
+  have hufull : (CategoryTheory.CatFiberedInGroupoids.homFunctor u.hom).Full :=
     Functor.Full.of_comp_faithful_iso ε
   -- `|𝒱| ⟶ |V ×_{Y'} 𝒳'|` is surjective: closed (Stacks 0CPT) with dense image
   have husurj : Function.Surjective (pointsMap B S hS u) := by
@@ -329,7 +331,7 @@ theorem exists_gerbe_claim_of_isNoetherian_of_isReducedStack
         (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS g _)).isClosedMap
     have hQfstsep : IsSeparated B S hS Q.fst :=
       isSeparated_baseChange_of_isTwoFibreProduct B S hS f' iVs Q.swap
-        (Bicategory.isTwoFibreProduct_swap hQ) hf'sep
+        (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ) hf'sep
     have hclosed := isClosed_range_of_comp_of_isSeparated B S hS u Q.fst huc hQfstsep
     have hinj := pointsMap_injective_of_fullyFaithful B S hS Q.snd
     have hopen := isOpenMap_pointsMap_of_isOpenImmersion B S hS Q.snd hQsnd
@@ -340,10 +342,10 @@ theorem exists_gerbe_claim_of_isNoetherian_of_isReducedStack
     have hd : Dense (Set.range (pointsMap B S hS u)) := (hkdense.preimage hopen).mono hsub
     exact Set.range_eq_univ.1 (hclosed.closure_eq.symm.trans hd.closure_eq)
   -- essential surjectivity, through Stacks 0CPW
-  have hRfst : (CatFiberedInGroupoids.homFunctor R.fst.hom).IsEquivalence :=
+  have hRfst : (CategoryTheory.CatFiberedInGroupoids.homFunctor R.fst.hom).IsEquivalence :=
     isEquivalence_fst_of_isSchemeTheoreticImage_partialSection B S hS Z.snd V' s
       hZsndrep hZsnd.1 hiVqc (eqToIso hssnd) hPimg
-  have huess : (CatFiberedInGroupoids.homFunctor u.hom).EssSurj := by
+  have huess : (CategoryTheory.CatFiberedInGroupoids.homFunctor u.hom).EssSurj := by
     refine ⟨fun y => ?_⟩
     obtain ⟨by', ⟨ey⟩⟩ := exists_schemeStack_hom_iso B S hS Q.pt y
     have hrange : Set.range (pointsMap B S hS (by' ≫ Q.snd)) ⊆
@@ -356,13 +358,13 @@ theorem exists_gerbe_claim_of_isNoetherian_of_isReducedStack
     obtain ⟨r, ⟨er⟩⟩ := exists_iso_of_range_pointsMap_subset B S hS R.snd hRsnd (by' ≫ Q.snd)
       hrange
     have hfr := Functor.congr_obj (congrArg (fun m => m.hom.hom.toFunctor) hσ'fst)
-      ((CatFiberedInGroupoids.homFunctor R.fst.hom).obj r)
-    exact ⟨(CatFiberedInGroupoids.homFunctor R.fst.hom).obj r,
-      ⟨(CatFiberedInGroupoids.homFunctor Q.snd.hom).preimageIso
-        ((CatFiberedInGroupoids.homFunctor R.snd.hom).mapIso
-          ((CatFiberedInGroupoids.homFunctor R.fst.hom).preimageIso (eqToIso hfr)) ≪≫ er ≪≫
-          (CatFiberedInGroupoids.homFunctor Q.snd.hom).mapIso ey)⟩⟩
-  have hu : (CatFiberedInGroupoids.homFunctor u.hom).IsEquivalence := Functor.IsEquivalence.mk
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor R.fst.hom).obj r)
+    exact ⟨(CategoryTheory.CatFiberedInGroupoids.homFunctor R.fst.hom).obj r,
+      ⟨(CategoryTheory.CatFiberedInGroupoids.homFunctor Q.snd.hom).preimageIso
+        ((CategoryTheory.CatFiberedInGroupoids.homFunctor R.snd.hom).mapIso
+          ((CategoryTheory.CatFiberedInGroupoids.homFunctor R.fst.hom).preimageIso (eqToIso hfr)) ≪≫ er ≪≫
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor Q.snd.hom).mapIso ey)⟩⟩
+  have hu : (CategoryTheory.CatFiberedInGroupoids.homFunctor u.hom).IsEquivalence := Functor.IsEquivalence.mk
   exact ⟨Y', hY', q', V, hV, 𝒳', f', b, hq', hb, hbsurj, hf'sep, hf'ft, hY'qc, hY'qs, hVqc,
     isGerbeOver_of_isEquivalence_comp B S hS u Q.fst (g₁' ≫ Φ) hu (eqToIso hufst) hgerbe,
     hdense, ⟨eb⟩⟩
@@ -370,3 +372,4 @@ theorem exists_gerbe_claim_of_isNoetherian_of_isReducedStack
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

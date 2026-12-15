@@ -41,15 +41,17 @@ is always passed explicitly, since otherwise it must be solved from the module c
 * [Stacks Project, Tag 03I5](https://stacks.math.columbia.edu/tag/03I5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (W S : Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (W S : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
   (h : B.obj hW ⟶ B.obj hS)
 
 /-- The lower-shriek extension, as a functor from algebraic spaces over `W` to algebraic spaces
@@ -57,7 +59,7 @@ over `S`. -/
 def relocalizeSpacesFunctorSE : AlgebraicSpaces B W hW ⥤ AlgebraicSpaces B S hS where
   obj := relocalizeSpaceSE B W S hW hS h
   map := relocalizeHomSE B W S hW hS h
-  map_id X := ObjectProperty.hom_ext _ ((OverShriek.relocalizePresheafFunctor h).map_id X.obj)
+  map_id X := ObjectProperty.hom_ext _ ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map_id X.obj)
   map_comp _ _ := rfl
 
 /-- The lower-shriek extension on the algebraic spaces over `X`: `Z ⟶ X` goes to
@@ -121,12 +123,12 @@ theorem relocalizeHomEquiv_conjHom {Z Z' : Over X} (m : Z' ⟶ Z)
     (F G : Modules.{u, u} B W hW X.obj X.property)
     (a : (modulePullback B W hW Z.hom).obj F ⟶ (modulePullback B W hW Z.hom).obj G) :
     relocalizeHomEquiv B W S hW hS h Z' hZ' F G
-        (Functor.conjHom (modulePullbackTriangle B W hW (Over.w m)) a) =
-      Functor.conjHom (modulePullbackTriangle B S hS hΛ)
+        (CategoryTheory.Functor.conjHom (modulePullbackTriangle B W hW (Over.w m)) a) =
+      CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS hΛ)
         (relocalizeHomEquiv B W S hW hS h Z hZ F G a) := by
   rw [relocalizeHomEquiv_apply, relocalizeHomEquiv_apply,
     relocalizeModulePullbackIso_triangle B W S hW hS h m.left Z.hom hm hZ (Over.w m) hZ' hΛ]
-  simp only [Functor.conjHom, Iso.trans_hom, Iso.trans_inv, NatTrans.comp_app,
+  simp only [CategoryTheory.Functor.conjHom, Iso.trans_hom, Iso.trans_inv, NatTrans.comp_app,
     Functor.isoWhiskerRight_hom, Functor.isoWhiskerRight_inv, Functor.isoWhiskerLeft_hom,
     Functor.isoWhiskerLeft_inv, Functor.whiskerRight_app, Functor.whiskerLeft_app, Iso.symm_hom,
     Iso.symm_inv, Functor.map_comp, Category.assoc, Functor.comp_obj]
@@ -164,7 +166,7 @@ theorem relocalizeHomEquiv_conjHom {Z Z' : Over X} (m : Z' ⟶ Z)
 theorem moduleHomOver_map_op {Y : AlgebraicSpaces B S hS} {Z Z' : Over Y} (m : Z' ⟶ Z)
     (hc : ModulePushforwardCoherence B S hS) (F G : Modules.{u, u} B S hS Y.obj Y.property) :
     (moduleHomOver hc F G).map m.op =
-      ↾(Functor.conjHom (M := F) (N := G) (modulePullbackTriangle B S hS (Over.w m))) :=
+      ↾(CategoryTheory.Functor.conjHom (M := F) (N := G) (modulePullbackTriangle B S hS (Over.w m))) :=
   rfl
 
 /-- `AlgebraicGeometry.Space.relocalizeHomEquiv` between the values of the relative Hom
@@ -203,7 +205,7 @@ theorem moduleHomOver_map_relocalizeOver {Z Z' : Over X} (m : Z' ⟶ Z)
         ((relocalizeModulesEquivalenceSE B W S hW hS h X.property
           (relocalizeSpaceSE B W S hW hS h X).property).functor.obj G)).map
         ((relocalizeOver B W S hW hS h X).map m).op =
-      ↾(Functor.conjHom
+      ↾(CategoryTheory.Functor.conjHom
         (M := ((relocalizeModulesEquivalenceSE B W S hW hS h X.property
           (relocalizeSpaceSE B W S hW hS h X).property).functor.obj F))
         (N := ((relocalizeModulesEquivalenceSE B W S hW hS h X.property
@@ -259,3 +261,4 @@ def relocalizeModuleHomOverIso {C : Type*} [Category* C] (P : C ⥤ Over X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

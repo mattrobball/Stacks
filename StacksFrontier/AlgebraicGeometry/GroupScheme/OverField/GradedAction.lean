@@ -44,9 +44,10 @@ The module structure on the spectrum is transported from the opposite category o
 * [Stacks Project, Tag 0EKJ](https://stacks.math.columbia.edu/tag/0EKJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v
 
@@ -215,3 +216,4 @@ noncomputable def gradedGmAction {A : Type u} [CommRing A] {σ : Type v}
 end AlgebraicGeometry
 
 end
+end Stacks

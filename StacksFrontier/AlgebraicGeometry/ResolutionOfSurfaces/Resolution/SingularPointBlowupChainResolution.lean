@@ -36,23 +36,25 @@ their outputs as resolutions by normalized blowups.
 * [Stacks Project, Tag 0BGM](https://stacks.math.columbia.edu/tag/0BGM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A Nagata scheme is locally Noetherian. -/
-private theorem isLocallyNoetherian_of_isNagataScheme {Y : Scheme.{u}} (h : IsNagataScheme Y) :
-    IsLocallyNoetherian Y :=
+private theorem isLocallyNoetherian_of_isNagataScheme {Y : AlgebraicGeometry.Scheme.{u}} (h : IsNagataScheme Y) :
+    AlgebraicGeometry.IsLocallyNoetherian Y :=
   ((isNagataScheme_iff_isLocallyNoetherian_and_isUniversallyJapaneseScheme Y).mp h).1
 
 /-- A chain of blowups at singular closed points whose stages satisfy `P` is a chain for any
 property implied by `P`. -/
-theorem SingularPointBlowupChain.mono {P Q : Scheme.{u} → Prop} (hPQ : ∀ W, P W → Q W)
-    {X Y : Scheme.{u}} {f : Y ⟶ X} (h : SingularPointBlowupChain P X Y f) :
+theorem SingularPointBlowupChain.mono {P Q : AlgebraicGeometry.Scheme.{u} → Prop} (hPQ : ∀ W, P W → Q W)
+    {X Y : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X} (h : SingularPointBlowupChain P X Y f) :
     SingularPointBlowupChain Q X Y f := by
   induction h with
   | refl hX => exact .refl (hPQ _ hX)
@@ -61,20 +63,20 @@ theorem SingularPointBlowupChain.mono {P Q : Scheme.{u} → Prop} (hPQ : ∀ W, 
 /-- **A chain of blowups at singular closed points with normal stages is a sequence of
 normalized blowups**, up to an isomorphism of the total space over the base, and its stages are
 locally Noetherian when the base is. -/
-theorem exists_normalizedBlowUpSeq_of_singularPointBlowupChain {P : Scheme.{u} → Prop}
-    (hP : ∀ W, P W → IsNormal W) {Y : Scheme.{u}} [IsLocallyNoetherian Y] {Z : Scheme.{u}}
+theorem exists_normalizedBlowUpSeq_of_singularPointBlowupChain {P : AlgebraicGeometry.Scheme.{u} → Prop}
+    (hP : ∀ W, P W → IsNormal W) {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian Y] {Z : AlgebraicGeometry.Scheme.{u}}
     {f : Z ⟶ Y} (h : SingularPointBlowupChain P Y Z f) :
-    IsLocallyNoetherian Z ∧ ∃ (X : Scheme.{u}) (g : X ⟶ Y) (e : Z ≅ X),
+    AlgebraicGeometry.IsLocallyNoetherian Z ∧ ∃ (X : AlgebraicGeometry.Scheme.{u}) (g : X ⟶ Y) (e : Z ≅ X),
       NormalizedBlowUpSeq Y X g ∧ e.hom ≫ g = f := by
   induction h with
   | refl _ => exact ⟨inferInstance, Y, 𝟙 Y, Iso.refl Y, .refl, by simp⟩
   | @step W h hh w hw hsing hPb ih =>
     obtain ⟨hWln, X', g', e, hseq, he⟩ := ih
     have := hWln
-    set M := Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)
-    have : IsLocallyNoetherian (blowUp M) := LocallyOfFiniteType.isLocallyNoetherian
+    set M := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)
+    have : AlgebraicGeometry.IsLocallyNoetherian (blowUp M) := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian
       (blowUpToBase M)
-    have : IsLocallyNoetherian X' := isLocallyNoetherian_of_isOpenImmersion e.inv
+    have : AlgebraicGeometry.IsLocallyNoetherian X' := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion e.inv
     have : IsNormal (blowUp M) := hP _ hPb
     have hW := SemistableReduction.finite_irreducibleComponents_of_locallyNoetherian W
     have hX' := SemistableReduction.finite_irreducibleComponents_of_locallyNoetherian X'
@@ -98,22 +100,22 @@ theorem exists_normalizedBlowUpSeq_of_singularPointBlowupChain {P : Scheme.{u} �
 
 /-- **A chain of blowups at singular closed points with normal stages, ending in a regular
 scheme, is a resolution by normalized blowups** of a normal Nagata base. -/
-theorem hasResolutionByNormalizedBlowUps_of_singularPointBlowupChain {P : Scheme.{u} → Prop}
-    (hP : ∀ W, P W → IsNormal W) {Y : Scheme.{u}} [IsNormal Y] (hNagata : IsNagataScheme Y)
-    {Z : Scheme.{u}} {f : Z ⟶ Y} (h : SingularPointBlowupChain P Y Z f) (hreg : IsRegular Z) :
+theorem hasResolutionByNormalizedBlowUps_of_singularPointBlowupChain {P : AlgebraicGeometry.Scheme.{u} → Prop}
+    (hP : ∀ W, P W → IsNormal W) {Y : AlgebraicGeometry.Scheme.{u}} [IsNormal Y] (hNagata : IsNagataScheme Y)
+    {Z : AlgebraicGeometry.Scheme.{u}} {f : Z ⟶ Y} (h : SingularPointBlowupChain P Y Z f) (hreg : IsRegular Z) :
     HasResolutionByNormalizedBlowUps Y := by
   have := isLocallyNoetherian_of_isNagataScheme hNagata
   obtain ⟨hZln, X, g, e, hseq, -⟩ := exists_normalizedBlowUpSeq_of_singularPointBlowupChain hP h
   have := hZln
-  have : IsLocallyNoetherian X := isLocallyNoetherian_of_isOpenImmersion e.inv
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion e.inv
   exact hasResolutionByNormalizedBlowUps_of_normalizedBlowUpSeq hNagata hseq
     (isRegular_of_iso e.symm hreg)
 
 /-- **The composite morphism of a chain of blowups at singular closed points with normal stages
 is a modification**, over a normal Nagata integral base of dimension two. -/
-theorem isModification_of_singularPointBlowupChain {P : Scheme.{u} → Prop}
-    (hP : ∀ W, P W → IsNormal W) {Y : Scheme.{u}} [IsNormal Y] [IsIntegral Y]
-    (hNagata : IsNagataScheme Y) (hdim : topologicalKrullDim Y = 2) {Z : Scheme.{u}}
+theorem isModification_of_singularPointBlowupChain {P : AlgebraicGeometry.Scheme.{u} → Prop}
+    (hP : ∀ W, P W → IsNormal W) {Y : AlgebraicGeometry.Scheme.{u}} [IsNormal Y] [AlgebraicGeometry.IsIntegral Y]
+    (hNagata : IsNagataScheme Y) (hdim : topologicalKrullDim Y = 2) {Z : AlgebraicGeometry.Scheme.{u}}
     {f : Z ⟶ Y} (h : SingularPointBlowupChain P Y Z f) : IsModification f := by
   have := isLocallyNoetherian_of_isNagataScheme hNagata
   have hY := SemistableReduction.finite_irreducibleComponents_of_locallyNoetherian Y
@@ -123,11 +125,12 @@ theorem isModification_of_singularPointBlowupChain {P : Scheme.{u} → Prop}
   have hk := isModification_of_normalizedBlowUpChain hdim hchain
   have hf : f = (e ≪≫ e').hom ≫ k := by rw [Iso.trans_hom, Category.assoc, he', he]
   rw [hf]
-  have : IsProper k := hk.isProper
-  have : IsIntegral W := hk.source_isIntegral
+  have : AlgebraicGeometry.IsProper k := hk.isProper
+  have : AlgebraicGeometry.IsIntegral W := hk.source_isIntegral
   exact ⟨(isBirational_of_iso (e ≪≫ e')).comp hk.isBirational, inferInstance,
-    IsIntegral.of_isIso (e ≪≫ e').inv⟩
+    AlgebraicGeometry.IsIntegral.of_isIso (e ≪≫ e').inv⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

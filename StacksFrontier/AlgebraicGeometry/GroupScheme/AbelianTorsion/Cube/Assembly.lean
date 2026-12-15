@@ -29,7 +29,7 @@ holds for `L`.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory
   CartesianMonoidalCategory TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules (schemeTensor picardClass pullbackPicardClass)
 open scoped CategoryTheory.MonObj
 
@@ -39,25 +39,25 @@ namespace Stacks.Groupoids
 
 variable {k : Type u} [Field k] {A : Over (Spec (.of k))} [GrpObj A]
   (L : SheafOfModules.{u} (structureSheafRing A.left.toRingedSpace))
-  (hL : Stacks.SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatIsSheaf L)
+  (hL : Stacks.SheafOfModules.IsInvertible A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L)
 
 section
 
 variable (N₁₂ N₁₃ N₂₃ : SheafOfModules.{u} (structureSheafRing (cubeObj A).left.toRingedSpace))
     (h₁₂ : Stacks.SheafOfModules.IsInvertible (cubeObj A).left.presheaf
-      (cubeObj A).left.ringCatIsSheaf N₁₂)
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left) N₁₂)
     (h₁₃ : Stacks.SheafOfModules.IsInvertible (cubeObj A).left.presheaf
-      (cubeObj A).left.ringCatIsSheaf N₁₃)
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left) N₁₃)
     (h₂₃ : Stacks.SheafOfModules.IsInvertible (cubeObj A).left.presheaf
-      (cubeObj A).left.ringCatIsSheaf N₂₃)
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left) N₂₃)
     (t₁₂ : Stacks.SheafOfModules.IsTrivial (cubeObj A).left.presheaf
-      (cubeObj A).left.ringCatIsSheaf (schemeTensor (cubeObj A).left
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left) (schemeTensor (cubeObj A).left
         (pullbackOver (cubeProj₁ A * cubeProj₂ A) L) N₁₂))
     (t₁₃ : Stacks.SheafOfModules.IsTrivial (cubeObj A).left.presheaf
-      (cubeObj A).left.ringCatIsSheaf (schemeTensor (cubeObj A).left
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left) (schemeTensor (cubeObj A).left
         (pullbackOver (cubeProj₁ A * cubeProj₃ A) L) N₁₃))
     (t₂₃ : Stacks.SheafOfModules.IsTrivial (cubeObj A).left.presheaf
-      (cubeObj A).left.ringCatIsSheaf (schemeTensor (cubeObj A).left
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left) (schemeTensor (cubeObj A).left
         (pullbackOver (cubeProj₂ A * cubeProj₃ A) L) N₂₃))
 
 include h₁₂ h₁₃ h₂₃ t₁₂ t₁₃ t₂₃
@@ -65,8 +65,8 @@ include h₁₂ h₁₃ h₂₃ t₁₂ t₁₃ t₂₃
 /-- **The cube class vanishes over an open of triviality.** If the cube module of `L` is trivial
 over `W × U` and `t : Y ⟶ A` factors through `U`, then `D_L(f, g, t) = 0` for all `f, g`. -/
 theorem cubeClass_eq_zero_of_isTrivial_pullback_fst (U : A.left.Opens)
-    (hU : Stacks.SheafOfModules.IsTrivial (pullback (cubeProj₃ A).left U.ι).presheaf
-      (pullback (cubeProj₃ A).left U.ι).ringCatIsSheaf
+    (hU : Stacks.SheafOfModules.IsTrivial (Limits.pullback (cubeProj₃ A).left U.ι).presheaf
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (Limits.pullback (cubeProj₃ A).left U.ι))
       ((modulePullback (pullback.fst (cubeProj₃ A).left U.ι).toLRSHom.toShHom).obj
         (cubeModule A L N₁₂ N₁₃ N₂₃)))
     {Y : Over (Spec (.of k))} (f g t : Y ⟶ A) (q : Y.left ⟶ U.toScheme)
@@ -78,7 +78,7 @@ theorem cubeClass_eq_zero_of_isTrivial_pullback_fst (U : A.left.Opens)
   rw [← hφ]
   have hw : (lift (lift f g) t).left ≫ (cubeProj₃ A).left = q ≫ U.ι := by
     rw [hq, ← Over.comp_left, lift_lift_cubeProj₃]
-  let m : Y.left ⟶ pullback (cubeProj₃ A).left U.ι :=
+  let m : Y.left ⟶ Limits.pullback (cubeProj₃ A).left U.ι :=
     pullback.lift (lift (lift f g) t).left q hw
   have hm : (lift (lift f g) t).left = m ≫ pullback.fst (cubeProj₃ A).left U.ι :=
     (pullback.lift_fst _ _ _).symm
@@ -92,8 +92,8 @@ theorem cubeClass_eq_zero_of_isTrivial_pullback_fst (U : A.left.Opens)
 
 /-- **The cube class vanishes at the `k`-points of an open of triviality.** -/
 theorem isCubeTrivialAt_of_mem (U : A.left.Opens)
-    (hU : Stacks.SheafOfModules.IsTrivial (pullback (cubeProj₃ A).left U.ι).presheaf
-      (pullback (cubeProj₃ A).left U.ι).ringCatIsSheaf
+    (hU : Stacks.SheafOfModules.IsTrivial (Limits.pullback (cubeProj₃ A).left U.ι).presheaf
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (Limits.pullback (cubeProj₃ A).left U.ι))
       ((modulePullback (pullback.fst (cubeProj₃ A).left U.ι).toLRSHom.toShHom).obj
         (cubeModule A L N₁₂ N₁₃ N₂₃)))
     (b : 𝟙_ (Over (Spec (.of k))) ⟶ A) (hb : b.left (IsLocalRing.closedPoint k) ∈ U) :
@@ -116,16 +116,16 @@ trivial over `A × A × U` for an open neighbourhood `U` of the unit of the thir
 abbrev OpenAtUnitStatement (A : Over (Spec (.of k))) [GrpObj A] : Prop :=
   ∀ (N : SheafOfModules.{u} (structureSheafRing (cubeObj A).left.toRingedSpace)),
     Stacks.SheafOfModules.IsInvertible (cubeObj A).left.presheaf
-        (cubeObj A).left.ringCatIsSheaf N →
-      Stacks.SheafOfModules.IsTrivial (A ⊗ A).left.presheaf (A ⊗ A).left.ringCatIsSheaf
+        (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left) N →
+      Stacks.SheafOfModules.IsTrivial (A ⊗ A).left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf (A ⊗ A).left)
         (pullbackOver (cubeFace₁ A) N) →
-      Stacks.SheafOfModules.IsTrivial (A ⊗ A).left.presheaf (A ⊗ A).left.ringCatIsSheaf
+      Stacks.SheafOfModules.IsTrivial (A ⊗ A).left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf (A ⊗ A).left)
         (pullbackOver (cubeFace₂ A) N) →
-      Stacks.SheafOfModules.IsTrivial (A ⊗ A).left.presheaf (A ⊗ A).left.ringCatIsSheaf
+      Stacks.SheafOfModules.IsTrivial (A ⊗ A).left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf (A ⊗ A).left)
         (pullbackOver (cubeFace₃ A) N) →
       ∃ U : A.left.Opens, η[A].left (IsLocalRing.closedPoint k) ∈ U ∧
-        Stacks.SheafOfModules.IsTrivial (pullback (cubeProj₃ A).left U.ι).presheaf
-          (pullback (cubeProj₃ A).left U.ι).ringCatIsSheaf
+        Stacks.SheafOfModules.IsTrivial (Limits.pullback (cubeProj₃ A).left U.ι).presheaf
+          (AlgebraicGeometry.Scheme.ringCatIsSheaf (Limits.pullback (cubeProj₃ A).left U.ι))
           ((modulePullback (pullback.fst (cubeProj₃ A).left U.ι).toLRSHom.toShHom).obj N)
 
 include hL in
@@ -134,23 +134,23 @@ open neighbourhood `U` of the unit of the third factor. -/
 theorem exists_isTrivial_cubeModule_of_openAtUnit (hopen : OpenAtUnitStatement A)
     (N₁₂ N₁₃ N₂₃ : SheafOfModules.{u} (structureSheafRing (cubeObj A).left.toRingedSpace))
     (h₁₂ : Stacks.SheafOfModules.IsInvertible (cubeObj A).left.presheaf
-      (cubeObj A).left.ringCatIsSheaf N₁₂)
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left) N₁₂)
     (h₁₃ : Stacks.SheafOfModules.IsInvertible (cubeObj A).left.presheaf
-      (cubeObj A).left.ringCatIsSheaf N₁₃)
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left) N₁₃)
     (h₂₃ : Stacks.SheafOfModules.IsInvertible (cubeObj A).left.presheaf
-      (cubeObj A).left.ringCatIsSheaf N₂₃)
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left) N₂₃)
     (t₁₂ : Stacks.SheafOfModules.IsTrivial (cubeObj A).left.presheaf
-      (cubeObj A).left.ringCatIsSheaf (schemeTensor (cubeObj A).left
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left) (schemeTensor (cubeObj A).left
         (pullbackOver (cubeProj₁ A * cubeProj₂ A) L) N₁₂))
     (t₁₃ : Stacks.SheafOfModules.IsTrivial (cubeObj A).left.presheaf
-      (cubeObj A).left.ringCatIsSheaf (schemeTensor (cubeObj A).left
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left) (schemeTensor (cubeObj A).left
         (pullbackOver (cubeProj₁ A * cubeProj₃ A) L) N₁₃))
     (t₂₃ : Stacks.SheafOfModules.IsTrivial (cubeObj A).left.presheaf
-      (cubeObj A).left.ringCatIsSheaf (schemeTensor (cubeObj A).left
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left) (schemeTensor (cubeObj A).left
         (pullbackOver (cubeProj₂ A * cubeProj₃ A) L) N₂₃)) :
     ∃ U : A.left.Opens, η[A].left (IsLocalRing.closedPoint k) ∈ U ∧
-      Stacks.SheafOfModules.IsTrivial (pullback (cubeProj₃ A).left U.ι).presheaf
-        (pullback (cubeProj₃ A).left U.ι).ringCatIsSheaf
+      Stacks.SheafOfModules.IsTrivial (Limits.pullback (cubeProj₃ A).left U.ι).presheaf
+        (AlgebraicGeometry.Scheme.ringCatIsSheaf (Limits.pullback (cubeProj₃ A).left U.ι))
         ((modulePullback (pullback.fst (cubeProj₃ A).left U.ι).toLRSHom.toShHom).obj
           (cubeModule A L N₁₂ N₁₃ N₂₃)) :=
   hopen _ (isInvertible_cubeModule A L hL N₁₂ N₁₃ N₂₃ h₁₂ h₁₃ h₂₃)
@@ -161,22 +161,22 @@ theorem exists_isTrivial_cubeModule_of_openAtUnit (hopen : OpenAtUnitStatement A
 /-- Every invertible `L` has invertible modules `N` making the three pairwise tensors trivial. -/
 private theorem exists_cube_data
     (M : SheafOfModules.{u} (structureSheafRing A.left.toRingedSpace))
-    (hM : Stacks.SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatIsSheaf M) :
+    (hM : Stacks.SheafOfModules.IsInvertible A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) M) :
     ∃ N₁₂ N₁₃ N₂₃ : SheafOfModules.{u} (structureSheafRing (cubeObj A).left.toRingedSpace),
       Stacks.SheafOfModules.IsInvertible (cubeObj A).left.presheaf
-        (cubeObj A).left.ringCatIsSheaf N₁₂ ∧
+        (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left) N₁₂ ∧
       Stacks.SheafOfModules.IsInvertible (cubeObj A).left.presheaf
-        (cubeObj A).left.ringCatIsSheaf N₁₃ ∧
+        (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left) N₁₃ ∧
       Stacks.SheafOfModules.IsInvertible (cubeObj A).left.presheaf
-        (cubeObj A).left.ringCatIsSheaf N₂₃ ∧
+        (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left) N₂₃ ∧
       Stacks.SheafOfModules.IsTrivial (cubeObj A).left.presheaf
-        (cubeObj A).left.ringCatIsSheaf (schemeTensor (cubeObj A).left
+        (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left) (schemeTensor (cubeObj A).left
           (pullbackOver (cubeProj₁ A * cubeProj₂ A) M) N₁₂) ∧
       Stacks.SheafOfModules.IsTrivial (cubeObj A).left.presheaf
-        (cubeObj A).left.ringCatIsSheaf (schemeTensor (cubeObj A).left
+        (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left) (schemeTensor (cubeObj A).left
           (pullbackOver (cubeProj₁ A * cubeProj₃ A) M) N₁₃) ∧
       Stacks.SheafOfModules.IsTrivial (cubeObj A).left.presheaf
-        (cubeObj A).left.ringCatIsSheaf (schemeTensor (cubeObj A).left
+        (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left) (schemeTensor (cubeObj A).left
           (pullbackOver (cubeProj₂ A * cubeProj₃ A) M) N₂₃) := by
   obtain ⟨N₁₂, h₁₂, t₁₂⟩ := Stacks.SheafOfModules.exists_invertible_isTrivial_tensorSheaf
     (pullbackOver (cubeProj₁ A * cubeProj₂ A) M)
@@ -210,33 +210,33 @@ theorem isTrivial_cubeModule_of_openAtUnit [AlgebraicGeometry.IsAbelianVariety k
     (hopen : OpenAtUnitStatement A)
     (N₁₂ N₁₃ N₂₃ : SheafOfModules.{u} (structureSheafRing (cubeObj A).left.toRingedSpace))
     (h₁₂ : Stacks.SheafOfModules.IsInvertible (cubeObj A).left.presheaf
-      (cubeObj A).left.ringCatIsSheaf N₁₂)
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left) N₁₂)
     (h₁₃ : Stacks.SheafOfModules.IsInvertible (cubeObj A).left.presheaf
-      (cubeObj A).left.ringCatIsSheaf N₁₃)
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left) N₁₃)
     (h₂₃ : Stacks.SheafOfModules.IsInvertible (cubeObj A).left.presheaf
-      (cubeObj A).left.ringCatIsSheaf N₂₃)
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left) N₂₃)
     (t₁₂ : Stacks.SheafOfModules.IsTrivial (cubeObj A).left.presheaf
-      (cubeObj A).left.ringCatIsSheaf (schemeTensor (cubeObj A).left
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left) (schemeTensor (cubeObj A).left
         (pullbackOver (cubeProj₁ A * cubeProj₂ A) L) N₁₂))
     (t₁₃ : Stacks.SheafOfModules.IsTrivial (cubeObj A).left.presheaf
-      (cubeObj A).left.ringCatIsSheaf (schemeTensor (cubeObj A).left
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left) (schemeTensor (cubeObj A).left
         (pullbackOver (cubeProj₁ A * cubeProj₃ A) L) N₁₃))
     (t₂₃ : Stacks.SheafOfModules.IsTrivial (cubeObj A).left.presheaf
-      (cubeObj A).left.ringCatIsSheaf (schemeTensor (cubeObj A).left
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left) (schemeTensor (cubeObj A).left
         (pullbackOver (cubeProj₂ A * cubeProj₃ A) L) N₂₃)) :
-    Stacks.SheafOfModules.IsTrivial (cubeObj A).left.presheaf (cubeObj A).left.ringCatIsSheaf
+    Stacks.SheafOfModules.IsTrivial (cubeObj A).left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf (cubeObj A).left)
       (cubeModule A L N₁₂ N₁₃ N₂₃) := by
   let : IsCommMonObj A := isCommMonObj_of_isProper_of_geometricallyIntegral A
   have hN := isInvertible_cubeModule A L hL N₁₂ N₁₃ N₂₃ h₁₂ h₁₃ h₂₃
   have hnear : ∀ a : 𝟙_ (Over (Spec (.of k))) ⟶ A, ∃ V : A.left.Opens,
       a.left (IsLocalRing.closedPoint k) ∈ V ∧
-      Stacks.SheafOfModules.IsTrivial (pullback (cubeProj₃ A).left V.ι).presheaf
-        (pullback (cubeProj₃ A).left V.ι).ringCatIsSheaf
+      Stacks.SheafOfModules.IsTrivial (Limits.pullback (cubeProj₃ A).left V.ι).presheaf
+        (AlgebraicGeometry.Scheme.ringCatIsSheaf (Limits.pullback (cubeProj₃ A).left V.ι))
         ((modulePullback (pullback.fst (cubeProj₃ A).left V.ι).toLRSHom.toShHom).obj
           (cubeModule A L N₁₂ N₁₃ N₂₃)) := by
     intro a
     let L' := pullbackOver (translate a) L
-    have hL' : Stacks.SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatIsSheaf L' :=
+    have hL' : Stacks.SheafOfModules.IsInvertible A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left) L' :=
       isInvertible_pullbackOver (translate a) L hL
     obtain ⟨N'₁₂, N'₁₃, N'₂₃, h'₁₂, h'₁₃, h'₂₃, t'₁₂, t'₁₃,
         t'₂₃⟩ := exists_cube_data L' hL'
@@ -277,7 +277,7 @@ theorem isTrivial_cubeModule_of_openAtUnit [AlgebraicGeometry.IsAbelianVariety k
   let δ : A ⟶ cubeObj A := lift (lift 1 1) (𝟙 A)
   have hδ : δ.left ≫ (cubeProj₃ A).left = 𝟙 _ := by
     rw [← Over.comp_left, lift_lift_cubeProj₃, Over.id_left]
-  have hδL : Stacks.SheafOfModules.IsTrivial A.left.presheaf A.left.ringCatIsSheaf
+  have hδL : Stacks.SheafOfModules.IsTrivial A.left.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf A.left)
       ((modulePullback δ.left.toLRSHom.toShHom).obj (cubeModule A L N₁₂ N₁₃ N₂₃)) := by
     rw [← Stacks.SheafOfModules.pullbackPicardClass_eq_zero_iff δ.left _ hN,
       pullbackPicardClass_cubeModule_eq_cubeClass L hL N₁₂ N₁₃ N₂₃ h₁₂ h₁₃ h₂₃

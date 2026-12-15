@@ -99,17 +99,19 @@ a scheme is terminal exactly when it is isomorphic to the spectrum of the intege
 * [Stacks Project, Tag 0AIF](https://stacks.math.columbia.edu/tag/0AIF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Over a terminal base the big fppf site of `S` is a full subcategory of schemes.** Its
 objects are schemes with a morphism to `S` and its morphisms are morphisms of schemes
@@ -129,7 +131,7 @@ namespace FormalSpace
 
 attribute [local instance] sheaf_hasColimits
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Restriction of a presheaf on schemes to the big fppf site -/
 
@@ -141,15 +143,15 @@ lifted to `Type (u + 1)`.
 of points of a formal scheme with this functor; it is given a name of its own because what is
 needed below is that it preserves colimits, which is a statement about it and not about the
 functor of points. -/
-noncomputable def schemePresheafFppfRestriction (B : BigFppfSite.{u}) (S : Scheme.{u})
+noncomputable def schemePresheafFppfRestriction (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
-    ((Scheme.{u})ᵒᵖ ⥤ Type u) ⥤ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)) :=
+    ((AlgebraicGeometry.Scheme.{u})ᵒᵖ ⥤ Type u) ⥤ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)) :=
   (Functor.whiskeringLeft _ _ _).obj (BigFppfOver.toScheme B S hS).op ⋙
     (Functor.whiskeringRight _ _ _).obj uliftFunctor.{u + 1, u}
 
 /-- The functor of points of a formal scheme on the big fppf site of `S` is the restriction of
 its functor of points on all schemes. -/
-theorem formalSchemeFppfPresheafFunctor_eq (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem formalSchemeFppfPresheafFunctor_eq (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     formalSchemeFppfPresheafFunctor B S hS =
       formalSchemePointsFunctor ⋙ schemePresheafFppfRestriction B S hS :=
@@ -158,7 +160,7 @@ theorem formalSchemeFppfPresheafFunctor_eq (B : BigFppfSite.{u}) (S : Scheme.{u}
 /-- The restriction of the functor of points of a formal scheme is its functor of points on the
 big fppf site of `S`. -/
 theorem schemePresheafFppfRestriction_obj_formalSchemePoints (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (X : FormalScheme.{u}) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : FormalScheme.{u}) :
     (schemePresheafFppfRestriction B S hS).obj (formalSchemePoints X) =
       formalSchemeFppfPresheaf B S hS X :=
   rfl
@@ -194,7 +196,7 @@ theorem QuotientSystem.idealOfDefinitionSiteDiagram_comp_toScheme (D : QuotientS
 /-- Over a terminal base the big fppf site of `S` is a full subcategory of formal schemes à la
 EGA: a morphism of formal schemes between two schemes of the site is a morphism of schemes by
 Stacks 0AI0, and over a terminal base it is a morphism of the site. -/
-noncomputable def fullyFaithfulToFormalScheme (B : BigFppfSite.{u}) (S : Scheme.{u})
+noncomputable def fullyFaithfulToFormalScheme (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (hterm : IsTerminal S) :
     (BigFppfOver.toScheme B S hS ⋙ schemeToFormalScheme).FullyFaithful :=
   (BigFppfOver.fullyFaithfulToScheme B S hS hterm).comp
@@ -220,7 +222,7 @@ noncomputable def quotientPointsFppfPresheafDiagramIso (hterm : IsTerminal S)
         (K ⋙ yoneda ⋙ (Functor.whiskeringLeft (BigFppfOver B S hS)ᵒᵖ (FormalScheme.{u})ᵒᵖ
           (Type u)).obj K.op) :=
     Functor.isoWhiskerLeft D.idealOfDefinitionSiteDiagram
-      (fullyFaithfulToFormalScheme B S hS hterm).yonedaRestrictionIso.symm
+      (CategoryTheory.Functor.FullyFaithful.yonedaRestrictionIso (fullyFaithfulToFormalScheme B S hS hterm)).symm
   Functor.isoWhiskerRight e
     ((Functor.whiskeringRight (BigFppfOver B S hS)ᵒᵖ (Type u) (Type (u + 1))).obj
       uliftFunctor.{u + 1, u})
@@ -241,7 +243,7 @@ theorem quotientPointsFppfPresheafDiagramIso_hom_app_app (hterm : IsTerminal S)
 /-- The comparison map of the colimit formula of Stacks 0AIE, restricted to the big fppf site
 of `S` and with its values lifted: the morphism from the colimit of the functors of points of
 the quotient spectra to the functor of points of `Spf A`, read on the site. -/
-noncomputable def spfQuotientFppfPointsColimitMap (B : BigFppfSite.{u}) (S : Scheme.{u})
+noncomputable def spfQuotientFppfPointsColimitMap (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (hA : TopologicalRing.IsAdmissible A) :
     (schemePresheafFppfRestriction B S hS).obj (colimit (spfQuotientPointsDiagram A)) ⟶
       formalSchemeFppfPresheaf B S hS (spfFormalScheme A hA) :=
@@ -250,7 +252,7 @@ noncomputable def spfQuotientFppfPointsColimitMap (B : BigFppfSite.{u}) (S : Sch
 /-- The comparison map restricted to a quotient stage is the point of `Spf A` determined by the
 quotient point `Spec (A/I) ⟶ Spf A` of Stacks 0AHY. -/
 theorem restriction_map_colimit_ι_comp_spfQuotientFppfPointsColimitMap
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (hA : TopologicalRing.IsAdmissible A) (I : OrderDual (IdealsOfDefinition A)) :
     (schemePresheafFppfRestriction B S hS).map (colimit.ι (spfQuotientPointsDiagram A) I) ≫
         spfQuotientFppfPointsColimitMap B S hS hA =
@@ -269,8 +271,8 @@ theorem isLocallyInjective_spfQuotientFppfPointsColimitMap
       (spfQuotientFppfPointsColimitMap B S hS hA) := by
   let := isLocallyInjective_spfQuotientPointsColimitMap A hA
   let := Presheaf.isLocallyInjective_whisker (BigFppfOver.topology B S hS)
-    Scheme.zariskiTopology.{u} (BigFppfOver.toScheme B S hS) (spfQuotientPointsColimitMap A hA)
-  exact Presheaf.isLocallyInjective_whiskerRight_typeUliftFunctor (BigFppfOver.topology B S hS)
+    AlgebraicGeometry.Scheme.zariskiTopology.{u} (BigFppfOver.toScheme B S hS) (spfQuotientPointsColimitMap A hA)
+  exact CategoryTheory.Presheaf.isLocallyInjective_whiskerRight_typeUliftFunctor (BigFppfOver.topology B S hS)
     (Functor.whiskerLeft (BigFppfOver.toScheme B S hS).op (spfQuotientPointsColimitMap A hA))
 
 /-- **The comparison map is locally surjective on the big fppf site of `S`.** Every point of
@@ -284,8 +286,8 @@ theorem isLocallySurjective_spfQuotientFppfPointsColimitMap
       (spfQuotientFppfPointsColimitMap B S hS hA) := by
   let := isLocallySurjective_spfQuotientPointsColimitMap_of_isAdmissible A hA
   let := Presheaf.isLocallySurjective_whisker (BigFppfOver.topology B S hS)
-    Scheme.zariskiTopology.{u} (BigFppfOver.toScheme B S hS) (spfQuotientPointsColimitMap A hA)
-  exact Presheaf.isLocallySurjective_whiskerRight_typeUliftFunctor (BigFppfOver.topology B S hS)
+    AlgebraicGeometry.Scheme.zariskiTopology.{u} (BigFppfOver.toScheme B S hS) (spfQuotientPointsColimitMap A hA)
+  exact CategoryTheory.Presheaf.isLocallySurjective_whiskerRight_typeUliftFunctor (BigFppfOver.topology B S hS)
     (Functor.whiskerLeft (BigFppfOver.toScheme B S hS).op (spfQuotientPointsColimitMap A hA))
 
 /-! ### The comparison morphism is an isomorphism -/
@@ -467,3 +469,4 @@ end FormalSpace
 end AlgebraicGeometry
 
 end
+end Stacks

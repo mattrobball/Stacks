@@ -29,15 +29,17 @@ of algebraic spaces over `S` whose algebraic spaces are those of `T`.
 * [Stacks Project, Tag 0DBX](https://stacks.math.columbia.edu/tag/0DBX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The étale covering families of algebraic spaces satisfy the site axioms of Stacks 000X**:
 an isomorphism is étale and surjective, and étale coverings are stable under composition and
@@ -49,7 +51,7 @@ theorem isSite_isEtaleCoveringFamily : IsSite (IsEtaleCoveringFamily B S hS) := 
       Set.eq_univ_of_forall fun x ↦ Set.mem_iUnion.mpr
         ⟨PUnit.unit, pointsMap_surjective_of_isIso B S hS f.hom x⟩⟩
   · exact isEtaleCovering_comp B S hS (fun i ↦ (𝒱 i).2.I₀) _ _ _ _ h𝒰
-      (fun i ↦ Covering.isCov_pushforward_eqToHom _ (𝒱 i).2 (h i) (h𝒱 i))
+      (fun i ↦ CategoryTheory.Covering.isCov_pushforward_eqToHom _ (𝒱 i).2 (h i) (h𝒱 i))
   · exact ⟨fun i ↦ AlgebraicSpaces.fiberProduct B S hS g (𝒰.2.f i),
       fun i ↦ ObjectProperty.homMk (pullback.snd g.hom (𝒰.2.f i).hom),
       fun i ↦ ObjectProperty.homMk (pullback.fst g.hom (𝒰.2.f i).hom),
@@ -59,8 +61,9 @@ theorem isSite_isEtaleCoveringFamily : IsSite (IsEtaleCoveringFamily B S hS) := 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- Stacks 000X for the étale covering families of the algebraic spaces of a big fppf site,
 with index sets in the universe used by big étale sites of algebraic spaces. -/
@@ -105,3 +108,4 @@ theorem bigEtaleSpaceSite_fppfSite (T : BigFppfSpaceSite S) :
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

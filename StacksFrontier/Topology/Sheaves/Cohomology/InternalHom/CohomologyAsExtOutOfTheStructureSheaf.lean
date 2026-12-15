@@ -98,7 +98,7 @@ def derivedGlobalSectionsExtEquiv (M : DerivedCategory (StructureSheafModules Rc
     ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} n).obj
         ((derivedModuleGlobalSections (ringedSite Rc)).obj M) : Type u) ≃+
       (derivedStructureSheaf Rc ⟶ M⟦n⟧) :=
-  RingedSite.derivedGlobalSectionsExtEquiv (ringedSite Rc) M n
+  AlgebraicGeometry.RingedSite.derivedGlobalSectionsExtEquiv (ringedSite Rc) M n
 
 /-- **The identification of cohomology with derived Hom out of the structure sheaf is natural in
 `M`.** For a morphism `ψ : M ⟶ M'` of `D(O_X)` the map induced on degree-`n` cohomology of derived
@@ -114,7 +114,7 @@ theorem derivedGlobalSectionsExtEquiv_naturality
           ((derivedModuleGlobalSections (ringedSite Rc)).map ψ) ξ) =
       derivedGlobalSectionsExtEquiv Rc M n ξ ≫
         (CategoryTheory.shiftFunctor (DerivedCategory (StructureSheafModules Rc)) n).map ψ :=
-  RingedSite.derivedGlobalSectionsExtEquiv_naturality (ringedSite Rc) ψ n ξ
+  AlgebraicGeometry.RingedSite.derivedGlobalSectionsExtEquiv_naturality (ringedSite Rc) ψ n ξ
 
 end Stacks.SheafOfModules
 

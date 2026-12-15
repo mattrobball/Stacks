@@ -38,13 +38,15 @@ inverses of its three factors.
   [Tag 09LE](https://stacks.math.columbia.edu/tag/09LE), the functor `Hom(K, -)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable (A : Type u) [Category.{0} A] [Preadditive A] (K : CochainComplex A ℤ)
   [HasDerivedCategory.{w} (ModuleCat.{0} ℤ)]
@@ -129,3 +131,4 @@ theorem homDerivedLiftForgetIso_inv :
 end CochainComplex
 
 end
+end Stacks

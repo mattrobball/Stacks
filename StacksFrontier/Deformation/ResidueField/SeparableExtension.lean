@@ -36,9 +36,10 @@ local `Λ`-algebra with residue field `l`, finite and free over `R`, so of the s
   because `θ` is a simple root of `f`).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing Polynomial
+open _root_.CategoryTheory _root_.IsLocalRing _root_.Polynomial
 
 universe u
 
@@ -551,3 +552,4 @@ end SeparableExtension
 end Deformation
 
 end
+end Stacks

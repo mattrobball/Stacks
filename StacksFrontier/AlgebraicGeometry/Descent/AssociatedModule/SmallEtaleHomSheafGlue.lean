@@ -66,22 +66,24 @@ site, which form a `Type (u + 1)`.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The internal hom on the small étale site -/
 
 /-- **The structure sheaf of the small étale site of `S`, valued in commutative rings.**  An
 object is sent to the ring of global functions on its underlying scheme. -/
 public noncomputable abbrev commStructurePresheaf : (SmallEtale B S hS)ᵒᵖ ⥤ CommRingCat.{u} :=
-  ((inclusion B S hS ⋙ Over.post B.inclusion) ⋙ Over.forget S).op ⋙ Scheme.Γ
+  ((inclusion B S hS ⋙ Over.post B.inclusion) ⋙ Over.forget S).op ⋙ AlgebraicGeometry.Scheme.Γ
 
 /-- Forgetting commutativity returns the structure sheaf of the small étale site on the nose, so
 a module over the one is a module over the other with no comparison map. -/
@@ -132,7 +134,7 @@ public theorem existsUnique_hom_of_isCompatible
     (hα : α.IsCompatible) :
     ∃! φ : F ⟶ G.val,
       ∀ i, (restrFun (commStructurePresheaf B S hS) (X i)).map φ = α i :=
-  _root_.existsUnique_hom_of_isCompatible (commStructurePresheaf B S hS) F G.val hX
+  Stacks.existsUnique_hom_of_isCompatible (commStructurePresheaf B S hS) F G.val hX
     (homPresheaf_isSheaf_forget B S hS F G) hα
 
 /-- **Local isomorphisms glue to an isomorphism of sheaves of modules on `S_étale`.**  This is the
@@ -147,7 +149,7 @@ public theorem exists_iso_of_isCompatible (F G : SheafOfModules.{u} (structureSh
       (fun i => (e i).hom)) :
     ∃ φ : F ≅ G,
       ∀ i, (restrFun (commStructurePresheaf B S hS) (X i)).map φ.hom.val = (e i).hom := by
-  obtain ⟨φ, hφ⟩ := _root_.exists_iso_of_isCompatible (commStructurePresheaf B S hS) F.val
+  obtain ⟨φ, hφ⟩ := Stacks.exists_iso_of_isCompatible (commStructurePresheaf B S hS) F.val
     G.val hX F.isSheaf G.isSheaf e he
   exact ⟨(SheafOfModules.fullyFaithfulForget _).preimageIso φ, hφ⟩
 
@@ -267,3 +269,4 @@ public theorem essImage_associatedModule_of_forall_memberProd
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

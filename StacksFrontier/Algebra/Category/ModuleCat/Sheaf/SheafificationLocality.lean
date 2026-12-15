@@ -41,11 +41,13 @@ is the convenient form at the use site; it is no weaker, since
 * [Stacks Project, Tag 0H6Y](https://stacks.math.columbia.edu/tag/0H6Y)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 universe w w' v u
 
@@ -56,22 +58,23 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J
 invertible on sections over the members of a family of objects covering every object of the
 site, then the induced map of sheafifications is an isomorphism. -/
 theorem isIso_sheafification_map_of_isIso_evaluation
-    {B : ObjectProperty C} (hB : J.HasEnoughObjects B)
+    {B : ObjectProperty C} (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J B))
     {P Q : PresheafOfModules.{w'} R.obj} (f : P ⟶ Q)
-    (hf : ∀ ⦃U : C⦄, B U → IsIso ((evaluation R.obj (op U)).map f)) :
-    IsIso ((sheafification (𝟙 R.obj)).map f) := by
-  let φ := (toPresheaf R.obj).map f
+    (hf : ∀ ⦃U : C⦄, B U → IsIso ((_root_.PresheafOfModules.evaluation R.obj (op U)).map f)) :
+    IsIso ((_root_.PresheafOfModules.sheafification (𝟙 R.obj)).map f) := by
+  let φ := (_root_.PresheafOfModules.toPresheaf R.obj).map f
   have hbij : ∀ ⦃U : C⦄, B U → Function.Bijective (φ.app (op U)) := fun U hU => by
     have := hf hU
-    exact ConcreteCategory.bijective_of_isIso ((evaluation R.obj (op U)).map f)
-  have := Presheaf.isLocallyInjective_of_hasEnoughObjects_injective J φ hB
+    exact ConcreteCategory.bijective_of_isIso ((_root_.PresheafOfModules.evaluation R.obj (op U)).map f)
+  have := CategoryTheory.Presheaf.isLocallyInjective_of_hasEnoughObjects_injective J φ hB
     fun _ hU => (hbij hU).1
-  have := Presheaf.isLocallySurjective_of_hasEnoughObjects_surjective J φ hB
+  have := CategoryTheory.Presheaf.isLocallySurjective_of_hasEnoughObjects_surjective J φ hB
     fun _ hU => (hbij hU).2
-  change ((MorphismProperty.isomorphisms _).inverseImage (sheafification (𝟙 R.obj))) f
-  rw [← inverseImage_W_toPresheaf_eq_inverseImage_isomorphisms]
+  change ((MorphismProperty.isomorphisms _).inverseImage (_root_.PresheafOfModules.sheafification (𝟙 R.obj))) f
+  rw [← _root_.PresheafOfModules.inverseImage_W_toPresheaf_eq_inverseImage_isomorphisms]
   exact J.W_of_isLocallyBijective φ
 
 end PresheafOfModules
 
 end
+end Stacks

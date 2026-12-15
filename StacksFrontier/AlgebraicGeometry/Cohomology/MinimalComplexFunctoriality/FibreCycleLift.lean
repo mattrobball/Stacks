@@ -47,10 +47,11 @@ field `K` need not be the residue field of `p`: minimality is detected over the 
 * [Stacks Project, Tag 0BCD](https://stacks.math.columbia.edu/tag/0BCD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -1185,3 +1186,4 @@ end Main
 end StacksDraft.Perfect.FibreCycleLift
 
 end
+end Stacks

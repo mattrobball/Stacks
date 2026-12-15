@@ -60,32 +60,34 @@ The threshold in clause (3) grows with `n`, as in the source: see the implementa
 * [Stacks Project, Tag 08AS](https://stacks.math.columbia.edu/tag/08AS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 universe u v w
 
 /-! ## The cohomology of an algebraic space -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory.Limits Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory.Limits Stacks.Cohomology.SiteModules
 open scoped IsMulCommutative
 
 attribute [local instance] hasInjectiveResolutions_modules HasDerivedCategory.standard
 
 section Situation
 
-variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (Spec (.of A))}
-  {X : AlgebraicSpaces B (Spec (.of A)) hA}
+variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
+  {X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA}
 
 /-- **Stacks 08AY, clause (1).**  In Situation 08AV, for every `p` there is a `c₁ ≥ 0` such that
 `ker (Hᵖ(X, F) ⟶ Hᵖ(X, F / Iⁿ F)) ⊆ Iⁿ⁻ᶜ¹ Hᵖ(X, F)` for all `n ≥ c₁`. -/
 @[stacks 08AY "clause (1)"]
 theorem exists_ker_cohomologyIdealQuotientProj_le [IsNoetherianRing A]
-    (f : X ⟶ schemeSpace (baseObject A B hA)) (hf : IsProper B (Spec (.of A)) hA f.hom)
-    (F : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property) [IsCoherent B (Spec (.of A)) hA X.obj
+    (f : X ⟶ schemeSpace (baseObject A B hA)) (hf : IsProper B (AlgebraicGeometry.Spec (.of A)) hA f.hom)
+    (F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property) [IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA X.obj
         X.property F]
     (I : Ideal A) (p : ℕ) :
     ∃ c₁ : ℕ, ∀ n : ℕ, c₁ ≤ n →
@@ -100,8 +102,8 @@ theorem exists_ker_cohomologyIdealQuotientProj_le [IsNoetherianRing A]
 for all `k ≥ c₂(n)`. -/
 @[stacks 08AY "clause (3)"]
 theorem exists_range_cohomologyIdealQuotientTr_eq [IsNoetherianRing A]
-    (f : X ⟶ schemeSpace (baseObject A B hA)) (hf : IsProper B (Spec (.of A)) hA f.hom)
-    (F : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property) [hF : IsCoherent B (Spec (.of A)) hA
+    (f : X ⟶ schemeSpace (baseObject A B hA)) (hf : IsProper B (AlgebraicGeometry.Spec (.of A)) hA f.hom)
+    (F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property) [hF : IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA
         X.obj X.property F]
     (I : Ideal A) (p n : ℕ) :
     ∃ c₂ : ℕ, n ≤ c₂ ∧ ∀ (k : ℕ) (h : n ≤ k), c₂ ≤ k →
@@ -115,8 +117,8 @@ theorem exists_range_cohomologyIdealQuotientTr_eq [IsNoetherianRing A]
 `(Hᵖ(X, F / Iⁿ F))ₙ` satisfies the Mittag-Leffler condition. -/
 @[stacks 08AY "clause (2)"]
 theorem isMittagLefflerCategorical_cohomologyIdealQuotientTower [IsNoetherianRing A]
-    (f : X ⟶ schemeSpace (baseObject A B hA)) (hf : IsProper B (Spec (.of A)) hA f.hom)
-    (F : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property) [IsCoherent B (Spec (.of A)) hA X.obj
+    (f : X ⟶ schemeSpace (baseObject A B hA)) (hf : IsProper B (AlgebraicGeometry.Spec (.of A)) hA f.hom)
+    (F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property) [IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA X.obj
         X.property F]
     (I : Ideal A) (p : ℕ) :
     IsMittagLefflerCategorical
@@ -128,3 +130,4 @@ end Situation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

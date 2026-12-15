@@ -60,47 +60,49 @@ morphism to `S` is `Spec` of the inclusion of coefficients followed by
 * [Stacks Project, Tag 05B8](https://stacks.math.columbia.edu/tag/05B8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The inverse image of a module along a morphism of schemes, formed as a morphism of ringed
 spaces, is its inverse image formed in the category of modules on a scheme. -/
-theorem modulePullback_obj_eq_pullback_obj {X Y : Scheme.{u}} (g : X ⟶ Y) (F : Y.Modules) :
+theorem modulePullback_obj_eq_pullback_obj {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (F : Y.Modules) :
     (RingedSpaceModuleAdjunction.modulePullback g.toLRSHom.toShHom).obj F =
-      (Scheme.Modules.pullback g).obj F :=
+      (AlgebraicGeometry.Scheme.Modules.pullback g).obj F :=
   rfl
 
 /-- **Flatness over the base at a point passes to the inverse image along a flat morphism.** For
 `g : W ⟶ X` flat at `w`, a module is flat over `S` at `g w` exactly when its inverse image is flat
 over `S` at `w`. -/
-theorem isFlatOverAt_pullback_iff_of_isFlatAt {W X S : Scheme.{u}} (g : W ⟶ X) (h : X ⟶ S)
+theorem isFlatOverAt_pullback_iff_of_isFlatAt {W X S : AlgebraicGeometry.Scheme.{u}} (g : W ⟶ X) (h : X ⟶ S)
     (G : X.Modules) (w : W) (hg : IsFlatAt g.toLRSHom.toShHom w) :
     IsFlatOverAt h.toLRSHom.toShHom G (g w) ↔
-      IsFlatOverAt (g ≫ h).toLRSHom.toShHom ((Scheme.Modules.pullback g).obj G) w := by
+      IsFlatOverAt (g ≫ h).toLRSHom.toShHom ((AlgebraicGeometry.Scheme.Modules.pullback g).obj G) w := by
   simpa only [modulePullback_obj_eq_pullback_obj] using
     isFlatOverAt_iff_modulePullback_isFlatOverAt g h G w hg
 
 /-- **The affine base-change isomorphism.** For a cartesian square whose right-hand morphism `f` is
 affine and a quasi-coherent module `F` on its source, the canonical comparison
 `g^* f_* F ⟶ f'_* (g')^* F` is an isomorphism. -/
-def affinePushforwardBaseChangeIso {X' X S' S : Scheme.{u}} {g' : X' ⟶ X} {f' : X' ⟶ S'}
-    {f : X ⟶ S} {g : S' ⟶ S} (hw : IsPullback g' f' f g) [IsAffineHom f] (F : X.Modules)
+def affinePushforwardBaseChangeIso {X' X S' S : AlgebraicGeometry.Scheme.{u}} {g' : X' ⟶ X} {f' : X' ⟶ S'}
+    {f : X ⟶ S} {g : S' ⟶ S} (hw : IsPullback g' f' f g) [AlgebraicGeometry.IsAffineHom f] (F : X.Modules)
     [F.IsQuasicoherent] :
-    (Scheme.Modules.pullback g).obj ((Scheme.Modules.pushforward f).obj F) ≅
-      (Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj F) :=
+    (AlgebraicGeometry.Scheme.Modules.pullback g).obj ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj F) ≅
+      (AlgebraicGeometry.Scheme.Modules.pushforward f').obj ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F) :=
   haveI := Stacks.AlgebraicGeometry.AffineBaseChangeIso.isIso_baseChangeNatTrans_of_isAffineHom
     hw F
   asIso ((Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans hw.w).app F)
 
 /-- **A closed immersion has singleton fibres.** The fibre of a closed immersion over the image
 of a point is that single point. -/
-theorem preimage_singleton_of_isClosedImmersion {Z Y : Scheme.{u}} (i : Z ⟶ Y)
-    [IsClosedImmersion i] (z : Z) : i ⁻¹' ({i z} : Set Y) = {z} := by
+theorem preimage_singleton_of_isClosedImmersion {Z Y : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ Y)
+    [AlgebraicGeometry.IsClosedImmersion i] (z : Z) : i ⁻¹' ({i z} : Set Y) = {z} := by
   ext y
   simp only [Set.mem_preimage, Set.mem_singleton_iff]
   exact ⟨fun hy ↦ i.isClosedEmbedding.injective hy, fun hy ↦ hy ▸ rfl⟩
@@ -108,14 +110,14 @@ theorem preimage_singleton_of_isClosedImmersion {Z Y : Scheme.{u}} (i : Z ⟶ Y)
 /-- **Flatness over the base at a point transfers across a finite morphism with a singleton
 fibre.** For `i : Z ⟶ Y` finite whose fibre over `i z` is `{z}` and `q : Y ⟶ S`, a quasi-coherent
 `𝒪_Z`-module is flat over `S` at `z` exactly when its direct image is flat over `S` at `i z`. -/
-theorem isFlatOverAt_pushforward_finite_iff {Z Y S : Scheme.{u}} (i : Z ⟶ Y) [IsFinite i]
+theorem isFlatOverAt_pushforward_finite_iff {Z Y S : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ Y) [AlgebraicGeometry.IsFinite i]
     (q : Y ⟶ S) (G : Z.Modules) [G.IsQuasicoherent] (z : Z)
     (hfiber : i ⁻¹' ({i z} : Set Y) = {z}) :
     IsFlatOverAt (i ≫ q).toLRSHom.toShHom G z ↔
-      IsFlatOverAt q.toLRSHom.toShHom ((Scheme.Modules.pushforward i).obj G) (i z) := by
+      IsFlatOverAt q.toLRSHom.toShHom ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G) (i z) := by
   let e := Classical.choice (stalk_isomorphic_pushforward_of_finite_singleton_fiber i z hfiber G)
   let Mz := TopCat.Presheaf.stalk G.val.presheaf z
-  let My := TopCat.Presheaf.stalk ((Scheme.Modules.pushforward i).obj G).val.presheaf (i z)
+  let My := TopCat.Presheaf.stalk ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G).val.presheaf (i z)
   let R := S.presheaf.stalk (q (i z))
   let A := Y.presheaf.stalk (i z)
   let α := (q.stalkMap (i z)).hom
@@ -127,12 +129,12 @@ theorem isFlatOverAt_pushforward_finite_iff {Z Y S : Scheme.{u}} (i : Z ⟶ Y) [
   let : Module A Mz := Module.compHom _ β
   let : Module (Y.presheaf.stalk (i z)) My :=
     PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-      (R := Y.presheaf) ((Scheme.Modules.pushforward i).obj G).val (i z)
+      (R := Y.presheaf) ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G).val (i z)
   let : Module R Mz := Module.compHom _ ((i ≫ q).stalkMap z).hom
   let : Module R My := Module.compHom _ α
   let : IsScalarTower R A Mz := IsScalarTower.of_algebraMap_smul fun r m ↦ by
     change β (α r) • m = ((i ≫ q).stalkMap z).hom r • m
-    rw [Scheme.Hom.stalkMap_comp]
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
     rfl
   let : IsScalarTower R A My := IsScalarTower.of_algebraMap_smul fun _ _ ↦ rfl
   have : LinearMap.CompatibleSMul Mz My R A := ⟨by
@@ -148,20 +150,20 @@ theorem isFlatOverAt_pushforward_finite_iff {Z Y S : Scheme.{u}} (i : Z ⟶ Y) [
 of a quasi-coherent module is flat over `T` at `iBase r`, then the inverse image of `G` along
 `gBase` is flat over `T` at `r`. -/
 theorem isFlatOverAt_pullback_of_isFlatOverAt_pullback_pushforward
-    {V A P R₀ T : Scheme.{u}} (i : V ⟶ A) [IsClosedImmersion i] (pr : P ⟶ A) (pBase : P ⟶ T)
+    {V A P R₀ T : AlgebraicGeometry.Scheme.{u}} (i : V ⟶ A) [AlgebraicGeometry.IsClosedImmersion i] (pr : P ⟶ A) (pBase : P ⟶ T)
     (gBase : R₀ ⟶ V) (iBase : R₀ ⟶ P) (hpb : IsPullback gBase iBase i pr) (G : V.Modules)
     [G.IsQuasicoherent] (r : R₀)
     (h : IsFlatOverAt pBase.toLRSHom.toShHom
-      ((Scheme.Modules.pullback pr).obj ((Scheme.Modules.pushforward i).obj G)) (iBase r)) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback pr).obj ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G)) (iBase r)) :
     IsFlatOverAt (iBase ≫ pBase).toLRSHom.toShHom
-      ((Scheme.Modules.pullback gBase).obj G) r := by
-  have : IsClosedImmersion iBase := MorphismProperty.of_isPullback hpb inferInstance
+      ((AlgebraicGeometry.Scheme.Modules.pullback gBase).obj G) r := by
+  have : AlgebraicGeometry.IsClosedImmersion iBase := MorphismProperty.of_isPullback hpb inferInstance
   have hGqc : G.IsQuasicoherent := inferInstance
-  have : ((Scheme.Modules.pullback gBase).obj G).IsQuasicoherent := by
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback gBase).obj G).IsQuasicoherent := by
     rw [← modulePullback_obj_eq_pullback_obj]
     exact @SheafOfModules.modulePullback_isQuasicoherent _ _ gBase.toLRSHom.toShHom G hGqc
   exact (isFlatOverAt_pushforward_finite_iff iBase pBase
-    ((Scheme.Modules.pullback gBase).obj G) r
+    ((AlgebraicGeometry.Scheme.Modules.pullback gBase).obj G) r
     (preimage_singleton_of_isClosedImmersion iBase r)).mpr
     (isFlatOverAt_of_moduleIso pBase.toLRSHom.toShHom
       (affinePushforwardBaseChangeIso hpb G) (iBase r) h)
@@ -175,31 +177,31 @@ alias exists_affineChart_finiteType := ElementaryEtaleFlatness.exists_affineChar
 there is an affine open `V ⊆ X` containing `x`, an affine space `𝔸 = Spec Γ(S, U)[x_1, …, x_n]`
 over an affine open `U ⊆ S`, a closed immersion `i : V ⟶ 𝔸`, and a morphism `p : 𝔸 ⟶ S` locally of
 finite presentation, with `i ≫ p` the restriction of `f`. -/
-theorem exists_closedImmersion_affineSpace_of_locallyOfFiniteType {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (x : X) :
-    ∃ (V : X.affineOpens) (_ : x ∈ V.val) (A : Scheme.{u}) (_ : IsAffine A)
+theorem exists_closedImmersion_affineSpace_of_locallyOfFiniteType {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
+    ∃ (V : X.affineOpens) (_ : x ∈ V.val) (A : AlgebraicGeometry.Scheme.{u}) (_ : AlgebraicGeometry.IsAffine A)
       (i : V.val.toScheme ⟶ A) (p : A ⟶ S),
-      IsClosedImmersion i ∧ LocallyOfFinitePresentation p ∧ i ≫ p = V.val.ι ≫ f := by
+      AlgebraicGeometry.IsClosedImmersion i ∧ AlgebraicGeometry.LocallyOfFinitePresentation p ∧ i ≫ p = V.val.ι ≫ f := by
   obtain ⟨U, V, hx, hVU, hft⟩ := exists_affineChart_finiteType f x
-  have hU : IsAffineOpen U.val := U.property
-  have hV : IsAffineOpen V.val := V.property
+  have hU : AlgebraicGeometry.IsAffineOpen U.val := U.property
+  have hV : AlgebraicGeometry.IsAffineOpen V.val := V.property
   let _ : Algebra Γ(S, U.val) Γ(X, V.val) := (f.appLE U.val V.val hVU).hom.toAlgebra
   have : Algebra.FiniteType Γ(S, U.val) Γ(X, V.val) := hft
   obtain ⟨n, ψ, hψ⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.mp hft
-  refine ⟨V, hx, Spec (.of (MvPolynomial (Fin n) Γ(S, U.val))), inferInstance,
-    hV.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom ψ.toRingHom),
-    Spec.map (CommRingCat.ofHom (algebraMap Γ(S, U.val) (MvPolynomial (Fin n) Γ(S, U.val)))) ≫
+  refine ⟨V, hx, AlgebraicGeometry.Spec (.of (MvPolynomial (Fin n) Γ(S, U.val))), inferInstance,
+    hV.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ.toRingHom),
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, U.val) (MvPolynomial (Fin n) Γ(S, U.val)))) ≫
       hU.fromSpec, ?_, ?_, ?_⟩
-  · exact (MorphismProperty.cancel_left_of_respectsIso @IsClosedImmersion hV.isoSpec.hom
-      (Spec.map (CommRingCat.ofHom ψ.toRingHom))).mpr
-      (IsClosedImmersion.spec_of_surjective _ hψ)
-  · have : LocallyOfFinitePresentation
-        (Spec.map (CommRingCat.ofHom
+  · exact (MorphismProperty.cancel_left_of_respectsIso @AlgebraicGeometry.IsClosedImmersion hV.isoSpec.hom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ.toRingHom))).mpr
+      (AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ hψ)
+  · have : AlgebraicGeometry.LocallyOfFinitePresentation
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap Γ(S, U.val) (MvPolynomial (Fin n) Γ(S, U.val))))) := by
-      rw [LocallyOfFinitePresentation.SpecMap_iff]
+      rw [AlgebraicGeometry.LocallyOfFinitePresentation.SpecMap_iff]
       simp only [CommRingCat.hom_ofHom, RingHom.finitePresentation_algebraMap]
       infer_instance
-    have : IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
+    have : AlgebraicGeometry.IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
     infer_instance
   · have hc : ψ.toRingHom.comp (algebraMap Γ(S, U.val) (MvPolynomial (Fin n) Γ(S, U.val))) =
         (f.appLE U.val V.val hVU).hom := by
@@ -207,18 +209,18 @@ theorem exists_closedImmersion_affineSpace_of_locallyOfFiniteType {X S : Scheme.
       change ψ (algebraMap Γ(S, U.val) (MvPolynomial (Fin n) Γ(S, U.val)) r) =
         algebraMap Γ(S, U.val) Γ(X, V.val) r
       rw [ψ.commutes r]
-    calc (hV.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom ψ.toRingHom)) ≫
-          Spec.map (CommRingCat.ofHom
+    calc (hV.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ.toRingHom)) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom
             (algebraMap Γ(S, U.val) (MvPolynomial (Fin n) Γ(S, U.val)))) ≫ hU.fromSpec
-        = hV.isoSpec.hom ≫ (Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫
-            Spec.map (CommRingCat.ofHom
+        = hV.isoSpec.hom ≫ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom
               (algebraMap Γ(S, U.val) (MvPolynomial (Fin n) Γ(S, U.val))))) ≫ hU.fromSpec := by
           simp [Category.assoc]
-      _ = hV.isoSpec.hom ≫ Spec.map (f.appLE U.val V.val hVU) ≫ hU.fromSpec := by
-          rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, hc]
+      _ = hV.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (f.appLE U.val V.val hVU) ≫ hU.fromSpec := by
+          rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, hc]
           simp only [CommRingCat.ofHom_hom]
       _ = V.val.ι ≫ f := by
-          rw [IsAffineOpen.SpecMap_appLE_fromSpec f hU hV hVU, ← Category.assoc,
+          rw [AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f hU hV hVU, ← Category.assoc,
             hV.isoSpec_hom_fromSpec]
 
 /-- Let `f : X ⟶ S` carry a quasi-coherent `𝒪_X`-module `F` of finite type which is flat over `S`
@@ -227,53 +229,53 @@ at `x`, let `Vo` be an open of `X` containing `x`, let `i : Vo ⟶ A` be a close
 elementary étale neighbourhood `(S', s')` of `(S, f x)` and an open subscheme of
 `X ×_S Spec 𝒪_{S', s'}` containing the unique point over `x` on which the pullback of `F` is flat
 over `𝒪_{S', s'}`. -/
-theorem existsElementaryEtaleNeighborhoodFlatOverAt_of_closedImmersion {X S A : Scheme.{u}}
+theorem existsElementaryEtaleNeighborhoodFlatOverAt_of_closedImmersion {X S A : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] {x : X} {Vo : X.Opens}
-    (hx : x ∈ Vo) (i : Vo.toScheme ⟶ A) [IsClosedImmersion i] (p : A ⟶ S)
-    [LocallyOfFinitePresentation p] (hcomp : i ≫ p = Vo.ι ≫ f)
+    (hx : x ∈ Vo) (i : Vo.toScheme ⟶ A) [AlgebraicGeometry.IsClosedImmersion i] (p : A ⟶ S)
+    [AlgebraicGeometry.LocallyOfFinitePresentation p] (hcomp : i ≫ p = Vo.ι ≫ f)
     (hF : IsFlatOverAt f.toLRSHom.toShHom F x) :
     ExistsElementaryEtaleNeighborhoodFlatOverAt f F x := by
   classical
-  have hap {P Q : Scheme.{u}} {a b : P ⟶ Q} (h : a = b) (p : P) : a p = b p := by rw [h]
+  have hap {P Q : AlgebraicGeometry.Scheme.{u}} {a b : P ⟶ Q} (h : a = b) (p : P) : a p = b p := by rw [h]
   set xV : Vo.toScheme := ⟨x, hx⟩ with hxV
   have hιxV : Vo.ι xV = x := rfl
-  set G : Vo.toScheme.Modules := (Scheme.Modules.pullback Vo.ι).obj F with hG
+  set G : Vo.toScheme.Modules := (AlgebraicGeometry.Scheme.Modules.pullback Vo.ι).obj F with hG
   have hGqc : G.IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback_of_isOpenImmersion Vo.ι F
   have hGft : G.IsFiniteType :=
     AlgebraicGeometry.SheafOfModules.pullback_isFiniteType Vo.ι.toLRSHom.toShHom F
-  set M : A.Modules := (Scheme.Modules.pushforward i).obj G with hM
+  set M : A.Modules := (AlgebraicGeometry.Scheme.Modules.pushforward i).obj G with hM
   have hMqc : M.IsQuasicoherent := inferInstance
   have hMft : M.IsFiniteType :=
     Stacks.AlgebraicGeometry.FinitePushforwardCoherent.isFiniteType_pushforward i G
   have hGflat : IsFlatOverAt (i ≫ p).toLRSHom.toShHom G xV := by
     rw [hcomp]
-    exact (isFlatOverAt_pullback_iff_of_isFlatAt Vo.ι f F xV (Flat.stalkMap Vo.ι xV)).mp hF
+    exact (isFlatOverAt_pullback_iff_of_isFlatAt Vo.ι f F xV (AlgebraicGeometry.Flat.stalkMap Vo.ι xV)).mp hF
   have hMflat : IsFlatOverAt p.toLRSHom.toShHom M (i xV) :=
     (isFlatOverAt_pushforward_finite_iff i p G xV
       (preimage_singleton_of_isClosedImmersion i xV)).mp hGflat
   have hpoint : p (i xV) = f x := by
-    simpa only [Scheme.Hom.comp_apply, hιxV] using hap hcomp xV
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply, hιxV] using hap hcomp xV
   obtain ⟨N, hN, W, w, hwfiber, -, hWflat⟩ :=
     (show ExistsElementaryEtaleNeighborhoodFinitePresentationFlatOver.{u} from
           @existsElementaryEtaleNeighborhoodFinitePresentationFlatOver.{u}) p M (i xV) hMflat
   refine ⟨N.congrPoint hpoint, hN.congrPoint hpoint, ?_⟩
-  set b : Spec (N.scheme.presheaf.stalk N.point) ⟶ S :=
+  set b : AlgebraicGeometry.Spec (N.scheme.presheaf.stalk N.point) ⟶ S :=
     N.scheme.fromSpecStalk N.point ≫ N.toBase with hb
-  set gBase : pullback i (pullback.fst p b) ⟶ Vo.toScheme := pullback.fst i (pullback.fst p b)
+  set gBase : Limits.pullback i (pullback.fst p b) ⟶ Vo.toScheme := pullback.fst i (pullback.fst p b)
     with hgBase
-  set iBase : pullback i (pullback.fst p b) ⟶ pullback p b := pullback.snd i (pullback.fst p b)
+  set iBase : Limits.pullback i (pullback.fst p b) ⟶ Limits.pullback p b := pullback.snd i (pullback.fst p b)
     with hiBase
-  set pBase : pullback p b ⟶ Spec (N.scheme.presheaf.stalk N.point) := pullback.snd p b with hpBase
-  set kQ : pullback Vo.ι (pullback.fst f b) ⟶ pullback f b :=
+  set pBase : Limits.pullback p b ⟶ AlgebraicGeometry.Spec (N.scheme.presheaf.stalk N.point) := pullback.snd p b with hpBase
+  set kQ : Limits.pullback Vo.ι (pullback.fst f b) ⟶ Limits.pullback f b :=
     pullback.snd Vo.ι (pullback.fst f b) with hkQ
-  set eC : pullback i (pullback.fst p b) ≅ pullback (Vo.ι ≫ f) b :=
+  set eC : Limits.pullback i (pullback.fst p b) ≅ Limits.pullback (Vo.ι ≫ f) b :=
     pullbackRightPullbackFstIso p b i ≪≫ pullback.congrHom hcomp rfl with heC
-  set eO : pullback Vo.ι (pullback.fst f b) ≅ pullback (Vo.ι ≫ f) b :=
+  set eO : Limits.pullback Vo.ι (pullback.fst f b) ≅ Limits.pullback (Vo.ι ≫ f) b :=
     pullbackRightPullbackFstIso f b Vo.ι with heO
-  set eIso : pullback Vo.ι (pullback.fst f b) ≅ pullback i (pullback.fst p b) :=
+  set eIso : Limits.pullback Vo.ι (pullback.fst f b) ≅ Limits.pullback i (pullback.fst p b) :=
     eO ≪≫ eC.symm with heIso
-  set lQ : pullback Vo.ι (pullback.fst f b) ⟶ pullback p b := eIso.hom ≫ iBase with hlQ
+  set lQ : Limits.pullback Vo.ι (pullback.fst f b) ⟶ Limits.pullback p b := eIso.hom ≫ iBase with hlQ
   have heCfst : eC.hom ≫ pullback.fst (Vo.ι ≫ f) b = gBase := by
     rw [heC, hgBase, Iso.trans_hom, Category.assoc, pullback.congrHom_hom]
     simp only [pullback.map, pullback.lift_fst, Category.comp_id]
@@ -295,73 +297,73 @@ theorem existsElementaryEtaleNeighborhoodFlatOverAt_of_closedImmersion {X S A : 
     have : W.ι w ∈ pullback.fst p b ⁻¹' ({i xV} : Set A) := by rw [hwfiber]; rfl
     simpa using this
   obtain ⟨qC, hqCf, hqCs⟩ :=
-    Scheme.Pullback.exists_preimage_pullback xV (W.ι w) hwfst.symm
-  obtain ⟨q₀, heIsoq₀⟩ : ∃ q : ↥(pullback Vo.ι (pullback.fst f b)), eIso.hom q = qC :=
+    AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback xV (W.ι w) hwfst.symm
+  obtain ⟨q₀, heIsoq₀⟩ : ∃ q : ↥(Limits.pullback Vo.ι (pullback.fst f b)), eIso.hom q = qC :=
     ⟨eIso.inv qC, by simp⟩
   have hlQq₀ : lQ q₀ = W.ι w := by
-    rwa [hlQ, Scheme.Hom.comp_apply, heIsoq₀, hiBase]
+    rwa [hlQ, AlgebraicGeometry.Scheme.Hom.comp_apply, heIsoq₀, hiBase]
   have hq₀fst : pullback.fst Vo.ι (pullback.fst f b) q₀ = xV := by
-    simpa only [Scheme.Hom.comp_apply, heIsoq₀, hgBase, hqCf] using
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply, heIsoq₀, hgBase, hqCf] using
       (hap heIsoFst q₀).symm
   have hzfst : pullback.fst f b (kQ q₀) = x := by
-    simpa only [Scheme.Hom.comp_apply, hq₀fst, hιxV] using
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply, hq₀fst, hιxV] using
       hap pullback.condition.symm q₀
-  set WQ : (pullback Vo.ι (pullback.fst f b)).Opens := lQ ⁻¹ᵁ W with hWQ
+  set WQ : (Limits.pullback Vo.ι (pullback.fst f b)).Opens := lQ ⁻¹ᵁ W with hWQ
   have hq₀W : q₀ ∈ WQ := by rw [hWQ]; change lQ q₀ ∈ W; rw [hlQq₀]; exact w.property
-  set Vout : (pullback f b).Opens :=
-    ⟨kQ '' (WQ : Set ↥(pullback Vo.ι (pullback.fst f b))),
+  set Vout : (Limits.pullback f b).Opens :=
+    ⟨kQ '' (WQ : Set ↥(Limits.pullback Vo.ι (pullback.fst f b))),
       kQ.isOpenEmbedding.isOpenMap _ WQ.is_open'⟩ with hVout
   have hzVout : kQ q₀ ∈ Vout := ⟨q₀, hq₀W, rfl⟩
-  set PF : (pullback f b).Modules := (Scheme.Modules.pullback (pullback.fst f b)).obj F with hPF
+  set PF : (Limits.pullback f b).Modules := (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f b)).obj F with hPF
   have hMaps : kQ ≫ pullback.fst f b = (eIso.hom ≫ gBase) ≫ Vo.ι := by
     rw [heIsoFst]; exact (pullback.condition).symm
-  set eTarget : (Scheme.Modules.pullback kQ).obj PF ≅
-      (Scheme.Modules.pullback eIso.hom).obj ((Scheme.Modules.pullback gBase).obj G) :=
-    (Scheme.Modules.pullbackComp kQ (pullback.fst f b)).app F ≪≫
-      (Scheme.Modules.pullbackCongr hMaps).app F ≪≫
-      ((Scheme.Modules.pullbackComp (eIso.hom ≫ gBase) Vo.ι).app F).symm ≪≫
-      ((Scheme.Modules.pullbackComp eIso.hom gBase).app G).symm with heTarget
-  have hFlatQ : ∀ q : ↥(pullback Vo.ι (pullback.fst f b)), q ∈ WQ →
+  set eTarget : (AlgebraicGeometry.Scheme.Modules.pullback kQ).obj PF ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback eIso.hom).obj ((AlgebraicGeometry.Scheme.Modules.pullback gBase).obj G) :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp kQ (pullback.fst f b)).app F ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr hMaps).app F ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp (eIso.hom ≫ gBase) Vo.ι).app F).symm ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp eIso.hom gBase).app G).symm with heTarget
+  have hFlatQ : ∀ q : ↥(Limits.pullback Vo.ι (pullback.fst f b)), q ∈ WQ →
       IsFlatOverAt (pullback.snd f b).toLRSHom.toShHom PF (kQ q) := by
     intro q hq
     have hqW : lQ q ∈ W := hq
     have hW₁ : IsFlatOverAt (W.ι ≫ pBase).toLRSHom.toShHom
-        ((Scheme.Modules.pullback W.ι).obj
-          ((Scheme.Modules.pullback (pullback.fst p b)).obj M)) ⟨lQ q, hqW⟩ :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback W.ι).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst p b)).obj M)) ⟨lQ q, hqW⟩ :=
       isFlatOverAt_of_moduleIso (W.ι ≫ pBase).toLRSHom.toShHom
-        ((Scheme.Modules.pullbackComp W.ι (pullback.fst p b)).app M).symm _ (hWflat ⟨lQ q, hqW⟩)
+        ((AlgebraicGeometry.Scheme.Modules.pullbackComp W.ι (pullback.fst p b)).app M).symm _ (hWflat ⟨lQ q, hqW⟩)
     have hW₂ : IsFlatOverAt pBase.toLRSHom.toShHom
-        ((Scheme.Modules.pullback (pullback.fst p b)).obj M) (iBase (eIso.hom q)) := by
-      simpa only [hlQ, Scheme.Hom.comp_apply, Scheme.Opens.ι_apply] using
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst p b)).obj M) (iBase (eIso.hom q)) := by
+      simpa only [hlQ, AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Opens.ι_apply] using
         (isFlatOverAt_pullback_ι_iff pBase W
-          ((Scheme.Modules.pullback (pullback.fst p b)).obj M) ⟨lQ q, hqW⟩).mp hW₁
+          ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst p b)).obj M) ⟨lQ q, hqW⟩).mp hW₁
     have hG₁ : IsFlatOverAt (iBase ≫ pBase).toLRSHom.toShHom
-        ((Scheme.Modules.pullback gBase).obj G) (eIso.hom q) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback gBase).obj G) (eIso.hom q) :=
       isFlatOverAt_pullback_of_isFlatOverAt_pullback_pushforward i (pullback.fst p b) pBase
         gBase iBase (IsPullback.of_hasPullback i (pullback.fst p b)) G (eIso.hom q) hW₂
     have hG₂ : IsFlatOverAt (eIso.hom ≫ iBase ≫ pBase).toLRSHom.toShHom
-        ((Scheme.Modules.pullback eIso.hom).obj ((Scheme.Modules.pullback gBase).obj G)) q :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback eIso.hom).obj ((AlgebraicGeometry.Scheme.Modules.pullback gBase).obj G)) q :=
       (isFlatOverAt_pullback_iff_of_isFlatAt eIso.hom (iBase ≫ pBase)
-        ((Scheme.Modules.pullback gBase).obj G) q (Flat.stalkMap eIso.hom q)).mp hG₁
+        ((AlgebraicGeometry.Scheme.Modules.pullback gBase).obj G) q (AlgebraicGeometry.Flat.stalkMap eIso.hom q)).mp hG₁
     have hG₃ : IsFlatOverAt (kQ ≫ pullback.snd f b).toLRSHom.toShHom
-        ((Scheme.Modules.pullback kQ).obj PF) q := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback kQ).obj PF) q := by
       have hassoc : eIso.hom ≫ iBase ≫ pBase = kQ ≫ pullback.snd f b := by
         rw [← Category.assoc, ← hlQ, hBaseMap]
       rw [← hassoc]
       exact isFlatOverAt_of_moduleIso (eIso.hom ≫ iBase ≫ pBase).toLRSHom.toShHom
         eTarget.symm q hG₂
     exact (isFlatOverAt_pullback_iff_of_isFlatAt kQ (pullback.snd f b) PF q
-      (Flat.stalkMap kQ q)).mpr hG₃
+      (AlgebraicGeometry.Flat.stalkMap kQ q)).mpr hG₃
   refine ⟨Vout, ⟨kQ q₀, hzVout⟩, ?_, ?_⟩
   · exact EtaleNeighborhood.preimage_fst_eq_singleton_of_apply_eq f x (N.congrPoint hpoint)
       (hN.congrPoint hpoint) hzfst
   · intro v
-    obtain ⟨q, hq, hqv⟩ : (Vout.ι v : ↥(pullback f b)) ∈
-        kQ '' (WQ : Set ↥(pullback Vo.ι (pullback.fst f b))) := v.property
+    obtain ⟨q, hq, hqv⟩ : (Vout.ι v : ↥(Limits.pullback f b)) ∈
+        kQ '' (WQ : Set ↥(Limits.pullback Vo.ι (pullback.fst f b))) := v.property
     have hP : IsFlatOverAt (pullback.snd f b).toLRSHom.toShHom PF (Vout.ι v) :=
       hqv ▸ hFlatQ q hq
     exact isFlatOverAt_of_moduleIso (Vout.ι ≫ pullback.snd f b).toLRSHom.toShHom
-      ((Scheme.Modules.pullbackComp Vout.ι (pullback.fst f b)).app F) v
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp Vout.ι (pullback.fst f b)).app F) v
       ((isFlatOverAt_pullback_ι_iff (pullback.snd f b) Vout PF v).mpr hP)
 
 /-- For a morphism `f : X ⟶ S` locally of finite type and a quasi-coherent `𝒪_X`-module `F` of
@@ -379,11 +381,12 @@ theorem existsElementaryEtaleNeighborhoodFlatOver :
 /-- In every fibre of a morphism locally of finite type, the locus where a quasi-coherent module of
 finite type is flat over the base is open. -/
 @[stacks 05M9]
-theorem isOpen_isFlatOverAt_fiber_of_locallyOfFiniteType {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (s : S) :
+theorem isOpen_isFlatOverAt_fiber_of_locallyOfFiniteType {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (s : S) :
     IsOpen {w : f.fiber s | IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι s w)} :=
   isOpen_isFlatOverAt_fiber_of_exists existsElementaryEtaleNeighborhoodFlatOver f F s
 
 end AlgebraicGeometry
 
 end
+end Stacks

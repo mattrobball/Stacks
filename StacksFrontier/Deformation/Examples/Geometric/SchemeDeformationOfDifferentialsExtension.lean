@@ -36,18 +36,19 @@ with closed fibre `X`: `X'` is a deformation of `X` over `k[ε]` in the sense of
 * [Stacks Project, Tag 05YV](https://stacks.math.columbia.edu/tag/05YV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open AlgebraicGeometry.SheafOfModules Stacks.Thickenings Stacks.Thickenings.DifferentialsExtension
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
+open _root_.AlgebraicGeometry.SheafOfModules Stacks.Thickenings Stacks.Thickenings.DifferentialsExtension
 
 universe u
 
 namespace Deformation.Examples
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} {f : X ⟶ Spec (.of k)}
-  {E : X.Modules} {j : Scheme.Modules.unitModule X ⟶ E}
-  {p : E ⟶ Scheme.Hom.relativeDifferentials f} (w : j ≫ p = 0)
+  {E : X.Modules} {j : AlgebraicGeometry.Scheme.Modules.unitModule X ⟶ E}
+  {p : E ⟶ AlgebraicGeometry.Scheme.Hom.relativeDifferentials f} (w : j ≫ p = 0)
   (hT : (ShortComplex.mk j p w).ShortExact)
 
 /-- The function `ε = (0, 1)` on the thickening attached to `0 ⟶ 𝒪_X ⟶ 𝓔 ⟶ Ω_{X/k} ⟶ 0`. -/
@@ -204,7 +205,7 @@ theorem flat_and_isPullback_thickeningToDualNumbers :
         (residueSpecMap (Deformation.artinianDualNumbers.{u, u, u} k k)) := by
   have := isClosedImmersion_differentialsThickeningι w hT
   have := residueSpecMap_isClosedImmersion (Deformation.artinianDualNumbers.{u, u, u} k k)
-  refine flat_and_isPullback_of_dualNumbers_chart (differentialsThickeningι w hT)
+  refine AlgebraicGeometry.flat_and_isPullback_of_dualNumbers_chart (differentialsThickeningι w hT)
     (residueSpecMap _) f (thickeningToDualNumbers w hT)
     (differentialsThickeningι_comp_thickeningToDualNumbers w hT) dualNumbersBaseEquiv
     (fun a => (residueSpecMap_app_eq_zero_iff _
@@ -246,3 +247,4 @@ def differentialsExtensionDeformation :
 end Deformation.Examples
 
 end
+end Stacks

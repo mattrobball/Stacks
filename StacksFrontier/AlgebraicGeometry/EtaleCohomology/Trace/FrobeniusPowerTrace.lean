@@ -23,7 +23,7 @@ of Frobenius are the traces of Frobenius over the extensions `k_m`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Scheme
-open Stacks.Frobenius CategoryTheory.FilteredDerived
+open Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u v
 
@@ -33,7 +33,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 variable (Λ : Type) [Ring Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
   (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (k' : Type u) [Field k'] [Algebra k k']
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (k' : Type u) [Field k'] [Algebra k k']
   (kbar : Type u) [Field kbar] [Algebra k kbar] [Algebra k' kbar] [IsScalarTower k k' kbar]
   [Fintype k'] (p q : ℕ) [Fact p.Prime] [CharP k p] [CharP k' p]
   (hcard : Fintype.card k = p ^ q)

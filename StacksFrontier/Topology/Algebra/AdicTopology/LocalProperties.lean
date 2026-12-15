@@ -36,6 +36,7 @@ variants, and the cancellation property.
 * [Stacks Project, Tag 0GBP](https://stacks.math.columbia.edu/tag/0GBP)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -578,3 +579,4 @@ end
 end TopologicalRing
 
 end
+end Stacks

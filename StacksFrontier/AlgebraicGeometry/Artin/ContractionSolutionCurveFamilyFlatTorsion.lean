@@ -27,6 +27,7 @@ identification of the completion with the completion of `Spec A` at its closed p
   `Γ`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open IsLocalRing
@@ -108,3 +109,4 @@ theorem flat_of_algHom_quotient_pow [IsDomain Γ] [IsDedekindDomain Γ] {L : Typ
 end AlgebraicGeometry.Artin
 
 end
+end Stacks

@@ -72,9 +72,10 @@ and `isPseudoCoherentComplexFrom_of_iso` is its instance at `RingedSite.{u, u, 0
 * [Stacks Project, Tag 08FU](https://stacks.math.columbia.edu/tag/08FU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w d
 
@@ -517,3 +518,4 @@ end Main
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -64,8 +64,8 @@ abbrev prodPullbackIndex (G : Cᵒᵖ ⥤ Type u) : (SimplexCategory × C)ᵒᵖ
 map. -/
 lemma simplicialCurry_obj_copower_map (G : Cᵒᵖ ⥤ Type u)
     (P : (SimplexCategory × C)ᵒᵖ ⥤ AddCommGrpCat.{u}) {m m' : SimplexCategoryᵒᵖ} (φ : m ⟶ m') :
-    ((simplicialCurry AddCommGrpCat.{u}).obj (P.copower (prodPullbackIndex G))).map φ =
-      Functor.copowerMap (((simplicialCurry AddCommGrpCat.{u}).obj P).map φ) (𝟙 G) := by
+    ((simplicialCurry AddCommGrpCat.{u}).obj ((CategoryTheory.Functor.copower P (prodPullbackIndex G)))).map φ =
+      CategoryTheory.Functor.copowerMap (((simplicialCurry AddCommGrpCat.{u}).obj P).map φ) (𝟙 G) := by
   refine NatTrans.ext (funext fun V => ?_)
   refine Limits.Sigma.hom_ext _ _ fun s => ?_
   set e := (prodOpEquiv SimplexCategory (D := C)).inverse.map
@@ -73,7 +73,7 @@ lemma simplicialCurry_obj_copower_map (G : Cᵒᵖ ⥤ Type u)
   have hid : (prodPullbackIndex G).map e s = s := by simp [he]
   refine ((Sigma.ι_comp_map' (g := fun _ => P.obj _) ((prodPullbackIndex G).map e)
       (fun _ => P.map e) s).trans ?_).trans
-    (Functor.ι_copowerMap_app
+    (CategoryTheory.Functor.ι_copowerMap_app
       (((simplicialCurry AddCommGrpCat.{u}).obj P).map φ) (𝟙 G) V s).symm
   rw [hid]
   rfl
@@ -82,7 +82,7 @@ lemma simplicialCurry_obj_copower_map (G : Cᵒᵖ ⥤ Type u)
 degreewise copower by `G`; the isomorphism has identity components. -/
 def simplicialCurryCopowerIso (G : Cᵒᵖ ⥤ Type u)
     (P : (SimplexCategory × C)ᵒᵖ ⥤ AddCommGrpCat.{u}) :
-    (simplicialCurry AddCommGrpCat.{u}).obj (P.copower (prodPullbackIndex G)) ≅
+    (simplicialCurry AddCommGrpCat.{u}).obj ((CategoryTheory.Functor.copower P (prodPullbackIndex G))) ≅
       (simplicialCurry AddCommGrpCat.{u}).obj P ⋙ Stacks.copowerFunctor G :=
   NatIso.ofComponents (fun _ => Iso.refl _) (fun {_ _} φ =>
     (Category.comp_id _).trans
@@ -93,7 +93,7 @@ the nose in each simplicial degree. -/
 lemma simplicialCurry_map_copowerMap_app (G : Cᵒᵖ ⥤ Type u)
     {P Q : (SimplexCategory × C)ᵒᵖ ⥤ AddCommGrpCat.{u}} (b : P ⟶ Q) (m : SimplexCategoryᵒᵖ) :
     ((simplicialCurry AddCommGrpCat.{u}).map
-        (Functor.copowerMap b (𝟙 (prodPullbackIndex G)))).app m =
+        (CategoryTheory.Functor.copowerMap b (𝟙 (prodPullbackIndex G)))).app m =
       (Functor.whiskerRight ((simplicialCurry AddCommGrpCat.{u}).map b)
         (Stacks.copowerFunctor G)).app m :=
   rfl
@@ -102,7 +102,7 @@ lemma simplicialCurry_map_copowerMap_app (G : Cᵒᵖ ⥤ Type u)
 copower with the degreewise copower is natural in the abelian presheaf. -/
 lemma simplicialCurryCopowerIso_hom_naturality (G : Cᵒᵖ ⥤ Type u)
     {P Q : (SimplexCategory × C)ᵒᵖ ⥤ AddCommGrpCat.{u}} (b : P ⟶ Q) :
-    (simplicialCurry AddCommGrpCat.{u}).map (Functor.copowerMap b (𝟙 (prodPullbackIndex G))) ≫
+    (simplicialCurry AddCommGrpCat.{u}).map (CategoryTheory.Functor.copowerMap b (𝟙 (prodPullbackIndex G))) ≫
         (simplicialCurryCopowerIso G Q).hom =
       (simplicialCurryCopowerIso G P).hom ≫
         Functor.whiskerRight ((simplicialCurry AddCommGrpCat.{u}).map b)
@@ -117,12 +117,12 @@ lemma simplicialCurryCopowerIso_hom_naturality (G : Cᵒᵖ ⥤ Type u)
 of the Moore complex. -/
 def mooreAbPresheafCochainCopowerIso (G : Cᵒᵖ ⥤ Type u)
     (P : (SimplexCategory × C)ᵒᵖ ⥤ AddCommGrpCat.{u}) :
-    (mooreAbPresheafCochain (C := C)).obj (P.copower (prodPullbackIndex G)) ≅
+    (mooreAbPresheafCochain (C := C)).obj ((CategoryTheory.Functor.copower P (prodPullbackIndex G))) ≅
       ((Stacks.copowerFunctor G).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         ((mooreAbPresheafCochain (C := C)).obj P) :=
-  (alternatingFaceMapCochainComplex (Cᵒᵖ ⥤ AddCommGrpCat.{u})).mapIso
+  (AlgebraicTopology.alternatingFaceMapCochainComplex (Cᵒᵖ ⥤ AddCommGrpCat.{u})).mapIso
       (simplicialCurryCopowerIso G P) ≪≫
-    ((alternatingFaceMapCochainComplexCompMapHomologicalComplexIso
+    ((AlgebraicTopology.alternatingFaceMapCochainComplexCompMapHomologicalComplexIso
       (Stacks.copowerFunctor G)).app ((simplicialCurry AddCommGrpCat.{u}).obj P)).symm
 
 /-- The identification `Stacks.SimplicialModules.mooreAbPresheafCochainCopowerIso` of the Moore
@@ -131,25 +131,25 @@ presheaf. -/
 lemma mooreAbPresheafCochainCopowerIso_hom_naturality (G : Cᵒᵖ ⥤ Type u)
     {P Q : (SimplexCategory × C)ᵒᵖ ⥤ AddCommGrpCat.{u}} (b : P ⟶ Q) :
     (mooreAbPresheafCochain (C := C)).map
-          (Functor.copowerMap b (𝟙 (prodPullbackIndex G))) ≫
+          (CategoryTheory.Functor.copowerMap b (𝟙 (prodPullbackIndex G))) ≫
         (mooreAbPresheafCochainCopowerIso G Q).hom =
       (mooreAbPresheafCochainCopowerIso G P).hom ≫
         ((Stacks.copowerFunctor G).mapHomologicalComplex (ComplexShape.up ℤ)).map
           ((mooreAbPresheafCochain (C := C)).map b) := by
   have hnat :
-      (alternatingFaceMapCochainComplex (Cᵒᵖ ⥤ AddCommGrpCat.{u})).map
+      (AlgebraicTopology.alternatingFaceMapCochainComplex (Cᵒᵖ ⥤ AddCommGrpCat.{u})).map
             (Functor.whiskerRight ((simplicialCurry AddCommGrpCat.{u}).map b)
               (Stacks.copowerFunctor G)) ≫
-          ((alternatingFaceMapCochainComplexCompMapHomologicalComplexIso
+          ((AlgebraicTopology.alternatingFaceMapCochainComplexCompMapHomologicalComplexIso
             (Stacks.copowerFunctor G)).app
               ((simplicialCurry AddCommGrpCat.{u}).obj Q)).inv =
-        ((alternatingFaceMapCochainComplexCompMapHomologicalComplexIso
+        ((AlgebraicTopology.alternatingFaceMapCochainComplexCompMapHomologicalComplexIso
           (Stacks.copowerFunctor G)).app
             ((simplicialCurry AddCommGrpCat.{u}).obj P)).inv ≫
           ((Stacks.copowerFunctor G).mapHomologicalComplex (ComplexShape.up ℤ)).map
-            ((alternatingFaceMapCochainComplex (Cᵒᵖ ⥤ AddCommGrpCat.{u})).map
+            ((AlgebraicTopology.alternatingFaceMapCochainComplex (Cᵒᵖ ⥤ AddCommGrpCat.{u})).map
               ((simplicialCurry AddCommGrpCat.{u}).map b)) :=
-    (alternatingFaceMapCochainComplexCompMapHomologicalComplexIso
+    (AlgebraicTopology.alternatingFaceMapCochainComplexCompMapHomologicalComplexIso
       (Stacks.copowerFunctor G)).inv.naturality ((simplicialCurry AddCommGrpCat.{u}).map b)
   dsimp only [mooreAbPresheafCochainCopowerIso, Iso.trans_hom, Functor.mapIso_hom, Iso.symm_hom,
     Functor.comp_map]
@@ -164,18 +164,18 @@ theorem quasiIso_mooreAbSheafCochain_copowerMap_prodPullbackIndex (G : Cᵒᵖ �
     {P Q : (SimplexCategory × C)ᵒᵖ ⥤ AddCommGrpCat.{u}} (b : P ⟶ Q)
     (hb : QuasiIso ((mooreAbSheafCochain J).map b)) :
     QuasiIso ((mooreAbSheafCochain J).map
-      (Functor.copowerMap b (𝟙 (prodPullbackIndex G)))) := by
+      (CategoryTheory.Functor.copowerMap b (𝟙 (prodPullbackIndex G)))) := by
   have hb' : QuasiIso (((presheafToSheaf J AddCommGrpCat.{u}).mapHomologicalComplex
       (ComplexShape.up ℤ)).map ((mooreAbPresheafCochain (C := C)).map b)) := hb
   change QuasiIso (((presheafToSheaf J AddCommGrpCat.{u}).mapHomologicalComplex
     (ComplexShape.up ℤ)).map ((mooreAbPresheafCochain (C := C)).map
-      (Functor.copowerMap b (𝟙 (prodPullbackIndex G)))))
+      (CategoryTheory.Functor.copowerMap b (𝟙 (prodPullbackIndex G)))))
   have hcop := Stacks.quasiIso_mapHomologicalComplex_presheafToSheaf_copowerFunctor J G
     ((mooreAbPresheafCochain (C := C)).map b) hb'
   have hcomp : QuasiIso
       (((presheafToSheaf J AddCommGrpCat.{u}).mapHomologicalComplex (ComplexShape.up ℤ)).map
           ((mooreAbPresheafCochain (C := C)).map
-            (Functor.copowerMap b (𝟙 (prodPullbackIndex G)))) ≫
+            (CategoryTheory.Functor.copowerMap b (𝟙 (prodPullbackIndex G)))) ≫
         ((presheafToSheaf J AddCommGrpCat.{u}).mapHomologicalComplex (ComplexShape.up ℤ)).map
           (mooreAbPresheafCochainCopowerIso G Q).hom) := by
     rw [← Functor.map_comp, mooreAbPresheafCochainCopowerIso_hom_naturality, Functor.map_comp]

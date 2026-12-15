@@ -118,9 +118,9 @@ variable {X Y : (SmoothProjectiveScheme k).FullSubcategory} {d e : ℕ}
 
 /-- `1_X ⊗ [Y] = [Δ_X] ⊗ [Y]`, read in `CH_{d+e}((X × Y) × (X × Spec k)) ⊗ ℚ`. -/
 theorem corrEquivCorrespondence_tensorCorr_diagonal_fundamentalClassCorr
-    (hX : RelativeDimension X.obj.hom d) (hY : RelativeDimension Y.obj.hom e)
-    (hXY : RelativeDimension (prodBase X.obj.hom Y.obj.hom) (d + e))
-    (hXP : RelativeDimension (prodBase X.obj.hom 𝐏.obj.hom) (d + 0)) :
+    (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e)
+    (hXY : AlgebraicGeometry.RelativeDimension (prodBase X.obj.hom Y.obj.hom) (d + e))
+    (hXP : AlgebraicGeometry.RelativeDimension (prodBase X.obj.hom 𝐏.obj.hom) (d + 0)) :
     corrEquivCorrespondence k (X ⊗ Y).obj.hom (X ⊗ 𝐏).obj.hom hXY hXP
         (0 + -(e : ℤ)) (SmoothProjectiveCorr.toCorr (X ⊗ Y) (X ⊗ 𝐏) (0 + -(e : ℤ))
           (tensorCorr 0 (-(e : ℤ)) (correspondenceDiagonal k X) (fundamentalClassCorr hY))) =
@@ -167,9 +167,9 @@ theorem diagUnitEmbedding_comp_map (X Y : (SmoothProjectiveScheme k).FullSubcate
 
 /-- **`ρ_X ∘ (1_X ⊗ [Y])` on cycles**: composing `(x, y) ↦ ((x, y), (x, ⋆))` with the graph of
 `X ≅ X × Spec k` gives `(x, y) ↦ ((x, y), x)`. -/
-theorem compositionInt_diagUnit_rightUnitor (hX : RelativeDimension X.obj.hom d)
-    (hXY : RelativeDimension (prodBase X.obj.hom Y.obj.hom) (d + e))
-    (hXP : RelativeDimension (prodBase X.obj.hom 𝐏.obj.hom) (d + 0)) :
+theorem compositionInt_diagUnit_rightUnitor (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d)
+    (hXY : AlgebraicGeometry.RelativeDimension (prodBase X.obj.hom Y.obj.hom) (d + e))
+    (hXP : AlgebraicGeometry.RelativeDimension (prodBase X.obj.hom 𝐏.obj.hom) (d + 0)) :
     compositionInt k (X ⊗ Y).obj.hom (X ⊗ 𝐏).obj.hom X.obj.hom (canonicalDiagonalClassFamily k)
         hXY hXP hX (0 + -(e : ℤ)) 0
         (QuotientAddGroup.mk (cycleAssociatedToClosedSubscheme (fieldChowSituation k)
@@ -192,8 +192,8 @@ theorem compositionInt_diagUnit_rightUnitor (hX : RelativeDimension X.obj.hom d)
 
 /-- **`[X] ∘ (ρ_X ∘ (1_X ⊗ [Y]))` on cycles**: composing `(x, y) ↦ ((x, y), x)` with the
 fundamental class `x ↦ (x, ⋆)` gives `(x, y) ↦ ((x, y), ⋆)`. -/
-theorem compositionInt_projEmbedding_unitSection (hX : RelativeDimension X.obj.hom d)
-    (hXY : RelativeDimension (prodBase X.obj.hom Y.obj.hom) (d + e)) :
+theorem compositionInt_projEmbedding_unitSection (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d)
+    (hXY : AlgebraicGeometry.RelativeDimension (prodBase X.obj.hom Y.obj.hom) (d + e)) :
     compositionInt k (X ⊗ Y).obj.hom X.obj.hom 𝐏.obj.hom (canonicalDiagonalClassFamily k) hXY hX
         relativeDimension_tensorUnit_hom ((0 + -(e : ℤ)) + 0) (-(d : ℤ))
         (QuotientAddGroup.mk (cycleAssociatedToClosedSubscheme (fieldChowSituation k)
@@ -229,8 +229,8 @@ theorem compositionInt_projEmbedding_unitSection (hX : RelativeDimension X.obj.h
     rw [← reassoc_of% hc]
 
 /-- The graph of `ρ⁻¹ : X ⟶ X × Spec k`, read in `CH_d((X × Spec k) × X) ⊗ ℚ`. -/
-theorem corrEquivCorrespondence_graph_rightUnitor_inv (hX : RelativeDimension X.obj.hom d)
-    (hXP : RelativeDimension (prodBase X.obj.hom 𝐏.obj.hom) (d + 0)) :
+theorem corrEquivCorrespondence_graph_rightUnitor_inv (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d)
+    (hXP : AlgebraicGeometry.RelativeDimension (prodBase X.obj.hom 𝐏.obj.hom) (d + 0)) :
     corrEquivCorrespondence k (X ⊗ 𝐏).obj.hom X.obj.hom hXP hX 0
         (SmoothProjectiveCorr.toCorr (X ⊗ 𝐏) X 0 (graphCorrespondenceSP (ρ_ X).inv)) =
       (1 : ℚ) ⊗ₜ[ℤ] QuotientAddGroup.mk (cycleAssociatedToClosedSubscheme (fieldChowSituation k)
@@ -240,10 +240,10 @@ theorem corrEquivCorrespondence_graph_rightUnitor_inv (hX : RelativeDimension X.
   corrEquivCorrespondence_graphCorr k _ _ hXP hX _ _
 
 /-- **`ρ_X ∘ (1_X ⊗ [Y])`, read on `(X × Y) × X`**: the class of `(x, y) ↦ ((x, y), x)`. -/
-theorem corrEquivCorrespondence_whiskerLeft_rightUnitor (hX : RelativeDimension X.obj.hom d)
-    (hY : RelativeDimension Y.obj.hom e)
-    (hXY : RelativeDimension (prodBase X.obj.hom Y.obj.hom) (d + e))
-    (hXP : RelativeDimension (prodBase X.obj.hom 𝐏.obj.hom) (d + 0)) :
+theorem corrEquivCorrespondence_whiskerLeft_rightUnitor (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d)
+    (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e)
+    (hXY : AlgebraicGeometry.RelativeDimension (prodBase X.obj.hom Y.obj.hom) (d + e))
+    (hXP : AlgebraicGeometry.RelativeDimension (prodBase X.obj.hom 𝐏.obj.hom) (d + 0)) :
     corrEquivCorrespondence k (X ⊗ Y).obj.hom X.obj.hom hXY hX ((0 + -(e : ℤ)) + 0)
         (SmoothProjectiveCorr.toCorr (X ⊗ Y) X _ ((canonicalCorrespondenceCompositionData k).comp
           (tensorCorr 0 (-(e : ℤ)) (correspondenceDiagonal k X) (fundamentalClassCorr hY))
@@ -267,9 +267,9 @@ variable {X Y : (SmoothProjectiveScheme k).FullSubcategory} {d e : ℕ}
 /-- **`[X] ∘ ρ_X ∘ (1_X ⊗ [Y])`, read in `CH_{d+e}((X × Y) × Spec k) ⊗ ℚ`**: the class of
 `(x, y) ↦ ((x, y), ⋆)`. -/
 theorem corrEquivCorrespondence_whiskerLeft_fundamentalClassCorr_comp
-    (hX : RelativeDimension X.obj.hom d) (hY : RelativeDimension Y.obj.hom e)
-    (hXY : RelativeDimension (prodBase X.obj.hom Y.obj.hom) (d + e))
-    (hXP : RelativeDimension (prodBase X.obj.hom 𝐏.obj.hom) (d + 0)) :
+    (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e)
+    (hXY : AlgebraicGeometry.RelativeDimension (prodBase X.obj.hom Y.obj.hom) (d + e))
+    (hXP : AlgebraicGeometry.RelativeDimension (prodBase X.obj.hom 𝐏.obj.hom) (d + 0)) :
     corrEquivCorrespondence k (X ⊗ Y).obj.hom 𝐏.obj.hom hXY relativeDimension_tensorUnit_hom
         ((0 + -(e : ℤ)) + 0 + -(d : ℤ))
         (SmoothProjectiveCorr.toCorr (X ⊗ Y) 𝐏 _ ((canonicalCorrespondenceCompositionData k).comp
@@ -290,8 +290,8 @@ theorem corrEquivCorrespondence_whiskerLeft_fundamentalClassCorr_comp
     compositionInt_projEmbedding_unitSection hX hXY]
 
 /-- `[X] ∘ ρ_X ∘ (1_X ⊗ [Y]) = [X × Y]` on homogeneous correspondences. -/
-theorem of_comp_comp_fundamentalClassCorr (hX : RelativeDimension X.obj.hom d)
-    (hY : RelativeDimension Y.obj.hom e) (hXY : RelativeDimension (X ⊗ Y).obj.hom (d + e)) :
+theorem of_comp_comp_fundamentalClassCorr (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d)
+    (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e) (hXY : AlgebraicGeometry.RelativeDimension (X ⊗ Y).obj.hom (d + e)) :
     DirectSum.of (fun i ↦ SmoothProjectiveCorr (X ⊗ Y) 𝐏 i) ((0 + -(e : ℤ)) + 0 + -(d : ℤ))
         ((canonicalCorrespondenceCompositionData k).comp
           ((canonicalCorrespondenceCompositionData k).comp
@@ -300,8 +300,8 @@ theorem of_comp_comp_fundamentalClassCorr (hX : RelativeDimension X.obj.hom d)
           (fundamentalClassCorr hX)) =
       DirectSum.of (fun i ↦ SmoothProjectiveCorr (X ⊗ Y) 𝐏 i) (-((d + e : ℕ) : ℤ))
         (fundamentalClassCorr hXY) := by
-  have hXY' : RelativeDimension (prodBase X.obj.hom Y.obj.hom) (d + e) := hXY
-  have hXP : RelativeDimension (prodBase X.obj.hom 𝐏.obj.hom) (d + 0) :=
+  have hXY' : AlgebraicGeometry.RelativeDimension (prodBase X.obj.hom Y.obj.hom) (d + e) := hXY
+  have hXP : AlgebraicGeometry.RelativeDimension (prodBase X.obj.hom 𝐏.obj.hom) (d + 0) :=
     (Nat.add_comm 0 d) ▸ relativeDimension_prodBase k X.obj.hom 𝐏.obj.hom hX
       relativeDimension_tensorUnit_hom
   refine of_eq_of_corrEquivCorrespondence hXY' relativeDimension_tensorUnit_hom
@@ -314,8 +314,8 @@ theorem of_comp_comp_fundamentalClassCorr (hX : RelativeDimension X.obj.hom d)
 
 /-- **`[X] ∘ ρ_X ∘ (1_X ⊗ [Y]) = [X × Y]`** in the category of correspondences, for `X`, `Y`
 equidimensional of dimensions `d`, `e`: on cycles both are the class of `(x, y) ↦ ((x, y), ⋆)`. -/
-theorem tensorHom_id_fundamentalClassHom_comp (hX : RelativeDimension X.obj.hom d)
-    (hY : RelativeDimension Y.obj.hom e) (hXY : RelativeDimension (X ⊗ Y).obj.hom (d + e)) :
+theorem tensorHom_id_fundamentalClassHom_comp (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d)
+    (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e) (hXY : AlgebraicGeometry.RelativeDimension (X ⊗ Y).obj.hom (d + e)) :
     (CorrespondenceCategory.tensorHom
         (𝟙 (GradedCompositionData.Obj.mk X : CorrespondenceCategory k))
         (fundamentalClassHom hY) ≫
@@ -333,8 +333,8 @@ theorem tensorHom_id_fundamentalClassHom_comp (hX : RelativeDimension X.obj.hom 
 
 /-- **`([X] ⊗ [Y]) ≫ λ = [X × Y]`** in the category of correspondences (Stacks 0FG7): on
 cycles, `[X] × [Y] = [X × Y]`. -/
-theorem tensorHom_fundamentalClassHom_comp_leftUnitorIso (hX : RelativeDimension X.obj.hom d)
-    (hY : RelativeDimension Y.obj.hom e) (hXY : RelativeDimension (X ⊗ Y).obj.hom (d + e)) :
+theorem tensorHom_fundamentalClassHom_comp_leftUnitorIso (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d)
+    (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e) (hXY : AlgebraicGeometry.RelativeDimension (X ⊗ Y).obj.hom (d + e)) :
     CorrespondenceCategory.tensorHom (fundamentalClassHom hX) (fundamentalClassHom hY) ≫
         (leftUnitorIso CorrespondenceCategory.tensorUnit).hom =
       fundamentalClassHom hXY := by
@@ -364,8 +364,8 @@ attribute [-instance] CorrespondenceCategory.monoidalCategoryStruct
 
 /-- **`([X] ⊗ [Y]) ≫ λ = [X × Y]`**, with the monoidal structure of the category of
 correspondences. -/
-theorem fundamentalClassHom_tensorHom_comp_leftUnitor (hX : RelativeDimension X.obj.hom d)
-    (hY : RelativeDimension Y.obj.hom e) (hXY : RelativeDimension (X ⊗ Y).obj.hom (d + e)) :
+theorem fundamentalClassHom_tensorHom_comp_leftUnitor (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d)
+    (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e) (hXY : AlgebraicGeometry.RelativeDimension (X ⊗ Y).obj.hom (d + e)) :
     (fundamentalClassHom hX ⊗ₘ fundamentalClassHom hY) ≫
         (λ_ (𝟙_ (CorrespondenceCategory k))).hom =
       fundamentalClassHom hXY := by
@@ -377,8 +377,8 @@ theorem fundamentalClassHom_tensorHom_comp_leftUnitor (hX : RelativeDimension X.
 
 /-- `([X] ⊗ [Y]) ≫ λ = 𝟙 ≫ [X × Y]` in the category of correspondences. -/
 theorem fundamentalClassHom_tensorHom_comp_leftUnitor_eq_id_comp
-    (hX : RelativeDimension X.obj.hom d) (hY : RelativeDimension Y.obj.hom e)
-    (hXY : RelativeDimension (X ⊗ Y).obj.hom (d + e)) :
+    (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e)
+    (hXY : AlgebraicGeometry.RelativeDimension (X ⊗ Y).obj.hom (d + e)) :
     (fundamentalClassHom hX ⊗ₘ fundamentalClassHom hY) ≫
         (λ_ (𝟙_ (CorrespondenceCategory k))).hom =
       𝟙 ((GradedCompositionData.Obj.mk X : CorrespondenceCategory k) ⊗

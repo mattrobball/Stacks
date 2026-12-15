@@ -11,7 +11,7 @@ public import StacksFrontier.AlgebraicGeometry.MoreMorphisms.FirstOrderThickenin
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry Opposite
 open Stacks.Sheaves.RingedSpaceDifferentials (sheafAdjunction)
-open Deformation.ToposThickening.RingedToposExtensionProblem
+open _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem
 
 universe u
 

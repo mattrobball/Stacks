@@ -48,14 +48,16 @@ The elided prefix is `AlgebraicGeometry`.
 * [Stacks Project, Tag 0AYU](https://stacks.math.columbia.edu/tag/0AYU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace CategoryTheory.Limits
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.CategoryTheory.Limits
 open scoped ZeroObject
 
 universe u
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 variable {C : Type*} [Category C] [Abelian C] {A B : C}
 
@@ -97,8 +99,9 @@ theorem shortExact_image_ι_cokernel_π (φ : A ⟶ B)
 end CategoryTheory.ShortComplex
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The universal map into the partial biproducts -/
 
@@ -133,7 +136,7 @@ theorem Scheme.Modules.biprodSeriesLift_comp_biprod_fst (G : ℕ → X.Modules) 
 /-- **The canonical map `𝒪_X ⟶ g_*𝒪_{X'}` for `X' = ∐_{j < N} Zⱼ ⟶ X`**, whose `j`-th
 component is the adjunction unit `𝒪_X ⟶ (iⱼ)_*𝒪_{Zⱼ}` of
 `SheafOfModules.unitToPushforwardObjUnit`. -/
-noncomputable def Scheme.Modules.pushforwardUnitSeriesMap {Zs : ℕ → Scheme.{u}}
+noncomputable def Scheme.Modules.pushforwardUnitSeriesMap {Zs : ℕ → AlgebraicGeometry.Scheme.{u}}
     (i : ∀ j, Zs j ⟶ X) (N : ℕ) :
     (show X.Modules from SheafOfModules.unit X.ringCatSheaf) ⟶
       Scheme.Modules.pushforwardUnitSeries i N :=
@@ -142,11 +145,11 @@ noncomputable def Scheme.Modules.pushforwardUnitSeriesMap {Zs : ℕ → Scheme.{
 
 /-- **The `j`-th component of the canonical map is the adjunction unit
 `𝒪_X ⟶ (iⱼ)_*𝒪_{Zⱼ}`.** -/
-theorem Scheme.Modules.pushforwardUnitSeriesMap_comp_biprod_snd {Zs : ℕ → Scheme.{u}}
+theorem Scheme.Modules.pushforwardUnitSeriesMap_comp_biprod_snd {Zs : ℕ → AlgebraicGeometry.Scheme.{u}}
     (i : ∀ j, Zs j ⟶ X) (j : ℕ) :
     (show (show X.Modules from SheafOfModules.unit X.ringCatSheaf) ⟶
         Scheme.Modules.pushforwardUnitSeries i j ⊞
-          (Scheme.Modules.pushforward (i j)).obj (SheafOfModules.unit (Zs j).ringCatSheaf) from
+          (AlgebraicGeometry.Scheme.Modules.pushforward (i j)).obj (SheafOfModules.unit (Zs j).ringCatSheaf) from
       Scheme.Modules.pushforwardUnitSeriesMap i (j + 1)) ≫ biprod.snd =
       SheafOfModules.unitToPushforwardObjUnit (i j).toRingCatSheafHom :=
   biprod.lift_snd _ _
@@ -155,20 +158,20 @@ theorem Scheme.Modules.pushforwardUnitSeriesMap_comp_biprod_snd {Zs : ℕ → Sc
 
 /-- The kernel and cokernel of a map `𝒪_X ⟶ g_*𝒪_{X'}`, and the kernel of the projection to the
 cokernel, are coherent. -/
-private theorem isCoherent_kernel_cokernel_of_pushforwardUnitSeries [IsLocallyNoetherian X]
-    {Zs : ℕ → Scheme.{u}} (i : ∀ j, Zs j ⟶ X) [∀ j, IsClosedImmersion (i j)] (N : ℕ)
+private theorem isCoherent_kernel_cokernel_of_pushforwardUnitSeries [AlgebraicGeometry.IsLocallyNoetherian X]
+    {Zs : ℕ → AlgebraicGeometry.Scheme.{u}} (i : ∀ j, Zs j ⟶ X) [∀ j, AlgebraicGeometry.IsClosedImmersion (i j)] (N : ℕ)
     (φ : (show X.Modules from SheafOfModules.unit X.ringCatSheaf) ⟶
       Scheme.Modules.pushforwardUnitSeries i N) :
-    SheafOfModules.IsCoherent (kernel φ) ∧
-      SheafOfModules.IsCoherent (kernel (cokernel.π φ)) ∧ SheafOfModules.IsCoherent (cokernel φ) :=
-  have hOX : SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf) :=
+    Root.SheafOfModules.IsCoherent (kernel φ) ∧
+      Root.SheafOfModules.IsCoherent (kernel (cokernel.π φ)) ∧ Root.SheafOfModules.IsCoherent (cokernel φ) :=
+  have hOX : Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent X
-  have hP : SheafOfModules.IsCoherent (Scheme.Modules.pushforwardUnitSeries i N) :=
+  have hP : Root.SheafOfModules.IsCoherent (Scheme.Modules.pushforwardUnitSeries i N) :=
     SheafOfModules.isCoherent_biprodSeries _
       (fun j => @isCoherent_pushforward_of_isClosedImmersion _ X (i j) _ _ _
         (@Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent _
           (isLocallyNoetherian_of_isClosedImmersion (i j)))) N
-  have hQ : SheafOfModules.IsCoherent (cokernel φ) :=
+  have hQ : Root.SheafOfModules.IsCoherent (cokernel φ) :=
     @SheafOfModules.cokernel_isCoherent _ _ _ _ _ hOX hP φ
   ⟨@SheafOfModules.kernel_isCoherent _ _ _ _ _ hOX hP φ,
     @SheafOfModules.kernel_isCoherent _ _ _ _ _ hP hQ (cokernel.π φ), hQ⟩
@@ -178,10 +181,10 @@ private theorem isCoherent_kernel_cokernel_of_pushforwardUnitSeries [IsLocallyNo
 terms coherent**: there are coherent `𝒦`, `𝒥`, `𝒬` and maps fitting into
 
 `0 ⟶ 𝒦 ⟶ 𝒪_X ⟶ 𝒥 ⟶ 0`,  `0 ⟶ 𝒥 ⟶ g_*𝒪_{X'} ⟶ 𝒬 ⟶ 0`. -/
-theorem Scheme.Modules.exists_shortExact_pair_pushforwardUnitSeries [IsLocallyNoetherian X]
-    {Zs : ℕ → Scheme.{u}} (i : ∀ j, Zs j ⟶ X) [∀ j, IsClosedImmersion (i j)] (N : ℕ) :
-    ∃ (Kr J Q : X.Modules) (_ : SheafOfModules.IsCoherent Kr)
-      (_ : SheafOfModules.IsCoherent J) (_ : SheafOfModules.IsCoherent Q)
+theorem Scheme.Modules.exists_shortExact_pair_pushforwardUnitSeries [AlgebraicGeometry.IsLocallyNoetherian X]
+    {Zs : ℕ → AlgebraicGeometry.Scheme.{u}} (i : ∀ j, Zs j ⟶ X) [∀ j, AlgebraicGeometry.IsClosedImmersion (i j)] (N : ℕ) :
+    ∃ (Kr J Q : X.Modules) (_ : Root.SheafOfModules.IsCoherent Kr)
+      (_ : Root.SheafOfModules.IsCoherent J) (_ : Root.SheafOfModules.IsCoherent Q)
       (a : Kr ⟶ SheafOfModules.unit X.ringCatSheaf)
       (b : SheafOfModules.unit X.ringCatSheaf ⟶ J) (wab : a ≫ b = 0)
       (_ : (ShortComplex.mk a b wab).ShortExact)
@@ -195,13 +198,13 @@ theorem Scheme.Modules.exists_shortExact_pair_pushforwardUnitSeries [IsLocallyNo
     cokernel (Scheme.Modules.pushforwardUnitSeriesMap i N), h.1, h.2.1, h.2.2,
     kernel.ι (Scheme.Modules.pushforwardUnitSeriesMap i N),
     Abelian.factorThruImage (Scheme.Modules.pushforwardUnitSeriesMap i N),
-    ShortComplex.kernel_ι_comp_factorThruImage _,
-    ShortComplex.shortExact_kernel_factorThruImage _
-      (ShortComplex.kernel_ι_comp_factorThruImage _),
+    CategoryTheory.ShortComplex.kernel_ι_comp_factorThruImage _,
+    CategoryTheory.ShortComplex.shortExact_kernel_factorThruImage _
+      (CategoryTheory.ShortComplex.kernel_ι_comp_factorThruImage _),
     Abelian.image.ι (Scheme.Modules.pushforwardUnitSeriesMap i N),
     cokernel.π (Scheme.Modules.pushforwardUnitSeriesMap i N),
-    ShortComplex.image_ι_comp_cokernel_π _,
-    ShortComplex.shortExact_image_ι_cokernel_π _ (ShortComplex.image_ι_comp_cokernel_π _)⟩
+    CategoryTheory.ShortComplex.image_ι_comp_cokernel_π _,
+    CategoryTheory.ShortComplex.shortExact_image_ι_cokernel_π _ (CategoryTheory.ShortComplex.image_ι_comp_cokernel_π _)⟩
 
 /-! ### The degree as a sum over the closed subschemes -/
 
@@ -211,34 +214,34 @@ of dimension at most one, closed immersions `iⱼ : Zⱼ ⟶ X`, and a map `φ :
 whose kernel and cokernel have zero-dimensional support, given that coherent modules on `X` have
 finite-dimensional cohomology ([Stacks, Tag 02O6]). -/
 theorem curveDegree_eq_sum_biprodSeries_of_supp_le_zero
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [IsProper f] {Zs : ℕ → Scheme.{u}}
-    (i : ∀ j, Zs j ⟶ X) [∀ j, IsClosedImmersion (i j)]
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsProper f] {Zs : ℕ → AlgebraicGeometry.Scheme.{u}}
+    (i : ∀ j, Zs j ⟶ X) [∀ j, AlgebraicGeometry.IsClosedImmersion (i j)]
     (hX : topologicalKrullDim X ≤ 1)
     (E : X.Modules) (n : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n] (N : ℕ)
     (φ : (show X.Modules from SheafOfModules.unit X.ringCatSheaf) ⟶
       Scheme.Modules.pushforwardUnitSeries i N)
-    (hsuppKernel : topologicalKrullDim (_root_.SheafOfModules.supp (kernel φ)) ≤ 0)
-    (hsuppCokernel : topologicalKrullDim (_root_.SheafOfModules.supp (cokernel φ)) ≤ 0)
-    (h02O6 : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+    (hsuppKernel : topologicalKrullDim (SheafOfModules.supp (kernel φ)) ≤ 0)
+    (hsuppCokernel : topologicalKrullDim (SheafOfModules.supp (cokernel φ)) ≤ 0)
+    (h02O6 : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ m, FiniteDimensional k (cohomologyOverField k f G m)) :
     curveDegree k f hX E n =
       ∑ j ∈ Finset.range N, @curveDegree k _ (Zs j) (i j ≫ f) _
-        (le_trans (IsClosedImmersion.isClosedEmbedding
+        (le_trans (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding
           (i j)).isInducing.topologicalKrullDim_le hX)
-        ((Scheme.Modules.pullback (i j)).obj E) n
+        ((AlgebraicGeometry.Scheme.Modules.pullback (i j)).obj E) n
         (isFiniteLocallyFreeOfRank_pullback (i j) E n) :=
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have h := isCoherent_kernel_cokernel_of_pushforwardUnitSeries i N φ
   curveDegree_eq_sum_biprodSeries_of_topologicalKrullDim_supp_le_zero k f i hX E n
     (kernel φ) (Abelian.image φ) (cokernel φ) h.1 h.2.1 h.2.2 N
     hsuppKernel hsuppCokernel
     (kernel.ι φ) (Abelian.factorThruImage φ)
-    (ShortComplex.kernel_ι_comp_factorThruImage φ)
-    (ShortComplex.shortExact_kernel_factorThruImage φ
-      (ShortComplex.kernel_ι_comp_factorThruImage φ))
-    (Abelian.image.ι φ) (cokernel.π φ) (ShortComplex.image_ι_comp_cokernel_π φ)
-    (ShortComplex.shortExact_image_ι_cokernel_π φ (ShortComplex.image_ι_comp_cokernel_π φ))
+    (CategoryTheory.ShortComplex.kernel_ι_comp_factorThruImage φ)
+    (CategoryTheory.ShortComplex.shortExact_kernel_factorThruImage φ
+      (CategoryTheory.ShortComplex.kernel_ι_comp_factorThruImage φ))
+    (Abelian.image.ι φ) (cokernel.π φ) (CategoryTheory.ShortComplex.image_ι_comp_cokernel_π φ)
+    (CategoryTheory.ShortComplex.shortExact_image_ι_cokernel_π φ (CategoryTheory.ShortComplex.image_ι_comp_cokernel_π φ))
     h02O6
 
 /-- **The degree of `ℰ` as a sum over the `Zⱼ`, at the canonical map**:
@@ -247,22 +250,22 @@ theorem curveDegree_eq_sum_biprodSeries_of_supp_le_zero
 cokernel of the canonical map `𝒪_X ⟶ g_*𝒪_{X'}` have zero-dimensional support, given that
 coherent modules on `X` have finite-dimensional cohomology ([Stacks, Tag 02O6]). -/
 theorem curveDegree_eq_sum_pushforwardUnitSeriesMap
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [IsProper f] {Zs : ℕ → Scheme.{u}}
-    (i : ∀ j, Zs j ⟶ X) [∀ j, IsClosedImmersion (i j)]
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsProper f] {Zs : ℕ → AlgebraicGeometry.Scheme.{u}}
+    (i : ∀ j, Zs j ⟶ X) [∀ j, AlgebraicGeometry.IsClosedImmersion (i j)]
     (hX : topologicalKrullDim X ≤ 1)
     (E : X.Modules) (n : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n] (N : ℕ)
-    (hsuppKernel : topologicalKrullDim (_root_.SheafOfModules.supp
+    (hsuppKernel : topologicalKrullDim (SheafOfModules.supp
       (kernel (Scheme.Modules.pushforwardUnitSeriesMap i N))) ≤ 0)
-    (hsuppCokernel : topologicalKrullDim (_root_.SheafOfModules.supp
+    (hsuppCokernel : topologicalKrullDim (SheafOfModules.supp
       (cokernel (Scheme.Modules.pushforwardUnitSeriesMap i N))) ≤ 0)
-    (h02O6 : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+    (h02O6 : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ m, FiniteDimensional k (cohomologyOverField k f G m)) :
     curveDegree k f hX E n =
       ∑ j ∈ Finset.range N, @curveDegree k _ (Zs j) (i j ≫ f) _
-        (le_trans (IsClosedImmersion.isClosedEmbedding
+        (le_trans (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding
           (i j)).isInducing.topologicalKrullDim_le hX)
-        ((Scheme.Modules.pullback (i j)).obj E) n
+        ((AlgebraicGeometry.Scheme.Modules.pullback (i j)).obj E) n
         (isFiniteLocallyFreeOfRank_pullback (i j) E n) :=
   curveDegree_eq_sum_biprodSeries_of_supp_le_zero k f i hX E n N
     (Scheme.Modules.pushforwardUnitSeriesMap i N) hsuppKernel hsuppCokernel h02O6
@@ -273,23 +276,23 @@ cokernel of the canonical map `𝒪_X ⟶ g_*𝒪_{X'}` lie in a subset `Z` of `
 `0`, given that coherent modules on `X` have finite-dimensional cohomology
 ([Stacks, Tag 02O6]). -/
 theorem curveDegree_eq_sum_pushforwardUnitSeriesMap_of_supp_subset
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [IsProper f] {Zs : ℕ → Scheme.{u}}
-    (i : ∀ j, Zs j ⟶ X) [∀ j, IsClosedImmersion (i j)]
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsProper f] {Zs : ℕ → AlgebraicGeometry.Scheme.{u}}
+    (i : ∀ j, Zs j ⟶ X) [∀ j, AlgebraicGeometry.IsClosedImmersion (i j)]
     (hX : topologicalKrullDim X ≤ 1)
     (E : X.Modules) (n : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n] (N : ℕ)
     (Z : Set X) (hZ : topologicalKrullDim Z ≤ 0)
-    (hsuppKernel : _root_.SheafOfModules.supp
+    (hsuppKernel : SheafOfModules.supp
       (kernel (Scheme.Modules.pushforwardUnitSeriesMap i N)) ⊆ Z)
-    (hsuppCokernel : _root_.SheafOfModules.supp
+    (hsuppCokernel : SheafOfModules.supp
       (cokernel (Scheme.Modules.pushforwardUnitSeriesMap i N)) ⊆ Z)
-    (h02O6 : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+    (h02O6 : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ m, FiniteDimensional k (cohomologyOverField k f G m)) :
     curveDegree k f hX E n =
       ∑ j ∈ Finset.range N, @curveDegree k _ (Zs j) (i j ≫ f) _
-        (le_trans (IsClosedImmersion.isClosedEmbedding
+        (le_trans (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding
           (i j)).isInducing.topologicalKrullDim_le hX)
-        ((Scheme.Modules.pullback (i j)).obj E) n
+        ((AlgebraicGeometry.Scheme.Modules.pullback (i j)).obj E) n
         (isFiniteLocallyFreeOfRank_pullback (i j) E n) :=
   curveDegree_eq_sum_pushforwardUnitSeriesMap k f i hX E n N
     (le_trans (topologicalKrullDim_le_of_subset hsuppKernel) hZ)
@@ -298,3 +301,4 @@ theorem curveDegree_eq_sum_pushforwardUnitSeriesMap_of_supp_subset
 end AlgebraicGeometry
 
 end
+end Stacks

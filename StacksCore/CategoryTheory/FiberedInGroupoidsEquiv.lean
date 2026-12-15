@@ -48,14 +48,15 @@ instead of re-defining local `IsFibered ∧ fibers-groupoid` shadows.
 
 @[expose] public section
 
-open CategoryTheory Functor
+namespace Stacks
+open _root_.CategoryTheory Functor
 
 namespace CategoryTheory.Functor.IsFiberedInGroupoids
 
 variable {𝒮 𝒞 : Type*} [Category 𝒮] [Category 𝒞] {p : 𝒮 ⥤ 𝒞}
 
 /-- In a CFG, any lift of a base morphism is strongly cartesian over it. -/
-private theorem isStronglyCartesian_of_isHomLift (hp : p.IsFiberedInGroupoids) {R S : 𝒞}
+private theorem isStronglyCartesian_of_isHomLift (hp : (IsFiberedInGroupoids p)) {R S : 𝒞}
     {a b : 𝒮} (f : R ⟶ S) (φ : a ⟶ b) [IsHomLift p f φ] : p.IsStronglyCartesian f φ := by
   have hdom : p.obj a = R := IsHomLift.domain_eq p f φ
   have hcod : p.obj b = S := IsHomLift.codomain_eq p f φ
@@ -77,24 +78,24 @@ private theorem isStronglyCartesian_of_isHomLift (hp : p.IsFiberedInGroupoids) {
     rw [hg']; simp only [this]; simp
 
 /-- In a CFG, every morphism is strongly cartesian over its own image. -/
-theorem isStronglyCartesian (hp : p.IsFiberedInGroupoids) {x y : 𝒮} (φ : y ⟶ x) :
+theorem isStronglyCartesian (hp : (IsFiberedInGroupoids p)) {x y : 𝒮} (φ : y ⟶ x) :
     p.IsStronglyCartesian (p.map φ) φ :=
   isStronglyCartesian_of_isHomLift hp (p.map φ) φ
 
 /-- In a CFG, any lift of a base morphism is strongly cartesian over it. -/
-theorem isStronglyCartesian_homLift (hp : p.IsFiberedInGroupoids) {R S : 𝒞} {a b : 𝒮}
+theorem isStronglyCartesian_homLift (hp : (IsFiberedInGroupoids p)) {R S : 𝒞} {a b : 𝒮}
     (f : R ⟶ S) (φ : a ⟶ b) [IsHomLift p f φ] : p.IsStronglyCartesian f φ :=
   isStronglyCartesian_of_isHomLift hp f φ
 
 /-- A category fibred in groupoids is a fibred category. -/
-theorem isFibered (hp : p.IsFiberedInGroupoids) : p.IsFibered :=
+theorem isFibered (hp : (IsFiberedInGroupoids p)) : p.IsFibered :=
   IsFibered.of_exists_isStronglyCartesian (fun a R f => by
     obtain ⟨b, φ, hφ⟩ := hp.exists_lift f a rfl
     have := hφ
     exact ⟨b, φ, hp.isStronglyCartesian_homLift f φ⟩)
 
 /-- Each fibre of a category fibred in groupoids is a groupoid. -/
-theorem fiber_isGroupoid (hp : p.IsFiberedInGroupoids) (S : 𝒞) :
+theorem fiber_isGroupoid (hp : (IsFiberedInGroupoids p)) (S : 𝒞) :
     IsGroupoid (p.Fiber S) where
   all_isIso {a b} f := by
     set φ0 : (Fiber.fiberInclusion (p := p) (S := S)).obj a ⟶
@@ -105,11 +106,11 @@ theorem fiber_isGroupoid (hp : p.IsFiberedInGroupoids) (S : 𝒞) :
       simpa using IsHomLift.inv (p := p) (f := 𝟙 S) (φ := φ0)
     refine ⟨⟨⟨@CategoryTheory.inv _ _ _ _ φ0 hf, hinv⟩, ?_, ?_⟩⟩
     · apply Fiber.fiberInclusion.map_injective
-      simp only [Functor.map_comp, Functor.map_id]
+      simp only [Functor.map_comp, CategoryTheory.Functor.map_id]
       change φ0 ≫ @CategoryTheory.inv _ _ _ _ φ0 hf = _
       simp
     · apply Fiber.fiberInclusion.map_injective
-      simp only [Functor.map_comp, Functor.map_id]
+      simp only [Functor.map_comp, CategoryTheory.Functor.map_id]
       change @CategoryTheory.inv _ _ _ _ φ0 hf ≫ φ0 = _
       simp
 
@@ -121,7 +122,7 @@ theorem everyStronglyCartesian_of_fiberGroupoid [p.IsFibered]
   -- chosen strongly cartesian lift of `p.map φ` ending at `x`
   set w : 𝒮 := IsPreFibered.pullbackObj (rfl : p.obj x = p.obj x) (p.map φ) with hw
   set φc : w ⟶ x := IsPreFibered.pullbackMap (rfl : p.obj x = p.obj x) (p.map φ) with hφc
-  have : p.IsHomLift (p.map φ) φ := IsHomLift.map φ
+  have : p.IsHomLift (p.map φ) φ := Functor.IsHomLift.map φ
   -- factor φ through φc: v : y ⟶ w over 𝟙, with v ≫ φc = φ
   set v : y ⟶ w := IsStronglyCartesian.map p (p.map φ) φc
     (show p.map φ = 𝟙 (p.obj y) ≫ p.map φ by simp) φ with hv
@@ -147,23 +148,23 @@ theorem everyStronglyCartesian_of_fiberGroupoid [p.IsFibered]
 
 /-- **Reverse direction (Stacks 003V).** A fibred category whose fibres are
 groupoids is a category fibred in groupoids. -/
-theorem mk' [p.IsFibered] (hg : ∀ S, IsGroupoid (p.Fiber S)) : p.IsFiberedInGroupoids where
+theorem mk' [p.IsFibered] (hg : ∀ S, IsGroupoid (p.Fiber S)) : (IsFiberedInGroupoids p) where
   exists_lift {V U} f x hx :=
     ⟨IsPreFibered.pullbackObj hx f, IsPreFibered.pullbackMap hx f, inferInstance⟩
   unique_lift {x y z} φ ψ f hf := by
     have := everyStronglyCartesian_of_fiberGroupoid hg φ
-    have : p.IsHomLift (f ≫ p.map φ) ψ := by rw [hf]; exact IsHomLift.map ψ
+    have : p.IsHomLift (f ≫ p.map φ) ψ := by rw [hf]; exact Functor.IsHomLift.map ψ
     obtain ⟨χ, ⟨hχlift, hχcomp⟩, huniq⟩ :=
       IsStronglyCartesian.universal_property p (p.map φ) φ f (f ≫ p.map φ) rfl ψ
     refine ⟨χ, ⟨by simpa using IsHomLift.fac' p f χ, hχcomp⟩, ?_⟩
     intro χ' ⟨hχ'map, hχ'comp⟩
-    exact huniq χ' ⟨hχ'map ▸ IsHomLift.map χ', hχ'comp⟩
+    exact huniq χ' ⟨hχ'map ▸ Functor.IsHomLift.map χ', hχ'comp⟩
 
 /-- **Stacks 003V (Lemma 4.35.2).** A functor `p : 𝒮 ⥤ 𝒞` is fibred in groupoids
 if and only if it is a fibred category all of whose fibres are groupoids. -/
 @[stacks 003V]
 theorem iff_isFibered_and_fiber_isGroupoid :
-    p.IsFiberedInGroupoids ↔ p.IsFibered ∧ ∀ S, IsGroupoid (p.Fiber S) := by
+    (IsFiberedInGroupoids p) ↔ p.IsFibered ∧ ∀ S, IsGroupoid (p.Fiber S) := by
   constructor
   · intro hp
     exact ⟨hp.isFibered, hp.fiber_isGroupoid⟩
@@ -172,3 +173,4 @@ theorem iff_isFibered_and_fiber_isGroupoid :
     exact mk' hg
 
 end CategoryTheory.Functor.IsFiberedInGroupoids
+end Stacks

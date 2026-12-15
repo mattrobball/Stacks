@@ -27,6 +27,7 @@ the outer open into the object scheme is automatic.
 * [Stacks Project, Tag 0APB](https://stacks.math.columbia.edu/tag/0APB)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace Stacks.Groupoids
@@ -34,38 +35,39 @@ open CategoryTheory TopologicalSpace Stacks.Groupoids
 universe u
 
 namespace AlgebraicGeometry.GroupoidScheme
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The source of the identity arrow at an object is that object. -/
 private theorem source_identity_apply (G : GroupoidScheme S) (x : G.objects.left) :
     G.source.left.base (G.identity.left.base x) = x := by
-  simpa [Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply] using
+  simpa [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply] using
     congrArg (fun f => f.left.base x) G.source_identity
 
 /-- The target of the identity arrow at an object is that object. -/
 private theorem target_identity_apply (G : GroupoidScheme S) (x : G.objects.left) :
     G.target.left.base (G.identity.left.base x) = x := by
-  simpa [Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply] using
+  simpa [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply] using
     congrArg (fun f => f.left.base x) G.target_identity
 
 /-- The source of the inverse of an arrow is the target of that arrow. -/
 theorem source_inverse_apply (G : GroupoidScheme S) (r : G.arrows.left) :
     G.source.left.base (G.inverse.left.base r) = G.target.left.base r := by
-  simpa [Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply] using
+  simpa [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply] using
     congrArg (fun f => f.left.base r) G.source_inverse
 
 /-- The target of the inverse of an arrow is the source of that arrow. -/
 private theorem target_inverse_apply (G : GroupoidScheme S) (r : G.arrows.left) :
     G.target.left.base (G.inverse.left.base r) = G.source.left.base r := by
-  simpa [Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply] using
+  simpa [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply] using
     congrArg (fun f => f.left.base r) G.target_inverse
 
 /-- A point in the closure of the saturation of a closed set is a specialization of a point of
 that saturation. -/
 private theorem exists_specializes_of_mem_target_image_source_preimage_closure
     (G : GroupoidScheme S)
-    [QuasiCompact G.target.left] [QuasiCompact G.source.left]
+    [AlgebraicGeometry.QuasiCompact G.target.left] [AlgebraicGeometry.QuasiCompact G.source.left]
     (Z : Closeds G.objects.left) (x : G.objects.left)
     (hx : x ∈ closure (G.target.left.base ''
       (G.source.left.base ⁻¹' (Z : Set G.objects.left)))) :
@@ -74,20 +76,20 @@ private theorem exists_specializes_of_mem_target_image_source_preimage_closure
   let F : Closeds G.arrows.left :=
     ⟨G.source.left.base ⁻¹' (Z : Set G.objects.left),
       Z.isClosed'.preimage G.source.left.continuous⟩
-  let J : G.arrows.left.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal F
+  let J : G.arrows.left.IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal F
   let j : J.subscheme ⟶ G.arrows.left := J.subschemeι
   let f : J.subscheme ⟶ G.objects.left := j ≫ G.target.left
   have hrange : Set.range f.base = G.target.left.base ''
       (G.source.left.base ⁻¹' (Z : Set G.objects.left)) := by
-    rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp]
-    rw [Scheme.IdealSheafData.range_subschemeι]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
     simp [J, F]
   have hx' : x ∈ f.ker.support := by
     change x ∈ (f.ker.support : Set G.objects.left)
-    rw [Scheme.Hom.support_ker]
+    rw [AlgebraicGeometry.Scheme.Hom.support_ker]
     simpa [hrange] using hx
   have hxrange : x ∈ Set.range f.imageι.base := by
-    rw [Scheme.Hom.imageι, Scheme.IdealSheafData.range_subschemeι]
+    rw [AlgebraicGeometry.Scheme.Hom.imageι, AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
     exact hx'
   obtain ⟨z, rfl⟩ := hxrange
   obtain ⟨a, ha⟩ := exists_specializes_of_image_point f z
@@ -97,19 +99,19 @@ private theorem exists_specializes_of_mem_target_image_source_preimage_closure
   have hJ : (J.support : Set G.arrows.left) = (F : Set G.arrows.left) := by
     simp [J]
   change j.base a ∈ (F : Set G.arrows.left)
-  rw [← hJ, ← Scheme.IdealSheafData.range_subschemeι]
+  rw [← hJ, ← AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
   exact ⟨a, rfl⟩
 
 /-- When the target map is flat, the saturation of an open set is stable under
 generalization. -/
 private theorem target_image_source_preimage_is_generization_closed
-    (G : GroupoidScheme S) [Flat G.target.left] (W : G.objects.left.Opens) :
+    (G : GroupoidScheme S) [AlgebraicGeometry.Flat G.target.left] (W : G.objects.left.Opens) :
     ∀ ⦃x y : G.objects.left⦄, x ∈ G.target.left.base ''
       (G.source.left.base ⁻¹' (W : Set G.objects.left)) → y ⤳ x →
         y ∈ G.target.left.base ''
           (G.source.left.base ⁻¹' (W : Set G.objects.left)) := by
   rintro x y ⟨r, hrW, rfl⟩ hxy
-  obtain ⟨r', hrr', htr'⟩ := (Flat.generalizingMap G.target.left) hxy
+  obtain ⟨r', hrr', htr'⟩ := (AlgebraicGeometry.Flat.generalizingMap G.target.left) hxy
   exact ⟨r', (hrr'.map G.source.left.continuous).mem_open W.is_open' hrW, htr'⟩
 
 /-- **Stacks Project, Tag 0APB.** A quasi-compact open in the object scheme of a quasi-compact
@@ -117,8 +119,8 @@ flat groupoid scheme has an invariant open neighbourhood contained in a quasi-co
 @[stacks 0APB]
 theorem exists_invariant_open_between_compact_opens
     (G : GroupoidScheme S)
-    [QuasiCompact G.source.left] [Flat G.source.left]
-    [QuasiCompact G.target.left] [Flat G.target.left]
+    [AlgebraicGeometry.QuasiCompact G.source.left] [AlgebraicGeometry.Flat G.source.left]
+    [AlgebraicGeometry.QuasiCompact G.target.left] [AlgebraicGeometry.Flat G.target.left]
     [QuasiSeparatedSpace G.objects.left]
     (W : G.objects.left.Opens) (hW : IsCompact (W : Set G.objects.left)) :
     ∃ (V W' : G.objects.left.Opens),
@@ -163,7 +165,7 @@ theorem exists_invariant_open_between_compact_opens
     obtain ⟨y, hyT, hys⟩ :=
       exists_specializes_of_mem_target_image_source_preimage_closure G Z
         (G.source.left.base r) hr
-    obtain ⟨r', hrr', hsr'⟩ := (Flat.generalizingMap G.source.left) hys
+    obtain ⟨r', hrr', hsr'⟩ := (AlgebraicGeometry.Flat.generalizingMap G.source.left) hys
     have htargetT : G.target.left.base r' ∈ T := hTinv r' (hsr' ▸ hyT)
     exact closure_mono (Set.singleton_subset_iff.mpr htargetT)
       (specializes_iff_mem_closure.mp (hrr'.map G.target.left.continuous))
@@ -194,3 +196,4 @@ theorem exists_invariant_open_between_compact_opens
 end AlgebraicGeometry.GroupoidScheme
 
 end
+end Stacks

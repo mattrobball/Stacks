@@ -42,9 +42,10 @@ form a `AlgebraicGeometry.Space.SiteChangeTower`
 * [Stacks Project, Tag 07X8](https://stacks.math.columbia.edu/tag/07X8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
@@ -71,7 +72,7 @@ theorem isIso_schemeSpaceFunctor_map_eqToHom {U V : BigFppfOver B S hS} (e : U =
 
 /-- Flatness over a target composed with an isomorphism is flatness over the target. -/
 theorem isFlatOver_of_isFlatOver_comp_isIso {X Y Y' : AlgebraicSpaces B S hS} (q : X ⟶ Y)
-    (ρ : Y ⟶ Y') [IsIso ρ] (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+    (ρ : Y ⟶ Y') [IsIso ρ] (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (h : IsFlatOver B S hS X.property (q ≫ ρ).hom F) : IsFlatOver B S hS X.property q.hom F := by
   have : IsIso (inv ρ).hom := inferInstanceAs (IsIso ((ObjectProperty.ι _).map (inv ρ)))
   have h1 := isFlatOver_comp_of_isFlat B S hS (q ≫ ρ) (inv ρ) F h (isFlat_of_isIso _ Y.property)
@@ -376,16 +377,16 @@ theorem comp_mk_eq_mk {A₀ A₁ X : CoherentObject D} (m : CoherentHom A₀ A�
   subst hb
   have e : D.compComparison b c₁ = modulePullbackTriangle B S hS hk :=
     D.compComparison_eq_modulePullbackTriangle b c₁ hk
-  have hfib : Functor.fibreComp (D.compComparison b c₁) f g₁ = g₀ := by
-    rw [Functor.fibreComp, e]
+  have hfib : CategoryTheory.Functor.fibreComp (D.compComparison b c₁) f g₁ = g₀ := by
+    rw [CategoryTheory.Functor.fibreComp, e]
     exact h
-  change CoherentHom.mk (b ≫ c₁) (Functor.fibreComp (D.compComparison b c₁) f g₁) _ = _
+  change CoherentHom.mk (b ≫ c₁) (CategoryTheory.Functor.fibreComp (D.compComparison b c₁) f g₁) _ = _
   congr 1
 
 /-- `comp_mk_eq_mk` for an object given by its components. -/
 theorem comp_mk_eq_mk_of {A₀ A₁ : CoherentObject D} (T : SchemesOver D.Y)
-    (G : Modules.{u, u} B S hS (D.space T).obj (D.space T).property) (hGq : G.IsQuasicoherentOnSite)
-    (hfp : G.IsFinitePresentationOnSite)
+    (G : Modules.{u, u} B S hS (D.space T).obj (D.space T).property) (hGq : (SheafOfModules.IsQuasicoherentOnSite G))
+    (hfp : (SheafOfModules.IsFinitePresentationOnSite G))
     (hflat : IsFlatOver B S hS (D.space T).property (D.projection T).hom G)
     (hps : ∃ (hp : IsLocallyOfFiniteType B S hS (D.projection T).hom)
       (hU : IsClosed (D.support T G)),
@@ -536,7 +537,7 @@ theorem exists_realization (hsep : IsSeparated B S hS D.f.hom) :
   have := D.fact_space_of A hA T₀ hT₀
   obtain ⟨G, hG, hGp, ψ, hψ⟩ := D.exists_algebraization A c hA L hL t T₀ hT₀ a ha hta hsep
   have hπft := D.isFiniteType_projectionTo A hA hT₀
-  have hGq : G.IsQuasicoherentOnSite := hG.toIsQuasicoherentOnSite
+  have hGq : (SheafOfModules.IsQuasicoherentOnSite G) := hG.toIsQuasicoherentOnSite
   have hT := D.levelTower A hA hT₀ (fun n => (L n).T) a (fun n => (t n).base) hta
     (D.levelIso A c L hL) (D.levelIso_spec' A c hA L hL T₀ hT₀ a ha)
   have hflatπ : IsFlatOver B S hS (D.space T₀).property (D.projectionTo A hA hT₀).hom G :=
@@ -548,7 +549,7 @@ theorem exists_realization (hsep : IsSeparated B S hS D.f.hom) :
       G hGq hflatπ
   have hp₀ := D.isLocallyOfFiniteType_projection_of A hA T₀ hT₀
   have hprop := (D.hasProperSupport_projectionTo_iff A hA hT₀ hp₀ hπft.1 _).1 hGp
-  have hfp : G.IsFinitePresentationOnSite :=
+  have hfp : (SheafOfModules.IsFinitePresentationOnSite G) :=
     (isCoherent_iff_isFinitePresentationOnSite B S hS _ _ G).1 hG
   have hps : ∃ (hp : IsLocallyOfFiniteType B S hS (D.projection T₀).hom)
       (hU : IsClosed (D.support T₀ G)),
@@ -956,3 +957,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

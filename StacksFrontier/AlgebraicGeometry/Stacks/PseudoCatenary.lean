@@ -123,36 +123,39 @@ cospan.
 * [Stacks Project, Tag 0DRW](https://stacks.math.columbia.edu/tag/0DRW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Local finite type of a morphism of representable algebraic spaces is local finite type of
 the morphism of schemes.** The chart condition of Stacks 03MJ, tested at the identity charts of
 source and target, is the conclusion. -/
 theorem locallyOfFiniteType_of_isLocallyOfFiniteType_yonedaMap {U V : BigFppfOver B S hS}
     (g : U ⟶ V) (hg : IsLocallyOfFiniteType B S hS (yoneda.map g)) :
-    LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) :=
+    AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) :=
   hg U V (yoneda.map (𝟙 U)) (yoneda.map (𝟙 V)) g
     ((presheaf_yoneda_map_etale_iff B S hS (𝟙 U)).2
-      (by simpa using inferInstanceAs (Etale (𝟙 ((BigFppfOver.toScheme B S hS).obj U)))))
+      (by simpa using inferInstanceAs (AlgebraicGeometry.Etale (𝟙 ((BigFppfOver.toScheme B S hS).obj U)))))
     ((presheaf_yoneda_map_etale_iff B S hS (𝟙 V)).2
-      (by simpa using inferInstanceAs (Etale (𝟙 ((BigFppfOver.toScheme B S hS).obj V)))))
+      (by simpa using inferInstanceAs (AlgebraicGeometry.Etale (𝟙 ((BigFppfOver.toScheme B S hS).obj V)))))
     (by simp)
 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A 1-morphism locally of finite type between the algebraic stacks of two schemes over `S`
 comes from a morphism of the site which is locally of finite type.** The universal
@@ -163,7 +166,7 @@ theorem exists_schemeMap_locallyOfFiniteType_of_schemeStackHom
     {W U : BigFppfOver B S hS}
     (q : schemeStack.{u, w} B S hS W ⟶ schemeStack.{u, w} B S hS U)
     (hq : AlgebraicStacks.IsLocallyOfFiniteType B S hS q) :
-    ∃ g : W ⟶ U, LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) := by
+    ∃ g : W ⟶ U, AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) := by
   have hft := Space.isSmoothLocalOnSourceAndTarget_locallyOfFiniteType B S hS
   have hsome := (hasPropertyOnEverySmoothDiagram_iff_some.{u, w} B S hS
     (fun _ _ k => Space.IsLocallyOfFiniteType B S hS k) hft
@@ -173,13 +176,13 @@ theorem exists_schemeMap_locallyOfFiniteType_of_schemeStackHom
     (schemeStack.{u, w} B S hS W).property (schemeStack.{u, w} B S hS U).property
     (yoneda.obj W) (yoneda.obj U)
     (isAlgebraicSpace_yoneda B S hS W) (isAlgebraicSpace_yoneda B S hS U)
-    (PresheafOfCategories.sliceElementsEquivalenceOver W)
-    (PresheafOfCategories.sliceElementsEquivalenceOver U) q.hom).mp hsome
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) q.hom).mp hsome
   refine ⟨yoneda.preimage
     (representingMap B S hS (schemeStack.{u, w} B S hS W).val
       (schemeStack.{u, w} B S hS U).val (yoneda.obj W) (yoneda.obj U)
-      (PresheafOfCategories.sliceElementsEquivalenceOver W)
-      (PresheafOfCategories.sliceElementsEquivalenceOver U) q.hom), ?_⟩
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) q.hom), ?_⟩
   exact Space.locallyOfFiniteType_of_isLocallyOfFiniteType_yonedaMap B S hS _
     (by rwa [yoneda.map_preimage])
 
@@ -189,7 +192,7 @@ private theorem exists_schemeMap_locallyOfFiniteType_of_isSmooth_comp
     {W U : BigFppfOver B S hS} {𝒳 : Stack.AlgebraicStacks.{u, w} B S hS}
     (c : schemeStack.{u, w} B S hS W ⟶ 𝒳) (d : 𝒳 ⟶ schemeStack.{u, w} B S hS U)
     (hc : AlgebraicStacks.IsSmooth B S hS c) (hd : AlgebraicStacks.IsLocallyOfFiniteType B S hS d) :
-    ∃ g : W ⟶ U, LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) :=
+    ∃ g : W ⟶ U, AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) :=
   exists_schemeMap_locallyOfFiniteType_of_schemeStackHom B S hS (c ≫ d)
     (AlgebraicStacks.isLocallyOfFiniteType_comp B S hS c d
       (AlgebraicStacks.isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS
@@ -201,19 +204,19 @@ chart `U ⟶ 𝒳` is locally of finite type, hence so is the composite `U ⟶ �
 applies.
 
 Surjectivity of the chart plays no part: only local finite type of the composite is used. -/
-theorem isUniversallyCatenary_of_isSmooth_schemeStack [IsLocallyNoetherian S]
+theorem isUniversallyCatenary_of_isSmooth_schemeStack [AlgebraicGeometry.IsLocallyNoetherian S]
     (hcat : Scheme.IsUniversallyCatenary S) (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
     (h𝒳 : AlgebraicStacks.IsLocallyOfFiniteType B S hS (structureMorphism B S hS 𝒳))
     (U : BigFppfOver B S hS) (a : schemeStack.{u, w} B S hS U ⟶ 𝒳)
     (ha : AlgebraicStacks.IsSmooth B S hS a) :
-    ∃ hU : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U),
+    ∃ hU : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U),
       @Scheme.IsUniversallyCatenary _ hU := by
   obtain ⟨g, hg⟩ := exists_schemeMap_locallyOfFiniteType_of_isSmooth_comp B S hS a
     (structureMorphism B S hS 𝒳) ha h𝒳
-  let : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj (Over.mk (𝟙 (B.obj hS)))) :=
-    inferInstanceAs (IsLocallyNoetherian S)
-  have hU : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
-    LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B S hS).map g)
+  let : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj (Over.mk (𝟙 (B.obj hS)))) :=
+    inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian S)
+  have hU : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B S hS).map g)
   exact ⟨hU, Scheme.isUniversallyCatenary_of_locallyOfFiniteType
     ((BigFppfOver.toScheme B S hS).map g) hcat⟩
 
@@ -223,7 +226,7 @@ universally catenary scheme `S` is pseudo-catenary.
 Any smooth surjective scheme atlas serves as the witness, its source being universally catenary
 by `AlgebraicGeometry.Stack.isUniversallyCatenary_of_isSmooth_schemeStack`. -/
 @[stacks 0DRV]
-theorem isPseudoCatenary_of_isLocallyOfFiniteType_over_scheme [IsLocallyNoetherian S]
+theorem isPseudoCatenary_of_isLocallyOfFiniteType_over_scheme [AlgebraicGeometry.IsLocallyNoetherian S]
     (hcat : Scheme.IsUniversallyCatenary S) (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
     (h𝒳 : AlgebraicStacks.IsLocallyOfFiniteType B S hS (structureMorphism B S hS 𝒳)) :
     AlgebraicStacks.IsPseudoCatenary B S hS 𝒳 := by
@@ -244,22 +247,22 @@ theorem isPseudoCatenary_of_isLocallyOfFiniteType {𝒳 𝒴 : Stack.AlgebraicSt
     (h𝒳 : AlgebraicStacks.IsPseudoCatenary B S hS 𝒳) :
     AlgebraicStacks.IsPseudoCatenary B S hS 𝒴 := by
   obtain ⟨U, a, haSurj, haSmooth, hU, haCat⟩ := h𝒳
-  set Q : Bicategory.TwoCommSq f a := twoFibreProductSquareAlgebraicStacks B S hS f a
-  have hQ : Bicategory.IsTwoFibreProduct Q :=
+  set Q : CategoryTheory.Bicategory.TwoCommSq f a := twoFibreProductSquareAlgebraicStacks B S hS f a
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS f a
   have hfstSmooth : AlgebraicStacks.IsSmooth B S hS Q.fst :=
     AlgebraicStacks.isSmooth_baseChange B S hS a f Q hQ haSmooth
   have hfstSurj : IsSurjective B S hS Q.fst :=
     isSurjective_of_isTwoFibreProduct B S hS Q.swap
-      (Bicategory.isTwoFibreProduct_swap hQ) haSurj
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ) haSurj
   have hsndType : AlgebraicStacks.IsLocallyOfFiniteType B S hS Q.snd :=
     AlgebraicStacks.isLocallyOfFiniteType_baseChange B S hS f a Q.swap
-      (Bicategory.isTwoFibreProduct_swap hQ) hf
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ) hf
   obtain ⟨V, c, hcSmooth, hcSurj⟩ := exists_smooth_surjective_schemeStack B S hS Q.pt
   obtain ⟨g, hg⟩ :=
     exists_schemeMap_locallyOfFiniteType_of_isSmooth_comp B S hS c Q.snd hcSmooth hsndType
-  have hV : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
-    LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B S hS).map g)
+  have hV : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B S hS).map g)
   exact ⟨V, c ≫ Q.fst,
     isSurjective_comp B S hS c Q.fst hcSurj hfstSurj,
     AlgebraicStacks.isSmooth_comp B S hS c Q.fst hcSmooth hfstSmooth,
@@ -270,3 +273,4 @@ theorem isPseudoCatenary_of_isLocallyOfFiniteType {𝒳 𝒴 : Stack.AlgebraicSt
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

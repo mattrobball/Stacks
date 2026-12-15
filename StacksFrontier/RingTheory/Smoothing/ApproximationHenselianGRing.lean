@@ -140,7 +140,7 @@ theorem indSmooth_adicCompletion_maximalIdeal_of_isLocalization
         (algebraMap R (AdicCompletion (maximalIdeal R) R))
         (isRegularRingHom_of_isLocalization M)
         (isRegularRingHom_algebraMap_adicCompletion hG (maximalIdeal R))
-        (fun p _ ↦ p.isNoetherianRing_fiber _)))
+        (fun p _ ↦ (Stacks.Ideal.isNoetherianRing_fiber p _))))
 
 /-- The hypothesis that Lemma 0AH5 and Theorem 07QZ carry in place of their appeal to Popescu's
 theorem holds for a G-ring. -/

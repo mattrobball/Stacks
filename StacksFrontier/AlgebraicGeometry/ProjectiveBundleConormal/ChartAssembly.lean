@@ -70,7 +70,7 @@ is a deterministic timeout at `whnf`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MonoidalCategory Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.ProjectiveBundleSplitting
 open Stacks.SymGraded
@@ -82,7 +82,7 @@ open Stacks.SheafOfModules (tensorSectionsAt)
 universe u
 
 /-- Two successive restriction maps of a presheaf of modules on opens compose to the one. -/
-private theorem map_map_homOfLE_apply {T : TopCat.{u}} {R : (TopologicalSpace.Opens T)ᵒᵖ ⥤ RingCat}
+private theorem _root_.Stacks.map_map_homOfLE_apply {T : TopCat.{u}} {R : (TopologicalSpace.Opens T)ᵒᵖ ⥤ RingCat}
     (M : PresheafOfModules R) {U V W : TopologicalSpace.Opens T} (hUV : U ≤ V) (hVW : V ≤ W)
     (hUW : U ≤ W) (m : M.obj (op W)) :
     M.map (homOfLE hUV).op (M.map (homOfLE hVW).op m) = M.map (homOfLE hUW).op m :=
@@ -329,7 +329,7 @@ theorem exists_conormalCanonicalMap_val_app_tensorSectionsAt_ratio
               (Stacks.SheafOfModules.Invertible.tensorPower X.presheaf X.ringCatSheaf.property
                 Q.L (-1)) κ w) =
           (Stacks.CartierConormal.conormalSheafIsoPullbackSelf σ).inv.val.app (op W)
-            (Scheme.Modules.pullbackSection σ (kernel (structureSheafUnit σ))
+            (AlgebraicGeometry.Scheme.Modules.pullbackSection σ (kernel (structureSheafUnit σ))
               (tautologicalChart E W t) W
               (le_preimage_tautologicalChart E Q hσ e hqe W t hW eL ht) y) := by
   obtain ⟨w₀, hw, hpin⟩ :=
@@ -359,7 +359,7 @@ end Transport
 
 section Coordinate
 
-open SymmetricAlgebra
+open _root_.SymmetricAlgebra
 open Stacks.ClosedImmersion Stacks.ClosedImmersion.AffineConormal
 open Stacks.ClosedImmersion.IdealSheafAffine
 
@@ -409,7 +409,7 @@ end Coordinate
 
 section SourceCoordinate
 
-open SymmetricAlgebra
+open _root_.SymmetricAlgebra
 
 variable {X : Scheme.{u}} (E : X.Modules) [E.IsQuasicoherent]
   (Q : Stacks.Divisors.InvertibleQuotient X E)
@@ -774,7 +774,7 @@ theorem conormalCanonicalMap_restrict_eq_taut
     (conormalCanonicalMap E Q hσ e hqe) ⊤ _) ?_
   refine Eq.trans (val_app_ι_image_top_of_val_app (conormalCanonicalMap E Q hσ e hqe) W _
     ((Stacks.CartierConormal.conormalSheafIsoPullbackSelf σ).inv.val.app (op W)
-      (Scheme.Modules.pullbackSection σ (kernel (structureSheafUnit σ))
+      (AlgebraicGeometry.Scheme.Modules.pullbackSection σ (kernel (structureSheafUnit σ))
         (tautologicalChart E W t) W hWV y)) ?_) ?_
   · refine Eq.trans (congrArg
       (fun z : Γ(kernel Q.q ⊗ Stacks.SheafOfModules.Invertible.tensorPower X.presheaf

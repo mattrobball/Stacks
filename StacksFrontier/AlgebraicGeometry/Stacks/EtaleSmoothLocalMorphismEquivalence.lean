@@ -48,15 +48,17 @@ the pasted rectangle on the nose; its smoothness is that of `b`, through the rig
 * [Stacks Project, Tag 0CIG](https://stacks.math.columbia.edu/tag/0CIG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The universal étale-smooth diagram test is invariant under precomposition with an
 equivalence.** Let `f₁ : 𝒳₁ ⟶ 𝒴` and `f₂ : 𝒳₂ ⟶ 𝒴` be 1-morphisms of algebraic stacks over `S`
@@ -73,18 +75,18 @@ theorem hasPropertyOnEveryEtaleSmoothDiagram_of_isEquivalence_comp
   intro U V hU hV a b h η hb hk
   -- the square `E` over `(𝟙 𝒴, f₂)` with legs `f₁` and `φ`, a 2-fibre product since `φ` is an
   -- equivalence
-  let E : Bicategory.TwoCommSq (𝟙 𝒴.val) f₂.hom :=
+  let E : CategoryTheory.Bicategory.TwoCommSq (𝟙 𝒴.val) f₂.hom :=
     { pt := 𝒳₁.val
       fst := f₁.hom
       snd := φ.hom
       iso := Bicategory.rightUnitor f₁.hom ≪≫ θ.symm }
-  have hE : Bicategory.IsTwoFibreProduct E :=
-    Bicategory.isTwoFibreProduct_of_isEquivalence_to
-      (Bicategory.isTwoFibreProduct_idCospan f₂.hom) (Bicategory.toIdCospan E) hφ
+  have hE : CategoryTheory.Bicategory.IsTwoFibreProduct E :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
+      (CategoryTheory.Bicategory.isTwoFibreProduct_idCospan f₂.hom) (CategoryTheory.Bicategory.toIdCospan E) hφ
   -- one étale comparison out of the cone of the given diagram
-  have hQ₁ : Bicategory.IsTwoFibreProduct
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom f₁.hom) :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  have hQ₁ : CategoryTheory.Bicategory.IsTwoFibreProduct
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b.hom f₁.hom) :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       b.hom f₁.hom
   let k₁ := Quotient.out (hQ₁.from (diagramCone B S hS f₁.hom a.hom b.hom h η))
   have hb' : IsRelativelySmooth B S hS (Bicategory.InducedBicategory.mkHom
@@ -93,8 +95,8 @@ theorem hasPropertyOnEveryEtaleSmoothDiagram_of_isEquivalence_comp
   exact hf₂ U V hU hV (a ≫ φ) (Bicategory.InducedBicategory.mkHom (b.hom ≫ 𝟙 𝒴.val)) h
     (E.pasteFst (diagramCone B S hS f₁.hom a.hom b.hom h η)).iso hb'
     (isRelativelyEtale_preHom_of_one B S hS
-      (Bicategory.isTwoFibreProduct_pasteFst E hE _ hQ₁)
-      (Bicategory.TwoCommSq.PreHom.pasteFst E k₁) (hk _ hQ₁ k₁))
+      (CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst E hE _ hQ₁)
+      (CategoryTheory.Bicategory.TwoCommSq.PreHom.pasteFst E k₁) (hk _ hQ₁ k₁))
 
 /-- **The property of Stacks 0CIG is invariant under precomposition with an equivalence.** With
 `φ ≫ f₂ ≅ f₁` and `φ` an equivalence, `f₁` has the property Stacks 0CIG induces from `P` as soon
@@ -118,12 +120,12 @@ the two projections agree up to an invertible 2-morphism. -/
 theorem hasEtaleSmoothLocalProperty_snd_of_isTwoFibreProduct
     (P : MorphismProperty (AlgebraicSpaces B S hS))
     {𝒳 𝒴 𝒵 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴)
-    (R : Bicategory.TwoCommSq f g) (hR : Bicategory.IsTwoFibreProduct R)
+    (R : CategoryTheory.Bicategory.TwoCommSq f g) (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R)
     (hcan : HasEtaleSmoothLocalProperty B S hS P
       (AlgebraicStacks.twoFibreProductSquare B S hS f g).snd) :
     HasEtaleSmoothLocalProperty B S hS P R.snd := by
   have hQ := AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS f g
-  let d : Bicategory.TwoCommSq.PreHom R (AlgebraicStacks.twoFibreProductSquare B S hS f g) :=
+  let d : CategoryTheory.Bicategory.TwoCommSq.PreHom R (AlgebraicStacks.twoFibreProductSquare B S hS f g) :=
     _root_.Quotient.out (hQ.from R)
   exact hasEtaleSmoothLocalProperty_of_isEquivalence_comp B S hS P d.hom R.snd
     (AlgebraicStacks.twoFibreProductSquare B S hS f g).snd
@@ -133,3 +135,4 @@ theorem hasEtaleSmoothLocalProperty_snd_of_isTwoFibreProduct
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

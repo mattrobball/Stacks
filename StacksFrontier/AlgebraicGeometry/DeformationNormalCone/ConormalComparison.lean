@@ -36,7 +36,7 @@ back to zero in `g^*ℐⁿ`: such a section is a sum of products `a • b` with 
 theorem pullbackSection_eq_zero_of_mem (m : ℕ) (V : X.affineOpens)
     (z : (reesPiece g.ker (m : ℤ)).val.obj (op V.val))
     (hz : reesPieceAmbient g.ker (m : ℤ) V.val z ∈ g.ker.ideal V ^ (m + 1)) :
-    Scheme.Modules.pullbackSection g (reesPiece g.ker (m : ℤ)) V.val (g ⁻¹ᵁ
+    AlgebraicGeometry.Scheme.Modules.pullbackSection g (reesPiece g.ker (m : ℤ)) V.val (g ⁻¹ᵁ
         V.val) le_rfl z = 0 := by
   have hinj : Function.Injective (reesPieceAmbient g.ker (m : ℤ) V.val) :=
     reesPieceAmbient_injective g.ker (m : ℤ) (Int.natCast_nonneg m) V.val
@@ -47,7 +47,7 @@ theorem pullbackSection_eq_zero_of_mem (m : ℕ) (V : X.affineOpens)
   rw [pow_succ'] at hz
   refine Submodule.mul_induction_on'
     (C := fun x _ => ∀ w, reesPieceAmbient g.ker (m : ℤ) V.val w = x →
-      Scheme.Modules.pullbackSection g (reesPiece g.ker (m : ℤ)) V.val (g ⁻¹ᵁ V.val) le_rfl w = 0)
+      AlgebraicGeometry.Scheme.Modules.pullbackSection g (reesPiece g.ker (m : ℤ)) V.val (g ⁻¹ᵁ V.val) le_rfl w = 0)
     ?_ ?_ hz z rfl
   · intro a ha b hb w hw
     obtain ⟨b', hb'⟩ := hmk b hb
@@ -68,13 +68,13 @@ theorem pullbackSection_eq_zero_of_mem (m : ℕ) (V : X.affineOpens)
       apply hinj
       rw [hw, reesPieceAmbient_add, hwx, hwy]
     have hadd : ∀ a b : (reesPiece g.ker (m : ℤ)).val.obj (op V.val),
-        Scheme.Modules.pullbackSection g (reesPiece g.ker (m : ℤ)) V.val (g ⁻¹ᵁ
+        AlgebraicGeometry.Scheme.Modules.pullbackSection g (reesPiece g.ker (m : ℤ)) V.val (g ⁻¹ᵁ
             V.val) le_rfl (a + b) =
-          Scheme.Modules.pullbackSection g (reesPiece g.ker (m : ℤ)) V.val (g ⁻¹ᵁ V.val) le_rfl a +
-          Scheme.Modules.pullbackSection g (reesPiece g.ker (m : ℤ)) V.val (g ⁻¹ᵁ
+          AlgebraicGeometry.Scheme.Modules.pullbackSection g (reesPiece g.ker (m : ℤ)) V.val (g ⁻¹ᵁ V.val) le_rfl a +
+          AlgebraicGeometry.Scheme.Modules.pullbackSection g (reesPiece g.ker (m : ℤ)) V.val (g ⁻¹ᵁ
               V.val) le_rfl b := by
       intro a b
-      unfold Scheme.Modules.pullbackSection
+      unfold AlgebraicGeometry.Scheme.Modules.pullbackSection
       rw [map_add]
       exact map_add _ _ _
     rw [hw', hadd, ihx wx hwx, ihy wy hwy, add_zero]
@@ -100,7 +100,7 @@ theorem reesPieceLower_comp_unit_eq_zero (m : ℕ) :
 /-- **A local section of `ℐⁿ⁺¹`, read in `ℐⁿ`, pulls back to zero in `g^*ℐⁿ`.** -/
 theorem pullbackSection_reesPieceLower_eq_zero (m : ℕ) (W : X.Opens)
     (y : (reesPiece g.ker ((m + 1 : ℕ) : ℤ)).val.obj (op W)) :
-    Scheme.Modules.pullbackSection g (reesPiece g.ker (m : ℤ)) W (g ⁻¹ᵁ W) le_rfl
+    AlgebraicGeometry.Scheme.Modules.pullbackSection g (reesPiece g.ker (m : ℤ)) W (g ⁻¹ᵁ W) le_rfl
       ((reesPieceLower g.ker (Nat.le_succ m)).val.app (op W) y) = 0 :=
   (Stacks.Conormal.pullbackSection_self g (reesPiece g.ker (m : ℤ)) W _).trans
     (congrArg (fun φ => φ.val.app (op W) y) (reesPieceLower_comp_unit_eq_zero g m))

@@ -55,6 +55,7 @@ instance search will not cross between.
 * [Stacks Project, Tag 0G6L](https://stacks.math.columbia.edu/tag/0G6L)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w t
@@ -153,3 +154,4 @@ theorem mem_gradedPiece_cechD_component {c : Fin r → ℕ} (hc : ∀ i, f i ∈
 end Cech
 
 end
+end Stacks

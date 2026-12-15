@@ -24,7 +24,9 @@ polynomials.
 
 @[expose] public section
 
+namespace Stacks
 namespace LaurentPolynomial
+open scoped _root_.LaurentPolynomial
 
 variable {R Q : Type*} [CommRing R] [CommRing Q] (f : R →+* Q) (x : Qˣ)
 
@@ -34,22 +36,22 @@ generate `Q` additively, and a family of additive maps `π_n : Q → R` reads of
 theorem bijective_eval₂_of_coeff (π : ℤ → Q →+ R)
     (hπ : ∀ (n m : ℤ) (r : R), π n (f r * ↑(x ^ m)) = if m = n then r else 0)
     (hgen : ∀ q : Q, q ∈ AddSubmonoid.closure {q' | ∃ (r : R) (m : ℤ), q' = f r * ↑(x ^ m)}) :
-    Function.Bijective (eval₂ f x) := by
+    Function.Bijective (LaurentPolynomial.eval₂ f x) := by
   classical
-  have hcoeff : ∀ (p : R[T;T⁻¹]) (n : ℤ), π n (eval₂ f x p) = p.coeff n := by
+  have hcoeff : ∀ (p : R[T;T⁻¹]) (n : ℤ), π n (LaurentPolynomial.eval₂ f x p) = p.coeff n := by
     intro p n
     induction p using LaurentPolynomial.induction_on' with
     | add p q hp hq =>
       rw [map_add, map_add, hp, hq, AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
     | C_mul_T m a =>
-      rw [eval₂_C_mul_T, hπ, ← single_eq_C_mul_T, AddMonoidAlgebra.coeff_single,
+      rw [LaurentPolynomial.eval₂_C_mul_T, hπ, ← LaurentPolynomial.single_eq_C_mul_T, AddMonoidAlgebra.coeff_single,
         Finsupp.single_apply]
   refine ⟨fun p q hpq => LaurentPolynomial.ext fun n => ?_, fun q => ?_⟩
   · rw [← hcoeff p n, ← hcoeff q n, hpq]
   · induction hgen q using AddSubmonoid.closure_induction with
     | mem q' hq' =>
       obtain ⟨r, m, rfl⟩ := hq'
-      exact ⟨C r * T m, eval₂_C_mul_T f x r m⟩
+      exact ⟨LaurentPolynomial.C r * LaurentPolynomial.T m, LaurentPolynomial.eval₂_C_mul_T f x r m⟩
     | zero => exact ⟨0, map_zero _⟩
     | add a b _ _ ha hb =>
       obtain ⟨p, rfl⟩ := ha
@@ -95,7 +97,7 @@ theorem bijective_eval₂_of_isHomogeneousOf
       IsHomogeneousOf e (i + j) (a * b))
     (φ : R ≃+ M 0) (hf : ∀ r, e (f r) = DirectSum.of M 0 (φ r))
     (hx : IsHomogeneousOf e 1 (x : Q)) (hxinv : IsHomogeneousOf e (-1) (↑x⁻¹ : Q)) :
-    Function.Bijective (eval₂ f x) := by
+    Function.Bijective (LaurentPolynomial.eval₂ f x) := by
   classical
   have hf0 : ∀ r, IsHomogeneousOf e 0 (f r) := fun r => ⟨φ r, hf r⟩
   have hpow : ∀ k : ℤ, IsHomogeneousOf e k (↑(x ^ k) : Q) := by
@@ -145,3 +147,4 @@ theorem bijective_eval₂_of_isHomogeneousOf
 end Graded
 
 end LaurentPolynomial
+end Stacks

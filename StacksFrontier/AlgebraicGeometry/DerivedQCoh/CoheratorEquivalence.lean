@@ -157,7 +157,7 @@ theorem isZero_of_isZero_mapDerivedCategory_ι
   have hz : IsZero ((SheafOfModules.isQuasicoherent X.ringCatSheaf).ι.obj
       ((DerivedCategory.homologyFunctor _ n).obj A)) :=
     (Functor.map_isZero (DerivedCategory.homologyFunctor (SheafOfModules.{u} X.ringCatSheaf) n)
-      hA).of_iso ((Functor.mapDerivedCategoryHomologyIso
+      hA).of_iso ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso
         (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι n).app A).symm
   refine (IsZero.iff_id_eq_zero _).2
     ((SheafOfModules.isQuasicoherent X.ringCatSheaf).ι.map_injective ?_)
@@ -487,7 +487,7 @@ variable [HasDerivedCategory.{w} (SheafOfModules.{u} X.ringCatSheaf)]
       (ComplexShape.up ℤ))]
   (Φ : DerivedCategory (SheafOfModules.isQuasicoherent U.toScheme.ringCatSheaf).FullSubcategory ⥤
     DerivedCategory (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory)
-  (ηΦ : (quasicoherentPushforward U.ι).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+  (ηΦ : (AlgebraicGeometry.quasicoherentPushforward U.ι).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
       DerivedCategory.Q
         (C := (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) ⟶
     DerivedCategory.Q
@@ -502,14 +502,14 @@ for an arbitrary total right derived functor `Rj_*` of direct image. -/
 private def derivedModulesRestrictAdjunction :
     (modulesRestrict U).mapDerivedCategory ⊣ Rj :=
   derivedAdjunctionOfCochainUnit _ Rj (modulesRestrictAdjunction U) ηj
-    (exists_quasiIso_isKInjective_ringCatSheaf U.toScheme)
+    (AlgebraicGeometry.exists_quasiIso_isKInjective_ringCatSheaf U.toScheme)
 
 /-- **An arbitrary total right derived functor of direct image along the inclusion of an open
 subscheme is fully faithful.** The counit of the underived adjunction is invertible and
 restriction is exact, so the counit of the derived adjunction is invertible. -/
 private def derivedPushforward_fullyFaithful : Rj.FullyFaithful :=
   fullyFaithful_of_isIso_counit _ Rj (modulesRestrictAdjunction U) ηj
-    (exists_quasiIso_isKInjective_ringCatSheaf U.toScheme)
+    (AlgebraicGeometry.exists_quasiIso_isKInjective_ringCatSheaf U.toScheme)
 
 /-- The derived adjunction `j^* ⊣ Φ` on quasi-coherent modules along the inclusion of an open
 subscheme, for an arbitrary total right derived functor `Φ` of direct image of quasi-coherent
@@ -632,8 +632,8 @@ theorem derivedQuasicoherentComparison_isEquivalence_of_affineOpenCompatible
   have hUaff : IsAffine U.toScheme := hU
   obtain ⟨Rj, ηj, Φ, ηΦ, hRj, hΦ, ⟨e⟩⟩ := hcompat U hU
   have hRjQh := isRightDerivedFunctor_homotopyUnitOfCochainUnit (modulesPushforward U.ι) Rj
-    (exists_quasiIso_isKInjective_ringCatSheaf U.toScheme) ηj
-  have hPush : CohomologySupportedOn X.ringCatSheaf S
+    (AlgebraicGeometry.exists_quasiIso_isKInjective_ringCatSheaf U.toScheme) ηj
+  have hPush : AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf S
       (Rj.obj ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E)) :=
     @cohomologySupportedOn_derivedPushforward X U S hS Rj
       (homotopyUnitOfCochainUnit (modulesPushforward U.ι) Rj ηj) hRjQh _

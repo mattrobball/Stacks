@@ -95,9 +95,10 @@ input: its flat-locus ingredient, Stacks 05X3, is proved in the library.
 * [Stacks Project, Tag 0D1C](https://stacks.math.columbia.edu/tag/0D1C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -115,8 +116,8 @@ fibre product of `W ×_Y X` with `W'` over `W`, so it is canonically isomorphic 
 such fibre product: both are cone points of cartesian squares on the same cospan. -/
 noncomputable def pullback.isoMapFst {W W' X Y : C} (t : W' ⟶ W) (a : W ⟶ Y) (z : X ⟶ Y)
     [HasPullback a z] [HasPullback (t ≫ a) z] [HasPullback (pullback.fst a z) t] :
-    pullback (t ≫ a) z ≅ pullback (pullback.fst a z) t :=
-  (pullback.isPullback_mapFst t a z).isoIsPullback W' (pullback a z)
+    Limits.pullback (t ≫ a) z ≅ Limits.pullback (pullback.fst a z) t :=
+  (pullback.isPullback_mapFst t a z).isoIsPullback W' (Limits.pullback a z)
     (IsPullback.of_hasPullback (pullback.fst a z) t).flip
 
 /-- The comparison isomorphism of the two base changes projects to the first factor of the
@@ -140,16 +141,17 @@ theorem pullback.isoMapFst_hom_comp_fst {W W' X Y : C} (t : W' ⟶ W) (a : W ⟶
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on the big fppf site, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_isomorphismLocusInRelativeMorphisms
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_isomorphismLocusInRelativeMorphisms
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   (hasPullbacks_presheaf_isomorphismLocusInRelativeMorphisms B S hS).has_limit _
@@ -158,7 +160,7 @@ local instance (priority := high) hasPullback_presheaf_isomorphismLocusInRelativ
 
 section BaseChangeMap
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Z X Q T T' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {z : Z ⟶ Q} {x : X ⟶ Q}
 
 /-- **A pair of Stacks 05Y1 is a relative isomorphism** when the morphism of base changes it
@@ -184,22 +186,22 @@ component of the pair, precomposed with the comparison map of fibre products. -/
 @[reassoc (attr := simp)]
 theorem baseChangeMap_restrict_comp_snd (p : RelativeMorphism B S hS Z X Q z x T) (e : T' ⟶ T) :
     (RelativeMorphism.restrict e p).baseChangeMap ≫ pullback.snd (e ≫ p.base) x =
-      pullback.mapFst e p.base z ≫ p.morphism := by
+      CategoryTheory.Limits.pullback.mapFst e p.base z ≫ p.morphism := by
   refine (RelativeMorphism.baseChangeMap_comp_snd (RelativeMorphism.restrict e p)).trans ?_
-  rw [RelativeMorphism.restrict_morphism, pullback.map_id_eq_mapFst]
+  rw [RelativeMorphism.restrict_morphism, CategoryTheory.Limits.pullback.map_id_eq_mapFst]
 
 /-- Restricting a pair along `e : T' ⟶ T` does not change its morphism of base changes, up to
 the comparison of base changes: the square formed by the morphisms of base changes of `p` and of
 its restriction and by the two comparison maps of fibre products commutes. -/
 theorem mapFst_comp_baseChangeMap (p : RelativeMorphism B S hS Z X Q z x T) (e : T' ⟶ T) :
-    pullback.mapFst e p.base z ≫ p.baseChangeMap =
-      (RelativeMorphism.restrict e p).baseChangeMap ≫ pullback.mapFst e p.base x := by
+    CategoryTheory.Limits.pullback.mapFst e p.base z ≫ p.baseChangeMap =
+      (RelativeMorphism.restrict e p).baseChangeMap ≫ CategoryTheory.Limits.pullback.mapFst e p.base x := by
   refine pullback.hom_ext ?_ ?_
-  · rw [Category.assoc, RelativeMorphism.baseChangeMap_comp_fst, pullback.mapFst_fst,
-      Category.assoc, pullback.mapFst_fst, ← Category.assoc,
+  · rw [Category.assoc, RelativeMorphism.baseChangeMap_comp_fst, CategoryTheory.Limits.pullback.mapFst_fst,
+      Category.assoc, CategoryTheory.Limits.pullback.mapFst_fst, ← Category.assoc,
       baseChangeMap_restrict_comp_fst]
   · rw [Category.assoc, RelativeMorphism.baseChangeMap_comp_snd, Category.assoc,
-      pullback.mapFst_snd, baseChangeMap_restrict_comp_snd]
+      CategoryTheory.Limits.pullback.mapFst_snd, baseChangeMap_restrict_comp_snd]
 
 /-- **The morphism of base changes of a restricted pair is a base change of the morphism of base
 changes.** The comparison isomorphisms `CategoryTheory.Limits.pullback.isoMapFst`, for the
@@ -208,16 +210,16 @@ source and for the target, carry the morphism of base changes of the restriction
 pair. -/
 theorem isoMapFst_hom_comp_baseChangeOverBase (p : RelativeMorphism B S hS Z X Q z x T)
     (e : T' ⟶ T) :
-    (pullback.isoMapFst e p.base z).hom ≫
+    (CategoryTheory.Limits.pullback.isoMapFst e p.base z).hom ≫
         baseChangeOverBase B S hS p.baseChangeMap (pullback.fst p.base z)
           (pullback.fst p.base x) p.baseChangeMap_comp_fst e =
-      (RelativeMorphism.restrict e p).baseChangeMap ≫ (pullback.isoMapFst e p.base x).hom := by
+      (RelativeMorphism.restrict e p).baseChangeMap ≫ (CategoryTheory.Limits.pullback.isoMapFst e p.base x).hom := by
   refine pullback.hom_ext ?_ ?_
   · rw [Category.assoc, baseChangeOverBase, pullback.lift_fst, Category.assoc,
-      pullback.isoMapFst_hom_comp_fst_assoc, pullback.isoMapFst_hom_comp_fst,
+      CategoryTheory.Limits.pullback.isoMapFst_hom_comp_fst_assoc, CategoryTheory.Limits.pullback.isoMapFst_hom_comp_fst,
       mapFst_comp_baseChangeMap]
   · rw [Category.assoc, baseChangeOverBase, pullback.lift_snd, Category.assoc,
-      pullback.isoMapFst_hom_comp_snd, pullback.isoMapFst_hom_comp_snd,
+      CategoryTheory.Limits.pullback.isoMapFst_hom_comp_snd, CategoryTheory.Limits.pullback.isoMapFst_hom_comp_snd,
       baseChangeMap_restrict_comp_fst]
 
 /-- **The isomorphism locus of Stacks 05XD is the locus of relative isomorphisms.** A morphism
@@ -229,10 +231,10 @@ theorem isIso_baseChangeOverBase_iff_isRelativeIso_restrict
     IsIso (baseChangeOverBase B S hS p.baseChangeMap (pullback.fst p.base z)
         (pullback.fst p.base x) p.baseChangeMap_comp_fst e) ↔
       (RelativeMorphism.restrict e p).IsRelativeIso := by
-  have key : (pullback.isoMapFst e p.base z).hom ≫
+  have key : (CategoryTheory.Limits.pullback.isoMapFst e p.base z).hom ≫
       baseChangeOverBase B S hS p.baseChangeMap (pullback.fst p.base z)
           (pullback.fst p.base x) p.baseChangeMap_comp_fst e ≫
-        (pullback.isoMapFst e p.base x).inv =
+        (CategoryTheory.Limits.pullback.isoMapFst e p.base x).inv =
       (RelativeMorphism.restrict e p).baseChangeMap := by
     rw [← Category.assoc, isoMapFst_hom_comp_baseChangeOverBase, Category.assoc, Iso.hom_inv_id,
       Category.comp_id]
@@ -274,7 +276,7 @@ end Factors
 
 section Isom
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (Z X Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (z : Z ⟶ Q) (x : X ⟶ Q)
     (hZ : IsAlgebraicSpace B S hS Z) (hX : IsAlgebraicSpace B S hS X)
     (hQ : IsAlgebraicSpace B S hS Q)
@@ -367,7 +369,9 @@ theorem isOpenSubspace_isomSubfunctor (hzfp : IsFinitePresentation B S hS z)
 end Isom
 
 end Space
+open scoped _root_.AlgebraicGeometry
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -34,27 +34,29 @@ image of a morphism into a finite fibre power of proper morphisms.
 * [Stacks Project, Tag 089J](https://stacks.math.columbia.edu/tag/089J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Each projection of the scheme-theoretic image of a morphism into a finite fibre power of
 proper morphisms is proper. -/
-theorem isProper_imageι_comp_overProdπ {T : Scheme.{u}} {n : ℕ} {Y : Fin n → Scheme.{u}}
-    (g : ∀ i, Y i ⟶ T) [∀ i, IsProper (g i)] {V : Scheme.{u}}
+theorem isProper_imageι_comp_overProdπ {T : AlgebraicGeometry.Scheme.{u}} {n : ℕ} {Y : Fin n → AlgebraicGeometry.Scheme.{u}}
+    (g : ∀ i, Y i ⟶ T) [∀ i, AlgebraicGeometry.IsProper (g i)] {V : AlgebraicGeometry.Scheme.{u}}
     (h : V ⟶ (Stacks.Chow.overProd g).left) (i : Fin n) :
-    IsProper (h.imageι ≫ Stacks.Chow.overProdπ g i) :=
+    AlgebraicGeometry.IsProper (h.imageι ≫ Stacks.Chow.overProdπ g i) :=
   have _ := isProper_overProdπ g i
   inferInstance
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (Z : BigFppfOver B S hS) {Y : Scheme.{u}} {n : ℕ}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (Z : BigFppfOver B S hS) {Y : AlgebraicGeometry.Scheme.{u}} {n : ℕ}
     (g : Fin n → (Z.left.obj ⟶ Y)) (W : Y.Opens)
 
 /-- The open `⨆ᵢ gᵢ⁻¹(W)` of the underlying scheme of an object of the big fppf category over
@@ -95,7 +97,7 @@ def unionPreimageIncl (i : Fin n) : preimageObj B S hS Z g W i ⟶ unionPreimage
       apply ObjectProperty.hom_ext
       change Z.left.obj.homOfLE (preimage_le_unionPreimageOpens B S hS Z g W i) ≫
         (unionPreimageOpens B S hS Z g W).ι ≫ Z.hom.hom = (g i ⁻¹ᵁ W).ι ≫ Z.hom.hom
-      rw [← Category.assoc, Scheme.homOfLE_ι])
+      rw [← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι])
 
 /-- The underlying morphism of schemes of `AlgebraicGeometry.Space.unionPreimageIncl` is the
 inclusion of opens `gᵢ⁻¹(W) ≤ ⨆ᵢ gᵢ⁻¹(W)`. -/
@@ -123,10 +125,11 @@ theorem ofArrows_unionPreimageIncl_mem_topology :
   refine ⟨i, ⟨⟨x.val, hi⟩, ?_⟩⟩
   rw [unionPreimageIncl_toScheme]
   exact Subtype.ext (congrArg Subtype.val
-    (Scheme.homOfLE_apply' (preimage_le_unionPreimageOpens B S hS Z g W i) x.val hi))
+    (AlgebraicGeometry.Scheme.homOfLE_apply' (preimage_le_unionPreimageOpens B S hS Z g W i) x.val hi))
 
 end Space
 
 end AlgebraicGeometry
 
 end
+end Stacks

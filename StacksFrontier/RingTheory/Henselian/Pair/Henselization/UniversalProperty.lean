@@ -38,10 +38,11 @@ adjunction in the categorical sense.
 
 -- Not `@[expose]`: the public constructions in this file (`henselization` and friends) are
 -- defined in terms of private auxiliary diagrams, so their bodies must stay unexposed.
+namespace Stacks
 public section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing Polynomial
-open scoped TensorProduct
+open _root_.CategoryTheory CategoryTheory.Limits _root_.IsLocalRing _root_.Polynomial
+open scoped _root_.TensorProduct
 open Stacks.Henselization.EtaleColimit
 
 universe u v w
@@ -462,3 +463,4 @@ theorem exists_henselization (A : Type u) [CommRing A] (I : Ideal A) :
 end
 
 end
+end Stacks

@@ -104,13 +104,15 @@ the underlying section.
 * [Stacks Project, Tag 06D8](https://stacks.math.columbia.edu/tag/06D8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w u
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 /-- **A subfunctor of a subfunctor is the inverse image of itself.**  For subfunctors `G ≤ G'` of
 a type-valued functor `F`, the range of the inclusion `G.toFunctor ⟶ G'.toFunctor` is the
@@ -143,8 +145,9 @@ theorem heq_hom_of_eq {C : Type*} [Category C] {F H : C ⥤ Type w} {G₁ G₂ :
 end CategoryTheory.Subfunctor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {W : AlgebraicSpaces B S hS} (Y Z : ClosedSubspaces B S hS W.obj)
 
 /-! ### The image copy and the inverse image agree -/
@@ -166,7 +169,7 @@ subfunctors — `CategoryTheory.Subfunctor.range_homOfLe_eq_preimage_ι` — is 
 theorem preimageSubspace_eq_closedSubspaceOfLe (hZY : Z.val ≤ Y.val) :
     preimageSubspace B S hS (subspaceInclusion B S hS W Y) Z =
       closedSubspaceOfLe B S hS Y Z hZY :=
-  Subtype.ext (Subfunctor.range_homOfLe_eq_preimage_ι hZY).symm
+  Subtype.ext (CategoryTheory.Subfunctor.range_homOfLe_eq_preimage_ι hZY).symm
 
 /-! ### The identified data -/
 
@@ -235,11 +238,11 @@ theorem heq_preimageProjection_closedSubspaceOfLeProjection (hZY : Z.val ≤ Y.v
           ((asIso (Subfunctor.toRange (Subfunctor.homOfLe hZY))).inv.app i y) = y.val :=
       congrArg (fun k ↦ k y) (congr_app (inv_toRange_comp (Subfunctor.homOfLe hZY)) i)
     exact congrArg Subtype.val h1
-  exact heq_homMk_of_eq B S hS (Subfunctor.range_homOfLe_eq_preimage_ι hZY).symm _ _
+  exact heq_homMk_of_eq B S hS (CategoryTheory.Subfunctor.range_homOfLe_eq_preimage_ι hZY).symm _ _
     (T := (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS))
     (Z.val.fromPreimage Y.val.ι)
     (asIso (Subfunctor.toRange (Subfunctor.homOfLe hZY))).inv
-    (Subfunctor.heq_hom_of_eq (Subfunctor.range_homOfLe_eq_preimage_ι hZY).symm _ _
+    (CategoryTheory.Subfunctor.heq_hom_of_eq (CategoryTheory.Subfunctor.range_homOfLe_eq_preimage_ι hZY).symm _ _
       fun i x h₁ h₂ ↦ (Subtype.ext (hval i ⟨x, h₂⟩)).symm)
 
 /-! ### The transported invertibility statement -/
@@ -360,3 +363,4 @@ theorem isIso_conormalMap_closedSubspaceOfLe_of_definingIdealSheafSplitting (hZY
 end AlgebraicGeometry.Space
 
 end
+end Stacks

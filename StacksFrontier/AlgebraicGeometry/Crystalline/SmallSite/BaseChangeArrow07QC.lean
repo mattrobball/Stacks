@@ -19,6 +19,7 @@ isomorphism, at any choice of models of the derived categories involved.
   isomorphism.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -31,14 +32,15 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u wS wB wA
 
 noncomputable section
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
 section Standard
 
@@ -81,3 +83,5 @@ theorem isIso_baseChangeArrow07QC (hnoeth : IsNoetherianRing ↥Γ(T.global.S.sc
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end
+end Stacks

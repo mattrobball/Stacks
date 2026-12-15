@@ -53,7 +53,7 @@ on the degreewise pullback.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -231,34 +231,34 @@ end Stacks.Cohomology.DerivedPullbackLinear
 
 namespace AlgebraicGeometry.Scheme
 
-open StrictlyPerfect Stacks.SheafOfModules
+open _root_.Stacks.StrictlyPerfect Stacks.SheafOfModules
 
 /-- The `Γ(X, ⊤)`-linear structure on sheaves of `𝒪_X`-modules, in the spelling
 `OXMod X.toRingedSpace` that relative perfectness and relative dualizing complexes use. -/
 @[instance_reducible]
-def linearOXMod (X : Scheme.{u}) : Linear Γ(X, ⊤) (OXMod.{u, u} X.toRingedSpace) :=
-  Scheme.linearOfRingHom X Γ(X, ⊤) (RingHom.id _)
+def _root_.Stacks.AlgebraicGeometry.Scheme.linearOXMod (X : Scheme.{u}) : Linear Γ(X, ⊤) (OXMod.{u, u} X.toRingedSpace) :=
+  Stacks.AlgebraicGeometry.Scheme.linearOfRingHom X Γ(X, ⊤) (RingHom.id _)
 
 /-- The `Γ(X, ⊤)`-linear structure on sheaves of `𝒪_X`-modules, in the spelling
 `SheafOfModules (structureSheafRing X.toSheafedSpace)` of the derived pullback. -/
 @[instance_reducible]
-def linearStructureSheafRing (X : Scheme.{u}) :
-    Linear Γ(X, ⊤) (SheafOfModules.{u} (structureSheafRing X.toSheafedSpace)) :=
-  Scheme.linearOfRingHom X Γ(X, ⊤) (RingHom.id _)
+def _root_.Stacks.AlgebraicGeometry.Scheme.linearStructureSheafRing (X : Scheme.{u}) :
+    Linear Γ(X, ⊤) (SheafOfModules.{u} (Stacks.structureSheafRing X.toSheafedSpace)) :=
+  Stacks.AlgebraicGeometry.Scheme.linearOfRingHom X Γ(X, ⊤) (RingHom.id _)
 
 /-- The `Γ(X, ⊤)`-linear structure on sheaves of `𝒪_Y`-modules through `g^♯`, in the spelling
 `StructureSheafModules Y.sheaf` of the derived internal hom. -/
 @[instance_reducible]
-def Hom.linearStructureSheafModules {X Y : Scheme.{u}} (g : Y ⟶ X) :
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.linearStructureSheafModules {X Y : Scheme.{u}} (g : Y ⟶ X) :
     Linear Γ(X, ⊤) (StructureSheafModules Y.sheaf) :=
-  Scheme.linearOfRingHom Y Γ(X, ⊤) g.appTop.hom
+  Stacks.AlgebraicGeometry.Scheme.linearOfRingHom Y Γ(X, ⊤) g.appTop.hom
 
 /-- The `Γ(X, ⊤)`-linear structure on sheaves of `𝒪_Y`-modules through `g^♯`, in the spelling
 `SheafOfModules (structureSheafRing Y.toSheafedSpace)` of the derived pullback. -/
 @[instance_reducible]
-def Hom.linearStructureSheafRing {X Y : Scheme.{u}} (g : Y ⟶ X) :
-    Linear Γ(X, ⊤) (SheafOfModules.{u} (structureSheafRing Y.toSheafedSpace)) :=
-  Scheme.linearOfRingHom Y Γ(X, ⊤) g.appTop.hom
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.linearStructureSheafRing {X Y : Scheme.{u}} (g : Y ⟶ X) :
+    Linear Γ(X, ⊤) (SheafOfModules.{u} (Stacks.structureSheafRing Y.toSheafedSpace)) :=
+  Stacks.AlgebraicGeometry.Scheme.linearOfRingHom Y Γ(X, ⊤) g.appTop.hom
 
 namespace Hom
 
@@ -270,31 +270,31 @@ variable {X Y : Scheme.{u}} (g : Y ⟶ X)
 
 /-- **The derived pullback along a morphism of schemes `g : Y ⟶ X` is `Γ(X, ⊤)`-linear**, for
 `Γ(X, ⊤)` acting on `D(𝒪_Y)` through `g^♯ : Γ(X, ⊤) ⟶ Γ(Y, ⊤)`: `Lg^*(a • φ) = a • Lg^* φ`. -/
-theorem derivedPullback_map_smul (a : Γ(X, ⊤))
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.derivedPullback_map_smul (a : Γ(X, ⊤))
     {K L : DerivedCategory (OXMod.{u, u} X.toRingedSpace)} (φ : K ⟶ L) :
-    letI := linearOXMod X
-    letI := Scheme.linearStructureSheafRing X
-    letI := g.linearStructureSheafRing
+    letI := Stacks.AlgebraicGeometry.Scheme.linearOXMod X
+    letI := Stacks.AlgebraicGeometry.Scheme.linearStructureSheafRing X
+    letI := (Stacks.AlgebraicGeometry.Scheme.Hom.linearStructureSheafRing g)
     (derivedPullback g.toLRSHom.toShHom).map (a • φ) =
       a • (derivedPullback g.toLRSHom.toShHom).map φ :=
   Stacks.Cohomology.DerivedPullbackLinear.derivedPullback_map_smul g.toLRSHom.toShHom a φ
 
 /-- **`Lg^*(a • 𝟙_K) = a • 𝟙_{Lg^* K}`** for a morphism of schemes `g : Y ⟶ X` and
 `a ∈ Γ(X, ⊤)`, with `a` acting on `D(𝒪_Y)` through `g^♯`. -/
-theorem derivedPullback_map_smul_id (a : Γ(X, ⊤))
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.derivedPullback_map_smul_id (a : Γ(X, ⊤))
     (K : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :
-    letI := linearOXMod X
-    letI := Scheme.linearStructureSheafRing X
-    letI := g.linearStructureSheafRing
+    letI := Stacks.AlgebraicGeometry.Scheme.linearOXMod X
+    letI := Stacks.AlgebraicGeometry.Scheme.linearStructureSheafRing X
+    letI := (Stacks.AlgebraicGeometry.Scheme.Hom.linearStructureSheafRing g)
     (derivedPullback g.toLRSHom.toShHom).map (a • 𝟙 K) =
       a • 𝟙 ((derivedPullback g.toLRSHom.toShHom).obj K) :=
   Stacks.Cohomology.DerivedPullbackLinear.derivedPullback_map_smul_id g.toLRSHom.toShHom a K
 
 /-- `Lg^*` as a `Γ(X, ⊤)`-linear functor, for a morphism of schemes `g : Y ⟶ X`. -/
-theorem derivedPullback_linear :
-    letI := linearOXMod X
-    letI := Scheme.linearStructureSheafRing X
-    letI := g.linearStructureSheafRing
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.derivedPullback_linear :
+    letI := Stacks.AlgebraicGeometry.Scheme.linearOXMod X
+    letI := Stacks.AlgebraicGeometry.Scheme.linearStructureSheafRing X
+    letI := (Stacks.AlgebraicGeometry.Scheme.Hom.linearStructureSheafRing g)
     (derivedPullback g.toLRSHom.toShHom).Linear Γ(X, ⊤) :=
   Stacks.Cohomology.DerivedPullbackLinear.derivedPullback_linear g.toLRSHom.toShHom
 

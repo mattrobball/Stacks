@@ -34,15 +34,17 @@ in the site, which holds for every big fppf site
 * [Stacks Project, Tag 0CIH](https://stacks.math.columbia.edu/tag/0CIH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CIH.** Let `P` be a property of morphisms of algebraic spaces over `S` which is
 étale-smooth local on the source-and-target and stable under composition. Then the property of
@@ -70,3 +72,4 @@ theorem hasEtaleSmoothLocalProperty_comp_of_isEtaleSmoothLocal
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -138,7 +138,7 @@ the presentation's `representation` field asks for.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 open Stacks.AlgebraicGeometry.ReflexiveModules (dualSheaf)
 
 universe u

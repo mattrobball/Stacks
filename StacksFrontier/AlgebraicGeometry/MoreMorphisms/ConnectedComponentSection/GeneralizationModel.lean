@@ -43,13 +43,15 @@ conclusion stated as a cartesian square.
 * [Stacks Project, Tag 04AI](https://stacks.math.columbia.edu/tag/04AI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe w v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace ConnectedAlongSection
 
@@ -72,7 +74,7 @@ private alias finitePresentation_pullback_snd := AlgebraicGeometry.finitePresent
 
 /-- An isomorphism `Over.mk f ≅ (Over.pullback g).obj Y` presents `f` as the base change of
 `Y.hom` along `g`. -/
-theorem isPullback_of_iso_overPullback {X S T : Scheme.{u}} {f : X ⟶ S} {g : S ⟶ T}
+theorem isPullback_of_iso_overPullback {X S T : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S ⟶ T}
     {Y : Over T} (e : Over.mk f ≅ (Over.pullback g).obj Y) :
     IsPullback (e.hom.left ≫ pullback.fst Y.hom g) f Y.hom g := by
   refine (IsPullback.of_hasPullback Y.hom g).of_iso ((Over.forget S).mapIso e).symm
@@ -88,28 +90,28 @@ theorem isPullback_of_iso_overPullback {X S T : Scheme.{u}} {f : X ⟶ S} {g : S
 
 /-- Flatness is invariant under isomorphism. -/
 private instance respectsIso_flat :
-    MorphismProperty.RespectsIso (@Flat : MorphismProperty Scheme.{u}) :=
+    MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   MorphismProperty.IsStableUnderBaseChange.respectsIso
 
 /-- Along a morphism `F : X ⟶ Y` in `Over T` with `Y.hom` an isomorphism, the base change of `F`
 along `g` is flat if and only if the base change of `X.hom` along `g` is. -/
-theorem flat_overPullback_map_left_iff {S T : Scheme.{u}} (g : S ⟶ T) {X Y : Over T}
+theorem flat_overPullback_map_left_iff {S T : AlgebraicGeometry.Scheme.{u}} (g : S ⟶ T) {X Y : Over T}
     [IsIso Y.hom] (F : X ⟶ Y) :
-    Flat ((Over.pullback g).map F).left ↔ Flat (pullback.snd X.hom g) := by
-  rw [← MorphismProperty.cancel_right_of_respectsIso (@Flat) _ (pullback.snd Y.hom g),
+    AlgebraicGeometry.Flat ((Over.pullback g).map F).left ↔ AlgebraicGeometry.Flat (pullback.snd X.hom g) := by
+  rw [← MorphismProperty.cancel_right_of_respectsIso (@AlgebraicGeometry.Flat) _ (pullback.snd Y.hom g),
     overPullback_map_left_snd g F]
 
 variable {I : Type v} [Category.{w} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-  (D : I ⥤ Scheme.{u}) (c : Cone D)
-  [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)] [∀ i : I, IsAffine (D.obj i)]
-  {X : Scheme.{u}}
+  (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
+  [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)] [∀ i : I, AlgebraicGeometry.IsAffine (D.obj i)]
+  {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- A sectioned morphism of finite presentation over the limit is the base change of a sectioned
 morphism of finite presentation over one of the stages, with the section downstairs inducing the
 given one. This is Stacks Tag 01ZM, parts (1) and (2). -/
 private theorem exists_section_model (hc : IsLimit c) (f : X ⟶ c.pt) (s : c.pt ⟶ X)
     (hsec : s ≫ f = 𝟙 c.pt) (hf : FinitePresentation f) :
-    ∃ (j : I) (X₀ : Scheme.{u}) (f₀ : X₀ ⟶ D.obj j) (s₀ : D.obj j ⟶ X₀) (g' : X ⟶ X₀),
+    ∃ (j : I) (X₀ : AlgebraicGeometry.Scheme.{u}) (f₀ : X₀ ⟶ D.obj j) (s₀ : D.obj j ⟶ X₀) (g' : X ⟶ X₀),
       FinitePresentation f₀ ∧ s₀ ≫ f₀ = 𝟙 (D.obj j) ∧
         IsPullback g' f f₀ (c.π.app j) ∧ s ≫ g' = c.π.app j ≫ s₀ := by
   obtain ⟨i, Xi, hXi, eX⟩ :=
@@ -167,28 +169,28 @@ diagram of affine schemes with affine transition morphisms. A flat sectioned mor
 presentation over `S` is the base change of a flat sectioned morphism of finite presentation over
 one of the stages. -/
 theorem exists_flat_section_model_of_isLimit (hc : IsLimit c) (f : X ⟶ c.pt) (s : c.pt ⟶ X)
-    (hsec : s ≫ f = 𝟙 c.pt) (hf : FinitePresentation f) (hflat : Flat f) :
-    ∃ (k : I) (X₀ : Scheme.{u}) (f₀ : X₀ ⟶ D.obj k) (s₀ : D.obj k ⟶ X₀) (g' : X ⟶ X₀),
-      FinitePresentation f₀ ∧ Flat f₀ ∧ s₀ ≫ f₀ = 𝟙 (D.obj k) ∧
+    (hsec : s ≫ f = 𝟙 c.pt) (hf : FinitePresentation f) (hflat : AlgebraicGeometry.Flat f) :
+    ∃ (k : I) (X₀ : AlgebraicGeometry.Scheme.{u}) (f₀ : X₀ ⟶ D.obj k) (s₀ : D.obj k ⟶ X₀) (g' : X ⟶ X₀),
+      FinitePresentation f₀ ∧ AlgebraicGeometry.Flat f₀ ∧ s₀ ≫ f₀ = 𝟙 (D.obj k) ∧
         IsPullback g' f f₀ (c.π.app k) ∧ s ≫ g' = c.π.app k ≫ s₀ := by
   obtain ⟨j, X₁, f₁, s₁, g₁, hf₁, hs₁, hpb₁, hsc₁⟩ := exists_section_model D c hc f s hsec hf
-  have : LocallyOfFinitePresentation f₁ := hf₁.1
-  have : QuasiCompact f₁ := hf₁.2.1
-  have : QuasiSeparated f₁ := hf₁.2.2
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f₁ := hf₁.1
+  have : AlgebraicGeometry.QuasiCompact f₁ := hf₁.2.1
+  have : AlgebraicGeometry.QuasiSeparated f₁ := hf₁.2.2
   let F₁ : Over.mk f₁ ⟶ Over.mk (𝟙 (D.obj j)) := Over.homMk f₁
   -- The hypotheses of Tag 04AI, in the shape its instance arguments are synthesized in.
-  have : CompactSpace (Over.mk f₁).left := QuasiCompact.compactSpace_of_compactSpace f₁
-  have : QuasiSeparatedSpace (Over.mk f₁).left := quasiSeparatedSpace_of_quasiSeparated f₁
+  have : CompactSpace (Over.mk f₁).left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f₁
+  have : QuasiSeparatedSpace (Over.mk f₁).left := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f₁
   have : CompactSpace (Over.mk (𝟙 (D.obj j))).left := inferInstanceAs (CompactSpace (D.obj j))
   have : QuasiSeparatedSpace (Over.mk (𝟙 (D.obj j))).left :=
     inferInstanceAs (QuasiSeparatedSpace (D.obj j))
-  have : LocallyOfFinitePresentation F₁.left := hf₁.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation F₁.left := hf₁.1
   -- Flatness of the base change of `f₁` to the limit, as Tag 04AI consumes it.
-  have hb : Flat (pullback.snd (Over.mk f₁).hom (c.π.app j)) :=
-    (MorphismProperty.arrow_mk_iso_iff (@Flat)
+  have hb : AlgebraicGeometry.Flat (pullback.snd (Over.mk f₁).hom (c.π.app j)) :=
+    (MorphismProperty.arrow_mk_iso_iff (@AlgebraicGeometry.Flat)
       (Arrow.isoMk hpb₁.isoPullback (Iso.refl c.pt) (by simp))).mp hflat
   have : IsIso (Over.mk (𝟙 (D.obj j))).hom := inferInstanceAs (IsIso (𝟙 _))
-  have : Flat ((Over.pullback (c.π.app j)).map F₁).left :=
+  have : AlgebraicGeometry.Flat ((Over.pullback (c.π.app j)).map F₁).left :=
     (flat_overPullback_map_left_iff (c.π.app j) F₁).mpr hb
   obtain ⟨k, ekj, hFk⟩ := exists_flat_baseChange_of_limitBaseChange D c j
     (Over.mk f₁) (Over.mk (𝟙 (D.obj j))) F₁ hc
@@ -218,3 +220,4 @@ end ConnectedAlongSection
 end AlgebraicGeometry
 
 end
+end Stacks

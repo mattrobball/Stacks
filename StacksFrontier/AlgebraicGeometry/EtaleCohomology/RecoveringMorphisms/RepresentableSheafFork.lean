@@ -62,13 +62,15 @@ what is used is affineness of `Y` and of `V` together with the supplied presenta
 * [Stacks Project, Tag 00U9](https://stacks.math.columbia.edu/tag/00U9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigEtaleSite.{u}} {Y : B.Scheme}
 
@@ -118,8 +120,8 @@ private theorem sheaf_hom_apply_congr {C : Type*} [Category C] {J : Grothendieck
 
 section Presentation
 
-variable [IsAffine (B.inclusion.obj Y)] (V : SmallEtale B Y.obj Y.property)
-  [IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V)] {n : ℕ}
+variable [AlgebraicGeometry.IsAffine (B.inclusion.obj Y)] (V : SmallEtale B Y.obj Y.property)
+  [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V)] {n : ℕ}
   (P : Fin n → MvPolynomial (Fin n) Γ(B.inclusion.obj Y, ⊤))
   (pres : Stacks.EtaleCohomology.StandardPresentationOver
     ((SmallEtale.toScheme B Y.obj Y.property).obj V) (B.inclusion.map V.obj.hom) P)
@@ -237,3 +239,4 @@ end Presentation
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -30,12 +30,14 @@ topological generator of `π₁(X)` modulo `π₁(X_k̄)`
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.GroupCohomology groupCohomology
-open scoped PowerSeries.WithPiTopology
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.GroupCohomology groupCohomology
+open scoped _root_.PowerSeries.WithPiTopology
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Transport of `H ² = 0` to the image of a closed embedding.** If `ι : G → π` is an injective
 continuous homomorphism which is a closed embedding and every locally constant `2`-cocycle of `G`
@@ -105,40 +107,40 @@ coboundary, then the universal deformation ring of `ρ₀` with determinant fixe
 theorem flat_of_isUniversalFixedDeterminantDeformation_of_vanishesTwo
     (k kbar : Type u) [Field k] [Finite k] [Field kbar] [Algebra k kbar] [IsAlgClosure k kbar]
     (p ℓ n : ℕ) [CharP k p] [Fact ℓ.Prime] (hℓp : ℓ ≠ p) (hn : ¬ ℓ ∣ n)
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-    [IsCurve k f] [Smooth f] [IsProper f] [GeometricallyIrreducible f] [ConnectedSpace X]
-    [ConnectedSpace ↥(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))]
-    (x : GeometricPoint (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k kbar)))))
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyIrreducible f] [ConnectedSpace X]
+    [ConnectedSpace ↥(Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar))))]
+    (x : GeometricPoint (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar)))))
     (ρ₀ : EtaleFundamentalGroup X (x.map (pullback.fst f
-      (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))) →ₜ*
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar))))) →ₜ*
         Matrix.GeneralLinearGroup (Fin n) (ZMod ℓ))
     (δ : EtaleFundamentalGroup X (x.map (pullback.fst f
-      (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))) →ₜ* ℤ_[ℓ]ˣ)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar))))) →ₜ* ℤ_[ℓ]ˣ)
     (hconj : ∀ (m : ℕ) (ρ : EtaleFundamentalGroup X (x.map (pullback.fst f
-        (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))) →ₜ*
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar))))) →ₜ*
         Matrix.GeneralLinearGroup (Fin m) (PowerSeries (ZMod ℓ))),
       (Set.range fun g : EtaleFundamentalGroup _ x => ρ (etaleFundamentalGroupMap
-        (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k kbar)))) x g)).Finite)
+        (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar)))) x g)).Finite)
     (hirred : Deformation.IsAbsolutelyIrreducible fun g : EtaleFundamentalGroup _ x =>
       ρ₀ (etaleFundamentalGroupMap (pullback.fst f
-        (Spec.map (CommRingCat.ofHom (algebraMap k kbar)))) x g))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar)))) x g))
     (R : Type v) [CommRing R] [IsLocalRing R] [TopologicalSpace R] [Algebra ℤ_[ℓ] R]
     (reduce : R →+* ZMod ℓ)
     (ρuniv : EtaleFundamentalGroup X (x.map (pullback.fst f
-      (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))) →ₜ*
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar))))) →ₜ*
         Matrix.GeneralLinearGroup (Fin n) R)
     (hR : Deformation.IsUniversalFixedDeterminantDeformation ℓ n _ ρ₀ δ R reduce ρuniv)
     (hvan : VanishesTwo (EtaleFundamentalGroup _ x)
       (Deformation.AdZero ((ρ₀.comp (etaleFundamentalGroupMap (pullback.fst f
-        (Spec.map (CommRingCat.ofHom (algebraMap k kbar)))) x)).toMonoidHom))) :
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar)))) x)).toMonoidHom))) :
     Module.Flat ℤ_[ℓ] R := by
   classical
   have : IsAlgClosed kbar := IsAlgClosure.isAlgClosed k
-  let g₀ := Spec.map (CommRingCat.ofHom (algebraMap k kbar))
+  let g₀ := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar))
   let q := pullback.fst f g₀
   let ι := etaleFundamentalGroupMap q x
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : QuasiSeparatedSpace X := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   have := forall_finite_finiteEtaleFiberFunctor_obj x
   have := forall_finite_finiteEtaleFiberFunctor_obj (x.map q)
   have hbc : IsPullback q (pullback.snd f g₀) f g₀ := IsPullback.of_hasPullback f g₀
@@ -152,7 +154,7 @@ theorem flat_of_isUniversalFixedDeterminantDeformation_of_vanishesTwo
     rw [MonoidHom.coe_range]; exact hemb.isClosed_range
   -- finiteness and the special fibre
   have := moduleFinite_of_isUniversalFixedDeterminantDeformation_of_normal k kbar p ℓ n hℓp hn X f
-    (pullback f g₀) q (pullback.snd f g₀) hbc x ρ₀ δ hconj hirred hNn R reduce ρuniv hR
+    (Limits.pullback f g₀) q (pullback.snd f g₀) hbc x ρ₀ δ hconj hirred hNn R reduce ρuniv hR
   have hrange : ∀ {β : Type} (φ : EtaleFundamentalGroup X (x.map q) → β),
       Set.range (fun g : N => φ g) = Set.range fun g : EtaleFundamentalGroup _ x => φ (ι g) := by
     intro β φ
@@ -183,3 +185,4 @@ theorem flat_of_isUniversalFixedDeterminantDeformation_of_vanishesTwo
   exact hR.flat_of_vanishesTwo hfin N hNc hirrN hn hvanN σ hσ
 
 end AlgebraicGeometry
+end Stacks

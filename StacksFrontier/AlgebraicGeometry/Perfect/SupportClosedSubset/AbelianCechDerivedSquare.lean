@@ -69,7 +69,7 @@ forgotten, followed by the comparison of [Stacks, Tag 0G74] part (2) with `i_*` 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.AbelianSupportedCounit
 open Stacks.Cohomology.AbelianSupportedCounitForget
 open Stacks.Cohomology.SupportedComplexes

@@ -71,7 +71,7 @@ tagged where they are proved, and the derived restatements are not clauses of ei
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 noncomputable section
 
@@ -141,7 +141,7 @@ theorem isZero_derivedStalk_mapDerivedCategory_of_notMemRange
     exact ((AlgebraicGeometry.SheafOfModules.derivedStalkHomologyIso (structureSheafRing X) x n).app
         ((modulePushforward i).mapDerivedCategory.obj K)) ≪≫
       (AlgebraicGeometry.SheafOfModules.stalkFunctor (structureSheafRing X) x).mapIso
-        (((modulePushforward i).mapDerivedCategoryHomologyIso n).app K)
+        (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (modulePushforward i) n)).app K)
   have hiso : IsIso (0 : Y ⟶ Y) := by
     rw [DerivedCategory.isIso_iff]
     intro n

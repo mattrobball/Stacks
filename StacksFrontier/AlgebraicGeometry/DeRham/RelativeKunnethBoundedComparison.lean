@@ -45,7 +45,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DeRhamDirectImage
 open Stacks.DerivedTensor.RingedSite
-open AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
+open _root_.Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
 open Stacks.Cohomology.GlobalKunneth
 
 universe u
@@ -56,7 +56,7 @@ namespace CategoryTheory.Limits
 a coproduct.** In a preadditive category such a coproduct is a finite biproduct: the identity of
 its point is the finite sum of the composites of the projections with the inclusions, and an
 additive functor preserves that decomposition. -/
-noncomputable def isColimitCofanMkMapOfFinite {C D : Type*} [Category* C] [Category* D]
+noncomputable def _root_.Stacks.CategoryTheory.Limits.isColimitCofanMkMapOfFinite {C D : Type*} [Category* C] [Category* D]
     [Preadditive C] [Preadditive D] (G : C ⥤ D) [G.Additive] {J : Type*} {f : J → C}
     (hf : {j | ¬ IsZero (f j)}.Finite) {c : Cofan f} (hc : IsColimit c) :
     IsColimit (Cofan.mk (G.obj c.pt) fun j => G.map (c.inj j)) := by
@@ -102,12 +102,12 @@ namespace HomologicalComplex
 
 /-- The index map `(p, q) ↦ p + q` of the total complex of a bicomplex of `ℤ`-indexed cochain
 complexes. -/
-abbrev totalIndex : ℤ × ℤ → ℤ :=
+abbrev _root_.Stacks.HomologicalComplex.totalIndex : ℤ × ℤ → ℤ :=
   ComplexShape.π (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ)
 
 /-- The bigraded object `(p, q) ↦ F(Kᵖ, L^q)` whose coproducts along `totalIndex` are the terms of
 `Tot(F(K, L))`. -/
-abbrev mapBifunctorGraded {C₁ C₂ D : Type*} [Category* C₁] [Category* C₂] [Category* D]
+abbrev _root_.Stacks.HomologicalComplex.mapBifunctorGraded {C₁ C₂ D : Type*} [Category* C₁] [Category* C₂] [Category* D]
     [HasZeroMorphisms C₁] [HasZeroMorphisms C₂] [HasZeroMorphisms D]
     (K : CochainComplex C₁ ℤ) (L : CochainComplex C₂ ℤ) (F : C₁ ⥤ C₂ ⥤ D)
     [F.PreservesZeroMorphisms] [∀ X, (F.obj X).PreservesZeroMorphisms] :
@@ -134,9 +134,9 @@ omit [HasMapBifunctor K L F (ComplexShape.up ℤ)]
   [HasMapBifunctor K L (F ⋙ (Functor.whiskeringRight C₂ C D).obj G) (ComplexShape.up ℤ)] in
 /-- In each total degree, only finitely many summands of `Tot(F(K, L))` are nonzero when `K` and
 `L` are strictly bounded below. -/
-theorem finite_not_isZero_mapObjFun (n₁ n₂ : ℤ) [K.IsStrictlyGE n₁] [L.IsStrictlyGE n₂] (n : ℤ) :
-    {x : ↑(totalIndex ⁻¹' {n}) |
-      ¬ IsZero ((mapBifunctorGraded K L F).mapObjFun totalIndex n x)}.Finite := by
+theorem _root_.Stacks.HomologicalComplex.finite_not_isZero_mapObjFun (n₁ n₂ : ℤ) [K.IsStrictlyGE n₁] [L.IsStrictlyGE n₂] (n : ℤ) :
+    {x : ↑(Stacks.HomologicalComplex.totalIndex ⁻¹' {n}) |
+      ¬ IsZero ((Stacks.HomologicalComplex.mapBifunctorGraded K L F).mapObjFun Stacks.HomologicalComplex.totalIndex n x)}.Finite := by
   have key : ∀ p q : ℤ, IsZero (K.X p) → IsZero ((F.obj (K.X p)).obj (L.X q)) := by
     intro p q h
     rw [IsZero.iff_id_eq_zero, ← NatTrans.id_app, ← F.map_id,
@@ -158,58 +158,58 @@ theorem finite_not_isZero_mapObjFun (n₁ n₂ : ℤ) [K.IsStrictlyGE n₁] [L.I
 /-- **An additive functor commutes with a bounded-below total complex, in each degree**:
 `Tot(G ∘ F(K, L))ⁿ ≅ G(Tot(F(K, L))ⁿ)`, both being coproducts of the same finitely many nonzero
 summands. -/
-noncomputable def mapBifunctorCompXIso (n₁ n₂ : ℤ) [K.IsStrictlyGE n₁] [L.IsStrictlyGE n₂] (n : ℤ) :
+noncomputable def _root_.Stacks.HomologicalComplex.mapBifunctorCompXIso (n₁ n₂ : ℤ) [K.IsStrictlyGE n₁] [L.IsStrictlyGE n₂] (n : ℤ) :
     (mapBifunctor K L (F ⋙ (Functor.whiskeringRight C₂ C D).obj G) (ComplexShape.up ℤ)).X n ≅
       G.obj ((mapBifunctor K L F (ComplexShape.up ℤ)).X n) :=
   IsColimit.coconePointUniqueUpToIso
-    (coproductIsCoproduct ((mapBifunctorGraded K L
-      (F ⋙ (Functor.whiskeringRight C₂ C D).obj G)).mapObjFun totalIndex n))
-    (isColimitCofanMkMapOfFinite G (finite_not_isZero_mapObjFun F K L n₁ n₂ n)
-      (coproductIsCoproduct ((mapBifunctorGraded K L F).mapObjFun totalIndex n)))
+    (coproductIsCoproduct ((Stacks.HomologicalComplex.mapBifunctorGraded K L
+      (F ⋙ (Functor.whiskeringRight C₂ C D).obj G)).mapObjFun Stacks.HomologicalComplex.totalIndex n))
+    (Stacks.CategoryTheory.Limits.isColimitCofanMkMapOfFinite G (Stacks.HomologicalComplex.finite_not_isZero_mapObjFun F K L n₁ n₂ n)
+      (coproductIsCoproduct ((Stacks.HomologicalComplex.mapBifunctorGraded K L F).mapObjFun Stacks.HomologicalComplex.totalIndex n)))
 
 /-- The isomorphism `mapBifunctorCompXIso` carries the inclusion of the summand of index `(i, j)`
 of `Tot(G ∘ F(K, L))ⁿ` to the image under `G` of the inclusion of the same summand of
 `Tot(F(K, L))ⁿ`. -/
 @[reassoc]
-theorem ι_mapBifunctorCompXIso_hom (n₁ n₂ : ℤ) [K.IsStrictlyGE n₁] [L.IsStrictlyGE n₂] (i j n : ℤ)
+theorem _root_.Stacks.HomologicalComplex.ι_mapBifunctorCompXIso_hom (n₁ n₂ : ℤ) [K.IsStrictlyGE n₁] [L.IsStrictlyGE n₂] (i j n : ℤ)
     (h : i + j = n) :
     ιMapBifunctor K L (F ⋙ (Functor.whiskeringRight C₂ C D).obj G) (ComplexShape.up ℤ) i j n h ≫
-        (mapBifunctorCompXIso F G K L n₁ n₂ n).hom =
+        (Stacks.HomologicalComplex.mapBifunctorCompXIso F G K L n₁ n₂ n).hom =
       G.map (ιMapBifunctor K L F (ComplexShape.up ℤ) i j n h) :=
   IsColimit.comp_coconePointUniqueUpToIso_hom
-    (coproductIsCoproduct ((mapBifunctorGraded K L
-      (F ⋙ (Functor.whiskeringRight C₂ C D).obj G)).mapObjFun totalIndex n))
-    (isColimitCofanMkMapOfFinite G (finite_not_isZero_mapObjFun F K L n₁ n₂ n)
-      (coproductIsCoproduct ((mapBifunctorGraded K L F).mapObjFun totalIndex n)))
+    (coproductIsCoproduct ((Stacks.HomologicalComplex.mapBifunctorGraded K L
+      (F ⋙ (Functor.whiskeringRight C₂ C D).obj G)).mapObjFun Stacks.HomologicalComplex.totalIndex n))
+    (Stacks.CategoryTheory.Limits.isColimitCofanMkMapOfFinite G (Stacks.HomologicalComplex.finite_not_isZero_mapObjFun F K L n₁ n₂ n)
+      (coproductIsCoproduct ((Stacks.HomologicalComplex.mapBifunctorGraded K L F).mapObjFun Stacks.HomologicalComplex.totalIndex n)))
     ⟨⟨(i, j), h⟩⟩
 
 /-- **An additive functor commutes with a bounded-below total complex**:
 `Tot(G ∘ F(K, L)) ≅ G(Tot(F(K, L)))` as complexes. -/
-noncomputable def mapBifunctorCompIso (n₁ n₂ : ℤ) [K.IsStrictlyGE n₁] [L.IsStrictlyGE n₂] :
+noncomputable def _root_.Stacks.HomologicalComplex.mapBifunctorCompIso (n₁ n₂ : ℤ) [K.IsStrictlyGE n₁] [L.IsStrictlyGE n₂] :
     mapBifunctor K L (F ⋙ (Functor.whiskeringRight C₂ C D).obj G) (ComplexShape.up ℤ) ≅
       (G.mapHomologicalComplex (ComplexShape.up ℤ)).obj (mapBifunctor K L F (ComplexShape.up ℤ)) :=
-  Hom.isoOfComponents (fun n => mapBifunctorCompXIso F G K L n₁ n₂ n) (by
+  Hom.isoOfComponents (fun n => Stacks.HomologicalComplex.mapBifunctorCompXIso F G K L n₁ n₂ n) (by
     rintro n _ rfl
     refine mapBifunctor.hom_ext (fun i j h => ?_)
     have h' : i + j = n := h
     change _ ≫ _ ≫ G.map _ = _
-    rw [ι_mapBifunctorCompXIso_hom_assoc,
-      Functor.map_comp_eq_add_units_smul G _ _ _ _ _ _ _ (ιMapBifunctor_d_up_ℤ K L F i j n h'),
-      ← Category.assoc, ιMapBifunctor_d_up_ℤ K L _ i j n h', Preadditive.add_comp,
-      Category.assoc, ι_mapBifunctorCompXIso_hom, Linear.units_smul_comp, Category.assoc,
-      ι_mapBifunctorCompXIso_hom]
+    rw [Stacks.HomologicalComplex.ι_mapBifunctorCompXIso_hom_assoc,
+      Stacks.CategoryTheory.Functor.map_comp_eq_add_units_smul G _ _ _ _ _ _ _ (Stacks.HomologicalComplex.ιMapBifunctor_d_up_ℤ K L F i j n h'),
+      ← Category.assoc, Stacks.HomologicalComplex.ιMapBifunctor_d_up_ℤ K L _ i j n h', Preadditive.add_comp,
+      Category.assoc, Stacks.HomologicalComplex.ι_mapBifunctorCompXIso_hom, Linear.units_smul_comp, Category.assoc,
+      Stacks.HomologicalComplex.ι_mapBifunctorCompXIso_hom]
     rfl)
 
 /-- In degree `n`, the isomorphism `mapBifunctorCompIso` carries the inclusion of the summand of
 index `(i, j)` of `Tot(G ∘ F(K, L))` to the image under `G` of the inclusion of the same summand
 of `Tot(F(K, L))`. -/
 @[reassoc]
-theorem ι_mapBifunctorCompIso_hom_f (n₁ n₂ : ℤ) [K.IsStrictlyGE n₁] [L.IsStrictlyGE n₂] (i j n : ℤ)
+theorem _root_.Stacks.HomologicalComplex.ι_mapBifunctorCompIso_hom_f (n₁ n₂ : ℤ) [K.IsStrictlyGE n₁] [L.IsStrictlyGE n₂] (i j n : ℤ)
     (h : i + j = n) :
     ιMapBifunctor K L (F ⋙ (Functor.whiskeringRight C₂ C D).obj G) (ComplexShape.up ℤ) i j n h ≫
-        (mapBifunctorCompIso F G K L n₁ n₂).hom.f n =
+        (Stacks.HomologicalComplex.mapBifunctorCompIso F G K L n₁ n₂).hom.f n =
       G.map (ιMapBifunctor K L F (ComplexShape.up ℤ) i j n h) :=
-  ι_mapBifunctorCompXIso_hom F G K L n₁ n₂ i j n h
+  Stacks.HomologicalComplex.ι_mapBifunctorCompXIso_hom F G K L n₁ n₂ i j n h
 
 end
 
@@ -220,14 +220,14 @@ end HomologicalComplex
 namespace CategoryTheory
 
 /-- Over variables: `ι ≫ x = r ≫ ι'` and `ι' ≫ y = t` give `ι ≫ x ≫ y = r ≫ t`. -/
-theorem comp_comp_eq_of_comp_eq_comp {C : Type*} [Category* C] {P Q R T E : C} (ι : P ⟶ Q)
+theorem _root_.Stacks.CategoryTheory.comp_comp_eq_of_comp_eq_comp {C : Type*} [Category* C] {P Q R T E : C} (ι : P ⟶ Q)
     (x : Q ⟶ R) (y : R ⟶ T) (r : P ⟶ E) (ι' : E ⟶ R) (t : E ⟶ T) (h₁ : ι ≫ x = r ≫ ι')
     (h₂ : ι' ≫ y = t) : ι ≫ x ≫ y = r ≫ t := by
   rw [reassoc_of% h₁, h₂]
 
 /-- Over variables: the image under `R` of a four-step composite ending in `Q.map (x ≫ y)` is the
 image of the composite ending in `Q.map x`, followed by `R.map (Q.map y)`. -/
-theorem Functor.map_comp_four_map_comp {C D E : Type*} [Category* C] [Category* D] [Category* E]
+theorem _root_.Stacks.CategoryTheory.Functor.map_comp_four_map_comp {C D E : Type*} [Category* C] [Category* D] [Category* E]
     (R : D ⥤ E) (Q : C ⥤ D) {Z : E} {B₀ B₁ B₂ : D} {X₀ X₁ X₂ : C}
     (k : Z ⟶ R.obj B₀) (f₁ : B₀ ⟶ B₁) (f₂ : B₁ ⟶ B₂) (f₃ : B₂ ⟶ Q.obj X₀) (x : X₀ ⟶ X₁)
     (y : X₁ ⟶ X₂) :
@@ -242,8 +242,8 @@ namespace Stacks.Cohomology.BoxKunneth
 attribute [local instance 2000] HasDerivedCategory.standard
 
 variable {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
-  (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-  (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ)
+  (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+  (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ)
   (n₁ n₂ : ℤ) [K.IsStrictlyGE n₁] [L.IsStrictlyGE n₂]
 
 /-- **The two total complexes of the box product agree on bounded-below complexes**: the total
@@ -295,7 +295,7 @@ two total complexes**: a datum of `Stacks.Cohomology.BoxKunneth.BoxTotalComparis
 `boxTotalComplexComparison` and `boxTotalModulesIso`. -/
 noncomputable def boxTotalComparisonOfUnbounded : BoxTotalComparison a b K L n₁ n₂ where
   hom := boxTotalComplexComparison a b K L ≫ (boxTotalModulesIso a b K L n₁ n₂).hom
-  ι_hom i j n h := comp_comp_eq_of_comp_eq_comp _ _ _ _ _ _
+  ι_hom i j n h := CategoryTheory.comp_comp_eq_of_comp_eq_comp _ _ _ _ _ _
     (ι_boxTotalComplexComparison a b K L i j n h) (ι_boxTotalModulesIso_hom_f a b K L n₁ n₂ i j n h)
 
 /-- **The relative Künneth map of [Stacks, Tag 0G4B] is the unbounded one followed by the
@@ -310,7 +310,7 @@ theorem relativeBoxKunnethMap_eq_unbounded :
             (inverseImageBaseProjection (pullback.fst a b ≫ a))).map
           (DerivedCategory.Q.map (boxTotalModulesIso a b K L n₁ n₂).hom) := by
   rw [relativeBoxKunnethMap_unique a b K L n₁ n₂ (boxTotalComparisonOfUnbounded a b K L n₁ n₂)]
-  exact Functor.map_comp_four_map_comp _ DerivedCategory.Q _ _ _ _ _ _
+  exact CategoryTheory.Functor.map_comp_four_map_comp _ DerivedCategory.Q _ _ _ _ _ _
 
 /-- **The relative Künneth map of [Stacks, Tag 0G4B] is invertible exactly when the unbounded one
 is**, the two differing by an isomorphism. -/

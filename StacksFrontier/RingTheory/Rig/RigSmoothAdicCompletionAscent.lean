@@ -39,6 +39,7 @@ annihilation of `Ext¹` from `NL^∧_{R/A}` to `NL^∧_{R/Â}`
 * [Stacks Project, Tag 0GDH](https://stacks.math.columbia.edu/tag/0GDH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v
@@ -127,3 +128,4 @@ theorem isRigSmoothOver_adicCompletion_of_isRigSmoothOver {R : Type u} [CommRing
 end Rig
 
 end
+end Stacks

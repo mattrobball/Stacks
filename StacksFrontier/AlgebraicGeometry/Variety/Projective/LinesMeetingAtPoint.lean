@@ -29,9 +29,10 @@ image of a scheme of finite type has at most its dimension
 * [Stacks Project, Tag 0B2T](https://stacks.math.columbia.edu/tag/0B2T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -44,7 +45,7 @@ least two at each of its points and `p` any closed point. -/
 public theorem exists_isOpen_lines_inter_subset_singleton [IsAlgClosed k] [FiniteDimensional k V]
     [Nontrivial V] (hV : 3 ≤ Module.finrank k V)
     (B : Set (projectiveSpaceOfModule k V)) (hB : IsClosed B)
-    (hcodim : ∀ x ∈ B, (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x))
+    (hcodim : ∀ x ∈ B, (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x))
     (p : projectiveSpaceOfModule k V)
     (hp : IsClosed ({p} : Set (projectiveSpaceOfModule k V))) :
     ∃ U : Set (projectiveSpaceOfModule k V), IsOpen U ∧ U.Nonempty ∧
@@ -152,3 +153,4 @@ public theorem exists_isOpen_lines_inter_subset_singleton [IsAlgClosed k] [Finit
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

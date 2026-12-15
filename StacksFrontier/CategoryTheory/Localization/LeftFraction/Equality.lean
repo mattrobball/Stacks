@@ -49,6 +49,7 @@ fractions (Mathlib's `LeftFraction.map_eq_iff`).
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory MorphismProperty
 
 /-- For a left multiplicative system `W` on `C` and a localization functor `L : C ⥤ D` at `W`,
@@ -103,3 +104,4 @@ theorem leftFraction_map_eq_tfae_of_same_denominator {C D : Type*} [Category C] 
       rw [← cancel_mono (L.map a), ← L.map_comp, ← L.map_comp, e]
     simp only [LeftFraction.map, hfg]
   tfae_finish
+end Stacks

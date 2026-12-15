@@ -26,15 +26,17 @@ construction of the proof of Stacks 06WT maps to `(𝒢, α)`:
 * [Stacks Project, Tag 06WT](https://stacks.math.columbia.edu/tag/06WT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
 
 /-- The functor `quotientStackToGroupoid G` is full. -/
@@ -58,3 +60,4 @@ def quotientStackQuasicoherentEquivalence :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

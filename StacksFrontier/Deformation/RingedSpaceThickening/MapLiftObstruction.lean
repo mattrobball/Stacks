@@ -93,9 +93,10 @@ hypothesis on `t` supplies.
 * [Stacks Project, Tag 08KZ](https://stacks.math.columbia.edu/tag/08KZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
@@ -464,3 +465,4 @@ end Obstruction
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

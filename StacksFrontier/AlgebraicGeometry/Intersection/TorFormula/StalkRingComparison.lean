@@ -55,9 +55,10 @@ with the derived tensor product, which is a large construction with no use here.
   modules and its module structure over the stalk of the structure sheaf.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
@@ -131,3 +132,4 @@ theorem length_eq_of_stalkSemilinearEquiv (X : Scheme.{u}) (x : X)
 end AlgebraicGeometry.TorFormula
 
 end
+end Stacks

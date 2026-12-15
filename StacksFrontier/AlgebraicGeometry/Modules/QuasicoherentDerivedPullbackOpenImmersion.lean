@@ -24,9 +24,10 @@ read at the standard model of the derived categories.
 * [Stacks Project, Tag 01BG](https://stacks.math.columbia.edu/tag/01BG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
@@ -35,24 +36,25 @@ attribute [local instance 10000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Derived pullback along an open immersion of schemes preserves quasi-coherence of the
 cohomology sheaves.** -/
-theorem isQuasicoherent_homology_derivedPullback_of_isOpenImmersion {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [IsOpenImmersion f]
+theorem isQuasicoherent_homology_derivedPullback_of_isOpenImmersion {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion f]
     (E : DerivedCategory (SheafOfModules.{u} (structureSheafRing Y.toRingedSpace)))
     (hE : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} (structureSheafRing Y.toRingedSpace)) n).obj E).IsQuasicoherent)
     (i : ℤ) :
     ((DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
       i).obj ((derivedPullback f.toLRSHom.toShHom).obj E)).IsQuasicoherent := by
-  have : SheafedSpace.IsOpenImmersion f.toLRSHom.toShHom :=
-    inferInstanceAs (LocallyRingedSpace.IsOpenImmersion f.toLRSHom)
+  have : AlgebraicGeometry.SheafedSpace.IsOpenImmersion f.toLRSHom.toShHom :=
+    inferInstanceAs (AlgebraicGeometry.LocallyRingedSpace.IsOpenImmersion f.toLRSHom)
   have : PreservesFiniteLimits (modulePullback f.toLRSHom.toShHom) :=
     (modulePullback f.toLRSHom.toShHom).preservesFiniteLimits_of_preservesHomology
   have : PreservesFiniteColimits (modulePullback f.toLRSHom.toShHom) :=
     preservesFiniteColimits_modulePullback _
-  have hq : ((Scheme.Modules.pullback f).obj
+  have hq : ((AlgebraicGeometry.Scheme.Modules.pullback f).obj
       ((DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing Y.toRingedSpace))
         i).obj E)).IsQuasicoherent :=
     Stacks.Modules.isQuasicoherent_pullback f _ (hE i)
@@ -64,3 +66,4 @@ theorem isQuasicoherent_homology_derivedPullback_of_isOpenImmersion {X Y : Schem
 end AlgebraicGeometry
 
 end
+end Stacks

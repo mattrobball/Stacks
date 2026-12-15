@@ -56,7 +56,7 @@ attribute [local instance 2000] HasDerivedCategory.standard
 
 /-- **Pullback of functions along a surjection onto a reduced scheme is injective**: if
 `f.app U s = 0` then the nonvanishing locus of `s` has empty preimage, hence is empty. -/
-theorem injective_app_of_surjective {X Y : Scheme.{u}} (f : X ⟶ Y) [Surjective f] [IsReduced Y]
+theorem injective_app_of_surjective {X Y : Scheme.{u}} (f : X ⟶ Y) [Surjective f] [AlgebraicGeometry.IsReduced Y]
     (U : Y.Opens) : Function.Injective (f.app U) := by
   rw [injective_iff_map_eq_zero]
   intro s hs
@@ -68,7 +68,7 @@ theorem injective_app_of_surjective {X Y : Scheme.{u}} (f : X ⟶ Y) [Surjective
 
 /-- `𝒪_Y ⟶ f_*𝒪_X` is a monomorphism for a surjection onto a reduced scheme. -/
 theorem mono_unitToPushforwardUnit_of_surjective {X Y : Scheme.{u}} (f : X ⟶ Y) [Surjective f]
-    [IsReduced Y] : Mono (Scheme.Modules.unitToPushforwardUnit f) :=
+    [AlgebraicGeometry.IsReduced Y] : Mono (Scheme.Modules.unitToPushforwardUnit f) :=
   mono_of_val_app_injective _ fun U => injective_app_of_surjective f U.unop
 
 /-- **[Stacks, Tag 0E7G], globally after base change.** Let `f : X ⟶ Y` be proper and let
@@ -98,8 +98,8 @@ theorem isZero_firstDirectImageStructureSheaf_of_isPullback {X Y X' Y' : Scheme.
     refine IsZero.of_iso ?_
       (AlgebraicGeometry.ProjectiveCoherentImage.higherDirectImageRestrictObjIso f' V'
         (SheafOfModules.unit X'.ringCatSheaf) 1).symm
-    exact IsZero.of_iso hz (((Scheme.Modules.pushforward (f' ∣_ V')).rightDerivedPlus
-      ((1 : ℕ) : ℤ)).mapIso (Scheme.Modules.restrictUnitIso (f' ⁻¹ᵁ V').ι))
+    exact IsZero.of_iso hz (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f' ∣_ V'))
+      ((1 : ℕ) : ℤ))).mapIso (Scheme.Modules.restrictUnitIso (f' ⁻¹ᵁ V').ι))
   let x : V'.toScheme := ⟨y', hyV⟩
   let S := Scheme.Modules.toPresheaf V'.toScheme ⋙ TopCat.Presheaf.stalkFunctor Ab.{u} x
   exact (S.map_isZero hres).of_iso
@@ -121,7 +121,7 @@ theorem isIso_unitToPushforwardUnit_pullback_snd {X Y : Scheme.{u}} (f : X ⟶ Y
     (hdim : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ ((1 : ℕ) : WithBot ℕ∞))
     (hR : IsZero (firstDirectImageStructureSheaf f))
     (h0 : Epi (Scheme.Modules.unitToPushforwardUnit f))
-    {Y' : Scheme.{u}} (g : Y' ⟶ Y) [IsReduced Y'] [Surjective (pullback.snd f g)] :
+    {Y' : Scheme.{u}} (g : Y' ⟶ Y) [AlgebraicGeometry.IsReduced Y'] [Surjective (pullback.snd f g)] :
     IsIso (Scheme.Modules.unitToPushforwardUnit (pullback.snd f g)) := by
   have := epi_unitToPushforwardUnit_of_baseChange f hdim
     (isZero_firstCohomology_fiber f hdim hR) h0 g
@@ -141,7 +141,7 @@ theorem isIso_unitToPushforwardObjUnit_of_isPullback {X Y X' Y' : Scheme.{u}} (f
     [IsProper f] {g' : X' ⟶ X} {f' : X' ⟶ Y'} {g : Y' ⟶ Y} (sq : IsPullback g' f' f g)
     (hdim : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ ((1 : ℕ) : WithBot ℕ∞))
     (hR : IsZero (firstDirectImageStructureSheaf f))
-    (h0 : Epi (Scheme.Modules.unitToPushforwardUnit f)) [IsReduced Y'] [Surjective f'] :
+    (h0 : Epi (Scheme.Modules.unitToPushforwardUnit f)) [AlgebraicGeometry.IsReduced Y'] [Surjective f'] :
     IsIso (SheafOfModules.unitToPushforwardObjUnit f'.toRingCatSheafHom) := by
   have hf' : sq.isoPullback.hom ≫ pullback.snd f g = f' := sq.isoPullback_hom_snd
   have : Surjective (pullback.snd f g) := by

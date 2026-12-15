@@ -40,12 +40,13 @@ nevertheless defined by passing through the equivalence, since `a ↦ f⁻¹ a f
 about composition in the groupoid.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w
 
 namespace GroupoidInFunctors
@@ -166,3 +167,4 @@ end
 end Deformation
 
 end
+end Stacks

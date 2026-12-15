@@ -34,17 +34,17 @@ namespace Stacks.EtaleCohomology
 attribute [local instance] moduleCat_hasLimitsOfSize
 
 variable (Λ : Type) [CommRing Λ] {k : Type u} [Field k] [Fintype k]
-  {B : BigEtaleSite.{u}} {X : B.Scheme} (f : X.obj ⟶ Spec (.of k))
-  {s : ConstructibleStratification B X ⊤} (Φ : s.ClosedFiltration)
+  {B : AlgebraicGeometry.BigEtaleSite.{u}} {X : B.Scheme} (f : X.obj ⟶ Spec (.of k))
+  {s : AlgebraicGeometry.ConstructibleStratification B X ⊤} (Φ : s.ClosedFiltration)
   [∀ (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
-      (ModuleCat.{u + 1} Λ) (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+      (ModuleCat.{u + 1} Λ) (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
 
 omit [∀ (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
-      (ModuleCat.{u + 1} Λ) (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint] in
+      (ModuleCat.{u + 1} Λ) (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint] in
 include Φ in
 /-- The image in schemes of the composite inclusion of the `j`-th open stratum into `X` is the
 open immersion of the stratum into `Y j` followed by the closed immersion of `Y j` into `X`. -/
@@ -56,12 +56,12 @@ theorem map_stageOpenInclusion_comp_stageInclusion (j : ℕ) :
 
 /-- **The two restrictions of a sheaf to an open stratum agree.** -/
 def filtrationPieceSheafIso
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ)) (j : ℕ) :
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ)) (j : ℕ) :
     filtrationPieceSheaf Λ Φ
-        ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).functor.obj F) j ≅
-      (SmallEtale.sheafEquiv B (Φ.stageOpenObj j).obj (Φ.stageOpenObj j).property
+        ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).functor.obj F) j ≅
+      (AlgebraicGeometry.SmallEtale.sheafEquiv B (Φ.stageOpenObj j).obj (Φ.stageOpenObj j).property
         (ModuleCat.{u + 1} Λ)).functor.obj
-        (smallEtalePullObj B (Φ.stageOpenInclusion j ≫ Φ.stageInclusion j) F) :=
+        (AlgebraicGeometry.smallEtalePullObj B (Φ.stageOpenInclusion j ≫ Φ.stageInclusion j) F) :=
   (etaleModuleInverseImageRestrictionIso.{u, 0} Λ (Φ.stageOpen j).ι).symm.app _ ≪≫
     ((etaleModuleInverseImageCompIso.{u, 0} Λ (Φ.stageOpen j).ι
       (B.inclusion.map (Φ.stageInclusion j))).app _).symm ≪≫
@@ -70,8 +70,8 @@ def filtrationPieceSheafIso
 
 omit [Fintype k] [∀ (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
-      (ModuleCat.{u + 1} Λ) (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint] in
+      (ModuleCat.{u + 1} Λ) (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint] in
 /-- The composite inclusion of the `j`-th open stratum into `X`, followed by `f`, is the structure
 morphism `filtrationPieceMap f Φ j` of the stratum. -/
 theorem map_comp_eq_filtrationPieceMap (j : ℕ) :

@@ -85,9 +85,10 @@ change to their conclusions.
 * [Stacks Project, Tag 0CP0](https://stacks.math.columbia.edu/tag/0CP0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u t
 
@@ -195,7 +196,7 @@ public theorem smallEtaleSheafFamilyDescentFunctor_isEquivalence_pullback_snd_fs
     (smallEtaleSheafFamilyDescentFunctor B
       (fun i ↦ pullback.snd (f i) (pullback.fst g g ≫ g))).IsEquivalence := by
   refine zariskiLocal (fun i ↦ pullback.snd (f i) (pullback.fst g g ≫ g))
-    (fun c => pullback (j c) (pullback.fst g g))
+    (fun c => Limits.pullback (j c) (pullback.fst g g))
     (fun c => pullback.snd (j c) (pullback.fst g g)) (fun c => ?_) (fun v => ?_) (fun c => ?_)
   · have := preservesPullbacks_bigEtaleSiteInclusion B
     exact MorphismProperty.of_isPullback (P := @IsOpenImmersion)
@@ -219,7 +220,7 @@ public theorem familyFiniteDominationBySections_of_exists (B : BigEtaleSite.{u})
           (U c).ι ≫ g = t ≫ B.inclusion.map (f i)) :
     FamilyFiniteDominationBySections B f := by
   obtain ⟨Z, g, hgsurj, hgfin, hgfp, K, U, hUtop, hUfac⟩ := h
-  have hZ : Z.size < B.cutoff :=
+  have hZ : (AlgebraicGeometry.Scheme.size Z) < B.cutoff :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact g Y.property
   refine ⟨B.obj Z hZ, ObjectProperty.homMk g, hgsurj, (inferInstance : IsIntegralHom g), K,
     fun c => B.obj (U c).toScheme (Scheme.size_lt_of_isOpenImmersion (U c).ι hZ),
@@ -341,3 +342,4 @@ public theorem smallEtaleSheafFamilyDescentFunctor_isEquivalence_of_fppfCovering
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -60,14 +60,14 @@ namespace AlgebraicGeometry.SheafOfModules
 
 /-- The free sheaf of modules on a type with `r` elements is finite locally free of rank `r`:
 its tautological generating sections are already an isomorphism. -/
-theorem isFiniteLocallyFreeOfRank_free
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.isFiniteLocallyFreeOfRank_free
     {C : Type u₁} [Category.{v} C] {J : GrothendieckTopology C}
     {R : Sheaf J RingCat.{u}} [∀ X, HasWeakSheafify (J.over X) AddCommGrpCat.{u}]
     [∀ X, (J.over X).WEqualsLocallyBijective AddCommGrpCat.{u}]
     [∀ X, HasSheafify (J.over X) AddCommGrpCat.{u}] [HasBinaryProducts C]
     [HasWeakSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     (r : ℕ) :
-    IsFiniteLocallyFreeOfRank (_root_.SheafOfModules.free (R := R) (ULift.{u} (Fin r))) r :=
+    Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank (_root_.SheafOfModules.free (R := R) (ULift.{u} (Fin r))) r :=
   ⟨(_root_.SheafOfModules.free.generatingSections (R := R)
       (ULift.{u} (Fin r))).localGeneratorsData,
     inferInstance, fun _ ↦ ⟨Equiv.ulift⟩⟩
@@ -99,15 +99,15 @@ theorem isFiniteLocallyFreeOfRank_of_basis {R : CommRingCat.{u}} {Z : Scheme.{u}
   let M : (Spec R).Modules := pushforwardStructureSheaf p
   let : SheafOfModules.IsQuasicoherent.{u, u, u} (SheafOfModules.unit Z.ringCatSheaf) :=
     Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit Z
-  let : M.IsQuasicoherent := pushforward_isQuasicoherent p (SheafOfModules.unit Z.ringCatSheaf)
+  let : M.IsQuasicoherent := AlgebraicGeometry.pushforward_isQuasicoherent p (SheafOfModules.unit Z.ringCatSheaf)
   have hIso : IsIso M.fromTildeΓ := (isQuasicoherent_iff_isIso_fromTildeΓ M).mp inferInstance
   obtain ⟨b⟩ := hb
   obtain ⟨eFree⟩ := (tilde_fixed_free_iff_basis ↑R (moduleSpecΓFunctor.obj M)
     (ULift.{u} (Fin r))).2 ⟨b.reindex Equiv.ulift.symm⟩
   exact .mk (toIsAffineHom := inferInstance) (toIsFiniteLocallyFreeOfRank :=
-    SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
       (eFree.symm ≪≫ @asIso _ _ _ _ _ hIso)
-      (SheafOfModules.isFiniteLocallyFreeOfRank_free (R := (Spec R).ringCatSheaf) r))
+      (AlgebraicGeometry.SheafOfModules.isFiniteLocallyFreeOfRank_free (R := (Spec R).ringCatSheaf) r))
 
 end Stacks.Morphisms
 

@@ -125,6 +125,7 @@ a preadditive category.
 * [Stacks Project, Tag 03E8](https://stacks.math.columbia.edu/tag/03E8)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -134,15 +135,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- The structure sheaf of an algebraic space, read as a module over itself. -/
@@ -181,7 +183,7 @@ irreducible, let `J` be a sheaf of ideals whose unit locus is nonempty. A morphi
 `θ : K ⟶ 𝒪_X` of modules which vanishes on the sections over every chart carrying the unit ideal
 of `J` is zero. -/
 theorem eq_zero_of_val_app_eq_zero_on_idealUnitCharts
-    (hred : HasEtaleLocalProperty B S hS X.obj (fun Y : Scheme.{u} => IsReduced Y))
+    (hred : HasEtaleLocalProperty B S hS X.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y))
     (hirr : IrreducibleSpace (points B S hS X.obj))
     (J : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
     (hJ : (idealUnitLocus B S hS X J).Nonempty)
@@ -197,7 +199,7 @@ theorem eq_zero_of_val_app_eq_zero_on_idealUnitCharts
     exact hne (eq_zero_of_forall_val_app_section B S hS X θ
       fun V t => not_not.1 fun h => hc ⟨V, t, h⟩)
   obtain ⟨V⟩ := V
-  have _ : IsReduced (chartScheme V) :=
+  have _ : AlgebraicGeometry.IsReduced (chartScheme V) :=
     isReduced_chartScheme B S hS X hred V
   set s : (structureRingSheaf B S hS X).obj.obj (op V) := θ.val.app (op V) t
   have hs0 : (s : Γ(chartScheme V, ⊤)) ≠ 0 := hst
@@ -259,7 +261,7 @@ irreducible, let `J` be a sheaf of ideals whose unit locus is nonempty. A map
 `φ : J^{⊕ r} ⟶ F` which is injective on the sections over every chart carrying the unit ideal of
 `J` is a monomorphism. -/
 theorem mono_of_injective_on_idealUnitCharts
-    (hred : HasEtaleLocalProperty B S hS X.obj (fun Y : Scheme.{u} => IsReduced Y))
+    (hred : HasEtaleLocalProperty B S hS X.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y))
     (hirr : IrreducibleSpace (points B S hS X.obj))
     (J : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
     (hJ : (idealUnitLocus B S hS X J).Nonempty) {r : ℕ}
@@ -347,7 +349,7 @@ theorem supportOfSheaf_cokernel_subset_idealZeroLocus_of_surjective
 charts carrying the unit ideal, is a monomorphism whose cokernel is supported in `T`. -/
 private theorem mono_and_support_cokernel_subset_of_bijective_reducedIdealSheaf
     (Z : AlgebraicSpaces B S hS)
-    (hred : HasEtaleLocalProperty B S hS Z.obj (fun Y : Scheme.{u} => IsReduced Y))
+    (hred : HasEtaleLocalProperty B S hS Z.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y))
     (hirr : IrreducibleSpace (points B S hS Z.obj))
     (T : Set (points B S hS Z.obj)) (hT : IsClosed T) (hTne : T ≠ Set.univ)
     {G : Modules.{u, u} B S hS Z.obj Z.property} {r : ℕ}
@@ -368,7 +370,7 @@ private theorem mono_and_support_cokernel_subset_of_bijective_reducedIdealSheaf
 injective, with cokernel supported in the closed set the ideal cuts out.**  This is the last
 paragraph of the proof of [Stacks, Tag 07UQ] in the case `Z = X`. -/
 theorem exists_mono_supportOfSheaf_cokernel_subset_of_bijective_on_unitCharts
-    (hred : HasEtaleLocalProperty B S hS X.obj (fun Y : Scheme.{u} => IsReduced Y))
+    (hred : HasEtaleLocalProperty B S hS X.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y))
     (hirr : IrreducibleSpace (points B S hS X.obj))
     (T : Set (points B S hS X.obj)) (hT : IsClosed T) (hTne : T ≠ Set.univ)
     (F : Modules.{u, u} B S hS X.obj X.property) (r : ℕ) (hr : 0 < r)
@@ -377,7 +379,7 @@ theorem exists_mono_supportOfSheaf_cokernel_subset_of_bijective_on_unitCharts
     (hφ : ∀ W : SmallEtale B S hS X.obj, (reducedIdealSheaf B S hS X T hT).obj (op W) = ⊤ →
       Function.Bijective (φ.val.app (op W))) :
     ∃ (n : ℕ) (J : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule),
-      0 < n ∧ J.toSheafOfModules.IsQuasicoherentOnSite ∧ J ≠ ⊥ ∧
+      0 < n ∧ (SheafOfModules.IsQuasicoherentOnSite J.toSheafOfModules) ∧ J ≠ ⊥ ∧
         idealZeroLocus B S hS X J = T ∧
         ∃ ϕ : (∏ᶜ fun _ : Fin n =>
             (J.toSheafOfModules : Modules.{u, u} B S hS X.obj X.property)) ⟶ F,
@@ -424,7 +426,7 @@ support of the cokernel on `Z` come from the case `Z = X` above, and the direct 
 closed immersion is exact. -/
 theorem exists_mono_modulePushforward_cokernelCofork_support_subset_image
     {Y : AlgebraicSpaces B S hS} (i : Y ⟶ X) (hi : IsClosedImmersion B S hS i.hom)
-    (hred : HasEtaleLocalProperty B S hS Y.obj (fun V : Scheme.{u} => IsReduced V))
+    (hred : HasEtaleLocalProperty B S hS Y.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced V))
     (hirr : IrreducibleSpace (points B S hS Y.obj))
     (F : Modules.{u, u} B S hS X.obj X.property) (G : Modules.{u, u} B S hS Y.obj Y.property)
     (eG : (modulePushforward B S hS i).obj G ≅ F)
@@ -435,7 +437,7 @@ theorem exists_mono_modulePushforward_cokernelCofork_support_subset_image
     (hψ : ∀ W : SmallEtale B S hS Y.obj, (reducedIdealSheaf B S hS Y T hT).obj (op W) = ⊤ →
       Function.Bijective (ψ.val.app (op W))) :
     ∃ (n : ℕ) (I : (SheafOfModules.unit (structureRingSheaf B S hS Y)).Submodule),
-      0 < n ∧ I.toSheafOfModules.IsQuasicoherentOnSite ∧ I ≠ ⊥ ∧
+      0 < n ∧ (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules) ∧ I ≠ ⊥ ∧
       ∃ φ : (modulePushforward B S hS i).obj
           (∏ᶜ fun _ : Fin n => (I.toSheafOfModules : Modules.{u, u} B S hS Y.obj Y.property)) ⟶ F,
         Mono φ ∧ ∃ (Q : Modules.{u, u} B S hS X.obj X.property) (q : F ⟶ Q) (hq : φ ≫ q = 0),
@@ -474,3 +476,4 @@ theorem exists_mono_modulePushforward_cokernelCofork_support_subset_image
 end AlgebraicGeometry.Space
 
 end
+end Stacks

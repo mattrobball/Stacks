@@ -75,13 +75,13 @@ universe u
 namespace Stacks.Chow
 
 variable {X : Scheme.{u}} (C : ChowSituation.{u}) (f : X ⟶ C.S) [LocallyOfFiniteType f]
-  (L F : X.Modules) (s : AlgebraicGeometry.MeromorphicSection X.sheaf L) [F.IsCoherent] {k : ℤ}
+  (L F : X.Modules) (s : AlgebraicGeometry.MeromorphicSection X.sheaf L) [(Root.SheafOfModules.IsCoherent F)] {k : ℤ}
   (hdim : schemeDeltaDimension C f ≤ ((k + 1 : ℤ) : EInt))
-  (hX : HasNoEmbeddedPoints X)
-  (hF : HasNoEmbeddedAssociatedPoints F)
+  (hX : AlgebraicGeometry.HasNoEmbeddedPoints X)
+  (hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F)
   (hSupp : (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F).supp = Set.univ)
   [hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
-  (hs : IsRegularMeromorphicSection X.sheaf L s)
+  (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s)
   (hFk : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ f) ≤ ((k + 1 : ℤ) : EInt))
 
 /-- The difference of the denominator quotient cycles at a point is the sum over the components
@@ -228,23 +228,23 @@ sums; a cycle is its coefficient function, so this is the asserted equality of c
 @[stacks 02SW "parts (1), (2), (3) and (4)"]
 theorem denominatorQuotients_shortExact_isCoherent_and_firstChernClassCap
     (C : ChowSituation.{u}) {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (L F : X.Modules) (s : AlgebraicGeometry.MeromorphicSection X.sheaf L) [F.IsCoherent]
+    (L F : X.Modules) (s : AlgebraicGeometry.MeromorphicSection X.sheaf L) [(Root.SheafOfModules.IsCoherent F)]
     {k : ℤ}
     (hdim : schemeDeltaDimension C f ≤ ((k + 1 : ℤ) : EInt))
-    (hX : HasNoEmbeddedPoints X)
-    (hF : HasNoEmbeddedAssociatedPoints F)
+    (hX : AlgebraicGeometry.HasNoEmbeddedPoints X)
+    (hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F)
     (hSupp : (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F).supp = Set.univ)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
-    (hs : IsRegularMeromorphicSection X.sheaf L s) :
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) :
     -- (1) `0 ⟶ ℐℱ ⟶^1 ℱ ⟶ 𝒬₁ ⟶ 0` is short exact
     (denominatorQuotientShortComplex X L F s).ShortExact ∧
     -- (1) `0 ⟶ ℐℱ ⟶^s ℱ ⊗ ℒ ⟶ 𝒬₂ ⟶ 0` is short exact
     (@denominatorSectionQuotientShortComplex X L F s
         (LocallyOfFiniteType.isLocallyNoetherian f) hL hs inferInstance hF hSupp).ShortExact ∧
     -- (2) `𝒬₁` and `𝒬₂` are coherent
-    (denominatorQuotient X L F s).IsCoherent ∧
-    (@denominatorSectionQuotient X L F s (LocallyOfFiniteType.isLocallyNoetherian f) hL hs
-        inferInstance hF hSupp).IsCoherent ∧
+    (Root.SheafOfModules.IsCoherent (denominatorQuotient X L F s)) ∧
+    (Root.SheafOfModules.IsCoherent (@denominatorSectionQuotient X L F s (LocallyOfFiniteType.isLocallyNoetherian f) hL hs
+        inferInstance hF hSupp)) ∧
     -- (2) and are supported in δ-dimension `≤ k`
     schemeDeltaDimension C ((@reducedSupport X (denominatorQuotient X L F s)
         (isCoherent_denominatorQuotient C f L F s hdim hX hF hSupp hL hs)).subschemeι ≫ f)

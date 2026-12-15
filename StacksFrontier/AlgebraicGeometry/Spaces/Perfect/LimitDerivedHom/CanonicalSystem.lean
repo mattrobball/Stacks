@@ -76,6 +76,7 @@ unfolding `CategoryTheory.Functor.conjHom` at the derived pullbacks.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePullback
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -83,11 +84,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- Equal additive functors induce the same functor on the unbounded homotopy categories. -/
 theorem mapHomotopyCategory_congr {ι : Type*} {C E : Type*} [Category* C] [Category* E]
@@ -118,8 +120,9 @@ theorem isLeftDerivedFunctor_comp_eqToHom {C D H : Type*} [Category* C] [Categor
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Degreewise inverse image of `𝒪`-modules along a morphism of algebraic spaces followed by
 localization, read at the small étale ringed topos and at the small étale ringed site, is the
@@ -129,7 +132,7 @@ theorem modulePullbackOnHomotopy_eq {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
   unfold smallEtaleModulePullbackOnHomotopy modulePullbackOnHomotopy
     Stacks.Cohomology.DerivedPullbackOfToposHom.pullbackOnHomotopy
   congr 1
-  exact Functor.mapHomotopyCategory_congr
+  exact CategoryTheory.Functor.mapHomotopyCategory_congr
     (iF := modulePullbackDataTopos_additive B S hS f)
     (iG := (inferInstance : (modulePullback B S hS f).Additive))
     (toModulesHom_pullbackModules_eq_modulePullback B S hS f) (ComplexShape.up ℤ)
@@ -146,14 +149,14 @@ def derivedModulePullbackCanonical {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) 
       eqToHom (modulePullbackOnHomotopy_eq B S hS f)
   isLeftDerived := by
     have := hasDerivedModulePullbacks B S hS f
-    exact Functor.isLeftDerivedFunctor_comp_eqToHom _
+    exact CategoryTheory.Functor.isLeftDerivedFunctor_comp_eqToHom _
       (smallEtaleDerivedModulePullbackComparison B S hS f)
       (W := smallEtaleModuleQuasiIso B S hS Y) inferInstance
       (modulePullbackOnHomotopy_eq B S hS f)
 
 namespace DescentSituation
 
-variable {B S hS} {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I]
+variable {B S hS} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I]
   [IsDirected I (· ≤ ·)] (D : DescentSituation B S hS hZ I)
 
 /-- **The system of derived pullbacks of Situation 09RH with the canonical comparisons**: the
@@ -195,7 +198,7 @@ theorem homTransition_canonical_eq :
     homTransition D.canonicalDerivedPullbackSystem E₀ K₀ =
       D.limitSystem.trans (smallEtaleDerivedPullbackData B S hS) E₀ K₀ := by
   funext i j h g
-  exact Functor.conjHom_symm _ g
+  exact CategoryTheory.Functor.conjHom_symm _ g
 
 /-- The maps to the limit of Stacks 09RI for the canonical system are those of the system of
 stages of Situation 09RH over `X₀`. -/
@@ -203,7 +206,7 @@ theorem homProjection_canonical_eq :
     homProjection D.canonicalDerivedPullbackSystem E₀ K₀ =
       D.limitSystem.projHom (smallEtaleDerivedPullbackData B S hS) E₀ K₀ := by
   funext i g
-  exact Functor.conjHom_symm _ g
+  exact CategoryTheory.Functor.conjHom_symm _ g
 
 /-- **The colimit statement of Stacks 09RI for the canonical system is the colimit statement for
 the stages of Situation 09RH as a system over `X₀`**: the transition maps and the maps to the
@@ -224,3 +227,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

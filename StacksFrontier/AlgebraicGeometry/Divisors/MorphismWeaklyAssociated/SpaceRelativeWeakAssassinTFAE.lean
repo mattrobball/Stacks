@@ -73,15 +73,17 @@ the fibre of `f` over `y` is locally Noetherian, "weakly associated" may be repl
 * [Stacks Project, Tag 05AV](https://stacks.math.columbia.edu/tag/05AV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
@@ -108,7 +110,7 @@ theorem existsUnique_point_fibre_of_mono (f : X ⟶ Y) (p₀ : FieldValuedPoint 
 /-- A point of the relative weak assassin is weakly associated at every point above it of the
 fibre over a monomorphic representative `Spec(k₀) ⟶ Y` of its image. -/
 theorem isWeaklyAssociatedOnFibreEvery_of_mono (f : X ⟶ Y)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (p₀ : FieldValuedPoint B S hS Y.obj) [Mono (fieldMorphism B S hS Y.obj p₀)]
     {x : points B S hS X.obj} (rep : p₀.class B S hS Y.obj = pointsMap B S hS X.obj f.hom x)
     (hx : IsRelativeWeaklyAssociatedPoint B S hS f F x) :
@@ -148,14 +150,14 @@ field-valued point `q` of `Y'`. -/
 theorem isWeaklyAssociatedOnFibreEvery_map_of_isEtale_of_mono
     {X' Y' : AlgebraicSpaces B S hS} {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'} {g' : X' ⟶ X}
     (sq : IsPullback g' f' f g) (etale : IsEtale B S hS g.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (q : FieldValuedPoint B S hS Y'.obj) [Mono (fieldMorphism B S hS Y'.obj q)]
     {x : points B S hS X.obj} (hx : IsRelativeWeaklyAssociatedPoint B S hS f F x) :
     IsWeaklyAssociatedOnFibreEvery B S hS f F (FieldValuedPoint.map B S hS Y'.obj g.hom q) x := by
   have sqh : IsPullback g'.hom f'.hom f.hom g.hom :=
     sq.map (ObjectProperty.ι fun G ↦ IsAlgebraicSpace B S hS G)
   have hg' : IsEtale B S hS g'.hom := isEtale_of_isPullback B S hS f' g' g f sq.flip etale
-  have : ((modulePullback B S hS g').obj F).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g').obj F)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS g' F inferInstance
   have : IsIso (baseChangeFibreMap B S hS sqh q).hom :=
     inferInstanceAs (IsIso (baseChangeFibreIso B S hS sqh q).hom)
@@ -172,7 +174,7 @@ theorem isWeaklyAssociatedOnFibreEvery_map_of_isEtale_of_mono
   rw [sq.w] at h₁
   have h₂ := isRelativeWeaklyAssociatedPoint_of_comp_of_isEtale B S hS f' g etale _ h₁
   have hqx : q.class B S hS Y'.obj = pointsMap B S hS X'.obj f'.hom x' := by
-    have hmem : x' ∈ Set.range (pointsMap B S hS (pullback f'.hom (fieldMorphism B S hS Y'.obj q))
+    have hmem : x' ∈ Set.range (pointsMap B S hS (Limits.pullback f'.hom (fieldMorphism B S hS Y'.obj q))
         (pullback.fst f'.hom (fieldMorphism B S hS Y'.obj q))) := ⟨θ', rfl⟩
     rw [range_pointsMap_fibre_fieldMorphism B S hS f'.hom q] at hmem
     exact hmem.symm
@@ -184,7 +186,7 @@ theorem isWeaklyAssociatedOnFibreEvery_map_of_isEtale_of_mono
 associated at every point above it of the fibre of `f` over the residue field of every point of
 every étale scheme chart of `Y` above its image. -/
 theorem isWeaklyAssociatedOnEverySchemeChartFibre_of_isRelativeWeaklyAssociatedPoint
-    (f : X ⟶ Y) (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+    (f : X ⟶ Y) (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     {x : points B S hS X.obj} (hx : IsRelativeWeaklyAssociatedPoint B S hS f F x) :
     IsWeaklyAssociatedOnEverySchemeChartFibre B S hS f F x := by
   intro V g v hg _
@@ -200,14 +202,14 @@ theorem isWeaklyAssociatedOnEverySchemeChartFibre_of_isRelativeWeaklyAssociatedP
 /-- In a square formed by an étale morphism `g : V ⟶ Y` and an étale morphism
 `a : U ⟶ X ×_Y V` from schemes, the morphism of algebraic spaces `U ⟶ X ×_Y V ⟶ X`. -/
 noncomputable abbrev etaleChartSquareSource (f : X ⟶ Y) {V U : BigFppfOver B S hS}
-    (g : yoneda.obj V ⟶ Y.obj) (a : yoneda.obj U ⟶ pullback f.hom g) :
+    (g : yoneda.obj V ⟶ Y.obj) (a : yoneda.obj U ⟶ Limits.pullback f.hom g) :
     (schemeSpace U : AlgebraicSpaces B S hS) ⟶ X :=
   ObjectProperty.homMk (a ≫ pullback.fst f.hom g)
 
 /-- The pullback `𝓕|_U` of `𝓕` to the scheme `U` of an étale chart square, as a module on
 the scheme `U`. -/
 noncomputable abbrev etaleChartSquareModule (f : X ⟶ Y) (F : Modules.{u, u} B S hS X.obj X.property)
-    {V U : BigFppfOver B S hS} (g : yoneda.obj V ⟶ Y.obj) (a : yoneda.obj U ⟶ pullback f.hom g) :
+    {V U : BigFppfOver B S hS} (g : yoneda.obj V ⟶ Y.obj) (a : yoneda.obj U ⟶ Limits.pullback f.hom g) :
     ((BigFppfOver.toScheme B S hS).obj U).Modules :=
   representedChartModule B S hS
     ((modulePullback B S hS (etaleChartSquareSource B S hS f g a)).obj F)
@@ -220,12 +222,12 @@ Stacks 05AV. -/
 noncomputable def IsWeaklyAssociatedOnSomeEtaleChartSquare (f : X ⟶ Y)
     (F : Modules.{u, u} B S hS X.obj X.property) (x : points B S hS X.obj) : Prop :=
   ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y.obj) (U : BigFppfOver B S hS)
-      (a : yoneda.obj U ⟶ pullback f.hom g) (α : U ⟶ V)
+      (a : yoneda.obj U ⟶ Limits.pullback f.hom g) (α : U ⟶ V)
       (u : (BigFppfOver.toScheme B S hS).obj U),
     IsEtale B S hS g ∧ IsEtale B S hS a ∧ a ≫ pullback.snd f.hom g = yoneda.map α ∧
       pointsMap B S hS (yoneda.obj U) (a ≫ pullback.fst f.hom g)
           ((pointsEquivScheme B S hS U).symm u) = x ∧
-        u ∈ _root_.AlgebraicGeometry.relativeWeaklyAssociatedPoints
+        u ∈ AlgebraicGeometry.relativeWeaklyAssociatedPoints
           ((BigFppfOver.toScheme B S hS).map α) (etaleChartSquareModule B S hS f F g a)
 
 /-- **Stacks 0CUZ, condition (4).** For every étale morphism `g : V ⟶ Y`, every étale
@@ -235,12 +237,12 @@ morphism `a : U ⟶ X ×_Y V` with `U` and `V` schemes, lying over `α : U ⟶ V
 noncomputable def IsWeaklyAssociatedOnEveryEtaleChartSquare (f : X ⟶ Y)
     (F : Modules.{u, u} B S hS X.obj X.property) (x : points B S hS X.obj) : Prop :=
   ∀ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y.obj) (U : BigFppfOver B S hS)
-      (a : yoneda.obj U ⟶ pullback f.hom g) (α : U ⟶ V)
+      (a : yoneda.obj U ⟶ Limits.pullback f.hom g) (α : U ⟶ V)
       (u : (BigFppfOver.toScheme B S hS).obj U),
     IsEtale B S hS g → IsEtale B S hS a → a ≫ pullback.snd f.hom g = yoneda.map α →
       pointsMap B S hS (yoneda.obj U) (a ≫ pullback.fst f.hom g)
           ((pointsEquivScheme B S hS U).symm u) = x →
-        u ∈ _root_.AlgebraicGeometry.relativeWeaklyAssociatedPoints
+        u ∈ AlgebraicGeometry.relativeWeaklyAssociatedPoints
           ((BigFppfOver.toScheme B S hS).map α) (etaleChartSquareModule B S hS f F g a)
 
 /-- **Condition (3) at one chart square is condition (5).** In an étale chart square, a point
@@ -248,18 +250,18 @@ noncomputable def IsWeaklyAssociatedOnEveryEtaleChartSquare (f : X ⟶ Y)
 `WeakAss_{X/Y}(𝓕)`. -/
 theorem mem_relativeWeaklyAssociatedPoints_etaleChartSquare_iff (f : X ⟶ Y)
     (F : Modules.{u, u} B S hS X.obj
-        X.property) [F.IsQuasicoherentOnSite] {V U : BigFppfOver B S hS}
-    (g : yoneda.obj V ⟶ Y.obj) (hg : IsEtale B S hS g) (a : yoneda.obj U ⟶ pullback f.hom g)
+        X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] {V U : BigFppfOver B S hS}
+    (g : yoneda.obj V ⟶ Y.obj) (hg : IsEtale B S hS g) (a : yoneda.obj U ⟶ Limits.pullback f.hom g)
     (ha : IsEtale B S hS a) (α : U ⟶ V) (hα : a ≫ pullback.snd f.hom g = yoneda.map α)
     (u : (BigFppfOver.toScheme B S hS).obj U) :
-    u ∈ _root_.AlgebraicGeometry.relativeWeaklyAssociatedPoints
+    u ∈ AlgebraicGeometry.relativeWeaklyAssociatedPoints
         ((BigFppfOver.toScheme B S hS).map α) (etaleChartSquareModule B S hS f F g a) ↔
       IsRelativeWeaklyAssociatedPoint B S hS f F
         (pointsMap B S hS (yoneda.obj U) (a ≫ pullback.fst f.hom g)
           ((pointsEquivScheme B S hS U).symm u)) := by
   set φ := etaleChartSquareSource B S hS f g a with hφdef
   set N := (modulePullback B S hS φ).obj F with hN
-  have hNqc : N.IsQuasicoherentOnSite :=
+  have hNqc : (SheafOfModules.IsQuasicoherentOnSite N) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS φ F inferInstance
   set w := (pointsEquivScheme B S hS U).symm u with hw
   have hwu : pointsToScheme B S hS U w = u := (pointsEquivScheme B S hS U).apply_symm_apply u
@@ -282,7 +284,7 @@ its image, a point of `X ×_Y V` above it and the given point of `V` by Stacks 0
 étale scheme chart of `X ×_Y V` through that point. -/
 theorem exists_etaleChartSquare (f : X ⟶ Y) (x : points B S hS X.obj) :
     ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y.obj) (U : BigFppfOver B S hS)
-      (a : yoneda.obj U ⟶ pullback f.hom g) (α : U ⟶ V)
+      (a : yoneda.obj U ⟶ Limits.pullback f.hom g) (α : U ⟶ V)
       (u : (BigFppfOver.toScheme B S hS).obj U),
       IsEtale B S hS g ∧ IsEtale B S hS a ∧ a ≫ pullback.snd f.hom g = yoneda.map α ∧
         pointsMap B S hS (yoneda.obj U) (a ≫ pullback.fst f.hom g)
@@ -318,7 +320,7 @@ equivalent:
    the point `t` is weakly associated to `𝓕|_{X_k}`. -/
 @[stacks 0CUZ "conditions (1) to (5)"]
 theorem relativeWeakAssassin_tfae (f : X ⟶ Y) (F : Modules.{u, u} B S hS X.obj X.property)
-    [F.IsQuasicoherentOnSite] (x : points B S hS X.obj) :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] (x : points B S hS X.obj) :
     List.TFAE [IsWeaklyAssociatedOnSomeSchemeChartFibre B S hS f F x,
       IsWeaklyAssociatedOnEverySchemeChartFibre B S hS f F x,
       IsWeaklyAssociatedOnSomeEtaleChartSquare B S hS f F x,
@@ -350,7 +352,7 @@ exactly when `x₀` is a weakly associated point of `𝓕|_{X_{k₀}}`. -/
 @[stacks 0CUZ "condition (6), at a monomorphism from the spectrum of a field representing the \
 image point"]
 theorem isRelativeWeaklyAssociatedPoint_iff_of_mono (f : X ⟶ Y)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (p₀ : FieldValuedPoint B S hS Y.obj) [Mono (fieldMorphism B S hS Y.obj p₀)]
     {x : points B S hS X.obj} (rep : p₀.class B S hS Y.obj = pointsMap B S hS X.obj f.hom x) :
     (∃! x₀ : points B S hS (fibreAtFieldValuedPoint B S hS f p₀).obj,
@@ -373,7 +375,7 @@ theorem isRelativeWeaklyAssociatedPoint_iff_of_mono (f : X ⟶ Y)
 to an `𝒪_Z`-module `𝓕` when `Z` is locally Noetherian and `z` is weakly associated to `𝓕`. -/
 def IsAssociatedPoint (Z : AlgebraicSpaces B S hS) (F : Modules.{u, u} B S hS Z.obj Z.property)
     (z : points B S hS Z.obj) : Prop :=
-  HasEtaleLocalProperty B S hS Z.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) ∧
+  HasEtaleLocalProperty B S hS Z.obj (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) ∧
     IsWeaklyAssociatedPoint B S hS Z F z
 
 /-- **Stacks 0CUZ, condition (1) with associated points.** For some étale `V ⟶ Y` with `V` a
@@ -425,7 +427,7 @@ sense of Stacks 05AT. -/
 noncomputable def IsAssociatedOnSomeEtaleChartSquare (f : X ⟶ Y)
     (F : Modules.{u, u} B S hS X.obj X.property) (x : points B S hS X.obj) : Prop :=
   ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y.obj) (U : BigFppfOver B S hS)
-      (a : yoneda.obj U ⟶ pullback f.hom g) (α : U ⟶ V)
+      (a : yoneda.obj U ⟶ Limits.pullback f.hom g) (α : U ⟶ V)
       (u : (BigFppfOver.toScheme B S hS).obj U),
     IsEtale B S hS g ∧ IsEtale B S hS a ∧ a ≫ pullback.snd f.hom g = yoneda.map α ∧
       pointsMap B S hS (yoneda.obj U) (a ≫ pullback.fst f.hom g)
@@ -439,7 +441,7 @@ the restriction of `𝓕|_U` to the fibre `U_v` over `v = α(u)`. -/
 noncomputable def IsAssociatedOnEveryEtaleChartSquare (f : X ⟶ Y)
     (F : Modules.{u, u} B S hS X.obj X.property) (x : points B S hS X.obj) : Prop :=
   ∀ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y.obj) (U : BigFppfOver B S hS)
-      (a : yoneda.obj U ⟶ pullback f.hom g) (α : U ⟶ V)
+      (a : yoneda.obj U ⟶ Limits.pullback f.hom g) (α : U ⟶ V)
       (u : (BigFppfOver.toScheme B S hS).obj U),
     IsEtale B S hS g → IsEtale B S hS a → a ≫ pullback.snd f.hom g = yoneda.map α →
       pointsMap B S hS (yoneda.obj U) (a ≫ pullback.fst f.hom g)
@@ -450,17 +452,18 @@ noncomputable def IsAssociatedOnEveryEtaleChartSquare (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A point `x` of `X` whose fibre `X_{f(x)}` is locally Noetherian lies in the relative
 assassin `Ass_{X/S}(𝓕)` of Stacks 05AT exactly when it lies in the relative weak assassin
 `WeakAss_{X/S}(𝓕)` of Stacks 05AV: on that fibre the two notions agree by Stacks 05AR. -/
-theorem mem_relativeAssassin_iff_mem_relativeWeaklyAssociatedPoints {X S : Scheme.{u}}
-    (f : X ⟶ S) (F : X.Modules) (x : X) (noeth : IsLocallyNoetherian (f.fiber (f x))) :
+theorem mem_relativeAssassin_iff_mem_relativeWeaklyAssociatedPoints {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) (F : X.Modules) (x : X) (noeth : AlgebraicGeometry.IsLocallyNoetherian (f.fiber (f x))) :
     x ∈ Stacks.Divisors.relativeAssassin f F ↔ x ∈ relativeWeaklyAssociatedPoints f F := by
   have key : ∀ s : S, ∀ t : f.fiber s, f.fiberι s t = x →
-      (t ∈ Stacks.Divisors.associatedPoints ((Scheme.Modules.pullback (f.fiberι s)).obj F) ↔
+      (t ∈ Stacks.Divisors.associatedPoints ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj F) ↔
         t ∈ Stacks.Divisors.weaklyAssociatedPoints
-          ((Scheme.Modules.pullback (f.fiberι s)).obj F)) := by
+          ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj F)) := by
     intro s t ht
     have hs : f x = s := by
       have hmem : f.fiberι s t ∈ f.base ⁻¹' {s} := f.range_fiberι s ▸ Set.mem_range_self t
@@ -476,8 +479,9 @@ theorem mem_relativeAssassin_iff_mem_relativeWeaklyAssociatedPoints {X S : Schem
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 attribute [local instance high] hasPullback_presheaf_SpaceRelativeWeakAssassinTFAE
@@ -488,11 +492,11 @@ locally Noetherian, by Stacks 0CUW. -/
 theorem isLocallyNoetherian_fiber_etaleChartSquare (f : X ⟶ Y) {x : points B S hS X.obj}
     (noeth : IsLocallyNoetherianFiber B S hS f.hom (pointsMap B S hS X.obj f.hom x))
     {V U : BigFppfOver B S hS} (g : yoneda.obj V ⟶ Y.obj) (hg : IsEtale B S hS g)
-    (a : yoneda.obj U ⟶ pullback f.hom g) (ha : IsEtale B S hS a) (α : U ⟶ V)
+    (a : yoneda.obj U ⟶ Limits.pullback f.hom g) (ha : IsEtale B S hS a) (α : U ⟶ V)
     (hα : a ≫ pullback.snd f.hom g = yoneda.map α) (u : (BigFppfOver.toScheme B S hS).obj U)
     (hu : pointsMap B S hS (yoneda.obj U) (a ≫ pullback.fst f.hom g)
       ((pointsEquivScheme B S hS U).symm u) = x) :
-    IsLocallyNoetherian (((BigFppfOver.toScheme B S hS).map α).fiber
+    AlgebraicGeometry.IsLocallyNoetherian (((BigFppfOver.toScheme B S hS).map α).fiber
       ((BigFppfOver.toScheme B S hS).map α u)) := by
   refine isLocallyNoetherian_fiber_of_etale_pullback_chart B S hS X.property Y.property f.hom V g
     ((isEtale_iff_presheaf_of_yoneda B S hS g).1 hg) U a α hα
@@ -518,7 +522,7 @@ theorem isLocallyNoetherianFiberAt_schemeChart (f : X ⟶ Y) {y : points B S hS 
       ((schemePointRepresentative B S hS V v).class B S hS (yoneda.obj V)) = y) :
     HasEtaleLocalProperty B S hS (fibreAtFieldValuedPoint B S hS f
         (FieldValuedPoint.map B S hS (yoneda.obj V) g (schemePointRepresentative B S hS V v))).obj
-      (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) := by
+      (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) := by
   have key := (isLocallyNoetherianFiber_tfae B S hS X.property Y.property f.hom y).out 3 2
   exact key.1 noeth V g v hg hv
 
@@ -532,7 +536,7 @@ relative weak assassin `WeakAss_{X/Y}(𝓕)`. -/
 @[stacks 0CUZ "the locally Noetherian case: weakly associated replaced by associated in \
 conditions (1), (2), (3), (4) and (6)"]
 theorem isRelativeWeaklyAssociatedPoint_iff_associated (f : X ⟶ Y)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] (x : points B S hS X.obj)
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] (x : points B S hS X.obj)
     (noeth : IsLocallyNoetherianFiber B S hS f.hom (pointsMap B S hS X.obj f.hom x)) :
     (IsRelativeWeaklyAssociatedPoint B S hS f F x ↔
         IsAssociatedOnSomeSchemeChartFibre B S hS f F x) ∧
@@ -563,7 +567,7 @@ theorem isRelativeWeaklyAssociatedPoint_iff_associated (f : X ⟶ Y)
         h V g v hg hv θ hθ⟩,
       fun h V g v hg hv θ hθ ↦ (h V g v hg hv θ hθ).2⟩
   have key {V U : BigFppfOver B S hS} (g : yoneda.obj V ⟶ Y.obj) (hg : IsEtale B S hS g)
-      (a : yoneda.obj U ⟶ pullback f.hom g) (ha : IsEtale B S hS a) (α : U ⟶ V)
+      (a : yoneda.obj U ⟶ Limits.pullback f.hom g) (ha : IsEtale B S hS a) (α : U ⟶ V)
       (hα : a ≫ pullback.snd f.hom g = yoneda.map α) (u : (BigFppfOver.toScheme B S hS).obj U)
       (hu : pointsMap B S hS (yoneda.obj U) (a ≫ pullback.fst f.hom g)
         ((pointsEquivScheme B S hS U).symm u) = x) :=
@@ -584,7 +588,7 @@ theorem isRelativeWeaklyAssociatedPoint_iff_associated (f : X ⟶ Y)
     (tfae.out 5 4).trans h4, fun p₀ _ rep x₀ hx₀ ↦ ?_⟩
   obtain ⟨p, hp, hpN⟩ := noeth
   have hN : HasEtaleLocalProperty B S hS (fibreAtFieldValuedPoint B S hS f p₀).obj
-      (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) :=
     (isLocallyNoetherianFiberAt_iff_exists B S hS X.property Y.property f.hom _ p₀
         rep).2 ⟨p, hp, hpN⟩
   exact ((isRelativeWeaklyAssociatedPoint_iff_of_mono B S hS f F p₀ rep).2 x₀ hx₀).trans
@@ -593,3 +597,4 @@ theorem isRelativeWeaklyAssociatedPoint_iff_associated (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

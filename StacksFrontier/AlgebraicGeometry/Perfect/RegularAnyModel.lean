@@ -33,9 +33,10 @@ objects over a regular ring at an arbitrary chosen derived category.
 * [Stacks Project, Tag 066Z](https://stacks.math.columbia.edu/tag/066Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits
 
 universe u v w z
 
@@ -122,3 +123,4 @@ theorem isPerfect_iff_bounded_finiteCohomology {R : Type u} [CommRing R] [IsRegu
 end StacksDraft.Perfect.AnyModel
 
 end
+end Stacks

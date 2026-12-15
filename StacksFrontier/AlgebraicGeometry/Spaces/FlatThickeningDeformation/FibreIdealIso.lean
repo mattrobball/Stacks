@@ -17,16 +17,18 @@ identification `(ρ ≫ g)⁻¹ ≅ ρ^* g⁻¹` of `fibreRingIso` (`fibreIdealA
   `(problem (ρ ≫ g)).I ≅ (fibreScalarRes ρ g).obj (problem g).I`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace AlgebraicGeometry.Space.FlatThickeningDeformation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Y' : AlgebraicSpaces B S hS} {Z : ClosedSubspaces B S hS Y'.obj}
   (hZ : IsFirstOrderThickening B S hS Y' Z.val)
   {X X₀ : AlgebraicSpaces B S hS} (ρ : X ≅ X₀)
@@ -175,3 +177,4 @@ def fibreIdealIso :
 end AlgebraicGeometry.Space.FlatThickeningDeformation
 
 end
+end Stacks

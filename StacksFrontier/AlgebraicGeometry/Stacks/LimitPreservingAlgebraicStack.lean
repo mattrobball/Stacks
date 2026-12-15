@@ -23,15 +23,17 @@ presentation, so
 * [Stacks Project, Tag 0CMY](https://stacks.math.columbia.edu/tag/0CMY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A 1-morphism of algebraic stacks locally of finite type and limit preserving on objects is
 limit preserving.** This is the formal part of the implication (3) ⟹ (1) of Stacks 0CMY: the
@@ -50,3 +52,4 @@ theorem isLimitPreserving_of_isLimitPreservingOnObjects
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

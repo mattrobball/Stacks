@@ -59,9 +59,10 @@ All in the namespace `AlgebraicGeometry.ProperFlatFibreEulerCharacteristic`.
 * [Stacks Project, Tag 0DJ9](https://stacks.math.columbia.edu/tag/0DJ9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.Cohomology.DerivedPullbackTensor (derivedPullbackNatTrans pullbackComplex)
 open AlgebraicGeometry.ProperFlatBaseChange
@@ -71,21 +72,22 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
+open scoped _root_.AlgebraicGeometry
 
 /-- **`Lg^*Rf_*ℱ ≅ Rf'_*(g')^*ℱ`** for a cartesian square with `f` quasi-compact and
 quasi-separated and an `𝒪_X`-module `ℱ` flat over `S` such that `ℱ` and `(g')^*ℱ` are
 quasi-coherent: the composite `Lg^*Rf_*ℱ ⟶ Rf'_*L(g')^*ℱ ⟶ Rf'_*(g')^*ℱ` is invertible by
 [Stacks, Tag 0DJ9], its pointwise condition being the stalk check of [Stacks, Tag 0DJ8]. -/
-theorem nonempty_derivedPullback_derivedPushforward_singleFunctor_iso {X S X' S' : Scheme.{u}}
+theorem nonempty_derivedPullback_derivedPushforward_singleFunctor_iso {X S X' S' : AlgebraicGeometry.Scheme.{u}}
     {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X} (hsq : IsPullback g' f' f g)
-    [QuasiCompact f] [QuasiSeparated f] (F : X.Modules) (hFq : F.IsQuasicoherent)
-    (hF'q : ((Scheme.Modules.pullback g').obj F).IsQuasicoherent)
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] (F : X.Modules) (hFq : F.IsQuasicoherent)
+    (hF'q : ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F).IsQuasicoherent)
     (hFflat : IsFlatOver f.toLRSHom.toShHom F) :
     Nonempty ((derivedPullback g.toLRSHom.toShHom).obj
         ((derivedPushforward f.toLRSHom.toShHom).obj
           ((DerivedCategory.singleFunctor X.Modules 0).obj F)) ≅
       (derivedPushforward f'.toLRSHom.toShHom).obj
-        ((DerivedCategory.singleFunctor X'.Modules 0).obj ((Scheme.Modules.pullback g').obj F))) :=
+        ((DerivedCategory.singleFunctor X'.Modules 0).obj ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F))) :=
   have h : IsIso (derivedBaseChangeComp f g f' g' hsq.w
       (DerivedCategory.Q.obj (singleDegreeComplex F))
       (DerivedCategory.Q.obj ((pullbackComplex g'.toLRSHom.toShHom).obj (singleDegreeComplex F)))
@@ -108,17 +110,17 @@ half.** For `V` affine, `f : X ⟶ V` proper of finite presentation and `ℱ` of
 and flat over `V`, `Rf_*ℱ` is perfect: it is the derived pullback of `R(f₀)_*ℱ₀` for a
 Noetherian model `(f₀, ℱ₀)`, which is perfect. -/
 theorem isPerfect_derivedPushforward_singleFunctor_of_isAffine_of_baseChange
-    (hbc : ∀ {X S X' S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X),
-      IsPullback g' f' f g → FinitePresentation f → IsProper f →
+    (hbc : ∀ {X S X' S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X),
+      IsPullback g' f' f g → FinitePresentation f → AlgebraicGeometry.IsProper f →
       ∀ F : X.Modules, F.IsFinitePresentation → IsFlatOver f.toLRSHom.toShHom F →
         Nonempty ((derivedPullback g.toLRSHom.toShHom).obj
             ((derivedPushforward f.toLRSHom.toShHom).obj
               ((DerivedCategory.singleFunctor X.Modules 0).obj F)) ≅
           (derivedPushforward f'.toLRSHom.toShHom).obj
             ((DerivedCategory.singleFunctor X'.Modules 0).obj
-              ((Scheme.Modules.pullback g').obj F))))
-    {X V : Scheme.{u}} [IsAffine V] (f : X ⟶ V)
-    (hfp : FinitePresentation f) [IsProper f] (F : X.Modules) [F.IsFinitePresentation]
+              ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F))))
+    {X V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine V] (f : X ⟶ V)
+    (hfp : FinitePresentation f) [AlgebraicGeometry.IsProper f] (F : X.Modules) [F.IsFinitePresentation]
     (hF : IsFlatOver f.toLRSHom.toShHom F) :
     Stacks.Cohomology.PerfectComplexes.IsPerfect (X := V.toRingedSpace)
       ((derivedPushforward f.toLRSHom.toShHom).obj
@@ -133,7 +135,7 @@ theorem isPerfect_derivedPushforward_singleFunctor_of_isAffine_of_baseChange
     isPerfect_derivedPushforwardModules_single_of_isNoetherian f₀ F₀ hfl₀
   have h₁ := RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback g.toLRSHom.toShHom _ h₀
   have e₂ : (derivedPushforward f.toLRSHom.toShHom).obj
-        ((DerivedCategory.singleFunctor X.Modules 0).obj ((Scheme.Modules.pullback g').obj F₀)) ≅
+        ((DerivedCategory.singleFunctor X.Modules 0).obj ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F₀)) ≅
       (derivedPushforward f.toLRSHom.toShHom).obj
         ((DerivedCategory.singleFunctor X.Modules 0).obj F) :=
     (derivedPushforward f.toLRSHom.toShHom).mapIso
@@ -143,31 +145,31 @@ theorem isPerfect_derivedPushforward_singleFunctor_of_isAffine_of_baseChange
 /-- **The perfection half of [Stacks, Tag 0B91] (2), from its base-change half.** Perfectness is
 local on `S`, and on an affine open `V` the restriction of `Rf_*ℱ` is `R(f|_V)_*(ℱ|_{f⁻¹V})`. -/
 theorem isPerfect_derivedPushforward_singleFunctor_of_baseChange
-    (hbc : ∀ {X S X' S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X),
-      IsPullback g' f' f g → FinitePresentation f → IsProper f →
+    (hbc : ∀ {X S X' S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X),
+      IsPullback g' f' f g → FinitePresentation f → AlgebraicGeometry.IsProper f →
       ∀ F : X.Modules, F.IsFinitePresentation → IsFlatOver f.toLRSHom.toShHom F →
         Nonempty ((derivedPullback g.toLRSHom.toShHom).obj
             ((derivedPushforward f.toLRSHom.toShHom).obj
               ((DerivedCategory.singleFunctor X.Modules 0).obj F)) ≅
           (derivedPushforward f'.toLRSHom.toShHom).obj
             ((DerivedCategory.singleFunctor X'.Modules 0).obj
-              ((Scheme.Modules.pullback g').obj F))))
-    {X S : Scheme.{u}} (f : X ⟶ S) (hfp : FinitePresentation f) (hprop : IsProper f)
+              ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F))))
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (hfp : FinitePresentation f) (hprop : AlgebraicGeometry.IsProper f)
     (F : X.Modules) (hFfp : F.IsFinitePresentation) (hFflat : IsFlatOver f.toLRSHom.toShHom F) :
     RingedSpace.IsPerfect.{u, u + 1} (X := S.toRingedSpace)
       ((derivedPushforward f.toLRSHom.toShHom).obj
         ((DerivedCategory.singleFunctor X.Modules 0).obj F)) := by
   refine Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_local_isPerfect.{u, u + 1} _
     fun s => ?_
-  obtain ⟨V, hV, hsV, -⟩ := exists_isAffineOpen_mem_and_subset (x := s) (U := ⊤) trivial
+  obtain ⟨V, hV, hsV, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := s) (U := ⊤) trivial
   refine ⟨V, hsV, ?_⟩
-  have : IsAffine V.toScheme := hV
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
   have := hFfp
   have hfpV : FinitePresentation (f ∣_ V) :=
-    FinitePresentation.of_isPullback (isPullback_morphismRestrict f V).flip hfp
-  have : IsProper (f ∣_ V) :=
+    FinitePresentation.of_isPullback (AlgebraicGeometry.isPullback_morphismRestrict f V).flip hfp
+  have : AlgebraicGeometry.IsProper (f ∣_ V) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (isPullback_morphismRestrict f V).flip hprop
+      (AlgebraicGeometry.isPullback_morphismRestrict f V).flip hprop
   have : (F.restrict (f ⁻¹ᵁ V).ι).IsFinitePresentation :=
     Stacks.AlgebraicGeometry.ModuleLimits.isFinitePresentation_restrict (f ⁻¹ᵁ V).ι F
   have : F.IsQuasicoherent :=
@@ -175,7 +177,7 @@ theorem isPerfect_derivedPushforward_singleFunctor_of_baseChange
       hFfp).1
   have hflV : IsFlatOver (f ∣_ V).toLRSHom.toShHom (F.restrict (f ⁻¹ᵁ V).ι) :=
     (isFlatOver_iff_of_iso _
-      ((Scheme.Modules.restrictFunctorIsoPullback (f ⁻¹ᵁ V).ι).app F)).2
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (f ⁻¹ᵁ V).ι).app F)).2
       (isFlatOver_restrict_of_flatOnPreimage f F V fun x _ => hFflat x)
   have hV' := isPerfect_derivedPushforward_singleFunctor_of_isAffine_of_baseChange hbc (f ∣_ V)
     hfpV (F.restrict (f ⁻¹ᵁ V).ι) hflV
@@ -185,7 +187,7 @@ theorem isPerfect_derivedPushforward_singleFunctor_of_baseChange
     ((schemeDerivedPushforwardRestrictOpensIso f V _).symm) ?_
   exact Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso.{u, u + 1}
     ((schemeDerivedPushforward (f ∣_ V)).mapIso
-      (((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).mapDerivedCategorySingleFunctor 0).app
+      (((AlgebraicGeometry.Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).mapDerivedCategorySingleFunctor 0).app
         F).symm) hV'
 
 /-- **[Stacks, Tag 0B91] (2), the perfection half, for a module placed in degree zero.** For
@@ -194,8 +196,8 @@ over `S`, the derived direct image `Rf_*ℱ` is a perfect object of `D(𝒪_S)`.
 
 This is `isPerfect_derivedPushforward_singleFunctor_of_baseChange` with the base-change half
 supplied by `nonempty_derivedPullback_derivedPushforward_singleFunctor_iso`. -/
-theorem isPerfect_derivedPushforward_singleFunctor_of_isProper {X S : Scheme.{u}} (f : X ⟶ S)
-    (hf : FinitePresentation f) (hproper : IsProper f) (F : X.Modules)
+theorem isPerfect_derivedPushforward_singleFunctor_of_isProper {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (hf : FinitePresentation f) (hproper : AlgebraicGeometry.IsProper f) (F : X.Modules)
     (hfp : F.IsFinitePresentation) (hflat : IsFlatOver f.toLRSHom.toShHom F) :
     RingedSpace.IsPerfect.{u, u + 1} (X := S.toRingedSpace)
       ((derivedPushforward f.toLRSHom.toShHom).obj
@@ -208,9 +210,10 @@ theorem isPerfect_derivedPushforward_singleFunctor_of_isProper {X S : Scheme.{u}
       nonempty_derivedPullback_derivedPushforward_singleFunctor_iso hsq F₀
         (Stacks.Modules.isQuasicoherent_of_isFinitePresentation F₀)
         (Stacks.Modules.isQuasicoherent_of_isFinitePresentation
-          ((Scheme.Modules.pullback g').obj F₀)) hfl₀)
+          ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F₀)) hfl₀)
     f hf hproper F hfp hflat
 
 end AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
 
 end
+end Stacks

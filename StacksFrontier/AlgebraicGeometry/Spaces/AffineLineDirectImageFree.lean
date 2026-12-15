@@ -56,6 +56,7 @@ Stacks 03G8 part (2)); `V₀` being the identity chart, that scheme is `𝔸¹_S
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
@@ -63,11 +64,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Transporting a basis along a ring isomorphism over the scalars -/
 
@@ -123,7 +125,7 @@ theorem unitHomEquiv_symm_val_app_apply [HasWeakSheafify J AddCommGrpCat.{u}]
 
 section FreeOfBasis
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A quasi-coherent module whose sections over a terminal affine chart are free is free.** Let
 `Y` be an algebraic space with a terminal étale chart `V₀` whose scheme is affine, and let `M` be
@@ -131,7 +133,7 @@ a quasi-coherent `𝒪_Y`-module such that `M(V₀)` is a free `𝒪_Y(V₀)`-mo
 `I`. Then `M ≅ 𝒪_Y^{⊕ I}`: the morphism `𝒪_Y^{⊕ I} ⟶ M` sending the `i`-th generator to the
 global section extending the `i`-th basis vector is bijective on the sections over `V₀`. -/
 theorem nonempty_free_iso_of_basis (Y : AlgebraicSpaces B S hS)
-    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
     {V₀ : SmallEtale B S hS Y.obj} (hV₀ : IsTerminal V₀) (hV₀aff : IsAffineChart B S hS Y.obj V₀)
     {I : Type u} (b : Module.Basis I (chartRing B S hS Y.obj Y.property V₀) (M.val.obj (op V₀))) :
     Nonempty (SheafOfModules.free
@@ -177,31 +179,31 @@ section AffineSpace
 
 /-- **`Γ(𝔸ⁿ_T, 𝒪) = Γ(T, 𝒪)[x_i]`** for an affine scheme `T`: evaluation of polynomials at the
 coordinate functions, along the structure morphism, is a ring isomorphism. -/
-def affineSpaceGlobalSectionsRingEquiv (n : Type u) (T : Scheme.{u}) [IsAffine T] :
+def affineSpaceGlobalSectionsRingEquiv (n : Type u) (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T] :
     MvPolynomial n Γ(T, ⊤) ≃+* Γ(𝔸(n; T), ⊤) :=
   RingEquiv.ofBijective
-    (MvPolynomial.eval₂Hom (𝔸(n; T) ↘ T).appTop.hom (AffineSpace.coord T)) (by
-      have h := AffineSpace.isoOfIsAffine_hom_appTop (n := n) (S := T)
-      have h' : IsIso ((Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial n Γ(T, ⊤)))).hom ≫
+    (MvPolynomial.eval₂Hom (𝔸(n; T) ↘ T).appTop.hom (AlgebraicGeometry.AffineSpace.coord T)) (by
+      have h := AlgebraicGeometry.AffineSpace.isoOfIsAffine_hom_appTop (n := n) (S := T)
+      have h' : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial n Γ(T, ⊤)))).hom ≫
           CommRingCat.ofHom (MvPolynomial.eval₂Hom ((𝔸(n; T) ↘ T).appTop).hom
-            (AffineSpace.coord T))) :=
-        h ▸ inferInstanceAs (IsIso ((AffineSpace.isoOfIsAffine n T).hom.app ⊤))
+            (AlgebraicGeometry.AffineSpace.coord T))) :=
+        h ▸ inferInstanceAs (IsIso ((AlgebraicGeometry.AffineSpace.isoOfIsAffine n T).hom.app ⊤))
       have : IsIso (CommRingCat.ofHom (MvPolynomial.eval₂Hom ((𝔸(n; T) ↘ T).appTop).hom
-          (AffineSpace.coord T))) :=
-        IsIso.of_isIso_comp_left (Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial n Γ(T, ⊤)))).hom _
+          (AlgebraicGeometry.AffineSpace.coord T))) :=
+        IsIso.of_isIso_comp_left (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial n Γ(T, ⊤)))).hom _
       exact ConcreteCategory.bijective_of_isIso (CommRingCat.ofHom (MvPolynomial.eval₂Hom
-        ((𝔸(n; T) ↘ T).appTop).hom (AffineSpace.coord T))))
+        ((𝔸(n; T) ↘ T).appTop).hom (AlgebraicGeometry.AffineSpace.coord T))))
 
 /-- The isomorphism `affineSpaceGlobalSectionsRingEquiv` sends a constant polynomial `C r` to the
 pullback of `r` along the structure morphism `𝔸ⁿ_T ⟶ T`. -/
-theorem affineSpaceGlobalSectionsRingEquiv_C (n : Type u) (T : Scheme.{u}) [IsAffine T]
+theorem affineSpaceGlobalSectionsRingEquiv_C (n : Type u) (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T]
     (r : Γ(T, ⊤)) :
     affineSpaceGlobalSectionsRingEquiv n T (MvPolynomial.C r) = (𝔸(n; T) ↘ T).appTop r :=
   MvPolynomial.eval₂Hom_C _ _ _
 
 /-- **`Γ(𝔸ⁿ_T, 𝒪)` is a free `Γ(T, 𝒪)`-module, on the monomials**, for an affine scheme `T`,
 the scalars acting through the structure morphism. -/
-def affineSpaceGlobalSectionsBasis (n : Type u) (T : Scheme.{u}) [IsAffine T] :
+def affineSpaceGlobalSectionsBasis (n : Type u) (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T] :
     letI := Module.compHom Γ(𝔸(n; T), ⊤) (𝔸(n; T) ↘ T).appTop.hom
     Module.Basis (n →₀ ℕ) Γ(T, ⊤) Γ(𝔸(n; T), ⊤) :=
   letI := Module.compHom Γ(𝔸(n; T), ⊤) (𝔸(n; T) ↘ T).appTop.hom
@@ -218,15 +220,15 @@ end AffineSpace
 
 section AffineLine
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsAffine S]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) [AlgebraicGeometry.IsAffine S]
 
 /-- The base `S`, as an object of the big fppf site over itself. -/
 abbrev affineBase : BigFppfOver B S hS := Over.mk (𝟙 (B.obj hS))
 
 /-- The scheme underlying `affineBase` is affine. -/
 theorem isAffine_affineBase :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (affineBase B S hS)) :=
-  inferInstanceAs (IsAffine S)
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (affineBase B S hS)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine S)
 
 /-- The affine line `𝔸¹_S`, as an object of the big fppf site over `S`. -/
 abbrev affineLineTotal : BigFppfOver B S hS :=
@@ -252,7 +254,7 @@ abbrev affineLineMap : affineLineAlgebraicSpace B S hS ⟶ affineBaseSpace B S h
 abbrev affineBaseChart : SmallEtale B S hS (affineBaseSpace B S hS).obj :=
   etaleChartOfIso B S hS (Iso.refl (yoneda.obj (affineBase B S hS)))
 
-omit [IsAffine S] in
+omit [AlgebraicGeometry.IsAffine S] in
 /-- The identity chart `affineBaseChart` is a terminal object of the small étale site of
 `Y = h_S`. -/
 theorem isTerminal_affineBaseChart : Nonempty (IsTerminal (affineBaseChart B S hS)) :=
@@ -278,7 +280,7 @@ theorem isAffineHom_affineLineMap : IsAffineHom B S hS (affineLineMap B S hS).ho
   isAffineHom_of_isAffineSpace B S hS _ (isAffineSpace_affineLineAlgebraicSpace B S hS)
     (isAffineSpace_affineBaseSpace B S hS)
 
-omit [IsAffine S] in
+omit [AlgebraicGeometry.IsAffine S] in
 /-- The structure morphism `f : X ⟶ Y` of the affine line is representable. -/
 theorem relativelyRepresentable_affineLineMap :
     yoneda.relativelyRepresentable (affineLineMap B S hS).hom :=
@@ -298,7 +300,7 @@ def affineLinePullbackIso :
   Yoneda.fullyFaithful.preimageIso (asIso ((relativelyRepresentable_affineLineMap B S hS).fst
     (affineBaseChart B S hS).obj.hom))
 
-omit [IsAffine S] in
+omit [AlgebraicGeometry.IsAffine S] in
 /-- Under that identification the projection `X ×_Y V₀ ⟶ V₀` is the structure morphism. -/
 theorem affineLinePullbackIso_hom_comp_proj :
     (affineLinePullbackIso B S hS).hom ≫ affineLineProj B S hS =
@@ -323,7 +325,7 @@ def affineLineChartRingEquiv :
   (asIso ((BigFppfOver.toScheme B S hS).map
     (affineLinePullbackIso B S hS).hom).appTop).symm.commRingCatIsoToRingEquiv
 
-omit [IsAffine S] in
+omit [AlgebraicGeometry.IsAffine S] in
 /-- The isomorphism `affineLineChartRingEquiv` sends the pullback of `r ∈ Γ(S, 𝒪)` along the
 projection `X ×_Y V₀ ⟶ V₀` to its pullback along the structure morphism `𝔸¹_S ⟶ S`. -/
 theorem affineLineChartRingEquiv_apply_snd (r : Γ(S, ⊤)) :
@@ -339,7 +341,7 @@ theorem affineLineChartRingEquiv_apply_snd (r : Γ(S, ⊤)) :
         (affineBaseChart B S hS).obj.hom ⟶ affineBase B S hS =>
           ((BigFppfOver.toScheme B S hS).map φ).appTop r)
       (affineLinePullbackIso_hom_comp_proj B S hS)
-    simp only [Functor.map_comp, Scheme.Hom.comp_appTop, CommRingCat.comp_apply] at this
+    simp only [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply] at this
     exact this.symm
   rw [h]
   have : IsIso ((BigFppfOver.toScheme B S hS).map (affineLinePullbackIso B S hS).hom).appTop :=
@@ -362,7 +364,7 @@ def affineLineDirectImageSectionsRingEquiv :
       (affineBaseChart B S hS)).commRingCatIsoToRingEquiv.trans
     (affineLineChartRingEquiv B S hS)
 
-omit [IsAffine S] in
+omit [AlgebraicGeometry.IsAffine S] in
 /-- That identification carries the structure map of `f_*𝒪_X` to the structure morphism of
 `𝔸¹_S` (Stacks 03G8, part (2)). -/
 theorem affineLineDirectImageSectionsRingEquiv_algebraMap (r : Γ(S, ⊤)) :
@@ -426,3 +428,4 @@ end AffineLine
 end AlgebraicGeometry.Space
 
 end
+end Stacks

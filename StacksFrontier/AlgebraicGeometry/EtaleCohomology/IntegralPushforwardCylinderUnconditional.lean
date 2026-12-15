@@ -53,11 +53,13 @@ attached to `(p, x)` for every `x` agreeing with `x₀` at `j`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
@@ -67,7 +69,7 @@ variable {X' X Y' Y : B.Scheme} {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y} {
   (sq : IsPullback (B.inclusion.map g') (B.inclusion.map f') (B.inclusion.map f)
     (B.inclusion.map g))
   (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (max (u + 1) v)))
-  {V XV : B.Scheme} (ιX : XV ⟶ X) [Etale (B.inclusion.map ιX)] {fV : XV ⟶ V} (ι : V ⟶ Y)
+  {V XV : B.Scheme} (ιX : XV ⟶ X) [AlgebraicGeometry.Etale (B.inclusion.map ιX)] {fV : XV ⟶ V} (ι : V ⟶ Y)
   (hV : ιX ≫ f = fV ≫ ι) (P : SmallEtaleIntegralStages B fV)
   (y' : GeometricPoint Y'.obj) (i : P.indexᵒᵖ) (x₀ : y'.source ⟶ B.inclusion.obj XV)
   (W : (geometricPointFiber B (P.diagram.obj i).obj (P.diagram.obj i).property
@@ -242,12 +244,12 @@ theorem exists_stage_forall_cylinderGerm_eq_univ
     SmallEtale.toScheme_map_comp B _ _ bN.hom
   let M := pullback (incl.map Q.obj.hom) (incl.map ((smallEtaleBaseChange B f').obj V'.obj).obj.hom)
   let γ : TS.obj N.obj ⟶ M := pullback.lift α β (hα.trans hβ.symm)
-  have : Etale α := _root_.AlgebraicGeometry.etale_smallEtale_map B X'.obj X'.property aN.hom
-  have : Etale (incl.map ((smallEtaleBaseChange B f').obj V'.obj).obj.hom) :=
+  have : AlgebraicGeometry.Etale α := etale_smallEtale_map B X'.obj X'.property aN.hom
+  have : AlgebraicGeometry.Etale (incl.map ((smallEtaleBaseChange B f').obj V'.obj).obj.hom) :=
     ((smallEtaleBaseChange B f').obj V'.obj).property
-  have hfstM : Etale (pullback.fst (incl.map Q.obj.hom)
+  have hfstM : AlgebraicGeometry.Etale (pullback.fst (incl.map Q.obj.hom)
       (incl.map ((smallEtaleBaseChange B f').obj V'.obj).obj.hom)) := inferInstance
-  have : Etale γ := MorphismProperty.of_postcomp (W' := @Etale) @Etale γ
+  have : AlgebraicGeometry.Etale γ := MorphismProperty.of_postcomp (W' := @AlgebraicGeometry.Etale) @AlgebraicGeometry.Etale γ
     (pullback.fst (incl.map Q.obj.hom) (incl.map ((smallEtaleBaseChange B f').obj V'.obj).obj.hom))
     hfstM (by rw [pullback.lift_fst]; infer_instance)
   let O : M.Opens := ⟨Set.range γ, γ.isOpenMap.isOpen_range⟩
@@ -358,8 +360,8 @@ theorem exists_stage_forall_cylinderGerm_eq_univ
     ((Category.assoc _ _ _).trans ((congrArg (N.val.val ≫ ·) (pullback.lift_snd _ _ _)).trans
       ((congrArg Subtype.val bN.map_val).trans (pullback.lift_snd _ _ _).symm)))
   have hO : (pullback.lift x₀ nb (rfl.trans hnbν.symm)) (default : y'.source) ∈ O' := by
-    refine (Scheme.Hom.mem_preimage (f := Θ)).mpr ⟨N.val.val default, ?_⟩
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, hNγ, hpt p₀ x₀ hx₀ rfl]
+    refine (AlgebraicGeometry.Scheme.Hom.mem_preimage (f := Θ)).mpr ⟨N.val.val default, ?_⟩
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hNγ, hpt p₀ x₀ hx₀ rfl]
   obtain ⟨j, a, hj⟩ := exists_stage_forall_lift_mem_of_isLimit (P.diagram ⋙ B.inclusion)
     (B.inclusion.mapCone (Cone.mk XV P.proj)) P.isLimit i (Over.mk ν) O' (default : y'.source) x₀ nb
     (rfl.trans hnbν.symm) hO
@@ -368,8 +370,8 @@ theorem exists_stage_forall_cylinderGerm_eq_univ
     rw [← P.proj_comp_map a, Functor.map_comp, ← Category.assoc, hxj, Category.assoc]
   refine (hred p x hx hxi).mpr ?_
   have hmem := hj x (hxi.trans hnbν.symm) hxj
-  obtain ⟨ν₀, hν₀⟩ := (Scheme.Hom.mem_preimage (f := Θ)).mp hmem
-  rw [← Scheme.Hom.comp_apply] at hν₀
+  obtain ⟨ν₀, hν₀⟩ := (AlgebraicGeometry.Scheme.Hom.mem_preimage (f := Θ)).mp hmem
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply] at hν₀
   have hν₀' := hν₀.trans (congrArg (fun m : y'.source ⟶ M => m default) (hpt p x hx hxi))
   obtain ⟨n, hn⟩ := exists_lift_of_etale_of_isAlgClosed γ _ ν₀ hν₀'
   have hnα : n ≫ α = (qP p x hx hxi).val := by
@@ -396,3 +398,4 @@ theorem exists_stage_forall_cylinderGerm_eq_univ
 end Cylinder
 
 end AlgebraicGeometry
+end Stacks

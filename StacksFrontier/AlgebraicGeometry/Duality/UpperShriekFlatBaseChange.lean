@@ -40,7 +40,7 @@ an isomorphism on `D^+_QCoh(𝒪_Y)`. This is [Stacks, Tag 0E9U]; it is stated h
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -50,9 +50,9 @@ universe u
 
 namespace Stacks.Duality
 
-variable {S : Scheme.{u}} {X' X Y' Y : FTS S} {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y}
+variable {S : Scheme.{u}} {X' X Y' Y : AlgebraicGeometry.FTS S} {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y}
   {g : Y' ⟶ Y} (sq : IsPullback g'.left f'.left f.left g.left)
-  (c : CompactificationOf (Over.mk f.left))
+  (c : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
 
 /-! ### The base change of a compactification -/
 
@@ -63,7 +63,7 @@ theorem baseChangeCompactification_condition :
   rw [Category.assoc, immersion_comp_toBase f c, sq.w]
 
 /-- The morphism `j' : X' ⟶ X̄ ×_Y Y'` induced by `g' ≫ j` and `f'`. -/
-abbrev baseChangeCompactificationImmersion : X'.left ⟶ pullback c.toBase g.left :=
+abbrev baseChangeCompactificationImmersion : X'.left ⟶ Limits.pullback c.toBase g.left :=
   pullback.lift (g'.left ≫ c.immersion) f'.left (baseChangeCompactification_condition sq c)
 
 /-- **The square `X' ⟶ X̄'` over `X ⟶ X̄` is cartesian**: pasted with the cartesian square
@@ -83,7 +83,7 @@ instance isOpenImmersion_baseChangeCompactificationImmersion :
 
 /-- **The base change of a compactification along a cartesian square of `FTS S`**: the open
 immersion `X' ⟶ X̄ ×_Y Y'` followed by the proper projection `X̄ ×_Y Y' ⟶ Y'`. -/
-def baseChangeCompactification : CompactificationOf (Over.mk f'.left) :=
+def baseChangeCompactification : AlgebraicGeometry.CompactificationOf (Over.mk f'.left) :=
   ⟨StructuredArrow.mk (Y := Over.mk (pullback.snd c.toBase g.left))
       (Over.homMk (baseChangeCompactificationImmersion sq c) (pullback.lift_snd _ _ _)),
     ⟨(inferInstance : IsOpenImmersion (baseChangeCompactificationImmersion sq c)),
@@ -105,7 +105,7 @@ theorem baseChangeCompactification_immersion :
 
 /-- A transformation `F ≅ A ⋙ H ⟶ B ⋙ H ≅ G` built from `β : A ⟶ B` is invertible at `K` as
 soon as `β` is. -/
-theorem _root_.CategoryTheory.isIso_app_comp_whiskerRight_comp {C D E : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.isIso_app_comp_whiskerRight_comp {C D E : Type*} [Category C]
     [Category D] [Category E] {F G : C ⥤ E} {A B : C ⥤ D} {H : D ⥤ E} (e : F ≅ A ⋙ H)
     (β : A ⟶ B) (e' : B ⋙ H ≅ G) (K : C) [IsIso (β.app K)] :
     IsIso ((e.hom ≫ Functor.whiskerRight β H ≫ e'.hom).app K) := by
@@ -136,7 +136,7 @@ def compactificationBaseChangeMap :
         twistedInverseImage (baseChangeCompactification sq c).toBase
           (isQuasicoherent_homology_derivedPushforward_of_qcqs _) :=
   haveI := isIso_twistedInverseImagePushforwardBaseChange_of_torIndependent
-    (isPullback_baseChangeCompactification sq c) (torIndependent_of_flat_right c.toBase g.left)
+    (isPullback_baseChangeCompactification sq c) (AlgebraicGeometry.torIndependent_of_flat_right c.toBase g.left)
   twistedInverseImageBaseChangeMap _ _ _ _ _ _ _ _ (isPullback_baseChangeCompactification sq c)
 
 omit [CompactSpace S] [QuasiSeparatedSpace S] [Flat g.left] in
@@ -177,13 +177,13 @@ def upperShriekBaseChangeMap :
 cartesian square of `FTS S` with `g` flat. For every compactification `j` of `f` and its base
 change `j'`, the base change map `L(g')^* ∘ f^! ⟶ (f')^! ∘ Lg^*` is an isomorphism on
 `D^+_QCoh(𝒪_Y)`. -/
-theorem isIso_upperShriekBaseChangeMap_app [IsNoetherian S]
+theorem isIso_upperShriekBaseChangeMap_app [AlgebraicGeometry.IsNoetherian S]
     (K : quasiCoherentDerivedCategory Y.left) (hK : DerivedCategoryB.IsBoundedBelow K.obj) :
     IsIso ((upperShriekBaseChangeMap sq c).app K) := by
   have : IsIso ((compactificationBaseChangeMap sq c).app K) :=
     isIso_twistedInverseImageBaseChangeMap_app_of_isProper_of_flat_right
       (isPullback_baseChangeCompactification sq c) K hK
-  exact isIso_app_comp_whiskerRight_comp (upperShriekBaseChangePullbackIso sq c)
+  exact CategoryTheory.isIso_app_comp_whiskerRight_comp (upperShriekBaseChangePullbackIso sq c)
     (compactificationBaseChangeMap sq c) (Functor.associator _ _ _) K
 
 end Map

@@ -23,9 +23,10 @@ vertical morphism between them can be written down.
 * `AlgebraicGeometry.BigFppfOver.map_injective_post_inclusion`, the same for morphisms.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace AlgebraicGeometry.BigFppfOver
 
@@ -78,3 +79,4 @@ public theorem map_injective_post_inclusion (B : BigFppfSite.{u}) (S : Scheme.{u
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

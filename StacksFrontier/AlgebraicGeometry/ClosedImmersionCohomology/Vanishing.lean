@@ -80,10 +80,10 @@ which the `H¹`-vanishing on the exceptional line of [Stacks, Tag 0EXD] is appli
 pieces of the `𝓘`-adic filtration, which live on the modification rather than on the line. -/
 public theorem exists_isCoherent_pushforward_iso_isZero_of_smul_eq_zero
     [AlgebraicGeometry.IsClosedImmersion i] [IsLocallyNoetherian X]
-    (M : X.Modules) [M.IsCoherent]
+    (M : X.Modules) [(Root.SheafOfModules.IsCoherent M)]
     (h : ∀ (U : X.Opens) (a : Γ(X, U)), (i.app U).hom a = 0 → ∀ m : Γ(M, U), a • m = 0)
     (n : ℕ) :
-    ∃ G : Z.Modules, G.IsCoherent ∧
+    ∃ G : Z.Modules, (Root.SheafOfModules.IsCoherent G) ∧
       Nonempty ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G ≅ M) ∧
       (IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections Z).rightDerived n).obj G) →
         IsZero

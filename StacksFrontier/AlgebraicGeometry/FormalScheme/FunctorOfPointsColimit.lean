@@ -90,6 +90,7 @@ bijectivity is stated through `CategoryTheory.Presheaf.IsLocallyInjective` and
 * [Stacks Project, Tag 0AIE](https://stacks.math.columbia.edu/tag/0AIE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
@@ -97,6 +98,7 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open TopologicalRing
 
@@ -108,21 +110,21 @@ definition ordered by reverse inclusion: a smaller ideal of definition cuts out 
 closed subscheme of `Spec A`. -/
 @[ega "I 10.10.4" "more general"]
 noncomputable def spfQuotientDiagram :
-    OrderDual (IdealsOfDefinition A) ⥤ Scheme.{u} where
-  obj I := Spec (spfQuotientOn A I.ofDual)
-  map {I J} f := Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (leOfHom f)))
+    OrderDual (IdealsOfDefinition A) ⥤ AlgebraicGeometry.Scheme.{u} where
+  obj I := AlgebraicGeometry.Spec (spfQuotientOn A I.ofDual)
+  map {I J} f := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (leOfHom f)))
   map_id I := by
-    change Spec.map (CommRingCat.ofHom
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Ideal.Quotient.factor (leOfHom (𝟙 I)))) = 𝟙 _
     simp [Ideal.Quotient.factor_eq]
   map_comp {I J K} f g := by
     have hf : J.ofDual.val ≤ I.ofDual.val := leOfHom f
     have hg : K.ofDual.val ≤ J.ofDual.val := leOfHom g
     have hfg : K.ofDual.val ≤ I.ofDual.val := hg.trans hf
-    change Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hfg)) =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hf)) ≫
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hg))
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hfg)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hf)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hg))
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
     congr 2
     exact (Ideal.Quotient.factor_comp hg hf).symm
 
@@ -131,7 +133,7 @@ affine formal chart. -/
 theorem isFormalScheme_spfLTRS [IsLinearTopology A A] (hA : IsAdmissible A) :
     IsFormalScheme (spfLTRS A hA.1) := fun _ =>
   ⟨⊤, trivial, TopCommRingCat.of A, inferInstance, hA,
-    ⟨PresheafedSpace.restrictTopIso _⟩⟩
+    ⟨AlgebraicGeometry.PresheafedSpace.restrictTopIso _⟩⟩
 
 /-- The formal spectrum of an admissible topological ring as an object of the category of
 formal schemes. -/
@@ -143,7 +145,7 @@ noncomputable def spfFormalScheme [IsLinearTopology A A] (hA : IsAdmissible A) :
 /-- The morphism `Spec (A/I) → Spf A` of locally topologically ringed spaces attached to a
 member of the weak ideal system. -/
 noncomputable def spfQuotientPointOn (I₀ : SpfIndex A P) (I : SpfIndex A P) :
-    schemeToLTRSObj (Spec (spfQuotientOn A I)) ⟶ spfLTRSOn A P I₀ where
+    schemeToLTRSObj (AlgebraicGeometry.Spec (spfQuotientOn A I)) ⟶ spfLTRSOn A P I₀ where
   toHom := spfPointOn A I
   isLocalHom q := isLocalHom_stalkMap_spfPointOn A I q
 
@@ -153,16 +155,16 @@ ideal of definition.
 The ideals-of-definition case of `spfQuotientPointOn`. -/
 @[reducible] noncomputable def spfQuotientPoint (hA : IsPreAdmissible A)
     (I : IdealsOfDefinition A) :
-    schemeToLTRSObj (Spec (spfQuotient A I)) ⟶ spfLTRS A hA :=
+    schemeToLTRSObj (AlgebraicGeometry.Spec (spfQuotient A I)) ⟶ spfLTRS A hA :=
   spfQuotientPointOn (A := A) (P := IsIdealOfDefinition) (I₀ := preAdmissibleSpfIndex A hA)
     (I := I)
 
 /-- The morphisms `Spec (A/I) → Spf A` are compatible with the transition maps
 `Spec (A/J) → Spec (A/I)` of the system of quotients. -/
 theorem schemeToLTRSHom_comp_spfPointOn {I J : SpfIndex A P} (h : I.val ≤ J.val) :
-    schemeToLTRSHom (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h))) ≫
+    schemeToLTRSHom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h))) ≫
       spfPointOn A I = spfPointOn A J :=
-  PresheafedSpace.hext _ _ rfl (heq_of_eq (NatTrans.ext (funext fun V => Subtype.ext
+  AlgebraicGeometry.PresheafedSpace.hext _ _ rfl (heq_of_eq (NatTrans.ext (funext fun V => Subtype.ext
     (RingHom.ext fun s => spfProjectionOn_app_spfTransitionOn_app A h V s))))
 
 /-- The morphisms `Spec (A/I) → Spf A` are compatible with the transition maps
@@ -170,14 +172,14 @@ theorem schemeToLTRSHom_comp_spfPointOn {I J : SpfIndex A P} (h : I.val ≤ J.va
 
 The ideals-of-definition case of `schemeToLTRSHom_comp_spfPointOn`. -/
 theorem schemeToLTRSHom_comp_spfPoint {I J : IdealsOfDefinition A} (h : I.val ≤ J.val) :
-    schemeToLTRSHom (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h))) ≫
+    schemeToLTRSHom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h))) ≫
       spfPoint A I = spfPoint A J :=
   schemeToLTRSHom_comp_spfPointOn (A := A) (P := IsIdealOfDefinition) (I := I) (J := J) (h := h)
 
 /-- The ring homomorphism `A → Γ(T, 𝒪_T)` attached to a point of `Spf A` over a scheme `T`:
 the map the point induces on global sections, read through the canonical map
 `A → Γ(Spf A, 𝒪_{Spf A})`. -/
-noncomputable def spfPointGammaHomOn {I₀ : SpfIndex A P} {T : Scheme.{u}}
+noncomputable def spfPointGammaHomOn {I₀ : SpfIndex A P} {T : AlgebraicGeometry.Scheme.{u}}
     (g : schemeToLTRSObj T ⟶ spfLTRSOn A P I₀) : CommRingCat.of A ⟶ Γ(T, ⊤) :=
   CommRingCat.ofHom (spfGammaHomOn A P ≫ ltrsGlobalSectionsMap g).val
 
@@ -186,7 +188,7 @@ the map the point induces on global sections, read through the canonical map
 `A → Γ(Spf A, 𝒪_{Spf A})`.
 
 The ideals-of-definition case of `spfPointGammaHomOn`. -/
-@[reducible] noncomputable def spfPointGammaHom (hA : IsPreAdmissible A) {T : Scheme.{u}}
+@[reducible] noncomputable def spfPointGammaHom (hA : IsPreAdmissible A) {T : AlgebraicGeometry.Scheme.{u}}
     (g : schemeToLTRSObj T ⟶ spfLTRS A hA) : CommRingCat.of A ⟶ Γ(T, ⊤) :=
   spfPointGammaHomOn (A := A) (P := IsIdealOfDefinition) (I₀ := preAdmissibleSpfIndex A hA)
     (T := T) (g := g)
@@ -195,7 +197,7 @@ The ideals-of-definition case of `spfPointGammaHomOn`. -/
 `Spec (A/I)` is the quotient map `A → A/I` followed by the ring homomorphism of the factoring
 morphism of schemes. -/
 theorem spfPointGammaHomOn_comp_spfQuotientPointOn (I₀ : SpfIndex A P)
-    (I : SpfIndex A P) {T : Scheme.{u}} (a : T ⟶ Spec (spfQuotientOn A I)) :
+    (I : SpfIndex A P) {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ AlgebraicGeometry.Spec (spfQuotientOn A I)) :
     spfPointGammaHomOn A ((schemeToFormalScheme.map a).hom ≫ spfQuotientPointOn A I₀ I)
       = spfGammaComponentHomOn A I ≫ a.appTop := by
   apply CommRingCat.hom_ext
@@ -205,7 +207,7 @@ theorem spfPointGammaHomOn_comp_spfQuotientPointOn (I₀ : SpfIndex A P)
     congrArg (fun k : TopCommRingCat.of A ⟶
         ((spfDiagramOn A P ⋙ pseudoDiscreteFunctor).obj I).obj (op ⊤) => k.val x)
       (spfGammaHomOn_comp_spfProjection_app_top A I)
-  change (Scheme.Hom.appTop a).hom
+  change (AlgebraicGeometry.Scheme.Hom.appTop a).hom
     (((spfProjectionOn A I).app (op ⊤)).val ((spfGammaHomOn A P).val x)) = _
   rw [hx]
   rfl
@@ -216,7 +218,7 @@ morphism of schemes.
 
 The ideals-of-definition case of `spfPointGammaHomOn_comp_spfQuotientPointOn`. -/
 theorem spfPointGammaHom_comp_spfQuotientPoint (hA : IsPreAdmissible A)
-    (I : IdealsOfDefinition A) {T : Scheme.{u}} (a : T ⟶ Spec (spfQuotient A I)) :
+    (I : IdealsOfDefinition A) {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ AlgebraicGeometry.Spec (spfQuotient A I)) :
     spfPointGammaHom A hA ((schemeToFormalScheme.map a).hom ≫ spfQuotientPoint A hA I)
       = spfGammaComponentHom A I ≫ a.appTop :=
   spfPointGammaHomOn_comp_spfQuotientPointOn (A := A) (P := IsIdealOfDefinition)
@@ -237,7 +239,7 @@ noncomputable def spfQuotientCocone [IsLinearTopology A A] (hA : IsAdmissible A)
 /-- The functor of points of a formal scheme on the category of all schemes, as a functor of the
 formal scheme. -/
 noncomputable def formalSchemePointsFunctor :
-    FormalScheme.{u} ⥤ (Scheme.{u})ᵒᵖ ⥤ Type u :=
+    FormalScheme.{u} ⥤ (AlgebraicGeometry.Scheme.{u})ᵒᵖ ⥤ Type u :=
   yoneda ⋙ (Functor.whiskeringLeft _ _ _).obj schemeToFormalScheme.op
 
 /-- The functor of points functor evaluates to the functor of points. -/
@@ -246,7 +248,7 @@ theorem formalSchemePointsFunctor_obj (X : FormalScheme.{u}) :
 
 /-- The system of functors of points of the quotient spectra `Spec (A/I)`. -/
 noncomputable def spfQuotientPointsDiagram :
-    OrderDual (IdealsOfDefinition A) ⥤ (Scheme.{u})ᵒᵖ ⥤ Type u :=
+    OrderDual (IdealsOfDefinition A) ⥤ (AlgebraicGeometry.Scheme.{u})ᵒᵖ ⥤ Type u :=
   spfQuotientDiagram A ⋙ schemeToFormalScheme ⋙ formalSchemePointsFunctor
 
 /-- The cocone on the system of functors of points of the quotient spectra with vertex the
@@ -267,7 +269,7 @@ noncomputable def spfQuotientPointsColimitMap [IsLinearTopology A A] (hA : IsAdm
 /-- A point of the colimit is sent to the corresponding point of `Spf A`: the morphism
 `T → Spec (A/I)` followed by `Spec (A/I) → Spf A`. -/
 theorem spfQuotientPointsColimitMap_app_ι [IsLinearTopology A A] (hA : IsAdmissible A)
-    (T : Scheme.{u}) (I : OrderDual (IdealsOfDefinition A))
+    (T : AlgebraicGeometry.Scheme.{u}) (I : OrderDual (IdealsOfDefinition A))
     (y : ((spfQuotientPointsDiagram A).obj I).obj (op T)) :
     (spfQuotientPointsColimitMap A hA).app (op T)
         ((colimit.ι (spfQuotientPointsDiagram A) I).app (op T) y) =
@@ -292,11 +294,11 @@ every scheme: two morphisms `T → Spec (A/I)` and `T → Spec (A/J)` inducing t
 `Spf A` already agree over `Spec (A/(I ∩ J))`. -/
 @[stacks 0AIE "the comparison map of the colimit formula is injective at every test scheme"]
 theorem injective_spfQuotientPointsColimitMap_app [IsLinearTopology A A] (hA : IsAdmissible A)
-    (T : Scheme.{u}) :
+    (T : AlgebraicGeometry.Scheme.{u}) :
     Function.Injective ((spfQuotientPointsColimitMap A hA).app (op T)) := by
   let _ : IsFilteredOrEmpty (OrderDual (IdealsOfDefinition A)) :=
     isFilteredOrEmpty_orderDual_idealsOfDefinition A
-  have hcol : IsColimit (((evaluation (Scheme.{u})ᵒᵖ (Type u)).obj (op T)).mapCocone
+  have hcol : IsColimit (((evaluation (AlgebraicGeometry.Scheme.{u})ᵒᵖ (Type u)).obj (op T)).mapCocone
       (colimit.cocone (spfQuotientPointsDiagram A))) :=
     isColimitOfPreserves _ (colimit.isColimit (spfQuotientPointsDiagram A))
   intro p q hpq
@@ -311,8 +313,8 @@ theorem injective_spfQuotientPointsColimitMap_app [IsLinearTopology A A] (hA : I
     congrArg (fun m : schemeToFormalScheme.obj T ⟶ spfFormalScheme A hA => m.hom)
       ((spfQuotientPointsColimitMap_app_ι A hA T I (schemeToFormalScheme.map a)).symm.trans
         (hpq.trans (spfQuotientPointsColimitMap_app_ι A hA T J (schemeToFormalScheme.map b))))
-  have hgamma : spfGammaComponentHomOn A I.ofDual ≫ Scheme.Hom.appTop a =
-      spfGammaComponentHomOn A J.ofDual ≫ Scheme.Hom.appTop b := by
+  have hgamma : spfGammaComponentHomOn A I.ofDual ≫ AlgebraicGeometry.Scheme.Hom.appTop a =
+      spfGammaComponentHomOn A J.ofDual ≫ AlgebraicGeometry.Scheme.Hom.appTop b := by
     rw [← spfPointGammaHomOn_comp_spfQuotientPointOn A (preAdmissibleSpfIndex A hA.1) I.ofDual a,
       ← spfPointGammaHomOn_comp_spfQuotientPointOn A (preAdmissibleSpfIndex A hA.1) J.ofDual b]
     exact congrArg (spfPointGammaHomOn A) hltrs
@@ -325,16 +327,16 @@ theorem injective_spfQuotientPointsColimitMap_app [IsLinearTopology A A] (hA : I
     have : Epi (CommRingCat.ofHom (Ideal.Quotient.mk K.val)) :=
       ConcreteCategory.epi_of_surjective _ Ideal.Quotient.mk_surjective
     infer_instance
-  have hcancel : Scheme.Hom.appTop
-        (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hKI))) ≫ Scheme.Hom.appTop a =
-      Scheme.Hom.appTop (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hKJ))) ≫
-        Scheme.Hom.appTop b :=
+  have hcancel : AlgebraicGeometry.Scheme.Hom.appTop
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hKI))) ≫ AlgebraicGeometry.Scheme.Hom.appTop a =
+      AlgebraicGeometry.Scheme.Hom.appTop (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hKJ))) ≫
+        AlgebraicGeometry.Scheme.Hom.appTop b :=
     (cancel_epi (spfGammaComponentHomOn A K)).1 (by
       rwa [← Category.assoc, ← Category.assoc,
         spfGammaComponentHomOn_comp A hKI, spfGammaComponentHomOn_comp A hKJ])
-  have hscheme : a ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hKI)) =
-      b ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hKJ)) :=
-    ext_of_isAffine hcancel
+  have hscheme : a ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hKI)) =
+      b ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hKJ)) :=
+    AlgebraicGeometry.ext_of_isAffine hcancel
   refine (Types.FilteredColimit.isColimit_eq_iff _ hcol).2
     ⟨OrderDual.toDual K, homOfLE hKI, homOfLE hKJ, ?_⟩
   change schemeToFormalScheme.map a ≫
@@ -360,7 +362,7 @@ Zariski topology on schemes, being injective on the points over every scheme. -/
 @[stacks 0AIE "the comparison map of the colimit formula is locally injective"]
 theorem isLocallyInjective_spfQuotientPointsColimitMap [IsLinearTopology A A]
     (hA : IsAdmissible A) :
-    Presheaf.IsLocallyInjective Scheme.zariskiTopology.{u}
+    Presheaf.IsLocallyInjective AlgebraicGeometry.Scheme.zariskiTopology.{u}
       (spfQuotientPointsColimitMap A hA) :=
   Presheaf.isLocallyInjective_of_injective _ _ fun T =>
     injective_spfQuotientPointsColimitMap_app A hA T.unop
@@ -379,12 +381,12 @@ beyond admissibility; that is
 surjectivity half of Stacks 0AHZ)"]
 theorem isLocallySurjective_spfQuotientPointsColimitMap [IsLinearTopology A A]
     (hA : IsAdmissible A)
-    (haff : ∀ T : Scheme.{u}, IsAffine T →
+    (haff : ∀ T : AlgebraicGeometry.Scheme.{u}, AlgebraicGeometry.IsAffine T →
       Function.Surjective ((spfQuotientPointsColimitMap A hA).app (op T))) :
-    Presheaf.IsLocallySurjective Scheme.zariskiTopology.{u}
+    Presheaf.IsLocallySurjective AlgebraicGeometry.Scheme.zariskiTopology.{u}
       (spfQuotientPointsColimitMap A hA) where
   imageSieve_mem {T} s := by
-    rw [Scheme.mem_grothendieckTopology_iff]
+    rw [AlgebraicGeometry.Scheme.mem_grothendieckTopology_iff]
     refine ⟨T.affineCover, ?_⟩
     rintro V g ⟨i⟩
     exact haff (T.affineCover.X i) inferInstance _
@@ -392,3 +394,4 @@ theorem isLocallySurjective_spfQuotientPointsColimitMap [IsLinearTopology A A]
 end AlgebraicGeometry
 
 end
+end Stacks

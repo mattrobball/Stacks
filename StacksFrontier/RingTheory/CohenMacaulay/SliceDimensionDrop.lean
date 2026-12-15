@@ -90,6 +90,7 @@ what prime avoidance needs. In the application `I` is a maximal ideal.
 Cohen-Macaulay ring, prime avoidance, minimal prime, Krull dimension, nonzerodivisor, slicing
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -274,3 +275,4 @@ theorem IsCohenMacaulayLocalRing.exists_mem_maximalIdeal_isSMulRegular_map_of_ri
   exact ⟨a, ha, hreg, hdim⟩
 
 end
+end Stacks

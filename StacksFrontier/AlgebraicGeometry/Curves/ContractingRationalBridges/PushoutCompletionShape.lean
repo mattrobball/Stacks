@@ -60,7 +60,7 @@ namespace Stacks.Curves
 
 /-- A family of rings each isomorphic to power series compatibly with maps `r i` has product
 isomorphic to power series over the product, compatibly with the product of the `r i`. -/
-theorem _root_.PowerSeries.exists_ringEquiv_pi {ι : Type*} {A : ι → Type*}
+theorem _root_.Stacks.PowerSeries.exists_ringEquiv_pi {ι : Type*} {A : ι → Type*}
     [∀ i, CommRing (A i)] {K : ι → Type*} [∀ i, CommRing (K i)] (r : ∀ i, A i →+* K i)
     (h : ∀ i, ∃ e : A i ≃+* PowerSeries (K i), ∀ a, PowerSeries.constantCoeff (e a) = r i a) :
     ∃ Θ : (∀ i, A i) ≃+* PowerSeries (∀ i, K i),
@@ -88,10 +88,10 @@ theorem nonempty_ringEquiv_quotient_of_algEquiv_prod (k : Type u) [CommRing k] {
 /-- A point of the closure of the complement of a rational bridge coming from the intersection
 lies over the bridge. -/
 theorem complementaryCurveι_base_inclusion_mem_support {X : Scheme.{u}} {C : X.IdealSheafData}
-    (w : intersectionWithComplementaryCurve C) :
-    (complementaryCurveι C).base ((Scheme.IdealSheafData.inclusion
-        (le_sup_right : complementaryCurveIdeal C ≤
-          intersectionWithComplementaryCurveIdeal C)).base w) ∈ (C.support : Set X) := by
+    (w : AlgebraicGeometry.intersectionWithComplementaryCurve C) :
+    (AlgebraicGeometry.complementaryCurveι C).base ((Scheme.IdealSheafData.inclusion
+        (le_sup_right : AlgebraicGeometry.complementaryCurveIdeal C ≤
+          AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C)).base w) ∈ (C.support : Set X) := by
   rw [Stacks.Chow.inclusion_subschemeι_base]
   refine (mem_support_and_mem_support_complementaryCurveIdeal_of_mem_intersection ?_).1
   rw [← Scheme.IdealSheafData.range_subschemeι]
@@ -105,28 +105,28 @@ theorem exists_ringEquiv_powerSeries_completedLocalRing_complementaryCurve_bridg
     [IsProper (X ↘ Spec (.of k))]
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hdim : topologicalKrullDim X = 1) (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) (x : complementaryCurve C)
-    (hx : (complementaryCurveι C).base x ∈ (C.support : Set X)) {K : Type u} [Field K]
-    (r : Scheme.completedLocalRing (complementaryCurve C) x →+* K)
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) (x : AlgebraicGeometry.complementaryCurve C)
+    (hx : (AlgebraicGeometry.complementaryCurveι C).base x ∈ (C.support : Set X)) {K : Type u} [Field K]
+    (r : AlgebraicGeometry.Scheme.completedLocalRing (AlgebraicGeometry.complementaryCurve C) x →+* K)
     (hr : Function.Surjective r) :
-    ∃ e : Scheme.completedLocalRing (complementaryCurve C) x ≃+* PowerSeries K,
+    ∃ e : AlgebraicGeometry.Scheme.completedLocalRing (AlgebraicGeometry.complementaryCurve C) x ≃+* PowerSeries K,
       ∀ a, PowerSeries.constantCoeff (e a) = r a := by
-  have : IsLocallyNoetherian (complementaryCurve C) :=
-    LocallyOfFiniteType.isLocallyNoetherian (complementaryCurveι C ≫ (X ↘ Spec (.of k)))
-  have : IsLocalRing (Scheme.completedLocalRing (complementaryCurve C) x) :=
-    Scheme.completedLocalRing_isLocal _ _
-  have : IsNoetherianRing (Scheme.completedLocalRing (complementaryCurve C) x) :=
-    Scheme.completedLocalRing_isNoetherian _ _
+  have : IsLocallyNoetherian (AlgebraicGeometry.complementaryCurve C) :=
+    LocallyOfFiniteType.isLocallyNoetherian (AlgebraicGeometry.complementaryCurveι C ≫ (X ↘ Spec (.of k)))
+  have : IsLocalRing (AlgebraicGeometry.Scheme.completedLocalRing (AlgebraicGeometry.complementaryCurve C) x) :=
+    AlgebraicGeometry.Scheme.completedLocalRing_isLocal _ _
+  have : IsNoetherianRing (AlgebraicGeometry.Scheme.completedLocalRing (AlgebraicGeometry.complementaryCurve C) x) :=
+    AlgebraicGeometry.Scheme.completedLocalRing_isNoetherian _ _
   have : IsAdicComplete (IsLocalRing.maximalIdeal
-        (Scheme.completedLocalRing (complementaryCurve C) x))
-      (Scheme.completedLocalRing (complementaryCurve C) x) :=
-    Scheme.completedLocalRing_isAdicComplete _ _
-  let : Algebra k (Scheme.completedLocalRing (complementaryCurve C) x) :=
-    Scheme.completedLocalRingAlgebra (complementaryCurveι C ≫ (X ↘ Spec (.of k))) x
-  have : IsRegularLocalRing (Scheme.completedLocalRing (complementaryCurve C) x) :=
+        (AlgebraicGeometry.Scheme.completedLocalRing (AlgebraicGeometry.complementaryCurve C) x))
+      (AlgebraicGeometry.Scheme.completedLocalRing (AlgebraicGeometry.complementaryCurve C) x) :=
+    AlgebraicGeometry.Scheme.completedLocalRing_isAdicComplete _ _
+  let : Algebra k (AlgebraicGeometry.Scheme.completedLocalRing (AlgebraicGeometry.complementaryCurve C) x) :=
+    AlgebraicGeometry.Scheme.completedLocalRingAlgebra (AlgebraicGeometry.complementaryCurveι C ≫ (X ↘ Spec (.of k))) x
+  have : IsRegularLocalRing (AlgebraicGeometry.Scheme.completedLocalRing (AlgebraicGeometry.complementaryCurve C) x) :=
     isRegularLocalRing_iff_adicCompletion_maximalIdeal.mp
       (isRegularLocalRing_stalk_complementaryCurve_bridge hdim hnodal hC x hx)
-  have hd : ringKrullDim (Scheme.completedLocalRing (complementaryCurve C) x) = 1 := by
+  have hd : ringKrullDim (AlgebraicGeometry.Scheme.completedLocalRing (AlgebraicGeometry.complementaryCurve C) x) = 1 := by
     rw [← ringKrullDim_adicCompletion_maximalIdeal]
     exact ringKrullDim_stalk_complementaryCurve_bridge_eq_one hdim hnodal hC x hx
   exact PowerSeries.exists_ringEquiv_powerSeries_of_isRegularLocalRing k _ K hd r hr
@@ -148,46 +148,46 @@ theorem exists_ringEquiv_completedLocalRing_contraction_bridge
     (hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
-    (C : X.IdealSheafData) (hC : IsRationalBridge k X C) :
-    letI : IsIntegral C.subscheme := hC.isIntegral
+    (C : X.IdealSheafData) (hC : AlgebraicGeometry.IsRationalBridge k X C) :
+    letI : AlgebraicGeometry.IsIntegral C.subscheme := hC.isIntegral
     letI : Field Γ(C.subscheme, ⊤) :=
       (isField_of_universallyClosed k (C.subschemeι ≫ (X ↘ Spec (.of k)))).toField
-    letI : Algebra Γ(C.subscheme, ⊤) Γ(intersectionWithComplementaryCurve C, ⊤) :=
+    letI : Algebra Γ(C.subscheme, ⊤) Γ(AlgebraicGeometry.intersectionWithComplementaryCurve C, ⊤) :=
       (Scheme.IdealSheafData.inclusion
-        (le_sup_left : C ≤ intersectionWithComplementaryCurveIdeal C)).appTop.hom.toAlgebra
-    ∃ y : pushoutScheme (bridgePushoutSituation hdim hnodal hC),
+        (le_sup_left : C ≤ AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C)).appTop.hom.toAlgebra
+    ∃ y : AlgebraicGeometry.pushoutScheme (bridgePushoutSituation hdim hnodal hC),
       (∀ p : (bridgePushoutSituation hdim hnodal hC).Y,
-          pushoutInr (bridgePushoutSituation hdim hnodal hC) p = y) ∧
-        Nonempty (Scheme.completedLocalRing
-            (pushoutScheme (bridgePushoutSituation hdim hnodal hC)) y ≃+*
+          AlgebraicGeometry.pushoutInr (bridgePushoutSituation hdim hnodal hC) p = y) ∧
+        Nonempty (AlgebraicGeometry.Scheme.completedLocalRing
+            (AlgebraicGeometry.pushoutScheme (bridgePushoutSituation hdim hnodal hC)) y ≃+*
           ↥(PowerSeries.constantCoeffInBase (Γ(C.subscheme, ⊤) : Type u)
-            (Γ(intersectionWithComplementaryCurve C, ⊤) : Type u))) ∧
-        (Nonempty (Γ(intersectionWithComplementaryCurve C, ⊤) ≃ₐ[(Γ(C.subscheme, ⊤) : Type u)]
+            (Γ(AlgebraicGeometry.intersectionWithComplementaryCurve C, ⊤) : Type u))) ∧
+        (Nonempty (Γ(AlgebraicGeometry.intersectionWithComplementaryCurve C, ⊤) ≃ₐ[(Γ(C.subscheme, ⊤) : Type u)]
             ((Γ(C.subscheme, ⊤) : Type u) × (Γ(C.subscheme, ⊤) : Type u))) →
-          Nonempty (Scheme.completedLocalRing
-              (pushoutScheme (bridgePushoutSituation hdim hnodal hC)) y ≃+*
+          Nonempty (AlgebraicGeometry.Scheme.completedLocalRing
+              (AlgebraicGeometry.pushoutScheme (bridgePushoutSituation hdim hnodal hC)) y ≃+*
             (MvPowerSeries (Fin 2) (Γ(C.subscheme, ⊤) : Type u) ⧸
               Ideal.span {(MvPowerSeries.X 0 :
                               MvPowerSeries (Fin 2) (Γ(C.subscheme, ⊤) : Type u)) *
                             MvPowerSeries.X 1}))) := by
-  let : IsIntegral C.subscheme := hC.isIntegral
+  let : AlgebraicGeometry.IsIntegral C.subscheme := hC.isIntegral
   let : Field Γ(C.subscheme, ⊤) :=
     (isField_of_universallyClosed k (C.subschemeι ≫ (X ↘ Spec (.of k)))).toField
   let : Algebra k Γ(C.subscheme, ⊤) := (bridgeSectionsStructureMap C).hom.toAlgebra
-  let : Algebra k Γ(intersectionWithComplementaryCurve C, ⊤) :=
+  let : Algebra k Γ(AlgebraicGeometry.intersectionWithComplementaryCurve C, ⊤) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫
-      ((intersectionWithComplementaryCurveIdeal C).subschemeι ≫
+      ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι ≫
         (X ↘ Spec (.of k))).appTop).hom.toAlgebra
-  let : Algebra Γ(C.subscheme, ⊤) Γ(intersectionWithComplementaryCurve C, ⊤) :=
+  let : Algebra Γ(C.subscheme, ⊤) Γ(AlgebraicGeometry.intersectionWithComplementaryCurve C, ⊤) :=
     (Scheme.IdealSheafData.inclusion
-      (le_sup_left : C ≤ intersectionWithComplementaryCurveIdeal C)).appTop.hom.toAlgebra
+      (le_sup_left : C ≤ AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C)).appTop.hom.toAlgebra
   obtain ⟨n, Ki, hKifield, hKialg, hKifin, x', y, bottomResidueMap, completionMap,
     componentResidueMap, ⟨eAlg⟩, hy, hx'w, hsurj, hpb⟩ :=
     exists_isPullback_completedLocalRing_pushout_bridge hdim hnodal hC
   let := hKifield
   let := hKialg
   have := hKifin
-  have : Nontrivial (Γ(intersectionWithComplementaryCurve C, ⊤) : Type u) :=
+  have : Nontrivial (Γ(AlgebraicGeometry.intersectionWithComplementaryCurve C, ⊤) : Type u) :=
     Module.nontrivial_of_finrank_pos (R := (Γ(C.subscheme, ⊤) : Type u))
       (by rw [hC.intersection_finrank_eq_two]; exact two_pos)
   have : Nontrivial (∀ i, Ki i) := eAlg.toEquiv.symm.nontrivial
@@ -196,12 +196,12 @@ theorem exists_ringEquiv_completedLocalRing_contraction_bridge
     exact exists_ringEquiv_powerSeries_completedLocalRing_complementaryCurve_bridge hdim hnodal hC
       (x' i) (by rw [hw]; exact complementaryCurveι_base_inclusion_mem_support w)
       (componentResidueMap i) (hsurj i)
-  have hgen : Nonempty (Scheme.completedLocalRing
-      (pushoutScheme (bridgePushoutSituation hdim hnodal hC)) y ≃+*
+  have hgen : Nonempty (AlgebraicGeometry.Scheme.completedLocalRing
+      (AlgebraicGeometry.pushoutScheme (bridgePushoutSituation hdim hnodal hC)) y ≃+*
       ↥(PowerSeries.constantCoeffInBase (Γ(C.subscheme, ⊤) : Type u)
-        (Γ(intersectionWithComplementaryCurve C, ⊤) : Type u))) := by
-    have e1 : Scheme.completedLocalRing
-        (pushoutScheme (bridgePushoutSituation hdim hnodal hC)) y ≃+*
+        (Γ(AlgebraicGeometry.intersectionWithComplementaryCurve C, ⊤) : Type u))) := by
+    have e1 : AlgebraicGeometry.Scheme.completedLocalRing
+        (AlgebraicGeometry.pushoutScheme (bridgePushoutSituation hdim hnodal hC)) y ≃+*
         ↥(RingHom.pullback
           (RingHom.pi fun i => algebraMap (Γ(C.subscheme, ⊤) : Type u) (Ki i))
           (RingHom.pi fun i => (componentResidueMap i).comp (Pi.evalRingHom _ i))) :=
@@ -209,7 +209,7 @@ theorem exists_ringEquiv_completedLocalRing_contraction_bridge
         (CommRingCat.pullbackConeIsLimit _ _)).commRingCatIsoToRingEquiv
     obtain ⟨e2⟩ := PowerSeries.nonempty_ringEquiv_constantCoeffInBase_of_isPullback_data
       (Γ(C.subscheme, ⊤) : Type u) (∀ i, Ki i)
-      (∀ i, Scheme.completedLocalRing (complementaryCurve C) (x' i))
+      (∀ i, AlgebraicGeometry.Scheme.completedLocalRing (AlgebraicGeometry.complementaryCurve C) (x' i))
       (RingHom.pi fun i => (componentResidueMap i).comp (Pi.evalRingHom _ i)) Θ hΘ
     obtain ⟨e3⟩ := PowerSeries.nonempty_ringEquiv_constantCoeffInBase_congr eAlg.symm
     exact ⟨e1.trans (e2.trans e3)⟩

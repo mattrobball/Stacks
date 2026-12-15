@@ -15,14 +15,16 @@ associators of complexes.  No monoidal structure on `F` is needed.
 * `CategoryTheory.Functor.mapHomologicalComplex_associativity_of_ι`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Category Limits MonoidalCategory
+open _root_.CategoryTheory Category Limits MonoidalCategory
 open Functor.LaxMonoidal Functor.OplaxMonoidal
 
 universe v v' u u'
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- **A comparison of total tensor complexes built from an associative comparison is
 associative.** Let `μ_{a,b} : F a ⊗ F b ⟶ F (a ⊗ b)` be natural and compatible with the
@@ -126,3 +128,4 @@ public lemma mapHomologicalComplex_associativity_of_ι {C : Type u} {D : Type u'
 end CategoryTheory.Functor
 
 end
+end Stacks

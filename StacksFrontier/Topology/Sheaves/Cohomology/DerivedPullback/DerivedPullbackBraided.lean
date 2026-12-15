@@ -40,7 +40,7 @@ categories, for `derivedMonoidal`/`derivedSymmetric` and for the re-seated
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry TopologicalSpace
-open CochainComplex.KFlatBifunctor RingedSpaceModuleAdjunction
+open _root_.Stacks.CochainComplex.KFlatBifunctor _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe w₁ w₂ u
 
@@ -73,7 +73,7 @@ structures and the monoidal structure whose oplax tensorator is the comparison o
 [Stacks, Tag 01CD]. -/
 @[instance_reducible]
 def pullbackBraided : (StacksDraft.KFlat.modulePullback f).Braided :=
-  Functor.Braided.ofOplax _ fun A B ↦ by
+  CategoryTheory.Functor.Braided.ofOplax _ fun A B ↦ by
     rw [Stacks.PullbackSheafTensor.braiding_eq_strict,
       Stacks.PullbackSheafTensor.braiding_eq_strict]
     exact pullback_braiding_aux f A B
@@ -98,7 +98,7 @@ def derivedPullbackBraided :
       (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback f) :=
   letI := pullbackBraided f
   CochainComplex.KFlatMonoidal.derivedFunctorBraided (StacksDraft.KFlat.modulePullback f)
-    (Functor.mapHomologicalComplexTensorator_braiding (StacksDraft.KFlat.modulePullback f))
+    (CategoryTheory.Functor.mapHomologicalComplexTensorator_braiding (StacksDraft.KFlat.modulePullback f))
     (kFlat_pullbackComplex f)
     (Stacks.SheafOfModules.DerivedMonoidal.exists_kFlat_resolution Y.sheaf)
     (Stacks.SheafOfModules.DerivedMonoidal.exists_kFlat_resolution X.sheaf)
@@ -122,7 +122,7 @@ def derivedPullbackCanonicalBraided :
       _ _ (Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal X.sheaf)
       (Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedSymmetric X.sheaf).toBraidedCategory
       (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback f) :=
-  @MonoidalCategory.reseatFunctorBraided _ _
+  @CategoryTheory.MonoidalCategory.reseatFunctorBraided _ _
     (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal Y.sheaf)
     (Stacks.SheafOfModules.DerivedMonoidal.derivedSymmetric Y.sheaf).toBraidedCategory _ _ _ _
     (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal X.sheaf)
@@ -165,7 +165,7 @@ theorem derivedPullbackCanonicalMonoidal_δ_braiding
             X.sheaf).toBraidedCategory
           ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback f).obj K)
           ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback f).obj M)).hom :=
-  @Functor.map_braiding_comp_δ _ _
+  @CategoryTheory.Functor.map_braiding_comp_δ _ _
     (Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal Y.sheaf)
     (Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedSymmetric Y.sheaf).toBraidedCategory
     _ _ (Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal X.sheaf)

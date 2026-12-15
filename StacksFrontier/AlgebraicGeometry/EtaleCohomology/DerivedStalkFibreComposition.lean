@@ -283,22 +283,22 @@ attribute [local instance 10000] CategoryTheory.Abelian.toPreadditive in
 /-- The degreewise base change comparison at a complex, as the degreewise action of the
 underived base change map. -/
 public theorem etaleAbelianHomotopyBaseChange_app_eq_ofComp
-    (J : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀
+    (J : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀
       HomotopyCategory (Sheaf X₀.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
         (ComplexShape.up ℤ)) :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀'
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀'
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀'
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀'
     (etaleAbelianHomotopyBaseChange.{u, v} f₀ g₀ g₀' f₀' h₀).app J =
       (Stacks.DerivedFunctor.mapHomotopyCategoryOfComp
         (etaleAbelianDirectImage.{u, v} f₀ ⋙ etaleAbelianInverseImage.{u, v} g₀)
         (etaleAbelianInverseImage.{u, v} g₀') (etaleAbelianDirectImage.{u, v} f₀')
         (etaleAbelianBaseChange.{u, v} f₀ g₀ g₀' f₀' h₀)).app J :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀'
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀'
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀'
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀'
   (etaleAbelianHomotopyBaseChange_app.{u, v} f₀ g₀ g₀' f₀' h₀ J).trans
     (Stacks.DerivedFunctor.compIso_comp_eq_ofComp _ _ _ _ _ J)
 
@@ -312,33 +312,33 @@ the conjugated underived base change map `β` followed by the unit of the derive
 public theorem etaleAbelianDerivedBaseChange_conj_fac
     (Ps : Sheaf Y₀.smallEtaleTopology AddCommGrpCat.{max (u + 1) v} ⥤
       Sheaf Y₀'.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
-    [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀;
-      haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀';
+    [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀;
+      haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀';
       Ps.Additive]
     [PreservesFiniteLimits Ps] [PreservesFiniteColimits Ps]
     (Px : Sheaf X₀.smallEtaleTopology AddCommGrpCat.{max (u + 1) v} ⥤
       Sheaf X₀'.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
-    [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀;
-      haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀';
+    [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀;
+      haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀';
       Px.Additive]
     [PreservesFiniteLimits Px] [PreservesFiniteColimits Px]
-    (ιs : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀'
+    (ιs : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀'
       Ps ≅ etaleAbelianInverseImage.{u, v} g₀)
-    (ιx : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀'
+    (ιx : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀'
       Px ≅ etaleAbelianInverseImage.{u, v} g₀')
-    (ιsD : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀
-      haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀'
+    (ιsD : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀
+      haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀'
       Ps.mapDerivedCategory ≅ (etaleAbelianInverseImage.{u, v} g₀).mapDerivedCategory)
-    (ιxD : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀
-      haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀'
+    (ιxD : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀
+      haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀'
       Px.mapDerivedCategory ≅ (etaleAbelianInverseImage.{u, v} g₀').mapDerivedCategory)
-    (he : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀
-      haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀'
+    (he : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀
+      haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀'
       ∀ M, Ps.mapDerivedCategoryFactorsh.inv.app M ≫ ιsD.hom.app (DerivedCategory.Qh.obj M) =
         DerivedCategory.Qh.map ((NatTrans.mapHomotopyCategory ιs.hom (ComplexShape.up ℤ)).app M) ≫
           (etaleAbelianInverseImage.{u, v} g₀).mapDerivedCategoryFactorsh.inv.app M)
-    (hg : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀
-      haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀'
+    (hg : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀
+      haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀'
       ∀ J, (etaleAbelianInverseImage.{u, v} g₀').mapDerivedCategoryFactorsh.inv.app J ≫
           ιxD.inv.app (DerivedCategory.Qh.obj J) =
         DerivedCategory.Qh.map ((NatTrans.mapHomotopyCategory ιx.inv (ComplexShape.up ℤ)).app J) ≫
@@ -346,13 +346,13 @@ public theorem etaleAbelianDerivedBaseChange_conj_fac
     (β : etaleAbelianDirectImage.{u, v} f₀ ⋙ Ps ⟶ Px ⋙ etaleAbelianDirectImage.{u, v} f₀')
     (hβ : β = Functor.whiskerLeft _ ιs.hom ≫ etaleAbelianBaseChange.{u, v} f₀ g₀ g₀' f₀' h₀ ≫
       Functor.whiskerRight ιx.inv _)
-    (J : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀
+    (J : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀
       HomotopyCategory (Sheaf X₀.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
       (ComplexShape.up ℤ)) :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀'
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀'
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀'
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀'
     Ps.mapDerivedCategoryFactorsh.inv.app
           (((etaleAbelianDirectImage.{u, v} f₀).mapHomotopyCategory (ComplexShape.up ℤ)).obj J) ≫
         Ps.mapDerivedCategory.map ((etaleAbelianDerivedDirectImageUnit.{u, v} f₀).app J) ≫
@@ -366,10 +366,10 @@ public theorem etaleAbelianDerivedBaseChange_conj_fac
         (etaleAbelianDerivedDirectImageUnit.{u, v} f₀').app
           ((Px.mapHomotopyCategory (ComplexShape.up ℤ)).obj J) ≫
         (etaleAbelianDerivedDirectImage.{u, v} f₀').map (Px.mapDerivedCategoryFactorsh.inv.app J) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀'
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀'
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀'
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀'
   Stacks.DerivedFunctor.conjDerivedBaseChange_fac (etaleAbelianDirectImage.{u, v} f₀) Ps
     (etaleAbelianInverseImage.{u, v} g₀) Px (etaleAbelianInverseImage.{u, v} g₀')
     (etaleAbelianDirectImage.{u, v} f₀') ιs ιx ιsD ιxD he hg
@@ -392,8 +392,8 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] isGrothendieckAbelian_sheaf_smallEtale_objectUniverse
 
-variable (B : BigEtaleSite.{u}) {X S : Scheme.{u}} (hS : B.Contains S) (f : X ⟶ S)
-  (s : GeometricPoint S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X S : Scheme.{u}} (hS : B.Contains S) (f : X ⟶ S)
+  (s : Stacks.AlgebraicGeometry.GeometricPoint S)
 
 
 /-- **The derived base change map of the geometric fibre, at a complex.** Precomposed with the
@@ -402,149 +402,149 @@ of the derivation of direct image, the derived base change map of the cartesian 
 the geometric fibre is the degreewise base change map
 `Stacks.EtaleCohomology.smallEtaleBaseChangeAb` followed by the unit of the derivation of direct
 image along the structure morphism of the fibre. -/
-theorem geometricFibreDerivedBaseChangeAb_fac
+theorem _root_.Stacks.AlgebraicGeometry.geometricFibreDerivedBaseChangeAb_fac
     (J : HomotopyCategory (Sheaf (smallEtaleTopology X) Ab.{u + 1}) (.up ℤ)) :
     (smallEtalePullbackAb s.hom).mapDerivedCategoryFactorsh.inv.app
           ((Functor.mapHomotopyCategory (smallEtalePushforwardAb f) (.up ℤ)).obj J) ≫
         (smallEtaleDerivedPullbackAb s.hom).map ((smallEtaleDerivedPushforwardAbUnit f).app J) ≫
-        (geometricFibreDerivedBaseChangeAb f s).app (DerivedCategory.Qh.obj J) =
+        (Stacks.AlgebraicGeometry.geometricFibreDerivedBaseChangeAb f s).app (DerivedCategory.Qh.obj J) =
       DerivedCategory.Qh.map ((Stacks.DerivedFunctor.mapHomotopyCategoryOfComp
           (smallEtalePushforwardAb f ⋙ smallEtalePullbackAb s.hom)
-          (smallEtalePullbackAb (geometricFibreToSource f s))
-          (smallEtalePushforwardAb (geometricFibreToPoint f s))
-          (smallEtaleBaseChangeAb s.hom f (geometricFibreToPoint f s)
-            (geometricFibreToSource f s) pullback.condition.symm)).app J) ≫
-        (smallEtaleDerivedPushforwardAbUnit (geometricFibreToPoint f s)).app
-          ((Functor.mapHomotopyCategory (smallEtalePullbackAb (geometricFibreToSource f s))
+          (smallEtalePullbackAb (Stacks.AlgebraicGeometry.geometricFibreToSource f s))
+          (smallEtalePushforwardAb (Stacks.AlgebraicGeometry.geometricFibreToPoint f s))
+          (smallEtaleBaseChangeAb s.hom f (Stacks.AlgebraicGeometry.geometricFibreToPoint f s)
+            (Stacks.AlgebraicGeometry.geometricFibreToSource f s) pullback.condition.symm)).app J) ≫
+        (smallEtaleDerivedPushforwardAbUnit (Stacks.AlgebraicGeometry.geometricFibreToPoint f s)).app
+          ((Functor.mapHomotopyCategory (smallEtalePullbackAb (Stacks.AlgebraicGeometry.geometricFibreToSource f s))
             (.up ℤ)).obj J) ≫
-        (smallEtaleDerivedPushforwardAb (geometricFibreToPoint f s)).map
-          ((smallEtalePullbackAb (geometricFibreToSource f s)).mapDerivedCategoryFactorsh.inv.app
+        (smallEtaleDerivedPushforwardAb (Stacks.AlgebraicGeometry.geometricFibreToPoint f s)).map
+          ((smallEtalePullbackAb (Stacks.AlgebraicGeometry.geometricFibreToSource f s)).mapDerivedCategoryFactorsh.inv.app
             J) := by
   refine (congrArg (fun t => _ ≫ _ ≫ t)
-    (geometricFibreDerivedBaseChangeAb_app f s (DerivedCategory.Qh.obj J))).trans ?_
-  exact etaleAbelianDerivedBaseChange_conj_fac.{u, u + 1} f s.hom (geometricFibreToSource f s)
-    (geometricFibreToPoint f s) pullback.condition _ _
+    (Stacks.AlgebraicGeometry.geometricFibreDerivedBaseChangeAb_app f s (DerivedCategory.Qh.obj J))).trans ?_
+  exact etaleAbelianDerivedBaseChange_conj_fac.{u, u + 1} f s.hom (Stacks.AlgebraicGeometry.geometricFibreToSource f s)
+    (Stacks.AlgebraicGeometry.geometricFibreToPoint f s) pullback.condition _ _
     (smallEtalePullbackAbIsoEtaleAbelianInverseImage s.hom)
-    (smallEtalePullbackAbIsoEtaleAbelianInverseImage (geometricFibreToSource f s))
+    (smallEtalePullbackAbIsoEtaleAbelianInverseImage (Stacks.AlgebraicGeometry.geometricFibreToSource f s))
     (smallEtaleDerivedPullbackAbIsoEtaleAbelianDerivedInverseImage s.hom)
-    (smallEtaleDerivedPullbackAbIsoEtaleAbelianDerivedInverseImage (geometricFibreToSource f s))
+    (smallEtaleDerivedPullbackAbIsoEtaleAbelianDerivedInverseImage (Stacks.AlgebraicGeometry.geometricFibreToSource f s))
     (mapDerivedCategoryFactorsh_inv_app_comp_smallEtaleDerivedPullbackAbIso s.hom)
     (mapDerivedCategoryFactorsh_inv_app_comp_smallEtaleDerivedPullbackAbIso_inv
-      (geometricFibreToSource f s)) _
-    (smallEtaleBaseChangeAb_eq_etaleAbelianBaseChange s.hom f (geometricFibreToPoint f s)
-      (geometricFibreToSource f s) pullback.condition.symm) J
+      (Stacks.AlgebraicGeometry.geometricFibreToSource f s)) _
+    (smallEtaleBaseChangeAb_eq_etaleAbelianBaseChange s.hom f (Stacks.AlgebraicGeometry.geometricFibreToPoint f s)
+      (Stacks.AlgebraicGeometry.geometricFibreToSource f s) pullback.condition.symm) J
 
 /-- **The underived core of the composition clause, in the shape the derived maps present it.**
 The transformation out of which the composite of the two derived maps of Stacks 0GIX is descended
 is the base change map of the cartesian square defining the geometric fibre, read on global
 sections over the geometric point. -/
-theorem stalkFibreDegreewise_eq :
-    pushforwardStalkToStrictHenselizationSectionsAb B hS f s ≫
-        Functor.whiskerLeft (smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f s))
+theorem _root_.Stacks.AlgebraicGeometry.stalkFibreDegreewise_eq :
+    Stacks.AlgebraicGeometry.pushforwardStalkToStrictHenselizationSectionsAb B hS f s ≫
+        Functor.whiskerLeft (smallEtalePullbackAb (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s))
           (smallEtaleGlobalSectionsRestrictionAb
-            (geometricFibreToStrictHenselizationBaseChange B hS f s)) ≫
+            (Stacks.AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS f s)) ≫
         (Functor.associator _ _ _).inv ≫
-        Functor.whiskerRight (geometricFibrePullbackAbCompIso B hS f s).hom
-          (Sheaf.Γ (smallEtaleTopology (geometricFibre f s)) Ab.{u + 1}) =
+        Functor.whiskerRight (Stacks.AlgebraicGeometry.geometricFibrePullbackAbCompIso B hS f s).hom
+          (Sheaf.Γ (smallEtaleTopology (Stacks.AlgebraicGeometry.geometricFibre f s)) Ab.{u + 1}) =
       Functor.whiskerLeft (smallEtalePushforwardAb f)
-          (geometricStalkToPullbackSectionsAb s.hom) ≫
+          (Stacks.AlgebraicGeometry.geometricStalkToPullbackSectionsAb s.hom) ≫
         Functor.whiskerRight
-          (smallEtaleBaseChangeAb s.hom f (geometricFibreToPoint f s)
-            (geometricFibreToSource f s) pullback.condition.symm)
+          (smallEtaleBaseChangeAb s.hom f (Stacks.AlgebraicGeometry.geometricFibreToPoint f s)
+            (Stacks.AlgebraicGeometry.geometricFibreToSource f s) pullback.condition.symm)
           (Sheaf.Γ (smallEtaleTopology s.source) Ab.{u + 1}) ≫
-        Functor.whiskerLeft (smallEtalePullbackAb (geometricFibreToSource f s))
-          (smallEtalePushforwardGammaIsoAb (geometricFibreToPoint f s)).hom := by
+        Functor.whiskerLeft (smallEtalePullbackAb (Stacks.AlgebraicGeometry.geometricFibreToSource f s))
+          (smallEtalePushforwardGammaIsoAb (Stacks.AlgebraicGeometry.geometricFibreToPoint f s)).hom := by
   have h := (Stacks.DerivedFunctor.whiskerLeft_comp_associator_inv_comp_whiskerRight
-    (smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f s))
+    (smallEtalePullbackAb (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s))
     (smallEtaleGlobalSectionsRestrictionAb
-      (geometricFibreToStrictHenselizationBaseChange B hS f s))
-    (geometricFibrePullbackAbCompIso B hS f s).hom).trans
-    (fibreSectionsRestrictionAb_eq B hS f s).symm
-  exact (congrArg (pushforwardStalkToStrictHenselizationSectionsAb B hS f s ≫ ·) h).trans
-    (pushforwardStalkToStrictHenselizationSectionsAb_comp_fibreRestrictionAb B hS f s)
+      (Stacks.AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS f s))
+    (Stacks.AlgebraicGeometry.geometricFibrePullbackAbCompIso B hS f s).hom).trans
+    (Stacks.AlgebraicGeometry.fibreSectionsRestrictionAb_eq B hS f s).symm
+  exact (congrArg (Stacks.AlgebraicGeometry.pushforwardStalkToStrictHenselizationSectionsAb B hS f s ≫ ·) h).trans
+    (Stacks.AlgebraicGeometry.pushforwardStalkToStrictHenselizationSectionsAb_comp_fibreRestrictionAb B hS f s)
 
 /-- **The degreewise part of the right-hand side of the composition clause.** The degreewise
 comparison of the stalk with sections on the geometric point, the degreewise base change map of
 the geometric fibre inside sections over the point, and the identification of sections of a direct
 image compose to the degreewise action of the transformation out of which the left-hand side is
 descended. -/
-theorem stalkFibreDegreewise_app
+theorem _root_.Stacks.AlgebraicGeometry.stalkFibreDegreewise_app
     (J : HomotopyCategory (Sheaf (smallEtaleTopology X) Ab.{u + 1}) (.up ℤ)) :
     DerivedCategory.Qh.map ((Stacks.DerivedFunctor.mapHomotopyCategoryOfComp
           (smallEtaleStalkAb s.hom) (smallEtalePullbackAb s.hom)
           (Sheaf.Γ (smallEtaleTopology s.source) Ab.{u + 1})
-          (geometricStalkToPullbackSectionsAb s.hom)).app
+          (Stacks.AlgebraicGeometry.geometricStalkToPullbackSectionsAb s.hom)).app
           ((Functor.mapHomotopyCategory (smallEtalePushforwardAb f) (.up ℤ)).obj J)) ≫
         DerivedCategory.Qh.map
           ((Functor.mapHomotopyCategory (Sheaf.Γ (smallEtaleTopology s.source) Ab.{u + 1})
             (.up ℤ)).map ((Stacks.DerivedFunctor.mapHomotopyCategoryOfComp
               (smallEtalePushforwardAb f ⋙ smallEtalePullbackAb s.hom)
-              (smallEtalePullbackAb (geometricFibreToSource f s))
-              (smallEtalePushforwardAb (geometricFibreToPoint f s))
-              (smallEtaleBaseChangeAb s.hom f (geometricFibreToPoint f s)
-                (geometricFibreToSource f s) pullback.condition.symm)).app J)) ≫
+              (smallEtalePullbackAb (Stacks.AlgebraicGeometry.geometricFibreToSource f s))
+              (smallEtalePushforwardAb (Stacks.AlgebraicGeometry.geometricFibreToPoint f s))
+              (smallEtaleBaseChangeAb s.hom f (Stacks.AlgebraicGeometry.geometricFibreToPoint f s)
+                (Stacks.AlgebraicGeometry.geometricFibreToSource f s) pullback.condition.symm)).app J)) ≫
         DerivedCategory.Qh.map ((Functor.mapHomotopyCategoryCompIso
-            (smallEtalePushforwardGammaIsoAb (geometricFibreToPoint f s)) (.up ℤ)).hom.app
-          ((Functor.mapHomotopyCategory (smallEtalePullbackAb (geometricFibreToSource f s))
+            (smallEtalePushforwardGammaIsoAb (Stacks.AlgebraicGeometry.geometricFibreToPoint f s)) (.up ℤ)).hom.app
+          ((Functor.mapHomotopyCategory (smallEtalePullbackAb (Stacks.AlgebraicGeometry.geometricFibreToSource f s))
             (.up ℤ)).obj J)) =
       DerivedCategory.Qh.map ((Stacks.DerivedFunctor.mapHomotopyCategoryOfComp
         (smallEtalePushforwardAb f ⋙ smallEtaleStalkAb s.hom)
-        (smallEtalePullbackAb (geometricFibreToSource f s))
-        (Sheaf.Γ (smallEtaleTopology (geometricFibre f s)) Ab.{u + 1})
-        (pushforwardStalkToStrictHenselizationSectionsAb B hS f s ≫
+        (smallEtalePullbackAb (Stacks.AlgebraicGeometry.geometricFibreToSource f s))
+        (Sheaf.Γ (smallEtaleTopology (Stacks.AlgebraicGeometry.geometricFibre f s)) Ab.{u + 1})
+        (Stacks.AlgebraicGeometry.pushforwardStalkToStrictHenselizationSectionsAb B hS f s ≫
           Functor.whiskerLeft
-              (smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f s))
+              (smallEtalePullbackAb (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s))
               (smallEtaleGlobalSectionsRestrictionAb
-                (geometricFibreToStrictHenselizationBaseChange B hS f s)) ≫
+                (Stacks.AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS f s)) ≫
             (Functor.associator _ _ _).inv ≫
-            Functor.whiskerRight (geometricFibrePullbackAbCompIso B hS f s).hom
-              (Sheaf.Γ (smallEtaleTopology (geometricFibre f s)) Ab.{u + 1}))).app J) := by
+            Functor.whiskerRight (Stacks.AlgebraicGeometry.geometricFibrePullbackAbCompIso B hS f s).hom
+              (Sheaf.Γ (smallEtaleTopology (Stacks.AlgebraicGeometry.geometricFibre f s)) Ab.{u + 1}))).app J) := by
   rw [← DerivedCategory.Qh.map_comp, ← DerivedCategory.Qh.map_comp,
-    Stacks.DerivedFunctor.mapHomotopyCategoryOfComp_comp_three, stalkFibreDegreewise_eq]
+    Stacks.DerivedFunctor.mapHomotopyCategoryOfComp_comp_three, Stacks.AlgebraicGeometry.stalkFibreDegreewise_eq]
 
 /-- **The composition clause of Stacks 0GIX, at a complex.** Precomposed with the unit of the
 derivation of direct image, the composite of the two canonical maps of Stacks 0GIX and the usual
 base change map agree at the image of every complex. -/
-theorem stalkFibreComposition_app
+theorem _root_.Stacks.AlgebraicGeometry.stalkFibreComposition_app
     (J : HomotopyCategory (Sheaf (smallEtaleTopology X) Ab.{u + 1}) (.up ℤ)) :
     (smallEtaleDerivedStalkAb s.hom).map ((smallEtaleDerivedPushforwardAbUnit f).app J) ≫
-        (derivedPushforwardStalkToStrictHenselizationSections B hS f s).app
+        (Stacks.AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSections B hS f s).app
           (DerivedCategory.Qh.obj J) ≫
-        (strictHenselizationSectionsToFibreSections B hS f s).app (DerivedCategory.Qh.obj J) =
+        (Stacks.AlgebraicGeometry.strictHenselizationSectionsToFibreSections B hS f s).app (DerivedCategory.Qh.obj J) =
       (smallEtaleDerivedStalkAb s.hom).map ((smallEtaleDerivedPushforwardAbUnit f).app J) ≫
-        (derivedGeometricStalkToPullbackSections s.hom).app
+        (Stacks.AlgebraicGeometry.derivedGeometricStalkToPullbackSections s.hom).app
           ((smallEtaleDerivedPushforwardAb f).obj (DerivedCategory.Qh.obj J)) ≫
         (smallEtaleDerivedGlobalSections s.source).map
-          ((geometricFibreDerivedBaseChangeAb f s).app (DerivedCategory.Qh.obj J)) ≫
-        (smallEtaleDerivedGlobalSectionsPushforwardIsoAb (geometricFibreToPoint f s)).hom.app
-          ((smallEtaleDerivedPullbackAb (geometricFibreToSource f s)).obj
+          ((Stacks.AlgebraicGeometry.geometricFibreDerivedBaseChangeAb f s).app (DerivedCategory.Qh.obj J)) ≫
+        (smallEtaleDerivedGlobalSectionsPushforwardIsoAb (Stacks.AlgebraicGeometry.geometricFibreToPoint f s)).hom.app
+          ((smallEtaleDerivedPullbackAb (Stacks.AlgebraicGeometry.geometricFibreToSource f s)).obj
             (DerivedCategory.Qh.obj J)) := by
-  have hL := (reassoc_of% (derivedPushforwardStalkToStrictHenselizationSections_fac_app
-    B hS f s J)) ((strictHenselizationSectionsToFibreSections B hS f s).app
+  have hL := (reassoc_of% (Stacks.AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSections_fac_app
+    B hS f s J)) ((Stacks.AlgebraicGeometry.strictHenselizationSectionsToFibreSections B hS f s).app
       (DerivedCategory.Qh.obj J))
-  refine hL.trans ((stalkSectionsUnit_comp_fibreSections_app B hS f s J).trans ?_)
+  refine hL.trans ((Stacks.AlgebraicGeometry.stalkSectionsUnit_comp_fibreSections_app B hS f s J).trans ?_)
   have hR := Stacks.DerivedFunctor.fibreBaseChange_rearrange
     (smallEtaleDerivedGlobalSections s.source)
-    (smallEtaleDerivedPushforwardAb (geometricFibreToPoint f s))
-    ((derivedGeometricStalkToPullbackSections s.hom).naturality
+    (smallEtaleDerivedPushforwardAb (Stacks.AlgebraicGeometry.geometricFibreToPoint f s))
+    ((Stacks.AlgebraicGeometry.derivedGeometricStalkToPullbackSections s.hom).naturality
       ((smallEtaleDerivedPushforwardAbUnit f).app J))
-    (derivedGeometricStalkSections_app s
+    (Stacks.AlgebraicGeometry.derivedGeometricStalkSections_app s
       ((Functor.mapHomotopyCategory (smallEtalePushforwardAb f) (.up ℤ)).obj J))
-    (geometricFibreDerivedBaseChangeAb_fac f s J)
-    ((smallEtaleDerivedGlobalSectionsPushforwardIsoAb (geometricFibreToPoint f s)).hom.naturality
-      ((smallEtalePullbackAb (geometricFibreToSource f s)).mapDerivedCategoryFactorsh.inv.app J))
+    (Stacks.AlgebraicGeometry.geometricFibreDerivedBaseChangeAb_fac f s J)
+    ((smallEtaleDerivedGlobalSectionsPushforwardIsoAb (Stacks.AlgebraicGeometry.geometricFibreToPoint f s)).hom.naturality
+      ((smallEtalePullbackAb (Stacks.AlgebraicGeometry.geometricFibreToSource f s)).mapDerivedCategoryFactorsh.inv.app J))
     ((smallEtaleDerivedGlobalSectionsUnit s.source).naturality
       ((Stacks.DerivedFunctor.mapHomotopyCategoryOfComp
           (smallEtalePushforwardAb f ⋙ smallEtalePullbackAb s.hom)
-          (smallEtalePullbackAb (geometricFibreToSource f s))
-          (smallEtalePushforwardAb (geometricFibreToPoint f s))
-          (smallEtaleBaseChangeAb s.hom f (geometricFibreToPoint f s)
-            (geometricFibreToSource f s) pullback.condition.symm)).app J)).symm
-    (smallEtaleDerivedGlobalSectionsPushforwardIsoAb_fac_app (geometricFibreToPoint f s)
-      ((Functor.mapHomotopyCategory (smallEtalePullbackAb (geometricFibreToSource f s))
+          (smallEtalePullbackAb (Stacks.AlgebraicGeometry.geometricFibreToSource f s))
+          (smallEtalePushforwardAb (Stacks.AlgebraicGeometry.geometricFibreToPoint f s))
+          (smallEtaleBaseChangeAb s.hom f (Stacks.AlgebraicGeometry.geometricFibreToPoint f s)
+            (Stacks.AlgebraicGeometry.geometricFibreToSource f s) pullback.condition.symm)).app J)).symm
+    (smallEtaleDerivedGlobalSectionsPushforwardIsoAb_fac_app (Stacks.AlgebraicGeometry.geometricFibreToPoint f s)
+      ((Functor.mapHomotopyCategory (smallEtalePullbackAb (Stacks.AlgebraicGeometry.geometricFibreToSource f s))
         (.up ℤ)).obj J))
   refine Eq.trans ?_ hR.symm
-  exact Stacks.DerivedFunctor.comp_three_middle _ _ (stalkFibreDegreewise_app B hS f s J)
+  exact Stacks.DerivedFunctor.comp_three_middle _ _ (Stacks.AlgebraicGeometry.stalkFibreDegreewise_app B hS f s J)
 
 /-- **Stacks 0GIX, the composition clause.** For a morphism of schemes `f : X ⟶ S` and a
 geometric point `s` of `S`, the composite of the two canonical maps
@@ -565,17 +565,17 @@ of the stalk of the direct image, so they agree as soon as they agree after the 
 The Stacks 0GIX registration of this clause is on
 `AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSectionsViaBaseChange_comp`, the
 same statement for the two maps as the source defines them, which is deduced from this one. -/
-theorem derivedPushforwardStalkToStrictHenselizationSections_comp_fibreSections :
-    derivedPushforwardStalkToStrictHenselizationSections B hS f s ≫
-        strictHenselizationSectionsToFibreSections B hS f s =
+theorem _root_.Stacks.AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSections_comp_fibreSections :
+    Stacks.AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSections B hS f s ≫
+        Stacks.AlgebraicGeometry.strictHenselizationSectionsToFibreSections B hS f s =
       Functor.whiskerLeft (smallEtaleDerivedPushforwardAb f)
-          (derivedGeometricStalkToPullbackSections s.hom) ≫
+          (Stacks.AlgebraicGeometry.derivedGeometricStalkToPullbackSections s.hom) ≫
         (Functor.associator _ _ _).inv ≫
-        Functor.whiskerRight (geometricFibreDerivedBaseChangeAb f s)
+        Functor.whiskerRight (Stacks.AlgebraicGeometry.geometricFibreDerivedBaseChangeAb f s)
           (smallEtaleDerivedGlobalSections s.source) ≫
         (Functor.associator _ _ _).hom ≫
-        Functor.whiskerLeft (smallEtaleDerivedPullbackAb (geometricFibreToSource f s))
-          (smallEtaleDerivedGlobalSectionsPushforwardIsoAb (geometricFibreToPoint f s)).hom := by
+        Functor.whiskerLeft (smallEtaleDerivedPullbackAb (Stacks.AlgebraicGeometry.geometricFibreToSource f s))
+          (smallEtaleDerivedGlobalSectionsPushforwardIsoAb (Stacks.AlgebraicGeometry.geometricFibreToPoint f s)).hom := by
   refine Functor.rightDerived_ext
     (smallEtaleDerivedPushforwardAb f ⋙ smallEtaleDerivedStalkAb s.hom)
     (Functor.whiskerRight (smallEtaleDerivedPushforwardAbUnit f)
@@ -584,7 +584,7 @@ theorem derivedPushforwardStalkToStrictHenselizationSections_comp_fibreSections 
   refine NatTrans.ext (funext fun J => ?_)
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app,
     Functor.associator_hom_app, Functor.associator_inv_app, Category.id_comp]
-  exact Stacks.DerivedFunctor.comp_id_comp_eq _ (stalkFibreComposition_app B hS f s J)
+  exact Stacks.DerivedFunctor.comp_id_comp_eq _ (Stacks.AlgebraicGeometry.stalkFibreComposition_app B hS f s J)
 
 end AlgebraicGeometry
 

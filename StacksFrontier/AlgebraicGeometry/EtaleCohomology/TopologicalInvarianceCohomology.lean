@@ -56,7 +56,7 @@ universe u v w
 
 namespace Stacks.EtaleCohomology
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) [UniversalHomeomorphism f]
+variable {X Y : Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f]
 
 /-- **Stacks 03SI, part (2).** For a universal homeomorphism `f : X ⟶ Y` the small étale topoi of
 `X` and `Y` are equivalent: the canonical inverse-image functor on sheaves of types is an

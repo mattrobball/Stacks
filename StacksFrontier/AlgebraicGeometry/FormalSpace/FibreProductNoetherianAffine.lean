@@ -88,21 +88,23 @@ there that the continuous homomorphism realising `t'` is identified with `algebr
 * [Stacks Project, Tag 0GC7](https://stacks.math.columbia.edu/tag/0GC7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The reduction of an affine formal algebraic space is an affine formal algebraic space.**
 It is the sheaf of a reduced affine object of the site by the affine case of Stacks 0AIN, and
 the sheaf of an affine object of the site is an affine formal algebraic space. -/
 theorem isAffineFormalAlgebraicSpace_yonedaSheaf (T : BigFppfOver B S hS)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
     IsAffineFormalAlgebraicSpace B S hS (yonedaSheaf B S hS T) :=
   isAffineFormalAlgebraicSpace_of_iso B S hS (yonedaSheafIsoSheafifiedYoneda B S hS T).symm
     (isAffineFormalAlgebraicSpace_sheafifiedYoneda' B S hS T hT)
@@ -177,7 +179,7 @@ theorem isNoetherian_pullback_affine {U V W : FppfSheaf B S hS} (t : U ⟶ V) (s
       IsReduction B S hS _ Xred iX ∧ IsReduction B S hS _ Yred iY ∧
         fred ≫ iY = iX ≫ t ∧ IsLocallyOfFiniteType B S hS fred))
     (hU : IsNoetherian B S hS U) (hW : IsNoetherian B S hS W) :
-    IsNoetherian B S hS (pullback t s) := by
+    IsNoetherian B S hS (Limits.pullback t s) := by
   classical
   obtain ⟨-, A, _, _, _, _, hA, hAnoeth, hAadic⟩ := id hU
   obtain ⟨-, A', _, _, _, _, hA', hA'noeth, hA'adic⟩ := id hW
@@ -187,7 +189,7 @@ theorem isNoetherian_pullback_affine {U V W : FppfSheaf B S hS} (t : U ⟶ V) (s
   obtain ⟨V', i, t', s', hV'aff, hV'c, hmono, ht'eq, hs'eq⟩ :=
     exists_isCountablyIndexed_base B S hS t s hUc hVaff hWc
   have := hmono
-  have hiso : pullback t' s' ≅ pullback t s := by
+  have hiso : Limits.pullback t' s' ≅ Limits.pullback t s := by
     have h := isPullback_comp_mono (IsPullback.of_hasPullback t' s') i
     rw [ht'eq, hs'eq] at h
     exact h.isoPullback
@@ -221,9 +223,9 @@ theorem isNoetherian_pullback_affine {U V W : FppfSheaf B S hS} (t : U ⟶ V) (s
     TopologicalRing.completedTensorProduct_isAdic hcont hcont' hAadic.1
       ⟨I, hIdef, IsNoetherian.noetherian I⟩ hA'adic.1 ⟨I', hI'def, IsNoetherian.noetherian I'⟩
   have hTfinal : IsPresentingRing B S hS
-      (TopologicalRing.CompletedTensorProduct (R := C) (M := A) (N := A')) (pullback t s) :=
+      (TopologicalRing.CompletedTensorProduct (R := C) (M := A) (N := A')) (Limits.pullback t s) :=
     isPresentingRing_of_iso B S hS _ hiso hT
-  have hset : SatisfiesSetTheoreticCondition B S hS (pullback t s) :=
+  have hset : SatisfiesSetTheoreticCondition B S hS (Limits.pullback t s) :=
     (isAffineFormalAlgebraicSpace_pullback_of_isAffineFormalAlgebraicSpace B S hS t s hVaff
       hUaff hWaff).1
   exact ⟨(hasSomeSurjectivePresentation_iff_exists_isPresentingRing B S hS hset).2
@@ -233,3 +235,4 @@ theorem isNoetherian_pullback_affine {U V W : FppfSheaf B S hS} (t : U ⟶ V) (s
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

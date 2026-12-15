@@ -35,9 +35,11 @@ from a numerator to a general element.
 
 @[expose] public section
 
+namespace Stacks
 universe u₁ u₂ u₃ u₄ u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open scoped TensorProduct
 
@@ -161,3 +163,4 @@ theorem exists_isContentIdeal_of_pureSpreadout
     D.universallyInjective.{u₁, u₂, u₃, u₄, u₁} hI'
 
 end AlgebraicGeometry
+end Stacks

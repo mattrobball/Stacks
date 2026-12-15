@@ -51,13 +51,15 @@ construct that pair, which is what `AlgebraicGeometry.Space.directImageSpec` doe
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 086S.**  Let `f : Y ⟶ X` be a quasi-compact morphism of algebraic spaces over `S`,
 let `P` be an algebraic space affine over `X`, and let `e : P_* 𝒪_P ≅ f_* 𝒪_Y` identify its
@@ -100,3 +102,4 @@ theorem isQuasiAffineHom_iff_isOpenImmersion_toDirectImageSpec {X Y : AlgebraicS
   isQuasiAffineHom_iff_isOpenImmersion_overHomOfPushforwardAlgebraIso B S hS f hfqc _ _
 
 end AlgebraicGeometry.Space
+end Stacks

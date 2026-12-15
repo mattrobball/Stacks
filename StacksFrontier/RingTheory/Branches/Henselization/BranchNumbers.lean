@@ -26,13 +26,14 @@ ideal.
 * [The Stacks Project, Tag 0C37](https://stacks.math.columbia.edu/tag/0C37)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
 section BranchNumbers
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 private theorem encard_eq_one_iff_existsUnique {X : Type*} (s : Set X) :
     s.encard = 1 ↔ ∃! x, x ∈ s := by
@@ -410,3 +411,4 @@ theorem numberOfBranches_characterizations
 end BranchNumbers
 
 end
+end Stacks

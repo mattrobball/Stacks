@@ -55,7 +55,7 @@ form and with the same universe instantiation.
 @[expose] public section
 
 open CategoryTheory Category Limits
-open StacksDraft.PseudoCoherence
+open _root_.Stacks.StacksDraft.PseudoCoherence
 
 universe uk uB v
 

@@ -27,15 +27,17 @@ and its action on points is that of `blowUpToBase I` by
 * [Stacks Project, Tag 02OS](https://stacks.math.columbia.edu/tag/02OS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory TopologicalSpace
 
 universe u
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The restriction of the blowup morphism over the complement of the support of `I` is bijective,
 being an isomorphism. -/
@@ -43,8 +45,8 @@ private theorem bijective_blowUpToBase_restrict_compl_support (I : X.IdealSheafD
     Function.Bijective
       (blowUpToBase I ∣_ (⟨I.supportᶜ, I.support.isClosed.isOpen_compl⟩ : X.Opens)) := by
   have hiso := isIso_blowUp_restrict_compl_support I
-  simpa only [Scheme.coe_homeoOfIso, asIso_hom] using
-    (Scheme.homeoOfIso (asIso (blowUpToBase I ∣_
+  simpa only [AlgebraicGeometry.Scheme.coe_homeoOfIso, asIso_hom] using
+    (AlgebraicGeometry.Scheme.homeoOfIso (asIso (blowUpToBase I ∣_
       (⟨I.supportᶜ, I.support.isClosed.isOpen_compl⟩ : X.Opens)))).bijective
 
 /-- **The blowup morphism is surjective over the complement of its centre.** A point of `X`
@@ -54,7 +56,7 @@ theorem exists_blowUpToBase_eq_of_notMem_support (I : X.IdealSheafData) {x : X}
     (hx : x ∉ (I.support : Set X)) : ∃ y : blowUp I, blowUpToBase I y = x := by
   set V : X.Opens := ⟨I.supportᶜ, I.support.isClosed.isOpen_compl⟩
   obtain ⟨y, hy⟩ := (bijective_blowUpToBase_restrict_compl_support I).2 ⟨x, hx⟩
-  exact ⟨y.val, (morphismRestrict_base_coe (blowUpToBase I) V y).symm.trans
+  exact ⟨y.val, (AlgebraicGeometry.morphismRestrict_base_coe (blowUpToBase I) V y).symm.trans
     (congrArg Subtype.val hy)⟩
 
 /-- **The blowup morphism is injective over the complement of its centre.** If two points of the
@@ -68,10 +70,11 @@ theorem blowUpToBase_injective_of_notMem_support (I : X.IdealSheafData) {y₁ y�
     change blowUpToBase I y₂ ∉ (I.support : Set X)
     rwa [← h]
   have heq : (blowUpToBase I ∣_ V) ⟨y₁, hy⟩ = (blowUpToBase I ∣_ V) ⟨y₂, hy₂⟩ :=
-    Subtype.ext ((morphismRestrict_base_coe (blowUpToBase I) V ⟨y₁, hy⟩).trans
-      (h.trans (morphismRestrict_base_coe (blowUpToBase I) V ⟨y₂, hy₂⟩).symm))
+    Subtype.ext ((AlgebraicGeometry.morphismRestrict_base_coe (blowUpToBase I) V ⟨y₁, hy⟩).trans
+      (h.trans (AlgebraicGeometry.morphismRestrict_base_coe (blowUpToBase I) V ⟨y₂, hy₂⟩).symm))
   exact congrArg Subtype.val ((bijective_blowUpToBase_restrict_compl_support I).1 heq)
 
 end AlgebraicGeometry
 
 end
+end Stacks

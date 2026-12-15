@@ -31,7 +31,8 @@ All names are in the namespace `Dualizing.SectionConservativity`.
 
 @[expose] public section
 
-open CategoryTheory Limits Pretriangulated Dualizing.Conservativity
+namespace Stacks
+open _root_.CategoryTheory Limits Pretriangulated Dualizing.Conservativity
 
 universe u
 
@@ -149,3 +150,4 @@ theorem isZero_derivedHom_of_cohomologyClass_eq_zero (Δ : S →+* A)
   simpa [χ] using congrArg (fun g => g.hom (1 : A)) h0
 
 end Dualizing.SectionConservativity
+end Stacks

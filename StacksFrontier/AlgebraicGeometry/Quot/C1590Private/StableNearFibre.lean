@@ -36,34 +36,36 @@ library.
 * [Stacks Project, Tag 0E75](https://stacks.math.columbia.edu/tag/0E75)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- **A stable curve over a field**, presented by a scheme `W` with structure morphism `g`: `g` is
 proper, `W` has dimension one, `H⁰(W, 𝒪_W) = k`, `W` has at-worst-nodal singularities, genus at
 least two, and neither rational tails nor rational bridges. -/
-def IsStableCurveOver (k : Type u) [Field k] {W : Scheme.{u}} (g : W ⟶ Spec (.of k)) : Prop :=
-  IsProper g ∧ topologicalKrullDim W = 1 ∧ IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop) ∧
-    (letI : W.Over (Spec (.of k)) := ⟨g⟩; Stacks.Curves.HasAtWorstNodalSingularities k W) ∧
+def IsStableCurveOver (k : Type u) [Field k] {W : AlgebraicGeometry.Scheme.{u}} (g : W ⟶ AlgebraicGeometry.Spec (.of k)) : Prop :=
+  AlgebraicGeometry.IsProper g ∧ topologicalKrullDim W = 1 ∧ IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop) ∧
+    (letI : W.Over (AlgebraicGeometry.Spec (.of k)) := ⟨g⟩; Stacks.Curves.HasAtWorstNodalSingularities k W) ∧
     HasGenusTwoNoRationalTailNoRationalBridge k g
 
 /-- **The target of a stable contraction of a curve of genus at least two is a stable curve.** -/
-theorem IsStableContraction.isStableCurveOver {k : Type u} [Field k] {X Y : Scheme.{u}}
-    {f : X ⟶ Spec (.of k)} {gY : Y ⟶ Spec (.of k)} {c : X ⟶ Y} [IsProper f]
+theorem IsStableContraction.isStableCurveOver {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    {f : X ⟶ AlgebraicGeometry.Spec (.of k)} {gY : Y ⟶ AlgebraicGeometry.Spec (.of k)} {c : X ⟶ Y} [AlgebraicGeometry.IsProper f]
     (h : Stacks.Curves.StableModel.IsStableContraction f gY c)
-    (hdim : topologicalKrullDim X = 1) [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
+    (hdim : topologicalKrullDim X = 1) [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
     (hg : 2 ≤ genus f) : IsStableCurveOver k gY := by
-  have : IsProper gY := h.isProper
+  have : AlgebraicGeometry.IsProper gY := h.isProper
   have hc : IsIso c.appTop :=
     Stacks.Curves.DualizingPullback.isIso_app_of_isIso_unitToPushforwardObjUnit c
       h.isIso_unitToPushforwardObjUnit ⊤
-  have : IsIso (((Scheme.ΓSpecIso (.of k)).inv ≫ gY.appTop) ≫ c.appTop) := by
-    rw [Category.assoc, ← Scheme.Hom.comp_appTop, h.comp_eq]
+  have : IsIso (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ gY.appTop) ≫ c.appTop) := by
+    rw [Category.assoc, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, h.comp_eq]
     infer_instance
   exact ⟨h.isProper, h.topologicalKrullDim_eq, IsIso.of_isIso_comp_right _ c.appTop,
     h.hasAtWorstNodalSingularities,
@@ -84,9 +86,9 @@ theorem exists_presentation_of_fieldValuedPoint (Y : CurveFamily B hZ)
   let F := curveFamilyOfIsPullback Y t _ _ h
   have hrep := F.isRepresentable_total_of_base_eq (K := Q.carrier) rfl
   rw [curveFamilyOfIsPullback_total] at hrep
-  let X₀ := (pullback Y.toBase (schemeSpaceMap t)).obj.reprX
-  let ι : schemeSpace X₀ ≅ pullback Y.toBase (schemeSpaceMap t) :=
-    (ObjectProperty.fullyFaithfulι _).preimageIso (pullback Y.toBase (schemeSpaceMap t)).obj.reprW
+  let X₀ := (Limits.pullback Y.toBase (schemeSpaceMap t)).obj.reprX
+  let ι : schemeSpace X₀ ≅ Limits.pullback Y.toBase (schemeSpaceMap t) :=
+    (ObjectProperty.fullyFaithfulι _).preimageIso (Limits.pullback Y.toBase (schemeSpaceMap t)).obj.reprW
   obtain ⟨w, hw⟩ : ∃ w : X₀ ⟶ Q.siteObject,
       schemeSpaceMap w = ι.hom ≫ pullback.snd Y.toBase (schemeSpaceMap t) :=
     ⟨(schemeSpaceFunctorFullyFaithful _ _).preimage _,
@@ -121,7 +123,7 @@ theorem isStableCurveFamily_curveFamilyOfIsPullback_of_hasStableFibresAt (Y : Cu
       (curveFamilyOfIsPullback Y Q.value _ _ (isPullback_homMk_of_isPullback _ w r hr)) := by
   let T := BigFppfOver.toScheme B integerBase hZ
   obtain ⟨hprop, hdim, hH0, hnodal, -⟩ := hY Q hQs w r (by rwa [yonedaEquiv_symm_value])
-  have : LocallyOfFinitePresentation (T.map w) :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (T.map w) :=
     Y.locallyOfFinitePresentation_toScheme_map_of_isPullback
       (isPullback_homMk_of_isPullback _ w r hr)
   have : Nonempty (T.obj W) :=
@@ -147,10 +149,10 @@ theorem isStableCurveFamily_curveFamilyOfIsPullback_of_hasStableFibresAt (Y : Cu
         value := pv ≫ t }
     have hQ's : ∀ x, T.map Q'.value x = s := fun x => by
       change T.map (pv ≫ t) x = s
-      rw [Functor.map_comp, Scheme.Hom.comp_apply]
+      rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
       exact hQs _
     have hV := IsPullback.of_hasPullback w pv
-    refine ⟨pullback w pv, pullback.snd w pv, yoneda.map (pullback.fst w pv), ?_, ?_⟩
+    refine ⟨Limits.pullback w pv, pullback.snd w pv, yoneda.map (pullback.fst w pv), ?_, ?_⟩
     · rw [yonedaEquiv_symm_value]
       exact hV.map yoneda
     · have hY' : IsPullback (yoneda.map (pullback.fst w pv) ≫ r) (yoneda.map (pullback.snd w pv))
@@ -174,7 +176,7 @@ theorem exists_isOpen_isStable_of_fibre
           IsStableCurveFamily B hZ F := by
   let T := BigFppfOver.toScheme B integerBase hZ
   -- the residue field point
-  have hκ : B.Contains (Spec ((T.obj Y.base).residueField s)) :=
+  have hκ : B.Contains (AlgebraicGeometry.Spec ((T.obj Y.base).residueField s)) :=
     BigFppfSite.residueField_spec_contains B Y.base.left.property s
   let ρ :=
     BigFppfOver.siteMapOver B integerBase hZ Y.base hκ ((T.obj Y.base).fromSpecResidueField s)
@@ -216,3 +218,4 @@ theorem exists_isOpen_isStable_of_fibre
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

@@ -109,7 +109,7 @@ namespace CategoryTheory.Limits
 /-- **Morphisms out of a cokernel are the kernel of the morphisms out of the source.**  If
 `π : X ⟶ Z` is a cokernel of `d : W ⟶ X` and `Y` is a limit-preserving functor on the opposite
 category, then `Y π` induces an isomorphism from `Y Z` onto the kernel of `Y d`. -/
-lemma isIso_kernelLift_map_op_of_isColimit
+lemma _root_.Stacks.CategoryTheory.Limits.isIso_kernelLift_map_op_of_isColimit
     {A : Type u} [Category.{v} A] [HasZeroMorphisms A]
     {B : Type*} [Category B] [HasZeroMorphisms B] [HasKernels B]
     (Y : Aᵒᵖ ⥤ B) [Y.PreservesZeroMorphisms] [PreservesLimits Y]
@@ -139,119 +139,119 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 /-- The augmentation of the free abelian sheaf complex of an augmented simplicial presheaf of
 sets, towards the free abelian sheaf on its presheaf of augmentation points placed in degree
 zero. -/
-noncomputable def freeAbelianSheafAugmentation
+noncomputable def _root_.Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafAugmentation
     (A : SimplicialObject.Augmented (Cᵒᵖ ⥤ Type w)) :
-    (SimplicialObject.freeAbelianSheafComplexFunctor J).obj A.left ⟶
+    (Stacks.CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj A.left ⟶
       (ChainComplex.single₀ (Sheaf J AddCommGrpCat.{w})).obj
-        ((Presheaf.freeAbelianSheaf J).obj A.right) :=
+        ((Stacks.CategoryTheory.Presheaf.freeAbelianSheaf J).obj A.right) :=
   AlternatingFaceMapComplex.ε.app
     (((Augmented.whiskering (Cᵒᵖ ⥤ Type w) (Sheaf J AddCommGrpCat.{w})).obj
-      (Presheaf.freeAbelianSheaf J)).obj A)
+      (Stacks.CategoryTheory.Presheaf.freeAbelianSheaf J)).obj A)
 
 /-- The canonical degree-zero augmentation: the free abelian sheaf functor applied to the
 degree-zero component of the augmentation. -/
-noncomputable def freeAbelianSheafAugZero
+noncomputable def _root_.Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafAugZero
     (A : SimplicialObject.Augmented (Cᵒᵖ ⥤ Type w)) :
-    ((SimplicialObject.freeAbelianSheafComplexFunctor J).obj A.left).X 0 ⟶
-      (Presheaf.freeAbelianSheaf J).obj A.right :=
-  (Presheaf.freeAbelianSheaf J).map (A.hom.app (op (SimplexCategory.mk 0)))
+    ((Stacks.CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj A.left).X 0 ⟶
+      (Stacks.CategoryTheory.Presheaf.freeAbelianSheaf J).obj A.right :=
+  (Stacks.CategoryTheory.Presheaf.freeAbelianSheaf J).map (A.hom.app (op (SimplexCategory.mk 0)))
 
 /-- In degree zero, `freeAbelianSheafAugmentation` is `freeAbelianSheafAugZero`. -/
-lemma freeAbelianSheafAugmentation_f_zero_comp_singleObjXSelf_hom
+lemma _root_.Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafAugmentation_f_zero_comp_singleObjXSelf_hom
     (A : SimplicialObject.Augmented (Cᵒᵖ ⥤ Type w)) :
-    (freeAbelianSheafAugmentation J A).f 0 ≫
+    (Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafAugmentation J A).f 0 ≫
         (HomologicalComplex.singleObjXSelf (ComplexShape.down ℕ) 0
-          ((Presheaf.freeAbelianSheaf J).obj A.right)).hom =
-      freeAbelianSheafAugZero J A := by
-  rw [freeAbelianSheafAugmentation, AlternatingFaceMapComplex.ε_app_f_zero]
+          ((Stacks.CategoryTheory.Presheaf.freeAbelianSheaf J).obj A.right)).hom =
+      Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafAugZero J A := by
+  rw [Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafAugmentation, AlternatingFaceMapComplex.ε_app_f_zero]
   simp only [SimplicialObject.Augmented.whiskering, SimplicialObject.Augmented.whiskeringObj,
     NatTrans.comp_app, Functor.whiskerRight_app, ChainComplex.single₀ObjXSelf, Iso.refl_hom,
     Category.comp_id, Functor.constComp_hom_app]
   exact Category.comp_id _
 
 /-- The canonical degree-zero augmentation annihilates every incoming differential. -/
-lemma d_comp_freeAbelianSheafAugZero
+lemma _root_.Stacks.CategoryTheory.SimplicialObject.Augmented.d_comp_freeAbelianSheafAugZero
     (A : SimplicialObject.Augmented (Cᵒᵖ ⥤ Type w)) (j : ℕ) :
-    ((SimplicialObject.freeAbelianSheafComplexFunctor J).obj A.left).d j 0 ≫
-      freeAbelianSheafAugZero J A = 0 := by
-  rw [← freeAbelianSheafAugmentation_f_zero_comp_singleObjXSelf_hom J A, ← Category.assoc,
-    ← (freeAbelianSheafAugmentation J A).comm j 0, HomologicalComplex.single_obj_d, comp_zero,
+    ((Stacks.CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj A.left).d j 0 ≫
+      Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafAugZero J A = 0 := by
+  rw [← Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafAugmentation_f_zero_comp_singleObjXSelf_hom J A, ← Category.assoc,
+    ← (Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafAugmentation J A).comm j 0, HomologicalComplex.single_obj_d, comp_zero,
     zero_comp]
 
 /-- The degree-zero component of `toCechNerve`, followed by the base map of the Čech nerve, is
 the degree-zero augmentation: the first is a section of the degree-zero projection and the base
 map factors through that projection. -/
-lemma coskOne_cechNerve_base_app_zero
+lemma _root_.Stacks.CategoryTheory.SimplicialObject.Augmented.coskOne_cechNerve_base_app_zero
     (A : SimplicialObject.Augmented (Cᵒᵖ ⥤ Type w)) :
     ((SimplicialObject.coskAdj 1).unit.app A.left).app (op (SimplexCategory.mk 0)) ≫
-        (coskOneToCechNerve A).app (op (SimplexCategory.mk 0)) ≫
+        (Stacks.CategoryTheory.SimplicialObject.Augmented.coskOneToCechNerve A).app (op (SimplexCategory.mk 0)) ≫
           WidePullback.base (fun _ : Fin 1 ↦ A.hom.app (op (SimplexCategory.mk 0))) =
       A.hom.app (op (SimplexCategory.mk 0)) := by
-  have hπ : (toCechNerve A).app (op (SimplexCategory.mk 0)) ≫
+  have hπ : (Stacks.CategoryTheory.SimplicialObject.Augmented.toCechNerve A).app (op (SimplexCategory.mk 0)) ≫
       WidePullback.π (fun _ : Fin 1 ↦ A.hom.app (op (SimplexCategory.mk 0))) 0 = 𝟙 _ :=
-    toCechNerve_app_zero_comp_π A
-  rw [← NatTrans.comp_app_assoc, coskAdj_unit_app_comp_coskOneToCechNerve,
+    Stacks.CategoryTheory.SimplicialObject.Augmented.toCechNerve_app_zero_comp_π A
+  rw [← NatTrans.comp_app_assoc, Stacks.CategoryTheory.SimplicialObject.Augmented.coskAdj_unit_app_comp_coskOneToCechNerve,
     ← WidePullback.π_arrow (fun _ : Fin 1 ↦ A.hom.app (op (SimplexCategory.mk 0))) 0,
     ← Category.assoc, hπ]
   simp
 
 /-- The canonical degree-zero augmentation is the free abelian sheaf functor applied to the
 degree-zero component of `toCechNerve`, followed by the base map of the Čech nerve. -/
-lemma freeAbelianSheafAugZero_eq_comp
+lemma _root_.Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafAugZero_eq_comp
     (A : SimplicialObject.Augmented (Cᵒᵖ ⥤ Type w)) :
-    freeAbelianSheafAugZero J A =
-      (Presheaf.freeAbelianSheaf J).map
+    Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafAugZero J A =
+      (Stacks.CategoryTheory.Presheaf.freeAbelianSheaf J).map
           (((SimplicialObject.coskAdj 1).unit.app A.left).app (op (SimplexCategory.mk 0))) ≫
-        (Presheaf.freeAbelianSheaf J).map
-            ((coskOneToCechNerve A).app (op (SimplexCategory.mk 0))) ≫
-          (Presheaf.freeAbelianSheaf J).map
+        (Stacks.CategoryTheory.Presheaf.freeAbelianSheaf J).map
+            ((Stacks.CategoryTheory.SimplicialObject.Augmented.coskOneToCechNerve A).app (op (SimplexCategory.mk 0))) ≫
+          (Stacks.CategoryTheory.Presheaf.freeAbelianSheaf J).map
             (WidePullback.base fun _ : Fin 1 ↦ A.hom.app (op (SimplexCategory.mk 0))) := by
   rw [← Functor.map_comp, ← Functor.map_comp]
-  exact (Presheaf.freeAbelianSheaf J).congr_map (coskOne_cechNerve_base_app_zero A).symm
+  exact (Stacks.CategoryTheory.Presheaf.freeAbelianSheaf J).congr_map (Stacks.CategoryTheory.SimplicialObject.Augmented.coskOne_cechNerve_base_app_zero A).symm
 
 /-- The canonical degree-zero augmentation of the Čech nerve of a morphism of presheaves of
 sets, written at the spelling of the degree-zero term of the free abelian sheaf complex.  The
 ascription is what keeps terms built from it type-correct at `implicit` transparency, so that
 they can be rewritten. -/
-noncomputable def cechNerveFreeAbelianSheafAugZero {P Q : Cᵒᵖ ⥤ Type w} (f : P ⟶ Q) :
-    ((SimplicialObject.freeAbelianSheafComplexFunctor J).obj
+noncomputable def _root_.Stacks.CategoryTheory.SimplicialObject.Augmented.cechNerveFreeAbelianSheafAugZero {P Q : Cᵒᵖ ⥤ Type w} (f : P ⟶ Q) :
+    ((Stacks.CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj
         (Arrow.mk f).cechNerve).X 0 ⟶
-      (Presheaf.freeAbelianSheaf J).obj Q :=
-  (Presheaf.freeAbelianSheaf J).map (WidePullback.base fun _ : Fin 1 ↦ f)
+      (Stacks.CategoryTheory.Presheaf.freeAbelianSheaf J).obj Q :=
+  (Stacks.CategoryTheory.Presheaf.freeAbelianSheaf J).map (WidePullback.base fun _ : Fin 1 ↦ f)
 
 /-- The degree-zero component of the augmentation of the free abelian sheaf complex of the Čech
 nerve of `f`, followed by the identification of the degree-zero term of the single complex, is
 `cechNerveFreeAbelianSheafAugZero J f`. -/
-lemma cechNerveSheafAugmentation_f_zero_eq {P Q : Cᵒᵖ ⥤ Type w} (f : P ⟶ Q) :
-    (Presheaf.cechNerveSheafAugmentation J f).f 0 ≫
+lemma _root_.Stacks.CategoryTheory.SimplicialObject.Augmented.cechNerveSheafAugmentation_f_zero_eq {P Q : Cᵒᵖ ⥤ Type w} (f : P ⟶ Q) :
+    (Stacks.CategoryTheory.Presheaf.cechNerveSheafAugmentation J f).f 0 ≫
         (HomologicalComplex.singleObjXSelf (ComplexShape.down ℕ) 0
-          ((Presheaf.freeAbelianSheaf J).obj Q)).hom =
-      cechNerveFreeAbelianSheafAugZero J f :=
-  Presheaf.cechNerveSheafAugmentation_f_zero_comp_singleObjXSelf_hom J f
+          ((Stacks.CategoryTheory.Presheaf.freeAbelianSheaf J).obj Q)).hom =
+      Stacks.CategoryTheory.SimplicialObject.Augmented.cechNerveFreeAbelianSheafAugZero J f :=
+  Stacks.CategoryTheory.Presheaf.cechNerveSheafAugmentation_f_zero_comp_singleObjXSelf_hom J f
 
 /-- The degree-`n` homology sheaf functor acts on morphisms as the homology map of the free
 abelian sheaf complex. -/
-lemma sheafHomologyFunctor_map {X Y : SimplicialObject (Cᵒᵖ ⥤ Type w)} (φ : X ⟶ Y) (n : ℕ) :
-    (SimplicialObject.sheafHomologyFunctor J n).map φ =
+lemma _root_.Stacks.CategoryTheory.SimplicialObject.Augmented.sheafHomologyFunctor_map {X Y : SimplicialObject (Cᵒᵖ ⥤ Type w)} (φ : X ⟶ Y) (n : ℕ) :
+    (Stacks.CategoryTheory.SimplicialObject.sheafHomologyFunctor J n).map φ =
       HomologicalComplex.homologyMap
-        ((SimplicialObject.freeAbelianSheafComplexFunctor J).map φ) n :=
+        ((Stacks.CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).map φ) n :=
   rfl
 
 
 /-- A morphism out of degree-zero `opcycles` of a chain complex is invertible as soon as its
 composite with `homologyι` is, since in degree zero `homologyι` is an isomorphism. -/
-private theorem isIso_of_isIso_homologyι_comp {V : Type*} [Category V] [Abelian V]
+private theorem _root_.Stacks.CategoryTheory.SimplicialObject.Augmented.isIso_of_isIso_homologyι_comp {V : Type*} [Category V] [Abelian V]
     {K : ChainComplex V ℕ} {Y : V} (g : K.opcycles 0 ⟶ Y) (h : IsIso (K.homologyι 0 ≫ g)) :
     IsIso g :=
   IsIso.of_isIso_comp_left (K.homologyι 0) _
 
 /-- A morphism of chain complexes which is invertible on degree-zero homology is invertible on
 degree-zero `opcycles`: in degree zero `homologyι` is an isomorphism at both ends. -/
-lemma isIso_opcyclesMap_zero_of_isIso_homologyMap {V : Type*} [Category V] [Abelian V]
+lemma _root_.Stacks.CategoryTheory.SimplicialObject.Augmented.isIso_opcyclesMap_zero_of_isIso_homologyMap {V : Type*} [Category V] [Abelian V]
     {K L : ChainComplex V ℕ} (φ : K ⟶ L)
     (h : IsIso (HomologicalComplex.homologyMap φ 0)) :
     IsIso (HomologicalComplex.opcyclesMap φ 0) :=
-  isIso_of_isIso_homologyι_comp _ (by
+  Stacks.CategoryTheory.SimplicialObject.Augmented.isIso_of_isIso_homologyι_comp _ (by
     rw [← HomologicalComplex.homologyι_naturality]
     infer_instance)
 
@@ -259,27 +259,27 @@ lemma isIso_opcyclesMap_zero_of_isIso_homologyMap {V : Type*} [Category V] [Abel
 the comparison with the first coskeleton, the comparison of that coskeleton with the Čech nerve,
 and the descended degree-zero augmentation of the Čech nerve.  This is what makes the abstract
 degree-zero isomorphism of Tag 01GE an isomorphism *induced by the augmentation*. -/
-lemma descOpcycles_freeAbelianSheafAugZero_eq
+lemma _root_.Stacks.CategoryTheory.SimplicialObject.Augmented.descOpcycles_freeAbelianSheafAugZero_eq
     (A : SimplicialObject.Augmented (Cᵒᵖ ⥤ Type w)) :
-    ((SimplicialObject.freeAbelianSheafComplexFunctor J).obj A.left).descOpcycles
-        (freeAbelianSheafAugZero J A) 1 (by simp)
-        (d_comp_freeAbelianSheafAugZero J A 1) =
-      HomologicalComplex.opcyclesMap ((SimplicialObject.freeAbelianSheafComplexFunctor J).map
+    ((Stacks.CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj A.left).descOpcycles
+        (Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafAugZero J A) 1 (by simp)
+        (Stacks.CategoryTheory.SimplicialObject.Augmented.d_comp_freeAbelianSheafAugZero J A 1) =
+      HomologicalComplex.opcyclesMap ((Stacks.CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).map
           ((SimplicialObject.coskAdj 1).unit.app A.left)) 0 ≫
-        HomologicalComplex.opcyclesMap ((SimplicialObject.freeAbelianSheafComplexFunctor J).map
-            (coskOneToCechNerve A)) 0 ≫
-          ((SimplicialObject.freeAbelianSheafComplexFunctor J).obj
+        HomologicalComplex.opcyclesMap ((Stacks.CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).map
+            (Stacks.CategoryTheory.SimplicialObject.Augmented.coskOneToCechNerve A)) 0 ≫
+          ((Stacks.CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj
               (Arrow.mk (A.hom.app (op (SimplexCategory.mk 0)))).cechNerve).descOpcycles
-            (cechNerveFreeAbelianSheafAugZero J (A.hom.app (op (SimplexCategory.mk 0))))
+            (Stacks.CategoryTheory.SimplicialObject.Augmented.cechNerveFreeAbelianSheafAugZero J (A.hom.app (op (SimplexCategory.mk 0))))
             1 (by simp)
-            (Presheaf.d_comp_cechNerveSheafAugmentation_f_zero J
+            (Stacks.CategoryTheory.Presheaf.d_comp_cechNerveSheafAugmentation_f_zero J
               (A.hom.app (op (SimplexCategory.mk 0)))
-              (cechNerveSheafAugmentation_f_zero_eq J
+              (Stacks.CategoryTheory.SimplicialObject.Augmented.cechNerveSheafAugmentation_f_zero_eq J
                 (A.hom.app (op (SimplexCategory.mk 0)))) 1) := by
   refine (cancel_epi
-    (((SimplicialObject.freeAbelianSheafComplexFunctor J).obj A.left).pOpcycles 0)).1 ?_
+    (((Stacks.CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj A.left).pOpcycles 0)).1 ?_
   simp only [HomologicalComplex.p_descOpcycles, HomologicalComplex.p_opcyclesMap_assoc]
-  rw [freeAbelianSheafAugZero_eq_comp]
+  rw [Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafAugZero_eq_comp]
   rfl
 
 variable (A : SimplicialObject.Augmented (Cᵒᵖ ⥤ Type w))
@@ -287,54 +287,54 @@ variable (A : SimplicialObject.Augmented (Cᵒᵖ ⥤ Type w))
 /-- The descended canonical degree-zero augmentation of a locally covering augmented simplicial
 presheaf is an isomorphism.  Only the degree-zero augmentation and the relation map are needed,
 as in `sheafHomologyZeroIso_of_isLocallySurjective_lowDegrees`. -/
-lemma isIso_descOpcycles_freeAbelianSheafAugZero
+lemma _root_.Stacks.CategoryTheory.SimplicialObject.Augmented.isIso_descOpcycles_freeAbelianSheafAugZero
     (h₀ : Presheaf.IsLocallySurjective J
       (A.hom.app (op (SimplexCategory.mk 0))))
-    (h₁ : Presheaf.IsLocallySurjective J (edgesToFiberProduct A)) :
-    IsIso (((SimplicialObject.freeAbelianSheafComplexFunctor J).obj A.left).descOpcycles
-      (freeAbelianSheafAugZero J A) 1 (by simp)
-      (d_comp_freeAbelianSheafAugZero J A 1)) := by
+    (h₁ : Presheaf.IsLocallySurjective J (Stacks.CategoryTheory.SimplicialObject.Augmented.edgesToFiberProduct A)) :
+    IsIso (((Stacks.CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj A.left).descOpcycles
+      (Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafAugZero J A) 1 (by simp)
+      (Stacks.CategoryTheory.SimplicialObject.Augmented.d_comp_freeAbelianSheafAugZero J A 1)) := by
   have hη : IsIso (HomologicalComplex.homologyMap
-      ((SimplicialObject.freeAbelianSheafComplexFunctor J).map
+      ((Stacks.CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).map
         ((SimplicialObject.coskAdj 1).unit.app A.left)) 0) :=
-    SimplicialObject.isIso_sheafHomologyFunctor_map_of_isIso_lowDegrees J _ 0
-      fun j hj ↦ SimplicialObject.isIso_coskAdj_unit_app_app_of_le A.left 1 j hj
+    Stacks.CategoryTheory.SimplicialObject.isIso_sheafHomologyFunctor_map_of_isIso_lowDegrees J _ 0
+      fun j hj ↦ Stacks.CategoryTheory.SimplicialObject.isIso_coskAdj_unit_app_app_of_le A.left 1 j hj
   have hc : IsIso (HomologicalComplex.homologyMap
-      ((SimplicialObject.freeAbelianSheafComplexFunctor J).map (coskOneToCechNerve A)) 0) :=
-    isIso_sheafHomologyFunctor_map_coskOneToCechNerve J A h₁ 0
-  have h1 := isIso_opcyclesMap_zero_of_isIso_homologyMap _ hη
-  have h2 := isIso_opcyclesMap_zero_of_isIso_homologyMap _ hc
-  rw [descOpcycles_freeAbelianSheafAugZero_eq]
-  exact IsIso.comp_isIso' h1 (IsIso.comp_isIso' h2 (isIso_of_isIso_homologyι_comp _
-    (Presheaf.isIso_homologyι_descOpcycles_cechNerve_of_isLocallySurjective J
+      ((Stacks.CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).map (Stacks.CategoryTheory.SimplicialObject.Augmented.coskOneToCechNerve A)) 0) :=
+    Stacks.CategoryTheory.SimplicialObject.Augmented.isIso_sheafHomologyFunctor_map_coskOneToCechNerve J A h₁ 0
+  have h1 := Stacks.CategoryTheory.SimplicialObject.Augmented.isIso_opcyclesMap_zero_of_isIso_homologyMap _ hη
+  have h2 := Stacks.CategoryTheory.SimplicialObject.Augmented.isIso_opcyclesMap_zero_of_isIso_homologyMap _ hc
+  rw [Stacks.CategoryTheory.SimplicialObject.Augmented.descOpcycles_freeAbelianSheafAugZero_eq]
+  exact IsIso.comp_isIso' h1 (IsIso.comp_isIso' h2 (Stacks.CategoryTheory.SimplicialObject.Augmented.isIso_of_isIso_homologyι_comp _
+    (Stacks.CategoryTheory.Presheaf.isIso_homologyι_descOpcycles_cechNerve_of_isLocallySurjective J
       (A.hom.app (op (SimplexCategory.mk 0))) h₀
-      (cechNerveSheafAugmentation_f_zero_eq J (A.hom.app (op (SimplexCategory.mk 0)))) 1
+      (Stacks.CategoryTheory.SimplicialObject.Augmented.cechNerveSheafAugmentation_f_zero_eq J (A.hom.app (op (SimplexCategory.mk 0)))) 1
       (by simp)
-      (Presheaf.d_comp_cechNerveSheafAugmentation_f_zero J
+      (Stacks.CategoryTheory.Presheaf.d_comp_cechNerveSheafAugmentation_f_zero J
         (A.hom.app (op (SimplexCategory.mk 0)))
-        (cechNerveSheafAugmentation_f_zero_eq J
+        (Stacks.CategoryTheory.SimplicialObject.Augmented.cechNerveSheafAugmentation_f_zero_eq J
           (A.hom.app (op (SimplexCategory.mk 0)))) 1))))
 
 /-- **The canonical degree-zero augmentation of a locally covering augmented simplicial presheaf
 is a cokernel of the first differential of its free abelian sheaf complex.**  This is the
 degree-zero statement of Tag 01GE in the form that identifies the comparison map, rather than
 only asserting that an isomorphism exists. -/
-noncomputable def isColimitCokernelCoforkFreeAbelianSheafAugZero
+noncomputable def _root_.Stacks.CategoryTheory.SimplicialObject.Augmented.isColimitCokernelCoforkFreeAbelianSheafAugZero
     (h₀ : Presheaf.IsLocallySurjective J
       (A.hom.app (op (SimplexCategory.mk 0))))
-    (h₁ : Presheaf.IsLocallySurjective J (edgesToFiberProduct A)) :
-    IsColimit (CokernelCofork.ofπ (freeAbelianSheafAugZero J A)
-      (d_comp_freeAbelianSheafAugZero J A 1)) := by
-  have := isIso_descOpcycles_freeAbelianSheafAugZero J A h₀ h₁
+    (h₁ : Presheaf.IsLocallySurjective J (Stacks.CategoryTheory.SimplicialObject.Augmented.edgesToFiberProduct A)) :
+    IsColimit (CokernelCofork.ofπ (Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafAugZero J A)
+      (Stacks.CategoryTheory.SimplicialObject.Augmented.d_comp_freeAbelianSheafAugZero J A 1)) := by
+  have := Stacks.CategoryTheory.SimplicialObject.Augmented.isIso_descOpcycles_freeAbelianSheafAugZero J A h₀ h₁
   refine IsColimit.ofIsoColimit
-    (((SimplicialObject.freeAbelianSheafComplexFunctor J).obj A.left).opcyclesIsCokernel
+    (((Stacks.CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj A.left).opcyclesIsCokernel
       (i := 1) (j := 0) (by simp))
     (Cofork.ext (asIso
-      (((SimplicialObject.freeAbelianSheafComplexFunctor J).obj A.left).descOpcycles
-        (freeAbelianSheafAugZero J A) 1 (by simp)
-        (d_comp_freeAbelianSheafAugZero J A 1))) ?_)
-  exact HomologicalComplex.p_descOpcycles _ (freeAbelianSheafAugZero J A) 1 (by simp)
-    (d_comp_freeAbelianSheafAugZero J A 1)
+      (((Stacks.CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj A.left).descOpcycles
+        (Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafAugZero J A) 1 (by simp)
+        (Stacks.CategoryTheory.SimplicialObject.Augmented.d_comp_freeAbelianSheafAugZero J A 1))) ?_)
+  exact HomologicalComplex.p_descOpcycles _ (Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafAugZero J A) 1 (by simp)
+    (Stacks.CategoryTheory.SimplicialObject.Augmented.d_comp_freeAbelianSheafAugZero J A 1)
 
 /-- **Tag 09VV in canonical-map form, for a locally covering augmented simplicial presheaf.**
 Sections of a sheaf of abelian groups over the presheaf of augmentation points, restricted along
@@ -345,35 +345,35 @@ This is the statement the first spectral sequence of the double complex of Tag 0
 it is `StacksDraft.TotalComplexQuasiIso.Hypotheses.inducesIsoKernel` for the Hom complex, and
 unlike `nonempty_cechCohomologyZeroIso` it pins the comparison to the canonical restriction and
 is therefore natural in the sheaf by construction. -/
-theorem isIso_kernelLift_freeAbelianSheafAugZero
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Augmented.isIso_kernelLift_freeAbelianSheafAugZero
     (h₀ : Presheaf.IsLocallySurjective J
       (A.hom.app (op (SimplexCategory.mk 0))))
-    (h₁ : Presheaf.IsLocallySurjective J (edgesToFiberProduct A))
+    (h₁ : Presheaf.IsLocallySurjective J (Stacks.CategoryTheory.SimplicialObject.Augmented.edgesToFiberProduct A))
     (F : Sheaf J AddCommGrpCat.{w}) :
     IsIso (kernel.lift
       ((preadditiveYoneda.obj F).map
-        (((SimplicialObject.freeAbelianSheafComplexFunctor J).obj A.left).d 1 0).op)
-      ((preadditiveYoneda.obj F).map (freeAbelianSheafAugZero J A).op)
-      (by rw [← Functor.map_comp, ← op_comp, d_comp_freeAbelianSheafAugZero, op_zero,
+        (((Stacks.CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj A.left).d 1 0).op)
+      ((preadditiveYoneda.obj F).map (Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafAugZero J A).op)
+      (by rw [← Functor.map_comp, ← op_comp, Stacks.CategoryTheory.SimplicialObject.Augmented.d_comp_freeAbelianSheafAugZero, op_zero,
         Functor.map_zero])) :=
-  isIso_kernelLift_map_op_of_isColimit (preadditiveYoneda.obj F) _ _ _
-    (isColimitCokernelCoforkFreeAbelianSheafAugZero J A h₀ h₁)
+  Stacks.CategoryTheory.Limits.isIso_kernelLift_map_op_of_isColimit (preadditiveYoneda.obj F) _ _ _
+    (Stacks.CategoryTheory.SimplicialObject.Augmented.isColimitCokernelCoforkFreeAbelianSheafAugZero J A h₀ h₁)
 
 /-- `isIso_kernelLift_freeAbelianSheafAugZero` in the `∃`-form of
 `StacksDraft.TotalComplexQuasiIso.Hypotheses.inducesIsoKernel`. -/
-theorem exists_isIso_kernelLift_freeAbelianSheafAugZero
+theorem _root_.Stacks.CategoryTheory.SimplicialObject.Augmented.exists_isIso_kernelLift_freeAbelianSheafAugZero
     (h₀ : Presheaf.IsLocallySurjective J
       (A.hom.app (op (SimplexCategory.mk 0))))
-    (h₁ : Presheaf.IsLocallySurjective J (edgesToFiberProduct A))
+    (h₁ : Presheaf.IsLocallySurjective J (Stacks.CategoryTheory.SimplicialObject.Augmented.edgesToFiberProduct A))
     (F : Sheaf J AddCommGrpCat.{w}) :
-    ∃ hα : (preadditiveYoneda.obj F).map (freeAbelianSheafAugZero J A).op ≫
+    ∃ hα : (preadditiveYoneda.obj F).map (Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafAugZero J A).op ≫
         (preadditiveYoneda.obj F).map
-          (((SimplicialObject.freeAbelianSheafComplexFunctor J).obj A.left).d 1 0).op = 0,
+          (((Stacks.CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj A.left).d 1 0).op = 0,
       IsIso (kernel.lift
         ((preadditiveYoneda.obj F).map
-          (((SimplicialObject.freeAbelianSheafComplexFunctor J).obj A.left).d 1 0).op)
-        ((preadditiveYoneda.obj F).map (freeAbelianSheafAugZero J A).op) hα) :=
-  ⟨_, isIso_kernelLift_freeAbelianSheafAugZero J A h₀ h₁ F⟩
+          (((Stacks.CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj A.left).d 1 0).op)
+        ((preadditiveYoneda.obj F).map (Stacks.CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafAugZero J A).op) hα) :=
+  ⟨_, Stacks.CategoryTheory.SimplicialObject.Augmented.isIso_kernelLift_freeAbelianSheafAugZero J A h₀ h₁ F⟩
 
 end Augmented
 
@@ -383,7 +383,7 @@ end CategoryTheory
 
 namespace Stacks.CategoryTheory.Hypercovering
 
-open CategoryTheory.SimplicialObject.Augmented
+open _root_.CategoryTheory.SimplicialObject.Augmented
 
 universe q
 
@@ -406,11 +406,11 @@ theorem isIso_kernelLift_freeAbelianSheafAugZero_toAugmentedULift
         (((SimplicialObject.freeAbelianSheafComplexFunctor J.toGrothendieck).obj
           (K.toAugmentedULift.{q, w, v, u} J G).left).d 1 0).op)
       ((preadditiveYoneda.obj F).map
-        (freeAbelianSheafAugZero J.toGrothendieck
+        (CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafAugZero J.toGrothendieck
           (K.toAugmentedULift.{q, w, v, u} J G)).op)
-      (by rw [← Functor.map_comp, ← op_comp, d_comp_freeAbelianSheafAugZero, op_zero,
+      (by rw [← Functor.map_comp, ← op_comp, CategoryTheory.SimplicialObject.Augmented.d_comp_freeAbelianSheafAugZero, op_zero,
         Functor.map_zero])) :=
-  isIso_kernelLift_freeAbelianSheafAugZero J.toGrothendieck
+  CategoryTheory.SimplicialObject.Augmented.isIso_kernelLift_freeAbelianSheafAugZero J.toGrothendieck
     (K.toAugmentedULift.{q, w, v, u} J G)
     (isLocallySurjective_toAugmentedULift_hom_app_zero.{q, w, v, u} J G K)
     (isLocallySurjective_edgesToFiberProduct_toAugmentedULift.{q, w, v, u} J G K) F

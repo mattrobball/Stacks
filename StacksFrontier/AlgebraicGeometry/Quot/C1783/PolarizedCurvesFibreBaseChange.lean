@@ -42,14 +42,16 @@ Nothing here is registered.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.C1783
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
-  (h3Z : (polarizedProjection B ⋙ schemeOverIntegers B).IsFiberedInGroupoids)
+  (h3Z : (CategoryTheory.Functor.IsFiberedInGroupoids (polarizedProjection B ⋙ schemeOverIntegers B)))
   (Z : BigFppfOver B integerBase hZ)
   (z : BigFppfOver B Z.left.obj Z.left.property ⥤ (curvesFiberedCategory B hZ).val.obj)
   (hz : z ⋙ (curvesFiberedCategory B hZ).val.p = Over.map Z.hom)
@@ -57,26 +59,26 @@ variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 /-- The base change of `PolarizedCurves ⟶ 𝒞urves` along the scheme point `z`, as a category over
 the site. -/
 abbrev baseChangeProjection :
-    TwoFibreProductOver (Over.map Z.hom)
+    CategoryTheory.TwoFibreProductOver (Over.map Z.hom)
       (polarizedCurvesSquare B hZ h3Z).pt.val.p (curvesFiberedCategory B hZ).val.p z
-      (CatFiberedInGroupoids.homFunctor (polarizedCurvesSquare B hZ h3Z).snd) ⥤
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (polarizedCurvesSquare B hZ h3Z).snd) ⥤
       BigFppfOver B integerBase hZ :=
-  TwoFibreProductOver.structureFunctor (Over.map Z.hom)
+  CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map Z.hom)
     (polarizedCurvesSquare B hZ h3Z).pt.val.p (curvesFiberedCategory B hZ).val.p z
-    (CatFiberedInGroupoids.homFunctor (polarizedCurvesSquare B hZ h3Z).snd)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (polarizedCurvesSquare B hZ h3Z).snd)
 
 /-- The base change of the forgetful 1-morphism `𝒫olarized ⟶ 𝒮paces'_{fp,flat,proper}` along
 the composite point `z ⋙ (𝒞urves ⟶ 𝒮paces')`, as a category over the site. -/
 abbrev forgetBaseChangeProjection :
-    TwoFibreProductOver (Over.map Z.hom) (polarizedFiberedCategory B hZ h3Z).val.p
+    CategoryTheory.TwoFibreProductOver (Over.map Z.hom) (polarizedFiberedCategory B hZ h3Z).val.p
       (cartesianProperFlatFiberedCategory B integerBase hZ).val.p
-      (z ⋙ CatFiberedInGroupoids.homFunctor (curvesToCartesianProperFlatHom B hZ))
-      (CatFiberedInGroupoids.homFunctor (polarizedToCartesianProperFlatHom B hZ h3Z)) ⥤
+      (z ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor (curvesToCartesianProperFlatHom B hZ))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (polarizedToCartesianProperFlatHom B hZ h3Z)) ⥤
       BigFppfOver B integerBase hZ :=
-  TwoFibreProductOver.structureFunctor (Over.map Z.hom) (polarizedFiberedCategory B hZ h3Z).val.p
+  CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map Z.hom) (polarizedFiberedCategory B hZ h3Z).val.p
     (cartesianProperFlatFiberedCategory B integerBase hZ).val.p
-    (z ⋙ CatFiberedInGroupoids.homFunctor (curvesToCartesianProperFlatHom B hZ))
-    (CatFiberedInGroupoids.homFunctor (polarizedToCartesianProperFlatHom B hZ h3Z))
+    (z ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor (curvesToCartesianProperFlatHom B hZ))
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (polarizedToCartesianProperFlatHom B hZ h3Z))
 
 include hz in
 /-- **Stacks 02XD for PolarizedCurves.** The base change of `PolarizedCurves ⟶ 𝒞urves` along `z`
@@ -85,26 +87,26 @@ is equivalent over the site to the base change of `𝒫olarized ⟶ 𝒮paces'_{
 theorem equivalenceOver_baseChange_polarizedCurves :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
       (forgetBaseChangeProjection B hZ h3Z Z z) (baseChangeProjection B hZ h3Z Z z)) := by
-  have hz' : (z ⋙ CatFiberedInGroupoids.homFunctor (curvesToCartesianProperFlatHom B hZ)) ⋙
+  have hz' : (z ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor (curvesToCartesianProperFlatHom B hZ)) ⋙
       (cartesianProperFlatFiberedCategory B integerBase hZ).val.p = Over.map Z.hom := by
-    rwa [Functor.assoc, CatFiberedInGroupoids.homFunctor_comp_p]
-  obtain ⟨e₂⟩ := TwoFibreProductOver.nonempty_equivalenceOver_cancelSnd
+    rwa [Functor.assoc, CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p]
+  obtain ⟨e₂⟩ := CategoryTheory.TwoFibreProductOver.nonempty_equivalenceOver_cancelSnd
     (polarizedFiberedCategory B hZ h3Z).val.p (curvesFiberedCategory B hZ).val.p
     (cartesianProperFlatFiberedCategory B integerBase hZ).val.p (Over.map Z.hom)
-    (CatFiberedInGroupoids.homFunctor (polarizedToCartesianProperFlatHom B hZ h3Z))
-    (CatFiberedInGroupoids.homFunctor (curvesToCartesianProperFlatHom B hZ)) z
-    (z ⋙ CatFiberedInGroupoids.homFunctor (curvesToCartesianProperFlatHom B hZ))
-    (CatFiberedInGroupoids.homFunctor_comp_p _) hz (Iso.refl _)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (polarizedToCartesianProperFlatHom B hZ h3Z))
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (curvesToCartesianProperFlatHom B hZ)) z
+    (z ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor (curvesToCartesianProperFlatHom B hZ))
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p _) hz (Iso.refl _)
     (fun u => IsHomLift.id (Functor.congr_obj hz' u))
-    (TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _
+    (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _
       (polarizedCurvesSquare B hZ h3Z).pt.property (Stack.schemeSlice B integerBase hZ Z).property
-      (curvesFiberedCategory B hZ).property TwoFibreProductOver.snd_comp_eq hz)
-    (TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _
+      (curvesFiberedCategory B hZ).property CategoryTheory.TwoFibreProductOver.snd_comp_eq hz)
+    (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _
       (polarizedFiberedCategory B hZ h3Z).property (Stack.schemeSlice B integerBase hZ Z).property
       (cartesianProperFlatFiberedCategory B integerBase hZ).property
-      (CatFiberedInGroupoids.homFunctor_comp_p _) hz')
-  exact ⟨((TwoFibreProductOver.swapEquivalenceOver _ _ _ _ _).trans e₂.symm).trans
-    (TwoFibreProductOver.swapEquivalenceOver _ _ _ _ _)⟩
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p _) hz')
+  exact ⟨((CategoryTheory.TwoFibreProductOver.swapEquivalenceOver _ _ _ _ _).trans e₂.symm).trans
+    (CategoryTheory.TwoFibreProductOver.swapEquivalenceOver _ _ _ _ _)⟩
 
 include hz in
 /-- **Stacks 0D5C: PolarizedCurves ⟶ 𝒞urves is algebraic as a base change of the arrow of
@@ -120,3 +122,4 @@ theorem isAlgebraicStack_baseChange_polarizedCurves_of
   Stack.isAlgebraicStack_of_equivalenceOver B integerBase hZ e h
 
 end AlgebraicGeometry.C1783
+end Stacks

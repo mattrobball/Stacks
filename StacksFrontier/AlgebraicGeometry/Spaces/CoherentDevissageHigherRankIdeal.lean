@@ -48,20 +48,22 @@ proves the last two, so that only the conclusion of Stacks 07UR stays a hypothes
 * [Stacks Project, Tag 07US](https://stacks.math.columbia.edu/tag/07US)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The coherence clause of Stacks 07UH.**  On a locally Noetherian algebraic space the direct
 image of a quasi-coherent sheaf of ideals on a closed subspace is coherent, which is
@@ -72,7 +74,7 @@ quasi-coherent sheaf of ideals along a closed immersion into a locally Noetheria
 is coherent by `AlgebraicGeometry.Space.isCoherent_modulePushforward_quasicoherentIdeal`, which
 is the submodule clause of Stacks 07UD applied to the coherent `i_*𝒪_Z`. -/
 theorem idealPushforwardCoherent (X : AlgebraicSpaces B S hS)
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V)) :
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :
     IdealPushforwardCoherent B S hS X := fun _Z hZ I =>
   isCoherent_modulePushforward_quasicoherentIdeal B S hS hN (closedSubfunctorι B S hS hZ) hZ.2 I
 
@@ -104,7 +106,7 @@ The two statements differ in three presentational points, none of them changing 
 * The former quantifies the closedness witness for the support existentially, while this
   statement takes it as an argument; `AlgebraicGeometry.Space.IsClosedSubspace` is a
   proposition, so the two witnesses describe the same closed subspace. -/
-theorem existsIdealInjectionDevissageStep' (hZtop : B.Contains (⊤_ Scheme.{u}))
+theorem existsIdealInjectionDevissageStep' (hZtop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hX : IsNoetherian B S hS hZtop X.obj) :
     ExistsIdealInjectionDevissageStep B S hS X := by
   intro F hF Z hZ hint hsupp
@@ -147,7 +149,7 @@ supported strictly inside `|Z|`, which is the support of `i_*I` as well as of `i
 has `P` by hypothesis, `(i_*I₀)^{⊕r}` has `P` by the second implication of (1), `i_*I₀` has `P`
 by (2), and `i_*I` has `P` by `AlgebraicGeometry.Space.idealPushforwardComparison`, the
 comparison of `I₀` with `I` through `I₀ ⊓ I`. -/
-theorem property_idealPushforward_of_property_of_lt' (hZtop : B.Contains (⊤_ Scheme.{u}))
+theorem property_idealPushforward_of_property_of_lt' (hZtop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hX : IsNoetherian B S hS hZtop X.obj)
     (P : Modules.{u, u} B S hS X.obj X.property → Prop)
     (hzero : ∀ M : Modules.{u, u} B S hS X.obj X.property, IsZero M → P M)
@@ -194,7 +196,7 @@ is a Noetherian algebraic space, and is indexed by the support of `i_*I`.  At a 
 the inductive hypothesis gives the conclusion for every direct image supported strictly inside
 `T`, and `AlgebraicGeometry.Space.property_of_moduleSupportSet_subset` upgrades that to `P` for
 every coherent module supported strictly inside `T`. -/
-theorem forall_property_idealPushforward' (hZtop : B.Contains (⊤_ Scheme.{u}))
+theorem forall_property_idealPushforward' (hZtop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hX : IsNoetherian B S hS hZtop X.obj)
     (hdev : ∀ M : Modules.{u, u} B S hS X.obj X.property, IsCoherent B S hS X.obj X.property M →
       HasIdealDevissage B S hS X M)
@@ -263,7 +265,7 @@ Stacks 07UH from `AlgebraicGeometry.Space.idealPushforwardCoherent`.
 The hypothesis `hzero` is not in the source's list and cannot be dropped, for the reason recorded
 at Stacks 07US: on an algebraic space with no points the property `fun _ => False` satisfies the
 source's three conditions while the zero module is coherent and does not have it. -/
-theorem property_of_integralWitness_and_twoOutOfThree' (hZtop : B.Contains (⊤_ Scheme.{u}))
+theorem property_of_integralWitness_and_twoOutOfThree' (hZtop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hX : IsNoetherian B S hS hZtop X.obj)
     (hdev : ∀ M : Modules.{u, u} B S hS X.obj X.property, IsCoherent B S hS X.obj X.property M →
       HasIdealDevissage B S hS X M)
@@ -283,3 +285,4 @@ theorem property_of_integralWitness_and_twoOutOfThree' (hZtop : B.Contains (⊤_
 end AlgebraicGeometry.Space
 
 end
+end Stacks

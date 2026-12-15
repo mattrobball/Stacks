@@ -84,9 +84,10 @@ universe-lifted Yoneda which subcanonicity of the fppf site provides.
 * [Stacks Project, Tag 0AQD](https://stacks.math.columbia.edu/tag/0AQD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -105,13 +106,13 @@ theorem isSheafFor_singleton_sheafifiedYoneda_obj (a : BigFppfOver B S hS)
     (hR : Presieve.singleton f ∈
       Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) T) :
     Presieve.IsSheafFor
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj a).obj
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj a).obj
       (Presieve.singleton f) := by
   let JT := BigFppfOver.topology B S hS
   let _ : JT.Subcanonical := bigFppfOver_subcanonical B S hS
-  let ε : Sheaf.sheafifiedYoneda JT ⋙ sheafToPresheaf JT (Type (u + 1)) ≅
+  let ε : CategoryTheory.Sheaf.sheafifiedYoneda JT ⋙ sheafToPresheaf JT (Type (u + 1)) ≅
       uliftYoneda.{u + 1} (C := BigFppfOver B S hS) :=
-    Functor.isoWhiskerRight (Sheaf.sheafifiedYonedaIsoUliftYoneda' JT)
+    Functor.isoWhiskerRight (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' JT)
         (sheafToPresheaf JT (Type (u + 1))) ≪≫ JT.uliftYonedaCompSheafToPresheaf
   have hy : Presieve.IsSheaf
       (Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck
@@ -144,12 +145,12 @@ theorem isSheafFor_singleton_of_isAffineFormalAlgebraicSpace {X : FppfSheaf B S 
   let _ : Nonempty I := hne
   let _ : IsDirected I (· ≤ ·) := hdir
   let JT := BigFppfOver.topology B S hS
-  let F := D ⋙ BigAffineFppf.inclusion B S hS ⋙ Sheaf.sheafifiedYoneda JT
+  let F := D ⋙ BigAffineFppf.inclusion B S hS ⋙ CategoryTheory.Sheaf.sheafifiedYoneda JT
   have htrans : ∀ i j (g : i ⟶ j), Mono (F.map g) := fun _ _ g ↦ by
     have : _root_.AlgebraicGeometry.IsClosedImmersion
         ((BigFppfOver.toScheme B S hS).map ((BigAffineFppf.inclusion B S hS).map (D.map g))) :=
       (hD g).1
-    exact Sheaf.mono_sheafifiedYoneda_map_of_mono_underlying JT (BigFppfOver.toScheme B S hS) _
+    exact CategoryTheory.Sheaf.mono_sheafifiedYoneda_map_of_mono_underlying JT (BigFppfOver.toScheme B S hS) _
       inferInstance
   -- the uniqueness half of Stacks 0AQD, for this presieve
   have hinj : Function.Injective (X.obj.map f.op) :=
@@ -157,25 +158,25 @@ theorem isSheafFor_singleton_of_isAffineFormalAlgebraicSpace {X : FppfSheaf B S 
       (isSeparatedFor_fpqc_of_isFormalAlgebraicSpace
         (isFormalAlgebraicSpace_of_isAffineFormalAlgebraicSpace B S hS hX) hR)
   refine Presieve.isSheafFor_singleton.2 fun s hs ↦ ?_
-  set c : (Sheaf.sheafifiedYoneda JT).obj T' ⟶ X := (Sheaf.sectionEquiv JT).symm s
-  have hcs : Sheaf.sectionEquiv JT c = s := (Sheaf.sectionEquiv JT).apply_symm_apply s
+  set c : (CategoryTheory.Sheaf.sheafifiedYoneda JT).obj T' ⟶ X := (CategoryTheory.Sheaf.sectionEquiv JT).symm s
+  have hcs : CategoryTheory.Sheaf.sectionEquiv JT c = s := (CategoryTheory.Sheaf.sectionEquiv JT).apply_symm_apply s
   obtain ⟨i, g, hg⟩ :=
     compact_map_factors_through_filtered_colimit F htrans T'
       (isQuasiCompactObject_over_of_compact_scheme B S hS T') (c ≫ e.hom)
-  have : Mono (colimit.ι F i) := Sheaf.mono_colimit_ι_of_mono_transition F htrans i
+  have : Mono (colimit.ι F i) := CategoryTheory.Sheaf.mono_colimit_ι_of_mono_transition F htrans i
   set ι : F.obj i ⟶ X := colimit.ι F i ≫ e.inv with hι
   have : Mono ι := mono_comp _ _
   have hgι : g ≫ ι = c := by rw [hι, reassoc_of% hg, e.hom_inv_id, Category.comp_id]
-  set sg : (F.obj i).obj.obj (op T') := Sheaf.sectionEquiv JT g with hsg
+  set sg : (F.obj i).obj.obj (op T') := CategoryTheory.Sheaf.sectionEquiv JT g with hsg
   have hsgcyc : ∀ {Z : BigFppfOver B S hS} (p₁ p₂ : Z ⟶ T'), p₁ ≫ f = p₂ ≫ f →
       (F.obj i).obj.map p₁.op sg = (F.obj i).obj.map p₂.op sg := fun p₁ p₂ hp ↦ by
-    have hcomp : (Sheaf.sheafifiedYoneda JT).map p₁ ≫ g
-        = (Sheaf.sheafifiedYoneda JT).map p₂ ≫ g := by
-      refine (cancel_mono ι).1 ((Sheaf.sectionEquiv JT).injective ?_)
-      rw [Category.assoc, Category.assoc, hgι, Sheaf.sectionEquiv_map_comp,
-        Sheaf.sectionEquiv_map_comp, hcs]
+    have hcomp : (CategoryTheory.Sheaf.sheafifiedYoneda JT).map p₁ ≫ g
+        = (CategoryTheory.Sheaf.sheafifiedYoneda JT).map p₂ ≫ g := by
+      refine (cancel_mono ι).1 ((CategoryTheory.Sheaf.sectionEquiv JT).injective ?_)
+      rw [Category.assoc, Category.assoc, hgι, CategoryTheory.Sheaf.sectionEquiv_map_comp,
+        CategoryTheory.Sheaf.sectionEquiv_map_comp, hcs]
       exact hs p₁ p₂ hp
-    rw [hsg, ← Sheaf.sectionEquiv_map_comp, ← Sheaf.sectionEquiv_map_comp, hcomp]
+    rw [hsg, ← CategoryTheory.Sheaf.sectionEquiv_map_comp, ← CategoryTheory.Sheaf.sectionEquiv_map_comp, hcomp]
   obtain ⟨t, ht, -⟩ :=
     (Presieve.isSheafFor_singleton.1
       (isSheafFor_singleton_sheafifiedYoneda_obj B S hS
@@ -185,7 +186,7 @@ theorem isSheafFor_singleton_of_isAffineFormalAlgebraicSpace {X : FppfSheaf B S 
         = ι.hom.app (op T') ((F.obj i).obj.map f.op t) :=
       (NatTrans.naturality_apply ι.hom f.op t).symm
     have ht' : (F.obj i).obj.map f.op t = sg := ht
-    rw [hnat, ht', hsg, ← Sheaf.sectionEquiv_comp, hgι, hcs]
+    rw [hnat, ht', hsg, ← CategoryTheory.Sheaf.sectionEquiv_comp, hgι, hcs]
   exact ⟨ι.hom.app (op T) t, hkey, fun z hz ↦ hinj (hz.trans hkey.symm)⟩
 
 /-- **An affine formal algebraic space is an fpqc sheaf**, the affine case of Stacks 0AQD (the
@@ -219,3 +220,4 @@ theorem isSheaf_fpqc_of_isAffineFormalAlgebraicSpace {X : FppfSheaf B S hS}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

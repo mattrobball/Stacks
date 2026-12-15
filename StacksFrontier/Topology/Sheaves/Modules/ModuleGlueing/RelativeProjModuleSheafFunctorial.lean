@@ -71,7 +71,7 @@ public theorem fibreMap_localizedModuleMap (φ : 𝒜 →+*ᵍ ℬ) (hφ : ℬ�
     (f : M →ₛₗ[φ.toRingHom] N) (f₂ : M₂ →ₛₗ[φ.toRingHom] N₂)
     (u : M →ₗ[A] M₂) (v : N →ₗ[B] N₂) (huv : ∀ m : M, f₂ (u m) = v (f m))
     (y : ProjectiveSpectrum ℬ)
-    (z : ModuleFiber (M := M) 𝒜 (ProjectiveSpectrum.comapFun φ hφ y)) :
+    (z : AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := M) 𝒜 (ProjectiveSpectrum.comapFun φ hφ y)) :
     fibreMap φ hφ f₂ y
         (LocalizedModule.map
           (ProjectiveSpectrum.comapFun φ hφ y).asHomogeneousIdeal.toIdeal.primeCompl u z)

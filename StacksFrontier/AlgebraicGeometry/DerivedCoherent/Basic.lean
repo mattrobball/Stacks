@@ -56,17 +56,19 @@ are the standard models; nothing depends on the choice.
 * [Stacks Project, Tag 0FDA](https://stacks.math.columbia.edu/tag/0FDA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-- The inclusion `Coh(𝒪_X) ⥤ QCoh(𝒪_X)` of the coherent modules into the quasi-coherent
 ones, viewed as a functor to the full subcategory of `QCoh(𝒪_X)` which coherence cuts out.
@@ -99,38 +101,38 @@ instance isEquivalence_coherentToSerreSubcategory :
 
 /-- The equivalence between `Coh(𝒪_X)` and the full subcategory of `QCoh(𝒪_X)` of coherent
 objects, given by `AlgebraicGeometry.coherentToSerreSubcategory`. -/
-def coherentToSerreSubcategoryEquivalence [IsLocallyNoetherian X] :
+def coherentToSerreSubcategoryEquivalence [AlgebraicGeometry.IsLocallyNoetherian X] :
     SheafOfModules.CoherentModules X.ringCatSheaf ≌ (coherentInQuasicoherent X).FullSubcategory :=
   (coherentToSerreSubcategory X).asEquivalence
 
 /-- An equivalence of abelian categories preserving the zero morphisms is additive. -/
-instance additive_coherentToSerreSubcategoryEquivalence [IsLocallyNoetherian X] :
+instance additive_coherentToSerreSubcategoryEquivalence [AlgebraicGeometry.IsLocallyNoetherian X] :
     (coherentToSerreSubcategoryEquivalence X).functor.Additive :=
   Functor.additive_of_preserves_binary_products _
 
 /-- The functor `D(Coh(𝒪_X)) ⥤ D(Coh ⊆ QCoh(𝒪_X))` induced on derived categories by
 `AlgebraicGeometry.coherentToSerreSubcategory`. -/
-def coherentDerivedToSerre [IsLocallyNoetherian X] :
+def coherentDerivedToSerre [AlgebraicGeometry.IsLocallyNoetherian X] :
     DerivedCategory (SheafOfModules.CoherentModules X.ringCatSheaf) ⥤
       DerivedCategory (coherentInQuasicoherent X).FullSubcategory :=
   (coherentToSerreSubcategoryEquivalence X).functor.mapDerivedCategory
 
 /-- An additive equivalence of abelian categories induces an equivalence of their derived
 categories. -/
-instance isEquivalence_coherentDerivedToSerre [IsLocallyNoetherian X] :
+instance isEquivalence_coherentDerivedToSerre [AlgebraicGeometry.IsLocallyNoetherian X] :
     (coherentDerivedToSerre X).IsEquivalence :=
   Stacks.Injectives.mapDerivedCategory_isEquivalence _
 
 /-- `coherentDerivedToSerre` both preserves and reflects the objects of the derived category
 which are `≤ n`, being induced by an exact equivalence. -/
-lemma isLE_coherentDerivedToSerre_obj_iff [IsLocallyNoetherian X]
+lemma isLE_coherentDerivedToSerre_obj_iff [AlgebraicGeometry.IsLocallyNoetherian X]
     (K : DerivedCategory (SheafOfModules.CoherentModules X.ringCatSheaf)) (n : ℤ) :
     ((coherentDerivedToSerre X).obj K).IsLE n ↔ K.IsLE n :=
-  Functor.isLE_mapDerivedCategory_obj_iff (coherentToSerreSubcategoryEquivalence X) K n
+  CategoryTheory.Functor.isLE_mapDerivedCategory_obj_iff (coherentToSerreSubcategoryEquivalence X) K n
 
 /-- The bounded above objects of `D(Coh ⊆ QCoh(𝒪_X))` pull back along
 `coherentDerivedToSerre` exactly to the bounded above objects of `D(Coh(𝒪_X))`. -/
-lemma inverseImage_minus_coherentDerivedToSerre [IsLocallyNoetherian X] :
+lemma inverseImage_minus_coherentDerivedToSerre [AlgebraicGeometry.IsLocallyNoetherian X] :
     (DerivedCategory.TStructure.t
         (C := (coherentInQuasicoherent X).FullSubcategory)).minus.inverseImage
       (coherentDerivedToSerre X) =
@@ -141,7 +143,7 @@ lemma inverseImage_minus_coherentDerivedToSerre [IsLocallyNoetherian X] :
 
 /-- The equivalence `D⁻(Coh(𝒪_X)) ≌ D⁻(Coh ⊆ QCoh(𝒪_X))` of bounded above derived categories
 induced by `AlgebraicGeometry.coherentToSerreSubcategory`. -/
-def coherentDerivedMinusToSerre [IsLocallyNoetherian X] :
+def coherentDerivedMinusToSerre [AlgebraicGeometry.IsLocallyNoetherian X] :
     DerivedCategory.Minus (SheafOfModules.CoherentModules X.ringCatSheaf) ≌
       DerivedCategory.Minus (coherentInQuasicoherent X).FullSubcategory :=
   Equivalence.congrFullSubcategory (coherentDerivedToSerre X).asEquivalence
@@ -150,24 +152,24 @@ def coherentDerivedMinusToSerre [IsLocallyNoetherian X] :
 /-- `coherentDerivedMinusToSerre` is the restriction of `coherentDerivedToSerre` to the
 bounded above subcategories: composing it with the inclusion of `D⁻` into `D` gives the
 inclusion followed by `coherentDerivedToSerre`. -/
-lemma coherentDerivedMinusToSerre_comp_ι [IsLocallyNoetherian X] :
+lemma coherentDerivedMinusToSerre_comp_ι [AlgebraicGeometry.IsLocallyNoetherian X] :
     (coherentDerivedMinusToSerre X).functor ⋙ DerivedCategory.Minus.ι =
       DerivedCategory.Minus.ι ⋙ coherentDerivedToSerre X := rfl
 
 /-- The inclusion of the coherent objects of `QCoh(𝒪_X)` into `QCoh(𝒪_X)` is left exact, being
 the inclusion of a Serre subcategory. -/
-instance preservesFiniteLimits_coherentInQuasicoherentι [IsLocallyNoetherian X] :
+instance preservesFiniteLimits_coherentInQuasicoherentι [AlgebraicGeometry.IsLocallyNoetherian X] :
     PreservesFiniteLimits (coherentInQuasicoherent X).ι :=
-  ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
+  CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
 
 /-- The inclusion of the coherent objects of `QCoh(𝒪_X)` into `QCoh(𝒪_X)` is right exact,
 being the inclusion of a Serre subcategory. -/
-instance preservesFiniteColimits_coherentInQuasicoherentι [IsLocallyNoetherian X] :
+instance preservesFiniteColimits_coherentInQuasicoherentι [AlgebraicGeometry.IsLocallyNoetherian X] :
     PreservesFiniteColimits (coherentInQuasicoherent X).ι :=
-  ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
+  CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
 
 /-- The inclusion of the coherent objects of `QCoh(𝒪_X)` into `QCoh(𝒪_X)` is additive. -/
-instance additive_coherentInQuasicoherentι [IsLocallyNoetherian X] :
+instance additive_coherentInQuasicoherentι [AlgebraicGeometry.IsLocallyNoetherian X] :
     (coherentInQuasicoherent X).ι.Additive :=
   Functor.additive_of_preserves_binary_products _
 
@@ -175,7 +177,7 @@ instance additive_coherentInQuasicoherentι [IsLocallyNoetherian X] :
 complexes with the derived functor of the inclusion `Coh(𝒪_X) ⥤ QCoh(𝒪_X)`. This is the
 functor of [Stacks, Tag 0FDA], before its target is cut down to the complexes with coherent
 cohomology. -/
-def coherentDerivedMinusInclusion [IsLocallyNoetherian X] :
+def coherentDerivedMinusInclusion [AlgebraicGeometry.IsLocallyNoetherian X] :
     DerivedCategory.Minus (SheafOfModules.CoherentModules X.ringCatSheaf) ⥤
       DerivedCategory (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory :=
   DerivedCategory.Minus.ι ⋙ (coherentToQuasicoherent X).mapDerivedCategory
@@ -184,42 +186,42 @@ def coherentDerivedMinusInclusion [IsLocallyNoetherian X] :
 `D⁻(Coh(𝒪_X)) ≌ D⁻(Coh ⊆ QCoh(𝒪_X))`: composing that equivalence with the derived functor of
 the inclusion of the Serre subcategory gives it back, because `D(-)` is compatible with
 composition of exact functors. -/
-def coherentDerivedMinusComparisonIso [IsLocallyNoetherian X] :
+def coherentDerivedMinusComparisonIso [AlgebraicGeometry.IsLocallyNoetherian X] :
     (coherentDerivedMinusToSerre X).functor ⋙
         (DerivedCategory.Minus.ι ⋙ (coherentInQuasicoherent X).ι.mapDerivedCategory) ≅
       coherentDerivedMinusInclusion X :=
   Functor.isoWhiskerLeft DerivedCategory.Minus.ι
-    (Functor.mapDerivedCategoryCompIsoOfCompIso
+    (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
       (F := (coherentToSerreSubcategoryEquivalence X).functor)
       (G := (coherentInQuasicoherent X).ι) (H := coherentToQuasicoherent X) (Iso.refl _))
 
 /-- **Stacks Project, Tag 0FCL.** `coherentDerivedMinusInclusion` is full: the corresponding
 functor out of `D⁻(Coh ⊆ QCoh(𝒪_X))` is, and the two differ by an equivalence. -/
-instance full_coherentDerivedMinusInclusion [IsNoetherian X] :
+instance full_coherentDerivedMinusInclusion [AlgebraicGeometry.IsNoetherian X] :
     (coherentDerivedMinusInclusion X).Full :=
-  have := (ObjectProperty.full_faithful_essImage_minus_mapDerivedCategory
+  have := (CategoryTheory.ObjectProperty.full_faithful_essImage_minus_mapDerivedCategory
     (coherentInQuasicoherent X) (exists_coherent_epi_comp X)).1
   Functor.Full.of_iso (coherentDerivedMinusComparisonIso X)
 
 /-- **Stacks Project, Tag 0FCL.** `coherentDerivedMinusInclusion` is faithful: the
 corresponding functor out of `D⁻(Coh ⊆ QCoh(𝒪_X))` is, and the two differ by an
 equivalence. -/
-instance faithful_coherentDerivedMinusInclusion [IsNoetherian X] :
+instance faithful_coherentDerivedMinusInclusion [AlgebraicGeometry.IsNoetherian X] :
     (coherentDerivedMinusInclusion X).Faithful :=
-  have := (ObjectProperty.full_faithful_essImage_minus_mapDerivedCategory
+  have := (CategoryTheory.ObjectProperty.full_faithful_essImage_minus_mapDerivedCategory
     (coherentInQuasicoherent X) (exists_coherent_epi_comp X)).2.1
   Functor.Faithful.of_iso (coherentDerivedMinusComparisonIso X)
 
 /-- **Stacks Project, Tag 0FCL.** The essential image of `coherentDerivedMinusInclusion`
 consists exactly of the objects of `D(QCoh(𝒪_X))` which are bounded above and have coherent
 cohomology in every degree. -/
-lemma essImage_coherentDerivedMinusInclusion [IsNoetherian X]
+lemma essImage_coherentDerivedMinusInclusion [AlgebraicGeometry.IsNoetherian X]
     (Y : DerivedCategory (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) :
     (coherentDerivedMinusInclusion X).essImage Y ↔
       ((∃ n : ℤ, Y.IsLE n) ∧ ∀ i : ℤ, coherentInQuasicoherent X
         ((DerivedCategory.homologyFunctor
           (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory i).obj Y)) := by
-  rw [← (ObjectProperty.full_faithful_essImage_minus_mapDerivedCategory
+  rw [← (CategoryTheory.ObjectProperty.full_faithful_essImage_minus_mapDerivedCategory
     (coherentInQuasicoherent X) (exists_coherent_epi_comp X)).2.2 Y]
   constructor
   · rintro ⟨A, ⟨eA⟩⟩
@@ -234,7 +236,7 @@ lemma essImage_coherentDerivedMinusInclusion [IsNoetherian X]
 
 /-- The derived inclusion of a bounded above complex of coherent modules is bounded above and
 has coherent cohomology, so `coherentDerivedMinusInclusion` lands in `D⁻_Coh(QCoh(𝒪_X))`. -/
-lemma derivedCategoryBMinus_coherentDerivedMinusInclusion_obj [IsNoetherian X]
+lemma derivedCategoryBMinus_coherentDerivedMinusInclusion_obj [AlgebraicGeometry.IsNoetherian X]
     (K : DerivedCategory.Minus (SheafOfModules.CoherentModules X.ringCatSheaf)) :
     DerivedCategoryB.derivedCategoryBMinus (coherentInQuasicoherent X)
       ((coherentDerivedMinusInclusion X).obj K) :=
@@ -246,7 +248,7 @@ lemma derivedCategoryBMinus_coherentDerivedMinusInclusion_obj [IsNoetherian X]
 inclusion `Coh(𝒪_X) ⥤ QCoh(𝒪_X)`, restricted to the bounded above complexes and corestricted
 to the bounded above complexes with coherent cohomology, where it lands. -/
 @[stacks 0FDA]
-def coherentToQuasicoherentDerivedMinus [IsNoetherian X] :
+def coherentToQuasicoherentDerivedMinus [AlgebraicGeometry.IsNoetherian X] :
     DerivedCategory.Minus (SheafOfModules.CoherentModules X.ringCatSheaf) ⥤
       (DerivedCategoryB.derivedCategoryBMinus (coherentInQuasicoherent X)).FullSubcategory :=
   (DerivedCategoryB.derivedCategoryBMinus (coherentInQuasicoherent X)).lift
@@ -255,14 +257,14 @@ def coherentToQuasicoherentDerivedMinus [IsNoetherian X] :
 /-- The functor of [Stacks, Tag 0FDA] *is* the derived functor of the inclusion
 `Coh(𝒪_X) ⥤ QCoh(𝒪_X)`: forgetting the boundedness and coherence conditions on its target
 returns the inclusion of the bounded above complexes followed by that derived functor. -/
-theorem coherentToQuasicoherentDerivedMinus_comp_ι [IsNoetherian X] :
+theorem coherentToQuasicoherentDerivedMinus_comp_ι [AlgebraicGeometry.IsNoetherian X] :
     coherentToQuasicoherentDerivedMinus X ⋙
         (DerivedCategoryB.derivedCategoryBMinus (coherentInQuasicoherent X)).ι =
       DerivedCategory.Minus.ι ⋙ (coherentToQuasicoherent X).mapDerivedCategory := rfl
 
 /-- The functor of [Stacks, Tag 0FDA] is full, because it is so after composing with the fully
 faithful inclusion of `D⁻_Coh(QCoh(𝒪_X))` into `D(QCoh(𝒪_X))`. -/
-instance full_coherentToQuasicoherentDerivedMinus [IsNoetherian X] :
+instance full_coherentToQuasicoherentDerivedMinus [AlgebraicGeometry.IsNoetherian X] :
     (coherentToQuasicoherentDerivedMinus X).Full where
   map_surjective f := by
     obtain ⟨g, hg⟩ := (coherentDerivedMinusInclusion X).map_surjective f.hom
@@ -270,7 +272,7 @@ instance full_coherentToQuasicoherentDerivedMinus [IsNoetherian X] :
 
 /-- The functor of [Stacks, Tag 0FDA] is faithful, because it is so after composing with the
 inclusion of `D⁻_Coh(QCoh(𝒪_X))` into `D(QCoh(𝒪_X))`. -/
-instance faithful_coherentToQuasicoherentDerivedMinus [IsNoetherian X] :
+instance faithful_coherentToQuasicoherentDerivedMinus [AlgebraicGeometry.IsNoetherian X] :
     (coherentToQuasicoherentDerivedMinus X).Faithful where
   map_injective h := (coherentDerivedMinusInclusion X).map_injective
     (congrArg (fun q => q.hom) h)
@@ -278,7 +280,7 @@ instance faithful_coherentToQuasicoherentDerivedMinus [IsNoetherian X] :
 /-- The functor of [Stacks, Tag 0FDA] is essentially surjective: a bounded above complex of
 quasi-coherent modules with coherent cohomology lies in the essential image of the derived
 inclusion by [Stacks, Tag 0FCL]. -/
-instance essSurj_coherentToQuasicoherentDerivedMinus [IsNoetherian X] :
+instance essSurj_coherentToQuasicoherentDerivedMinus [AlgebraicGeometry.IsNoetherian X] :
     (coherentToQuasicoherentDerivedMinus X).EssSurj where
   mem_essImage K := by
     obtain ⟨Y, ⟨e⟩⟩ := (essImage_coherentDerivedMinusInclusion X K.obj).mpr
@@ -290,23 +292,24 @@ instance essSurj_coherentToQuasicoherentDerivedMinus [IsNoetherian X] :
 coherent modules is the full subcategory of the bounded above derived category of
 quasi-coherent modules whose objects have coherent cohomology. -/
 @[stacks 0FDA, sga "6 II 2.2.2"]
-instance coherentToQuasicoherentDerivedMinus_isEquivalence [IsNoetherian X] :
+instance coherentToQuasicoherentDerivedMinus_isEquivalence [AlgebraicGeometry.IsNoetherian X] :
     (coherentToQuasicoherentDerivedMinus X).IsEquivalence := {}
 
 /-- **Stacks Project, Tag 0FDA**, as an equivalence of categories:
 `D⁻(Coh(𝒪_X)) ≌ D⁻_Coh(QCoh(𝒪_X))` on a Noetherian scheme. Its functor is the canonical one,
 by `AlgebraicGeometry.coherentToQuasicoherentDerivedMinusEquivalence_functor`. -/
-def coherentToQuasicoherentDerivedMinusEquivalence [IsNoetherian X] :
+def coherentToQuasicoherentDerivedMinusEquivalence [AlgebraicGeometry.IsNoetherian X] :
     DerivedCategory.Minus (SheafOfModules.CoherentModules X.ringCatSheaf) ≌
       (DerivedCategoryB.derivedCategoryBMinus (coherentInQuasicoherent X)).FullSubcategory :=
   (coherentToQuasicoherentDerivedMinus X).asEquivalence
 
 /-- The equivalence of [Stacks, Tag 0FDA] is an equivalence *of the canonical functor*: its
 forward direction is `AlgebraicGeometry.coherentToQuasicoherentDerivedMinus`. -/
-theorem coherentToQuasicoherentDerivedMinusEquivalence_functor [IsNoetherian X] :
+theorem coherentToQuasicoherentDerivedMinusEquivalence_functor [AlgebraicGeometry.IsNoetherian X] :
     (coherentToQuasicoherentDerivedMinusEquivalence X).functor =
       coherentToQuasicoherentDerivedMinus X := rfl
 
 end AlgebraicGeometry
 
 end
+end Stacks

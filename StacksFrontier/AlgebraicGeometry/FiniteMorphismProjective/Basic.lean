@@ -123,7 +123,7 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 
 /-- The comparison of projective spaces over isomorphic bases. -/
 public def baseTransport (n : ℕ) {S T : Scheme.{u}} (e : S ≅ T) :
-    projectiveSpaceOver n S ⟶ projectiveSpaceOver n T :=
+    AlgebraicGeometry.projectiveSpaceOver n S ⟶ AlgebraicGeometry.projectiveSpaceOver n T :=
   pullback.lift (pullback.fst _ _ ≫ e.hom) (pullback.snd _ _) (terminal.hom_ext _ _)
 
 @[reassoc (attr := simp)] public theorem baseTransport_fst (n : ℕ) {S T : Scheme.{u}}
@@ -211,10 +211,10 @@ public theorem isHProjective_of_isFinite_of_isAffine {X S : Scheme.{u}} (f : X �
   have hmap : CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥Γ(X, ⊤)) = f.appTop := by
     rw [RingHom.algebraMap_toAlgebra]
     rfl
-  set i : X ⟶ projectiveSpaceOver n S := X.isoSpec.hom ≫
+  set i : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S := X.isoSpec.hom ≫
     chartImmersion ↥Γ(S, ⊤) ↥Γ(X, ⊤) n a ≫
       projCompare ↥Γ(S, ⊤) n ≫ baseTransport n S.isoSpec.symm with hi
-  have hover : i ≫ (projectiveSpaceOver n S ↘ S) = f := by
+  have hover : i ≫ (AlgebraicGeometry.projectiveSpaceOver n S ↘ S) = f := by
     rw [Stacks.HProjective.over_projectiveSpaceOver, hi]
     simp only [Category.assoc, baseTransport_fst]
     rw [reassoc_of% projCompare_fst, chartImmersion_projToSpecCoeff_assoc, hmap, Iso.symm_hom,
@@ -224,8 +224,8 @@ public theorem isHProjective_of_isFinite_of_isAffine {X S : Scheme.{u}} (f : X �
     have := isImmersion_chartImmersion ↥Γ(S, ⊤) ↥Γ(X, ⊤) n a hgen
     rw [hi]
     infer_instance
-  have : IsFinite (i ≫ (projectiveSpaceOver n S ↘ S)) := by rw [hover]; infer_instance
-  exact ⟨n, i, isClosedImmersion_of_isImmersion i (projectiveSpaceOver n S ↘ S), hover⟩
+  have : IsFinite (i ≫ (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)) := by rw [hover]; infer_instance
+  exact ⟨n, i, isClosedImmersion_of_isImmersion i (AlgebraicGeometry.projectiveSpaceOver n S ↘ S), hover⟩
 
 /-! ### An arbitrary base, locally -/
 

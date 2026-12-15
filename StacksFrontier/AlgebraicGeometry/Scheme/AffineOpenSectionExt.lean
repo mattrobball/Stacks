@@ -22,6 +22,7 @@ generation which is an equation holds over every open although generation itself
   restrictions to every affine open inside it agree are equal.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite TopologicalSpace
@@ -29,11 +30,12 @@ open CategoryTheory Opposite TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A section of `𝒪_X` over an open is determined by its restrictions to the affine opens
 inside it.** The affine opens inside an open cover it, the affine opens being a basis of the
 topology, and the structure sheaf is separated. -/
-theorem section_ext_of_affineOpens {X : Scheme.{u}} {V : X.Opens} {s t : Γ(X, V)}
+theorem section_ext_of_affineOpens {X : AlgebraicGeometry.Scheme.{u}} {V : X.Opens} {s t : Γ(X, V)}
     (h : ∀ (W : X.affineOpens) (hW : W.val ≤ V),
       (X.presheaf.map (homOfLE hW).op).hom s = (X.presheaf.map (homOfLE hW).op).hom t) :
     s = t :=
@@ -47,3 +49,4 @@ theorem section_ext_of_affineOpens {X : Scheme.{u}} {V : X.Opens} {s t : Γ(X, V
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -50,6 +50,7 @@ rotated sequence uses the canonical identification of `M` with `M[-1][1]`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
@@ -501,3 +502,4 @@ theorem inverseRotatedAssociatedTriangle_iso_mappingConeTriangle (f : K ⟶ L) (
     rw [← CategoryTheory.Functor.map_comp_assoc, ← CategoryTheory.Functor.map_comp_assoc, hcomm3]
 
 end DifferentialGradedModule
+end Stacks

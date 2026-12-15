@@ -27,14 +27,16 @@ morphism to `U_2`. The second is surjectivity of the matching morphism
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
-open CategoryTheory.SimplicialObject.Truncated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory.SimplicialObject.Truncated
 
 universe u
 
 namespace AlgebraicGeometry.Space.IsFppfHypercovering
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : SimplicialObject.Augmented (AlgebraicSpaces B S hS)} (hyp : IsFppfHypercovering A)
 include hyp
 
@@ -46,12 +48,12 @@ theorem exists_edge {Y : AlgebraicSpaces B S hS} (y₁ y₂ : Y ⟶ A.left.obj (
     ∃ (Y' : AlgebraicSpaces B S hS) (g : Y' ⟶ Y) (t : Y' ⟶ A.left.obj (op ⦋1⦌)),
       fppfSurjective B S hS g ∧ t ≫ A.left.δ 1 = g ≫ y₁ ∧ t ≫ A.left.δ 0 = g ≫ y₂ := by
   let ℓ : Y ⟶ pullback (A.hom.app (op ⦋0⦌)) (A.hom.app (op ⦋0⦌)) := pullback.lift y₁ y₂ w
-  have sq := IsPullback.of_hasPullback (SimplicialObject.Augmented.firstMatchingArrow A).hom ℓ
+  have sq := IsPullback.of_hasPullback (CategoryTheory.SimplicialObject.Augmented.firstMatchingArrow A).hom ℓ
   refine ⟨_, pullback.snd _ _, pullback.fst _ _, fppfSurjective_of_isPullback sq hyp.map_one,
     ?_, ?_⟩
-  · rw [← SimplicialObject.Augmented.firstMatchingArrow_hom_fst, ← Category.assoc,
+  · rw [← CategoryTheory.SimplicialObject.Augmented.firstMatchingArrow_hom_fst, ← Category.assoc,
       pullback.condition, Category.assoc, pullback.lift_fst]
-  · rw [← SimplicialObject.Augmented.firstMatchingArrow_hom_snd, ← Category.assoc,
+  · rw [← CategoryTheory.SimplicialObject.Augmented.firstMatchingArrow_hom_snd, ← Category.assoc,
       pullback.condition, Category.assoc, pullback.lift_snd]
 
 /-- **Triangles of an fppf hypercovering.** Three morphisms `Y ⟶ U_1` bounding a triangle are,
@@ -66,24 +68,24 @@ theorem exists_triangle {Y : AlgebraicSpaces B S hS} (e₀₁ e₀₂ e₁₂ : 
   let : HasFiniteLimits (Over A.right) := hasFiniteLimits_of_hasTerminal_and_pullbacks
   let : ∀ F : SimplicialObject.Truncated (Over A.right) 1,
       (SimplexCategory.Truncated.inclusion 1).op.HasPointwiseRightKanExtension F := fun F =>
-    (hasPointwiseRightKanExtension_of_hasBinaryProducts_or_hasFiniteConnectedLimits
+    (CategoryTheory.SimplicialObject.Truncated.hasPointwiseRightKanExtension_of_hasBinaryProducts_or_hasFiniteConnectedLimits
         (C := Over A.right)).2 (fun _ ↦ inferInstance) (0 + 1) (by omega) F
   let L := (SimplexCategory.Truncated.inclusion 1).op
-  let Ut := (SimplicialObject.truncation 1).obj (SimplicialObject.Augmented.over A)
-  let η := ((SimplicialObject.coskAdj 1).unit.app (SimplicialObject.Augmented.over A)).app
+  let Ut := (SimplicialObject.truncation 1).obj (CategoryTheory.SimplicialObject.Augmented.over A)
+  let η := ((SimplicialObject.coskAdj 1).unit.app (CategoryTheory.SimplicialObject.Augmented.over A)).app
     (op ⦋2⦌)
   have leg : ∀ f : StructuredArrow (op ⦋2⦌) L,
       η ≫ ((Functor.RightExtension.mk _ (L.ranCounit.app Ut)).coneAt (op ⦋2⦌)).π.app f =
-        (SimplicialObject.Augmented.over A).map f.hom := by
+        (CategoryTheory.SimplicialObject.Augmented.over A).map f.hom := by
     intro f
     have k₁ := ((SimplicialObject.coskAdj 1).unit.app
-      (SimplicialObject.Augmented.over A)).naturality f.hom
+      (CategoryTheory.SimplicialObject.Augmented.over A)).naturality f.hom
     have k₂ := L.ranCounit_app_app_ranAdjunction_unit_app_app (H := Over A.right)
-      (SimplicialObject.Augmented.over A) f.right
+      (CategoryTheory.SimplicialObject.Augmented.over A) f.right
     have k₃ := congrArg (fun g => g ≫ (L.ranCounit.app Ut).app f.right) k₁
     exact ((Category.assoc _ _ _).symm.trans k₃.symm).trans
       ((Category.assoc _ _ _).trans
-        ((congrArg (fun g => (SimplicialObject.Augmented.over A).map f.hom ≫ g) k₂).trans
+        ((congrArg (fun g => (CategoryTheory.SimplicialObject.Augmented.over A).map f.hom ≫ g) k₂).trans
           (Category.comp_id _)))
   have hδ : ∀ j : Fin 2, A.left.δ j ≫ A.hom.app (op ⦋0⦌) = A.hom.app (op ⦋1⦌) :=
     fun j => EtaleComponent.hom_app_comp (A := A) (SimplexCategory.δ j)
@@ -103,7 +105,7 @@ theorem exists_triangle {Y : AlgebraicSpaces B S hS} (e₀₁ e₀₂ e₁₂ : 
     apply Over.OverMorphism.ext
     fin_cases i <;> fin_cases j
     exacts [h₃.symm, h₂.symm, absurd hij (by decide), h₁.symm]
-  obtain ⟨π, hπ, -⟩ := (SimplicialObject.Truncated.existsUnique_cone_app_δ_eq_iff Ut T f).2 hf
+  obtain ⟨π, hπ, -⟩ := (CategoryTheory.SimplicialObject.Truncated.existsUnique_cone_app_δ_eq_iff Ut T f).2 hf
   let hlim := L.isPointwiseRightKanExtensionRanCounit Ut (op ⦋2⦌)
   let ℓ := hlim.lift ⟨T, π⟩
   have sq := IsPullback.of_hasPullback ((Over.forget A.right).map η) ℓ.left
@@ -125,3 +127,4 @@ theorem exists_triangle {Y : AlgebraicSpaces B S hS} (e₀₁ e₀₂ e₁₂ : 
     fppfSurjective_of_isPullback sq (hyp.matching 1 le_rfl), key 2, key 1, key 0⟩
 
 end AlgebraicGeometry.Space.IsFppfHypercovering
+end Stacks

@@ -40,13 +40,15 @@ untagged: it does not yet state Tag 057I unconditionally.
 * [Stacks Project, Tag 057I](https://stacks.math.columbia.edu/tag/057I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Morphisms Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Morphisms _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.ConnectedComponentSection
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 057I**, granted Tags 055P and 055R. A geometrically connected fibre
 in a flat, finitely presented family with geometrically reduced fibres and a nonempty finite
@@ -54,18 +56,18 @@ locally free multisection has a quasi-compact open neighbourhood in the source w
 fibres are geometrically connected. -/
 theorem exists_isCompact_opens_geometricallyConnected_fibers
     (h055P : Statement055P.{u}) (h055R : Statement055R.{u})
-    {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Z ⟶ Y) (σ : Z ⟶ X) (hσ : σ ≫ f = g) (y : Y)
-    (hfp : FinitePresentation f) (hflat : Flat f) (hflf : IsFiniteLocallyFree g)
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Z ⟶ Y) (σ : Z ⟶ X) (hσ : σ ≫ f = g) (y : Y)
+    (hfp : FinitePresentation f) (hflat : AlgebraicGeometry.Flat f) (hflf : IsFiniteLocallyFree g)
     (hZy : Nonempty (g.fiber y))
-    (hreduced : ∀ y' : Y, GeometricallyReduced (f.fiberToSpecResidueField y'))
-    (hconnected : GeometricallyConnected (f.fiberToSpecResidueField y)) :
+    (hreduced : ∀ y' : Y, AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField y'))
+    (hconnected : AlgebraicGeometry.GeometricallyConnected (f.fiberToSpecResidueField y)) :
     ∃ U : X.Opens, IsCompact (U : Set X) ∧ (f.fiberι y ⁻¹ᵁ U = ⊤ ∧
       ∀ y' : Y, Nonempty ((U.ι ≫ f).fiber y') →
-        GeometricallyConnected ((U.ι ≫ f).fiberToSpecResidueField y')) := by
-  have : LocallyOfFinitePresentation f := hfp.locallyOfFinitePresentation
-  have : QuasiCompact f := hfp.quasiCompact
-  have : QuasiSeparated f := hfp.quasiSeparated
-  have : IsFinite g :=
+        AlgebraicGeometry.GeometricallyConnected ((U.ι ≫ f).fiberToSpecResidueField y')) := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := hfp.locallyOfFinitePresentation
+  have : AlgebraicGeometry.QuasiCompact f := hfp.quasiCompact
+  have : AlgebraicGeometry.QuasiSeparated f := hfp.quasiSeparated
+  have : AlgebraicGeometry.IsFinite g :=
     ((isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation g).mp hflf).1
   have hk₀ : (pullback.fst g g ≫ σ) ≫ f = pullback.fst g g ≫ g := by rw [Category.assoc, hσ]
   have hk₁ : (pullback.snd g g ≫ σ) ≫ f = pullback.fst g g ≫ g := by
@@ -84,9 +86,9 @@ theorem exists_isCompact_opens_geometricallyConnected_fibers
       (fun w hw => (hcross w hw).2) a ha
   obtain ⟨_, ⟨V₀, hV₀aff, rfl⟩, hyV₀, hV₀V⟩ :=
     Y.isBasis_affineOpens.exists_subset_of_mem_open hyV hVopen
-  let W : (pullback f g : Scheme.{u}).Opens := (pullback.fst f g ≫ f) ⁻¹ᵁ V₀
+  let W : (pullback f g : AlgebraicGeometry.Scheme.{u}).Opens := (pullback.fst f g ≫ f) ⁻¹ᵁ V₀
   have hEcompact : IsCompact ((pullback.fst f g ≫ f) ⁻¹' (V₀ : Set Y)) :=
-    QuasiCompact.isCompact_preimage _ V₀.is_open' hV₀aff.isCompact
+    AlgebraicGeometry.QuasiCompact.isCompact_preimage _ V₀.is_open' hV₀aff.isCompact
   have hWqs : QuasiSeparatedSpace (W : Set ↥(pullback f g)) :=
     (isQuasiSeparated_iff_quasiSeparatedSpace _ W.is_open').mp
       ((pullback.fst f g ≫ f).isQuasiSeparated_preimage hV₀aff.isQuasiSeparated)
@@ -95,19 +97,19 @@ theorem exists_isCompact_opens_geometricallyConnected_fibers
     isCompact_inter_compact_open_of_isLocallyConstructible _ _
       (isLocallyConstructible_locus h055P _ inferInstance inferInstance inferInstance)
       W.is_open' hEcompact hWqs
-  have hcond : ∀ {A B C : Scheme.{u}} (a : A ⟶ C) (b : B ⟶ C) (e : ↥(pullback a b)),
+  have hcond : ∀ {A B C : AlgebraicGeometry.Scheme.{u}} (a : A ⟶ C) (b : B ⟶ C) (e : ↥(pullback a b)),
       a (pullback.fst a b e) = b (pullback.snd a b e) := fun a b e => by
-    simpa only [Scheme.Hom.comp_apply] using
-      congrArg (fun φ : (pullback a b : Scheme.{u}) ⟶ _ => φ e)
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using
+      congrArg (fun φ : (pullback a b : AlgebraicGeometry.Scheme.{u}) ⟶ _ => φ e)
         (pullback.condition (f := a) (g := b))
-  have hfib : ∀ {A B : Scheme.{u}} (a : A ⟶ B) (b : B) (x : a.fiber b), a (a.fiberι b x) = b :=
+  have hfib : ∀ {A B : AlgebraicGeometry.Scheme.{u}} (a : A ⟶ B) (b : B) (x : a.fiber b), a (a.fiberι b x) = b :=
     fun a b x => by
       have h : a.fiberι b x ∈ Set.range (a.fiberι b) := ⟨x, rfl⟩
       rw [a.range_fiberι] at h
       simpa using h
   have hV₀mem : ∀ w : ↥(pullback f g), (pullback.fst f g ≫ f) w ∈ (V₀ : Set Y) ↔
       g (pullback.snd f g w) ∈ (V₀ : Set Y) := fun w => by
-    rw [Scheme.Hom.comp_apply, hcond]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hcond]
   have hBcompat : ∀ r : ↥(pullback (pullback.fst f g) (pullback.fst f g)),
       pullback.fst (pullback.fst f g) (pullback.fst f g) r ∈
           (sectionedPullback f g σ hσ).locus ∩ (pullback.fst f g ≫ f) ⁻¹' (V₀ : Set Y) ↔
@@ -116,7 +118,7 @@ theorem exists_isCompact_opens_geometricallyConnected_fibers
     intro r
     have heq : (pullback.fst f g ≫ f) (pullback.fst (pullback.fst f g) (pullback.fst f g) r) =
         (pullback.fst f g ≫ f) (pullback.snd (pullback.fst f g) (pullback.fst f g) r) := by
-      simpa only [Scheme.Hom.comp_apply] using
+      simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using
         congrArg f (hcond (pullback.fst f g) (pullback.fst f g) r)
     simp only [Set.mem_inter_iff, Set.mem_preimage]
     rw [← heq]
@@ -125,7 +127,7 @@ theorem exists_isCompact_opens_geometricallyConnected_fibers
     · exact iff_of_false (fun h => hv (hV₀V h.2)) (fun h => hv (hV₀V h.2))
   have : IsFiniteLocallyFree (pullback.fst f g) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := (@IsFiniteLocallyFree : MorphismProperty Scheme.{u}))
+      (P := (@IsFiniteLocallyFree : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       (IsPullback.of_hasPullback f g).flip hflf
   obtain ⟨hUopen, hUcompact, hpre⟩ :=
     compact_open_image_of_pullback_compatible_open (pullback.fst f g)
@@ -137,27 +139,27 @@ theorem exists_isCompact_opens_geometricallyConnected_fibers
   have hgc : ∀ U : X.Opens, pullback.fst f g ⁻¹' U =
       (sectionedPullback f g σ hσ).locus ∩ (pullback.fst f g ≫ f) ⁻¹' (V₀ : Set Y) →
       ∀ z : Z, g z ∈ (V₀ : Set Y) →
-        GeometricallyConnected ((U.ι ≫ f).fiberToSpecResidueField (g z)) := by
+        AlgebraicGeometry.GeometricallyConnected ((U.ι ≫ f).fiberToSpecResidueField (g z)) := by
     intro U hU z hz
     have hq : ∀ w : ↥(pullback f g), pullback.snd f g w = z →
         (pullback.fst f g ≫ f) w ∈ (V₀ : Set Y) :=
       fun w hw => (hV₀mem w).2 (by rwa [hw])
     have hO : (pullback.snd f g).fiberι z ⁻¹'
-          ((pullback.fst f g ⁻¹ᵁ U : (pullback f g : Scheme.{u}).Opens) : Set ↥(pullback f g)) =
+          ((pullback.fst f g ⁻¹ᵁ U : (pullback f g : AlgebraicGeometry.Scheme.{u}).Opens) : Set ↥(pullback f g)) =
         (pullback.snd f g).fiberι z ⁻¹' (sectionedPullback f g σ hσ).locus := by
       ext w
       change _ ∈ pullback.fst f g ⁻¹' (U : Set X) ↔ _
       rw [hU]
       exact and_iff_left (hq _ (hfib _ z w))
     have hs : (sectionedPullback f g σ hσ).s z ∈
-        ((pullback.fst f g ⁻¹ᵁ U : (pullback f g : Scheme.{u}).Opens) : Set ↥(pullback f g)) := by
+        ((pullback.fst f g ⁻¹ᵁ U : (pullback f g : AlgebraicGeometry.Scheme.{u}).Opens) : Set ↥(pullback f g)) := by
       change _ ∈ pullback.fst f g ⁻¹' (U : Set X)
       rw [hU]
       refine ⟨((sectionedPullback f g σ hσ).mem_locus _).mpr
         ⟨z, (sectionedPullback f g σ hσ).sectionPoint _,
           (sectionedPullback f g σ hσ).sectionPoint_mem_fiberComponent _,
           (sectionedPullback f g σ hσ).fiberι_sectionPoint _⟩, hq _ ?_⟩
-      rw [← Scheme.Hom.comp_apply,
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply,
         show (sectionedPullback f g σ hσ).s ≫ pullback.snd f g = 𝟙 Z from
           pullback.lift_snd _ _ _]
       rfl
@@ -167,10 +169,10 @@ theorem exists_isCompact_opens_geometricallyConnected_fibers
       rw [U.range_ι]
       exact w.property
     have hlocal : IsPullback
-        (IsOpenImmersion.lift U.ι ((pullback.fst f g ⁻¹ᵁ U).ι ≫ pullback.fst f g) hrange)
+        (AlgebraicGeometry.IsOpenImmersion.lift U.ι ((pullback.fst f g ⁻¹ᵁ U).ι ≫ pullback.fst f g) hrange)
         (pullback.fst f g ⁻¹ᵁ U).ι U.ι (pullback.fst f g) :=
-      IsOpenImmersion.isPullback _ _ U.ι _ (IsOpenImmersion.lift_fac _ _ _).symm
-        (by simp only [Scheme.Opens.opensRange_ι])
+      AlgebraicGeometry.IsOpenImmersion.isPullback _ _ U.ι _ (AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _).symm
+        (by simp only [AlgebraicGeometry.Scheme.Opens.opensRange_ι])
     exact geometricallyConnected_of_pullback_fiber
       (hlocal.flip.paste_horiz (IsPullback.of_hasPullback f g).flip).flip z
       (sectioned_open_fiber_geometricallyConnected (sectionedPullback f g σ hσ) _ z hO hs)
@@ -182,12 +184,12 @@ theorem exists_isCompact_opens_geometricallyConnected_fibers
     refine iff_true_intro ?_
     obtain ⟨z⟩ := hZy
     have hx := hfib f y x
-    obtain ⟨e, he₀, -⟩ := Scheme.Pullback.exists_preimage_pullback
+    obtain ⟨e, he₀, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback
       (f.fiberι y x) (g.fiberι y z) (hx.trans (hfib g y z).symm)
     refine ⟨e, ⟨mem_sectionedPullback_locus_of_fiber f g σ hσ y hconnected e
-      (by simpa [Scheme.Hom.comp_apply, he₀] using hx), ?_⟩, he₀⟩
+      (by simpa [AlgebraicGeometry.Scheme.Hom.comp_apply, he₀] using hx), ?_⟩, he₀⟩
     change (pullback.fst f g ≫ f) e ∈ (V₀ : Set Y)
-    simpa [Scheme.Hom.comp_apply, he₀, hx] using hyV₀
+    simpa [AlgebraicGeometry.Scheme.Hom.comp_apply, he₀, hx] using hyV₀
   · rintro y' ⟨v⟩
     have hu : U.ι ((U.ι ≫ f).fiberι y' v) ∈ (U : Set X) := by
       rw [← U.range_ι]
@@ -211,3 +213,4 @@ theorem statement057I (h055P : Statement055P.{u}) (h055R : Statement055R.{u}) :
 end AlgebraicGeometry.ConnectedComponentSection
 
 end
+end Stacks

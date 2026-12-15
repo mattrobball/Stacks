@@ -89,7 +89,7 @@ theorem etale_zpow_id_one : Etale ((𝟙 A : A ⟶ A) ^ (1 : ℤ)).left := by
 isomorphism. -/
 theorem etale_zpow_id_neg_one : Etale ((𝟙 A : A ⟶ A) ^ (-1 : ℤ)).left := by
   have : IsIso ((𝟙 A : A ⟶ A) ^ (-1 : ℤ)).left := by
-    rw [GrpObj.zpow_id_neg_one]
+    rw [CategoryTheory.GrpObj.zpow_id_neg_one]
     exact ((Over.forget (Spec (.of k))).mapIso (asIso (ι : A ⟶ A))).isIso_hom
   infer_instance
 

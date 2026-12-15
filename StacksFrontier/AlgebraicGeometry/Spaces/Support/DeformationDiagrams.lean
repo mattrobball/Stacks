@@ -47,18 +47,20 @@ chooses an isomorphism to a particular fibre-product object. The scheme-level co
 `Stacks.Thickenings.FlatDeformationDiagram`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A cartesian morphism of thickenings of algebraic spaces over `S` whose two component maps
 are locally of finite type. -/
 structure CartesianLocallyFiniteTypeMorphismOfThickenings
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) where
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) where
   /-- The ambient source algebraic space `X'`. -/
   X' : AlgebraicSpaces B S hS
   /-- The ambient target algebraic space `Y'`. -/
@@ -82,7 +84,7 @@ structure CartesianLocallyFiniteTypeMorphismOfThickenings
 
 namespace CartesianLocallyFiniteTypeMorphismOfThickenings
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The map between the smaller algebraic spaces. -/
 abbrev f (T : CartesianLocallyFiniteTypeMorphismOfThickenings B S hS) :
@@ -98,7 +100,7 @@ end CartesianLocallyFiniteTypeMorphismOfThickenings
 over a thickening of bases, with cartesian special fibres, a locally finite type ambient
 target, and a flat, locally finitely presented ambient source. -/
 structure FlatDeformationDiagram
-    (T : BigFppfSite.{u}) (S : Scheme.{u}) (hS : T.Contains S) where
+    (T : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : T.Contains S) where
   /-- The source of the morphism under study. -/
   X : AlgebraicSpaces T S hS
   /-- The ambient source. -/
@@ -155,3 +157,4 @@ structure FlatDeformationDiagram
 end AlgebraicGeometry.Space
 
 end
+end Stacks

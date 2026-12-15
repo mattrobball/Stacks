@@ -30,9 +30,10 @@ construction:
 * [Stacks Project, Tag 08JY](https://stacks.math.columbia.edu/tag/08JY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.PullbackData
 
@@ -147,3 +148,4 @@ theorem relHomBimap_app (hP : P.IsCoherent) (κ : ConeTo π a₀) {M M' N N' : D
 end CategoryTheory.PullbackData
 
 end
+end Stacks

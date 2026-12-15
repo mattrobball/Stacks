@@ -59,11 +59,12 @@ has to be interposed here.
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
 universe w v u r
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 variable {R : Type r} [CommRing R] {E C : DGCategory.{v, u} R}
 
@@ -141,3 +142,4 @@ instance (F : DGFunctor E C) : (restrictOnK.{w} F).IsTriangulated :=
   isTriangulated_restrictOnK.{w} F
 
 end DGCategory
+end Stacks

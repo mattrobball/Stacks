@@ -135,7 +135,7 @@ private lemma isZero_sectionsDerivedPlus_of_isFlasque
       (HomotopyCategory.Plus.quasiIso (SheafOfModules
         (structureSheafRing X))) :=
     Functor.hasRightDerivedFunctor_of_hasPointwiseRightDerivedFunctor Eplus _
-  have hE : E.rightAcyclic F :=
+  have hE : (CategoryTheory.Functor.rightAcyclic E F) :=
     rightAcyclic_evaluation_of_isFlasque (F := F) (U := U)
       (R := structureSheafRing X) (by infer_instance)
   have : IsIso G.rightDerivedFunctorPlusUnith := forget_rightDerivedFunctorPlusUnit_isIso
@@ -150,7 +150,7 @@ private lemma isZero_sectionsDerivedPlus_of_isFlasque
     (E.rightDerivedFunctorPlus ⋙ G.rightDerivedFunctorPlus) β
   have ht : S.rightDerivedFunctorPlusUnith ≫ Functor.whiskerLeft DerivedCategory.Plus.Qh t = β :=
     Functor.rightDerived_fac _ _ _ _ _
-  have : IsIso t := (Functor.isIso_iff_rightAcyclic_obj_injective E G t ht).2 fun I _ =>
+  have : IsIso t := (CategoryTheory.Functor.isIso_iff_rightAcyclic_obj_injective E G t ht).2 fun I _ =>
     NatIso.isIso_app_of_isIso G.rightDerivedFunctorPlusUnith _
   have hβ : IsIso (β.app K) := by
     dsimp [β]
@@ -171,7 +171,7 @@ private lemma isZero_sectionsDerivedPlus_of_isFlasque
   have hsource : IsZero ((DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} i).obj
       ((S.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).obj K)) :=
     IsZero.of_iso hsingle ((DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} i).mapIso
-      ((Functor.mapSingleFunctorCompQhIso S).app F))
+      ((CategoryTheory.Functor.mapSingleFunctorCompQhIso S).app F))
   exact IsZero.of_iso hsource
     (asIso ((DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} i).map
       (S.rightDerivedFunctorPlusUnith.app K))).symm
@@ -222,7 +222,7 @@ public lemma isZero_rightDerivedPlus_modulePushforward_of_isFlasque
     (F : SheafOfModules.{u} (structureSheafRing X))
     [TopCat.Sheaf.IsFlasque ((SheafOfModules.toSheaf _).obj F)]
     (p : ℤ) (hp : 0 < p) :
-    IsZero (((RingedSpaceModuleAdjunction.modulePushforward f).rightDerivedPlus p).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (RingedSpaceModuleAdjunction.modulePushforward f) p)).obj F) := by
   let K := DerivedCategory.Plus.Qh.obj ((HomotopyCategory.Plus.singleFunctor
     (SheafOfModules.{u} (structureSheafRing X)) 0).obj F)
   have hQh : IsZero (((RingedSpaceModuleAdjunction.modulePushforward f).rightDerivedFunctorPlus ⋙
@@ -235,10 +235,10 @@ public lemma isZero_rightDerivedPlus_modulePushforward_of_isFlasque
   have eTarget :
       (((RingedSpaceModuleAdjunction.modulePushforward f).rightDerivedFunctorPlus ⋙
         DerivedCategory.Plus.homologyFunctor _ p).obj K) ≅
-      (((RingedSpaceModuleAdjunction.modulePushforward f).rightDerivedPlus p).obj F) :=
+      (((CategoryTheory.Functor.rightDerivedPlus (RingedSpaceModuleAdjunction.modulePushforward f) p)).obj F) :=
     ((RingedSpaceModuleAdjunction.modulePushforward f).rightDerivedFunctorPlus ⋙
       DerivedCategory.Plus.homologyFunctor _ p).mapIso
-        ((Functor.mapSingleFunctorCompQhIso
+        ((CategoryTheory.Functor.mapSingleFunctorCompQhIso
           (𝟭 (SheafOfModules.{u} (structureSheafRing X)))).app F)
   exact IsZero.of_iso hQh eTarget.symm
 

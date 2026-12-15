@@ -170,7 +170,7 @@ theorem coheight_eq_one_of_mem_minimalPrimes_idealStalk (C : ChowSituation.{u})
     (hT' : IsNowhereDense T) (Z : X.IdealSheafData) (z : Z.subscheme)
     (hξT : Z.subschemeι z ∈ T)
     (hξ : relativeDimension C.dimensionFunction f (Z.subschemeι z) = k)
-    (hq : IdealSheafData.stalk Z (Z.subschemeι z) ∈
+    (hq : AlgebraicGeometry.IdealSheafData.stalk Z (Z.subschemeι z) ∈
       minimalPrimes (X.presheaf.stalk (Z.subschemeι z))) :
     Order.coheight z = 1 :=
   coheight_eq_one_of_ringKrullDim_stalk

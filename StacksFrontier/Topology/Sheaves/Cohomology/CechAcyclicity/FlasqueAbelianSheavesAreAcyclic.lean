@@ -85,7 +85,7 @@ theorem rightAcyclic_abSections_of_isFlasque (U : Opens X)
         (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}))]
     (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})
     (hF : TopCat.Sheaf.IsFlasque (X := TopCat.of X) F) :
-    (abSections U).rightAcyclic F := by
+    (CategoryTheory.Functor.rightAcyclic (abSections U) F) := by
   let I : ObjectProperty (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :=
     fun G => TopCat.Sheaf.IsFlasque (X := TopCat.of X) G
   have hI₁ : ∀ G : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u},
@@ -107,7 +107,7 @@ theorem rightAcyclic_abSections_of_isFlasque (U : Opens X)
       (abSections (X := X) U)).mp inferInstance S hS
     refine { exact := hMap.1, mono_f := hMap.2, epi_g := ?_ }
     exact TopCat.Sheaf.IsFlasque.epi_of_shortExact (U := U) hS'
-  exact Functor.le_rightAcyclic (abSections U) I hI₁ hI₂ F hF
+  exact CategoryTheory.Functor.le_rightAcyclic (abSections U) I hI₁ hI₂ F hF
 
 /-- **The higher right derived sections of a flasque abelian sheaf vanish**, over every open:
 a flasque sheaf is right acyclic for sections, and for a left exact functor right acyclicity is

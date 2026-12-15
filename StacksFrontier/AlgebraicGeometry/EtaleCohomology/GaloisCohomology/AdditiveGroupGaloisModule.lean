@@ -70,13 +70,15 @@ cochains (`Stacks.GaloisCohomology.exists_dZero_eq_additive` and
   additive chain this identification is the second link of.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] GeometricPoint.residueFieldAlgebra
 
@@ -86,8 +88,8 @@ attribute [local instance]
 
 section Comparison
 
-variable (B : BigEtaleSite.{u}) (K : Type u) [Field K] (hK : B.Contains (Spec (.of K)))
-  (sbar : GeometricPoint (Spec (.of K)))
+variable (B : BigEtaleSite.{u}) (K : Type u) [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+  (sbar : GeometricPoint (AlgebraicGeometry.Spec (.of K)))
 
 /-! ### The discrete Galois module of the separable closure under addition -/
 
@@ -98,25 +100,25 @@ group `AlgebraicGeometry.sepClosureAdd` in which the stalk of `𝐆_a` is comput
 abbrev sepClosureAddGModule :
     ContinuousGModule.{u, u + 1} (GeometricPoint.absoluteGaloisGroup sbar) :=
   Stacks.GaloisCohomology.addContinuousGModuleLift.{u, u + 1}
-    ((Spec (CommRingCat.of K)).residueField (sbar.hom default))
+    ((AlgebraicGeometry.Spec (CommRingCat.of K)).residueField (sbar.hom default))
     ↥(GeometricPoint.separableClosure sbar)
 
 /-- The same module in the abelian-group encoding of discrete Galois modules, which is the
 encoding the stalk equivalence of Tag 04JQ produces. -/
 abbrev sepClosureAddGAddCommGrp :
-    ContinuousGAddCommGrp.{u, u + 1} (GeometricPoint.absoluteGaloisGroup sbar) :=
-  (continuousGModuleEquivContinuousGAddCommGrp.{u, u + 1}
+    CategoryTheory.ContinuousGAddCommGrp.{u, u + 1} (GeometricPoint.absoluteGaloisGroup sbar) :=
+  (CategoryTheory.continuousGModuleEquivContinuousGAddCommGrp.{u, u + 1}
     (GeometricPoint.absoluteGaloisGroup sbar)).functor.obj (sepClosureAddGModule K sbar)
 
 /-! ### Germ evaluation on the abelian stalk -/
 
 /-- The comparison of the stalk of `𝐆_a` with the separable closure, on the germ of a section, is
 germ evaluation. -/
-theorem additiveStalkToSepClosure_abelianEtaleStalkGerm (U : SmallEtale B (Spec (.of K)) hK)
-    (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U)
+theorem additiveStalkToSepClosure_abelianEtaleStalkGerm (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+    (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U)
     (t : ((additiveSheafRestriction B K hK).obj.obj (op U) : _)) :
     ConcreteCategory.hom (additiveStalkToSepClosure B K hK sbar)
-        (abelianEtaleStalkGerm.{u, u + 1} B (Spec (.of K)) hK sbar
+        (abelianEtaleStalkGerm.{u, u + 1} B (AlgebraicGeometry.Spec (.of K)) hK sbar
           (additiveSheafRestriction B K hK) ⟨p⟩ t) =
       ConcreteCategory.hom (additiveSectionEval B K hK sbar U p) t :=
   ConcreteCategory.congr_hom
@@ -137,8 +139,8 @@ abbrev additiveGaloisModuleIsoSepClosure :
 on the germ of a section.**  The action of Tag 04JQ moves the germ to the germ at the translated
 lift, where germ evaluation is germ evaluation followed by the automorphism. -/
 theorem additiveStalkToSepClosure_rho_abelianEtaleStalkGerm
-    (σ : GeometricPoint.absoluteGaloisGroup sbar) (U : SmallEtale B (Spec (.of K)) hK)
-    (p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U)
+    (σ : GeometricPoint.absoluteGaloisGroup sbar) (U : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+    (p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj U)
     (t : ((additiveSheafRestriction B K hK).obj.obj (op U) : _)) :
     ConcreteCategory.hom (additiveStalkToSepClosure B K hK sbar)
         (etaleGaloisModuleAddEquivStalk.{u, u + 1} B K hK sbar
@@ -147,11 +149,11 @@ theorem additiveStalkToSepClosure_rho_abelianEtaleStalkGerm
               (additiveSheafRestriction B K hK)).obj.obj.ρ σ).asHom
             ((etaleGaloisModuleAddEquivStalk.{u, u + 1} B K hK sbar
                 (additiveSheafRestriction B K hK)).symm
-              (abelianEtaleStalkGerm.{u, u + 1} B (Spec (.of K)) hK sbar
+              (abelianEtaleStalkGerm.{u, u + 1} B (AlgebraicGeometry.Spec (.of K)) hK sbar
                 (additiveSheafRestriction B K hK) ⟨p⟩ t)))) =
       ConcreteCategory.hom (sepClosureAddSmul K sbar σ)
         (ConcreteCategory.hom (additiveStalkToSepClosure B K hK sbar)
-          (abelianEtaleStalkGerm.{u, u + 1} B (Spec (.of K)) hK sbar
+          (abelianEtaleStalkGerm.{u, u + 1} B (AlgebraicGeometry.Spec (.of K)) hK sbar
             (additiveSheafRestriction B K hK) ⟨p⟩ t)) := by
   rw [etaleGaloisModuleAddEquivStalk_rho_abelianEtaleStalkGerm.{u, u + 1} B K hK sbar
       (additiveSheafRestriction B K hK) σ ⟨p⟩ t,
@@ -165,7 +167,7 @@ equivariant**, written on an arbitrary element of the abelian stalk.  Every such
 germ of a section, so this is the germwise statement. -/
 theorem additiveStalkToSepClosure_rho_symm
     (σ : GeometricPoint.absoluteGaloisGroup sbar)
-    (y : ((abelianEtaleStalkFunctor.{u, u + 1} B (Spec (.of K)) hK sbar).obj
+    (y : ((abelianEtaleStalkFunctor.{u, u + 1} B (AlgebraicGeometry.Spec (.of K)) hK sbar).obj
       (additiveSheafRestriction B K hK) : _)) :
     ConcreteCategory.hom (additiveStalkToSepClosure B K hK sbar)
         (etaleGaloisModuleAddEquivStalk.{u, u + 1} B K hK sbar
@@ -239,10 +241,10 @@ to be evaluated at `𝐆_a`. -/
 def additiveContinuousGModuleIso :
     (etaleContinuousGModuleEquivalence.{u, u + 1} B K hK sbar).functor.obj
         (additiveSheafRestriction B K hK) ≅ sepClosureAddGModule K sbar :=
-  (continuousGModuleEquivContinuousGAddCommGrp.{u, u + 1}
+  (CategoryTheory.continuousGModuleEquivContinuousGAddCommGrp.{u, u + 1}
         (GeometricPoint.absoluteGaloisGroup sbar)).inverse.mapIso
       (additiveGaloisModuleIso B K hK sbar) ≪≫
-    ((continuousGModuleEquivContinuousGAddCommGrp.{u, u + 1}
+    ((CategoryTheory.continuousGModuleEquivContinuousGAddCommGrp.{u, u + 1}
       (GeometricPoint.absoluteGaloisGroup sbar)).unitIso.app
         (sepClosureAddGModule K sbar)).symm
 
@@ -268,11 +270,11 @@ isomorphism of discrete Galois modules. Nothing is assumed of the field and noth
 NOT proved here: parts (1) and (2) of the tag, which are separate registrations"]
 def additiveSheafHAddEquivContinuousGroupCohomology (q : ℕ) :
     Sheaf.H.{u + 1, u + 1}
-        (Stacks.ArtinSchreier.additiveSheaf.{u, u + 1} (Spec (.of K))) q ≃+
+        (Stacks.ArtinSchreier.additiveSheaf.{u, u + 1} (AlgebraicGeometry.Spec (.of K))) q ≃+
       continuousGroupCohomology.{u, u + 1} (GeometricPoint.absoluteGaloisGroup sbar) q
         (sepClosureAddGModule K sbar) :=
   (smallEtaleSheafCohomologyAddEquivContinuousGroupCohomology B K hK sbar
-      (Stacks.ArtinSchreier.additiveSheaf.{u, u + 1} (Spec (.of K))) q).trans
+      (Stacks.ArtinSchreier.additiveSheaf.{u, u + 1} (AlgebraicGeometry.Spec (.of K))) q).trans
     (((continuousGroupCohomologyFunctor.{u, u + 1}
       (GeometricPoint.absoluteGaloisGroup sbar) q).mapIso
         (additiveContinuousGModuleIso B K hK sbar)).addCommGroupIsoToAddEquiv)
@@ -282,11 +284,11 @@ include B hK in
 separable closure under addition. -/
 theorem subsingleton_additiveSheafH_iff_isZero (q : ℕ) :
     Subsingleton (Sheaf.H.{u + 1, u + 1}
-        (Stacks.ArtinSchreier.additiveSheaf.{u, u + 1} (Spec (.of K))) q) ↔
+        (Stacks.ArtinSchreier.additiveSheaf.{u, u + 1} (AlgebraicGeometry.Spec (.of K))) q) ↔
       IsZero (continuousGroupCohomology.{u, u + 1}
         (GeometricPoint.absoluteGaloisGroup sbar) q (sepClosureAddGModule K sbar)) := by
   rw [subsingleton_smallEtaleSheafH_iff_isZero_continuousGroupCohomology B K hK sbar
-    (Stacks.ArtinSchreier.additiveSheaf.{u, u + 1} (Spec (.of K))) q]
+    (Stacks.ArtinSchreier.additiveSheaf.{u, u + 1} (AlgebraicGeometry.Spec (.of K))) q]
   exact Iso.isZero_iff ((continuousGroupCohomologyFunctor.{u, u + 1}
       (GeometricPoint.absoluteGaloisGroup sbar) q).mapIso
         (additiveContinuousGModuleIso B K hK sbar))
@@ -296,3 +298,4 @@ end Comparison
 end AlgebraicGeometry
 
 end
+end Stacks

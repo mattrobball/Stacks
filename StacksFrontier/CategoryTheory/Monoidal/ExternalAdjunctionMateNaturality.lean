@@ -68,11 +68,13 @@ which is a condition on `R` and not a theorem -- together with
 * [Stacks Project, Tag 08QB](https://stacks.math.columbia.edu/tag/08QB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
+open _root_.CategoryTheory MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 universe v₁ v₂ v vE u₁ u₂ u uE
 
@@ -98,7 +100,7 @@ lemma eq_externalMate_of_unit_comp_map (M₁ : A₁) (M₂ : A₂)
         μ R (L₁.obj M₁) (L₂.obj M₂)) :
     t = externalMate adj adj₁ adj₂ S₁ S₂ α₁ α₂ M₁ M₂ := by
   apply (adj.homEquiv _ _).injective
-  rw [homEquiv_unit, homEquiv_unit, ht, unit_comp_map_externalMate]
+  rw [Adjunction.homEquiv_unit, Adjunction.homEquiv_unit, ht, unit_comp_map_externalMate]
 
 /-- **The two-variable mate is invertible as soon as some isomorphism has its defining
 property.**  By `CategoryTheory.Adjunction.eq_externalMate_of_unit_comp_map` such an isomorphism
@@ -165,7 +167,7 @@ lemma externalMate_naturality {M₁ M₁' : A₁} {M₂ M₂' : A₂} (f₁ : M�
   have h₁ := map_comp_unit_comp_app_naturality adj₁ S₁ α₁ f₁
   have h₂ := map_comp_unit_comp_app_naturality adj₂ S₂ α₂ f₂
   apply (adj.homEquiv _ _).injective
-  simp only [homEquiv_unit, Functor.map_comp, ← Category.assoc, unit_naturality]
+  simp only [Adjunction.homEquiv_unit, Functor.map_comp, ← Category.assoc, Adjunction.unit_naturality]
   simp only [Category.assoc, unit_comp_map_externalMate]
   rw [← μ_natural]
   simp only [← Category.assoc, tensorHom_comp_tensorHom]
@@ -459,3 +461,4 @@ end CommShiftSnd
 end CategoryTheory.Adjunction
 
 end
+end Stacks

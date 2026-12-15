@@ -43,14 +43,15 @@ applies to the same objects, and no witness has to be identified with another.
 * [Stacks Project, Tag 09LK](https://stacks.math.columbia.edu/tag/09LK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DGCategory
 
 universe v₂ u₂ v₁ u₁ v r
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.ObjectProperty
 
 variable {R : Type r} [CommRing R] (C : DGCategory.{v, v} R) {ι : Type v} (G : ι → C.Obj)
   {S : Type u₁} [Category.{v₁} S] [HasZeroObject S] [HasShift S ℤ] [Preadditive S]
@@ -94,9 +95,10 @@ theorem exists_derivedHomReflector_data
   obtain ⟨L, cs, tri, η, h₁, h₂, h₃⟩ :=
     RightModule.exists_isTriangulated_reflector_yonedaObjK_of_dgCategory C G
   exact ⟨L, cs, tri, η, h₁, h₃, fun X hX =>
-    isZero_of_bijective_precomp_unit _ (h₁ (Φ.obj X)) (h₂ _ (h₁ (Φ.obj X)) (Φ.obj X)).1
+    CategoryTheory.ObjectProperty.isZero_of_bijective_precomp_unit _ (h₁ (Φ.obj X)) (h₂ _ (h₁ (Φ.obj X)) (Φ.obj X)).1
       (hZ X hX)⟩
 
 end DGCategory
 
 end
+end Stacks

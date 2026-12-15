@@ -118,15 +118,15 @@ This is the tag's conclusion verbatim. Finiteness over `Γ(Spec A, ⊤)` is
 `Scheme.ΓSpecIso` by `moduleFinite_compHom_of_surjective`. Properness, coherence of `F` and
 Noetherianness of `A` are all unused. -/
 theorem moduleFinite_cohomology_ringBase_of_isCoherent (F : X.Modules) [F.IsQuasicoherent]
-    (n : ℕ) (h : (((Scheme.Modules.pushforward f).rightDerived n).obj F).IsCoherent) :
+    (n : ℕ) (h : (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward f).rightDerived n).obj F))) :
     Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
-        (((moduleGlobalSections X).rightDerived n).obj F)) := by
+        (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived n).obj F)) := by
   have := moduleFinite_cohomology_of_isCoherent f F n h
   exact moduleFinite_compHom_of_surjective (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
     (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of A)).inv).2
     ((ModuleCat.restrictScalars f.appTop.hom).obj
-      (((moduleGlobalSections X).rightDerived n).obj F))
+      (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived n).obj F))
 
 /-- **The converse**, over a Noetherian ring: finiteness of `Hⁿ(X, F)` as an `A`-module makes
 `Rⁿ f_* F` coherent.
@@ -138,12 +138,12 @@ theorem isCoherent_rightDerived_of_moduleFinite_cohomology_ringBase [IsNoetheria
     (F : X.Modules) [F.IsQuasicoherent] (n : ℕ)
     (h : Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
-        (((moduleGlobalSections X).rightDerived n).obj F))) :
-    (((Scheme.Modules.pushforward f).rightDerived n).obj F).IsCoherent :=
+        (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived n).obj F))) :
+    (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward f).rightDerived n).obj F)) :=
   isCoherent_of_moduleFinite_cohomology f F n
     (moduleFinite_of_compHom (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
       ((ModuleCat.restrictScalars f.appTop.hom).obj
-        (((moduleGlobalSections X).rightDerived n).obj F)) h)
+        (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived n).obj F)) h)
 
 /-- **[Stacks, Tag 02O6] over a ring base is the affine case of [Stacks, Tag 02O5].** Over a
 Noetherian ring `A`, `Hⁿ(X, F)` is a finite `A`-module exactly when `Rⁿ f_* F` is coherent.
@@ -157,8 +157,8 @@ theorem moduleFinite_cohomology_ringBase_iff_isCoherent [IsNoetherianRing A] (F 
     [F.IsQuasicoherent] (n : ℕ) :
     Module.Finite A
         ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
-          (((moduleGlobalSections X).rightDerived n).obj F)) ↔
-      (((Scheme.Modules.pushforward f).rightDerived n).obj F).IsCoherent :=
+          (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived n).obj F)) ↔
+      (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward f).rightDerived n).obj F)) :=
   ⟨isCoherent_rightDerived_of_moduleFinite_cohomology_ringBase A f F n,
     moduleFinite_cohomology_ringBase_of_isCoherent A f F n⟩
 
@@ -171,7 +171,7 @@ theorem moduleFinite_cohomology_ringBase_of_isFiniteType [IsNoetherianRing A]
     (h : (((Scheme.Modules.pushforward f).rightDerived n).obj F).IsFiniteType) :
     Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
-        (((moduleGlobalSections X).rightDerived n).obj F)) :=
+        (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived n).obj F)) :=
   moduleFinite_cohomology_ringBase_of_isCoherent A f F n
     (isCoherent_rightDerived_of_isFiniteType f F n h)
 
@@ -180,10 +180,10 @@ morphism is proper, so this is the tag's conclusion under the strictly stronger 
 `IsFinite f`; the coherence input is [Stacks, Tag 01Y6]. -/
 theorem moduleFinite_cohomology_ringBase_of_isFinite (A : Type u) [CommRing A]
     [IsNoetherianRing A] {X : Scheme.{u}} (g : X ⟶ Spec (.of A))
-    [AlgebraicGeometry.IsFinite g] (F : X.Modules) [F.IsCoherent] (n : ℕ) :
+    [AlgebraicGeometry.IsFinite g] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (n : ℕ) :
     Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ g.appTop).hom).obj
-        (((moduleGlobalSections X).rightDerived n).obj F)) := by
+        (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived n).obj F)) := by
   have := (isQuasicoherent_isFiniteType_of_isCoherent F).1
   exact moduleFinite_cohomology_ringBase_of_isCoherent A g F n
     (isCoherent_rightDerived_of_isFinite g F n)
@@ -196,22 +196,22 @@ private theorem moduleFinitePlus_of_moduleFinite {Y : Scheme.{u}} (g : Y ⟶ Spe
     (F : Y.Modules) (n : ℕ)
     (h : Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ g.appTop).hom).obj
-        (((moduleGlobalSections Y).rightDerived n).obj F))) :
+        (((Cohomology.AffineBase.moduleGlobalSections Y).rightDerived n).obj F))) :
     Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ g.appTop).hom).obj
-        (((moduleGlobalSections Y).rightDerivedPlus (n : ℤ)).obj F)) :=
+        (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections Y) (n : ℤ))).obj F)) :=
   Module.Finite.equiv
     ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ g.appTop).hom).mapIso
-      ((Stacks.DerivedIndexing.rightDerivedIso (moduleGlobalSections Y) n).app F)).toLinearEquiv
+      ((Stacks.DerivedIndexing.rightDerivedIso (Cohomology.AffineBase.moduleGlobalSections Y) n).app F)).toLinearEquiv
 
 /-- `moduleFinite_cohomology_ringBase_of_isCoherent` in the `Functor.rightDerivedPlus` indexing,
 which is the one the tagged statements and the dévissage development use. The two indexings are
 compared by `Stacks.DerivedIndexing.rightDerivedIso`. -/
 theorem moduleFinitePlus_cohomology_ringBase_of_isCoherent (F : X.Modules) [F.IsQuasicoherent]
-    (n : ℕ) (h : (((Scheme.Modules.pushforward f).rightDerived n).obj F).IsCoherent) :
+    (n : ℕ) (h : (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward f).rightDerived n).obj F))) :
     Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
-        (((moduleGlobalSections X).rightDerivedPlus (n : ℤ)).obj F)) :=
+        (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) (n : ℤ))).obj F)) :=
   moduleFinitePlus_of_moduleFinite A f F n
     (moduleFinite_cohomology_ringBase_of_isCoherent A f F n h)
 
@@ -219,10 +219,10 @@ theorem moduleFinitePlus_cohomology_ringBase_of_isCoherent (F : X.Modules) [F.Is
 indexing**, unconditionally. -/
 theorem moduleFinitePlus_cohomology_ringBase_of_isFinite (A : Type u) [CommRing A]
     [IsNoetherianRing A] {X : Scheme.{u}} (g : X ⟶ Spec (.of A))
-    [AlgebraicGeometry.IsFinite g] (F : X.Modules) [F.IsCoherent] (n : ℕ) :
+    [AlgebraicGeometry.IsFinite g] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (n : ℕ) :
     Module.Finite A
       ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ g.appTop).hom).obj
-        (((moduleGlobalSections X).rightDerivedPlus (n : ℤ)).obj F)) :=
+        (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) (n : ℤ))).obj F)) :=
   moduleFinitePlus_of_moduleFinite A g F n
     (moduleFinite_cohomology_ringBase_of_isFinite A g F n)
 
@@ -247,11 +247,11 @@ theorem forall_moduleFinite_cohomology_ringBase_iff_forall_isCoherent_rightDeriv
           ∀ F : X.Modules, F.IsQuasicoherent → ∀ n : ℕ,
             Module.Finite A
               ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
-                (((moduleGlobalSections X).rightDerived n).obj F))) ↔
+                (((Cohomology.AffineBase.moduleGlobalSections X).rightDerived n).obj F))) ↔
       (∀ (A : Type u) [CommRing A], IsNoetherianRing A →
         ∀ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)), AlgebraicGeometry.IsProper f →
           ∀ F : X.Modules, F.IsQuasicoherent → ∀ n : ℕ,
-            (((Scheme.Modules.pushforward f).rightDerived n).obj F).IsCoherent) := by
+            (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward f).rightDerived n).obj F))) := by
   constructor
   · intro h A _ hA X f hf F hF n
     exact isCoherent_rightDerived_of_moduleFinite_cohomology_ringBase A f F n

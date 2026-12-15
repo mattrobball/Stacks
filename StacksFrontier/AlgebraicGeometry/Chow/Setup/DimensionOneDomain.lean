@@ -45,18 +45,18 @@ namespace AlgebraicGeometry
 /-! ### Cohen--Macaulayness in dimension at most one -/
 
 /-- A Noetherian local domain of Krull dimension at most one is Cohen--Macaulay. -/
-theorem isCohenMacaulayLocalRing_of_ringKrullDim_le_one {R : Type u} [CommRing R] [IsDomain R]
+theorem _root_.Stacks.AlgebraicGeometry.isCohenMacaulayLocalRing_of_ringKrullDim_le_one {R : Type u} [CommRing R] [IsDomain R]
     [IsNoetherianRing R] [IsLocalRing R] (h : ringKrullDim R ≤ 1) :
-    IsCohenMacaulayLocalRing R := by
-  rw [isCohenMacaulayLocalRing_iff_isCohenMacaulayModule_self,
-    isCohenMacaulayModule_iff_supportDim_eq_depth, Module.supportDim_self_eq_ringKrullDim]
+    Stacks.IsCohenMacaulayLocalRing R := by
+  rw [Stacks.isCohenMacaulayLocalRing_iff_isCohenMacaulayModule_self,
+    Stacks.isCohenMacaulayModule_iff_supportDim_eq_depth, Module.supportDim_self_eq_ringKrullDim]
   have hItop : (maximalIdeal R) • (⊤ : Submodule R R) ≠ ⊤ := by
     simpa using (maximalIdeal.isMaximal R).ne_top
-  have hdd : Module.depth R (maximalIdeal R) R = Module.depthSup R (maximalIdeal R) R := by
-    rw [Module.depth, ite_eq_right hItop, Module.depthSup_eq_iSup]
-  have hle : (Module.depthSup R (maximalIdeal R) R : WithBot ℕ∞) ≤ ringKrullDim R := by
+  have hdd : Stacks.Module.depth R (maximalIdeal R) R = Stacks.Module.depthSup R (maximalIdeal R) R := by
+    rw [Stacks.Module.depth, ite_eq_right hItop, Stacks.Module.depthSup_eq_iSup]
+  have hle : (Stacks.Module.depthSup R (maximalIdeal R) R : WithBot ℕ∞) ≤ ringKrullDim R := by
     rw [← hdd, ← Module.supportDim_self_eq_ringKrullDim]
-    exact Module.depth_le_supportDim R (maximalIdeal R) R hItop
+    exact Stacks.Module.depth_le_supportDim R (maximalIdeal R) R hItop
   rcases eq_or_ne (ringKrullDim R) 0 with h0 | h0
   · rw [h0] at hle ⊢
     exact (le_antisymm (by exact_mod_cast hle) (by simp)).symm
@@ -69,23 +69,23 @@ theorem isCohenMacaulayLocalRing_of_ringKrullDim_le_one {R : Type u} [CommRing R
     have hm : maximalIdeal R ≠ ⊥ := fun hbot => by
       simp [← maximalIdeal_height_eq_ringKrullDim, hbot] at hdim
     obtain ⟨a, hamem, hane⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hm
-    have hone : (1 : ℕ∞) ≤ Module.depthSup R (maximalIdeal R) R :=
+    have hone : (1 : ℕ∞) ≤ Stacks.Module.depthSup R (maximalIdeal R) R :=
       le_trans le_add_self
-        (depth_quotSMulTop_succ_le_depth (mul_right_injective₀ hane) hamem)
+        (Stacks.depth_quotSMulTop_succ_le_depth (mul_right_injective₀ hane) hamem)
     rw [hdim] at hle ⊢
     exact (le_antisymm (by exact_mod_cast hle) (by exact_mod_cast hone)).symm
 
 /-- An affine scheme whose ring of global sections is a Noetherian domain of Krull dimension at
 most one is universally catenary. -/
 @[ega "IV 10.7.1" "special case"]
-theorem Scheme.isUniversallyCatenary_of_isAffine_of_ringKrullDim_le_one (S : Scheme.{u})
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isUniversallyCatenary_of_isAffine_of_ringKrullDim_le_one (S : Scheme.{u})
     [IsAffine S] [IsLocallyNoetherian S] (hdom : IsDomain Γ(S, (⊤ : S.Opens)))
     (hnoe : IsNoetherianRing Γ(S, (⊤ : S.Opens)))
     (hdim : ringKrullDim Γ(S, (⊤ : S.Opens)) ≤ 1) :
-    Scheme.IsUniversallyCatenary S := by
+    Stacks.AlgebraicGeometry.Scheme.IsUniversallyCatenary S := by
   let := hdom
   let := hnoe
-  refine (Scheme.isUniversallyCatenary_iff_stalk_isUniversallyCatenary S).mpr fun s => ?_
+  refine (Stacks.AlgebraicGeometry.Scheme.isUniversallyCatenary_iff_stalk_isUniversallyCatenary S).mpr fun s => ?_
   have hU : IsAffineOpen (⊤ : S.Opens) := isAffineOpen_top S
   let : Algebra Γ(S, (⊤ : S.Opens)) (S.presheaf.stalk s) :=
     S.presheaf.algebra_section_stalk (⟨s, trivial⟩ : (⊤ : S.Opens))
@@ -97,8 +97,8 @@ theorem Scheme.isUniversallyCatenary_of_isAffine_of_ringKrullDim_le_one (S : Sch
     IsLocalization.isNoetherianRing p.primeCompl _ hnoe
   let : IsDomain (S.presheaf.stalk s) :=
     IsLocalization.isDomain_of_le_nonZeroDivisors _ (Ideal.primeCompl_le_nonZeroDivisors p)
-  refine Ring.IsUniversallyCatenary.of_isCohenMacaulayLocalRing
-    (isCohenMacaulayLocalRing_of_ringKrullDim_le_one ?_)
+  refine Stacks.Ring.IsUniversallyCatenary.of_isCohenMacaulayLocalRing
+    (Stacks.AlgebraicGeometry.isCohenMacaulayLocalRing_of_ringKrullDim_le_one ?_)
   rw [IsLocalization.AtPrime.ringKrullDim_eq_height p (S.presheaf.stalk s)]
   exact (ringKrullDim_le_iff_height_le 1).mp hdim inferInstance
 
@@ -106,15 +106,15 @@ theorem Scheme.isUniversallyCatenary_of_isAffine_of_ringKrullDim_le_one (S : Sch
 
 /-- The integer-valued function on the prime spectrum of `A` which is zero at the maximal ideals
 and one at every other prime. -/
-noncomputable def domainBaseDimensionFunction (A : Type u) [CommRing A] :
+noncomputable def _root_.Stacks.AlgebraicGeometry.domainBaseDimensionFunction (A : Type u) [CommRing A] :
     PrimeSpectrum A → ℤ := by
   classical exact fun p => if p.asIdeal.IsMaximal then 0 else 1
 
 /-- Along a nontrivial specialization `p ⤳ q` of primes in a ring of Krull dimension at most one,
 `domainBaseDimensionFunction` drops by exactly one. -/
-theorem domainBaseDimensionFunction_step (A : Type u) [CommRing A] [Ring.KrullDimLE 1 A]
+theorem _root_.Stacks.AlgebraicGeometry.domainBaseDimensionFunction_step (A : Type u) [CommRing A] [Ring.KrullDimLE 1 A]
     {p q : PrimeSpectrum A} (hpq : p ⤳ q) (hne : p ≠ q) :
-    domainBaseDimensionFunction A p = domainBaseDimensionFunction A q + 1 := by
+    Stacks.AlgebraicGeometry.domainBaseDimensionFunction A p = Stacks.AlgebraicGeometry.domainBaseDimensionFunction A q + 1 := by
   classical
   have hpqle : p.asIdeal ≤ q.asIdeal := (PrimeSpectrum.le_iff_specializes p q).mpr hpq
   have hp_not_max : ¬ p.asIdeal.IsMaximal := fun hp_max =>
@@ -123,10 +123,10 @@ theorem domainBaseDimensionFunction_step (A : Type u) [CommRing A] [Ring.KrullDi
     (Ring.krullDimLE_one_iff.mp inferInstance q.asIdeal q.isPrime).resolve_left fun h => by
       rw [minimalPrimes_eq_minimals] at h
       exact hne (PrimeSpectrum.ext (h.eq_of_le p.isPrime hpqle))
-  simp [domainBaseDimensionFunction, hp_not_max, hq_max]
+  simp [Stacks.AlgebraicGeometry.domainBaseDimensionFunction, hp_not_max, hq_max]
 
 /-- In a ring of positive Krull dimension the zero ideal is not maximal. -/
-theorem not_isMaximal_bot_of_ringKrullDim_pos (A : Type u) [CommRing A]
+theorem _root_.Stacks.AlgebraicGeometry.not_isMaximal_bot_of_ringKrullDim_pos (A : Type u) [CommRing A]
     (hdim : 0 < ringKrullDim A) : ¬ (⊥ : Ideal A).IsMaximal := by
   intro hbot
   have : Nontrivial A := (subsingleton_or_nontrivial A).resolve_left fun h => by
@@ -151,20 +151,20 @@ theorem exists_chowSituation_spec_of_ringKrullDim_eq_one (A : Type u) [CommRing 
         (hC ▸ C.dimensionFunction) p = 0) ∧
       (hC ▸ C.dimensionFunction) (⊥ : PrimeSpectrum A) = 1 := by
   let : Ring.KrullDimLE 1 A := Ring.krullDimLE_iff.mpr hdim.le
-  obtain ⟨d, hd⟩ : ∃ d : DimensionFunction (PrimeSpectrum A),
-      ∀ p, d p = domainBaseDimensionFunction A p :=
-    (TopologicalSpace.exists_dimensionFunction_iff (domainBaseDimensionFunction A)).2
-      ⟨fun p q hpq hne => by rw [domainBaseDimensionFunction_step A hpq hne]; lia,
-        fun p q hpq => domainBaseDimensionFunction_step A hpq.1 hpq.2.1⟩
+  obtain ⟨d, hd⟩ : ∃ d : TopologicalSpace.DimensionFunction (PrimeSpectrum A),
+      ∀ p, d p = AlgebraicGeometry.domainBaseDimensionFunction A p :=
+    (TopologicalSpace.exists_dimensionFunction_iff (AlgebraicGeometry.domainBaseDimensionFunction A)).2
+      ⟨fun p q hpq hne => by rw [AlgebraicGeometry.domainBaseDimensionFunction_step A hpq hne]; lia,
+        fun p q hpq => AlgebraicGeometry.domainBaseDimensionFunction_step A hpq.1 hpq.2.1⟩
   have e : Γ(Spec (CommRingCat.of A), (⊤ : (Spec (CommRingCat.of A)).Opens)) ≃+* A :=
     (Scheme.ΓSpecIso (CommRingCat.of A)).commRingCatIsoToRingEquiv
-  have hUC : Scheme.IsUniversallyCatenary (Spec (CommRingCat.of A)) :=
-    Scheme.isUniversallyCatenary_of_isAffine_of_ringKrullDim_le_one _
+  have hUC : AlgebraicGeometry.Scheme.IsUniversallyCatenary (Spec (CommRingCat.of A)) :=
+    AlgebraicGeometry.Scheme.isUniversallyCatenary_of_isAffine_of_ringKrullDim_le_one _
       (e.toMulEquiv.isDomain A) (isNoetherianRing_of_ringEquiv A e.symm)
       (by rw [ringKrullDim_eq_of_ringEquiv e, hdim])
   refine ⟨⟨Spec (CommRingCat.of A), hUC, d⟩, rfl, fun p hpmax => ?_, ?_⟩
-  · simp [hd p, domainBaseDimensionFunction, hpmax]
-  · simp [hd (⊥ : PrimeSpectrum A), domainBaseDimensionFunction,
-      not_isMaximal_bot_of_ringKrullDim_pos A (by simp [hdim])]
+  · simp [hd p, AlgebraicGeometry.domainBaseDimensionFunction, hpmax]
+  · simp [hd (⊥ : PrimeSpectrum A), AlgebraicGeometry.domainBaseDimensionFunction,
+      AlgebraicGeometry.not_isMaximal_bot_of_ringKrullDim_pos A (by simp [hdim])]
 
 end Stacks.Chow

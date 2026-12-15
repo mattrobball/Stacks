@@ -44,6 +44,7 @@ the spelling in `StacksCore.RingTheory.LocalRing.RingHom.Basic`. Since the last 
 proof irrelevance makes these statements apply to any other proof of the same inequality.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open IsLocalRing
@@ -53,6 +54,7 @@ universe u v
 /-! ### The general ideal-theoretic statement -/
 
 namespace Ideal
+open scoped _root_.Ideal
 
 variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
 
@@ -393,3 +395,4 @@ end Quotient
 end IsLocalRing
 
 end
+end Stacks

@@ -19,15 +19,17 @@ statements about the Zariski opens of a chart be applied to open immersions into
   Zariski open `u(V)` of `U`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An open immersion into an étale chart, followed by the chart, is étale. -/
 theorem isEtale_yoneda_map_comp_of_isOpenImmersion {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -35,23 +37,23 @@ theorem isEtale_yoneda_map_comp_of_isOpenImmersion {X : (BigFppfOver B S hS)ᵒ�
     [AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map u)] :
     IsEtale B S hS (yoneda.map u ≫ U.obj.hom) := by
   rw [isEtale_iff_presheaf_of_yoneda]
-  let P := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  let P := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   have : MorphismProperty.IsStableUnderComposition
-      (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     (inferInstance : MorphismProperty.IsMultiplicative
-      (@Etale.{u} : MorphismProperty Scheme.{u})).toIsStableUnderComposition
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})).toIsStableUnderComposition
   have : P.IsStableUnderComposition :=
     MorphismProperty.IsStableUnderComposition.inverseImage _
   have : P.IsStableUnderBaseChange :=
     ⟨fun sq hg => MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := @Etale.{u}) (sq.map (BigFppfOver.toScheme B S hS)) hg⟩
+      (P := @AlgebraicGeometry.Etale.{u}) (sq.map (BigFppfOver.toScheme B S hS)) hg⟩
   have : P.presheaf.IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition P
   apply MorphismProperty.IsStableUnderComposition.comp_mem (P := P.presheaf)
     _ _ _ U.property
   apply (P.relative_map_iff (F := yoneda)).2
-  change Etale ((BigFppfOver.toScheme B S hS).map u)
+  change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map u)
   infer_instance
 
 /-- The étale chart `V → U → X` of an open immersion `u : V ⟶ U` into an étale chart `U` of `X`
@@ -67,12 +69,12 @@ def etaleChartIsoChartOpensOfIsOpenImmersion {X : AlgebraicSpaces B S hS}
     Over.isoMk (ObjectProperty.isoMk _ f.isoOpensRange) (by
       apply ObjectProperty.hom_ext
       change f.isoOpensRange.hom ≫ f.opensRange.ι ≫ U.obj.left.hom.hom = V.hom.hom
-      rw [Scheme.Hom.isoOpensRange_hom_ι_assoc]
+      rw [AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι_assoc]
       exact congrArg (fun g => g.hom) (Over.w u))
   have he : e.hom ≫ chartOpenOverι B S hS U f.opensRange = u := by
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
-    exact Scheme.Hom.isoOpensRange_hom_ι f
+    exact AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι f
   ObjectProperty.isoMk _ (CostructuredArrow.isoMk e (by
     change yoneda.map e.hom ≫ yoneda.map (chartOpenOverι B S hS U f.opensRange) ≫ U.obj.hom =
       yoneda.map u ≫ U.obj.hom
@@ -88,8 +90,9 @@ theorem etaleChartIsoChartOpensOfIsOpenImmersion_hom_comp_ι {X : AlgebraicSpace
         chartOpenOverι B S hS U ((BigFppfOver.toScheme B S hS).map u).opensRange = u := by
   apply Over.OverMorphism.ext
   apply ObjectProperty.hom_ext
-  exact Scheme.Hom.isoOpensRange_hom_ι ((BigFppfOver.toScheme B S hS).map u)
+  exact AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι ((BigFppfOver.toScheme B S hS).map u)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

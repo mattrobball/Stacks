@@ -46,6 +46,7 @@ map `f` is outright surjective.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open CategoryTheory TensorProduct
@@ -1130,3 +1131,5 @@ theorem tmul_one_eq_one_tmul_iff (R S : Type*) [CommRing R] [CommRing S] [Algebr
       (∀ j, ∃ r : R, ∑ i, (algebraMap R S (x i j)) * y i = algebraMap R S r) ∧
       (∀ i, ∃ r : R, ∑ j, (algebraMap R S (x i j)) * z j = algebraMap R S r)) :=
   ⟨exists_sum_repr_of_tmul_one_eq_one_tmul R S g, tmul_one_eq_one_tmul_of_sum_repr R S g⟩
+end
+end Stacks

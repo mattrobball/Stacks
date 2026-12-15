@@ -103,10 +103,10 @@ theorem exists_pow_smul_eq_res {U : Y.Opens} {g : Γ(Y, ⊤)} (hU : U = Y.basicO
   subst hU
   let : Module Γ(Y, ⊤) Γ(F, Y.basicOpen g) :=
     Module.compHom Γ(F, Y.basicOpen g) (Y.presheaf.map (homOfLE (Y.basicOpen_le g)).op).hom
-  have hloc := isLocalizedModule_restriction_basicOpen_of_qcqs F
+  have hloc := AlgebraicGeometry.isLocalizedModule_restriction_basicOpen_of_qcqs F
     (isAffineOpen_top Y).isCompact (isAffineOpen_top Y).isQuasiSeparated g
   obtain ⟨⟨m, ⟨_, k, rfl⟩⟩, hm⟩ := IsLocalizedModule.surj (Submonoid.powers g)
-    (Scheme.Modules.restrictionLinearMap F (homOfLE (Y.basicOpen_le g))) a
+    (AlgebraicGeometry.Scheme.Modules.restrictionLinearMap F (homOfLE (Y.basicOpen_le g))) a
   refine ⟨k, m, ?_⟩
   rwa [← map_pow]
 
@@ -118,10 +118,10 @@ theorem exists_pow_smul_eq_zero_of_res_eq_zero {U : Y.Opens} {g : Γ(Y, ⊤)}
   subst hU
   let : Module Γ(Y, ⊤) Γ(F, Y.basicOpen g) :=
     Module.compHom Γ(F, Y.basicOpen g) (Y.presheaf.map (homOfLE (Y.basicOpen_le g)).op).hom
-  have hloc := isLocalizedModule_restriction_basicOpen_of_qcqs F
+  have hloc := AlgebraicGeometry.isLocalizedModule_restriction_basicOpen_of_qcqs F
     (isAffineOpen_top Y).isCompact (isAffineOpen_top Y).isQuasiSeparated g
   obtain ⟨⟨_, t, rfl⟩, ht⟩ := IsLocalizedModule.exists_of_eq (S := Submonoid.powers g)
-    (f := Scheme.Modules.restrictionLinearMap F (homOfLE (Y.basicOpen_le g))) (x₁ := m) (x₂ := 0)
+    (f := AlgebraicGeometry.Scheme.Modules.restrictionLinearMap F (homOfLE (Y.basicOpen_le g))) (x₁ := m) (x₂ := 0)
     (hm.trans (map_zero _).symm)
   refine ⟨t, ?_⟩
   rwa [smul_zero] at ht

@@ -77,9 +77,10 @@ also what makes `γ` invertible so that `asIso` applies to it.
 * [Stacks Project, Tag 0CLE](https://stacks.math.columbia.edu/tag/0CLE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Bicategory
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 namespace CategoryTheory.CatFiberedInGroupoids
 
@@ -136,7 +137,7 @@ categories fibred in groupoids: the `iso` field of
 `AlgebraicGeometry.Stack.AlgebraicStacks.toCatFiberedInGroupoids`, transposed so that the
 1-morphism whose criterion is being transported sits in the second position, which is where
 Stacks 0CLE expects it. -/
-def baseChangeFiller (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴) (P : Bicategory.TwoCommSq g f) :
+def baseChangeFiller (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴) (P : CategoryTheory.Bicategory.TwoCommSq g f) :
     (P.fst.hom ≫ g.hom) ≅ (P.snd.hom ≫ f.hom) where
   hom := P.iso.hom.hom
   inv := P.iso.inv.hom
@@ -153,9 +154,9 @@ against the comparison 2-cells of two pre-morphisms of 2-commutative squares. Th
 `CategoryTheory.CatFiberedInGroupoids.hom₂_ext_of_whiskerRight_isTwoFibreProduct` after
 cancelling those comparison 2-cells, which are invertible. -/
 theorem preHom_iso_ext (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
-    (T : Bicategory.TwoCommSq f.hom g.hom)
-    (F G : Bicategory.TwoCommSq.PreHom T
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
+    (T : CategoryTheory.Bicategory.TwoCommSq f.hom g.hom)
+    (F G : CategoryTheory.Bicategory.TwoCommSq.PreHom T
       (AlgebraicStacks.toCatFiberedInGroupoids B S hS P).swap)
     (ρ σ : F.hom ≅ G.hom)
     (hρ : (F.isoFst.hom ≫ (ρ.hom ▷ P.snd.hom) = G.isoFst.hom) ∧
@@ -163,8 +164,8 @@ theorem preHom_iso_ext (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
     (hσ : (F.isoFst.hom ≫ (σ.hom ▷ P.snd.hom) = G.isoFst.hom) ∧
       (F.isoSnd.hom ≫ (σ.hom ▷ P.fst.hom) = G.isoSnd.hom)) : ρ = σ := by
   refine Iso.ext
-    (CatFiberedInGroupoids.hom₂_ext_of_whiskerRight_isTwoFibreProduct.{u, u, u + 1, u + 1}
-      (Bicategory.isTwoFibreProduct_swap
+    (CategoryTheory.CatFiberedInGroupoids.hom₂_ext_of_whiskerRight_isTwoFibreProduct.{u, u, u + 1, u + 1}
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap
         (AlgebraicStacks.isTwoFibreProduct_toCatFiberedInGroupoids B S hS P hP)) ?_ ?_)
   · exact (cancel_epi F.isoFst.hom).1 (hρ.1.trans hσ.1.symm)
   · exact (cancel_epi F.isoSnd.hom).1 (hρ.2.trans hσ.2.symm)
@@ -178,11 +179,11 @@ A 2-fibre product is given here as a terminal object of the category of 2-commut
 completed by the uniqueness of the mediating 2-isomorphism, which is `preHom_iso_ext`. This is
 the only place where that completion is needed: no statement downstream carries it. -/
 theorem nonempty_isTwoCartesian_baseChange (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P) :
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) :
     Nonempty (CategoryTheory.DottedArrowBaseChange.IsTwoCartesian
       P.snd.hom P.fst.hom f.hom g.hom (baseChangeFiller B S hS f g P)) :=
   CategoryTheory.DottedArrowBaseChange.nonempty_isTwoCartesian_of_isTwoFibreProduct _
-    (Bicategory.isTwoFibreProduct_swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
       (AlgebraicStacks.isTwoFibreProduct_toCatFiberedInGroupoids B S hS P hP))
     (preHom_iso_ext B S hS f g P hP)
 
@@ -196,7 +197,7 @@ The base change of `f : 𝒳 ⟶ 𝒴` along `g : 𝒴' ⟶ 𝒴` is the first p
 @[stacks 0CLH]
 theorem valuativeCriterionUniqueness_baseChange
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hf : ValuativeCriterion.Uniqueness B S hS f) :
     ValuativeCriterion.Uniqueness B S hS P.fst := by
   classical
@@ -208,7 +209,7 @@ theorem valuativeCriterionUniqueness_baseChange
   intro D
   -- `γ` is invertible because the 2-category of categories fibred in groupoids is locally
   -- groupoidal, which is also the `(2,1)`-hypothesis Stacks 0CLE is stated under
-  have hγ : IsIso D.γ := (CatFiberedInGroupoids.homGroupoid _ _).all_isIso D.γ
+  have hγ : IsIso D.γ := (CategoryTheory.CatFiberedInGroupoids.homGroupoid _ _).all_isIso D.γ
   -- the valuative diagram over `f` obtained by pasting `D` with the base-change square
   obtain ⟨hSetoid, hIso⟩ := hf
     { D with
@@ -242,7 +243,7 @@ The base change of `f : 𝒳 ⟶ 𝒴` along `g : 𝒴' ⟶ 𝒴` is the first p
 @[stacks 0CLL]
 theorem valuativeCriterionExistence_baseChange
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hf : ValuativeCriterion.Existence B S hS f) :
     ValuativeCriterion.Existence B S hS P.fst := by
   classical
@@ -272,7 +273,7 @@ theorem valuativeCriterionExistence_baseChange
       j := e.j, j_canonical := e.j_canonical, a := e.a, a_canonical := e.a_canonical,
       k := e.k, k_canonical := e.k_canonical, commute := e.commute }
   have hγ : IsIso E.inducedGamma :=
-    (CatFiberedInGroupoids.homGroupoid _ _).all_isIso E.inducedGamma
+    (CategoryTheory.CatFiberedInGroupoids.homGroupoid _ _).all_isIso E.inducedGamma
   obtain ⟨E'⟩ := CategoryTheory.DottedArrowBaseChange.dottedArrows_baseChange_equivalence
     E.j (E.k ≫ q.x) P.snd.hom P.fst.hom f.hom (E.a ≫ q.y) g.hom φ
     (asIso E.inducedGamma) hcart
@@ -285,7 +286,7 @@ theorem valuativeCriterionExistence_baseChange
     dsimp only [ValuativeSquare.DominatingExtension.inducedGamma]
     simp only [Iso.trans_hom, Iso.symm_hom, Bicategory.whiskerRightIso_hom,
       Bicategory.whiskerLeftIso_hom]
-    exact CatFiberedInGroupoids.pastedGamma e.j e.a e.k q.j q.y q.x P.fst.hom P.snd.hom
+    exact CategoryTheory.CatFiberedInGroupoids.pastedGamma e.j e.a e.k q.j q.y q.x P.fst.hom P.snd.hom
       g.hom f.hom e.commute q.γ φ.hom
   exact ⟨E, ⟨E'.inverse.obj
     { a := d.a, α := d.α, β := d.β, compat := hγeq.trans d.compat }⟩⟩
@@ -293,3 +294,4 @@ theorem valuativeCriterionExistence_baseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

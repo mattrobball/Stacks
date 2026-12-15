@@ -46,7 +46,7 @@ namespace AlgebraicGeometry
 /-- The target of a surjective universally closed morphism from a separated scheme is a separated
 scheme. -/
 @[sga "1 V 1.6" "more general", sga "3 V 7.4" "special case"]
-private theorem isSeparatedScheme_of_surjective_universallyClosed {X Y : Scheme.{u}}
+private theorem _root_.Stacks.AlgebraicGeometry.isSeparatedScheme_of_surjective_universallyClosed {X Y : Scheme.{u}}
     (f : X ⟶ Y) [Surjective f] [UniversallyClosed f] (hX : X.IsSeparated) : Y.IsSeparated := by
   let g : (Over.mk (terminal.from X) : Over (⊤_ Scheme.{u})) ⟶ Over.mk (terminal.from Y) :=
     Over.homMk f (by subsingleton)
@@ -54,7 +54,7 @@ private theorem isSeparatedScheme_of_surjective_universallyClosed {X Y : Scheme.
   have : UniversallyClosed g.left := ‹UniversallyClosed f›
   have : IsSeparated (Over.mk (terminal.from X) : Over (⊤_ Scheme.{u})).hom :=
     hX.isSeparated_terminal_from
-  exact ⟨isSeparated_of_surjective_universallyClosed g⟩
+  exact ⟨Stacks.AlgebraicGeometry.isSeparated_of_surjective_universallyClosed g⟩
 
 end AlgebraicGeometry
 
@@ -84,27 +84,27 @@ scheme. -/
 theorem quasiSeparated_space_hom (Q : FiniteFlatQuotient G)
     (hU : QuasiSeparated G.objects.hom) : QuasiSeparated Q.space.hom :=
   have := hU
-  quasiSeparated_of_surjective_universallyClosed Q.quotientMap
+  AlgebraicGeometry.quasiSeparated_of_surjective_universallyClosed Q.quotientMap
 
 /-- If the object scheme of the groupoid is quasi-separated, then so is the quotient scheme. -/
 @[stacks 0BBM "part (2), quasi-separated"]
 theorem quasiSeparatedSpace_space (Q : FiniteFlatQuotient G)
     (hU : QuasiSeparatedSpace G.objects.left) : QuasiSeparatedSpace Q.space.left :=
   have := hU
-  quasiSeparatedSpace_of_surjective_universallyClosed Q.quotientMap.left
+  AlgebraicGeometry.quasiSeparatedSpace_of_surjective_universallyClosed Q.quotientMap.left
 
 /-- If the object scheme of the groupoid is separated over `S`, then so is the quotient scheme. -/
 @[stacks 0BBM "part (3), separated over the base", sga "1 V 1.6" "partial"]
 theorem isSeparated_space_hom (Q : FiniteFlatQuotient G)
     (hU : IsSeparated G.objects.hom) : IsSeparated Q.space.hom :=
   have := hU
-  isSeparated_of_surjective_universallyClosed Q.quotientMap
+  AlgebraicGeometry.isSeparated_of_surjective_universallyClosed Q.quotientMap
 
 /-- If the object scheme of the groupoid is separated, then so is the quotient scheme. -/
 @[stacks 0BBM "part (4), separated", sga "1 V 1.6" "partial"]
 theorem isSeparated_space (Q : FiniteFlatQuotient G)
     (hU : Scheme.IsSeparated G.objects.left) : Scheme.IsSeparated Q.space.left :=
-  isSeparatedScheme_of_surjective_universallyClosed Q.quotientMap.left hU
+  AlgebraicGeometry.isSeparatedScheme_of_surjective_universallyClosed Q.quotientMap.left hU
 
 end Stacks.Groupoids.FiniteFlatQuotient
 

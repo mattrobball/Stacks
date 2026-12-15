@@ -76,9 +76,10 @@ morphisms both ways whose composites are identities by uniqueness.
 * [Stacks Project, Tag 04D1](https://stacks.math.columbia.edu/tag/04D1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -87,7 +88,7 @@ ring map `ψ : Q → T`, a surjection `φ : R → R₀` with locally nilpotent k
 square `α ∘ ψ = φ ∘ β`, there is a unique `l : T → R` with `l ∘ ψ = β` and `φ ∘ l = α`. -/
 theorem RingHom.Etale.existsUnique_lift_of_isLocallyNilpotent {Q T R R₀ : Type*} [CommRing Q]
     [CommRing T] [CommRing R] [CommRing R₀] {ψ : Q →+* T} (hψ : ψ.Etale) {φ : R →+* R₀}
-    (hφ : Function.Surjective φ) (hn : (RingHom.ker φ).IsLocallyNilpotent) (α : T →+* R₀)
+    (hφ : Function.Surjective φ) (hn : (Ideal.IsLocallyNilpotent (RingHom.ker φ))) (α : T →+* R₀)
     (β : Q →+* R) (h : α.comp ψ = φ.comp β) :
     ∃! l : T →+* R, l.comp ψ = β ∧ φ.comp l = α := by
   let := ψ.toAlgebra
@@ -116,44 +117,45 @@ theorem RingHom.Etale.existsUnique_lift_of_isLocallyNilpotent {Q T R R₀ : Type
   exact congrArg AlgHom.toRingHom this
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Unique lifting of a morphism to an étale affine scheme along a nilpotent thickening of
 spectra.** Let `q : Z ⟶ V` be an étale morphism of affine schemes and let `φ : R → R₀` be a
 surjection with locally nilpotent kernel. A morphism `Spec R ⟶ V` whose restriction to
 `Spec R₀` lifts to `Z` has a unique lift `Spec R ⟶ Z` extending the given one. -/
 @[sga "4 VII 1.1" "special case"]
-theorem existsUnique_etale_lift_spec {Z V : Scheme.{u}} [IsAffine Z] [IsAffine V] (q : Z ⟶ V)
-    [Etale q] {R R₀ : CommRingCat.{u}} (φ : R ⟶ R₀) (hφ : Function.Surjective φ)
-    (hn : (RingHom.ker φ.hom).IsLocallyNilpotent) (a : Spec R₀ ⟶ Z) (b : Spec R ⟶ V)
-    (h : a ≫ q = Spec.map φ ≫ b) :
-    ∃! l : Spec R ⟶ Z, Spec.map φ ≫ l = a ∧ l ≫ q = b := by
-  have hq : (q.appTop).hom.Etale := HasRingHomProperty.appTop @Etale q ‹_›
-  let α := Spec.preimage (a ≫ Z.isoSpec.hom)
-  let β := Spec.preimage (b ≫ V.isoSpec.hom)
-  have hα : Spec.map α = a ≫ Z.isoSpec.hom := Spec.map_preimage _
-  have hβ : Spec.map β = b ≫ V.isoSpec.hom := Spec.map_preimage _
+theorem existsUnique_etale_lift_spec {Z V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Z] [AlgebraicGeometry.IsAffine V] (q : Z ⟶ V)
+    [AlgebraicGeometry.Etale q] {R R₀ : CommRingCat.{u}} (φ : R ⟶ R₀) (hφ : Function.Surjective φ)
+    (hn : (Ideal.IsLocallyNilpotent (RingHom.ker φ.hom))) (a : AlgebraicGeometry.Spec R₀ ⟶ Z) (b : AlgebraicGeometry.Spec R ⟶ V)
+    (h : a ≫ q = AlgebraicGeometry.Spec.map φ ≫ b) :
+    ∃! l : AlgebraicGeometry.Spec R ⟶ Z, AlgebraicGeometry.Spec.map φ ≫ l = a ∧ l ≫ q = b := by
+  have hq : (q.appTop).hom.Etale := AlgebraicGeometry.HasRingHomProperty.appTop @AlgebraicGeometry.Etale q ‹_›
+  let α := AlgebraicGeometry.Spec.preimage (a ≫ Z.isoSpec.hom)
+  let β := AlgebraicGeometry.Spec.preimage (b ≫ V.isoSpec.hom)
+  have hα : AlgebraicGeometry.Spec.map α = a ≫ Z.isoSpec.hom := AlgebraicGeometry.Spec.map_preimage _
+  have hβ : AlgebraicGeometry.Spec.map β = b ≫ V.isoSpec.hom := AlgebraicGeometry.Spec.map_preimage _
   have hsq : q.appTop ≫ α = β ≫ φ := by
-    apply Spec.map_injective
-    rw [Spec.map_comp, Spec.map_comp, hα, hβ, Category.assoc, Scheme.isoSpec_hom_naturality,
+    apply AlgebraicGeometry.Spec.map_injective
+    rw [AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_comp, hα, hβ, Category.assoc, AlgebraicGeometry.Scheme.isoSpec_hom_naturality,
       ← Category.assoc, h, Category.assoc]
-  obtain ⟨l₀, ⟨hl₁, hl₂⟩, hu⟩ := hq.existsUnique_lift_of_isLocallyNilpotent hφ hn α.hom β.hom
-    (congrArg CommRingCat.Hom.hom hsq)
+  obtain ⟨l₀, ⟨hl₁, hl₂⟩, hu⟩ := (RingHom.Etale.existsUnique_lift_of_isLocallyNilpotent hq hφ hn α.hom β.hom
+    (congrArg CommRingCat.Hom.hom hsq))
   have e₁ : CommRingCat.ofHom l₀ ≫ φ = α := CommRingCat.hom_ext hl₂
   have e₂ : q.appTop ≫ CommRingCat.ofHom l₀ = β := CommRingCat.hom_ext hl₁
-  refine ⟨Spec.map (CommRingCat.ofHom l₀) ≫ Z.isoSpec.inv, ⟨?_, ?_⟩, ?_⟩
-  · rw [← Category.assoc, ← Spec.map_comp, e₁, hα, Category.assoc, Iso.hom_inv_id,
+  refine ⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom l₀) ≫ Z.isoSpec.inv, ⟨?_, ?_⟩, ?_⟩
+  · rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, e₁, hα, Category.assoc, Iso.hom_inv_id,
       Category.comp_id]
-  · rw [Category.assoc, ← Scheme.isoSpec_inv_naturality, ← Category.assoc, ← Spec.map_comp, e₂,
+  · rw [Category.assoc, ← AlgebraicGeometry.Scheme.isoSpec_inv_naturality, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, e₂,
       hβ, Category.assoc, Iso.hom_inv_id, Category.comp_id]
   · rintro l' ⟨h₁, h₂⟩
-    let P := Spec.preimage (l' ≫ Z.isoSpec.hom)
-    have hP : Spec.map P = l' ≫ Z.isoSpec.hom := Spec.map_preimage _
+    let P := AlgebraicGeometry.Spec.preimage (l' ≫ Z.isoSpec.hom)
+    have hP : AlgebraicGeometry.Spec.map P = l' ≫ Z.isoSpec.hom := AlgebraicGeometry.Spec.map_preimage _
     have f₁ : P ≫ φ = α := by
-      apply Spec.map_injective
-      rw [Spec.map_comp, hP, hα, ← Category.assoc, h₁]
+      apply AlgebraicGeometry.Spec.map_injective
+      rw [AlgebraicGeometry.Spec.map_comp, hP, hα, ← Category.assoc, h₁]
     have f₂ : q.appTop ≫ P = β := by
-      apply Spec.map_injective
-      rw [Spec.map_comp, hP, hβ, Category.assoc, Scheme.isoSpec_hom_naturality,
+      apply AlgebraicGeometry.Spec.map_injective
+      rw [AlgebraicGeometry.Spec.map_comp, hP, hβ, Category.assoc, AlgebraicGeometry.Scheme.isoSpec_hom_naturality,
         ← Category.assoc, h₂]
     have hPl : P.hom = l₀ := hu P.hom ⟨congrArg CommRingCat.Hom.hom f₂,
       congrArg CommRingCat.Hom.hom f₁⟩
@@ -166,26 +168,26 @@ thickening of affine schemes, a closed immersion which is surjective on points. 
 `U ⟶ V` whose restriction to `U₀` lifts to `Z` has a unique lift `U ⟶ Z` extending the given
 one. -/
 @[sga "1 I 5.6" "special case"]
-theorem existsUnique_etale_lift_of_isThickening {U₀ U Z V : Scheme.{u}} [IsAffine U₀]
-    [IsAffine U] [IsAffine Z] [IsAffine V] (i : U₀ ⟶ U) [IsClosedImmersion i]
-    (hi : Function.Surjective i.base) (q : Z ⟶ V) [Etale q] (a : U₀ ⟶ Z) (b : U ⟶ V)
+theorem existsUnique_etale_lift_of_isThickening {U₀ U Z V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U₀]
+    [AlgebraicGeometry.IsAffine U] [AlgebraicGeometry.IsAffine Z] [AlgebraicGeometry.IsAffine V] (i : U₀ ⟶ U) [AlgebraicGeometry.IsClosedImmersion i]
+    (hi : Function.Surjective i.base) (q : Z ⟶ V) [AlgebraicGeometry.Etale q] (a : U₀ ⟶ Z) (b : U ⟶ V)
     (h : a ≫ q = i ≫ b) :
     ∃! l : U ⟶ Z, i ≫ l = a ∧ l ≫ q = b := by
-  have hφ : Function.Surjective i.appTop := (IsClosedImmersion.isAffine_surjective_of_isAffine i).2
-  have hn : (RingHom.ker i.appTop.hom).IsLocallyNilpotent := by
+  have hφ : Function.Surjective i.appTop := (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine i).2
+  have hn : (Ideal.IsLocallyNilpotent (RingHom.ker i.appTop.hom)) := by
     intro x hx
-    rw [Scheme.isNilpotent_iff_basicOpen_eq_bot, eq_bot_iff]
+    rw [AlgebraicGeometry.Scheme.isNilpotent_iff_basicOpen_eq_bot, eq_bot_iff]
     intro y hy
     obtain ⟨y₀, rfl⟩ := hi y
     have : y₀ ∈ i ⁻¹ᵁ U.basicOpen x := hy
-    rwa [Scheme.preimage_basicOpen_top, show i.appTop x = 0 from hx, Scheme.basicOpen_zero] at this
-  have hsq : Spec.map i.appTop ≫ U.isoSpec.inv = U₀.isoSpec.inv ≫ i :=
-    Scheme.isoSpec_inv_naturality i
+    rwa [AlgebraicGeometry.Scheme.preimage_basicOpen_top, show i.appTop x = 0 from hx, AlgebraicGeometry.Scheme.basicOpen_zero] at this
+  have hsq : AlgebraicGeometry.Spec.map i.appTop ≫ U.isoSpec.inv = U₀.isoSpec.inv ≫ i :=
+    AlgebraicGeometry.Scheme.isoSpec_inv_naturality i
   obtain ⟨l, ⟨h₁, h₂⟩, hu⟩ := existsUnique_etale_lift_spec q i.appTop hφ hn
     (U₀.isoSpec.inv ≫ a) (U.isoSpec.inv ≫ b)
     (by rw [Category.assoc, h, ← Category.assoc, ← hsq, Category.assoc])
   refine ⟨U.isoSpec.hom ≫ l, ⟨?_, ?_⟩, ?_⟩
-  · rw [← Category.assoc, ← Scheme.isoSpec_hom_naturality, Category.assoc, h₁,
+  · rw [← Category.assoc, ← AlgebraicGeometry.Scheme.isoSpec_hom_naturality, Category.assoc, h₁,
       Iso.hom_inv_id_assoc]
   · rw [Category.assoc, h₂, Iso.hom_inv_id_assoc]
   · rintro l' ⟨h₁', h₂'⟩
@@ -195,7 +197,7 @@ theorem existsUnique_etale_lift_of_isThickening {U₀ U Z V : Scheme.{u}} [IsAff
 
 /-- A morphism of the site lies over the structure morphisms of its source and target, as
 morphisms of the underlying schemes included in the site. -/
-private theorem toScheme_map_comp_inclusion_map_hom {𝔅 : BigFppfSite.{u}} {S : Scheme.{u}}
+private theorem toScheme_map_comp_inclusion_map_hom {𝔅 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : 𝔅.Contains S} {Z V : BigFppfOver 𝔅 S hS} (q : Z ⟶ V) :
     (BigFppfOver.toScheme 𝔅 S hS).map q ≫ 𝔅.inclusion.map V.hom = 𝔅.inclusion.map Z.hom := by
   change 𝔅.inclusion.map q.left ≫ _ = _
@@ -205,15 +207,15 @@ private theorem toScheme_map_comp_inclusion_map_hom {𝔅 : BigFppfSite.{u}} {S 
 `S` between objects with affine underlying schemes satisfy the lifting property of
 `AlgebraicGeometry.existsUnique_etale_lift_of_isThickening`: the lift of underlying schemes is a
 morphism over `S` because it lies over the morphism `U ⟶ V` of the site. -/
-theorem BigFppfOver.existsUnique_etale_lift (𝔅 : BigFppfSite.{u}) (S : Scheme.{u})
+theorem BigFppfOver.existsUnique_etale_lift (𝔅 : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : 𝔅.Contains S) {U₀ U Z V : BigFppfOver 𝔅 S hS}
-    [IsAffine ((BigFppfOver.toScheme 𝔅 S hS).obj U₀)]
-    [IsAffine ((BigFppfOver.toScheme 𝔅 S hS).obj U)]
-    [IsAffine ((BigFppfOver.toScheme 𝔅 S hS).obj Z)]
-    [IsAffine ((BigFppfOver.toScheme 𝔅 S hS).obj V)] (i : U₀ ⟶ U)
-    [IsClosedImmersion ((BigFppfOver.toScheme 𝔅 S hS).map i)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme 𝔅 S hS).obj U₀)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme 𝔅 S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme 𝔅 S hS).obj Z)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme 𝔅 S hS).obj V)] (i : U₀ ⟶ U)
+    [AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme 𝔅 S hS).map i)]
     (hi : Function.Surjective ((BigFppfOver.toScheme 𝔅 S hS).map i).base) (q : Z ⟶ V)
-    [Etale ((BigFppfOver.toScheme 𝔅 S hS).map q)] (a : U₀ ⟶ Z) (b : U ⟶ V)
+    [AlgebraicGeometry.Etale ((BigFppfOver.toScheme 𝔅 S hS).map q)] (a : U₀ ⟶ Z) (b : U ⟶ V)
     (h : a ≫ q = i ≫ b) :
     ∃! l : U ⟶ Z, i ≫ l = a ∧ l ≫ q = b := by
   let T := BigFppfOver.toScheme 𝔅 S hS
@@ -233,10 +235,11 @@ theorem BigFppfOver.existsUnique_etale_lift (𝔅 : BigFppfSite.{u}) (S : Scheme
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] sheaf_hasColimits
 
-variable {𝔅 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝔅.Contains S}
+variable {𝔅 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝔅.Contains S}
 
 
 /-- A pullback square of the site is a pullback square of the underlying schemes. -/
@@ -256,9 +259,9 @@ thickening is a thickening: the sheafified Yoneda embedding reflects fibre produ
 underlying-scheme functor preserves them, and thickenings are stable under base change. -/
 theorem isThickening_toScheme_of_isPullback {U₀ U V₀ V : BigFppfOver 𝔅 S hS} {i : U₀ ⟶ U}
     {q₀ : U₀ ⟶ V₀} {q : U ⟶ V} {t : V₀ ⟶ V}
-    (h : IsPullback ((Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map i)
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map q₀) ((Sheaf.sheafifiedYoneda
-            (BigFppfOver.topology 𝔅 S hS)).map q) ((Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅
+    (h : IsPullback ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map i)
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map q₀) ((CategoryTheory.Sheaf.sheafifiedYoneda
+            (BigFppfOver.topology 𝔅 S hS)).map q) ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅
                 S hS)).map t))
     (ht : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme 𝔅 S hS).map t)) :
     Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme 𝔅 S hS).map i) := by
@@ -267,12 +270,12 @@ theorem isThickening_toScheme_of_isPullback {U₀ U V₀ V : BigFppfOver 𝔅 S 
   have := FF.faithful
   have hw : i ≫ q = q₀ ≫ t := FF.map_injective (by rw [Functor.map_comp, Functor.map_comp, h.w])
   have hsch := isPullback_toScheme_map (IsPullback.of_map _ hw h)
-  have : Surjective ((BigFppfOver.toScheme 𝔅 S hS).map t) := ⟨ht.2⟩
+  have : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme 𝔅 S hS).map t) := ⟨ht.2⟩
   exact ⟨MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsClosedImmersion) hsch.flip ht.1,
-    (MorphismProperty.of_isPullback (P := @Surjective) hsch.flip this).surj⟩
+    (MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Surjective) hsch.flip this).surj⟩
 
 variable {I : Type*} [Category* I] {Δ : I ⥤ BigFppfOver 𝔅 S hS}
-  (c : Cocone (Δ ⋙ Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)))
+  (c : Cocone (Δ ⋙ CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)))
 
 /-- **Unique lifting on the stages of a base change.** Let `c` present a sheaf as a colimit of
 represented objects of the site, and let `p : X ⟶ c.pt` and `p' : X' ⟶ c.pt` be morphisms whose
@@ -284,69 +287,69 @@ theorem existsUnique_stageBaseChange_lift
     {X X' : Sheaf (BigFppfOver.topology 𝔅 S hS) (Type (u + 1))}
     {p : X ⟶ c.pt} {p' : X' ⟶ c.pt} {I₀ J : I} (f : I₀ ⟶ J)
     (hf : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme 𝔅 S hS).map (Δ.map f))) (hJ :
-        IsAffine ((BigFppfOver.toScheme 𝔅 S hS).obj (Δ.obj J)))
-    {Z : BigFppfOver 𝔅 S hS} {q : Z ⟶ Δ.obj J} {z : (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme 𝔅 S hS).obj (Δ.obj J)))
+    {Z : BigFppfOver 𝔅 S hS} {q : Z ⟶ Δ.obj J} {z : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅
         S hS)).obj Z ⟶ X}
-    (hz : IsPullback z ((Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map q) p (c.ι.app J))
-    (hZ : IsAffine ((BigFppfOver.toScheme 𝔅 S hS).obj Z)) (hq : Etale ((BigFppfOver.toScheme 𝔅 S
+    (hz : IsPullback z ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map q) p (c.ι.app J))
+    (hZ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme 𝔅 S hS).obj Z)) (hq : AlgebraicGeometry.Etale ((BigFppfOver.toScheme 𝔅 S
         hS).map q)) {Z₀' Z' : BigFppfOver 𝔅 S hS}
     {q₀' : Z₀' ⟶ Δ.obj I₀} {q' : Z' ⟶ Δ.obj J}
-    {z₀' : (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).obj Z₀' ⟶ X'} {z' :
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).obj Z' ⟶ X'}
-    (hz₀' : IsPullback z₀' ((Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map q₀') p'
+    {z₀' : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).obj Z₀' ⟶ X'} {z' :
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).obj Z' ⟶ X'}
+    (hz₀' : IsPullback z₀' ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map q₀') p'
         (c.ι.app I₀))
-    (hz' : IsPullback z' ((Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map q') p'
+    (hz' : IsPullback z' ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map q') p'
         (c.ι.app J))
-    (hZ₀' : IsAffine ((BigFppfOver.toScheme 𝔅 S hS).obj Z₀')) (hZ' : IsAffine
+    (hZ₀' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme 𝔅 S hS).obj Z₀')) (hZ' : AlgebraicGeometry.IsAffine
         ((BigFppfOver.toScheme 𝔅 S hS).obj Z'))
-    (tr : pullback (c.ι.app I₀) p' ⟶ pullback (c.ι.app J) p')
+    (tr : Limits.pullback (c.ι.app I₀) p' ⟶ Limits.pullback (c.ι.app J) p')
     (htr₁ : tr ≫ pullback.fst _ _ = pullback.fst _ _ ≫
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map (Δ.map f))
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map (Δ.map f))
     (htr₂ : tr ≫ pullback.snd _ _ = pullback.snd _ _)
-    (a : pullback (c.ι.app I₀) p' ⟶ X) (ha : a ≫ p = pullback.fst _ _ ≫ c.ι.app I₀) :
-    ∃! l : pullback (c.ι.app J) p' ⟶ X, tr ≫ l = a ∧ l ≫ p = pullback.fst _ _ ≫ c.ι.app J := by
+    (a : Limits.pullback (c.ι.app I₀) p' ⟶ X) (ha : a ≫ p = pullback.fst _ _ ≫ c.ι.app I₀) :
+    ∃! l : Limits.pullback (c.ι.app J) p' ⟶ X, tr ≫ l = a ∧ l ≫ p = pullback.fst _ _ ≫ c.ι.app J := by
   classical
   let FF := sheafifiedYonedaFF 𝔅 S hS
   let t := Δ.map f
-  have ht : (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map t ≫ c.ι.app J = c.ι.app I₀
+  have ht : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map t ≫ c.ι.app J = c.ι.app I₀
       := c.w f
-  let e₀ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).obj Z₀' ≅ Limits.pullback
+  let e₀ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).obj Z₀' ≅ Limits.pullback
       (c.ι.app I₀) p' := hz₀'.flip.isoPullback
-  let e : (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).obj Z' ≅ Limits.pullback (c.ι.app
+  let e : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).obj Z' ≅ Limits.pullback (c.ι.app
       J) p' := hz'.flip.isoPullback
-  have he₀f : e₀.hom ≫ pullback.fst _ _ = (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S
+  have he₀f : e₀.hom ≫ pullback.fst _ _ = (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S
       hS)).map q₀' := hz₀'.flip.isoPullback_hom_fst
   have he₀s : e₀.hom ≫ pullback.snd _ _ = z₀' := hz₀'.flip.isoPullback_hom_snd
-  have hef : e.hom ≫ pullback.fst _ _ = (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
+  have hef : e.hom ≫ pullback.fst _ _ = (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map
       q' := hz'.flip.isoPullback_hom_fst
   have hes : e.hom ≫ pullback.snd _ _ = z' := hz'.flip.isoPullback_hom_snd
   -- the transition between the two representing objects
   let u := FF.preimage (e₀.hom ≫ tr ≫ e.inv)
-  have hu : (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map u = e₀.hom ≫ tr ≫ e.inv :=
+  have hu : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map u = e₀.hom ≫ tr ≫ e.inv :=
       FF.map_preimage _
-  have hu₁ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map u ≫ (Sheaf.sheafifiedYoneda
-      (BigFppfOver.topology 𝔅 S hS)).map q' = (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S
-          hS)).map q₀' ≫ (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map t := by
+  have hu₁ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map u ≫ (CategoryTheory.Sheaf.sheafifiedYoneda
+      (BigFppfOver.topology 𝔅 S hS)).map q' = (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S
+          hS)).map q₀' ≫ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map t := by
     rw [hu, Category.assoc, Category.assoc, ← hef, Iso.inv_hom_id_assoc, htr₁,
       ← Category.assoc, he₀f]
-  have hu₂ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map u ≫ z' = z₀' := by
+  have hu₂ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map u ≫ z' = z₀' := by
     rw [hu, Category.assoc, Category.assoc, ← hes, Iso.inv_hom_id_assoc, htr₂, he₀s]
-  have hpb : IsPullback ((Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map u)
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map q₀') ((Sheaf.sheafifiedYoneda
-          (BigFppfOver.topology 𝔅 S hS)).map q') ((Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S
+  have hpb : IsPullback ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map u)
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map q₀') ((CategoryTheory.Sheaf.sheafifiedYoneda
+          (BigFppfOver.topology 𝔅 S hS)).map q') ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S
               hS)).map t) := by
     refine IsPullback.of_right ?_ hu₁ hz'
     rwa [hu₂, ht]
   have hthick := isThickening_toScheme_of_isPullback hpb hf
   have := hthick.1
   -- the morphism to be extended, as a morphism of the site
-  have ha' : (e₀.hom ≫ a) ≫ p = (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map (q₀' ≫
+  have ha' : (e₀.hom ≫ a) ≫ p = (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map (q₀' ≫
       t) ≫ c.ι.app J := by
     rw [Category.assoc, ha, ← Category.assoc, he₀f, Functor.map_comp, Category.assoc, ht]
-  have hlift : ∀ {V : BigFppfOver 𝔅 S hS} (v : (Sheaf.sheafifiedYoneda
+  have hlift : ∀ {V : BigFppfOver 𝔅 S hS} (v : (CategoryTheory.Sheaf.sheafifiedYoneda
       (BigFppfOver.topology 𝔅 S hS)).obj V ⟶ X) (w : V ⟶ Δ.obj J),
-      v ≫ p = (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map w ≫ c.ι.app J →
-      ∃ n : V ⟶ Z, (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map n ≫ z = v ∧
+      v ≫ p = (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map w ≫ c.ι.app J →
+      ∃ n : V ⟶ Z, (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map n ≫ z = v ∧
         n ≫ q = w :=
     fun v w hv ↦ ⟨FF.preimage (hz.lift v _ hv), by rw [FF.map_preimage]; exact hz.lift_fst _ _ _,
       FF.map_injective (by rw [Functor.map_comp, FF.map_preimage]; exact hz.lift_snd _ _ _)⟩
@@ -354,17 +357,17 @@ theorem existsUnique_stageBaseChange_lift
   obtain ⟨n, ⟨hn₁, hn₂⟩, hnu⟩ := BigFppfOver.existsUnique_etale_lift 𝔅 S hS u hthick.2 q a' q'
     (FF.map_injective (by rw [Functor.map_comp, Functor.map_comp, hu₁, ← Functor.map_comp,
       ha'₂, Functor.map_comp]))
-  refine ⟨e.inv ≫ (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map n ≫ z, ⟨?_, ?_⟩, ?_⟩
-  · have : tr ≫ e.inv = e₀.inv ≫ (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map u := by
+  refine ⟨e.inv ≫ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map n ≫ z, ⟨?_, ?_⟩, ?_⟩
+  · have : tr ≫ e.inv = e₀.inv ≫ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map u := by
       rw [hu, Iso.inv_hom_id_assoc]
-    rw [← Category.assoc, this, Category.assoc, ← Category.assoc ((Sheaf.sheafifiedYoneda
+    rw [← Category.assoc, this, Category.assoc, ← Category.assoc ((CategoryTheory.Sheaf.sheafifiedYoneda
         (BigFppfOver.topology 𝔅 S hS)).map u), ← Functor.map_comp,
       hn₁, ha'₁, Iso.inv_hom_id_assoc]
-  · rw [Category.assoc, Category.assoc, hz.w, ← Category.assoc ((Sheaf.sheafifiedYoneda
+  · rw [Category.assoc, Category.assoc, hz.w, ← Category.assoc ((CategoryTheory.Sheaf.sheafifiedYoneda
       (BigFppfOver.topology 𝔅 S hS)).map n), ← Functor.map_comp,
       hn₂, ← hef, Category.assoc, Iso.inv_hom_id_assoc]
   · rintro l ⟨hl₁, hl₂⟩
-    have hl : (e.hom ≫ l) ≫ p = (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map q' ≫
+    have hl : (e.hom ≫ l) ≫ p = (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map q' ≫
         c.ι.app J := by
       rw [Category.assoc, hl₂, ← Category.assoc, hef]
     obtain ⟨n', hn'₁, hn'₂⟩ := hlift _ _ hl
@@ -380,19 +383,19 @@ theorem existsUnique_stageBaseChange_lift
 site which are affine and étale over the corresponding object of the diagram. -/
 abbrev HasAffineEtaleStageBaseChanges {X : Sheaf (BigFppfOver.topology 𝔅 S hS) (Type (u + 1))}
     (x : X ⟶ c.pt) : Prop :=
-  ∀ i, ∃ (Z : BigFppfOver 𝔅 S hS) (q : Z ⟶ Δ.obj i) (z : (Sheaf.sheafifiedYoneda
+  ∀ i, ∃ (Z : BigFppfOver 𝔅 S hS) (q : Z ⟶ Δ.obj i) (z : (CategoryTheory.Sheaf.sheafifiedYoneda
       (BigFppfOver.topology 𝔅 S hS)).obj Z ⟶ X),
-    IsPullback z ((Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map q) x (c.ι.app i) ∧
-        IsAffine ((BigFppfOver.toScheme 𝔅 S hS).obj Z) ∧ Etale ((BigFppfOver.toScheme 𝔅 S hS).map q)
+    IsPullback z ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map q) x (c.ι.app i) ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme 𝔅 S hS).obj Z) ∧ AlgebraicGeometry.Etale ((BigFppfOver.toScheme 𝔅 S hS).map q)
 
 /-- A morphism to `Y` over `c.pt` out of the base change of `x` at `j` restricts along a
 transition of base changes to a morphism over `c.pt` out of the base change at `k`. -/
 private theorem comp_transition_comp_eq {Y : Sheaf (BigFppfOver.topology 𝔅 S hS) (Type (u + 1))}
     {X : Sheaf (BigFppfOver.topology 𝔅 S hS) (Type (u + 1))} {x : X ⟶ c.pt} {y : Y ⟶ c.pt}
-    {k j : I} (f : k ⟶ j) {tr : pullback (c.ι.app k) x ⟶ pullback (c.ι.app j) x}
+    {k j : I} (f : k ⟶ j) {tr : Limits.pullback (c.ι.app k) x ⟶ Limits.pullback (c.ι.app j) x}
     (htr₁ : tr ≫ pullback.fst _ _ = pullback.fst _ _ ≫
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map (Δ.map f))
-    {l : pullback (c.ι.app j) x ⟶ Y} (hl : l ≫ y = pullback.fst _ _ ≫ c.ι.app j) :
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map (Δ.map f))
+    {l : Limits.pullback (c.ι.app j) x ⟶ Y} (hl : l ≫ y = pullback.fst _ _ ≫ c.ι.app j) :
     (tr ≫ l) ≫ y = pullback.fst _ _ ≫ c.ι.app k := by
   rw [Category.assoc, hl, ← Category.assoc, htr₁, Category.assoc]
   exact congrArg (pullback.fst _ _ ≫ ·) (c.w f)
@@ -400,18 +403,18 @@ private theorem comp_transition_comp_eq {Y : Sheaf (BigFppfOver.topology 𝔅 S 
 /-- The transition between the base changes of `x` along the legs of `c` at `k` and `j`. -/
 private abbrev stageTransition {X : Sheaf (BigFppfOver.topology 𝔅 S hS) (Type (u + 1))}
     (x : X ⟶ c.pt) {k j : I} (f : k ⟶ j) :
-    pullback (c.ι.app k) x ⟶ pullback (c.ι.app j) x :=
-  (Limits.baseChangeDiagram c x).map f
+    Limits.pullback (c.ι.app k) x ⟶ Limits.pullback (c.ι.app j) x :=
+  (CategoryTheory.Limits.baseChangeDiagram c x).map f
 
 private theorem stageTransition_fst {X : Sheaf (BigFppfOver.topology 𝔅 S hS) (Type (u + 1))}
     (x : X ⟶ c.pt) {k j : I} (f : k ⟶ j) : stageTransition c x f ≫ pullback.fst _ _ =
-      pullback.fst _ _ ≫ (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map (Δ.map f) :=
-  baseChangeDiagram_map_fst c x f
+      pullback.fst _ _ ≫ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map (Δ.map f) :=
+  Stacks.CategoryTheory.Limits.baseChangeDiagram_map_fst c x f
 
 private theorem stageTransition_snd {X : Sheaf (BigFppfOver.topology 𝔅 S hS) (Type (u + 1))}
     (x : X ⟶ c.pt) {k j : I} (f : k ⟶ j) :
     stageTransition c x f ≫ pullback.snd _ _ = pullback.snd _ _ :=
-  baseChangeDiagram_map_snd c x f
+  Stacks.CategoryTheory.Limits.baseChangeDiagram_map_snd c x f
 
 /-- Pullbacks of fppf sheaves, found directly (instance search through a preorder index category
 otherwise times out). -/
@@ -428,8 +431,8 @@ local instance (priority := high) hasLimit_cospan_sheaf_etaleCompletionSpectrum
 section Glueing
 
 variable {I : Type*} [Preorder I] {Δ : I ⥤ BigFppfOver 𝔅 S hS}
-  {c : Cocone (Δ ⋙ Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS))}
-  (hΔ : ∀ i, IsAffine ((BigFppfOver.toScheme 𝔅 S hS).obj (Δ.obj i)))
+  {c : Cocone (Δ ⋙ CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS))}
+  (hΔ : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme 𝔅 S hS).obj (Δ.obj i)))
   (hthick : ∀ ⦃i j : I⦄ (f : i ⟶ j), Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme 𝔅 S
       hS).map (Δ.map f)))
   {X Y : Sheaf (BigFppfOver.topology 𝔅 S hS) (Type (u + 1))} {x : X ⟶ c.pt} {y : Y ⟶ c.pt}
@@ -439,11 +442,11 @@ include hΔ hthick hx hy
 /-- Two morphisms over `c.pt` from the base change of `x` at `j` to `Y` agreeing on the base
 change at a smaller index agree. -/
 theorem stageBaseChange_hom_ext {k j : I} (f : k ⟶ j)
-    (tr : pullback (c.ι.app k) x ⟶ pullback (c.ι.app j) x)
+    (tr : Limits.pullback (c.ι.app k) x ⟶ Limits.pullback (c.ι.app j) x)
     (htr₁ : tr ≫ pullback.fst _ _ = pullback.fst _ _ ≫
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map (Δ.map f))
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map (Δ.map f))
     (htr₂ : tr ≫ pullback.snd _ _ = pullback.snd _ _)
-    {l₁ l₂ : pullback (c.ι.app j) x ⟶ Y} (h₁ : l₁ ≫ y = pullback.fst _ _ ≫ c.ι.app j)
+    {l₁ l₂ : Limits.pullback (c.ι.app j) x ⟶ Y} (h₁ : l₁ ≫ y = pullback.fst _ _ ≫ c.ι.app j)
     (h₂ : l₂ ≫ y = pullback.fst _ _ ≫ c.ι.app j) (h : tr ≫ l₁ = tr ≫ l₂) : l₁ = l₂ := by
   obtain ⟨Z, q, z, hz, hZ, hq⟩ := hy j
   obtain ⟨Z₀', q₀', z₀', hz₀', hZ₀', -⟩ := hx k
@@ -458,20 +461,20 @@ include hlow
 of `x` at `i₀` to `Y` extends to a morphism `X ⟶ Y` over `c.pt`, the transitions of the diagram
 being thickenings and `c` a universal colimit. -/
 theorem exists_hom_of_stageBaseChange (hc : IsUniversalColimit c) (i₀ : I)
-    (σ : pullback (c.ι.app i₀) x ⟶ Y) (hσ : σ ≫ y = pullback.fst _ _ ≫ c.ι.app i₀) :
+    (σ : Limits.pullback (c.ι.app i₀) x ⟶ Y) (hσ : σ ≫ y = pullback.fst _ _ ≫ c.ι.app i₀) :
     ∃ l : X ⟶ Y, l ≫ y = x ∧ pullback.snd (c.ι.app i₀) x ≫ l = σ := by
   classical
-  let G := Limits.baseChangeDiagram c x
-  let T : ∀ {k j : I}, (k ⟶ j) → (pullback (c.ι.app k) x ⟶ pullback (c.ι.app j) x) :=
+  let G := CategoryTheory.Limits.baseChangeDiagram c x
+  let T : ∀ {k j : I}, (k ⟶ j) → (Limits.pullback (c.ι.app k) x ⟶ Limits.pullback (c.ι.app j) x) :=
     fun f ↦ stageTransition c x f
   have Tc : ∀ {k j m : I} (f : k ⟶ j) (g : j ⟶ m), T (f ≫ g) = T f ≫ T g :=
     fun f g ↦ G.map_comp f g
   have Ti : ∀ k : I, T (𝟙 k) = 𝟙 _ := fun k ↦ G.map_id k
-  have hover : ∀ {k j : I} (f : k ⟶ j) (l : pullback (c.ι.app j) x ⟶ Y),
+  have hover : ∀ {k j : I} (f : k ⟶ j) (l : Limits.pullback (c.ι.app j) x ⟶ Y),
       l ≫ y = pullback.fst _ _ ≫ c.ι.app j → (T f ≫ l) ≫ y = pullback.fst _ _ ≫ c.ι.app k :=
     fun f l hl ↦ comp_transition_comp_eq c f (stageTransition_fst c x f) hl
   choose k hk₁ hk₂ using fun j ↦ hlow j i₀
-  have hlift : ∀ j, ∃! l : pullback (c.ι.app j) x ⟶ Y, T (homOfLE (hk₁ j)) ≫ l =
+  have hlift : ∀ j, ∃! l : Limits.pullback (c.ι.app j) x ⟶ Y, T (homOfLE (hk₁ j)) ≫ l =
       T (homOfLE (hk₂ j)) ≫ σ ∧ l ≫ y = pullback.fst _ _ ≫ c.ι.app j := fun j ↦ by
     obtain ⟨Z, q, z, hz, hZ, hq⟩ := hy j
     obtain ⟨Z₀', q₀', z₀', hz₀', hZ₀', -⟩ := hx (k j)
@@ -498,7 +501,7 @@ theorem exists_hom_of_stageBaseChange (hc : IsUniversalColimit c) (i₀ : I)
       (stageTransition_snd c x _) (hover g _ (hl j').2) (hl j).2 ?_
     rw [← Category.assoc, ← Tc, (hl j).1]
     exact hseed _ _
-  let hcol := isColimitBaseChangeCocone c x hc
+  let hcol := CategoryTheory.Limits.isColimitBaseChangeCocone c x hc
   let s : Cocone G := ⟨Y, ⟨fun j ↦ l j, fun j j' g ↦
     (hcompat g).trans (Category.comp_id _).symm⟩⟩
   have hfac : ∀ j, pullback.snd (c.ι.app j) x ≫ hcol.desc s = l j := fun j ↦ hcol.fac s j
@@ -515,7 +518,7 @@ theorem exists_hom_of_stageBaseChange (hc : IsUniversalColimit c) (i₀ : I)
 theorem hom_ext_of_stageBaseChange (hc : IsUniversalColimit c) (i₀ : I) {l₁ l₂ : X ⟶ Y}
     (h₁ : l₁ ≫ y = x) (h₂ : l₂ ≫ y = x)
     (h : pullback.snd (c.ι.app i₀) x ≫ l₁ = pullback.snd (c.ι.app i₀) x ≫ l₂) : l₁ = l₂ := by
-  refine (isColimitBaseChangeCocone c x hc).hom_ext fun j ↦ ?_
+  refine (CategoryTheory.Limits.isColimitBaseChangeCocone c x hc).hom_ext fun j ↦ ?_
   change pullback.snd (c.ι.app j) x ≫ l₁ = pullback.snd (c.ι.app j) x ≫ l₂
   obtain ⟨k, hk₁, hk₂⟩ := hlow j i₀
   have hov : ∀ l : X ⟶ Y, l ≫ y = x →
@@ -532,7 +535,7 @@ soon as their base changes to a single stage are.** The isomorphism at the stage
 morphisms in both directions by `AlgebraicGeometry.FormalSpace.exists_hom_of_stageBaseChange`, and
 the two composites are identities by `AlgebraicGeometry.FormalSpace.hom_ext_of_stageBaseChange`. -/
 theorem exists_iso_of_stageBaseChange_iso (hc : IsUniversalColimit c) (i₀ : I)
-    (e₀ : pullback (c.ι.app i₀) x ≅ pullback (c.ι.app i₀) y)
+    (e₀ : Limits.pullback (c.ι.app i₀) x ≅ Limits.pullback (c.ι.app i₀) y)
     (he₀ : e₀.hom ≫ pullback.fst _ _ = pullback.fst _ _) :
     ∃ t : X ≅ Y, t.hom ≫ y = x := by
   have he₀' : e₀.inv ≫ pullback.fst _ _ = pullback.fst _ _ := by
@@ -577,7 +580,7 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R]
 
 /-- The sum of two weak ideals of definition of a linearly topologized ring is a weak ideal of
 definition. -/
-theorem _root_.TopologicalRing.isWeakIdealOfDefinition_sup {I J : Ideal R}
+theorem _root_.Stacks.TopologicalRing.isWeakIdealOfDefinition_sup {I J : Ideal R}
     (hI : TopologicalRing.IsWeakIdealOfDefinition I)
     (hJ : TopologicalRing.IsWeakIdealOfDefinition J) :
     TopologicalRing.IsWeakIdealOfDefinition (I ⊔ J) := by
@@ -619,12 +622,12 @@ theorem exists_etale_formalSpectrum_iso_of_isRepresentableEtale
         (g : ContinuousHom D E), g.toRingHom = TopologicalRing.CompletionOver.canonicalMap f ∧
           ∃ i : X ≅ formalSpectrum E, p = i.hom ≫ formalSpectrumMap hR g := by
   classical
-  let Yo := Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)
+  let Yo := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)
   let T := BigFppfOver.toScheme 𝔅 S hS
   let ι := BigAffineFppf.inclusion 𝔅 S hS
   let c : Cocone ((D.diagram ⋙ ι) ⋙ Yo) := colimit.cocone (formalSpectrumDiagram D)
   have hc : IsUniversalColimit c := isUniversalColimit_formalSpectrumDiagram hR.1 D
-  have hΔ : ∀ i, IsAffine (T.obj ((D.diagram ⋙ ι).obj i)) := fun i ↦ (D.diagram.obj i).property
+  have hΔ : ∀ i, AlgebraicGeometry.IsAffine (T.obj ((D.diagram ⋙ ι).obj i)) := fun i ↦ (D.diagram.obj i).property
   have hthick : ∀ ⦃i j : WeakIdeals R⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening (T.map ((D.diagram ⋙ ι).map f)) :=
     fun _ _ f ↦ D.isThickening_map_diagram f
@@ -644,15 +647,15 @@ theorem exists_etale_formalSpectrum_iso_of_isRepresentableEtale
   -- the base change of `p` to the stage `Spec (R ⧸ I₀)`: an affine scheme étale over it
   obtain ⟨W, π, w, hw, hW, hπ⟩ := hxp i₀
   let Z₀ := T.obj W
-  have : IsAffine Z₀ := hW
-  let q₀ : Z₀ ⟶ Spec (.of (R ⧸ I₀)) := T.map π
-  have : Etale q₀ := hπ
+  have : AlgebraicGeometry.IsAffine Z₀ := hW
+  let q₀ : Z₀ ⟶ AlgebraicGeometry.Spec (.of (R ⧸ I₀)) := T.map π
+  have : AlgebraicGeometry.Etale q₀ := hπ
   -- the étale `R ⧸ I₀`-algebra of functions on it, and its lift to an étale `R`-algebra
-  let f₀ : R ⧸ I₀ →+* Γ(Z₀, ⊤) := q₀.appTop.hom.comp (Scheme.ΓSpecIso (.of (R ⧸ I₀))).inv.hom
+  let f₀ : R ⧸ I₀ →+* Γ(Z₀, ⊤) := q₀.appTop.hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso (.of (R ⧸ I₀))).inv.hom
   have hf₀ : f₀.Etale := RingHom.Etale.stableUnderComposition _ _
     (RingHom.Etale.of_bijective (ConcreteCategory.bijective_of_isIso
-      (Scheme.ΓSpecIso (.of (R ⧸ I₀))).inv))
-    (HasRingHomProperty.appTop @Etale q₀ ‹_›)
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of (R ⧸ I₀))).inv))
+    (AlgebraicGeometry.HasRingHomProperty.appTop @AlgebraicGeometry.Etale q₀ ‹_›)
   let : Algebra (R ⧸ I₀) Γ(Z₀, ⊤) := f₀.toAlgebra
   let : Algebra R Γ(Z₀, ⊤) := (f₀.comp (Ideal.Quotient.mk I₀)).toAlgebra
   have : IsScalarTower R (R ⧸ I₀) Γ(Z₀, ⊤) := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
@@ -675,7 +678,7 @@ theorem exists_etale_formalSpectrum_iso_of_isRepresentableEtale
       formalSpectrumInclusion E (K i),
       (isPullback_formalSpectrumMap_kerProjection f hR g hg _ (hle i)).flip,
       (E.diagram.obj (K i)).property,
-      (HasRingHomProperty.Spec_iff (P := @Etale)).mpr
+      (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)).mpr
         (etale_quotientMap_of_eq_canonicalMap hf hg _ (hle i))⟩
   -- the identification of the two base changes to `Spec (R ⧸ I₀)`
   let C := TopologicalRing.CompletionOver f
@@ -693,13 +696,13 @@ theorem exists_etale_formalSpectrum_iso_of_isRepresentableEtale
       TopologicalRing.CompletionOver.projection_canonicalMap, RingEquiv.symm_apply_eq,
       ← ψ.commutes r]
     rfl
-  let es : Spec (.of (C ⧸ K₀)) ≅ Z₀ :=
-    Scheme.Spec.mapIso θ.toCommRingCatIso.op ≪≫ Z₀.isoSpec.symm
-  have hes : es.hom ≫ q₀ = Spec.map (CommRingCat.ofHom (Ideal.quotientMap K₀ g.toRingHom
+  let es : AlgebraicGeometry.Spec (.of (C ⧸ K₀)) ≅ Z₀ :=
+    AlgebraicGeometry.Scheme.Spec.mapIso θ.toCommRingCatIso.op ≪≫ Z₀.isoSpec.symm
+  have hes : es.hom ≫ q₀ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K₀ g.toRingHom
       (hle i₀))) := by
-    change (Spec.map (CommRingCat.ofHom θ.toRingHom) ≫ Z₀.isoSpec.inv) ≫ q₀ = _
-    rw [Category.assoc, ← Scheme.isoSpec_inv_naturality, Scheme.isoSpec_Spec_inv,
-      ← Spec.map_comp, ← Spec.map_comp, ← hθ]
+    change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom θ.toRingHom) ≫ Z₀.isoSpec.inv) ≫ q₀ = _
+    rw [Category.assoc, ← AlgebraicGeometry.Scheme.isoSpec_inv_naturality, AlgebraicGeometry.Scheme.isoSpec_Spec_inv,
+      ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, ← hθ]
     rfl
   let V := ι.obj (D.diagram.obj i₀)
   let Z' := ι.obj (E.diagram.obj (K i₀))
@@ -711,7 +714,7 @@ theorem exists_etale_formalSpectrum_iso_of_isRepresentableEtale
   have hmπ : m.hom ≫ π = st := T.map_injective (by rwa [T.map_comp, hm])
   have hzg : IsPullback (formalSpectrumInclusion E (K i₀)) (Yo.map st) (formalSpectrumMap hR g)
       (c.ι.app i₀) := (isPullback_formalSpectrumMap_kerProjection f hR g hg _ (hle i₀)).flip
-  let e₀ : pullback (c.ι.app i₀) (formalSpectrumMap hR g) ≅ pullback (c.ι.app i₀) p :=
+  let e₀ : Limits.pullback (c.ι.app i₀) (formalSpectrumMap hR g) ≅ Limits.pullback (c.ι.app i₀) p :=
     hzg.flip.isoPullback.symm ≪≫ Yo.mapIso m ≪≫ hw.flip.isoPullback
   have he₀ : e₀.hom ≫ pullback.fst _ _ = pullback.fst _ _ := by
     change (hzg.flip.isoPullback.inv ≫ Yo.map m.hom ≫ hw.flip.isoPullback.hom) ≫
@@ -740,23 +743,23 @@ theorem isEtaleULift_pullback_of_compact_pullback {X Y : FppfSheaf 𝔅 S hS} (�
         (W : BigFppfOver 𝔅 S hS) (p : W ⟶ U)
         (r : (BigFppfOver.topology 𝔅 S hS).uliftYoneda.{u + 1}.obj W ⟶ X),
         IsPullback r ((BigFppfOver.topology 𝔅 S hS).uliftYoneda.{u + 1}.map p) Φ ξ →
-        Etale ((BigFppfOver.toScheme 𝔅 S hS).map p))
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme 𝔅 S hS).map p))
     (T : BigFppfOver 𝔅 S hS) (ξp : (uliftYoneda.{u + 1}).obj T ⟶ Y.obj) :
     Space.IsEtaleULift.{u + 1} 𝔅 S hS (pullback.fst ξp Φ.hom) := by
   classical
-  let := HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale.{u}) (Q := RingHom.Etale)
-  have hsize : CompactPullbackRepresentableOfSizeLe 𝔅 S hS @Etale.{u} Φ := fun U hU ξ ↦ by
+  let := AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale.{u}) (Q := RingHom.Etale)
+  have hsize : CompactPullbackRepresentableOfSizeLe 𝔅 S hS @AlgebraicGeometry.Etale.{u} Φ := fun U hU ξ ↦ by
     obtain ⟨W, p, r, hpb, -, hsz⟩ :=
       compactPullbackRepresentableOfSizeLe_of_compactPullbackRepresentable 𝔅 S hS h U hU ξ
     exact ⟨W, p, r, hpb, het U hU ξ W p r hpb, hsz⟩
   obtain ⟨V, V', q, k, r, hqsurj, hqet, hket, hsq⟩ :=
-    exists_surjective_etale_cover_isPullback_of_compact_pullback 𝔅 S hS @Etale.{u} Φ hsize T ⟨ξp⟩
+    exists_surjective_etale_cover_isPullback_of_compact_pullback 𝔅 S hS @AlgebraicGeometry.Etale.{u} Φ hsize T ⟨ξp⟩
   have hpre := hsq.map (sheafToPresheaf (BigFppfOver.topology 𝔅 S hS) (Type (u + 1)))
   have hcond : ((uliftYoneda.{u + 1}).map k ≫ (uliftYoneda.{u + 1}).map q) ≫ ξp =
       r.hom ≫ Φ.hom := by
     rw [Category.assoc]
     exact hpre.w.symm
-  let a : (uliftYoneda.{u + 1}).obj V' ⟶ pullback ξp Φ.hom :=
+  let a : (uliftYoneda.{u + 1}).obj V' ⟶ Limits.pullback ξp Φ.hom :=
     pullback.lift ((uliftYoneda.{u + 1}).map k ≫ (uliftYoneda.{u + 1}).map q) r.hom hcond
   have hafst : a ≫ pullback.fst ξp Φ.hom =
       (uliftYoneda.{u + 1}).map k ≫ (uliftYoneda.{u + 1}).map q := pullback.lift_fst _ _ _
@@ -767,8 +770,8 @@ theorem isEtaleULift_pullback_of_compact_pullback {X Y : FppfSheaf 𝔅 S hS} (�
     rwa [hasnd]
   refine isEtaleULift_of_targetChart 𝔅 S hS (Space.isAlgebraicSpaceULift_uliftYoneda.{u + 1}
     𝔅 S hS T) _ V ((uliftYoneda.{u + 1}).map q)
-    (Space.relative_uliftYoneda_map 𝔅 S hS (@Surjective.{u}) q hqsurj)
-    (Space.relative_uliftYoneda_map 𝔅 S hS (@Etale.{u}) q hqet) ?_
+    (Space.relative_uliftYoneda_map 𝔅 S hS (@AlgebraicGeometry.Surjective.{u}) q hqsurj)
+    (Space.relative_uliftYoneda_map 𝔅 S hS (@AlgebraicGeometry.Etale.{u}) q hqet) ?_
   have e : pullback.fst ((uliftYoneda.{u + 1}).map q) (pullback.fst ξp Φ.hom) =
       htop.flip.isoPullback.inv ≫ (uliftYoneda.{u + 1}).map k :=
     (Iso.inv_hom_id_assoc htop.flip.isoPullback _).symm.trans
@@ -817,7 +820,7 @@ theorem isRepresentableEtale_formalSpectrumMap_completionOver_of_etale
     have : Algebra.Etale R A := hf
     exact RingHom.finiteType_algebraMap.mpr inferInstance
   let J := BigFppfOver.topology 𝔅 S hS
-  let Yo := Sheaf.sheafifiedYoneda J
+  let Yo := CategoryTheory.Sheaf.sheafifiedYoneda J
   let T := BigFppfOver.toScheme 𝔅 S hS
   let ι := BigAffineFppf.inclusion 𝔅 S hS
   refine ⟨isRepresentableByAlgebraicSpacesULift_formalSpectrumMap_completionOver f hR hft D E g
@@ -825,23 +828,23 @@ theorem isRepresentableEtale_formalSpectrumMap_completionOver_of_etale
       (compactPullbackRepresentable_formalSpectrumMap_completionOver f hR hft D E g hg) ?_ U ξ⟩
   intro U hU ξ W p r hpb
   let _ : J.Subcanonical := bigFppfOver_subcanonical 𝔅 S hS
-  let η := Sheaf.uliftYonedaIsoSheafifiedYoneda J
+  let η := CategoryTheory.Sheaf.uliftYonedaIsoSheafifiedYoneda J
   obtain ⟨I, p₀, hp₀⟩ := exists_factorsThroughStage_of_compactSpace hR.1 D U hU ((η.app U).inv ≫ ξ)
   have hJK := le_comap_kerProjectionIdeal f g hg I
   let sm := ι.map (g.stageMap I (kerProjectionIdeal f I) hJK)
-  have hsm : Etale (T.map sm) := (HasRingHomProperty.Spec_iff (P := @Etale)).mpr
+  have hsm : AlgebraicGeometry.Etale (T.map sm) := (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)).mpr
     (etale_quotientMap_of_eq_canonicalMap hf hg _ hJK)
   -- the base change, as a fibre product of the site
   let _ : PreservesLimitsOfShape WalkingCospan Yo :=
-    have := Sheaf.preservesFiniteLimits_sheafifiedYoneda J
+    have := CategoryTheory.Sheaf.preservesFiniteLimits_sheafifiedYoneda J
     inferInstance
   have hsy := (IsPullback.of_hasPullback p₀ sm).map Yo
   have h0 := isPullback_formalSpectrumMap_kerProjection f hR g hg I hJK
   have hmain := hsy.flip.paste_horiz h0.flip
-  have hnat : (η.app (pullback p₀ sm)).hom ≫ Yo.map (pullback.fst p₀ sm) =
+  have hnat : (η.app (Limits.pullback p₀ sm)).hom ≫ Yo.map (pullback.fst p₀ sm) =
       J.uliftYoneda.{u + 1}.map (pullback.fst p₀ sm) ≫ (η.app U).hom :=
     (η.hom.naturality _).symm
-  have hleft : IsPullback (η.app (pullback p₀ sm)).hom (J.uliftYoneda.{u + 1}.map
+  have hleft : IsPullback (η.app (Limits.pullback p₀ sm)).hom (J.uliftYoneda.{u + 1}.map
       (pullback.fst p₀ sm)) (Yo.map (pullback.fst p₀ sm)) (η.app U).hom :=
     IsPullback.of_horiz_isIso ⟨hnat⟩
   have hmine := hleft.paste_horiz hmain
@@ -849,8 +852,8 @@ theorem isRepresentableEtale_formalSpectrumMap_completionOver_of_etale
     (congrArg ((η.app U).hom ≫ ·) hp₀).trans (Iso.hom_inv_id_assoc _ _)
   rw [hξ] at hmine
   obtain ⟨e, he⟩ := exists_iso_of_isPullback_uliftYoneda 𝔅 S hS hpb hmine
-  have hfst : Etale (T.map (pullback.fst p₀ sm)) :=
-    MorphismProperty.of_isPullback (P := @Etale)
+  have hfst : AlgebraicGeometry.Etale (T.map (pullback.fst p₀ sm)) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Etale)
       (isPullback_toScheme_map (IsPullback.of_hasPullback p₀ sm)).flip hsm
   rw [← he]
   infer_instance
@@ -928,3 +931,4 @@ end Forward
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -118,11 +118,11 @@ variable {C : Type u} [Category.{v} C] [Preadditive C]
 /-- A morphism of augmented cosimplicial objects, together with a compatible morphism of the
 objects extending them on the left, induces a morphism of the extended alternating coface map
 complexes. -/
-def extendedAlternatingCofaceMapComplex.map {X X' : CosimplicialObject.Augmented C} (Φ : X ⟶ X')
+def _root_.Stacks.AlgebraicTopology.extendedAlternatingCofaceMapComplex.map {X X' : CosimplicialObject.Augmented C} (Φ : X ⟶ X')
     {Y Y' : C} (e : Y ⟶ X.left) (e' : Y' ⟶ X'.left) (ψ : Y ⟶ Y')
     (hψ : ψ ≫ e' = e ≫ Φ.left) :
-    extendedAlternatingCofaceMapComplex X Y e ⟶
-      extendedAlternatingCofaceMapComplex X' Y' e' where
+    Stacks.AlgebraicTopology.extendedAlternatingCofaceMapComplex X Y e ⟶
+      Stacks.AlgebraicTopology.extendedAlternatingCofaceMapComplex X' Y' e' where
   f n := match n with
     | 0 => ψ
     | (n + 1) => ((alternatingCofaceMapComplex C).map Φ.right).f n
@@ -145,9 +145,9 @@ variable (R : Type u) (A : Type v) {M : Type w} {N : Type w} [CommRing R] [CommR
 
 /-- A linear map of coefficient modules induces a natural transformation of the functors
 `- ⊗[R] M` of `AlgebraicTopology.tensorModuleFunctor`. -/
-def tensorModuleFunctor.mapCoeff {S : Type*} [CommRing S] [Module S M] [Module S N]
+def _root_.Stacks.AlgebraicTopology.tensorModuleFunctor.mapCoeff {S : Type*} [CommRing S] [Module S M] [Module S N]
     (φ : M →ₗ[S] N) :
-    tensorModuleFunctor.{_, v, w} S M ⟶ tensorModuleFunctor.{_, v, w} S N where
+    Stacks.AlgebraicTopology.tensorModuleFunctor.{_, v, w} S M ⟶ Stacks.AlgebraicTopology.tensorModuleFunctor.{_, v, w} S N where
   app T := ModuleCat.ofHom (LinearMap.lTensor T φ)
   naturality T T' f := by
     apply ModuleCat.hom_ext
@@ -156,28 +156,28 @@ def tensorModuleFunctor.mapCoeff {S : Type*} [CommRing S] [Module S M] [Module S
     rfl
 
 /-- A linear map of `R`-modules read as a linear map over the universe lift of `R`. -/
-def amitsurAugmentation.liftCoeff (φ : M →ₗ[R] N) : M →ₗ[ULift.{v} R] N where
+def _root_.Stacks.AlgebraicTopology.amitsurAugmentation.liftCoeff (φ : M →ₗ[R] N) : M →ₗ[ULift.{v} R] N where
   toFun := φ
   map_add' := φ.map_add
   map_smul' r x := φ.map_smul r.down x
 
 /-- A linear map of coefficient modules induces a morphism of the augmented cosimplicial objects
 of `AlgebraicTopology.amitsurAugmentation`. -/
-noncomputable def amitsurAugmentation.mapCoeff (φ : M →ₗ[R] N) :
-    amitsurAugmentation R A M ⟶ amitsurAugmentation R A N :=
+noncomputable def _root_.Stacks.AlgebraicTopology.amitsurAugmentation.mapCoeff (φ : M →ₗ[R] N) :
+    Stacks.AlgebraicTopology.amitsurAugmentation R A M ⟶ Stacks.AlgebraicTopology.amitsurAugmentation R A N :=
   ((CosimplicialObject.Augmented.whiskering _ _).map
     (Functor.whiskerRight
-      (tensorModuleFunctor.mapCoeff
-        (amitsurAugmentation.liftCoeff R φ : M →ₗ[ULift.{v} R] N))
+      (Stacks.AlgebraicTopology.tensorModuleFunctor.mapCoeff
+        (Stacks.AlgebraicTopology.amitsurAugmentation.liftCoeff R φ : M →ₗ[ULift.{v} R] N))
       (ModuleCat.restrictScalars (algebraMap R (ULift.{v} R))))).app _
 
 /-- The extended Amitsur cochain complex is functorial in the coefficient module: a linear map
 `M →ₗ[R] N` induces a morphism of complexes
 `(M → A ⊗[R] M → ⋯) ⟶ (N → A ⊗[R] N → ⋯)`, in degree `0` the given map and in degree `n + 1`
 the map induced on `(A/R)ₙ ⊗[R] -`. -/
-noncomputable def amitsurExtendedCochainComplex.mapCoeff (φ : M →ₗ[R] N) :
-    amitsurExtendedCochainComplex R A M ⟶ amitsurExtendedCochainComplex R A N :=
-  extendedAlternatingCofaceMapComplex.map (amitsurAugmentation.mapCoeff R A φ) _ _
+noncomputable def _root_.Stacks.AlgebraicTopology.amitsurExtendedCochainComplex.mapCoeff (φ : M →ₗ[R] N) :
+    Stacks.AlgebraicTopology.amitsurExtendedCochainComplex R A M ⟶ Stacks.AlgebraicTopology.amitsurExtendedCochainComplex R A N :=
+  Stacks.AlgebraicTopology.extendedAlternatingCofaceMapComplex.map (Stacks.AlgebraicTopology.amitsurAugmentation.mapCoeff R A φ) _ _
     (ModuleCat.ofHom (R := R)
       (ULift.moduleEquiv.symm.toLinearMap ∘ₗ φ ∘ₗ
         (ULift.moduleEquiv : ULift.{max u v} M ≃ₗ[R] M).toLinearMap))
@@ -187,9 +187,9 @@ noncomputable def amitsurExtendedCochainComplex.mapCoeff (φ : M →ₗ[R] N) :
       rfl)
 
 /-- A surjective map of coefficient modules induces a surjection in every degree. -/
-lemma amitsurExtendedCochainComplex.mapCoeff_f_surjective (φ : M →ₗ[R] N)
+lemma _root_.Stacks.AlgebraicTopology.amitsurExtendedCochainComplex.mapCoeff_f_surjective (φ : M →ₗ[R] N)
     (hφ : Function.Surjective φ) (n : ℕ) :
-    Function.Surjective ((amitsurExtendedCochainComplex.mapCoeff R A φ).f n).hom := by
+    Function.Surjective ((Stacks.AlgebraicTopology.amitsurExtendedCochainComplex.mapCoeff R A φ).f n).hom := by
   match n with
   | 0 =>
     intro y
@@ -198,7 +198,7 @@ lemma amitsurExtendedCochainComplex.mapCoeff_f_surjective (φ : M →ₗ[R] N)
     rw [Function.invFun_eq (hφ y.down)]
     rfl
   | (n + 1) =>
-    change Function.Surjective ((amitsurAugmentation.mapCoeff R A φ).right.app (.mk n)).hom
+    change Function.Surjective ((Stacks.AlgebraicTopology.amitsurAugmentation.mapCoeff R A φ).right.app (.mk n)).hom
     exact LinearMap.lTensor_surjective _ hφ
 
 end Coefficients
@@ -354,45 +354,45 @@ variable {A : Type u} [CommRing A] (B : Type u) [CommRing B] [Algebra A B] (J : 
 /-- The `k`-th stage of the Čech complex of `𝒪_X` for the covering `{Spf B^∧ ⟶ Spf A}`: the
 extended Amitsur complex of `A → B` with coefficients in `A ⧸ Jₖ`, namely
 `A ⧸ Jₖ → B ⧸ Jₖ B → (B ⊗[A] B) ⧸ Jₖ (B ⊗[A] B) → ⋯`. -/
-noncomputable abbrev stageCechComplex (k : ℕ) : CochainComplex (ModuleCat.{u} A) ℕ :=
-  amitsurExtendedCochainComplex A B (A ⧸ J k)
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.FormalSpace.stageCechComplex (k : ℕ) : CochainComplex (ModuleCat.{u} A) ℕ :=
+  Stacks.AlgebraicTopology.amitsurExtendedCochainComplex A B (A ⧸ J k)
 
 variable (hJ : Antitone J)
 
 /-- The transition map `A ⧸ J (k + 1) → A ⧸ J k` of an antitone sequence of ideals. -/
-def stageQuotientMap (k : ℕ) : A ⧸ J (k + 1) →ₗ[A] A ⧸ J k :=
+def _root_.Stacks.AlgebraicGeometry.FormalSpace.stageQuotientMap (k : ℕ) : A ⧸ J (k + 1) →ₗ[A] A ⧸ J k :=
   Submodule.mapQ _ _ LinearMap.id (by simpa using hJ (Nat.le_succ k))
 
 /-- The transition maps of the quotients by an antitone sequence of ideals are surjective. -/
-lemma stageQuotientMap_surjective (k : ℕ) : Function.Surjective (stageQuotientMap J hJ k) := by
+lemma _root_.Stacks.AlgebraicGeometry.FormalSpace.stageQuotientMap_surjective (k : ℕ) : Function.Surjective (Stacks.AlgebraicGeometry.FormalSpace.stageQuotientMap J hJ k) := by
   intro y
   obtain ⟨a, rfl⟩ := Submodule.mkQ_surjective (J k) y
   exact ⟨Submodule.Quotient.mk a, Submodule.mapQ_apply _ _ _ _⟩
 
 /-- The transition map of the stage complexes, induced by `A ⧸ J (k + 1) → A ⧸ J k`. -/
-noncomputable def stageCechTransition (k : ℕ) :
-    stageCechComplex B J (k + 1) ⟶ stageCechComplex B J k :=
-  amitsurExtendedCochainComplex.mapCoeff A B (stageQuotientMap J hJ k)
+noncomputable def _root_.Stacks.AlgebraicGeometry.FormalSpace.stageCechTransition (k : ℕ) :
+    Stacks.AlgebraicGeometry.FormalSpace.stageCechComplex B J (k + 1) ⟶ Stacks.AlgebraicGeometry.FormalSpace.stageCechComplex B J k :=
+  Stacks.AlgebraicTopology.amitsurExtendedCochainComplex.mapCoeff A B (Stacks.AlgebraicGeometry.FormalSpace.stageQuotientMap J hJ k)
 
 /-- The Čech complex of `𝒪_X` for the covering `{Spf B^∧ ⟶ Spf A}` of the countably indexed
 affine formal algebraic space `X = Spf A`: the inverse limit of the stage complexes, whose
 degree-`p + 1` term is `(B^{⊗ p+1})^∧ = lim_k B^{⊗ p+1} ⧸ Jₖ B^{⊗ p+1}`. -/
-noncomputable def completedCechComplex : CochainComplex (ModuleCat.{u} A) ℕ :=
-  Stacks.CochainComplexLimit.complex (stageCechComplex B J) (stageCechTransition B J hJ)
+noncomputable def _root_.Stacks.AlgebraicGeometry.FormalSpace.completedCechComplex : CochainComplex (ModuleCat.{u} A) ℕ :=
+  Stacks.CochainComplexLimit.complex (Stacks.AlgebraicGeometry.FormalSpace.stageCechComplex B J) (Stacks.AlgebraicGeometry.FormalSpace.stageCechTransition B J hJ)
 
 /-- Let `X = Spf A` be a countably indexed affine formal algebraic space, with `J₀ ⊇ J₁ ⊇ ⋯` a
 countable fundamental system of weak ideals of definition of `A`, and let `{Spf B^∧ ⟶ Spf A}` be
 a covering in the affine étale site, so that `A → B` is faithfully flat.  Then the Čech complex
 of `𝒪_X` for this covering is exact in every positive Čech degree. -/
-theorem completedCechComplex_exactAt [Module.FaithfullyFlat A B] (n : ℕ) (hn : 0 < n) :
-    (completedCechComplex B J hJ).ExactAt (n + 1) := by
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.completedCechComplex_exactAt [Module.FaithfullyFlat A B] (n : ℕ) (hn : 0 < n) :
+    (Stacks.AlgebraicGeometry.FormalSpace.completedCechComplex B J hJ).ExactAt (n + 1) := by
   obtain ⟨p, rfl⟩ : ∃ p, n = p + 1 := ⟨n - 1, (Nat.succ_pred_eq_of_pos hn).symm⟩
   refine Stacks.CochainComplexLimit.exactAt _ _ p (fun k m z hzz => ?_) fun k => ?_
   · exact (Stacks.CochainComplexLimit.exactAt_succ_iff_forall _ m).mp
       (Stacks.Descent.amitsurExtendedCochainComplex_acyclic_of_faithfullyFlat A B (A ⧸ J k)
         (m + 1)) z hzz
-  · exact amitsurExtendedCochainComplex.mapCoeff_f_surjective A B _
-      (stageQuotientMap_surjective J hJ k) p
+  · exact Stacks.AlgebraicTopology.amitsurExtendedCochainComplex.mapCoeff_f_surjective A B _
+      (Stacks.AlgebraicGeometry.FormalSpace.stageQuotientMap_surjective J hJ k) p
 
 /-- **Stacks 0DEL.**  Let `X = Spf A` be a countably indexed affine formal algebraic space, with
 `J₀ ⊇ J₁ ⊇ ⋯` a countable fundamental system of weak ideals of definition of `A`, and let
@@ -409,10 +409,10 @@ Stacks 0DEF is formalized only as the ring-theoretic category of the completions
 Stated for an arbitrary antitone \
 sequence of ideals and an arbitrary faithfully flat `A`-algebra, which generalizes the \
 source's weakly admissible `A` and étale covering `A → B`"]
-theorem completedCechComplex_homology_isZero [Module.FaithfullyFlat A B] (n : ℕ) (hn : 0 < n) :
-    IsZero ((completedCechComplex B J hJ).homology (n + 1)) :=
-  ((completedCechComplex B J hJ).exactAt_iff_isZero_homology (n + 1)).mp
-    (completedCechComplex_exactAt B J hJ n hn)
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.completedCechComplex_homology_isZero [Module.FaithfullyFlat A B] (n : ℕ) (hn : 0 < n) :
+    IsZero ((Stacks.AlgebraicGeometry.FormalSpace.completedCechComplex B J hJ).homology (n + 1)) :=
+  ((Stacks.AlgebraicGeometry.FormalSpace.completedCechComplex B J hJ).exactAt_iff_isZero_homology (n + 1)).mp
+    (Stacks.AlgebraicGeometry.FormalSpace.completedCechComplex_exactAt B J hJ n hn)
 
 end Cech
 
@@ -421,23 +421,23 @@ end Cech
 /-- In a weakly admissible linearly topologized ring whose neighbourhood filter of `0` is
 countably generated, the weak ideals of definition contain an antitone sequence
 `J₀ ⊇ J₁ ⊇ ⋯` which is again a fundamental system of neighbourhoods of `0`. -/
-theorem exists_antitone_isWeakIdealOfDefinition_hasBasis {A : Type u} [CommRing A]
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.exists_antitone_isWeakIdealOfDefinition_hasBasis {A : Type u} [CommRing A]
     [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
-    (hA : TopologicalRing.IsWeaklyAdmissible A)
+    (hA : Stacks.TopologicalRing.IsWeaklyAdmissible A)
     (hcount : (nhds (0 : A)).IsCountablyGenerated) :
     ∃ J : ℕ → Ideal A, Antitone J ∧
-      (∀ k, TopologicalRing.IsWeakIdealOfDefinition (J k)) ∧
+      (∀ k, Stacks.TopologicalRing.IsWeakIdealOfDefinition (J k)) ∧
       (nhds (0 : A)).HasBasis (fun _ : ℕ ↦ True) fun k ↦ (J k : Set A) := by
   obtain ⟨U, hU⟩ := Filter.isCountablyGenerated_iff_exists_antitone_basis.mp hcount
   choose I hI hIU using fun n ↦
-    (TopologicalRing.hasBasis_nhds_zero_isWeakIdealOfDefinition hA).mem_iff.mp (hU.mem n)
+    (Stacks.TopologicalRing.hasBasis_nhds_zero_isWeakIdealOfDefinition hA).mem_iff.mp (hU.mem n)
   let J : ℕ → Ideal A := fun n ↦ Nat.rec (I 0) (fun n Jn ↦ Jn ⊓ I (n + 1)) n
-  have hJwid : ∀ k, TopologicalRing.IsWeakIdealOfDefinition (J k) := by
+  have hJwid : ∀ k, Stacks.TopologicalRing.IsWeakIdealOfDefinition (J k) := by
     intro k
     induction k with
     | zero => exact hI 0
     | succ n ih =>
-      exact TopologicalRing.isWeakIdealOfDefinition_inf_of_isOpen_right ih (hI (n + 1)).1
+      exact Stacks.TopologicalRing.isWeakIdealOfDefinition_inf_of_isOpen_right ih (hI (n + 1)).1
   have hJle : ∀ k, J k ≤ I k := by
     intro k
     match k with
@@ -459,20 +459,20 @@ has no cohomology in positive Čech degrees.
 
 Surjectivity of `Spf B^∧ ⟶ Spf A` is faithful flatness of `A → B` by Stacks 0AN9, which is the
 hypothesis of `AlgebraicGeometry.FormalSpace.completedCechComplex_homology_isZero`. -/
-theorem completedCechComplex_homology_isZero_of_isSurjective (B : BigFppfSite.{u})
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.completedCechComplex_homology_isZero_of_isSurjective (B : Stacks.AlgebraicGeometry.BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S) {A : Type u} [CommRing A] [TopologicalSpace A]
-    [IsTopologicalRing A] [IsLinearTopology A A] (hA : TopologicalRing.IsWeaklyAdmissible A)
-    (J : ℕ → Ideal A) (hJ : Antitone J) (Y : EtaleCompletion A)
-    (D : QuotientSystem B S hS A) (E : QuotientSystem B S hS Y.completion)
-    (g : ContinuousHom D E) (hg : g.toRingHom = Y.structureMap)
-    (hcov : IsSurjective B S hS (formalSpectrumMap hA g)) (n : ℕ) (hn : 0 < n) :
+    [IsTopologicalRing A] [IsLinearTopology A A] (hA : Stacks.TopologicalRing.IsWeaklyAdmissible A)
+    (J : ℕ → Ideal A) (hJ : Antitone J) (Y : Stacks.AlgebraicGeometry.FormalSpace.EtaleCompletion A)
+    (D : Stacks.AlgebraicGeometry.FormalSpace.QuotientSystem B S hS A) (E : Stacks.AlgebraicGeometry.FormalSpace.QuotientSystem B S hS Y.completion)
+    (g : Stacks.AlgebraicGeometry.FormalSpace.ContinuousHom D E) (hg : g.toRingHom = Y.structureMap)
+    (hcov : Stacks.AlgebraicGeometry.FormalSpace.IsSurjective B S hS (Stacks.AlgebraicGeometry.FormalSpace.formalSpectrumMap hA g)) (n : ℕ) (hn : 0 < n) :
     letI : Algebra A Y.carrier := Y.str.toAlgebra
-    IsZero ((completedCechComplex Y.carrier J hJ).homology (n + 1)) := by
+    IsZero ((Stacks.AlgebraicGeometry.FormalSpace.completedCechComplex Y.carrier J hJ).homology (n + 1)) := by
   let : Algebra A Y.carrier := Y.str.toAlgebra
   have hff : Y.str.FaithfullyFlat :=
-    ((etaleFormalSpectrumMap_surjective_tfae B S hS Y.str Y.etale hA D E g hg).out 1 2).mp hcov
+    ((Stacks.AlgebraicGeometry.FormalSpace.etaleFormalSpectrumMap_surjective_tfae B S hS Y.str Y.etale hA D E g hg).out 1 2).mp hcov
   have : Module.FaithfullyFlat A Y.carrier := hff
-  exact completedCechComplex_homology_isZero Y.carrier J hJ n hn
+  exact Stacks.AlgebraicGeometry.FormalSpace.completedCechComplex_homology_isZero Y.carrier J hJ n hn
 
 /-- **Stacks 0DEL** with the hypotheses of the source.  A countably indexed affine formal
 algebraic space `X` is the formal spectrum of a weakly admissible topological ring `A` carrying
@@ -493,27 +493,27 @@ AlgebraicGeometry.FormalSpace.affineEtaleEquivalence, but Stacks 0DEF is formali
 the ring-theoretic category of the completions `B^∧`, so no object \
 of the affine étale site is known to be of the form `Spf B^∧` and the sections of `𝒪_X` are \
 undefined"]
-theorem exists_completedCechComplex_homology_isZero_of_isCountablyIndexed
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X : FppfSheaf B S hS}
-    (hc : IsCountablyIndexed B S hS X) :
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.exists_completedCechComplex_homology_isZero_of_isCountablyIndexed
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X : Stacks.AlgebraicGeometry.FormalSpace.FppfSheaf B S hS}
+    (hc : Stacks.AlgebraicGeometry.FormalSpace.IsCountablyIndexed B S hS X) :
     ∃ (A : Type u) (_ : CommRing A) (_ : TopologicalSpace A) (_ : IsTopologicalRing A)
-      (_ : IsLinearTopology A A) (hA : TopologicalRing.IsWeaklyAdmissible A)
-      (Q : QuotientSystem B S hS A) (J : ℕ → Ideal A) (hJ : Antitone J),
-      (∀ k, TopologicalRing.IsWeakIdealOfDefinition (J k)) ∧
+      (_ : IsLinearTopology A A) (hA : Stacks.TopologicalRing.IsWeaklyAdmissible A)
+      (Q : Stacks.AlgebraicGeometry.FormalSpace.QuotientSystem B S hS A) (J : ℕ → Ideal A) (hJ : Antitone J),
+      (∀ k, Stacks.TopologicalRing.IsWeakIdealOfDefinition (J k)) ∧
         (nhds (0 : A)).HasBasis (fun _ : ℕ ↦ True) (fun k ↦ (J k : Set A)) ∧
-        Nonempty (X ≅ formalSpectrum Q) ∧
-        ∀ (Y : EtaleCompletion A) (E : QuotientSystem B S hS Y.completion)
-          (g : ContinuousHom Q E), g.toRingHom = Y.structureMap →
-          IsSurjective B S hS (formalSpectrumMap hA g) → ∀ n : ℕ, 0 < n →
+        Nonempty (X ≅ Stacks.AlgebraicGeometry.FormalSpace.formalSpectrum Q) ∧
+        ∀ (Y : Stacks.AlgebraicGeometry.FormalSpace.EtaleCompletion A) (E : Stacks.AlgebraicGeometry.FormalSpace.QuotientSystem B S hS Y.completion)
+          (g : Stacks.AlgebraicGeometry.FormalSpace.ContinuousHom Q E), g.toRingHom = Y.structureMap →
+          Stacks.AlgebraicGeometry.FormalSpace.IsSurjective B S hS (Stacks.AlgebraicGeometry.FormalSpace.formalSpectrumMap hA g) → ∀ n : ℕ, 0 < n →
             letI : Algebra A Y.carrier := Y.str.toAlgebra
-            IsZero ((completedCechComplex Y.carrier J hJ).homology (n + 1)) := by
+            IsZero ((Stacks.AlgebraicGeometry.FormalSpace.completedCechComplex Y.carrier J hJ).homology (n + 1)) := by
   obtain ⟨A, hCR, hTS, hTR, hLT, Q, hWA, hcount, he⟩ :=
-    exists_quotientSystem_of_isCountablyIndexed B S hS hc
+    Stacks.AlgebraicGeometry.FormalSpace.exists_quotientSystem_of_isCountablyIndexed B S hS hc
   obtain ⟨J, hJmono, hJwid, hJbasis⟩ :=
-    exists_antitone_isWeakIdealOfDefinition_hasBasis hWA hcount
+    Stacks.AlgebraicGeometry.FormalSpace.exists_antitone_isWeakIdealOfDefinition_hasBasis hWA hcount
   exact ⟨A, hCR, hTS, hTR, hLT, hWA, Q, J, hJmono, hJwid, hJbasis, he,
     fun Y E g hg hcov n hn ↦
-      completedCechComplex_homology_isZero_of_isSurjective B S hS hWA J hJmono Y Q E g hg
+      Stacks.AlgebraicGeometry.FormalSpace.completedCechComplex_homology_isZero_of_isSurjective B S hS hWA J hJmono Y Q E g hg
         hcov n hn⟩
 
 end AlgebraicGeometry.FormalSpace

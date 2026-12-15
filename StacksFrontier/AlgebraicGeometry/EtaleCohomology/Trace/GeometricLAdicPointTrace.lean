@@ -33,7 +33,7 @@ bounded small étale site of [Stacks, Tag 021B].
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 open Stacks.Frobenius
 
 universe u
@@ -42,20 +42,20 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
   ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.obj X.property)
+  (topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-variable [IsNoetherian X.obj] [Fact ℓ.Prime]
+variable [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 variable (x : X.obj) [Finite (X.obj.residueField x)] {k : Type u} [Field k] [Fintype k]
   (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime]
@@ -67,15 +67,15 @@ geometric point over a rational point `y`, through a morphism `θ` of geometric 
 comparison of the two sites followed by the isomorphism of stalk functors induced by `θ`. -/
 def finiteLevelStalkRationalPointIso (F : LAdicSheaf.{u, u + 1} B X ℓ) (n : ℕ)
     (y : Spec (.of k) ⟶ X.obj)
-    (θ : GeometricPoint.Hom (rationalGeometricPoint kbar y) (geometricPointAt X.obj x)) :
+    (θ : AlgebraicGeometry.GeometricPoint.Hom (rationalGeometricPoint kbar y) (geometricPointAt X.obj x)) :
     finiteLevelStalk B X ℓ F (geometricPointAt X.obj x) n ≅
       (rationalPointStalkFunctor (ZMod (ℓ ^ (n + 1))) kbar y).obj
         (LAdicSheaf.etaleLevel B X ℓ F n) :=
-  haveI := smallEtalePointHom_isIso X.obj θ
-  ((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1)))
+  haveI := AlgebraicGeometry.smallEtalePointHom_isIso X.obj θ
+  ((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1)))
       (geometricPointAt X.obj x)).app (F.level n)).symm ≪≫
-    (GrothendieckTopology.Point.sheafFiberIsoOfIso (A := ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (asIso (smallEtalePointHom X.obj θ))).app (LAdicSheaf.etaleLevel B X ℓ F n)
+    (CategoryTheory.GrothendieckTopology.Point.sheafFiberIsoOfIso (A := ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
+      (asIso (AlgebraicGeometry.smallEtalePointHom X.obj θ))).app (LAdicSheaf.etaleLevel B X ℓ F n)
 
 /-- **The geometric Frobenius at a closed point and at a rational point over it, level by
 level.**  Let `x` be a point with finite residue field and `y` a rational point over a finite field
@@ -90,7 +90,7 @@ comparison by its naturality in the geometric point, `θ` by
 @[sga "4½ Rapport 1.5" "special case"]
 theorem exists_finiteLevelStalk_iso_frobenius_comm (hcard : Fintype.card k = p ^ q)
     (F : LAdicSheaf.{u, u + 1} B X ℓ) (n : ℕ) (y : Spec (.of k) ⟶ X.obj)
-    (θ : GeometricPoint.Hom (rationalGeometricPoint kbar y) (geometricPointAt X.obj x))
+    (θ : AlgebraicGeometry.GeometricPoint.Hom (rationalGeometricPoint kbar y) (geometricPointAt X.obj x))
     (hres : Nat.card (X.obj.residueField x) = Fintype.card k) :
     ∃ e : finiteLevelStalk B X ℓ F (geometricPointAt X.obj x) n ≅
         (rationalPointStalkFunctor (ZMod (ℓ ^ (n + 1))) kbar y).obj
@@ -98,14 +98,14 @@ theorem exists_finiteLevelStalk_iso_frobenius_comm (hcard : Fintype.card k = p ^
       finiteLevelStalkEnd B X ℓ F (frobeniusPointHom X.obj x) n ≫ e.hom =
         e.hom ≫ (geometricFrobeniusStalkFunctor (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1)))) kbar p q
           hcard y).app (LAdicSheaf.etaleLevel B X ℓ F n) := by
-  have := smallEtalePointHom_isIso X.obj θ
-  let e₁ := ((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1)))
+  have := AlgebraicGeometry.smallEtalePointHom_isIso X.obj θ
+  let e₁ := ((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1)))
       (geometricPointAt X.obj x)).app (F.level n)).symm
-  let e₂ := (GrothendieckTopology.Point.sheafFiberIsoOfIso
+  let e₂ := (CategoryTheory.GrothendieckTopology.Point.sheafFiberIsoOfIso
       (A := ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (asIso (smallEtalePointHom X.obj θ))).app (LAdicSheaf.etaleLevel B X ℓ F n)
+      (asIso (AlgebraicGeometry.smallEtalePointHom X.obj θ))).app (LAdicSheaf.etaleLevel B X ℓ F n)
   have h₁ := congrArg (fun α => α.app (F.level n))
-    (sheafEquivCompSheafFiberIso_inv_naturality.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1)))
+    (AlgebraicGeometry.sheafEquivCompSheafFiberIso_inv_naturality.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1)))
       (frobeniusPointHom X.obj x))
   have h₂ := congrArg (fun α => α.app (LAdicSheaf.etaleLevel B X ℓ F n))
     (frobeniusStalkFunctor_comm_of_hom_to (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1)))) X.obj x kbar
@@ -135,7 +135,7 @@ sheaf on the bounded small étale site is the trace of the geometric Frobenius o
 over it on the stalk of the level on Mathlib's small étale site. -/
 theorem trace_finiteLevelStalkEnd_frobeniusPointHom (hcard : Fintype.card k = p ^ q)
     (F : LAdicSheaf.{u, u + 1} B X ℓ) (n : ℕ) (y : Spec (.of k) ⟶ X.obj)
-    (θ : GeometricPoint.Hom (rationalGeometricPoint kbar y) (geometricPointAt X.obj x))
+    (θ : AlgebraicGeometry.GeometricPoint.Hom (rationalGeometricPoint kbar y) (geometricPointAt X.obj x))
     (hres : Nat.card (X.obj.residueField x) = Fintype.card k) :
     LinearMap.trace (ZMod (ℓ ^ (n + 1))) _
         (finiteLevelStalkEnd B X ℓ F (frobeniusPointHom X.obj x) n).hom =

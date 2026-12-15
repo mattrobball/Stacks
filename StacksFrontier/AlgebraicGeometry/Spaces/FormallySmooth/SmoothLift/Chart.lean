@@ -28,11 +28,13 @@ maps out of `Γ(W)`: a tangent vector is a `Γ(V)`-derivation `D : Γ(W) → CR`
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space.SmoothLift
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SmoothLift
 
@@ -40,61 +42,61 @@ open Stacks.SmoothLift
 
 section Affine
 
-variable {W W' : Scheme.{u}} [IsAffine W]
+variable {W W' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine W]
 
 /-- The ring map attached to a morphism `Spec A ⟶ W`. -/
-noncomputable def sharp {A : CommRingCat.{u}} (g : Spec A ⟶ W) : Γ(W, ⊤) ⟶ A :=
-  g.appTop ≫ (Scheme.ΓSpecIso A).hom
+noncomputable def sharp {A : CommRingCat.{u}} (g : AlgebraicGeometry.Spec A ⟶ W) : Γ(W, ⊤) ⟶ A :=
+  g.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso A).hom
 
 /-- The morphism `Spec A ⟶ W` attached to a ring map. -/
-noncomputable def flat {A : CommRingCat.{u}} (χ : Γ(W, ⊤) ⟶ A) : Spec A ⟶ W :=
-  Spec.map χ ≫ W.isoSpec.inv
+noncomputable def flat {A : CommRingCat.{u}} (χ : Γ(W, ⊤) ⟶ A) : AlgebraicGeometry.Spec A ⟶ W :=
+  AlgebraicGeometry.Spec.map χ ≫ W.isoSpec.inv
 
 /-- The global sections of `W.isoSpec.inv`, followed by `Γ(Spec Γ(W)) ≅ Γ(W)`, are the identity. -/
-theorem isoSpec_inv_appTop_comp : W.isoSpec.inv.appTop ≫ (Scheme.ΓSpecIso Γ(W, ⊤)).hom = 𝟙 _ := by
-  rw [← Scheme.toSpecΓ_appTop, ← Scheme.isoSpec_hom, ← Scheme.Hom.comp_appTop,
-    Iso.hom_inv_id, Scheme.Hom.id_appTop]
+theorem isoSpec_inv_appTop_comp : W.isoSpec.inv.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso Γ(W, ⊤)).hom = 𝟙 _ := by
+  rw [← AlgebraicGeometry.Scheme.toSpecΓ_appTop, ← AlgebraicGeometry.Scheme.isoSpec_hom, ← AlgebraicGeometry.Scheme.Hom.comp_appTop,
+    Iso.hom_inv_id, AlgebraicGeometry.Scheme.Hom.id_appTop]
 
 /-- `sharp` is a left inverse of `flat`. -/
 theorem sharp_flat {A : CommRingCat.{u}} (χ : Γ(W, ⊤) ⟶ A) : sharp (flat χ) = χ := by
-  rw [sharp, flat, Scheme.Hom.comp_appTop, Category.assoc, Scheme.ΓSpecIso_naturality,
+  rw [sharp, flat, AlgebraicGeometry.Scheme.Hom.comp_appTop, Category.assoc, AlgebraicGeometry.Scheme.ΓSpecIso_naturality,
     ← Category.assoc, isoSpec_inv_appTop_comp, Category.id_comp]
 
 /-- A morphism `Spec A ⟶ W` is determined by its ring map. -/
-theorem eq_of_sharp_eq {A : CommRingCat.{u}} {g g' : Spec A ⟶ W} (h : sharp g = sharp g') :
+theorem eq_of_sharp_eq {A : CommRingCat.{u}} {g g' : AlgebraicGeometry.Spec A ⟶ W} (h : sharp g = sharp g') :
     g = g' :=
-  ext_of_isAffine ((cancel_mono (Scheme.ΓSpecIso A).hom).mp h)
+  AlgebraicGeometry.ext_of_isAffine ((cancel_mono (AlgebraicGeometry.Scheme.ΓSpecIso A).hom).mp h)
 
 /-- `flat` is a left inverse of `sharp`. -/
-theorem flat_sharp {A : CommRingCat.{u}} (g : Spec A ⟶ W) : flat (sharp g) = g :=
+theorem flat_sharp {A : CommRingCat.{u}} (g : AlgebraicGeometry.Spec A ⟶ W) : flat (sharp g) = g :=
   eq_of_sharp_eq (sharp_flat _)
 
-omit [IsAffine W] in
+omit [AlgebraicGeometry.IsAffine W] in
 /-- The ring map of `Spec.map a ≫ g` is the ring map of `g` followed by `a`. -/
-theorem sharp_specMap_comp {A A' : CommRingCat.{u}} (a : A ⟶ A') (g : Spec A ⟶ W) :
-    sharp (Spec.map a ≫ g) = sharp g ≫ a := by
-  rw [sharp, sharp, Scheme.Hom.comp_appTop, Category.assoc, Scheme.ΓSpecIso_naturality,
+theorem sharp_specMap_comp {A A' : CommRingCat.{u}} (a : A ⟶ A') (g : AlgebraicGeometry.Spec A ⟶ W) :
+    sharp (AlgebraicGeometry.Spec.map a ≫ g) = sharp g ≫ a := by
+  rw [sharp, sharp, AlgebraicGeometry.Scheme.Hom.comp_appTop, Category.assoc, AlgebraicGeometry.Scheme.ΓSpecIso_naturality,
     Category.assoc]
 
-omit [IsAffine W] in
+omit [AlgebraicGeometry.IsAffine W] in
 /-- The ring map of `g ≫ k` is `k.appTop` followed by the ring map of `g`. -/
-theorem sharp_comp {A : CommRingCat.{u}} [IsAffine W'] (g : Spec A ⟶ W) (k : W ⟶ W') :
+theorem sharp_comp {A : CommRingCat.{u}} [AlgebraicGeometry.IsAffine W'] (g : AlgebraicGeometry.Spec A ⟶ W) (k : W ⟶ W') :
     sharp (g ≫ k) = k.appTop ≫ sharp g := by
-  rw [sharp, sharp, Scheme.Hom.comp_appTop, Category.assoc]
+  rw [sharp, sharp, AlgebraicGeometry.Scheme.Hom.comp_appTop, Category.assoc]
 
 /-- Precomposing `flat χ` with `Spec.map a` gives `flat (χ ≫ a)`. -/
 theorem flat_comp {A A' : CommRingCat.{u}} (a : A ⟶ A') (χ : Γ(W, ⊤) ⟶ A) :
-    Spec.map a ≫ flat χ = flat (χ ≫ a) :=
+    AlgebraicGeometry.Spec.map a ≫ flat χ = flat (χ ≫ a) :=
   eq_of_sharp_eq (by rw [sharp_specMap_comp, sharp_flat, sharp_flat])
 
 /-- Postcomposing `flat χ` with `k` gives `flat (k.appTop ≫ χ)`. -/
-theorem flat_comp_right {A : CommRingCat.{u}} [IsAffine W'] (χ : Γ(W, ⊤) ⟶ A) (k : W ⟶ W') :
+theorem flat_comp_right {A : CommRingCat.{u}} [AlgebraicGeometry.IsAffine W'] (χ : Γ(W, ⊤) ⟶ A) (k : W ⟶ W') :
     flat χ ≫ k = flat (k.appTop ≫ χ) :=
   eq_of_sharp_eq (by rw [sharp_comp, sharp_flat, sharp_flat])
 
 end Affine
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A morphism of schemes over `S` between objects of the site, as a morphism of the site. -/
 noncomputable def siteHom {U W : BigFppfOver B S hS}
@@ -141,8 +143,8 @@ theorem isSquareZero_zeroSec (R : Alg D) : IsSquareZeroClosedImmersion B S hS (z
 
 /-- The scheme of the object `objOf Rc φ h` of the site is affine. -/
 instance (Rc : CommRingCat.{u}) (φ : CommRingCat.of D.A ⟶ Rc) (h : #Rc < B.cutoff) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (objOf Rc φ h)) :=
-  inferInstanceAs (IsAffine (Spec Rc))
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (objOf Rc φ h)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec Rc))
 
 /-! ### Charts -/
 
@@ -154,8 +156,8 @@ structure Frame where
   W : BigFppfOver B S hS
   /-- The chart of the target. -/
   V : BigFppfOver B S hS
-  [affW : IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
-  [affV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+  [affW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
+  [affV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   /-- The chart morphism of the source. -/
   w : yoneda.obj W ⟶ 𝔓.X
   /-- The chart morphism of the target. -/
@@ -164,13 +166,13 @@ structure Frame where
   k : W ⟶ V
   hk : yoneda.map k ≫ v = w ≫ 𝔓.f
   /-- The chart morphism of the source is étale. -/
-  ew : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  ew : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf w
   /-- The chart morphism of the target is étale. -/
-  ev : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  ev : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf v
   /-- The morphism of charts is smooth. -/
-  sm : Smooth ((BigFppfOver.toScheme B S hS).map k)
+  sm : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map k)
 
 attribute [instance] Frame.affW Frame.affV
 
@@ -347,16 +349,16 @@ noncomputable abbrev Frame.kS : F.PV ⟶ F.PW := ((BigFppfOver.toScheme B S hS).
 
 /-- The factorisation of `x`, as a morphism of schemes out of a spectrum. -/
 noncomputable abbrev Framing.redS :
-    Spec (CommRingCat.of (Q D.C R.R)) ⟶ (BigFppfOver.toScheme B S hS).obj F.W :=
+    AlgebraicGeometry.Spec (CommRingCat.of (Q D.C R.R)) ⟶ (BigFppfOver.toScheme B S hS).obj F.W :=
   (BigFppfOver.toScheme B S hS).map Fr.red
 
 /-- The factorisation of `y`, as a morphism of schemes out of a spectrum. -/
 noncomputable abbrev Framing.baseS :
-    Spec (CommRingCat.of R.R) ⟶ (BigFppfOver.toScheme B S hS).obj F.V :=
+    AlgebraicGeometry.Spec (CommRingCat.of R.R) ⟶ (BigFppfOver.toScheme B S hS).obj F.V :=
   (BigFppfOver.toScheme B S hS).map Fr.base
 
 /-- The factorisations of `x` and `y` are compatible, as morphisms of schemes. -/
-theorem Framing.commS : Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (sqIdeal D.C R.R))) ≫
+theorem Framing.commS : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (sqIdeal D.C R.R))) ≫
     Fr.baseS = Fr.redS ≫ (BigFppfOver.toScheme B S hS).map F.k := by
   have := congrArg (BigFppfOver.toScheme B S hS).map Fr.comm
   simp only [Functor.map_comp] at this
@@ -433,8 +435,8 @@ theorem Framing.kS_chi (δ : Fr.Der) :
 /-- The morphism of schemes of `chi δ` lies over the factorisation of `y`. -/
 theorem Framing.flat_chi_k (δ : Fr.Der) :
     flat (Fr.chi δ) ≫ (BigFppfOver.toScheme B S hS).map F.k =
-      Spec.map (CommRingCat.ofHom (inlE D.C R.R)) ≫
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (sqIdeal D.C R.R))) ≫ Fr.baseS := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (inlE D.C R.R)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (sqIdeal D.C R.R))) ≫ Fr.baseS := by
   rw [flat_comp_right, Fr.kS_chi, ← flat_sharp Fr.baseS, flat_comp, flat_comp]
   simp only [Category.assoc]
   rfl
@@ -442,7 +444,7 @@ theorem Framing.flat_chi_k (δ : Fr.Der) :
 /-- The morphism of schemes of `chi δ` restricts to the factorisation of `x` along the zero
 section. -/
 theorem Framing.fstE_flat_chi (δ : Fr.Der) :
-    Spec.map (CommRingCat.ofHom (fstE D.C R.R)) ≫ flat (Fr.chi δ) = Fr.redS := by
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (fstE D.C R.R)) ≫ flat (Fr.chi δ) = Fr.redS := by
   rw [flat_comp, Fr.chi_fstE, Framing.lS, flat_sharp]
 
 /-- The morphism of schemes of `chi δ` lies over `retr R ≫ incl R ≫ Fr.base`. -/
@@ -477,21 +479,21 @@ noncomputable def Framing.tauOf (δ : Fr.Der) : Fr.Tau :=
 
 /-- A chart morphism of a tangent vector, as a morphism of schemes out of a spectrum. -/
 noncomputable abbrev Framing.tauS (τ : Fr.Tau) :
-    Spec (CommRingCat.of (E D.C R.R)) ⟶ (BigFppfOver.toScheme B S hS).obj F.W :=
+    AlgebraicGeometry.Spec (CommRingCat.of (E D.C R.R)) ⟶ (BigFppfOver.toScheme B S hS).obj F.W :=
   (BigFppfOver.toScheme B S hS).map τ.val
 
 /-- A chart morphism of a tangent vector restricts to the factorisation of `x` along the zero
 section, as morphisms of schemes. -/
 theorem Framing.tauS_zeroSec (τ : Fr.Tau) :
-    Spec.map (CommRingCat.ofHom (fstE D.C R.R)) ≫ Fr.tauS τ = Fr.redS :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (fstE D.C R.R)) ≫ Fr.tauS τ = Fr.redS :=
   (Functor.map_comp _ _ _).symm.trans (congrArg (BigFppfOver.toScheme B S hS).map τ.property.1)
 
 /-- A chart morphism of a tangent vector lies over the factorisation of `y`, as morphisms of
 schemes. -/
 theorem Framing.tauS_k (τ : Fr.Tau) :
     Fr.tauS τ ≫ (BigFppfOver.toScheme B S hS).map F.k =
-      Spec.map (CommRingCat.ofHom (inlE D.C R.R)) ≫
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (sqIdeal D.C R.R))) ≫ Fr.baseS := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (inlE D.C R.R)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (sqIdeal D.C R.R))) ≫ Fr.baseS := by
   have := congrArg (BigFppfOver.toScheme B S hS).map τ.property.2
   simp only [Functor.map_comp] at this
   exact this
@@ -575,13 +577,13 @@ abbrev Framing.RingLift : Type u :=
 
 /-- A chart morphism of a lift, as a morphism of schemes out of a spectrum. -/
 noncomputable abbrev Framing.zetaS (ζ : Fr.Zeta) :
-    Spec (CommRingCat.of R.R) ⟶ (BigFppfOver.toScheme B S hS).obj F.W :=
+    AlgebraicGeometry.Spec (CommRingCat.of R.R) ⟶ (BigFppfOver.toScheme B S hS).obj F.W :=
   (BigFppfOver.toScheme B S hS).map ζ.val
 
 /-- A chart morphism of a lift restricts to the factorisation of `x` on `Spec (R ⧸ CR)`, as
 morphisms of schemes. -/
 theorem Framing.zetaS_incl (ζ : Fr.Zeta) :
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (sqIdeal D.C R.R))) ≫ Fr.zetaS ζ = Fr.redS :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (sqIdeal D.C R.R))) ≫ Fr.zetaS ζ = Fr.redS :=
   (Functor.map_comp _ _ _).symm.trans (congrArg (BigFppfOver.toScheme B S hS).map ζ.property.1)
 
 /-- A chart morphism of a lift lies over the factorisation of `y`, as morphisms of schemes. -/
@@ -613,7 +615,7 @@ theorem Framing.toScheme_zetaHom (φ : Fr.RingLift) :
 theorem Framing.incl_zetaHom (φ : Fr.RingLift) : incl R ≫ Fr.zetaHom φ = Fr.red := by
   apply ext_toScheme
   rw [Functor.map_comp, Fr.toScheme_zetaHom]
-  change Spec.map _ ≫ flat φ.val = Fr.redS
+  change AlgebraicGeometry.Spec.map _ ≫ flat φ.val = Fr.redS
   rw [flat_comp, φ.property.1, Framing.lS, flat_sharp]
 
 /-- The chart morphism of a ring lift. -/
@@ -777,7 +779,7 @@ theorem Framing.flat_psi_k (φ : Fr.RingLift) (δ : Fr.Der) :
     flat (Fr.psi φ δ) ≫ (BigFppfOver.toScheme B S hS).map F.k =
       (BigFppfOver.toScheme B S hS).map (pProj R ≫ Fr.base) := by
   rw [flat_comp_right, Fr.kS_psi, Functor.map_comp]
-  change _ = Spec.map (CommRingCat.ofHom (pDiag R)) ≫ Fr.baseS
+  change _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (pDiag R)) ≫ Fr.baseS
   rw [← flat_comp, Framing.bS, flat_sharp]
 
 /-- The chart morphism out of the pushout `Spec (E ×_Q R)`. -/
@@ -898,13 +900,13 @@ noncomputable def Framing.pull : Framing F R' where
 /-- The ring map of the factorisation of `x` of a pulled back framing is the original one followed
 by `R ⧸ CR → R' ⧸ CR'`. -/
 theorem Framing.pull_lS : (Fr.pull h).lS = Fr.lS ≫ CommRingCat.ofHom (qMap D.C h) := by
-  change sharp (Spec.map (CommRingCat.ofHom (qMap D.C h)) ≫ Fr.redS) = _
+  change sharp (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (qMap D.C h)) ≫ Fr.redS) = _
   rw [sharp_specMap_comp, Framing.lS]
 
 /-- The ring map of the factorisation of `y` of a pulled back framing is the original one followed
 by `h`. -/
 theorem Framing.pull_bS : (Fr.pull h).bS = Fr.bS ≫ CommRingCat.ofHom h.toRingHom := by
-  change sharp (Spec.map (CommRingCat.ofHom h.toRingHom) ≫ Fr.baseS) = _
+  change sharp (AlgebraicGeometry.Spec.map (CommRingCat.ofHom h.toRingHom) ≫ Fr.baseS) = _
   rw [sharp_specMap_comp, Framing.bS]
 
 /-- The pushforward of a coordinate derivation along an algebra map. -/
@@ -970,3 +972,4 @@ theorem Framing.pullLift_symm (φ : Fr.RingLift) :
   rw [← w_app_comp, Fr.mO_zetaHom]
 
 end AlgebraicGeometry.Space.SmoothLift
+end Stacks

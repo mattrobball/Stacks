@@ -175,11 +175,13 @@ Stacks 0GD8 documents.
 * [Stacks Project, Tag 0GHZ](https://stacks.math.columbia.edu/tag/0GHZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -192,7 +194,7 @@ variable {C : Type*} [Category* C] [HasPullbacks C]
 /-- The comparison morphism `Z ×_V Z ⟶ W ×_V W` on self-products over `V` induced by a
 morphism `f : Z ⟶ W` over `V`. -/
 abbrev selfProductMap {Z W V : C} (f : Z ⟶ W) (i : W ⟶ V) :
-    pullback (f ≫ i) (f ≫ i) ⟶ pullback i i :=
+    Limits.pullback (f ≫ i) (f ≫ i) ⟶ Limits.pullback i i :=
   pullback.map (f ≫ i) (f ≫ i) i i f f (𝟙 V) (Category.comp_id _) (Category.comp_id _)
 
 /-- For a monomorphism `ι : X' ⟶ X` and a morphism `p : X ⟶ Y` the relative diagonal of
@@ -226,7 +228,7 @@ theorem isPullback_diagonal_comp_of_mono {X' X Y : C} (ι : X' ⟶ X) (p : X ⟶
 
 end Categorical
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   (D : QuotientSystem B S hS A)
 
@@ -244,7 +246,7 @@ formal algebraic space which is locally of finite type over `A` is locally Noeth
 the second half of the parenthetical aside opening the proof of Stacks 0GD9. -/
 abbrev SelfProductOverBaseIsLocallyNoetherian : Prop :=
   ∀ {Z : FppfSheaf B S hS} (q : Z ⟶ formalSpectrum D), IsLocallyNoetherian B S hS Z →
-    IsLocallyOfFiniteType B S hS q → IsLocallyNoetherian B S hS (pullback q q)
+    IsLocallyOfFiniteType B S hS q → IsLocallyNoetherian B S hS (Limits.pullback q q)
 
 /-- A closed immersion (**Stacks 0ANP**) and a representable étale chart are locally of finite
 type (**Stacks 0AM4**) and adic (**Stacks 0AQ3**). These are the two kinds of morphism the
@@ -284,8 +286,8 @@ the monomorphism assertion of **Stacks 0AN2** with **Stacks 0GHZ**. -/
 abbrev ChartSelfProductInputs {X' : FppfSheaf B S hS} (p' : X' ⟶ formalSpectrum D) : Prop :=
   ∀ (U : FppfSheaf B S hS) (a : U ⟶ X'), IsAffineFormalAlgebraicSpace B S hS U →
     IsNoetherian B S hS U → IsRepresentableEtale B S hS a →
-    IsLocallyNoetherian B S hS (pullback a a) ∧
-      IsLocallyNoetherian B S hS (pullback (a ≫ p') (a ≫ p')) ∧
+    IsLocallyNoetherian B S hS (Limits.pullback a a) ∧
+      IsLocallyNoetherian B S hS (Limits.pullback (a ≫ p') (a ≫ p')) ∧
         IsFlat B S hS (pullback.fst (a ≫ p') (a ≫ p') ≫ a ≫ p') ∧
           IsClosedImmersion B S hS (pullback.mapDesc a a p')
 
@@ -321,9 +323,9 @@ abbrev FlatPartIsBaseOrEmptyOfChartSelfProductsIso {X' : FppfSheaf B S hS}
 adic and locally of finite type, then its top edge is rig-étale and rig-surjective as soon as
 the diagonal of `p` is. -/
 private theorem isRigEtale_and_isRigSurjective_of_isPullback_diagonal
-    {W X Z V : FppfSheaf B S hS} {p : X ⟶ V} {q : W ⟶ Z} {r : W ⟶ X} {g : Z ⟶ pullback p p}
+    {W X Z V : FppfSheaf B S hS} {p : X ⟶ V} {q : W ⟶ Z} {r : W ⟶ X} {g : Z ⟶ Limits.pullback p p}
     (sq : IsPullback q r g (pullback.diagonal p)) (hX : IsLocallyNoetherian B S hS X)
-    (hY : IsLocallyNoetherian B S hS (pullback p p)) (hZ : IsLocallyNoetherian B S hS Z)
+    (hY : IsLocallyNoetherian B S hS (Limits.pullback p p)) (hZ : IsLocallyNoetherian B S hS Z)
     (h0AN2 : RelativeDiagonalIsLocallyOfFiniteType B S hS)
     (h0GD1 : RigEtaleStableUnderAdicBaseChange B S hS)
     (hg : IsLocallyOfFiniteType B S hS g ∧ IsAdicOnEveryAffineEtaleDiagramNoetherian B S hS g)
@@ -389,3 +391,4 @@ theorem isIso_mapDesc_of_isRigEtale_of_isRigSurjective_diagonal
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

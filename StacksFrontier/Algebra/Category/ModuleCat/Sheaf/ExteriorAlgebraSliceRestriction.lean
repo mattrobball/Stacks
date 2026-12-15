@@ -85,13 +85,15 @@ its uniqueness half is available here, as `UnitalHom.ext_of_coversTop`.
 * [Stacks Project, Tag 0BQY](https://stacks.math.columbia.edu/tag/0BQY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe t a v u
 
 namespace SheafOfModules.GradedAlgebra
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
   {M : SheafOfModules.{a} R} {A B : GradedAlgebra.{t, a} R}
@@ -205,6 +207,7 @@ theorem IsExteriorAlgebra.isIso_desc_app_of_coversTop {ι : M ⟶ A.piece 1}
 end SheafOfModules.GradedAlgebra
 
 namespace SheafOfModules.GradedAlgebra
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{a}}
   {A B : GradedAlgebra.{a, a} R}
@@ -224,3 +227,4 @@ theorem UnitalHom.ext_of_coversTop {I : Type*} {V : I → C} (hV : J.CoversTop V
 end SheafOfModules.GradedAlgebra
 
 end
+end Stacks

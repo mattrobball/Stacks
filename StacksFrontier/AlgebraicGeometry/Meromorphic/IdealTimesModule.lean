@@ -80,9 +80,10 @@ nowhere dense exceptional set.
 * [Stacks Project, Tag 02P0](https://stacks.math.columbia.edu/tag/02P0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.SheafOfModules.Invertible
 
 universe u
@@ -105,7 +106,7 @@ local instance : (Opens.grothendieckTopology X).WEqualsLocallyBijective
 /-- The category of sheaves of `𝒪_X`-modules is abelian. -/
 local instance : Abelian (_root_.SheafOfModules.{u} X.ringCatSheaf) := inferInstance
 
-open Scheme.Modules in
+open _root_.AlgebraicGeometry.Scheme.Modules in
 /-- The kernel of a morphism of quasi-coherent modules is quasi-coherent. This is
 `Stacks.AlgebraicGeometry.QcohLimits.isQuasicoherent_kernel`, restated as an ordinary lemma
 because that instance's binders are typed `X.Modules`, which is a `def`, so instance search does
@@ -471,12 +472,12 @@ theorem denominatorBadLocus_isClosed
     IsClosed (denominatorBadLocus X L s) := by
   let : Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ L).mpr hL
-  let : L.IsCoherent := Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isInvertible X L
-  let : (SheafOfModules.unit X.ringCatSheaf).IsCoherent :=
+  let : (Root.SheafOfModules.IsCoherent L) := Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isInvertible X L
+  let : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent X
   let : (SheafOfModules.unit X.ringCatSheaf).IsFiniteType :=
-    SheafOfModules.IsCoherent.isFiniteType
-  let : L.IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
+    Root.SheafOfModules.IsCoherent.isFiniteType
+  let : L.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   have key : ∀ {M N : SheafOfModules.{u} X.ringCatSheaf} [N.IsFiniteType] (f : M ⟶ N),
       IsClosed (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules (cokernel f)).supp := by
     intro M N _ f
@@ -703,7 +704,7 @@ private theorem eq_zero_of_stalk_eq_zero_at_associated_tensor
     tensorPower_isInvertible X.sheaf.obj X.ringCatSheaf.property L (-1)
   let : Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property W :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ W).mpr hWinv
-  have : W.IsCoherent := Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isInvertible X W
+  have : (Root.SheafOfModules.IsCoherent W) := Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isInvertible X W
   have : W.IsQuasicoherent :=
       (((Stacks.AlgebraicGeometry.CoherenceCriteria.coherent_tfae X W).out 1 2 rfl
         rfl).mp inferInstance).1
@@ -764,7 +765,7 @@ private theorem associated_not_mem_denominatorBadLocus
     [IsLocallyNoetherian X]
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
     (hs : IsRegularMeromorphicSection X.sheaf L s)
-    [F.IsCoherent] (hF : HasNoEmbeddedAssociatedPoints F)
+    [(Root.SheafOfModules.IsCoherent F)] (hF : HasNoEmbeddedAssociatedPoints F)
     (hSupp : (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F).supp = Set.univ)
     (x : X) (hx : x ∈ Stacks.Divisors.associatedPoints F) : x ∉ denominatorBadLocus X L s := by
   have hfull : SheafOfModules.supp F = Set.univ := by
@@ -801,7 +802,7 @@ private theorem kernel_compositions_eq_zero
     [IsLocallyNoetherian X]
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
     (hs : IsRegularMeromorphicSection X.sheaf L s)
-    [F.IsCoherent] (hF : HasNoEmbeddedAssociatedPoints F)
+    [(Root.SheafOfModules.IsCoherent F)] (hF : HasNoEmbeddedAssociatedPoints F)
     (hSupp : (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F).supp = Set.univ) :
     kernel.ι (actionMod X L F s) ≫ sectionTensorMod X L F s = 0 ∧
       kernel.ι (sectionTensorMod X L F s) ≫ Abelian.factorThruImage (actionMod X L F s) = 0 := by
@@ -811,7 +812,7 @@ private theorem kernel_compositions_eq_zero
         rfl).mp inferInstance).1
   let : Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ L).mpr hL
-  have : L.IsCoherent := Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isInvertible X L
+  have : (Root.SheafOfModules.IsCoherent L) := Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isInvertible X L
   have : L.IsQuasicoherent :=
       (((Stacks.AlgebraicGeometry.CoherenceCriteria.coherent_tfae X L).out 1 2 rfl
         rfl).mp inferInstance).1
@@ -873,7 +874,7 @@ noncomputable def denominatorIdealTimesModuleMul
     [IsLocallyNoetherian X]
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
     (hs : IsRegularMeromorphicSection X.sheaf L s)
-    [F.IsCoherent]
+    [(Root.SheafOfModules.IsCoherent F)]
     (hF : HasNoEmbeddedAssociatedPoints F)
     (hSupp : (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F).supp = Set.univ) :
       { f : denominatorIdealTimesModule X L F s ⟶
@@ -905,7 +906,7 @@ theorem denominatorIdealTimesModuleMul_mono
     [IsLocallyNoetherian X]
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
     (hs : IsRegularMeromorphicSection X.sheaf L s)
-    [F.IsCoherent]
+    [(Root.SheafOfModules.IsCoherent F)]
     (hF : HasNoEmbeddedAssociatedPoints F)
     (hSupp : (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F).supp = Set.univ) :
     Mono (denominatorIdealTimesModuleMul X L F s hL hs hF hSupp).val :=
@@ -940,7 +941,7 @@ theorem denominatorIdealTimesModuleMul_cokernel_supp
     [IsLocallyNoetherian X]
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
     (hs : IsRegularMeromorphicSection X.sheaf L s)
-    [F.IsCoherent]
+    [(Root.SheafOfModules.IsCoherent F)]
     (hF : HasNoEmbeddedAssociatedPoints F)
     (hSupp : (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F).supp = Set.univ) :
     (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules
@@ -959,3 +960,4 @@ theorem denominatorIdealTimesModuleMul_cokernel_supp
 end AlgebraicGeometry
 
 end
+end Stacks

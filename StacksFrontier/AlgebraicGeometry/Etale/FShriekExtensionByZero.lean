@@ -65,20 +65,22 @@ written and lets the rewriting go through unaided.
 * [Stacks Project, Tag 0F4Y](https://stacks.math.columbia.edu/tag/0F4Y)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open scoped Function
 
 universe u v w
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Vanishing of finite sums of sections -/
 
 section ZeroOpen
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v}) (U : SmallEtale B S hS)
 
 /-- A point at which two sections both vanish is a point at which their sum vanishes. -/
@@ -169,7 +171,7 @@ private theorem exists_sheaf_lift_of_range_subset
 
 /-- If two arrows of the small étale site have disjoint images, no nonempty object maps into
 both compatibly. -/
-private theorem ne_of_disjoint_ranges {B : BigEtaleSite.{u}} {S : Scheme.{u}}
+private theorem ne_of_disjoint_ranges {B : BigEtaleSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {A T P R : SmallEtale B S hS} (g : A ⟶ P) (c : T ⟶ P)
     (hd : Disjoint (Set.range ((SmallEtale.toScheme B S hS).map g))
       (Set.range ((SmallEtale.toScheme B S hS).map c)))
@@ -177,13 +179,13 @@ private theorem ne_of_disjoint_ranges {B : BigEtaleSite.{u}} {S : Scheme.{u}}
     a ≫ g ≠ b ≫ c := by
   intro hab
   have hp := congrArg (fun k => ((SmallEtale.toScheme B S hS).map k) (Classical.choice hR)) hab
-  simp only [Functor.map_comp, Scheme.Hom.comp_apply] at hp
+  simp only [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply] at hp
   exact Set.disjoint_left.mp hd ⟨_, rfl⟩ ⟨_, hp.symm⟩
 
 /-- The support of a section lies in a closed set `C` as soon as the section restricts to zero
 along every arrow whose image is disjoint from `C`. -/
 private theorem supportSection_subset_of_forall_disjoint_eq_zero (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{v})
     (P : SmallEtale B S hS) (s : F.obj.obj (op P))
     {C : Set ((SmallEtale.toScheme B S hS).obj P)} (hC : IsClosed C)
     (h : ∀ (T : SmallEtale B S hS) (c : T ⟶ P),
@@ -202,7 +204,7 @@ private theorem supportSection_subset_of_forall_disjoint_eq_zero (B : BigEtaleSi
 
 section Graph
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
 
 /-- Base change of an arrow of the small étale site commutes with the first projections. -/
 private theorem smallEtaleBaseChange_map_fst {Y Z : B.Scheme} (f : Y ⟶ Z)
@@ -263,20 +265,20 @@ private theorem graphLift_image (W : SmallEtale B U.obj.left.obj U.obj.left.prop
 
 /-- The image of a closed immersion admitting a left inverse `p` is proper over the target of
 `p`. -/
-public theorem isProperOver_range_of_comp_eq_id {Y Z : Scheme.{u}} (g : Z ⟶ Y) (p : Y ⟶ Z)
-    [IsClosedImmersion g] [LocallyOfFiniteType p] (hgp : g ≫ p = 𝟙 Z) :
+public theorem isProperOver_range_of_comp_eq_id {Y Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ Y) (p : Y ⟶ Z)
+    [AlgebraicGeometry.IsClosedImmersion g] [AlgebraicGeometry.LocallyOfFiniteType p] (hgp : g ≫ p = 𝟙 Z) :
     IsProperOver p ⟨Set.range g.base, g.isClosedEmbedding.isClosed_range⟩ := by
   refine (isProperOver_iff_exists_isProper p _).2 ⟨g.ker, ?_, ?_⟩
   · apply SetLike.coe_injective
     change (g.ker.support : Set _) = Set.range g.base
-    rw [Scheme.Hom.support_ker, IsClosed.closure_eq g.isClosedEmbedding.isClosed_range]
+    rw [AlgebraicGeometry.Scheme.Hom.support_ker, IsClosed.closure_eq g.isClosedEmbedding.isClosed_range]
   · have hcomp : g.ker.subschemeι ≫ p = inv g.toImage := by
-      rw [← cancel_epi g.toImage, ← Category.assoc, Scheme.Hom.toImage_imageι, hgp,
+      rw [← cancel_epi g.toImage, ← Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι, hgp,
         IsIso.hom_inv_id]
     rw [hcomp]
     infer_instance
 
-variable [IsSeparated (B.inclusion.map U.obj.hom)]
+variable [AlgebraicGeometry.IsSeparated (B.inclusion.map U.obj.hom)]
 
 /-- The extension by zero of a section along the graph of an étale object over `U` has support
 contained in that graph, hence proper over the test object. -/
@@ -293,7 +295,7 @@ private theorem graphSection_hasProperSupport
   let p : (SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).obj P ⟶
       (SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).obj W :=
     B.inclusion.map (pullback.fst Wₓ.obj.hom U.obj.hom)
-  have : IsClosedImmersion g := isClosedImmersion_map_smallEtaleGraph B X hX U W
+  have : AlgebraicGeometry.IsClosedImmersion g := isClosedImmersion_map_smallEtaleGraph B X hX U W
   let Zg : Closeds ((SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).obj P) :=
     ⟨Set.range g.base, g.isClosedEmbedding.isClosed_range⟩
   let s := (((abelianExtensionByZeroToPushforward B X hX U).app F).hom.app (op Wₓ))
@@ -303,7 +305,7 @@ private theorem graphSection_hasProperSupport
       g.isClosedEmbedding.isClosed_range fun T c hd =>
         abelianExtensionByZeroToPushforward_graph_compl B X hX U F W T c
           (fun _ hS a b => ne_of_disjoint_ranges _ _ hd hS a b) σ
-  have : LocallyOfFiniteType p :=
+  have : AlgebraicGeometry.LocallyOfFiniteType p :=
     MorphismProperty.of_isPullback
       ((IsPullback.of_hasPullback (Over.hom Wₓ.obj) U.obj.hom).flip.map B.inclusion)
       inferInstance
@@ -340,7 +342,7 @@ private theorem exists_abelianExtensionByZero_factor :
 /-- A section with proper support which vanishes on a whole fibre of the first projection
 vanishes over a Zariski open neighbourhood of the corresponding point of the test object. -/
 private theorem exists_open_restrict_eq_zero_of_fiber_zero {Y Z : B.Scheme} (f : Y ⟶ Z)
-    [LocallyOfFiniteType (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
     (G : Sheaf (SmallEtale.topology B Y.obj Y.property) AddCommGrpCat.{u + 1})
     (V : SmallEtale B Z.obj Z.property)
     (s : G.obj.obj (op ((smallEtaleBaseChange B f).obj V)))
@@ -356,7 +358,7 @@ private theorem exists_open_restrict_eq_zero_of_fiber_zero {Y Z : B.Scheme} (f :
   let q := B.inclusion.map (pullback.fst V.obj.hom f)
   let Zs : Closeds ((SmallEtale.toScheme B Y.obj Y.property).obj P) :=
     (zeroOpen B Y.obj Y.property G P s).compl
-  have : LocallyOfFiniteType q :=
+  have : AlgebraicGeometry.LocallyOfFiniteType q :=
     MorphismProperty.of_isPullback
       ((IsPullback.of_hasPullback V.obj.hom f).flip.map B.inclusion) inferInstance
   obtain ⟨O, hvO, hO⟩ := exists_opens_mem_disjoint_image_of_isProperOver q Zs hs v
@@ -409,7 +411,7 @@ end Graph
 
 /-- A section of `P' ⟶ V'` lying over an open `D` of `S ×_T Y` which maps isomorphically onto
 `Y` factors through `D` after composing with the map `P' ⟶ S ×_T Y`. -/
-private theorem comp_eq_of_section_openCopy {S T Y V' P' : Scheme.{u}} {q : S ⟶ T}
+private theorem comp_eq_of_section_openCopy {S T Y V' P' : AlgebraicGeometry.Scheme.{u}} {q : S ⟶ T}
     {b : Y ⟶ T} {D : (pullback q b).Opens} [IsIso (D.ι ≫ pullback.snd q b)] {ι : V' ⟶ Y}
     {q' : P' ⟶ V'} {c : P' ⟶ S} {δ : P' ⟶ pullback q b} (hδfst : δ ≫ pullback.fst q b = c)
     (hδsnd : δ ≫ pullback.snd q b = q' ≫ ι) {σ : V' ⟶ P'} (hσq : σ ≫ q' = 𝟙 V')
@@ -424,17 +426,17 @@ private theorem comp_eq_of_section_openCopy {S T Y V' P' : Scheme.{u}} {q : S �
 onto `Y`, and covering the points over `pt` lying over `Z`. For an open immersion `V' ⟶ Y` and the
 base change `P' ⟶ V'`, sections lying over the `D i` have pairwise disjoint images, and those
 images contain every point over a preimage of `pt` whose image in `S` lies in `Z`. -/
-private theorem sections_openCopies_disjoint_and_cover {S T Y V' P' : Scheme.{u}} {q : S ⟶ T}
+private theorem sections_openCopies_disjoint_and_cover {S T Y V' P' : AlgebraicGeometry.Scheme.{u}} {q : S ⟶ T}
     {b : Y ⟶ T} {n : ℕ} {D : Fin n → (pullback q b).Opens}
-    [∀ i, IsIso ((D i).ι ≫ pullback.snd q b)] (hpair : Pairwise (Disjoint on D))
+    [∀ i, IsIso ((D i).ι ≫ pullback.snd q b)] (hpair : _root_.Pairwise (Disjoint on D))
     {Z : Closeds S} {pt : Y}
-    (hsupport : ∀ p : (pullback q b : Scheme), pullback.snd q b p = pt →
+    (hsupport : ∀ p : (pullback q b : AlgebraicGeometry.Scheme), pullback.snd q b p = pt →
       pullback.fst q b p ∈ Z → ∃ i, p ∈ D i)
-    {ι : V' ⟶ Y} [IsOpenImmersion ι] {q' : P' ⟶ V'} {c : P' ⟶ S}
+    {ι : V' ⟶ Y} [AlgebraicGeometry.IsOpenImmersion ι] {q' : P' ⟶ V'} {c : P' ⟶ S}
     (hcart : IsPullback c q' q (ι ≫ b)) {σ : Fin n → (V' ⟶ P')} (hσq : ∀ i, σ i ≫ q' = 𝟙 V')
     (hσc : ∀ i, σ i ≫ c = ι ≫ inv ((D i).ι ≫ pullback.snd q b) ≫ (D i).ι ≫ pullback.fst q b)
     {x' : V'} (hx' : ι x' = pt) :
-    (Pairwise fun i j => Disjoint (Set.range (σ i)) (Set.range (σ j))) ∧
+    (_root_.Pairwise fun i j => Disjoint (Set.range (σ i)) (Set.range (σ j))) ∧
       ∀ z, q' z = x' → c z ∈ Z → ∃ i, z ∈ Set.range (σ i) := by
   let δ : P' ⟶ pullback q b :=
     pullback.lift c (q' ≫ ι) (by simpa only [Category.assoc] using hcart.w)
@@ -442,7 +444,7 @@ private theorem sections_openCopies_disjoint_and_cover {S T Y V' P' : Scheme.{u}
   have hδsnd : δ ≫ pullback.snd q b = q' ≫ ι := pullback.lift_snd _ _ _
   have hδcart : IsPullback δ q' (pullback.snd q b) ι :=
     IsPullback.of_right (by rwa [hδfst]) hδsnd (IsPullback.of_hasPullback q b)
-  have : IsOpenImmersion δ := MorphismProperty.of_isPullback hδcart.flip inferInstance
+  have : AlgebraicGeometry.IsOpenImmersion δ := MorphismProperty.of_isPullback hδcart.flip inferInstance
   have hσδ (i) := comp_eq_of_section_openCopy hδfst hδsnd (hσq i) (hσc i)
   have hmem (i) (z : V') : δ (σ i z) ∈ D i := by
     have h : δ (σ i z) = (D i).ι (inv ((D i).ι ≫ pullback.snd q b) (ι z)) :=
@@ -461,8 +463,8 @@ private theorem sections_openCopies_disjoint_and_cover {S T Y V' P' : Scheme.{u}
   obtain ⟨i, hi⟩ := hsupport (δ z) hzδ hzδZ
   refine ⟨i, q' z, δ.isOpenEmbedding.injective ?_⟩
   have hid : inv ((D i).ι ≫ pullback.snd q b) (pullback.snd q b (δ z)) =
-      (⟨δ z, hi⟩ : (↑(D i) : Scheme)) :=
-    congrArg (fun f => f (⟨δ z, hi⟩ : (↑(D i) : Scheme)))
+      (⟨δ z, hi⟩ : (↑(D i) : AlgebraicGeometry.Scheme)) :=
+    congrArg (fun f => f (⟨δ z, hi⟩ : (↑(D i) : AlgebraicGeometry.Scheme)))
       (IsIso.hom_inv_id ((D i).ι ≫ pullback.snd q b))
   have hpoint := congrArg (fun f => f (q' z)) (hσδ i)
   change δ (σ i (q' z)) = _ at hpoint
@@ -474,7 +476,7 @@ private theorem sections_openCopies_disjoint_and_cover {S T Y V' P' : Scheme.{u}
 
 section Disjoint
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
 
 /-- An arrow whose image misses the transported graph of `W` avoids that graph in the
 étale-test-object sense. -/
@@ -496,22 +498,22 @@ private theorem graph_disjoint_of_disjoint_ranges
 
 /-- Every point of a scheme étale over an object of the small étale site lies in the image of an
 open immersion from an object of that site, through which the structure morphism factors. -/
-private theorem exists_smallEtale_openImmersion_point (V : SmallEtale B X hX) {Y : Scheme.{u}}
-    (f : Y ⟶ (SmallEtale.toScheme B X hX).obj V) [Etale f] (y : Y) :
+private theorem exists_smallEtale_openImmersion_point (V : SmallEtale B X hX) {Y : AlgebraicGeometry.Scheme.{u}}
+    (f : Y ⟶ (SmallEtale.toScheme B X hX).obj V) [AlgebraicGeometry.Etale f] (y : Y) :
     ∃ (V' : SmallEtale B X hX) (g : V' ⟶ V) (ι : (SmallEtale.toScheme B X hX).obj V' ⟶ Y)
       (y' : (SmallEtale.toScheme B X hX).obj V'),
-      IsOpenImmersion ι ∧ (SmallEtale.toScheme B X hX).map g = ι ≫ f ∧ ι y' = y := by
-  obtain ⟨A, hA, hyA, _⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (x := y) (by simp)
+      AlgebraicGeometry.IsOpenImmersion ι ∧ (SmallEtale.toScheme B X hX).map g = ι ≫ f ∧ ι y' = y := by
+  obtain ⟨A, hA, hyA, _⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (x := y) (by simp)
   have : _root_.AlgebraicGeometry.IsAffine A.toScheme := hA
   have hsize : B.Contains A.toScheme :=
     (Scheme.size_le_of_locallyOfFiniteType (A.ι ≫ f)).trans_lt V.obj.left.property
   let k : B.obj A.toScheme hsize ⟶ V.obj.left := B.inclusion.preimage (A.ι ≫ f)
   let V' : SmallEtale B X hX := ⟨Over.mk (k ≫ V.obj.hom), by
-    change Etale (B.inclusion.map (k ≫ V.obj.hom))
+    change AlgebraicGeometry.Etale (B.inclusion.map (k ≫ V.obj.hom))
     rw [Functor.map_comp, B.inclusion.map_preimage]
     infer_instance⟩
   exact ⟨V', ObjectProperty.homMk (Over.homMk k), A.ι, ⟨y, hyA⟩,
-    (inferInstance : IsOpenImmersion A.ι), B.inclusion.map_preimage _, rfl⟩
+    (inferInstance : AlgebraicGeometry.IsOpenImmersion A.ι), B.inclusion.map_preimage _, rfl⟩
 
 /-- The object of the small étale site of `U` given by a morphism `γ` from `V'` to the base
 change of `U` to `V` which is étale over `U`. -/
@@ -519,11 +521,11 @@ private def sectionObj (V V' : SmallEtale B X hX)
     (γ : (SmallEtale.toScheme B X hX).obj V' ⟶
       (SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).obj
         ((smallEtaleBaseChange B U.obj.hom).obj V))
-    (hγ : Etale (γ ≫ B.inclusion.map (pullback.snd V.obj.hom U.obj.hom))) :
+    (hγ : AlgebraicGeometry.Etale (γ ≫ B.inclusion.map (pullback.snd V.obj.hom U.obj.hom))) :
     SmallEtale B U.obj.left.obj U.obj.left.property :=
   ⟨Over.mk (B.inclusion.preimage (γ ≫ B.inclusion.map (pullback.snd V.obj.hom U.obj.hom)) :
     V'.obj.left ⟶ U.obj.left), by
-      change Etale (B.inclusion.map (B.inclusion.preimage _))
+      change AlgebraicGeometry.Etale (B.inclusion.map (B.inclusion.preimage _))
       rw [B.inclusion.map_preimage]
       exact hγ⟩
 
@@ -535,7 +537,7 @@ private def sectionIso (V V' : SmallEtale B X hX) (g : V' ⟶ V)
         ((smallEtaleBaseChange B U.obj.hom).obj V))
     (hγq : γ ≫ B.inclusion.map (pullback.fst V.obj.hom U.obj.hom) =
       (SmallEtale.toScheme B X hX).map g)
-    (hγ : Etale (γ ≫ B.inclusion.map (pullback.snd V.obj.hom U.obj.hom))) :
+    (hγ : AlgebraicGeometry.Etale (γ ≫ B.inclusion.map (pullback.snd V.obj.hom U.obj.hom))) :
     (smallEtalePostcompose B X hX U).obj (sectionObj B X hX U V V' γ hγ) ≅ V' :=
   ObjectProperty.isoMk _ (Over.isoMk (Iso.refl V'.obj.left) (by
     change 𝟙 V'.obj.left ≫ V'.obj.hom =
@@ -559,7 +561,7 @@ private theorem sectionObj_graph (V V' : SmallEtale B X hX) (g : V' ⟶ V)
         ((smallEtaleBaseChange B U.obj.hom).obj V))
     (hγq : γ ≫ B.inclusion.map (pullback.fst V.obj.hom U.obj.hom) =
       (SmallEtale.toScheme B X hX).map g)
-    (hγ : Etale (γ ≫ B.inclusion.map (pullback.snd V.obj.hom U.obj.hom))) :
+    (hγ : AlgebraicGeometry.Etale (γ ≫ B.inclusion.map (pullback.snd V.obj.hom U.obj.hom))) :
     (SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).map
         (smallEtaleGraph B X hX U (sectionObj B X hX U V V' γ hγ) ≫
           (smallEtaleBaseChange B U.obj.hom).map (sectionIso B X hX U V V' g γ hγq hγ).hom) ≫
@@ -618,7 +620,7 @@ private theorem sectionObj_graph (V V' : SmallEtale B X hX) (g : V' ⟶ V)
   · change (bₛ ≫ cₛ) ≫ r = γ ≫ r
     rw [Category.assoc, hcsnd, hbsnd]
 
-variable [IsSeparated (B.inclusion.map U.obj.hom)]
+variable [AlgebraicGeometry.IsSeparated (B.inclusion.map U.obj.hom)]
   (F : Sheaf (SmallEtale.topology B U.obj.left.obj U.obj.left.property) AddCommGrpCat.{u + 1})
 
 /-- The support of the image of `graphLift` is contained in the transported graph. -/
@@ -634,8 +636,8 @@ private theorem graphLift_support_subset
   let P := (smallEtaleBaseChange B U.obj.hom).obj V
   let g := smallEtaleGraph B X hX U W ≫ (smallEtaleBaseChange B U.obj.hom).map e.hom
   let gs := (SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).map g
-  have : IsClosedImmersion gs := by
-    change IsClosedImmersion ((SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).map
+  have : AlgebraicGeometry.IsClosedImmersion gs := by
+    change AlgebraicGeometry.IsClosedImmersion ((SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).map
       (smallEtaleGraph B X hX U W) ≫
       (SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).map
         ((smallEtaleBaseChange B U.obj.hom).map e.hom))
@@ -654,7 +656,7 @@ private theorem exists_graph_sum_zeroOn (V : SmallEtale B X hX) (n : ℕ)
     (s : F.obj.obj (op ((smallEtaleBaseChange B U.obj.hom).obj V)))
     (Z : Set ((SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).obj
       ((smallEtaleBaseChange B U.obj.hom).obj V)))
-    (hd : Pairwise fun i j => Disjoint
+    (hd : _root_.Pairwise fun i j => Disjoint
       (Set.range ((SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).map
         (smallEtaleGraph B X hX U (W i) ≫
           (smallEtaleBaseChange B U.obj.hom).map (e i).hom)))
@@ -730,7 +732,7 @@ private theorem exists_local_preimage_of_fiber_agreement (V : SmallEtale B X hX)
         (s - (show F.obj.obj (op ((smallEtaleBaseChange B U.obj.hom).obj V)) from
           (((abelianExtensionByZeroToPushforward B X hX U).app F).hom.app (op V)) t))) :
     ∃ (W : SmallEtale B X hX) (g : W ⟶ V),
-      Etale ((SmallEtale.toScheme B X hX).map g) ∧
+      AlgebraicGeometry.Etale ((SmallEtale.toScheme B X hX).map g) ∧
       v ∈ Set.range ((SmallEtale.toScheme B X hX).map g) ∧
       F.obj.map ((smallEtaleBaseChange B U.obj.hom).map g).op s ∈
         Set.range (((abelianExtensionByZeroToPushforward B X hX U).app F).hom.app (op W)) := by
@@ -746,7 +748,7 @@ private theorem exists_local_preimage_of_fiber_agreement (V : SmallEtale B X hX)
   let g := openObjectι B X hX V O
   have hg := openObjectι_map B X hX V O
   refine ⟨W, g, ?_, ?_, ?_⟩
-  · exact hg ▸ (inferInstance : Etale O.ι)
+  · exact hg ▸ (inferInstance : AlgebraicGeometry.Etale O.ι)
   · rwa [openObjectι_range B X hX V O]
   · refine ⟨((abelianExtensionByZero B X hX U).obj F).obj.map g.op t, ?_⟩
     have hm := ConcreteCategory.congr_hom (α.hom.naturality g.op) t
@@ -755,21 +757,21 @@ private theorem exists_local_preimage_of_fiber_agreement (V : SmallEtale B X hX)
       sub_eq_zero.mp (by simpa only [map_sub] using hO)
     exact hm.trans hz.symm
 
-omit [IsSeparated (B.inclusion.map U.obj.hom)] in
+omit [AlgebraicGeometry.IsSeparated (B.inclusion.map U.obj.hom)] in
 /-- If a restriction of a section along an étale morphism `g` lies in the image of the extension
 by zero over an étale neighbourhood of a point, so does the section near the image of the point. -/
 private theorem exists_etale_nbhd_mem_range_comp (V V' : SmallEtale B X hX) (g : V' ⟶ V)
-    [Etale ((SmallEtale.toScheme B X hX).map g)]
+    [AlgebraicGeometry.Etale ((SmallEtale.toScheme B X hX).map g)]
     (s : F.obj.obj (op ((smallEtaleBaseChange B U.obj.hom).obj V)))
     (x' : (SmallEtale.toScheme B X hX).obj V')
     (h : ∃ (W : SmallEtale B X hX) (g' : W ⟶ V'),
-      Etale ((SmallEtale.toScheme B X hX).map g') ∧
+      AlgebraicGeometry.Etale ((SmallEtale.toScheme B X hX).map g') ∧
       x' ∈ Set.range ((SmallEtale.toScheme B X hX).map g') ∧
       F.obj.map ((smallEtaleBaseChange B U.obj.hom).map g').op
           (F.obj.map ((smallEtaleBaseChange B U.obj.hom).map g).op s) ∈
         Set.range (((abelianExtensionByZeroToPushforward B X hX U).app F).hom.app (op W))) :
     ∃ (W : SmallEtale B X hX) (g'' : W ⟶ V),
-      Etale ((SmallEtale.toScheme B X hX).map g'') ∧
+      AlgebraicGeometry.Etale ((SmallEtale.toScheme B X hX).map g'') ∧
       (SmallEtale.toScheme B X hX).map g x' ∈
         Set.range ((SmallEtale.toScheme B X hX).map g'') ∧
       F.obj.map ((smallEtaleBaseChange B U.obj.hom).map g'').op s ∈
@@ -778,7 +780,7 @@ private theorem exists_etale_nbhd_mem_range_comp (V V' : SmallEtale B X hX) (g :
   refine ⟨V'', g' ≫ g, ?_, ⟨z, ?_⟩, ?_⟩
   · rw [Functor.map_comp]
     infer_instance
-  · rw [Functor.map_comp, Scheme.Hom.comp_apply, hz]
+  · rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hz]
   · rwa [Functor.map_comp, op_comp, F.obj.map_comp, ConcreteCategory.comp_apply]
 
 /-- If `V' ⟶ V` factors through an étale `Y ⟶ V` over which the base change of `U` has disjoint
@@ -786,21 +788,21 @@ copies of `Y` covering the support of `s` over the point below `x'`, then `s` li
 of the extension by zero over an étale neighbourhood of the image of `x'`. -/
 private theorem exists_etale_nbhd_mem_range_of_openCopies (V V' : SmallEtale B X hX)
     (g : V' ⟶ V) (s : F.obj.obj (op ((smallEtaleBaseChange B U.obj.hom).obj V)))
-    (hs : properSupportSections B U.obj.hom F V s) {Y : Scheme.{u}}
-    (b : Y ⟶ (SmallEtale.toScheme B X hX).obj V) [Etale b]
-    (ι : (SmallEtale.toScheme B X hX).obj V' ⟶ Y) [IsOpenImmersion ι]
+    (hs : properSupportSections B U.obj.hom F V s) {Y : AlgebraicGeometry.Scheme.{u}}
+    (b : Y ⟶ (SmallEtale.toScheme B X hX).obj V) [AlgebraicGeometry.Etale b]
+    (ι : (SmallEtale.toScheme B X hX).obj V' ⟶ Y) [AlgebraicGeometry.IsOpenImmersion ι]
     (hg : (SmallEtale.toScheme B X hX).map g = ι ≫ b)
     (q : (SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).obj
       ((smallEtaleBaseChange B U.obj.hom).obj V) ⟶ (SmallEtale.toScheme B X hX).obj V)
     (hq : q = B.inclusion.map (pullback.fst V.obj.hom U.obj.hom)) {n : ℕ}
     (D : Fin n → (pullback q b).Opens) [∀ i, IsIso ((D i).ι ≫ pullback.snd q b)]
-    (hpair : Pairwise (Disjoint on D)) {pt : Y}
-    (hsupport : ∀ p : (pullback q b : Scheme), pullback.snd q b p = pt →
+    (hpair : _root_.Pairwise (Disjoint on D)) {pt : Y}
+    (hsupport : ∀ p : (pullback q b : AlgebraicGeometry.Scheme), pullback.snd q b p = pt →
       pullback.fst q b p ∈ (zeroOpen B U.obj.left.obj U.obj.left.property F
         ((smallEtaleBaseChange B U.obj.hom).obj V) s).compl → ∃ i, p ∈ D i)
     (x' : (SmallEtale.toScheme B X hX).obj V') (hx' : ι x' = pt) :
     ∃ (W : SmallEtale B X hX) (g' : W ⟶ V),
-      Etale ((SmallEtale.toScheme B X hX).map g') ∧
+      AlgebraicGeometry.Etale ((SmallEtale.toScheme B X hX).map g') ∧
       (SmallEtale.toScheme B X hX).map g x' ∈
         Set.range ((SmallEtale.toScheme B X hX).map g') ∧
       F.obj.map ((smallEtaleBaseChange B U.obj.hom).map g').op s ∈
@@ -808,8 +810,8 @@ private theorem exists_etale_nbhd_mem_range_of_openCopies (V V' : SmallEtale B X
   let P := (smallEtaleBaseChange B U.obj.hom).obj V
   let r : (SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).obj P ⟶ U.obj.left.obj :=
     B.inclusion.map (pullback.snd V.obj.hom U.obj.hom)
-  have : Etale r := P.property
-  have : Etale ((SmallEtale.toScheme B X hX).map g) := by
+  have : AlgebraicGeometry.Etale r := P.property
+  have : AlgebraicGeometry.Etale ((SmallEtale.toScheme B X hX).map g) := by
     rw [hg]
     infer_instance
   let γ (i) : (SmallEtale.toScheme B X hX).obj V' ⟶
@@ -818,7 +820,7 @@ private theorem exists_etale_nbhd_mem_range_of_openCopies (V V' : SmallEtale B X
   have hγq (i) : γ i ≫ q = ι ≫ b := by
     simp only [γ, Category.assoc, pullback.condition]
     rw [← Category.assoc (D i).ι, IsIso.inv_hom_id_assoc]
-  have hγ (i) : Etale (γ i ≫ r) := by
+  have hγ (i) : AlgebraicGeometry.Etale (γ i ≫ r) := by
     dsimp only [γ]
     infer_instance
   have hγq' (i) : γ i ≫ B.inclusion.map (pullback.fst V.obj.hom U.obj.hom) =
@@ -859,7 +861,7 @@ private theorem exists_etale_nbhd_mem_range_of_properSupportSections (V : SmallE
     (s : F.obj.obj (op ((smallEtaleBaseChange B U.obj.hom).obj V)))
     (hs : properSupportSections B U.obj.hom F V s) (x : (SmallEtale.toScheme B X hX).obj V) :
     ∃ (W : SmallEtale B X hX) (g : W ⟶ V),
-      Etale ((SmallEtale.toScheme B X hX).map g) ∧
+      AlgebraicGeometry.Etale ((SmallEtale.toScheme B X hX).map g) ∧
       x ∈ Set.range ((SmallEtale.toScheme B X hX).map g) ∧
       F.obj.map ((smallEtaleBaseChange B U.obj.hom).map g).op s ∈
         Set.range (((abelianExtensionByZeroToPushforward B X hX U).app F).hom.app (op W)) := by
@@ -868,17 +870,17 @@ private theorem exists_etale_nbhd_mem_range_of_properSupportSections (V : SmallE
       (SmallEtale.toScheme B X hX).obj V :=
     B.inclusion.map (pullback.fst V.obj.hom U.obj.hom)
   have hq := (IsPullback.of_hasPullback V.obj.hom U.obj.hom).flip.map B.inclusion
-  have : Etale q := MorphismProperty.of_isPullback hq inferInstance
-  have : IsSeparated q := MorphismProperty.of_isPullback hq inferInstance
+  have : AlgebraicGeometry.Etale q := MorphismProperty.of_isPullback hq inferInstance
+  have : AlgebraicGeometry.IsSeparated q := MorphismProperty.of_isPullback hq inferInstance
   obtain ⟨N, R, n, D, hcover, hpair, hdis, hiso, hsupport⟩ :=
     exists_etaleNeighborhood_openCopies_decomposition_of_isProperOver q
       (zeroOpen B U.obj.left.obj U.obj.left.property F P s).compl hs x
   obtain ⟨V', g, ι, x', hι, hg, hxι⟩ :=
     exists_smallEtale_openImmersion_point B X hX V N.toBase N.point
-  have : IsOpenImmersion ι := hι
+  have : AlgebraicGeometry.IsOpenImmersion ι := hι
   have : ∀ i, IsIso ((D i).ι ≫ pullback.snd q N.toBase) := hiso
   have hxg : (SmallEtale.toScheme B X hX).map g x' = x := by
-    rw [hg, Scheme.Hom.comp_apply, hxι]
+    rw [hg, AlgebraicGeometry.Scheme.Hom.comp_apply, hxι]
     exact N.map_point
   rw [← hxg]
   exact exists_etale_nbhd_mem_range_of_openCopies B X hX U F V V' g s hs N.toBase ι hg q rfl D
@@ -888,12 +890,12 @@ end Disjoint
 
 /-- A section of an abelian étale sheaf which lies in the image of a morphism of sheaves after
 restriction to an étale neighbourhood of each of its points lies locally in that image. -/
-private theorem imageSieve_mem_of_pointwise_local_range (B : BigEtaleSite.{u}) (X : Scheme.{u})
+private theorem imageSieve_mem_of_pointwise_local_range (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u})
     (hX : B.Contains X) {F G : Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u + 1}}
     (f : F ⟶ G) (V : SmallEtale B X hX) (s : G.obj.obj (op V))
     (hs : ∀ x : (SmallEtale.toScheme B X hX).obj V,
       ∃ (W : SmallEtale B X hX) (g : W ⟶ V),
-        Etale ((SmallEtale.toScheme B X hX).map g) ∧
+        AlgebraicGeometry.Etale ((SmallEtale.toScheme B X hX).map g) ∧
         x ∈ Set.range ((SmallEtale.toScheme B X hX).map g) ∧
         G.obj.map g.op s ∈ Set.range (f.hom.app (op W))) :
     Presheaf.imageSieve f.hom s ∈ SmallEtale.topology B X hX V := by
@@ -903,14 +905,14 @@ private theorem imageSieve_mem_of_pointwise_local_range (B : BigEtaleSite.{u}) (
     I₀ := ULift.{u + 1} ((SmallEtale.toScheme B X hX).obj V)
     X i := (SmallEtale.toScheme B X hX).obj (W i.down)
     f i := (SmallEtale.toScheme B X hX).map (g i.down) }
-  have hE : E.presieve₀ ∈ Scheme.etalePrecoverage _ :=
-    (Scheme.presieve₀_mem_precoverage_iff E).mpr
+  have hE : E.presieve₀ ∈ AlgebraicGeometry.Scheme.etalePrecoverage _ :=
+    (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff E).mpr
       ⟨fun x => ⟨⟨x⟩, hx x⟩, fun i => hg i.down⟩
   obtain ⟨R, hR, ⟨θ⟩⟩ := BigEtaleSite.exists_covering_refining_etale_cover B E hE
-  have hRet (i) : Etale (B.inclusion.map (R.f i)) :=
-    ((Scheme.presieve₀_mem_precoverage_iff (R.map B.inclusion)).mp hR.1).2 i
+  have hRet (i) : AlgebraicGeometry.Etale (B.inclusion.map (R.f i)) :=
+    ((AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (R.map B.inclusion)).mp hR.1).2 i
   let A (i) : SmallEtale B X hX := ⟨Over.mk (R.f i ≫ V.obj.hom), by
-    change Etale (B.inclusion.map (R.f i ≫ V.obj.hom))
+    change AlgebraicGeometry.Etale (B.inclusion.map (R.f i ≫ V.obj.hom))
     rw [Functor.map_comp]
     have := hRet i
     infer_instance⟩
@@ -944,8 +946,8 @@ private theorem imageSieve_mem_of_pointwise_local_range (B : BigEtaleSite.{u}) (
 direct image is precisely the proper-support subsheaf. -/
 @[stacks 0F4Y]
 public theorem abelianExtensionByZeroToPushforward_range_eq_fShriekSubsheaf
-    (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
-    [IsSeparated (B.inclusion.map U.obj.hom)]
+    (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map U.obj.hom)]
     (F : Sheaf (SmallEtale.topology B U.obj.left.obj U.obj.left.property) AddCommGrpCat.{u + 1})
     (V : SmallEtale B X hX) :
     Set.range (((abelianExtensionByZeroToPushforward B X hX U).app F).hom.app (op V)) =
@@ -964,3 +966,4 @@ public theorem abelianExtensionByZeroToPushforward_range_eq_fShriekSubsheaf
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

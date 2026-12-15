@@ -94,9 +94,10 @@ covers a tag.
 * [Stacks Project, Tag 0661](https://stacks.math.columbia.edu/tag/0661)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor StacksDraft.DerivedHom
+open _root_.CategoryTheory _root_.CategoryTheory.Functor StacksDraft.DerivedHom
 open CochainComplex.DerivedTensor
 open CochainComplex.DerivedExtensionScalars
 
@@ -408,3 +409,4 @@ theorem tensorComparisonCompatibility_of_kFlat_resolution
 end Dualizing
 
 end
+end Stacks

@@ -85,15 +85,17 @@ absolute Noetherian approximation is in
 * [Stacks Project, Tag 0EVA](https://stacks.math.columbia.edu/tag/0EVA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The conclusion of Stacks Project, Tag 0EVC.** There are a centre `Z` on `Y` and a centre
 `Z·𝒪_X` on `X`, a modification `b : Y' ⟶ Y` and a modification `c : X' ⟶ X` making both the
@@ -105,44 +107,44 @@ The remaining two assertions of the tag — that the lower and the top square ar
 consequences of this shape, by `AlgebraicGeometry.lowerSquareIso` and
 `AlgebraicGeometry.topSquareIso`. -/
 public def HasFlatAlmostBlowUpSquarePair (f : X ⟶ Y) (V : Y.Opens) : Prop :=
-  ∃ (Z : Y.IdealSheafData) (Y' : Scheme.{u}) (b : Y' ⟶ Y) (X' : Scheme.{u}) (c : X' ⟶ X)
+  ∃ (Z : Y.IdealSheafData) (Y' : AlgebraicGeometry.Scheme.{u}) (b : Y' ⟶ Y) (X' : AlgebraicGeometry.Scheme.{u}) (c : X' ⟶ X)
       (g : X' ⟶ Y'),
     IsAlmostBlowUpSquare Z b ∧ IsAlmostBlowUpSquare (Z.comap f) c ∧
       Disjoint (V : Set Y) (Z.support : Set Y) ∧
-        g ≫ b = c ≫ f ∧ Flat g ∧ FinitePresentation g
+        g ≫ b = c ≫ f ∧ AlgebraicGeometry.Flat g ∧ FinitePresentation g
 
 /-- **The lower square of the diagram of Stacks Project, Tag 0EVC is cartesian.** The centre `T`
 of the right-hand almost blowup square, namely the closed subscheme cut out by `Z·𝒪_X`, is the
 fibre product of `X ⟶ Y` with the centre `Z` of the left-hand square. -/
 public def lowerSquareIso (f : X ⟶ Y) (Z : Y.IdealSheafData) :
-    (Z.comap f).subscheme ≅ pullback f Z.subschemeι :=
+    (Z.comap f).subscheme ≅ Limits.pullback f Z.subschemeι :=
   Z.comapIso f
 
 /-- The inverse image of `Z·𝒪_X` in `X'` and the inverse image of `Z·𝒪_{Y'}` in `X'` agree, as
 soon as the two routes `X' ⟶ Y` agree: both are the inverse image of `Z` along the common
 composite. -/
-public theorem comap_comap_eq_comap_comap {X' Y' : Scheme.{u}} (f : X ⟶ Y) (b : Y' ⟶ Y)
+public theorem comap_comap_eq_comap_comap {X' Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (b : Y' ⟶ Y)
     (c : X' ⟶ X) (g : X' ⟶ Y') (Z : Y.IdealSheafData) (h : g ≫ b = c ≫ f) :
     (Z.comap f).comap c = (Z.comap b).comap g := by
-  rw [← Scheme.IdealSheafData.comap_comp Z c f, ← Scheme.IdealSheafData.comap_comp Z g b, h]
+  rw [← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp Z c f, ← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp Z g b, h]
 
 /-- **The top square of the diagram of Stacks Project, Tag 0EVC is cartesian.** The exceptional
 subscheme `D` of the right-hand almost blowup square, namely the closed subscheme cut out by
 `(Z·𝒪_X)·𝒪_{X'}`, is the fibre product of `X' ⟶ Y'` with the exceptional subscheme `E` of the
 left-hand square. -/
-public def topSquareIso {X' Y' : Scheme.{u}} (f : X ⟶ Y) (b : Y' ⟶ Y) (c : X' ⟶ X)
+public def topSquareIso {X' Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (b : Y' ⟶ Y) (c : X' ⟶ X)
     (g : X' ⟶ Y') (Z : Y.IdealSheafData) (h : g ≫ b = c ≫ f) :
-    ((Z.comap f).comap c).subscheme ≅ pullback g (Z.comap b).subschemeι :=
+    ((Z.comap f).comap c).subscheme ≅ Limits.pullback g (Z.comap b).subschemeι :=
   eqToIso (congrArg (fun I : X'.IdealSheafData ↦ I.subscheme)
     (comap_comap_eq_comap_comap f b c g Z h)) ≪≫ (Z.comap b).comapIso g
 
 /-- Over a locally Noetherian base every centre is finitely generated, so its blowup square is an
 almost blowup square. -/
 private theorem isAlmostBlowUpSquare_blowUpToBase_of_isLocallyNoetherian
-    [IsLocallyNoetherian Y] (I : Y.IdealSheafData) :
+    [AlgebraicGeometry.IsLocallyNoetherian Y] (I : Y.IdealSheafData) :
     IsAlmostBlowUpSquare I (blowUpToBase I) :=
   isAlmostBlowUpSquare_blowUpToBase_of_fg I fun U ↦
-    have := IsLocallyNoetherian.component_noetherian U
+    have := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
     Ideal.fg_of_isNoetherianRing _
 
 /-- **The diagram of Stacks Project, Tag 0EVC from a flattening centre.** Given a centre `J` on a
@@ -157,18 +159,18 @@ of the strict transform with the blowup of the inverse-image centre (tag 080E), 
 flatness comes from; it is of finite presentation because it is of finite type over the locally
 Noetherian `Y'`. -/
 public theorem hasFlatAlmostBlowUpSquarePair_of_flat_strictTransformToBlowUp
-    [IsLocallyNoetherian Y] (f : X ⟶ Y) (hf : FinitePresentation f) (V : Y.Opens)
+    [AlgebraicGeometry.IsLocallyNoetherian Y] (f : X ⟶ Y) (hf : FinitePresentation f) (V : Y.Opens)
     (J : Y.IdealSheafData) (hJdisj : Disjoint (V : Set Y) (J.support : Set Y))
-    (hJflat : Flat (strictTransformToBlowUp f J)) :
+    (hJflat : AlgebraicGeometry.Flat (strictTransformToBlowUp f J)) :
     HasFlatAlmostBlowUpSquarePair f V := by
-  have hlfp : LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
-  have hqc : QuasiCompact f := hf.quasiCompact
-  have hLNX : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have hLNY' : IsLocallyNoetherian (blowUp J) :=
-    LocallyOfFiniteType.isLocallyNoetherian (blowUpToBase J)
+  have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
+  have hqc : AlgebraicGeometry.QuasiCompact f := hf.quasiCompact
+  have hLNX : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have hLNY' : AlgebraicGeometry.IsLocallyNoetherian (blowUp J) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (blowUpToBase J)
   have hiso : IsIso (strictTransformBlowUpIso f J).inv.left :=
     (Over.forget X).map_isIso (strictTransformBlowUpIso f J).inv
-  have hflat : Flat (strictTransformToBlowUp f J) := hJflat
+  have hflat : AlgebraicGeometry.Flat (strictTransformToBlowUp f J) := hJflat
   refine ⟨J, blowUp J, blowUpToBase J, blowUp (J.comap f), blowUpToBase (J.comap f),
     (strictTransformBlowUpIso f J).inv.left ≫ strictTransformToBlowUp f J,
     isAlmostBlowUpSquare_blowUpToBase_of_isLocallyNoetherian J,
@@ -202,17 +204,18 @@ tag 081R; `AlgebraicGeometry.finitePresentationHasAffineChartFlatteningCentre` s
 `f` is flat over `V`. The tag's remaining hypothesis that `X_V ⟶ V` be flat is not assumed
 separately, because in the source it enters only through that affine case; so the statement below
 is a generalization in that respect. -/
-public theorem hasFlatAlmostBlowUpSquarePair [IsLocallyNoetherian Y] [CompactSpace Y]
+public theorem hasFlatAlmostBlowUpSquarePair [AlgebraicGeometry.IsLocallyNoetherian Y] [CompactSpace Y]
     [QuasiSeparatedSpace Y] (f : X ⟶ Y) (hf : FinitePresentation f) (V : Y.Opens)
-    (hV : IsCompact (V : Set Y)) (H : AffineChartFlatteningCentre f X.unitModule V) :
+    (hV : IsCompact (V : Set Y)) (H : AffineChartFlatteningCentre f (AlgebraicGeometry.Scheme.unitModule X) V) :
     HasFlatAlmostBlowUpSquarePair f V := by
-  have hlfp : LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
-  have hqc : QuasiCompact f := hf.quasiCompact
-  have hqs : QuasiSeparated f := hf.quasiSeparated
-  have hlft : LocallyOfFiniteType f := inferInstance
+  have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
+  have hqc : AlgebraicGeometry.QuasiCompact f := hf.quasiCompact
+  have hqs : AlgebraicGeometry.QuasiSeparated f := hf.quasiSeparated
+  have hlft : AlgebraicGeometry.LocallyOfFiniteType f := inferInstance
   obtain ⟨J, -, hJdisj, -, hJflat⟩ := exists_isAdmissibleBlowup_flat_strictTransform f V hV H
   exact hasFlatAlmostBlowUpSquarePair_of_flat_strictTransformToBlowUp f hf V J hJdisj hJflat
 
 end AlgebraicGeometry
 
 end
+end Stacks

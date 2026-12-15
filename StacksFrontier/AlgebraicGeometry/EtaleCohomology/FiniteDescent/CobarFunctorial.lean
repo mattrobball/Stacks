@@ -94,14 +94,14 @@ variable {A : Type u₁} [Category.{v₁} A] {B : Type u₂} [Category.{v₂} B]
 endofunctors of `Aᵒᵖ`. The cofaces whisker the counit `cod adj = η.op` of the comonad `T.op` into
 the `n + 2` available slots, so this is the usual differential of a cosimplicial object, read in
 the opposite category. -/
-public def opDiff (n : ℕ) : (mnd L R).op.iterate (n + 2) ⟶ (mnd L R).op.iterate (n + 1) :=
-  ∑ i : Fin (n + 2), (-1 : ℤ) ^ (i : ℕ) • Godement.face (cod adj) (n + 1) i
+public def opDiff (n : ℕ) : (CategoryTheory.Functor.iterate (mnd L R).op (n + 2)) ⟶ (CategoryTheory.Functor.iterate (mnd L R).op (n + 1)) :=
+  ∑ i : Fin (n + 2), (-1 : ℤ) ^ (i : ℕ) • CategoryTheory.Godement.face (cod adj) (n + 1) i
 
 /-- **The differentials of the augmented cobar complex.** `cobarDiff adj n : T^{n+1} ⟶ T^{n+2}` is
 the alternating sum of the cofaces, which insert the unit `η : 𝟭 A ⟶ T` of the adjunction into each
 of the `n + 2` slots of `T^{n+2}`. It is a transformation of endofunctors of `A`: the cobar
 construction makes no choices, so the differential exists before any object is plugged in. -/
-public def cobarDiff (n : ℕ) : (mnd L R).iterate (n + 1) ⟶ (mnd L R).iterate (n + 2) :=
+public def cobarDiff (n : ℕ) : (CategoryTheory.Functor.iterate (mnd L R) (n + 1)) ⟶ (CategoryTheory.Functor.iterate (mnd L R) (n + 2)) :=
   NatTrans.unop (eqToHom (op_iterate (mnd L R) (n + 2)).symm ≫ opDiff adj n ≫
     eqToHom (op_iterate (mnd L R) (n + 1)))
 
@@ -129,9 +129,9 @@ omit [Abelian B] in
 faces are the components of the Godement faces at `op X`: it is the component at `op X` of the
 alternating sum `Stacks.Cobar.opDiff`. -/
 public theorem alternatingFaceMapComplex_d_app_eq (X : A) (S : SimplicialObject Aᵒᵖ)
-    (h : ∀ n : ℕ, S.obj (op ⦋n⦌) = ((mnd L R).op.iterate (n + 1)).obj (op X))
+    (h : ∀ n : ℕ, S.obj (op ⦋n⦌) = ((CategoryTheory.Functor.iterate (mnd L R).op (n + 1))).obj (op X))
     (hδ : ∀ (n : ℕ) (j : Fin (n + 2)),
-      S.δ j = eqToHom (h (n + 1)) ≫ (Godement.face (cod adj) (n + 1) j).app (op X) ≫
+      S.δ j = eqToHom (h (n + 1)) ≫ (CategoryTheory.Godement.face (cod adj) (n + 1) j).app (op X) ≫
         eqToHom (h n).symm)
     (n : ℕ) :
     (AlternatingFaceMapComplex.obj S).d (n + 1) n
@@ -148,10 +148,10 @@ differential of the alternating face map complex of *any* cobar resolution of `X
 term with `op (T^{n+1} X)`. This is what lets the facts proved in `Aᵒᵖ` about the Godement
 resolution be read as facts about these differentials. -/
 public theorem op_cobarDiff_app_eq (X : A) (Z : SimplicialObject.Augmented Aᵒᵖ)
-    (h : ∀ n : ℕ, Z.left.obj (op ⦋n⦌) = ((mnd L R).op.iterate (n + 1)).obj (op X))
-    (hobj : ∀ n : ℕ, Z.left.obj (op ⦋n⦌) = op (((mnd L R).iterate (n + 1)).obj X))
+    (h : ∀ n : ℕ, Z.left.obj (op ⦋n⦌) = ((CategoryTheory.Functor.iterate (mnd L R).op (n + 1))).obj (op X))
+    (hobj : ∀ n : ℕ, Z.left.obj (op ⦋n⦌) = op (((CategoryTheory.Functor.iterate (mnd L R) (n + 1))).obj X))
     (hδ : ∀ (n : ℕ) (j : Fin (n + 2)),
-      Z.left.δ j = eqToHom (h (n + 1)) ≫ (Godement.face (cod adj) (n + 1) j).app (op X) ≫
+      Z.left.δ j = eqToHom (h (n + 1)) ≫ (CategoryTheory.Godement.face (cod adj) (n + 1) j).app (op X) ≫
         eqToHom (h n).symm)
     (n : ℕ) :
     ((cobarDiff adj n).app X).op = eqToHom (hobj (n + 1)).symm ≫
@@ -170,9 +170,9 @@ augmentation of the cobar resolution `Z` of `X`. -/
 private theorem eqToHom_comp_unit_op_eq {C : Type u₁} [Category.{v₁} C] {D : Type u₂}
     [Category.{v₂} D] {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G) (X : C)
     (Z : SimplicialObject.Augmented Cᵒᵖ)
-    (h : ∀ n : ℕ, Z.left.obj (op ⦋n⦌) = ((mnd F G).op.iterate (n + 1)).obj (op X))
+    (h : ∀ n : ℕ, Z.left.obj (op ⦋n⦌) = ((CategoryTheory.Functor.iterate (mnd F G).op (n + 1))).obj (op X))
     (hZ : Z.right = op X)
-    (hobj : ∀ n : ℕ, Z.left.obj (op ⦋n⦌) = op (((mnd F G).iterate (n + 1)).obj X))
+    (hobj : ∀ n : ℕ, Z.left.obj (op ⦋n⦌) = op (((CategoryTheory.Functor.iterate (mnd F G) (n + 1))).obj X))
     (hhom : Z.hom.app (op ⦋0⦌) = eqToHom (h 0) ≫ (cod adj).app (op X) ≫ eqToHom hZ.symm) :
     eqToHom (hobj 0) ≫ (adj.unit.app X).op = Z.hom.app (op ⦋0⦌) ≫ eqToHom hZ := by
   rw [hhom]
@@ -224,14 +224,14 @@ public theorem unit_app_comp_cobarDiff_app (X : A) :
 /-- **The cobar complex as a cochain complex of endofunctors of `A`**: degree `n` is the iterate
 `T^{n+1}` and the differentials are `Stacks.Cobar.cobarDiff`. -/
 public def cobarFunctorComplex : CochainComplex (A ⥤ A) ℕ :=
-  CochainComplex.of (fun n => (mnd L R).iterate (n + 1)) (cobarDiff adj)
+  CochainComplex.of (fun n => (CategoryTheory.Functor.iterate (mnd L R) (n + 1))) (cobarDiff adj)
     (cobarDiff_comp_cobarDiff adj)
 
 omit [Abelian B] in
 /-- The differential of the cobar complex of endofunctors is `cobarDiff`. -/
 public theorem cobarFunctorComplex_d (n : ℕ) :
     (cobarFunctorComplex adj).d n (n + 1) = cobarDiff adj n :=
-  CochainComplex.of_d (fun k => (mnd L R).iterate (k + 1)) (cobarDiff adj) n
+  CochainComplex.of_d (fun k => (CategoryTheory.Functor.iterate (mnd L R) (k + 1))) (cobarDiff adj) n
 
 omit [Abelian B] in
 /-- The differential of the `ℕ`-indexed cobar complex at an object is `cobarDiff`. -/
@@ -257,7 +257,7 @@ public instance isStrictlyGE_cobarComplexFunctor_obj (X : A) :
 `((cobarComplexFunctor adj).obj X).X n ≅ (T^{n+1}).obj X`. -/
 public def cobarComplexFunctorXIso (n : ℕ) :
     cobarComplexFunctor adj ⋙ HomologicalComplex.eval A (ComplexShape.up ℤ) (n : ℤ)
-      ≅ (mnd L R).iterate (n + 1) :=
+      ≅ (CategoryTheory.Functor.iterate (mnd L R) (n + 1)) :=
   Functor.isoWhiskerLeft (cobarFunctorComplex adj).asFunctor
     (ComplexShape.embeddingUpNat.extendFunctorCompEvalIso A (i := n) (i' := (n : ℤ)) rfl)
 

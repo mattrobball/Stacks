@@ -50,10 +50,10 @@ variable {S : Scheme.{u}} (F : S.Modules) [F.IsQuasicoherent] (X : Over S)
 `(T ⟶ S) ↦ Γ(T, T.hom⁺ F)` along `CategoryTheory.Over.map X.hom` gives the presheaf of Tag 03DS
 of the base change `X.hom⁺ F`. -/
 noncomputable def quasiCoherentPresheafBaseChangeIso :
-    (Over.map X.hom).op ⋙ quasiCoherentPresheafFunctor S F ≅
-      quasiCoherentPresheafFunctor X.left ((Scheme.Modules.pullback X.hom).obj F) :=
-  pullbackSectionsBaseChangeIso F X (quasiCoherentPresheaf S F)
-    (quasiCoherentPresheaf X.left ((Scheme.Modules.pullback X.hom).obj F))
+    (Over.map X.hom).op ⋙ AlgebraicGeometry.quasiCoherentPresheafFunctor S F ≅
+      AlgebraicGeometry.quasiCoherentPresheafFunctor X.left ((Scheme.Modules.pullback X.hom).obj F) :=
+  pullbackSectionsBaseChangeIso F X (AlgebraicGeometry.quasiCoherentPresheaf S F)
+    (AlgebraicGeometry.quasiCoherentPresheaf X.left ((Scheme.Modules.pullback X.hom).obj F))
 
 /-- **Tag 03DT over an arbitrary base scheme follows from Tag 03DT over the base.**  Assume that
 for every scheme `S'`, every quasi-coherent module `F'` on `S'` and every fpqc covering sieve `T`
@@ -64,18 +64,18 @@ theorem isSheafFor_quasiCoherentPresheaf_of_base
     (h : ∀ (S' : Scheme.{u}) (F' : S'.Modules) [F'.IsQuasicoherent] (T : Sieve S'),
       T ∈ Scheme.fpqcTopology.{u} S' →
       Presieve.IsSheafFor
-        (quasiCoherentPresheafFunctor S' F' ⋙ CategoryTheory.forget AddCommGrpCat)
+        (AlgebraicGeometry.quasiCoherentPresheafFunctor S' F' ⋙ CategoryTheory.forget AddCommGrpCat)
         ((Sieve.overEquiv (Over.mk (𝟙 S') : Over S')).symm T).arrows)
     (R : Presieve X) (hR : R.map (Over.forget S) ∈ Scheme.fpqcPrecoverage.{u} X.left) :
     Presieve.IsSheafFor
-      (quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat) R := by
+      (AlgebraicGeometry.quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat) R := by
   have hT : Sieve.overEquiv X (Sieve.generate R) ∈ Scheme.fpqcTopology.{u} X.left := by
     have h₀ := Precoverage.generate_mem_toGrothendieck hR
     rwa [Sieve.generate_map_eq_functorPushforward, ← Sieve.overEquiv_apply] at h₀
   have hbase := h X.left ((Scheme.Modules.pullback X.hom).obj F)
     (Sieve.overEquiv X (Sieve.generate R)) hT
-  rw [isSheafFor_overEquiv_symm_baseChange_iff F X (quasiCoherentPresheaf S F)
-    (quasiCoherentPresheaf X.left ((Scheme.Modules.pullback X.hom).obj F)),
+  rw [isSheafFor_overEquiv_symm_baseChange_iff F X (AlgebraicGeometry.quasiCoherentPresheaf S F)
+    (AlgebraicGeometry.quasiCoherentPresheaf X.left ((Scheme.Modules.pullback X.hom).obj F)),
     OrderIso.symm_apply_apply] at hbase
   rwa [Presieve.isSheafFor_iff_generate]
 
@@ -87,9 +87,9 @@ theorem isSheaf_fpqcTopology_over_quasiCoherentPresheaf_of_base
     (h : ∀ (S' : Scheme.{u}) (F' : S'.Modules) [F'.IsQuasicoherent] (T : Sieve S'),
       T ∈ Scheme.fpqcTopology.{u} S' →
       Presieve.IsSheafFor
-        (quasiCoherentPresheafFunctor S' F' ⋙ CategoryTheory.forget AddCommGrpCat)
+        (AlgebraicGeometry.quasiCoherentPresheafFunctor S' F' ⋙ CategoryTheory.forget AddCommGrpCat)
         ((Sieve.overEquiv (Over.mk (𝟙 S') : Over S')).symm T).arrows) :
-    Presheaf.IsSheaf (Scheme.fpqcTopology.{u}.over S) (quasiCoherentPresheafFunctor S F) :=
+    Presheaf.IsSheaf (Scheme.fpqcTopology.{u}.over S) (AlgebraicGeometry.quasiCoherentPresheafFunctor S F) :=
   isSheaf_fpqcTopology_over_quasiCoherentPresheaf_of_isSheafFor S F
     fun {X} R hR ↦ isSheafFor_quasiCoherentPresheaf_of_base F X h R hR
 

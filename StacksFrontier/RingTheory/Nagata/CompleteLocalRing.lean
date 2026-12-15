@@ -75,7 +75,7 @@ Hausdorff half of `IsAdicComplete` is an instance for a Noetherian local ring, s
 
 namespace Stacks.Nagata.CompleteLocalRing
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 
 
@@ -99,7 +99,7 @@ private theorem isPrecomplete_of_surjective {R : Type*} [CommRing R] {I : Ideal 
   rw [← of_surjective_iff]
   intro y
   obtain ⟨x, rfl⟩ := map_surjective I hf y
-  obtain ⟨m, rfl⟩ := of_surjective (I := I) (M := M) x
+  obtain ⟨m, rfl⟩ := AdicCompletion.of_surjective (I := I) (M := M) x
   exact ⟨f m, (map_of I f m).symm⟩
 
 /-- A local ring which is a quotient of a local ring complete for its maximal-ideal-adic topology
@@ -287,8 +287,8 @@ Completeness is asked for as `IsPrecomplete (IsLocalRing.maximalIdeal R) R`; the
 of `IsAdicComplete` is automatic for a Noetherian local ring, so a ring with
 `IsAdicComplete (IsLocalRing.maximalIdeal R) R` satisfies the hypothesis by inference. -/
 @[stacks 032W, ega "0 23.1.5" "more general"]
-public theorem IsNagataRing.of_isPrecomplete_maximalIdeal {R : Type u} [CommRing R]
+public theorem _root_.Stacks.IsNagataRing.of_isPrecomplete_maximalIdeal {R : Type u} [CommRing R]
     [IsNoetherianRing R] [IsLocalRing R] [IsPrecomplete (IsLocalRing.maximalIdeal R) R] :
-    IsNagataRing R := by apply Stacks.Nagata.CompleteLocalRing.solution
+    Stacks.IsNagataRing R := by apply Stacks.Nagata.CompleteLocalRing.solution
 
 end

@@ -107,25 +107,27 @@ the terms of the two first pages; their differentials `d_1` are not compared.
 * [Stacks Project, Tag 0FLK](https://stacks.math.columbia.edu/tag/0FLK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.ComplexShape Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedSectionsLeray (derivedSectionsOverOpen derivedSectionsOverOpenUnit)
 open Stacks.Cohomology.HypercohomologyEdge.HomologyComparison (homotopySections)
-open HomologicalComplex StacksDraft.StupidTruncation
+open _root_.HomologicalComplex StacksDraft.StupidTruncation
 open Stacks.Cohomology.Leray (sectionsFunctor)
 open Stacks.Cohomology.OpenSubspace (sectionsOnOpen)
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 variable {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
   (D : DeRhamDifferential B)
 
@@ -162,7 +164,7 @@ theorem deRhamStupidSubcomplex_zero : deRhamStupidSubcomplex B D 0 = ⊤ :=
 piece `gr^p(Ω^•_{𝒪_X/A})` is the single complex on the `p`-th term of the de Rham complex,
 placed in degree `p`. -/
 def deRhamStupidGradedPieceIso (p : ℤ) :
-    (FilteredObject.gr p).obj
+    (CategoryTheory.FilteredObject.gr p).obj
         (CochainComplex.stupidTruncationFiltration (deRhamComplexInt (X := X) B D)) ≅
       (HomologicalComplex.single _ (ComplexShape.up ℤ) p).obj
         ((deRhamComplexInt (X := X) B D).X p) :=
@@ -181,7 +183,7 @@ def deRhamComplexIntXIso (p : ℕ) :
 @[stacks 0FM7 "gr^p(Ω^•_{X/S}) = Ω^p_{X/S}[-p], the identification of the graded pieces of the
 brutal filtration of the relative de Rham complex"]
 def deRhamStupidGradedPieceDerivedIso (p : ℕ) :
-    DerivedCategory.Q.obj ((FilteredObject.gr (p : ℤ)).obj
+    DerivedCategory.Q.obj ((CategoryTheory.FilteredObject.gr (p : ℤ)).obj
         (CochainComplex.stupidTruncationFiltration (deRhamComplexInt (X := X) B D))) ≅
       ((DerivedCategory.singleFunctor _ 0).obj ((deRhamComplex B D).X p))⟦(-(p : ℤ))⟧ :=
   CochainComplex.stupidGradedPieceDerivedIso (deRhamComplexInt (X := X) B D) (p : ℤ) ≪≫
@@ -274,7 +276,7 @@ theorem exists_hodgeToDeRhamSpectralSequence :
     ∃ S : Stacks.Cohomology.FilteredComplex.StupidTruncationSpectralSequence
         (baseRingedSpace A) (deRhamComplexInt (X := X) B D),
       IsBounded S.spectralSequence ∧
-      SpectralSequence.AbutsTo S.spectralSequence (deRhamCohomology (X := X) B D) ∧
+      CategoryTheory.SpectralSequence.AbutsTo S.spectralSequence (deRhamCohomology (X := X) B D) ∧
       (∀ n : ℤ, ∃ a b : ℤ, a ≤ b ∧ hodgeFiltration B D a n = ⊤ ∧
         hodgeFiltration B D b n = ⊥) ∧
       (∀ p q : ℕ, Nonempty
@@ -282,7 +284,7 @@ theorem exists_hodgeToDeRhamSpectralSequence :
             (((Stacks.Cohomology.FilteredComplex.globalSectionsSpectralSequence
                 (baseRingedSpace A) S.replacement).page 1 (by omega)).X ((p : ℤ), (q : ℤ))) ≅
           (hodgeToDeRhamFirstPage B D q).X p)) ∧
-      ∀ p q : ℤ, Nonempty (S.spectralSequence.pageInfinity (p, q) ≅
+      ∀ p q : ℤ, Nonempty ((CategoryTheory.SpectralSequence.pageInfinity S.spectralSequence (p, q)) ≅
         cokernel (Subobject.ofLE (hodgeFiltration B D (p + 1) (p + q))
           (hodgeFiltration B D p (p + q))
           (hodgeFiltration_antitone B D (p + q) (by omega)))) := by
@@ -327,7 +329,7 @@ theorem exists_hodgeToDeRhamSpectralSequence :
             e₁IsoShift := hShift
             e₁Iso := hE1 },
     hbdd, ?_, hFfin, ?_, ?_⟩
-  · exact SpectralSequence.AbutsTo.shiftStart
+  · exact CategoryTheory.SpectralSequence.AbutsTo.shiftStart
       (E := Stacks.Cohomology.FilteredComplex.globalSectionsSpectralSequence
         (baseRingedSpace A) I)
       ⟨hinf, _, hF, hFfin, hinfIso⟩ (by omega)
@@ -338,8 +340,9 @@ theorem exists_hodgeToDeRhamSpectralSequence :
   · intro p q
     have := hinf p q
     obtain ⟨e⟩ := hinfIso p q
-    exact ⟨SpectralSequence.shiftStart_pageInfinityIso _ (by omega) (p, q) ≪≫ e⟩
+    exact ⟨CategoryTheory.SpectralSequence.shiftStart_pageInfinityIso _ (by omega) (p, q) ≪≫ e⟩
 
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

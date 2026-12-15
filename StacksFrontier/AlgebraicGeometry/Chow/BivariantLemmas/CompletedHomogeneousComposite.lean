@@ -46,7 +46,7 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFin
 completed class: if `ℰ` has rank `s` on every connected component of `X`, then
 `c_top(ℰ) = c_s(ℰ)` in `A^*(X)^∧`. -/
 theorem topChernClassOfInvertible_eq_toCompleted (s : ℕ)
-    (hs : ∀ i, Scheme.Modules.rankOnConnectedComponent E i = s) :
+    (hs : ∀ i, AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i = s) :
     topChernClassOfInvertible C sX E =
       (totalChernOfFiniteLocallyFree C sX E s).toCompleted C := by
   funext i
@@ -77,14 +77,14 @@ omit [Flat g] in
 include hm in
 /-- If `g` has relative dimension `m`, so has its restriction to a connected component. -/
 theorem relativeDimension_resConnectedComponent (a : _root_.ConnectedComponents P) :
-    AlgebraicGeometry.RelativeDimension (g.resConnectedComponent a) m := by
-  have h : AlgebraicGeometry.RelativeDimension ((P.connectedComponentOpens a).ι ≫ g) m := by
-    have := AlgebraicGeometry.RelativeDimension.comp_of_flat (P.connectedComponentOpens a).ι g
+    AlgebraicGeometry.RelativeDimension ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent g a)) m := by
+  have h : AlgebraicGeometry.RelativeDimension (((AlgebraicGeometry.Scheme.connectedComponentOpens P a)).ι ≫ g) m := by
+    have := AlgebraicGeometry.RelativeDimension.comp_of_flat ((AlgebraicGeometry.Scheme.connectedComponentOpens P a)).ι g
       (relativeDimension_of_isOpenImmersion _) hm
     rwa [Nat.zero_add] at this
   exact AlgebraicGeometry.RelativeDimension.of_comp_isOpenImmersion _
-    (Y.connectedComponentOpens (g.continuous.connectedComponentsMap a)).ι _
-    (Scheme.Hom.resConnectedComponent_comp_ι g a) h
+    ((AlgebraicGeometry.Scheme.connectedComponentOpens Y (g.continuous.connectedComponentsMap a))).ι _
+    (AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι g a) h
 
 /-- **The restriction of a flat pullback to a connected component** (Stacks 0FDZ and Stacks 0B78)
 is the flat pullback of the restriction `P_a ⟶ Y_{a(i)}`: both cap by flat pullback along the
@@ -95,23 +95,23 @@ theorem bivariantConnectedComponentRestriction_flatPullbackBivariantClassOfInver
     bivariantConnectedComponentRestriction C (gysinSystemOfInvertible C) sP sY g hg (-(m : ℤ))
         (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C)
         (flatPullbackBivariantClassOfInvertible C sP sY g hg m hm) a =
-      flatPullbackBivariantClassOfInvertible C ((P.connectedComponentOpens a).ι ≫ sP)
-        ((Y.connectedComponentOpens (g.continuous.connectedComponentsMap a)).ι ≫ sY)
-        (g.resConnectedComponent a) (g.resConnectedComponent_comp_ι_comp hg a) m
+      flatPullbackBivariantClassOfInvertible C (((AlgebraicGeometry.Scheme.connectedComponentOpens P a)).ι ≫ sP)
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens Y (g.continuous.connectedComponentsMap a))).ι ≫ sY)
+        ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent g a)) ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp g) hg a) m
         (relativeDimension_resConnectedComponent g m hm a) := by
   refine BivariantClass.ext C _ _ _ _ _ _ fun {T} s _ k β ↦ ?_
   rw [bivariantConnectedComponentRestriction_cap]
-  set ιY := (Y.connectedComponentOpens (g.continuous.connectedComponentsMap a)).ι
-  set ga := g.resConnectedComponent a
-  set u := opensPullbackComparison g (P.connectedComponentOpens a)
-    (Y.connectedComponentOpens (g.continuous.connectedComponentsMap a)) ga
-    (Scheme.Hom.resConnectedComponent_comp_ι g a) s
+  set ιY := ((AlgebraicGeometry.Scheme.connectedComponentOpens Y (g.continuous.connectedComponentsMap a))).ι
+  set ga := (AlgebraicGeometry.Scheme.Hom.resConnectedComponent g a)
+  set u := opensPullbackComparison g ((AlgebraicGeometry.Scheme.connectedComponentOpens P a))
+    ((AlgebraicGeometry.Scheme.connectedComponentOpens Y (g.continuous.connectedComponentsMap a))) ga
+    (AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι g a) s
   have hu : u ≫ pullback.snd g (s ≫ ιY) = pullback.snd ga s ≫ 𝟙 T := by
     rw [Category.comp_id]; exact opensPullbackComparison_snd _ _ _ _ _ _
   have hga := relativeDimension_resConnectedComponent g m hm a
   have key := chowGroupRestrict_flatPullbackChow_of_comm C _ _ _ _ (pullback.snd g (s ≫ ιY))
     (pullbackSnd_comp_structureMorphism hg (s ≫ ιY)) (pullback.snd ga s)
-    (pullbackSnd_comp_structureMorphism (g.resConnectedComponent_comp_ι_comp hg a) s) u
+    (pullbackSnd_comp_structureMorphism ((_root_.Stacks.AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp g) hg a) s) u
     (by rw [← Category.assoc, opensPullbackComparison_fst, Category.assoc]) (𝟙 T)
     (by rw [Category.id_comp, Category.assoc]) hu m (relativeDimension_pullbackSnd g hm _)
     (relativeDimension_pullbackSnd ga hga s) k
@@ -129,7 +129,7 @@ theorem bivariantConnectedComponentRestriction_flatPullbackBivariantClassOfInver
 flat pullback class `g^* ∈ A^{-m}(P ⟶ Y)` (Stacks 0B78), read as a completed class. -/
 theorem completedFlatPullback_eq_toCompleted
     (hrel : ∀ a : _root_.ConnectedComponents P,
-      ∃ r : ℕ, AlgebraicGeometry.RelativeDimension (g.resConnectedComponent a) r) :
+      ∃ r : ℕ, AlgebraicGeometry.RelativeDimension ((AlgebraicGeometry.Scheme.Hom.resConnectedComponent g a)) r) :
     completedFlatPullback C sP sY g hg hrel =
       (flatPullbackBivariantClassOfInvertible C sP sY g hg m hm).toCompleted C := by
   funext a

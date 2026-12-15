@@ -101,7 +101,8 @@ K-flat comparison.
 * [Stacks Project, Tag 066K](https://stacks.math.columbia.edu/tag/066K)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory HomologicalComplex
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory _root_.HomologicalComplex
 
 namespace StacksDraft.TorAmplitude
 
@@ -170,7 +171,7 @@ by projective modules: `P` is K-flat, so the bifunctor's K-flat comparison appli
 `(E, P)`. -/
 private theorem isZero_derivedTensor_iff_tensorResolution_of_kFlat
     (T : CochainComplex.DerivedTensor.DerivedTensorProduct R)
-    (E : CochainComplex (ModuleCat.{u} R) ℤ) (hE : E.KFlat) (M : ModuleCat.{u} R)
+    (E : CochainComplex (ModuleCat.{u} R) ℤ) (hE : (Stacks.CochainComplex.KFlat E)) (M : ModuleCat.{u} R)
     (P : CochainComplex (ModuleCat.{u} R) ℤ) (m : ℤ)
     (π : P ⟶ (CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj M)
     (hPLE : P.IsStrictlyLE m) (hPproj : ∀ n : ℤ, Projective (P.X n)) (hπ : QuasiIso π) (i : ℤ) :
@@ -180,7 +181,7 @@ private theorem isZero_derivedTensor_iff_tensorResolution_of_kFlat
       IsZero (((tensorLeft E).obj P).homology i) := by
   have := hPLE
   have := hπ
-  have hPKF : P.KFlat := kFlat_of_isStrictlyLE_projective P m hPproj
+  have hPKF : (Stacks.CochainComplex.KFlat P) := kFlat_of_isStrictlyLE_projective P m hPproj
   let eM : (DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M ≅
       DerivedCategory.Q.obj ((CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj M) :=
     (DerivedCategory.singleFunctorIsoCompQ (ModuleCat.{u} R) 0).app M
@@ -210,9 +211,9 @@ private theorem isZero_derivedTensor_iff_tensorResolution
           ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M))) ↔
       IsZero (((tensorLeft X).obj P).homology i) := by
   have := hPLE
-  have hPKF : P.KFlat := kFlat_of_isStrictlyLE_projective P m hPproj
+  have hPKF : (Stacks.CochainComplex.KFlat P) := kFlat_of_isStrictlyLE_projective P m hPproj
   obtain ⟨G, p, hGlarge, -, hp, -⟩ := CochainComplex.KFlat.exists_kFlat_resolution.{u, u} X
-  have hG : G.KFlat := hGlarge
+  have hG : (Stacks.CochainComplex.KFlat G) := hGlarge
   have := hp
   have hq : QuasiIso ((tensorRight P).map p) := quasiIso_tensorRight_map hPKF p
   have := hq
@@ -645,10 +646,10 @@ public theorem hasTorAmplitudeIn_derivedTensor
   have := hELE
   have hEflat' : ∀ n : ℤ, Module.Flat B (E.X n) := hEflat
   have := hEflat'
-  have hEKF : E.KFlat :=
+  have hEKF : (Stacks.CochainComplex.KFlat E) :=
     (CochainComplex.KFlat.kFlat_of_flat E b)
   obtain ⟨F, q, hFlarge, -, hq, -⟩ := CochainComplex.KFlat.exists_kFlat_resolution.{u, u} L
-  have hFKF : F.KFlat := hFlarge
+  have hFKF : (Stacks.CochainComplex.KFlat F) := hFlarge
   have := hq
   let eF : DerivedCategory.Q.obj F ≅ DerivedCategory.Q.obj L := asIso (DerivedCategory.Q.map q)
   let RD := (ModuleCat.restrictScalars (algebraMap A B)).mapDerivedCategory
@@ -738,3 +739,4 @@ end Main
 end
 
 end StacksDraft.TorAmplitude
+end Stacks

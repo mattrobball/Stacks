@@ -46,15 +46,17 @@ scheme-level tools of Stacks 05UG.
 * [Stacks Project, Tag 05UG](https://stacks.math.columbia.edu/tag/05UG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Flatness
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Flatness
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Every algebraic space has a surjective étale chart. -/
 theorem exists_isSurjective_etaleChart (X : AlgebraicSpaces B S hS) :
@@ -65,13 +67,13 @@ theorem exists_isSurjective_etaleChart (X : AlgebraicSpaces B S hS) :
 
 /-- A scheme of the site with a morphism to the scheme underlying a test scheme, as a test
 scheme over the same algebraic space. -/
-def schemesOverOfContained {Y : AlgebraicSpaces B S hS} (T : SchemesOver Y) {Z : Scheme.{u}}
+def schemesOverOfContained {Y : AlgebraicSpaces B S hS} (T : SchemesOver Y) {Z : AlgebraicGeometry.Scheme.{u}}
     (hZ : B.Contains Z) (φ : Z ⟶ (BigFppfOver.toScheme B S hS).obj T.left) : SchemesOver Y :=
   CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map
     (BigFppfOver.siteMapOver B S hS T.left hZ φ) ≫ T.hom)
 
 /-- The morphism of test schemes from `AlgebraicGeometry.Space.schemesOverOfContained`. -/
-def schemesOverOfContainedMap {Y : AlgebraicSpaces B S hS} (T : SchemesOver Y) {Z : Scheme.{u}}
+def schemesOverOfContainedMap {Y : AlgebraicSpaces B S hS} (T : SchemesOver Y) {Z : AlgebraicGeometry.Scheme.{u}}
     (hZ : B.Contains Z) (φ : Z ⟶ (BigFppfOver.toScheme B S hS).obj T.left) :
     schemesOverOfContained T hZ φ ⟶ T :=
   CostructuredArrow.homMk (BigFppfOver.siteMapOver B S hS T.left hZ φ) rfl
@@ -79,13 +81,13 @@ def schemesOverOfContainedMap {Y : AlgebraicSpaces B S hS} (T : SchemesOver Y) {
 /-- The scheme underlying `schemesOverOfContained T hZ φ` is `Z`. -/
 @[simp]
 theorem toScheme_obj_schemesOverOfContained {Y : AlgebraicSpaces B S hS} (T : SchemesOver Y)
-    {Z : Scheme.{u}} (hZ : B.Contains Z) (φ : Z ⟶ (BigFppfOver.toScheme B S hS).obj T.left) :
+    {Z : AlgebraicGeometry.Scheme.{u}} (hZ : B.Contains Z) (φ : Z ⟶ (BigFppfOver.toScheme B S hS).obj T.left) :
     (BigFppfOver.toScheme B S hS).obj (schemesOverOfContained T hZ φ).left = Z := rfl
 
 /-- The morphism of schemes underlying `schemesOverOfContainedMap T hZ φ` is `φ`. -/
 @[simp]
 theorem toScheme_map_schemesOverOfContainedMap {Y : AlgebraicSpaces B S hS} (T : SchemesOver Y)
-    {Z : Scheme.{u}} (hZ : B.Contains Z) (φ : Z ⟶ (BigFppfOver.toScheme B S hS).obj T.left) :
+    {Z : AlgebraicGeometry.Scheme.{u}} (hZ : B.Contains Z) (φ : Z ⟶ (BigFppfOver.toScheme B S hS).obj T.left) :
     (BigFppfOver.toScheme B S hS).map (schemesOverOfContainedMap T hZ φ).left = φ := rfl
 
 namespace FlatDimensionSituation
@@ -123,7 +125,7 @@ theorem presented_of_hom (T : SchemesOver D.Y)
 
 /-- `Presented` is an fpqc sheaf: it is the functor of a scheme-level situation, Stacks 05MV. -/
 theorem isSheaf_presented (T : SchemesOver D.Y) :
-    Presheaf.IsSheaf (Scheme.fpqcTopology.over ((BigFppfOver.toScheme B S hS).obj T.left))
+    Presheaf.IsSheaf (AlgebraicGeometry.Scheme.fpqcTopology.over ((BigFppfOver.toScheme B S hS).obj T.left))
       (propertyFunctor (D.Presented n T) fun g h ↦ D.presented_of_hom n T g h) :=
   (D.stageSituation B S hS n T (D.surjectiveChart T)).isSheaf_propertyFunctor
 
@@ -137,8 +139,8 @@ theorem isFlatInDimensionsGEAfterBaseChange_iff_presented {T' T : SchemesOver D.
 
 attribute [local instance] BigFppfSite.hasPullbacks_schemes
   preservesLimitsOfShape_walkingCospan_toScheme
-  _root_.AlgebraicGeometry.isQuasicoherent_pullback_obj'
-  _root_.AlgebraicGeometry.isFiniteType_pullback_obj'
+  isQuasicoherent_pullback_obj'
+  isFiniteType_pullback_obj'
 
 /-- The scheme of the base change to `X_{T'}` of a chart `U` of `X_T` is the fibre product of
 the chart morphism of `U` with `T' ⟶ T`. -/
@@ -182,13 +184,13 @@ module of the base change of the situation presented by `U`. -/
 def stageChartModuleIso {T' T : SchemesOver D.Y} (β : T' ⟶ T)
     (U : SmallEtale B S hS (baseChangeSpace D.f T).obj) :
     (D.stageSituation B S hS n T' (stageChart B S hS D.f β U)).F ≅
-      (Scheme.Modules.pullback (D.stageChartIsoPullback n β U).hom).obj
+      (AlgebraicGeometry.Scheme.Modules.pullback (D.stageChartIsoPullback n β U).hom).obj
         ((D.stageSituation B S hS n T U).baseChange
           ((BigFppfOver.toScheme B S hS).map β.left)).F :=
   (D.stageModuleIso B S hS n β U).symm ≪≫
-    (Scheme.Modules.pullbackCongr (D.stageChartIsoPullback_hom_fst n β U)).symm.app
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr (D.stageChartIsoPullback_hom_fst n β U)).symm.app
       (D.stageSituation B S hS n T U).F ≪≫
-    ((Scheme.Modules.pullbackComp (D.stageChartIsoPullback n β U).hom
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp (D.stageChartIsoPullback n β U).hom
       (pullback.fst _ _)).app (D.stageSituation B S hS n T U).F).symm
 
 /-- The situation presented by the base-changed chart has the functor of the base change of the
@@ -205,12 +207,12 @@ theorem stageSituation_stageChart_isFlat_iff_baseChange {T' T : SchemesOver D.Y}
     (BigFppfOver.toScheme B S hS).map β.left with hq
   let f' : (D.stageSituation B S hS n T' (stageChart B S hS D.f β U)).X ⟶ (E.baseChange q).S :=
     (D.stageSituation B S hS n T' (stageChart B S hS D.f β U)).f
-  have : LocallyOfFiniteType f' :=
+  have : AlgebraicGeometry.LocallyOfFiniteType f' :=
     (D.stageSituation B S hS n T' (stageChart B S hS D.f β U)).locallyOfFiniteType
   have := (D.stageSituation B S hS n T' (stageChart B S hS D.f β U)).isQuasicoherent
   have := (D.stageSituation B S hS n T' (stageChart B S hS D.f β U)).isFiniteType
   exact (E.baseChange q).isFlat_iff_of_surjective_etale (D.stageChartIsoPullback n β U).hom
-    (Scheme.Hom.surjective _) (f' := f') (D.stageChartIsoPullback_hom_snd n β U).symm
+    (AlgebraicGeometry.Scheme.Hom.surjective _) (f' := f') (D.stageChartIsoPullback_hom_snd n β U).symm
     (F' := (D.stageSituation B S hS n T' (stageChart B S hS D.f β U)).F)
     (D.stageChartModuleIso n β U) Z
 
@@ -248,7 +250,7 @@ image of an étale morphism of test schemes `T' ⟶ T` over which the locus is r
 is represented over `T`. -/
 theorem isRepresentedOver_of_etale_local (T : SchemesOver D.Y)
     (h : ∀ t : (BigFppfOver.toScheme B S hS).obj T.left, ∃ (T' : SchemesOver D.Y) (β : T' ⟶ T),
-      Etale ((BigFppfOver.toScheme B S hS).map β.left) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map β.left) ∧
         t ∈ Set.range ((BigFppfOver.toScheme B S hS).map β.left) ∧ D.IsRepresentedOver n T') :
     D.IsRepresentedOver n T := by
   refine IsCutOutByMonoFP.of_etale_local _ (fun g h ↦ D.presented_of_hom n T g h)
@@ -261,3 +263,4 @@ end FlatDimensionSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

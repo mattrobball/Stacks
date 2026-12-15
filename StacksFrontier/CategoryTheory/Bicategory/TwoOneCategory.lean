@@ -44,18 +44,20 @@ A *final object* of a `(2,1)`-category is an object `T` such that every object a
 
 @[expose] public section
 
+namespace Stacks
 universe w v u
 
 namespace CategoryTheory.Bicategory
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
-open CategoryTheory Limits
+open CategoryTheory _root_.CategoryTheory Limits
 
 /-- A *(strict) `(2,1)`-category* is a `2`-category — that is, a strict bicategory — in which
 every `2`-morphism is an isomorphism, the latter spelled as Mathlib's
 `Bicategory.IsLocallyGroupoid`, i.e. each hom-category `a ⟶ b` is a groupoid. -/
 @[stacks 003I]
 def IsTwoOneCategory (B : Type u) [Bicategory.{w, v} B] : Prop :=
-  Bicategory.Strict B ∧ IsLocallyGroupoid B
+  Bicategory.Strict B ∧ CategoryTheory.Bicategory.IsLocallyGroupoid B
 
 variable {B : Type u} [Bicategory.{w, v} B]
 
@@ -89,7 +91,7 @@ lemma IsStrictBiterminal.isBiterminal (hT : IsStrictBiterminal T) : IsBiterminal
 
 /-- In a locally groupoidal bicategory, `T` is bi-terminal exactly when every object admits a
 `1`-morphism to `T` and any two such are isomorphic by a unique `2`-morphism. -/
-lemma isBiterminal_iff [IsLocallyGroupoid B] :
+lemma isBiterminal_iff [CategoryTheory.Bicategory.IsLocallyGroupoid B] :
     IsBiterminal T ↔
       (∀ Y : B, Nonempty (Y ⟶ T)) ∧
         ∀ (Y : B) (f g : Y ⟶ T), ∃! η : f ⟶ g, IsIso η := by
@@ -102,7 +104,7 @@ lemma isBiterminal_iff [IsLocallyGroupoid B] :
       fun f m => hη f _ m inferInstance).hasTerminal
 
 /-- Any two `1`-morphisms into a bi-terminal object are `2`-isomorphic. -/
-noncomputable def IsBiterminal.isoOfHoms [IsLocallyGroupoid B] (hT : IsBiterminal T) {Y : B}
+noncomputable def IsBiterminal.isoOfHoms [CategoryTheory.Bicategory.IsLocallyGroupoid B] (hT : IsBiterminal T) {Y : B}
     (f g : Y ⟶ T) : f ≅ g :=
   haveI := hT Y
   asIso (terminal.from f ≫ inv (terminal.from g))
@@ -146,12 +148,13 @@ variable {C : Type u} [Bicategory.{w, v} C] {A : Type*} {F : A → C}
 /-- A hom-category of a full sub-`2`-category `CategoryTheory.Bicategory.InducedBicategory C F`
 is a groupoid as soon as the corresponding hom-category of `C` is. In particular a full
 sub-`2`-category of a `(2,1)`-category is a `(2,1)`-category. -/
-instance InducedBicategory.homGroupoid (X Y : InducedBicategory C F)
+instance InducedBicategory.homGroupoid (X Y : CategoryTheory.Bicategory.InducedBicategory C F)
     [IsGroupoid (F X ⟶ F Y)] : IsGroupoid (X ⟶ Y) where
   all_isIso {_f _g} η :=
-    have h : (InducedBicategory.isoMk (asIso η.hom)).hom = η := InducedBicategory.hom₂_ext rfl
-    h ▸ (inferInstance : IsIso (InducedBicategory.isoMk (asIso η.hom)).hom)
+    have h : (CategoryTheory.Bicategory.InducedBicategory.isoMk (asIso η.hom)).hom = η := CategoryTheory.Bicategory.InducedBicategory.hom₂_ext rfl
+    h ▸ (inferInstance : IsIso (CategoryTheory.Bicategory.InducedBicategory.isoMk (asIso η.hom)).hom)
 
 end Induced
 
 end CategoryTheory.Bicategory
+end Stacks

@@ -89,7 +89,7 @@ action as `Stacks.SheafOfModules.smulSectionMap`, which fixes the module-side sp
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

@@ -55,9 +55,10 @@ base of `Deformation.Artin.chosenBase` has to be identified with the actual one.
 * [Stacks Project, Tag 07X9](https://stacks.math.columbia.edu/tag/07X9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation.Artin
 
@@ -66,10 +67,10 @@ universe u vX vY vZ wX wY wZ
 
 @[implicit_reducible]
 private noncomputable def mapFormalObjects
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
     {F G : Type*} [Category F] [Category G]
-    {pF : F ⥤ BigFppfOver B S hS}
-    {pG : G ⥤ BigFppfOver B S hS}
+    {pF : F ⥤ AlgebraicGeometry.BigFppfOver B S hS}
+    {pG : G ⥤ AlgebraicGeometry.BigFppfOver B S hS}
     (K : F ⥤ G) (hK : K ⋙ pG = pF) :
     FormalObject B S hS pF ⥤ FormalObject B S hS pG where
   obj X := {
@@ -77,11 +78,11 @@ private noncomputable def mapFormalObjects
     contains := X.contains
     level := fun n => K.obj (X.level n)
     level_eq := fun n =>
-      (congrArg (fun H : F ⥤ BigFppfOver B S hS => H.obj (X.level n)) hK).trans (X.level_eq n)
+      (congrArg (fun H : F ⥤ AlgebraicGeometry.BigFppfOver B S hS => H.obj (X.level n)) hK).trans (X.level_eq n)
     transition := fun n => K.map (X.transition n)
     transition_lift := fun n => by
       have := X.transition_lift n
-      exact Functor.isHomLift_map_of_comp_eq hK _ _
+      exact CategoryTheory.Functor.isHomLift_map_of_comp_eq hK _ _
   }
   map f := {
     app := fun n => K.map (f.app n)
@@ -93,10 +94,10 @@ private noncomputable def mapFormalObjects
 
 @[implicit_reducible]
 private noncomputable def mapCompleteLocalObjects
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
     {F G : Type*} [Category F] [Category G]
-    {pF : F ⥤ BigFppfOver B S hS}
-    {pG : G ⥤ BigFppfOver B S hS}
+    {pF : F ⥤ AlgebraicGeometry.BigFppfOver B S hS}
+    {pG : G ⥤ AlgebraicGeometry.BigFppfOver B S hS}
     (K : F ⥤ G) (hK : K ⋙ pG = pF) :
     CompleteLocalObjects B S hS pF ⥤
       CompleteLocalObjects B S hS pG where
@@ -111,10 +112,10 @@ private noncomputable def mapCompleteLocalObjects
     WideSubcategory.hom_ext _ (ObjectProperty.hom_ext _ (K.map_comp f.hom.hom g.hom.hom))
 
 private theorem mapCompleteLocalObjects_obj_val
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
     {F G : Type*} [Category F] [Category G]
-    {pF : F ⥤ BigFppfOver B S hS}
-    {pG : G ⥤ BigFppfOver B S hS}
+    {pF : F ⥤ AlgebraicGeometry.BigFppfOver B S hS}
+    {pG : G ⥤ AlgebraicGeometry.BigFppfOver B S hS}
     (K : F ⥤ G) (hK : K ⋙ pG = pF)
     (x : CompleteLocalObjects B S hS pF) :
     ((mapCompleteLocalObjects K hK).obj x).obj.obj = K.obj x.obj.obj := by
@@ -123,17 +124,17 @@ private theorem mapCompleteLocalObjects_obj_val
 
 @[implicit_reducible]
 private noncomputable def formalObjectsToCategoricalPullback
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X : Type vX} [Category.{wX} X]
     {Y : Type vY} [Category.{wY} Y]
     {Z : Type vZ} [Category.{wZ} Z]
-    (pX : X ⥤ BigFppfOver B S hS)
-    (pY : Y ⥤ BigFppfOver B S hS)
-    (pZ : Z ⥤ BigFppfOver B S hS)
+    (pX : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (pY : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (pZ : Z ⥤ AlgebraicGeometry.BigFppfOver B S hS)
     (f : X ⥤ Y) (g : Z ⥤ Y)
     (hf : f ⋙ pY = pX) (hg : g ⋙ pY = pZ) :
       FormalObject B S hS
-        (TwoFibreProductOver.structureFunctor pX pZ pY f g) ⥤
+        (CategoryTheory.TwoFibreProductOver.structureFunctor pX pZ pY f g) ⥤
       CategoryTheory.Limits.CategoricalPullback
         (mapFormalObjects f hf) (mapFormalObjects g hg) := by
   refine {
@@ -148,11 +149,11 @@ private noncomputable def formalObjectsToCategoricalPullback
           exact (P.level n).hx.trans h
         transition := fun n => (P.transition n).a
         transition_lift := fun n => by
-          have h : ((TwoFibreProductOver.fst pX pZ pY f g) ⋙ pX).IsHomLift
+          have h : ((CategoryTheory.TwoFibreProductOver.fst pX pZ pY f g) ⋙ pX).IsHomLift
               (truncationOverSucc B S hS P.base P.contains n) (P.transition n) := by
-            rw [TwoFibreProductOver.fst_comp_eq]
+            rw [CategoryTheory.TwoFibreProductOver.fst_comp_eq]
             exact P.transition_lift n
-          exact (Functor.isHomLift_comp_iff (TwoFibreProductOver.fst pX pZ pY f g)
+          exact (CategoryTheory.Functor.isHomLift_comp_iff (CategoryTheory.TwoFibreProductOver.fst pX pZ pY f g)
             pX (truncationOverSucc B S hS P.base P.contains n)
             (P.transition n)).1 h }
       let FZ : FormalObject B S hS pZ := {
@@ -165,11 +166,11 @@ private noncomputable def formalObjectsToCategoricalPullback
           exact (P.level n).hy.trans h
         transition := fun n => (P.transition n).b
         transition_lift := fun n => by
-          have h : ((TwoFibreProductOver.snd pX pZ pY f g) ⋙ pZ).IsHomLift
+          have h : ((CategoryTheory.TwoFibreProductOver.snd pX pZ pY f g) ⋙ pZ).IsHomLift
               (truncationOverSucc B S hS P.base P.contains n) (P.transition n) := by
-            rw [TwoFibreProductOver.snd_comp_eq]
+            rw [CategoryTheory.TwoFibreProductOver.snd_comp_eq]
             exact P.transition_lift n
-          exact (Functor.isHomLift_comp_iff (TwoFibreProductOver.snd pX pZ pY f g)
+          exact (CategoryTheory.Functor.isHomLift_comp_iff (CategoryTheory.TwoFibreProductOver.snd pX pZ pY f g)
             pZ (truncationOverSucc B S hS P.base P.contains n)
             (P.transition n)).1 h }
       exact {
@@ -221,19 +222,19 @@ private noncomputable def formalObjectsToCategoricalPullback
       apply CategoryTheory.Limits.CategoricalPullback.Hom.ext <;> rfl }
 
 private theorem formalObjectsToCategoricalPullback_faithful
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X : Type vX} [Category.{wX} X]
     {Y : Type vY} [Category.{wY} Y]
     {Z : Type vZ} [Category.{wZ} Z]
-    (pX : X ⥤ BigFppfOver B S hS)
-    (pY : Y ⥤ BigFppfOver B S hS)
-    (pZ : Z ⥤ BigFppfOver B S hS)
+    (pX : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (pY : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (pZ : Z ⥤ AlgebraicGeometry.BigFppfOver B S hS)
     (f : X ⥤ Y) (g : Z ⥤ Y)
     (hf : f ⋙ pY = pX) (hg : g ⋙ pY = pZ) :
     (formalObjectsToCategoricalPullback B S hS pX pY pZ f g hf hg).Faithful := by
   constructor
   intro P Q a b h
-  exact FormalObject.Hom.ext fun n => TwoFibreProductOver.Hom.ext'
+  exact FormalObject.Hom.ext fun n => CategoryTheory.TwoFibreProductOver.Hom.ext'
     (congrArg (fun k => k.fst.app n) h :) (congrArg (fun k => k.snd.app n) h :)
 
 /-- The two components of a comparison square of the 2-fibre product induce the same base
@@ -241,11 +242,11 @@ morphism. -/
 private theorem eqToHom_map_comp_eq_of_square
     {C : Type*} [Category C] {X : Type*} [Category X] {Y : Type*} [Category Y]
     {Z : Type*} [Category Z] (pY : Y ⥤ C) (f : X ⥤ Y) (g : Z ⥤ Y)
-    {P Q : TwoFibreProductOver (f ⋙ pY) (g ⋙ pY) pY f g} (a : P.x ⟶ Q.x) (b : P.y ⟶ Q.y)
+    {P Q : CategoryTheory.TwoFibreProductOver (f ⋙ pY) (g ⋙ pY) pY f g} (a : P.x ⟶ Q.x) (b : P.y ⟶ Q.y)
     (w : f.map a ≫ Q.iso.hom = P.iso.hom ≫ g.map b) :
     eqToHom P.hy.symm ≫ pY.map (g.map b) ≫ eqToHom Q.hy =
       eqToHom P.hx.symm ≫ pY.map (f.map a) ≫ eqToHom Q.hx := by
-  have hv (R : TwoFibreProductOver (f ⋙ pY) (g ⋙ pY) pY f g) :
+  have hv (R : CategoryTheory.TwoFibreProductOver (f ⋙ pY) (g ⋙ pY) pY f g) :
       pY.map R.iso.hom = eqToHom R.hx ≫ eqToHom R.hy.symm := by
     have := R.vertical
     simpa using IsHomLift.fac' pY (𝟙 R.base) R.iso.hom
@@ -256,13 +257,13 @@ private theorem eqToHom_map_comp_eq_of_square
   simpa [Functor.comp_map, Category.assoc] using hw.symm
 
 private theorem formalObjectsToCategoricalPullback_full
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X : Type vX} [Category.{wX} X]
     {Y : Type vY} [Category.{wY} Y]
     {Z : Type vZ} [Category.{wZ} Z]
-    (pX : X ⥤ BigFppfOver B S hS)
-    (pY : Y ⥤ BigFppfOver B S hS)
-    (pZ : Z ⥤ BigFppfOver B S hS)
+    (pX : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (pY : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (pZ : Z ⥤ AlgebraicGeometry.BigFppfOver B S hS)
     (f : X ⥤ Y) (g : Z ⥤ Y)
     (hf : f ⋙ pY = pX) (hg : g ⋙ pY = pZ) :
     (formalObjectsToCategoricalPullback B S hS pX pY pZ f g hf hg).Full := by
@@ -278,10 +279,10 @@ private theorem formalObjectsToCategoricalPullback_full
     congrArg (fun z => z.app n) φ.w
   have hbase (n : ℕ) := eqToHom_map_comp_eq_of_square pY f g (aa n) (bb n) (hwRaw n)
   let k : P ⟶ Q := {
-    app := fun n => TwoFibreProductOver.Hom.mk'
+    app := fun n => CategoryTheory.TwoFibreProductOver.Hom.mk'
       (aa n) (bb n) (hbase n) (hwRaw n)
     naturality := fun n => by
-      apply TwoFibreProductOver.Hom.ext'
+      apply CategoryTheory.TwoFibreProductOver.Hom.ext'
       · simpa [formalObjectsToCategoricalPullback] using a.naturality n
       · simpa [formalObjectsToCategoricalPullback] using b.naturality n }
   refine ⟨k, ?_⟩
@@ -294,7 +295,7 @@ private noncomputable def relativeProductToCategoricalPullback
     {X : Type*} [Category X] {Y : Type*} [Category Y] {Z : Type*} [Category Z]
     (pX : X ⥤ C) (pY : Y ⥤ C) (pZ : Z ⥤ C)
     (f : X ⥤ Y) (g : Z ⥤ Y) :
-    TwoFibreProductOver pX pZ pY f g ⥤ CategoryTheory.Limits.CategoricalPullback f g where
+    CategoryTheory.TwoFibreProductOver pX pZ pY f g ⥤ CategoryTheory.Limits.CategoricalPullback f g where
   obj P := { fst := P.x, snd := P.y, iso := P.iso }
   map φ := { fst := φ.a, snd := φ.b, w := φ.w }
   map_id P := by
@@ -314,7 +315,7 @@ private theorem relativeProductToCategoricalPullback_fullyFaithful
   constructor
   · constructor
     intro P Q φ ψ h
-    exact TwoFibreProductOver.Hom.ext' (congrArg CategoricalPullback.Hom.fst h :)
+    exact CategoryTheory.TwoFibreProductOver.Hom.ext' (congrArg CategoricalPullback.Hom.fst h :)
       (congrArg CategoricalPullback.Hom.snd h :)
   · refine ⟨fun {P Q} φ => ?_⟩
     cases hf
@@ -322,16 +323,16 @@ private theorem relativeProductToCategoricalPullback_fullyFaithful
     let a : P.x ⟶ Q.x := φ.fst
     let b : P.y ⟶ Q.y := φ.snd
     have hw : f.map a ≫ Q.iso.hom = P.iso.hom ≫ g.map b := φ.w
-    refine ⟨TwoFibreProductOver.Hom.mk' a b (eqToHom_map_comp_eq_of_square pY f g a b hw) hw, ?_⟩
+    refine ⟨CategoryTheory.TwoFibreProductOver.Hom.mk' a b (eqToHom_map_comp_eq_of_square pY f g a b hw) hw, ?_⟩
     apply CategoryTheory.Limits.CategoricalPullback.Hom.ext <;> rfl
 
 section CompleteLocal
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {F : Type*} [Category F] {p : F ⥤ BigFppfOver B S hS}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {F : Type*} [Category F] {p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS}
 
 @[implicit_reducible]
-private def forgetComplete (p : F ⥤ BigFppfOver B S hS) :
+private def forgetComplete (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS) :
     CompleteLocalObjects B S hS p ⥤ F where
   obj x := x.obj.obj
   map a := a.hom.hom
@@ -365,7 +366,7 @@ private def completeLocalIso
     (local_of_isIso _) (local_of_isIso _)
 
 private theorem mapCompleteLocalObjects_local_iff
-    {G : Type*} [Category G] {q : G ⥤ BigFppfOver B S hS}
+    {G : Type*} [Category G] {q : G ⥤ AlgebraicGeometry.BigFppfOver B S hS}
     (K : F ⥤ G) (hK : K ⋙ q = p)
     {x y : CompleteLocalObjects B S hS p} (a : x.obj ⟶ y.obj) :
     IsLocalBaseMap B S hS q
@@ -379,32 +380,32 @@ end CompleteLocal
 
 section CompleteProduct
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X : Type vX} [Category.{wX} X]
     {Y : Type vY} [Category.{wY} Y]
     {Z : Type vZ} [Category.{wZ} Z]
-    (pX : X ⥤ BigFppfOver B S hS)
-    (pY : Y ⥤ BigFppfOver B S hS)
-    (pZ : Z ⥤ BigFppfOver B S hS)
+    (pX : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (pY : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (pZ : Z ⥤ AlgebraicGeometry.BigFppfOver B S hS)
     (f : X ⥤ Y) (g : Z ⥤ Y)
     (hf : f ⋙ pY = pX) (hg : g ⋙ pY = pZ)
 
 @[implicit_reducible]
 private def completeObjectsToCategoricalPullback :
     CompleteLocalObjects B S hS
-      (TwoFibreProductOver.structureFunctor pX pZ pY f g) ⥤
+      (CategoryTheory.TwoFibreProductOver.structureFunctor pX pZ pY f g) ⥤
     CategoricalPullback (mapCompleteLocalObjects f hf) (mapCompleteLocalObjects g hg) where
   obj P := {
-    fst := (mapCompleteLocalObjects (TwoFibreProductOver.fst pX pZ pY f g)
-      TwoFibreProductOver.fst_comp_eq).obj P
-    snd := (mapCompleteLocalObjects (TwoFibreProductOver.snd pX pZ pY f g)
-      TwoFibreProductOver.snd_comp_eq).obj P
+    fst := (mapCompleteLocalObjects (CategoryTheory.TwoFibreProductOver.fst pX pZ pY f g)
+      CategoryTheory.TwoFibreProductOver.fst_comp_eq).obj P
+    snd := (mapCompleteLocalObjects (CategoryTheory.TwoFibreProductOver.snd pX pZ pY f g)
+      CategoryTheory.TwoFibreProductOver.snd_comp_eq).obj P
     iso := completeLocalIso P.obj.obj.iso }
   map a := {
-    fst := (mapCompleteLocalObjects (TwoFibreProductOver.fst pX pZ pY f g)
-      TwoFibreProductOver.fst_comp_eq).map a
-    snd := (mapCompleteLocalObjects (TwoFibreProductOver.snd pX pZ pY f g)
-      TwoFibreProductOver.snd_comp_eq).map a
+    fst := (mapCompleteLocalObjects (CategoryTheory.TwoFibreProductOver.fst pX pZ pY f g)
+      CategoryTheory.TwoFibreProductOver.fst_comp_eq).map a
+    snd := (mapCompleteLocalObjects (CategoryTheory.TwoFibreProductOver.snd pX pZ pY f g)
+      CategoryTheory.TwoFibreProductOver.snd_comp_eq).map a
     w := WideSubcategory.hom_ext _ (ObjectProperty.hom_ext _ a.hom.hom.w) }
   map_id P := by
     apply CategoricalPullback.Hom.ext <;>
@@ -416,7 +417,7 @@ private def completeObjectsToCategoricalPullback :
 private theorem completeObjectsToCategoricalPullback_faithful :
     (completeObjectsToCategoricalPullback B S hS pX pY pZ f g hf hg).Faithful where
   map_injective h := WideSubcategory.hom_ext _ (ObjectProperty.hom_ext _
-    (TwoFibreProductOver.Hom.ext' (congrArg (fun k => k.fst.hom.hom) h :)
+    (CategoryTheory.TwoFibreProductOver.Hom.ext' (congrArg (fun k => k.fst.hom.hom) h :)
       (congrArg (fun k => k.snd.hom.hom) h :)))
 
 private theorem completeObjectsToCategoricalPullback_full :
@@ -432,10 +433,10 @@ private theorem completeObjectsToCategoricalPullback_full :
   have ha : a.a = φ.fst.hom.hom := congrArg CategoricalPullback.Hom.fst (R.map_preimage k)
   have hb : a.b = φ.snd.hom.hom := congrArg CategoricalPullback.Hom.snd (R.map_preimage k)
   have hl : IsLocalBaseMap B S hS
-      (TwoFibreProductOver.structureFunctor pX pZ pY f g)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor pX pZ pY f g)
       (ObjectProperty.homMk (X := P.obj) (Y := Q.obj) a) := by
-    apply (mapCompleteLocalObjects_local_iff (TwoFibreProductOver.fst pX pZ pY f g)
-      TwoFibreProductOver.fst_comp_eq (x := P) (y := Q) _).mp
+    apply (mapCompleteLocalObjects_local_iff (CategoryTheory.TwoFibreProductOver.fst pX pZ pY f g)
+      CategoryTheory.TwoFibreProductOver.fst_comp_eq (x := P) (y := Q) _).mp
     change IsLocalBaseMap B S hS pX
       (ObjectProperty.homMk
         (X := ((completeObjectsToCategoricalPullback B S hS pX pY pZ f g hf hg).obj P).fst.obj)
@@ -448,7 +449,7 @@ private theorem completeObjectsToCategoricalPullback_full :
     (WideSubcategory.hom_ext _ (ObjectProperty.hom_ext _ hb))⟩
 
 private theorem completeObjectsToCategoricalPullback_essSurj
-    (hpX : pX.IsFiberedInGroupoids) :
+    (hpX : (CategoryTheory.Functor.IsFiberedInGroupoids pX)) :
     (completeObjectsToCategoricalPullback B S hS pX pY pZ f g hf hg).EssSurj := by
   cases hf
   cases hg
@@ -469,7 +470,7 @@ private theorem completeObjectsToCategoricalPullback_essSurj
   have huIso : IsIso u :=
     Functor.IsStronglyCartesian.isIso_of_base_isIso (p := f ⋙ pY) (f := α.inv) u
   have hfLift : pY.IsHomLift α.inv (f.map u) :=
-    Functor.isHomLift_map_of_comp_eq rfl α.inv u
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq rfl α.inv u
   have hpsiLift : pY.IsHomLift α.hom ψ.hom := by
     change pY.IsHomLift (pY.map ψ.hom) ψ.hom
     infer_instance
@@ -479,7 +480,7 @@ private theorem completeObjectsToCategoricalPullback_essSurj
     rw [hθ]
     simpa only [Iso.inv_hom_id] using
       IsHomLift.comp pY α.inv α.hom (f.map u) ψ.hom
-  let Q : TwoFibreProductOver (f ⋙ pY) (g ⋙ pY) pY f g := {
+  let Q : CategoryTheory.TwoFibreProductOver (f ⋙ pY) (g ⋙ pY) pY f g := {
     base := (g ⋙ pY).obj P.snd.obj.obj
     x := x
     y := P.snd.obj.obj
@@ -488,7 +489,7 @@ private theorem completeObjectsToCategoricalPullback_essSurj
     iso := θ
     vertical := hv }
   let q : CompleteLocalObjects B S hS
-      (TwoFibreProductOver.structureFunctor (f ⋙ pY) (g ⋙ pY) pY f g) :=
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pY) (g ⋙ pY) pY f g) :=
     ⟨⟨Q, P.snd.obj.property⟩⟩
   let a : (C.obj q).fst ≅ P.fst := completeLocalIso (@asIso _ _ _ _ u huIso)
   let b : (C.obj q).snd ≅ P.snd := completeLocalIso (Iso.refl _)
@@ -512,7 +513,7 @@ private theorem completeObjectsToCategoricalPullback_essSurj
   · exact CategoricalPullback.Hom.ext a.inv_hom_id b.inv_hom_id
 
 private theorem completeObjectsToCategoricalPullback_isEquivalence
-    (hpX : pX.IsFiberedInGroupoids) :
+    (hpX : (CategoryTheory.Functor.IsFiberedInGroupoids pX)) :
     (completeObjectsToCategoricalPullback B S hS pX pY pZ f g hf hg).IsEquivalence where
   faithful := completeObjectsToCategoricalPullback_faithful B S hS pX pY pZ f g hf hg
   full := completeObjectsToCategoricalPullback_full B S hS pX pY pZ f g hf hg
@@ -522,7 +523,7 @@ end CompleteProduct
 
 private theorem mono_of_mono_base
     {C D : Type*} [Category C] [Category D] (p : C ⥤ D)
-    (hp : p.IsFiberedInGroupoids) {x y : C} (r : x ⟶ y) [Mono (p.map r)] :
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x y : C} (r : x ⟶ y) [Mono (p.map r)] :
     Mono r := by
   constructor
   intro z a b h
@@ -534,50 +535,50 @@ private theorem mono_of_mono_base
 
 section Approximation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {F : Type*} [Category F] {p : F ⥤ BigFppfOver B S hS}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {F : Type*} [Category F] {p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS}
 
 @[implicit_reducible]
-private def restriction (hp : p.IsFiberedInGroupoids)
+private def restriction (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (x : CompleteLocalObjects B S hS p) (n : ℕ) :
     ((approximationFunctor B S hS p hp).obj x).level n ⟶ x.obj.obj :=
   (approximationFunctorData B S hS p hp).property.choose x n
 
-private theorem restriction_base (hp : p.IsFiberedInGroupoids)
+private theorem restriction_base (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (x : CompleteLocalObjects B S hS p) :
     ((approximationFunctor B S hS p hp).obj x).base =
       chosenBase B S hS p x.obj :=
   (approximationFunctorData B S hS p hp).property.choose_spec.choose x
 
-private theorem restriction_transition (hp : p.IsFiberedInGroupoids)
+private theorem restriction_transition (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (x : CompleteLocalObjects B S hS p) (n : ℕ) :
     ((approximationFunctor B S hS p hp).obj x).transition n ≫
       restriction hp x (n + 1) = restriction hp x n :=
   (approximationFunctorData B S hS p hp).property.choose_spec.choose_spec.2.1 x n
 
-private theorem restriction_naturality (hp : p.IsFiberedInGroupoids)
+private theorem restriction_naturality (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {x y : CompleteLocalObjects B S hS p} (a : x ⟶ y) (n : ℕ) :
     ((approximationFunctor B S hS p hp).map a).app n ≫
       restriction hp y n = restriction hp x n ≫ a.hom.hom :=
   (approximationFunctorData B S hS p hp).property.choose_spec.choose_spec.2.2.1 x y a n
 
-private theorem restriction_spec (hp : p.IsFiberedInGroupoids)
+private theorem restriction_spec (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (x : CompleteLocalObjects B S hS p) (n : ℕ) :
-    (BigFppfOver.toScheme B S hS).map
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
       (eqToHom (((approximationFunctor B S hS p hp).obj x).level_eq n).symm ≫
         p.map (restriction hp x n) ≫ eqToHom (chosenBase_eq B S hS p x.obj)) =
-      adicThickeningι
+      AlgebraicGeometry.adicThickeningι
         ((approximationFunctor B S hS p hp).obj x).base.R
         (IsLocalRing.maximalIdeal _) n ≫
         eqToHom (congrArg (fun A : FormalBase S => Spec (.of A.R))
           (restriction_base hp x)) :=
   (approximationFunctorData B S hS p hp).property.choose_spec.choose_spec.2.2.2 x n
 
-private theorem restriction_mono (hp : p.IsFiberedInGroupoids)
+private theorem restriction_mono (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (x : CompleteLocalObjects B S hS p) (n : ℕ) :
     Mono (restriction hp x n) := by
   suffices Mono (p.map (restriction hp x n)) from mono_of_mono_base p hp _
-  let T := BigFppfOver.toScheme B S hS
+  let T := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   apply T.mono_of_mono_map
   have hhmono : Mono (T.map (eqToHom
       (((approximationFunctor B S hS p hp).obj x).level_eq n).symm) ≫
@@ -585,11 +586,11 @@ private theorem restriction_mono (hp : p.IsFiberedInGroupoids)
       T.map (eqToHom (chosenBase_eq B S hS p x.obj))) := by
     simp only [← Functor.map_comp]
     rw [restriction_spec hp x n]
-    have hmono : Mono (adicThickeningι
+    have hmono : Mono (AlgebraicGeometry.adicThickeningι
         ((approximationFunctor B S hS p hp).obj x).base.R
         (IsLocalRing.maximalIdeal
           ((approximationFunctor B S hS p hp).obj x).base.R) n) := by
-      have : IsClosedImmersion (adicThickeningι
+      have : IsClosedImmersion (AlgebraicGeometry.adicThickeningι
           ((approximationFunctor B S hS p hp).obj x).base.R
           (IsLocalRing.maximalIdeal
             ((approximationFunctor B S hS p hp).obj x).base.R) n) :=
@@ -612,21 +613,21 @@ private theorem truncationOver_eq (A D : FormalBase S)
 private theorem truncationOver_ι_congr (A D C : FormalBase S)
     (hA : ∀ n, B.Contains (A.truncation n))
     (hD : ∀ n, B.Contains (D.truncation n)) (ha : A = C) (hd : D = C) (n : ℕ) :
-    (BigFppfOver.toScheme B S hS).map
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
         (eqToHom (truncationOver_eq A D hA hD (ha.trans hd.symm) n)) ≫
-      (adicThickeningι D.R (IsLocalRing.maximalIdeal D.R) n ≫
+      (AlgebraicGeometry.adicThickeningι D.R (IsLocalRing.maximalIdeal D.R) n ≫
         eqToHom (congrArg (fun E : FormalBase S => Spec (.of E.R)) hd)) =
-      adicThickeningι A.R (IsLocalRing.maximalIdeal A.R) n ≫
+      AlgebraicGeometry.adicThickeningι A.R (IsLocalRing.maximalIdeal A.R) n ≫
         eqToHom (congrArg (fun E : FormalBase S => Spec (.of E.R)) ha) := by
   cases ha
   cases hd
-  exact Category.comp_id (adicThickeningι A.R (IsLocalRing.maximalIdeal A.R) n)
+  exact Category.comp_id (AlgebraicGeometry.adicThickeningι A.R (IsLocalRing.maximalIdeal A.R) n)
 
 private theorem restriction_map_eq
     {G : Type*} [Category G]
-    {q : G ⥤ BigFppfOver B S hS}
+    {q : G ⥤ AlgebraicGeometry.BigFppfOver B S hS}
     (K : F ⥤ G) (hK : K ⋙ q = p)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (x : CompleteLocalObjects B S hS p) (n : ℕ) :
     ∃ h : q.obj (K.obj (((approximationFunctor B S hS p hp).obj x).level n)) =
         q.obj (((approximationFunctor B S hS q hq).obj
@@ -648,37 +649,37 @@ private theorem restriction_map_eq
   change q.map (K.map (restriction hp x n) ≫ 𝟙 _) =
     eqToHom h ≫ q.map (restriction hq y n)
   rw [Category.comp_id]
-  apply (BigFppfOver.toScheme B S hS).map_injective
+  apply (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_injective
   have ha := restriction_spec hp x n
   have hd := restriction_spec hq y n
-  have he : (BigFppfOver.toScheme B S hS).map (eqToHom ht) ≫
-      (adicThickeningι D.base.R (IsLocalRing.maximalIdeal _) n ≫
+  have he : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (eqToHom ht) ≫
+      (AlgebraicGeometry.adicThickeningι D.base.R (IsLocalRing.maximalIdeal _) n ≫
         eqToHom (congrArg (fun A : FormalBase S => Spec (.of A.R))
           (restriction_base hq y))) =
-      adicThickeningι A.base.R (IsLocalRing.maximalIdeal _) n ≫
+      AlgebraicGeometry.adicThickeningι A.base.R (IsLocalRing.maximalIdeal _) n ≫
         eqToHom (congrArg (fun A : FormalBase S => Spec (.of A.R))
           (restriction_base hp x)) :=
     truncationOver_ι_congr _ _ _ _ _ (restriction_base hp x) (restriction_base hq y) n
-  apply (cancel_epi ((BigFppfOver.toScheme B S hS).map
+  apply (cancel_epi ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
     (eqToHom (A.level_eq n).symm))).1
-  apply (cancel_mono ((BigFppfOver.toScheme B S hS).map
+  apply (cancel_mono ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
     (eqToHom (chosenBase_eq B S hS q y.obj)))).1
   have key := ha.trans (he.symm.trans (congrArg
-    ((BigFppfOver.toScheme B S hS).map (eqToHom ht) ≫ ·) hd.symm))
+    ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (eqToHom ht) ≫ ·) hd.symm))
   simp only [← Functor.map_comp, Category.assoc]
   have hassoc : eqToHom ht ≫ eqToHom (D.level_eq n).symm ≫
         q.map (restriction hq y n) ≫ eqToHom (chosenBase_eq B S hS q y.obj) =
       eqToHom (A.level_eq n).symm ≫ eqToHom h ≫
         q.map (restriction hq y n) ≫ eqToHom (chosenBase_eq B S hS q y.obj) := by
     simp only [eqToHom_trans_assoc]
-  exact key.trans ((((BigFppfOver.toScheme B S hS).map_comp _ _).symm).trans
-    (congrArg (BigFppfOver.toScheme B S hS).map hassoc))
+  exact key.trans ((((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_comp _ _).symm).trans
+    (congrArg (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map hassoc))
 
 private theorem exists_approximationMapIso
     {G : Type*} [Category G]
-    {q : G ⥤ BigFppfOver B S hS}
+    {q : G ⥤ AlgebraicGeometry.BigFppfOver B S hS}
     (K : F ⥤ G) (hK : K ⋙ q = p)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) :
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) :
     ∃ e : approximationFunctor B S hS p hp ⋙ mapFormalObjects K hK ≅
         mapCompleteLocalObjects K hK ⋙ approximationFunctor B S hS q hq,
       ∀ x n, (e.hom.app x).app n ≫
@@ -741,18 +742,18 @@ private theorem exists_approximationMapIso
 
 private def approximationMapIso
     {G : Type*} [Category G]
-    {q : G ⥤ BigFppfOver B S hS}
+    {q : G ⥤ AlgebraicGeometry.BigFppfOver B S hS}
     (K : F ⥤ G) (hK : K ⋙ q = p)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) :
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) :
     approximationFunctor B S hS p hp ⋙ mapFormalObjects K hK ≅
       mapCompleteLocalObjects K hK ⋙ approximationFunctor B S hS q hq :=
   (exists_approximationMapIso K hK hp hq).choose
 
 private theorem approximationMapIso_fac
     {G : Type*} [Category G]
-    {q : G ⥤ BigFppfOver B S hS}
+    {q : G ⥤ AlgebraicGeometry.BigFppfOver B S hS}
     (K : F ⥤ G) (hK : K ⋙ q = p)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (x : CompleteLocalObjects B S hS p) (n : ℕ) :
     ((approximationMapIso K hK hp hq).hom.app x).app n ≫
         restriction hq ((mapCompleteLocalObjects K hK).obj x) n =
@@ -798,22 +799,22 @@ private def categoricalPullbackIso
 
 section Comparison
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X : Type vX} [Category.{wX} X]
     {Y : Type vY} [Category.{wY} Y]
     {Z : Type vZ} [Category.{wZ} Z]
-    (pX : X ⥤ BigFppfOver B S hS)
-    (pY : Y ⥤ BigFppfOver B S hS)
-    (pZ : Z ⥤ BigFppfOver B S hS)
+    (pX : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (pY : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (pZ : Z ⥤ AlgebraicGeometry.BigFppfOver B S hS)
     (f : X ⥤ Y) (g : Z ⥤ Y)
-    (hpX : pX.IsFiberedInGroupoids) (hpY : pY.IsFiberedInGroupoids)
-    (hpZ : pZ.IsFiberedInGroupoids)
+    (hpX : (CategoryTheory.Functor.IsFiberedInGroupoids pX)) (hpY : (CategoryTheory.Functor.IsFiberedInGroupoids pY))
+    (hpZ : (CategoryTheory.Functor.IsFiberedInGroupoids pZ))
     (hf : f ⋙ pY = pX) (hg : g ⋙ pY = pZ)
 
 private def inducedApproximation :
     CategoricalPullback (mapCompleteLocalObjects f hf) (mapCompleteLocalObjects g hg) ⥤
       CategoricalPullback (mapFormalObjects f hf) (mapFormalObjects g hg) :=
-  CategoricalPullback.map _ _
+  CategoryTheory.Limits.CategoricalPullback.map _ _
     (approximationFunctor B S hS pX hpX)
     (approximationFunctor B S hS pZ hpZ)
     (approximationFunctor B S hS pY hpY) _ _
@@ -821,21 +822,21 @@ private def inducedApproximation :
 
 private def approximationComparisonIso :
     approximationFunctor B S hS
-      (TwoFibreProductOver.structureFunctor pX pZ pY f g)
-      (TwoFibreProductOver.isFiberedInGroupoids pX pZ pY f g hpX hpZ hpY hf hg) ⋙
+      (CategoryTheory.TwoFibreProductOver.structureFunctor pX pZ pY f g)
+      (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids pX pZ pY f g hpX hpZ hpY hf hg) ⋙
       formalObjectsToCategoricalPullback B S hS pX pY pZ f g hf hg ≅
     completeObjectsToCategoricalPullback B S hS pX pY pZ f g hf hg ⋙
       inducedApproximation B S hS pX pY pZ f g hpX hpY hpZ hf hg := by
-  let p := TwoFibreProductOver.structureFunctor pX pZ pY f g
-  let hp := TwoFibreProductOver.isFiberedInGroupoids pX pZ pY f g hpX hpZ hpY hf hg
+  let p := CategoryTheory.TwoFibreProductOver.structureFunctor pX pZ pY f g
+  let hp := CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids pX pZ pY f g hpX hpZ hpY hf hg
   let A := approximationFunctor B S hS p hp
   let C := completeObjectsToCategoricalPullback B S hS pX pY pZ f g hf hg
   let D := formalObjectsToCategoricalPullback B S hS pX pY pZ f g hf hg
   let V := inducedApproximation B S hS pX pY pZ f g hpX hpY hpZ hf hg
-  let K := TwoFibreProductOver.fst pX pZ pY f g
-  let L := TwoFibreProductOver.snd pX pZ pY f g
-  let eX := approximationMapIso K TwoFibreProductOver.fst_comp_eq hp hpX
-  let eZ := approximationMapIso L TwoFibreProductOver.snd_comp_eq hp hpZ
+  let K := CategoryTheory.TwoFibreProductOver.fst pX pZ pY f g
+  let L := CategoryTheory.TwoFibreProductOver.snd pX pZ pY f g
+  let eX := approximationMapIso K CategoryTheory.TwoFibreProductOver.fst_comp_eq hp hpX
+  let eZ := approximationMapIso L CategoryTheory.TwoFibreProductOver.snd_comp_eq hp hpZ
   let ef := approximationMapIso f hf hpX hpY
   let eg := approximationMapIso g hg hpZ hpY
   have hcompat (P : CompleteLocalObjects B S hS p) :
@@ -855,10 +856,10 @@ private def approximationComparisonIso :
       have hgFac := approximationMapIso_fac g hg hpZ hpY (C.obj P).snd n
       have hXFac : (eX.hom.app P).app n ≫ restriction hpX x n =
           (restriction hp P n).a :=
-        approximationMapIso_fac K TwoFibreProductOver.fst_comp_eq hp hpX P n
+        approximationMapIso_fac K CategoryTheory.TwoFibreProductOver.fst_comp_eq hp hpX P n
       have hZFac : (eZ.hom.app P).app n ≫ restriction hpZ (C.obj P).snd n =
           (restriction hp P n).b :=
-        approximationMapIso_fac L TwoFibreProductOver.snd_comp_eq hp hpZ P n
+        approximationMapIso_fac L CategoryTheory.TwoFibreProductOver.snd_comp_eq hp hpZ P n
       have hnat : ((approximationFunctor B S hS pY hpY).map (C.obj P).iso.hom).app n ≫
             restriction hpY ((mapCompleteLocalObjects g hg).obj (C.obj P).snd) n =
           restriction hpY ((mapCompleteLocalObjects f hf).obj x) n ≫ P.obj.obj.iso.hom :=
@@ -903,33 +904,33 @@ categories fibred in groupoids over the big fppf site: if the approximation func
 equivalence for `pX`, `pY` and `pZ`, then it is an equivalence for `pX ×_pY pZ`. -/
 @[stacks 07X9]
 public theorem isEquivalence_approximationFunctor_twoFibreProduct
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X : Type vX} [Category.{wX} X]
     {Y : Type vY} [Category.{wY} Y]
     {Z : Type vZ} [Category.{wZ} Z]
-    (pX : X ⥤ BigFppfOver B S hS)
-    (pY : Y ⥤ BigFppfOver B S hS)
-    (pZ : Z ⥤ BigFppfOver B S hS)
+    (pX : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (pY : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (pZ : Z ⥤ AlgebraicGeometry.BigFppfOver B S hS)
     (f : X ⥤ Y) (g : Z ⥤ Y)
-    (hpX : pX.IsFiberedInGroupoids) (hpY : pY.IsFiberedInGroupoids)
-    (hpZ : pZ.IsFiberedInGroupoids)
+    (hpX : (CategoryTheory.Functor.IsFiberedInGroupoids pX)) (hpY : (CategoryTheory.Functor.IsFiberedInGroupoids pY))
+    (hpZ : (CategoryTheory.Functor.IsFiberedInGroupoids pZ))
     (hf : f ⋙ pY = pX) (hg : g ⋙ pY = pZ)
     (hX : (approximationFunctor B S hS pX hpX).IsEquivalence)
     (hY : (approximationFunctor B S hS pY hpY).IsEquivalence)
     (hZ : (approximationFunctor B S hS pZ hpZ).IsEquivalence) :
     (approximationFunctor B S hS
-      (TwoFibreProductOver.structureFunctor pX pZ pY f g)
-      (TwoFibreProductOver.isFiberedInGroupoids pX pZ pY f g
+      (CategoryTheory.TwoFibreProductOver.structureFunctor pX pZ pY f g)
+      (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids pX pZ pY f g
         hpX hpZ hpY hf hg)).IsEquivalence := by
   let A := approximationFunctor B S hS
-    (TwoFibreProductOver.structureFunctor pX pZ pY f g)
-    (TwoFibreProductOver.isFiberedInGroupoids pX pZ pY f g hpX hpZ hpY hf hg)
+    (CategoryTheory.TwoFibreProductOver.structureFunctor pX pZ pY f g)
+    (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids pX pZ pY f g hpX hpZ hpY hf hg)
   let C := completeObjectsToCategoricalPullback B S hS pX pY pZ f g hf hg
   let D := formalObjectsToCategoricalPullback B S hS pX pY pZ f g hf hg
   let V := inducedApproximation B S hS pX pY pZ f g hpX hpY hpZ hf hg
   have : C.IsEquivalence :=
     completeObjectsToCategoricalPullback_isEquivalence B S hS pX pY pZ f g hf hg hpX
-  have : V.IsEquivalence := induced_isEquivalence_of_isEquivalence _ _ _ _ _
+  have : V.IsEquivalence := CategoryTheory.induced_isEquivalence_of_isEquivalence _ _ _ _ _
   have : D.Faithful := formalObjectsToCategoricalPullback_faithful B S hS pX pY pZ f g hf hg
   have : D.Full := formalObjectsToCategoricalPullback_full B S hS pX pY pZ f g hf hg
   have : (A ⋙ D).IsEquivalence := Functor.isEquivalence_of_iso
@@ -940,3 +941,4 @@ public theorem isEquivalence_approximationFunctor_twoFibreProduct
 end Deformation.Artin
 
 end
+end Stacks

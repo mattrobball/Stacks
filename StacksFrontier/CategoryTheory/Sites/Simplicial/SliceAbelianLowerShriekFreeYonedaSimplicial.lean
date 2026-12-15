@@ -80,9 +80,10 @@ by `Eq.trans` instead.
 * [Stacks Project, Tag 09WM](https://stacks.math.columbia.edu/tag/09WM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -254,3 +255,4 @@ end Situation
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

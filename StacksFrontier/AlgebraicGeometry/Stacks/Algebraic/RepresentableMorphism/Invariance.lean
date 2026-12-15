@@ -59,19 +59,19 @@ namespace Stacks.RepresentableMorphism
 universe v₁ v₂ u₁ u₂
 
 variable {𝒞 : Type u₁} [Category.{v₁} 𝒞]
-variable {𝒳' 𝒳 𝒴' 𝒴 : CatFiberedInGroupoids.{v₁, v₂, u₁, u₂} 𝒞}
+variable {𝒳' 𝒳 𝒴' 𝒴 : CategoryTheory.CatFiberedInGroupoids.{v₁, v₂, u₁, u₂} 𝒞}
 
 universe vA vB vD uA uB uD
 
 private theorem representableCFG_iff_of_equivalence
     {𝒜 : Type uA} {ℬ : Type uB} [Category.{vA} 𝒜] [Category.{vB} ℬ]
-    (p : 𝒜 ⥤ 𝒞) (q : ℬ ⥤ 𝒞) (hp : p.IsFiberedInGroupoids)
-    (hq : q.IsFiberedInGroupoids) (F : 𝒜 ⥤ ℬ) (hF : F ⋙ q = p)
+    (p : 𝒜 ⥤ 𝒞) (q : ℬ ⥤ 𝒞) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (F : 𝒜 ⥤ ℬ) (hF : F ⋙ q = p)
     [Functor.IsEquivalence F] :
     Stacks.RepresentableMorphism.IsRepresentableCFG p ↔
       Stacks.RepresentableMorphism.IsRepresentableCFG q := by
   obtain ⟨H, hH, η, ε, hη, hε⟩ :=
-    Functor.IsFiberedInGroupoids.isEquivalence_over p q hp hq F hF inferInstance
+    CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_over p q hp hq F hF inferInstance
   have : Functor.IsEquivalence H :=
     (CategoryTheory.Equivalence.mk F H η.symm ε).symm.isEquivalence_functor
   exact ⟨representableCFG_of_equivalence p q hq H hH, representableCFG_of_equivalence q p hp F hF⟩
@@ -83,8 +83,8 @@ private def product_postcompose
     {T : Type u₂} [Category.{v₂} T] {pT : T ⥤ 𝒞}
     (G : T ⥤ ℬ) (F : 𝒜 ⥤ ℬ) (b : ℬ ⥤ 𝒟)
     (hb : b ⋙ p𝒟 = pℬ) :
-    TwoFibreProductOver pT p𝒜 pℬ G F ⥤
-      TwoFibreProductOver pT p𝒜 p𝒟 (G ⋙ b) (F ⋙ b) where
+    CategoryTheory.TwoFibreProductOver pT p𝒜 pℬ G F ⥤
+      CategoryTheory.TwoFibreProductOver pT p𝒜 p𝒟 (G ⋙ b) (F ⋙ b) where
   obj P :=
     { base := P.base
       x := P.x
@@ -94,7 +94,7 @@ private def product_postcompose
       iso := b.mapIso P.iso
       vertical := by
         have := P.vertical
-        simpa using Functor.isHomLift_map_of_comp_eq hb (𝟙 P.base) P.iso.hom }
+        simpa using CategoryTheory.Functor.isHomLift_map_of_comp_eq hb (𝟙 P.base) P.iso.hom }
   map {P Q} f :=
     { hbase := f.hbase
       a := f.a
@@ -104,8 +104,8 @@ private def product_postcompose
       w := by
         simpa only [Functor.comp_map, Functor.mapIso_hom, Functor.map_comp] using
           congrArg b.map f.w }
-  map_id P := by apply TwoFibreProductOver.Hom.ext <;> rfl
-  map_comp f g := by apply TwoFibreProductOver.Hom.ext <;> rfl
+  map_id P := by apply CategoryTheory.TwoFibreProductOver.Hom.ext <;> rfl
+  map_comp f g := by apply CategoryTheory.TwoFibreProductOver.Hom.ext <;> rfl
 
 private theorem product_postcompose_isEquivalence
     {𝒜 : Type uA} {ℬ : Type uB} {𝒟 : Type uD}
@@ -120,10 +120,10 @@ private theorem product_postcompose_isEquivalence
     constructor
     intro P Q f g h
     have ha : f.a = g.a := by
-      simpa only [K, product_postcompose] using congrArg TwoFibreProductOver.Hom.a h
+      simpa only [K, product_postcompose] using congrArg CategoryTheory.TwoFibreProductOver.Hom.a h
     have hb' : f.b = g.b := by
-      simpa only [K, product_postcompose] using congrArg TwoFibreProductOver.Hom.b h
-    exact TwoFibreProductOver.Hom.ext' ha hb'
+      simpa only [K, product_postcompose] using congrArg CategoryTheory.TwoFibreProductOver.Hom.b h
+    exact CategoryTheory.TwoFibreProductOver.Hom.ext' ha hb'
   have hfull : K.Full := by
     constructor
     intro P Q f
@@ -131,7 +131,7 @@ private theorem product_postcompose_isEquivalence
     · apply b.map_injective
       simpa only [K, product_postcompose, Functor.comp_map, Functor.mapIso_hom,
         Functor.map_comp] using f.w
-    · apply TwoFibreProductOver.Hom.ext' <;> rfl
+    · apply CategoryTheory.TwoFibreProductOver.Hom.ext' <;> rfl
   have hess : K.EssSurj := by
     constructor
     intro Q
@@ -142,13 +142,13 @@ private theorem product_postcompose_isEquivalence
       have h : p𝒟.IsHomLift (𝟙 Q.base) (b.map i.hom) := by
         rw [show b.map i.hom = Q.iso.hom from congrArg Iso.hom hi]
         exact Q.vertical
-      exact (Functor.isHomLift_map_iff_of_comp_eq pℬ p𝒟 b hb
+      exact (CategoryTheory.Functor.isHomLift_map_iff_of_comp_eq pℬ p𝒟 b hb
         (𝟙 Q.base) i.hom).1 h
-    let P : TwoFibreProductOver pT p𝒜 pℬ G F :=
+    let P : CategoryTheory.TwoFibreProductOver pT p𝒜 pℬ G F :=
       { base := Q.base, x := Q.x, y := Q.y, hx := Q.hx, hy := Q.hy,
         iso := i, vertical := hivert }
     have hobj : K.obj P = Q := by
-      apply TwoFibreProductOver.obj_ext
+      apply CategoryTheory.TwoFibreProductOver.obj_ext
       simpa [P, K, product_postcompose] using hi
     exact ⟨P, ⟨eqToIso hobj⟩⟩
   exact { faithful := hfaith, full := hfull, essSurj := hess }
@@ -158,7 +158,7 @@ private def product_swap
     [Category.{vA} 𝒜] [Category.{vB} ℬ] [Category.{vD} 𝒟]
     {p𝒜 : 𝒜 ⥤ 𝒞} {pℬ : ℬ ⥤ 𝒞} {p𝒟 : 𝒟 ⥤ 𝒞}
     {F : 𝒜 ⥤ 𝒟} {G : ℬ ⥤ 𝒟} :
-    TwoFibreProductOver p𝒜 pℬ p𝒟 F G ⥤ TwoFibreProductOver pℬ p𝒜 p𝒟 G F where
+    CategoryTheory.TwoFibreProductOver p𝒜 pℬ p𝒟 F G ⥤ CategoryTheory.TwoFibreProductOver pℬ p𝒜 p𝒟 G F where
   obj P :=
     { base := P.base
       x := P.y
@@ -184,8 +184,8 @@ private def product_swap
                   G.map f.b = P.iso.inv ≫ (P.iso.hom ≫ G.map f.b) := by simp
                   _ = P.iso.inv ≫ (F.map f.a ≫ Q.iso.hom) := by rw [f.w]
                   _ = (P.iso.inv ≫ F.map f.a) ≫ Q.iso.hom := by rw [Category.assoc] }
-  map_id P := by apply TwoFibreProductOver.Hom.ext <;> rfl
-  map_comp f g := by apply TwoFibreProductOver.Hom.ext <;> rfl
+  map_id P := by apply CategoryTheory.TwoFibreProductOver.Hom.ext <;> rfl
+  map_comp f g := by apply CategoryTheory.TwoFibreProductOver.Hom.ext <;> rfl
 
 private theorem product_swap_essSurj
     {𝒜 : Type uA} {ℬ : Type uB} {𝒟 : Type uD}
@@ -195,13 +195,13 @@ private theorem product_swap_essSurj
     (product_swap (p𝒜 := p𝒜) (pℬ := pℬ) (p𝒟 := p𝒟) (F := F) (G := G)).EssSurj := by
   constructor
   intro Q
-  let P : TwoFibreProductOver p𝒜 pℬ p𝒟 F G :=
+  let P : CategoryTheory.TwoFibreProductOver p𝒜 pℬ p𝒟 F G :=
     { base := Q.base, x := Q.y, y := Q.x, hx := Q.hy, hy := Q.hx,
       iso := Q.iso.symm, vertical := by
         have : p𝒟.IsHomLift (𝟙 Q.base) Q.iso.hom := Q.vertical
         exact IsHomLift.lift_id_inv p𝒟 Q.base Q.iso }
   refine ⟨P, ⟨eqToIso ?_⟩⟩
-  apply TwoFibreProductOver.obj_ext
+  apply CategoryTheory.TwoFibreProductOver.obj_ext
   apply Iso.ext
   simp [P]
 
@@ -216,10 +216,10 @@ private theorem product_swap_isEquivalence
     constructor
     intro P Q f g h
     have ha : f.b = g.b := by
-      simpa only [K, product_swap] using congrArg TwoFibreProductOver.Hom.a h
+      simpa only [K, product_swap] using congrArg CategoryTheory.TwoFibreProductOver.Hom.a h
     have hb : f.a = g.a := by
-      simpa only [K, product_swap] using congrArg TwoFibreProductOver.Hom.b h
-    exact TwoFibreProductOver.Hom.ext' hb ha
+      simpa only [K, product_swap] using congrArg CategoryTheory.TwoFibreProductOver.Hom.b h
+    exact CategoryTheory.TwoFibreProductOver.Hom.ext' hb ha
   have hfull : K.Full := by
     constructor
     intro P Q f
@@ -249,7 +249,7 @@ private theorem product_swap_isEquivalence
             P.iso.hom ≫ ((P.iso.inv ≫ F.map a₀) ≫ Q.iso.hom) := by simp [Category.assoc]
         _ = P.iso.hom ≫ ((G.map b₀ ≫ Q.iso.inv) ≫ Q.iso.hom) := by rw [← htarget]
         _ = P.iso.hom ≫ G.map b₀ := by simp [Category.assoc]
-    · exact TwoFibreProductOver.Hom.ext' hb₀ ha₀
+    · exact CategoryTheory.TwoFibreProductOver.Hom.ext' hb₀ ha₀
   exact { faithful := hfaith, full := hfull, essSurj := product_swap_essSurj }
 
 private def product_precompose_source
@@ -259,8 +259,8 @@ private def product_precompose_source
     {T : Type u₂} [Category.{v₂} T] {pT : T ⥤ 𝒞}
     (G : T ⥤ ℬ) (F : 𝒜 ⥤ ℬ) (a : 𝒜' ⥤ 𝒜)
     (hA : a ⋙ p𝒜 = p𝒜') :
-    TwoFibreProductOver pT p𝒜' pℬ G (a ⋙ F) ⥤
-      TwoFibreProductOver pT p𝒜 pℬ G F where
+    CategoryTheory.TwoFibreProductOver pT p𝒜' pℬ G (a ⋙ F) ⥤
+      CategoryTheory.TwoFibreProductOver pT p𝒜 pℬ G F where
   obj P :=
     { base := P.base
       x := P.x
@@ -276,11 +276,11 @@ private def product_precompose_source
       ha := f.ha
       hb := by
         have : p𝒜'.IsHomLift f.hbase f.b := f.hb
-        exact Functor.isHomLift_map_of_comp_eq
+        exact CategoryTheory.Functor.isHomLift_map_of_comp_eq
           (p := p𝒜') (q := p𝒜) (G := a) hA f.hbase f.b
       w := by simpa only [Functor.comp_map] using f.w }
-  map_id P := by apply TwoFibreProductOver.Hom.ext <;> simp
-  map_comp f g := by apply TwoFibreProductOver.Hom.ext <;> simp
+  map_id P := by apply CategoryTheory.TwoFibreProductOver.Hom.ext <;> simp
+  map_comp f g := by apply CategoryTheory.TwoFibreProductOver.Hom.ext <;> simp
 
 private theorem product_precompose_source_essSurj
     {𝒜' : Type uA} {𝒜 : Type uB} {ℬ : Type uD}
@@ -288,8 +288,8 @@ private theorem product_precompose_source_essSurj
     {p𝒜' : 𝒜' ⥤ 𝒞} {p𝒜 : 𝒜 ⥤ 𝒞} {pℬ : ℬ ⥤ 𝒞}
     {T : Type u₂} [Category.{v₂} T] {pT : T ⥤ 𝒞}
     {G : T ⥤ ℬ} {F : 𝒜 ⥤ ℬ} {a : 𝒜' ⥤ 𝒜}
-    (hpT : pT.IsFiberedInGroupoids)
-    (hp𝒜' : p𝒜'.IsFiberedInGroupoids) (hp𝒜 : p𝒜.IsFiberedInGroupoids)
+    (hpT : (CategoryTheory.Functor.IsFiberedInGroupoids pT))
+    (hp𝒜' : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒜')) (hp𝒜 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒜))
     (hA : a ⋙ p𝒜 = p𝒜') [Functor.IsEquivalence a] (hF : F ⋙ pℬ = p𝒜) :
     (product_precompose_source (p𝒜' := p𝒜') (p𝒜 := p𝒜) (pℬ := pℬ)
       (pT := pT) G F a hA).EssSurj := by
@@ -298,37 +298,37 @@ private theorem product_precompose_source_essSurj
   constructor
   intro P
   obtain ⟨x', hx', e, he⟩ :=
-    Functor.quasiInverse_choice p𝒜' p𝒜 hp𝒜' hp𝒜 a hA inferInstance P.y
+    CategoryTheory.Functor.quasiInverse_choice p𝒜' p𝒜 hp𝒜' hp𝒜 a hA inferInstance P.y
   have heInv : p𝒜.IsHomLift (𝟙 (p𝒜.obj P.y)) e.inv :=
     IsHomLift.lift_id_inv p𝒜 (p𝒜.obj P.y) e
   have hvFe : pℬ.IsHomLift (𝟙 P.base) (F.map e.hom) := by
     rw [← P.hy]
-    exact Functor.isHomLift_map_of_comp_eq hF (𝟙 (p𝒜.obj P.y)) e.hom
+    exact CategoryTheory.Functor.isHomLift_map_of_comp_eq hF (𝟙 (p𝒜.obj P.y)) e.hom
   have hvIso : pℬ.IsHomLift (𝟙 P.base)
       ((P.iso ≪≫ F.mapIso e).hom) := by
     have : pℬ.IsHomLift (𝟙 P.base) P.iso.hom := P.vertical
     dsimp only [Iso.trans_hom, Functor.mapIso_hom]
     infer_instance
-  let Q : TwoFibreProductOver pT p𝒜' pℬ G (a ⋙ F) :=
+  let Q : CategoryTheory.TwoFibreProductOver pT p𝒜' pℬ G (a ⋙ F) :=
     { base := P.base, x := P.x, y := x', hx := P.hx,
       hy := hx'.trans P.hy,
       iso := P.iso ≪≫ F.mapIso e, vertical := hvIso }
   let Φ : K.obj Q ⟶ P := by
     dsimp [K, product_precompose_source, Q]
-    exact TwoFibreProductOver.Hom.mk' (𝟙 P.x) e.inv (by
+    exact CategoryTheory.TwoFibreProductOver.Hom.mk' (𝟙 P.x) e.inv (by
         rw [IsHomLift.fac' p𝒜 (𝟙 (p𝒜.obj P.y)) e.inv]
         simp [eqToHom_trans]) (by
           simp [Category.assoc])
-  have hΦ : (TwoFibreProductOver.structureFunctor pT p𝒜 pℬ G F).IsHomLift
+  have hΦ : (CategoryTheory.TwoFibreProductOver.structureFunctor pT p𝒜 pℬ G F).IsHomLift
       (𝟙 P.base) Φ := by
-    have hmap : (TwoFibreProductOver.structureFunctor pT p𝒜 pℬ G F).map Φ =
+    have hmap : (CategoryTheory.TwoFibreProductOver.structureFunctor pT p𝒜 pℬ G F).map Φ =
         𝟙 P.base := by
       change eqToHom P.hx.symm ≫ pT.map (𝟙 P.x) ≫ eqToHom P.hx = 𝟙 P.base
       rw [pT.map_id, Category.id_comp, eqToHom_trans, eqToHom_refl]
     rw [← hmap]
-    exact IsHomLift.map (TwoFibreProductOver.structureFunctor pT p𝒜 pℬ G F) Φ
+    exact IsHomLift.map (CategoryTheory.TwoFibreProductOver.structureFunctor pT p𝒜 pℬ G F) Φ
   have : IsIso Φ :=
-    TwoFibreProductOver.isIso_of_isHomLift_id hpT hp𝒜 Φ hΦ
+    CategoryTheory.TwoFibreProductOver.isIso_of_isHomLift_id hpT hp𝒜 Φ hΦ
   exact ⟨Q, ⟨asIso Φ⟩⟩
 
 private theorem product_precompose_source_isEquivalence
@@ -337,8 +337,8 @@ private theorem product_precompose_source_isEquivalence
     {p𝒜' : 𝒜' ⥤ 𝒞} {p𝒜 : 𝒜 ⥤ 𝒞} {pℬ : ℬ ⥤ 𝒞}
     {T : Type u₂} [Category.{v₂} T] {pT : T ⥤ 𝒞}
     {G : T ⥤ ℬ} {F : 𝒜 ⥤ ℬ} {a : 𝒜' ⥤ 𝒜}
-    (hpT : pT.IsFiberedInGroupoids)
-    (hp𝒜' : p𝒜'.IsFiberedInGroupoids) (hp𝒜 : p𝒜.IsFiberedInGroupoids)
+    (hpT : (CategoryTheory.Functor.IsFiberedInGroupoids pT))
+    (hp𝒜' : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒜')) (hp𝒜 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒜))
     (hA : a ⋙ p𝒜 = p𝒜') [Functor.IsEquivalence a]
     (_hG : G ⋙ pℬ = pT) (hF : F ⋙ pℬ = p𝒜) :
     (product_precompose_source (p𝒜' := p𝒜') (p𝒜 := p𝒜) (pℬ := pℬ)
@@ -350,11 +350,11 @@ private theorem product_precompose_source_isEquivalence
     intro P Q f g h
     have ha : f.a = g.a := by
       simpa only [K, product_precompose_source] using
-        congrArg TwoFibreProductOver.Hom.a h
+        congrArg CategoryTheory.TwoFibreProductOver.Hom.a h
     have hb : a.map f.b = a.map g.b := by
       simpa only [K, product_precompose_source] using
-        congrArg TwoFibreProductOver.Hom.b h
-    exact TwoFibreProductOver.Hom.ext' ha (a.map_injective hb)
+        congrArg CategoryTheory.TwoFibreProductOver.Hom.b h
+    exact CategoryTheory.TwoFibreProductOver.Hom.ext' ha (a.map_injective hb)
   have hfull : K.Full := by
     constructor
     intro P Q f
@@ -362,10 +362,10 @@ private theorem product_precompose_source_isEquivalence
     have hfb : p𝒜.IsHomLift f.hbase (a.map v) := by
       simpa [K, product_precompose_source, hv] using f.hb
     have hvlift : p𝒜'.IsHomLift f.hbase v :=
-      (Functor.isHomLift_map_iff_of_comp_eq p𝒜' p𝒜 a hA f.hbase v).1 hfb
+      (CategoryTheory.Functor.isHomLift_map_iff_of_comp_eq p𝒜' p𝒜 a hA f.hbase v).1 hfb
     refine ⟨⟨f.hbase, f.a, v, f.ha, hvlift, ?_⟩, ?_⟩
     · simpa [K, product_precompose_source, Functor.comp_map, hv] using f.w
-    · exact TwoFibreProductOver.Hom.ext' rfl hv
+    · exact CategoryTheory.TwoFibreProductOver.Hom.ext' rfl hv
   exact { faithful := hfaith, full := hfull,
           essSurj := product_precompose_source_essSurj hpT hp𝒜' hp𝒜 hA hF }
 
@@ -376,7 +376,7 @@ private def product_reindex_second
     {T : Type u₂} [Category.{v₂} T] {pT : T ⥤ 𝒞}
     {F : T ⥤ 𝒟} {G G' : 𝒜 ⥤ 𝒟}
     (α : G ≅ G') (hα : ∀ x, p𝒟.IsHomLift (𝟙 (p𝒜.obj x)) (α.hom.app x)) :
-    TwoFibreProductOver pT p𝒜 p𝒟 F G ⥤ TwoFibreProductOver pT p𝒜 p𝒟 F G' where
+    CategoryTheory.TwoFibreProductOver pT p𝒜 p𝒟 F G ⥤ CategoryTheory.TwoFibreProductOver pT p𝒜 p𝒟 F G' where
   obj P :=
     { base := P.base
       x := P.x
@@ -408,8 +408,8 @@ private def product_reindex_second
           _ = P.iso.hom ≫ (α.hom.app P.y ≫ G'.map f.b) := by
                 rw [α.hom.naturality f.b]
           _ = (P.iso.hom ≫ α.hom.app P.y) ≫ G'.map f.b := by rw [Category.assoc] }
-  map_id P := by apply TwoFibreProductOver.Hom.ext <;> rfl
-  map_comp f g := by apply TwoFibreProductOver.Hom.ext <;> rfl
+  map_id P := by apply CategoryTheory.TwoFibreProductOver.Hom.ext <;> rfl
+  map_comp f g := by apply CategoryTheory.TwoFibreProductOver.Hom.ext <;> rfl
 
 private theorem product_reindex_second_isEquivalence
     {𝒜 : Type uA} {𝒟 : Type uD}
@@ -426,10 +426,10 @@ private theorem product_reindex_second_isEquivalence
     constructor
     intro P Q f g h
     have ha : f.a = g.a := by
-      simpa only [K, product_reindex_second] using congrArg TwoFibreProductOver.Hom.a h
+      simpa only [K, product_reindex_second] using congrArg CategoryTheory.TwoFibreProductOver.Hom.a h
     have hb : f.b = g.b := by
-      simpa only [K, product_reindex_second] using congrArg TwoFibreProductOver.Hom.b h
-    exact TwoFibreProductOver.Hom.ext' ha hb
+      simpa only [K, product_reindex_second] using congrArg CategoryTheory.TwoFibreProductOver.Hom.b h
+    exact CategoryTheory.TwoFibreProductOver.Hom.ext' ha hb
   have hfull : K.Full := by
     constructor
     intro P Q f
@@ -440,7 +440,7 @@ private theorem product_reindex_second_isEquivalence
           (P.iso.hom ≫ G.map f.b) ≫ (α.app Q.y).hom := by
         simpa [K, product_reindex_second, Category.assoc, ← hαP] using f.w
       exact (cancel_mono (α.app Q.y).hom).mp hcancel
-    · apply TwoFibreProductOver.Hom.ext' <;> rfl
+    · apply CategoryTheory.TwoFibreProductOver.Hom.ext' <;> rfl
   have hess : K.EssSurj := by
     constructor
     intro Q
@@ -450,7 +450,7 @@ private theorem product_reindex_second_isEquivalence
         exact IsHomLift.lift_id_inv p𝒟 (p𝒜.obj Q.y) (α.app Q.y)
       rw [← Q.hy]
       exact hi
-    let P : TwoFibreProductOver pT p𝒜 p𝒟 F G :=
+    let P : CategoryTheory.TwoFibreProductOver pT p𝒜 p𝒟 F G :=
       { base := Q.base, x := Q.x, y := Q.y, hx := Q.hx, hy := Q.hy,
         iso := Q.iso ≪≫ (α.app Q.y).symm, vertical := by
           let : p𝒟.IsHomLift (𝟙 Q.base) Q.iso.hom := Q.vertical
@@ -458,7 +458,7 @@ private theorem product_reindex_second_isEquivalence
           dsimp only [Iso.trans_hom, Iso.symm_hom]
           infer_instance }
     have hobj : K.obj P = Q := by
-      apply TwoFibreProductOver.obj_ext
+      apply CategoryTheory.TwoFibreProductOver.obj_ext
       apply Iso.ext
       simp [P]
     exact ⟨P, ⟨eqToIso hobj⟩⟩
@@ -470,7 +470,7 @@ private def product_reindex_first
     {p𝒜 : 𝒜 ⥤ 𝒞} {pℬ : ℬ ⥤ 𝒞} {p𝒟 : 𝒟 ⥤ 𝒞}
     {F F' : 𝒜 ⥤ 𝒟} {G : ℬ ⥤ 𝒟}
     (α : F ≅ F') (hα : ∀ x, p𝒟.IsHomLift (𝟙 (p𝒜.obj x)) (α.hom.app x)) :
-    TwoFibreProductOver p𝒜 pℬ p𝒟 F G ⥤ TwoFibreProductOver p𝒜 pℬ p𝒟 F' G :=
+    CategoryTheory.TwoFibreProductOver p𝒜 pℬ p𝒟 F G ⥤ CategoryTheory.TwoFibreProductOver p𝒜 pℬ p𝒟 F' G :=
   product_swap (p𝒜 := p𝒜) (pℬ := pℬ) (p𝒟 := p𝒟) (F := F) (G := G) ⋙
     product_reindex_second (F := G) (G := F) (G' := F') (p𝒜 := p𝒜) (p𝒟 := p𝒟)
       (pT := pℬ) α hα ⋙
@@ -498,8 +498,8 @@ private theorem product_reindex_first_isEquivalence
 
 private def homFunctorIso {f' : 𝒳' ⟶ 𝒴'} {f : 𝒳 ⟶ 𝒴} {a : 𝒳' ⟶ 𝒳} {b : 𝒴' ⟶ 𝒴}
     (α : a ≫ f ≅ f' ≫ b) :
-    CatFiberedInGroupoids.homFunctor a ⋙ CatFiberedInGroupoids.homFunctor f ≅
-      CatFiberedInGroupoids.homFunctor f' ⋙ CatFiberedInGroupoids.homFunctor b := by
+    CategoryTheory.CatFiberedInGroupoids.homFunctor a ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor f ≅
+      CategoryTheory.CatFiberedInGroupoids.homFunctor f' ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor b := by
   refine NatIso.ofComponents (fun x => ?_) ?_
   · refine ⟨α.hom.hom.toNatTrans.app x, α.inv.hom.toNatTrans.app x, ?_, ?_⟩
     · have hcomp : α.hom.hom ≫ α.inv.hom = BasedNatTrans.id (a ≫ f).hom :=
@@ -528,53 +528,53 @@ private theorem isHomLift_homFunctorIso_symm_app {f' : 𝒳' ⟶ 𝒴'} {f : �
     𝒴.val.p.IsHomLift (𝟙 (𝒳'.val.p.obj x)) ((homFunctorIso α).symm.hom.app x) := by
   have hα (x : 𝒳'.val.obj) : 𝒴.val.p.IsHomLift
       (𝟙 (𝒳'.val.p.obj x)) ((homFunctorIso α).hom.app x) :=
-    CatFiberedInGroupoids.isHomLift_app α.hom x
-  exact TwoFibreProductOver.isHomLift_inv_app (homFunctorIso α) hα x
+    CategoryTheory.CatFiberedInGroupoids.isHomLift_app α.hom x
+  exact CategoryTheory.TwoFibreProductOver.isHomLift_inv_app (homFunctorIso α) hα x
 
 private theorem representableCFG_fst_iff (f' : 𝒳' ⟶ 𝒴') (f : 𝒳 ⟶ 𝒴) {U : 𝒞}
     {G' : Over U ⥤ 𝒴'.val.obj} {G : Over U ⥤ 𝒴.val.obj}
     (hG' : G' ⋙ 𝒴'.val.p = Over.forget U) (hG : G ⋙ 𝒴.val.p = Over.forget U)
-    (K : TwoFibreProductOver (Over.forget U) 𝒳'.val.p 𝒴'.val.p G'
-        (CatFiberedInGroupoids.homFunctor f') ⥤
-      TwoFibreProductOver (Over.forget U) 𝒳.val.p 𝒴.val.p G
-        (CatFiberedInGroupoids.homFunctor f))
+    (K : CategoryTheory.TwoFibreProductOver (Over.forget U) 𝒳'.val.p 𝒴'.val.p G'
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f') ⥤
+      CategoryTheory.TwoFibreProductOver (Over.forget U) 𝒳.val.p 𝒴.val.p G
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
     [K.IsEquivalence]
-    (hK : K ⋙ TwoFibreProductOver.fst (Over.forget U) 𝒳.val.p 𝒴.val.p G
-        (CatFiberedInGroupoids.homFunctor f) =
-      TwoFibreProductOver.fst (Over.forget U) 𝒳'.val.p 𝒴'.val.p G'
-        (CatFiberedInGroupoids.homFunctor f')) :
-    IsRepresentableCFG (TwoFibreProductOver.fst (Over.forget U) 𝒳'.val.p 𝒴'.val.p G'
-        (CatFiberedInGroupoids.homFunctor f')) ↔
-      IsRepresentableCFG (TwoFibreProductOver.fst (Over.forget U) 𝒳.val.p 𝒴.val.p G
-        (CatFiberedInGroupoids.homFunctor f)) :=
+    (hK : K ⋙ CategoryTheory.TwoFibreProductOver.fst (Over.forget U) 𝒳.val.p 𝒴.val.p G
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f) =
+      CategoryTheory.TwoFibreProductOver.fst (Over.forget U) 𝒳'.val.p 𝒴'.val.p G'
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f')) :
+    IsRepresentableCFG (CategoryTheory.TwoFibreProductOver.fst (Over.forget U) 𝒳'.val.p 𝒴'.val.p G'
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f')) ↔
+      IsRepresentableCFG (CategoryTheory.TwoFibreProductOver.fst (Over.forget U) 𝒳.val.p 𝒴.val.p G
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f)) :=
   representableCFG_iff_of_equivalence _ _
-    (TwoFibreProductOver.fst_isFiberedInGroupoids U 𝒳'.val.p 𝒴'.val.p _ G'
+    (CategoryTheory.TwoFibreProductOver.fst_isFiberedInGroupoids U 𝒳'.val.p 𝒴'.val.p _ G'
       𝒳'.isFiberedInGroupoids 𝒴'.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor_comp_p f') hG')
-    (TwoFibreProductOver.fst_isFiberedInGroupoids U 𝒳.val.p 𝒴.val.p _ G
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f') hG')
+    (CategoryTheory.TwoFibreProductOver.fst_isFiberedInGroupoids U 𝒳.val.p 𝒴.val.p _ G
       𝒳.isFiberedInGroupoids 𝒴.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor_comp_p f) hG)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) hG)
     K hK
 
 private theorem representableCFG_fst_iff_of_iso
     (f' : 𝒳' ⟶ 𝒴') (f : 𝒳 ⟶ 𝒴) (a : 𝒳' ⟶ 𝒳) (b : 𝒴' ⟶ 𝒴) (α : a ≫ f ≅ f' ≫ b)
-    [Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor a)]
-    [Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor b)]
+    [Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor a)]
+    [Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor b)]
     {U : 𝒞} {G' : Over U ⥤ 𝒴'.val.obj} {G : Over U ⥤ 𝒴.val.obj}
     (hG' : G' ⋙ 𝒴'.val.p = Over.forget U) (hG : G ⋙ 𝒴.val.p = Over.forget U)
-    (θ : G' ⋙ CatFiberedInGroupoids.homFunctor b ≅ G)
+    (θ : G' ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor b ≅ G)
     (hθ : ∀ z, 𝒴.val.p.IsHomLift (𝟙 ((Over.forget U).obj z)) (θ.hom.app z)) :
-    IsRepresentableCFG (TwoFibreProductOver.fst (Over.forget U) 𝒳'.val.p 𝒴'.val.p G'
-        (CatFiberedInGroupoids.homFunctor f')) ↔
-      IsRepresentableCFG (TwoFibreProductOver.fst (Over.forget U) 𝒳.val.p 𝒴.val.p G
-        (CatFiberedInGroupoids.homFunctor f)) := by
-  let a₀ := CatFiberedInGroupoids.homFunctor a
-  let b₀ := CatFiberedInGroupoids.homFunctor b
-  let f₀ := CatFiberedInGroupoids.homFunctor f
-  let f'₀ := CatFiberedInGroupoids.homFunctor f'
-  have ha : a₀ ⋙ 𝒳.val.p = 𝒳'.val.p := CatFiberedInGroupoids.homFunctor_comp_p a
-  have hb : b₀ ⋙ 𝒴.val.p = 𝒴'.val.p := CatFiberedInGroupoids.homFunctor_comp_p b
-  have hf : f₀ ⋙ 𝒴.val.p = 𝒳.val.p := CatFiberedInGroupoids.homFunctor_comp_p f
+    IsRepresentableCFG (CategoryTheory.TwoFibreProductOver.fst (Over.forget U) 𝒳'.val.p 𝒴'.val.p G'
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f')) ↔
+      IsRepresentableCFG (CategoryTheory.TwoFibreProductOver.fst (Over.forget U) 𝒳.val.p 𝒴.val.p G
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f)) := by
+  let a₀ := CategoryTheory.CatFiberedInGroupoids.homFunctor a
+  let b₀ := CategoryTheory.CatFiberedInGroupoids.homFunctor b
+  let f₀ := CategoryTheory.CatFiberedInGroupoids.homFunctor f
+  let f'₀ := CategoryTheory.CatFiberedInGroupoids.homFunctor f'
+  have ha : a₀ ⋙ 𝒳.val.p = 𝒳'.val.p := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p a
+  have hb : b₀ ⋙ 𝒴.val.p = 𝒴'.val.p := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p b
+  have hf : f₀ ⋙ 𝒴.val.p = 𝒳.val.p := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f
   let K₁ := product_postcompose (p𝒜 := 𝒳'.val.p) (pℬ := 𝒴'.val.p)
     (p𝒟 := 𝒴.val.p) (pT := Over.forget U) G' f'₀ b₀ hb
   let K₂ := product_reindex_first (p𝒜 := Over.forget U) (pℬ := 𝒳'.val.p)
@@ -595,16 +595,16 @@ private theorem representableCFG_fst_iff_of_iso
   have : K₄.IsEquivalence := product_precompose_source_isEquivalence
     (pT := Over.forget U) (p𝒜' := 𝒳'.val.p) (p𝒜 := 𝒳.val.p)
     (pℬ := 𝒴.val.p) (G := G) (F := f₀)
-    (Functor.IsFiberedInGroupoids.over_forget U) 𝒳'.isFiberedInGroupoids
+    (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget U) 𝒳'.isFiberedInGroupoids
     𝒳.isFiberedInGroupoids ha hG hf
   have : K.IsEquivalence := inferInstanceAs (K₁ ⋙ K₂ ⋙ K₃ ⋙ K₄).IsEquivalence
-  let FstNew := TwoFibreProductOver.fst (Over.forget U) 𝒳'.val.p 𝒴'.val.p G' f'₀
-  let FstOld := TwoFibreProductOver.fst (Over.forget U) 𝒳.val.p 𝒴.val.p G f₀
+  let FstNew := CategoryTheory.TwoFibreProductOver.fst (Over.forget U) 𝒳'.val.p 𝒴'.val.p G' f'₀
+  let FstOld := CategoryTheory.TwoFibreProductOver.fst (Over.forget U) 𝒳.val.p 𝒴.val.p G f₀
   have hfst : K ⋙ FstOld = FstNew :=
     CategoryTheory.Functor.ext (fun P => rfl) (fun P Q g => by
       simp only [Functor.comp_map, K, K₁, K₂, K₃, K₄, FstOld, FstNew,
         product_postcompose, product_reindex_first, product_reindex_second,
-        product_precompose_source, TwoFibreProductOver.fst_map]
+        product_precompose_source, CategoryTheory.TwoFibreProductOver.fst_map]
       apply Over.OverMorphism.ext
       simp only [Over.comp_left]
       exact (conj_eqToHom_iff_heq' (Over.Hom.left g.a) (Over.Hom.left g.a)
@@ -615,34 +615,34 @@ private theorem representableCFG_fst_iff_of_iso
 1-morphism is representable if the bottom one is. -/
 private theorem isRepresentableMorphism_top_of_bottom
     (f' : 𝒳' ⟶ 𝒴') (f : 𝒳 ⟶ 𝒴) (a : 𝒳' ⟶ 𝒳) (b : 𝒴' ⟶ 𝒴) (α : a ≫ f ≅ f' ≫ b)
-    [Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor a)]
-    [Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor b)]
-    (hrepr : IsRepresentableMorphism 𝒳.val.p 𝒴.val.p (CatFiberedInGroupoids.homFunctor f)) :
-    IsRepresentableMorphism 𝒳'.val.p 𝒴'.val.p (CatFiberedInGroupoids.homFunctor f') := by
+    [Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor a)]
+    [Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor b)]
+    (hrepr : IsRepresentableMorphism 𝒳.val.p 𝒴.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f)) :
+    IsRepresentableMorphism 𝒳'.val.p 𝒴'.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f') := by
   intro U G' hG'
-  have hG : (G' ⋙ CatFiberedInGroupoids.homFunctor b) ⋙ 𝒴.val.p = Over.forget U := by
-    rw [Functor.assoc, CatFiberedInGroupoids.homFunctor_comp_p b, hG']
+  have hG : (G' ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor b) ⋙ 𝒴.val.p = Over.forget U := by
+    rw [Functor.assoc, CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p b, hG']
   refine (representableCFG_fst_iff_of_iso f' f a b α hG' hG (Iso.refl _) fun z => ?_).2
     (hrepr U _ hG)
   rw [← Functor.congr_obj hG z]
-  change 𝒴.val.p.IsHomLift (𝟙 (𝒴.val.p.obj ((G' ⋙ CatFiberedInGroupoids.homFunctor b).obj z)))
-    (𝟙 ((G' ⋙ CatFiberedInGroupoids.homFunctor b).obj z))
+  change 𝒴.val.p.IsHomLift (𝟙 (𝒴.val.p.obj ((G' ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor b).obj z)))
+    (𝟙 ((G' ⋙ CategoryTheory.CatFiberedInGroupoids.homFunctor b).obj z))
   infer_instance
 
 /-- In a 2-commutative square whose vertical 1-morphisms are equivalences, the bottom
 1-morphism is representable if the top one is. -/
 private theorem isRepresentableMorphism_bottom_of_top
     (f' : 𝒳' ⟶ 𝒴') (f : 𝒳 ⟶ 𝒴) (a : 𝒳' ⟶ 𝒳) (b : 𝒴' ⟶ 𝒴) (α : a ≫ f ≅ f' ≫ b)
-    [Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor a)]
-    [Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor b)]
-    (hrepr : IsRepresentableMorphism 𝒳'.val.p 𝒴'.val.p (CatFiberedInGroupoids.homFunctor f')) :
-    IsRepresentableMorphism 𝒳.val.p 𝒴.val.p (CatFiberedInGroupoids.homFunctor f) := by
+    [Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor a)]
+    [Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor b)]
+    (hrepr : IsRepresentableMorphism 𝒳'.val.p 𝒴'.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f')) :
+    IsRepresentableMorphism 𝒳.val.p 𝒴.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f) := by
   intro U G hG
-  let b₀ := CatFiberedInGroupoids.homFunctor b
+  let b₀ := CategoryTheory.CatFiberedInGroupoids.homFunctor b
   obtain ⟨H, hH, η, ε, hη, hε⟩ :=
-    Functor.IsFiberedInGroupoids.isEquivalence_over 𝒴'.val.p 𝒴.val.p
+    CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_over 𝒴'.val.p 𝒴.val.p
       𝒴'.isFiberedInGroupoids 𝒴.isFiberedInGroupoids b₀
-      (CatFiberedInGroupoids.homFunctor_comp_p b) inferInstance
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p b) inferInstance
   have hG' : (G ⋙ H) ⋙ 𝒴'.val.p = Over.forget U := by
     rw [Functor.assoc, hH, hG]
   let θ : (G ⋙ H) ⋙ b₀ ≅ G :=
@@ -661,12 +661,12 @@ public theorem isRepresentableMorphism_iff_of_equivalences
     (f' : 𝒳' ⟶ 𝒴') (f : 𝒳 ⟶ 𝒴)
     (a : 𝒳' ⟶ 𝒳) (b : 𝒴' ⟶ 𝒴)
     (α : a ≫ f ≅ f' ≫ b)
-    [Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor a)]
-    [Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor b)] :
+    [Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor a)]
+    [Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor b)] :
     Stacks.RepresentableMorphism.IsRepresentableMorphism 𝒳.val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor f) ↔
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f) ↔
     Stacks.RepresentableMorphism.IsRepresentableMorphism 𝒳'.val.p 𝒴'.val.p
-      (CatFiberedInGroupoids.homFunctor f') :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f') :=
   ⟨isRepresentableMorphism_top_of_bottom f' f a b α,
     isRepresentableMorphism_bottom_of_top f' f a b α⟩
 

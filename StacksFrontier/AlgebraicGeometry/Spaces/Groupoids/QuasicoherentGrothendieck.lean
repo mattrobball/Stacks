@@ -34,21 +34,23 @@ category to be a Grothendieck abelian category is a separator.
 * [Stacks Project, Tag 079A](https://stacks.math.columbia.edu/tag/079A)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.QuasicoherentModule.forget_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.QuasicoherentModule
+open scoped _root_.AlgebraicGeometry
 
 open GroupoidInAlgebraicSpaces
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
 
 /-- The forgetful functor from quasi-coherent modules on a groupoid in algebraic spaces to the
@@ -76,7 +78,7 @@ theorem preservesColimitsOfSize_forget : PreservesColimitsOfSize.{u, u} (forget 
   preservesColimitsOfShape {K} _ := ⟨fun {D} => by
     have := isClosedUnderColimitsOfShape_quasicoherentSheaves_schemeUniverse B S hS
       G.objects.obj G.objects.property K
-    have hqc : (colimit (D ⋙ forget G)).IsQuasicoherentOnSite :=
+    have hqc : (SheafOfModules.IsQuasicoherentOnSite (colimit (D ⋙ forget G))) :=
       ObjectProperty.prop_colimit _ _ fun k => (D.obj k).F.property
     exact preservesColimit_of_preserves_colimit_cocone
       (liftedColimitCoconeIsColimit D _ (colimit.isColimit _) hqc)
@@ -136,3 +138,4 @@ theorem isGrothendieckAbelian_of_hasSeparator (hs : IsFlat B S hS G.source.hom)
 end AlgebraicGeometry.Space.QuasicoherentModule
 
 end
+end Stacks

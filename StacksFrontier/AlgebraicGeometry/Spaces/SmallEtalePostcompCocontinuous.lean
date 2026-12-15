@@ -73,15 +73,17 @@ consumers of this file state.
 * [Stacks Project, Tag 00XR](https://stacks.math.columbia.edu/tag/00XR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **Stacks 03LP.** Postcomposition along an étale morphism of algebraic spaces is
@@ -131,3 +133,4 @@ theorem smallEtalePostcomp_sheafPushforwardContinuous_obj_val_obj (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

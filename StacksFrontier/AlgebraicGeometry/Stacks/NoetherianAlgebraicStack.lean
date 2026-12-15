@@ -129,15 +129,17 @@ The two remaining clauses of Stacks 0CPM are in
 * [Stacks Project, Tag 0CPM](https://stacks.math.columbia.edu/tag/0CPM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The surjectivity half of Stacks 04SW.** For categories `𝒜` and `𝒞` fibred in groupoids over
 the big fppf site of `S` represented by presheaves `F` and `G`, every morphism `c : F ⟶ G` of the
@@ -154,21 +156,21 @@ The objects are bare categories fibred in groupoids;
 for two algebraic stacks, whose conclusion is about the underlying 1-morphism of a morphism of
 algebraic stacks. -/
 theorem exists_oneMorphism_representingMap_eq'
-    (𝒜 𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒜 𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒜.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒜.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver
-      𝒞.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+      𝒞.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (c : F ⟶ G) :
     ∃ a : 𝒜 ⟶ 𝒞, representingMap B S hS 𝒜 𝒞 F G eF eG a = c := by
   obtain ⟨Φ, hΦ⟩ := Quotient.exists_rep
     ((morphismSpaceEquiv B S hS 𝒜 𝒞 F G eF eG).symm c)
-  refine ⟨(CatFiberedInGroupoids.homEquivBasedFunctor 𝒜 𝒞).symm ⟨Φ.val, Φ.property⟩, ?_⟩
-  have hclass : (Quotient.mk (Functor.twoIsoSetoid 𝒜.val.p 𝒞.val.p)
-      ⟨CatFiberedInGroupoids.homFunctor
-        ((CatFiberedInGroupoids.homEquivBasedFunctor 𝒜 𝒞).symm ⟨Φ.val, Φ.property⟩),
-        CatFiberedInGroupoids.homFunctor_comp_p _⟩) =
+  refine ⟨(CategoryTheory.CatFiberedInGroupoids.homEquivBasedFunctor 𝒜 𝒞).symm ⟨Φ.val, Φ.property⟩, ?_⟩
+  have hclass : (Quotient.mk (CategoryTheory.Functor.twoIsoSetoid 𝒜.val.p 𝒞.val.p)
+      ⟨CategoryTheory.CatFiberedInGroupoids.homFunctor
+        ((CategoryTheory.CatFiberedInGroupoids.homEquivBasedFunctor 𝒜 𝒞).symm ⟨Φ.val, Φ.property⟩),
+        CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p _⟩) =
       Quotient.mk _ Φ := by
     congr 1
   rw [representingMap, hclass, hΦ, Equiv.apply_symm_apply]
@@ -178,14 +180,14 @@ namespace AlgebraicStacks
 /-- An étale surjective scheme chart `c : U ⟶ F` of the algebraic space `F` representing `𝒜` is
 induced by a 1-morphism `U ⟶ 𝒜`, representable by algebraic spaces, smooth and surjective. -/
 private theorem exists_oneMorphism_smooth_surjective_of_etale_chart
-    (𝒜 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒜 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒜.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒜.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     {U : BigFppfOver B S hS} (c : yoneda.obj U ⟶ F)
-    (hcsurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hcsurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c)
-    (hcet : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hcet : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c) :
     ∃ (a : schemeFibredCategory B S hS U ⟶ 𝒜)
       (harep : IsRepresentableByAlgebraicSpaces B S hS a.hom),
@@ -194,18 +196,18 @@ private theorem exists_oneMorphism_smooth_surjective_of_etale_chart
         (Space.surjectiveMorphismProperty B S hS) a harep := by
   obtain ⟨a, ha⟩ := exists_oneMorphism_representingMap_eq' B S hS
     (schemeFibredCategory B S hS U) 𝒜 (yoneda.obj U) F
-    (PresheafOfCategories.sliceElementsEquivalenceOver U) eF c
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eF c
   have harep : IsRepresentableByAlgebraicSpaces B S hS a.hom :=
     isRepresentableByAlgebraicSpaces_of_isRepresentableByAlgebraicSpace B S hS a
       (isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS U) ⟨F, hF, ⟨eF⟩⟩
   refine ⟨a, harep, hasPropertyOnSomeSmoothDiagram_of_prop_representingMap B S hS
       (fun _ _ k => Space.IsSmooth B S hS k) (yoneda.obj U) F
       (isAlgebraicSpace_yoneda B S hS U) hF
-      (PresheafOfCategories.sliceElementsEquivalenceOver U) eF a ?_,
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eF a ?_,
     (hasRelativeProperty_iff_prop_representingMap.{u, u} B S hS
       (Space.surjectiveMorphismProperty B S hS) a harep (yoneda.obj U) F
       (isAlgebraicSpace_yoneda B S hS U) hF
-      (PresheafOfCategories.sliceElementsEquivalenceOver U) eF).mpr ?_⟩ <;> rw [ha]
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eF).mpr ?_⟩ <;> rw [ha]
   · exact Space.isSmooth_of_isEtale B S hS hF (Space.isEtale_of_presheaf_etale B S hS hcet)
   · exact Space.isSurjective_of_presheafSurjective B S hS c hcsurj
 
@@ -229,16 +231,16 @@ theorem isLocallyNoetherian_of_isImmersion
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
     (j : 𝒳 ⟶ 𝒴) (hj : IsImmersion B S hS j)
     (hY : HasPropertyOnSomeSchemeAtlas B S hS
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴) :
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴) :
     HasPropertyOnSomeSchemeAtlas B S hS
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒳 := by
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒳 := by
   classical
   obtain ⟨V, g, hgsurj, hgsm, hVN⟩ := hY
   -- the canonical 2-fibre product square over the cospan `(g, j)`
-  let Qc : Bicategory.TwoCommSq g.hom j.hom :=
-    CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom j.hom
-  have hQc : Bicategory.IsTwoFibreProduct Qc :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  let Qc : CategoryTheory.Bicategory.TwoCommSq g.hom j.hom :=
+    CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom j.hom
+  have hQc : CategoryTheory.Bicategory.IsTwoFibreProduct Qc :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       g.hom j.hom
   -- the first projection is a base change of `j`, hence representable by algebraic spaces
   have hQfstRep : IsRepresentableByAlgebraicSpaces B S hS Qc.fst.hom :=
@@ -261,7 +263,7 @@ theorem isLocallyNoetherian_of_isImmersion
     .of_le (Space.fppfPrecoverage_le_fpqcPrecoverage.{u, u} B S hS)
   have hm : Space.IsLocallyOfFiniteType B S hS
       (representingMap B S hS Qc.pt (schemeFibredCategory B S hS V) F (yoneda.obj V) eF
-        (PresheafOfCategories.sliceElementsEquivalenceOver V) Qc.fst) :=
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V) Qc.fst) :=
     prop_representingMap_of_hasRelativeProperty.{u, u} B S hS
       (fun ⦃F G : AlgebraicSpaces B S hS⦄ (k : F ⟶ G) =>
         Space.IsLocallyOfFiniteType B S hS k.hom) j.hom hj.1
@@ -269,20 +271,20 @@ theorem isLocallyNoetherian_of_isImmersion
         Space.isLocallyOfFiniteType_of_isImmersion B S hS _ (hj.2 U y hy G hG hr))
       (schemeFibredCategory B S hS V) g.hom Qc hQc F (yoneda.obj V) hF
       (isAlgebraicSpace_yoneda B S hS V) eF
-      (PresheafOfCategories.sliceElementsEquivalenceOver V)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V)
   -- so the representing algebraic space of the apex is locally Noetherian (Stacks 04ZK)
   obtain ⟨U, c, hcsurj, hcet, hUN⟩ : Space.HasEtaleLocalProperty B S hS F
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
     Space.isLocallyNoetherian_of_isLocallyOfFiniteType B S hS hF
       (isAlgebraicSpace_yoneda B S hS V) _ hm
       ((Space.exists_atlas_iff_of_representable B S hS (yoneda.obj V)
-        (fun T : Scheme.{u} => IsLocallyNoetherian T) V (Iso.refl _)).mpr hVN)
+        (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) V (Iso.refl _)).mpr hVN)
   -- an étale scheme chart of that algebraic space is a smooth surjective chart of the apex
   obtain ⟨a, harep, hasm, hasurjrel⟩ :=
     exists_oneMorphism_smooth_surjective_of_etale_chart B S hS Qc.pt hF eF c hcsurj hcet
   -- the second projection is a base change of the chart `g`, hence smooth and surjective
-  let Q : Bicategory.TwoCommSq g j := twoFibreProductSquare B S hS g j
-  have hQ : Bicategory.IsTwoFibreProduct Q :=
+  let Q : CategoryTheory.Bicategory.TwoCommSq g j := twoFibreProductSquare B S hS g j
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q :=
     isTwoFibreProduct_twoFibreProductSquare B S hS g j
   let A : Stack.schemeStack B S hS U ⟶ Q.pt := Bicategory.InducedBicategory.mkHom a
   exact ⟨U, A ≫ Q.snd,
@@ -290,7 +292,7 @@ theorem isLocallyNoetherian_of_isImmersion
       ((pointsMap_surjective_iff_isRelativelySurjective.{u, w, u} B S hS A harep).mpr hasurjrel)
       (isSurjective_of_isTwoFibreProduct B S hS Q hQ hgsurj),
     isSmooth_comp B S hS A Q.snd hasm
-      (isSmooth_baseChange B S hS g j Q.swap (Bicategory.isTwoFibreProduct_swap hQ) hgsm),
+      (isSmooth_baseChange B S hS g j Q.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ) hgsm),
     hUN⟩
 
 /-- **Stacks 06R6.** Let `f : 𝒳 ⟶ 𝒴` be a 1-morphism of algebraic stacks over `S`. If `f` is
@@ -311,21 +313,21 @@ theorem isLocallyNoetherian_of_isLocallyOfFiniteType
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ 𝒴) (hf : IsLocallyOfFiniteType B S hS f)
     (hY : HasPropertyOnSomeSchemeAtlas B S hS
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴) :
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴) :
     HasPropertyOnSomeSchemeAtlas B S hS
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒳 := by
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒳 := by
   classical
   -- local Noetherianity is local in the smooth topology, being local in the fppf topology
-  let : ObjectProperty.IsLocal (fun T : Scheme.{u} => IsLocallyNoetherian T)
-      (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})) :=
+  let : ObjectProperty.IsLocal (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)
+      (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
     ObjectProperty.IsLocal.of_le Scheme.smoothPrecoverage_le_fppfPrecoverage
   -- every smooth algebraic-space chart of `𝒴` has the étale-local property, by Stacks 04YF
   have hYchart : HasPropertyOnEverySpaceChart B S hS
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴 :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴 :=
     (exists_space_atlas_iff_forall_space B S hS
-        (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴).1
+        (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴).1
       ((exists_scheme_atlas_iff_exists_space_atlas B S hS
-        (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴).1 hY)
+        (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴).1 hY)
   -- a smooth diagram over `f`, whose top horizontal morphism is locally of finite type
   obtain ⟨U, V, hU, hV, a, b, h, -, ha, hasu, hb, hh⟩ :=
     (hasPropertyOnEverySmoothDiagram_iff_some.{u, w} B S hS
@@ -341,7 +343,7 @@ theorem isLocallyNoetherian_of_isLocallyOfFiniteType
       (fun _ _ k => Space.IsSmooth B S hS k) 𝒵.property _ hk.1 hk.2
   -- so `V` is locally Noetherian, and Stacks 04ZK carries that along `h` to `U`
   have hUN : Space.HasEtaleLocalProperty B S hS U
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
     Space.isLocallyNoetherian_of_isLocallyOfFiniteType B S hS hU hV h hh
       (hYchart V hV _ (hSmooth hV b hb))
   -- `a` presents `U` as a smooth surjective algebraic-space atlas of `𝒳`
@@ -351,7 +353,7 @@ theorem isLocallyNoetherian_of_isLocallyOfFiniteType
     (pointsMap_surjective_iff_isRelativelySurjective.{u, w, u} B S hS _ ha.1).mpr
       ((isSurjectiveOnObjects_iff_isRelativelySurjective.{u, u, u + 1, u} B S hS a ha.1).1 hasu)
   exact (exists_scheme_atlas_iff_exists_space_atlas B S hS
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒳).2
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒳).2
     ⟨U, hU, Bicategory.InducedBicategory.mkHom a, haSurj, hSmooth hU a ha, hUN⟩
 
 end AlgebraicStacks
@@ -359,3 +361,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

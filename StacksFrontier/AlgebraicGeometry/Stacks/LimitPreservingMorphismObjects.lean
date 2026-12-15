@@ -54,16 +54,18 @@ for the same phenomenon.
 * [Stacks Project, Tag 07XL](https://stacks.math.columbia.edu/tag/07XL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w uX vX
 
 attribute [local implicit_reducible] Functor.Fiber Functor.Fiber.fiberInclusion
-  Functor.SplitFiber.restrict Bicategory.InducedBicategory
+  CategoryTheory.Functor.SplitFiber.restrict Bicategory.InducedBicategory
   AsSmall.up AsSmall.down
 
 /-- **Stacks 0CMS.** A limit preserving 1-morphism of categories fibred in groupoids over the big
@@ -75,8 +77,8 @@ whole three-part equivalence is \
 `AlgebraicGeometry.Stack.isLimitPreserving_tfae`, for index categories in the universe of the \
 schemes"]
 theorem isLimitPreservingOnObjects_of_isLimitPreserving
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, vX, u + 1, uX}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, vX, u + 1, uX}
       (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
     (hf : IsLimitPreserving.{u, v, w, uX, vX} B S hS f) :
     BigFppfOver.IsLimitPreservingOnObjects.{u, v, w, vX, uX}
@@ -95,25 +97,25 @@ theorem isLimitPreservingOnObjects_of_isLimitPreserving
   let d := inc.mapCone c
   let pX := 𝒳.val.p
   let pY := 𝒴.val.p
-  let F := CatFiberedInGroupoids.homFunctor f
-  let hF := CatFiberedInGroupoids.homFunctor_comp_p f
+  let F := CategoryTheory.CatFiberedInGroupoids.homFunctor f
+  let hF := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f
   let FX := Deformation.Artin.fiberDiagram pX E
   let FY := Deformation.Artin.fiberDiagram pY E
   let lhs := AsSmall.down.{vX, uX, max v w vX (u + 1) uX u} ⋙
-    Functor.fiberFunctorOfCompEq hF d.pt ⋙
+    CategoryTheory.Functor.fiberFunctorOfCompEq hF d.pt ⋙
       AsSmall.up.{vX, uX, max v w vX (u + 1) uX u}
   let KY := Deformation.Artin.colimitComparison pY E d ⋙
     AsSmall.up.{vX, uX, max v w vX (u + 1) uX u}
-  let a := (Functor.fiberFunctorOfCompEq hF d.pt).obj x
-  let ySplit : pY.SplitFiber (E.obj i) := ⟨E.obj i, y, 𝟙 _⟩
+  let a := (CategoryTheory.Functor.fiberFunctorOfCompEq hF d.pt).obj x
+  let ySplit : (CategoryTheory.Functor.SplitFiber pY (E.obj i)) := ⟨E.obj i, y, 𝟙 _⟩
   let ySmall := AsSmall.up.{vX, max (u + 1) uX, max v w}.obj ySplit
   let cmpX := Deformation.Artin.colimitComparison pX E d
   let cmpY := Deformation.Artin.colimitComparison pY E d
   have ey : cmpY.obj ((Limits.colimit.ι FY (op i)).toFunctor.obj ySmall) =
-      pY.pullbackFiber y (d.π.app i ≫ 𝟙 _) :=
+      (CategoryTheory.Functor.pullbackFiber pY y (d.π.app i ≫ 𝟙 _)) :=
     Functor.congr_obj (Deformation.Artin.colimitComparison_ι pY E d i) ySmall
   let : pY.IsHomLift (d.π.app i ≫ 𝟙 _) γ := by simpa [d, inc] using hγ.toIsHomLift
-  let lift := Functor.toPullbackFiber pY a y (d.π.app i ≫ 𝟙 _) γ
+  let lift := CategoryTheory.Functor.toPullbackFiber pY a y (d.π.app i ≫ 𝟙 _) γ
   let := 𝒴.property.fiber_isGroupoid d.pt
   let eFiber := asIso lift ≪≫ (eqToIso ey).symm
   let eSmall := AsSmall.up.{vX, uX, max v w vX (u + 1) uX u}.mapIso eFiber
@@ -136,7 +138,7 @@ theorem isLimitPreservingOnObjects_of_isLimitPreserving
     NatIso.ofComponents (fun _ => eSmall) (by
       intro j j' g
       simp [testFst, testSnd, Functor.const])
-  let Q : Bicategory.TwoCommSq lhs.toCatHom KY.toCatHom :=
+  let Q : CategoryTheory.Bicategory.TwoCommSq lhs.toCatHom KY.toCatHom :=
     { pt := Cat.of I₀
       fst := Functor.toCatHom testFst
       snd := Functor.toCatHom testSnd
@@ -166,21 +168,21 @@ theorem isLimitPreservingOnObjects_of_isLimitPreserving
         exact Category.comp_id eSmall.hom
   let β₀ := AsSmall.down.map hx.inv
   have hcompatFiber : AsSmall.down.map (η.app z).hom ≫ cmpY.map hy.inv =
-      (Functor.fiberFunctorOfCompEq hF d.pt).map β₀ ≫ eFiber.hom :=
+      (CategoryTheory.Functor.fiberFunctorOfCompEq hF d.pt).map β₀ ≫ eFiber.hom :=
     congrArg (fun q => AsSmall.down.map q) hcompat'
-  obtain ⟨k₀, a₀, ha₀⟩ := Cat.exists_stage_obj_of_colimit.{max (u + 1) uX vX, v, w} FX z
+  obtain ⟨k₀, a₀, ha₀⟩ := CategoryTheory.Cat.exists_stage_obj_of_colimit.{max (u + 1) uX vX, v, w} FX z
   let b₀ := (T.app k₀).toFunctor.obj a₀
   have hb₀ : H.obj z = (colimit.ι FY k₀).toFunctor.obj b₀ := by
     rw [hH, ← ha₀]
     exact Functor.congr_obj (congrArg Cat.Hom.toFunctor (ι_colimMap T k₀)) a₀
   let fcol := eqToHom hb₀.symm ≫ hy.inv
-  obtain ⟨l, s, t, g, hg⟩ := Cat.exists_stage_map_of_colimit.{max (u + 1) uX vX, v, w}
+  obtain ⟨l, s, t, g, hg⟩ := CategoryTheory.Cat.exists_stage_map_of_colimit.{max (u + 1) uX vX, v, w}
     FY k₀ (op i) b₀ ySmall fcol
   let m := l.unop
   let xm := (FX.map s).toFunctor.obj a₀
-  let xs : pX.SplitFiber (E.obj m) := AsSmall.down.{vX, max (u + 1) uX, max v w}.obj xm
+  let xs : (CategoryTheory.Functor.SplitFiber pX (E.obj m)) := AsSmall.down.{vX, max (u + 1) uX, max v w}.obj xm
   let ys := splitFiberMap B S hS f (E.obj m) |>.obj xs
-  let yt : pY.SplitFiber (E.obj m) :=
+  let yt : (CategoryTheory.Functor.SplitFiber pY (E.obj m)) :=
     AsSmall.down.{vX, max (u + 1) uX, max v w}.obj ((FY.map t).toFunctor.obj ySmall)
   have hb : (FY.map s).toFunctor.obj b₀ = AsSmall.up.{vX, max (u + 1) uX, max v w}.obj ys :=
     (Functor.congr_obj (congrArg Cat.Hom.toFunctor (T.naturality s)) a₀).symm.trans
@@ -188,17 +190,17 @@ theorem isLimitPreservingOnObjects_of_isLimitPreserving
   let gs : ys ⟶ yt := AsSmall.down.{vX, max (u + 1) uX, max v w}.map (eqToHom hb.symm ≫ g)
   have hz : (colimit.ι FX l).toFunctor.obj xm = z :=
     (Functor.congr_obj (congrArg Cat.Hom.toFunctor (colimit.w FX s)) a₀).trans ha₀
-  let xU := pX.pullbackFiber xs.obj (d.π.app m ≫ xs.hom)
+  let xU := (CategoryTheory.Functor.pullbackFiber pX xs.obj (d.π.app m ≫ xs.hom))
   have ex : cmpX.obj z = xU := by
     rw [← hz]
     exact Functor.congr_obj (Deformation.Artin.colimitComparison_ι pX E d m) xm
   let βf : xU ⟶ x := eqToHom ex.symm ≫ β₀
   let β := Functor.Fiber.fiberInclusion.map βf
-  let δ := Functor.pullbackFiberProj xs.obj xs.hom (d.π.app m)
+  let δ := CategoryTheory.Functor.pullbackFiberProj xs.obj xs.hom (d.π.app m)
   let hFib := isFibredOneMorphism B S hS f
   let γ' := Functor.Fiber.fiberInclusion.map
     ((hFib.mapPullbackFiberIso xs.obj xs.hom).inv ≫
-      Functor.SplitFiber.toFiberHom gs) ≫ yt.proj
+      CategoryTheory.Functor.SplitFiber.toFiberHom gs) ≫ yt.proj
   have : pY.IsHomLift (E.map t.unop) γ' := by
     have h : pY.IsHomLift (𝟙 (E.obj m) ≫ yt.hom) γ' := by
       dsimp only [γ']
@@ -213,10 +215,10 @@ theorem isLimitPreservingOnObjects_of_isLimitPreserving
     exact Functor.map_isIso Functor.Fiber.fiberInclusion βf
   · exact 𝒴.property.isStronglyCartesian_homLift (E.map t.unop) γ'
   · change F.map δ ≫ γ' = F.map β ≫ γ
-    let fu := Functor.fiberFunctorOfCompEq hF d.pt
-    let yu := (Functor.SplitFiber.restrict pY (d.π.app m)).obj ys
-    let ytu := (Functor.SplitFiber.restrict pY (d.π.app m)).obj yt
-    let gu := (Functor.SplitFiber.restrict pY (d.π.app m)).map gs
+    let fu := CategoryTheory.Functor.fiberFunctorOfCompEq hF d.pt
+    let yu := (CategoryTheory.Functor.SplitFiber.restrict pY (d.π.app m)).obj ys
+    let ytu := (CategoryTheory.Functor.SplitFiber.restrict pY (d.π.app m)).obj yt
+    let gu := (CategoryTheory.Functor.SplitFiber.restrict pY (d.π.app m)).map gs
     let ebc := hFib.mapPullbackFiberIso xs.obj (d.π.app m ≫ xs.hom)
     have hHstage : H.obj z = (colimit.ι FY l).toFunctor.obj
         (AsSmall.up.{vX, max (u + 1) uX, max v w}.obj ys) := by
@@ -238,7 +240,7 @@ theorem isLimitPreservingOnObjects_of_isLimitPreserving
       change HEq (AsSmall.down.map (η.app ((colimit.ι FX l).toFunctor.obj xm)).hom)
         ebc.inv at h
       rwa [hz] at h
-    have hηeq := Cat.transport_hom_of_heq (congrArg fu.obj ex) eu hηz
+    have hηeq := CategoryTheory.Cat.transport_hom_of_heq (congrArg fu.obj ex) eu hηz
     have hgs : HEq ((colimit.ι FY l).toFunctor.map
         (AsSmall.up.{vX, max (u + 1) uX, max v w}.map gs)) hy.inv := by
       have hmc :=
@@ -249,12 +251,12 @@ theorem isLimitPreservingOnObjects_of_isLimitPreserving
       exact (eqToHom_comp_heq _ _).trans
         (hg.trans (eqToHom_comp_heq _ _))
     have hgu : HEq (cmpY.map hy.inv) gu := by
-      have h := Cat.map_heq_of_eq cmpY hHstage.symm
+      have h := CategoryTheory.Cat.map_heq_of_eq cmpY hHstage.symm
         (Functor.congr_obj (congrArg Cat.Hom.toFunctor (colimit.w FY t)) ySmall) hgs
       exact h.symm.trans (Functor.hcongr_hom
         (Deformation.Artin.colimitComparison_ι pY E d m)
         (AsSmall.up.{vX, max (u + 1) uX, max v w}.map gs))
-    have hgeq := Cat.transport_hom_of_heq eu et hgu
+    have hgeq := CategoryTheory.Cat.transport_hom_of_heq eu et hgu
     have hcomb : ebc.inv ≫ gu = fu.map βf ≫ eFiber.hom ≫ eqToHom et := by
       rw [← cancel_epi (eqToHom (congrArg fu.obj ex)), ← Category.assoc, ← hηeq,
         Category.assoc, ← hgeq, ← Category.assoc, hcompatFiber]
@@ -263,15 +265,15 @@ theorem isLimitPreservingOnObjects_of_isLimitPreserving
     have he : F.map δ ≫ Functor.Fiber.fiberInclusion.map
         (hFib.mapPullbackFiberIso xs.obj xs.hom).inv =
         Functor.Fiber.fiberInclusion.map ebc.inv ≫
-          Functor.pullbackFiberProj ys.obj ys.hom (d.π.app m) := by
+          CategoryTheory.Functor.pullbackFiberProj ys.obj ys.hom (d.π.app m) := by
       apply Functor.IsStronglyCartesian.ext pY ys.hom ys.proj (d.π.app m)
-      simp only [Category.assoc, Functor.pullbackFiberProj_fac]
+      simp only [Category.assoc, CategoryTheory.Functor.pullbackFiberProj_fac]
       change F.map δ ≫ Functor.Fiber.fiberInclusion.map
           (hFib.mapPullbackFiberIso xs.obj xs.hom).inv ≫
           Functor.IsPreFibered.pullbackMap ys.obj.property xs.hom = _
-      rw [Functor.IsFibredOneMorphism.mapPullbackFiberIso_inv_fac,
-        ← F.map_comp, Functor.pullbackFiberProj_fac]
-      exact (Functor.IsFibredOneMorphism.mapPullbackFiberIso_inv_fac
+      rw [CategoryTheory.Functor.IsFibredOneMorphism.mapPullbackFiberIso_inv_fac,
+        ← F.map_comp, CategoryTheory.Functor.pullbackFiberProj_fac]
+      exact (CategoryTheory.Functor.IsFibredOneMorphism.mapPullbackFiberIso_inv_fac
         hFib xs.obj (d.π.app m ≫ xs.hom)).symm
     have hproj : Functor.Fiber.fiberInclusion.map
         (eFiber.hom ≫ eqToHom et) ≫ ytu.proj = γ := by
@@ -283,12 +285,12 @@ theorem isLimitPreservingOnObjects_of_isLimitPreserving
       change Functor.Fiber.fiberInclusion.map lift ≫ eqToHom _ ≫
         Functor.IsPreFibered.pullbackMap y.property (d.π.app m ≫ yt.hom) = γ
       exact (congrArg (fun k => Functor.Fiber.fiberInclusion.map lift ≫ k)
-          (Functor.eqToHom_comp_pullbackMap y ep.symm _)).trans
-        (Functor.toPullbackFiber_fac pY a y _ γ)
+          (CategoryTheory.Functor.eqToHom_comp_pullbackMap y ep.symm _)).trans
+        (CategoryTheory.Functor.toPullbackFiber_fac pY a y _ γ)
     dsimp only [γ']
     rw [Functor.map_comp, Category.assoc, ← Category.assoc (F.map δ), he, Category.assoc,
-      ← Functor.SplitFiber.restrictHom_fac (p := pY)
-      (d.π.app m) (o := ys) (o' := yt) (Functor.SplitFiber.toFiberHom gs)]
+      ← CategoryTheory.Functor.SplitFiber.restrictHom_fac (p := pY)
+      (d.π.app m) (o := ys) (o' := yt) (CategoryTheory.Functor.SplitFiber.toFiberHom gs)]
     change Functor.Fiber.fiberInclusion.map ebc.inv ≫
       Functor.Fiber.fiberInclusion.map gu ≫ ytu.proj = _
     rw [← Functor.map_comp_assoc, hcomb, Functor.map_comp, Category.assoc, hproj]
@@ -297,3 +299,4 @@ theorem isLimitPreservingOnObjects_of_isLimitPreserving
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

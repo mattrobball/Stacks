@@ -60,7 +60,8 @@ universe are independent here. Equal module universes give an endofunctor.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 open TensorProduct
 
 universe v u w z z₁
@@ -298,3 +299,4 @@ abbrev IsFlatMap {O O' : Sheaf J CommRingCat.{w}} (f : O ⟶ O') : Prop :=
       (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf O')))
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

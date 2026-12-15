@@ -168,14 +168,14 @@ Costs 4,668 heartbeats against the default budget of 200,000. -/
 def gradedTargetXToStepQuotient [Smooth f] (k j : ℕ) :
     (gradedTargetComplex f g k).X ((k + 1 + j : ℕ) : ℤ) ⟶
       (pushforward (toInverseImageBase (f ≫ g))).obj
-        (cokernel (_root_.SheafOfModules.prodWedgeHom
-          (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-            (Scheme.Hom.relativeDifferentialsShortComplex f g).X₁)
-          (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-            (Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
-          (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-            (Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
-          (Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) j)) :=
+        (cokernel (SheafOfModules.prodWedgeHom
+          (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₁)
+          (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
+          (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) j)) :=
   (gradedTargetXIso f g k (j + 1) (k + 1 + j) (by omega)).hom ≫
     (gradedSourceMixedTensorCoefficientIso f g k
       (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((j + 1 : ℕ) : ℤ))).hom ≫
@@ -201,12 +201,12 @@ theorem gradedTargetXToStepQuotient_eq [Smooth f] (k j : ℕ) :
               (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPullbackGradedComparison
                 f g k j) ≫
             (pushforward (toInverseImageBase (f ≫ g))).map
-              (imageSubobject (_root_.SheafOfModules.exteriorGradedHom
-                (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-                  (Scheme.Hom.relativeDifferentialsShortComplex f g).X₁)
-                (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-                  (Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
-                (Scheme.Hom.relativeDifferentialsShortComplex f g).f k j)).arrow) :=
+              (imageSubobject (SheafOfModules.exteriorGradedHom
+                (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+                  (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₁)
+                (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+                  (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
+                (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f k j)).arrow) :=
   congrArg ((gradedTargetXIso f g k (j + 1) (k + 1 + j) (by omega)).hom ≫ ·)
     (congrArg ((gradedSourceMixedTensorCoefficientIso f g k
         (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((j + 1 : ℕ) : ℤ))).hom ≫ ·)
@@ -234,12 +234,12 @@ theorem gradedPieceXIsoGradedTargetX_hom_comp_toStepQuotient [Smooth f] (k j : �
     (gradedPieceXIsoGradedTargetX f g k j).hom ≫ gradedTargetXToStepQuotient f g k j =
       (gradedPieceXIsoExteriorGraded f g k j).hom ≫
         (pushforward (toInverseImageBase (f ≫ g))).map
-          (imageSubobject (_root_.SheafOfModules.exteriorGradedHom
-            (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-              (Scheme.Hom.relativeDifferentialsShortComplex f g).X₁)
-            (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-              (Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
-            (Scheme.Hom.relativeDifferentialsShortComplex f g).f k j)).arrow := by
+          (imageSubobject (SheafOfModules.exteriorGradedHom
+            (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₁)
+            (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f k j)).arrow := by
   have := AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialsPullbackGradedComparison
     f g k j
   exact (whisker_eq _ (gradedTargetXToStepQuotient_eq f g k j)).trans <|
@@ -252,12 +252,12 @@ theorem gradedPieceXIsoGradedTargetX_hom_comp_toStepQuotient [Smooth f] (k j : �
       (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f ((j + 1 : ℕ) : ℤ))).symm
     (gradedTargetXIso f g k (j + 1) (k + 1 + j) (by omega)).symm
     ((pushforward (toInverseImageBase (f ≫ g))).map
-      (imageSubobject (_root_.SheafOfModules.exteriorGradedHom
-        (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f g).X₁)
-        (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
-        (Scheme.Hom.relativeDifferentialsShortComplex f g).f k j)).arrow)
+      (imageSubobject (SheafOfModules.exteriorGradedHom
+        (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₁)
+        (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f k j)).arrow)
 
 /-- **The reading of the target complex into the quotient `Ω^n_{X/S}/F^{k+1}Ω^n_{X/S}` is a
 monomorphism**, so a square above the cut may be checked after composing with it. Two of its three
@@ -297,25 +297,25 @@ projection onto the quotient by the next step.
 
 Costs 72,619 heartbeats against the default budget of 200,000. -/
 theorem grMapπ_f_gradedPieceXIsoGradedTargetX_hom_comp_toStepQuotient [Smooth f] (k j : ℕ) :
-    (FilteredObject.grMapπ (FilteredObject.succHom (k : ℤ))
+    (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom (k : ℤ))
           (deRhamSmoothFiltration f g)).f ((k + 1 + j : ℕ) : ℤ) ≫
         (gradedPieceXIsoGradedTargetX f g k j).hom ≫ gradedTargetXToStepQuotient f g k j =
       stepXToExteriorFiltration f g k j ≫
         (_root_.SheafOfModules.restrictScalars.{u}
               (AlgebraicGeometry.SheafOfModules.underlyingRingHom
                 (φ := AlgebraicGeometry.inverseImageStructureMap (f ≫ g)))).map
-            (Scheme.Hom.relativeDifferentialsExteriorFiltration f g (k + 1 + j) k).arrow ≫
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsExteriorFiltration f g (k + 1 + j) k).arrow ≫
           (_root_.SheafOfModules.restrictScalars.{u}
             (AlgebraicGeometry.SheafOfModules.underlyingRingHom
               (φ := AlgebraicGeometry.inverseImageStructureMap (f ≫ g)))).map
-            (cokernel.π (_root_.SheafOfModules.prodWedgeHom
-              (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-                (Scheme.Hom.relativeDifferentialsShortComplex f g).X₁)
-              (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-                (Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
-              (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-                (Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
-              (Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) j)) := by
+            (cokernel.π (SheafOfModules.prodWedgeHom
+              (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+                (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₁)
+              (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+                (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
+              (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+                (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) j)) := by
   exact (whisker_eq _ (gradedPieceXIsoGradedTargetX_hom_comp_toStepQuotient f g k j)).trans
     (grMapπ_f_gradedPieceXIsoExteriorGraded_hom_comp_arrow f g k j)
 

@@ -116,9 +116,10 @@ sheafification and the colimits of the sheaf category are
 * [Stacks Project, Tag 0901](https://stacks.math.columbia.edu/tag/0901)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Limits.CoproductsFromFiniteFiltered
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Limits.CoproductsFromFiniteFiltered
 open Opposite
 
 universe u r
@@ -128,6 +129,7 @@ attribute [local implicit_reducible] CoproductsFromFiniteFiltered.liftToFinsetOb
   CoproductsFromFiniteFiltered.finiteSubcoproductsCocone
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section GeneralRing
 
@@ -216,13 +218,13 @@ private theorem range_moduleStalk_map_sigma_desc_le
     (M : A → Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ))
     (Ψ : (∐ M) ⟶ F) (t : GeometricPoint X.obj) {s s' : Finset (Discrete A)} (h : s ≤ s') :
     LinearMap.range ((moduleStalk B X Λ t).map
-        ((Sigma.desc fun a : {a // a ∈ s} => Sigma.ι M a.val.as) ≫ Ψ)).hom ≤
+        ((Limits.Sigma.desc fun a : {a // a ∈ s} => Sigma.ι M a.val.as) ≫ Ψ)).hom ≤
       LinearMap.range ((moduleStalk B X Λ t).map
-        ((Sigma.desc fun a : {a // a ∈ s'} => Sigma.ι M a.val.as) ≫ Ψ)).hom := by
-  have hw : ((Sigma.desc fun a : {a // a ∈ s} => Sigma.ι M a.val.as) ≫ Ψ) =
-      (Sigma.desc fun a : {a // a ∈ s} =>
+        ((Limits.Sigma.desc fun a : {a // a ∈ s'} => Sigma.ι M a.val.as) ≫ Ψ)).hom := by
+  have hw : ((Limits.Sigma.desc fun a : {a // a ∈ s} => Sigma.ι M a.val.as) ≫ Ψ) =
+      (Limits.Sigma.desc fun a : {a // a ∈ s} =>
           Sigma.ι (fun a : {a // a ∈ s'} => M a.val.as) ⟨a.val, h a.property⟩) ≫
-        ((Sigma.desc fun a : {a // a ∈ s'} => Sigma.ι M a.val.as) ≫ Ψ) := by
+        ((Limits.Sigma.desc fun a : {a // a ∈ s'} => Sigma.ι M a.val.as) ≫ Ψ) := by
     rw [← Category.assoc]
     congr 1
     apply Sigma.hom_ext
@@ -251,7 +253,7 @@ public theorem exists_finset_epi_etaleStalk_map_sigma_of_isConstructibleModuleSh
     (Ψ : (∐ G) ⟶ F) [Epi Ψ] (hF : IsConstructibleModuleSheaf B X Λ F)
     (t : GeometricPoint X.obj) :
     ∃ s : Finset (Discrete A), Epi ((etaleStalkFunctorModule B X.obj X.property Λ t).map
-      ((Sigma.desc fun a : {a // a ∈ s} => Sigma.ι G a.val.as) ≫ Ψ)) := by
+      ((Limits.Sigma.desc fun a : {a // a ∈ s} => Sigma.ι G a.val.as) ≫ Ψ)) := by
   classical
   have := preservesFilteredColimitsModuleMax.{u, r} Λ
   have hpres := preservesColimitsOfSize_moduleStalk B X Λ t
@@ -265,21 +267,21 @@ public theorem exists_finset_epi_etaleStalk_map_sigma_of_isConstructibleModuleSh
   obtain ⟨T, hT⟩ := Module.finite_def.1 hfg
   have hmono : ∀ {s s' : Finset (Discrete A)}, s ≤ s' →
       LinearMap.range ((moduleStalk B X Λ t).map
-          ((Sigma.desc fun a : {a // a ∈ s} => Sigma.ι G a.val.as) ≫ Ψ)).hom ≤
+          ((Limits.Sigma.desc fun a : {a // a ∈ s} => Sigma.ι G a.val.as) ≫ Ψ)).hom ≤
         LinearMap.range ((moduleStalk B X Λ t).map
-          ((Sigma.desc fun a : {a // a ∈ s'} => Sigma.ι G a.val.as) ≫ Ψ)).hom :=
+          ((Limits.Sigma.desc fun a : {a // a ∈ s'} => Sigma.ι G a.val.as) ≫ Ψ)).hom :=
     fun h => range_moduleStalk_map_sigma_desc_le B X Λ G Ψ t h
   have hmem : ∀ y : ToType ((moduleStalk B X Λ t).obj F), ∃ s : Finset (Discrete A),
       y ∈ LinearMap.range ((moduleStalk B X Λ t).map
-        ((Sigma.desc fun a : {a // a ∈ s} => Sigma.ι G a.val.as) ≫ Ψ)).hom := by
+        ((Limits.Sigma.desc fun a : {a // a ∈ s} => Sigma.ι G a.val.as) ≫ Ψ)).hom := by
     intro y
     obtain ⟨n, hn⟩ := hsurjΨ y
     obtain ⟨s, z, hz⟩ := Concrete.isColimit_exists_rep _ hcolim n
     refine ⟨s, z, ?_⟩
     have hz' : ((moduleStalk B X Λ t).map
-        (Sigma.desc fun a : {a // a ∈ s} => Sigma.ι G a.val.as)) z = n := hz
+        (Limits.Sigma.desc fun a : {a // a ∈ s} => Sigma.ι G a.val.as)) z = n := hz
     have hcomp : ((moduleStalk B X Λ t).map
-        ((Sigma.desc fun a : {a // a ∈ s} => Sigma.ι G a.val.as) ≫ Ψ)) z = y := by
+        ((Limits.Sigma.desc fun a : {a // a ∈ s} => Sigma.ι G a.val.as) ≫ Ψ)) z = y := by
       rw [Functor.map_comp, ConcreteCategory.comp_apply, hz', hn]
     exact hcomp
   refine ⟨T.sup fun y => (hmem y).choose, ?_⟩
@@ -298,7 +300,7 @@ private abbrev constructibleModuleSheavesMax :
 /-- The constructible sheaves of `Λ`-modules form a weak Serre subcategory; this is Stacks 03RZ (3)
 with its coefficient universe pinned to the one of this file. -/
 private instance isWeakSerreClass_constructibleModuleSheavesMax :
-    (constructibleModuleSheavesMax B X Λ).IsWeakSerreClass :=
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (constructibleModuleSheavesMax B X Λ)) :=
   SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf.{u, r, r} B X Λ
 
 /-- A weak Serre subcategory is closed under finite coproducts: a binary coproduct is a binary
@@ -410,15 +412,15 @@ public theorem exists_finset_epi_sigma_desc_of_isConstructibleModuleSheaf
     (Ψ : (∐ M) ⟶ F) [Epi Ψ] (hM : ∀ a, IsConstructibleModuleSheaf B X Λ (M a))
     (hF : IsConstructibleModuleSheaf B X Λ F) :
     ∃ s : Finset (Discrete A),
-      Epi ((Sigma.desc fun a : {a // a ∈ s} => Sigma.ι M a.val.as) ≫ Ψ) := by
+      Epi ((Limits.Sigma.desc fun a : {a // a ∈ s} => Sigma.ι M a.val.as) ≫ Ψ) := by
   classical
   let T : Finset (Discrete A) → Set X.obj := fun s =>
     {x : X.obj | ∃ t : GeometricPoint X.obj, t.LiesOver x ∧
       ¬ IsZero (etaleStalk B X.obj X.property t
-        (cokernel ((Sigma.desc fun a : {a // a ∈ s} => Sigma.ι M a.val.as) ≫ Ψ)).obj)}
+        (cokernel ((Limits.Sigma.desc fun a : {a // a ∈ s} => Sigma.ι M a.val.as) ≫ Ψ)).obj)}
   have hTiff : ∀ (s : Finset (Discrete A)) (x : X.obj), x ∈ T s ↔ ∃ t : GeometricPoint X.obj,
       t.LiesOver x ∧ ¬ Epi ((moduleStalk B X Λ t).map
-        ((Sigma.desc fun a : {a // a ∈ s} => Sigma.ι M a.val.as) ≫ Ψ)) := fun s x =>
+        ((Limits.Sigma.desc fun a : {a // a ∈ s} => Sigma.ι M a.val.as) ≫ Ψ)) := fun s x =>
     exists_congr fun t => and_congr_right fun _ =>
       not_congr (isZero_etaleStalk_cokernel_iff B X Λ _ t)
   have hcons : ∀ s, Topology.IsConstructible (T s) := fun s =>
@@ -440,7 +442,7 @@ public theorem exists_finset_epi_sigma_desc_of_isConstructibleModuleSheaf
     exact surjective_map_of_natIsoOfCoefficients (ModuleCat.{max (u + 1) r} Λ)
       (etaleStalkPresheafFunctorIsoOfEqBase B X.obj X.property
         (ht.trans (GeometricPoint.ofPoint_liesOver X.obj x).symm) (ModuleCat.{max (u + 1) r} Λ))
-      ((Sigma.desc fun a : {a // a ∈ s} => Sigma.ι M a.val.as) ≫ Ψ).hom
+      ((Limits.Sigma.desc fun a : {a // a ∈ s} => Sigma.ι M a.val.as) ≫ Ψ).hom
       ((ModuleCat.epi_iff_surjective _).1 hs)
   obtain ⟨s, hs⟩ : ∃ s : Finset (Discrete A), T s = ∅ := by
     by_contra hcon
@@ -466,7 +468,7 @@ public theorem exists_finset_epi_sigma_desc_of_isConstructibleModuleSheaf
   refine ⟨s, ?_⟩
   have hstalk : ∀ t : GeometricPoint X.obj, Function.Surjective
       ((etaleStalkPresheafFunctor B X.obj X.property t (ModuleCat.{max (u + 1) r} Λ)).map
-        ((Sigma.desc fun a : {a // a ∈ s} => Sigma.ι M a.val.as) ≫ Ψ).hom) := by
+        ((Limits.Sigma.desc fun a : {a // a ∈ s} => Sigma.ι M a.val.as) ≫ Ψ).hom) := by
     intro t
     by_contra hcon
     have hx : t.hom default ∈ T s :=
@@ -504,7 +506,7 @@ private theorem exists_finite_epi_comp_sigma_moduleShriekConstant_of_epi
     (Sigma.reindex s.equivFin.symm
         (fun a : {a // a ∈ s} =>
           moduleShriekConstant.{u, r, r} B X Λ (U a.val.as))).hom ≫
-      (Sigma.desc fun a : {a // a ∈ s} =>
+      (Limits.Sigma.desc fun a : {a // a ∈ s} =>
         Sigma.ι (fun a => moduleShriekConstant.{u, r, r} B X Λ (U a)) a.val.as) ≫ q, ?_⟩
   have := hs
   rw [Category.assoc, Category.assoc]
@@ -563,7 +565,7 @@ public theorem exists_epi_sigma_moduleShriekConstant_affine
     ∃ (A : Type max (u + 1) r) (U : A → SmallEtale B X.obj X.property),
       (∀ a, SmallEtale.IsAffine B X.obj X.property (U a)) ∧
         ∃ p : (∐ fun a => moduleShriekConstant.{u, r, r} B X Λ (U a)) ⟶ F, Epi p :=
-  Sheaf.exists_epi_sigma_of_coyonedaSections.{u, u + 1, r, r} (affineObjectsSituation B X)
+  CategoryTheory.Sheaf.exists_epi_sigma_of_coyonedaSections.{u, u + 1, r, r} (affineObjectsSituation B X)
     (hasEnoughObjects_affineObjectsSituation B X) Λ
     (fun U => moduleShriekConstant.{u, r, r} B X Λ U)
     (fun U => moduleShriekConstantCoyonedaIso.{u, r, r} B X Λ U) F
@@ -705,3 +707,4 @@ end SelfRing
 end AlgebraicGeometry
 
 end
+end Stacks

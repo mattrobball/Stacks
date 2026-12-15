@@ -21,19 +21,21 @@ Stacks 0CN4 and Stacks 0CPZ (`hasChowCover_of_statements`).
 * [Stacks Project, Tag 04X5](https://stacks.math.columbia.edu/tag/04X5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u})
 
 /-- Being locally of finite type depends only on the 2-isomorphism class of a 1-morphism: the
 smooth-diagram criterion of Stacks 06FM is reindexed along the 2-isomorphism. -/
-theorem isLocallyOfFiniteType_of_twoIso_hom {S : Scheme.{u}} {hS : B.Contains S}
+theorem isLocallyOfFiniteType_of_twoIso_hom {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
     (f g : 𝒳 ⟶ 𝒴) (e : f.hom ≅ g.hom) (hf : IsLocallyOfFiniteType B S hS f) :
     IsLocallyOfFiniteType B S hS g := by
@@ -47,7 +49,7 @@ theorem isLocallyOfFiniteType_of_twoIso_hom {S : Scheme.{u}} {hS : B.Contains S}
 
 section ChangeOfBase
 
-variable (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S') (g : B.obj hS ⟶ B.obj hS')
+variable (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S') (g : B.obj hS ⟶ B.obj hS')
 
 /-- The comparison `Φ` of the view over `S'` of the stack of an algebraic space `F` with the stack
 of `Λ F` is proper and surjective: it is a monomorphism of finite presentation, hence separated
@@ -69,7 +71,7 @@ theorem isProper_isSurjective_viewAlgebraicSpaceStackToRelocalized
       (isSeparated_of_isMonomorphism B S' hS' _ hmono')⟩,
     isSurjective_of_isEquivalenceFunctor B S' hS' _
       (StacksRepresentableCFG.EquivalenceOver.isEquivalence_hom_functor
-        (PresheafOfCategories.relocalizeElementsEquivalenceOver g F))⟩
+        (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g F))⟩
 
 /-- The 1-morphism of algebraic stacks of an isomorphism of algebraic spaces is proper and
 surjective. -/
@@ -101,7 +103,7 @@ theorem isSurjective_of_isSurjective_changeBaseHomAlgebraicStacks
 theorem isProper_isSurjective_viewAlgebraicSpaceStackToRelocalized_comp
     {X₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX₀ : IsAlgebraicSpace B S hS X₀)
     {X : (BigFppfOver B S' hS')ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S' hS' X)
-    (e₀ : (OverShriek.relocalizePresheafFunctor g).obj X₀ ≅ X) {𝒳 : AlgebraicStacks.{u, w} B S' hS'}
+    (e₀ : (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X₀ ≅ X) {𝒳 : AlgebraicStacks.{u, w} B S' hS'}
     (a : algebraicSpaceStack.{u, w} B S' hS' X hX ⟶ 𝒳) (ha : IsProper B S' hS' a)
     (has : IsSurjective B S' hS' a) :
     IsProper B S' hS' (viewAlgebraicSpaceStackToRelocalized.{u, w} B S S' hS hS' g X₀ hX₀ ≫
@@ -124,10 +126,10 @@ theorem representingMap_viewAlgebraicSpaceStackToRelocalized_comp_eq
     {𝒳 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS Y hY)
     {X₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX₀ : IsAlgebraicSpace B S hS X₀)
     {X Xb : (BigFppfOver B S' hS')ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S' hS' X)
-    (e₀ : (OverShriek.relocalizePresheafFunctor g).obj X₀ ≅ X)
+    (e₀ : (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X₀ ≅ X)
     (a : algebraicSpaceStack.{u, w} B S' hS' X hX ⟶
       changeBaseAlgebraicStacks.{u, w, w} B S S' hS hS' g 𝒳)
-    (i : X ⟶ Xb) (p : Xb ⟶ (OverShriek.relocalizePresheafFunctor g).obj Y)
+    (i : X ⟶ Xb) (p : Xb ⟶ (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj Y)
     (ea : a ≫ (changeBaseHomAlgebraicStacks.{u, w, w} B S S' hS hS' g f ≫
         viewAlgebraicSpaceStackToRelocalized.{u, w} B S S' hS hS' g Y hY) ≅
       algebraicSpaceStackMap.{u, w} B S' hS' hX (isAlgebraicSpace_viewOver B S S' hS hS' g Y hY)
@@ -137,18 +139,18 @@ theorem representingMap_viewAlgebraicSpaceStackToRelocalized_comp_eq
         (algebraicSpaceStack.{u, w} B S hS X₀ hX₀)).val
       (changeBaseAlgebraicStacks.{u, w, w} B S S' hS hS' g
         (algebraicSpaceStack.{u, w} B S hS Y hY)).val
-      ((OverShriek.relocalizePresheafFunctor g).obj X₀)
-      ((OverShriek.relocalizePresheafFunctor g).obj Y)
-      (PresheafOfCategories.relocalizeElementsEquivalenceOver g X₀)
-      (PresheafOfCategories.relocalizeElementsEquivalenceOver g Y)
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X₀)
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj Y)
+      (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g X₀)
+      (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g Y)
       ((viewAlgebraicSpaceStackToRelocalized.{u, w} B S S' hS hS' g X₀ hX₀ ≫
         algebraicSpaceStackMap.{u, w} B S' hS' (isAlgebraicSpace_viewOver B S S' hS hS' g X₀ hX₀)
           hX e₀.hom ≫ a) ≫ changeBaseHomAlgebraicStacks.{u, w, w} B S S' hS hS' g f).hom =
       e₀.hom ≫ i ≫ p := by
   have hX₀' := isAlgebraicSpace_viewOver B S S' hS hS' g X₀ hX₀
   have h1 := representingMap_comp B S' hS' _ _ _
-    (PresheafOfCategories.relocalizeElementsEquivalenceOver g X₀)
-    (PresheafOfCategories.relocalizeElementsEquivalenceOver g Y)
+    (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g X₀)
+    (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g Y)
     (StacksRepresentableCFG.EquivalenceOver.refl _)
     ((viewAlgebraicSpaceStackToRelocalized.{u, w} B S S' hS hS' g X₀ hX₀ ≫
       algebraicSpaceStackMap.{u, w} B S' hS' hX₀' hX e₀.hom ≫ a) ≫
@@ -157,7 +159,7 @@ theorem representingMap_viewAlgebraicSpaceStackToRelocalized_comp_eq
   rw [representingMap_viewAlgebraicSpaceStackToRelocalized, Category.comp_id] at h1
   rw [← h1]
   have h2 := representingMap_comp B S' hS' _ _ _
-    (PresheafOfCategories.relocalizeElementsEquivalenceOver g X₀)
+    (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g X₀)
     (StacksRepresentableCFG.EquivalenceOver.refl _)
     (StacksRepresentableCFG.EquivalenceOver.refl _)
     (viewAlgebraicSpaceStackToRelocalized.{u, w} B S S' hS hS' g X₀ hX₀).hom
@@ -166,7 +168,7 @@ theorem representingMap_viewAlgebraicSpaceStackToRelocalized_comp_eq
         viewAlgebraicSpaceStackToRelocalized.{u, w} B S S' hS hS' g Y hY)).hom
   rw [representingMap_viewAlgebraicSpaceStackToRelocalized, Category.id_comp] at h2
   exact h2.trans ((representingMap_congr_twoIso B S' hS' _ _ _ _
-    (Bicategory.InducedBicategory.isoHom
+    (CategoryTheory.Bicategory.InducedBicategory.isoHom
       (Bicategory.whiskerLeftIso (algebraicSpaceStackMap.{u, w} B S' hS' hX₀' hX e₀.hom) ea ≪≫
         eqToIso (algebraicSpaceStackMap_comp.{u, w} B S' hS' hX₀' hX _ e₀.hom (i ≫ p)).symm))).trans
     (representingMap_associatedMap B S' hS' _ _ _))
@@ -195,9 +197,9 @@ theorem HasChowCover.of_changeBase {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     HasChowCover.{u, w} B S hS hY f := by
   obtain ⟨X, Xb, hX, hXb, a, i, p, ha, has, hi, hp, ⟨ea⟩⟩ := h
   obtain ⟨Xb₀, hXb₀, e₁, he₁⟩ := Space.exists_relocalize_iso_of_structureMap B S S' hS hS' g hXb
-    (p ≫ OverShriek.viewStructureMap g Y)
+    (p ≫ CategoryTheory.OverShriek.viewStructureMap g Y)
   obtain ⟨X₀, hX₀, e₀, he₀⟩ := Space.exists_relocalize_iso_of_structureMap B S S' hS hS' g hX
-    (i ≫ p ≫ OverShriek.viewStructureMap g Y)
+    (i ≫ p ≫ CategoryTheory.OverShriek.viewStructureMap g Y)
   obtain ⟨i₀, hi₀⟩ := Space.exists_relocalize_map_eq B S S' hS hS' g (e₀.hom ≫ i ≫ e₁.inv)
     (by rw [← he₁]; simp only [Category.assoc, Iso.inv_hom_id_assoc]; exact he₀)
   obtain ⟨p₀, hp₀⟩ := Space.exists_relocalize_map_eq B S S' hS hS' g (G := Y) (e₁.hom ≫ p)
@@ -236,7 +238,7 @@ theorem HasChowCover.of_changeBase {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     isSurjective_of_isSurjective_changeBaseHomAlgebraicStacks B S S' hS hS' g aS ha'.2,
     hi₀', hp₀', ⟨eS⟩⟩
   refine isLocallyOfFiniteType_of_comp B S hS aS f
-    (isLocallyOfFiniteType_of_twoIso_hom B _ _ (Bicategory.InducedBicategory.isoHom eS.symm) ?_)
+    (isLocallyOfFiniteType_of_twoIso_hom B _ _ (CategoryTheory.Bicategory.InducedBicategory.isoHom eS.symm) ?_)
   exact (isLocallyOfFiniteType_algebraicSpaceStackMap_iff.{u, w} B S hS hX₀ hY _).2
     (Space.isLocallyOfFiniteType_comp' B S hS i₀ p₀ hXb₀ hY
       (Space.isLocallyOfFiniteType_of_isEtale' B S hS i₀
@@ -258,12 +260,12 @@ stack of `Λ Y`) is separated and of finite type, `Λ Y` is quasi-compact and qu
 cover of the view, which carries back to `S` by
 `AlgebraicGeometry.Stack.AlgebraicStacks.HasChowCover.of_changeBase`. -/
 theorem hasChowCover_of_statements
-    (h0CQ2 : ClosedImmersionIntoFinitePresentationStatement.{u, w} B (⊤_ Scheme.{u})
+    (h0CQ2 : ClosedImmersionIntoFinitePresentationStatement.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u})
       B.contains_terminal)
-    (h0CN4 : FinitePresentationStackDescendsStatement.{u, w} B (⊤_ Scheme.{u})
+    (h0CN4 : FinitePresentationStackDescendsStatement.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u})
       B.contains_terminal)
-    (h0CPZ : SeparatedAtFiniteStageStatement.{u, w} B (⊤_ Scheme.{u}) B.contains_terminal)
-    {S : Scheme.{u}} {hS : B.Contains S} {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (h0CPZ : SeparatedAtFiniteStageStatement.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y) (hYqc : Space.IsQuasiCompactSpace B S hS Y)
     (hYqs : Space.IsAbsolutelyQuasiSeparated B S hS B.contains_terminal Y)
     {𝒳 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS Y hY)
@@ -271,35 +273,36 @@ theorem hasChowCover_of_statements
     HasChowCover.{u, w} B S hS hY f := by
   let hZ := B.contains_terminal
   let g : B.obj hS ⟶ B.obj hZ := ⟨terminal.from S⟩
-  have hY' := isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ g Y hY
-  have hY'qc : Space.IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ
-      ((OverShriek.relocalizePresheafFunctor g).obj Y) :=
-    Space.isQuasiCompactSpace_relocalizePresheafFunctor_obj B S (⊤_ Scheme.{u}) hS hZ g Y hYqc
-  have hY'qs : Space.IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ
-      ((OverShriek.relocalizePresheafFunctor g).obj Y) :=
+  have hY' := isAlgebraicSpace_viewOver B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g Y hY
+  have hY'qc : Space.IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj Y) :=
+    Space.isQuasiCompactSpace_relocalizePresheafFunctor_obj B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g Y hYqc
+  have hY'qs : Space.IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj Y) :=
     Space.isAbsolutelyQuasiSeparated_viewOverIntegers B S hS hZ Y hYqs
-  let Φ := viewAlgebraicSpaceStackToRelocalized.{u, w} B S (⊤_ Scheme.{u}) hS hZ g Y hY
+  let Φ := viewAlgebraicSpaceStackToRelocalized.{u, w} B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g Y hY
   obtain ⟨hΦfp, hΦmono, -, -⟩ :=
-    isFinitePresentation_viewAlgebraicSpaceStackComparisons.{u, w} B S (⊤_ Scheme.{u}) hS hZ g Y hY
-  let f' := changeBaseHomAlgebraicStacks.{u, w, w} B S (⊤_ Scheme.{u}) hS hZ g f ≫ Φ
+    isFinitePresentation_viewAlgebraicSpaceStackComparisons.{u, w} B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g Y hY
+  let f' := changeBaseHomAlgebraicStacks.{u, w, w} B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g f ≫ Φ
   have h𝒳 : IsQuasiCompactStack.{u, w} B S hS 𝒳.val 𝒳.property :=
     isQuasiCompactStack_of_isQuasiCompactMorphism.{u, w} B S hS f hft.2
       (isQuasiCompactStack_fibredCategory.{u, w} B S hS Y hY hYqc _)
-  have hsep' : IsSeparated B (⊤_ Scheme.{u}) hZ f' :=
-    isSeparated_comp B (⊤_ Scheme.{u}) hZ _ _
-      (isProper_relativeDiagonal_changeBase B S (⊤_ Scheme.{u}) hS hZ g _ _ f.hom hsep)
-      (isSeparated_of_isMonomorphism B (⊤_ Scheme.{u}) hZ _ hΦmono)
-  have hft' : IsFiniteType B (⊤_ Scheme.{u}) hZ f' :=
-    ⟨isLocallyOfFiniteType_comp B (⊤_ Scheme.{u}) hZ _ _
-      (isLocallyOfFiniteType_changeBaseHomAlgebraicStacks B S (⊤_ Scheme.{u}) hS hZ g Y hY 𝒳 f
+  have hsep' : IsSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f' :=
+    isSeparated_comp B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ _
+      (isProper_relativeDiagonal_changeBase B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g _ _ f.hom hsep)
+      (isSeparated_of_isMonomorphism B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ hΦmono)
+  have hft' : IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f' :=
+    ⟨isLocallyOfFiniteType_comp B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ _
+      (isLocallyOfFiniteType_changeBaseHomAlgebraicStacks B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g Y hY 𝒳 f
         hft.1)
-      (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B (⊤_ Scheme.{u}) hZ hΦfp.1),
-    isQuasiCompactMorphism_of_isQuasiCompactStack_absolute.{u, w} B (⊤_ Scheme.{u}) hZ hZ f'
-      ((isQuasiCompactStack_changeBaseAlgebraicStacks_iff B S (⊤_ Scheme.{u}) hS hZ g 𝒳).2 h𝒳)
-      (isAbsolutelyQuasiSeparated_algebraicSpaceStack B (⊤_ Scheme.{u}) hZ hZ hY' hY'qs)⟩
-  exact HasChowCover.of_changeBase B S (⊤_ Scheme.{u}) hS hZ g hY f
+      (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hΦfp.1),
+    isQuasiCompactMorphism_of_isQuasiCompactStack_absolute.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ f'
+      ((isQuasiCompactStack_changeBaseAlgebraicStacks_iff B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g 𝒳).2 h𝒳)
+      (isAbsolutelyQuasiSeparated_algebraicSpaceStack B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ hY' hY'qs)⟩
+  exact HasChowCover.of_changeBase B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g hY f
     (hasChowCover_overIntegers_of_statements B h0CQ2 h0CN4 h0CPZ hY' hY'qc hY'qs f' hsep' hft')
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

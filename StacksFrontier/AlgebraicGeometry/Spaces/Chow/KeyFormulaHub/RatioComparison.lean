@@ -36,22 +36,24 @@ unit `λ` of `𝒪_{X, x̄}` which does not depend on `s`: it is the ratio of th
 * [Stacks Project, Tag 0EQU](https://stacks.math.columbia.edu/tag/0EQU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] chartMeromorphicAlgebra chartMeromorphicFunctionAlgebra
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (Z : PrimeDivisor B S hS X)
 
@@ -165,7 +167,7 @@ theorem exists_affine_mem_lift_of_mem_topology {F : (BigFppfOver B S hS)ᵒᵖ �
     (x : GeometricPoint B S hS F) {W : SmallEtale B S hS F} {T : Sieve W}
     (hT : T ∈ SmallEtale.topology B S hS F W) (p : x.val.siteObject ⟶ W.obj.left)
     (hp : W.obj.hom.app (op x.val.siteObject) p = x.val.value) :
-    ∃ (Q : SmallEtale B S hS F) (ι : Q ⟶ W) (_ : T ι) (_ : IsAffine (chartScheme Q))
+    ∃ (Q : SmallEtale B S hS F) (ι : Q ⟶ W) (_ : T ι) (_ : AlgebraicGeometry.IsAffine (chartScheme Q))
       (q : x.val.siteObject ⟶ Q.obj.left)
       (_ : Q.obj.hom.app (op x.val.siteObject) q = x.val.value),
       q ≫ (SmallEtale.toOver B S hS F).map ι = p := by
@@ -219,7 +221,7 @@ theorem PrimeDivisor.exists_lift_genericStalkBaseChangeChart
 section Comparison
 
 variable (hInt : IsIntegralSpace B S hS X)
-  (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+  (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
 
 include hInt in
 /-- On an integral algebraic space every weakly associated point has codimension zero, the space
@@ -244,7 +246,7 @@ theorem PrimeDivisor.exists_unit_canonicalGenericRatio_eq_of_genericStalk
       (Z.genericChart B S hS hX hdec).liftGeometricPoint _ hy)
     (N : SmallEtaleNeighborhood (geometricPointMap (Z.genericStalkMorphism B S hS hX hdec).hom
         ybar))
-    (hV : IsAffine (chartScheme N.chart))
+    (hV : AlgebraicGeometry.IsAffine (chartScheme N.chart))
     (e : (W : SmallEtale B S hS X) → (W ⟶ N.chart) → L.val.obj (op W))
     (hecompat : ∀ (W W' : SmallEtale B S hS X) (k : W ⟶ N.chart) (g : W' ⟶ W),
       (L.val.map g.op).hom (e W k) = e W' (g ≫ k))
@@ -333,7 +335,7 @@ theorem PrimeDivisor.exists_unit_canonicalGenericRatio_eq_of_genericStalk
       (Z.genericStalkBaseChangeDiagram B S hS hX hdec N.chart).g) = N.point :=
     (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _) hqι).trans hpPg)
   have hκV : ∀ b : (structurePresheaf B S hS X).obj (op N.chart),
-      κ ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+      κ ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
           ((SmallEtale.toOver B S hS (Z.genericStalkSpace B S hS hX hdec).obj).map ι ≫
             (Z.genericStalkBaseChangeDiagram B S hS hX hdec N.chart).g)).op).hom b) =
         etaleLocalRingGerm B S hS X _ (op N) b := by
@@ -454,15 +456,15 @@ theorem PrimeDivisor.exists_unit_canonicalGenericRatio_eq_of_genericStalk
       (affineChartMeromorphicToEtaleFractionRing_algebraMap B S hS ⟨X, hX⟩ hwaX hfinX N hV b).symm
     refine congrArg (algebraMap _ _) (Eq.trans ?_ (hκV b))
     refine congrArg κ ?_
-    have hΓ : Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    have hΓ : AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         ((SmallEtale.toOver B S hS (Z.genericStalkSpace B S hS hX hdec).obj).map ι ≫
           (Z.genericStalkBaseChangeDiagram B S hS hX hdec N.chart).g)).op =
-        Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+        AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
           (Z.genericStalkBaseChangeDiagram B S hS hX hdec N.chart).g).op ≫
-        Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+        AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
           ((SmallEtale.toOver B S hS (Z.genericStalkSpace B S hS hX hdec).obj).map ι)).op :=
-      (congrArg (fun f ↦ Scheme.Γ.map (Opposite.op f))
-        ((BigFppfOver.toScheme B S hS).map_comp _ _)).trans (Scheme.Γ.map_comp _ _)
+      (congrArg (fun f ↦ AlgebraicGeometry.Scheme.Γ.map (Opposite.op f))
+        ((BigFppfOver.toScheme B S hS).map_comp _ _)).trans (AlgebraicGeometry.Scheme.Γ.map_comp _ _)
     exact (ConcreteCategory.congr_hom hΓ b).symm
   refine ⟨Units.map κ.toMonoidHom v, fun t ↦ ?_⟩
   have h1 := RingHom.congr_fun hAside (Z.genericStalkCoefficient B S hS hX hdec L hL t)
@@ -488,7 +490,7 @@ through the étale local ring of `Spec(𝒪_{U, u})` at the geometric point over
 (`AlgebraicGeometry.Space.PrimeDivisor.bijective_etaleLocalRingMap_genericStalkMorphism`). -/
 theorem PrimeDivisor.exists_unit_canonicalGenericRatio_eq
     {xbar : GeometricPoint B S hS X} (hxbar : xbar.LiesOver (Z.genericPoint B S hS X))
-    (N : SmallEtaleNeighborhood xbar) (hV : IsAffine (chartScheme N.chart))
+    (N : SmallEtaleNeighborhood xbar) (hV : AlgebraicGeometry.IsAffine (chartScheme N.chart))
     (e : (W : SmallEtale B S hS X) → (W ⟶ N.chart) → L.val.obj (op W))
     (hecompat : ∀ (W W' : SmallEtale B S hS X) (k : W ⟶ N.chart) (g : W' ⟶ W),
       (L.val.map g.op).hom (e W k) = e W' (g ≫ k))
@@ -533,3 +535,4 @@ end Comparison
 end AlgebraicGeometry.Space
 
 end
+end Stacks

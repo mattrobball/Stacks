@@ -41,19 +41,21 @@ A locally finite collection of subsets of a topological space, Stacks 0BDS, is M
 * [Stacks Project, Tag 0BDS](https://stacks.math.columbia.edu/tag/0BDS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0EP6, closedness.** The inverse image of a closed subset of the points of `Y`
 under a morphism `f : X ⟶ Y` of algebraic spaces over `S` is closed in the points of `X`. -/
 @[stacks 0EP6 "closedness"]
 theorem isClosed_preimage_pointsMap
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (_hX : IsAlgebraicSpace B S hS X)
     (_hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
@@ -70,7 +72,7 @@ subsets of the points of `Y` under a morphism `f : X ⟶ Y` of algebraic spaces 
 locally finite collection of subsets of the points of `X`. -/
 @[stacks 0EP6 "local finiteness"]
 theorem locallyFinite_preimage_pointsMap
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (_hX : IsAlgebraicSpace B S hS X)
     (_hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
@@ -86,3 +88,4 @@ theorem locallyFinite_preimage_pointsMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

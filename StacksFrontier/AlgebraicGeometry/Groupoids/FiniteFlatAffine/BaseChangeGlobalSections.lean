@@ -40,10 +40,11 @@ a source groupoid along a morphism of groupoid schemes.
 groupoid scheme, base change, invariant ring, tensor product, pushout
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
+open scoped _root_.TensorProduct
 
 noncomputable section
 
@@ -293,3 +294,4 @@ end AlgebraicGeometry.GroupoidScheme
 end
 
 end
+end Stacks

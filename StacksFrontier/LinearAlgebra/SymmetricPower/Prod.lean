@@ -56,6 +56,7 @@ and `blockIncl`. The grading of the symmetric algebra by its symmetric powers is
 * [Stacks Project, Tag 01CB](https://stacks.math.columbia.edu/tag/01CB)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped DirectSum TensorProduct
@@ -83,6 +84,7 @@ end SymPow
 /-! ### The symmetric algebra of a direct sum -/
 
 namespace SymmetricAlgebra
+open scoped _root_.SymmetricAlgebra
 
 variable {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
   {N : Type*} [AddCommGroup N] [Module R N]
@@ -510,3 +512,4 @@ theorem prodEquivDirectSum_symm_lof_tmul_coe (n p q : ℕ) (h : p + q = n)
 end SymPow
 
 end
+end Stacks

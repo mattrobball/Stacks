@@ -33,6 +33,7 @@ is enough to assume finite length in degree zero.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits ModuleCat ShortComplex
 
 universe u v
@@ -52,8 +53,8 @@ private lemma finiteLengthHomology_of_finiteLength_terms
     fin_cases i
     · exact h
     · exact e.toLinearEquiv.isFiniteLength h
-  exact (h'.of_injective ((mono_iff_injective (K.iCycles i)).mp inferInstance)).of_surjective
-    ((epi_iff_surjective (K.homologyπ i)).mp inferInstance)
+  exact (h'.of_injective ((ModuleCat.mono_iff_injective (K.iCycles i)).mp inferInstance)).of_surjective
+    ((ModuleCat.epi_iff_surjective (K.homologyπ i)).mp inferInstance)
 
 /-- A morphism between `(2, 1)`-periodic complexes with finite-length kernel and cokernel
 preserves their periodic length when the cohomology modules of both complexes have finite
@@ -90,3 +91,4 @@ public theorem periodicLength_eq_of_finite_length_kernel_cokernel
   omega
 
 end AlgebraicGeometry
+end Stacks

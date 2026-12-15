@@ -75,99 +75,101 @@ Hausdorff, both by finiteness of the geometric fibres.
 * [Stacks Project, Tag 0BND](https://stacks.math.columbia.edu/tag/0BND)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Connectedness of the limit -/
 
 /-- The transition morphisms of the restriction of a system to a tail are affine. -/
-private instance isAffineHom_map_forget_comp {I : Type u} [Category.{u} I] (D : I ⥤ Scheme.{u})
-    [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)] (i₀ : I) {i j : Over i₀} (f : i ⟶ j) :
-    IsAffineHom ((Over.forget i₀ ⋙ D).map f) :=
-  inferInstanceAs (IsAffineHom (D.map f.left))
+private instance isAffineHom_map_forget_comp {I : Type u} [Category.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)] (i₀ : I) {i j : Over i₀} (f : i ⟶ j) :
+    AlgebraicGeometry.IsAffineHom ((Over.forget i₀ ⋙ D).map f) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffineHom (D.map f.left))
 
 /-- The stages of the restriction of a system to a tail are quasi-compact. -/
-private instance compactSpace_obj_forget_comp {I : Type u} [Category.{u} I] (D : I ⥤ Scheme.{u})
+private instance compactSpace_obj_forget_comp {I : Type u} [Category.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u})
     [∀ i : I, CompactSpace (D.obj i)] (i₀ : I) (i : Over i₀) :
     CompactSpace ((Over.forget i₀ ⋙ D).obj i) :=
   inferInstanceAs (CompactSpace (D.obj i.left))
 
 /-- The stages of the restriction of a system to a tail are quasi-separated. -/
 private instance quasiSeparatedSpace_obj_forget_comp {I : Type u} [Category.{u} I]
-    (D : I ⥤ Scheme.{u}) [∀ i : I, QuasiSeparatedSpace (D.obj i)] (i₀ : I) (i : Over i₀) :
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) [∀ i : I, QuasiSeparatedSpace (D.obj i)] (i₀ : I) (i : Over i₀) :
     QuasiSeparatedSpace ((Over.forget i₀ ⋙ D).obj i) :=
   inferInstanceAs (QuasiSeparatedSpace (D.obj i.left))
 
 /-- The stages of the restriction of a system to a tail are connected. -/
 private instance connectedSpace_obj_forget_comp {I : Type u} [Category.{u} I]
-    (D : I ⥤ Scheme.{u}) (i₀ : I) [hconn : ∀ j : Over i₀, ConnectedSpace (D.obj j.left)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (i₀ : I) [hconn : ∀ j : Over i₀, ConnectedSpace (D.obj j.left)]
     (i : Over i₀) : ConnectedSpace ((Over.forget i₀ ⋙ D).obj i) :=
   hconn i
 
 /-- The vertex of a whiskered cone is the vertex of the original cone. -/
 private instance connectedSpace_whisker_pt {I : Type u} [Category.{u} I] {J : Type u}
-    [Category.{u} J] (D : I ⥤ Scheme.{u}) (c : Cone D) (F : J ⥤ I) [ConnectedSpace c.pt] :
+    [Category.{u} J] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (F : J ⥤ I) [ConnectedSpace c.pt] :
     ConnectedSpace (c.whisker F).pt :=
   inferInstanceAs (ConnectedSpace c.pt)
 
 /-- The limit of a cofiltered system of quasi-compact, quasi-separated and preconnected schemes
 with affine transition morphisms is preconnected. -/
 theorem preconnectedSpace_of_isLimit {I : Type u} [Category.{u} I] [IsCofiltered I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
     [∀ i : I, CompactSpace (D.obj i)]
     [∀ i : I, QuasiSeparatedSpace (D.obj i)]
     [∀ i : I, PreconnectedSpace (D.obj i)] : PreconnectedSpace c.pt := by
-  have : CompactSpace c.pt := Scheme.compactSpace_of_isLimit D c hc
+  have : CompactSpace c.pt := AlgebraicGeometry.Scheme.compactSpace_of_isLimit D c hc
   apply preconnectedSpace_iff_clopen.mpr
   intro S hS
   let U : c.pt.Opens := ⟨S, hS.2⟩
   let V : c.pt.Opens := ⟨Sᶜ, hS.1.isOpen_compl⟩
-  obtain ⟨i, Ui, hUi, eUi⟩ := exists_preimage_eq D c hc U hS.1.isCompact
-  obtain ⟨j, Vj, hVj, eVj⟩ := exists_preimage_eq D c hc V hS.2.isClosed_compl.isCompact
+  obtain ⟨i, Ui, hUi, eUi⟩ := AlgebraicGeometry.exists_preimage_eq D c hc U hS.1.isCompact
+  obtain ⟨j, Vj, hVj, eVj⟩ := AlgebraicGeometry.exists_preimage_eq D c hc V hS.2.isClosed_compl.isCompact
   obtain ⟨k, a, b, -⟩ := IsCofilteredOrEmpty.cone_objs i j
   let Uk := D.map a ⁻¹ᵁ Ui
   let Vk := D.map b ⁻¹ᵁ Vj
   have eUk : c.π.app k ⁻¹ᵁ Uk = U := by
-    rw [← Scheme.Hom.comp_preimage, c.w a, eUi]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, c.w a, eUi]
   have eVk : c.π.app k ⁻¹ᵁ Vk = V := by
-    rw [← Scheme.Hom.comp_preimage, c.w b, eVj]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, c.w b, eVj]
   have hUk : IsCompact (Uk : Set (D.obj k)) :=
-    QuasiCompact.isCompact_preimage (f := D.map a) _ Ui.is_open' hUi
+    AlgebraicGeometry.QuasiCompact.isCompact_preimage (f := D.map a) _ Ui.is_open' hUi
   have hVk : IsCompact (Vk : Set (D.obj k)) :=
-    QuasiCompact.isCompact_preimage (f := D.map b) _ Vj.is_open' hVj
+    AlgebraicGeometry.QuasiCompact.isCompact_preimage (f := D.map b) _ Vj.is_open' hVj
   have hcov : c.π.app k ⁻¹ᵁ (Uk ⊔ Vk) = ⊤ := by
-    rw [Scheme.Hom.preimage_sup, eUk, eVk]
+    rw [AlgebraicGeometry.Scheme.Hom.preimage_sup, eUk, eVk]
     ext x
     simp [U, V]
   have hdis : c.π.app k ⁻¹ᵁ (Uk ⊓ Vk) ≤ c.π.app k ⁻¹ᵁ ⊥ := by
-    rw [Scheme.Hom.preimage_inf, eUk, eVk]
+    rw [AlgebraicGeometry.Scheme.Hom.preimage_inf, eUk, eVk]
     intro x hx
     exact (hx.2 hx.1).elim
-  obtain ⟨l, d, hd⟩ := exists_map_eq_top D c hc (Uk ⊔ Vk) hcov
-  obtain ⟨m, e, he⟩ := exists_map_preimage_le_map_preimage D c hc
+  obtain ⟨l, d, hd⟩ := AlgebraicGeometry.exists_map_eq_top D c hc (Uk ⊔ Vk) hcov
+  obtain ⟨m, e, he⟩ := AlgebraicGeometry.exists_map_preimage_le_map_preimage D c hc
     (QuasiSeparatedSpace.inter_isCompact _ _ Uk.is_open' hUk Vk.is_open' hVk) hdis
   obtain ⟨n, p, q, hpq⟩ := IsCofiltered.cospan d e
   let r := p ≫ d
   let Un := D.map r ⁻¹ᵁ Uk
   let Vn := D.map r ⁻¹ᵁ Vk
   have hUn : c.π.app n ⁻¹ᵁ Un = U := by
-    rw [← Scheme.Hom.comp_preimage, c.w r, eUk]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, c.w r, eUk]
   have hVn : c.π.app n ⁻¹ᵁ Vn = V := by
-    rw [← Scheme.Hom.comp_preimage, c.w r, eVk]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, c.w r, eVk]
   have hcover : Un ⊔ Vn = ⊤ := by
     change (D.map (p ≫ d) ⁻¹ᵁ Uk) ⊔ (D.map (p ≫ d) ⁻¹ᵁ Vk) = ⊤
-    rw [← Scheme.Hom.preimage_sup, D.map_comp, Scheme.Hom.comp_preimage, hd]
+    rw [← AlgebraicGeometry.Scheme.Hom.preimage_sup, D.map_comp, AlgebraicGeometry.Scheme.Hom.comp_preimage, hd]
     rfl
   have hdisjoint : Un ⊓ Vn ≤ ⊥ := by
     change (D.map (p ≫ d) ⁻¹ᵁ Uk) ⊓ (D.map (p ≫ d) ⁻¹ᵁ Vk) ≤ ⊥
-    rw [← Scheme.Hom.preimage_inf, hpq, D.map_comp, Scheme.Hom.comp_preimage]
-    exact Scheme.Hom.preimage_mono (D.map q) he
+    rw [← AlgebraicGeometry.Scheme.Hom.preimage_inf, hpq, D.map_comp, AlgebraicGeometry.Scheme.Hom.comp_preimage]
+    exact AlgebraicGeometry.Scheme.Hom.preimage_mono (D.map q) he
   have H := (isPreconnected_iff_subset_of_disjoint.mp
     (isPreconnected_univ : _root_.IsPreconnected (Set.univ : Set (D.obj n))))
     Un Vn Un.is_open' Vn.is_open' (by exact hcover.ge)
@@ -191,8 +193,8 @@ theorem preconnectedSpace_of_isLimit {I : Type u} [Category.{u} I] [IsCofiltered
 for `j` in the cofinal tail `Over i₀` are connected and the limit has a geometric point, hence is
 nonempty, then the limit is connected. -/
 theorem connectedSpace_of_isLimit_of_connected_tail {I : Type u} [Category.{u} I] [IsCofiltered I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
     [∀ i : I, CompactSpace (D.obj i)]
     [∀ i : I, QuasiSeparatedSpace (D.obj i)]
     (i₀ : I) [hconn : ∀ j : Over i₀, ConnectedSpace (D.obj j.left)]
@@ -256,7 +258,7 @@ private theorem aut_ext_of_essSurj_family {C : Type*} [Category* C] (F : C ⥤ T
 
 /-- The fibre projection of `AlgebraicGeometry.finiteEtaleFiberProjection` is natural in the
 cover. -/
-private theorem finiteEtaleFiberProjection_naturality {X Y : Scheme.{u}} (f : X ⟶ Y)
+private theorem finiteEtaleFiberProjection_naturality {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (x : GeometricPoint X) {V W : FiniteEtaleOver Y} (g : V ⟶ W)
     (p : finiteEtaleFiber x ((finiteEtaleBaseChange f).obj V)) :
     finiteEtaleFiberProjection f x W
@@ -275,7 +277,7 @@ private theorem finiteEtaleFiberProjection_naturality {X Y : Scheme.{u}} (f : X 
 /-- The fibre projection of a base-changed finite étale cover is a bijection, stated for the
 projection rather than for the bijection
 `AlgebraicGeometry.finiteEtaleFiberProjectionEquiv` carrying it. -/
-private theorem finiteEtaleFiberProjection_bijective {X Y : Scheme.{u}} (f : X ⟶ Y)
+private theorem finiteEtaleFiberProjection_bijective {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (x : GeometricPoint X) (V : FiniteEtaleOver Y) :
     Function.Bijective (finiteEtaleFiberProjection f x V) :=
   (finiteEtaleFiberProjectionEquiv f x V).bijective
@@ -285,7 +287,7 @@ schemes, `x` a geometric point of `X`, `V` a finite étale cover of `X` and `W` 
 `g : V.left ⟶ W.left` be a morphism over `f`. Then the automorphism induced by
 `σ ∈ π₁(X, x)` on the fibre of `W` at `x ∘ f` is computed from the action of `σ` on the fibre of
 `V` by composing with `g`. -/
-private theorem etaleFundamentalGroupMap_action {X Y : Scheme.{u}} [ConnectedSpace X]
+private theorem etaleFundamentalGroupMap_action {X Y : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X]
     [ConnectedSpace Y] (f : X ⟶ Y) (x : GeometricPoint X) (σ : EtaleFundamentalGroup X x)
     (V : FiniteEtaleOver X) (W : FiniteEtaleOver Y) (g : V.left ⟶ W.left)
     (hg : g ≫ W.hom = V.hom ≫ f) (p : finiteEtaleFiber x V) :
@@ -311,7 +313,7 @@ private theorem etaleFundamentalGroupMap_action {X Y : Scheme.{u}} [ConnectedSpa
 
 /-- `AlgebraicGeometry.etaleFundamentalGroupMap_action`, with the induced automorphism given only
 up to the heterogeneous equality through which compatible families are stated. -/
-private theorem etaleFundamentalGroupMap_action_of_heq {X Y : Scheme.{u}} [ConnectedSpace X]
+private theorem etaleFundamentalGroupMap_action_of_heq {X Y : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X]
     [ConnectedSpace Y] (f : X ⟶ Y) (x : GeometricPoint X) (y : GeometricPoint Y)
     (hy : x.map f = y) (σ : EtaleFundamentalGroup X x) (τ : EtaleFundamentalGroup Y y)
     (hτ : HEq (etaleFundamentalGroupMap f x σ) τ)
@@ -331,7 +333,7 @@ connected schemes gives a commuting triangle of induced homomorphisms.
 The conclusion is a heterogeneous equality because the geometric point `(x.map f).map g` of `Z`
 reached in two steps is only *equal*, not syntactically identical, to the point `x.map h` reached
 in one. -/
-theorem etaleFundamentalGroupMap_triangle {X Y Z : Scheme.{u}} [ConnectedSpace X]
+theorem etaleFundamentalGroupMap_triangle {X Y Z : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X]
     [ConnectedSpace Y] [ConnectedSpace Z] (f : X ⟶ Y) (g : Y ⟶ Z) (h : X ⟶ Z) (w : f ≫ g = h)
     (x : GeometricPoint X) (σ : EtaleFundamentalGroup X x) :
     HEq (etaleFundamentalGroupMap g (x.map f) (etaleFundamentalGroupMap f x σ))
@@ -404,7 +406,7 @@ theorem etaleFundamentalGroupMap_triangle {X Y Z : Scheme.{u}} [ConnectedSpace X
 
 /-- The units of the fundamental groups at two equal geometric points are heterogeneously
 equal. -/
-theorem etaleFundamentalGroup_heq_one {X : Scheme.{u}} [ConnectedSpace X]
+theorem etaleFundamentalGroup_heq_one {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X]
     {x y : GeometricPoint X} (h : x = y) :
     HEq (1 : EtaleFundamentalGroup X x) (1 : EtaleFundamentalGroup X y) := by
   subst y
@@ -412,7 +414,7 @@ theorem etaleFundamentalGroup_heq_one {X : Scheme.{u}} [ConnectedSpace X]
 
 /-- Multiplication in the fundamental groups at two equal geometric points respects heterogeneous
 equality. -/
-theorem etaleFundamentalGroup_heq_mul {X : Scheme.{u}} [ConnectedSpace X]
+theorem etaleFundamentalGroup_heq_mul {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X]
     {x y : GeometricPoint X} (h : x = y)
     {a b : EtaleFundamentalGroup X x} {c d : EtaleFundamentalGroup X y}
     (ha : HEq a c) (hb : HEq b d) : HEq (a * b) (c * d) := by
@@ -421,7 +423,7 @@ theorem etaleFundamentalGroup_heq_mul {X : Scheme.{u}} [ConnectedSpace X]
 
 /-- Inversion in the fundamental groups at two equal geometric points respects heterogeneous
 equality. -/
-theorem etaleFundamentalGroup_heq_inv {X : Scheme.{u}} [ConnectedSpace X]
+theorem etaleFundamentalGroup_heq_inv {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X]
     {x y : GeometricPoint X} (h : x = y)
     {a : EtaleFundamentalGroup X x} {b : EtaleFundamentalGroup X y}
     (ha : HEq a b) : HEq a⁻¹ b⁻¹ := by
@@ -430,7 +432,7 @@ theorem etaleFundamentalGroup_heq_inv {X : Scheme.{u}} [ConnectedSpace X]
 
 /-- The geometric point of a stage obtained from a geometric point of the limit is compatible with
 the transition morphisms. -/
-theorem geometricPoint_map_cone {I : Type u} [Category.{u} I] (D : I ⥤ Scheme.{u}) (c : Cone D)
+theorem geometricPoint_map_cone {I : Type u} [Category.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
     (x : GeometricPoint c.pt) {i j : I} (f : i ⟶ j) :
     (x.map (c.π.app i)).map (D.map f) = x.map (c.π.app j) := by
   cases x
@@ -442,7 +444,7 @@ theorem geometricPoint_map_cone {I : Type u} [Category.{u} I] (D : I ⥤ Scheme.
 elements of the fundamental groups of the schemes `D.obj j`, `j : Over i₀`, at the images of a
 geometric point of the limit, is compatible when every transition homomorphism takes one
 coordinate to the next. -/
-def CompatibleFundamentalGroupFamily {I : Type u} [Category.{u} I] (D : I ⥤ Scheme.{u})
+def CompatibleFundamentalGroupFamily {I : Type u} [Category.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u})
     (c : Cone D) (i₀ : I) [hconn : ∀ j : Over i₀, ConnectedSpace (D.obj j.left)]
     (x : GeometricPoint c.pt)
     (σ : ∀ j : Over i₀, EtaleFundamentalGroup (D.obj j.left) (x.map (c.π.app j.left))) : Prop :=
@@ -451,7 +453,7 @@ def CompatibleFundamentalGroupFamily {I : Type u} [Category.{u} I] (D : I ⥤ Sc
 
 /-- **The inverse limit of the fundamental groups of a cofinal tail**, as a subgroup of the
 product of those groups. -/
-def compatibleFundamentalGroupSubgroup {I : Type u} [Category.{u} I] (D : I ⥤ Scheme.{u})
+def compatibleFundamentalGroupSubgroup {I : Type u} [Category.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u})
     (c : Cone D) (i₀ : I) [hconn : ∀ j : Over i₀, ConnectedSpace (D.obj j.left)]
     (x : GeometricPoint c.pt) :
     Subgroup (∀ j : Over i₀, EtaleFundamentalGroup (D.obj j.left) (x.map (c.π.app j.left))) where
@@ -475,7 +477,7 @@ def compatibleFundamentalGroupSubgroup {I : Type u} [Category.{u} I] (D : I ⥤ 
 /-- **The canonical map to the inverse limit.** The continuous homomorphism from the fundamental
 group of the limit to the inverse limit of the fundamental groups of a connected cofinal tail
 whose coordinate at `j` is the homomorphism induced by the projection `c.π.app j.left`. -/
-def etaleFundamentalGroupToCompatibleFamily {I : Type u} [Category.{u} I] (D : I ⥤ Scheme.{u})
+def etaleFundamentalGroupToCompatibleFamily {I : Type u} [Category.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u})
     (c : Cone D) [ConnectedSpace c.pt] (i₀ : I)
     [hconn : ∀ j : Over i₀, ConnectedSpace (D.obj j.left)] (x : GeometricPoint c.pt) :
     EtaleFundamentalGroup c.pt x →ₜ* compatibleFundamentalGroupSubgroup D c i₀ x := by
@@ -493,7 +495,7 @@ def etaleFundamentalGroupToCompatibleFamily {I : Type u} [Category.{u} I] (D : I
 /-- The coordinates of `AlgebraicGeometry.etaleFundamentalGroupToCompatibleFamily` are the
 homomorphisms induced by the projections of the cone. -/
 theorem etaleFundamentalGroupToCompatibleFamily_coe_apply {I : Type u} [Category.{u} I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) [ConnectedSpace c.pt] (i₀ : I)
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) [ConnectedSpace c.pt] (i₀ : I)
     [hconn : ∀ j : Over i₀, ConnectedSpace (D.obj j.left)] (x : GeometricPoint c.pt)
     (σ : EtaleFundamentalGroup c.pt x) (j : Over i₀) :
     (etaleFundamentalGroupToCompatibleFamily D c i₀ x σ).val j =
@@ -505,14 +507,14 @@ theorem etaleFundamentalGroupToCompatibleFamily_coe_apply {I : Type u} [Category
 
 /-- The comparison isomorphism of `AlgebraicGeometry.finiteEtaleLimitCompIso`, read at a cover as
 an isomorphism from the two-step base change to the one-step base change. -/
-private abbrev limitCompIsoApp {I : Type u} [Category.{u} I] (D : I ⥤ Scheme.{u}) (c : Cone D)
+private abbrev limitCompIsoApp {I : Type u} [Category.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
     {i j : I} (e : j ⟶ i) (V : FiniteEtaleOver (D.obj i)) :
     (finiteEtaleBaseChange (c.π.app j)).obj ((finiteEtaleBaseChange (D.map e)).obj V) ≅
       (finiteEtaleBaseChange (c.π.app i)).obj V :=
   ((finiteEtaleLimitCompIso D c e).app V).symm
 
 /-- The comparison isomorphism is compatible with the projections to the original cover. -/
-private theorem limitCompIsoApp_hom_left_fst {I : Type u} [Category.{u} I] (D : I ⥤ Scheme.{u})
+private theorem limitCompIsoApp_hom_left_fst {I : Type u} [Category.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u})
     (c : Cone D) {i j : I} (e : j ⟶ i) (V : FiniteEtaleOver (D.obj i)) :
     (limitCompIsoApp D c e V).hom.left ≫ pullback.fst V.hom (c.π.app i) =
       pullback.fst (pullback.snd V.hom (D.map e)) (c.π.app j) ≫ pullback.fst V.hom (D.map e) := by
@@ -530,8 +532,8 @@ private theorem limitCompIsoApp_hom_left_fst {I : Type u} [Category.{u} I] (D : 
 /-- **Every morphism of base-changed covers comes from a stage**, stated against the comparison
 isomorphism `AlgebraicGeometry.finiteEtaleLimitCompIso` read at the two covers. -/
 private theorem exists_finiteEtale_hom_model_iso {I : Type u} [Category.{u} I] [IsCofiltered I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
     [∀ i : I, CompactSpace (D.obj i)]
     [∀ i : I, QuasiSeparatedSpace (D.obj i)]
     (i : I) (A B : FiniteEtaleOver (D.obj i))
@@ -550,8 +552,8 @@ private theorem exists_finiteEtale_hom_model_iso {I : Type u} [Category.{u} I] [
 /-- Every finite étale cover of the limit is the base change of a cover of a stage *of a given
 cofinal tail*. -/
 private theorem exists_finiteEtale_model_on_tail {I : Type u} [Category.{u} I] [IsCofiltered I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
     [∀ i : I, CompactSpace (D.obj i)]
     [∀ i : I, QuasiSeparatedSpace (D.obj i)] (i₀ : I) (V : FiniteEtaleOver c.pt) :
     ∃ (i : Over i₀) (W : FiniteEtaleOver (D.obj i.left)),
@@ -562,7 +564,7 @@ private theorem exists_finiteEtale_model_on_tail {I : Type u} [Category.{u} I] [
 /-! ### Injectivity of the canonical map -/
 
 private theorem etaleFundamentalGroupToCompatibleFamily_injective_of_models {I : Type u}
-    [Category.{u} I] (D : I ⥤ Scheme.{u}) (c : Cone D) [ConnectedSpace c.pt] (i₀ : I)
+    [Category.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) [ConnectedSpace c.pt] (i₀ : I)
     [hconn : ∀ j : Over i₀, ConnectedSpace (D.obj j.left)] (x : GeometricPoint c.pt)
     (hmodel : ∀ V : FiniteEtaleOver c.pt, ∃ (i : Over i₀) (W : FiniteEtaleOver (D.obj i.left)),
       Nonempty (V ≅ (finiteEtaleBaseChange (c.π.app i.left)).obj W)) :
@@ -589,8 +591,8 @@ private theorem etaleFundamentalGroupToCompatibleFamily_injective_of_models {I :
         (etaleFundamentalGroupMap_finiteEtaleFiberProjection (c.π.app i.left) x W τ p).symm)
 
 private theorem etaleFundamentalGroupToCompatibleFamily_injective {I : Type u} [Category.{u} I]
-    [IsCofiltered I] (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+    [IsCofiltered I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
     [∀ i : I, CompactSpace (D.obj i)]
     [∀ i : I, QuasiSeparatedSpace (D.obj i)]
     [ConnectedSpace c.pt] (i₀ : I)
@@ -603,20 +605,20 @@ private theorem etaleFundamentalGroupToCompatibleFamily_injective {I : Type u} [
 
 /-- The automorphism of the fibre of a base-changed cover prescribed by an element of the
 fundamental group of the stage, through the fibre projections. -/
-private def pullbackFiberAut {X Y : Scheme.{u}} (f : X ⟶ Y) (x : GeometricPoint X)
+private def pullbackFiberAut {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : GeometricPoint X)
     (σ : Aut (finiteEtaleFiberFunctor (x.map f))) (V : FiniteEtaleOver Y) :
     Aut ((finiteEtaleFiberFunctor x).obj ((finiteEtaleBaseChange f).obj V)) :=
   .of ((finiteEtaleFiberProjectionEquiv f x V).toIso ≪≫ σ.asIso.app V ≪≫
     (finiteEtaleFiberProjectionEquiv f x V).toIso.symm)
 
-private theorem pullbackFiberAut_projection {X Y : Scheme.{u}} (f : X ⟶ Y)
+private theorem pullbackFiberAut_projection {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (x : GeometricPoint X) (σ : Aut (finiteEtaleFiberFunctor (x.map f)))
     (V : FiniteEtaleOver Y) (p : finiteEtaleFiber x ((finiteEtaleBaseChange f).obj V)) :
     finiteEtaleFiberProjection f x V ((pullbackFiberAut f x σ V).asIso.hom p) =
       (σ.asIso.app V).hom (finiteEtaleFiberProjection f x V p) :=
   (finiteEtaleFiberProjectionEquiv f x V).apply_symm_apply _
 
-private theorem pullbackFiberAut_naturality {X Y : Scheme.{u}} (f : X ⟶ Y)
+private theorem pullbackFiberAut_naturality {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (x : GeometricPoint X) (σ : Aut (finiteEtaleFiberFunctor (x.map f)))
     {V W : FiniteEtaleOver Y} (g : V ⟶ W) :
     (finiteEtaleFiberFunctor x).map ((finiteEtaleBaseChange f).map g) ≫
@@ -639,7 +641,7 @@ private theorem pullbackFiberAut_naturality {X Y : Scheme.{u}} (f : X ⟶ Y)
     aut_naturality_apply (finiteEtaleFiberFunctor (x.map f)) σ g
       (finiteEtaleFiberProjection f x V p)]
 
-private theorem pullbackFiberAut_naturality_of_square {X A B : Scheme.{u}} [ConnectedSpace A]
+private theorem pullbackFiberAut_naturality_of_square {X A B : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace A]
     [ConnectedSpace B] (a : X ⟶ A) (b : X ⟶ B) (f : A ⟶ B) (hf : a ≫ f = b)
     (x : GeometricPoint X) (σ : EtaleFundamentalGroup A (x.map a))
     (τ : EtaleFundamentalGroup B (x.map b))
@@ -693,8 +695,8 @@ private theorem naturality_of_iso_square {C : Type*} [Category* C] {A B A' B' : 
     _ = α.hom ≫ (a ≫ f) := by rw [← h, ← Category.assoc, ← ha, Category.assoc]
 
 private theorem pullbackFiberAut_naturality_of_descent {I : Type u} [Category.{u} I]
-    [IsCofiltered I] (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+    [IsCofiltered I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
     [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, QuasiSeparatedSpace (D.obj i)]
     [∀ i : I, ConnectedSpace (D.obj i)] (x : GeometricPoint c.pt)
     (σ : ∀ i, EtaleFundamentalGroup (D.obj i) (x.map (c.π.app i)))
@@ -719,8 +721,8 @@ private theorem pullbackFiberAut_naturality_of_descent {I : Type u} [Category.{u
     (by simpa only [Functor.map_comp, Functor.mapIso_hom] using congrArg F.map h) hα hβ hg
 
 private theorem pullbackFiberAut_naturality_between_stages {I : Type u} [Category.{u} I]
-    [IsCofiltered I] (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+    [IsCofiltered I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
     [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, QuasiSeparatedSpace (D.obj i)]
     [∀ i : I, ConnectedSpace (D.obj i)] (x : GeometricPoint c.pt)
     (σ : ∀ i, EtaleFundamentalGroup (D.obj i) (x.map (c.π.app i)))
@@ -746,7 +748,7 @@ private theorem pullbackFiberAut_naturality_between_stages {I : Type u} [Categor
     (by simp [g]) hα hβ hg
 
 private theorem exists_etaleFundamentalGroup_of_compatible_stages_of_models {I : Type u}
-    [Category.{u} I] (D : I ⥤ Scheme.{u}) (c : Cone D)
+    [Category.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
     [∀ i : I, ConnectedSpace (D.obj i)] [ConnectedSpace c.pt] (x : GeometricPoint c.pt)
     (σ : ∀ i, EtaleFundamentalGroup (D.obj i) (x.map (c.π.app i)))
     (hmodel : ∀ V : FiniteEtaleOver c.pt, ∃ (i : I) (W : FiniteEtaleOver (D.obj i)),
@@ -781,7 +783,7 @@ private theorem exists_etaleFundamentalGroup_of_compatible_stages_of_models {I :
   exact H.symm.trans (pullbackFiberAut_projection (c.π.app i) x (σ i) V q)
 
 private theorem etaleFundamentalGroupToCompatibleFamily_surjective_of_models {I : Type u}
-    [Category.{u} I] (D : I ⥤ Scheme.{u}) (c : Cone D) [ConnectedSpace c.pt] (i₀ : I)
+    [Category.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) [ConnectedSpace c.pt] (i₀ : I)
     [hconn : ∀ j : Over i₀, ConnectedSpace (D.obj j.left)] (x : GeometricPoint c.pt)
     (hmodel : ∀ V : FiniteEtaleOver c.pt, ∃ (i : Over i₀) (W : FiniteEtaleOver (D.obj i.left)),
       Nonempty (V ≅ (finiteEtaleBaseChange (c.π.app i.left)).obj W))
@@ -812,7 +814,7 @@ private theorem etaleFundamentalGroupToCompatibleFamily_surjective_of_models {I 
 /-! ### The comparison is an isomorphism of topological groups -/
 
 private theorem etaleFundamentalGroup_homeomorph_of_bijective {I : Type u} [Category.{u} I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) [hX : ConnectedSpace c.pt] (i₀ : I)
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) [hX : ConnectedSpace c.pt] (i₀ : I)
     [hconn : ∀ j : Over i₀, ConnectedSpace (D.obj j.left)] (x : GeometricPoint c.pt)
     (hbij : Function.Bijective (etaleFundamentalGroupToCompatibleFamily D c i₀ x)) :
     ∃ hX' : ConnectedSpace c.pt,
@@ -865,8 +867,8 @@ topological groups onto it: every coordinate of the isomorphism is the homomorph
 the corresponding projection of the cone. -/
 @[stacks 0BTV "π₁(X, x̄) = lim π₁(Xᵢ, x̄) for a connected cofinal tail"]
 theorem etaleFundamentalGroup_homeomorph_compatibleFamilies {I : Type u} [Category.{u} I]
-    [IsCofiltered I] (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+    [IsCofiltered I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
     [∀ i : I, CompactSpace (D.obj i)]
     [∀ i : I, QuasiSeparatedSpace (D.obj i)]
     (i₀ : I) [hconn : ∀ j : Over i₀, ConnectedSpace (D.obj j.left)]
@@ -901,3 +903,4 @@ theorem etaleFundamentalGroup_homeomorph_compatibleFamilies {I : Type u} [Catego
 end AlgebraicGeometry
 
 end
+end Stacks

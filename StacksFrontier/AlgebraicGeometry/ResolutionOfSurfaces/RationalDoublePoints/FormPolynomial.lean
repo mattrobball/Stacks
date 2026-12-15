@@ -63,13 +63,15 @@ Section 54.12, whose three numbered items (Tags 0BGC, 0BGD, 0BGE) are registered
 * [Stacks Project, Tag 0BGC](https://stacks.math.columbia.edu/tag/0BGC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open IsLocalRing MvPolynomial
+open _root_.IsLocalRing _root_.MvPolynomial
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Monomials of degree two -/
 
@@ -401,3 +403,4 @@ end Local
 end AlgebraicGeometry
 
 end
+end Stacks

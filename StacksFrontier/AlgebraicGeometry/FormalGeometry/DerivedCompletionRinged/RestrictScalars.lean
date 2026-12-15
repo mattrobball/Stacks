@@ -165,33 +165,33 @@ variable {A A' : Type*} [CommSemiring A] [CommSemiring A']
 takes multiplication by `a'` on `L` to multiplication by `a` on `G L`, intertwines the two
 difference maps `1 - a' · shift` and `1 - a · shift` through the comparison of the countable
 products. -/
-theorem oneSubSmulShift_map_comp_piComparison (G : D' ⥤ D) [G.Additive]
+theorem _root_.Stacks.oneSubSmulShift_map_comp_piComparison (G : D' ⥤ D) [G.Additive]
     {L : D'} {a' : A'} {a : A} (hsmul : G.map (a' • 𝟙 L) = a • 𝟙 (G.obj L)) :
-    G.map (oneSubSmulShift L a') ≫ piComparison G (fun _ : ℕ ↦ L) =
-      piComparison G (fun _ : ℕ ↦ L) ≫ oneSubSmulShift (G.obj L) a := by
+    G.map (Stacks.oneSubSmulShift L a') ≫ piComparison G (fun _ : ℕ ↦ L) =
+      piComparison G (fun _ : ℕ ↦ L) ≫ Stacks.oneSubSmulShift (G.obj L) a := by
   have haux : ∀ n : ℕ, (a' • Pi.π (fun _ : ℕ ↦ L) n)
       = Pi.π (fun _ : ℕ ↦ L) n ≫ (a' • 𝟙 L) := by
     intro n
     rw [Linear.comp_smul, Category.comp_id]
   apply Limits.Pi.hom_ext
   intro n
-  rw [Category.assoc, piComparison_comp_π, ← Functor.map_comp, oneSubSmulShift_π,
+  rw [Category.assoc, piComparison_comp_π, ← Functor.map_comp, Stacks.oneSubSmulShift_π,
     Functor.map_sub, haux, Functor.map_comp, hsmul, Linear.comp_smul, Category.comp_id,
-    Category.assoc, oneSubSmulShift_π, Preadditive.comp_sub, piComparison_comp_π,
+    Category.assoc, Stacks.oneSubSmulShift_π, Preadditive.comp_sub, piComparison_comp_π,
     Linear.comp_smul, piComparison_comp_π]
 
 /-- `T(L, a') = 0` implies `T(G L, a) = 0` for an additive functor `G` which preserves countable
 products and takes multiplication by `a'` to multiplication by `a`. -/
-theorem isDerivedCompleteAt_map_of_smul_id (G : D' ⥤ D) [G.Additive]
+theorem _root_.Stacks.isDerivedCompleteAt_map_of_smul_id (G : D' ⥤ D) [G.Additive]
     [PreservesLimitsOfShape (Discrete ℕ) G] {L : D'} {a' : A'} {a : A}
-    (hsmul : G.map (a' • 𝟙 L) = a • 𝟙 (G.obj L)) (h : IsDerivedCompleteAt L a') :
-    IsDerivedCompleteAt (G.obj L) a := by
-  rw [isDerivedCompleteAt_iff_isIso] at h ⊢
+    (hsmul : G.map (a' • 𝟙 L) = a • 𝟙 (G.obj L)) (h : Stacks.IsDerivedCompleteAt L a') :
+    Stacks.IsDerivedCompleteAt (G.obj L) a := by
+  rw [Stacks.isDerivedCompleteAt_iff_isIso] at h ⊢
   have hc : IsIso (piComparison G (fun _ : ℕ ↦ L)) := inferInstance
-  have h1 : IsIso (G.map (oneSubSmulShift L a') ≫ piComparison G (fun _ : ℕ ↦ L)) := by
-    have := G.map_isIso (oneSubSmulShift L a')
+  have h1 : IsIso (G.map (Stacks.oneSubSmulShift L a') ≫ piComparison G (fun _ : ℕ ↦ L)) := by
+    have := G.map_isIso (Stacks.oneSubSmulShift L a')
     infer_instance
-  rw [oneSubSmulShift_map_comp_piComparison G hsmul] at h1
+  rw [Stacks.oneSubSmulShift_map_comp_piComparison G hsmul] at h1
   exact IsIso.of_isIso_comp_left (piComparison G (fun _ : ℕ ↦ L)) _
 
 end Transfer
@@ -203,15 +203,15 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 /-- The sheaf of ideals `ℐ𝒪'` of `𝒪'`: the smallest sheaf of ideals of `𝒪'` containing the image
 of a sheaf of ideals `ℐ` of `𝒪` under a homomorphism of sheaves of rings `𝒪 ⟶ 𝒪'`. -/
-def extendIdeal (I : SheafOfModules.Submodule (SheafOfModules.unit R)) :
+def _root_.Stacks.AlgebraicGeometry.RingedSite.extendIdeal (I : SheafOfModules.Submodule (SheafOfModules.unit R)) :
     SheafOfModules.Submodule (SheafOfModules.unit R') :=
   sInf {I' | ∀ (U : Cᵒᵖ) (f : R.obj.obj U), f ∈ I.toSubmodule.obj U →
     α.hom.app U f ∈ I'.toSubmodule.obj U}
 
 /-- The image of a local section of `ℐ` is a local section of `ℐ𝒪'`. -/
-theorem mem_extendIdeal_of_mem (I : SheafOfModules.Submodule (SheafOfModules.unit R))
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.mem_extendIdeal_of_mem (I : SheafOfModules.Submodule (SheafOfModules.unit R))
     (U : Cᵒᵖ) (f : R.obj.obj U) (hf : f ∈ I.toSubmodule.obj U) :
-    α.hom.app U f ∈ (extendIdeal α I).toSubmodule.obj U := by
+    α.hom.app U f ∈ (Stacks.AlgebraicGeometry.RingedSite.extendIdeal α I).toSubmodule.obj U := by
   have key : ∀ (S : Set (SheafOfModules.Submodule (SheafOfModules.unit R')))
       (x : (SheafOfModules.unit R').val.obj U),
       (∀ N ∈ S, x ∈ N.toSubmodule.obj U) → x ∈ (sInf S).toSubmodule.obj U := by
@@ -223,17 +223,17 @@ theorem mem_extendIdeal_of_mem (I : SheafOfModules.Submodule (SheafOfModules.uni
   exact key _ _ fun _ hN ↦ hN U f hf
 
 /-- `ℐ𝒪'` is contained in every sheaf of ideals of `𝒪'` containing the image of `ℐ`. -/
-theorem extendIdeal_le (I : SheafOfModules.Submodule (SheafOfModules.unit R))
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.extendIdeal_le (I : SheafOfModules.Submodule (SheafOfModules.unit R))
     (I' : SheafOfModules.Submodule (SheafOfModules.unit R'))
     (h : ∀ (U : Cᵒᵖ) (f : R.obj.obj U), f ∈ I.toSubmodule.obj U →
       α.hom.app U f ∈ I'.toSubmodule.obj U) :
-    extendIdeal α I ≤ I' :=
+    Stacks.AlgebraicGeometry.RingedSite.extendIdeal α I ≤ I' :=
   sInf_le h
 
 /-- Restriction of scalars along `𝒪 ⟶ 𝒪'` commutes with restriction to the slice site over an
 object, the two composites being equal functors: both send a sheaf of `𝒪'`-modules to its
 sections over the slice site, read as a sheaf of modules over the restriction of `𝒪`. -/
-theorem restrictScalars_comp_overFunctor (U : C) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.restrictScalars_comp_overFunctor (U : C) :
     SheafOfModules.restrictScalars.{w} α ⋙ SheafOfModules.overFunctor.{w} R U =
       SheafOfModules.overFunctor.{w} R' U ⋙
         SheafOfModules.restrictScalars.{w} ((J.overPullback RingCat.{r} U).map α) :=
@@ -248,7 +248,7 @@ variable [∀ U, IsMulCommutative (R.obj.obj U)] [∀ U, IsMulCommutative (R'.ob
 /-- Restriction of scalars along `𝒪 ⟶ 𝒪'` takes multiplication by a compatible family of local
 sections of `𝒪'` to multiplication by any compatible family of local sections of `𝒪` mapping to
 it. -/
-theorem restrictScalars_map_globalSectionToEnd
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.restrictScalars_map_globalSectionToEnd
     (g : (R.obj ⋙ forget RingCat).sections) (g' : (R'.obj ⋙ forget RingCat).sections)
     (hg : ∀ U, α.hom.app U (g.val U) = g'.val U) (M : SheafOfModules.{w} R') :
     (SheafOfModules.restrictScalars.{w} α).map
@@ -261,14 +261,14 @@ theorem restrictScalars_map_globalSectionToEnd
 /-- Restriction of scalars along `𝒪 ⟶ 𝒪'` takes multiplication by the image in `𝒪'` of a section
 `f` of `𝒪` over a terminal object to multiplication by `f`: it does not matter whether `f` is
 read as a section of `𝒪` or as a section of `𝒪'`. -/
-theorem restrictScalars_map_terminalSectionToEnd
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.restrictScalars_map_terminalSectionToEnd
     (T : C) (hT : IsTerminal T) (f : R.obj.obj (op T)) (M : SheafOfModules.{w} R') :
     (SheafOfModules.restrictScalars.{w} α).map
         ((Stacks.SheafOfModules.terminalSectionToEnd R' T hT
           (α.hom.app (op T) f)).asHom.app M) =
       (Stacks.SheafOfModules.terminalSectionToEnd R T hT f).asHom.app
         ((SheafOfModules.restrictScalars.{w} α).obj M) := by
-  refine restrictScalars_map_globalSectionToEnd α _ _ (fun U ↦ ?_) M
+  refine Stacks.AlgebraicGeometry.RingedSite.restrictScalars_map_globalSectionToEnd α _ _ (fun U ↦ ?_) M
   change α.hom.app U (R.obj.map (hT.from U.unop).op f)
     = R'.obj.map (hT.from U.unop).op (α.hom.app (op T) f)
   rw [← RingCat.comp_apply, ← RingCat.comp_apply, α.hom.naturality]
@@ -291,8 +291,8 @@ variable {C : Type u} [SmallCategory C] (J : GrothendieckTopology C)
 /-- The identity functor of a site is a morphism of sites from that site to itself: it is
 continuous, and the functor it induces on sheaves of sets, being a left adjoint of the identity
 functor, is isomorphic to it and so exact. -/
-theorem isMorphismOfSites_id : (𝟭 C).IsMorphismOfSites J J := by
-  rw [Functor.isMorphismOfSites_iff_preservesFiniteLimits]
+theorem isMorphismOfSites_id : (CategoryTheory.Functor.IsMorphismOfSites (𝟭 C) J J) := by
+  rw [CategoryTheory.Functor.isMorphismOfSites_iff_preservesFiniteLimits]
   exact preservesFiniteLimits_of_natIso
     (((𝟭 C).sheafAdjunctionContinuous (Type u) J J).leftAdjointUniq
       (Adjunction.id (C := Sheaf J (Type u)))).symm
@@ -371,7 +371,7 @@ variable {C : Type u} [SmallCategory C] {J : GrothendieckTopology C}
   [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   {O O' : Sheaf J CommRingCat.{u}}
 
-open RingedToposSiteHom (coefficientChange)
+open _root_.Stacks.AlgebraicGeometry.RingedToposSiteHom (coefficientChange)
 
 omit [HasSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- The pushforward of sheaves of modules along `coefficientChange J α` is restriction of
@@ -397,11 +397,11 @@ theorem preservesProducts_mapDerivedCategory (α : O ⟶ O') :
     PreservesLimitsOfShape (Discrete ℕ)
       (_root_.SheafOfModules.restrictScalars.{u}
         ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).map α)).mapDerivedCategory := by
-  have hmos : (coefficientChange J α).u.IsMorphismOfSites
-      (Cohomology.ringedTopos J O).J (Cohomology.ringedTopos J O').J :=
+  have hmos : (CategoryTheory.Functor.IsMorphismOfSites (coefficientChange J α).u
+      (Cohomology.ringedTopos J O).J (Cohomology.ringedTopos J O').J) :=
     isMorphismOfSites_id J
   have hadd : (coefficientChange J α).pushforwardTopos.Additive :=
-    RingedToposSiteHom.pushforwardTopos_additive _
+    AlgebraicGeometry.RingedToposSiteHom.pushforwardTopos_additive _
   have hlim : PreservesFiniteLimits (coefficientChange J α).pushforwardTopos :=
     inferInstanceAs (PreservesFiniteLimits
       (_root_.SheafOfModules.restrictScalars.{u} (coefficientChange J α).fSharpRing))
@@ -420,7 +420,7 @@ theorem preservesProducts_mapDerivedCategory (α : O ⟶ O') :
       (Cohomology.DerivedPullbackPushforwardAdjunction.derivedPushforward
         (coefficientChange J α)) :=
     (adj.rightAdjoint_preservesLimits).preservesLimitsOfShape
-  have hrd := Functor.isRightDerivedFunctor_mapDerivedCategory_of_exact
+  have hrd := CategoryTheory.Functor.isRightDerivedFunctor_mapDerivedCategory_of_exact
     (coefficientChange J α).pushforwardTopos
   have e : Cohomology.DerivedPullbackPushforwardAdjunction.derivedPushforward
         (coefficientChange J α) ≅
@@ -437,7 +437,7 @@ theorem preservesProducts_mapDerivedCategory (α : O ⟶ O') :
 
 /-- A sheaf of commutative rings on a site, read as a ringed site on that site. -/
 abbrev ringedSite (J : GrothendieckTopology C) (O : Sheaf J CommRingCat.{u}) :
-    RingedSite.{u, u, u} where
+    AlgebraicGeometry.RingedSite.{u, u, u} where
   C := C
   J := J
   O := O
@@ -465,9 +465,9 @@ theorem isDerivedComplete_restrictScalars_of_extendIdeal (α : O ⟶ O')
       (_root_.SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite J O).O))))
     (E : DerivedCategory
       (_root_.SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite J O').O))))
-    (h : RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O')
-      (RingedSite.extendIdeal (ringSheafHom (O := O) (O' := O') α) I) E) :
-    RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O) I
+    (h : AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O')
+      (AlgebraicGeometry.RingedSite.extendIdeal (ringSheafHom (O := O) (O' := O') α) I) E) :
+    AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O) I
       ((_root_.SheafOfModules.restrictScalars.{u}
         (ringSheafHom (O := O) (O' := O') α)).mapDerivedCategory.obj E) := by
   intro U f hf
@@ -492,11 +492,11 @@ theorem isDerivedComplete_restrictScalars_of_extendIdeal (α : O ⟶ O')
         ((Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite J O).O)) U) :=
     SheafOfModules.LocalCokernel.overFunctor_preservesFiniteColimits U
   have hProd : HasProductsOfShape ℕ (DerivedCategory A) :=
-    RingedSite.hasProductsOfShape_nat_derivedCategory_over.{u, u, u} (ringedSite J O) U
+    AlgebraicGeometry.RingedSite.hasProductsOfShape_nat_derivedCategory_over.{u, u, u} (ringedSite J O) U
   refine ⟨inferInstance, hLim, hColim, hProd, ?_⟩
   obtain ⟨hAdd', hLim', hColim', hProd', hc⟩ :=
     h U ((ringSheafHom (O := O) (O' := O') α).hom.app (op U) f)
-      (RingedSite.mem_extendIdeal_of_mem (ringSheafHom (O := O) (O' := O') α) I (op U) f hf)
+      (AlgebraicGeometry.RingedSite.mem_extendIdeal_of_mem (ringSheafHom (O := O) (O' := O') α) I (op U) f hf)
   let φ := (J.overPullback RingCat.{u} U).map (ringSheafHom (O := O) (O' := O') α)
   let AU := _root_.SheafOfModules.restrictScalars.{u} φ
   have hpres : PreservesLimitsOfShape (Discrete ℕ) AU.mapDerivedCategory :=
@@ -513,7 +513,7 @@ theorem isDerivedComplete_restrictScalars_of_extendIdeal (α : O ⟶ O')
           (SheafOfModules.terminalSectionToEnd R (Over.mk (𝟙 U)) Over.mkIdTerminal
             f).asHom.app (AU.obj (Z.X n)) ≫ 𝟙 (AU.obj (Z.X n))
       refine (congrArg (fun g => AU.map g) (Category.comp_id _)).trans ?_
-      exact (RingedSite.restrictScalars_map_terminalSectionToEnd φ
+      exact (AlgebraicGeometry.RingedSite.restrictScalars_map_terminalSectionToEnd φ
         (Over.mk (𝟙 U)) Over.mkIdTerminal f (Z.X n)).trans (Category.comp_id _).symm)
   refine (AlgebraicGeometry.RingedSite.isDerivedCompleteAt_iff_of_iso
     (((mapDerivedCategoryCompIso

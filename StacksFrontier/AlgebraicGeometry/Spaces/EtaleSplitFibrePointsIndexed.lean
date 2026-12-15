@@ -72,9 +72,10 @@ asserts is stated nowhere yet.
 * [Stacks Project, Tag 082H](https://stacks.math.columbia.edu/tag/082H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -117,30 +118,30 @@ theorem exists_etale_neighbourhood_fibrePoints_eq
     (hqc : IsQuasiCompact B S hS f ∨ IsDecentSpace B S hS Y) :
     ∃ (Y₀ : BigFppfOver B S hS) (g : yoneda.obj Y₀ ⟶ Y)
       (u : points B S hS (yoneda.obj Y₀)) (p : ℕ)
-      (w : Fin p → points B S hS (pullback g f)),
+      (w : Fin p → points B S hS (Limits.pullback g f)),
       IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀) ∧
       IsEtale B S hS g ∧
       pointsMap B S hS (yoneda.obj Y₀) g u = y ∧
-      (∀ j, pointsMap B S hS (pullback g f) (pullback.fst g f) (w j) = u) ∧
+      (∀ j, pointsMap B S hS (Limits.pullback g f) (pullback.fst g f) (w j) = u) ∧
       (∀ j, IsQuasiFiniteAt B S hS (pullback.fst g f) (w j)) ∧
-      (∀ j, ∃ i, pointsMap B S hS (pullback g f) (pullback.snd g f) (w j) = x i) ∧
-      (∀ q : points B S hS (pullback g f),
-        pointsMap B S hS (pullback g f) (pullback.fst g f) q = u →
-          (∃ i, pointsMap B S hS (pullback g f) (pullback.snd g f) q = x i) →
+      (∀ j, ∃ i, pointsMap B S hS (Limits.pullback g f) (pullback.snd g f) (w j) = x i) ∧
+      (∀ q : points B S hS (Limits.pullback g f),
+        pointsMap B S hS (Limits.pullback g f) (pullback.fst g f) q = u →
+          (∃ i, pointsMap B S hS (Limits.pullback g f) (pullback.snd g f) q = x i) →
             q ∈ Set.range w) := by
   classical
   obtain ⟨Y₀, g, u, hY₀, hgE, hgu, hfin⟩ :=
     exists_affine_etale_neighbourhood_finite_fibrePoints B S hS hX hY f y x hx hft hqf hqc
-  set T : Set (points B S hS (pullback g f)) :=
-    {q | pointsMap B S hS (pullback g f) (pullback.fst g f) q = u ∧
-      ∃ i, pointsMap B S hS (pullback g f) (pullback.snd g f) q = x i} with hT
+  set T : Set (points B S hS (Limits.pullback g f)) :=
+    {q | pointsMap B S hS (Limits.pullback g f) (pullback.fst g f) q = u ∧
+      ∃ i, pointsMap B S hS (Limits.pullback g f) (pullback.snd g f) q = x i} with hT
   have hTfin : T.Finite := hfin
-  set w : Fin hTfin.toFinset.card → points B S hS (pullback g f) :=
+  set w : Fin hTfin.toFinset.card → points B S hS (Limits.pullback g f) :=
     fun j => ((hTfin.toFinset.equivFin.symm j : { a // a ∈ hTfin.toFinset }) :
-      points B S hS (pullback g f)) with hw
+      points B S hS (Limits.pullback g f)) with hw
   have hrange : Set.range w = T := by
     have h1 : Set.range w = Set.range (Subtype.val :
-        { a // a ∈ hTfin.toFinset } → points B S hS (pullback g f)) :=
+        { a // a ∈ hTfin.toFinset } → points B S hS (Limits.pullback g f)) :=
       hTfin.toFinset.equivFin.symm.surjective.range_comp _
     rw [h1, Subtype.range_coe_subtype]
     ext a
@@ -177,18 +178,18 @@ theorem exists_etale_neighbourhood_fibrePoints_eq_surjective
     (hqc : IsQuasiCompact B S hS f ∨ IsDecentSpace B S hS Y) :
     ∃ (Y₀ : BigFppfOver B S hS) (g : yoneda.obj Y₀ ⟶ Y)
       (u : points B S hS (yoneda.obj Y₀)) (p : ℕ)
-      (w : Fin p → points B S hS (pullback g f)),
+      (w : Fin p → points B S hS (Limits.pullback g f)),
       IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀) ∧
       IsEtale B S hS g ∧
       pointsMap B S hS (yoneda.obj Y₀) g u = y ∧
-      (∀ j, pointsMap B S hS (pullback g f) (pullback.fst g f) (w j) = u) ∧
+      (∀ j, pointsMap B S hS (Limits.pullback g f) (pullback.fst g f) (w j) = u) ∧
       (∀ j, IsQuasiFiniteAt B S hS (pullback.fst g f) (w j)) ∧
-      (∀ j, ∃ i, pointsMap B S hS (pullback g f) (pullback.snd g f) (w j) = x i) ∧
-      (∀ q : points B S hS (pullback g f),
-        pointsMap B S hS (pullback g f) (pullback.fst g f) q = u →
-          (∃ i, pointsMap B S hS (pullback g f) (pullback.snd g f) q = x i) →
+      (∀ j, ∃ i, pointsMap B S hS (Limits.pullback g f) (pullback.snd g f) (w j) = x i) ∧
+      (∀ q : points B S hS (Limits.pullback g f),
+        pointsMap B S hS (Limits.pullback g f) (pullback.fst g f) q = u →
+          (∃ i, pointsMap B S hS (Limits.pullback g f) (pullback.snd g f) q = x i) →
             q ∈ Set.range w) ∧
-      (∀ i, ∃ j, pointsMap B S hS (pullback g f) (pullback.snd g f) (w j) = x i) := by
+      (∀ i, ∃ j, pointsMap B S hS (Limits.pullback g f) (pullback.snd g f) (w j) = x i) := by
   obtain ⟨Y₀, g, u, p, w, hY₀, hgE, hgu, hwu, hwqf, hwx, hwall⟩ :=
     exists_etale_neighbourhood_fibrePoints_eq B S hS hX hY f y x hx hft hqf hqc
   refine ⟨Y₀, g, u, p, w, hY₀, hgE, hgu, hwu, hwqf, hwx, hwall, ?_⟩
@@ -201,3 +202,4 @@ theorem exists_etale_neighbourhood_fibrePoints_eq_surjective
 end AlgebraicGeometry.Space
 
 end
+end Stacks

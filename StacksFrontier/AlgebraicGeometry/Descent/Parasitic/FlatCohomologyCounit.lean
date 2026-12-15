@@ -140,9 +140,10 @@ proof needs beyond the comparison step, this file supplies the first:
 * [Stacks Project, Tag 0GN7](https://stacks.math.columbia.edu/tag/0GN7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
@@ -215,7 +216,7 @@ public theorem bijective_zariskiComparisonMap_val_app_opensObj
       ((restrictModule B S hS).obj G)) (V : S.Opens) :
     Function.Bijective ((zariskiComparisonMap B S hS G).val.app
       (op ((opensToBig B S hS).obj V))) :=
-  SheafOfModules.bijective_val_app_of_isIso
+  Root.SheafOfModules.bijective_val_app_of_isIso
     ((restrictModule B S hS).map (zariskiComparisonMap B S hS G))
     (isIso_restrictModule_map_zariskiComparisonMap B S hS G h) (op V)
 
@@ -358,3 +359,4 @@ end Cohomology
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

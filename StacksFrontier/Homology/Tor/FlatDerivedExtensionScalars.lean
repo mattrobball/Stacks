@@ -63,13 +63,15 @@ invertible.
 * [Stacks Project, Tag 06Y5](https://stacks.math.columbia.edu/tag/06Y5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 variable {R S : Type u} [CommRing R] [CommRing S]
   [HasDerivedCategory.{w} (ModuleCat.{u} R)] [HasDerivedCategory.{w} (ModuleCat.{u} S)]
@@ -158,3 +160,4 @@ def flatDerivedExtensionScalarsIso (f : R →+* S) (hf : f.Flat) :
 end RingTheory.TorIndependence
 
 end
+end Stacks

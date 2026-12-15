@@ -45,15 +45,17 @@ strictly more general.
 * [Stacks Project, Tag 0H2X](https://stacks.math.columbia.edu/tag/0H2X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing Opposite
+open _root_.CategoryTheory _root_.IsLocalRing Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
   {hY : IsAlgebraicSpace B S hS Y} (g : X ⟶ Y)
   {x : points B S hS X} {y : points B S hS Y}
@@ -170,3 +172,4 @@ theorem chartStalkToEtaleLocalRing_square {xbar : GeometricPoint B S hS X}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

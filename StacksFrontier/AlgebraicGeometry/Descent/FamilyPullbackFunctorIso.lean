@@ -45,14 +45,16 @@ so that comparison has a unique preimage, and it is the isomorphism asked for.
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.MorphismOfSchemeFamilies
+open scoped _root_.AlgebraicGeometry
 
-variable {S S' : Scheme.{u}} (𝒰 : PreZeroHypercover.{u} S') (𝒱 : PreZeroHypercover.{u} S)
-  (h : S' ⟶ S) (φ ψ : 𝒰.HomOver 𝒱 h)
+variable {S S' : AlgebraicGeometry.Scheme.{u}} (𝒰 : PreZeroHypercover.{u} S') (𝒱 : PreZeroHypercover.{u} S)
+  (h : S' ⟶ S) (φ ψ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰 𝒱 h))
 
 /-- The two pullback functors for the families become isomorphic after composing with the
 equivalence of the source family with its coproduct morphism: the two induced morphisms of
@@ -96,3 +98,4 @@ lemma isoWhiskerRight_pullbackFunctorIso :
     (pullbackFunctorCompIso 𝒰 𝒱 h φ ψ).hom)
 
 end AlgebraicGeometry.MorphismOfSchemeFamilies
+end Stacks

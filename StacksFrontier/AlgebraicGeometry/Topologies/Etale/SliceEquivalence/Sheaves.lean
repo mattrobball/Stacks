@@ -76,9 +76,10 @@ which the source performs silently.
 * [Stacks Project, Tag 093Q](https://stacks.math.columbia.edu/tag/093Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v₁ v₂ u₁ u₂ t w u
 
@@ -131,8 +132,9 @@ end Equivalence
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
   (V : SmallEtale B X hX)
 
 /-- The inverse of the slice equivalence exhibits the localization of the small étale site of `X`
@@ -198,7 +200,7 @@ determined by the small étale site of the conclusion. -/
 public theorem hasWeakSheafify_smallEtale_of_over
     [HasWeakSheafify ((SmallEtale.topology B X hX).over V) A] :
     HasWeakSheafify (SmallEtale.topology B V.obj.left.obj V.obj.left.property) A :=
-  hasWeakSheafify_of_equivalence (SmallEtale.topology B V.obj.left.obj V.obj.left.property)
+  CategoryTheory.hasWeakSheafify_of_equivalence (SmallEtale.topology B V.obj.left.obj V.obj.left.property)
     ((SmallEtale.topology B X hX).over V) (smallEtaleEquivalenceOver B X hX V) A
 
 /-- Restriction to the localized site at `V`, read through the slice equivalence, is restriction
@@ -233,8 +235,8 @@ public def smallEtaleSheafPullbackIsoPostcompose :
         (SmallEtale.topology B V.obj.left.obj V.obj.left.property)
         (SmallEtale.topology B X hX) :=
   ((smallEtaleBaseChange B V.obj.hom).sheafAdjunctionContinuous A _ _).leftAdjointUniq
-    ((smallEtalePostcomposeBaseChangeAdjunction_structureMorphism
-      B X hX V).sheafPushforwardAdjunction A)
+    ((CategoryTheory.Adjunction.sheafPushforwardAdjunction (adj := (smallEtalePostcomposeBaseChangeAdjunction_structureMorphism
+      B X hX V)) A))
 
 /-- **The two trivialization conditions agree.** A sheaf on the small étale site of `X` restricts
 to the constant sheaf on `E` over the localized site at `V` exactly when its inverse image along
@@ -261,7 +263,7 @@ public theorem nonempty_constantSheafIso_over_iff
   set cg := e.sheafCongr J K A with hcg
   -- the constant sheaf on `E` corresponds to the constant sheaf on `E`
   have hconst : cg.inverse.obj ((constantSheaf K A).obj E) ≅ (constantSheaf J A).obj E :=
-    (constantSheafSheafCongrInverseIso J K e A (SmallEtale.finalIsTerminal B V.obj.left.obj
+    (CategoryTheory.constantSheafSheafCongrInverseIso J K e A (SmallEtale.finalIsTerminal B V.obj.left.obj
       V.obj.left.property) Over.mkIdTerminal (smallEtaleEquivalenceOverFinalIso B X hX V)).app E
   -- the restriction to the localized site corresponds to the inverse image
   have hrestr : cg.inverse.obj ((SmallEtale.topology B X hX).overPullback A V |>.obj F) ≅
@@ -273,3 +275,4 @@ public theorem nonempty_constantSheafIso_over_iff
 end AlgebraicGeometry
 
 end
+end Stacks

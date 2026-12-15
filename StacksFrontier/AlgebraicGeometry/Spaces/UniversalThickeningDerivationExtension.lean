@@ -59,15 +59,17 @@ thickening of algebraic spaces it is proved in
 * [Stacks Project, Tag 04EF](https://stacks.math.columbia.edu/tag/04EF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Z' : AlgebraicSpaces B S hS} (h' : Z' ⟶ X) (G : Modules.{u, u} B S hS Z'.obj Z'.property)
 
 /-- The ring of regular functions of an étale chart, as a commutative ring. -/
@@ -78,7 +80,7 @@ noncomputable abbrev chartFunctionRing {F : AlgebraicSpaces B S hS} (U : SmallEt
 /-- The pullback of regular functions along the vertical morphism of a square of charts. -/
 noncomputable abbrev chartDiagramFunctionMap (d : ChartDiagram B S hS Z'.obj X.obj h'.hom) :
     chartFunctionRing B S hS d.V →+* chartFunctionRing B S hS d.U :=
-  (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op).hom
+  (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op).hom
 
 section PointwiseCover
 
@@ -139,8 +141,8 @@ theorem exists_affine_dominating_chartDiagram (d₁ d₂ : ChartDiagram B S hS Z
     ∃ (T₃ : SmallEtale B S hS Z'.obj) (a : T₃ ⟶ T) (V₃ : SmallEtale B S hS X.obj)
       (g₃ : (SmallEtale.toOver B S hS Z'.obj).obj T₃ ⟶ (SmallEtale.toOver B S hS X.obj).obj V₃)
       (_ : T₃.obj.hom ≫ h'.hom = yoneda.map g₃ ≫ V₃.obj.hom) (m₁ : V₃ ⟶ d₁.V) (m₂ : V₃ ⟶ d₂.V),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T₃.obj.left) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V₃.obj.left) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₃.obj.left) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₃.obj.left) ∧
       (SmallEtale.toOver B S hS Z'.obj).map (a ≫ k₁) ≫ d₁.g =
         g₃ ≫ (SmallEtale.toOver B S hS X.obj).map m₁ ∧
       (SmallEtale.toOver B S hS Z'.obj).map (a ≫ k₂) ≫ d₂.g =
@@ -164,7 +166,7 @@ theorem exists_affine_dominating_chartDiagram (d₁ d₂ : ChartDiagram B S hS Z
   · rw [Functor.map_comp, Functor.map_comp, Category.assoc, Category.assoc, hq,
       ← Category.assoc ((SmallEtale.toOver B S hS Z'.obj).map π), ← hcomm, Functor.map_comp]
     simp only [Category.assoc]
-  · rw [Functor.map_comp, Functor.map_comp, Scheme.Hom.comp_apply, hz₃, hw'1]
+  · rw [Functor.map_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hz₃, hw'1]
 
 /-- Sections of `G` over the chart of a square, agreeing on every affine chart dominating two
 squares, are equal. -/
@@ -173,8 +175,8 @@ private theorem section_ext_of_dominating (d₁ d₂ : ChartDiagram B S hS Z'.ob
     (h : ∀ (T₃ : SmallEtale B S hS Z'.obj) (a : T₃ ⟶ d₂.U) (V₃ : SmallEtale B S hS X.obj)
       (g₃ : (SmallEtale.toOver B S hS Z'.obj).obj T₃ ⟶ (SmallEtale.toOver B S hS X.obj).obj V₃)
       (_ : T₃.obj.hom ≫ h'.hom = yoneda.map g₃ ≫ V₃.obj.hom) (m₁ : V₃ ⟶ d₁.V) (m₂ : V₃ ⟶ d₂.V),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T₃.obj.left) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V₃.obj.left) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₃.obj.left) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₃.obj.left) →
       (SmallEtale.toOver B S hS Z'.obj).map (a ≫ i) ≫ d₁.g =
         g₃ ≫ (SmallEtale.toOver B S hS X.obj).map m₁ →
       (SmallEtale.toOver B S hS Z'.obj).map a ≫ d₂.g =
@@ -185,8 +187,8 @@ private theorem section_ext_of_dominating (d₁ d₂ : ChartDiagram B S hS Z'.ob
     (fun T₃ a => ∃ (V₃ : SmallEtale B S hS X.obj)
       (g₃ : (SmallEtale.toOver B S hS Z'.obj).obj T₃ ⟶ (SmallEtale.toOver B S hS X.obj).obj V₃)
       (_ : T₃.obj.hom ≫ h'.hom = yoneda.map g₃ ≫ V₃.obj.hom) (m₁ : V₃ ⟶ d₁.V) (m₂ : V₃ ⟶ d₂.V),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T₃.obj.left) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V₃.obj.left) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₃.obj.left) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₃.obj.left) ∧
       (SmallEtale.toOver B S hS Z'.obj).map (a ≫ i) ≫ d₁.g =
         g₃ ≫ (SmallEtale.toOver B S hS X.obj).map m₁ ∧
       (SmallEtale.toOver B S hS Z'.obj).map a ≫ d₂.g =
@@ -241,7 +243,7 @@ theorem chartDiagramFunctionMap_comp_chartFunctionRestrict (d d' : ChartDiagram 
       d'.g ≫ (SmallEtale.toOver B S hS X.obj).map m) (a : chartFunctionRing B S hS d.V) :
     chartFunctionRestrict B S hS i (chartDiagramFunctionMap B S hS h' d a) =
       chartDiagramFunctionMap B S hS h' d' (chartFunctionRestrict B S hS m a) := by
-  have hc := congrArg (fun k => (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom a) h
+  have hc := congrArg (fun k => (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom a) h
   simp only [Functor.map_comp, op_comp, CommRingCat.hom_comp] at hc
   exact hc
 
@@ -298,13 +300,13 @@ noncomputable def HasAffineChartDiagram.chartDiagram {W : SmallEtale B S hS Z'.o
 affine. -/
 theorem HasAffineChartDiagram.isAffine_V {W : SmallEtale B S hS Z'.obj}
     (hW : HasAffineChartDiagram B S hS h' W) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (hW.chartDiagram B S hS h').V.obj.left) :=
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (hW.chartDiagram B S hS h').V.obj.left) :=
   hW.2.choose_spec.choose_spec.2
 
 /-- A chart of `Z'` which carries an affine square has an affine chart diagram. -/
 theorem ChartDiagram.hasAffineChartDiagram (d : ChartDiagram B S hS Z'.obj X.obj h'.hom)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left)) :
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left)) :
     HasAffineChartDiagram B S hS h' d.U :=
   ⟨hU, d.V, d.g, d.comm.symm, hV⟩
 
@@ -314,10 +316,10 @@ variable (Zcl : ClosedSubspaces B S hS Z'.obj)
   (hG : ∀ (U : SmallEtale B S hS Z'.obj) (x : chartFunctionRing B S hS U),
     x ∈ definingIdealAt B S hS Z' Zcl (op U) → ∀ m : G.val.obj (op U), x • m = 0)
   (hKL : ∀ d : ChartDiagram B S hS Z'.obj X.obj h'.hom,
-    IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left) →
-    IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left) →
-    (chartDiagramFunctionMap B S hS h' d).IsUniversalFirstOrderThickening
-      (definingIdealAt B S hS Z' Zcl (op d.U)))
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left) →
+    (RingHom.IsUniversalFirstOrderThickening (chartDiagramFunctionMap B S hS h' d)
+      (definingIdealAt B S hS Z' Zcl (op d.U))))
   {R : (SmallEtale B S hS X.obj)ᵒᵖ ⥤ CommRingCat.{u}}
   {ψ : R ⟶ (smallEtaleRingedSite B S hS X.obj X.property).O.obj}
   (D : PresheafOfModulesOfCommRing.Derivation' ((modulePushforward B S hS h').obj G).val ψ)
@@ -327,8 +329,8 @@ include hG hKL in
 uniquely along the universal first-order thickening of rings `Γ(V) → Γ(U)` to a Leibniz map out
 of `Γ(U)`. -/
 theorem existsUnique_chartDiagramExtension (d : ChartDiagram B S hS Z'.obj X.obj h'.hom)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left)) :
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left)) :
     ∃! E : chartFunctionRing B S hS d.U →+ G.val.obj (op d.U), (∀ x y, E (x * y) = x • E y + y • E
         x) ∧
       ∀ a, E (chartDiagramFunctionMap B S hS h' d a) = chartDiagramProjectedDerivation B S hS h' G
@@ -340,15 +342,15 @@ theorem existsUnique_chartDiagramExtension (d : ChartDiagram B S hS Z'.obj X.obj
 an affine square of charts**: the unique derivation of the regular functions on the chart of
 `Z'` with values in `G` restricting, along the square, to the projection of `D`. -/
 noncomputable def thickeningChartExtension (d : ChartDiagram B S hS Z'.obj X.obj h'.hom)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left)) :
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left)) :
     chartFunctionRing B S hS d.U →+ G.val.obj (op d.U) :=
   (existsUnique_chartDiagramExtension B S hS h' G Zcl hG hKL D d hU hV).exists.choose
 
 /-- The chartwise extension satisfies the Leibniz rule. -/
 theorem thickeningChartExtension_mul (d : ChartDiagram B S hS Z'.obj X.obj h'.hom)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left))
     (x y : chartFunctionRing B S hS d.U) :
     thickeningChartExtension B S hS h' G Zcl hG hKL D d hU hV (x * y) =
       x • thickeningChartExtension B S hS h' G Zcl hG hKL D d hU hV y +
@@ -358,8 +360,8 @@ theorem thickeningChartExtension_mul (d : ChartDiagram B S hS Z'.obj X.obj h'.ho
 /-- The chartwise extension restricts to the projected derivation along `Γ(V) → Γ(U)`. -/
 theorem thickeningChartExtension_chartDiagramFunctionMap (d : ChartDiagram B S hS Z'.obj
     X.obj h'.hom)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left))
     (a : chartFunctionRing B S hS d.V) :
     thickeningChartExtension B S hS h' G Zcl hG hKL D d hU hV (chartDiagramFunctionMap B S hS h' d
         a) =
@@ -380,10 +382,10 @@ theorem chartDiagramProjectedDerivation_naturality (d d' : ChartDiagram B S hS Z
 
 /-- **The extensions over two affine squares are compatible with a morphism of squares.** -/
 theorem thickeningChartExtension_naturality (d d' : ChartDiagram B S hS Z'.obj X.obj h'.hom)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left))
-    (hU' : IsAffine ((BigFppfOver.toScheme B S hS).obj d'.U.obj.left))
-    (hV' : IsAffine ((BigFppfOver.toScheme B S hS).obj d'.V.obj.left))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left))
+    (hU' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d'.U.obj.left))
+    (hV' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d'.V.obj.left))
     (i : d'.U ⟶ d.U) (m : d'.V ⟶ d.V)
     (h : (SmallEtale.toOver B S hS Z'.obj).map i ≫ d.g =
       d'.g ≫ (SmallEtale.toOver B S hS X.obj).map m) (x : chartFunctionRing B S hS d.U) :
@@ -425,10 +427,10 @@ theorem thickeningChartExtension_naturality (d d' : ChartDiagram B S hS Z'.obj X
 asked of the charts of `X`: over every affine chart `T₃` dominating both squares the two
 restrictions are the extension over the dominating square. -/
 theorem thickeningChartExtension_restrict (d₁ d₂ : ChartDiagram B S hS Z'.obj X.obj h'.hom)
-    (hU₁ : IsAffine ((BigFppfOver.toScheme B S hS).obj d₁.U.obj.left))
-    (hV₁ : IsAffine ((BigFppfOver.toScheme B S hS).obj d₁.V.obj.left))
-    (hU₂ : IsAffine ((BigFppfOver.toScheme B S hS).obj d₂.U.obj.left))
-    (hV₂ : IsAffine ((BigFppfOver.toScheme B S hS).obj d₂.V.obj.left))
+    (hU₁ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d₁.U.obj.left))
+    (hV₁ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d₁.V.obj.left))
+    (hU₂ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d₂.U.obj.left))
+    (hV₂ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d₂.V.obj.left))
     (i : d₂.U ⟶ d₁.U) (x : chartFunctionRing B S hS d₁.U) :
     G.val.map i.op (thickeningChartExtension B S hS h' G Zcl hG hKL D d₁ hU₁ hV₁ x) =
       thickeningChartExtension B S hS h' G Zcl hG hKL D d₂ hU₂ hV₂ (chartFunctionRestrict B S hS i
@@ -500,8 +502,8 @@ noncomputable def thickeningLiftValue (T : SmallEtale B S hS Z'.obj) (s : chartF
 affine square over `h'`, it is the extension over that square. -/
 theorem thickeningLiftValue_restrict (T : SmallEtale B S hS Z'.obj) (s : chartFunctionRing B S hS T)
     (d : ChartDiagram B S hS Z'.obj X.obj h'.hom)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left)) (a : d.U ⟶ T) :
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left)) (a : d.U ⟶ T) :
     G.val.map a.op (thickeningLiftValue B S hS h' G Zcl hG hKL D T s) =
       thickeningChartExtension B S hS h' G Zcl hG hKL D d hU hV (chartFunctionRestrict B S hS a s)
           := by
@@ -639,10 +641,10 @@ variable {Y : AlgebraicSpaces B S hS} (p : X ⟶ Y)
   (hG : ∀ (U : SmallEtale B S hS Z'.obj) (x : chartFunctionRing B S hS U),
     x ∈ definingIdealAt B S hS Z' Zcl (op U) → ∀ m : G.val.obj (op U), x • m = 0)
   (hKL : ∀ d : ChartDiagram B S hS Z'.obj X.obj h'.hom,
-    IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left) →
-    IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left) →
-    (chartDiagramFunctionMap B S hS h' d).IsUniversalFirstOrderThickening
-      (definingIdealAt B S hS Z' Zcl (op d.U)))
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left) →
+    (RingHom.IsUniversalFirstOrderThickening (chartDiagramFunctionMap B S hS h' d)
+      (definingIdealAt B S hS Z' Zcl (op d.U))))
   (D : PresheafOfModulesOfCommRing.Derivation' ((modulePushforward B S hS h').obj G).val
       (structureSharpInverseImage B S hS p).hom)
 
@@ -683,7 +685,7 @@ theorem structureSharpInverseImageSet_comp_thickeningLiftDerivation :
       structureSharpSet B S hS p ≫ (smallEtaleDirectImage B S hS p).map
         (zeroSetHom B S hS ((modulePushforward B S hS h').obj G)) :=
     structureSharpSetComp_of_structureSharpInverseImage B S hS p _ _
-      (comp_eq_of_sections (structureSharpInverseImageSet B S hS p) _ _ (fun _ s ↦ D.d_app s))
+      (CategoryTheory.Sheaf.comp_eq_of_sections (structureSharpInverseImageSet B S hS p) _ _ (fun _ s ↦ D.d_app s))
   have c₁ := structureSharpSet_comp_map B S hS h' p
     (derivationSetHom B S hS (thickeningLiftDerivation B S hS h' G Zcl hG hKL D))
   have c₂ := structureSharpSet_comp_map B S hS h' p (zeroSetHom B S hS G)
@@ -700,7 +702,7 @@ noncomputable def thickeningLiftDerivationRelative :
   d_mul := (thickeningLiftDerivation B S hS h' G Zcl hG hKL D).d_mul
   d_map := (thickeningLiftDerivation B S hS h' G Zcl hG hKL D).d_map
   d_app {T} s :=
-    congr_sections_comp (structureSharpInverseImageSet B S hS (h' ≫ p))
+    CategoryTheory.Sheaf.congr_sections_comp (structureSharpInverseImageSet B S hS (h' ≫ p))
       (structureSharpInverseImageSet_comp_thickeningLiftDerivation B S hS h' G p Zcl hG hKL D) T s
 
 end Relative
@@ -712,10 +714,10 @@ variable {Y : AlgebraicSpaces B S hS} (p : X ⟶ Y)
   (hG : ∀ (U : SmallEtale B S hS Z'.obj) (x : chartFunctionRing B S hS U),
     x ∈ definingIdealAt B S hS Z' Zcl (op U) → ∀ m : G.val.obj (op U), x • m = 0)
   (hKL : ∀ d : ChartDiagram B S hS Z'.obj X.obj h'.hom,
-    IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left) →
-    IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left) →
-    (chartDiagramFunctionMap B S hS h' d).IsUniversalFirstOrderThickening
-      (definingIdealAt B S hS Z' Zcl (op d.U)))
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.U.obj.left) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left) →
+    (RingHom.IsUniversalFirstOrderThickening (chartDiagramFunctionMap B S hS h' d)
+      (definingIdealAt B S hS Z' Zcl (op d.U))))
 
 include hKL in
 /-- **Restriction of derivations along `h'` is injective**: a `Y`-derivation of `𝒪_{Z'}` with
@@ -783,3 +785,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

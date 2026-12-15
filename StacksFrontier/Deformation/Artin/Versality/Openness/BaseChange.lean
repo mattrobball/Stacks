@@ -31,6 +31,7 @@ predeformation categories under base change of categories fibred in groupoids (T
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation.Artin
 
 /-! ### Base change of smoothness on predeformation categories
@@ -45,7 +46,7 @@ and its inverse is the comparison isomorphism of the new object of `𝒳 ×_𝒴
 
 noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v v' w w' vX vY vZ wX wY wZ
 
@@ -392,21 +393,21 @@ lemma isSmooth_explicitMap_iff {X : Type v} [Category.{w} X]
   let _ : R.toFunctor.Faithful := explicitPresentation_faithful iΛ qY _ _ Q
   have H : BasedFunctor.comp M.toBasedFunctor R =
       BasedFunctor.comp L (explicitMapBased iΛ q x₀ hx₀ qY F hF) := by
-    apply BasedCategory.BasedFunctor.ext'
+    apply CategoryTheory.BasedCategory.BasedFunctor.ext'
     exact explicitPresentation_map iΛ q x₀ hx₀ qY F hF M
   rw [← isSmooth_comp_left_iff L _ P.objects.surjective, ← H]
   exact isSmooth_comp_right_iff _ R Q.objects.surjective
 
-private lemma post_faithful (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
-    (Over.post B.inclusion : BigFppfOver B S hS ⥤ Over S).Faithful where
+private lemma post_faithful (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (Over.post B.inclusion : AlgebraicGeometry.BigFppfOver B S hS ⥤ Over S).Faithful where
   map_injective h := by
     apply Over.OverMorphism.ext
     apply B.inclusion.map_injective
     exact congrArg Over.Hom.left h
 
-private lemma post_obj_injective (B : BigFppfSite.{u}) (S : Scheme.{u})
+private lemma post_obj_injective (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) :
-    Function.Injective (Over.post B.inclusion : BigFppfOver B S hS ⥤ Over S).obj := by
+    Function.Injective (Over.post B.inclusion : AlgebraicGeometry.BigFppfOver B S hS ⥤ Over S).obj := by
   intro U V h
   have hl : U.left = V.left := ObjectProperty.FullSubcategory.ext (congrArg Over.left h)
   apply CostructuredArrow.obj_ext U V hl
@@ -448,34 +449,34 @@ private lemma isSmooth_explicitMap_baseChange {C : Type*} [Category C]
     (Q : C ⥤ Over S) [Q.Faithful] (hi : Function.Injective Q.obj)
     (pX : X ⥤ C) (pY : Y ⥤ C) (pZ : Z ⥤ C) (f : X ⥤ Y) (g : Z ⥤ Y)
     (hf : f ⋙ pY = pX) (hg : g ⋙ pY = pZ)
-    (w₀ : TwoFibreProductOver pX pZ pY f g)
-    (hw₀ : (TwoFibreProductOver.structureFunctor pX pZ pY f g ⋙ Q).obj w₀ =
+    (w₀ : CategoryTheory.TwoFibreProductOver pX pZ pY f g)
+    (hw₀ : (CategoryTheory.TwoFibreProductOver.structureFunctor pX pZ pY f g ⋙ Q).obj w₀ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-    (hpY : pY.IsFiberedInGroupoids)
+    (hpY : (CategoryTheory.Functor.IsFiberedInGroupoids pY))
     (hs : Deformation.IsSmooth
       (explicitMapBased (k := k) iΛ (pX ⋙ Q) w₀.x ((congrArg Q.obj w₀.hx).trans hw₀)
         (pY ⋙ Q) f (comp_over_eq hf Q))) :
     Deformation.IsSmooth
       (explicitMapBased (k := k) iΛ
-        (TwoFibreProductOver.structureFunctor pX pZ pY f g ⋙ Q) w₀ hw₀
-        (pZ ⋙ Q) (TwoFibreProductOver.snd pX pZ pY f g)
-        (comp_over_eq TwoFibreProductOver.snd_comp_eq Q)) := by
+        (CategoryTheory.TwoFibreProductOver.structureFunctor pX pZ pY f g ⋙ Q) w₀ hw₀
+        (pZ ⋙ Q) (CategoryTheory.TwoFibreProductOver.snd pX pZ pY f g)
+        (comp_over_eq CategoryTheory.TwoFibreProductOver.snd_comp_eq Q)) := by
   let hx₀ := (congrArg Q.obj w₀.hx).trans hw₀
   let hz₀ := (congrArg Q.obj w₀.hy).trans hw₀
   let hy₀ := imageBasePoint (qY := pY ⋙ Q) iΛ (pX ⋙ Q) f (comp_over_eq hf Q) w₀.x hx₀
   let hg₀ := imageBasePoint (qY := pY ⋙ Q) iΛ (pZ ⋙ Q) g (comp_over_eq hg Q) w₀.y hz₀
   let fx := explicitMap (k := k) iΛ (pX ⋙ Q) w₀.x hx₀ (pY ⋙ Q) f (comp_over_eq hf Q)
   let wx := explicitMap (k := k) iΛ
-    (TwoFibreProductOver.structureFunctor pX pZ pY f g ⋙ Q) w₀ hw₀
-    (pX ⋙ Q) (TwoFibreProductOver.fst pX pZ pY f g)
-    (comp_over_eq TwoFibreProductOver.fst_comp_eq Q)
+    (CategoryTheory.TwoFibreProductOver.structureFunctor pX pZ pY f g ⋙ Q) w₀ hw₀
+    (pX ⋙ Q) (CategoryTheory.TwoFibreProductOver.fst pX pZ pY f g)
+    (comp_over_eq CategoryTheory.TwoFibreProductOver.fst_comp_eq Q)
   let wz := explicitMap (k := k) iΛ
-    (TwoFibreProductOver.structureFunctor pX pZ pY f g ⋙ Q) w₀ hw₀
-    (pZ ⋙ Q) (TwoFibreProductOver.snd pX pZ pY f g)
-    (comp_over_eq TwoFibreProductOver.snd_comp_eq Q)
-  have hvert (u : TwoFibreProductOver pX pZ pY f g) :
+    (CategoryTheory.TwoFibreProductOver.structureFunctor pX pZ pY f g ⋙ Q) w₀ hw₀
+    (pZ ⋙ Q) (CategoryTheory.TwoFibreProductOver.snd pX pZ pY f g)
+    (comp_over_eq CategoryTheory.TwoFibreProductOver.snd_comp_eq Q)
+  have hvert (u : CategoryTheory.TwoFibreProductOver pX pZ pY f g) :
       (pY ⋙ Q).IsHomLift (𝟙 ((pY ⋙ Q).obj (f.obj u.x))) u.iso.hom := by
-    have H := Functor.isHomLift_comp_functor (p := pY) Q (𝟙 u.base) u.iso.hom u.vertical
+    have H := CategoryTheory.Functor.isHomLift_comp_functor (p := pY) Q (𝟙 u.base) u.iso.hom u.vertical
     change (pY ⋙ Q).IsHomLift (𝟙 (Q.obj (pY.obj (f.obj u.x)))) _
     have hbase : pY.obj (f.obj u.x) = u.base := (Functor.congr_obj hf u.x).trans u.hx
     rw [hbase]
@@ -529,7 +530,7 @@ private lemma isSmooth_explicitMap_baseChange {C : Type*} [Category C]
     (Functor.congr_obj hf x'.point).symm.trans
       ((IsHomLift.codomain_eq pY (𝟙 (pY.obj (g.obj z.point))) a.arrow).trans
         (Functor.congr_obj hg z.point))
-  let t : TwoFibreProductOver pX pZ pY f g :=
+  let t : CategoryTheory.TwoFibreProductOver pX pZ pY f g :=
     { base := pZ.obj z.point
       x := x'.point
       y := z.point
@@ -556,16 +557,16 @@ private lemma isSmooth_explicitMap_baseChange {C : Type*} [Category C]
     apply (cancel_mono (eqToHom (congrArg Over.left bt))).1
     simpa [Functor.comp_map, Functor.map_comp, eqToHom_map, Category.assoc]
       using z.arrow_base.trans x'.arrow_base.symm
-  let ar : w₀ ⟶ t := TwoFibreProductOver.Hom.mk' x'.arrow z.arrow hBase ht
+  let ar : w₀ ⟶ t := CategoryTheory.TwoFibreProductOver.Hom.mk' x'.arrow z.arrow hBase ht
   let w' : DeformationObject iΛ
-      (TwoFibreProductOver.structureFunctor pX pZ pY f g ⋙ Q) w₀ hw₀ :=
+      (CategoryTheory.TwoFibreProductOver.structureFunctor pX pZ pY f g ⋙ Q) w₀ hw₀ :=
     { algebra := x'.algebra
       point := t
       arrow := ar
       base := (congrArg Q.obj t.hx.symm).trans x'.base
       arrow_base := by
         change eqToHom _ ≫ (Q.map ar.hbase).left ≫ eqToHom _ = _
-        dsimp only [ar, TwoFibreProductOver.Hom.mk'_hbase]
+        dsimp only [ar, CategoryTheory.TwoFibreProductOver.Hom.mk'_hbase]
         simpa [Functor.map_comp, eqToHom_map, Category.assoc] using x'.arrow_base }
   have hbl : eqToHom w.point.hy.symm ≫ pZ.map gz.arrow ≫ eqToHom t.hy =
       eqToHom w.point.hx.symm ≫ pX.map l.arrow ≫ eqToHom t.hx := by
@@ -583,17 +584,17 @@ private lemma isSmooth_explicitMap_baseChange {C : Type*} [Category C]
     change f.map l.arrow = (w.point.iso.hom ≫ g.map gz.arrow) ≫ a.arrow at H
     rw [H]
     simp
-  let lr : w.point ⟶ t := TwoFibreProductOver.Hom.mk' l.arrow gz.arrow hbl htl
+  let lr : w.point ⟶ t := CategoryTheory.TwoFibreProductOver.Hom.mk' l.arrow gz.arrow hbl htl
   let ll : w' ⟶ w :=
     { ringHom := l.ringHom
       arrow := lr
       triangle := by
-        apply TwoFibreProductOver.Hom.ext'
+        apply CategoryTheory.TwoFibreProductOver.Hom.ext'
         · exact l.triangle
         · exact gz.triangle
       arrow_base := by
         change eqToHom _ ≫ (Q.map lr.hbase).left ≫ eqToHom _ = _
-        dsimp only [lr, TwoFibreProductOver.Hom.mk'_hbase]
+        dsimp only [lr, CategoryTheory.TwoFibreProductOver.Hom.mk'_hbase]
         simpa [Functor.map_comp, eqToHom_map, Category.assoc] using l.arrow_base }
   let aa : wz.obj w' ⟶ z :=
     { ringHom := eqToHom hAlg
@@ -620,28 +621,28 @@ categories fibred in groupoids: if `f : 𝒳 ⟶ 𝒴` is smooth on predeformati
 the projection `𝒳 ×_𝒴 𝒵 ⟶ 𝒵`. -/
 @[stacks 07XV]
 public theorem isSmoothOnPredeformationCategories_twoFibreProductSnd
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsLocallyNoetherian S]
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsLocallyNoetherian S]
     {X : Type vX} [Category.{wX} X] {Y : Type vY} [Category.{wY} Y]
     {Z : Type vZ} [Category.{wZ} Z]
-    (pX : X ⥤ BigFppfOver B S hS) (pY : Y ⥤ BigFppfOver B S hS)
-    (pZ : Z ⥤ BigFppfOver B S hS) (f : X ⥤ Y) (g : Z ⥤ Y)
-    (_hpX : pX.IsFiberedInGroupoids) (hpY : pY.IsFiberedInGroupoids)
-    (_hpZ : pZ.IsFiberedInGroupoids)
+    (pX : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (pY : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+    (pZ : Z ⥤ AlgebraicGeometry.BigFppfOver B S hS) (f : X ⥤ Y) (g : Z ⥤ Y)
+    (_hpX : (CategoryTheory.Functor.IsFiberedInGroupoids pX)) (hpY : (CategoryTheory.Functor.IsFiberedInGroupoids pY))
+    (_hpZ : (CategoryTheory.Functor.IsFiberedInGroupoids pZ))
     (hf : f ⋙ pY = pX) (hg : g ⋙ pY = pZ)
     (h : IsSmoothOnPredeformationCategories B S hS pX pY f hf) :
     IsSmoothOnPredeformationCategories B S hS
-      (TwoFibreProductOver.structureFunctor pX pZ pY f g) pZ
-      (TwoFibreProductOver.snd pX pZ pY f g)
-      (by exact TwoFibreProductOver.snd_comp_eq) := by
-  let Q : BigFppfOver B S hS ⥤ Over S := Over.post B.inclusion
+      (CategoryTheory.TwoFibreProductOver.structureFunctor pX pZ pY f g) pZ
+      (CategoryTheory.TwoFibreProductOver.snd pX pZ pY f g)
+      (by exact CategoryTheory.TwoFibreProductOver.snd_comp_eq) := by
+  let Q : AlgebraicGeometry.BigFppfOver B S hS ⥤ Over S := Over.post B.inclusion
   let _ : Q.Faithful := post_faithful B S hS
   dsimp [IsSmoothOnPredeformationCategories] at h ⊢
   intro Λ k _ _ _ iΛ w₀ hw₀ hLFT hQC hOpen
-  let pW := TwoFibreProductOver.structureFunctor pX pZ pY f g
-  let s := TwoFibreProductOver.snd pX pZ pY f g
+  let pW := CategoryTheory.TwoFibreProductOver.structureFunctor pX pZ pY f g
+  let s := CategoryTheory.TwoFibreProductOver.snd pX pZ pY f g
   have hbase : (pW ⋙ Q).obj w₀ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) := hw₀
-  have hs : s ⋙ pZ ⋙ Q = pW ⋙ Q := comp_over_eq TwoFibreProductOver.snd_comp_eq Q
+  have hs : s ⋙ pZ ⋙ Q = pW ⋙ Q := comp_over_eq CategoryTheory.TwoFibreProductOver.snd_comp_eq Q
   apply (isSmooth_explicitMap_iff iΛ (pW ⋙ Q) w₀ hbase (pZ ⋙ Q) s hs
     (mapPredeformationCategory iΛ (pW ⋙ Q) (pZ ⋙ Q) s hs w₀ hbase)).mp
   apply isSmooth_explicitMap_baseChange (k := k) iΛ Q
@@ -655,3 +656,4 @@ public theorem isSmoothOnPredeformationCategories_twoFibreProductSnd
 end
 
 end Deformation.Artin
+end Stacks

@@ -140,7 +140,7 @@ not vanish identically.** For an integral `T` with `dim_δ(T) ≤ k` and `g^*s �
 `Z(g^*s)` is an effective Cartier divisor on `T` and `i^*[T]_k = [D ×_X T]_{k-1}`: this is the
 source's "the same is true by definition for the Gysin homomorphism", Stacks 02TB on a fundamental
 class, read on `D ×_X T` through Stacks 0B6Y. -/
-theorem gysinBivariantCap_fundamentalChowClass_of_ne_zero {T : Scheme.{u}} [IsIntegral T]
+theorem gysinBivariantCap_fundamentalChowClass_of_ne_zero {T : Scheme.{u}} [AlgebraicGeometry.IsIntegral T]
     (g : T ⟶ X) [LocallyOfFiniteType g] (k : ℤ)
     (hT : schemeDeltaDimension C (g ≫ sX) ≤ (k : EInt)) (hs : gysinTripleSection L s g ≠ 0) :
     gysinBivariantCap C (gysinSystemOfInvertible C) sX L s g k
@@ -164,7 +164,7 @@ change `Z(g^*s) ⟶ T` is an effective Cartier divisor, hence a regular closed i
 codimension one, and Stacks 0FBM at vanishing excess gives
 `c(D ⟶ X, 𝒩) ∩ [T]_k = [D ×_X T]_{k-1}` for every virtual normal sheaf `𝒩` of rank one. -/
 theorem virtualNormalBundleClass_cap_fundamentalChowClass_of_ne_zero {T : Scheme.{u}}
-    [IsIntegral T] (g : T ⟶ X) [LocallyOfFiniteType g] (k : ℤ)
+    [AlgebraicGeometry.IsIntegral T] (g : T ⟶ X) [LocallyOfFiniteType g] (k : ℤ)
     (hT : schemeDeltaDimension C (g ≫ sX) ≤ (k : EInt)) (hs : gysinTripleSection L s g ≠ 0) :
     (virtualNormalBundleClass C (gysinTripleInclusion L s ≫ sX) sX (gysinTripleInclusion L s) rfl
         𝒩 1).cap g k (fundamentalChowClass C (g ≫ sX) k) =
@@ -202,7 +202,7 @@ def excessNormalSheafIsoOfIsIso
     kernel.ι_of_zero ((Stacks.Conormal.isZero_immersionConormalSheaf_of_isIso
       (gysinTripleDivisor L s g).subschemeι).eq_of_tgt _ _)
   haveI := toDoubleDual_isIso_of_isFiniteLocallyFree 𝒩'.bundle 𝒩'.isFiniteLocallyFree
-  (dualMapIso (asIso (kernel.ι 𝒩'.conormalSurjection))).symm ≪≫
+  (AlgebraicGeometry.dualMapIso (asIso (kernel.ι 𝒩'.conormalSurjection))).symm ≪≫
     (asIso (toDoubleDual 𝒩'.bundle)).symm ≪≫
     (Scheme.Modules.pullback ((gysinDivisorBaseChangeIso L s g).hom ≫
       pullback.fst (gysinTripleInclusion L s) g)).mapIso e𝒩 ≪≫

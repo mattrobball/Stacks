@@ -37,15 +37,17 @@ deformation theory of the functor of quotients (Stacks 0CZU) consumes.
 * [Stacks Project, Tag 08M7](https://stacks.math.columbia.edu/tag/08M7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The factorization `Z ≅ i(Z) ⊂ Z'` of a morphism of algebraic spaces through its range. -/
 theorem homMk_toRange_comp_inclusion {Z Z' : AlgebraicSpaces B S hS} (i : Z ⟶ Z')
@@ -192,3 +194,4 @@ noncomputable def smallEtaleRingedToposHomFirstOrderThickening {Z Z' : Algebraic
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -54,15 +54,17 @@ No tag is placed: Tag 061I is already carried, for its own hypothesis, by
 * [Stacks Project, Tag 04AM](https://stacks.math.columbia.edu/tag/04AM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The sheaf of relative differentials of a smooth morphism of algebraic spaces is locally
 projective.**  This is the conclusion of [Stacks Project, Tag 061I] under the hypothesis that
@@ -97,3 +99,4 @@ theorem isLocallyProjective_sheafOfDifferentials_of_isSmooth {X Y : AlgebraicSpa
 end AlgebraicGeometry.Space
 
 end
+end Stacks

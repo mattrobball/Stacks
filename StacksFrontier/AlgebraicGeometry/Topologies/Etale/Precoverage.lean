@@ -50,17 +50,19 @@ about schemes enters it.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The precoverage of a big étale site is the étale precoverage of schemes, comapped along
 the site's canonical inclusion into all schemes. -/
 public theorem bigEtalePrecoverage_eq_comap
     (B : AlgebraicGeometry.BigEtaleSite.{u}) :
-    B.precoverage = Scheme.etalePrecoverage.comap B.inclusion := by
+    B.precoverage = AlgebraicGeometry.Scheme.etalePrecoverage.comap B.inclusion := by
   ext X R
   rw [AlgebraicGeometry.BigEtaleSite.mem_precoverage_iff, Precoverage.mem_comap_iff]
   refine ⟨fun ⟨E, hR, hE⟩ => hR ▸ E.presieve₀_map (F := B.inclusion) ▸ hE.1, fun hR => ?_⟩
@@ -76,7 +78,7 @@ public theorem bigEtalePrecoverage_eq_comap
   obtain ⟨V, hV, hXV, hcomb⟩ := B.exists_covering_rep ⟨X, E⟩ hEt
   cases hXV
   exact ⟨V.2, hE.symm.trans
-    (PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb), hV⟩
+    (CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb), hV⟩
 
 /-- Two presieves with the same image under `F` are equal, provided that an arrow whose image
 is, up to an `eqToHom`, the image of `g` is `g` itself. -/
@@ -109,7 +111,7 @@ public theorem overForget_presieve_map_injective {C : Type*} [Category C]
 along the slice forgetful functor. -/
 public theorem bigEtaleOver_precoverage_eq_comap
     (B : AlgebraicGeometry.BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     BigEtaleOver.precoverage B S hS =
       B.precoverage.comap (Over.forget (B.obj S hS)) := by
   ext U R
@@ -142,7 +144,7 @@ public instance bigEtalePrecoverage_hasIsos
 
 /-- The precoverage of the big étale category over `S` has isomorphisms. -/
 public instance bigEtaleOver_precoverage_hasIsos
-    (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u})
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     (BigEtaleOver.precoverage B S hS).HasIsos := by
   rw [bigEtaleOver_precoverage_eq_comap B S hS]
@@ -150,14 +152,14 @@ public instance bigEtaleOver_precoverage_hasIsos
 
 /-- The étale precoverage on all schemes is stable under base change. -/
 public instance etalePrecoverage_isStableUnderBaseChange :
-    Scheme.etalePrecoverage.IsStableUnderBaseChange := by
-  unfold Scheme.etalePrecoverage
+    AlgebraicGeometry.Scheme.etalePrecoverage.IsStableUnderBaseChange := by
+  unfold AlgebraicGeometry.Scheme.etalePrecoverage
   refine ⟨?_⟩
   intro ι X Y f hf Z g P p₁ p₂ h
-  change Presieve.ofArrows Y f ∈ Scheme.jointlySurjectivePrecoverage X ∧
-    Presieve.ofArrows Y f ∈ (MorphismProperty.precoverage @Etale) X at hf
-  change Presieve.ofArrows P p₁ ∈ Scheme.jointlySurjectivePrecoverage Z ∧
-    Presieve.ofArrows P p₁ ∈ (MorphismProperty.precoverage @Etale) Z
+  change Presieve.ofArrows Y f ∈ AlgebraicGeometry.Scheme.jointlySurjectivePrecoverage X ∧
+    Presieve.ofArrows Y f ∈ (MorphismProperty.precoverage @AlgebraicGeometry.Etale) X at hf
+  change Presieve.ofArrows P p₁ ∈ AlgebraicGeometry.Scheme.jointlySurjectivePrecoverage Z ∧
+    Presieve.ofArrows P p₁ ∈ (MorphismProperty.precoverage @AlgebraicGeometry.Etale) Z
   refine ⟨?_, ?_⟩
   · exact Precoverage.mem_coverings_of_isPullback f hf.1 g p₁ p₂ h
   · intro W k hk
@@ -175,7 +177,7 @@ public instance bigEtalePrecoverage_stableUnderBaseChange
 
 /-- The precoverage of the big étale category over `S` is stable under base change. -/
 public instance bigEtaleOver_precoverage_stableUnderBaseChange
-    (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u})
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     (BigEtaleOver.precoverage B S hS).IsStableUnderBaseChange := by
   have : B.precoverage.IsStableUnderBaseChange := bigEtalePrecoverage_stableUnderBaseChange B
@@ -184,19 +186,19 @@ public instance bigEtaleOver_precoverage_stableUnderBaseChange
 
 /-- The precoverage of the big étale category over `S` is stable under composition. -/
 public instance bigEtaleOver_precoverage_stableUnderComposition
-    (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u})
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     (BigEtaleOver.precoverage B S hS).IsStableUnderComposition := by
-  have : MorphismProperty.IsStableUnderComposition (@Etale) :=
-    (inferInstance : MorphismProperty.IsMultiplicative (@Etale)).toIsStableUnderComposition
-  have : Scheme.etalePrecoverage.IsStableUnderComposition := by
-    unfold Scheme.etalePrecoverage
+  have : MorphismProperty.IsStableUnderComposition (@AlgebraicGeometry.Etale) :=
+    (inferInstance : MorphismProperty.IsMultiplicative (@AlgebraicGeometry.Etale)).toIsStableUnderComposition
+  have : AlgebraicGeometry.Scheme.etalePrecoverage.IsStableUnderComposition := by
+    unfold AlgebraicGeometry.Scheme.etalePrecoverage
     refine ⟨?_⟩
     intro ι S X f hf σ Y g hg
-    have hf' := (Scheme.ofArrows_mem_precoverage_iff (@Etale)).mp hf
-    have hg' i := (Scheme.ofArrows_mem_precoverage_iff (@Etale)).mp (hg i)
-    refine (Scheme.ofArrows_mem_precoverage_iff (@Etale)).mpr ⟨fun z => ?_, fun ⟨i, j⟩ =>
-      MorphismProperty.comp_mem @Etale (g i j) (f i) ((hg' i).2 j) (hf'.2 i)⟩
+    have hf' := (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (@AlgebraicGeometry.Etale)).mp hf
+    have hg' i := (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (@AlgebraicGeometry.Etale)).mp (hg i)
+    refine (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (@AlgebraicGeometry.Etale)).mpr ⟨fun z => ?_, fun ⟨i, j⟩ =>
+      MorphismProperty.comp_mem @AlgebraicGeometry.Etale (g i j) (f i) ((hg' i).2 j) (hf'.2 i)⟩
     obtain ⟨i, y, rfl⟩ := hf'.1 z
     obtain ⟨j, x, rfl⟩ := (hg' i).1 y
     exact ⟨⟨i, j⟩, x, rfl⟩
@@ -207,7 +209,7 @@ public instance bigEtaleOver_precoverage_stableUnderComposition
 /-- The topology of the big étale category over `S` is the localization of the site's
 topology at `S`. -/
 public theorem bigEtaleOver_topology_eq (B : AlgebraicGeometry.BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     BigEtaleOver.topology B S hS = B.topology.over (B.obj S hS) := by
   have : B.precoverage.IsStableUnderBaseChange := bigEtalePrecoverage_stableUnderBaseChange B
   rw [BigEtaleOver.topology, bigEtaleOver_precoverage_eq_comap B S hS]
@@ -254,15 +256,15 @@ public theorem smallEtale_precoverage_eq_comap
   change B.IsCovering _ at hE
   have hcover := AlgebraicGeometry.BigEtaleSite.IsCovering.etale hE
   change (E.map (BigEtaleOver.toScheme B T.obj T.property)).presieve₀ ∈
-    Scheme.jointlySurjectivePrecoverage _ ∧
+    AlgebraicGeometry.Scheme.jointlySurjectivePrecoverage _ ∧
       (E.map (BigEtaleOver.toScheme B T.obj T.property)).presieve₀ ∈
-        (MorphismProperty.precoverage @Etale) _ at hcover
+        (MorphismProperty.precoverage @AlgebraicGeometry.Etale) _ at hcover
   have hEtale (i : E.I₀) :
-      Etale ((BigEtaleOver.toScheme B T.obj T.property).map (E.f i)) :=
+      AlgebraicGeometry.Etale ((BigEtaleOver.toScheme B T.obj T.property).map (E.f i)) :=
     (MorphismProperty.ofArrows_mem_precoverage.mp hcover.2) i
   let E' : PreZeroHypercover.{u + 1} X :=
     ⟨E.I₀, fun i => ⟨E.X i, by
-      change Etale (B.inclusion.map (E.X i).hom)
+      change AlgebraicGeometry.Etale (B.inclusion.map (E.X i).hom)
       have hcomp :
           (BigEtaleOver.toScheme B T.obj T.property).map (E.f i) ≫
             B.inclusion.map X.obj.hom = B.inclusion.map (E.X i).hom := by
@@ -270,8 +272,8 @@ public theorem smallEtale_precoverage_eq_comap
           B.inclusion.map (E.X i).hom
         exact congrArg B.inclusion.map (Over.w (E.f i))
       rw [← hcomp]
-      have : Etale ((BigEtaleOver.toScheme B T.obj T.property).map (E.f i)) := hEtale i
-      have : Etale (B.inclusion.map X.obj.hom) := X.property
+      have : AlgebraicGeometry.Etale ((BigEtaleOver.toScheme B T.obj T.property).map (E.f i)) := hEtale i
+      have : AlgebraicGeometry.Etale (B.inclusion.map X.obj.hom) := X.property
       infer_instance⟩,
      fun i => CategoryTheory.ObjectProperty.homMk (E.f i)⟩
   have hmap : E'.map (SmallEtale.inclusion B T.obj T.property) = E := by
@@ -314,3 +316,4 @@ public instance smallEtale_precoverage_stableUnderComposition
   infer_instance
 
 end AlgebraicGeometry
+end Stacks

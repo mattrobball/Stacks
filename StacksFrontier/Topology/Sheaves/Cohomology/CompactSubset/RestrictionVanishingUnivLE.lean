@@ -73,8 +73,8 @@ tag is not complete until all of them are in the library.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
@@ -91,7 +91,7 @@ variable {X : TopCat.{s}} (F : X.Sheaf AddCommGrpCat.{max s t}) {Z : Set X}
 /-- Global sections of abelian sheaves on a space, in any coefficient universe dominating it.
 This is `Stacks.Topology.sectionsFunctor` with the coefficients freed. -/
 abbrev restrictionSectionsFunctor (Y : TopCat.{s}) :
-    Sheaf (Opens.grothendieckTopology Y) AddCommGrpCat.{max s t} ⥤ AddCommGrpCat.{max s t} :=
+    CategoryTheory.Sheaf (Opens.grothendieckTopology Y) AddCommGrpCat.{max s t} ⥤ AddCommGrpCat.{max s t} :=
   (sheafSections (Opens.grothendieckTopology Y) AddCommGrpCat.{max s t}).obj (op ⊤)
 
 /-- The cohomology presheaf of an abelian sheaf on a space, in any coefficient universe
@@ -99,18 +99,18 @@ dominating it. This is `Stacks.Cohomology.FreeYonedaUnivLE.cohomologyPresheaf` a
 opens; `Sheaf.cohomologyPresheaf` is the same presheaf with the coefficients pinned. -/
 abbrev restrictionCohomologyPresheaf (Y : TopCat.{s})
     [haveI := hasSheafify_opens.{max s t} Y;
-      HasExt.{max s t} (Sheaf (Opens.grothendieckTopology Y) AddCommGrpCat.{max s t})]
-    (G : Sheaf (Opens.grothendieckTopology Y) AddCommGrpCat.{max s t}) (p : ℕ) :
+      HasExt.{max s t} (CategoryTheory.Sheaf (Opens.grothendieckTopology Y) AddCommGrpCat.{max s t})]
+    (G : CategoryTheory.Sheaf (Opens.grothendieckTopology Y) AddCommGrpCat.{max s t}) (p : ℕ) :
     (Opens Y)ᵒᵖ ⥤ AddCommGrpCat.{max s t} :=
   haveI := hasSheafify_opens.{max s t} Y
   Stacks.Cohomology.FreeYonedaUnivLE.cohomologyPresheaf.{max s t, max s t}
     (J := Opens.grothendieckTopology Y) G p
 
 variable [haveI := hasSheafify_opens.{max s t} (TopCat.of Z);
-    HasExt.{max s t} (Sheaf (Opens.grothendieckTopology (TopCat.of Z))
+    HasExt.{max s t} (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z))
       AddCommGrpCat.{max s t})]
   [haveI := hasSheafify_opens.{max s t} (TopCat.of Z);
-    HasInjectiveResolutions (Sheaf (Opens.grothendieckTopology (TopCat.of Z))
+    HasInjectiveResolutions (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z))
       AddCommGrpCat.{max s t})]
 
 /-- **The cohomology presheaf of a restriction vanishes where right-derived sections do**, at a
@@ -131,16 +131,16 @@ theorem isZero_cohomologyPresheaf_restriction_of_isZero_rightDerived (p : ℕ)
       ((restrictionFunctorUnivLE.{max s t} X Z).obj F) p ⊤)
 
 variable [haveI := hasSheafify_opens.{max s t} (TopCat.of Z);
-  HasDerivedCategory.{w} (Sheaf (Opens.grothendieckTopology (TopCat.of Z))
+  HasDerivedCategory.{w} (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z))
     AddCommGrpCat.{max s t})]
 variable [HasDerivedCategory.{w'} AddCommGrpCat.{max s t}]
-variable [EnoughInjectives (Sheaf (Opens.grothendieckTopology (TopCat.of Z))
+variable [EnoughInjectives (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z))
   AddCommGrpCat.{max s t})]
 variable [haveI := hasSheafify_opens.{max s t} (TopCat.of Z);
   ((restrictionSectionsFunctor.{t} (TopCat.of Z)).mapHomotopyCategoryPlus ⋙
     DerivedCategory.Plus.Qh).HasRightDerivedFunctor
     (HomotopyCategory.Plus.quasiIso
-      (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t}))]
+      (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t}))]
 
 /-- **The higher cohomology of a restriction vanishes as soon as sections of the restriction are
 right acyclic**, at a coefficient universe independent of the space. The hypothesis is the shape
@@ -149,13 +149,13 @@ passage from right acyclicity to the vanishing of the higher right-derived funct
 those to the cohomology presheaf — is discharged here at mixed universes. -/
 theorem isZero_cohomologyPresheaf_restriction_of_rightAcyclic
     (hacyc : haveI := hasSheafify_opens.{max s t} (TopCat.of Z)
-      (restrictionSectionsFunctor.{t} (TopCat.of Z)).rightAcyclic
+      (CategoryTheory.Functor.rightAcyclic (restrictionSectionsFunctor.{t} (TopCat.of Z)))
         ((restrictionFunctorUnivLE.{max s t} X Z).obj F))
     (p : ℕ) (hp : 0 < p) :
     IsZero ((restrictionCohomologyPresheaf.{t} (TopCat.of Z)
       ((restrictionFunctorUnivLE.{max s t} X Z).obj F) p).obj (op ⊤)) := by
   have := hasSheafify_opens.{max s t} (TopCat.of Z)
-  have hiff := (Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
+  have hiff := (CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
     (restrictionSectionsFunctor.{t} (TopCat.of Z))
     ((restrictionFunctorUnivLE.{max s t} X Z).obj F)).2 inferInstance
   refine isZero_cohomologyPresheaf_restriction_of_isZero_rightDerived F p ?_
@@ -175,17 +175,17 @@ conclusion above is about
 gets it. So the generalisation implies the original, with exactly the original's hypotheses. -/
 theorem isZero_sheafCohomologyPresheaf_pullback_of_isFlasque
     {Y : TopCat.{s}} (G : Y.Sheaf AddCommGrpCat.{s}) {W : Set Y}
-    [HasExt.{s} (Sheaf (Opens.grothendieckTopology (TopCat.of W)) AddCommGrpCat.{s})]
-    [HasInjectiveResolutions (Sheaf (Opens.grothendieckTopology (TopCat.of W))
+    [HasExt.{s} (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of W)) AddCommGrpCat.{s})]
+    [HasInjectiveResolutions (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of W))
       AddCommGrpCat.{s})]
-    [HasDerivedCategory.{w} (Sheaf (Opens.grothendieckTopology (TopCat.of W))
+    [HasDerivedCategory.{w} (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of W))
       AddCommGrpCat.{s})]
     [HasDerivedCategory.{w'} AddCommGrpCat.{s}]
     [EnoughInjectives (TopCat.Sheaf AddCommGrpCat.{s} (TopCat.of W))]
     [((sectionsFunctor (TopCat.of W)).mapHomotopyCategoryPlus ⋙
       DerivedCategory.Plus.Qh).HasRightDerivedFunctor
       (HomotopyCategory.Plus.quasiIso
-        (Sheaf (Opens.grothendieckTopology (TopCat.of W)) AddCommGrpCat.{s}))]
+        (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of W)) AddCommGrpCat.{s}))]
     [TopCat.Sheaf.IsFlasque G] (hW : IsCompact W)
     (hSep : ∀ x ∈ W, ∀ y ∈ W, x ≠ y →
       ∃ A B : Set Y, IsOpen A ∧ IsOpen B ∧ x ∈ A ∧ y ∈ B ∧ Disjoint A B)
@@ -193,16 +193,16 @@ theorem isZero_sheafCohomologyPresheaf_pullback_of_isFlasque
     IsZero ((Sheaf.cohomologyPresheaf ((TopCat.Sheaf.pullback AddCommGrpCat.{s}
       (Stacks.subsetInclusion Y W)).obj G) p).obj (op ⊤)) :=
   have _hei : EnoughInjectives
-      (Sheaf (Opens.grothendieckTopology (TopCat.of W)) AddCommGrpCat.{s}) :=
+      (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of W)) AddCommGrpCat.{s}) :=
     inferInstanceAs (EnoughInjectives (TopCat.Sheaf AddCommGrpCat.{s} (TopCat.of W)))
   have _hrd : ((restrictionSectionsFunctor.{s} (TopCat.of W)).mapHomotopyCategoryPlus ⋙
       DerivedCategory.Plus.Qh).HasRightDerivedFunctor
       (HomotopyCategory.Plus.quasiIso
-        (Sheaf (Opens.grothendieckTopology (TopCat.of W)) AddCommGrpCat.{s})) :=
+        (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of W)) AddCommGrpCat.{s})) :=
     inferInstanceAs (((sectionsFunctor (TopCat.of W)).mapHomotopyCategoryPlus ⋙
       DerivedCategory.Plus.Qh).HasRightDerivedFunctor
       (HomotopyCategory.Plus.quasiIso
-        (Sheaf (Opens.grothendieckTopology (TopCat.of W)) AddCommGrpCat.{s})))
+        (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of W)) AddCommGrpCat.{s})))
   (isZero_cohomologyPresheaf_restriction_of_rightAcyclic G
       (rightAcyclic_sections_pullback_of_isFlasque G hW hSep) p hp).of_iso
     (Stacks.Cohomology.FreeYonedaUnivLE.cohomologyPresheafObjIsoPinned

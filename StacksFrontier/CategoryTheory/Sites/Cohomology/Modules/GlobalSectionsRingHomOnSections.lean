@@ -40,7 +40,7 @@ namespace Stacks.Cohomology.SiteModules
 
 universe w v u v' u'
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]
@@ -59,10 +59,10 @@ theorem pushforwardUnitHomEquiv_eq (N : SheafOfModules.{w}
     (b : SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ⟶
         (pushforwardModules f).obj N) :
     pushforwardUnitHomEquiv f N b =
-      (unitTerminalHomEquiv (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N).symm
+      (CategoryTheory.Sheaf.unitTerminalHomEquiv (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N).symm
         (pushforwardModulesUnitHomEquiv f N b) :=
   (pullbackModulesObjUnitIso_hom_comp f N _).trans
-    (congrArg (fun q ↦ (unitTerminalHomEquiv (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N).symm
+    (congrArg (fun q ↦ (CategoryTheory.Sheaf.unitTerminalHomEquiv (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N).symm
       (pushforwardModulesUnitHomEquiv f N q))
       (((pullbackAdjPushforwardModules f).homEquiv _ N).apply_symm_apply b))
 
@@ -77,22 +77,22 @@ Stacks 03D7; reading it through the preservation of global sections by a direct 
 direct image of `𝒪_C`, and `θ`, being natural, is compatible with that action and carries the
 image of the unit section to the unit section. -/
 theorem globalSectionsRingHom_val_eq {W : Y.Cᵒᵖ} {Z : X.Cᵒᵖ}
-    (θ : f.toToposHom.pushforward ⋙ sectionsFunctor Y.J W ⟶ sectionsFunctor X.J Z)
+    (θ : f.toToposHom.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor Y.J W ⟶ CategoryTheory.Sheaf.sectionsFunctor X.J Z)
     (b : RingCat.sectionsSubring (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj) :
     (globalSectionsRingHom f b).val Z =
-      θ.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-        ((sectionsFunctor Y.J W).map ((sheafCompose Y.J (forget RingCat.{w})).map f.fSharp)
+      θ.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
+        ((CategoryTheory.Sheaf.sectionsFunctor Y.J W).map ((sheafCompose Y.J (forget RingCat.{w})).map f.fSharp)
           (b.val W)) := by
   set U := SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
-  set e := unitTerminalHomEquiv (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U
+  set e := CategoryTheory.Sheaf.unitTerminalHomEquiv (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U
   set x := (MorphismOfTopoi.pushforwardTerminalSection f.toToposHom).hom.app W
-    (terminalSheafSection Y.J W)
+    (CategoryTheory.Sheaf.terminalSheafSection Y.J W)
   set one : (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj.obj W := 1
   have hθ : ∀ (E : Sheaf X.J (Type w)) (c : ⊤_ (Sheaf X.J (Type w)) ⟶ E),
       θ.app E ((f.toToposHom.pushforward.map c).hom.app W x) =
-        c.hom.app Z (terminalSheafSection X.J Z) := fun E c ↦
-    (Functor.natTrans_app_map_apply θ c x).trans
-      (congrArg (c.hom.app Z) (eq_terminalSheafSection _))
+        c.hom.app Z (CategoryTheory.Sheaf.terminalSheafSection X.J Z) := fun E c ↦
+    (CategoryTheory.Functor.natTrans_app_map_apply θ c x).trans
+      (congrArg (c.hom.app Z) (CategoryTheory.Sheaf.eq_terminalSheafSection _))
   -- the canonical morphism `1_{𝒪_D} ⟶ f_*𝒪_C` and its value at the unit section
   have h₀ : pushforwardModulesUnitHomEquiv f U (pushforwardUnitSection f) = e (𝟙 U) := by
     exact (Equiv.symm_apply_eq e).mp
@@ -106,29 +106,29 @@ theorem globalSectionsRingHom_val_eq {W : Y.Cᵒᵖ} {Z : X.Cᵒᵖ}
   -- the transported multiplication by `b`
   set c := pushforwardModulesUnitHomEquiv f U
     (unitEnd (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) b ≫ pushforwardUnitSection f)
-  have h₁ : (globalSectionsRingHom f b).val Z = c.hom.app Z (terminalSheafSection X.J Z) := by
+  have h₁ : (globalSectionsRingHom f b).val Z = c.hom.app Z (CategoryTheory.Sheaf.terminalSheafSection X.J Z) := by
     change (pushforwardUnitEndMap f b).val.app Z (1 :
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj Z) = _
     rw [pushforwardUnitEndMap_eq, pushforwardUnitHomEquiv_eq]
-    exact unitTerminalHomEquiv_symm_val_app_one _ _ c Z
+    exact CategoryTheory.Sheaf.unitTerminalHomEquiv_symm_val_app_one _ _ c Z
   have h₂ : (f.toToposHom.pushforward.map c).hom.app W x =
       (pushforwardUnitSection f).val.app W (b.val W) :=
     (key _).trans (congrArg ((pushforwardUnitSection f).val.app W) (one_mul (b.val W)))
   have h₃ : (pushforwardUnitSection f).val.app W (b.val W) =
-      moduleSMulObj (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U
-        (f.toToposHom.pushforward ⋙ sectionsFunctor Y.J W)
-        ((sectionsFunctor Y.J W).map ((sheafCompose Y.J (forget RingCat.{w})).map f.fSharp)
+      CategoryTheory.Sheaf.moduleSMulObj (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U
+        (f.toToposHom.pushforward ⋙ CategoryTheory.Sheaf.sectionsFunctor Y.J W)
+        ((CategoryTheory.Sheaf.sectionsFunctor Y.J W).map ((sheafCompose Y.J (forget RingCat.{w})).map f.fSharp)
           (b.val W))
         ((pushforwardUnitSection f).val.app W one) := by
     refine Eq.trans ?_ (pushforwardModules_smul f U W (b.val W) _)
     refine Eq.trans (congrArg ((pushforwardUnitSection f).val.app W) (mul_one (b.val W)).symm) ?_
     exact ((pushforwardUnitSection f).val.app W).hom.map_smul (b.val W) one
   refine h₁.trans ((hθ _ c).symm.trans ((congrArg (θ.app _) (h₂.trans h₃)).trans
-    ((moduleSMulObj_naturality (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U θ _ _).trans ?_)))
-  refine Eq.trans (congrArg (moduleSMulObj (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U
-      (sectionsFunctor X.J Z) _)
+    ((CategoryTheory.Sheaf.moduleSMulObj_naturality (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U θ _ _).trans ?_)))
+  refine Eq.trans (congrArg (CategoryTheory.Sheaf.moduleSMulObj (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U
+      (CategoryTheory.Sheaf.sectionsFunctor X.J Z) _)
     ((congrArg (θ.app _) hs₀).trans (hθ _ (e (𝟙 U))))) ?_
-  exact (sectionsFunctor_map_moduleSMulHom
+  exact (CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U Z _ _).trans
     (mul_one (M := (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj Z) _)
 

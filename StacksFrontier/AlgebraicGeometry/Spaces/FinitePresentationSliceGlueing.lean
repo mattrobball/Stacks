@@ -14,13 +14,15 @@ Stacks 0E8Z between algebraic spaces of finite presentation over the base and th
 product `FP_U ×_{FP_V} FP_W`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace FinitePresentationSpacesOver
 
@@ -28,7 +30,7 @@ open CategoryTheory.SubterminalGlueing
 
 attribute [local instance] BigFppfOver.hasSheafify_type
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {Z U W V : BigFppfOver B S hS}
 
 variable (hZ : IsTerminal Z) {jU : U ⟶ Z} {jW : W ⟶ Z} [Mono jU] [Mono jW] {iU : V ⟶ U}
@@ -38,13 +40,13 @@ section Cover
 
 /-! ### The equivalence -/
 
-variable (hjU : IsOpenImmersion ((BigFppfOver.toScheme B S hS).map jU))
-  (hjW : IsOpenImmersion ((BigFppfOver.toScheme B S hS).map jW))
+variable (hjU : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map jU))
+  (hjW : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map jW))
   (hsurj : ∀ x : (BigFppfOver.toScheme B S hS).obj Z,
     x ∈ Set.range ((BigFppfOver.toScheme B S hS).map jU) ∨
       x ∈ Set.range ((BigFppfOver.toScheme B S hS).map jW))
-  (hUopen : IsOpenImmersion (B.inclusion.map U.hom))
-  (hWopen : IsOpenImmersion (B.inclusion.map W.hom))
+  (hUopen : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map U.hom))
+  (hWopen : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map W.hom))
   (hScov : ∀ x : S, x ∈ Set.range (B.inclusion.map U.hom) ∨
     x ∈ Set.range (B.inclusion.map W.hom))
 
@@ -75,3 +77,4 @@ end FinitePresentationSpacesOver
 end AlgebraicGeometry
 
 end
+end Stacks

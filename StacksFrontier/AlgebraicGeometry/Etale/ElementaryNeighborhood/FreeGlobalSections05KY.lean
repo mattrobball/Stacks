@@ -82,11 +82,12 @@ here by Stacks 0593.
 * [Stacks Project, Tag 0593](https://stacks.math.columbia.edu/tag/0593)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -248,9 +249,9 @@ theorem exists_etale_neighborhood_with_free_globalSections
       Y.toBase).residueFieldMap x') := by
     rw [Scheme.residueFieldMap_comp]
     exact IsIso.comp_isIso'
-      ((Y.toBase.isIso_residueFieldMap_congr hx'fst).mpr (Y.isElementary_iff.mp hYel))
-      ((pullback.fst h (W.scheme.fromSpecStalk W.point)).isIso_residueFieldMap_of_surjectiveOnStalks
-        x')
+      (((AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_congr Y.toBase hx'fst)).mpr (Y.isElementary_iff.mp hYel))
+      ((AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_of_surjectiveOnStalks (pullback.fst h (W.scheme.fromSpecStalk W.point))
+        x'))
   -- finite presentation of the structure morphism to the spectrum of the local ring
   have hfp : FinitePresentation (pullback.snd h (W.scheme.fromSpecStalk W.point)) :=
     ⟨MorphismProperty.IsStableUnderBaseChange.of_isPullback
@@ -272,3 +273,4 @@ theorem exists_etale_neighborhood_with_free_globalSections
 end AlgebraicGeometry
 
 end
+end Stacks

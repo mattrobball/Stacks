@@ -42,13 +42,15 @@ isomorphism, are the first two components of the omnibus statement of Stacks 09Q
 * [Stacks Project, Tag 09QH](https://stacks.math.columbia.edu/tag/09QH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Pretriangulated
+open scoped _root_.CategoryTheory.Pretriangulated
 
 section Generator
 
@@ -61,23 +63,23 @@ produces a factorization of any map from a shift of the generator through the so
 injectivity one degree down kills the connecting map — so the weak generation hypothesis makes
 the cone zero. -/
 theorem isIso_of_generator_hom_bijective (generator : C)
-    (hgenerator : (ObjectProperty.singleton generator).IsWeakTriangulatedGenerator)
+    (hgenerator : (ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton generator)))
     {source target : C} (morphism : source ⟶ target)
     (hhom : ∀ object, (ObjectProperty.singleton generator).shiftClosure ℤ object →
       Function.Bijective (fun map : object ⟶ source => map ≫ morphism)) : IsIso morphism := by
   let property := (ObjectProperty.singleton generator).shiftClosure ℤ
-  obtain ⟨cone, next, boundary, htriangle⟩ := distinguished_cocone_triangle morphism
-  refine (Triangle.isZero₃_iff_isIso₁ _ htriangle).1 (hgenerator _ fun {object} map hobject => ?_)
-  have hzero : boundary ≫ morphism⟦(1 : ℤ)⟧' = 0 := comp_distTriang_mor_zero₃₁ _ htriangle
+  obtain ⟨cone, next, boundary, htriangle⟩ := Pretriangulated.distinguished_cocone_triangle morphism
+  refine (Pretriangulated.Triangle.isZero₃_iff_isIso₁ _ htriangle).1 (hgenerator _ fun {object} map hobject => ?_)
+  have hzero : boundary ≫ morphism⟦(1 : ℤ)⟧' = 0 := Pretriangulated.comp_distTriang_mor_zero₃₁ _ htriangle
   have hboundary : map ≫ boundary = 0 := by
     refine eq_zero_of_comp_shift_map_eq_zero (b := morphism) (fun other hother => ?_) _ ?_
     · exact (hhom _ (property.le_shift (-1 : ℤ) _ hobject)).1 (by simpa using hother)
     · simp only [Category.assoc, hzero, comp_zero]
-  obtain ⟨lift, hlift⟩ := Triangle.coyoneda_exact₃ _ htriangle map hboundary
+  obtain ⟨lift, hlift⟩ := Pretriangulated.Triangle.coyoneda_exact₃ _ htriangle map hboundary
   obtain ⟨preimage, hpreimage⟩ := (hhom _ hobject).2 lift
   rw [hlift, ← hpreimage, Category.assoc]
   change preimage ≫ (morphism ≫ next) = 0
-  have hnext : morphism ≫ next = 0 := comp_distTriang_mor_zero₁₂ _ htriangle
+  have hnext : morphism ≫ next = 0 := Pretriangulated.comp_distTriang_mor_zero₁₂ _ htriangle
   rw [hnext, comp_zero]
 
 end Generator
@@ -110,7 +112,7 @@ universe. -/
 theorem preservesCoproducts_of_compact_pullback (pullback : D ⥤ C) (pushforward : C ⥤ D)
     [pullback.Additive] [pushforward.Additive] [pullback.CommShift ℤ]
     (adjunction : pullback ⊣ pushforward) (generator : D)
-    (hgenerator : (ObjectProperty.singleton generator).IsWeakTriangulatedGenerator)
+    (hgenerator : (ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton generator)))
     (hcompact : IsCompactObject.{w} generator)
     (hpullback : IsCompactObject.{w} (pullback.obj generator)) (index : Type w) :
     PreservesColimitsOfShape (Discrete index) pushforward := by
@@ -160,3 +162,4 @@ end Adjunction
 end CategoryTheory.Pretriangulated
 
 end
+end Stacks

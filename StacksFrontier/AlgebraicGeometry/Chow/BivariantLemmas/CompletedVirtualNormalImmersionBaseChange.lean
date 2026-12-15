@@ -37,7 +37,7 @@ The counterpart of the base-change clause of Stacks 0FBK, for a cartesian square
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction Stacks.AlgebraicGeometry.ReflexiveModules
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.AlgebraicGeometry.ReflexiveModules
 
 universe u
 
@@ -203,7 +203,7 @@ theorem completedBivariantTransport_completedBivariantRestriction_completedVirtu
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
     haveI : IsLocallyNoetherian Z' := LocallyOfFiniteType.isLocallyNoetherian sZ'
     haveI : IsLocallyNoetherian X' := LocallyOfFiniteType.isLocallyNoetherian (f ≫ sX)
-    haveI : IsLocallyNoetherian (pullback i f) :=
+    haveI : IsLocallyNoetherian (Limits.pullback i f) :=
       LocallyOfFiniteType.isLocallyNoetherian (pullback.fst i f ≫ sZ)
     completedBivariantTransport C (pullback.fst i f ≫ sZ) sZ' (f ≫ sX) (pullback.snd i f)
         (pullbackSnd_comp_structureMorphism_eq C sZ sX i hi f) i₂ hi₂ sq.flip.isoPullback.symm
@@ -216,7 +216,7 @@ theorem completedBivariantTransport_completedBivariantRestriction_completedVirtu
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   have : IsLocallyNoetherian Z' := LocallyOfFiniteType.isLocallyNoetherian sZ'
   have : IsLocallyNoetherian X' := LocallyOfFiniteType.isLocallyNoetherian (f ≫ sX)
-  have : IsLocallyNoetherian (pullback i f) :=
+  have : IsLocallyNoetherian (Limits.pullback i f) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst i f ≫ sZ)
   refine completedBivariantSequence_injective C (gysinSystemOfInvertible C) _ _ _ _
     (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C)
@@ -252,11 +252,11 @@ for the chosen fibre product.** The restriction (Stacks 0F9Z) of `c(Z ⟶ X, �
 along `f : X' ⟶ X` is `c(Z ×_X X' ⟶ X', g^*𝒩)`, for any open `V ⊆ X'` through which
 `Z ×_X X' ⟶ X'` factors as a closed immersion. -/
 theorem completedBivariantRestriction_completedVirtualNormalGysinClassOfOpen (V : X'.Opens)
-    (iV : pullback i f ⟶ V.toScheme) [IsClosedImmersion iV] (hV : iV ≫ V.ι = pullback.snd i f) :
+    (iV : Limits.pullback i f ⟶ V.toScheme) [IsClosedImmersion iV] (hV : iV ≫ V.ι = pullback.snd i f) :
     haveI : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian sZ
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
     haveI : IsLocallyNoetherian X' := LocallyOfFiniteType.isLocallyNoetherian (f ≫ sX)
-    haveI : IsLocallyNoetherian (pullback i f) :=
+    haveI : IsLocallyNoetherian (Limits.pullback i f) :=
       LocallyOfFiniteType.isLocallyNoetherian (pullback.fst i f ≫ sZ)
     completedBivariantRestrictionViaSequence C sZ sX i hi f
         (completedVirtualNormalGysinClassOfOpen C sZ sX i hi U i' hU 𝒩) =
@@ -266,7 +266,7 @@ theorem completedBivariantRestriction_completedVirtualNormalGysinClassOfOpen (V 
   have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian sZ
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   have : IsLocallyNoetherian X' := LocallyOfFiniteType.isLocallyNoetherian (f ≫ sX)
-  have : IsLocallyNoetherian (pullback i f) :=
+  have : IsLocallyNoetherian (Limits.pullback i f) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst i f ≫ sZ)
   refine completedBivariantSequence_injective C (gysinSystemOfInvertible C) _ _ _ _
     (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C)
@@ -292,7 +292,7 @@ theorem completedBivariantRestriction_completedVirtualNormalGysinClassOfImmersio
     haveI : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian sZ
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
     haveI : IsLocallyNoetherian X' := LocallyOfFiniteType.isLocallyNoetherian (f ≫ sX)
-    haveI : IsLocallyNoetherian (pullback i f) :=
+    haveI : IsLocallyNoetherian (Limits.pullback i f) :=
       LocallyOfFiniteType.isLocallyNoetherian (pullback.fst i f ≫ sZ)
     completedBivariantRestrictionViaSequence C sZ sX i hi f
         (completedVirtualNormalGysinClassOfImmersion C sZ sX i hi 𝒩) =
@@ -310,8 +310,8 @@ end ChosenBaseChange
 section RestrictionExcess
 
 variable {X' : Scheme.{u}} (f : X' ⟶ X) [LocallyOfFiniteType f] (N : VirtualNormalBundle i)
-  (𝒩' : VirtualNormalBundle (pullback.snd i f)) (Eb : (pullback i f).Modules)
-  [SheafOfModules.IsFiniteLocallyFree.{u, u, u} Eb]
+  (𝒩' : VirtualNormalBundle (pullback.snd i f)) (Eb : (Limits.pullback i f).Modules)
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} Eb]
   (inc : 𝒩'.bundle ⟶ (modulePullback (pullback.fst i f).toLRSHom.toShHom).obj N.bundle)
   (pr : (modulePullback (pullback.fst i f).toLRSHom.toShHom).obj N.bundle ⟶ Eb)
 
@@ -331,7 +331,7 @@ c(Z' → X', N') in A^*(Z' → X')^∧ for the chosen base change Z' = Z ×_X X'
 normal bundles N, N' of arbitrary rank and a short exact sequence 0 → N' → g^*N → E → 0 of finite \
 locally free modules whose dual square against the conormal sheaves commutes"]
 theorem completedVirtualNormalGysinRestrictionOfOpen_eq_of_isTopChernComposition (V : X'.Opens)
-    (iV : pullback i f ⟶ V.toScheme) [IsClosedImmersion iV] (hV : iV ≫ V.ι = pullback.snd i f)
+    (iV : Limits.pullback i f ⟶ V.toScheme) [IsClosedImmersion iV] (hV : iV ≫ V.ι = pullback.snd i f)
     (w : inc ≫ pr = 0) (hseq : (ShortComplex.mk inc pr w).ShortExact)
     (hcomm : pullbackDualMap (pullback.fst i f) N.bundle ≫
         dualMap inc ≫ 𝒩'.surjection =
@@ -341,7 +341,7 @@ theorem completedVirtualNormalGysinRestrictionOfOpen_eq_of_isTopChernComposition
     haveI : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian sZ
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
     haveI : IsLocallyNoetherian X' := LocallyOfFiniteType.isLocallyNoetherian (f ≫ sX)
-    haveI : IsLocallyNoetherian (pullback i f) :=
+    haveI : IsLocallyNoetherian (Limits.pullback i f) :=
       LocallyOfFiniteType.isLocallyNoetherian (pullback.fst i f ≫ sZ)
     completedBivariantRestrictionViaSequence C sZ sX i hi f
         (completedVirtualNormalGysinClassOfOpen C sZ sX i hi U i' hU N) =
@@ -357,7 +357,7 @@ theorem completedVirtualNormalGysinRestrictionOfOpen_eq_of_isTopChernComposition
   have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian sZ
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   have : IsLocallyNoetherian X' := LocallyOfFiniteType.isLocallyNoetherian (f ≫ sX)
-  have : IsLocallyNoetherian (pullback i f) :=
+  have : IsLocallyNoetherian (Limits.pullback i f) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst i f ≫ sZ)
   rw [completedBivariantRestriction_completedVirtualNormalGysinClassOfOpen C sZ sX i hi U i' hU f N
     V iV hV]

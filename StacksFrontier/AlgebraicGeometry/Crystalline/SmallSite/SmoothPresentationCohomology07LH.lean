@@ -66,6 +66,7 @@ the base-changed modules are transported from the cosimplicial side.
 * [Stacks Project, Lemma 60.17.5, Tag 07L5](https://stacks.math.columbia.edu/tag/07L5)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -75,12 +76,13 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory DividedPowers Simplicial
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.DividedPowers Simplicial
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace Crystalline
+open scoped _root_.Crystalline
 
 section Canonical
 
@@ -114,15 +116,15 @@ variable {p : ℕ} {D : Type u} [CommRing D] {Om : Type u} [AddCommGroup Om] [Mo
 theorem horizontal_symm_comp (nabla₁ : CompletedConnection p D Om d N₁)
     (nabla₂ : CompletedConnection p D Om d N₂) (nabla : CompletedConnection p D Om d N)
     (e₁ : N₁ →ₗ[D] N) (e₂ : N₂ ≃ₗ[D] N)
-    (h₁ : ∀ x, nabla (e₁ x) = AdicCompletion.map (pAdicIdeal (A := D) p)
+    (h₁ : ∀ x, nabla (e₁ x) = AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p)
       (TensorProduct.map e₁ (LinearMap.id (R := D) (M := Om))) (nabla₁ x))
-    (h₂ : ∀ y, nabla (e₂ y) = AdicCompletion.map (pAdicIdeal (A := D) p)
+    (h₂ : ∀ y, nabla (e₂ y) = AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p)
       (TensorProduct.map e₂.toLinearMap (LinearMap.id (R := D) (M := Om))) (nabla₂ y))
     (x : N₁) :
-    nabla₂ (e₂.symm (e₁ x)) = AdicCompletion.map (pAdicIdeal (A := D) p)
+    nabla₂ (e₂.symm (e₁ x)) = AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p)
       (TensorProduct.map (e₂.symm.toLinearMap ∘ₗ e₁) (LinearMap.id (R := D) (M := Om)))
         (nabla₁ x) := by
-  have h := congrArg (AdicCompletion.map (pAdicIdeal (A := D) p)
+  have h := congrArg (AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p)
     (TensorProduct.map e₂.symm.toLinearMap (LinearMap.id (R := D) (M := Om))))
     (h₂ (e₂.symm (e₁ x)))
   rw [LinearEquiv.apply_symm_apply, h₁, AdicCompletion.map_comp_apply,
@@ -138,7 +140,7 @@ end CompletedConnection
 namespace FormsData.ConnModule
 
 variable {p : ℕ} {R R' : FormsData.{u} p} (g : FormsData.Hom R R') (M : ConnModule R)
-  {N : Type u} [AddCommGroup N] [Module R'.ring N] [IsAdicComplete (pAdicIdeal (A := R'.ring) p) N]
+  {N : Type u} [AddCommGroup N] [Module R'.ring N] [IsAdicComplete (DividedPowers.pAdicIdeal (A := R'.ring) p) N]
 
 /-- **The linear extension `(D' ⊗_D M)^∧ → N` of a semilinear map `μ : M → N`** into a
 `p`-adically complete `D'`-module, `b ⊗ m ↦ b • μ m`. -/
@@ -163,7 +165,7 @@ theorem baseChangeLift_horizontal (mu : M.carrier →ₛₗ[g.toRingHom] N)
       adicCompletionMapₛₗ (TensorProduct.map mu (g.psi 1))
         (CompletedConnection.pAdicIdeal_map_le p R.ring R'.ring) (M.nabla m)))
     (x : (M.baseChange g).carrier) :
-    nablaN (baseChangeLift g M mu x) = AdicCompletion.map (pAdicIdeal (A := R'.ring) p)
+    nablaN (baseChangeLift g M mu x) = AdicCompletion.map (DividedPowers.pAdicIdeal (A := R'.ring) p)
       (TensorProduct.map (baseChangeLift g M mu) (LinearMap.id (R := R'.ring) (M := R'.Om 1)))
       ((M.baseChange g).nabla x) := by
   let : Algebra R.ring R'.ring := g.toRingHom.toAlgebra
@@ -186,10 +188,10 @@ def homOfLifts (g₂ : FormsData.Hom R R')
     (nablaN : CompletedConnection p R'.ring (R'.Om 1) R'.diff N)
     (L₁ : (M.baseChange g).carrier →ₗ[R'.ring] N) (L₂ : (M.baseChange g₂).carrier →ₗ[R'.ring] N)
     (h₂ : Function.Bijective L₂)
-    (hL₁ : ∀ x, nablaN (L₁ x) = AdicCompletion.map (pAdicIdeal (A := R'.ring) p)
+    (hL₁ : ∀ x, nablaN (L₁ x) = AdicCompletion.map (DividedPowers.pAdicIdeal (A := R'.ring) p)
       (TensorProduct.map L₁ (LinearMap.id (R := R'.ring) (M := R'.Om 1)))
           ((M.baseChange g).nabla x))
-    (hL₂ : ∀ x, nablaN (L₂ x) = AdicCompletion.map (pAdicIdeal (A := R'.ring) p)
+    (hL₂ : ∀ x, nablaN (L₂ x) = AdicCompletion.map (DividedPowers.pAdicIdeal (A := R'.ring) p)
       (TensorProduct.map L₂ (LinearMap.id (R := R'.ring) (M := R'.Om 1)))
         ((M.baseChange g₂).nabla x)) :
     Hom (M.baseChange g) (M.baseChange g₂) where
@@ -197,7 +199,7 @@ def homOfLifts (g₂ : FormsData.Hom R R')
   horizontal x := CompletedConnection.horizontal_symm_comp _ _ nablaN L₁
     (LinearEquiv.ofBijective L₂ h₂) hL₁ hL₂ x
 
-omit [IsAdicComplete (pAdicIdeal (A := R'.ring) p) N] in
+omit [IsAdicComplete (DividedPowers.pAdicIdeal (A := R'.ring) p) N] in
 /-- `L₂⁻¹ ∘ L₁` is bijective when `L₁` is. -/
 theorem homOfLifts_bijective (g₂ : FormsData.Hom R R')
     (nablaN : CompletedConnection p R'.ring (R'.Om 1) R'.diff N)
@@ -206,7 +208,7 @@ theorem homOfLifts_bijective (g₂ : FormsData.Hom R R')
     Function.Bijective (homOfLifts g M g₂ nablaN L₁ L₂ h₂ hL₁ hL₂).toLinearMap :=
   (LinearEquiv.ofBijective L₂ h₂).symm.bijective.comp h₁
 
-omit [IsAdicComplete (pAdicIdeal (A := R'.ring) p) N] in
+omit [IsAdicComplete (DividedPowers.pAdicIdeal (A := R'.ring) p) N] in
 /-- **A base change identified with a module whose de Rham complex receives a quasi-isomorphism
 from that of `M` is a quasi-isomorphism.**  Let `L : (D' ⊗_D M)^∧ → N` be a horizontal bijection
 extending `μ : M → N`, and `row : M ⊗^∧_D Ω^*_D → N ⊗^∧_{D'} Ω^*_{D'}` the map `m ⊗ ω ↦ μ m ⊗ ψ ω`.
@@ -215,7 +217,7 @@ theorem quasiIso_baseChangeHom_of_lift (nablaN : CompletedConnection p R'.ring (
     (hsqN : CompletedDeRham.IsSquareZero p R'.ring R'.Om R'.wedge R'.deRham N nablaN
       R'.isGradedLeibniz)
     (L : (M.baseChange g).carrier →ₗ[R'.ring] N) (hL : Function.Bijective L)
-    (hLh : ∀ x, nablaN (L x) = AdicCompletion.map (pAdicIdeal (A := R'.ring) p)
+    (hLh : ∀ x, nablaN (L x) = AdicCompletion.map (DividedPowers.pAdicIdeal (A := R'.ring) p)
       (TensorProduct.map L (LinearMap.id (R := R'.ring) (M := R'.Om 1))) ((M.baseChange g).nabla x))
     (mu : M.carrier →ₛₗ[g.toRingHom] N)
     (hLmu : ∀ m, (letI : Algebra R.ring R'.ring := g.toRingHom.toAlgebra
@@ -299,7 +301,7 @@ instance canonicalFormsDataModule (b : ℕ) :
 /-- **The linear extension `(D(b) ⊗_{D(0), φ} M(0))^∧ → M(b)` of a transition map**
 `M(φ) : M(0) → M(b)`, for `φ : ⦋0⦌ ⟶ ⦋b⦌`. -/
 def mapLift {b : ℕ} (φ : ⦋0⦌ ⟶ ⦋b⦌)
-    [IsAdicComplete (pAdicIdeal (A := (presTowerFormsData s f₀ b).ring) s.p) (V.carrier b)] :
+    [IsAdicComplete (DividedPowers.pAdicIdeal (A := (presTowerFormsData s f₀ b).ring) s.p) (V.carrier b)] :
     ((degreeZeroConnModule s V nabla hcomplete hint).baseChange
       (presTowerReindexHom s f₀ hf₀ φ)).carrier →ₗ[(presTowerFormsData s f₀ b).ring] V.carrier b :=
   FormsData.ConnModule.baseChangeLift (presTowerReindexHom s f₀ hf₀ φ)
@@ -307,7 +309,7 @@ def mapLift {b : ℕ} (φ : ⦋0⦌ ⟶ ⦋b⦌)
 
 /-- **The linear extension of a horizontal transition map is horizontal.** -/
 theorem mapLift_horizontal {b : ℕ} (φ : ⦋0⦌ ⟶ ⦋b⦌)
-    [IsAdicComplete (pAdicIdeal (A := (presTowerFormsData s f₀ b).ring) s.p) (V.carrier b)]
+    [IsAdicComplete (DividedPowers.pAdicIdeal (A := (presTowerFormsData s f₀ b).ring) s.p) (V.carrier b)]
     (nablab : CompletedConnection s.p
         ((envelopeDPAlgebra s (f₀)).completedRing s.p b)
         ((envelopeDPAlgebra s (f₀)).forms s.p 1 b)
@@ -316,7 +318,7 @@ theorem mapLift_horizontal {b : ℕ} (φ : ⦋0⦌ ⟶ ⦋b⦌)
     (x : ((degreeZeroConnModule s V nabla hcomplete hint).baseChange
       (presTowerReindexHom s f₀ hf₀ φ)).carrier) :
     nablab (mapLift s hf₀ V nabla hcomplete hint φ x) = AdicCompletion.map
-      (pAdicIdeal (A := (presTowerFormsData s f₀ b).ring) s.p)
+      (DividedPowers.pAdicIdeal (A := (presTowerFormsData s f₀ b).ring) s.p)
       (TensorProduct.map (mapLift s hf₀ V nabla hcomplete hint φ)
         (LinearMap.id (R := (presTowerFormsData s f₀ b).ring) (M := (presTowerFormsData s f₀ b).Om
             1)))
@@ -343,14 +345,14 @@ variable
       (m : V.carrier 0),
     letI := (envelopeDPAlgebra s (f₀)).coprojectionAlgebra s.p b
     beta b (AdicCompletion.of
-        (pAdicIdeal (A := (envelopeDPAlgebra s (f₀)).completedRing s.p b) s.p)
+        (DividedPowers.pAdicIdeal (A := (envelopeDPAlgebra s (f₀)).completedRing s.p b) s.p)
         ((envelopeDPAlgebra s (f₀)).completedRing s.p b
             ⊗[(envelopeDPAlgebra s (f₀)).completedRing s.p 0] V.carrier 0)
         (x ⊗ₜ[(envelopeDPAlgebra s (f₀)).completedRing s.p 0] m)) =
       x • V.map (CosimplicialDPAlgebra.coprojection b) m)
   (hδ : ∀ m, V.baseChangeConnection nabla beta 1 (V.map (SimplexCategory.const ⦋0⦌ ⦋1⦌ 1) m) =
     V.tensorMap (SimplexCategory.const ⦋0⦌ ⦋1⦌ 1) 1 (nabla m))
-  [IsAdicComplete (pAdicIdeal (A := (presTowerFormsData s f₀ 1).ring) s.p) (V.carrier 1)]
+  [IsAdicComplete (DividedPowers.pAdicIdeal (A := (presTowerFormsData s f₀ 1).ring) s.p) (V.carrier 1)]
 
 include hbeta hδ in
 /-- **The stratification** on the base changes of `M(0)` along the two coprojections
@@ -419,13 +421,13 @@ def degreeZeroComplexIso :
         nabla ((envelopeDPAlgebra s (f₀)).isGradedLeibniz s.p 0) i x
     rw [h]
 
-omit [IsAdicComplete (pAdicIdeal (A := (presTowerFormsData s f₀ 1).ring) s.p) (V.carrier 1)] in
+omit [IsAdicComplete (DividedPowers.pAdicIdeal (A := (presTowerFormsData s f₀ 1).ring) s.p) (V.carrier 1)] in
 include hbeta in
 /-- **The base change along the coprojection `σ_b : D(0) → D(b)` is a quasi-isomorphism** as soon
 as the coprojection of the double complex `M(0) ⊗^∧ Ω^*_{D(0)} → M(b) ⊗^∧ Ω^*_{D(b)}` is one and
 the linear extension of `M(σ_b)` identifies the base change with `M(b)`. -/
 theorem quasiIso_baseChangeHom_coprojection
-    (b : ℕ) [IsAdicComplete (pAdicIdeal (A := (presTowerFormsData s f₀ b).ring) s.p) (V.carrier b)]
+    (b : ℕ) [IsAdicComplete (DividedPowers.pAdicIdeal (A := (presTowerFormsData s f₀ b).ring) s.p) (V.carrier b)]
     (hbij : Function.Bijective
       (mapLift s hf₀ V nabla hcomplete hint (SimplexCategory.const ⦋0⦌ ⦋b⦌ 0)))
     [hq : QuasiIso ((V.baseChangePair nabla beta hbeta hδ hint).rowFromZeroHom b)] :
@@ -456,8 +458,9 @@ end CosimplicialCompletedModule
 end Crystalline
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
-open AlgebraicGeometry CohomologyRestriction
+open _root_.AlgebraicGeometry CohomologyRestriction
 
 variable {S : GlobalCrystallineSituation.{u}} [IsAffine S.X] [IsAffine S.S.scheme]
   (hp : IsNilpotent (S.p : Γ(S.X, ⊤))) [WholeSpacePresentation S hp] (Fc : QuasiCoherentCrystal S)
@@ -472,7 +475,7 @@ instance crystalCanonicalFormsDataModule (b : ℕ) :
 /-- `M(b)` is `p`-adically complete over the ring of `Crystalline.presTowerFormsData`. -/
 instance crystalCanonicalFormsDataComplete (b : ℕ) :
     IsAdicComplete
-      (pAdicIdeal (A := (presTowerFormsData (affineSituation S hp) (wholeSpacePresentation S hp)
+      (DividedPowers.pAdicIdeal (A := (presTowerFormsData (affineSituation S hp) (wholeSpacePresentation S hp)
           b).ring)
         (affineSituation S hp).p)
       ((wholeSpaceCosimplicialModule hp Fc).carrier b) :=
@@ -502,7 +505,7 @@ theorem bijective_crystalMapLift {b : ℕ} (φ : ⦋0⦌ ⟶ ⦋b⦌) :
   have hM : IsSurjectiveComparison Fc.obj.val :=
     isSurjectiveComparison_of_isSheafCrystal Fc.property.2
   refine FormsData.ConnModule.bijective_baseChangeLift _ _ _
-    (_root_.Crystalline.uniformLevel (affineSituation S hp)) fun e ↦ ?_
+    (uniformLevel (affineSituation S hp)) fun e ↦ ?_
   let := (presTowerReindexHom (affineSituation S hp) (wholeSpacePresentation S hp)
           (wholeSpacePresentation_surjective S hp) φ).toRingHom.toAlgebra
   refine bijective_adicQuotientMap_tensorLiftₛₗ (affineSituation S hp).p _
@@ -580,11 +583,11 @@ attribute [local instance] tensorPowerEnvelopeAlgebraInstance presentationEnvelo
 
 variable {P' : Type u} [CommRing P'] [Algebra (affineSituation S hp).A P']
   (f' : P' →ₐ[(affineSituation S hp).A] (affineSituation S hp).C) (hf' : Function.Surjective f')
-  (a : AdicCompletion (pAdicIdeal (A := (tensorPowerEnvelope (affineSituation S hp)
+  (a : AdicCompletion (DividedPowers.pAdicIdeal (A := (tensorPowerEnvelope (affineSituation S hp)
         (wholeSpacePresentation S hp) 0).object) (affineSituation S hp).p)
       (tensorPowerEnvelope (affineSituation S hp)
         (wholeSpacePresentation S hp) 0).object →ₐ[(affineSituation S hp).A]
-    AdicCompletion (pAdicIdeal (A := (presentationEnvelope (affineSituation S hp) f').object)
+    AdicCompletion (DividedPowers.pAdicIdeal (A := (presentationEnvelope (affineSituation S hp) f').object)
         (affineSituation S hp).p) (presentationEnvelope (affineSituation S hp) f').object)
   (ha : IsDPMorphism (completionDividedPowers (affineSituation S hp).p
       (tensorPowerEnvelope (affineSituation S hp)
@@ -678,3 +681,4 @@ end SmoothPresentation
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

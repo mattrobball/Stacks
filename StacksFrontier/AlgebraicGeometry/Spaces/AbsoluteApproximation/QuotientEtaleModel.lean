@@ -44,16 +44,18 @@ change `W_i ⟶ U_i` is étale for `i` large; and if `W` is a scheme, then by St
 * [Stacks Project, Tag 07SR](https://stacks.math.columbia.edu/tag/07SR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
 
 namespace EtaleRelationSystem
 
@@ -80,13 +82,13 @@ theorem exists_morphismDescentSystem_of_isEtale {I : Type u} [Preorder I] [Nonem
     (hFp : IsFinitePresentation B S hS Y.hom) (hEt : IsEtale B S hS Y.hom) :
     ∃ (i₀ : I) (Y₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (y : Y₀ ⟶ E.quotient.obj (op i₀)),
       IsAlgebraicSpace B S hS Y₀ ∧ IsFinitePresentation B S hS y ∧
-      (∃ e : Y.left ≅ pullback (limit.π E.quotient (op i₀)) y,
+      (∃ e : Y.left ≅ Limits.pullback (limit.π E.quotient (op i₀)) y,
         e.hom ≫ pullback.fst _ _ = Y.hom) ∧
       (∃ (i : I) (le : i₀ ≤ i), IsEtale B S hS (pullback.fst (E.quotient.map (homOfLE le).op) y)) ∧
       (Y.left.IsRepresentable → ∃ (i : I) (le : i₀ ≤ i),
-        (pullback (E.quotient.map (homOfLE le).op) y).IsRepresentable) := by
+        (Limits.pullback (E.quotient.map (homOfLE le).op) y).IsRepresentable) := by
   -- étaleness of `a` and `b` agree when `a ≫ fst = b` for a pullback projection along `𝟙`
-  have hfst : ∀ {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g : G ⟶ H) (a : F ⟶ pullback g (𝟙 H))
+  have hfst : ∀ {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g : G ⟶ H) (a : F ⟶ Limits.pullback g (𝟙 H))
       (b : F ⟶ G), a ≫ pullback.fst g (𝟙 H) = b → (IsEtale B S hS a ↔ IsEtale B S hS b) := by
     rintro F G H g a b rfl
     refine ⟨fun h => isEtale_comp B S hS h (isEtale_of_isIso B S hS _), fun h => ?_⟩
@@ -146,3 +148,4 @@ end EtaleRelationSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

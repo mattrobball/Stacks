@@ -34,9 +34,10 @@ Yoneda embedding), reached by `import all` rather than duplicated.
 * [Stacks Project, Tag 0AIN](https://stacks.math.columbia.edu/tag/0AIN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -59,9 +60,9 @@ fppf site of `S` with reduced underlying scheme maps to `X` by a representable t
 theorem exists_siteReduction_of_isAffineFormalAlgebraicSpace
     (X : FppfSheaf B S hS) (hX : IsAffineFormalAlgebraicSpace B S hS X) :
     ∃ (T : BigFppfOver B S hS)
-      (r : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X),
+      (r : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X),
       IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
-      IsReduced ((BigFppfOver.toScheme B S hS).obj T) ∧
+      AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj T) ∧
       Space.IsRepresentableThickeningULift.{u + 1} B S hS r.hom := by
   classical
   obtain ⟨I, pre, hne, hdir, D, hD, ⟨e⟩⟩ := hX.2
@@ -70,7 +71,7 @@ theorem exists_siteReduction_of_isAffineFormalAlgebraicSpace
   let _ : IsDirected I (· ≤ ·) := hdir
   let JT := BigFppfOver.topology B S hS
   let _ : JT.Subcanonical := bigFppfOver_subcanonical B S hS
-  let F := Sheaf.sheafifiedYoneda JT
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda JT
   let P := MorphismProperty.inverseImage
     (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
     (BigFppfOver.toScheme B S hS)
@@ -80,7 +81,7 @@ theorem exists_siteReduction_of_isAffineFormalAlgebraicSpace
   let _ : F.Full := inferInstance
   let _ : F.Faithful := inferInstance
   let _ : PreservesLimitsOfShape WalkingCospan F := by
-    dsimp [F, Sheaf.sheafifiedYoneda]
+    dsimp [F, CategoryTheory.Sheaf.sheafifiedYoneda]
     infer_instance
   let i₀ : I := Classical.arbitrary I
   let T₀ : BigFppfOver B S hS := (BigAffineFppf.inclusion B S hS).obj (D.obj i₀)
@@ -106,3 +107,4 @@ theorem exists_siteReduction_of_isAffineFormalAlgebraicSpace
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

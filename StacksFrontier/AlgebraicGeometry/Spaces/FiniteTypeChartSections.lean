@@ -54,15 +54,17 @@ members into generation over the chart.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### A jointly faithfully flat finite family of affine charts inside a covering sieve -/
@@ -71,10 +73,10 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 whose restriction maps on regular functions are jointly faithfully flat: the members of the
 finite affine refinement are étale, hence flat, and jointly surjective. -/
 public theorem exists_finite_affine_faithfullyFlat_pi_le {U : SmallEtale B S hS F}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
     {T : Sieve U} (hT : T ∈ SmallEtale.topology B S hS F U) :
     ∃ (n : ℕ) (z : Fin n → SmallEtale B S hS F) (φ : ∀ i, z i ⟶ U),
-      (∀ i, IsAffine
+      (∀ i, AlgebraicGeometry.IsAffine
           ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (z i))) ∧
         (∀ i, T (φ i)) ∧
         (RingHom.pi fun i => chartRestrict (hF := hF) (φ i)).FaithfullyFlat := by
@@ -82,12 +84,12 @@ public theorem exists_finite_affine_faithfullyFlat_pi_le {U : SmallEtale B S hS 
     SmallEtale.exists_finite_affine_etale_ofArrows_le B S hS F hU hT
   obtain ⟨hcov, het⟩ := Scheme.ofArrows_mem_etalePrecoverage_iff.1 hpre
   refine ⟨n, z, φ, hzaff, hzT, ?_⟩
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)) := hU
-  have (i : Fin n) : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)) := hU
+  have (i : Fin n) : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj (z i))) := hzaff i
-  have (i : Fin n) : Flat ((BigFppfOver.toScheme B S hS).map
+  have (i : Fin n) : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map
       ((SmallEtale.toOver B S hS F).map (φ i))) :=
-    (Etale.iff_flat_and_formallyUnramified.1 (het i)).1
+    (AlgebraicGeometry.Etale.iff_flat_and_formallyUnramified.1 (het i)).1
   exact Scheme.faithfullyFlat_pi_appTop
     (fun i => (BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj (z i)))
     (fun i => (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS F).map (φ i)))
@@ -107,9 +109,9 @@ member because the module is cartesian on affine charts; so
 `Module.BaseChange.mem_range_of_forall_mem_range_of_liftBaseChange` applies. -/
 theorem mem_span_of_forall_restrict_mem_span (G : Modules.{u, u} B S hS F hF)
     (hG : IsCartesianOnAffineCharts G) {U : SmallEtale B S hS F}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
     {n : ℕ} {z : Fin n → SmallEtale B S hS F} (φ : ∀ i, z i ⟶ U)
-    (hz : ∀ i, IsAffine
+    (hz : ∀ i, AlgebraicGeometry.IsAffine
       ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (z i)))
     (hff : (RingHom.pi fun i => chartRestrict (hF := hF) (φ i)).FaithfullyFlat)
     {κ : Type*} [Finite κ] (τ : κ → G.val.obj (op U))
@@ -179,7 +181,7 @@ finite family of affine charts whose chart restrictions are jointly faithfully f
 `AlgebraicGeometry.Space.mem_span_of_forall_restrict_mem_span` descends the membership. -/
 theorem span_eq_top_of_generates (G : Modules.{u, u} B S hS F hF)
     (hG : IsCartesianOnAffineCharts G) {U : SmallEtale B S hS F}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
     {k : ℕ} (s : Fin k → G.val.obj (op U))
     (hs : PresheafOfModules.Generates (SmallEtale.topology B S hS F) G.val s) :
     Submodule.span (chartRing B S hS F hF U) (Set.range s) = ⊤ := by
@@ -197,7 +199,7 @@ theorem span_eq_top_of_generates (G : Modules.{u, u} B S hS F hF)
 the sections over that chart a finite module over the chart ring. -/
 theorem module_finite_sections_of_generates (G : Modules.{u, u} B S hS F hF)
     (hG : IsCartesianOnAffineCharts G) {U : SmallEtale B S hS F}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
     {k : ℕ} (s : Fin k → G.val.obj (op U))
     (hs : PresheafOfModules.Generates (SmallEtale.topology B S hS F) G.val s) :
     Module.Finite (chartRing B S hS F hF U) (G.val.obj (op U)) := by
@@ -215,9 +217,9 @@ span the sections over every member, and
 `AlgebraicGeometry.Space.mem_span_of_forall_restrict_mem_span` descends that to the chart. -/
 theorem module_finite_sections_of_forall_module_finite (G : Modules.{u, u} B S hS F hF)
     (hG : IsCartesianOnAffineCharts G) {W : SmallEtale B S hS F}
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
     {n : ℕ} {z : Fin n → SmallEtale B S hS F} (φ : ∀ i, z i ⟶ W)
-    (hzaff : ∀ i, IsAffine
+    (hzaff : ∀ i, AlgebraicGeometry.IsAffine
       ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (z i)))
     (hff : (RingHom.pi fun i => chartRestrict (hF := hF) (φ i)).FaithfullyFlat)
     (hfin : ∀ i, Module.Finite (chartRing B S hS F hF (z i)) (G.val.obj (op (z i)))) :
@@ -278,7 +280,7 @@ span the sections over every member, and
 theorem module_finite_sections_of_isCartesianOnAffineCharts_of_isFiniteTypeOnSite
     (G : Modules.{u, u} B S hS F hF) (hG : IsCartesianOnAffineCharts G)
     (hft : SheafOfModules.IsFiniteTypeOnSite G) (W : SmallEtale B S hS F)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
     Module.Finite (chartRing B S hS F hF W) (G.val.obj (op W)) := by
   obtain ⟨I, V, f, hcov, hgg⟩ := hft.locally_finitelyGenerated W
   obtain ⟨n, z, φ, hzaff, hzmem, hff⟩ :=
@@ -301,11 +303,11 @@ chart.  This is the form in which the finiteness of a quasi-coherent module is c
 affine étale atlas of a quasi-compact algebraic space. -/
 theorem module_finite_sections_of_coversTop (G : Modules.{u, u} B S hS F hF)
     (hG : IsCartesianOnAffineCharts G) {ι : Type*} {Y : ι → SmallEtale B S hS F}
-    (hY : ∀ i, IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (Y i)))
+    (hY : ∀ i, AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (Y i)))
     (hcov : (SmallEtale.topology B S hS F).CoversTop Y)
     (hfin : ∀ i, Module.Finite (chartRing B S hS F hF (Y i)) (G.val.obj (op (Y i))))
     (W : SmallEtale B S hS F)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
     Module.Finite (chartRing B S hS F hF W) (G.val.obj (op W)) := by
   obtain ⟨n, z, φ, hzaff, hzT, hff⟩ :=
     exists_finite_affine_faithfullyFlat_pi_le B S hS F hF hW (hcov W)
@@ -332,11 +334,11 @@ combination of the restrictions of the images of `τ`, and
 theorem surjective_val_app_of_coversTop {G H : Modules.{u, u} B S hS F hF} (q : G ⟶ H)
     (hG : IsCartesianOnAffineCharts G) (hH : IsCartesianOnAffineCharts H)
     {ι : Type*} {Y : ι → SmallEtale B S hS F}
-    (hY : ∀ i, IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (Y i)))
+    (hY : ∀ i, AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (Y i)))
     (hcov : (SmallEtale.topology B S hS F).CoversTop Y)
     (hsurj : ∀ i, Function.Surjective (q.val.app (op (Y i))))
     (W : SmallEtale B S hS F)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
     (hfin : Module.Finite (chartRing B S hS F hF W) (G.val.obj (op W))) :
     Function.Surjective (q.val.app (op W)) := by
   classical
@@ -405,9 +407,9 @@ Quasi-coherence makes the module cartesian on affine charts by Stacks 03DX(2),
 `AlgebraicGeometry.Space`'s
 `module_finite_sections_of_isCartesianOnAffineCharts_of_isFiniteTypeOnSite` concludes. -/
 theorem module_finite_sections_of_isFiniteTypeOnSite (G : Modules.{u, u} B S hS F hF)
-    (hG : G.IsQuasicoherentOnSite) (hft : SheafOfModules.IsFiniteTypeOnSite G) :
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (hft : SheafOfModules.IsFiniteTypeOnSite G) :
     ∀ W : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
         Module.Finite (chartRing B S hS F hF W) (G.val.obj (op W)) :=
   fun W hW => module_finite_sections_of_isCartesianOnAffineCharts_of_isFiniteTypeOnSite G
     (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF G hG) hft W hW
@@ -415,3 +417,4 @@ theorem module_finite_sections_of_isFiniteTypeOnSite (G : Modules.{u, u} B S hS 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

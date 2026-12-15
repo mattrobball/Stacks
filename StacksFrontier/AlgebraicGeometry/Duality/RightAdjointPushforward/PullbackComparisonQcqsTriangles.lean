@@ -45,7 +45,7 @@ the statement to three facts about the monoidal structures, each in one variable
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -99,7 +99,7 @@ theorem commShift_qcqsCompareWithPullback_of_commShift_oplaxNatTransLeft
         (isQuasicoherent_homology_derivedPullback' f)
         (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
       NatTrans.CommShift
-        (MonoidalProjectionFormula.oplaxNatTransLeft (quasiCoherentDerivedPullback' f) M) ℤ) :
+        (CategoryTheory.MonoidalProjectionFormula.oplaxNatTransLeft (quasiCoherentDerivedPullback' f) M) ℤ) :
     letI := commShift_quasiCoherentDerivedPullback f (isQuasicoherent_homology_derivedPullback' f)
       (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
     letI := (twistedInverseImageAdjunction f
@@ -119,12 +119,12 @@ theorem commShift_qcqsCompareWithPullback_of_commShift_oplaxNatTransLeft
   have := hP
   have := commShift_rightUnitorNatIso_quasiCoherentDerivedMonoidal Y
   have : ∀ (E : quasiCoherentDerivedCategory X) (K : quasiCoherentDerivedCategory Y),
-      IsIso (MonoidalProjectionFormula.projectionFormulaMap
+      IsIso (CategoryTheory.MonoidalProjectionFormula.projectionFormulaMap
         (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
           (isQuasicoherent_homology_derivedPushforward_of_qcqs f)) E K) := fun E K => by
     rw [← projectionFormulaMap_pullbackCotensorator]
     infer_instance
-  have h := MonoidalProjectionFormula.commShift_comparisonUnit
+  have h := CategoryTheory.MonoidalProjectionFormula.commShift_comparisonUnit
     (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
       (isQuasicoherent_homology_derivedPushforward_of_qcqs f)) ℤ
     (twistedInverseImageAdjunction f (isQuasicoherent_homology_derivedPushforward_of_qcqs f))

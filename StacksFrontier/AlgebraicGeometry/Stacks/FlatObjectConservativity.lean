@@ -53,49 +53,49 @@ universe u w
 
 namespace AlgebraicGeometry.Stack
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (𝒳 : AlgebraicStacks.{u, w} B S hS)
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  (𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS)
 
-local notation "𝒪" => ringStructureSheafCore B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
+local notation "𝒪" => Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
   B.topology le_rfl
 
-local notation "𝐉" => associatedTopology B S hS 𝒳.val.val.p B.topology
+local notation "𝐉" => Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS 𝒳.val.val.p B.topology
 
 /-- **The affine step.**  For a map of quasi-coherent modules and a morphism `φ : x ⟶ y` between
 objects over affine schemes, bijectivity of `f` over `y` gives bijectivity over `x`: both modules
 are cartesian, so `f` over `x` is the base change of `f` over `y`. -/
-theorem bijective_app_of_isQuasicoherentOnSite_of_affine
-    {H₁ H₂ : SheafOfModules.{u} 𝒪} (f : H₁ ⟶ H₂) (h₁ : H₁.IsQuasicoherentOnSite)
-    (h₂ : H₂.IsQuasicoherentOnSite) {x y : 𝒳.val.val.obj} (φ : x ⟶ y)
-    (hx : IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj x))
-    (hy : IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj y))
+theorem _root_.Stacks.AlgebraicGeometry.Stack.bijective_app_of_isQuasicoherentOnSite_of_affine
+    {H₁ H₂ : SheafOfModules.{u} 𝒪} (f : H₁ ⟶ H₂) (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite H₁))
+    (h₂ : (Stacks.SheafOfModules.IsQuasicoherentOnSite H₂)) {x y : 𝒳.val.val.obj} (φ : x ⟶ y)
+    (hx : IsAffine ((𝒳.val.val.p ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj x))
+    (hy : IsAffine ((𝒳.val.val.p ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj y))
     (hf : Function.Bijective (f.val.app (op y))) :
     Function.Bijective (f.val.app (op x)) := by
-  have hc₁ := isCartesianBetweenAffines_of_isQuasicoherentOnSite
+  have hc₁ := Stacks.AlgebraicGeometry.Stack.isCartesianBetweenAffines_of_isQuasicoherentOnSite
     𝒳.val.isFiberedInGroupoids H₁ h₁ φ hy hx
-  have hc₂ := isCartesianBetweenAffines_of_isQuasicoherentOnSite
+  have hc₂ := Stacks.AlgebraicGeometry.Stack.isCartesianBetweenAffines_of_isQuasicoherentOnSite
     𝒳.val.isFiberedInGroupoids H₂ h₂ φ hy hx
-  let := fibredSectionAlgebra (B := B) (S := S) (hS := hS) (p := 𝒳.val.val.p) φ
-  let := fibredSectionsModule 𝒳.val.isFiberedInGroupoids H₁ y
-  let := fibredSectionsModule 𝒳.val.isFiberedInGroupoids H₂ y
-  let := fibredSectionsModule 𝒳.val.isFiberedInGroupoids H₁ x
-  let := fibredSectionsModule 𝒳.val.isFiberedInGroupoids H₂ x
+  let := Stacks.AlgebraicGeometry.Stack.fibredSectionAlgebra (B := B) (S := S) (hS := hS) (p := 𝒳.val.val.p) φ
+  let := Stacks.AlgebraicGeometry.Stack.fibredSectionsModule 𝒳.val.isFiberedInGroupoids H₁ y
+  let := Stacks.AlgebraicGeometry.Stack.fibredSectionsModule 𝒳.val.isFiberedInGroupoids H₂ y
+  let := Stacks.AlgebraicGeometry.Stack.fibredSectionsModule 𝒳.val.isFiberedInGroupoids H₁ x
+  let := Stacks.AlgebraicGeometry.Stack.fibredSectionsModule 𝒳.val.isFiberedInGroupoids H₂ x
   -- `f` over `y`, as a linear equivalence over the functions on `y`
-  let fy : H₁.val.obj (op y) →ₗ[fibredSectionRing B S hS 𝒳.val.val.p y] H₂.val.obj (op y) :=
+  let fy : H₁.val.obj (op y) →ₗ[Stacks.AlgebraicGeometry.Stack.fibredSectionRing B S hS 𝒳.val.val.p y] H₂.val.obj (op y) :=
     (f.val.app (op y)).hom
   let ey := LinearEquiv.ofBijective fy hf
-  let T := LinearEquiv.lTensor (fibredSectionRing B S hS 𝒳.val.val.p x) ey
+  let T := LinearEquiv.lTensor (Stacks.AlgebraicGeometry.Stack.fibredSectionRing B S hS 𝒳.val.val.p x) ey
   -- the naturality square of the base change comparisons
-  have hsq : ∀ z, f.val.app (op x) (fibredSectionsBaseChange 𝒳.val.isFiberedInGroupoids H₁ φ z) =
-      fibredSectionsBaseChange 𝒳.val.isFiberedInGroupoids H₂ φ (T z) := by
+  have hsq : ∀ z, f.val.app (op x) (Stacks.AlgebraicGeometry.Stack.fibredSectionsBaseChange 𝒳.val.isFiberedInGroupoids H₁ φ z) =
+      Stacks.AlgebraicGeometry.Stack.fibredSectionsBaseChange 𝒳.val.isFiberedInGroupoids H₂ φ (T z) := by
     intro z
     induction z using TensorProduct.inductionOn with
     | add a b ha hb => simp only [map_add, ha, hb]
     | tmul c t =>
       let a : H₁.val.obj (op x) := H₁.val.map φ.op t
       let b : H₂.val.obj (op x) := H₂.val.map φ.op (f.val.app (op y) t)
-      have e₁ : fibredSectionsBaseChange 𝒳.val.isFiberedInGroupoids H₁ φ (c ⊗ₜ t) = c • a := rfl
-      have e₂ : fibredSectionsBaseChange 𝒳.val.isFiberedInGroupoids H₂ φ (T (c ⊗ₜ t)) =
+      have e₁ : Stacks.AlgebraicGeometry.Stack.fibredSectionsBaseChange 𝒳.val.isFiberedInGroupoids H₁ φ (c ⊗ₜ t) = c • a := rfl
+      have e₂ : Stacks.AlgebraicGeometry.Stack.fibredSectionsBaseChange 𝒳.val.isFiberedInGroupoids H₂ φ (T (c ⊗ₜ t)) =
           c • b := rfl
       have hab : f.val.app (op x) a = b := PresheafOfModules.naturality_apply f.val φ.op t
       rw [e₁, e₂]
@@ -111,59 +111,59 @@ theorem bijective_app_of_isQuasicoherentOnSite_of_affine
 
 /-- The objects over which the affine step applies: arrows `w ⟶ W` whose source lies over an affine
 scheme and admits a morphism to a flat object lying over an affine scheme. -/
-def goodPresieve (W : 𝒳.val.val.obj) : Presieve W := fun w _ =>
-  IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj w) ∧
-    ∃ y : 𝒳.val.val.obj, flatObject B S hS 𝒳.val y ∧
-      IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj y) ∧ Nonempty (w ⟶ y)
+def _root_.Stacks.AlgebraicGeometry.Stack.goodPresieve (W : 𝒳.val.val.obj) : Presieve W := fun w _ =>
+  IsAffine ((𝒳.val.val.p ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj w) ∧
+    ∃ y : 𝒳.val.val.obj, Stacks.AlgebraicGeometry.Stack.flatObject B S hS 𝒳.val y ∧
+      IsAffine ((𝒳.val.val.p ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj y) ∧ Nonempty (w ⟶ y)
 
 /-- **Good objects cover every object.**  Every object is covered by objects admitting a morphism
 to a flat object; a flat object is covered by flat objects over affine schemes; and every object
 is covered by objects over affine schemes. -/
-theorem goodPresieve_generate_mem (W : 𝒳.val.val.obj) :
-    Sieve.generate (goodPresieve 𝒳 W) ∈ 𝐉 W := by
+theorem _root_.Stacks.AlgebraicGeometry.Stack.goodPresieve_generate_mem (W : 𝒳.val.val.obj) :
+    Sieve.generate (Stacks.AlgebraicGeometry.Stack.goodPresieve 𝒳 W) ∈ 𝐉 W := by
   refine GrothendieckTopology.transitive _
-    (FlatFppf.hasLocalFactorizations_inclusion B S hS 𝒳 W) _ ?_
+    (Stacks.AlgebraicGeometry.Stack.FlatFppf.hasLocalFactorizations_inclusion B S hS 𝒳 W) _ ?_
   rintro Y a ⟨d, ⟨φ⟩⟩
-  obtain ⟨I, yi, fi, hcov, haff, hflat⟩ := exists_isAffine_covering_of_object B S hS 𝒳.val d.obj
+  obtain ⟨I, yi, fi, hcov, haff, hflat⟩ := Stacks.AlgebraicGeometry.Stack.exists_isAffine_covering_of_object B S hS 𝒳.val d.obj
   refine GrothendieckTopology.transitive _ ((𝐉).pullback_stable φ hcov) _ ?_
   intro Z b hb
   rw [Sieve.pullback_apply] at hb
   obtain ⟨Y', h, g, ⟨i⟩, hhg⟩ := hb
-  obtain ⟨K, zk, gk, hcovZ, hzaff, -⟩ := exists_isAffine_covering_of_object B S hS 𝒳.val Z
+  obtain ⟨K, zk, gk, hcovZ, hzaff, -⟩ := Stacks.AlgebraicGeometry.Stack.exists_isAffine_covering_of_object B S hS 𝒳.val Z
   refine GrothendieckTopology.superset_covering _ ?_ hcovZ
   rintro V c hc
   obtain ⟨V', e, c', ⟨k⟩, rfl⟩ := hc
   rw [Sieve.pullback_apply, Sieve.pullback_apply]
   refine ⟨zk k, e, gk k ≫ b ≫ a,
-    ⟨hzaff k, yi i, flatObject_of_flat B S hS 𝒳 (fi i) (hflat i) d.property, haff i,
+    ⟨hzaff k, yi i, Stacks.AlgebraicGeometry.Stack.flatObject_of_flat B S hS 𝒳 (fi i) (hflat i) d.property, haff i,
       ⟨gk k ≫ h⟩⟩, ?_⟩
   simp only [Category.assoc]
 
 /-- Two sections of a sheaf of modules over `W` are equal if their restrictions along every arrow
 of `goodPresieve 𝒳 W` agree. -/
-private theorem eq_of_map_eq_of_goodPresieve (T : SheafOfModules.{u} 𝒪) {W : 𝒳.val.val.obj}
+private theorem _root_.Stacks.AlgebraicGeometry.Stack.eq_of_map_eq_of_goodPresieve (T : SheafOfModules.{u} 𝒪) {W : 𝒳.val.val.obj}
     {t₁ t₂ : T.val.obj (op W)}
-    (h : ∀ {w : 𝒳.val.val.obj} (g : w ⟶ W), goodPresieve 𝒳 W g →
+    (h : ∀ {w : 𝒳.val.val.obj} (g : w ⟶ W), Stacks.AlgebraicGeometry.Stack.goodPresieve 𝒳 W g →
       T.val.map g.op t₁ = T.val.map g.op t₂) : t₁ = t₂ :=
-  ((Presieve.isSeparatedFor_iff_generate (R := goodPresieve 𝒳 W)).2
+  ((Presieve.isSeparatedFor_iff_generate (R := Stacks.AlgebraicGeometry.Stack.goodPresieve 𝒳 W)).2
     (Stacks.SheafOfModules.ImageSubsheaf.isSheaf_forget T _
-      (goodPresieve_generate_mem 𝒳 W)).isSeparatedFor).ext (fun _ g hg => h g hg)
+      (Stacks.AlgebraicGeometry.Stack.goodPresieve_generate_mem 𝒳 W)).isSeparatedFor).ext (fun _ g hg => h g hg)
 
 /-- **Restriction to the flat objects reflects isomorphisms of quasi-coherent modules.**  A map of
 quasi-coherent modules on the big fppf site of an algebraic stack which is bijective on sections
 over every flat object is an isomorphism. -/
-theorem isIso_of_isQuasicoherentOnSite_of_bijective_flat
-    {H₁ H₂ : SheafOfModules.{u} 𝒪} (f : H₁ ⟶ H₂) (h₁ : H₁.IsQuasicoherentOnSite)
-    (h₂ : H₂.IsQuasicoherentOnSite)
-    (hf : ∀ y : 𝒳.val.val.obj, flatObject B S hS 𝒳.val y → Function.Bijective (f.val.app (op y))) :
+theorem _root_.Stacks.AlgebraicGeometry.Stack.isIso_of_isQuasicoherentOnSite_of_bijective_flat
+    {H₁ H₂ : SheafOfModules.{u} 𝒪} (f : H₁ ⟶ H₂) (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite H₁))
+    (h₂ : (Stacks.SheafOfModules.IsQuasicoherentOnSite H₂))
+    (hf : ∀ y : 𝒳.val.val.obj, Stacks.AlgebraicGeometry.Stack.flatObject B S hS 𝒳.val y → Function.Bijective (f.val.app (op y))) :
     IsIso f := by
-  have hgood : ∀ {W w : 𝒳.val.val.obj} (g : w ⟶ W), goodPresieve 𝒳 W g →
+  have hgood : ∀ {W w : 𝒳.val.val.obj} (g : w ⟶ W), Stacks.AlgebraicGeometry.Stack.goodPresieve 𝒳 W g →
       Function.Bijective (f.val.app (op w)) := by
     rintro W w g ⟨hw, y, hy, hyaff, ⟨φ⟩⟩
-    exact bijective_app_of_isQuasicoherentOnSite_of_affine 𝒳 f h₁ h₂ φ hw hyaff (hf y hy)
+    exact Stacks.AlgebraicGeometry.Stack.bijective_app_of_isQuasicoherentOnSite_of_affine 𝒳 f h₁ h₂ φ hw hyaff (hf y hy)
   have hinj : ∀ W : 𝒳.val.val.obj, Function.Injective (f.val.app (op W)) := by
     intro W s s' hss'
-    refine eq_of_map_eq_of_goodPresieve 𝒳 H₁ fun g hg => (hgood g hg).1 ?_
+    refine Stacks.AlgebraicGeometry.Stack.eq_of_map_eq_of_goodPresieve 𝒳 H₁ fun g hg => (hgood g hg).1 ?_
     rw [PresheafOfModules.naturality_apply, PresheafOfModules.naturality_apply]
     exact congrArg _ hss'
   have hmono : Mono f :=
@@ -171,7 +171,7 @@ theorem isIso_of_isQuasicoherentOnSite_of_bijective_flat
       (PresheafOfModules.mono_of_injective (f := f.val) fun {V} => hinj V.unop)
   have hepi : Epi f := by
     refine Stacks.SheafOfModules.EpiMono.epi_of_isLocallySurjective f ⟨fun {W} t => ?_⟩
-    refine GrothendieckTopology.superset_covering _ ?_ (goodPresieve_generate_mem 𝒳 W)
+    refine GrothendieckTopology.superset_covering _ ?_ (Stacks.AlgebraicGeometry.Stack.goodPresieve_generate_mem 𝒳 W)
     rintro w g ⟨w', e, g', hg', rfl⟩
     obtain ⟨s, hs⟩ := (hgood g' hg').2 (H₂.val.map g'.op t)
     refine ⟨H₁.val.map e.op s, ?_⟩
@@ -185,26 +185,26 @@ theorem isIso_of_isQuasicoherentOnSite_of_bijective_flat
 a flat object `y` lying over an affine scheme agree over every object `x` lying over an affine
 scheme and mapping to `y`: the sections over `x` are spanned over the functions on `x` by the
 restrictions of the sections over `y`. -/
-theorem app_eq_of_isQuasicoherentOnSite_of_affine
-    {Z T : SheafOfModules.{u} 𝒪} (hZ : Z.IsQuasicoherentOnSite) (f₁ f₂ : Z ⟶ T)
+theorem _root_.Stacks.AlgebraicGeometry.Stack.app_eq_of_isQuasicoherentOnSite_of_affine
+    {Z T : SheafOfModules.{u} 𝒪} (hZ : (Stacks.SheafOfModules.IsQuasicoherentOnSite Z)) (f₁ f₂ : Z ⟶ T)
     {x y : 𝒳.val.val.obj} (φ : x ⟶ y)
-    (hx : IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj x))
-    (hy : IsAffine ((𝒳.val.val.p ⋙ BigFppfOver.toScheme B S hS).obj y))
+    (hx : IsAffine ((𝒳.val.val.p ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj x))
+    (hy : IsAffine ((𝒳.val.val.p ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj y))
     (h : f₁.val.app (op y) = f₂.val.app (op y)) :
     f₁.val.app (op x) = f₂.val.app (op x) := by
-  have hc := isCartesianBetweenAffines_of_isQuasicoherentOnSite
+  have hc := Stacks.AlgebraicGeometry.Stack.isCartesianBetweenAffines_of_isQuasicoherentOnSite
     𝒳.val.isFiberedInGroupoids Z hZ φ hy hx
-  let := fibredSectionAlgebra (B := B) (S := S) (hS := hS) (p := 𝒳.val.val.p) φ
-  let := fibredSectionsModule 𝒳.val.isFiberedInGroupoids Z y
-  let := fibredSectionsModule 𝒳.val.isFiberedInGroupoids Z x
-  let := fibredSectionsModule 𝒳.val.isFiberedInGroupoids T x
+  let := Stacks.AlgebraicGeometry.Stack.fibredSectionAlgebra (B := B) (S := S) (hS := hS) (p := 𝒳.val.val.p) φ
+  let := Stacks.AlgebraicGeometry.Stack.fibredSectionsModule 𝒳.val.isFiberedInGroupoids Z y
+  let := Stacks.AlgebraicGeometry.Stack.fibredSectionsModule 𝒳.val.isFiberedInGroupoids Z x
+  let := Stacks.AlgebraicGeometry.Stack.fibredSectionsModule 𝒳.val.isFiberedInGroupoids T x
   ext s
   obtain ⟨z, rfl⟩ := hc.2 s
   induction z using TensorProduct.inductionOn with
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul c t =>
     let a : Z.val.obj (op x) := Z.val.map φ.op t
-    have e : fibredSectionsBaseChange 𝒳.val.isFiberedInGroupoids Z φ (c ⊗ₜ t) = c • a := rfl
+    have e : Stacks.AlgebraicGeometry.Stack.fibredSectionsBaseChange 𝒳.val.isFiberedInGroupoids Z φ (c ⊗ₜ t) = c • a := rfl
     have n₁ := PresheafOfModules.naturality_apply f₁.val φ.op t
     have n₂ := PresheafOfModules.naturality_apply f₂.val φ.op t
     rw [e]
@@ -218,17 +218,17 @@ module which agree over every flat object are equal.  The target need not be qua
 only has to be separated, and the source is spanned, over the good objects of
 `AlgebraicGeometry.Stack.goodPresieve_generate_mem`, by restrictions of its sections over flat
 objects. -/
-theorem hom_ext_of_isQuasicoherentOnSite_of_flat
-    {Z T : SheafOfModules.{u} 𝒪} (hZ : Z.IsQuasicoherentOnSite) {f₁ f₂ : Z ⟶ T}
-    (h : ∀ y : 𝒳.val.val.obj, flatObject B S hS 𝒳.val y →
+theorem _root_.Stacks.AlgebraicGeometry.Stack.hom_ext_of_isQuasicoherentOnSite_of_flat
+    {Z T : SheafOfModules.{u} 𝒪} (hZ : (Stacks.SheafOfModules.IsQuasicoherentOnSite Z)) {f₁ f₂ : Z ⟶ T}
+    (h : ∀ y : 𝒳.val.val.obj, Stacks.AlgebraicGeometry.Stack.flatObject B S hS 𝒳.val y →
       f₁.val.app (op y) = f₂.val.app (op y)) :
     f₁ = f₂ := by
-  have hgood : ∀ {W w : 𝒳.val.val.obj} (g : w ⟶ W), goodPresieve 𝒳 W g →
+  have hgood : ∀ {W w : 𝒳.val.val.obj} (g : w ⟶ W), Stacks.AlgebraicGeometry.Stack.goodPresieve 𝒳 W g →
       f₁.val.app (op w) = f₂.val.app (op w) := by
     rintro W w g ⟨hw, y, hy, hyaff, ⟨φ⟩⟩
-    exact app_eq_of_isQuasicoherentOnSite_of_affine 𝒳 hZ f₁ f₂ φ hw hyaff (h y hy)
+    exact Stacks.AlgebraicGeometry.Stack.app_eq_of_isQuasicoherentOnSite_of_affine 𝒳 hZ f₁ f₂ φ hw hyaff (h y hy)
   ext W s
-  refine eq_of_map_eq_of_goodPresieve 𝒳 T fun g hg => ?_
+  refine Stacks.AlgebraicGeometry.Stack.eq_of_map_eq_of_goodPresieve 𝒳 T fun g hg => ?_
   rw [← PresheafOfModules.naturality_apply f₁.val, ←
     PresheafOfModules.naturality_apply f₂.val, hgood g hg]
 

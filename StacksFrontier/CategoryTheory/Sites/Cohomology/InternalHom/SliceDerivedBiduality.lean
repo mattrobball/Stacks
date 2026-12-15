@@ -53,13 +53,13 @@ open Stacks.DerivedTensor.RingedSite (Modules)
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
 namespace AlgebraicGeometry.RingedSite
 
 section Site
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(sheafTensor.{u, u, u, u, u} X.O).Additive]
@@ -70,104 +70,104 @@ variable (X : RingedSite.{u, u, u})
 
 /-- The commutativity constraint `A ⊗^𝐋 B ≅ B ⊗^𝐋 A` of the derived tensor product of
 [Stacks, Tag 08J8], the braiding of `AlgebraicGeometry.RingedSite.derivedTensorSymmetric`. -/
-def derivedTensorBraiding
+def _root_.Stacks.AlgebraicGeometry.RingedSite.derivedTensorBraiding
     (A B : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     ((Stacks.SheafOfModules.derivedTensorProductFunctor X).obj A).obj B ≅
       ((Stacks.SheafOfModules.derivedTensorProductFunctor X).obj B).obj A :=
-  letI := derivedTensorMonoidal X
-  letI := derivedTensorSymmetric X
+  letI := Stacks.AlgebraicGeometry.RingedSite.derivedTensorMonoidal X
+  letI := Stacks.AlgebraicGeometry.RingedSite.derivedTensorSymmetric X
   β_ A B
 
 /-- The commutativity constraint is natural in its second variable. -/
-theorem derivedTensorBraiding_naturality_right
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.derivedTensorBraiding_naturality_right
     (A : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     {B B' : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
     (g : B ⟶ B') :
     ((Stacks.SheafOfModules.derivedTensorProductFunctor X).obj A).map g ≫
-        (derivedTensorBraiding X A B').hom =
-      (derivedTensorBraiding X A B).hom ≫
+        (Stacks.AlgebraicGeometry.RingedSite.derivedTensorBraiding X A B').hom =
+      (Stacks.AlgebraicGeometry.RingedSite.derivedTensorBraiding X A B).hom ≫
         ((Stacks.SheafOfModules.derivedTensorProductFunctor X).map g).app A := by
-  let := derivedTensorMonoidal X
-  let := derivedTensorSymmetric X
+  let := Stacks.AlgebraicGeometry.RingedSite.derivedTensorMonoidal X
+  let := Stacks.AlgebraicGeometry.RingedSite.derivedTensorSymmetric X
   exact BraidedCategory.braiding_naturality_right A g
 
 /-- The commutativity constraint is natural in its first variable. -/
-theorem derivedTensorBraiding_naturality_left
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.derivedTensorBraiding_naturality_left
     {A A' : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
     (f : A ⟶ A')
     (B : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     ((Stacks.SheafOfModules.derivedTensorProductFunctor X).map f).app B ≫
-        (derivedTensorBraiding X A' B).hom =
-      (derivedTensorBraiding X A B).hom ≫
+        (Stacks.AlgebraicGeometry.RingedSite.derivedTensorBraiding X A' B).hom =
+      (Stacks.AlgebraicGeometry.RingedSite.derivedTensorBraiding X A B).hom ≫
         ((Stacks.SheafOfModules.derivedTensorProductFunctor X).obj B).map f := by
-  let := derivedTensorMonoidal X
-  let := derivedTensorSymmetric X
+  let := Stacks.AlgebraicGeometry.RingedSite.derivedTensorMonoidal X
+  let := Stacks.AlgebraicGeometry.RingedSite.derivedTensorSymmetric X
   exact BraidedCategory.braiding_naturality_left f B
 
 /-- `R𝓗om_O(L, K)`, the derived internal hom out of `L` into `K`. -/
-abbrev derivedDualInto
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.derivedDualInto
     (K L : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :=
-  ((derivedSheafHomBifunctor X).obj (op L)).obj K
+  ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj K
 
 /-- **The biduality morphism** `L ⟶ R𝓗om_O(R𝓗om_O(L, K), K)` of [Stacks, Tag 0A89]: the transpose
 under the bijection of [Stacks, Tag 08J8] of the evaluation `R𝓗om_O(L, K) ⊗^𝐋 L ⟶ K` after the
 commutativity constraint. -/
-def derivedBiduality
+def _root_.Stacks.AlgebraicGeometry.RingedSite.derivedBiduality
     (K L : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
-    L ⟶ derivedDualInto X K (derivedDualInto X K L) :=
-  (derivedCurryHomEquiv X L (derivedDualInto X K L) K).symm
-    ((derivedTensorBraiding X L (derivedDualInto X K L)).hom ≫ derivedSheafHomCounit X L K)
+    L ⟶ Stacks.AlgebraicGeometry.RingedSite.derivedDualInto X K (Stacks.AlgebraicGeometry.RingedSite.derivedDualInto X K L) :=
+  (Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv X L (Stacks.AlgebraicGeometry.RingedSite.derivedDualInto X K L) K).symm
+    ((Stacks.AlgebraicGeometry.RingedSite.derivedTensorBraiding X L (Stacks.AlgebraicGeometry.RingedSite.derivedDualInto X K L)).hom ≫ Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomCounit X L K)
 
 /-- **The defining identity of the biduality morphism**: tensored with `R𝓗om_O(L, K)` and followed
 by evaluation it is the commutativity constraint followed by evaluation. -/
-theorem derivedBiduality_spec
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.derivedBiduality_spec
     (K L : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
-    ((Stacks.SheafOfModules.derivedTensorProductFunctor X).map (derivedBiduality X K L)).app
-        (derivedDualInto X K L) ≫ derivedSheafHomCounit X (derivedDualInto X K L) K =
-      (derivedTensorBraiding X L (derivedDualInto X K L)).hom ≫ derivedSheafHomCounit X L K := by
-  rw [← derivedCurryHomEquiv_apply, derivedBiduality, AddEquiv.apply_symm_apply]
+    ((Stacks.SheafOfModules.derivedTensorProductFunctor X).map (Stacks.AlgebraicGeometry.RingedSite.derivedBiduality X K L)).app
+        (Stacks.AlgebraicGeometry.RingedSite.derivedDualInto X K L) ≫ Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomCounit X (Stacks.AlgebraicGeometry.RingedSite.derivedDualInto X K L) K =
+      (Stacks.AlgebraicGeometry.RingedSite.derivedTensorBraiding X L (Stacks.AlgebraicGeometry.RingedSite.derivedDualInto X K L)).hom ≫ Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomCounit X L K := by
+  rw [← Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_apply, Stacks.AlgebraicGeometry.RingedSite.derivedBiduality, AddEquiv.apply_symm_apply]
 
 /-- **Evaluation is dinatural in the internal-hom variable.** For `g : Z ⟶ L`, the morphism
 `R𝓗om(L, K) ⟶ R𝓗om(Z, K)` induced by `g`, tensored with `Z` and followed by evaluation, is
 `R𝓗om(L, K) ⊗ g` followed by evaluation. -/
-theorem derivedSheafHomCounit_dinatural
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomCounit_dinatural
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     {Z L : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
     (g : Z ⟶ L) :
     ((Stacks.SheafOfModules.derivedTensorProductFunctor X).map
-        (((derivedSheafHomBifunctor X).map g.op).app K)).app Z ≫ derivedSheafHomCounit X Z K =
-      ((Stacks.SheafOfModules.derivedTensorProductFunctor X).obj (derivedDualInto X K L)).map g ≫
-        derivedSheafHomCounit X L K := by
-  rw [← derivedCurryHomEquiv_apply]
-  have e : ((derivedSheafHomBifunctor X).map g.op).app K =
-      𝟙 (derivedDualInto X K L) ≫ 𝟙 (derivedDualInto X K L) ≫
-        (((derivedSheafHomBifunctor X).map g.op).app K ≫
-          ((derivedSheafHomBifunctor X).obj (op Z)).map (𝟙 K)) := by
+        (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).map g.op).app K)).app Z ≫ Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomCounit X Z K =
+      ((Stacks.SheafOfModules.derivedTensorProductFunctor X).obj (Stacks.AlgebraicGeometry.RingedSite.derivedDualInto X K L)).map g ≫
+        Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomCounit X L K := by
+  rw [← Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_apply]
+  have e : ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).map g.op).app K =
+      𝟙 (Stacks.AlgebraicGeometry.RingedSite.derivedDualInto X K L) ≫ 𝟙 (Stacks.AlgebraicGeometry.RingedSite.derivedDualInto X K L) ≫
+        (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).map g.op).app K ≫
+          ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op Z)).map (𝟙 K)) := by
     simp only [Category.id_comp, CategoryTheory.Functor.map_id, Category.comp_id]
-  rw [e, derivedCurryHomEquiv_naturality]
+  rw [e, Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_naturality]
   simp only [CategoryTheory.Functor.map_id, NatTrans.id_app, Category.id_comp, Category.comp_id]
-  rw [derivedSheafHomCounit]
+  rw [Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomCounit]
 
 /-- **The biduality morphism is natural** in its argument: for `g : L ⟶ L'`,
 `g ≫ β_{L'} = β_L ≫ R𝓗om(R𝓗om(g, K), K)`. -/
-theorem derivedBiduality_naturality
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.derivedBiduality_naturality
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     {L L' : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
     (g : L ⟶ L') :
-    g ≫ derivedBiduality X K L' = derivedBiduality X K L ≫
-      ((derivedSheafHomBifunctor X).map
-        (((derivedSheafHomBifunctor X).map g.op).app K).op).app K :=
-  CategoryTheory.BidualityTransfer.comp_biduality_eq
-    (Stacks.SheafOfModules.derivedTensorProductFunctor X) (derivedTensorBraiding X)
-    (fun f B ↦ derivedTensorBraiding_naturality_left X f B)
-    (fun A _ _ f ↦ derivedTensorBraiding_naturality_right X A f) g
-    (derivedSheafHomCounit X L K) (derivedSheafHomCounit X L' K)
-    (derivedSheafHomCounit X _ K) (derivedSheafHomCounit X _ K)
+    g ≫ Stacks.AlgebraicGeometry.RingedSite.derivedBiduality X K L' = Stacks.AlgebraicGeometry.RingedSite.derivedBiduality X K L ≫
+      ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).map
+        (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).map g.op).app K).op).app K :=
+  Stacks.CategoryTheory.BidualityTransfer.comp_biduality_eq
+    (Stacks.SheafOfModules.derivedTensorProductFunctor X) (Stacks.AlgebraicGeometry.RingedSite.derivedTensorBraiding X)
+    (fun f B ↦ Stacks.AlgebraicGeometry.RingedSite.derivedTensorBraiding_naturality_left X f B)
+    (fun A _ _ f ↦ Stacks.AlgebraicGeometry.RingedSite.derivedTensorBraiding_naturality_right X A f) g
+    (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomCounit X L K) (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomCounit X L' K)
+    (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomCounit X _ K) (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomCounit X _ K)
     (fun W ↦ (Stacks.Cohomology.SliceDerivedSheafHom.bijective_derivedSheafHomCounit X W _ K).1)
-    (derivedBiduality X K L) (derivedBiduality_spec X K L)
-    (derivedBiduality X K L') (derivedBiduality_spec X K L')
-    _ (derivedSheafHomCounit_dinatural X K g) _ (derivedSheafHomCounit_dinatural X K _)
+    (Stacks.AlgebraicGeometry.RingedSite.derivedBiduality X K L) (Stacks.AlgebraicGeometry.RingedSite.derivedBiduality_spec X K L)
+    (Stacks.AlgebraicGeometry.RingedSite.derivedBiduality X K L') (Stacks.AlgebraicGeometry.RingedSite.derivedBiduality_spec X K L')
+    _ (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomCounit_dinatural X K g) _ (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomCounit_dinatural X K _)
 
 end Site
 
@@ -177,7 +177,7 @@ namespace Stacks.Cohomology.SliceDerivedSheafHom
 
 section Slice
 
-variable (X : RingedSite.{u, u, u}) (U : X.C)
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify (X.J.over U) AddCommGrpCat.{u}]
@@ -216,42 +216,42 @@ def projectionIsoRight
       (extensionD X U).obj
         (((Stacks.SheafOfModules.derivedTensorProductFunctor (X.over U)).obj
           ((restrictD X U).obj L)).obj Z) :=
-  RingedSite.derivedTensorBraiding X L _ ≪≫ projectionIso X U Z L ≪≫
-    (extensionD X U).mapIso (RingedSite.derivedTensorBraiding (X.over U) Z _)
+  AlgebraicGeometry.RingedSite.derivedTensorBraiding X L _ ≪≫ projectionIso X U Z L ≪≫
+    (extensionD X U).mapIso (AlgebraicGeometry.RingedSite.derivedTensorBraiding (X.over U) Z _)
 
 /-- **Restriction to a subterminal object carries the biduality morphism to an isomorphism exactly
 when the biduality morphism of the restrictions is one.** -/
 theorem isIso_map_derivedBiduality_iff
     (K L : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
-    IsIso ((restrictD X U).map (RingedSite.derivedBiduality X K L)) ↔
-      IsIso (RingedSite.derivedBiduality (X.over U) ((restrictD X U).obj K)
+    IsIso ((restrictD X U).map (AlgebraicGeometry.RingedSite.derivedBiduality X K L)) ↔
+      IsIso (AlgebraicGeometry.RingedSite.derivedBiduality (X.over U) ((restrictD X U).obj K)
         ((restrictD X U).obj L)) := by
   have := Stacks.DerivedTensor.ExtensionByZero.isIso_derivedAdjunction_unit X U
   exact CategoryTheory.BidualityTransfer.isIso_map_iff
     (Stacks.SheafOfModules.derivedTensorProductFunctor X)
     (Stacks.SheafOfModules.derivedTensorProductFunctor (X.over U))
-    (RingedSite.derivedTensorBraiding X) (RingedSite.derivedTensorBraiding (X.over U))
+    (AlgebraicGeometry.RingedSite.derivedTensorBraiding X) (AlgebraicGeometry.RingedSite.derivedTensorBraiding (X.over U))
     (Stacks.DerivedTensor.ExtensionByZero.derivedAdjunction X U)
     (sliceTensorRestrictionObjIso X U)
     (fun f B ↦ sliceTensorRestrictionObjIso_naturality X U f B)
     (fun A _ _ g ↦ sliceTensorRestrictionObjIso_naturality_right X U A g)
     (projectionIso X U) (projectionIsoRight X U)
-    (fun L _ _ g ↦ RingedSite.derivedTensorBraiding_naturality_right X L g)
-    (fun L _ _ g ↦ RingedSite.derivedTensorBraiding_naturality_right (X.over U) L g)
-    (RingedSite.derivedSheafHomCounit X L K) (fun Z ↦ bijective_derivedSheafHomCounit X Z L K)
-    (RingedSite.derivedSheafHomCounit X _ K) (fun Z ↦ bijective_derivedSheafHomCounit X Z _ K)
-    (RingedSite.derivedBiduality X K L) (RingedSite.derivedBiduality_spec X K L)
-    (RingedSite.derivedSheafHomCounit (X.over U) _ _)
+    (fun L _ _ g ↦ AlgebraicGeometry.RingedSite.derivedTensorBraiding_naturality_right X L g)
+    (fun L _ _ g ↦ AlgebraicGeometry.RingedSite.derivedTensorBraiding_naturality_right (X.over U) L g)
+    (AlgebraicGeometry.RingedSite.derivedSheafHomCounit X L K) (fun Z ↦ bijective_derivedSheafHomCounit X Z L K)
+    (AlgebraicGeometry.RingedSite.derivedSheafHomCounit X _ K) (fun Z ↦ bijective_derivedSheafHomCounit X Z _ K)
+    (AlgebraicGeometry.RingedSite.derivedBiduality X K L) (AlgebraicGeometry.RingedSite.derivedBiduality_spec X K L)
+    (AlgebraicGeometry.RingedSite.derivedSheafHomCounit (X.over U) _ _)
     (fun Z ↦ bijective_derivedSheafHomCounit (X.over U) Z _ _)
-    (RingedSite.derivedSheafHomCounit (X.over U) _ _)
+    (AlgebraicGeometry.RingedSite.derivedSheafHomCounit (X.over U) _ _)
     (fun Z ↦ bijective_derivedSheafHomCounit (X.over U) Z _ _)
-    (RingedSite.derivedBiduality (X.over U) _ _) (RingedSite.derivedBiduality_spec (X.over U) _ _)
+    (AlgebraicGeometry.RingedSite.derivedBiduality (X.over U) _ _) (AlgebraicGeometry.RingedSite.derivedBiduality_spec (X.over U) _ _)
 
 end Slice
 
 section Cover
 
-variable (X : RingedSite.{u, u, u}) [HasBinaryProducts X.C]
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) [HasBinaryProducts X.C]
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(sheafTensor.{u, u, u, u, u} X.O).Additive]
@@ -275,9 +275,9 @@ theorem isIso_derivedBiduality_of_cover
       HomologicalComplex.HasMapBifunctor K L (sheafTensor.{u, u, u, u, u} (X.over (Y i)).O)
         (ComplexShape.up ℤ)]
     (K L : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (h : ∀ i, IsIso (RingedSite.derivedBiduality (X.over (Y i)) ((restrictD X (Y i)).obj K)
+    (h : ∀ i, IsIso (AlgebraicGeometry.RingedSite.derivedBiduality (X.over (Y i)) ((restrictD X (Y i)).obj K)
       ((restrictD X (Y i)).obj L))) :
-    IsIso (RingedSite.derivedBiduality X K L) :=
+    IsIso (AlgebraicGeometry.RingedSite.derivedBiduality X K L) :=
   Stacks.Cohomology.isIso_of_isIso_mapDerivedCategory_overFunctor hY _
     fun i ↦ (isIso_map_derivedBiduality_iff X (Y i) K L).2 (h i)
 

@@ -93,7 +93,7 @@ def derivedGlobalSectionsOverBaseIso (F : X.Modules) :
     derivedGlobalSectionsOverBase f F ≅
       (derivedGlobalSectionsOver f).obj ((DerivedCategory.singleFunctor X.Modules 0).obj F) :=
   (ModuleCat.restrictScalars.{u} (Stacks.Cech.globalRingHom f).hom).mapDerivedCategory.mapIso
-      ((Functor.boundedDerivedIso (sectionsOverOpen X.toRingedSpace ⊤)
+      ((CategoryTheory.Functor.boundedDerivedIso (sectionsOverOpen X.toRingedSpace ⊤)
           (derivedSectionsOverOpen X.toRingedSpace ⊤)
           (derivedSectionsOverOpenUnit X.toRingedSpace ⊤)
           (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.exists_quasiIso_isKInjective _)).app

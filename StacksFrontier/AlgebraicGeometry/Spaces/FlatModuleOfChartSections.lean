@@ -27,17 +27,19 @@ read on one chart only.
 * [Stacks Project, Tag 05VU](https://stacks.math.columbia.edu/tag/05VU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.moduleChartSections
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Flatness over `Spec R` from the sections over one surjective affine chart.**  Let
 `p : X ⟶ Spec R` be a morphism from an algebraic space to the algebraic space of `Spec R`, let
@@ -45,15 +47,15 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 underlying scheme, surjective onto `X`, with structure morphism `α : U ⟶ Spec R`.  If `G(U)` is
 a flat `R`-module through `α`, then `G` is flat over `Spec R` (Stacks 05VV). -/
 theorem isFlatOver_of_flat_sections_of_isSurjective {R : CommRingCat.{u}}
-    {hR : B.Contains (Spec R)} {b : Spec R ⟶ S} {X : AlgebraicSpaces B S hS}
+    {hR : B.Contains (AlgebraicGeometry.Spec R)} {b : AlgebraicGeometry.Spec R ⟶ S} {X : AlgebraicSpaces B S hS}
     (p : X ⟶ schemeSpace (siteObject B S hS hR b)) (G : Modules.{u, u} B S hS X.obj X.property)
-    [hG : G.IsQuasicoherentOnSite] (U : SmallEtale B S hS X.obj) [IsAffine (chartScheme U)]
+    [hG : (SheafOfModules.IsQuasicoherentOnSite G)] (U : SmallEtale B S hS X.obj) [AlgebraicGeometry.IsAffine (chartScheme U)]
     (hU : Function.Surjective (pointsMap B S hS (yoneda.obj U.obj.left) U.obj.hom))
     (α : (SmallEtale.toOver B S hS X.obj).obj U ⟶ siteObject B S hS hR b)
     (hα : U.obj.hom ≫ p.hom = yoneda.map α)
     (hflat :
       let : Module R (G.val.obj (op U)) := Module.compHom _
-        ((Scheme.ΓSpecIso R).inv ≫ ((BigFppfOver.toScheme B S hS).map α).appTop).hom
+        ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ ((BigFppfOver.toScheme B S hS).map α).appTop).hom
       Module.Flat R (G.val.obj (op U))) :
     IsFlatOver B S hS X.property p.hom G := by
   let d : ChartDiagram B S hS X.obj (schemeSpace (siteObject B S hS hR b)).obj p.hom :=
@@ -63,16 +65,16 @@ theorem isFlatOver_of_flat_sections_of_isSurjective {R : CommRingCat.{u}}
       comm := hα.trans (Category.comp_id (yoneda.map α)).symm }
   have : SheafOfModules.IsQuasicoherent (chartRestrictionSheaf B S hS X G U) :=
     isQuasicoherent_chartRestrictionSheaf B S hS X G hG U
-  let f : chartScheme U ⟶ Spec R := (BigFppfOver.toScheme B S hS).map α
+  let f : chartScheme U ⟶ AlgebraicGeometry.Spec R := (BigFppfOver.toScheme B S hS).map α
   let : Module R (G.val.obj (op U)) := Module.compHom _
-    ((Scheme.ΓSpecIso R).inv ≫ f.appTop).hom
+    ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ f.appTop).hom
   let : Module R Γ(chartRestrictionSheaf B S hS X G U, ⊤) := Module.compHom _
-    ((Scheme.ΓSpecIso R).inv ≫ f.appTop).hom
+    ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ f.appTop).hom
   have h1 : Module.Flat R Γ(chartRestrictionSheaf B S hS X G U, ⊤) :=
     Module.Flat.of_semilinearEquiv (RingEquiv.refl R)
       (chartRestrictionSheafTopEquiv B S hS X G U).symm.toAddEquiv
       (fun a m => (chartRestrictionSheafTopEquiv B S hS X G U).symm.map_smul
-        (((Scheme.ΓSpecIso R).inv ≫ f.appTop).hom a) m)
+        (((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ f.appTop).hom a) m)
   have h2 : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom
       (chartRestrictionSheaf B S hS X G U) :=
     (isFlatOver_overSpec_iff_flat_sections f (chartRestrictionSheaf B S hS X G U)).2 h1
@@ -85,3 +87,4 @@ theorem isFlatOver_of_flat_sections_of_isSurjective {R : CommRingCat.{u}}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

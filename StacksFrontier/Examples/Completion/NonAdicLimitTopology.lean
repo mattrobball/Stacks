@@ -459,7 +459,7 @@ theorem cohomologicalDimension_adicIdeal_eq_two :
 
 /-! ### The punctured spectrum `X`, and the element `g = t/x = s/y` as a genuine section -/
 
-open Stacks.Algebraization CategoryTheory CategoryTheory.Limits Opposite
+open Stacks.Algebraization _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 /-- The open complement `Spec(A) ∖ V(𝔞)`, as an open subscheme of `Spec A`. -/
 abbrev puncturedSpectrumOpens :

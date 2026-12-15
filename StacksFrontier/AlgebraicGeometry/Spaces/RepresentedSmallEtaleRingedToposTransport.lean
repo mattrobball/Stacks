@@ -102,9 +102,10 @@ continuity as an instance of the ambient context.
 * [Stacks Project, Tag 070R](https://stacks.math.columbia.edu/tag/070R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
@@ -152,8 +153,8 @@ theorem Equivalence.conjugateSquareIso_hom_app_eq {𝒜 : Type uA} [Category.{vA
     (u : N ⟶ P.obj A) (w : eV.functor.obj N ⟶ Q.obj (eU.functor.obj A))
     (h : u ≫ P.map (eU.unitIso.hom.app A) ≫ τ.hom.app (eU.functor.obj A) =
       eV.unitIso.hom.app N ≫ eV.inverse.map w) :
-    eV.functor.map u ≫ (eU.conjugateSquareIso eV P Q τ).hom.app A = w := by
-  have hcomp : (eU.conjugateSquareIso eV P Q τ).hom.app A =
+    eV.functor.map u ≫ ((conjugateSquareIso eU eV P Q τ)).hom.app A = w := by
+  have hcomp : ((conjugateSquareIso eU eV P Q τ)).hom.app A =
       eV.functor.map (P.map (eU.unitIso.hom.app A)) ≫
         eV.functor.map (τ.hom.app (eU.functor.obj A)) ≫
           eV.counitIso.hom.app (Q.obj (eU.functor.obj A)) := rfl
@@ -164,6 +165,7 @@ theorem Equivalence.conjugateSquareIso_hom_app_eq {𝒜 : Type uA} [Category.{vA
 end CategoryTheory
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 universe v₁ u₁ w₁ v₂ u₂ w₂
 
@@ -204,7 +206,7 @@ noncomputable def TwoIso.ofCommonRightAdjoint {p q : RingedToposHom A B}
     (by
       rw [forgetRing_map_fSharpInverseImage_eq_fSharpInverseImageForget,
         forgetRing_map_fSharpInverseImage_eq_fSharpInverseImageForget, hp, hq]
-      exact Adjunction.leftAdjointUniq_hom_app_comp_homEquiv_symm adjq adjp t)
+      exact CategoryTheory.Adjunction.leftAdjointUniq_hom_app_comp_homEquiv_symm adjq adjp t)
 
 end CommonRightAdjoint
 
@@ -246,15 +248,16 @@ theorem fSharpInverseImageForget_comp_eq_homEquiv_symm
     (f.comp ε).fSharpInverseImageForget =
       ((adjf.comp adjε).homEquiv (C.forgetRing.obj C.O)
         (A.forgetRing.obj A.O)).symm t := by
-  rw [ht, Adjunction.comp_homEquiv_symm_comp, ← haf, ← hε, fSharpInverseImageForget_comp]
+  rw [ht, CategoryTheory.Adjunction.comp_homEquiv_symm_comp, ← haf, ← hε, fSharpInverseImageForget_comp]
 
 end CompAdjunct
 
 end AlgebraicGeometry.RingedToposHom
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (U V : BigFppfOver B S hS)
 
 /-- Conjugation carries a 2-isomorphism to a 2-isomorphism. -/
@@ -283,11 +286,11 @@ along the unit and counit of the equivalence of sites — all of it explicit, wh
 the naturality square below computable. -/
 noncomputable abbrev representedSmallEtaleSheafCongr :
     Sheaf (SmallEtale.topology B S hS (yoneda.obj U)) (Type u) ≌
-      Sheaf (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+      Sheaf (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property) (Type u) :=
   (representedSmallEtaleEquivalence B S hS U).sheafCongr
     (SmallEtale.topology B S hS (yoneda.obj U))
-    (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+    (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property) (Type u)
 
 /-- **Restriction along the equivalence of the two small étale sites of a chart is left adjoint
@@ -328,11 +331,11 @@ the shape in which
 `AlgebraicGeometry.RingedToposHom.fSharpInverseImageForget_comp_eq_homEquiv_symm` consumes it. -/
 theorem representedSmallEtale_homEquiv_fSharpInverseImageForget :
     (representedSmallEtaleRestrictionAdjunction B S hS U).homEquiv
-        ((_root_.AlgebraicGeometry.RingedSite.toRingedTopos
-            (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+        ((AlgebraicGeometry.RingedSite.toRingedTopos
+            (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj U) U.left.property)).forgetRing.obj
-          (_root_.AlgebraicGeometry.RingedSite.toRingedTopos
-            (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+          (AlgebraicGeometry.RingedSite.toRingedTopos
+            (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj U) U.left.property)).O)
         ((smallEtaleRingedTopos B S hS
             ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩).forgetRing.obj
@@ -360,20 +363,20 @@ along the inverse equivalence of the sites of `U`, followed by small étale base
 schemes along the morphism underlying `g`. -/
 noncomputable abbrev transportRightAdjoint :
     Sheaf (SmallEtale.topology B S hS (yoneda.obj U)) (Type u) ⥤
-      Sheaf (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+      Sheaf (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj V) V.left.property) (Type u) :=
   representedSmallEtaleRestrictionInverse B S hS U ⋙
-    (_root_.AlgebraicGeometry.smallEtaleRingedToposHom
+    (AlgebraicGeometry.smallEtaleRingedToposHom
       (associatedBigEtaleSite B) g.left).toToposHom.pushforward
 
 /-- The adjunction exhibiting the inverse image of the scheme-side composite as a left adjoint
 of `AlgebraicGeometry.Space.transportRightAdjoint`. -/
 noncomputable def transportSchemeAdjunction :
     (RingedToposHom.comp.{u, u + 1, u, u, u + 1, u, u, u + 1, u}
-        (_root_.AlgebraicGeometry.smallEtaleRingedToposHom (associatedBigEtaleSite B) g.left)
+        (AlgebraicGeometry.smallEtaleRingedToposHom (associatedBigEtaleSite B) g.left)
         (representedSmallEtaleRingedToposHom B S hS U)).toToposHom.inverseImage ⊣
       transportRightAdjoint B S hS U V g :=
-  (_root_.AlgebraicGeometry.smallEtaleRingedToposHom
+  (AlgebraicGeometry.smallEtaleRingedToposHom
       (associatedBigEtaleSite B) g.left).toToposHom.adj.comp
     (representedSmallEtaleRestrictionAdjunction B S hS U)
 
@@ -383,11 +386,11 @@ the common right adjoint applied to the structure sheaf because restriction alon
 equivalence carries the structure sheaf of the chart to the structure sheaf of the scheme on the
 nose. -/
 noncomputable abbrev transportStructureMap :
-    (_root_.AlgebraicGeometry.RingedSite.toRingedTopos
-          (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+    (AlgebraicGeometry.RingedSite.toRingedTopos
+          (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj V) V.left.property)).forgetRing.obj
-        (_root_.AlgebraicGeometry.RingedSite.toRingedTopos
-          (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+        (AlgebraicGeometry.RingedSite.toRingedTopos
+          (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj V) V.left.property)).O ⟶
       (transportRightAdjoint B S hS U V g).obj
         ((smallEtaleRingedTopos B S hS
@@ -395,23 +398,23 @@ noncomputable abbrev transportStructureMap :
           (smallEtaleRingedTopos B S hS
             ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩).O) :=
   RingedToposHom.forgetFSharp
-    (_root_.AlgebraicGeometry.smallEtaleRingedToposHom (associatedBigEtaleSite B) g.left)
+    (AlgebraicGeometry.smallEtaleRingedToposHom (associatedBigEtaleSite B) g.left)
 
 /-- **The scheme-side composite's structure map is the adjunct of the common one.** -/
 theorem transportScheme_fSharpInverseImageForget :
     (RingedToposHom.comp.{u, u + 1, u, u, u + 1, u, u, u + 1, u}
-        (_root_.AlgebraicGeometry.smallEtaleRingedToposHom (associatedBigEtaleSite B) g.left)
+        (AlgebraicGeometry.smallEtaleRingedToposHom (associatedBigEtaleSite B) g.left)
         (representedSmallEtaleRingedToposHom B S hS U)).fSharpInverseImageForget =
       ((transportSchemeAdjunction B S hS U V g).homEquiv _ _).symm
         (transportStructureMap B S hS U V g) :=
   RingedToposHom.fSharpInverseImageForget_comp_eq_homEquiv_symm
-    (_root_.AlgebraicGeometry.smallEtaleRingedToposHom (associatedBigEtaleSite B) g.left)
+    (AlgebraicGeometry.smallEtaleRingedToposHom (associatedBigEtaleSite B) g.left)
     (representedSmallEtaleRingedToposHom B S hS U)
-    (_root_.AlgebraicGeometry.smallEtaleRingedToposHom
+    (AlgebraicGeometry.smallEtaleRingedToposHom
       (associatedBigEtaleSite B) g.left).toToposHom.adj
     (representedSmallEtaleRestrictionAdjunction B S hS U)
     (RingedToposHom.forgetFSharp
-      (_root_.AlgebraicGeometry.smallEtaleRingedToposHom (associatedBigEtaleSite B) g.left))
+      (AlgebraicGeometry.smallEtaleRingedToposHom (associatedBigEtaleSite B) g.left))
     rfl (𝟙 _)
     ((Equiv.eq_symm_apply _).mpr
       (representedSmallEtale_homEquiv_fSharpInverseImageForget B S hS U))
@@ -432,28 +435,28 @@ noncomputable def representedSmallEtaleBaseChangeRestrictionIso :
         (smallBaseChange B S hS (representedSpaceMap B S hS g) hg).sheafPushforwardContinuous
           (Type u) (SmallEtale.topology B S hS (yoneda.obj V))
           (SmallEtale.topology B S hS (yoneda.obj U)) ≅
-      (_root_.AlgebraicGeometry.smallEtaleRingedToposHom
+      (AlgebraicGeometry.smallEtaleRingedToposHom
             (associatedBigEtaleSite B) g.left).toToposHom.pushforward ⋙
         representedSmallEtaleRestriction B S hS V :=
-  letI : (_root_.AlgebraicGeometry.smallEtaleBaseChange
+  letI : (smallEtaleBaseChange
       (associatedBigEtaleSite B) g.left).IsContinuous
-      (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+      (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj V) V.left.property)
-      (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+      (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property) :=
-    _root_.AlgebraicGeometry.smallEtaleBaseChange_isContinuous (associatedBigEtaleSite B) g.left
+    smallEtaleBaseChange_isContinuous (associatedBigEtaleSite B) g.left
   letI := Functor.isContinuous_comp (representedSmallEtaleEquivalence B S hS V).functor
-    (_root_.AlgebraicGeometry.smallEtaleBaseChange (associatedBigEtaleSite B) g.left)
+    (smallEtaleBaseChange (associatedBigEtaleSite B) g.left)
     (SmallEtale.topology B S hS (yoneda.obj V))
-    (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+    (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj V) V.left.property)
-    (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+    (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
   Functor.sheafPushforwardContinuousComp'
     (representedSmallEtaleBaseChangeIso B S hS g hg) (Type u)
     (SmallEtale.topology B S hS (yoneda.obj V))
     (SmallEtale.topology B S hS (yoneda.obj U))
-    (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+    (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
 
 /-- `AlgebraicGeometry.Space.chartComparison` with its type written out, so that the continuity
@@ -475,9 +478,9 @@ noncomputable def transportRightAdjointIso :
           (SmallEtale.topology B S hS (yoneda.obj U)) ⋙
         representedSmallEtaleRestrictionInverse B S hS V ≅
       transportRightAdjoint B S hS U V g :=
-  (representedSmallEtaleSheafCongr B S hS U).conjugateSquareIso
+  (CategoryTheory.Equivalence.conjugateSquareIso (representedSmallEtaleSheafCongr B S hS U)
     (representedSmallEtaleSheafCongr B S hS V) _ _
-    (representedSmallEtaleBaseChangeRestrictionIso B S hS U V g hg)
+    (representedSmallEtaleBaseChangeRestrictionIso B S hS U V g hg))
 
 /-- **The structure map of the space-side morphism, read through the chart comparison**:
 pullback of regular functions along the cartesian chart projection, by
@@ -596,17 +599,17 @@ theorem transportSquare_structureMap :
   rw [transportSpaceStructureMap_eq]
   refine CategoryTheory.Sheaf.hom_ext_sections fun W s => ?_
   have hGamma : ∀ {X Y Z : B.Schemes} (a : X ⟶ Y) (b : Y ⟶ Z)
-      (t : (forget CommRingCat.{u}).obj (Scheme.Γ.obj (Opposite.op (B.inclusion.obj Z)))),
-      (forget CommRingCat.{u}).map (Scheme.Γ.map (B.inclusion.map (a ≫ b)).op) t =
-        (forget CommRingCat.{u}).map (Scheme.Γ.map (B.inclusion.map a).op)
-          ((forget CommRingCat.{u}).map (Scheme.Γ.map (B.inclusion.map b).op) t) := by
+      (t : (forget CommRingCat.{u}).obj (AlgebraicGeometry.Scheme.Γ.obj (Opposite.op (B.inclusion.obj Z)))),
+      (forget CommRingCat.{u}).map (AlgebraicGeometry.Scheme.Γ.map (B.inclusion.map (a ≫ b)).op) t =
+        (forget CommRingCat.{u}).map (AlgebraicGeometry.Scheme.Γ.map (B.inclusion.map a).op)
+          ((forget CommRingCat.{u}).map (AlgebraicGeometry.Scheme.Γ.map (B.inclusion.map b).op) t) := by
     intro X Y Z a b t
-    rw [B.inclusion.map_comp, op_comp, Scheme.Γ.map_comp]
+    rw [B.inclusion.map_comp, op_comp, AlgebraicGeometry.Scheme.Γ.map_comp]
     rfl
   exact (hGamma (representedSmallEtaleBaseChangeComponent B S hS g hg W.unop).inv.hom.left
       (hg.snd W.unop.obj.hom).left s).symm.trans
     (congrArg (fun m => (forget CommRingCat.{u}).map
-        (Scheme.Γ.map (B.inclusion.map m).op) s)
+        (AlgebraicGeometry.Scheme.Γ.map (B.inclusion.map m).op) s)
       (representedSmallEtaleBaseChangeComponent_inv_comp_snd B S hS U V g hg W.unop))
 
 /-- **The space side of the square: its structure map is the adjunct of the common one.** -/
@@ -644,11 +647,11 @@ theorem transportSpace_fSharpInverseImageForget :
     _ rfl
   refine h0.trans ((congrArg (fun z =>
       ((transportSpaceAdjunction₀ B S hS U V g hg).homEquiv
-        ((_root_.AlgebraicGeometry.RingedSite.toRingedTopos
-            (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+        ((AlgebraicGeometry.RingedSite.toRingedTopos
+            (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj V) V.left.property)).forgetRing.obj
-          (_root_.AlgebraicGeometry.RingedSite.toRingedTopos
-            (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
+          (AlgebraicGeometry.RingedSite.toRingedTopos
+            (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj V) V.left.property)).O)
         ((smallEtaleRingedTopos B S hS
             ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩).forgetRing.obj
@@ -666,12 +669,12 @@ theorem transportSpace_fSharpInverseImageForget :
             ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩).O)).hom)
       (Category.id_comp ((representedSmallEtaleRestrictionInverse B S hS V).map
         (transportSpaceStructureMap B S hS U V g hg)))).trans
-    (Equivalence.conjugateSquareIso_hom_app_eq
+    (CategoryTheory.Equivalence.conjugateSquareIso_hom_app_eq
       (representedSmallEtaleSheafCongr B S hS U) (representedSmallEtaleSheafCongr B S hS V)
       ((smallBaseChange B S hS (representedSpaceMap B S hS g) hg).sheafPushforwardContinuous
         (Type u) (SmallEtale.topology B S hS (yoneda.obj V))
         (SmallEtale.topology B S hS (yoneda.obj U)))
-      (_root_.AlgebraicGeometry.smallEtaleRingedToposHom
+      (AlgebraicGeometry.smallEtaleRingedToposHom
         (associatedBigEtaleSite B) g.left).toToposHom.pushforward
       (representedSmallEtaleBaseChangeRestrictionIso B S hS U V g hg)
       ((smallEtaleRingedTopos B S hS
@@ -696,7 +699,7 @@ noncomputable def representedSmallEtaleRingedToposNaturality :
         (representedSmallEtaleRingedToposHom B S hS V)
         (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS g)))
       (RingedToposHom.comp.{u, u + 1, u, u, u + 1, u, u, u + 1, u}
-        (_root_.AlgebraicGeometry.smallEtaleRingedToposHom (associatedBigEtaleSite B) g.left)
+        (AlgebraicGeometry.smallEtaleRingedToposHom (associatedBigEtaleSite B) g.left)
         (representedSmallEtaleRingedToposHom B S hS U)) :=
   RingedToposHom.TwoIso.ofCommonRightAdjoint.{u, u + 1, u, u, u + 1}
     (transportRightAdjoint B S hS U V g)
@@ -716,7 +719,7 @@ noncomputable def representedSmallEtaleRingedToposNaturalityOfMap :
         (representedSmallEtaleRingedToposHom B S hS V)
         (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS g)))
       (RingedToposHom.comp.{u, u + 1, u, u, u + 1, u, u, u + 1, u}
-        (_root_.AlgebraicGeometry.smallEtaleRingedToposHom (associatedBigEtaleSite B) g.left)
+        (AlgebraicGeometry.smallEtaleRingedToposHom (associatedBigEtaleSite B) g.left)
         (representedSmallEtaleRingedToposHom B S hS U)) :=
   letI := isContinuous_smallBaseChange B S hS (representedSpaceMap B S hS g)
     (relativelyRepresentable_yoneda_map B S hS g)
@@ -726,3 +729,4 @@ noncomputable def representedSmallEtaleRingedToposNaturalityOfMap :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

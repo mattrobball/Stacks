@@ -39,6 +39,7 @@ finitely generated.
 * [Stacks Project, Tag 00LP](https://stacks.math.columbia.edu/tag/00LP)
 -/
 
+namespace Stacks
 @[expose] public section
 universe u v
 
@@ -289,5 +290,7 @@ theorem exists_finite_free_resolution
     (R : Type u) [CommRing R] [IsNoetherianRing R]
     (M : Type u) [AddCommGroup M] [Module R M] [Module.Finite R M] :
     ∃ P : FreeResolutionData R M, P.IsExact ∧ P.IsFiniteFree :=
-  ⟨buildFinResolution (coverFinLayer (R := R) M),
-    buildFinResolution_isExact _, buildFinResolution_isFiniteFree _⟩
+  ⟨FreeResolutionConstruction.buildFinResolution (FreeResolutionConstruction.coverFinLayer (R := R) M),
+    FreeResolutionConstruction.buildFinResolution_isExact _, FreeResolutionConstruction.buildFinResolution_isFiniteFree _⟩
+end
+end Stacks

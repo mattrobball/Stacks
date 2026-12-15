@@ -105,7 +105,7 @@ theorem isIso_pullbackComparison_iff_of_fpowSub {D : Type*} [Category D] [HasPul
   obtain ⟨e₁, he₁⟩ := key hM i Θ₁ h₁ r₁
   obtain ⟨e₂, he₂⟩ := key hN i Θ₂ h₂ r₂
   obtain ⟨e₃, he₃⟩ := key hN (i + 1) Θ₃ h₃ r₃
-  refine isIso_pullbackComparison_iff_of_isIso G a b _ _ e₁.toModuleIso.hom e₃.toModuleIso.hom
+  refine CategoryTheory.Limits.isIso_pullbackComparison_iff_of_isIso G a b _ _ e₁.toModuleIso.hom e₃.toModuleIso.hom
     e₂.toModuleIso.hom ?_ ?_
   · refine ModuleCat.hom_ext (LinearMap.ext fun x => fpowMap_injective f hN i ?_)
     change fpowMap f N i (e₂ (a.hom x)) = fpowMap f N i (d (e₁ x))
@@ -137,7 +137,7 @@ theorem isIso_pullbackComparison_restrictScalars_extendScalars {A' B : Type u} [
       (ModuleCat.ofHom (σ f • LinearMap.id) : ModuleCat.of A' M₁ ⟶ ModuleCat.of A' M₁)) := by
   rw [pullbackComparison_comp]
   refine @IsIso.comp_isIso _ _ _ _ _ _ _ inferInstance ?_
-  refine (isIso_pullbackComparison_iff_of_isIso (ModuleCat.extendScalars φ) _ _
+  refine (CategoryTheory.Limits.isIso_pullbackComparison_iff_of_isIso (ModuleCat.extendScalars φ) _ _
     (ModuleCat.ofHom (C.d n).mulVecLin) (ModuleCat.ofHom (f • LinearMap.id))
     e₀.hom e₁.hom e₁.hom he ?_).2
     (isIso_pullbackComparison_extendScalars_mulVecLin φ C f hf hg hI n)
@@ -167,7 +167,7 @@ namespace AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart
 /-- Global sections on `Spec R`, as `R`-modules, are sections over `⊤` with scalars restricted
 along `Γ(Spec R, ⊤) ≅ R`; so a functor preserves the fibre product of the global sections of a
 cospan exactly when it preserves the fibre product of its sections over `⊤`. -/
-theorem isIso_pullbackComparison_moduleSpecΓFunctor_iff {R : CommRingCat.{u}} {D : Type*}
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart.isIso_pullbackComparison_moduleSpecΓFunctor_iff {R : CommRingCat.{u}} {D : Type*}
     [Category D] [HasPullbacks D] (G : ModuleCat.{u} R ⥤ D) {M N P : (Spec R).Modules}
     (a : M ⟶ P) (b : N ⟶ P) :
     IsIso (pullbackComparison G (moduleSpecΓFunctor.map a) (moduleSpecΓFunctor.map b)) ↔
@@ -180,14 +180,14 @@ theorem isIso_pullbackComparison_moduleSpecΓFunctor_iff {R : CommRingCat.{u}} {
 
 end AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart
 
-attribute [local instance] AlgebraicGeometry.ComplexAndDivisorSituation.isEffectiveCartierDivisor
+attribute [local instance] Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.isEffectiveCartierDivisor
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart
 
-variable {S : ComplexAndDivisorSituation.{u, d}}
+variable {S : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.{u, d}}
 
 /-- The modules of sections over `⊤` of the terms of `M̃^•` have no `f`-torsion. -/
-theorem isSMulRegular_sections_specTildeComplex (C : AffineChart S) (k : ℤ) :
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart.isSMulRegular_sections_specTildeComplex (C : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart S) (k : ℤ) :
     IsSMulRegular
       ((Stacks.IdealTorsion.Eta.sectionsFunctor (Spec Γ(S.X, C.U)).toRingedSpace ⊤).obj
         (C.specTildeComplex.X k)) ((Scheme.ΓSpecIso Γ(S.X, C.U)).inv.hom C.f) :=
@@ -198,7 +198,7 @@ theorem isSMulRegular_sections_specTildeComplex (C : AffineChart S) (k : ℤ) :
 /-- **Tag 0F7X on the sections of `M̃^•`.** Restriction of scalars to `A` followed by extension
 of scalars along `φ` preserves the fibre product of `dⁿ` and multiplication by `f` on the modules
 of sections over `⊤` of `M̃^•`. -/
-theorem isIso_pullbackComparison_sections_specTildeComplex (C : AffineChart S)
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart.isIso_pullbackComparison_sections_specTildeComplex (C : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart S)
     (hI : ∀ i : ℤ, (C.determinantalIdeal i).IsPrincipal) {B : CommRingCat.{u}}
     (φ : Γ(S.X, C.U) ⟶ B) (hφ : IsRegular (φ.hom C.f)) (n : ℤ) :
     let E := Stacks.IdealTorsion.Eta.sectionsFunctor (Spec Γ(S.X, C.U)).toRingedSpace ⊤
@@ -217,7 +217,7 @@ theorem isIso_pullbackComparison_sections_specTildeComplex (C : AffineChart S)
     ((HomologicalComplex.eval _ _ (n + 1)).mapIso C.gammaSpecTildeComplexIso)
     (by
       have h := C.gammaSpecTildeComplexIso.hom.comm n (n + 1)
-      rw [BoundedComplex.toCochainComplex_d] at h
+      rw [Stacks.BoundedComplex.toCochainComplex_d] at h
       exact h.symm)
 
 /-- **Pullback along a morphism of affine schemes preserves the fibre products defining the
@@ -227,7 +227,7 @@ degree `n`, pullback along `Spec B ⟶ Spec A` preserves the fibre product of
 `I^n ⊗ M̃^n ⟶ I^n ⊗ M̃^{n+1} ⟵ I^{n+1} ⊗ M̃^{n+1}`, where `I` is the ideal sheaf of the
 pulled-back divisor. On global sections the cospan is, through multiplication by `fⁿ`, the
 cospan of `dⁿ` and `f`, which extension of scalars preserves by Tag 0F7X. -/
-theorem isIso_pullbackComparison_idealPower_specTildeComplex (C : AffineChart S)
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart.isIso_pullbackComparison_idealPower_specTildeComplex (C : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart S)
     (hI : ∀ i : ℤ, (C.determinantalIdeal i).IsPrincipal) {B : CommRingCat.{u}}
     (φ : Γ(S.X, C.U) ⟶ B) (hφ : IsRegular (φ.hom C.f)) (n : ℤ) :
     IsIso (pullbackComparison (Scheme.Modules.pullback (Spec.map φ))
@@ -252,7 +252,7 @@ theorem isIso_pullbackComparison_idealPower_specTildeComplex (C : AffineChart S)
   have hq₁ := Stacks.Divisors.Eta.isQuasicoherent_idealPowerTerm I hI' (F.X n) (hq n) n
   have hq₂ := Stacks.Divisors.Eta.isQuasicoherent_idealPowerTerm I hI' _ (hq (n + 1)) (n + 1)
   have hq₃ := Stacks.Divisors.Eta.isQuasicoherent_idealPowerTerm I hI' _ (hq (n + 1)) n
-  refine @isIso_pullbackComparison_pullback_spec_map_of_isQuasicoherent _ _ φ _ _ _ _ _
+  refine @Stacks.AlgebraicGeometry.isIso_pullbackComparison_pullback_spec_map_of_isQuasicoherent _ _ φ _ _ _ _ _
     hq₁ hq₂ hq₃ ?_
   let E := Stacks.IdealTorsion.Eta.sectionsFunctor X' ⊤
   let rS : ModuleCat.{u} (X'.presheaf.obj (op ⊤)) ⥤ ModuleCat.{u} R :=
@@ -260,7 +260,7 @@ theorem isIso_pullbackComparison_idealPower_specTildeComplex (C : AffineChart S)
   let eS : ModuleCat.{u} R ⥤ ModuleCat.{u} B := ModuleCat.extendScalars.{u, u, u} φ.hom
   let a := Stacks.IdealTorsion.Eta.idealPowerMap X' I n (F.d n (n + 1))
   let b := Stacks.IdealTorsion.Eta.idealPowerIncl X' I ι n (F.X (n + 1))
-  refine (isIso_pullbackComparison_moduleSpecΓFunctor_iff eS _ _).2 ?_
+  refine (Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart.isIso_pullbackComparison_moduleSpecΓFunctor_iff eS _ _).2 ?_
   rw [Functor.comp_map, Functor.comp_map]
   have htf := C.isIdealTorsionFree_specTildeComplex
   have hM : ∀ k, IsSMulRegular (E.obj (F.X k)) f' := fun k => by
@@ -292,8 +292,8 @@ theorem isIso_pullbackComparison_idealPower_specTildeComplex (C : AffineChart S)
 /-- The décalage `η_f M^•` of an affine chart with principal determinantal ideals is a K-flat
 complex: it is bounded above, because `M^•` is bounded, and its terms are finite projective by
 Tag 0F7W, hence flat. -/
-theorem kFlat_etaComplex (C : AffineChart S) (hI : ∀ i : ℤ, (C.determinantalIdeal i).IsPrincipal) :
-    CochainComplex.KFlat.{u, u} C.etaComplex := by
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart.kFlat_etaComplex (C : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart S) (hI : ∀ i : ℤ, (C.determinantalIdeal i).IsPrincipal) :
+    Stacks.CochainComplex.KFlat.{u, u} C.etaComplex := by
   obtain ⟨b, hb⟩ := C.complex.bounded.bddAbove
   have hle : C.etaComplex.IsStrictlyLE b := by
     rw [CochainComplex.isStrictlyLE_iff]
@@ -302,7 +302,7 @@ theorem kFlat_etaComplex (C : AffineChart S) (hI : ∀ i : ℤ, (C.determinantal
   have hflat : ∀ i : ℤ, Module.Flat Γ(S.X, C.U) (C.etaComplex.X i) := fun i =>
     have := (C.finite_projective_etaComplex_X hI i).2
     inferInstance
-  exact CochainComplex.KFlat.kFlat_of_flat _ b
+  exact Stacks.CochainComplex.KFlat.kFlat_of_flat _ b
 
 /-- **The comparison of décalages along a morphism of affine schemes is an isomorphism on an
 affine chart.** Let `(U, A, f, M^•)` be an affine chart with principal determinantal ideals,
@@ -315,7 +315,7 @@ The décalage of `M̃^•` is `(η_f M^•)^~`, which is K-flat by Tag 0F7W, and
 `Spec B ⟶ Spec A` preserves its defining fibre products by
 `isIso_pullbackComparison_idealPower_specTildeComplex`; both statements are transported from the
 ideal sheaf of the pulled-back divisor to `j^*I` along `j^*I ≅ I_{j^{-1}D}`. -/
-theorem isIso_derivedPullbackEtaCore_specTildeComplex (C : AffineChart S)
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart.isIso_derivedPullbackEtaCore_specTildeComplex (C : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart S)
     (hI : ∀ i : ℤ, (C.determinantalIdeal i).IsPrincipal) {B : CommRingCat.{u}}
     (φ : Γ(S.X, C.U) ⟶ B) (hφ : IsRegular (φ.hom C.f))
     (hm : Mono (Stacks.IdealTorsion.Eta.pullbackIdealIncl (Spec.map φ).toLRSHom.toShHom
@@ -355,7 +355,7 @@ theorem isIso_derivedPullbackEtaCore_specTildeComplex (C : AffineChart S)
     C.U.property.fromSpec.toLRSHom.toShHom (idealSheaf S.D)
   refine @Stacks.IdealTorsion.Eta.isIso_derivedPullbackEtaCore_of_kFlat_of_isIso_pullbackComparison
     _ _ _ _ _ hm₀ hinv hm _ hF hF' ?_ fun n => ?_
-  · exact CochainComplex.KFlatBifunctor.KFlat.of_iso _
+  · exact Stacks.CochainComplex.KFlatBifunctor.KFlat.of_iso _
       (Stacks.TildeStalk.kFlatComplex_tilde Γ(S.X, C.U) C.etaComplex (C.kFlat_etaComplex hI))
       ((@Stacks.IdealTorsion.Eta.IdealCongr.etaIso (Spec Γ(S.X, C.U)).toRingedSpace _
         (idealSheaf (S.D.comap C.U.property.fromSpec)) hinv _ _

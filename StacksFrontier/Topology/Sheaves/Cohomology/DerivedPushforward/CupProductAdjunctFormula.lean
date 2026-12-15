@@ -47,7 +47,7 @@ The derived categories are those of the standard model `HasDerivedCategory.stand
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.GlobalKunneth
 open Stacks.DerivedTensor.RingedSite
 open Stacks.Cohomology.DerivedRelativeCupProduct

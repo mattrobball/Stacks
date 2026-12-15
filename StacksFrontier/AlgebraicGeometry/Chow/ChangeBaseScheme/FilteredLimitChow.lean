@@ -161,7 +161,7 @@ closed subscheme is: the two sections have the same coordinate on `𝐏¹_ℤ`. 
 private theorem notSubset_range_constantSection_of_square {X Y S S' : Scheme.{u}} (f : X ⟶ S)
     (g : S' ⟶ S) {p : Y ⟶ X} {q : Y ⟶ S'} (w : p ≫ f = q ≫ g)
     (V : (projectiveLineProduct f).IdealSheafData)
-    (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ))
+    (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))
     {W : (projectiveLineProduct q).IdealSheafData} (hW : baseChangedFamilyOfSquare f g w V = W)
     (hV : ¬ Set.range W.subschemeι ⊆ Set.range (constantSection q e)) :
     ¬ Set.range V.subschemeι ⊆ Set.range (constantSection f e) := by
@@ -177,7 +177,7 @@ private theorem notSubset_range_constantSection_of_square {X Y S S' : Scheme.{u}
   have hpt : projectiveLineProjection f (projectiveLineProductMap f g w y) =
       projectiveLineProjection q y := by
     simpa only [Scheme.Hom.comp_apply] using congrArg
-      (fun m : projectiveLineProduct q ⟶ projectiveLine (ULift.{u} ℤ) ↦ m.base y)
+      (fun m : projectiveLineProduct q ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ) ↦ m.base y)
       (projectiveLineProductMap_comp_projection f g w)
   have h := hsub hy
   rw [range_constantSection, Set.mem_preimage] at h
@@ -190,7 +190,7 @@ delta-dimensions over the base is an equality of relative dimensions at every ge
 there is only one generic point. -/
 private theorem relativeDimension_familyBase_of_schemeDeltaDimension (C : ChowSituation.{u})
     {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f]
-    (W : (projectiveLineProduct f).IdealSheafData) [IsIntegral W.subscheme] {n : ℤ}
+    (W : (projectiveLineProduct f).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme] {n : ℤ}
     (h : schemeDeltaDimension C (familyBase f W) = (n : EInt))
     (ξ : genericPoints W.subscheme) :
     relativeDimension C.dimensionFunction (familyBase f W) ξ.val = n := by
@@ -212,7 +212,7 @@ coefficient of the cycle at the image point in `X_i`, times the multiplicity of 
 inverse image of the reduced closure of that image. -/
 theorem stageCyclePullback_apply (i : I) (k : ℤ)
     (z : CycleGroup (s.stageSituation i) (pullback.snd s.X.hom (s.stageToBase i)) k)
-    (y : (pullback s.X.hom s.limitBaseChange.g : Scheme.{u})) :
+    (y : (Limits.pullback s.X.hom s.limitBaseChange.g : Scheme.{u})) :
     (s.stageCyclePullback i k z).val y =
       z.val ((s.stageProjection i).base y) *
         flatPullbackWeight s.limitBaseChange.baseChange
@@ -224,7 +224,7 @@ theorem stageCyclePullback_apply (i : I) (k : ℤ)
 system of bases, read on `X_i`. -/
 theorem transitionCyclePullback_apply {i j : I} (f : i ⟶ j) (k : ℤ)
     (z : CycleGroup (s.stageSituation j) (pullback.snd s.X.hom (s.stageToBase j)) k)
-    (y : (pullback s.X.hom (s.stageToBase i) : Scheme.{u})) :
+    (y : (Limits.pullback s.X.hom (s.stageToBase i) : Scheme.{u})) :
     (s.transitionCyclePullback f k z).val y =
       z.val ((s.stageTransition f).base y) *
         flatPullbackWeight (s.stageSituation i)
@@ -386,18 +386,18 @@ inverse image of an integral closed subscheme of `X_i ×_{S_i} 𝐏¹_{S_i}` of 
 `k + 1` over `S_i`, for some finite stage `i`. -/
 private theorem exists_stage_familyMember (k : ℤ)
     (W : (projectiveLineProduct (pullback.snd s.X.hom s.limitBaseChange.g)).IdealSheafData)
-    [IsIntegral W.subscheme]
+    [AlgebraicGeometry.IsIntegral W.subscheme]
     (hdim : schemeDeltaDimension s.limitBaseChange.baseChange
       (familyBase (pullback.snd s.X.hom s.limitBaseChange.g) W) = ((k + 1 : ℤ) : EInt)) :
     ∃ (i : I)
       (V : (projectiveLineProduct (pullback.snd s.X.hom (s.stageToBase i))).IdealSheafData),
-      IsIntegral V.subscheme ∧
+      AlgebraicGeometry.IsIntegral V.subscheme ∧
       schemeDeltaDimension (s.stageSituation i)
           (familyBase (pullback.snd s.X.hom (s.stageToBase i)) V) = ((k + 1 : ℤ) : EInt) ∧
       baseChangedFamilyOfSquare (pullback.snd s.X.hom (s.stageToBase i)) (s.limitProjection i)
           (s.isPullback_stageProjection i).w V = W := by
   let e' : projectiveLineProduct (pullback.snd s.X.hom s.limitBaseChange.g) ≅
-      pullback s.projectiveLineSystem.X.hom s.projectiveLineSystem.limitBaseChange.g :=
+      Limits.pullback s.projectiveLineSystem.X.hom s.projectiveLineSystem.limitBaseChange.g :=
     (isPullback_projectiveLineProductBaseChange s.X.hom s.limitBaseChange.g).isoPullback
   have hsnd' : e'.hom ≫ pullback.snd s.projectiveLineSystem.X.hom
       s.projectiveLineSystem.limitBaseChange.g =
@@ -406,11 +406,11 @@ private theorem exists_stage_familyMember (k : ℤ)
             s.limitBaseChange.baseChange.S) ≫ pullback.snd s.X.hom s.limitBaseChange.g :=
     (isPullback_projectiveLineProductBaseChange s.X.hom
       s.limitBaseChange.g).isoPullback_hom_snd
-  let Z' : Over (pullback s.projectiveLineSystem.X.hom
+  let Z' : Over (Limits.pullback s.projectiveLineSystem.X.hom
       s.projectiveLineSystem.limitBaseChange.g) := Over.mk (W.subschemeι ≫ e'.hom)
   have hclosed' : IsClosedImmersion Z'.hom :=
     inferInstanceAs (IsClosedImmersion (W.subschemeι ≫ e'.hom))
-  have hint' : IsIntegral Z'.left := inferInstanceAs (IsIntegral W.subscheme)
+  have hint' : AlgebraicGeometry.IsIntegral Z'.left := inferInstanceAs (AlgebraicGeometry.IsIntegral W.subscheme)
   have hlft' : LocallyOfFiniteType (Z'.hom ≫ pullback.snd s.projectiveLineSystem.X.hom
       s.projectiveLineSystem.limitBaseChange.g) :=
     AlgebraicGeometry.locallyOfFiniteType_comp Z'.hom
@@ -430,9 +430,9 @@ private theorem exists_stage_familyMember (k : ℤ)
     s.projectiveLineSystem.exists_integral_closedSubscheme_model Z' (k + 1)
       ((schemeDeltaDimension_congr s.limitBaseChange.baseChange heq).trans hdim)
   have hciᵢ : IsClosedImmersion Zᵢ.hom := hclosedᵢ
-  have hintegralᵢ : IsIntegral Zᵢ.left := hintᵢ
+  have hintegralᵢ : AlgebraicGeometry.IsIntegral Zᵢ.left := hintᵢ
   let eᵢ : projectiveLineProduct (pullback.snd s.X.hom (s.stageToBase i)) ≅
-      pullback s.projectiveLineSystem.X.hom (s.projectiveLineSystem.stageToBase i) :=
+      Limits.pullback s.projectiveLineSystem.X.hom (s.projectiveLineSystem.stageToBase i) :=
     (isPullback_projectiveLineProductBaseChange s.X.hom (s.stageToBase i)).isoPullback
   have hsndᵢ : eᵢ.hom ≫ pullback.snd s.projectiveLineSystem.X.hom
       (s.projectiveLineSystem.stageToBase i) =
@@ -492,7 +492,7 @@ private theorem exists_stage_familyMember (k : ℤ)
         (ε.hom.left ≫ pullback.fst Zᵢ.hom (s.projectiveLineSystem.stageProjection i))
         (W.subschemeι ≫ e'.hom) Zᵢ.hom (s.projectiveLineSystem.stageProjection i) := by
       refine IsPullback.of_iso_pullback ⟨?_⟩
-        ((Over.forget (pullback s.projectiveLineSystem.X.hom
+        ((Over.forget (Limits.pullback s.projectiveLineSystem.X.hom
           s.projectiveLineSystem.limitBaseChange.g)).mapIso ε) rfl heSnd
       calc (ε.hom.left ≫ pullback.fst Zᵢ.hom (s.projectiveLineSystem.stageProjection i)) ≫
             Zᵢ.hom
@@ -523,7 +523,7 @@ generic points and contained in neither distinguished section is the image of a 
 rationally equivalent to zero on `X_i`, for some finite stage `i`. -/
 private theorem exists_stage_fibreDifference (k : ℤ)
     (W : (projectiveLineProduct (pullback.snd s.X.hom s.limitBaseChange.g)).IdealSheafData)
-    [IsIntegral W.subscheme]
+    [AlgebraicGeometry.IsIntegral W.subscheme]
     (hdim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension s.limitBaseChange.baseChange.dimensionFunction
         (familyBase (pullback.snd s.X.hom s.limitBaseChange.g) W) ξ.val = k + 1)
@@ -540,7 +540,7 @@ private theorem exists_stage_fibreDifference (k : ℤ)
   obtain ⟨i, V, hintV, hdimV, hcomap⟩ := s.exists_stage_familyMember k W
     (schemeDeltaDimension_familyBase s.limitBaseChange.baseChange
       (pullback.snd s.X.hom s.limitBaseChange.g) W hdim)
-  have hVint : IsIntegral V.subscheme := hintV
+  have hVint : AlgebraicGeometry.IsIntegral V.subscheme := hintV
   have hdimV' : ∀ ξ : genericPoints V.subscheme,
       relativeDimension (s.stageSituation i).dimensionFunction
         (familyBase (pullback.snd s.X.hom (s.stageToBase i)) V) ξ.val = k + 1 :=

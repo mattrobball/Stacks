@@ -20,10 +20,11 @@ topologically finite type arrow. Part of
 `StacksFrontier.RingTheory.Rig.NaiveCotangent.RestrictedPresentation`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open ComplexShape (upIntRelNegOneZero)
+open _root_.CategoryTheory
+open _root_.Stacks.ComplexShape (upIntRelNegOneZero)
 
 universe u v
 
@@ -75,11 +76,11 @@ public structure RestrictedPowerSeriesPresentation
   /-- The number `r` of variables. -/
   variableCount : ℕ
   /-- The ideal `J`. -/
-  ideal : Ideal (RestrictedPowerSeries A (Fin variableCount))
+  ideal : Ideal (TopologicalRing.RestrictedPowerSeries A (Fin variableCount))
   /-- `J` is closed. -/
-  ideal_isClosed : IsClosed (ideal : Set (RestrictedPowerSeries A (Fin variableCount)))
+  ideal_isClosed : IsClosed (ideal : Set (TopologicalRing.RestrictedPowerSeries A (Fin variableCount)))
   /-- The quotient is `B`. -/
-  quotientEquiv : (RestrictedPowerSeries A (Fin variableCount) ⧸ ideal) ≃+* B
+  quotientEquiv : (TopologicalRing.RestrictedPowerSeries A (Fin variableCount) ⧸ ideal) ≃+* B
   /-- The identification is continuous. -/
   continuous_quotientEquiv : Continuous quotientEquiv
   /-- Its inverse is continuous. -/
@@ -109,7 +110,7 @@ namespace RestrictedPowerSeriesPresentation
 variable (P : RestrictedPowerSeriesPresentation A B)
 
 /-- The restricted power series ring `A{x₁, …, x_r}` of a presentation. -/
-public abbrev ring := RestrictedPowerSeries A (Fin P.variableCount)
+public abbrev ring := TopologicalRing.RestrictedPowerSeries A (Fin P.variableCount)
 
 /-- The variable `xᵢ`. -/
 public abbrev var (i : Fin P.variableCount) : P.ring :=
@@ -299,7 +300,7 @@ private theorem continuous_restrictedPolynomialPDeriv {A : Type u} [CommRing A]
       exact K.add_mem (K.mul_mem_left _ hdx) (K.mul_mem_right _ hxK)
 
 private noncomputable def restrictedPowerSeriesPDerivFun {σ : Type v} (i : σ) :
-    RestrictedPowerSeries A σ → RestrictedPowerSeries A σ := by
+    TopologicalRing.RestrictedPowerSeries A σ → TopologicalRing.RestrictedPowerSeries A σ := by
   let R := MvPolynomial σ A
   let : TopologicalSpace R := restrictedPolynomialTopology A σ
   let : UniformSpace R := restrictedPolynomialUniformSpace A σ
@@ -333,7 +334,7 @@ private theorem restrictedPowerSeriesPDerivFun_polynomial {σ : Type v}
       (uniformContinuous_restrictedPolynomialPDeriv i)) f
 
 private theorem continuous_restrictedPowerSeriesPDerivFun {σ : Type v} (i : σ) :
-    @Continuous (RestrictedPowerSeries A σ) (RestrictedPowerSeries A σ)
+    @Continuous (TopologicalRing.RestrictedPowerSeries A σ) (TopologicalRing.RestrictedPowerSeries A σ)
       (restrictedPowerSeriesUniformSpace A σ).toTopologicalSpace
       (restrictedPowerSeriesUniformSpace A σ).toTopologicalSpace
       (restrictedPowerSeriesPDerivFun i) := by
@@ -346,26 +347,26 @@ private theorem continuous_restrictedPowerSeriesPDerivFun {σ : Type v} (i : σ)
   exact UniformSpace.Completion.continuous_extension
 
 private noncomputable def restrictedPowerSeriesPDeriv {σ : Type v} (i : σ) :
-    Derivation A (RestrictedPowerSeries A σ) (RestrictedPowerSeries A σ) := by
+    Derivation A (TopologicalRing.RestrictedPowerSeries A σ) (TopologicalRing.RestrictedPowerSeries A σ) := by
   let R := MvPolynomial σ A
   let : TopologicalSpace R := restrictedPolynomialTopology A σ
   let : UniformSpace R := restrictedPolynomialUniformSpace A σ
   let : IsUniformAddGroup R :=
     (restrictedPolynomialRingFilterBasis A σ).toAddGroupFilterBasis.isUniformAddGroup
-  let : IsUniformAddGroup (RestrictedPowerSeries A σ) := by
+  let : IsUniformAddGroup (TopologicalRing.RestrictedPowerSeries A σ) := by
     change IsUniformAddGroup (UniformSpace.Completion R)
     infer_instance
-  let : CommSemiring (RestrictedPowerSeries A σ) :=
-    (inferInstance : CommRing (RestrictedPowerSeries A σ)).toCommSemiring
-  let : Algebra A (RestrictedPowerSeries A σ) := restrictedPowerSeriesAlgebra A σ
-  let : Module A (RestrictedPowerSeries A σ) :=
-    Module.compHom (RestrictedPowerSeries A σ) (algebraMap A (RestrictedPowerSeries A σ))
-  let : Module (RestrictedPowerSeries A σ) (RestrictedPowerSeries A σ) :=
-    (inferInstance : Algebra (RestrictedPowerSeries A σ) (RestrictedPowerSeries A σ)).toModule
-  let d : RestrictedPowerSeries A σ → RestrictedPowerSeries A σ :=
+  let : CommSemiring (TopologicalRing.RestrictedPowerSeries A σ) :=
+    (inferInstance : CommRing (TopologicalRing.RestrictedPowerSeries A σ)).toCommSemiring
+  let : Algebra A (TopologicalRing.RestrictedPowerSeries A σ) := restrictedPowerSeriesAlgebra A σ
+  let : Module A (TopologicalRing.RestrictedPowerSeries A σ) :=
+    Module.compHom (TopologicalRing.RestrictedPowerSeries A σ) (algebraMap A (TopologicalRing.RestrictedPowerSeries A σ))
+  let : Module (TopologicalRing.RestrictedPowerSeries A σ) (TopologicalRing.RestrictedPowerSeries A σ) :=
+    (inferInstance : Algebra (TopologicalRing.RestrictedPowerSeries A σ) (TopologicalRing.RestrictedPowerSeries A σ)).toModule
+  let d : TopologicalRing.RestrictedPowerSeries A σ → TopologicalRing.RestrictedPowerSeries A σ :=
     restrictedPowerSeriesPDerivFun i
   have hd : Continuous d := continuous_restrictedPowerSeriesPDerivFun i
-  let L : RestrictedPowerSeries A σ →ₗ[A] RestrictedPowerSeries A σ := {
+  let L : TopologicalRing.RestrictedPowerSeries A σ →ₗ[A] TopologicalRing.RestrictedPowerSeries A σ := {
     toFun := d
     map_add' := by
       intro x y
@@ -418,11 +419,11 @@ private noncomputable def restrictedPowerSeriesPDeriv {σ : Type v} (i : σ) :
               (restrictedPowerSeriesPDerivFun_polynomial i p).symm
   }
   refine @Derivation.mk' A (inferInstance : CommSemiring A)
-    (RestrictedPowerSeries A σ) (inferInstance : CommSemiring (RestrictedPowerSeries A σ))
-    (inferInstance : Algebra A (RestrictedPowerSeries A σ))
-    (RestrictedPowerSeries A σ) (inferInstance : AddCancelCommMonoid (RestrictedPowerSeries A σ))
-    (inferInstance : Module A (RestrictedPowerSeries A σ))
-    (inferInstance : Module (RestrictedPowerSeries A σ) (RestrictedPowerSeries A σ)) L ?_
+    (TopologicalRing.RestrictedPowerSeries A σ) (inferInstance : CommSemiring (TopologicalRing.RestrictedPowerSeries A σ))
+    (inferInstance : Algebra A (TopologicalRing.RestrictedPowerSeries A σ))
+    (TopologicalRing.RestrictedPowerSeries A σ) (inferInstance : AddCancelCommMonoid (TopologicalRing.RestrictedPowerSeries A σ))
+    (inferInstance : Module A (TopologicalRing.RestrictedPowerSeries A σ))
+    (inferInstance : Module (TopologicalRing.RestrictedPowerSeries A σ) (TopologicalRing.RestrictedPowerSeries A σ)) L ?_
   intro x y
   refine UniformSpace.Completion.induction_on₂ x y ?_ ?_
   · exact isClosed_eq (hd.comp continuous_mul)
@@ -537,11 +538,11 @@ public theorem nonempty_restrictedPowerSeriesPresentation
     (hA : TopologicalRing.IsAdic A) (hB : TopologicalRing.IsAdic B)
     (hAfg : ∃ I : Ideal A, TopologicalRing.IsIdealOfDefinition I ∧ I.FG)
     (hBfg : ∃ J : Ideal B, TopologicalRing.IsIdealOfDefinition J ∧ J.FG)
-    (hadic : _root_.RingHom.IsAdic (algebraMap A B))
+    (hadic : RingHom.IsAdic (algebraMap A B))
     (hft : TopologicalRing.IsTopologicallyOfFiniteType (algebraMap A B)) :
     Nonempty (RestrictedPowerSeriesPresentation A B) := by
   rw [nonempty_restrictedPowerSeriesPresentation_iff]
-  have h : _root_.RingHom.IsAdic (algebraMap A B) ∧
+  have h : RingHom.IsAdic (algebraMap A B) ∧
       TopologicalRing.IsTopologicallyOfFiniteType (algebraMap A B) := ⟨hadic, hft⟩
   exact ((adicFiniteType_tfae (algebraMap A B) hA hB hAfg hBfg).out 1 7).mp h
 
@@ -550,3 +551,4 @@ end Existence
 end Rig
 
 end
+end Stacks

@@ -29,29 +29,30 @@ Combined with `Deformation.Artin.not_isOfFinAddOrder_triangleObject` this gives 
   class of `ξ_0` in `H¹_fppf(X_0, A)` has infinite order.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Space
-open scoped MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
+open _root_.AlgebraicGeometry AlgebraicGeometry.Space
+open scoped _root_.CategoryTheory.MonoidalCategory
 
 universe w u
 
 namespace Deformation.Artin
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 section CechCompatible
 
-variable {k : Type u} [Field k] {𝒞 : BigFppfSite.{u}} {hk : 𝒞.Contains (Spec (.of k))}
+variable {k : Type u} [Field k] {𝒞 : AlgebraicGeometry.BigFppfSite.{u}} {hk : 𝒞.Contains (Spec (.of k))}
   (G : GroupAlgebraicSpace 𝒞 (Spec (.of k)) hk (baseS 𝒞 _ hk) (isAlgebraicSpace_baseS 𝒞 _ hk))
   [G.IsCommutative]
-  [∀ U : BigFppfOver 𝒞 (Spec (.of k)) hk,
-    HasSheafify ((BigFppfOver.topology 𝒞 (Spec (.of k)) hk).over U) AddCommGrpCat.{u}]
-  [∀ U : BigFppfOver 𝒞 (Spec (.of k)) hk,
-    HasExt.{w} (Sheaf ((BigFppfOver.topology 𝒞 (Spec (.of k)) hk).over U) AddCommGrpCat.{u})]
-  [∀ U : BigFppfOver 𝒞 (Spec (.of k)) hk,
-    ((BigFppfOver.topology 𝒞 (Spec (.of k)) hk).over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
+  [∀ U : AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of k)) hk,
+    HasSheafify ((AlgebraicGeometry.BigFppfOver.topology 𝒞 (Spec (.of k)) hk).over U) AddCommGrpCat.{u}]
+  [∀ U : AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of k)) hk,
+    HasExt.{w} (Sheaf ((AlgebraicGeometry.BigFppfOver.topology 𝒞 (Spec (.of k)) hk).over U) AddCommGrpCat.{u})]
+  [∀ U : AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of k)) hk,
+    ((AlgebraicGeometry.BigFppfOver.topology 𝒞 (Spec (.of k)) hk).over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- **The class map of a classifying stack is Čech-compatible.** For a commutative group
 algebraic space `G` over `Spec k`, the class in `H¹(T, G)` of an object of `[Spec(k)/G]` over
@@ -64,23 +65,23 @@ theorem isCechCompatible_quotientStackTrivialActionClass :
   let ρ := trivialActionRigidification G
   have hD' := ρ.isRepresentedBy_descentDatumOfCocycle (fun i ↦ trivialActionPoint G (𝒰.X i)) c
   let φ := ρ.isoOfIsRepresentedBy hD hD' (fun _ ↦ 1) (fun Y i₁ i₂ f₁ f₂ _ ↦ by
-    simp [FamilyCocycle.twist_val])
+    simp [CategoryTheory.Functor.FamilyCocycle.twist_val])
   exact isTorsionClass_of_isOfFinAddOrder_quotientStackTrivialActionClass 𝒰 h𝒰 x c
-    (e ≪≫ (Stack.presentingDescentFunctor (baseTrivialActionGroupoid G) 𝒰).mapIso φ) hx
+    (e ≪≫ (AlgebraicGeometry.Stack.presentingDescentFunctor (baseTrivialActionGroupoid G) 𝒰).mapIso φ) hx
 
 end CechCompatible
 
 section Triangle
 
-variable {k : Type u} [Field k] {𝒞 : BigFppfSite.{u}} {hk : 𝒞.Contains (Spec (.of k))}
-  {A : Over (Spec (.of k))} [GrpObj A] [IsAbelianVariety k A] (hA : 𝒞.Contains A.left)
+variable {k : Type u} [Field k] {𝒞 : AlgebraicGeometry.BigFppfSite.{u}} {hk : 𝒞.Contains (Spec (.of k))}
+  {A : Over (Spec (.of k))} [GrpObj A] [AlgebraicGeometry.IsAbelianVariety k A] (hA : 𝒞.Contains A.left)
   (hRA : ∀ n : ℕ, 𝒞.Contains (Spec (.of (triangleLevel A.left.functionField n))))
-  [∀ U : BigFppfOver 𝒞 (Spec (.of k)) hk,
-    HasSheafify ((BigFppfOver.topology 𝒞 (Spec (.of k)) hk).over U) AddCommGrpCat.{u}]
-  [∀ U : BigFppfOver 𝒞 (Spec (.of k)) hk,
-    HasExt.{w} (Sheaf ((BigFppfOver.topology 𝒞 (Spec (.of k)) hk).over U) AddCommGrpCat.{u})]
-  [∀ U : BigFppfOver 𝒞 (Spec (.of k)) hk,
-    ((BigFppfOver.topology 𝒞 (Spec (.of k)) hk).over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
+  [∀ U : AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of k)) hk,
+    HasSheafify ((AlgebraicGeometry.BigFppfOver.topology 𝒞 (Spec (.of k)) hk).over U) AddCommGrpCat.{u}]
+  [∀ U : AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of k)) hk,
+    HasExt.{w} (Sheaf ((AlgebraicGeometry.BigFppfOver.topology 𝒞 (Spec (.of k)) hk).over U) AddCommGrpCat.{u})]
+  [∀ U : AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of k)) hk,
+    ((AlgebraicGeometry.BigFppfOver.topology 𝒞 (Spec (.of k)) hk).over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- The group algebraic space of an abelian variety is commutative. -/
 instance isCommutative_siteGroupSpace : (siteGroupSpace (hk := hk) A hA).IsCommutative :=
@@ -103,3 +104,4 @@ end Triangle
 end Deformation.Artin
 
 end
+end Stacks

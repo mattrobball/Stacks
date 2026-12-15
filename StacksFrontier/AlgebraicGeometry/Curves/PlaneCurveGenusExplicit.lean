@@ -58,14 +58,16 @@ k`, as [Stacks, Tag 0BYD]'s own statement does, already states it against the mo
 * [Stacks Project, Tag 0BYB](https://stacks.math.columbia.edu/tag/0BYB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 open Stacks.AlgebraicGeometry.ProjPolyChart
 
 universe u
 
 namespace AlgebraicGeometry.ProjectiveSpectrum.Proj
+open scoped _root_.AlgebraicGeometry.ProjectiveSpectrum _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -88,7 +90,7 @@ of degree its own total degree.** The ideal `idealOfClosedSubscheme` is always h
 identified with `F.totalDegree` by `MvPolynomial.IsHomogeneous.totalDegree`. The case `F = 0` is
 immediate. -/
 theorem isHomogeneous_totalDegree_of_idealOfClosedSubscheme_eq_span_singleton
-    {Z : Scheme.{u}} (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k))
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k))
     [IsClosedImmersion i] {F : MvPolynomial (Fin 3) k}
     (hF : idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin 3) k) i =
       Ideal.span {F}) :
@@ -110,7 +112,7 @@ source's hypotheses — a closed immersion `Z ↪ 𝐏²_k`, the absence of embe
 `I(Z)` — apply [Stacks, Tag 0BYD] as `planeCurveGlobalSectionsEquiv` and `genus_planeCurve`
 state it. -/
 def planeCurveDataOfExplicit {Z : Scheme.{u}}
-    (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion i]
+    (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion i]
     (hno : HasNoEmbeddedPoints Z) (hdim : topologicalKrullDim Z = 1)
     (hequidim : ∀ W ∈ irreducibleComponents Z, topologicalKrullDim W = 1)
     (F : MvPolynomial (Fin 3) k)
@@ -128,7 +130,7 @@ def planeCurveDataOfExplicit {Z : Scheme.{u}}
 k` for a closed subscheme `Z ⊆ 𝐏²_k` as in [Stacks, Tag 0BYB], stated with the source's own
 hypotheses rather than through `PlaneCurveData`. -/
 def structureSheafCohomologyEquiv_of_explicit {Z : Scheme.{u}}
-    (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion i]
+    (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion i]
     (hno : HasNoEmbeddedPoints Z) (hdim : topologicalKrullDim Z = 1)
     (hequidim : ∀ W ∈ irreducibleComponents Z, topologicalKrullDim W = 1)
     (F : MvPolynomial (Fin 3) k)
@@ -142,7 +144,7 @@ closed subscheme `Z ⊆ 𝐏²_k` as in [Stacks, Tag 0BYB] is `(d - 1)(d - 2)/2`
 `d = F.totalDegree`, stated with the source's own hypotheses rather than through
 `PlaneCurveData`. -/
 theorem genus_eq_of_explicit {Z : Scheme.{u}}
-    (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion i]
+    (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion i]
     (hno : HasNoEmbeddedPoints Z) (hdim : topologicalKrullDim Z = 1)
     (hequidim : ∀ W ∈ irreducibleComponents Z, topologicalKrullDim W = 1)
     (F : MvPolynomial (Fin 3) k)
@@ -154,3 +156,4 @@ theorem genus_eq_of_explicit {Z : Scheme.{u}}
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 end
+end Stacks

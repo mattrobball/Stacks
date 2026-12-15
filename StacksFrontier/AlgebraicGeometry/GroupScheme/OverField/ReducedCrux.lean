@@ -36,16 +36,18 @@ ring of `H` at the unit is reduced:
   `AlgebraicGeometry.isReduced_of_forall_isReduced_stalk_unit_of_irreducible`, proved.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory
+open _root_.CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-open CategoryTheory.MonObj CategoryTheory.GrpObj in
+open CategoryTheory.MonObj _root_.CategoryTheory.GrpObj in
 /-- **The end of Perrin's argument, from a smooth model.** Let `H` be a group scheme over a field
 `k` of characteristic zero, `L ⊆ H` its reduction (a reduced closed subgroup scheme with the same
 underlying space), `Z ⊆ L` a closed subscheme with `Z → H` locally of finite presentation, and
@@ -55,30 +57,30 @@ local ring of `H` at the unit is reduced: translating by `g` moves `π` to a nei
 unit, where it extends across the nil-thickening `L ⊆ H` (`X` is smooth and affine), and the
 lifting lemma applies. -/
 theorem isReduced_stalk_identity_of_smoothModel (k : Type u) [Field k] [CharZero k]
-    (H : Grp (Over (Spec (.of k)))) (L : ClosedSubgroupScheme H) [Surjective L.ι.hom.hom.left]
-    [IsReduced L.carrier.X.left] {Z : Scheme.{u}} (iZ : Z ⟶ L.carrier.X.left)
-    [LocallyOfFinitePresentation (iZ ≫ L.ι.hom.hom.left)]
-    (W : L.carrier.X.left.Opens) (X : Over (Spec (.of k))) [IsAffine X.left] [Smooth X.hom]
-    (π : W.toScheme ⟶ X.left) (hπ : π ≫ X.hom = W.ι ≫ L.carrier.X.hom) [QuasiCompact π] [Flat π]
-    (h : ∀ (T : Over (Spec (.of k))) (x y : T ⟶ L.carrier.X) (x' y' : T.left ⟶ W.toScheme),
+    (H : Grp (Over (AlgebraicGeometry.Spec (.of k)))) (L : ClosedSubgroupScheme H) [AlgebraicGeometry.Surjective L.ι.hom.hom.left]
+    [AlgebraicGeometry.IsReduced L.carrier.X.left] {Z : AlgebraicGeometry.Scheme.{u}} (iZ : Z ⟶ L.carrier.X.left)
+    [AlgebraicGeometry.LocallyOfFinitePresentation (iZ ≫ L.ι.hom.hom.left)]
+    (W : L.carrier.X.left.Opens) (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsAffine X.left] [AlgebraicGeometry.Smooth X.hom]
+    (π : W.toScheme ⟶ X.left) (hπ : π ≫ X.hom = W.ι ≫ L.carrier.X.hom) [AlgebraicGeometry.QuasiCompact π] [AlgebraicGeometry.Flat π]
+    (h : ∀ (T : Over (AlgebraicGeometry.Spec (.of k))) (x y : T ⟶ L.carrier.X) (x' y' : T.left ⟶ W.toScheme),
       x' ≫ W.ι = x.left → y' ≫ W.ι = y.left → x' ≫ π = y' ≫ π →
       letI := Hom.group (X := T) (G := L.carrier.X)
       ∃ z : T.left ⟶ Z, z ≫ iZ = (x⁻¹ * y).left)
-    (g : 𝟙_ (Over (Spec (.of k))) ⟶ L.carrier.X) (p : (𝟙_ (Over (Spec (.of k)))).left)
+    (g : 𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ L.carrier.X) (p : (𝟙_ (Over (AlgebraicGeometry.Spec (.of k)))).left)
     (hg : g.left p ∈ W) :
     _root_.IsReduced (H.X.left.presheaf.stalk (identityPoint k H)) := by
   let Γ := L.carrier.X
   let i := L.ι.hom.hom.left
-  have : IsClosedImmersion i := L.isClosedImmersion
+  have : AlgebraicGeometry.IsClosedImmersion i := L.isClosedImmersion
   let W₁ := translatedOpen Γ g W
   let π₁ := translatedQuotient Γ g W π
   have hπ₁ : π₁ ≫ X.hom = W₁.ι ≫ Γ.hom := translatedQuotient_over Γ g W X π hπ
-  have : QuasiCompact π₁ := by
-    change QuasiCompact ((leftTranslation Γ g).left ∣_ W ≫ π)
+  have : AlgebraicGeometry.QuasiCompact π₁ := by
+    change AlgebraicGeometry.QuasiCompact ((leftTranslation Γ g).left ∣_ W ≫ π)
     infer_instance
   have heW₁ : identityPoint k L.carrier ∈ W₁ := by
     convert unit_mem_translatedOpen Γ g W p hg using 2
-    exact Subsingleton.elim (α := Spec (.of k)) _ _
+    exact Subsingleton.elim (α := AlgebraicGeometry.Spec (.of k)) _ _
   obtain ⟨U, hU, heU, hUW⟩ := exists_isAffineOpen_preimage_le i W₁ heW₁
   have heU' : identityPoint k H ∈ U := by
     rw [show identityPoint k H = i (identityPoint k L.carrier) from
@@ -94,18 +96,18 @@ theorem isReduced_stalk_identity_of_smoothModel (k : Type u) [Field k] [CharZero
 `Ω` of characteristic zero which is irreducible and Jacobson, and whose closed points are
 `Ω`-rational. Then the local ring of `H` at the unit is reduced. -/
 theorem isReduced_stalk_identity_of_irreducible_of_jacobson (Ω : Type u) [Field Ω] [IsAlgClosed Ω]
-    [CharZero Ω] (H : Grp (Over (Spec (.of Ω)))) [IrreducibleSpace H.X.left]
+    [CharZero Ω] (H : Grp (Over (AlgebraicGeometry.Spec (.of Ω)))) [IrreducibleSpace H.X.left]
     [JacobsonSpace H.X.left]
-    (hrat : ∀ x ∈ closedPoints H.X.left, ∃ p : 𝟙_ (Over (Spec (.of Ω))) ⟶ H.X,
+    (hrat : ∀ x ∈ closedPoints H.X.left, ∃ p : 𝟙_ (Over (AlgebraicGeometry.Spec (.of Ω))) ⟶ H.X,
       p.left (basePoint Ω) = x) :
     _root_.IsReduced (H.X.left.presheaf.stalk (identityPoint Ω H)) := by
   obtain ⟨L, hsurj, hred⟩ := exists_reduction_closedSubgroupScheme H
   let Γ := L.carrier.X
   let i := L.ι.hom.hom.left
-  have : IsClosedImmersion i := L.isClosedImmersion
+  have : AlgebraicGeometry.IsClosedImmersion i := L.isClosedImmersion
   have : IrreducibleSpace Γ.left := irreducibleSpace_of_isClosedImmersion_of_surjective i
-  have : IsIntegral Γ.left := isIntegral_of_irreducibleSpace_of_isReduced _
-  have : GeometricallyIrreducible Γ.hom := geometricallyIrreducible_of_irreducibleSpace Γ
+  have : AlgebraicGeometry.IsIntegral Γ.left := AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced _
+  have : AlgebraicGeometry.GeometricallyIrreducible Γ.hom := geometricallyIrreducible_of_irreducibleSpace Γ
   obtain ⟨Z, iZ, _, _, _, -, hZe⟩ := exists_affineStabilizer_lift Ω H L
   obtain ⟨U₀, hU₀, he₀, -⟩ := (TopologicalSpace.Opens.isBasis_iff_nbhd.mp
     Γ.left.isBasis_affineOpens) (show identityPoint Ω L.carrier ∈ (⊤ : Γ.left.Opens) from trivial)
@@ -122,3 +124,4 @@ end AlgebraicGeometry
 
 end
 
+end Stacks

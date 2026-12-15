@@ -47,14 +47,16 @@ and agrees with the discrete-valuation-ring ramification index in this setting.
 * [Stacks Project, Tag 0C1G](https://stacks.math.columbia.edu/tag/0C1G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### General lemmas on lengths and localizations -/
 
@@ -89,39 +91,39 @@ private lemma exists_ringEquiv_quotient_localization
 /-- The special fibre of the map of local rings induced by a base change along a field
 extension is a localization of `κ(x) ⊗_k K`. -/
 private lemma exists_specialFibre_localization (k K : Type u) [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    (y : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (y : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u})) :
     letI : Algebra k (X.residueField
-        ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) y)) :=
+        ((pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) y)) :=
       (fieldToResidue f _).hom.toAlgebra
     ∃ (t : Ideal (X.residueField
-        ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) y) ⊗[k] K))
+        ((pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) y) ⊗[k] K))
       (_ : t.IsPrime),
-      Nonempty (((pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) :
-            Scheme.{u}).presheaf.stalk y ⧸
+      Nonempty (((pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+            AlgebraicGeometry.Scheme.{u}).presheaf.stalk y ⧸
           Ideal.map ((pullback.fst f
-              (Spec.map (CommRingCat.ofHom (algebraMap k K)))).stalkMap y).hom
+              (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).stalkMap y).hom
             (IsLocalRing.maximalIdeal (X.presheaf.stalk
-              ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) y)))) ≃+*
+              ((pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) y)))) ≃+*
         Localization.AtPrime t) := by
-  set x := (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) y
+  set x := (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) y
   obtain ⟨θ, ψ, φ, hθl, hθr, hψl, hψr, hφl, hφr, hθψ, hloc⟩ :=
     stalkOfBaseChange_isLocalization f x y rfl
   simp only at hφl hθψ hloc
   have hφl' : pushout.inl (fieldToStalk f x) (CommRingCat.ofHom (algebraMap k K : k →+* K)) ≫ φ =
-      (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).stalkMap y := by
+      (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).stalkMap y := by
     refine hφl.trans ?_
     simp only [TopCat.Presheaf.stalkCongr, TopCat.Presheaf.stalkSpecializes_refl]
     exact Category.id_comp _
   let : Algebra k ↥(X.presheaf.stalk x) := (fieldToStalk f x).hom.toAlgebra
   let : Algebra ↥(stalkBaseChangeRing (K := K) f x)
-      ↥((pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) :
-        Scheme.{u}).presheaf.stalk y) := φ.hom.toAlgebra
+      ↥((pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+        AlgebraicGeometry.Scheme.{u}).presheaf.stalk y) := φ.hom.toAlgebra
   have : (RingHom.ker ψ.hom).IsPrime := RingHom.ker_isPrime _
   have : (Ideal.comap θ.hom (RingHom.ker ψ.hom)).IsPrime := Ideal.comap_isPrime _ _
   have hlocP : IsLocalization.AtPrime
-      ↥((pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) :
-        Scheme.{u}).presheaf.stalk y) (Ideal.comap θ.hom (RingHom.ker ψ.hom)) := hloc
+      ↥((pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+        AlgebraicGeometry.Scheme.{u}).presheaf.stalk y) (Ideal.comap θ.hom (RingHom.ker ψ.hom)) := hloc
   set ι : X.presheaf.stalk x ⟶ stalkBaseChangeRing (K := K) f x :=
     pushout.inl (fieldToStalk f x) (CommRingCat.ofHom (algebraMap k K : k →+* K))
   set J : Ideal ↥(stalkBaseChangeRing (K := K) f x) :=
@@ -131,16 +133,16 @@ private lemma exists_specialFibre_localization (k K : Type u) [Field k] [Field K
     intro z hz
     change ψ.hom (θ.hom (ι.hom z)) = 0
     have h1 : ψ.hom (θ.hom (ι.hom z)) =
-        ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) :
-          Scheme.{u}).residue y).hom (φ.hom (ι.hom z)) :=
+        ((pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+          AlgebraicGeometry.Scheme.{u}).residue y).hom (φ.hom (ι.hom z)) :=
       congrArg (fun m : stalkBaseChangeRing (K := K) f x ⟶
-        (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) :
-          Scheme.{u}).residueField y => m.hom (ι.hom z)) hθψ
+        (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+          AlgebraicGeometry.Scheme.{u}).residueField y => m.hom (ι.hom z)) hθψ
     have h2 : φ.hom (ι.hom z) =
-        ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).stalkMap y).hom z :=
+        ((pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).stalkMap y).hom z :=
       congrArg (fun m : X.presheaf.stalk x ⟶
-        (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) :
-          Scheme.{u}).presheaf.stalk y => m.hom z) hφl'
+        (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+          AlgebraicGeometry.Scheme.{u}).presheaf.stalk y => m.hom z) hφl'
     rw [h1, h2]
     refine Ideal.Quotient.eq_zero_iff_mem.mpr ((IsLocalRing.mem_maximalIdeal _).mpr ?_)
     exact fun hu => (IsLocalRing.mem_maximalIdeal z).mp hz (isUnit_of_map_unit _ _ hu)
@@ -163,13 +165,13 @@ private lemma exists_specialFibre_localization (k K : Type u) [Field k] [Field K
         (IsLocalRing.maximalIdeal ↥(X.presheaf.stalk x))).symm.toRingEquiv
   obtain ⟨t, htp, ⟨eFin⟩⟩ :=
     exists_ringEquiv_quotient_localization
-      ↥((pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}).presheaf.stalk y)
+      ↥((pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u}).presheaf.stalk y)
       (Ideal.comap θ.hom (RingHom.ker ψ.hom)) J hJp eQ
   refine ⟨t, htp, ⟨?_⟩⟩
   have hmapJ : Ideal.map (algebraMap ↥(stalkBaseChangeRing (K := K) f x)
-        ↥((pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) :
-          Scheme.{u}).presheaf.stalk y)) J =
-      Ideal.map ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).stalkMap y).hom
+        ↥((pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+          AlgebraicGeometry.Scheme.{u}).presheaf.stalk y)) J =
+      Ideal.map ((pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).stalkMap y).hom
         (IsLocalRing.maximalIdeal ↥(X.presheaf.stalk x)) := by
     rw [hJdef, Ideal.map_map]
     congr 1
@@ -191,35 +193,35 @@ private theorem ramificationIdx_eq_length_specialFibre (A B : Type u)
 
 /-- The image of a closed point of the base change along an algebraic closure is closed. -/
 private theorem projection_image_isClosed (k K : Type u) [Field k] [Field K] [Algebra k K]
-    [IsAlgClosure k K] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    (xbar : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}))
+    [IsAlgClosure k K] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (xbar : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u}))
     (hxbar : IsClosed ({xbar} : Set
-      (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}))) :
-    IsClosed ({pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K))) xbar} : Set X) := by
-  let g := Spec.map (CommRingCat.ofHom (algebraMap k K))
-  have : IsIntegralHom g := IsIntegralHom.SpecMap_iff.mpr <| algebraMap_isIntegral_iff.mpr <|
+      (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u}))) :
+    IsClosed ({pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) xbar} : Set X) := by
+  let g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
+  have : AlgebraicGeometry.IsIntegralHom g := AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mpr <| algebraMap_isIntegral_iff.mpr <|
     Algebra.isAlgebraic_iff_isIntegral.mp IsAlgClosure.isAlgebraic
   let p := pullback.fst f g
-  have : IsIntegralHom p := inferInstance
-  have : UniversallyClosed p := inferInstance
+  have : AlgebraicGeometry.IsIntegralHom p := inferInstance
+  have : AlgebraicGeometry.UniversallyClosed p := inferInstance
   rw [← Set.image_singleton]
   exact p.isClosedMap _ hxbar
 
 /-- The local ring of a smooth scheme over a field at a point where it has dimension one is a
 discrete valuation ring. -/
 private theorem stalk_isDVR_of_smooth_of_ringKrullDim_eq_one (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [Smooth f] (x : X)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Smooth f] (x : X)
     (hdim : ringKrullDim (X.presheaf.stalk x) = 1) :
     ∃ _ : IsDomain (X.presheaf.stalk x), IsDiscreteValuationRing (X.presheaf.stalk x) := by
-  have hreg : IsLocallyNoetherian X ∧ ∀ y : X, IsRegularLocalRing (X.presheaf.stalk y) :=
+  have hreg : AlgebraicGeometry.IsLocallyNoetherian X ∧ ∀ y : X, IsRegularLocalRing (X.presheaf.stalk y) :=
     ((isRegular_tfae X).out 1 2).mp (isRegular_of_smooth_over_field f)
   have hregdim : IsRegularLocalRing (X.presheaf.stalk x) ∧
       ringKrullDim (X.presheaf.stalk x) = 1 := ⟨hreg.2 x, hdim⟩
   exact ((isDiscreteValuationRing_tfae (X.presheaf.stalk x)).out 3 1).mp hregdim
 
 /-- The local ring of a smooth curve at a closed point is a discrete valuation ring. -/
-private theorem stalk_isDVR_of_closed_point (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f] (x : X) (hx : IsClosed ({x} : Set X)) :
+private theorem stalk_isDVR_of_closed_point (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.Smooth f] (x : X) (hx : IsClosed ({x} : Set X)) :
     ∃ _ : IsDomain (X.presheaf.stalk x), IsDiscreteValuationRing (X.presheaf.stalk x) :=
   stalk_isDVR_of_smooth_of_ringKrullDim_eq_one k f x <| calc
     ringKrullDim (X.presheaf.stalk x) = topologicalKrullDimAt X x :=
@@ -231,28 +233,28 @@ private theorem stalk_isDVR_of_closed_point (k : Type u) [Field k] {X : Scheme.{
 /-- The residue field at a closed point of a scheme locally of finite type over a field is a
 finite extension of that field. -/
 @[ega "I 6.4.2" "necessity", sga "6 X 7.17.5" "partial"]
-public theorem residueField_finite_of_closed_point (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (x : X) (hx : IsClosed ({x} : Set X)) :
+public theorem residueField_finite_of_closed_point (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) (hx : IsClosed ({x} : Set X)) :
     letI : Algebra k (X.residueField x) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
     Module.Finite k (X.residueField x) := by
   let : Algebra k (X.residueField x) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
-  let : LocallyOfFiniteType (X.fromSpecResidueField x) := by
-    have hclosedImmersion := isClosed_singleton_iff_isClosedImmersion.mp hx
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+  let : AlgebraicGeometry.LocallyOfFiniteType (X.fromSpecResidueField x) := by
+    have hclosedImmersion := AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp hx
     infer_instance
-  have hcomp : LocallyOfFiniteType (X.fromSpecResidueField x ≫ f) := inferInstance
+  have hcomp : AlgebraicGeometry.LocallyOfFiniteType (X.fromSpecResidueField x ≫ f) := inferInstance
   rw [← f.SpecMap_residueFieldMap_fromSpecResidueField x] at hcomp
-  simp only [Scheme.fromSpecResidueField, Spec.fromSpecStalk_eq, Spec.map_comp] at hcomp
-  simp only [← Spec.map_comp] at hcomp
-  change LocallyOfFiniteType (Spec.map _) at hcomp
-  rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)] at hcomp
+  simp only [AlgebraicGeometry.Scheme.fromSpecResidueField, AlgebraicGeometry.Spec.fromSpecStalk_eq, AlgebraicGeometry.Spec.map_comp] at hcomp
+  simp only [← AlgebraicGeometry.Spec.map_comp] at hcomp
+  change AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map _) at hcomp
+  rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)] at hcomp
   let : Algebra.FiniteType k (X.residueField x) := by
     change RingHom.FiniteType (algebraMap k (X.residueField x))
     convert hcomp using 1
     simp only [RingHom.algebraMap_toAlgebra]
-    rw [← Scheme.Γevaluation_naturality]
-    simp only [Scheme.Γevaluation, Scheme.evaluation, Category.assoc]
+    rw [← AlgebraicGeometry.Scheme.Γevaluation_naturality]
+    simp only [AlgebraicGeometry.Scheme.Γevaluation, AlgebraicGeometry.Scheme.evaluation, Category.assoc]
   exact finite_of_finite_type_of_isJacobsonRing _ _
 
 /-- The ramification index at a closed point of a smooth curve after extension to an algebraic
@@ -260,26 +262,26 @@ closure is the inseparable degree of the original residue field. -/
 @[stacks 0C1G]
 public theorem ramificationIdx_baseChange_algClosure_eq_finInsepDegree
     (k K : Type u) [Field k] [Field K] [Algebra k K] [IsAlgClosure k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
-    (xbar : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}))
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.Smooth f]
+    (xbar : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u}))
     (hxbar : IsClosed ({xbar} : Set
-      (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}))) :
-    let p := pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))
+      (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u}))) :
+    let p := pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
     let x := p xbar
     letI : Algebra (X.presheaf.stalk x)
-        ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) :
-          Scheme.{u}).presheaf.stalk xbar) :=
+        ((pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+          AlgebraicGeometry.Scheme.{u}).presheaf.stalk xbar) :=
       (p.stalkMap xbar).hom.toAlgebra
     letI : Algebra k (X.residueField x) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
     Stacks.DiscreteValuationRing.Ramification.ramificationIdx (X.presheaf.stalk x)
-      ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) :
-        Scheme.{u}).presheaf.stalk xbar) =
+      ((pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+        AlgebraicGeometry.Scheme.{u}).presheaf.stalk xbar) =
       Field.finInsepDegree k (X.residueField x) := by
-  let p := pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))
+  let p := pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
   let x := p xbar
-  let Y := (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})
-  let q : Y ⟶ Spec (.of K) := pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))
+  let Y := (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u})
+  let q : Y ⟶ AlgebraicGeometry.Spec (.of K) := pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
   have hx : IsClosed ({x} : Set X) := projection_image_isClosed k K f xbar hxbar
   obtain ⟨hDomainA, hDvrA⟩ := stalk_isDVR_of_closed_point k f x hx
   let : IsDomain (X.presheaf.stalk x) := hDomainA
@@ -303,8 +305,8 @@ public theorem ramificationIdx_baseChange_algClosure_eq_finInsepDegree
   let : IsDomain (Y.presheaf.stalk xbar) := hDomainB
   let : IsDiscreteValuationRing (Y.presheaf.stalk xbar) := hDvrB
   let : Algebra (X.presheaf.stalk x) (Y.presheaf.stalk xbar) := (p.stalkMap xbar).hom.toAlgebra
-  let : Flat (Spec.map (CommRingCat.ofHom (algebraMap k K))) :=
-    Flat.SpecMap_iff.mpr (RingHom.Flat.of_isField (Field.toIsField k) _)
+  let : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :=
+    AlgebraicGeometry.Flat.SpecMap_iff.mpr (RingHom.Flat.of_isField (Field.toIsField k) _)
   let : Module.Flat (X.presheaf.stalk x) (Y.presheaf.stalk xbar) :=
     AlgebraicGeometry.Flat.stalkMap p xbar
   let : IsLocalHom (algebraMap (X.presheaf.stalk x) (Y.presheaf.stalk xbar)) := by
@@ -335,3 +337,4 @@ public theorem ramificationIdx_baseChange_algClosure_eq_finInsepDegree
 end AlgebraicGeometry
 
 end
+end Stacks

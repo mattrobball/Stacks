@@ -60,12 +60,14 @@ the only remaining datum and the comparison above applies to it directly.
 * [Stacks Project, Tag 03DO](https://stacks.math.columbia.edu/tag/03DO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe v
 
@@ -79,7 +81,7 @@ commutative rings along the induced morphism of topoi with its restriction along
 
 This is the passage inverse to `AlgebraicGeometry.RingedSite.Hom.ofRingedToposSiteHom`; the
 identification it composes with is the identity on underlying sheaves of sets. -/
-noncomputable def RingedToposSiteHom.ofMorphismOfSites (hu : u.IsMorphismOfSites Y.J X.J)
+noncomputable def RingedToposSiteHom.ofMorphismOfSites (hu : (CategoryTheory.Functor.IsMorphismOfSites u Y.J X.J))
     (φ : Y.O ⟶ (pushforwardCommRingFunctor hu.morphismOfTopoi).obj X.O) :
     RingedToposSiteHom X Y :=
   haveI := hu.isContinuous
@@ -88,7 +90,7 @@ noncomputable def RingedToposSiteHom.ofMorphismOfSites (hu : u.IsMorphismOfSites
 
 /-- **The morphism of ringed topoi presented by a morphism of sites**, with a prescribed
 structure map: the morphism of topoi of Stacks 00XC together with that map. -/
-noncomputable abbrev RingedToposHom.ofMorphismOfSites (hu : u.IsMorphismOfSites Y.J X.J)
+noncomputable abbrev RingedToposHom.ofMorphismOfSites (hu : (CategoryTheory.Functor.IsMorphismOfSites u Y.J X.J))
     (φ : Y.O ⟶ (pushforwardCommRingFunctor hu.morphismOfTopoi).obj X.O) :
     RingedToposHom X Y where
   toToposHom := hu.morphismOfTopoi
@@ -98,7 +100,7 @@ noncomputable abbrev RingedToposHom.ofMorphismOfSites (hu : u.IsMorphismOfSites 
 topoi as a `AlgebraicGeometry.RingedToposSiteHom`, then as a morphism of ringed sites, and then
 back as a morphism of ringed topoi, returns it: the two structure maps differ by the comparison
 of the two direct images and by its inverse. -/
-theorem RingedToposSiteHom.ringedToposHom_ofMorphismOfSites (hu : u.IsMorphismOfSites Y.J X.J)
+theorem RingedToposSiteHom.ringedToposHom_ofMorphismOfSites (hu : (CategoryTheory.Functor.IsMorphismOfSites u Y.J X.J))
     (φ : Y.O ⟶ (pushforwardCommRingFunctor hu.morphismOfTopoi).obj X.O) :
     (RingedSite.Hom.ofRingedToposSiteHom (RingedToposSiteHom.ofMorphismOfSites hu φ)
         hu).ringedToposHom =
@@ -115,7 +117,7 @@ variable [HasWeakSheafify X.J AddCommGrpCat.{v}] [X.J.WEqualsLocallyBijective Ad
 site-presented pullback.**  Both are left adjoints of the direct image, and the two presentations
 of the morphism are identified by
 `AlgebraicGeometry.RingedToposSiteHom.ringedToposHom_ofMorphismOfSites`. -/
-noncomputable def pullbackModulesIsoPullbackTopos (hu : u.IsMorphismOfSites Y.J X.J)
+noncomputable def pullbackModulesIsoPullbackTopos (hu : (CategoryTheory.Functor.IsMorphismOfSites u Y.J X.J))
     (φ : Y.O ⟶ (pushforwardCommRingFunctor hu.morphismOfTopoi).obj X.O) :
     (ofMorphismOfSites hu φ).toModulesHom.pullbackModules ≅
       (RingedToposSiteHom.ofMorphismOfSites hu φ).pullbackTopos :=
@@ -128,7 +130,7 @@ noncomputable def pullbackModulesIsoPullbackTopos (hu : u.IsMorphismOfSites Y.J 
 ringed topoi once it passes along the pullback of the morphism of ringed sites it presents. -/
 private theorem pullbackModules_obj_of_isMorphismOfSites [PreservesFiniteLimits u]
     {f : RingedToposHom X Y}
-    (hu : u.IsMorphismOfSites Y.J X.J) (hf : f.toToposHom = hu.morphismOfTopoi)
+    (hu : (CategoryTheory.Functor.IsMorphismOfSites u Y.J X.J)) (hf : f.toToposHom = hu.morphismOfTopoi)
     {F : SheafOfModules.{v} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)}
     {P : SheafOfModules.{v} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) → Prop}
     {Q : SheafOfModules.{v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) → Prop}
@@ -155,10 +157,10 @@ left exact morphism of sites.**  This is the clause 03DL (1) of Stacks 03DO in t
 Section 03DG proves it, transported from the morphism of ringed *sites* to the morphism of ringed
 topoi it presents. -/
 theorem isLocallyFreeOnSite_pullbackModules_of_isMorphismOfSites (f : RingedToposHom X Y)
-    (hu : u.IsMorphismOfSites Y.J X.J) (hf : f.toToposHom = hu.morphismOfTopoi)
+    (hu : (CategoryTheory.Functor.IsMorphismOfSites u Y.J X.J)) (hf : f.toToposHom = hu.morphismOfTopoi)
     (F : SheafOfModules.{v} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
-    (hF : F.IsLocallyFreeOnSite) :
-    (f.toModulesHom.pullbackModules.obj F).IsLocallyFreeOnSite := by
+    (hF : (SheafOfModules.IsLocallyFreeOnSite F)) :
+    (SheafOfModules.IsLocallyFreeOnSite (f.toModulesHom.pullbackModules.obj F)) := by
   exact pullbackModules_obj_of_isMorphismOfSites hu hf
     Stacks.SheafOfModules.Intrinsic.isLocallyFreeOnSite_of_iso
     (fun fSharp _ => Stacks.Sheaves.LocalizedPullback.isLocallyFreeOnSite_pullbackTopos
@@ -169,10 +171,10 @@ theorem isLocallyFreeOnSite_pullbackModules_of_isMorphismOfSites (f : RingedTopo
 by a left exact morphism of sites.**  This is the clause 03DL (2) of Stacks 03DO in the case
 Section 03DG proves it; the rank on each member of the covering is unchanged. -/
 theorem isFiniteLocallyFreeOnSite_pullbackModules_of_isMorphismOfSites (f : RingedToposHom X Y)
-    (hu : u.IsMorphismOfSites Y.J X.J) (hf : f.toToposHom = hu.morphismOfTopoi)
+    (hu : (CategoryTheory.Functor.IsMorphismOfSites u Y.J X.J)) (hf : f.toToposHom = hu.morphismOfTopoi)
     (F : SheafOfModules.{v} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
-    (hF : F.IsFiniteLocallyFreeOnSite) :
-    (f.toModulesHom.pullbackModules.obj F).IsFiniteLocallyFreeOnSite := by
+    (hF : (SheafOfModules.IsFiniteLocallyFreeOnSite F)) :
+    (SheafOfModules.IsFiniteLocallyFreeOnSite (f.toModulesHom.pullbackModules.obj F)) := by
   exact pullbackModules_obj_of_isMorphismOfSites hu hf
     Stacks.SheafOfModules.Intrinsic.isFiniteLocallyFreeOnSite_of_iso
     (fun fSharp _ => Stacks.Sheaves.LocalizedPullback.isFiniteLocallyFreeOnSite_pullbackTopos
@@ -184,10 +186,10 @@ presented by a left exact morphism of sites.**  This is the clause 03DL (3) of S
 case Section 03DG proves it; the index type of the generating family is unchanged. -/
 theorem isLocallyGeneratedBySectionsOnSite_pullbackModules_of_isMorphismOfSites
     (f : RingedToposHom X Y)
-    (hu : u.IsMorphismOfSites Y.J X.J) (hf : f.toToposHom = hu.morphismOfTopoi)
+    (hu : (CategoryTheory.Functor.IsMorphismOfSites u Y.J X.J)) (hf : f.toToposHom = hu.morphismOfTopoi)
     (F : SheafOfModules.{v} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
-    (hF : F.IsLocallyGeneratedBySectionsOnSite) :
-    (f.toModulesHom.pullbackModules.obj F).IsLocallyGeneratedBySectionsOnSite := by
+    (hF : (SheafOfModules.IsLocallyGeneratedBySectionsOnSite F)) :
+    (SheafOfModules.IsLocallyGeneratedBySectionsOnSite (f.toModulesHom.pullbackModules.obj F)) := by
   exact pullbackModules_obj_of_isMorphismOfSites hu hf
     Stacks.SheafOfModules.Intrinsic.isLocallyGeneratedBySectionsOnSite_of_iso
     (fun fSharp _ =>
@@ -199,10 +201,10 @@ theorem isLocallyGeneratedBySectionsOnSite_pullbackModules_of_isMorphismOfSites
 left exact morphism of sites.**  This is the clause 03DL (6) of Stacks 03DO in the case
 Section 03DG proves it. -/
 theorem isQuasicoherentOnSite_pullbackModules_of_isMorphismOfSites (f : RingedToposHom X Y)
-    (hu : u.IsMorphismOfSites Y.J X.J) (hf : f.toToposHom = hu.morphismOfTopoi)
+    (hu : (CategoryTheory.Functor.IsMorphismOfSites u Y.J X.J)) (hf : f.toToposHom = hu.morphismOfTopoi)
     (F : SheafOfModules.{v} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
-    (hF : F.IsQuasicoherentOnSite) :
-    (f.toModulesHom.pullbackModules.obj F).IsQuasicoherentOnSite := by
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite (f.toModulesHom.pullbackModules.obj F)) := by
   exact pullbackModules_obj_of_isMorphismOfSites hu hf SheafOfModules.IsQuasicoherentOnSite.of_iso
     (fun fSharp _ => Stacks.Sheaves.LocalizedPullback.isQuasicoherentOnSite_pullbackTopos
       (RingedSite.Hom.ofRingedToposSiteHom
@@ -215,3 +217,4 @@ end RingedToposHom
 end AlgebraicGeometry
 
 end
+end Stacks

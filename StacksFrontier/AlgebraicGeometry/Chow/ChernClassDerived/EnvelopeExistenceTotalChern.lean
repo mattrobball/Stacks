@@ -311,16 +311,16 @@ theorem chowCohomologyRestriction_totalChernClassComplex_eq
       D (totalChernClassSeriesCongr C G
         (selfPullbackSnd_comp_structureMorphism_eq C sX g).symm DZ))
     (pKfst pKsnd : AlgebraicGeometry.VectorBundleKZero Y →+*
-      AlgebraicGeometry.VectorBundleKZero (pullback g g))
+      AlgebraicGeometry.VectorBundleKZero (Limits.pullback g g))
     (pKClassOffst : ∀ E : Y.Modules,
       Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) E →
         pKfst (AlgebraicGeometry.VectorBundleKZero.classOf Y E)
-          = AlgebraicGeometry.VectorBundleKZero.classOf (pullback g g)
+          = AlgebraicGeometry.VectorBundleKZero.classOf (Limits.pullback g g)
             ((Scheme.Modules.pullback (pullback.fst g g)).obj E))
     (pKClassOfsnd : ∀ E : Y.Modules,
       Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) E →
         pKsnd (AlgebraicGeometry.VectorBundleKZero.classOf Y E)
-          = AlgebraicGeometry.VectorBundleKZero.classOf (pullback g g)
+          = AlgebraicGeometry.VectorBundleKZero.classOf (Limits.pullback g g)
             ((Scheme.Modules.pullback (pullback.snd g g)).obj E))
     (P : CochainComplex Y.Modules ℤ) (a : ℤ) (k : ℕ)
     (hflf : ∀ i ∈ Finset.range (k + 1),
@@ -335,7 +335,7 @@ theorem chowCohomologyRestriction_totalChernClassComplex_eq
             (ComplexShape.up ℤ)).obj P) a k).val p) :
     chowCohomologyRestriction C G (g ≫ sX) (pullback.fst g g) (p : ℤ) hgys
         ((totalChernClassComplex C G (g ≫ sX) D P a k).val p) =
-      bivariantClassCongrBase C G (𝟙 (pullback g g))
+      bivariantClassCongrBase C G (𝟙 (Limits.pullback g g))
         (selfPullbackSnd_comp_structureMorphism_eq C sX g)
         (selfPullbackSnd_comp_structureMorphism_eq C sX g) (hv := Category.id_comp _)
         (hv' := Category.id_comp _) (p : ℤ)
@@ -356,7 +356,7 @@ theorem chowCohomologyRestriction_totalChernClassComplex_eq
 /-! ### Existence at a bare envelope -/
 
 variable (hgysP : G.IsNaturalUnderProperPushforward)
-  (hgysC : G.IsNaturalUnderPullbackCompPushforward) (hgE : IsEnvelope g)
+  (hgysC : G.IsNaturalUnderPullbackCompPushforward) (hgE : AlgebraicGeometry.IsEnvelope g)
 
 include hgysP hgysC hgE in
 /-- **Existence of the class `c_p` descending along an envelope, for a complex bounded in a range
@@ -386,16 +386,16 @@ theorem existsUnique_chowCohomologyRestriction_eq_totalChernClassComplex
       D (totalChernClassSeriesCongr C G
         (selfPullbackSnd_comp_structureMorphism_eq C sX g).symm DZ))
     (pKfst pKsnd : AlgebraicGeometry.VectorBundleKZero Y →+*
-      AlgebraicGeometry.VectorBundleKZero (pullback g g))
+      AlgebraicGeometry.VectorBundleKZero (Limits.pullback g g))
     (pKClassOffst : ∀ E : Y.Modules,
       Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) E →
         pKfst (AlgebraicGeometry.VectorBundleKZero.classOf Y E)
-          = AlgebraicGeometry.VectorBundleKZero.classOf (pullback g g)
+          = AlgebraicGeometry.VectorBundleKZero.classOf (Limits.pullback g g)
             ((Scheme.Modules.pullback (pullback.fst g g)).obj E))
     (pKClassOfsnd : ∀ E : Y.Modules,
       Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) E →
         pKsnd (AlgebraicGeometry.VectorBundleKZero.classOf Y E)
-          = AlgebraicGeometry.VectorBundleKZero.classOf (pullback g g)
+          = AlgebraicGeometry.VectorBundleKZero.classOf (Limits.pullback g g)
             ((Scheme.Modules.pullback (pullback.snd g g)).obj E))
     (P : CochainComplex Y.Modules ℤ) (a : ℤ) (k : ℕ)
     (hflf : ∀ i ∈ Finset.range (k + 1),
@@ -449,16 +449,16 @@ theorem existsUnique_chowCohomologyRestriction_eq_totalChernClassComplexLocallyB
       D (totalChernClassSeriesCongr C G
         (selfPullbackSnd_comp_structureMorphism_eq C sX g).symm DZ))
     (pKfst pKsnd : AlgebraicGeometry.VectorBundleKZero Y →+*
-      AlgebraicGeometry.VectorBundleKZero (pullback g g))
+      AlgebraicGeometry.VectorBundleKZero (Limits.pullback g g))
     (pKClassOffst : ∀ E : Y.Modules,
       Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) E →
         pKfst (AlgebraicGeometry.VectorBundleKZero.classOf Y E)
-          = AlgebraicGeometry.VectorBundleKZero.classOf (pullback g g)
+          = AlgebraicGeometry.VectorBundleKZero.classOf (Limits.pullback g g)
             ((Scheme.Modules.pullback (pullback.fst g g)).obj E))
     (pKClassOfsnd : ∀ E : Y.Modules,
       Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) E →
         pKsnd (AlgebraicGeometry.VectorBundleKZero.classOf Y E)
-          = AlgebraicGeometry.VectorBundleKZero.classOf (pullback g g)
+          = AlgebraicGeometry.VectorBundleKZero.classOf (Limits.pullback g g)
             ((Scheme.Modules.pullback (pullback.snd g g)).obj E))
     (P : CochainComplex Y.Modules ℤ) (hP : IsLocallyBoundedFiniteLocallyFree P) {a : ℤ} {k : ℕ}
     (hvanish : ∀ n : ℤ, (n < a ∨ a + (k : ℤ) < n) → IsZero (P.X n)) (p : ℕ)

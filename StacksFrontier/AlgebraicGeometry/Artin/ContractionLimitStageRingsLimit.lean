@@ -34,17 +34,19 @@ It also records the torsion statement of
 * [Stacks Project, Tag 01Z0](https://stacks.math.columbia.edu/tag/01Z0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin.StageRings
+open scoped _root_.AlgebraicGeometry
 
 open Space Stacks.Cohomology.SiteModules
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- `evalAt` along a composite: pull back first. -/
 theorem evalAt_comp_globalSectionsRingHomSite {T : BigFppfOver B S hS}
@@ -74,7 +76,7 @@ theorem evalAt_homMk_eq_zero_of_factors {T : BigFppfOver B S hS} {X X' : Algebra
 `p`. -/
 theorem evalAt_chartFromEtaleHom {X : AlgebraicSpaces B S hS} {U : BigFppfOver B S hS}
     (p : yoneda.obj U ⟶ X.obj)
-    (hetale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hetale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p) (e : ↥(GlobalSectionRing
       (Stacks.SheafOfModules.Tensor.ringSheaf
           (Space.smallEtaleRingedSite B S hS X.obj X.property).O))) :
@@ -86,7 +88,7 @@ theorem evalAt_chartFromEtaleHom {X : AlgebraicSpaces B S hS} {U : BigFppfOver B
       change 𝟙 _ ≫ p = yoneda.map (𝟙 U) ≫ p
       rw [Category.id_comp, CategoryTheory.Functor.map_id, Category.id_comp]⟩
   refine (globalSectionsRingHomSite_val_chartDiagram B S hS _ e d).trans ?_
-  change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (𝟙 U)).op).hom
+  change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (𝟙 U)).op).hom
       (e.val (op (chartFromEtaleHom B S hS X U p hetale))) =
     e.val (op (chartFromEtaleHom B S hS X U p hetale))
   rw [CategoryTheory.Functor.map_id, op_id, CategoryTheory.Functor.map_id]
@@ -95,9 +97,9 @@ theorem evalAt_chartFromEtaleHom {X : AlgebraicSpaces B S hS} {U : BigFppfOver B
 /-- **A global function vanishing along a surjective étale chart vanishes.** -/
 theorem eq_zero_of_evalAt_eq_zero {X : AlgebraicSpaces B S hS} {U : BigFppfOver B S hS}
     (p : yoneda.obj U ⟶ X.obj)
-    (hsurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hsurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
-    (hetale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hetale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
     (e : ↥(GlobalSectionRing
       (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -120,9 +122,9 @@ vanishing pullback. -/
 theorem globalSectionsRingHomSite_eq_zero_of_evalAt_comp_eq_zero
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
     {hG : IsAlgebraicSpace B S hS G} {U : BigFppfOver B S hS} (p : yoneda.obj U ⟶ F)
-    (hsurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hsurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
-    (hetale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hetale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
     (k : (⟨F, hF⟩ : AlgebraicSpaces B S hS) ⟶ ⟨G, hG⟩)
     (s : ↥(GlobalSectionRing
@@ -146,15 +148,15 @@ surjective étale chart, so a function on `Y` vanishing along `V_k ×_{V_j} N �
 `V_k ×_{V_j} Y`. -/
 theorem globalSectionsRingHomSite_pullback_snd_eq_zero {Vj Vk : BigFppfOver B S hS}
     (g : Vk ⟶ Vj) {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hY : IsAlgebraicSpace B S hS Y}
-    (q : Y ⟶ yoneda.obj Vj) (hYk : IsAlgebraicSpace B S hS (pullback (yoneda.map g) q))
+    (q : Y ⟶ yoneda.obj Vj) (hYk : IsAlgebraicSpace B S hS (Limits.pullback (yoneda.map g) q))
     (At : AtlasKernelPairData B S hS ⟨Y, hY⟩) (n : At.U ⟶ Vj) (hn : yoneda.map n = At.f ≫ q)
     (s : ↥(GlobalSectionRing
       (Stacks.SheafOfModules.Tensor.ringSheaf (Space.smallEtaleRingedSite B S hS Y hY).O)))
     (hz : evalAt (ObjectProperty.homMk (yoneda.map (pullback.snd g n) ≫ At.f) :
-      schemeSpace (pullback g n) ⟶ ⟨Y, hY⟩) s = 0) :
+      schemeSpace (Limits.pullback g n) ⟶ ⟨Y, hY⟩) s = 0) :
     globalSectionsRingHomSite B S hS (ObjectProperty.homMk (pullback.snd (yoneda.map g) q) :
-      (⟨pullback (yoneda.map g) q, hYk⟩ : AlgebraicSpaces B S hS) ⟶ ⟨Y, hY⟩) s = 0 := by
-  let χ : yoneda.obj (pullback g n) ⟶ pullback (yoneda.map g) q :=
+      (⟨Limits.pullback (yoneda.map g) q, hYk⟩ : AlgebraicSpaces B S hS) ⟶ ⟨Y, hY⟩) s = 0 := by
+  let χ : yoneda.obj (Limits.pullback g n) ⟶ Limits.pullback (yoneda.map g) q :=
     pullback.lift (yoneda.map (pullback.fst g n)) (yoneda.map (pullback.snd g n) ≫ At.f)
       (yoneda_map_pullback_fst_comp_eq g q At.f n hn)
   have hsq : IsPullback χ (yoneda.map (pullback.snd g n)) (pullback.snd (yoneda.map g) q) At.f :=
@@ -163,12 +165,12 @@ theorem globalSectionsRingHomSite_pullback_snd_eq_zero {Vj Vk : BigFppfOver B S 
         rw [pullback.lift_fst, ← hn]
         exact (IsPullback.of_hasPullback g n).map yoneda)
       (pullback.lift_snd _ _ _) (IsPullback.of_hasPullback _ _)
-  have e3 : (ObjectProperty.homMk χ : schemeSpace (pullback g n) ⟶
-        (⟨pullback (yoneda.map g) q, hYk⟩ : AlgebraicSpaces B S hS)) ≫
+  have e3 : (ObjectProperty.homMk χ : schemeSpace (Limits.pullback g n) ⟶
+        (⟨Limits.pullback (yoneda.map g) q, hYk⟩ : AlgebraicSpaces B S hS)) ≫
         (ObjectProperty.homMk (pullback.snd (yoneda.map g) q) :
-          (⟨pullback (yoneda.map g) q, hYk⟩ : AlgebraicSpaces B S hS) ⟶ ⟨Y, hY⟩) =
+          (⟨Limits.pullback (yoneda.map g) q, hYk⟩ : AlgebraicSpaces B S hS) ⟶ ⟨Y, hY⟩) =
       (ObjectProperty.homMk (yoneda.map (pullback.snd g n) ≫ At.f) :
-        schemeSpace (pullback g n) ⟶ ⟨Y, hY⟩) :=
+        schemeSpace (Limits.pullback g n) ⟶ ⟨Y, hY⟩) :=
     ObjectProperty.hom_ext _ (pullback.lift_snd _ _ _)
   refine globalSectionsRingHomSite_eq_zero_of_evalAt_comp_eq_zero χ
     (presheaf_of_isPullback B S hS hsq.flip At.surjective)
@@ -178,10 +180,11 @@ theorem globalSectionsRingHomSite_pullback_snd_eq_zero {Vj Vk : BigFppfOver B S 
 end AlgebraicGeometry.Artin.StageRings
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
 open Space Stacks.Cohomology.SiteModules StageRings
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {c : ContractionSituation B S hS} {I : Type u} [Category.{u} I]
   {D : I ⥤ LocallyNoetherianOver B S hS} {κ : Cone D} {ξ : Triple c κ.pt.obj}
   {w : CompatibilityWitness c κ.pt.obj ξ.Z ξ.u ξ.xhat}
@@ -190,7 +193,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 `V_k ×_{V_j} N ⟶ N ⟶ Y` for some `k ⟶ j`, for an affine atlas `N ⟶ Y`. -/
 theorem StageModel.exists_evalAt_pullback_snd_eq_zero [IsCofiltered I]
     (hκ : IsLimit ((LocallyNoetherianOver.toScheme B S hS).mapCone κ))
-    (hD : ∀ i, IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i))) {j : I}
+    (hD : ∀ i, AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i))) {j : I}
     (M : StageModel c κ ξ w j)
     (s : ↥(GlobalSectionRing (Stacks.SheafOfModules.Tensor.ringSheaf
       (Space.smallEtaleRingedSite B S hS M.Y M.isAlgebraicSpace_Y).O)))
@@ -198,29 +201,29 @@ theorem StageModel.exists_evalAt_pullback_snd_eq_zero [IsCofiltered I]
       (ObjectProperty.homMk M.a : (⟨w.V', w.isAlgebraicSpace_V'⟩ : AlgebraicSpaces B S hS) ⟶
         ⟨M.Y, M.isAlgebraicSpace_Y⟩) s = 0)
     (At : AtlasKernelPairData B S hS ⟨M.Y, M.isAlgebraicSpace_Y⟩)
-    (hAt : IsAffine ((BigFppfOver.toScheme B S hS).obj At.U)) (n : At.U ⟶ (D.obj j).obj)
+    (hAt : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj At.U)) (n : At.U ⟶ (D.obj j).obj)
     (hn : yoneda.map n = At.f ≫ M.q) :
     ∃ (k : I) (g : k ⟶ j), evalAt (ObjectProperty.homMk
       (yoneda.map (pullback.snd ((D ⋙ ObjectProperty.ι _).map g) n) ≫ At.f) :
         schemeSpace _ ⟶ (⟨M.Y, M.isAlgebraicSpace_Y⟩ : AlgebraicSpaces B S hS)) s = 0 := by
   let E := D ⋙ ObjectProperty.ι _
-  let F := overBaseChangeDiagram E j n ⋙ BigFppfOver.toScheme B S hS
+  let F := CategoryTheory.Limits.overBaseChangeDiagram E j n ⋙ BigFppfOver.toScheme B S hS
   let cF := (BigFppfOver.toScheme B S hS).mapCone
-    (overBaseChangeCone E ((ObjectProperty.ι _).mapCone κ) j n)
+    (CategoryTheory.Limits.overBaseChangeCone E ((ObjectProperty.ι _).mapCone κ) j n)
   have : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) :=
     comp_preservesLimitsOfShape _ _
-  have hcF : IsLimit cF := isLimitMapOverBaseChangeCone E ((ObjectProperty.ι _).mapCone κ) j n
+  have hcF : IsLimit cF := CategoryTheory.Limits.isLimitMapOverBaseChangeCone E ((ObjectProperty.ι _).mapCone κ) j n
     (BigFppfOver.toScheme B S hS) hκ
-  have : ∀ h : Over j, IsAffine (F.obj h) := fun h => by
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj h.left)) := hD h.left
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj j)) := hD j
+  have : ∀ h : Over j, AlgebraicGeometry.IsAffine (F.obj h) := fun h => by
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj h.left)) := hD h.left
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj j)) := hD j
     exact isAffine_pullback _ _
   -- the value on the stage `j` of the atlas
   let i₀ : Over j := Over.mk (𝟙 j)
-  let h₀ : schemeSpace (pullback (E.map i₀.hom) n) ⟶
+  let h₀ : schemeSpace (Limits.pullback (E.map i₀.hom) n) ⟶
       (⟨M.Y, M.isAlgebraicSpace_Y⟩ : AlgebraicSpaces B S hS) :=
     ObjectProperty.homMk (yoneda.map (pullback.snd (E.map i₀.hom) n) ≫ At.f)
-  have hval : ∀ {T : BigFppfOver B S hS} (ψ : T ⟶ pullback (E.map i₀.hom) n),
+  have hval : ∀ {T : BigFppfOver B S hS} (ψ : T ⟶ Limits.pullback (E.map i₀.hom) n),
       ((BigFppfOver.toScheme B S hS).map ψ).appTop (evalAt h₀ s) =
         evalAt (ObjectProperty.homMk (yoneda.map (ψ ≫ pullback.snd (E.map i₀.hom) n) ≫ At.f) :
           schemeSpace T ⟶ (⟨M.Y, M.isAlgebraicSpace_Y⟩ : AlgebraicSpaces B S hS)) s := by
@@ -245,9 +248,9 @@ theorem StageModel.exists_evalAt_pullback_snd_eq_zero [IsCofiltered I]
       rw [pullback.lift_snd]
       rfl
   obtain ⟨k', f', hk'⟩ :=
-    exists_appTop_map_eq_zero_of_isAffine_of_isLimit F cF hcF i₀ (evalAt h₀ s) ht₀
+    AlgebraicGeometry.exists_appTop_map_eq_zero_of_isAffine_of_isLimit F cF hcF i₀ (evalAt h₀ s) ht₀
   refine ⟨k'.left, k'.hom, ?_⟩
-  let ψ : pullback (E.map k'.hom) n ⟶ pullback (E.map i₀.hom) n :=
+  let ψ : Limits.pullback (E.map k'.hom) n ⟶ Limits.pullback (E.map i₀.hom) n :=
     pullback.lift (pullback.fst _ _ ≫ E.map f'.left) (pullback.snd _ _)
       (by rw [Category.assoc, ← E.map_comp, Over.w f', pullback.condition])
   have h3 := hval ψ
@@ -260,7 +263,7 @@ theorem StageModel.exists_evalAt_pullback_snd_eq_zero [IsCofiltered I]
 Limits, Lemma 01Z0). -/
 theorem StageModel.exists_restrict_eq_zero [IsCofiltered I]
     (hκ : IsLimit ((LocallyNoetherianOver.toScheme B S hS).mapCone κ))
-    (hD : ∀ i, IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i))) {j : I}
+    (hD : ∀ i, AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i))) {j : I}
     (M : StageModel c κ ξ w j)
     (s : ↥(GlobalSectionRing (Stacks.SheafOfModules.Tensor.ringSheaf
       (Space.smallEtaleRingedSite B S hS M.Y M.isAlgebraicSpace_Y).O)))
@@ -271,7 +274,7 @@ theorem StageModel.exists_restrict_eq_zero [IsCofiltered I]
       (ObjectProperty.homMk (M.baseChangeHom g) :
         (⟨(M.baseChange g).Y, (M.baseChange g).isAlgebraicSpace_Y⟩ : AlgebraicSpaces B S hS) ⟶
           ⟨M.Y, M.isAlgebraicSpace_Y⟩) s = 0 := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj j).obj) := hD j
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj j).obj) := hD j
   obtain ⟨At, hAt⟩ := exists_atlasKernelPairData_isAffine
     (X := (⟨M.Y, M.isAlgebraicSpace_Y⟩ : AlgebraicSpaces B S hS))
     (isQuasiCompactSpace_of_universallyClosed_of_isAffine B S hS (D.obj j).obj (hD j)
@@ -287,7 +290,7 @@ theorem StageModel.exists_restrict_eq_zero [IsCofiltered I]
 cutting out `Z_j`**, for a stage witness `q : Y ⟶ V_j` (proper, an isomorphism over
 `V_j ∖ Z_j`); `AlgebraicGeometry.Artin.StageRings.exists_pow_smul_ker_coker`. -/
 theorem StageWitness.exists_pow_smul_ker_coker
-    (hD : ∀ i, IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i))) {j : I}
+    (hD : ∀ i, AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i))) {j : I}
     (W : StageWitness c κ ξ w j)
     {Ij : Ideal Γ((BigFppfOver.toScheme B S hS).obj (D.obj j).obj, ⊤)}
     (hZI : ∀ x, x ∈ W.Z ↔ Space.pointsToScheme B S hS (D.obj j).obj x ∈
@@ -304,7 +307,7 @@ theorem StageWitness.exists_pow_smul_ker_coker
           (pullbackRingHom B (D.obj j).obj (ObjectProperty.homMk W.q :
             (⟨W.Y, W.isAlgebraicSpace_Y⟩ : AlgebraicSpaces B S hS) ⟶
               schemeSpace (D.obj j).obj)).range := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj j).obj) := hD j
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj j).obj) := hD j
   have : _root_.AlgebraicGeometry.IsLocallyNoetherian
       ((BigFppfOver.toScheme B S hS).obj (D.obj j).obj) := (D.obj j).property
   exact StageRings.exists_pow_smul_ker_coker (D.obj j).obj hZI W.isIso_q W.isProper_q
@@ -312,3 +315,4 @@ theorem StageWitness.exists_pow_smul_ker_coker
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

@@ -159,27 +159,27 @@ theorem exists_ext_purity_of_rightDerived_complement (F : EtaleModules.{u, 0} Λ
     subsingleton_ext_etaleModuleDirectImage_of_injective Λ i j hij G (I.cocomplex.X q) m
   have hH : ∀ q, 2 ≤ q → IsZero (K.homology q) := fun q hq =>
     (h2 q hq).of_iso (I.isoRightDerivedObj jd q).symm
-  refine ⟨(Ext.mk₀ eH.hom).comp ((Ext.complexTwoExtensionClass K).comp (Ext.mk₀ eZ.hom)
+  refine ⟨(Ext.mk₀ eH.hom).comp ((CategoryTheory.Abelian.Ext.complexTwoExtensionClass K).comp (Ext.mk₀ eZ.hom)
     (add_zero 2)) (zero_add 2), fun G q => ?_, fun G q hq => ?_⟩
   · have e : (fun y : Ext G N q =>
         (y.mapExactFunctor (etaleModuleDirectImage.{u, 0} Λ i)).comp
-          ((Ext.mk₀ eH.hom).comp ((Ext.complexTwoExtensionClass K).comp (Ext.mk₀ eZ.hom)
+          ((Ext.mk₀ eH.hom).comp ((CategoryTheory.Abelian.Ext.complexTwoExtensionClass K).comp (Ext.mk₀ eZ.hom)
             (add_zero 2)) (zero_add 2)) (show q + 2 = q + 2 from rfl)) =
         (fun y => y.comp (Ext.mk₀ eZ.hom) (add_zero (q + 2))) ∘
-        (fun y => y.comp (Ext.complexTwoExtensionClass K) (rfl : q + 2 = q + 2)) ∘
+        (fun y => y.comp (CategoryTheory.Abelian.Ext.complexTwoExtensionClass K) (rfl : q + 2 = q + 2)) ∘
         (fun y => y.comp (Ext.mk₀ eH.hom) (add_zero q)) ∘
         (fun y : Ext G N q => y.mapExactFunctor (etaleModuleDirectImage.{u, 0} Λ i)) := by
       funext y
       simp only [Function.comp_apply]
       rw [Ext.comp_assoc_of_second_deg_zero, Ext.comp_assoc _ _ _ rfl (add_zero 2) rfl,
-        Ext.comp_assoc (Ext.mk₀ eH.hom) (Ext.complexTwoExtensionClass K) (Ext.mk₀ eZ.hom)
+        Ext.comp_assoc (Ext.mk₀ eH.hom) (CategoryTheory.Abelian.Ext.complexTwoExtensionClass K) (Ext.mk₀ eZ.hom)
           (zero_add 2) (add_zero 2) rfl]
     rw [e]
     exact (bijective_comp_mk₀_iso eZ _).comp
-      ((Ext.bijective_comp_complexTwoExtensionClass K _ (hK G) hH q).comp
+      ((CategoryTheory.Abelian.Ext.bijective_comp_complexTwoExtensionClass K _ (hK G) hH q).comp
         ((bijective_comp_mk₀_iso eH q).comp
           (bijective_mapExtAddHom_etaleModuleDirectImage_closedImmersion Λ i G N q)))
-  · have := Ext.subsingleton_ext_cycles_zero K _ (hK G) hH q hq
+  · have := CategoryTheory.Abelian.Ext.subsingleton_ext_cycles_zero K _ (hK G) hH q hq
     exact (bijective_comp_mk₀_iso (P := (etaleModuleDirectImage.{u, 0} Λ i).obj G) eZ
       q).2.subsingleton
 

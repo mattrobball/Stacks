@@ -48,15 +48,17 @@ sheaf of `Y`, not a pushforward of it.
 * [Stacks Project, Tag 02QU](https://stacks.math.columbia.edu/tag/02QU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
   (Y : Subfunctor X) (hY : IsClosedSubspace B S hS Y)
 
@@ -73,7 +75,7 @@ the statement stay correct; `AlgebraicGeometry.Space.chartPoint_baseChange` disc
 theorem geometricLength_unit_eq_length_quotient_definingIdealAt
     (z : GeometricPoint B S hS Y.toFunctor)
     (A : SmallEtaleNeighborhood (geometricPointMap (closedSubspaceHom B S hS hX Y hY).hom z))
-    (haff : IsAffine (chartScheme A.chart))
+    (haff : AlgebraicGeometry.IsAffine (chartScheme A.chart))
     (a : chartScheme A.chart)
     (ha : ((BigFppfOver.toScheme B S hS).map (hY.2.rep.snd A.chart.obj.hom)).base
       (chartPoint B S hS Y.toFunctor
@@ -88,15 +90,15 @@ theorem geometricLength_unit_eq_length_quotient_definingIdealAt
       ((BigFppfOver.toScheme B S hS).map (hY.2.rep.snd A.chart.obj.hom)) :=
     hY.2.property_snd A.chart.obj.hom
   have hideal : AlgebraicGeometry.IdealSheafData.stalk
-      (Scheme.Hom.ker ((BigFppfOver.toScheme B S hS).map (hY.2.rep.snd A.chart.obj.hom))) a =
+      (AlgebraicGeometry.Scheme.Hom.ker ((BigFppfOver.toScheme B S hS).map (hY.2.rep.snd A.chart.obj.hom))) a =
       Ideal.map ((chartScheme A.chart).presheaf.germ ⊤ a trivial).hom
         (definingIdealAt B S hS ⟨X, hX⟩ ⟨Y, hY⟩ (op A.chart)) := by
     rw [AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ
-        (Scheme.Hom.ker ((BigFppfOver.toScheme B S hS).map (hY.2.rep.snd A.chart.obj.hom))) a
-        ⟨⊤, isAffineOpen_top (chartScheme A.chart)⟩ trivial,
+        (AlgebraicGeometry.Scheme.Hom.ker ((BigFppfOver.toScheme B S hS).map (hY.2.rep.snd A.chart.obj.hom))) a
+        ⟨⊤, AlgebraicGeometry.isAffineOpen_top (chartScheme A.chart)⟩ trivial,
       AlgebraicGeometry.Scheme.Hom.ker_apply
         ((BigFppfOver.toScheme B S hS).map (hY.2.rep.snd A.chart.obj.hom))
-        ⟨⊤, isAffineOpen_top (chartScheme A.chart)⟩,
+        ⟨⊤, AlgebraicGeometry.isAffineOpen_top (chartScheme A.chart)⟩,
       definingIdealAt_eq_ker B S hS ⟨X, hX⟩ ⟨Y, hY⟩ A.chart]
     rfl
   rw [geometricLength_unit_eq_length_chartLocalRing B S hS ⟨Y.toFunctor, hY.1⟩ z
@@ -104,7 +106,7 @@ theorem geometricLength_unit_eq_length_quotient_definingIdealAt
         hY.2.rep z).obj A),
     length_chartLocalRing_baseChange B S hS (closedSubspaceHom B S hS hX Y hY)
       (isClosedImmersion_closedSubspaceHom B S hS hX Y hY) z A a ha ⊤
-      (isAffineOpen_top (chartScheme A.chart)) trivial]
+      (AlgebraicGeometry.isAffineOpen_top (chartScheme A.chart)) trivial]
   exact congrArg (fun I : Ideal ↥((chartScheme A.chart).presheaf.stalk a) =>
     Module.length ↥((chartScheme A.chart).presheaf.stalk a)
       (↥((chartScheme A.chart).presheaf.stalk a) ⧸ I)) hideal
@@ -112,3 +114,4 @@ theorem geometricLength_unit_eq_length_quotient_definingIdealAt
 end AlgebraicGeometry.Space
 
 end
+end Stacks

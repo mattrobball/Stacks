@@ -30,22 +30,24 @@ locally closed stratum `S_i ∖ S_{i+1}`. This is [Stacks, Tag 0H3Z].
 * [Stacks Project, Tag 0ASY](https://stacks.math.columbia.edu/tag/0ASY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Flatness of a base change as a morphism, from flatness of the pulled back structure sheaf as
 a module over the base change. -/
 public theorem flat_pullback_snd_of_isFlatOver_pullback_unitModule
-    {X S T : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
+    {X S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
     (h : IsFlatOver (pullback.snd f g).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (pullback.fst f g)).obj X.unitModule)) :
-    Flat (pullback.snd f g) :=
-  (Flat.iff_flat_stalkMap _).mpr fun x ↦
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj (AlgebraicGeometry.Scheme.unitModule X))) :
+    AlgebraicGeometry.Flat (pullback.snd f g) :=
+  (AlgebraicGeometry.Flat.iff_flat_stalkMap _).mpr fun x ↦
     (MorphismOfGerms.flat_stalkMap_iff_isFlatOverAt_unit (pullback.snd f g) x).mpr
       ((isFlatOver_iff_of_moduleIso (pullback.snd f g).toLRSHom.toShHom
         (Scheme.Modules.pullbackUnitIso (pullback.fst f g))).mp h x)
@@ -59,11 +61,11 @@ is flat. -/
   ega "IV 6.9.3" "Case F = O_X",
   ega "IV 8.9.5" "Case F = O_X",
   sga "6 XIII 1.13" "special case"]
-public theorem HasFlatStratification.of_finitePresentation {X S : Scheme.{u}} (f : X ⟶ S)
+public theorem HasFlatStratification.of_finitePresentation {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace S] [QuasiSeparatedSpace S]
     (hf : FinitePresentation f) : HasFlatStratification f := by
   obtain ⟨t, I, hthick, hft, hmono, hlast, hflat⟩ :=
-    exists_flat_stratification f hf X.unitModule
+    exists_flat_stratification f hf (AlgebraicGeometry.Scheme.unitModule X)
   exact ⟨t, I, hthick, hft, hmono, hlast,
     fun i ↦ flat_pullback_snd_of_isFlatOver_pullback_unitModule f _ (hflat i)⟩
 
@@ -77,3 +79,4 @@ public theorem finitePresentationHasFlatStratification :
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -53,7 +53,7 @@ variable {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z}
 by the morphism into the fibre product induced by the immersion and by `f`, followed by the
 projection to `Y`. -/
 def SmoothFactorization.ofComp (F : SmoothFactorization (f ≫ g)) : SmoothFactorization f where
-  ambient := pullback F.proj g
+  ambient := Limits.pullback F.proj g
   imm := pullback.lift F.imm f F.imm_proj
   proj := pullback.snd F.proj g
   isImmersion := by
@@ -70,7 +70,7 @@ variable (F : SmoothFactorization (f ≫ g)) (G : SmoothFactorization g)
 
 /-- The morphism `a : P ×_Z Y ⟶ P ×_Z P'` induced by the identity of `P` and the immersion
 `b : Y ⟶ P'` of the factorization of `g`. -/
-def SmoothFactorization.compositeImm : F.ofComp.ambient ⟶ pullback F.proj G.proj :=
+def SmoothFactorization.compositeImm : F.ofComp.ambient ⟶ Limits.pullback F.proj G.proj :=
   pullback.map F.proj g F.proj G.proj (𝟙 _) G.imm (𝟙 _) (by simp) (by simp [G.imm_proj])
 
 /-- The composite of `a : P ×_Z Y ⟶ P ×_Z P'` with the projection to `P` is the projection
@@ -115,7 +115,7 @@ theorem SmoothFactorization.isKoszulRegularImmersion_compositeImm
 `X ⟶ P ×_Z Y` of `Stacks.Chow.SmoothFactorization.ofComp` with `a`, followed by the smooth
 morphism `P ×_Z P' ⟶ P' ⟶ Z`. -/
 def SmoothFactorization.composite : SmoothFactorization (f ≫ g) where
-  ambient := pullback F.proj G.proj
+  ambient := Limits.pullback F.proj G.proj
   imm := F.ofComp.imm ≫ F.compositeImm G
   proj := pullback.snd F.proj G.proj ≫ G.proj
   isImmersion := inferInstance

@@ -40,15 +40,17 @@ cartesian squares relating the realizations in degrees `n` and `k`.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Transporting morphisms along cartesian squares -/
 
@@ -425,3 +427,4 @@ def etaleComponentsFunctor : SimplexCategory ⥤ Cat.{u + 1, u + 1} where
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -36,6 +36,7 @@ sections (`isIso_comparison_iff_chartQuadrupleChart`), for data with quasi-coher
   chart and on the transported data of its affine quadruple.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
@@ -52,11 +53,12 @@ attribute [-instance] SheafOfModules.hasBinBiprod
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /- The pro-étale copies of the size-bounded scheme instances (`boundedSchemeProperty` is the
 same predicate as `schemeSizeBelow`) would replace the fppf ones in the fibre products below. -/
@@ -64,12 +66,12 @@ attribute [-instance]
   AlgebraicGeometry.ProEtale.instIsClosedUnderLimitsOfShapeSchemeBoundedSchemePropertyWalkingCospan
   AlgebraicGeometry.ProEtale.instIsClosedUnderIsomorphismsSchemeBoundedSchemeProperty
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- For an open immersion `i : Spec A ⟶ U`, the inclusion of the chart site object of `i` into `U`
 is an open immersion of schemes. -/
 instance {U : BigFppfOver B S hS} {A : CommRingCat.{u}}
-    (i : Spec A ⟶ (BigFppfOver.toScheme B S hS).obj U) [AlgebraicGeometry.IsOpenImmersion i] :
+    (i : AlgebraicGeometry.Spec A ⟶ (BigFppfOver.toScheme B S hS).obj U) [AlgebraicGeometry.IsOpenImmersion i] :
     AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (chartSiteObjectι i)) := by
   rw [toScheme_map_chartSiteObjectι]
   exact inferInstanceAs (AlgebraicGeometry.IsOpenImmersion i)
@@ -101,9 +103,9 @@ def chartQuadrupleChart :
     ((BigFppfOver.toScheme B S hS).map (chartSiteObjectι ch.incV'))
     ((BigFppfOver.toScheme B S hS).map (chartQuadrupleι' ch hpb))
     (by rw [← Functor.map_comp, ← Functor.map_comp,
-      chartSiteObjectι_comp ch.incU ch.incV f₀ (Spec.map ch.a) ch.wU])
+      chartSiteObjectι_comp ch.incU ch.incV f₀ (AlgebraicGeometry.Spec.map ch.a) ch.wU])
     (by rw [← Functor.map_comp, ← Functor.map_comp,
-      chartSiteObjectι_comp ch.incV' ch.incV g₀ (Spec.map ch.b) ch.wV'])
+      chartSiteObjectι_comp ch.incV' ch.incV g₀ (AlgebraicGeometry.Spec.map ch.b) ch.wV'])
     (by rw [← Functor.map_comp, ← Functor.map_comp, chartQuadrupleι', hpb.lift_fst])
     (by rw [← Functor.map_comp, ← Functor.map_comp, chartQuadrupleι', hpb.lift_snd])
 
@@ -114,12 +116,12 @@ theorem isPullback_chartQuadruple :
         (chartQuadrupleG ch)))
       ((BigFppfOver.toScheme B S hS).map (Limits.pullback.snd (chartQuadrupleF ch)
           (chartQuadrupleG ch)))
-      (Spec.map ch.a) (Spec.map ch.b) := by
+      (AlgebraicGeometry.Spec.map ch.a) (AlgebraicGeometry.Spec.map ch.b) := by
   have := preservesLimitsOfShape_walkingCospan_toScheme B S hS
   have h := (IsPullback.of_hasPullback (chartQuadrupleF ch) (chartQuadrupleG ch)).map
     (BigFppfOver.toScheme B S hS)
-  rwa [toScheme_map_chartSiteObjectMap ch.incU ch.incV f₀ (Spec.map ch.a) ch.wU,
-    toScheme_map_chartSiteObjectMap ch.incV' ch.incV g₀ (Spec.map ch.b) ch.wV'] at h
+  rwa [toScheme_map_chartSiteObjectMap ch.incU ch.incV f₀ (AlgebraicGeometry.Spec.map ch.a) ch.wU,
+    toScheme_map_chartSiteObjectMap ch.incV' ch.incV g₀ (AlgebraicGeometry.Spec.map ch.b) ch.wV'] at h
 
 /-- The chart of the square of the affine quadruple of `ch` on the coordinate rings of `ch`:
 its opens are the whole schemes. -/
@@ -134,23 +136,23 @@ def chartQuadrupleWhole :
   A := ch.A
   R' := ch.R'
   A' := ch.A'
-  incV := 𝟙 (Spec ch.R)
-  incU := 𝟙 (Spec ch.A)
-  incV' := 𝟙 (Spec ch.R')
-  incU' := ((isPullback_SpecMap_of_isPushout ch.a ch.b ch.c ch.d ch.isPushout).isoIsPullback _ _
+  incV := 𝟙 (AlgebraicGeometry.Spec ch.R)
+  incU := 𝟙 (AlgebraicGeometry.Spec ch.A)
+  incV' := 𝟙 (AlgebraicGeometry.Spec ch.R')
+  incU' := ((AlgebraicGeometry.isPullback_SpecMap_of_isPushout ch.a ch.b ch.c ch.d ch.isPushout).isoIsPullback _ _
     (isPullback_chartQuadruple ch)).hom
-  isOpenImmersion_incV := inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (𝟙 (Spec ch.R)))
-  isOpenImmersion_incU := inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (𝟙 (Spec ch.A)))
-  isOpenImmersion_incV' := inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (𝟙 (Spec ch.R')))
+  isOpenImmersion_incV := inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (𝟙 (AlgebraicGeometry.Spec ch.R)))
+  isOpenImmersion_incU := inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (𝟙 (AlgebraicGeometry.Spec ch.A)))
+  isOpenImmersion_incV' := inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (𝟙 (AlgebraicGeometry.Spec ch.R')))
   a := ch.a
   b := ch.b
   c := ch.c
   d := ch.d
   wU := (Category.id_comp _).trans
-    ((toScheme_map_chartSiteObjectMap ch.incU ch.incV f₀ (Spec.map ch.a) ch.wU).trans
+    ((toScheme_map_chartSiteObjectMap ch.incU ch.incV f₀ (AlgebraicGeometry.Spec.map ch.a) ch.wU).trans
       (Category.comp_id _).symm)
   wV' := (Category.id_comp _).trans
-    ((toScheme_map_chartSiteObjectMap ch.incV' ch.incV g₀ (Spec.map ch.b) ch.wV').trans
+    ((toScheme_map_chartSiteObjectMap ch.incV' ch.incV g₀ (AlgebraicGeometry.Spec.map ch.b) ch.wV').trans
       (Category.comp_id _).symm)
   wU'U := (IsPullback.isoIsPullback_hom_fst _ _ _ _).trans (Category.comp_id _).symm
   wU'V' := (IsPullback.isoIsPullback_hom_snd _ _ _ _).trans (Category.comp_id _).symm
@@ -164,9 +166,9 @@ theorem chartQuadrupleWhole_mapSquare :
       ((BigFppfOver.toScheme B S hS).map (chartSiteObjectι ch.incV'))
       ((BigFppfOver.toScheme B S hS).map (chartQuadrupleι' ch hpb))
       (by rw [← Functor.map_comp, ← Functor.map_comp,
-        chartSiteObjectι_comp ch.incU ch.incV f₀ (Spec.map ch.a) ch.wU])
+        chartSiteObjectι_comp ch.incU ch.incV f₀ (AlgebraicGeometry.Spec.map ch.a) ch.wU])
       (by rw [← Functor.map_comp, ← Functor.map_comp,
-        chartSiteObjectι_comp ch.incV' ch.incV g₀ (Spec.map ch.b) ch.wV'])
+        chartSiteObjectι_comp ch.incV' ch.incV g₀ (AlgebraicGeometry.Spec.map ch.b) ch.wV'])
       (by rw [← Functor.map_comp, ← Functor.map_comp, chartQuadrupleι', hpb.lift_fst])
       (by rw [← Functor.map_comp, ← Functor.map_comp, chartQuadrupleι', hpb.lift_snd]) = ch := by
   have := preservesLimitsOfShape_walkingCospan_toScheme B S hS
@@ -206,11 +208,11 @@ theorem isIso_comparison_iff_chartQuadrupleChart
     (hK' : ∀ n : ℤ, ((DerivedCategory.homologyFunctor _ n).obj K').IsQuasicoherent)
     (φ : (Stacks.Duality.derivedPullback ((BigFppfOver.toScheme B S hS).map g₀')).obj K ⟶ K') :
     IsIso (ch.comparison K K' φ) ↔ IsIso ((chartQuadrupleChart ch hpb).comparison K K' φ) := by
-  have : IsIso (chartQuadrupleWhole ch).incV := inferInstanceAs (IsIso (𝟙 (Spec ch.R)))
-  have : IsIso (chartQuadrupleWhole ch).incU := inferInstanceAs (IsIso (𝟙 (Spec ch.A)))
-  have : IsIso (chartQuadrupleWhole ch).incV' := inferInstanceAs (IsIso (𝟙 (Spec ch.R')))
+  have : IsIso (chartQuadrupleWhole ch).incV := inferInstanceAs (IsIso (𝟙 (AlgebraicGeometry.Spec ch.R)))
+  have : IsIso (chartQuadrupleWhole ch).incU := inferInstanceAs (IsIso (𝟙 (AlgebraicGeometry.Spec ch.A)))
+  have : IsIso (chartQuadrupleWhole ch).incV' := inferInstanceAs (IsIso (𝟙 (AlgebraicGeometry.Spec ch.R')))
   have : IsIso (chartQuadrupleWhole ch).incU' := inferInstanceAs (IsIso
-    ((isPullback_SpecMap_of_isPushout ch.a ch.b ch.c ch.d ch.isPushout).isoIsPullback _ _
+    ((AlgebraicGeometry.isPullback_SpecMap_of_isPushout ch.a ch.b ch.c ch.d ch.isPushout).isoIsPullback _ _
       (isPullback_chartQuadruple ch)).hom)
   have : IsIso (affineQuadrupleChart (chartQuadrupleF ch) (chartQuadrupleG ch)
       (Limits.pullback.snd (chartQuadrupleF ch) (chartQuadrupleG ch))
@@ -1026,3 +1028,5 @@ theorem isIso_comparison_iff_chartQuadruple
 end Statement
 
 end AlgebraicGeometry.Space
+end
+end Stacks

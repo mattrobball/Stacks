@@ -67,6 +67,7 @@ as the word given by its exponents.
 * [Stacks Project, Tag 09CF](https://stacks.math.columbia.edu/tag/09CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
@@ -398,3 +399,4 @@ end MvPolynomial
 end Biderivation
 
 end
+end Stacks

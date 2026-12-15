@@ -45,6 +45,7 @@ modules, so `toHomotopyCategory` is the identity on objects.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace DifferentialGradedModule
@@ -126,3 +127,4 @@ abbrev toHomotopyCategory (A : DifferentialGradedAlgebra R) :
   CategoryTheory.Quotient.functor (homotopyRel A)
 
 end DifferentialGradedModule
+end Stacks

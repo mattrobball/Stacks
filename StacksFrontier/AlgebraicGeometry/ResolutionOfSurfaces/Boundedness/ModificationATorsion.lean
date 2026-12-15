@@ -44,17 +44,19 @@ statement for a modification of the spectrum of a normal domain.
 * [Stacks Project, Tag 0AXJ](https://stacks.math.columbia.edu/tag/0AXJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Scheme.commRingRingCatSheafObj
 
-variable {A : Type u} [CommRing A] (X : Scheme.{u}) (f : X ⟶ Spec (.of A))
+variable {A : Type u} [CommRing A] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-- The structure sheaf of the closed subscheme of `X` cut out by an element of the base ring:
 the quotient of `𝒪_X` by multiplication by that element. -/
@@ -72,8 +74,8 @@ def toZeroSchemeStructureSheaf (a : A) :
 def baseSectionLinearMap :
     A →ₗ[A] globalSectionsAsBaseModule X f (SheafOfModules.unit X.ringCatSheaf) where
   toFun r := baseSection X f r
-  map_add' r s := map_add ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom r s
-  map_smul' r s := map_mul ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom r s
+  map_add' r s := map_add ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom r s
+  map_smul' r s := map_mul ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom r s
 
 /-- The image of an element of the base ring among the global sections of the closed subscheme
 cut out by `a`. -/
@@ -84,7 +86,7 @@ def baseToZeroSchemeSections (a : A) :
 
 /-- Multiplication by a nonzero global function coming from the base is injective on the structure
 sheaf of an integral scheme. -/
-theorem mono_baseSmulModules_unit [IsIntegral X] (a : A) (ha : baseSection X f a ≠ 0) :
+theorem mono_baseSmulModules_unit [AlgebraicGeometry.IsIntegral X] (a : A) (ha : baseSection X f a ≠ 0) :
     Mono (baseSmulModules X f a (SheafOfModules.unit X.ringCatSheaf)) := by
   have hinj : ∀ U : (X.Opens)ᵒᵖ,
       Function.Injective
@@ -95,7 +97,7 @@ theorem mono_baseSmulModules_unit [IsIntegral X] (a : A) (ha : baseSection X f a
       by_cases hne : Nonempty U.unop
       · have hr : X.presheaf.map (isTerminalTop.from U.unop).op (baseSection X f a) ≠ 0 := by
           intro h0
-          exact ha (map_injective_of_isIntegral X (isTerminalTop.from U.unop)
+          exact ha (AlgebraicGeometry.map_injective_of_isIntegral X (isTerminalTop.from U.unop)
             (h0.trans (map_zero _).symm))
         exact fun _ _ h => mul_left_cancel₀ hr h
       · have hbot : U.unop = ⊥ :=
@@ -114,9 +116,9 @@ theorem mono_baseSmulModules_unit [IsIntegral X] (a : A) (ha : baseSection X f a
 /-- The map from `A` to the global functions of a modification of `Spec A` is bijective. -/
 private theorem bijective_baseSection_of_isModification [IsNormalDomain A]
     (hf : IsModification f) :
-    Function.Bijective ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom := by
+    Function.Bijective ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom := by
   have := hf.isIso_appTop
-  exact ConcreteCategory.bijective_of_isIso ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop)
+  exact ConcreteCategory.bijective_of_isIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop)
 
 /-- The image of a nonzero element of a normal domain among the global functions of a modification
 of its spectrum is nonzero. -/
@@ -145,7 +147,7 @@ theorem exists_connecting_base_firstCohomology [IsNormalDomain A] (hf : IsModifi
         firstCohomologyAsBaseModule X f,
       LinearMap.ker δ = LinearMap.range (baseToZeroSchemeSections X f a) ∧
       LinearMap.range δ = Submodule.torsionBy A (firstCohomologyAsBaseModule X f) a := by
-  have : IsIntegral X := hf.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral X := hf.source_isIntegral
   have hmono := mono_baseSmulModules_unit X f a
     (baseSection_ne_zero_of_isModification X f hf ha)
   have hS : (ShortComplex.mk (baseSmulModules X f a (SheafOfModules.unit X.ringCatSheaf))
@@ -184,3 +186,4 @@ theorem length_quotient_baseToZeroSchemeSections_eq [IsNormalDomain A] (hf : IsM
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -45,58 +45,60 @@ coefficient families, whose group structure is coefficientwise.
 * [Stacks Project, Tag 0BE2](https://stacks.math.columbia.edu/tag/0BE2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For a point of a scheme, the coheight in the specialization order is the codimension of the
 closure of its singleton: `TopologicalSpace.irreducibleSetEquivPoints` is an order isomorphism
 and coheight is invariant under one. -/
-theorem coheight_eq_codimension_closureSingleton {X : Scheme.{u}} (ξ : X) :
-    Order.coheight ξ = codimension (IrreducibleCloseds.closureSingleton ξ) :=
+theorem coheight_eq_codimension_closureSingleton {X : AlgebraicGeometry.Scheme.{u}} (ξ : X) :
+    Order.coheight ξ = codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton ξ) :=
   (Order.coheight_orderIso (irreducibleSetEquivPoints (α := X)).symm ξ).symm
 
 /-- A prime divisor of a scheme is an integral closed subscheme of codimension one, presented by
 its ideal sheaf. The codimension is that of the closure in the ambient scheme of the image of the
 generic point of the subscheme. -/
 @[stacks 0BE2 "part (1): prime divisors"]
-structure PrimeDivisor (X : Scheme.{u}) where
+structure PrimeDivisor (X : AlgebraicGeometry.Scheme.{u}) where
   /-- The ideal sheaf cutting out the closed subscheme. -/
   idealSheaf : X.IdealSheafData
   /-- The closed subscheme is integral. -/
-  integral : IsIntegral idealSheaf.subscheme
+  integral : AlgebraicGeometry.IsIntegral idealSheaf.subscheme
   /-- The closure of the image of the generic point has codimension one in the ambient scheme. -/
   codimension_one :
     letI := integral
-    codimension (IrreducibleCloseds.closureSingleton
+    codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton
       (idealSheaf.subschemeι (_root_.genericPoint idealSheaf.subscheme))) = 1
 
 /-- The underlying closed subset of a prime divisor, namely the support of its ideal sheaf. -/
-abbrev PrimeDivisor.support {X : Scheme.{u}} (Z : PrimeDivisor X) : Set X :=
+abbrev PrimeDivisor.support {X : AlgebraicGeometry.Scheme.{u}} (Z : PrimeDivisor X) : Set X :=
   Z.idealSheaf.support
 
 /-- The generic point of a prime divisor, viewed as a point of the ambient scheme. -/
-def PrimeDivisor.genericPoint {X : Scheme.{u}} (Z : PrimeDivisor X) : X :=
+def PrimeDivisor.genericPoint {X : AlgebraicGeometry.Scheme.{u}} (Z : PrimeDivisor X) : X :=
   letI := Z.integral
   Z.idealSheaf.subschemeι (_root_.genericPoint Z.idealSheaf.subscheme)
 
 /-- The closure of the generic point of a prime divisor has codimension one, which is the
 defining condition of a prime divisor read at
 `AlgebraicGeometry.PrimeDivisor.genericPoint`. -/
-theorem PrimeDivisor.codimension_closureSingleton_genericPoint {X : Scheme.{u}}
+theorem PrimeDivisor.codimension_closureSingleton_genericPoint {X : AlgebraicGeometry.Scheme.{u}}
     (Z : PrimeDivisor X) :
-    codimension (IrreducibleCloseds.closureSingleton Z.genericPoint) = 1 :=
+    codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton Z.genericPoint) = 1 :=
   Z.codimension_one
 
 /-- The Weil divisors of a scheme: the integral coefficient families indexed by prime divisors
 whose prime divisors with nonzero coefficient have locally finite supports. The additive group
 structure is the coefficientwise one. -/
 @[stacks 0BE2 "part (2): Weil divisors"]
-def WeilDivisor (X : Scheme.{u}) : AddSubgroup (PrimeDivisor X → ℤ) where
+def WeilDivisor (X : AlgebraicGeometry.Scheme.{u}) : AddSubgroup (PrimeDivisor X → ℤ) where
   carrier := {D | LocallyFinite (fun Z : PrimeDivisor X =>
     if D Z = 0 then ∅ else Z.support)}
   zero_mem' x := ⟨Set.univ, Filter.univ_mem, by simp⟩
@@ -118,7 +120,7 @@ def WeilDivisor (X : Scheme.{u}) : AddSubgroup (PrimeDivisor X → ℤ) where
 /-- A coefficient family is a Weil divisor exactly when the supports of the prime divisors with
 nonzero coefficient form a locally finite family. -/
 @[simp]
-theorem mem_weilDivisor_iff {X : Scheme.{u}} (D : PrimeDivisor X → ℤ) :
+theorem mem_weilDivisor_iff {X : AlgebraicGeometry.Scheme.{u}} (D : PrimeDivisor X → ℤ) :
     D ∈ WeilDivisor X ↔
       LocallyFinite (fun Z : PrimeDivisor X => if D Z = 0 then ∅ else Z.support) :=
   Iff.rfl
@@ -126,3 +128,4 @@ theorem mem_weilDivisor_iff {X : Scheme.{u}} (D : PrimeDivisor X → ℤ) :
 end AlgebraicGeometry
 
 end
+end Stacks

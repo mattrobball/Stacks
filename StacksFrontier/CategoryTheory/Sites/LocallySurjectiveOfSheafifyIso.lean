@@ -26,25 +26,28 @@ composite is `f ≫ J.toSheafify Q`. The unit `J.toSheafify Q` is locally inject
 strips it off and leaves `f`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Presheaf
 
-variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
+variable {C : Type u} [CategoryTheory.Category.{v} C] (J : CategoryTheory.GrothendieckTopology C)
 
 /-- **A morphism of presheaves of types whose sheafification is an isomorphism is locally
 surjective.** -/
 theorem isLocallySurjective_of_isIso_sheafifyMap {P Q : Cᵒᵖ ⥤ Type max u v} (f : P ⟶ Q)
-    (hf : IsIso (J.sheafifyMap f)) : IsLocallySurjective J f := by
+    (hf : CategoryTheory.IsIso (J.sheafifyMap f)) : CategoryTheory.Presheaf.IsLocallySurjective J f := by
   have := hf
-  have hcomp : IsLocallySurjective J (f ≫ J.toSheafify Q) := by
+  have hcomp : CategoryTheory.Presheaf.IsLocallySurjective J (f ≫ J.toSheafify Q) := by
     rw [J.toSheafify_naturality f]
     infer_instance
-  exact isLocallySurjective_of_isLocallySurjective_of_isLocallyInjective_fac J
+  exact CategoryTheory.Presheaf.isLocallySurjective_of_isLocallySurjective_of_isLocallyInjective_fac J
     (f₁ := f) (f₂ := J.toSheafify Q) (f ≫ J.toSheafify Q) rfl
 
 end CategoryTheory.Presheaf
 
 end
+end Stacks

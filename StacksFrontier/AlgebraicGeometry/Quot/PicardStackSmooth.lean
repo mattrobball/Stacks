@@ -46,17 +46,19 @@ is proved, the registered statement is
 (isAlgebraicStack_picardCFG D hflat hproper)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] enoughInjectives_sheaf_smallEtale hasExt_sheaf_smallEtale
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The obstruction groups of the Picard stack vanish in relative dimension `≤ 1`.** Let
 `f : X ⟶ B` be flat, proper, of finite presentation and of relative dimension `≤ 1`. For every
@@ -80,7 +82,7 @@ theorem picardPreimageH2Vanishes_of_hasRelativeDimensionLE_one (D : CoherentSitu
   have hpd : HasRelativeDimensionLE 1 B S hS p.hom :=
     hasRelativeDimensionLE_squareZeroPreimageProjection B S hS g.left hg
       (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS hqfp.1) hqd
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T.left) := hT
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left) := hT
   let K := squareZeroConormalModule g.left hg
   have hvan := isZero_rightDerived_globalSections_modulePullback_of_torAmplitude B S hS T.left hT
     p hppr.2.1.2 (isQuasiSeparated_of_isSeparated B S hS hppr.1) hpfl
@@ -120,3 +122,4 @@ theorem isSmooth_picardStructureMorphism_of_isAlgebraicStack (D : CoherentSituat
 end AlgebraicGeometry.Space
 
 end
+end Stacks

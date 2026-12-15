@@ -45,12 +45,14 @@ In `homotopicToZero_iff_eq_d` the degree `m` of a primitive is named together wi
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 open CochainComplex.HomComplex
 
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {B : Type u} [Category.{v} B] [Preadditive B]
 
@@ -274,3 +276,4 @@ public theorem homotopyCategoryEquivalence_map {A C : CochainComplex B ℤ}
 end Comparison
 
 end CochainComplex
+end Stacks

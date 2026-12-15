@@ -25,16 +25,18 @@ that the derived direct images along them preserve quasi-coherent cohomology.
   `AlgebraicGeometry.Space.isQuasiSeparated_edsOpenHom` and its three companions.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 variable {W : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {Uo : Subfunctor W.obj} {fV : V ⟶ W.obj}
@@ -115,3 +117,4 @@ theorem isQuasiCompact_edsFst (hWqs : IsAbsolutelyQuasiSeparated B S hS hZ W.obj
 end AlgebraicGeometry.Space
 
 end
+end Stacks

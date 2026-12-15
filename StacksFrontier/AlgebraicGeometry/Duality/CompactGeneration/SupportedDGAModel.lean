@@ -45,7 +45,7 @@ cohomology groups `H^i(E)` such that `D_{QCoh,T}(𝒪_X)` is equivalent to `D(E,
 * [Stacks Project, Tag 09M3](https://stacks.math.columbia.edu/tag/09M3)
 -/
 
-attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 -- This file uses the locally small derived-category models below, which are not
@@ -53,14 +53,14 @@ attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
-open StacksDraft.DerivedModel
+open _root_.Stacks.StacksDraft.DerivedModel
 
 universe w z u
 
@@ -122,15 +122,15 @@ standard model `AlgebraicGeometry.RingedSite.schemeStandardDerivedCategory X` th
 theorem exists_generator_quasiCoherentSupported_standard (hT : IsClosed T)
     (hTc : IsCompact (Tᶜ : Set X)) :
     ∃ G : @Stacks.Duality.QuasiCoherentSupportedDerivedCategory X T
-        (RingedSite.schemeStandardDerivedCategory X),
-      IsCompactObject.{u} G ∧
-      (∀ L : @DerivedCategory _ _ _ (RingedSite.schemeStandardDerivedCategory X),
-        @Stacks.Duality.quasiCoherentSupported X T (RingedSite.schemeStandardDerivedCategory X) L →
+        (AlgebraicGeometry.RingedSite.schemeStandardDerivedCategory X),
+      CategoryTheory.IsCompactObject.{u} G ∧
+      (∀ L : @DerivedCategory _ _ _ (AlgebraicGeometry.RingedSite.schemeStandardDerivedCategory X),
+        @Stacks.Duality.quasiCoherentSupported X T (AlgebraicGeometry.RingedSite.schemeStandardDerivedCategory X) L →
         (∀ (n : ℤ) (f : G.obj⟦n⟧ ⟶ L), f = 0) → IsZero L) ∧
       {n : ℤ | ¬ Subsingleton (G.obj ⟶ G.obj⟦n⟧)}.Finite := by
   obtain ⟨G₀, hGp, hGc, hGgen⟩ := exists_isPerfect_generator_quasiCoherentSupported X T hT hTc
   let hL : HasDerivedCategory.{u} (SheafOfModules.{u} X.ringCatSheaf) := inferInstance
-  let hS := RingedSite.schemeStandardDerivedCategory X
+  let hS := AlgebraicGeometry.RingedSite.schemeStandardDerivedCategory X
   let E' := quasiCoherentSupportedModelEquiv X T hL hS
   let e := modelEquiv hL hS
   let : e.functor.CommShift ℤ := StacksDraft.Perfect.derivedEquivalenceCommShift _ _
@@ -142,7 +142,7 @@ theorem exists_generator_quasiCoherentSupported_standard (hT : IsClosed T)
     let e₂ : (@DerivedCategory.Q _ _ _ hS).obj E ≅ e.functor.obj G₀.obj :=
       ((modelCompQIso hL hS).app E).symm ≪≫ e.functor.mapIso e₁
     exact (Stacks.Cohomology.PerfectComplexes.isPerfect_iff_of_model _ _ e₁ e₂).1 hGp
-  refine ⟨E'.functor.obj G₀, (isCompactObject_iff_isCompactObject_obj E'.functor G₀).1 hGc,
+  refine ⟨E'.functor.obj G₀, (CategoryTheory.isCompactObject_iff_isCompactObject_obj E'.functor G₀).1 hGc,
     fun L hLs hLf ↦ ?_, ?_⟩
   · let L₀ := e.inverse.obj L
     have hL₀ : @Stacks.Duality.quasiCoherentSupported X T hL L₀ :=
@@ -178,55 +178,55 @@ groups, and such that `D(E, d)` is equivalent to `D_{QCoh,T}(𝒪_X)`. The equiv
 `- ⊗_E^𝐋 K` of Tag 09LX. -/
 theorem exists_isKInjective_dga_equivalence_quasiCoherentSupported_standard (hT : IsClosed T)
     (hTc : IsCompact (Tᶜ : Set X)) :
-    ∃ K : CochainComplex (RingedSite.ModO.{u, u, u, u}
+    ∃ K : CochainComplex (AlgebraicGeometry.RingedSite.ModO.{u, u, u, u}
         (Stacks.AlgebraicGeometry.ReflexiveModules.schemeRingedSite X)) ℤ,
-      (RingedSite.liftComplex.{u, u, u, u, u}
+      (AlgebraicGeometry.RingedSite.liftComplex.{u, u, u, u, u}
         (Stacks.AlgebraicGeometry.ReflexiveModules.schemeRingedSite X) K).IsKInjective ∧
-      {n : ℤ | Nontrivial ((RingedSite.Rep.{u, u, u, u, u, 0}
+      {n : ℤ | Nontrivial ((AlgebraicGeometry.RingedSite.Rep.{u, u, u, u, u, 0}
         (Stacks.AlgebraicGeometry.ReflexiveModules.schemeRingedSite X) ℤ K).algebra.Cohomology
           n)}.Finite ∧
       Nonempty (@Stacks.Duality.QuasiCoherentSupportedDerivedCategory X T
-          (RingedSite.schemeStandardDerivedCategory X) ≌
+          (AlgebraicGeometry.RingedSite.schemeStandardDerivedCategory X) ≌
         DifferentialGradedModule.derivedCategory.{0, u, u}
-          (RingedSite.Rep.{u, u, u, u, u, 0}
+          (AlgebraicGeometry.RingedSite.Rep.{u, u, u, u, u, 0}
             (Stacks.AlgebraicGeometry.ReflexiveModules.schemeRingedSite X) ℤ K).algebra) := by
   let Xs := Stacks.AlgebraicGeometry.ReflexiveModules.schemeRingedSite X
-  let hS := RingedSite.schemeStandardDerivedCategory X
+  let hS := AlgebraicGeometry.RingedSite.schemeStandardDerivedCategory X
   obtain ⟨G, hGc, hGgen, hGfin⟩ := exists_generator_quasiCoherentSupported_standard X T hT hTc
-  obtain ⟨K, hKinj, ⟨eK'⟩⟩ := RingedSite.exists_isKInjective_liftComplex_iso Xs G.obj
-  let eK : (@DerivedCategory.Q _ _ _ hS).obj (RingedSite.liftComplex.{u, u, u, u, u} Xs K) ≅
+  obtain ⟨K, hKinj, ⟨eK'⟩⟩ := AlgebraicGeometry.RingedSite.exists_isKInjective_liftComplex_iso Xs G.obj
+  let eK : (@DerivedCategory.Q _ _ _ hS).obj (AlgebraicGeometry.RingedSite.liftComplex.{u, u, u, u, u} Xs K) ≅
       G.obj := eK'
   have := hKinj
   let P := @Stacks.Duality.quasiCoherentSupported X T hS
   have : P.IsClosedUnderIsomorphisms :=
     @Stacks.Duality.Supported.quasiCoherentSupported_isClosedUnderIsomorphisms X T hS
   have : P.IsTriangulated := @Stacks.Duality.Supported.quasiCoherentSupported_isTriangulated X T hS
-  have hKP : P ((@DerivedCategory.Q _ _ _ hS).obj (RingedSite.liftComplex.{u, u, u, u, u} Xs K)) :=
+  have hKP : P ((@DerivedCategory.Q _ _ _ hS).obj (AlgebraicGeometry.RingedSite.liftComplex.{u, u, u, u, u} Xs K)) :=
     P.prop_of_iso eK.symm G.property
-  have hP := RingedSite.tensorWithComplexDerived_obj_quasiCoherentSupported_scheme X T K hKP
+  have hP := AlgebraicGeometry.RingedSite.tensorWithComplexDerived_obj_quasiCoherentSupported_scheme X T K hKP
   have hsum : ∀ {ι : Type u} (Z : ι → @DerivedCategory _ _ _ hS) (c : Cofan Z), IsColimit c →
       (∀ i, P (Z i)) → P c.pt := fun {ι} Z c hc hZ ↦ by
     have := @Stacks.Duality.Supported.quasiCoherentSupported_isClosedUnderCoproducts X T hS ι
     exact P.prop_of_isColimit hc fun j ↦ hZ j.as
-  have hcompact : IsCompactObject.{u}
-      (⟨(@DerivedCategory.Q _ _ _ hS).obj (RingedSite.liftComplex.{u, u, u, u, u} Xs K), hKP⟩ :
+  have hcompact : CategoryTheory.IsCompactObject.{u}
+      (⟨(@DerivedCategory.Q _ _ _ hS).obj (AlgebraicGeometry.RingedSite.liftComplex.{u, u, u, u, u} Xs K), hKP⟩ :
         P.FullSubcategory) :=
-    isCompactObject_of_iso (P.fullyFaithfulι.preimageIso eK) hGc
+    CategoryTheory.isCompactObject_of_iso (P.fullyFaithfulι.preimageIso eK) hGc
   have hgen : ∀ L : @DerivedCategory _ _ _ hS, P L →
       (∀ (n : ℤ) (f : ((@DerivedCategory.Q _ _ _ hS).obj
-        (RingedSite.liftComplex.{u, u, u, u, u} Xs K))⟦n⟧ ⟶ L), f = 0) → IsZero L :=
+        (AlgebraicGeometry.RingedSite.liftComplex.{u, u, u, u, u} Xs K))⟦n⟧ ⟶ L), f = 0) → IsZero L :=
     fun L hL hf ↦ hGgen L hL fun n f ↦ by
       rw [← cancel_epi ((shiftFunctor _ n).map eK.hom), comp_zero]
       exact hf n _
   have hfin : {n : ℤ | ¬ Subsingleton ((@DerivedCategory.Q _ _ _ hS).obj
-      (RingedSite.liftComplex.{u, u, u, u, u} Xs K) ⟶
+      (AlgebraicGeometry.RingedSite.liftComplex.{u, u, u, u, u} Xs K) ⟶
         ((@DerivedCategory.Q _ _ _ hS).obj
-          (RingedSite.liftComplex.{u, u, u, u, u} Xs K))⟦n⟧)}.Finite :=
+          (AlgebraicGeometry.RingedSite.liftComplex.{u, u, u, u, u} Xs K))⟦n⟧)}.Finite :=
     hGfin.subset fun n ↦
       mt (Iso.homCongr eK ((shiftFunctor _ n).mapIso eK)).subsingleton_congr.2
-  exact ⟨K, hKinj, RingedSite.finite_setOf_nontrivial_cohomology_rep.{u, u, u, u, u} Xs K hfin,
+  exact ⟨K, hKinj, AlgebraicGeometry.RingedSite.finite_setOf_nontrivial_cohomology_rep.{u, u, u, u, u} Xs K hfin,
     ⟨@CategoryTheory.Equivalence.symm _ _ _ _
-      (@RingedSite.tensorWithComplexDerivedLiftEquivalence.{u, u, u, u, u} Xs K P ‹_› ‹_› hKinj hP
+      (@AlgebraicGeometry.RingedSite.tensorWithComplexDerivedLiftEquivalence.{u, u, u, u, u} Xs K P ‹_› ‹_› hKinj hP
         hsum hKP hcompact hgen)⟩⟩
 
 /-- **[Stacks, Tag 0DJL].** *"Let `X` be a quasi-compact and quasi-separated scheme. Let
@@ -244,7 +244,7 @@ theorem exists_dga_equivalence_quasiCoherentSupported (hT : IsClosed T)
   obtain ⟨K, -, hfin, ⟨e⟩⟩ :=
     exists_isKInjective_dga_equivalence_quasiCoherentSupported_standard X T hT hTc
   exact ⟨_, hfin, ⟨(quasiCoherentSupportedModelEquiv X T h
-    (RingedSite.schemeStandardDerivedCategory X)).trans e⟩⟩
+    (AlgebraicGeometry.RingedSite.schemeStandardDerivedCategory X)).trans e⟩⟩
 
 end Theorem
 

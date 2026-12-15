@@ -34,10 +34,11 @@ Nothing here is registered.
 * [Stacks Project, Tag 0D66](https://stacks.math.columbia.edu/tag/0D66)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace CochainComplex.HomComplex
-open Stacks.FlasqueCokernel DerivedCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace CochainComplex.HomComplex
+open Stacks.FlasqueCokernel _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
 universe w v₀ v₁ u₁ v₂ u₂
 
@@ -51,7 +52,7 @@ variable {X₀ : Type v₀} [TopologicalSpace X₀]
   {π : Opens X₀ ⥤ A} {a₀ : A} (κ : ConeTo π a₀) (K L : CochainComplex (M a₀) ℤ)
 
 /-- Conjugation by two isomorphisms, solved for the conjugated morphism. -/
-theorem _root_.CategoryTheory.Iso.hom_comp_comp_inv_eq_of_eq {C : Type*} [Category* C]
+theorem _root_.Stacks.CategoryTheory.Iso.hom_comp_comp_inv_eq_of_eq {C : Type*} [Category* C]
     {X Y X' Y' : C} (a : X ≅ X') (b : Y ≅ Y') {ψ : X' ⟶ Y'} {φ : X ⟶ Y}
     (h : ψ = a.inv ≫ φ ≫ b.hom) : a.hom ≫ ψ ≫ b.inv = φ := by
   rw [h]
@@ -288,3 +289,4 @@ theorem existsUnique_relHomMap_glue (hQ : ∀ a, E.Q a = DerivedCategory.Qh)
 end CategoryTheory.PullbackData
 
 end
+end Stacks

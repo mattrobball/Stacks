@@ -29,7 +29,7 @@ the pullback is `Γ(S, 𝒪_S)`-linear.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange AlgebraicGeometry.ProperSmoothDeRham
+open Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange _root_.Stacks.AlgebraicGeometry.ProperSmoothDeRham
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.GlobalKunneth
 open Stacks.Cohomology.DerivedGlobalCupProduct Stacks.Cohomology.LerayCupPairing
@@ -71,8 +71,8 @@ theorem deRhamPull_eq (m : ℤ)
   let := @HasDerivedCategory.standard.{u, u + 1}
   have h := deRhamCohomologyPullback_eq_homologyPullback g' f' f g w m
     ((AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-      (Scheme.Hom.deRhamAlgebras f)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f))
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f))
       m).inv.hom x)
   have h₄ := congrArg (fun t =>
     ((DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing (inverseImageBase f'))) m).map
@@ -80,8 +80,8 @@ theorem deRhamPull_eq (m : ℤ)
       (Stacks.Cohomology.HomologyPullback.homologyPullback (inverseImageBaseMap g' f' f g w)
         (DerivedCategory.Q.obj (deRhamComplexInt f)) m t))
     ((AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-      (Scheme.Hom.deRhamAlgebras f)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f))
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f))
       m).inv_hom_id_apply x)
   exact h.trans h₄
 

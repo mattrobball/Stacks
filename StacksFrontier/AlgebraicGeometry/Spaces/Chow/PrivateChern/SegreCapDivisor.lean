@@ -30,11 +30,13 @@ of the section of `𝒪_P(1) ⊗ π^*ℒ^{-1}` and `x = c₁(ℒ) ∩ -`.
 * [Stacks Project, Tag 0ES8](https://stacks.math.columbia.edu/tag/0ES8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 namespace ProjectiveBundleDatum
 
@@ -74,3 +76,4 @@ end ProjectiveBundleDatum
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

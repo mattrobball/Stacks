@@ -50,8 +50,8 @@ constructibility of the `Rⁿ g_!` (Tag 0GL0,
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.LAdicTower
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.CategoryTheory.LAdicTower
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -92,25 +92,25 @@ theorem charpoly_rationalLim_map_eq_of_iso {ℓ : ℕ} [Fact ℓ.Prime]
   charpoly_eq_of_comm_iso hA hA' ((rationalLim.{u + 1} (ℓ := ℓ)).mapIso e) _ _ (by
     rw [Functor.mapIso_hom, ← Functor.map_comp, h, Functor.map_comp])
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 section Core
 
-variable {U W : B.Scheme} [IsNoetherian U.obj] [IsNoetherian W.obj] (g : U ⟶ W)
+variable {U W : B.Scheme} [AlgebraicGeometry.IsNoetherian U.obj] [AlgebraicGeometry.IsNoetherian W.obj] (g : U ⟶ W)
   [LocallyOfFiniteType (B.inclusion.map g)] [QuasiCompact (B.inclusion.map g)]
-  [IsSeparated (B.inclusion.map g)] (jg : CompactificationOf (Over.mk (B.inclusion.map g)))
+  [IsSeparated (B.inclusion.map g)] (jg : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g)))
   (w : W.obj) [Fintype (W.obj.residueField w)] (hB : B.Contains ((B.inclusion.map g).fiber w))
-  [IsNoetherian ((B.inclusion.map g).fiber w)]
+  [AlgebraicGeometry.IsNoetherian ((B.inclusion.map g).fiber w)]
   [LocallyOfFiniteType ((B.inclusion.map g).fiberToSpecResidueField w)]
   [QuasiCompact ((B.inclusion.map g).fiberToSpecResidueField w)]
   [IsSeparated ((B.inclusion.map g).fiberToSpecResidueField w)]
@@ -126,7 +126,7 @@ abbrev fibreι : fibreObj B g w hB ⟶ U := ObjectProperty.homMk ((B.inclusion.m
 
 /-- The fibre `U_w ⟶ Spec κ(w)`, as a morphism of the big étale site. -/
 abbrev fibreToResidueField :
-    fibreObj B g w hB ⟶ BigEtaleSite.specField B W (W.obj.residueField w) :=
+    fibreObj B g w hB ⟶ AlgebraicGeometry.BigEtaleSite.specField B W (W.obj.residueField w) :=
   ObjectProperty.homMk ((B.inclusion.map g).fiberToSpecResidueField w)
 
 omit [LocallyOfFiniteType (B.inclusion.map g)] [QuasiCompact (B.inclusion.map g)]
@@ -142,13 +142,13 @@ theorem LAdicSheaf.charpoly_rationalStalkFrobenius_higherDirectImageShriek
     (G : LAdicSheaf.{u, u + 1} B U ℓ) (r : ℕ)
     (hcond : LAdicSheaf.HigherDirectImageShriekCondition B ℓ g jg G r)
     (hw : Finite (W.obj.residueField w))
-    (jgw : CompactificationOf (Over.mk ((B.inclusion.map g).fiberToSpecResidueField w)))
-    (jU : CompactificationOf (Over.mk ((B.inclusion.map g).fiberToSpecResidueField w ≫
+    (jgw : AlgebraicGeometry.CompactificationOf (Over.mk ((B.inclusion.map g).fiberToSpecResidueField w)))
+    (jU : AlgebraicGeometry.CompactificationOf (Over.mk ((B.inclusion.map g).fiberToSpecResidueField w ≫
       𝟙 (Spec (.of (W.obj.residueField w))))))
     (Ψ : (IsLPowerTorsion ℓ ((B.inclusion.map g).fiber w)).ι ⋙
         lowerShriekHomology ℤ_[ℓ] ((B.inclusion.map g).fiberToSpecResidueField w) jgw r ⋙
         compactSupportSheafCohomology ℤ_[ℓ] (𝟙 (Spec (.of (W.obj.residueField w))))
-          (CompactificationOf.ofProper (𝟙 _)) kbar 0 ≅
+          (AlgebraicGeometry.CompactificationOf.ofProper (𝟙 _)) kbar 0 ≅
       (IsLPowerTorsion ℓ ((B.inclusion.map g).fiber w)).ι ⋙
         compactSupportSheafCohomology ℤ_[ℓ]
           ((B.inclusion.map g).fiberToSpecResidueField w ≫ 𝟙 (Spec (.of (W.obj.residueField w))))
@@ -157,7 +157,7 @@ theorem LAdicSheaf.charpoly_rationalStalkFrobenius_higherDirectImageShriek
         (Functor.whiskerLeft
           (lowerShriekHomology ℤ_[ℓ] ((B.inclusion.map g).fiberToSpecResidueField w) jgw r)
           (compactSupportSheafFrobenius ℤ_[ℓ] (𝟙 (Spec (.of (W.obj.residueField w))))
-            (CompactificationOf.ofProper (𝟙 _)) kbar p n hcard 0)) ≫ Ψ.hom =
+            (AlgebraicGeometry.CompactificationOf.ofProper (𝟙 _)) kbar p n hcard 0)) ≫ Ψ.hom =
       Ψ.hom ≫ Functor.whiskerLeft (IsLPowerTorsion ℓ ((B.inclusion.map g).fiber w)).ι
         (compactSupportSheafFrobenius ℤ_[ℓ]
           ((B.inclusion.map g).fiberToSpecResidueField w ≫ 𝟙 (Spec (.of (W.obj.residueField w))))
@@ -176,13 +176,13 @@ theorem LAdicSheaf.charpoly_rationalStalkFrobenius_higherDirectImageShriek
   have := hcond.fst
   -- notation
   let κ := W.obj.residueField w
-  let P := BigEtaleSite.specField B W κ
+  let P := AlgebraicGeometry.BigEtaleSite.specField B W κ
   let i : P ⟶ W := residueFieldPointHom B w
   let R := LAdicSheaf.higherDirectImageShriek B ℓ g jg G r
   let F' := LAdicSheaf.flatModel B ℓ G
   let Uw := fibreObj B g w hB
   let ιw : Uw ⟶ U := fibreι B g w hB
-  let jP := CompactificationOf.ofProper (𝟙 (Spec (.of κ)))
+  let jP := AlgebraicGeometry.CompactificationOf.ofProper (𝟙 (Spec (.of κ)))
   let H0 := compactSupportSheafCohomology ℤ_[ℓ] (𝟙 (Spec (.of κ))) jP kbar 0
   let Fr0 := compactSupportSheafFrobenius ℤ_[ℓ] (𝟙 (Spec (.of κ))) jP kbar p n hcard 0
   let fw := (B.inclusion.map g).fiberToSpecResidueField w ≫ 𝟙 (Spec (.of κ))
@@ -205,7 +205,7 @@ theorem LAdicSheaf.charpoly_rationalStalkFrobenius_higherDirectImageShriek
     ObjectProperty.lift _ (tors ⋙ Pt.ι ⋙ etaleModuleInverseImage.{u, 0} ℤ_[ℓ] (B.inclusion.map ιw))
       (fun m => ⟨m.unop + 1, by
         change ℓ ^ (m.unop + 1) • 𝟙 ((etaleModuleInverseImage.{u, 0} ℤ_[ℓ]
-          (B.inclusion.map ιw)).obj (towerObj (LAdicSheaf.padicTower B U ℓ F') m.unop)) = 0
+          (B.inclusion.map ιw)).obj (CategoryTheory.towerObj (LAdicSheaf.padicTower B U ℓ F') m.unop)) = 0
         rw [← CategoryTheory.Functor.map_id, ← Functor.map_nsmul,
           LAdicSheaf.padicTower_annihilated B U ℓ F' m.unop, Functor.map_zero]⟩)
   -- the isomorphisms of towers
@@ -337,10 +337,10 @@ section Input
 /-- Finite dimensionality of `Hⁱ_c(X_k̄, F ⊗ ℚ_ℓ)` is unchanged when the structure morphism is
 replaced by an equal one, the compactification being transported. -/
 theorem LAdicSheaf.finiteDimensional_rationalGeometricCompactlySupportedCohomology_congr
-    (X : B.Scheme) [IsNoetherian X.obj] {k : Type u} [Field k]
+    (X : B.Scheme) [AlgebraicGeometry.IsNoetherian X.obj] {k : Type u} [Field k]
     {f₁ f₂ : X.obj ⟶ Spec (.of k)} [LocallyOfFiniteType f₁] [QuasiCompact f₁] [IsSeparated f₁]
     [LocallyOfFiniteType f₂] [QuasiCompact f₂] [IsSeparated f₂] (h : f₁ = f₂)
-    (j₁ : CompactificationOf (Over.mk f₁)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+    (j₁ : AlgebraicGeometry.CompactificationOf (Over.mk f₁)) (kbar : Type u) [Field kbar] [Algebra k kbar]
     (F : LAdicSheaf.{u, u + 1} B X ℓ) (i : ℤ)
     (h₂ : FiniteDimensional ℚ_[ℓ] (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ
       f₂ (h ▸ j₁) kbar F i)) :
@@ -352,10 +352,10 @@ theorem LAdicSheaf.finiteDimensional_rationalGeometricCompactlySupportedCohomolo
 /-- The characteristic polynomial of `π^*` on `Hⁱ_c(X_k̄, F ⊗ ℚ_ℓ)` is unchanged when the structure
 morphism is replaced by an equal one, the compactification being transported. -/
 theorem LAdicSheaf.charpoly_rationalGeometricCompactlySupportedFrobenius_congr
-    (X : B.Scheme) [IsNoetherian X.obj] {k : Type u} [Field k] [Fintype k]
+    (X : B.Scheme) [AlgebraicGeometry.IsNoetherian X.obj] {k : Type u} [Field k] [Fintype k]
     {f₁ f₂ : X.obj ⟶ Spec (.of k)} [LocallyOfFiniteType f₁] [QuasiCompact f₁] [IsSeparated f₁]
     [LocallyOfFiniteType f₂] [QuasiCompact f₂] [IsSeparated f₂] (h : f₁ = f₂)
-    (j₁ : CompactificationOf (Over.mk f₁)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+    (j₁ : AlgebraicGeometry.CompactificationOf (Over.mk f₁)) (kbar : Type u) [Field kbar] [Algebra k kbar]
     (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
     (F : LAdicSheaf.{u, u + 1} B X ℓ) (i : ℤ)
     [FiniteDimensional ℚ_[ℓ]
@@ -381,11 +381,11 @@ of the stable images, and the Leray comparison with Frobenius
 fibre over `Spec κ(w)`. -/
 theorem LAdicSheaf.higherDirectImageStalkInput_higherDirectImageShriek
     (hC : LowerShriekConstructibilityInput B)
-    (hL : ∀ {U W : B.Scheme} [IsNoetherian U.obj] [IsNoetherian W.obj] (g : U ⟶ W)
+    (hL : ∀ {U W : B.Scheme} [AlgebraicGeometry.IsNoetherian U.obj] [AlgebraicGeometry.IsNoetherian W.obj] (g : U ⟶ W)
       [LocallyOfFiniteType (B.inclusion.map g)] [QuasiCompact (B.inclusion.map g)]
-      [IsSeparated (B.inclusion.map g)] (jg : CompactificationOf (Over.mk (B.inclusion.map g)))
+      [IsSeparated (B.inclusion.map g)] (jg : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g)))
       {k : Type u} [Field k] [Fintype k] (fW : W.obj ⟶ Spec (.of k)) [LocallyOfFiniteType fW]
-      [QuasiCompact fW] [IsSeparated fW] (jW : CompactificationOf (Over.mk fW))
+      [QuasiCompact fW] [IsSeparated fW] (jW : AlgebraicGeometry.CompactificationOf (Over.mk fW))
       (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
       (hcard : Fintype.card k = p ^ q),
       LAdicSheaf.LerayFrobeniusComparison B ℓ g jg fW jW kbar p q hcard) :
@@ -399,7 +399,7 @@ theorem LAdicSheaf.higherDirectImageStalkInput_higherDirectImageShriek
     ‹QuasiCompact ((B.inclusion.map g).fiberToSpecResidueField w.val)›
   have : IsSeparated (B.inclusion.map gw) :=
     ‹IsSeparated ((B.inclusion.map g).fiberToSpecResidueField w.val)›
-  have hdim : topologicalKrullDim (BigEtaleSite.specField B W (W.obj.residueField w.val)).obj ≤ 0 :=
+  have hdim : topologicalKrullDim (AlgebraicGeometry.BigEtaleSite.specField B W (W.obj.residueField w.val)).obj ≤ 0 :=
     topologicalKrullDim_le_zero_of_isFinite (𝟙 (Spec (.of (W.obj.residueField w.val))))
   let sq : IsPullback (B.inclusion.map (fibreι B g w.val hB))
       ((B.inclusion.map g).fiberToSpecResidueField w.val) (B.inclusion.map g)
@@ -407,8 +407,8 @@ theorem LAdicSheaf.higherDirectImageStalkInput_higherDirectImageShriek
     IsPullback.of_hasPullback (B.inclusion.map g) (W.obj.fromSpecResidueField w.val)
   let jgw := jg.baseChange sq
   obtain ⟨jU, hΨ⟩ := LAdicSheaf.exists_lowerShriekHomology_compactSupportSheafCohomology_iso B ℓ
-    gw jgw (𝟙 (Spec (.of (W.obj.residueField w.val)))) (CompactificationOf.ofProper (𝟙 _)) kbar p n
-    hcard hdim (hL gw jgw (𝟙 _) (CompactificationOf.ofProper (𝟙 _)) kbar p n hcard)
+    gw jgw (𝟙 (Spec (.of (W.obj.residueField w.val)))) (AlgebraicGeometry.CompactificationOf.ofProper (𝟙 _)) kbar p n
+    hcard hdim (hL gw jgw (𝟙 _) (AlgebraicGeometry.CompactificationOf.ofProper (𝟙 _)) kbar p n hcard)
   have hf : (B.inclusion.map g).fiberToSpecResidueField w.val ≫
       𝟙 (Spec (.of (W.obj.residueField w.val))) = (B.inclusion.map
           g).fiberToSpecResidueField w.val :=

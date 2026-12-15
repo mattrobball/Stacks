@@ -36,11 +36,13 @@ every consumer in this repository uses.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-- The support of a sheaf of modules is the set of points where its stalk has a nonzero
 element. -/
@@ -67,3 +69,4 @@ public lemma supp_eq_of_iso {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules}
     TopCat.Presheaf.stalkFunctor Ab.{u} x).mapIso e).addCommGroupIsoToAddEquiv.toEquiv
 
 end SheafOfModules
+end Stacks

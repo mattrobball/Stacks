@@ -28,16 +28,18 @@ covering (Stacks 041F), and morphisms of modules are determined by their inverse
 * `AlgebraicGeometry.PolarizedOverSpace.baseChangeRepresentedFunctor_faithful`: `F^R` is faithful.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Pseudofunctor.CoGrothendieck
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Pseudofunctor.CoGrothendieck
 
 universe u
 
 namespace AlgebraicGeometry.PolarizedOverSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] Stack.fibredCategory BasedCategory.ofFunctor schemeSpace
-  Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete typeToGrpd Grpd.forgetToCat
+  Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete CategoryTheory.typeToGrpd Grpd.forgetToCat
   MorphismProperty
 
 variable {B : BigFppfSite.{u}} (T : AlgebraicSpaces B integerBase (hZ B))
@@ -121,7 +123,7 @@ attribute [local irreducible] Space.modulePullback Space.modulePullbackCompIso
 /-- The functor `familyPair B T` is faithful. -/
 instance familyPair_faithful : (familyPair B T).Faithful :=
   inferInstanceAs (Core.inclusion _ ⋙ ObjectProperty.ι _ ⋙
-    forgetComp (Space.modulesPseudofunctor B integerBase (hZ B)) (familyFunctor B T)).Faithful
+    CategoryTheory.Pseudofunctor.CoGrothendieck.forgetComp (Space.modulesPseudofunctor B integerBase (hZ B)) (familyFunctor B T)).Faithful
 
 variable {ξ ξ' : PolarizedSpacesOver B T}
 
@@ -141,7 +143,7 @@ theorem modulesPseudofunctor_map_map {X Y : AlgebraicSpaces B integerBase (hZ B)
     ((Space.modulesPseudofunctor B integerBase (hZ B)).map f.op.toLoc).toFunctor.map x =
       (Space.modulePullback B integerBase (hZ B) f).map x :=
   (Functor.congr_hom (modulesPseudofunctor_map_toFunctor f) x).trans
-    (_root_.CategoryTheory.eqToHom_self_comp_comp_eqToHom_self _ _ _)
+    (CategoryTheory.eqToHom_self_comp_comp_eqToHom_self _ _ _)
 
 /-- The section of the base change of `X` along the point of `T` under a point of `X`. -/
 def fibreSection {W : Site B} (s : yoneda.obj W ⟶ ((familyPair B T).obj ξ).base.obj) :
@@ -187,7 +189,7 @@ theorem fibreHomMap_eq_of_map_eq (a : (Points T).obj) : fibreHomMap e₁ a = fib
 at the atlas point of `T`. -/
 theorem fibreCommaNatTrans_app_atlasPoint_eq_of_map_eq :
     (fibreCommaNatTrans e₁).app (atlasPoint T) = (fibreCommaNatTrans e₂).app (atlasPoint T) :=
-  inverseImage_map_injective (arrowSpace B) ((fibreCommaNatTrans e₁).app (atlasPoint T))
+  CategoryTheory.Pseudofunctor.CoGrothendieck.inverseImage_map_injective (arrowSpace B) ((fibreCommaNatTrans e₁).app (atlasPoint T))
     ((fibreCommaNatTrans e₂).app (atlasPoint T))
     (congrArg (fun m => m.base) (fibreInverseImage_map_eq_of_map_eq h (atlasPoint T)))
     (familyPair_map_base_eq_of_fibreHomMap (fibreHomMap_eq_of_map_eq h))
@@ -209,3 +211,4 @@ end Faithful
 end AlgebraicGeometry.PolarizedOverSpace
 
 end
+end Stacks

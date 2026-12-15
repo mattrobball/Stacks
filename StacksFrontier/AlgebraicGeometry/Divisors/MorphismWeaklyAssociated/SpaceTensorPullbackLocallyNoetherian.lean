@@ -61,30 +61,32 @@ locally Noetherian and the fibres of `f` locally Noetherian, Stacks 0CV1 asserts
 * [Stacks Project, Tag 070R](https://stacks.math.columbia.edu/tag/070R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_spaceTensorPullbackLocallyNoetherian
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     Limits.HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_spaceTensorPullbackLocallyNoetherian
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     Limits.HasLimit (Limits.cospan f g) :=
   (hasPullbacks_presheaf_spaceTensorPullbackLocallyNoetherian B S hS).has_limit _
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- Every point of `|X|` is cut out by a point of the source chart scheme of some commuting square
@@ -102,7 +104,7 @@ scheme charts over `f`. -/
 theorem locallyNoetherianFibers_chartDiagramSchemeMap (f : X ⟶ Y)
     (hfib : HasLocallyNoetherianFibersAtPoints B S hS f.hom)
     (d : ChartDiagram B S hS X.obj Y.obj f.hom) :
-    ∀ v : chartScheme d.V, IsLocallyNoetherian ((chartDiagramSchemeMap B S hS f d).fiber v) := by
+    ∀ v : chartScheme d.V, AlgebraicGeometry.IsLocallyNoetherian ((chartDiagramSchemeMap B S hS f d).fiber v) := by
   let _ := AlgebraicGeometry.etale_isStableUnderComposition.{u}
   set a : yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj d.U) ⟶
       Limits.pullback f.hom d.V.obj.hom :=
@@ -134,7 +136,7 @@ theorem relativeAssassin_chartDiagram_eq_relativeWeaklyAssociatedPoints (f : X �
     (d : ChartDiagram B S hS X.obj Y.obj f.hom) :
     Stacks.Divisors.relativeAssassin (chartDiagramSchemeMap B S hS f d)
         (chartDiagramRestrictSource B S hS f F d) =
-      _root_.AlgebraicGeometry.relativeWeaklyAssociatedPoints
+      AlgebraicGeometry.relativeWeaklyAssociatedPoints
         (chartDiagramSchemeMap B S hS f d) (chartDiagramRestrictSource B S hS f F d) :=
   (relativeWeaklyAssociatedPoints_eq_relativeAssassin_of_isLocallyNoetherian
     (chartDiagramSchemeMap B S hS f d) (chartDiagramRestrictSource B S hS f F d)
@@ -148,11 +150,11 @@ it lies in the relative weak assassin `WeakAss_{X/Y}(𝓕)` of Stacks 0CV0. -/
 theorem isWeaklyAssociatedPoint_tensor_modulePullback_iff_of_chartDiagram_of_locallyNoetherian
     (f : X ⟶
         Y) (F : Modules.{u, u} B S hS X.obj X.property) (G : Modules.{u, u} B S hS Y.obj Y.property)
-    [hGqc : G.IsQuasicoherentOnSite]
-    (hLNX : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (hLNY : HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    [hGqc : (SheafOfModules.IsQuasicoherentOnSite G)]
+    (hLNX : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
+    (hLNY : HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hF : IsFlatOver B S hS X.property f.hom F)
-    (hFqc : F.IsQuasicoherentOnSite)
+    (hFqc : (SheafOfModules.IsQuasicoherentOnSite F))
     (hfib : HasLocallyNoetherianFibersAtPoints B S hS f.hom)
     (d : ChartDiagram B S hS X.obj Y.obj f.hom) (w : chartScheme d.U) :
     IsWeaklyAssociatedPoint B S hS X (F ⊗ (modulePullback B S hS f).obj G)
@@ -161,13 +163,13 @@ theorem isWeaklyAssociatedPoint_tensor_modulePullback_iff_of_chartDiagram_of_loc
           (pointsMap B S hS X.obj f.hom (chartSchemeToPoints B S hS X.obj d.U w)) ∧
         IsRelativeWeaklyAssociatedPoint B S hS f F
           (chartSchemeToPoints B S hS X.obj d.U w)) := by
-  have hFGqc : (F ⊗ (modulePullback B S hS f).obj G).IsQuasicoherentOnSite :=
+  have hFGqc : (SheafOfModules.IsQuasicoherentOnSite (F ⊗ (modulePullback B S hS f).obj G)) :=
     isQuasicoherentOnSite_tensorObj_modulePullback_of_isQuasicoherentOnSite B S hS f F G
   obtain ⟨cmp⟩ := nonempty_restrictToChart_tensor_modulePullback_chartDiagram B S hS f F G
     hFqc hGqc hFGqc d
-  have : IsLocallyNoetherian (chartScheme d.U) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (chartScheme d.U) :=
     isLocallyNoetherian_chartScheme B S hS X hLNX d.U
-  have : IsLocallyNoetherian (chartScheme d.V) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (chartScheme d.V) :=
     isLocallyNoetherian_chartScheme B S hS Y hLNY d.V
   have : (chartDiagramRestrictSource B S hS f F d).IsQuasicoherent :=
     isQuasicoherent_restrictToChart B S hS X F hFqc d.U
@@ -204,15 +206,15 @@ where `Ass` and `Ass_{X/Y}` are `AlgebraicGeometry.Space.weaklyAssociatedPoints`
 @[stacks 0CV1]
 theorem weaklyAssociatedPoints_tensor_modulePullback_eq (f : X ⟶ Y)
     (F : Modules.{u, u} B S hS X.obj X.property) (G : Modules.{u, u} B S hS Y.obj Y.property)
-    [hFqc : F.IsQuasicoherentOnSite] [G.IsQuasicoherentOnSite]
+    [hFqc : (SheafOfModules.IsQuasicoherentOnSite F)] [(SheafOfModules.IsQuasicoherentOnSite G)]
     (hF : IsFlatOver B S hS X.property f.hom F)
-    (hLNX : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (hLNY : HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hLNX : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
+    (hLNY : HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hfib : HasLocallyNoetherianFibersAtPoints B S hS f.hom) :
     weaklyAssociatedPoints B S hS X (F ⊗ (modulePullback B S hS f).obj G) =
       {x | x ∈ relativeWeaklyAssociatedPoints B S hS f F ∧
         pointsMap B S hS X.obj f.hom x ∈ weaklyAssociatedPoints B S hS Y G} := by
-  have : (F ⊗ (modulePullback B S hS f).obj G).IsQuasicoherentOnSite :=
+  have : (SheafOfModules.IsQuasicoherentOnSite (F ⊗ (modulePullback B S hS f).obj G)) :=
     isQuasicoherentOnSite_tensorObj_modulePullback_of_isQuasicoherentOnSite B S hS f F G
   ext x
   obtain ⟨d, w, rfl⟩ := exists_chartDiagram_chartSchemeToPoints_eq B S hS f x
@@ -222,3 +224,4 @@ theorem weaklyAssociatedPoints_tensor_modulePullback_eq (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

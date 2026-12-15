@@ -228,7 +228,7 @@ public theorem pullbackTensorPowSchemeIso_tensorPowSchemeSuccIso {X S : Scheme.{
     S.presheaf (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf S)
     X.presheaf (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf X)
     (Scheme.Modules.pullback g) L
-    (fun M N => pullbackTensorModulesIso g M N) (Scheme.Modules.pullbackUnitIso g) n
+    (fun M N => pullbackTensorModulesIso g M N) (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g) n
 
 /-- **The comparison of the integral tensor powers of two isomorphic invertible modules carries
 the successor comparison to the successor comparison**, in every integer degree. This is

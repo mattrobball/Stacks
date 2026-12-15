@@ -76,36 +76,38 @@ hypotheses. `IsGerbeOver.comp` is proved in the wider generality.
 
 @[expose] public section
 
+namespace Stacks
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 variable {𝒞 : Type u₁} {𝒳 : Type u₂} {𝒴 : Type u₃} {𝒵 : Type u₄}
-  [Category.{v₁} 𝒞] [Category.{v₂} 𝒳] [Category.{v₃} 𝒴] [Category.{v₄} 𝒵]
+  [CategoryTheory.Category.{v₁} 𝒞] [CategoryTheory.Category.{v₂} 𝒳] [CategoryTheory.Category.{v₃} 𝒴] [CategoryTheory.Category.{v₄} 𝒵]
 
 /-- Refining a covering. If `S₁` covers `U` and every `f : V ⟶ U` in `S₁` admits a covering
 `S₂` of `V` such that `P` holds for `g ≫ f` for every `g` in `S₂`, then `U` has a covering
 all of whose members satisfy `P`. -/
-lemma GrothendieckTopology.exists_covering_of_refine (J : GrothendieckTopology 𝒞) {U : 𝒞}
-    {P : ∀ ⦃T : 𝒞⦄, (T ⟶ U) → Prop} {S₁ : Sieve U} (hS₁ : S₁ ∈ J U)
+lemma GrothendieckTopology.exists_covering_of_refine (J : CategoryTheory.GrothendieckTopology 𝒞) {U : 𝒞}
+    {P : ∀ ⦃T : 𝒞⦄, (T ⟶ U) → Prop} {S₁ : CategoryTheory.Sieve U} (hS₁ : S₁ ∈ J U)
     (h : ∀ ⦃V : 𝒞⦄ (f : V ⟶ U), S₁ f →
       ∃ S₂ ∈ J V, ∀ ⦃W : 𝒞⦄ (g : W ⟶ V), S₂ g → P (g ≫ f)) :
     ∃ S ∈ J U, ∀ ⦃T : 𝒞⦄ (k : T ⟶ U), S k → P k := by
   choose S₂ hS₂ h₂ using h
-  refine ⟨Sieve.bind S₁ S₂, J.bind_covering hS₁ hS₂, ?_⟩
+  refine ⟨CategoryTheory.Sieve.bind S₁ S₂, J.bind_covering hS₁ hS₂, ?_⟩
   rintro T k ⟨V, g, f, hf, hg, rfl⟩
   exact h₂ f hf g hg
 
 /-- In a category fibred in groupoids, two morphisms `ξ : a ⟶ c` and `ξ' : b ⟶ c` lying over the
 same `f` differ by a morphism `χ : a ⟶ b` lying over the identity. -/
-private theorem exists_fiberHom_of_isHomLift {p : 𝒳 ⥤ 𝒞} (hp : p.IsFiberedInGroupoids)
+private theorem exists_fiberHom_of_isHomLift {p : 𝒳 ⥤ 𝒞} (hp : (Functor.IsFiberedInGroupoids p))
     {U V : 𝒞} {f : V ⟶ U} {a b c : 𝒳} (ξ : a ⟶ c) (ξ' : b ⟶ c) [p.IsHomLift f ξ]
     [p.IsHomLift f ξ'] : ∃ χ : a ⟶ b, p.IsHomLift (𝟙 V) χ ∧ χ ≫ ξ' = ξ := by
-  have h₁ : p.obj a = V := IsHomLift.domain_eq p f ξ
-  have h₂ : p.obj b = V := IsHomLift.domain_eq p f ξ'
-  obtain ⟨χ, ⟨hmap, hfac⟩, -⟩ := hp.unique_lift ξ' ξ (eqToHom (h₁.trans h₂.symm)) (by
-    rw [IsHomLift.fac' p f ξ', IsHomLift.fac' p f ξ]; simp)
-  exact ⟨χ, IsHomLift.of_fac' p (𝟙 V) χ h₁ h₂ (by simp [hmap]), hfac⟩
+  have h₁ : p.obj a = V := CategoryTheory.IsHomLift.domain_eq p f ξ
+  have h₂ : p.obj b = V := CategoryTheory.IsHomLift.domain_eq p f ξ'
+  obtain ⟨χ, ⟨hmap, hfac⟩, -⟩ := hp.unique_lift ξ' ξ (CategoryTheory.eqToHom (h₁.trans h₂.symm)) (by
+    rw [CategoryTheory.IsHomLift.fac' p f ξ', CategoryTheory.IsHomLift.fac' p f ξ]; simp)
+  exact ⟨χ, CategoryTheory.IsHomLift.of_fac' p (𝟙 V) χ h₁ h₂ (by simp [hmap]), hfac⟩
 
 /-- `F` makes `𝒳` a *gerbe over* `𝒴`, where `q : 𝒴 ⥤ 𝒞` fibres `𝒴` over the
 site `(𝒞, J)` and `F ⋙ q` fibres `𝒳` over it: both fibrations are fibred in groupoids, every
@@ -115,11 +117,11 @@ conditions are Stacks 06P1 (2)(a) and (2)(b).
 
 The definition of Stacks 06P2, for stacks in groupoids `F ⋙ q` and `q`, is
 `CategoryTheory.IsGerbeOverStackInGroupoids`, which adds those two hypotheses to this one. -/
-structure IsGerbeOver (J : GrothendieckTopology 𝒞) (q : 𝒴 ⥤ 𝒞) (F : 𝒳 ⥤ 𝒴) : Prop where
+structure IsGerbeOver (J : CategoryTheory.GrothendieckTopology 𝒞) (q : 𝒴 ⥤ 𝒞) (F : 𝒳 ⥤ 𝒴) : Prop where
   /-- `𝒴` is fibred in groupoids over `𝒞`. -/
-  base_isFiberedInGroupoids : q.IsFiberedInGroupoids
+  base_isFiberedInGroupoids : (Functor.IsFiberedInGroupoids q)
   /-- `𝒳` is fibred in groupoids over `𝒞`. -/
-  isFiberedInGroupoids : (F ⋙ q).IsFiberedInGroupoids
+  isFiberedInGroupoids : (Functor.IsFiberedInGroupoids (F ⋙ q))
   /-- Stacks 06P1 (2)(a): for `y` in `𝒴` over `U` there is a covering `S` of `U` such that
   along every `f : V ⟶ U` in `S` there is an object `x` of `𝒳` over `V` and a morphism
   `F.obj x ⟶ y` lying over `f`, that is, `F.obj x ≅ y|_V` in the fibre of `q` over `V`. -/
@@ -138,13 +140,13 @@ structure IsGerbeOver (J : GrothendieckTopology 𝒞) (q : 𝒴 ⥤ 𝒞) (F : �
 
 namespace IsGerbeOver
 
-variable {J : GrothendieckTopology 𝒞} {q : 𝒴 ⥤ 𝒞} {F : 𝒳 ⥤ 𝒴}
+variable {J : CategoryTheory.GrothendieckTopology 𝒞} {q : 𝒴 ⥤ 𝒞} {F : 𝒳 ⥤ 𝒴}
 
 /-- The local condition of Stacks 06P1 (2)(b) along a single `f : V ⟶ U`, restated with
 `CategoryTheory.Functor.imageSieve`: a restriction `ξ : x₁ ⟶ x` of `x` along `f` admits a
 fibre morphism to a restriction of `x'` whose `F`-image is `b|_V` exactly when `ξ` lies in
 the image sieve of `b`. -/
-lemma exists_fiberHom_iff_mem_imageSieve (hp : (F ⋙ q).IsFiberedInGroupoids) {U V : 𝒞}
+lemma exists_fiberHom_iff_mem_imageSieve (hp : (Functor.IsFiberedInGroupoids (F ⋙ q))) {U V : 𝒞}
     {f : V ⟶ U} {x x' x₁ : 𝒳} {b : F.obj x ⟶ F.obj x'} [q.IsHomLift (𝟙 U) b]
     (ξ : x₁ ⟶ x) [(F ⋙ q).IsHomLift f ξ] :
     (∃ (x₁' : 𝒳) (ξ' : x₁' ⟶ x') (a : x₁ ⟶ x₁'), (F ⋙ q).IsHomLift f ξ' ∧
@@ -154,11 +156,11 @@ lemma exists_fiberHom_iff_mem_imageSieve (hp : (F ⋙ q).IsFiberedInGroupoids) {
   · rintro ⟨x₁', ξ', a, -, -, hsq⟩
     exact ⟨a ≫ ξ', by rw [F.map_comp, hsq]⟩
   · rintro ⟨l, hl⟩
-    obtain ⟨x₁', ξ', hξ'⟩ := hp.exists_lift f x' (IsHomLift.codomain_eq q (𝟙 U) b)
+    obtain ⟨x₁', ξ', hξ'⟩ := hp.exists_lift f x' (CategoryTheory.IsHomLift.codomain_eq q (𝟙 U) b)
     have := hξ'
     have hFξ : q.IsHomLift f (F.map ξ) := (Functor.isHomLift_comp_iff F q f ξ).1 inferInstance
     have : q.IsHomLift f (F.map l) := by
-      rw [hl]; simpa using IsHomLift.comp q f (𝟙 U) (F.map ξ) b
+      rw [hl]; simpa using CategoryTheory.IsHomLift.comp q f (𝟙 U) (F.map ξ) b
     have hl' : (F ⋙ q).IsHomLift f l := (Functor.isHomLift_comp_iff F q f l).2 inferInstance
     obtain ⟨a, ha, hafac⟩ := exists_fiberHom_of_isHomLift hp (f := f) l ξ'
     exact ⟨x₁', ξ', a, hξ', ha, by rw [← F.map_comp, hafac, hl]⟩
@@ -179,26 +181,26 @@ theorem comp (hF : IsGerbeOver J (G ⋙ r) F) (hG : IsGerbeOver J r G) :
   locally_essSurj := by
     intro U z hz
     obtain ⟨S₁, hS₁, h₁⟩ := hG.locally_essSurj z hz
-    refine J.exists_covering_of_refine hS₁ ?_
+    refine (CategoryTheory.GrothendieckTopology.exists_covering_of_refine J hS₁) ?_
     intro V f hf
     obtain ⟨y, ψ, hψ⟩ := h₁ f hf
     have := hψ
-    obtain ⟨S₂, hS₂, h₂⟩ := hF.locally_essSurj y (IsHomLift.domain_eq r f ψ)
+    obtain ⟨S₂, hS₂, h₂⟩ := hF.locally_essSurj y (CategoryTheory.IsHomLift.domain_eq r f ψ)
     refine ⟨S₂, hS₂, fun W g hg => ?_⟩
     obtain ⟨x, φ, hφ⟩ := h₂ g hg
     have : r.IsHomLift g (G.map φ) := (Functor.isHomLift_comp_iff G r g φ).1 hφ
-    exact ⟨x, G.map φ ≫ ψ, IsHomLift.comp r g f (G.map φ) ψ⟩
+    exact ⟨x, G.map φ ≫ ψ, CategoryTheory.IsHomLift.comp r g f (G.map φ) ψ⟩
   locally_full := by
     intro U x x' c hc
     have := hc
     obtain ⟨S₁, hS₁, h₁⟩ := hG.locally_full (x := F.obj x) (x' := F.obj x') c hc
-    refine J.exists_covering_of_refine hS₁ ?_
+    refine (CategoryTheory.GrothendieckTopology.exists_covering_of_refine J hS₁) ?_
     intro V f hf
     obtain ⟨y₁, y₁', η, η', β, hη, hη', hβ, hcomm⟩ := h₁ f hf
     have := hη; have := hη'; have := hβ
     -- Restrictions of `x` and `x'` along `f`, in `𝒳`.
-    have hxU : r.obj ((F ⋙ G).obj x) = U := IsHomLift.domain_eq r (𝟙 U) c
-    have hx'U : r.obj ((F ⋙ G).obj x') = U := IsHomLift.codomain_eq r (𝟙 U) c
+    have hxU : r.obj ((F ⋙ G).obj x) = U := CategoryTheory.IsHomLift.domain_eq r (𝟙 U) c
+    have hx'U : r.obj ((F ⋙ G).obj x') = U := CategoryTheory.IsHomLift.codomain_eq r (𝟙 U) c
     obtain ⟨x₁, ξ, hξ⟩ := hF.isFiberedInGroupoids.exists_lift f x hxU
     obtain ⟨x₁', ξ', hξ'⟩ := hF.isFiberedInGroupoids.exists_lift f x' hx'U
     have := hξ; have := hξ'
@@ -214,19 +216,20 @@ theorem comp (hF : IsGerbeOver J (G ⋙ r) F) (hG : IsGerbeOver J r G) :
     refine ⟨S₂, hS₂, fun W g hg => ?_⟩
     obtain ⟨x₂, x₂', ζ, ζ', a, hζ, hζ', ha, heq⟩ := h₂ g hg
     have := hζ; have := hζ'
-    refine ⟨x₂, x₂', ζ ≫ ξ, ζ' ≫ ξ', a, IsHomLift.comp (F ⋙ G ⋙ r) g f ζ ξ,
-      IsHomLift.comp (F ⋙ G ⋙ r) g f ζ' ξ', ha, ?_⟩
+    refine ⟨x₂, x₂', ζ ≫ ξ, ζ' ≫ ξ', a, CategoryTheory.IsHomLift.comp (F ⋙ G ⋙ r) g f ζ ξ,
+      CategoryTheory.IsHomLift.comp (F ⋙ G ⋙ r) g f ζ' ξ', ha, ?_⟩
     have e1 : G.map (F.map ξ) = G.map χ ≫ G.map η := by rw [← G.map_comp, hχfac]
     have e2 : G.map χ' ≫ G.map (F.map ξ') = G.map η' := by rw [← G.map_comp, hχ'fac]
     have e3 : G.map (F.map a) ≫ G.map (F.map ζ')
         = G.map (F.map ζ) ≫ G.map χ ≫ G.map β ≫ G.map χ' := by
       rw [← G.map_comp, heq]; simp
-    simp only [Functor.comp_map, Functor.map_comp, ← Category.assoc]
+    simp only [CategoryTheory.Functor.comp_map, CategoryTheory.Functor.map_comp, ← CategoryTheory.Category.assoc]
     rw [e3]
-    simp [Category.assoc, e2, hcomm, e1]
+    simp [CategoryTheory.Category.assoc, e2, hcomm, e1]
 
 end IsGerbeOver
 
 add_to_stacks 06R8 CategoryTheory.IsGerbeOver.comp
 
 end CategoryTheory
+end Stacks

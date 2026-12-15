@@ -42,19 +42,21 @@ invertible on `U_s`, and every coherent `𝓕` has some `a` with `H¹(X, 𝓕 �
 * [Stacks Project, Tag 0D2W](https://stacks.math.columbia.edu/tag/0D2W)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Multiplication by a global section `s` of `𝓜`, as a natural transformation from the identity
 to tensoring on the right by `𝓜`. -/
@@ -90,18 +92,18 @@ theorem nonempty_iterate_tensorRightFunctor_obj_iso_twistStep (X : AlgebraicSpac
       (Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS X.obj X.property).O).property L]
     (d a : ℕ) (K : Modules.{u, u} B S hS X.obj X.property) :
-    Nonempty ((((Stacks.SheafOfModules.Tensor.sheafTensor
+    Nonempty (((CategoryTheory.Functor.iterate ((Stacks.SheafOfModules.Tensor.sheafTensor
         (smallEtaleRingedSite B S hS X.obj X.property).O).flip.obj
-      (invertibleTensorPower B S hS X.obj X.property L d)).iterate (a + 1)).obj K ≅
+      (invertibleTensorPower B S hS X.obj X.property L d)) (a + 1))).obj K ≅
         twistStep B S hS X.obj X.property L (((a + 1) * d : ℕ) : ℤ) K) := by
   induction a with
   | zero =>
     exact ⟨twistStepEqIso X L (by simp) K⟩
   | succ a ih =>
     obtain ⟨e⟩ := ih
-    have e' : (((Stacks.SheafOfModules.Tensor.sheafTensor
+    have e' : ((CategoryTheory.Functor.iterate ((Stacks.SheafOfModules.Tensor.sheafTensor
         (smallEtaleRingedSite B S hS X.obj X.property).O).flip.obj
-          (invertibleTensorPower B S hS X.obj X.property L d)).iterate (a + 1 + 1)).obj K ≅
+          (invertibleTensorPower B S hS X.obj X.property L d)) (a + 1 + 1))).obj K ≅
         twistStep B S hS X.obj X.property L d (twistStep B S hS X.obj X.property L
             (((a + 1) * d : ℕ) : ℤ) K) :=
       ((Stacks.SheafOfModules.Tensor.sheafTensor
@@ -116,7 +118,7 @@ attribute [local instance] HasDerivedCategory.standard
 /-- **The claim in the proof of Stacks 0D2W: the generating subspace of a section of `𝓛^{⊗ d}`
 is affine**, for an invertible `𝓛` on a Noetherian algebraic space every coherent module of
 which has a twist `𝓕 ⊗ 𝓛^{⊗ n}`, `n ≥ 1`, with vanishing `H¹`.  See the module docstring. -/
-theorem isAffineSpace_generatingSubspace (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isAffineSpace_generatingSubspace (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hN : IsNoetherian B S hS hZ X.obj)
     (L : Modules.{u, u} B S hS X.obj X.property)
     [hL : Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS X.obj)
@@ -134,7 +136,7 @@ theorem isAffineSpace_generatingSubspace (hZ : B.Contains (⊤_ Scheme.{u}))
           s).toFunctor := by
   have := enoughInjectives_modules B S hS X.obj X.property
   have hXN : Fact (HasEtaleLocalProperty B S hS X.obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨hN.2.2⟩
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hN.2.2⟩
   let M := invertibleTensorPower B S hS X.obj X.property L d
   have hMinv : Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -174,14 +176,14 @@ theorem isAffineSpace_generatingSubspace (hZ : B.Contains (⊤_ Scheme.{u}))
       (Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS X.obj X.property).O).property
       _ _ M hMinv'
-  have : ∀ a, (T₁.iterate a).IsEquivalence := fun a => Functor.isEquivalence_iterate T₁ a
+  have : ∀ a, ((CategoryTheory.Functor.iterate T₁ a)).IsEquivalence := fun a => CategoryTheory.Functor.isEquivalence_iterate T₁ a
   let μ₁ := sectionMulNatTrans X M s
   have hμ₁ : ∀ F, IsIso ((modulePullback B S hS j).map (μ₁.app F)) := fun F =>
     (NatIso.isIso_map_iff (modulePullbackIsoEtaleModulePullback B S hS j hjet) _).2
       (isIso_etaleModulePullback_map_sectionMul j hjet F M hMinv s
         (range_pointsMap_ι_generatingSubspace B S hS M s).le)
-  refine @isAffineSpace_of_isAffineHom_of_twist B S hS hZ X U hN j hj hqc hqs T₁.iterate this
-    (Functor.iterateNatTrans μ₁) (fun K hK => ?_) (fun a => ?_)
+  refine @isAffineSpace_of_isAffineHom_of_twist B S hS hZ X U hN j hj hqc hqs (CategoryTheory.Functor.iterate T₁) this
+    (CategoryTheory.Functor.iterateNatTrans μ₁) (fun K hK => ?_) (fun a => ?_)
   · have hK' : IsCoherent B S hS X.obj X.property (twistStep B S hS X.obj X.property L d K) :=
       have := isCoherentOnSite_twistStep B S hS X.obj X.property L d K hK.toIsCoherentOnSite
       isCoherent_of_isCoherentOnSite B S hS X.obj X.property _
@@ -195,12 +197,13 @@ theorem isAffineSpace_generatingSubspace (hZ : B.Contains (⊤_ Scheme.{u}))
     | succ a ih =>
       intro F
       have h₁ : IsIso ((modulePullback B S hS j).map
-          ((Functor.iterateNatTrans μ₁ a).app F ≫ μ₁.app ((T₁.iterate a).obj F))) :=
+          ((CategoryTheory.Functor.iterateNatTrans μ₁ a).app F ≫ μ₁.app (((CategoryTheory.Functor.iterate T₁ a)).obj F))) :=
         (congrArg IsIso ((modulePullback B S hS j).map_comp _ _)).mpr
           (@IsIso.comp_isIso _ _ _ _ _ _ _ (ih F) (hμ₁ _))
       exact (congrArg (fun f => IsIso ((modulePullback B S hS j).map f))
-        (Functor.iterateNatTrans_app_succ μ₁ a F)).mpr h₁
+        (CategoryTheory.Functor.iterateNatTrans_app_succ μ₁ a F)).mpr h₁
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

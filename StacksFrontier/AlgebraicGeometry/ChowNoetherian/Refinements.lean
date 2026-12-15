@@ -63,15 +63,17 @@ the only use made of the Noetherian hypothesis.
 * [Stacks Project, Tag 0200](https://stacks.math.columbia.edu/tag/0200)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {X S X' : Scheme.{u}} {n : ℕ} {f : X ⟶ S}
+variable {X S X' : AlgebraicGeometry.Scheme.{u}} {n : ℕ} {f : X ⟶ S}
 
 /-! ### H-projectivity of the modification -/
 
@@ -104,23 +106,23 @@ theorem chowLift_comp_snd (π : X' ⟶ X) (i : X' ⟶ ProjectiveSpace n S)
 projection `𝐏ⁿ_S ×_S X ⟶ X` is separated and the composite is `π`, and a monomorphism, because
 the composite with the projection to `𝐏ⁿ_S` is the immersion `i`. -/
 @[stacks 0201 "part (1): `X' ⟶ 𝐏ⁿ_S ×_S X = 𝐏ⁿ_X` is a closed immersion"]
-theorem isClosedImmersion_chowGraph (π : X' ⟶ X) (i : X' ⟶ ProjectiveSpace n S) [IsProper π]
-    [IsImmersion i] (hcomm : π ≫ f = i ≫ (ProjectiveSpace n S ↘ S)) :
-    IsClosedImmersion (chowGraph π i hcomm) := by
-  have hsep : IsSeparated (pullback.snd (ProjectiveSpace n S ↘ S) f) :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsSeparated)
+theorem isClosedImmersion_chowGraph (π : X' ⟶ X) (i : X' ⟶ ProjectiveSpace n S) [AlgebraicGeometry.IsProper π]
+    [AlgebraicGeometry.IsImmersion i] (hcomm : π ≫ f = i ≫ (ProjectiveSpace n S ↘ S)) :
+    AlgebraicGeometry.IsClosedImmersion (chowGraph π i hcomm) := by
+  have hsep : AlgebraicGeometry.IsSeparated (pullback.snd (ProjectiveSpace n S ↘ S) f) :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.IsSeparated)
       (IsPullback.of_hasPullback (ProjectiveSpace n S ↘ S) f) inferInstance
   have hmono : Mono (pullback.lift i π hcomm.symm) :=
     mono_of_mono_fac (chowLift_comp_fst π i hcomm)
-  have hproper : IsProper (pullback.lift i π hcomm.symm) := by
-    have : IsProper
+  have hproper : AlgebraicGeometry.IsProper (pullback.lift i π hcomm.symm) := by
+    have : AlgebraicGeometry.IsProper
         (pullback.lift i π hcomm.symm ≫ pullback.snd (ProjectiveSpace n S ↘ S) f) := by
       rw [chowLift_comp_snd π i hcomm]
       infer_instance
     have := hsep
-    exact IsProper.of_comp _ (pullback.snd (ProjectiveSpace n S ↘ S) f)
-  have : IsClosedImmersion (pullback.lift i π hcomm.symm) :=
-    (IsClosedImmersion.iff_isProper_and_mono _).2 ⟨hproper, hmono⟩
+    exact AlgebraicGeometry.IsProper.of_comp _ (pullback.snd (ProjectiveSpace n S ↘ S) f)
+  have : AlgebraicGeometry.IsClosedImmersion (pullback.lift i π hcomm.symm) :=
+    (AlgebraicGeometry.IsClosedImmersion.iff_isProper_and_mono _).2 ⟨hproper, hmono⟩
   rw [chowGraph]
   infer_instance
 
@@ -128,14 +130,14 @@ theorem isClosedImmersion_chowGraph (π : X' ⟶ X) (i : X' ⟶ ProjectiveSpace 
 the projective space `𝐏ⁿ_X` over `X`, compatibly with the structure morphism. -/
 @[stacks 0201 "part (1): `π` is H-projective"]
 theorem isProjectiveMorphism_chowModification (π : X' ⟶ X) (i : X' ⟶ ProjectiveSpace n S)
-    [IsProper π] [IsImmersion i] (hcomm : π ≫ f = i ≫ (ProjectiveSpace n S ↘ S)) :
+    [AlgebraicGeometry.IsProper π] [AlgebraicGeometry.IsImmersion i] (hcomm : π ≫ f = i ≫ (ProjectiveSpace n S ↘ S)) :
     IsProjectiveMorphism π :=
   ⟨n, chowGraph π i hcomm, isClosedImmersion_chowGraph π i hcomm, chowGraph_over π i hcomm⟩
 
 /-- **The modification in Chow's lemma is projective**: an H-projective morphism is projective. -/
 @[stacks 0201 "part (1): `π` is projective"]
-theorem isProjective_chowModification (π : X' ⟶ X) (i : X' ⟶ ProjectiveSpace n S) [IsProper π]
-    [IsImmersion i] (hcomm : π ≫ f = i ≫ (ProjectiveSpace n S ↘ S)) :
+theorem isProjective_chowModification (π : X' ⟶ X) (i : X' ⟶ ProjectiveSpace n S) [AlgebraicGeometry.IsProper π]
+    [AlgebraicGeometry.IsImmersion i] (hcomm : π ≫ f = i ≫ (ProjectiveSpace n S ↘ S)) :
     IsProjective π :=
   (isProjectiveMorphism_chowModification π i hcomm).isProjective
 
@@ -144,35 +146,35 @@ theorem isProjective_chowModification (π : X' ⟶ X) (i : X' ⟶ ProjectiveSpac
 /-- The scheme-theoretic closure of `π⁻¹(U)` in `X'` is again a modification of `X` immersed in
 `𝐏ⁿ_S` over `S`, still an isomorphism over `U`, in which `π⁻¹(U)` is scheme-theoretically
 dense. -/
-private theorem schemeTheoreticClosure_spec (f : X ⟶ S) [IsNoetherian S]
-    [LocallyOfFiniteType f] (π : X' ⟶ X) (i : X' ⟶ ProjectiveSpace n S) (U : X.Opens)
-    [IsProper π] [IsImmersion i] (hcomm : π ≫ f = i ≫ (ProjectiveSpace n S ↘ S))
+private theorem schemeTheoreticClosure_spec (f : X ⟶ S) [AlgebraicGeometry.IsNoetherian S]
+    [AlgebraicGeometry.LocallyOfFiniteType f] (π : X' ⟶ X) (i : X' ⟶ ProjectiveSpace n S) (U : X.Opens)
+    [AlgebraicGeometry.IsProper π] [AlgebraicGeometry.IsImmersion i] (hcomm : π ≫ f = i ≫ (ProjectiveSpace n S ↘ S))
     (hU : Dense (U : Set X)) (hiso : IsIso (π ∣_ U)) :
-    IsProper ((π ⁻¹ᵁ U).ι.imageι ≫ π) ∧ Surjective ((π ⁻¹ᵁ U).ι.imageι ≫ π) ∧
-      IsImmersion ((π ⁻¹ᵁ U).ι.imageι ≫ i) ∧
+    AlgebraicGeometry.IsProper ((π ⁻¹ᵁ U).ι.imageι ≫ π) ∧ AlgebraicGeometry.Surjective ((π ⁻¹ᵁ U).ι.imageι ≫ π) ∧
+      AlgebraicGeometry.IsImmersion ((π ⁻¹ᵁ U).ι.imageι ≫ i) ∧
       ((π ⁻¹ᵁ U).ι.imageι ≫ π) ≫ f =
         ((π ⁻¹ᵁ U).ι.imageι ≫ i) ≫ (ProjectiveSpace n S ↘ S) ∧
       IsIso (((π ⁻¹ᵁ U).ι.imageι ≫ π) ∣_ U) ∧
       Scheme.Opens.IsSchemeTheoreticallyDense (((π ⁻¹ᵁ U).ι.imageι ≫ π) ⁻¹ᵁ U) := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : IsLocallyNoetherian X' := LocallyOfFiniteType.isLocallyNoetherian π
-  have hdom : IsDominant ((π ⁻¹ᵁ U).ι.imageι ≫ π) := by
-    have hbase : IsDominant ((π ⁻¹ᵁ U).ι ≫ π) := by
-      have : IsDominant U.ι := Opens.isDominant_ι hU
-      have h : IsDominant ((π ∣_ U) ≫ U.ι) := inferInstance
-      rwa [morphismRestrict_ι] at h
-    have hcomp : IsDominant ((π ⁻¹ᵁ U).ι.toImage ≫ (π ⁻¹ᵁ U).ι.imageι ≫ π) := by
-      rw [← Category.assoc, Scheme.Hom.toImage_imageι]
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X' := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian π
+  have hdom : AlgebraicGeometry.IsDominant ((π ⁻¹ᵁ U).ι.imageι ≫ π) := by
+    have hbase : AlgebraicGeometry.IsDominant ((π ⁻¹ᵁ U).ι ≫ π) := by
+      have : AlgebraicGeometry.IsDominant U.ι := AlgebraicGeometry.Opens.isDominant_ι hU
+      have h : AlgebraicGeometry.IsDominant ((π ∣_ U) ≫ U.ι) := inferInstance
+      rwa [AlgebraicGeometry.morphismRestrict_ι] at h
+    have hcomp : AlgebraicGeometry.IsDominant ((π ⁻¹ᵁ U).ι.toImage ≫ (π ⁻¹ᵁ U).ι.imageι ≫ π) := by
+      rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι]
       exact hbase
-    exact IsDominant.of_comp (π ⁻¹ᵁ U).ι.toImage ((π ⁻¹ᵁ U).ι.imageι ≫ π)
+    exact AlgebraicGeometry.IsDominant.of_comp (π ⁻¹ᵁ U).ι.toImage ((π ⁻¹ᵁ U).ι.imageι ≫ π)
   have hrestrict : IsIso (((π ⁻¹ᵁ U).ι.imageι ≫ π) ∣_ U) := by
     have himg : IsIso ((π ⁻¹ᵁ U).ι.imageι ∣_ (π ⁻¹ᵁ U)) :=
       Stacks.SchemeTheoreticImage.isIso_imageι_restrict (π ⁻¹ᵁ U)
-    rw [morphismRestrict_comp]
+    rw [AlgebraicGeometry.morphismRestrict_comp]
     exact IsIso.comp_isIso' himg hiso
   have hdense :
       Scheme.Opens.IsSchemeTheoreticallyDense (((π ⁻¹ᵁ U).ι.imageι ≫ π) ⁻¹ᵁ U) := by
-    rw [Scheme.Hom.comp_preimage]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_preimage]
     exact Stacks.SchemeTheoreticImage.isSchemeTheoreticallyDense_preimage_imageι (π ⁻¹ᵁ U)
   refine ⟨inferInstance, ?_, inferInstance, ?_, hrestrict, hdense⟩
   · have := hdom
@@ -184,13 +186,13 @@ dense.** Replace `X'` by the scheme-theoretic closure of `π⁻¹(U)`; the dimen
 ambient projective space and the dense open `U` are unchanged. -/
 @[stacks 0201 "part (2): `π⁻¹(U)` may be assumed scheme-theoretically dense in `X'`",
   ega "II 5.6.2" "f⁻¹(U) dense in X'"]
-theorem exists_isSchemeTheoreticallyDense_chowModification (f : X ⟶ S) [IsNoetherian S]
-    [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f] (π : X' ⟶ X)
-    (i : X' ⟶ ProjectiveSpace n S) (U : X.Opens) [IsProper π] [IsImmersion i]
+theorem exists_isSchemeTheoreticallyDense_chowModification (f : X ⟶ S) [AlgebraicGeometry.IsNoetherian S]
+    [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (π : X' ⟶ X)
+    (i : X' ⟶ ProjectiveSpace n S) (U : X.Opens) [AlgebraicGeometry.IsProper π] [AlgebraicGeometry.IsImmersion i]
     (hcomm : π ≫ f = i ≫ (ProjectiveSpace n S ↘ S)) (hU : Dense (U : Set X))
     (hiso : IsIso (π ∣_ U)) :
-    ∃ (Y : Scheme.{u}) (ρ : Y ⟶ X) (j : Y ⟶ ProjectiveSpace n S),
-      IsProper ρ ∧ Surjective ρ ∧ IsImmersion j ∧
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (ρ : Y ⟶ X) (j : Y ⟶ ProjectiveSpace n S),
+      AlgebraicGeometry.IsProper ρ ∧ AlgebraicGeometry.Surjective ρ ∧ AlgebraicGeometry.IsImmersion j ∧
         ρ ≫ f = j ≫ (ProjectiveSpace n S ↘ S) ∧ Dense (U : Set X) ∧ IsIso (ρ ∣_ U) ∧
         Scheme.Opens.IsSchemeTheoreticallyDense (ρ ⁻¹ᵁ U) := by
   obtain ⟨h₁, h₂, h₃, h₄, h₅, h₆⟩ :=
@@ -204,17 +206,17 @@ scheme-theoretic closure of `π⁻¹(U)` has reduced source, since `π⁻¹(U) �
 of the reduced scheme `X`, and the scheme-theoretic image of a reduced scheme is reduced. -/
 @[stacks 0201 "part (3): if `X` is reduced then `X'` may be chosen reduced",
   ega "II 5.6.2" "reduced X' clause"]
-theorem exists_isReduced_chowModification (f : X ⟶ S) [IsNoetherian S] [IsSeparated f]
-    [LocallyOfFiniteType f] [QuasiCompact f] [IsReduced X] (π : X' ⟶ X)
-    (i : X' ⟶ ProjectiveSpace n S) (U : X.Opens) [IsProper π] [IsImmersion i]
+theorem exists_isReduced_chowModification (f : X ⟶ S) [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsSeparated f]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.IsReduced X] (π : X' ⟶ X)
+    (i : X' ⟶ ProjectiveSpace n S) (U : X.Opens) [AlgebraicGeometry.IsProper π] [AlgebraicGeometry.IsImmersion i]
     (hcomm : π ≫ f = i ≫ (ProjectiveSpace n S ↘ S)) (hU : Dense (U : Set X))
     (hiso : IsIso (π ∣_ U)) :
-    ∃ (Y : Scheme.{u}) (ρ : Y ⟶ X) (j : Y ⟶ ProjectiveSpace n S),
-      IsProper ρ ∧ Surjective ρ ∧ IsImmersion j ∧
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (ρ : Y ⟶ X) (j : Y ⟶ ProjectiveSpace n S),
+      AlgebraicGeometry.IsProper ρ ∧ AlgebraicGeometry.Surjective ρ ∧ AlgebraicGeometry.IsImmersion j ∧
         ρ ≫ f = j ≫ (ProjectiveSpace n S ↘ S) ∧ Dense (U : Set X) ∧ IsIso (ρ ∣_ U) ∧
-        Scheme.Opens.IsSchemeTheoreticallyDense (ρ ⁻¹ᵁ U) ∧ IsReduced Y := by
-  have : IsReduced U.toScheme := isReduced_of_isOpenImmersion U.ι
-  have : IsReduced (π ⁻¹ᵁ U).toScheme := isReduced_of_isOpenImmersion (π ∣_ U)
+        Scheme.Opens.IsSchemeTheoreticallyDense (ρ ⁻¹ᵁ U) ∧ AlgebraicGeometry.IsReduced Y := by
+  have : AlgebraicGeometry.IsReduced U.toScheme := AlgebraicGeometry.isReduced_of_isOpenImmersion U.ι
+  have : AlgebraicGeometry.IsReduced (π ⁻¹ᵁ U).toScheme := AlgebraicGeometry.isReduced_of_isOpenImmersion (π ∣_ U)
   obtain ⟨h₁, h₂, h₃, h₄, h₅, h₆⟩ :=
     schemeTheoreticClosure_spec f π i U hcomm hU hiso
   exact ⟨_, _, _, h₁, h₂, h₃, h₄, hU, h₅, h₆, inferInstance⟩
@@ -222,3 +224,4 @@ theorem exists_isReduced_chowModification (f : X ⟶ S) [IsNoetherian S] [IsSepa
 end AlgebraicGeometry
 
 end
+end Stacks

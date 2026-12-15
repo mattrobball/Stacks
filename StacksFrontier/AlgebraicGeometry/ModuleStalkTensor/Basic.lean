@@ -253,7 +253,7 @@ public theorem adjointAlgebraMap_structure :
         (TopCat.Sheaf.pushforward CommRingCat g.base).map
           ((algebraPullback g).obj A).hom := by
   have key := homEquiv_sq (TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} g.base)
-    A.hom ((algebraPullbackMap g).app A) (inverseImageStructureMap g)
+    A.hom ((algebraPullbackMap g).app A) (AlgebraicGeometry.inverseImageStructureMap g)
     ((algebraPullback g).obj A).hom (algebraPullback_isPushout g A).w
   refine key.trans (congrArg (· ≫ _) ?_)
   exact ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} g.base).homEquiv

@@ -53,15 +53,17 @@ gives the relative dimension `r` of the chart of `D ⟶ Y`.
 * [Stacks Project, Tag 03H4](https://stacks.math.columbia.edu/tag/03H4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The inverse image of a closed subspace `E ⊆ X` on an étale scheme chart `g : h_U ⟶ X`,
 presented as the range of `h_R ⟶ h_U`, is an étale chart of `E`: the induced morphism
@@ -92,7 +94,7 @@ theorem exists_isPullback_of_preimage_eq_range (X : AlgebraicSpaces B S hS)
     have hsquare : IsPullback k (yoneda.map j) (E.val.preimage g).ι (𝟙 _) :=
       IsPullback.of_horiz_isIso ⟨by simp [hk]⟩
     simpa [a, Category.assoc] using
-      (hsquare.paste_horiz (Subfunctor.isPullback_preimage g E.val)).flip
+      (hsquare.paste_horiz (CategoryTheory.Subfunctor.isPullback_preimage g E.val)).flip
   have hR : IsAlgebraicSpace B S hS (yoneda.obj R) := isAlgebraicSpace_yoneda B S hS R
   have hU : IsAlgebraicSpace B S hS (yoneda.obj U) := isAlgebraicSpace_yoneda B S hS U
   have hcart' : IsPullback (ObjectProperty.homMk (yoneda.map j) :
@@ -116,7 +118,7 @@ theorem exists_chart_isRelativeEffectiveCartierDivisor {X Y : AlgebraicSpaces B 
     (f : X ⟶ Y) (hft : IsLocallyOfFiniteType B S hS f.hom)
     (E : ClosedSubspaces B S hS X.obj) (hE : IsRelativeEffectiveCartierDivisor B S hS f E)
     (x : points B S hS E.val.toFunctor) :
-    ∃ (U V : Scheme.{u}) (g : U ⟶ V) (_ : LocallyOfFiniteType g) (I : U.IdealSheafData)
+    ∃ (U V : AlgebraicGeometry.Scheme.{u}) (g : U ⟶ V) (_ : AlgebraicGeometry.LocallyOfFiniteType g) (I : U.IdealSheafData)
       (w : I.subscheme),
       Stacks.Divisors.IsRelativeEffectiveCartierDivisor g I ∧
       (∀ d : ℕ, HasRelativeDimension d B S hS f.hom → RelativeDimension g d) ∧
@@ -141,15 +143,15 @@ theorem exists_chart_isRelativeEffectiveCartierDivisor {X Y : AlgebraicSpaces B 
     (c.representative.class B S hS (yoneda.obj c.U)) x (by rw [c.maps_to])
   have hcomm : yoneda.map (j ≫ c.h) ≫ c.b = a ≫ (E.val.ι ≫ f.hom) := by
     rw [Functor.map_comp, Category.assoc, c.comm, ← Category.assoc, hcart.w, Category.assoc]
-  have : LocallyOfFiniteType (T.map c.h) := hft c.U c.V c.a c.b c.h c.a_etale c.b_etale c.comm
+  have : AlgebraicGeometry.LocallyOfFiniteType (T.map c.h) := hft c.U c.V c.a c.b c.h c.a_etale c.b_etale c.comm
   have hfac : T.map (j ≫ c.h) = e.hom ≫ (I.subschemeι ≫ T.map c.h) := by
     change (BigFppfOver.toScheme B S hS).map (j ≫ c.h) = _
     rw [Functor.map_comp, hmap, Category.assoc]
-  have hflat : Flat (T.map (j ≫ c.h)) :=
+  have hflat : AlgebraicGeometry.Flat (T.map (j ≫ c.h)) :=
     hE.2 R c.V a c.b (j ≫ c.h) (presheaf_etale_of_isEtale B S hS ha) c.b_etale hcomm
-  have hflatI : Flat (I.subschemeι ≫ T.map c.h) := by
+  have hflatI : AlgebraicGeometry.Flat (I.subschemeι ≫ T.map c.h) := by
     rw [hfac] at hflat
-    simpa using (inferInstance : Flat (e.inv ≫ e.hom ≫ I.subschemeι ≫ T.map c.h))
+    simpa using (inferInstance : AlgebraicGeometry.Flat (e.inv ≫ e.hom ≫ I.subschemeι ≫ T.map c.h))
   refine ⟨_, _, T.map c.h, inferInstance, I, e.hom (pointsEquivScheme B S hS R w), ⟨hI, hflatI⟩,
     fun d hd => ?_, fun d => ?_⟩
   · rw [relativeDimension_iff_forall_topologicalKrullDimAt]
@@ -199,3 +201,4 @@ theorem isEmpty_points_of_isRelativeEffectiveCartierDivisor {X Y : AlgebraicSpac
 end AlgebraicGeometry.Space
 
 end
+end Stacks

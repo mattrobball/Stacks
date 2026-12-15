@@ -114,7 +114,7 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 `restrictScalars θ (pushforward b M) ⟶ pushforward a (restrictScalars β M)`. Both sides have
 the same underlying presheaf of abelian groups, namely `V ↦ M(F V)`; the content is that the
 two scalar actions of `S` on it agree. -/
-noncomputable def pushforwardRestrictScalars :
+noncomputable def _root_.Stacks.PresheafOfModules.pushforwardRestrictScalars :
     (restrictScalars θ).obj ((pushforward.{u} b).obj M) ⟶
       (pushforward.{u} a).obj ((restrictScalars β).obj M) :=
   homMk (𝟙 _) (fun V r m => by
@@ -126,9 +126,9 @@ noncomputable def pushforwardRestrictScalars :
 
 /-- On sections over `V`, the comparison `pushforwardRestrictScalars` is the identity map. -/
 @[simp]
-lemma pushforwardRestrictScalars_app_apply (V : Cᵒᵖ)
+lemma _root_.Stacks.PresheafOfModules.pushforwardRestrictScalars_app_apply (V : Cᵒᵖ)
     (m : ((restrictScalars θ).obj ((pushforward.{u} b).obj M)).obj V) :
-    Hom.app (pushforwardRestrictScalars θ β a b sq M) V m = m := rfl
+    Hom.app (Stacks.PresheafOfModules.pushforwardRestrictScalars θ β a b sq M) V m = m := rfl
 
 end PresheafOfModules
 
@@ -146,17 +146,17 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 
 /-- For a commuting square `θ ≫ b = a ≫ F_*β` of sheaves of rings, the comparison
 `restrictScalars θ (pushforward b M) ⟶ pushforward a (restrictScalars β M)`. -/
-noncomputable def pushforwardRestrictScalars :
+noncomputable def _root_.Stacks.SheafOfModules.pushforwardRestrictScalars :
     (restrictScalars θ).obj ((pushforward.{u} b).obj M) ⟶
       (pushforward.{u} a).obj ((restrictScalars β).obj M) :=
-  ⟨PresheafOfModules.pushforwardRestrictScalars θ.hom β.hom a.hom b.hom
+  ⟨Stacks.PresheafOfModules.pushforwardRestrictScalars θ.hom β.hom a.hom b.hom
     (Sheaf.hom_ext_iff.mp sq) M.val⟩
 
 /-- On sections over `V`, the comparison `pushforwardRestrictScalars` is the identity map. -/
 @[simp]
-lemma pushforwardRestrictScalars_val_app_apply (V : Cᵒᵖ)
+lemma _root_.Stacks.SheafOfModules.pushforwardRestrictScalars_val_app_apply (V : Cᵒᵖ)
     (m : ((restrictScalars θ).obj ((pushforward.{u} b).obj M)).val.obj V) :
-    (pushforwardRestrictScalars θ β a b sq M).val.app V m = m := rfl
+    (Stacks.SheafOfModules.pushforwardRestrictScalars θ β a b sq M).val.app V m = m := rfl
 
 end SheafOfModules
 
@@ -189,54 +189,54 @@ variable [Flat φ]
 functor, exactly as `AlgebraicGeometry.Scheme.Hom.toRingCatSheafHom` is for `φ` itself. -/
 @[ega "IV 20.1.12" "special case"]
 noncomputable def Scheme.ringSheafPullbackOfFlat :
-    Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology Y) Y.totalQuotientSheaf
+    Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology Y) (AlgebraicGeometry.Scheme.totalQuotientSheaf Y)
       ⟶
       (Scheme.sheafPushforward φ).obj
         (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
-          X.totalQuotientSheaf) :=
+          (AlgebraicGeometry.Scheme.totalQuotientSheaf X)) :=
   ⟨Functor.whiskerRight (Scheme.totalQuotientSheafPullbackOfFlat φ).hom _⟩
 
 /-- **Stacks Project, Tag 02OT** in `RingCat`: pulling a regular function back and then
 regarding it as meromorphic agrees with regarding it as meromorphic and then pulling back.
 This is the square that identifies the two `𝒪_Y`-module structures on `φ_*𝒦_X`. -/
 lemma Scheme.toTotalQuotientRingSheaf_comp_ringSheafPullbackOfFlat :
-    toTotalQuotientRingSheaf Y ≫ Scheme.ringSheafPullbackOfFlat φ =
-      φ.toRingCatSheafHom ≫ (Scheme.sheafPushforward φ).map (toTotalQuotientRingSheaf X) :=
+    AlgebraicGeometry.toTotalQuotientRingSheaf Y ≫ Scheme.ringSheafPullbackOfFlat φ =
+      φ.toRingCatSheafHom ≫ (Scheme.sheafPushforward φ).map (AlgebraicGeometry.toTotalQuotientRingSheaf X) :=
   Sheaf.hom_ext
     (congrArg (fun g => Functor.whiskerRight g (forget₂ CommRingCat.{u} RingCat.{u}))
       (toTotalQuotientSheaf_comp_totalQuotientSheafPullback φ.toLRSHom
-        (pullbacksMeromorphicSections_of_flat φ)))
+        (AlgebraicGeometry.pullbacksMeromorphicSections_of_flat φ)))
 
 /-! ### Multiplication by a meromorphic section, pulled back -/
 
 variable (L : SheafOfModules.{u}
     (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X) X.sheaf))
-  (s : MeromorphicSection X.sheaf L)
+  (s : AlgebraicGeometry.MeromorphicSection X.sheaf L)
 
 /-- The map `𝒦_Y ⟶ φ_*𝒦_X(ℒ)` of sheaves of `𝒪_Y`-modules sending a meromorphic function `g`
 on `V` to `φ^*(g) s` on `φ^{-1} V`. This is the left-hand map of the fibre product defining
 the module `𝒩` of Stacks Tag 0BD7. -/
 noncomputable def pullbackMeromorphicMul :
-    totalQuotientSheafAsModule Y ⟶
+    AlgebraicGeometry.totalQuotientSheafAsModule Y ⟶
       (SheafOfModules.pushforward φ.toRingCatSheafHom).obj
-        (meromorphicSectionSheafAsModule X L) :=
-  (SheafOfModules.restrictScalars (toTotalQuotientRingSheaf Y)).map
+        (AlgebraicGeometry.meromorphicSectionSheafAsModule X L) :=
+  (SheafOfModules.restrictScalars (AlgebraicGeometry.toTotalQuotientRingSheaf Y)).map
       (((SheafOfModules.pushforward (Scheme.ringSheafPullbackOfFlat φ)).obj
-        (meromorphicSectionSheaf X.sheaf L)).unitHomEquiv.symm
+        (AlgebraicGeometry.meromorphicSectionSheaf X.sheaf L)).unitHomEquiv.symm
           (SheafOfModules.pushforwardSections (Scheme.ringSheafPullbackOfFlat φ) s)) ≫
-    SheafOfModules.pushforwardRestrictScalars (toTotalQuotientRingSheaf Y)
-      (toTotalQuotientRingSheaf X) φ.toRingCatSheafHom (Scheme.ringSheafPullbackOfFlat φ)
+    SheafOfModules.pushforwardRestrictScalars (AlgebraicGeometry.toTotalQuotientRingSheaf Y)
+      (AlgebraicGeometry.toTotalQuotientRingSheaf X) φ.toRingCatSheafHom (Scheme.ringSheafPullbackOfFlat φ)
       (Scheme.toTotalQuotientRingSheaf_comp_ringSheafPullbackOfFlat φ)
-      (meromorphicSectionSheaf X.sheaf L)
+      (AlgebraicGeometry.meromorphicSectionSheaf X.sheaf L)
 
 /-- The sections of `Stacks.Meromorphic.pullbackMeromorphicMul` over an open `V`: a meromorphic
 function `g` on `V` is sent to `φ^*(g) • s`, the pullback of `g` acting on the restriction of
 `s` to `φ^{-1} V`. -/
 lemma pullbackMeromorphicMul_val_app_apply (V : (Opens Y)ᵒᵖ)
-    (g : (totalQuotientSheafAsModule Y).val.obj V) :
+    (g : (AlgebraicGeometry.totalQuotientSheafAsModule Y).val.obj V) :
     (pullbackMeromorphicMul φ L s).val.app V g =
       (show (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
-            X.totalQuotientSheaf).obj.obj ((Opens.map φ.base).op.obj V) from
+            (AlgebraicGeometry.Scheme.totalQuotientSheaf X)).obj.obj ((Opens.map φ.base).op.obj V) from
           ((Scheme.ringSheafPullbackOfFlat φ).hom.app V).hom g) •
         PresheafOfModules.sections.eval s ((Opens.map φ.base).op.obj V) :=
   rfl
@@ -253,11 +253,11 @@ noncomputable def pullbackDenominatorModule :
       Y.sheaf) :=
   pullback (pullbackMeromorphicMul φ L s)
     ((SheafOfModules.pushforward φ.toRingCatSheafHom).map
-      (toMeromorphicSectionSheafAsModule X L))
+      (AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L))
 
 /-- The inclusion `𝒩 ⊂ 𝒦_Y`, the first projection of the fibre product. -/
 noncomputable def pullbackDenominatorModuleι :
-    pullbackDenominatorModule φ L s ⟶ totalQuotientSheafAsModule Y :=
+    pullbackDenominatorModule φ L s ⟶ AlgebraicGeometry.totalQuotientSheafAsModule Y :=
   pullback.fst _ _
 
 /-- Multiplication by `s` on `𝒩`, landing in `φ_*ℒ`; the second projection of the fibre
@@ -273,19 +273,19 @@ that is, it is the image of a section of `𝒩` under the inclusion — exactly 
 a section of `ℒ` over `φ^{-1} V`, that is, lies in the image of the canonical map
 `ℒ ⟶ 𝒦_X(ℒ)`. -/
 lemma exists_pullbackDenominatorModuleι_app_eq_iff (V : Opens Y)
-    (g : (totalQuotientSheafAsModule Y).val.obj (op V)) :
+    (g : (AlgebraicGeometry.totalQuotientSheafAsModule Y).val.obj (op V)) :
     (∃ n : (pullbackDenominatorModule φ L s).val.obj (op V),
         (pullbackDenominatorModuleι φ L s).val.app (op V) n = g) ↔
       ∃ t : ((SheafOfModules.pushforward φ.toRingCatSheafHom).obj L).val.obj (op V),
         (pullbackMeromorphicMul φ L s).val.app (op V) g =
           ((SheafOfModules.pushforward φ.toRingCatSheafHom).map
-            (toMeromorphicSectionSheafAsModule X L)).val.app (op V) t :=
-  exists_map_pullback_fst_eq_iff
+            (AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L)).val.app (op V) t :=
+  CategoryTheory.Limits.exists_map_pullback_fst_eq_iff
     (_root_.SheafOfModules.evaluation
       (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology Y) Y.sheaf) (op V))
     (pullbackMeromorphicMul φ L s)
     ((SheafOfModules.pushforward φ.toRingCatSheafHom).map
-      (toMeromorphicSectionSheafAsModule X L)) g
+      (AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L)) g
 
 /-- **`𝒩` really is a submodule of `𝒦_Y`**: the inclusion is a monomorphism. As in Tag 02P0 this
 is injectivity of `ℒ ⟶ 𝒦_X(ℒ)`, which holds for an invertible `ℒ`, transported through the
@@ -295,8 +295,8 @@ lemma pullbackDenominatorModuleι_mono
       (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X) X.sheaf).property
         L) :
     Mono (pullbackDenominatorModuleι φ L s) :=
-  have := mono_pushforward_map φ (toMeromorphicSectionSheafAsModule X L)
-    (mono_toMeromorphicSectionSheafAsModule X L hL)
+  have := mono_pushforward_map φ (AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L)
+    (AlgebraicGeometry.mono_toMeromorphicSectionSheafAsModule X L hL)
   pullback.fst_of_mono
 
 /-! ### The comparison `φ^*𝒩 ⟶ ℒ` -/

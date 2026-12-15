@@ -42,15 +42,17 @@ is not used here.
 * [Stacks Project, Tag 084Q](https://stacks.math.columbia.edu/tag/084Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The defining ideal of a Fitting closed subspace is finitely generated over every affine
 étale chart.**  Over such a chart the sections of the `r`-th Fitting ideal sheaf of `G` are the
@@ -58,15 +60,15 @@ module-theoretic Fitting ideal of the sections of `G`, which is finitely generat
 sections form a finitely presented module. -/
 theorem fg_definingIdealAt_of_isFinitePresentationOnSite
     (X : AlgebraicSpaces B S hS) (G : Modules.{u, u} B S hS X.obj X.property)
-    (hGqc : G.IsQuasicoherentOnSite) (hGfp : SheafOfModules.IsFinitePresentationOnSite G)
+    (hGqc : (SheafOfModules.IsQuasicoherentOnSite G)) (hGfp : SheafOfModules.IsFinitePresentationOnSite G)
     (Y : ClosedSubspaces B S hS X.obj) (r : ℕ)
     (hY : definingIdealSheaf B S hS X Y = fittingIdeal B S hS X.obj X.property G r)
     (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)) :
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)) :
     (definingIdealAt B S hS X Y (op U)).FG := by
   have hfp := module_finitePresentation_sections_of_isFinitePresentationOnSite G hGqc hGfp
   have hfin : ∀ W : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
         Module.Finite (chartRing B S hS X.obj X.property W) (G.val.obj (op W)) :=
     fun W hW => have := hfp W hW; inferInstance
   have hcart : IsCartesianOnAffineCharts G :=
@@ -91,7 +93,7 @@ deduces finite presentation from. -/
 @[ega "IV 1.4.5" "closed subspace case"]
 theorem isFinitePresentation_fittingClosedSubspace
     (X : AlgebraicSpaces B S hS) (G : Modules.{u, u} B S hS X.obj X.property)
-    (hGqc : G.IsQuasicoherentOnSite) (hGfp : SheafOfModules.IsFinitePresentationOnSite G)
+    (hGqc : (SheafOfModules.IsQuasicoherentOnSite G)) (hGfp : SheafOfModules.IsFinitePresentationOnSite G)
     (Y : ClosedSubspaces B S hS X.obj) (r : ℕ)
     (hY : definingIdealSheaf B S hS X Y = fittingIdeal B S hS X.obj X.property G r) :
     IsFinitePresentation B S hS (subspaceInclusion B S hS X Y).hom :=
@@ -101,3 +103,4 @@ theorem isFinitePresentation_fittingClosedSubspace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

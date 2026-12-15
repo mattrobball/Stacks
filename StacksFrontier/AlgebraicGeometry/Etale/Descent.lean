@@ -170,7 +170,7 @@ theorem etale_of_comp_of_fppf (f : X ⟶ Y) (q : Y ⟶ S) [Surjective f] [Flat f
     [LocallyOfFinitePresentation f] [Etale (f ≫ q)] : Etale q :=
   have : FormallyUnramified f := FormallyUnramified.of_comp f q
   have : Etale f := Etale.of_formallyUnramified_of_flat f
-  have : LocallyOfFinitePresentation q := locallyOfFinitePresentation_of_comp_of_fppf f q
+  have : LocallyOfFinitePresentation q := AlgebraicGeometry.locallyOfFinitePresentation_of_comp_of_fppf f q
   etale_of_comp_surjective_etale_of_locallyOfFinitePresentation f q
 
 end Stacks.Etale

@@ -75,20 +75,20 @@ variable {Z : TopCat.{u}}
 
 /-- The global sections functor on abelian sheaves over `Z`. -/
 abbrev sectionsFunctor (Z : TopCat.{u}) :
-    Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{u} ⥤ AddCommGrpCat.{u} :=
+    CategoryTheory.Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{u} ⥤ AddCommGrpCat.{u} :=
   sheafToPresheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{u} ⋙
     (evaluation (Opens Z)ᵒᵖ AddCommGrpCat.{u}).obj (op ⊤)
 
 /-- The class of soft abelian sheaves on `Z`. -/
 abbrev isSoftProperty (Z : TopCat.{u}) :
-    ObjectProperty (Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{u}) :=
+    ObjectProperty (CategoryTheory.Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{u}) :=
   fun F ↦ IsSoft F
 
 /-- **Every abelian sheaf embeds into a soft one.** An injective abelian sheaf has surjective
 restriction maps, hence is flasque, hence soft. -/
 theorem exists_mono_isSoft [EnoughInjectives (TopCat.Sheaf AddCommGrpCat.{u} Z)]
-    (F : Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{u}) :
-    ∃ (G : Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{u}) (_ : isSoftProperty Z G)
+    (F : CategoryTheory.Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{u}) :
+    ∃ (G : CategoryTheory.Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{u}) (_ : isSoftProperty Z G)
       (i : F ⟶ G), Mono i := by
   obtain ⟨p⟩ := EnoughInjectives.presentation (C := TopCat.Sheaf AddCommGrpCat.{u} Z) F
   have : Injective p.J := p.injective
@@ -104,7 +104,7 @@ variable [CompactSpace Z] [T2Space Z]
 short exact sequence of abelian sheaves on a compact Hausdorff space whose first two terms are
 soft, the third is soft and the sequence of global sections is short exact. -/
 theorem isSoft_and_shortExact_map_sections
-    (S : ShortComplex (Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{u}))
+    (S : ShortComplex (CategoryTheory.Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{u}))
     (hS : S.ShortExact) (h₁ : isSoftProperty Z S.X₁) (h₂ : isSoftProperty Z S.X₂) :
     isSoftProperty Z S.X₃ ∧ (S.map (sectionsFunctor Z)).ShortExact := by
   refine ⟨IsSoft.of_shortExact_univLE.{u} hS h₁ h₂, ?_⟩
@@ -114,11 +114,11 @@ theorem isSoft_and_shortExact_map_sections
   refine { exact := hExact, mono_f := hMono, epi_g := ?_ }
   exact (AddCommGrpCat.epi_iff_surjective _).2 (surjective_sections_of_isSoft_univLE.{u} hS h₁)
 
-variable [HasDerivedCategory.{w} (Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{u})]
+variable [HasDerivedCategory.{w} (CategoryTheory.Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{u})]
   [HasDerivedCategory.{w'} AddCommGrpCat.{u}]
   [EnoughInjectives (TopCat.Sheaf AddCommGrpCat.{u} Z)]
   [((sectionsFunctor Z).mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).HasRightDerivedFunctor
-    (HomotopyCategory.Plus.quasiIso (Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{u}))]
+    (HomotopyCategory.Plus.quasiIso (CategoryTheory.Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{u}))]
 
 /-- **A soft sheaf on a compact Hausdorff space is acyclic for global sections.** Its higher
 cohomology therefore vanishes.
@@ -127,9 +127,9 @@ This is the vanishing that [Stacks, Tag 09V3] needs of the restriction of an inj
 sheaf to a quasi-compact subset with separated points: that restriction is soft. -/
 @[sga "4 V 4.13" "special case", sga "6 II 2.3.1" "special case"]
 theorem rightAcyclic_sections_of_isSoft
-    (F : Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{u}) (hF : IsSoft F) :
-    (sectionsFunctor Z).rightAcyclic F :=
-  Functor.le_rightAcyclic (sectionsFunctor Z) (isSoftProperty Z) exists_mono_isSoft
+    (F : CategoryTheory.Sheaf (Opens.grothendieckTopology Z) AddCommGrpCat.{u}) (hF : IsSoft F) :
+    (CategoryTheory.Functor.rightAcyclic (sectionsFunctor Z) F) :=
+  CategoryTheory.Functor.le_rightAcyclic (sectionsFunctor Z) (isSoftProperty Z) exists_mono_isSoft
     isSoft_and_shortExact_map_sections F hF
 
 end

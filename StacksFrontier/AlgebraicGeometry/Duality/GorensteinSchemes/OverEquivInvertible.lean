@@ -89,14 +89,14 @@ hold along any equivalence.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open TopologicalSpace
-open CochainComplex.KFlatBifunctor
+open _root_.Stacks.CochainComplex.KFlatBifunctor
 open Stacks.SheafOfModules.Tensor (sheafTensor ringSheaf)
 open Stacks.SheafOfModules.TensorPower
 
@@ -297,9 +297,9 @@ theorem isInvertible_of_isInvertible_overEquiv_obj
             (sliceRingSheaf X U)))) ≅
         𝟙_ (DerivedCategory (Stacks.SheafOfModules.DerivedMonoidal.Mod (openRingSheaf X U))))
     (K : DerivedCategory (Stacks.SheafOfModules.DerivedMonoidal.Mod (sliceRingSheaf X U)))
-    (hK : letI := mU; MonoidalCategory.IsInvertible
+    (hK : letI := mU; CategoryTheory.MonoidalCategory.IsInvertible
       ((overEquivMod X U).functor.mapDerivedCategory.obj K)) :
-    letI := mS; MonoidalCategory.IsInvertible K :=
+    letI := mS; CategoryTheory.MonoidalCategory.IsInvertible K :=
   isInvertible_of_isInvertible_mapDerivedCategory
     (sheafTensor.{u, u, u, u, u} (sliceRingSheaf X U))
     (sheafTensor.{u, u, u, u, u} (openRingSheaf X U)) (overEquivMod X U)
@@ -314,10 +314,10 @@ then `K` is an invertible object of `D(𝒪_X|_{X/U})`. -/
 theorem isInvertible_of_isInvertible_overEquiv
     (K : DerivedCategory (Stacks.SheafOfModules.DerivedMonoidal.Mod (sliceRingSheaf X U)))
     (hK : letI := Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal (openRingSheaf X U)
-      MonoidalCategory.IsInvertible
+      CategoryTheory.MonoidalCategory.IsInvertible
         ((overEquivMod X U).functor.mapDerivedCategory.obj K)) :
     letI := Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal (sliceRingSheaf X U)
-    MonoidalCategory.IsInvertible K :=
+    CategoryTheory.MonoidalCategory.IsInvertible K :=
   isInvertible_of_isInvertible_overEquiv_obj X U
     (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal (sliceRingSheaf X U))
     (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal (openRingSheaf X U))

@@ -133,11 +133,11 @@ for free from its type; it is read off the naturality statement
 `AlgebraicGeometry.cohomologyOverFieldZeroEquivSections_cohomologyOverFieldMap` at the zero
 endomorphism of `ℱ`, whose induced map on cohomology is a linear map and therefore kills `0`,
 while its action on sections is the zero map. -/
-theorem cohomologyOverFieldZeroEquivSections_zero (k : Type u) [Field k] {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.cohomologyOverFieldZeroEquivSections_zero (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) (F : X.Modules) :
-    cohomologyOverFieldZeroEquivSections k f F 0 = 0 := by
-  have h := cohomologyOverFieldZeroEquivSections_cohomologyOverFieldMap k f (0 : F ⟶ F)
-    (0 : cohomologyOverField k f F 0)
+    Stacks.AlgebraicGeometry.cohomologyOverFieldZeroEquivSections k f F 0 = 0 := by
+  have h := Stacks.AlgebraicGeometry.cohomologyOverFieldZeroEquivSections_cohomologyOverFieldMap k f (0 : F ⟶ F)
+    (0 : Stacks.AlgebraicGeometry.cohomologyOverField k f F 0)
   rw [map_zero] at h
   refine h.trans ?_
   rw [Scheme.Modules.Hom.zero_app]
@@ -174,12 +174,12 @@ theorem hasGeneratingInvertibleLift_of_generatesStalks {X : Scheme.{u}} {L : X.M
 private theorem exists_hom_over_and_hom_pullback_aux {X : Scheme.{u}}
     {L : X.Modules} {n : ℕ} (s : Fin (n + 1) → Γ(L, ⊤)) (hs : HasGeneratingInvertibleLift L s)
     {S : Scheme.{u}} (f : X ⟶ S) :
-    ∃ p : X ⟶ projectiveSpaceOver n S, p ≫ (projectiveSpaceOver n S ↘ S) = f ∧
+    ∃ p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S, p ≫ (AlgebraicGeometry.projectiveSpaceOver n S ↘ S) = f ∧
       ∃ α : (Scheme.Modules.pullback
-          (p ≫ projectiveSpaceOver.toIntegralAtUniverse n S)).obj
+          (p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S)).obj
             (twistingSheafAtUniverse.{u} n) ⟶ L,
         ∀ i, α.app ⊤ (pullbackCoordSection.{u}
-          (p ≫ projectiveSpaceOver.toIntegralAtUniverse n S) i) = s i := by
+          (p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S) i) = s i := by
   obtain ⟨L', hL', j, s', hgen, hj⟩ := hs
   let := hL'
   obtain ⟨p, hp, α, -, hα⟩ :=
@@ -195,7 +195,7 @@ comparison `α' : g ^* 𝒪(1) ≅ L'` of
 `L' ⟶ L`. The result is only a map, not an isomorphism, which is all Tag 0CCP asserts. -/
 theorem exists_hom_and_hom_pullback_twistingSheafAtUniverse {X : Scheme.{u}} {L : X.Modules}
     {n : ℕ} (s : Fin (n + 1) → Γ(L, ⊤)) (hs : HasGeneratingInvertibleLift L s) :
-    ∃ (g : X ⟶ projectiveSpaceAtUniverse.{u} n)
+    ∃ (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)
       (α : (Scheme.Modules.pullback g).obj (twistingSheafAtUniverse.{u} n) ⟶ L),
       ∀ i, α.app ⊤ (pullbackCoordSection.{u} g i) = s i := by
   obtain ⟨p, -, α, hα⟩ := exists_hom_over_and_hom_pullback_aux s hs (𝟙 X)
@@ -206,12 +206,12 @@ theorem exists_hom_and_hom_pullback_twistingSheafAtUniverse {X : Scheme.{u}} {L 
 theorem exists_hom_over_and_hom_pullback_twistingSheafAtUniverse {X : Scheme.{u}}
     {L : X.Modules} {n : ℕ} (s : Fin (n + 1) → Γ(L, ⊤)) (hs : HasGeneratingInvertibleLift L s)
     {S : Scheme.{u}} (f : X ⟶ S) :
-    ∃ p : X ⟶ projectiveSpaceOver n S, p ≫ (projectiveSpaceOver n S ↘ S) = f ∧
+    ∃ p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S, p ≫ (AlgebraicGeometry.projectiveSpaceOver n S ↘ S) = f ∧
       ∃ α : (Scheme.Modules.pullback
-          (p ≫ projectiveSpaceOver.toIntegralAtUniverse n S)).obj
+          (p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S)).obj
             (twistingSheafAtUniverse.{u} n) ⟶ L,
         ∀ i, α.app ⊤ (pullbackCoordSection.{u}
-          (p ≫ projectiveSpaceOver.toIntegralAtUniverse n S) i) = s i :=
+          (p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S) i) = s i :=
   exists_hom_over_and_hom_pullback_aux s hs f
 
 section LinearSeries
@@ -222,14 +222,14 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} {f : X ⟶ Spec (.of k)} [IsPro
 /-- A family in the chosen space of sections `V` of a linear series, read as a family of global
 sections of the underlying invertible sheaf through
 `AlgebraicGeometry.cohomologyOverFieldZeroEquivSections`. -/
-def seriesSections (E : LinearSeries k f hdim d r) {ι : Type*} (v : ι → E.V) :
+def seriesSections (E : AlgebraicGeometry.LinearSeries k f hdim d r) {ι : Type*} (v : ι → E.V) :
     ι → Γ(E.L, ⊤) :=
-  fun i => cohomologyOverFieldZeroEquivSections k f E.L (v i : cohomologyOverField k f E.L 0)
+  fun i => AlgebraicGeometry.cohomologyOverFieldZeroEquivSections k f E.L (v i : AlgebraicGeometry.cohomologyOverField k f E.L 0)
 
 /-- **The chosen space of sections of a linear series of dimension `r` has a basis indexed by
 `Fin (r + 1)`.** Its rank is `r + 1`, which is positive, so the space is finite dimensional and a
 basis of that cardinality exists. -/
-theorem nonempty_basis (E : LinearSeries k f hdim d r) :
+theorem nonempty_basis (E : AlgebraicGeometry.LinearSeries k f hdim d r) :
     Nonempty (Module.Basis (Fin (r + 1)) k E.V) := by
   have : Module.Finite k E.V :=
     Module.finite_of_finrank_pos (by rw [E.finrank_eq]; omega)
@@ -244,27 +244,27 @@ The hypothesis `hb` is Tag 0CC4 for this situation; it is discharged for a nonsi
 curve by `hasGeneratingInvertibleLift_seriesSections`, and the resulting unconditional statement
 is `exists_hom_over_and_hom_pullback_twistingSheafAtUniverse_of_isRegular`. -/
 theorem exists_hom_over_and_hom_pullback_twistingSheafAtUniverse_of_basis
-    (E : LinearSeries k f hdim d r) (b : Module.Basis (Fin (r + 1)) k E.V)
+    (E : AlgebraicGeometry.LinearSeries k f hdim d r) (b : Module.Basis (Fin (r + 1)) k E.V)
     (hb : HasGeneratingInvertibleLift E.L (seriesSections E b)) :
-    ∃ p : X ⟶ projectiveSpaceOver r (Spec (.of k)),
-      p ≫ (projectiveSpaceOver r (Spec (.of k)) ↘ Spec (.of k)) = f ∧
+    ∃ p : X ⟶ AlgebraicGeometry.projectiveSpaceOver r (Spec (.of k)),
+      p ≫ (AlgebraicGeometry.projectiveSpaceOver r (Spec (.of k)) ↘ Spec (.of k)) = f ∧
       ∃ α : (Scheme.Modules.pullback
-          (p ≫ projectiveSpaceOver.toIntegralAtUniverse r (Spec (.of k)))).obj
+          (p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse r (Spec (.of k)))).obj
             (twistingSheafAtUniverse.{u} r) ⟶ E.L,
         ∀ i, α.app ⊤ (pullbackCoordSection.{u}
-          (p ≫ projectiveSpaceOver.toIntegralAtUniverse r (Spec (.of k))) i) =
+          (p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse r (Spec (.of k))) i) =
           seriesSections E b i :=
   exists_hom_over_and_hom_pullback_twistingSheafAtUniverse (seriesSections E b) hb f
 
 /-- **A basis of the chosen space of sections of a linear series underlies a nonzero global
 section.** The passage from degree-zero cohomology to global sections is a bijection sending `0`
 to `0`, so it carries the nonzero vector `b i` to a nonzero section. -/
-theorem seriesSections_ne_zero (E : LinearSeries k f hdim d r)
+theorem seriesSections_ne_zero (E : AlgebraicGeometry.LinearSeries k f hdim d r)
     (b : Module.Basis (Fin (r + 1)) k E.V) (i : Fin (r + 1)) : seriesSections E b i ≠ 0 := by
   intro h0
   refine b.ne_zero i (Submodule.coe_eq_zero.mp
-    ((cohomologyOverFieldZeroEquivSections k f E.L).injective ?_))
-  exact h0.trans (cohomologyOverFieldZeroEquivSections_zero k f E.L).symm
+    ((AlgebraicGeometry.cohomologyOverFieldZeroEquivSections k f E.L).injective ?_))
+  exact h0.trans (AlgebraicGeometry.cohomologyOverFieldZeroEquivSections_zero k f E.L).symm
 
 /-- **The hypothesis of [Stacks, Tag 0CC4] for a basis of a linear series on a nonsingular proper
 curve.** The subsheaf of `ℒ` generated by the sections underlying the basis is invertible, the
@@ -277,8 +277,8 @@ the shape this proof needs it; stalk generation is
 `Stacks.AlgebraicGeometry.Tag01PFAffineSubsheaf.generatesStalks_spanRangeSection`. The
 nonvanishing input the former needs is `seriesSections_ne_zero` together with injectivity of the
 germ map at the generic point on a torsion-free module. -/
-theorem hasGeneratingInvertibleLift_seriesSections [IsIntegral X] (hreg : IsRegular X)
-    (E : LinearSeries k f hdim d r) (b : Module.Basis (Fin (r + 1)) k E.V) :
+theorem hasGeneratingInvertibleLift_seriesSections [AlgebraicGeometry.IsIntegral X] (hreg : AlgebraicGeometry.IsRegular X)
+    (E : AlgebraicGeometry.LinearSeries k f hdim d r) (b : Module.Basis (Fin (r + 1)) k E.V) :
     HasGeneratingInvertibleLift E.L (seriesSections E b) := by
   have hnoeth : IsLocallyNoetherian X :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isLocallyNoetherian_of_isProper_over_field k f
@@ -306,15 +306,15 @@ dimension bound are carried by `AlgebraicGeometry.LinearSeries`. The basis is th
 `nonempty_basis`, and the conclusion asserts that the `α`-images of the pulled-back coordinates
 are the sections underlying it, which is the source's "are sent to a basis of `V`". -/
 @[stacks 0CCP]
-theorem exists_hom_over_and_hom_pullback_twistingSheafAtUniverse_of_isRegular [IsIntegral X]
-    (hreg : IsRegular X) (E : LinearSeries k f hdim d r) :
-    ∃ (b : Module.Basis (Fin (r + 1)) k E.V) (p : X ⟶ projectiveSpaceOver r (Spec (.of k))),
-      p ≫ (projectiveSpaceOver r (Spec (.of k)) ↘ Spec (.of k)) = f ∧
+theorem exists_hom_over_and_hom_pullback_twistingSheafAtUniverse_of_isRegular [AlgebraicGeometry.IsIntegral X]
+    (hreg : AlgebraicGeometry.IsRegular X) (E : AlgebraicGeometry.LinearSeries k f hdim d r) :
+    ∃ (b : Module.Basis (Fin (r + 1)) k E.V) (p : X ⟶ AlgebraicGeometry.projectiveSpaceOver r (Spec (.of k))),
+      p ≫ (AlgebraicGeometry.projectiveSpaceOver r (Spec (.of k)) ↘ Spec (.of k)) = f ∧
       ∃ α : (Scheme.Modules.pullback
-          (p ≫ projectiveSpaceOver.toIntegralAtUniverse r (Spec (.of k)))).obj
+          (p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse r (Spec (.of k)))).obj
             (twistingSheafAtUniverse.{u} r) ⟶ E.L,
         ∀ i, α.app ⊤ (pullbackCoordSection.{u}
-          (p ≫ projectiveSpaceOver.toIntegralAtUniverse r (Spec (.of k))) i) =
+          (p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse r (Spec (.of k))) i) =
           seriesSections E b i := by
   obtain ⟨b⟩ := nonempty_basis E
   exact ⟨b, exists_hom_over_and_hom_pullback_twistingSheafAtUniverse_of_basis E b

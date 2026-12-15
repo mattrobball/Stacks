@@ -118,13 +118,15 @@ the unit of the relation nor its being an equivalence relation.
 * [Stacks Project, Tag 03I2](https://stacks.math.columbia.edu/tag/03I2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 /-- The preimage of a subfunctor along a morphism of type-valued functors is a fibre
 product. -/
@@ -361,7 +363,7 @@ theorem sieve_generate_singleton_mem_topology_of_fppfPrecoverage {T' T : B.Schem
   have hpre : (PreZeroHypercover.singleton q).presieve₀ ∈ B.precoverage T := by
     obtain ⟨hT, hComb⟩ := hEquiv
     cases hT
-    rw [PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb]
+    rw [CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb]
     exact ⟨E'.2, rfl, hE'⟩
   simpa [PreZeroHypercover.presieve₀_singleton] using
     Precoverage.generate_mem_toGrothendieck hpre
@@ -513,7 +515,7 @@ theorem mem_preimage_iff {V : Subfunctor X} (p : yoneda.obj U ⟶ X)
       ∃ χ : yoneda.obj T ⟶ V.toFunctor, χ ≫ V.ι = yoneda.map f ≫ p := by
   have h0 : yonedaEquiv (yoneda.map f ≫ p) = p.app (op T) f := by
     rw [yonedaEquiv_comp, yonedaEquiv_yoneda_map]
-  rw [Subfunctor.preimage_obj, Set.mem_preimage, ← h0, Subfunctor.mem_obj_iff_exists]
+  rw [Subfunctor.preimage_obj, Set.mem_preimage, ← h0, CategoryTheory.Subfunctor.mem_obj_iff_exists]
 
 /-- The preimage of a representable subspace along a chart is the functor of points of the
 represented base change. -/
@@ -651,8 +653,8 @@ theorem exists_isPullback_yoneda_presentation
       (subschemePoints_eq_range B S hS i e hei)
   have hkι : Subfunctor.lift (yoneda.map i) key.ge ≫
       ((invariantSubspace B S hS φ Z).preimage φ).ι = yoneda.map i := Subfunctor.lift_ι _ _
-  have hkiso := Subfunctor.isIso_lift key.ge key.le
-  have h₁ := Subfunctor.isPullback_fromPreimage (invariantSubspace B S hS φ Z) φ
+  have hkiso := CategoryTheory.Subfunctor.isIso_lift key.ge key.le
+  have h₁ := CategoryTheory.Subfunctor.isPullback_fromPreimage (invariantSubspace B S hS φ Z) φ
   refine ⟨Subfunctor.lift (yoneda.map i) key.ge ≫
     (invariantSubspace B S hS φ Z).fromPreimage φ, ?_⟩
   refine IsPullback.of_iso_pullback
@@ -969,3 +971,4 @@ end Invariant
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -34,13 +34,14 @@ comparisons.
 * [Stacks Project, Tag 05EP](https://stacks.math.columbia.edu/tag/05EP)
 -/
 
+namespace Stacks
 section
 
 namespace FormalGlueing
 
 universe u v w
 
-open CategoryTheory FormalGlueing TensorProduct Cech
+open CategoryTheory FormalGlueing TensorProduct Cech _root_.Stacks.Root.Cech
 
 attribute [local instance] restrictScalars_isScalarTower
 
@@ -778,3 +779,4 @@ private theorem localizationBaseChange_naturality
 end FormalGlueing
 
 end
+end Stacks

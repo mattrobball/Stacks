@@ -96,7 +96,7 @@ namespace AlgebraicGeometry
 open Stacks.Discriminant Stacks.DiscreteValuationRing.Ramification
 
 /-- The algebra map induced by the stalk map of a morphism is a local homomorphism. -/
-private theorem isLocalHom_algebraMap_stalkMap {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) :
+private theorem _root_.Stacks.AlgebraicGeometry.isLocalHom_algebraMap_stalkMap {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) :
     letI := (f.stalkMap x).hom.toAlgebra
     IsLocalHom (algebraMap (Y.presheaf.stalk (f x)) (X.presheaf.stalk x)) :=
   inferInstanceAs (IsLocalHom (f.stalkMap x).hom)
@@ -106,7 +106,7 @@ section Stalk
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] (x : X)
 
 /-- The stalk map of a morphism locally of finite type is essentially of finite type. -/
-theorem essFiniteType_stalkMap :
+theorem _root_.Stacks.AlgebraicGeometry.essFiniteType_stalkMap :
     letI := (f.stalkMap x).hom.toAlgebra
     Algebra.EssFiniteType (Y.presheaf.stalk (f x)) (X.presheaf.stalk x) :=
   let := (f.stalkMap x).hom.toAlgebra
@@ -115,14 +115,14 @@ theorem essFiniteType_stalkMap :
 /-- **The stalk of the Kähler different is the Kähler different of the stalk map.** For a
 morphism `f : X ⟶ Y` locally of finite type and `x ∈ X`, the ideal of `𝒪_{X,x}` induced by the
 Kähler different of `f` is the zeroth Fitting ideal of `Ω_{𝒪_{X,x}/𝒪_{Y,f(x)}}`. -/
-theorem stalk_kaehlerDifferent_eq_fittingIdeal :
+theorem _root_.Stacks.AlgebraicGeometry.stalk_kaehlerDifferent_eq_fittingIdeal :
     letI := (f.stalkMap x).hom.toAlgebra
-    haveI := essFiniteType_stalkMap f x
-    IdealSheafData.stalk (kaehlerDifferent f) x =
-      _root_.fittingIdeal (R := X.presheaf.stalk x)
+    haveI := Stacks.AlgebraicGeometry.essFiniteType_stalkMap f x
+    Stacks.AlgebraicGeometry.IdealSheafData.stalk (kaehlerDifferent f) x =
+      Stacks.fittingIdeal (R := X.presheaf.stalk x)
         (M := Ω[X.presheaf.stalk x⁄Y.presheaf.stalk (f x)]) 0 := by
   let := (f.stalkMap x).hom.toAlgebra
-  have := essFiniteType_stalkMap f x
+  have := Stacks.AlgebraicGeometry.essFiniteType_stalkMap f x
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ :=
     Y.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (f x)) isOpen_univ
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, hUV⟩ :=
@@ -147,9 +147,9 @@ theorem stalk_kaehlerDifferent_eq_fittingIdeal :
     hU.isLocalization_stalk ⟨x, hxU⟩
   have : IsLocalization.AtPrime (Y.presheaf.stalk (f x)) (hV.primeIdealOf ⟨f x, hxV⟩).asIdeal :=
     hV.isLocalization_stalk ⟨f x, hxV⟩
-  have := moduleFinite_kaehlerDifferential_appLE f hU hV hUV
+  have := Stacks.AlgebraicGeometry.moduleFinite_kaehlerDifferential_appLE f hU hV hUV
   rw [kaehlerDifferent_eq_fittingIdeal_relativeDifferentials,
-    stalk_fittingIdeal_relativeDifferentials f 0 x ⟨U, hU⟩ hxU hV hUV]
+    Stacks.AlgebraicGeometry.stalk_fittingIdeal_relativeDifferentials f 0 x ⟨U, hU⟩ hxU hV hUV]
   exact map_fittingIdeal_kaehlerDifferential_localization
     (hV.primeIdealOf ⟨f x, hxV⟩).asIdeal.primeCompl (hU.primeIdealOf ⟨x, hxU⟩).asIdeal.primeCompl
 
@@ -162,7 +162,7 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] {x : X}
 omit [LocallyOfFiniteType f] in
 /-- The algebra structure on residue fields induced by the residue field map of a morphism is the
 one induced by its stalk map. -/
-theorem residueFieldMap_toAlgebra_eq :
+theorem _root_.Stacks.AlgebraicGeometry.residueFieldMap_toAlgebra_eq :
     letI := (f.stalkMap x).hom.toAlgebra
     haveI : IsLocalHom (algebraMap (Y.presheaf.stalk (f x)) (X.presheaf.stalk x)) :=
       inferInstanceAs (IsLocalHom (f.stalkMap x).hom)
@@ -170,7 +170,7 @@ theorem residueFieldMap_toAlgebra_eq :
       (inferInstance : Algebra (ResidueField (Y.presheaf.stalk (f x)))
         (ResidueField (X.presheaf.stalk x))) := by
   let := (f.stalkMap x).hom.toAlgebra
-  have := isLocalHom_algebraMap_stalkMap f x
+  have := Stacks.AlgebraicGeometry.isLocalHom_algebraMap_stalkMap f x
   refine Algebra.algebra_ext _ _ fun r ↦ ?_
   obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective r
   rfl
@@ -183,7 +183,7 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) (R : X
 
 /-- The map of local rings of a closed subscheme sends the structure map `k → 𝒪_{X,x}` to that of
 the closed subscheme. -/
-theorem stalkMap_subschemeι_baseToStalk (z : R.subscheme) (c : k) :
+theorem _root_.Stacks.AlgebraicGeometry.stalkMap_subschemeι_baseToStalk (z : R.subscheme) (c : k) :
     (R.subschemeι.stalkMap z).hom
         (((Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop ≫ X.presheaf.germ ⊤ (R.subschemeι z)
           (by simp)).hom c) =
@@ -196,7 +196,7 @@ theorem stalkMap_subschemeι_baseToStalk (z : R.subscheme) (c : k) :
 multiplicities.** If `R ⊆ X` is finite over `k` then
 `dim_k Γ(R, 𝒪_R) = ∑_{x ∈ R} length_{𝒪_{X,x}}(𝒪_{X,x} / 𝓘_x) · [κ(x) : k]`, where `𝓘` is the
 ideal sheaf of `R`. -/
-theorem finrank_sections_subscheme_eq_finsum [IsFinite (R.subschemeι ≫ p)] :
+theorem _root_.Stacks.AlgebraicGeometry.finrank_sections_subscheme_eq_finsum [IsFinite (R.subschemeι ≫ p)] :
     letI : Algebra k Γ(R.subscheme, ⊤) :=
       ((Scheme.ΓSpecIso (.of k)).inv ≫ (R.subschemeι ≫ p).appTop).hom.toAlgebra
     Module.finrank k Γ(R.subscheme, ⊤) =
@@ -206,11 +206,11 @@ theorem finrank_sections_subscheme_eq_finsum [IsFinite (R.subschemeι ≫ p)] :
             X.presheaf.germ ⊤ (R.subschemeι z) (by simp)).hom.toAlgebra
         (Module.length (X.presheaf.stalk (R.subschemeι z))
             (X.presheaf.stalk (R.subschemeι z) ⧸
-              IdealSheafData.stalk R (R.subschemeι z))).toNat *
+              Stacks.AlgebraicGeometry.IdealSheafData.stalk R (R.subschemeι z))).toNat *
           Module.finrank k (ResidueField (X.presheaf.stalk (R.subschemeι z))) := by
-  rw [finrank_globalSections_eq_finsum_finrank_stalk k (R.subschemeι ≫ p)]
+  rw [Stacks.AlgebraicGeometry.finrank_globalSections_eq_finsum_finrank_stalk k (R.subschemeι ≫ p)]
   refine finsum_congr fun z ↦ ?_
-  rw [finrank_stalk_eq_length_mul_finrank_residueField k (R.subschemeι ≫ p) z]
+  rw [Stacks.AlgebraicGeometry.finrank_stalk_eq_length_mul_finrank_residueField k (R.subschemeι ≫ p) z]
   set x := R.subschemeι z
   let O := X.presheaf.stalk x
   let S := R.subscheme.presheaf.stalk z
@@ -229,7 +229,7 @@ theorem finrank_sections_subscheme_eq_finsum [IsFinite (R.subschemeι ≫ p)] :
     let e : (O ⧸ RingHom.ker φ) ≃ₐ[O] S :=
       Ideal.quotientKerAlgEquivOfSurjective (f := Algebra.ofId O S) hφ
     rw [← e.toLinearEquiv.length_eq,
-      (Submodule.quotEquivOfEq _ _ (IdealSheafData.ker_stalkMap_subschemeι R z)).length_eq]
+      (Submodule.quotEquivOfEq _ _ (Stacks.AlgebraicGeometry.IdealSheafData.ker_stalkMap_subschemeι R z)).length_eq]
   · -- the residue fields
     let ψ : ResidueField O →+* ResidueField S := ResidueField.map φ
     have hψ : Function.Bijective ψ := by
@@ -245,7 +245,7 @@ theorem finrank_sections_subscheme_eq_finsum [IsFinite (R.subschemeι ≫ p)] :
           congr 1
           change ψ (IsLocalRing.residue O (algebraMap k O c)) =
             IsLocalRing.residue S (algebraMap k S c)
-          exact congrArg (IsLocalRing.residue S) (stalkMap_subschemeι_baseToStalk p R z c)
+          exact congrArg (IsLocalRing.residue S) (Stacks.AlgebraicGeometry.stalkMap_subschemeι_baseToStalk p R z c)
         invFun := Function.surjInv hψ.2
         left_inv := Function.leftInverse_surjInv hψ
         right_inv := Function.rightInverse_surjInv hψ.2 }
@@ -256,13 +256,13 @@ end Subscheme
 section Curves
 
 variable {k : Type u} [Field k] {X Y : Scheme.{u}} (pX : X ⟶ Spec (.of k))
-  (pY : Y ⟶ Spec (.of k)) [IsCurve k pX] [IsCurve k pY] [Smooth pX] [Smooth pY]
+  (pY : Y ⟶ Spec (.of k)) [Stacks.AlgebraicGeometry.IsCurve k pX] [Stacks.AlgebraicGeometry.IsCurve k pY] [Smooth pX] [Smooth pY]
   (f : X ⟶ Y) (hf : f ≫ pY = pX) [IsDominant f] {x : X}
 
-omit [IsCurve k pY] [IsDominant f] in
+omit [Stacks.AlgebraicGeometry.IsCurve k pY] [IsDominant f] in
 include hf in
 /-- A morphism of curves over `k` sends closed points to closed points. -/
-theorem isClosed_map_of_isClosed (hx : IsClosed ({x} : Set X)) :
+theorem _root_.Stacks.AlgebraicGeometry.isClosed_map_of_isClosed (hx : IsClosed ({x} : Set X)) :
     IsClosed ({f x} : Set Y) := by
   subst hf
   have := locallyOfFiniteType_of_comp f pY
@@ -273,7 +273,7 @@ include hf in
 /-- **The local rings at a closed point of a dominant morphism of smooth curves.** Both are
 discrete valuation rings, the stalk map is injective, and the residue field extension is
 finite. -/
-theorem localRings_of_isClosed (hx : IsClosed ({x} : Set X)) :
+theorem _root_.Stacks.AlgebraicGeometry.localRings_of_isClosed (hx : IsClosed ({x} : Set X)) :
     letI := (f.stalkMap x).hom.toAlgebra
     haveI : IsLocalHom (algebraMap (Y.presheaf.stalk (f x)) (X.presheaf.stalk x)) :=
       inferInstanceAs (IsLocalHom (f.stalkMap x).hom)
@@ -283,15 +283,15 @@ theorem localRings_of_isClosed (hx : IsClosed ({x} : Set X)) :
       Module.Finite (ResidueField (Y.presheaf.stalk (f x)))
         (ResidueField (X.presheaf.stalk x)) := by
   let := (f.stalkMap x).hom.toAlgebra
-  have := isLocalHom_algebraMap_stalkMap f x
-  have := locallyOfFiniteType_of_isCurve_comp k pX pY f hf
+  have := Stacks.AlgebraicGeometry.isLocalHom_algebraMap_stalkMap f x
+  have := Stacks.AlgebraicGeometry.locallyOfFiniteType_of_isCurve_comp k pX pY f hf
   have hinj : ∀ z : X, Function.Injective (f.stalkMap z) :=
-    ((tfae_isDominant_of_isIntegral f).out 1 6).mp ‹IsDominant f›
-  refine ⟨IsCurve.isDiscreteValuationRing_stalk_of_isClosed k pX hx,
-    IsCurve.isDiscreteValuationRing_stalk_of_isClosed k pY (isClosed_map_of_isClosed pX pY f hf hx),
+    ((Stacks.AlgebraicGeometry.tfae_isDominant_of_isIntegral f).out 1 6).mp ‹IsDominant f›
+  refine ⟨Stacks.AlgebraicGeometry.IsCurve.isDiscreteValuationRing_stalk_of_isClosed k pX hx,
+    Stacks.AlgebraicGeometry.IsCurve.isDiscreteValuationRing_stalk_of_isClosed k pY (Stacks.AlgebraicGeometry.isClosed_map_of_isClosed pX pY f hf hx),
     (faithfulSMul_iff_algebraMap_injective _ _).mpr (hinj x), ?_⟩
-  have h := finite_residueField_of_isClosed f hx
-  rwa [residueFieldMap_toAlgebra_eq] at h
+  have h := Stacks.AlgebraicGeometry.finite_residueField_of_isClosed f hx
+  rwa [Stacks.AlgebraicGeometry.residueFieldMap_toAlgebra_eq] at h
 
 /-- **Stacks Project, Tag 0C1F, part (1).** Let `f : X → Y` be a dominant morphism of smooth
 curves over a field and `x ∈ X` a closed point. The multiplicity `d_x = length_{𝒪_{X,x}} 𝒪_{R,x}`
@@ -299,20 +299,20 @@ of `x` in the closed subscheme `R` cut out by the different of `f` is the length
 `Ω_{X/Y,x}` of the sheaf of relative differentials. -/
 @[stacks 0C1F "(1): `d_x = length_{𝒪_{X,x}}(Ω_{X/Y,x})`, for a dominant morphism of smooth curves;
 the different is the Kähler different, which is the different of Tag 0BW4 by Tag 0BWG"]
-theorem multiplicity_kaehlerDifferent_eq_length_stalk (hx : IsClosed ({x} : Set X)) :
-    letI := locallyOfFiniteType_of_isCurve_comp k pX pY f hf
+theorem _root_.Stacks.AlgebraicGeometry.multiplicity_kaehlerDifferent_eq_length_stalk (hx : IsClosed ({x} : Set X)) :
+    letI := Stacks.AlgebraicGeometry.locallyOfFiniteType_of_isCurve_comp k pX pY f hf
     letI : DecidableEq (OrderDual (TopologicalSpace.OpenNhds x)) := Classical.decEq _
     Module.length (X.presheaf.stalk x)
-        (X.presheaf.stalk x ⧸ IdealSheafData.stalk (kaehlerDifferent f) x) =
+        (X.presheaf.stalk x ⧸ Stacks.AlgebraicGeometry.IdealSheafData.stalk (kaehlerDifferent f) x) =
       Module.length (ToType (X.sheaf.presheaf.stalk x))
         (ToType (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u})
-          (Scheme.Hom.relativeDifferentials f).val.presheaf x)) := by
-  let := locallyOfFiniteType_of_isCurve_comp k pX pY f hf
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.presheaf x)) := by
+  let := Stacks.AlgebraicGeometry.locallyOfFiniteType_of_isCurve_comp k pX pY f hf
   let : DecidableEq (OrderDual (TopologicalSpace.OpenNhds x)) := Classical.decEq _
   let := (f.stalkMap x).hom.toAlgebra
-  have := essFiniteType_stalkMap f x
-  obtain ⟨hB, -, -, -⟩ := localRings_of_isClosed pX pY f hf hx
-  rw [stalk_kaehlerDifferent_eq_fittingIdeal, length_quotient_fittingIdeal_zero_eq_length]
+  have := Stacks.AlgebraicGeometry.essFiniteType_stalkMap f x
+  obtain ⟨hB, -, -, -⟩ := Stacks.AlgebraicGeometry.localRings_of_isClosed pX pY f hf hx
+  rw [Stacks.AlgebraicGeometry.stalk_kaehlerDifferent_eq_fittingIdeal, length_quotient_fittingIdeal_zero_eq_length]
   exact (Stacks.RelativeDifferentialStalkMap.relativeDifferentialsStalkKaehlerEquiv
     f x).length_eq.symm
 
@@ -322,18 +322,18 @@ the closed subscheme cut out by the different of `f` is at least `e_x - 1`, wher
 ramification index of `𝒪_{X,x}` over `𝒪_{Y,y}`. -/
 @[stacks 0C1F "(2): `d_x ≥ e_x - 1`, for a dominant morphism of smooth curves; the different is the
 Kähler different, which is the different of Tag 0BW4 by Tag 0BWG"]
-theorem ramificationIdx_sub_one_le_multiplicity_kaehlerDifferent (hx : IsClosed ({x} : Set X)) :
-    letI := locallyOfFiniteType_of_isCurve_comp k pX pY f hf
+theorem _root_.Stacks.AlgebraicGeometry.ramificationIdx_sub_one_le_multiplicity_kaehlerDifferent (hx : IsClosed ({x} : Set X)) :
+    letI := Stacks.AlgebraicGeometry.locallyOfFiniteType_of_isCurve_comp k pX pY f hf
     letI := (f.stalkMap x).hom.toAlgebra
     ((ramificationIdx (Y.presheaf.stalk (f x)) (X.presheaf.stalk x) - 1 : ℕ) : ℕ∞) ≤
       Module.length (X.presheaf.stalk x)
-        (X.presheaf.stalk x ⧸ IdealSheafData.stalk (kaehlerDifferent f) x) := by
-  let := locallyOfFiniteType_of_isCurve_comp k pX pY f hf
+        (X.presheaf.stalk x ⧸ Stacks.AlgebraicGeometry.IdealSheafData.stalk (kaehlerDifferent f) x) := by
+  let := Stacks.AlgebraicGeometry.locallyOfFiniteType_of_isCurve_comp k pX pY f hf
   let := (f.stalkMap x).hom.toAlgebra
-  have := isLocalHom_algebraMap_stalkMap f x
-  have := essFiniteType_stalkMap f x
-  obtain ⟨_, _, _, _⟩ := localRings_of_isClosed pX pY f hf hx
-  rw [stalk_kaehlerDifferent_eq_fittingIdeal]
+  have := Stacks.AlgebraicGeometry.isLocalHom_algebraMap_stalkMap f x
+  have := Stacks.AlgebraicGeometry.essFiniteType_stalkMap f x
+  obtain ⟨_, _, _, _⟩ := Stacks.AlgebraicGeometry.localRings_of_isClosed pX pY f hf hx
+  rw [Stacks.AlgebraicGeometry.stalk_kaehlerDifferent_eq_fittingIdeal]
   exact ramificationIdx_sub_one_le_length_quotient_fittingIdeal
 
 /-- **Stacks Project, Tag 0C1F, part (3).** Let `f : X → Y` be a dominant morphism of smooth
@@ -344,23 +344,23 @@ characteristic of `κ(y)` does not divide `e_x`. -/
 @[stacks 0C1F "(3): `d_x = e_x - 1` if and only if `𝒪_{X,x}` is tamely ramified over `𝒪_{Y,y}`,
 for a dominant morphism of smooth curves; the different is the Kähler different, which is the
 different of Tag 0BW4 by Tag 0BWG"]
-theorem multiplicity_kaehlerDifferent_eq_iff (hx : IsClosed ({x} : Set X)) :
-    letI := locallyOfFiniteType_of_isCurve_comp k pX pY f hf
+theorem _root_.Stacks.AlgebraicGeometry.multiplicity_kaehlerDifferent_eq_iff (hx : IsClosed ({x} : Set X)) :
+    letI := Stacks.AlgebraicGeometry.locallyOfFiniteType_of_isCurve_comp k pX pY f hf
     letI := (f.stalkMap x).hom.toAlgebra
     Module.length (X.presheaf.stalk x)
-        (X.presheaf.stalk x ⧸ IdealSheafData.stalk (kaehlerDifferent f) x) =
+        (X.presheaf.stalk x ⧸ Stacks.AlgebraicGeometry.IdealSheafData.stalk (kaehlerDifferent f) x) =
         ((ramificationIdx (Y.presheaf.stalk (f x)) (X.presheaf.stalk x) - 1 : ℕ) : ℕ∞) ↔
       (letI := (f.residueFieldMap x).hom.toAlgebra;
         Algebra.IsSeparable (Y.residueField (f x)) (X.residueField x)) ∧
         ¬ ringChar (Y.residueField (f x)) ∣
           ramificationIdx (Y.presheaf.stalk (f x)) (X.presheaf.stalk x) := by
-  let := locallyOfFiniteType_of_isCurve_comp k pX pY f hf
+  let := Stacks.AlgebraicGeometry.locallyOfFiniteType_of_isCurve_comp k pX pY f hf
   let := (f.stalkMap x).hom.toAlgebra
-  have := isLocalHom_algebraMap_stalkMap f x
-  have := essFiniteType_stalkMap f x
-  obtain ⟨_, _, _, _⟩ := localRings_of_isClosed pX pY f hf hx
-  rw [stalk_kaehlerDifferent_eq_fittingIdeal, length_quotient_fittingIdeal_eq_iff,
-    residueFieldMap_toAlgebra_eq]
+  have := Stacks.AlgebraicGeometry.isLocalHom_algebraMap_stalkMap f x
+  have := Stacks.AlgebraicGeometry.essFiniteType_stalkMap f x
+  obtain ⟨_, _, _, _⟩ := Stacks.AlgebraicGeometry.localRings_of_isClosed pX pY f hf hx
+  rw [Stacks.AlgebraicGeometry.stalk_kaehlerDifferent_eq_fittingIdeal, length_quotient_fittingIdeal_eq_iff,
+    Stacks.AlgebraicGeometry.residueFieldMap_toAlgebra_eq]
   rfl
 
 end Curves

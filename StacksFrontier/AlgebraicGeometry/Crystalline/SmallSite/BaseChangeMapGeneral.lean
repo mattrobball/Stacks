@@ -47,6 +47,7 @@ The pullback `F = f_cris^*F'` is `...SmallSite.crisModuleInverseImage`, the modu
 * [Stacks Project, Tag 0GMT](https://stacks.math.columbia.edu/tag/0GMT)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -59,7 +60,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u wS wB wA
 
@@ -85,14 +86,14 @@ def crisDerivedBaseChangeGlobalSectionsMap (f : S.S ⟶ S'.S) (g : S.X ⟶ S'.X)
     (h : S.toClosedFiber ≫ DividedPowerScheme.closedFiberMap f = g ≫ S'.toClosedFiber)
     (F' : ModuleSheaf S') :
     (derivedModuleGlobalSections S').obj F' ⟶
-      (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f)).mapDerivedCategoryPlus.obj
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f))).obj
         ((derivedModuleGlobalSections S).obj ((crisModuleInverseImage f g h).obj F')) :=
   (derivedModuleGlobalSections S').map
       ((moduleLowerShriekUnitIso S').hom.app F' ≫
         (crisRestrictModulesIsoModuleRestrictι S').hom.app ((moduleLowerShriek S').obj F')) ≫
     (derivedRestrictModuleGlobalSectionsObjIso S' ((moduleLowerShriek S').obj F')).inv ≫
       derivedChangeBaseBigGlobalSectionsMap f g h ((moduleLowerShriek S').obj F') ≫
-        (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f)).mapDerivedCategoryPlus.map
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f))).map
           ((derivedRestrictModuleGlobalSectionsObjIso S
               ((changeBaseBigModulePullback S S' f g h).obj
                 ((moduleLowerShriek S').obj F'))).hom ≫
@@ -134,3 +135,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

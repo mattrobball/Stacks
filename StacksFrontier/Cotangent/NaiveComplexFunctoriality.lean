@@ -29,57 +29,59 @@ map `NL(P → S) ⟶ NL(P' → S)` of the two-term complexes `Algebra.Extension.
 * [Stacks Project, Tag 08R9](https://stacks.math.columbia.edu/tag/08R9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace Algebra.Extension
+open scoped _root_.Algebra _root_.Algebra.Extension
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
 
 /-- The conormal module of an extension is functorial, read on an element. -/
-theorem Cotangent.map_id_apply (P : Extension.{v} R S) (x : P.Cotangent) :
-    Cotangent.map (Hom.id P) x = x := by
-  obtain ⟨y, rfl⟩ := Cotangent.mk_surjective x
-  simp only [Cotangent.map_mk]
+theorem Cotangent.map_id_apply (P : Algebra.Extension.{v} R S) (x : P.Cotangent) :
+    Algebra.Extension.Cotangent.map (Algebra.Extension.Hom.id P) x = x := by
+  obtain ⟨y, rfl⟩ := Algebra.Extension.Cotangent.mk_surjective x
+  simp only [Algebra.Extension.Cotangent.map_mk]
   rfl
 
 /-- The conormal module of an extension is functorial, read on an element. -/
-theorem Cotangent.map_comp_apply {P P' P'' : Extension.{v} R S} (f : P.Hom P')
+theorem Cotangent.map_comp_apply {P P' P'' : Algebra.Extension.{v} R S} (f : P.Hom P')
     (g : P'.Hom P'') (x : P.Cotangent) :
-    Cotangent.map (g.comp f) x = Cotangent.map g (Cotangent.map f x) := by
-  obtain ⟨y, rfl⟩ := Cotangent.mk_surjective x
-  simp only [Cotangent.map_mk]
+    Algebra.Extension.Cotangent.map (g.comp f) x = Algebra.Extension.Cotangent.map g (Algebra.Extension.Cotangent.map f x) := by
+  obtain ⟨y, rfl⟩ := Algebra.Extension.Cotangent.mk_surjective x
+  simp only [Algebra.Extension.Cotangent.map_mk]
   rfl
 
 /-- The cotangent space of an extension is functorial, read on an element. -/
-theorem cotangentSpace_map_id_apply (P : Extension.{v} R S) (x : P.CotangentSpace) :
-    CotangentSpace.map (Hom.id P) x = x := by
-  simp only [CotangentSpace.map_id, LinearMap.id_coe, id_eq]
+theorem cotangentSpace_map_id_apply (P : Algebra.Extension.{v} R S) (x : P.CotangentSpace) :
+    Algebra.Extension.CotangentSpace.map (Algebra.Extension.Hom.id P) x = x := by
+  simp only [Algebra.Extension.CotangentSpace.map_id, LinearMap.id_coe, id_eq]
 
 /-- The cotangent space of an extension is functorial, read on an element. -/
-theorem cotangentSpace_map_comp_apply {P P' P'' : Extension.{v} R S} (f : P.Hom P')
+theorem cotangentSpace_map_comp_apply {P P' P'' : Algebra.Extension.{v} R S} (f : P.Hom P')
     (g : P'.Hom P'') (x : P.CotangentSpace) :
-    CotangentSpace.map (g.comp f) x = CotangentSpace.map g (CotangentSpace.map f x) := by
-  have h := LinearMap.congr_fun (CotangentSpace.map_comp f g) x
+    Algebra.Extension.CotangentSpace.map (g.comp f) x = Algebra.Extension.CotangentSpace.map g (Algebra.Extension.CotangentSpace.map f x) := by
+  have h := LinearMap.congr_fun (Algebra.Extension.CotangentSpace.map_comp f g) x
   simpa using h
 
 section
 
-variable {P P' : Extension.{v} R S} (θ : P.Hom P')
+variable {P P' : Algebra.Extension.{v} R S} (θ : P.Hom P')
 
 /-- The degree `-1` component of the induced map of naive cotangent complexes: the map
 `J/J² → J'/J'²` of conormal modules. -/
 def naiveComplexMapNegOne : (naiveComplex P).X (-1) ⟶ (naiveComplex P').X (-1) :=
-  (naiveComplexXNegOneIso P).hom ≫ ModuleCat.ofHom (Cotangent.map θ) ≫
+  (naiveComplexXNegOneIso P).hom ≫ ModuleCat.ofHom (Algebra.Extension.Cotangent.map θ) ≫
     (naiveComplexXNegOneIso P').inv
 
 /-- The degree `0` component of the induced map of naive cotangent complexes: the map
 `Ω[P⁄R] ⊗[P] S → Ω[P'⁄R] ⊗[P'] S` of cotangent spaces. -/
 def naiveComplexMapZero : (naiveComplex P).X 0 ⟶ (naiveComplex P').X 0 :=
-  (naiveComplexXZeroIso P).hom ≫ ModuleCat.ofHom (CotangentSpace.map θ) ≫
+  (naiveComplexXZeroIso P).hom ≫ ModuleCat.ofHom (Algebra.Extension.CotangentSpace.map θ) ≫
     (naiveComplexXZeroIso P').inv
 
 /-- The component of the induced map in an arbitrary cohomological degree. -/
@@ -120,7 +122,7 @@ def naiveComplexMap : naiveComplex P ⟶ naiveComplex P' where
       simp only [Category.assoc, Iso.inv_hom_id_assoc]
       refine ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
       simp only [ModuleCat.hom_comp, LinearMap.comp_apply, ModuleCat.hom_ofHom]
-      rw [CotangentSpace.map_cotangentComplex]
+      rw [Algebra.Extension.CotangentSpace.map_cotangentComplex]
     · by_cases h2 : i = 0
       · have hj : j = 1 := by omega
         subst hj; subst h2
@@ -151,7 +153,7 @@ end
 
 /-- Morphisms of naive cotangent complexes are determined by their components in degrees `-1`
 and `0`. -/
-private theorem naiveComplex_hom_ext {P P' : Extension.{v} R S}
+private theorem naiveComplex_hom_ext {P P' : Algebra.Extension.{v} R S}
     {f g : naiveComplex P ⟶ naiveComplex P'}
     (h1 : f.f (-1) = g.f (-1)) (h0 : f.f 0 = g.f 0) : f = g := by
   refine HomologicalComplex.hom_ext _ _ fun i => ?_
@@ -164,16 +166,16 @@ private theorem naiveComplex_hom_ext {P P' : Extension.{v} R S}
     · exact (isZero_naiveComplex_X P i h1' h2).eq_of_src _ _
 
 /-- The identity morphism of extensions induces the identity of naive cotangent complexes. -/
-theorem naiveComplexMap_id (P : Extension.{v} R S) :
-    naiveComplexMap (Hom.id P) = 𝟙 (naiveComplex P) := by
+theorem naiveComplexMap_id (P : Algebra.Extension.{v} R S) :
+    naiveComplexMap (Algebra.Extension.Hom.id P) = 𝟙 (naiveComplex P) := by
   refine naiveComplex_hom_ext ?_ ?_
   · rw [naiveComplexMap_f_negOne, naiveComplexMapNegOne, HomologicalComplex.id_f]
-    simp only [Cotangent.map_id, ModuleCat.ofHom_id, Category.id_comp, Iso.hom_inv_id]
+    simp only [Algebra.Extension.Cotangent.map_id, ModuleCat.ofHom_id, Category.id_comp, Iso.hom_inv_id]
   · rw [naiveComplexMap_f_zero, naiveComplexMapZero, HomologicalComplex.id_f]
-    simp only [CotangentSpace.map_id, ModuleCat.ofHom_id, Category.id_comp, Iso.hom_inv_id]
+    simp only [Algebra.Extension.CotangentSpace.map_id, ModuleCat.ofHom_id, Category.id_comp, Iso.hom_inv_id]
 
 /-- The induced maps of naive cotangent complexes compose. -/
-theorem naiveComplexMap_comp {P P' P'' : Extension.{v} R S} (θ : P.Hom P') (θ' : P'.Hom P'') :
+theorem naiveComplexMap_comp {P P' P'' : Algebra.Extension.{v} R S} (θ : P.Hom P') (θ' : P'.Hom P'') :
     naiveComplexMap (θ'.comp θ) = naiveComplexMap θ ≫ naiveComplexMap θ' := by
   refine naiveComplex_hom_ext ?_ ?_
   · rw [HomologicalComplex.comp_f, naiveComplexMap_f_negOne, naiveComplexMap_f_negOne,
@@ -192,8 +194,8 @@ theorem naiveComplexMap_comp {P P' P'' : Extension.{v} R S} (θ : P.Hom P') (θ'
 
 /-- A morphism of extensions with a two-sided inverse induces an isomorphism of the naive
 cotangent complexes. -/
-theorem isIso_naiveComplexMap {P P' : Extension.{v} R S} (θ : P.Hom P') (θ' : P'.Hom P)
-    (h : θ'.comp θ = Hom.id P) (h' : θ.comp θ' = Hom.id P') :
+theorem isIso_naiveComplexMap {P P' : Algebra.Extension.{v} R S} (θ : P.Hom P') (θ' : P'.Hom P)
+    (h : θ'.comp θ = Algebra.Extension.Hom.id P) (h' : θ.comp θ' = Algebra.Extension.Hom.id P') :
     IsIso (naiveComplexMap θ) := by
   refine ⟨naiveComplexMap θ', ?_, ?_⟩
   · rw [← naiveComplexMap_comp, h, naiveComplexMap_id]
@@ -202,3 +204,4 @@ theorem isIso_naiveComplexMap {P P' : Extension.{v} R S} (θ : P.Hom P') (θ' : 
 end Algebra.Extension
 
 end
+end Stacks

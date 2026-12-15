@@ -15,11 +15,13 @@ extension `R ⊕ M` together with its base change along a ring map.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open scoped ChangeOfRings TensorProduct
 
@@ -64,55 +66,55 @@ private theorem ringHom_descends_of_sectionEqualizer
   · ext x
     exact huniq x (ψ' x) fun i => DFunLike.congr_fun (hψ' i) x
 
-private noncomputable def affineHomEquiv (X Y : AffineScheme.{u}) :
+private noncomputable def affineHomEquiv (X Y : AlgebraicGeometry.AffineScheme.{u}) :
     (X ⟶ Y) ≃ (Γ(Y.obj, ⊤) →+* Γ(X.obj, ⊤)) where
   toFun f := f.hom.appTop.hom
-  invFun φ := AffineScheme.ofHom
-    (X.obj.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom φ) ≫ Y.obj.isoSpec.inv)
+  invFun φ := AlgebraicGeometry.AffineScheme.ofHom
+    (X.obj.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ Y.obj.isoSpec.inv)
   left_inv f := by
     apply InducedCategory.Hom.ext
     apply AlgebraicGeometry.ext_of_isAffine
-    let : IsAffine X.obj := inferInstance
-    let : IsAffine Y.obj := inferInstance
+    let : AlgebraicGeometry.IsAffine X.obj := inferInstance
+    let : AlgebraicGeometry.IsAffine Y.obj := inferInstance
     have hscheme : X.obj.isoSpec.hom ≫
-        Spec.map (CommRingCat.ofHom f.hom.appTop.hom) ≫ Y.obj.isoSpec.inv = f.hom := by
-      have hn := Scheme.isoSpec_hom_naturality f.hom
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom f.hom.appTop.hom) ≫ Y.obj.isoSpec.inv = f.hom := by
+      have hn := AlgebraicGeometry.Scheme.isoSpec_hom_naturality f.hom
       have h1 : X.obj.isoSpec.hom ≫
-          Spec.map (CommRingCat.ofHom f.hom.appTop.hom) = f.hom ≫ Y.obj.isoSpec.hom := by
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom f.hom.appTop.hom) = f.hom ≫ Y.obj.isoSpec.hom := by
         simpa only [CommRingCat.ofHom_hom] using hn
       change (X.obj.isoSpec.hom ≫
-        Spec.map (CommRingCat.ofHom f.hom.appTop.hom)) ≫ Y.obj.isoSpec.inv = f.hom
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom f.hom.appTop.hom)) ≫ Y.obj.isoSpec.inv = f.hom
       calc
         _ = (f.hom ≫ Y.obj.isoSpec.hom) ≫ Y.obj.isoSpec.inv :=
           congrArg (fun q => q ≫ Y.obj.isoSpec.inv) h1
         _ = f.hom := by simp
-    exact congrArg Scheme.Hom.appTop hscheme
+    exact congrArg AlgebraicGeometry.Scheme.Hom.appTop hscheme
   right_inv φ := by
-    let : IsAffine X.obj := inferInstance
-    let : IsAffine Y.obj := inferInstance
-    have hY : Y.obj.isoSpec.inv.appTop = (Scheme.ΓSpecIso Γ(Y.obj, ⊤)).inv := by
-      apply (cancel_mono (Scheme.ΓSpecIso Γ(Y.obj, ⊤)).hom).1
-      have h := congrArg Scheme.Hom.appTop (Scheme.toSpecΓ_isoSpec_inv Y.obj)
-      rw [Scheme.Hom.comp_appTop, Scheme.toSpecΓ_appTop] at h
-      change Y.obj.isoSpec.inv.appTop ≫ (Scheme.ΓSpecIso Γ(Y.obj, ⊤)).hom = 𝟙 _ at h
+    let : AlgebraicGeometry.IsAffine X.obj := inferInstance
+    let : AlgebraicGeometry.IsAffine Y.obj := inferInstance
+    have hY : Y.obj.isoSpec.inv.appTop = (AlgebraicGeometry.Scheme.ΓSpecIso Γ(Y.obj, ⊤)).inv := by
+      apply (cancel_mono (AlgebraicGeometry.Scheme.ΓSpecIso Γ(Y.obj, ⊤)).hom).1
+      have h := congrArg AlgebraicGeometry.Scheme.Hom.appTop (AlgebraicGeometry.Scheme.toSpecΓ_isoSpec_inv Y.obj)
+      rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.toSpecΓ_appTop] at h
+      change Y.obj.isoSpec.inv.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso Γ(Y.obj, ⊤)).hom = 𝟙 _ at h
       calc
-        Y.obj.isoSpec.inv.appTop ≫ (Scheme.ΓSpecIso Γ(Y.obj, ⊤)).hom = 𝟙 _ := h
-        _ = (Scheme.ΓSpecIso Γ(Y.obj, ⊤)).inv ≫
-            (Scheme.ΓSpecIso Γ(Y.obj, ⊤)).hom := by simp
-    have hX : X.obj.isoSpec.hom.appTop = (Scheme.ΓSpecIso Γ(X.obj, ⊤)).hom := by
-      simp [Scheme.isoSpec, Scheme.toSpecΓ_appTop]
+        Y.obj.isoSpec.inv.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso Γ(Y.obj, ⊤)).hom = 𝟙 _ := h
+        _ = (AlgebraicGeometry.Scheme.ΓSpecIso Γ(Y.obj, ⊤)).inv ≫
+            (AlgebraicGeometry.Scheme.ΓSpecIso Γ(Y.obj, ⊤)).hom := by simp
+    have hX : X.obj.isoSpec.hom.appTop = (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X.obj, ⊤)).hom := by
+      simp [AlgebraicGeometry.Scheme.isoSpec, AlgebraicGeometry.Scheme.toSpecΓ_appTop]
     have hmap : Y.obj.isoSpec.inv.appTop ≫
-        (Spec.map (CommRingCat.ofHom φ)).appTop ≫ X.obj.isoSpec.hom.appTop =
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).appTop ≫ X.obj.isoSpec.hom.appTop =
         CommRingCat.ofHom φ := by
       rw [hY, hX]
       calc
-        (Scheme.ΓSpecIso Γ(Y.obj, ⊤)).inv ≫
-            (Spec.map (CommRingCat.ofHom φ)).appTop ≫
-            (Scheme.ΓSpecIso Γ(X.obj, ⊤)).hom =
-          CommRingCat.ofHom φ ≫ (Scheme.ΓSpecIso Γ(X.obj, ⊤)).inv ≫
-            (Scheme.ΓSpecIso Γ(X.obj, ⊤)).hom := by
-              have hn := Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom φ)
-              exact (congrArg (fun z => z ≫ (Scheme.ΓSpecIso Γ(X.obj, ⊤)).hom) hn).symm
+        (AlgebraicGeometry.Scheme.ΓSpecIso Γ(Y.obj, ⊤)).inv ≫
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).appTop ≫
+            (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X.obj, ⊤)).hom =
+          CommRingCat.ofHom φ ≫ (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X.obj, ⊤)).inv ≫
+            (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X.obj, ⊤)).hom := by
+              have hn := AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom φ)
+              exact (congrArg (fun z => z ≫ (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X.obj, ⊤)).hom) hn).symm
         _ = CommRingCat.ofHom φ := by simp
     ext x
     exact congrArg (fun q : CommRingCat.Hom (Γ(Y.obj, ⊤)) (Γ(X.obj, ⊤)) => q.hom x) hmap
@@ -121,49 +123,49 @@ private noncomputable def affineHomEquiv (X Y : AffineScheme.{u}) :
 -- The elementwise ring-hom construction above is the only algebra needed: the
 -- affine-scheme/ring equivalence turns the resulting ring map back into a map
 -- of affine schemes.
-private theorem affineHomEquiv_comp {X Y Z : AffineScheme.{u}} (f : X ⟶ Y)
+private theorem affineHomEquiv_comp {X Y Z : AlgebraicGeometry.AffineScheme.{u}} (f : X ⟶ Y)
     (g : Y ⟶ Z) :
     affineHomEquiv X Z (f ≫ g) =
       (affineHomEquiv X Y f).comp (affineHomEquiv Y Z g) := by
   ext x
-  change (CommRingCat.Hom.hom (Scheme.Hom.appTop (f.hom ≫ g.hom))) x = _
-  rw [Scheme.Hom.comp_appTop, CommRingCat.hom_comp]
+  change (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.appTop (f.hom ≫ g.hom))) x = _
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp]
   rfl
 
 private theorem affineMorphism_descends_of_ringSectionEqualizer
-    {I : Type w} (X : AffineScheme.{u}) (U : I → AffineScheme.{u})
+    {I : Type w} (X : AlgebraicGeometry.AffineScheme.{u}) (U : I → AlgebraicGeometry.AffineScheme.{u})
     (f : ∀ i, U i ⟶ X)
     (heq : ∀ x : ∀ i, Γ((U i).obj, ⊤),
       (∀ i j,
         ((pairwiseFst X U f i j).left).appTop.hom (x i) =
         ((pairwiseSnd X U f i j).left).appTop.hom (x j)) →
-      ∃! a : Γ(X.obj, ⊤), ∀ i, (AffineScheme.forgetToScheme.map (f i)).appTop.hom a = x i)
-    (T : AffineScheme.{u}) (g : ∀ i, U i ⟶ T)
+      ∃! a : Γ(X.obj, ⊤), ∀ i, (AlgebraicGeometry.AffineScheme.forgetToScheme.map (f i)).appTop.hom a = x i)
+    (T : AlgebraicGeometry.AffineScheme.{u}) (g : ∀ i, U i ⟶ T)
     (hg : ∀ i j,
-      (pairwiseFst X U f i j).left ≫ AffineScheme.forgetToScheme.map (g i) =
-      (pairwiseSnd X U f i j).left ≫ AffineScheme.forgetToScheme.map (g j)) :
+      (pairwiseFst X U f i j).left ≫ AlgebraicGeometry.AffineScheme.forgetToScheme.map (g i) =
+      (pairwiseSnd X U f i j).left ≫ AlgebraicGeometry.AffineScheme.forgetToScheme.map (g j)) :
     ∃! h : X ⟶ T, ∀ i, f i ≫ h = g i := by
   let ρ : ∀ i, Γ(X.obj, ⊤) →+* Γ((U i).obj, ⊤) :=
-    fun i => (AffineScheme.forgetToScheme.map (f i)).appTop.hom
+    fun i => (AlgebraicGeometry.AffineScheme.forgetToScheme.map (f i)).appTop.hom
   let α : ∀ i j, Γ((U i).obj, ⊤) →+* Γ((pairwiseOver X U f i j).left, ⊤) :=
     fun i j => ((pairwiseFst X U f i j).left).appTop.hom
   let β : ∀ i j, Γ((U j).obj, ⊤) →+* Γ((pairwiseOver X U f i j).left, ⊤) :=
     fun i j => ((pairwiseSnd X U f i j).left).appTop.hom
   have hα : ∀ i j,
-      α i j = (pullback.fst (AffineScheme.forgetToScheme.map (f i))
-          (AffineScheme.forgetToScheme.map (f j))).appTop.hom := by
+      α i j = (pullback.fst (AlgebraicGeometry.AffineScheme.forgetToScheme.map (f i))
+          (AlgebraicGeometry.AffineScheme.forgetToScheme.map (f j))).appTop.hom := by
     intro i j
     rfl
   have hβ : ∀ i j,
-      β i j = (pullback.snd (AffineScheme.forgetToScheme.map (f i))
-          (AffineScheme.forgetToScheme.map (f j))).appTop.hom := by
+      β i j = (pullback.snd (AlgebraicGeometry.AffineScheme.forgetToScheme.map (f i))
+          (AlgebraicGeometry.AffineScheme.forgetToScheme.map (f j))).appTop.hom := by
     intro i j
     rfl
   let φ : ∀ i, Γ(T.obj, ⊤) →+* Γ((U i).obj, ⊤) :=
-    fun i => (AffineScheme.forgetToScheme.map (g i)).appTop.hom
+    fun i => (AlgebraicGeometry.AffineScheme.forgetToScheme.map (g i)).appTop.hom
   have hφ : ∀ i j x, α i j (φ i x) = β i j (φ j x) := by
     intro i j x
-    have hc := congrArg CommRingCat.Hom.hom (congrArg Scheme.Hom.appTop (hg i j))
+    have hc := congrArg CommRingCat.Hom.hom (congrArg AlgebraicGeometry.Scheme.Hom.appTop (hg i j))
     have hc' : (α i j).comp (φ i) = (β i j).comp (φ j) := by
       change (α i j).comp (φ i) = (β i j).comp (φ j) at hc
       exact hc
@@ -193,42 +195,42 @@ private theorem affineMorphism_descends_of_ringSectionEqualizer
     simpa [h] using hψ'
 
 private theorem isEffectiveEpiFamily_of_ringSectionsEqualizer
-    {I : Type w} (X : AffineScheme.{u}) (U : I → AffineScheme.{u})
+    {I : Type w} (X : AlgebraicGeometry.AffineScheme.{u}) (U : I → AlgebraicGeometry.AffineScheme.{u})
     (f : ∀ i, U i ⟶ X)
     (heq : ∀ x : ∀ i, Γ((U i).obj, ⊤),
       (∀ i j, (pairwiseFst X U f i j).left.appTop (x i) =
         (pairwiseSnd X U f i j).left.appTop (x j)) →
       ∃! a : Γ(X.obj, ⊤), ∀ i,
-        (AffineScheme.forgetToScheme.map (f i)).appTop a = x i) :
+        (AlgebraicGeometry.AffineScheme.forgetToScheme.map (f i)).appTop a = x i) :
     StacksEffectiveEpi.IsEffectiveEpiFamily U f := by
   refine ⟨fun i => inferInstance, ?_⟩
   intro T g hg
   apply affineMorphism_descends_of_ringSectionEqualizer X U f heq T g
   intro i j
-  let : IsAffine (AffineScheme.forgetToScheme.obj X) := inferInstanceAs (IsAffine X.obj)
-  let : IsAffine (AffineScheme.forgetToScheme.obj (U i)) := inferInstanceAs (IsAffine (U i).obj)
-  let : IsAffine (AffineScheme.forgetToScheme.obj (U j)) := inferInstanceAs (IsAffine (U j).obj)
-  let : IsAffine (pullback (AffineScheme.forgetToScheme.map (f i))
-      (AffineScheme.forgetToScheme.map (f j))) :=
+  let : AlgebraicGeometry.IsAffine (AlgebraicGeometry.AffineScheme.forgetToScheme.obj X) := inferInstanceAs (AlgebraicGeometry.IsAffine X.obj)
+  let : AlgebraicGeometry.IsAffine (AlgebraicGeometry.AffineScheme.forgetToScheme.obj (U i)) := inferInstanceAs (AlgebraicGeometry.IsAffine (U i).obj)
+  let : AlgebraicGeometry.IsAffine (AlgebraicGeometry.AffineScheme.forgetToScheme.obj (U j)) := inferInstanceAs (AlgebraicGeometry.IsAffine (U j).obj)
+  let : AlgebraicGeometry.IsAffine (pullback (AlgebraicGeometry.AffineScheme.forgetToScheme.map (f i))
+      (AlgebraicGeometry.AffineScheme.forgetToScheme.map (f j))) :=
     inferInstance
-  let P := AffineScheme.of (pullback (AffineScheme.forgetToScheme.map (f i))
-    (AffineScheme.forgetToScheme.map (f j)))
-  let a : P ⟶ U i := AffineScheme.ofHom (pairwiseFst X U f i j).left
-  let b : P ⟶ U j := AffineScheme.ofHom (pairwiseSnd X U f i j).left
+  let P := AlgebraicGeometry.AffineScheme.of (pullback (AlgebraicGeometry.AffineScheme.forgetToScheme.map (f i))
+    (AlgebraicGeometry.AffineScheme.forgetToScheme.map (f j)))
+  let a : P ⟶ U i := AlgebraicGeometry.AffineScheme.ofHom (pairwiseFst X U f i j).left
+  let b : P ⟶ U j := AlgebraicGeometry.AffineScheme.ofHom (pairwiseSnd X U f i j).left
   have hp : IsPullback a b (f i) (f j) := by
-    apply IsPullback.of_map_of_faithful AffineScheme.forgetToScheme.{u}
+    apply IsPullback.of_map_of_faithful AlgebraicGeometry.AffineScheme.forgetToScheme.{u}
     exact IsPullback.of_hasPullback _ _
-  exact congrArg (fun z => AffineScheme.forgetToScheme.map z) (hg i j P a b hp)
+  exact congrArg (fun z => AlgebraicGeometry.AffineScheme.forgetToScheme.map z) (hg i j P a b hp)
 
 theorem isEffectiveEpiFamily_of_quasicoherentSectionsEqualizer
-    {I : Type w} (X : AffineScheme.{u}) (U : I → AffineScheme.{u})
+    {I : Type w} (X : AlgebraicGeometry.AffineScheme.{u}) (U : I → AlgebraicGeometry.AffineScheme.{u})
     (f : ∀ i, U i ⟶ X) (h : IsQuasicoherentSectionsEqualizer X U f) :
     StacksEffectiveEpi.IsEffectiveEpiFamily U f :=
   isEffectiveEpiFamily_of_ringSectionsEqualizer X U f
     (ringSectionsEqualizer_of_quasicoherentSectionsEqualizer X U f h)
 
 private theorem isEffectiveEpiFamily_of_iso
-    {I : Type w} {X : AffineScheme.{u}} {U V : I → AffineScheme.{u}}
+    {I : Type w} {X : AlgebraicGeometry.AffineScheme.{u}} {U V : I → AlgebraicGeometry.AffineScheme.{u}}
     (f : ∀ i, U i ⟶ X) (g : ∀ i, V i ⟶ X)
     (e : ∀ i, U i ≅ V i) (he : ∀ i, (e i).hom ≫ g i = f i)
     (h : StacksEffectiveEpi.IsEffectiveEpiFamily U f) :
@@ -238,7 +240,7 @@ private theorem isEffectiveEpiFamily_of_iso
     infer_instance
   · intro T k hk
     let kU i := (e i).hom ≫ k i
-    have hkU : ∀ (i j : I) (Z : AffineScheme.{u}) (a : Z ⟶ U i)
+    have hkU : ∀ (i j : I) (Z : AlgebraicGeometry.AffineScheme.{u}) (a : Z ⟶ U i)
         (b : Z ⟶ U j), IsPullback a b (f i) (f j) →
         a ≫ kU i = b ≫ kU j := by
       intro i j Z a b hab
@@ -259,7 +261,7 @@ private theorem isEffectiveEpiFamily_of_iso
       rw [← he i, Category.assoc, ht']
 
 private theorem isUniversalEffectiveEpiFamily_of_iso
-    {I : Type w} {X : AffineScheme.{u}} {U V : I → AffineScheme.{u}}
+    {I : Type w} {X : AlgebraicGeometry.AffineScheme.{u}} {U V : I → AlgebraicGeometry.AffineScheme.{u}}
     (f : ∀ i, U i ⟶ X) (g : ∀ i, V i ⟶ X)
     (e : ∀ i, U i ≅ V i) (he : ∀ i, (e i).hom ≫ g i = f i)
     (h : StacksEffectiveEpi.IsUniversalEffectiveEpiFamily U f) :
@@ -277,8 +279,8 @@ private theorem isUniversalEffectiveEpiFamily_of_iso
     · simp [← he i]
 
 private theorem isUniversalEffectiveEpiFamily_comp_iso
-    {I : Type w} {X Y : AffineScheme.{u}}
-    (U : I → AffineScheme.{u}) (f : ∀ i, U i ⟶ X) (e : X ≅ Y)
+    {I : Type w} {X Y : AlgebraicGeometry.AffineScheme.{u}}
+    (U : I → AlgebraicGeometry.AffineScheme.{u}) (f : ∀ i, U i ⟶ X) (e : X ≅ Y)
     (h : StacksEffectiveEpi.IsUniversalEffectiveEpiFamily U f) :
     StacksEffectiveEpi.IsUniversalEffectiveEpiFamily U
       (fun i => f i ≫ e.hom) := by
@@ -294,10 +296,10 @@ private theorem isUniversalEffectiveEpiFamily_comp_iso
     · simp
     · simp
 
-private noncomputable def affineSchemeIsoSpec (X : AffineScheme.{u}) :
-    X ≅ AffineScheme.Spec.obj (op Γ(X.obj, ⊤)) where
-  hom := AffineScheme.ofHom X.obj.isoSpec.hom
-  inv := AffineScheme.ofHom X.obj.isoSpec.inv
+private noncomputable def affineSchemeIsoSpec (X : AlgebraicGeometry.AffineScheme.{u}) :
+    X ≅ AlgebraicGeometry.AffineScheme.Spec.obj (op Γ(X.obj, ⊤)) where
+  hom := AlgebraicGeometry.AffineScheme.ofHom X.obj.isoSpec.hom
+  inv := AlgebraicGeometry.AffineScheme.ofHom X.obj.isoSpec.inv
   hom_inv_id := by
     apply InducedCategory.Hom.ext
     exact X.obj.isoSpec.hom_inv_id
@@ -305,33 +307,33 @@ private noncomputable def affineSchemeIsoSpec (X : AffineScheme.{u}) :
     apply InducedCategory.Hom.ext
     exact X.obj.isoSpec.inv_hom_id
 
-private lemma affineSchemeIsoSpec_hom_naturality {X Y : AffineScheme.{u}}
+private lemma affineSchemeIsoSpec_hom_naturality {X Y : AlgebraicGeometry.AffineScheme.{u}}
     (f : X ⟶ Y) :
     f ≫ (affineSchemeIsoSpec Y).hom =
       (affineSchemeIsoSpec X).hom ≫
-        AffineScheme.ofHom (Spec.map f.hom.appTop) := by
+        AlgebraicGeometry.AffineScheme.ofHom (AlgebraicGeometry.Spec.map f.hom.appTop) := by
   apply InducedCategory.Hom.ext
-  exact (Scheme.isoSpec_hom_naturality f.hom).symm
+  exact (AlgebraicGeometry.Scheme.isoSpec_hom_naturality f.hom).symm
 
 theorem isUniversalEffectiveEpiFamily_spec
-    {I : Type w} (X : AffineScheme.{u}) (U : I → AffineScheme.{u})
+    {I : Type w} (X : AlgebraicGeometry.AffineScheme.{u}) (U : I → AlgebraicGeometry.AffineScheme.{u})
     (f : ∀ i, U i ⟶ X)
     (h : StacksEffectiveEpi.IsUniversalEffectiveEpiFamily U f) :
     StacksEffectiveEpi.IsUniversalEffectiveEpiFamily
-      (fun i => AffineScheme.Spec.obj (op Γ((U i).obj, ⊤)))
-      (fun i => AffineScheme.Spec.map (f i).hom.appTop.op) := by
+      (fun i => AlgebraicGeometry.AffineScheme.Spec.obj (op Γ((U i).obj, ⊤)))
+      (fun i => AlgebraicGeometry.AffineScheme.Spec.map (f i).hom.appTop.op) := by
   apply isUniversalEffectiveEpiFamily_of_iso
     (fun i => f i ≫ (affineSchemeIsoSpec X).hom)
-    (fun i => AffineScheme.Spec.map (f i).hom.appTop.op)
+    (fun i => AlgebraicGeometry.AffineScheme.Spec.map (f i).hom.appTop.op)
     (fun i => affineSchemeIsoSpec (U i))
   · intro i
     exact (affineSchemeIsoSpec_hom_naturality (f i)).symm
   · exact isUniversalEffectiveEpiFamily_comp_iso U f (affineSchemeIsoSpec X) h
 
 private theorem isUniversalEffectiveEpiFamily_of_affineBaseChangeEqualizer
-    {I : Type w} (X : AffineScheme.{u}) (U : I → AffineScheme.{u})
+    {I : Type w} (X : AlgebraicGeometry.AffineScheme.{u}) (U : I → AlgebraicGeometry.AffineScheme.{u})
     (f : ∀ i, U i ⟶ X)
-    (h : ∀ (Y : AffineScheme.{u}) (g : Y ⟶ X),
+    (h : ∀ (Y : AlgebraicGeometry.AffineScheme.{u}) (g : Y ⟶ X),
       IsQuasicoherentSectionsEqualizer Y
         (fun i => pullback (f i) g)
         (fun i => pullback.snd (f i) g)) :
@@ -351,38 +353,38 @@ private theorem isUniversalEffectiveEpiFamily_of_affineBaseChangeEqualizer
       simp [e, r, IsPullback.isoIsPullback_inv_snd]
     exact isEffectiveEpiFamily_of_iso r q e he hW
 
-private noncomputable def affineLineHomEquiv (X : AffineScheme.{u}) :
-    (X ⟶ AffineScheme.of (Spec (CommRingCat.of
+private noncomputable def affineLineHomEquiv (X : AlgebraicGeometry.AffineScheme.{u}) :
+    (X ⟶ AlgebraicGeometry.AffineScheme.of (AlgebraicGeometry.Spec (CommRingCat.of
       (MvPolynomial PUnit.{u + 1} (ULift.{u} ℤ))))) ≃ Γ(X.obj, ⊤) where
-  toFun f := AffineSpace.toSpecMvPolyIntEquiv PUnit.{u + 1} f.hom PUnit.unit
-  invFun s := AffineScheme.ofHom
-    ((AffineSpace.toSpecMvPolyIntEquiv PUnit.{u + 1}).symm (fun _ => s))
+  toFun f := AlgebraicGeometry.AffineSpace.toSpecMvPolyIntEquiv PUnit.{u + 1} f.hom PUnit.unit
+  invFun s := AlgebraicGeometry.AffineScheme.ofHom
+    ((AlgebraicGeometry.AffineSpace.toSpecMvPolyIntEquiv PUnit.{u + 1}).symm (fun _ => s))
   left_inv f := by
     apply InducedCategory.Hom.ext
-    apply (AffineSpace.toSpecMvPolyIntEquiv PUnit.{u + 1}).injective
+    apply (AlgebraicGeometry.AffineSpace.toSpecMvPolyIntEquiv PUnit.{u + 1}).injective
     funext i
     cases i
-    exact congrFun ((AffineSpace.toSpecMvPolyIntEquiv PUnit.{u + 1}).apply_symm_apply _) _
+    exact congrFun ((AlgebraicGeometry.AffineSpace.toSpecMvPolyIntEquiv PUnit.{u + 1}).apply_symm_apply _) _
   right_inv s :=
-    congrFun ((AffineSpace.toSpecMvPolyIntEquiv PUnit.{u + 1}).apply_symm_apply _) _
+    congrFun ((AlgebraicGeometry.AffineSpace.toSpecMvPolyIntEquiv PUnit.{u + 1}).apply_symm_apply _) _
 
-private lemma affineLineHomEquiv_comp {X Y : AffineScheme.{u}} (f : X ⟶ Y)
-    (g : Y ⟶ AffineScheme.of (Spec (CommRingCat.of
+private lemma affineLineHomEquiv_comp {X Y : AlgebraicGeometry.AffineScheme.{u}} (f : X ⟶ Y)
+    (g : Y ⟶ AlgebraicGeometry.AffineScheme.of (AlgebraicGeometry.Spec (CommRingCat.of
       (MvPolynomial PUnit.{u + 1} (ULift.{u} ℤ))))) :
     affineLineHomEquiv X (f ≫ g) = f.hom.appTop (affineLineHomEquiv Y g) := rfl
 
 theorem ringSectionsEqualizer_of_isEffectiveEpiFamily
-    {I : Type w} (X : AffineScheme.{u}) (U : I → AffineScheme.{u})
+    {I : Type w} (X : AlgebraicGeometry.AffineScheme.{u}) (U : I → AlgebraicGeometry.AffineScheme.{u})
     (f : ∀ i, U i ⟶ X) (h : StacksEffectiveEpi.IsEffectiveEpiFamily U f)
     (s : ∀ i, Γ((U i).obj, ⊤))
     (hs : ∀ i j, (pairwiseFst X U f i j).left.appTop (s i) =
       (pairwiseSnd X U f i j).left.appTop (s j)) :
     ∃! a : Γ(X.obj, ⊤), ∀ i,
-      (AffineScheme.forgetToScheme.map (f i)).appTop a = s i := by
-  let T := AffineScheme.of (Spec (CommRingCat.of
+      (AlgebraicGeometry.AffineScheme.forgetToScheme.map (f i)).appTop a = s i := by
+  let T := AlgebraicGeometry.AffineScheme.of (AlgebraicGeometry.Spec (CommRingCat.of
     (MvPolynomial PUnit.{u + 1} (ULift.{u} ℤ))))
   let g (i) : U i ⟶ T := (affineLineHomEquiv (U i)).symm (s i)
-  have hg : ∀ (i j : I) (Z : AffineScheme.{u}) (a : Z ⟶ U i) (b : Z ⟶ U j),
+  have hg : ∀ (i j : I) (Z : AlgebraicGeometry.AffineScheme.{u}) (a : Z ⟶ U i) (b : Z ⟶ U j),
       IsPullback a b (f i) (f j) → a ≫ g i = b ≫ g j := by
     intro i j Z a b hab
     apply (affineLineHomEquiv Z).injective
@@ -504,7 +506,7 @@ lemma trivSqZeroExtBaseChange_isPushout
     apply TrivSqZeroExt.ext <;> simp
   · rfl
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open AlgebraicGeometry _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 lemma trivSqZeroExtBaseChange_isPullback
     (R S M : Type u) [CommRing R] [CommRing S] [Algebra R S]
@@ -524,3 +526,4 @@ end SquareZero
 end SectionsEqualizer
 
 end AlgebraicGeometry
+end Stacks

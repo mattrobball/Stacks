@@ -65,17 +65,17 @@ theorem hodgeFirstChernClassModule_divisorSheaf_ne_zero [CharZero k]
   intro h0
   obtain ⟨W, ch, h, hW⟩ := exists_weilCohomologyTheory_hodge (k := k)
   -- an ample invertible module on `X`
-  have hS : HasAmpleInvertibleSheaf (Spec (.of k)) := (hasAmpleInvertibleSheaf_iff _).mpr
+  have hS : AlgebraicGeometry.HasAmpleInvertibleSheaf (Spec (.of k)) := (AlgebraicGeometry.hasAmpleInvertibleSheaf_iff _).mpr
     ⟨Stacks.Ample.unitModule _, inferInstance, Stacks.Ample.isAmple_unitModule_of_isAffine _⟩
   obtain ⟨-, L, hLinv, hLamp⟩ :=
-    (isProjective_iff_isProper_and_hasAmpleInvertibleSheaf X.obj.hom hS).mp
+    (AlgebraicGeometry.isProjective_iff_isProper_and_hasAmpleInvertibleSheaf X.obj.hom hS).mp
       (SmoothProjectiveScheme.isProjective X)
   have : SheafOfModules.IsInvertible X.obj.left.presheaf X.obj.left.ringCatSheaf.property L := hLinv
-  have : SheafOfModules.IsFiniteLocallyFree.{u, u, u} L :=
-    SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree L 1
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} L :=
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree L 1
       (hM := @GenuineChern.isFiniteLocallyFreeOfRank_one_of_isInvertible X.obj.left L ‹_›)
   have hdeg := codimensionDegree_closedSubschemeClass_mul_firstChernCap X hX D hD L hLamp
-  have hpos := degreeWithRespectTo_pos k X.obj.hom D.subschemeι 1
+  have hpos := AlgebraicGeometry.degreeWithRespectTo_pos k X.obj.hom D.subschemeι 1
     (topologicalKrullDim_subscheme_of_isEffectiveCartierDivisor X.obj.hom 1 hX D hD) L hLamp
   have hne : IsNonemptyEquidimensional X 2 :=
     ⟨⟨D.subschemeι.base (Stacks.Divisors.nonempty_subscheme_of_ne_top D hD).some⟩, hX⟩
@@ -107,7 +107,7 @@ theorem hodgeFirstChernClassModule_divisorSheaf_ne_zero [CharZero k]
     exact key₀ _ hW
   -- hence `γ([D] · θ) = γ([D]) ∪ γ(θ) = 0`
   set θ := totalChowClassCapFundamental X.obj.hom
-    (totalChernKClass (fieldChowSituation k) X.obj.hom (VectorBundleKZero.classOf X.obj.left L)) 1
+    (totalChernKClass (fieldChowSituation k) X.obj.hom (AlgebraicGeometry.VectorBundleKZero.classOf X.obj.left L)) 1
   set β := codimensionIntersectionProduct k X.obj.hom 1 ((1 : ℕ) : ℤ)
     (closedSubschemeClass X.obj.hom D.subschemeι 1) θ
   have key : ∀ (j : ℤ) (hj : 1 + ((1 : ℕ) : ℤ) = j),
@@ -119,7 +119,7 @@ theorem hodgeFirstChernClassModule_divisorSheaf_ne_zero [CharZero k]
   have htr := WeilData.trace_cycleClass_eq_codimensionDegree W.poincareDuality W.kunneth
     W.cycleClassAxiom hne (codimensionChowGroupCongr X.obj.hom (by norm_num) β)
   rw [key _ _, map_zero, hdeg] at htr
-  have : (degreeWithRespectTo k X.obj.hom D.subschemeι 1
+  have : (AlgebraicGeometry.degreeWithRespectTo k X.obj.hom D.subschemeι 1
       (topologicalKrullDim_subscheme_of_isEffectiveCartierDivisor X.obj.hom 1 hX D hD) L
       hLamp : ℤ) = 0 := by exact_mod_cast htr.symm
   omega
@@ -134,20 +134,20 @@ relative dimension `2`, and let `D ⊆ X` be an effective Cartier divisor with `
 ideal sheaf). Then the Hodge first Chern class
 `c₁^{Hodge}(𝒪_X(D)) ∈ H¹(X, Ω_{X/k})` of Section 0FLE (`d log` on `H¹(X, 𝒪_X^*) = Pic(X)`) is
 nonzero; `c` is any name for the class of `𝒪_X(D)` in `Pic(X)`. -/
-theorem hodgeFirstChernClass_ne_zero_of_isEffectiveCartierDivisor {k : Type u} [Field k]
-    [CharZero k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [Smooth f] (hf : IsProjective f)
-    (hX : AlgebraicGeometry.RelativeDimension f 2) (D : X.IdealSheafData)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.hodgeFirstChernClass_ne_zero_of_isEffectiveCartierDivisor {k : Type u} [Field k]
+    [CharZero k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [Smooth f] (hf : Stacks.AlgebraicGeometry.IsProjective f)
+    (hX : Stacks.AlgebraicGeometry.RelativeDimension f 2) (D : X.IdealSheafData)
     [Stacks.Divisors.IsEffectiveCartierDivisor D] (hD : D ≠ ⊤) (c : Stacks.Picard.ofScheme X)
     (hc : c = picardClassOf X (Stacks.Divisors.divisorSheaf D)
       (Stacks.Divisors.isInvertible_divisorSheaf D)) :
-    Scheme.Hom.hodgeFirstChernClass f c ≠ 0 := by
+    Stacks.AlgebraicGeometry.Scheme.Hom.hodgeFirstChernClass f c ≠ 0 := by
   intro h
   let Y : (SmoothProjectiveScheme k).FullSubcategory := ⟨Over.mk f, ‹Smooth f›, hf⟩
   have : Stacks.Divisors.IsEffectiveCartierDivisor (show Y.obj.left.IdealSheafData from D) := ‹_›
   apply Stacks.HodgeWeil.hodgeFirstChernClassModule_divisorSheaf_ne_zero Y hX D hD
   subst hc
   change (Stacks.HodgeWeil.hodgeCohomologyOneIsoComponent f).hom.hom
-    (Scheme.Hom.hodgeFirstChernClass f _) = 0
+    (Stacks.AlgebraicGeometry.Scheme.Hom.hodgeFirstChernClass f _) = 0
   exact (congrArg (Stacks.HodgeWeil.hodgeCohomologyOneIsoComponent f).hom.hom h).trans
     (map_zero _)
 

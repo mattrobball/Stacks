@@ -127,15 +127,17 @@ factorization commutes with flat base change, is not stated here.
 * [Stacks Project, Tag 082Z](https://stacks.math.columbia.edu/tag/082Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (E : AffineAlgebraAntiEquivalence B S hS) (C : BaseChangeCompatibility B S hS E)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hqc : (pushforwardAlgebra B S hS (Over.mk f)).IsQuasicoherent)
@@ -369,3 +371,4 @@ theorem isProper_toNormalizationIn (hf : IsProper B S hS f.hom) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

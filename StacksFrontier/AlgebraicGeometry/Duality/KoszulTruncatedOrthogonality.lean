@@ -75,7 +75,7 @@ concentrated in degrees `-1, 0`.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -112,7 +112,7 @@ variable {C : Type u₁} [Category.{v₁} C] [Abelian C] [HasDerivedCategory.{w�
 private theorem subsingleton_hom_shift_rightAdjoint_obj (adj : L ⊣ R) {K : DerivedCategory C}
     (hK : IsZero (L.obj K)) (m : ℤ) (E : DerivedCategory C) :
     Subsingleton (K⟦m⟧ ⟶ R.obj (L.obj E)) :=
-  subsingleton_hom_rightAdjoint_obj_of_isZero adj (isZero_map_shift_of_isZero_map hK m) (L.obj E)
+  subsingleton_hom_rightAdjoint_obj_of_isZero adj (CategoryTheory.ObjectProperty.isZero_map_shift_of_isZero_map hK m) (L.obj E)
 
 /-- Let `K` be killed by `L` and concentrated in degrees `≤ 0`. If the truncation `τ_{≤a}` of the
 unit at `E` is invertible, then every morphism `K⟦-n⟧ ⟶ E` with `n ≤ a` vanishes. -/
@@ -164,7 +164,7 @@ private theorem isZero_obj_obj₃_of_isIso_counit (adj : L ⊣ R)
     (hT : Triangle.mk (adj.unit.app E) g i ∈ distTriang (DerivedCategory C))
     (hcounit : IsIso (adj.counit.app (L.obj E))) : IsZero (L.obj N) :=
   Triangle.isZero₃_of_isIso₁ _ (L.map_distinguished _ hT)
-    (isIso_map_unit_of_isIso_counit adj E hcounit)
+    (CategoryTheory.ObjectProperty.isIso_map_unit_of_isIso_counit adj E hcounit)
 
 /-- Let `K` be killed by `L`, let the counit be invertible at `L E`, and suppose (`hdet`) that
 every object `M` killed by `L` with no nonzero morphism from `K⟦-n⟧` for `n ≤ a` has vanishing
@@ -207,8 +207,8 @@ is zero. -/
 theorem isZero_of_rightOrthogonal_of_detectionLE {K M : DerivedCategory C}
     (hdet : ∀ a : ℤ, (∀ n : ℤ, n ≤ a → Subsingleton (K⟦-n⟧ ⟶ M)) →
       ∀ i : ℤ, i ≤ a → IsZero ((DerivedCategory.homologyFunctor C i).obj M))
-    (h : ((singleton K).shiftClosure ℤ).rightOrthogonal M) : IsZero M := by
-  rw [rightOrthogonal_shiftClosure_ofObj_iff] at h
+    (h : ((ObjectProperty.singleton K).shiftClosure ℤ).rightOrthogonal M) : IsZero M := by
+  rw [CategoryTheory.Pretriangulated.rightOrthogonal_shiftClosure_ofObj_iff] at h
   exact isZero_of_forall_isZero_homology M fun i ↦
     hdet i (fun n _ ↦ subsingleton_of_forall_eq 0 (h () (-n))) i le_rfl
 

@@ -129,26 +129,26 @@ variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A) (κ : Cardinal.{u})
 /-- **The ring map `𝒪(X) ⟶ Ō(X)`**, `p ↦ 1 ⊗ p`: the structure map of `Ō(X) = B ⊗_A 𝒪(X)` as an
 algebra over the second tensor factor. It is along this map that the polynomial algebra `𝒪(X)`
 acts on the sections of `Ō` and of the powers of its augmentation ideal. -/
-def smallSiteStructureToQuotient (X : (smallBoundedPolynomialSite A B κ)ᵒᵖ) :
-    ((smallPolynomialStructurePresheaf A B κ).obj X : Type u) →+*
-      ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u) :=
+def _root_.Stacks.CommAlgCat.smallSiteStructureToQuotient (X : (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ) :
+    ((Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B κ).obj X : Type u) →+*
+      ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).obj X : Type u) :=
   (Algebra.TensorProduct.includeRight (R := A) (A := (B : Type u))
-    (B := ((((smallSiteToOver A B κ).obj X).left : CommAlgCat.{u} A) : Type u))).toRingHom
+    (B := ((((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : CommAlgCat.{u} A) : Type u))).toRingHom
 
 /-- The ring map `𝒪(X) ⟶ Ō(X)` sends `p` to `1 ⊗ p`. -/
-lemma smallSiteStructureToQuotient_apply (X : (smallBoundedPolynomialSite A B κ)ᵒᵖ)
-    (p : ((smallPolynomialStructurePresheaf A B κ).obj X : Type u)) :
-    smallSiteStructureToQuotient A B κ X p = (1 : (B : Type u)) ⊗ₜ[A]
-      (show ((((smallSiteToOver A B κ).obj X).left : CommAlgCat.{u} A) : Type u) from p) := rfl
+lemma _root_.Stacks.CommAlgCat.smallSiteStructureToQuotient_apply (X : (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)
+    (p : ((Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B κ).obj X : Type u)) :
+    Stacks.CommAlgCat.smallSiteStructureToQuotient A B κ X p = (1 : (B : Type u)) ⊗ₜ[A]
+      (show ((((Stacks.CommAlgCat.smallSiteToOver A B κ).obj X).left : CommAlgCat.{u} A) : Type u) from p) := rfl
 
 /-- **The ring map `𝒪 ⟶ Ō` is natural**: the transition maps of `Ō` are the base change of
 those of `𝒪`, so they carry `1 ⊗ p` to `1 ⊗ f(p)`. -/
-lemma smallSiteStructureToQuotient_naturality
-    {X Y : (smallBoundedPolynomialSite A B κ)ᵒᵖ} (f : X ⟶ Y)
-    (p : ((smallPolynomialStructurePresheaf A B κ).obj X : Type u)) :
-    ((smallPolynomialQuotientAlgebra A B κ).map f).hom
-        (smallSiteStructureToQuotient A B κ X p) =
-      smallSiteStructureToQuotient A B κ Y ((smallPolynomialStructurePresheaf A B κ).map f p) :=
+lemma _root_.Stacks.CommAlgCat.smallSiteStructureToQuotient_naturality
+    {X Y : (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ} (f : X ⟶ Y)
+    (p : ((Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B κ).obj X : Type u)) :
+    ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).map f).hom
+        (Stacks.CommAlgCat.smallSiteStructureToQuotient A B κ X p) =
+      Stacks.CommAlgCat.smallSiteStructureToQuotient A B κ Y ((Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B κ).map f p) :=
   rfl
 
 /-! ### `Ō` as a presheaf of `𝒪`-modules -/
@@ -156,64 +156,64 @@ lemma smallSiteStructureToQuotient_naturality
 /-- **The `𝒪(X)`-module structure on `Ō(X) = B ⊗_A 𝒪(X)`**: `𝒪(X)` acts by multiplication
 through the ring map `CommAlgCat.smallSiteStructureToQuotient`. -/
 @[instance_reducible]
-def smallPolynomialQuotientModuleStructure (X : (smallBoundedPolynomialSite A B κ)ᵒᵖ) :
-    Module ((smallPolynomialStructurePresheaf A B κ).obj X : Type u)
-      ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u) :=
-  Module.compHom _ (smallSiteStructureToQuotient A B κ X)
+def _root_.Stacks.CommAlgCat.smallPolynomialQuotientModuleStructure (X : (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ) :
+    Module ((Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B κ).obj X : Type u)
+      ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).obj X : Type u) :=
+  Module.compHom _ (Stacks.CommAlgCat.smallSiteStructureToQuotient A B κ X)
 
 /-- The action of `𝒪(X)` on `Ō(X)` is multiplication by the image of the acting element. -/
-lemma smallPolynomialQuotientModuleStructure_smul (X : (smallBoundedPolynomialSite A B κ)ᵒᵖ)
-    (r : ((smallPolynomialStructurePresheaf A B κ).obj X : Type u))
-    (m : ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) :
-    letI := smallPolynomialQuotientModuleStructure A B κ X
-    r • m = smallSiteStructureToQuotient A B κ X r * m := rfl
+lemma _root_.Stacks.CommAlgCat.smallPolynomialQuotientModuleStructure_smul (X : (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ)
+    (r : ((Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B κ).obj X : Type u))
+    (m : ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) :
+    letI := Stacks.CommAlgCat.smallPolynomialQuotientModuleStructure A B κ X
+    r • m = Stacks.CommAlgCat.smallSiteStructureToQuotient A B κ X r * m := rfl
 
 /-- **The transition maps of `Ō` are semilinear over those of `𝒪`.** Both are ring maps, and the
 square identifying the two readings of `1 ⊗ p` is
 `CommAlgCat.smallSiteStructureToQuotient_naturality`. -/
-lemma smallPolynomialQuotientModule_map_smul
-    {X Y : (smallBoundedPolynomialSite A B κ)ᵒᵖ} (f : X ⟶ Y)
-    (r : ((smallPolynomialStructurePresheaf A B κ).obj X : Type u))
-    (m : ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) :
-    letI := smallPolynomialQuotientModuleStructure A B κ X
-    letI := smallPolynomialQuotientModuleStructure A B κ Y
-    ((smallPolynomialQuotientAlgebra A B κ).map f).hom (r • m) =
-      (smallPolynomialStructurePresheaf A B κ).map f r •
-        ((smallPolynomialQuotientAlgebra A B κ).map f).hom m := by
-  change ((smallPolynomialQuotientAlgebra A B κ).map f).hom
-      (smallSiteStructureToQuotient A B κ X r * m) =
-    smallSiteStructureToQuotient A B κ Y ((smallPolynomialStructurePresheaf A B κ).map f r) *
-      ((smallPolynomialQuotientAlgebra A B κ).map f).hom m
-  rw [map_mul, smallSiteStructureToQuotient_naturality]
+lemma _root_.Stacks.CommAlgCat.smallPolynomialQuotientModule_map_smul
+    {X Y : (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ} (f : X ⟶ Y)
+    (r : ((Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B κ).obj X : Type u))
+    (m : ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) :
+    letI := Stacks.CommAlgCat.smallPolynomialQuotientModuleStructure A B κ X
+    letI := Stacks.CommAlgCat.smallPolynomialQuotientModuleStructure A B κ Y
+    ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).map f).hom (r • m) =
+      (Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B κ).map f r •
+        ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).map f).hom m := by
+  change ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).map f).hom
+      (Stacks.CommAlgCat.smallSiteStructureToQuotient A B κ X r * m) =
+    Stacks.CommAlgCat.smallSiteStructureToQuotient A B κ Y ((Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B κ).map f r) *
+      ((Stacks.CommAlgCat.smallPolynomialQuotientAlgebra A B κ).map f).hom m
+  rw [map_mul, Stacks.CommAlgCat.smallSiteStructureToQuotient_naturality]
 
 /-- **`Ō = 𝒪 ⊗_A B̲` as a presheaf of `𝒪`-modules.** Its underlying abelian presheaf is, on the
 nose, the one underlying `CommAlgCat.smallPolynomialQuotientModule`. -/
-def smallPolynomialQuotientStructureModule :
-    PresheafOfModules.{u} (smallPolynomialStructurePresheaf A B κ) :=
-  letI : ∀ X : (smallBoundedPolynomialSite A B κ)ᵒᵖ,
-      Module ((smallPolynomialStructurePresheaf A B κ).obj X : Type u)
-        ((smallPolynomialQuotientModule A B κ ⋙
+def _root_.Stacks.CommAlgCat.smallPolynomialQuotientStructureModule :
+    PresheafOfModules.{u} (Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B κ) :=
+  letI : ∀ X : (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ,
+      Module ((Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B κ).obj X : Type u)
+        ((Stacks.CommAlgCat.smallPolynomialQuotientModule A B κ ⋙
           forget₂ (ModuleCat.{u} (B : Type u)) AddCommGrpCat.{u}).obj X : Type u) :=
-    fun X => smallPolynomialQuotientModuleStructure A B κ X
+    fun X => Stacks.CommAlgCat.smallPolynomialQuotientModuleStructure A B κ X
   PresheafOfModules.ofPresheaf
-    (smallPolynomialQuotientModule A B κ ⋙
+    (Stacks.CommAlgCat.smallPolynomialQuotientModule A B κ ⋙
       forget₂ (ModuleCat.{u} (B : Type u)) AddCommGrpCat.{u})
-    (fun _ _ f r m => smallPolynomialQuotientModule_map_smul A B κ f r m)
+    (fun _ _ f r m => Stacks.CommAlgCat.smallPolynomialQuotientModule_map_smul A B κ f r m)
 
 /-- **The bridge for `Ō`.** The underlying abelian presheaf of `Ō` read as a presheaf of
 `𝒪`-modules is the one underlying `Ō` read as a presheaf of `B`-modules. -/
 @[simp]
-lemma smallPolynomialQuotientStructureModule_presheaf :
-    (smallPolynomialQuotientStructureModule A B κ).presheaf =
-      smallPolynomialQuotientModule A B κ ⋙
+lemma _root_.Stacks.CommAlgCat.smallPolynomialQuotientStructureModule_presheaf :
+    (Stacks.CommAlgCat.smallPolynomialQuotientStructureModule A B κ).presheaf =
+      Stacks.CommAlgCat.smallPolynomialQuotientModule A B κ ⋙
         forget₂ (ModuleCat.{u} (B : Type u)) AddCommGrpCat.{u} := rfl
 
 /-- `CommAlgCat.smallPolynomialQuotientStructureModule_presheaf`, in the spelling
 `PresheafOfModules.toPresheaf` that the consumers of [Stacks, Tag 08QJ] use. -/
-lemma toPresheaf_obj_smallPolynomialQuotientStructureModule :
-    (PresheafOfModules.toPresheaf (smallPolynomialStructurePresheaf A B κ)).obj
-        (smallPolynomialQuotientStructureModule A B κ) =
-      smallPolynomialQuotientModule A B κ ⋙
+lemma _root_.Stacks.CommAlgCat.toPresheaf_obj_smallPolynomialQuotientStructureModule :
+    (PresheafOfModules.toPresheaf (Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B κ)).obj
+        (Stacks.CommAlgCat.smallPolynomialQuotientStructureModule A B κ) =
+      Stacks.CommAlgCat.smallPolynomialQuotientModule A B κ ⋙
         forget₂ (ModuleCat.{u} (B : Type u)) AddCommGrpCat.{u} := rfl
 
 /-! ### `𝒦ⁿ` as a presheaf of `𝒪`-modules -/
@@ -221,67 +221,67 @@ lemma toPresheaf_obj_smallPolynomialQuotientStructureModule :
 /-- **The `𝒪(X)`-module structure on `𝒦ⁿ(X)`.** The sections of `𝒦ⁿ` are an ideal of the ring
 `Ō(X)`, hence stable under multiplication by the image of `𝒪(X)`. -/
 @[instance_reducible]
-def smallPolynomialAugmentationIdealPowModuleStructure (n : ℕ)
-    (X : (smallBoundedPolynomialSite A B κ)ᵒᵖ) :
-    Module ((smallPolynomialStructurePresheaf A B κ).obj X : Type u)
-      ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ n X) :=
-  letI := smallPolynomialQuotientModuleStructure A B κ X
-  Stacks.submoduleModuleOfSMulMem (smallPolynomialAugmentationIdealPowSubmodule A B κ n X)
-    (fun r x hx => show smallSiteStructureToQuotient A B κ X r * x ∈
-      smallPolynomialAugmentationIdeal A B κ X ^ n from Ideal.mul_mem_left _ _ hx)
+def _root_.Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowModuleStructure (n : ℕ)
+    (X : (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ) :
+    Module ((Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B κ).obj X : Type u)
+      ↥(Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ n X) :=
+  letI := Stacks.CommAlgCat.smallPolynomialQuotientModuleStructure A B κ X
+  Stacks.submoduleModuleOfSMulMem (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ n X)
+    (fun r x hx => show Stacks.CommAlgCat.smallSiteStructureToQuotient A B κ X r * x ∈
+      Stacks.CommAlgCat.smallPolynomialAugmentationIdeal A B κ X ^ n from Ideal.mul_mem_left _ _ hx)
 
 /-- **The transition maps of `𝒦ⁿ` are semilinear over those of `𝒪`**: they are the restrictions
 of the transition maps of `Ō`, which are, by
 `CommAlgCat.smallPolynomialQuotientModule_map_smul`. -/
-lemma smallPolynomialAugmentationIdealPow_map_smul (n : ℕ)
-    {X Y : (smallBoundedPolynomialSite A B κ)ᵒᵖ} (f : X ⟶ Y)
-    (r : ((smallPolynomialStructurePresheaf A B κ).obj X : Type u))
-    (m : ((smallPolynomialAugmentationIdealPow A B κ n ⋙
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow_map_smul (n : ℕ)
+    {X Y : (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ} (f : X ⟶ Y)
+    (r : ((Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B κ).obj X : Type u))
+    (m : ((Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow A B κ n ⋙
       forget₂ (ModuleCat.{u} (B : Type u)) AddCommGrpCat.{u}).obj X : Type u)) :
-    letI : ∀ Z : (smallBoundedPolynomialSite A B κ)ᵒᵖ,
-        Module ((smallPolynomialStructurePresheaf A B κ).obj Z : Type u)
-          ((smallPolynomialAugmentationIdealPow A B κ n ⋙
+    letI : ∀ Z : (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ,
+        Module ((Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B κ).obj Z : Type u)
+          ((Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow A B κ n ⋙
             forget₂ (ModuleCat.{u} (B : Type u)) AddCommGrpCat.{u}).obj Z : Type u) :=
-      fun Z => smallPolynomialAugmentationIdealPowModuleStructure A B κ n Z
-    (smallPolynomialAugmentationIdealPow A B κ n ⋙
+      fun Z => Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowModuleStructure A B κ n Z
+    (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow A B κ n ⋙
         forget₂ (ModuleCat.{u} (B : Type u)) AddCommGrpCat.{u}).map f (r • m) =
-      (smallPolynomialStructurePresheaf A B κ).map f r •
-        (smallPolynomialAugmentationIdealPow A B κ n ⋙
+      (Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B κ).map f r •
+        (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow A B κ n ⋙
           forget₂ (ModuleCat.{u} (B : Type u)) AddCommGrpCat.{u}).map f m := by
-  exact Subtype.ext <| smallPolynomialQuotientModule_map_smul A B κ f r
-    (show ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ n X) from m).val
+  exact Subtype.ext <| Stacks.CommAlgCat.smallPolynomialQuotientModule_map_smul A B κ f r
+    (show ↥(Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule A B κ n X) from m).val
 
 /-- **`𝒦ⁿ`, the `n`-th power of the augmentation ideal of `Ō`, as a presheaf of `𝒪`-modules.**
 Its underlying abelian presheaf is, on the nose, the one underlying
 `CommAlgCat.smallPolynomialAugmentationIdealPow`. -/
-def smallPolynomialAugmentationIdealPowStructureModule (n : ℕ) :
-    PresheafOfModules.{u} (smallPolynomialStructurePresheaf A B κ) :=
-  letI : ∀ X : (smallBoundedPolynomialSite A B κ)ᵒᵖ,
-      Module ((smallPolynomialStructurePresheaf A B κ).obj X : Type u)
-        ((smallPolynomialAugmentationIdealPow A B κ n ⋙
+def _root_.Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureModule (n : ℕ) :
+    PresheafOfModules.{u} (Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B κ) :=
+  letI : ∀ X : (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ,
+      Module ((Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B κ).obj X : Type u)
+        ((Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow A B κ n ⋙
           forget₂ (ModuleCat.{u} (B : Type u)) AddCommGrpCat.{u}).obj X : Type u) :=
-    fun X => smallPolynomialAugmentationIdealPowModuleStructure A B κ n X
+    fun X => Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowModuleStructure A B κ n X
   PresheafOfModules.ofPresheaf
-    (smallPolynomialAugmentationIdealPow A B κ n ⋙
+    (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow A B κ n ⋙
       forget₂ (ModuleCat.{u} (B : Type u)) AddCommGrpCat.{u})
-    (fun _ _ f r m => smallPolynomialAugmentationIdealPow_map_smul A B κ n f r m)
+    (fun _ _ f r m => Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow_map_smul A B κ n f r m)
 
 /-- **The bridge for `𝒦ⁿ`.** The underlying abelian presheaf of `𝒦ⁿ` read as a presheaf of
 `𝒪`-modules is the one underlying `𝒦ⁿ` read as a presheaf of `B`-modules. This is what lets a
 statement about `Lπ_!` of the `𝒪`-module be transported to `L_i colim` of the presheaf of
 `B`-modules in which the homology of `C_{B/A}` is taken. -/
 @[simp]
-lemma smallPolynomialAugmentationIdealPowStructureModule_presheaf (n : ℕ) :
-    (smallPolynomialAugmentationIdealPowStructureModule A B κ n).presheaf =
-      smallPolynomialAugmentationIdealPow A B κ n ⋙
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureModule_presheaf (n : ℕ) :
+    (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureModule A B κ n).presheaf =
+      Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow A B κ n ⋙
         forget₂ (ModuleCat.{u} (B : Type u)) AddCommGrpCat.{u} := rfl
 
 /-- `CommAlgCat.smallPolynomialAugmentationIdealPowStructureModule_presheaf`, in the spelling
 `PresheafOfModules.toPresheaf` that the consumers of [Stacks, Tag 08QJ] use. -/
-lemma toPresheaf_obj_smallPolynomialAugmentationIdealPowStructureModule (n : ℕ) :
-    (PresheafOfModules.toPresheaf (smallPolynomialStructurePresheaf A B κ)).obj
-        (smallPolynomialAugmentationIdealPowStructureModule A B κ n) =
-      smallPolynomialAugmentationIdealPow A B κ n ⋙
+lemma _root_.Stacks.CommAlgCat.toPresheaf_obj_smallPolynomialAugmentationIdealPowStructureModule (n : ℕ) :
+    (PresheafOfModules.toPresheaf (Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B κ)).obj
+        (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureModule A B κ n) =
+      Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow A B κ n ⋙
         forget₂ (ModuleCat.{u} (B : Type u)) AddCommGrpCat.{u} := rfl
 
 /-! ### The inclusions of the filtration -/
@@ -289,69 +289,69 @@ lemma toPresheaf_obj_smallPolynomialAugmentationIdealPowStructureModule (n : ℕ
 /-- **The inclusion `𝒦ᵐ ⊆ 𝒦ⁿ` for `n ≤ m`**, as a map of presheaves of `B`-modules. The library
 has only the one-step inclusion `𝒦ⁿ⁺¹ ⊆ 𝒦ⁿ`; this is the same construction at an arbitrary pair
 of steps, from the antitonicity of the filtration. -/
-def smallPolynomialAugmentationIdealPowOfLE {m n : ℕ} (h : n ≤ m) :
-    smallPolynomialAugmentationIdealPow A B κ m ⟶ smallPolynomialAugmentationIdealPow A B κ n :=
+def _root_.Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowOfLE {m n : ℕ} (h : n ≤ m) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow A B κ m ⟶ Stacks.CommAlgCat.smallPolynomialAugmentationIdealPow A B κ n :=
   Stacks.submoduleFunctorIncl _ _ _ _ _
-    (smallPolynomialAugmentationIdealPowSubmodule_antitone A B κ h)
+    (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowSubmodule_antitone A B κ h)
 
 /-- The inclusion `𝒦ⁿ⁺¹ ⊆ 𝒦ⁿ` of `B`-modules is the one-step case of
 `CommAlgCat.smallPolynomialAugmentationIdealPowOfLE`. -/
-lemma smallPolynomialAugmentationIdealPowOfLE_succ (n : ℕ) :
-    smallPolynomialAugmentationIdealPowOfLE A B κ (Nat.le_succ n) =
-      smallPolynomialAugmentationIdealPowIncl A B κ n := rfl
+lemma _root_.Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowOfLE_succ (n : ℕ) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowOfLE A B κ (Nat.le_succ n) =
+      Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowIncl A B κ n := rfl
 
 /-- **The inclusion `𝒦ⁿ⁺¹ ⟶ 𝒦ⁿ` of presheaves of `𝒪`-modules.** It is the inclusion of
 presheaves of `B`-modules that the library already has, carrying the extra linearity; in
 particular the two have the same underlying map of abelian presheaves. -/
-def smallPolynomialAugmentationIdealPowStructureIncl (n : ℕ) :
-    smallPolynomialAugmentationIdealPowStructureModule A B κ (n + 1) ⟶
-      smallPolynomialAugmentationIdealPowStructureModule A B κ n :=
+def _root_.Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureIncl (n : ℕ) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureModule A B κ (n + 1) ⟶
+      Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureModule A B κ n :=
   PresheafOfModules.homMk
-    (Functor.whiskerRight (smallPolynomialAugmentationIdealPowIncl A B κ n)
+    (Functor.whiskerRight (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowIncl A B κ n)
       (forget₂ (ModuleCat.{u} (B : Type u)) AddCommGrpCat.{u}))
     (fun _ _ _ => Subtype.ext rfl)
 
 /-- **The inclusion `𝒦ᵐ ⟶ 𝒦ⁿ` of presheaves of `𝒪`-modules, for `n ≤ m`.** -/
-def smallPolynomialAugmentationIdealPowStructureOfLE {m n : ℕ} (h : n ≤ m) :
-    smallPolynomialAugmentationIdealPowStructureModule A B κ m ⟶
-      smallPolynomialAugmentationIdealPowStructureModule A B κ n :=
+def _root_.Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureOfLE {m n : ℕ} (h : n ≤ m) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureModule A B κ m ⟶
+      Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureModule A B κ n :=
   PresheafOfModules.homMk
-    (Functor.whiskerRight (smallPolynomialAugmentationIdealPowOfLE A B κ h)
+    (Functor.whiskerRight (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowOfLE A B κ h)
       (forget₂ (ModuleCat.{u} (B : Type u)) AddCommGrpCat.{u}))
     (fun _ _ _ => Subtype.ext rfl)
 
 /-- **The inclusion `𝒦ⁿ ⟶ Ō` of presheaves of `𝒪`-modules.** -/
-def smallPolynomialAugmentationIdealPowStructureι (n : ℕ) :
-    smallPolynomialAugmentationIdealPowStructureModule A B κ n ⟶
-      smallPolynomialQuotientStructureModule A B κ :=
+def _root_.Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureι (n : ℕ) :
+    Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureModule A B κ n ⟶
+      Stacks.CommAlgCat.smallPolynomialQuotientStructureModule A B κ :=
   PresheafOfModules.homMk
-    (Functor.whiskerRight (smallPolynomialAugmentationIdealPowι A B κ n)
+    (Functor.whiskerRight (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowι A B κ n)
       (forget₂ (ModuleCat.{u} (B : Type u)) AddCommGrpCat.{u}))
     (fun _ _ _ => rfl)
 
 /-- **The bridge is compatible with the inclusions `𝒦ⁿ⁺¹ ⊆ 𝒦ⁿ`**: the map of abelian presheaves
 underlying the inclusion of `𝒪`-modules is the whiskering of the inclusion of `B`-modules. -/
 @[simp]
-lemma toPresheaf_map_smallPolynomialAugmentationIdealPowStructureIncl (n : ℕ) :
-    (PresheafOfModules.toPresheaf (smallPolynomialStructurePresheaf A B κ)).map
-        (smallPolynomialAugmentationIdealPowStructureIncl A B κ n) =
-      Functor.whiskerRight (smallPolynomialAugmentationIdealPowIncl A B κ n)
+lemma _root_.Stacks.CommAlgCat.toPresheaf_map_smallPolynomialAugmentationIdealPowStructureIncl (n : ℕ) :
+    (PresheafOfModules.toPresheaf (Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B κ)).map
+        (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureIncl A B κ n) =
+      Functor.whiskerRight (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowIncl A B κ n)
         (forget₂ (ModuleCat.{u} (B : Type u)) AddCommGrpCat.{u}) := rfl
 
 /-- **The bridge is compatible with the inclusions `𝒦ᵐ ⊆ 𝒦ⁿ`** for `n ≤ m`. -/
 @[simp]
-lemma toPresheaf_map_smallPolynomialAugmentationIdealPowStructureOfLE {m n : ℕ} (h : n ≤ m) :
-    (PresheafOfModules.toPresheaf (smallPolynomialStructurePresheaf A B κ)).map
-        (smallPolynomialAugmentationIdealPowStructureOfLE A B κ h) =
-      Functor.whiskerRight (smallPolynomialAugmentationIdealPowOfLE A B κ h)
+lemma _root_.Stacks.CommAlgCat.toPresheaf_map_smallPolynomialAugmentationIdealPowStructureOfLE {m n : ℕ} (h : n ≤ m) :
+    (PresheafOfModules.toPresheaf (Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B κ)).map
+        (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureOfLE A B κ h) =
+      Functor.whiskerRight (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowOfLE A B κ h)
         (forget₂ (ModuleCat.{u} (B : Type u)) AddCommGrpCat.{u}) := rfl
 
 /-- **The bridge is compatible with the inclusion `𝒦ⁿ ⊆ Ō`.** -/
 @[simp]
-lemma toPresheaf_map_smallPolynomialAugmentationIdealPowStructureι (n : ℕ) :
-    (PresheafOfModules.toPresheaf (smallPolynomialStructurePresheaf A B κ)).map
-        (smallPolynomialAugmentationIdealPowStructureι A B κ n) =
-      Functor.whiskerRight (smallPolynomialAugmentationIdealPowι A B κ n)
+lemma _root_.Stacks.CommAlgCat.toPresheaf_map_smallPolynomialAugmentationIdealPowStructureι (n : ℕ) :
+    (PresheafOfModules.toPresheaf (Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B κ)).map
+        (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureι A B κ n) =
+      Functor.whiskerRight (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowι A B κ n)
         (forget₂ (ModuleCat.{u} (B : Type u)) AddCommGrpCat.{u}) := rfl
 
 /-! ### The change of coefficients of [Stacks, Tag 08QJ] at `Ō` and at `𝒦ⁿ` -/
@@ -362,15 +362,15 @@ section Standard
 
 /-- **`𝒦ⁿ` placed in cohomological degree zero**, on the small model at the cardinal bounding the
 standard resolution: the object of `D(Mod(𝒪))` that [Stacks, Tag 08QJ] is stated at. -/
-abbrev smallPolynomialAugmentationIdealPowStructureSingle (n : ℕ) :
+abbrev _root_.Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureSingle (n : ℕ) :
     DerivedCategory (PresheafOfModules.{u}
-      (smallPolynomialStructurePresheaf A B (standardResolutionVarCardinal A B))) :=
+      (Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))) :=
   DerivedCategory.Q.obj
     ((HomologicalComplex.single (PresheafOfModules.{u}
-      (smallPolynomialStructurePresheaf A B (standardResolutionVarCardinal A B)))
+      (Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)))
         (ComplexShape.up ℤ) 0).obj
-      (smallPolynomialAugmentationIdealPowStructureModule A B
-        (standardResolutionVarCardinal A B) n))
+      (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureModule A B
+        (Stacks.CommAlgCat.standardResolutionVarCardinal A B) n))
 
 /-- **[Stacks, Tag 08QJ] at `𝒦ⁿ`.** For the augmentation `𝒪 ⟶ B̲` on the small model of
 `C_{B/A}` at the cardinal bounding the standard resolution, the canonical comparison
@@ -387,27 +387,27 @@ hypotheses of [Stacks, Tag 08RX] discharged, applied to the `𝒪`-module
 `𝒪`-module has the same underlying abelian presheaf as the presheaf of `B`-modules `𝒦ⁿ` of
 `StacksFrontier.Cotangent.SurjectionSiteAugmentationFiltration`, this is the form in which the
 change of coefficients applies to the filtration of `Ō`. -/
-theorem isIso_derivedColimitTensorComparison_smallPolynomialAugmentationIdealPow (n : ℕ) :
+theorem _root_.Stacks.CommAlgCat.isIso_derivedColimitTensorComparison_smallPolynomialAugmentationIdealPow (n : ℕ) :
     IsIso ((Stacks.ChaoticSite.derivedColimitTensorComparison
-        (smallPolynomialAugmentation A B (standardResolutionVarCardinal A B))).app
-      (smallPolynomialAugmentationIdealPowStructureSingle A B n)) :=
-  isIso_derivedColimitTensorComparison_smallPolynomialAugmentation A B
-    (smallPolynomialAugmentationIdealPowStructureModule A B
-      (standardResolutionVarCardinal A B) n)
+        (Stacks.CommAlgCat.smallPolynomialAugmentation A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))).app
+      (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureSingle A B n)) :=
+  Stacks.CommAlgCat.isIso_derivedColimitTensorComparison_smallPolynomialAugmentation A B
+    (Stacks.CommAlgCat.smallPolynomialAugmentationIdealPowStructureModule A B
+      (Stacks.CommAlgCat.standardResolutionVarCardinal A B) n)
 
 /-- **[Stacks, Tag 08QJ] at `Ō`.** The same statement for `Ō` itself, which is the `n = 0` step
 of the filtration. -/
-theorem isIso_derivedColimitTensorComparison_smallPolynomialQuotient :
+theorem _root_.Stacks.CommAlgCat.isIso_derivedColimitTensorComparison_smallPolynomialQuotient :
     IsIso ((Stacks.ChaoticSite.derivedColimitTensorComparison
-        (smallPolynomialAugmentation A B (standardResolutionVarCardinal A B))).app
+        (Stacks.CommAlgCat.smallPolynomialAugmentation A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))).app
       (DerivedCategory.Q.obj
         ((HomologicalComplex.single (PresheafOfModules.{u}
-          (smallPolynomialStructurePresheaf A B (standardResolutionVarCardinal A B)))
+          (Stacks.CommAlgCat.smallPolynomialStructurePresheaf A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)))
             (ComplexShape.up ℤ) 0).obj
-          (smallPolynomialQuotientStructureModule A B
-            (standardResolutionVarCardinal A B))))) :=
-  isIso_derivedColimitTensorComparison_smallPolynomialAugmentation A B
-    (smallPolynomialQuotientStructureModule A B (standardResolutionVarCardinal A B))
+          (Stacks.CommAlgCat.smallPolynomialQuotientStructureModule A B
+            (Stacks.CommAlgCat.standardResolutionVarCardinal A B))))) :=
+  Stacks.CommAlgCat.isIso_derivedColimitTensorComparison_smallPolynomialAugmentation A B
+    (Stacks.CommAlgCat.smallPolynomialQuotientStructureModule A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))
 
 end Standard
 

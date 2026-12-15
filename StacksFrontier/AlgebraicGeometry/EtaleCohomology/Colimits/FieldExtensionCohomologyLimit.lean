@@ -25,7 +25,7 @@ generated subalgebras of `k'`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian AlgebraicGeometry Opposite
-open AlgebraicGeometry.FieldExtensionDescent
+open _root_.Stacks.AlgebraicGeometry.FieldExtensionDescent
 
 universe u
 

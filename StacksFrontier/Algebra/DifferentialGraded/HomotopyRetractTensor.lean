@@ -56,6 +56,7 @@ hypotheses.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u
 
 open scoped TensorProduct
@@ -467,3 +468,4 @@ def HomotopyRetract.tensorRight (C : DifferentialGradedAlgebra R) (ρ : Homotopy
 end Stability
 
 end DifferentialGradedAlgebra
+end Stacks

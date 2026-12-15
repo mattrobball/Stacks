@@ -54,11 +54,13 @@ so no dependent casts between homogeneous pieces arise.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.GradedCategory
+open scoped _root_.CategoryTheory
 
 universe w v u u'
 
-variable (R : Type w) [Ring R] (C : Type u) [Category.{v} C] [Preadditive C] [GradedCategory R C]
+variable (R : Type w) [Ring R] (C : Type u) [CategoryTheory.Category.{v} C] [CategoryTheory.Preadditive C] [GradedCategory R C]
 
 /-- A twisted idempotent of a graded category: a triple `(X, p, m)` of an object `X`, an
 idempotent endomorphism `p` of `X` homogeneous of degree zero, and an integer twist `m`. -/
@@ -91,9 +93,9 @@ def homSubmodule (M N : TwistedKaroubi R C) : Submodule R (M.X ⟶ N.X) where
   carrier := {a | a ∈ grade (R := R) M.X N.X (N.twist - M.twist) ∧ M.p ≫ a = a ∧ a ≫ N.p = a}
   zero_mem' := ⟨Submodule.zero_mem _, by simp, by simp⟩
   add_mem' ha hb := ⟨Submodule.add_mem _ ha.1 hb.1,
-    by rw [Preadditive.comp_add, ha.2.1, hb.2.1], by rw [Preadditive.add_comp, ha.2.2, hb.2.2]⟩
+    by rw [CategoryTheory.Preadditive.comp_add, ha.2.1, hb.2.1], by rw [CategoryTheory.Preadditive.add_comp, ha.2.2, hb.2.2]⟩
   smul_mem' r a ha := ⟨Submodule.smul_mem _ r ha.1,
-    by rw [Linear.comp_smul, ha.2.1], by rw [Linear.smul_comp, ha.2.2]⟩
+    by rw [CategoryTheory.Linear.comp_smul, ha.2.1], by rw [CategoryTheory.Linear.smul_comp, ha.2.2]⟩
 
 /-- A morphism `a : X ⟶ Y` lies in the morphism submodule of `(X, p, m)` and `(Y, q, n)` if and
 only if it is homogeneous of degree `n - m`, `p ≫ a = a` and `a ≫ q = a`. -/
@@ -111,8 +113,8 @@ theorem mem_homSubmodule_iff {M N : TwistedKaroubi R C} {a : M.X ⟶ N.X} :
   refine ⟨fun h => ⟨a, h.1, by rw [h.2.2, h.2.1]⟩, ?_⟩
   rintro ⟨c, hc, rfl⟩
   refine ⟨comp_comp_mem M.p_mem hc N.p_mem, ?_, ?_⟩
-  · rw [← Category.assoc, M.idem]
-  · rw [Category.assoc, Category.assoc, N.idem]
+  · rw [← CategoryTheory.Category.assoc, M.idem]
+  · rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, N.idem]
 
 /-- The idempotent `p` lies in the morphism submodule of `(X, p, m)` with itself. -/
 theorem p_mem_homSubmodule (M : TwistedKaroubi R C) : M.p ∈ homSubmodule M M := by
@@ -123,7 +125,7 @@ theorem p_mem_homSubmodule (M : TwistedKaroubi R C) : M.p ∈ homSubmodule M M :
 /-- The morphism submodules are closed under composition. -/
 theorem comp_mem_homSubmodule {M N P : TwistedKaroubi R C} {a : M.X ⟶ N.X} {b : N.X ⟶ P.X}
     (ha : a ∈ homSubmodule M N) (hb : b ∈ homSubmodule N P) : a ≫ b ∈ homSubmodule M P := by
-  refine ⟨?_, by rw [← Category.assoc, ha.2.1], by rw [Category.assoc, hb.2.2]⟩
+  refine ⟨?_, by rw [← CategoryTheory.Category.assoc, ha.2.1], by rw [CategoryTheory.Category.assoc, hb.2.2]⟩
   have h := comp_mem (R := R) hb.1 ha.1
   have e : P.twist - N.twist + (N.twist - M.twist) = P.twist - M.twist := by omega
   rwa [e] at h
@@ -140,13 +142,13 @@ structure Hom (M N : TwistedKaroubi R C) where
 
 /-- The twisted Karoubi envelope is a category: composition is the composition of `C`, and the
 identity of `(X, p, m)` is `p`. -/
-instance instCategory : Category.{v} (TwistedKaroubi R C) where
+instance instCategory : CategoryTheory.Category.{v} (TwistedKaroubi R C) where
   Hom := Hom
   id M := ⟨M.p, p_mem_homSubmodule M⟩
   comp f g := ⟨f.val ≫ g.val, comp_mem_homSubmodule f.property g.property⟩
   id_comp f := Hom.ext f.property.2.1
   comp_id f := Hom.ext f.property.2.2
-  assoc _ _ _ := Hom.ext (Category.assoc _ _ _)
+  assoc _ _ _ := Hom.ext (CategoryTheory.Category.assoc _ _ _)
 
 /-- Two morphisms of the twisted Karoubi envelope are equal if their underlying morphisms of `C`
 are equal. -/
@@ -216,10 +218,10 @@ instance : Module R (Hom M N) :=
 end HomModule
 
 /-- The twisted Karoubi envelope is preadditive, with the addition of `C`. -/
-instance instPreadditive : Preadditive (TwistedKaroubi R C) where
+instance instPreadditive : CategoryTheory.Preadditive (TwistedKaroubi R C) where
   homGroup M N := inferInstanceAs (AddCommGroup (Hom M N))
-  add_comp _ _ _ _ _ _ := Hom.ext (Preadditive.add_comp _ _ _ _ _ _)
-  comp_add _ _ _ _ _ _ := Hom.ext (Preadditive.comp_add _ _ _ _ _ _)
+  add_comp _ _ _ _ _ _ := Hom.ext (CategoryTheory.Preadditive.add_comp _ _ _ _ _ _)
+  comp_add _ _ _ _ _ _ := Hom.ext (CategoryTheory.Preadditive.comp_add _ _ _ _ _ _)
 
 /-- The underlying morphism of a sum is the sum of the underlying morphisms. -/
 @[simp]
@@ -242,10 +244,10 @@ theorem sub_val {M N : TwistedKaroubi R C} (f g : M ⟶ N) : (f - g).val = f.val
   rfl
 
 /-- The twisted Karoubi envelope is `R`-linear, with the scalar multiplication of `C`. -/
-instance instLinear : Linear R (TwistedKaroubi R C) where
+instance instLinear : CategoryTheory.Linear R (TwistedKaroubi R C) where
   homModule M N := inferInstanceAs (Module R (Hom M N))
-  smul_comp _ _ _ _ _ _ := Hom.ext (Linear.smul_comp _ _ _ _ _ _)
-  comp_smul _ _ _ _ _ _ := Hom.ext (Linear.comp_smul _ _ _ _ _ _)
+  smul_comp _ _ _ _ _ _ := Hom.ext (CategoryTheory.Linear.smul_comp _ _ _ _ _ _)
+  comp_smul _ _ _ _ _ _ := Hom.ext (CategoryTheory.Linear.comp_smul _ _ _ _ _ _)
 
 /-- The underlying morphism of `r • f` is `r` times the underlying morphism of `f`. -/
 @[simp]
@@ -279,7 +281,7 @@ theorem homLinearEquiv_symm_apply_val {M N : TwistedKaroubi R C} (a : homSubmodu
 
 section Functor
 
-variable {D : Type u'} [Category D] (G : D ⥤ C) (hG : ∀ {X Y : D} (f : X ⟶ Y),
+variable {D : Type u'} [CategoryTheory.Category D] (G : D ⥤ C) (hG : ∀ {X Y : D} (f : X ⟶ Y),
   G.map f ∈ grade (R := R) (G.obj X) (G.obj Y) 0)
 
 /-- The triple `(X, 𝟙, 0)` of an object of `C`. -/
@@ -288,7 +290,7 @@ def ofObj (X : C) : TwistedKaroubi R C where
   X := X
   p := 𝟙 X
   p_mem := id_mem X
-  idem := Category.comp_id _
+  idem := CategoryTheory.Category.comp_id _
   twist := 0
 
 /-- The morphisms `(X, 𝟙, 0) ⟶ (Y, 𝟙, 0)` are exactly the morphisms `X ⟶ Y` homogeneous of
@@ -296,7 +298,7 @@ degree zero. -/
 theorem mem_homSubmodule_ofObj {X Y : C} {a : X ⟶ Y} :
     a ∈ homSubmodule (ofObj (R := R) X) (ofObj (R := R) Y) ↔ a ∈ grade (R := R) X Y 0 := by
   change a ∈ grade (R := R) X Y (0 - 0) ∧ 𝟙 X ≫ a = a ∧ a ≫ 𝟙 Y = a ↔ _
-  rw [sub_self, Category.id_comp, Category.comp_id]
+  rw [sub_self, CategoryTheory.Category.id_comp, CategoryTheory.Category.comp_id]
   exact ⟨fun h => h.1, fun h => ⟨h, rfl, rfl⟩⟩
 
 /-- A functor `G : D ⥤ C` whose maps are homogeneous of degree zero induces the functor
@@ -313,3 +315,4 @@ end Functor
 end TwistedKaroubi
 
 end CategoryTheory.GradedCategory
+end Stacks

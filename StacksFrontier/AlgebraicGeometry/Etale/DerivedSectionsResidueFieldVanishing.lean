@@ -76,13 +76,13 @@ same one for which `Stacks.LocalCohomology.sectionsOverBase` is `A`-linear; `bas
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open Stacks.LocalCohomology CochainComplex.DerivedTensor
+open Stacks.LocalCohomology _root_.Stacks.CochainComplex.DerivedTensor
 
 universe u
 
@@ -112,9 +112,9 @@ restriction of `a`.** This is the hypothesis of
 `Stacks.KoszulCone.nonempty_mapHomologicalComplex_koszulTensor_iso` for the sections functor. -/
 theorem sectionsOnOpen_map_smul_id (f : V ⟶ Spec (CommRingCat.of A)) (W : V.Opens) (a : A)
     (M : SheafOfModules.{u} V.ringCatSheaf) :
-    letI := Scheme.linearOfRingHom.{u, u} V A (baseScalars A f)
+    letI := AlgebraicGeometry.Scheme.linearOfRingHom.{u, u} V A (baseScalars A f)
     (sectionsOnOpen W).map (a • 𝟙 M) = baseHomLE f W a • 𝟙 ((sectionsOnOpen W).obj M) := by
-  let _ := Scheme.linearOfRingHom.{u, u} V A (baseScalars A f)
+  let _ := AlgebraicGeometry.Scheme.linearOfRingHom.{u, u} V A (baseScalars A f)
   have hhom : (isTerminalTop.from (op W).unop).op = (homOfLE (le_top : W ≤ ⊤)).op :=
     congrArg Quiver.Hom.op (isTerminalTop.hom_ext _ _)
   ext y
@@ -132,9 +132,9 @@ theorem acyclic_koszulTensor_of_puncturedSpectrum [IsLocalRing A]
     (hg : g ≫ (LocalCohomology.puncturedSpectrum (CommRingCat.of A)).ι = f)
     {r : ℕ} (x : Fin r → A) (hspan : Ideal.span (Set.range x) = IsLocalRing.maximalIdeal A)
     (J : CochainComplex (SheafOfModules.{u} V.ringCatSheaf) ℤ) :
-    letI := Scheme.linearOfRingHom.{u, u} V A (baseScalars A f)
+    letI := AlgebraicGeometry.Scheme.linearOfRingHom.{u, u} V A (baseScalars A f)
     (Stacks.KoszulCone.koszulTensor r x J).Acyclic := by
-  let _ := Scheme.linearOfRingHom.{u, u} V A (baseScalars A f)
+  let _ := AlgebraicGeometry.Scheme.linearOfRingHom.{u, u} V A (baseScalars A f)
   have hcover : TopologicalSpace.IsOpenCover (fun i => V.basicOpen (baseHom f (x i))) :=
     iSup_basicOpen_baseHom_eq_top_puncturedSpectrum g hg x hspan
   refine Stacks.SheafOfModules.ComplexLocality.acyclic_of_isOpenCover
@@ -164,7 +164,7 @@ theorem isZero_derivedTensor_derivedSectionsOverBase_residueField [IsRegularLoca
   obtain ⟨eL⟩ := Koszul.nonempty_Q_obj_seqCochainComplex_iso_single x hreg
   rw [hspan] at eL
   obtain ⟨J, hJ, ⟨eJ⟩⟩ := exists_nonempty_Q_obj_iso_derivedSectionsOverBase A f F
-  let _ := Scheme.linearOfRingHom.{u, u} V A (baseScalars A f)
+  let _ := AlgebraicGeometry.Scheme.linearOfRingHom.{u, u} V A (baseScalars A f)
   let _ : Functor.Linear A (sectionsOverBase.{u, u} A f) := sectionsOverBase_linear A f
   set Jsh : CochainComplex (SheafOfModules.{u} V.ringCatSheaf) ℤ :=
     ((InjectiveObject.ι (SheafOfModules.{u} V.ringCatSheaf)).mapHomologicalComplex

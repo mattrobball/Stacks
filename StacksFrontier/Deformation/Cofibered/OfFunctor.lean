@@ -38,9 +38,10 @@ Remarks (9), (11) and (12) of Stacks 06GK.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
-open CategoryTheory Functor
+open _root_.CategoryTheory Functor
 
 universe v₁ u₁ w
 
@@ -79,7 +80,7 @@ theorem isCofiberedInGroupoids_ofGroupoidFunctor (F : C ⥤ Grpd.{w, w}) :
 the construction (9) applied to `F`, each set being read as a discrete groupoid. -/
 @[stacks 06GK "(11) the category cofibered in sets associated to a functor C → Sets"]
 abbrev ofSetFunctor (F : C ⥤ Type w) : BasedCategory C :=
-  ofGroupoidFunctor (F ⋙ typeToGrpd)
+  ofGroupoidFunctor (F ⋙ CategoryTheory.typeToGrpd)
 
 section Discrete
 
@@ -144,7 +145,7 @@ discrete, so it is a category cofibered in sets. -/
 @[stacks 06GK "(11) the associated category is cofibered in sets: its fibre categories are \
 discrete"]
 theorem isDiscrete_fiber_ofSetFunctor (F : C ⥤ Type w) (U : C) :
-    IsDiscrete ((ofSetFunctor F).p.Fiber U) where
+    CategoryTheory.IsDiscrete ((ofSetFunctor F).p.Fiber U) where
   subsingleton x y := ⟨fun φ ψ ↦ Fiber.hom_ext (ofSetFunctor_hom_ext _ _ (by
     have h₁ := IsHomLift.fac' (ofSetFunctor F).p (𝟙 U) (Fiber.fiberInclusion.map φ)
     have h₂ := IsHomLift.fac' (ofSetFunctor F).p (𝟙 U) (Fiber.fiberInclusion.map ψ)
@@ -154,7 +155,7 @@ theorem isDiscrete_fiber_ofSetFunctor (F : C ⥤ Type w) (U : C) :
 /-- The morphism of categories cofibered in sets induced by a morphism of functors `α : F ⟶ G`:
 it sends `(U, x)` to `(U, α_U(x))`. -/
 def ofSetFunctorMap {F G : C ⥤ Type w} (α : F ⟶ G) : ofSetFunctor F ⥤ᵇ ofSetFunctor G where
-  toFunctor := Grothendieck.map (whiskerRight α (typeToGrpd ⋙ Grpd.forgetToCat))
+  toFunctor := Grothendieck.map (whiskerRight α (CategoryTheory.typeToGrpd ⋙ Grpd.forgetToCat))
   w := Grothendieck.functor_comp_forget
 
 /-- The morphism induced by a morphism of functors sends `(U, x)` to `(U, α_U(x))`. -/
@@ -167,7 +168,7 @@ theorem ofSetFunctorMap_obj {F G : C ⥤ Type w} (α : F ⟶ G) (X : (ofSetFunct
 values on objects. -/
 theorem basedFunctor_ext_of_faithful {𝒳 𝒴 : BasedCategory C} [𝒴.p.Faithful] {φ ψ : 𝒳 ⥤ᵇ 𝒴}
     (h : ∀ X, φ.obj X = ψ.obj X) : φ = ψ := by
-  apply BasedCategory.BasedFunctor.ext'
+  apply CategoryTheory.BasedCategory.BasedFunctor.ext'
   refine CategoryTheory.Functor.ext h (fun X Y f ↦ 𝒴.p.map_injective ?_)
   have hφ := Functor.congr_hom φ.w f
   have hψ := Functor.congr_hom ψ.w f
@@ -278,3 +279,4 @@ def underlineFullyFaithful : (coyoneda : Cᵒᵖ ⥤ C ⥤ Type v₁).FullyFaith
   Coyoneda.fullyFaithful
 
 end Deformation
+end Stacks

@@ -60,6 +60,7 @@ elaborate.
 * [Stacks Project, Tag 064T](https://stacks.math.columbia.edu/tag/064T)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
@@ -73,7 +74,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -233,8 +234,9 @@ end CategoryTheory
 universe w
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 variable {A : Type u} [CommRing A]
 
@@ -322,7 +324,7 @@ degree `0` of an object `X` of `D(A)` is a finitely presented `A`-module, there 
 in degree `0` presents `H⁰(X)` against all `A`-modules.  The generators lift because `A[0]`
 corepresents `H⁰` on `D(A)` (`DerivedCategory.homologyFromSingleAddEquiv`), and the relations are
 multiplications by scalars. -/
-theorem _root_.DerivedCategory.exists_isRelativePresentation_homologyFunctor_zero
+theorem _root_.Stacks.DerivedCategory.exists_isRelativePresentation_homologyFunctor_zero
     [HasDerivedCategory.{w} (ModuleCat.{u} A)] (X : DerivedCategory (ModuleCat.{u} A))
     [Module.FinitePresentation A ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) 0).obj X)] :
     ∃ (m n : ℕ)
@@ -365,8 +367,9 @@ theorem _root_.DerivedCategory.exists_isRelativePresentation_homologyFunctor_zer
 end ModuleCat
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 variable (B S hS) in
 /-- `e`, `c` present `L` in degree zero against every object with no cohomology below zero. -/
@@ -383,13 +386,13 @@ def IsDegreeZeroPresentation {X : AlgebraicSpaces B S hS} (L : derivedModules B 
 
 section ChartModel
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- `ε^*` on a represented algebraic space is a left adjoint. -/
 theorem isLeftAdjoint_representedAssociatedModule (T : BigFppfOver B S hS)
     (hF : IsAlgebraicSpace B S hS (yoneda.obj T)) :
     (representedAssociatedModule B S hS T hF).IsLeftAdjoint :=
-  inferInstanceAs (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+  inferInstanceAs (SmallEtale.associatedModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property ⋙
       (representedSmallEtaleModuleEquivalence B S hS T).functor).IsLeftAdjoint
 
@@ -397,17 +400,17 @@ attribute [local instance] AlgebraicGeometry.Space.isLeftAdjoint_representedAsso
 
 /-- The exact functor `M ↦ ε^*(M~)` from `A`-modules to modules on `h_{Spec A}`, of which
 `AlgebraicGeometry.Space.chartModelFunctor` is the induced functor on derived categories. -/
-abbrev chartModuleFunctor {A : Type u} [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
+abbrev chartModuleFunctor {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
     (g : B.obj hA ⟶ B.obj hS) :
     ModuleCat.{u} A ⥤ Modules.{u, u} B S hS (yoneda.obj (specFppfOver B S hS hA g))
       (isAlgebraicSpace_yoneda B S hS _) :=
-  (tilde.functor (CommRingCat.of A) ⋙ Scheme.Modules.restrictFunctor
+  (AlgebraicGeometry.tilde.functor (CommRingCat.of A) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor
       (Iso.refl ((BigFppfOver.toScheme B S hS).obj (specFppfOver B S hS hA g))).hom) ⋙
     representedAssociatedModule B S hS (specFppfOver B S hS hA g) (isAlgebraicSpace_yoneda B S hS _)
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B S hS} {A : Type u} [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
+variable {B S hS} {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
   (g : B.obj hA ⟶ B.obj hS)
 
 /-- **The chart model commutes with cohomology**: `Hⁿ(ε^*(K~)) ≅ ε^*(Hⁿ(K)~)`, naturally in
@@ -416,12 +419,12 @@ def chartModelFunctorHomologyIso (n : ℤ) :
     chartModelFunctor B S hS hA g ⋙ DerivedCategory.homologyFunctor _ n ≅
       DerivedCategory.homologyFunctor (ModuleCat.{u} A) n ⋙ chartModuleFunctor B S hS hA g :=
   Functor.associator _ _ _ ≪≫
-    Functor.isoWhiskerLeft _ ((representedAssociatedModule B S hS (specFppfOver B S hS hA g)
-      (isAlgebraicSpace_yoneda B S hS _)).mapDerivedCategoryHomologyIso n) ≪≫
+    Functor.isoWhiskerLeft _ ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (representedAssociatedModule B S hS (specFppfOver B S hS hA g)
+      (isAlgebraicSpace_yoneda B S hS _)) n)) ≪≫
     (Functor.associator _ _ _).symm ≪≫
-    Functor.isoWhiskerRight ((tilde.functor (CommRingCat.of A) ⋙ Scheme.Modules.restrictFunctor
+    Functor.isoWhiskerRight ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (AlgebraicGeometry.tilde.functor (CommRingCat.of A) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor
       (Iso.refl ((BigFppfOver.toScheme B S hS).obj (specFppfOver B S hS hA g))).hom
-      ).mapDerivedCategoryHomologyIso n) _ ≪≫
+      ) n)) _ ≪≫
     Functor.associator _ _ _
 
 /-- **`M ↦ ε^*(M~)` reflects zero objects**: `M~` is quasi-coherent, `ε^*` is fully faithful on
@@ -429,7 +432,7 @@ quasi-coherent modules, and `(-)~` is fully faithful. -/
 theorem isZero_of_isZero_chartModuleFunctor_obj (M : ModuleCat.{u} A)
     (h : IsZero ((chartModuleFunctor B S hS hA g).obj M)) : IsZero M := by
   let T := specFppfOver B S hS hA g
-  let G₁ := tilde.functor (CommRingCat.of A) ⋙ Scheme.Modules.restrictFunctor
+  let G₁ := AlgebraicGeometry.tilde.functor (CommRingCat.of A) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor
       (Iso.refl ((BigFppfOver.toScheme B S hS).obj T)).hom
   have hq : (G₁.obj M).IsQuasicoherent := by
     dsimp [G₁]
@@ -441,10 +444,10 @@ theorem isZero_of_isZero_chartModuleFunctor_obj (M : ModuleCat.{u} A)
       (X := N) (Y := N) (f := ObjectProperty.homMk f₁) (g := ObjectProperty.homMk f₂)
       (h.eq_of_src _ _)
     exact congrArg (fun φ => φ.hom) this
-  have : (Scheme.Modules.restrictFunctor
+  have : (AlgebraicGeometry.Scheme.Modules.restrictFunctor
       (Iso.refl ((BigFppfOver.toScheme B S hS).obj T)).hom).Faithful :=
-    Functor.Faithful.of_iso (F := 𝟭 _) Scheme.Modules.restrictFunctorId.symm
-  have : (tilde.functor (CommRingCat.of A)).Faithful := tilde.fullyFaithfulFunctor.faithful
+    Functor.Faithful.of_iso (F := 𝟭 _) AlgebraicGeometry.Scheme.Modules.restrictFunctorId.symm
+  have : (AlgebraicGeometry.tilde.functor (CommRingCat.of A)).Faithful := AlgebraicGeometry.tilde.fullyFaithfulFunctor.faithful
   have : G₁.Faithful := Functor.Faithful.comp _ _
   exact (IsZero.iff_id_eq_zero _).2 (G₁.map_injective (hN _ _))
 
@@ -469,7 +472,7 @@ attribute [local instance] AlgebraicGeometry.Space.additive_chartModelFunctor
 theorem isLE_chartModelFunctor_obj (K : DerivedCategory (ModuleCat.{u} A)) (n : ℤ) [K.IsLE n] :
     ((chartModelFunctor B S hS hA g).obj K).IsLE n := by
   have := Stacks.Homology.isLE_mapDerivedCategory_obj
-    (tilde.functor (CommRingCat.of A) ⋙ Scheme.Modules.restrictFunctor
+    (AlgebraicGeometry.tilde.functor (CommRingCat.of A) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor
       (Iso.refl ((BigFppfOver.toScheme B S hS).obj (specFppfOver B S hS hA g))).hom) K n
   exact Stacks.Homology.isLE_mapDerivedCategory_obj (representedAssociatedModule B S hS
     (specFppfOver B S hS hA g) (isAlgebraicSpace_yoneda B S hS _)) _ n
@@ -515,10 +518,10 @@ theorem exists_isDegreeZeroPresentation_chartModelFunctor (P : CochainComplex (M
         (F.map (e₀ j))) (fun i j => (DerivedCategory.homologyFunctor _ 0).map (F.map (c₀ i j)))
       (fun j => (η.inv.naturality (e₀ j)).trans rfl)
       (fun i j => (η.inv.naturality (c₀ i j)).trans rfl)
-  have hpres₂ : IsRelativePresentation (fun G => G.IsGE 0) (fun j => F.map (e₀ j))
+  have hpres₂ : CategoryTheory.IsRelativePresentation (fun G => G.IsGE 0) (fun j => F.map (e₀ j))
       (fun i j => F.map (c₀ i j)) :=
-    IsRelativePresentation.of_homologyFunctor
-      (fun i => sum_map_comp_eq_zero F _ _ (hrel₀ i)) hpres₁
+    CategoryTheory.IsRelativePresentation.of_homologyFunctor
+      (fun i => CategoryTheory.sum_map_comp_eq_zero F _ _ (hrel₀ i)) hpres₁
   let a : F.obj U₀ ≅ structureObject B S hS (schemeSpace (specFppfOver B S hS hA g)) :=
     chartModelFunctorSingleIso B S hS hA g 0 ≪≫
       (shiftFunctorZero' _ (-0 : ℤ) (by simp)).app _
@@ -544,7 +547,7 @@ carrying `L` to the chart model `ε^*(P~)` of a bounded above complex of finite 
 `𝒪` to `𝒪` and objects in degrees `≥ 0` to objects in degrees `≥ 0`; there
 `AlgebraicGeometry.Space.exists_isDegreeZeroPresentation_chartModelFunctor` applies. -/
 theorem exists_isDegreeZeroPresentation (V : BigFppfOver B S hS)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (L : derivedModules B S hS ((schemeSpaceFunctor B S hS).obj V))
     (hL : (smallEtaleRingedSite B S hS _
         ((schemeSpaceFunctor B S hS).obj V).property).IsPseudoCoherent L)
@@ -553,9 +556,9 @@ theorem exists_isDegreeZeroPresentation (V : BigFppfOver B S hS)
       (c : Fin n → Fin m → (structureObject B S hS ((schemeSpaceFunctor B S hS).obj V) ⟶
         structureObject B S hS _)),
       IsDegreeZeroPresentation B S hS L e c := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hV
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hV
   let eX := ((BigFppfOver.toScheme B S hS).obj V).isoSpec
-  have hA : B.Contains (Spec (CommRingCat.of Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))) :=
+  have hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))) :=
     lt_of_le_of_lt (Scheme.size_le_of_mono_quasiCompact eX.inv) V.left.property
   let gA : B.obj hA ⟶ B.obj hS := ObjectProperty.homMk eX.inv ≫ V.hom
   let eV : specFppfOver B S hS hA gA ≅ V :=
@@ -595,9 +598,9 @@ theorem exists_isDegreeZeroPresentation (V : BigFppfOver B S hS)
   obtain ⟨m, n, e', c', h'⟩ := exists_isDegreeZeroPresentation_chartModelFunctor hA gA P hP hLE
   let uO : Ψ.obj (structureObject B S hS Vs) ≅ structureObject B S hS Ys :=
     smallEtaleDerivedPullStructureIso B S hS φ
-  have h'' : IsRelativePresentation (fun G => G.IsGE 0)
+  have h'' : CategoryTheory.IsRelativePresentation (fun G => G.IsGE 0)
       (fun j => uO.hom ≫ e' j ≫ uL.inv) (fun i j => uO.hom ≫ c' i j ≫ uO.inv) :=
-    IsRelativePresentation.of_iso h' uO.symm uL.symm _ _
+    CategoryTheory.IsRelativePresentation.of_iso h' uO.symm uL.symm _ _
       (fun j => (Iso.inv_hom_id_assoc uO _).symm) (fun i j => (Iso.inv_hom_id_assoc uO _).symm)
   have hGE : ∀ G : derivedModules B S hS Vs, G.IsGE 0 → (Ψ.obj G).IsGE 0 := fun G hG => by
     have := etaleModulePullback_additive.{u, u} B S hS φ hφ
@@ -610,9 +613,10 @@ theorem exists_isDegreeZeroPresentation (V : BigFppfOver B S hS)
     exact DerivedCategory.TStructure.t.isGE_of_iso eG 0
   refine ⟨m, n, fun j => hΨ.preimage (uO.hom ≫ e' j ≫ uL.inv),
     fun i j => hΨ.preimage (uO.hom ≫ c' i j ≫ uO.inv),
-    IsRelativePresentation.of_fullyFaithful (T' := fun G => G.IsGE 0) hΨ hGE ?_⟩
+    CategoryTheory.IsRelativePresentation.of_fullyFaithful (T' := fun G => G.IsGE 0) hΨ hGE ?_⟩
   simpa only [Functor.FullyFaithful.map_preimage] using h''
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

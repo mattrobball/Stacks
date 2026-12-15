@@ -230,7 +230,7 @@ abbrev restrictionOnHomotopy :
 categories. -/
 abbrev homotopyAdjunction :
     lowerShriekOnHomotopy.{m} J K f O ⊣ restrictionOnHomotopy.{m} J K f O :=
-  (adjunctionModules.{m} J K f O).mapHomotopyCategory (ComplexShape.up ℤ)
+  (CategoryTheory.Adjunction.mapHomotopyCategory (adjunctionModules.{m} J K f O) (ComplexShape.up ℤ))
 
 /-- Restriction of sheaves of modules, induced on the unbounded derived categories by
 exactness. -/
@@ -404,9 +404,9 @@ theorem extAcyclic_extensionByZeroUnit_of_abelian (U : C)
         (extensionByZeroUnitAb.{max u₁ u₂ v₁ v₂ r t} J U)
         ((SheafOfModules.toSheaf (Stacks.SheafOfModules.inverseImageRing J K f O)).obj
           ((restrictionModules.{max u₁ u₂ v₁ v₂ r t} J K f O).obj I)) n)) :
-    (adjunctionModules.{max u₁ u₂ v₁ v₂ r t} J K f O).extAcyclic
+    (CategoryTheory.Adjunction.extAcyclic (adjunctionModules.{max u₁ u₂ v₁ v₂ r t} J K f O)
       (Stacks.SheafOfModules.extensionByZeroUnit.{u₁, v₁, r, max u₂ v₂ t}
-        (Stacks.SheafOfModules.inverseImageRing J K f O) U) :=
+        (Stacks.SheafOfModules.inverseImageRing J K f O) U)) :=
   fun I hI n hn =>
     subsingleton_ext_extensionByZeroUnit_of_abelian.{max u₂ v₂ t} J
       (Stacks.SheafOfModules.inverseImageRing J K f O) U
@@ -439,12 +439,12 @@ theorem lowerShriekModules_acyclic_of_abelian
     (hLac : L.Acyclic) :
     (((lowerShriekModules.{max u₁ u₂ v₁ v₂ r t} J K f O).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj L).Acyclic := by
-  refine (adjunctionModules.{max u₁ u₂ v₁ v₂ r t} J K f O).map_acyclic_of_extAcyclic L a hLac
+  refine (CategoryTheory.Adjunction.map_acyclic_of_extAcyclic (adjunctionModules.{max u₁ u₂ v₁ v₂ r t} J K f O) L a hLac)
     fun n => ?_
   obtain ⟨ι, U, ⟨e⟩⟩ := hLP n
-  exact (adjunctionModules.{max u₁ u₂ v₁ v₂ r t} J K f O).extAcyclic_of_iso e
-    ((adjunctionModules.{max u₁ u₂ v₁ v₂ r t} J K f O).extAcyclic_coproduct _
-      fun i => extAcyclic_extensionByZeroUnit_of_abelian.{t} J K f O (U i) (hExt (U i)))
+  exact (CategoryTheory.Adjunction.extAcyclic_of_iso (adjunctionModules.{max u₁ u₂ v₁ v₂ r t} J K f O) e
+    ((CategoryTheory.Adjunction.extAcyclic_coproduct (adjunctionModules.{max u₁ u₂ v₁ v₂ r t} J K f O) _)
+      fun i => extAcyclic_extensionByZeroUnit_of_abelian.{t} J K f O (U i) (hExt (U i))))
 
 end Acyclicity
 
@@ -513,7 +513,7 @@ theorem isLeftDerivedFunctor_derivedLowerShriek_comp_of_acyclic
   have := hasExactColimitsOfShape_nat.{max u₁ u₂ v₁ v₂ r t}
     (Stacks.SheafOfModules.inverseImageRing J K f O)
   have := hasExactColimitsOfShape_nat.{max u₁ u₂ v₁ v₂ r t} O
-  exact Functor.isLeftDerivedFunctor_comp_of_acyclic_mapHomologicalComplex
+  exact CategoryTheory.Functor.isLeftDerivedFunctor_comp_of_acyclic_mapHomologicalComplex
     (lowerShriekModules.{max u₁ u₂ v₁ v₂ r t} J K f O)
     (IsSumOfExtensionByZeroUnits.{max u₂ v₂ t} J
       (Stacks.SheafOfModules.inverseImageRing J K f O))

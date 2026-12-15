@@ -84,7 +84,7 @@ theorem forgetToAbelian_precomp_bijective_of_isTorsionFree
   let F := (etaleAbelianSheafExtend.{u, r} Λ X).mapHomotopyCategory (.up ℤ)
   let Q := HomotopyCategory.quotient (EtaleAbelianSheaves.{u, r} X) (.up ℤ)
   apply adjunction_precomp_bijective
-    ((etaleAbelianExtendForgetAdj.{u, r} Λ X).mapHomotopyCategory (.up ℤ))
+    ((CategoryTheory.Adjunction.mapHomotopyCategory (etaleAbelianExtendForgetAdj.{u, r} Λ X) (.up ℤ)))
   have hiso : IsIso (DerivedCategory.Qh.map (F.map (Q.map q))) := by
     apply Localization.inverts DerivedCategory.Qh (HomotopyCategory.quasiIso _ (.up ℤ))
     change HomotopyCategory.quasiIso _ (.up ℤ)
@@ -122,7 +122,7 @@ theorem qh_map_bijective_of_isLE_of_isTorsionFree
   have : CochainComplex.IsLE L n := (CochainComplex.isLE_iff L n).mpr (fun i hi =>
     let := hqs.quasiIsoAt i
     (exactAt_iff_of_quasiIsoAt s i).mpr (K.exactAt_of_isLE n i hi))
-  obtain ⟨P, p, hp, hP⟩ := exists_isTorsionFree_resolution_of_isLE X.smallEtaleTopology L n
+  obtain ⟨P, p, hp, hP⟩ := CategoryTheory.exists_isTorsionFree_resolution_of_isLE X.smallEtaleTopology L n
   refine ⟨Q.obj P, Q.map p, (HomotopyCategory.quotient_map_mem_quasiIso_iff p).mpr hp, ?_⟩
   let e := ((etaleModuleForgetToAbelian.{u, r} Λ X).mapHomotopyCategoryFactors (.up ℤ)).app I
   have hb : Function.Bijective

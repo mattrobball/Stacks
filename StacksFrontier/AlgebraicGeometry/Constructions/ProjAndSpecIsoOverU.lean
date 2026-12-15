@@ -83,20 +83,20 @@ variable {A : Type u} {σ : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClas
 /-- **The ring map `A ⟶ (B[1/σ f · ψ f])₀`** through which the structure morphism `L ⟶ X` acts
 on functions over the standard open `D(f)`: the identification `σ : A ≃ B₀` followed by the
 inclusion of `B₀` in the degree-zero part of the localization of `B` at `σ f · ψ f`. -/
-def awayHom (f : A) : A →+* HomogeneousLocalization.Away (grading 𝒜) (sigmaMulPsi 𝒜 f) :=
-  (HomogeneousLocalization.fromZeroRingHom (grading 𝒜)
+def awayHom (f : A) : A →+* HomogeneousLocalization.Away (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f) :=
+  (HomogeneousLocalization.fromZeroRingHom (Truncation.grading 𝒜)
     (Submonoid.powers (sigmaMulPsi 𝒜 f))).comp (sigma 𝒜).toRingHom
 
 /-- The value of `awayHom 𝒜 f a` in the localization of `B` is the fraction `σ a / 1`. -/
 theorem val_awayHom (a : A) :
     (awayHom 𝒜 f a).val =
-      Localization.mk ((sigma 𝒜 a : grading 𝒜 0) : TruncationRing 𝒜) 1 :=
+      Localization.mk ((sigma 𝒜 a : Truncation.grading 𝒜 0) : TruncationRing 𝒜) 1 :=
   rfl
 
 /-- The fraction `ψ f / (σ f · ψ f)`, which inverts the image of `σ f`. -/
 def awayInvSigma (hf : f ∈ 𝒜 d) :
-    HomogeneousLocalization.Away (grading 𝒜) (sigmaMulPsi 𝒜 f) :=
-  HomogeneousLocalization.Away.mk (grading 𝒜) (sigmaMulPsi_mem_grading 𝒜 d hf) 1 (psi 𝒜 f)
+    HomogeneousLocalization.Away (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f) :=
+  HomogeneousLocalization.Away.mk (Truncation.grading 𝒜) (sigmaMulPsi_mem_grading 𝒜 d hf) 1 (psi 𝒜 f)
     (by simpa using (psi 𝒜).map_mem hf)
 
 /-- **The image of `f` in `(B[1/σ f · ψ f])₀` is a unit**, with inverse `ψ f / (σ f · ψ f)`:
@@ -114,7 +114,7 @@ theorem isUnit_awayHom_self (hf : f ∈ 𝒜 d) : IsUnit (awayHom 𝒜 f f) := b
 
 /-- **The factorization `A[1/f] ⟶ (B[1/σ f · ψ f])₀`** of the map on functions. -/
 def awayLocHom (hf : f ∈ 𝒜 d) :
-    Localization.Away f →+* HomogeneousLocalization.Away (grading 𝒜) (sigmaMulPsi 𝒜 f) :=
+    Localization.Away f →+* HomogeneousLocalization.Away (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f) :=
   IsLocalization.Away.lift f (g := awayHom 𝒜 f) (isUnit_awayHom_self 𝒜 d hf)
 
 /-- `awayLocHom` factors `awayHom` through the localization map `A ⟶ A[1/f]`. -/
@@ -165,7 +165,7 @@ theorem bijective_awayLocHom (hf : f ∈ 𝒜 d) : Function.Bijective (awayLocHo
 /-- **On the chart `Spec (B[1/σ f · ψ f])₀` of `L` the structure morphism `L ⟶ X` is `Spec` of
 the map on functions**, factored through `A[1/f]`. -/
 theorem awayι_comp_toSpecA (hf : f ∈ 𝒜 d) (hd : 0 < d) :
-    Proj.awayι (grading 𝒜) (sigmaMulPsi 𝒜 f) (sigmaMulPsi_mem_grading 𝒜 d hf) hd ≫
+    Proj.awayι (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f) (sigmaMulPsi_mem_grading 𝒜 d hf) hd ≫
         toSpecA 𝒜 =
       Spec.map (CommRingCat.ofHom (awayLocHom 𝒜 d hf)) ≫
         Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away f))) := by
@@ -186,10 +186,10 @@ private theorem exists_iso_comp_ι {X Y : Scheme} (g : X ⟶ Y) [IsOpenImmersion
 homogeneous element of positive degree. -/
 theorem isIso_toSpecA_restrict_specBasicOpen (hf : f ∈ 𝒜 d) (hd : 0 < d) :
     IsIso (toSpecA 𝒜 ∣_ ProjAndSpec.specBasicOpen f) := by
-  have hg : sigmaMulPsi 𝒜 f ∈ grading 𝒜 d := sigmaMulPsi_mem_grading 𝒜 d hf
+  have hg : sigmaMulPsi 𝒜 f ∈ Truncation.grading 𝒜 d := sigmaMulPsi_mem_grading 𝒜 d hf
   have hiso : IsIso (CommRingCat.ofHom (awayLocHom 𝒜 d hf)) :=
     (ConcreteCategory.isIso_iff_bijective _).mpr (bijective_awayLocHom 𝒜 d hf)
-  obtain ⟨e, hfac⟩ := exists_iso_comp_ι (Proj.awayι (grading 𝒜) (sigmaMulPsi 𝒜 f) hg hd)
+  obtain ⟨e, hfac⟩ := exists_iso_comp_ι (Proj.awayι (Truncation.grading 𝒜) (sigmaMulPsi 𝒜 f) hg hd)
     (toSpecA 𝒜 ⁻¹ᵁ ProjAndSpec.specBasicOpen f) <| by
       rw [Proj.opensRange_awayι]
       exact (toSpecA_preimage_specBasicOpen 𝒜 f d hf).symm

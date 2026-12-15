@@ -32,11 +32,13 @@ decomposition of `C` into separable field extensions of `K`,
 
 @[expose] public section
 
-open scoped TensorProduct
+namespace Stacks
+open scoped _root_.TensorProduct
 
 universe u v
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 /-- **A finite étale algebra unramified over a discrete valuation ring has a finite étale
 model.** Let `R` be a discrete valuation ring with fraction field `K` and `C` a finite étale
@@ -117,3 +119,4 @@ theorem IsUnramifiedWithRespectTo.of_ringEquiv
         ((isUnramifiedWithRespectTo_iff_etale_integralClosure A K L _).mp h)))
 
 end IsDiscreteValuationRing
+end Stacks

@@ -90,7 +90,7 @@ of `Symⁿ`, which holds here by construction rather than being proved.
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace Opposite
-open PresheafOfModules (symPowInt symPowIntGradedAlgebra symPowIntGen
+open _root_.Stacks.PresheafOfModules (symPowInt symPowIntGradedAlgebra symPowIntGen
   symPowIntOne sheafifyUnit sheafifyRestrict symPowIntVal
   symPowIntVal_injective)
 
@@ -99,7 +99,7 @@ universe v u w
 /-- **Membership in the span of a set transfers to the subtype of a submodule containing it.**
 If `S ⊆ p` and `p ⊆ span R S`, then every element of `p`, read in the subtype, lies in the span
 of the preimage of `S`. -/
-theorem Submodule.mem_span_preimage_subtype {R M : Type*} [Semiring R] [AddCommMonoid M]
+theorem _root_.Stacks.Submodule.mem_span_preimage_subtype {R M : Type*} [Semiring R] [AddCommMonoid M]
     [Module R M] (p : Submodule R M) (S : Set M) (hS : S ⊆ (p : Set M))
     (hp : (p : Set M) ⊆ Submodule.span R S) (m : p) :
     m ∈ Submodule.span R (p.subtype ⁻¹' S) := by
@@ -119,56 +119,56 @@ variable {C : Type u} [Category.{v} C] {O : Cᵒᵖ ⥤ CommRingCat.{w}}
 
 /-- The ordered product of `n` local sections of `F`, as a local section of the sectionwise
 degree-`n` symmetric power. -/
-noncomputable def symmetricAlgebraProd (n : ℕ) (Y : Cᵒᵖ) (t : Fin n → F.obj Y) :
+noncomputable def _root_.Stacks.PresheafOfModules.symmetricAlgebraProd (n : ℕ) (Y : Cᵒᵖ) (t : Fin n → F.obj Y) :
     (symPowInt (n : ℤ) F).obj Y :=
   ⟨∏ i : Fin n, SymmetricAlgebra.ι ((O ⋙ forget₂ _ RingCat).obj Y) (F.obj Y) (t i),
-    SymmetricAlgebra.prod_ι_mem _ t⟩
+    Stacks.SymmetricAlgebra.prod_ι_mem _ t⟩
 
 /-- The underlying element of `symmetricAlgebraProd n Y t` in the symmetric algebra of
 `F.obj Y` is the product of the generators `ι (t i)`. -/
-theorem symPowIntVal_prod (n : ℕ) (Y : Cᵒᵖ) (t : Fin n → F.obj Y) :
-    symPowIntVal (F.symmetricAlgebraProd n Y t) =
+theorem _root_.Stacks.PresheafOfModules.symPowIntVal_prod (n : ℕ) (Y : Cᵒᵖ) (t : Fin n → F.obj Y) :
+    symPowIntVal ((Stacks.PresheafOfModules.symmetricAlgebraProd F n Y t)) =
       ∏ i : Fin n, SymmetricAlgebra.ι ((O ⋙ forget₂ _ RingCat).obj Y) (F.obj Y) (t i) := rfl
 
 /-- The empty ordered product is the unit of the sectionwise symmetric algebra. -/
-theorem symmetricAlgebraProd_zero (Y : Cᵒᵖ) (t : Fin 0 → F.obj Y) :
-    F.symmetricAlgebraProd 0 Y t = (symPowIntOne F).eval Y :=
+theorem _root_.Stacks.PresheafOfModules.symmetricAlgebraProd_zero (Y : Cᵒᵖ) (t : Fin 0 → F.obj Y) :
+    (Stacks.PresheafOfModules.symmetricAlgebraProd F 0 Y t) = (symPowIntOne F).eval Y :=
   symPowIntVal_injective (0 : ℤ) F (by
-    rw [symPowIntVal_prod, PresheafOfModules.symPowIntVal_one]
+    rw [Stacks.PresheafOfModules.symPowIntVal_prod, Stacks.PresheafOfModules.symPowIntVal_one]
     exact Fin.prod_univ_zero _)
 
 /-- The ordered product of `n + 1` sections is the product of the first `n` with the last. -/
-theorem symmetricAlgebraProd_succ (n : ℕ) (Y : Cᵒᵖ) (t : Fin (n + 1) → F.obj Y) :
-    F.symmetricAlgebraProd (n + 1) Y t =
+theorem _root_.Stacks.PresheafOfModules.symmetricAlgebraProd_succ (n : ℕ) (Y : Cᵒᵖ) (t : Fin (n + 1) → F.obj Y) :
+    (Stacks.PresheafOfModules.symmetricAlgebraProd F (n + 1) Y t) =
       ((symPowIntGradedAlgebra F).mul (n : ℤ) 1).app Y
-        (F.symmetricAlgebraProd n Y fun i => t i.castSucc)
+        ((Stacks.PresheafOfModules.symmetricAlgebraProd F n Y) fun i => t i.castSucc)
         (PresheafOfModules.Hom.app (symPowIntGen F) Y (t (Fin.last n))) :=
   symPowIntVal_injective ((n + 1 : ℕ) : ℤ) F (by
-    simp only [symmetricAlgebraProd]
+    simp only [Stacks.PresheafOfModules.symmetricAlgebraProd]
     exact Fin.prod_univ_castSucc _)
 
 /-- **The sectionwise degree-`n` symmetric power is spanned by the ordered products of `n`
 degree-one sections.** This is `SymmetricAlgebra.symmetricPower_eq_span_prod_ι` read inside the
 submodule it describes. -/
-theorem mem_span_range_symmetricAlgebraProd (n : ℕ) (Y : Cᵒᵖ)
+theorem _root_.Stacks.PresheafOfModules.mem_span_range_symmetricAlgebraProd (n : ℕ) (Y : Cᵒᵖ)
     (x : (symPowInt (n : ℤ) F).obj Y) :
     x ∈ Submodule.span ((O ⋙ forget₂ _ RingCat).obj Y)
-      (Set.range fun t : Fin n → F.obj Y => F.symmetricAlgebraProd n Y t) := by
-  have hpre : (SymPow.symmetricPowerInt (n : ℤ) ((O ⋙ forget₂ CommRingCat RingCat).obj Y)
+      (Set.range fun t : Fin n → F.obj Y => (Stacks.PresheafOfModules.symmetricAlgebraProd F n Y t)) := by
+  have hpre : (Stacks.SymPow.symmetricPowerInt (n : ℤ) ((O ⋙ forget₂ CommRingCat RingCat).obj Y)
           (F.obj Y)).subtype ⁻¹'
         (Set.range fun t : Fin n → F.obj Y =>
           ∏ i : Fin n,
             SymmetricAlgebra.ι ((O ⋙ forget₂ CommRingCat RingCat).obj Y) (F.obj Y) (t i)) =
-      Set.range fun t : Fin n → F.obj Y => F.symmetricAlgebraProd n Y t := by
+      Set.range fun t : Fin n → F.obj Y => (Stacks.PresheafOfModules.symmetricAlgebraProd F n Y t) := by
     ext y
     exact ⟨fun ⟨t, ht⟩ => ⟨t, Subtype.ext ht⟩, fun ⟨t, h⟩ => ⟨t, congrArg Subtype.val h⟩⟩
-  refine hpre ▸ Submodule.mem_span_preimage_subtype _ _ ?_ ?_ x
+  refine hpre ▸ Stacks.Submodule.mem_span_preimage_subtype _ _ ?_ ?_ x
   · rintro - ⟨t, rfl⟩
-    exact SymmetricAlgebra.prod_ι_mem _ t
+    exact Stacks.SymmetricAlgebra.prod_ι_mem _ t
   · intro y hy
-    have h2 : y ∈ SymPow.symmetricPower n ((O ⋙ forget₂ CommRingCat RingCat).obj Y)
+    have h2 : y ∈ Stacks.SymPow.symmetricPower n ((O ⋙ forget₂ CommRingCat RingCat).obj Y)
         (F.obj Y) := hy
-    rw [SymmetricAlgebra.symmetricPower_eq_span_prod_ι] at h2
+    rw [Stacks.SymmetricAlgebra.symmetricPower_eq_span_prod_ι] at h2
     exact h2
 
 end PresheafOfModules
@@ -194,7 +194,7 @@ product with the sectionwise recursion of `PresheafOfModules.symmetricAlgebraPro
 step. -/
 theorem symmetricSituationUnit_symmetricAlgebraProd (V : X.Opens) :
     ∀ (n : ℕ) (t : Fin n → F.val.obj (op V)),
-      symmetricSituationUnit X F hqc (n : ℤ) V (F.val.symmetricAlgebraProd n (op V) t) =
+      symmetricSituationUnit X F hqc (n : ℤ) V ((Stacks.PresheafOfModules.symmetricAlgebraProd F.val n (op V) t)) =
         (symmetricSituation X F hqc).homogeneousPow V n fun i =>
           symmetricSituationUnit X F hqc 1 V
             (PresheafOfModules.Hom.app (symPowIntGen F.val) (op V) (t i)) := by
@@ -203,13 +203,13 @@ theorem symmetricSituationUnit_symmetricAlgebraProd (V : X.Opens) :
   | zero =>
       intro t
       exact (congrArg (symmetricSituationUnit X F hqc ((0 : ℕ) : ℤ) V)
-          (F.val.symmetricAlgebraProd_zero (op V) t)).trans
+          ((Stacks.PresheafOfModules.symmetricAlgebraProd_zero F.val (op V) t))).trans
         ((symPowIntGradedAlgebra F.val).sheafify_one_eval
           (𝟙 X.ringCatSheaf.obj) (op V)).symm
   | succ n ih =>
       intro t
       exact (congrArg (symmetricSituationUnit X F hqc ((n + 1 : ℕ) : ℤ) V)
-          (F.val.symmetricAlgebraProd_succ n (op V) t)).trans
+          ((Stacks.PresheafOfModules.symmetricAlgebraProd_succ F.val n (op V) t))).trans
         (((symPowIntGradedAlgebra F.val).sheafify_mul_unit
             (𝟙 X.ringCatSheaf.obj) (n : ℤ) 1 (op V) _ _).symm.trans
           (congrArg
@@ -228,7 +228,7 @@ then so does the image of every element of the span.
 It is stated at a variable sheaf of rings on purpose: there is exactly one spelling of the ring
 of sections in sight, so no instance search has to cross the three spellings this file would
 otherwise meet. -/
-theorem PresheafOfModules.mem_of_mem_span_of_forall {C : Type u} [Category.{v} C]
+theorem _root_.Stacks.PresheafOfModules.mem_of_mem_span_of_forall {C : Type u} [Category.{v} C]
     {R₀ : Cᵒᵖ ⥤ RingCat.{w}} {M N : PresheafOfModules.{w} R₀} (φ : M ⟶ N) (Y : Cᵒᵖ)
     (p : Submodule (R₀.obj Y) (N.obj Y)) (S : Set (M.obj Y))
     (hS : ∀ y ∈ S, PresheafOfModules.Hom.app φ Y y ∈ p) {m : M.obj Y}
@@ -254,7 +254,7 @@ theorem symmetricSituationUnit_mem_of_forall
     (p : Submodule Γ((symmetricSituation X F hqc).base, V)
       Γ((symmetricSituation X F hqc).pieceModules (n : ℤ), V))
     (hp : ∀ t : Fin n → F.val.obj (op V),
-      symmetricSituationUnit X F hqc (n : ℤ) V (F.val.symmetricAlgebraProd n (op V) t) ∈ p)
+      symmetricSituationUnit X F hqc (n : ℤ) V ((Stacks.PresheafOfModules.symmetricAlgebraProd F.val n (op V) t)) ∈ p)
     (m : (symPowInt (n : ℤ) F.val).obj (op V)) :
     symmetricSituationUnit X F hqc (n : ℤ) V m ∈ p :=
   PresheafOfModules.mem_of_mem_span_of_forall
@@ -262,7 +262,7 @@ theorem symmetricSituationUnit_mem_of_forall
     (fun _ hy => by
       obtain ⟨t, rfl⟩ := hy
       exact hp t)
-    (F.val.mem_span_range_symmetricAlgebraProd n (op V) m)
+    ((Stacks.PresheafOfModules.mem_span_range_symmetricAlgebraProd F.val n (op V) m))
 
 /-- **Every section of a homogeneous piece is a combination of ordered products of degree-one
 sections**, locally, where it is in the image of the sheafification unit. -/

@@ -40,8 +40,8 @@ open CategoryTheory
 
 universe u u₁ v₁
 
-attribute [local instance] SheafOfModules.GradedAlgebra.sectionsGOne
-  SheafOfModules.GradedAlgebra.sectionsGMul SheafOfModules.GradedAlgebra.sectionsGRing
+attribute [local instance] Stacks.SheafOfModules.GradedAlgebra.sectionsGOne
+  Stacks.SheafOfModules.GradedAlgebra.sectionsGMul Stacks.SheafOfModules.GradedAlgebra.sectionsGRing
 
 namespace Stacks.ChaoticSite
 

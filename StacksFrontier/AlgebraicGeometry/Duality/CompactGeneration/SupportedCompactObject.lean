@@ -61,7 +61,7 @@ carrying the binder.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
-attribute [local instance] SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -128,7 +128,7 @@ instance : (toQuasiCoherent X T).Additive :=
 /-- **Compactness in `D_QCoh(𝒪_X)` implies compactness in `D_{QCoh,T}(𝒪_X)`.** -/
 theorem isCompactObject_of_isCompactObject_toQuasiCoherent
     (K : QuasiCoherentSupportedDerivedCategory X T)
-    (hK : IsCompactObject.{u} ((toQuasiCoherent X T).obj K)) : IsCompactObject.{u} K :=
+    (hK : CategoryTheory.IsCompactObject.{u} ((toQuasiCoherent X T).obj K)) : CategoryTheory.IsCompactObject.{u} K :=
   CategoryTheory.isCompactObject_of_fullyFaithful (toQuasiCoherent X T) K hK
 
 /-! ### Perfectness, as a property of the supported category -/
@@ -145,7 +145,7 @@ theorem isStableUnderRetracts_isPerfect :
     ObjectProperty.IsStableUnderRetracts
       (show ObjectProperty (DerivedCategory (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace)) from
         fun K => IsPerfect (X := X.toRingedSpace) K) :=
-  have : ObjectProperty.IsSaturated (isPerfectProperty X) :=
+  have : CategoryTheory.ObjectProperty.IsSaturated (isPerfectProperty X) :=
     Stacks.Perfect.BoundedLocallyFreeComplexes.isSaturated_isPerfect_of_biprod
       Stacks.Cohomology.TorAmplitude.isPerfect_of_biprod
   CategoryTheory.ObjectProperty.isStableUnderRetracts_of_isSaturated_of_isClosedUnderIsomorphisms _
@@ -156,24 +156,24 @@ theorem isStableUnderRetracts_isPerfect :
 quasi-separated. -/
 theorem isCompactObject_of_isPerfect [CompactSpace X] [QuasiSeparatedSpace X]
     (K : QuasiCoherentSupportedDerivedCategory X T)
-    (hK : IsPerfect (X := X.toRingedSpace) K.obj) : IsCompactObject.{u} K :=
+    (hK : IsPerfect (X := X.toRingedSpace) K.obj) : CategoryTheory.IsCompactObject.{u} K :=
   isCompactObject_of_isCompactObject_toQuasiCoherent X T K
-    (_root_.AlgebraicGeometry.isCompactObject_of_isPerfect X ((toQuasiCoherent X T).obj K) hK)
+    (AlgebraicGeometry.isCompactObject_of_isPerfect X ((toQuasiCoherent X T).obj K) hK)
 
 /-- **A compact object of `D_{QCoh,T}(𝒪_X)` is perfect**, given a perfect generator `E` of that
 category. -/
 theorem isPerfect_of_isCompactObject
     (E : QuasiCoherentSupportedDerivedCategory X T)
     (hE : IsPerfect (X := X.toRingedSpace) E.obj)
-    (hEcompact : IsCompactObject.{u} E)
-    (hgen : (ObjectProperty.singleton E).IsWeakTriangulatedGenerator)
-    (K : QuasiCoherentSupportedDerivedCategory X T) (hK : IsCompactObject.{u} K) :
+    (hEcompact : CategoryTheory.IsCompactObject.{u} E)
+    (hgen : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E)))
+    (K : QuasiCoherentSupportedDerivedCategory X T) (hK : CategoryTheory.IsCompactObject.{u} K) :
     IsPerfect (X := X.toRingedSpace) K.obj := by
   have := hasCoproducts_quasiCoherentSupportedDerivedCategory X T
   have := hEcompact
   have hclassical : (ObjectProperty.singleton E).triangEnvelope =
-      IsCompactObject.{u, _, _} (C := QuasiCoherentSupportedDerivedCategory X T) :=
-    (isWeakTriangulatedGenerator_iff_triangEnvelope_eq_isCompactObject_and_isCompactlyGenerated
+      CategoryTheory.IsCompactObject.{u, _, _} (C := QuasiCoherentSupportedDerivedCategory X T) :=
+    (CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_iff_triangEnvelope_eq_isCompactObject_and_isCompactlyGenerated
       E).mp hgen |>.1
   let P : ObjectProperty (DerivedCategory (SheafOfModules.{u} X.ringCatSheaf)) :=
     fun L ↦ IsPerfect (X := X.toRingedSpace) L
@@ -218,7 +218,7 @@ and, with the generator given, `Stacks.Duality.Supported.isPerfect_of_isCompactO
 theorem isCompactObject_iff_isPerfect [CompactSpace X] [QuasiSeparatedSpace X]
     (hT : IsClosed T) (hTc : IsCompact Tᶜ)
     (K : QuasiCoherentSupportedDerivedCategory X T) :
-    IsCompactObject.{u} K ↔ IsPerfect (X := X.toRingedSpace) K.obj := by
+    CategoryTheory.IsCompactObject.{u} K ↔ IsPerfect (X := X.toRingedSpace) K.obj := by
   obtain ⟨E, hE, hgen⟩ :=
     Stacks.Rouquier.exists_isPerfect_isWeakTriangulatedGenerator_supported X T hT hTc
   exact ⟨isPerfect_of_isCompactObject X T E hE

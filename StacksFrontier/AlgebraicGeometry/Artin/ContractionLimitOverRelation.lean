@@ -36,17 +36,19 @@ of affine schemes in the proof of Stacks 0GI5.
 * [Stacks Project, Tag 0GI5](https://stacks.math.columbia.edu/tag/0GI5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Groupoids
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Schemes over an object of the site, as objects of the site -/
 
@@ -168,8 +170,8 @@ relation `s, t : R ⟶ N` in schemes over the underlying scheme of `V`, given by
 over `V`: a surjective étale atlas from `N` with kernel pair `R`, and a morphism to `V` restricting
 to the structure morphism of `N`. -/
 theorem exists_quotient_of_overRelation {N R : Over ((BigFppfOver.toScheme B S hS).obj V)}
-    (hN : B.Contains N.left) (hR : B.Contains R.left) (sR tR : R ⟶ N) (hsE : Etale sR.left)
-    (htE : Etale tR.left)
+    (hN : B.Contains N.left) (hR : B.Contains R.left) (sR tR : R ⟶ N) (hsE : AlgebraicGeometry.Etale sR.left)
+    (htE : AlgebraicGeometry.Etale tR.left)
     (hjm : ∀ {W : Over ((BigFppfOver.toScheme B S hS).obj V)} (x y : W ⟶ R),
       x ≫ sR = y ≫ sR → x ≫ tR = y ≫ tR → x = y)
     (refl : N ⟶ R) (hrefl₁ : refl ≫ sR = 𝟙 N) (hrefl₂ : refl ≫ tR = 𝟙 N)
@@ -179,9 +181,9 @@ theorem exists_quotient_of_overRelation {N R : Over ((BigFppfOver.toScheme B S h
     (hcomp₂ : comp ≫ tR = pullback.snd tR sR ≫ tR) :
     ∃ (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_ : IsAlgebraicSpace B S hS X)
       (q : yoneda.obj (overSiteObj N hN) ⟶ X) (p : X ⟶ yoneda.obj V),
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf q ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf q ∧
       IsPullback (yoneda.map (overSiteHom hR hN sR)) (yoneda.map (overSiteHom hR hN tR)) q q ∧
       q ≫ p = yoneda.map (overSiteToBase N hN) := by
@@ -218,10 +220,10 @@ variable {B S hS} {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {N R : BigFppfOver
 include hR in
 /-- The two projections of the kernel pair of an étale atlas are étale. -/
 theorem etale_kernelPair
-    (hn : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hn : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf n) :
-    Etale ((BigFppfOver.toScheme B S hS).map s) ∧ Etale ((BigFppfOver.toScheme B S hS).map t) := by
-  have hP : MorphismProperty.IsStableUnderBaseChange (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map s) ∧ AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map t) := by
+  have hP : MorphismProperty.IsStableUnderBaseChange (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     inferInstance
   exact ⟨(presheaf_yoneda_map_iff B S hS hP s).1 (presheaf_of_isPullback B S hS hR.flip hn),
     (presheaf_yoneda_map_iff B S hS hP t).1 (presheaf_of_isPullback B S hS hR hn)⟩
@@ -296,7 +298,7 @@ theorem isClosedImmersion_lift_kernelPair {V : BigFppfOver B S hS} {p : F ⟶ yo
       · rw [pullback.lift_snd, Category.assoc, pullback.lift_snd, ← Category.assoc,
           IsPullback.isoPullback_inv_snd]
   have hP : MorphismProperty.IsStableUnderBaseChange
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) := inferInstance
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) := inferInstance
   exact (presheaf_yoneda_map_iff B S hS hP ι).1 (presheaf_of_isPullback B S hS hsq hsep)
 
 end KernelPair
@@ -304,3 +306,4 @@ end KernelPair
 end AlgebraicGeometry.Space
 
 end
+end Stacks

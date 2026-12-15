@@ -65,26 +65,28 @@ RelativeMapData` of a quintuple.
 * [Stacks Project, Tag 06CK](https://stacks.math.columbia.edu/tag/06CK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v₁ v₂ w₁ w₂
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : BasedCategory.{v₁, w₁} (BigFppfOver B S hS)}
   {𝒴 : BasedCategory.{v₂, w₂} (BigFppfOver B S hS)}
   (F : 𝒳 ⥤ᵇ 𝒴) {U : BigFppfOver B S hS}
   {y₁ y₂ : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.obj}
   {Xy₁ Xy₂ : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u}
   (e₁ : StacksRepresentableCFG.EquivalenceOver
-    (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y₁ F.toFunctor)
-    (PresheafOfCategories.discreteProjection Xy₁))
+    (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y₁ F.toFunctor)
+    (CategoryTheory.PresheafOfCategories.discreteProjection Xy₁))
   (e₂ : StacksRepresentableCFG.EquivalenceOver
-    (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y₂ F.toFunctor)
-    (PresheafOfCategories.discreteProjection Xy₂))
+    (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y₂ F.toFunctor)
+    (CategoryTheory.PresheafOfCategories.discreteProjection Xy₂))
   (θ : y₁ ≅ y₂)
   (hθ : ∀ a : BigFppfOver B U.left.obj U.left.property,
     𝒴.p.IsHomLift (𝟙 ((Over.map U.hom).obj a)) (θ.hom.app a))
@@ -96,8 +98,8 @@ second: reindexing the 2-fibre product along the 2-isomorphism identifies the tw
 over the big fppf site of `U`, and a category over that site determines the presheaf representing
 it. -/
 noncomputable def relativeSpaceIso : Xy₁ ≅ Xy₂ :=
-  PresheafOfCategories.isoOfEquivalenceOver e₁
-    ((TwoFibreProductOver.reindexEquivalenceOver (p𝒴 := 𝒳.p) (G := F.toFunctor) θ hθ).trans e₂)
+  CategoryTheory.PresheafOfCategories.isoOfEquivalenceOver e₁
+    ((CategoryTheory.TwoFibreProductOver.reindexEquivalenceOver (p𝒴 := 𝒳.p) (G := F.toFunctor) θ hθ).trans e₂)
 
 /-- **The relative map of Stacks 06CK does not depend on the data exhibiting it, at the level of
 sections.** The identification of the two representing algebraic spaces carries the section of
@@ -114,24 +116,24 @@ theorem relativeSpaceIso_hom_app_relativeSection
     (relativeSpaceIso F e₁ e₂ θ hθ).hom.app (op Z)
         (relativeSection F y₁ e₁ Z x hx α₁ hα₁) =
       relativeSection F y₂ e₂ Z x hx α₂ hα₂ := by
-  set E := TwoFibreProductOver.reindexEquivalenceOver (p𝒴 := 𝒳.p) (G := F.toFunctor) θ hθ
+  set E := CategoryTheory.TwoFibreProductOver.reindexEquivalenceOver (p𝒴 := 𝒳.p) (G := F.toFunctor) θ hθ
   set o₁ := relativeObj F y₁ Z x hx α₁ hα₁
-  have hobj : (TwoFibreProductOver.reindex (p𝒴 := 𝒳.p) (G := F.toFunctor) θ hθ).obj o₁ =
+  have hobj : (CategoryTheory.TwoFibreProductOver.reindex (p𝒴 := 𝒳.p) (G := F.toFunctor) θ hθ).obj o₁ =
       relativeObj F y₂ Z x hx α₂ hα₂ := by
-    refine TwoFibreProductOver.obj_ext (Iso.ext ?_)
+    refine CategoryTheory.TwoFibreProductOver.obj_ext (Iso.ext ?_)
     change θ.inv.app Z ≫ α₁.hom = α₂.hom
     rw [hα, ← Category.assoc]
     simp
-  have h1 := PresheafOfCategories.hom_app_sectionOfObj_isoOfEquivalenceOver e₁ (E.trans e₂) o₁
+  have h1 := CategoryTheory.PresheafOfCategories.hom_app_sectionOfObj_isoOfEquivalenceOver e₁ (E.trans e₂) o₁
     (W := Z) rfl
-  have h2 := PresheafOfCategories.sectionOfObj_trans E e₂ o₁ (W := Z) rfl
-  have h3 := PresheafOfCategories.sectionOfObj_eq_of_obj_eq e₂ e₂ (E.hom.functor.obj o₁)
+  have h2 := CategoryTheory.PresheafOfCategories.sectionOfObj_trans E e₂ o₁ (W := Z) rfl
+  have h3 := CategoryTheory.PresheafOfCategories.sectionOfObj_eq_of_obj_eq e₂ e₂ (E.hom.functor.obj o₁)
     (relativeObj F y₂ Z x hx α₂ hα₂)
-    (Functor.congr_obj (TwoFibreProductOver.reindex_comp_fst
+    (Functor.congr_obj (CategoryTheory.TwoFibreProductOver.reindex_comp_fst
       (p𝒴 := 𝒳.p) (G := F.toFunctor) θ hθ) o₁)
     rfl (congrArg e₂.hom.functor.obj hobj)
-  change (PresheafOfCategories.isoOfEquivalenceOver e₁ (E.trans e₂)).hom.app (op Z)
-      (PresheafOfCategories.sectionOfObj e₁ o₁ rfl) = _
+  change (CategoryTheory.PresheafOfCategories.isoOfEquivalenceOver e₁ (E.trans e₂)).hom.app (op Z)
+      (CategoryTheory.PresheafOfCategories.sectionOfObj e₁ o₁ rfl) = _
   rw [h1, h2]
   exact h3
 
@@ -157,3 +159,4 @@ theorem relativeMap_hom_comp_relativeSpaceIso
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -140,7 +140,7 @@ def cycleAt (x : X) : CycleGroup C q k :=
 
 /-- At a point whose integral component has delta-dimension `k + 1` the point-indexed cycle is the
 cycle the rule attaches to that component. -/
-theorem cycleAt_eq_cycle (x : X) (hW : IsIntegral (integralComponentAt x).subscheme)
+theorem cycleAt_eq_cycle (x : X) (hW : AlgebraicGeometry.IsIntegral (integralComponentAt x).subscheme)
     (hDim : schemeDeltaDimension C ((integralComponentAt x).subschemeι ≫ p) =
       ((k + 1 : ℤ) : EInt)) :
     R.cycleAt x = R.cycle (integralComponentAt x) hW hDim :=
@@ -149,7 +149,7 @@ theorem cycleAt_eq_cycle (x : X) (hW : IsIntegral (integralComponentAt x).subsch
 /-- Outside delta-dimension `k + 1` the point-indexed cycle is zero: that is how the rule is
 extended off the components it is defined on. -/
 theorem cycleAt_eq_zero (x : X)
-    (h : ¬ (IsIntegral (integralComponentAt x).subscheme ∧
+    (h : ¬ (AlgebraicGeometry.IsIntegral (integralComponentAt x).subscheme ∧
       schemeDeltaDimension C ((integralComponentAt x).subschemeι ≫ p) =
         ((k + 1 : ℤ) : EInt))) :
     R.cycleAt x = 0 := by
@@ -161,14 +161,14 @@ theorem cycleAt_eq_zero (x : X)
 /-- To compute the point-indexed cycle it suffices to know the cycle the rule attaches to the
 component of `x` when it is defined, and that the answer is zero when it is not. -/
 private theorem cycleAt_eq_of_cycle_eq (x : X) (c : CycleGroup C q k)
-    (h : ∀ (hW : IsIntegral (integralComponentAt x).subscheme)
+    (h : ∀ (hW : AlgebraicGeometry.IsIntegral (integralComponentAt x).subscheme)
       (hDim : schemeDeltaDimension C ((integralComponentAt x).subschemeι ≫ p) =
         ((k + 1 : ℤ) : EInt)), R.cycle (integralComponentAt x) hW hDim = c)
-    (h0 : ¬ (IsIntegral (integralComponentAt x).subscheme ∧
+    (h0 : ¬ (AlgebraicGeometry.IsIntegral (integralComponentAt x).subscheme ∧
       schemeDeltaDimension C ((integralComponentAt x).subschemeι ≫ p) =
         ((k + 1 : ℤ) : EInt)) → c = 0) :
     R.cycleAt x = c := by
-  by_cases hd : IsIntegral (integralComponentAt x).subscheme ∧
+  by_cases hd : AlgebraicGeometry.IsIntegral (integralComponentAt x).subscheme ∧
       schemeDeltaDimension C ((integralComponentAt x).subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)
   · rw [R.cycleAt_eq_cycle x hd.1 hd.2, h hd.1 hd.2]
   · rw [R.cycleAt_eq_zero x hd, h0 hd]

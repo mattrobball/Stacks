@@ -47,6 +47,7 @@ whose pullback is `AlgebraicGeometry.Space.representedDerivedAssociatedModule`.
 * [Stacks Project, Tag 08HG](https://stacks.math.columbia.edu/tag/08HG)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
@@ -60,13 +61,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -100,8 +102,8 @@ theorem mem_supportOfSheaf_homology_representedDerivedAssociatedModule_iff
           (schemePointsHomeomorph B S hS U p)) :=
   (Set.ext_iff.1 (supportOfSheaf_eq_of_sheafIso B S hS (yoneda.obj U)
     (isAlgebraicSpace_yoneda B S hS U) ((SheafOfModules.toSheaf _).mapIso
-      (((representedAssociatedModule B S hS U
-        (isAlgebraicSpace_yoneda B S hS U)).mapDerivedCategoryHomologyIso i).app K))) p).trans
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (representedAssociatedModule B S hS U
+        (isAlgebraicSpace_yoneda B S hS U)) i)).app K))) p).trans
     (mem_supportOfSheaf_representedAssociatedModule_iff B S hS U _ hK p)
 
 /-- Let `ε^*E₀ ≅ E`. If the support of `Hⁱ(E)` lies in `Z`, then `Hⁱ(E₀)` vanishes at every point
@@ -168,15 +170,15 @@ theorem approximationHolds_of_approximationHolds_scheme
     exact hp (hsupp₀ i _ fun hmem =>
       hpZ (((schemePointsHomeomorph B S hS U).injective.mem_set_image).1 hmem))
   · intro i hi
-    have h₁ := (representedAssociatedModule B S hS U
-      (isAlgebraicSpace_yoneda B S hS U)).isIso_homologyFunctor_map_mapDerivedCategory_map α₀ i
-        (hiso i hi)
+    have h₁ := (CategoryTheory.Functor.isIso_homologyFunctor_map_mapDerivedCategory_map (representedAssociatedModule B S hS U
+      (isAlgebraicSpace_yoneda B S hS U)) α₀ i
+        (hiso i hi))
     have h₂ := (DerivedCategory.homologyFunctor (Modules.{u, u} B S hS (yoneda.obj U)
       (isAlgebraicSpace_yoneda B S hS U)) i).map_isIso eE.hom
     rw [Functor.map_comp]
     exact @IsIso.comp_isIso _ _ _ _ _ _ _ h₁ h₂
-  · have h₁ := (representedAssociatedModule B S hS U
-      (isAlgebraicSpace_yoneda B S hS U)).epi_homologyFunctor_map_mapDerivedCategory_map α₀ m hepi
+  · have h₁ := (CategoryTheory.Functor.epi_homologyFunctor_map_mapDerivedCategory_map (representedAssociatedModule B S hS U
+      (isAlgebraicSpace_yoneda B S hS U)) α₀ m hepi)
     have h₂ := (DerivedCategory.homologyFunctor (Modules.{u, u} B S hS (yoneda.obj U)
       (isAlgebraicSpace_yoneda B S hS U)) m).map_isIso eE.hom
     rw [Functor.map_comp]
@@ -192,7 +194,7 @@ is an integer `r ≥ 0` with
 2. `Hⁱ(E)` supported on `Z` for `i ≥ m - r + 1`,
 3. `X ∖ Z` the union of `r` affine opens `V₁, …, V_r` of `X`. -/
 theorem approximationHolds_of_isAffine_represented
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (Z : Set (points B S hS (yoneda.obj U)))
     (E : QuasicoherentDerivedCategory.{u, u} B S hS (yoneda.obj U)
       (isAlgebraicSpace_yoneda B S hS U)) (m : ℤ) (r : ℕ)
@@ -224,7 +226,7 @@ theorem approximationHolds_of_isAffine_represented
 
 /-- Approximation by perfect complexes holds on `h_U` for `U` with affine underlying scheme. -/
 theorem approximationByPerfectComplexes_of_isAffine_represented
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] :
     ApproximationByPerfectComplexes.{u, u} B S hS (yoneda.obj U)
       (isAlgebraicSpace_yoneda B S hS U) := by
   intro Z hZ hqc
@@ -242,3 +244,4 @@ theorem approximationByPerfectComplexes_of_isAffine_represented
 end AlgebraicGeometry.Space
 
 end
+end Stacks

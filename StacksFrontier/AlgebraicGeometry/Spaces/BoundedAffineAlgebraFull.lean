@@ -116,15 +116,17 @@ clause (a) of
 * [Stacks Project, Tag 073M](https://stacks.math.columbia.edu/tag/073M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A naturality square conjugated at its four corners -/
 
@@ -238,13 +240,13 @@ theorem chartHom_smallBaseChange_naturality {X : AlgebraicSpaces B S hS} {Y : Ov
     (hb₁ : yoneda.map b ≫ hZ.fst V.obj.hom = hZ.fst W.obj.hom)
     (hb₂ : b ≫ hZ.snd V.obj.hom = hZ.snd W.obj.hom ≫ k.hom.left) :
     mW ≫ b = a ≫ mV := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (hZ.pullback V.obj.hom)) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (hZ.pullback V.obj.hom)) :=
     isAffine_smallBaseChange_obj B S hS Z.obj.hom hZ Z.property V hV
   refine (BigFppfOver.toScheme B S hS).map_injective (AlgebraicGeometry.ext_of_isAffine ?_)
-  refine Eq.trans ((congrArg (fun m => Scheme.Hom.appTop m)
-    ((BigFppfOver.toScheme B S hS).map_comp mW b)).trans (Scheme.Hom.comp_appTop _ _)) ?_
-  refine Eq.trans ?_ ((congrArg (fun m => Scheme.Hom.appTop m)
-    ((BigFppfOver.toScheme B S hS).map_comp a mV)).trans (Scheme.Hom.comp_appTop _ _)).symm
+  refine Eq.trans ((congrArg (fun m => AlgebraicGeometry.Scheme.Hom.appTop m)
+    ((BigFppfOver.toScheme B S hS).map_comp mW b)).trans (AlgebraicGeometry.Scheme.Hom.comp_appTop _ _)) ?_
+  refine Eq.trans ?_ ((congrArg (fun m => AlgebraicGeometry.Scheme.Hom.appTop m)
+    ((BigFppfOver.toScheme B S hS).map_comp a mV)).trans (AlgebraicGeometry.Scheme.Hom.comp_appTop _ _)).symm
   rw [hmV, hmW]
   exact comp_conj_eq_conj_comp _ _ _ _
     (pushforwardAlgebraSectionsIso_naturality B S hS Z.obj hZ k b hb₁ hb₂)
@@ -451,3 +453,4 @@ theorem chartPoint_eq {X : AlgebraicSpaces B S hS} {Y : Over X}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

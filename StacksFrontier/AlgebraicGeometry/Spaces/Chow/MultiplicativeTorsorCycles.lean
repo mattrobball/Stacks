@@ -32,13 +32,15 @@ clauses of Stacks 0EQG which follow from that.
 * [Stacks Project, Tag 0EPB](https://stacks.math.columbia.edu/tag/0EPB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (D : BaseSpaceDimensionSituation.{u})
     {X : (BigFppfOver D.site D.base D.base_mem)ᵒᵖ ⥤ Type u}
@@ -118,3 +120,4 @@ theorem torsorOfInvertible_clause_six (k : ℤ) (Z : Subfunctor X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -158,18 +158,20 @@ asked to have a scheme of objects.
 * [Stacks Project, Tag 0GMJ](https://stacks.math.columbia.edu/tag/0GMJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w t
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 section FiberedInGroupoids
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
 
 /-- A 1-morphism of categories fibred in groupoids over the big fppf site of `S` which is
 representable by algebraic spaces *is integral* when every algebraic space representing its base
@@ -190,7 +192,7 @@ abbrev IsIntegralHom (f : 𝒳 ⟶ 𝒴)
 
 end FiberedInGroupoids
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- **The normalized groupoid `(U^ν, R^ν, s^ν, t^ν, c^ν)` of a groupoid in algebraic spaces.**
@@ -204,7 +206,7 @@ The library has the existence of a normalization for an algebraic space satisfyi
 of Stacks 0BB1 — `AlgebraicGeometry.Space.nonempty_normalizationData`, which
 this file does not import — but not for a groupoid in algebraic spaces, so the whole is carried
 as a hypothesis; see the partial-coverage section of the module documentation. -/
-structure NormalizationGroupoid (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+structure NormalizationGroupoid (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B) where
   /-- The normalized groupoid `(U^ν, R^ν, s^ν, t^ν, c^ν)`. -/
   groupoid : GroupoidInAlgebraicSpaces C S hS B
@@ -245,18 +247,18 @@ fibre-product assertion is not concluded. Stacks 0GMJ is
 theorem isIntegralHom_quotientStackMapHom_normalization
     {G : GroupoidInAlgebraicSpaces C S hS B} (N : NormalizationGroupoid C S hS G)
     (hf : IsRepresentableByAlgebraicSpaces C S hS (quotientStackMapHom N.hom).hom)
-    (Q : Bicategory.TwoCommSq (quotientStackProjectionHom G) (quotientStackMapHom N.hom))
-    (hQ : Bicategory.IsTwoFibreProduct Q)
+    (Q : CategoryTheory.Bicategory.TwoCommSq (quotientStackProjectionHom G) (quotientStackMapHom N.hom))
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (hQfst : IsRepresentableByAlgebraicSpaces C S hS Q.fst.hom)
-    {𝒜 𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver C S hS)}
+    {𝒜 𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver C S hS)}
     (a : 𝒜 ⟶ 𝒞) (ha : IsRepresentableByAlgebraicSpaces C S hS a.hom)
     (p : Q.pt.val ⥤ᵇ 𝒜.val) (q : (liftedObjectSpace G).val ⥤ᵇ 𝒞.val)
     [Functor.IsEquivalence p.toFunctor] [Functor.IsEquivalence q.toFunctor]
     (α : BasedFunctor.comp p a.hom ≅ BasedFunctor.comp Q.fst.hom q)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒜.val.p (presheafOfCategories (N.data.space ⋙ typeToCat)).p)
+      𝒜.val.p (CategoryTheory.presheafOfCategories (N.data.space ⋙ typeToCat)).p)
     (eG₀ : StacksRepresentableCFG.EquivalenceOver
-      𝒞.val.p (presheafOfCategories (G.objects.obj ⋙ typeToCat)).p)
+      𝒞.val.p (CategoryTheory.presheafOfCategories (G.objects.obj ⋙ typeToCat)).p)
     (hrep : representingMap C S hS 𝒜 𝒞 N.data.space G.objects.obj eF eG₀ a = N.data.hom) :
     IsIntegralHom C S hS (quotientStackMapHom N.hom) hf :=
   letI : (Space.integralMorphismProperty C S hS).IsLocalAtTarget
@@ -282,20 +284,20 @@ of Stacks 0GMJ is
 theorem exists_isIntegralHom_quotientStackMapHom_normalization
     {G : GroupoidInAlgebraicSpaces C S hS B} (N : NormalizationGroupoid C S hS G)
     (hf : IsRepresentableByAlgebraicSpaces C S hS (quotientStackMapHom N.hom).hom)
-    (Q : Bicategory.TwoCommSq (quotientStackProjectionHom G) (quotientStackMapHom N.hom))
-    (hQ : Bicategory.IsTwoFibreProduct Q)
+    (Q : CategoryTheory.Bicategory.TwoCommSq (quotientStackProjectionHom G) (quotientStackMapHom N.hom))
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (hQfst : IsRepresentableByAlgebraicSpaces C S hS Q.fst.hom)
-    {𝒜 𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver C S hS)}
+    {𝒜 𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver C S hS)}
     (a : 𝒜 ⟶ 𝒞) (ha : IsRepresentableByAlgebraicSpaces C S hS a.hom)
     (p : Q.pt.val ⥤ᵇ 𝒜.val) (q : (liftedObjectSpace G).val ⥤ᵇ 𝒞.val)
     [Functor.IsEquivalence p.toFunctor] [Functor.IsEquivalence q.toFunctor]
     (α : BasedFunctor.comp p a.hom ≅ BasedFunctor.comp Q.fst.hom q)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒜.val.p (presheafOfCategories (N.data.space ⋙ typeToCat)).p)
+      𝒜.val.p (CategoryTheory.presheafOfCategories (N.data.space ⋙ typeToCat)).p)
     (eG₀ : StacksRepresentableCFG.EquivalenceOver
-      𝒞.val.p (presheafOfCategories (G.objects.obj ⋙ typeToCat)).p)
+      𝒞.val.p (CategoryTheory.presheafOfCategories (G.objects.obj ⋙ typeToCat)).p)
     (hrep : representingMap C S hS 𝒜 𝒞 N.data.space G.objects.obj eF eG₀ a = N.data.hom) :
-    ∃ (𝒳ν : CatFiberedInGroupoids (BigFppfOver C S hS))
+    ∃ (𝒳ν : CategoryTheory.CatFiberedInGroupoids (BigFppfOver C S hS))
       (ν : 𝒳ν ⟶ quotientStackCFG C S hS G)
       (hν : IsRepresentableByAlgebraicSpaces C S hS ν.hom),
       IsIntegralHom.{u, u + 1, u + 1, u + 1} C S hS ν hν :=
@@ -315,7 +317,7 @@ the first witness of
 than chosen out of that existential. -/
 noncomputable abbrev normalizationStack {G : GroupoidInAlgebraicSpaces C S hS B}
     (N : NormalizationGroupoid C S hS G) :
-    CatFiberedInGroupoids (BigFppfOver C S hS) :=
+    CategoryTheory.CatFiberedInGroupoids (BigFppfOver C S hS) :=
   quotientStackCFG C S hS N.groupoid
 
 /-- **Stacks 0GMK, the normalization of an algebraic stack.** For a groupoid in algebraic spaces
@@ -350,3 +352,4 @@ noncomputable abbrev normalization {G : GroupoidInAlgebraicSpaces C S hS B}
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

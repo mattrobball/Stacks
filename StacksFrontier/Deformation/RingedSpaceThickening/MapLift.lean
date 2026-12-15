@@ -105,9 +105,10 @@ appears only inside proofs, so no declaration here needs `@[no_expose]`.
 * [Stacks Project, Tag 08LI](https://stacks.math.columbia.edu/tag/08LI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
@@ -406,3 +407,4 @@ theorem mapLift_isPrincipalHomogeneous (hi : IsFirstOrderThickening i)
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

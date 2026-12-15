@@ -31,6 +31,7 @@ effective is itself effective.
 * [Stacks Project, Tag 02W0](https://stacks.math.columbia.edu/tag/02W0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -38,8 +39,9 @@ noncomputable section
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-variable {C D E : Type*} [Category C] [Category D] [Category E]
+variable {C D E : Type*} [CategoryTheory.Category C] [CategoryTheory.Category D] [CategoryTheory.Category E]
 
 /-- A fully faithful functor reflects essential images: if `G` is fully faithful and `G.obj Y`
 lies in the essential image of `F ⋙ G`, then `Y` lies in the essential image of `F`. -/
@@ -51,14 +53,15 @@ theorem essImage_of_essImage_comp_obj (F : C ⥤ D) (G : D ⥤ E) [G.Full] [G.Fa
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
-variable {S : Scheme.{u}} {U V : PreZeroHypercover.{u} S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {U V : PreZeroHypercover.{u} S}
 
 /-- A refinement of the family `V` by the family `U`, read as a morphism of families of
 morphisms of schemes with fixed target over the identity of the common target. -/
-abbrev MorphismOfSchemeFamilies.ofRefinement (α : U.HomOver V (𝟙 S)) :
+abbrev MorphismOfSchemeFamilies.ofRefinement (α : (PreZeroHypercover.HomOver U V (𝟙 S))) :
     MorphismOfSchemeFamilies.{u} where
   sourceBase := S
   targetBase := S
@@ -74,7 +77,7 @@ namespace DescentData
 carries the canonical descent datum relative to `V` of a scheme over the base to the canonical
 descent datum of that scheme relative to `U`. Then a descent datum relative to `V` whose
 pullback along `α` is effective is itself effective. -/
-theorem isFamilyEffective_of_pullback (α : U.HomOver V (𝟙 S))
+theorem isFamilyEffective_of_pullback (α : (PreZeroHypercover.HomOver U V (𝟙 S)))
     (hff : (MorphismOfSchemeFamilies.pullbackFunctor
       (MorphismOfSchemeFamilies.ofRefinement α)).functor.FullyFaithful)
     (hcan : (canonicalFamilyDescentFunctor V.f).functor ⋙
@@ -94,12 +97,12 @@ by `α` so that the members of `U` lying above each member of `V` form an fpqc c
 suppose that pulling descent data back along `α` carries the canonical descent datum relative to
 `V` of a scheme over the base to the canonical descent datum of that scheme relative to `U`. Then
 a descent datum relative to `V` whose pullback along `α` is effective is itself effective. -/
-theorem isFamilyEffective_of_pullback_of_fpqcRefinement (α : U.HomOver V (𝟙 S))
+theorem isFamilyEffective_of_pullback_of_fpqcRefinement (α : (PreZeroHypercover.HomOver U V (𝟙 S)))
     (hfpqc : ∀ j : V.I₀,
       Presieve.ofArrows
         (fun i : {i : U.I₀ // α.s₀ i = j} ↦ U.X i)
         (fun i ↦ α.h₀ i.val ≫ eqToHom (congrArg V.X i.property)) ∈
-          Scheme.fpqcPrecoverage (V.X j))
+          AlgebraicGeometry.Scheme.fpqcPrecoverage (V.X j))
     (hcan : (canonicalFamilyDescentFunctor V.f).functor ⋙
         (MorphismOfSchemeFamilies.pullbackFunctor
           (MorphismOfSchemeFamilies.ofRefinement α)).functor ≅
@@ -118,3 +121,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

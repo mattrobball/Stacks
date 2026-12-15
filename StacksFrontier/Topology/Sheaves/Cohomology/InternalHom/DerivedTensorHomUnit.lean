@@ -264,7 +264,7 @@ tag, in `canonicalDerivedTensorHomUnit_natural_left` and
 @[stacks 0A8W "the canonical morphism, built as the source builds it"]
 def canonicalDerivedTensorHomUnit (K L : DerivedCategory (StructureSheafModules Rc)) :
     K ⟶ ((derivedSheafHom Rc).obj (op L)).obj (((derivedTensor Rc).obj K).obj L) :=
-  RingedSite.canonicalDerivedDiagonal (ringedSite Rc) K L
+  AlgebraicGeometry.RingedSite.canonicalDerivedDiagonal (ringedSite Rc) K L
 
 /-- **Stacks 0A8W.** The canonical morphism built the source's way is the class of the diagonal
 morphism of complexes of Stacks 0A93 followed by the K-injective resolution augmentation, read
@@ -273,13 +273,13 @@ that pins the morphism down; in particular it is not an arbitrary morphism betwe
 objects. -/
 @[stacks 0A8W "the characterisation on representatives"]
 theorem canonicalDerivedTensorHomUnit_eq (K L : DerivedCategory (StructureSheafModules Rc)) :
-    (RingedSite.kFlatModelIso (ringedSite Rc) K).hom ≫
+    (AlgebraicGeometry.RingedSite.kFlatModelIso (ringedSite Rc) K).hom ≫
         canonicalDerivedTensorHomUnit Rc K L ≫
-        (RingedSite.diagonalTargetIso (ringedSite Rc) K L L).hom =
-      DerivedCategory.Q.map (RingedSite.diagonalComplexMap (ringedSite Rc)
-        (RingedSite.kFlatModel (ringedSite Rc) K)
-        (RingedSite.kInjectiveModel (ringedSite Rc) L)) :=
-  RingedSite.canonicalDerivedDiagonal_eq (ringedSite Rc) K L
+        (AlgebraicGeometry.RingedSite.diagonalTargetIso (ringedSite Rc) K L L).hom =
+      DerivedCategory.Q.map (AlgebraicGeometry.RingedSite.diagonalComplexMap (ringedSite Rc)
+        (AlgebraicGeometry.RingedSite.kFlatModel (ringedSite Rc) K)
+        (AlgebraicGeometry.RingedSite.kInjectiveModel (ringedSite Rc) L)) :=
+  AlgebraicGeometry.RingedSite.canonicalDerivedDiagonal_eq (ringedSite Rc) K L
 
 /-- **Stacks 0A8W: the canonical morphism is functorial in `K`.** For a morphism `k : K ⟶ K'` of
 `D(O_X)` the square
@@ -295,7 +295,7 @@ theorem canonicalDerivedTensorHomUnit_natural_left
     k ≫ canonicalDerivedTensorHomUnit Rc K' L =
       canonicalDerivedTensorHomUnit Rc K L ≫
         ((derivedSheafHom Rc).obj (op L)).map (((derivedTensor Rc).map k).app L) :=
-  RingedSite.canonicalDerivedDiagonal_natural_left (ringedSite Rc) L k
+  AlgebraicGeometry.RingedSite.canonicalDerivedDiagonal_natural_left (ringedSite Rc) L k
 
 /-- **Stacks 0A8W: the canonical morphism is functorial in `L`.** For a morphism `l : L' ⟶ L` of
 `D(O_X)` the square
@@ -313,7 +313,7 @@ theorem canonicalDerivedTensorHomUnit_natural_right
         ((derivedSheafHom Rc).map l.op).app (((derivedTensor Rc).obj K).obj L) =
       canonicalDerivedTensorHomUnit Rc K L' ≫
         ((derivedSheafHom Rc).obj (op L')).map (((derivedTensor Rc).obj K).map l) :=
-  RingedSite.canonicalDerivedDiagonal_natural_right (ringedSite Rc) K l
+  AlgebraicGeometry.RingedSite.canonicalDerivedDiagonal_natural_right (ringedSite Rc) K l
 
 end Stacks.SheafOfModules
 

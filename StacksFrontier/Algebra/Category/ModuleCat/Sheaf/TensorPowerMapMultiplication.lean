@@ -225,14 +225,14 @@ agree. -/
 private lemma sheafification_map_comp_forget_counit_app
     {P : PresheafOfModules.{w} (ringSheaf R).obj} (M : _root_.SheafOfModules.{w} (ringSheaf R))
     (f : P ⟶ M.val) :
-    (sheafification R).map f ≫ (sheafificationForgetAdjunction R).counit.app M =
-      (sheafification R).map f ≫ (sheafificationAdjunction R).counit.app M := by
+    (Tensor.sheafification R).map f ≫ (sheafificationForgetAdjunction R).counit.app M =
+      (Tensor.sheafification R).map f ≫ (Tensor.sheafificationAdjunction R).counit.app M := by
   rw [← Adjunction.homEquiv_symm_id, sheafificationForgetAdjunction,
     Adjunction.homEquiv_ofNatIsoRight_symm_apply, Category.id_comp, Adjunction.homEquiv_counit]
-  exact ((sheafification R).map_comp_assoc f _ _).symm.trans
+  exact ((Tensor.sheafification R).map_comp_assoc f _ _).symm.trans
     (congrArg (fun g : P ⟶ (SheafOfModules.forget (ringSheaf R) ⋙
         PresheafOfModules.restrictScalars (𝟙 (ringSheaf R).obj)).obj M ↦
-      (sheafification R).map g ≫ (sheafificationAdjunction R).counit.app M)
+      (Tensor.sheafification R).map g ≫ (Tensor.sheafificationAdjunction R).counit.app M)
       (comp_forgetCompRestrictScalarsIdIso_inv_app R M f))
 
 end SealedCounit

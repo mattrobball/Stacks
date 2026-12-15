@@ -51,10 +51,11 @@ when there is no lift at all.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 section
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 universe u w uF vF
 
 /-- **Stacks Project, Tag 06JI.** The canonical additive action of tangent vectors tensored
@@ -326,3 +327,4 @@ public theorem liftAction_bijective
 end
 
 end Deformation
+end Stacks

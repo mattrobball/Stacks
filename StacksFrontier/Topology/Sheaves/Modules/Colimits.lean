@@ -72,6 +72,7 @@ and retains its naturality in the diagram.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopCat TopologicalSpace Opposite
 
 universe w' w v v' u' u
@@ -80,11 +81,12 @@ add_to_stacks 01AH "colimits_exist"
   SheafOfModules.instHasColimitsOfSizeOfPresheafOfModulesObjFunctorOppositeRingCatIsSheaf
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 section Sheafification
 
 variable {C : Type u'} [Category.{v', u'} C] {J : GrothendieckTopology C}
-variable (R : Sheaf J RingCat.{u})
+variable (R : CategoryTheory.Sheaf J RingCat.{u})
   [HasWeakSheafify J AddCommGrpCat.{v}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{v}]
 
@@ -131,7 +133,7 @@ the general-site statement, at the unindexed `PreservesColimits` the stalk argum
 consumes; `TopCat.Sheaf` is a `def` rather than an abbreviation, so the elaborator will not
 unify the two spellings of the sheaf type on its own. -/
 private theorem toSheaf_preservesColimits {X : TopCat.{u}}
-    (O : Sheaf (Opens.grothendieckTopology X) RingCat.{u}) :
+    (O : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u}) :
     PreservesColimits (_root_.SheafOfModules.toSheaf.{u, u, u, u} O) := by
   let F := PresheafOfModules.sheafification (𝟙 O.obj)
   let adj : F ⊣ _ := PresheafOfModules.sheafificationAdjunction (𝟙 O.obj)
@@ -334,3 +336,4 @@ end Stalks
 
 end AlgebraicGeometry.SheafOfModules
 
+end Stacks

@@ -76,6 +76,7 @@ variables against relations, which is what the dimension condition needs.
 * [Stacks 030O](https://stacks.math.columbia.edu/tag/030O)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Polynomial
@@ -258,7 +259,7 @@ private theorem exists_hasGoodPresentation_of_le (B : Subalgebra k K) {d : ℕ}
     set g : B := ∏ j, s j with hg_def
     have hg : g ≠ 0 := Finset.prod_ne_zero_iff.2 fun j _ ↦ hs j
     have hu : ∀ j, IsUnit (algebraMap B (Localization.Away g) (s j)) := fun j ↦
-      isUnit_of_dvd_unit (map_dvd _ (Finset.dvd_prod_of_mem _ (Finset.mem_univ j)))
+      isUnit_of_dvd_unit (_root_.map_dvd _ (Finset.dvd_prod_of_mem _ (Finset.mem_univ j)))
         (IsLocalization.Away.algebraMap_isUnit g)
     let β : Fin n → Localization.Away g := fun j ↦
       algebraMap B (Localization.Away g) (a j) * ↑(hu j).unit⁻¹
@@ -497,3 +498,4 @@ theorem Subalgebra.directedOn_smooth_and_exists_mem
 end
 
 end
+end Stacks

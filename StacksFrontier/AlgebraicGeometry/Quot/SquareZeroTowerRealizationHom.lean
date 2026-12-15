@@ -29,16 +29,18 @@ the two thickenings `aₙ : X₀ ⟶ Xₙ` and `i : X₀ ⟶ X'` gives a morphis
 * [Stacks Project, Tag 0D3X](https://stacks.math.columbia.edu/tag/0D3X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Deformation.ToposThickening
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A morphism identified with the inclusion of a thickening subspace is a thickening.** -/
 theorem isThickeningHom_of_hom_eq_comp_ι {X X' : AlgebraicSpaces B S hS} (Z : Subfunctor X'.obj)
@@ -64,17 +66,18 @@ theorem EtaleSquareZeroExtension.Realization.isThickeningHom_immersion
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.ProperFlatFibre
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (ξ : ℕ ⥤ CartesianProperFlatSpaces B S hS)
   {Λ : Type u} [CommRing Λ] {R : ℕᵒᵖ ⥤ CommAlgCat.{u} Λ}
   (hsurj : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), Function.Surjective (R.map f).hom)
   (hsq : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), RingHom.ker (R.map f).hom.toRingHom ^ 2 = ⊥)
   (e : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).obj (towerBase ξ n) ≅
-    Spec (.of (R.obj (.op n))))
+    AlgebraicGeometry.Spec (.of (R.obj (.op n))))
   (he : ∀ {i j : ℕ} (f : i ⟶ j),
     (BigFppfOver.toScheme B S hS).map ((ξ ⋙ cartesianProperFlatProjection B S hS).map f) ≫
-      (e j).hom = (e i).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (R.map f.op).hom.toRingHom).op)
+      (e j).hom = (e i).hom ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (R.map f.op).hom.toRingHom).op)
 
 include hsurj hsq he in
 /-- **`aₙ : X₀ ⟶ Xₙ` is a thickening**: it is identified with the inclusion of the first order
@@ -90,9 +93,9 @@ theorem isThickeningHom_towerInclusion (n : ℕ) :
     (congrArg (fun g => g.hom) (towerFibreIso_hom_comp_subspaceInclusion ξ hsurj hsq e he n).symm)
 
 variable (cR : Cone R) (hcR : IsLimit cR) (c : Cocone (ξ ⋙ cartesianProperFlatProjection B S hS))
-  (eLimit : (BigFppfOver.toScheme B S hS).obj c.pt ≅ Spec (.of cR.pt))
+  (eLimit : (BigFppfOver.toScheme B S hS).obj c.pt ≅ AlgebraicGeometry.Spec (.of cR.pt))
   (hc : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).map (c.ι.app n) ≫ eLimit.hom =
-    (e n).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (cR.π.app (.op n)).hom.toRingHom).op)
+    (e n).hom ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (cR.π.app (.op n)).hom.toRingHom).op)
   {P' : (towerProblem ξ hsurj hsq e cR hcR c eLimit hc).CompatibleFirstOrderThickening}
   (κ : RingedToposExtensionProblem.KernelChangeHom.{u, u + 1, u, u, u + 1, u}
     (S := towerProblem ξ hsurj hsq e cR hcR c eLimit hc)
@@ -107,9 +110,9 @@ for the partner chart `V'` and the spectrum of the ring map of partner charts. -
 theorem exists_towerRealizationHom (n : ℕ) :
     ∃ g : towerSpace ξ n ⟶ Rz.ambient,
       towerInclusion ξ n ≫ g = Rz.immersion ∧ g ≫ Rz.toBase = towerLimitStructureMap ξ c n ∧
-      haveI : IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) := IsAffine.of_isIso eLimit.hom
+      haveI : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) := AlgebraicGeometry.IsAffine.of_isIso eLimit.hom
       ∀ (V : Space.SmallEtale B S hS (towerSpace ξ n).obj)
-        [IsAffine ((BigFppfOver.toScheme B S hS).obj
+        [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
           ((Space.SmallEtale.toOver B S hS (towerSpace ξ n).obj).obj V))],
         V.obj.hom ≫ g.hom = yoneda.map (Space.thickeningChartSiteHom B S hS
             (isThickeningHom_towerInclusion ξ hsurj hsq e he n) Rz.isThickeningHom_immersion
@@ -124,7 +127,7 @@ theorem exists_towerRealizationHom (n : ℕ) :
                 c eLimit hc κ Rz n)) V) ≫
           ((Space.thickeningChartTransfer B S hS (isThickeningHom_towerInclusion ξ hsurj hsq e he n)
             Rz.isThickeningHom_immersion).obj V).obj.hom := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) := IsAffine.of_isIso eLimit.hom
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) := AlgebraicGeometry.IsAffine.of_isIso eLimit.hom
   have hi₁ := isThickeningHom_towerInclusion ξ hsurj hsq e he n
   have hi₂ := Rz.isThickeningHom_immersion
   have hbase := Space.thickeningChartRingHom_base_of_inverseImageStructureSheafMap B S hS hi₁ hi₂
@@ -164,7 +167,7 @@ theorem exists_towerRealizationHom_compatible :
       (∀ n, towerInclusion ξ n ≫ g n = Rz.immersion) ∧
       (∀ n, g n ≫ Rz.toBase = towerLimitStructureMap ξ c n) ∧
       ∀ {m n : ℕ} (k : m ⟶ n), towerTransition ξ k ≫ g n = g m := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) := IsAffine.of_isIso eLimit.hom
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) := AlgebraicGeometry.IsAffine.of_isIso eLimit.hom
   choose g hg₁ hg₂ hg₃ using exists_towerRealizationHom ξ hsurj hsq e he cR hcR c eLimit hc κ Rz
   have hsucc : ∀ n : ℕ, towerTransition ξ (homOfLE (Nat.le_succ n)) ≫ g (n + 1) = g n := fun n =>
     Space.comp_eq_of_thickeningChartSiteHom_of_precomp B S hS
@@ -195,3 +198,4 @@ theorem exists_towerRealizationHom_compatible :
 end AlgebraicGeometry.ProperFlatFibre
 
 end
+end Stacks

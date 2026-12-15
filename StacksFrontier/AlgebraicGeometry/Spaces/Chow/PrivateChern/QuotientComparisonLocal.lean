@@ -23,19 +23,21 @@ needed: the epimorphisms make them unique.
   which are flat locally isomorphic are isomorphic.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.preservesZeroMorphisms_modulePullback
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Z : AlgebraicSpaces B S hS} {I : Type*} {Z' : I → AlgebraicSpaces B S hS}
   (φ : ∀ i, Z' i ⟶ Z) (hφ : ∀ i, IsFlat B S hS (φ i).hom)
   (hsurj : IsJointlySurjective B S hS (fun i => (Z' i).obj) fun i => (φ i).hom)
@@ -79,3 +81,4 @@ theorem exists_iso_comp_eq_of_modulePullback (χ : M ⟶ A) [Epi χ] (χ' : M �
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

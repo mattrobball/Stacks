@@ -47,15 +47,17 @@ Essential surjectivity is taken as an instance argument so that the hypothesis i
 * [Stacks Project, Tag 04ZS](https://stacks.math.columbia.edu/tag/04ZS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v t v' t' w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A 1-morphism over the big fppf site whose underlying functor is essentially surjective is
 surjective on points.**
@@ -68,7 +70,7 @@ refinement, namely that image itself, with `α` as the second arrow. -/
 theorem pointsMap_surjective_of_essSurj
     {𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS)}
     {𝒴 : BasedCategory.{v', t'} (BigFppfOver B S hS)}
-    (h𝒳 : 𝒳.p.IsFiberedInGroupoids) (h𝒴 : 𝒴.p.IsFiberedInGroupoids)
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p)) (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.p))
     (F : 𝒳 ⥤ᵇ 𝒴) [F.toFunctor.EssSurj] :
     Function.Surjective (pointsMap B S hS 𝒳 h𝒳 h𝒴 F) := by
   intro y
@@ -109,11 +111,11 @@ surjective.
 This is what makes quasi-compactness of a morphism of algebraic stacks (Stacks 050U) testable
 against *any* 2-fibre product square of the cospan rather than only the canonical one. -/
 theorem isQuasiCompactStack_of_isTwoFibreProduct {𝒰 𝒰' 𝒵 : AlgebraicStacks.{u, w} B S hS}
-    {f : 𝒰 ⟶ 𝒵} {g : 𝒰' ⟶ 𝒵} {P Q : Bicategory.TwoCommSq f g}
-    (hP : Bicategory.IsTwoFibreProduct P) (hQ : Bicategory.IsTwoFibreProduct Q)
+    {f : 𝒰 ⟶ 𝒵} {g : 𝒰' ⟶ 𝒵} {P Q : CategoryTheory.Bicategory.TwoCommSq f g}
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (hPqc : IsQuasiCompactStack B S hS P.pt.val P.pt.property) :
     IsQuasiCompactStack B S hS Q.pt.val Q.pt.property := by
-  let a : Bicategory.TwoCommSq.PreHom P Q := Quotient.out (hQ.from P)
+  let a : CategoryTheory.Bicategory.TwoCommSq.PreHom P Q := Quotient.out (hQ.from P)
   have : a.hom.hom.hom.toFunctor.IsEquivalence :=
     isEquivalence_of_isTwoFibreProduct_algebraicStacks B S hS hP hQ a
   exact isQuasiCompactStack_of_essSurj B S hS a.hom hPqc
@@ -121,3 +123,4 @@ theorem isQuasiCompactStack_of_isTwoFibreProduct {𝒰 𝒰' 𝒵 : AlgebraicSta
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

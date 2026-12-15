@@ -104,9 +104,10 @@ which is left exact, the two outer vertices being sheaves already.
 * [Stacks Project, Tag 05Z6](https://stacks.math.columbia.edu/tag/05Z6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
@@ -164,10 +165,11 @@ theorem isPullback_diagonal_of_isPullback {C : Type v} [Category.{w} C]
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The identity section of the restricted functor of points of `F.obj U`, read through the
 Yoneda correspondence, is the inverse of `AlgebraicGeometry.Space.pointsYonedaIso`. -/
-theorem pointsYonedaIso_inv_eq {C : Type v} [Category.{u} C] {S : Scheme.{u}}
+theorem pointsYonedaIso_inv_eq {C : Type v} [Category.{u} C] {S : AlgebraicGeometry.Scheme.{u}}
     (F : C ⥤ Over S) [F.Full] [F.Faithful] (U : C) :
     (yonedaEquiv (F := Stacks.Groupoids.points F (F.obj U))).symm (𝟙 (F.obj U)) =
       (pointsYonedaIso F U).inv := by
@@ -179,7 +181,7 @@ theorem pointsYonedaIso_inv_eq {C : Type v} [Category.{u} C] {S : Scheme.{u}}
 /-- Composition with a morphism between `F`-images, read on restricted functors of points, is
 `CategoryTheory.yoneda` of its preimage across
 `AlgebraicGeometry.Space.pointsYonedaIso`. -/
-theorem pointsYonedaIso_inv_comp_whiskerLeft {C : Type v} [Category.{u} C] {S : Scheme.{u}}
+theorem pointsYonedaIso_inv_comp_whiskerLeft {C : Type v} [Category.{u} C] {S : AlgebraicGeometry.Scheme.{u}}
     (F : C ⥤ Over S) [F.Full] [F.Faithful] {V W : C} (g : F.obj V ⟶ F.obj W) :
     (pointsYonedaIso F V).inv ≫ F.op.whiskerLeft (yoneda.map g) =
       yoneda.map (F.preimage g) ≫ (pointsYonedaIso F W).inv := by
@@ -190,8 +192,9 @@ theorem pointsYonedaIso_inv_comp_whiskerLeft {C : Type v} [Category.{u} C] {S : 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.AffineLineInvolution
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
 
 /-! ### The relation scheme as an object of the site -/
 
@@ -207,7 +210,7 @@ theorem contains_relationScheme : B.Contains (relationScheme k).left :=
 
 /-- **Stacks 02Z1.** The relation scheme, as an object of a big fppf site containing
 `Spec k`. -/
-noncomputable def relationChart : BigFppfOver B (Spec (.of k)) hk :=
+noncomputable def relationChart : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk :=
   Over.mk (ObjectProperty.homMk (relationScheme k).hom :
     B.obj (contains_relationScheme k B hk) ⟶ B.obj hk)
 
@@ -233,11 +236,11 @@ theorem affineLineSquareOver_eq : affineLineSquareOver k B hk = affineLineSquare
 
 /-- The fibre product of the squaring map of the affine line with itself, taken in the
 site. -/
-noncomputable abbrev squareFibreChart : BigFppfOver B (Spec (.of k)) hk :=
+noncomputable abbrev squareFibreChart : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk :=
   Limits.pullback (affineLineSquareChart k B hk) (affineLineSquareChart k B hk)
 
 /-- The fibre product of the squaring map with itself, as a `Spec k`-scheme. -/
-noncomputable def squareFibreOver : Over (Spec (.of k)) :=
+noncomputable def squareFibreOver : Over (AlgebraicGeometry.Spec (.of k)) :=
   (Over.post B.inclusion).obj (squareFibreChart k B hk)
 
 /-- The first projection of the fibre square, as a morphism of `Spec k`-schemes. -/
@@ -257,10 +260,10 @@ theorem isPullback_squareFibreOver :
     IsPullback (squareFibreFstOver k B hk) (squareFibreSndOver k B hk)
       (affineLineSquareOver k B hk) (affineLineSquareOver k B hk) := by
   have hpres : PreservesLimitsOfShape WalkingCospan
-      (Over.post (X := B.obj hk) B.inclusion ⋙ Over.forget (Spec (.of k))) :=
-    Space.preservesLimitsOfShape_walkingCospan_toScheme B (Spec (.of k)) hk
+      (Over.post (X := B.obj hk) B.inclusion ⋙ Over.forget (AlgebraicGeometry.Spec (.of k))) :=
+    Space.preservesLimitsOfShape_walkingCospan_toScheme B (AlgebraicGeometry.Spec (.of k)) hk
   have : PreservesLimitsOfShape WalkingCospan (Over.post (X := B.obj hk) B.inclusion) :=
-    preservesLimitsOfShape_of_reflects_of_preserves _ (Over.forget (Spec (.of k)))
+    preservesLimitsOfShape_of_reflects_of_preserves _ (Over.forget (AlgebraicGeometry.Spec (.of k)))
   exact (IsPullback.of_hasPullback (affineLineSquareChart k B hk)
     (affineLineSquareChart k B hk)).map (Over.post B.inclusion)
 
@@ -390,19 +393,19 @@ theorem inr_comp_relationToSquareFibreOver :
 squaring map.** Its restriction to the second summand factors through the negation section,
 which is a split monomorphism, hence separated. -/
 theorem not_isClosedImmersion_relationToSquareFibre :
-    ¬ IsClosedImmersion ((BigFppfOver.toScheme B (Spec (.of k)) hk).map
+    ¬ AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map
       (relationToSquareFibre k B hk)) := by
   have hmono : Mono ((negSectionOver k B hk).left) :=
     (isSplitMono_negSectionOver_left k B hk).mono
-  have hsep : IsSeparated ((negSectionOver k B hk).left) := inferInstance
+  have hsep : AlgebraicGeometry.IsSeparated ((negSectionOver k B hk).left) := inferInstance
   exact not_isClosedImmersion_of_inr_left_comp_eq k
-    ((BigFppfOver.toScheme B (Spec (.of k)) hk).map (relationToSquareFibre k B hk))
+    ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (relationToSquareFibre k B hk))
     ((negSectionOver k B hk).left) hsep
     (congrArg Over.Hom.left (inr_comp_relationToSquareFibreOver k B hk))
 
 /-! ### The chart of the involution quotient -/
 
-variable [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hk) (Type u)]
+variable [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Type u)]
 
 /-- The restricted functor of points of the affine line is the presheaf represented by its
 chart. -/
@@ -423,7 +426,7 @@ sheaf of Stacks 02WW, read on the presheaf represented by the affine line. -/
 noncomputable def quotientChart :
     yoneda.obj (affineLineChart k B hk) ⟶ (involutionQuotient k B hk).obj :=
   (affineLinePointsIso k B hk).inv ≫
-    Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (Spec (.of k)) hk)
+    Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
       (Over.post B.inclusion) (involutionRelation k)
 
 /-- The relation of Stacks 02Z1 is the kernel pair of the chart of its quotient. This is the
@@ -433,11 +436,11 @@ theorem isPullback_quotientChart (hchar : (2 : k) ≠ 0) :
       (quotientChart k B hk) (quotientChart k B hk) := by
   have : NeZero (2 : k) := ⟨hchar⟩
   have hsheaf := Stacks.Groupoids.isPullback_toQuotientSheaf_self
-    (BigFppfOver.topology B (Spec (.of k)) hk) (Over.post (X := B.obj hk) B.inclusion)
+    (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk) (Over.post (X := B.obj hk) B.inclusion)
     (involutionRelation k)
-    (BigFppfOver.isSheaf_post_inclusion_op_comp_yoneda_obj B (Spec (.of k)) hk
+    (BigFppfOver.isSheaf_post_inclusion_op_comp_yoneda_obj B (AlgebraicGeometry.Spec (.of k)) hk
       (relationScheme k))
-    (BigFppfOver.isSheaf_post_inclusion_op_comp_yoneda_obj B (Spec (.of k)) hk (affineLine k))
+    (BigFppfOver.isSheaf_post_inclusion_op_comp_yoneda_obj B (AlgebraicGeometry.Spec (.of k)) hk (affineLine k))
   refine hsheaf.of_iso' (relationPointsIso k B hk).symm (affineLinePointsIso k B hk).symm
     (affineLinePointsIso k B hk).symm (Iso.refl _) ?_ ?_ ?_ ?_
   · exact Space.pointsYonedaIso_inv_comp_whiskerLeft (Over.post B.inclusion)
@@ -452,7 +455,7 @@ theorem quotientChart_comp_squaringMap :
       yoneda.map (affineLineSquareChart k B hk) ≫ (affineLinePointsIso k B hk).inv := by
   have hassoc : quotientChart k B hk ≫ squaringMap k B hk =
       (affineLinePointsIso k B hk).inv ≫
-        (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (Spec (.of k)) hk)
+        (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of k)) hk)
           (Over.post B.inclusion) (involutionRelation k) ≫ squaringMap k B hk) :=
     Category.assoc _ _ _
   rw [hassoc, toQuotientSheaf_comp_squaringMap]
@@ -486,7 +489,7 @@ theorem isPullback_diagonal_squaringMap (hchar : (2 : k) ≠ 0) :
         (squareFibre_comp_quotientChart_comp_squaringMap k B hk)) := by
   have hsq := yoneda.map_isPullback (IsPullback.of_hasPullback
     (affineLineSquareChart k B hk) (affineLineSquareChart k B hk))
-  refine isPullback_diagonal_of_isPullback (isPullback_quotientChart k B hk hchar) ?_ ?_
+  refine CategoryTheory.Limits.isPullback_diagonal_of_isPullback (isPullback_quotientChart k B hk hchar) ?_ ?_
     (fun u v hu hv => hsq.hom_ext hu hv) _
   · rw [← yoneda.map_comp, relationToSquareFibre_comp_fst]
   · rw [← yoneda.map_comp, relationToSquareFibre_comp_snd]
@@ -497,7 +500,7 @@ diagonal has the relation of Stacks 02Z1 as a represented base change, and that 
 not a closed immersion. -/
 @[stacks 05VS "part (5): the squaring morphism is not separated"]
 theorem not_isSeparated_squaringMap (hchar : (2 : k) ≠ 0) :
-    ¬ Space.IsSeparated B (Spec (.of k)) hk (squaringMap k B hk) := by
+    ¬ Space.IsSeparated B (AlgebraicGeometry.Spec (.of k)) hk (squaringMap k B hk) := by
   intro hsep
   exact not_isClosedImmersion_relationToSquareFibre k B hk
     (hsep.property _ _ (relationToSquareFibre k B hk)
@@ -506,3 +509,4 @@ theorem not_isSeparated_squaringMap (hchar : (2 : k) ≠ 0) :
 end AlgebraicGeometry.AffineLineInvolution
 
 end
+end Stacks

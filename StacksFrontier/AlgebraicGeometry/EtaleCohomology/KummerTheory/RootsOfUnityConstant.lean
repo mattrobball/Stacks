@@ -40,7 +40,7 @@ namespace Stacks.Kummer
 
 section Ring
 
-open Polynomial
+open _root_.Polynomial
 
 variable {k : Type u} [Field k] [DecidableEq k] {n : ℕ} {ζ : k} (hζ : IsPrimitiveRoot ζ n)
   (hn : n ≠ 0) {R : Type*} [CommRing R] [Algebra k R] (x : R) (hx : x ^ n = 1)
@@ -228,7 +228,7 @@ private lemma isLocallyInjective_of_fac {C : Type*} [Category C] {J : Grothendie
 /-- The sheaf map `rootSheafHom` is locally injective. -/
 instance isLocallyInjective_rootSheafHom :
     Sheaf.IsLocallyInjective (rootSheafHom f hζ hn) := by
-  have := Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, 0} X
+  have := AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, 0} X
   exact isLocallyInjective_of_fac _ _ _ (toSheafify_rootSheafHom f hζ hn) inferInstance
     ((X.smallEtaleTopology.W_toSheafify _).isLocallySurjective)
 

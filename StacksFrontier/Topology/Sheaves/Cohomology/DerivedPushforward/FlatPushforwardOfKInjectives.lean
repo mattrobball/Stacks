@@ -34,9 +34,10 @@ This is the same route as the source's, which deduces the statement from the hom
 * [Stacks Project, Tag 0096](https://stacks.math.columbia.edu/tag/0096)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -61,3 +62,4 @@ theorem isKInjective_modulePushforward_of_isFlat {X Y : RingedSpace.{u, u}} (f :
 end RingedSpaceModuleAdjunction
 
 end
+end Stacks

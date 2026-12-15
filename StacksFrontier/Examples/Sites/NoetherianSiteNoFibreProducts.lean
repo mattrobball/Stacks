@@ -66,11 +66,13 @@ exactly the factorization data that the fibre product would provide.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TrivSqZeroExt MvPolynomial
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits TrivSqZeroExt MvPolynomial
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace LocallyNoetherianOver
 
@@ -358,13 +360,13 @@ private lemma probe_prime_subsingleton (dimension : ℕ) :
 /-- Composition of `Spec` of ring maps: `Spec g ≫ Spec f = Spec (g ∘ f)`. -/
 private lemma spec_map_ofHom_comp {A B C : Type u} [CommRing A] [CommRing B] [CommRing C]
     (f : A →+* B) (g : B →+* C) (h : A →+* C) (hfg : g.comp f = h) :
-    Spec.map (CommRingCat.ofHom g) ≫ Spec.map (CommRingCat.ofHom f) =
-      Spec.map (CommRingCat.ofHom h) := by
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, hfg]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom g) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom f) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom h) := by
+  rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, hfg]
 
 private lemma contains_spec_of_countable (B : BigFppfSite.{u}) (ring : Type u) [CommRing ring]
-    [Countable ring] : B.Contains (Spec (.of ring)) := by
-  change (Spec (.of ring)).size < B.cutoff
+    [Countable ring] : B.Contains (AlgebraicGeometry.Spec (.of ring)) := by
+  change (Scheme.size (AlgebraicGeometry.Spec (.of ring))) < B.cutoff
   rw [Scheme.size_Spec]
   exact max_lt B.aleph0_lt_cutoff (Cardinal.mk_le_aleph0.trans_lt B.aleph0_lt_cutoff)
 
@@ -378,15 +380,15 @@ All the probes then meet the ambient scheme in the single point hit by `diagonal
 factor through one affine open whose Noetherian ring of sections surjects onto every probe ring,
 carrying one finitely generated ideal onto maximal ideals of unbounded embedding dimension. -/
 private lemma no_representing_locallyNoetherian_scheme
-    (ambient : Scheme.{u}) [IsLocallyNoetherian ambient]
-    (first second : ambient ⟶ Spec (CommRingCat.of (manyVariablesField baseField)))
-    (diagonal : Spec (CommRingCat.of (manyVariablesField baseField)) ⟶ ambient)
+    (ambient : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian ambient]
+    (first second : ambient ⟶ AlgebraicGeometry.Spec (CommRingCat.of (manyVariablesField baseField)))
+    (diagonal : AlgebraicGeometry.Spec (CommRingCat.of (manyVariablesField baseField)) ⟶ ambient)
     (hprobes : ∀ dimension : ℕ,
-      ∃ probe : Spec (CommRingCat.of (squareZeroProbe baseField dimension)) ⟶ ambient,
+      ∃ probe : AlgebraicGeometry.Spec (CommRingCat.of (squareZeroProbe baseField dimension)) ⟶ ambient,
         probe ≫ first =
-          Spec.map (CommRingCat.ofHom (probeEmbedding baseField dimension)) ∧
-        probe ≫ second = Spec.map (CommRingCat.ofHom (probeTwist baseField dimension)) ∧
-        Spec.map (CommRingCat.ofHom (probeResidue baseField dimension)) ≫ probe = diagonal) :
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (probeEmbedding baseField dimension)) ∧
+        probe ≫ second = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (probeTwist baseField dimension)) ∧
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (probeResidue baseField dimension)) ≫ probe = diagonal) :
     False := by
   classical
   let point : PrimeSpectrum (manyVariablesField baseField) := default
@@ -397,13 +399,13 @@ private lemma no_representing_locallyNoetherian_scheme
     rintro target ⟨source, rfl⟩
     rw [Subsingleton.elim source point]
     exact ambient.affineCover.covers (diagonal.base point)
-  let diagonalPiece := IsOpenImmersion.lift inclusion diagonal hdiagonalRange
+  let diagonalPiece := AlgebraicGeometry.IsOpenImmersion.lift inclusion diagonal hdiagonalRange
   have hdiagonalPiece : diagonalPiece ≫ inclusion = diagonal :=
-    IsOpenImmersion.lift_fac _ _ _
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   have hnoetherian : IsNoetherianRing Γ(affinePiece, ⊤) :=
-    isLocallyNoetherian_Spec.mp (isLocallyNoetherian_of_isOpenImmersion affinePiece.isoSpec.inv)
+    AlgebraicGeometry.isLocallyNoetherian_Spec.mp (AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion affinePiece.isoSpec.inv)
   let diagonalRing : Γ(affinePiece, ⊤) ⟶ CommRingCat.of (manyVariablesField baseField) :=
-    Spec.preimage (diagonalPiece ≫ affinePiece.isoSpec.hom)
+    AlgebraicGeometry.Spec.preimage (diagonalPiece ≫ affinePiece.isoSpec.hom)
   obtain ⟨generators, hgenerators⟩ := (isNoetherianRing_iff_ideal_fg Γ(affinePiece, ⊤)).mp
     hnoetherian (RingHom.ker diagonalRing.hom)
   obtain ⟨probe, hprobeFirst, hprobeSecond, hprobeDiagonal⟩ := hprobes (generators.card + 1)
@@ -411,42 +413,42 @@ private lemma no_representing_locallyNoetherian_scheme
     rintro target ⟨source, rfl⟩
     refine ⟨point, ?_⟩
     rw [← hprobeDiagonal]
-    change probe.base ((Spec.map (CommRingCat.ofHom
+    change probe.base ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (probeResidue baseField (generators.card + 1)))).base point) = probe.base source
     exact congrArg probe.base
       (@Subsingleton.elim _ (probe_prime_subsingleton baseField (generators.card + 1)) _ _)
   let probePiece :=
-    IsOpenImmersion.lift inclusion probe (hprobeRangeDiagonal.trans hdiagonalRange)
-  have hprobePiece : probePiece ≫ inclusion = probe := IsOpenImmersion.lift_fac _ _ _
+    AlgebraicGeometry.IsOpenImmersion.lift inclusion probe (hprobeRangeDiagonal.trans hdiagonalRange)
+  have hprobePiece : probePiece ≫ inclusion = probe := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   let probeRing : Γ(affinePiece, ⊤) ⟶
       CommRingCat.of (squareZeroProbe baseField (generators.card + 1)) :=
-    Spec.preimage (probePiece ≫ affinePiece.isoSpec.hom)
-  have hcompatible : ∀ (map : ambient ⟶ Spec (CommRingCat.of (manyVariablesField baseField)))
+    AlgebraicGeometry.Spec.preimage (probePiece ≫ affinePiece.isoSpec.hom)
+  have hcompatible : ∀ (map : ambient ⟶ AlgebraicGeometry.Spec (CommRingCat.of (manyVariablesField baseField)))
       (ring : CommRingCat.of (manyVariablesField baseField) ⟶
         CommRingCat.of (squareZeroProbe baseField (generators.card + 1))),
-      probe ≫ map = Spec.map ring →
-        Spec.preimage (affinePiece.isoSpec.inv ≫ inclusion ≫ map) ≫ probeRing = ring := by
+      probe ≫ map = AlgebraicGeometry.Spec.map ring →
+        AlgebraicGeometry.Spec.preimage (affinePiece.isoSpec.inv ≫ inclusion ≫ map) ≫ probeRing = ring := by
     intro map ring hmap
-    rw [show Spec.preimage (affinePiece.isoSpec.inv ≫ inclusion ≫ map) ≫ probeRing =
-        Spec.preimage ((probePiece ≫ affinePiece.isoSpec.hom) ≫
-          (affinePiece.isoSpec.inv ≫ inclusion ≫ map)) from (Spec.preimage_comp _ _).symm,
+    rw [show AlgebraicGeometry.Spec.preimage (affinePiece.isoSpec.inv ≫ inclusion ≫ map) ≫ probeRing =
+        AlgebraicGeometry.Spec.preimage ((probePiece ≫ affinePiece.isoSpec.hom) ≫
+          (affinePiece.isoSpec.inv ≫ inclusion ≫ map)) from (AlgebraicGeometry.Spec.preimage_comp _ _).symm,
       Category.assoc, Iso.hom_inv_id_assoc, ← Category.assoc, hprobePiece, hmap,
-      Spec.preimage_map]
+      AlgebraicGeometry.Spec.preimage_map]
   have hcompatibleDiagonal : probeRing ≫
       CommRingCat.ofHom (probeResidue baseField (generators.card + 1)) = diagonalRing := by
-    have hscheme : Spec.map (CommRingCat.ofHom
+    have hscheme : AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (probeResidue baseField (generators.card + 1))) ≫ probePiece = diagonalPiece := by
       rw [← cancel_mono inclusion, Category.assoc, hprobePiece, hdiagonalPiece, hprobeDiagonal]
     rw [show probeRing ≫ CommRingCat.ofHom (probeResidue baseField (generators.card + 1)) =
-      Spec.preimage (Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Spec.preimage (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (probeResidue baseField (generators.card + 1))) ≫
           (probePiece ≫ affinePiece.isoSpec.hom)) by
-            rw [Spec.preimage_comp, Spec.preimage_map],
+            rw [AlgebraicGeometry.Spec.preimage_comp, AlgebraicGeometry.Spec.preimage_map],
       ← Category.assoc, hscheme]
   have hsurjectiveRing : Function.Surjective probeRing.hom := probe_surjective baseField _
-    (fun element => ⟨(Spec.preimage (affinePiece.isoSpec.inv ≫ inclusion ≫ first)).hom element,
+    (fun element => ⟨(AlgebraicGeometry.Spec.preimage (affinePiece.isoSpec.inv ≫ inclusion ≫ first)).hom element,
       RingHom.congr_fun (congrArg CommRingCat.Hom.hom (hcompatible first _ hprobeFirst)) element⟩)
-    (fun element => ⟨(Spec.preimage (affinePiece.isoSpec.inv ≫ inclusion ≫ second)).hom element,
+    (fun element => ⟨(AlgebraicGeometry.Spec.preimage (affinePiece.isoSpec.inv ≫ inclusion ≫ second)).hom element,
       RingHom.congr_fun (congrArg CommRingCat.Hom.hom (hcompatible second _ hprobeSecond)) element⟩)
   have hcomap : Ideal.comap probeRing.hom
       (RingHom.ker (probeResidue baseField (generators.card + 1))) =
@@ -473,39 +475,39 @@ extensions `Spec (K ⊕ Kⁿ)` with their two maps to `Spec K`; all of these mee
 whose local ring would have to dominate maximal ideals of unbounded embedding dimension. -/
 @[stacks 0GE2 "the first assertion, for tau = fppf and S the spectrum of a countable field"]
 public theorem not_hasPullbacks (B : BigFppfSite.{u}) (baseField : Type u) [Field baseField]
-    [Countable baseField] (hS : B.Contains (Spec (.of baseField))) :
-    ¬ HasPullbacks (LocallyNoetherianOver B (Spec (.of baseField)) hS) := by
+    [Countable baseField] (hS : B.Contains (AlgebraicGeometry.Spec (.of baseField))) :
+    ¬ HasPullbacks (LocallyNoetherianOver B (AlgebraicGeometry.Spec (.of baseField)) hS) := by
   intro hpullbacks
-  have hbig : B.Contains (Spec (.of (manyVariablesField baseField))) :=
+  have hbig : B.Contains (AlgebraicGeometry.Spec (.of (manyVariablesField baseField))) :=
     contains_spec_of_countable B _
   have hprobe : ∀ dimension : ℕ,
-      B.Contains (Spec (.of (squareZeroProbe baseField dimension))) :=
+      B.Contains (AlgebraicGeometry.Spec (.of (squareZeroProbe baseField dimension))) :=
     fun dimension => contains_spec_of_countable B _
-  let baseObject : LocallyNoetherianOver B (Spec (.of baseField)) hS :=
+  let baseObject : LocallyNoetherianOver B (AlgebraicGeometry.Spec (.of baseField)) hS :=
     ⟨Over.mk (Y := B.obj hS) (𝟙 _), by
-      change IsLocallyNoetherian (Spec (.of baseField))
+      change AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of baseField))
       infer_instance⟩
-  let bigObject : LocallyNoetherianOver B (Spec (.of baseField)) hS :=
+  let bigObject : LocallyNoetherianOver B (AlgebraicGeometry.Spec (.of baseField)) hS :=
     ⟨Over.mk (Y := B.obj hbig) (ObjectProperty.homMk
-      (Spec.map (CommRingCat.ofHom (manyVariablesBase baseField)))), by
-      change IsLocallyNoetherian (Spec (.of (manyVariablesField baseField)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (manyVariablesBase baseField)))), by
+      change AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of (manyVariablesField baseField)))
       infer_instance⟩
-  let probeObject : ℕ → LocallyNoetherianOver B (Spec (.of baseField)) hS := fun dimension =>
+  let probeObject : ℕ → LocallyNoetherianOver B (AlgebraicGeometry.Spec (.of baseField)) hS := fun dimension =>
     ⟨Over.mk (Y := B.obj (hprobe dimension)) (ObjectProperty.homMk
-      (Spec.map (CommRingCat.ofHom ((probeEmbedding baseField dimension).comp
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((probeEmbedding baseField dimension).comp
         (manyVariablesBase baseField))))), by
-      change IsLocallyNoetherian (Spec (.of (squareZeroProbe baseField dimension)))
-      exact isLocallyNoetherian_Spec.mpr inferInstance⟩
+      change AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of (squareZeroProbe baseField dimension)))
+      exact AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance⟩
   let structureMap : bigObject ⟶ baseObject := ObjectProperty.homMk
     (Over.homMk (ObjectProperty.homMk
-      (Spec.map (CommRingCat.ofHom (manyVariablesBase baseField)))) (Category.comp_id _))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (manyVariablesBase baseField)))) (Category.comp_id _))
   let liftMap : ∀ (dimension : ℕ) (f : manyVariablesField baseField →+*
       squareZeroProbe baseField dimension),
       f.comp (manyVariablesBase baseField) =
         (probeEmbedding baseField dimension).comp (manyVariablesBase baseField) →
       (probeObject dimension ⟶ bigObject) := fun dimension f hf =>
     ObjectProperty.homMk (Over.homMk (ObjectProperty.homMk
-      (Spec.map (CommRingCat.ofHom f))) (by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f))) (by
         apply ObjectProperty.hom_ext
         exact spec_map_ofHom_comp _ _ _ hf))
   let embeddingMap : ∀ dimension, probeObject dimension ⟶ bigObject := fun dimension =>
@@ -514,11 +516,11 @@ public theorem not_hasPullbacks (B : BigFppfSite.{u}) (baseField : Type u) [Fiel
     liftMap dimension _ (probeTwist_comp_manyVariablesBase baseField dimension)
   let residueMap : ∀ dimension, bigObject ⟶ probeObject dimension := fun dimension =>
     ObjectProperty.homMk (Over.homMk (ObjectProperty.homMk
-      (Spec.map (CommRingCat.ofHom (probeResidue baseField dimension)))) (by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (probeResidue baseField dimension)))) (by
         apply ObjectProperty.hom_ext
         exact spec_map_ofHom_comp _ _ _
           (probeResidue_comp_probeEmbedding_comp_manyVariablesBase baseField dimension)))
-  have hbaseTerminal : ∀ {object : LocallyNoetherianOver B (Spec (.of baseField)) hS}
+  have hbaseTerminal : ∀ {object : LocallyNoetherianOver B (AlgebraicGeometry.Spec (.of baseField)) hS}
       (firstHom secondHom : object ⟶ baseObject), firstHom = secondHom := by
     intro object firstHom secondHom
     apply ObjectProperty.hom_ext
@@ -535,9 +537,9 @@ public theorem not_hasPullbacks (B : BigFppfSite.{u}) (baseField : Type u) [Fiel
     apply ObjectProperty.hom_ext
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
-    change Spec.map (CommRingCat.ofHom (probeResidue baseField dimension)) ≫
-      Spec.map (CommRingCat.ofHom f) = 𝟙 _
-    rw [spec_map_ofHom_comp _ _ _ hid, CommRingCat.ofHom_id, Spec.map_id]
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (probeResidue baseField dimension)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom f) = 𝟙 _
+    rw [spec_map_ofHom_comp _ _ _ hid, CommRingCat.ofHom_id, AlgebraicGeometry.Spec.map_id]
   let product := pullback structureMap structureMap
   let firstProjection := pullback.fst structureMap structureMap
   let secondProjection := pullback.snd structureMap structureMap
@@ -555,8 +557,8 @@ public theorem not_hasPullbacks (B : BigFppfSite.{u}) (baseField : Type u) [Fiel
         hresidueLiftMap dimension _
           (probeTwist_comp_manyVariablesBase baseField dimension)
           (probeResidue_comp_probeTwist baseField dimension)]
-  let forget := LocallyNoetherianOver.toScheme B (Spec (.of baseField)) hS
-  have : IsLocallyNoetherian (forget.obj product) := product.property
+  let forget := LocallyNoetherianOver.toScheme B (AlgebraicGeometry.Spec (.of baseField)) hS
+  have : AlgebraicGeometry.IsLocallyNoetherian (forget.obj product) := product.property
   refine no_representing_locallyNoetherian_scheme baseField (forget.obj product)
     (forget.map firstProjection) (forget.map secondProjection) (forget.map diagonal) ?_
   intro dimension
@@ -565,9 +567,10 @@ public theorem not_hasPullbacks (B : BigFppfSite.{u}) (baseField : Type u) [Fiel
     rfl
   · rw [← forget.map_comp, pullback.lift_snd]
     rfl
-  · rw [show Spec.map (CommRingCat.ofHom (probeResidue baseField dimension)) =
+  · rw [show AlgebraicGeometry.Spec.map (CommRingCat.ofHom (probeResidue baseField dimension)) =
       forget.map (residueMap dimension) from rfl, ← forget.map_comp, hresidueLift dimension]
 
 end LocallyNoetherianOver
 
 end AlgebraicGeometry
+end Stacks

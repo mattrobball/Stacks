@@ -42,37 +42,39 @@ closed subscheme of dimension `d` and let `𝓛_1, …, 𝓛_d` be ample inverti
 * [Stacks Project, Tag 0BCN](https://stacks.math.columbia.edu/tag/0BCN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.Opposite
 open Stacks.SheafOfModules.Invertible (tensorPower tensorPowerOneIso tensorPowerSuccIso)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The dimension of an effective Cartier divisor -/
 
 /-- A nonempty effective Cartier divisor on an integral scheme of finite type over a field has
 dimension one less than the scheme. -/
 public theorem topologicalKrullDim_subscheme_of_isEffectiveCartierDivisor (k : Type u) [Field k]
-    {Y : Scheme.{u}} (g : Y ⟶ Spec (.of k)) [LocallyOfFiniteType g] [IsIntegral Y]
+    {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.IsIntegral Y]
     (D : Y.IdealSheafData) (hD : Stacks.Divisors.IsEffectiveCartierDivisor D)
     [Nonempty D.subscheme] {d : ℕ} (hdim : topologicalKrullDim Y = ((d + 1 : ℕ) : WithBot ℕ∞)) :
     topologicalKrullDim D.subscheme = (d : WithBot ℕ∞) := by
-  have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian g
+  have : AlgebraicGeometry.IsLocallyNoetherian Y := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
   rw [topologicalKrullDim_eq_iSup_trdeg_residueField k D.subscheme (D.subschemeι ≫ g)]
   have hvalue (ξ : genericPoints D.subscheme) :
       letI : Algebra k (D.subscheme.residueField ξ.val) :=
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ g).appTop ≫
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ g).appTop ≫
           D.subscheme.Γevaluation ξ.val).hom.toAlgebra
       (Cardinal.toENat (Algebra.trdeg k (D.subscheme.residueField ξ.val)) : WithBot ℕ∞) =
         (d : WithBot ℕ∞) := by
     let : Algebra k (Y.residueField (D.subschemeι ξ.val)) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫
         Y.Γevaluation (D.subschemeι ξ.val)).hom.toAlgebra
     let : Algebra k (D.subscheme.residueField ξ.val) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ g).appTop ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ g).appTop ≫
         D.subscheme.Γevaluation ξ.val).hom.toAlgebra
     rw [← trdeg_residueField_of_surjectiveOnStalks k g D.subschemeι ξ.val]
     have hlocal := ringKrullDim_stalk_eq_one_of_isEffectiveCartierDivisor D hD ξ.val
@@ -95,7 +97,7 @@ public theorem topologicalKrullDim_subscheme_of_isEffectiveCartierDivisor (k : T
 /-- Additivity applied to `𝓛_j ≅ 𝓛_j' ⊗ 𝒪`, where `𝓛_j'` is the `j`-th entry of `M` and `𝒪` is its
 zeroth tensor power. -/
 private theorem intersectionNumber_eq_update_zeroPower_add (k : Type u) [Field k]
-    {X Z : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (i : Z ⟶ X) [IsClosedImmersion i]
+    {X Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
     (d : ℕ) (hd : topologicalKrullDim Z ≤ (d : WithBot ℕ∞)) (L M : Fin d → X.Modules)
     [∀ q, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L q)]
     [∀ q, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (M q)]
@@ -122,8 +124,8 @@ private theorem intersectionNumber_eq_update_zeroPower_add (k : Type u) [Field k
 
 /-- Replacing one entry of the family by its zeroth tensor power makes the intersection number
 zero. -/
-public theorem intersectionNumber_update_zeroPower (k : Type u) [Field k] {X Z : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] (i : Z ⟶ X) [IsClosedImmersion i] (d : ℕ)
+public theorem intersectionNumber_update_zeroPower (k : Type u) [Field k] {X Z : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (d : ℕ)
     (hd : topologicalKrullDim Z ≤ (d : WithBot ℕ∞)) (L : Fin d → X.Modules)
     [∀ q, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L q)] (j : Fin d) :
     haveI : ∀ q, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
@@ -140,8 +142,8 @@ public theorem intersectionNumber_update_zeroPower (k : Type u) [Field k] {X Z :
 
 /-- The intersection number is unchanged by replacing one entry of the family by an isomorphic
 module. -/
-public theorem intersectionNumber_eq_of_iso_at (k : Type u) [Field k] {X Z : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] (i : Z ⟶ X) [IsClosedImmersion i] (d : ℕ)
+public theorem intersectionNumber_eq_of_iso_at (k : Type u) [Field k] {X Z : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (d : ℕ)
     (hd : topologicalKrullDim Z ≤ (d : WithBot ℕ∞)) (L M : Fin d → X.Modules)
     [∀ q, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L q)]
     [∀ q, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (M q)]
@@ -156,8 +158,8 @@ public theorem intersectionNumber_eq_of_iso_at (k : Type u) [Field k] {X Z : Sch
 
 /-- Replacing one entry of the family by its `n`-th tensor power multiplies the intersection
 number by `n`. -/
-public theorem intersectionNumber_update_tensorPower (k : Type u) [Field k] {X Z : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] (i : Z ⟶ X) [IsClosedImmersion i] (d : ℕ)
+public theorem intersectionNumber_update_tensorPower (k : Type u) [Field k] {X Z : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (d : ℕ)
     (hd : topologicalKrullDim Z ≤ (d : WithBot ℕ∞)) (L : Fin d → X.Modules)
     [∀ q, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L q)]
     (j : Fin d) (n : ℕ) :
@@ -201,9 +203,9 @@ public theorem intersectionNumber_update_tensorPower (k : Type u) [Field k] {X Z
 
 /-- The induction behind [Stacks, Tag 0BEV], with the dimension led so that the inductive
 hypothesis is available for every closed subscheme of `X`. -/
-private theorem intersectionNumber_pos_aux (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] :
-    ∀ (d : ℕ) {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
+private theorem intersectionNumber_pos_aux (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] :
+    ∀ (d : ℕ) {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
       (hdim : topologicalKrullDim Z = (d : WithBot ℕ∞)) (L : Fin d → X.Modules)
       [∀ j, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L j)],
       (∀ j, Scheme.Modules.IsAmple X (L j)) →
@@ -217,7 +219,7 @@ private theorem intersectionNumber_pos_aux (k : Type u) [Field k] {X : Scheme.{u
   | succ d ih =>
       intro Z i _ hdim L _ hL
       refine intersectionNumber_pos_of_pos_topDimComponents k f i (d + 1) hdim L fun W => ?_
-      have : IsIntegral W.val.subscheme := W.property.1
+      have : AlgebraicGeometry.IsIntegral W.val.subscheme := W.property.1
       have hdimW : topologicalKrullDim W.val.subscheme = ((d + 1 : ℕ) : WithBot ℕ∞) := by
         refine W.property.2.2.trans ?_
         rwa [Stacks.Chow.supp_pushforwardStructureSheaf i, topologicalKrullDim_range_eq i]
@@ -225,7 +227,7 @@ private theorem intersectionNumber_pos_aux (k : Type u) [Field k] {X : Scheme.{u
         rw [hdimW]
         exact_mod_cast Nat.succ_pos d
       have hMample : Scheme.Modules.IsAmple W.val.subscheme
-          ((Scheme.Modules.pullback W.val.subschemeι).obj (L 0)) :=
+          ((AlgebraicGeometry.Scheme.Modules.pullback W.val.subschemeι).obj (L 0)) :=
         Stacks.PowerFamilyBridge.modulesIsAmple_of_isAmple _ _
           (Stacks.AmplePullbackCovering.isAmple_modulePullback_of_immersion_or_isEmbedding
             W.val.subschemeι (L 0)
@@ -233,7 +235,7 @@ private theorem intersectionNumber_pos_aux (k : Type u) [Field k] {X : Scheme.{u
             (Or.inl ⟨inferInstance, inferInstance⟩))
       obtain ⟨n, D, hn, hDcartier, hDne, ⟨e⟩⟩ :=
         exists_effectiveCartierDivisor_tensorPower_of_isAmple k (W.val.subschemeι ≫ f) hposdim
-          ((Scheme.Modules.pullback W.val.subschemeι).obj (L 0)) hMample
+          ((AlgebraicGeometry.Scheme.Modules.pullback W.val.subschemeι).obj (L 0)) hMample
       have hDdim : topologicalKrullDim D.subscheme = (d : WithBot ℕ∞) :=
         topologicalKrullDim_subscheme_of_isEffectiveCartierDivisor k
           (W.val.subschemeι ≫ f) D hDcartier hdimW
@@ -243,10 +245,10 @@ private theorem intersectionNumber_pos_aux (k : Type u) [Field k] {X : Scheme.{u
         isInvertible_update L 0 _
       have hNsucc : ∀ t : Fin d, N t.succ = L t.succ := fun t =>
         Function.update_of_ne (Fin.succ_ne_zero t) _ _
-      have hNiso : (Scheme.Modules.pullback W.val.subschemeι).obj (N 0) ≅
+      have hNiso : (AlgebraicGeometry.Scheme.Modules.pullback W.val.subschemeι).obj (N 0) ≅
           (Stacks.Divisors.invertibleSheaf D : W.val.subscheme.Modules) := by
         refine Iso.trans ?_ e
-        exact eqToIso (congrArg (Scheme.Modules.pullback W.val.subschemeι).obj
+        exact eqToIso (congrArg (AlgebraicGeometry.Scheme.Modules.pullback W.val.subschemeι).obj
             (Function.update_self (0 : Fin (d + 1)) _ L)) ≪≫
           Scheme.Modules.pullbackTensorPowerIso W.val.subschemeι (L 0) n
       have : Stacks.Divisors.IsEffectiveCartierDivisor D := hDcartier
@@ -272,8 +274,8 @@ private theorem intersectionNumber_pos_aux (k : Type u) [Field k] {X : Scheme.{u
 `i : Z ⟶ X` be a closed subscheme of dimension `d` and let `𝓛_1, …, 𝓛_d` be ample invertible
 `𝒪_X`-modules.  Then the intersection number `(𝓛_1 ⋯ 𝓛_d · Z)` is positive. -/
 @[stacks 0BEV]
-public theorem intersectionNumber_pos (k : Type u) [Field k] {X Z : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] (i : Z ⟶ X) [IsClosedImmersion i] (d : ℕ)
+public theorem intersectionNumber_pos (k : Type u) [Field k] {X Z : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (d : ℕ)
     (hdim : topologicalKrullDim Z = (d : WithBot ℕ∞)) (L : Fin d → X.Modules)
     [∀ j, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L j)]
     (hL : ∀ j, Scheme.Modules.IsAmple X (L j)) :
@@ -283,8 +285,8 @@ public theorem intersectionNumber_pos (k : Type u) [Field k] {X Z : Scheme.{u}}
 /-- **[Stacks, Tag 0BEV] for the self-intersection number** `(𝓛^d · Z)` of a single ample
 invertible module. -/
 @[stacks 0BEV "the self-intersection number of a single ample module"]
-public theorem selfIntersectionNumber_pos (k : Type u) [Field k] {X Z : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] (i : Z ⟶ X) [IsClosedImmersion i] (d : ℕ)
+public theorem selfIntersectionNumber_pos (k : Type u) [Field k] {X Z : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (d : ℕ)
     (hdim : topologicalKrullDim Z = (d : WithBot ℕ∞)) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hL : Scheme.Modules.IsAmple X L) :
@@ -294,8 +296,8 @@ public theorem selfIntersectionNumber_pos (k : Type u) [Field k] {X Z : Scheme.{
 /-- **[Stacks, Tag 0BEV] for the degree** `deg_𝓛(Z)` of [Stacks, Tag 0BEW]: the degree of a
 closed subscheme with respect to an ample invertible module is positive. -/
 @[stacks 0BEV "the degree deg_L(Z) of Tag 0BEW is positive"]
-public theorem degreeWithRespectTo_pos (k : Type u) [Field k] {X Z : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] (i : Z ⟶ X) [IsClosedImmersion i] (d : ℕ)
+public theorem degreeWithRespectTo_pos (k : Type u) [Field k] {X Z : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (d : ℕ)
     (hdim : topologicalKrullDim Z = (d : WithBot ℕ∞)) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hL : Scheme.Modules.IsAmple X L) :
@@ -305,3 +307,4 @@ public theorem degreeWithRespectTo_pos (k : Type u) [Field k] {X Z : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

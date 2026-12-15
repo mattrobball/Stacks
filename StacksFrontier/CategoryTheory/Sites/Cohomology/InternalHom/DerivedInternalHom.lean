@@ -84,13 +84,15 @@ universe `d` of the localization stays independent, as it does for the derived t
 * [Stacks Project, Tag 079P](https://stacks.math.columbia.edu/tag/079P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u})
 
@@ -364,3 +366,4 @@ abbrev derivedInternalHomFunctor := (canonicalDerivedInternalHom.{u, d} X).hom
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

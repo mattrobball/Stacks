@@ -41,7 +41,7 @@ universe u
 
 namespace Stacks.Smooth
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 variable {X S T T' : Scheme.{u}} (f : X ⟶ S) (r : T ⟶ X) (s : T' ⟶ T) (rr : T' ⟶ X)
   (hrr : s ≫ r = rr)
@@ -67,7 +67,7 @@ applied to the pullback along `s` of a global section. -/
 theorem pullbackCotangentCompSection_eq (y : Γ(pullbackCotangentSheaf f r, (⊤ : T.Opens))) :
     pullbackCotangentCompSection f r s rr hrr y =
       (pullbackCotangentCompHom f r s rr hrr).val.app (op ⊤)
-        (Scheme.Modules.pullbackSection s (pullbackCotangentSheaf f r) ⊤ ⊤ le_top y) :=
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection s (pullbackCotangentSheaf f r) ⊤ ⊤ le_top y) :=
   rfl
 
 end Stacks.Smooth

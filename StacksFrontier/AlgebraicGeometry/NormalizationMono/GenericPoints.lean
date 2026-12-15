@@ -160,7 +160,7 @@ public noncomputable abbrev normalization (X : Scheme.{u})
 /-- A Nagata scheme is locally the spectrum of a Noetherian ring, hence has a locally
 Noetherian underlying space. -/
 public theorem isLocallyNoetherianSpace_of_isNagataScheme (X : Scheme.{u})
-    (hX : IsNagataScheme X) : IsLocallyNoetherianSpace X := by
+    (hX : IsNagataScheme X) : TopologicalSpace.IsLocallyNoetherianSpace X := by
   intro x
   obtain ⟨U, hxU, hU⟩ := hX x
   have : IsNoetherianRing Γ(X, U.val) := hU.isNoetherianRing

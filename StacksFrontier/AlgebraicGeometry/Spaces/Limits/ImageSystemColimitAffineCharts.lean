@@ -26,18 +26,20 @@ maps whose colimit is the image of `𝒩` in `ℳ`.
 * [Stacks Project, Tag 0GV1](https://stacks.math.columbia.edu/tag/0GV1)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- **A cocone of quasi-coherent subobjects of a filtered colimit, whose legs are epimorphisms
@@ -50,7 +52,7 @@ theorem nonempty_isColimit_of_mono_of_epi {K : Type u} [SmallCategory K] [IsFilt
     {Φ Ψ : K ⥤ Modules.{u, u} B S hS F hF} {c : Cocone Φ} (hc : IsColimit c) (α : Ψ ⟶ Φ)
     (hα : ∀ k, Mono (α.app k)) (d : Cocone Ψ) (m : d.pt ⟶ c.pt) (_hm : Mono m)
     (hdm : ∀ k, d.ι.app k ≫ m = α.app k ≫ c.ι.app k) (hd : ∀ k, Epi (d.ι.app k))
-    (hΨ : ∀ k, (Ψ.obj k).IsQuasicoherentOnSite) (hN : d.pt.IsQuasicoherentOnSite) :
+    (hΨ : ∀ k, (SheafOfModules.IsQuasicoherentOnSite (Ψ.obj k))) (hN : (SheafOfModules.IsQuasicoherentOnSite d.pt)) :
     Nonempty (IsColimit d) := by
   obtain ⟨k₀⟩ : Nonempty K := IsFiltered.nonempty
   refine ⟨isColimit_modules_of_affineChartSections_of_isFiltered d
@@ -104,16 +106,16 @@ epimorphism `e : 𝒩 ⟶ d.pt` with `e ≫ m = β_k ≫ c.ι_k` (so `d.pt` is t
 colimit), compatible with `α`. -/
 theorem exists_imageSystem_isColimit {K : Type u} [SmallCategory K] [IsFiltered K]
     {Φ : K ⥤ Modules.{u, u} B S hS F hF} {c : Cocone Φ} (hc : IsColimit c)
-    (hΦ : ∀ k, (Φ.obj k).IsQuasicoherentOnSite) (hM : c.pt.IsQuasicoherentOnSite)
-    {N : Modules.{u, u} B S hS F hF} (hN : N.IsQuasicoherentOnSite)
+    (hΦ : ∀ k, (SheafOfModules.IsQuasicoherentOnSite (Φ.obj k))) (hM : (SheafOfModules.IsQuasicoherentOnSite c.pt))
+    {N : Modules.{u, u} B S hS F hF} (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (β : (Functor.const K).obj N ⟶ Φ) :
     ∃ (Ψ : K ⥤ Modules.{u, u} B S hS F hF) (α : Ψ ⟶ Φ) (eΨ : (Functor.const K).obj N ⟶ Ψ)
       (d : Cocone Ψ) (m : d.pt ⟶ c.pt) (e : N ⟶ d.pt),
       (∀ k, Mono (α.app k)) ∧ (∀ k, Epi (eΨ.app k)) ∧ (∀ k, eΨ.app k ≫ α.app k = β.app k) ∧
-      (∀ {k l : K} (f : k ⟶ l), Epi (Ψ.map f)) ∧ (∀ k, (Ψ.obj k).IsQuasicoherentOnSite) ∧
+      (∀ {k l : K} (f : k ⟶ l), Epi (Ψ.map f)) ∧ (∀ k, (SheafOfModules.IsQuasicoherentOnSite (Ψ.obj k))) ∧
       Mono m ∧ Epi e ∧ (∀ k, e ≫ m = β.app k ≫ c.ι.app k) ∧
       (∀ k, d.ι.app k ≫ m = α.app k ≫ c.ι.app k) ∧ (∀ k, eΨ.app k ≫ d.ι.app k = e) ∧
-      d.pt.IsQuasicoherentOnSite ∧ Nonempty (IsColimit d) := by
+      (SheafOfModules.IsQuasicoherentOnSite d.pt) ∧ Nonempty (IsColimit d) := by
   obtain ⟨k₀⟩ : Nonempty K := IsFiltered.nonempty
   let γ : N ⟶ c.pt := β.app k₀ ≫ c.ι.app k₀
   have hγ' : ∀ {k l : K} (f : k ⟶ l), β.app k ≫ c.ι.app k = β.app l ≫ c.ι.app l := by
@@ -152,9 +154,9 @@ theorem exists_imageSystem_isColimit {K : Type u} [SmallCategory K] [IsFiltered 
               (factorThruImage_imageSq _ _ _ _).symm } }
   have hd : ∀ k, factorThruImage (β.app k) ≫ d.ι.app k = factorThruImage γ := fun k =>
     factorThruImage_imageSq _ _ _ _
-  have hΨ : ∀ k, (Ψ.obj k).IsQuasicoherentOnSite := fun k =>
+  have hΨ : ∀ k, (SheafOfModules.IsQuasicoherentOnSite (Ψ.obj k)) := fun k =>
     isQuasicoherentOnSite_image_unconditional B S hS F hF (β.app k) hN (hΦ k)
-  have hdpt : d.pt.IsQuasicoherentOnSite :=
+  have hdpt : (SheafOfModules.IsQuasicoherentOnSite d.pt) :=
     isQuasicoherentOnSite_image_unconditional B S hS F hF γ hN hM
   have hdm : ∀ k, d.ι.app k ≫ image.ι γ = α.app k ≫ c.ι.app k := fun k =>
     imageSq_ι _ _ _ _
@@ -169,3 +171,4 @@ theorem exists_imageSystem_isColimit {K : Type u} [SmallCategory K] [IsFiltered 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

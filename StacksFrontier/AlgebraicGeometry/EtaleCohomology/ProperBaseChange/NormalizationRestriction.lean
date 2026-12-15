@@ -67,16 +67,16 @@ namespace AlgebraicGeometry
 with `V` affine and `X` reduced, separated and locally of finite type over a field `k`, there is a
 factorization `h = t ≫ ν` with `t` an open immersion whose image contains every generic point of
 the middle scheme `Ȳ`, which is reduced, and `ν` finite. -/
-public theorem exists_isOpenImmersion_isFinite_factorization_of_etale (k : Type u) [Field k]
+public theorem _root_.Stacks.AlgebraicGeometry.exists_isOpenImmersion_isFinite_factorization_of_etale (k : Type u) [Field k]
     {X V : Scheme.{u}} (π : X ⟶ Spec (.of k)) [IsSeparated π] [LocallyOfFiniteType π]
     [IsReduced X] [IsNoetherian X] (h : V ⟶ X) [Etale h] [IsAffine V] :
     ∃ (Y : Scheme.{u}) (t : V ⟶ Y) (ν : Y ⟶ X), IsOpenImmersion t ∧ IsFinite ν ∧
       t ≫ ν = h ∧ genericPoints Y ⊆ Set.range t.base := by
-  have : IsReduced V := AlgebraicGeometry.isReduced_of_smooth h
+  have : IsReduced V := Stacks.AlgebraicGeometry.isReduced_of_smooth h
   have : IsSeparated h := IsSeparated.of_comp h π
   have : QuasiCompact h := quasiCompact_of_compactSpace h
-  obtain ⟨ht, -, -⟩ := isOpenImmersion_toNormalization_and_isIntegralHom_fromNormalization h
-  have hfin := isFinite_fromNormalization_of_locallyOfFiniteType_over_field k π (h ≫ π) h rfl
+  obtain ⟨ht, -, -⟩ := Stacks.AlgebraicGeometry.isOpenImmersion_toNormalization_and_isIntegralHom_fromNormalization h
+  have hfin := Stacks.AlgebraicGeometry.isFinite_fromNormalization_of_locallyOfFiniteType_over_field k π (h ≫ π) h rfl
   refine ⟨h.normalization, h.toNormalization, h.fromNormalization, ht, hfin,
     h.toNormalization_fromNormalization, fun η hη => ?_⟩
   have : IsNoetherian h.normalization := by
@@ -86,16 +86,16 @@ public theorem exists_isOpenImmersion_isFinite_factorization_of_etale (k : Type 
     have : CompactSpace h.normalization :=
       QuasiCompact.compactSpace_of_compactSpace h.fromNormalization
     exact ⟨⟩
-  exact TopologicalSpace.NoetherianSpace.mem_of_mem_genericPoints_of_dense
+  exact Stacks.TopologicalSpace.NoetherianSpace.mem_of_mem_genericPoints_of_dense
     h.toNormalization.isOpenEmbedding.isOpen_range h.toNormalization.denseRange hη
 
 /-- **A locally quasi-finite morphism does not raise the dimension.** Its fibres are discrete, so
 it is injective on specializations. -/
-public theorem topologicalKrullDim_le_of_locallyQuasiFinite {Y X : Scheme.{u}} (ν : Y ⟶ X)
+public theorem _root_.Stacks.AlgebraicGeometry.topologicalKrullDim_le_of_locallyQuasiFinite {Y X : Scheme.{u}} (ν : Y ⟶ X)
     [LocallyQuasiFinite ν] : topologicalKrullDim Y ≤ topologicalKrullDim X :=
-  Topology.topologicalKrullDim_le_of_continuous_of_specializes_injective ν.base
+  Stacks.Topology.topologicalKrullDim_le_of_continuous_of_specializes_injective ν.base
     ν.base.hom.continuous
-    fun _ _ h he => ν.eq_of_specializes h he
+    fun _ _ h he => (Stacks.AlgebraicGeometry.Scheme.Hom.eq_of_specializes ν h he)
 
 end AlgebraicGeometry
 

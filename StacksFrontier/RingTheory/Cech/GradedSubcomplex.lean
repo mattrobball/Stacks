@@ -87,6 +87,7 @@ this file.
 * [Stacks Project, Tag 0G6L](https://stacks.math.columbia.edu/tag/0G6L)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w t
@@ -114,7 +115,7 @@ variable {R : Type u} [CommRing R] {r : ℕ} {σ : Type w} {τ : Type t}
 /-- The degree-`e` part of the degree-`p` term of the extended Čech complex: the elements each of
 whose components, a fraction in the localization of `M` at `∏_{i ∈ s} f i`, is homogeneous of
 degree `e`. -/
-def gradedCechTerm (e : ℤ) (p : ℕ) : AddSubgroup (cechTerm f M p) where
+def gradedCechTerm (e : ℤ) (p : ℕ) : AddSubgroup (Root.Cech.cechTerm f M p) where
   carrier := {z | ∀ s : {s : Finset (Fin r) // s.card = p},
     z s ∈ Stacks.GradedLocalization.gradedPiece 𝒜 𝒨 (∏ i ∈ s.val, f i) e}
   zero_mem' := fun s => by
@@ -130,7 +131,7 @@ def gradedCechTerm (e : ℤ) (p : ℕ) : AddSubgroup (cechTerm f M p) where
 variable {𝒜 𝒨 f}
 
 /-- Membership in the degree-`e` part is homogeneity of every component. -/
-theorem mem_gradedCechTerm {e : ℤ} {p : ℕ} {z : cechTerm f M p} :
+theorem mem_gradedCechTerm {e : ℤ} {p : ℕ} {z : Root.Cech.cechTerm f M p} :
     z ∈ gradedCechTerm 𝒜 𝒨 f e p ↔ ∀ s : {s : Finset (Fin r) // s.card = p},
       z s ∈ Stacks.GradedLocalization.gradedPiece 𝒜 𝒨 (∏ i ∈ s.val, f i) e :=
   Iff.rfl
@@ -168,7 +169,7 @@ differential carries the degree-`e` part of the degree-`p` term into the degree-
 degree-`p + 1` term: on a summand it is a signed sum of the transition maps, each of which
 preserves the degree by `Cech.mem_gradedPiece_cechι`. -/
 theorem cechD_mem_gradedCechTerm {c : Fin r → ℕ} (hc : ∀ i, f i ∈ 𝒜 (c i)) (e : ℤ) (p : ℕ)
-    {z : cechTerm f M p} (hz : z ∈ gradedCechTerm 𝒜 𝒨 f e p) :
+    {z : Root.Cech.cechTerm f M p} (hz : z ∈ gradedCechTerm 𝒜 𝒨 f e p) :
     cechD f M p z ∈ gradedCechTerm 𝒜 𝒨 f e (p + 1) := by
   classical
   rw [← DirectSum.sum_support_of z, map_sum]
@@ -192,7 +193,7 @@ degrees in a term of the Čech complex has vanishing summands: the statement is 
 summand of the direct sum at a time, where it is
 `Stacks.GradedLocalization.eq_zero_of_sum_eq_zero`. -/
 theorem eq_zero_of_sum_mem_gradedCechTerm_eq_zero {c : Fin r → ℕ} (hc : ∀ i, f i ∈ 𝒜 (c i))
-    (p : ℕ) (t : Finset ℤ) (y : ℤ → cechTerm f M p)
+    (p : ℕ) (t : Finset ℤ) (y : ℤ → Root.Cech.cechTerm f M p)
     (hy : ∀ e ∈ t, y e ∈ gradedCechTerm 𝒜 𝒨 f e p)
     (hsum : (∑ e ∈ t, y e) = 0) {e₀ : ℤ} (he₀ : e₀ ∈ t) : y e₀ = 0 := by
   classical
@@ -207,8 +208,8 @@ theorem eq_zero_of_sum_mem_gradedCechTerm_eq_zero {c : Fin r → ℕ} (hc : ∀ 
 sum decomposes by `Stacks.GradedLocalization.isInternal_gradedPiece`, and the degree-`e` parts of
 the components assemble into the degree-`e` part of the term. -/
 theorem exists_sum_mem_gradedCechTerm {c : Fin r → ℕ} (hc : ∀ i, f i ∈ 𝒜 (c i)) (p : ℕ)
-    (x : cechTerm f M p) :
-    ∃ (t : Finset ℤ) (y : ℤ → cechTerm f M p),
+    (x : Root.Cech.cechTerm f M p) :
+    ∃ (t : Finset ℤ) (y : ℤ → Root.Cech.cechTerm f M p),
       (∀ e, y e ∈ gradedCechTerm 𝒜 𝒨 f e p) ∧ (∀ e ∉ t, y e = 0) ∧ (∑ e ∈ t, y e) = x := by
   classical
   have hsurj : ∀ s : {s : Finset (Fin r) // s.card = p},
@@ -260,7 +261,7 @@ theorem isInternal_gradedCechTerm {c : Fin r → ℕ} (hc : ∀ i, f i ∈ 𝒜 
     refine DFinsupp.ext fun e => ?_
     by_cases he : e ∈ DFinsupp.support ζ
     · refine Subtype.ext (eq_zero_of_sum_mem_gradedCechTerm_eq_zero 𝒜 𝒨 f hc p
-        (DFinsupp.support ζ) (fun e => ((ζ e : cechTerm f M p))) (fun e _ => (ζ e).property) ?_ he)
+        (DFinsupp.support ζ) (fun e => ((ζ e : Root.Cech.cechTerm f M p))) (fun e _ => (ζ e).property) ?_ he)
       rwa [← coeAddMonoidHom_eq_sum_support]
     · exact DFinsupp.notMem_support_iff.1 he
   · intro x
@@ -277,13 +278,13 @@ degree `j`, so independence in the next term forces every part but the degree-`e
 contribute nothing. This is what makes the degree-`e` subcomplex a *direct summand* of the Čech
 complex rather than merely a subcomplex. -/
 theorem exists_eq_cechD_mem_gradedCechTerm {c : Fin r → ℕ} (hc : ∀ i, f i ∈ 𝒜 (c i)) (e : ℤ)
-    (p : ℕ) {z : cechTerm f M (p + 1)} (hz : z ∈ gradedCechTerm 𝒜 𝒨 f e (p + 1))
-    {w : cechTerm f M p} (hw : cechD f M p w = z) :
+    (p : ℕ) {z : Root.Cech.cechTerm f M (p + 1)} (hz : z ∈ gradedCechTerm 𝒜 𝒨 f e (p + 1))
+    {w : Root.Cech.cechTerm f M p} (hw : cechD f M p w = z) :
     ∃ w' ∈ gradedCechTerm 𝒜 𝒨 f e p, cechD f M p w' = z := by
   classical
   obtain ⟨t, y, hy, hzero, hsum⟩ := exists_sum_mem_gradedCechTerm 𝒜 𝒨 f hc p w
   refine ⟨y e, hy e, ?_⟩
-  set u : ℤ → cechTerm f M (p + 1) :=
+  set u : ℤ → Root.Cech.cechTerm f M (p + 1) :=
     fun j => cechD f M p (y j) - (if j = e then z else 0) with hu
   have humem : ∀ j ∈ insert e t, u j ∈ gradedCechTerm 𝒜 𝒨 f j (p + 1) := by
     intro j _
@@ -319,7 +320,7 @@ omit [DirectSum.Decomposition 𝒨] in
 theorem coe_gradedCechD {c : Fin r → ℕ} (hc : ∀ i, f i ∈ 𝒜 (c i)) (e : ℤ) (p : ℕ)
     (w : gradedCechTerm 𝒜 𝒨 f e p) :
     ((gradedCechD 𝒜 𝒨 f hc e p w : gradedCechTerm 𝒜 𝒨 f e (p + 1)) :
-      cechTerm f M (p + 1)) = cechD f M p w.val := rfl
+      Root.Cech.cechTerm f M (p + 1)) = cechD f M p w.val := rfl
 
 /-- **The degree-`e` subcomplex of the extended Čech complex**, as a cochain complex of abelian
 groups. It is a complex because the differential preserves the grading
@@ -347,15 +348,15 @@ theorem gradedCechComplex_d {c : Fin r → ℕ} (hc : ∀ i, f i ∈ 𝒜 (c i))
 /-- Exactness of the Čech complex in a degree, read as the elementary statement that every
 cocycle is a coboundary. -/
 theorem exists_eq_cechD_of_exactAt_cechComplex (p : ℕ)
-    (hex : (cechComplex f M).ExactAt (p + 1))
-    {z : cechTerm f M (p + 1)} (hdz : cechD f M (p + 1) z = 0) :
-    ∃ w : cechTerm f M p, cechD f M p w = z := by
-  rw [(cechComplex f M).exactAt_iff' p (p + 1) (p + 2) (by simp) (by simp),
+    (hex : (Root.Cech.cechComplex f M).ExactAt (p + 1))
+    {z : Root.Cech.cechTerm f M (p + 1)} (hdz : cechD f M (p + 1) z = 0) :
+    ∃ w : Root.Cech.cechTerm f M p, cechD f M p w = z := by
+  rw [(Root.Cech.cechComplex f M).exactAt_iff' p (p + 1) (p + 2) (by simp) (by simp),
     CategoryTheory.ShortComplex.moduleCat_exact_iff] at hex
-  have hg : ((cechComplex f M).sc' p (p + 1) (p + 2)).g =
-      ModuleCat.ofHom (cechD f M (p + 1)) := cechComplex_d f M (p + 1)
-  have hf : ((cechComplex f M).sc' p (p + 1) (p + 2)).f =
-      ModuleCat.ofHom (cechD f M p) := cechComplex_d f M p
+  have hg : ((Root.Cech.cechComplex f M).sc' p (p + 1) (p + 2)).g =
+      ModuleCat.ofHom (cechD f M (p + 1)) := Root.Cech.cechComplex_d f M (p + 1)
+  have hf : ((Root.Cech.cechComplex f M).sc' p (p + 1) (p + 2)).f =
+      ModuleCat.ofHom (cechD f M p) := Root.Cech.cechComplex_d f M p
   obtain ⟨w, hw⟩ := hex z (by rwa [hg])
   exact ⟨w, by rwa [hf] at hw⟩
 
@@ -363,8 +364,8 @@ theorem exists_eq_cechD_of_exactAt_cechComplex (p : ℕ)
 coboundary.** Exactness of the whole complex produces some preimage, and
 `Cech.exists_eq_cechD_mem_gradedCechTerm` replaces it by a homogeneous one of the same degree. -/
 theorem exists_eq_cechD_of_exactAt {c : Fin r → ℕ} (hc : ∀ i, f i ∈ 𝒜 (c i)) (e : ℤ) (p : ℕ)
-    (hex : (cechComplex f M).ExactAt (p + 1))
-    {z : cechTerm f M (p + 1)} (hz : z ∈ gradedCechTerm 𝒜 𝒨 f e (p + 1))
+    (hex : (Root.Cech.cechComplex f M).ExactAt (p + 1))
+    {z : Root.Cech.cechTerm f M (p + 1)} (hz : z ∈ gradedCechTerm 𝒜 𝒨 f e (p + 1))
     (hdz : cechD f M (p + 1) z = 0) :
     ∃ w ∈ gradedCechTerm 𝒜 𝒨 f e p, cechD f M p w = z := by
   obtain ⟨w, hw⟩ := exists_eq_cechD_of_exactAt_cechComplex f p hex hdz
@@ -372,7 +373,7 @@ theorem exists_eq_cechD_of_exactAt {c : Fin r → ℕ} (hc : ∀ i, f i ∈ 𝒜
 
 /-- **The degree-`e` subcomplex is exact wherever the Čech complex is.** -/
 theorem exactAt_gradedCechComplex_of_exactAt {c : Fin r → ℕ} (hc : ∀ i, f i ∈ 𝒜 (c i)) (e : ℤ)
-    (p : ℕ) (hex : (cechComplex f M).ExactAt (p + 1)) :
+    (p : ℕ) (hex : (Root.Cech.cechComplex f M).ExactAt (p + 1)) :
     (gradedCechComplex 𝒜 𝒨 f hc e).ExactAt (p + 1) := by
   have hg : ((gradedCechComplex 𝒜 𝒨 f hc e).sc' p (p + 1) (p + 1 + 1)).g =
       ModuleCat.ofHom (gradedCechD 𝒜 𝒨 f hc e (p + 1)) := gradedCechComplex_d 𝒜 𝒨 f hc e (p + 1)
@@ -396,14 +397,15 @@ vanishing `H^q(ℙⁿ_R, 𝒪(e)) = 0` for `0 < q < n`, for every `e` at once an
 graded pieces; it becomes that vanishing once the Čech complex of the standard cover is identified
 with this one ([Stacks, Tag 01XT]). -/
 theorem isZero_homology_gradedCechComplex {c : Fin r → ℕ} (hc : ∀ i, f i ∈ 𝒜 (c i)) (e : ℤ)
-    (p : ℕ) (h : CategoryTheory.Limits.IsZero ((cechComplex f M).homology (p + 1))) :
+    (p : ℕ) (h : CategoryTheory.Limits.IsZero ((Root.Cech.cechComplex f M).homology (p + 1))) :
     CategoryTheory.Limits.IsZero ((gradedCechComplex 𝒜 𝒨 f hc e).homology (p + 1)) :=
   ((gradedCechComplex 𝒜 𝒨 f hc e).exactAt_iff_isZero_homology (p + 1)).1
     (exactAt_gradedCechComplex_of_exactAt 𝒜 𝒨 f hc e p
-      (((cechComplex f M).exactAt_iff_isZero_homology (p + 1)).2 h))
+      (((Root.Cech.cechComplex f M).exactAt_iff_isZero_homology (p + 1)).2 h))
 
 end Graded
 
 end Cech
 
 end
+end Stacks

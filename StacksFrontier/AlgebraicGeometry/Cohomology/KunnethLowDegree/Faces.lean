@@ -57,26 +57,26 @@ theorem kOf_comp {T S : Scheme.{u}} (π : T ⟶ S) (p : S ⟶ Spec (.of k)) :
 `k`-linear map of cohomology over `k`. -/
 def cohomologyOverFieldLinearMap {T S : Scheme.{u}} (π : T ⟶ S) (p : S ⟶ Spec (.of k))
     (F : S.Modules) (G : T.Modules)
-    (f : ((moduleGlobalSections S).rightDerived 1).obj F ⟶
+    (f : ((AlgebraicGeometry.moduleGlobalSections S).rightDerived 1).obj F ⟶
       (ModuleCat.restrictScalars π.appTop.hom).obj
-        (((moduleGlobalSections T).rightDerived 1).obj G)) :
-    cohomologyOverField k p F 1 →ₗ[k] cohomologyOverField k (π ≫ p) G 1 where
+        (((AlgebraicGeometry.moduleGlobalSections T).rightDerived 1).obj G)) :
+    AlgebraicGeometry.cohomologyOverField k p F 1 →ₗ[k] AlgebraicGeometry.cohomologyOverField k (π ≫ p) G 1 where
   toFun := f.hom
   map_add' := f.hom.map_add
   map_smul' c x := by
     have := f.hom.map_smul (kOf p c)
-      (show ((moduleGlobalSections S).rightDerived 1).obj F from x)
+      (show ((AlgebraicGeometry.moduleGlobalSections S).rightDerived 1).obj F from x)
     change f.hom (((Scheme.ΓSpecIso (.of k)).inv ≫ p.appLE ⊤ ⊤ (by simp)).hom c •
-        (show ((moduleGlobalSections S).rightDerived 1).obj F from x)) =
+        (show ((AlgebraicGeometry.moduleGlobalSections S).rightDerived 1).obj F from x)) =
       (((Scheme.ΓSpecIso (.of k)).inv ≫ (π ≫ p).appLE ⊤ ⊤ (by simp)).hom c •
-        (show ((moduleGlobalSections T).rightDerived 1).obj G from f.hom x))
+        (show ((AlgebraicGeometry.moduleGlobalSections T).rightDerived 1).obj G from f.hom x))
     rw [kOf_eq p, kOf_eq (π ≫ p)]
     exact this
 
 /-- Cohomology over `k` along two equal structure morphisms. -/
 def cohomologyOverFieldEquivOfEq {T : Scheme.{u}} {p q : T ⟶ Spec (.of k)} (h : p = q)
     (F : T.Modules) (n : ℕ) :
-    cohomologyOverField k p F n ≃ₗ[k] cohomologyOverField k q F n where
+    AlgebraicGeometry.cohomologyOverField k p F n ≃ₗ[k] AlgebraicGeometry.cohomologyOverField k q F n where
   toFun x := x
   invFun x := x
   map_add' _ _ := rfl
@@ -89,43 +89,43 @@ def cohomologyOverFieldEquivOfEq {T : Scheme.{u}} {p q : T ⟶ Spec (.of k)} (h 
 the edge morphism, then restricted along the unit `𝒪_W ⟶ i_* i^* 𝒪_W`, is the edge morphism of
 the class of `c` under `faceSection π i`. -/
 theorem H1_unit_leray₁ {W S Z : Scheme.{u}} (π : W ⟶ S) [Flat π] (i : Z ⟶ W)
-    (c : ((moduleGlobalSections S).rightDerived 1).obj (SheafOfModules.unit S.ringCatSheaf)) :
-    (((moduleGlobalSections W).rightDerived 1).map
+    (c : ((AlgebraicGeometry.moduleGlobalSections S).rightDerived 1).obj (SheafOfModules.unit S.ringCatSheaf)) :
+    (((AlgebraicGeometry.moduleGlobalSections W).rightDerived 1).map
         ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app
           (SheafOfModules.unit W.ringCatSheaf))).hom
       ((leray₁ π (SheafOfModules.unit W.ringCatSheaf)).hom
-        ((((moduleGlobalSections S).rightDerived 1).map
+        ((((AlgebraicGeometry.moduleGlobalSections S).rightDerived 1).map
           (SheafOfModules.unitToPushforwardObjUnit π.toRingCatSheafHom)).hom c)) =
-    (leray₁ π _).hom ((((moduleGlobalSections S).rightDerived 1).map (faceSection π i)).hom c) := by
-  have hn := congrArg (fun g => g.hom ((((moduleGlobalSections S).rightDerived 1).map
+    (leray₁ π _).hom ((((AlgebraicGeometry.moduleGlobalSections S).rightDerived 1).map (faceSection π i)).hom c) := by
+  have hn := congrArg (fun g => g.hom ((((AlgebraicGeometry.moduleGlobalSections S).rightDerived 1).map
       (SheafOfModules.unitToPushforwardObjUnit π.toRingCatSheafHom)).hom c))
     (leray₁_naturality π ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app
       (SheafOfModules.unit W.ringCatSheaf)))
-  have hc : (((moduleGlobalSections S).rightDerived 1).map (faceSection π i)) =
-      ((moduleGlobalSections S).rightDerived 1).map
+  have hc : (((AlgebraicGeometry.moduleGlobalSections S).rightDerived 1).map (faceSection π i)) =
+      ((AlgebraicGeometry.moduleGlobalSections S).rightDerived 1).map
           (SheafOfModules.unitToPushforwardObjUnit π.toRingCatSheafHom) ≫
-        ((moduleGlobalSections S).rightDerived 1).map ((Scheme.Modules.pushforward π).map
+        ((AlgebraicGeometry.moduleGlobalSections S).rightDerived 1).map ((Scheme.Modules.pushforward π).map
           ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app
             (SheafOfModules.unit W.ringCatSheaf))) :=
-    ((moduleGlobalSections S).rightDerived 1).map_comp _ _
+    ((AlgebraicGeometry.moduleGlobalSections S).rightDerived 1).map_comp _ _
   rw [hc]
   exact hn.symm
 
 /-- If a face `i` is a section of `π`, the face map after the edge morphism is injective. -/
 private theorem H1_unit_leray₁_injective {W S : Scheme.{u}} (π : W ⟶ S) [Flat π] (i : S ⟶ W)
     (h : i ≫ π = 𝟙 S)
-    {a b : ((moduleGlobalSections S).rightDerived 1).obj (SheafOfModules.unit S.ringCatSheaf)}
-    (hab : (((moduleGlobalSections W).rightDerived 1).map
+    {a b : ((AlgebraicGeometry.moduleGlobalSections S).rightDerived 1).obj (SheafOfModules.unit S.ringCatSheaf)}
+    (hab : (((AlgebraicGeometry.moduleGlobalSections W).rightDerived 1).map
         ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app
           (SheafOfModules.unit W.ringCatSheaf))).hom
       ((leray₁ π (SheafOfModules.unit W.ringCatSheaf)).hom
-        ((((moduleGlobalSections S).rightDerived 1).map
+        ((((AlgebraicGeometry.moduleGlobalSections S).rightDerived 1).map
           (SheafOfModules.unitToPushforwardObjUnit π.toRingCatSheafHom)).hom a)) =
-    (((moduleGlobalSections W).rightDerived 1).map
+    (((AlgebraicGeometry.moduleGlobalSections W).rightDerived 1).map
         ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app
           (SheafOfModules.unit W.ringCatSheaf))).hom
       ((leray₁ π (SheafOfModules.unit W.ringCatSheaf)).hom
-        ((((moduleGlobalSections S).rightDerived 1).map
+        ((((AlgebraicGeometry.moduleGlobalSections S).rightDerived 1).map
           (SheafOfModules.unitToPushforwardObjUnit π.toRingCatSheafHom)).hom b))) :
     a = b := by
   have hm := (ModuleCat.mono_iff_injective _).mp (mono_leray₁ π
@@ -136,18 +136,18 @@ private theorem H1_unit_leray₁_injective {W S : Scheme.{u}} (π : W ⟶ S) [Fl
 
 /-- The face map after the edge morphism vanishes if the pushed-forward `H¹` vanishes. -/
 private theorem H1_unit_leray₁_eq_zero {W S Z : Scheme.{u}} (π : W ⟶ S) [Flat π] (i : Z ⟶ W)
-    (hz : IsZero (((moduleGlobalSections S).rightDerived 1).obj
+    (hz : IsZero (((AlgebraicGeometry.moduleGlobalSections S).rightDerived 1).obj
       ((Scheme.Modules.pushforward π).obj ((Scheme.Modules.pushforward i).obj
         ((Scheme.Modules.pullback i).obj (SheafOfModules.unit W.ringCatSheaf))))))
-    (c : ((moduleGlobalSections S).rightDerived 1).obj (SheafOfModules.unit S.ringCatSheaf)) :
-    (((moduleGlobalSections W).rightDerived 1).map
+    (c : ((AlgebraicGeometry.moduleGlobalSections S).rightDerived 1).obj (SheafOfModules.unit S.ringCatSheaf)) :
+    (((AlgebraicGeometry.moduleGlobalSections W).rightDerived 1).map
         ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app
           (SheafOfModules.unit W.ringCatSheaf))).hom
       ((leray₁ π (SheafOfModules.unit W.ringCatSheaf)).hom
-        ((((moduleGlobalSections S).rightDerived 1).map
+        ((((AlgebraicGeometry.moduleGlobalSections S).rightDerived 1).map
           (SheafOfModules.unitToPushforwardObjUnit π.toRingCatSheafHom)).hom c)) = 0 := by
   rw [H1_unit_leray₁, (ModuleCat.isZero_iff_subsingleton.mp hz).elim
-    ((((moduleGlobalSections S).rightDerived 1).map (faceSection π i)).hom c) 0, map_zero]
+    ((((AlgebraicGeometry.moduleGlobalSections S).rightDerived 1).map (faceSection π i)).hom c) 0, map_zero]
   rfl
 
 /-- **The degree-one Künneth injectivity.** Let `X` and `Y` be proper and geometrically integral
@@ -159,17 +159,17 @@ theorem injective_H1_faces (k : Type u) [Field k] [IsAlgClosed k]
     [IsProper fX] [IsProper fY] [GeometricallyIntegral fX] [GeometricallyIntegral fY]
     (x₀ : Spec (.of k) ⟶ X) (hx₀ : x₀ ≫ fX = 𝟙 _) (y₀ : Spec (.of k) ⟶ Y)
     (hy₀ : y₀ ≫ fY = 𝟙 _) :
-    let W := pullback fX fY
+    let W := Limits.pullback fX fY
     let i₁ : X ⟶ W := pullback.lift (𝟙 X) (fX ≫ y₀) (by simp [hy₀])
     let i₂ : Y ⟶ W := pullback.lift (fY ≫ x₀) (𝟙 Y) (by simp [hx₀])
     let η₁ := (Scheme.Modules.pullbackPushforwardAdjunction i₁).unit.app
       (SheafOfModules.unit W.ringCatSheaf)
     let η₂ := (Scheme.Modules.pullbackPushforwardAdjunction i₂).unit.app
       (SheafOfModules.unit W.ringCatSheaf)
-    Function.Injective (fun c : ((moduleGlobalSections W).rightDerived 1).obj
+    Function.Injective (fun c : ((AlgebraicGeometry.moduleGlobalSections W).rightDerived 1).obj
         (SheafOfModules.unit W.ringCatSheaf) =>
-      ((((moduleGlobalSections W).rightDerived 1).map η₁).hom c,
-       (((moduleGlobalSections W).rightDerived 1).map η₂).hom c)) := by
+      ((((AlgebraicGeometry.moduleGlobalSections W).rightDerived 1).map η₁).hom c,
+       (((AlgebraicGeometry.moduleGlobalSections W).rightDerived 1).map η₂).hom c)) := by
   intro W i₁ i₂ η₁ η₂
   have := flat_of_spec_field fX
   have := flat_of_spec_field fY
@@ -182,26 +182,26 @@ theorem injective_H1_faces (k : Type u) [Field k] [IsAlgClosed k]
   let OW := SheafOfModules.unit W.ringCatSheaf
   let u₁ := SheafOfModules.unitToPushforwardObjUnit π₁.toRingCatSheafHom
   let u₂ := SheafOfModules.unitToPushforwardObjUnit π₂.toRingCatSheafHom
-  let s₁ : cohomologyOverField k fX (SheafOfModules.unit X.ringCatSheaf) 1 →ₗ[k]
-      cohomologyOverField k (π₂ ≫ fY) OW 1 :=
+  let s₁ : AlgebraicGeometry.cohomologyOverField k fX (SheafOfModules.unit X.ringCatSheaf) 1 →ₗ[k]
+      AlgebraicGeometry.cohomologyOverField k (π₂ ≫ fY) OW 1 :=
     (cohomologyOverFieldEquivOfEq pullback.condition OW 1).toLinearMap ∘ₗ
       cohomologyOverFieldLinearMap π₁ fX _ OW
-        (((moduleGlobalSections X).rightDerived 1).map u₁ ≫ leray₁ π₁ OW)
-  let s₂ : cohomologyOverField k fY (SheafOfModules.unit Y.ringCatSheaf) 1 →ₗ[k]
-      cohomologyOverField k (π₂ ≫ fY) OW 1 :=
+        (((AlgebraicGeometry.moduleGlobalSections X).rightDerived 1).map u₁ ≫ leray₁ π₁ OW)
+  let s₂ : AlgebraicGeometry.cohomologyOverField k fY (SheafOfModules.unit Y.ringCatSheaf) 1 →ₗ[k]
+      AlgebraicGeometry.cohomologyOverField k (π₂ ≫ fY) OW 1 :=
     cohomologyOverFieldLinearMap π₂ fY _ OW
-      (((moduleGlobalSections Y).rightDerived 1).map u₂ ≫ leray₁ π₂ OW)
-  let Φ₁ : cohomologyOverField k (π₂ ≫ fY) OW 1 →+
-      ((moduleGlobalSections W).rightDerived 1).obj
+      (((AlgebraicGeometry.moduleGlobalSections Y).rightDerived 1).map u₂ ≫ leray₁ π₂ OW)
+  let Φ₁ : AlgebraicGeometry.cohomologyOverField k (π₂ ≫ fY) OW 1 →+
+      ((AlgebraicGeometry.moduleGlobalSections W).rightDerived 1).obj
         ((Scheme.Modules.pushforward i₁).obj ((Scheme.Modules.pullback i₁).obj OW)) :=
-    (((moduleGlobalSections W).rightDerived 1).map η₁).hom.toAddMonoidHom
-  let Φ₂ : cohomologyOverField k (π₂ ≫ fY) OW 1 →+
-      ((moduleGlobalSections W).rightDerived 1).obj
+    (((AlgebraicGeometry.moduleGlobalSections W).rightDerived 1).map η₁).hom.toAddMonoidHom
+  let Φ₂ : AlgebraicGeometry.cohomologyOverField k (π₂ ≫ fY) OW 1 →+
+      ((AlgebraicGeometry.moduleGlobalSections W).rightDerived 1).obj
         ((Scheme.Modules.pushforward i₂).obj ((Scheme.Modules.pullback i₂).obj OW)) :=
-    (((moduleGlobalSections W).rightDerived 1).map η₂).hom.toAddMonoidHom
+    (((AlgebraicGeometry.moduleGlobalSections W).rightDerived 1).map η₂).hom.toAddMonoidHom
   obtain ⟨hfin, hdim⟩ := finrank_H1_pullback_le fX fY
-  have := forall_finiteDimensional_cohomologyOverField_unit k fX 1
-  have := forall_finiteDimensional_cohomologyOverField_unit k fY 1
+  have := AlgebraicGeometry.forall_finiteDimensional_cohomologyOverField_unit k fX 1
+  have := AlgebraicGeometry.forall_finiteDimensional_cohomologyOverField_unit k fY 1
   have hm₁ := (ModuleCat.mono_iff_injective _).mp (mono_leray₁ π₁
     ((Scheme.Modules.pushforward i₁).obj ((Scheme.Modules.pullback i₁).obj OW)))
   have hm₂ := (ModuleCat.mono_iff_injective _).mp (mono_leray₁ π₂

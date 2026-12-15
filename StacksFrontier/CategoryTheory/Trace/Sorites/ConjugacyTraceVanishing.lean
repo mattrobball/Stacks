@@ -29,7 +29,7 @@ induced by the change of coefficients to `Λ`, which is killed by `ℓ^m`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.FilteredDerived
+open CategoryTheory _root_.Stacks.CategoryTheory.FilteredDerived
 open scoped MonoidAlgebra BigOperators
 
 universe u v
@@ -38,7 +38,7 @@ namespace MulAction
 
 /-- **Summing over a group through an orbit.** For a finite group acting on a type,
 `∑_{k ∈ G} f(k • b)` is `#Stab(b)` times the sum of `f` over the orbit of `b`. -/
-theorem sum_smul_eq_card_stabilizer_nsmul {G : Type u} [Group G] [Fintype G] {X : Type v}
+theorem _root_.Stacks.MulAction.sum_smul_eq_card_stabilizer_nsmul {G : Type u} [Group G] [Fintype G] {X : Type v}
     [MulAction G X] (b : X) [Fintype (orbit G b)] {M : Type*} [AddCommMonoid M] (f : X → M) :
     ∑ k : G, f (k • b) = Nat.card (stabilizer G b) • ∑ o : orbit G b, f o := by
   classical

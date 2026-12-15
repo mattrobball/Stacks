@@ -39,6 +39,7 @@ factors as the germ of `f_* 𝒪_Y` at `f(y)` over `U` followed by the stalk com
 * [Stacks Project, Tag 0C3B](https://stacks.math.columbia.edu/tag/0C3B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace Opposite
@@ -46,6 +47,7 @@ open CategoryTheory TopologicalSpace Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The stalk comparison of an affine pushforward is flat, computed on a chosen affine open.**
 Let `f : Y ⟶ X` be an affine morphism of schemes, `U` an affine open of `X` and `y` a point of
@@ -57,8 +59,8 @@ Both rings are localizations of `Γ(Y, f⁻¹U)`: the stalk of the pushforward a
 by `AlgebraicGeometry.IsAffineOpen.isLocalization_stalk` at the affine open `f⁻¹U`.  So the
 second is flat over `Γ(Y, f⁻¹U)`, and `Module.flat_iff_of_isLocalization` turns that into
 flatness over the first. -/
-public theorem IsAffineOpen.flat_stalkPushforward {X Y : Scheme.{u}} (f : Y ⟶ X)
-    [IsAffineHom f] {U : X.Opens} (hU : IsAffineOpen U) {y : Y} (hy : f.base y ∈ U) :
+public theorem IsAffineOpen.flat_stalkPushforward {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    [AlgebraicGeometry.IsAffineHom f] {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {y : Y} (hy : f.base y ∈ U) :
     letI : Algebra ((f.base _* Y.presheaf).stalk (f.base y)) (Y.presheaf.stalk y) :=
       (Y.presheaf.stalkPushforward CommRingCat f.base y).hom.toAlgebra
     Module.Flat ((f.base _* Y.presheaf).stalk (f.base y)) (Y.presheaf.stalk y) := by
@@ -77,7 +79,7 @@ public theorem IsAffineOpen.flat_stalkPushforward {X Y : Scheme.{u}} (f : Y ⟶ 
       change (Y.presheaf.germ (f ⁻¹ᵁ U) y hyU) z = _
       rw [← TopCat.Presheaf.stalkPushforward_germ CommRingCat f.base Y.presheaf U y hy]
       rfl
-  have := hU.isLocalization_pushforwardStalk f hy
+  have := (isLocalization_pushforwardStalk (hU := hU) f hy)
   have : Module.Flat Γ(Y, f ⁻¹ᵁ U) (Y.presheaf.stalk y) :=
     have := (hU.preimage f).isLocalization_stalk (⟨y, hyU⟩ : f ⁻¹ᵁ U)
     IsLocalization.flat _ ((hU.preimage f).primeIdealOf ⟨y, hyU⟩).asIdeal.primeCompl
@@ -96,15 +98,16 @@ morphism of ringed spaces `g : (Y, 𝒪_Y) ⟶ (X, f_* 𝒪_Y)` asserted in the 
 An affine open of `X` around `f y` is chosen and
 `AlgebraicGeometry.IsAffineOpen.flat_stalkPushforward` applied; the conclusion does not mention
 it. -/
-public theorem flat_stalkPushforward_of_isAffineHom {X Y : Scheme.{u}} (f : Y ⟶ X)
-    [IsAffineHom f] (y : Y) :
+public theorem flat_stalkPushforward_of_isAffineHom {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    [AlgebraicGeometry.IsAffineHom f] (y : Y) :
     letI : Algebra ((f.base _* Y.presheaf).stalk (f.base y)) (Y.presheaf.stalk y) :=
       (Y.presheaf.stalkPushforward CommRingCat f.base y).hom.toAlgebra
     Module.Flat ((f.base _* Y.presheaf).stalk (f.base y)) (Y.presheaf.stalk y) := by
   obtain ⟨U, hU, hmem, -⟩ :=
     AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := X) (x := f.base y) (U := ⊤) trivial
-  exact hU.flat_stalkPushforward f hmem
+  exact (AlgebraicGeometry.IsAffineOpen.flat_stalkPushforward (hU := hU) f hmem)
 
 end AlgebraicGeometry
 
 end
+end Stacks

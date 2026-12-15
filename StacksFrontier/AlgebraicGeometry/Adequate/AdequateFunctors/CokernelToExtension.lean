@@ -32,6 +32,7 @@ algebras over the base ring.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 open scoped TensorProduct
 universe u v w u₁ v₁
@@ -418,3 +419,4 @@ public theorem isAdequate_cokernel_to_moduleExtension
 
 
 end AdequateFunctor
+end Stacks

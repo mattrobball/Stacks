@@ -15,9 +15,11 @@ sheaf, then any morphism `α : P^# ⟶ Q` with `toSheafify J P ≫ α = η` is a
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 universe w v' v u u'
 
@@ -46,3 +48,4 @@ theorem isIso_of_toSheafify_comp_eq_of_isLocallyBijective
   infer_instance
 
 end CategoryTheory.Presheaf
+end Stacks

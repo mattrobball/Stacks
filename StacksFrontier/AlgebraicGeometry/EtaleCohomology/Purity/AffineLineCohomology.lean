@@ -137,8 +137,8 @@ theorem subsingleton_sheafH_one_multiplicative_punctured :
 /-- `H²(𝐀¹, 𝐆_m) = 0` (Stacks 03RM). -/
 theorem subsingleton_sheafH_two_multiplicative_affineLine [IsAlgClosed k] :
     Subsingleton (Sheaf.H.{u + 1} (Stacks.Kummer.multiplicativeSheaf.{u, 0} (affineLine k)) 2) :=
-  have := isCurve_affineSpace k (ULift.{u} (Fin 1))
-  have := AffineSpace.smooth_over (ULift.{u} (Fin 1)) (Spec (.of k))
+  have := AlgebraicGeometry.isCurve_affineSpace k (ULift.{u} (Fin 1))
+  have := AlgebraicGeometry.AffineSpace.smooth_over (ULift.{u} (Fin 1)) (Spec (.of k))
   subsingleton_sheafH_multiplicativeSheaf_of_smoothCurve (affineLine k ↘ Spec (.of k)) 2 le_rfl
 
 /-- **`H¹(𝐀¹, μ_ℓ) = 0`** for `ℓ` invertible in the algebraically closed field `k`. -/

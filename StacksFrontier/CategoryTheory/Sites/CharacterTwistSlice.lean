@@ -65,47 +65,49 @@ image of the automorphism of `W` realizing it.
 * [Stacks Project, Tag 0728](https://stacks.math.columbia.edu/tag/0728)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe w v u₁ u₂
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 open Opposite
 
-variable {C : Type u₁} [Category.{v} C] {D : Type u₂} [Category.{v} D]
-    (H : C ⥤ D) (J : GrothendieckTopology C) (K : GrothendieckTopology D)
-    [H.IsContinuous J K] (W : C) {G : Type w} [Group G] (act : G →* Aut W) (χ : G →* ℤˣ)
-    [HasSheafify J AddCommGrpCat.{v}] [HasSheafify K AddCommGrpCat.{v}]
+variable {C : Type u₁} [CategoryTheory.Category.{v} C] {D : Type u₂} [CategoryTheory.Category.{v} D]
+    (H : C ⥤ D) (J : CategoryTheory.GrothendieckTopology C) (K : CategoryTheory.GrothendieckTopology D)
+    [H.IsContinuous J K] (W : C) {G : Type w} [Group G] (act : G →* CategoryTheory.Aut W) (χ : G →* ℤˣ)
+    [CategoryTheory.HasSheafify J AddCommGrpCat.{v}] [CategoryTheory.HasSheafify K AddCommGrpCat.{v}]
 
-omit [HasSheafify J AddCommGrpCat] [HasSheafify K AddCommGrpCat] in
+omit [CategoryTheory.HasSheafify J AddCommGrpCat] [CategoryTheory.HasSheafify K AddCommGrpCat] in
 /-- **Restriction along `H` does not change the `χ`-semi-invariant sections over `W`.**  The
 sections of the restriction of `F` over `W` are the sections of `F` over `H W`, and the
 automorphism of `H W` realizing a group element is the image of the automorphism of `W`
 realizing it. -/
-theorem characterSections_sheafPushforwardContinuous (F : Sheaf K AddCommGrpCat.{v}) :
+theorem characterSections_sheafPushforwardContinuous (F : CategoryTheory.Sheaf K AddCommGrpCat.{v}) :
     characterSections W act χ
         ((H.sheafPushforwardContinuous AddCommGrpCat.{v} J K).obj F).obj =
-      characterSections (H.obj W) ((Functor.mapAut W H).comp act) χ F.obj :=
+      characterSections (H.obj W) ((CategoryTheory.Functor.mapAut W H).comp act) χ F.obj :=
   rfl
 
 section Adjunction
 
-variable {L : Sheaf J AddCommGrpCat.{v} ⥤ Sheaf K AddCommGrpCat.{v}}
+variable {L : CategoryTheory.Sheaf J AddCommGrpCat.{v} ⥤ CategoryTheory.Sheaf K AddCommGrpCat.{v}}
     (adj : L ⊣ H.sheafPushforwardContinuous AddCommGrpCat.{v} J K)
 
 /-- **The maps out of `L ℤ(χ)_C` are the `χ`-semi-invariant sections over `H W`.**  By the
 adjunction they are the maps out of `ℤ(χ)_C` into the restriction of `F`, which are the
 `χ`-semi-invariant sections of that restriction over `W` — the same subgroup. -/
-def characterTwistPushforwardHomEquiv (F : Sheaf K AddCommGrpCat.{v}) :
+def characterTwistPushforwardHomEquiv (F : CategoryTheory.Sheaf K AddCommGrpCat.{v}) :
     (L.obj (characterTwist W act χ J) ⟶ F) ≃
-      characterSections (H.obj W) ((Functor.mapAut W H).comp act) χ F.obj :=
+      characterSections (H.obj W) ((CategoryTheory.Functor.mapAut W H).comp act) χ F.obj :=
   (adj.homEquiv _ _).trans (characterTwistHomEquiv W act χ J _)
 
-omit [HasSheafify K AddCommGrpCat] in
+omit [CategoryTheory.HasSheafify K AddCommGrpCat] in
 /-- Naturality in the coefficients of the identification of maps out of `L ℤ(χ)_C` with the
 `χ`-semi-invariant sections. -/
-theorem characterTwistPushforwardHomEquiv_comp {F F' : Sheaf K AddCommGrpCat.{v}}
+theorem characterTwistPushforwardHomEquiv_comp {F F' : CategoryTheory.Sheaf K AddCommGrpCat.{v}}
     (u : L.obj (characterTwist W act χ J) ⟶ F) (k : F ⟶ F') :
     ((characterTwistPushforwardHomEquiv H J K W act χ adj F' (u ≫ k)) :
         F'.obj.obj (op (H.obj W))) =
@@ -119,46 +121,46 @@ theorem characterTwistPushforwardHomEquiv_comp {F F' : Sheaf K AddCommGrpCat.{v}
 
 /-- The identification of the maps out of the two twists: both are the `χ`-semi-invariant
 sections over `H W`. -/
-def characterTwistPushforwardHomCompare (F : Sheaf K AddCommGrpCat.{v}) :
-    (characterTwist (H.obj W) ((Functor.mapAut W H).comp act) χ K ⟶ F) ≃
+def characterTwistPushforwardHomCompare (F : CategoryTheory.Sheaf K AddCommGrpCat.{v}) :
+    (characterTwist (H.obj W) ((CategoryTheory.Functor.mapAut W H).comp act) χ K ⟶ F) ≃
       (L.obj (characterTwist W act χ J) ⟶ F) :=
-  (characterTwistHomEquiv (H.obj W) ((Functor.mapAut W H).comp act) χ K F).trans
+  (characterTwistHomEquiv (H.obj W) ((CategoryTheory.Functor.mapAut W H).comp act) χ K F).trans
     (characterTwistPushforwardHomEquiv H J K W act χ adj F).symm
 
 /-- **The comparison morphism `L ℤ(χ)_C ⟶ ℤ(χ)_D`**: the map out of `L ℤ(χ)_C` attached to the
 `χ`-semi-invariant section of `ℤ(χ)_D` over `H W` which the identity of `ℤ(χ)_D` is. -/
 def characterTwistPushforwardComparison :
     L.obj (characterTwist W act χ J) ⟶
-      characterTwist (H.obj W) ((Functor.mapAut W H).comp act) χ K :=
+      characterTwist (H.obj W) ((CategoryTheory.Functor.mapAut W H).comp act) χ K :=
   characterTwistPushforwardHomCompare H J K W act χ adj _ (𝟙 _)
 
 /-- **The comparison morphism induces the identification of maps out of the two twists.**  Both
 identifications are natural in the coefficients and take the same value on the identity. -/
-theorem characterTwistPushforwardComparison_comp {F : Sheaf K AddCommGrpCat.{v}}
-    (u : characterTwist (H.obj W) ((Functor.mapAut W H).comp act) χ K ⟶ F) :
+theorem characterTwistPushforwardComparison_comp {F : CategoryTheory.Sheaf K AddCommGrpCat.{v}}
+    (u : characterTwist (H.obj W) ((CategoryTheory.Functor.mapAut W H).comp act) χ K ⟶ F) :
     characterTwistPushforwardComparison H J K W act χ adj ≫ u =
       characterTwistPushforwardHomCompare H J K W act χ adj F u := by
   have key : (characterTwistPushforwardHomEquiv H J K W act χ adj F)
       (characterTwistPushforwardComparison H J K W act χ adj ≫ u) =
-      characterTwistHomEquiv (H.obj W) ((Functor.mapAut W H).comp act) χ K F u := by
+      characterTwistHomEquiv (H.obj W) ((CategoryTheory.Functor.mapAut W H).comp act) χ K F u := by
     refine Subtype.ext ?_
     rw [characterTwistPushforwardHomEquiv_comp]
     have h1 : (characterTwistPushforwardHomEquiv H J K W act χ adj
-          (characterTwist (H.obj W) ((Functor.mapAut W H).comp act) χ K))
+          (characterTwist (H.obj W) ((CategoryTheory.Functor.mapAut W H).comp act) χ K))
         (characterTwistPushforwardComparison H J K W act χ adj) =
-        characterTwistHomEquiv (H.obj W) ((Functor.mapAut W H).comp act) χ K _ (𝟙 _) :=
+        characterTwistHomEquiv (H.obj W) ((CategoryTheory.Functor.mapAut W H).comp act) χ K _ (𝟙 _) :=
       (characterTwistPushforwardHomEquiv H J K W act χ adj _).apply_symm_apply _
-    rw [h1, ← characterTwistHomEquiv_comp (H.obj W) ((Functor.mapAut W H).comp act) χ K (𝟙 _) u,
-      Category.id_comp]
+    rw [h1, ← characterTwistHomEquiv_comp (H.obj W) ((CategoryTheory.Functor.mapAut W H).comp act) χ K (𝟙 _) u,
+      CategoryTheory.Category.id_comp]
   change _ = (characterTwistPushforwardHomEquiv H J K W act χ adj F).symm
-    (characterTwistHomEquiv (H.obj W) ((Functor.mapAut W H).comp act) χ K F u)
+    (characterTwistHomEquiv (H.obj W) ((CategoryTheory.Functor.mapAut W H).comp act) χ K F u)
   rw [← key, Equiv.symm_apply_apply]
 
 /-- **The twist on `(D, K)` is the image of the twist on `(C, J)` under the left adjoint of
 restriction.**  The comparison morphism is an isomorphism, because precomposition with it is the
 bijection of `characterTwistPushforwardHomCompare` on maps into every coefficient sheaf. -/
 theorem isIso_characterTwistPushforwardComparison :
-    IsIso (characterTwistPushforwardComparison H J K W act χ adj) := by
+    CategoryTheory.IsIso (characterTwistPushforwardComparison H J K W act χ adj) := by
   obtain ⟨u, hu⟩ := (characterTwistPushforwardHomCompare H J K W act χ adj
     (L.obj (characterTwist W act χ J))).surjective (𝟙 _)
   have h1 : characterTwistPushforwardComparison H J K W act χ adj ≫ u = 𝟙 _ := by
@@ -166,16 +168,16 @@ theorem isIso_characterTwistPushforwardComparison :
     exact hu
   refine ⟨u, h1, ?_⟩
   refine (characterTwistPushforwardHomCompare H J K W act χ adj
-    (characterTwist (H.obj W) ((Functor.mapAut W H).comp act) χ K)).injective ?_
+    (characterTwist (H.obj W) ((CategoryTheory.Functor.mapAut W H).comp act) χ K)).injective ?_
   simp only [← characterTwistPushforwardComparison_comp]
-  rw [← Category.assoc, h1, Category.id_comp, Category.comp_id]
+  rw [← CategoryTheory.Category.assoc, h1, CategoryTheory.Category.id_comp, CategoryTheory.Category.comp_id]
 
 /-- **The twist on `(D, K)` is the image of the twist on `(C, J)` under the left adjoint of
 restriction**, as an isomorphism. -/
 def characterTwistPushforwardIso :
     L.obj (characterTwist W act χ J) ≅
-      characterTwist (H.obj W) ((Functor.mapAut W H).comp act) χ K :=
-  @asIso _ _ _ _ _ (isIso_characterTwistPushforwardComparison H J K W act χ adj)
+      characterTwist (H.obj W) ((CategoryTheory.Functor.mapAut W H).comp act) χ K :=
+  @CategoryTheory.asIso _ _ _ _ _ (isIso_characterTwistPushforwardComparison H J K W act χ adj)
 
 end Adjunction
 
@@ -185,22 +187,23 @@ section Slice
 
 /-- The action of `G` on the underlying object of `W` induced by an action on `W` in the slice
 category over `Q`. -/
-abbrev forgetAut {Q : C} (W' : Over Q) (act' : G →* Aut W') : G →* Aut W'.left :=
-  (Functor.mapAut W' (Over.forget Q)).comp act'
+abbrev forgetAut {Q : C} (W' : CategoryTheory.Over Q) (act' : G →* CategoryTheory.Aut W') : G →* CategoryTheory.Aut W'.left :=
+  (CategoryTheory.Functor.mapAut W' (CategoryTheory.Over.forget Q)).comp act'
 
 /-- **The extension by zero of the twist on the slice at `Q` is the twist on the ambient
 site.**  This is `CategoryTheory.characterTwistPushforwardIso` at `H = Over.forget Q`. -/
-def characterTwistSliceIso {Q : C} (W' : Over Q) (act' : G →* Aut W') (χ' : G →* ℤˣ)
-    (J' : GrothendieckTopology C) [HasSheafify J' AddCommGrpCat.{v}]
-    [HasSheafify (J'.over Q) AddCommGrpCat.{v}]
-    {L : Sheaf (J'.over Q) AddCommGrpCat.{v} ⥤ Sheaf J' AddCommGrpCat.{v}}
+def characterTwistSliceIso {Q : C} (W' : CategoryTheory.Over Q) (act' : G →* CategoryTheory.Aut W') (χ' : G →* ℤˣ)
+    (J' : CategoryTheory.GrothendieckTopology C) [CategoryTheory.HasSheafify J' AddCommGrpCat.{v}]
+    [CategoryTheory.HasSheafify (J'.over Q) AddCommGrpCat.{v}]
+    {L : CategoryTheory.Sheaf (J'.over Q) AddCommGrpCat.{v} ⥤ CategoryTheory.Sheaf J' AddCommGrpCat.{v}}
     (adj : L ⊣ J'.overPullback AddCommGrpCat.{v} Q) :
     L.obj (characterTwist W' act' χ' (J'.over Q)) ≅
       characterTwist W'.left (forgetAut W' act') χ' J' :=
-  characterTwistPushforwardIso (Over.forget Q) (J'.over Q) J' W' act' χ' adj
+  characterTwistPushforwardIso (CategoryTheory.Over.forget Q) (J'.over Q) J' W' act' χ' adj
 
 end Slice
 
 end CategoryTheory
 
 end
+end Stacks

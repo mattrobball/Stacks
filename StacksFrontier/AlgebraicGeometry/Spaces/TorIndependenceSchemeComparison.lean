@@ -97,15 +97,17 @@ supplying a commuting square of charts over every chart of the target.
 * [Stacks Project, Tag 0FXF](https://stacks.math.columbia.edu/tag/0FXF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 /-- **Tor independence passes along a flat base change together with flat changes of the two
 algebras.**  Let `R → R'` be flat, let `A` and `B` be `R`-algebras and let `A'` and `B'` be
@@ -284,8 +286,9 @@ theorem flat_tensorProduct_lift
 end IsLocalRing.IsHenselization
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 04KF, with the structure map pinned.**  The étale local ring of an algebraic space
 at a geometric point is a strict henselization of the local ring of a scheme chart at the point
@@ -301,13 +304,13 @@ theorem isHenselization_etaleLocalRing_chart
     letI : IsLocalRing ↥(etaleLocalRing B S hS X x) := isLocalRing_etaleLocalRing B S hS X hX x
     letI : Algebra ↥(chartLocalRing B S hS X V) ↥(etaleLocalRing B S hS X x) :=
       (chartLocalRingToEtaleLocalRing B S hS X hX V).toAlgebra
-    IsHenselization ↥(chartLocalRing B S hS X V)
+    IsLocalRing.IsHenselization ↥(chartLocalRing B S hS X V)
       (separableClosure (ResidueField ↥(chartLocalRing B S hS X V))
         (chartGeometricPoint V).residueField) ↥(etaleLocalRing B S hS X x) := by
   let : IsLocalRing ↥(etaleLocalRing B S hS X x) := isLocalRing_etaleLocalRing B S hS X hX x
   let : Algebra ↥(chartLocalRing B S hS X V) ↥(etaleLocalRing B S hS X x) :=
     (chartLocalRingToEtaleLocalRing B S hS X hX V).toAlgebra
-  exact IsHenselization.of_ringEquiv (chartStrictHenselizationEquiv B S hS X hX V) fun _ => rfl
+  exact IsLocalRing.IsHenselization.of_ringEquiv (chartStrictHenselizationEquiv B S hS X hX V) fun _ => rfl
 
 /-- The canonical map `𝒪_{U, u} → 𝒪_{X, x̄}` of Stacks 05VP at the identity chart of a
 representable algebraic space is compatible with an equality of geometric points. -/
@@ -625,3 +628,4 @@ end AlgebraicGeometry.Space
 
 end
 
+end Stacks

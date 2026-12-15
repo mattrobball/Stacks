@@ -21,11 +21,13 @@ diagram can be eliminated by `cases`.
 * [Stacks Project, Tag 09WD](https://stacks.math.columbia.edu/tag/09WD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
 
 namespace SimplexCategory
+open scoped _root_.SimplexCategory
 
 /-- An isomorphism in the opposite of the simplex category is the transport along an equality
 of its endpoints. -/
@@ -45,3 +47,4 @@ theorem exists_eq_eqToHom_of_isIso {a b : SimplexCategoryᵒᵖ} (f : a ⟶ b) [
 end SimplexCategory
 
 end
+end Stacks

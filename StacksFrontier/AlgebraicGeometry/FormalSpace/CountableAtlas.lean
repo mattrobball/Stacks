@@ -92,15 +92,17 @@ universe-raised form from
 * [Stacks Project, Tag 0ARN](https://stacks.math.columbia.edu/tag/0ARN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A family as in Definition 0AIM -/
 
@@ -119,7 +121,7 @@ abbrev IsFormalAtlas (X : FppfSheaf B S hS) {I : Type (u + 1)} (Xi : I → FppfS
     (∀ i, ∃ hfi : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (f i).hom,
       Space.HasPropertyULift.{u + 1} B S hS
         (fun _ _ g ↦ Space.IsEtaleULift.{u + 1} B S hS g.hom) (f i).hom hfi) ∧
-    Sheaf.IsLocallySurjective (Sigma.desc f)
+    Sheaf.IsLocallySurjective (Limits.Sigma.desc f)
 
 /-- A formal algebraic space over `S` admits a family as in conditions (1), (2) and (3) of
 Definition 0AIM: that is what its definition provides, on top of the set-theoretic condition of
@@ -138,21 +140,21 @@ a colimit cofan on `P`, the map out of its cone point induced by the `b i ≫ g 
 -/
 private theorem epi_desc_cofan_of_epi {C : Type*} [Category C] {I : Type*} {P Y : I → C} {X : C}
     [HasCoproduct P] [HasCoproduct Y] (b : ∀ i, P i ⟶ Y i) [∀ i, Epi (b i)]
-    (g : ∀ i, Y i ⟶ X) [Epi (Sigma.desc g)] {c : Cofan P} (hc : IsColimit c) :
+    (g : ∀ i, Y i ⟶ X) [Epi (Limits.Sigma.desc g)] {c : Cofan P} (hc : IsColimit c) :
     Epi (hc.desc (Cofan.mk X fun i ↦ b i ≫ g i)) := by
-  let m : (∐ P) ⟶ ∐ Y := Sigma.desc fun i ↦ b i ≫ Sigma.ι Y i
+  let m : (∐ P) ⟶ ∐ Y := Limits.Sigma.desc fun i ↦ b i ≫ Sigma.ι Y i
   have hm : ∀ i, Sigma.ι P i ≫ m = b i ≫ Sigma.ι Y i := fun i ↦ Sigma.ι_comp_desc _ _
   have hmap : Epi m := by
     refine ⟨fun v w hvw ↦ Sigma.hom_ext _ _ fun i ↦ (cancel_epi (b i)).mp ?_⟩
     rw [← Category.assoc, ← Category.assoc, ← hm i, Category.assoc, Category.assoc, hvw]
-  have hdesc : Epi (Sigma.desc fun i ↦ b i ≫ g i) := by
-    have hfac : (Sigma.desc fun i ↦ b i ≫ g i) = m ≫ Sigma.desc g := by
+  have hdesc : Epi (Limits.Sigma.desc fun i ↦ b i ≫ g i) := by
+    have hfac : (Limits.Sigma.desc fun i ↦ b i ≫ g i) = m ≫ Limits.Sigma.desc g := by
       refine Sigma.hom_ext _ _ fun i ↦ ?_
       rw [Sigma.ι_comp_desc, ← Category.assoc, hm i, Category.assoc, Sigma.ι_comp_desc]
     rw [hfac]
     exact epi_comp _ _
   let e := (coproductIsCoproduct P).coconePointUniqueUpToIso hc
-  have het : e.hom ≫ hc.desc (Cofan.mk X fun i ↦ b i ≫ g i) = Sigma.desc fun i ↦ b i ≫ g i := by
+  have het : e.hom ≫ hc.desc (Cofan.mk X fun i ↦ b i ≫ g i) = Limits.Sigma.desc fun i ↦ b i ≫ g i := by
     refine Sigma.hom_ext _ _ fun i ↦ ?_
     have hi : Sigma.ι P i ≫ e.hom = c.ι.app ⟨i⟩ :=
       IsColimit.comp_coconePointUniqueUpToIso_hom (coproductIsCoproduct P) hc (Discrete.mk i)
@@ -200,7 +202,7 @@ theorem exists_representable_epi_of_countable_atlas (X : FppfSheaf B S hS)
       fun i ↦ J.uliftYoneda.{u + 1}.map (BigFppfOver.sigmaIncl B S hS Ui i)) :=
     BigFppfOver.isColimitUliftYonedaSigmaCofan B S hS Ui
   have := hb
-  have : Epi (Sigma.desc f) := (Sheaf.isLocallySurjective_iff_epi _).mp hcover
+  have : Epi (Limits.Sigma.desc f) := (Sheaf.isLocallySurjective_iff_epi _).mp hcover
   exact ⟨U, _, epi_desc_cofan_of_epi b f hLift⟩
 
 /-! ### Observation (3), second half: the relation produced by the atlas -/
@@ -286,10 +288,10 @@ public version, used by
 public theorem isLocallySurjective_of_surjective_etale_uliftYoneda
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} (f : F ⟶ G)
     (hs : (MorphismProperty.relative (uliftYoneda.{u + 1}) (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f)
     (he : (MorphismProperty.relative (uliftYoneda.{u + 1}) (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f) :
     Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) f := by
   constructor
@@ -358,7 +360,7 @@ private theorem isAlgebraicSpaceULift_pullback_snd_self {X Xi : FppfSheaf B S hS
     {U : BigFppfOver B S hS}
     (t : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj U ⟶ X) :
     Space.IsAlgebraicSpaceULift.{u + 1} B S hS
-      (pullback (pullback.snd t fi) (pullback.snd t fi)).obj := by
+      (Limits.pullback (pullback.snd t fi) (pullback.snd t fi)).obj := by
   let J := BigFppfOver.topology B S hS
   let F := sheafToPresheaf J (Type (u + 1))
   have hUalg : Space.IsAlgebraicSpaceULift.{u + 1} B S hS ((J.uliftYoneda.{u + 1}.obj U).obj) :=
@@ -367,7 +369,7 @@ private theorem isAlgebraicSpaceULift_pullback_snd_self {X Xi : FppfSheaf B S hS
       (Space.isAlgebraicSpaceULift_uliftYoneda.{u + 1} B S hS U)
   have hbase := isAlgebraicSpaceULift_pullback_snd_pullback_snd B S hS fi hXi hfi t t
     hUalg hUalg
-  let iso1 : F.obj (pullback t fi) ≅ pullback t.hom fi.hom := PreservesPullback.iso F t fi
+  let iso1 : F.obj (Limits.pullback t fi) ≅ Limits.pullback t.hom fi.hom := PreservesPullback.iso F t fi
   have hv2 : F.map (pullback.snd t fi) = iso1.hom ≫ pullback.snd t.hom fi.hom :=
     (PreservesPullback.iso_hom_snd F t fi).symm
   have hApre : IsPullback (F.map (pullback.fst (pullback.snd t fi) (pullback.snd t fi)))
@@ -419,15 +421,15 @@ theorem satisfiesSetTheoreticCondition_of_countable_atlas (X : FppfSheaf B S hS)
   -- The kernel pair of `t`, with its projection to `X`, and the base change of that
   -- projection along the surjection from the coproduct of the atlas.
   have hEsq : IsPullback (pullback.fst t t) (pullback.snd t t) t t := IsPullback.of_hasPullback t t
-  have hÊ : IsPullback (pullback.fst (pullback.fst t t ≫ t) (Sigma.desc f))
-      (pullback.snd (pullback.fst t t ≫ t) (Sigma.desc f)) (pullback.fst t t ≫ t)
-      (Sigma.desc f) := IsPullback.of_hasPullback _ _
-  have hê : Epi (pullback.fst (pullback.fst t t ≫ t) (Sigma.desc f)) := by
+  have hÊ : IsPullback (pullback.fst (pullback.fst t t ≫ t) (Limits.Sigma.desc f))
+      (pullback.snd (pullback.fst t t ≫ t) (Limits.Sigma.desc f)) (pullback.fst t t ≫ t)
+      (Limits.Sigma.desc f) := IsPullback.of_hasPullback _ _
+  have hê : Epi (pullback.fst (pullback.fst t t ≫ t) (Limits.Sigma.desc f)) := by
     rw [← Sheaf.isLocallySurjective_iff_epi]
     exact isLocallySurjective_of_isPullback J
       (hÊ.flip.map (sheafToPresheaf J (Type (u + 1)))) hcover
   -- The cover of the kernel pair by the relations of `t` over the members of the atlas.
-  have hrel : ∀ i, ∃ c : pullback (pullback.snd t (f i)) (pullback.snd t (f i)) ⟶ pullback t t,
+  have hrel : ∀ i, ∃ c : Limits.pullback (pullback.snd t (f i)) (pullback.snd t (f i)) ⟶ Limits.pullback t t,
       IsPullback c (pullback.fst (pullback.snd t (f i)) (pullback.snd t (f i)) ≫
         pullback.snd t (f i)) (pullback.fst t t ≫ t) (f i) := by
     intro i
@@ -445,11 +447,11 @@ theorem satisfiesSetTheoreticCondition_of_countable_atlas (X : FppfSheaf B S hS)
       (hEsq.lift_snd _ _ hcomm)⟩
   choose c hc using hrel
   -- The same cover, read over the coproduct of the atlas rather than over `X`.
-  have hrel' : ∀ i, ∃ c' : pullback (pullback.snd t (f i)) (pullback.snd t (f i)) ⟶
-      pullback (pullback.fst t t ≫ t) (Sigma.desc f),
-      c' ≫ pullback.fst (pullback.fst t t ≫ t) (Sigma.desc f) = c i ∧
+  have hrel' : ∀ i, ∃ c' : Limits.pullback (pullback.snd t (f i)) (pullback.snd t (f i)) ⟶
+      Limits.pullback (pullback.fst t t ≫ t) (Limits.Sigma.desc f),
+      c' ≫ pullback.fst (pullback.fst t t ≫ t) (Limits.Sigma.desc f) = c i ∧
         IsPullback c' (pullback.fst (pullback.snd t (f i)) (pullback.snd t (f i)) ≫
-          pullback.snd t (f i)) (pullback.snd (pullback.fst t t ≫ t) (Sigma.desc f))
+          pullback.snd t (f i)) (pullback.snd (pullback.fst t t ≫ t) (Limits.Sigma.desc f))
           (Sigma.ι Xi i) := by
     intro i
     refine ⟨hÊ.lift (c i) (pullback.fst (pullback.snd t (f i)) (pullback.snd t (f i)) ≫
@@ -461,29 +463,29 @@ theorem satisfiesSetTheoreticCondition_of_countable_atlas (X : FppfSheaf B S hS)
     · rw [hÊ.lift_snd]
       simp
   choose c' hc'fac hc' using hrel'
-  obtain ⟨hcofan⟩ := Sheaf.nonempty_isColimit_cofanMk_of_isPullback J (Sigma.ι Xi)
-    (coproductIsCoproduct Xi) (pullback.snd (pullback.fst t t ≫ t) (Sigma.desc f)) c' _ hc'
+  obtain ⟨hcofan⟩ := CategoryTheory.Sheaf.nonempty_isColimit_cofanMk_of_isPullback J (Sigma.ι Xi)
+    (coproductIsCoproduct Xi) (pullback.snd (pullback.fst t t ≫ t) (Limits.Sigma.desc f)) c' _ hc'
   -- The cover is jointly surjective: the coproduct of its members is the base change of the
   -- kernel pair along the surjection from the coproduct of the atlas.
-  have hdesc : Epi (Sigma.desc c) := by
-    have heq : Sigma.desc c =
-        (Sigma.desc c') ≫ pullback.fst (pullback.fst t t ≫ t) (Sigma.desc f) := by
+  have hdesc : Epi (Limits.Sigma.desc c) := by
+    have heq : Limits.Sigma.desc c =
+        (Limits.Sigma.desc c') ≫ pullback.fst (pullback.fst t t ≫ t) (Limits.Sigma.desc f) := by
       refine Sigma.hom_ext _ _ fun i ↦ ?_
       rw [Sigma.ι_comp_desc, ← Category.assoc, Sigma.ι_comp_desc, hc'fac i]
-    have hiso : Sigma.desc c' = ((coproductIsCoproduct fun i ↦
-        pullback (pullback.snd t (f i)) (pullback.snd t (f i))).coconePointUniqueUpToIso
+    have hiso : Limits.Sigma.desc c' = ((coproductIsCoproduct fun i ↦
+        Limits.pullback (pullback.snd t (f i)) (pullback.snd t (f i))).coconePointUniqueUpToIso
           hcofan).hom := by
       refine Sigma.hom_ext _ _ fun i ↦ ?_
       rw [Sigma.ι_comp_desc]
       exact (IsColimit.comp_coconePointUniqueUpToIso_hom
-        (coproductIsCoproduct fun i ↦ pullback (pullback.snd t (f i)) (pullback.snd t (f i)))
+        (coproductIsCoproduct fun i ↦ Limits.pullback (pullback.snd t (f i)) (pullback.snd t (f i)))
         hcofan (Discrete.mk i)).symm
     rw [heq, hiso]
     exact @epi_comp _ _ _ _ _ _ inferInstance _ hê
   -- Each member of the cover is an algebraic space over `S`, hence receives a surjection of
   -- sheaves from an object of the site.
   have halg : ∀ i, Space.IsAlgebraicSpaceULift.{u + 1} B S hS
-      (pullback (pullback.snd t (f i)) (pullback.snd t (f i))).obj := fun i ↦
+      (Limits.pullback (pullback.snd t (f i)) (pullback.snd t (f i))).obj := fun i ↦
     isAlgebraicSpaceULift_pullback_snd_self B S hS (f i) (hXi i) (hfrep i).choose t
   choose R α hα using fun i ↦
     exists_epi_uliftYoneda_of_isAlgebraicSpaceULift B S hS _ (halg i)
@@ -493,7 +495,7 @@ theorem satisfiesSetTheoreticCondition_of_countable_atlas (X : FppfSheaf B S hS)
       fun i ↦ J.uliftYoneda.{u + 1}.map (BigFppfOver.sigmaIncl B S hS R i)) :=
     BigFppfOver.isColimitUliftYonedaSigmaCofan B S hS R
   have := hα
-  have : Epi (Sigma.desc c) := hdesc
+  have : Epi (Limits.Sigma.desc c) := hdesc
   exact ⟨U, BigFppfOver.sigmaObj B S hS R, J.uliftYoneda.{u + 1}.obj U,
     J.uliftYoneda.{u + 1}.obj (BigFppfOver.sigmaObj B S hS R),
     ⟨J.uliftYonedaCompSheafToPresheaf.{u + 1}.app U⟩,
@@ -526,3 +528,4 @@ theorem satisfiesSetTheoreticCondition_of_countable_atlas_of_hasQuasiCompactDiag
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

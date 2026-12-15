@@ -63,21 +63,23 @@ ringed-space spelling avoids the question: there the presheaf of rings is
 * [Stacks Project, Tag 0FMW](https://stacks.math.columbia.edu/tag/0FMW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) (I : X.IdealSheafData) (p : ℕ) (x : X)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (I : X.IdealSheafData) (p : ℕ) (x : X)
 
 /-- The sheaf `i_*Ω^p_{Y/S}` of relative `p`-forms of the closed subscheme, pushed forward to
 `X`: the target of `AlgebraicGeometry.Scheme.Hom.formRestriction`. -/
 abbrev formRestrictionTarget : X.Modules :=
-  (Scheme.Modules.pushforward I.subschemeι).obj
+  (AlgebraicGeometry.Scheme.Modules.pushforward I.subschemeι).obj
     (relativeDifferentialForms (I.subschemeι ≫ f) (p : ℤ))
 
 /-- The stalk at `x` of the inclusion `𝒦^p ⟶ Ω^p_{X/S}` is injective, the inclusion of a
@@ -123,3 +125,4 @@ def formRestrictionKernelStalkLinearEquiv :
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

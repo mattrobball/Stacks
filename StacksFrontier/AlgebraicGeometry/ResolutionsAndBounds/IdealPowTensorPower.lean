@@ -61,9 +61,10 @@ no equality of the two subsheaves is required, and none is proved here.
 * [Stacks Project, Tag 0FDK](https://stacks.math.columbia.edu/tag/0FDK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.AlgebraicGeometry.IdealPower
 open Stacks.AlgebraicGeometry.IdealPowerColimit
 
@@ -72,8 +73,9 @@ universe u
 noncomputable section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **`(Iⁿ)¹` and `Iⁿ` have the same sections over an affine open.** Both are the `n`-th power
 of the ideal of `I` there: the left-hand side by
@@ -173,3 +175,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

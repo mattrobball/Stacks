@@ -18,7 +18,8 @@ faithful `1`-morphism (the argument of Stacks 06L8) and between the points of th
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 namespace Deformation
 
@@ -182,3 +183,4 @@ theorem finiteDimensional_infinitesimalAutomorphismLinearLift_of_localized
 end Transport
 
 end Deformation
+end Stacks

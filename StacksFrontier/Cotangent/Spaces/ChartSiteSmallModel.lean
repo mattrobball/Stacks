@@ -57,18 +57,20 @@ fibration has the same affine space, hence the same set of variables, as its tar
 * [Stacks Project, Tag 08VI](https://stacks.math.columbia.edu/tag/08VI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t₂ t₁ u
 
 namespace AlgebraicGeometry.Space.PolynomialChart
+open scoped _root_.AlgebraicGeometry
 
 variable (Λ : Type u) [CommRing Λ] (B : BigFppfSite.{u})
-  (hS : B.Contains (Spec (CommRingCat.of Λ)))
-  (X : (BigFppfOver B (Spec (CommRingCat.of Λ)) hS)ᵒᵖ ⥤ Type u)
-  (hX : IsAlgebraicSpace B (Spec (CommRingCat.of Λ)) hS X)
+  (hS : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ)))
+  (X : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS)ᵒᵖ ⥤ Type u)
+  (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
 
 /-! ### The normalized charts -/
 
@@ -76,9 +78,9 @@ variable (Λ : Type u) [CommRing Λ] (B : BigFppfSite.{u})
 and an arrow `U ⟶ Spec Λ[σ]` over `Spec Λ`: the data of a polynomial chart whose affine space is
 literally an affine space. -/
 abbrev NormalizedChartIndex : Type (u + 1) :=
-  Σ U : SmallEtale B (Spec (CommRingCat.of Λ)) hS X, Σ σ : Type u,
-    { f : (smallEtaleToScheme Λ B hS X).obj U ⟶ Spec (CommRingCat.of (MvPolynomial σ Λ)) //
-        f ≫ Scheme.Spec.map
+  Σ U : SmallEtale B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X, Σ σ : Type u,
+    { f : (smallEtaleToScheme Λ B hS X).obj U ⟶ AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial σ Λ)) //
+        f ≫ AlgebraicGeometry.Scheme.Spec.map
             (CommRingCat.ofHom (MvPolynomial.C : Λ →+* MvPolynomial σ Λ)).op =
           openPartToBase Λ B hS X U }
 
@@ -87,7 +89,7 @@ abbrev NormalizedChartIndex : Type (u + 1) :=
 def normalizedChart (i : NormalizedChartIndex Λ B hS X) : PolynomialChart Λ B hS X hX where
   openPart := i.1
   variableIndex := i.2.1
-  affineSpace := Spec (CommRingCat.of (MvPolynomial i.2.1 Λ))
+  affineSpace := AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial i.2.1 Λ))
   affineEquiv := Iso.refl _
   toAffine := i.2.2.val
   comm := (congrArg (fun g => i.2.2.val ≫ g) (Category.id_comp _)).trans i.2.2.property
@@ -215,3 +217,4 @@ def smallChartSheafEquiv (A : Type t₁) [Category.{t₂} A] :
 end AlgebraicGeometry.Space.PolynomialChart
 
 end
+end Stacks

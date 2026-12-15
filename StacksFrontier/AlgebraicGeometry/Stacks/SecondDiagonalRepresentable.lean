@@ -85,11 +85,13 @@ in `StacksFrontier.AlgebraicGeometry.Stacks.SecondRelativeDiagonalInertia`.
 * [Stacks Project, Tag 07WG](https://stacks.math.columbia.edu/tag/07WG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -105,8 +107,8 @@ Two parallel morphisms `φ₁`, `φ₂ : x ⟶ y` with `G φ₁ = G φ₂` lie o
 `𝒞`; as `φ₂` is strongly cartesian over `f`, there is a unique `α : x ⟶ x` over `𝟙` with
 `α ≫ φ₂ = φ₁`. Then `G α ≫ G φ₂ = 𝟙 ≫ G φ₂`, and `G φ₂` is strongly cartesian too, so
 `G α = 𝟙` and the hypothesis gives `α = 𝟙`. -/
-theorem IsFiberedInGroupoids.faithful_of_autKernel_trivial (hp : p𝒮.IsFiberedInGroupoids)
-    (hp' : p𝒮'.IsFiberedInGroupoids) (hG : G ⋙ p𝒮' = p𝒮)
+theorem IsFiberedInGroupoids.faithful_of_autKernel_trivial (hp : (IsFiberedInGroupoids p𝒮))
+    (hp' : (IsFiberedInGroupoids p𝒮')) (hG : G ⋙ p𝒮' = p𝒮)
     (h : ∀ (x : 𝒮) (a : x ⟶ x), G.map a = 𝟙 (G.obj x) → a = 𝟙 x) : G.Faithful where
   map_injective {x y} φ₁ φ₂ hφ := by
     have hbase : p𝒮.map φ₁ = p𝒮.map φ₂ := by
@@ -116,8 +118,8 @@ theorem IsFiberedInGroupoids.faithful_of_autKernel_trivial (hp : p𝒮.IsFibered
       have h₃ := h₁.symm.trans h₂
       simp only [cancel_epi, cancel_mono] at h₃
       exact h₃
-    have : p𝒮.IsHomLift (p𝒮.map φ₂) φ₂ := IsHomLift.map (p := p𝒮) φ₂
-    have : p𝒮.IsHomLift (p𝒮.map φ₂) φ₁ := hbase ▸ IsHomLift.map (p := p𝒮) φ₁
+    have : p𝒮.IsHomLift (p𝒮.map φ₂) φ₂ := Functor.IsHomLift.map (p := p𝒮) φ₂
+    have : p𝒮.IsHomLift (p𝒮.map φ₂) φ₁ := hbase ▸ Functor.IsHomLift.map (p := p𝒮) φ₁
     have : p𝒮.IsStronglyCartesian (p𝒮.map φ₂) φ₂ := hp.isStronglyCartesian_homLift _ φ₂
     have hid : p𝒮.map φ₂ = 𝟙 (p𝒮.obj x) ≫ p𝒮.map φ₂ := (Category.id_comp _).symm
     obtain ⟨α, hαfac, hαlift⟩ :
@@ -141,8 +143,8 @@ fibred in groupoids over `𝒞` is faithful exactly when, for every object `x` o
 endomorphism of `x` that `G` sends to an identity is itself an identity — that is, exactly when
 the kernel of each induced map on automorphism groups is trivial. -/
 @[sga "4 I 6.5.1" "more general"]
-theorem IsFiberedInGroupoids.faithful_iff_autKernel_trivial (hp : p𝒮.IsFiberedInGroupoids)
-    (hp' : p𝒮'.IsFiberedInGroupoids) (hG : G ⋙ p𝒮' = p𝒮) :
+theorem IsFiberedInGroupoids.faithful_iff_autKernel_trivial (hp : (IsFiberedInGroupoids p𝒮))
+    (hp' : (IsFiberedInGroupoids p𝒮')) (hG : G ⋙ p𝒮' = p𝒮) :
     G.Faithful ↔ ∀ (x : 𝒮) (a : x ⟶ x), G.map a = 𝟙 (G.obj x) → a = 𝟙 x :=
   ⟨fun hfaith x a ha => hfaith.map_injective (by simpa using ha),
     IsFiberedInGroupoids.faithful_of_autKernel_trivial hp hp' hG⟩
@@ -163,10 +165,10 @@ categories fibred in groupoids over `𝒞`, the second diagonal
 
 By Stacks 04Z7 the second diagonal is an equivalence exactly when `Δ_G` is fully faithful; `Δ_G`
 is faithful with no hypothesis, and it is full exactly when `G` is faithful. -/
-theorem isEquivalence_diagonal_diagonal_iff_faithful (h𝒮 : p𝒮.IsFiberedInGroupoids)
-    (h𝒮' : p𝒮'.IsFiberedInGroupoids) (hG : G ⋙ p𝒮' = p𝒮) :
+theorem isEquivalence_diagonal_diagonal_iff_faithful (h𝒮 : (Functor.IsFiberedInGroupoids p𝒮))
+    (h𝒮' : (Functor.IsFiberedInGroupoids p𝒮')) (hG : G ⋙ p𝒮' = p𝒮) :
     (diagonal (diagonal_comp_structureFunctor hG)).IsEquivalence ↔ G.Faithful := by
-  have hprod : (structureFunctor p𝒮 p𝒮 p𝒮' G G).IsFiberedInGroupoids :=
+  have hprod : (Functor.IsFiberedInGroupoids (structureFunctor p𝒮 p𝒮 p𝒮' G G)) :=
     TwoFibreProductOver.isFiberedInGroupoids p𝒮 p𝒮 p𝒮' G G h𝒮 h𝒮 h𝒮' hG hG
   rw [← full_and_faithful_iff_isEquivalence_diagonal h𝒮 hprod
     (diagonal_comp_structureFunctor hG)]
@@ -177,22 +179,23 @@ theorem isEquivalence_diagonal_diagonal_iff_faithful (h𝒮 : p𝒮.IsFiberedInG
 end CategoryTheory.TwoFibreProductOver
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section FibredInGroupoids
 
-variable {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- **Conditions (1) and (2) of Stacks 04YY for a 1-morphism of categories fibred in groupoids.**
 The second relative diagonal `Δ_{f, 2}` of `f : 𝒳 ⟶ 𝒴` is an isomorphism exactly when the functor
 underlying `f` is faithful. No algebraicity is used. -/
 theorem isEquivalence_secondRelativeDiagonal_iff_faithful (f : 𝒳 ⟶ 𝒴) :
     Functor.IsEquivalence (secondRelativeDiagonal B S hS f).hom.toFunctor ↔
-      (CatFiberedInGroupoids.homFunctor f).Faithful :=
-  TwoFibreProductOver.isEquivalence_diagonal_diagonal_iff_faithful
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f).Faithful :=
+  CategoryTheory.TwoFibreProductOver.isEquivalence_diagonal_diagonal_iff_faithful
     𝒳.isFiberedInGroupoids 𝒴.isFiberedInGroupoids f.hom.w
 
 /-- **Conditions (2) and (3) of Stacks 04YY for a 1-morphism of categories fibred in groupoids.**
@@ -202,7 +205,7 @@ equivalence of Stacks 07WG. -/
 theorem isEquivalence_secondRelativeDiagonal_iff_neutralSection (f : 𝒳 ⟶ 𝒴) :
     Functor.IsEquivalence (secondRelativeDiagonal B S hS f).hom.toFunctor ↔
       Functor.IsEquivalence (relativeInertiaNeutralSection B S hS f).hom.toFunctor :=
-  TwoFibreProductOver.isEquivalence_diagonal_diagonal_iff f.hom.w
+  CategoryTheory.TwoFibreProductOver.isEquivalence_diagonal_diagonal_iff f.hom.w
 
 /-- **Conditions (3) and (4) of Stacks 04YY for a 1-morphism of categories fibred in groupoids.**
 The neutral section of the relative inertia is an isomorphism exactly when, for every object `x`
@@ -210,10 +213,10 @@ of `𝒳`, the kernel of the induced map on automorphisms of `x` is trivial. -/
 theorem isEquivalence_neutralSection_iff_autKernel_trivial (f : 𝒳 ⟶ 𝒴) :
     Functor.IsEquivalence (relativeInertiaNeutralSection B S hS f).hom.toFunctor ↔
       ∀ (x : 𝒳.val.obj) (a : x ⟶ x),
-        (CatFiberedInGroupoids.homFunctor f).map a = 𝟙 _ → a = 𝟙 x :=
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f).map a = 𝟙 _ → a = 𝟙 x :=
   (isEquivalence_secondRelativeDiagonal_iff_neutralSection B S hS f).symm.trans
     ((isEquivalence_secondRelativeDiagonal_iff_faithful B S hS f).trans
-      (Functor.IsFiberedInGroupoids.faithful_iff_autKernel_trivial 𝒳.isFiberedInGroupoids
+      (CategoryTheory.Functor.IsFiberedInGroupoids.faithful_iff_autKernel_trivial 𝒳.isFiberedInGroupoids
         𝒴.isFiberedInGroupoids f.hom.w))
 
 /-- **The implication (1) ⟹ (2) of Stacks 04YY for a 1-morphism of categories fibred in
@@ -251,7 +254,7 @@ theorem relativeInertiaTrivial_iff_isomKernel_trivial (f : 𝒳 ⟶ 𝒴) :
     Functor.IsEquivalence
         (relativeInertiaStackNeutralSection B S hS f).hom.hom.toFunctor ↔
       ∀ (x : 𝒳.val.val.obj) (a : x ⟶ x),
-        (CatFiberedInGroupoids.homFunctor f.hom).map a = 𝟙 _ → a = 𝟙 x :=
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map a = 𝟙 _ → a = 𝟙 x :=
   isEquivalence_neutralSection_iff_autKernel_trivial B S hS f.hom
 
 /-- **Stacks 04YY, the equivalence of parts (2), (3) and (4).** For a 1-morphism `f : 𝒳 ⟶ 𝒴` of
@@ -265,7 +268,7 @@ theorem secondRelativeDiagonal_tfae (f : 𝒳 ⟶ 𝒴) :
         Functor.IsEquivalence
           (relativeInertiaStackNeutralSection B S hS f).hom.hom.toFunctor,
         ∀ (x : 𝒳.val.val.obj) (a : x ⟶ x),
-          (CatFiberedInGroupoids.homFunctor f.hom).map a = 𝟙 _ → a = 𝟙 x] := by
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map a = 𝟙 _ → a = 𝟙 x] := by
   tfae_have 1 ↔ 2 :=
     isEquivalence_secondRelativeDiagonal_iff_relativeInertiaTrivial B S hS f
   tfae_have 2 ↔ 3 := relativeInertiaTrivial_iff_isomKernel_trivial B S hS f
@@ -287,3 +290,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

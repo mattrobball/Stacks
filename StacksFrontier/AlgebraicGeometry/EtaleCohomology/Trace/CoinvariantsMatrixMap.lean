@@ -36,7 +36,7 @@ open CategoryTheory Representation Matrix AlgebraicGeometry Stacks.GroupCohomolo
 
 universe u
 
-attribute [local instance] discreteForget₂AddCommGrpCat
+attribute [local instance] Stacks.discreteForget₂AddCommGrpCat
 
 open scoped Stacks.DiscreteModuleTopology
 
@@ -218,8 +218,8 @@ end Level
 
 section Sheaf
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
-  {ℓ : ℕ} [Fact ℓ.Prime] {r : ℕ} {ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]}
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
+  {ℓ : ℕ} [Fact ℓ.Prime] {r : ℕ} {ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]}
   (hρ : Continuous ρ) (A : Matrix (Fin r) (Fin r) ℤ_[ℓ]) (hA : ∀ g, A * (ρ g).val = (ρ g).val * A)
 
 /-- **On the level sheaves, the lisse sheaf of the endomorphism of the level module given by an

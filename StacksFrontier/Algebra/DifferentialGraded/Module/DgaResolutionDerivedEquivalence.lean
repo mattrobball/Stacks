@@ -102,7 +102,7 @@ following Stacks Tag 09JJ.
 
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGradedModule
+open CategoryTheory _root_.Stacks.DifferentialGradedModule
 
 universe u v
 
@@ -116,7 +116,7 @@ variable {R : Type u} [CommRing R]
 `Stacks.DGA.IsDGAMorphism A B f` of `StacksFrontier/Algebra/DGA/FreeResolution.lean` is the
 conjunction of compatibility with the gradings and compatibility with the differentials, which
 are the two fields of `DifferentialGradedAlgebra.Hom` beyond the `R`-algebra map itself. -/
-def Hom.ofIsDGAMorphism {A B : DifferentialGradedAlgebra.{u, max u v} R} {f : A.A →ₐ[R] B.A}
+def _root_.Stacks.DifferentialGradedAlgebra.Hom.ofIsDGAMorphism {A B : Stacks.DifferentialGradedAlgebra.{u, max u v} R} {f : A.A →ₐ[R] B.A}
     (hf : Stacks.DGA.IsDGAMorphism.{u, v} A B f) : A.Hom B where
   toAlgebraHom := f
   map_grading := hf.1
@@ -124,10 +124,10 @@ def Hom.ofIsDGAMorphism {A B : DifferentialGradedAlgebra.{u, max u v} R} {f : A.
 
 /-- The `R`-algebra map underlying `DifferentialGradedAlgebra.Hom.ofIsDGAMorphism hf` is
 `f`. -/
-@[simp] theorem Hom.ofIsDGAMorphism_toAlgebraHom
-    {A B : DifferentialGradedAlgebra.{u, max u v} R} {f : A.A →ₐ[R] B.A}
+@[simp] theorem _root_.Stacks.DifferentialGradedAlgebra.Hom.ofIsDGAMorphism_toAlgebraHom
+    {A B : Stacks.DifferentialGradedAlgebra.{u, max u v} R} {f : A.A →ₐ[R] B.A}
     (hf : Stacks.DGA.IsDGAMorphism.{u, v} A B f) :
-    (Hom.ofIsDGAMorphism hf).toAlgebraHom = f :=
+    (Stacks.DifferentialGradedAlgebra.Hom.ofIsDGAMorphism hf).toAlgebraHom = f :=
   rfl
 
 end DifferentialGradedAlgebra
@@ -182,14 +182,14 @@ end Stacks.DGA
 
 namespace DifferentialGradedAlgebra
 
-variable {R : Type u} [CommRing R] {A B : DifferentialGradedAlgebra.{u, u} R}
+variable {R : Type u} [CommRing R] {A B : Stacks.DifferentialGradedAlgebra.{u, u} R}
 
 /-- **A homomorphism of differential graded algebras, read as a homomorphism of differential
 graded modules `A ⟶ B_A`.** Its underlying map is that of `φ`; it is right `A`-linear because
 `φ` is multiplicative and the right `A`-action on the restriction `B_A` is right multiplication
 by the image of the scalar. -/
-def Hom.toRegularRestriction (φ : A.Hom B) :
-    DifferentialGradedModule.Hom (regularModule A) (restrictScalars φ (regularModule B)) where
+def _root_.Stacks.DifferentialGradedAlgebra.Hom.toRegularRestriction (φ : A.Hom B) :
+    Hom (regularModule A) (restrictScalars φ (regularModule B)) where
   toFun := φ.toAlgebraHom.toLinearMap
   map_smul x a := map_mul φ.toAlgebraHom x a
   map_grading := φ.map_grading
@@ -197,7 +197,7 @@ def Hom.toRegularRestriction (φ : A.Hom B) :
 
 /-- The underlying map of `DifferentialGradedAlgebra.Hom.toRegularRestriction φ` sends `x` to
 `φ x`. -/
-@[simp] theorem Hom.toRegularRestriction_toFun (φ : A.Hom B) (x : A.A) :
+@[simp] theorem _root_.Stacks.DifferentialGradedAlgebra.Hom.toRegularRestriction_toFun (φ : A.Hom B) (x : A.A) :
     φ.toRegularRestriction.toFun x = φ.toAlgebraHom x :=
   rfl
 
@@ -206,13 +206,13 @@ Restriction of scalars changes no cochain complex
 (`DifferentialGradedModule.restrictScalars_toCochainComplex`), so the cochain map underlying
 `DifferentialGradedAlgebra.Hom.toRegularRestriction` is a map between the complexes underlying
 the two regular modules. -/
-def Hom.toRegularCochainMap (φ : A.Hom B) :
+def _root_.Stacks.DifferentialGradedAlgebra.Hom.toRegularCochainMap (φ : A.Hom B) :
     (regularModule A).toCochainComplex ⟶ (regularModule B).toCochainComplex :=
   φ.toRegularRestriction.toCochainMap
 
 /-- In degree `n`, the cochain map `A^• ⟶ B^•` underlying `φ` is the degree-`n` graded map of
 `DifferentialGradedAlgebra.Hom.toRegularRestriction φ`. -/
-@[simp] theorem Hom.toRegularCochainMap_f (φ : A.Hom B) (n : ℤ) :
+@[simp] theorem _root_.Stacks.DifferentialGradedAlgebra.Hom.toRegularCochainMap_f (φ : A.Hom B) (n : ℤ) :
     φ.toRegularCochainMap.f n = ModuleCat.ofHom (φ.toRegularRestriction.gradedMap n) :=
   rfl
 
@@ -229,30 +229,30 @@ cycle-and-boundary criterion `DifferentialGradedModule.IsQuasiIsomorphism`: in e
 every cocycle of `B` is the image of a cocycle of `A` up to a coboundary, and a cocycle of `A`
 whose image is a coboundary is one. Those two conditions are surjectivity and injectivity of
 `H^k(φ)` on representatives. -/
-theorem Hom.bijective_cohomologyMap_of_quasiIso (φ : A.Hom B)
+theorem _root_.Stacks.DifferentialGradedAlgebra.Hom.bijective_cohomologyMap_of_quasiIso (φ : A.Hom B)
     (hφ : QuasiIso φ.toRegularCochainMap) (k : ℤ) :
     Function.Bijective (φ.cohomologyMap k) := by
   obtain ⟨hsurj, hinj⟩ :=
-    DifferentialGradedModule.isQuasiIsomorphism_of_quasiIso φ.toRegularRestriction hφ k
+    isQuasiIsomorphism_of_quasiIso φ.toRegularRestriction hφ k
   constructor
   · refine Quotient.ind₂ fun a b hab => ?_
-    rw [Hom.cohomologyMap_mk, Hom.cohomologyMap_mk,
-      Cohomology.mk_eq_mk_iff B k] at hab
+    rw [Stacks.DifferentialGradedAlgebra.Hom.cohomologyMap_mk, Stacks.DifferentialGradedAlgebra.Hom.cohomologyMap_mk,
+      Stacks.DifferentialGradedAlgebra.Cohomology.mk_eq_mk_iff B k] at hab
     obtain ⟨c, hc⟩ := hab
-    rw [Hom.cocycleMap_val, Hom.cocycleMap_val] at hc
+    rw [Stacks.DifferentialGradedAlgebra.Hom.cocycleMap_val, Stacks.DifferentialGradedAlgebra.Hom.cocycleMap_val] at hc
     obtain ⟨z, hz, hdz⟩ := hinj ((a.val : A.A) - b.val)
       (Submodule.sub_mem _ a.val.property b.val.property)
       (by rw [map_sub, show A.d (a.val : A.A) = 0 from a.property,
         show A.d (b.val : A.A) = 0 from b.property, sub_zero])
       ⟨(c : B.A), c.property, by rw [map_sub]; exact hc.symm⟩
-    exact (Cohomology.mk_eq_mk_iff A k a b).mpr ⟨⟨z, hz⟩, hdz.symm⟩
+    exact (Stacks.DifferentialGradedAlgebra.Cohomology.mk_eq_mk_iff A k a b).mpr ⟨⟨z, hz⟩, hdz.symm⟩
   · refine Quotient.ind fun b => ?_
     obtain ⟨x, hx, hdx, z, hz, hdz⟩ := hsurj (b.val : B.A) b.val.property b.property
     refine ⟨Quotient.mk _ ⟨⟨x, hx⟩, hdx⟩, ?_⟩
-    rw [Hom.cohomologyMap_mk, Cohomology.mk_eq_mk_iff B k]
+    rw [Stacks.DifferentialGradedAlgebra.Hom.cohomologyMap_mk, Stacks.DifferentialGradedAlgebra.Cohomology.mk_eq_mk_iff B k]
     replace hdz : B.d z = (b.val : B.A) - φ.toAlgebraHom x := hdz
     refine ⟨⟨-z, Submodule.neg_mem _ hz⟩, ?_⟩
-    rw [Hom.cocycleMap_val, map_neg, hdz, neg_sub]
+    rw [Stacks.DifferentialGradedAlgebra.Hom.cocycleMap_val, map_neg, hdz, neg_sub]
 
 /-- **The quasi-isomorphism of the raw encoding of Tag 0BZ7 is the cochain map underlying the
 bundled homomorphism.** Let `CA` and `CB` model `A` and `B` and let `g : CA ⟶ CB` be compatible
@@ -260,7 +260,7 @@ with the underlying `R`-algebra map of `φ`, as in
 `Stacks.DGA.exists_kFlat_freeGraded_resolution`. Then `g` and `φ.toRegularCochainMap` differ by
 the two isomorphisms of `Stacks.DGA.ModelsComplex.isoRegularCochainComplex`, so one is a
 quasi-isomorphism as soon as the other is. -/
-theorem Hom.quasiIso_toRegularCochainMap_of_models (φ : A.Hom B)
+theorem _root_.Stacks.DifferentialGradedAlgebra.Hom.quasiIso_toRegularCochainMap_of_models (φ : A.Hom B)
     {CA CB : CochainComplex (ModuleCat.{u} R) ℤ}
     (eA : Stacks.DGA.ModelsComplex.{u, u} A CA) (eB : Stacks.DGA.ModelsComplex.{u, u} B CB)
     (g : CA ⟶ CB)
@@ -294,15 +294,15 @@ algebra uses only K-flatness. -/
 @[stacks 0BZ7 "the resolution read as a homomorphism of differential graded algebras which is \
 K-flat over the base and bijective on cohomology in every degree, which is the hypothesis of \
 Tag 09S6"]
-theorem exists_kFlat_resolution_bijective_cohomologyMap (B : DifferentialGradedAlgebra.{u, u} R) :
-    ∃ (B' : DifferentialGradedAlgebra.{u, u} R) (φ : B'.Hom B),
-      CochainComplex.KFlat.{u, u} (regularModule B').toCochainComplex ∧
+theorem _root_.Stacks.DifferentialGradedAlgebra.exists_kFlat_resolution_bijective_cohomologyMap (B : Stacks.DifferentialGradedAlgebra.{u, u} R) :
+    ∃ (B' : Stacks.DifferentialGradedAlgebra.{u, u} R) (φ : B'.Hom B),
+      Stacks.CochainComplex.KFlat.{u, u} (regularModule B').toCochainComplex ∧
         ∀ k : ℤ, Function.Bijective (φ.cohomologyMap k) := by
   obtain ⟨B', f, CB', CB, eB', eB, g, -, hflat, hf, hcomp, hq⟩ :=
     Stacks.DGA.exists_kFlat_freeGraded_resolution.{u, u} B
-  exact ⟨B', Hom.ofIsDGAMorphism hf, eB'.kFlat_regularModule hflat,
-    Hom.bijective_cohomologyMap_of_quasiIso _
-      (Hom.quasiIso_toRegularCochainMap_of_models _ eB' eB g hcomp hq)⟩
+  exact ⟨B', Stacks.DifferentialGradedAlgebra.Hom.ofIsDGAMorphism hf, eB'.kFlat_regularModule hflat,
+    Stacks.DifferentialGradedAlgebra.Hom.bijective_cohomologyMap_of_quasiIso _
+      (Stacks.DifferentialGradedAlgebra.Hom.quasiIso_toRegularCochainMap_of_models _ eB' eB g hcomp hq)⟩
 
 /-- **The derived equivalence attached to the K-flat resolution of a differential graded
 algebra.** Every differential graded `R`-algebra `(B, d)` is the target of a homomorphism
@@ -316,14 +316,14 @@ Tag 0BZ8 to a K-flat middle algebra; the second is the transport of the conclusi
 through the three composites `D(A) → D(B) → D(B')`, `D(B') → D(B) → D(C)` and
 `D(A) → D(B') → D(C)`. -/
 @[stacks 0BZ7 "the resolution together with the derived equivalence of Tag 09S6 it gives"]
-theorem exists_kFlat_resolution_derivedEquivalence (B : DifferentialGradedAlgebra.{u, u} R) :
-    ∃ (B' : DifferentialGradedAlgebra.{u, u} R) (φ : B'.Hom B),
-      CochainComplex.KFlat.{u, u} (regularModule B').toCochainComplex ∧
-        (DifferentialGraded.Bimodule.derivedTensorFunctor
-          (DifferentialGraded.Bimodule.regular φ)).IsEquivalence := by
-  obtain ⟨B', φ, hflat, hφ⟩ := exists_kFlat_resolution_bijective_cohomologyMap B
+theorem _root_.Stacks.DifferentialGradedAlgebra.exists_kFlat_resolution_derivedEquivalence (B : Stacks.DifferentialGradedAlgebra.{u, u} R) :
+    ∃ (B' : Stacks.DifferentialGradedAlgebra.{u, u} R) (φ : B'.Hom B),
+      Stacks.CochainComplex.KFlat.{u, u} (regularModule B').toCochainComplex ∧
+        (Stacks.DifferentialGraded.Bimodule.derivedTensorFunctor
+          (Stacks.DifferentialGraded.Bimodule.regular φ)).IsEquivalence := by
+  obtain ⟨B', φ, hflat, hφ⟩ := Stacks.DifferentialGradedAlgebra.exists_kFlat_resolution_bijective_cohomologyMap B
   exact ⟨B', φ, hflat,
-    DifferentialGraded.Bimodule.isEquivalence_derivedTensorFunctor_regular φ hφ⟩
+    Stacks.DifferentialGraded.Bimodule.isEquivalence_derivedTensorFunctor_regular φ hφ⟩
 
 end DifferentialGradedAlgebra
 

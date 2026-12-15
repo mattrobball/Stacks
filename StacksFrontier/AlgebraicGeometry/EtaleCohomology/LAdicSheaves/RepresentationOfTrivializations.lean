@@ -36,7 +36,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Stacks.GroupCohomolo
 
 universe u
 
-attribute [local instance] discreteForget₂AddCommGrpCat
+attribute [local instance] Stacks.discreteForget₂AddCommGrpCat
 
 open scoped Stacks.DiscreteModuleTopology Matrix
 
@@ -83,7 +83,7 @@ variable {G : Type (u + 1)} [Group G] [TopologicalSpace G]
 
 /-- The set of `g` carrying `v` to `w` in a finite discrete `G`-module is open. -/
 public theorem isOpen_setOf_finiteModule_act_eq
-    (M : (ContinuousGAddCommGrp.isFinite.{u + 1, u + 1} G).FullSubcategory)
+    (M : (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u + 1, u + 1} G).FullSubcategory)
     (v w : M.obj.obj.obj.V) : IsOpen {g : G | (M.obj.obj.obj.ρ g).asHom.hom v = w} := by
   have : DiscreteTopology ((forget₂ (Action AddCommGrpCat.{u + 1} G) TopCat).obj
       M.obj.obj.obj) := M.obj.property
@@ -94,7 +94,7 @@ public theorem isOpen_setOf_finiteModule_act_eq
 
 /-- The action of a product. -/
 public theorem finiteModule_act_mul
-    (M : (ContinuousGAddCommGrp.isFinite.{u + 1, u + 1} G).FullSubcategory) (g h : G)
+    (M : (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u + 1, u + 1} G).FullSubcategory) (g h : G)
     (v : M.obj.obj.obj.V) :
     (M.obj.obj.obj.ρ (g * h)).asHom.hom v =
       (M.obj.obj.obj.ρ g).asHom.hom ((M.obj.obj.obj.ρ h).asHom.hom v) := by
@@ -103,14 +103,14 @@ public theorem finiteModule_act_mul
 
 /-- The action of the unit. -/
 public theorem finiteModule_act_one
-    (M : (ContinuousGAddCommGrp.isFinite.{u + 1, u + 1} G).FullSubcategory)
+    (M : (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u + 1, u + 1} G).FullSubcategory)
     (v : M.obj.obj.obj.V) : (M.obj.obj.obj.ρ 1).asHom.hom v = v := by
   rw [map_one]
   rfl
 
 /-- A morphism of finite discrete `G`-modules is equivariant. -/
 public theorem finiteModule_hom_act
-    {M N : (ContinuousGAddCommGrp.isFinite.{u + 1, u + 1} G).FullSubcategory} (f : M ⟶ N)
+    {M N : (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u + 1, u + 1} G).FullSubcategory} (f : M ⟶ N)
     (g : G) (v : M.obj.obj.obj.V) :
     f.hom.hom.hom.hom.hom ((M.obj.obj.obj.ρ g).asHom.hom v) =
       (N.obj.obj.obj.ρ g).asHom.hom (f.hom.hom.hom.hom.hom v) :=
@@ -123,7 +123,7 @@ end Action
 section Representation
 
 variable {G : Type (u + 1)} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-  (V : ℕ → (ContinuousGAddCommGrp.isFinite.{u + 1, u + 1} G).FullSubcategory)
+  (V : ℕ → (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u + 1, u + 1} G).FullSubcategory)
   (T : ∀ n, V (n + 1) ⟶ V n)
   (c : ∀ n, (V n).obj.obj.obj.V ≃+ (Fin r → ZMod (ℓ ^ (n + 1))))
   (hc : ∀ n (y : (V (n + 1)).obj.obj.obj.V),

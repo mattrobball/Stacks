@@ -173,7 +173,7 @@ finite set of degrees `S`, and `φ` an endomorphism of `F` with a homotopy inver
 `Q = ∏_{i even} det(1 - φᵢ T)` of degrees at most `∑_{i odd} rank Fⁱ` and `∑_{i even} rank Fⁱ`,
 whose coefficients in those degrees are units. -/
 theorem exists_polynomial_mul_inv_alternatingCharSeries
-    (F : CochainComplex (ModuleCat.{v} A) ℤ) (hF : FilteredDerived.finiteProjectiveComplex A F)
+    (F : CochainComplex (ModuleCat.{v} A) ℤ) (hF : CategoryTheory.FilteredDerived.finiteProjectiveComplex A F)
     (hmin : ∀ i j, LinearMap.range (F.d i j).hom ≤
       (IsLocalRing.maximalIdeal A) • (⊤ : Submodule A (F.X j)))
     {φ ψ : F ⟶ F} (H : Homotopy (φ ≫ ψ) (𝟙 F)) (S : Finset ℤ)
@@ -182,11 +182,11 @@ theorem exists_polynomial_mul_inv_alternatingCharSeries
       Q.natDegree ≤ ∑ i ∈ S with Even i, Module.finrank A (F.X i) ∧
       IsUnit (P.coeff (∑ i ∈ S with ¬ Even i, Module.finrank A (F.X i))) ∧
       IsUnit (Q.coeff (∑ i ∈ S with Even i, Module.finrank A (F.X i))) ∧
-      (Q : A⟦X⟧) * (((FilteredDerived.alternatingCharSeries A F hF φ)⁻¹ : (A⟦X⟧)ˣ) : A⟦X⟧) =
+      (Q : A⟦X⟧) * (((CategoryTheory.FilteredDerived.alternatingCharSeries A F hF φ)⁻¹ : (A⟦X⟧)ˣ) : A⟦X⟧) =
         P := by
   classical
   have hpoly : ∀ i, ∃ p : A[X], (p : A⟦X⟧) =
-      (FilteredDerived.charUnitAt A F hF i (φ.f i) : A⟦X⟧) ∧
+      (CategoryTheory.FilteredDerived.charUnitAt A F hF i (φ.f i) : A⟦X⟧) ∧
       p.natDegree ≤ Module.finrank A (F.X i) ∧
       IsUnit (p.coeff (Module.finrank A (F.X i))) := by
     intro i
@@ -195,24 +195,24 @@ theorem exists_polynomial_mul_inv_alternatingCharSeries
     obtain ⟨b⟩ := nonempty_basis_of_projective (A := A) (F.X i)
     obtain ⟨p, hp, hdeg, hcoeff⟩ := exists_polynomial_eq_charSeries b (φ.f i).hom
     refine ⟨p, ?_, hdeg, ?_⟩
-    · rwa [FilteredDerived.coe_charUnitAt]
+    · rwa [CategoryTheory.FilteredDerived.coe_charUnitAt]
     · rw [hcoeff]
       exact ((isUnit_neg_one (α := A)).pow _).mul (isUnit_det_of_homotopy F hmin H i)
   choose p hp hdeg hunit using hpoly
   -- the alternating product over `S`
-  have halt : FilteredDerived.alternatingCharSeries A F hF φ =
-      ∏ i ∈ S, (if Even i then FilteredDerived.charUnitAt A F hF i (φ.f i)
-        else (FilteredDerived.charUnitAt A F hF i (φ.f i))⁻¹) := by
-    rw [FilteredDerived.alternatingCharSeries]
+  have halt : CategoryTheory.FilteredDerived.alternatingCharSeries A F hF φ =
+      ∏ i ∈ S, (if Even i then CategoryTheory.FilteredDerived.charUnitAt A F hF i (φ.f i)
+        else (CategoryTheory.FilteredDerived.charUnitAt A F hF i (φ.f i))⁻¹) := by
+    rw [CategoryTheory.FilteredDerived.alternatingCharSeries]
     refine finprod_eq_prod_of_mulSupport_subset _ fun i hi => ?_
     rw [Function.mem_mulSupport] at hi
     by_contra hiS
     apply hi
-    simp only [FilteredDerived.charUnitAt_eq_one_of_isZero A F hF i _ (hS i hiS), inv_one,
+    simp only [CategoryTheory.FilteredDerived.charUnitAt_eq_one_of_isZero A F hF i _ (hS i hiS), inv_one,
       ite_self]
-  have hsplit : (FilteredDerived.alternatingCharSeries A F hF φ)⁻¹ *
-      ∏ i ∈ S with Even i, FilteredDerived.charUnitAt A F hF i (φ.f i) =
-      ∏ i ∈ S with ¬ Even i, FilteredDerived.charUnitAt A F hF i (φ.f i) := by
+  have hsplit : (CategoryTheory.FilteredDerived.alternatingCharSeries A F hF φ)⁻¹ *
+      ∏ i ∈ S with Even i, CategoryTheory.FilteredDerived.charUnitAt A F hF i (φ.f i) =
+      ∏ i ∈ S with ¬ Even i, CategoryTheory.FilteredDerived.charUnitAt A F hF i (φ.f i) := by
     rw [halt, ← prod_filter_mul_prod_filter_not S Even, mul_inv,
       prod_congr rfl (fun i hi => ite_eq_left (mem_filter.1 hi).2),
       prod_congr rfl (fun i hi => ite_eq_right (mem_filter.1 hi).2), prod_inv_distrib, inv_inv,

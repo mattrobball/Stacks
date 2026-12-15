@@ -46,11 +46,11 @@ public theorem fromSpecResidueField_comp_eq_specMap_Γevaluation {X : Scheme.{u}
         rw [← Category.assoc f, Scheme.toSpecΓ_naturality]
         simp only [Category.assoc]
     _ = _ := by
-        rw [Scheme.fromSpecResidueField_toSpecΓ, Spec.map_comp, Spec.map_comp]
+        rw [AlgebraicGeometry.Scheme.fromSpecResidueField_toSpecΓ, Spec.map_comp, Spec.map_comp]
         simp only [Category.assoc]
 
-variable {k' : Type u} [Field k'] {B : BigEtaleSite.{u}}
-  {hL : schemeSizeBelow B.cutoff (Spec (.of (Polynomial k')))} {V' : B.Scheme}
+variable {k' : Type u} [Field k'] {B : AlgebraicGeometry.BigEtaleSite.{u}}
+  {hL : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial k')))} {V' : B.Scheme}
   (jV' : V' ⟶ Stacks.ArtinSchreier.specObject (Polynomial k') B hL) (v : V'.obj)
 
 /-- **Evaluation at a point of an open of the `t`-line**: `Spec κ(v) → V' → Spec k'[t]` is the
@@ -66,7 +66,7 @@ inner variable) and `t ↦ s = t(v)` (the outer variable). -/
 public def laumonFibreRingHom :
     Polynomial (Polynomial k') →+* Polynomial (V'.obj.residueField v) :=
   eval₂RingHom (mapRingHom ((laumonPointRingHom jV' v).comp C))
-    (C (laumonPointRingHom jV' v X))
+    (C (laumonPointRingHom jV' v _root_.Polynomial.X))
 
 /-- **`φ_v` on `k'[x]`**: its restriction along `C : k'[x] → k'[x][t]` maps the coefficients along
 `k' → k'[t] → κ(v)`. -/
@@ -94,7 +94,7 @@ public theorem laumonFibreRingHom_laumonKernel (n₀ : ℕ) (c : k') :
         C (laumonPointRingHom jV' v (C c) * laumonPointRingHom jV' v Polynomial.X) * Polynomial.X :=
   laumonKernel_eval k' ((laumonPointRingHom jV' v).comp C) n₀ c _
 
-variable {hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k'))))} {U' : B.Scheme}
+variable {hS : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k'))))} {U' : B.Scheme}
   (jU : U' ⟶ Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS) (g' : U' ⟶ V')
 
 /-- **The fibre of Laumon's family over `v` is `𝔸¹_{κ(v)}`**: for `U' = pr₂⁻¹(V')` and a fibre

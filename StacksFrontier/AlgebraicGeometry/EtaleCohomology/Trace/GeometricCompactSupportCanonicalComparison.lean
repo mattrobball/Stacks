@@ -69,14 +69,14 @@ attribute [local instance] HasDerivedCategory.standard
 section BaseChange
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} {f : X ⟶ Spec (.of k)}
-  (c c' : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (c c' : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   (g : c.space ⟶ c'.space) (hbase : g ≫ c'.toBase = c.toBase)
 
 /-- **The base change to `k̄` of a morphism `g : X̄ ⟶ X̄'` of compactifications**, as a morphism
 `X̄_k̄ ⟶ X̄'_k̄` over `Spec k̄`. -/
 def compactificationFieldBaseChangeMap :
-    pullback c.toBase (Stacks.Frobenius.specAlgebraMap k kbar) ⟶
-      pullback c'.toBase (Stacks.Frobenius.specAlgebraMap k kbar) :=
+    Limits.pullback c.toBase (Stacks.Frobenius.specAlgebraMap k kbar) ⟶
+      Limits.pullback c'.toBase (Stacks.Frobenius.specAlgebraMap k kbar) :=
   pullback.map _ _ _ _ g (𝟙 _) (𝟙 _) (by simp [hbase]) (by simp)
 
 /-- The base change of `g` composed with the first projection `X̄'_k̄ ⟶ X̄'` is the first
@@ -143,7 +143,7 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 
 /-- **The derived lower shriek functors of `X_k̄` through the base changes of two compactifications
 related by an integral cartesian morphism are isomorphic.** -/
-def geometricLowerShriekIsoOfIntegral (c c' : CompactificationOf (Over.mk f))
+def geometricLowerShriekIsoOfIntegral (c c' : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (g : c.space ⟶ c'.space) [IsIntegralHom g] (hbase : g ≫ c'.toBase = c.toBase)
     (hcomp : c.immersion ≫ g = c'.immersion) (sq : IsPullback (𝟙 X) c.immersion c'.immersion g) :
     geometricLowerShriek.{u, 0} f c kbar Λ ≅ geometricLowerShriek.{u, 0} f c' kbar Λ :=
@@ -159,7 +159,7 @@ def geometricLowerShriekIsoOfIntegral (c c' : CompactificationOf (Over.mk f))
 
 omit [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] in
 /-- The comparison along `g` depends only on `g`. -/
-theorem geometricLowerShriekIsoOfIntegral_congr (c c' : CompactificationOf (Over.mk f))
+theorem geometricLowerShriekIsoOfIntegral_congr (c c' : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (g g' : c.space ⟶ c'.space) [IsIntegralHom g] [IsIntegralHom g'] (h : g = g')
     (hbase : g ≫ c'.toBase = c.toBase) (hcomp : c.immersion ≫ g = c'.immersion)
     (sq : IsPullback (𝟙 X) c.immersion c'.immersion g)
@@ -170,7 +170,7 @@ theorem geometricLowerShriekIsoOfIntegral_congr (c c' : CompactificationOf (Over
   subst h
   rfl
 
-variable (c₁ c₂ : CompactificationOf (Over.mk f)) (h₁ : topologicalKrullDim c₁.space ≤ 1)
+variable (c₁ c₂ : AlgebraicGeometry.CompactificationOf (Over.mk f)) (h₁ : topologicalKrullDim c₁.space ≤ 1)
   (h₂ : topologicalKrullDim c₂.space ≤ 1)
 
 /-- The comparison of `Rf_!` through the dominating compactification with `Rf_!` through `c₁`. -/
@@ -178,7 +178,7 @@ def geometricLowerShriekDominatingFstIso :
     geometricLowerShriek.{u, 0} f (c₁.dominating c₂) kbar Λ ≅
       geometricLowerShriek.{u, 0} f c₁ kbar Λ :=
   haveI := c₁.isFinite_dominatingFstMap c₂ h₁ h₂
-  geometricLowerShriekIsoOfIntegral f kbar Λ _ c₁ (CompactificationOf.Hom.map (c₁.dominatingFst c₂))
+  geometricLowerShriekIsoOfIntegral f kbar Λ _ c₁ (AlgebraicGeometry.CompactificationOf.Hom.map (c₁.dominatingFst c₂))
     (c₁.dominatingFstMap_toBase c₂) (c₁.immersion_dominatingFstMap c₂)
     (c₁.isPullback_dominatingFst c₂).flip
 
@@ -187,7 +187,7 @@ def geometricLowerShriekDominatingSndIso :
     geometricLowerShriek.{u, 0} f (c₁.dominating c₂) kbar Λ ≅
       geometricLowerShriek.{u, 0} f c₂ kbar Λ :=
   haveI := c₁.isFinite_dominatingSndMap c₂ h₁ h₂
-  geometricLowerShriekIsoOfIntegral f kbar Λ _ c₂ (CompactificationOf.Hom.map (c₁.dominatingSnd c₂))
+  geometricLowerShriekIsoOfIntegral f kbar Λ _ c₂ (AlgebraicGeometry.CompactificationOf.Hom.map (c₁.dominatingSnd c₂))
     (c₁.dominatingSndMap_toBase c₂) (c₁.immersion_dominatingSndMap c₂)
     (c₁.isPullback_dominatingSnd c₂).flip
 
@@ -236,20 +236,20 @@ omit [LocallyOfFiniteType f] [IsSeparated f] in
 /-- The two projections of the dominating compactification of a compactification with itself
 coincide: they agree on the scheme-theoretically dense image of `X`, and `X̄` is separated. -/
 theorem dominatingFstMap_self_eq_dominatingSndMap :
-    CompactificationOf.Hom.map (c₁.dominatingFst c₁) =
-      CompactificationOf.Hom.map (c₁.dominatingSnd c₁) := by
+    AlgebraicGeometry.CompactificationOf.Hom.map (c₁.dominatingFst c₁) =
+      AlgebraicGeometry.CompactificationOf.Hom.map (c₁.dominatingSnd c₁) := by
   let P := c₁.dominating c₁
   let m := P.immersion
   have : IsSeparated (Over.mk c₁.toBase).hom := (c₁.property.2).toIsSeparated
-  have hU : Scheme.Opens.IsSchemeTheoreticallyDense m.opensRange :=
-    isSchemeTheoreticallyDense_toImage (c₁.dominatingLift c₁) (Or.inl inferInstance)
-  exact congrArg (·.left) <| eq_of_isSchemeTheoreticallyDense (S := Spec (.of k))
+  have hU : AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense m.opensRange :=
+    AlgebraicGeometry.isSchemeTheoreticallyDense_toImage (c₁.dominatingLift c₁) (Or.inl inferInstance)
+  exact congrArg (·.left) <| AlgebraicGeometry.eq_of_isSchemeTheoreticallyDense (S := Spec (.of k))
     (X := Over.mk P.toBase) (Y := Over.mk c₁.toBase)
-    (Over.homMk (CompactificationOf.Hom.map (c₁.dominatingFst c₁)) (c₁.dominatingFstMap_toBase c₁))
-    (Over.homMk (CompactificationOf.Hom.map (c₁.dominatingSnd c₁)) (c₁.dominatingSndMap_toBase c₁))
+    (Over.homMk (AlgebraicGeometry.CompactificationOf.Hom.map (c₁.dominatingFst c₁)) (c₁.dominatingFstMap_toBase c₁))
+    (Over.homMk (AlgebraicGeometry.CompactificationOf.Hom.map (c₁.dominatingSnd c₁)) (c₁.dominatingSndMap_toBase c₁))
     m.opensRange hU (by
-      change m.opensRange.ι ≫ CompactificationOf.Hom.map (c₁.dominatingFst c₁) =
-        m.opensRange.ι ≫ CompactificationOf.Hom.map (c₁.dominatingSnd c₁)
+      change m.opensRange.ι ≫ AlgebraicGeometry.CompactificationOf.Hom.map (c₁.dominatingFst c₁) =
+        m.opensRange.ι ≫ AlgebraicGeometry.CompactificationOf.Hom.map (c₁.dominatingSnd c₁)
       rw [← cancel_epi m.isoOpensRange.hom, ← Category.assoc, ← Category.assoc,
         m.isoOpensRange_hom_ι]
       exact (c₁.immersion_dominatingFstMap c₁).trans (c₁.immersion_dominatingSndMap c₁).symm)

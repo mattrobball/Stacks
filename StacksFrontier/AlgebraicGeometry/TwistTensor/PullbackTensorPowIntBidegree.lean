@@ -115,7 +115,7 @@ universe v₁ v₂ u₁ u₂ u
 
 open CategoryTheory MonoidalCategory AlgebraicGeometry
 open CategoryTheory.Functor.LaxMonoidal CategoryTheory.Functor.OplaxMonoidal
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample Stacks.RelativeVeryAmple
 open Stacks.PullbackTensorCoherence
 open Stacks.AlgebraicGeometry.HyperplaneTwistSequence

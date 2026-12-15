@@ -53,6 +53,7 @@ It is the composite of the source's two steps, each read in `D(Ab)`:
 * [Stacks Project, Lemma 60.21.2, Tag 07LD](https://stacks.math.columbia.edu/tag/07LD)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -65,11 +66,12 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicTopology Simplicial
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.AlgebraicTopology Simplicial
 
 universe w w' u
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
 variable {S : GlobalCrystallineSituation.{u}} [IsAffine S.X] [IsAffine S.S.scheme]
   (hp : IsNilpotent (S.p : Γ(S.X, ⊤))) [WholeSpacePresentation S hp] (Fc : QuasiCoherentCrystal S)
@@ -175,3 +177,4 @@ def crystalPairDeRhamDerivedHomologyIso (j : ℕ) :
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

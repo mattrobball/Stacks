@@ -23,7 +23,8 @@ a free lifted term with the tensor product of the kernel and the original term.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Pretriangulated CategoryTheory.MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated CategoryTheory.MonoidalCategory
 open StacksDraft.TorAmplitude
 
 attribute [local instance] HasDerivedCategory.standard
@@ -75,7 +76,7 @@ private lemma exists_free_bounded_representative
 private theorem free_bounded_complex_isKFlat
     {R : Type u} [CommRing R] (P : CochainComplex (ModuleCat.{u} R) ℤ)
     (b : ℤ) (hbound : P.IsStrictlyLE b) (hfree : ∀ n, Module.Free R (P.X n)) :
-    P.KFlat := by
+    (Stacks.CochainComplex.KFlat P) := by
   let : P.IsStrictlyLE b := hbound
   let : ∀ n : ℤ, Module.Flat R (P.X n) := fun n => by
     let := hfree n
@@ -84,10 +85,10 @@ private theorem free_bounded_complex_isKFlat
 
 private theorem exists_kernel_resolution_data
     {R : Type u} [CommRing R] (M : ModuleCat.{u} R)
-    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat) :
+    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
     ∃ (Q : CochainComplex (ModuleCat.{u} R) ℤ) (m : Q ⟶
         (CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj M),
-      Q.KFlat ∧ QuasiIso m ∧ IsIso (DerivedCategory.Q.map (𝟙 P ⊗ₘ m)) := by
+      (Stacks.CochainComplex.KFlat Q) ∧ QuasiIso m ∧ IsIso (DerivedCategory.Q.map (𝟙 P ⊗ₘ m)) := by
   let S := (CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj M
   have hS : S.IsStrictlyLE 0 := by
     rw [CochainComplex.isStrictlyLE_iff]
@@ -95,7 +96,7 @@ private theorem exists_kernel_resolution_data
     exact HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0 M i (by omega)
   obtain ⟨Q, b, m, hQLE, hQproj, hm⟩ :=
     StacksDraft.TorAmplitude.exists_projective_resolution S 0
-  have hQ : Q.KFlat := StacksDraft.TorAmplitude.kFlat_of_isStrictlyLE_projective
+  have hQ : (Stacks.CochainComplex.KFlat Q) := StacksDraft.TorAmplitude.kFlat_of_isStrictlyLE_projective
     Q b hQproj
   have hqm : QuasiIso ((tensorLeft P).map m) :=
     StacksDraft.TorAmplitude.quasiIso_tensorLeft_map P hP m
@@ -228,7 +229,7 @@ noncomputable abbrev squareZeroKernelObject {R' : Type (max u v)} {R : Type v}
     DerivedCategory (ModuleCat.{max u v} R) :=
   (DerivedCategory.singleFunctor (ModuleCat.{max u v} R) 0).obj (squareZeroKernelModule f hf)
 
-open CategoryTheory.MonoidalCategory HomologicalComplex CochainComplex.DerivedTensor
+open CategoryTheory.MonoidalCategory _root_.HomologicalComplex CochainComplex.DerivedTensor
 
 /-- Free graded modules lifting a complex, with lifted differentials. Reduction identifies
 each term modulo the kernel ideal with the corresponding term of the complex. -/
@@ -625,3 +626,4 @@ private lemma kernelTensorEquiv_tmul
   rw [kernelModule_smul hf hzero, hb, smul_comm]
 
 end Deformation.Obstruction
+end Stacks

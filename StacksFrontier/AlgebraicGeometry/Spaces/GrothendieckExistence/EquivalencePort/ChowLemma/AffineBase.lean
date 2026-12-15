@@ -63,19 +63,21 @@ over `T₀`, hence immerses into projective space over `S`.
 * [Stacks Project, Tag 088R](https://stacks.math.columbia.edu/tag/088R)
 -/
 
+namespace Stacks
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace AlgebraicGeometry _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Space
 
-open _root_.AlgebraicGeometry.C1573 _root_.AlgebraicGeometry.Space.C1573
-  _root_.CategoryTheory.Limits.C1573
+open _root_.Stacks.AlgebraicGeometry.C1573 _root_.Stacks.AlgebraicGeometry.Space.C1573
+  _root_.Stacks.CategoryTheory.Limits.C1573
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **An algebraic space of finite type and separated over an affine Noetherian scheme is
@@ -204,7 +206,7 @@ theorem C1573.exists_chowDatum_of_isAffine
     (B.inclusion.obj (B.obj hS))
   have hZproj : IsProjectiveMorphism pZ := ⟨n, ι₀.imageι, inferInstance, rfl⟩
   obtain ⟨MZ, hMZi, hMZ⟩ := exists_isAmple_of_isProjectiveMorphism pZ MS hMS hZproj
-  have hKft : K.IsFiniteType := (finitePresentation_subschemeι_iff_isFiniteType K).mp hKfp
+  have hKft : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType K) := (finitePresentation_subschemeι_iff_isFiniteType K).mp hKfp
   have : Stacks.Ample.IsInvertibleModule ((BigFppfOver.toScheme B S hS).obj Z) MZ := hMZi
   have hbproj : IsProjectiveMorphism (AlgebraicGeometry.blowUpToBase K) :=
     isProjectiveMorphism_blowUpToBase K hKft MZ hMZ
@@ -336,3 +338,4 @@ theorem C1573.exists_isAdmissibleBlowup_isImmersion_of_isAffine
 end AlgebraicGeometry.Space
 
 end
+end Stacks

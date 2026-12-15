@@ -27,15 +27,17 @@ functoriality of `Tor_i^R(R', ·)` in its second variable.
 The model of the derived category is free for each of the three rings.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open CochainComplex.DerivedExtensionScalars
 open scoped TensorProduct
 
 universe u w
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 variable {R A R' : Type u} [CommRing R] [CommRing A] [CommRing R']
   [Algebra R A] [Algebra R R']
@@ -86,3 +88,4 @@ theorem baseChangeCohomologySingleIsoTor_includeLeft_smul (i : ℕ) (M : ModuleC
 end RingTheory.TorIndependence
 
 end
+end Stacks

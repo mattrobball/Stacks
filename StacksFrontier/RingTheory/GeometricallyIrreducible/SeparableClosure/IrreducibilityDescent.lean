@@ -10,6 +10,7 @@ and tensor products with the algebraic closure of a perfect base. -/
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 -- (A-G) "Geometrically pure" descent: irreducibility from the relative separable
@@ -636,3 +637,4 @@ theorem tensorSep_finite_isField'
 -- ACYCLIC: concludes `β ∈ range(algebraMap K₀ M)` for `β` integral/K₀ — a NEW "constant field
 -- algebraically closed" statement; does NOT use any downstream `geomPure_*`/`tensorAlgClosed_*`/
 -- `algClosedBase_*` lemma or a black-box `E⊗F`-domain fact for `K₀(α)`.
+end Stacks

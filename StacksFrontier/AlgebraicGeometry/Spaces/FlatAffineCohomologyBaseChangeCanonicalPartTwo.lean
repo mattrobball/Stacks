@@ -115,12 +115,13 @@ no carrier.
 * [Stacks Project, Tag 0732](https://stacks.math.columbia.edu/tag/0732)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 open Stacks.Cohomology.SiteModules
 open Stacks.FlatDevissage
 open Stacks.SheafOfModules.Tensor (ringSheaf)
@@ -144,8 +145,9 @@ theorem ModuleCat.extendScalars_tmul_congr_left {R : Type u} {S : Type u} [CommR
   congrArg (fun t => (t ⊗ₜ[R, f] m : (ModuleCat.extendScalars f).obj M)) h
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace BaseChangeDiagram
 
@@ -163,7 +165,7 @@ the level of isomorphisms and then pushed to `hom`s by `Functor.map_comp`, which
 cheap — see the implementation notes of this file. -/
 theorem pushforwardTensorChartSquare (hg' : yoneda.relativelyRepresentable D.g'.hom)
     (hV₀ : IsTerminal V₀) (hV₀' : IsTerminal V₀')
-    [IsAffine (chartScheme V₀)] [IsAffine (chartScheme V₀')]
+    [AlgebraicGeometry.IsAffine (chartScheme V₀)] [AlgebraicGeometry.IsAffine (chartScheme V₀')]
     (b : baseChartRing B S hS D.Y' V₀') (i : ℕ) :
     have := hasInjectiveResolutions_modules B S hS D.X.obj D.X.property
     (cohomologyFunctorOverBaseChart B S hS D.f hV₀ i).map
@@ -177,20 +179,20 @@ theorem pushforwardTensorChartSquare (hg' : yoneda.relativelyRepresentable D.g'.
             (D.pulledBackMul V₀' hV₀' b)) := by
   have := hasInjectiveResolutions_modules B S hS D.X.obj D.X.property
   have hiso : D.pushforwardTensorChartIso hg' V₀ V₀' hV₀ =
-      Functor.eqToIsoObj (tensorByBaseChartModule_eq B S hS D.f hV₀ D.F)
+      CategoryTheory.Functor.eqToIsoObj (tensorByBaseChartModule_eq B S hS D.f hV₀ D.F)
           (D.baseModule V₀ V₀') ≪≫
         D.pushforwardTensorIso hg' V₀ V₀' := rfl
   have hsplit : (cohomologyFunctorOverBaseChart B S hS D.f hV₀ i).map
         (D.pushforwardTensorChartIso hg' V₀ V₀' hV₀).hom =
       (cohomologyFunctorOverBaseChart B S hS D.f hV₀ i).map
-          (Functor.eqToIsoObj (tensorByBaseChartModule_eq B S hS D.f hV₀ D.F)
+          (CategoryTheory.Functor.eqToIsoObj (tensorByBaseChartModule_eq B S hS D.f hV₀ D.F)
             (D.baseModule V₀ V₀')).hom ≫
         (cohomologyFunctorOverBaseChart B S hS D.f hV₀ i).map
           (D.pushforwardTensorIso hg' V₀ V₀').hom :=
     (congrArg (fun z => (cohomologyFunctorOverBaseChart B S hS D.f hV₀ i).map (Iso.hom z))
       hiso).trans ((cohomologyFunctorOverBaseChart B S hS D.f hV₀ i).map_comp _ _)
   rw [hsplit]
-  exact endComm_comp
+  exact CategoryTheory.endComm_comp
     (D.spellingSquare V₀ V₀' hV₀ (cohomologyFunctorOverBaseChart B S hS D.f hV₀ i) b)
     (D.gluingSquare hg' V₀ V₀' hV₀' (cohomologyFunctorOverBaseChart B S hS D.f hV₀ i) b)
 
@@ -209,10 +211,10 @@ scalars, whose own square is the naturality of
 `AlgebraicGeometry.Space.BaseChangeDiagram.restrictScalarsSquareIso`.  Accordingly the proof is
 the same chain of commuting squares, read off
 `AlgebraicGeometry.Space.BaseChangeDiagram.affineCohomologyBaseChangeIso_hom`. -/
-theorem affineCohomologyBaseChangeIso_globalSmul (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem affineCohomologyBaseChangeIso_globalSmul (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hg : IsFlat B S hS D.g.hom) (hqc : IsQuasiCompact B S hS D.f.hom)
     (hqs : IsQuasiSeparated B S hS D.f.hom)
-    [IsAffine (chartScheme V₀)] [IsAffine (chartScheme V₀')] (i : ℕ)
+    [AlgebraicGeometry.IsAffine (chartScheme V₀)] [AlgebraicGeometry.IsAffine (chartScheme V₀')] (i : ℕ)
     (b : baseChartRing B S hS D.Y' V₀') :
     have := hasInjectiveResolutions_modules B S hS D.X.obj D.X.property
     have := hasInjectiveResolutions_modules B S hS D.X'.obj D.X'.property
@@ -244,23 +246,23 @@ theorem affineCohomologyBaseChangeIso_globalSmul (hZ : B.Contains (⊤_ Scheme.{
   have hS5 := D.collapseSquare V₀' hg hY hY' hV₀' i
     (globalSectionsRestrictScalars B S hS D.f ⋙ baseChartRestrictScalars B S hS D.Y hV₀) b
   rw [D.naturalCohomologyPushforwardIso_eq hg hY hY' i] at hS5
-  have hS6 := Functor.map_comm (baseChartRestrictScalars B S hS D.Y hV₀)
+  have hS6 := CategoryTheory.Functor.map_comm (baseChartRestrictScalars B S hS D.Y hV₀)
     (D.restrictScalarsSquareIso.hom.naturality
       (((globalSectionsFunctor.{u + 1, u, u, u}
         (ringSheaf (smallEtaleRingedSite B S hS D.X'.obj D.X'.property).O)).rightDerived i).map
           (D.pulledBackMul V₀' hV₀' b)))
   rw [D.affineCohomologyBaseChangeIso_hom V₀ V₀' hZ hg hqc hqs i]
-  exact endComm_comp
+  exact CategoryTheory.endComm_comp
     (tensorLeftObjIso_comm (cohomologyTensorFunctorUnitIso B S hS D.f hV₀ D.F i).symm
       (D.baseModuleMul V₀ V₀' b))
-    (endComm_comp
+    (CategoryTheory.endComm_comp
       ((cohomologyTensorComparison B S hS hZ D.f hV₀ hXqc hXqs D.F i).naturality
         (D.baseModuleMul V₀ V₀' b))
-      (endComm_comp (D.pushforwardTensorChartSquare V₀ V₀' hg' hV₀ hV₀' b i)
-        (endComm_comp
+      (CategoryTheory.endComm_comp (D.pushforwardTensorChartSquare V₀ V₀' hg' hV₀ hV₀' b i)
+        (CategoryTheory.endComm_comp
           (D.chartComparisonSquare hg' V₀' hV₀'
             (cohomologyFunctorOverBaseChart B S hS D.f hV₀ i) b)
-          (endComm_comp hS5 hS6))))
+          (CategoryTheory.endComm_comp hS5 hS6))))
 
 omit [IsIso V₀.obj.hom] [IsIso V₀'.obj.hom] in
 /-- **The endomorphism of `H^i(X', 𝓕')` produced by that equivariance is multiplication by
@@ -302,10 +304,10 @@ exactly the hypothesis `Stacks.FlatDevissage.baseLinearEquivOfEquivariant` asks 
 with `AlgebraicGeometry.Space.BaseChangeDiagram.affineCohomologyBaseChangeIso_hom_tmul_one` it
 says that the chosen isomorphism sends `h ⊗ b` to `b` acting on the pullback map's value at
 `h`. -/
-theorem affineCohomologyBaseChangeIso_hom_tmul_mul (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem affineCohomologyBaseChangeIso_hom_tmul_mul (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hg : IsFlat B S hS D.g.hom) (hqc : IsQuasiCompact B S hS D.f.hom)
     (hqs : IsQuasiSeparated B S hS D.f.hom)
-    [IsAffine (chartScheme V₀)] [IsAffine (chartScheme V₀')] (i : ℕ)
+    [AlgebraicGeometry.IsAffine (chartScheme V₀)] [AlgebraicGeometry.IsAffine (chartScheme V₀')] (i : ℕ)
     (b c : baseChartRing B S hS D.Y' V₀')
     (x : D.affineCohomologyOverBaseChart V₀ i) :
     have := hasInjectiveResolutions_modules B S hS D.X.obj D.X.property
@@ -520,3 +522,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

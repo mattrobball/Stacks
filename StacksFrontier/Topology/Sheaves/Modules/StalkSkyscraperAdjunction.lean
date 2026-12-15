@@ -46,6 +46,7 @@ germ-induction for linearity; routing through `stalkFunctor.map` avoids both.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 
 universe u
@@ -53,6 +54,7 @@ universe u
 noncomputable section
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 variable {X : TopCat.{u}}
   (O : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (x : X)
@@ -225,3 +227,4 @@ instance skyscraperFunctor_isRightAdjoint : (skyscraperFunctor O x).IsRightAdjoi
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

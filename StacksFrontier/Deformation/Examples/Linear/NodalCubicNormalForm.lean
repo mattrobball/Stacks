@@ -45,6 +45,7 @@ the other and both vanish.
 * [Stacks Project, Tag 0DZ2](https://stacks.math.columbia.edu/tag/0DZ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Polynomial
@@ -230,3 +231,4 @@ theorem eq_one_of_mul_self_eq_one {u : NC} (h : u * u = 1) : u = 1 := by
 end Deformation.Examples.ArtinSchreier
 
 end
+end Stacks

@@ -74,7 +74,7 @@ head of the composite, which sits at a different spelling of the object, is then
 @[expose] public noncomputable section
 
 open CategoryTheory Category Limits
-open CategoryTheory.Functor
+open _root_.Stacks.CategoryTheory.Functor
   (hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective)
 open Stacks.Injectives.KInjectiveResolution
   (isRightDerivedFunctor_of_isIso_app_quotient_isKInjective)

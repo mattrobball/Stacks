@@ -41,16 +41,18 @@ Auxiliary constructions for
   (`AlgebraicGeometry.Space.AffineExtension.isQuasiCompact_of_isAffineSpace`).
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.AffineExtension
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Free modules on a general site -/
 
@@ -145,7 +147,7 @@ theorem sectionsOfTerminal_eval (s : M.sections) :
 
 end Terminal
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The terminal chart of an affine algebraic space -/
 
@@ -186,7 +188,7 @@ variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S 
 `T₁`. -/
 def affineOverSieve (T₁ : SmallEtale B S hS X) (U : SmallEtale B S hS X) : Sieve U where
   arrows W g := ∃ (A : SmallEtale B S hS X) (a : W ⟶ A) (b : A ⟶ U),
-    IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj A) ∧
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj A) ∧
       Nonempty (A ⟶ T₁) ∧ a ≫ b = g
   downward_closed := by
     rintro W W' g ⟨A, a, b, hA, hT, rfl⟩ h
@@ -213,7 +215,7 @@ theorem isIso_of_bijective_app_of_coversTop {T₁ : SmallEtale B S hS X}
     (hT₁ : (SmallEtale.topology B S hS X).CoversTop (fun _ : PUnit.{u + 2} => T₁))
     {M N : Modules.{u, u} B S hS X hX} (φ : M ⟶ N)
     (h : ∀ A : SmallEtale B S hS X,
-      IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj A) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj A) →
         Nonempty (A ⟶ T₁) → Function.Bijective (φ.val.app (op A))) :
     IsIso φ := by
   have hinj : PresheafOfModules.IsLocallyInjective (smallEtaleRingedSite B S hS X hX).J
@@ -276,7 +278,7 @@ theorem isFinitePresentationOnSite_of_isFinitePresentation {X : (BigFppfOver B S
 underlying scheme is quasi-compact. -/
 theorem isQuasiCompact_to_yoneda {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hXqc : IsQuasiCompactSpace B S hS X)
-    {T : BigFppfOver B S hS} (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    {T : BigFppfOver B S hS} (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (s : X ⟶ yoneda.obj T) : IsQuasiCompact B S hS s := by
   obtain ⟨W, a, hWaff, hasurj, -⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS X hX).mp hXqc
@@ -303,3 +305,4 @@ theorem isQuasiCompact_of_isAffineSpace {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
 end AlgebraicGeometry.Space.AffineExtension
 
 end
+end Stacks

@@ -111,11 +111,12 @@ coordinate module; that bridge is `Deformation.infBoundaryLinearMap`.
 * [Stacks Project, Tag 07W6](https://stacks.math.columbia.edu/tag/07W6)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 /-! ### Vanishing of the infinitesimal automorphism attached to the zero tangent vector -/
 
@@ -235,7 +236,7 @@ end Pair
 /-! ### The infinitesimal row of the six-term sequence -/
 
 section InfRow
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 universe u v w u₁ v₁ u₂ v₂ u₃ v₃
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -253,9 +254,9 @@ public noncomputable def infProjPair
     (hH : IsDeformationCategory.{u, v, w} (f ⋙ pF))
     (hG : IsDeformationCategory.{u, v, w} (g ⋙ pF))
     (hF : IsDeformationCategory.{u, v, w} pF)
-    {w₀ : TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g}
+    {w₀ : CategoryTheory.TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g}
     (PW : ChosenPushforwardsAt
-      (TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) w₀)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) w₀)
     (QH : ChosenPushforwardsAt (f ⋙ pF) w₀.x)
     (QG : ChosenPushforwardsAt (g ⋙ pF) w₀.y) :
     letI := naturalLocalizedTangentAddCommGroup PW
@@ -303,9 +304,9 @@ public theorem injective_infProjPair
     (hH : IsDeformationCategory.{u, v, w} (f ⋙ pF))
     (hG : IsDeformationCategory.{u, v, w} (g ⋙ pF))
     (hF : IsDeformationCategory.{u, v, w} pF)
-    {w₀ : TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g}
+    {w₀ : CategoryTheory.TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g}
     (PW : ChosenPushforwardsAt
-      (TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) w₀)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) w₀)
     (QH : ChosenPushforwardsAt (f ⋙ pF) w₀.x)
     (QG : ChosenPushforwardsAt (g ⋙ pF) w₀.y) :
     letI := naturalLocalizedTangentAddCommGroup PW
@@ -322,7 +323,7 @@ public theorem injective_infProjPair
     (productFst.{u, v, w} pF f g).w (productSnd.{u, v, w} pF f g).w
     (isDeformationCategory_productBased.{u, v, w} pF f g hH hG hF).satisfiesRS
     hH.satisfiesRS hG.satisfiesRS PW QH QG
-    (fun _ _ h₁ h₂ => TwoFibreProductOver.Hom.ext' h₁ h₂)
+    (fun _ _ h₁ h₂ => CategoryTheory.TwoFibreProductOver.Hom.ext' h₁ h₂)
 
 /-- `b`, the map `Inf(ℋ) ⊕ Inf(𝒢) → Inf(ℱ)` of the six-term sequence: the difference of the
 maps induced on infinitesimal automorphisms by the two outer legs.
@@ -338,7 +339,7 @@ public noncomputable def infLegDiff
     (hH : IsDeformationCategory.{u, v, w} (f ⋙ pF))
     (hG : IsDeformationCategory.{u, v, w} (g ⋙ pF))
     (hF : IsDeformationCategory.{u, v, w} pF)
-    {w₀ : TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g}
+    {w₀ : CategoryTheory.TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g}
     (QH : ChosenPushforwardsAt (f ⋙ pF) w₀.x)
     (QG : ChosenPushforwardsAt (g ⋙ pF) w₀.y)
     (PF : ChosenPushforwardsAt pF (f.obj w₀.x))
@@ -521,13 +522,13 @@ is strongly cocartesian, so it is enough that they agree after precomposition wi
 inclusion: there both become the image under `g` of the second component of the chosen
 inclusion of `w₀`, the first side by the comparison square of that inclusion. -/
 public theorem pushforwardIso_eq_comparison_comp
-    {w₀ : TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g}
+    {w₀ : CategoryTheory.TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g}
     (PW : ChosenPushforwardsAt
-      (TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) w₀)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) w₀)
     (QH : ChosenPushforwardsAt (f ⋙ pF) w₀.x) (QG : ChosenPushforwardsAt (g ⋙ pF) w₀.y)
     (PF : ChosenPushforwardsAt pF (f.obj w₀.x)) (PF' : ChosenPushforwardsAt pF (g.obj w₀.y))
     {Uh : Under ((f ⋙ pF).obj w₀.x)} {Ug : Under ((g ⋙ pF).obj w₀.y)}
-    {Uw : Under ((TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g).obj w₀)}
+    {Uw : Under ((CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g).obj w₀)}
     (H₁ : (QH.obj Uh).val ≅ (PW.obj Uw).val.x)
     (H₂ : (QG.obj Ug).val ≅ (PW.obj Uw).val.y)
     (H₃ : (PF.obj Uh).val ≅ f.obj (QH.obj Uh).val)
@@ -594,13 +595,13 @@ variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
   {H : Type u₁} [Category.{v₁} H] {G : Type u₂} [Category.{v₂} G]
   {F : Type u₃} [Category.{v₃} F]
   {pF : F ⥤ ArtinianLocalAlgCat.{u, max v w, w} Λ k} {f : H ⥤ F} {g : G ⥤ F}
-  {w₀ : TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g}
+  {w₀ : CategoryTheory.TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g}
   {PW : ChosenPushforwardsAt
-    (TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) w₀}
+    (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) w₀}
   {QH : ChosenPushforwardsAt (f ⋙ pF) w₀.x} {QG : ChosenPushforwardsAt (g ⋙ pF) w₀.y}
   {PF : ChosenPushforwardsAt pF (f.obj w₀.x)} {PF' : ChosenPushforwardsAt pF (g.obj w₀.y)}
   {Uh : Under ((f ⋙ pF).obj w₀.x)} {Ug : Under ((g ⋙ pF).obj w₀.y)}
-  {Uw : Under ((TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g).obj w₀)}
+  {Uw : Under ((CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g).obj w₀)}
   {H₁ : (QH.obj Uh).val ≅ (PW.obj Uw).val.x} {H₂ : (QG.obj Ug).val ≅ (PW.obj Uw).val.y}
   {H₃ : (PF.obj Uh).val ≅ f.obj (QH.obj Uh).val} {H₄ : (PF'.obj Ug).val ≅ g.obj (QG.obj Ug).val}
   {Hε : (PF'.obj Ug).val ≅ (PF.obj Uh).val}
@@ -710,7 +711,7 @@ end Algebra
 /-! ### Exactness at `Inf(ℋ) ⊕ Inf(𝒢)` -/
 
 section InfExact
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 universe u v w u₁ v₁ u₂ v₂ u₃ v₃
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -744,9 +745,9 @@ public theorem exact_infProjPair_infLegDiff
     (hH : IsDeformationCategory.{u, v, w} (f ⋙ pF))
     (hG : IsDeformationCategory.{u, v, w} (g ⋙ pF))
     (hF : IsDeformationCategory.{u, v, w} pF)
-    {w₀ : TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g}
+    {w₀ : CategoryTheory.TwoFibreProductOver (f ⋙ pF) (g ⋙ pF) pF f g}
     (PW : ChosenPushforwardsAt
-      (TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) w₀)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) w₀)
     (QH : ChosenPushforwardsAt (f ⋙ pF) w₀.x)
     (QG : ChosenPushforwardsAt (g ⋙ pF) w₀.y)
     (PF : ChosenPushforwardsAt pF (f.obj w₀.x))
@@ -808,11 +809,11 @@ public theorem exact_infProjPair_infLegDiff
     H₁ H₂ H₃ H₄ Hε hi₁ hi₂ hi₃ hi₄ hiε hl₁ hl₂ hl₃ hl₄ hlε
   have hUhw : (dualNumbersUnder.{u, v, w, u₁, v₁} (p := f ⋙ pF) (x := w₀.x)).right =
       (dualNumbersUnder
-        (p := TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) (x := w₀)).right :=
+        (p := CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) (x := w₀)).right :=
     dualNumbersUnder_right_eq.{u, v, w} w₀.hx
   have hUgw : (dualNumbersUnder.{u, v, w, u₂, v₂} (p := g ⋙ pF) (x := w₀.y)).right =
       (dualNumbersUnder
-        (p := TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) (x := w₀)).right :=
+        (p := CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) (x := w₀)).right :=
     dualNumbersUnder_right_eq.{u, v, w} w₀.hy
   refine @exact_prod_coprod_neg_comp k _ _ _ _ _ _
     (naturalLocalizedTangentAddCommGroup.{u, v, w} PW
@@ -865,54 +866,54 @@ public theorem exact_infProjPair_infLegDiff
       congrArg (fun z => ((localizedTangentEquivKernel PF) z).val.asIso.hom.val) hxy
     have hsq := square_of_conjugation hkey (hc₃ x) (hc₄ y) (hcε _) hA
     have hvβ : (f ⋙ pF).IsHomLift (𝟙 (dualNumbersUnder
-      (p := TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) (x := w₀)).right)
+      (p := CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) (x := w₀)).right)
         (H₁.inv ≫ (localizedTangentEquivKernel QH x).val.asIso.hom.val ≫ H₁.hom) := by
       rw [← hUhw]
       exact isHomLift_id_inv_comp_comp _ H₁ _ hl₁ (localizedTangentEquivKernel QH
           x).val.asIso.hom.property
     have hvγ : (g ⋙ pF).IsHomLift (𝟙 (dualNumbersUnder
-      (p := TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) (x := w₀)).right)
+      (p := CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) (x := w₀)).right)
         (H₂.inv ≫ (localizedTangentEquivKernel QG y).val.asIso.hom.val ≫ H₂.hom) := by
       rw [← hUgw]
       exact isHomLift_id_inv_comp_comp _ H₂ _ hl₂ (localizedTangentEquivKernel QG
           y).val.asIso.hom.property
-    have hvτ : (TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g).IsHomLift
+    have hvτ : (CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g).IsHomLift
         (𝟙 (dualNumbersUnder
-      (p := TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) (x := w₀)).right)
-        (TwoFibreProductOver.isoMkVertical
+      (p := CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) (x := w₀)).right)
+        (CategoryTheory.TwoFibreProductOver.isoMkVertical
           (P := (PW.obj (dualNumbersUnder
-            (p := TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g)
+            (p := CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g)
             (x := w₀))).val)
           (Q := (PW.obj (dualNumbersUnder
-            (p := TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g)
+            (p := CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g)
             (x := w₀))).val)
           (U := (dualNumbersUnder
-      (p := TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) (x := w₀)).right)
+      (p := CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) (x := w₀)).right)
           (H₁.symm ≪≫ Functor.Fiber.fiberInclusion.mapIso
             (localizedTangentEquivKernel QH x).val.asIso ≪≫ H₁)
           (H₂.symm ≪≫ Functor.Fiber.fiberInclusion.mapIso
             (localizedTangentEquivKernel QG y).val.asIso ≪≫ H₂) hvβ hvγ hsq).hom :=
-      TwoFibreProductOver.structureFunctor_isHomLift _ _ hvβ
+      CategoryTheory.TwoFibreProductOver.structureFunctor_isHomLift _ _ hvβ
     obtain ⟨τ, hτa, hτb⟩ : ∃ τ : Aut (PW.obj (dualNumbersUnder
-      (p := TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) (x := w₀))),
+      (p := CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) (x := w₀))),
         (productFst.{u, v, w} pF f g).toFunctor.map τ.asIso.hom.val =
             H₁.inv ≫ (localizedTangentEquivKernel QH x).val.asIso.hom.val ≫ H₁.hom ∧
           (productSnd.{u, v, w} pF f g).toFunctor.map τ.asIso.hom.val =
             H₂.inv ≫ (localizedTangentEquivKernel QG y).val.asIso.hom.val ≫ H₂.hom :=
       ⟨Aut.of <| fiberIsoOfVertical
         (PW.obj (dualNumbersUnder
-          (p := TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) (x := w₀)))
+          (p := CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) (x := w₀)))
         (PW.obj (dualNumbersUnder
-          (p := TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) (x := w₀)))
+          (p := CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) (x := w₀)))
         _ hvτ, rfl, rfl⟩
     have hmem : τ ∈ MonoidHom.ker (PW.transportAutHom (tangentReduction
-        (p := TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) (x := w₀))) := by
+        (p := CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) (x := w₀))) := by
       rw [ker_transportAutHom_eq_top_of_isThin
         (isDeformationCategory_productBased.{u, v, w} pF f g hH hG hF).predeformation.cofibered
         PW (isThin_specialFiber.{u, v, w}
           (isDeformationCategory_productBased.{u, v, w} pF f g hH hG hF).predeformation)
         (tangentReduction
-          (p := TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) (x := w₀))]
+          (p := CategoryTheory.TwoFibreProductOver.structureFunctor (f ⋙ pF) (g ⋙ pF) pF f g) (x := w₀))]
       exact Subgroup.mem_top _
     obtain ⟨t, ht⟩ : ∃ t, (localizedTangentEquivKernel PW) t = ⟨τ, hmem⟩ :=
       ⟨_, Equiv.apply_symm_apply _ _⟩
@@ -932,3 +933,4 @@ end InfExact
 end Deformation
 
 end
+end Stacks

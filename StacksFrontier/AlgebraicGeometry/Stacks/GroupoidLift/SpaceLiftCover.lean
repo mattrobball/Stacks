@@ -22,26 +22,28 @@ Let `i : T ⟶ T'` be a square-zero closed immersion of affine objects of the bi
   algebraic space smooth over `T'` lying over `i` extends to a section over `T'`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
-open CategoryTheory Opposite Limits
+open scoped _root_.TensorProduct
+open _root_.CategoryTheory Opposite Limits
 open AlgebraicGeometry.Space.ChartDescent
 
 namespace AlgebraicGeometry.Stack.GroupoidLift
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
 
 /-- **The étale cover of `T'` lifting an étale cover of `T`** (Stacks 04D1). -/
 theorem exists_etale_lift_of_etale {T c : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj c)] (i : T ⟶ T')
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c)] (i : T ⟶ T')
     (hi : Space.IsSquareZeroClosedImmersion B S hS i) (g : c ⟶ T)
-    (hgs : Surjective ((BigFppfOver.toScheme B S hS).map g))
-    (hge : Etale ((BigFppfOver.toScheme B S hS).map g)) :
+    (hgs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map g))
+    (hge : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map g)) :
     ∃ (C' : Type u) (_ : CommRing C') (_ : Algebra (ringOf B S hS T') C')
       (hC : Cardinal.mk C' < B.cutoff), Algebra.Etale (ringOf B S hS T') C' ∧
       Module.FaithfullyFlat (ringOf B S hS T') C' ∧
@@ -65,13 +67,13 @@ theorem exists_etale_lift_of_etale {T c : BigFppfOver B S hS}
       Γ((BigFppfOver.toScheme B S hS).obj c, ⊤) := .of_algebraMap_eq fun r ↦ by
     change ((BigFppfOver.toScheme B S hS).map (g ≫ i)).appTop.hom r =
       gS.appTop.hom (iS.appTop.hom r)
-    rw [Functor.map_comp, Scheme.Hom.comp_appTop]
+    rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]
     rfl
-  have hgEt : gS.appTop.hom.Etale := HasRingHomProperty.appTop (P := @Etale) gS hge
+  have hgEt : gS.appTop.hom.Etale := AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.Etale) gS hge
   have : Algebra.Etale Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)
       Γ((BigFppfOver.toScheme B S hS).obj c, ⊤) := RingHom.etale_algebraMap.mp hgEt
   have hgFF : gS.appTop.hom.FaithfullyFlat :=
-    (Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine gS).mp ⟨inferInstance, hgs⟩
+    (AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine gS).mp ⟨inferInstance, hgs⟩
   obtain ⟨C', _, _, hEt, ψ, hψs, hψk⟩ := etale_lift_along_surjection A'
     Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) Γ((BigFppfOver.toScheme B S hS).obj c, ⊤) hsurj
   have hC : Cardinal.mk C' < B.cutoff :=
@@ -117,7 +119,7 @@ theorem isIso_specOverMap {N N' : SmallAlg (ringOf B S hS T') B.cutoff} (f : N �
 
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (π : X ⟶ yoneda.obj T')
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
 /-- Naturality of `π`: the image under `π` of the restriction of `ξ` along `h` is `h ≫ π ξ`. -/
 theorem app_map_eq {V W : BigFppfOver B S hS} (h : V ⟶ W) (ξ : X.obj (op W)) :
     π.app (op V) (X.map h.op ξ) = h ≫ π.app (op W) ξ :=
@@ -127,11 +129,11 @@ theorem app_map_eq {V W : BigFppfOver B S hS} (h : V ⟶ W) (ξ : X.obj (op W)) 
 abbrev kerIdeal {T : BigFppfOver B S hS} (i : T ⟶ T') : Ideal (ringOf B S hS T') :=
   RingHom.ker ((BigFppfOver.toScheme B S hS).map i).appTop.hom
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
 /-- The image of `kerIdeal i` under the identity of `Γ(T')` is the kernel of the structure map
 `Γ(T') → Γ(T)`. -/
 theorem map_algebraMap_self_kerIdeal {T : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (i : T ⟶ T') :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (i : T ⟶ T') :
     (kerIdeal i).map (algebraMap (ringOf B S hS T') (ringOf B S hS T')) =
       RingHom.ker (Algebra.ofId (ringOf B S hS T') (sectionsAlg T i).obj) := by
   rw [Algebra.algebraMap_self, Ideal.map_id]
@@ -139,7 +141,7 @@ theorem map_algebraMap_self_kerIdeal {T : BigFppfOver B S hS}
 
 /-- `Γ(T) ≅ A' ⧸ I` for a closed immersion `T ⟶ T'` of affines. -/
 noncomputable def redEquiv {T : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (i : T ⟶ T') (hsurj : Function.Surjective (algebraMap (ringOf B S hS T') (sectionsAlg T i).obj))
     (hA : Cardinal.mk (ringOf B S hS T') < B.cutoff) :
     (red (kerIdeal i) (baseAlg hA)).obj ≃ₐ[ringOf B S hS T'] (sectionsAlg T i).obj :=
@@ -149,7 +151,7 @@ noncomputable def redEquiv {T : BigFppfOver B S hS}
 
 /-- The identification `Spec (A' ⧸ I) ⟶ T` over `T'`. -/
 noncomputable def redToBase {T : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (i : T ⟶ T') (hsurj : Function.Surjective (algebraMap (ringOf B S hS T') (sectionsAlg T i).obj))
     (hA : Cardinal.mk (ringOf B S hS T') < B.cutoff) :
     specOver (red (kerIdeal i) (baseAlg hA)) ⟶ T :=
@@ -157,14 +159,14 @@ noncomputable def redToBase {T : BigFppfOver B S hS}
 
 /-- The composite of `redToBase i hsurj hA` with `i` is the structure morphism of
 `Spec (A' ⧸ I)` over `T'`. -/
-theorem redToBase_comp {T : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+theorem redToBase_comp {T : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (i : T ⟶ T') (hsurj : Function.Surjective (algebraMap (ringOf B S hS T') (sectionsAlg T i).obj))
     (hA : Cardinal.mk (ringOf B S hS T') < B.cutoff) :
     redToBase i hsurj hA ≫ i = specOverToBase (red (kerIdeal i) (baseAlg hA)) := by
   rw [redToBase, Category.assoc, sectionsHom_comp, specOverMap_comp_toBase]
 
 /-- The morphism `redToBase i hsurj hA : Spec (A' ⧸ I) ⟶ T` is an isomorphism. -/
-instance {T : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+instance {T : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     (i : T ⟶ T') (hsurj : Function.Surjective (algebraMap (ringOf B S hS T') (sectionsAlg T i).obj))
     (hA : Cardinal.mk (ringOf B S hS T') < B.cutoff) : IsIso (redToBase i hsurj hA) := by
   have : IsIso (SmallAlg.homMk (R := sectionsAlg T i) (R' := red (kerIdeal i) (baseAlg hA))
@@ -179,14 +181,14 @@ instance {T : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T
 
 /-- An étale morphism of the site is étale after Yoneda. -/
 private theorem presheaf_etale_yoneda_map {U V : BigFppfOver B S hS} {φ : U ⟶ V}
-    (h : Etale ((BigFppfOver.toScheme B S hS).map φ)) :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (h : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map φ)) :
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map φ) :=
-  (Space.presheaf_yoneda_map_iff B S hS (P := @Etale.{u}) inferInstance _).mpr h
+  (Space.presheaf_yoneda_map_iff B S hS (P := @AlgebraicGeometry.Etale.{u}) inferInstance _).mpr h
 
 /-- The point over `Γ(U₁)` of a point `ξ` of `X` over an affine `U₁`. -/
 noncomputable def sectionsPoint {U₁ : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U₁)] (ξ : X.obj (op U₁)) :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₁)] (ξ : X.obj (op U₁)) :
     (relPoints T' π).obj (sectionsAlg U₁ (π.app (op U₁) ξ)) :=
   ⟨X.map (sectionsHom U₁ (π.app (op U₁) ξ)).op ξ, by
     rw [app_map_eq]
@@ -195,19 +197,19 @@ noncomputable def sectionsPoint {U₁ : BigFppfOver B S hS}
 /-- If `ξ` is étale as a map from `U₁`, then the point `sectionsPoint π ξ` over `Γ(U₁)` is
 formally étale. -/
 theorem formallyEtale_sectionsPoint {U₁ : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U₁)] (ξ : X.obj (op U₁))
-    (hξ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₁)] (ξ : X.obj (op U₁))
+    (hξ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yonedaEquiv.symm ξ)) :
     Space.FormallyEtale (yonedaEquiv.symm (sectionsPoint π ξ).val) := by
   refine Space.formallyEtale_of_etale B S hS _ ?_
-  change (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  change (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf
       (yonedaEquiv.symm (X.map (sectionsHom U₁ (π.app (op U₁) ξ)).op ξ))
   rw [← yonedaEquiv_symm_naturality_left]
   refine MorphismProperty.comp_mem _ _ _ ?_ hξ
   refine presheaf_etale_yoneda_map ?_
   have : IsIso ((BigFppfOver.toScheme B S hS).map (sectionsHom U₁ (π.app (op U₁) ξ))) :=
-    (Scheme.isoSpec ((BigFppfOver.toScheme B S hS).obj U₁)).isIso_inv
+    (AlgebraicGeometry.Scheme.isoSpec ((BigFppfOver.toScheme B S hS).obj U₁)).isIso_inv
   infer_instance
 
 /-- **The lifting step for a sheaf over an affine base, from an affine chart and an affine étale
@@ -216,16 +218,16 @@ thickening `i : T ⟶ T'` of affines. Suppose given an affine `c` surjective and
 `g` and a point `ξ` of `X` over an affine `U₁`, étale as a map from `U₁` and smooth over `T'`,
 through which `x` factors over `c`. Then `x` extends to a point of `X` over `T'`. -/
 theorem exists_lift_of_chart_cover (hX : Presheaf.IsSheaf (BigFppfOver.topology B S hS) X)
-    {T c U₁ : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj c)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U₁)] (i : T ⟶ T')
+    {T c U₁ : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₁)] (i : T ⟶ T')
     (hi : Space.IsSquareZeroClosedImmersion B S hS i) (x : X.obj (op T))
     (hx : π.app (op T) x = i) (g : c ⟶ T)
-    (hgs : Surjective ((BigFppfOver.toScheme B S hS).map g))
-    (hge : Etale ((BigFppfOver.toScheme B S hS).map g)) (ξ : X.obj (op U₁))
-    (hξ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hgs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map g))
+    (hge : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map g)) (ξ : X.obj (op U₁))
+    (hξ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yonedaEquiv.symm ξ))
-    (hsm : Smooth ((BigFppfOver.toScheme B S hS).map (π.app (op U₁) ξ)))
+    (hsm : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (π.app (op U₁) ξ)))
     (m : c ⟶ U₁) (hm : X.map m.op ξ = X.map g.op x) :
     ∃ z : X.obj (op T'), X.map i.op z = x ∧ π.app (op T') z = 𝟙 T' := by
   classical
@@ -241,13 +243,13 @@ theorem exists_lift_of_chart_cover (hX : Presheaf.IsSheaf (BigFppfOver.topology 
   set j₁ : U₁ ⟶ T' := π.app (op U₁) ξ
   set P := sectionsAlg U₁ j₁
   have hPsm : RingHom.Smooth ((BigFppfOver.toScheme B S hS).map j₁).appTop.hom :=
-    HasRingHomProperty.appTop (P := @Smooth) _ hsm
+    AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.Smooth) _ hsm
   have : Algebra.Smooth A' P.obj := hPsm
   let p := sectionsPoint π ξ
   let φ := redToBase i hsurjI hA
   have hφ : φ ≫ i = specOverToBase (red I (baseAlg hA)) := redToBase_comp i hsurjI hA
   have hmono : Mono i := by
-    have : IsClosedImmersion ((BigFppfOver.toScheme B S hS).map i) := hi.1
+    have : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map i) := hi.1
     exact (BigFppfOver.toScheme B S hS).mono_of_mono_map inferInstance
   let x' : (relPoints T' π).obj (red I (baseAlg hA)) := ⟨X.map φ.op x, by
     rw [app_map_eq, hx, hφ]⟩
@@ -298,7 +300,7 @@ algebraic space over `S` with a smooth morphism `π` to the affine object `T'`, 
 `i` extends to a section of `π` over `T'`. -/
 theorem exists_lift_of_isSmooth (hX : IsAlgebraicSpace B S hS X)
     (hπ : Space.IsSmooth B S hS π) {T : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (i : T ⟶ T')
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (i : T ⟶ T')
     (hi : Space.IsSquareZeroClosedImmersion B S hS i) (x : X.obj (op T))
     (hx : π.app (op T) x = i) :
     ∃ z : X.obj (op T'), X.map i.op z = x ∧ π.app (op T') z = 𝟙 T' := by
@@ -307,23 +309,23 @@ theorem exists_lift_of_isSmooth (hX : IsAlgebraicSpace B S hS X)
   set hrep := haS.rep
   set q : hrep.pullback g ⟶ T := hrep.snd g
   set k : hrep.pullback g ⟶ U := hrep.fst' g
-  have hqs : Surjective ((BigFppfOver.toScheme B S hS).map q) := haS.property_snd g
-  have hqe : Etale ((BigFppfOver.toScheme B S hS).map q) :=
+  have hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) := haS.property_snd g
+  have hqe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) :=
     haE.2 g (hrep.fst g) q (hrep.isPullback g)
   obtain ⟨c', U₁, r, s, m, hc', hU₁, hrs, hre, hse, hms⟩ :=
     BigFppfOver.exists_affine_surjective_etale_refinement_factor inferInstance q hqs hqe k
   set ξ : X.obj (op U₁) := a.app (op U₁) s
-  have hξ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hξ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yonedaEquiv.symm ξ) := by
     rw [yonedaEquiv_symm_app_eq]
     exact MorphismProperty.comp_mem _ _ _ (presheaf_etale_yoneda_map hse) haE
-  have hid : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hid : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (𝟙 (yoneda.obj T')) := by
     rw [← yoneda.map_id]
     refine presheaf_etale_yoneda_map ?_
     rw [CategoryTheory.Functor.map_id]
     infer_instance
-  have hsm : Smooth ((BigFppfOver.toScheme B S hS).map (π.app (op U₁) ξ)) := by
+  have hsm : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (π.app (op U₁) ξ)) := by
     refine hπ U₁ T' (yonedaEquiv.symm ξ) (𝟙 _) (π.app (op U₁) ξ) hξ hid ?_
     apply yonedaEquiv.injective
     rw [Category.comp_id, yonedaEquiv_yoneda_map, yonedaEquiv_comp, Equiv.apply_symm_apply]
@@ -343,3 +345,4 @@ theorem exists_lift_of_isSmooth (hX : IsAlgebraicSpace B S hS X)
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

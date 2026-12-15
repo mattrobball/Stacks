@@ -82,16 +82,18 @@ is a comparison of two readings of [Stacks Project, Tag 03G8] internal to this d
   input of.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X W : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
 
 /-- **The map of global regular functions of an affine étale chart of `W` attached to a
@@ -121,7 +123,7 @@ noncomputable def thickeningLiftChartHom (hZ : IsThickening B S hS X Z.val) (c :
     (a : structureRingSheaf B S hS W ⟶ thickeningLiftRingSheaf B S hS Z c)
     (V : SmallEtale B S hS W.obj)
     (j : StructuredArrow (op (chartBaseChange B S hS c V)) (comparisonFunctor B S hS X).op)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))] :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))] :
     (BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj j.right.unop) ⟶
       (BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V) :=
   Stacks.Thickenings.homOfAppTop (thickeningLiftChartHomAppTop B S hS Z hZ c a V j)
@@ -132,7 +134,7 @@ theorem thickeningLiftChartHom_appTop (hZ : IsThickening B S hS X Z.val) (c : X 
     (a : structureRingSheaf B S hS W ⟶ thickeningLiftRingSheaf B S hS Z c)
     (V : SmallEtale B S hS W.obj)
     (j : StructuredArrow (op (chartBaseChange B S hS c V)) (comparisonFunctor B S hS X).op)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))] :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))] :
     (thickeningLiftChartHom B S hS Z hZ c a V j).appTop =
       thickeningLiftChartHomAppTop B S hS Z hZ c a V j :=
   Stacks.Thickenings.homOfAppTop_appTop _
@@ -144,7 +146,7 @@ regular functions. -/
 theorem thickeningLiftChartHom_structureSharpThroughThickening
     (hZ : IsThickening B S hS X Z.val) (c : X ⟶ W) (V : SmallEtale B S hS W.obj)
     (j : StructuredArrow (op (chartBaseChange B S hS c V)) (comparisonFunctor B S hS X).op)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))] :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))] :
     thickeningLiftChartHom B S hS Z hZ c
           (structureSharpThroughThickening B S hS Z c) V j =
       (BigFppfOver.toScheme B S hS).map (chartBaseChangeMap B S hS c V j) :=
@@ -171,7 +173,7 @@ theorem thickeningLiftChartAppTop_eq_of_thickeningLiftChartHom_eq
     (a : structureRingSheaf B S hS W ⟶ thickeningLiftRingSheaf B S hS Z c)
     (V : SmallEtale B S hS W.obj)
     (j : StructuredArrow (op (chartBaseChange B S hS c V)) (comparisonFunctor B S hS X).op)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))]
     (h : thickeningLiftChartHom B S hS Z hZ c a V j =
       (BigFppfOver.toScheme B S hS).map (chartBaseChangeMap B S hS c V j)) :
     thickeningLiftChartAppTop B S hS Z hZ c a V j = chartPullbackRingHom B S hS c V j :=
@@ -193,3 +195,4 @@ theorem thickeningLiftChartAppTop_eq_of_thickeningLiftChartHom_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

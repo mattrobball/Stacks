@@ -91,6 +91,7 @@ resolutions do not depend on the lift.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
@@ -485,3 +486,5 @@ theorem torMap_isLift_properties {M₁ M₂ : ModuleCat R} (F : FreeResolution M
     fun _ hα i => torMap_eq_id_of_isLift F N hα i⟩
 
 end FreeResolution
+end
+end Stacks

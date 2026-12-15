@@ -48,36 +48,38 @@ one, which is the stronger reading and avoids appealing to the uniqueness of The
 * [Stacks Project, Tag 0B8X](https://stacks.math.columbia.edu/tag/0B8X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace NonsingularProjectiveModel
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} {sX : X ⟶ Spec (.of k)} [IsCurve k sX]
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} {sX : X ⟶ AlgebraicGeometry.Spec (.of k)} [IsCurve k sX]
 
 /-- The structure morphism of a nonsingular projective model is locally of finite presentation:
 it is locally of finite type because the model is a curve, and the base is Noetherian. -/
 public theorem locallyOfFinitePresentation_structureMap
     (M : NonsingularProjectiveModel k X sX) :
-    LocallyOfFinitePresentation M.structureMap := by
+    AlgebraicGeometry.LocallyOfFinitePresentation M.structureMap := by
   let _ : IsCurve k M.structureMap := M.isCurve
-  exact LocallyOfFinitePresentation.iff_locallyOfFiniteType.2 inferInstance
+  exact AlgebraicGeometry.LocallyOfFinitePresentation.iff_locallyOfFiniteType.2 inferInstance
 
 /-- Over a perfect field the structure morphism of a nonsingular projective model is smooth: the
 model is regular, so its local rings are regular, which over a perfect field is smoothness at
 every point, and the smooth locus is then the whole model. -/
 public theorem smooth_structureMap [PerfectField k]
     (M : NonsingularProjectiveModel k X sX) :
-    Smooth M.structureMap := by
+    AlgebraicGeometry.Smooth M.structureMap := by
   let _ : IsCurve k M.structureMap := M.isCurve
-  let _ : LocallyOfFinitePresentation M.structureMap :=
+  let _ : AlgebraicGeometry.LocallyOfFinitePresentation M.structureMap :=
     M.locallyOfFinitePresentation_structureMap
-  rw [← Scheme.Hom.smoothLocus_eq_top_iff, ← top_le_iff]
+  rw [← AlgebraicGeometry.Scheme.Hom.smoothLocus_eq_top_iff, ← top_le_iff]
   intro x _
   have hreg : IsRegularLocalRing (M.Y.presheaf.stalk x) :=
     (((isRegular_tfae M.Y).out 1 2 rfl rfl).mp M.isRegular).2 x
@@ -90,7 +92,7 @@ curve. -/
 @[stacks 0BY3]
 public theorem isSmoothProjectiveCurve [PerfectField k]
     (M : NonsingularProjectiveModel k X sX) :
-    Smooth M.structureMap ∧ IsProjectiveVariety k M.structureMap ∧
+    AlgebraicGeometry.Smooth M.structureMap ∧ IsProjectiveVariety k M.structureMap ∧
       IsCurve k M.structureMap :=
   ⟨M.smooth_structureMap, M.isProjectiveVariety, M.isCurve⟩
 
@@ -99,3 +101,4 @@ end NonsingularProjectiveModel
 end AlgebraicGeometry
 
 end
+end Stacks

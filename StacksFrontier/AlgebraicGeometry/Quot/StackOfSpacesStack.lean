@@ -47,11 +47,13 @@ same.
 * [Stacks Project, Tag 0D1G](https://stacks.math.columbia.edu/tag/0D1G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
@@ -77,10 +79,11 @@ theorem stronglyCartesianOver_restrict (p : 𝒳 ⥤ 𝒮) (P : ObjectProperty �
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The category fibred in groupoids attached to the stack of finite-type algebraic spaces is the
 category of finite-type algebraic spaces with cartesian squares as morphisms. -/
@@ -89,7 +92,7 @@ theorem stronglyCartesianOver_finiteTypeSpacesProjection :
       (stronglyCartesianOver (spacesProjection B S hS)).inverseImage
         (isFiniteTypeSpace B S hS).ι :=
   have := spacesProjection_isFibered B S hS
-  Functor.stronglyCartesianOver_restrict _ _ (closedUnderStronglyCartesian_isFiniteTypeSpace B S hS)
+  CategoryTheory.Functor.stronglyCartesianOver_restrict _ _ (closedUnderStronglyCartesian_isFiniteTypeSpace B S hS)
 
 add_to_stacks 0D1G "Spaces'_ft is a stack in groupoids (Stacks 02ZI)"
   AlgebraicGeometry.cartesianFiniteTypeProjection_isStackInGroupoids
@@ -98,18 +101,18 @@ add_to_stacks 0D1G "Spaces'_ft is a stack in groupoids (Stacks 02ZI)"
 sense of Stacks 026F, so the two assertions of Stacks 02ZJ (3) hold. -/
 private theorem isFiberedInGroupoids_and_isStack_of_isStackInGroupoids.{a, b, c, d}
     {𝒞 : Type a} [Category.{b} 𝒞] [HasPullbacks 𝒞] {𝒳 : Type c} [Category.{d} 𝒳] (p : 𝒳 ⥤ 𝒞)
-    (J : GrothendieckTopology 𝒞) (h : p.IsFiberedInGroupoids)
-    (hs : p.IsStackInGroupoids.{max a b} J) :
-    p.IsFiberedInGroupoids ∧ p.IsStack J := by
+    (J : GrothendieckTopology 𝒞) (h : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    (hs : (CategoryTheory.Functor.IsStackInGroupoids.{max a b} p J)) :
+    (CategoryTheory.Functor.IsFiberedInGroupoids p) ∧ (CategoryTheory.Functor.IsStack p J) := by
   have : p.IsFibered := h.isFibered
-  exact ⟨h, Functor.isStack_of_isStackInGroupoids hs⟩
+  exact ⟨h, CategoryTheory.Functor.isStack_of_isStackInGroupoids hs⟩
 
 /-- **Stacks 0D1G**, the finite-type families, in the form of Stacks 02ZJ (3): `Spaces'_ft` is
 fibred in groupoids and is a stack over the big fppf site of `S` (Stacks 026F). -/
 @[stacks 0D1G "Spaces'_ft is fibred in groupoids and a stack (Stacks 02ZJ (3))"]
 theorem cartesianFiniteTypeProjection_isStack :
-    (cartesianFiniteTypeProjection B S hS).IsFiberedInGroupoids ∧
-      (cartesianFiniteTypeProjection B S hS).IsStack (BigFppfOver.topology B S hS) := by
+    (CategoryTheory.Functor.IsFiberedInGroupoids (cartesianFiniteTypeProjection B S hS)) ∧
+      (CategoryTheory.Functor.IsStack (cartesianFiniteTypeProjection B S hS) (BigFppfOver.topology B S hS)) := by
   exact isFiberedInGroupoids_and_isStack_of_isStackInGroupoids _ _
     (cartesianFiniteTypeProjection_isFiberedInGroupoids B S hS)
     (cartesianFiniteTypeProjection_isStackInGroupoids B S hS)
@@ -158,25 +161,25 @@ theorem prop_of_pullbackFiber (Pr : MorphismProperty (AlgebraicSpaces B S hS))
     (Uᵢ : ι → BigFppfOver B S hS) (fᵢ : ∀ i, Uᵢ i ⟶ U)
     (hcov : Sieve.generate (Presieve.ofArrows Uᵢ fᵢ) ∈ BigFppfOver.topology B S hS U)
     (x : (finiteTypeSpacesProjection B S hS).Fiber U)
-    (hx : ∀ i, Pr (ObjectProperty.homMk (fibreStructure (Functor.pullbackFiber _ x (fᵢ i))) :
+    (hx : ∀ i, Pr (ObjectProperty.homMk (fibreStructure (CategoryTheory.Functor.pullbackFiber _ x (fᵢ i))) :
       _ ⟶ schemeSpace (Uᵢ i))) :
     Pr (ObjectProperty.homMk (fibreStructure x) :
       x.val.obj.left ⟶ schemeSpace U) := by
   classical
   let R := Sieve.generate (Presieve.ofArrows Uᵢ fᵢ)
-  let K := {g : Functor.SieveDescentDatum.ArrowIndex R //
-    Flat ((BigFppfOver.toScheme B S hS).map (Functor.SieveDescentDatum.arrowHom R g)) ∧
-    LocallyOfFinitePresentation
-      ((BigFppfOver.toScheme B S hS).map (Functor.SieveDescentDatum.arrowHom R g))}
+  let K := {g : CategoryTheory.Functor.SieveDescentDatum.ArrowIndex R //
+    AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (CategoryTheory.Functor.SieveDescentDatum.arrowHom R g)) ∧
+    AlgebraicGeometry.LocallyOfFinitePresentation
+      ((BigFppfOver.toScheme B S hS).map (CategoryTheory.Functor.SieveDescentDatum.arrowHom R g))}
   have hsurj : ∀ y : (BigFppfOver.toScheme B S hS).obj U, ∃ (k : K)
-      (z : (BigFppfOver.toScheme B S hS).obj (Functor.SieveDescentDatum.arrowSrc R k.val)),
-        (BigFppfOver.toScheme B S hS).map (Functor.SieveDescentDatum.arrowHom R k.val) z = y := by
+      (z : (BigFppfOver.toScheme B S hS).obj (CategoryTheory.Functor.SieveDescentDatum.arrowSrc R k.val)),
+        (BigFppfOver.toScheme B S hS).map (CategoryTheory.Functor.SieveDescentDatum.arrowHom R k.val) z = y := by
     intro y
     obtain ⟨c, q, hq, hfl, hlfp, z, hz⟩ := BigFppfOver.exists_mem_of_mem_topology B S hS hcov y
     exact ⟨⟨R.arrows.categoryMk q hq, hfl, hlfp⟩, z, hz⟩
   have hcovK := Space.ofArrows_yoneda_mem_fppfPrecoverage.{u, u + 1} B S hS
-    (fun k : K ↦ Functor.SieveDescentDatum.arrowSrc R k.val)
-    (fun k ↦ Functor.SieveDescentDatum.arrowHom R k.val) (fun k ↦ k.property.1) (fun k ↦
+    (fun k : K ↦ CategoryTheory.Functor.SieveDescentDatum.arrowSrc R k.val)
+    (fun k ↦ CategoryTheory.Functor.SieveDescentDatum.arrowHom R k.val) (fun k ↦ k.property.1) (fun k ↦
         k.property.2) hsurj
   refine (MorphismProperty.IsLocalAtTarget.iff_of_forall_pullbackSnd (P := Pr)
     (K := Space.Topology.fppf.precoverage.{u, u + 1} B S hS) hcovK).2 ?_
@@ -184,8 +187,8 @@ theorem prop_of_pullbackFiber (Pr : MorphismProperty (AlgebraicSpaces B S hS))
   obtain ⟨k⟩ := hq
   obtain ⟨Y, h, f', hf', hcomp⟩ := k.val.property
   obtain ⟨i⟩ := hf'
-  let E₁ := Functor.pullbackFiber _ x (fᵢ i)
-  let E₂ := Functor.pullbackFiber _ E₁ h
+  let E₁ := CategoryTheory.Functor.pullbackFiber _ x (fᵢ i)
+  let E₂ := CategoryTheory.Functor.pullbackFiber _ E₁ h
   have sq := (isPullback_pullbackMap E₁ h).paste_horiz (isPullback_pullbackMap x (fᵢ i))
   rw [← yoneda.map_comp, hcomp] at sq
   have hsqA : IsPullback
@@ -194,12 +197,12 @@ theorem prop_of_pullbackFiber (Pr : MorphismProperty (AlgebraicSpaces B S hS))
         (toPresheaf B S hS).map (Functor.IsPreFibered.pullbackMap x.property (fᵢ i))) :
         E₂.val.obj.left ⟶ x.val.obj.left)
       (ObjectProperty.homMk (fibreStructure E₂) :
-        _ ⟶ ⟨yoneda.obj (Functor.SieveDescentDatum.arrowSrc R k.val),
+        _ ⟶ ⟨yoneda.obj (CategoryTheory.Functor.SieveDescentDatum.arrowSrc R k.val),
           isAlgebraicSpace_yoneda B S hS _⟩)
       (ObjectProperty.homMk (fibreStructure x) :
         x.val.obj.left ⟶ ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
-      (ObjectProperty.homMk (yoneda.map (Functor.SieveDescentDatum.arrowHom R k.val)) :
-        (⟨yoneda.obj (Functor.SieveDescentDatum.arrowSrc R k.val),
+      (ObjectProperty.homMk (yoneda.map (CategoryTheory.Functor.SieveDescentDatum.arrowHom R k.val)) :
+        (⟨yoneda.obj (CategoryTheory.Functor.SieveDescentDatum.arrowSrc R k.val),
             isAlgebraicSpace_yoneda B S hS _⟩ : AlgebraicSpaces B S hS) ⟶ _) :=
     IsPullback.of_map_of_faithful (ObjectProperty.ι _) sq
   have hsq₂ : IsPullback
@@ -207,7 +210,7 @@ theorem prop_of_pullbackFiber (Pr : MorphismProperty (AlgebraicSpaces B S hS))
           ((toPresheaf B S hS).map (Functor.IsPreFibered.pullbackMap E₁.property h)) :
         E₂.val.obj.left ⟶ E₁.val.obj.left)
       (ObjectProperty.homMk (fibreStructure E₂) :
-        _ ⟶ ⟨yoneda.obj (Functor.SieveDescentDatum.arrowSrc R k.val),
+        _ ⟶ ⟨yoneda.obj (CategoryTheory.Functor.SieveDescentDatum.arrowSrc R k.val),
           isAlgebraicSpace_yoneda B S hS _⟩)
       (ObjectProperty.homMk (fibreStructure E₁) :
         _ ⟶ ⟨yoneda.obj (Uᵢ i), isAlgebraicSpace_yoneda B S hS _⟩)
@@ -231,13 +234,13 @@ abbrev isProperFlatFiniteTypeSpace : ObjectProperty (FiniteTypeSpaces B S hS) :=
 /-- Condition (1) of Stacks 04TU for the finitely presented, flat and proper families inside the
 finite-type ones: they are closed under strongly cartesian pullback. -/
 theorem closedUnderStronglyCartesian_isProperFlatFiniteTypeSpace :
-    Functor.ClosedUnderStronglyCartesian (finiteTypeSpacesProjection B S hS)
+    CategoryTheory.Functor.ClosedUnderStronglyCartesian (finiteTypeSpacesProjection B S hS)
       (isProperFlatFiniteTypeSpace B S hS) := by
   have := spacesProjection_isFibered B S hS
   intro V U y x f φ hφ hx
-  refine Functor.isoOverId_of_prop ?_
+  refine CategoryTheory.Functor.isoOverId_of_prop ?_
   have hc : (spacesProjection B S hS).IsCartesian f ((isFiniteTypeSpace B S hS).ι.map φ) :=
-    Functor.isCartesian_map_ι _ _ (closedUnderStronglyCartesian_isFiniteTypeSpace B S hS) f φ
+    CategoryTheory.Functor.isCartesian_map_ι _ _ (closedUnderStronglyCartesian_isFiniteTypeSpace B S hS) f φ
       inferInstance
   have hs : (spacesProjection B S hS).IsStronglyCartesian f
       ((isFiniteTypeSpace B S hS).ι.map φ) :=
@@ -258,10 +261,10 @@ theorem closedUnderStronglyCartesian_isProperFlatFiniteTypeSpace :
 finite-type ones: being of finite presentation, flat and proper is local on the base for the fppf
 topology (Stacks 041V, 041W and 0422). -/
 theorem locallyClosed_isProperFlatFiniteTypeSpace :
-    Functor.LocallyClosed (finiteTypeSpacesProjection B S hS)
+    CategoryTheory.Functor.LocallyClosed (finiteTypeSpacesProjection B S hS)
       (isProperFlatFiniteTypeSpace B S hS) (BigFppfOver.topology B S hS) := by
   intro U ι Uᵢ fᵢ hcov x hx
-  refine Functor.isoOverId_of_prop ?_
+  refine CategoryTheory.Functor.isoOverId_of_prop ?_
   have key : ∀ (Pr : MorphismProperty (AlgebraicSpaces B S hS))
       [Pr.IsLocalAtTarget (Space.Topology.fppf.precoverage.{u, u + 1} B S hS)]
       [Pr.IsStableUnderBaseChange],
@@ -299,15 +302,15 @@ theorem locallyClosed_isProperFlatFiniteTypeSpace :
 /-- The finitely presented, flat and proper families inside the finite-type ones form a stack
 (Stacks 04TU). -/
 theorem isProperFlatFiniteTypeSpace_isStack :
-    ((isProperFlatFiniteTypeSpace B S hS).ι ⋙ finiteTypeSpacesProjection B S hS).IsStack
-      (BigFppfOver.topology B S hS) :=
-  Functor.IsStack.fullSubcategory _ _ (finiteTypeSpacesProjection_isStack_of_bootstrap B S hS) _
+    (CategoryTheory.Functor.IsStack ((isProperFlatFiniteTypeSpace B S hS).ι ⋙ finiteTypeSpacesProjection B S hS)
+      (BigFppfOver.topology B S hS)) :=
+  CategoryTheory.Functor.IsStack.fullSubcategory _ _ (finiteTypeSpacesProjection_isStack_of_bootstrap B S hS) _
     (closedUnderStronglyCartesian_isProperFlatFiniteTypeSpace B S hS)
     (locallyClosed_isProperFlatFiniteTypeSpace B S hS)
 
 /-- The finitely presented, flat and proper families read inside the finite-type families and
 read among all families of algebraic spaces are the same category over the big fppf site. -/
-def properFlatSpacesEquivalence : BasedCategory.Equivalence
+def properFlatSpacesEquivalence : CategoryTheory.BasedCategory.Equivalence
     (BasedCategory.ofFunctor
       ((isProperFlatFiniteTypeSpace B S hS).ι ⋙ finiteTypeSpacesProjection B S hS))
     (BasedCategory.ofFunctor ((isProperFlatSpace B S hS).ι ⋙ spacesProjection B S hS)) where
@@ -325,8 +328,8 @@ def properFlatSpacesEquivalence : BasedCategory.Equivalence
 /-- The finitely presented, flat and proper families of algebraic spaces over varying schemes form
 a stack over the big fppf site of `S`. -/
 theorem properFlatSpacesProjection_isStack :
-    ((isProperFlatSpace B S hS).ι ⋙ spacesProjection B S hS).IsStack
-      (BigFppfOver.topology B S hS) :=
+    (CategoryTheory.Functor.IsStack ((isProperFlatSpace B S hS).ι ⋙ spacesProjection B S hS)
+      (BigFppfOver.topology B S hS)) :=
   (properFlatSpacesEquivalence B S hS).isStack _ (isProperFlatFiniteTypeSpace_isStack B S hS)
 
 add_to_stacks 0D1G "Spaces'_{fp, flat, proper} is a stack in groupoids (Stacks 02ZI)"
@@ -337,8 +340,8 @@ add_to_stacks 0D1G "Spaces'_{fp, flat, proper} is a stack in groupoids (Stacks 0
 `S` (Stacks 026F). -/
 @[stacks 0D1G "Spaces'_{fp, flat, proper} is fibred in groupoids and a stack (Stacks 02ZJ (3))"]
 theorem cartesianProperFlatProjection_isStack :
-    (cartesianProperFlatProjection B S hS).IsFiberedInGroupoids ∧
-      (cartesianProperFlatProjection B S hS).IsStack (BigFppfOver.topology B S hS) := by
+    (CategoryTheory.Functor.IsFiberedInGroupoids (cartesianProperFlatProjection B S hS)) ∧
+      (CategoryTheory.Functor.IsStack (cartesianProperFlatProjection B S hS) (BigFppfOver.topology B S hS)) := by
   exact isFiberedInGroupoids_and_isStack_of_isStackInGroupoids _ _
     (cartesianProperFlatProjection_isFiberedInGroupoids B S hS)
     (cartesianProperFlatProjection_isStackInGroupoids B S hS)
@@ -347,13 +350,14 @@ theorem cartesianProperFlatProjection_isStack :
 `S`, and so is `Spaces'_{fp, flat, proper}` (Stacks 02ZI). -/
 @[stacks 0D1G]
 theorem stackOfSpaces_isStackInGroupoids.{w} :
-    (cartesianFiniteTypeProjection B S hS).IsStackInGroupoids.{w}
-        (BigFppfOver.topology B S hS) ∧
-      (cartesianProperFlatProjection B S hS).IsStackInGroupoids.{w}
-        (BigFppfOver.topology B S hS) :=
+    (CategoryTheory.Functor.IsStackInGroupoids.{w} (cartesianFiniteTypeProjection B S hS)
+        (BigFppfOver.topology B S hS)) ∧
+      (CategoryTheory.Functor.IsStackInGroupoids.{w} (cartesianProperFlatProjection B S hS)
+        (BigFppfOver.topology B S hS)) :=
   ⟨cartesianFiniteTypeProjection_isStackInGroupoids B S hS,
     cartesianProperFlatProjection_isStackInGroupoids B S hS⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

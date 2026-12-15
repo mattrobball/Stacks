@@ -41,9 +41,10 @@ The contracting homotopy is `h_α = Q_{α⁻¹(0)}` at the simplex `α : [n] →
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace Crystalline
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial _root_.AlgebraicTopology
 
 universe v u
 
@@ -130,3 +131,4 @@ theorem isZero_homology [CategoryWithHomology C] (j : ℕ) :
 end SupportProjections
 
 end Crystalline
+end Stacks

@@ -81,15 +81,17 @@ spaces in the sense of Stacks 0DBV, whose topology is shown to be the same.
 * [Stacks Project, Tag 09W9](https://stacks.math.columbia.edu/tag/09W9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S) (X : T.Spaces)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S) (X : T.Spaces)
 
 open Space
 
@@ -105,7 +107,7 @@ theorem isIso_spacesEtaleComparison_unit_fppfTopology :
     (isIso_fppfToSmallEtale_units_and_isZero_rightDerived T T.bigEtaleSpaceSite rfl X).1.2
   let e : Sheaf ((fppfTopology T.schemeSite S T.scheme_mem).over X) (Type (u + 1)) ≌
       Sheaf (BigFppfSpaceOver.topology T X) (Type (u + 1)) :=
-    sheafEquivOfTopologyEq (congrArg (·.over X) T.topology_eq_spaceFppfTopology.symm)
+    CategoryTheory.sheafEquivOfTopologyEq (congrArg (·.over X) T.topology_eq_spaceFppfTopology.symm)
       (Type (u + 1))
   let iso : e.functor ⋙ a.pushforward ≅
       (spacesEtaleComparisonMorphism (fppfTopology T.schemeSite S T.scheme_mem) X).pushforward :=
@@ -123,10 +125,11 @@ theorem isIso_spacesEtaleComparison_unit_fppfTopology :
 end AlgebraicGeometry.BigFppfSpaceSite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Topos.AbelianPushforward
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The abelian direct image of `h_X : Sh((Spaces/X)_fppf) → Sh(X_étale)` is restriction along
 `W ↦ W/X`. -/
@@ -143,7 +146,7 @@ theorem isIso_fppfComparison_abelianUnit_app (X : AlgebraicSpaces B S hS)
     (F : Sheaf (SpacesEtale.topology B S hS X) AddCommGrpCat.{u + 1}) :
     IsIso ((abelianInverseImageAdjPushforward ((fppfTopology B S hS).over X)
       (spacesEtaleComparisonMorphism (fppfTopology B S hS) X)).unit.app F) :=
-  (Adjunction.isIso_unit_app_iff_of_iso _ (fppfSpacesEtaleAbelianAdjunction X)
+  (CategoryTheory.Adjunction.isIso_unit_app_iff_of_iso _ (fppfSpacesEtaleAbelianAdjunction X)
     (fppfComparisonAbelianPushforwardIso X) F).2
       (fppfSpacesEtaleAcyclic_of_algebraicSpace X F).1
 
@@ -162,11 +165,11 @@ theorem isZero_rightDerived_fppfComparison (X : AlgebraicSpaces B S hS)
   let i : (CategoryTheory.Sites.abelianInverseImage
         (spacesEtaleComparisonMorphism (fppfTopology B S hS) X)).obj F ≅
       (fppfSpacesEtaleAbelianInverseImage X).obj F :=
-    (Adjunction.leftAdjointIsoOfIso (abelianInverseImageAdjPushforward _
+    (CategoryTheory.Adjunction.leftAdjointIsoOfIso (abelianInverseImageAdjPushforward _
       (spacesEtaleComparisonMorphism (fppfTopology B S hS) X))
         (fppfSpacesEtaleAbelianAdjunction X) e).app F
   exact ((fppfSpacesEtaleAcyclic_of_algebraicSpace X F).2 q hq).of_iso
-    ((Functor.rightDerivedIsoOfNatIso e q).app _ ≪≫
+    ((CategoryTheory.Functor.rightDerivedIsoOfNatIso e q).app _ ≪≫
       ((fppfSpacesEtaleAbelianDirectImage X).rightDerived q).mapIso i)
 
 /-- **Stacks 0DGF (1) for `h_X`, on sheaves of sets**: the inverse image along
@@ -263,18 +266,18 @@ instance isIso_phComparisonMorphism_fppf_adj_unit :
 /-- **The square of Stacks 0DH5 on abelian direct images**:
 `h_{-1,*} ∘ a_{fppf,*} ≅ a_* ∘ h_*`. -/
 def fppfComparisonSquareAbelianPushforwardIso :
-    abelianPushforward (SimplicialOver.totalTopology (fppfTopology B S hS) A.left)
-        (SimplicialOver.augmentationMorphismOfTopoi (fppfTopology B S hS) A.left A.hom) ⋙
+    abelianPushforward (CategoryTheory.SimplicialOver.totalTopology (fppfTopology B S hS) A.left)
+        (CategoryTheory.SimplicialOver.augmentationMorphismOfTopoi (fppfTopology B S hS) A.left A.hom) ⋙
       abelianPushforward ((fppfTopology B S hS).over A.right)
         (spacesEtaleComparisonMorphism (fppfTopology B S hS) A.right) ≅
-    abelianPushforward (SimplicialOver.totalTopology (fppfTopology B S hS) A.left)
+    abelianPushforward (CategoryTheory.SimplicialOver.totalTopology (fppfTopology B S hS) A.left)
         (phComparisonMorphism A (fppfTopology B S hS)) ⋙
       abelianPushforward (etaleSimplicialSite A).totalTopology (etaleAugmentationMorphism A) :=
   conjugateIsoEquiv
     ((abelianInverseImageAdjPushforward _
         (spacesEtaleComparisonMorphism (fppfTopology B S hS) A.right)).comp
       (abelianInverseImageAdjPushforward _
-        (SimplicialOver.augmentationMorphismOfTopoi (fppfTopology B S hS) A.left A.hom)))
+        (CategoryTheory.SimplicialOver.augmentationMorphismOfTopoi (fppfTopology B S hS) A.left A.hom)))
     ((abelianInverseImageAdjPushforward _ (etaleAugmentationMorphism A)).comp
       (abelianInverseImageAdjPushforward _ (phComparisonMorphism A (fppfTopology B S hS))))
     (StacksTag03LR.abelianInverseImageSquareIso _ _ _ _
@@ -283,15 +286,15 @@ def fppfComparisonSquareAbelianPushforwardIso :
 /-- The abelian direct image of `h` is restriction along the comparison functor. -/
 def fppfPhComparisonAbelianPushforwardIso :
     haveI := phComparisonFunctor_isContinuous (A := A) (fppfTopology B S hS)
-    abelianPushforward (SimplicialOver.totalTopology (fppfTopology B S hS) A.left)
+    abelianPushforward (CategoryTheory.SimplicialOver.totalTopology (fppfTopology B S hS) A.left)
         (phComparisonMorphism A (fppfTopology B S hS)) ≅
       (phComparisonFunctor A).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
         (etaleSimplicialSite A).totalTopology
-        (SimplicialOver.totalTopology (fppfTopology B S hS) A.left) :=
+        (CategoryTheory.SimplicialOver.totalTopology (fppfTopology B S hS) A.left) :=
   haveI := phComparisonFunctor_isContinuous (A := A) (fppfTopology B S hS)
   haveI : ((phComparisonFunctor A).sheafPushforwardContinuous (Type (u + 1))
       (etaleSimplicialSite A).totalTopology
-        (SimplicialOver.totalTopology (fppfTopology B S hS) A.left)).IsRightAdjoint :=
+        (CategoryTheory.SimplicialOver.totalTopology (fppfTopology B S hS) A.left)).IsRightAdjoint :=
     ⟨_, ⟨(phComparisonMorphism A (fppfTopology B S hS)).adj⟩⟩
   abelianPushforwardIsoSheafPushforwardContinuous (phComparisonFunctor A) _ _
     (phComparisonMorphism A (fppfTopology B S hS)) (Iso.refl _)
@@ -323,24 +326,24 @@ theorem isZero_rightDerived_fppfComparisonDegreeAb (b : SimplexCategoryᵒᵖ)
   have : Rreal.PreservesHomology := Functor.preservesHomologyOfExact _
   have : (fppfComparisonDegreeAb A b).Additive := Functor.additive_of_preserves_binary_products _
   have e : (fppfComparisonDegreeAb A b).rightDerived q ≅ Rincl.rightDerived q ⋙ Rreal :=
-    Functor.rightDerivedCompIso Rincl Rreal q
+    CategoryTheory.Functor.rightDerivedCompIso Rincl Rreal q
   refine (Rreal.map_isZero ?_).of_iso (e.app _)
   exact (isZero_rightDerived_fppfComparison (A.left.obj b) G q hq).of_iso
-    ((Functor.rightDerivedIsoOfNatIso (fppfComparisonAbelianPushforwardIso _) q).app _).symm
+    ((CategoryTheory.Functor.rightDerivedIsoOfNatIso (fppfComparisonAbelianPushforwardIso _) q).app _).symm
 
 /-- The inclusion of the simplicial degree `b` into the total category of `U_étale` is
 continuous (Stacks 09WG). -/
 instance etaleDegreeInclusion_isContinuous_precoverage (b : SimplexCategoryᵒᵖ) :
     (Pseudofunctor.CoGrothendieck.ι (etaleSimplicialSite A).totalPseudofunctor b).IsContinuous
       (precoverage (A := A) b.unop).toGrothendieck (etaleSimplicialSite A).totalTopology :=
-  SimplicialSiteSituation.componentFunctor_isContinuous (etaleSituation A) b.unop
+  CategoryTheory.SimplicialSiteSituation.componentFunctor_isContinuous (etaleSituation A) b.unop
 
 /-- The inclusion of the simplicial degree `b` into the total category of `U_étale` is
 cocontinuous (Stacks 09WG). -/
 instance etaleDegreeInclusion_isCocontinuous_precoverage (b : SimplexCategoryᵒᵖ) :
     (Pseudofunctor.CoGrothendieck.ι (etaleSimplicialSite A).totalPseudofunctor b).IsCocontinuous
       (precoverage (A := A) b.unop).toGrothendieck (etaleSimplicialSite A).totalTopology :=
-  SimplicialSiteSituation.componentFunctor_isCocontinuous (etaleSituation A) b.unop
+  CategoryTheory.SimplicialSiteSituation.componentFunctor_isCocontinuous (etaleSituation A) b.unop
 
 /-- Restriction of abelian sheaves on `U_étale` to the simplicial degree `b`, on the strict model
 of the degree-`b` component. -/
@@ -354,7 +357,7 @@ abbrev etaleDegreeRestrictionAb (b : SimplexCategoryᵒᵖ) :
 /-- Restriction to a simplicial degree of `U_étale` is left exact. -/
 instance etaleDegreeRestrictionAb_preservesFiniteLimits (b : SimplexCategoryᵒᵖ) :
     PreservesFiniteLimits (etaleDegreeRestrictionAb A b) :=
-  Functor.preservesFiniteLimits_sheafPushforwardContinuous _ _ _ AddCommGrpCat.{u + 1}
+  CategoryTheory.Functor.preservesFiniteLimits_sheafPushforwardContinuous _ _ _ AddCommGrpCat.{u + 1}
 
 /-- Restriction to a simplicial degree of `U_étale` is right exact, being a left adjoint. -/
 instance etaleDegreeRestrictionAb_preservesFiniteColimits (b : SimplexCategoryᵒᵖ) :
@@ -380,13 +383,13 @@ instance etaleDegreeRestrictionAb_preservesHomology (b : SimplexCategoryᵒᵖ) 
 `(Spaces/U)_{fppf, total}`, is continuous. -/
 instance fppfPhComparisonFib_isContinuous (b : SimplexCategoryᵒᵖ) :
     (phComparisonFib (A := A) b).IsContinuous (precoverage (A := A) b.unop).toGrothendieck
-      (SimplicialOver.totalTopology (fppfTopology B S hS) A.left) :=
+      (CategoryTheory.SimplicialOver.totalTopology (fppfTopology B S hS) A.left) :=
   @Functor.isContinuous_comp _ _ _ _ _ _ (realizeFunctor (A := A) b.unop ⋙
-    SpacesEtale.inclusion B S hS (A.left.obj b)) (Grothendieck.ι (SimplicialOver.slices A.left) b)
+    SpacesEtale.inclusion B S hS (A.left.obj b)) (Grothendieck.ι (CategoryTheory.SimplicialOver.slices A.left) b)
     (precoverage (A := A) b.unop).toGrothendieck ((fppfTopology B S hS).over (A.left.obj b))
-    (SimplicialOver.totalTopology (fppfTopology B S hS) A.left)
+    (CategoryTheory.SimplicialOver.totalTopology (fppfTopology B S hS) A.left)
     (phComparisonFib_realize_isContinuous (A := A) (fppfTopology B S hS) b)
-    (SimplicialOver.ι_isContinuous A.left (fppfTopology B S hS) b)
+    (CategoryTheory.SimplicialOver.ι_isContinuous A.left (fppfTopology B S hS) b)
 
 /-- Restricting `h_*` to the simplicial degree `b` is restricting to the degree `b` and then taking
 the direct image along the comparison of degree `b`. -/
@@ -394,19 +397,19 @@ def fppfPhComparisonRestrictionSquareIso (b : SimplexCategoryᵒᵖ) :
     haveI := phComparisonFunctor_isContinuous (A := A) (fppfTopology B S hS)
     (phComparisonFunctor A).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
         (etaleSimplicialSite A).totalTopology
-        (SimplicialOver.totalTopology (fppfTopology B S hS) A.left) ⋙
+        (CategoryTheory.SimplicialOver.totalTopology (fppfTopology B S hS) A.left) ⋙
       etaleDegreeRestrictionAb A b ≅
-    SimplicialOver.componentRestrictionAb A.left (fppfTopology B S hS) b ⋙
+    CategoryTheory.SimplicialOver.componentRestrictionAb A.left (fppfTopology B S hS) b ⋙
       fppfComparisonDegreeAb A b :=
   haveI := phComparisonFunctor_isContinuous (A := A) (fppfTopology B S hS)
   Functor.sheafPushforwardContinuousComp' (G := phComparisonFunctor A)
-      (Pseudofunctor.CoGrothendieck.ιCompFunctorFrom phComparisonFib (fun f => phComparisonHom f)
+      (CategoryTheory.Pseudofunctor.CoGrothendieck.ιCompFunctorFrom phComparisonFib (fun f => phComparisonHom f)
         phComparisonHom_id (fun f g => phComparisonHom_comp f g) b :
         Pseudofunctor.CoGrothendieck.ι (etaleSimplicialSite A).totalPseudofunctor b ⋙
           phComparisonFunctor A ≅ phComparisonFib b) AddCommGrpCat.{u + 1}
       (precoverage (A := A) b.unop).toGrothendieck
       (etaleSimplicialSite A).totalTopology
-      (SimplicialOver.totalTopology (fppfTopology B S hS) A.left) ≪≫
+      (CategoryTheory.SimplicialOver.totalTopology (fppfTopology B S hS) A.left) ≪≫
     Iso.refl _
 
 /-- In each simplicial degree, `R^q h_*` of `a_fppf⁻¹ h₋₁⁻¹ F` vanishes. -/
@@ -417,29 +420,29 @@ theorem isZero_etaleDegreeRestrictionAb_rightDerived_fppfPhComparison (b : Simpl
     IsZero ((etaleDegreeRestrictionAb A b).obj
       ((((phComparisonFunctor A).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
         (etaleSimplicialSite A).totalTopology
-          (SimplicialOver.totalTopology (fppfTopology B S hS) A.left)).rightDerived q).obj
+          (CategoryTheory.SimplicialOver.totalTopology (fppfTopology B S hS) A.left)).rightDerived q).obj
         ((CategoryTheory.Sites.abelianInverseImage
-          (SimplicialOver.augmentationMorphismOfTopoi (fppfTopology B S hS) A.left A.hom)).obj
+          (CategoryTheory.SimplicialOver.augmentationMorphismOfTopoi (fppfTopology B S hS) A.left A.hom)).obj
             ((CategoryTheory.Sites.abelianInverseImage
               (spacesEtaleComparisonMorphism (fppfTopology B S hS) A.right)).obj F)))) := by
   have := phComparisonFunctor_isContinuous (A := A) (fppfTopology B S hS)
-  let f : A.left.obj b ⟶ A.right := SimplicialOver.augmentationApp A.left A.hom b
+  let f : A.left.obj b ⟶ A.right := CategoryTheory.SimplicialOver.augmentationApp A.left A.hom b
   have : ((phComparisonFunctor A).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
       (etaleSimplicialSite A).totalTopology
-        (SimplicialOver.totalTopology (fppfTopology B S hS) A.left)).Additive :=
+        (CategoryTheory.SimplicialOver.totalTopology (fppfTopology B S hS) A.left)).Additive :=
     Functor.additive_of_preserves_binary_products _
   refine (isZero_rightDerived_fppfComparisonDegreeAb A b
     ((CategoryTheory.Sites.abelianInverseImage
       (spacesBaseChange_isMorphismOfSites B S hS f).morphismOfTopoi).obj F) q hq).of_iso ?_
-  exact ((Functor.rightDerivedIsoOfSquare
-      (SimplicialOver.componentRestrictionAb A.left (fppfTopology B S hS) b)
+  exact ((CategoryTheory.Functor.rightDerivedIsoOfSquare
+      (CategoryTheory.SimplicialOver.componentRestrictionAb A.left (fppfTopology B S hS) b)
       ((phComparisonFunctor A).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
         (etaleSimplicialSite A).totalTopology
-        (SimplicialOver.totalTopology (fppfTopology B S hS) A.left)) (fppfComparisonDegreeAb A b)
+        (CategoryTheory.SimplicialOver.totalTopology (fppfTopology B S hS) A.left)) (fppfComparisonDegreeAb A b)
       (etaleDegreeRestrictionAb A b)
       (fppfPhComparisonRestrictionSquareIso A b) q).app _) ≪≫
     ((fppfComparisonDegreeAb A b).rightDerived q).mapIso
-      ((SimplicialOver.augmentationAbelianInverseImageCompRestrictionIso A.left A.hom
+      ((CategoryTheory.SimplicialOver.augmentationAbelianInverseImageCompRestrictionIso A.left A.hom
           (fppfTopology B S hS) b).app _ ≪≫
         (fppfComparisonAbelianInverseImageSquareIso f).app F)
 
@@ -447,17 +450,17 @@ theorem isZero_etaleDegreeRestrictionAb_rightDerived_fppfPhComparison (b : Simpl
 theorem isZero_rightDerived_fppfPhComparison
     (F : Sheaf (SpacesEtale.topology B S hS A.right) AddCommGrpCat.{u + 1}) (q : ℕ)
     (hq : 0 < q) :
-    haveI : (abelianPushforward (SimplicialOver.totalTopology (fppfTopology B S hS) A.left)
+    haveI : (abelianPushforward (CategoryTheory.SimplicialOver.totalTopology (fppfTopology B S hS) A.left)
         (phComparisonMorphism A (fppfTopology B S hS))).Additive :=
       abelianPushforward_additive _ _
-    IsZero (((abelianPushforward (SimplicialOver.totalTopology (fppfTopology B S hS) A.left)
+    IsZero (((abelianPushforward (CategoryTheory.SimplicialOver.totalTopology (fppfTopology B S hS) A.left)
       (phComparisonMorphism A (fppfTopology B S hS))).rightDerived q).obj
         ((CategoryTheory.Sites.abelianInverseImage
-          (SimplicialOver.augmentationMorphismOfTopoi (fppfTopology B S hS) A.left A.hom)).obj
+          (CategoryTheory.SimplicialOver.augmentationMorphismOfTopoi (fppfTopology B S hS) A.left A.hom)).obj
             ((CategoryTheory.Sites.abelianInverseImage
               (spacesEtaleComparisonMorphism (fppfTopology B S hS) A.right)).obj F))) := by
   have := phComparisonFunctor_isContinuous (A := A) (fppfTopology B S hS)
-  refine IsZero.of_iso ?_ ((Functor.rightDerivedIsoOfNatIso
+  refine IsZero.of_iso ?_ ((CategoryTheory.Functor.rightDerivedIsoOfNatIso
     (fppfPhComparisonAbelianPushforwardIso A) q).app _)
   refine IsZero.of_full_of_faithful_of_isZero
     (sheafToPresheaf (etaleSimplicialSite A).totalTopology AddCommGrpCat.{u + 1}) _
@@ -471,7 +474,7 @@ end Total
 
 section Descent
 
-open SimplicialSiteSituation.Augmentation in
+open _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation in
 attribute [local instance] additive_totalInverseImageAb_etaleAugmentation
   preservesFiniteLimits_totalInverseImageAb_etaleAugmentation
   preservesFiniteColimits_totalInverseImageAb_etaleAugmentation
@@ -484,13 +487,13 @@ include hA
 private theorem isIso_units_fppfHypercovering_square
     (F : Sheaf (SpacesEtale.topology B S hS A.right) AddCommGrpCat.{u + 1}) :
     IsIso ((abelianInverseImageAdjPushforward _
-      (SimplicialOver.augmentationMorphismOfTopoi (fppfTopology B S hS) A.left A.hom)).unit.app
+      (CategoryTheory.SimplicialOver.augmentationMorphismOfTopoi (fppfTopology B S hS) A.left A.hom)).unit.app
         ((CategoryTheory.Sites.abelianInverseImage
           (spacesEtaleComparisonMorphism (fppfTopology B S hS) A.right)).obj F)) ∧
     IsIso ((abelianInverseImageAdjPushforward _
       (phComparisonMorphism A (fppfTopology B S hS))).unit.app
         ((CategoryTheory.Sites.abelianInverseImage (etaleAugmentationMorphism A)).obj F)) :=
-  ⟨SimplicialOver.isIso_augmentationAbelianUnit_app_of_eq (fppfPretopology B S hS)
+  ⟨CategoryTheory.SimplicialOver.isIso_augmentationAbelianUnit_app_of_eq (fppfPretopology B S hS)
     (fppfPretopology_toGrothendieck B S hS)
     (isHypercoveringAugmentation_of_isFppfHypercovering hA) _,
   isIso_abelianInverseImageAdjPushforward_unit_app _ _ _ (NatIso.isIso_app_of_isIso _ _)⟩
@@ -504,11 +507,11 @@ theorem IsFppfHypercovering.isIso_etaleAugmentation_abelianUnit_app
       (etaleAugmentationMorphism A)).unit.app F) := by
   have := isIso_fppfComparison_abelianUnit_app A.right F
   obtain ⟨_, _⟩ := isIso_units_fppfHypercovering_square hA F
-  exact Adjunction.isIso_unit_app_of_comp_iso
+  exact CategoryTheory.Adjunction.isIso_unit_app_of_comp_iso
     (abelianInverseImageAdjPushforward _ (etaleAugmentationMorphism A))
     (abelianInverseImageAdjPushforward _ (phComparisonMorphism A (fppfTopology B S hS)))
     (abelianInverseImageAdjPushforward _
-      (SimplicialOver.augmentationMorphismOfTopoi (fppfTopology B S hS) A.left A.hom))
+      (CategoryTheory.SimplicialOver.augmentationMorphismOfTopoi (fppfTopology B S hS) A.left A.hom))
     (abelianInverseImageAdjPushforward _
       (spacesEtaleComparisonMorphism (fppfTopology B S hS) A.right))
     (fppfComparisonSquareAbelianPushforwardIso A) F
@@ -525,22 +528,22 @@ theorem IsFppfHypercovering.isZero_rightDerived_etaleAugmentation
         ((CategoryTheory.Sites.abelianInverseImage (etaleAugmentationMorphism A)).obj F)) := by
   let adj_h := abelianInverseImageAdjPushforward _ (phComparisonMorphism A (fppfTopology B S hS))
   let adj_b := abelianInverseImageAdjPushforward _
-    (SimplicialOver.augmentationMorphismOfTopoi (fppfTopology B S hS) A.left A.hom)
-  have : (abelianPushforward (SimplicialOver.totalTopology (fppfTopology B S hS) A.left)
+    (CategoryTheory.SimplicialOver.augmentationMorphismOfTopoi (fppfTopology B S hS) A.left A.hom)
+  have : (abelianPushforward (CategoryTheory.SimplicialOver.totalTopology (fppfTopology B S hS) A.left)
       (phComparisonMorphism A (fppfTopology B S hS))).PreservesInjectiveObjects :=
     Functor.preservesInjectiveObjects_of_adjunction_of_preservesMonomorphisms adj_h
-  have : (abelianPushforward (SimplicialOver.totalTopology (fppfTopology B S hS) A.left)
-      (SimplicialOver.augmentationMorphismOfTopoi (fppfTopology B S hS) A.left
+  have : (abelianPushforward (CategoryTheory.SimplicialOver.totalTopology (fppfTopology B S hS) A.left)
+      (CategoryTheory.SimplicialOver.augmentationMorphismOfTopoi (fppfTopology B S hS) A.left
         A.hom)).PreservesInjectiveObjects :=
     Functor.preservesInjectiveObjects_of_adjunction_of_preservesMonomorphisms adj_b
   obtain ⟨_, _⟩ := isIso_units_fppfHypercovering_square hA F
-  exact Adjunction.isZero_rightDerived_of_comp_iso
+  exact CategoryTheory.Adjunction.isZero_rightDerived_of_comp_iso
     (abelianInverseImageAdjPushforward _ (etaleAugmentationMorphism A)) adj_h adj_b
     (abelianInverseImageAdjPushforward _
       (spacesEtaleComparisonMorphism (fppfTopology B S hS) A.right))
     (fppfComparisonSquareAbelianPushforwardIso A) F
     (isZero_rightDerived_fppfPhComparison A F)
-    (SimplicialOver.isZero_rightDerived_augmentationAbelianPushforward_of_eq
+    (CategoryTheory.SimplicialOver.isZero_rightDerived_augmentationAbelianPushforward_of_eq
       (fppfPretopology B S hS) (fppfPretopology_toGrothendieck B S hS)
       (isHypercoveringAugmentation_of_isFppfHypercovering hA) _)
     (isZero_rightDerived_fppfComparison A.right F) q hq
@@ -554,8 +557,8 @@ theorem IsFppfHypercovering.isIso_abelianTotalAdjunction_rightDerivedFunctorPlus
     [HasDerivedCategory (Sheaf (SpacesEtale.topology B S hS A.right) AddCommGrpCat.{u + 1})]
     [HasDerivedCategory (Sheaf (etaleSituation A).totalTopology AddCommGrpCat.{u + 1})]
     (K : DerivedCategory.Plus (Sheaf (SpacesEtale.topology B S hS A.right) AddCommGrpCat.{u + 1})) :
-    IsIso ((SimplicialSiteSituation.Augmentation.abelianTotalAdjunction (etaleSituation A) _ _
-      (etaleAugmentation A)).rightDerivedFunctorPlus.unit.app K) := by
+    IsIso ((CategoryTheory.Adjunction.rightDerivedFunctorPlus (CategoryTheory.SimplicialSiteSituation.Augmentation.abelianTotalAdjunction (etaleSituation A) _ _
+      (etaleAugmentation A))).unit.app K) := by
   let : HasDerivedCategory (Sheaf (etaleSimplicialSite A).totalTopology AddCommGrpCat.{u + 1}) :=
     ‹HasDerivedCategory (Sheaf (etaleSituation A).totalTopology AddCommGrpCat.{u + 1})›
   have : (CategoryTheory.Sites.abelianInverseImage (etaleAugmentationMorphism A)).Additive :=
@@ -567,8 +570,8 @@ theorem IsFppfHypercovering.isIso_abelianTotalAdjunction_rightDerivedFunctorPlus
     (fun F ↦ hA.isIso_etaleAugmentation_abelianUnit_app F)
     (fun F ↦ (CategoryTheory.rightAcyclic_iff_isZero_rightDerived _ _).2
       (hA.isZero_rightDerived_etaleAugmentation F)) K
-  exact (Adjunction.isIso_unit_app_iff_of_iso _ (Stacks.ComparingTopologies.derivedPlusAdjunction
-    (SimplicialSiteSituation.Augmentation.abelianTotalAdjunction (etaleSituation A) _ _
+  exact (CategoryTheory.Adjunction.isIso_unit_app_iff_of_iso _ (Stacks.ComparingTopologies.derivedPlusAdjunction
+    (CategoryTheory.SimplicialSiteSituation.Augmentation.abelianTotalAdjunction (etaleSituation A) _ _
       (etaleAugmentation A))) (Iso.refl _) K).2 h
 
 end Descent
@@ -576,3 +579,4 @@ end Descent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

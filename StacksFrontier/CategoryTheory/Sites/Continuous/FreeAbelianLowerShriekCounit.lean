@@ -64,13 +64,15 @@ coercion and the pattern is gone; that merge is done as a term,
 * [Stacks Project, Tag 0D85](https://stacks.math.columbia.edu/tag/0D85)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C D : Type u} [SmallCategory C] [SmallCategory D]
   (T₀ : GrothendieckTopology C) (T₁ : GrothendieckTopology D)
@@ -273,3 +275,4 @@ theorem freeLowerShriekIso_hom_app_comp_map_counit (Z : Sheaf T₁ (Type u)) :
 end CategoryTheory.Functor
 
 end
+end Stacks

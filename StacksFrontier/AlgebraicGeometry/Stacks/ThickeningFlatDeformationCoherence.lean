@@ -77,16 +77,18 @@ with, is the `private` lemma of that name in
 * [Stacks Project, Tag 0CJB](https://stacks.math.columbia.edu/tag/0CJB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Thickenings
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {ℬ ℬ' 𝒴' 𝒳' : AlgebraicStacks.{u, w} B S hS}
 
@@ -101,8 +103,8 @@ first projection the thickening `𝒳 ⟶ 𝒳'` and its second projection the s
 `ℬ'`. Composing the thickening with `f'` makes the same apex a 2-commutative square over the
 cospan `(pY', iB)`, with filler the composite of `houter` whiskered by the thickening with the
 filler of `PX`. -/
-def restrictedSq (PX : Bicategory.TwoCommSq pX' iB) (houter : f' ≫ pY' ≅ pX') :
-    Bicategory.TwoCommSq pY' iB where
+def restrictedSq (PX : CategoryTheory.Bicategory.TwoCommSq pX' iB) (houter : f' ≫ pY' ≅ pX') :
+    CategoryTheory.Bicategory.TwoCommSq pY' iB where
   pt := PX.pt
   fst := PX.fst ≫ f'
   snd := PX.snd
@@ -116,18 +118,18 @@ product of `(pY', iB)` (**Stacks 003Q**) — the fourth hypothesis of **Stacks 0
 1-morphism `𝒳 ⟶ 𝒴` of the two apexes, two comparison 2-cells, and the compatibility square of
 Stacks 003O relating them. Those are exactly the restricted 1-morphism and the commutativity of
 the cube of Stacks 0CJB. -/
-noncomputable def restrictedPreHom (PX : Bicategory.TwoCommSq pX' iB)
-    (PY : Bicategory.TwoCommSq pY' iB) (houter : f' ≫ pY' ≅ pX')
-    (hcartY : Bicategory.IsTwoFibreProduct PY) :
-    Bicategory.TwoCommSq.PreHom (restrictedSq B S hS PX houter) PY :=
-  Bicategory.twoFibreProductPreHom hcartY (restrictedSq B S hS PX houter)
+noncomputable def restrictedPreHom (PX : CategoryTheory.Bicategory.TwoCommSq pX' iB)
+    (PY : CategoryTheory.Bicategory.TwoCommSq pY' iB) (houter : f' ≫ pY' ≅ pX')
+    (hcartY : CategoryTheory.Bicategory.IsTwoFibreProduct PY) :
+    CategoryTheory.Bicategory.TwoCommSq.PreHom (restrictedSq B S hS PX houter) PY :=
+  CategoryTheory.Bicategory.twoFibreProductPreHom hcartY (restrictedSq B S hS PX houter)
 
 /-- **The restricted 1-morphism `𝒳 ⟶ 𝒴` of a commutative diagram of thickenings.** The
 1-morphism of apexes carried by `AlgebraicGeometry.Stack.restrictedPreHom`, i.e. the one the
 universal property of the restricted target induces on the restricted source. -/
-noncomputable def restrictedHom (PX : Bicategory.TwoCommSq pX' iB)
-    (PY : Bicategory.TwoCommSq pY' iB) (houter : f' ≫ pY' ≅ pX')
-    (hcartY : Bicategory.IsTwoFibreProduct PY) :
+noncomputable def restrictedHom (PX : CategoryTheory.Bicategory.TwoCommSq pX' iB)
+    (PY : CategoryTheory.Bicategory.TwoCommSq pY' iB) (houter : f' ≫ pY' ≅ pX')
+    (hcartY : CategoryTheory.Bicategory.IsTwoFibreProduct PY) :
     PX.pt ⟶ PY.pt :=
   (restrictedPreHom B S hS PX PY houter hcartY).hom
 
@@ -135,9 +137,9 @@ noncomputable def restrictedHom (PX : Bicategory.TwoCommSq pX' iB)
 source followed by the ambient 1-morphism.** The first comparison 2-cell of
 `AlgebraicGeometry.Stack.restrictedPreHom`: one of the two 2-cells of the commutative diagram of
 **Stacks 0CJB**. -/
-noncomputable def restrictedIsoFst (PX : Bicategory.TwoCommSq pX' iB)
-    (PY : Bicategory.TwoCommSq pY' iB) (houter : f' ≫ pY' ≅ pX')
-    (hcartY : Bicategory.IsTwoFibreProduct PY) :
+noncomputable def restrictedIsoFst (PX : CategoryTheory.Bicategory.TwoCommSq pX' iB)
+    (PY : CategoryTheory.Bicategory.TwoCommSq pY' iB) (houter : f' ≫ pY' ≅ pX')
+    (hcartY : CategoryTheory.Bicategory.IsTwoFibreProduct PY) :
     restrictedHom B S hS PX PY houter hcartY ≫ PY.fst ≅ PX.fst ≫ f' :=
   (restrictedPreHom B S hS PX PY houter hcartY).isoFst.symm
 
@@ -145,9 +147,9 @@ noncomputable def restrictedIsoFst (PX : Bicategory.TwoCommSq pX' iB)
 that of the restricted source.** The second comparison 2-cell of
 `AlgebraicGeometry.Stack.restrictedPreHom`: the other 2-cell of the commutative diagram of
 **Stacks 0CJB**. -/
-noncomputable def restrictedIsoSnd (PX : Bicategory.TwoCommSq pX' iB)
-    (PY : Bicategory.TwoCommSq pY' iB) (houter : f' ≫ pY' ≅ pX')
-    (hcartY : Bicategory.IsTwoFibreProduct PY) :
+noncomputable def restrictedIsoSnd (PX : CategoryTheory.Bicategory.TwoCommSq pX' iB)
+    (PY : CategoryTheory.Bicategory.TwoCommSq pY' iB) (houter : f' ≫ pY' ≅ pX')
+    (hcartY : CategoryTheory.Bicategory.IsTwoFibreProduct PY) :
     restrictedHom B S hS PX PY houter hcartY ≫ PY.snd ≅ PX.snd :=
   (restrictedPreHom B S hS PX PY houter hcartY).isoSnd.symm
 
@@ -164,9 +166,9 @@ this strict 2-category.
 So the hypothesis `hcoh` of `AlgebraicGeometry.Stack.isFlat_ambient_of_flatDeformation` and of
 `AlgebraicGeometry.Stack.isFlatAt_target_of_flatDeformation` is not a hypothesis at all once the
 restricted 1-morphism is taken to be the induced one. -/
-theorem restrictedHom_coherence (PX : Bicategory.TwoCommSq pX' iB)
-    (PY : Bicategory.TwoCommSq pY' iB) (houter : f' ≫ pY' ≅ pX')
-    (hcartY : Bicategory.IsTwoFibreProduct PY) :
+theorem restrictedHom_coherence (PX : CategoryTheory.Bicategory.TwoCommSq pX' iB)
+    (PY : CategoryTheory.Bicategory.TwoCommSq pY' iB) (houter : f' ≫ pY' ≅ pX')
+    (hcartY : CategoryTheory.Bicategory.IsTwoFibreProduct PY) :
     Bicategory.whiskerLeft (restrictedHom B S hS PX PY houter hcartY) PY.iso.hom ≫
         Bicategory.whiskerRight (restrictedIsoSnd B S hS PX PY houter hcartY).hom iB =
       Bicategory.whiskerRight (restrictedIsoFst B S hS PX PY houter hcartY).hom pY' ≫
@@ -223,9 +225,9 @@ base changes of `iB` and so are thickenings by **Stacks 0BPR**. -/
 @[stacks 0CJB]
 theorem isFlat_of_flatDeformation
     {iB : ℬ ⟶ ℬ'} {pX' : 𝒳' ⟶ ℬ'} {pY' : 𝒴' ⟶ ℬ'}
-    {PX : Bicategory.TwoCommSq pX' iB} {PY : Bicategory.TwoCommSq pY' iB} {f' : 𝒳' ⟶ 𝒴'}
+    {PX : CategoryTheory.Bicategory.TwoCommSq pX' iB} {PY : CategoryTheory.Bicategory.TwoCommSq pY' iB} {f' : 𝒳' ⟶ 𝒴'}
     (hiB : IsThickening iB)
-    (hcartX : Bicategory.IsTwoFibreProduct PX) (hcartY : Bicategory.IsTwoFibreProduct PY)
+    (hcartX : CategoryTheory.Bicategory.IsTwoFibreProduct PX) (hcartY : CategoryTheory.Bicategory.IsTwoFibreProduct PY)
     (houter : f' ≫ pY' ≅ pX')
     (hYft : AlgebraicStacks.IsLocallyOfFiniteType B S hS pY')
     (hXflat : AlgebraicStacks.IsFlat B S hS pX')
@@ -246,3 +248,4 @@ theorem isFlat_of_flatDeformation
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

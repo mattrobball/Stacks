@@ -145,9 +145,9 @@ The proof is Stacks 02RG, carried as `hRG`, for the cartesian square whose horiz
 each side by clause (1) of Stacks 0B0R in the form
 `Stacks.Chow.chowGroupDegreeEquiv_flatPullbackChowSnd_eq_chowExteriorProduct`. -/
 theorem chowExteriorProduct_properChowPushforward_fundamentalChowClass (C : ChowSituation.{u})
-    [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S]
+    [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
     (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0)
-    {X Y Y' : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [Flat sX] [IsIntegral X]
+    {X Y Y' : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [Flat sX] [AlgebraicGeometry.IsIntegral X]
     (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (sY' : Y' ⟶ C.S) [LocallyOfFiniteType sY']
     (h : Y' ⟶ Y) [IsProper h] (hh : h ≫ sY = sY') (d : ℕ)
     (hfr : AlgebraicGeometry.RelativeDimension sX d)

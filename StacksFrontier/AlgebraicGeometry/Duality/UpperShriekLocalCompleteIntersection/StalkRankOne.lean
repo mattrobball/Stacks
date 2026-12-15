@@ -30,10 +30,10 @@ namespace Stacks.Duality.ClosedOpenProperFactorization
 
 attribute [local implicit_reducible] structureSheafRing
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
   {P : Scheme.{u}} (U : P.Opens) (i : X.left ⟶ U.toScheme) (g : P ⟶ Y.left)
   [IsClosedImmersion i] [IsProper g] (hf : i ≫ U.ι ≫ g = f.left)
-  (j : CompactificationOf (Over.mk f.left)) (d c : ℕ) [SmoothOfRelativeDimension d g]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) (d c : ℕ) [SmoothOfRelativeDimension d g]
   (hi : Stacks.AlgebraicGeometry.RegularIdealSheaf.IsKoszulRegularImmersion i)
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
     (R := X.left.ringCatSheaf) (Stacks.Conormal.conormalSheaf i) c]
@@ -49,14 +49,14 @@ theorem nonempty_stalk_upperShriekHomology_linearEquiv (x : X.left) :
       X.left.presheaf.stalk x] X.left.presheaf.stalk x) := by
   have hΩ := isFiniteLocallyFreeOfRank_pullback_relativeDifferentials U i g d
   have hC : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (R := toRingCat (Opens.grothendieckTopology
+      (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology
         ↥X.left.toLocallyRingedSpace.toRingedSpace.carrier)
         X.left.toLocallyRingedSpace.toRingedSpace.sheaf) (conormalModules U i) c := ‹_›
-  let A₁ := _root_.SheafOfModules.ringedSpaceAlgebras X.left.toLocallyRingedSpace.toRingedSpace
+  let A₁ := SheafOfModules.ringedSpaceAlgebras X.left.toLocallyRingedSpace.toRingedSpace
     (conormalModules U i)
-  let A₀ := _root_.SheafOfModules.ringedSpaceAlgebras X.left.toLocallyRingedSpace.toRingedSpace
-    ((Scheme.Modules.pullback (i ≫ U.ι)).obj (Scheme.Hom.relativeDifferentials g))
-  let A₁d := _root_.SheafOfModules.ringedSpaceAlgebras X.left.toLocallyRingedSpace.toRingedSpace
+  let A₀ := SheafOfModules.ringedSpaceAlgebras X.left.toLocallyRingedSpace.toRingedSpace
+    ((Scheme.Modules.pullback (i ≫ U.ι)).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g))
+  let A₁d := SheafOfModules.ringedSpaceAlgebras X.left.toLocallyRingedSpace.toRingedSpace
     (dualMod (conormalModules U i))
   obtain ⟨eD⟩ := @nonempty_stalk_exteriorPower_dual_linearEquiv _ _ _ A₁d A₁ c hC x
   obtain ⟨eM⟩ := @nonempty_stalk_exteriorPower_self_linearEquiv _ _ _ A₀ d hΩ x

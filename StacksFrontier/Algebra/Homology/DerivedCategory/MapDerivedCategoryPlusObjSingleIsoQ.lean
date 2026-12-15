@@ -17,11 +17,13 @@ localization of the termwise identification `F(X[0]) ≅ (F X)[0]` of complexes
 (`Functor.mapDerivedCategoryPlusObjSingleIso_inv_comp_mapDerivedCategoryPlusQIso_hom`).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {A : Type*} [Category* A] [Abelian A] [HasDerivedCategory A]
   {B : Type*} [Category* B] [Abelian B] [HasDerivedCategory B]
@@ -39,7 +41,7 @@ private lemma single_chase {D E : Type*} [Category* D] [Category* E] (W : E ⥤ 
 /-- **`F⁺(X[0]) ≅ (F X)[0]` is Mathlib's `mapDerivedCategorySingleFunctor`**, after the inclusion
 of the bounded below derived category. -/
 theorem ι_map_mapDerivedCategoryPlusObjSingleIso_hom (X : A) :
-    DerivedCategory.Plus.ι.map (F.mapDerivedCategoryPlusObjSingleIso X).hom =
+    DerivedCategory.Plus.ι.map ((mapDerivedCategoryPlusObjSingleIso F X)).hom =
       (F.mapDerivedCategorySingleFunctor 0).hom.app X := by
   have hd : ∀ Z : A,
       DerivedCategory.Plus.ι.map ((singleFunctorPlusIsoCompQh (A := A) 0).hom.app Z) =
@@ -55,11 +57,11 @@ theorem ι_map_mapDerivedCategoryPlusObjSingleIso_hom (X : A) :
   change F.mapDerivedCategory.map (DerivedCategory.Plus.ι.map
     ((singleFunctorPlusIsoCompQh (A := A) 0).hom.app X)) ≫ _ = _
   rw [hd X]
-  have e1 : DerivedCategory.Plus.ι.map (F.mapDerivedCategoryPlusFactorsh.hom.app
+  have e1 : DerivedCategory.Plus.ι.map ((mapDerivedCategoryPlusFactorsh F).hom.app
       ((HomotopyCategory.Plus.singleFunctor A 0).obj X)) =
       F.mapDerivedCategoryFactorsh.hom.app ((HomotopyCategory.singleFunctor A 0).obj X) := rfl
   have e2 : DerivedCategory.Plus.ι.map
-      (DerivedCategory.Plus.Qh.map (F.mapHomotopyCategoryPlusObjSingleIso 0 X).hom) =
+      (DerivedCategory.Plus.Qh.map ((mapHomotopyCategoryPlusObjSingleIso F 0 X)).hom) =
       (HomotopyCategory.quotient B (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh).map
         ((HomologicalComplex.singleMapHomologicalComplex F (ComplexShape.up ℤ) 0).hom.app X) :=
     congrArg DerivedCategory.Qh.map ((HomotopyCategory.Plus.ι B).map_preimage _)
@@ -74,17 +76,17 @@ theorem ι_map_mapDerivedCategoryPlusObjSingleIso_hom (X : A) :
 `F⁺(X[0]) ≅ (F X)[0]` followed by `Q ⋙ F⁺ ≅ F ⋙ Q` at the single complex is the localization of the
 termwise identification. -/
 theorem mapDerivedCategoryPlusObjSingleIso_inv_comp_mapDerivedCategoryPlusQIso_hom (X : A) :
-    (F.mapDerivedCategoryPlusObjSingleIso X).inv ≫
+    ((mapDerivedCategoryPlusObjSingleIso F X)).inv ≫
         (mapDerivedCategoryPlusQIso F).hom.app
           ((Stacks.DerivedIndexing.singlePlusFunctor A 0).obj X) =
       DerivedCategory.Plus.Q.map
         (Stacks.EtaleCohomology.mapCochainComplexPlusSinglePlusIso F X).inv := by
   apply DerivedCategory.Plus.ι.map_injective
   refine (DerivedCategory.Plus.ι.map_comp _ _).trans ?_
-  have h1 : DerivedCategory.Plus.ι.map (F.mapDerivedCategoryPlusObjSingleIso X).inv =
+  have h1 : DerivedCategory.Plus.ι.map ((mapDerivedCategoryPlusObjSingleIso F X)).inv =
       (F.mapDerivedCategorySingleFunctor 0).inv.app X :=
     congrArg Iso.inv (Iso.ext (ι_map_mapDerivedCategoryPlusObjSingleIso_hom F X) :
-      DerivedCategory.Plus.ι.mapIso (F.mapDerivedCategoryPlusObjSingleIso X) =
+      DerivedCategory.Plus.ι.mapIso ((mapDerivedCategoryPlusObjSingleIso F X)) =
         (F.mapDerivedCategorySingleFunctor 0).app X)
   have h2 := ι_map_mapDerivedCategoryPlusQIso_hom_app F
     ((Stacks.DerivedIndexing.singlePlusFunctor A 0).obj X)
@@ -99,7 +101,7 @@ theorem mapDerivedCategoryPlusObjSingleIso_symm_trans_mapIso_trans_hom (X : A)
     (ξ : (DerivedCategory.Plus.singleFunctor A 0).obj X ≅ DerivedCategory.Plus.Q.obj N)
     (a : (Stacks.DerivedIndexing.singlePlusFunctor A 0).obj X ⟶ N)
     (ha : ξ.hom = DerivedCategory.Plus.Q.map a) :
-    ((F.mapDerivedCategoryPlusObjSingleIso X).symm ≪≫ F.mapDerivedCategoryPlus.mapIso ξ ≪≫
+    (((mapDerivedCategoryPlusObjSingleIso F X)).symm ≪≫ (mapDerivedCategoryPlus F).mapIso ξ ≪≫
         (mapDerivedCategoryPlusQIso F).app N).hom =
       DerivedCategory.Plus.Q.map
         ((Stacks.EtaleCohomology.mapCochainComplexPlusSinglePlusIso F X).inv ≫
@@ -115,3 +117,4 @@ theorem mapDerivedCategoryPlusObjSingleIso_symm_trans_mapIso_trans_hom (X : A)
 end CategoryTheory.Functor
 
 end
+end Stacks

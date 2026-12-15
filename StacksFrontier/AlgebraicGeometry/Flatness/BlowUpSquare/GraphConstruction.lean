@@ -87,62 +87,64 @@ ideal sheaf `J` is `J.comap V.ι = ⊥`, which is the spelling of tag 0GTZ in
 * [Stacks Project, Tag 08DW](https://stacks.math.columbia.edu/tag/08DW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.TopologicalSpace StrictlyPerfect
 
 universe u d
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Restriction of the locus over which a morphism is an isomorphism -/
 
 /-- Restricting to `V` and then to the preimage of `V' ≤ V` is an isomorphism iff restricting to
 `V'` is. -/
-private theorem isIso_morphismRestrict_restrict_iff {X Y : Scheme.{u}} (b : X ⟶ Y)
+private theorem isIso_morphismRestrict_restrict_iff {X Y : AlgebraicGeometry.Scheme.{u}} (b : X ⟶ Y)
     {V V' : Y.Opens} (h : V' ≤ V) : IsIso ((b ∣_ V) ∣_ (V.ι ⁻¹ᵁ V')) ↔ IsIso (b ∣_ V') := by
   have he : V.ι ''ᵁ (V.ι ⁻¹ᵁ V') = V' := by
-    simp [Scheme.Hom.image_preimage_eq_opensRange_inf, inf_eq_right.2 h]
-  have := (MorphismProperty.isomorphisms Scheme).arrow_mk_iso_iff
-    (morphismRestrictRestrict b V (V.ι ⁻¹ᵁ V'))
+    simp [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, inf_eq_right.2 h]
+  have := (MorphismProperty.isomorphisms AlgebraicGeometry.Scheme).arrow_mk_iso_iff
+    (AlgebraicGeometry.morphismRestrictRestrict b V (V.ι ⁻¹ᵁ V'))
   rw [he] at this
   exact this
 
 /-- A morphism which is an isomorphism over an open subscheme is an isomorphism over every
 smaller open subscheme: restricting to `V` and then to the preimage of `V' ≤ V` is restricting
 to `V'`, and being an isomorphism is preserved by restriction. -/
-theorem isIso_morphismRestrict_of_le {X Y : Scheme.{u}} (b : X ⟶ Y) {V V' : Y.Opens}
+theorem isIso_morphismRestrict_of_le {X Y : AlgebraicGeometry.Scheme.{u}} (b : X ⟶ Y) {V V' : Y.Opens}
     (h : V' ≤ V) (hV : IsIso (b ∣_ V)) : IsIso (b ∣_ V') :=
   (isIso_morphismRestrict_restrict_iff b h).1
-    (IsZariskiLocalAtTarget.restrict (P := MorphismProperty.isomorphisms Scheme) hV _)
+    (AlgebraicGeometry.IsZariskiLocalAtTarget.restrict (P := MorphismProperty.isomorphisms AlgebraicGeometry.Scheme) hV _)
 
 /-- A morphism which is an isomorphism over each member of a family of open subschemes is an
 isomorphism over their supremum: the preimages of the members cover the supremum, and being an
 isomorphism is Zariski local at the target. -/
-theorem isIso_morphismRestrict_iSup {X Y : Scheme.{u}} (b : X ⟶ Y) {ι : Type*}
+theorem isIso_morphismRestrict_iSup {X Y : AlgebraicGeometry.Scheme.{u}} (b : X ⟶ Y) {ι : Type*}
     (V : ι → Y.Opens) (hV : ∀ i, IsIso (b ∣_ V i)) : IsIso (b ∣_ (⨆ i, V i)) := by
-  refine IsZariskiLocalAtTarget.of_iSup_eq_top (P := MorphismProperty.isomorphisms Scheme)
+  refine AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top (P := MorphismProperty.isomorphisms AlgebraicGeometry.Scheme)
     (fun i => (⨆ i, V i).ι ⁻¹ᵁ V i) ?_
     fun i => (isIso_morphismRestrict_restrict_iff b (le_iSup V i)).2 (hV i)
-  rw [← Scheme.Hom.preimage_iSup]
+  rw [← AlgebraicGeometry.Scheme.Hom.preimage_iSup]
   simp
 
 /-- `AlgebraicGeometry.isIso_morphismRestrict_of_le` in the `resLE` spelling of "isomorphism
 over an open subscheme". -/
-theorem isIso_resLE_of_le {X Y : Scheme.{u}} (b : X ⟶ Y) {V V' : Y.Opens} (h : V' ≤ V)
+theorem isIso_resLE_of_le {X Y : AlgebraicGeometry.Scheme.{u}} (b : X ⟶ Y) {V V' : Y.Opens} (h : V' ≤ V)
     (hV : IsIso (b.resLE V (b ⁻¹ᵁ V) le_rfl)) :
     IsIso (b.resLE V' (b ⁻¹ᵁ V') le_rfl) := by
-  rw [Scheme.Hom.resLE_eq_morphismRestrict] at hV ⊢
+  rw [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] at hV ⊢
   exact isIso_morphismRestrict_of_le b h hV
 
 /-- A morphism which is an isomorphism over each of two open subschemes is an isomorphism over
 their union; this is `AlgebraicGeometry.isIso_morphismRestrict_iSup` for a family indexed by
 `Bool`, in the `resLE` spelling of "isomorphism over an open subscheme". -/
-theorem isIso_resLE_sup {X Y : Scheme.{u}} (b : X ⟶ Y) {V₁ V₂ : Y.Opens}
+theorem isIso_resLE_sup {X Y : AlgebraicGeometry.Scheme.{u}} (b : X ⟶ Y) {V₁ V₂ : Y.Opens}
     (h₁ : IsIso (b.resLE V₁ (b ⁻¹ᵁ V₁) le_rfl))
     (h₂ : IsIso (b.resLE V₂ (b ⁻¹ᵁ V₂) le_rfl)) :
     IsIso (b.resLE (V₁ ⊔ V₂) (b ⁻¹ᵁ (V₁ ⊔ V₂)) le_rfl) := by
-  rw [Scheme.Hom.resLE_eq_morphismRestrict] at h₁ h₂ ⊢
+  rw [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] at h₁ h₂ ⊢
   have h : (V₁ ⊔ V₂ : Y.Opens) = ⨆ i : Bool, (if i then V₁ else V₂) := by
     rw [iSup_bool_eq]; simp
   rw [h]
@@ -154,10 +156,10 @@ theorem isIso_resLE_sup {X Y : Scheme.{u}} (b : X ⟶ Y) {V₁ V₂ : Y.Opens}
 /-- An ideal sheaf which vanishes on an open subscheme vanishes on every smaller open
 subscheme.  Read as scheme-theoretic containment: if an open subscheme `V` is contained in the
 closed subscheme cut out by `J`, so is every open subscheme `V' ≤ V`. -/
-theorem Scheme.IdealSheafData.comap_ι_eq_bot_of_le {Z : Scheme.{u}} (J : Z.IdealSheafData)
+theorem Scheme.IdealSheafData.comap_ι_eq_bot_of_le {Z : AlgebraicGeometry.Scheme.{u}} (J : Z.IdealSheafData)
     {V V' : Z.Opens} (h : V' ≤ V) (hJ : J.comap V.ι = ⊥) : J.comap V'.ι = ⊥ := by
-  rw [← Scheme.homOfLE_ι (X := Z) h, Scheme.IdealSheafData.comap_comp, hJ,
-    Scheme.IdealSheafData.comap_bot]
+  rw [← AlgebraicGeometry.Scheme.homOfLE_ι (X := Z) h, AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, hJ,
+    AlgebraicGeometry.Scheme.IdealSheafData.comap_bot]
 
 namespace ComplexAndDivisorSituation
 
@@ -165,7 +167,7 @@ namespace ComplexAndDivisorSituation
 
 namespace IsGoodBlowup
 
-variable {S : ComplexAndDivisorSituation.{u, d}} {X' : Scheme.{u}} {b : X' ⟶ S.X}
+variable {S : ComplexAndDivisorSituation.{u, d}} {X' : AlgebraicGeometry.Scheme.{u}} {b : X' ⟶ S.X}
 
 /-- A morphism `b : X' ⟶ X` with properties (1) and (2) of Stacks tag 0GTY which is an
 isomorphism over the locally free locus `W` is an isomorphism over `V ⊔ (X ∖ D)` for every open
@@ -192,3 +194,4 @@ end ComplexAndDivisorSituation
 end AlgebraicGeometry
 
 end
+end Stacks

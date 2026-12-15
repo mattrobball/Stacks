@@ -59,9 +59,10 @@ since `p ⋙ Over.post B.inclusion` is not fibred in groupoids over all schemes 
 * [Stacks Project, Tag 0G2R](https://stacks.math.columbia.edu/tag/0G2R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.ClosedImmersionTFAE
 
 namespace Deformation.Artin
@@ -126,7 +127,7 @@ private theorem toScheme_map_lift_of_isOpenImmersion {y Y : F}
 an open `O` of the scheme under `Y`, there are an arrow `r : y ⟶ Y` over an open immersion with
 image `O` and arrows `t : z ⟶ x`, `s : z ⟶ y` with `t ≫ f = s ≫ r` lying over a pullback
 square. -/
-theorem exists_open_restriction_square (hp : p.IsFiberedInGroupoids) {x Y : F} (f : x ⟶ Y)
+theorem exists_open_restriction_square (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x Y : F} (f : x ⟶ Y)
     (O : ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj Y)).Opens) :
     ∃ (y : F) (r : y ⟶ Y) (z : F) (t : z ⟶ x) (s : z ⟶ y),
       IsOpenImmersion ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (p.map r)) ∧
@@ -138,7 +139,7 @@ theorem exists_open_restriction_square (hp : p.IsFiberedInGroupoids) {x Y : F} (
         ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (p.map f))
         ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (p.map r)) := by
   let V := AlgebraicGeometry.BigFppfOver.toScheme B S hS
-  have hOc : B.Contains O := lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion O.ι)
+  have hOc : B.Contains O := lt_of_le_of_lt (AlgebraicGeometry.Scheme.size_le_of_isOpenImmersion O.ι)
     (p.obj Y).left.property
   let W := AlgebraicGeometry.BigFppfOver.siteObjectOver B S hS (p.obj Y) hOc O.ι
   let j : W ⟶ p.obj Y := AlgebraicGeometry.BigFppfOver.siteMapOver B S hS (p.obj Y) hOc O.ι
@@ -149,7 +150,7 @@ theorem exists_open_restriction_square (hp : p.IsFiberedInGroupoids) {x Y : F} (
   let f₀ := V.map (p.map f)
   let Pop : (V.obj (p.obj x)).Opens := f₀ ⁻¹ᵁ O
   have hPc : B.Contains Pop :=
-    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion Pop.ι) (p.obj x).left.property
+    lt_of_le_of_lt (AlgebraicGeometry.Scheme.size_le_of_isOpenImmersion Pop.ι) (p.obj x).left.property
   let P := AlgebraicGeometry.BigFppfOver.siteObjectOver B S hS (p.obj x) hPc Pop.ι
   let ta : P ⟶ p.obj x :=
     AlgebraicGeometry.BigFppfOver.siteMapOver B S hS (p.obj x) hPc Pop.ι
@@ -210,7 +211,7 @@ theorem exists_specializes_of_mem_closure_of_finite {X : Type*} [TopologicalSpac
 if `u₀` lies in the closure of a set `E` none of whose points specializes to `u₀`, there is an
 injective sequence of points of `E`, with no specialization between distinct members, whose
 closure contains `u₀`. -/
-theorem exists_seq_of_mem_closure (X : Scheme.{u}) [IsNoetherian X] {E : Set X} {u₀ : X}
+theorem exists_seq_of_mem_closure (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] {E : Set X} {u₀ : X}
     (hcl : u₀ ∈ closure E) (hgen : ∀ e ∈ E, ¬ e ⤳ u₀) :
     ∃ v : ℕ → X, (∀ n, v n ∈ E) ∧ (∀ n m, n ≠ m → ¬ v n ⤳ v m) ∧
       u₀ ∈ closure (Set.range v) := by
@@ -229,7 +230,7 @@ theorem exists_seq_of_mem_closure (X : Scheme.{u}) [IsNoetherian X] {E : Set X} 
     rfl
   have : IsLocallyNoetherian I.subscheme := LocallyOfFiniteType.isLocallyNoetherian ι
   have : CompactSpace I.subscheme := ι.isClosedEmbedding.compactSpace
-  have : IsNoetherian I.subscheme := {}
+  have : AlgebraicGeometry.IsNoetherian I.subscheme := {}
   let T : Set I.subscheme := ι.base ⁻¹' E
   have hET : ι.base '' T = E :=
     Set.image_preimage_eq_of_subset (hrange ▸ subset_closure)
@@ -240,7 +241,7 @@ theorem exists_seq_of_mem_closure (X : Scheme.{u}) [IsNoetherian X] {E : Set X} 
   have hTinf : T.Infinite := by
     intro hT
     exact hinf E le_rfl hcl (hET ▸ hT.image _)
-  obtain ⟨E₀, hE₀T, hE₀c, hE₀d⟩ := exists_countable_dense_subset I.subscheme T hTinf hTdense
+  obtain ⟨E₀, hE₀T, hE₀c, hE₀d⟩ := AlgebraicGeometry.exists_countable_dense_subset I.subscheme T hTinf hTdense
   let E₁ := ι.base '' E₀
   have hE₁E : E₁ ⊆ E := by
     rintro _ ⟨t, ht, rfl⟩
@@ -252,7 +253,7 @@ theorem exists_seq_of_mem_closure (X : Scheme.{u}) [IsNoetherian X] {E : Set X} 
   let M := maximalPoints E₁
   have hME : M ⊆ E := fun m hm => hE₁E hm.1
   have hclM : u₀ ∈ closure M := by
-    rw [closure_maximalPoints X E₁]
+    rw [AlgebraicGeometry.closure_maximalPoints X E₁]
     exact hcl₁
   have hMc : M.Countable := (hE₀c.image _).mono fun m hm => hm.1
   have hMinf : M.Infinite := hinf M hME hclM
@@ -279,7 +280,7 @@ theorem exists_seq_of_mem_closure (X : Scheme.{u}) [IsNoetherian X] {E : Set X} 
 affine scheme `U` locally of finite type over `S`, with image in an affine open `G` of `S`
 satisfying `good`. If `x` is versal at `u₀`, then `x` is versal at every finite type point of
 an open neighbourhood of `u₀`. -/
-theorem exists_open_isVersalAt_of_faithful_of_isAffine (hp : p.IsFiberedInGroupoids)
+theorem exists_open_isVersalAt_of_faithful_of_isAffine (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     [p.Faithful] [IsLocallyNoetherian S] (hRS : SatisfiesRSStar B S hS p hp)
     (hZ : HasAgreementLoci B S hS p) (hD : HasThickeningDescent B S hS p)
     (good : S.Opens → Prop) (heff : HasEffectiveThickeningTowers B S hS p good) (x : F)
@@ -291,7 +292,7 @@ theorem exists_open_isVersalAt_of_faithful_of_isAffine (hp : p.IsFiberedInGroupo
     (hvers : IsVersalAt ((Over.post B.inclusion).obj (p.obj x)) (p ⋙ Over.post B.inclusion)
       u₀ x rfl) :
     ∃ W : ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj x)).Opens, u₀ ∈ W ∧
-      ∀ u ∈ W, IsFiniteTypePoint u →
+      ∀ u ∈ W, AlgebraicGeometry.IsFiniteTypePoint u →
         IsVersalAt ((Over.post B.inclusion).obj (p.obj x)) (p ⋙ Over.post B.inclusion) u x
           rfl := by
   classical
@@ -301,7 +302,7 @@ theorem exists_open_isVersalAt_of_faithful_of_isAffine (hp : p.IsFiberedInGroupo
   have : IsLocallyNoetherian (B.inclusion.obj (B.obj hS)) := ‹IsLocallyNoetherian S›
   have : IsLocallyNoetherian X :=
     LocallyOfFiniteType.isLocallyNoetherian (B.inclusion.map (p.obj x).hom)
-  have : IsNoetherian X := {}
+  have : AlgebraicGeometry.IsNoetherian X := {}
   have : LocallyOfFiniteType (q.obj x).hom :=
     inferInstanceAs (LocallyOfFiniteType (B.inclusion.map (p.obj x).hom))
   have : IsAffine (q.obj x).left :=
@@ -314,7 +315,7 @@ theorem exists_open_isVersalAt_of_faithful_of_isAffine (hp : p.IsFiberedInGroupo
       Set.range (B.inclusion.map (p.obj x).hom).base ⊆ (W : Set S) := ⟨G, hGaff, hxG⟩
   by_contra hcon
   push Not at hcon
-  let E : Set X := {u | IsFiniteTypePoint u ∧ ¬ IsVersalAt (q.obj x) q u x rfl}
+  let E : Set X := {u | AlgebraicGeometry.IsFiniteTypePoint u ∧ ¬ IsVersalAt (q.obj x) q u x rfl}
   have hgen : ∀ e ∈ E, ¬ e ⤳ u₀ := fun e he hspec =>
     he.2 (isVersalAt_of_specializes_of_faithful B S hS p hp hRS hZ hD x hW he.1 hspec hvers)
   have hcl : u₀ ∈ closure E := by
@@ -410,17 +411,17 @@ thickenings over the opens of a family `good` of affine opens covering `S`. Then
 openness of versality: if `x` over a scheme `U` locally of finite type over `S` is versal at a
 finite type point `u₀`, it is versal at every finite type point of an open neighbourhood of
 `u₀`. -/
-theorem isOpenVersality_of_faithful (hp : p.IsFiberedInGroupoids) [p.Faithful]
+theorem isOpenVersality_of_faithful (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) [p.Faithful]
     [IsLocallyNoetherian S] (hRS : SatisfiesRSStar B S hS p hp)
     (hZ : HasAgreementLoci B S hS p) (hD : HasThickeningDescent B S hS p)
     (good : S.Opens → Prop) (hgood : ∀ s : S, ∃ G : S.Opens, good G ∧ IsAffineOpen G ∧ s ∈ G)
     (heff : HasEffectiveThickeningTowers B S hS p good) :
     ∀ (U : Over S), LocallyOfFiniteType U.hom →
       ∀ (x : F) (hx : (p ⋙ Over.post B.inclusion).obj x = U) (u₀ : U.left),
-        IsFiniteTypePoint u₀ →
+        AlgebraicGeometry.IsFiniteTypePoint u₀ →
         IsVersalAt U (p ⋙ Over.post B.inclusion) u₀ x hx →
         ∃ W : U.left.Opens, u₀ ∈ W.carrier ∧
-          ∀ u ∈ W.carrier, IsFiniteTypePoint u →
+          ∀ u ∈ W.carrier, AlgebraicGeometry.IsFiniteTypePoint u →
             IsVersalAt U (p ⋙ Over.post B.inclusion) u x hx := by
   classical
   intro U hU x hx u₀ _ hvers
@@ -432,7 +433,7 @@ theorem isOpenVersality_of_faithful (hp : p.IsFiberedInGroupoids) [p.Faithful]
   obtain ⟨U₁, hU₁aff, hu₀U₁, hU₁G⟩ :=
     exists_isAffineOpen_mem_and_subset (X := V.obj (p.obj x)) (U := fS ⁻¹ᵁ G) (x := u₀) hu₀G
   have hU₁c : B.Contains U₁ :=
-    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion U₁.ι) (p.obj x).left.property
+    lt_of_le_of_lt (AlgebraicGeometry.Scheme.size_le_of_isOpenImmersion U₁.ι) (p.obj x).left.property
   let T₁ := AlgebraicGeometry.BigFppfOver.siteObjectOver B S hS (p.obj x) hU₁c U₁.ι
   let j₁ : T₁ ⟶ p.obj x := AlgebraicGeometry.BigFppfOver.siteMapOver B S hS (p.obj x) hU₁c U₁.ι
   obtain ⟨x₁, ρ, hρ⟩ := hp.exists_lift j₁ x rfl
@@ -484,3 +485,4 @@ theorem isOpenVersality_of_faithful (hp : p.IsFiberedInGroupoids) [p.Faithful]
 end Deformation.Artin
 
 end
+end Stacks

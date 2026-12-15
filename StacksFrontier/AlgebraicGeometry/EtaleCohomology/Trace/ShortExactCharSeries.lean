@@ -39,7 +39,8 @@ are stated in that model too; the instance is made local exactly as in that file
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u v
 
@@ -93,7 +94,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 section Multiplicativity
 
-open CochainComplex Stacks.EtaleCohomology
+open _root_.CochainComplex Stacks.EtaleCohomology
 
 variable {R : Type u} [CommRing R]
 
@@ -108,11 +109,11 @@ lemma perfectDerivedCharSeries_liftDF_eq
     {Y : CochainComplex (ModuleCat.{max u v} R) ℤ} (y : Y ⟶ Y)
     (e : (G.mapHomologicalComplex _).obj X ≅ Y)
     (he : (G.mapHomologicalComplex _).map x ≫ e.hom = e.hom ≫ y)
-    (hX : StacksDraft.Perfect.IsPerfect ((FilteredDerivedCategory.liftDF G hG).obj
-      (FilteredDerivedCategory.Qh.obj ((HomotopyCategory.quotient _ _).obj X))))
+    (hX : StacksDraft.Perfect.IsPerfect ((Stacks.CochainComplex.FilteredDerivedCategory.liftDF G hG).obj
+      (Stacks.CochainComplex.FilteredDerivedCategory.Qh.obj ((HomotopyCategory.quotient _ _).obj X))))
     (hY : StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj Y)) :
-    perfectDerivedCharSeries R _ hX ((FilteredDerivedCategory.liftDF G hG).map
-        (FilteredDerivedCategory.Qh.map ((HomotopyCategory.quotient _ _).map x))) =
+    perfectDerivedCharSeries R _ hX ((Stacks.CochainComplex.FilteredDerivedCategory.liftDF G hG).map
+        (Stacks.CochainComplex.FilteredDerivedCategory.Qh.map ((HomotopyCategory.quotient _ _).map x))) =
       perfectDerivedCharSeries R _ hY (DerivedCategory.Q.map y) :=
   perfectDerivedCharSeries_congr R hX hY _ _ _ (liftDF_map_comm G hG x y e he)
 
@@ -124,7 +125,7 @@ pieces in indices `1` and `0` with complexes `Y₂`, `Y₁`, `Y₀` intertwining
 lemma perfectDerivedCharSeries_eq_mul_of_twoStep
     {X : CochainComplex (FiniteFilteredObject (ModuleCat.{max u v} R)) ℤ}
     (F : FilteredPerfectData.{u, v} R)
-    (hF : F.obj = FilteredDerivedCategory.Qh.obj ((HomotopyCategory.quotient _ _).obj X))
+    (hF : F.obj = Stacks.CochainComplex.FilteredDerivedCategory.Qh.obj ((HomotopyCategory.quotient _ _).obj X))
     (x : X ⟶ X) {Y₂ Y₁ Y₀ : CochainComplex (ModuleCat.{max u v} R) ℤ}
     (y₂ : Y₂ ⟶ Y₂) (y₁ : Y₁ ⟶ Y₁) (y₀ : Y₀ ⟶ Y₀)
     (e₂ : (FiniteFilteredObject.forget.mapHomologicalComplex _).obj X ≅ Y₂)
@@ -145,20 +146,20 @@ lemma perfectDerivedCharSeries_eq_mul_of_twoStep
   subst hF
   let F : FilteredPerfectData.{u, v} R := ⟨_, representative, bounded, finiteProjective, iso⟩
   let f : F.obj ⟶ F.obj :=
-    FilteredDerivedCategory.Qh.map ((HomotopyCategory.quotient _ _).map x)
+    Stacks.CochainComplex.FilteredDerivedCategory.Qh.map ((HomotopyCategory.quotient _ _).map x)
   have key := perfectDerivedCharSeries_forgetDF_eq_prod_grDF R F f
   have hL := perfectDerivedCharSeries_liftDF_eq.{u, v} FiniteFilteredObject.forget
-    FilteredDerivedCategory.forget_inverts x y₂ e₂ he₂ (F.isPerfect_forgetDF R) h₂
+    Stacks.CochainComplex.FilteredDerivedCategory.forget_inverts x y₂ e₂ he₂ (F.isPerfect_forgetDF R) h₂
   have k1 := perfectDerivedCharSeries_liftDF_eq.{u, v} (FiniteFilteredObject.grP 1)
-    (FilteredDerivedCategory.grP_inverts 1) x y₁ e₁ he₁ (F.isPerfect_grDF R 1) h₁
+    (Stacks.CochainComplex.FilteredDerivedCategory.grP_inverts 1) x y₁ e₁ he₁ (F.isPerfect_grDF R 1) h₁
   have k0 := perfectDerivedCharSeries_liftDF_eq.{u, v} (FiniteFilteredObject.grP 0)
-    (FilteredDerivedCategory.grP_inverts 0) x y₀ e₀ he₀ (F.isPerfect_grDF R 0) h₀
+    (Stacks.CochainComplex.FilteredDerivedCategory.grP_inverts 0) x y₀ e₀ he₀ (F.isPerfect_grDF R 0) h₀
   have kz : ∀ p : ℤ, p ≠ 0 → p ≠ 1 → perfectDerivedCharSeries R _ (F.isPerfect_grDF R p)
       ((CochainComplex.FilteredDerivedCategory.grDF p).map f) = 1 := fun p hp0 hp1 =>
     perfectDerivedCharSeries_eq_one_of_isZero R _
       ((DerivedCategory.Q.map_isZero (hz p hp0 hp1)).of_iso
         (liftDFQIsoApp.{u, v} R (FiniteFilteredObject.grP p)
-          (FilteredDerivedCategory.grP_inverts p) X)) _
+          (Stacks.CochainComplex.FilteredDerivedCategory.grP_inverts p) X)) _
   rw [← hL, key, finprod_eq_prod_of_mulSupport_subset (s := {0, 1}),
     Finset.prod_pair (by norm_num), ← k1, ← k0, mul_comm]
   intro p hp
@@ -189,12 +190,13 @@ theorem perfectDerivedCharSeries_X₂_eq_mul (hS : S.ShortExact) (φ : S ⟶ S)
     infer_instance
   exact perfectDerivedCharSeries_eq_mul_of_twoStep.{u, v}
     (repFilteredPerfectData hS hP₁ hP₃ p₁ q₃) rfl
-    (twoStepComplexMap φ) φ.τ₂ φ.τ₁ φ.τ₃
-    (twoStepComplexForgetIso S) (twoStepComplexForgetIso_hom_naturality S φ)
-    (twoStepComplexGrOneIso S) (twoStepComplexGrOneIso_hom_naturality S φ)
-    (twoStepComplexGrZeroIso S hS) (twoStepComplexGrZeroIso_hom_naturality S hS hS φ)
-    (fun _ hp0 hp1 => isZero_twoStepComplex_grP S hp0 hp1) h₂ h₁ h₃
+    (Stacks.CochainComplex.twoStepComplexMap φ) φ.τ₂ φ.τ₁ φ.τ₃
+    (Stacks.CochainComplex.twoStepComplexForgetIso S) (Stacks.CochainComplex.twoStepComplexForgetIso_hom_naturality S φ)
+    (Stacks.CochainComplex.twoStepComplexGrOneIso S) (Stacks.CochainComplex.twoStepComplexGrOneIso_hom_naturality S φ)
+    (Stacks.CochainComplex.twoStepComplexGrZeroIso S hS) (Stacks.CochainComplex.twoStepComplexGrZeroIso_hom_naturality S hS hS φ)
+    (fun _ hp0 hp1 => Stacks.CochainComplex.isZero_twoStepComplex_grP S hp0 hp1) h₂ h₁ h₃
 
 end Multiplicativity
 
 end CategoryTheory.FilteredDerived
+end Stacks

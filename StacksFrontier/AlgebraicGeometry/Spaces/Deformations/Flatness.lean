@@ -32,15 +32,17 @@ ambient base at every point in the image of the ambient morphism.
 * [Stacks Project, Tag 0CGX](https://stacks.math.columbia.edu/tag/0CGX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- In a flat deformation diagram of algebraic spaces, flatness of the morphism of special fibres
 implies flatness of its ambient deformation. -/
@@ -71,18 +73,18 @@ theorem isFlatAt_target_of_flatDeformationDiagram (D : FlatDeformationDiagram B 
         rw [Functor.map_comp, Category.assoc]
       _ = (yoneda.map β ≫ qY') ≫ D.g'.hom := by rw [← hqYcomm, Category.assoc]
       _ = qX' ≫ D.f'.hom ≫ D.g'.hom := by rw [← hqXcomm, Category.assoc]
-  have hftα : LocallyOfFiniteType (Tscheme.map α) :=
+  have hftα : AlgebraicGeometry.LocallyOfFiniteType (Tscheme.map α) :=
     D.finiteType_Y' V' U' qY' qB' α hqYetale hqB'etale hqYcomm.symm
-  have hflatβα : Flat (Tscheme.map (β ≫ α)) :=
+  have hflatβα : AlgebraicGeometry.Flat (Tscheme.map (β ≫ α)) :=
     D.flat_X' W' U' qX' qB' (β ≫ α) hqXetale hqB'etale hβα
-  have hfpβα : LocallyOfFinitePresentation (Tscheme.map (β ≫ α)) :=
+  have hfpβα : AlgebraicGeometry.LocallyOfFinitePresentation (Tscheme.map (β ≫ α)) :=
     D.finitePresentation_X' W' U' qX' qB' (β ≫ α) hqXetale hqB'etale hβα
-  have hflatβ : Flat (Tscheme.map β) :=
+  have hflatβ : AlgebraicGeometry.Flat (Tscheme.map β) :=
     isFlat_of_flatDeformationDiagram B S hS D hf W' V' qX' qY' β hqXetale hqYetale hqXcomm.symm
   have hstalk : ∀ w : Tscheme.obj W',
       ((Tscheme.map α).stalkMap ((Tscheme.map β) w)).hom.Flat := by
     intro w
-    have hi (X : Scheme.{u}) : Stacks.Thickenings.IsThickening (𝟙 X) :=
+    have hi (X : AlgebraicGeometry.Scheme.{u}) : Stacks.Thickenings.IsThickening (𝟙 X) :=
       ⟨inferInstance, fun z => ⟨z, rfl⟩⟩
     exact Stacks.Flatness.flat_stalkMap_of_flat_baseChange_thickening
       (𝟙 (Tscheme.obj W')) (𝟙 (Tscheme.obj V')) (𝟙 (Tscheme.obj U'))
@@ -119,7 +121,7 @@ theorem isFlatAt_target_of_flatDeformationDiagram (D : FlatDeformationDiagram B 
     D.g'.hom _).mpr ⟨c, ?_⟩
   have hpoint : c.sourcePoint B S hS =
       (Tscheme.map β) ((Tscheme.map p.value) (⟨⊥, inferInstance⟩ :
-        Spec (.of p.carrier))) := by
+        AlgebraicGeometry.Spec (.of p.carrier))) := by
     change (Tscheme.map (p.value ≫ β)) _ = _
     rw [Tscheme.map_comp]
     rfl
@@ -129,3 +131,4 @@ theorem isFlatAt_target_of_flatDeformationDiagram (D : FlatDeformationDiagram B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

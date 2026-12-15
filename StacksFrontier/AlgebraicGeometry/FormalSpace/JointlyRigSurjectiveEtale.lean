@@ -42,11 +42,13 @@ lifted through the base change over a further extension; the two extensions comp
 * [Stacks Project, Tag 0AQV](https://stacks.math.columbia.edu/tag/0AQV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -61,7 +63,7 @@ discrete valuation ring is lifted to one `Yᵢ` over an extension of complete di
 rings, using that the family is jointly rig-surjective, and then lifted through that base
 change over a further extension; the projection to `X` makes the result a lift through `f`, and
 the two extensions compose to one. -/
-theorem isRigSurjective_iff_forall_pullback_snd' (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isRigSurjective_iff_forall_pullback_snd' (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {I : Type v} {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (Yi : I → FppfSheaf B S hS) (g : ∀ i, Yi i ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f)
@@ -130,7 +132,7 @@ hypotheses and the hypotheses on `X` and `Y` are omitted. -/
 rig-surjective if and only if every base change X ×_Y Yᵢ ⟶ Yᵢ is; the locally Noetherian \
 hypotheses of the source are not needed"]
 theorem isRigSurjective_iff_forall_pullback_snd_of_isRepresentableEtale (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {I : Type v} {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {I : Type v} {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (Yi : I → FppfSheaf B S hS) (g : ∀ i, Yi i ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f)
     (hYi : ∀ i, IsFormalAlgebraicSpace B S hS (Yi i))
@@ -144,3 +146,4 @@ theorem isRigSurjective_iff_forall_pullback_snd_of_isRepresentableEtale (B : Big
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

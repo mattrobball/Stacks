@@ -62,15 +62,17 @@ and only local Noetherianness has to be transported.
 * [Stacks Project, Tag 0AKP](https://stacks.math.columbia.edu/tag/0AKP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An isomorphism of presheaves on the big fppf site of `S` is an étale chart in the sense of
 the universe-lifted relative morphism property: its represented base changes are isomorphisms
@@ -78,14 +80,14 @@ of objects of the site, and an isomorphism of schemes is étale. -/
 private theorem relative_etale_uliftYoneda_of_isIso
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} (a : F ⟶ G) [IsIso a] :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1}) a := by
   refine ⟨Functor.relativelyRepresentable.of_isIso (uliftYoneda.{u + 1}) _, ?_⟩
   intro A C g fst snd hpb
   have : IsIso ((uliftYoneda.{u + 1}).map snd) := hpb.isIso_snd_of_isIso
   have : IsIso snd :=
     Functor.FullyFaithful.isIso_of_isIso_map (ULiftYoneda.fullyFaithful _) snd
-  change Etale ((BigFppfOver.toScheme B S hS).map snd)
+  change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map snd)
   infer_instance
 
 /-- A Noetherian affine presentation of the target of a representable affine morphism which is
@@ -93,9 +95,9 @@ locally of finite type pulls back to a Noetherian affine presentation of the sou
 theorem hasNoetherianAffinePresentation_of_relative_isAffineHom
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (hf : (MorphismProperty.relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
-        (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) f)
     (hft : IsLocallyOfFiniteType B S hS f)
     (hY : HasNoetherianAffinePresentation B S hS Y) :
@@ -110,12 +112,12 @@ theorem hasNoetherianAffinePresentation_of_relative_isAffineHom
     isThickening_of_cartesian_presentation B S hS f D E p eY eX hcart hD, ⟨eX⟩, ?_⟩
   intro i
   let J := BigFppfOver.topology B S hS
-  let G := Sheaf.sheafifiedYoneda J
+  let G := CategoryTheory.Sheaf.sheafifiedYoneda J
   let Fp := sheafToPresheaf J (Type (u + 1))
   let : B.topology.Subcanonical := BigFppfSite.subcanonical_topology B
   let : J.Subcanonical := inferInstance
   let e : G ⋙ Fp ≅ uliftYoneda.{u + 1} :=
-    Functor.isoWhiskerRight (Sheaf.sheafifiedYonedaIsoUliftYoneda' J) Fp ≪≫
+    Functor.isoWhiskerRight (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' J) Fp ≪≫
       GrothendieckTopology.uliftYonedaCompSheafToPresheaf.{u + 1} J
   let U := (BigAffineFppf.inclusion B S hS).obj (D.obj i)
   let V := (BigAffineFppf.inclusion B S hS).obj (E.obj i)
@@ -139,13 +141,14 @@ theorem hasNoetherianAffinePresentation_of_relative_isAffineHom
     · simp only [Functor.map_comp]
       rw [eU.hom_inv_id_assoc]
       rfl
-  have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map q) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map q) :=
     hprop U ξ V U hs.flip.isoPullback.hom (𝟙 ((uliftYoneda.{u + 1}).obj U)) q
       (relative_etale_uliftYoneda_of_isIso B S hS _)
       (relative_etale_uliftYoneda_of_isIso B S hS _) hs.flip.isoPullback_hom_fst.symm
   have : AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B S hS).obj U) := hDnoeth i
-  exact { __ := LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B S hS).map q) }
+  exact { __ := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B S hS).map q) }
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

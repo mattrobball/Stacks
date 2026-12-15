@@ -83,16 +83,18 @@ and of the underlying sheaves of sets.
 * [Stacks Project, Tag 04JS](https://stacks.math.columbia.edu/tag/04JS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 open Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### The base-changed chart is initial among charts above `X ×_Y V` -/
@@ -220,12 +222,12 @@ pullback of regular functions along it is surjective by
 `AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine`. -/
 theorem surjective_structureMapApp_of_isAffine (f : X ⟶ Y)
     (hf : IsClosedImmersion B S hS f.hom) (V : SmallEtale B S hS Y.obj)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)) :
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)) :
     Function.Surjective (structureMapApp B S hS f V) := by
   have : AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map (hf.rep.snd V.obj.hom)) := hf.property_snd V.obj.hom
   refine surjective_structureMapApp B S hS f hf.rep V ?_
-  rw [chartPullback, chartBaseChangeMap_chartBaseChangeArrow, Scheme.Γ_map_op]
+  rw [chartPullback, chartBaseChangeMap_chartBaseChangeArrow, AlgebraicGeometry.Scheme.Γ_map_op]
   exact (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine
     ((BigFppfOver.toScheme B S hS).map (hf.rep.snd V.obj.hom))).2
 
@@ -265,7 +267,7 @@ theorem isLocallySurjective_structureSharp (f : X ⟶ Y)
         (smallEtaleDirectImageRanIso B S hS f).inv)).hom
     rw [ringSheafMap_pullbackRingSheafMapOfNatTrans]
     exact Sheaf.isLocallySurjective_of_iso ((smallEtaleDirectImageRanIso B S hS f).inv.app
-      ((structureRingSheaf B S hS X).ringSheaf))
+      ((CategoryTheory.Sheaf.ringSheaf (structureRingSheaf B S hS X))))
   exact Sheaf.isLocallySurjective_comp _ _
 
 /-- The structure map of a closed immersion of algebraic spaces is an epimorphism of sheaves of
@@ -294,12 +296,12 @@ projection `X ×_Y V ⟶ V` of schemes is injective. -/
 theorem injective_structureMapApp_iff (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom) (V : SmallEtale B S hS Y.obj) :
     Function.Injective (structureMapApp B S hS f V) ↔
-      Function.Injective (Scheme.Γ.map
+      Function.Injective (AlgebraicGeometry.Scheme.Γ.map
         ((BigFppfOver.toScheme B S hS).map (hf.snd V.obj.hom)).op).hom := by
   have hcomp (g) : (chartProjection B S hS f V
       (chartBaseChangeArrow B S hS f hf V)).app (structureSetSheaf B S hS X)
         (structureMapApp B S hS f V g) =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hf.snd V.obj.hom)).op).hom g := by
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hf.snd V.obj.hom)).op).hom g := by
     refine (chartProjection_structureMapApp B S hS f V
       (chartBaseChangeArrow B S hS f hf V) g).trans ?_
     rw [chartPullback, chartBaseChangeMap_chartBaseChangeArrow]
@@ -314,9 +316,10 @@ theorem injective_structureMapApp_iff_appTop (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom) (V : SmallEtale B S hS Y.obj) :
     Function.Injective (structureMapApp B S hS f V) ↔
       Function.Injective ((BigFppfOver.toScheme B S hS).map (hf.snd V.obj.hom)).appTop.hom := by
-  rw [injective_structureMapApp_iff B S hS f hf V, Scheme.Γ_map_op]
+  rw [injective_structureMapApp_iff B S hS f hf V, AlgebraicGeometry.Scheme.Γ_map_op]
   exact Iff.rfl
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

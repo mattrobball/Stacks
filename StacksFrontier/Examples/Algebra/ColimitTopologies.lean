@@ -58,7 +58,7 @@ universe u
 namespace TopGrp
 
 /-- The forgetful functor from topological groups to topological spaces. -/
-public def forgetToTopCat : TopGrp.{u} ⥤ TopCat.{u} where
+public def _root_.Stacks.TopGrp.forgetToTopCat : Stacks.TopGrp.{u} ⥤ TopCat.{u} where
   obj G := TopCat.of G
   map f := TopCat.ofHom ⟨f, f.continuous⟩
   map_id := by intros; ext; rfl

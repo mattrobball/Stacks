@@ -73,15 +73,17 @@ open subspace is étale, hence flat, and Stacks 083Z (2) applies.
 * [Stacks Project, Tag 083Q](https://stacks.math.columbia.edu/tag/083Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Restriction of subspaces to an open subspace -/
 
@@ -216,10 +218,11 @@ theorem IsBlowupAlong.exists_restrictionToOpen {X X' : AlgebraicSpaces B S hS} {
       (ObjectProperty.homMk (V.val.preimage f.hom).ι) (openSubspaceι B S hS X V) f :=
     IsPullback.of_map_of_faithful
       (ObjectProperty.ι (fun T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u => IsAlgebraicSpace B S hS T))
-      (Subfunctor.isPullback_preimage f.hom V.val)
+      (CategoryTheory.Subfunctor.isPullback_preimage f.hom V.val)
   exact ⟨_, _, _, hsq, IsBlowupAlong.of_isPullback_of_isFlat hsq
     (isFlat_of_isEtale B S hS (isEtale_of_isOpenImmersion B S hS hW.2)) Z _ rfl hf⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

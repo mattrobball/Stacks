@@ -31,9 +31,11 @@ and *quasi-regular* when this holds for `M = R`, in which case the isomorphism r
 * [Stacks Project, Tag 061N](https://stacks.math.columbia.edu/tag/061N)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace RingTheory.Sequence
+open scoped _root_.RingTheory
 
 /-- A sequence `rs = f_1, …, f_c` of elements of a commutative ring `R` is **`M`-quasi-regular**,
 for an `R`-module `M`, if the canonical map of graded `(R/J)[X_1, …, X_c]`-modules
@@ -63,3 +65,4 @@ public theorem isQuasiRegular_map_iff {R : Type*} [CommRing R] (rs : List R) (S 
 end RingTheory.Sequence
 
 end
+end Stacks

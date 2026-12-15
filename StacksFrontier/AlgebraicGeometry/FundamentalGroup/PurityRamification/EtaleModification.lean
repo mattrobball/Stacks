@@ -44,23 +44,25 @@ isomorphism over a neighbourhood of that point, [Stacks, Tag 0BFP]
 * [Stacks Project, Tag 01TI](https://stacks.math.columbia.edu/tag/01TI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Over a Noetherian source, a morphism which is quasi-finite at every point over `x` has finite
 fibre over `x`: the fibre lies in the quasi-finite locus, on which the morphism is locally
 quasi-finite, and quasi-compact because its source is a Noetherian space. -/
-theorem finite_preimage_singleton_of_quasiFiniteAt {X X' : Scheme.{u}} [IsNoetherian X']
+theorem finite_preimage_singleton_of_quasiFiniteAt {X X' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X']
     (b : X' ⟶ X) (x : X) (h : ∀ x' : X', b x' = x → quasiFiniteAt b x') :
     (b ⁻¹' {x}).Finite := by
   let W := quasiFiniteLocus b
   have _ : NoetherianSpace W.toScheme := inferInstanceAs (NoetherianSpace (W : Set X'))
-  have _ : QuasiCompact (W.ι ≫ b) := quasiCompact_of_noetherianSpace_source _
+  have _ : AlgebraicGeometry.QuasiCompact (W.ι ≫ b) := AlgebraicGeometry.quasiCompact_of_noetherianSpace_source _
   exact ((finite_preimage_singleton_of_locallyQuasiFinite (W.ι ≫ b) x).image W.ι).subset
     fun x' hx' => ⟨⟨x', (mem_quasiFiniteLocus_iff b x').mpr (h x' hx')⟩, hx', rfl⟩
 
@@ -68,14 +70,14 @@ theorem finite_preimage_singleton_of_quasiFiniteAt {X X' : Scheme.{u}} [IsNoethe
 over `x` is an isomorphism near `x`.**  Let `b : X' ⟶ X` be proper and birational with `X`
 Noetherian, `X'` reduced and `𝒪_{X, x}` a normal domain.  If `b ≫ f` is étale at every point of
 the fibre of `b` over `x`, then `b` is an isomorphism over an open neighbourhood of `x`. -/
-theorem exists_isIso_restrict_of_etaleAt_comp {X X' Y : Scheme.{u}} [IsNoetherian X]
-    (b : X' ⟶ X) [IsProper b] [IsReduced X'] (hb : IsBirational b) (f : X ⟶ Y) (x : X)
+theorem exists_isIso_restrict_of_etaleAt_comp {X X' Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    (b : X' ⟶ X) [AlgebraicGeometry.IsProper b] [AlgebraicGeometry.IsReduced X'] (hb : IsBirational b) (f : X ⟶ Y) (x : X)
     [IsDomain (X.presheaf.stalk x)] [IsIntegrallyClosed (X.presheaf.stalk x)]
     (h : ∀ x' : X', b x' = x → EtaleAt (b ≫ f) x') :
     ∃ U : X.Opens, x ∈ U ∧ IsIso (b ∣_ U) := by
-  have _ : IsLocallyNoetherian X' := LocallyOfFiniteType.isLocallyNoetherian b
-  have _ : CompactSpace X' := QuasiCompact.compactSpace_of_compactSpace b
-  have _ : IsNoetherian X' := ⟨⟩
+  have _ : AlgebraicGeometry.IsLocallyNoetherian X' := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian b
+  have _ : CompactSpace X' := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace b
+  have _ : AlgebraicGeometry.IsNoetherian X' := ⟨⟩
   exact exists_isIso_restrict_of_finite_fiber_of_normal b hb x
     (finite_preimage_singleton_of_quasiFiniteAt b x fun x' hx' =>
       quasiFiniteAt_of_comp b f x' (quasiFiniteAt_of_etaleAt _ x' (h x' hx')))
@@ -89,24 +91,25 @@ This is the last step of the proof of [Stacks, Tag 0EA3]: "étaleness of `f'` fo
 isomorphism".  By `AlgebraicGeometry.exists_isIso_restrict_of_etaleAt_comp` the morphism `b` is
 an isomorphism over a neighbourhood `U` of `x`, and over `U` the morphism `f` is `b ≫ f`
 precomposed with the inverse of that isomorphism. -/
-theorem etaleAt_of_etaleAt_comp_of_isBirational {X X' Y : Scheme.{u}} [IsNoetherian X]
-    (b : X' ⟶ X) [IsProper b] [IsReduced X'] (hb : IsBirational b) (f : X ⟶ Y) (x : X)
+theorem etaleAt_of_etaleAt_comp_of_isBirational {X X' Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    (b : X' ⟶ X) [AlgebraicGeometry.IsProper b] [AlgebraicGeometry.IsReduced X'] (hb : IsBirational b) (f : X ⟶ Y) (x : X)
     [IsDomain (X.presheaf.stalk x)] [IsIntegrallyClosed (X.presheaf.stalk x)]
     (h : ∀ x' : X', b x' = x → EtaleAt (b ≫ f) x') : EtaleAt f x := by
   obtain ⟨U, hxU, hU⟩ := exists_isIso_restrict_of_etaleAt_comp b hb f x h
   let p : U.toScheme := ⟨x, hxU⟩
   let q : (b ⁻¹ᵁ U).toScheme := (inv (b ∣_ U)) p
   have hq : b ((b ⁻¹ᵁ U).ι q) = x := by
-    rw [← Scheme.Hom.comp_apply, ← morphismRestrict_ι, Scheme.Hom.comp_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.morphismRestrict_ι, AlgebraicGeometry.Scheme.Hom.comp_apply]
     change U.ι ((b ∣_ U) ((inv (b ∣_ U)) p)) = x
-    rw [← Scheme.Hom.comp_apply (inv (b ∣_ U)), IsIso.inv_hom_id]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply (inv (b ∣_ U)), IsIso.inv_hom_id]
     rfl
   have hp := etaleAt_comp_of_etale (inv (b ∣_ U)) _ p
     (etaleAt_comp_of_etale (b ⁻¹ᵁ U).ι (b ≫ f) q (h _ hq))
-  rw [← Category.assoc ((b ⁻¹ᵁ U).ι), ← morphismRestrict_ι, Category.assoc,
+  rw [← Category.assoc ((b ⁻¹ᵁ U).ι), ← AlgebraicGeometry.morphismRestrict_ι, Category.assoc,
     IsIso.inv_hom_id_assoc] at hp
   exact etaleAt_of_open_precomp U.ι f p hp
 
 end AlgebraicGeometry
 
 end
+end Stacks

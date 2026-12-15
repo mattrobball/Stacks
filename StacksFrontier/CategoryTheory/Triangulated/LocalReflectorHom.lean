@@ -48,16 +48,18 @@ because `Q (η.app X)` is an isomorphism. Composing them identifies `Hom_C(A, (L
   Verdier quotient, from the condition on the fibre of `η`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u v' u'
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory _root_.CategoryTheory.ObjectProperty
 
-open Category Limits Pretriangulated
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
-variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
-  [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C] (P : ObjectProperty C)
+variable {C : Type u} [CategoryTheory.Category.{v} C] [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [CategoryTheory.Preadditive C]
+  [∀ (n : ℤ), (CategoryTheory.shiftFunctor C n).Additive] [CategoryTheory.Pretriangulated C] (P : CategoryTheory.ObjectProperty C)
 
 /-! ### The unit of a reflector is inverted by the Verdier quotient -/
 
@@ -71,44 +73,44 @@ Only one such triangle is needed, and
 `η.app X` is then a shift of that `Z`, so it satisfies `N` as well. -/
 theorem trW_localizingClosure_unit_app {L : C ⥤ C} {η : 𝟭 C ⟶ L}
     (hη : ∀ (X Z : C) (f : Z ⟶ X) (g : L.obj X ⟶ Z⟦(1 : ℤ)⟧),
-      Triangle.mk f (η.app X) g ∈ distTriang C → P.localizingClosure.{w} Z)
-    (X : C) : P.localizingClosure.{w}.trW (η.app X) := by
+      Triangle.mk f (η.app X) g ∈ distTriang C → (localizingClosure.{w} P Z))
+    (X : C) : (localizingClosure.{w} P).trW (η.app X) := by
   obtain ⟨Z, f, g, hT⟩ := distinguished_cocone_triangle₁ (η.app X)
-  exact trW.mk' _ hT (hη X Z f g hT)
+  exact CategoryTheory.ObjectProperty.trW.mk' _ hT (hη X Z f g hT)
 
 section Localization
 
-variable {D : Type u'} [Category.{v'} D] (Q : C ⥤ D)
-  [Q.IsLocalization P.localizingClosure.{w}.trW]
+variable {D : Type u'} [CategoryTheory.Category.{v'} D] (Q : C ⥤ D)
+  [Q.IsLocalization (localizingClosure.{w} P).trW]
 
 /-- **The unit becomes an isomorphism in the Verdier quotient.** -/
 noncomputable def localizingClosureUnitIso {L : C ⥤ C} {η : 𝟭 C ⟶ L}
     (hη : ∀ (X Z : C) (f : Z ⟶ X) (g : L.obj X ⟶ Z⟦(1 : ℤ)⟧),
-      Triangle.mk f (η.app X) g ∈ distTriang C → P.localizingClosure.{w} Z)
+      Triangle.mk f (η.app X) g ∈ distTriang C → (localizingClosure.{w} P Z))
     (X : C) : Q.obj X ≅ Q.obj (L.obj X) :=
-  Localization.isoOfHom Q P.localizingClosure.{w}.trW (η.app X)
-    (P.trW_localizingClosure_unit_app hη X)
+  CategoryTheory.Localization.isoOfHom Q (localizingClosure.{w} P).trW (η.app X)
+    ((ObjectProperty.trW_localizingClosure_unit_app P hη X))
 
 /-- The forward map of `CategoryTheory.ObjectProperty.localizingClosureUnitIso` is the image of
 the unit under the quotient functor. -/
 @[simp] theorem localizingClosureUnitIso_hom {L : C ⥤ C} {η : 𝟭 C ⟶ L}
     (hη : ∀ (X Z : C) (f : Z ⟶ X) (g : L.obj X ⟶ Z⟦(1 : ℤ)⟧),
-      Triangle.mk f (η.app X) g ∈ distTriang C → P.localizingClosure.{w} Z)
-    (X : C) : (P.localizingClosureUnitIso Q hη X).hom = Q.map (η.app X) := rfl
+      Triangle.mk f (η.app X) g ∈ distTriang C → (localizingClosure.{w} P Z))
+    (X : C) : ((ObjectProperty.localizingClosureUnitIso P Q hη X)).hom = Q.map (η.app X) := rfl
 
-variable [HasShift D ℤ]
+variable [CategoryTheory.HasShift D ℤ]
 
 /-- **Link across the unit.** Morphisms in the quotient into a shift of `Q X` are morphisms
 into the same shift of `Q (L X)`: the unit is an isomorphism there, by
 `CategoryTheory.ObjectProperty.localizingClosureUnitIso`. -/
 noncomputable def homEquivShiftLocalizingClosureUnit {L : C ⥤ C} {η : 𝟭 C ⟶ L}
     (hη : ∀ (X Z : C) (f : Z ⟶ X) (g : L.obj X ⟶ Z⟦(1 : ℤ)⟧),
-      Triangle.mk f (η.app X) g ∈ distTriang C → P.localizingClosure.{w} Z)
+      Triangle.mk f (η.app X) g ∈ distTriang C → (localizingClosure.{w} P Z))
     (A : D) (X : C) (n : ℤ) :
     (A ⟶ (Q.obj X)⟦n⟧) ≃ (A ⟶ (Q.obj (L.obj X))⟦n⟧) :=
-  Iso.homCongr (Iso.refl A) ((shiftFunctor D n).mapIso (P.localizingClosureUnitIso Q hη X))
+  CategoryTheory.Iso.homCongr (CategoryTheory.Iso.refl A) ((CategoryTheory.shiftFunctor D n).mapIso ((ObjectProperty.localizingClosureUnitIso P Q hη X)))
 
-variable [IsTriangulated C]
+variable [CategoryTheory.IsTriangulated C]
 
 /-- **Link into a local object.** For `Y` in the right orthogonal of `N = P.localizingClosure`
 the Verdier quotient is bijective on morphisms into every shift of `Y`, because the right
@@ -117,17 +119,17 @@ orthogonal is stable under the shift.
 This is `CategoryTheory.ObjectProperty.map_bijective_of_rightOrthogonal_localizingClosure`. -/
 @[sga "4½ Etat_0 2.6.3" "Right clause of 6-3"]
 noncomputable def homEquivMapOfRightOrthogonalShift {Y : C}
-    (hY : P.localizingClosure.{w}.rightOrthogonal Y) (A : C) (n : ℤ) :
+    (hY : (localizingClosure.{w} P).rightOrthogonal Y) (A : C) (n : ℤ) :
     (A ⟶ Y⟦n⟧) ≃ (Q.obj A ⟶ Q.obj (Y⟦n⟧)) :=
-  Equiv.ofBijective _ (P.map_bijective_of_rightOrthogonal_localizingClosure
-    (P.localizingClosure.{w}.rightOrthogonal.le_shift n Y hY) Q A)
+  Equiv.ofBijective _ ((map_bijective_of_rightOrthogonal_localizingClosure P
+    ((localizingClosure.{w} P).rightOrthogonal.le_shift n Y hY) Q A))
 
-omit [HasShift D ℤ] in
+omit [CategoryTheory.HasShift D ℤ] in
 /-- The bijection `CategoryTheory.ObjectProperty.homEquivMapOfRightOrthogonalShift` is the action
 of the quotient functor on morphisms. -/
 @[simp] theorem homEquivMapOfRightOrthogonalShift_apply {Y : C}
-    (hY : P.localizingClosure.{w}.rightOrthogonal Y) (A : C) (n : ℤ) (f : A ⟶ Y⟦n⟧) :
-    P.homEquivMapOfRightOrthogonalShift Q hY A n f = Q.map f := rfl
+    (hY : (localizingClosure.{w} P).rightOrthogonal Y) (A : C) (n : ℤ) (f : A ⟶ Y⟦n⟧) :
+    (ObjectProperty.homEquivMapOfRightOrthogonalShift P Q hY A n f) = Q.map f := rfl
 
 variable [Q.CommShift ℤ]
 
@@ -142,16 +144,17 @@ Verdier quotient is bijective on morphisms into `(L X)⟦n⟧`, which is local; 
 commutes with the shift; and the unit `Q X ⟶ Q (L X)` is an isomorphism, by the condition on
 its fibres. -/
 noncomputable def homEquivReflectorShift {L : C ⥤ C} {η : 𝟭 C ⟶ L}
-    (hL : ∀ X, P.localizingClosure.{w}.rightOrthogonal (L.obj X))
+    (hL : ∀ X, (localizingClosure.{w} P).rightOrthogonal (L.obj X))
     (hη : ∀ (X Z : C) (f : Z ⟶ X) (g : L.obj X ⟶ Z⟦(1 : ℤ)⟧),
-      Triangle.mk f (η.app X) g ∈ distTriang C → P.localizingClosure.{w} Z)
+      Triangle.mk f (η.app X) g ∈ distTriang C → (localizingClosure.{w} P Z))
     (A X : C) (n : ℤ) : (A ⟶ (L.obj X)⟦n⟧) ≃ (Q.obj A ⟶ (Q.obj X)⟦n⟧) :=
-  (P.homEquivMapOfRightOrthogonalShift Q (hL X) A n).trans
-    ((Iso.homCongr (Iso.refl (Q.obj A)) ((Q.commShiftIso n).app (L.obj X))).trans
-      (P.homEquivShiftLocalizingClosureUnit Q hη (Q.obj A) X n).symm)
+  ((ObjectProperty.homEquivMapOfRightOrthogonalShift P Q (hL X) A n)).trans
+    ((CategoryTheory.Iso.homCongr (CategoryTheory.Iso.refl (Q.obj A)) ((Q.commShiftIso n).app (L.obj X))).trans
+      ((ObjectProperty.homEquivShiftLocalizingClosureUnit P Q hη (Q.obj A) X n)).symm)
 
 end Localization
 
 end CategoryTheory.ObjectProperty
 
 end
+end Stacks

@@ -75,7 +75,7 @@ section Lefschetz
 attribute [local instance] etaleModuleInverseImage_preservesFiniteLimits
   etaleModuleInverseImage_preservesFiniteColimits
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [Ring Λ] [Finite Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [Ring Λ] [Finite Λ]
   {k : Type u} [Field k] [Fintype k] (gk : X.obj ⟶ Spec (.of k))
   (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] [Algebra.IsAlgebraic k kbar]
   (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
@@ -86,7 +86,7 @@ restriction of `K` to `X_k̄`, perfect by [Stacks, Tag 03TV], with the endomorph
 `Stacks.EtaleCohomology.frobeniusGlobalSectionsEndo` induced by the base change of the canonical
 map `c_K : π_X^{-1} K ⟶ K`. -/
 @[sga "5 XII 6.1" "special case"]
-public def ctfFrobeniusActionOnCohomology (hcurve : IsCurve k gk) (hproj : IsProjective gk)
+public def ctfFrobeniusActionOnCohomology (hcurve : AlgebraicGeometry.IsCurve k gk) (hproj : AlgebraicGeometry.IsProjective gk)
     (K : DerivedCategory.Plus (EtaleModules.{u, r} Λ X.obj))
     (hK : IsCtf.{u, r} B X Λ (DerivedCategory.Plus.ι.obj K)) :
     FrobeniusActionOnCohomology.{r, max (u + 1) r} Λ where
@@ -107,8 +107,8 @@ object of it is bounded, so it is taken in the bounded below derived category, o
 `RΓ(X_k̄, -)` is defined. Perfectness of `RΓ(X_k̄, K|_{X_k̄})` is [Stacks, Tag 03TV], proved, not
 assumed. -/
 @[stacks 03TX]
-public def globalLefschetzNumberOfCtf (hcurve : IsCurve k gk)
-    (hproj : IsProjective gk) (K : DerivedCategory.Plus (EtaleModules.{u, r} Λ X.obj))
+public def globalLefschetzNumberOfCtf (hcurve : AlgebraicGeometry.IsCurve k gk)
+    (hproj : AlgebraicGeometry.IsProjective gk) (K : DerivedCategory.Plus (EtaleModules.{u, r} Λ X.obj))
     (hK : IsCtf.{u, r} B X Λ (DerivedCategory.Plus.ι.obj K)) :
     CategoryTheory.FilteredDerived.AdditiveCommutatorQuotient Λ :=
   globalLefschetzNumber.{r, max (u + 1) r} Λ
@@ -117,7 +117,7 @@ public def globalLefschetzNumberOfCtf (hcurve : IsCurve k gk)
 /-- The global Lefschetz number of `K` is the trace of `π_X^*` on the perfect complex
 `RΓ(X_k̄, K|_{X_k̄})`. -/
 public theorem globalLefschetzNumberOfCtf_eq_perfectDerivedTrace
-    (hcurve : IsCurve k gk) (hproj : IsProjective gk)
+    (hcurve : AlgebraicGeometry.IsCurve k gk) (hproj : AlgebraicGeometry.IsProjective gk)
     (K : DerivedCategory.Plus (EtaleModules.{u, r} Λ X.obj))
     (hK : IsCtf.{u, r} B X Λ (DerivedCategory.Plus.ι.obj K)) :
     globalLefschetzNumberOfCtf.{u, r} B X Λ gk kbar p q hcard hcurve hproj K hK =
@@ -133,7 +133,7 @@ number of `K` is the alternating sum of the traces of any cochain endomorphism r
 `π_X^*` on any bounded complex of finite projective `Λ`-modules representing
 `RΓ(X_k̄, K|_{X_k̄})` ([Stacks, Tag 03TI]). -/
 public theorem globalLefschetzNumberOfCtf_eq_alternatingTrace
-    (hcurve : IsCurve k gk) (hproj : IsProjective gk)
+    (hcurve : AlgebraicGeometry.IsCurve k gk) (hproj : AlgebraicGeometry.IsProjective gk)
     (K : DerivedCategory.Plus (EtaleModules.{u, r} Λ X.obj))
     (hK : IsCtf.{u, r} B X Λ (DerivedCategory.Plus.ι.obj K))
     (P : CochainComplex (ModuleCat.{max (u + 1) r} Λ) ℤ)
@@ -153,7 +153,7 @@ the same global Lefschetz number: an isomorphism `K ≅ L` induces an isomorphis
 `RΓ(X_k̄, K|_{X_k̄})` with `RΓ(X_k̄, L|_{X_k̄})` intertwining the two actions `π_X^*`, by
 naturality of `π_X^*`. -/
 public theorem globalLefschetzNumberOfCtf_congr
-    (hcurve : IsCurve k gk) (hproj : IsProjective gk)
+    (hcurve : AlgebraicGeometry.IsCurve k gk) (hproj : AlgebraicGeometry.IsProjective gk)
     {K L : DerivedCategory.Plus (EtaleModules.{u, r} Λ X.obj)} (e : K ≅ L)
     (hK : IsCtf.{u, r} B X Λ (DerivedCategory.Plus.ι.obj K))
     (hL : IsCtf.{u, r} B X Λ (DerivedCategory.Plus.ι.obj L)) :

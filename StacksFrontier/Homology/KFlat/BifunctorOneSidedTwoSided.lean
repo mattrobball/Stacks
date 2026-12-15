@@ -29,13 +29,15 @@ the spelling the component statements are written at.
   comparison is the head of the two-sided one.**
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 noncomputable section
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 variable {A B D : Type*} [Category A] [Category B] [Category D]
   [Abelian A] [Abelian B] [Abelian D]
@@ -169,3 +171,4 @@ end CochainComplex.KFlatBifunctor
 end
 
 end
+end Stacks

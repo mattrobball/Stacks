@@ -65,9 +65,10 @@ neighbourhood of every point of the source. Nothing here is conditional.
 * [The Stacks Project, Lemma 17.19.4 (0BCI)](https://stacks.math.columbia.edu/tag/0BCI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 open Stacks.Thickenings (universalConormalSheaf universalFirstOrderThickening)
 open Stacks.ConormalSequenceUnramifiedPair
@@ -76,14 +77,15 @@ open Stacks.ConormalSequenceUnramifiedPair
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A local complete intersection morphism of schemes is unramified if and only if it is
 formally unramified. -/
 @[stacks 06B9 "the equivalence: a local complete intersection morphism is unramified if and
 only if it is formally unramified"]
 theorem unramified_iff_formallyUnramified_of_isLocalCompleteIntersectionMorphism
-    {X S : Scheme.{u}} {f : X ⟶ S} (hf : IsLocalCompleteIntersectionMorphism f) :
-    Unramified f ↔ FormallyUnramified f :=
+    {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (hf : IsLocalCompleteIntersectionMorphism f) :
+    Unramified f ↔ AlgebraicGeometry.FormallyUnramified f :=
   (unramified_iff_locallyOfFiniteType_and_formallyUnramified f).trans
     ⟨And.right, fun h ↦ ⟨locallyOfFiniteType_of_isLocalCompleteIntersectionMorphism hf, h⟩⟩
 
@@ -95,7 +97,7 @@ need Tag 063H, and is
 proved at RegularImmersion/ConormalLocallyFree.lean by a route through Tags 063G, 08RK, 01R3,
 00NX and 05JM that never uses 063H"]
 theorem isFiniteLocallyFree_universalConormalSheaf_of_isKoszulRegularImmersion
-    {Z P : Scheme.{u}} (i : Z ⟶ P) [IsImmersion i] (hi : IsKoszulRegularImmersion i) :
+    {Z P : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ P) [AlgebraicGeometry.IsImmersion i] (hi : IsKoszulRegularImmersion i) :
     SheafOfModules.IsFiniteLocallyFree.{u, u, u} (universalConormalSheaf i) :=
   SheafOfModules.IsFiniteLocallyFree.of_iso
     (h := isFiniteLocallyFree_conormalSheaf_of_isQuasiRegularImmersion i
@@ -109,23 +111,23 @@ the source and `V` of the target of a formally unramified morphism `f : X ⟶ S`
 restriction of `f` to a morphism `U ⟶ V`. -/
 @[stacks 04FA "restriction of the conormal sheaf to an open, as an isomorphism of sheaves of
 modules on that open"]
-noncomputable def universalConormalSheafRestrictIso {X S : Scheme.{u}} (f : X ⟶ S)
-    [FormallyUnramified f] {V : S.Opens} {U : X.Opens} (hUV : U ≤ f ⁻¹ᵁ V)
-    [FormallyUnramified (f.resLE V U hUV)] :
-    (Scheme.Modules.restrictFunctor U.ι).obj (universalConormalSheaf f) ≅
+noncomputable def universalConormalSheafRestrictIso {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.FormallyUnramified f] {V : S.Opens} {U : X.Opens} (hUV : U ≤ f ⁻¹ᵁ V)
+    [AlgebraicGeometry.FormallyUnramified (f.resLE V U hUV)] :
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj (universalConormalSheaf f) ≅
       universalConormalSheaf (f.resLE V U hUV) :=
   have hm : IsIso (C := U.toScheme.Modules) (Stacks.Thickenings.universalImmersionConormalSheafMap
       (universalFirstOrderThickening (f.resLE V U hUV)) (universalFirstOrderThickening f)
-      U.ι V.ι (Scheme.Hom.resLE_comp_ι f hUV)) :=
+      U.ι V.ι (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hUV)) :=
     Stacks.Thickenings.isIso_universalConormalSheafMap_resLE f hUV
-  (Scheme.Modules.restrictFunctorIsoPullback U.ι).app (universalConormalSheaf f) ≪≫
+  (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι).app (universalConormalSheaf f) ≪≫
     @asIso U.toScheme.Modules _ _ _ _ hm
 
 /-- A sheaf of modules on a scheme that is finite locally free on an open neighbourhood of every
 point is finite locally free. -/
-private theorem isFiniteLocallyFree_of_locally {Z : Scheme.{u}} (M : Z.Modules)
+private theorem isFiniteLocallyFree_of_locally {Z : AlgebraicGeometry.Scheme.{u}} (M : Z.Modules)
     (h : ∀ z : Z, ∃ W : Z.Opens, z ∈ W ∧
-      Scheme.Modules.IsFiniteLocallyFree ((Scheme.Modules.restrictFunctor W.ι).obj M)) :
+      Scheme.Modules.IsFiniteLocallyFree ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).obj M)) :
     Scheme.Modules.IsFiniteLocallyFree M := by
   choose W hzW hW using h
   exact Scheme.Modules.isFiniteLocallyFree_of_iSup_eq_top W
@@ -134,11 +136,11 @@ private theorem isFiniteLocallyFree_of_locally {Z : Scheme.{u}} (M : Z.Modules)
 /-- A sheaf of modules on a scheme that is, near every point, a direct summand of a finite
 locally free sheaf of modules is itself finite locally free; this is Stacks 0BCI read on an open
 cover. -/
-private theorem isFiniteLocallyFree_of_locally_retract {Z : Scheme.{u}} (M : Z.Modules)
+private theorem isFiniteLocallyFree_of_locally_retract {Z : AlgebraicGeometry.Scheme.{u}} (M : Z.Modules)
     (h : ∀ z : Z, ∃ W : Z.Opens, z ∈ W ∧ ∃ N : W.toScheme.Modules,
       Scheme.Modules.IsFiniteLocallyFree N ∧
-        ∃ (s : (Scheme.Modules.restrictFunctor W.ι).obj M ⟶ N)
-          (r : N ⟶ (Scheme.Modules.restrictFunctor W.ι).obj M), s ≫ r = 𝟙 _) :
+        ∃ (s : (AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).obj M ⟶ N)
+          (r : N ⟶ (AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).obj M), s ≫ r = 𝟙 _) :
     Scheme.Modules.IsFiniteLocallyFree M := by
   refine isFiniteLocallyFree_of_locally M fun z ↦ ?_
   obtain ⟨W, hzW, N, hN, s, r, hsr⟩ := h z
@@ -156,22 +158,22 @@ is finite locally free. -/
 morphism. Tag 063H is NOT needed: the Koszul-regular factor is quasi-regular, and condition (2)
 of Tag 063M is available for those"]
 theorem isFiniteLocallyFree_universalConormalSheaf_of_isLocalCompleteIntersection
-    {X S : Scheme.{u}} (f : X ⟶ S) [FormallyUnramified f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.FormallyUnramified f]
     (hf : IsLocalCompleteIntersectionMorphism f) :
     SheafOfModules.IsFiniteLocallyFree.{u, u, u} (universalConormalSheaf f) := by
   refine (Scheme.Modules.isFiniteLocallyFree_iff _).mp ?_
   refine isFiniteLocallyFree_of_locally _ fun x ↦ ?_
   obtain ⟨-, U, hxU, P, i, π, hi, hiK, hπ, hfac⟩ := hf x
-  have : IsImmersion i := hi
-  have : Smooth π := hπ
+  have : AlgebraicGeometry.IsImmersion i := hi
+  have : AlgebraicGeometry.Smooth π := hπ
   refine ⟨U, hxU, ?_⟩
   have hUV : U ≤ f ⁻¹ᵁ (⊤ : S.Opens) := by simp
-  have : FormallyUnramified (f.resLE (⊤ : S.Opens) U hUV) :=
+  have : AlgebraicGeometry.FormallyUnramified (f.resLE (⊤ : S.Opens) U hUV) :=
     Stacks.Thickenings.formallyUnramified_resLE f hUV
   refine Scheme.Modules.IsFiniteLocallyFree.of_iso
     (universalConormalSheafRestrictIso f hUV).symm ?_
   have hij : i ≫ (π ≫ S.topIso.inv) = f.resLE (⊤ : S.Opens) U hUV := by
-    rw [← Category.assoc, ← hfac, ← Scheme.Hom.resLE_comp_ι f hUV, Category.assoc]
+    rw [← Category.assoc, ← hfac, ← AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hUV, Category.assoc]
     simp
   have hsm : Stacks.Smooth.FormallySmoothScheme (π ≫ S.topIso.inv) :=
     ((Stacks.Smooth.smooth_iff_locallyOfFinitePresentation_and_formallySmooth
@@ -188,3 +190,4 @@ theorem isFiniteLocallyFree_universalConormalSheaf_of_isLocalCompleteIntersectio
 end AlgebraicGeometry
 
 end
+end Stacks

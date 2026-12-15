@@ -508,7 +508,7 @@ points. -/
 private theorem cardinalMk_le_of_isFiniteLocallyFreeOfRank (k : Type u) [Field k]
     {Z : Scheme.{u}} (d : ℕ) (p : Z ⟶ Spec (CommRingCat.of k))
     [Stacks.Morphisms.IsFiniteLocallyFreeOfRank p d] : Cardinal.mk Z ≤ d := by
-  have key := cardinalMk_pullback_le_of_degree_le p d
+  have key := AlgebraicGeometry.cardinalMk_pullback_le_of_degree_le p d
     (fun k' _ g => ⟨d, le_rfl, Stacks.Morphisms.IsFiniteLocallyFreeOfRank.of_isPullback
       (IsPullback.of_hasPullback g p).flip⟩) k (𝟙 _)
   have hsq : IsPullback p (𝟙 Z) (𝟙 (Spec (CommRingCat.of k))) p := IsPullback.of_id_snd

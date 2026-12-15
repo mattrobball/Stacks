@@ -28,11 +28,13 @@ where the functors are variables, and instantiating it in one application keeps 
 the size of an isomorphism, which is where it does finish.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {A₀ A₁ A₂ A₃ : Type*} [Category* A₀] [Category* A₁] [Category* A₂] [Category* A₃]
 
@@ -46,8 +48,8 @@ theorem compConj_cocycle
     (upqr : pqr ≅ pqr') (P : p' ⋙ q' ≅ pq') (Q : q' ⋙ r' ≅ qr') (PQ : pq' ⋙ r' ≅ pqr')
     (QR : p' ⋙ qr' ≅ pqr')
     (h : ∀ N, r'.map (P.hom.app N) ≫ PQ.hom.app N = Q.hom.app (p'.obj N) ≫ QR.hom.app N) :
-    isoWhiskerRight (compConj up uq upq P) r ≪≫ compConj upq ur upqr PQ =
-      associator p q r ≪≫ isoWhiskerLeft p (compConj uq ur uqr Q) ≪≫
+    Functor.isoWhiskerRight (compConj up uq upq P) r ≪≫ compConj upq ur upqr PQ =
+      Functor.associator p q r ≪≫ Functor.isoWhiskerLeft p (compConj uq ur uqr Q) ≪≫
         compConj up uqr upqr QR :=
   by ext N; simpa using compConj_cocycle_app up uq ur upq uqr upqr P Q PQ QR h N
 
@@ -60,8 +62,8 @@ theorem compConj_cocycle'
     (upqr : pqr ≅ pqr') (P : p' ⋙ q' ≅ pq') (Q : q' ⋙ r' ≅ qr') (PQ : pq' ⋙ r' ≅ pqr')
     (QR : p' ⋙ qr' ≅ pqr')
     (h : ∀ N, r'.map (P.hom.app N) ≫ PQ.hom.app N = Q.hom.app (p'.obj N) ≫ QR.hom.app N) :
-    isoWhiskerLeft p (compConj uq ur uqr Q) ≪≫ compConj up uqr upqr QR =
-      (associator p q r).symm ≪≫ isoWhiskerRight (compConj up uq upq P) r ≪≫
+    Functor.isoWhiskerLeft p (compConj uq ur uqr Q) ≪≫ compConj up uqr upqr QR =
+      (Functor.associator p q r).symm ≪≫ Functor.isoWhiskerRight (compConj up uq upq P) r ≪≫
         compConj upq ur upqr PQ := by
   rw [compConj_cocycle up uq ur upq uqr upqr P Q PQ QR h]
   ext N; simp
@@ -76,17 +78,18 @@ theorem pentagon_app_of_trans_assoc
     {F₀₃ : A₀ ⥤ A₃}
     (α₀₁₂ : F₀₁ ⋙ F₁₂ ≅ F₀₂) (α₁₂₃ : F₁₂ ⋙ F₂₃ ≅ F₁₃) (α₀₁₃ : F₀₁ ⋙ F₁₃ ≅ F₀₃)
     (α₀₂₃ : F₀₂ ⋙ F₂₃ ≅ F₀₃)
-    (hp : (isoWhiskerRight α₀₁₂ F₂₃).symm ≪≫ associator F₀₁ F₁₂ F₂₃ ≪≫
-        isoWhiskerLeft F₀₁ α₁₂₃ ≪≫ α₀₁₃ = α₀₂₃)
+    (hp : (Functor.isoWhiskerRight α₀₁₂ F₂₃).symm ≪≫ Functor.associator F₀₁ F₁₂ F₂₃ ≪≫
+        Functor.isoWhiskerLeft F₀₁ α₁₂₃ ≪≫ α₀₁₃ = α₀₂₃)
     (M : A₀) :
     α₁₂₃.hom.app (F₀₁.obj M) ≫ α₀₁₃.hom.app M =
       F₂₃.map (α₀₁₂.hom.app M) ≫ α₀₂₃.hom.app M := by
   have h := NatTrans.congr_app (congrArg Iso.hom hp) M
-  simp only [Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app, isoWhiskerRight_inv,
-    Functor.whiskerRight_app, associator_hom_app, isoWhiskerLeft_hom, Functor.whiskerLeft_app,
+  simp only [Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app, Functor.isoWhiskerRight_inv,
+    Functor.whiskerRight_app, Functor.associator_hom_app, Functor.isoWhiskerLeft_hom, Functor.whiskerLeft_app,
     Category.id_comp] at h
   rw [← h, ← Functor.map_comp_assoc, α₀₁₂.hom_inv_id_app, Functor.map_id, Category.id_comp]
 
 end CategoryTheory.Functor
 
 end
+end Stacks

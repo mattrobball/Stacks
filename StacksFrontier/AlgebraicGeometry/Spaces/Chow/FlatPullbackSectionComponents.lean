@@ -35,13 +35,15 @@ dominates `Y` (Stacks 0EP5), so the pullback of a meromorphic section along `f|_
 * [Stacks Project, Tag 0EQQ](https://stacks.math.columbia.edu/tag/0EQQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -197,3 +199,4 @@ theorem codimension_integralClosedSubspaceSupport_eq_one_of_isFlat
 end AlgebraicGeometry.Space
 
 end
+end Stacks

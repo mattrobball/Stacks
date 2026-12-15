@@ -57,6 +57,7 @@ with the internal hom is therefore up to natural isomorphism rather than on the 
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace DifferentialGradedModule
@@ -488,3 +489,4 @@ noncomputable def homHomotopyCategoryFunctor :
     (homDGFunctorData A B N L).functor.onK ⋙ (homotopyCategoryEquivalence A).inverse
 
 end DifferentialGradedModule
+end Stacks

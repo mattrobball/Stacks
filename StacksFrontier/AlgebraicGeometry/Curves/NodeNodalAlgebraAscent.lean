@@ -98,7 +98,7 @@ theorem isNode_of_isNodalAlgebra_stalk
   let K := AlgebraicClosure k
   let g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) :=
     AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
-  let Y := (pullback f g : Scheme.{u})
+  let Y := (Limits.pullback f g : Scheme.{u})
   let p : Y ⟶ X := pullback.fst f g
   let q : Y ⟶ AlgebraicGeometry.Spec (.of K) := pullback.snd f g
   let : Y.Over (AlgebraicGeometry.Spec (.of K)) := ⟨q⟩
@@ -200,7 +200,7 @@ theorem isNode_tfae_of_isTranscendentalSeparable_residueField
       (let K := AlgebraicClosure k
        let g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) :=
          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
-       let Y := (pullback f g : Scheme.{u})
+       let Y := (Limits.pullback f g : Scheme.{u})
        let p : Y ⟶ X := pullback.fst f g
        let q : Y ⟶ AlgebraicGeometry.Spec (.of K) := pullback.snd f g
        letI : Y.Over (AlgebraicGeometry.Spec (.of K)) := ⟨q⟩
@@ -237,7 +237,7 @@ theorem isNode_tfae_of_fittingIdeal_equivalences
       ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x (by simp)).hom
     letI : Algebra k (X.presheaf.stalk x) := kToStalk.toAlgebra
     letI : Algebra k (X.residueField x) := ((X.residue x).hom.comp kToStalk).toAlgebra
-    let omega := f.relativeDifferentials
+    let omega := (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)
     let fittingCondition : Prop :=
       AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.fittingIdeal omega 1) x =
         maximalIdeal (X.presheaf.stalk x)
@@ -247,7 +247,7 @@ theorem isNode_tfae_of_fittingIdeal_equivalences
       (let K := AlgebraicClosure k
        let g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) :=
          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
-       let Y := (pullback f g : Scheme.{u})
+       let Y := (Limits.pullback f g : Scheme.{u})
        let p : Y ⟶ X := pullback.fst f g
        let q : Y ⟶ AlgebraicGeometry.Spec (.of K) := pullback.snd f g
        letI : Y.Over (AlgebraicGeometry.Spec (.of K)) := ⟨q⟩

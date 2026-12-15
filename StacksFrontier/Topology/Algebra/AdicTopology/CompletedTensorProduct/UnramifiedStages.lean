@@ -23,6 +23,7 @@ Kähler differentials is the conormal module of that kernel.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open scoped TensorProduct
 
 namespace TopologicalRing
@@ -141,3 +142,4 @@ theorem formallyUnramified_quotient_of_isIdempotentElem_ker
   exact ⟨(KaehlerDifferential.ideal (A ⧸ I) (B ⧸ K)).cotangent_subsingleton_iff.mpr hidem⟩
 
 end TopologicalRing
+end Stacks

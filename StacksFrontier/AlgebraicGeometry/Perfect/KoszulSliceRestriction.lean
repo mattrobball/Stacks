@@ -56,13 +56,14 @@ the comparison is an equivalence of abelian categories and reflects isomorphisms
 * [Stacks Project, Tag 08DL](https://stacks.math.columbia.edu/tag/08DL)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open ExtensionByZeroModules Stacks.Cohomology.OpenSubspace
 
 universe u
@@ -149,7 +150,7 @@ theorem isIso_sliceRestrict_map_canonical (f : Fin r → A) (e : ℕ) :
       (unionOfBasicOpens f)).mapDerivedCategory.map
         ((Stacks.SheafOfModules.derivedRestrict (Spec A).sheaf (unionOfBasicOpens f)).map
           (canonicalKoszulToStructureSheaf f e))) := h0
-  rw [Functor.isIso_mapDerivedCategory_map_iff] at h
+  rw [CategoryTheory.Functor.isIso_mapDerivedCategory_map_iff] at h
   rw [DerivedCategory.isIso_iff]
   intro n
   exact isIso_of_isIso_equivalenceFunctor_map
@@ -201,3 +202,4 @@ theorem exists_koszulStage_factorisation_slice (f : Fin r → A) (E : derivedCat
 end Koszul.DerivedSystem
 
 end
+end Stacks

@@ -92,10 +92,11 @@ not global instances, hence the `letI`s.
 * [Stacks Project, Section 0FJ9](https://stacks.math.columbia.edu/tag/0FJ9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
-  TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
+  _root_.TopologicalSpace
 open Stacks.AssociatedSheaf (hasModuleSheafify moduleSheafifyWEqualsLocallyBijective)
 
 universe u
@@ -134,6 +135,7 @@ theorem rankIdempotent_congr_instance {R M : Type u} [CommRing R] [AddCommGroup 
 end ProjectiveDeterminant
 
 namespace SheafOfModules.TensorExteriorSymmetricAlgebras
+open scoped _root_.SheafOfModules
 
 attribute [local instance] hasModuleSheafify moduleSheafifyWEqualsLocallyBijective
 
@@ -190,17 +192,17 @@ theorem exists_isFinite_presentation_determinant_over_of_isFlat {Y : RingedSpace
   let B' : TensorExteriorSymmetricAlgebras (Osharp := Os.over U)
       ((Opens.grothendieckTopology (Y.carrier : Type u)).over U)
       (_root_.SheafOfModules.free
-        (R := toRingCat ((Opens.grothendieckTopology (Y.carrier : Type u)).over U) (Os.over U))
+        (R := CategoryTheory.Sheaf.toRingCat ((Opens.grothendieckTopology (Y.carrier : Type u)).over U) (Os.over U))
         (ULift.{u} (Fin k))) :=
     SheafOfModules.algebras (Osharp := Os.over U)
       ((Opens.grothendieckTopology (Y.carrier : Type u)).over U) _
   let ρ' : Retract (G.over U) (_root_.SheafOfModules.free
-      (R := toRingCat ((Opens.grothendieckTopology (Y.carrier : Type u)).over U) (Os.over U))
+      (R := CategoryTheory.Sheaf.toRingCat ((Opens.grothendieckTopology (Y.carrier : Type u)).over U) (Os.over U))
       (ULift.{u} (Fin k))) := ρ
-  let f : ℕ → ((toRingCat ((Opens.grothendieckTopology (Y.carrier : Type u)).over U)
+  let f : ℕ → ((CategoryTheory.Sheaf.toRingCat ((Opens.grothendieckTopology (Y.carrier : Type u)).over U)
       (Os.over U)).obj ⋙ CategoryTheory.forget RingCat).sections := fun n =>
     Stacks.SheafOfModules.terminalSection
-      (toRingCat ((Opens.grothendieckTopology (Y.carrier : Type u)).over U) (Os.over U))
+      (CategoryTheory.Sheaf.toRingCat ((Opens.grothendieckTopology (Y.carrier : Type u)).over U) (Os.over U))
       (Over.mk (𝟙 U)) Over.mkIdTerminal (a n)
   obtain ⟨sdeg, hsdeg⟩ := ProjectiveDeterminant.exists_finset_rankLocus_cover
     (R := (Y.restrict U.isOpenEmbedding).presheaf.obj (op ⊤)) (M := M)
@@ -341,3 +343,4 @@ theorem determinant_isInvertible_of_isFlat {Y : RingedSpace.{u, u}}
 end SheafOfModules.TensorExteriorSymmetricAlgebras
 
 end
+end Stacks

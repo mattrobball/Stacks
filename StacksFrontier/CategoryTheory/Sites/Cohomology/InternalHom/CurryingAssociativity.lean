@@ -24,9 +24,10 @@ iterated local pure tensors; the associator of the total tensor complex is one.
   tensors.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -125,3 +126,4 @@ theorem curryHomEquiv_curryHomEquiv_of_reassociate
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

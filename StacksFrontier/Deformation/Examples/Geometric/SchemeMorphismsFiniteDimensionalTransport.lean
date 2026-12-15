@@ -39,9 +39,10 @@ category every object over a field isomorphic to `k` has an arrow to every objec
 * [Stacks Project, Tag 07W6](https://stacks.math.columbia.edu/tag/07W6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 namespace Deformation
 
@@ -155,3 +156,4 @@ theorem isFiniteDimensionalDeformationCategory_of_localized_of_tangentModuleAt
 end Deformation
 
 end
+end Stacks

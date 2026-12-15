@@ -26,15 +26,17 @@ images paste by `AlgebraicGeometry.Space.modulePullbackSquareCompIso_paste_comp`
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {U X Z ZU U₁ U₂ Z₁ Z₂ : AlgebraicSpaces B S hS}
 
 /-- **The maps of conormal algebras of two stacked squares paste, on the ambient powers of the
@@ -187,3 +189,4 @@ theorem conormalAlgebraPieceSquareMapOfIso_comp_of_eq (i : Z ⟶ X) (p₁ : Z₁
 end AlgebraicGeometry.Space
 
 end
+end Stacks

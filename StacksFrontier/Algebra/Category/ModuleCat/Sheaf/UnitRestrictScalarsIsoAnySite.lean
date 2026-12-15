@@ -51,11 +51,11 @@ def unitRestrictScalarsIsoOfIsoAnySite :
     _root_.SheafOfModules.unit R ≅
       (_root_.SheafOfModules.restrictScalars e.hom).obj (_root_.SheafOfModules.unit R') :=
   isoOfSheafIso ((sheafCompose J (forget RingCat.{w})).mapIso e)
-    (Sheaf.ringAddHom_comp_ringSheafMap e.hom)
+    (CategoryTheory.Sheaf.ringAddHom_comp_ringSheafMap e.hom)
     (by
       rw [moduleSMulHom_restrictScalars e.hom (_root_.SheafOfModules.unit R')]
-      exact (Sheaf.ringMulHom_comp_ringSheafMap e.hom).trans
-        (((congrArg (fun m ↦ m ≫ Sheaf.moduleSMulHom R' (_root_.SheafOfModules.unit R'))
+      exact (CategoryTheory.Sheaf.ringMulHom_comp_ringSheafMap e.hom).trans
+        (((congrArg (fun m ↦ m ≫ CategoryTheory.Sheaf.moduleSMulHom R' (_root_.SheafOfModules.unit R'))
             (Stacks.CategoryTheory.prodMap_id_comp_prodMap_id
               ((sheafCompose J (forget RingCat.{w})).map e.hom)
               ((sheafCompose J (forget RingCat.{w})).mapIso e).hom)).symm).trans

@@ -172,14 +172,14 @@ namespace RingedSpaceModuleAdjunction
 
 /-- One step of the verification that a composite of commuting squares commutes: if the first
 square commutes and the rest of the composite does, then so does the whole. -/
-private theorem comp_naturality_step {C : Type*} [Category C] {a a' b b' z : C}
+private theorem _root_.Stacks.RingedSpaceModuleAdjunction.comp_naturality_step {C : Type*} [Category C] {a a' b b' z : C}
     {f : a ⟶ a'} {u : a ⟶ b} {u' : a' ⟶ b'} {g : b ⟶ b'} {t' : b' ⟶ z} {t : b ⟶ z}
     (h₁ : f ≫ u' = u ≫ g) (h₂ : g ≫ t' = t) : f ≫ u' ≫ t' = u ≫ t := by
   rw [← Category.assoc, h₁, Category.assoc, h₂]
 
 /-- A commuting square of forward maps of two isomorphisms gives the commuting square of their
 inverses. -/
-private theorem inv_comp_eq_of_comp_hom_eq {C : Type*} [Category C] {X Y X' Y' : C}
+private theorem _root_.Stacks.RingedSpaceModuleAdjunction.inv_comp_eq_of_comp_hom_eq {C : Type*} [Category C] {X Y X' Y' : C}
     {e : X ≅ Y} {e' : X' ≅ Y'} {f : X ⟶ X'} {g : Y ⟶ Y'} (h : f ≫ e'.hom = e.hom ≫ g) :
     g ≫ e'.inv = e.inv ≫ f := by
   rw [Iso.comp_inv_eq, Category.assoc, h, Iso.inv_hom_id_assoc]
@@ -191,7 +191,7 @@ full. Stated for an arbitrary abelian category with a derived category, which is
 `structureSheafRing` spelling of the modules on the closed subspace reaches it; the ringed-site form
 `AlgebraicGeometry.RingedSite.exists_Q_map_eq_of_isKInjective` does not unify with that spelling
 without unfolding `structureSheafRing`. -/
-private theorem exists_Q_map_eq_of_isKInjective {C : Type*} [Category* C] [Abelian C]
+private theorem _root_.Stacks.RingedSpaceModuleAdjunction.exists_Q_map_eq_of_isKInjective {C : Type*} [Category* C] [Abelian C]
     [HasDerivedCategory C] {A I : CochainComplex C ℤ} [I.IsKInjective]
     (φ : DerivedCategory.Q.obj A ⟶ DerivedCategory.Q.obj I) :
     ∃ h : A ⟶ I, DerivedCategory.Q.map h = φ := by
@@ -208,18 +208,18 @@ private theorem exists_Q_map_eq_of_isKInjective {C : Type*} [Category* C] [Abeli
 /-- The map of internal Hom complexes on a ringed space induced by precomposition with
 `g : A' ⟶ A` and postcomposition with `f : I ⟶ J`, as a morphism between the canonical internal
 Hom complexes of the space. -/
-def sheafHomComplexHomMap (W : AlgebraicGeometry.RingedSpace.{u, u})
-    {A A' I J : CochainComplex (SheafOfModules.{u} (structureSheafRing W)) ℤ}
+def _root_.Stacks.RingedSpaceModuleAdjunction.sheafHomComplexHomMap (W : AlgebraicGeometry.RingedSpace.{u, u})
+    {A A' I J : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing W)) ℤ}
     (g : A' ⟶ A) (f : I ⟶ J) :
     (Stacks.SheafOfModules.sheafHomComplex W.sheaf A I).obj ⟶
       (Stacks.SheafOfModules.sheafHomComplex W.sheaf A' J).obj :=
-  RingedSite.homMap (Stacks.SheafOfModules.ringedSite W.sheaf) g f
+  Stacks.AlgebraicGeometry.RingedSite.homMap (Stacks.SheafOfModules.ringedSite W.sheaf) g f
 
 /-- **The K-injective model of the derived internal Hom on a ringed space is natural.** It
 intertwines the maps induced on derived internal Hom with the maps of internal Hom complexes, in
 the source and in the K-injective target at once. -/
-theorem derivedSheafHomComparison_naturality (W : AlgebraicGeometry.RingedSpace.{u, u})
-    {A A' I J : CochainComplex (SheafOfModules.{u} (structureSheafRing W)) ℤ}
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.derivedSheafHomComparison_naturality (W : AlgebraicGeometry.RingedSpace.{u, u})
+    {A A' I J : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing W)) ℤ}
     [I.IsKInjective] [J.IsKInjective] (g : A' ⟶ A) (f : I ⟶ J) :
     ((Stacks.SheafOfModules.derivedSheafHom W.sheaf).map
             (DerivedCategory.Q.map g).op).app (DerivedCategory.Q.obj I) ≫
@@ -227,49 +227,49 @@ theorem derivedSheafHomComparison_naturality (W : AlgebraicGeometry.RingedSpace.
             (op (DerivedCategory.Q.obj A'))).map (DerivedCategory.Q.map f) ≫
           (Stacks.SheafOfModules.derivedSheafHomComparison W.sheaf A' J).hom =
       (Stacks.SheafOfModules.derivedSheafHomComparison W.sheaf A I).hom ≫
-        DerivedCategory.Q.map (sheafHomComplexHomMap W g f) :=
-  RingedSite.derivedSheafHomComparison_naturality
+        DerivedCategory.Q.map (Stacks.RingedSpaceModuleAdjunction.sheafHomComplexHomMap W g f) :=
+  Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomComparison_naturality
     (Stacks.SheafOfModules.ringedSite W.sheaf) g f
 
 /-- The K-injective model of the derived internal Hom on a ringed space is natural in its
 target: a morphism `f : I ⟶ J` of K-injective cochain complexes acts on `RSheafHom(A, -)` by
 postcomposition with `f` on internal Hom complexes. -/
-theorem derivedSheafHomComparison_naturality_target (W : AlgebraicGeometry.RingedSpace.{u, u})
-    (A : CochainComplex (SheafOfModules.{u} (structureSheafRing W)) ℤ)
-    {I J : CochainComplex (SheafOfModules.{u} (structureSheafRing W)) ℤ}
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.derivedSheafHomComparison_naturality_target (W : AlgebraicGeometry.RingedSpace.{u, u})
+    (A : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing W)) ℤ)
+    {I J : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing W)) ℤ}
     [I.IsKInjective] [J.IsKInjective] (f : I ⟶ J) :
     ((Stacks.SheafOfModules.derivedSheafHom W.sheaf).obj
           (op (DerivedCategory.Q.obj A))).map (DerivedCategory.Q.map f) ≫
         (Stacks.SheafOfModules.derivedSheafHomComparison W.sheaf A J).hom =
       (Stacks.SheafOfModules.derivedSheafHomComparison W.sheaf A I).hom ≫
-        DerivedCategory.Q.map (sheafHomComplexHomMap W (𝟙 A) f) := by
+        DerivedCategory.Q.map (Stacks.RingedSpaceModuleAdjunction.sheafHomComplexHomMap W (𝟙 A) f) := by
   simpa only [CategoryTheory.Functor.map_id, op_id, NatTrans.id_app, Category.id_comp]
-    using derivedSheafHomComparison_naturality W (𝟙 A) f
+    using Stacks.RingedSpaceModuleAdjunction.derivedSheafHomComparison_naturality W (𝟙 A) f
 
 /-- The K-injective model of the derived internal Hom on a ringed space is natural in its
 source: a morphism `g : A' ⟶ A` of cochain complexes acts on `RSheafHom(-, I)` by
 precomposition with `g` on internal Hom complexes. -/
-theorem derivedSheafHomComparison_naturality_source (W : AlgebraicGeometry.RingedSpace.{u, u})
-    {A A' : CochainComplex (SheafOfModules.{u} (structureSheafRing W)) ℤ} (g : A' ⟶ A)
-    (I : CochainComplex (SheafOfModules.{u} (structureSheafRing W)) ℤ) [I.IsKInjective] :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.derivedSheafHomComparison_naturality_source (W : AlgebraicGeometry.RingedSpace.{u, u})
+    {A A' : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing W)) ℤ} (g : A' ⟶ A)
+    (I : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing W)) ℤ) [I.IsKInjective] :
     ((Stacks.SheafOfModules.derivedSheafHom W.sheaf).map
             (DerivedCategory.Q.map g).op).app (DerivedCategory.Q.obj I) ≫
         (Stacks.SheafOfModules.derivedSheafHomComparison W.sheaf A' I).hom =
       (Stacks.SheafOfModules.derivedSheafHomComparison W.sheaf A I).hom ≫
-        DerivedCategory.Q.map (sheafHomComplexHomMap W g (𝟙 I)) := by
+        DerivedCategory.Q.map (Stacks.RingedSpaceModuleAdjunction.sheafHomComplexHomMap W g (𝟙 I)) := by
   simpa only [CategoryTheory.Functor.map_id, Category.id_comp]
-    using derivedSheafHomComparison_naturality W g (𝟙 I)
+    using Stacks.RingedSpaceModuleAdjunction.derivedSheafHomComparison_naturality W g (𝟙 I)
 
 namespace ClosedQuotientMorphismOfRingedSpaces
 
-variable (S : ClosedQuotientMorphismOfRingedSpaces.{u})
+variable (S : Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.{u})
 
 /-- Sheaf Hom with exact support carries a K-injective cochain complex of `𝒪_X`-modules to a
 K-injective cochain complex of `𝒪_Z`-modules, read in the vocabulary of the internal Hom
 complex: the category of `𝒪_Z`-modules appears there as
 `Stacks.SheafOfModules.StructureSheafModules S.Z.sheaf`. -/
-instance isKInjective_sheafHomExactSupport_structureSheafModules
-    (I : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ) [I.IsKInjective] :
+instance _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.isKInjective_sheafHomExactSupport_structureSheafModules
+    (I : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ℤ) [I.IsKInjective] :
     CochainComplex.IsKInjective
       (C := Stacks.SheafOfModules.StructureSheafModules S.Z.sheaf)
       ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I) :=
@@ -277,38 +277,38 @@ instance isKInjective_sheafHomExactSupport_structureSheafModules
 
 /-- The functor `K ↦ RSheafHom_X(Ri_* M, K)` on `D(𝒪_X)`: the derived internal Hom out of the
 derived pushforward of an object `M` of `D(𝒪_Z)`. -/
-abbrev derivedSheafHomPushforward
-    (M : DerivedCategory (SheafOfModules.{u} (structureSheafRing S.Z))) :
-    DerivedCategory (SheafOfModules.{u} (structureSheafRing S.X)) ⥤
-      DerivedCategory (SheafOfModules.{u} (structureSheafRing S.X)) :=
+abbrev _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforward
+    (M : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.Z))) :
+    DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ⥤
+      DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) :=
   (Stacks.SheafOfModules.derivedSheafHom S.X.sheaf).obj
-    (op ((modulePushforward S.i).mapDerivedCategory.obj M))
+    (op ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategory.obj M))
 
 /-- The functor `K ↦ Ri_* RSheafHom_Z(M, R ℰom(𝒪_Z, K))` on `D(𝒪_X)`: derived sheaf Hom with
 exact support, then the derived internal Hom out of `M` on `Z`, then derived pushforward. -/
-abbrev pushforwardDerivedSheafHomExactSupport
-    (M : DerivedCategory (SheafOfModules.{u} (structureSheafRing S.Z))) :
-    DerivedCategory (SheafOfModules.{u} (structureSheafRing S.X)) ⥤
-      DerivedCategory (SheafOfModules.{u} (structureSheafRing S.X)) :=
+abbrev _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardDerivedSheafHomExactSupport
+    (M : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.Z))) :
+    DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ⥤
+      DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) :=
   S.derivedSheafHomExactSupport ⋙
     (Stacks.SheafOfModules.derivedSheafHom S.Z.sheaf).obj (op M) ⋙
-      (modulePushforward S.i).mapDerivedCategory
+      (Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategory
 
 /-- The comparison of `RSheafHom_X(Ri_* M, -)` with its value at the chosen cochain complex
 representing `M`, induced by the chosen isomorphism of `M` with the class of that complex. -/
-def derivedSheafHomPushforwardRepresentative
-    (M : DerivedCategory (SheafOfModules.{u} (structureSheafRing S.Z))) :
+def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardRepresentative
+    (M : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.Z))) :
     S.derivedSheafHomPushforward M ≅
       S.derivedSheafHomPushforward (DerivedCategory.Q.obj (DerivedCategory.Q.objPreimage M)) :=
   (Stacks.SheafOfModules.derivedSheafHom S.X.sheaf).mapIso
-    (Iso.op ((modulePushforward S.i).mapDerivedCategory.mapIso
+    (Iso.op ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategory.mapIso
       (DerivedCategory.Q.objObjPreimageIso M)))
 
 /-- The comparison of `Ri_* RSheafHom_Z(M, R ℰom(𝒪_Z, -))` with its value at the chosen cochain
 complex representing `M`, induced by the chosen isomorphism of `M` with the class of that
 complex. -/
-def pushforwardDerivedSheafHomExactSupportRepresentative
-    (M : DerivedCategory (SheafOfModules.{u} (structureSheafRing S.Z))) :
+def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardDerivedSheafHomExactSupportRepresentative
+    (M : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.Z))) :
     S.pushforwardDerivedSheafHomExactSupport M ≅
       S.pushforwardDerivedSheafHomExactSupport
         (DerivedCategory.Q.obj (DerivedCategory.Q.objPreimage M)) :=
@@ -316,44 +316,44 @@ def pushforwardDerivedSheafHomExactSupportRepresentative
     (Functor.isoWhiskerRight
       ((Stacks.SheafOfModules.derivedSheafHom S.Z.sheaf).mapIso
         (Iso.op (DerivedCategory.Q.objObjPreimageIso M)))
-      (modulePushforward S.i).mapDerivedCategory)
+      (Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategory)
 
 /-- The complex-level form of [Stacks, Tag 0E2I]: an isomorphism of complexes of `𝒪_X`-modules
 `i_* SheafHom^•_Z(M, ℰom^•(𝒪_Z, I)) ≅ SheafHom^•_X(i_* M, I)`, natural in the target complex
 `I`. -/
-structure PushforwardSheafHomComplex where
+structure _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.PushforwardSheafHomComplex where
   /-- The isomorphism `i_* SheafHom^•_Z(M, ℰom^•(𝒪_Z, I)) ≅ SheafHom^•_X(i_* M, I)`. -/
-  iso : ∀ (M : CochainComplex (SheafOfModules.{u} (structureSheafRing S.Z)) ℤ)
-      (I : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ),
-    ((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj
+  iso : ∀ (M : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) ℤ)
+      (I : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ℤ),
+    ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (Stacks.SheafOfModules.sheafHomComplex S.Z.sheaf M
           ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)).obj ≅
       (Stacks.SheafOfModules.sheafHomComplex S.X.sheaf
-        (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) I).obj
+        (((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) I).obj
   /-- The isomorphism is natural in the target complex: postcomposition with `f : I ⟶ J` on `Z`,
   after sheaf Hom with exact support and then pushed forward, is postcomposition with `f` on
   `X`. -/
-  natural_right : ∀ (M : CochainComplex (SheafOfModules.{u} (structureSheafRing S.Z)) ℤ)
-      {I J : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ} (f : I ⟶ J),
-    ((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map
-          (sheafHomComplexHomMap S.Z (𝟙 M)
+  natural_right : ∀ (M : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) ℤ)
+      {I J : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ℤ} (f : I ⟶ J),
+    ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map
+          (Stacks.RingedSpaceModuleAdjunction.sheafHomComplexHomMap S.Z (𝟙 M)
             ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).map f)) ≫
         (iso M J).hom =
       (iso M I).hom ≫
-        sheafHomComplexHomMap S.X
-          (𝟙 (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)) f
+        Stacks.RingedSpaceModuleAdjunction.sheafHomComplexHomMap S.X
+          (𝟙 (((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)) f
 
 /-- **The complex-level form of [Stacks, Tag 0E2I] follows from the underived form.** The
 isomorphism is the comparison of the realization of `SheafHom^•_X(i_* M, I)` by
 `i_* SheafHom^•_Z(M, ℰom^•(𝒪_Z, I))`, which the underived identification provides, with the
 canonical internal Hom complex; its naturality in the target complex is the naturality of that
 comparison. -/
-def pushforwardSheafHomComplex : S.PushforwardSheafHomComplex where
+def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplex : S.PushforwardSheafHomComplex where
   iso M I :=
-    pushforwardSheafHomComplexIso S.pushforwardInternalHom
+    Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso S.pushforwardInternalHom
       (Stacks.SheafOfModules.sheafHomComplexComparison _) M I
   natural_right := fun M {_ _} f =>
-    pushforwardSheafHomComplexIso_natural_right_homMap S.pushforwardInternalHom _ M f
+    Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso_natural_right_homMap S.pushforwardInternalHom _ M f
 
 /-- **The complex-level form of [Stacks, Tag 0E2I] is natural in the source complex too.** The
 structure `…PushforwardSheafHomComplex` records only the naturality in the target, which is what
@@ -362,82 +362,82 @@ other naturality, needed to move the identification between two cochain complexe
 the same object of `D(𝒪_Z)`. It holds of the canonical construction
 `…pushforwardSheafHomComplex`, by
 `…pushforwardSheafHomComplexIso_natural_left_homMap`. -/
-theorem pushforwardSheafHomComplex_natural_left
-    {M M' : CochainComplex (SheafOfModules.{u} (structureSheafRing S.Z)) ℤ} (g : M' ⟶ M)
-    (I : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ) :
-    ((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map
-          (sheafHomComplexHomMap S.Z g
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplex_natural_left
+    {M M' : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) ℤ} (g : M' ⟶ M)
+    (I : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ℤ) :
+    ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map
+          (Stacks.RingedSpaceModuleAdjunction.sheafHomComplexHomMap S.Z g
             (𝟙 ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I))) ≫
-        ((pushforwardSheafHomComplex S).iso M' I).hom =
-      ((pushforwardSheafHomComplex S).iso M I).hom ≫
-        sheafHomComplexHomMap S.X
-          (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map g) (𝟙 I) :=
-  pushforwardSheafHomComplexIso_natural_left_homMap S.pushforwardInternalHom _ g I
+        ((Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplex S).iso M' I).hom =
+      ((Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplex S).iso M I).hom ≫
+        Stacks.RingedSpaceModuleAdjunction.sheafHomComplexHomMap S.X
+          (((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map g) (𝟙 I) :=
+  Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplexIso_natural_left_homMap S.pushforwardInternalHom _ g I
 
 /-- **Stacks 0E2I on K-injective representatives.** For a cochain complex `M` of `𝒪_Z`-modules
 and a K-injective cochain complex `I` of `𝒪_X`-modules, both `RSheafHom_X(Ri_* M, I)` and
 `Ri_* RSheafHom_Z(M, R ℰom(𝒪_Z, I))` are the class of a complex, and the complex-level
 identification derived from `h` identifies the two. -/
-def derivedSheafHomPushforwardModelIso
-    (M : CochainComplex (SheafOfModules.{u} (structureSheafRing S.Z)) ℤ)
-    (I : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ) [I.IsKInjective] :
+def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso
+    (M : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) ℤ)
+    (I : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ℤ) [I.IsKInjective] :
     (S.derivedSheafHomPushforward (DerivedCategory.Q.obj M)).obj (DerivedCategory.Q.obj I) ≅
       (S.pushforwardDerivedSheafHomExactSupport (DerivedCategory.Q.obj M)).obj
         (DerivedCategory.Q.obj I) :=
   ((Stacks.SheafOfModules.derivedSheafHom S.X.sheaf).mapIso
-        ((modulePushforward S.i).mapDerivedCategoryFactors.app M).symm.op).app
+        ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategoryFactors.app M).symm.op).app
       (DerivedCategory.Q.obj I) ≪≫
     Stacks.SheafOfModules.derivedSheafHomComparison S.X.sheaf
-        (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) I ≪≫
-      (DerivedCategory.Q.mapIso ((pushforwardSheafHomComplex S).iso M I)).symm ≪≫
-        ((modulePushforward S.i).mapDerivedCategoryFactors.app
+        (((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) I ≪≫
+      (DerivedCategory.Q.mapIso ((Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplex S).iso M I)).symm ≪≫
+        ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategoryFactors.app
             (Stacks.SheafOfModules.sheafHomComplex S.Z.sheaf M
               ((S.sheafHomExactSupport.mapHomologicalComplex
                 (ComplexShape.up ℤ)).obj I)).obj).symm ≪≫
-          (modulePushforward S.i).mapDerivedCategory.mapIso
+          (Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategory.mapIso
               (Stacks.SheafOfModules.derivedSheafHomComparison S.Z.sheaf M
                 ((S.sheafHomExactSupport.mapHomologicalComplex
                   (ComplexShape.up ℤ)).obj I)).symm ≪≫
-            (modulePushforward S.i).mapDerivedCategory.mapIso
+            (Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategory.mapIso
               (((Stacks.SheafOfModules.derivedSheafHom S.Z.sheaf).obj
                   (op (DerivedCategory.Q.obj M))).mapIso
                 (S.derivedSheafHomExactSupportKInjectiveIso I).symm)
 
 /-- Naturality of the identification on K-injective representatives in the target complex: the
 six identifications it is composed of are each natural in that complex. -/
-theorem derivedSheafHomPushforwardModelIso_natural
-    (M : CochainComplex (SheafOfModules.{u} (structureSheafRing S.Z)) ℤ)
-    {I J : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ}
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso_natural
+    (M : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) ℤ)
+    {I J : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ℤ}
     [I.IsKInjective] [J.IsKInjective] (f : I ⟶ J) :
     (S.derivedSheafHomPushforward (DerivedCategory.Q.obj M)).map (DerivedCategory.Q.map f) ≫
-        (derivedSheafHomPushforwardModelIso S M J).hom =
-      (derivedSheafHomPushforwardModelIso S M I).hom ≫
+        (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso S M J).hom =
+      (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso S M I).hom ≫
         (S.pushforwardDerivedSheafHomExactSupport (DerivedCategory.Q.obj M)).map
           (DerivedCategory.Q.map f) := by
   have h1 := ((Stacks.SheafOfModules.derivedSheafHom S.X.sheaf).map
-    ((modulePushforward S.i).mapDerivedCategoryFactors.app M).symm.op.hom).naturality
+    ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategoryFactors.app M).symm.op.hom).naturality
       (DerivedCategory.Q.map f)
-  have h2 := derivedSheafHomComparison_naturality_target S.X
-    (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) f
-  have h3c := inv_comp_eq_of_comp_hom_eq ((pushforwardSheafHomComplex S).natural_right M f)
-  have h4 := (modulePushforward S.i).mapDerivedCategoryFactors.inv.naturality
-    (sheafHomComplexHomMap S.Z (𝟙 M)
+  have h2 := Stacks.RingedSpaceModuleAdjunction.derivedSheafHomComparison_naturality_target S.X
+    (((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) f
+  have h3c := Stacks.RingedSpaceModuleAdjunction.inv_comp_eq_of_comp_hom_eq ((Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplex S).natural_right M f)
+  have h4 := (Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategoryFactors.inv.naturality
+    (Stacks.RingedSpaceModuleAdjunction.sheafHomComplexHomMap S.Z (𝟙 M)
       ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).map f))
-  have h5i := inv_comp_eq_of_comp_hom_eq (derivedSheafHomComparison_naturality_target S.Z M
+  have h5i := Stacks.RingedSpaceModuleAdjunction.inv_comp_eq_of_comp_hom_eq (Stacks.RingedSpaceModuleAdjunction.derivedSheafHomComparison_naturality_target S.Z M
     ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).map f))
-  have h6i := inv_comp_eq_of_comp_hom_eq (S.derivedSheafHomExactSupportKInjectiveIso_natural f)
+  have h6i := Stacks.RingedSpaceModuleAdjunction.inv_comp_eq_of_comp_hom_eq (S.derivedSheafHomExactSupportKInjectiveIso_natural f)
   have h3 := congrArg (fun φ => DerivedCategory.Q.map φ) h3c
-  have h5 := congrArg (fun φ => (modulePushforward S.i).mapDerivedCategory.map φ) h5i
-  have h6 := congrArg (fun φ => (modulePushforward S.i).mapDerivedCategory.map
+  have h5 := congrArg (fun φ => (Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategory.map φ) h5i
+  have h6 := congrArg (fun φ => (Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategory.map
     (((Stacks.SheafOfModules.derivedSheafHom S.Z.sheaf).obj
       (op (DerivedCategory.Q.obj M))).map φ)) h6i
   simp only [Functor.map_comp] at h3 h5 h6
-  dsimp only [derivedSheafHomPushforwardModelIso, derivedSheafHomPushforward,
-    pushforwardDerivedSheafHomExactSupport, Iso.trans_hom, Iso.symm_hom, Iso.app_hom,
+  dsimp only [Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso, Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforward,
+    Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardDerivedSheafHomExactSupport, Iso.trans_hom, Iso.symm_hom, Iso.app_hom,
     Iso.app_inv, Functor.mapIso_hom, Functor.mapIso_inv, Iso.op_hom, Functor.comp_map]
   simp only [Category.assoc]
-  exact comp_naturality_step h1 (comp_naturality_step h2 (comp_naturality_step h3
-    (comp_naturality_step h4 (comp_naturality_step h5 h6))))
+  exact Stacks.RingedSpaceModuleAdjunction.comp_naturality_step h1 (Stacks.RingedSpaceModuleAdjunction.comp_naturality_step h2 (Stacks.RingedSpaceModuleAdjunction.comp_naturality_step h3
+    (Stacks.RingedSpaceModuleAdjunction.comp_naturality_step h4 (Stacks.RingedSpaceModuleAdjunction.comp_naturality_step h5 h6))))
 
 /-- **Naturality of the identification on K-injective representatives in the source complex.**
 The six identifications it is composed of are each natural in that complex: the first is the
@@ -451,105 +451,105 @@ The naturality in the *target* complex is what extends the identification along 
 resolution; this one is what lets the identification be read at *any* cochain complex
 representing a given object of `D(𝒪_Z)`, the construction of
 `…derivedSheafHomPushforwardNatIso` using the chosen representative. -/
-theorem derivedSheafHomPushforwardModelIso_natural_source
-    {M M' : CochainComplex (SheafOfModules.{u} (structureSheafRing S.Z)) ℤ} (g : M' ⟶ M)
-    (I : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ) [I.IsKInjective] :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso_natural_source
+    {M M' : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) ℤ} (g : M' ⟶ M)
+    (I : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ℤ) [I.IsKInjective] :
     ((Stacks.SheafOfModules.derivedSheafHom S.X.sheaf).map
-            ((modulePushforward S.i).mapDerivedCategory.map
+            ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategory.map
               (DerivedCategory.Q.map g)).op).app (DerivedCategory.Q.obj I) ≫
-        (derivedSheafHomPushforwardModelIso S M' I).hom =
-      (derivedSheafHomPushforwardModelIso S M I).hom ≫
-        (modulePushforward S.i).mapDerivedCategory.map
+        (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso S M' I).hom =
+      (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso S M I).hom ≫
+        (Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategory.map
           (((Stacks.SheafOfModules.derivedSheafHom S.Z.sheaf).map
               (DerivedCategory.Q.map g).op).app
             (S.derivedSheafHomExactSupport.obj (DerivedCategory.Q.obj I))) := by
-  have hop : ((modulePushforward S.i).mapDerivedCategory.map (DerivedCategory.Q.map g)).op ≫
-        ((modulePushforward S.i).mapDerivedCategoryFactors.inv.app M').op =
-      ((modulePushforward S.i).mapDerivedCategoryFactors.inv.app M).op ≫
+  have hop : ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategory.map (DerivedCategory.Q.map g)).op ≫
+        ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategoryFactors.inv.app M').op =
+      ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategoryFactors.inv.app M).op ≫
         (DerivedCategory.Q.map
-          (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map g)).op :=
+          (((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map g)).op :=
     congrArg Quiver.Hom.op
-      ((modulePushforward S.i).mapDerivedCategoryFactors.inv.naturality g).symm
+      ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategoryFactors.inv.naturality g).symm
   have h1 := congrArg
     (fun φ => ((Stacks.SheafOfModules.derivedSheafHom S.X.sheaf).map φ).app
       (DerivedCategory.Q.obj I)) hop
   simp only [CategoryTheory.Functor.map_comp, NatTrans.comp_app] at h1
-  have h2 := derivedSheafHomComparison_naturality_source S.X
-    (((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map g) I
-  have h3c := inv_comp_eq_of_comp_hom_eq (pushforwardSheafHomComplex_natural_left S g I)
-  have h4 := (modulePushforward S.i).mapDerivedCategoryFactors.inv.naturality
-    (sheafHomComplexHomMap S.Z g
+  have h2 := Stacks.RingedSpaceModuleAdjunction.derivedSheafHomComparison_naturality_source S.X
+    (((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map g) I
+  have h3c := Stacks.RingedSpaceModuleAdjunction.inv_comp_eq_of_comp_hom_eq (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardSheafHomComplex_natural_left S g I)
+  have h4 := (Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategoryFactors.inv.naturality
+    (Stacks.RingedSpaceModuleAdjunction.sheafHomComplexHomMap S.Z g
       (𝟙 ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)))
-  have h5i := inv_comp_eq_of_comp_hom_eq (derivedSheafHomComparison_naturality_source S.Z g
+  have h5i := Stacks.RingedSpaceModuleAdjunction.inv_comp_eq_of_comp_hom_eq (Stacks.RingedSpaceModuleAdjunction.derivedSheafHomComparison_naturality_source S.Z g
     ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I))
   have h6c := (((Stacks.SheafOfModules.derivedSheafHom S.Z.sheaf).map
     (DerivedCategory.Q.map g).op).naturality
       (S.derivedSheafHomExactSupportKInjectiveIso I).inv).symm
   have h3 := congrArg (fun φ => DerivedCategory.Q.map φ) h3c
-  have h5 := congrArg (fun φ => (modulePushforward S.i).mapDerivedCategory.map φ) h5i
-  have h6 := congrArg (fun φ => (modulePushforward S.i).mapDerivedCategory.map φ) h6c
+  have h5 := congrArg (fun φ => (Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategory.map φ) h5i
+  have h6 := congrArg (fun φ => (Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategory.map φ) h6c
   simp only [CategoryTheory.Functor.map_comp] at h3 h5 h6
-  dsimp only [derivedSheafHomPushforwardModelIso, derivedSheafHomPushforward,
-    pushforwardDerivedSheafHomExactSupport, Iso.trans_hom, Iso.symm_hom, Iso.app_hom,
+  dsimp only [Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso, Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforward,
+    Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardDerivedSheafHomExactSupport, Iso.trans_hom, Iso.symm_hom, Iso.app_hom,
     Iso.app_inv, Functor.mapIso_hom, Functor.mapIso_inv, Iso.op_hom, Functor.comp_map]
   simp only [Category.assoc]
-  exact comp_naturality_step h1 (comp_naturality_step h2 (comp_naturality_step h3
-    (comp_naturality_step h4 (comp_naturality_step h5 h6))))
+  exact Stacks.RingedSpaceModuleAdjunction.comp_naturality_step h1 (Stacks.RingedSpaceModuleAdjunction.comp_naturality_step h2 (Stacks.RingedSpaceModuleAdjunction.comp_naturality_step h3
+    (Stacks.RingedSpaceModuleAdjunction.comp_naturality_step h4 (Stacks.RingedSpaceModuleAdjunction.comp_naturality_step h5 h6))))
 
 /-- The identifications on K-injective representatives assemble into an isomorphism of functors
 on the whole derived category, whose components at K-injective complexes are the given ones. -/
-theorem exists_derivedSheafHomPushforwardCochainNatIso
-    (M : CochainComplex (SheafOfModules.{u} (structureSheafRing S.Z)) ℤ) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.exists_derivedSheafHomPushforwardCochainNatIso
+    (M : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) ℤ) :
     ∃ e : S.derivedSheafHomPushforward (DerivedCategory.Q.obj M) ≅
         S.pushforwardDerivedSheafHomExactSupport (DerivedCategory.Q.obj M),
-      ∀ (I : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ) (hI : I.IsKInjective),
+      ∀ (I : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ℤ) (hI : I.IsKInjective),
         e.hom.app (DerivedCategory.Q.obj I) =
-          (@derivedSheafHomPushforwardModelIso S M I hI).hom := by
-  have hiso (c : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ) :
+          (@Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso S M I hI).hom := by
+  have hiso (c : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ℤ) :
       IsIso (DerivedCategory.Q.map
         ((Stacks.Injectives.kInjectiveResolutionInclusion
-          (SheafOfModules.{u} (structureSheafRing S.X))).app c)) := by
+          (SheafOfModules.{u} (Stacks.structureSheafRing S.X))).app c)) := by
     rw [DerivedCategory.isIso_Q_map_iff_quasiIso]
     infer_instance
-  exact exists_natIso_of_isoOnResolutions DerivedCategory.Q
-    (HomologicalComplex.quasiIso (SheafOfModules.{u} (structureSheafRing S.X)) (ComplexShape.up ℤ))
-    (Stacks.Injectives.kInjectiveResolutionFunctor (SheafOfModules.{u} (structureSheafRing S.X)))
-    (Stacks.Injectives.kInjectiveResolutionInclusion (SheafOfModules.{u} (structureSheafRing S.X)))
+  exact Stacks.CategoryTheory.exists_natIso_of_isoOnResolutions DerivedCategory.Q
+    (HomologicalComplex.quasiIso (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) (ComplexShape.up ℤ))
+    (Stacks.Injectives.kInjectiveResolutionFunctor (SheafOfModules.{u} (Stacks.structureSheafRing S.X)))
+    (Stacks.Injectives.kInjectiveResolutionInclusion (SheafOfModules.{u} (Stacks.structureSheafRing S.X)))
     (fun I => I.IsKInjective)
     (fun c => Stacks.Injectives.kInjectiveResolutionFunctor_obj_isKInjective
-      (SheafOfModules.{u} (structureSheafRing S.X)) c)
-    _ _ (fun c hc => @derivedSheafHomPushforwardModelIso S M c hc)
-    (fun hc hc' g => @derivedSheafHomPushforwardModelIso_natural S M _ _ hc hc' g)
+      (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) c)
+    _ _ (fun c hc => @Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso S M c hc)
+    (fun hc hc' g => @Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso_natural S M _ _ hc hc' g)
 
 /-- **Stacks 0E2I for a cochain complex on the closed subspace.** For a cochain complex `M` of
 `𝒪_Z`-modules, the derived internal Hom out of `Ri_* M` on `X` is derived sheaf Hom with exact
 support followed by the derived internal Hom out of `M` on `Z` followed by derived
 pushforward. -/
-def derivedSheafHomPushforwardCochainNatIso
-    (M : CochainComplex (SheafOfModules.{u} (structureSheafRing S.Z)) ℤ) :
+def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardCochainNatIso
+    (M : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) ℤ) :
     S.derivedSheafHomPushforward (DerivedCategory.Q.obj M) ≅
       S.pushforwardDerivedSheafHomExactSupport (DerivedCategory.Q.obj M) :=
-  (exists_derivedSheafHomPushforwardCochainNatIso S M).choose
+  (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.exists_derivedSheafHomPushforwardCochainNatIso S M).choose
 
 /-- On the class of a K-injective cochain complex, the isomorphism for a cochain complex `M` is
 the identification on K-injective representatives. This is what makes it canonical. -/
-theorem derivedSheafHomPushforwardCochainNatIso_app
-    (M : CochainComplex (SheafOfModules.{u} (structureSheafRing S.Z)) ℤ)
-    (I : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ) [I.IsKInjective] :
-    (derivedSheafHomPushforwardCochainNatIso S M).hom.app (DerivedCategory.Q.obj I) =
-      (derivedSheafHomPushforwardModelIso S M I).hom :=
-  (exists_derivedSheafHomPushforwardCochainNatIso S M).choose_spec I inferInstance
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardCochainNatIso_app
+    (M : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) ℤ)
+    (I : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ℤ) [I.IsKInjective] :
+    (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardCochainNatIso S M).hom.app (DerivedCategory.Q.obj I) =
+      (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso S M I).hom :=
+  (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.exists_derivedSheafHomPushforwardCochainNatIso S M).choose_spec I inferInstance
 
 /-- The identification on K-injective representatives for an arbitrary object `M` of `D(𝒪_Z)`:
 the one for the chosen cochain complex representing `M`, conjugated by the chosen isomorphism of
 `M` with the class of that complex. -/
-def derivedSheafHomPushforwardObjModelIso
-    (M : DerivedCategory (SheafOfModules.{u} (structureSheafRing S.Z)))
-    (I : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ) [I.IsKInjective] :
+def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardObjModelIso
+    (M : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.Z)))
+    (I : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ℤ) [I.IsKInjective] :
     (S.derivedSheafHomPushforward M).obj (DerivedCategory.Q.obj I) ≅
       (S.pushforwardDerivedSheafHomExactSupport M).obj (DerivedCategory.Q.obj I) :=
   (S.derivedSheafHomPushforwardRepresentative M).app (DerivedCategory.Q.obj I) ≪≫
-    derivedSheafHomPushforwardModelIso S (DerivedCategory.Q.objPreimage M) I ≪≫
+    Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso S (DerivedCategory.Q.objPreimage M) I ≪≫
       ((S.pushforwardDerivedSheafHomExactSupportRepresentative M).app
         (DerivedCategory.Q.obj I)).symm
 
@@ -558,15 +558,15 @@ of the derived pushforward `Ri_* M` is derived sheaf Hom with exact support, fol
 derived internal Hom out of `M` on `Z`, followed by derived pushforward:
 `R ℰom_X(Ri_* M, -) ≅ Ri_* R ℰom_Z(M, R ℰom(𝒪_Z, -))`. -/
 @[stacks 0E2I "the derived isomorphism, as an isomorphism of functors on D(O_X)"]
-def derivedSheafHomPushforwardNatIso
-    (M : DerivedCategory (SheafOfModules.{u} (structureSheafRing S.Z))) :
+def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardNatIso
+    (M : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.Z))) :
     (Stacks.SheafOfModules.derivedSheafHom S.X.sheaf).obj
-        (op ((modulePushforward S.i).mapDerivedCategory.obj M)) ≅
+        (op ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategory.obj M)) ≅
       S.derivedSheafHomExactSupport ⋙
         (Stacks.SheafOfModules.derivedSheafHom S.Z.sheaf).obj (op M) ⋙
-          (modulePushforward S.i).mapDerivedCategory :=
+          (Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategory :=
   S.derivedSheafHomPushforwardRepresentative M ≪≫
-    derivedSheafHomPushforwardCochainNatIso S (DerivedCategory.Q.objPreimage M) ≪≫
+    Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardCochainNatIso S (DerivedCategory.Q.objPreimage M) ≪≫
       (S.pushforwardDerivedSheafHomExactSupportRepresentative M).symm
 
 /-- The source-naturality of the identification on K-injective representatives for an arbitrary
@@ -575,33 +575,33 @@ complex.  A derived morphism `α : Q(A) ⟶ Q(B)` need not be the class of a mor
 but it becomes one after composing with `ρ : B ⟶ J`: then `α ≫ Qρ = Qa` for a morphism of
 complexes `a : A ⟶ J` (`…exists_Q_map_eq_of_isKInjective`), and the naturality at `a` and at `ρ`
 give this. -/
-private theorem derivedSheafHomPushforwardModelIso_natural_source_comp_resolution
-    {A B J : CochainComplex (SheafOfModules.{u} (structureSheafRing S.Z)) ℤ} [J.IsKInjective]
+private theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso_natural_source_comp_resolution
+    {A B J : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) ℤ} [J.IsKInjective]
     (ρ : B ⟶ J) (α : DerivedCategory.Q.obj A ⟶ DerivedCategory.Q.obj B)
-    (I : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ) [I.IsKInjective] :
+    (I : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ℤ) [I.IsKInjective] :
     ((Stacks.SheafOfModules.derivedSheafHom S.X.sheaf).map
-            ((modulePushforward S.i).mapDerivedCategory.map
+            ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategory.map
               (DerivedCategory.Q.map ρ)).op).app (DerivedCategory.Q.obj I) ≫
         (((Stacks.SheafOfModules.derivedSheafHom S.X.sheaf).map
-                ((modulePushforward S.i).mapDerivedCategory.map α).op).app
+                ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategory.map α).op).app
               (DerivedCategory.Q.obj I) ≫
-            (derivedSheafHomPushforwardModelIso S A I).hom) =
+            (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso S A I).hom) =
       ((Stacks.SheafOfModules.derivedSheafHom S.X.sheaf).map
-            ((modulePushforward S.i).mapDerivedCategory.map
+            ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategory.map
               (DerivedCategory.Q.map ρ)).op).app (DerivedCategory.Q.obj I) ≫
-        ((derivedSheafHomPushforwardModelIso S B I).hom ≫
-          (modulePushforward S.i).mapDerivedCategory.map
+        ((Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso S B I).hom ≫
+          (Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategory.map
             (((Stacks.SheafOfModules.derivedSheafHom S.Z.sheaf).map α.op).app
               (S.derivedSheafHomExactSupport.obj (DerivedCategory.Q.obj I)))) := by
   refine Exists.elim
-    (exists_Q_map_eq_of_isKInjective (A := A) (I := J) (α ≫ DerivedCategory.Q.map ρ)) fun a ha => ?_
-  have hA := derivedSheafHomPushforwardModelIso_natural_source S a I
+    (Stacks.RingedSpaceModuleAdjunction.exists_Q_map_eq_of_isKInjective (A := A) (I := J) (α ≫ DerivedCategory.Q.map ρ)) fun a ha => ?_
+  have hA := Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso_natural_source S a I
   rw [ha] at hA
   simp only [CategoryTheory.Functor.map_comp, op_comp, NatTrans.comp_app,
     Category.assoc] at hA
-  have hB := derivedSheafHomPushforwardModelIso_natural_source S ρ I
+  have hB := Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso_natural_source S ρ I
   exact hA.trans ((Category.assoc _ _ _).symm.trans
-    ((congrArg (fun t : _ ⟶ _ => t ≫ (modulePushforward S.i).mapDerivedCategory.map
+    ((congrArg (fun t : _ ⟶ _ => t ≫ (Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategory.map
           (((Stacks.SheafOfModules.derivedSheafHom S.Z.sheaf).map α.op).app
             (S.derivedSheafHomExactSupport.obj (DerivedCategory.Q.obj I))))
         hB.symm).trans
@@ -609,60 +609,60 @@ private theorem derivedSheafHomPushforwardModelIso_natural_source_comp_resolutio
 
 /-- The source-naturality for an arbitrary derived morphism, by cancelling the invertible
 contribution of the resolution. -/
-private theorem derivedSheafHomPushforwardModelIso_natural_source_of_resolution
-    {A B J : CochainComplex (SheafOfModules.{u} (structureSheafRing S.Z)) ℤ} [J.IsKInjective]
+private theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso_natural_source_of_resolution
+    {A B J : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) ℤ} [J.IsKInjective]
     (ρ : B ⟶ J) (hρ : IsIso (DerivedCategory.Q.map ρ))
     (α : DerivedCategory.Q.obj A ⟶ DerivedCategory.Q.obj B)
-    (I : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ) [I.IsKInjective] :
+    (I : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ℤ) [I.IsKInjective] :
     ((Stacks.SheafOfModules.derivedSheafHom S.X.sheaf).map
-            ((modulePushforward S.i).mapDerivedCategory.map α).op).app
+            ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategory.map α).op).app
           (DerivedCategory.Q.obj I) ≫
-        (derivedSheafHomPushforwardModelIso S A I).hom =
-      (derivedSheafHomPushforwardModelIso S B I).hom ≫
-        (modulePushforward S.i).mapDerivedCategory.map
+        (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso S A I).hom =
+      (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso S B I).hom ≫
+        (Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategory.map
           (((Stacks.SheafOfModules.derivedSheafHom S.Z.sheaf).map α.op).app
             (S.derivedSheafHomExactSupport.obj (DerivedCategory.Q.obj I))) := by
   have := hρ
   have : IsIso (((Stacks.SheafOfModules.derivedSheafHom S.X.sheaf).map
-      ((modulePushforward S.i).mapDerivedCategory.map (DerivedCategory.Q.map ρ)).op).app
+      ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategory.map (DerivedCategory.Q.map ρ)).op).app
         (DerivedCategory.Q.obj I)) :=
     (((Stacks.SheafOfModules.derivedSheafHom S.X.sheaf).mapIso
-      (Iso.op ((modulePushforward S.i).mapDerivedCategory.mapIso
+      (Iso.op ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategory.mapIso
         (asIso (DerivedCategory.Q.map ρ))))).app (DerivedCategory.Q.obj I)).isIso_hom
   exact (cancel_epi _).mp
-    (derivedSheafHomPushforwardModelIso_natural_source_comp_resolution S ρ α I)
+    (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso_natural_source_comp_resolution S ρ α I)
 
 /-- **Naturality of the identification on K-injective representatives for an arbitrary morphism
 of the derived category between the classes of two cochain complexes.** The chosen functorial
 K-injective resolution of the target supplies the resolution the argument needs. -/
-theorem derivedSheafHomPushforwardModelIso_natural_source_derived
-    {A B : CochainComplex (SheafOfModules.{u} (structureSheafRing S.Z)) ℤ}
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso_natural_source_derived
+    {A B : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) ℤ}
     (α : DerivedCategory.Q.obj A ⟶ DerivedCategory.Q.obj B)
-    (I : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ) [I.IsKInjective] :
+    (I : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ℤ) [I.IsKInjective] :
     ((Stacks.SheafOfModules.derivedSheafHom S.X.sheaf).map
-            ((modulePushforward S.i).mapDerivedCategory.map α).op).app
+            ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategory.map α).op).app
           (DerivedCategory.Q.obj I) ≫
-        (derivedSheafHomPushforwardModelIso S A I).hom =
-      (derivedSheafHomPushforwardModelIso S B I).hom ≫
-        (modulePushforward S.i).mapDerivedCategory.map
+        (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso S A I).hom =
+      (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso S B I).hom ≫
+        (Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategory.map
           (((Stacks.SheafOfModules.derivedSheafHom S.Z.sheaf).map α.op).app
             (S.derivedSheafHomExactSupport.obj (DerivedCategory.Q.obj I))) :=
-  derivedSheafHomPushforwardModelIso_natural_source_of_resolution S
+  Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso_natural_source_of_resolution S
     ((Stacks.Injectives.kInjectiveResolutionInclusion
-      (SheafOfModules.{u} (structureSheafRing S.Z))).app B)
+      (SheafOfModules.{u} (Stacks.structureSheafRing S.Z))).app B)
     (by rw [DerivedCategory.isIso_Q_map_iff_quasiIso]; infer_instance) α I
 
 /-- The component of the isomorphism of [Stacks, Tag 0E2I] at the class of a K-injective cochain
 complex is the identification on K-injective representatives. Together with naturality this
 determines the isomorphism. -/
-theorem derivedSheafHomPushforwardNatIso_app
-    (M : DerivedCategory (SheafOfModules.{u} (structureSheafRing S.Z)))
-    (I : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ) [I.IsKInjective] :
-    (derivedSheafHomPushforwardNatIso S M).hom.app (DerivedCategory.Q.obj I) =
-      (derivedSheafHomPushforwardObjModelIso S M I).hom := by
-  dsimp only [derivedSheafHomPushforwardNatIso, derivedSheafHomPushforwardObjModelIso,
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardNatIso_app
+    (M : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.Z)))
+    (I : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ℤ) [I.IsKInjective] :
+    (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardNatIso S M).hom.app (DerivedCategory.Q.obj I) =
+      (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardObjModelIso S M I).hom := by
+  dsimp only [Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardNatIso, Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardObjModelIso,
     Iso.trans_hom, Iso.symm_hom, Iso.app_hom, Iso.app_inv, NatTrans.comp_app]
-  rw [derivedSheafHomPushforwardCochainNatIso_app]
+  rw [Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardCochainNatIso_app]
 
 /-- **The isomorphism of [Stacks, Tag 0E2I] at the class of a cochain complex, evaluated at the
 class of a K-injective complex, is the identification on K-injective representatives of that
@@ -672,25 +672,25 @@ very complex** — not only of the complex chosen by `CategoryTheory.Functor.obj
 an arbitrary source is the identification at an unknown complex conjugated by an unknown derived
 isomorphism. The source-naturality for derived morphisms moves it to the given complex, the two
 conjugating isomorphisms cancelling. -/
-theorem derivedSheafHomPushforwardNatIso_app_cochain
-    (M₀ : CochainComplex (SheafOfModules.{u} (structureSheafRing S.Z)) ℤ)
-    (I : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ) [I.IsKInjective] :
-    (derivedSheafHomPushforwardNatIso S (DerivedCategory.Q.obj M₀)).hom.app
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardNatIso_app_cochain
+    (M₀ : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) ℤ)
+    (I : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ℤ) [I.IsKInjective] :
+    (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardNatIso S (DerivedCategory.Q.obj M₀)).hom.app
         (DerivedCategory.Q.obj I) =
-      (derivedSheafHomPushforwardModelIso S M₀ I).hom := by
+      (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso S M₀ I).hom := by
   have hgen : ((S.derivedSheafHomPushforwardRepresentative
             (DerivedCategory.Q.obj M₀)).app (DerivedCategory.Q.obj I)).hom ≫
-        (derivedSheafHomPushforwardModelIso S
+        (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso S
           (DerivedCategory.Q.objPreimage (DerivedCategory.Q.obj M₀)) I).hom =
-      (derivedSheafHomPushforwardModelIso S M₀ I).hom ≫
+      (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso S M₀ I).hom ≫
         ((S.pushforwardDerivedSheafHomExactSupportRepresentative
           (DerivedCategory.Q.obj M₀)).app (DerivedCategory.Q.obj I)).hom :=
-    derivedSheafHomPushforwardModelIso_natural_source_derived S
+    Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso_natural_source_derived S
       (DerivedCategory.Q.objObjPreimageIso (DerivedCategory.Q.obj M₀)).hom I
-  rw [derivedSheafHomPushforwardNatIso_app]
+  rw [Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardNatIso_app]
   change ((S.derivedSheafHomPushforwardRepresentative
           (DerivedCategory.Q.obj M₀)).app (DerivedCategory.Q.obj I)).hom ≫
-      (derivedSheafHomPushforwardModelIso S
+      (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso S
           (DerivedCategory.Q.objPreimage (DerivedCategory.Q.obj M₀)) I).hom ≫
         ((S.pushforwardDerivedSheafHomExactSupportRepresentative
           (DerivedCategory.Q.obj M₀)).app (DerivedCategory.Q.obj I)).inv = _
@@ -700,59 +700,59 @@ theorem derivedSheafHomPushforwardNatIso_app_cochain
             (DerivedCategory.Q.obj M₀)).app (DerivedCategory.Q.obj I)).inv) hgen).trans
       ((Category.assoc _ _ _).trans
         ((congrArg (fun t : _ ⟶ _ =>
-              (derivedSheafHomPushforwardModelIso S M₀ I).hom ≫ t)
+              (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso S M₀ I).hom ≫ t)
             ((S.pushforwardDerivedSheafHomExactSupportRepresentative
               (DerivedCategory.Q.obj M₀)).app (DerivedCategory.Q.obj I)).hom_inv_id).trans
           (Category.comp_id _))))
 
 /-- The backward component of `derivedSheafHomPushforwardNatIso_app_cochain`: an isomorphism is
 determined by its forward map. -/
-theorem derivedSheafHomPushforwardNatIso_inv_app_cochain
-    (M₀ : CochainComplex (SheafOfModules.{u} (structureSheafRing S.Z)) ℤ)
-    (I : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ) [I.IsKInjective] :
-    (derivedSheafHomPushforwardNatIso S (DerivedCategory.Q.obj M₀)).inv.app
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardNatIso_inv_app_cochain
+    (M₀ : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) ℤ)
+    (I : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ℤ) [I.IsKInjective] :
+    (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardNatIso S (DerivedCategory.Q.obj M₀)).inv.app
         (DerivedCategory.Q.obj I) =
-      (derivedSheafHomPushforwardModelIso S M₀ I).inv :=
+      (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso S M₀ I).inv :=
   (Iso.inv_eq_inv
-      ((derivedSheafHomPushforwardNatIso S (DerivedCategory.Q.obj M₀)).app
+      ((Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardNatIso S (DerivedCategory.Q.obj M₀)).app
         (DerivedCategory.Q.obj I))
-      (derivedSheafHomPushforwardModelIso S M₀ I)).mpr
-    (derivedSheafHomPushforwardNatIso_app_cochain S M₀ I)
+      (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso S M₀ I)).mpr
+    (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardNatIso_app_cochain S M₀ I)
 
 /-- **Stacks Project, Tag 0A77.** Derived sheaf Hom with exact support followed by derived
 pushforward is the derived internal Hom out of the derived pushforward of the structure sheaf of
 the closed subspace: `Ri_* R ℰom(𝒪_Z, -) ≅ R ℰom_X(Ri_* 𝒪_Z, -)`. -/
 @[stacks 0A77 "via the derived internal Hom bifunctor"]
-def derivedSheafHomExactSupportPushforwardNatIso :
-    S.derivedSheafHomExactSupport ⋙ (modulePushforward S.i).mapDerivedCategory ≅
+def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomExactSupportPushforwardNatIso :
+    S.derivedSheafHomExactSupport ⋙ (Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategory ≅
       (Stacks.SheafOfModules.derivedSheafHom S.X.sheaf).obj
-        (op ((modulePushforward S.i).mapDerivedCategory.obj
-          (RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite S.Z.sheaf)))) :=
+        (op ((Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategory.obj
+          (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite S.Z.sheaf)))) :=
   (Functor.isoWhiskerLeft S.derivedSheafHomExactSupport
-      (Functor.leftUnitor (modulePushforward S.i).mapDerivedCategory)).symm ≪≫
+      (Functor.leftUnitor (Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategory)).symm ≪≫
     (Functor.isoWhiskerLeft S.derivedSheafHomExactSupport
         (Functor.isoWhiskerRight
-          (RingedSite.derivedStructureSheafHomNatIso
+          (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso
             (Stacks.SheafOfModules.ringedSite S.Z.sheaf))
-          (modulePushforward S.i).mapDerivedCategory)).symm ≪≫
-      (derivedSheafHomPushforwardNatIso S
-        (RingedSite.derivedStructureSheaf
+          (Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategory)).symm ≪≫
+      (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardNatIso S
+        (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheaf
           (Stacks.SheafOfModules.ringedSite S.Z.sheaf))).symm
 
 /-- The isomorphism of [Stacks, Tag 0A77] is the isomorphism of [Stacks, Tag 0E2I] at the
 structure sheaf of the closed subspace, composed with the identification of the derived internal
 Hom out of the structure sheaf with the identity functor. -/
-theorem derivedSheafHomExactSupportPushforwardNatIso_app
-    (K : DerivedCategory (SheafOfModules.{u} (structureSheafRing S.X))) :
-    (derivedSheafHomExactSupportPushforwardNatIso S).hom.app K =
-      (modulePushforward S.i).mapDerivedCategory.map
-          ((RingedSite.derivedStructureSheafHomNatIso
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomExactSupportPushforwardNatIso_app
+    (K : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.X))) :
+    (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomExactSupportPushforwardNatIso S).hom.app K =
+      (Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategory.map
+          ((Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso
             (Stacks.SheafOfModules.ringedSite S.Z.sheaf)).inv.app
               (S.derivedSheafHomExactSupport.obj K)) ≫
-        (derivedSheafHomPushforwardNatIso S
-          (RingedSite.derivedStructureSheaf
+        (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardNatIso S
+          (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheaf
             (Stacks.SheafOfModules.ringedSite S.Z.sheaf))).inv.app K := by
-  dsimp only [derivedSheafHomExactSupportPushforwardNatIso, Iso.trans_hom, Iso.symm_hom,
+  dsimp only [Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomExactSupportPushforwardNatIso, Iso.trans_hom, Iso.symm_hom,
     NatTrans.comp_app, Functor.isoWhiskerLeft_inv, Functor.isoWhiskerRight_inv,
     Functor.whiskerLeft_app, Functor.whiskerRight_app]
   rw [Functor.leftUnitor_inv_app]
@@ -769,18 +769,18 @@ This is the form in which a computation of the [Stacks, Tag 0A77] isomorphism ag
 of [Stacks, Tag 0A76] can proceed: everything on the right is a named composite of
 identifications, the only one of them not determined by general nonsense being the complex-level
 [Stacks, Tag 0E2I] isomorphism `pushforwardSheafHomComplex`. -/
-theorem derivedSheafHomExactSupportPushforwardNatIso_app_isKInjective
-    (I : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ) [I.IsKInjective] :
-    (derivedSheafHomExactSupportPushforwardNatIso S).hom.app (DerivedCategory.Q.obj I) =
-      (modulePushforward S.i).mapDerivedCategory.map
-          ((RingedSite.derivedStructureSheafHomNatIso
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomExactSupportPushforwardNatIso_app_isKInjective
+    (I : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) ℤ) [I.IsKInjective] :
+    (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomExactSupportPushforwardNatIso S).hom.app (DerivedCategory.Q.obj I) =
+      (Stacks.RingedSpaceModuleAdjunction.modulePushforward S.i).mapDerivedCategory.map
+          ((Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso
             (Stacks.SheafOfModules.ringedSite S.Z.sheaf)).inv.app
               (S.derivedSheafHomExactSupport.obj (DerivedCategory.Q.obj I))) ≫
-        (derivedSheafHomPushforwardModelIso S
-          (RingedSite.structureSheafComplex
+        (Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardModelIso S
+          (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex
             (Stacks.SheafOfModules.ringedSite S.Z.sheaf)) I).inv := by
-  rw [derivedSheafHomExactSupportPushforwardNatIso_app,
-    derivedSheafHomPushforwardNatIso_inv_app_cochain]
+  rw [Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomExactSupportPushforwardNatIso_app,
+    Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomPushforwardNatIso_inv_app_cochain]
 
 end ClosedQuotientMorphismOfRingedSpaces
 

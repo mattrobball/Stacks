@@ -72,7 +72,7 @@ Tag 0FPT re-seated on the derived tensor product of Tag 06YU**, that is, for
 @[instance_reducible, sga "6 I 7.8" "special case"]
 def exactPairingDerivedDualCanonical (hK : (ringedSite Rc).IsPerfect K) :
     @ExactPairing _ _ (DerivedMonoidal.canonicalDerivedMonoidal Rc) K (derivedDual Rc K) :=
-  @exactPairingReseatOfReseat _ _ (DerivedMonoidal.derivedMonoidal Rc) _ _ _
+  @CategoryTheory.MonoidalCategory.exactPairingReseatOfReseat _ _ (DerivedMonoidal.derivedMonoidal Rc) _ _ _
     (derivedTensorMonoidalIso Rc) (DerivedMonoidal.monoidalTensorCanonicalIso Rc)
     (DerivedMonoidal.canonicalUnitIso Rc) K (derivedDual Rc K)
     (exactPairingDerivedDual Rc K hK)
@@ -97,7 +97,7 @@ def exactPairingDerivedPullbackDual (E : DerivedCategory (StructureSheafModules 
     (hE : (ringedSite Y.sheaf).IsPerfect E) :
     @ExactPairing _ _ (DerivedMonoidal.canonicalDerivedMonoidal X.sheaf)
       ((derivedPullback f).obj E) ((derivedPullback f).obj (derivedDual Y.sheaf E)) :=
-  @ExactPairing.map _ _ _ _ (DerivedMonoidal.canonicalDerivedMonoidal Y.sheaf)
+  @CategoryTheory.ExactPairing.map _ _ _ _ (DerivedMonoidal.canonicalDerivedMonoidal Y.sheaf)
     (DerivedMonoidal.canonicalDerivedMonoidal X.sheaf) (derivedPullback f)
     (Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackMonoidal f) E (derivedDual Y.sheaf E)
     (exactPairingDerivedDualCanonical Y.sheaf E hE)

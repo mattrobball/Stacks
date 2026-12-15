@@ -130,7 +130,7 @@ theorem IsValue.res {V : X.Opens} {a : Γ(X, V)} {W : X.Opens} {y : Γ(F, W)}
     (h : IsValue s a y) {W₀ : X.Opens} (hW₀ : W₀ ≤ W) :
     IsValue s a (F.presheaf.map (homOfLE hW₀).op y) := by
   intro W' h1 h2 h3
-  rw [res_res F hW₀ h1, h W' (h1.trans hW₀) h2 h3]
+  rw [GabberColimit.res_res F hW₀ h1, h W' (h1.trans hW₀) h2 h3]
 
 /-- The scalar of a value may be restricted to a smaller open. -/
 theorem IsValue.restrictScalar {V V₀ : X.Opens} {a : Γ(X, V)} {W : X.Opens} {y : Γ(F, W)}
@@ -187,7 +187,7 @@ theorem eq_zero_of_res_compl_eq_zero [F.IsQuasicoherent]
     have hDU : X.basicOpen f ≤ (I.support.compl : X.Opens) :=
       basicOpen_le_compl_support I V' hf
     have hres : F.presheaf.map (homOfLE (X.basicOpen_le f)).op y' = 0 := by
-      rw [hy', res_res F hV' (X.basicOpen_le f)]
+      rw [hy', GabberColimit.res_res F hV' (X.basicOpen_le f)]
       exact h _ _ hDU
     exact exists_pow_smul_eq_zero_of_res_eq_zero_of_isCompact F V'.property.isCompact f rfl
       (X.basicOpen_le f) y' hres
@@ -212,7 +212,7 @@ private theorem map_smul_map_map {V U P W : X.Opens} (hWP : W ≤ P) (hPV : P �
     F.presheaf.map (homOfLE hWP).op
         (X.presheaf.map (homOfLE hPV).op a • F.presheaf.map (homOfLE hPU).op s)
       = X.presheaf.map (homOfLE hWV).op a • F.presheaf.map (homOfLE hWU).op s := by
-  rw [F.map_smul, presheaf_map_map hWP hPV hWV, res_res F hPU hWP s]
+  rw [F.map_smul, presheaf_map_map hWP hPV hWV, GabberColimit.res_res F hPU hWP s]
 
 /-- A value may be recognised by its restriction to `V ⊓ (X \ V(I))`. -/
 theorem isValue_of_res_inf {V : X.Opens} {a : Γ(X, V)} {y : Γ(F, V)}
@@ -225,7 +225,7 @@ theorem isValue_of_res_inf {V : X.Opens} {a : Γ(X, V)} {y : Γ(F, V)}
     IsValue s a y := by
   intro W' h1 h2 h3
   have hWP : W' ≤ V ⊓ (I.support.compl : X.Opens) := le_inf h1 h2
-  rw [← res_res F inf_le_left hWP y, h]
+  rw [← GabberColimit.res_res F inf_le_left hWP y, h]
   exact map_smul_map_map hWP inf_le_left inf_le_right h3 h2 a s
 
 /-! ### The complement of `V(I)` inside an affine open -/
@@ -281,7 +281,7 @@ theorem exists_isValue_pow [F.IsQuasicoherent] (s : Γ(F, (I.support.compl : X.O
   set sP := F.presheaf.map (homOfLE hPU).op s with hsP
   set d := F.presheaf.map (homOfLE hPV).op y₀ - fP ^ k • sP with hdef
   have hd : F.presheaf.map (homOfLE hDfP).op d = 0 := by
-    rw [hdef, map_sub, res_res F hPV hDfP y₀, hfP, ← map_pow,
+    rw [hdef, map_sub, GabberColimit.res_res F hPV hDfP y₀, hfP, ← map_pow,
       map_smul_map_map hDfP hPV hPU hDfV hDfU, hy₀, map_pow, sub_self]
   have hbo : X.basicOpen f = X.basicOpen fP := by
     rw [hfP, Scheme.basicOpen_res]
@@ -378,8 +378,8 @@ theorem exists_isValue_of_iSup [F.IsQuasicoherent] (hFT : ∀ V : X.affineOpens,
   have eg : F.presheaf.map (homOfLE (inf_le_left : W' ⊓ W i ≤ W')).op
         (F.presheaf.map (homOfLE h1).op g)
       = F.presheaf.map (homOfLE (inf_le_right : W' ⊓ W i ≤ W i)).op (y i) := by
-    rw [res_res F h1 inf_le_left g, ← hg i]
-    exact (res_res F (hWV i) inf_le_right g).symm
+    rw [GabberColimit.res_res F h1 inf_le_left g, ← hg i]
+    exact (GabberColimit.res_res F (hWV i) inf_le_right g).symm
   have ea := map_smul_map_map (F := F) (inf_le_left : W' ⊓ W i ≤ W') h3 h2
     (inf_le_left.trans h3) (inf_le_left.trans h2) a s
   rw [map_sub, sub_eq_zero, eg, ea]
@@ -543,11 +543,11 @@ hypothesis as [Stacks, Tag 01YB] produces it for `F' = Iᵐ F`, through
 theorem noIdealTorsion_of_idealPowerAnnihilator_obj_eq_bot (I : X.IdealSheafData)
     (F : X.Modules)
     (h : ∀ (N : ℕ) (V : X.affineOpens),
-      (idealPowerAnnihilator I.unitSubmodule F N).toSubmodule.obj (op V.val)
+      (idealPowerAnnihilator (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) F N).toSubmodule.obj (op V.val)
         = (⊥ : Submodule Γ(X, V.val) Γ(F, V.val))) :
     NoIdealTorsion I F := by
   intro N V y hy
-  have hmem : y ∈ (idealPowerAnnihilator I.unitSubmodule F N).toSubmodule.obj (op V.val) :=
+  have hmem : y ∈ (idealPowerAnnihilator (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) F N).toSubmodule.obj (op V.val) :=
     (mem_idealPowerAnnihilator_affineOpen I F N V y).mpr hy
   rw [h N V] at hmem
   exact Submodule.mem_bot _ |>.mp hmem

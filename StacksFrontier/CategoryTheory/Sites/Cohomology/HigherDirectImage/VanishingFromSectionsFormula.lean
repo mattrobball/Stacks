@@ -127,7 +127,7 @@ namespace SheafOfModules
 
 /-- Sections over an object are additive: they are the evaluation of the underlying presheaf of
 modules. -/
-local instance additive_evaluation_local {C : Type u₁} [Category.{v₁} C]
+local instance _root_.Stacks.SheafOfModules.additive_evaluation_local {C : Type u₁} [Category.{v₁} C]
     {J : GrothendieckTopology C} (R : Sheaf J RingCat.{r}) (X : Cᵒᵖ) :
     (evaluation.{w} R X).Additive :=
   inferInstanceAs ((forget R ⋙ PresheafOfModules.evaluation R.obj X).Additive)
@@ -141,7 +141,7 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : S
 covering class is an epimorphism.**  The class `B` covers when every sieve containing all the
 arrows out of members of `B` is a covering sieve; then the image sieve of every section contains
 such a sieve, so the underlying morphism of abelian sheaves is locally surjective. -/
-theorem epi_of_surjective_on_covering_objects (B : C → Prop)
+theorem _root_.Stacks.SheafOfModules.epi_of_surjective_on_covering_objects (B : C → Prop)
     (hB : ∀ (U : C) (T : Sieve U), (∀ ⦃V : C⦄ (f : V ⟶ U), B V → T f) → T ∈ J U)
     {M N : SheafOfModules.{w} R} (φ : M ⟶ N)
     (hφ : ∀ V : C, B V → Function.Surjective (φ.val.app (op V))) : Epi φ := by
@@ -152,7 +152,7 @@ theorem epi_of_surjective_on_covering_objects (B : C → Prop)
 /-- **A morphism of sheaves of modules which is injective on the sections over the objects of a
 covering class is a monomorphism.**  A section killed by the morphism is killed after
 restriction to every member of the class, hence is zero by separatedness. -/
-theorem mono_of_injective_on_covering_objects (B : C → Prop)
+theorem _root_.Stacks.SheafOfModules.mono_of_injective_on_covering_objects (B : C → Prop)
     (hB : ∀ (U : C) (T : Sieve U), (∀ ⦃V : C⦄ (f : V ⟶ U), B V → T f) → T ∈ J U)
     {M N : SheafOfModules.{w} R} (φ : M ⟶ N)
     (hφ : ∀ V : C, B V → Function.Injective (φ.val.app (op V))) : Mono φ := by
@@ -206,7 +206,7 @@ The class of such `A` is effaceable for `Φ` (dimension shifting): for `0 ⟶ A 
 `I` injective the long exact sequences of the functors `Γ(x y, -)` show that `A'` is again in
 the class and that `Γ(x y, I) ⟶ Γ(x y, A')` is onto, hence so is `Γ(y, Φ I) ⟶ Γ(y, Φ A')`, and a
 morphism of sheaves onto on a covering class of objects is an epimorphism. -/
-theorem isZero_rightDerived_of_sectionsFormula
+theorem _root_.Stacks.SheafOfModules.isZero_rightDerived_of_sectionsFormula
     (Φ : SheafOfModules.{w} R ⥤ SheafOfModules.{w} R') [Φ.Additive] [PreservesFiniteLimits Φ]
     (B : D → Prop)
     (hB : ∀ (U : D) (T : Sieve U), (∀ ⦃V : D⦄ (f : V ⟶ U), B V → T f) → T ∈ K U)
@@ -229,7 +229,7 @@ theorem isZero_rightDerived_of_sectionsFormula
     Stacks.Cohomology.RightDerivedDelta.isZero_rightDerived_cokernel_and_epi
       (evaluation R (op (x y hy))) hS (hX y hy)
   refine ⟨S, hS, hI, ⟨Iso.refl _⟩, fun y hy => (key y hy).1, ?_⟩
-  refine epi_of_surjective_on_covering_objects B hB _ fun y hy => ?_
+  refine Stacks.SheafOfModules.epi_of_surjective_on_covering_objects B hB _ fun y hy => ?_
   have hsurj : Function.Surjective ((evaluation R (op (x y hy))).map S.g) :=
     (ModuleCat.epi_iff_surjective _).1 (key y hy).2
   intro s
@@ -249,7 +249,7 @@ omit [HasSheafify J AddCommGrpCat.{w}] [J.WEqualsLocallyBijective AddCommGrpCat.
 /-- **A direct image with a sections formula commutes with coproducts** as soon as sections over
 the objects `y` of the covering class and over the objects `x y` do: the comparison map
 `∐ Φ Fⱼ ⟶ Φ (∐ Fⱼ)` is then bijective on the sections over every `y`, hence an isomorphism. -/
-theorem preservesColimit_discrete_of_sectionsFormula
+theorem _root_.Stacks.SheafOfModules.preservesColimit_discrete_of_sectionsFormula
     (Φ : SheafOfModules.{w} R ⥤ SheafOfModules.{w} R')
     (B : D → Prop)
     (hB : ∀ (U : D) (T : Sieve U), (∀ ⦃V : D⦄ (f : V ⟶ U), B V → T f) → T ∈ K U)
@@ -287,9 +287,9 @@ theorem preservesColimit_discrete_of_sectionsFormula
       ((toSheaf R' ⋙ (sheafSections K AddCommGrpCat.{w}).obj (op y)).map
         (sigmaComparison Φ F))
   have : Mono (sigmaComparison Φ F) :=
-    mono_of_injective_on_covering_objects B hB _ fun y hy => (hbij y hy).1
+    Stacks.SheafOfModules.mono_of_injective_on_covering_objects B hB _ fun y hy => (hbij y hy).1
   have : Epi (sigmaComparison Φ F) :=
-    epi_of_surjective_on_covering_objects B hB _ fun y hy => (hbij y hy).2
+    Stacks.SheafOfModules.epi_of_surjective_on_covering_objects B hB _ fun y hy => (hbij y hy).2
   have : IsIso (sigmaComparison Φ F) := isIso_of_mono_of_epi _
   exact PreservesCoproduct.of_iso_comparison Φ F
 

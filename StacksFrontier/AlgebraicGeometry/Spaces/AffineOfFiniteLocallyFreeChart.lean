@@ -57,18 +57,20 @@ the cutoff category, which is the shape Stacks 03BM is stated in.
 * [Stacks Project, Tag 0416](https://stacks.math.columbia.edu/tag/0416)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Two morphisms `x y : V ⟶ U` of the big fppf site whose images under `Over.post` agree after
 composing with `π` factor through any kernel pair `t, s : R ⟶ U` of `π`. -/
 theorem exists_comp_eq_of_isPullback_post_map
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U R U' V : BigFppfOver B S hS} {t s : R ⟶ U}
     {π : (Over.post B.inclusion).obj U ⟶ (Over.post B.inclusion).obj U'}
     (hπ : IsPullback ((Over.post B.inclusion).map t) ((Over.post B.inclusion).map s) π π)
@@ -84,19 +86,19 @@ theorem exists_comp_eq_of_isPullback_post_map
 pair is represented by `t, s : R ⟶ U` is represented by any object `U'` of the site receiving
 from `U` a faithfully flat morphism of finite presentation whose kernel pair is again `t, s`. -/
 theorem exists_iso_yoneda_of_isPullback_of_isFiniteLocallyFree
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     {U R U' : BigFppfOver B S hS} (f : yoneda.obj U ⟶ F) (t s : R ⟶ U)
     (hR : IsPullback (yoneda.map t) (yoneda.map s) f f)
     (hsurj : (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f)
     (hflf : (MorphismProperty.inverseImage
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f)
     (π : (Over.post B.inclusion).obj U ⟶ (Over.post B.inclusion).obj U')
-    (hflat : Flat π.left) (hlfp : LocallyOfFinitePresentation π.left)
-    (hsurjπ : Surjective π.left)
+    (hflat : AlgebraicGeometry.Flat π.left) (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation π.left)
+    (hsurjπ : AlgebraicGeometry.Surjective π.left)
     (hπ : IsPullback ((Over.post B.inclusion).map t) ((Over.post B.inclusion).map s) π π) :
     ∃ (m : U ⟶ U') (e : F ≅ yoneda.obj U'),
       (Over.post B.inclusion).map m = π ∧ f ≫ e.hom = yoneda.map m := by
@@ -144,7 +146,7 @@ theorem exists_iso_yoneda_of_isPullback_of_isFiniteLocallyFree
     change Presheaf.IsLocallySurjective J p
     rw [hp]
     infer_instance
-  obtain ⟨hcolimM⟩ := Sheaf.nonempty_isColimitCoforkOfKernelPair tf sf pf hwp hker hlocsurj
+  obtain ⟨hcolimM⟩ := CategoryTheory.Sheaf.nonempty_isColimitCoforkOfKernelPair tf sf pf hwp hker hlocsurj
   obtain ⟨hcolimF⟩ := hcolimF
   have hpres : f ≫ ((sheafToPresheaf J (Type u)).mapIso
       (IsColimit.coconePointUniqueUpToIso hcolimF hcolimM)).hom = p :=
@@ -164,15 +166,15 @@ equivalence relation, so Stacks 03BM produces an affine scheme of the site recei
 surjective finite locally free morphism from the chart with the same kernel pair; the chart and
 that morphism then have the same coequalizer, which is the space. -/
 theorem isAffineSpace_of_isFiniteLocallyFree_affineChart
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
-    (U : BigFppfOver B S hS) (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (U : BigFppfOver B S hS) (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (q : yoneda.obj U ⟶ F)
     (hqsurj : (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     (hqflf : (MorphismProperty.inverseImage
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q) :
     IsAffineSpace B S hS F := by
   classical
@@ -187,12 +189,12 @@ theorem isAffineSpace_of_isFiniteLocallyFree_affineChart
     hqflf.property_snd q
   have hflft : Stacks.Morphisms.IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map t) :=
     hqflf.property q (yoneda.map s) t hR.flip
-  have hRaff : IsAffine ((BigFppfOver.toScheme B S hS).obj R) :=
+  have hRaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj R) :=
     isAffine_of_isFinite ((BigFppfOver.toScheme B S hS).map s)
       ((Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation
         ((BigFppfOver.toScheme B S hS).map s)).mp hflfs).1 hU
-  have _ : IsAffine ((Over.post B.inclusion).obj U).left := hU
-  have _ : IsAffine ((Over.post B.inclusion).obj R).left := hRaff
+  have _ : AlgebraicGeometry.IsAffine ((Over.post B.inclusion).obj U).left := hU
+  have _ : AlgebraicGeometry.IsAffine ((Over.post B.inclusion).obj R).left := hRaff
   have _ : Stacks.Morphisms.IsFiniteLocallyFree ((Over.post B.inclusion).map s).left := hflfs
   have _ : Stacks.Morphisms.IsFiniteLocallyFree ((Over.post B.inclusion).map t).left := hflft
   have _ : IsEquivalenceRelation ((Over.post B.inclusion).map t)
@@ -200,7 +202,7 @@ theorem isAffineSpace_of_isFiniteLocallyFree_affineChart
   obtain ⟨A, _, g, π, hsize, hflf, hsurjπ, hpb⟩ :=
     exists_quotient_of_isFiniteLocallyFree_relation S
       ((Over.post B.inclusion).map t) ((Over.post B.inclusion).map s)
-  have hAcontains : B.Contains (Spec (CommRingCat.of A)) := lt_of_le_of_lt hsize U.left.property
+  have hAcontains : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)) := lt_of_le_of_lt hsize U.left.property
   have _ := hflf
   obtain ⟨m, e, -, -⟩ :=
     exists_iso_yoneda_of_isPullback_of_isFiniteLocallyFree B S hS hF q t s hR hqsurj hqflf
@@ -208,8 +210,9 @@ theorem isAffineSpace_of_isFiniteLocallyFree_affineChart
       (Stacks.Morphisms.IsFiniteLocallyFree.flat π.left)
       (Stacks.Morphisms.IsFiniteLocallyFree.locallyOfFinitePresentation π.left) hsurjπ hpb
   exact ⟨Over.mk (⟨g⟩ : B.obj hAcontains ⟶ B.obj hS), inferInstanceAs
-    (IsAffine (Spec (CommRingCat.of A))), ⟨e⟩⟩
+    (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of A))), ⟨e⟩⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

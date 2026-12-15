@@ -66,25 +66,27 @@ from meeting the fibre over `u` in a point above `x`.
 * [Stacks Project, Tag 082H](https://stacks.math.columbia.edu/tag/082H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /- Instance search for pullbacks of presheaves on `BigFppfOver B S hS` times out under Lean
 v4.35.0; supply the functor-category instances. -/
-local instance (priority := high) {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+local instance (priority := high) {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   functorCategoryHasLimitsOfShape
 
-local instance (priority := high) {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+local instance (priority := high) {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Y Z W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : Y ⟶ W) (g : Z ⟶ W) : HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit (cospan f g)
 
-local instance (priority := high) {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+local instance (priority := high) {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (J : Type) : HasLimitsOfShape (Discrete J) ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   functorCategoryHasLimitsOfShape
 
@@ -118,13 +120,13 @@ private lemma subfunctorPreimageIso_hom_ι_comp {C : Type v} [Category.{w} C]
 /-- A subspace whose inclusion satisfies an isomorphism-stable property keeps both after taking
 its preimage along the inverse of an isomorphism of presheaves. -/
 private theorem subspace_preimage_iso
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (Q : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u)) [Q.RespectsIso]
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F ≅ G) (W : Subfunctor F)
     (hW : IsAlgebraicSpace B S hS W.toFunctor ∧ Q W.ι) :
     IsAlgebraicSpace B S hS (W.preimage e.inv).toFunctor ∧ Q (W.preimage e.inv).ι := by
   let wIso := subfunctorPreimageIso e W
-  exact ⟨_root_.AlgebraicGeometry.isAlgebraicSpace_of_iso B S hS wIso hW.1,
+  exact ⟨AlgebraicGeometry.isAlgebraicSpace_of_iso B S hS wIso hW.1,
     subfunctorPreimageIso_hom_ι_comp e W ▸
       MorphismProperty.RespectsIso.postcomp Q e.hom _
         (MorphismProperty.RespectsIso.precomp Q wIso.hom W.ι hW.2)⟩
@@ -132,7 +134,7 @@ private theorem subspace_preimage_iso
 /-- An open subspace stays an open subspace after taking its preimage along the inverse of an
 isomorphism of presheaves. -/
 private theorem openSubspace_preimage_iso
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F ≅ G)
     (W : Subfunctor F) (hW : IsOpenSubspace B S hS W) :
     IsOpenSubspace B S hS (W.preimage e.inv) :=
@@ -141,7 +143,7 @@ private theorem openSubspace_preimage_iso
 /-- A closed subspace stays a closed subspace after taking its preimage along the inverse of an
 isomorphism of presheaves. -/
 private theorem closedSubspace_preimage_iso
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F ≅ G)
     (W : Subfunctor F) (hW : IsClosedSubspace B S hS W) :
     IsClosedSubspace B S hS (W.preimage e.inv) :=
@@ -149,7 +151,7 @@ private theorem closedSubspace_preimage_iso
 
 /-- Precomposing a finite morphism of algebraic spaces with an isomorphism keeps it finite. -/
 private theorem finite_precomp_iso
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F ≅ G)
     (m : G ⟶ T) (hm : IsFinite B S hS m)
     (m' : F ⟶ T) (hcomp : e.hom ≫ m = m') :
@@ -207,35 +209,35 @@ private theorem sheafify_preimage_iso
     simpa using hmem
 
 private theorem range_sigmaDesc_ite_ι
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (W V : Subfunctor F) :
-    Subfunctor.range (Sigma.desc fun b : ULift.{u} Bool => (if b.down then V else W).ι) =
+    Subfunctor.range (Limits.Sigma.desc fun b : ULift.{u} Bool => (if b.down then V else W).ι) =
       W ⊔ V := by
   apply le_antisymm
   · let d : (∐ fun b : ULift.{u} Bool => (if b.down then V else W).toFunctor) ⟶
         (W ⊔ V).toFunctor :=
-      Sigma.desc fun b => Subfunctor.homOfLe (by
+      Limits.Sigma.desc fun b => Subfunctor.homOfLe (by
         cases b with
         | up b => cases b <;> simp)
     have hfactor : d ≫ (W ⊔ V).ι =
-        Sigma.desc fun b : ULift.{u} Bool => (if b.down then V else W).ι := by
+        Limits.Sigma.desc fun b : ULift.{u} Bool => (if b.down then V else W).ι := by
       apply Sigma.hom_ext
       intro b
       simp [d]
     rw [← hfactor]
     exact Subfunctor.range_comp_le _ _ |>.trans (by simp)
   · have h : ∀ b : ULift.{u} Bool, Subfunctor.range (if b.down then V else W).ι ≤
-        Subfunctor.range (Sigma.desc fun b : ULift.{u} Bool => (if b.down then V else W).ι) :=
+        Subfunctor.range (Limits.Sigma.desc fun b : ULift.{u} Bool => (if b.down then V else W).ι) :=
       fun b => by
         simpa using Subfunctor.range_comp_le
           (Sigma.ι (fun b : ULift.{u} Bool => (if b.down then V else W).toFunctor) b)
-          (Sigma.desc fun b : ULift.{u} Bool => (if b.down then V else W).ι)
+          (Limits.Sigma.desc fun b : ULift.{u} Bool => (if b.down then V else W).ι)
     exact sup_le (by simpa using h (.up false)) (by simpa using h (.up true))
 
 /-- Two open subspaces whose supremum sheafifies to everything cover the points of the ambient
 algebraic space. -/
 private theorem point_lifts_to_clopen_partition
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F)
     (W V : Subfunctor F) (hWo : IsOpenSubspace B S hS W)
@@ -247,11 +249,11 @@ private theorem point_lifts_to_clopen_partition
   let pieces : ULift.{u} Bool → Subfunctor F := fun b => if b.down then V else W
   have hpiecesOpen : ∀ b, IsOpenSubspace B S hS (pieces b) := by
     rintro ⟨_ | _⟩ <;> simpa [pieces]
-  have hrange : Subfunctor.range (Sigma.desc fun b => (pieces b).ι) = W ⊔ V :=
+  have hrange : Subfunctor.range (Limits.Sigma.desc fun b => (pieces b).ι) = W ⊔ V :=
     range_sigmaDesc_ite_ι B S hS W V
   have hloc : Presheaf.IsLocallySurjective
       (BigFppfOver.topology B S hS)
-      (Sigma.desc fun b => (pieces b).ι) := by
+      (Limits.Sigma.desc fun b => (pieces b).ι) := by
     rwa [Presheaf.isLocallySurjective_iff_range_sheafify_eq_top', hrange]
   have hpoints := (isZariskiCover_iff_iUnion_points B S hS F hF (ULift.{u} Bool) pieces
     hpiecesOpen).mp ⟨hpiecesOpen, hloc⟩
@@ -263,7 +265,7 @@ private theorem point_lifts_to_clopen_partition
 /-- The two sheafification identities of a clopen decomposition are inherited by the preimages of
 the two pieces along the inverse of an isomorphism of sheaves. -/
 private theorem sheafify_decomposition_preimage
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : Presieve.IsSheaf (BigFppfOver.topology B S hS) F)
     (hG : Presieve.IsSheaf (BigFppfOver.topology B S hS) G)
@@ -300,7 +302,7 @@ private theorem sheafify_decomposition_preimage
 piece with prescribed images under two morphisms, are inherited by the preimage of the piece along
 the inverse of an isomorphism of presheaves. -/
 private theorem isFinite_preimage_and_exists_point
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G T₁ T₂ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F ≅ G)
     (V : Subfunctor F) (a : G ⟶ T₁) (b : G ⟶ T₂) (m₁ : F ⟶ T₁) (m₂ : F ⟶ T₂)
     (ha : e.hom ≫ a = m₁) (hb : e.hom ≫ b = m₂)
@@ -337,7 +339,7 @@ private theorem isFinite_preimage_and_exists_point
 
 private theorem exists_iso_pullback_comp {C : Type v} [Category.{w} C] [HasPullbacks C]
     {X Y A A₁ : C} (f : X ⟶ Y) (g : A ⟶ Y) (k : A₁ ⟶ A) :
-    ∃ e : pullback k (pullback.snd f g) ≅ pullback (k ≫ g) f,
+    ∃ e : Limits.pullback k (pullback.snd f g) ≅ Limits.pullback (k ≫ g) f,
       e.hom ≫ pullback.fst (k ≫ g) f = pullback.fst k (pullback.snd f g) ∧
       e.hom ≫ pullback.snd (k ≫ g) f = pullback.snd k (pullback.snd f g) ≫ pullback.fst f g :=
   ⟨pullbackSymmetry _ _ ≪≫ pullbackLeftPullbackSndIso f g k ≪≫ pullbackSymmetry _ _,
@@ -346,7 +348,7 @@ private theorem exists_iso_pullback_comp {C : Type v} [Category.{w} C] [HasPullb
 /-- A clopen decomposition with a finite piece avoiding a point on its complement is carried along
 an isomorphism of algebraic spaces compatible with two morphisms. -/
 private theorem exists_clopen_part_of_iso
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G T₁ T₂ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G) (e : F ≅ G)
     (a : G ⟶ T₁) (b : G ⟶ T₂) (m₁ : F ⟶ T₁) (m₂ : F ⟶ T₂)
@@ -381,7 +383,7 @@ open-and-closed parts, one of them finite over the neighbourhood and containing 
 `x`. -/
 @[stacks 0ADU]
 public theorem exists_etale_finite_clopen_part
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (x : points B S hS X.obj)
     (hft : IsLocallyOfFiniteType B S hS f.hom)
@@ -389,7 +391,7 @@ public theorem exists_etale_finite_clopen_part
     (hqf : IsQuasiFiniteAt B S hS f.hom x) :
     ∃ (U : AlgebraicSpaces B S hS) (g : U ⟶ Y)
       (u : points B S hS U.obj)
-      (W V : Subfunctor (pullback g.hom f.hom)),
+      (W V : Subfunctor (Limits.pullback g.hom f.hom)),
       IsEtale B S hS g.hom ∧
       pointsMap B S hS U.obj g.hom u = pointsMap B S hS X.obj f.hom x ∧
       IsOpenSubspace B S hS W ∧
@@ -397,7 +399,7 @@ public theorem exists_etale_finite_clopen_part
       IsOpenSubspace B S hS V ∧
       IsClosedSubspace B S hS V ∧
       (W ⊔ V).sheafify (BigFppfOver.topology B S hS) = ⊤ ∧
-      W ⊓ V = (⊥ : Subfunctor (pullback g.hom f.hom)).sheafify
+      W ⊓ V = (⊥ : Subfunctor (Limits.pullback g.hom f.hom)).sheafify
         (BigFppfOver.topology B S hS) ∧
       IsFinite B S hS (V.ι ≫ pullback.fst g.hom f.hom) ∧
       ∃ v : points B S hS V.toFunctor,
@@ -435,18 +437,18 @@ public theorem exists_etale_finite_clopen_part
   let g' : U₁ ⟶ Y := kS ≫ g
   obtain ⟨z, hzU, hzP⟩ := exists_point_of_isPullback B S hS
     (AlgebraicSpaces.isPullback_fiberProduct B S hS kS p) u₁ x' (hku.trans hxA.symm)
-  change points B S hS (pullback k p.hom) at z
-  change pointsMap B S hS (pullback k p.hom) (pullback.fst k p.hom) z = u₁ at hzU
-  change pointsMap B S hS (pullback k p.hom) (pullback.snd k p.hom) z = x' at hzP
-  obtain ⟨e, eFst, eSnd⟩ : ∃ e : pullback k p.hom ≅ pullback g'.hom f.hom,
+  change points B S hS (Limits.pullback k p.hom) at z
+  change pointsMap B S hS (Limits.pullback k p.hom) (pullback.fst k p.hom) z = u₁ at hzU
+  change pointsMap B S hS (Limits.pullback k p.hom) (pullback.snd k p.hom) z = x' at hzP
+  obtain ⟨e, eFst, eSnd⟩ : ∃ e : Limits.pullback k p.hom ≅ Limits.pullback g'.hom f.hom,
       e.hom ≫ pullback.fst g'.hom f.hom = pullback.fst k p.hom ∧
       e.hom ≫ pullback.snd g'.hom f.hom = pullback.snd k p.hom ≫ pullback.fst f.hom g.hom :=
     exists_iso_pullback_comp f.hom g.hom k
   obtain ⟨W', V', hW'o, hW'c, hV'o, hV'c, hparts', hdisj', hfinite', v', hv'snd, hv'fst⟩ :=
     exists_clopen_part_of_iso B S hS
-      (_root_.AlgebraicGeometry.isAlgebraicSpace_pullback B S hS k p.hom U₁.property
+      (isAlgebraicSpace_pullback B S hS k p.hom U₁.property
         P.property Aspace.property)
-      (_root_.AlgebraicGeometry.isAlgebraicSpace_pullback B S hS g'.hom f.hom U₁.property
+      (isAlgebraicSpace_pullback B S hS g'.hom f.hom U₁.property
         X.property Y.property)
       e _ _ _ _ eFst eSnd W V hWo hWc hVo hVc hparts hdisj hfinite z fun w hw =>
         hWpoints w (by rw [pointsMap_comp_apply, hw, hzU]) 0
@@ -466,3 +468,4 @@ public theorem exists_etale_finite_clopen_part
 end AlgebraicGeometry.Space
 
 end
+end Stacks

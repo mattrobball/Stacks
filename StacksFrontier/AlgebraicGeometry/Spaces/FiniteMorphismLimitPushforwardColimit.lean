@@ -27,15 +27,17 @@ the morphisms `Y ⟶ Y_i` are then closed immersions.
 * [Stacks Project, Tag 086Z](https://stacks.math.columbia.edu/tag/086Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Every projection of a limit cone over a cofiltered diagram of monomorphisms is a
 monomorphism. -/
@@ -153,7 +155,7 @@ theorem exists_affineOver_limit_pushforwardColimit_of_isFinite
     infer_instance
   have : IsFiltered I := inferInstance
   have : IsCofiltered Iᵒᵖ := inferInstance
-  have : IsConnected Iᵒᵖ := IsCofiltered.isConnected Iᵒᵖ
+  have : CategoryTheory.IsConnected Iᵒᵖ := IsCofiltered.isConnected Iᵒᵖ
   obtain ⟨⟨hpre⟩, hclosed⟩ :=
     nonempty_isLimit_affineOverToOver_of_mono DA cu hculim hZfin hDAfin hDAmono
   have hpsh : IsLimit ((affineOverToOver B S hS Y' ⋙ Over.forget Y).mapCone cu) :=
@@ -221,3 +223,4 @@ theorem exists_affineOver_limit_pushforwardColimit_of_isFinite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

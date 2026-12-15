@@ -127,13 +127,15 @@ chooses `Λ` large enough to accommodate the sections of both sheaves.
 * [Stacks Project, Tag 0BYX](https://stacks.math.columbia.edu/tag/0BYX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe s t a m v u t' a' m' v' u' d e d' e'
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 /-! ### The section algebras and the quasi-coherence condition -/
 
@@ -152,7 +154,7 @@ adjunction to derived restriction of scalars. -/
 structure SectionData (Λ : Type s) [CommRing Λ] {A : DifferentialGradedAlgebra.{t, a} R}
     {D : Type d} [Category.{e} D] (gA : GoodModuleData.{t, a, m, v, u, d, e} A D) where
   /-- The differential graded algebra `A(U)` of sections of `A` over `U`. -/
-  algebra : Cᵒᵖ → _root_.DifferentialGradedAlgebra.{s, s} Λ
+  algebra : Cᵒᵖ → Stacks.DifferentialGradedAlgebra.{s, s} Λ
   /-- The degree-`n` part of `A(U)` is the group of sections of `A^n` over `U`. -/
   degree (U : Cᵒᵖ) (n : ℤ) : (algebra U).grading n ≃+ (A.complex.X n).val.obj U
   /-- The identification carries the differential of `A(U)` to the differential of `A`. -/
@@ -179,7 +181,7 @@ structure SectionData (Λ : Type s) [CommRing Λ] {A : DifferentialGradedAlgebra
   /-- The sections `M(U)` over `U` of a differential graded `A`-module, as a differential graded
   `A(U)`-module. -/
   moduleSections (U : Cᵒᵖ) :
-    DifferentialGradedModule.{t, a, m} A ⥤ _root_.DifferentialGradedModule.{s, s, s} (algebra U)
+    DifferentialGradedModule.{t, a, m} A ⥤ Stacks.DifferentialGradedModule.{s, s, s} (algebra U)
   /-- The degree-`n` part of `M(U)` is the group of sections of `M^n` over `U`. -/
   moduleDegree (U : Cᵒᵖ) (M : DifferentialGradedModule.{t, a, m} A) (n : ℤ) :
     ((moduleSections U).obj M).grading n ≃+ (M.complex.X n).val.obj U
@@ -204,18 +206,18 @@ structure SectionData (Λ : Type s) [CommRing Λ] {A : DifferentialGradedAlgebra
         ((moduleSections U).map f).map_grading n (x : ((moduleSections U).obj M).M) x.property⟩ =
       (f.toHomologicalComplex.f n).val.app U (moduleDegree U M n x)
   /-- Derived sections `RΓ(U, -) : D(A, d) ⥤ D(A(U), d)` over an object of the site. -/
-  derivedSections (U : Cᵒᵖ) : D ⥤ _root_.DifferentialGradedModule.derivedCategory' (algebra U)
+  derivedSections (U : Cᵒᵖ) : D ⥤ Stacks.DifferentialGradedModule.derivedCategory' (algebra U)
   /-- On the image in `D(A, d)` of a differential graded module `M`, the derived sections over `U`
   are the class of the differential graded `A(U)`-module `M(U)`. -/
   derivedSectionsIso (U : Cᵒᵖ) :
     HomotopyCategory.quotient A ⋙ gA.localization ⋙ derivedSections U ≅
-      moduleSections U ⋙ _root_.DifferentialGradedModule.toHomotopyCategory.{s, s, s}
+      moduleSections U ⋙ Stacks.DifferentialGradedModule.toHomotopyCategory.{s, s, s}
           (algebra U) ⋙
-        (_root_.DifferentialGradedModule.quasiIsomorphisms' (algebra U)).Q
+        (Stacks.DifferentialGradedModule.quasiIsomorphisms' (algebra U)).Q
   /-- Restriction of sections `M(V) ⟶ M(U)_{A(V)}` along a morphism of `Cᵒᵖ`. -/
   moduleRestriction {U V : Cᵒᵖ} (a : V ⟶ U) (M : DifferentialGradedModule.{t, a, m} A) :
     (moduleSections V).obj M ⟶
-      _root_.DifferentialGradedModule.restrictScalars (restriction a) ((moduleSections U).obj M)
+      Stacks.DifferentialGradedModule.restrictScalars (restriction a) ((moduleSections U).obj M)
   /-- The identification carries restriction of sections to the restriction maps of `M`. -/
   moduleRestriction_degree {U V : Cᵒᵖ} (a : V ⟶ U) (M : DifferentialGradedModule.{t, a, m} A)
       (n : ℤ) (x : ((moduleSections V).obj M).grading n) :
@@ -226,31 +228,31 @@ structure SectionData (Λ : Type s) [CommRing Λ] {A : DifferentialGradedAlgebra
   `Cᵒᵖ`. -/
   restrictionMap {U V : Cᵒᵖ} (a : V ⟶ U) :
     derivedSections V ⟶ derivedSections U ⋙
-      _root_.DifferentialGradedModule.derivedRestriction (restriction a)
+      Stacks.DifferentialGradedModule.derivedRestriction (restriction a)
   /-- On the image of a differential graded module the derived restriction map is restriction of
   sections, read through the identifications of the derived sections and the factorization of
   derived restriction of scalars. -/
   restrictionMap_moduleSections {U V : Cᵒᵖ} (a : V ⟶ U)
       (M : DifferentialGradedModule.{t, a, m} A) :
     (derivedSectionsIso V).hom.app M ≫
-        (_root_.DifferentialGradedModule.quasiIsomorphisms' (algebra V)).Q.map
-          ((_root_.DifferentialGradedModule.toHomotopyCategory.{s, s, s} (algebra V)).map
+        (Stacks.DifferentialGradedModule.quasiIsomorphisms' (algebra V)).Q.map
+          ((Stacks.DifferentialGradedModule.toHomotopyCategory.{s, s, s} (algebra V)).map
             (moduleRestriction a M)) =
       (restrictionMap a).app (gA.localization.obj ((HomotopyCategory.quotient A).obj M)) ≫
-        (_root_.DifferentialGradedModule.derivedRestriction (restriction a)).map
+        (Stacks.DifferentialGradedModule.derivedRestriction (restriction a)).map
           ((derivedSectionsIso U).hom.app M) ≫
-        (_root_.DifferentialGradedModule.derivedRestrictionFactorization
+        (Stacks.DifferentialGradedModule.derivedRestrictionFactorization
             (restriction a)).hom.app
-          ((_root_.DifferentialGradedModule.toHomotopyCategory.{s, s, s} (algebra U)).obj
+          ((Stacks.DifferentialGradedModule.toHomotopyCategory.{s, s, s} (algebra U)).obj
             ((moduleSections U).obj M))
   /-- Derived base change `- ⊗^𝐋_{A(V)} A(U)` along a restriction homomorphism. -/
   baseChange {U V : Cᵒᵖ} (a : V ⟶ U) :
-    _root_.DifferentialGradedModule.derivedCategory' (algebra V) ⥤
-      _root_.DifferentialGradedModule.derivedCategory' (algebra U)
+    Stacks.DifferentialGradedModule.derivedCategory' (algebra V) ⥤
+      Stacks.DifferentialGradedModule.derivedCategory' (algebra U)
   /-- The base change is the left adjoint of derived restriction of scalars, which determines it
   up to unique natural isomorphism. -/
   baseChangeAdj {U V : Cᵒᵖ} (a : V ⟶ U) :
-    baseChange a ⊣ _root_.DifferentialGradedModule.derivedRestriction (restriction a)
+    baseChange a ⊣ Stacks.DifferentialGradedModule.derivedRestriction (restriction a)
 
 variable {Λ : Type s} [CommRing Λ] {A : DifferentialGradedAlgebra.{t, a} R} {D : Type d}
   [Category.{e} D] {gA : GoodModuleData.{t, a, m, v, u, d, e} A D}
@@ -346,12 +348,12 @@ structure MorphismSectionData (F : C' ⥤ C) (sd : SectionData Λ gA) (sd' : Sec
       (sd'.restriction a').toAlgebraHom ((structureHom V').toAlgebraHom x)
   /-- Derived base change `- ⊗^𝐋_{A(F U')} A'(U')` along the structure homomorphism at `U'`. -/
   baseChange (U' : C'ᵒᵖ) :
-    _root_.DifferentialGradedModule.derivedCategory' (sd.algebra (F.op.obj U')) ⥤
-      _root_.DifferentialGradedModule.derivedCategory' (sd'.algebra U')
+    Stacks.DifferentialGradedModule.derivedCategory' (sd.algebra (F.op.obj U')) ⥤
+      Stacks.DifferentialGradedModule.derivedCategory' (sd'.algebra U')
   /-- The base change is the left adjoint of derived restriction of scalars along the structure
   homomorphism, which determines it up to unique natural isomorphism. -/
   adj (U' : C'ᵒᵖ) :
-    baseChange U' ⊣ _root_.DifferentialGradedModule.derivedRestriction (structureHom U')
+    baseChange U' ⊣ Stacks.DifferentialGradedModule.derivedRestriction (structureHom U')
 
 variable {F : C' ⥤ C} {sd : SectionData Λ gA} {sd' : SectionData Λ gA'}
 
@@ -362,21 +364,21 @@ along the structure homomorphism at `V'`, with base change along the structure h
 def restrictionMate (msd : MorphismSectionData F sd sd') {U' V' : C'ᵒᵖ} (a' : V' ⟶ U')
     (sq : sd.baseChange (F.op.map a') ⋙ msd.baseChange U' ≅
       msd.baseChange V' ⋙ sd'.baseChange a') :
-    _root_.DifferentialGradedModule.derivedRestriction (sd.restriction (F.op.map a')) ⋙
+    Stacks.DifferentialGradedModule.derivedRestriction (sd.restriction (F.op.map a')) ⋙
         msd.baseChange V' ⟶
       msd.baseChange U' ⋙
-        _root_.DifferentialGradedModule.derivedRestriction (sd'.restriction a') :=
+        Stacks.DifferentialGradedModule.derivedRestriction (sd'.restriction a') :=
   mateEquiv (sd.baseChangeAdj (F.op.map a')) (sd'.baseChangeAdj a') sq.inv
 
 /-- The unit identity exhibiting `restrictionMate` as a mate of the inverse base-change square. -/
 theorem unit_restrictionMate (msd : MorphismSectionData F sd sd') {U' V' : C'ᵒᵖ} (a' : V' ⟶ U')
     (sq : sd.baseChange (F.op.map a') ⋙ msd.baseChange U' ≅
       msd.baseChange V' ⋙ sd'.baseChange a')
-    (Y : _root_.DifferentialGradedModule.derivedCategory' (sd.algebra (F.op.obj V'))) :
+    (Y : Stacks.DifferentialGradedModule.derivedCategory' (sd.algebra (F.op.obj V'))) :
     (msd.baseChange V').map ((sd.baseChangeAdj (F.op.map a')).unit.app Y) ≫
         (restrictionMate msd a' sq).app ((sd.baseChange (F.op.map a')).obj Y) =
       (sd'.baseChangeAdj a').unit.app ((msd.baseChange V').obj Y) ≫
-        (_root_.DifferentialGradedModule.derivedRestriction (sd'.restriction a')).map
+        (Stacks.DifferentialGradedModule.derivedRestriction (sd'.restriction a')).map
           (sq.inv.app Y) :=
   unit_mateEquiv _ _ _ Y
 
@@ -402,7 +404,7 @@ structure DerivedPullbackSectionData (msd : MorphismSectionData F sd sd')
   `Lg^*K` to those of `K`, transported along `restrictionMate`. -/
   sectionsIso_restrictionMap {U' V' : C'ᵒᵖ} (a' : V' ⟶ U') (K : D) :
     (sd'.restrictionMap a').app (Lg.derived.obj K) ≫
-        (_root_.DifferentialGradedModule.derivedRestriction (sd'.restriction a')).map
+        (Stacks.DifferentialGradedModule.derivedRestriction (sd'.restriction a')).map
           ((sectionsIso U').hom.app K) =
       (sectionsIso V').hom.app K ≫
         (msd.baseChange V').map ((sd.restrictionMap (F.op.map a')).app K) ≫
@@ -461,3 +463,4 @@ end Pullback
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

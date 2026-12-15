@@ -45,6 +45,7 @@ geometric point lying on the open subspace of an elementary distinguished square
 really is arbitrary.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -52,6 +53,7 @@ open CategoryTheory CategoryTheory.Limits
 universe v u
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasBinaryBiproducts C]
   {M N V A : C} (a : M ⟶ N) (b : M ⟶ V) (g : N ⟶ A) (d : V ⟶ A)
@@ -152,3 +154,4 @@ theorem mayerVietoris_shortExact_of_isZero (hM : IsZero M) (hN : IsZero N) [IsIs
 end CategoryTheory.ShortComplex
 
 end
+end Stacks

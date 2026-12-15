@@ -39,7 +39,7 @@ algebraic stack.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
-open Deformation.Artin AlgebraicGeometry.Stack
+open _root_.Stacks.Deformation.Artin _root_.Stacks.AlgebraicGeometry.Stack
 
 universe u w w'
 
@@ -53,29 +53,29 @@ variable {A : Type u} [CommRing A]
 
 /-- The base change of the `n`-th thickening along an equality of ideals. -/
 def pullbackAdicIso {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) {I J : Ideal A} (h : I = J) (n : ℕ)
-    (g : adicThickening A I n ⟶ Spec (.of A)) (hg : g = adicThickeningι A I n) :
-    pullback f g ≅ pullback f (adicThickeningι A J n) := by
+    (g : AlgebraicGeometry.adicThickening A I n ⟶ Spec (.of A)) (hg : g = AlgebraicGeometry.adicThickeningι A I n) :
+    Limits.pullback f g ≅ Limits.pullback f (AlgebraicGeometry.adicThickeningι A J n) := by
   subst h hg
   exact Iso.refl _
 
 /-- The thickening for an ideal equal to `I`. -/
 def adicThickeningIsoOfEq {I J : Ideal A} (h : I = J) (n : ℕ) :
-    adicThickening A I n ≅ adicThickening A J n := by
+    AlgebraicGeometry.adicThickening A I n ≅ AlgebraicGeometry.adicThickening A J n := by
   subst h
   exact Iso.refl _
 
 @[reassoc (attr := simp)]
 lemma pullbackAdicIso_hom_fst {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) {I J : Ideal A}
-    (h : I = J) (n : ℕ) (g : adicThickening A I n ⟶ Spec (.of A))
-    (hg : g = adicThickeningι A I n) :
+    (h : I = J) (n : ℕ) (g : AlgebraicGeometry.adicThickening A I n ⟶ Spec (.of A))
+    (hg : g = AlgebraicGeometry.adicThickeningι A I n) :
     (pullbackAdicIso f h n g hg).hom ≫ pullback.fst _ _ = pullback.fst _ _ := by
   subst h hg
   simp [pullbackAdicIso]
 
 @[reassoc (attr := simp)]
 lemma pullbackAdicIso_hom_snd {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) {I J : Ideal A}
-    (h : I = J) (n : ℕ) (g : adicThickening A I n ⟶ Spec (.of A))
-    (hg : g = adicThickeningι A I n) :
+    (h : I = J) (n : ℕ) (g : AlgebraicGeometry.adicThickening A I n ⟶ Spec (.of A))
+    (hg : g = AlgebraicGeometry.adicThickeningι A I n) :
     (pullbackAdicIso f h n g hg).hom ≫ pullback.snd _ _ =
       pullback.snd _ _ ≫ (adicThickeningIsoOfEq h n).hom := by
   subst h hg
@@ -83,8 +83,8 @@ lemma pullbackAdicIso_hom_snd {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) {I J : I
 
 @[reassoc (attr := simp)]
 lemma adicThickeningIsoOfEq_succ {I J : Ideal A} (h : I = J) (n : ℕ) :
-    (adicThickeningIsoOfEq h n).hom ≫ adicThickeningSucc A J n =
-      adicThickeningSucc A I n ≫ (adicThickeningIsoOfEq h (n + 1)).hom := by
+    (adicThickeningIsoOfEq h n).hom ≫ AlgebraicGeometry.adicThickeningSucc A J n =
+      AlgebraicGeometry.adicThickeningSucc A I n ≫ (adicThickeningIsoOfEq h (n + 1)).hom := by
   subst h
   simp [adicThickeningIsoOfEq]
 
@@ -95,9 +95,9 @@ end EqualIdeals
 variable (k : Type u) [Field k]
 
 /-- The residue morphism `Spec k ⟶ Spec k⟦t⟧` is a closed immersion. -/
-instance : IsClosedImmersion (adicThickeningι (PowerSeries k)
+instance : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.adicThickeningι (PowerSeries k)
     (maximalIdeal (PowerSeries k)) 0) := by
-  unfold adicThickeningι
+  unfold AlgebraicGeometry.adicThickeningι
   exact IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
 
 /-- `k⟦t⟧`, as a complete local base over `S = Spec k⟦t⟧` with structure morphism the identity. -/
@@ -116,7 +116,7 @@ lemma powerSeriesFormalBase_maximalIdeal :
     maximalIdeal (powerSeriesFormalBase k).R = uniformizer k :=
   PowerSeries.maximalIdeal_eq_span_X
 
-variable {k} (B : BigFppfSite.{u}) (hS : B.Contains (base k))
+variable {k} (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (base k))
 
 /-- The infinitesimal thickenings of `Spec k⟦t⟧` lie in the site. -/
 lemma powerSeriesFormalBase_contains (hS : B.Contains (base k)) (n : ℕ) :
@@ -124,11 +124,11 @@ lemma powerSeriesFormalBase_contains (hS : B.Contains (base k)) (n : ℕ) :
   truncationContains B (base k) (powerSeriesFormalBase k) hS n
 
 /-- The `n`-th thickening `Spec (k⟦t⟧ / 𝔪ⁿ⁺¹)`, as an object of the big fppf site over `S`. -/
-abbrev truncationObj (n : ℕ) : BigFppfOver B (base k) hS :=
+abbrev truncationObj (n : ℕ) : AlgebraicGeometry.BigFppfOver B (base k) hS :=
   truncationOver B (base k) hS (powerSeriesFormalBase k) (powerSeriesFormalBase_contains B hS) n
 
 /-- `S = Spec k⟦t⟧` itself, as the object `baseOver` of the big fppf site over `S`. -/
-abbrev powerSeriesBaseObj : BigFppfOver B (base k) hS :=
+abbrev powerSeriesBaseObj : AlgebraicGeometry.BigFppfOver B (base k) hS :=
   baseOver B (base k) hS (powerSeriesFormalBase k) hS
 
 /-- `S`, as an object of the big fppf site over itself, is final. -/
@@ -141,40 +141,40 @@ variable {X : Scheme.{u}} (fX : X ⟶ base k) (hX : B.Contains X)
 /-! ### `X ×_S Spec (k⟦t⟧/𝔪ⁿ⁺¹) ≅ Xₙ` -/
 
 /-- The underlying scheme of `X ×_S T` in the big fppf site is the fibre product of schemes. -/
-def prodToSchemeIso (T : BigFppfOver B (base k) hS) :
-    (BigFppfOver.toScheme B (base k) hS).obj (totalObj B hS fX hX ⨯ T) ≅
-      pullback fX (B.inclusion.map T.hom) :=
+def prodToSchemeIso (T : AlgebraicGeometry.BigFppfOver B (base k) hS) :
+    (AlgebraicGeometry.BigFppfOver.toScheme B (base k) hS).obj (totalObj B hS fX hX ⨯ T) ≅
+      Limits.pullback fX (B.inclusion.map T.hom) :=
   ((Over.isPullback_of_binaryFan_isLimit _ (prodIsProd (totalObj B hS fX hX) T)).map
     B.inclusion).isoPullback
 
 @[reassoc (attr := simp)]
-lemma prodToSchemeIso_hom_fst (T : BigFppfOver B (base k) hS) :
+lemma prodToSchemeIso_hom_fst (T : AlgebraicGeometry.BigFppfOver B (base k) hS) :
     (prodToSchemeIso B hS fX hX T).hom ≫ pullback.fst _ _ =
-      (BigFppfOver.toScheme B (base k) hS).map prod.fst :=
+      (AlgebraicGeometry.BigFppfOver.toScheme B (base k) hS).map prod.fst :=
   IsPullback.isoPullback_hom_fst _
 
 @[reassoc (attr := simp)]
-lemma prodToSchemeIso_hom_snd (T : BigFppfOver B (base k) hS) :
+lemma prodToSchemeIso_hom_snd (T : AlgebraicGeometry.BigFppfOver B (base k) hS) :
     (prodToSchemeIso B hS fX hX T).hom ≫ pullback.snd _ _ =
-      (BigFppfOver.toScheme B (base k) hS).map prod.snd :=
+      (AlgebraicGeometry.BigFppfOver.toScheme B (base k) hS).map prod.snd :=
   IsPullback.isoPullback_hom_snd _
 
 /-- The `n`-th thickening of `k⟦t⟧` for its maximal ideal is the one for `(t)`. -/
 def truncThickIso (n : ℕ) :
-    (BigFppfOver.toScheme B (base k) hS).obj (truncationObj B hS n) ≅
-      adicThickening (PowerSeries k) (uniformizer k) n :=
+    (AlgebraicGeometry.BigFppfOver.toScheme B (base k) hS).obj (truncationObj B hS n) ≅
+      AlgebraicGeometry.adicThickening (PowerSeries k) (uniformizer k) n :=
   adicThickeningIsoOfEq (powerSeriesFormalBase_maximalIdeal k) n
 
 lemma truncThickIso_succ (n : ℕ) :
-    (BigFppfOver.toScheme B (base k) hS).map (truncationOverSucc B (base k) hS
+    (AlgebraicGeometry.BigFppfOver.toScheme B (base k) hS).map (truncationOverSucc B (base k) hS
         (powerSeriesFormalBase k) (powerSeriesFormalBase_contains B hS) n) ≫
       (truncThickIso B hS (n + 1)).hom =
-      (truncThickIso B hS n).hom ≫ adicThickeningSucc (PowerSeries k) (uniformizer k) n :=
+      (truncThickIso B hS n).hom ≫ AlgebraicGeometry.adicThickeningSucc (PowerSeries k) (uniformizer k) n :=
   (adicThickeningIsoOfEq_succ (powerSeriesFormalBase_maximalIdeal k) n).symm
 
 /-- The underlying scheme of `X ×_S Spec (k⟦t⟧/𝔪ⁿ⁺¹)` is `Xₙ`. -/
 def prodTruncationSchemeIso (n : ℕ) :
-    (BigFppfOver.toScheme B (base k) hS).obj (totalObj B hS fX hX ⨯ truncationObj B hS n) ≅
+    (AlgebraicGeometry.BigFppfOver.toScheme B (base k) hS).obj (totalObj B hS fX hX ⨯ truncationObj B hS n) ≅
       thickening fX n :=
   prodToSchemeIso B hS fX hX (truncationObj B hS n) ≪≫
     pullbackAdicIso fX (powerSeriesFormalBase_maximalIdeal k) n _ (Category.comp_id _)
@@ -182,14 +182,14 @@ def prodTruncationSchemeIso (n : ℕ) :
 @[reassoc (attr := simp)]
 lemma prodTruncationSchemeIso_hom_fst (n : ℕ) :
     (prodTruncationSchemeIso B hS fX hX n).hom ≫ pullback.fst _ _ =
-      (BigFppfOver.toScheme B (base k) hS).map prod.fst := by
+      (AlgebraicGeometry.BigFppfOver.toScheme B (base k) hS).map prod.fst := by
   exact (Category.assoc _ _ _).trans ((congrArg ((prodToSchemeIso B hS fX hX _).hom ≫ ·)
     (pullbackAdicIso_hom_fst _ _ _ _ _)).trans (prodToSchemeIso_hom_fst B hS fX hX _))
 
 @[reassoc (attr := simp)]
 lemma prodTruncationSchemeIso_hom_snd (n : ℕ) :
     (prodTruncationSchemeIso B hS fX hX n).hom ≫ pullback.snd _ _ =
-      (BigFppfOver.toScheme B (base k) hS).map prod.snd ≫ (truncThickIso B hS n).hom := by
+      (AlgebraicGeometry.BigFppfOver.toScheme B (base k) hS).map prod.snd ≫ (truncThickIso B hS n).hom := by
   exact (Category.assoc _ _ _).trans ((congrArg ((prodToSchemeIso B hS fX hX _).hom ≫ ·)
     (pullbackAdicIso_hom_snd _ _ _ _ _)).trans (prodToSchemeIso_hom_snd_assoc B hS fX hX _ _))
 
@@ -204,7 +204,7 @@ def prodTruncationIso (n : ℕ) :
         (Over.w (prod.fst : totalObj B hS fX hX ⨯ truncationObj B hS n ⟶ _)))
 
 lemma toScheme_prodTruncationIso_hom (n : ℕ) :
-    (BigFppfOver.toScheme B (base k) hS).map (prodTruncationIso B hS fX hX hXn n).hom =
+    (AlgebraicGeometry.BigFppfOver.toScheme B (base k) hS).map (prodTruncationIso B hS fX hX hXn n).hom =
       (prodTruncationSchemeIso B hS fX hX n).hom :=
   rfl
 
@@ -213,39 +213,39 @@ lemma prodTruncationIso_succ (n : ℕ) :
     prod.map (𝟙 _) (truncationOverSucc B (base k) hS (powerSeriesFormalBase k)
         (powerSeriesFormalBase_contains B hS) n) ≫ (prodTruncationIso B hS fX hX hXn (n + 1)).hom =
       (prodTruncationIso B hS fX hX hXn n).hom ≫ thickeningObjSucc B hS fX hXn n := by
-  apply (BigFppfOver.toScheme B (base k) hS).map_injective
+  apply (AlgebraicGeometry.BigFppfOver.toScheme B (base k) hS).map_injective
   rw [Functor.map_comp, Functor.map_comp, toScheme_prodTruncationIso_hom,
     toScheme_prodTruncationIso_hom]
   change _ = _ ≫ thickeningSucc fX n
   apply pullback.hom_ext
   · exact ((Category.assoc _ _ _).trans
       (congrArg _ (prodTruncationSchemeIso_hom_fst B hS fX hX (n + 1)))).trans
-      ((show (BigFppfOver.toScheme B (base k) hS).map (prod.map (𝟙 _)
+      ((show (AlgebraicGeometry.BigFppfOver.toScheme B (base k) hS).map (prod.map (𝟙 _)
           (truncationOverSucc B (base k) hS (powerSeriesFormalBase k)
             (powerSeriesFormalBase_contains B hS) n)) ≫
-          (BigFppfOver.toScheme B (base k) hS).map prod.fst =
-          (BigFppfOver.toScheme B (base k) hS).map prod.fst by
+          (AlgebraicGeometry.BigFppfOver.toScheme B (base k) hS).map prod.fst =
+          (AlgebraicGeometry.BigFppfOver.toScheme B (base k) hS).map prod.fst by
         rw [← Functor.map_comp, prod.map_fst, Category.comp_id]).trans
       ((Category.assoc _ _ _).trans ((congrArg _ (thickeningSucc_toTotal fX n)).trans
         (prodTruncationSchemeIso_hom_fst B hS fX hX n))).symm)
-  · have e2 : (BigFppfOver.toScheme B (base k) hS).map (prod.map (𝟙 (totalObj B hS fX hX))
+  · have e2 : (AlgebraicGeometry.BigFppfOver.toScheme B (base k) hS).map (prod.map (𝟙 (totalObj B hS fX hX))
           (truncationOverSucc B (base k) hS (powerSeriesFormalBase k)
             (powerSeriesFormalBase_contains B hS) n)) ≫
-          (BigFppfOver.toScheme B (base k) hS).map prod.snd ≫ (truncThickIso B hS (n + 1)).hom =
-        (BigFppfOver.toScheme B (base k) hS).map prod.snd ≫
-          (BigFppfOver.toScheme B (base k) hS).map (truncationOverSucc B (base k) hS
+          (AlgebraicGeometry.BigFppfOver.toScheme B (base k) hS).map prod.snd ≫ (truncThickIso B hS (n + 1)).hom =
+        (AlgebraicGeometry.BigFppfOver.toScheme B (base k) hS).map prod.snd ≫
+          (AlgebraicGeometry.BigFppfOver.toScheme B (base k) hS).map (truncationOverSucc B (base k) hS
             (powerSeriesFormalBase k) (powerSeriesFormalBase_contains B hS) n) ≫
           (truncThickIso B hS (n + 1)).hom := by
       rw [← Category.assoc, ← Functor.map_comp, prod.map_snd, Functor.map_comp, Category.assoc]
     have e4 : ((prodTruncationSchemeIso B hS fX hX n).hom ≫ thickeningSucc fX n) ≫
         pullback.snd _ _ = ((prodTruncationSchemeIso B hS fX hX n).hom ≫ pullback.snd _ _) ≫
-          adicThickeningSucc (PowerSeries k) (uniformizer k) n := by
+          AlgebraicGeometry.adicThickeningSucc (PowerSeries k) (uniformizer k) n := by
       rw [Category.assoc, Category.assoc]
       exact congrArg _ (pullback.lift_snd _ _ _)
     exact ((Category.assoc _ _ _).trans
       (congrArg _ (prodTruncationSchemeIso_hom_snd B hS fX hX (n + 1)))).trans
       (e2.trans ((congrArg _ (truncThickIso_succ B hS n)).trans ((Category.assoc _ _ _).symm.trans
-        ((congrArg (· ≫ adicThickeningSucc (PowerSeries k) (uniformizer k) n)
+        ((congrArg (· ≫ AlgebraicGeometry.adicThickeningSucc (PowerSeries k) (uniformizer k) n)
           (prodTruncationSchemeIso_hom_snd B hS fX hX n).symm).trans e4.symm))))
 
 /-- `X ×_S S ≅ X` in the big fppf site over `S`, by the first projection. -/
@@ -264,7 +264,7 @@ lemma prodTruncationIso_toTotal (n : ℕ) :
     prod.map (𝟙 _) (restrictionToBase B (base k) hS (powerSeriesFormalBase k) hS
         (powerSeriesFormalBase_contains B hS) n) ≫ (prodBaseIso B hS fX hX).hom =
       (prodTruncationIso B hS fX hX hXn n).hom ≫ thickeningObjToTotal B hS fX hX hXn n := by
-  apply (BigFppfOver.toScheme B (base k) hS).map_injective
+  apply (AlgebraicGeometry.BigFppfOver.toScheme B (base k) hS).map_injective
   have h : prod.map (𝟙 _) (restrictionToBase B (base k) hS (powerSeriesFormalBase k) hS
       (powerSeriesFormalBase_contains B hS) n) ≫ (prodBaseIso B hS fX hX).hom = prod.fst :=
     (prod.map_fst _ _).trans (Category.comp_id _)
@@ -284,12 +284,12 @@ lemma map_op_map_hom_op_eq {𝒞 : Type*} [Category 𝒞] (Φ : 𝒞 ⥤ 𝒞) (
 
 /-! ### The non-effective formal object -/
 
-variable [HasSheafify (BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u}]
-  [HasExt.{w} (Sheaf (BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u})]
-  (𝒜 : Sheaf (BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u})
+variable [HasSheafify (AlgebraicGeometry.BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u}]
+  [HasExt.{w} (Sheaf (AlgebraicGeometry.BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u})]
+  (𝒜 : Sheaf (AlgebraicGeometry.BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u})
 
 /-- The presheaf of sets `T ↦ H¹(T, A)` on the big fppf site over `S`. -/
-abbrev h1Presheaf : (BigFppfOver B (base k) hS)ᵒᵖ ⥤ Type w :=
+abbrev h1Presheaf : (AlgebraicGeometry.BigFppfOver B (base k) hS)ᵒᵖ ⥤ Type w :=
   𝒜.cohomologyPresheaf 1 ⋙ forget AddCommGrpCat.{w}
 
 /-- The compatible system on the objects `X ×_S Spec (k⟦t⟧/𝔪ⁿ⁺¹)` corresponding to a compatible
@@ -373,7 +373,7 @@ big fppf site of `S = Spec k⟦t⟧` with a classifying invariant with values in
 comparison map `H¹(X, A) ⟶ lim H¹(Xₙ, A)` is not surjective, then the Hom-stack `Mor_S(X, 𝒵)` has
 a formal object over `k⟦t⟧` which is not effective in the sense of Stacks 07X7. -/
 theorem exists_not_isEffective_homStack
-    (𝒵 : BasedCategory.{u, u + 1} (BigFppfOver B (base k) hS)) (h𝒵 : 𝒵.p.IsFiberedInGroupoids)
+    (𝒵 : BasedCategory.{u, u + 1} (AlgebraicGeometry.BigFppfOver B (base k) hS)) (h𝒵 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒵.p))
     {cl : ∀ z : 𝒵.obj, (h1Presheaf B hS 𝒜).obj (op (𝒵.p.obj z))}
     (hcl : IsClassifyingInvariant (h1Presheaf B hS 𝒜) cl)
     (hnot : ¬ Function.Surjective (toCompatibleSystems B hS fX hX hXn 𝒜)) :
@@ -396,7 +396,7 @@ object `x` of `Mor_S(X, 𝒵)` admits morphisms `ξₙ ⟶ x` lying over the clo
 `Sₙ ⟶ S`. In a category fibred in groupoids such morphisms are exactly the identifications of
 `ξₙ` with the restrictions `x|_{Sₙ}`. -/
 theorem exists_not_restriction_homStack
-    (𝒵 : BasedCategory.{u, u + 1} (BigFppfOver B (base k) hS)) (h𝒵 : 𝒵.p.IsFiberedInGroupoids)
+    (𝒵 : BasedCategory.{u, u + 1} (AlgebraicGeometry.BigFppfOver B (base k) hS)) (h𝒵 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒵.p))
     {cl : ∀ z : 𝒵.obj, (h1Presheaf B hS 𝒜).obj (op (𝒵.p.obj z))}
     (hcl : IsClassifyingInvariant (h1Presheaf B hS 𝒜) cl)
     (hnot : ¬ Function.Surjective (toCompatibleSystems B hS fX hX hXn 𝒜)) :
@@ -422,7 +422,7 @@ by `exists_not_isEffective_homStack` it has a formal object which is not effecti
 Stacks 07X8 (`Deformation.Artin.isEquivalence_approximationFunctor_algebraicStacks`) every formal
 object of an algebraic stack is effective. -/
 theorem not_isAlgebraicStack_homStack
-    (𝒵 : BasedCategory.{u, u + 1} (BigFppfOver B (base k) hS)) (h𝒵 : 𝒵.p.IsFiberedInGroupoids)
+    (𝒵 : BasedCategory.{u, u + 1} (AlgebraicGeometry.BigFppfOver B (base k) hS)) (h𝒵 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒵.p))
     {cl : ∀ z : 𝒵.obj, (h1Presheaf B hS 𝒜).obj (op (𝒵.p.obj z))}
     (hcl : IsClassifyingInvariant (h1Presheaf B hS 𝒜) cl)
     (hnot : ¬ Function.Surjective (toCompatibleSystems B hS fX hX hXn 𝒜)) :

@@ -28,17 +28,19 @@ pointwise quotient given by `v`, on chart sections: it is `α` read on `V`.
 * [Stacks Project, Tag 06WT](https://stacks.math.columbia.edu/tag/06WT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 open Stacks.AlgebraicGeometry.EquivariantQuasicoherentPullback
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 section Generic
 
@@ -89,14 +91,14 @@ the chart section of `s`. -/
 theorem transitionTwist_chartSection :
     (transitionTwist F α r hx hy).val.app (op U₀)
       (modulePullbackChartSection C S hS y F ⟨U₀, W₀, g₁ ≫ g₂, h⟩ s) =
-      (comp₃ ((modulePullbackCompIso C S hS r b).app F).hom (pullbackTransport F hx) (𝟙 _)).val.app
+      (CategoryTheory.comp₃ ((modulePullbackCompIso C S hS r b).app F).hom (pullbackTransport F hx) (𝟙 _)).val.app
         (op U₀) (modulePullbackChartSection C S hS r ((modulePullback C S hS b).obj F)
           ⟨U₀, V₀, g₁, h₁⟩
           (α.val.app (op V₀) (modulePullbackChartSection C S hS a F ⟨V₀, W₀, g₂, h₂⟩ s))) := by
-  have t : transitionTwist F α r hx hy = comp₃ (pullbackTransport F hy.symm)
+  have t : transitionTwist F α r hx hy = CategoryTheory.comp₃ (pullbackTransport F hy.symm)
       (transitionReindex C S hS F α r) (pullbackTransport F hx) := rfl
   rw [t]
-  unfold comp₃
+  unfold CategoryTheory.comp₃
   refine (comp_val_app_apply C S hS _ _ _ _).trans ?_
   refine (comp_val_app_apply C S hS _ _ _ _).trans ?_
   rw [pullbackTransport_symm_chartSection F r hy U₀ V₀ W₀ g₁ g₂ h₁ h₂ h s,
@@ -128,8 +130,9 @@ end Generic
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
   (M : Space.QuasicoherentModule C S hS G)
 
@@ -165,7 +168,7 @@ def arrowRestrict {T : BigFppfOver C S hS} (V : Space.SmallEtale C S hS G.arrows
     ((Space.modulePullback C S hS x).obj M.F.obj).val.obj (op (Space.selfChart C S hS T)) :=
   chartRestrict r ((Space.modulePullback C S hS G.source).obj M.F.obj)
     ((Space.modulePullback C S hS x).obj M.F.obj)
-    (comp₃ ((Space.modulePullbackCompIso C S hS r G.source).app M.F.obj).hom
+    (CategoryTheory.comp₃ ((Space.modulePullbackCompIso C S hS r G.source).app M.F.obj).hom
       (Space.pullbackTransport M.F.obj hx) (𝟙 _)) ⟨Space.selfChart C S hS T, V, b, hd⟩ z
 
 /-- `arrowRestrict` takes equal values on equal points `r = r'` and equal morphisms `b = b'`. -/
@@ -210,14 +213,14 @@ theorem chartRestrict_pointTransition {X X' : AlgebraicSpaces C S hS} (f : X' �
     (x : M.F.obj.val.obj (op W₀))
     (φ : (Space.modulePullback C S hS f).obj ((Space.modulePullback C S hS a).obj M.F.obj) ⟶
       (Space.modulePullback C S hS a').obj M.F.obj)
-    (hφ : φ = comp₃ ((Space.modulePullbackCompIso C S hS f a).app M.F.obj).hom
+    (hφ : φ = CategoryTheory.comp₃ ((Space.modulePullbackCompIso C S hS f a).app M.F.obj).hom
       (Space.transitionTwist M.F.obj M.alpha r hs ht) (𝟙 _)) :
     chartRestrict f ((Space.modulePullback C S hS a).obj M.F.obj)
         ((Space.modulePullback C S hS a').obj M.F.obj) φ
         ⟨U₀, V₀, g₁, h₁⟩ (Space.modulePullbackChartSection C S hS a M.F.obj ⟨V₀, W₀, g₂, h₂⟩ x) =
       chartRestrict r ((Space.modulePullback C S hS G.source).obj M.F.obj)
         ((Space.modulePullback C S hS a').obj M.F.obj)
-        (comp₃ ((Space.modulePullbackCompIso C S hS r G.source).app M.F.obj).hom
+        (CategoryTheory.comp₃ ((Space.modulePullbackCompIso C S hS r G.source).app M.F.obj).hom
           (Space.pullbackTransport M.F.obj hs) (𝟙 _)) ⟨U₀, V₁, b, hb⟩
         (M.alpha.val.app (op V₁)
           (Space.modulePullbackChartSection C S hS G.target M.F.obj ⟨V₁, W₀, k, hk⟩ x)) := by
@@ -282,3 +285,4 @@ theorem pointSectionRestrict_arrowChart (V : Space.SmallEtale C S hS G.arrows.ob
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

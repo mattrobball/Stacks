@@ -136,9 +136,10 @@ supplies everything the representability argument needs.
 * [Stacks Project, Tag 0AIA](https://stacks.math.columbia.edu/tag/0AIA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -234,7 +235,7 @@ theorem isPullback_formalSpectrumMap_quotientCompletion_stage
     (I : TopologicalRing.WeakIdealOfDefinitionIndex A) :
     IsPullback
       (formalSpectrumInclusion E (OrderDual.toDual (quotientCompletionStageIdeal K I)))
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map
           (φ.stageMap I (quotientCompletionStageIdeal K I)
             (continuousHom_le_comap_quotientCompletionStageIdeal B S hS D E φ hφ I))))
@@ -263,13 +264,13 @@ theorem isPullback_baseChange_quotientCompletion
     (t : T ⟶ (formalSpectrumDiagram D).obj (OrderDual.toDual I)) :
     IsPullback
       (pullback.fst
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map
             (φ.stageMap I (quotientCompletionStageIdeal K I)
               (continuousHom_le_comap_quotientCompletionStageIdeal B S hS D E φ hφ I)))) t ≫
         formalSpectrumInclusion E (OrderDual.toDual (quotientCompletionStageIdeal K I)))
       (pullback.snd
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map
             (φ.stageMap I (quotientCompletionStageIdeal K I)
               (continuousHom_le_comap_quotientCompletionStageIdeal B S hS D E φ hφ I)))) t)
@@ -332,8 +333,8 @@ private theorem relative_isClosedImmersion_quotientCompletion_stageMap
     (MorphismProperty.inverseImage
       (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map
           (φ.stageMap I (quotientCompletionStageIdeal K I)
             (continuousHom_le_comap_quotientCompletionStageIdeal B S hS D E φ hφ I)))) := by
@@ -349,17 +350,17 @@ immersion of schemes, being a base change of `Spec (A/(K + I)) ⟶ Spec (A/I)`. 
 private theorem exists_isPullback_quotientCompletion_of_factorsThroughStage
     (I : TopologicalRing.WeakIdealOfDefinitionIndex A) (U : BigFppfOver B S hS)
     (g : U ⟶ (BigAffineFppf.inclusion B S hS).obj (D.stage I))
-    (a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ formalSpectrum D)
-    (ha : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g ≫
+    (a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ formalSpectrum D)
+    (ha : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g ≫
       formalSpectrumInclusion D (OrderDual.toDual I) = a) :
     ∃ (W : BigFppfOver B S hS) (p : W ⟶ U)
-      (q : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ formalSpectrum E),
-      IsPullback q ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p)
+      (q : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ formalSpectrum E),
+      IsPullback q ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p)
         (formalSpectrumMap hA φ) a ∧
       _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map p) := by
   subst ha
   obtain ⟨hrep, hprop⟩ := relative_isClosedImmersion_quotientCompletion_stageMap B S hS D E φ hφ I
-  obtain ⟨W, p, q, hpb⟩ := hrep ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g)
+  obtain ⟨W, p, q, hpb⟩ := hrep ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g)
   exact ⟨W, p,
     q ≫ formalSpectrumInclusion E (OrderDual.toDual (quotientCompletionStageIdeal K I)),
     hpb.paste_horiz
@@ -372,10 +373,10 @@ site factors through one of the quotient stages `Spec (A/I)`: the stages present
 directed colimit along thickenings, and an affine scheme is quasi-compact. -/
 private theorem exists_factor_through_stage_of_affine
     (hA : TopologicalRing.IsWeaklyPreAdmissible A) (X : BigAffineFppf B S hS)
-    (a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    (a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
       ((BigAffineFppf.inclusion B S hS).obj X) ⟶ formalSpectrum D) :
     ∃ (I : TopologicalRing.WeakIdealOfDefinitionIndex A) (g : X ⟶ D.stage I),
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map g) ≫
         formalSpectrumInclusion D (OrderDual.toDual I) = a := by
   have _ : Nonempty (WeakIdeals A) :=
@@ -410,7 +411,7 @@ private theorem exists_isPullback_quotientCompletion_of_affine (X : BigAffineFpp
       IsPullback c ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map p)
         (formalSpectrumMap hA φ) ξ ∧
       _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map p) := by
-  let ε := Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)
+  let ε := CategoryTheory.Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)
   obtain ⟨I, g, hg⟩ := exists_factor_through_stage_of_affine B S hS D hA.1 X
     (ε.inv.app ((BigAffineFppf.inclusion B S hS).obj X) ≫ ξ)
   obtain ⟨W, p, c, hpb, hci⟩ :=
@@ -449,8 +450,8 @@ theorem isRepresentableByAlgebraicSpacesULift_formalSpectrumMap_quotientCompleti
     fun i => exists_isPullback_quotientCompletion_of_affine B S hS hA D E φ hφ
       ⟨X i, hXaff i⟩ _
   choose W p c hpb hci using hex
-  have hWsize : ∀ i, ((BigFppfOver.toScheme B S hS).obj (W i)).size ≤
-      ((BigFppfOver.toScheme B S hS).obj T).size := by
+  have hWsize : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (W i))) ≤
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T)) := by
     intro i
     have _ := hci i
     exact le_trans
@@ -460,7 +461,7 @@ theorem isRepresentableByAlgebraicSpacesULift_formalSpectrumMap_quotientCompleti
     BigFppfOver.exists_isColimitUliftYoneda_of_size_le B S hS W T.left.property hιsize hWsize
   have hP := IsPullback.of_hasPullback ξV (formalSpectrumMap hA φ)
   have hleft := fun i => IsPullback.of_right' (hpb i) hP.flip
-  obtain ⟨hPcol⟩ := Sheaf.nonempty_isColimit_cofanMk_of_isPullback
+  obtain ⟨hPcol⟩ := CategoryTheory.Sheaf.nonempty_isColimit_cofanMk_of_isPullback
     (BigFppfOver.topology B S hS)
     (fun i => (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map (j i)) hsheaf
     (pullback.fst ξV (formalSpectrumMap hA φ)) _
@@ -507,7 +508,7 @@ theorem isClosedImmersion_formalSpectrumMap_quotientCompletion :
     (relative_isClosedImmersion_quotientCompletion_stageMap B S hS D E φ hφ i.down)
   have hpb2 := IsPullback.of_hasPullback (formalSpectrumMap hA φ) (cc i)
   have hw : (hsq.isoIsPullback _ _ hpb2).inv ≫
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map
           (φ.stageMap i.down (quotientCompletionStageIdeal K i.down)
             (continuousHom_le_comap_quotientCompletionStageIdeal B S hS D E φ hφ i.down))) =
@@ -523,3 +524,4 @@ end Geometry
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

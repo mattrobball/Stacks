@@ -91,21 +91,21 @@ open Stacks.Cohomology.Basis (res)
 
 universe uX uR uM
 
-attribute [local implicit_reducible] CechCochains.Cochain
-attribute [local implicit_reducible] CechCochains.OrdCochain
+attribute [local implicit_reducible] Stacks.CechCochains.Cochain
+attribute [local implicit_reducible] Stacks.CechCochains.OrdCochain
 
 namespace CechCochains
 
 /-- On an alternating cochain the Čech differential agrees with the ordered Čech differential:
 restricting `d s` to the strictly increasing tuples is the ordered differential of the
 restriction of `s`. -/
-theorem pi_cechD_of_isAlternating {Y : TopCat} {κ : Type*} [LinearOrder κ] (W : κ → Opens Y)
+theorem _root_.Stacks.CechCochains.pi_cechD_of_isAlternating {Y : TopCat} {κ : Type*} [LinearOrder κ] (W : κ → Opens Y)
     (G : TopCat.Presheaf AddCommGrpCat Y) (p : ℕ)
-    (t : Cochain W G p) (ht : IsAlternating W G t) :
-    pi W G (p + 1) (cechD W G p t) = ordD W G p (pi W G p t) := by
-  have h : cechD W G p t = c W G (p + 1) (ordD W G p (pi W G p t)) := by
-    rw [c_chainMap W G p (pi W G p t), c_pi_of_isAlternating W G p t ht]
-  rw [h, pi_c]
+    (t : Stacks.CechCochains.Cochain W G p) (ht : Stacks.CechCochains.IsAlternating W G t) :
+    Stacks.CechCochains.pi W G (p + 1) (Stacks.CechCochains.cechD W G p t) = Stacks.CechCochains.ordD W G p (Stacks.CechCochains.pi W G p t) := by
+  have h : Stacks.CechCochains.cechD W G p t = Stacks.CechCochains.c W G (p + 1) (Stacks.CechCochains.ordD W G p (Stacks.CechCochains.pi W G p t)) := by
+    rw [Stacks.CechCochains.c_chainMap W G p (Stacks.CechCochains.pi W G p t), Stacks.CechCochains.c_pi_of_isAlternating W G p t ht]
+  rw [h, Stacks.CechCochains.pi_c]
 
 end CechCochains
 

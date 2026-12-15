@@ -25,9 +25,10 @@ to the closed point. On the points of the presheaf represented by `Spec R`:
   `Spec R` sending the closed point into an open set sends every point there.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Topology
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 universe u
 
@@ -96,3 +97,4 @@ end ValuativeSquare
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -53,13 +53,15 @@ inverse image spelled out (`AlgebraicGeometry.Space.modulePullbackCompHom`,
 * [Stacks Project, Tag 084D](https://stacks.math.columbia.edu/tag/084D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
@@ -90,7 +92,7 @@ attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSit
 attribute [local irreducible] Stacks.SheafOfModules.Tensor.sheafTensor
   Stacks.SheafOfModules.pullbackTensorIso Stacks.Sheaves.RingedToposModules.pullbackModulesCompIso
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y Z : AlgebraicSpaces B S hS}
 
 /-- **The composition law of Stacks 03EL for morphisms of algebraic spaces.**  For
@@ -137,6 +139,7 @@ theorem modulePullbackCompIso_hom_app_tensor (f : X ⟶ Y) (g : Y ⟶ Z)
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
@@ -165,7 +168,7 @@ private theorem unflatten_tensor_of_readings {𝒞 : Type*} [Category 𝒞] [Mon
   rw [Category.assoc, Category.assoc, lb', reassoc_of% ht, reassoc_of% la]
   simp only [tensorHom_comp_tensorHom]
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Transporting a tensor product along an equality of morphisms is the tensor product of the
 transports, through Stacks 03EL. -/
@@ -265,3 +268,4 @@ theorem spaceBaseDescent_tensor {A : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

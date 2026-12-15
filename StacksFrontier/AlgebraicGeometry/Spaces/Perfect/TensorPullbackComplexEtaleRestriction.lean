@@ -31,6 +31,7 @@ the composition of pullbacks (Stacks 03D6).
 * `AlgebraicGeometry.Space.etaleRestrictTensorPullbackComplexIso`.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtaleRingedToposHom_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -39,15 +40,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Sheaves.RingedToposModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] etaleModulePullback_additive
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X X' Y : AlgebraicSpaces B S hS}
 
 attribute [local instance] hasMapBifunctor_sheafTensor_smallEtaleRingedTopos
@@ -145,3 +147,4 @@ def etaleRestrictTensorPullbackComplexIso (j : X' ⟶ X) (hj : IsEtale B S hS j.
 end AlgebraicGeometry.Space
 
 end
+end Stacks

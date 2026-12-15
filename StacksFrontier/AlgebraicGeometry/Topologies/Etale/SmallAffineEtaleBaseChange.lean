@@ -68,41 +68,43 @@ equal to the slice pullbacks on the nose, by `smallAffineEtaleBaseChange_comp_in
 Tags covered: none.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : AlgebraicGeometry.BigEtaleSite.{u})
 
 /-- The source of a pullback square whose left-hand morphism is affine and whose lower-right
 corner is affine is itself affine. -/
-public lemma isAffine_of_isPullback_of_isAffineHom {P V W Z : Scheme.{u}}
+public lemma isAffine_of_isPullback_of_isAffineHom {P V W Z : AlgebraicGeometry.Scheme.{u}}
     {p₁ : P ⟶ V} {p₂ : P ⟶ W} {g : V ⟶ Z} {h : W ⟶ Z}
-    (sq : IsPullback p₁ p₂ g h) [IsAffineHom g] [IsAffine W] : IsAffine P :=
-  let : MorphismProperty.IsStableUnderBaseChange (@IsAffineHom.{u}) :=
+    (sq : IsPullback p₁ p₂ g h) [AlgebraicGeometry.IsAffineHom g] [AlgebraicGeometry.IsAffine W] : AlgebraicGeometry.IsAffine P :=
+  let : MorphismProperty.IsStableUnderBaseChange (@AlgebraicGeometry.IsAffineHom.{u}) :=
     AlgebraicGeometry.isAffineHom_isStableUnderBaseChange
-  let : IsAffineHom p₂ :=
+  let : AlgebraicGeometry.IsAffineHom p₂ :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback sq inferInstance
   AlgebraicGeometry.isAffine_of_isAffineHom p₂
 
 section
 
-variable {S T : B.Scheme} (f : T ⟶ S) [IsAffine S.obj] [IsAffine T.obj]
+variable {S T : B.Scheme} (f : T ⟶ S) [AlgebraicGeometry.IsAffine S.obj] [AlgebraicGeometry.IsAffine T.obj]
 
 /-- The base change along `f` of an affine object of the small étale category of `S` is affine:
 its structure morphism to `S` is a morphism of affine schemes, hence affine, and affine
 morphisms are stable under base change. -/
 public lemma isAffine_smallEtaleBaseChange_obj (X : SmallEtale B S.obj S.property)
-    (hX : IsAffine ((SmallEtale.toScheme B S.obj S.property).obj X)) :
-    IsAffine
+    (hX : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B S.obj S.property).obj X)) :
+    AlgebraicGeometry.IsAffine
       ((SmallEtale.toScheme B T.obj T.property).obj ((smallEtaleBaseChange B f).obj X)) := by
-  have : IsAffine (B.inclusion.obj X.obj.left) := hX
-  have : IsAffine (B.inclusion.obj S) := ‹IsAffine S.obj›
-  have : IsAffine (B.inclusion.obj T) := ‹IsAffine T.obj›
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj X.obj.left) := hX
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj S) := ‹AlgebraicGeometry.IsAffine S.obj›
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj T) := ‹AlgebraicGeometry.IsAffine T.obj›
   exact isAffine_of_isPullback_of_isAffineHom
     ((IsPullback.of_hasPullback X.obj.hom f).map B.inclusion)
 
@@ -156,7 +158,7 @@ object: it carries `S / S` to `S / S`. -/
 public instance preservesTerminal_smallAffineEtaleInclusion :
     PreservesLimitsOfShape (Discrete PEmpty.{1})
       (SmallAffineEtale.inclusion B S.obj S.property) :=
-  Functor.preservesLimitsOfShape_pempty_of_isTerminal _
+  CategoryTheory.Functor.preservesLimitsOfShape_pempty_of_isTerminal _
     (SmallAffineEtale.finalIsTerminal B S.obj S.property)
     (SmallEtale.finalIsTerminal B S.obj S.property)
 
@@ -195,7 +197,7 @@ sieves. -/
 private lemma coverPreserving_smallAffineEtaleBaseChange :
     CoverPreserving (SmallAffineEtale.topology B S.obj S.property)
       (SmallAffineEtale.topology B T.obj T.property) (smallAffineEtaleBaseChange B f) := by
-  apply coverPreserving_of_generators
+  apply CategoryTheory.coverPreserving_of_generators
     (smallAffineEtaleBaseChange B f) (SmallAffineEtale.precoverage B S.obj S.property)
     (SmallAffineEtale.topology B T.obj T.property)
   intro X R hR
@@ -239,7 +241,7 @@ public noncomputable def smallEtaleBaseChangeComp (f : T ⟶ S) (g : U ⟶ T) :
     (Functor.isoWhiskerLeft (SmallEtale.inclusion B S.obj S.property)
       (Over.pullbackComp g f))
 
-variable [IsAffine S.obj] [IsAffine T.obj] [IsAffine U.obj]
+variable [AlgebraicGeometry.IsAffine S.obj] [AlgebraicGeometry.IsAffine T.obj] [AlgebraicGeometry.IsAffine U.obj]
 
 /-- **Base change along an identity is the identity**, on small affine étale categories. -/
 public noncomputable def smallAffineEtaleBaseChangeId :
@@ -264,3 +266,4 @@ end Pseudofunctor
 end AlgebraicGeometry
 
 end
+end Stacks

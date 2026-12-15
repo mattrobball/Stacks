@@ -66,9 +66,10 @@ of 06VB for module-valued functors transported to a restricted domain.
 * [Stacks Project, Tag 06Z3](https://stacks.math.columbia.edu/tag/06Z3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped ZeroObject
 
 universe w' w v u u₁ v₁ u₂ v₂ u₃ v₃
@@ -171,7 +172,7 @@ public lemma IsAdequate.biprod {F G : ModuleValuedFunctorOn.{w} ι}
   let U := presheafOfModulesUliftFunctor.{max u v} (algebraRingDiagramOn ι)
   let E := moduleExtensionFunctorOn.{max u v w} ι
   exact U.mapBiprod F G ≪≫ Limits.biprod.mapIso eF eG ≪≫
-    kernelBiprodMapIso (E.map a) (E.map b) ≪≫
+    CategoryTheory.Limits.kernelBiprodMapIso (E.map a) (E.map b) ≪≫
     (kernel.mapIso (E.map (Limits.biprod.map a b))
       (Limits.biprod.map (E.map a) (E.map b))
       (E.mapBiprod M₁ M₂) (E.mapBiprod N₁ N₂)
@@ -231,3 +232,4 @@ end Adequate
 end AdequateFunctor
 
 end
+end Stacks

@@ -62,13 +62,15 @@ curves of a proper scheme over a field is the one of
 * [Stacks Project, Tag 0D4M](https://stacks.math.columbia.edu/tag/0D4M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -78,10 +80,10 @@ attribute [local instance] Space.pointTopology
 connected over `K` exactly when it is connected (Stacks 0363), and geometric connectedness
 descends along field extensions (Stacks 054N). -/
 theorem geometricallyConnected_iff_connectedSpace_pullback_of_isSepClosed {k K : Type u}
-    [Field k] [Field K] [IsSepClosed K] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    (s : Spec (.of K) ⟶ Spec (.of k)) :
-    GeometricallyConnected f ↔ ConnectedSpace ↥(pullback f s) := by
-  obtain ⟨φ, rfl⟩ := Spec.map_surjective s
+    [Field k] [Field K] [IsSepClosed K] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (s : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k)) :
+    AlgebraicGeometry.GeometricallyConnected f ↔ ConnectedSpace ↥(Limits.pullback f s) := by
+  obtain ⟨φ, rfl⟩ := AlgebraicGeometry.Spec.map_surjective s
   let : Algebra k K := φ.hom.toAlgebra
   have hφ : φ = CommRingCat.ofHom (algebraMap k K) := rfl
   rw [hφ, geometricallyConnected_iff_baseChange_fieldExtension k K f,
@@ -100,7 +102,7 @@ theorem connectedSpace_iff_cardinalMk_connectedComponents_eq_one (α : Type*)
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The fibre of a represented morphism over a field-valued point.** For a morphism `g : T ⟶ W`
 of the big fppf site and a field-valued point `q` of `W`, the fibre of `h_T ⟶ h_W` over `q` has
@@ -110,7 +112,7 @@ and the points of a represented presheaf are the points of the representing sche
 theorem geometricFiberComponentCount_yoneda_map_eq_one_iff {T W : BigFppfOver B S hS}
     (g : T ⟶ W) (q : FieldValuedPoint B S hS (yoneda.obj W)) :
     geometricFiberComponentCount B S hS (yoneda.map g) q = 1 ↔
-      ConnectedSpace ↥(pullback ((BigFppfOver.toScheme B S hS).map g)
+      ConnectedSpace ↥(Limits.pullback ((BigFppfOver.toScheme B S hS).map g)
         ((BigFppfOver.toScheme B S hS).map q.value)) := by
   have hσ : yonedaEquiv.symm q.value = yoneda.map q.value :=
     yonedaEquiv.symm_apply_eq.mpr (yonedaEquiv_yoneda_map _).symm
@@ -118,8 +120,8 @@ theorem geometricFiberComponentCount_yoneda_map_eq_one_iff {T W : BigFppfOver B 
       (yoneda.map g) (yonedaEquiv.symm q.value) := by
     rw [hσ]
     exact (IsPullback.of_hasPullback g q.value).map yoneda
-  let h : points B S hS (pullback (yoneda.map g) (yonedaEquiv.symm q.value)) ≃ₜ
-      ↥(pullback ((BigFppfOver.toScheme B S hS).map g)
+  let h : points B S hS (Limits.pullback (yoneda.map g) (yonedaEquiv.symm q.value)) ≃ₜ
+      ↥(Limits.pullback ((BigFppfOver.toScheme B S hS).map g)
         ((BigFppfOver.toScheme B S hS).map q.value)) :=
     (pointsHomeomorphOfIso B S hS hsq.isoPullback).symm.trans
       ((schemePointsHomeomorph B S hS _).trans ((IsPullback.of_hasPullback g q.value).map
@@ -134,14 +136,14 @@ variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
 /-- The spectrum of a field `k`, with a structure morphism `t` to `Spec(ℤ)`, as an object of the
 big fppf site of `Spec(ℤ)`. -/
-abbrev fieldSiteObject {k : Type u} [Field k] (hk : B.Contains (Spec (.of k)))
-    (t : Spec (.of k) ⟶ integerBase) : BigFppfOver B integerBase hZ :=
+abbrev fieldSiteObject {k : Type u} [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (t : AlgebraicGeometry.Spec (.of k) ⟶ integerBase) : BigFppfOver B integerBase hZ :=
   Over.mk (⟨t⟩ : B.obj hk ⟶ B.obj hZ)
 
 /-- The tautological field-valued point of the spectrum of a field: the field itself, with the
 identity as its section. -/
-def fieldSiteObject.point {k : Type u} [Field k] (hk : B.Contains (Spec (.of k)))
-    (t : Spec (.of k) ⟶ integerBase) :
+def fieldSiteObject.point {k : Type u} [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (t : AlgebraicGeometry.Spec (.of k) ⟶ integerBase) :
     Space.FieldValuedPoint B integerBase hZ (yoneda.obj (fieldSiteObject B hZ hk t)) where
   carrier := k
   contained := hk
@@ -152,7 +154,7 @@ variable {B hZ}
 
 namespace Space
 
-variable {k : Type u} [Field k] {hk : B.Contains (Spec (.of k))} {t : Spec (.of k) ⟶ integerBase}
+variable {k : Type u} [Field k] {hk : B.Contains (AlgebraicGeometry.Spec (.of k))} {t : AlgebraicGeometry.Spec (.of k) ⟶ integerBase}
 
 /-- The spectrum of a field has one point: every point of the presheaf it represents is the class
 of the tautological field-valued point. -/
@@ -170,12 +172,12 @@ theorem forall_numberGeometricConnectedComponents_yoneda_map_eq_one_iff
     {T : BigFppfOver B integerBase hZ}
     (g : T ⟶ fieldSiteObject B hZ hk t) :
     (∀ s, numberGeometricConnectedComponents B integerBase hZ (yoneda.map g) s = 1) ↔
-      GeometricallyConnected
-        ((BigFppfOver.toScheme B integerBase hZ).map g : _ ⟶ Spec (.of k)) := by
+      AlgebraicGeometry.GeometricallyConnected
+        ((BigFppfOver.toScheme B integerBase hZ).map g : _ ⟶ AlgebraicGeometry.Spec (.of k)) := by
   have key : ∀ q : GeometricPoint B integerBase hZ (yoneda.obj (fieldSiteObject B hZ hk t)),
       numberGeometricConnectedComponents B integerBase hZ (yoneda.map g) q.image = 1 ↔
-        GeometricallyConnected
-          ((BigFppfOver.toScheme B integerBase hZ).map g : _ ⟶ Spec (.of k)) := by
+        AlgebraicGeometry.GeometricallyConnected
+          ((BigFppfOver.toScheme B integerBase hZ).map g : _ ⟶ AlgebraicGeometry.Spec (.of k)) := by
     intro q
     have : IsAlgClosed q.val.carrier := q.property
     rw [numberGeometricConnectedComponents_eq B integerBase hZ
@@ -218,7 +220,7 @@ end Space
 
 section PartTwo
 
-variable {k : Type u} [Field k] {hk : B.Contains (Spec (.of k))} {t : Spec (.of k) ⟶ integerBase}
+variable {k : Type u} [Field k] {hk : B.Contains (AlgebraicGeometry.Spec (.of k))} {t : AlgebraicGeometry.Spec (.of k) ⟶ integerBase}
 
 -- The translation of geometric reducedness of the fibres of a represented morphism into
 -- geometric reducedness of the morphism of schemes, in the exact form of
@@ -227,7 +229,7 @@ variable (hyred : ∀ {U A : BigFppfOver B integerBase hZ} (g : A ⟶ U),
     (∀ y, Space.IsGeometricallyReducedFibreAt B integerBase hZ (yoneda.map g)
         (isAlgebraicSpace_yoneda B integerBase hZ A) (isAlgebraicSpace_yoneda B integerBase hZ U)
         y) ↔
-      GeometricallyReduced ((BigFppfOver.toScheme B integerBase hZ).map g))
+      AlgebraicGeometry.GeometricallyReduced ((BigFppfOver.toScheme B integerBase hZ).map g))
 
 include hyred in
 /-- **Condition (2)(b) of Stacks 0E1I.** Let `X` be a proper scheme of dimension at most one over
@@ -237,18 +239,18 @@ connected and of dimension `1` exactly when `X` is geometrically reduced over `k
 connected over `k`, and of dimension `1`. -/
 theorem isGrc1CurveFamily_curveFamilyOfSchemeMorphism_iff {T : BigFppfOver B integerBase hZ}
     (g : T ⟶ fieldSiteObject B hZ hk t)
-    (hflat : Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hqc : Space.IsQuasiCompact B integerBase hZ (schemeSpaceMap g).hom)
     (hsep : Space.IsSeparated B integerBase hZ (schemeSpaceMap g).hom)
     (hqsep : Space.IsQuasiSeparated B integerBase hZ (schemeSpaceMap g).hom)
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1) :
     IsGrc1CurveFamily B hZ
         (curveFamilyOfSchemeMorphism B hZ g hflat hproper hlfp hqc hsep hqsep hdim) ↔
-      GeometricallyReduced ((BigFppfOver.toScheme B integerBase hZ).map g) ∧
-        GeometricallyConnected
-          ((BigFppfOver.toScheme B integerBase hZ).map g : _ ⟶ Spec (.of k)) ∧
+      AlgebraicGeometry.GeometricallyReduced ((BigFppfOver.toScheme B integerBase hZ).map g) ∧
+        AlgebraicGeometry.GeometricallyConnected
+          ((BigFppfOver.toScheme B integerBase hZ).map g : _ ⟶ AlgebraicGeometry.Spec (.of k)) ∧
         topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) = 1 := by
   let X := curveFamilyOfSchemeMorphism B hZ g hflat hproper hlfp hqc hsep hqsep hdim
   have hdimiff : CurveFamily.HasFibresOfDimensionOne B hZ X ↔
@@ -266,3 +268,4 @@ end PartTwo
 end AlgebraicGeometry
 
 end
+end Stacks

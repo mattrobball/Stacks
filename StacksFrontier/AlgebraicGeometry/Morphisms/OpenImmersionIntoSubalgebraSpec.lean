@@ -34,6 +34,7 @@ is replaced by a finite one without losing a given quasi-compact open of finite 
 replacement being the relative spectrum of a finite subalgebra.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -41,6 +42,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {A' A : CommRingCat.{u}} (ι : A' ⟶ A)
 
@@ -58,24 +60,24 @@ one.** If `ι : A' ⟶ A` becomes bijective after inverting each member of a fam
 restriction of `Spec ι` over `⋃ D(rₖ)` is an isomorphism. -/
 theorem isIso_morphismRestrict_iSup_basicOpen {K : Type*} (r : K → A')
     (hr : ∀ k, Function.Bijective (Localization.awayMap ι.hom (r k))) :
-    IsIso (Spec.map ι ∣_ ⨆ k, (PrimeSpectrum.basicOpen (r k) : (Spec A').Opens)) := by
-  set D : K → (Spec A').Opens := fun k => PrimeSpectrum.basicOpen (r k)
-  set O : (Spec A').Opens := ⨆ k, D k
-  refine (IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := MorphismProperty.isomorphisms Scheme)
-    (f := Spec.map ι ∣_ O) (fun k => O.ι ⁻¹ᵁ D k) ?_).2 fun k => ?_
+    IsIso (AlgebraicGeometry.Spec.map ι ∣_ ⨆ k, (PrimeSpectrum.basicOpen (r k) : (AlgebraicGeometry.Spec A').Opens)) := by
+  set D : K → (AlgebraicGeometry.Spec A').Opens := fun k => PrimeSpectrum.basicOpen (r k)
+  set O : (AlgebraicGeometry.Spec A').Opens := ⨆ k, D k
+  refine (AlgebraicGeometry.IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := MorphismProperty.isomorphisms AlgebraicGeometry.Scheme)
+    (f := AlgebraicGeometry.Spec.map ι ∣_ O) (fun k => O.ι ⁻¹ᵁ D k) ?_).2 fun k => ?_
   · refine top_le_iff.1 fun x _ => ?_
     have hx : x.val ∈ O := x.property
     obtain ⟨k, hk⟩ := TopologicalSpace.Opens.mem_iSup.1 hx
     exact TopologicalSpace.Opens.mem_iSup.2 ⟨k, hk⟩
   · have himg : O.ι ''ᵁ (O.ι ⁻¹ᵁ D k) = D k := by
-      rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι, inf_eq_right]
+      rw [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, AlgebraicGeometry.Scheme.Opens.opensRange_ι, inf_eq_right]
       exact le_iSup D k
     have : IsIso (CommRingCat.ofHom (Localization.awayMap ι.hom (r k))) :=
       (ConcreteCategory.isIso_iff_bijective _).mpr (hr k)
-    exact ((MorphismProperty.isomorphisms Scheme).arrow_mk_iso_iff
-      (morphismRestrictRestrict _ O _ ≪≫ morphismRestrictEq _ himg ≪≫
-        SpecMapRestrictBasicOpenIso ι (r k))).2
-      (inferInstance : IsIso (Spec.map (CommRingCat.ofHom (Localization.awayMap ι.hom (r k)))))
+    exact ((MorphismProperty.isomorphisms AlgebraicGeometry.Scheme).arrow_mk_iso_iff
+      (AlgebraicGeometry.morphismRestrictRestrict _ O _ ≪≫ AlgebraicGeometry.morphismRestrictEq _ himg ≪≫
+        AlgebraicGeometry.SpecMapRestrictBasicOpenIso ι (r k))).2
+      (inferInstance : IsIso (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Localization.awayMap ι.hom (r k)))))
 
 /-- **Finitely many elements of `A` make a localization of finite type survive in any subring
 containing them.** Let `φ : R →+* A` and `a : A` be such that `A_a` is of finite type over `R`.
@@ -124,16 +126,16 @@ theorem exists_finset_bijective_awayMap {R A : Type u} [CommRing R] [CommRing A]
 
 /-- A point lies in an open with complement `V(t)` iff `t` is not contained in its prime. -/
 private theorem mem_iff_not_subset_of_compl_zeroLocus_eq {A : CommRingCat.{u}} {t : Finset A}
-    {W : (Spec A).Opens} (ht : (PrimeSpectrum.zeroLocus (t : Set A))ᶜ = (W : Set (Spec A)))
-    (x : Spec A) : x ∈ W ↔ ¬ ((t : Set A) ⊆ (x : PrimeSpectrum A).asIdeal) := by
+    {W : (AlgebraicGeometry.Spec A).Opens} (ht : (PrimeSpectrum.zeroLocus (t : Set A))ᶜ = (W : Set (AlgebraicGeometry.Spec A)))
+    (x : AlgebraicGeometry.Spec A) : x ∈ W ↔ ¬ ((t : Set A) ⊆ (x : PrimeSpectrum A).asIdeal) := by
   rw [← SetLike.mem_coe, ← ht]
   rfl
 
 /-- A union of basic opens of `Spec A` over a finite set `t` is the open whose complement is the
 zero locus of `t`. -/
 theorem iSup_basicOpen_eq_of_compl_zeroLocus_eq {A : CommRingCat.{u}} (t : Finset A)
-    (W : (Spec A).Opens) (ht : (PrimeSpectrum.zeroLocus (t : Set A))ᶜ = (W : Set (Spec A))) :
-    (⨆ a : t, (PrimeSpectrum.basicOpen a.val : (Spec A).Opens)) = W := by
+    (W : (AlgebraicGeometry.Spec A).Opens) (ht : (PrimeSpectrum.zeroLocus (t : Set A))ᶜ = (W : Set (AlgebraicGeometry.Spec A))) :
+    (⨆ a : t, (PrimeSpectrum.basicOpen a.val : (AlgebraicGeometry.Spec A).Opens)) = W := by
   have hW' := mem_iff_not_subset_of_compl_zeroLocus_eq ht
   refine le_antisymm (iSup_le fun a x hx => (hW' x).2 fun hz => ?_) fun x hx => ?_
   · exact (PrimeSpectrum.mem_basicOpen _ _).1 hx (hz a.property)
@@ -143,25 +145,25 @@ theorem iSup_basicOpen_eq_of_compl_zeroLocus_eq {A : CommRingCat.{u}} (t : Finse
 /-- **A basic open inside an open of finite type is of finite type.** If `W ⊆ Spec A` is locally
 of finite type over `Spec R` and `D(a) ⊆ W`, then `A_a` is of finite type over `R`. -/
 private theorem finiteType_comp_algebraMap_away_of_basicOpen_le {R A : CommRingCat.{u}} (φ : R ⟶ A)
-    (W : (Spec A).Opens) [LocallyOfFiniteType (W.ι ≫ Spec.map φ)] (a : A)
-    (h : (PrimeSpectrum.basicOpen a : (Spec A).Opens) ≤ W) :
+    (W : (AlgebraicGeometry.Spec A).Opens) [AlgebraicGeometry.LocallyOfFiniteType (W.ι ≫ AlgebraicGeometry.Spec.map φ)] (a : A)
+    (h : (PrimeSpectrum.basicOpen a : (AlgebraicGeometry.Spec A).Opens) ≤ W) :
     ((algebraMap A (Localization.Away a)).comp φ.hom).FiniteType := by
-  let D : (Spec A).Opens := PrimeSpectrum.basicOpen a
+  let D : (AlgebraicGeometry.Spec A).Opens := PrimeSpectrum.basicOpen a
   have hD : D ≤ W := h
-  have h1 : LocallyOfFiniteType ((Spec A).homOfLE hD ≫ W.ι ≫ Spec.map φ) := inferInstance
-  have h1' : (Spec A).homOfLE hD ≫ W.ι ≫ Spec.map φ = D.ι ≫ Spec.map φ := by
-    rw [← Category.assoc, Scheme.homOfLE_ι]
+  have h1 : AlgebraicGeometry.LocallyOfFiniteType ((AlgebraicGeometry.Spec A).homOfLE hD ≫ W.ι ≫ AlgebraicGeometry.Spec.map φ) := inferInstance
+  have h1' : (AlgebraicGeometry.Spec A).homOfLE hD ≫ W.ι ≫ AlgebraicGeometry.Spec.map φ = D.ι ≫ AlgebraicGeometry.Spec.map φ := by
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
   rw [h1'] at h1
-  have h2 : LocallyOfFiniteType ((basicOpenIsoSpecAway a).inv ≫ D.ι ≫ Spec.map φ) :=
+  have h2 : AlgebraicGeometry.LocallyOfFiniteType ((AlgebraicGeometry.basicOpenIsoSpecAway a).inv ≫ D.ι ≫ AlgebraicGeometry.Spec.map φ) :=
     inferInstance
-  have h2' : (basicOpenIsoSpecAway a).inv ≫ D.ι ≫ Spec.map φ =
-      Spec.map (φ ≫ CommRingCat.ofHom (algebraMap A (Localization.Away a))) := by
-    rw [← Category.assoc, show D.ι = (basicOpenIsoSpecAway a).hom ≫
-        Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away a))) from
-        (basicOpenIsoSpecAway_hom_SpecMap a).symm, ← Category.assoc, Iso.inv_hom_id,
-      Category.id_comp, Spec.map_comp]
+  have h2' : (AlgebraicGeometry.basicOpenIsoSpecAway a).inv ≫ D.ι ≫ AlgebraicGeometry.Spec.map φ =
+      AlgebraicGeometry.Spec.map (φ ≫ CommRingCat.ofHom (algebraMap A (Localization.Away a))) := by
+    rw [← Category.assoc, show D.ι = (AlgebraicGeometry.basicOpenIsoSpecAway a).hom ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away a))) from
+        (AlgebraicGeometry.basicOpenIsoSpecAway_hom_SpecMap a).symm, ← Category.assoc, Iso.inv_hom_id,
+      Category.id_comp, AlgebraicGeometry.Spec.map_comp]
   rw [h2'] at h2
-  exact HasRingHomProperty.Spec_iff.1 h2
+  exact AlgebraicGeometry.HasRingHomProperty.Spec_iff.1 h2
 
 /-- **A quasi-compact open of `Spec A` of finite type over `Spec R` survives in `Spec A'` for every
 subring `A'` of `A` containing finitely many given elements.** Let `φ : R ⟶ A` and let `W` be a
@@ -170,14 +172,14 @@ quasi-compact open of `Spec A` which is locally of finite type over `Spec R`. Th
 `ι` whose image contains `G`, there is an open `O` of `Spec A'` whose preimage is `W` and over
 which `Spec ι` is an isomorphism. -/
 theorem exists_finset_isIso_morphismRestrict_specMap {R A : CommRingCat.{u}} (φ : R ⟶ A)
-    (W : (Spec A).Opens) (hW : IsCompact (W : Set (Spec A)))
-    (hft : LocallyOfFiniteType (W.ι ≫ Spec.map φ)) :
+    (W : (AlgebraicGeometry.Spec A).Opens) (hW : IsCompact (W : Set (AlgebraicGeometry.Spec A)))
+    (hft : AlgebraicGeometry.LocallyOfFiniteType (W.ι ≫ AlgebraicGeometry.Spec.map φ)) :
     ∃ G : Finset A, ∀ (A' : CommRingCat.{u}) (ψ : R ⟶ A') (ι : A' ⟶ A), ψ ≫ ι = φ →
       Function.Injective ι.hom → (G : Set A) ⊆ Set.range ι.hom →
-        ∃ O : (Spec A').Opens, Spec.map ι ⁻¹ᵁ O = W ∧ IsIso (Spec.map ι ∣_ O) := by
+        ∃ O : (AlgebraicGeometry.Spec A').Opens, AlgebraicGeometry.Spec.map ι ⁻¹ᵁ O = W ∧ IsIso (AlgebraicGeometry.Spec.map ι ∣_ O) := by
   classical
   obtain ⟨t, ht⟩ := PrimeSpectrum.isCompact_isOpen_iff.1 ⟨hW, W.is_open'⟩
-  let D : A → (Spec A).Opens := fun a => PrimeSpectrum.basicOpen a
+  let D : A → (AlgebraicGeometry.Spec A).Opens := fun a => PrimeSpectrum.basicOpen a
   have hle : ∀ a ∈ t, D a ≤ W := fun a ha x hx =>
     (mem_iff_not_subset_of_compl_zeroLocus_eq ht x).2 fun hz => hx (hz (Finset.mem_coe.2 ha))
   choose G hG hGbij using fun (a : t) => exists_finset_bijective_awayMap φ.hom a.val
@@ -188,11 +190,11 @@ theorem exists_finset_isIso_morphismRestrict_specMap {R A : CommRingCat.{u}} (φ
   choose r' hr' using fun (a : t) => hsub' a (hG a)
   have hbij : ∀ a : t, Function.Bijective (Localization.awayMap ι.hom (r' a)) := fun a =>
     hGbij a A' ψ.hom ι.hom (congrArg CommRingCat.Hom.hom hcomp) hinj (hsub' a) (r' a) (hr' a)
-  let D' : t → (Spec A').Opens := fun a => PrimeSpectrum.basicOpen (r' a)
-  have hD' : ∀ a, Spec.map ι ⁻¹ᵁ D' a = D a.val := fun a =>
+  let D' : t → (AlgebraicGeometry.Spec A').Opens := fun a => PrimeSpectrum.basicOpen (r' a)
+  have hD' : ∀ a, AlgebraicGeometry.Spec.map ι ⁻¹ᵁ D' a = D a.val := fun a =>
     (PrimeSpectrum.comap_basicOpen ι.hom (r' a)).trans (congrArg _ (hr' a))
   refine ⟨⨆ a, D' a, ?_, isIso_morphismRestrict_iSup_basicOpen ι r' hbij⟩
-  simp_rw [Scheme.Hom.preimage_iSup, hD']
+  simp_rw [AlgebraicGeometry.Scheme.Hom.preimage_iSup, hD']
   exact iSup_basicOpen_eq_of_compl_zeroLocus_eq t W ht
 
 /-- **The affine-scheme form.** Let `p : Y ⟶ Z₀` be a morphism of affine schemes and `j : W ⟶ Y` a
@@ -201,42 +203,43 @@ functions on `Y` such that for every factorization `Y ⟶ T ⟶ Z₀` of `p` thr
 whose ring map `Γ(T) ⟶ Γ(Y)` is injective with image containing them, `j ≫ (Y ⟶ T)` is an open
 immersion. -/
 @[ega "II 5.1.9" "special case"]
-theorem exists_finset_isOpenImmersion_comp_of_isAffine {Y Z₀ W : Scheme.{u}} [IsAffine Y]
-    [IsAffine Z₀] (p : Y ⟶ Z₀) (j : W ⟶ Y) [IsOpenImmersion j] [CompactSpace W]
-    [LocallyOfFiniteType (j ≫ p)] :
-    ∃ G : Finset Γ(Y, ⊤), ∀ {T : Scheme.{u}} [IsAffine T] (m : Y ⟶ T) (p' : T ⟶ Z₀),
+theorem exists_finset_isOpenImmersion_comp_of_isAffine {Y Z₀ W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y]
+    [AlgebraicGeometry.IsAffine Z₀] (p : Y ⟶ Z₀) (j : W ⟶ Y) [AlgebraicGeometry.IsOpenImmersion j] [CompactSpace W]
+    [AlgebraicGeometry.LocallyOfFiniteType (j ≫ p)] :
+    ∃ G : Finset Γ(Y, ⊤), ∀ {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (m : Y ⟶ T) (p' : T ⟶ Z₀),
       m ≫ p' = p → Function.Injective m.appTop.hom → (G : Set Γ(Y, ⊤)) ⊆ Set.range m.appTop.hom →
-        IsOpenImmersion (j ≫ m) := by
-  let j' : W ⟶ Spec Γ(Y, ⊤) := j ≫ Y.isoSpec.hom
-  let W' : (Spec Γ(Y, ⊤)).Opens := j'.opensRange
-  have hW' : IsCompact (W' : Set (Spec Γ(Y, ⊤))) := isCompact_range j'.continuous
+        AlgebraicGeometry.IsOpenImmersion (j ≫ m) := by
+  let j' : W ⟶ AlgebraicGeometry.Spec Γ(Y, ⊤) := j ≫ Y.isoSpec.hom
+  let W' : (AlgebraicGeometry.Spec Γ(Y, ⊤)).Opens := j'.opensRange
+  have hW' : IsCompact (W' : Set (AlgebraicGeometry.Spec Γ(Y, ⊤))) := isCompact_range j'.continuous
   let e := j'.isoOpensRange
   have he : e.hom ≫ W'.ι = j' := j'.isoOpensRange_hom_ι
-  have hft : LocallyOfFiniteType (W'.ι ≫ Spec.map p.appTop) := by
-    have : W'.ι ≫ Spec.map p.appTop = e.inv ≫ (j ≫ p) ≫ Z₀.isoSpec.hom := by
-      calc W'.ι ≫ Spec.map p.appTop = e.inv ≫ (e.hom ≫ W'.ι) ≫ Spec.map p.appTop := by simp
-        _ = e.inv ≫ j' ≫ Spec.map p.appTop := by rw [he]
+  have hft : AlgebraicGeometry.LocallyOfFiniteType (W'.ι ≫ AlgebraicGeometry.Spec.map p.appTop) := by
+    have : W'.ι ≫ AlgebraicGeometry.Spec.map p.appTop = e.inv ≫ (j ≫ p) ≫ Z₀.isoSpec.hom := by
+      calc W'.ι ≫ AlgebraicGeometry.Spec.map p.appTop = e.inv ≫ (e.hom ≫ W'.ι) ≫ AlgebraicGeometry.Spec.map p.appTop := by simp
+        _ = e.inv ≫ j' ≫ AlgebraicGeometry.Spec.map p.appTop := by rw [he]
         _ = e.inv ≫ (j ≫ p) ≫ Z₀.isoSpec.hom := by
-          simp only [j', Category.assoc, Scheme.isoSpec_hom_naturality]
+          simp only [j', Category.assoc, AlgebraicGeometry.Scheme.isoSpec_hom_naturality]
     rw [this]
     infer_instance
   obtain ⟨G, hG⟩ := exists_finset_isIso_morphismRestrict_specMap p.appTop W' hW' hft
   refine ⟨G, fun {T} _ m p' hmp hinj hsub => ?_⟩
-  have hcomp : p'.appTop ≫ m.appTop = p.appTop := by rw [← Scheme.Hom.comp_appTop, hmp]
+  have hcomp : p'.appTop ≫ m.appTop = p.appTop := by rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, hmp]
   obtain ⟨O, hO, hiso⟩ := hG _ p'.appTop m.appTop hcomp hinj hsub
-  have hOW : IsOpenImmersion (W'.ι ≫ Spec.map m.appTop) := by
-    have h1 : W'.ι ≫ Spec.map m.appTop =
-        ((Spec Γ(Y, ⊤)).isoOfEq hO.symm).hom ≫ (Spec.map m.appTop ∣_ O) ≫ O.ι := by
-      rw [morphismRestrict_ι, ← Category.assoc, Scheme.isoOfEq_hom_ι]
+  have hOW : AlgebraicGeometry.IsOpenImmersion (W'.ι ≫ AlgebraicGeometry.Spec.map m.appTop) := by
+    have h1 : W'.ι ≫ AlgebraicGeometry.Spec.map m.appTop =
+        ((AlgebraicGeometry.Spec Γ(Y, ⊤)).isoOfEq hO.symm).hom ≫ (AlgebraicGeometry.Spec.map m.appTop ∣_ O) ≫ O.ι := by
+      rw [AlgebraicGeometry.morphismRestrict_ι, ← Category.assoc, AlgebraicGeometry.Scheme.isoOfEq_hom_ι]
     rw [h1]
     infer_instance
-  have h2 : j ≫ m = e.hom ≫ (W'.ι ≫ Spec.map m.appTop) ≫ T.isoSpec.inv := by
+  have h2 : j ≫ m = e.hom ≫ (W'.ι ≫ AlgebraicGeometry.Spec.map m.appTop) ≫ T.isoSpec.inv := by
     simp only [Category.assoc]
     rw [reassoc_of% he]
-    simp [j', Scheme.isoSpec_hom_naturality_assoc]
+    simp [j', AlgebraicGeometry.Scheme.isoSpec_hom_naturality_assoc]
   rw [h2]
   infer_instance
 
 end AlgebraicGeometry
 
 end
+end Stacks

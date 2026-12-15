@@ -137,15 +137,17 @@ map on points, where the general statement keeps it as an existential.
 * [Stacks Project, Tag 084P](https://stacks.math.columbia.edu/tag/084P)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
@@ -168,7 +170,7 @@ Finite presentation includes quasi-separatedness of `f` (Stacks 03XP, part (3)),
 04ZH, part (2) passes quasi-separatedness from the target of a quasi-separated morphism to its
 source. The algebraicity of `X` is what makes the relative diagonal of `f` representable, which
 is what that part needs. -/
-theorem isAbsolutelyQuasiSeparated_of_isFinitePresentation (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isAbsolutelyQuasiSeparated_of_isFinitePresentation (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {f : X ⟶ Y} (hX : IsAlgebraicSpace B S hS X)
     (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y)
     (hf : IsFinitePresentation B S hS f) : IsAbsolutelyQuasiSeparated B S hS hZ X :=
@@ -184,7 +186,7 @@ development, a quasi-compact and quasi-separated algebraic space is one which is
 in the sense of Stacks 03E3 and quasi-separated in the absolute sense of Stacks 03BS, part
 (3), that is, quasi-separated over the terminal scheme. -/
 @[stacks 06G5]
-theorem qcqs_of_isFinitePresentation (hZ : B.Contains (⊤_ Scheme.{u})) {f : X ⟶ Y}
+theorem qcqs_of_isFinitePresentation (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {f : X ⟶ Y}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hYqc : IsQuasiCompactSpace B S hS Y)
     (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y)
@@ -203,7 +205,7 @@ and local Noetherianity. The first two of the three are exactly Stacks 06G5 appl
 quasi-compact and quasi-separated target, and local Noetherianity of the source comes from
 Stacks 04ZK, the morphism being locally of finite type by Stacks 0464. -/
 @[stacks 04ZL]
-theorem isNoetherian_of_isFinitePresentation (hZ : B.Contains (⊤_ Scheme.{u})) (f : X ⟶ Y)
+theorem isNoetherian_of_isFinitePresentation (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (f : X ⟶ Y)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hf : IsFinitePresentation B S hS f) (hYnoeth : IsNoetherian B S hS hZ Y) :
     IsNoetherian B S hS hZ X :=
@@ -244,14 +246,14 @@ locally of finite presentation; one surjective chart square suffices by Stacks 0
 @[stacks 06G4 "part (1)", sga "3 VIA 2.5.4" "more general"]
 theorem isLocallyOfFinitePresentation_of_isLocallyOfFiniteType
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
-    (hN : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hN : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hf : IsLocallyOfFiniteType B S hS f) :
     IsLocallyOfFinitePresentation B S hS f := by
   obtain ⟨V, q, hqSurj, hqEtale, hV⟩ := hN
   obtain ⟨U, p, α, hcomm, hpSurj, hpEtale⟩ :=
     exists_surjective_etale_presentation_lift B S hS hX hY f V q hqSurj hqEtale
   refine (holdsOnEveryEtaleChart_iff_surjectiveChart B S hS
-    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget hX hY f).mpr
     ⟨U, V, p, q, α, hpEtale, hqEtale, hpSurj, hcomm.symm, ?_⟩
   have := hf U V p q α hpEtale hqEtale hcomm.symm
@@ -267,7 +269,7 @@ Finite presentation is local finite presentation, quasi-compactness and quasi-se
 @[stacks 06G4 "part (2)"]
 theorem isFinitePresentation_of_isFiniteType
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
-    (hN : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hN : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hf : IsFiniteType B S hS f) (hqs : IsQuasiSeparated B S hS f) :
     IsFinitePresentation B S hS f :=
   ⟨isLocallyOfFinitePresentation_of_isLocallyOfFiniteType B S hS hX hY f hN hf.1, hf.2, hqs⟩
@@ -347,7 +349,7 @@ theorem isLocallyOfFinitePresentation_tfae
       ∀ (W : BigFppfOver B S hS) (g : yoneda.obj W ⟶ Y),
         IsLocallyOfFinitePresentation B S hS (pullback.fst g f),
       ∀ (W : BigFppfOver B S hS) (g : yoneda.obj W ⟶ Y),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
           IsLocallyOfFinitePresentation B S hS (pullback.fst g f),
       ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
         IsSurjective B S hS g ∧ IsEtale B S hS g ∧
@@ -362,13 +364,13 @@ theorem isLocallyOfFinitePresentation_tfae
         IsEtale B S hS p ∧ IsEtale B S hS q ∧ IsSurjective B S hS p ∧
           p ≫ f = yoneda.map a ≫ q ∧ IsLocallyOfFinitePresentation B S hS (yoneda.map a),
       ∃ (I : Type u) (Yopen : I → Subfunctor Y) (J : I → Type u)
-        (Xopen : ∀ i, J i → Subfunctor (pullback f (Yopen i).ι)),
+        (Xopen : ∀ i, J i → Subfunctor (Limits.pullback f (Yopen i).ι)),
         IsZariskiCover B S hS I Yopen ∧ (∀ i, IsZariskiCover B S hS (J i) (Xopen i)) ∧
           ∀ i j, IsLocallyOfFinitePresentation B S hS
             ((Xopen i j).ι ≫ pullback.snd f (Yopen i).ι)
     ] := by
   have h := holdsOnEveryEtaleChart_tfae B S hS
-    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget inferInstance inferInstance
     (fun _ hg => have := hg; inferInstance) hX hY f
   have key : (∀ x : points B S hS X, ∃ U : Subfunctor X, IsOpenSubspace B S hS U ∧
@@ -400,3 +402,4 @@ theorem isLocallyOfFinitePresentation_iff_forall_isFinitePresentationAt
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -33,6 +33,7 @@ which Stacks 0DNF uses to see the substack `Coh^{P, L}_{X/B}` as a case of Situa
 * [Stacks Project, Tag 08G5](https://stacks.math.columbia.edu/tag/08G5)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over_addCommGrpCat
@@ -42,15 +43,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **The twists `L^{⊗ n}[0]` of an invertible module on an algebraic space are perfect objects
@@ -80,3 +82,4 @@ def NumericalSituation.ofHilbertPolynomial (D : CoherentSituation B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

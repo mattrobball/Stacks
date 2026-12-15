@@ -89,13 +89,15 @@ stated for an arbitrary cone package.
 * [Stacks Project, Tag 0FS5](https://stacks.math.columbia.edu/tag/0FS5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe t m v u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 open Stacks Stacks.SheafOfGradedSets
 
@@ -104,7 +106,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [HasWeakSheafify J (Type m)]
   [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasSheafify J AddCommGrpCat.{m}]
   {Osharp : Sheaf J CommRingCat.{t}}
-  {A : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp)}
+  {A : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-! ### The cohomology killed by a cone -/
 
@@ -142,7 +144,7 @@ omit [HasWeakSheafify J (Type m)] [J.WEqualsLocallyBijective AddCommGrpCat.{m}]
 section is the cycle followed by the null-homotopy of `f` composed with the inclusion, whose
 degree `-1` component is `CochainComplex.mappingCone.inl`. -/
 theorem ConePackage.exists_comp_d_eq {K L : DifferentialGradedModule.{t, m, m} A} {f : K ⟶ L}
-    (Pk : ConePackage f) (n : ℤ) {Z : SheafOfModules.{m} (toRingCat J Osharp)}
+    (Pk : ConePackage f) (n : ℤ) {Z : SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
     (x : Z ⟶ K.complex.X (n + 1)) (hx : x ≫ K.complex.d (n + 1) (n + 1 + 1) = 0) :
     ∃ y : Z ⟶ Pk.cone.complex.X n,
       x ≫ f.toHomologicalComplex.f (n + 1) ≫ Pk.inclusion.toHomologicalComplex.f (n + 1) =
@@ -163,7 +165,7 @@ section Extension
 variable (S : SheafOfGradedSets.{m} J) (P : DifferentialGradedModule.{t, m, m} A)
   (c : GradedGeneratorFamily S (GradedModule.ofDifferentialGraded P))
   (hc : ∀ (n : ℤ) (U : Cᵒᵖ) (s : S.sheaf.obj.obj U) (hs : S.HasDegree U s n),
-    homSections (P.complex.d n (n + 1)) U (c.app n U s hs) = 0)
+    Root.SheafOfModules.homSections (P.complex.d n (n + 1)) U (c.app n U s hs) = 0)
 
 /-- **The twisted extension `P[S, c]` of `P` by the free module on `S` along a family `c` of
 cycles.** As a graded module it is `P ⊕ A[S][1]`, and its differential is the one of `P` and of
@@ -226,7 +228,7 @@ hypothesis `hkill` of
 `SheafOfModules.DifferentialGradedModule.exists_quasiIso_of_tower`, for a stage of the tower
 whose classes to be killed are the ones carried by the chosen cycles. -/
 theorem comp_homologyMap_twistedExtensionInclusion_eq_zero (n : ℤ)
-    {Z : SheafOfModules.{m} (toRingCat J Osharp)} (g : Z ⟶ P.complex.homology n)
+    {Z : SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp)} (g : Z ⟶ P.complex.homology n)
     (z : Z ⟶ (freeDGModule S A).complex.homology n)
     (hg : g = z ≫ HomologicalComplex.homologyMap (dgLiftHom S A P c hc).toHomologicalComplex n) :
     g ≫ HomologicalComplex.homologyMap
@@ -243,7 +245,7 @@ canonical generators is the chosen family `c` itself, by
 `SheafOfModules.dgLiftHom_generator` — is the differential of a section of `P[S, c]`. This is
 the construction's purpose, and the reason the classes of the chosen cycles die. -/
 theorem exists_comp_d_eq_twistedExtension (n : ℤ)
-    {Z : SheafOfModules.{m} (toRingCat J Osharp)}
+    {Z : SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
     (x : Z ⟶ (freeDGModule S A).complex.X (n + 1))
     (hx : x ≫ (freeDGModule S A).complex.d (n + 1) (n + 1 + 1) = 0) :
     ∃ y : Z ⟶ (twistedExtension S P c hc).complex.X n,
@@ -257,3 +259,4 @@ end Extension
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

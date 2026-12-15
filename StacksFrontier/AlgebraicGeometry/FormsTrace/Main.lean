@@ -30,9 +30,11 @@ The two conditions are `AlgebraicGeometry.FormsTraceRule.IsTrace` and
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks, Lemma 0FLB.** There exists a unique rule that to every finite syntomic morphism of
 schemes `f : Y ⟶ X` assigns `𝒪_X`-module maps `Θ^p_{Y/X} : f_*Ω^p_{Y/ℤ} ⟶ Ω^p_{X/ℤ}` such that
@@ -54,3 +56,4 @@ theorem FormsTraceRule.eq_formsTraceRule {Θ : FormsTraceRule.{u}} (h₁ : Θ.Is
     formsTraceRule_isBaseChange
 
 end AlgebraicGeometry
+end Stacks

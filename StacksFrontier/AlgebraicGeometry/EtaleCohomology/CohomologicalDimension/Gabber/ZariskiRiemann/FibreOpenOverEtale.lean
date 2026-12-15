@@ -34,28 +34,30 @@ neighbourhood. If `y₀` does not lie over `y`, there is nothing to prove.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.ZariskiRiemann
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- For an étale morphism `f : X ⟶ Y` and `x ∈ X`, the morphism `Spec κ(x) ⟶ Spec κ(f x)` induced
 by the residue field extension is finite: it factors as the `κ(x)`-point of the fibre of `f` over
 `f x` followed by the fibre's structure morphism, both locally quasi-finite, and its target is the
 spectrum of a field. -/
-theorem isFinite_spec_residueFieldMap_of_etale {X Y : Scheme.{u}} (f : X ⟶ Y) [Etale f]
-    (x : X) : IsFinite (Spec.map (f.residueFieldMap x)) := by
+theorem isFinite_spec_residueFieldMap_of_etale {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Etale f]
+    (x : X) : AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map (f.residueFieldMap x)) := by
   have := (locallyQuasiFinite_of_etale f).2
-  have : LocallyQuasiFinite (Spec.map (f.residueFieldMap x)) := by
+  have : AlgebraicGeometry.LocallyQuasiFinite (AlgebraicGeometry.Spec.map (f.residueFieldMap x)) := by
     rw [← f.asFiberHom_fiberToSpecResidueField x]
     infer_instance
-  exact IsFinite.of_locallyQuasiFinite _
+  exact AlgebraicGeometry.IsFinite.of_locallyQuasiFinite _
 
 /-- A point `x` of `X` lying over `y` is in the image of the fibre inclusion `f.fiberι y`. -/
-private theorem exists_fiberι_eq {X Y : Scheme.{u}} {f : X ⟶ Y} {y : Y} {x : X} (hx : f x = y) :
+private theorem exists_fiberι_eq {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {y : Y} {x : X} (hx : f x = y) :
     ∃ a, f.fiberι y a = x := by
-  rw [← Set.mem_range, Scheme.Hom.range_fiberι]
+  rw [← Set.mem_range, AlgebraicGeometry.Scheme.Hom.range_fiberι]
   exact hx
 
 /-- **Open sets of `U ×_Y Y'` along the fibre over a point of an étale `U`**:
@@ -67,22 +69,22 @@ theorem fibreOpenOverEtale : FibreOpenOverEtale.{u} := by
   · refine ⟨Set.univ, isOpen_univ, trivial, fun y' _ hy' u' hu₁ hu₂ => (hy ?_).elim⟩
     have hc : (pullback.fst U.hom π ≫ U.hom) u' = (pullback.snd U.hom π ≫ π) u' := by
       rw [pullback.condition]
-    rw [Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, hu₁, hu₂] at hc
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply, hu₁, hu₂] at hc
     rw [← hy', hc]
   obtain ⟨h, H, hh⟩ : ∃ h : (pullback.fst U.hom π).fiber w ⟶ π.fiber (U.hom w),
       IsPullback h ((pullback.fst U.hom π).fiberToSpecResidueField w)
-        (π.fiberToSpecResidueField (U.hom w)) (Spec.map (U.hom.residueFieldMap w)) ∧
+        (π.fiberToSpecResidueField (U.hom w)) (AlgebraicGeometry.Spec.map (U.hom.residueFieldMap w)) ∧
       h ≫ π.fiberι (U.hom w) = (pullback.fst U.hom π).fiberι w ≫ pullback.snd U.hom π :=
-    ⟨_, isPullback_fiberToSpecResidueField_of_isPullback
+    ⟨_, AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback
       (IsPullback.of_hasPullback U.hom π).flip w, pullback.lift_fst _ _ _⟩
   have := isFinite_spec_residueFieldMap_of_etale U.hom w
-  have : UniversallyClosed h :=
-    MorphismProperty.of_isPullback (P := @UniversallyClosed) H.flip inferInstance
+  have : AlgebraicGeometry.UniversallyClosed h :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.UniversallyClosed) H.flip inferInstance
   set ι := (pullback.fst U.hom π).fiberι w with hι
   have hrange : ∀ a, pullback.fst U.hom π (ι a) = w := fun a =>
-    (Scheme.Hom.range_fiberι _ _).le ⟨a, rfl⟩
+    (AlgebraicGeometry.Scheme.Hom.range_fiberι _ _).le ⟨a, rfl⟩
   have he : ∀ a, π.fiberι (U.hom w) (h a) = pullback.snd U.hom π (ι a) := fun a => by
-    rw [← Scheme.Hom.comp_apply, hh, Scheme.Hom.comp_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hh, AlgebraicGeometry.Scheme.Hom.comp_apply]
   have hZ : IsClosed (h '' (ι ⁻¹' Oᶜ)) :=
     h.isClosedMap _ (hO.isClosed_compl.preimage ι.continuous)
   obtain ⟨F, hF, hFZ⟩ := (π.fiberι (U.hom w)).isEmbedding.isInducing.isClosed_iff.mp hZ
@@ -99,3 +101,4 @@ theorem fibreOpenOverEtale : FibreOpenOverEtale.{u} := by
     exact hy' (by rw [← hu₂, ← he]; exact hmem)
 
 end AlgebraicGeometry.Scheme.ZariskiRiemann
+end Stacks

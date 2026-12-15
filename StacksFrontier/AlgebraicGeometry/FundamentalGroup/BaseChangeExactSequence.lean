@@ -80,7 +80,7 @@ namespace Stacks.FundamentalGroup
 
 /-- Being a finite coproduct of terminal objects is invariant under isomorphism. -/
 theorem isFiniteCoproductOfTerminal_of_iso {C : Type*} [Category C] {X Y : C} (e : X ≅ Y)
-    (hX : IsFiniteCoproductOfTerminal X) : IsFiniteCoproductOfTerminal Y := by
+    (hX : CategoryTheory.IsFiniteCoproductOfTerminal X) : CategoryTheory.IsFiniteCoproductOfTerminal Y := by
   obtain ⟨n, A, f, hA, ⟨hc⟩⟩ := hX
   exact ⟨n, A, fun i ↦ f i ≫ e.hom, hA, ⟨IsColimit.ofIsoColimit hc (Cocone.ext e fun _ ↦ rfl)⟩⟩
 
@@ -88,8 +88,8 @@ theorem isFiniteCoproductOfTerminal_of_iso {C : Type*} [Category C] {X Y : C} (e
 terminal objects. -/
 theorem isFiniteCoproductOfTerminal_map {C D : Type*} [Category C] [Category D] (F : C ⥤ D)
     [PreservesFiniteLimits F] [PreservesFiniteColimits F]
-    {X : C} (hX : IsFiniteCoproductOfTerminal X) :
-    IsFiniteCoproductOfTerminal (F.obj X) := by
+    {X : C} (hX : CategoryTheory.IsFiniteCoproductOfTerminal X) :
+    CategoryTheory.IsFiniteCoproductOfTerminal (F.obj X) := by
   obtain ⟨n, A, f, hA, ⟨hc⟩⟩ := hX
   exact ⟨n, fun i ↦ F.obj (A i), fun i ↦ F.map (f i),
     fun i ↦ ⟨(hA i).some.isTerminalObj F (A i)⟩,
@@ -149,69 +149,69 @@ variable {X Y : Scheme.{u}}
 
 /-- The `FintypeCat`-valued geometric fibre functor satisfies the Galois category axioms as soon
 as the type-valued one does: the two are related by `FintypeCat.incl` on the nose. -/
-theorem isGaloisCategory_setValuedFiberFunctor_finiteEtaleFiberFintypeFunctor
-    (X : Scheme.{u}) [ConnectedSpace X] (x : GeometricPoint X)
-    [hG : IsGaloisCategory (finiteEtaleFiberFunctor x)] :
-    IsGaloisCategory (setValuedFiberFunctor (finiteEtaleFiberFintypeFunctor X x)) :=
+theorem _root_.Stacks.AlgebraicGeometry.isGaloisCategory_setValuedFiberFunctor_finiteEtaleFiberFintypeFunctor
+    (X : Scheme.{u}) [ConnectedSpace X] (x : Stacks.AlgebraicGeometry.GeometricPoint X)
+    [hG : Stacks.CategoryTheory.IsGaloisCategory (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x)] :
+    Stacks.CategoryTheory.IsGaloisCategory (Stacks.CategoryTheory.setValuedFiberFunctor (Stacks.AlgebraicGeometry.finiteEtaleFiberFintypeFunctor X x)) :=
   hG
 
 /-- The `FintypeCat`-valued form of the fibre-functor isomorphism of
 `AlgebraicGeometry.finiteEtaleFiberProjectionIso`: the fibre at `x` of a cover of `Y` base changed
 along `f` is the fibre at `f ∘ x` of the cover itself, naturally in the cover. -/
-def finiteEtaleFiberFintypeFunctorBaseChangeIso [ConnectedSpace X] [ConnectedSpace Y]
-    (f : X ⟶ Y) (x : GeometricPoint X)
-    [IsGaloisCategory (finiteEtaleFiberFunctor x)]
-    [IsGaloisCategory (finiteEtaleFiberFunctor (x.map f))] :
-    finiteEtaleBaseChange f ⋙ finiteEtaleFiberFintypeFunctor X x ≅
-      finiteEtaleFiberFintypeFunctor Y (x.map f) :=
+def _root_.Stacks.AlgebraicGeometry.finiteEtaleFiberFintypeFunctorBaseChangeIso [ConnectedSpace X] [ConnectedSpace Y]
+    (f : X ⟶ Y) (x : Stacks.AlgebraicGeometry.GeometricPoint X)
+    [Stacks.CategoryTheory.IsGaloisCategory (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x)]
+    [Stacks.CategoryTheory.IsGaloisCategory (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor (x.map f))] :
+    Stacks.AlgebraicGeometry.finiteEtaleBaseChange f ⋙ Stacks.AlgebraicGeometry.finiteEtaleFiberFintypeFunctor X x ≅
+      Stacks.AlgebraicGeometry.finiteEtaleFiberFintypeFunctor Y (x.map f) :=
   ((Functor.FullyFaithful.ofFullyFaithful FintypeCat.incl).whiskeringRight
-    (FiniteEtaleOver Y)).preimageIso (finiteEtaleFiberProjectionIso f x)
+    (Stacks.AlgebraicGeometry.FiniteEtaleOver Y)).preimageIso (Stacks.AlgebraicGeometry.finiteEtaleFiberProjectionIso f x)
 
 /-- **Base change of finite étale covers along a morphism of connected schemes is exact.** Its
 composite with the geometric fibre functor of the source is isomorphic to the geometric fibre
 functor of the target, which is exact and reflects isomorphisms. -/
-theorem exactFunctor_finiteEtaleBaseChange (f : X ⟶ Y) (x : GeometricPoint X)
-    [IsGaloisCategory (finiteEtaleFiberFunctor x)]
-    [IsGaloisCategory (finiteEtaleFiberFunctor (x.map f))] :
-    exactFunctor (FiniteEtaleOver Y) (FiniteEtaleOver X) (finiteEtaleBaseChange f) := by
-  have : PreservesFiniteLimits (finiteEtaleBaseChange f ⋙ finiteEtaleFiberFunctor x) :=
-    preservesFiniteLimits_of_natIso (finiteEtaleFiberProjectionIso f x).symm
-  have : PreservesFiniteColimits (finiteEtaleBaseChange f ⋙ finiteEtaleFiberFunctor x) :=
-    preservesFiniteColimits_of_natIso (finiteEtaleFiberProjectionIso f x).symm
-  have : (finiteEtaleFiberFunctor x).ReflectsIsomorphisms :=
-    IsGaloisCategory.reflectsIsomorphisms
+theorem _root_.Stacks.AlgebraicGeometry.exactFunctor_finiteEtaleBaseChange (f : X ⟶ Y) (x : Stacks.AlgebraicGeometry.GeometricPoint X)
+    [Stacks.CategoryTheory.IsGaloisCategory (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x)]
+    [Stacks.CategoryTheory.IsGaloisCategory (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor (x.map f))] :
+    exactFunctor (Stacks.AlgebraicGeometry.FiniteEtaleOver Y) (Stacks.AlgebraicGeometry.FiniteEtaleOver X) (Stacks.AlgebraicGeometry.finiteEtaleBaseChange f) := by
+  have : PreservesFiniteLimits (Stacks.AlgebraicGeometry.finiteEtaleBaseChange f ⋙ Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x) :=
+    preservesFiniteLimits_of_natIso (Stacks.AlgebraicGeometry.finiteEtaleFiberProjectionIso f x).symm
+  have : PreservesFiniteColimits (Stacks.AlgebraicGeometry.finiteEtaleBaseChange f ⋙ Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x) :=
+    preservesFiniteColimits_of_natIso (Stacks.AlgebraicGeometry.finiteEtaleFiberProjectionIso f x).symm
+  have : (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).ReflectsIsomorphisms :=
+    Stacks.CategoryTheory.IsGaloisCategory.reflectsIsomorphisms
   rw [exactFunctor_iff]
-  exact ⟨preservesFiniteLimits_of_reflects_of_preserves (finiteEtaleBaseChange f)
-      (finiteEtaleFiberFunctor x),
-    preservesFiniteColimits_of_reflects_of_preserves (finiteEtaleBaseChange f)
-      (finiteEtaleFiberFunctor x)⟩
+  exact ⟨preservesFiniteLimits_of_reflects_of_preserves (Stacks.AlgebraicGeometry.finiteEtaleBaseChange f)
+      (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x),
+    preservesFiniteColimits_of_reflects_of_preserves (Stacks.AlgebraicGeometry.finiteEtaleBaseChange f)
+      (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x)⟩
 
 /-- The identification of `Aut` of the `FintypeCat`-valued fibre functor with the étale
 fundamental group carries the homomorphism attached by Stacks 0BN5 to base change along `f` to
 the induced homomorphism `AlgebraicGeometry.etaleFundamentalGroupMap`. -/
-theorem autMulEquivEtaleFundamentalGroup_galoisFunctorData_hom
-    [ConnectedSpace X] [ConnectedSpace Y] (f : X ⟶ Y) (x : GeometricPoint X)
-    [IsGaloisCategory (finiteEtaleFiberFunctor x)]
-    [IsGaloisCategory (finiteEtaleFiberFunctor (x.map f))]
-    (d : GaloisFunctorData (finiteEtaleFiberFintypeFunctor Y (x.map f))
-      (finiteEtaleFiberFintypeFunctor X x) (finiteEtaleBaseChange f)
-      (finiteEtaleFiberFintypeFunctorBaseChangeIso f x))
-    (σ : Aut (finiteEtaleFiberFintypeFunctor X x)) :
-    autMulEquivEtaleFundamentalGroup Y (x.map f) (d.hom σ) =
-      etaleFundamentalGroupMap f x (autMulEquivEtaleFundamentalGroup X x σ) := by
-  let L := (Functor.whiskeringRight (FiniteEtaleOver Y) FintypeCat.{u} (Type u)).obj
+theorem _root_.Stacks.AlgebraicGeometry.autMulEquivEtaleFundamentalGroup_galoisFunctorData_hom
+    [ConnectedSpace X] [ConnectedSpace Y] (f : X ⟶ Y) (x : Stacks.AlgebraicGeometry.GeometricPoint X)
+    [Stacks.CategoryTheory.IsGaloisCategory (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x)]
+    [Stacks.CategoryTheory.IsGaloisCategory (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor (x.map f))]
+    (d : Stacks.CategoryTheory.GaloisFunctorData (Stacks.AlgebraicGeometry.finiteEtaleFiberFintypeFunctor Y (x.map f))
+      (Stacks.AlgebraicGeometry.finiteEtaleFiberFintypeFunctor X x) (Stacks.AlgebraicGeometry.finiteEtaleBaseChange f)
+      (Stacks.AlgebraicGeometry.finiteEtaleFiberFintypeFunctorBaseChangeIso f x))
+    (σ : Aut (Stacks.AlgebraicGeometry.finiteEtaleFiberFintypeFunctor X x)) :
+    Stacks.AlgebraicGeometry.autMulEquivEtaleFundamentalGroup Y (x.map f) (d.hom σ) =
+      Stacks.AlgebraicGeometry.etaleFundamentalGroupMap f x (Stacks.AlgebraicGeometry.autMulEquivEtaleFundamentalGroup X x σ) := by
+  let L := (Functor.whiskeringRight (Stacks.AlgebraicGeometry.FiniteEtaleOver Y) FintypeCat.{u} (Type u)).obj
     FintypeCat.incl
   change Aut.of (L.mapIso (d.hom.toMonoidHom σ).asIso) = _
   rw [d.hom_toMonoidHom]
-  change Aut.of (L.mapIso ((finiteEtaleFiberFintypeFunctorBaseChangeIso f x).conjAut
-    (((Functor.whiskeringLeft (FiniteEtaleOver Y) (FiniteEtaleOver X) FintypeCat.{u}).obj
-      (finiteEtaleBaseChange f)).mapAut (finiteEtaleFiberFintypeFunctor X x) σ)).asIso) = _
+  change Aut.of (L.mapIso ((Stacks.AlgebraicGeometry.finiteEtaleFiberFintypeFunctorBaseChangeIso f x).conjAut
+    (((Functor.whiskeringLeft (Stacks.AlgebraicGeometry.FiniteEtaleOver Y) (Stacks.AlgebraicGeometry.FiniteEtaleOver X) FintypeCat.{u}).obj
+      (Stacks.AlgebraicGeometry.finiteEtaleBaseChange f)).mapAut (Stacks.AlgebraicGeometry.finiteEtaleFiberFintypeFunctor X x) σ)).asIso) = _
   rw [Functor.map_conjAut]
-  let tL : L.obj (finiteEtaleBaseChange f ⋙ finiteEtaleFiberFintypeFunctor X x) ≅
-      L.obj (finiteEtaleFiberFintypeFunctor Y (x.map f)) := finiteEtaleFiberProjectionIso f x
-  have ht : L.mapIso (finiteEtaleFiberFintypeFunctorBaseChangeIso f x) = tL :=
+  let tL : L.obj (Stacks.AlgebraicGeometry.finiteEtaleBaseChange f ⋙ Stacks.AlgebraicGeometry.finiteEtaleFiberFintypeFunctor X x) ≅
+      L.obj (Stacks.AlgebraicGeometry.finiteEtaleFiberFintypeFunctor Y (x.map f)) := Stacks.AlgebraicGeometry.finiteEtaleFiberProjectionIso f x
+  have ht : L.mapIso (Stacks.AlgebraicGeometry.finiteEtaleFiberFintypeFunctorBaseChangeIso f x) = tL :=
     ((Functor.FullyFaithful.ofFullyFaithful FintypeCat.incl).whiskeringRight
-      (FiniteEtaleOver Y)).isoEquiv.right_inv tL
+      (Stacks.AlgebraicGeometry.FiniteEtaleOver Y)).isoEquiv.right_inv tL
   rw [ht]
   rfl
 
@@ -226,42 +226,42 @@ essential image exactly when its base change to `X` is a finite coproduct of cop
 
 is exact. This is Stacks 0BS9 for the two base-change functors, transported to the étale
 fundamental groups. -/
-theorem isExactSequence_etaleFundamentalGroupMap [ConnectedSpace X] [ConnectedSpace Y]
+theorem _root_.Stacks.AlgebraicGeometry.isExactSequence_etaleFundamentalGroupMap [ConnectedSpace X] [ConnectedSpace Y]
     {Z : Scheme.{u}} [ConnectedSpace Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z) (x : GeometricPoint X)
-    [IsGaloisCategory (finiteEtaleFiberFunctor x)]
-    [IsGaloisCategory (finiteEtaleFiberFunctor (x.map f))]
-    [IsGaloisCategory (finiteEtaleFiberFunctor ((x.map f).map g))]
-    (hff : Nonempty (finiteEtaleBaseChange g).FullyFaithful)
-    (himage : ∀ V : FiniteEtaleOver Y,
-      (finiteEtaleBaseChange g).essImage V ↔
-        IsFiniteCoproductOfTerminal ((finiteEtaleBaseChange f).obj V)) :
-    IsExactSequence (etaleFundamentalGroupMap f x) (etaleFundamentalGroupMap g (x.map f)) := by
-  let F := finiteEtaleFiberFintypeFunctor Z ((x.map f).map g)
-  let F' := finiteEtaleFiberFintypeFunctor Y (x.map f)
-  let F'' := finiteEtaleFiberFintypeFunctor X x
-  let t := finiteEtaleFiberFintypeFunctorBaseChangeIso g (x.map f)
-  let t' := finiteEtaleFiberFintypeFunctorBaseChangeIso f x
-  let d := galoisFunctorDataOfFiberIso F F' (finiteEtaleBaseChange g) t
-  let d' := galoisFunctorDataOfFiberIso F' F'' (finiteEtaleBaseChange f) t'
-  have _gF : IsGaloisCategory (setValuedFiberFunctor F) :=
-    isGaloisCategory_setValuedFiberFunctor_finiteEtaleFiberFintypeFunctor Z ((x.map f).map g)
-  have _gF' : IsGaloisCategory (setValuedFiberFunctor F') :=
-    isGaloisCategory_setValuedFiberFunctor_finiteEtaleFiberFintypeFunctor Y (x.map f)
-  have _gF'' : IsGaloisCategory (setValuedFiberFunctor F'') :=
-    isGaloisCategory_setValuedFiberFunctor_finiteEtaleFiberFintypeFunctor X x
+    (f : X ⟶ Y) (g : Y ⟶ Z) (x : Stacks.AlgebraicGeometry.GeometricPoint X)
+    [Stacks.CategoryTheory.IsGaloisCategory (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x)]
+    [Stacks.CategoryTheory.IsGaloisCategory (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor (x.map f))]
+    [Stacks.CategoryTheory.IsGaloisCategory (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor ((x.map f).map g))]
+    (hff : Nonempty (Stacks.AlgebraicGeometry.finiteEtaleBaseChange g).FullyFaithful)
+    (himage : ∀ V : Stacks.AlgebraicGeometry.FiniteEtaleOver Y,
+      (Stacks.AlgebraicGeometry.finiteEtaleBaseChange g).essImage V ↔
+        Stacks.CategoryTheory.IsFiniteCoproductOfTerminal ((Stacks.AlgebraicGeometry.finiteEtaleBaseChange f).obj V)) :
+    IsExactSequence (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap f x) (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap g (x.map f)) := by
+  let F := Stacks.AlgebraicGeometry.finiteEtaleFiberFintypeFunctor Z ((x.map f).map g)
+  let F' := Stacks.AlgebraicGeometry.finiteEtaleFiberFintypeFunctor Y (x.map f)
+  let F'' := Stacks.AlgebraicGeometry.finiteEtaleFiberFintypeFunctor X x
+  let t := Stacks.AlgebraicGeometry.finiteEtaleFiberFintypeFunctorBaseChangeIso g (x.map f)
+  let t' := Stacks.AlgebraicGeometry.finiteEtaleFiberFintypeFunctorBaseChangeIso f x
+  let d := Stacks.CategoryTheory.galoisFunctorDataOfFiberIso F F' (Stacks.AlgebraicGeometry.finiteEtaleBaseChange g) t
+  let d' := Stacks.CategoryTheory.galoisFunctorDataOfFiberIso F' F'' (Stacks.AlgebraicGeometry.finiteEtaleBaseChange f) t'
+  have _gF : Stacks.CategoryTheory.IsGaloisCategory (Stacks.CategoryTheory.setValuedFiberFunctor F) :=
+    Stacks.AlgebraicGeometry.isGaloisCategory_setValuedFiberFunctor_finiteEtaleFiberFintypeFunctor Z ((x.map f).map g)
+  have _gF' : Stacks.CategoryTheory.IsGaloisCategory (Stacks.CategoryTheory.setValuedFiberFunctor F') :=
+    Stacks.AlgebraicGeometry.isGaloisCategory_setValuedFiberFunctor_finiteEtaleFiberFintypeFunctor Y (x.map f)
+  have _gF'' : Stacks.CategoryTheory.IsGaloisCategory (Stacks.CategoryTheory.setValuedFiberFunctor F'') :=
+    Stacks.AlgebraicGeometry.isGaloisCategory_setValuedFiberFunctor_finiteEtaleFiberFintypeFunctor X x
   have he : IsExactSequence d'.hom d.hom := by
     apply ((galoisExact_iff_categorical_conditions F F' F''
-      (finiteEtaleBaseChange g) (finiteEtaleBaseChange f)
-      (exactFunctor_finiteEtaleBaseChange g (x.map f))
-      (exactFunctor_finiteEtaleBaseChange f x) t t' d d').out 2 1).mp
+      (Stacks.AlgebraicGeometry.finiteEtaleBaseChange g) (Stacks.AlgebraicGeometry.finiteEtaleBaseChange f)
+      (Stacks.AlgebraicGeometry.exactFunctor_finiteEtaleBaseChange g (x.map f))
+      (Stacks.AlgebraicGeometry.exactFunctor_finiteEtaleBaseChange f x) t t' d d').out 2 1).mp
     exact ⟨hff, himage⟩
   exact isExactSequence_of_equivalences d'.hom d.hom _ _
-    (autContinuousMulEquivEtaleFundamentalGroup X x)
-    (autContinuousMulEquivEtaleFundamentalGroup Y (x.map f))
-    (autContinuousMulEquivEtaleFundamentalGroup Z ((x.map f).map g))
-    (autMulEquivEtaleFundamentalGroup_galoisFunctorData_hom f x d')
-    (autMulEquivEtaleFundamentalGroup_galoisFunctorData_hom g (x.map f) d) he
+    (Stacks.AlgebraicGeometry.autContinuousMulEquivEtaleFundamentalGroup X x)
+    (Stacks.AlgebraicGeometry.autContinuousMulEquivEtaleFundamentalGroup Y (x.map f))
+    (Stacks.AlgebraicGeometry.autContinuousMulEquivEtaleFundamentalGroup Z ((x.map f).map g))
+    (Stacks.AlgebraicGeometry.autMulEquivEtaleFundamentalGroup_galoisFunctorData_hom f x d')
+    (Stacks.AlgebraicGeometry.autMulEquivEtaleFundamentalGroup_galoisFunctorData_hom g (x.map f) d) he
 
 end AlgebraicGeometry
 

@@ -59,16 +59,18 @@ extension form, and the two differ by the isomorphism
 * [Stacks Project, Tag 0D16](https://stacks.math.columbia.edu/tag/0D16)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 open Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z Z' : AlgebraicSpaces B S hS}
 
 /-! ### The structure map on sections -/
@@ -87,7 +89,7 @@ private theorem injective_directImageComparison_app (i : Z ⟶ Z')
         (smallEtaleDirectImageRanIso B S hS i).inv)) := by
     rw [ringSheafMap_pullbackRingSheafMapOfNatTrans]
     change Mono (((smallEtaleDirectImageRanIso B S hS i).app
-      (structureRingSheaf B S hS Z).ringSheaf).symm.hom)
+      (CategoryTheory.Sheaf.ringSheaf (structureRingSheaf B S hS Z))).symm.hom)
     infer_instance
   have hmono : Mono (pullbackRingSheafMapOfNatTrans (SmallEtale.topology B S hS Z'.obj)
       (structureRingSheaf B S hS Z) (smallEtaleDirectImageRanIso B S hS i).inv) :=
@@ -136,10 +138,10 @@ because `i` is, so it is a thickening of schemes with affine target and
 theorem isNilpotent_of_fSharp_app_eq_zero_of_isAffine (i : Z ⟶ Z')
     (hci : IsClosedImmersion B S hS i.hom)
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf i.hom)
     (V : SmallEtale B S hS Z'.obj)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left))
     (a : ToType ((structureRingSheaf B S hS Z').obj.obj (op V)))
     (ha : (smallEtaleRingedToposHom B S hS i).fSharp.hom.app (op V) a = 0) :
     IsNilpotent a := by
@@ -161,7 +163,7 @@ theorem isNilpotent_of_fSharp_app_eq_zero_of_isAffine (i : Z ⟶ Z')
       (0 : ToType ((structureRingSheaf B S hS Z).obj.obj
         (chartBaseChangeArrow B S hS i hci.rep V).right)) :=
     (chartPullbackRingHom B S hS i V (chartBaseChangeArrow B S hS i hci.rep V)).map_zero
-  rw [hzero, chartPullback, chartBaseChangeMap_chartBaseChangeArrow, Scheme.Γ_map_op] at hpull
+  rw [hzero, chartPullback, chartBaseChangeMap_chartBaseChangeArrow, AlgebraicGeometry.Scheme.Γ_map_op] at hpull
   exact hthick.isNilpotent_of_mem_ker_appTop (RingHom.mem_ker.mpr hpull)
 
 /-- **The kernel of the structure map of a surjective closed immersion is locally nilpotent.**
@@ -177,7 +179,7 @@ restriction of it is the image of a nilpotent section under a ring homomorphism.
 theorem hasLocallyNilpotentKernel_smallEtaleRingedToposHom (i : Z ⟶ Z')
     (hci : IsClosedImmersion B S hS i.hom)
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf i.hom) :
     Deformation.ToposThickening.HasLocallyNilpotentKernel
       (X := smallEtaleRingedTopos B S hS Z) (Y := smallEtaleRingedTopos B S hS Z')
@@ -226,3 +228,4 @@ theorem isLocallySurjective_fSharp (i : Z ⟶ Z') (hci : IsClosedImmersion B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

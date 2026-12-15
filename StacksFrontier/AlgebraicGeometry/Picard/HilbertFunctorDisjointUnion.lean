@@ -77,7 +77,7 @@ theorem bijective_prod_appTop_of_isCompl {A₁ A₂ B : Scheme.{u}} (f : A₁ �
     [IsOpenImmersion f] [IsOpenImmersion g] (h : IsCompl f.opensRange g.opensRange) :
     Function.Bijective (RingHom.prod f.appTop.hom g.appTop.hom) :=
   have := isIso_coprod_desc_of_isCompl f g h
-  bijective_prod_appTop f g
+  AlgebraicGeometry.bijective_prod_appTop f g
 
 /-- An open immersion whose image is closed is a closed immersion. -/
 theorem isClosedImmersion_of_isOpenImmersion {A B : Scheme.{u}} (f : A ⟶ B) [IsOpenImmersion f]
@@ -139,7 +139,7 @@ def glueIdeal {ι : Type*} {A : ι → Scheme.{u}} (j : ∀ i, A i ⟶ B)
 have pairwise disjoint images, the glued ideal sheaf restricts to the given ones. -/
 theorem comap_glueIdeal {ι : Type*} [Finite ι] {A : ι → Scheme.{u}} (j : ∀ i, A i ⟶ B)
     [∀ i, IsOpenImmersion (j i)] [∀ i, IsClosedImmersion (j i)]
-    (hdisj : Pairwise fun i i' ↦ Disjoint (Set.range (j i)) (Set.range (j i')))
+    (hdisj : _root_.Pairwise fun i i' ↦ Disjoint (Set.range (j i)) (Set.range (j i')))
     (I : ∀ i, (A i).IdealSheafData) (k : ι) : (glueIdeal j I).comap (j k) = I k := by
   rw [glueIdeal, comap_iInf_of_isOpenImmersion]
   refine le_antisymm (iInf_le_of_le k (comap_map_of_isClosedImmersion _ _).le) (le_iInf fun i ↦ ?_)

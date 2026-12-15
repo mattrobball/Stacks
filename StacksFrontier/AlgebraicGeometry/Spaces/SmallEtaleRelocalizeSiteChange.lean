@@ -38,22 +38,24 @@ functions on `W` to the corresponding quotients (`AlgebraicGeometry.Space.siteCh
 * [Stacks Project, Tag 03I5](https://stacks.math.columbia.edu/tag/03I5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (W S : Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (W S : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
   (h : B.obj hW ⟶ B.obj hS)
 
 /-- The structural morphism `Λ_h Y ⟶ W` of the lower-shriek extension of an algebraic space over
 `W`, as a morphism of algebraic spaces over `S`. -/
 abbrev relocalizeStructure (Y : AlgebraicSpaces B W hW) :
     relocalizeSpace B hW hS h Y ⟶ schemeSpace (Over.mk h) :=
-  ObjectProperty.homMk (OverShriek.relocalizeToYoneda h Y.obj)
+  ObjectProperty.homMk (CategoryTheory.OverShriek.relocalizeToYoneda h Y.obj)
 
 variable {S W hS hW h}
 variable (X : AlgebraicSpaces B S hS) (π : X ⟶ schemeSpace (Over.mk h))
@@ -234,3 +236,4 @@ theorem map_idealQuotientπ_siteChangeQuotientIso_hom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

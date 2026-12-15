@@ -130,7 +130,7 @@ public theorem etaleSheafPullbackComparison_eq (X : Scheme.{u}) (g : X ⟶ X)
     etaleSheafPullbackComparison.{u, v} X g e =
       Adjunction.leftAdjointIdIso (etaleSheafPullbackAdjunction.{u, v} X g)
         (etaleSheafPushforwardComparison X g e AddCommGrpCat.{max (u + 1) v}).symm :=
-  Adjunction.leftAdjointUniq_id_ofNatIsoRight _ _
+  CategoryTheory.Adjunction.leftAdjointUniq_id_ofNatIsoRight _ _
 
 /-- If base change by `g : X ⟶ X` is isomorphic to the identity functor of the small étale
 site of `X`, then taking the pullback of an abelian sheaf along it and then cohomology in
@@ -164,7 +164,7 @@ public def etaleSheafPullbackUnit (X : Scheme.{u}) (g : X ⟶ X)
     𝟭 (Sheaf (smallEtaleTopology X) AddCommGrpCat.{max (u + 1) v}) ⟶
       Functor.sheafPullbackConstruction.sheafPullback (smallEtaleBaseChange g)
         AddCommGrpCat.{max (u + 1) v} (smallEtaleTopology X) (smallEtaleTopology X) :=
-  Adjunction.unitToLeftAdjoint (etaleSheafPullbackAdjunction.{u, v} X g)
+  CategoryTheory.Adjunction.unitToLeftAdjoint (etaleSheafPullbackAdjunction.{u, v} X g)
     (etaleSheafPushforwardComparison X g e AddCommGrpCat.{max (u + 1) v}).symm
 
 /-- The map `F ⟶ g^{-1}F` induced by `g` is inverse to the canonical comparison `g^{-1}F ≅ F`:
@@ -179,7 +179,7 @@ public theorem etaleSheafPullbackUnit_app_comp_comparison (X : Scheme.{u}) (g : 
     (etaleSheafPullbackUnit.{u, v} X g e).app F ≫
         (etaleSheafPullbackComparison.{u, v} X g e).hom.app F = 𝟙 F := by
   rw [etaleSheafPullbackComparison_eq]
-  exact Adjunction.unitToLeftAdjoint_comp_leftAdjointIdIso_hom_app _ _ F
+  exact CategoryTheory.Adjunction.unitToLeftAdjoint_comp_leftAdjointIdIso_hom_app _ _ F
 
 /-- The map `g : X ⟶ X` induces on étale cohomology, `H^n(X, F) ⟶ H^n(X, g^{-1}F)`: the map
 induced by the unit `F ⟶ g^{-1}F`. The direct image along base change by `g` is identified with
@@ -244,15 +244,15 @@ public def absoluteFrobeniusEtaleSiteIsoApp (U : X.Etale) :
   haveI : AlgebraicGeometry.Etale (CategoryTheory.Over.mk U.hom).hom := U.prop
   MorphismProperty.Over.isoMk
     ((CategoryTheory.Over.forget X).mapIso
-      (asIso (relativeFrobenius X p hX (CategoryTheory.Over.mk U.hom))))
-    (relativeFrobenius_snd X p hX (CategoryTheory.Over.mk U.hom))
+      (asIso (AlgebraicGeometry.relativeFrobenius X p hX (CategoryTheory.Over.mk U.hom))))
+    (AlgebraicGeometry.relativeFrobenius_snd X p hX (CategoryTheory.Over.mk U.hom))
 
 /-- The underlying morphism of schemes of the Frobenius comparison at `U` is the relative
 Frobenius of `U` over `X`. -/
 @[simp]
 public lemma absoluteFrobeniusEtaleSiteIsoApp_hom_left (U : X.Etale) :
     (absoluteFrobeniusEtaleSiteIsoApp X p hX U).hom.left =
-      (relativeFrobenius X p hX (CategoryTheory.Over.mk U.hom)).left := rfl
+      (AlgebraicGeometry.relativeFrobenius X p hX (CategoryTheory.Over.mk U.hom)).left := rfl
 
 /-- The Frobenius comparison at `U` followed by the first projection is the absolute Frobenius
 of `U`: the comparison is the canonical arrow of the Frobenius square, not merely some
@@ -263,8 +263,8 @@ See [Stacks Project, Tag 03SN](https://stacks.math.columbia.edu/tag/03SN). -/
 public lemma absoluteFrobeniusEtaleSiteIsoApp_hom_left_fst (U : X.Etale) :
     (absoluteFrobeniusEtaleSiteIsoApp X p hX U).hom.left ≫
         pullback.fst U.hom (absoluteFrobenius X p hX) =
-      absoluteFrobenius U.left p (isInCharacteristic_of_hom U.hom p hX) :=
-  relativeFrobenius_fst X p hX (CategoryTheory.Over.mk U.hom)
+      absoluteFrobenius U.left p (AlgebraicGeometry.isInCharacteristic_of_hom U.hom p hX) :=
+  AlgebraicGeometry.relativeFrobenius_fst X p hX (CategoryTheory.Over.mk U.hom)
 
 /-- The Frobenius comparison at `U` followed by the second projection is the structure morphism
 of `U`. -/
@@ -272,7 +272,7 @@ of `U`. -/
 public lemma absoluteFrobeniusEtaleSiteIsoApp_hom_left_snd (U : X.Etale) :
     (absoluteFrobeniusEtaleSiteIsoApp X p hX U).hom.left ≫
         pullback.snd U.hom (absoluteFrobenius X p hX) = U.hom :=
-  relativeFrobenius_snd X p hX (CategoryTheory.Over.mk U.hom)
+  AlgebraicGeometry.relativeFrobenius_snd X p hX (CategoryTheory.Over.mk U.hom)
 
 /-- **Stacks Project, Tag 03SN.** For a scheme `X` of characteristic `p`, base change along the
 absolute Frobenius of `X` is isomorphic to the identity functor of the small étale site of `X`.
@@ -285,7 +285,7 @@ public def absoluteFrobeniusEtaleSiteIso :
     𝟭 X.Etale ≅ smallEtaleBaseChange (absoluteFrobenius X p hX) :=
   NatIso.ofComponents (absoluteFrobeniusEtaleSiteIsoApp X p hX) fun {U V} f ↦ by
     refine MorphismProperty.Over.Hom.ext ?_
-    exact (congrArg CommaMorphism.left (relativeFrobenius_naturality X p hX
+    exact (congrArg CommaMorphism.left (AlgebraicGeometry.relativeFrobenius_naturality X p hX
       (CategoryTheory.Over.homMk f.left (MorphismProperty.Over.w f) :
         CategoryTheory.Over.mk U.hom ⟶ CategoryTheory.Over.mk V.hom))).symm
 
@@ -295,7 +295,7 @@ the absolute Frobenius of `U`. -/
 public lemma absoluteFrobeniusEtaleSiteIso_hom_app_left_fst (U : X.Etale) :
     ((absoluteFrobeniusEtaleSiteIso X p hX).hom.app U).left ≫
         pullback.fst U.hom (absoluteFrobenius X p hX) =
-      absoluteFrobenius U.left p (isInCharacteristic_of_hom U.hom p hX) :=
+      absoluteFrobenius U.left p (AlgebraicGeometry.isInCharacteristic_of_hom U.hom p hX) :=
   absoluteFrobeniusEtaleSiteIsoApp_hom_left_fst X p hX U
 
 /-- On a scheme `X` of characteristic `p`, pullback along the absolute Frobenius is identified

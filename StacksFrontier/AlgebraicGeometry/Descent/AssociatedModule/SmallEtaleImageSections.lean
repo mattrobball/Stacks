@@ -91,34 +91,36 @@ instance search.
 * [Stacks Project, Tag 03WT](https://stacks.math.columbia.edu/tag/03WT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The structure sheaf of a scheme `S`, as a sheaf of commutative rings on the small Zariski
 site of `S`.  This is the structure sheaf of `AlgebraicGeometry.Scheme.zariskiRingedTopos`, named
 separately so that its type is recorded as a sheaf for `Opens.grothendieckTopology ↥S`. -/
-public noncomputable def Scheme.zariskiCommRingSheaf (S : Scheme.{u}) :
+public noncomputable def Scheme.zariskiCommRingSheaf (S : AlgebraicGeometry.Scheme.{u}) :
     CategoryTheory.Sheaf (Opens.grothendieckTopology ↥S) CommRingCat.{u} :=
   S.sheaf
 
 /-- The underlying presheaf of `S.zariskiCommRingSheaf` is the structure presheaf of `S`. -/
 @[simp]
-public theorem Scheme.zariskiCommRingSheaf_obj (S : Scheme.{u}) :
-    S.zariskiCommRingSheaf.obj = S.presheaf := rfl
+public theorem Scheme.zariskiCommRingSheaf_obj (S : AlgebraicGeometry.Scheme.{u}) :
+    (zariskiCommRingSheaf S).obj = S.presheaf := rfl
 
 /-- The structure sheaf of `S.zariskiRingedTopos` is `S.zariskiCommRingSheaf`. -/
 @[simp]
-public theorem Scheme.zariskiRingedTopos_O_eq (S : Scheme.{u}) :
-    S.zariskiRingedTopos.O = S.zariskiCommRingSheaf := rfl
+public theorem Scheme.zariskiRingedTopos_O_eq (S : AlgebraicGeometry.Scheme.{u}) :
+    (zariskiRingedTopos S).O = (zariskiCommRingSheaf S) := rfl
 
 namespace SmallEtale
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The image of an object of the small étale site -/
 
@@ -131,13 +133,13 @@ public theorem hom_opensToSmallEtale_ext {V : SmallEtale B S hS} {U : S.Opens}
 /-- **The structure morphism of an object of the small étale site of `S` is universally open**
 (Stacks 03WT), being étale. -/
 public instance universallyOpen_structureMorphism (V : SmallEtale B S hS) :
-    UniversallyOpen V.obj.hom.hom :=
-  inferInstanceAs (UniversallyOpen (B.inclusion.map V.obj.hom))
+    AlgebraicGeometry.UniversallyOpen V.obj.hom.hom :=
+  inferInstanceAs (AlgebraicGeometry.UniversallyOpen (B.inclusion.map V.obj.hom))
 
 /-- **The image of an object of the small étale site of `S` is an open of `S`** (Stacks 03WT):
 the structure morphism of an object of the small étale site is étale, hence open. -/
 public def imageOpen (V : SmallEtale B S hS) : S.Opens :=
-  ⟨Set.range ⇑V.obj.hom.hom, (Scheme.Hom.isOpenMap V.obj.hom.hom).isOpen_range⟩
+  ⟨Set.range ⇑V.obj.hom.hom, (AlgebraicGeometry.Scheme.Hom.isOpenMap V.obj.hom.hom).isOpen_range⟩
 
 /-- The underlying set of the image open of `V` is the range of the structure morphism of `V`. -/
 @[simp]
@@ -155,7 +157,7 @@ public theorem imageOpen_opensObj (U : S.Opens) :
     imageOpen B S hS (opensObj B S hS U) = U :=
   TopologicalSpace.Opens.ext (by
     change Set.range ⇑(BigEtaleOver.opensObj B S hS U).hom.hom = _
-    rw [BigEtaleOver.opensObj_hom_hom, Scheme.Opens.range_ι])
+    rw [BigEtaleOver.opensObj_hom_hom, AlgebraicGeometry.Scheme.Opens.range_ι])
 
 /-- A morphism of the small étale site of `S` is compatible with the structure morphisms, so it
 shrinks images. -/
@@ -293,14 +295,14 @@ public noncomputable def inverseImageAuxIso :
 sheafification of `(f : V → S) ↦ 𝒪_S(f(V))` is `ε⁻¹𝒪_{S_Zar}`. -/
 public noncomputable def inverseImageIso :
     sheafify (topology B S hS) (imageSectionsPresheaf B S hS) ⟶
-      ((inverseImageCommRing B S hS).obj S.zariskiCommRingSheaf).obj :=
-  ((inverseImageAuxIso B S hS).app S.zariskiCommRingSheaf).hom.hom
+      ((inverseImageCommRing B S hS).obj (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S)).obj :=
+  ((inverseImageAuxIso B S hS).app (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S)).hom.hom
 
 /-- `inverseImageIso` is an isomorphism, being the underlying morphism of presheaves of an
 isomorphism of sheaves. -/
 public instance isIso_inverseImageIso : IsIso (inverseImageIso B S hS) :=
   inferInstanceAs (IsIso ((sheafToPresheaf (topology B S hS) CommRingCat.{u}).mapIso
-    ((inverseImageAuxIso B S hS).app S.zariskiCommRingSheaf)).hom)
+    ((inverseImageAuxIso B S hS).app (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S))).hom)
 
 /-- **The comparison map `(f : V → S) ↦ 𝒪_S(f(V))` `⟶` `ε⁻¹𝒪_{S_Zar}`**: the sheafification
 unit, followed by the identification of the sheafification with `ε⁻¹𝒪_{S_Zar}`.
@@ -309,7 +311,7 @@ Stacks' proof of 0GNA runs through this map: it exhibits `ε⁻¹𝒪_{S_Zar}` a
 sheafification of the sections of `𝒪_S` over the image opens. -/
 public noncomputable def imageSectionsToInverseImage :
     imageSectionsPresheaf B S hS ⟶
-      ((inverseImageCommRing B S hS).obj S.zariskiCommRingSheaf).obj :=
+      ((inverseImageCommRing B S hS).obj (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S)).obj :=
   toSheafify (topology B S hS) (imageSectionsPresheaf B S hS) ≫ inverseImageIso B S hS
 
 /-- **`ε⁻¹𝒪_{S_Zar}` is a sheafification of `(f : V → S) ↦ 𝒪_S(f(V))`, injective half:** the
@@ -333,7 +335,7 @@ necessarily commutative rings, the form in which Stacks 0GN1 takes it. -/
 public noncomputable def imageSectionsToInverseImageRing :
     imageSectionsPresheaf B S hS ⋙ forget₂ CommRingCat.{u} RingCat.{u} ⟶
       ((sheafCompose (topology B S hS) (forget₂ CommRingCat.{u} RingCat.{u})).obj
-        ((inverseImageCommRing B S hS).obj S.zariskiCommRingSheaf)).obj :=
+        ((inverseImageCommRing B S hS).obj (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S))).obj :=
   whiskerRight (imageSectionsToInverseImage B S hS) (forget₂ CommRingCat.{u} RingCat.{u})
 
 /-- `isLocallyInjective_imageSectionsToInverseImage`, read on presheaves of not necessarily
@@ -362,20 +364,20 @@ public instance isLocallySurjective_imageSectionsToInverseImageRing :
 pushforward of sheaves of commutative rings.  Stacks 0GNA asserts that this morphism of sheaves
 of commutative rings is flat. -/
 public noncomputable def inverseImageStructureMap :
-    (inverseImageCommRing B S hS).obj S.zariskiCommRingSheaf ⟶ (commRingStructureSheaf B S hS) :=
+    (inverseImageCommRing B S hS).obj (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S) ⟶ (commRingStructureSheaf B S hS) :=
   ((inverseImageCommRingAdjunction B S hS).homEquiv _ _).symm (commRingStructureMap B S hS)
 
 /-- The structure map `ε⁻¹𝒪_{S_Zar} ⟶ 𝒪_{S_étale}` read on the sheafification model
 `inverseImageAux` of `ε⁻¹`. -/
 public noncomputable def inverseImageAuxStructureMap :
-    (inverseImageAux B S hS).obj S.zariskiCommRingSheaf ⟶ (commRingStructureSheaf B S hS) :=
+    (inverseImageAux B S hS).obj (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S) ⟶ (commRingStructureSheaf B S hS) :=
   ((inverseImageAuxAdjunction B S hS).homEquiv _ _).symm (commRingStructureMap B S hS)
 
 /-- The identification of the sheafification of `(f : V → S) ↦ 𝒪_S(f(V))` with `ε⁻¹𝒪_{S_Zar}`
 carries one structure map to the other, both being transposes of the same structure-sheaf
 comparison. -/
 public theorem inverseImageAuxIso_hom_app_comp_inverseImageStructureMap :
-    ((inverseImageAuxIso B S hS).app S.zariskiCommRingSheaf).hom ≫
+    ((inverseImageAuxIso B S hS).app (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S)).hom ≫
         inverseImageStructureMap B S hS
       = inverseImageAuxStructureMap B S hS := by
   refine (Adjunction.homEquiv_apply_eq _ _ _).1 ?_
@@ -393,7 +395,7 @@ factorization of `V` through that open. -/
 public noncomputable def imageSectionsRestriction :
     imageSectionsPresheaf B S hS ⟶ (commRingStructureSheaf B S hS).obj :=
   ((Adjunction.whiskerLeft CommRingCat.{u} (imageOpenAdjunction B S hS).op).homEquiv
-    S.zariskiCommRingSheaf.obj (commRingStructureSheaf B S hS).obj).symm
+    (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S).obj (commRingStructureSheaf B S hS).obj).symm
       (commRingStructureMap B S hS).hom
 
 /-- Over `V`, `imageSectionsRestriction` is the structure-sheaf comparison of `ε` at the image
@@ -414,7 +416,7 @@ an open of `S` the restriction is the identification of the sections of `𝒪_S`
 with the functions on it. -/
 public theorem homEquiv_imageSectionsRestriction :
     (Adjunction.whiskerLeft CommRingCat.{u} (imageOpenAdjunction B S hS).op).homEquiv
-        S.zariskiCommRingSheaf.obj (commRingStructureSheaf B S hS).obj
+        (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S).obj (commRingStructureSheaf B S hS).obj
         (imageSectionsRestriction B S hS)
       = (commRingStructureMap B S hS).hom :=
   Equiv.apply_symm_apply _ _
@@ -431,7 +433,7 @@ public theorem toSheafify_comp_inverseImageAuxStructureMap :
   refine (Adjunction.homEquiv_apply_eq
     (Adjunction.whiskerLeft CommRingCat.{u} (imageOpenAdjunction B S hS).op) _ _).1 ?_
   have h0 : (inverseImageAuxAdjunction B S hS).homEquiv
-      S.zariskiCommRingSheaf (commRingStructureSheaf B S hS)
+      (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S) (commRingStructureSheaf B S hS)
       (inverseImageAuxStructureMap B S hS) = commRingStructureMap B S hS :=
     Equiv.apply_symm_apply _ _
   have h := congrArg (fun f => f.hom) h0
@@ -493,3 +495,4 @@ end SmallEtale
 end AlgebraicGeometry
 
 end
+end Stacks

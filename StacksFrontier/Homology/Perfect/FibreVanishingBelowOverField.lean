@@ -25,9 +25,10 @@ compared with the fibre over the extension `κ(ker φ) → k`.
 * `StacksDraft.Perfect.exists_homotopyEquiv_free_of_isZero_homology_lt`: the two combined.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
 
 universe u v
 
@@ -188,3 +189,4 @@ theorem exists_homotopyEquiv_free_of_isZero_homology_lt {k : Type u} [Field k]
 end StacksDraft.Perfect
 
 end
+end Stacks

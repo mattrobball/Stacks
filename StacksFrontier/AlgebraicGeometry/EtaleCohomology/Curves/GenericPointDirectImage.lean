@@ -142,13 +142,13 @@ abbrev genericPointDirectImage :
 abbrev genericPointInverseImage :
     Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v} ⥤
       Sheaf (Spec X.functionField).smallEtaleTopology AddCommGrpCat.{max (u + 1) v} :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (Spec X.functionField)
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (Spec X.functionField)
   etaleAbelianInverseImage.{u, v} (genericPointInclusion X)
 
 /-- **`j^{-1} ⊣ j_*` at the generic point** of an irreducible scheme. -/
 def genericPointAdjunction :
     genericPointInverseImage.{u, v} X ⊣ genericPointDirectImage.{u, v} X :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (Spec X.functionField)
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} (Spec X.functionField)
   etaleAbelianInverseImageDirectImageAdj.{u, v} (genericPointInclusion X)
 
 /-- The generic point of `X` is in the image of the inclusion of the generic point: it is the
@@ -176,7 +176,7 @@ theorem exists_mem_pullback_genericPointInclusion (U : X.Etale) (u : U.left) :
           IsLocalRing.closedPoint X.functionField := by
   have hne : Nonempty ↥U.left := ⟨u⟩
   obtain ⟨p, hp⟩ :=
-    genericPoint_mem_range_of_universallyOpen (X := X) (Y := U.left) U.hom
+    AlgebraicGeometry.genericPoint_mem_range_of_universallyOpen (X := X) (Y := U.left) U.hom
   obtain ⟨z, hz₁, hz₂⟩ := Scheme.Pullback.exists_preimage_pullback (f := U.hom)
     (g := genericPointInclusion X) p (IsLocalRing.closedPoint X.functionField)
     (hp.trans (genericPointInclusion_closedPoint X).symm)

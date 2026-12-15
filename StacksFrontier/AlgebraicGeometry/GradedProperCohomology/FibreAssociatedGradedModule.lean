@@ -151,8 +151,8 @@ hence [Stacks, Tag 0884] as it is formalized.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open Stacks.Blowup RingedSpaceModuleAdjunction
-open SheafOfModules.GradedAlgebra (UnitalHom)
+open Stacks.Blowup _root_.Stacks.RingedSpaceModuleAdjunction
+open _root_.Stacks.SheafOfModules.GradedAlgebra (UnitalHom)
 
 universe u
 
@@ -169,10 +169,10 @@ the degreewise comparison `Stacks.GradedComap.unitPieceComparison` read as a hom
 sheaves of graded algebras rather than as a `PieceComparison`. -/
 noncomputable def unitUnitalHom
     (A' : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf Y)) :
-    _root_.SheafOfModules.GradedAlgebra.UnitalHom A'
+    UnitalHom A'
       (pushforwardAlgebra f (pullbackGradedAlgebra f A')) :=
   untransposeUnitalHom f
-    (_root_.SheafOfModules.GradedAlgebra.UnitalHom.id (pullbackGradedAlgebra f A'))
+    (UnitalHom.id (pullbackGradedAlgebra f A'))
 
 /-- The unit is the pullback-unit image on every local section. -/
 lemma unitUnitalHom_app

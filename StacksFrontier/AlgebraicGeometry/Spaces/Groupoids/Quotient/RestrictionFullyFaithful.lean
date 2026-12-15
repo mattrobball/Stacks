@@ -56,15 +56,17 @@ and restating it at one instance does not claim the tag again.
 * [Stacks Project, Tag 046S](https://stacks.math.columbia.edu/tag/046S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
   {U' : AlgebraicSpaces C S hS} (g : U' ⟶ G.objects)
 
@@ -85,7 +87,7 @@ theorem isPullback_restrictionSourceTarget :
       (pullback.fst (pullback.snd g.hom G.target.hom) (pullback.fst G.source.hom g.hom))
       (pullback.fst G.source.hom g.hom) (pullback.snd g.hom G.target.hom) :=
     (IsPullback.of_hasPullback _ _).flip
-  have key := isPullback_prodLift_of_isPullback (IsPullback.of_hasPullback G.source.hom g.hom).flip
+  have key := CategoryTheory.Limits.isPullback_prodLift_of_isPullback (IsPullback.of_hasPullback G.source.hom g.hom).flip
     (IsPullback.of_hasPullback g.hom G.target.hom).flip hp
   rw [hp.w] at key
   exact key.flip
@@ -93,10 +95,11 @@ theorem isPullback_restrictionSourceTarget :
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
   {U' : AlgebraicSpaces C S hS} (g : U' ⟶ G.objects)
 
@@ -115,3 +118,4 @@ theorem fullyFaithful_quotientStackMap_restrict :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

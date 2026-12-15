@@ -59,7 +59,7 @@ open Stacks.Cohomology.DerivedPullbackOfToposHom
 -- `Stacks.EtaleCohomology.etaleDerivedEquivalence` and the derived images it identifies are built
 -- for the standard model of the derived categories.
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
 universe u r
 
@@ -379,7 +379,7 @@ variable {X Y : Scheme.{u}} (g : X ⟶ Y)
 conjugate of the comparison `Stacks.EtaleCohomology.etaleRingedPushforwardComparison`. -/
 theorem etaleRingedPushforwardModulesIso_hom_app
     (J : SheafOfModules.{max r (u + 1)} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+      (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
         (etaleRingedSite.{u, r} Λ X)).O)) :
     (etaleRingedPushforwardModulesIso.{u, r} Λ g).hom.app J =
       (etaleModulesEquivalence.{u, r} Λ Y).counitIso.inv.app
@@ -399,7 +399,7 @@ theorem etaleRingedPushforwardModulesIso_hom_app
 `Stacks.EtaleCohomology.etaleRingedPullbackComparison`.** -/
 theorem etaleRingedPullbackIso_hom_app
     (I : SheafOfModules.{max r (u + 1)} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+      (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
         (etaleRingedSite.{u, r} Λ Y)).O)) :
     (etaleRingedPullbackIso.{u, r} Λ g).hom.app I =
       (etaleModulesEquivalence.{u, r} Λ X).counitIso.inv.app
@@ -408,7 +408,7 @@ theorem etaleRingedPullbackIso_hom_app
           ((etaleRingedPullbackComparison.{u, r} Λ g).inv.app I) :=
   Stacks.CategoryTheory.TransportedAdjunction.leftAdjointUniq_hom_app_of_unit
     (etaleModulesEquivalence.{u, r} Λ Y) (etaleModulesEquivalence.{u, r} Λ X)
-    (RingedToposHom.pullbackAdjPushforwardModules (etaleRingedToposHom.{u, r} Λ g))
+    (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (etaleRingedToposHom.{u, r} Λ g))
     (etaleModuleInverseImageAdj.{u, r} Λ g) (etaleRingedPushforwardComparison.{u, r} Λ g)
     (etaleRingedPushforwardModulesIso.{u, r} Λ g) (etaleRingedPullbackComparison.{u, r} Λ g)
     (etaleRingedPushforwardModulesIso_hom_app.{u, r} Λ g)
@@ -474,31 +474,31 @@ theorem etaleRingedPullbackCompIso_hom_app_comp_map_etaleModuleBaseChange
       (etaleRingedPushforwardCompIso.{u, r} Λ f').hom.app
         ((etaleModuleInverseImage.{u, r} Λ g').obj M) =
     (etaleRingedPullback.{u, r} Λ g).map ((etaleRingedPushforwardCompIso.{u, r} Λ f).hom.app M) ≫
-      (RingedToposHom.TwoIso.moduleBaseChange.{max r (u + 1)}
+      (AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChange.{max r (u + 1)}
         (etaleRingedToposHomSquareTwoIso.{u, r} Λ f g f' g' w)).app
           ((etaleModulesEquivalence.{u, r} Λ X).functor.obj M) ≫
       (etaleRingedToposHom.{u, r} Λ f').pushforwardModules.map
         ((etaleRingedPullbackCompIso.{u, r} Λ g').hom.app M) := by
   have e : ∀ I : (SheafOfModules.{max r (u + 1)} (Stacks.SheafOfModules.Tensor.ringSheaf
-        (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+        (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
           (etaleRingedSite.{u, r} Λ X)).O)),
-      (RingedToposHom.TwoIso.moduleBaseChange.{max r (u + 1)}
+      (AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChange.{max r (u + 1)}
         (etaleRingedToposHomSquareTwoIso.{u, r} Λ f g f' g' w)).app I =
       Stacks.CategoryTheory.BaseChange.map
-        (RingedToposHom.pullbackAdjPushforwardModules (etaleRingedToposHom.{u, r} Λ f))
-        (RingedToposHom.pullbackAdjPushforwardModules (etaleRingedToposHom.{u, r} Λ f'))
-        (RingedToposHom.TwoIso.squarePullbackIso
-          (X' := (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+        (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (etaleRingedToposHom.{u, r} Λ f))
+        (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (etaleRingedToposHom.{u, r} Λ f'))
+        (AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackIso
+          (X' := (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
             (etaleRingedSite.{u, r} Λ X')))
-          (X := (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+          (X := (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
             (etaleRingedSite.{u, r} Λ X)))
-          (Y' := (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+          (Y' := (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
             (etaleRingedSite.{u, r} Λ Y')))
-          (Y := (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+          (Y := (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
             (etaleRingedSite.{u, r} Λ Y)))
           (etaleRingedToposHomSquareTwoIso.{u, r} Λ f g f' g' w)) (Iso.refl _) I := by
     intro I
-    simp only [RingedToposHom.TwoIso.moduleBaseChange, Stacks.CategoryTheory.BaseChange.map,
+    simp only [AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChange, Stacks.CategoryTheory.BaseChange.map,
       Stacks.CategoryTheory.BaseChange.twoSquare,
       Stacks.CategoryTheory.BaseChange.pullbackComparison, Iso.refl_inv, Category.comp_id]
   have hA := etaleModuleBaseChange_etaleRingedForget.{u, r} Λ f g f' g' w
@@ -506,22 +506,22 @@ theorem etaleRingedPullbackCompIso_hom_app_comp_map_etaleModuleBaseChange
   rw [← hβ] at hA ⊢
   have h := Stacks.CategoryTheory.TransportedAdjunction.conj_baseChange
     (RX := (SheafOfModules.{max r (u + 1)} (Stacks.SheafOfModules.Tensor.ringSheaf
-        (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+        (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
           (etaleRingedSite.{u, r} Λ X)).O)))
     (RY := (SheafOfModules.{max r (u + 1)} (Stacks.SheafOfModules.Tensor.ringSheaf
-        (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+        (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
           (etaleRingedSite.{u, r} Λ Y)).O)))
     (RX' := (SheafOfModules.{max r (u + 1)} (Stacks.SheafOfModules.Tensor.ringSheaf
-        (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+        (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
           (etaleRingedSite.{u, r} Λ X')).O)))
     (RY' := (SheafOfModules.{max r (u + 1)} (Stacks.SheafOfModules.Tensor.ringSheaf
-        (RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
+        (AlgebraicGeometry.RingedSite.ringedTopos.{max r (u + 1), max r (u + 1), max r (u + 1)}
           (etaleRingedSite.{u, r} Λ Y')).O)))
     (etaleModulesEquivalence.{u, r} Λ X) (etaleModulesEquivalence.{u, r} Λ Y)
     (etaleModulesEquivalence.{u, r} Λ X') (etaleModulesEquivalence.{u, r} Λ Y')
     (etaleRingedPushforwardComparison.{u, r} Λ f) (etaleRingedPushforwardComparison.{u, r} Λ f')
     (etaleRingedPullbackComparison.{u, r} Λ g) (etaleRingedPullbackComparison.{u, r} Λ g')
-    β (RingedToposHom.TwoIso.moduleBaseChange.{max r (u + 1)}
+    β (AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChange.{max r (u + 1)}
       (etaleRingedToposHomSquareTwoIso.{u, r} Λ f g f' g' w)) (fun I => by
         rw [e I]
         exact hA I) M
@@ -541,7 +541,7 @@ theorem map_etaleModuleBaseChange_comp_etaleRingedPullbackCompIso_inv
         ((etaleRingedPullbackCompIso.{u, r} Λ g').inv.app M) =
     (etaleRingedPullbackCompIso.{u, r} Λ g).inv.app ((etaleModuleDirectImage.{u, r} Λ f).obj M) ≫
       (etaleRingedPullback.{u, r} Λ g).map ((etaleRingedPushforwardCompIso.{u, r} Λ f).hom.app M) ≫
-      (RingedToposHom.TwoIso.moduleBaseChange.{max r (u + 1)}
+      (AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChange.{max r (u + 1)}
         (etaleRingedToposHomSquareTwoIso.{u, r} Λ f g f' g' w)).app
           ((etaleModulesEquivalence.{u, r} Λ X).functor.obj M) := by
   have h := etaleRingedPullbackCompIso_hom_app_comp_map_etaleModuleBaseChange.{u, r} Λ f g f' g' w M

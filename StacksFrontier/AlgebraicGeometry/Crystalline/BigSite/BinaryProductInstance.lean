@@ -29,6 +29,7 @@ has products of pairs and all nonempty finite limits.
 * [Stacks Project, Tag 04AU](https://stacks.math.columbia.edu/tag/04AU)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -38,7 +39,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -85,3 +86,4 @@ end GlobalCrystallineSituation
 end Crystalline
 
 end
+end Stacks

@@ -62,15 +62,17 @@ the characterisation of openness for morphisms from a scheme; here Stacks 06R7 i
 * [Stacks Project, Tag 0DTQ](https://stacks.math.columbia.edu/tag/0DTQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Openness descends along an open surjection through a fibre square.** If `φ` and `p` have a
 common pullback realised by `i` and `j` with `p` an open surjection, `i` continuous and `j` open,
@@ -98,8 +100,8 @@ first projection of one 2-fibre product of a cospan of algebraic stacks over `S`
 homeomorphism on the spaces of points of Stacks 04XG and 04XL, then so is that of any other. -/
 theorem isHomeomorph_pointsMap_fst_of_isTwoFibreProduct
     {𝒳 𝒴 𝒵 : AlgebraicStacks.{u, w} B S hS} {f : 𝒳 ⟶ 𝒵} {g : 𝒴 ⟶ 𝒵}
-    {P Q : Bicategory.TwoCommSq f g} (hP : Bicategory.IsTwoFibreProduct P)
-    (hQ : Bicategory.IsTwoFibreProduct Q)
+    {P Q : CategoryTheory.Bicategory.TwoCommSq f g} (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (h : @IsHomeomorph _ _ (pointTopology B S hS Q.pt.val) (pointTopology B S hS 𝒳.val)
       (AlgebraicStacks.pointsMap B S hS Q.fst)) :
     @IsHomeomorph _ _ (pointTopology B S hS P.pt.val) (pointTopology B S hS 𝒳.val)
@@ -162,9 +164,9 @@ theorem universalHomeomorphism_of_fppfCover {𝒳 𝒴 : AlgebraicStacks.{u, w} 
   -- stated at the reindexed pasted square, whose apex and first projection *are* those of `E`;
   -- annotating it as `E` instead would make the elaborator pick `E` for the implicit square
   have hEpaste := isHomeomorph_pointsMap_fst_of_isTwoFibreProduct B S hS
-    (Bicategory.isTwoFibreProduct_reindexFst C.iso
-      (Bicategory.isTwoFibreProduct_pasteFst Q hQ E hE))
-    (Bicategory.isTwoFibreProduct_pasteFst K hK D hD) (hgf C.pt C.snd D hD)
+    (CategoryTheory.Bicategory.isTwoFibreProduct_reindexFst C.iso
+      (CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst Q hQ E hE))
+    (CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst K hK D hD) (hgf C.pt C.snd D hD)
   have hEfst : @IsHomeomorph _ _ (pointTopology B S hS E.pt.val)
       (pointTopology B S hS C.pt.val) (AlgebraicStacks.pointsMap B S hS E.fst) := hEpaste
   have hcomm : ∀ e, AlgebraicStacks.pointsMap B S hS Q.fst
@@ -189,3 +191,4 @@ theorem universalHomeomorphism_of_fppfCover {𝒳 𝒴 : AlgebraicStacks.{u, w} 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

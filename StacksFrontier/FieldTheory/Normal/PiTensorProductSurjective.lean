@@ -25,7 +25,8 @@ The map is `piTensorProductEmbeddings F K L`, the tensor product over all `F`-em
 
 @[expose] public section
 
-open TensorProduct PiTensorProduct
+namespace Stacks
+open TensorProduct _root_.PiTensorProduct
 
 /-- If `L` is a normal closure of an algebraic extension `K / F`, then the number of
 `F`-embeddings `K →ₐ[F] L`, that is, the number of tensor factors of
@@ -53,8 +54,9 @@ theorem IsNormalClosure.exists_surjective_piTensorProduct_fin_finSepDegree
   have : Finite (K →ₐ[F] L) := Nat.finite_of_card_ne_zero (by simp)
   have := Fintype.ofFinite (K →ₐ[F] L)
   let e : Fin (Field.finSepDegree F K) ≃ (K →ₐ[F] L) := (Finite.equivFinOfCardEq hcard).symm
-  refine ⟨productMap fun i ↦ e i, ?_⟩
-  rw [← AlgHom.range_eq_top, range_productMap, e.iSup_comp (g := fun g : K →ₐ[F] L ↦ g.range)]
+  refine ⟨PiTensorProduct.productMap fun i ↦ e i, ?_⟩
+  rw [← AlgHom.range_eq_top, PiTensorProduct.range_productMap, e.iSup_comp (g := fun g : K →ₐ[F] L ↦ g.range)]
   have h := (piTensorProductEmbeddings_surjective F K L)
-  rw [← AlgHom.range_eq_top, piTensorProductEmbeddings, range_productMap] at h
+  rw [← AlgHom.range_eq_top, piTensorProductEmbeddings, PiTensorProduct.range_productMap] at h
   exact h
+end Stacks

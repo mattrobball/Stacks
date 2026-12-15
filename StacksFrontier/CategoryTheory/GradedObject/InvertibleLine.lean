@@ -33,11 +33,13 @@ degree `-n`. This is the converse of
 * [Stacks Project, Tag 0FHL](https://stacks.math.columbia.edu/tag/0FHL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory.GradedObject.Monoidal
+open scoped _root_.CategoryTheory _root_.CategoryTheory.GradedObject _root_.CategoryTheory.GradedObject.Monoidal
 
-open CategoryTheory Category Limits MonoidalCategory DirectSum
+open CategoryTheory _root_.CategoryTheory Category Limits _root_.CategoryTheory.MonoidalCategory DirectSum
 open scoped TensorProduct
 
 universe w
@@ -127,7 +129,7 @@ def isoTensorUnitConcentrated :
           (GradedObject.singleObjApplyIsoOfEq (0 : ℤ) (𝟙_ (ModuleCat.{w} R)) k h).symm
     else
       haveI := subsingleton_concentratedGrading (R := R) R h
-      (ModuleCat.isZero_of_subsingleton _).iso (isInitialTensorUnitApply k h).isZero
+      (ModuleCat.isZero_of_subsingleton _).iso (CategoryTheory.GradedObject.Monoidal.isInitialTensorUnitApply k h).isZero
 
 end Line
 
@@ -166,7 +168,7 @@ variable {V n}
 
 /-- **The inverse of a line in degree `n`**: the dual line in degree `-n`. -/
 def hasInverseOfFinrankEqOne (hV : Module.finrank F (V n) = 1)
-    (hz : ∀ m, m ≠ n → IsZero (V m)) : HasInverse V :=
+    (hz : ∀ m, m ≠ n → IsZero (V m)) : MonoidalCategory.HasInverse V :=
   letI := concentratedDecomposition (R := F) (V n) n
   letI := concentratedDecomposition (R := F) (Module.Dual F (V n)) (-n)
   letI := concentratedDecomposition (R := F) F 0
@@ -183,7 +185,7 @@ def hasInverseOfFinrankEqOne (hV : Module.finrank F (V n) = 1)
 `Vᵐ = 0` for `m ≠ n`, then `V` is an invertible graded vector space. The converse is
 `CategoryTheory.GradedObject.Monoidal.exists_finrank_eq_one_of_isInvertible`. -/
 theorem isInvertible_of_finrank_eq_one (hV : Module.finrank F (V n) = 1)
-    (hz : ∀ m, m ≠ n → IsZero (V m)) : IsInvertible V :=
+    (hz : ∀ m, m ≠ n → IsZero (V m)) : MonoidalCategory.IsInvertible V :=
   ⟨hasInverseOfFinrankEqOne hV hz⟩
 
 end Field
@@ -191,3 +193,4 @@ end Field
 end CategoryTheory.GradedObject.Monoidal
 
 end
+end Stacks

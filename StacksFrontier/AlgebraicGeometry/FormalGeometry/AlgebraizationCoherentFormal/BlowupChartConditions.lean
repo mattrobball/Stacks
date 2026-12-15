@@ -72,7 +72,7 @@ theorem zeroEHHConditions_of_cd_one_of_proIso_depthThree
       @Dualizing.IsDualizingComplex S.A _ _ (HasDerivedCategory.standard (ModuleCat.{u} S.A)) K)
     (hcd : Stacks.LocalCohomology.cohomologicalDimension S.A S.I
       (IsNoetherian.noetherian S.I) = 1)
-    (G : ℕᵒᵖ ⥤ S.U.toScheme.Modules) [∀ n : ℕᵒᵖ, (G.obj n).IsCoherent]
+    (G : ℕᵒᵖ ⥤ S.U.toScheme.Modules) [∀ n : ℕᵒᵖ, (Root.SheafOfModules.IsCoherent (G.obj n))]
     (e : InverseSequence.ProIso F.obj G)
     (hdepth : ∀ n : ℕ, ∀ (y : S.U.toScheme) (z : S.Y), S.U.ι.base y = S.Yι.base z →
       3 ≤ depthOfStalkOnOpen S (G.obj (op n)) y + S.distanceToZ z) :

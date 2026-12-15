@@ -35,9 +35,10 @@ that module is determined up to isomorphism.
 * [Stacks Project, Tag 0EBM](https://stacks.math.columbia.edu/tag/0EBM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Order TopologicalSpace
+open _root_.CategoryTheory _root_.Order _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveModules (IsReflexive ReflexiveCoherentModules
   reflexiveCoherentEquivalence)
 open Stacks.AlgebraicGeometry.ReflexiveHull (CoherentReflexiveModules)
@@ -45,8 +46,9 @@ open Stacks.AlgebraicGeometry.ReflexiveHull (CoherentReflexiveModules)
 universe u
 
 namespace AlgebraicGeometry.CoherentReflexive
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
 
 /-- The `𝒪_X`-module underlying a rank one coherent reflexive module. -/
 abbrev RankOneReflexiveModules.module (F : RankOneReflexiveModules X) : X.Modules :=
@@ -54,7 +56,7 @@ abbrev RankOneReflexiveModules.module (F : RankOneReflexiveModules X) : X.Module
 
 /-- The underlying module of a rank one coherent reflexive module is coherent. -/
 theorem RankOneReflexiveModules.isCoherent (F : RankOneReflexiveModules X) :
-    _root_.SheafOfModules.IsCoherent F.module :=
+    Root.SheafOfModules.IsCoherent F.module :=
   F.obj.obj.property
 
 /-- The underlying module of a rank one coherent reflexive module is reflexive. -/
@@ -74,13 +76,13 @@ def RankOneReflexiveModules.flatten (F : RankOneReflexiveModules X) :
   ⟨F.module, F.isCoherent, F.isReflexive⟩
 
 /-- A coherent module and its restriction to an open are coherent and of finite type. -/
-private theorem isCoherent_isFiniteType_restrict {Y : Scheme.{u}} [IsLocallyNoetherian Y]
-    (U : Y.Opens) (F : Y.Modules) (hF : F.IsCoherent) :
-    (F.restrict U.ι).IsCoherent ∧ F.IsFiniteType ∧ (F.restrict U.ι).IsFiniteType := by
-  have h : (F.restrict U.ι).IsCoherent :=
+private theorem isCoherent_isFiniteType_restrict {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian Y]
+    (U : Y.Opens) (F : Y.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) :
+    (Root.SheafOfModules.IsCoherent (F.restrict U.ι)) ∧ F.IsFiniteType ∧ (F.restrict U.ι).IsFiniteType := by
+  have h : (Root.SheafOfModules.IsCoherent (F.restrict U.ι)) :=
     Stacks.AlgebraicGeometry.ReflexiveModules.isCoherent_restrict_of_isCoherent Y U F hF
   have := hF
-  exact ⟨h, _root_.IsCoherent.toIsFiniteType _, _root_.IsCoherent.toIsFiniteType _⟩
+  exact ⟨h, IsCoherent.toIsFiniteType _, IsCoherent.toIsFiniteType _⟩
 
 /-! ### Invertibility on a codimension two open -/
 
@@ -88,15 +90,15 @@ private theorem isCoherent_isFiniteType_restrict {Y : Scheme.{u}} [IsLocallyNoet
 at least two.** -/
 theorem exists_codimTwo_isInvertible_restrict [IsNormal X] (F : RankOneReflexiveModules X) :
     ∃ U : X.Opens,
-      (∀ x : X, x ∉ U → (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x)) ∧
+      (∀ x : X, x ∉ U → (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x)) ∧
         SheafOfModules.IsInvertible U.toScheme.sheaf.obj U.toScheme.ringCatSheaf.property
           (F.module.restrict U.ι) := by
-  have : _root_.SheafOfModules.IsCoherent F.module := F.isCoherent
+  have : Root.SheafOfModules.IsCoherent F.module := F.isCoherent
   obtain ⟨U, hU, hfree, -⟩ :=
     ((isReflexive_isTorsionFree_propertyS2_extension_tfae X F.module).out 1 3).mp F.isReflexive
-  have : IsIntegral U.toScheme := isIntegral_of_two_le_codimension_compl U hU
-  have : IsLocallyNoetherian U.toScheme := isLocallyNoetherian_of_isOpenImmersion U.ι
-  have : IsDominant U.ι := isDominant_opensι (U := U)
+  have : AlgebraicGeometry.IsIntegral U.toScheme := isIntegral_of_two_le_codimension_compl U hU
+  have : AlgebraicGeometry.IsLocallyNoetherian U.toScheme := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion U.ι
+  have : AlgebraicGeometry.IsDominant U.ι := isDominant_opensι (U := U)
   have := hfree
   obtain ⟨_, _, _⟩ := isCoherent_isFiniteType_restrict U F.module F.isCoherent
   exact ⟨U, hU, (Scheme.Modules.isInvertible_of_fiberRank_eq_one (F.module.restrict U.ι)
@@ -106,7 +108,7 @@ theorem exists_codimTwo_isInvertible_restrict [IsNormal X] (F : RankOneReflexive
 /-! ### Extension from a codimension two open -/
 
 variable (U : X.Opens)
-  (hU : ∀ x : X, x ∉ U → (2 : ℕ∞) ≤ codimension (IrreducibleCloseds.closureSingleton x))
+  (hU : ∀ x : X, x ∉ U → (2 : ℕ∞) ≤ codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton x))
 
 include hU
 
@@ -116,14 +118,14 @@ theorem exists_rankOne_of_isInvertible [IsNormal X] (L : U.toScheme.Modules)
     (hL : SheafOfModules.IsInvertible U.toScheme.sheaf.obj
       U.toScheme.ringCatSheaf.property L) :
     ∃ F : RankOneReflexiveModules X, Nonempty (F.module.restrict U.ι ≅ L) := by
-  have : IsIntegral U.toScheme := isIntegral_of_two_le_codimension_compl U hU
-  have : IsLocallyNoetherian U.toScheme := isLocallyNoetherian_of_isOpenImmersion U.ι
-  have : IsDominant U.ι := isDominant_opensι (U := U)
+  have : AlgebraicGeometry.IsIntegral U.toScheme := isIntegral_of_two_le_codimension_compl U hU
+  have : AlgebraicGeometry.IsLocallyNoetherian U.toScheme := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion U.ι
+  have : AlgebraicGeometry.IsDominant U.ι := isDominant_opensι (U := U)
   have := hL
   have : Stacks.SheafOfModules.IsInvertible U.toScheme.sheaf.obj
       U.toScheme.ringCatSheaf.property L :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).mpr hL
-  have : L.IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent L) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isInvertible U.toScheme L
   have hLrefl : IsReflexive L := isReflexive_of_isInvertible U.toScheme L
   obtain ⟨E, hpull, -⟩ := reflexiveCoherentEquivalence X U
@@ -131,11 +133,11 @@ theorem exists_rankOne_of_isInvertible [IsNormal X] (L : U.toScheme.Modules)
   set L' : ReflexiveCoherentModules U.toScheme := ⟨L, inferInstance, hLrefl⟩ with hL'
   set G : ReflexiveCoherentModules X := E.inverse.obj L' with hG
   have e : G.obj.restrict U.ι ≅ L :=
-    (Scheme.Modules.restrictFunctorIsoPullback U.ι).app G.obj ≪≫
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι).app G.obj ≪≫
       (hpull.app G).symm ≪≫ (ObjectProperty.ι _).mapIso (E.counitIso.app L')
-  have : G.obj.IsCoherent := G.property.1
+  have : (Root.SheafOfModules.IsCoherent G.obj) := G.property.1
   obtain ⟨_, _, _⟩ := isCoherent_isFiniteType_restrict U G.obj G.property.1
-  have : L.IsFiniteType := _root_.IsCoherent.toIsFiniteType _
+  have : L.IsFiniteType := IsCoherent.toIsFiniteType _
   have hres : SheafOfModules.IsInvertible U.toScheme.sheaf.obj
       U.toScheme.ringCatSheaf.property (G.obj.restrict U.ι) :=
     Stacks.UFDExtensionGlobal.isInvertible_of_iso e.symm hL
@@ -156,8 +158,9 @@ theorem nonempty_iso_restrict_iff [IsNormal X] (F G : RankOneReflexiveModules X)
       Nonempty (F.module ≅ G.module) :=
   ⟨nonempty_iso_of_nonempty_restrict_iso U (two_le_depth_stalk_of_notMem_of_two_le_codimension U hU)
     _ _ F.isCoherent F.isReflexive G.isCoherent G.isReflexive,
-    fun ⟨i⟩ => ⟨(Scheme.Modules.restrictFunctor U.ι).mapIso i⟩⟩
+    fun ⟨i⟩ => ⟨(AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapIso i⟩⟩
 
 end AlgebraicGeometry.CoherentReflexive
 
 end
+end Stacks

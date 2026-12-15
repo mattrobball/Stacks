@@ -32,7 +32,7 @@ projections, and transports the hypothesis of the per-point step from one to the
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite
-open AlgebraicGeometry.ProEtale
+open _root_.Stacks.AlgebraicGeometry.ProEtale
 
 universe u
 

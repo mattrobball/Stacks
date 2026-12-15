@@ -62,7 +62,7 @@ universe u v
 
 namespace Stacks.Examples
 
-open CategoryTheory Module
+open _root_.CategoryTheory Module
 open CategoryTheory.Limits
 
 /-- Finitely generated modules annihilated elementwise by nonzerodivisors of `A`. -/
@@ -231,7 +231,7 @@ public instance fgFractionModuleFunctor_isLocalization (A : Type u) [CommRing A]
     ext X
     exact (congrFun (localizedModuleFunctor_kernel_eq (R := A) S) (F.obj X)).symm.to_iff
   have hFaith : H.Faithful :=
-    (ObjectProperty.SerreClassLocalization.faithful_iff P.isoModSerre.Q P H fac).2 hkernel
+    (CategoryTheory.ObjectProperty.SerreClassLocalization.faithful_iff P.isoModSerre.Q P H fac).2 hkernel
   have hFull : H.Full := by
     refine ⟨?_⟩
     intro X Y f

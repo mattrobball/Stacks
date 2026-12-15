@@ -29,20 +29,22 @@ cartesian.
   `AlgebraicGeometry.Space.sectionsBaseChange` is bijective.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.ModulesOnACategory.ChaoticComparison (IsCartesianPresheaf cartesianSheaves)
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- Presheaves of abelian groups with sections in any universe `m` containing `u` on the small
@@ -57,8 +59,8 @@ theorem smallEtaleRingedSite_hasSheafify_of_univLE [UnivLE.{u, m}] :
   have : EssentiallySmall.{u} (smallEtaleRingedSite B S hS F hF).C :=
     inferInstanceAs (EssentiallySmall.{u} (SmallEtale B S hS F))
   have : EssentiallySmall.{m} (smallEtaleRingedSite B S hS F hF).C :=
-    essentiallySmall_trans_univLE.{u, u, u + 1, m} this
-  exact GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{m} _
+    CategoryTheory.essentiallySmall_trans_univLE.{u, u, u + 1, m} this
+  exact CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{m} _
 
 /-- On the small étale ringed site of an algebraic space, the morphisms of presheaves of abelian
 groups with sections in any universe `m` containing `u` inverted by sheafification are the
@@ -72,7 +74,7 @@ theorem smallEtaleRingedSite_wEqualsLocallyBijective_of_univLE [UnivLE.{u, m}] :
   have : EssentiallySmall.{u} (smallEtaleRingedSite B S hS F hF).C :=
     inferInstanceAs (EssentiallySmall.{u} (SmallEtale B S hS F))
   have : EssentiallySmall.{m} (smallEtaleRingedSite B S hS F hF).C :=
-    essentiallySmall_trans_univLE.{u, u, u + 1, m} this
+    CategoryTheory.essentiallySmall_trans_univLE.{u, u, u + 1, m} this
   have (X : (smallEtaleRingedSite B S hS F hF).Cᵒᵖ) : HasLimitsOfShape
       (StructuredArrow X (equivSmallModel.{m} (smallEtaleRingedSite B S hS F hF).C).inverse.op)
       AddCommGrpCat.{m} :=
@@ -90,11 +92,11 @@ only if `AlgebraicGeometry.Space.sectionsBaseChange G f`, its adjoint transpose
 `𝒪_F(V) ⊗_{𝒪_F(U)} G(U) ⟶ G(V)`, is bijective. -/
 theorem isUniversalArrow_map_iff_bijective_sectionsBaseChange
     (G : Modules.{u, max u m} B S hS F hF) {U V : SmallEtale B S hS F} (f : V ⟶ U) :
-    (ModuleCat.restrictScalars.{max u m}
+    (CategoryTheory.Functor.IsUniversalArrow (ModuleCat.restrictScalars.{max u m}
         (((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)).obj.map
-          f.op).hom).IsUniversalArrow (G.val.map f.op) ↔
+          f.op).hom) (G.val.map f.op)) ↔
       Function.Bijective (sectionsBaseChange G f) :=
-  ((Functor.isUniversalArrow_iff_isIso
+  ((CategoryTheory.Functor.isUniversalArrow_iff_isIso
     (ModuleCat.extendRestrictScalarsAdj ((structurePresheaf B S hS F).map f.op).hom)
     (G.val.map f.op)).trans Iff.rfl).trans
     (bijective_sectionsBaseChange_iff_isIso_restrictionBaseChange B S hS F hF G f).symm
@@ -147,9 +149,9 @@ theorem isCartesianPresheaf_affineEtaleRestrictionEquivalence_iff
     IsCartesianPresheaf ((affineEtaleRestrictionEquivalence.{u, m} B S hS F hF).functor.obj
       G).val ↔
       ∀ ⦃U V : (AffineEtale B S hS F)ᵒᵖ⦄ (a : V ⟶ U),
-        (ModuleCat.restrictScalars.{max u m}
+        (CategoryTheory.Functor.IsUniversalArrow (ModuleCat.restrictScalars.{max u m}
           (((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)).obj.map
-            ((AffineEtale.inclusion B S hS F).op.map a)).hom).IsUniversalArrow
+            ((AffineEtale.inclusion B S hS F).op.map a)).hom))
           (G.val.map ((AffineEtale.inclusion B S hS F).op.map a)) :=
   @Stacks.UniverseLift.isCartesianPresheaf_moduleRestrictionEquivalenceULift_iff.{m}
     (smallEtaleRingedSite B S hS F hF) _ _ (AffineEtale.topology B S hS F)
@@ -167,7 +169,7 @@ noncomputable def affineEtaleLiftedModulesEquivalence :
     Modules.{u, max u m} B S hS F hF ≌
       SheafOfModules.{max u m}
         (Stacks.SheafOfModules.Tensor.ringSheaf (affineEtaleLiftedSite.{u, m} B S hS F hF).O) :=
-  haveI := essentiallySmall_lift.{m, u} (AffineEtale B S hS F)
+  haveI := CategoryTheory.essentiallySmall_lift.{m, u} (AffineEtale B S hS F)
   (affineEtaleRestrictionEquivalence.{u, m} B S hS F hF).trans
     ((affineEtaleRingedSite B S hS F hF).transportRingTransport.{m}
       (equivSmallModel.{max u m} (AffineEtale B S hS F))).sheafEquivalence
@@ -179,8 +181,8 @@ the sections nor the restriction maps, only the rings through which they are rea
 theorem isCartesianPresheaf_affineEtaleLiftedModulesEquivalence_iff
     (G : Modules.{u, max u m} B S hS F hF) :
     IsCartesianPresheaf ((affineEtaleLiftedModulesEquivalence.{u, m} B S hS F hF).functor.obj
-      G).val ↔ G.IsQuasicoherentOnSite := by
-  have := essentiallySmall_lift.{m, u} (AffineEtale B S hS F)
+      G).val ↔ (SheafOfModules.IsQuasicoherentOnSite G) := by
+  have := CategoryTheory.essentiallySmall_lift.{m, u} (AffineEtale B S hS F)
   refine (((affineEtaleRingedSite B S hS F hF).transportRingTransport.{m}
       (equivSmallModel.{max u m} (AffineEtale B S hS F))).isCartesianPresheaf_functor_obj_iff
         ((affineEtaleRestrictionEquivalence.{u, m} B S hS F hF).functor.obj G).val).trans ?_
@@ -203,7 +205,7 @@ theorem isCartesianPresheaf_affineEtaleLiftedModulesEquivalence_iff
 /-- The functor of `AlgebraicGeometry.Space.affineEtaleLiftedModulesEquivalence` is additive. -/
 instance affineEtaleLiftedModulesEquivalence_functor_additive :
     (affineEtaleLiftedModulesEquivalence.{u, m} B S hS F hF).functor.Additive := by
-  have := essentiallySmall_lift.{m, u} (AffineEtale B S hS F)
+  have := CategoryTheory.essentiallySmall_lift.{m, u} (AffineEtale B S hS F)
   have : (affineEtaleRestrictionEquivalence.{u, m} B S hS F hF).functor.Additive :=
     @Stacks.UniverseLift.moduleRestrictionEquivalenceULift_functor_additive.{m}
       (smallEtaleRingedSite B S hS F hF) _ _ (AffineEtale.topology B S hS F)
@@ -245,3 +247,4 @@ noncomputable def quasicoherentDerivedCategoryEquivalenceCartesian :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

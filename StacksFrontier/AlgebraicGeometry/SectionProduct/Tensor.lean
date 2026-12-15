@@ -88,7 +88,7 @@ variable {R M N : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] [AddCom
   [Module R N]
 
 /-- If `m ∈ I M` for an ideal `I`, then `m ⊗ n ∈ I (M ⊗_R N)`. -/
-theorem tmul_mem_ideal_smul_top_of_left (I : Ideal R) {m : M} (n : N)
+theorem _root_.Stacks.TensorProduct.tmul_mem_ideal_smul_top_of_left (I : Ideal R) {m : M} (n : N)
     (hm : m ∈ I • (⊤ : Submodule R M)) : m ⊗ₜ[R] n ∈ I • (⊤ : Submodule R (M ⊗[R] N)) := by
   refine Submodule.smul_induction_on hm (fun r hr z _ => ?_) (fun x y hx hy => ?_)
   · rw [← TensorProduct.smul_tmul']
@@ -97,7 +97,7 @@ theorem tmul_mem_ideal_smul_top_of_left (I : Ideal R) {m : M} (n : N)
     exact add_mem hx hy
 
 /-- If `n ∈ I N` for an ideal `I`, then `m ⊗ n ∈ I (M ⊗_R N)`. -/
-theorem tmul_mem_ideal_smul_top_of_right (I : Ideal R) (m : M) {n : N}
+theorem _root_.Stacks.TensorProduct.tmul_mem_ideal_smul_top_of_right (I : Ideal R) (m : M) {n : N}
     (hn : n ∈ I • (⊤ : Submodule R N)) : m ⊗ₜ[R] n ∈ I • (⊤ : Submodule R (M ⊗[R] N)) := by
   refine Submodule.smul_induction_on hn (fun r hr z _ => ?_) (fun x y hx hy => ?_)
   · rw [TensorProduct.tmul_smul]
@@ -114,7 +114,7 @@ variable {R M N : Type*} [CommRing R] [IsLocalRing R] [AddCommGroup M] [Module R
 
 /-- Over a local ring `R` with maximal ideal `𝔪`, an element of `M` outside `𝔪 M` has nonzero
 image under some `R`-linear map `M → R ⧸ 𝔪`. -/
-theorem exists_linearMap_residue_ne_zero {m : M}
+theorem _root_.Stacks.TensorProduct.exists_linearMap_residue_ne_zero {m : M}
     (hm : m ∉ maximalIdeal R • (⊤ : Submodule R M)) :
     ∃ φ : M →ₗ[R] R ⧸ maximalIdeal R, φ m ≠ 0 := by
   set P : Submodule R M := maximalIdeal R • ⊤
@@ -130,12 +130,12 @@ theorem exists_linearMap_residue_ne_zero {m : M}
 /-- **A pure tensor of two elements that do not vanish modulo `𝔪` does not vanish modulo `𝔪`.**
 Over a local ring `R` with maximal ideal `𝔪`, if `m ∉ 𝔪 M` and `n ∉ 𝔪 N` then
 `m ⊗ n ∉ 𝔪 (M ⊗_R N)`. -/
-theorem tmul_notMem_maximalIdeal_smul_top {m : M} {n : N}
+theorem _root_.Stacks.TensorProduct.tmul_notMem_maximalIdeal_smul_top {m : M} {n : N}
     (hm : m ∉ maximalIdeal R • (⊤ : Submodule R M))
     (hn : n ∉ maximalIdeal R • (⊤ : Submodule R N)) :
     m ⊗ₜ[R] n ∉ maximalIdeal R • (⊤ : Submodule R (M ⊗[R] N)) := by
-  obtain ⟨φ, hφ⟩ := exists_linearMap_residue_ne_zero hm
-  obtain ⟨ψ, hψ⟩ := exists_linearMap_residue_ne_zero hn
+  obtain ⟨φ, hφ⟩ := Stacks.TensorProduct.exists_linearMap_residue_ne_zero hm
+  obtain ⟨ψ, hψ⟩ := Stacks.TensorProduct.exists_linearMap_residue_ne_zero hn
   let : Field (R ⧸ maximalIdeal R) := Ideal.Quotient.field _
   let Φ : M ⊗[R] N →ₗ[R] R ⧸ maximalIdeal R :=
     TensorProduct.lift ((LinearMap.mul R (R ⧸ maximalIdeal R)).compl₁₂ φ ψ)
@@ -164,23 +164,23 @@ variable {X : Scheme.{u}} (M N : X.Modules)
 identification `(M ⊗ N)_x ≅ M_x ⊗_{𝒪_{X,x}} N_x` of [Stacks, Tag 01CB]. -/
 theorem tensorStalkEquiv_germ_tensorSectionsAt (x : X) (U : X.Opens) (hx : x ∈ U)
     (s : Γ(M, U)) (t : Γ(N, U)) :
-    tensorStalkEquiv M N x ((Scheme.Modules.tensorObj M N).presheaf.germ U x hx
+    AlgebraicGeometry.tensorStalkEquiv M N x ((AlgebraicGeometry.Scheme.Modules.tensorObj M N).presheaf.germ U x hx
         (Stacks.SheafOfModules.tensorSectionsAt X.sheaf.obj X.ringCatSheaf.property (op U)
           M N s t)) =
       M.presheaf.germ U x hx s ⊗ₜ[X.presheaf.stalk x] N.presheaf.germ U x hx t :=
-  tensorStalkEquiv_germ M N x U hx s t
+  AlgebraicGeometry.tensorStalkEquiv_germ M N x U hx s t
 
 /-- **`X_{s ⊗ t} = X_s ∩ X_t`.** For global sections `s` of `M` and `t` of `N` on any scheme, the
 section `s ⊗ t` of `M ⊗_{𝒪_X} N` does not vanish at `x` exactly when neither `s` nor `t` does. -/
 theorem nonvanishingLocus_tensorSectionsAt (s : Γ(M, ⊤)) (t : Γ(N, ⊤)) :
-    Stacks.Ample.nonvanishingLocus (Scheme.Modules.tensorObj M N)
+    Stacks.Ample.nonvanishingLocus (AlgebraicGeometry.Scheme.Modules.tensorObj M N)
         (Stacks.SheafOfModules.tensorSectionsAt X.sheaf.obj X.ringCatSheaf.property (op ⊤)
           M N s t) =
       Stacks.Ample.nonvanishingLocus M s ∩ Stacks.Ample.nonvanishingLocus N t := by
   ext x
   have he := Stacks.NonvanishingPullback.mem_ideal_smul_top_iff_of_linearEquiv
-    (maximalIdeal (X.presheaf.stalk x)) (tensorStalkEquiv M N x)
-    ((Scheme.Modules.tensorObj M N).presheaf.germ ⊤ x trivial
+    (maximalIdeal (X.presheaf.stalk x)) (AlgebraicGeometry.tensorStalkEquiv M N x)
+    ((AlgebraicGeometry.Scheme.Modules.tensorObj M N).presheaf.germ ⊤ x trivial
       (Stacks.SheafOfModules.tensorSectionsAt X.sheaf.obj X.ringCatSheaf.property (op ⊤)
         M N s t))
   rw [tensorStalkEquiv_germ_tensorSectionsAt M N x ⊤ trivial s t] at he
@@ -194,7 +194,7 @@ theorem nonvanishingLocus_tensorSectionsAt (s : Γ(M, ⊤)) (t : Γ(N, ⊤)) :
 theorem tensorSectionsAt_smul_smul {U : X.Opens} (a b : Γ(X, U)) (s : Γ(M, U)) (t : Γ(N, U)) :
     Stacks.SheafOfModules.tensorSectionsAt X.sheaf.obj X.ringCatSheaf.property (op U) M N
         (a • s) (b • t) =
-      (a * b) • (show Γ(Scheme.Modules.tensorObj M N, U) from
+      (a * b) • (show Γ(AlgebraicGeometry.Scheme.Modules.tensorObj M N, U) from
         Stacks.SheafOfModules.tensorSectionsAt X.sheaf.obj X.ringCatSheaf.property (op U)
           M N s t) := by
   unfold Stacks.SheafOfModules.tensorSectionsAt
@@ -205,7 +205,7 @@ theorem tensorSectionsAt_smul_smul {U : X.Opens} (a b : Γ(X, U)) (s : Γ(M, U))
 
 /-- **The product of sections commutes with restriction.** -/
 theorem map_tensorSectionsAt {U V : X.Opens} (i : V ⟶ U) (s : Γ(M, U)) (t : Γ(N, U)) :
-    (Scheme.Modules.tensorObj M N).presheaf.map i.op
+    (AlgebraicGeometry.Scheme.Modules.tensorObj M N).presheaf.map i.op
         (Stacks.SheafOfModules.tensorSectionsAt X.sheaf.obj X.ringCatSheaf.property (op U)
           M N s t) =
       Stacks.SheafOfModules.tensorSectionsAt X.sheaf.obj X.ringCatSheaf.property (op V) M N
@@ -228,7 +228,7 @@ and sections `s` of `M` and `t` of `N` over an open `U` of `X`, the canonical is
 theorem comparison_pullbackUnit_tensorSectionsAt (U : X.Opens) (s : Γ(M, U)) (t : Γ(N, U)) :
     ((Stacks.RingedSpace.comparisonBifunctorIso f.toLRSHom.toShHom).hom.app (M, N)).val.app
         (op (f ⁻¹ᵁ U))
-      (Stacks.RingedSpace.pullbackUnit f.toLRSHom.toShHom (Scheme.Modules.tensorObj M N) (op U)
+      (Stacks.RingedSpace.pullbackUnit f.toLRSHom.toShHom (AlgebraicGeometry.Scheme.Modules.tensorObj M N) (op U)
         (Stacks.SheafOfModules.tensorSectionsAt X.sheaf.obj X.ringCatSheaf.property (op U)
           M N s t)) =
       Stacks.SheafOfModules.tensorSectionsAt Y.sheaf.obj Y.ringCatSheaf.property
@@ -239,8 +239,8 @@ theorem comparison_pullbackUnit_tensorSectionsAt (U : X.Opens) (s : Γ(M, U)) (t
       (Stacks.SheafOfModules.tensorSectionsAt X.sheaf.obj X.ringCatSheaf.property (op U)
         M N s t))
     ((Stacks.RingedSpace.pullbackAdjunction f.toLRSHom.toShHom).homEquiv_unit
-      (Scheme.Modules.tensorObj M N)
-      (Scheme.Modules.tensorObj ((Scheme.Modules.pullback f).obj M)
+      (AlgebraicGeometry.Scheme.Modules.tensorObj M N)
+      (AlgebraicGeometry.Scheme.Modules.tensorObj ((Scheme.Modules.pullback f).obj M)
         ((Scheme.Modules.pullback f).obj N))
       ((Stacks.RingedSpace.comparisonBifunctorIso f.toLRSHom.toShHom).hom.app (M, N)))
   exact e.symm.trans (Stacks.RingedSpace.comparisonBifunctorIso_hom_homEquiv_unit_tmul
@@ -251,7 +251,7 @@ theorem comparison_pullbackUnit_tensorSectionsAt (U : X.Opens) (s : Γ(M, U)) (t
 theorem comparison_pullbackGlobalSection_tensorSectionsAt (s : Γ(M, ⊤)) (t : Γ(N, ⊤)) :
     ((Stacks.RingedSpace.comparisonBifunctorIso f.toLRSHom.toShHom).hom.app (M, N)).val.app
         (op ⊤)
-      (Stacks.NonvanishingPullback.pullbackGlobalSection f (Scheme.Modules.tensorObj M N)
+      (Stacks.NonvanishingPullback.pullbackGlobalSection f (AlgebraicGeometry.Scheme.Modules.tensorObj M N)
         (Stacks.SheafOfModules.tensorSectionsAt X.sheaf.obj X.ringCatSheaf.property (op ⊤)
           M N s t)) =
       Stacks.SheafOfModules.tensorSectionsAt Y.sheaf.obj Y.ringCatSheaf.property (op ⊤)
@@ -273,14 +273,14 @@ at the spelling `Stacks.Ample.IsInvertibleModule` of invertibility that the nonv
 and the ratios of sections are keyed on. -/
 instance isInvertibleModule_tensorObj [hM : Stacks.Ample.IsInvertibleModule X M]
     [hN : Stacks.Ample.IsInvertibleModule X N] :
-    Stacks.Ample.IsInvertibleModule X (Scheme.Modules.tensorObj M N) :=
+    Stacks.Ample.IsInvertibleModule X (AlgebraicGeometry.Scheme.Modules.tensorObj M N) :=
   haveI := Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry X.presheaf _ M hM
   haveI := Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry X.presheaf _ N hN
   (Stacks.SheafOfModules.isInvertible_tensorSheaf X.presheaf _ M N).toAlgebraicGeometry
 
 /-- Restricting a product of global sections to `W` gives the product of the restrictions. -/
 private theorem resT_tensorSectionsAt (W : X.Opens) (s : Γ(M, ⊤)) (t : Γ(N, ⊤)) :
-    resT (L := Scheme.Modules.tensorObj M N) W
+    resT (L := AlgebraicGeometry.Scheme.Modules.tensorObj M N) W
         (Stacks.SheafOfModules.tensorSectionsAt X.sheaf.obj X.ringCatSheaf.property (op ⊤)
           M N s t) =
       Stacks.SheafOfModules.tensorSectionsAt X.sheaf.obj X.ringCatSheaf.property (op W)
@@ -291,7 +291,7 @@ variable [Stacks.Ample.IsInvertibleModule X M] [Stacks.Ample.IsInvertibleModule 
 
 /-- **`X_{s ⊗ t} = X_s ∩ X_t`**, as an equality of open subschemes. -/
 theorem nvOpen_tensorSectionsAt (s : Γ(M, ⊤)) (t : Γ(N, ⊤)) :
-    nvOpen (Scheme.Modules.tensorObj M N)
+    nvOpen (AlgebraicGeometry.Scheme.Modules.tensorObj M N)
         (Stacks.SheafOfModules.tensorSectionsAt X.sheaf.obj X.ringCatSheaf.property (op ⊤)
           M N s t) =
       nvOpen M s ⊓ nvOpen N t :=
@@ -302,7 +302,7 @@ do not vanish, the ratio of `m ⊗ n` by `s ⊗ t` is the product of the ratios 
 `n / t`. -/
 theorem div_tensorSectionsAt (s : Γ(M, ⊤)) (t : Γ(N, ⊤)) {W : X.Opens}
     (hs : W ≤ nvOpen M s) (ht : W ≤ nvOpen N t) (m : Γ(M, W)) (n : Γ(N, W)) :
-    div (L := Scheme.Modules.tensorObj M N)
+    div (L := AlgebraicGeometry.Scheme.Modules.tensorObj M N)
         (Stacks.SheafOfModules.tensorSectionsAt X.sheaf.obj X.ringCatSheaf.property (op ⊤)
           M N s t)
         ((le_inf hs ht).trans (nvOpen_tensorSectionsAt M N s t).ge)
@@ -310,7 +310,7 @@ theorem div_tensorSectionsAt (s : Γ(M, ⊤)) (t : Γ(N, ⊤)) {W : X.Opens}
           M N m n) =
       div s hs m * div t ht n := by
   refine (eq_div _ _ ?_).symm
-  change _ • (Scheme.Modules.tensorObj M N).presheaf.map (homOfLE le_top).op _ = _
+  change _ • (AlgebraicGeometry.Scheme.Modules.tensorObj M N).presheaf.map (homOfLE le_top).op _ = _
   rw [map_tensorSectionsAt, ← tensorSectionsAt_smul_smul]
   exact congrArg₂ _ (div_smul s hs m) (div_smul t ht n)
 
@@ -323,11 +323,11 @@ theorem div_eq_div_of_tensorSectionsAt_eq {s s' : Γ(M, ⊤)} {t t' : Γ(N, ⊤)
         M N s t')
     {W : X.Opens} (hs : W ≤ nvOpen M s) (ht : W ≤ nvOpen N t) :
     div s hs (resT W s') = div t ht (resT W t') := by
-  have hW : W ≤ nvOpen (Scheme.Modules.tensorObj M N)
+  have hW : W ≤ nvOpen (AlgebraicGeometry.Scheme.Modules.tensorObj M N)
       (Stacks.SheafOfModules.tensorSectionsAt X.sheaf.obj X.ringCatSheaf.property (op ⊤)
         M N s t) :=
     (le_inf hs ht).trans (nvOpen_tensorSectionsAt M N s t).ge
-  have key := congrArg (fun z => div (L := Scheme.Modules.tensorObj M N) _ hW (resT W z)) h
+  have key := congrArg (fun z => div (L := AlgebraicGeometry.Scheme.Modules.tensorObj M N) _ hW (resT W z)) h
   rw [resT_tensorSectionsAt, resT_tensorSectionsAt, div_tensorSectionsAt M N s t hs ht,
     div_tensorSectionsAt M N s t hs ht,
     ← eq_div t ht (one_smul _ (resT W t)), ← eq_div s hs (one_smul _ (resT W s)), mul_one,
@@ -338,12 +338,12 @@ theorem div_eq_div_of_tensorSectionsAt_eq {s s' : Γ(M, ⊤)} {t t' : Γ(N, ⊤)
 global sections of `M` and `tⱼ` of `N`, on the nonvanishing open of `sᵢ ⊗ tᵢ` the ratio
 `(sₖ ⊗ tₖ) / (sᵢ ⊗ tᵢ)` is `(sₖ / sᵢ) · (tₖ / tᵢ)`. -/
 theorem ratio_tensorSectionsAt {ι : Type*} (s : ι → Γ(M, ⊤)) (t : ι → Γ(N, ⊤)) (i k : ι) :
-    ratio (L := Scheme.Modules.tensorObj M N)
+    ratio (L := AlgebraicGeometry.Scheme.Modules.tensorObj M N)
         (fun j => Stacks.SheafOfModules.tensorSectionsAt X.sheaf.obj X.ringCatSheaf.property
           (op ⊤) M N (s j) (t j)) i k =
       resO ((nvOpen_tensorSectionsAt M N (s i) (t i)).le.trans inf_le_left) (ratio s i k) *
         resO ((nvOpen_tensorSectionsAt M N (s i) (t i)).le.trans inf_le_right) (ratio t i k) := by
-  set W := nvOpen (Scheme.Modules.tensorObj M N)
+  set W := nvOpen (AlgebraicGeometry.Scheme.Modules.tensorObj M N)
     (Stacks.SheafOfModules.tensorSectionsAt X.sheaf.obj X.ringCatSheaf.property (op ⊤) M N
       (s i) (t i))
   have hs : W ≤ nvCover s i := (nvOpen_tensorSectionsAt M N (s i) (t i)).le.trans inf_le_left
@@ -354,7 +354,7 @@ theorem ratio_tensorSectionsAt {ι : Type*} (s : ι → Γ(M, ⊤)) (t : ι → 
     (eq_div (t i) ht (resO_ratio_smul t ht k)).symm
   refine Eq.trans ?_ ((div_tensorSectionsAt M N (s i) (t i) hs ht _ _).trans
     (congrArg₂ (· * ·) hsk htk))
-  exact congrArg (div (L := Scheme.Modules.tensorObj M N) _ le_rfl) (resT_tensorSectionsAt ..)
+  exact congrArg (div (L := AlgebraicGeometry.Scheme.Modules.tensorObj M N) _ le_rfl) (resT_tensorSectionsAt ..)
 
 end Invertible
 

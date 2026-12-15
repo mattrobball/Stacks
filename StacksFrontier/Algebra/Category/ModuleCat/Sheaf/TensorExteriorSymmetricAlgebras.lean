@@ -116,13 +116,15 @@ forms that vanishing is used in.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 open scoped TensorProduct
 
 universe v u w
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -130,23 +132,23 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
 
 /-- The `n`-fold tensor power of a sheaf of modules. -/
-noncomputable def tensorPower (F : SheafOfModules.{w} (toRingCat J Osharp)) :
-    ℕ → SheafOfModules.{w} (toRingCat J Osharp)
-  | 0 => SheafOfModules.unit (toRingCat J Osharp)
+noncomputable def tensorPower (F : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) :
+    ℕ → SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)
+  | 0 => SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp)
   | 1 => F
   | n + 2 => ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj F).obj (tensorPower F (n + 1))
 
-variable (F : SheafOfModules.{w} (toRingCat J Osharp))
+variable (F : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp))
 
 /-- Countable coproducts of sheaves of modules, stated directly: instance search for
 `HasColimit (Discrete.functor _)` in `SheafOfModules` times out under Lean v4.35.0. -/
-local instance : HasColimitsOfShape (Discrete ℕ) (SheafOfModules.{w} (toRingCat J Osharp)) :=
-  haveI := PresheafOfModules.hasColimitsOfShape (toRingCat J Osharp).obj (Discrete ℕ)
+local instance : HasColimitsOfShape (Discrete ℕ) (SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) :=
+  haveI := PresheafOfModules.hasColimitsOfShape (CategoryTheory.Sheaf.toRingCat J Osharp).obj (Discrete ℕ)
   SheafOfModules.instHasColimitsOfShapeOfPresheafOfModulesObjFunctorOppositeRingCatIsSheaf
-    (toRingCat J Osharp) (Discrete ℕ)
+    (CategoryTheory.Sheaf.toRingCat J Osharp) (Discrete ℕ)
 
 /-- The zeroth tensor power is the structure sheaf. -/
-theorem tensorPower_zero : tensorPower J F 0 = SheafOfModules.unit (toRingCat J Osharp) := rfl
+theorem tensorPower_zero : tensorPower J F 0 = SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp) := rfl
 
 /-- The first tensor power is the sheaf itself. -/
 theorem tensorPower_one : tensorPower J F 1 = F := rfl
@@ -160,7 +162,7 @@ theorem tensorPower_add_two (n : ℕ) :
 quotients. -/
 structure TensorExteriorSymmetricAlgebras where
   /-- The tensor algebra. -/
-  tensor : GradedAlgebra.{w, w} (toRingCat J Osharp)
+  tensor : GradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)
   /-- Its canonical degree-one generator. -/
   tensorGenerator : F ⟶ tensor.piece 1
   /-- The tensor algebra universal property. -/
@@ -172,7 +174,7 @@ structure TensorExteriorSymmetricAlgebras where
   /-- The degree-zero identification takes the algebra unit to the structure-sheaf unit. -/
   tensorPieceIso_zero (U : Cᵒᵖ) :
     (tensorPieceIso 0).hom.val.app U (tensor.one.eval U) =
-      (1 : (toRingCat J Osharp).obj.obj U)
+      (1 : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U)
   /-- Multiplication by a degree-one generator is tensor concatenation under the canonical
   homogeneous identifications. -/
   tensorPieceIso_mul_left (n : ℕ) (U : Cᵒᵖ) (s : F.val.obj U)
@@ -196,7 +198,7 @@ structure TensorExteriorSymmetricAlgebras where
   tensorPiece_eq_zero_of_neg (n : ℤ) (hn : n < 0) (U : Cᵒᵖ)
       (x : (tensor.piece n).val.obj U) : x = 0
   /-- The exterior algebra. -/
-  exterior : GradedAlgebra.{w, w} (toRingCat J Osharp)
+  exterior : GradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)
   /-- Its degree-one generator. -/
   exteriorGenerator : F ⟶ exterior.piece 1
   /-- Its universal quotient property. -/
@@ -206,12 +208,12 @@ structure TensorExteriorSymmetricAlgebras where
   /-- The degree-zero identification takes the exterior unit to the structure-sheaf unit. -/
   exteriorPieceIso_zero_one (U : Cᵒᵖ) :
     exteriorPieceIso_zero.hom.val.app U (exterior.one.eval U) =
-      (1 : (toRingCat J Osharp).obj.obj U)
+      (1 : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U)
   /-- The exterior algebra has no negative-degree sections. -/
   exteriorPiece_eq_zero_of_neg (n : ℤ) (hn : n < 0) (U : Cᵒᵖ)
       (x : (exterior.piece n).val.obj U) : x = 0
   /-- The symmetric algebra. -/
-  symmetric : GradedAlgebra.{w, w} (toRingCat J Osharp)
+  symmetric : GradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)
   /-- Its degree-one generator. -/
   symmetricGenerator : F ⟶ symmetric.piece 1
   /-- Its universal quotient property. -/
@@ -239,25 +241,25 @@ section Sheaves
 variable (A : TensorExteriorSymmetricAlgebras J F)
 
 /-- The degree-`n` exterior power `⋀ⁿ F`. -/
-noncomputable abbrev exteriorPower (n : ℕ) : SheafOfModules.{w} (toRingCat J Osharp) :=
+noncomputable abbrev exteriorPower (n : ℕ) : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) :=
   A.exterior.piece (n : ℤ)
 
 /-- The degree-`n` symmetric power `Symⁿ F`. -/
 @[sga "3 VIIA 4.3.3" "S^p(A)"]
-noncomputable abbrev symmetricPower (n : ℕ) : SheafOfModules.{w} (toRingCat J Osharp) :=
+noncomputable abbrev symmetricPower (n : ℕ) : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) :=
   A.symmetric.piece (n : ℤ)
 
 /-- The sheaf of modules underlying the tensor algebra `T(F)`, as the direct sum of its
 homogeneous pieces. -/
-noncomputable abbrev tensorAlgebraSheaf : SheafOfModules.{w} (toRingCat J Osharp) :=
+noncomputable abbrev tensorAlgebraSheaf : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) :=
   ∐ fun n : ℕ => A.tensor.piece (n : ℤ)
 
 /-- The sheaf of modules underlying the exterior algebra `⋀(F)`. -/
-noncomputable abbrev exteriorAlgebraSheaf : SheafOfModules.{w} (toRingCat J Osharp) :=
+noncomputable abbrev exteriorAlgebraSheaf : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) :=
   ∐ fun n : ℕ => A.exteriorPower n
 
 /-- The sheaf of modules underlying the symmetric algebra `Sym(F)`. -/
-noncomputable abbrev symmetricAlgebraSheaf : SheafOfModules.{w} (toRingCat J Osharp) :=
+noncomputable abbrev symmetricAlgebraSheaf : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) :=
   ∐ fun n : ℕ => A.symmetricPower n
 
 /-- The sheaf of modules underlying `T(F)` is the direct sum of the tensor powers. -/
@@ -308,7 +310,7 @@ theorem tensorToSymmetric_eq :
 
 /-- A unital homomorphism out of the tensor algebra is determined by its value on the
 degree-one generator. -/
-theorem tensorHom_ext {B : GradedAlgebra.{w, w} (toRingCat J Osharp)}
+theorem tensorHom_ext {B : GradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
     {g h : GradedAlgebra.UnitalHom A.tensor B}
     (hgh : A.tensorGenerator ≫ g.app 1 = A.tensorGenerator ≫ h.app 1) : g = h :=
   A.tensor_isTensorAlgebra.hom_ext (κ := A.tensorGenerator ≫ h.app 1) trivial hgh rfl
@@ -341,30 +343,30 @@ variable (A : TensorExteriorSymmetricAlgebras J F)
 /-- The degree-zero identification of the tensor algebra, with the zeroth tensor power spelled
 as the structure sheaf. -/
 noncomputable def tensorPieceZeroIsoUnit :
-    A.tensor.piece 0 ≅ SheafOfModules.unit (toRingCat J Osharp) :=
+    A.tensor.piece 0 ≅ SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp) :=
   A.tensorPieceIso 0
 
 /-- The degree-zero identification of the exterior algebra, with the zeroth tensor power
 spelled as the structure sheaf. -/
 noncomputable def exteriorPieceZeroIsoUnit :
-    A.exterior.piece 0 ≅ SheafOfModules.unit (toRingCat J Osharp) :=
+    A.exterior.piece 0 ≅ SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp) :=
   A.exteriorPieceIso_zero
 
 /-- The degree-zero identification of the tensor algebra takes the unit to `1`. -/
 theorem tensorPieceZeroIsoUnit_one (U : Cᵒᵖ) :
     A.tensorPieceZeroIsoUnit.hom.val.app U (A.tensor.one.eval U) =
-      (1 : (toRingCat J Osharp).obj.obj U) :=
+      (1 : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) :=
   A.tensorPieceIso_zero U
 
 /-- The degree-zero identification of the exterior algebra takes the unit to `1`. -/
 theorem exteriorPieceZeroIsoUnit_one (U : Cᵒᵖ) :
     A.exteriorPieceZeroIsoUnit.hom.val.app U (A.exterior.one.eval U) =
-      (1 : (toRingCat J Osharp).obj.obj U) :=
+      (1 : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U) :=
   A.exteriorPieceIso_zero_one U
 
 /-- A degree-zero section of the tensor algebra is its corresponding scalar times the unit. -/
 theorem tensorPieceZeroIsoUnit_smul_one (U : Cᵒᵖ) (x : (A.tensor.piece 0).val.obj U)
-    (r : (toRingCat J Osharp).obj.obj U)
+    (r : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U)
     (hr : A.tensorPieceZeroIsoUnit.hom.val.app U x = r) :
     r • A.tensor.one.eval U = x :=
   GradedAlgebra.eq_smul_one_of_isoUnit A.tensor A.tensorPieceZeroIsoUnit
@@ -372,13 +374,13 @@ theorem tensorPieceZeroIsoUnit_smul_one (U : Cᵒᵖ) (x : (A.tensor.piece 0).va
 
 /-- Degree zero of the tensor algebra is generated by the unit. -/
 theorem exists_tensor_eq_smul_one (U : Cᵒᵖ) (x : (A.tensor.piece 0).val.obj U) :
-    ∃ r : (toRingCat J Osharp).obj.obj U, r • A.tensor.one.eval U = x :=
+    ∃ r : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U, r • A.tensor.one.eval U = x :=
   GradedAlgebra.exists_smul_one_of_isoUnit A.tensor A.tensorPieceZeroIsoUnit
     A.tensorPieceZeroIsoUnit_one U x
 
 /-- A degree-zero exterior section is its corresponding scalar times the unit. -/
 theorem exteriorPieceZeroIsoUnit_smul_one (U : Cᵒᵖ) (x : (A.exterior.piece 0).val.obj U)
-    (r : (toRingCat J Osharp).obj.obj U)
+    (r : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U)
     (hr : A.exteriorPieceZeroIsoUnit.hom.val.app U x = r) :
     r • A.exterior.one.eval U = x :=
   GradedAlgebra.eq_smul_one_of_isoUnit A.exterior A.exteriorPieceZeroIsoUnit
@@ -386,7 +388,7 @@ theorem exteriorPieceZeroIsoUnit_smul_one (U : Cᵒᵖ) (x : (A.exterior.piece 0
 
 /-- Degree zero of the exterior algebra is generated by the unit. -/
 theorem exists_exterior_eq_smul_one (U : Cᵒᵖ) (x : (A.exterior.piece 0).val.obj U) :
-    ∃ r : (toRingCat J Osharp).obj.obj U, r • A.exterior.one.eval U = x :=
+    ∃ r : (CategoryTheory.Sheaf.toRingCat J Osharp).obj.obj U, r • A.exterior.one.eval U = x :=
   GradedAlgebra.exists_smul_one_of_isoUnit A.exterior A.exteriorPieceZeroIsoUnit
     A.exteriorPieceZeroIsoUnit_one U x
 
@@ -415,7 +417,7 @@ theorem subsingleton_symmetricPiece {n : ℤ} (hn : n < 0) (U : Cᵒᵖ) :
 
 /-- Any two morphisms into a negative-degree piece of the tensor algebra agree. -/
 theorem hom_ext_tensorPiece_of_neg {n : ℤ} (hn : n < 0)
-    {M : SheafOfModules.{w} (toRingCat J Osharp)} (f g : M ⟶ A.tensor.piece n) : f = g :=
+    {M : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)} (f g : M ⟶ A.tensor.piece n) : f = g :=
   (SheafOfModules.forget _).map_injective
     (PresheafOfModules.hom_ext fun U => ModuleCat.hom_ext (LinearMap.ext fun _x =>
       (A.subsingleton_tensorPiece hn U).elim _ _))
@@ -519,15 +521,16 @@ end TensorExteriorSymmetricAlgebras
 
 section RingedSpace
 
-open AlgebraicGeometry TopologicalSpace RingedSpaceModuleAdjunction
+open _root_.AlgebraicGeometry TopologicalSpace RingedSpaceModuleAdjunction
 
 /-- For a ringed space the sheaf of rings over which Section 17.21 works is
 `CategoryTheory.Sheaf.toRingCat` of the structure sheaf on the nose, so `tensorPower` and
 `TensorExteriorSymmetricAlgebras` apply verbatim to a sheaf of modules on a ringed space, at
 the site of its open subsets. This is the verified repoint for the ringed-space statements. -/
 theorem ringSheaf_eq (X : RingedSpace.{w, w}) :
-    structureSheafRing X = toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf := rfl
+    structureSheafRing X = CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf := rfl
 
 end RingedSpace
 
 end SheafOfModules
+end Stacks

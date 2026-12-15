@@ -76,7 +76,7 @@ residue `r̄ ∈ k`. -/
 /-- `lineHom` is surjective when both coordinates of `k[S₀, S₁]` occur among the `yᵢ`. -/
 theorem surjective_lineHom (y : Fin 3 → MvPolynomial (Fin (1 + 1)) κ)
     (hy : y 1 * y 2 = (C.comp (IsLocalRing.residue R)) π * y 0 ^ 2)
-    (hlin : ∀ i, (y i).IsHomogeneous 1) (i₀ i₁ : Fin 3) (h₀ : y i₀ = X 0) (h₁ : y i₁ = X 1) :
+    (hlin : ∀ i, (y i).IsHomogeneous 1) (i₀ i₁ : Fin 3) (h₀ : y i₀ = _root_.MvPolynomial.X 0) (h₁ : y i₁ = _root_.MvPolynomial.X 1) :
     Function.Surjective (lineHom π y hy hlin) := by
   have hrange : ∀ q : MvPolynomial (Fin (1 + 1)) κ, q ∈ (lineHom π y hy hlin).range := by
     intro q
@@ -92,10 +92,10 @@ theorem surjective_lineHom (y : Fin 3 → MvPolynomial (Fin (1 + 1)) κ)
       refine mul_mem hp ?_
       fin_cases i
       · refine ⟨conicCoord π i₀, ?_⟩
-        change conicHom π _ y hy (conicCoord π i₀) = X 0
+        change conicHom π _ y hy (conicCoord π i₀) = _root_.MvPolynomial.X 0
         rw [conicHom_coord, h₀]
       · refine ⟨conicCoord π i₁, ?_⟩
-        change conicHom π _ y hy (conicCoord π i₁) = X 1
+        change conicHom π _ y hy (conicCoord π i₁) = _root_.MvPolynomial.X 1
         rw [conicHom_coord, h₁]
   intro q
   obtain ⟨b, hb⟩ := hrange q
@@ -111,52 +111,52 @@ theorem residue_eq_zero : IsLocalRing.residue R π = 0 :=
 include hπ in
 /-- The images `(S₁, 0, S₀)` of the coordinates satisfy the equation of `X` modulo `π`. -/
 theorem firstLine_rel :
-    (![X 1, 0, X 0] : Fin 3 → MvPolynomial (Fin (1 + 1)) κ) 1 *
-        (![X 1, 0, X 0] : Fin 3 → MvPolynomial (Fin (1 + 1)) κ) 2 =
+    (![_root_.MvPolynomial.X 1, 0, _root_.MvPolynomial.X 0] : Fin 3 → MvPolynomial (Fin (1 + 1)) κ) 1 *
+        (![_root_.MvPolynomial.X 1, 0, _root_.MvPolynomial.X 0] : Fin 3 → MvPolynomial (Fin (1 + 1)) κ) 2 =
       (C.comp (IsLocalRing.residue R)) π *
-        (![X 1, 0, X 0] : Fin 3 → MvPolynomial (Fin (1 + 1)) κ) 0 ^ 2 := by
+        (![_root_.MvPolynomial.X 1, 0, _root_.MvPolynomial.X 0] : Fin 3 → MvPolynomial (Fin (1 + 1)) κ) 0 ^ 2 := by
   simp [residue_eq_zero hπ]
 
 include hπ in
 /-- The images `(S₀, S₁, 0)` of the coordinates satisfy the equation of `X` modulo `π`. -/
 theorem secondLine_rel :
-    (![X 0, X 1, 0] : Fin 3 → MvPolynomial (Fin (1 + 1)) κ) 1 *
-        (![X 0, X 1, 0] : Fin 3 → MvPolynomial (Fin (1 + 1)) κ) 2 =
+    (![_root_.MvPolynomial.X 0, _root_.MvPolynomial.X 1, 0] : Fin 3 → MvPolynomial (Fin (1 + 1)) κ) 1 *
+        (![_root_.MvPolynomial.X 0, _root_.MvPolynomial.X 1, 0] : Fin 3 → MvPolynomial (Fin (1 + 1)) κ) 2 =
       (C.comp (IsLocalRing.residue R)) π *
-        (![X 0, X 1, 0] : Fin 3 → MvPolynomial (Fin (1 + 1)) κ) 0 ^ 2 := by
+        (![_root_.MvPolynomial.X 0, _root_.MvPolynomial.X 1, 0] : Fin 3 → MvPolynomial (Fin (1 + 1)) κ) 0 ^ 2 := by
   simp [residue_eq_zero hπ]
 
 /-- The images `(S₁, 0, S₀)` of the coordinates are linear forms. -/
 theorem firstLine_lin :
-    ∀ i, ((![X 1, 0, X 0] : Fin 3 → MvPolynomial (Fin (1 + 1)) κ) i).IsHomogeneous 1 := by
+    ∀ i, ((![_root_.MvPolynomial.X 1, 0, _root_.MvPolynomial.X 0] : Fin 3 → MvPolynomial (Fin (1 + 1)) κ) i).IsHomogeneous 1 := by
   intro i; fin_cases i <;> simp [isHomogeneous_X, isHomogeneous_zero]
 
 /-- The images `(S₀, S₁, 0)` of the coordinates are linear forms. -/
 theorem secondLine_lin :
-    ∀ i, ((![X 0, X 1, 0] : Fin 3 → MvPolynomial (Fin (1 + 1)) κ) i).IsHomogeneous 1 := by
+    ∀ i, ((![_root_.MvPolynomial.X 0, _root_.MvPolynomial.X 1, 0] : Fin 3 → MvPolynomial (Fin (1 + 1)) κ) i).IsHomogeneous 1 := by
   intro i; fin_cases i <;> simp [isHomogeneous_X, isHomogeneous_zero]
 
 /-- **The line `C₁ = V(T₁)` of the special fibre**, as the closed immersion `ℙ¹_k ⟶ X`,
 `[S₀ : S₁] ↦ [S₁ : 0 : S₀]`. -/
 def firstLine : AlgebraicGeometry.Proj (lineGrading κ) ⟶ conicScheme π :=
   Proj.map (lineHom π _ (firstLine_rel hπ) firstLine_lin)
-    (Proj.irrelevant_le_map_of_surjective _
+    (AlgebraicGeometry.Proj.irrelevant_le_map_of_surjective _
       (surjective_lineHom π _ _ _ 2 0 rfl rfl))
 
 /-- **The line `C₂ = V(T₂)` of the special fibre**, as the closed immersion `ℙ¹_k ⟶ X`,
 `[S₀ : S₁] ↦ [S₀ : S₁ : 0]`. -/
 def secondLine : AlgebraicGeometry.Proj (lineGrading κ) ⟶ conicScheme π :=
   Proj.map (lineHom π _ (secondLine_rel hπ) secondLine_lin)
-    (Proj.irrelevant_le_map_of_surjective _
+    (AlgebraicGeometry.Proj.irrelevant_le_map_of_surjective _
       (surjective_lineHom π _ _ _ 0 1 rfl rfl))
 
 /-- The line `C₁` is a closed subscheme of `X`. -/
 instance isClosedImmersion_firstLine : IsClosedImmersion (firstLine hπ) :=
-  Proj.isClosedImmersion_map_of_surjective' _ (surjective_lineHom π _ _ _ 2 0 rfl rfl)
+  AlgebraicGeometry.Proj.isClosedImmersion_map_of_surjective' _ (surjective_lineHom π _ _ _ 2 0 rfl rfl)
 
 /-- The line `C₂` is a closed subscheme of `X`. -/
 instance isClosedImmersion_secondLine : IsClosedImmersion (secondLine hπ) :=
-  Proj.isClosedImmersion_map_of_surjective' _ (surjective_lineHom π _ _ _ 0 1 rfl rfl)
+  AlgebraicGeometry.Proj.isClosedImmersion_map_of_surjective' _ (surjective_lineHom π _ _ _ 0 1 rfl rfl)
 
 end Lines
 
@@ -171,19 +171,19 @@ variable {R : Type u} [CommRing R] [IsLocalRing R] {π : R} (hπ : π ∈ IsLoca
 local notation "κ" => IsLocalRing.ResidueField R
 
 /-- The inclusion of the special fibre `ℙ¹_k ⟶ ℙ¹_R`. -/
-abbrev specialFibreMap : projectiveSpaceOverRing 1 (.of κ) ⟶ projectiveSpaceOverRing 1 (.of R) :=
-  baseChangeLine (residueSpecMap R)
+abbrev specialFibreMap : AlgebraicGeometry.projectiveSpaceOverRing 1 (.of κ) ⟶ AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) :=
+  baseChangeLine (AlgebraicGeometry.residueSpecMap R)
 
 /-- The `k`-point of `ℙ¹_R` over the closed point determined by `φ`. -/
 abbrev pointOver (φ : MvPolynomial (Fin (1 + 1)) (ULift.{u} ℤ) →+* κ) (s : Fin 2)
-    (hu : IsUnit (φ (X s))) : Spec (.of κ) ⟶ projectiveSpaceOverRing 1 (.of R) :=
-  pullback.lift (residueSpecMap R) (intPointOf φ s hu) (terminal.hom_ext _ _)
+    (hu : IsUnit (φ (_root_.MvPolynomial.X s))) : Spec (.of κ) ⟶ AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) :=
+  pullback.lift (AlgebraicGeometry.residueSpecMap R) (intPointOf φ s hu) (terminal.hom_ext _ _)
 
 /-- The generic point of `ℙ¹_k`, read on the chart `D₊(Sₛ)`. -/
 abbrev lineGenericPoint (k : Type u) [Field k] (s : Fin 2) :
     Spec (.of (FractionRing (MvPolynomial (Fin (1 + 1)) k))) ⟶
       AlgebraicGeometry.Proj (lineGrading k) :=
-  ProjPoint.point (lineGrading k) (algebraMap _ _) (X s) (X_mem k s) one_pos
+  ProjPoint.point (lineGrading k) (algebraMap _ _) (_root_.MvPolynomial.X s) (X_mem k s) one_pos
     (isUnit_algebraMap_X s)
 
 /-- **Morphisms out of `ℙ¹_k` are determined by the generic point.** -/
@@ -191,7 +191,7 @@ theorem line_hom_ext (k : Type u) [Field k] {Z : Scheme.{u}} [IsSeparated (termi
     {f g : AlgebraicGeometry.Proj (lineGrading k) ⟶ Z} (s : Fin 2)
     (h : lineGenericPoint k s ≫ f = lineGenericPoint k s ≫ g) : f = g := by
   refine ProjPoint.hom_ext_of_point (lineGrading k) (terminal.from _) (terminal.hom_ext _ _)
-    (fun i : Fin 2 => (X i : MvPolynomial (Fin (1 + 1)) k)) (X_mem k) (fun _ => one_pos)
+    (fun i : Fin 2 => (_root_.MvPolynomial.X i : MvPolynomial (Fin (1 + 1)) k)) (X_mem k) (fun _ => one_pos)
     (irrelevant_le_span_X k 1) (algebraMap _ _) (fun i => isUnit_algebraMap_X i)
     (fun i => ProjPoint.injective_awayEval_algebraMap _ _ _) (fun i => ?_)
   rw [ProjPoint.point_indep _ _ (X_mem k i) (X_mem k s) one_pos one_pos
@@ -202,16 +202,16 @@ theorem line_hom_ext (k : Type u) [Field k] {Z : Scheme.{u}} [IsSeparated (termi
 theorem point_comp_lineMap (y : Fin 3 → MvPolynomial (Fin (1 + 1)) κ)
     (hy : y 1 * y 2 = (C.comp (IsLocalRing.residue R)) π * y 0 ^ 2)
     (hlin : ∀ i, (y i).IsHomogeneous 1) (hirr) {L : Type u} [CommRing L]
-    (φ : MvPolynomial (Fin (1 + 1)) κ →+* L) (s : Fin 2) (t : Fin 3) (ht : y t = X s)
-    (hu : IsUnit (φ (X s))) :
-    ProjPoint.point (lineGrading κ) φ (X s) (X_mem κ s) one_pos hu ≫
+    (φ : MvPolynomial (Fin (1 + 1)) κ →+* L) (s : Fin 2) (t : Fin 3) (ht : y t = _root_.MvPolynomial.X s)
+    (hu : IsUnit (φ (_root_.MvPolynomial.X s))) :
+    ProjPoint.point (lineGrading κ) φ (_root_.MvPolynomial.X s) (X_mem κ s) one_pos hu ≫
         Proj.map (lineHom π y hy hlin) hirr =
       ProjPoint.point (conicGrading π) (φ.comp (lineHom π y hy hlin :
           MvPolynomial (Fin 3) R ⧸ conicIdeal π →+* MvPolynomial (Fin (1 + 1)) κ))
         (conicCoord π t) (conicCoord_mem π t) one_pos (by
           change IsUnit (φ (conicHom π _ y hy (conicCoord π t)))
           rw [conicHom_coord, ht]; exact hu) := by
-  have hX : (X s : MvPolynomial (Fin (1 + 1)) κ) = lineHom π y hy hlin (conicCoord π t) := by
+  have hX : (_root_.MvPolynomial.X s : MvPolynomial (Fin (1 + 1)) κ) = lineHom π y hy hlin (conicCoord π t) := by
     change _ = conicHom π _ y hy (conicCoord π t)
     rw [conicHom_coord, ht]
   rw [ProjPoint.point_congr _ _ hX _ ((lineHom π y hy hlin).map_mem (conicCoord_mem π t)) _ _
@@ -246,7 +246,7 @@ theorem secondLine_comp_firstProjection :
   have := isSeparated_terminal_projectiveLine (.of R)
   refine line_hom_ext κ 1 ?_
   rw [lineGenericPoint, ← Category.assoc, secondLine,
-    point_comp_lineMap (π := π) ![X 0, X 1, 0] _ _ _ _ 1 1 rfl,
+    point_comp_lineMap (π := π) ![_root_.MvPolynomial.X 0, _root_.MvPolynomial.X 1, 0] _ _ _ _ 1 1 rfl,
     point_comp_firstProjection, ← Category.assoc, point_comp_iso_inv, lift_comp_baseChangeLine]
   refine pullback.hom_ext ?_ ?_
   · simp only [pullback.lift_fst]
@@ -275,7 +275,7 @@ theorem firstLine_comp_firstProjection :
   have := isSeparated_terminal_projectiveLine (.of R)
   refine line_hom_ext κ 0 ?_
   rw [lineGenericPoint, ← Category.assoc, firstLine,
-    point_comp_lineMap (π := π) ![X 1, 0, X 0] _ _ _ _ 0 2 rfl,
+    point_comp_lineMap (π := π) ![_root_.MvPolynomial.X 1, 0, _root_.MvPolynomial.X 0] _ _ _ _ 0 2 rfl,
     point_comp_firstProjection, ← Category.assoc, projToSpecCoeff, ← Category.assoc,
     ProjPoint.point_comp_toSpecZero, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
   refine pullback.hom_ext ?_ ?_
@@ -303,7 +303,7 @@ theorem firstLine_comp_secondProjection :
   have := isSeparated_terminal_projectiveLine (.of R)
   refine line_hom_ext κ 1 ?_
   rw [lineGenericPoint, ← Category.assoc, firstLine,
-    point_comp_lineMap (π := π) ![X 1, 0, X 0] _ _ _ _ 1 0 rfl,
+    point_comp_lineMap (π := π) ![_root_.MvPolynomial.X 1, 0, _root_.MvPolynomial.X 0] _ _ _ _ 1 0 rfl,
     point_comp_secondProjection, ← Category.assoc, point_comp_iso_inv, lift_comp_baseChangeLine]
   refine pullback.hom_ext ?_ ?_
   · simp only [pullback.lift_fst]
@@ -332,7 +332,7 @@ theorem secondLine_comp_secondProjection :
   have := isSeparated_terminal_projectiveLine (.of R)
   refine line_hom_ext κ 0 ?_
   rw [lineGenericPoint, ← Category.assoc, secondLine,
-    point_comp_lineMap (π := π) ![X 0, X 1, 0] _ _ _ _ 0 0 rfl,
+    point_comp_lineMap (π := π) ![_root_.MvPolynomial.X 0, _root_.MvPolynomial.X 1, 0] _ _ _ _ 0 0 rfl,
     point_comp_secondProjection, ← Category.assoc, projToSpecCoeff, ← Category.assoc,
     ProjPoint.point_comp_toSpecZero, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
   refine pullback.hom_ext ?_ ?_

@@ -121,7 +121,7 @@ variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
 exact.** Apply the exact functor `L` to the extension class and compose with the counit of the
 adjunction. In degree zero it is the hom-set bijection of the adjunction. -/
 public def adjointExtMap (adj : L ⊣ R) (X : C) (Y : D) (n : ℕ) :
-    Ext X (R.obj Y) n →+ Ext (L.obj X) Y n :=
+    Abelian.Ext X (R.obj Y) n →+ Abelian.Ext (L.obj X) Y n :=
   (Ext.postcomp (Ext.mk₀ (adj.counit.app Y)) (L.obj X) (add_zero n)).comp
     (L.mapExtAddHom X (R.obj Y) n)
 
@@ -133,7 +133,7 @@ private lemma adjointExtMap_mk₀ (adj : L ⊣ R) (X : C) (Y : D) (f : X ⟶ R.o
 
 omit [R.Additive] in
 private lemma adjointExtMap_naturality (adj : L ⊣ R) (X : C) {Y Z : D}
-    (g : Y ⟶ Z) (n : ℕ) (x : Ext X (R.obj Y) n) :
+    (g : Y ⟶ Z) (n : ℕ) (x : Abelian.Ext X (R.obj Y) n) :
     adjointExtMap adj X Z n (x.comp (Ext.mk₀ (R.map g)) (add_zero n)) =
       (adjointExtMap adj X Y n x).comp (Ext.mk₀ g) (add_zero n) := by
   change ((x.comp (Ext.mk₀ (R.map g)) (add_zero n)).mapExactFunctor L).comp
@@ -147,7 +147,7 @@ private lemma adjointExtMap_naturality (adj : L ⊣ R) (X : C) {Y Z : D}
 
 private lemma adjointExtMap_delta (adj : L ⊣ R) (X : C)
     (T : ShortComplex D) (hT : T.ShortExact) (hR : (T.map R).ShortExact)
-    (n : ℕ) (x : Ext X (R.obj T.X₃) n) :
+    (n : ℕ) (x : Abelian.Ext X (R.obj T.X₃) n) :
     adjointExtMap adj X T.X₁ (n + 1) (x.comp hR.extClass rfl) =
       (adjointExtMap adj X T.X₃ n x).comp hT.extClass rfl := by
   let φ : (T.map R).map L ⟶ T :=
@@ -220,15 +220,15 @@ private theorem adjointExtMap_bijective_of_acyclic (adj : L ⊣ R)
   let := HasDerivedCategory.standard D
   let := HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
     (R.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
-  apply adjointExtMap_bijective adj R.rightAcyclic _ _ X Y _ n
+  apply adjointExtMap_bijective adj (CategoryTheory.Functor.rightAcyclic R) _ _ X Y _ n
   · intro I hI
     let := hI
-    exact ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus R I).2
+    exact ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus R I).2
       inferInstance).mpr fun i hi =>
-        Functor.isZero_rightDerivedPlus_obj_injective R i (ne_of_gt hi) I
+        CategoryTheory.Functor.isZero_rightDerivedPlus_obj_injective R i (ne_of_gt hi) I
   · intro T hT h₁ h₂
-    exact (Functor.rightAcyclic_and_shortExact_map_of_shortExact R T hT).2.1 h₁ h₂
-  · apply ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus R Y).2
+    exact (CategoryTheory.Functor.rightAcyclic_and_shortExact_map_of_shortExact R T hT).2.1 h₁ h₂
+  · apply ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus R Y).2
       inferInstance).mpr
     intro i hi
     obtain ⟨k, rfl⟩ := Int.eq_ofNat_of_zero_le (le_of_lt hi)
@@ -239,7 +239,7 @@ private theorem adjointExtMap_bijective_of_acyclic (adj : L ⊣ R)
 adjoint.** The form `adjointExtMap` is used in: the object `Z` whose `Ext` is wanted is given
 only up to an isomorphism `L X ≅ Z`. -/
 public def adjointExtComparisonMap (adj : L ⊣ R) {X : C} {Z : D} (e : L.obj X ≅ Z) (Y : D)
-    (n : ℕ) : Ext X (R.obj Y) n →+ Ext Z Y n :=
+    (n : ℕ) : Abelian.Ext X (R.obj Y) n →+ Abelian.Ext Z Y n :=
   (Ext.precomp (Ext.mk₀ e.inv) Y (zero_add n)).comp (adjointExtMap adj X Y n)
 
 /-- **The canonical `Ext`-comparison is bijective at an `R`-acyclic object.** -/
@@ -247,7 +247,7 @@ public theorem bijective_adjointExtComparisonMap (adj : L ⊣ R) [EnoughInjectiv
     [R.PreservesInjectiveObjects] [PreservesFiniteLimits R] {X : C} {Z : D} (e : L.obj X ≅ Z)
     (Y : D) (hY : ∀ n, 0 < n → IsZero ((R.rightDerived n).obj Y)) (n : ℕ) :
     Function.Bijective (adjointExtComparisonMap adj e Y n) := by
-  have he : Function.Bijective (fun x : Ext (L.obj X) Y n =>
+  have he : Function.Bijective (fun x : Abelian.Ext (L.obj X) Y n =>
       (Ext.mk₀ e.inv).comp x (zero_add n)) :=
     ConcreteCategory.bijective_of_isIso (((extFunctor n).map e.inv.op).app Y)
   exact he.comp (adjointExtMap_bijective_of_acyclic adj X Y hY n)
@@ -265,7 +265,7 @@ public theorem adjointExtComparisonMap_mk₀ (adj : L ⊣ R) {X : C} {Z : D} (e 
 omit [R.Additive] in
 /-- **The canonical `Ext`-comparison commutes with morphisms of the second variable.** -/
 public theorem adjointExtComparisonMap_naturality (adj : L ⊣ R) {X : C} {Z : D}
-    (e : L.obj X ≅ Z) {Y Y' : D} (g : Y ⟶ Y') (n : ℕ) (x : Ext X (R.obj Y) n) :
+    (e : L.obj X ≅ Z) {Y Y' : D} (g : Y ⟶ Y') (n : ℕ) (x : Abelian.Ext X (R.obj Y) n) :
     adjointExtComparisonMap adj e Y' n (x.comp (Ext.mk₀ (R.map g)) (add_zero n)) =
       (adjointExtComparisonMap adj e Y n x).comp (Ext.mk₀ g) (add_zero n) := by
   change (Ext.mk₀ e.inv).comp (adjointExtMap adj X Y' n
@@ -279,7 +279,7 @@ end Stacks.Cohomology.AdjointExt
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}}
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
 
 /-! ### The inclusion of the small Zariski site as a morphism of sites -/
 
@@ -370,7 +370,7 @@ public theorem BigSite.isZero_rightDerived_zariskiRestriction
     have he : IsZero (((P ⋙ (evaluation S.Opensᵒᵖ AddCommGrpCat.{u}).obj
         (op U)).rightDerived q).obj G) := hG U hU q hq
     exact he.of_iso
-      ((Functor.rightDerivedCompIso P
+      ((CategoryTheory.Functor.rightDerivedCompIso P
         ((evaluation S.Opensᵒᵖ AddCommGrpCat.{u}).obj (op U)) q).app G).symm
   have hzero : IsZero ((presheafToSheaf J AddCommGrpCat.{u}).obj ((P.rightDerived q).obj G)) :=
     Stacks.AffineHigherDirectImage.isZero_sheafification_of_isZero_on_basis
@@ -381,8 +381,8 @@ public theorem BigSite.isZero_rightDerived_zariskiRestriction
       B.zariskiRestriction.rightUnitor
   have e : P.rightDerived q ⋙ presheafToSheaf J AddCommGrpCat.{u} ≅
       B.zariskiRestriction.rightDerived q :=
-    (Functor.rightDerivedCompIso P (presheafToSheaf J AddCommGrpCat.{u}) q).symm ≪≫
-      Functor.rightDerivedIsoOfNatIso α q
+    (CategoryTheory.Functor.rightDerivedCompIso P (presheafToSheaf J AddCommGrpCat.{u}) q).symm ≪≫
+      CategoryTheory.Functor.rightDerivedIsoOfNatIso α q
   exact hzero.of_iso (e.app G).symm
 
 /-- **Acyclicity on the affine opens of `S` of an adequate `𝒪`-module**:

@@ -44,6 +44,7 @@ bijection, so no choice of data is involved.
 * [Stacks Project, Tag 05GG](https://stacks.math.columbia.edu/tag/05GG)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -149,3 +150,4 @@ end Completion
 end TopologicalRing
 
 end
+end Stacks

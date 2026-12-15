@@ -63,15 +63,17 @@ The maps of conormal modules are `Ideal.mapCotangent` of the ring homomorphisms 
 * [Stacks Project, Tag 0CK9](https://stacks.math.columbia.edu/tag/0CK9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
   (z : Space.GeometricPoint C S hS G.objects.obj)
 
@@ -93,7 +95,7 @@ abbrev geometricIdentityIdeal :
 of the ideal `I ⊗ B + B ⊗ I` of `B ⊗_{s, A, t} B` under the homomorphism
 `B ⊗_{s, A, t} B → C`, `b₁ ⊗ b₂ ↦ pr₁(b₁) pr₂(b₂)`. -/
 def geometricIdentityPairIdeal :
-    Ideal (Space.etaleLocalRing C S hS (pullback G.source.hom G.target.hom)
+    Ideal (Space.etaleLocalRing C S hS (Limits.pullback G.source.hom G.target.hom)
       (identityPairPoint G z)) :=
   ((geometricIdentityIdeal G z).map (pushout.inl (CommRingCat.ofHom (sourceStalk G z))
       (CommRingCat.ofHom (targetStalk G z))).hom ⊔
@@ -189,3 +191,4 @@ theorem cotangent_inverse : inverseCotangent G z = -LinearMap.id :=
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

@@ -85,9 +85,10 @@ can produce a point over one quotient can produce it over all of them.
 * [Stacks Project, Tag 0AQH](https://stacks.math.columbia.edu/tag/0AQH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -194,7 +195,7 @@ public theorem injective_map_into_algebraicSpace_of_isAdic
     (hRS : B.Contains (Spec (.of R))) (p : Spec (.of R) ⟶ S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X) :
     Function.Injective (fun f :
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
         ((BigAffineFppf.inclusion B S hS).obj (specOver hRS p)) ⟶ upliftedSheaf X hX =>
       formalSpectrumToSpec (quotientSystemOfSpec hRS p) hRS p
         (quotientSystemOfSpec_overS hRS p) ≫ f) :=
@@ -211,7 +212,7 @@ public theorem surjective_map_into_algebraicSpace_of_isAdic
     (hRS : B.Contains (Spec (.of R))) (p : Spec (.of R) ⟶ S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X) :
     Function.Surjective (fun f :
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
         ((BigAffineFppf.inclusion B S hS).obj (specOver hRS p)) ⟶ upliftedSheaf X hX =>
       formalSpectrumToSpec (quotientSystemOfSpec hRS p) hRS p
         (quotientSystemOfSpec_overS hRS p) ≫ f) :=
@@ -246,7 +247,7 @@ public theorem injective_map_into_algebraicSpace_maximalAdic
     (p : Spec (.of R) ⟶ S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X) :
     Function.Injective (fun f :
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
         ((BigAffineFppf.inclusion B S hS).obj (specOver hRS p)) ⟶ upliftedSheaf X hX =>
       @formalSpectrumToSpec B S hS R _ (maximalAdicTopology hR)
         (@quotientSystemOfSpec B S hS R _ (maximalAdicTopology hR) hRS p) hRS p
@@ -294,15 +295,16 @@ public theorem nonempty_obj_of_forall_nonempty_obj_quotient
   let c : Limits.Cocone (formalSpectrumDiagram D) :=
     { pt := F
       ι :=
-        { app := fun J => (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
+        { app := fun J => (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
             (hpt (OrderDual.ofDual J)).some
           naturality := fun _ _ _ => hhom _ _ } }
   obtain ⟨g, -⟩ := surjective_map_into_algebraicSpace_of_isAdic hR
     (isAdic_maximalAdicTopology hR) hRS p X hX (Limits.colimit.desc _ c)
-  exact ⟨(Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down⟩
+  exact ⟨(CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) g).down⟩
 
 end Maximal
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

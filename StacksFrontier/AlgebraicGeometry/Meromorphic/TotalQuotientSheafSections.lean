@@ -61,6 +61,7 @@ what allows the neighbourhood to be taken affine on a scheme.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite
 
 open scoped nonZeroDivisors
@@ -68,6 +69,7 @@ open scoped nonZeroDivisors
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {X : TopCat.{u}}
 
@@ -121,8 +123,8 @@ theorem toTotalQuotientSheaf_app_apply (O : TopCat.Sheaf CommRingCat.{u} X) (U :
   rfl
 
 /-- The scheme-level reading of `AlgebraicGeometry.toTotalQuotientSheaf_app_apply`. -/
-theorem Scheme.toTotalQuotientSheaf_app_apply (Y : Scheme.{u}) (U : Y.Opens) (y : Γ(Y, U)) :
-    Y.toTotalQuotientSheaf.hom.app (op U) y =
+theorem Scheme.toTotalQuotientSheaf_app_apply (Y : AlgebraicGeometry.Scheme.{u}) (U : Y.Opens) (y : Γ(Y, U)) :
+    (AlgebraicGeometry.Scheme.toTotalQuotientSheaf Y).hom.app (op U) y =
       (toSheafify (Opens.grothendieckTopology Y) Y.presheaf.totalQuotientPresheaf).app (op U)
         (Y.presheaf.toTotalQuotientPresheaf.app (op U) y) :=
   rfl
@@ -219,17 +221,17 @@ theorem exists_openCover_isFraction_totalQuotientSheaf (O : TopCat.Sheaf CommRin
 /-- **Sections of the sheaf of total quotient rings of a scheme are locally fractions, on affine
 opens.** Around every point of `U` there is an *affine* open neighbourhood `V ⊆ U` and sections
 `a`, `b ∈ Γ(X, V)` with `b` a nonzerodivisor becoming a unit, such that `t|_V * b = a`. -/
-theorem Scheme.exists_isAffineOpen_nhds_isFraction_totalQuotientSheaf (Y : Scheme.{u})
-    {U : Y.Opens} (t : Y.totalQuotientSheaf.presheaf.obj (op U)) {x : Y} (hx : x ∈ U) :
-    ∃ (V : Y.Opens) (hVU : V ≤ U), IsAffineOpen V ∧ x ∈ V ∧
+theorem Scheme.exists_isAffineOpen_nhds_isFraction_totalQuotientSheaf (Y : AlgebraicGeometry.Scheme.{u})
+    {U : Y.Opens} (t : (AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.obj (op U)) {x : Y} (hx : x ∈ U) :
+    ∃ (V : Y.Opens) (hVU : V ≤ U), AlgebraicGeometry.IsAffineOpen V ∧ x ∈ V ∧
       ∃ a b : Γ(Y, V), b ∈ (Γ(Y, V))⁰ ∧
-        IsUnit (Y.toTotalQuotientSheaf.hom.app (op V) b) ∧
-        Y.totalQuotientSheaf.presheaf.map (homOfLE hVU).op t *
-            Y.toTotalQuotientSheaf.hom.app (op V) b =
-          Y.toTotalQuotientSheaf.hom.app (op V) a := by
+        IsUnit ((AlgebraicGeometry.Scheme.toTotalQuotientSheaf Y).hom.app (op V) b) ∧
+        (AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.map (homOfLE hVU).op t *
+            (AlgebraicGeometry.Scheme.toTotalQuotientSheaf Y).hom.app (op V) b =
+          (AlgebraicGeometry.Scheme.toTotalQuotientSheaf Y).hom.app (op V) a := by
   obtain ⟨V, hVU, hxV, a, b, hb, hab⟩ :=
     exists_nhds_mul_toTotalQuotientSheaf_eq Y.sheaf t hx
-  obtain ⟨W, hWaff, hxW, hWV⟩ := exists_isAffineOpen_mem_and_subset hxV
+  obtain ⟨W, hWaff, hxW, hWV⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset hxV
   refine ⟨W, le_trans hWV hVU, hWaff, hxW, Y.presheaf.map (homOfLE hWV).op a,
     Y.presheaf.map (homOfLE hWV).op b, ?_, ?_, ?_⟩
   · exact mem_nonZeroDivisors_of_mem_submonoidPresheafOfStalk Y.sheaf
@@ -241,7 +243,8 @@ theorem Scheme.exists_isAffineOpen_nhds_isFraction_totalQuotientSheaf (Y : Schem
   · have h := mul_toTotalQuotientSheaf_eq_of_le Y.sheaf hWV hab
     rw [show (homOfLE (le_trans hWV hVU) : W ⟶ U).op =
         (homOfLE hVU : V ⟶ U).op ≫ (homOfLE hWV : W ⟶ V).op from rfl,
-      Y.totalQuotientSheaf.presheaf.map_comp, ConcreteCategory.comp_apply]
+      (AlgebraicGeometry.Scheme.totalQuotientSheaf Y).presheaf.map_comp, ConcreteCategory.comp_apply]
     exact h
 
 end AlgebraicGeometry
+end Stacks

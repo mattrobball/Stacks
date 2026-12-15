@@ -117,9 +117,9 @@ lemma isEventuallyConstantTo_truncGETower_derivedSections (U : C)
         (ModuleCat.{wModule} (O.obj.obj (.op U))) q).IsEventuallyConstantTo ⟨N⟩ := by
   intro j φ
   have hjN : N ≤ j.unop := leOfHom φ.unop
-  have hπj := DerivedCategory.isIso_homologyMap_truncGEπ_app
+  have hπj := Root.DerivedCategory.isIso_homologyMap_truncGEπ_app
     (-(j.unop : ℤ)) q (by omega) K
-  have hπN := DerivedCategory.isIso_homologyMap_truncGEπ_app (-(N : ℤ)) q (by omega) K
+  have hπN := Root.DerivedCategory.isIso_homologyMap_truncGEπ_app (-(N : ℤ)) q (by omega) K
   have heq := congrArg (DerivedCategory.homologyFunctor (SheafOfModules.{wModule} O) q).map
     (truncGEπ_comp_truncGETower_map K φ)
   have heq' : (DerivedCategory.homologyFunctor (SheafOfModules.{wModule} O) q).map
@@ -161,7 +161,7 @@ degree. -/
 @[stacks 0BKZ]
 theorem isIso_hypercohomologyEdge_app_of_acyclic_cover (U : C)
     (K : DerivedCategory (SheafOfModules.{wModule} O))
-    (B : ObjectProperty C) (hB : J.HasEnoughObjects B)
+    (B : ObjectProperty C) (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J B))
     (hvan : ∀ V : C, B V → ∀ p : ℕ, 0 < p → ∀ m : ℤ,
       IsZero (((SheafOfModules.evaluation O (.op V)).rightDerived p).obj
         ((DerivedCategory.homologyFunctor (SheafOfModules.{wModule} O) m).obj K)))
@@ -223,7 +223,7 @@ theorem isIso_hypercohomologyEdge_app_of_acyclic_cover (U : C)
     exact IsIso.comp_isIso' (hseq.isIso_g_iff.mpr hzero) hπlim
   exact (isIso_hypercohomologyEdge_app_iff_of_isIso_map O U q
     ((DerivedCategory.TStructure.t.truncGEπ (-(N : ℤ))).app K) h1
-    (DerivedCategory.isIso_homologyMap_truncGEπ_app (-(N : ℤ)) q (by omega) K)).2
+    (Root.DerivedCategory.isIso_homologyMap_truncGEπ_app (-(N : ℤ)) q (by omega) K)).2
     (isIso_hypercohomologyEdge_app_truncGE O U K hK (-(N : ℤ)) q)
 
 end Stacks.Cohomology.HypercohomologyEdge

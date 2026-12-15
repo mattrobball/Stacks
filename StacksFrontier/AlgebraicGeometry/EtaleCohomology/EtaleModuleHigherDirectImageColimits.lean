@@ -71,8 +71,8 @@ sums are preserved by the additive functor `R^q f_*`
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -152,7 +152,7 @@ theorem nonempty_rightDerived_sheafSections_comp_forget₂_iso (q : ℕ) (W : X.
   -- The underlying abelian sheaf of an injective sheaf of `Λ`-modules has no higher `Ext` out of
   -- `ℤ_W`.
   have hacyc : ∀ (I : EtaleModules.{u, r} Λ X) [Injective I] (n : ℕ)
-      (a : Ext Z (Fg.obj I) (n + 1)), a = 0 := fun I _ n a ↦
+      (a : Abelian.Ext Z (Fg.obj I) (n + 1)), a = 0 := fun I _ n a ↦
     Stacks.Cohomology.ModuleSheaf.ext_eq_zero_of_isTorsionFree.{max (u + 1) r, u + 1, r, u, u + 1}
       J Λ I Z hZ n a
   -- `H^q(W, -) ⋙ forget ≅ forget ⋙ H^q(W, -)`.

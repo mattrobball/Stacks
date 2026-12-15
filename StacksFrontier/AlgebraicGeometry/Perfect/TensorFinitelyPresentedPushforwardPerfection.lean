@@ -117,9 +117,10 @@ composition.
 * [Stacks Project, Tag 08E5](https://stacks.math.columbia.edu/tag/08E5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.Cohomology.DerivedPullbackTensor (pullbackComplex)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor canonicalDerivedTensorProduct)
@@ -128,10 +129,11 @@ open Stacks.Cohomology.PerfectPushforward (schemeSite)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X S X₀ S₀ : Scheme.{u}}
+variable {X S X₀ S₀ : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The hypothesis of Stacks 0A1H is the hypothesis of Stacks 0DJQ over a Noetherian base -/
 
@@ -145,10 +147,10 @@ presentation the source is locally Noetherian, where the two conditions on a mod
 support — are the same conditions and are passed through. -/
 public theorem FlatProperSupportFinitelyPresented.flatProperSupportComplex_of_isNoetherian
     (f : X ⟶ S)
-    [IsNoetherian S] [LocallyOfFinitePresentation f] {G : CochainComplex X.Modules ℤ}
+    [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.LocallyOfFinitePresentation f] {G : CochainComplex X.Modules ℤ}
     (hG : FlatProperSupportFinitelyPresented f G) :
     Stacks.Cohomology.PerfectPushforward.FlatProperSupportComplex f G :=
-  let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  let : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   { bounded := hG.bounded
     isCoherent := fun i =>
       (Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_iff_isFinitePresentation
@@ -202,21 +204,21 @@ public theorem isPerfect_derivedPushforward_derivedTensor_of_noetherianStage
     (hsq : IsPullback q f f₀ p)
     (sq : q.toLRSHom.toShHom ≫ f₀.toLRSHom.toShHom =
       f.toLRSHom.toShHom ≫ p.toLRSHom.toShHom)
-    [IsNoetherian S₀] (hf₀ : FinitePresentation f₀)
+    [AlgebraicGeometry.IsNoetherian S₀] (hf₀ : FinitePresentation f₀)
     (D : RingedSpace.CertifiedDerivedSheafTensoring
       (RingedSpace.inverseImage S₀.toRingedSpace f₀.base))
-    (hcoh : letI : LocallyOfFinitePresentation f₀ := hf₀.locallyOfFinitePresentation
-      letI : LocallyOfFiniteType f₀ := inferInstance
+    (hcoh : letI : AlgebraicGeometry.LocallyOfFinitePresentation f₀ := hf₀.locallyOfFinitePresentation
+      letI : AlgebraicGeometry.LocallyOfFiniteType f₀ := inferInstance
       Stacks.Cohomology.PerfectPushforward.PushforwardCoherenceResidue f₀
         (Stacks.Cohomology.ProperSupportPerfection.derivedPushforwardOX f₀))
-    (htor : letI : LocallyOfFinitePresentation f₀ := hf₀.locallyOfFinitePresentation
-      letI : LocallyOfFiniteType f₀ := inferInstance
+    (htor : letI : AlgebraicGeometry.LocallyOfFinitePresentation f₀ := hf₀.locallyOfFinitePresentation
+      letI : AlgebraicGeometry.LocallyOfFiniteType f₀ := inferInstance
       Stacks.Cohomology.PerfectPushforward.PushforwardTorDimensionResidue f₀ D
         (Stacks.Cohomology.ProperSupportPerfection.derivedPushforwardOX f₀))
     (E₀ : DerivedCategory X₀.Modules)
     (hE₀ : RingedSpace.IsPerfect (X := X₀.toRingedSpace) E₀)
     (G₀ : CochainComplex X₀.Modules ℤ)
-    (hG₀ : letI : LocallyOfFinitePresentation f₀ := hf₀.locallyOfFinitePresentation
+    (hG₀ : letI : AlgebraicGeometry.LocallyOfFinitePresentation f₀ := hf₀.locallyOfFinitePresentation
       FlatProperSupportFinitelyPresented f₀ G₀)
     (htorfin : D.HasFiniteTorDimension ((Scheme.Hom.derivedScalarRestriction f₀).obj
       (((derivedTensorProductFunctor X₀.sheaf).obj E₀).obj (DerivedCategory.Q.obj G₀))))
@@ -226,8 +228,8 @@ public theorem isPerfect_derivedPushforward_derivedTensor_of_noetherianStage
     RingedSpace.IsPerfect (X := S.toRingedSpace)
       ((derivedPushforward f.toLRSHom.toShHom).obj
         (((derivedTensorProductFunctor X.sheaf).obj E).obj (DerivedCategory.Q.obj G))) := by
-  let : LocallyOfFinitePresentation f₀ := hf₀.locallyOfFinitePresentation
-  let : LocallyOfFiniteType f₀ := inferInstance
+  let : AlgebraicGeometry.LocallyOfFinitePresentation f₀ := hf₀.locallyOfFinitePresentation
+  let : AlgebraicGeometry.LocallyOfFiniteType f₀ := inferInstance
   have h0 := Stacks.Cohomology.PerfectPushforward.isPerfect_derivedPushforward_derivedTensor
     f₀ D (canonicalDerivedTensorProduct (schemeSite X₀).O) hcoh htor E₀ G₀
     { isPerfect := hE₀
@@ -249,3 +251,4 @@ public theorem isPerfect_derivedPushforward_derivedTensor_of_noetherianStage
 end AlgebraicGeometry
 
 end
+end Stacks

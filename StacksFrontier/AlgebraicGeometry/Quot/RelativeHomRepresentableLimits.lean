@@ -65,15 +65,17 @@ presentation over `Y` is again one, which is
 * [M. Kashiwara, P. Schapira, *Categories and Sheaves*][Kashiwara2006], Lemma 1.4.12
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section PointsEquivalence
 
@@ -168,19 +170,19 @@ theorem IsAffineFinitePresentationAlgebraicSpaceOver.of_isPullback
   have sqO := IsPullback.of_hasPullback c' σ'
   have sqL := (Over.forget Y.obj).map_isPullback sqO
   have := sqL.hasPullback
-  have hW : IsAlgebraicSpace B S hS (pullback c' σ').left :=
+  have hW : IsAlgebraicSpace B S hS (Limits.pullback c' σ').left :=
     (isAlgebraicSpace_pullback B S hS c'.left σ'.left HP.property HZ.property
       HQ.property).of_iso sqL.isoPullback.symm
   have hc : c'.left ≫ pQ.hom = pP.hom := Over.w c'
   have hσ : σ'.left ≫ pQ.hom = pZ.hom := Over.w σ'
-  have hsnd : (pullback.snd c' σ').left ≫ pZ.hom = (pullback c' σ').hom := Over.w _
+  have hsnd : (pullback.snd c' σ').left ≫ pZ.hom = (Limits.pullback c' σ').hom := Over.w _
   have sq' : IsPullback ((overPointsULift Y).map (pullback.fst c' σ') ≫ iP.hom)
       ((overPointsULift Y).map (pullback.snd c' σ') ≫ iZ.hom) c σ :=
     ((overPointsULift Y).map_isPullback sqO).of_iso (Iso.refl _) iP iZ iQ (by simp) (by simp)
       (by rw [hcmap]; simp) (by rw [hσmap]; simp)
-  refine ⟨⟨(pullback c' σ').left, hW⟩, ObjectProperty.homMk (pullback c' σ').hom, ?_, ?_,
-    ⟨(overPointsULiftObjIso Y (H := ⟨(pullback c' σ').left, hW⟩)
-      (ObjectProperty.homMk (pullback c' σ').hom)).symm ≪≫ sq'.isoIsPullback _ _ sq⟩⟩
+  refine ⟨⟨(Limits.pullback c' σ').left, hW⟩, ObjectProperty.homMk (Limits.pullback c' σ').hom, ?_, ?_,
+    ⟨(overPointsULiftObjIso Y (H := ⟨(Limits.pullback c' σ').left, hW⟩)
+      (ObjectProperty.homMk (Limits.pullback c' σ').hom)).symm ≪≫ sq'.isoIsPullback _ _ sq⟩⟩
   · rw [← hsnd]
     exact isAffineHom_comp_of_isPullback HQ.property Y.property sqL hc haP haQ haZ
   · rw [← hsnd]
@@ -219,3 +221,4 @@ theorem IsAffineFinitePresentationAlgebraicSpaceOver.prod
 end AlgebraicGeometry.Space
 
 end
+end Stacks

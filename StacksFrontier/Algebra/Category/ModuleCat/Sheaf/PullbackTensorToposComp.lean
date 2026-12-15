@@ -73,7 +73,7 @@ composition law for the canonical map of Tag 0GMX that is read off it in
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CategoryTheory.Sheaf
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
 
 namespace Stacks.SheafOfModules
 
@@ -81,8 +81,8 @@ universe w w' w'' v u v' u' v'' u''
 
 section ChainComp
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
-    {Z : RingedSite.{u'', v'', w''}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
+    {Z : AlgebraicGeometry.RingedSite.{u'', v'', w''}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{w''} RingCat.{w''})]
@@ -99,7 +99,7 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   (χ : Stacks.Sheaves.RingedToposModules.RingedToposHom X Z)
   (τ : φ.toToposHom.pushforward ⋙ ψ.toToposHom.pushforward ≅ χ.toToposHom.pushforward)
   (hτ : fSharpSetComp φ ψ ≫
-    τ.hom.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet χ)
+    τ.hom.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet χ)
   (F G : SheafOfModules.{w''} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))
   (N : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
 
@@ -149,7 +149,7 @@ theorem pullbackTensorStep2_comp
       (pushforwardModules ψ).obj ((pushforwardModules φ).obj N)) :
     pullbackTensorStep2 χ F G N (t ≫ (pushforwardModulesCompIso φ ψ χ τ hτ).hom.app N) =
       ⟨(pullbackTensorStep2 ψ F G ((pushforwardModules φ).obj N) t).val ≫
-          (moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+          (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
             ((pushforwardModulesCompIso φ ψ χ τ hτ).hom.app N),
         (pullbackTensorStep2 ψ F G ((pushforwardModules φ).obj N) t).property.comp
           ((pushforwardModulesCompIso φ ψ χ τ hτ).hom.app N)⟩ :=

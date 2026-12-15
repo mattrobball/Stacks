@@ -22,26 +22,29 @@ against the sheafification of an algebraic one -- supply `P` as the object being
 * `CategoryTheory.natIsoOfEpiNormalizedCone`
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 /-- **Termwise isomorphisms normalized by an epimorphic cone give a natural isomorphism.** Given
 functors `F G : D ⥤ C`, an object `P`, families `p n : P ⟶ F.obj n` and `q n : P ⟶ G.obj n`
 compatible with the transition maps of `F` and of `G`, with every `p n` an epimorphism, and
 termwise isomorphisms `e n : F.obj n ≅ G.obj n` carrying `p` to `q`, the `e n` assemble into an
 isomorphism `F ≅ G`. -/
-public def natIsoOfEpiNormalizedCone {C : Type*} [Category C] {D : Type*} [Category D]
+public def natIsoOfEpiNormalizedCone {C : Type*} [CategoryTheory.Category C] {D : Type*} [CategoryTheory.Category D]
     {F G : D ⥤ C} (P : C) (p : ∀ n, P ⟶ F.obj n) (q : ∀ n, P ⟶ G.obj n)
     (hp : ∀ {m n : D} (f : m ⟶ n), p m ≫ F.map f = p n)
     (hq : ∀ {m n : D} (f : m ⟶ n), q m ≫ G.map f = q n)
-    (hep : ∀ n, Epi (p n)) (e : ∀ n, F.obj n ≅ G.obj n)
+    (hep : ∀ n, CategoryTheory.Epi (p n)) (e : ∀ n, F.obj n ≅ G.obj n)
     (he : ∀ n, p n ≫ (e n).hom = q n) : F ≅ G :=
-  NatIso.ofComponents e (fun {i j} f => by
+  CategoryTheory.NatIso.ofComponents e (fun {i j} f => by
     have := hep i
-    refine (cancel_epi (p i)).1 ?_
-    rw [← Category.assoc, ← Category.assoc, hp, he, he, hq])
+    refine (CategoryTheory.cancel_epi (p i)).1 ?_
+    rw [← CategoryTheory.Category.assoc, ← CategoryTheory.Category.assoc, hp, he, he, hq])
 
 end CategoryTheory
 
 end
+end Stacks

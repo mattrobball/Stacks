@@ -34,9 +34,10 @@ is a **flat** sheaf of modules on the total site: tensoring with it is an exact 
 * [Stacks Project, Tag 0D74](https://stacks.math.columbia.edu/tag/0D74)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Sheaves.RingedToposModules
 
 universe u
@@ -127,7 +128,7 @@ theorem isFlat_componentModuleLowerShriek_unit (S : SimplicialSiteSituation.{u})
           ((congrArg (fun q => (S.componentModulesRestriction O m).map q)
               ((congrArg (fun q => ((Stacks.SheafOfModules.Tensor.sheafTensor
                       (S.totalRingedTopos O).O).map g).app F₀ ≫ q)
-                  (Functor.map_id ((Stacks.SheafOfModules.Tensor.sheafTensor
+                  (CategoryTheory.Functor.map_id ((Stacks.SheafOfModules.Tensor.sheafTensor
                     (S.totalRingedTopos O).O).obj A') F₀)).trans
                 (Category.comp_id _)).symm).trans
             (rfl :
@@ -169,13 +170,13 @@ theorem isFlat_componentModuleLowerShriek_unit (S : SimplicialSiteSituation.{u})
                     ((S.componentModulesRestriction O m).obj F₀) ≫
                   ((Stacks.SheafOfModules.Tensor.sheafTensor (S.componentRingedTopos O m).O).obj
                     ((S.componentModulesRestriction O m).obj A')).map q)
-                (Functor.map_id (S.componentModulesRestriction O m) F₀)).trans
+                (CategoryTheory.Functor.map_id (S.componentModulesRestriction O m) F₀)).trans
               ((congrArg (fun q =>
                     ((Stacks.SheafOfModules.Tensor.sheafTensor
                           (S.componentRingedTopos O m).O).map
                         ((S.componentModulesRestriction O m).map g)).app
                       ((S.componentModulesRestriction O m).obj F₀) ≫ q)
-                  (Functor.map_id ((Stacks.SheafOfModules.Tensor.sheafTensor
+                  (CategoryTheory.Functor.map_id ((Stacks.SheafOfModules.Tensor.sheafTensor
                       (S.componentRingedTopos O m).O).obj
                     ((S.componentModulesRestriction O m).obj A'))
                     ((S.componentModulesRestriction O m).obj F₀))).trans
@@ -209,3 +210,4 @@ theorem isFlat_componentModuleLowerShriek_unit (S : SimplicialSiteSituation.{u})
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

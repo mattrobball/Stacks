@@ -66,9 +66,10 @@ source.
 * [Stacks Project, Tag 04FN](https://stacks.math.columbia.edu/tag/04FN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u v w
 
@@ -628,3 +629,4 @@ public theorem smallEtalePointHom_isIso : IsIso (smallEtalePointHom S a) := by
 end AlgebraicGeometry
 
 end
+end Stacks

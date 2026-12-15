@@ -19,14 +19,16 @@ of the unit and counit of the degreewise adjunction
   unit and counit.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Adjunction
 
-variable {ι : Type*} {A : Type u₁} [Category.{v₁} A] [Preadditive A]
-  {B : Type u₂} [Category.{v₂} B] [Preadditive B]
+variable {ι : Type*} {A : Type u₁} [CategoryTheory.Category.{v₁} A] [CategoryTheory.Preadditive A]
+  {B : Type u₂} [CategoryTheory.Category.{v₂} B] [CategoryTheory.Preadditive B]
   {F : A ⥤ B} {G : B ⥤ A} [F.Additive] [G.Additive]
 
 /-- The unit of the adjunction induced on homotopy categories is, at the class of a complex, the
@@ -48,3 +50,4 @@ lemma mapHomotopyCategoryAdjunction_counit_app_quotient (adj : G ⊣ F) (c : Com
 end CategoryTheory.Adjunction
 
 end
+end Stacks

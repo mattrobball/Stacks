@@ -78,31 +78,33 @@ rational coefficients; its degree is `-½` times the degree of the integral cycl
 * [Stacks Project, Tag 0BEY](https://stacks.math.columbia.edu/tag/0BEY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Chow Stacks.AlgebraicGeometry.ComponentDegrees
+open _root_.CategoryTheory Stacks.Chow Stacks.AlgebraicGeometry.ComponentDegrees
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
 
 /-- **The degree of an invertible module is unchanged by pulling back along the identity.** The
 degree of [Stacks, Tag 0AYR] of `(𝟙 X)^* 𝓛`, computed over `𝟙 X ≫ f`, is the degree of `𝓛`
 computed over `f`: the structure morphisms agree and `(𝟙 X)^* 𝓛 ≅ 𝓛`. -/
 theorem invertibleCurveDegree_comp_pullback_id (hdim : topologicalKrullDim X ≤ 1)
     (L : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
-    invertibleCurveDegree k (𝟙 X ≫ f) hdim ((Scheme.Modules.pullback (𝟙 X)).obj L) =
+    invertibleCurveDegree k (𝟙 X ≫ f) hdim ((AlgebraicGeometry.Scheme.Modules.pullback (𝟙 X)).obj L) =
       invertibleCurveDegree k f hdim L := by
-  have key : ∀ (g : X ⟶ Spec (.of k)) [IsProper g], g = f →
-      invertibleCurveDegree k g hdim ((Scheme.Modules.pullback (𝟙 X)).obj L) =
+  have key : ∀ (g : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g], g = f →
+      invertibleCurveDegree k g hdim ((AlgebraicGeometry.Scheme.Modules.pullback (𝟙 X)).obj L) =
         invertibleCurveDegree k f hdim L := by
     rintro g _ rfl
     unfold invertibleCurveDegree
     congr 1
     exact finsum_congr fun n => by
-      rw [finrank_cohomologyOverField_eq_of_iso k g ((Scheme.Modules.pullbackId X).app L) n]
+      rw [finrank_cohomologyOverField_eq_of_iso k g ((AlgebraicGeometry.Scheme.Modules.pullbackId X).app L) n]
       rfl
   exact key _ (Category.id_comp f)
 
@@ -157,8 +159,8 @@ theorem curveDegree_dualizingSheafOverField_eq_neg_two_mul_and_chowDegree
     (hdim : topologicalKrullDim X = 1)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (Stacks.Duality.dualizingSheafOverField f) 1] :
-    letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-    letI : (Stacks.Ample.unitModule X).IsCoherent :=
+    letI : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+    letI : (Root.SheafOfModules.IsCoherent (Stacks.Ample.unitModule X)) :=
       Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent X
     curveDegree k f hdim.le (Stacks.Duality.dualizingSheafOverField f) 1 =
         -2 * eulerCharacteristic k f (Stacks.Ample.unitModule X) ∧
@@ -191,3 +193,4 @@ theorem curveDegree_dualizingSheafOverField_eq_neg_two_mul_and_chowDegree
 end AlgebraicGeometry
 
 end
+end Stacks

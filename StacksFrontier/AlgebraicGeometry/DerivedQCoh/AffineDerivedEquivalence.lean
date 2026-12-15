@@ -105,9 +105,9 @@ is what produces an adjunction whose two sides are the categories of [Stacks, Ta
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -127,12 +127,12 @@ This is `AlgebraicGeometry.isIso_derivedTildeGlobalSectionsAdjunction_unit_app_o
 with unbounded affine vanishing for the complexes `M̃^•`, which is
 `AlgebraicGeometry.quasiIso_globalSectionsOver_map_tilde`. -/
 @[stacks 06Z0 "canonical unit isomorphism"]
-theorem isIso_derivedTildeGlobalSectionsAdjunction_unit :
-    IsIso (derivedTildeGlobalSectionsAdjunction R).val.unit := by
+theorem _root_.Stacks.AlgebraicGeometry.isIso_derivedTildeGlobalSectionsAdjunction_unit :
+    IsIso (Stacks.AlgebraicGeometry.derivedTildeGlobalSectionsAdjunction R).val.unit := by
   have h : ∀ M : DerivedCategory (ModuleCat.{u} R),
-      IsIso ((derivedTildeGlobalSectionsAdjunction R).val.unit.app M) := fun M =>
-    isIso_derivedTildeGlobalSectionsAdjunction_unit_app_of_quasiIso R
-      (fun M' I s hI hs => quasiIso_globalSectionsOver_map_tilde R M' s hI hs) M
+      IsIso ((Stacks.AlgebraicGeometry.derivedTildeGlobalSectionsAdjunction R).val.unit.app M) := fun M =>
+    Stacks.AlgebraicGeometry.isIso_derivedTildeGlobalSectionsAdjunction_unit_app_of_quasiIso R
+      (fun M' I s hI hs => Stacks.AlgebraicGeometry.quasiIso_globalSectionsOver_map_tilde R M' s hI hs) M
   exact NatIso.isIso_of_isIso_app _
 
 /-- **Derived sheafification is left adjoint to derived global sections on
@@ -140,11 +140,11 @@ theorem isIso_derivedTildeGlobalSectionsAdjunction_unit :
 `AlgebraicGeometry.derivedTildeGlobalSectionsAdjunction` along the fully faithful inclusion of
 `D_QCoh(𝒪_{Spec R})` into `D(𝒪_{Spec R})`: both sides are now the two categories compared by
 [Stacks, Tag 06Z0]. -/
-def derivedTildeQuasicoherentAdjunction :
-    derivedTilde R ⊣ derivedGlobalSectionsQuasicoherent R :=
-  Adjunction.restrictFullyFaithful (derivedTildeGlobalSectionsAdjunction R).val
+def _root_.Stacks.AlgebraicGeometry.derivedTildeQuasicoherentAdjunction :
+    Stacks.AlgebraicGeometry.derivedTilde R ⊣ Stacks.AlgebraicGeometry.derivedGlobalSectionsQuasicoherent R :=
+  Adjunction.restrictFullyFaithful (Stacks.AlgebraicGeometry.derivedTildeGlobalSectionsAdjunction R).val
     (Functor.FullyFaithful.id _)
-    ((DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
+    ((Stacks.DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
       (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).fullyFaithfulι)
     (Functor.leftUnitor _) (Functor.rightUnitor _).symm
 
@@ -152,23 +152,23 @@ def derivedTildeQuasicoherentAdjunction :
 `AlgebraicGeometry.derivedTildeGlobalSectionsAdjunction` is invertible, so derived sheafification
 followed by the inclusion of `D_QCoh(𝒪_{Spec R})` is fully faithful, and the inclusion is
 faithful. -/
-instance derivedTilde_faithful : (derivedTilde R).Faithful := by
-  have := isIso_derivedTildeGlobalSectionsAdjunction_unit R
-  have h : (derivedTilde R ⋙ (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
+instance _root_.Stacks.AlgebraicGeometry.derivedTilde_faithful : (Stacks.AlgebraicGeometry.derivedTilde R).Faithful := by
+  have := Stacks.AlgebraicGeometry.isIso_derivedTildeGlobalSectionsAdjunction_unit R
+  have h : (Stacks.AlgebraicGeometry.derivedTilde R ⋙ (Stacks.DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
       (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι).FullyFaithful :=
-    Adjunction.fullyFaithfulLOfIsIsoUnit (derivedTildeGlobalSectionsAdjunction R).val
+    Adjunction.fullyFaithfulLOfIsIsoUnit (Stacks.AlgebraicGeometry.derivedTildeGlobalSectionsAdjunction R).val
   have := h.faithful
-  exact Functor.Faithful.of_comp _ (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
+  exact Functor.Faithful.of_comp _ (Stacks.DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
     (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι
 
 /-- Derived sheafification is full; see `AlgebraicGeometry.derivedTilde_faithful`. -/
-instance derivedTilde_full : (derivedTilde R).Full := by
-  have := isIso_derivedTildeGlobalSectionsAdjunction_unit R
-  have h : (derivedTilde R ⋙ (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
+instance _root_.Stacks.AlgebraicGeometry.derivedTilde_full : (Stacks.AlgebraicGeometry.derivedTilde R).Full := by
+  have := Stacks.AlgebraicGeometry.isIso_derivedTildeGlobalSectionsAdjunction_unit R
+  have h : (Stacks.AlgebraicGeometry.derivedTilde R ⋙ (Stacks.DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
       (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι).FullyFaithful :=
-    Adjunction.fullyFaithfulLOfIsIsoUnit (derivedTildeGlobalSectionsAdjunction R).val
+    Adjunction.fullyFaithfulLOfIsIsoUnit (Stacks.AlgebraicGeometry.derivedTildeGlobalSectionsAdjunction R).val
   have := h.full
-  exact Functor.Full.of_comp_faithful _ (DerivedCategoryB.derivedCategoryB
+  exact Functor.Full.of_comp_faithful _ (Stacks.DerivedCategoryB.derivedCategoryB
     (A := (Spec R).Modules) (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι
 
 /-- **Derived global sections has zero kernel on `D_QCoh(𝒪_{Spec R})`.** An object of
@@ -178,13 +178,13 @@ vanish is itself zero.
 Represent the object as `Q K`; derived global sections of `Q K` is the complex of global sections
 of a K-injective resolution `I` of `K`, whose vanishing forces `K` to be acyclic by
 `AlgebraicGeometry.isZero_homology_of_isZero_homology_globalSectionsOver`. -/
-theorem isZero_of_isZero_derivedGlobalSectionsQuasicoherent_obj
-    (Z : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
+theorem _root_.Stacks.AlgebraicGeometry.isZero_of_isZero_derivedGlobalSectionsQuasicoherent_obj
+    (Z : (Stacks.DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
       (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory)
-    (hZ : IsZero ((derivedGlobalSectionsQuasicoherent R).obj Z)) : IsZero Z := by
+    (hZ : IsZero ((Stacks.AlgebraicGeometry.derivedGlobalSectionsQuasicoherent R).obj Z)) : IsZero Z := by
   obtain ⟨K, ⟨e⟩⟩ : (DerivedCategory.Q (C := (Spec R).Modules)).essImage Z.obj :=
     Functor.EssSurj.mem_essImage (F := DerivedCategory.Q) Z.obj
-  obtain ⟨I, s, hI, hs⟩ := Scheme.Modules.exists_quasiIso_isKInjective (Spec R) K
+  obtain ⟨I, s, hI, hs⟩ := Stacks.AlgebraicGeometry.Scheme.Modules.exists_quasiIso_isKInjective (Spec R) K
   -- the cohomology of `K` is that of `Z`, hence quasi-coherent
   have eHom : ∀ n : ℤ, (DerivedCategory.homologyFunctor (Spec R).Modules n).obj Z.obj ≅
       K.homology n := fun n =>
@@ -193,29 +193,29 @@ theorem isZero_of_isZero_derivedGlobalSectionsQuasicoherent_obj
   have hK : ∀ n : ℤ, (K.homology n).IsQuasicoherent := fun n =>
     (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf).prop_of_iso (eHom n) (Z.property n)
   -- `RΓ(Q K) = 0`
-  have hRΓ : IsZero ((derivedGlobalSectionsOver (𝟙 (Spec R))).obj (DerivedCategory.Q.obj K)) :=
-    IsZero.of_iso hZ ((derivedGlobalSectionsOver (𝟙 (Spec R))).mapIso e)
+  have hRΓ : IsZero ((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec R))).obj (DerivedCategory.Q.obj K)) :=
+    IsZero.of_iso hZ ((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec R))).mapIso e)
   -- so the global sections of `I` are acyclic
   have hsQ : IsIso (DerivedCategory.Q.map s) :=
     (DerivedCategory.isIso_Q_map_iff_quasiIso (C := (Spec R).Modules) s).2 hs
-  have hcmp : IsIso (globalSectionsComplexComparison (𝟙 (Spec R)) I) :=
-    isIso_globalSectionsComplexComparison_of_isKInjective (𝟙 (Spec R)) hI
-  have hac : ∀ n : ℤ, IsZero ((((globalSectionsOver (𝟙 (Spec R))).mapHomologicalComplex
+  have hcmp : IsIso (Stacks.AlgebraicGeometry.globalSectionsComplexComparison (𝟙 (Spec R)) I) :=
+    Stacks.AlgebraicGeometry.isIso_globalSectionsComplexComparison_of_isKInjective (𝟙 (Spec R)) hI
+  have hac : ∀ n : ℤ, IsZero ((((Stacks.AlgebraicGeometry.globalSectionsOver (𝟙 (Spec R))).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj I).homology n) := by
     intro n
     have hzero : IsZero (DerivedCategory.Q.obj
-        (((globalSectionsOver (𝟙 (Spec R))).mapHomologicalComplex
+        (((Stacks.AlgebraicGeometry.globalSectionsOver (𝟙 (Spec R))).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj I)) :=
       IsZero.of_iso (IsZero.of_iso hRΓ
-          ((derivedGlobalSectionsOver (𝟙 (Spec R))).mapIso
+          ((Stacks.AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec R))).mapIso
             (asIso (DerivedCategory.Q.map s))).symm)
-        (asIso (globalSectionsComplexComparison (𝟙 (Spec R)) I))
+        (asIso (Stacks.AlgebraicGeometry.globalSectionsComplexComparison (𝟙 (Spec R)) I))
     exact IsZero.of_iso
       (Stacks.SmallDerivedCategory.isZero_homologyFunctor_obj_of_isZero hzero n)
       ((DerivedCategory.homologyFunctorFactors (ModuleCat.{u} R) n).app _).symm
   -- hence `K` is acyclic, hence `Z` is zero
   have hKzero : ∀ n : ℤ, IsZero (K.homology n) := fun n =>
-    isZero_homology_of_isZero_homology_globalSectionsOver R K hK s hI hs hac n
+    Stacks.AlgebraicGeometry.isZero_homology_of_isZero_homology_globalSectionsOver R K hK s hI hs hac n
   have hobj : IsZero Z.obj :=
     Stacks.SmallDerivedCategory.isZero_of_isZero_homologyFunctor_obj Z.obj fun n =>
       IsZero.of_iso (hKzero n) (eHom n)
@@ -230,19 +230,19 @@ remaining content of [Stacks, Tag 06Z0] for the two edges `~` and (06VT) of its 
 Derived sheafification is exact and fully faithful, and its right adjoint, derived global
 sections, has zero kernel; by [Stacks, Tag 09J1] that is enough. -/
 @[stacks 06Z0 "sheafification equivalence"]
-instance derivedTilde_isEquivalence : (derivedTilde R).IsEquivalence :=
-  isEquivalence_of_fullyFaithful_of_adjunction_of_ker_eq_zero (derivedTilde R)
-    (derivedGlobalSectionsQuasicoherent R) (derivedTildeQuasicoherentAdjunction R)
-    (isZero_of_isZero_derivedGlobalSectionsQuasicoherent_obj R)
+instance _root_.Stacks.AlgebraicGeometry.derivedTilde_isEquivalence : (Stacks.AlgebraicGeometry.derivedTilde R).IsEquivalence :=
+  Stacks.isEquivalence_of_fullyFaithful_of_adjunction_of_ker_eq_zero (Stacks.AlgebraicGeometry.derivedTilde R)
+    (Stacks.AlgebraicGeometry.derivedGlobalSectionsQuasicoherent R) (Stacks.AlgebraicGeometry.derivedTildeQuasicoherentAdjunction R)
+    (Stacks.AlgebraicGeometry.isZero_of_isZero_derivedGlobalSectionsQuasicoherent_obj R)
 
 /-- **Unbounded derived global sections `D_QCoh(𝒪_{Spec R}) ⥤ D(R)` is an equivalence**, being
 right adjoint to the equivalence `AlgebraicGeometry.derivedTilde`. This is the `RΓ(X, -)` edge of
 the triangle of [Stacks, Tag 06Z0]. -/
 @[stacks 06Z0 "global sections equivalence"]
-theorem derivedGlobalSectionsQuasicoherent_isEquivalence :
-    (derivedGlobalSectionsQuasicoherent R).IsEquivalence :=
-  have := derivedTilde_isEquivalence R
-  (derivedTildeQuasicoherentAdjunction R).isEquivalence_right_of_isEquivalence_left
+theorem _root_.Stacks.AlgebraicGeometry.derivedGlobalSectionsQuasicoherent_isEquivalence :
+    (Stacks.AlgebraicGeometry.derivedGlobalSectionsQuasicoherent R).IsEquivalence :=
+  have := Stacks.AlgebraicGeometry.derivedTilde_isEquivalence R
+  (Stacks.AlgebraicGeometry.derivedTildeQuasicoherentAdjunction R).isEquivalence_right_of_isEquivalence_left
 
 /-- **The counit of the derived Spec–Γ adjunction is invertible on `D_QCoh(𝒪_{Spec R})`.** For
 every object `E` of `D(𝒪_{Spec R})` with quasi-coherent cohomology sheaves the canonical map
@@ -255,23 +255,23 @@ with quasi-coherent cohomology cannot be dropped: `RΓ(Spec R, E)^~ ⟶ E` fails
 soon as some cohomology sheaf of `E` is not quasi-coherent, which is why the adjunction itself is
 not an equivalence. -/
 @[stacks 06Z0 "canonical counit isomorphism"]
-theorem isIso_derivedTildeGlobalSectionsAdjunction_counit_app
-    (E : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
+theorem _root_.Stacks.AlgebraicGeometry.isIso_derivedTildeGlobalSectionsAdjunction_counit_app
+    (E : (Stacks.DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
       (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory) :
-    IsIso ((derivedTildeGlobalSectionsAdjunction R).val.counit.app
-      ((DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
+    IsIso ((Stacks.AlgebraicGeometry.derivedTildeGlobalSectionsAdjunction R).val.counit.app
+      ((Stacks.DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
         (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι.obj E)) := by
-  have := isIso_derivedTildeGlobalSectionsAdjunction_unit R
-  have hff : (derivedTilde R ⋙ (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
+  have := Stacks.AlgebraicGeometry.isIso_derivedTildeGlobalSectionsAdjunction_unit R
+  have hff : (Stacks.AlgebraicGeometry.derivedTilde R ⋙ (Stacks.DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
       (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι).FullyFaithful :=
-    Adjunction.fullyFaithfulLOfIsIsoUnit (derivedTildeGlobalSectionsAdjunction R).val
+    Adjunction.fullyFaithfulLOfIsIsoUnit (Stacks.AlgebraicGeometry.derivedTildeGlobalSectionsAdjunction R).val
   have := hff.full
   have := hff.faithful
-  have := derivedTilde_isEquivalence R
-  obtain ⟨M, ⟨e⟩⟩ : (derivedTilde R).essImage E :=
-    Functor.EssSurj.mem_essImage (F := derivedTilde R) E
+  have := Stacks.AlgebraicGeometry.derivedTilde_isEquivalence R
+  obtain ⟨M, ⟨e⟩⟩ : (Stacks.AlgebraicGeometry.derivedTilde R).essImage E :=
+    Functor.EssSurj.mem_essImage (F := Stacks.AlgebraicGeometry.derivedTilde R) E
   exact Adjunction.isIso_counit_app_of_iso _
-    ((DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
+    ((Stacks.DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
       (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι.mapIso e.symm)
 
 end AlgebraicGeometry

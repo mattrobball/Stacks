@@ -153,7 +153,7 @@ public def koszulX (Λ : Type u) [Ring Λ] (G : Subgroup Γ) :
 variable (Λ) in
 /-- The differentials of the Koszul complex: right multiplication by `σ - 1`. -/
 public def koszulD (σ : G) : ∀ n : ℕ, koszulX Λ G (n + 1) ⟶ koszulX Λ G n
-  | 0 => ModuleCat.ofHom (mulRightLinear ((of σ : CompletedGroupAlgebra Λ G) - 1))
+  | 0 => ModuleCat.ofHom (mulRightLinear ((GroupHomology.CompletedGroupAlgebra.of σ : CompletedGroupAlgebra Λ G) - 1))
   | _ + 1 => 0
 
 variable (Λ) in
@@ -198,7 +198,7 @@ omit [IsTopologicalGroup Γ] [G.Normal] in
 /-- The differential `Λ[[G]] ⟶ Λ[[G]]` of the Koszul complex is right multiplication by `σ - 1`. -/
 public theorem koszulComplex_d_one_zero :
     (koszulComplex Λ σ).d 1 0 =
-      ModuleCat.ofHom (mulRightLinear ((of σ : CompletedGroupAlgebra Λ G) - 1)) := by
+      ModuleCat.ofHom (mulRightLinear ((GroupHomology.CompletedGroupAlgebra.of σ : CompletedGroupAlgebra Λ G) - 1)) := by
   change ChainComplex.of.d (koszulX Λ G) (koszulD Λ σ) (0 + 1) 0 = _
   rw [ChainComplex.of_d]
   rfl
@@ -206,7 +206,7 @@ public theorem koszulComplex_d_one_zero :
 omit [IsTopologicalGroup Γ] [G.Normal] in
 /-- The augmentation kills every right multiple of `σ - 1`. -/
 public theorem koszulAugmentationLinear_comp_mulRight :
-    koszulAugmentationLinear Λ hV ∘ₗ mulRightLinear ((of σ : CompletedGroupAlgebra Λ G) - 1) =
+    koszulAugmentationLinear Λ hV ∘ₗ mulRightLinear ((GroupHomology.CompletedGroupAlgebra.of σ : CompletedGroupAlgebra Λ G) - 1) =
       0 :=
   LinearMap.ext fun x => by
     rw [LinearMap.comp_apply, koszulAugmentationLinear_apply, LinearMap.zero_apply,
@@ -218,7 +218,7 @@ omit [IsTopologicalGroup Γ] [G.Normal] in
 /-- The differential of the Koszul complex followed by the augmentation is zero. -/
 public theorem koszul_d_comp_augmentation :
     (koszulComplex Λ σ).d 1 0 ≫ koszulAugmentation Λ σ hV = 0 := by
-  have key : ModuleCat.ofHom (mulRightLinear ((of σ : CompletedGroupAlgebra Λ G) - 1)) ≫
+  have key : ModuleCat.ofHom (mulRightLinear ((GroupHomology.CompletedGroupAlgebra.of σ : CompletedGroupAlgebra Λ G) - 1)) ≫
       ModuleCat.ofHom (X := CompletedGroupAlgebra Λ G)
         (Y := toCompletedGroupAlgebraModuleCat Λ hV) (koszulAugmentationLinear Λ hV) = 0 := by
     rw [← ModuleCat.ofHom_comp, koszulAugmentationLinear_comp_mulRight]
@@ -265,7 +265,7 @@ public theorem koszulπ_quasiIso : QuasiIso (koszulπ Λ σ hV) where
           refine ⟨y, ?_⟩
           change ((koszulComplex Λ σ).d 1 0).hom y = x
           rw [koszulComplex_d_one_zero]
-          change y * ((of σ : CompletedGroupAlgebra Λ G) - 1) =
+          change y * ((GroupHomology.CompletedGroupAlgebra.of σ : CompletedGroupAlgebra Λ G) - 1) =
             (show CompletedGroupAlgebra Λ G from x)
           rw [← sub_one_mul_comm hgen, hy]
         · rw [ModuleCat.epi_iff_surjective]
@@ -286,7 +286,7 @@ public theorem koszulπ_quasiIso : QuasiIso (koszulπ Λ σ hV) where
         rw [map_zero]
         change ((koszulComplex Λ σ).d 1 0).hom x = 0 at hx
         rw [koszulComplex_d_one_zero] at hx
-        change (show CompletedGroupAlgebra Λ G from x) * ((of σ : CompletedGroupAlgebra Λ G) - 1) =
+        change (show CompletedGroupAlgebra Λ G from x) * ((GroupHomology.CompletedGroupAlgebra.of σ : CompletedGroupAlgebra Λ G) - 1) =
           0 at hx
         rw [← sub_one_mul_comm hgen] at hx
         exact (eq_zero_of_mul_eq_zero hgen hn hpow hΛ hx).symm

@@ -109,15 +109,17 @@ with tensor products is a natural isomorphism of bifunctors (Stacks 0GMW).
 * [Stacks Project, Tag 0662](https://stacks.math.columbia.edu/tag/0662)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -129,8 +131,8 @@ variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
   [∀ A, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).obj A).Additive]
-  {r : ℕ} (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
-  (g : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  {r : ℕ} (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (g : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- `𝒪_g`, as a complex of `𝒪`-modules concentrated in degree zero. This is the spelling
 `AlgebraicGeometry.RingedSite.isKFlat_awayComplex` is stated at; it agrees with
@@ -156,8 +158,8 @@ localization enters, only that `𝒪_g ⊗_𝒪 -` is additive and preserves the
 def awayTensorCechIso :
     ((awayTensorFunctor X g).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (extendedAlternatingCech X f) ≅
-      AlternatingCech.complex (awayLocalizationFunctor X f ⋙ awayTensorFunctor X g) :=
-  AlternatingCech.mapComplexIso _ _
+      CategoryTheory.AlternatingCech.complex (awayLocalizationFunctor X f ⋙ awayTensorFunctor X g) :=
+  CategoryTheory.AlternatingCech.mapComplexIso _ _
 
 section Discharge
 
@@ -176,7 +178,7 @@ theorem dvd_globalSectionVal_prodGlobalSection {S T : Finset (Fin r)} (hST : S �
 `𝒪_h`. -/
 private theorem exists_toAwaySheaf_comp_eq_of_dvd (Y : RingedSite.{u, u, u})
     [HasWeakSheafify Y.J CommRingCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-    {h h' : Presheaf.globalSections (Y.O.obj ⋙ forget CommRingCat.{u})}
+    {h h' : CategoryTheory.Presheaf.globalSections (Y.O.obj ⋙ forget CommRingCat.{u})}
     (hd : ∀ U : Y.Cᵒᵖ, globalSectionVal h U ∣ globalSectionVal h' U) :
     ∃ φ : awaySheaf h ⟶ awaySheaf h', toAwaySheaf h ≫ φ = toAwaySheaf h' := by
   obtain ⟨φ, hφ, -⟩ := existsUnique_lift_toAwaySheaf h (awaySheaf h') (toAwaySheaf h')
@@ -271,9 +273,9 @@ after inverting `g`; it is stated here as an input because the identification
 `𝒪_g ⊗_𝒪 𝒪_{f_S} = 𝒪_{g f_S}` is not available naturally in `S` — see the implementation
 notes. -/
 def homotopyIdZero_awayTensorCech :
-    Homotopy (𝟙 (AlternatingCech.complex
+    Homotopy (𝟙 (CategoryTheory.AlternatingCech.complex
       (awayLocalizationFunctor X f ⋙ awayTensorFunctor X g))) 0 :=
-  AlternatingCech.homotopyIdZero _ j hiso
+  CategoryTheory.AlternatingCech.homotopyIdZero _ j hiso
 
 end Contractible
 
@@ -295,7 +297,7 @@ def derivedTensorAwayCechIso :
     ((Stacks.SheafOfModules.derivedTensorProductFunctor X).obj
           (DerivedCategory.Q.obj (awaySingleComplex X g))).obj
         (DerivedCategory.Q.obj (extendedAlternatingCech X f)) ≅
-      DerivedCategory.Q.obj (AlternatingCech.complex
+      DerivedCategory.Q.obj (CategoryTheory.AlternatingCech.complex
         (awayLocalizationFunctor X f ⋙ awayTensorFunctor X g)) :=
   (Stacks.SheafOfModules.canonicalDerivedTensorProduct X).comparisonLeft
       (awaySingleComplex X g) (extendedAlternatingCech X f) (isKFlat_awayComplex X g) ≪≫
@@ -315,7 +317,7 @@ theorem isZero_derivedTensor_awayComplex_extendedAlternatingCech (j : Fin r)
       (DerivedCategory.Q.obj (awaySingleComplex X g))).obj
       (DerivedCategory.Q.obj (extendedAlternatingCech X f))) :=
   IsZero.of_iso
-    (AlternatingCech.isZero_Q_obj_of_homotopy_id_zero _
+    (CategoryTheory.AlternatingCech.isZero_Q_obj_of_homotopy_id_zero _
       (homotopyIdZero_awayTensorCech X f g j hiso))
     (derivedTensorAwayCechIso X f g)
 
@@ -353,3 +355,4 @@ end Derived
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

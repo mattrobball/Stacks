@@ -31,11 +31,11 @@ variable {X : Scheme.{u}} (E : X.Modules) [E.IsQuasicoherent] {V : X.Opens} (hV 
 omit [E.IsQuasicoherent] in
 /-- The inverse of the counit `(ℰ.val)^# ⟶ ℰ` is the sheafification unit, on sections. -/
 theorem sheafificationIso_inv_app (U : X.Opens) (t : Γ(E, U)) :
-    ((Scheme.Modules.sheafificationIso X E).inv.val.app (op U)) t =
+    ((AlgebraicGeometry.Scheme.Modules.sheafificationIso X E).inv.val.app (op U)) t =
       PresheafOfModules.Hom.app
         (PresheafOfModules.sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) E.val)
         (op U) t := by
-  have h : ((Scheme.Modules.sheafificationIso X E).hom.val.app (op U))
+  have h : ((AlgebraicGeometry.Scheme.Modules.sheafificationIso X E).hom.val.app (op U))
       (PresheafOfModules.Hom.app
         (PresheafOfModules.sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) E.val)
         (op U) t) = t :=
@@ -46,21 +46,21 @@ theorem sheafificationIso_inv_app (U : X.Opens) (t : Γ(E, U)) :
   exact congrArg (fun φ => (φ.val.app (op U))
       (PresheafOfModules.Hom.app
         (PresheafOfModules.sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj) E.val)
-        (op U) t)) (Scheme.Modules.sheafificationIso X E).hom_inv_id
+        (op U) t)) (AlgebraicGeometry.Scheme.Modules.sheafificationIso X E).hom_inv_id
 
 omit [E.IsQuasicoherent] in
 /-- **The generator on sections**: the degree-one element attached to `t` by the generator of
 `Sym(ℰ)` is the image under the sheafification unit of the sectionwise generator, `ι t`. -/
 theorem symmetricAlgebraGen_app_eq (U : X.Opens) (t : Γ(E, U)) :
-    ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op U)) t =
+    ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op U)) t =
       PresheafOfModules.Hom.app
         (PresheafOfModules.sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj)
           (PresheafOfModules.symPowInt 1 E.val)) (op U)
         (PresheafOfModules.Hom.app (PresheafOfModules.symPowIntGen E.val) (op U) t) := by
-  have h1 : ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op U)) t =
+  have h1 : ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op U)) t =
       ((PresheafOfModules.symPowIntGradedAlgebra E.val).sheafifyGen (𝟙 X.ringCatSheaf.obj)
         (PresheafOfModules.symPowIntGen E.val)).val.app (op U)
-        (((Scheme.Modules.sheafificationIso X E).inv.val.app (op U)) t) := rfl
+        (((AlgebraicGeometry.Scheme.Modules.sheafificationIso X E).inv.val.app (op U)) t) := rfl
   rw [h1, sheafificationIso_inv_app]
   exact Stacks.GradedAlgebra.sheafifyGen_unit _ _ _ (op U) t
 
@@ -69,10 +69,10 @@ theorem symSectionRingEquiv_of_symmetricAlgebraGen (hqc : IsQuasicoherentPieces 
     (t : Γ(E, V)) :
     symSectionRingEquiv E hV hqc
         (DirectSum.of ((schemeSheafGradedAlgebra E hqc).sectionPieces V) 1
-          (((Scheme.Modules.symmetricAlgebraGen X E).val.app (op V)) t)) =
+          (((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op V)) t)) =
       SymmetricAlgebra.ι _ _ t := by
   refine (symSectionRingEquiv_of E hV hqc 1 _).trans ?_
-  have h : ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op V)) t =
+  have h : ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op V)) t =
       pieceSectionsEquiv E hV ((1 : ℕ) : ℤ)
         (PresheafOfModules.Hom.app (PresheafOfModules.symPowIntGen E.val) (op V) t) :=
     symmetricAlgebraGen_app_eq E V t

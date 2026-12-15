@@ -77,20 +77,20 @@ namespace Stacks.EtaleCohomology
 attribute [local instance 2000] Sheaf.instHasColimitsOfShape
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
   etaleModuleInverseImage_preservesFiniteLimits etaleModuleInverseImage_preservesFiniteColimits
   etaleModules_ab5OfSize
 
 /-- **The stalk of an inverse image is the stalk at the image point**: for `g : W ⟶ Y` in a big
 étale site and a geometric point `t` of `W`, `(g⁻¹F)_t ≅ F_{g(t)}`, naturally in `F`. -/
-def etaleModuleInverseImageStalkIso (B : BigEtaleSite.{u}) {W Y : B.Scheme} (g : W ⟶ Y)
-    (R : Type) [Ring R] (t : GeometricPoint W.obj) :
+def etaleModuleInverseImageStalkIso (B : AlgebraicGeometry.BigEtaleSite.{u}) {W Y : B.Scheme} (g : W ⟶ Y)
+    (R : Type) [Ring R] (t : AlgebraicGeometry.GeometricPoint W.obj) :
     etaleModuleInverseImage.{u, 0} R (B.inclusion.map g) ⋙ etaleModuleStalk.{u, 0} B W R t ≅
       etaleModuleStalk.{u, 0} B Y R (t.map (B.inclusion.map g)) :=
   ((Scheme.pointSmallEtale t.hom).sheafFiberComapIso (smallEtaleBaseChange (B.inclusion.map g))
       (coverPreserving_smallEtaleBaseChange (B.inclusion.map g)) (ModuleCat.{u + 1} R)).symm ≪≫
-    (GrothendieckTopology.Point.sheafFiberIsoOfFiberIso (A := ModuleCat.{u + 1} R)
+    (CategoryTheory.GrothendieckTopology.Point.sheafFiberIsoOfFiberIso (A := ModuleCat.{u + 1} R)
       (Scheme.pointSmallEtale (t.hom ≫ B.inclusion.map g))
       ((Scheme.pointSmallEtale t.hom).comap (smallEtaleBaseChange (B.inclusion.map g))
         (coverPreserving_smallEtaleBaseChange (B.inclusion.map g)))
@@ -160,7 +160,7 @@ private theorem nsmul_card_id_etaleModuleBalancedTensorTotal (Λ : Type) [Ring �
 private theorem isZero_homology_etaleModuleBalancedTensorTotal_of_projective_stalks {X : Scheme.{u}}
     (Λ : Type) [Ring Λ] (C : CochainComplex (EtaleModules.{u, 0} Λ X) ℤ) (a b : ℤ)
     [C.IsStrictlyGE a] [C.IsStrictlyLE b]
-    (hC : ∀ (n : ℤ) (x : GeometricPoint X),
+    (hC : ∀ (n : ℤ) (x : AlgebraicGeometry.GeometricPoint X),
       Module.Projective Λ (((Scheme.pointSmallEtale x.hom).sheafFiber
         (A := ModuleCat.{u + 1} Λ)).obj (C.X n)))
     {R : CochainComplex (ModuleCat.{u + 1} Λᵐᵒᵖ) ℤ} {m : ℕ}
@@ -176,13 +176,13 @@ private theorem isZero_homology_etaleModuleBalancedTensorTotal_of_projective_sta
 
 /-- The stalks of a constructible flat sheaf of `Λ`-modules are projective `Λ`-modules. -/
 private theorem module_projective_sheafFiber_of_isConstructibleFlatEtaleModule
-    (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type) [Ring Λ] (F : EtaleModules.{u, 0} Λ X.obj)
-    (hF : IsConstructibleFlatEtaleModule B X Λ F) (x : GeometricPoint X.obj) :
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type) [Ring Λ] (F : EtaleModules.{u, 0} Λ X.obj)
+    (hF : IsConstructibleFlatEtaleModule B X Λ F) (x : AlgebraicGeometry.GeometricPoint X.obj) :
     Module.Projective Λ (((Scheme.pointSmallEtale x.hom).sheafFiber
       (A := ModuleCat.{u + 1} Λ)).obj F) := by
   have : Module.Projective Λ ((etaleModulesToSmallEtale B X Λ ⋙
-      etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ x).obj F) :=
-    etaleModuleStalk_projective_of_isConstructibleFlatModuleSheaf B X Λ _ hF x
+      AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ x).obj F) :=
+    AlgebraicGeometry.etaleModuleStalk_projective_of_isConstructibleFlatModuleSheaf B X Λ _ hF x
   exact Module.Projective.of_equiv'
     ((etaleModuleStalkIsoTransport.{u, 0} B X Λ x).app F).symm.toLinearEquiv
 
@@ -197,7 +197,7 @@ theorem isZero_homology_mapBifunctor_stalk_directImage {X Y : Scheme.{u}} (π : 
     (Λ : Type) [Ring Λ] [Finite Λ]
     (C : CochainComplex (EtaleModules.{u, 0} Λ X) ℤ) (a b : ℤ) [C.IsStrictlyGE a]
     [C.IsStrictlyLE b]
-    (hC : ∀ (n : ℤ) (x : GeometricPoint X),
+    (hC : ∀ (n : ℤ) (x : AlgebraicGeometry.GeometricPoint X),
       Module.Projective Λ (((Scheme.pointSmallEtale x.hom).sheafFiber
         (A := ModuleCat.{u + 1} Λ)).obj (C.X n)))
     (Jc : CochainComplex (EtaleModules.{u, 0} Λ X) ℤ) [Jc.IsStrictlyGE a]
@@ -208,7 +208,7 @@ theorem isZero_homology_mapBifunctor_stalk_directImage {X Y : Scheme.{u}} (π : 
           (c + N))
     (R : CochainComplex (ModuleCat.{u + 1} Λᵐᵒᵖ) ℤ) (m : ℕ)
     (hR : StacksDraft.TorAmplitude.IsTruncatedFreeResolution R m)
-    (hm : b + N - a + 2 ≤ (m : ℤ)) (y : GeometricPoint Y) :
+    (hm : b + N - a + 2 ≤ (m : ℤ)) (y : AlgebraicGeometry.GeometricPoint Y) :
     IsZero ((HomologicalComplex.mapBifunctor R
       ((((Scheme.pointSmallEtale y.hom).sheafFiber (A := ModuleCat.{u + 1} Λ)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj (((etaleModuleDirectImage.{u, 0} Λ π).mapHomologicalComplex
@@ -241,7 +241,7 @@ theorem isZero_homology_mapBifunctor_stalk_directImage {X Y : Scheme.{u}} (π : 
     from hkey'.of_iso (HomologicalComplex.homologyMapIso
       (etaleModuleBalancedTensorTotalDirectImageIso R π Jc (-(m : ℤ)) 0).symm (a - 1))
   -- `π_* L` computes `Rπ_* L`
-  have hacyc := Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic G
+  have hacyc := CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic G
     ((HomotopyCategory.Plus.quotient _).obj Lp)
     (fun n => rightAcyclic_etaleModuleBalancedTensorTotal_X R π (-(m : ℤ)) 0 Jc n)
   let eU : DerivedCategory.Plus.Q.obj (G.mapCochainComplexPlus.obj Lp) ≅
@@ -265,7 +265,7 @@ theorem isZero_homology_mapBifunctor_stalk_directImage {X Y : Scheme.{u}} (π : 
   let P : ObjectProperty (EtaleModules.{u, 0} ℤ X) := fun F => IsTorsionEtaleModule.{u, 0} ℤ X F
   have : P.ContainsZero := ⟨⟨0, isZero_zero _, isTorsionEtaleModule_of_isZero ℤ X (isZero_zero _)⟩⟩
   have : P.IsClosedUnderIsomorphisms := ⟨fun e h => IsTorsionEtaleModule.of_iso ℤ X e h⟩
-  refine Functor.isZero_homology_rightDerivedFunctorPlus_of_gap G P N (fun K c hK hc => ?_) _ ?_ a
+  refine CategoryTheory.Functor.isZero_homology_rightDerivedFunctorPlus_of_gap G P N (fun K c hK hc => ?_) _ ?_ a
     (b - m) ?_ (by omega)
   · exact (DerivedCategory.Plus.isLE_ι_obj_iff _ _).1
       (hN K hK c ((DerivedCategory.Plus.isLE_ι_obj_iff K c).2 hc))
@@ -289,7 +289,7 @@ Stacks result taken as a hypothesis. It is applied at
 `Λ = ℤ`, the noncommutative case being reduced to constructibility over `ℤ` by restriction of
 scalars. This is an intermediate lemma, not the registration of a Stacks tag. -/
 theorem isCtf_etaleModuleDerivedDirectImage_of_isProper
-    (B : BigEtaleSite.{u}) {X Y : Scheme.{u}} (π : X ⟶ Y) [IsProper π] [IsNoetherian Y]
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) {X Y : Scheme.{u}} (π : X ⟶ Y) [IsProper π] [AlgebraicGeometry.IsNoetherian Y]
     (hX : B.Contains X) (hY : B.Contains Y) (Λ : Type) [Ring Λ] [Finite Λ]
     (hC : LowerShriekConstructibilityInput B)
     (K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ X))
@@ -317,7 +317,7 @@ theorem isCtf_etaleModuleDerivedDirectImage_of_isProper
     have : K.IsGE a := (DerivedCategory.Plus.isGE_ι_obj_iff K a).1
       (DerivedCategory.TStructure.t.isGE_of_iso eC a)
     exact (DerivedCategory.Plus.isGE_ι_obj_iff _ a).2
-      (Functor.isGE_rightDerivedFunctorPlus_obj (etaleModuleDirectImage.{u, 0} Λ π) K a)
+      (CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj (etaleModuleDirectImage.{u, 0} Λ π) K a)
   have hMLE : (DerivedCategory.Plus.ι.obj
       ((etaleModuleDerivedDirectImage.{u, 0} Λ π).obj K)).IsLE (b + N) := by
     have := hNΛ K b (DerivedCategory.TStructure.t.isLE_of_iso eC b)
@@ -358,10 +358,10 @@ theorem isCtf_etaleModuleDerivedDirectImage_of_isProper
       (((etaleModuleInverseImageRestrictScalars (Int.castRingHom Λ) (B.inclusion.map g)).app
           ((DerivedCategory.homologyFunctor _ i).obj M)) ≪≫
         (etaleModuleRestrictScalars (Int.castRingHom Λ) W.obj).mapIso
-          ((G.mapDerivedCategoryHomologyIso i).app M).symm)
+          (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G i)).app M).symm)
       (isConstructibleEtaleModule_inverseImage B ℤ g hMcons)
   · intro i hi
-    refine (G.map_isZero ?_).of_iso ((G.mapDerivedCategoryHomologyIso i).app M)
+    refine (G.map_isZero ?_).of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G i)).app M)
     simp only [Set.mem_Icc, not_and_or, not_le] at hi
     rcases hi with hi | hi
     · exact DerivedCategory.isZero_of_isGE M a i hi
@@ -373,7 +373,7 @@ theorem isCtf_etaleModuleDerivedDirectImage_of_isProper
     have hY'n : ∀ n < a, Y'.ExactAt n := fun n hn =>
       (HomologicalComplex.exactAt_iff_isZero_homology Y' n).2
         ((((G.map_isZero (DerivedCategory.isZero_of_isGE M a n hn)).of_iso
-          ((G.mapDerivedCategoryHomologyIso n).app M)).of_iso
+          (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G n)).app M)).of_iso
           ((DerivedCategory.homologyFunctor _ n).mapIso eY')).of_iso
           ((DerivedCategory.homologyFunctorFactors _ n).app Y').symm)
     -- `Y'` is quasi-isomorphic to the bounded below complex `Y₁ = τ_{≥ a} Y'`

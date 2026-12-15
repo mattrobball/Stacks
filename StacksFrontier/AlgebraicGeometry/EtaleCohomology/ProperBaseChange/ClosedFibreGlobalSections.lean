@@ -71,12 +71,14 @@ Coefficients are sheaves of sets in the universe of the space, which is the gene
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.SteinFactorization
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A surjective closed map is coinducing. -/
 private theorem isCoinducing_of_isClosedMap {α β : Type*} [TopologicalSpace α]
@@ -88,7 +90,7 @@ private theorem isCoinducing_of_isClosedMap {α β : Type*} [TopologicalSpace α
 
 /-- If the preimage of `S` under `i ≫ f` is connected, then `f ⁻¹' S` meets the range of `i` in a
 connected set. -/
-private theorem isConnected_preimage_inter_range {X Y Z : Scheme.{u}} (i : X ⟶ Y) (f : Y ⟶ Z)
+private theorem isConnected_preimage_inter_range {X Y Z : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ Y) (f : Y ⟶ Z)
     (S : Set Z) (h : _root_.IsConnected ((i ≫ f) ⁻¹' S)) :
     _root_.IsConnected (f ⁻¹' S ∩ Set.range i) := by
   have := h.image i i.continuous.continuousOn
@@ -98,18 +100,18 @@ private theorem isConnected_preimage_inter_range {X Y Z : Scheme.{u}} (i : X ⟶
 /-- For `(A, I)` a henselian pair and `f : X ⟶ Spec A` proper with `X` irreducible and
 `f.toNormalization` geometrically connected, the closed fibre `f ⁻¹' V(I)` is connected. -/
 private theorem isConnected_preimage_zeroLocus_of_irreducibleSpace (A : Type u) [CommRing A]
-    (I : Ideal A) (hI : HenselianPair A I) {X : Scheme.{u}} [IrreducibleSpace X]
-    (f : X ⟶ Spec (.of A)) [IsProper f] [GeometricallyConnected f.toNormalization] :
+    (I : Ideal A) (hI : HenselianPair A I) {X : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X]
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyConnected f.toNormalization] :
     _root_.IsConnected (f ⁻¹' PrimeSpectrum.zeroLocus (I : Set A)) := by
-  have : IsAffine f.normalization := isAffine_of_isAffineHom f.fromNormalization
+  have : AlgebraicGeometry.IsAffine f.normalization := AlgebraicGeometry.isAffine_of_isAffineHom f.fromNormalization
   let B := Γ(f.normalization, ⊤)
   let φ : CommRingCat.of A ⟶ B :=
-    Spec.preimage (f.normalization.isoSpec.inv ≫ f.fromNormalization)
-  have hφ : Spec.map φ = f.normalization.isoSpec.inv ≫ f.fromNormalization :=
-    Spec.map_preimage _
+    AlgebraicGeometry.Spec.preimage (f.normalization.isoSpec.inv ≫ f.fromNormalization)
+  have hφ : AlgebraicGeometry.Spec.map φ = f.normalization.isoSpec.inv ≫ f.fromNormalization :=
+    AlgebraicGeometry.Spec.map_preimage _
   let _ : Algebra A B := φ.hom.toAlgebra
-  have hint : IsIntegralHom (Spec.map φ) := hφ ▸ inferInstance
-  have : Algebra.IsIntegral A B := ⟨IsIntegralHom.SpecMap_iff.mp hint⟩
+  have hint : AlgebraicGeometry.IsIntegralHom (AlgebraicGeometry.Spec.map φ) := hφ ▸ inferInstance
+  have : Algebra.IsIntegral A B := ⟨AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mp hint⟩
   have halg : (algebraMap A B) = φ.hom := rfl
   -- `(B, IB)` is a henselian pair, by Stacks 09XK.
   have hJ : HenselianPair B (I.map (algebraMap A B)) := henselianPair_map_of_isIntegral I hI
@@ -160,19 +162,19 @@ private theorem isConnected_preimage_zeroLocus_of_irreducibleSpace (A : Type u) 
           (f.fromNormalization.base ⁻¹' PrimeSpectrum.zeroLocus (I : Set A))
         = (f.toNormalization ≫ f.fromNormalization).base ⁻¹'
           PrimeSpectrum.zeroLocus (I : Set A) from rfl,
-      Scheme.Hom.toNormalization_fromNormalization f]
+      AlgebraicGeometry.Scheme.Hom.toNormalization_fromNormalization f]
   rwa [hcomp] at h
 
 /-- For `(A, I)` a henselian pair and `f : X ⟶ Spec A` proper, the closed fibre `f ⁻¹' V(I)` meets
 the closure of every point of `X` in a connected set, granted geometric connectedness of the Stein
 first factor of every proper morphism to `Spec A`. -/
 theorem isConnected_closedFibre_inter_closure_of_henselianPair (A : Type u) [CommRing A]
-    (I : Ideal A) (hI : HenselianPair A I) {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [IsProper f]
-    (hconn : ∀ {Y : Scheme.{u}} (g : Y ⟶ Spec (.of A)) [IsProper g],
-      GeometricallyConnected g.toNormalization) (x : X) :
+    (I : Ideal A) (hI : HenselianPair A I) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper f]
+    (hconn : ∀ {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper g],
+      AlgebraicGeometry.GeometricallyConnected g.toNormalization) (x : X) :
     _root_.IsConnected (f ⁻¹' PrimeSpectrum.zeroLocus (I : Set A) ∩ closure ({x} : Set X)) := by
   let T : Closeds X := ⟨closure ({x} : Set X), isClosed_closure⟩
-  let D := Scheme.IdealSheafData.vanishingIdeal T
+  let D := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T
   let i : D.subscheme ⟶ X := D.subschemeι
   have hrange : Set.range i = closure ({x} : Set X) := by
     rw [D.range_subschemeι]
@@ -188,7 +190,7 @@ theorem isConnected_closedFibre_inter_closure_of_henselianPair (A : Type u) [Com
       (Set.univ : Set D.subscheme)).irreducibleSpace_iff.mpr hImageIrr
   have : IrreducibleSpace D.subscheme :=
     (Homeomorph.Set.univ D.subscheme).irreducibleSpace_iff.mp hUnivIrr
-  have : IsProper (i ≫ f) := inferInstance
+  have : AlgebraicGeometry.IsProper (i ≫ f) := inferInstance
   have := hconn (i ≫ f)
   have hY := isConnected_preimage_zeroLocus_of_irreducibleSpace A I hI (i ≫ f)
   have hfib := isConnected_preimage_inter_range i f (PrimeSpectrum.zeroLocus (I : Set A)) hY
@@ -199,17 +201,17 @@ theorem isConnected_closedFibre_inter_closure_of_henselianPair (A : Type u) [Com
 `X`, granted geometric connectedness of the Stein first factor of every proper morphism to
 `Spec A`. -/
 theorem bijective_globalSectionsRestriction_closedFibre_of_henselianPair (A : Type u) [CommRing A]
-    (I : Ideal A) (hI : HenselianPair A I) {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [IsProper f]
-    (hconn : ∀ {Y : Scheme.{u}} (g : Y ⟶ Spec (.of A)) [IsProper g],
-      GeometricallyConnected g.toNormalization)
+    (I : Ideal A) (hI : HenselianPair A I) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper f]
+    (hconn : ∀ {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper g],
+      AlgebraicGeometry.GeometricallyConnected g.toNormalization)
     (F : TopCat.Sheaf (Type u) (TopCat.of X)) :
     Function.Bijective (Stacks.globalSectionsRestriction
-      (Set.range (pullback.fst f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))) F) := by
-  have hZ : Set.range (pullback.fst f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))
+      (Set.range (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))) F) := by
+  have hZ : Set.range (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))
       = f ⁻¹' PrimeSpectrum.zeroLocus (I : Set A) := by
-    rw [Scheme.Pullback.range_fst, range_spec_map_quotient_mk I]
-  have : CompactSpace X := (quasiCompact_iff_compactSpace f).mp inferInstance
-  have : QuasiSeparatedSpace X := (quasiSeparated_iff_quasiSeparatedSpace f).mp inferInstance
+    rw [AlgebraicGeometry.Scheme.Pullback.range_fst, range_spec_map_quotient_mk I]
+  have : CompactSpace X := (AlgebraicGeometry.quasiCompact_iff_compactSpace f).mp inferInstance
+  have : QuasiSeparatedSpace X := (AlgebraicGeometry.quasiSeparated_iff_quasiSeparatedSpace f).mp inferInstance
   have : SpectralSpace X := by constructor
   rw [hZ]
   refine Stacks.bijective_globalSectionsRestriction_of_isConnected_inter_closure _
@@ -221,15 +223,16 @@ theorem bijective_globalSectionsRestriction_closedFibre_of_henselianPair (A : Ty
 of `X`. -/
 @[stacks 0A0B]
 theorem bijective_globalSectionsRestriction_closedFibre_of_henselianPair_of_isProper
-    (A : Type u) [CommRing A] (I : Ideal A) (hI : HenselianPair A I) {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of A)) [IsProper f]
+    (A : Type u) [CommRing A] (I : Ideal A) (hI : HenselianPair A I) {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper f]
     (F : TopCat.Sheaf (Type u) (TopCat.of X)) :
     Function.Bijective (Stacks.globalSectionsRestriction
-      (Set.range (pullback.fst f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))) F) := by
-  have hconn : ∀ {Y : Scheme.{u}} (g : Y ⟶ Spec (.of A)) [IsProper g],
-      GeometricallyConnected g.toNormalization := by
+      (Set.range (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))) F) := by
+  have hconn : ∀ {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper g],
+      AlgebraicGeometry.GeometricallyConnected g.toNormalization := by
     intro Y g _
     exact Stacks.SteinFactorization.geometricallyConnected_toNormalization_of_isProper g
   exact bijective_globalSectionsRestriction_closedFibre_of_henselianPair A I hI f hconn F
 
 end AlgebraicGeometry
+end Stacks

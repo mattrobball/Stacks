@@ -80,7 +80,7 @@ public theorem bijective_zariskiGlobalSectionsMapAt_closedFibre_of_henselianPair
   have := isClosedImmersion_spec_map_mk I
   exact bijective_zariskiGlobalSectionsMapAt_of_globalSectionsRestriction _
     (Scheme.Hom.isClosedEmbedding _).isEmbedding F
-    (bijective_globalSectionsRestriction_closedFibre_of_henselianPair_of_isProper A I hI f F)
+    (AlgebraicGeometry.bijective_globalSectionsRestriction_closedFibre_of_henselianPair_of_isProper A I hI f F)
 
 include hI in
 /-- **Hypothesis (2) of [Stacks, Tag 09ZF] for the closed fibre of a proper scheme over a
@@ -104,7 +104,7 @@ public theorem bijective_zariskiGlobalSectionsMapAt_pullback_closedFibre
     rw [Scheme.Pullback.range_fst, Scheme.Pullback.range_fst, Scheme.Pullback.range_fst,
       Scheme.Hom.comp_base, TopCat.coe_comp, Set.preimage_comp]
   rw [hrange]
-  exact bijective_globalSectionsRestriction_closedFibre_of_henselianPair_of_isProper
+  exact AlgebraicGeometry.bijective_globalSectionsRestriction_closedFibre_of_henselianPair_of_isProper
     A I hI (g ≫ f) F
 
 include hI in

@@ -108,6 +108,7 @@ tree either.  **Both are outside this module**, which takes the level-by-level
 * [Stacks Project, Proposition 60.21.1, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -117,8 +118,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry
-open scoped TensorProduct
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry
+open scoped _root_.TensorProduct
 
 universe u uI w
 
@@ -589,7 +590,7 @@ def levelComparison07JGWholeSpaceOfLevelwise
     LevelComparison07JG S A (wholeSpaceSystemEnvelope hp n).ring g Omega d S.p dx
       (wholeSpaceLevelScalars hp n) :=
   levelComparison07JGOfLevelwise (wholeSpaceLevelScalars hp n)
-    (_root_.Crystalline.uniformLevel (affineSituation S hp)) c hc hnat b hdx
+    (uniformLevel (affineSituation S hp)) c hc hnat b hdx
     theta thetaPow hfam hco hfin
     fun Fr e ↦ pow_smul_eq_zero_wholeSpaceLevelSections hp n e Fr
 
@@ -604,3 +605,4 @@ end Crystalline
 end
 
 end
+end Stacks

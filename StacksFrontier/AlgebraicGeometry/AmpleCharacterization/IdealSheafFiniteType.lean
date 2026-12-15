@@ -145,7 +145,7 @@ namespace Stacks.ModuleBicone
 the identity `∑ i, b.π i ≫ b.ι i = 𝟙 b.pt` of `CategoryTheory.Limits.IsBilimit.total`
 evaluated on sections, where additivity in the morphism is definitional. -/
 theorem eq_sum_app {X : Scheme.{u}} {ι : Type*} [Fintype ι] {f : ι → X.Modules}
-    {b : Bicone f} (hb : b.IsBilimit) (W : X.Opens) (s : Γ(b.pt, W)) :
+    {b : Limits.Bicone f} (hb : b.IsBilimit) (W : X.Opens) (s : Γ(b.pt, W)) :
     s = ∑ i, (b.ι i).app W ((b.π i).app W s) := by
   classical
   let ev : (b.pt ⟶ b.pt) →+ Γ(b.pt, W) :=
@@ -161,7 +161,7 @@ forward from the summands.** This is what a consumer of clause (8) or (9) of [St
 gets out of the epimorphism those clauses produce: the germ it is interested in is accounted for
 by finitely many morphisms out of the single module `L ^⊗ (-n)`. -/
 theorem exists_germ_sum_of_epi {X : Scheme.{u}} {ι : Type*} [Fintype ι] {f : ι → X.Modules}
-    {b : Bicone f} (hb : b.IsBilimit) {N : X.Modules} (p : b.pt ⟶ N) (hp : Epi p) (x : X)
+    {b : Limits.Bicone f} (hb : b.IsBilimit) {N : X.Modules} (p : b.pt ⟶ N) (hp : Epi p) (x : X)
     (g : TopCat.Presheaf.stalk (C := Ab.{u}) N.presheaf x) :
     ∃ v : ∀ i, TopCat.Presheaf.stalk (C := Ab.{u}) (f i).presheaf x,
       g = ∑ i, Stacks.ModuleStalk.mapFun (b.ι i ≫ p) x (v i) := by

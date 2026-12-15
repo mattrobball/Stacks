@@ -98,7 +98,7 @@ theorem localIntersectionMultiplicity_pos_of_isRegularSequence {A : Type u} [Com
     (hI : I = Ideal.span (Set.range f))
     (h0 : ringKrullDim (A ⧸ (I ⊔ J)) = 0)
     (hproper : ringKrullDim A ≤ ringKrullDim (A ⧸ I) + ringKrullDim (A ⧸ J)) :
-    0 < I.localIntersectionMultiplicity (A ⧸ J) := by
+    0 < (Ideal.localIntersectionMultiplicity I (A ⧸ J)) := by
   obtain ⟨P, -, -, hlead, heq⟩ :=
     localIntersectionMultiplicity_eq_factorial_mul_leadingCoeff f I J hf hI h0 hproper
   rw [heq]
@@ -123,8 +123,8 @@ def ReductionToTheDiagonal : Prop :=
       RingTheory.Sequence.IsRegular B (List.ofFn f) ∧
       ringKrullDim (B ⧸ (Ideal.span (Set.range f) ⊔ J')) = 0 ∧
       ringKrullDim B ≤ ringKrullDim (B ⧸ Ideal.span (Set.range f)) + ringKrullDim (B ⧸ J') ∧
-      I.localIntersectionMultiplicity (A ⧸ J) =
-        (Ideal.span (Set.range f)).localIntersectionMultiplicity (B ⧸ J')
+      (Ideal.localIntersectionMultiplicity I (A ⧸ J)) =
+        (Ideal.localIntersectionMultiplicity (Ideal.span (Set.range f)) (B ⧸ J'))
 
 /-- **Stacks 0B0V, in local form at the generic point.** Let `A` be a regular local ring and let
 `I`, `J` be ideals with `dim (A ⧸ (I ⊔ J)) = 0` and `dim A ≤ dim (A ⧸ I) + dim (A ⧸ J)`. Then the
@@ -147,7 +147,7 @@ theorem localIntersectionMultiplicity_pos (h0B0U : ReductionToTheDiagonal.{u})
     {A : Type u} [CommRing A] [IsRegularLocalRing A] (I J : Ideal A)
     (h0 : ringKrullDim (A ⧸ (I ⊔ J)) = 0)
     (hproper : ringKrullDim A ≤ ringKrullDim (A ⧸ I) + ringKrullDim (A ⧸ J)) :
-    0 < I.localIntersectionMultiplicity (A ⧸ J) := by
+    0 < (Ideal.localIntersectionMultiplicity I (A ⧸ J)) := by
   obtain ⟨B, _, _, c, f, J', hf, h0', hproper', heq⟩ := h0B0U I J h0 hproper
   rw [heq]
   exact localIntersectionMultiplicity_pos_of_isRegularSequence f _ J' hf rfl h0' hproper'
@@ -166,12 +166,12 @@ scheme-theoretic reading, it takes the reduction to the diagonal as the explicit
 `h0B0U` and so carries no `@[stacks 0B0V]` attribute. -/
 theorem intersectionMultiplicity_pos (h0B0U : ReductionToTheDiagonal.{u}) {X : Scheme.{u}}
     (V W : X.IdealSheafData) (x : X) [IsRegularLocalRing (X.presheaf.stalk x)]
-    (h0 : ringKrullDim ((X.presheaf.stalk x) ⧸ IdealSheafData.stalk (V ⊔ W) x) = 0)
+    (h0 : ringKrullDim ((X.presheaf.stalk x) ⧸ AlgebraicGeometry.IdealSheafData.stalk (V ⊔ W) x) = 0)
     (hproper : ringKrullDim (X.presheaf.stalk x) ≤
-      ringKrullDim ((X.presheaf.stalk x) ⧸ IdealSheafData.stalk V x) +
-        ringKrullDim ((X.presheaf.stalk x) ⧸ IdealSheafData.stalk W x)) :
+      ringKrullDim ((X.presheaf.stalk x) ⧸ AlgebraicGeometry.IdealSheafData.stalk V x) +
+        ringKrullDim ((X.presheaf.stalk x) ⧸ AlgebraicGeometry.IdealSheafData.stalk W x)) :
     0 < intersectionMultiplicity V W x := by
-  rw [IdealSheafData.stalk_sup] at h0
+  rw [AlgebraicGeometry.IdealSheafData.stalk_sup] at h0
   rw [intersectionMultiplicity_eq]
   exact localIntersectionMultiplicity_pos h0B0U _ _ h0 hproper
 

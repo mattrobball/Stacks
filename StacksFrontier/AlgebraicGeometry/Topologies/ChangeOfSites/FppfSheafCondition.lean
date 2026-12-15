@@ -79,36 +79,36 @@ namespace AlgebraicGeometry
 
 open Stacks.Sites
 
-variable (B : BigFppfSite.{u}) (S : B.Schemes)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : B.Schemes)
 
 /-- The direct image of `ε_S` is fully faithful: the big fppf and big étale sites share their
 slice over `S`, so a morphism of big étale sheaves is a morphism of the underlying
 presheaves. -/
-public def fppfToBigEtale_pushforwardFullyFaithful :
-    (fppfToBigEtaleMorphism B S).pushforward.FullyFaithful := by
-  dsimp only [fppfToBigEtaleMorphism]
+public def _root_.Stacks.AlgebraicGeometry.fppfToBigEtale_pushforwardFullyFaithful :
+    (Stacks.AlgebraicGeometry.fppfToBigEtaleMorphism B S).pushforward.FullyFaithful := by
+  dsimp only [Stacks.AlgebraicGeometry.fppfToBigEtaleMorphism]
   exact sheafPushforwardIdFullyFaithful _ _
 
 /-- The unit of `ε_S⁻¹ ⊣ ε_{S,*}` at a big étale sheaf `G` over `S` is an isomorphism exactly
 when the underlying presheaf of `G` satisfies the fppf sheaf condition. -/
-public theorem isIso_fppfToBigEtale_unit_app_iff
-    (G : Sheaf (BigEtaleOver.topology (associatedBigEtaleSite B) S.obj S.property)
+public theorem _root_.Stacks.AlgebraicGeometry.isIso_fppfToBigEtale_unit_app_iff
+    (G : Sheaf (Stacks.AlgebraicGeometry.BigEtaleOver.topology (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) S.obj S.property)
       (Type (u + 1))) :
-    IsIso ((fppfToBigEtaleMorphism B S).adj.unit.app G) ↔
+    IsIso ((Stacks.AlgebraicGeometry.fppfToBigEtaleMorphism B S).adj.unit.app G) ↔
       Presheaf.IsSheaf (B.topology.over S) G.obj := by
-  dsimp only [fppfToBigEtaleMorphism]
+  dsimp only [Stacks.AlgebraicGeometry.fppfToBigEtaleMorphism]
   exact isIso_sheafAdjunctionContinuousId_unit_app_iff _ _ G
 
 /-- A big étale sheaf over `S` whose underlying presheaf is an fppf sheaf is its own inverse
 image under `ε_S`: the comparison is the unit of `ε_S⁻¹ ⊣ ε_{S,*}`. -/
-public def fppfToBigEtale_inverseImageObjIso
-    (G : Sheaf (BigEtaleOver.topology (associatedBigEtaleSite B) S.obj S.property)
+public def _root_.Stacks.AlgebraicGeometry.fppfToBigEtale_inverseImageObjIso
+    (G : Sheaf (Stacks.AlgebraicGeometry.BigEtaleOver.topology (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) S.obj S.property)
       (Type (u + 1)))
     (hG : Presheaf.IsSheaf (B.topology.over S) G.obj) :
-    G.obj ≅ ((fppfToBigEtaleMorphism B S).inverseImage.obj G).obj :=
-  have := (isIso_fppfToBigEtale_unit_app_iff B S G).2 hG
-  (sheafToPresheaf (BigEtaleOver.topology (associatedBigEtaleSite B) S.obj S.property)
-    (Type (u + 1))).mapIso (asIso ((fppfToBigEtaleMorphism B S).adj.unit.app G))
+    G.obj ≅ ((Stacks.AlgebraicGeometry.fppfToBigEtaleMorphism B S).inverseImage.obj G).obj :=
+  have := (Stacks.AlgebraicGeometry.isIso_fppfToBigEtale_unit_app_iff B S G).2 hG
+  (sheafToPresheaf (Stacks.AlgebraicGeometry.BigEtaleOver.topology (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) S.obj S.property)
+    (Type (u + 1))).mapIso (asIso ((Stacks.AlgebraicGeometry.fppfToBigEtaleMorphism B S).adj.unit.app G))
 
 end AlgebraicGeometry
 

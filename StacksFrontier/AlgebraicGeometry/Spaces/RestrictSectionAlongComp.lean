@@ -40,17 +40,19 @@ spelling `AlgebraicGeometry.Space.modulePullbackCompIsoHomApp`, and the definiti
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.SiteModules (globalSectionsFunctor)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pulling a module back along two equal morphisms identifies global sections by the identity
 when the two morphisms are the same. -/
@@ -215,3 +217,4 @@ theorem restrictSectionAlong_modulePullbackCompIsoHomApp {X XW V : AlgebraicSpac
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -50,13 +50,15 @@ compatibilities the proof of the surjectivity half of Stacks 0ERV uses.
 * [Stacks Project, Tag 0EQT](https://stacks.math.columbia.edu/tag/0EQT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -404,3 +406,4 @@ end Open
 end AlgebraicGeometry.Space
 
 end
+end Stacks

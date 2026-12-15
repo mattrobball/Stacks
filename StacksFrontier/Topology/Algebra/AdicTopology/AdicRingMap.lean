@@ -32,9 +32,11 @@ notions agree.
 * [Stacks Project, Tag 0GBS](https://stacks.math.columbia.edu/tag/0GBS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace RingHom
+open scoped _root_.RingHom
 
 section
 
@@ -480,3 +482,4 @@ end
 end RingHom
 
 end
+end Stacks

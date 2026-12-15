@@ -149,11 +149,11 @@ variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C} {R : Sheaf J
 omit [J.HasSheafCompose (CategoryTheory.forget RingCat.{u})] in
 /-- **A unital homomorphism of sheaves of graded algebras with locally surjective homogeneous
 components induces a locally surjective morphism of the ungraded realizations.** -/
-theorem isLocallySurjective_ungradedSheafMap {A B : GradedAlgebra.{u, u} R}
-    (f : UnitalHom A B)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.isLocallySurjective_ungradedSheafMap {A B : Stacks.SheafOfModules.GradedAlgebra.{u, u} R}
+    (f : Stacks.SheafOfModules.GradedAlgebra.UnitalHom A B)
     (hf : ∀ i : ℤ, Presheaf.IsLocallySurjective J
       ((PresheafOfModules.toPresheaf R.obj).map (f.app i).val)) :
-    Sheaf.IsLocallySurjective (ungradedSheafMap f) :=
+    Sheaf.IsLocallySurjective (Stacks.SheafOfModules.GradedAlgebra.ungradedSheafMap f) :=
   Stacks.GradedAlgebra.isLocallySurjective_totalSheafMap J f.toPresheafGradedAlgebraHom hf
 
 variable [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -162,17 +162,17 @@ omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 /-- **The same between the commutative lifts.** `Stacks.CommRingSheaf.sheaf` keeps the carrier
 and the ring operations, so the sieve of local lifts of a section is literally the sieve of local
 lifts of that same section of the underlying sheaf of rings. -/
-theorem isLocallySurjective_ungradedCommSheafMap {A B : GradedAlgebra.{u, u} R}
-    (f : UnitalHom A B)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.isLocallySurjective_ungradedCommSheafMap {A B : Stacks.SheafOfModules.GradedAlgebra.{u, u} R}
+    (f : Stacks.SheafOfModules.GradedAlgebra.UnitalHom A B)
     (hcA : ∀ (i j : ℤ) (W : Cᵒᵖ) (a : (A.piece i).val.obj W) (b : (A.piece j).val.obj W),
       HEq ((A.mul i j).app W a b) ((A.mul j i).app W b a))
     (hcB : ∀ (i j : ℤ) (W : Cᵒᵖ) (a : (B.piece i).val.obj W) (b : (B.piece j).val.obj W),
       HEq ((B.mul i j).app W a b) ((B.mul j i).app W b a))
     (hf : ∀ i : ℤ, Presheaf.IsLocallySurjective J
       ((PresheafOfModules.toPresheaf R.obj).map (f.app i).val)) :
-    Sheaf.IsLocallySurjective (ungradedCommSheafMap f hcA hcB) :=
-  have := isLocallySurjective_ungradedSheafMap f hf
-  ⟨fun {U} s => Presheaf.imageSieve_mem J (ungradedSheafMap f).hom
+    Sheaf.IsLocallySurjective (Stacks.SheafOfModules.GradedAlgebra.ungradedCommSheafMap f hcA hcB) :=
+  have := Stacks.SheafOfModules.GradedAlgebra.isLocallySurjective_ungradedSheafMap f hf
+  ⟨fun {U} s => Presheaf.imageSieve_mem J (Stacks.SheafOfModules.GradedAlgebra.ungradedSheafMap f).hom
     (U := op U) (show ↥(B.ungradedSheaf.obj.obj (op U)) from s)⟩
 
 end SheafOfModules.GradedAlgebra

@@ -70,9 +70,10 @@ the extension of Tag 08LC, together with `PushoutDescentData.middleIso_hom_inv`.
 * [Stacks Project, Tag 08L4](https://stacks.math.columbia.edu/tag/08L4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 open Stacks.Thickenings
@@ -251,3 +252,4 @@ end PushoutDescentData
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

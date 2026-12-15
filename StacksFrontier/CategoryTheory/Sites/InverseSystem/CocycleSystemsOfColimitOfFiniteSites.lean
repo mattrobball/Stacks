@@ -149,24 +149,24 @@ namespace InverseSystemOfFiniteSites
 morphism of presheaves: the inverse of
 `InverseSystemOfFiniteSites.abelianSheafPushforwardCompIso` is the `CategoryTheory.eqToHom` of the
 functor equality `u_{a ≫ b} = u_b ⋙ u_a`. -/
-theorem pushforwardCompIso_inv_app_hom (D : InverseSystemOfFiniteSites.{v, u, w})
+theorem _root_.Stacks.InverseSystemOfFiniteSites.pushforwardCompIso_inv_app_hom (D : Stacks.InverseSystemOfFiniteSites.{v, u, w})
     {i j k : D.I} (a : i ⟶ j) (b : j ⟶ k) (X : Sheaf (D.J i) (Ab.{max u v w t})) :
-    ((abelianSheafPushforwardCompIso.{v, u, w, t} D a b).inv.app X).hom =
+    ((Stacks.InverseSystemOfFiniteSites.abelianSheafPushforwardCompIso.{v, u, w, t} D a b).inv.app X).hom =
       eqToHom (congrArg (fun H : D.C k ⥤ D.C i => H.op ⋙ X.obj) (D.comp a b)) := by
   refine NatTrans.ext (funext fun U => ?_)
   obtain ⟨U⟩ := U
-  rw [pushforwardCompIso_inv_app_app.{v, u, w, t} D a b X U, eqToHom_map, eqToHom_app]
+  rw [Stacks.InverseSystemOfFiniteSites.pushforwardCompIso_inv_app_app.{v, u, w, t} D a b X U, eqToHom_map, eqToHom_app]
 
 /-- **The identity comparison of direct images is the transport along `id_map`**, read as a
 morphism of presheaves: `InverseSystemOfFiniteSites.abelianSheafPushforwardIdIso` is the
 `CategoryTheory.eqToHom` of the functor equality `𝟭 = u_{𝟙 i}`. -/
-theorem pushforwardIdIso_hom_app_hom (D : InverseSystemOfFiniteSites.{v, u, w}) (i : D.I)
+theorem _root_.Stacks.InverseSystemOfFiniteSites.pushforwardIdIso_hom_app_hom (D : Stacks.InverseSystemOfFiniteSites.{v, u, w}) (i : D.I)
     (X : Sheaf (D.J i) (Ab.{max u v w t})) :
-    ((abelianSheafPushforwardIdIso.{v, u, w, t} D i).hom.app X).hom =
+    ((Stacks.InverseSystemOfFiniteSites.abelianSheafPushforwardIdIso.{v, u, w, t} D i).hom.app X).hom =
       eqToHom (congrArg (fun H : D.C i ⥤ D.C i => H.op ⋙ X.obj) (D.id_map i).symm) := by
   refine NatTrans.ext (funext fun U => ?_)
   obtain ⟨U⟩ := U
-  rw [pushforwardIdIso_hom_app_app.{v, u, w, t} D i X U, eqToHom_map, eqToHom_app]
+  rw [Stacks.InverseSystemOfFiniteSites.pushforwardIdIso_hom_app_app.{v, u, w, t} D i X U, eqToHom_map, eqToHom_app]
 
 /-! ### Transition data satisfying only the cocycle law -/
 
@@ -179,7 +179,7 @@ transitions carried in the direct-image form, so it is the abelian counterpart o
 imposes: the compatibility it asks for is the cocycle condition, and nothing is asked of the datum
 at an identity arrow. `InverseSystemOfFiniteSites.AbelianCocycleSystem.split` turns such data into
 a genuine `AbelianSheafSystem` by splitting the identity arrows' idempotents. -/
-structure AbelianCocycleSystem (D : InverseSystemOfFiniteSites.{v, u, w}) where
+structure _root_.Stacks.InverseSystemOfFiniteSites.AbelianCocycleSystem (D : Stacks.InverseSystemOfFiniteSites.{v, u, w}) where
   /-- The abelian sheaf at an index. -/
   obj : ∀ i, Sheaf (D.J i) (Ab.{max u v w t})
   /-- The direct-image transition morphism, on underlying presheaves. -/
@@ -192,7 +192,7 @@ structure AbelianCocycleSystem (D : InverseSystemOfFiniteSites.{v, u, w}) where
 
 namespace AbelianCocycleSystem
 
-variable {D : InverseSystemOfFiniteSites.{v, u, w}} (M : AbelianCocycleSystem.{v, u, w, t} D)
+variable {D : Stacks.InverseSystemOfFiniteSites.{v, u, w}} (M : Stacks.InverseSystemOfFiniteSites.AbelianCocycleSystem.{v, u, w, t} D)
 
 /-- **The transition at an identity arrow, as an endomorphism of the sheaf at the level.** The
 transition functor of an identity arrow *is* the identity functor, by the strictness field
@@ -203,26 +203,26 @@ For an `InverseSystemOfFiniteSites.AbelianSheafSystem` this endomorphism is the 
 the content of the `map_id` field, by
 `Stacks.WeakSites.ColimitSiteCohomology.transition_id_eqToHom`. For cocycle data it is only
 idempotent, `AbelianCocycleSystem.idem_idem`. -/
-def idem (i : D.I) : M.obj i ⟶ M.obj i :=
+def _root_.Stacks.InverseSystemOfFiniteSites.AbelianCocycleSystem.idem (i : D.I) : M.obj i ⟶ M.obj i :=
   ObjectProperty.homMk (M.map (𝟙 i) ≫
     eqToHom (congrArg (fun H : D.C i ⥤ D.C i => H.op ⋙ (M.obj i).obj) (D.id_map i)))
 
 /-- The underlying morphism of `AbelianCocycleSystem.idem`. -/
-theorem idem_hom (i : D.I) :
+theorem _root_.Stacks.InverseSystemOfFiniteSites.AbelianCocycleSystem.idem_hom (i : D.I) :
     (M.idem i).hom = M.map (𝟙 i) ≫
       eqToHom (congrArg (fun H : D.C i ⥤ D.C i => H.op ⋙ (M.obj i).obj) (D.id_map i)) :=
   rfl
 
 /-- The transition at an identity arrow, recovered from `AbelianCocycleSystem.idem`. -/
-theorem map_id_eq (i : D.I) :
+theorem _root_.Stacks.InverseSystemOfFiniteSites.AbelianCocycleSystem.map_id_eq (i : D.I) :
     M.map (𝟙 i) = (M.idem i).hom ≫
       eqToHom (congrArg (fun H : D.C i ⥤ D.C i => H.op ⋙ (M.obj i).obj) (D.id_map i).symm) := by
-  rw [idem_hom, Category.assoc]
+  rw [Stacks.InverseSystemOfFiniteSites.AbelianCocycleSystem.idem_hom, Category.assoc]
   simp
 
 /-- The cocycle law at an arrow presented as a composite. This is the `map_comp` field with the
 composite generalised, which is what lets it be used at `a ≫ 𝟙 j = a`. -/
-theorem map_comp' {i j k : D.I} (a : i ⟶ j) (b : j ⟶ k) {c : i ⟶ k} (hc : a ≫ b = c) :
+theorem _root_.Stacks.InverseSystemOfFiniteSites.AbelianCocycleSystem.map_comp' {i j k : D.I} (a : i ⟶ j) (b : j ⟶ k) {c : i ⟶ k} (hc : a ≫ b = c) :
     M.map c = (M.map b ≫ Functor.whiskerLeft (D.u b).op (M.map a)) ≫
       eqToHom (congrArg (fun H : D.C k ⥤ D.C i => H.op ⋙ (M.obj i).obj)
         ((D.comp a b).symm.trans (congrArg (fun e : i ⟶ k => D.u e) hc))) := by
@@ -231,7 +231,7 @@ theorem map_comp' {i j k : D.I} (a : i ⟶ j) (b : j ⟶ k) {c : i ⟶ k} (hc : 
 
 /-- A morphism out of the sheaf at a level that is its own restriction along the identity
 transition is fixed by the idempotent `AbelianCocycleSystem.idem`. -/
-private theorem idem_comp_eq_self {k : D.I} {T : (D.C k)ᵒᵖ ⥤ Ab.{max u v w t}}
+private theorem _root_.Stacks.InverseSystemOfFiniteSites.AbelianCocycleSystem.idem_comp_eq_self {k : D.I} {T : (D.C k)ᵒᵖ ⥤ Ab.{max u v w t}}
     (g : (M.obj k).obj ⟶ T) {e : (D.u (𝟙 k)).op ⋙ T = T}
     (h : g = M.map (𝟙 k) ≫ Functor.whiskerLeft (D.u (𝟙 k)).op g ≫ eqToHom e) :
     (M.idem k).hom ≫ g = g := by
@@ -244,14 +244,14 @@ private theorem idem_comp_eq_self {k : D.I} {T : (D.C k)ᵒᵖ ⥤ Ab.{max u v w
 
 /-- **The identity transition acts as the identity on every transition.** The cocycle law at
 `a ≫ 𝟙 j = a`, with the transports cancelled. -/
-theorem idem_comp_map {i j : D.I} (a : i ⟶ j) : (M.idem j).hom ≫ M.map a = M.map a :=
+theorem _root_.Stacks.InverseSystemOfFiniteSites.AbelianCocycleSystem.idem_comp_map {i j : D.I} (a : i ⟶ j) : (M.idem j).hom ≫ M.map a = M.map a :=
   M.idem_comp_eq_self _
     (by simpa only [Category.assoc] using M.map_comp' a (𝟙 j) (Category.comp_id a))
 
 /-- **The identity transition of cocycle data is idempotent.** It is the identity only when the
 data satisfies the identity law of an `InverseSystemOfFiniteSites.AbelianSheafSystem`; splitting
 this idempotent is what `AbelianCocycleSystem.split` does. -/
-theorem idem_idem (i : D.I) : M.idem i ≫ M.idem i = M.idem i := by
+theorem _root_.Stacks.InverseSystemOfFiniteSites.AbelianCocycleSystem.idem_idem (i : D.I) : M.idem i ≫ M.idem i = M.idem i := by
   refine Sheaf.hom_ext ?_
   calc (M.idem i ≫ M.idem i).hom
       = (M.idem i).hom ≫ M.map (𝟙 i) ≫
@@ -266,7 +266,7 @@ theorem idem_idem (i : D.I) : M.idem i ≫ M.idem i = M.idem i := by
 /-- **A splitting of the idempotent `AbelianCocycleSystem.idem` at one level**: a sheaf there
 together with an inclusion into and a projection from the sheaf of the data, composing to the
 identity one way and to the idempotent the other. -/
-structure Splitting (i : D.I) where
+structure _root_.Stacks.InverseSystemOfFiniteSites.AbelianCocycleSystem.Splitting (i : D.I) where
   /-- The split sheaf. -/
   obj : Sheaf (D.J i) (Ab.{max u v w t})
   /-- The inclusion of the split sheaf. -/
@@ -279,25 +279,25 @@ structure Splitting (i : D.I) where
   proj_incl : proj ≫ incl = M.idem i
 
 /-- The projection-inclusion composite of a splitting, on underlying presheaves. -/
-private theorem proj_incl_hom {i : D.I} (S : M.Splitting i) :
+private theorem _root_.Stacks.InverseSystemOfFiniteSites.AbelianCocycleSystem.proj_incl_hom {i : D.I} (S : M.Splitting i) :
     S.proj.hom ≫ S.incl.hom = (M.idem i).hom :=
   congrArg (fun f : M.obj i ⟶ M.obj i => f.hom) S.proj_incl
 
 /-- The inclusion-projection composite of a splitting, on underlying presheaves. -/
-private theorem incl_proj_hom {i : D.I} (S : M.Splitting i) :
+private theorem _root_.Stacks.InverseSystemOfFiniteSites.AbelianCocycleSystem.incl_proj_hom {i : D.I} (S : M.Splitting i) :
     S.incl.hom ≫ S.proj.hom = 𝟙 S.obj.obj :=
   congrArg (fun f : S.obj ⟶ S.obj => f.hom) S.incl_proj
 
 /-- **The idempotent of cocycle data splits at every level.** Abelian sheaves on the site of a
 level form an abelian, hence idempotent complete, category. -/
-theorem nonempty_splitting (i : D.I) : Nonempty (M.Splitting i) := by
-  have := hasSheafifyAb.{v, u, w, t} D i
+theorem _root_.Stacks.InverseSystemOfFiniteSites.AbelianCocycleSystem.nonempty_splitting (i : D.I) : Nonempty (M.Splitting i) := by
+  have := Stacks.InverseSystemOfFiniteSites.hasSheafifyAb.{v, u, w, t} D i
   obtain ⟨B, s, p, hsp, hps⟩ :=
     IsIdempotentComplete.idempotents_split (M.obj i) (M.idem i) (M.idem_idem i)
   exact ⟨B, s, p, hsp, hps⟩
 
 /-- A chosen splitting of the idempotent at each level. -/
-def splitting (i : D.I) : M.Splitting i := (M.nonempty_splitting i).some
+def _root_.Stacks.InverseSystemOfFiniteSites.AbelianCocycleSystem.splitting (i : D.I) : M.Splitting i := (M.nonempty_splitting i).some
 
 /-- **The transition data of the split system**: the transition of the given data, pushed through
 the inclusion of the splitting at the source and the projection of the splitting at the target.
@@ -305,7 +305,7 @@ the inclusion of the splitting at the source and the projection of the splitting
 That this satisfies the cocycle law uses `AbelianCocycleSystem.idem_comp_map`, the two
 projection-inclusion composites of the splittings appearing exactly where the idempotent does.
 That it satisfies the identity law as well is `AbelianCocycleSystem.splitCocycle_map_id`. -/
-def splitCocycle (S : ∀ i, M.Splitting i) : AbelianCocycleSystem.{v, u, w, t} D where
+def _root_.Stacks.InverseSystemOfFiniteSites.AbelianCocycleSystem.splitCocycle (S : ∀ i, M.Splitting i) : Stacks.InverseSystemOfFiniteSites.AbelianCocycleSystem.{v, u, w, t} D where
   obj i := (S i).obj
   map {i j} a := (S j).incl.hom ≫ M.map a ≫ Functor.whiskerLeft (D.u a).op (S i).proj.hom
   map_comp {i j k} a b := by
@@ -321,7 +321,7 @@ def splitCocycle (S : ∀ i, M.Splitting i) : AbelianCocycleSystem.{v, u, w, t} 
         M.idem_comp_map a]
 
 /-- The transition of `AbelianCocycleSystem.splitCocycle` at an arrow `a : i ⟶ j`. -/
-theorem splitCocycle_map (S : ∀ i, M.Splitting i) {i j : D.I} (a : i ⟶ j) :
+theorem _root_.Stacks.InverseSystemOfFiniteSites.AbelianCocycleSystem.splitCocycle_map (S : ∀ i, M.Splitting i) {i j : D.I} (a : i ⟶ j) :
     (M.splitCocycle S).map a =
       (S j).incl.hom ≫ M.map a ≫ Functor.whiskerLeft (D.u a).op (S i).proj.hom :=
   rfl
@@ -329,7 +329,7 @@ theorem splitCocycle_map (S : ∀ i, M.Splitting i) {i j : D.I} (a : i ⟶ j) :
 /-- **The split transition data satisfies the identity law**: its datum at an identity arrow is the
 canonical transport. The idempotent has become the identity, the splitting's two composites
 replacing it by `incl ≫ proj = 𝟙`. -/
-theorem splitCocycle_map_id (S : ∀ i, M.Splitting i) (i : D.I) :
+theorem _root_.Stacks.InverseSystemOfFiniteSites.AbelianCocycleSystem.splitCocycle_map_id (S : ∀ i, M.Splitting i) (i : D.I) :
     (M.splitCocycle S).map (𝟙 i) =
       eqToHom (congrArg (fun H : D.C i ⥤ D.C i => H.op ⋙ ((S i).obj).obj)
         (D.id_map i).symm) := by
@@ -353,51 +353,51 @@ fields of `InverseSystemOfFiniteSites.AbelianSheafSystem` become the two hypothe
 the comparison isomorphisms of direct images, evaluated by
 `InverseSystemOfFiniteSites.pushforwardIdIso_hom_app_hom` and
 `InverseSystemOfFiniteSites.pushforwardCompIso_inv_app_hom`. -/
-def toAbelianSheafSystem
+def _root_.Stacks.InverseSystemOfFiniteSites.AbelianCocycleSystem.toAbelianSheafSystem
     (hid : ∀ i, M.map (𝟙 i) =
       eqToHom (congrArg (fun H : D.C i ⥤ D.C i => H.op ⋙ (M.obj i).obj) (D.id_map i).symm)) :
-    AbelianSheafSystem.{v, u, w, t} D where
+    Stacks.InverseSystemOfFiniteSites.AbelianSheafSystem.{v, u, w, t} D where
   obj := M.obj
   map {i j} a :=
-    ((abelianSheafAdjunction.{v, u, w, t} D a).homEquiv (M.obj j) (M.obj i)).symm
+    ((Stacks.InverseSystemOfFiniteSites.abelianSheafAdjunction.{v, u, w, t} D a).homEquiv (M.obj j) (M.obj i)).symm
       (ObjectProperty.homMk (M.map a))
   map_id i := by
     have hunit := Adjunction.homEquiv_leftAdjointUniq_hom_app
-      (abelianSheafAdjunction.{v, u, w, t} D (𝟙 i))
-      (Adjunction.id.ofNatIsoRight (abelianSheafPushforwardIdIso.{v, u, w, t} D i)) (M.obj i)
+      (Stacks.InverseSystemOfFiniteSites.abelianSheafAdjunction.{v, u, w, t} D (𝟙 i))
+      (Adjunction.id.ofNatIsoRight (Stacks.InverseSystemOfFiniteSites.abelianSheafPushforwardIdIso.{v, u, w, t} D i)) (M.obj i)
     have h2 : (Adjunction.id.ofNatIsoRight
-          (abelianSheafPushforwardIdIso.{v, u, w, t} D i)).unit.app (M.obj i) =
-        (abelianSheafPushforwardIdIso.{v, u, w, t} D i).hom.app (M.obj i) := by
+          (Stacks.InverseSystemOfFiniteSites.abelianSheafPushforwardIdIso.{v, u, w, t} D i)).unit.app (M.obj i) =
+        (Stacks.InverseSystemOfFiniteSites.abelianSheafPushforwardIdIso.{v, u, w, t} D i).hom.app (M.obj i) := by
       simp [Adjunction.ofNatIsoRight]
-    have h1 : ((abelianSheafAdjunction.{v, u, w, t} D (𝟙 i)).homEquiv
+    have h1 : ((Stacks.InverseSystemOfFiniteSites.abelianSheafAdjunction.{v, u, w, t} D (𝟙 i)).homEquiv
           (M.obj i) (M.obj i)).symm (ObjectProperty.homMk (M.map (𝟙 i))) =
-        (abelianSheafPullbackIdIso.{v, u, w, t} D i).hom.app (M.obj i) := by
-      refine ((abelianSheafAdjunction.{v, u, w, t} D (𝟙 i)).homEquiv _ _).injective ?_
+        (Stacks.InverseSystemOfFiniteSites.abelianSheafPullbackIdIso.{v, u, w, t} D i).hom.app (M.obj i) := by
+      refine ((Stacks.InverseSystemOfFiniteSites.abelianSheafAdjunction.{v, u, w, t} D (𝟙 i)).homEquiv _ _).injective ?_
       rw [Equiv.apply_symm_apply]
       refine Eq.trans ?_ (hunit.trans h2).symm
       refine Sheaf.hom_ext ?_
-      rw [pushforwardIdIso_hom_app_hom.{v, u, w, t} D i (M.obj i)]
+      rw [Stacks.InverseSystemOfFiniteSites.pushforwardIdIso_hom_app_hom.{v, u, w, t} D i (M.obj i)]
       exact hid i
     rw [h1, Iso.inv_hom_id_app]
     rfl
   map_comp {i j k} a b := by
-    have key := leftAdjointUniq_ofNatIsoRight_homEquiv_inv
-      (abelianSheafAdjunction.{v, u, w, t} D b) (abelianSheafAdjunction.{v, u, w, t} D a)
-      (abelianSheafAdjunction.{v, u, w, t} D (a ≫ b))
-      (abelianSheafPushforwardCompIso.{v, u, w, t} D a b)
-      ((abelianSheafPullback.{v, u, w, t} D a).map
-          (((abelianSheafAdjunction.{v, u, w, t} D b).homEquiv (M.obj k) (M.obj j)).symm
+    have key := Stacks.CategoryTheory.leftAdjointUniq_ofNatIsoRight_homEquiv_inv
+      (Stacks.InverseSystemOfFiniteSites.abelianSheafAdjunction.{v, u, w, t} D b) (Stacks.InverseSystemOfFiniteSites.abelianSheafAdjunction.{v, u, w, t} D a)
+      (Stacks.InverseSystemOfFiniteSites.abelianSheafAdjunction.{v, u, w, t} D (a ≫ b))
+      (Stacks.InverseSystemOfFiniteSites.abelianSheafPushforwardCompIso.{v, u, w, t} D a b)
+      ((Stacks.InverseSystemOfFiniteSites.abelianSheafPullback.{v, u, w, t} D a).map
+          (((Stacks.InverseSystemOfFiniteSites.abelianSheafAdjunction.{v, u, w, t} D b).homEquiv (M.obj k) (M.obj j)).symm
             (ObjectProperty.homMk (M.map b))) ≫
-        ((abelianSheafAdjunction.{v, u, w, t} D a).homEquiv (M.obj j) (M.obj i)).symm
+        ((Stacks.InverseSystemOfFiniteSites.abelianSheafAdjunction.{v, u, w, t} D a).homEquiv (M.obj j) (M.obj i)).symm
           (ObjectProperty.homMk (M.map a)))
-    have hpc : (((abelianSheafAdjunction.{v, u, w, t} D b).comp
-          (abelianSheafAdjunction.{v, u, w, t} D a)).ofNatIsoRight
-            (abelianSheafPushforwardCompIso.{v, u, w, t} D a b)).leftAdjointUniq
-          (abelianSheafAdjunction.{v, u, w, t} D (a ≫ b)) =
-        abelianSheafPullbackCompIso.{v, u, w, t} D a b := rfl
+    have hpc : (((Stacks.InverseSystemOfFiniteSites.abelianSheafAdjunction.{v, u, w, t} D b).comp
+          (Stacks.InverseSystemOfFiniteSites.abelianSheafAdjunction.{v, u, w, t} D a)).ofNatIsoRight
+            (Stacks.InverseSystemOfFiniteSites.abelianSheafPushforwardCompIso.{v, u, w, t} D a b)).leftAdjointUniq
+          (Stacks.InverseSystemOfFiniteSites.abelianSheafAdjunction.{v, u, w, t} D (a ≫ b)) =
+        Stacks.InverseSystemOfFiniteSites.abelianSheafPullbackCompIso.{v, u, w, t} D a b := rfl
     rw [hpc] at key
     rw [Equiv.eq_symm_apply,
-      ← cancel_mono ((abelianSheafPushforwardCompIso.{v, u, w, t} D a b).inv.app (M.obj i)), key,
+      ← cancel_mono ((Stacks.InverseSystemOfFiniteSites.abelianSheafPushforwardCompIso.{v, u, w, t} D a b).inv.app (M.obj i)), key,
       Adjunction.comp_homEquiv]
     dsimp only [Equiv.trans_apply]
     rw [Adjunction.homEquiv_naturality_left, Equiv.apply_symm_apply,
@@ -409,19 +409,19 @@ def toAbelianSheafSystem
     refine Sheaf.hom_ext ?_
     change M.map b ≫ Functor.whiskerLeft (D.u b).op (M.map a) =
       M.map (a ≫ b) ≫
-        ((abelianSheafPushforwardCompIso.{v, u, w, t} D a b).inv.app (M.obj i)).hom
-    rw [pushforwardCompIso_inv_app_hom.{v, u, w, t} D a b (M.obj i)]
+        ((Stacks.InverseSystemOfFiniteSites.abelianSheafPushforwardCompIso.{v, u, w, t} D a b).inv.app (M.obj i)).hom
+    rw [Stacks.InverseSystemOfFiniteSites.pushforwardCompIso_inv_app_hom.{v, u, w, t} D a b (M.obj i)]
     exact hfin
 
 /-- The direct-image transition of `AbelianCocycleSystem.toAbelianSheafSystem` is the datum it was
 built from. -/
-theorem transition_toAbelianSheafSystem
+theorem _root_.Stacks.InverseSystemOfFiniteSites.AbelianCocycleSystem.transition_toAbelianSheafSystem
     (hid : ∀ i, M.map (𝟙 i) =
       eqToHom (congrArg (fun H : D.C i ⥤ D.C i => H.op ⋙ (M.obj i).obj) (D.id_map i).symm))
     {i j : D.I} (a : i ⟶ j) :
     Stacks.WeakSites.ColimitSiteCohomology.transition.{v, u, w, t} D
       (M.toAbelianSheafSystem hid) a = M.map a := by
-  dsimp only [Stacks.WeakSites.ColimitSiteCohomology.transition, toAbelianSheafSystem]
+  dsimp only [Stacks.WeakSites.ColimitSiteCohomology.transition, Stacks.InverseSystemOfFiniteSites.AbelianCocycleSystem.toAbelianSheafSystem]
   rw [Equiv.apply_symm_apply]
   rfl
 
@@ -432,24 +432,24 @@ identity arrows' idempotents.** The sheaf at a level is the image of the idempot
 This is the construction the colimit statements of [Stacks, Tag 09YQ] on the levels of
 [Stacks, Tag 0EYL] need in order to accept coefficients coming from [Stacks, Tag 0EZL], whose
 source imposes only the cocycle law. -/
-def split (S : ∀ i, M.Splitting i) :
-    AbelianSheafSystem.{v, u, w, t} D :=
+def _root_.Stacks.InverseSystemOfFiniteSites.AbelianCocycleSystem.split (S : ∀ i, M.Splitting i) :
+    Stacks.InverseSystemOfFiniteSites.AbelianSheafSystem.{v, u, w, t} D :=
   (M.splitCocycle S).toAbelianSheafSystem (M.splitCocycle_map_id S)
 
 /-- The sheaf of the split system at a level is the image of the splitting there. -/
-theorem split_obj (S : ∀ i, M.Splitting i) (i : D.I) : (M.split S).obj i = (S i).obj := rfl
+theorem _root_.Stacks.InverseSystemOfFiniteSites.AbelianCocycleSystem.split_obj (S : ∀ i, M.Splitting i) (i : D.I) : (M.split S).obj i = (S i).obj := rfl
 
 /-- The direct-image transition of the split system. -/
-theorem transition_split (S : ∀ i, M.Splitting i) {i j : D.I} (a : i ⟶ j) :
+theorem _root_.Stacks.InverseSystemOfFiniteSites.AbelianCocycleSystem.transition_split (S : ∀ i, M.Splitting i) {i j : D.I} (a : i ⟶ j) :
     Stacks.WeakSites.ColimitSiteCohomology.transition.{v, u, w, t} D (M.split S) a =
       (S j).incl.hom ≫ M.map a ≫ Functor.whiskerLeft (D.u a).op (S i).proj.hom :=
-  transition_toAbelianSheafSystem (M.splitCocycle S) (M.splitCocycle_map_id S) a
+  Stacks.InverseSystemOfFiniteSites.AbelianCocycleSystem.transition_toAbelianSheafSystem (M.splitCocycle S) (M.splitCocycle_map_id S) a
 
 end AbelianCocycleSystem
 
 namespace AbelianSheafSystem
 
-variable {D : InverseSystemOfFiniteSites.{v, u, w}}
+variable {D : Stacks.InverseSystemOfFiniteSites.{v, u, w}}
 
 /-- **A system of abelian sheaves is direct-image transition data satisfying the cocycle law**:
 its transition in the direct-image form, with the cocycle law supplied by
@@ -459,8 +459,8 @@ This is the check that `InverseSystemOfFiniteSites.AbelianCocycleSystem` is the 
 this structure: the cocycle law stated there is exactly the law the transition of a system
 satisfies, and by `AbelianSheafSystem.idem_toAbelianCocycleSystem` what the identity law adds is
 exactly that the idempotent to be split is already the identity. -/
-def toAbelianCocycleSystem (F : AbelianSheafSystem.{v, u, w, t} D) :
-    AbelianCocycleSystem.{v, u, w, t} D where
+def _root_.Stacks.InverseSystemOfFiniteSites.AbelianSheafSystem.toAbelianCocycleSystem (F : Stacks.InverseSystemOfFiniteSites.AbelianSheafSystem.{v, u, w, t} D) :
+    Stacks.InverseSystemOfFiniteSites.AbelianCocycleSystem.{v, u, w, t} D where
   obj := F.obj
   map a := Stacks.WeakSites.ColimitSiteCohomology.transition.{v, u, w, t} D F a
   map_comp a b := by
@@ -470,7 +470,7 @@ def toAbelianCocycleSystem (F : AbelianSheafSystem.{v, u, w, t} D) :
 `InverseSystemOfFiniteSites.AbelianCocycleSystem.split` performs is vacuous exactly on the data
 that already satisfies the identity law, which is what makes that construction a generalisation
 and not a modification. -/
-theorem idem_toAbelianCocycleSystem (F : AbelianSheafSystem.{v, u, w, t} D) (i : D.I) :
+theorem _root_.Stacks.InverseSystemOfFiniteSites.AbelianSheafSystem.idem_toAbelianCocycleSystem (F : Stacks.InverseSystemOfFiniteSites.AbelianSheafSystem.{v, u, w, t} D) (i : D.I) :
     F.toAbelianCocycleSystem.idem i = 𝟙 (F.obj i) := by
   refine Sheaf.hom_ext ?_
   change Stacks.WeakSites.ColimitSiteCohomology.transition.{v, u, w, t} D F (𝟙 i) ≫
@@ -485,9 +485,9 @@ end InverseSystemOfFiniteSites
 
 namespace Stacks.WeakSites.ColimitSiteCohomology
 
-open InverseSystemOfFiniteSites
+open _root_.InverseSystemOfFiniteSites
 
-variable {D : InverseSystemOfFiniteSites.{v, u, w}} (M : AbelianCocycleSystem.{v, u, w, t} D)
+variable {D : InverseSystemOfFiniteSites.{v, u, w}} (M : Stacks.InverseSystemOfFiniteSites.AbelianCocycleSystem.{v, u, w, t} D)
 
 /-- **The identity transition acts as the identity on a compatible family.** Compatibility of the
 family at an identity arrow already forces this, as it forces a family for
@@ -560,13 +560,13 @@ namespace InverseSystemOfFiniteSites.AbelianCocycleSystem
 
 open Stacks.WeakSites.ColimitSiteCohomology
 
-variable {D : InverseSystemOfFiniteSites.{v, u, w}} (M : AbelianCocycleSystem.{v, u, w, t} D)
+variable {D : Stacks.InverseSystemOfFiniteSites.{v, u, w}} (M : Stacks.InverseSystemOfFiniteSites.AbelianCocycleSystem.{v, u, w, t} D)
 
 /-- **A family of maps out of direct-image transition data is compatible with the transitions.**
 The condition `Stacks.WeakSites.ColimitSiteCohomology.IsCompatible` imposes on a family out of an
 `InverseSystemOfFiniteSites.AbelianSheafSystem`, read off data that satisfies only the cocycle
 law. -/
-def IsCompatible {C : Type w} [SmallCategory C] (uC : ∀ i, D.C i ⥤ C)
+def _root_.Stacks.InverseSystemOfFiniteSites.AbelianCocycleSystem.IsCompatible {C : Type w} [SmallCategory C] (uC : ∀ i, D.C i ⥤ C)
     (hu : ∀ {i j : D.I} (a : i ⟶ j), D.u a ⋙ uC i = uC j) (H : Cᵒᵖ ⥤ Ab.{max u v w t})
     (g : ∀ j, (M.obj j).obj ⟶ (uC j).op ⋙ H) : Prop :=
   ∀ {j k : D.I} (a : k ⟶ j), g j = M.map a ≫ Functor.whiskerLeft (D.u a).op (g k) ≫
@@ -577,7 +577,7 @@ only the cocycle law.** The predicate
 `Stacks.WeakSites.ColimitSiteCohomology.IsColimitPresentation` read off such data: the family is
 compatible, and every compatible family of maps to an abelian sheaf on the colimit site factors
 uniquely through it. -/
-def IsColimitPresentation {C : Type w} [SmallCategory C] (uC : ∀ i, D.C i ⥤ C)
+def _root_.Stacks.InverseSystemOfFiniteSites.AbelianCocycleSystem.IsColimitPresentation {C : Type w} [SmallCategory C] (uC : ∀ i, D.C i ⥤ C)
     (hu : ∀ {i j : D.I} (a : i ⟶ j), D.u a ⋙ uC i = uC j) (K : Precoverage C)
     (𝒢 : Sheaf K.toGrothendieck (Ab.{max u v w t}))
     (ι : ∀ j, (M.obj j).obj ⟶ (uC j).op ⋙ 𝒢.obj) : Prop :=
@@ -604,7 +604,7 @@ the identity on every transition — and the factorisation it has there factors 
 inclusion and the projection composing to the identity. Uniqueness transfers because the
 idempotent acts as the identity on `ι` as well, by
 `Stacks.WeakSites.ColimitSiteCohomology.idem_comp_of_isCompatible`. -/
-theorem isColimitPresentation_split (S : ∀ i, M.Splitting i) {C : Type w} [SmallCategory C]
+theorem _root_.Stacks.InverseSystemOfFiniteSites.AbelianCocycleSystem.isColimitPresentation_split (S : ∀ i, M.Splitting i) {C : Type w} [SmallCategory C]
     (uC : ∀ i, D.C i ⥤ C) (hu : ∀ {i j : D.I} (a : i ⟶ j), D.u a ⋙ uC i = uC j)
     (K : Precoverage C) (𝒢 : Sheaf K.toGrothendieck (Ab.{max u v w t}))
     (ι : ∀ j, (M.obj j).obj ⟶ (uC j).op ⋙ 𝒢.obj)

@@ -20,6 +20,7 @@ the homogeneous components of an integral Laurent polynomial are integral
 
 @[expose] public section
 
+namespace Stacks
 universe u_1 u_2
 variable {R : Type u_1} {S : Type u_2} [CommRing R] [CommRing S] [Algebra R S]
 variable (ℛ : ℕ → AddSubgroup R) (𝒮 : ℕ → AddSubgroup S)
@@ -644,3 +645,4 @@ theorem integralClosure_carrier_eq
     rfl
   rw [hsum]
   exact Subalgebra.sum_mem _ fun d _ => hs d
+end Stacks

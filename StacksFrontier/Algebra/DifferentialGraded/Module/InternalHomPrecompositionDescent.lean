@@ -66,9 +66,10 @@ exactly the naturality of the counit.
   [Tag 09JQ](https://stacks.math.columbia.edu/tag/09JQ).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -162,3 +163,4 @@ theorem homHomotopyDescent_inv_precompHomotopyNatTrans (f : M ⟶ N)
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

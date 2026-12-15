@@ -43,39 +43,41 @@ functor `Stacks.ConstantRingModules.sheafificationFunctor`, so that it is sheafi
 nose. The slice compatibility is `Stacks.ConstantRingModules.sheafificationFunctorOverIso`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.ProEtale.constantCoefficientRingMap_isLocallyInjective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u r w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
   SheafOfModules.hasSheafify_commRingCat
   Stacks.hasSheafCompose_forget₂_commRingCat
   SheafOfModules.wEqualsLocallyBijective_commRingCat
-  GrothendieckTopology.hasSheafify_addCommGrpCat
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
   SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
 
-variable (X : Scheme.{u}) (Λ : Type r) [CommRing Λ]
+variable (X : AlgebraicGeometry.Scheme.{u}) (Λ : Type r) [CommRing Λ]
 
 /-- **Coefficient modules on `X_proét` are sheaves of `Λ`-modules**: the category of sheaves of
 `Λ`-modules on the small pro-étale site is equivalent to the category of sheaves of modules over
 the constant coefficient ring sheaf. -/
 def constantCoefficientModuleEquiv :
-    Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ) ≌
+    Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) r w} Λ) ≌
       RingedSite.Modules.{u + 1, u, max (u + 1) r w}
         (constantCoefficientRingedSite.{u, r, w} X Λ) :=
   letI e := ModuleCat.restrictScalarsEquivalenceOfRingEquiv.{max (u + 1) r w}
     (ULift.ringEquiv.{r, max (u + 1) w} (R := Λ))
-  letI : (Scheme.ProEt.topology X).HasSheafCompose e.functor :=
+  letI : (AlgebraicGeometry.Scheme.ProEt.topology X).HasSheafCompose e.functor :=
     hasSheafCompose_of_preservesLimitsOfSize _
-  letI : (Scheme.ProEt.topology X).HasSheafCompose e.inverse :=
+  letI : (AlgebraicGeometry.Scheme.ProEt.topology X).HasSheafCompose e.inverse :=
     hasSheafCompose_of_preservesLimitsOfSize _
-  (Sheaf.coefficientEquivalence (Scheme.ProEt.topology X) e).trans
+  (CategoryTheory.Sheaf.coefficientEquivalence (AlgebraicGeometry.Scheme.ProEt.topology X) e).trans
     ((Stacks.ConstantRingModules.moduleSheafEquivalence.{max (u + 1) r w} _ _
       (constantCoefficientRingMap.{u, r, w} X Λ)).symm.changeFunctor
       (Stacks.ConstantRingModules.moduleSheafEquivalenceInverseIso.{max (u + 1) r w} _ _
@@ -102,17 +104,17 @@ def constantCoefficientModuleEquivFunctorIso :
 site**: the category of sheaves of `Λ`-modules on `X_proét/V` is equivalent to the category of
 sheaves of modules over the restriction to `V` of the constant coefficient ring sheaf. -/
 def overCoefficientModuleEquiv (V : X.ProEt) :
-    Sheaf ((Scheme.ProEt.topology X).over V) (ModuleCat.{max (u + 1) r w} Λ) ≌
+    Sheaf ((AlgebraicGeometry.Scheme.ProEt.topology X).over V) (ModuleCat.{max (u + 1) r w} Λ) ≌
       SheafOfModules.{max (u + 1) r w}
         (((Stacks.SheafOfModules.Tensor.ringSheaf
           (constantCoefficientRingedSite.{u, r, w} X Λ).O)).over V) :=
   letI e := ModuleCat.restrictScalarsEquivalenceOfRingEquiv.{max (u + 1) r w}
     (ULift.ringEquiv.{r, max (u + 1) w} (R := Λ))
-  letI : ((Scheme.ProEt.topology X).over V).HasSheafCompose e.functor :=
+  letI : ((AlgebraicGeometry.Scheme.ProEt.topology X).over V).HasSheafCompose e.functor :=
     hasSheafCompose_of_preservesLimitsOfSize _
-  letI : ((Scheme.ProEt.topology X).over V).HasSheafCompose e.inverse :=
+  letI : ((AlgebraicGeometry.Scheme.ProEt.topology X).over V).HasSheafCompose e.inverse :=
     hasSheafCompose_of_preservesLimitsOfSize _
-  (Sheaf.coefficientEquivalence _ e).trans
+  (CategoryTheory.Sheaf.coefficientEquivalence _ e).trans
     ((Stacks.ConstantRingModules.moduleSheafEquivalence.{max (u + 1) r w} _ _
       (Stacks.ConstantRingModules.overRingMap _ _
         (constantCoefficientRingMap.{u, r, w} X Λ) V)).symm.changeFunctor
@@ -128,7 +130,7 @@ def constantCoefficientModuleEquivOverIso (V : X.ProEt) :
         SheafOfModules.overFunctor.{max (u + 1) r w}
           ((Stacks.SheafOfModules.Tensor.ringSheaf
             (constantCoefficientRingedSite.{u, r, w} X Λ).O)) V ≅
-      (Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) r w} Λ) V ⋙
+      (AlgebraicGeometry.Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) r w} Λ) V ⋙
         (overCoefficientModuleEquiv.{u, r, w} X Λ V).functor :=
   Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _
@@ -139,3 +141,4 @@ def constantCoefficientModuleEquivOverIso (V : X.ProEt) :
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

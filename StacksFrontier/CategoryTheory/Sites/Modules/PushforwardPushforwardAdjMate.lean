@@ -24,11 +24,13 @@ soon as the mate on the sites is (`SheafOfModules.isIso_mateEquiv_symm_pushforwa
 
 @[expose] public section
 
+namespace Stacks
 universe v u₁ u₂ u₃ u₄ v₁ v₂ v₃ v₄ u
 
 open CategoryTheory Functor Opposite
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {CY : Type u₁} [Category.{v₁} CY] {CW : Type u₂} [Category.{v₂} CW]
   {CY' : Type u₃} [Category.{v₃} CY'] {CW' : Type u₄} [Category.{v₄} CW']
@@ -61,13 +63,13 @@ sections, restriction along a 2-cell `τ : q ⋙ b ⟶ a ⋙ q'` of functors of 
 `a_* ⋙ p_* ⟶ p'_* ⋙ b_*` is, on sections, restriction along the mate
 `b ⋙ p' ⟶ p ⋙ a` of `τ`. -/
 theorem mateEquiv_symm_pushforwardPushforwardAdj_app_val_app
-    (β : TwoSquare (pushforward.{v} ψ') (pushforward.{v} δ) (pushforward.{v} γ) (pushforward.{v} ψ))
+    (β : TwoSquare (_root_.SheafOfModules.pushforward.{v} ψ') (_root_.SheafOfModules.pushforward.{v} δ) (_root_.SheafOfModules.pushforward.{v} γ) (_root_.SheafOfModules.pushforward.{v} ψ))
     (τ : TwoSquare q a b q')
     (hβ : ∀ (N : SheafOfModules.{v} RY') (V : CWᵒᵖ) (x),
       (β.app N).val.app V x = N.val.map (τ.app V.unop).op x)
     (M : SheafOfModules.{v} RW') (U : CYᵒᵖ) (x) :
-    (((mateEquiv (pushforwardPushforwardAdj adj' φ' ψ' H₁' H₂')
-        (pushforwardPushforwardAdj adj φ ψ H₁ H₂)).symm β).app M).val.app U x =
+    (((mateEquiv (_root_.SheafOfModules.pushforwardPushforwardAdj adj' φ' ψ' H₁' H₂')
+        (_root_.SheafOfModules.pushforwardPushforwardAdj adj φ ψ H₁ H₂)).symm β).app M).val.app U x =
       M.val.map (((mateEquiv adj adj').symm τ).app U.unop).op x := by
   have hs : ((mateEquiv adj adj').symm τ).app U.unop =
       p'.map (b.map (adj.unit.app U.unop)) ≫ p'.map (τ.app (p.obj U.unop)) ≫
@@ -76,13 +78,13 @@ theorem mateEquiv_symm_pushforwardPushforwardAdj_app_val_app
   let P := M.val.presheaf
   change _ = P.map _ x
   rw [hs]
-  change ((pushforwardPushforwardAdj adj φ ψ H₁ H₂).counit.app
-      ((pushforward δ).obj ((pushforward φ').obj M))).val.app U
-      ((β.app ((pushforward φ').obj M)).val.app (op (p.obj U.unop))
-        (((pushforwardPushforwardAdj adj' φ' ψ' H₁' H₂').unit.app M).val.app
+  change ((_root_.SheafOfModules.pushforwardPushforwardAdj adj φ ψ H₁ H₂).counit.app
+      ((_root_.SheafOfModules.pushforward δ).obj ((_root_.SheafOfModules.pushforward φ').obj M))).val.app U
+      ((β.app ((_root_.SheafOfModules.pushforward φ').obj M)).val.app (op (p.obj U.unop))
+        (((_root_.SheafOfModules.pushforwardPushforwardAdj adj' φ' ψ' H₁' H₂').unit.app M).val.app
           (op (a.obj (p.obj U.unop))) x)) = _
-  refine (congrArg (fun y => ((pushforwardPushforwardAdj adj φ ψ H₁ H₂).counit.app
-      ((pushforward δ).obj ((pushforward φ').obj M))).val.app U y) (hβ _ _ _)).trans ?_
+  refine (congrArg (fun y => ((_root_.SheafOfModules.pushforwardPushforwardAdj adj φ ψ H₁ H₂).counit.app
+      ((_root_.SheafOfModules.pushforward δ).obj ((_root_.SheafOfModules.pushforward φ').obj M))).val.app U y) (hβ _ _ _)).trans ?_
   change P.map _ (P.map _ (P.map _ x)) = _
   rw [← ConcreteCategory.comp_apply, ← P.map_comp]
   change (P.map (adj'.counit.app (a.obj (p.obj U.unop))).op ≫ P.map _) x = _
@@ -95,28 +97,29 @@ theorem mateEquiv_symm_pushforwardPushforwardAdj_app_val_app
 In the situation of `SheafOfModules.mateEquiv_symm_pushforwardPushforwardAdj_app_val_app`, the
 mate of `β` is invertible as soon as the mate of `τ` is. -/
 theorem isIso_mateEquiv_symm_pushforwardPushforwardAdj
-    (β : TwoSquare (pushforward.{v} ψ') (pushforward.{v} δ) (pushforward.{v} γ) (pushforward.{v} ψ))
+    (β : TwoSquare (_root_.SheafOfModules.pushforward.{v} ψ') (_root_.SheafOfModules.pushforward.{v} δ) (_root_.SheafOfModules.pushforward.{v} γ) (_root_.SheafOfModules.pushforward.{v} ψ))
     (τ : TwoSquare q a b q')
     (hβ : ∀ (N : SheafOfModules.{v} RY') (V : CWᵒᵖ) (x),
       (β.app N).val.app V x = N.val.map (τ.app V.unop).op x)
     [hσ : IsIso ((mateEquiv adj adj').symm τ)] :
-    IsIso ((mateEquiv (pushforwardPushforwardAdj adj' φ' ψ' H₁' H₂')
-        (pushforwardPushforwardAdj adj φ ψ H₁ H₂)).symm β) := by
+    IsIso ((mateEquiv (_root_.SheafOfModules.pushforwardPushforwardAdj adj' φ' ψ' H₁' H₂')
+        (_root_.SheafOfModules.pushforwardPushforwardAdj adj φ ψ H₁ H₂)).symm β) := by
   rw [NatTrans.isIso_iff_isIso_app]
   intro M
-  let f := ((mateEquiv (pushforwardPushforwardAdj adj' φ' ψ' H₁' H₂')
-        (pushforwardPushforwardAdj adj φ ψ H₁ H₂)).symm β).app M
-  have hf : IsIso ((sheafToPresheaf JY AddCommGrpCat.{v}).map ((toSheaf.{v} RY).map f)) := by
+  let f := ((mateEquiv (_root_.SheafOfModules.pushforwardPushforwardAdj adj' φ' ψ' H₁' H₂')
+        (_root_.SheafOfModules.pushforwardPushforwardAdj adj φ ψ H₁ H₂)).symm β).app M
+  have hf : IsIso ((sheafToPresheaf JY AddCommGrpCat.{v}).map ((_root_.SheafOfModules.toSheaf.{v} RY).map f)) := by
     rw [NatTrans.isIso_iff_isIso_app]
     intro U
-    have e : ((sheafToPresheaf JY AddCommGrpCat.{v}).map ((toSheaf.{v} RY).map f)).app U =
+    have e : ((sheafToPresheaf JY AddCommGrpCat.{v}).map ((_root_.SheafOfModules.toSheaf.{v} RY).map f)).app U =
         M.val.presheaf.map (((mateEquiv adj adj').symm τ).app U.unop).op := by
       ext x
       exact mateEquiv_symm_pushforwardPushforwardAdj_app_val_app adj adj' φ ψ H₁ H₂ φ' ψ' H₁' H₂'
         γ δ β τ hβ M U x
     rw [e]
     exact Functor.map_isIso _ _
-  have : IsIso ((toSheaf.{v} RY).map f) := isIso_of_reflects_iso _ (sheafToPresheaf JY _)
-  exact isIso_of_reflects_iso f (toSheaf.{v} RY)
+  have : IsIso ((_root_.SheafOfModules.toSheaf.{v} RY).map f) := isIso_of_reflects_iso _ (sheafToPresheaf JY _)
+  exact isIso_of_reflects_iso f (_root_.SheafOfModules.toSheaf.{v} RY)
 
 end SheafOfModules
+end Stacks

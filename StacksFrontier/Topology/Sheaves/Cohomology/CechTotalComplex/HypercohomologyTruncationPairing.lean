@@ -46,7 +46,7 @@ open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.CechSheaf (SectionRing sectionsPresheafFunctor)
 open Stacks.Cech.LinearCupProduct (ComplexPairing tensorPresheafModules)
-open StacksDraft.StupidTruncation
+open _root_.Stacks.StacksDraft.StupidTruncation
 
 universe u
 

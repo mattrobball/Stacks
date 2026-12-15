@@ -39,13 +39,15 @@ to the extension of the restriction to an open.
 * [Stacks Project, Tag 0EI3](https://stacks.math.columbia.edu/tag/0EI3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The two steps of the source's construction, composed.** The depth-one quotient of `F` along
 `T` followed by a depth-two extension of that quotient along `T'` is an improvement of `F` along
@@ -54,9 +56,9 @@ namespace AlgebraicGeometry
 This is the whole of the source's existence proof of [Stacks, Tag 0EI4]: the first step is
 [Stacks, Tag 0DX3] and the second is [Stacks, Tag 0EI3].  Nothing beyond `T' ⊆ T` and the
 stability of `T` under specialization is used. -/
-public theorem isNestedImprovement_depthOneQuotient_comp (X : Scheme.{u}) [IsNoetherian X]
+public theorem isNestedImprovement_depthOneQuotient_comp (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (T T' : Set X) (hTT' : T' ⊆ T) (hT : StableUnderSpecialization T)
-    (F : X.Modules) [F.IsCoherent] {G : X.Modules}
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] {G : X.Modules}
     (ψ : depthOneQuotient X T hT F ⟶ G) (hψ : IsDepthTwoExtension T' ψ) :
     IsNestedImprovement T T' (toDepthOneQuotient X T hT F ≫ ψ) := by
   have hq := depthOneQuotient_spec X T hT F
@@ -64,7 +66,7 @@ public theorem isNestedImprovement_depthOneQuotient_comp (X : Scheme.{u}) [IsNoe
   refine ⟨hψ.1, ?_, ?_, fun x hx' => hψ.2.2 x hx'⟩
   · -- away from `T` both steps are isomorphisms on stalks
     intro x hx
-    let S := Scheme.Modules.toPresheaf X ⋙ TopCat.Presheaf.stalkFunctor Ab.{u} x
+    let S := AlgebraicGeometry.Scheme.Modules.toPresheaf X ⋙ TopCat.Presheaf.stalkFunctor Ab.{u} x
     have : IsIso (S.map (toDepthOneQuotient X T hT F)) := hq.2.2.1 x hx
     have : IsIso (S.map ψ) :=
       isIso_stalkAb_of_isIso_stalkMap ψ x (hψ.2.1 x fun hx' => hx (hTT' hx'))
@@ -75,7 +77,7 @@ public theorem isNestedImprovement_depthOneQuotient_comp (X : Scheme.{u}) [IsNoe
     intro x hx hx'
     have hiso : IsIso (SheafOfModules.stalkMap X.ringCatSheaf x ψ) := hψ.2.1 x hx'
     refine ⟨?_, ?_⟩
-    · let S := Scheme.Modules.toPresheaf X ⋙ TopCat.Presheaf.stalkFunctor Ab.{u} x
+    · let S := AlgebraicGeometry.Scheme.Modules.toPresheaf X ⋙ TopCat.Presheaf.stalkFunctor Ab.{u} x
       have : Epi (S.map (toDepthOneQuotient X T hT F)) :=
         epi_stalkAb_of_epi (toDepthOneQuotient X T hT F) x
       have : IsIso (S.map ψ) := isIso_stalkAb_of_isIso_stalkMap ψ x hiso
@@ -88,3 +90,4 @@ public theorem isNestedImprovement_depthOneQuotient_comp (X : Scheme.{u}) [IsNoe
 end AlgebraicGeometry
 
 end
+end Stacks

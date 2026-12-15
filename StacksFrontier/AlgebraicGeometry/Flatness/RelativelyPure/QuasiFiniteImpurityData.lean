@@ -37,43 +37,45 @@ the cartesian square over the neighbourhood provides
 * [Stacks Project, Tag 05J5](https://stacks.math.columbia.edu/tag/05J5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- Pointwise form of a commuting square of morphisms of schemes. -/
-private theorem base_comp_apply_eq_of_comp_eq {W X₁ X₂ Z : Scheme.{u}} {a : W ⟶ X₁} {b : X₁ ⟶ Z}
+private theorem base_comp_apply_eq_of_comp_eq {W X₁ X₂ Z : AlgebraicGeometry.Scheme.{u}} {a : W ⟶ X₁} {b : X₁ ⟶ Z}
     {c : W ⟶ X₂} {d : X₂ ⟶ Z} (h : a ≫ b = c ≫ d) (w : W) :
     b.base (a.base w) = d.base (c.base w) :=
   congrArg (fun m : W ⟶ Z ↦ m.base w) h
 
 /-- The relative assassin of a module pulled back along `b` and then `a` only depends on the
 composite `a ≫ b`. -/
-private theorem relativeAssassin_pullback_pullback_eq {A B C D : Scheme.{u}} {a : A ⟶ B}
+private theorem relativeAssassin_pullback_pullback_eq {A B C D : AlgebraicGeometry.Scheme.{u}} {a : A ⟶ B}
     {b : B ⟶ C} {c : A ⟶ C} (hc : a ≫ b = c) (q : A ⟶ D) (G : C.Modules) :
-    Stacks.Divisors.relativeAssassin q ((Scheme.Modules.pullback a).obj
-      ((Scheme.Modules.pullback b).obj G)) =
-    Stacks.Divisors.relativeAssassin q ((Scheme.Modules.pullback c).obj G) :=
-  relativeAssassin_eq_of_moduleIso q ((Scheme.Modules.pullbackComp a b).app G ≪≫
-    (Scheme.Modules.pullbackCongr hc).app G)
+    Stacks.Divisors.relativeAssassin q ((AlgebraicGeometry.Scheme.Modules.pullback a).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback b).obj G)) =
+    Stacks.Divisors.relativeAssassin q ((AlgebraicGeometry.Scheme.Modules.pullback c).obj G) :=
+  relativeAssassin_eq_of_moduleIso q ((AlgebraicGeometry.Scheme.Modules.pullbackComp a b).app G ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr hc).app G)
 
 /-- In a cartesian square, a point in the relative assassin of the pulled-back module maps into
 the relative assassin of the original module. -/
-private theorem mem_relativeAssassin_of_isPullback {W Y V U : Scheme.{u}} {fst : W ⟶ Y}
-    {snd : W ⟶ V} {f : Y ⟶ U} {g : V ⟶ U} (h : IsPullback fst snd f g) [LocallyOfFiniteType f]
+private theorem mem_relativeAssassin_of_isPullback {W Y V U : AlgebraicGeometry.Scheme.{u}} {fst : W ⟶ Y}
+    {snd : W ⟶ V} {f : Y ⟶ U} {g : V ⟶ U} (h : IsPullback fst snd f g) [AlgebraicGeometry.LocallyOfFiniteType f]
     (G : Y.Modules) [G.IsQuasicoherent] {w : W}
-    (hw : w ∈ Stacks.Divisors.relativeAssassin snd ((Scheme.Modules.pullback fst).obj G)) :
+    (hw : w ∈ Stacks.Divisors.relativeAssassin snd ((AlgebraicGeometry.Scheme.Modules.pullback fst).obj G)) :
     fst.base w ∈ Stacks.Divisors.relativeAssassin f G := by
-  let e : W ≅ pullback f g := h.isoPullback
+  let e : W ≅ Limits.pullback f g := h.isoPullback
   have hefst : e.hom ≫ pullback.fst f g = fst := h.isoPullback_hom_fst
   have hmem : e.hom.base w ∈ Stacks.Divisors.relativeAssassin (pullback.snd f g)
-      ((Scheme.Modules.pullback (pullback.fst f g)).obj G) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj G) := by
     refine mem_relativeAssassin_map_of_isIso e.hom (pullback.snd f g) _ ?_
     rwa [h.isoPullback_hom_snd, relativeAssassin_pullback_pullback_eq hefst]
   have hpt : (pullback.fst f g).base (e.hom.base w) = fst.base w :=
@@ -83,9 +85,9 @@ private theorem mem_relativeAssassin_of_isPullback {W Y V U : Scheme.{u}} {fst :
 /-- Given two commutative squares `r ≫ toT = q ≫ p` and `x ≫ b = q ≫ e` with `x` finite, if `v`
 is the only point of `V` over `u`, lying over `t`, and the closure of `r ζ` misses the fibre of
 `toT` over `t`, then the closure of `x ζ` misses the fibre of `b` over `u`. -/
-private theorem closure_inter_range_fiberι_eq_empty_of_isFinite {W X₁ X₂ V T U : Scheme.{u}}
+private theorem closure_inter_range_fiberι_eq_empty_of_isFinite {W X₁ X₂ V T U : AlgebraicGeometry.Scheme.{u}}
     {r : W ⟶ X₁} {q : W ⟶ V} {toT : X₁ ⟶ T} {p : V ⟶ T} (hrq : r ≫ toT = q ≫ p)
-    {x : W ⟶ X₂} [IsFinite x] {b : X₂ ⟶ U} {e : V ⟶ U} (hxb : x ≫ b = q ≫ e) {u : U} {v : V}
+    {x : W ⟶ X₂} [AlgebraicGeometry.IsFinite x] {b : X₂ ⟶ U} {e : V ⟶ U} (hxb : x ≫ b = q ≫ e) {u : U} {v : V}
     {t : T} (hv : ∀ y, e.base y = u → y = v) (hvt : p.base v = t) {ζ : W}
     (hζ : closure {r.base ζ} ∩ Set.range (toT.fiberι t) = ∅) :
     closure {x.base ζ} ∩ Set.range (b.fiberι u) = ∅ := by
@@ -113,30 +115,30 @@ private theorem closure_inter_range_fiberι_eq_empty_of_isFinite {W X₁ X₂ V 
 `u ∈ U`, lies over the distinguished point of `D`, and `v'` lies over the point `t'` of `D`,
 then the base change along `U` has an impure point above `e v'`. -/
 private theorem ImpurityData.exists_mem_relativeAssassin_pullback_of_isFinite {f : X ⟶ S}
-    [LocallyOfFiniteType f] {F : X.Modules} [F.IsQuasicoherent] {s : S}
-    (D : ImpurityData f s) (hD : D.IsImpurity F) {U V : Scheme.{u}} (g : U ⟶ S) (p : V ⟶ D.T)
-    (e : V ⟶ U) [LocallyOfFiniteType p] [LocallyQuasiFinite p] [IsFinite e]
+    [AlgebraicGeometry.LocallyOfFiniteType f] {F : X.Modules} [F.IsQuasicoherent] {s : S}
+    (D : ImpurityData f s) (hD : D.IsImpurity F) {U V : AlgebraicGeometry.Scheme.{u}} (g : U ⟶ S) (p : V ⟶ D.T)
+    (e : V ⟶ U) [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.LocallyQuasiFinite p] [AlgebraicGeometry.IsFinite e]
     (h : p ≫ D.g = e ≫ g) {u : U} {v v' : V} (hv : ∀ y, e.base y = u → y = v)
     (hvt : p.base v = D.t) (hv't : p.base v' = D.t') :
-    ∃ ξ : (pullback f g : Scheme.{u}), ξ ∈ Stacks.Divisors.relativeAssassin (pullback.snd f g)
-        ((Scheme.Modules.pullback (pullback.fst f g)).obj F) ∧
+    ∃ ξ : (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}), ξ ∈ Stacks.Divisors.relativeAssassin (pullback.snd f g)
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj F) ∧
       (pullback.snd f g).base ξ = e.base v' ∧
       closure {ξ} ∩ Set.range ((pullback.snd f g).fiberι u) = ∅ := by
-  have hLFT : LocallyOfFiniteType D.toT :=
+  have hLFT : AlgebraicGeometry.LocallyOfFiniteType D.toT :=
     MorphismProperty.of_isPullback D.isPullback inferInstance
-  let W := pullback D.toT p
+  let W := Limits.pullback D.toT p
   let r : W ⟶ D.X_T := pullback.fst D.toT p
   let q : W ⟶ V := pullback.snd D.toT p
   obtain ⟨ζ, hζr, hζq⟩ : ∃ ζ : W, r.base ζ = D.xi ∧ q.base ζ = v' :=
-    Scheme.Pullback.exists_preimage_pullback D.xi v' (by rw [D.xi_liesOver, hv't])
+    AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback D.xi v' (by rw [D.xi_liesOver, hv't])
   have hζass : ζ ∈ Stacks.Divisors.relativeAssassin q
-      ((Scheme.Modules.pullback r).obj (D.pulledBack F)) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback r).obj (D.pulledBack F)) := by
     refine preimage_relativeAssassin_eq_pullback_of_locallyQuasiFinite D.toT p
       (D.pulledBack F) ▸ ?_
     change r.base ζ ∈ Stacks.Divisors.relativeAssassin D.toT (D.pulledBack F)
     rw [hζr]
     exact hD.1
-  let x : W ⟶ pullback f g := pullback.lift (r ≫ D.toX) (q ≫ e)
+  let x : W ⟶ Limits.pullback f g := pullback.lift (r ≫ D.toX) (q ≫ e)
     (by simp only [r, q, Category.assoc, D.isPullback.w, pullback.condition_assoc, h])
   have hxfst : x ≫ pullback.fst f g = r ≫ D.toX := pullback.lift_fst _ _ _
   have hxsnd : x ≫ pullback.snd f g = q ≫ e := pullback.lift_snd _ _ _
@@ -145,7 +147,7 @@ private theorem ImpurityData.exists_mem_relativeAssassin_pullback_of_isFinite {f
       (IsPullback.of_hasPullback D.toT p).paste_horiz D.isPullback
     rw [h, ← hxfst] at houter
     exact IsPullback.of_right houter hxsnd (IsPullback.of_hasPullback f g)
-  have : IsFinite x := MorphismProperty.of_isPullback hsq.flip inferInstance
+  have : AlgebraicGeometry.IsFinite x := MorphismProperty.of_isPullback hsq.flip inferInstance
   refine ⟨x.base ζ, mem_relativeAssassin_of_isPullback hsq _ ?_, ?_,
     closure_inter_range_fiberι_eq_empty_of_isFinite (pullback.condition (f := D.toT) (g := p))
       hxsnd hv hvt (by rw [hζr]; exact hD.2)⟩
@@ -157,10 +159,10 @@ private theorem ImpurityData.exists_mem_relativeAssassin_pullback_of_isFinite {f
 distinguished point, admits a finite neighbourhood of that point over an elementary étale
 neighbourhood of the base point, occurs over that elementary étale neighbourhood. -/
 private theorem exists_impurityData_of_finiteNeighborhoodAt {f : X ⟶ S}
-    [LocallyOfFiniteType f] {F : X.Modules} [F.IsQuasicoherent] {s : S}
+    [AlgebraicGeometry.LocallyOfFiniteType f] {F : X.Modules} [F.IsQuasicoherent] {s : S}
     (D : ImpurityData f s) (hD : D.IsImpurity F) (Q : D.T.Opens) (htQ : D.t ∈ Q)
     (N : Stacks.Flatness.FiniteNeighborhoodAt (Q.ι ≫ D.g) (⟨D.t, htQ⟩ : Q.toScheme)) :
-    ∃ (D' : ImpurityData f s) (hD' : Etale D'.g), D'.IsImpurity F ∧
+    ∃ (D' : ImpurityData f s) (hD' : AlgebraicGeometry.Etale D'.g), D'.IsImpurity F ∧
       EtaleNeighborhood.IsElementary
         ({ scheme := D'.T
            point := D'.t
@@ -178,11 +180,11 @@ private theorem exists_impurityData_of_finiteNeighborhoodAt {f : X ⟶ S}
   have hUelem : U.IsElementary := by
     rw [EtaleNeighborhood.isElementary_iff]
     exact (EtaleNeighborhood.isElementary_iff N.neighborhood).mp N.elementary
-  let V : (pullback gQ U.toBase).Opens := N.openSubscheme
+  let V : (Limits.pullback gQ U.toBase).Opens := N.openSubscheme
   obtain ⟨hVfinite, ⟨v, hv, hvuniq⟩, hvspec⟩ := N.spec
   let pVT : V.toScheme ⟶ D.T := V.ι ≫ pullback.fst gQ U.toBase ≫ Q.ι
   let pVU : V.toScheme ⟶ U.scheme := V.ι ≫ pullback.snd gQ U.toBase
-  have : IsFinite pVU := hVfinite
+  have : AlgebraicGeometry.IsFinite pVU := hVfinite
   have hvt : pVT.base v = D.t := by
     change Q.ι.base ((V.ι ≫ pullback.fst gQ U.toBase).base v) = D.t
     rw [(hvspec v hv).1]
@@ -205,7 +207,7 @@ private theorem exists_impurityData_of_finiteNeighborhoodAt {f : X ⟶ S}
            t := U.point
            specializes := huu'
            mapsToChosenPoint := U.map_point
-           X_T := pullback f U.toBase
+           X_T := Limits.pullback f U.toBase
            toX := pullback.fst f U.toBase
            toT := pullback.snd f U.toBase
            isPullback := IsPullback.of_hasPullback f U.toBase
@@ -220,9 +222,9 @@ the base.
 This is the argument of [Stacks, Tag 05J0] run without a quasi-compactness hypothesis on the
 morphism, which [Stacks, Tag 05J5] observes that it never uses. -/
 theorem exists_impurityData_elementaryEtaleNeighborhood_of_quasiFiniteAt {f : X ⟶ S}
-    [LocallyOfFiniteType f] {F : X.Modules} [F.IsQuasicoherent] {s : S}
+    [AlgebraicGeometry.LocallyOfFiniteType f] {F : X.Modules} [F.IsQuasicoherent] {s : S}
     (h : ∃ D : ImpurityData f s, D.IsImpurity F ∧ quasiFiniteAt D.g D.t) :
-    ∃ (D : ImpurityData f s) (hD : Etale D.g), D.IsImpurity F ∧
+    ∃ (D : ImpurityData f s) (hD : AlgebraicGeometry.Etale D.g), D.IsImpurity F ∧
       EtaleNeighborhood.IsElementary
         ({ scheme := D.T
            point := D.t
@@ -247,7 +249,7 @@ the base at the distinguished point. -/
 @[stacks 05J3 "parts (2) and (3)"]
 theorem exists_isImpurity_elementaryEtaleNeighborhood_iff_quasiFiniteAt
     (P : PrePureSituation.{u}) :
-    (∃ (D : ImpurityDiagram P) (hD : Etale D.g), IsImpurity P D ∧
+    (∃ (D : ImpurityDiagram P) (hD : AlgebraicGeometry.Etale D.g), IsImpurity P D ∧
       EtaleNeighborhood.IsElementary
         ({ scheme := D.T
            point := D.t
@@ -257,7 +259,7 @@ theorem exists_isImpurity_elementaryEtaleNeighborhood_iff_quasiFiniteAt
     (∃ D : ImpurityDiagram P, IsImpurity P D ∧ quasiFiniteAt D.g D.t) := by
   refine ⟨?_, exists_isImpurity_elementaryEtaleNeighborhood_of_quasiFiniteAt P⟩
   rintro ⟨D, hD, hImp, -⟩
-  have : Etale D.g := hD
+  have : AlgebraicGeometry.Etale D.g := hD
   exact ⟨D, hImp, (forall_quasiFiniteAt_iff D.g).2 ⟨inferInstance, inferInstance⟩ D.t⟩
 
 /-! ### The equivalence of conditions (1) and (2) of Tag 05J5 -/
@@ -265,7 +267,7 @@ theorem exists_isImpurity_elementaryEtaleNeighborhood_iff_quasiFiniteAt
 /-- Condition (1) implies condition (2): a quasi-finite impurity can be replaced by one over an
 elementary étale neighbourhood, by the argument of Tag 05J0, which never uses
 quasi-compactness. -/
-theorem noQuasiFiniteImpurity_of_noElementaryEtaleImpurity {f : X ⟶ S} [LocallyOfFiniteType f]
+theorem noQuasiFiniteImpurity_of_noElementaryEtaleImpurity {f : X ⟶ S} [AlgebraicGeometry.LocallyOfFiniteType f]
     {F : X.Modules} [F.IsQuasicoherent] {s : S} (h : NoElementaryEtaleImpurity f F s) :
     NoQuasiFiniteImpurity f F s := by
   intro D hqf hD
@@ -282,7 +284,7 @@ This is the half of the remark which asserts that the proof of Tag 05J0 does not
 quasi-compactness of the morphism: that proof is run here for impurity data, which carry no
 such hypothesis. -/
 @[stacks 05J5 "conditions (1) and (2) are equivalent"]
-theorem noElementaryEtaleImpurity_iff_noQuasiFiniteImpurity {f : X ⟶ S} [LocallyOfFiniteType f]
+theorem noElementaryEtaleImpurity_iff_noQuasiFiniteImpurity {f : X ⟶ S} [AlgebraicGeometry.LocallyOfFiniteType f]
     {F : X.Modules} [F.IsQuasicoherent] {s : S} :
     NoElementaryEtaleImpurity f F s ↔ NoQuasiFiniteImpurity f F s :=
   ⟨noQuasiFiniteImpurity_of_noElementaryEtaleImpurity,
@@ -291,3 +293,4 @@ theorem noElementaryEtaleImpurity_iff_noQuasiFiniteImpurity {f : X ⟶ S} [Local
 end AlgebraicGeometry
 
 end
+end Stacks

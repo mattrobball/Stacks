@@ -34,17 +34,19 @@ point.
 * [Stacks Project, Tag 0D5E](https://stacks.math.columbia.edu/tag/0D5E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The completion `X_{/T}` of an fppf sheaf `X` along a set `T ⊆ |X|` with at most one element
 has at most one point: a section over the spectrum of a field is a field-valued point of `X`
@@ -97,7 +99,7 @@ theorem hasAtMostOnePoint_completionSheaf_yoneda_singleton (P : BigFppfOver B S 
 to the closed point of `Spec A` has at most one point. -/
 theorem hasAtMostOnePoint_completionSheaf_closedPoint (P : BigFppfOver B S hS)
     {A : Type u} [CommRing A] [IsLocalRing A]
-    (eA : (BigFppfOver.toScheme B S hS).obj P ≅ Spec (.of A)) :
+    (eA : (BigFppfOver.toScheme B S hS).obj P ≅ AlgebraicGeometry.Spec (.of A)) :
     HasAtMostOnePoint (Space.completionSheaf B S hS (yoneda.obj P)
       {(Space.schemePointsHomeomorph B S hS P).symm (eA.inv (IsLocalRing.closedPoint A))}) :=
   hasAtMostOnePoint_completionSheaf_yoneda_singleton P _
@@ -105,3 +107,4 @@ theorem hasAtMostOnePoint_completionSheaf_closedPoint (P : BigFppfOver B S hS)
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

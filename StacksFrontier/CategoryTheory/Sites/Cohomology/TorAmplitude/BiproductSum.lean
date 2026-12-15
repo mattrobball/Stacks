@@ -72,13 +72,13 @@ universe u v w d
 
 namespace Stacks.SheafOfModules.DerivedTensorProduct
 
-variable {X : RingedSite.{u, v, w}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}}
   [HasSheafify X.J AddCommGrpCat.{w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-  [HasDerivedCategory.{d} (RingedSite.Modules.{u, v, w} X)]
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} X.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, v, w} X) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
 
@@ -89,14 +89,14 @@ amplitude in `[a, b]` then so does `K ⊞ L`.
 
 The split triangle `K ⟶ K ⊞ L ⟶ L ⟶ K⟦1⟧` is distinguished, so this is clause (2) of
 Stacks 08G2. -/
-theorem hasTorAmplitude_biprod (K L : RingedSite.DerivedModules.{u, v, w, d} X) (a b : ℤ)
+theorem hasTorAmplitude_biprod (K L : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} X) (a b : ℤ)
     (hK : HasTorAmplitude T K a b) (hL : HasTorAmplitude T L a b) :
     HasTorAmplitude T (K ⊞ L) a b :=
   hasTorAmplitude_obj₂ T _ (binaryBiproductTriangle_distinguished K L) a b hK hL
 
 /-- **Finite Tor dimension passes from two summands to their direct sum**, in the interval
 obtained by merging the two. -/
-theorem hasFiniteTorDimension_biprod (K L : RingedSite.DerivedModules.{u, v, w, d} X)
+theorem hasFiniteTorDimension_biprod (K L : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} X)
     (hK : HasFiniteTorDimension T K) (hL : HasFiniteTorDimension T L) :
     HasFiniteTorDimension T (K ⊞ L) := by
   obtain ⟨a, b, hab⟩ := hK
@@ -112,12 +112,12 @@ Each `- ⊗^L_O F[0]` is exact, hence additive, and so is its composite with the
 cohomology functor; the identity of `⨁ f` is the sum of the idempotents `π j ≫ ι j`, and the
 image of each of those factors through a zero object. -/
 theorem hasTorAmplitude_biproduct {ι : Type}
-    [Finite ι] (f : ι → RingedSite.DerivedModules.{u, v, w, d} X) [HasBiproduct f] (a b : ℤ)
+    [Finite ι] (f : ι → AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} X) [HasBiproduct f] (a b : ℤ)
     (hf : ∀ j, HasTorAmplitude T (f j) a b) : HasTorAmplitude T (⨁ f) a b := by
   let _ := Fintype.ofFinite ι
   intro F i hi
   let G := T.tensorModule F ⋙
-    DerivedCategory.homologyFunctor (RingedSite.Modules.{u, v, w} X) i
+    DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) i
   change IsZero (G.obj (⨁ f))
   rw [IsZero.iff_id_eq_zero, ← G.map_id, ← biproduct.total, G.map_sum]
   refine Finset.sum_eq_zero fun j _ => ?_
@@ -125,7 +125,7 @@ theorem hasTorAmplitude_biproduct {ι : Type}
 
 /-- **Finite Tor dimension passes from a finite family to its direct sum.** -/
 theorem hasFiniteTorDimension_biproduct {ι : Type}
-    [Finite ι] (f : ι → RingedSite.DerivedModules.{u, v, w, d} X) [HasBiproduct f]
+    [Finite ι] (f : ι → AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} X) [HasBiproduct f]
     (hf : ∀ j, HasFiniteTorDimension T (f j)) : HasFiniteTorDimension T (⨁ f) := by
   let _ := Fintype.ofFinite ι
   choose a b hab using hf
@@ -143,8 +143,8 @@ direct-sum statement above, and it is the step the induction over a strictly per
 consumes at each term: `P^i` is a direct summand of a finite free `O`-module, so `P^i ⊗^L_O M`
 is a retract of a finite direct sum of copies of `M`. -/
 theorem hasTorAmplitude_of_retract_biproduct {ι : Type} [Finite ι]
-    (f : ι → RingedSite.DerivedModules.{u, v, w, d} X) [HasBiproduct f]
-    {M : RingedSite.DerivedModules.{u, v, w, d} X} (i : M ⟶ ⨁ f) (r : (⨁ f) ⟶ M)
+    (f : ι → AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} X) [HasBiproduct f]
+    {M : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} X} (i : M ⟶ ⨁ f) (r : (⨁ f) ⟶ M)
     (hir : i ≫ r = 𝟙 M) (a b : ℤ) (hf : ∀ j, HasTorAmplitude T (f j) a b) :
     HasTorAmplitude T M a b :=
   hasTorAmplitude_of_retract T i r hir a b (hasTorAmplitude_biproduct T f a b hf)

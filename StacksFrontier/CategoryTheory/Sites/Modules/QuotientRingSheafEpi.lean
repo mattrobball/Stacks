@@ -288,7 +288,7 @@ monomorphism. -/
 noncomputable def isLimitKernelForkUnitToQuotientRing (I : IdealSubsheaf O) :
     IsLimit (KernelFork.ofι I.ι (ι_comp_unitToQuotientRing I)) :=
   KernelFork.IsLimit.ofι' _ _ fun {_P} k hk ↦
-    ⟨I.factorThru k fun X x ↦ by
+    ⟨(SheafOfModules.Submodule.factorThru I k) fun X x ↦ by
         have h : PresheafOfModules.Hom.app k.val X x ∈
             (SheafOfModules.Submodule.ker (unitToQuotientRing I)).obj X :=
           (SheafOfModules.Submodule.mem_ker _ X _).2 (by
@@ -297,7 +297,7 @@ noncomputable def isLimitKernelForkUnitToQuotientRing (I : IdealSubsheaf O) :
               = PresheafOfModules.Hom.app (k ≫ unitToQuotientRing I).val X x from rfl, hk]
             rfl)
         rwa [ker_unitToQuotientRing] at h,
-      I.factorThru_ι k _⟩
+      (SheafOfModules.Submodule.factorThru_ι I k _)⟩
 
 /-- **The quotient map exhibits `O/I` as the cokernel of the inclusion of `I`.** The inclusion of
 `I` is a kernel of the quotient map and the quotient map is an epimorphism, so in an abelian

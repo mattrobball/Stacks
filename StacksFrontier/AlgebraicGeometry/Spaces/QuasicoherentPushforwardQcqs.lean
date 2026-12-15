@@ -48,18 +48,20 @@ the kernel of a morphism of quasi-coherent modules, and therefore quasi-coherent
 * [Stacks Project, Tag 03H6](https://stacks.math.columbia.edu/tag/03H6)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An affine étale chart of a quasi-compact algebraic space, with its relation.**  A
 quasi-compact algebraic space `X` has an étale scheme chart `U` with affine underlying scheme
@@ -69,7 +71,7 @@ which is surjective on points (Stacks 03H6), and an étale scheme chart `R` with
 theorem exists_chart_relation_of_isQuasiCompactSpace {X : AlgebraicSpaces B S hS}
     (hX : IsQuasiCompactSpace B S hS X.obj) :
     ∃ (U R : SmallEtale B S hS X.obj) (t s : R ⟶ U),
-      IsAffine (chartScheme U) ∧ IsSurjective B S hS U.obj.hom ∧
+      AlgebraicGeometry.IsAffine (chartScheme U) ∧ IsSurjective B S hS U.obj.hom ∧
       IsPullback (yoneda.map ((SmallEtale.toOver B S hS X.obj).map t))
         (yoneda.map ((SmallEtale.toOver B S hS X.obj).map s)) U.obj.hom U.obj.hom ∧
       IsPullback ((comparisonFunctor B S hS X).map t) ((comparisonFunctor B S hS X).map s)
@@ -102,12 +104,12 @@ schemes goes between affine schemes, hence is affine, and the direct image along
 preserves quasi-coherence by
 `AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePushforward_representedSpaceMap`. -/
 theorem isQuasicoherentOnSite_modulePushforward_chartToSpace_comp {X : AlgebraicSpaces B S hS}
-    (U : SmallEtale B S hS X.obj) (hU : IsAffine (chartScheme U)) {V : BigFppfOver B S hS}
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (U : SmallEtale B S hS X.obj) (hU : AlgebraicGeometry.IsAffine (chartScheme U)) {V : BigFppfOver B S hS}
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (g : X ⟶ ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩)
     (M : Modules.{u, u} B S hS (chartSpace B S hS X U).obj (chartSpace B S hS X U).property)
-    (hM : M.IsQuasicoherentOnSite) :
-    ((modulePushforward B S hS (chartToSpace B S hS X U ≫ g)).obj M).IsQuasicoherentOnSite := by
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS (chartToSpace B S hS X U ≫ g)).obj M)) := by
   let g' : (SmallEtale.toOver B S hS X.obj).obj U ⟶ V :=
     yoneda.preimage (chartToSpace B S hS X U ≫ g).hom
   have key : chartToSpace B S hS X U ≫ g = representedSpaceMap B S hS g' :=
@@ -122,9 +124,9 @@ theorem isQuasicoherentOnSite_modulePushforward_chartToSpace_comp {X : Algebraic
 /-- The restriction of a quasi-coherent module to an étale chart is quasi-coherent. -/
 private theorem isQuasicoherentOnSite_chart_pullback {X : AlgebraicSpaces B S hS}
     (U : SmallEtale B S hS X.obj) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) :
-    ((etaleModulePullback.{u, u} B S hS _ ((comparisonFunctor B S hS X).obj U).property).obj
-      F).IsQuasicoherentOnSite :=
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((etaleModulePullback.{u, u} B S hS _ ((comparisonFunctor B S hS X).obj U).property).obj
+      F)) :=
   isQuasicoherentOnSite_etaleModulePullback B S hS _ ((comparisonFunctor B S hS X).obj
       U).property F hF
 
@@ -134,11 +136,11 @@ affine base embeds into a quasi-coherent module.**  With `U` an affine surjectiv
 is a monomorphism, and `a_*(F|_U)` is the direct image along a morphism of affine schemes. -/
 theorem exists_mono_isQuasicoherentOnSite_of_isQuasiCompactSpace {X : AlgebraicSpaces B S hS}
     (hX : IsQuasiCompactSpace B S hS X.obj) {V : BigFppfOver B S hS}
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (g : X ⟶ ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     ∃ (N : Modules.{u, u} B S hS (yoneda.obj V) (isAlgebraicSpace_yoneda B S hS V))
-      (_ : N.IsQuasicoherentOnSite) (m : (modulePushforward B S hS g).obj F ⟶ N), Mono m := by
+      (_ : (SheafOfModules.IsQuasicoherentOnSite N)) (m : (modulePushforward B S hS g).obj F ⟶ N), Mono m := by
   obtain ⟨U, R, t, s, hU, hsurj, -, hR⟩ :=
     exists_chart_relation_of_isQuasiCompactSpace B S hS hX
   refine ⟨_, isQuasicoherentOnSite_modulePushforward_chartToSpace_comp B S hS U hU hV g _
@@ -159,11 +161,11 @@ with the embedding does not change the kernel, which is therefore a kernel of a 
 quasi-coherent modules. -/
 theorem isQuasicoherentOnSite_modulePushforward_of_affine_target {X : AlgebraicSpaces B S hS}
     (hX : IsQuasiCompactSpace B S hS X.obj) {V : BigFppfOver B S hS}
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (g : X ⟶ ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩)
     (hg : IsQuasiSeparated B S hS g.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) :
-    ((modulePushforward B S hS g).obj F).IsQuasicoherentOnSite := by
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS g).obj F)) := by
   obtain ⟨U, R, t, s, hU, hsurj, hpb, hR⟩ :=
     exists_chart_relation_of_isQuasiCompactSpace B S hS hX
   have := hpb.hasPullback
@@ -174,7 +176,7 @@ theorem isQuasicoherentOnSite_modulePushforward_of_affine_target {X : AlgebraicS
       (isAlgebraicSpace_yoneda B S hS _) (isAlgebraicSpace_yoneda B S hS V)
       (isQuasiCompactSpace_yoneda B S hS _
         (by
-          have : IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hU
+          have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hU
           infer_instance))
       hg (isQuasiCompact_yoneda_of_isAffine B S hS _ hU hV)).of_iso B S hS hpb.isoPullback.symm
   have hex := exact_moduleChartDirectImage B S hS g hsurj hR F
@@ -204,8 +206,8 @@ change is quasi-separated with quasi-compact source, and the affine-base case is
 theorem isQuasicoherentOnSite_modulePushforward_of_qcqs (f : X ⟶ Y)
     (quasiCompact : IsQuasiCompact B S hS f.hom)
     (quasiSeparated : IsQuasiSeparated B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (F_qcoh : F.IsQuasicoherentOnSite) :
-    ((modulePushforward B S hS f).obj F).IsQuasicoherentOnSite := by
+    (F : Modules.{u, u} B S hS X.obj X.property) (F_qcoh : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS f).obj F)) := by
   have := F_qcoh
   exact pushforward_isQuasicoherentOnSite_of_forall_affine_chart B S hS f quasiCompact
     quasiSeparated F
@@ -218,3 +220,4 @@ theorem isQuasicoherentOnSite_modulePushforward_of_qcqs (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

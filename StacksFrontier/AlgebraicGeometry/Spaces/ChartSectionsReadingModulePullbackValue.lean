@@ -16,17 +16,19 @@ inverse images. For `𝓞' = 𝒪_U`, given the unit compatibility of the identi
 `chartSectionsReadingEquiv`, this computes the value of `φ` itself.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X U : AlgebraicSpaces B S hS} (u : U ⟶ X) (E : Modules.{u, u} B S hS X.obj X.property)
-  (hE : E.IsQuasicoherentOnSite) (d : ChartDiagram B S hS U.obj X.obj u.hom)
+  (hE : (SheafOfModules.IsQuasicoherentOnSite E)) (d : ChartDiagram B S hS U.obj X.obj u.hom)
   (w : representedSpaceMap B S hS d.g ≫ chartToSpace B S hS X d.V =
     chartToSpace B S hS U d.U ≫ u)
 
@@ -45,7 +47,7 @@ theorem chartSectionsReadingEquiv_map_modulePullbackChartSection
         ((schemeReadingModulePullbackIso u E (chartToSpace B S hS U d.U)).inv.app ⊤
           ((schemeReadingPullbackIso E hE d.g w).hom.app ⊤
             (pullbackSectionHom
-              (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) d.g.left)
+              (SmallEtale.schemeHom (associatedBigEtaleSite B) d.g.left)
               (schemeReading E (chartToSpace B S hS X d.V)) ⊤ ⊤ le_top
               (chartSectionsReadingEquiv E d.V x)))) := by
   have h1 := chartSectionsReadingEquiv_naturality φ d.U (modulePullbackChartSection B S hS u E d x)
@@ -73,7 +75,7 @@ theorem modulePullbackChartSection_value_eq_reading
         ((schemeReadingModulePullbackIso u E (chartToSpace B S hS U d.U)).inv.app ⊤
           ((schemeReadingPullbackIso E hE d.g w).hom.app ⊤
             (pullbackSectionHom
-              (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) d.g.left)
+              (SmallEtale.schemeHom (associatedBigEtaleSite B) d.g.left)
               (schemeReading E (chartToSpace B S hS X d.V)) ⊤ ⊤ le_top
               (chartSectionsReadingEquiv E d.V x))))) := by
   have h1 := chartSectionsReadingEquiv_map_modulePullbackChartSection u E hE d w φ x
@@ -84,3 +86,4 @@ theorem modulePullbackChartSection_value_eq_reading
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -31,11 +31,12 @@ followed by the maximal-adic completion (Stacks 0AP1).
 * [Stacks Project, Tag 0AN5](https://stacks.math.columbia.edu/tag/0AN5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-open scoped Cardinal
+open scoped _root_.Cardinal
 
 universe u
 
@@ -138,8 +139,9 @@ private theorem le_of_pow_subset_of_le {A : Type*} [CommRing A] {I J p : Ideal A
 end Rig
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An adic point of `Spf A` out of a complete discrete valuation ring with prescribed kernel
 and closed point.** Let `A` be a Noetherian ring with an adic topology, presented over `S` by a
@@ -236,3 +238,4 @@ theorem exists_adic_completeDvr_point_of_le_isPrime {A : Type u} [CommRing A]
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -176,7 +176,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {O : Cᵒᵖ ⥤ CommRingCat.{w}}
   {hO : Presheaf.IsSheaf J (TensorSheafification.structureRingPresheaf O)}
   [HasSheafify J AddCommGrpCat.{w}] [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-  {A B : _root_.SheafOfModules.GradedAlgebra.{w, w} (TensorSheafification.structureSheaf O hO)}
+  {A B : GradedAlgebra.{w, w} (TensorSheafification.structureSheaf O hO)}
 
 /-- **A unital homomorphism of sheaves of graded algebras which is an epimorphism in the degrees
 `i` and `j` is an epimorphism in the degree `i + j`**, as soon as multiplication of the target in
@@ -188,7 +188,7 @@ homogeneous sections of degrees `i` and `j`, and each factor of such a product i
 image of the comparison — which is all the argument asks of the comparison in the two input
 degrees. -/
 theorem epi_unitalHom_app_add_of_epi
-    (φ : _root_.SheafOfModules.GradedAlgebra.UnitalHom A B) (i j : ℤ)
+    (φ : GradedAlgebra.UnitalHom A B) (i j : ℤ)
     (hi : Epi (φ.app i)) (hj : Epi (φ.app j))
     (mB : PresheafOfModules.tensorObj (B.piece i).val (B.piece j).val ⟶ (B.piece (i + j)).val)
     (hmB : ∀ (X : Cᵒᵖ) (x : (B.piece i).val.obj X) (y : (B.piece j).val.obj X),

@@ -42,14 +42,16 @@ is bijective on the ring of even-degree de Rham cohomology.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.SheafOfModules
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
   (D : DeRhamDifferential B)
 
@@ -139,9 +141,9 @@ theorem subsingleton_deRhamCohomology_of_neg (k : ℤ) (hk : k < 0) :
 
 /-! ### The bundle formula -/
 
-variable {X' : RingedSpace.{u, u}} {A' : TopCat.Sheaf CommRingCat.{u} X'.carrier}
+variable {X' : AlgebraicGeometry.RingedSpace.{u, u}} {A' : TopCat.Sheaf CommRingCat.{u} X'.carrier}
   {φ' : A' ⟶ X'.sheaf}
-  (B' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (B' : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X'.carrier) (moduleOfDifferentials.{u, u, u} φ'))
   (D' : DeRhamDifferential B')
 
@@ -296,3 +298,4 @@ theorem bijective_evenDeRhamBundleFormula
 end BundleFormula
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

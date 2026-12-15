@@ -28,7 +28,7 @@ agrees on `D⁺_QCoh(𝒪_W)` with `R𝓗om_{𝒪_W}(𝒪_Z, -)`, both at a give
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe w u
 

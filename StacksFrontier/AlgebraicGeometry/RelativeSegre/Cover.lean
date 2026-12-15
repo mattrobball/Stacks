@@ -104,10 +104,10 @@ structure PieceIndex where
   b : (alg G).grading U 1
 
 /-- Every point of the fibre product lies in an affine piece. -/
-theorem exists_mem_range_pieceMap (z : (pullback (bun H).toBase (bun G).toBase : Scheme.{u})) :
+theorem exists_mem_range_pieceMap (z : (Limits.pullback (bun H).toBase (bun G).toBase : Scheme.{u})) :
     ∃ i : PieceIndex H G, z ∈ Set.range (pieceMap H G i.hU i.a i.b) := by
-  set p₁ : pullback (bun H).toBase (bun G).toBase ⟶ (bun H).scheme := pullback.fst _ _
-  set p₂ : pullback (bun H).toBase (bun G).toBase ⟶ (bun G).scheme := pullback.snd _ _
+  set p₁ : Limits.pullback (bun H).toBase (bun G).toBase ⟶ (bun H).scheme := pullback.fst _ _
+  set p₂ : Limits.pullback (bun H).toBase (bun G).toBase ⟶ (bun G).scheme := pullback.snd _ _
   obtain ⟨U, hU, hxU, -⟩ := TopologicalSpace.Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens
     (show (bun H).toBase (p₁ z) ∈ (⊤ : X.Opens) from trivial)
   obtain ⟨a, ha⟩ := exists_mem_range_chartι H hU (p₁ z) hxU
@@ -120,7 +120,7 @@ theorem exists_mem_range_pieceMap (z : (pullback (bun H).toBase (bun G).toBase :
   exact ⟨ha, hb⟩
 
 /-- **The open cover of `𝐏(H) ×_X 𝐏(G)` by the affine pieces** `D₊(a) ×_U D₊(b)`. -/
-def pieceCover : (pullback (bun H).toBase (bun G).toBase).OpenCover :=
+def pieceCover : (Limits.pullback (bun H).toBase (bun G).toBase).OpenCover :=
   Scheme.Cover.mkOfCovers (PieceIndex H G)
     (fun i => Spec (CommRingCat.of (pieceRing H G i.a i.b)))
     (fun i => pieceMap H G i.hU i.a i.b)

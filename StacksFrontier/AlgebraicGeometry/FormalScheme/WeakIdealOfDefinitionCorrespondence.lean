@@ -64,14 +64,16 @@ isomorphic over `h_𝔛`.
 * [Stacks Project, Tag 0AIV](https://stacks.math.columbia.edu/tag/0AIV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace Opposite
 open AlgebraicGeometry.LocallyTopologicallyRingedSpace
 
 universe u
 
 namespace AlgebraicGeometry.McQuillanFormalScheme
+open scoped _root_.AlgebraicGeometry
 
 variable (𝔛 : McQuillanFormalScheme.{u})
 
@@ -80,7 +82,7 @@ variable (𝔛 : McQuillanFormalScheme.{u})
 change along every point `T → 𝔛` of a scheme is a thickening of schemes. -/
 structure Thickening where
   /-- The scheme. -/
-  scheme : Scheme.{u}
+  scheme : AlgebraicGeometry.Scheme.{u}
   /-- The morphism of functors of points. -/
   hom : yoneda.obj scheme ⟶ mcQuillanFormalSchemePoints 𝔛
   /-- The base change of `hom` along every point `T → 𝔛` of a scheme is a thickening of schemes. -/
@@ -218,7 +220,7 @@ a relatively representable morphism h_Z → h_𝔛 whose base changes are thicke
 functors of points being presheaves on all schemes, and thickenings are taken up to isomorphism \
 over h_𝔛"]
 noncomputable def weakIdealOfDefinitionEquivThickening :
-    𝔛.WeakIdealOfDefinition ≃ Quotient (Thickening.setoid (𝔛 := 𝔛)) where
+    𝔛.WeakIdealOfDefinition ≃ _root_.Quotient (Thickening.setoid (𝔛 := 𝔛)) where
   toFun I := ⟦I.thickening⟧
   invFun := Quotient.lift (fun Z => (⟨Z.ideal, Z.isWeakIdealOfDefinitionOn_ideal,
     Z.isCutOutOn_ideal⟩ : 𝔛.WeakIdealOfDefinition))
@@ -245,7 +247,7 @@ it kills `ℐ`: `Z` is the closed subspace of `𝔛` cut out by `ℐ`. -/
 morphism to 𝔛: its kernel is ℐ and the points of 𝔛 killing ℐ are those factoring through it"]
 theorem ker_quotientPoint_and_existsUnique_factor (I : 𝔛.WeakIdealOfDefinition) :
     IdealSheaf.ker I.thickening.point = I.val ∧
-      ∀ {T : Scheme.{u}} (f : schemeToLTRSObj T ⟶ 𝔛.obj),
+      ∀ {T : AlgebraicGeometry.Scheme.{u}} (f : schemeToLTRSObj T ⟶ 𝔛.obj),
         I.val.Kills f ↔ ∃! k : T ⟶ I.thickening.scheme,
           schemeToLTRS.map k ≫ I.thickening.point = f :=
   ⟨I.thickening_ideal,
@@ -269,3 +271,4 @@ theorem exists_isWeakIdealOfDefinitionOn_forall_thickening_ideal_ne :
 end AlgebraicGeometry.McQuillanFormalScheme
 
 end
+end Stacks

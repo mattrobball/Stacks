@@ -74,9 +74,10 @@ identification can be substituted.
 * [Stacks Project, Tag 0AVZ](https://stacks.math.columbia.edu/tag/0AVZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 open Stacks.FundamentalGroup Stacks.RelativeSpec
 open Stacks.LocalCohomology (complementZeroLocus localCohomologyModule)
 open Stacks.Algebraization (CompletionFullyFaithfulOnFiniteLocallyFree
@@ -89,6 +90,7 @@ attribute [local instance 2000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace LocalLefschetzSituation
 
@@ -97,10 +99,10 @@ namespace LocalLefschetzSituation
 to `U`. -/
 private theorem fullyFaithful_finiteEtaleRestriction_of_completion_aux
     (S : LocalLefschetzSituation.{u})
-    (W : (Spec (CommRingCat.of S.A)).Opens) (hW : W = S.UOpen)
-    (hcompletion : CompletionFullyFaithfulOnFiniteLocallyFree (W : Scheme)
-      (Scheme.IdealSheafData.ofIdealTop (Ideal.span
-        {((Scheme.ΓSpecIso (CommRingCat.of S.A)).inv ≫ W.ι.appTop).hom S.f}))) :
+    (W : (AlgebraicGeometry.Spec (CommRingCat.of S.A)).Opens) (hW : W = S.UOpen)
+    (hcompletion : CompletionFullyFaithfulOnFiniteLocallyFree (W : AlgebraicGeometry.Scheme)
+      (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (Ideal.span
+        {((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of S.A)).inv ≫ W.ι.appTop).hom S.f}))) :
     Nonempty (finiteEtaleBaseChange S.U₀ToU).FullyFaithful := by
   subst hW
   rw [← S.ker_U₀ToU] at hcompletion
@@ -117,7 +119,7 @@ This is Stacks 0EL8 for the closed immersion `U₀ ⟶ U`, in the form
 public theorem fullyFaithful_finiteEtaleRestriction_of_completionFullyFaithfulOnFiniteLocallyFree
     (S : LocalLefschetzSituation.{u})
     (hcompletion : CompletionFullyFaithfulOnFiniteLocallyFree
-      (complementZeroLocus S.A (maximalIdeal S.A) : Scheme)
+      (complementZeroLocus S.A (maximalIdeal S.A) : AlgebraicGeometry.Scheme)
       (complementPrincipalIdealSheaf S.A (maximalIdeal S.A) S.f)) :
     Nonempty (finiteEtaleBaseChange S.U₀ToU).FullyFaithful :=
   fullyFaithful_finiteEtaleRestriction_of_completion_aux S
@@ -288,3 +290,4 @@ end LocalLefschetzSituation
 end AlgebraicGeometry
 
 end
+end Stacks

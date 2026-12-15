@@ -71,9 +71,10 @@ for the corrected statement (`errata.md`, entry **08IE(2)**: `g` of finite Tor d
 * [Stacks Project, Tag 08I3](https://stacks.math.columbia.edu/tag/08I3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.Cohomology.DerivedBaseChange (derivedBaseChangeMap)
 open Stacks.Cohomology.DerivedBaseChangeComparison (baseChangeSheafHomComparison
@@ -87,6 +88,7 @@ open Stacks.Cohomology.DerivedInternalHomPullback
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -118,8 +120,8 @@ source's proof, with the ORDINARY pullback (g')^*𝒢^• on the right, is an is
 is false as stated (errata.md, entry 08IE(2)); its corrected form, for g of finite Tor dimension, \
 is `isIso_sheafHomFlatBaseChangeMap_of_isPseudoCoherent_of_hasFiniteTorDimension`"]
 public theorem isIso_sheafHomFlatBaseChangeMap_of_isPerfect
-    {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
-    (hsq : IsPullback g' f' f g) (hqc : QuasiCompact f) (hqs : QuasiSeparated f)
+    {X X' S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+    (hsq : IsPullback g' f' f g) (hqc : AlgebraicGeometry.QuasiCompact f) (hqs : AlgebraicGeometry.QuasiSeparated f)
     (sq : g'.toLRSHom.toShHom ≫ f.toLRSHom.toShHom =
       f'.toLRSHom.toShHom ≫ g.toLRSHom.toShHom)
     (E : DerivedCategory X.Modules)
@@ -161,3 +163,4 @@ public theorem isIso_sheafHomFlatBaseChangeMap_of_isPerfect
 end AlgebraicGeometry
 
 end
+end Stacks

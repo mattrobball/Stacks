@@ -51,15 +51,17 @@ the topology it inherits from the base, by objects admitting a morphism to a pri
 * [Stacks Project, Tag 07AK](https://stacks.math.columbia.edu/tag/07AK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
   {Q : ObjectProperty 𝒴.val.val.obj} (y : Q.FullSubcategory)
 
@@ -69,19 +71,19 @@ def ambientSliceMorphism :
     schemeStack.{u, w} B S hS (𝒴.val.val.p.obj y.obj) ⟶ 𝒴 :=
   Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
     { toFunctor := (ambientChoiceOfPullbacks B S hS 𝒴).sliceFunctor ⟨y.obj, rfl⟩
-      w := Functor.ChoiceOfPullbacks.sliceFunctor_comp _ _ })
+      w := CategoryTheory.Functor.ChoiceOfPullbacks.sliceFunctor_comp _ _ })
 
 /-- The 2-fibre product `V ×_{y, 𝒴} 𝒳` as a 2-commutative square of algebraic stacks, with apex
 `CategoryTheory.SubsitePushforward.ambientTwoFibreProduct` and structure functor
 `CategoryTheory.SubsitePushforward.ambientStructureFunctor`. -/
-def ambientSquare : Bicategory.TwoCommSq (ambientSliceMorphism B S hS y) f :=
+def ambientSquare : CategoryTheory.Bicategory.TwoCommSq (ambientSliceMorphism B S hS y) f :=
   twoFibreProductSquareAlgebraicStacks B S hS (ambientSliceMorphism B S hS y) f
 
 /-- The apex of `AlgebraicGeometry.Stack.ambientSquare` is the 2-fibre product
 `V ×_{y, 𝒴} 𝒳`. -/
 lemma ambientSquare_pt_obj :
     (ambientSquare B S hS f y).pt.val.val.obj =
-      SubsitePushforward.ambientTwoFibreProduct 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
+      CategoryTheory.SubsitePushforward.ambientTwoFibreProduct 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
         (ambientChoiceOfPullbacks B S hS 𝒴) y :=
   rfl
 
@@ -89,7 +91,7 @@ lemma ambientSquare_pt_obj :
 functor of the 2-fibre product. -/
 lemma ambientSquare_pt_p :
     (ambientSquare B S hS f y).pt.val.val.p =
-      SubsitePushforward.ambientStructureFunctor 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
+      CategoryTheory.SubsitePushforward.ambientStructureFunctor 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
         (ambientChoiceOfPullbacks B S hS 𝒴) y :=
   rfl
 
@@ -97,14 +99,14 @@ lemma ambientSquare_pt_p :
 `pr : V ×_{y, 𝒴} 𝒳 ⥤ 𝒳`. -/
 lemma ambientSquare_snd :
     (ambientSquare B S hS f y).snd.hom.hom.toFunctor =
-      SubsitePushforward.ambientProjection 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
+      CategoryTheory.SubsitePushforward.ambientProjection 𝒳.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
         (ambientChoiceOfPullbacks B S hS 𝒴) y :=
   rfl
 
 /-- The swap of `AlgebraicGeometry.Stack.ambientSquare` is a 2-fibre product. -/
 private def isTwoFibreProduct_ambientSquare_swap :
-    Bicategory.IsTwoFibreProduct (ambientSquare B S hS f y).swap :=
-  Bicategory.isTwoFibreProduct_swap
+    CategoryTheory.Bicategory.IsTwoFibreProduct (ambientSquare B S hS f y).swap :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_swap
     (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS _ f)
 
 /-- The 1-morphism `AlgebraicGeometry.Stack.ambientSliceMorphism` built from the chosen pullbacks
@@ -119,23 +121,23 @@ def ambientSliceMorphism_twoIso :
   set V := pY.obj y.obj with hV
   set yF : pY.Fiber V := ⟨y.obj, rfl⟩ with hyF
   set c := ambientChoiceOfPullbacks B S hS 𝒴 with hc
-  set E := Functor.twoYonedaEvaluation pY V with hE
-  set L := Functor.TwoYoneda.liftBased pY 𝒴.val.isFiberedInGroupoids V yF with hL
+  set E := CategoryTheory.Functor.twoYonedaEvaluation pY V with hE
+  set L := CategoryTheory.Functor.TwoYoneda.liftBased pY 𝒴.val.isFiberedInGroupoids V yF with hL
   set Sl : BasedCategory.ofFunctor (Over.forget V) ⥤ᵇ BasedCategory.ofFunctor pY :=
     { toFunctor := c.sliceFunctor yF
-      w := Functor.ChoiceOfPullbacks.sliceFunctor_comp _ _ } with hSl
+      w := CategoryTheory.Functor.ChoiceOfPullbacks.sliceFunctor_comp _ _ } with hSl
   have eL : E.obj L ≅ yF :=
     fiberIsoOfHomLift B S hS pY 𝒴.val.isFiberedInGroupoids V
       (a := E.obj L) (b := yF)
-      (Functor.TwoYoneda.chosenLift pY 𝒴.val.isFiberedInGroupoids V yF (Over.mk (𝟙 V))).φ
-      (Functor.TwoYoneda.chosenLift pY 𝒴.val.isFiberedInGroupoids V yF
+      (CategoryTheory.Functor.TwoYoneda.chosenLift pY 𝒴.val.isFiberedInGroupoids V yF (Over.mk (𝟙 V))).φ
+      (CategoryTheory.Functor.TwoYoneda.chosenLift pY 𝒴.val.isFiberedInGroupoids V yF
         (Over.mk (𝟙 V))).isStronglyCartesian.toIsHomLift
   have eS : E.obj Sl ≅ yF :=
     fiberIsoOfHomLift B S hS pY 𝒴.val.isFiberedInGroupoids V
       (a := E.obj Sl) (b := yF) (c.map (𝟙 V) yF)
       (c.isStronglyCartesian (𝟙 V) yF).toIsHomLift
   letI : E.IsEquivalence :=
-    Functor.twoYonedaEvaluation_isEquivalence pY 𝒴.val.isFiberedInGroupoids V
+    CategoryTheory.Functor.twoYonedaEvaluation_isEquivalence pY 𝒴.val.isFiberedInGroupoids V
   have hff : E.FullyFaithful := E.asEquivalence.fullyFaithfulFunctor
   have e := hff.preimageIso (eL ≪≫ eS.symm)
   exact
@@ -151,11 +153,11 @@ the topology inherited from `τ`, by objects admitting a morphism to an object w
 private theorem hasLocalFactorizations_of_atlas
     {𝒜 : Stack.AlgebraicStacks.{u, w} B S hS} (P : ObjectProperty 𝒜.val.val.obj)
     {U₀ : BigFppfOver B S hS} (a : schemeStack.{u, w} B S hS U₀ ⟶ 𝒜)
-    (hP : P ((CatFiberedInGroupoids.homFunctor a.hom).obj (Over.mk (𝟙 U₀)))) (τ : SiteKind)
+    (hP : P ((CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).obj (Over.mk (𝟙 U₀)))) (τ : SiteKind)
     (hcov : ∀ (U : BigFppfOver B S hS) (z : 𝒜.val.val.p.Fiber U),
       ∃ R ∈ BigFppfOver.baseOverTopology B S hS τ U,
         ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
-          ∃ (x : Over U₀) (α : (CatFiberedInGroupoids.homFunctor a.hom).obj x ⟶ z.val),
+          ∃ (x : Over U₀) (α : (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).obj x ⟶ z.val),
             𝒜.val.val.p.IsHomLift k α) :
     Stacks.Sites.HasLocalFactorizations
       (BigFppfOver.associatedTopology B S hS 𝒜.val.val.p τ) P.ι := by
@@ -163,14 +165,14 @@ private theorem hasLocalFactorizations_of_atlas
   intro T
   obtain ⟨R, hR, hlift⟩ := hcov (𝒜.val.val.p.obj T) ⟨T, rfl⟩
   refine GrothendieckTopology.superset_covering _ ?_
-    (Functor.functorPullback_mem_inheritedTopology 𝒜.val.val.p _ T hR)
+    (CategoryTheory.Functor.functorPullback_mem_inheritedTopology 𝒜.val.val.p _ T hR)
   intro T' h hh
   obtain ⟨x, α, hα⟩ := hlift hh
   have : 𝒜.val.val.p.IsStronglyCartesian (𝒜.val.val.p.map h) α :=
     𝒜.val.isFiberedInGroupoids.isStronglyCartesian_homLift _ α
   exact ⟨⟨_, hP⟩, ⟨Functor.IsStronglyCartesian.map 𝒜.val.val.p (𝒜.val.val.p.map h) α
     (Category.id_comp _).symm h ≫
-      (CatFiberedInGroupoids.homFunctor a.hom).map (Over.homMk x.hom (by simp))⟩⟩
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).map (Over.homMk x.hom (by simp))⟩⟩
 
 namespace LisseEtale
 
@@ -198,7 +200,7 @@ theorem exists_primed_atlas (y : LisseEtale.{u, w} B S hS 𝒴) :
       (ambientSquare B S hS f y).pt),
       AlgebraicStacks.IsSmooth B S hS a ∧ IsSurjective B S hS a ∧
         primedObjectProperty B S hS f y
-          ((CatFiberedInGroupoids.homFunctor a.hom).obj (Over.mk (𝟙 U₀))) := by
+          ((CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).obj (Over.mk (𝟙 U₀))) := by
   obtain ⟨U₀, a, hasm, hasurj⟩ :=
     exists_smooth_surjective_schemeStack.{u, w} B S hS (ambientSquare B S hS f y).pt
   exact ⟨U₀, a, hasm, hasurj, smoothObject_map.{u, w} B S hS (ambientSquare B S hS f y).snd
@@ -244,7 +246,7 @@ theorem exists_primed_atlas (y : FlatFppf B S hS 𝒴) :
       (ambientSquare B S hS f y).pt),
       AlgebraicStacks.IsSmooth B S hS a ∧ IsSurjective B S hS a ∧
         primedObjectProperty B S hS f y
-          ((CatFiberedInGroupoids.homFunctor a.hom).obj (Over.mk (𝟙 U₀))) := by
+          ((CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).obj (Over.mk (𝟙 U₀))) := by
   obtain ⟨U₀, a, hasm, hasurj⟩ :=
     exists_smooth_surjective_schemeStack.{u, w} B S hS (ambientSquare B S hS f y).pt
   exact ⟨U₀, a, hasm, hasurj, flatObject_map B S hS (ambientSquare B S hS f y).snd
@@ -271,3 +273,4 @@ end FlatFppf
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

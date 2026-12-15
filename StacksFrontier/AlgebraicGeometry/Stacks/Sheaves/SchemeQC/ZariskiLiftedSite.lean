@@ -35,24 +35,26 @@ of Stacks 0H0A (`AlgebraicGeometry.Stack.AffineCategory.isSheaf_baseChange_affin
 * [Stacks Project, Tag 0GZS](https://stacks.math.columbia.edu/tag/0GZS)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.TerminalBaseChange Stacks.Sites.OverModules Stacks.UniverseLift
 open Stacks.ModulesOnACategory.ChaoticComparison
 open Stacks.ModulesOnACategory.MorphismsOverAnObject (comm_overRingPresheaf)
 open Stacks.ModulesOnACategory.TerminalMorphismOfSites (morphismOfSites)
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **The lift of the Zariski affine ringed site of `𝒳` to a single universe**: the ringed site
 `(𝒳_{affine, Zar}, 𝒪)` of Stacks 0H0D lifted, by `AlgebraicGeometry.RingedSite.lift`, to the
@@ -153,3 +155,5 @@ theorem baseChangeAcyclic_zariskiAffineLiftedSite :
 
 
 end AlgebraicGeometry.Stack
+end
+end Stacks

@@ -163,15 +163,17 @@ uses.
 * [Stacks Project, Tag 0B8P](https://stacks.math.columbia.edu/tag/0B8P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The inverse image of a structure sheaf -/
 
@@ -375,15 +377,15 @@ composite of the conjugates. -/
 private theorem conjHom_comp_hom {C D₁ D₂ : Type*} [Category* C] [Category* D₁] [Category* D₂]
     {P₁ : C ⥤ D₁} {P₂ : C ⥤ D₂} {L : D₁ ⥤ D₂} (e : P₂ ≅ P₁ ⋙ L) {M N P : C}
     (v : P₁.obj M ⟶ P₁.obj N) (w : P₁.obj N ⟶ P₁.obj P) :
-    Functor.conjHom e (v ≫ w) = Functor.conjHom e v ≫ Functor.conjHom e w := by
-  simp [Functor.conjHom]
+    CategoryTheory.Functor.conjHom e (v ≫ w) = CategoryTheory.Functor.conjHom e v ≫ CategoryTheory.Functor.conjHom e w := by
+  simp [CategoryTheory.Functor.conjHom]
 
 /-- Conjugating the inverse image of a homomorphism of modules by a comparison of a functor
 with a composite is the inverse image of that homomorphism: the comparison is natural. -/
 private theorem conjHom_map {C D₁ D₂ : Type*} [Category* C] [Category* D₁] [Category* D₂]
     {P₁ : C ⥤ D₁} {P₂ : C ⥤ D₂} {L : D₁ ⥤ D₂} (e : P₂ ≅ P₁ ⋙ L) {M N : C} (v : M ⟶ N) :
-    Functor.conjHom e (P₁.map v) = P₂.map v := by
-  simp [Functor.conjHom, ← Functor.comp_map, ← Category.assoc]
+    CategoryTheory.Functor.conjHom e (P₁.map v) = P₂.map v := by
+  simp [CategoryTheory.Functor.conjHom, ← Functor.comp_map, ← Category.assoc]
 
 /-- **The restriction of a homomorphism of inverse images to a refinement.**  For a
 factorisation `a ≫ q = k` of morphisms of algebraic spaces, a homomorphism `q^*M ⟶ q^*N`
@@ -393,7 +395,7 @@ def moduleHomRefine {V W Z : AlgebraicSpaces B S hS} {a : W ⟶ V} {q : V ⟶ Z}
     (hk : a ≫ q = k) (M N : Modules.{u, u} B S hS Z.obj Z.property)
     (v : (modulePullback B S hS q).obj M ⟶ (modulePullback B S hS q).obj N) :
     (modulePullback B S hS k).obj M ⟶ (modulePullback B S hS k).obj N :=
-  Functor.conjHom (modulePullbackTriangle B S hS hk) v
+  CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS hk) v
 
 /-- Restriction to a refinement is compatible with composition of homomorphisms. -/
 theorem moduleHomRefine_comp {V W Z : AlgebraicSpaces B S hS} {a : W ⟶ V} {q : V ⟶ Z}
@@ -492,7 +494,7 @@ This is the full-faithfulness half of Descent, Proposition 023T.  See the implem
 notes: it is a theorem of the source and it is not proved in this development, where the
 corresponding statement is available for `AlgebraicGeometry.Scheme.Modules` but not for the
 modules on the small étale site of an algebraic space. -/
-def ModuleHomFppfDescent (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop :=
+def ModuleHomFppfDescent (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) : Prop :=
   ∀ (V : BigFppfOver B S hS)
       (M N : Modules.{u, u} B S hS ((schemeSpaceFunctor B S hS).obj V).obj
         ((schemeSpaceFunctor B S hS).obj V).property)
@@ -559,3 +561,4 @@ end PicardSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

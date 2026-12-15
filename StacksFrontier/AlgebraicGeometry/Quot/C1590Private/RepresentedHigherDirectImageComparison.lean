@@ -52,18 +52,20 @@ quasi-separatedness, which separatedness implies.
 * [Stacks Project, Tag 071N](https://stacks.math.columbia.edu/tag/071N)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 071N for a quasi-compact separated morphism, in the spaces formalism.** Let
 `g : T' ⟶ T` be a morphism of the big fppf site over `S` whose underlying morphism of schemes `φ`
@@ -76,8 +78,8 @@ where `h_g = yoneda.map g` and `(-)^a` is the associated module on the small ét
 represented algebraic space. -/
 theorem nonempty_rightDerived_modulePushforward_representedSpaceMap_iso
     {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
-    (hqc : QuasiCompact ((BigFppfOver.toScheme B S hS).map g))
-    (hsep : IsSeparated ((BigFppfOver.toScheme B S hS).map g))
+    (hqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map g))
+    (hsep : AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map g))
     (F : ((BigFppfOver.toScheme B S hS).obj T').Modules) (hF : F.IsQuasicoherent)
     (k : ℕ) :
     have := Space.hasInjectiveResolutions_modules B S hS (yoneda.obj T')
@@ -90,13 +92,13 @@ theorem nonempty_rightDerived_modulePushforward_representedSpaceMap_iso
           (isAlgebraicSpace_yoneda B S hS T')).obj F) ≅
       (Space.representedAssociatedModule B S hS T
           (isAlgebraicSpace_yoneda B S hS T)).obj
-        (((Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map g)).rightDerived
+        (((AlgebraicGeometry.Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map g)).rightDerived
           k).obj F)) := by
   intro _ _
   have := hF
-  have : QuasiCompact (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) := hqc
-  have : QuasiSeparated (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) :=
-    inferInstanceAs (QuasiSeparated ((BigFppfOver.toScheme B S hS).map g))
+  have : AlgebraicGeometry.QuasiCompact (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) := hqc
+  have : AlgebraicGeometry.QuasiSeparated (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left) :=
+    inferInstanceAs (AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B S hS).map g))
   have := Space.enoughInjectives_modules B S hS (yoneda.obj T')
     (isAlgebraicSpace_yoneda B S hS T')
   let eA : SheafOfModules.{u} (Space.representedSchemeStructureSheaf B S hS T') ≌
@@ -110,19 +112,20 @@ theorem nonempty_rightDerived_modulePushforward_representedSpaceMap_iso
   have : PreservesFiniteLimits
       (Space.modulePushforward B S hS (Space.representedSpaceMap B S hS g)) :=
     Space.preservesFiniteLimits_modulePushforward B S hS _
-  let e₁ := Functor.rightDerivedObjIsoOfEquivalence
+  let e₁ := CategoryTheory.Functor.rightDerivedObjIsoOfEquivalence
     (A' := Space.Modules.{u, u} B S hS (yoneda.obj T') (isAlgebraicSpace_yoneda B S hS T'))
     (B' := Space.Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)) eA eB
     (SheafOfModules.pushforward.{u} (Space.representedSchemeStructureMapRing B S hS g))
     (Space.modulePushforward B S hS (Space.representedSpaceMap B S hS g))
     (Space.representedModulePushforwardSquareIso B S hS g
       (Space.relativelyRepresentable_yoneda_map B S hS g))
-    ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+    ((SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T') T'.left.property).obj F) k
-  let e₂ := _root_.AlgebraicGeometry.SmallEtale.higherDirectImageAssociatedModuleObjIso
+  let e₂ := SmallEtale.higherDirectImageAssociatedModuleObjIso
     (associatedBigEtaleSite B) g.left F k
   exact ⟨e₁.symm ≪≫ eB.functor.mapIso e₂⟩
 
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

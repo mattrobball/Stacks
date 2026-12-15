@@ -49,6 +49,7 @@ coefficients with the constant sheaf `ℤ`.
 
 @[expose] public section
 
+namespace Stacks
 /-- A locally constant function is constant along specializations: `x ⤳ y` puts `x` and `y` in the
 irreducible — hence connected — set `closure {x}`. -/
 theorem IsLocallyConstant.eq_of_specializes {X Y : Type*} [TopologicalSpace X] {f : X → Y}
@@ -59,9 +60,10 @@ theorem IsLocallyConstant.eq_of_specializes {X Y : Type*} [TopologicalSpace X] {
 /-- A locally constant function is constant along specializations. -/
 theorem LocallyConstant.eq_of_specializes {X Y : Type*} [TopologicalSpace X]
     (f : LocallyConstant X Y) {x y : X} (h : x ⤳ y) : f x = f y :=
-  f.isLocallyConstant.eq_of_specializes h
+  (Stacks.IsLocallyConstant.eq_of_specializes f.isLocallyConstant h)
 
 namespace TopologicalSpace
+open scoped _root_.TopologicalSpace
 
 variable {X : Type*} [TopologicalSpace X]
 
@@ -153,7 +155,7 @@ theorem locallyConstantRes_apply {S T : Set X} (h : T ⊆ S) (a : LocallyConstan
 
 end TopologicalSpace
 
-open CategoryTheory TopologicalSpace Opposite
+open CategoryTheory TopologicalSpace _root_.TopologicalSpace Opposite
 
 /-! ## The constant sheaf `ℤ`, presented with computable sections -/
 
@@ -418,7 +420,7 @@ theorem exists_dimensionFunction_iff_obstruction_eq_zero [QuasiSober X] [T0Space
           (CechCochains.le_inter_const U (idx z) hym)
           = CechCochains.evalAt U t (fun _ => idx z)
               (CechCochains.le_inter_const U (idx z) hzm) :=
-        (t (fun _ => idx z)).eq_of_specializes hs'
+        (Stacks.LocallyConstant.eq_of_specializes (t (fun _ => idx z)) hs')
       have h3 := key (idx y) (idx z) y (hidx y) hym
       have h4 := key (idx z) (idx z) z (hidx z) hzm
       omega
@@ -470,3 +472,4 @@ theorem exists_cover_dimensionFunction_iff_obstruction_eq_zero [QuasiSober X] [T
     (fun x => ⟨x, hxU x⟩) δ⟩
 
 end TopologicalSpace.DimensionFunction
+end Stacks

@@ -75,6 +75,7 @@ point, is proved with a corrected example in
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace Counterexample
@@ -453,9 +454,9 @@ def srcPresheaf : Presheaf where
   obj a := match a with | ⟨X⟩ => PEmpty | ⟨U⟩ => PUnit
   map {a b} h :=
     match a, b, h with
-    | ⟨_⟩, ⟨_⟩, ⟨idX⟩ => TypeCat.ofHom (fun (x : PEmpty) => x)
-    | ⟨_⟩, ⟨_⟩, ⟨idU⟩ => TypeCat.ofHom (fun (x : PUnit) => x)
-    | ⟨_⟩, ⟨_⟩, ⟨f⟩ => TypeCat.ofHom (fun (x : PEmpty) => x.elim)
+    | ⟨Obj.X⟩, ⟨Obj.X⟩, ⟨idX⟩ => TypeCat.ofHom (fun (x : PEmpty) => x)
+    | ⟨Obj.U⟩, ⟨Obj.U⟩, ⟨idU⟩ => TypeCat.ofHom (fun (x : PUnit) => x)
+    | ⟨Obj.X⟩, ⟨Obj.U⟩, ⟨f⟩ => TypeCat.ofHom (fun (x : PEmpty) => x.elim)
   map_id := by rintro ⟨⟨⟩⟩ <;> rfl
   map_comp := by rintro ⟨a⟩ ⟨b⟩ ⟨c⟩ ⟨⟨⟩⟩ ⟨⟨⟩⟩ <;> rfl
 
@@ -543,3 +544,4 @@ theorem u_not_point : ¬ PreservesFiniteLimits stalkFunctor := by
     (preservesMonomorphisms_of_preservesLimitsOfShape stalkFunctor)
 
 end Counterexample
+end Stacks

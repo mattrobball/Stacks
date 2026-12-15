@@ -89,13 +89,15 @@ makes `b` surjective on sections.
 * [Stacks Project, Tag 06WN](https://stacks.math.columbia.edu/tag/06WN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 
 universe u v r m
 
 namespace Module.Descent
+open scoped _root_.Module
 
 variable (A B : Type*) [CommRing A] [CommRing B] [Algebra A B]
 variable (M : Type*) [AddCommGroup M] [Module A M]
@@ -199,6 +201,7 @@ end Coproduct
 end Module.Descent
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 section Cech
 
@@ -213,7 +216,7 @@ for arrows of `Cᵒᵖ` with the module universe pinned to the ring universe, wh
 not; the two are different statements, not duplicates. -/
 lemma restrictₛₗ_restrictₛₗ_op {U W V : C} (a : V ⟶ W) (g : W ⟶ U) (x : P.obj (op U)) :
     P.restrictₛₗ a.op (P.restrictₛₗ g.op x) = P.restrictₛₗ (a ≫ g).op x := by
-  simp only [restrictₛₗ_apply, op_comp]
+  simp only [PresheafOfModules.restrictₛₗ_apply, op_comp]
   exact (P.map_comp_apply g.op a.op x).symm
 
 /-- The degree-zero differential of the Čech complex of the one-element covering `{W ⟶ U}` with
@@ -227,7 +230,7 @@ noncomputable def cechDiff₀ {W V : C} (q₁ q₂ : V ⟶ W) : P.obj (op W) →
 
 /-- `PresheafOfModules.cechDiff₀` on a section. -/
 lemma cechDiff₀_apply {W V : C} (q₁ q₂ : V ⟶ W) (p : P.obj (op W)) :
-    P.cechDiff₀ q₁ q₂ p = P.restrictₛₗ q₁.op p - P.restrictₛₗ q₂.op p := rfl
+    (PresheafOfModules.cechDiff₀ P q₁ q₂ p) = P.restrictₛₗ q₁.op p - P.restrictₛₗ q₂.op p := rfl
 
 /-- The degree-one differential of the Čech complex of the one-element covering `{W ⟶ U}` with
 values in `P`: the alternating sum of the restrictions along the three projections
@@ -238,21 +241,21 @@ noncomputable def cechDiff₁ {V V₃ : C} (t₁₂ t₁₃ t₂₃ : V₃ ⟶ V
 
 /-- `PresheafOfModules.cechDiff₁` on a section. -/
 lemma cechDiff₁_apply {V V₃ : C} (t₁₂ t₁₃ t₂₃ : V₃ ⟶ V) (x : P.obj (op V)) :
-    P.cechDiff₁ t₁₂ t₁₃ t₂₃ x =
+    (PresheafOfModules.cechDiff₁ P t₁₂ t₁₃ t₂₃ x) =
       P.restrictₛₗ t₂₃.op x - P.restrictₛₗ t₁₃.op x + P.restrictₛₗ t₁₂.op x := rfl
 
 /-- The degree-zero Čech differential kills the restrictions from the base: the two projections
 of a double self-product agree after composing with the covering morphism. -/
 lemma cechDiff₀_restrictₛₗ {U W V : C} (h : W ⟶ U) (q₁ q₂ : V ⟶ W) (hq : q₁ ≫ h = q₂ ≫ h)
-    (n : P.obj (op U)) : P.cechDiff₀ q₁ q₂ (P.restrictₛₗ h.op n) = 0 := by
-  rw [cechDiff₀_apply, P.restrictₛₗ_restrictₛₗ_op, P.restrictₛₗ_restrictₛₗ_op, hq, sub_self]
+    (n : P.obj (op U)) : (PresheafOfModules.cechDiff₀ P q₁ q₂ (P.restrictₛₗ h.op n)) = 0 := by
+  rw [cechDiff₀_apply, (PresheafOfModules.restrictₛₗ_restrictₛₗ_op P), (PresheafOfModules.restrictₛₗ_restrictₛₗ_op P), hq, sub_self]
 
 /-- Restriction along a double projection carries the degree-zero Čech differential to the
 difference of the restrictions along the two composites. -/
 lemma restrictₛₗ_cechDiff₀ {W V V₃ : C} (q₁ q₂ : V ⟶ W) (t : V₃ ⟶ V) (p : P.obj (op W)) :
-    P.restrictₛₗ t.op (P.cechDiff₀ q₁ q₂ p) =
+    P.restrictₛₗ t.op ((PresheafOfModules.cechDiff₀ P q₁ q₂ p)) =
       P.restrictₛₗ (t ≫ q₁).op p - P.restrictₛₗ (t ≫ q₂).op p := by
-  rw [cechDiff₀_apply, map_sub, P.restrictₛₗ_restrictₛₗ_op, P.restrictₛₗ_restrictₛₗ_op]
+  rw [cechDiff₀_apply, map_sub, (PresheafOfModules.restrictₛₗ_restrictₛₗ_op P), (PresheafOfModules.restrictₛₗ_restrictₛₗ_op P)]
 
 /-- **The Čech complex is a complex.**  The three equations are the identifications of the three
 projections of a triple self-product onto `W`: `t₁₂ ≫ q₁` and `t₁₃ ≫ q₁` are both the first,
@@ -260,36 +263,36 @@ projections of a triple self-product onto `W`: `t₁₂ ≫ q₁` and `t₁₃ �
 third. -/
 lemma cechDiff₁_cechDiff₀_apply {W V V₃ : C} (q₁ q₂ : V ⟶ W) (t₁₂ t₁₃ t₂₃ : V₃ ⟶ V)
     (hq₁ : t₁₂ ≫ q₁ = t₁₃ ≫ q₁) (hq₂ : t₁₂ ≫ q₂ = t₂₃ ≫ q₁) (hq₃ : t₁₃ ≫ q₂ = t₂₃ ≫ q₂)
-    (p : P.obj (op W)) : P.cechDiff₁ t₁₂ t₁₃ t₂₃ (P.cechDiff₀ q₁ q₂ p) = 0 := by
-  rw [cechDiff₁_apply, P.restrictₛₗ_cechDiff₀, P.restrictₛₗ_cechDiff₀, P.restrictₛₗ_cechDiff₀,
+    (p : P.obj (op W)) : (PresheafOfModules.cechDiff₁ P t₁₂ t₁₃ t₂₃ ((PresheafOfModules.cechDiff₀ P q₁ q₂ p))) = 0 := by
+  rw [cechDiff₁_apply, (PresheafOfModules.restrictₛₗ_cechDiff₀ P), (PresheafOfModules.restrictₛₗ_cechDiff₀ P), (PresheafOfModules.restrictₛₗ_cechDiff₀ P),
     ← hq₁, ← hq₂, ← hq₃]
   abel
 
 /-- Restriction along the covering morphism, viewed as a map into the degree-zero Čech
 cocycles. -/
 noncomputable def toCechCocycleZero {U W V : C} (h : W ⟶ U) (q₁ q₂ : V ⟶ W)
-    (hq : q₁ ≫ h = q₂ ≫ h) : P.obj (op U) →+ (P.cechDiff₀ q₁ q₂).ker :=
+    (hq : q₁ ≫ h = q₂ ≫ h) : P.obj (op U) →+ ((PresheafOfModules.cechDiff₀ P q₁ q₂)).ker :=
   AddMonoidHom.codRestrict (P.restrictₛₗ h.op).toAddMonoidHom _ fun n =>
-    AddMonoidHom.mem_ker.2 (P.cechDiff₀_restrictₛₗ h q₁ q₂ hq n)
+    AddMonoidHom.mem_ker.2 ((PresheafOfModules.cechDiff₀_restrictₛₗ P h q₁ q₂ hq n))
 
 /-- `PresheafOfModules.toCechCocycleZero` followed by the inclusion of the cocycles. -/
 lemma coe_toCechCocycleZero {U W V : C} (h : W ⟶ U) (q₁ q₂ : V ⟶ W) (hq : q₁ ≫ h = q₂ ≫ h)
     (n : P.obj (op U)) :
-    (P.toCechCocycleZero h q₁ q₂ hq n : P.obj (op W)) = P.restrictₛₗ h.op n := rfl
+    ((PresheafOfModules.toCechCocycleZero P h q₁ q₂ hq n) : P.obj (op W)) = P.restrictₛₗ h.op n := rfl
 
 /-- The degree-zero Čech differential, viewed as a map into the degree-one Čech cocycles. -/
 noncomputable def toCechCocycleOne {W V V₃ : C} (q₁ q₂ : V ⟶ W) (t₁₂ t₁₃ t₂₃ : V₃ ⟶ V)
     (hq₁ : t₁₂ ≫ q₁ = t₁₃ ≫ q₁) (hq₂ : t₁₂ ≫ q₂ = t₂₃ ≫ q₁) (hq₃ : t₁₃ ≫ q₂ = t₂₃ ≫ q₂) :
-    P.obj (op W) →+ (P.cechDiff₁ t₁₂ t₁₃ t₂₃).ker :=
-  AddMonoidHom.codRestrict (P.cechDiff₀ q₁ q₂) _ fun p =>
-    AddMonoidHom.mem_ker.2 (P.cechDiff₁_cechDiff₀_apply q₁ q₂ t₁₂ t₁₃ t₂₃ hq₁ hq₂ hq₃ p)
+    P.obj (op W) →+ ((PresheafOfModules.cechDiff₁ P t₁₂ t₁₃ t₂₃)).ker :=
+  AddMonoidHom.codRestrict ((PresheafOfModules.cechDiff₀ P q₁ q₂)) _ fun p =>
+    AddMonoidHom.mem_ker.2 ((PresheafOfModules.cechDiff₁_cechDiff₀_apply P q₁ q₂ t₁₂ t₁₃ t₂₃ hq₁ hq₂ hq₃ p))
 
 /-- `PresheafOfModules.toCechCocycleOne` followed by the inclusion of the cocycles. -/
 lemma coe_toCechCocycleOne {W V V₃ : C} (q₁ q₂ : V ⟶ W) (t₁₂ t₁₃ t₂₃ : V₃ ⟶ V)
     (hq₁ : t₁₂ ≫ q₁ = t₁₃ ≫ q₁) (hq₂ : t₁₂ ≫ q₂ = t₂₃ ≫ q₁) (hq₃ : t₁₃ ≫ q₂ = t₂₃ ≫ q₂)
     (p : P.obj (op W)) :
-    (P.toCechCocycleOne q₁ q₂ t₁₂ t₁₃ t₂₃ hq₁ hq₂ hq₃ p : P.obj (op V)) =
-      P.cechDiff₀ q₁ q₂ p := rfl
+    ((PresheafOfModules.toCechCocycleOne P q₁ q₂ t₁₂ t₁₃ t₂₃ hq₁ hq₂ hq₃ p) : P.obj (op V)) =
+      (PresheafOfModules.cechDiff₀ P q₁ q₂ p) := rfl
 
 end Cech
 
@@ -321,7 +324,7 @@ lemma cechDiff₀_eq_amitsurDiff₀ {W V : C} (q₁ q₂ : V ⟶ W)
       e₂ (LinearMap.rTensor M
         (Algebra.TensorProduct.includeRight : B →ₐ[A] B ⊗[A] B).toLinearMap y))
     (x : B ⊗[A] M) :
-    P.cechDiff₀ q₁ q₂ (eW x) = eV (Module.Descent.amitsurDiff₀ A B M x) := by
+    (PresheafOfModules.cechDiff₀ P q₁ q₂ (eW x)) = eV (Module.Descent.amitsurDiff₀ A B M x) := by
   have hr := congr($(Module.Descent.rTensor_includeLeftSubRight A B M) x)
   rw [LinearMap.sub_apply] at hr
   rw [cechDiff₀_apply, h₁, h₂, ← map_sub, ← hr,
@@ -350,7 +353,7 @@ lemma cechDiff₁_eq_amitsurDiff₁ {V V₃ : C} (t₁₂ t₁₃ t₂₃ : V₃
     (h₁₂ : ∀ y, P.restrictₛₗ t₁₂.op (e₂ y) =
       e₃ (LinearMap.rTensor M (Module.Descent.amitsurInsert₃ A B) y))
     (x : B ⊗[A] (B ⊗[A] M)) :
-    P.cechDiff₁ t₁₂ t₁₃ t₂₃ (eV x) = eV₃ (Module.Descent.amitsurDiff₁ A B M x) := by
+    (PresheafOfModules.cechDiff₁ P t₁₂ t₁₃ t₂₃ (eV x)) = eV₃ (Module.Descent.amitsurDiff₁ A B M x) := by
   obtain ⟨y, rfl⟩ := (TensorProduct.assoc A B B M).surjective x
   have hd := congr($(Module.Descent.amitsurDiff₁_comp_assoc A B M) y)
   simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearMap.add_apply,
@@ -370,8 +373,8 @@ theorem exists_restrictₛₗ_eq_of_cechDiff₀_eq_zero {U W V : C} (h : W ⟶ U
     (eV : B ⊗[A] (B ⊗[A] M) →+ P.obj (op V))
     (heW : Function.Surjective eW) (heV : Function.Injective eV)
     (haug : ∀ m, P.restrictₛₗ h.op (eU m) = eW (Module.Descent.amitsurAug A B M m))
-    (hd₀ : ∀ x, P.cechDiff₀ q₁ q₂ (eW x) = eV (Module.Descent.amitsurDiff₀ A B M x))
-    {x : P.obj (op W)} (hx : P.cechDiff₀ q₁ q₂ x = 0) :
+    (hd₀ : ∀ x, (PresheafOfModules.cechDiff₀ P q₁ q₂ (eW x)) = eV (Module.Descent.amitsurDiff₀ A B M x))
+    {x : P.obj (op W)} (hx : (PresheafOfModules.cechDiff₀ P q₁ q₂ x) = 0) :
     ∃ n : P.obj (op U), P.restrictₛₗ h.op n = x := by
   obtain ⟨y, rfl⟩ := heW x
   have hy : Module.Descent.amitsurDiff₀ A B M y = 0 := heV (by rw [← hd₀, hx, map_zero])
@@ -388,10 +391,10 @@ theorem surjective_toCechCocycleZero {U W V : C} (h : W ⟶ U) (q₁ q₂ : V �
     (eV : B ⊗[A] (B ⊗[A] M) →+ P.obj (op V))
     (heW : Function.Surjective eW) (heV : Function.Injective eV)
     (haug : ∀ m, P.restrictₛₗ h.op (eU m) = eW (Module.Descent.amitsurAug A B M m))
-    (hd₀ : ∀ x, P.cechDiff₀ q₁ q₂ (eW x) = eV (Module.Descent.amitsurDiff₀ A B M x)) :
-    Function.Surjective (P.toCechCocycleZero h q₁ q₂ hq) := fun x =>
-  (P.exists_restrictₛₗ_eq_of_cechDiff₀_eq_zero A B M h q₁ q₂ eU eW eV heW heV haug hd₀
-    (AddMonoidHom.mem_ker.1 x.property)).imp fun _ hn => Subtype.ext hn
+    (hd₀ : ∀ x, (PresheafOfModules.cechDiff₀ P q₁ q₂ (eW x)) = eV (Module.Descent.amitsurDiff₀ A B M x)) :
+    Function.Surjective ((PresheafOfModules.toCechCocycleZero P h q₁ q₂ hq)) := fun x =>
+  ((PresheafOfModules.exists_restrictₛₗ_eq_of_cechDiff₀_eq_zero P A B M h q₁ q₂ eU eW eV heW heV haug hd₀
+    (AddMonoidHom.mem_ker.1 x.property))).imp fun _ hn => Subtype.ext hn
 
 omit [Module.FaithfullyFlat A B] in
 /-- **The identification forces the Čech complex to be a complex**, with no hypothesis on the
@@ -408,9 +411,9 @@ lemma cechDiff₁_cechDiff₀_apply_of_amitsurDiff {W V V₃ : C} (q₁ q₂ : V
     (eW : B ⊗[A] M →+ P.obj (op W)) (eV : B ⊗[A] (B ⊗[A] M) →+ P.obj (op V))
     (eV₃ : B ⊗[A] (B ⊗[A] (B ⊗[A] M)) →+ P.obj (op V₃))
     (heW : Function.Surjective eW)
-    (hd₀ : ∀ x, P.cechDiff₀ q₁ q₂ (eW x) = eV (Module.Descent.amitsurDiff₀ A B M x))
-    (hd₁ : ∀ x, P.cechDiff₁ t₁₂ t₁₃ t₂₃ (eV x) = eV₃ (Module.Descent.amitsurDiff₁ A B M x))
-    (p : P.obj (op W)) : P.cechDiff₁ t₁₂ t₁₃ t₂₃ (P.cechDiff₀ q₁ q₂ p) = 0 := by
+    (hd₀ : ∀ x, (PresheafOfModules.cechDiff₀ P q₁ q₂ (eW x)) = eV (Module.Descent.amitsurDiff₀ A B M x))
+    (hd₁ : ∀ x, (PresheafOfModules.cechDiff₁ P t₁₂ t₁₃ t₂₃ (eV x)) = eV₃ (Module.Descent.amitsurDiff₁ A B M x))
+    (p : P.obj (op W)) : (PresheafOfModules.cechDiff₁ P t₁₂ t₁₃ t₂₃ ((PresheafOfModules.cechDiff₀ P q₁ q₂ p))) = 0 := by
   obtain ⟨y, rfl⟩ := heW p
   rw [hd₀, hd₁, ← LinearMap.comp_apply, Module.Descent.amitsurDiff₁_comp_amitsurDiff₀,
     LinearMap.zero_apply, map_zero]
@@ -444,10 +447,10 @@ theorem exists_cechDiff₀_eq {W V V₃ : C} (q₁ q₂ : V ⟶ W) (t₁₂ t₁
     (eW : B ⊗[A] M →+ P.obj (op W)) (eV : B ⊗[A] (B ⊗[A] M) →+ P.obj (op V))
     (eV₃ : B ⊗[A] (B ⊗[A] (B ⊗[A] M)) →+ P.obj (op V₃))
     (heV : Function.Surjective eV) (heV₃ : Function.Injective eV₃)
-    (hd₀ : ∀ x, P.cechDiff₀ q₁ q₂ (eW x) = eV (Module.Descent.amitsurDiff₀ A B M x))
-    (hd₁ : ∀ x, P.cechDiff₁ t₁₂ t₁₃ t₂₃ (eV x) = eV₃ (Module.Descent.amitsurDiff₁ A B M x))
-    {x : P.obj (op V)} (hx : P.cechDiff₁ t₁₂ t₁₃ t₂₃ x = 0) :
-    ∃ p : P.obj (op W), P.cechDiff₀ q₁ q₂ p = x := by
+    (hd₀ : ∀ x, (PresheafOfModules.cechDiff₀ P q₁ q₂ (eW x)) = eV (Module.Descent.amitsurDiff₀ A B M x))
+    (hd₁ : ∀ x, (PresheafOfModules.cechDiff₁ P t₁₂ t₁₃ t₂₃ (eV x)) = eV₃ (Module.Descent.amitsurDiff₁ A B M x))
+    {x : P.obj (op V)} (hx : (PresheafOfModules.cechDiff₁ P t₁₂ t₁₃ t₂₃ x) = 0) :
+    ∃ p : P.obj (op W), (PresheafOfModules.cechDiff₀ P q₁ q₂ p) = x := by
   obtain ⟨y, rfl⟩ := heV x
   have hy : Module.Descent.amitsurDiff₁ A B M y = 0 := heV₃ (by rw [← hd₁, hx, map_zero])
   obtain ⟨z, hz⟩ := Module.Descent.exists_amitsurDiff₀_eq A B M hy
@@ -462,11 +465,11 @@ theorem surjective_toCechCocycleOne {W V V₃ : C} (q₁ q₂ : V ⟶ W) (t₁�
     (eW : B ⊗[A] M →+ P.obj (op W)) (eV : B ⊗[A] (B ⊗[A] M) →+ P.obj (op V))
     (eV₃ : B ⊗[A] (B ⊗[A] (B ⊗[A] M)) →+ P.obj (op V₃))
     (heV : Function.Surjective eV) (heV₃ : Function.Injective eV₃)
-    (hd₀ : ∀ x, P.cechDiff₀ q₁ q₂ (eW x) = eV (Module.Descent.amitsurDiff₀ A B M x))
-    (hd₁ : ∀ x, P.cechDiff₁ t₁₂ t₁₃ t₂₃ (eV x) = eV₃ (Module.Descent.amitsurDiff₁ A B M x)) :
-    Function.Surjective (P.toCechCocycleOne q₁ q₂ t₁₂ t₁₃ t₂₃ hq₁ hq₂ hq₃) := fun x =>
-  (P.exists_cechDiff₀_eq A B M q₁ q₂ t₁₂ t₁₃ t₂₃ eW eV eV₃ heV heV₃ hd₀ hd₁
-    (AddMonoidHom.mem_ker.1 x.property)).imp fun _ hp => Subtype.ext hp
+    (hd₀ : ∀ x, (PresheafOfModules.cechDiff₀ P q₁ q₂ (eW x)) = eV (Module.Descent.amitsurDiff₀ A B M x))
+    (hd₁ : ∀ x, (PresheafOfModules.cechDiff₁ P t₁₂ t₁₃ t₂₃ (eV x)) = eV₃ (Module.Descent.amitsurDiff₁ A B M x)) :
+    Function.Surjective ((PresheafOfModules.toCechCocycleOne P q₁ q₂ t₁₂ t₁₃ t₂₃ hq₁ hq₂ hq₃)) := fun x =>
+  ((PresheafOfModules.exists_cechDiff₀_eq P A B M q₁ q₂ t₁₂ t₁₃ t₂₃ eW eV eV₃ heV heV₃ hd₀ hd₁
+    (AddMonoidHom.mem_ker.1 x.property))).imp fun _ hp => Subtype.ext hp
 
 /-- **The Čech complex of a one-element covering is exact in degree one**, the statement of
 `PresheafOfModules.exists_cechDiff₀_eq` together with
@@ -476,20 +479,21 @@ theorem exact_cechDiff {W V V₃ : C} (q₁ q₂ : V ⟶ W) (t₁₂ t₁₃ t�
     (eW : B ⊗[A] M →+ P.obj (op W)) (eV : B ⊗[A] (B ⊗[A] M) →+ P.obj (op V))
     (eV₃ : B ⊗[A] (B ⊗[A] (B ⊗[A] M)) →+ P.obj (op V₃))
     (heV : Function.Surjective eV) (heV₃ : Function.Injective eV₃)
-    (hd₀ : ∀ x, P.cechDiff₀ q₁ q₂ (eW x) = eV (Module.Descent.amitsurDiff₀ A B M x))
-    (hd₁ : ∀ x, P.cechDiff₁ t₁₂ t₁₃ t₂₃ (eV x) = eV₃ (Module.Descent.amitsurDiff₁ A B M x)) :
-    Function.Exact (P.cechDiff₀ q₁ q₂) (P.cechDiff₁ t₁₂ t₁₃ t₂₃) := by
+    (hd₀ : ∀ x, (PresheafOfModules.cechDiff₀ P q₁ q₂ (eW x)) = eV (Module.Descent.amitsurDiff₀ A B M x))
+    (hd₁ : ∀ x, (PresheafOfModules.cechDiff₁ P t₁₂ t₁₃ t₂₃ (eV x)) = eV₃ (Module.Descent.amitsurDiff₁ A B M x)) :
+    Function.Exact ((PresheafOfModules.cechDiff₀ P q₁ q₂)) ((PresheafOfModules.cechDiff₁ P t₁₂ t₁₃ t₂₃)) := by
   intro x
-  refine ⟨fun hx => P.exists_cechDiff₀_eq A B M q₁ q₂ t₁₂ t₁₃ t₂₃ eW eV eV₃ heV heV₃ hd₀ hd₁ hx,
+  refine ⟨fun hx => (PresheafOfModules.exists_cechDiff₀_eq P A B M q₁ q₂ t₁₂ t₁₃ t₂₃ eW eV eV₃ heV heV₃ hd₀ hd₁ hx),
     ?_⟩
   rintro ⟨p, rfl⟩
-  exact P.cechDiff₁_cechDiff₀_apply q₁ q₂ t₁₂ t₁₃ t₂₃ hq₁ hq₂ hq₃ p
+  exact (PresheafOfModules.cechDiff₁_cechDiff₀_apply P q₁ q₂ t₁₂ t₁₃ t₂₃ hq₁ hq₂ hq₃ p)
 
 end Amitsur
 
 end PresheafOfModules
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
 
@@ -523,9 +527,9 @@ theorem detectsRange_of_cechH1Vanishing {P N : SheafOfModules.{m} R} (b : P ⟶ 
     (hq : q₁ ≫ h = q₂ ≫ h)
     (hq₁ : t₁₂ ≫ q₁ = t₁₃ ≫ q₁) (hq₂ : t₁₂ ≫ q₂ = t₂₃ ≫ q₁) (hq₃ : t₁₃ ≫ q₂ = t₂₃ ≫ q₂)
     (hker : ∀ ζ : P.val.obj (op V), b.val.app (op V) ζ = 0 →
-      P.val.cechDiff₁ t₁₂ t₁₃ t₂₃ ζ = 0 →
-        ∃ z : P.val.obj (op W), b.val.app (op W) z = 0 ∧ P.val.cechDiff₀ q₁ q₂ z = ζ)
-    (hdesc : ∀ p : P.val.obj (op W), P.val.cechDiff₀ q₁ q₂ p = 0 →
+      (PresheafOfModules.cechDiff₁ P.val t₁₂ t₁₃ t₂₃ ζ) = 0 →
+        ∃ z : P.val.obj (op W), b.val.app (op W) z = 0 ∧ (PresheafOfModules.cechDiff₀ P.val q₁ q₂ z) = ζ)
+    (hdesc : ∀ p : P.val.obj (op W), (PresheafOfModules.cechDiff₀ P.val q₁ q₂ p) = 0 →
       ∃ p₀ : P.val.obj (op T), P.val.restrictₛₗ h.op p₀ = p)
     (hinj : Function.Injective (N.val.restrictₛₗ h.op)) :
     DetectsRange b h := by
@@ -534,12 +538,12 @@ theorem detectsRange_of_cechH1Vanishing {P N : SheafOfModules.{m} R} (b : P ⟶ 
   have hb : ∀ (X Y : Cᵒᵖ) (f : X ⟶ Y) (x : P.val.obj X),
       b.val.app Y (P.val.restrictₛₗ f x) = N.val.restrictₛₗ f (b.val.app X x) := fun _ _ f x =>
     PresheafOfModules.naturality_apply b.val f x
-  have hcomm : ∀ x : P.val.obj (op W), b.val.app (op V) (P.val.cechDiff₀ q₁ q₂ x) =
-      N.val.cechDiff₀ q₁ q₂ (b.val.app (op W) x) := fun x => by
+  have hcomm : ∀ x : P.val.obj (op W), b.val.app (op V) ((PresheafOfModules.cechDiff₀ P.val q₁ q₂ x)) =
+      (PresheafOfModules.cechDiff₀ N.val q₁ q₂ (b.val.app (op W) x)) := fun x => by
     rw [PresheafOfModules.cechDiff₀_apply, PresheafOfModules.cechDiff₀_apply, map_sub, hb, hb]
-  obtain ⟨z, hz, hzd⟩ := hker (P.val.cechDiff₀ q₁ q₂ p) (by
-      rw [hcomm, hp, N.val.cechDiff₀_restrictₛₗ h q₁ q₂ hq])
-    (P.val.cechDiff₁_cechDiff₀_apply q₁ q₂ t₁₂ t₁₃ t₂₃ hq₁ hq₂ hq₃ p)
+  obtain ⟨z, hz, hzd⟩ := hker ((PresheafOfModules.cechDiff₀ P.val q₁ q₂ p)) (by
+      rw [hcomm, hp, (PresheafOfModules.cechDiff₀_restrictₛₗ N.val h q₁ q₂ hq)])
+    ((PresheafOfModules.cechDiff₁_cechDiff₀_apply P.val q₁ q₂ t₁₂ t₁₃ t₂₃ hq₁ hq₂ hq₃ p))
   obtain ⟨p₀, hp₀⟩ := hdesc (p - z) (by rw [map_sub, hzd, sub_self])
   refine ⟨p₀, hinj ?_⟩
   rw [← hb, hp₀, map_sub, hz, sub_zero]
@@ -548,3 +552,4 @@ theorem detectsRange_of_cechH1Vanishing {P N : SheafOfModules.{m} R} (b : P ⟶ 
 end SheafOfModules
 
 end
+end Stacks

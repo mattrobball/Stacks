@@ -36,13 +36,15 @@ count at every geometric point above `x`.
 * [Stacks Project, Tag 04N2](https://stacks.math.columbia.edu/tag/04N2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A set has exactly one element exactly when it has a unique member. -/
 private theorem encard_eq_one_iff_existsUnique {α : Type*} (s : Set α) :
@@ -54,7 +56,7 @@ private theorem encard_eq_one_iff_existsUnique {α : Type*} (s : Set α) :
   · rintro ⟨a, ha, h⟩
     exact ⟨a, Set.eq_singleton_iff_unique_mem.mpr ⟨ha, h⟩⟩
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Condition (5) of Stacks 06DK is checked at a single geometric point.**  If the étale local
@@ -93,3 +95,4 @@ theorem hasUniqueMinimalPrimeAtGeometricPoints_of_geometricPoint
 end AlgebraicGeometry.Space
 
 end
+end Stacks

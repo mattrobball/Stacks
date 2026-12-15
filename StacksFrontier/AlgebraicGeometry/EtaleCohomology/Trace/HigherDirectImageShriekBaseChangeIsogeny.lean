@@ -40,8 +40,8 @@ The base change morphism `χ` commutes with the endomorphisms induced by endomor
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.LAdicTower
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.CategoryTheory.LAdicTower
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -53,18 +53,18 @@ section PadicTower
 
 attribute [local instance] moduleCat_hasLimitsOfSize
 
-variable {B : BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ}
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [Fact ℓ.Prime]
+  [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 /-- The tower map of the morphism of ℓ-adic sheaves of a map of towers is that map of towers. -/
 theorem LAdicSheaf.padicTowerMap_homOfPadicTower {F G : LAdicSheaf.{u, u + 1} B X ℓ}
@@ -78,7 +78,7 @@ theorem LAdicSheaf.padicTowerMap_homOfPadicTower {F G : LAdicSheaf.{u, u + 1} B 
 theorem LAdicSheaf.padicTowerMap_injective {F G : LAdicSheaf.{u, u + 1} B X ℓ} {φ ψ : F ⟶ G}
     (h : LAdicSheaf.padicTowerMap φ = LAdicSheaf.padicTowerMap ψ) : φ = ψ :=
   LAdicSheaf.hom_ext_of_padicLevelMap fun n =>
-    (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map_injective
+    (sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.map_injective
       (congrArg (fun t => NatTrans.app t (op n)) h)
 
 /-- The map of towers of levels of the zero morphism of ℓ-adic sheaves is zero. -/
@@ -135,7 +135,7 @@ end PadicTower
 
 /-- Whiskering on the right by an additive functor commutes with multiplication by a natural
 number: `whiskerRight (k • α) Φ = k • whiskerRight α Φ`. -/
-theorem _root_.CategoryTheory.Functor.whiskerRight_nsmul_of_additive {J C D : Type*}
+theorem _root_.Stacks.CategoryTheory.Functor.whiskerRight_nsmul_of_additive {J C D : Type*}
     [Category* J] [Category* C] [Category* D] [Preadditive C] [Preadditive D] {F G : J ⥤ C}
     (α : F ⟶ G) (Φ : C ⥤ D) [Φ.Additive] (k : ℕ) :
     Functor.whiskerRight (k • α) Φ = k • Functor.whiskerRight α Φ := by
@@ -144,7 +144,7 @@ theorem _root_.CategoryTheory.Functor.whiskerRight_nsmul_of_additive {J C D : Ty
 
 /-- Conjugating `k • 𝟙` by an isomorphism: the shape of the composite of the base change maps of
 the towers. -/
-theorem _root_.CategoryTheory.Iso.inv_comp_comp_hom_eq_nsmul {𝒞 : Type*} [Category* 𝒞]
+theorem _root_.Stacks.CategoryTheory.Iso.inv_comp_comp_hom_eq_nsmul {𝒞 : Type*} [Category* 𝒞]
     [Preadditive 𝒞] {X Y P Q : 𝒞} (e : X ≅ Y) (h : X ⟶ P) (p : P ⟶ Q) (q : Q ⟶ P) (h' : P ⟶ X)
     (k : ℕ) (H : h ≫ p ≫ q ≫ h' = k • 𝟙 X) :
     (e.inv ≫ h ≫ p) ≫ (q ≫ h' ≫ e.hom) = k • 𝟙 Y := by
@@ -154,7 +154,7 @@ theorem _root_.CategoryTheory.Iso.inv_comp_comp_hom_eq_nsmul {𝒞 : Type*} [Cat
 
 /-- Cancelling an isomorphism and an inverse pair in the middle of a composite: the shape of the
 composite of the base change maps of the towers in the other order. -/
-theorem _root_.CategoryTheory.Iso.comp_hom_comp_inv_eq_nsmul {𝒞 : Type*} [Category* 𝒞]
+theorem _root_.Stacks.CategoryTheory.Iso.comp_hom_comp_inv_eq_nsmul {𝒞 : Type*} [Category* 𝒞]
     [Preadditive 𝒞] {X Y P Q : 𝒞} (e : X ≅ Y) (h : X ⟶ P) (p : P ⟶ Q) (q : Q ⟶ P) (h' : P ⟶ X)
     (k : ℕ) (H' : h' ≫ h = 𝟙 P) (H : q ≫ p = k • 𝟙 Q) :
     (q ≫ h' ≫ e.hom) ≫ (e.inv ≫ h ≫ p) = k • 𝟙 Q := by
@@ -163,7 +163,7 @@ theorem _root_.CategoryTheory.Iso.comp_hom_comp_inv_eq_nsmul {𝒞 : Type*} [Cat
 
 /-- Right whiskering of a composite of four natural transformations is the composite of their
 right whiskerings. -/
-theorem _root_.CategoryTheory.Functor.whiskerRight_comp₄ {J C D : Type*} [Category* J]
+theorem _root_.Stacks.CategoryTheory.Functor.whiskerRight_comp₄ {J C D : Type*} [Category* J]
     [Category* C] [Category* D] {F₀ F₁ F₂ F₃ F₄ : J ⥤ C} (a : F₀ ⟶ F₁) (b : F₁ ⟶ F₂)
     (c : F₂ ⟶ F₃) (d : F₃ ⟶ F₄) (Φ : C ⥤ D) :
     Functor.whiskerRight a Φ ≫ Functor.whiskerRight b Φ ≫ Functor.whiskerRight c Φ ≫
@@ -173,7 +173,7 @@ theorem _root_.CategoryTheory.Functor.whiskerRight_comp₄ {J C D : Type*} [Cate
 /-- The shape of the composite `χ ≫ χ'` of the base change morphisms on the towers of levels:
 factorisations through monomorphisms of two maps `bc`, `bci` with `bc ≫ bci = k • 𝟙` compose to
 `k • 𝟙`. -/
-theorem _root_.CategoryTheory.comp_eq_nsmul_of_factorizations {𝒞 : Type*} [Category* 𝒞]
+theorem _root_.Stacks.CategoryTheory.comp_eq_nsmul_of_factorizations {𝒞 : Type*} [Category* 𝒞]
     [Preadditive 𝒞] {A A' T₀ T₁ T' S' S₂ : 𝒞} (eP : T₀ ≅ A) (w : T₀ ⟶ T₁) [Mono w]
     (bc : T₁ ⟶ T') (bci : T' ⟶ T₁) (k : ℕ) (hbb : bc ≫ bci = k • 𝟙 T₁) (ι' : S' ⟶ T')
     (lf : A ⟶ S') (hlf : lf ≫ ι' = eP.inv ≫ w ≫ bc) (eI : A' ≅ S') (ιS : S₂ ⟶ T₁)
@@ -185,7 +185,7 @@ theorem _root_.CategoryTheory.comp_eq_nsmul_of_factorizations {𝒞 : Type*} [Ca
     Category.id_comp]
 
 /-- The shape of the composite `χ' ≫ χ` of the base change morphisms on the towers of levels. -/
-theorem _root_.CategoryTheory.comp_eq_nsmul_of_factorizations' {𝒞 : Type*} [Category* 𝒞]
+theorem _root_.Stacks.CategoryTheory.comp_eq_nsmul_of_factorizations' {𝒞 : Type*} [Category* 𝒞]
     [Preadditive 𝒞] {A A' T₀ T₁ T' S' S₂ : 𝒞} (eP : T₀ ≅ A) (w : T₀ ⟶ T₁)
     (bc : T₁ ⟶ T') (bci : T' ⟶ T₁) (k : ℕ) (hbb : bci ≫ bc = k • 𝟙 T') (ι' : S' ⟶ T') [Mono ι']
     (lf : A ⟶ S') (hlf : lf ≫ ι' = eP.inv ≫ w ≫ bc) (eI : A' ≅ S') (ιS : S₂ ⟶ T₁)
@@ -198,14 +198,14 @@ theorem _root_.CategoryTheory.comp_eq_nsmul_of_factorizations' {𝒞 : Type*} [C
 
 /-- The isomorphism `CategoryTheory.ObjectProperty.liftWhiskerIso` commutes with the
 endomorphisms induced by an endomorphism of the tower. -/
-theorem _root_.CategoryTheory.ObjectProperty.liftWhiskerIso_inv_naturality {C C₁ C₂ D J : Type*}
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.liftWhiskerIso_inv_naturality {C C₁ C₂ D J : Type*}
     [Category* C] [Category* C₁] [Category* C₂] [Category* D] [Category* J] (P : ObjectProperty C)
     (T : J ⥤ C) (hT : ∀ j, P (T.obj j)) (α : T ⟶ T) {F₁ : C ⥤ C₁} {F₂ : C₁ ⥤ D} {G₁ : C ⥤ C₂}
     {G₂ : C₂ ⥤ D} (β : P.ι ⋙ F₁ ⋙ F₂ ≅ P.ι ⋙ G₁ ⋙ G₂) :
-    Functor.whiskerRight (Functor.whiskerRight α G₁) G₂ ≫ (P.liftWhiskerIso T hT β).inv =
-      (P.liftWhiskerIso T hT β).inv ≫ Functor.whiskerRight (Functor.whiskerRight α F₁) F₂ := by
+    Functor.whiskerRight (Functor.whiskerRight α G₁) G₂ ≫ ((CategoryTheory.ObjectProperty.liftWhiskerIso P T hT β)).inv =
+      ((CategoryTheory.ObjectProperty.liftWhiskerIso P T hT β)).inv ≫ Functor.whiskerRight (Functor.whiskerRight α F₁) F₂ := by
   ext j
-  simp only [Functor.comp_obj, Functor.whiskerRight_twice, ObjectProperty.liftWhiskerIso,
+  simp only [Functor.comp_obj, Functor.whiskerRight_twice, CategoryTheory.ObjectProperty.liftWhiskerIso,
     ObjectProperty.liftCompιIso, Iso.refl_symm, Functor.isoWhiskerRight_refl, Iso.refl_trans,
     Iso.trans_inv, Iso.symm_inv, Functor.isoWhiskerLeft_inv, Category.assoc,
     Functor.isoWhiskerRight_inv, Iso.refl_inv, Functor.whiskerRight_id', Category.comp_id,
@@ -218,7 +218,7 @@ theorem _root_.CategoryTheory.ObjectProperty.liftWhiskerIso_inv_naturality {C C�
 /-- The shape of the compatibility of the base change morphism with endomorphisms, on the towers
 of levels: a factorisation `lf` of `eP.inv ≫ w ≫ bc` through a monomorphism `ι'` commutes with
 endomorphisms compatible with `eP`, `w`, `bc` and `ι'`. -/
-theorem _root_.CategoryTheory.comp_eq_comp_of_factorizations {𝒞 : Type*} [Category* 𝒞]
+theorem _root_.Stacks.CategoryTheory.comp_eq_comp_of_factorizations {𝒞 : Type*} [Category* 𝒞]
     {A A₀ T₁ T' S' A' : 𝒞} (eP : A₀ ≅ A) (w : A₀ ⟶ T₁) (bc : T₁ ⟶ T') (ι' : S' ⟶ T') [Mono ι']
     (lf : A ⟶ S') (hlf : lf ≫ ι' = eP.inv ≫ w ≫ bc) (eI : A' ≅ S') (p : A ⟶ A) (p₀ : A₀ ⟶ A₀)
     (hp : p₀ ≫ eP.hom = eP.hom ≫ p) (E : T₁ ⟶ T₁) (hw : p₀ ≫ w = w ≫ E) (E' : T' ⟶ T')
@@ -235,23 +235,23 @@ theorem _root_.CategoryTheory.comp_eq_comp_of_factorizations {𝒞 : Type*} [Cat
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
   etaleModuleInverseImage_preservesFiniteLimits
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  {U W U' V : B.Scheme} [IsNoetherian U.obj] [IsNoetherian W.obj] [IsNoetherian U'.obj]
-  [IsNoetherian V.obj] (g : U ⟶ W)
+  {U W U' V : B.Scheme} [AlgebraicGeometry.IsNoetherian U.obj] [AlgebraicGeometry.IsNoetherian W.obj] [AlgebraicGeometry.IsNoetherian U'.obj]
+  [AlgebraicGeometry.IsNoetherian V.obj] (g : U ⟶ W)
   [LocallyOfFiniteType (B.inclusion.map g)] [QuasiCompact (B.inclusion.map g)]
-  [IsSeparated (B.inclusion.map g)] (jg : CompactificationOf (Over.mk (B.inclusion.map g)))
+  [IsSeparated (B.inclusion.map g)] (jg : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g)))
   (g' : U' ⟶ V) [LocallyOfFiniteType (B.inclusion.map g')] [QuasiCompact (B.inclusion.map g')]
-  [IsSeparated (B.inclusion.map g')] (jg' : CompactificationOf (Over.mk (B.inclusion.map g')))
+  [IsSeparated (B.inclusion.map g')] (jg' : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g')))
   (jU : U' ⟶ U) (jV : V ⟶ W)
   (hpb : IsPullback (B.inclusion.map jU) (B.inclusion.map g') (B.inclusion.map g)
     (B.inclusion.map jV))
@@ -334,11 +334,11 @@ theorem LAdicSheaf.lowerShriekTowerBaseChange_whiskered_comp (r : ℤ) :
         (lowerShriekHomology ℤ_[ℓ] (B.inclusion.map g') jg' r) =
       (ℓ ^ (LAdicSheaf.torsionBound K + LAdicSheaf.torsionBound (LAdicSheaf.inverseImage jU K))) •
           𝟙 _ := by
-  refine (Functor.whiskerRight_comp₄ _ _ _ _ _).trans ?_
+  refine (CategoryTheory.Functor.whiskerRight_comp₄ _ _ _ _ _).trans ?_
   rw [← Category.assoc (LAdicSheaf.padicTowerMap _), ← LAdicSheaf.padicTowerMap_comp,
     LAdicSheaf.flatModelBaseChange_comp_inv, LAdicSheaf.padicTowerMap_nsmul,
     LAdicSheaf.padicTowerMap_id, Preadditive.nsmul_comp, Category.id_comp,
-    Preadditive.comp_nsmul, Iso.hom_inv_id, Functor.whiskerRight_nsmul_of_additive,
+    Preadditive.comp_nsmul, Iso.hom_inv_id, CategoryTheory.Functor.whiskerRight_nsmul_of_additive,
     Functor.whiskerRight_id']
 
 omit [AlgebraicGeometry.IsNoetherian V.obj] [LocallyOfFiniteType (B.inclusion.map g')]
@@ -375,7 +375,7 @@ theorem LAdicSheaf.lowerShriekTowerBaseChange_whiskered_inv_comp (r : ℤ) :
   refine (Functor.whiskerRight_comp _ _ _).symm.trans ?_
   rw [← LAdicSheaf.padicTowerMap_comp, LAdicSheaf.flatModelBaseChange_inv_comp,
     LAdicSheaf.padicTowerMap_nsmul, LAdicSheaf.padicTowerMap_id,
-    Functor.whiskerRight_nsmul_of_additive, Functor.whiskerRight_id']
+    CategoryTheory.Functor.whiskerRight_nsmul_of_additive, Functor.whiskerRight_id']
 
 omit [AlgebraicGeometry.IsNoetherian W.obj] [LocallyOfFiniteType (B.inclusion.map g)]
   [QuasiCompact (B.inclusion.map g)] [IsSeparated (B.inclusion.map g)] in
@@ -386,7 +386,7 @@ theorem LAdicSheaf.lowerShriekTowerBaseChange_comp_inv (r : ℤ) :
       (ℓ ^ (LAdicSheaf.torsionBound K + LAdicSheaf.torsionBound (LAdicSheaf.inverseImage jU K))) •
         𝟙 _ := by
   rw [LAdicSheaf.lowerShriekTowerBaseChange, LAdicSheaf.lowerShriekTowerBaseChangeInv]
-  exact Iso.inv_comp_comp_hom_eq_nsmul _ _ _ _ _ _
+  exact CategoryTheory.Iso.inv_comp_comp_hom_eq_nsmul _ _ _ _ _ _
     (LAdicSheaf.lowerShriekTowerBaseChange_whiskered_comp B ℓ g' jg' jU K r)
 
 omit [AlgebraicGeometry.IsNoetherian W.obj] [LocallyOfFiniteType (B.inclusion.map g)]
@@ -398,7 +398,7 @@ theorem LAdicSheaf.lowerShriekTowerBaseChangeInv_comp (r : ℤ) :
       (ℓ ^ (LAdicSheaf.torsionBound K + LAdicSheaf.torsionBound (LAdicSheaf.inverseImage jU K))) •
         𝟙 _ := by
   rw [LAdicSheaf.lowerShriekTowerBaseChange, LAdicSheaf.lowerShriekTowerBaseChangeInv]
-  exact Iso.comp_hom_comp_inv_eq_nsmul _ _ _ _ _ _
+  exact CategoryTheory.Iso.comp_hom_comp_inv_eq_nsmul _ _ _ _ _ _
     (LAdicSheaf.lowerShriekTowerBaseChange_whiskered_inv_hom B ℓ g' jg' jU K r)
     (LAdicSheaf.lowerShriekTowerBaseChange_whiskered_inv_comp B ℓ g' jg' jU K r)
 
@@ -456,7 +456,7 @@ theorem LAdicSheaf.lowerShriekTowerBaseChange_naturality (φ : K ⟶ K) (r : ℤ
         (LAdicSheaf.torsionFreeModelMap φ (LAdicSheaf.torsionBound K)))
         (etaleModuleInverseImage.{u, 0} ℤ_[ℓ] (B.inclusion.map jU)))
         (lowerShriekHomology ℤ_[ℓ] (B.inclusion.map g') jg' r) :=
-    ObjectProperty.liftWhiskerIso_inv_naturality (IsLPowerTorsion ℓ U.obj)
+    CategoryTheory.ObjectProperty.liftWhiskerIso_inv_naturality (IsLPowerTorsion ℓ U.obj)
       (LAdicSheaf.padicTower B U ℓ (LAdicSheaf.flatModel B ℓ K))
       (fun m => ⟨m.unop + 1, LAdicSheaf.padicTower_annihilated B U ℓ _ m.unop⟩)
       (LAdicSheaf.padicTowerMap (LAdicSheaf.torsionFreeModelMap φ (LAdicSheaf.torsionBound K)))
@@ -564,7 +564,7 @@ theorem LAdicSheaf.higherDirectImageShriekBaseChangeHom_comp_inv :
     LAdicSheaf.higherDirectImageShriekBaseChangeHom, LAdicSheaf.higherDirectImageShriekHom,
     LAdicSheaf.padicTowerMap_homOfPadicTower, LAdicSheaf.higherDirectImageShriekBaseChangeInv,
     LAdicSheaf.padicTowerMap_homOfPadicTower]
-  exact comp_eq_nsmul_of_factorizations
+  exact CategoryTheory.comp_eq_nsmul_of_factorizations
     (LAdicSheaf.padicTowerInverseImageIso B ℓ jV (LAdicSheaf.higherDirectImageShriek B ℓ g jg K r))
     _ _ _ _ (LAdicSheaf.lowerShriekTowerBaseChange_comp_inv B ℓ g jg g' jg' jU jV hpb K r)
     (LAdicSheaf.lowerShriekTowerLES B ℓ g' jg' (LAdicSheaf.inverseImage jU K) r).stableImageι _
@@ -596,7 +596,7 @@ theorem LAdicSheaf.higherDirectImageShriekBaseChangeInv_comp :
     LAdicSheaf.higherDirectImageShriekBaseChangeHom, LAdicSheaf.higherDirectImageShriekHom,
     LAdicSheaf.padicTowerMap_homOfPadicTower, LAdicSheaf.higherDirectImageShriekBaseChangeInv,
     LAdicSheaf.padicTowerMap_homOfPadicTower]
-  exact comp_eq_nsmul_of_factorizations'
+  exact CategoryTheory.comp_eq_nsmul_of_factorizations'
     (LAdicSheaf.padicTowerInverseImageIso B ℓ jV (LAdicSheaf.higherDirectImageShriek B ℓ g jg K r))
     _ _ _ _ (LAdicSheaf.lowerShriekTowerBaseChangeInv_comp B ℓ g jg g' jg' jU jV hpb K r)
     (LAdicSheaf.lowerShriekTowerLES B ℓ g' jg' (LAdicSheaf.inverseImage jU K) r).stableImageι _
@@ -648,7 +648,7 @@ theorem LAdicSheaf.higherDirectImageShriekBaseChangeHom_naturality (φ : K ⟶ K
     LAdicSheaf.higherDirectImageShriekEnd_of_condition B ℓ g' jg' (LAdicSheaf.inverseImage jU K) r
       hcond' (LAdicSheaf.inverseImageMap jU φ),
     LAdicSheaf.padicTowerMap_homOfPadicTower]
-  exact comp_eq_comp_of_factorizations
+  exact CategoryTheory.comp_eq_comp_of_factorizations
     (LAdicSheaf.padicTowerInverseImageIso B ℓ jV (LAdicSheaf.higherDirectImageShriek B ℓ g jg K r))
     _ _ (LAdicSheaf.lowerShriekTowerLES B ℓ g' jg' (LAdicSheaf.inverseImage jU K) r).stableImageι _
     ((LAdicSheaf.lowerShriekTowerLES B ℓ g' jg' (LAdicSheaf.inverseImage jU K) r).liftStableImage_ι

@@ -88,19 +88,21 @@ assumption rather than silently used.
 * [Stacks Project, Tag 0H14](https://stacks.math.columbia.edu/tag/0H14)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedLowerShriek
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] isContinuous_inclusion' isCocontinuous_inclusion'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 /-- Global sections of abelian sheaves on the flat-fppf site form an additive functor: the
@@ -132,16 +134,16 @@ of abelian sheaves whose derived sections vanish on a covering family is zero. -
 theorem isZero_restriction_of_isZero_derivedSections_flatAffine
     (K : DerivedCategory (Sheaf (fppfTopology B S hS 𝒳) AddCommGrpCat.{u + 1}))
     (hgen : ∀ x : ObjectProperty.FullSubcategory (objectProperty B S hS 𝒳),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x.obj)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x.obj)) →
       DerivedLowerShriekComputesFlatGenerator B S hS 𝒳 x)
     (hK : ∀ x : 𝒳.val.val.obj, flatObject B S hS 𝒳.val x →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) →
       IsZero ((derivedSectionsFppf B S hS 𝒳 x).obj K)) :
     IsZero ((Stacks.Cohomology.DerivedLowerShriek.derivedAbelianRestriction.{u + 1}
       (inclusionTopology B S hS 𝒳) (fppfTopology B S hS 𝒳)
       (objectProperty B S hS 𝒳).ι).obj K) := by
-  have hP : (inclusionTopology B S hS 𝒳).IsCoveringFamily
-      (fun x => IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x.obj))) := by
+  have hP : (CategoryTheory.GrothendieckTopology.IsCoveringFamily (inclusionTopology B S hS 𝒳)
+      (fun x => AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x.obj)))) := by
     rw [inclusionTopology_eq_topology]
     exact isCoveringFamily_isAffine B S hS 𝒳
   refine Stacks.Cohomology.DerivedSectionsVanishing.isZero_of_isZero_derivedAbelianSections.{u + 1}
@@ -151,3 +153,4 @@ theorem isZero_restriction_of_isZero_derivedSections_flatAffine
 end AlgebraicGeometry.Stack.FlatFppf
 
 end
+end Stacks

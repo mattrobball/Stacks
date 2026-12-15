@@ -37,6 +37,7 @@ so.
   it is bounded below when the locally given objects on the summands are uniformly so.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.LocallyGiven.summandRestrictionB_additive
 attribute [local instance]
   AlgebraicGeometry.RingedSite.LocallyGiven.summandRestrictionB_preservesFiniteColimits
@@ -53,7 +54,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open CategoryTheory.SimplicialSemiRepresentable
 
 universe u uB vB
@@ -112,7 +113,7 @@ def SummandIdentification.ofIso
       (((situation X.J (G.image L)).derivedComponentModuleRestriction
         (structureSheaf X (G.image L)) n).mapIso ε) ≪≫ σ.iso n i
   comm {m n} φ i :=
-    summandIdentification_ofIso_chase
+    CategoryTheory.summandIdentification_ofIso_chase
       ((situation X.J (G.image L)).derivedTransitionPullback (structureSheaf X (G.image L)) φ)
       (G.summandDerivedRestriction L n i) (G.summandDerivedRestriction L m ((L.map φ.op).f i))
       (G.restriction ((L.map φ.op).φ i))
@@ -162,7 +163,7 @@ def SummandIdentification.ofObjIso
     (G.withObj obj' rho' cocycle').SummandIdentification L E where
   iso n i := σ.iso n i ≪≫ θ _
   comm {m n} φ i :=
-    summandIdentification_ofObjIso_chase (G.restriction ((L.map φ.op).φ i)) _ (σ.iso n i).hom _
+    CategoryTheory.summandIdentification_ofObjIso_chase (G.restriction ((L.map φ.op).φ i)) _ (σ.iso n i).hom _
       (σ.iso m ((L.map φ.op).f i)).hom (G.rho ((L.map φ.op).φ i)).hom (θ _).hom (θ _).hom
       (rho' ((L.map φ.op).φ i)).hom (σ.comm φ i) (hθ φ i)
 
@@ -178,7 +179,7 @@ theorem SummandIdentification.restriction_map_comp_rho
         ((σ.iso m ((L.map φ.op).f i)).inv ≫ (σ'.iso m ((L.map φ.op).f i)).hom) ≫
         (rho' ((L.map φ.op).φ i)).hom =
       (G.rho ((L.map φ.op).φ i)).hom ≫ (σ.iso n i).inv ≫ (σ'.iso n i).hom :=
-  summandIdentification_comparison_chase (G.restriction ((L.map φ.op).φ i)) _
+  CategoryTheory.summandIdentification_comparison_chase (G.restriction ((L.map φ.op).φ i)) _
     ((G.summandDerivedPullbackIso L φ i).app _) (σ.iso m ((L.map φ.op).f i))
     (σ'.iso m ((L.map φ.op).f i)) (σ.iso n i) (σ'.iso n i) _ _ (σ.comm φ i) (σ'.comm φ i)
 
@@ -199,9 +200,9 @@ theorem SummandIdentification.isZero_homology
       have := G.summandRestrictionB_preservesFiniteLimits L n i
       have := G.summandRestrictionB_preservesFiniteColimits L n i
       exact (h n i).of_iso ((G.summandRestrictionB L n i).mapIso
-          ((((situation X.J (G.image L)).componentModulesRestriction
-            (structureSheaf X (G.image L)) n).mapDerivedCategoryHomologyFunctorIso q).app E).symm ≪≫
-        (((G.summandRestrictionB L n i).mapDerivedCategoryHomologyFunctorIso q).app
+          (((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso ((situation X.J (G.image L)).componentModulesRestriction
+            (structureSheaf X (G.image L)) n) q)).app E).symm ≪≫
+        (((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (G.summandRestrictionB L n i) q)).app
           ((((situation X.J (G.image L)).componentModulesRestriction
             (structureSheaf X (G.image L)) n).mapDerivedCategory).obj E)).symm ≪≫
         (DerivedCategory.homologyFunctor _ q).mapIso (σ.iso n i))
@@ -220,3 +221,4 @@ theorem SummandIdentification.isBoundedBelow_of_summands
 end AlgebraicGeometry.RingedSite.LocallyGiven
 
 end
+end Stacks

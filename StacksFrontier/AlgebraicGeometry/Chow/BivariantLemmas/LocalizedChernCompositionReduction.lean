@@ -61,7 +61,7 @@ as soon as every integral scheme `T` locally of finite type over `Y` admits a pr
 `T' ⟶ T` on whose fundamental class they agree, in every degree. -/
 theorem BivariantClass.eq_of_forall_birational_cap_eq
     {c d : BivariantClass C (gysinSystemOfInvertible C) sW sY f hf p}
-    (h : ∀ {T : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] [IsIntegral T],
+    (h : ∀ {T : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] [AlgebraicGeometry.IsIntegral T],
       ∃ (T' : Scheme.{u}) (b : T' ⟶ T) (hb : IsProper b),
         letI := hb
         AlgebraicGeometry.IsBirational b ∧
@@ -224,7 +224,7 @@ def CompositionIsoCase : Prop :=
     (D : ConormalCompatibleVirtualNormalBundles i j) (p q : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} D.bundleZY.bundle p]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} D.bundleYX.bundle q]
-    [IsIntegral X] [IsIso j] (k : ℤ),
+    [AlgebraicGeometry.IsIntegral X] [IsIso j] (k : ℤ),
     CompositionFormulaAt C sZ sY sX hi hj D p q (𝟙 X) k (fundamentalChowClass C (𝟙 X ≫ sX) k)
 
 /-- **The case `Y` an effective Cartier divisor of the proof of Stacks 0FEC**: the composition
@@ -237,7 +237,7 @@ def CompositionCartierCase : Prop :=
     (D : ConormalCompatibleVirtualNormalBundles i j) (p q : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} D.bundleZY.bundle p]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} D.bundleYX.bundle q]
-    [IsIntegral X] (_ : Stacks.Divisors.IsEffectiveCartierDivisor j.ker) (k : ℤ),
+    [AlgebraicGeometry.IsIntegral X] (_ : Stacks.Divisors.IsEffectiveCartierDivisor j.ker) (k : ℤ),
     CompositionFormulaAt C sZ sY sX hi hj D p q (𝟙 X) k (fundamentalChowClass C (𝟙 X ≫ sX) k)
 
 variable {C} {Z Y X : Scheme.{u}} (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ]
@@ -270,7 +270,7 @@ theorem virtualNormalGysinClass_eq_compositeVirtualNormalGysinClass_of_cases
   intro T g _ _
   have : IsLocallyNoetherian T := LocallyOfFiniteType.isLocallyNoetherian (g ≫ sX)
   -- the formula along `b ≫ g` from the formula for the base change over `T'`
-  have key : ∀ {T' : Scheme.{u}} (b : T' ⟶ T) [LocallyOfFiniteType b] [IsIntegral T'],
+  have key : ∀ {T' : Scheme.{u}} (b : T' ⟶ T) [LocallyOfFiniteType b] [AlgebraicGeometry.IsIntegral T'],
       (IsIso (pullback.snd j (b ≫ g)) ∨
         Stacks.Divisors.IsEffectiveCartierDivisor (pullback.snd j (b ≫ g)).ker) →
       ∀ k : ℤ, CompositionFormulaAt C sZ sY sX hi hj D p q (b ≫ g) k

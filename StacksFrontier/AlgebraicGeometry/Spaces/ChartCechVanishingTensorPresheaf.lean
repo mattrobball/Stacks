@@ -133,8 +133,8 @@ end Stacks.CechSite
 
 namespace AlgebraicGeometry.Space.SmallEtale
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (W : SmallEtale B S hS F)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)
 
 /-- **An iterated fibre product, in the slice at `W`, of a family of affine charts over an
 affine chart is again an affine chart.**
@@ -153,40 +153,42 @@ The argument is the one of `isAffine_chartScheme_piObj`: the functor taking an o
 slice to the scheme of its chart preserves the fibre products of the family, by
 `Stacks.Sites.preservesLimit_fibreProducts_overPost`, so the product is carried to a finite
 product of schemes affine over the affine `chartScheme W`, which is affine. -/
-theorem isAffine_chartScheme_sliceHypercover_piObj (hW : IsAffine (chartScheme W))
-    (E : PreZeroHypercover.{max u m} W) (haff : ∀ i, IsAffine (chartScheme (E.X i)))
+theorem _root_.Stacks.AlgebraicGeometry.Space.SmallEtale.isAffine_chartScheme_sliceHypercover_piObj (hW : IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme W))
+    (E : PreZeroHypercover.{max u m} W) (haff : ∀ i, IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme (E.X i)))
     (p : ℕ) (i : Fin (p + 1) → E.I₀) :
     letI : HasFiniteLimits (Over W) := hasFiniteLimits_of_hasTerminal_and_pullbacks
     letI : HasFiniteLimits (Over (Over.mk (𝟙 W))) :=
       hasFiniteLimits_of_hasTerminal_and_pullbacks
-    IsAffine (chartScheme
-      (∏ᶜ (fun a ↦ Over.mk ((sliceHypercoverFreeIndex B S hS F W E).f (i a)))).left.left) := by
+    IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme
+      (∏ᶜ (fun a ↦ Over.mk ((Stacks.AlgebraicGeometry.Space.SmallEtale.sliceHypercoverFreeIndex B S hS F W E).f (i a)))).left.left) := by
   let : HasFiniteLimits (Over W) := hasFiniteLimits_of_hasTerminal_and_pullbacks
   let : HasFiniteLimits (Over (Over.mk (𝟙 W))) :=
     hasFiniteLimits_of_hasTerminal_and_pullbacks
   let v : Over W ⥤ Scheme.{u} :=
-    Over.forget W ⋙ SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS
+    Over.forget W ⋙ Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS
   let A : Fin (p + 1) → Over (Over.mk (𝟙 W)) :=
-    fun a ↦ Over.mk ((sliceHypercoverFreeIndex B S hS F W E).f (i a))
+    fun a ↦ Over.mk ((Stacks.AlgebraicGeometry.Space.SmallEtale.sliceHypercoverFreeIndex B S hS F W E).f (i a))
   let _ : IsAffine (v.obj (Over.mk (𝟙 W))) := hW
   let _ : PreservesLimit (Discrete.functor A) (Over.post (X := Over.mk (𝟙 W)) v) :=
-    Stacks.Sites.preservesLimit_fibreProducts_overPost v (sliceHypercoverFreeIndex B S hS F W E)
+    Stacks.Sites.preservesLimit_fibreProducts_overPost v (Stacks.AlgebraicGeometry.Space.SmallEtale.sliceHypercoverFreeIndex B S hS F W E)
       (fun _ _ _ ↦ inferInstance) (fun _ _ _ ↦ inferInstance) p i
-  have haffhom : ∀ a, IsAffineHom ((Over.post (X := Over.mk (𝟙 W)) v).obj (A a)).hom := fun a ↦ by
+  have haffhom : ∀ a, _root_.AlgebraicGeometry.IsAffineHom
+      ((Over.post (X := Over.mk (𝟙 W)) v).obj (A a)).hom := fun a ↦ by
     let _ : IsAffine ((Over.post (X := Over.mk (𝟙 W)) v).obj (A a)).left := haff (i a)
     exact isAffineHom_of_isAffine _
-  let _ : IsAffineHom (∏ᶜ (fun a ↦ (Over.post (X := Over.mk (𝟙 W)) v).obj (A a))).hom :=
-    isAffineHom_over_finiteProduct _ haffhom
+  let _ : _root_.AlgebraicGeometry.IsAffineHom
+      (∏ᶜ (fun a ↦ (Over.post (X := Over.mk (𝟙 W)) v).obj (A a))).hom :=
+    Stacks.AlgebraicGeometry.isAffineHom_over_finiteProduct _ haffhom
   have haffprod : IsAffine (∏ᶜ (fun a ↦ (Over.post (X := Over.mk (𝟙 W)) v).obj (A a))).left :=
     isAffine_of_isAffineHom (∏ᶜ (fun a ↦ (Over.post (X := Over.mk (𝟙 W)) v).obj (A a))).hom
-  have e : chartScheme (∏ᶜ A).left.left ≅
+  have e : Stacks.AlgebraicGeometry.Space.chartScheme (∏ᶜ A).left.left ≅
       (∏ᶜ (fun a ↦ (Over.post (X := Over.mk (𝟙 W)) v).obj (A a))).left :=
     (Over.forget (v.obj (Over.mk (𝟙 W)))).mapIso
       (PreservesProduct.iso (Over.post (X := Over.mk (𝟙 W)) v) A)
   exact IsAffine.of_isIso e.hom
 
 /-- The comparison map of a functor preserving the pullbacks along a family is invertible. -/
-private theorem isIso_cechProductMapOfFunctor_of_pullbacks {C D : Type*} [Category* C]
+private theorem _root_.Stacks.AlgebraicGeometry.Space.SmallEtale.isIso_cechProductMapOfFunctor_of_pullbacks {C D : Type*} [Category* C]
     [Category* D] (u : C ⥤ D) {U : C} (E : PreZeroHypercover U)
     [∀ (j : E.I₀) ⦃W : C⦄ (g : W ⟶ U), HasPullback (E.f j) g]
     [∀ (j : E.I₀) ⦃W : C⦄ (g : W ⟶ U), PreservesLimit (cospan (E.f j) g) u]
@@ -230,58 +232,58 @@ fibre products of the members, those are affine by
 `AlgebraicGeometry.Space.SmallEtale.isAffine_chartScheme_sliceHypercover_piObj`, and
 `Stacks.CechSite.isIso_cechComplexFunctor_map` turns the pointwise invertibility into the
 isomorphism of Čech complexes that the transport needs. -/
-theorem isZero_cechCohomology_succ_of_overTensorPresheafIso
-    (hW : IsAffine (chartScheme W))
+theorem _root_.Stacks.AlgebraicGeometry.Space.SmallEtale.isZero_cechCohomology_succ_of_overTensorPresheafIso
+    (hW : IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme W))
     (E : PreZeroHypercover.{max u m} W) (hfin : Finite E.I₀)
-    (haff : ∀ i, IsAffine (chartScheme (E.X i)))
-    (hcov : E.sieve₀ ∈ topology B S hS F W)
+    (haff : ∀ i, IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme (E.X i)))
+    (hcov : E.sieve₀ ∈ Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F W)
     (M : Type m) [AddCommGroup M]
-    [Module (Scheme.Γ.obj (op (chartScheme W)) : Type u) M]
-    (P : (SmallEtale B S hS F)ᵒᵖ ⥤ AddCommGrpCat.{max u m})
-    (τ : (sliceToOver B S hS F W).op ⋙ overTensorPresheaf (chartScheme W) M ⟶
+    [Module (Scheme.Γ.obj (op (Stacks.AlgebraicGeometry.Space.chartScheme W)) : Type u) M]
+    (P : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)ᵒᵖ ⥤ AddCommGrpCat.{max u m})
+    (τ : (Stacks.AlgebraicGeometry.Space.SmallEtale.sliceToOver B S hS F W).op ⋙ Stacks.AlgebraicGeometry.overTensorPresheaf (Stacks.AlgebraicGeometry.Space.chartScheme W) M ⟶
       (Over.forget W).op ⋙ P)
-    (hτ : ∀ Z : Over W, IsAffine (chartScheme Z.left) → IsIso (τ.app (op Z)))
+    (hτ : ∀ Z : Over W, IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme Z.left) → IsIso (τ.app (op Z)))
     (p : ℕ) (hp : 0 < p) :
     letI : HasFiniteLimits (Over W) := hasFiniteLimits_of_hasTerminal_and_pullbacks
     IsZero (cechCohomology E P p) := by
   let : HasFiniteLimits (Over W) := hasFiniteLimits_of_hasTerminal_and_pullbacks
-  let : IsAffine (chartScheme W) := hW
+  let : IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme W) := hW
   let : HasFiniteLimits (Over (Over.mk (𝟙 W))) := hasFiniteLimits_of_hasTerminal_and_pullbacks
-  let : IsAffine ((sliceToOver B S hS F W).obj (Over.mk (𝟙 W))).left := hW
-  let : HasFiniteLimits (Over ((sliceToOver B S hS F W).obj (Over.mk (𝟙 W)))) :=
+  let : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.sliceToOver B S hS F W).obj (Over.mk (𝟙 W))).left := hW
+  let : HasFiniteLimits (Over ((Stacks.AlgebraicGeometry.Space.SmallEtale.sliceToOver B S hS F W).obj (Over.mk (𝟙 W)))) :=
     hasFiniteLimits_of_hasTerminal_and_pullbacks
   -- The products the Čech complex of the pushed-down family needs sit over
   -- `(Over.forget W).obj (Over.mk (𝟙 W))`, which is `W` but not syntactically so.
   let hpW : ∀ (n : ℕ)
-      (i : Fin (n + 1) → ((sliceHypercoverFreeIndex B S hS F W E).map (Over.forget W)).I₀),
+      (i : Fin (n + 1) → ((Stacks.AlgebraicGeometry.Space.SmallEtale.sliceHypercoverFreeIndex B S hS F W E).map (Over.forget W)).I₀),
       HasProduct (fun a ↦
-        Over.mk (((sliceHypercoverFreeIndex B S hS F W E).map (Over.forget W)).f (i a))) :=
+        Over.mk (((Stacks.AlgebraicGeometry.Space.SmallEtale.sliceHypercoverFreeIndex B S hS F W E).map (Over.forget W)).f (i a))) :=
     fun n i ↦ (inferInstance : HasProduct (fun a ↦ Over.mk (E.f (i a))))
-  have hforget := isIso_cechProductMapOfFunctor_of_pullbacks (Over.forget W)
-    (sliceHypercoverFreeIndex B S hS F W E)
-  have hslice := isIso_cechProductMapOfFunctor_of_pullbacks (sliceToOver B S hS F W)
-    (sliceHypercoverFreeIndex B S hS F W E)
-  have hslicezero : IsZero (cechCohomology (sliceHypercoverFreeIndex B S hS F W E)
-      ((sliceToOver B S hS F W).op ⋙ overTensorPresheaf (chartScheme W) M) p) :=
-    (isZero_cechCohomology_succ_overTensorPresheaf (chartScheme W) M
-      (sliceToOver_obj_mk_id_hom B S hS F W) .etale
-      ((sliceHypercoverFreeIndex B S hS F W E).map (sliceToOver B S hS F W))
-      (isStandardCovering_sliceHypercoverFreeIndex_map B S hS F W hW E hfin haff hcov) p
-      hp).of_iso (cechCohomologyIsoOfFunctor (sliceToOver B S hS F W)
-      (sliceHypercoverFreeIndex B S hS F W E)
-      (overTensorPresheaf (chartScheme W) M) hslice p).symm
+  have hforget := Stacks.AlgebraicGeometry.Space.SmallEtale.isIso_cechProductMapOfFunctor_of_pullbacks (Over.forget W)
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.sliceHypercoverFreeIndex B S hS F W E)
+  have hslice := Stacks.AlgebraicGeometry.Space.SmallEtale.isIso_cechProductMapOfFunctor_of_pullbacks (Stacks.AlgebraicGeometry.Space.SmallEtale.sliceToOver B S hS F W)
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.sliceHypercoverFreeIndex B S hS F W E)
+  have hslicezero : IsZero (cechCohomology (Stacks.AlgebraicGeometry.Space.SmallEtale.sliceHypercoverFreeIndex B S hS F W E)
+      ((Stacks.AlgebraicGeometry.Space.SmallEtale.sliceToOver B S hS F W).op ⋙ Stacks.AlgebraicGeometry.overTensorPresheaf (Stacks.AlgebraicGeometry.Space.chartScheme W) M) p) :=
+    (Stacks.AlgebraicGeometry.isZero_cechCohomology_succ_overTensorPresheaf (Stacks.AlgebraicGeometry.Space.chartScheme W) M
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.sliceToOver_obj_mk_id_hom B S hS F W) .etale
+      ((Stacks.AlgebraicGeometry.Space.SmallEtale.sliceHypercoverFreeIndex B S hS F W E).map (Stacks.AlgebraicGeometry.Space.SmallEtale.sliceToOver B S hS F W))
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.isStandardCovering_sliceHypercoverFreeIndex_map B S hS F W hW E hfin haff hcov) p
+      hp).of_iso (cechCohomologyIsoOfFunctor (Stacks.AlgebraicGeometry.Space.SmallEtale.sliceToOver B S hS F W)
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.sliceHypercoverFreeIndex B S hS F W E)
+      (Stacks.AlgebraicGeometry.overTensorPresheaf (Stacks.AlgebraicGeometry.Space.chartScheme W) M) hslice p).symm
   have hτiso : IsIso ((Stacks.CechSite.cechComplexFunctor
-      (sliceHypercoverFreeIndex B S hS F W E)).map τ) :=
-    isIso_cechComplexFunctor_map (sliceHypercoverFreeIndex B S hS F W E) τ fun n i ↦
-      hτ _ (isAffine_chartScheme_sliceHypercover_piObj B S hS F W hW E haff n i)
-  have hcoeff : IsZero (cechCohomology (sliceHypercoverFreeIndex B S hS F W E)
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.sliceHypercoverFreeIndex B S hS F W E)).map τ) :=
+    isIso_cechComplexFunctor_map (Stacks.AlgebraicGeometry.Space.SmallEtale.sliceHypercoverFreeIndex B S hS F W E) τ fun n i ↦
+      hτ _ (Stacks.AlgebraicGeometry.Space.SmallEtale.isAffine_chartScheme_sliceHypercover_piObj B S hS F W hW E haff n i)
+  have hcoeff : IsZero (cechCohomology (Stacks.AlgebraicGeometry.Space.SmallEtale.sliceHypercoverFreeIndex B S hS F W E)
       ((Over.forget W).op ⋙ P) p) :=
     hslicezero.of_iso
       ((HomologicalComplex.homologyFunctor AddCommGrpCat.{max u m} (ComplexShape.up ℕ) p).mapIso
         (asIso ((Stacks.CechSite.cechComplexFunctor
-          (sliceHypercoverFreeIndex B S hS F W E)).map τ))).symm
+          (Stacks.AlgebraicGeometry.Space.SmallEtale.sliceHypercoverFreeIndex B S hS F W E)).map τ))).symm
   exact hcoeff.of_iso (cechCohomologyIsoOfFunctor (Over.forget W)
-    (sliceHypercoverFreeIndex B S hS F W E) P hforget p)
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.sliceHypercoverFreeIndex B S hS F W E) P hforget p)
 
 end AlgebraicGeometry.Space.SmallEtale
 

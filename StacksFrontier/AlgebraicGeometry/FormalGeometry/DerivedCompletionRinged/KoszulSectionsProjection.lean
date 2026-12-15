@@ -92,9 +92,10 @@ degreewise identity.
 * [Stacks Project, Tag 0BLX](https://stacks.math.columbia.edu/tag/0BLX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u u' v v' w
 
@@ -148,6 +149,7 @@ end Square
 end CategoryTheory.AlternatingCech
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 open scoped IsMulCommutative
 
@@ -193,7 +195,7 @@ end Exponents
 section Coefficients
 
 variable (X : RingedSite.{u, u, u}) {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **Multiplication by the monomial `∏_i f_i^{e_i}` on a sheaf of `𝒪`-modules.** At the
 structure sheaf this is `AlgebraicGeometry.RingedSite.koszulScalar`. -/
@@ -270,7 +272,7 @@ the subsets of `{1, …, r}` of cardinality `p`. -/
 def koszulPowerComplexOn
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (n : ℕ) :
     CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ :=
-  AlternatingCech.complex (koszulPowerFunctorOn X f M n)
+  CategoryTheory.AlternatingCech.complex (koszulPowerFunctorOn X f M n)
 
 /-- With coefficients in the structure sheaf, `koszulPowerComplexOn` is `koszulPowerComplex`. -/
 theorem koszulPowerComplexOn_unit (n : ℕ) :
@@ -293,7 +295,7 @@ def koszulPowerTransOn
 def koszulPowerComplexOnMap
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (n : ℕ) :
     koszulPowerComplexOn X f M n ⟶ koszulPowerComplexOn X f M (n + 1) :=
-  AlternatingCech.map (koszulPowerTransOn X f M n)
+  CategoryTheory.AlternatingCech.map (koszulPowerTransOn X f M n)
 
 /-- **The tower of Koszul complexes with coefficients in `M`** on the positive powers of
 `f_1, …, f_r`. The index `n` carries the exponent `n + 1`. -/
@@ -344,7 +346,7 @@ def moduleKoszulPowerFunctor (N : ModuleCat.{u} A) (n : ℕ) :
 /-- **The Koszul complex on `a_1^{n+1}, …, a_r^{n+1}` with coefficients in `N`.** -/
 def moduleKoszulPowerComplex (N : ModuleCat.{u} A) (n : ℕ) :
     CochainComplex (ModuleCat.{u} A) ℤ :=
-  AlternatingCech.complex (moduleKoszulPowerFunctor a N n)
+  CategoryTheory.AlternatingCech.complex (moduleKoszulPowerFunctor a N n)
 
 /-- **The map of systems from the `(n+1)`-st to the `(n+2)`-nd Koszul powers** on the module
 side: at the subset `S` it is multiplication by `a_S`. -/
@@ -364,7 +366,7 @@ def moduleKoszulPowerTrans (N : ModuleCat.{u} A) (n : ℕ) :
 /-- The map of Koszul complexes with coefficients in `N`. -/
 def moduleKoszulPowerComplexMap (N : ModuleCat.{u} A) (n : ℕ) :
     moduleKoszulPowerComplex a N n ⟶ moduleKoszulPowerComplex a N (n + 1) :=
-  AlternatingCech.map (moduleKoszulPowerTrans a N n)
+  CategoryTheory.AlternatingCech.map (moduleKoszulPowerTrans a N n)
 
 /-- **The tower of Koszul complexes on the positive powers of `a_1, …, a_r` with coefficients in
 `N`.** -/
@@ -481,9 +483,9 @@ def globalSectionsKoszulPowerComplexIso
     ((moduleGlobalSectionsOver X A ρ).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (koszulPowerComplexOn X (fun i => globalSectionOfSections (ρ (a i))) M n) ≅
       moduleKoszulPowerComplex a ((moduleGlobalSectionsOver X A ρ).obj M) n :=
-  AlternatingCech.mapComplexIso (moduleGlobalSectionsOver X A ρ)
+  CategoryTheory.AlternatingCech.mapComplexIso (moduleGlobalSectionsOver X A ρ)
       (koszulPowerFunctorOn X (fun i => globalSectionOfSections (ρ (a i))) M n) ≪≫
-    AlternatingCech.mapIso (globalSectionsKoszulPowerFunctorIso X A ρ a M n)
+    CategoryTheory.AlternatingCech.mapIso (globalSectionsKoszulPowerFunctorIso X A ρ a M n)
 
 /-- The forward map of `globalSectionsKoszulPowerComplexIso` is the composite of the comparison
 isomorphism for `AlternatingCech.complex` with the map induced by
@@ -491,9 +493,9 @@ isomorphism for `AlternatingCech.complex` with the map induced by
 theorem globalSectionsKoszulPowerComplexIso_hom
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (n : ℕ) :
     (globalSectionsKoszulPowerComplexIso X A ρ a M n).hom =
-      (AlternatingCech.mapComplexIso (moduleGlobalSectionsOver X A ρ)
+      (CategoryTheory.AlternatingCech.mapComplexIso (moduleGlobalSectionsOver X A ρ)
           (koszulPowerFunctorOn X (fun i => globalSectionOfSections (ρ (a i))) M n)).hom ≫
-        AlternatingCech.map (globalSectionsKoszulPowerFunctorIso X A ρ a M n).hom :=
+        CategoryTheory.AlternatingCech.map (globalSectionsKoszulPowerFunctorIso X A ρ a M n).hom :=
   rfl
 
 /-- The comparison is compatible with the transition maps of the two towers: on either side the
@@ -533,7 +535,7 @@ def globalSectionsKoszulPowerSystemMap
             (homOfLE n.le_succ) =
           moduleKoszulPowerComplexMap a ((moduleGlobalSectionsOver X A ρ).obj M) n from
         Functor.ofSequence_map_homOfLE_succ _ n]
-    exact AlternatingCech.mapComplexIso_trans_mapIso_map (moduleGlobalSectionsOver X A ρ)
+    exact CategoryTheory.AlternatingCech.mapComplexIso_trans_mapIso_map (moduleGlobalSectionsOver X A ρ)
       (koszulPowerTransOn X (fun i => globalSectionOfSections (ρ (a i))) M n)
       (globalSectionsKoszulPowerFunctorIso X A ρ a M n)
       (globalSectionsKoszulPowerFunctorIso X A ρ a M (n + 1))
@@ -564,3 +566,4 @@ end AlgebraicGeometry.RingedSite
 
 end
 
+end Stacks

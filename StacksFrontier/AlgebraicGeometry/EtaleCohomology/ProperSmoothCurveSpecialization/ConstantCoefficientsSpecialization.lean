@@ -31,10 +31,11 @@ by `Stacks.EtaleCohomology.CurveFamily.bijective_constantExtRestriction_of_stric
 * `AlgebraicGeometry.isIso_specializationMap_constantSheaf_of_smooth_of_isProper`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
@@ -53,17 +54,17 @@ fibre of the base change over the unique point of `Spec k`, whose dimension is t
 theorem topologicalKrullDim_pullback_le_of_forall_fiber_le {X S : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] {k : Type u} [Field k] (y : Spec (.of k) ⟶ S) (d : WithBot ℕ∞)
     (hdim : ∀ s : S, topologicalKrullDim (f.fiber s) ≤ d) :
-    topologicalKrullDim (pullback f y : Scheme.{u}) ≤ d := by
-  let fη : pullback f y ⟶ Spec (.of k) := pullback.snd f y
+    topologicalKrullDim (Limits.pullback f y : Scheme.{u}) ≤ d := by
+  let fη : Limits.pullback f y ⟶ Spec (.of k) := pullback.snd f y
   let o : Spec (.of k) := IsLocalRing.closedPoint k
   have hpre : ⇑fη ⁻¹' {o} = Set.univ :=
     Set.eq_univ_of_forall fun x => Subsingleton.elim _ _
-  have h₁ : topologicalKrullDim (pullback f y : Scheme.{u}) =
+  have h₁ : topologicalKrullDim (Limits.pullback f y : Scheme.{u}) =
       topologicalKrullDim (⇑fη ⁻¹' {o}) := by
     rw [hpre]
     exact (IsHomeomorph.topologicalKrullDim_eq _ (Homeomorph.Set.univ _).isHomeomorph).symm
   rw [h₁, ← IsHomeomorph.topologicalKrullDim_eq _ (fη.fiberHomeo o).isHomeomorph]
-  change fη.fiberDimension o ≤ d
+  change (AlgebraicGeometry.Scheme.Hom.fiberDimension fη o) ≤ d
   rw [congrFun (Scheme.Hom.fiberDimension_eq_of_isPullback (IsPullback.of_hasPullback f y)) o]
   exact hdim _
 
@@ -181,3 +182,4 @@ theorem isIso_specializationMap_constantSheaf_of_smooth_of_isProper [IsProper f]
 end AlgebraicGeometry
 
 end
+end Stacks

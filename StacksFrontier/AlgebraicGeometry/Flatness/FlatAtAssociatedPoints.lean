@@ -57,33 +57,35 @@ associated point of `F_s`, and flatness of `F_w` over `𝒪_{S, f w}` is flatnes
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The image of the closed point of `Spec 𝒪_{X, a}` in `Spec 𝒪_{X, b}` under the specialization
 map, followed by `Spec 𝒪_{X, b} → X`, is `a`. -/
-private theorem fromSpecStalk_comap_closedPoint {X : Scheme.{u}} {a b : X} (h : a ⤳ b) :
+private theorem fromSpecStalk_comap_closedPoint {X : AlgebraicGeometry.Scheme.{u}} {a b : X} (h : a ⤳ b) :
     X.fromSpecStalk b (PrimeSpectrum.comap (X.presheaf.stalkSpecializes h).hom
       (closedPoint (X.presheaf.stalk a))) = a := by
-  change (Spec.map (X.presheaf.stalkSpecializes h) ≫ X.fromSpecStalk b) (closedPoint _) = _
-  rw [Scheme.SpecMap_stalkSpecializes_fromSpecStalk, Scheme.fromSpecStalk_closedPoint]
+  change (AlgebraicGeometry.Spec.map (X.presheaf.stalkSpecializes h) ≫ X.fromSpecStalk b) (closedPoint _) = _
+  rw [AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk, AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint]
 
 /-- Every prime ideal `p` of the local ring `𝒪_{X, x}` is the contraction of the maximal ideal of
 `𝒪_{X, w}` along the specialization map, for some generalization `w` of `x`: the point `w` is the
 image of `p` under `Spec 𝒪_{X, x} → X`. -/
-theorem exists_specializes_comap_maximalIdeal_eq {X : Scheme.{u}} (x : X)
+theorem exists_specializes_comap_maximalIdeal_eq {X : AlgebraicGeometry.Scheme.{u}} (x : X)
     (p : Ideal (X.presheaf.stalk x)) [p.IsPrime] :
     ∃ (w : X) (h : w ⤳ x),
       (maximalIdeal (X.presheaf.stalk w)).comap (X.presheaf.stalkSpecializes h).hom = p := by
   let q : PrimeSpectrum (X.presheaf.stalk x) := ⟨p, inferInstance⟩
   have hw : X.fromSpecStalk x q ⤳ x := by
     have h : X.fromSpecStalk x q ∈ Set.range (X.fromSpecStalk x) := ⟨q, rfl⟩
-    rwa [Scheme.range_fromSpecStalk] at h
+    rwa [AlgebraicGeometry.Scheme.range_fromSpecStalk] at h
   refine ⟨X.fromSpecStalk x q, hw, ?_⟩
   have h : PrimeSpectrum.comap (X.presheaf.stalkSpecializes hw).hom
       (closedPoint (X.presheaf.stalk (X.fromSpecStalk x q))) = q := by
@@ -94,18 +96,18 @@ theorem exists_specializes_comap_maximalIdeal_eq {X : Scheme.{u}} (x : X)
 /-- A specialization `a ⤳ b` whose specialization map of local rings pulls the maximal ideal back
 to the maximal ideal is trivial: both points are the image of the closed point of
 `Spec 𝒪_{X, b}`. -/
-theorem eq_of_comap_maximalIdeal_stalkSpecializes {X : Scheme.{u}} {a b : X} (h : a ⤳ b)
+theorem eq_of_comap_maximalIdeal_stalkSpecializes {X : AlgebraicGeometry.Scheme.{u}} {a b : X} (h : a ⤳ b)
     (hm : (maximalIdeal (X.presheaf.stalk a)).comap (X.presheaf.stalkSpecializes h).hom =
       maximalIdeal (X.presheaf.stalk b)) : a = b := by
   have hpt : PrimeSpectrum.comap (X.presheaf.stalkSpecializes h).hom
       (closedPoint (X.presheaf.stalk a)) = closedPoint (X.presheaf.stalk b) :=
     PrimeSpectrum.ext hm
   have e := fromSpecStalk_comap_closedPoint h
-  rw [hpt, Scheme.fromSpecStalk_closedPoint] at e
+  rw [hpt, AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint] at e
   exact e.symm
 
 /-- The specialization map between the local rings at two equal points is bijective. -/
-theorem bijective_stalkSpecializes_of_eq {X : Scheme.{u}} {a b : X} (h : a ⤳ b) (e : a = b) :
+theorem bijective_stalkSpecializes_of_eq {X : AlgebraicGeometry.Scheme.{u}} {a b : X} (h : a ⤳ b) (e : a = b) :
     Function.Bijective (X.presheaf.stalkSpecializes h).hom := by
   subst e
   rw [TopCat.Presheaf.stalkSpecializes_refl]
@@ -115,10 +117,10 @@ theorem bijective_stalkSpecializes_of_eq {X : Scheme.{u}} {a b : X} (h : a ⤳ b
 `F` be a quasi-coherent `𝒪_X`-module of finite type and let `x ∈ X`. If `F` is flat over `S` at
 every associated point of the restriction of `F` to the fibre over `f x` which specializes to
 `x`, then `F` is flat over `S` at `x`. -/
-theorem isFlatOverAt_of_forall_isAssociatedPoint_specializes {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (x : X)
+theorem isFlatOverAt_of_forall_isAssociatedPoint_specializes {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (x : X)
     (h : ∀ x' : f.fiber (f x),
-      x' ∈ Stacks.Divisors.associatedPoints ((Scheme.Modules.pullback (f.fiberι (f x))).obj F) →
+      x' ∈ Stacks.Divisors.associatedPoints ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F) →
         f.fiberι (f x) x' ⤳ x → IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι (f x) x')) :
     IsFlatOverAt f.toLRSHom.toShHom F x := by
   let B := X.presheaf.stalk x
@@ -131,7 +133,7 @@ theorem isFlatOverAt_of_forall_isAssociatedPoint_specializes {X S : Scheme.{u}} 
   have : IsLocalHom (algebraMap R B) := inferInstanceAs (IsLocalHom (f.stalkMap x).hom)
   have : Algebra.EssFiniteType R B := by
     rw [← RingHom.essFiniteType_algebraMap, RingHom.algebraMap_toAlgebra]
-    exact LocallyOfFiniteType.stalkMap f x
+    exact AlgebraicGeometry.LocallyOfFiniteType.stalkMap f x
   have : Module.Finite B N := SheafOfModules.finite_stalk X.sheaf F x
   have : IsNoetherianRing (R ⧸ maximalIdeal R) :=
     isNoetherianRing_of_ringEquiv (ResidueField R) (RingEquiv.refl _)
@@ -162,7 +164,7 @@ theorem isFlatOverAt_of_forall_isAssociatedPoint_specializes {X S : Scheme.{u}} 
   have hw' : f.base w ⤳ f.base x := f.base.hom.map_specializes hw
   let φS : R →+* S.presheaf.stalk (f.base w) := (S.presheaf.stalkSpecializes hw').hom
   have hnat : (f.stalkMap w).hom.comp φS = φX.comp (f.stalkMap x).hom := by
-    have := congrArg CommRingCat.Hom.hom (Scheme.Hom.stalkSpecializes_stalkMap f w x hw)
+    have := congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkSpecializes_stalkMap f w x hw)
     simpa only [CommRingCat.hom_comp] using this
   -- The point `w` lies in the fibre of `x`.
   have hcomapS : (maximalIdeal (S.presheaf.stalk (f.base w))).comap φS = maximalIdeal R := by
@@ -180,7 +182,7 @@ theorem isFlatOverAt_of_forall_isAssociatedPoint_specializes {X S : Scheme.{u}} 
   have hmapS : Ideal.map φS (maximalIdeal R) = maximalIdeal (S.presheaf.stalk (f.base w)) := by
     rw [← hcomapS, Ideal.map_comap_of_surjective _ hbijS.2]
   obtain ⟨x', hx'⟩ : w ∈ Set.range (f.fiberι (f x)) := by
-    rw [Scheme.Hom.range_fiberι]
+    rw [AlgebraicGeometry.Scheme.Hom.range_fiberι]
     exact hfw
   -- Localization data at `w`.
   let : Algebra B C := φX.toAlgebra
@@ -228,7 +230,7 @@ theorem isFlatOverAt_of_forall_isAssociatedPoint_specializes {X S : Scheme.{u}} 
     exact (Ideal.IsPrime.mem_or_mem inferInstance hc).resolve_left c.property
   rw [hL] at hass'
   have hassw : x' ∈ Stacks.Divisors.associatedPoints
-      ((Scheme.Modules.pullback (f.fiberι (f x))).obj F) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F) :=
     (Stacks.Divisors.isAssociatedPoint_pullback_fiberι_iff_of_eq f F x' hx').mpr hass'
   have hflw : IsFlatOverAt f.toLRSHom.toShHom F w := hx' ▸ h x' hassw (hx' ▸ hw)
   -- Flatness at `w` is flatness of the localization `N_p`.
@@ -257,18 +259,18 @@ is flat over `S` at every associated point of the restriction of `F` to the fibr
 which specializes to `x`. -/
 @[stacks 05UA "`Ass_{X_s}(F_s)` is `Stacks.Divisors.associatedPoints` of the pullback of `F` to
 the scheme-theoretic fibre `f.fiber (f x)`, and flatness at a point is `IsFlatOverAt`."]
-theorem isFlatOverAt_iff_forall_isAssociatedPoint_specializes {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (x : X) :
+theorem isFlatOverAt_iff_forall_isAssociatedPoint_specializes {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (x : X) :
     IsFlatOverAt f.toLRSHom.toShHom F x ↔
       ∀ x' : f.fiber (f x),
         x' ∈ Stacks.Divisors.associatedPoints
-            ((Scheme.Modules.pullback (f.fiberι (f x))).obj F) →
+            ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F) →
           f.fiberι (f x) x' ⤳ x → IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι (f x) x') := by
   refine ⟨fun hflat x' _ hsp => ?_,
     isFlatOverAt_of_forall_isAssociatedPoint_specializes f F x⟩
   have hbase : f.base (f.fiberι (f x) x') = f.base x := by
     have : f.fiberι (f x) x' ∈ f.base ⁻¹' {f x} := by
-      rw [← Scheme.Hom.range_fiberι]
+      rw [← AlgebraicGeometry.Scheme.Hom.range_fiberι]
       exact Set.mem_range_self x'
     simpa using this
   exact isFlatOverAt_of_specializes f F hsp hbase hflat
@@ -276,3 +278,4 @@ theorem isFlatOverAt_iff_forall_isAssociatedPoint_specializes {X S : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -35,6 +35,7 @@ homotopy by `Crystalline.PthRootExtension.pthRootHomotopy_naturality`.
 * [Stacks Project, Lemma 60.25.3, Tag 07N1](https://stacks.math.columbia.edu/tag/07N1)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -44,9 +45,9 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open DividedPowers Stacks.DeRham.DifferentialDescent
+open _root_.DividedPowers Stacks.DeRham.DifferentialDescent
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u w
 
@@ -193,7 +194,7 @@ section LevelData
 
 variable (A : Type u) [CommRing A] (B : DividedPowerRing.{u}) [Algebra A (B : Type u)] (p : ℕ)
   (lam : (B : Type u)) (hp : p ≠ 0) [Nontrivial (XiAlg B)] [Fact p.Prime]
-  [Algebra (IntegersAtPrime p) (B : Type u)] (M : Type u) [AddCommGroup M] [Module (B : Type u) M]
+  [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)] (M : Type u) [AddCommGroup M] [Module (B : Type u) M]
   (nabla : CompletedConnection p (B : Type u) (completedDividedPowerForms p A B.dividedPowers 1)
     (completedDividedPowerDifferentialOnRing p A B.dividedPowers) M)
   (hint : IsCompletedIntegrable p A (B : Type u) B.dividedPowers M nabla)
@@ -203,7 +204,7 @@ variable (A : Type u) [CommRing A] (B : DividedPowerRing.{u}) [Algebra A (B : Ty
 abbrev levelNabla (n : ℕ) :=
   levelConnection p A (B : Type u) B.dividedPowers M nabla n
 
-omit [Nontrivial (XiAlg B)] [Fact p.Prime] [Algebra (IntegersAtPrime p) (B : Type u)] in
+omit [Nontrivial (XiAlg B)] [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)] in
 include hint in
 /-- The level connections of an integrable completed connection are integrable. -/
 theorem levelNabla_integrable (n : ℕ) :
@@ -211,7 +212,7 @@ theorem levelNabla_integrable (n : ℕ) :
       (baseFormsGenerationHypothesis A B S) (levelNabla A B p M nabla n) :=
   isIntegrable_levelConnection p A (B : Type u) B.dividedPowers M nabla S hint n
 
-omit [Nontrivial (XiAlg B)] [Fact p.Prime] [Algebra (IntegersAtPrime p) (B : Type u)] in
+omit [Nontrivial (XiAlg B)] [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)] in
 include hint in
 /-- The canonical map of [Stacks, Tag 07PY] for `M_n` exists. -/
 theorem exists_levelComparison (n : ℕ) :
@@ -241,7 +242,7 @@ theorem exists_levelComparison (n : ℕ) :
 def levelComparison (n : ℕ) := Classical.choose
   (exists_levelComparison A B p lam hp M nabla hint S S' n)
 
-omit [Nontrivial (XiAlg B)] [Fact p.Prime] [Algebra (IntegersAtPrime p) (B : Type u)] in
+omit [Nontrivial (XiAlg B)] [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)] in
 /-- The level canonical map on a tensor of a wedge. -/
 theorem levelComparison_wedge (n q : ℕ) (m : levelModule p (B : Type u) M n)
     (omega : Fin q → baseForms A B) :
@@ -251,7 +252,7 @@ theorem levelComparison_wedge (n q : ℕ) (m : levelModule p (B : Type u) M n)
         exteriorPower.ιMulti (primeRing B p lam) q ((primeFormsComparison A B p lam hp) ∘ omega) :=
   (Classical.choose_spec (exists_levelComparison A B p lam hp M nabla hint S S' n)).1 q m omega
 
-omit [Nontrivial (XiAlg B)] [Fact p.Prime] [Algebra (IntegersAtPrime p) (B : Type u)] in
+omit [Nontrivial (XiAlg B)] [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)] in
 /-- The level canonical map commutes with the extended connections. -/
 theorem levelComparison_comm (n q : ℕ) (x : levelModule p (B : Type u) M n ⊗[(B : Type u)]
     (⋀[(B : Type u)]^q (baseForms A B))) :
@@ -336,16 +337,16 @@ variable {m k : ℕ} (hmk : m ≤ k)
 /-- The transition map `M_k → M_m`. -/
 abbrev levelTransition : levelModule p (B : Type u) M k →ₗ[(B : Type u)] levelModule p (B : Type u)
     M m :=
-  AdicCompletion.transitionMap (pAdicIdeal (A := (B : Type u)) p) M hmk
+  AdicCompletion.transitionMap (DividedPowers.pAdicIdeal (A := (B : Type u)) p) M hmk
 
-omit [Nontrivial (XiAlg B)] [Fact p.Prime] [Algebra (IntegersAtPrime p) (B : Type u)] in
+omit [Nontrivial (XiAlg B)] [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)] in
 /-- The transition maps are horizontal for the level connections. -/
 theorem levelNabla_transition (x : levelModule p (B : Type u) M k) :
     levelNabla A B p M nabla m (levelTransition B p M hmk x) =
       TensorProduct.map (levelTransition B p M hmk) LinearMap.id (levelNabla A B p M nabla k x) :=
   levelConnection_transitionMap p A (B : Type u) B.dividedPowers M nabla hmk x
 
-omit [Nontrivial (XiAlg B)] [Fact p.Prime] [Algebra (IntegersAtPrime p) (B : Type u)] in
+omit [Nontrivial (XiAlg B)] [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)] in
 /-- The extended level connections commute with the transition maps. -/
 theorem baseExtended_transition (q : ℕ) (x : baseDeRhamTerm A B (levelModule p (B : Type u) M k) q)
     :
@@ -358,7 +359,7 @@ theorem baseExtended_transition (q : ℕ) (x : baseDeRhamTerm A B (levelModule p
     (baseFormsGenerationHypothesis A B S) (levelNabla A B p M nabla k) (levelNabla A B p M nabla m)
     (levelTransition B p M hmk) (levelNabla_transition A B p M nabla hmk) q x
 
-omit [Nontrivial (XiAlg B)] [Fact p.Prime] [Algebra (IntegersAtPrime p) (B : Type u)] in
+omit [Nontrivial (XiAlg B)] [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)] in
 /-- The extended base-changed level connections commute with the transition maps. -/
 theorem primeExtended_transition (q : ℕ)
     (y : primeDeRhamTerm A B p lam hp (levelModule p (B : Type u) M k) q) :
@@ -377,7 +378,7 @@ theorem primeExtended_transition (q : ℕ)
       (levelNabla A B p M nabla m) (levelTransition B p M hmk)
       (levelNabla_transition A B p M nabla hmk)) q y
 
-omit [Nontrivial (XiAlg B)] [Fact p.Prime] [Algebra (IntegersAtPrime p) (B : Type u)] in
+omit [Nontrivial (XiAlg B)] [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)] in
 /-- The transition maps commute with multiplication by `p`. -/
 theorem primeTermMap_lsmul (q : ℕ) (y : primeDeRhamTerm A B p lam hp (levelModule p (B : Type u) M
     k) q) :
@@ -390,7 +391,7 @@ theorem primeTermMap_lsmul (q : ℕ) (y : primeDeRhamTerm A B p lam hp (levelMod
             lam hp (levelTransition B p M hmk) q y) :=
   (primeTermMap A B p lam hp (levelTransition B p M hmk) q).map_smul _ y
 
-omit [Fact p.Prime] [Algebra (IntegersAtPrime p) (B : Type u)] in
+omit [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)] in
 /-- The transition maps carry the homotopy `h_k` of the extended differential to `h_m`. -/
 private theorem primeTermMap_homotopy_extended (q : ℕ)
     (y : primeDeRhamTerm A B p lam hp (levelModule p (B : Type u) M k) q) :
@@ -475,3 +476,5 @@ end LevelData
 end PthRootExtension
 
 end Crystalline
+end
+end Stacks

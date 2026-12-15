@@ -59,7 +59,7 @@ subject of [Stacks, Tag 0FMN].
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction Stacks.Cohomology.FilteredComplex Stacks.DeRhamDirectImage
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Cohomology.FilteredComplex Stacks.DeRhamDirectImage
 
 universe u
 
@@ -143,8 +143,8 @@ sequence of the filtered complex `f_*J` for `J` the chosen filtered K-injective 
 def deRhamSmoothSpectralSequence :
     CohomologicalSpectralSequence
       (SheafOfModules.{u} (structureSheafRing (inverseImageBase g))) 1 :=
-  (pushforwardSpectralSequence (relativeBase f g) (deRhamSmoothResolution f g).obj).shiftStart
-    (by omega)
+  (CategoryTheory.SpectralSequence.shiftStart (pushforwardSpectralSequence (relativeBase f g) (deRhamSmoothResolution f g).obj)
+    (by omega))
 
 /-- The derived pushforward `derivedRelativePushforward` is a right derived functor of the
 pushforward along `relativeBase`, with unit `derivedRelativePushforwardUnit`. -/
@@ -162,7 +162,7 @@ page by `higherDirectImageGradedPieceFirstPageIso`. -/
 def deRhamSmoothGradedHomologyIso [QuasiCompact f] [QuasiSeparated f] [Smooth f] (p q n : ℤ)
     (hn : n = p + q) :
     ((pushforwardComplexFunctor (relativeBase f g)).obj
-        ((FilteredObject.gr p).obj (deRhamSmoothResolution f g).obj)).homology n ≅
+        ((CategoryTheory.FilteredObject.gr p).obj (deRhamSmoothResolution f g).obj)).homology n ≅
       deRhamFirstPage f g p q :=
   pushforwardGrHomologyIso (relativeBase f g) (deRhamSmoothResolution f g) p n ≪≫
     eqToIso (by subst hn; rfl) ≪≫ higherDirectImageGradedPieceFirstPageIso f g p q
@@ -224,8 +224,8 @@ private lemma higherDirectImageMap_isIso_of_exhaustive
 of the first page in each total degree, and the abutment to `R^nf_*Ω^•_{X/S}`. -/
 private theorem deRhamSmoothSpectralSequence_converges
     [QuasiCompact f] [QuasiSeparated f] [Smooth f] :
-    _root_.IsBounded (deRhamSmoothSpectralSequence f g) ∧
-      SpectralSequence.AbutsTo (deRhamSmoothSpectralSequence f g)
+    IsBounded (deRhamSmoothSpectralSequence f g) ∧
+      CategoryTheory.SpectralSequence.AbutsTo (deRhamSmoothSpectralSequence f g)
         (fun n => deRhamHigherDirectImage f g n) := by
   have hexhaust := higherDirectImageMap_isIso_of_exhaustive f g (deRhamSmoothFiltration f g)
     (deRhamSmoothFiltration_spec f g).2.2.2
@@ -233,17 +233,17 @@ private theorem deRhamSmoothSpectralSequence_converges
     (derivedRelativePushforward f g) (derivedRelativePushforwardUnit f g)
     (deRhamSmoothResolution f g) (exists_higherDirectImage_deRhamSmoothFiltration_isZero f g)
     hexhaust
-  exact ⟨hfin, SpectralSequence.AbutsTo.shiftStart ⟨hinf, F, hF, hbounds, hgriso⟩ (by omega)⟩
+  exact ⟨hfin, CategoryTheory.SpectralSequence.AbutsTo.shiftStart ⟨hinf, F, hF, hbounds, hgriso⟩ (by omega)⟩
 
 /-- **The spectral sequence of [Stacks, Tag 0FMM] is bounded**: in each total degree only
 finitely many terms of its first page are nonzero. -/
 theorem deRhamSmoothSpectralSequence_isBounded [QuasiCompact f] [QuasiSeparated f] [Smooth f] :
-    _root_.IsBounded (deRhamSmoothSpectralSequence f g) :=
+    IsBounded (deRhamSmoothSpectralSequence f g) :=
   (deRhamSmoothSpectralSequence_converges f g).1
 
 /-- **The spectral sequence of [Stacks, Tag 0FMM] abuts to `R^{p + q}f_*Ω^•_{X/S}`.** -/
 theorem deRhamSmoothSpectralSequence_abutsTo [QuasiCompact f] [QuasiSeparated f] [Smooth f] :
-    SpectralSequence.AbutsTo (deRhamSmoothSpectralSequence f g)
+    CategoryTheory.SpectralSequence.AbutsTo (deRhamSmoothSpectralSequence f g)
       (fun n => deRhamHigherDirectImage f g n) :=
   (deRhamSmoothSpectralSequence_converges f g).2
 

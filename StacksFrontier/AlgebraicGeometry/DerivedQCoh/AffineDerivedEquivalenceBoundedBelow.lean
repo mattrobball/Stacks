@@ -59,9 +59,10 @@ them there is a change to an existing interface and is left alone.
 * [Stacks Project, Tag 08DQ](https://stacks.math.columbia.edu/tag/08DQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -83,10 +84,10 @@ theorem isZero_homology_mapDerivedCategory_obj_iff (M : DerivedCategory (ModuleC
         ((tilde.functor R).mapDerivedCategory.obj M)) ↔
       IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) n).obj M) := by
   refine ⟨fun h => ?_, fun h => ((tilde.functor R).map_isZero h).of_iso
-    (((tilde.functor R).mapDerivedCategoryHomologyIso n).app M)⟩
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (tilde.functor R) n)).app M)⟩
   have hz : IsZero ((tilde.functor R).obj
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) n).obj M)) :=
-    h.of_iso (((tilde.functor R).mapDerivedCategoryHomologyIso n).app M).symm
+    h.of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (tilde.functor R) n)).app M).symm
   refine (IsZero.iff_id_eq_zero _).2 (Functor.map_injective (tilde.functor R) ?_)
   rw [CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_zero]
   exact hz.eq_of_src _ _
@@ -143,3 +144,4 @@ theorem derivedCategoryBPlus_iff_exists_isBoundedBelow_iso
 end AlgebraicGeometry.StandardModel
 
 end
+end Stacks

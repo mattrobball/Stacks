@@ -36,13 +36,15 @@ Noetherian local ring of Krull dimension one (part of Stacks 0ENK).
 * [Stacks Project, Tag 0ENK](https://stacks.math.columbia.edu/tag/0ENK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -54,11 +56,11 @@ Noetherian, integral algebraic space is reduced, of Krull dimension one, and Noe
   `AlgebraicGeometry.Space.PrimeDivisor.rationalFunctionsToGenericTotalFractionRing`"]
 theorem
   PrimeDivisor.isReduced_and_ringKrullDim_eq_one_and_isNoetherianRing_genericHenselianLocalRing
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X)
     (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
     (Z : PrimeDivisor B S hS X) :
     _root_.IsReduced ↥(Z.genericHenselianLocalRing B S hS hX hdec) ∧
       ringKrullDim ↥(Z.genericHenselianLocalRing B S hS hX hdec) = 1 ∧
@@ -66,20 +68,20 @@ theorem
   set ξ := Z.genericPoint B S hS X
   obtain ⟨E, -, -, -⟩ := exists_affine_elementaryEtaleNeighborhood' B S hS hX hdec ξ
   have hEetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf E.toSpace :=
     (isEtale_iff_presheaf_of_yoneda B S hS E.toSpace).1 E.etale_toSpace
-  have hENoeth : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj E.scheme) :=
+  have hENoeth : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj E.scheme) :=
     (exists_atlas_iff_forall_etale B S hS X
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) hX).mp hN E.scheme E.toSpace hEetale
-  have hERed : IsReduced ((BigFppfOver.toScheme B S hS).obj E.scheme) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) hX).mp hN E.scheme E.toSpace hEetale
+  have hERed : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj E.scheme) :=
     (exists_atlas_iff_forall_etale B S hS X
-      (fun T : Scheme.{u} => IsReduced T) hX).mp hInt.hasEtaleLocalProperty_isReduced
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) hX).mp hInt.hasEtaleLocalProperty_isReduced
       E.scheme E.toSpace hEetale
-  let : IsLocallyNoetherian E.scheme.left.obj := hENoeth
-  let : IsReduced E.scheme.left.obj := hERed
+  let : AlgebraicGeometry.IsLocallyNoetherian E.scheme.left.obj := hENoeth
+  let : AlgebraicGeometry.IsReduced E.scheme.left.obj := hERed
   set R := E.scheme.left.obj.presheaf.stalk E.point
-  let : _root_.IsReduced R := isReduced_stalk_of_isReduced E.scheme.left.obj E.point
+  let : _root_.IsReduced R := AlgebraicGeometry.isReduced_stalk_of_isReduced E.scheme.left.obj E.point
   let : IsNoetherianRing R := inferInstance
   let p : FieldValuedPoint B S hS (yoneda.obj E.scheme) :=
     ⟨E.scheme.left.obj.residueField E.point, E.residueField_contained,
@@ -90,12 +92,12 @@ theorem
   have hChart : ChartPoint B S hS E.scheme E.toSpace E.point ξ := ⟨p, hp, E.map_point⟩
   have hdimChart : (localRingDimension B S hS ξ : WithBot ℕ∞) = ringKrullDim R :=
     localRingDimension_eq_of_chartPoint B S hS hX E.scheme E.toSpace hEetale E.point ξ hChart
-  have hξgen : IsGenericPoint ξ (IrreducibleCloseds.closureSingleton ξ : Set (points B S hS X)) :=
-    (IrreducibleCloseds.coe_closureSingleton ξ).symm
-  have hcodim : codimension (IrreducibleCloseds.closureSingleton ξ) =
+  have hξgen : IsGenericPoint ξ (TopologicalSpace.IrreducibleCloseds.closureSingleton ξ : Set (points B S hS X)) :=
+    (TopologicalSpace.IrreducibleCloseds.coe_closureSingleton ξ).symm
+  have hcodim : codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton ξ) =
       localRingDimension B S hS ξ :=
     codimension_eq_localRingDimension B S hS hX hdec
-      (IrreducibleCloseds.closureSingleton ξ) ξ hξgen
+      (TopologicalSpace.IrreducibleCloseds.closureSingleton ξ) ξ hξgen
   have hdimR : ringKrullDim R = 1 := by
     rw [← hdimChart, ← hcodim, Z.codimension_genericPoint B S hS X]
     norm_cast
@@ -109,10 +111,10 @@ theorem
 /-- **Part of Stacks 0ENK.** The henselian local ring at the generic point of a prime divisor
 of a decent, locally Noetherian, integral algebraic space is reduced. -/
 theorem PrimeDivisor.isReduced_genericHenselianLocalRing
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
     (Z : PrimeDivisor B S hS X) :
     _root_.IsReduced ↥(Z.genericHenselianLocalRing B S hS hX hdec) :=
   (PrimeDivisor.isReduced_and_ringKrullDim_eq_one_and_isNoetherianRing_genericHenselianLocalRing
@@ -121,10 +123,10 @@ theorem PrimeDivisor.isReduced_genericHenselianLocalRing
 /-- **Part of Stacks 0ENK.** The henselian local ring at the generic point of a prime divisor
 of a decent, locally Noetherian, integral algebraic space has Krull dimension one. -/
 theorem PrimeDivisor.ringKrullDim_genericHenselianLocalRing_eq_one
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
     (Z : PrimeDivisor B S hS X) :
     ringKrullDim ↥(Z.genericHenselianLocalRing B S hS hX hdec) = 1 :=
   (PrimeDivisor.isReduced_and_ringKrullDim_eq_one_and_isNoetherianRing_genericHenselianLocalRing
@@ -133,10 +135,10 @@ theorem PrimeDivisor.ringKrullDim_genericHenselianLocalRing_eq_one
 /-- **Part of Stacks 0ENK.** The henselian local ring at the generic point of a prime divisor
 of a decent, locally Noetherian, integral algebraic space is Noetherian. -/
 theorem PrimeDivisor.isNoetherianRing_genericHenselianLocalRing
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
     (Z : PrimeDivisor B S hS X) :
     IsNoetherianRing ↥(Z.genericHenselianLocalRing B S hS hX hdec) :=
   (PrimeDivisor.isReduced_and_ringKrullDim_eq_one_and_isNoetherianRing_genericHenselianLocalRing
@@ -145,10 +147,10 @@ theorem PrimeDivisor.isNoetherianRing_genericHenselianLocalRing
 /-- The henselian local ring at the generic point of a prime divisor of a decent, locally
 Noetherian, integral algebraic space is nontrivial. -/
 theorem PrimeDivisor.nontrivial_genericHenselianLocalRing
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
     (Z : PrimeDivisor B S hS X) :
     Nontrivial ↥(Z.genericHenselianLocalRing B S hS hX hdec) := by
   rw [← zero_le_ringKrullDim_iff_nontrivial,
@@ -158,10 +160,10 @@ theorem PrimeDivisor.nontrivial_genericHenselianLocalRing
 /-- **Part of Stacks 0ENK.** The henselian local ring at the generic point of a prime divisor of
 a decent, locally Noetherian, integral algebraic space has Krull dimension at most one. -/
 theorem PrimeDivisor.krullDimLE_genericHenselianLocalRing
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
     (Z : PrimeDivisor B S hS X) :
     Ring.KrullDimLE 1 ↥(Z.genericHenselianLocalRing B S hS hX hdec) := by
   rw [Ring.krullDimLE_iff,
@@ -171,3 +173,4 @@ theorem PrimeDivisor.krullDimLE_genericHenselianLocalRing
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -63,17 +63,19 @@ refinement among the charts of one square.
 * [Stacks Project, Tag 0FEB](https://stacks.math.columbia.edu/tag/0FEB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace TopologicalSpace.Opens
+open _root_.CategoryTheory Opposite TopologicalSpace TopologicalSpace.Opens
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The coborder of the range of a closed immersion is everything, its range being closed. -/
-private theorem coborderRange_eq_top_of_isClosedImmersion {A B : Scheme.{u}} (i : A ⟶ B)
-    [IsClosedImmersion i] : i.coborderRange = ⊤ := by
+private theorem coborderRange_eq_top_of_isClosedImmersion {A B : AlgebraicGeometry.Scheme.{u}} (i : A ⟶ B)
+    [AlgebraicGeometry.IsClosedImmersion i] : i.coborderRange = ⊤ := by
   ext x
   refine ⟨fun _ => trivial, fun _ => ?_⟩
   change x ∈ coborder (Set.range i.base)
@@ -81,18 +83,18 @@ private theorem coborderRange_eq_top_of_isClosedImmersion {A B : Scheme.{u}} (i 
   trivial
 
 /-- A closed immersion restricts to a closed immersion over every open of the target. -/
-private theorem isClosedImmersion_resLE_of_isClosedImmersion {A B : Scheme.{u}} (i : A ⟶ B)
-    [IsClosedImmersion i] (U : B.Opens) :
-    IsClosedImmersion (i.resLE U (i ⁻¹ᵁ U) le_rfl) :=
+private theorem isClosedImmersion_resLE_of_isClosedImmersion {A B : AlgebraicGeometry.Scheme.{u}} (i : A ⟶ B)
+    [AlgebraicGeometry.IsClosedImmersion i] (U : B.Opens) :
+    AlgebraicGeometry.IsClosedImmersion (i.resLE U (i ⁻¹ᵁ U) le_rfl) :=
   isClosedImmersion_resLE_of_le_coborderRange i U
     ((coborderRange_eq_top_of_isClosedImmersion i) ▸ le_top)
 
 section
 
-variable {Z Y X : Scheme.{u}} (iY : Y ⟶ X) (p : Z ⟶ Y)
-  [IsClosedImmersion iY] [IsClosedImmersion p]
+variable {Z Y X : AlgebraicGeometry.Scheme.{u}} (iY : Y ⟶ X) (p : Z ⟶ Y)
+  [AlgebraicGeometry.IsClosedImmersion iY] [AlgebraicGeometry.IsClosedImmersion p]
 
-omit [IsClosedImmersion iY] [IsClosedImmersion p] in
+omit [AlgebraicGeometry.IsClosedImmersion iY] [AlgebraicGeometry.IsClosedImmersion p] in
 /-- **The chart ideal of the larger subscheme is contained in that of the smaller one.** On an
 affine open `U ⊆ X` the ideal of `Y` is the kernel of `iY^♯` and the ideal of `Z` the kernel of
 `(p ≫ iY)^♯`, which factors through it. -/
@@ -109,8 +111,8 @@ private theorem chartIdeal_le_chartIdeal_comp (U : X.affineOpens) :
 
 /-- Restricting the image of a section under a canonical map of conormal algebras equals the image
 of the restricted section, on any smaller source and target opens. -/
-private theorem map_restrict_map_eq_map_restrict {Z X Z' X' : Scheme.{u}} {i : Z ⟶ X}
-    {i' : Z' ⟶ X'} {f : Z ⟶ Z'} [IsImmersion i] [IsImmersion i'] (H : ConormalAlgebraHom i i' f)
+private theorem map_restrict_map_eq_map_restrict {Z X Z' X' : AlgebraicGeometry.Scheme.{u}} {i : Z ⟶ X}
+    {i' : Z' ⟶ X'} {f : Z ⟶ Z'} [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] (H : ConormalAlgebraHom i i' f)
     (n : ℤ) {V V' : Z.Opens} {W W' : Z'.Opens} (hV'V : V' ≤ V) (hW'W : W' ≤ W)
     (hVW : V ≤ f ⁻¹ᵁ W) (hV'W : V' ≤ f ⁻¹ᵁ W) (hV'W' : V' ≤ f ⁻¹ᵁ W')
     (a : ((Stacks.Conormal.conormalAlgebra i').algebra.piece n).val.obj (op W)) :
@@ -129,7 +131,7 @@ with `p` on the left and `𝟙 X` on the right; the second is the canonical
 `𝒞_{Z/X,*} ⟶ 𝒞_{Z/Y,*}` for the square with `𝟙 Z` on the left and `iY` on the right. On an
 affine chart the composite is reduction of a representative along `iY^♯`, and a representative of
 a degree-`n` section with `n ≠ 0` lies in the ideal of `Y`, which is the kernel of `iY^♯`. -/
-theorem conormalAlgebraHom_comp_map_eq_zero {iZ : Z ⟶ X} [IsClosedImmersion iZ]
+theorem conormalAlgebraHom_comp_map_eq_zero {iZ : Z ⟶ X} [AlgebraicGeometry.IsClosedImmersion iZ]
     (hp : p ≫ iY = iZ) (n : ℕ) (hn : n ≠ 0) (W : Y.Opens)
     (hle : p ⁻¹ᵁ W ≤ (𝟙 Z) ⁻¹ᵁ (p ⁻¹ᵁ W))
     (x : ((Stacks.Conormal.conormalAlgebra iY).algebra.piece (n : ℤ)).val.obj (op W)) :
@@ -141,11 +143,11 @@ theorem conormalAlgebraHom_comp_map_eq_zero {iZ : Z ⟶ X} [IsClosedImmersion iZ
   refine conormal_sections_ext_of_affineCharts p iY p iY rfl (n : ℤ) (p ⁻¹ᵁ W) W le_rfl _ 0
     fun U U' hU hU' hcob hcob' hg => ?_
   -- The closed-immersion charts.
-  have hpU : IsClosedImmersion (p.resLE U.val (p ⁻¹ᵁ U.val) le_rfl) :=
+  have hpU : AlgebraicGeometry.IsClosedImmersion (p.resLE U.val (p ⁻¹ᵁ U.val) le_rfl) :=
     isClosedImmersion_resLE_of_le_coborderRange p U.val hcob
-  have hiYU : IsClosedImmersion (iY.resLE U'.val (iY ⁻¹ᵁ U'.val) le_rfl) :=
+  have hiYU : AlgebraicGeometry.IsClosedImmersion (iY.resLE U'.val (iY ⁻¹ᵁ U'.val) le_rfl) :=
     isClosedImmersion_resLE_of_le_coborderRange iY U'.val hcob'
-  have hiZU : IsClosedImmersion
+  have hiZU : AlgebraicGeometry.IsClosedImmersion
       ((p ≫ iY).resLE U'.val ((p ≫ iY) ⁻¹ᵁ U'.val) le_rfl) :=
     isClosedImmersion_resLE_of_isClosedImmersion (p ≫ iY) U'.val
   -- The inclusions of opens.
@@ -213,3 +215,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

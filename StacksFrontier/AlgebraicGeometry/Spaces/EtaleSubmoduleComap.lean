@@ -22,15 +22,17 @@ along every chart morphism `g ∘ V ⟶ T`.  Consequently restriction preserves 
   lift of every geometric point gives containment of submodules.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y : AlgebraicSpaces B S hS} (g : Y ⟶ X) (hg : IsEtale B S hS g.hom)
   {M : Modules.{u, u} B S hS X.obj X.property}
@@ -111,3 +113,4 @@ theorem le_of_forall_etaleGermSet_subset
 end AlgebraicGeometry.Space
 
 end
+end Stacks

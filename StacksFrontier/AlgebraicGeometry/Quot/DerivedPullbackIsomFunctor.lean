@@ -77,11 +77,12 @@ mapped to the algebraic spaces over `X`, so the family of test objects is
 * [Stacks Project, Tag 08K9](https://stacks.math.columbia.edu/tag/08K9)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.PullbackData
 
@@ -204,10 +205,11 @@ theorem isPullback_relIsoFunctor (M N : D a₀) :
 end CategoryTheory.PullbackData
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **The relative derived Hom functor along the base changes of `f : X ⟶ Y`**: it sends a test
@@ -218,14 +220,14 @@ def relativeDerivedHomFunctor (f : X ⟶ Y) (M N : derivedModules B S hS X) :
     (SchemesOver Y)ᵒᵖ ⥤ Type (u + 1) :=
   (smallEtaleDerivedPullbackData B S hS).relHomFunctor
     (smallEtaleDerivedPullbackData_isCoherent B S hS)
-    (PullbackData.ConeTo.ofOver (baseChangeOver f)) M N
+    (CategoryTheory.PullbackData.ConeTo.ofOver (baseChangeOver f)) M N
 
 /-- **The relative derived Isom functor along the base changes of `f : X ⟶ Y`**: it sends a test
 scheme `T` over `Y` to the isomorphisms `M_T ⟶ N_T` in `D(𝒪_{X_T})`. -/
 def relativeDerivedIsomFunctor (f : X ⟶ Y) (M N : derivedModules B S hS X) :
     (SchemesOver Y)ᵒᵖ ⥤ Type (u + 1) :=
   (smallEtaleDerivedPullbackData B S hS).relIsoFunctor
-    (PullbackData.ConeTo.ofOver (baseChangeOver f))
+    (CategoryTheory.PullbackData.ConeTo.ofOver (baseChangeOver f))
     (smallEtaleDerivedPullbackData_isCoherent B S hS) M N
 
 /-- The value of the relative derived Isom functor at a test scheme `T` is the set of
@@ -256,7 +258,7 @@ theorem isAffineFinitePresentationAlgebraicSpaceOver_relativeDerivedIsomFunctor 
       (fun K m => NatTrans.ext (funext fun X => Types.isTerminalPUnit.hom_ext _ _))
   exact IsAffineFinitePresentationAlgebraicSpaceOver.of_isPullback
     ((smallEtaleDerivedPullbackData B S hS).isPullback_relIsoFunctor
-      (PullbackData.ConeTo.ofOver (baseChangeOver f))
+      (CategoryTheory.PullbackData.ConeTo.ofOver (baseChangeOver f))
       (smallEtaleDerivedPullbackData_isCoherent B S hS) M N)
     (hNM.prod hMN) (hMM.prod hNN)
     (IsAffineFinitePresentationAlgebraicSpaceOver.of_isTerminal hT)
@@ -296,3 +298,4 @@ theorem hasNoNegativeFibreExtOver_of_relativeDerivedIsomFunctor (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

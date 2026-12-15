@@ -80,7 +80,7 @@ in `Γ(U, W)` in `ℐ(W)ⁿ⁺¹`. -/
 theorem reesPieceAmbient_mem_of_pullbackSection_eq_zero (n : ℕ)
     (W : i.coborderRange.toScheme.affineOpens)
     (x : (reesPiece (coborderIdeal i) (n : ℤ)).val.obj (op W.val))
-    (hx : Scheme.Modules.pullbackSection i.liftCoborder (reesPiece (coborderIdeal i) (n : ℤ))
+    (hx : AlgebraicGeometry.Scheme.Modules.pullbackSection i.liftCoborder (reesPiece (coborderIdeal i) (n : ℤ))
       W.val (i.liftCoborder ⁻¹ᵁ W.val) le_rfl x = 0) :
     reesPieceAmbient (coborderIdeal i) (n : ℤ) W.val x ∈ (coborderIdeal i).ideal W ^ (n + 1) := by
   have hker : RingHom.ker (i.liftCoborder.app W.val).hom = (coborderIdeal i).ideal W :=
@@ -88,7 +88,7 @@ theorem reesPieceAmbient_mem_of_pullbackSection_eq_zero (n : ℕ)
   have h := (reesPullbackSection_eq_zero_iff (coborderIdeal i) n W i.liftCoborder
     (W.property.preimage i.liftCoborder) hker (i.liftCoborder.app_surjective W.val W.property)
     (reesAffineLinearEquiv (coborderIdeal i) n W x)).1
-    (((congrArg (Scheme.Modules.pullbackSection i.liftCoborder
+    (((congrArg (AlgebraicGeometry.Scheme.Modules.pullbackSection i.liftCoborder
       (reesPiece (coborderIdeal i) (n : ℤ)) W.val (i.liftCoborder ⁻¹ᵁ W.val) le_rfl)
       ((reesAffineLinearEquiv (coborderIdeal i) n W).symm_apply_apply x))).trans hx)
   exact (reesPieceAffineEquiv_coe (coborderIdeal i) (n : ℤ) (Int.natCast_nonneg n) W x) ▸ h
@@ -98,7 +98,7 @@ degree `k` of the extended Rees algebra whose pullback to the conormal algebra v
 condition in negative degree) is `t⁻¹` times a section of degree `k + 1`. -/
 theorem exists_incl_eq_param_mul (k : ℤ) (W : i.coborderRange.toScheme.affineOpens)
     (t : (extReesPiece (coborderIdeal i) k).val.obj (op W.val))
-    (ht : ∀ _hk : 0 ≤ k, Scheme.Modules.pullbackSection i.liftCoborder
+    (ht : ∀ _hk : 0 ≤ k, AlgebraicGeometry.Scheme.Modules.pullbackSection i.liftCoborder
       (reesPiece (coborderIdeal i) (k.toNat : ℤ)) W.val (i.liftCoborder ⁻¹ᵁ W.val) le_rfl t = 0) :
     ∃ y : (extReesPiece (coborderIdeal i) (k + 1)).val.obj (op W.val),
       (extReesGradedAlgebra (coborderIdeal i)).toPresheafGradedAlgebra.incl k t =
@@ -135,9 +135,9 @@ theorem exists_incl_eq_param_mul (k : ℤ) (W : i.coborderRange.toScheme.affineO
 def pullbackSectionAdd (n : ℕ) (W : i.coborderRange.toScheme.Opens) :
     (reesPiece (coborderIdeal i) (n : ℤ)).val.obj (op W) →+
       ((conormalAlgebra i).algebra.piece (n : ℤ)).val.obj (op (i.liftCoborder ⁻¹ᵁ W)) :=
-  AddMonoidHom.mk' (Scheme.Modules.pullbackSection i.liftCoborder
+  AddMonoidHom.mk' (AlgebraicGeometry.Scheme.Modules.pullbackSection i.liftCoborder
     (reesPiece (coborderIdeal i) (n : ℤ)) W (i.liftCoborder ⁻¹ᵁ W) le_rfl) (fun a b => by
-      unfold Scheme.Modules.pullbackSection
+      unfold AlgebraicGeometry.Scheme.Modules.pullbackSection
       rw [map_add]
       exact map_add _ _ _)
 

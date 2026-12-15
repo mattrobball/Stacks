@@ -69,15 +69,17 @@ a tag is not restated at an instance.
 * [Stacks Project, Tag 071Q](https://stacks.math.columbia.edu/tag/071Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] hasDerivedCategoryStandard_structureSheaf
 
@@ -115,8 +117,8 @@ of `E` are acyclic over every member of it by
 `AlgebraicGeometry.SmallEtale.isZero_rightDerived_evaluation_of_isQuasicoherentOnSite`. -/
 theorem isIso_to_isDerivedLimit_truncGETower_of_isQuasicoherentOnSite
     (E : DerivedCategory (SheafOfModules.{u} (structureSheaf B S hS)))
-    (hE : ∀ q : ℤ, ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (structureSheaf B S hS)) q).obj E).IsQuasicoherentOnSite)
+    (hE : ∀ q : ℤ, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (SheafOfModules.{u} (structureSheaf B S hS)) q).obj E)))
     [HasProduct fun n : ℕ ↦ (Stacks.DerivedLimit.truncGETower
       (SheafOfModules.{u} (structureSheaf B S hS)) E).obj ⟨n⟩]
     (L : DerivedCategory (SheafOfModules.{u} (structureSheaf B S hS)))
@@ -154,9 +156,9 @@ limit arguments consume, exactly as
 `AlgebraicGeometry.Space.isDerivedLimit_truncGETower_modules` does for an algebraic space. -/
 theorem isDerivedLimit_truncGETower
     (E : DerivedCategory (SheafOfModules.{u} (structureSheaf B S hS)))
-    (hE : ∀ q : ℤ, ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (structureSheaf B S hS)) q).obj E).IsQuasicoherentOnSite) :
-    IsDerivedLimit (Stacks.DerivedLimit.truncGETower
+    (hE : ∀ q : ℤ, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (SheafOfModules.{u} (structureSheaf B S hS)) q).obj E))) :
+    CategoryTheory.Pretriangulated.IsDerivedLimit (Stacks.DerivedLimit.truncGETower
       (SheafOfModules.{u} (structureSheaf B S hS)) E) E := by
   obtain ⟨δ, hδ⟩ := Stacks.InverseSystem.exists_distTriang_milnor_of_isIso
     (Stacks.DerivedLimit.truncGETower (SheafOfModules.{u} (structureSheaf B S hS)) E)
@@ -169,3 +171,4 @@ theorem isDerivedLimit_truncGETower
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

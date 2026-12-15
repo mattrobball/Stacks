@@ -41,9 +41,10 @@ for `z : Z → S`, which sends `T` to `T ×_S Z` and whose restriction of `Gₐ`
 * [Stacks Project, Tag 03P6](https://stacks.math.columbia.edu/tag/03P6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -53,6 +54,7 @@ attribute [local instance] Stacks.Cohomology.FreeYonedaUnivLE.enoughInjectives_e
   Stacks.Cohomology.FreeYonedaUnivLE.hasExt_essentiallySmallSite
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u})
 
@@ -70,8 +72,8 @@ attribute [local instance] hasSheafify_topology_over
 underlying scheme.** `Gₐ` is the associated sheaf of the structure sheaf of `S`
 (`AlgebraicGeometry.overAdditiveGroupSheafIsoAssociatedSheaf`), whose positive-degree cohomology
 over affine objects vanishes (`AlgebraicGeometry.isZero_sheafCohomology_succ_overAffine`). -/
-theorem isZero_H'_additiveGroupSheaf_of_isAffine {S : Scheme.{u}} (hS : B.Contains S)
-    (A : BigFppfOver B S hS) (hA : IsAffine ((BigFppfOver.toScheme B S hS).obj A))
+theorem isZero_H'_additiveGroupSheaf_of_isAffine {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
+    (A : BigFppfOver B S hS) (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A))
     (q : ℕ) (hq : 0 < q) :
     IsZero (Sheaf.H' (BigFppfOver.additiveGroupSheaf S B hS) q A) :=
   letI : HasSheafify (overTopology .fppf B S hS) AddCommGrpCat.{u} :=
@@ -95,16 +97,16 @@ This is the Leray collapse `Stacks.Cohomology.BiggerSite.sheafCohomologyPushforw
 `Stacks.Cohomology.HigherDirectImageOnACover.isZero_rightDerived_pushforward_of_presieve`, the
 objects with affine underlying scheme covering every object of the slice
 (`bigAffineFppfInclusion_isDenseSubsite`). -/
-theorem isZero_H'_sheafPushforwardContinuous_of_isAffine {S : Scheme.{u}} (hS : B.Contains S)
+theorem isZero_H'_sheafPushforwardContinuous_of_isAffine {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
     (X : B.Schemes) (G : Sheaf (BigFppfOver.topology B S hS) AddCommGrpCat.{u})
-    (hG : ∀ A : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj A) →
+    (hG : ∀ A : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) →
       ∀ q, 0 < q → IsZero (Sheaf.H' G q A))
     (v : Over X ⥤ BigFppfOver B S hS)
     [v.IsContinuous (B.topology.over X) (BigFppfOver.topology B S hS)]
     [PreservesLimitsOfShape WalkingCospan v] [PreservesLimitsOfShape WalkingParallelPair v]
-    (hv : ∀ W : Over X, IsAffine (B.inclusion.obj W.left) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (v.obj W)))
-    (T : Over X) (hT : IsAffine (B.inclusion.obj T.left)) (q : ℕ) (hq : 0 < q) :
+    (hv : ∀ W : Over X, AlgebraicGeometry.IsAffine (B.inclusion.obj W.left) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (v.obj W)))
+    (T : Over X) (hT : AlgebraicGeometry.IsAffine (B.inclusion.obj T.left)) (q : ℕ) (hq : 0 < q) :
     IsZero (Sheaf.H' ((v.sheafPushforwardContinuous AddCommGrpCat.{u}
       (B.topology.over X) (BigFppfOver.topology B S hS)).obj G) q T) := by
   let J := B.topology.over X
@@ -122,7 +124,7 @@ theorem isZero_H'_sheafPushforwardContinuous_of_isAffine {S : Scheme.{u}} (hS : 
     intro j hj _
     refine Stacks.Cohomology.HigherDirectImageOnACover.isZero_rightDerived_pushforward_of_presieve
       v j G (fun V => ?_)
-    refine ⟨fun W _ => IsAffine (B.inclusion.obj W.left), ?_, fun W g hg => ?_⟩
+    refine ⟨fun W _ => AlgebraicGeometry.IsAffine (B.inclusion.obj W.left), ?_, fun W g hg => ?_⟩
     · have : (BigAffineFppf.inclusion B (B.inclusion.obj X) X.property).IsCoverDense
           (BigFppfOver.topology B (B.inclusion.obj X) X.property) :=
         Functor.IsDenseSubsite.isCoverDense (BigAffineFppf.topology B (B.inclusion.obj X)
@@ -144,3 +146,4 @@ theorem isZero_H'_sheafPushforwardContinuous_of_isAffine {S : Scheme.{u}} (hS : 
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

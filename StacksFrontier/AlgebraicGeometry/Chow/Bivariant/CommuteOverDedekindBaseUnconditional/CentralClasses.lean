@@ -418,13 +418,13 @@ of the effective Cartier divisor `s ⊆ S` with its canonical section, and `(p')
 pullback along `U' ⟶ s`, the reduced point `s` being the spectrum of a field. -/
 theorem exists_isChowOperationClassOverBase_cap_eq_of_closedPoint {C : ChowSituation.{u}}
     (hS : IsDedekindChowBase C) {t₀ s : C.S} (hclosed : IsClosed ({s} : Set C.S))
-    (hts : t₀ ⤳ s) (hne : t₀ ≠ s) {U' : Scheme.{u}} [IsIntegral U'] (sU' : U' ⟶ C.S)
+    (hts : t₀ ⤳ s) (hne : t₀ ≠ s) {U' : Scheme.{u}} [AlgebraicGeometry.IsIntegral U'] (sU' : U' ⟶ C.S)
     [LocallyOfFiniteType sU'] (hpt : ∀ w, sU'.base w = s) (p : ℤ)
     (hδ : relativeDimension C.dimensionFunction sU' (genericPoint U') = 1 - p) :
     ∃ e : BivariantClass C (gysinSystemOfInvertible C) sU' (𝟙 C.S) sU' (Category.comp_id sU') p,
       IsChowOperationClassOverBase C (gysinSystemOfInvertible C) sU' p e ∧
       ∀ {V' : Scheme.{u}} (m : V' ⟶ C.S) [IsOpenImmersion m] [LocallyOfFiniteType m]
-        [IsIntegral V'] (x x' : V') (_hx : m.base x = s) (_hx' : m.base x' = t₀),
+        [AlgebraicGeometry.IsIntegral V'] (x x' : V') (_hx : m.base x = s) (_hx' : m.base x' = t₀),
         e.cap m 1 (fundamentalChowClass C (m ≫ 𝟙 C.S) 1) =
           fundamentalChowClass C (pullback.fst sU' m ≫ sU') (1 - p) := by
   have _ := hS.isEffectiveCartierDivisor_integralComponentAt hclosed hts hne
@@ -441,13 +441,13 @@ theorem exists_isChowOperationClassOverBase_cap_eq_of_closedPoint {C : ChowSitua
       rw [← Scheme.IdealSheafData.range_subschemeι]
       exact ⟨z, rfl⟩
     rwa [hsupp, Set.mem_singleton_iff] at hz
-  have _ : IsIntegral D.subscheme := by rw [hσ]; exact isIntegral_integralComponentAt s
+  have _ : AlgebraicGeometry.IsIntegral D.subscheme := by rw [hσ]; exact isIntegral_integralComponentAt s
   have _ : Subsingleton D.subscheme :=
     ⟨fun a b ↦ D.subschemeι.isClosedEmbedding.injective (by rw [hDpt a, hDpt b])⟩
   have hδs : C.dimensionFunction s = 0 := hS.2.1 _ hclosed
   -- the lift of `sU'` to the reduced point `D`
   have hker : D.subschemeι.ker ≤ sU'.ker := by
-    rw [Scheme.IdealSheafData.ker_subschemeι, Scheme.Hom.ker_eq_vanishingIdeal_closure_range, hσ]
+    rw [Scheme.IdealSheafData.ker_subschemeι, AlgebraicGeometry.Scheme.Hom.ker_eq_vanishingIdeal_closure_range, hσ]
     refine Scheme.IdealSheafData.vanishingIdeal_antimono ?_
     rw [← SetLike.coe_subset_coe, TopologicalSpace.Closeds.coe_closure,
       TopologicalSpace.Closeds.coe_closure]
@@ -503,11 +503,11 @@ theorem exists_isChowOperationClassOverBase_cap_eq_of_closedPoint {C : ChowSitua
     rw [hc.closure_eq, Set.mem_singleton_iff, hx'] at h2
     exact hne (h2.trans h1.symm)
   have hD'ne : ¬ Stacks.Divisors.zeroScheme V' ((Scheme.Modules.pullback m).obj L)
-      (pullbackGlobalSections m L σ) ≤ ⊥ := by
+      (AlgebraicGeometry.pullbackGlobalSections m L σ) ≤ ⊥ := by
     intro hle
     have h1 := Scheme.IdealSheafData.support_antitone hle
     have h2 : x' ∈ ((Stacks.Divisors.zeroScheme V' ((Scheme.Modules.pullback m).obj L)
-        (pullbackGlobalSections m L σ)).support : Set V') :=
+        (AlgebraicGeometry.pullbackGlobalSections m L σ)).support : Set V') :=
       h1 (by rw [Scheme.IdealSheafData.support_bot]; trivial)
     rw [Stacks.Divisors.zeroScheme_pullback, coe_support_comap, Set.mem_preimage, ← hD, hsupp,
       Set.mem_singleton_iff] at h2

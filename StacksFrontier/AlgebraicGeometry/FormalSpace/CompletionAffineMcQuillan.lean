@@ -118,9 +118,10 @@ stages, because each `Spec (A ⧸ J) ⟶ Spec A` is a closed immersion, hence a 
 * [Stacks Project, Tag 00E0](https://stacks.math.columbia.edu/tag/00E0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -398,7 +399,7 @@ theorem supportStage_hasImageIn (J : SupportIdeal I) :
 abbrev supportSheafDiagram :
     SupportIndex I ⥤ Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)) :=
   supportDiagram B S hS hA f I ⋙ BigAffineFppf.inclusion B S hS ⋙
-    Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+    CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
 
 /-- The section of the completion `X_{/V(I)}` over a quotient stage given by that stage's
 morphism to `Spec A`, which is supported on `V(I)`. -/
@@ -436,7 +437,7 @@ theorem supportStageSection_transition {J K : SupportIdeal I} (h : J.val ≤ K.v
 Yoneda's lemma for sheaves to the canonical section over that stage. -/
 def supportStageToCompletion (J : SupportIdeal I) :
     (supportSheafDiagram B S hS hA f I).obj (ULift.up J) ⟶ zeroLocusCompletion B S hS hA f I :=
-  (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
+  (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
     (supportStageSection B S hS hA f I J)
 
 /-- The morphisms from the quotient stages into the completion form a cocone on the diagram of
@@ -445,9 +446,9 @@ theorem supportStageToCompletion_naturality {J K : SupportIndex I} (g : J ⟶ K)
     (supportSheafDiagram B S hS hA f I).map g ≫
         supportStageToCompletion B S hS hA f I K.down =
       supportStageToCompletion B S hS hA f I J.down := by
-  have hmap := congrArg (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
+  have hmap := congrArg (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
     (supportStageSection_transition B S hS hA f I (supportIndex_le g))
-  rwa [Sheaf.sectionEquiv_symm_map] at hmap
+  rwa [CategoryTheory.Sheaf.sectionEquiv_symm_map] at hmap
 
 /-- The cocone on the diagram of represented quotient stages whose vertex is the completion
 `X_{/V(I)}`. -/
@@ -545,15 +546,15 @@ section through any later stage. -/
 private theorem sheafifiedYoneda_map_comp_colimit_ι {M L : SupportIdeal I}
     {U : BigFppfOver B S hS} (m : U ⟶ (supportStage B S hS hA f I M).obj)
     (jm : (ULift.up M : SupportIndex I) ⟶ ULift.up L) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map m ≫
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map m ≫
         colimit.ι (supportSheafDiagram B S hS hA f I) (ULift.up M) =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           (m ≫ (BigAffineFppf.inclusion B S hS).map
             ((supportDiagram B S hS hA f I).map jm)) ≫
         colimit.ι (supportSheafDiagram B S hS hA f I) (ULift.up L) := by
   rw [← colimit.w (supportSheafDiagram B S hS hA f I) jm]
   exact (Category.assoc _ _ _).symm.trans
-    (congrArg (· ≫ _) ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_comp _ _).symm)
+    (congrArg (· ≫ _) ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_comp _ _).symm)
 
 /-- Two factorizations of one section through quotient stages give the same morphism into the
 colimit: they agree after passing to the intersection of the two ideals, whose zero locus is
@@ -562,9 +563,9 @@ private theorem supportStageLift_eq {J K : SupportIdeal I} {U : BigFppfOver B S 
     (k : U ⟶ (supportStage B S hS hA f I J).obj) (l : U ⟶ (supportStage B S hS hA f I K).obj)
     (h : k ≫ supportStageToAffine B S hS hA f I J =
       l ≫ supportStageToAffine B S hS hA f I K) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k ≫
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k ≫
         colimit.ι (supportSheafDiagram B S hS hA f I) (ULift.up J) =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map l ≫
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map l ≫
         colimit.ι (supportSheafDiagram B S hS hA f I) (ULift.up K) := by
   let L : SupportIdeal I := ⟨J.val ⊓ K.val,
       by rw [Ideal.radical_inf, J.property, K.property, inf_idem]⟩
@@ -596,8 +597,8 @@ private def supportSectionLift (U : BigAffineFppf B S hS)
       (zeroLocusPoints B S hS hA f I)).toFunctor.obj (Opposite.op U.obj)) :
     (colimit (supportSheafDiagram B S hS hA f I)).obj.obj (Opposite.op U.obj) :=
   let e := exists_supportStage_factor B S hS hA f I U x.val.down x.property
-  Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
-    ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map e.choose_spec.choose ≫
+  CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+    ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map e.choose_spec.choose ≫
       colimit.ι (supportSheafDiagram B S hS hA f I) (ULift.up e.choose))
 
 /-- The section attached to a supported section is computed by any factorization through a
@@ -608,10 +609,10 @@ private theorem supportSectionLift_eq (U : BigAffineFppf B S hS)
     (J : SupportIdeal I) (k : U.obj ⟶ (supportStage B S hS hA f I J).obj)
     (hk : k ≫ supportStageToAffine B S hS hA f I J = x.val.down) :
     supportSectionLift B S hS hA f I U x =
-      Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k ≫
+      CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k ≫
           colimit.ι (supportSheafDiagram B S hS hA f I) (ULift.up J)) := by
-  apply congrArg (Sheaf.sectionEquiv (BigFppfOver.topology B S hS))
+  apply congrArg (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS))
   apply supportStageLift_eq B S hS hA f I
   exact (exists_supportStage_factor B S hS hA f I U x.val.down
       x.property).choose_spec.choose_spec.trans
@@ -632,12 +633,12 @@ private theorem supportSectionLift_map {U V : BigAffineFppf B S hS} (g : U ⟶ V
     supportSectionLift_eq B S hS hA f I U _ J (g.hom ≫ k) (by
       change (g.hom ≫ k) ≫ _ = g.hom ≫ x.val.down
       rw [Category.assoc, hk])]
-  exact (congrArg (Sheaf.sectionEquiv (BigFppfOver.topology B S hS))
+  exact (congrArg (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS))
       ((congrArg (fun z => z ≫ colimit.ι (supportSheafDiagram B S hS hA f I) (ULift.up J))
-          ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_comp g.hom k)).trans
+          ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_comp g.hom k)).trans
         (Category.assoc _ _ _))).trans
-    (Sheaf.sectionEquiv_map_comp (BigFppfOver.topology B S hS) g.hom
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k ≫
+    (CategoryTheory.Sheaf.sectionEquiv_map_comp (BigFppfOver.topology B S hS) g.hom
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k ≫
         colimit.ι (supportSheafDiagram B S hS hA f I) (ULift.up J)))
 
 /-- Restricting the tautological section of a quotient stage along a factorization of a
@@ -665,35 +666,35 @@ private theorem supportSectionLift_comparison (U : BigAffineFppf B S hS)
           (zeroLocusPoints B S hS hA f I)).toFunctor).app (Opposite.op U.obj) x := by
   obtain ⟨J, k, hk⟩ := exists_supportStage_factor B S hS hA f I U x.val.down x.property
   have step1 : (supportComparison B S hS hA f I).hom.app (Opposite.op U.obj)
-        (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
-          ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k ≫
+        (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+          ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k ≫
             colimit.ι (supportSheafDiagram B S hS hA f I) (ULift.up J))) =
-      Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
-        (((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k ≫
+      CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+        (((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k ≫
             colimit.ι (supportSheafDiagram B S hS hA f I) (ULift.up J)) ≫
           supportComparison B S hS hA f I) :=
-    (Sheaf.sectionEquiv_comp (BigFppfOver.topology B S hS) _ _).symm
-  have step2 : ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k ≫
+    (CategoryTheory.Sheaf.sectionEquiv_comp (BigFppfOver.topology B S hS) _ _).symm
+  have step2 : ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k ≫
           colimit.ι (supportSheafDiagram B S hS hA f I) (ULift.up J)) ≫
         supportComparison B S hS hA f I =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k ≫
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k ≫
         supportStageToCompletion B S hS hA f I J :=
     (Category.assoc _ _ _).trans
-      (congrArg (fun z => (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k ≫ z)
+      (congrArg (fun z => (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k ≫ z)
         (supportComparison_stage B S hS hA f I J))
-  have step3 : Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k ≫
+  have step3 : CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k ≫
           supportStageToCompletion B S hS hA f I J) =
       (zeroLocusCompletion B S hS hA f I).obj.map k.op
         (supportStageSection B S hS hA f I J) :=
-    (Sheaf.sectionEquiv_map_comp (BigFppfOver.topology B S hS) k
+    (CategoryTheory.Sheaf.sectionEquiv_map_comp (BigFppfOver.topology B S hS) k
         (supportStageToCompletion B S hS hA f I J)).trans
       (congrArg (fun s => (zeroLocusCompletion B S hS hA f I).obj.map k.op s)
-        ((Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).apply_symm_apply
+        ((CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).apply_symm_apply
           (supportStageSection B S hS hA f I J)))
   rw [supportSectionLift_eq B S hS hA f I U x J k hk]
   exact ((step1.trans (congrArg
-    (fun z => Sheaf.sectionEquiv (BigFppfOver.topology B S hS) z) step2)).trans step3).trans
+    (fun z => CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) z) step2)).trans step3).trans
     (zeroLocusCompletion_map_supportStageSection B S hS hA f I U x J k hk)
 
 /-- A morphism back from the completion that sends the image of each supported section over
@@ -721,33 +722,33 @@ private theorem supportComparison_comp_eq_id
   let xJ : C.toFunctor.obj (Opposite.op (supportStage B S hS hA f I J.down).obj) :=
     ⟨ULift.up (supportStageToAffine B S hS hA f I J.down),
       supportStage_hasImageIn B S hS hA f I J.down⟩
-  have hsec : Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+  have hsec : CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
         (supportStageToCompletion B S hS hA f I J.down) =
       supportStageSection B S hS hA f I J.down :=
-    (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+    (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
         (X := (BigAffineFppf.inclusion B S hS).obj (supportStage B S hS hA f I J.down))
         (F := zeroLocusCompletion B S hS hA f I)).apply_symm_apply
       (supportStageSection B S hS hA f I J.down)
-  have hid : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+  have hid : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         (𝟙 (supportStage B S hS hA f I J.down).obj) ≫
           colimit.ι (supportSheafDiagram B S hS hA f I) (ULift.up J.down) =
       colimit.ι (supportSheafDiagram B S hS hA f I) J :=
     (congrArg (fun z => z ≫ colimit.ι (supportSheafDiagram B S hS hA f I) (ULift.up J.down))
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_id
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_id
         (supportStage B S hS hA f I J.down).obj)).trans (Category.id_comp _)
   have hstage : supportStageToCompletion B S hS hA f I J.down ≫ β =
       colimit.ι (supportSheafDiagram B S hS hA f I) J :=
-    (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+    (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
         (X := (BigAffineFppf.inclusion B S hS).obj (supportStage B S hS hA f I J.down))
         (F := colimit (supportSheafDiagram B S hS hA f I))).injective
-      ((Sheaf.sectionEquiv_comp (BigFppfOver.topology B S hS)
+      ((CategoryTheory.Sheaf.sectionEquiv_comp (BigFppfOver.topology B S hS)
             (supportStageToCompletion B S hS hA f I J.down) β).trans
         ((congrArg (fun s => β.hom.app
             (Opposite.op (supportStage B S hS hA f I J.down).obj) s) hsec).trans
           (((hβ (supportStage B S hS hA f I J.down) xJ).trans
               (supportSectionLift_eq B S hS hA f I (supportStage B S hS hA f I J.down) xJ
                 J.down (𝟙 _) (Category.id_comp _))).trans
-            (congrArg (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)) hid))))
+            (congrArg (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)) hid))))
   exact h1.trans (hstage.trans
     (Category.comp_id (colimit.ι (supportSheafDiagram B S hS hA f I) J)).symm)
 
@@ -810,7 +811,7 @@ abbrev HasStageAtlas : Prop :=
   ∃ (U : BigFppfOver B S hS) (F : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))),
     Nonempty (F.obj ≅ (uliftYoneda.{u + 1}).obj U) ∧
       Nonempty (F ≅ ∐ fun J : SupportIndex I ↦
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
           ((BigAffineFppf.inclusion B S hS).obj ((supportDiagram B S hS hA f I).obj J)))
 
 /-- The completion `X_{/V(I)}` is the colimit of the quotient spectra of the ideals with the
@@ -914,3 +915,4 @@ theorem hasSomeSurjectivePresentation_completionSheaf
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

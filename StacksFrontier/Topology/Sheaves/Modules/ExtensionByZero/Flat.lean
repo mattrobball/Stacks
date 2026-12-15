@@ -80,57 +80,57 @@ variable {X : TopCat.{u}} (U : Opens X) (O : Sheaf (Opens.grothendieckTopology X
 
 /-- The canonical morphism `j_! (𝒪|_U) ⟶ 𝒪`: the counit of `j_! ⊣ j^*` at `𝒪`, viewed as a sheaf
 of modules over itself, using that `j^* 𝒪` is `𝒪|_U`. -/
-def jShriekUnitToUnit :
-    (jShriek U O).obj (SheafOfModules.unit (resRing U O)) ⟶ SheafOfModules.unit O :=
-  (jShriekAdjunction U O).counit.app (SheafOfModules.unit O)
+def _root_.Stacks.ExtensionByZeroModules.jShriekUnitToUnit :
+    (Stacks.ExtensionByZeroModules.jShriek U O).obj (SheafOfModules.unit (Stacks.ExtensionByZeroModules.resRing U O)) ⟶ SheafOfModules.unit O :=
+  (Stacks.ExtensionByZeroModules.jShriekAdjunction U O).counit.app (SheafOfModules.unit O)
 
 /-- `jShriekUnitToUnit` is invertible on the stalk at a point of `U`: the right triangle identity
 makes `j^*` of the counit a split epimorphism with invertible section, hence invertible, and the
 stalk of `j^*` of a morphism at `u ∈ U` is the stalk of the morphism at `j u`
 (`TopCat.Presheaf.isIso_stalkFunctor_map_whiskerLeft_iff`). -/
-lemma isIso_stalk_jShriekUnitToUnit (x : X) (hx : x ∈ U) :
+lemma _root_.Stacks.ExtensionByZeroModules.isIso_stalk_jShriekUnitToUnit (x : X) (hx : x ∈ U) :
     IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
-      ((toAb O).map (jShriekUnitToUnit U O))) := by
-  have := isIso_jShriekAdjunction_unit U O
-  set φ := (jShriekAdjunction U O).counit.app (SheafOfModules.unit O) with hφ
-  have hR : IsIso ((jStar U O).map φ) :=
+      ((Stacks.ExtensionByZeroModules.toAb O).map (Stacks.ExtensionByZeroModules.jShriekUnitToUnit U O))) := by
+  have := Stacks.ExtensionByZeroModules.isIso_jShriekAdjunction_unit U O
+  set φ := (Stacks.ExtensionByZeroModules.jShriekAdjunction U O).counit.app (SheafOfModules.unit O) with hφ
+  have hR : IsIso ((Stacks.ExtensionByZeroModules.jStar U O).map φ) :=
     isIso_of_hom_comp_eq_id _
-      ((jShriekAdjunction U O).right_triangle_components (SheafOfModules.unit O))
-  have hab : IsIso ((toAb (resRing U O)).map ((jStar U O).map φ)) :=
-    Functor.map_isIso (toAb (resRing U O)) ((jStar U O).map φ)
-  have hwhisk : IsIso (Functor.whiskerLeft (TopCat.Presheaf.imF U).op ((toAb O).map φ)) := by
-    rw [← toAb_jStar_map U O φ]; exact hab
-  have hw : IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} (⟨x, hx⟩ : Usp U)).map
-      (Functor.whiskerLeft (TopCat.Presheaf.imF U).op ((toAb O).map φ))) :=
+      ((Stacks.ExtensionByZeroModules.jShriekAdjunction U O).right_triangle_components (SheafOfModules.unit O))
+  have hab : IsIso ((Stacks.ExtensionByZeroModules.toAb (Stacks.ExtensionByZeroModules.resRing U O)).map ((Stacks.ExtensionByZeroModules.jStar U O).map φ)) :=
+    Functor.map_isIso (Stacks.ExtensionByZeroModules.toAb (Stacks.ExtensionByZeroModules.resRing U O)) ((Stacks.ExtensionByZeroModules.jStar U O).map φ)
+  have hwhisk : IsIso (Functor.whiskerLeft (Stacks.TopCat.Presheaf.imF U).op ((Stacks.ExtensionByZeroModules.toAb O).map φ)) := by
+    rw [← Stacks.ExtensionByZeroModules.toAb_jStar_map U O φ]; exact hab
+  have hw : IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} (⟨x, hx⟩ : Stacks.ExtensionByZeroModules.Usp U)).map
+      (Functor.whiskerLeft (Stacks.TopCat.Presheaf.imF U).op ((Stacks.ExtensionByZeroModules.toAb O).map φ))) :=
     Functor.map_isIso _ _
-  exact (TopCat.Presheaf.isIso_stalkFunctor_map_whiskerLeft_iff U _ _
-    ((toAb O).map φ) ⟨x, hx⟩).mp hw
+  exact (Stacks.TopCat.Presheaf.isIso_stalkFunctor_map_whiskerLeft_iff U _ _
+    ((Stacks.ExtensionByZeroModules.toAb O).map φ) ⟨x, hx⟩).mp hw
 
 /-- **The stalk of `j_! (𝒪|_U)` at a point of `U` is free of rank one.** It is the stalk of `𝒪`
 there, linearly over the stalk of the sheaf of rings, by `jShriekUnitToUnit` together with
 `LocallyFreeRank.unitStalkLEquiv`. -/
-def jShriekUnitStalkLEquiv (x : X) (hx : x ∈ U) :
+def _root_.Stacks.ExtensionByZeroModules.jShriekUnitStalkLEquiv (x : X) (hx : x ∈ U) :
     ToType (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u})
-        ((jShriek U O).obj (SheafOfModules.unit (resRing U O))).val.presheaf x)
+        ((Stacks.ExtensionByZeroModules.jShriek U O).obj (SheafOfModules.unit (Stacks.ExtensionByZeroModules.resRing U O))).val.presheaf x)
       ≃ₗ[ToType (TopCat.Presheaf.stalk (C := RingCat.{u}) O.obj x)]
       ToType (TopCat.Presheaf.stalk (C := RingCat.{u}) O.obj x) :=
-  have hbij : Function.Bijective (LocallyFreeRank.stalkLMap
-      ((SheafOfModules.forget O).map (jShriekUnitToUnit U O)) x) :=
-    (ConcreteCategory.isIso_iff_bijective _).mp (isIso_stalk_jShriekUnitToUnit U O x hx)
-  (LinearEquiv.ofBijective _ hbij).trans (LocallyFreeRank.unitStalkLEquiv O.obj x)
+  have hbij : Function.Bijective (Stacks.LocallyFreeRank.stalkLMap
+      ((SheafOfModules.forget O).map (Stacks.ExtensionByZeroModules.jShriekUnitToUnit U O)) x) :=
+    (ConcreteCategory.isIso_iff_bijective _).mp (Stacks.ExtensionByZeroModules.isIso_stalk_jShriekUnitToUnit U O x hx)
+  (LinearEquiv.ofBijective _ hbij).trans (Stacks.LocallyFreeRank.unitStalkLEquiv O.obj x)
 
 end ExtensionByZeroModules
 
 namespace AlgebraicGeometry.SheafOfModules
 
 /-- Sheaves of abelian groups on the opens of `X` admit sheafification. -/
-local instance (X : TopCat.{u}) :
+local instance _root_.Stacks.AlgebraicGeometry.SheafOfModules.instHasSheafifyOpensCarrierGrothendieckTopologyAddCommGrpCat_stacksFrontier_1 (X : TopCat.{u}) :
     HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{u} :=
   hasSheafifyEssentiallySmallSite _ _
 
 /-- On the opens of `X`, a morphism of presheaves of abelian groups becomes an isomorphism
 after sheafification exactly when it is locally bijective. -/
-local instance (X : TopCat.{u}) :
+local instance _root_.Stacks.AlgebraicGeometry.SheafOfModules.instWEqualsLocallyBijectiveOpensCarrierGrothendieckTopologyAddCommGrpCatAddMonoidHomCarrier_stacksFrontier_1 (X : TopCat.{u}) :
     (Opens.grothendieckTopology X).WEqualsLocallyBijective AddCommGrpCat.{u} :=
   GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall _
 
@@ -138,7 +138,7 @@ local instance (X : TopCat.{u}) :
 flat over the stalk of the sheaf of commutative rings. The two sets of scalars are identified by
 `SemilinearStalk.commStalkRingEquiv`, which is compatible with both actions by
 `SemilinearStalk.comm_smul_eq`. -/
-theorem flat_stalk_of_linearEquiv_ringCatStalk {X : TopCat.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.flat_stalk_of_linearEquiv_ringCatStalk {X : TopCat.{u}}
     (R : TopCat.Presheaf CommRingCat.{u} X)
     (M : _root_.PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat.{u} RingCat.{u})) (x : X)
     (e : ToType (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) M.presheaf x)
@@ -148,7 +148,7 @@ theorem flat_stalk_of_linearEquiv_ringCatStalk {X : TopCat.{u}}
           (R ⋙ forget₂ CommRingCat.{u} RingCat.{u}) x)) :
     Module.Flat (ToType (TopCat.Presheaf.stalk (C := CommRingCat.{u}) R x))
       (ToType (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) M.presheaf x)) := by
-  let eR := SemilinearStalk.commStalkRingEquiv R x
+  let eR := Stacks.SemilinearStalk.commStalkRingEquiv R x
   refine Module.Flat.of_linearEquiv
     { toFun := fun m => eR (e m)
       invFun := fun r => e.symm (eR.symm r)
@@ -159,24 +159,24 @@ theorem flat_stalk_of_linearEquiv_ringCatStalk {X : TopCat.{u}}
   intro r m
   have hsmul : r • m = eR.symm r • m := by
     simpa only [eR, RingEquiv.apply_symm_apply] using
-      SemilinearStalk.comm_smul_eq R x M (eR.symm r) m
+      Stacks.SemilinearStalk.comm_smul_eq R x M (eR.symm r) m
   rw [hsmul, e.map_smul]
   simp [eR, smul_eq_mul]
 
 /-- **Stacks 05NH.** The extension by zero of the structure sheaf of an open subset of a ringed
 space is a flat sheaf of modules. -/
 @[stacks 05NH]
-theorem isFlat_jShriek_unit {X : TopCat.{u}} (U : Opens X)
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.isFlat_jShriek_unit {X : TopCat.{u}} (U : Opens X)
     (O : Sheaf (Opens.grothendieckTopology X) CommRingCat.{u}) :
-    IsFlat.{u, u, u, u} (O := O)
-      ((ExtensionByZeroModules.jShriek U (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} O)).obj
+    Stacks.AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := O)
+      ((Stacks.ExtensionByZeroModules.jShriek U (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} O)).obj
         (_root_.SheafOfModules.unit
-          (ExtensionByZeroModules.resRing U
+          (Stacks.ExtensionByZeroModules.resRing U
             (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} O)))) := by
   set OX := Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} O with hOX
-  set F := (ExtensionByZeroModules.jShriek U OX).obj
-    (_root_.SheafOfModules.unit (ExtensionByZeroModules.resRing U OX)) with hF
-  rw [isFlat_iff_stalk_flat]
+  set F := (Stacks.ExtensionByZeroModules.jShriek U OX).obj
+    (_root_.SheafOfModules.unit (Stacks.ExtensionByZeroModules.resRing U OX)) with hF
+  rw [Stacks.AlgebraicGeometry.SheafOfModules.isFlat_iff_stalk_flat]
   intro x
   let _ : Module (TopCat.Presheaf.stalk (C := CommRingCat.{u}) (X := X) O.obj x)
       (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) (X := X) F.val.presheaf x) :=
@@ -185,13 +185,13 @@ theorem isFlat_jShriek_unit {X : TopCat.{u}} (U : Opens X)
         ((id F.val : _root_.PresheafOfModules.{u}
           (O.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u})).presheaf) x))
   by_cases hx : x ∈ U
-  · exact flat_stalk_of_linearEquiv_ringCatStalk O.obj
+  · exact Stacks.AlgebraicGeometry.SheafOfModules.flat_stalk_of_linearEquiv_ringCatStalk O.obj
       (id F.val : _root_.PresheafOfModules.{u}
         (O.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u})) x
-      (ExtensionByZeroModules.jShriekUnitStalkLEquiv U OX x hx)
+      (Stacks.ExtensionByZeroModules.jShriekUnitStalkLEquiv U OX x hx)
   · have hz : IsZero (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) (X := X) F.val.presheaf x) :=
-      ExtensionByZeroModules.isZero_stalk_jShriek U OX
-        (_root_.SheafOfModules.unit (ExtensionByZeroModules.resRing U OX)) x hx
+      Stacks.ExtensionByZeroModules.isZero_stalk_jShriek U OX
+        (_root_.SheafOfModules.unit (Stacks.ExtensionByZeroModules.resRing U OX)) x hx
     have hsub : Subsingleton (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u})
         (X := X) F.val.presheaf x) := AddCommGrpCat.isZero_iff_subsingleton.mp hz
     rw [Module.Flat.iff_rTensor_preserves_injective_linearMap]
@@ -202,7 +202,7 @@ end AlgebraicGeometry.SheafOfModules
 
 namespace Stacks.SheafOfModules
 
-open AlgebraicGeometry.SheafOfModules
+open _root_.AlgebraicGeometry.SheafOfModules
 
 /-- Sheaves of abelian groups on the opens of `X` admit sheafification. -/
 local instance (X : TopCat.{u}) :
@@ -224,9 +224,9 @@ theorem exists_epi_from_flat {X : TopCat.{u}}
     (F : _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} O)) :
     ∃ (P : _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} O))
         (f : P ⟶ F),
-      IsFlat.{u, u, u, u} (O := O) P ∧ Epi f := by
+      AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := O) P ∧ Epi f := by
   obtain ⟨I, U, f, hf⟩ :=
     exists_epi_from_coproduct_jShriek_unit (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} O) F
-  exact ⟨_, f, FlatColimits.isFlat_coproduct (O := O) _ fun i => isFlat_jShriek_unit (U i) O, hf⟩
+  exact ⟨_, f, FlatColimits.isFlat_coproduct (O := O) _ fun i => AlgebraicGeometry.SheafOfModules.isFlat_jShriek_unit (U i) O, hf⟩
 
 end Stacks.SheafOfModules

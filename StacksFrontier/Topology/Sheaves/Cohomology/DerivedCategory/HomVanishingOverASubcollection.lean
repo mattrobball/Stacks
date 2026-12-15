@@ -60,8 +60,8 @@ part (1) with the collection covering only `O` rather than the whole of `X`.  As
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open ExtensionByZeroModules RingedSpaceModuleAdjunction
-open AlgebraicGeometry.RingedSpace.CorrespondingOpens (ofBase)
+open _root_.Stacks.ExtensionByZeroModules _root_.Stacks.RingedSpaceModuleAdjunction
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.CorrespondingOpens (ofBase)
 
 namespace Stacks.DerivedGlueing
 

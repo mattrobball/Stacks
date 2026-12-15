@@ -26,13 +26,15 @@ for any model of the derived category of presheaves of `O`-modules.
   of the corresponding complex of `O`-modules.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w a m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -135,3 +137,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

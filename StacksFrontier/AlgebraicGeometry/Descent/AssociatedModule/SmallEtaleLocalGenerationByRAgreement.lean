@@ -83,17 +83,19 @@ changes neither the span nor the covering.
 * [Stacks Project, Tag 082U](https://stacks.math.columbia.edu/tag/082U)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A cardinal bound of `r` on the local generators of a module on a scheme is local
 generation by `r` sections**, Modules on Sites, Definition 03DL (4).
@@ -106,7 +108,7 @@ provides.
 
 This is the shape in which Stacks 082U,
 `AlgebraicGeometry.isCardinalGenerated_of_pullback_fpqc`, delivers the descent of 03DL (4). -/
-theorem isLocallyGeneratedByOnSite_of_isCardinalGenerated {X : Scheme.{u}} (M : X.Modules)
+theorem isLocallyGeneratedByOnSite_of_isCardinalGenerated {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules)
     (r : ℕ) (h : SheafOfModules.IsCardinalGenerated.{u} M (Cardinal.lift.{u, 0} r)) :
     SheafOfModules.IsLocallyGeneratedByOnSite M r := by
   classical
@@ -141,7 +143,7 @@ theorem isLocallyGeneratedByOnSite_of_isCardinalGenerated {X : Scheme.{u}} (M : 
 
 namespace SmallEtale
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The pullback direction -/
 
@@ -196,7 +198,7 @@ theorem isLocallyGeneratedByOnSite_associatedModule_of_isLocallyGeneratedByOnSit
       ((associatedModule B S hS).obj 𝓕) r := by
   obtain ⟨I, V, hV, hgen⟩ :=
     (Stacks.SheafOfModules.isLocallyGeneratedByOnSite_iff_exists_cover_generators
-      S.zariskiRingedSite 𝓕 r).1 h
+      (AlgebraicGeometry.Scheme.zariskiRingedSite S) 𝓕 r).1 h
   refine Stacks.SheafOfModules.isLocallyGeneratedByOnSite_of_coversTop
     ((associatedModule B S hS).obj 𝓕) r
     (fun i : ULift.{u + 1} I ↦ (opensToSmallEtale B S hS).obj (V i.down))
@@ -228,7 +230,7 @@ theorem isGeneratedByGlobalSectionsOfCard_pullback_of_over (𝓕 : S.Modules)
     (h : SheafOfModules.IsGeneratedByGlobalSectionsOfCard.{u, u, u + 1}
       (((associatedModule B S hS).obj 𝓕).over U) r) :
     SheafOfModules.IsGeneratedByGlobalSectionsOfCard
-      ((Scheme.Modules.pullback (objHom B S hS U)).obj 𝓕) r := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback (objHom B S hS U)).obj 𝓕) r := by
   have : PreservesColimitsOfSize.{u, u} (objRestrictFunctor B S hS U) :=
     (objRestrictEquivalence B S hS U).toAdjunction.leftAdjoint_preservesColimits
   have : (objRestrictFunctor B S hS U).IsLeftAdjoint :=
@@ -241,7 +243,7 @@ theorem isGeneratedByGlobalSectionsOfCard_pullback_of_over (𝓕 : S.Modules)
       (objRestrictFunctorUnitIso B S hS U) h.choose, h.choose_spec⟩
   exact (isGeneratedByGlobalSectionsOfCard_iff_associatedModule B (objScheme B S hS U)
       (contains_objScheme B S hS U)
-      ⟨(Scheme.Modules.pullback (objHom B S hS U)).obj 𝓕,
+      ⟨(AlgebraicGeometry.Scheme.Modules.pullback (objHom B S hS U)).obj 𝓕,
         Stacks.Modules.isQuasicoherent_pullback _ 𝓕 h𝓕⟩ r).2
     (Stacks.SheafOfModules.Intrinsic.isGeneratedByGlobalSectionsOfCard_of_iso
       (associatedModuleObjRestrictObjIso B S hS U 𝓕).symm r hstep)
@@ -316,3 +318,4 @@ end SmallEtale
 end AlgebraicGeometry
 
 end
+end Stacks

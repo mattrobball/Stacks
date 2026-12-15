@@ -85,9 +85,11 @@ index set: deleting a component leaves `T.componentCount - 1` of them, which is 
 
 @[expose] public section
 
+namespace Stacks
 open scoped BigOperators
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The edge bound -/
 
@@ -1336,3 +1338,4 @@ public lemma isGenusOneConfiguration_or_exists_dynkin_erase_leaf (T : NumericalT
       exists_dynkinConfiguration_of_erase_leaf T hmin hgenus (by omega) l x hlx hleaf⟩
 
 end AlgebraicGeometry.NumericalType
+end Stacks

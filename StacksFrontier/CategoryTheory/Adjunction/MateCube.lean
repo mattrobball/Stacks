@@ -48,6 +48,7 @@ conjugates (`CategoryTheory.mateEquiv_conjugateEquiv_vcomp`,
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Functor TwoSquare
 
 namespace CategoryTheory
@@ -135,7 +136,7 @@ theorem isIso_map_mateEquiv_symm_app_of_isIso_unit (θ : TwoSquare R₁ H₂ H�
     [IsIso θ] [IsIso adj₁.unit] [IsIso adj₂.unit] (c : C) :
     IsIso (R₂.map (((mateEquiv adj₁ adj₂).symm θ).app c)) := by
   have e : R₂.map (((mateEquiv adj₁ adj₂).symm θ).app c) =
-      inv (adj₂.unit.app (H₁.obj c)) ≫ H₁.map (adj₁.unit.app c) ≫ θ.app (L₁.obj c) := by
+      CategoryTheory.inv (adj₂.unit.app (H₁.obj c)) ≫ H₁.map (adj₁.unit.app c) ≫ θ.app (L₁.obj c) := by
     rw [IsIso.eq_inv_comp]
     exact (unit_mateEquiv_symm adj₁ adj₂ θ c).symm
   rw [e]
@@ -144,3 +145,4 @@ theorem isIso_map_mateEquiv_symm_app_of_isIso_unit (θ : TwoSquare R₁ H₂ H�
 end UnitIso
 
 end CategoryTheory
+end Stacks

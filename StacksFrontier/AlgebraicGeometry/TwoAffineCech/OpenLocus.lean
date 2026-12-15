@@ -51,7 +51,7 @@ theorem toAlgebra_residueMap (p : PrimeSpectrum A) :
 
 /-- The fibre of `X` over a point of `Spec A`. -/
 abbrev fibre (p : PrimeSpectrum A) : Scheme.{u} :=
-  pullback f (Spec.map (CommRingCat.ofHom (residueMap p)))
+  Limits.pullback f (Spec.map (CommRingCat.ofHom (residueMap p)))
 
 /-- The projection of the fibre onto `X`. -/
 abbrev fibreMap (p : PrimeSpectrum A) : fibre f p ⟶ X := pullback.fst _ _
@@ -72,7 +72,7 @@ variable (U : Cover.{u} → X.Opens) (F : X.Modules) [IsSeparated f] [F.IsQuasic
 algebra structure on the residue field. -/
 private def cohomologyOverFieldOneEquiv' (hU : (⊤ : X.Opens) = ⨆ i, U i)
     (hUaff : ∀ i, IsAffineOpen (U i)) (p : PrimeSpectrum A) :
-    cohomologyOverField p.asIdeal.ResidueField (fibreProj f p)
+    AlgebraicGeometry.cohomologyOverField p.asIdeal.ResidueField (fibreProj f p)
         ((Scheme.Modules.pullback (fibreMap f p)).obj F) 1 ≃ₗ[p.asIdeal.ResidueField]
       (p.asIdeal.ResidueField ⊗[A] (Stacks.Cech.alternatingCechModuleComplex f U F).X 1 ⧸
         LinearMap.range ((cechD f U F).baseChange p.asIdeal.ResidueField)) := by
@@ -84,7 +84,7 @@ private def cohomologyOverFieldOneEquiv' (hU : (⊤ : X.Opens) = ⨆ i, U i)
 include hU hUaff in
 /-- `H¹` of the fibre vanishes exactly when the fibre of the Čech differential is onto. -/
 theorem isZero_cohomologyOverField_one_iff (p : PrimeSpectrum A) :
-    IsZero (cohomologyOverField p.asIdeal.ResidueField (fibreProj f p)
+    IsZero (AlgebraicGeometry.cohomologyOverField p.asIdeal.ResidueField (fibreProj f p)
         ((Scheme.Modules.pullback (fibreMap f p)).obj F) 1) ↔
       Function.Surjective ((cechD f U F).baseChange p.asIdeal.ResidueField) := by
   rw [ModuleCat.isZero_iff_subsingleton,
@@ -94,7 +94,7 @@ theorem isZero_cohomologyOverField_one_iff (p : PrimeSpectrum A) :
 include hU hUaff in
 /-- `dim H⁰` of the fibre is the dimension of the kernel of the fibre of the Čech differential. -/
 theorem finrank_cohomologyOverField_zero_eq (p : PrimeSpectrum A) :
-    Module.finrank p.asIdeal.ResidueField (cohomologyOverField p.asIdeal.ResidueField
+    Module.finrank p.asIdeal.ResidueField (AlgebraicGeometry.cohomologyOverField p.asIdeal.ResidueField
         (fibreProj f p) ((Scheme.Modules.pullback (fibreMap f p)).obj F) 0) =
       Module.finrank p.asIdeal.ResidueField
         (LinearMap.ker ((cechD f U F).baseChange p.asIdeal.ResidueField)) := by
@@ -107,7 +107,7 @@ include hU hUaff in
 /-- `dim H¹` of the fibre is the dimension of the cokernel of the fibre of the Čech
 differential. -/
 theorem finrank_cohomologyOverField_one_eq (p : PrimeSpectrum A) :
-    Module.finrank p.asIdeal.ResidueField (cohomologyOverField p.asIdeal.ResidueField
+    Module.finrank p.asIdeal.ResidueField (AlgebraicGeometry.cohomologyOverField p.asIdeal.ResidueField
         (fibreProj f p) ((Scheme.Modules.pullback (fibreMap f p)).obj F) 1) =
       Module.finrank p.asIdeal.ResidueField
         (p.asIdeal.ResidueField ⊗[A] (Stacks.Cech.alternatingCechModuleComplex f U F).X 1 ⧸
@@ -118,8 +118,8 @@ omit [IsSeparated f] in
 include hU hUaff in
 /-- Over a Noetherian base, for `f` proper and `F` coherent and flat, the two-term Čech
 differential has a finite projective model. -/
-theorem hasFiniteProjectiveModel [IsNoetherianRing A] [IsProper f] [F.IsCoherent]
-    (hflat : IsFlatOver f.toLRSHom.toShHom F) :
+theorem hasFiniteProjectiveModel [IsNoetherianRing A] [IsProper f] [(Root.SheafOfModules.IsCoherent F)]
+    (hflat : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom F) :
     Stacks.TwoTermComplex.HasFiniteProjectiveModel (cechD f U F) :=
   have := flat_X f U F hUaff hflat 0
   have := flat_X f U F hUaff hflat 1
@@ -130,20 +130,20 @@ omit [IsSeparated f] in
 include hU hUaff in
 /-- **The locus of points whose fibre has vanishing `H¹` and `r`-dimensional `H⁰` is open**,
 over a Noetherian affine base. -/
-theorem isOpen_setOf_fibre_cohomology [IsNoetherianRing A] [IsProper f] [F.IsCoherent]
-    (hflat : IsFlatOver f.toLRSHom.toShHom F) (r : ℕ) :
+theorem isOpen_setOf_fibre_cohomology [IsNoetherianRing A] [IsProper f] [(Root.SheafOfModules.IsCoherent F)]
+    (hflat : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom F) (r : ℕ) :
     IsOpen {p : PrimeSpectrum A |
-      IsZero (cohomologyOverField p.asIdeal.ResidueField (fibreProj f p)
+      IsZero (AlgebraicGeometry.cohomologyOverField p.asIdeal.ResidueField (fibreProj f p)
         ((Scheme.Modules.pullback (fibreMap f p)).obj F) 1) ∧
-      Module.finrank p.asIdeal.ResidueField (cohomologyOverField p.asIdeal.ResidueField
+      Module.finrank p.asIdeal.ResidueField (AlgebraicGeometry.cohomologyOverField p.asIdeal.ResidueField
         (fibreProj f p) ((Scheme.Modules.pullback (fibreMap f p)).obj F) 0) = r} := by
   have := flat_X f U F hUaff hflat 1
   have h := (hasFiniteProjectiveModel f U F hU hUaff
     hflat).isOpen_setOf_surjective_fibre_and_finrank_ker_eq r
   have : {p : PrimeSpectrum A |
-      IsZero (cohomologyOverField p.asIdeal.ResidueField (fibreProj f p)
+      IsZero (AlgebraicGeometry.cohomologyOverField p.asIdeal.ResidueField (fibreProj f p)
         ((Scheme.Modules.pullback (fibreMap f p)).obj F) 1) ∧
-      Module.finrank p.asIdeal.ResidueField (cohomologyOverField p.asIdeal.ResidueField
+      Module.finrank p.asIdeal.ResidueField (AlgebraicGeometry.cohomologyOverField p.asIdeal.ResidueField
         (fibreProj f p) ((Scheme.Modules.pullback (fibreMap f p)).obj F) 0) = r} =
       {p : PrimeSpectrum A | Function.Surjective ((cechD f U F).baseChange p.asIdeal.ResidueField) ∧
         Module.finrank p.asIdeal.ResidueField
@@ -158,19 +158,19 @@ theorem isOpen_setOf_fibre_cohomology [IsNoetherianRing A] [IsProper f] [F.IsCoh
 omit [IsSeparated f] in
 include hU hUaff in
 /-- **The fibre Euler characteristic is locally constant**, over a Noetherian affine base. -/
-theorem isLocallyConstant_fibre_euler [IsNoetherianRing A] [IsProper f] [F.IsCoherent]
-    (hflat : IsFlatOver f.toLRSHom.toShHom F) :
+theorem isLocallyConstant_fibre_euler [IsNoetherianRing A] [IsProper f] [(Root.SheafOfModules.IsCoherent F)]
+    (hflat : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom F) :
     IsLocallyConstant fun p : PrimeSpectrum A =>
-      (Module.finrank p.asIdeal.ResidueField (cohomologyOverField p.asIdeal.ResidueField
+      (Module.finrank p.asIdeal.ResidueField (AlgebraicGeometry.cohomologyOverField p.asIdeal.ResidueField
           (fibreProj f p) ((Scheme.Modules.pullback (fibreMap f p)).obj F) 0) : ℤ) -
-        Module.finrank p.asIdeal.ResidueField (cohomologyOverField p.asIdeal.ResidueField
+        Module.finrank p.asIdeal.ResidueField (AlgebraicGeometry.cohomologyOverField p.asIdeal.ResidueField
           (fibreProj f p) ((Scheme.Modules.pullback (fibreMap f p)).obj F) 1) := by
   have := flat_X f U F hUaff hflat 1
   have h := (hasFiniteProjectiveModel f U F hU hUaff hflat).isLocallyConstant_fibreEuler
   have : (fun p : PrimeSpectrum A =>
-      (Module.finrank p.asIdeal.ResidueField (cohomologyOverField p.asIdeal.ResidueField
+      (Module.finrank p.asIdeal.ResidueField (AlgebraicGeometry.cohomologyOverField p.asIdeal.ResidueField
           (fibreProj f p) ((Scheme.Modules.pullback (fibreMap f p)).obj F) 0) : ℤ) -
-        Module.finrank p.asIdeal.ResidueField (cohomologyOverField p.asIdeal.ResidueField
+        Module.finrank p.asIdeal.ResidueField (AlgebraicGeometry.cohomologyOverField p.asIdeal.ResidueField
           (fibreProj f p) ((Scheme.Modules.pullback (fibreMap f p)).obj F) 1)) =
       fun p => (Module.finrank p.asIdeal.ResidueField
           (LinearMap.ker ((cechD f U F).baseChange p.asIdeal.ResidueField)) : ℤ) -
@@ -201,7 +201,7 @@ theorem specMap_residueMap (p : PrimeSpectrum A) :
 omit [IsSeparated f] in
 /-- The fibre over a prime, built with the residue map, computes the canonical fibre cohomology. -/
 theorem finrank_fibre_eq_fibreCohomology [IsProper f] (p : PrimeSpectrum A) (n : ℕ) :
-    Module.finrank p.asIdeal.ResidueField (cohomologyOverField p.asIdeal.ResidueField
+    Module.finrank p.asIdeal.ResidueField (AlgebraicGeometry.cohomologyOverField p.asIdeal.ResidueField
         (fibreProj f p) ((Scheme.Modules.pullback (fibreMap f p)).obj F) n) =
       Module.finrank ((Spec (.of A)).residueField (specPoint p))
         (Stacks.FibreCohomology.fibreCohomology f F (specPoint p) n) := by
@@ -214,8 +214,8 @@ omit [IsSeparated f] in
 include hU hUaff in
 /-- **The canonical fibre locus with vanishing `H¹` and `r`-dimensional `H⁰` is open**, over a
 Noetherian affine base. -/
-theorem isOpen_setOf_fibreCohomology [IsNoetherianRing A] [IsProper f] [F.IsCoherent]
-    (hflat : IsFlatOver f.toLRSHom.toShHom F) (r : ℕ) :
+theorem isOpen_setOf_fibreCohomology [IsNoetherianRing A] [IsProper f] [(Root.SheafOfModules.IsCoherent F)]
+    (hflat : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom F) (r : ℕ) :
     IsOpen {x : Spec (.of A) |
       Module.finrank ((Spec (.of A)).residueField x)
           (Stacks.FibreCohomology.fibreCohomology f F x 1) = 0 ∧
@@ -229,16 +229,16 @@ theorem isOpen_setOf_fibreCohomology [IsNoetherianRing A] [IsProper f] [F.IsCohe
         Module.finrank ((Spec (.of A)).residueField (specPoint p))
           (Stacks.FibreCohomology.fibreCohomology f F (specPoint p) 0) = r} =
       {p : PrimeSpectrum A |
-        IsZero (cohomologyOverField p.asIdeal.ResidueField (fibreProj f p)
+        IsZero (AlgebraicGeometry.cohomologyOverField p.asIdeal.ResidueField (fibreProj f p)
           ((Scheme.Modules.pullback (fibreMap f p)).obj F) 1) ∧
-        Module.finrank p.asIdeal.ResidueField (cohomologyOverField p.asIdeal.ResidueField
+        Module.finrank p.asIdeal.ResidueField (AlgebraicGeometry.cohomologyOverField p.asIdeal.ResidueField
           (fibreProj f p) ((Scheme.Modules.pullback (fibreMap f p)).obj F) 0) = r} := by
     ext p
     simp only [Set.mem_ofPred_eq]
     rw [← finrank_fibre_eq_fibreCohomology f F p 1, ← finrank_fibre_eq_fibreCohomology f F p 0]
     refine and_congr_left fun _ => ?_
     have hfd := hM.finiteDimensional_coker_fibre p
-    have : FiniteDimensional p.asIdeal.ResidueField (cohomologyOverField p.asIdeal.ResidueField
+    have : FiniteDimensional p.asIdeal.ResidueField (AlgebraicGeometry.cohomologyOverField p.asIdeal.ResidueField
         (fibreProj f p) ((Scheme.Modules.pullback (fibreMap f p)).obj F) 1) :=
       Module.Finite.equiv (cohomologyOverFieldOneEquiv' f U F hU hUaff p).symm
     rw [ModuleCat.isZero_iff_subsingleton, Module.finrank_zero_iff]
@@ -250,8 +250,8 @@ omit [IsSeparated f] in
 include hU hUaff in
 /-- **The canonical fibre Euler characteristic is locally constant**, over a Noetherian affine
 base. -/
-theorem isLocallyConstant_fibreCohomology_euler [IsNoetherianRing A] [IsProper f] [F.IsCoherent]
-    (hflat : IsFlatOver f.toLRSHom.toShHom F) :
+theorem isLocallyConstant_fibreCohomology_euler [IsNoetherianRing A] [IsProper f] [(Root.SheafOfModules.IsCoherent F)]
+    (hflat : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom F) :
     IsLocallyConstant fun x : Spec (.of A) =>
       (Module.finrank ((Spec (.of A)).residueField x)
           (Stacks.FibreCohomology.fibreCohomology f F x 0) : ℤ) -
@@ -264,9 +264,9 @@ theorem isLocallyConstant_fibreCohomology_euler [IsNoetherianRing A] [IsProper f
         Module.finrank ((Spec (.of A)).residueField (specPoint p))
           (Stacks.FibreCohomology.fibreCohomology f F (specPoint p) 1)) =
       fun p : PrimeSpectrum A =>
-      (Module.finrank p.asIdeal.ResidueField (cohomologyOverField p.asIdeal.ResidueField
+      (Module.finrank p.asIdeal.ResidueField (AlgebraicGeometry.cohomologyOverField p.asIdeal.ResidueField
           (fibreProj f p) ((Scheme.Modules.pullback (fibreMap f p)).obj F) 0) : ℤ) -
-        Module.finrank p.asIdeal.ResidueField (cohomologyOverField p.asIdeal.ResidueField
+        Module.finrank p.asIdeal.ResidueField (AlgebraicGeometry.cohomologyOverField p.asIdeal.ResidueField
           (fibreProj f p) ((Scheme.Modules.pullback (fibreMap f p)).obj F) 1) := by
     funext p
     rw [finrank_fibre_eq_fibreCohomology f F p 0, finrank_fibre_eq_fibreCohomology f F p 1]

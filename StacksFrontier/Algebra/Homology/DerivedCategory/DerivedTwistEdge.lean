@@ -56,7 +56,7 @@ section Ext
 
 /-- Conjugating a component of a natural transformation by an isomorphism, abstract in the
 objects. -/
-private lemma nat_conj {A B : Type*} [Category* A] [Category* B] {F' G' : A ⥤ B} {X Y : A}
+private lemma _root_.Stacks.CategoryTheory.Functor.nat_conj {A B : Type*} [Category* A] [Category* B] {F' G' : A ⥤ B} {X Y : A}
     {Z : B} (j : X ≅ Y) (γ : F' ⟶ G') (u : Z ⟶ F'.obj X) :
     u ≫ γ.app X = (u ≫ F'.map j.hom) ≫ γ.app Y ≫ G'.map j.inv := by
   simp
@@ -66,11 +66,11 @@ variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D] [Enou
 /-- **A transformation out of a right derived functor on `D⁺` is determined by its composites with
 the derived-functor unit on bounded below complexes.** This is the universal property of the
 right derived functor, read through the localization of bounded below complexes. -/
-theorem rightDerivedFunctorPlus_natTrans_ext (F : C ⥤ D) [F.Additive]
+theorem _root_.Stacks.CategoryTheory.Functor.rightDerivedFunctorPlus_natTrans_ext (F : C ⥤ D) [F.Additive]
     {G : DerivedCategory.Plus C ⥤ DerivedCategory.Plus D} (α β : F.rightDerivedFunctorPlus ⟶ G)
-    (h : ∀ K : CochainComplex.Plus C, (mapCochainComplexPlusDerivedUnit F).app K ≫
+    (h : ∀ K : CochainComplex.Plus C, (Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F).app K ≫
       α.app (DerivedCategory.Plus.Q.obj K) =
-        (mapCochainComplexPlusDerivedUnit F).app K ≫ β.app (DerivedCategory.Plus.Q.obj K)) :
+        (Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F).app K ≫ β.app (DerivedCategory.Plus.Q.obj K)) :
     α = β := by
   refine Functor.rightDerived_ext _ F.rightDerivedFunctorPlusUnith
     (HomotopyCategory.Plus.quasiIso C) _ α β (NatTrans.ext (funext fun L => ?_))
@@ -79,11 +79,11 @@ theorem rightDerivedFunctorPlus_natTrans_ext (F : C ⥤ D) [F.Additive]
       F.rightDerivedFunctorPlusUnith.app ((HomotopyCategory.Plus.quotient C).obj K) ≫
           γ.app (DerivedCategory.Plus.Qh.obj ((HomotopyCategory.Plus.quotient C).obj K)) =
         (DerivedCategory.Plus.quotientCompQhIso D).hom.app (F.mapCochainComplexPlus.obj K) ≫
-          ((mapCochainComplexPlusDerivedUnit F).app K ≫ γ.app (DerivedCategory.Plus.Q.obj K)) ≫
+          ((Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F).app K ≫ γ.app (DerivedCategory.Plus.Q.obj K)) ≫
             G.map ((DerivedCategory.Plus.quotientCompQhIso C).inv.app K) := by
     intro γ
-    simp only [mapCochainComplexPlusDerivedUnit_app, Category.assoc, Iso.hom_inv_id_app_assoc]
-    exact (nat_conj _ γ _).trans (Category.assoc _ _ _)
+    simp only [Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_app, Category.assoc, Iso.hom_inv_id_app_assoc]
+    exact (Stacks.CategoryTheory.Functor.nat_conj _ γ _).trans (Category.assoc _ _ _)
   change F.rightDerivedFunctorPlusUnith.app ((HomotopyCategory.Plus.quotient C).obj K) ≫
       α.app (DerivedCategory.Plus.Qh.obj ((HomotopyCategory.Plus.quotient C).obj K)) =
     F.rightDerivedFunctorPlusUnith.app ((HomotopyCategory.Plus.quotient C).obj K) ≫
@@ -93,15 +93,15 @@ theorem rightDerivedFunctorPlus_natTrans_ext (F : C ⥤ D) [F.Additive]
 /-- **The derived-functor unit against the map of right derived functors induced by a natural
 transformation.** For `τ : F₁ ⟶ F₂`, the unit of `RF₁` at a bounded below complex `K` followed by
 the induced map `RF₁ ⟶ RF₂` is `τ` applied degreewise followed by the unit of `RF₂`. -/
-theorem mapCochainComplexPlusDerivedUnit_app_comp_rightDerivedFunctorPlusNatTrans
+theorem _root_.Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_app_comp_rightDerivedFunctorPlusNatTrans
     {F₁ F₂ : C ⥤ D} [F₁.Additive] [F₂.Additive] (τ : F₁ ⟶ F₂) (K : CochainComplex.Plus C) :
-    (mapCochainComplexPlusDerivedUnit F₁).app K ≫
+    (Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F₁).app K ≫
         (Stacks.DerivedIndexing.rightDerivedFunctorPlusNatTrans τ).app
           (DerivedCategory.Plus.Q.obj K) =
       DerivedCategory.Plus.Q.map
           (ObjectProperty.homMk ((NatTrans.mapHomologicalComplex τ _).app K.obj) :
             F₁.mapCochainComplexPlus.obj K ⟶ F₂.mapCochainComplexPlus.obj K) ≫
-        (mapCochainComplexPlusDerivedUnit F₂).app K := by
+        (Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F₂).app K := by
   have hn := (Stacks.DerivedIndexing.rightDerivedFunctorPlusNatTrans τ).naturality
     ((DerivedCategory.Plus.quotientCompQhIso C).hom.app K)
   have hq := (DerivedCategory.Plus.quotientCompQhIso D).inv.naturality
@@ -109,7 +109,7 @@ theorem mapCochainComplexPlusDerivedUnit_app_comp_rightDerivedFunctorPlusNatTran
       F₁.mapCochainComplexPlus.obj K ⟶ F₂.mapCochainComplexPlus.obj K)
   have hfac := Stacks.DerivedIndexing.rightDerivedFunctorPlusNatTrans_app τ
     ((HomotopyCategory.Plus.quotient C).obj K)
-  have hmap : (Functor.mapHomotopyCategoryPlusNatTrans τ).app
+  have hmap : (Stacks.CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans τ).app
       ((HomotopyCategory.Plus.quotient C).obj K) =
       (HomotopyCategory.Plus.quotient D).map
         (ObjectProperty.homMk ((NatTrans.mapHomologicalComplex τ _).app K.obj) :
@@ -118,8 +118,8 @@ theorem mapCochainComplexPlusDerivedUnit_app_comp_rightDerivedFunctorPlusNatTran
     rfl
   dsimp only [Functor.comp_map, Functor.comp_obj] at hn hq
   rw [hmap] at hfac
-  rw [mapCochainComplexPlusDerivedUnit_app, mapCochainComplexPlusDerivedUnit_app]
-  exact comp_eq_of_three_squares _ _ _ _ _ _ _ _ _ _ hn hfac hq
+  rw [Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_app, Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_app]
+  exact Stacks.CategoryTheory.Functor.comp_eq_of_three_squares _ _ _ _ _ _ _ _ _ _ hn hfac hq
 
 end Ext
 
@@ -127,7 +127,7 @@ section CompIso
 
 /-- The algebra behind `mapCochainComplexPlusDerivedUnit_app_comp_compIsoOfIso_hom`, abstract in
 the objects. -/
-private lemma unit_conj_aux {A : Type*} [Category* A] {X₀ X₁ X₂ Y₀ Z : A}
+private lemma _root_.Stacks.CategoryTheory.Functor.unit_conj_aux {A : Type*} [Category* A] {X₀ X₁ X₂ Y₀ Z : A}
     {u' : X₀ ⟶ X₁} {ih : X₁ ⟶ X₂} {q : X₀ ⟶ Y₀} {v : Y₀ ⟶ X₂} {t : X₁ ⟶ Z} {w : X₀ ⟶ Z}
     {ii : X₂ ⟶ X₁} {q' : Y₀ ⟶ X₀}
     (h1 : u' ≫ ih = q ≫ v) (h2 : u' ≫ t = w) (hqq : q' ≫ q = 𝟙 Y₀) (hinv : ih ≫ ii = 𝟙 X₁) :
@@ -137,7 +137,7 @@ private lemma unit_conj_aux {A : Type*} [Category* A] {X₀ X₁ X₂ Y₀ Z : A
   rw [← reassoc_of% h1, reassoc_of% hinv]
 
 /-- The degreewise inverse isomorphisms of a natural isomorphism give inverse maps in `D⁺`. -/
-private lemma Q_map_homMk_inv_comp_hom {C D : Type*} [Category* C] [Category* D] [Abelian C]
+private lemma _root_.Stacks.CategoryTheory.Functor.Q_map_homMk_inv_comp_hom {C D : Type*} [Category* C] [Category* D] [Abelian C]
     [Abelian D] [EnoughInjectives C] {F' G' : C ⥤ D} [F'.Additive] [G'.Additive] (e : F' ≅ G')
     (K : CochainComplex.Plus C) :
     DerivedCategory.Plus.Q.map
@@ -158,32 +158,32 @@ variable {C D E : Type u₁} [Category.{v₁} C] [Category.{v₁} D] [Category.{
 /-- **The derived-functor unit against the comparison `RH ≅ RF ⋙ RG` attached to `F ⋙ G ≅ H`.**
 The unit of `RH` at a bounded below complex `K` followed by the comparison is `e⁻¹` applied
 degreewise, then the unit of `RG` at `F(K)` and `RG` of the unit of `RF` at `K`. -/
-theorem mapCochainComplexPlusDerivedUnit_app_comp_compIsoOfIso_hom (F : C ⥤ D) (G : D ⥤ E)
+theorem _root_.Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_app_comp_compIsoOfIso_hom (F : C ⥤ D) (G : D ⥤ E)
     (H : C ⥤ E) [F.Additive] [G.Additive] [H.Additive] [F.PreservesInjectiveObjects]
     (e : F ⋙ G ≅ H) (K : CochainComplex.Plus C) :
-    (mapCochainComplexPlusDerivedUnit H).app K ≫
+    (Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit H).app K ≫
         (Stacks.EtaleCohomology.rightDerivedFunctorPlusCompIsoOfIso F G H e).hom.app
           (DerivedCategory.Plus.Q.obj K) =
       DerivedCategory.Plus.Q.map
           (ObjectProperty.homMk ((NatTrans.mapHomologicalComplex e.inv _).app K.obj) :
             H.mapCochainComplexPlus.obj K ⟶ (F ⋙ G).mapCochainComplexPlus.obj K) ≫
-        (mapCochainComplexPlusDerivedUnit G).app (F.mapCochainComplexPlus.obj K) ≫
-          G.rightDerivedFunctorPlus.map ((mapCochainComplexPlusDerivedUnit F).app K) := by
-  have h1 := mapCochainComplexPlusDerivedUnit_app_comp_rightDerivedFunctorPlusIsoOfCompIso_hom
+        (Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit G).app (F.mapCochainComplexPlus.obj K) ≫
+          G.rightDerivedFunctorPlus.map ((Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F).app K) := by
+  have h1 := Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_app_comp_rightDerivedFunctorPlusIsoOfCompIso_hom
     F G H e K
-  have h2 := mapCochainComplexPlusDerivedUnit_comp F G (rightDerivedFunctorPlusComp F G)
-    (rightDerivedFunctorPlusComp_fac F G) K
-  change (mapCochainComplexPlusDerivedUnit H).app K ≫
+  have h2 := Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_comp F G (Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusComp F G)
+    (Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusComp_fac F G) K
+  change (Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit H).app K ≫
       (Stacks.EtaleCohomology.rightDerivedFunctorPlusIsoOfCompIso F G H e).inv.app
           (DerivedCategory.Plus.Q.obj K) ≫
-        (rightDerivedFunctorPlusComp F G).app (DerivedCategory.Plus.Q.obj K) = _
-  refine unit_conj_aux h1 h2 ?_
+        (Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusComp F G).app (DerivedCategory.Plus.Q.obj K) = _
+  refine Stacks.CategoryTheory.Functor.unit_conj_aux h1 h2 ?_
     ((Stacks.EtaleCohomology.rightDerivedFunctorPlusIsoOfCompIso F G H e).hom_inv_id_app _)
-  exact Q_map_homMk_inv_comp_hom e K
+  exact Stacks.CategoryTheory.Functor.Q_map_homMk_inv_comp_hom e K
 
 /-- The algebra behind `compIsoOfIso_hom_comp_map_inv_comp_inv`: pasting six squares, abstract in
 the objects. -/
-private lemma chase_aux {A : Type*} [Category* A]
+private lemma _root_.Stacks.CategoryTheory.Functor.chase_aux {A : Type*} [Category* A]
     {X0 X1 X2 X3 X4 X5 A1 A2 B0 B1 B2 C0 D0 : A}
     {u : X0 ⟶ X1} {t : X1 ⟶ X2} {ch' : X2 ⟶ X3} {r : X3 ⟶ X4} {ci : X4 ⟶ X5}
     {a : X0 ⟶ A1} {m : A1 ⟶ X2} (h1 : u ≫ t = a ≫ m)
@@ -199,7 +199,7 @@ private lemma chase_aux {A : Type*} [Category* A]
   simp only [Category.assoc]
 
 /-- Inverting the comparison in a unit square, abstract in the objects. -/
-private lemma unit_inv_aux {A : Type*} [Category* A] {Y0 Y1 Y2 Z0 : A}
+private lemma _root_.Stacks.CategoryTheory.Functor.unit_inv_aux {A : Type*} [Category* A] {Y0 Y1 Y2 Z0 : A}
     {v : Y0 ⟶ Y1} {ch : Y1 ⟶ Y2} {ci : Y2 ⟶ Y1} {qi : Y0 ⟶ Z0} {bw : Z0 ⟶ Y2} {qh : Z0 ⟶ Y0}
     (h : v ≫ ch = qi ≫ bw) (hc : ch ≫ ci = 𝟙 Y1) (hq : qh ≫ qi = 𝟙 Z0) :
     bw ≫ ci = qh ≫ v := by
@@ -208,14 +208,14 @@ private lemma unit_inv_aux {A : Type*} [Category* A] {Y0 Y1 Y2 Z0 : A}
   rw [← reassoc_of% h, hc, Category.comp_id]
 
 /-- Moving an isomorphism across an equation, abstract in the objects. -/
-private lemma comp_inv_of_eq_aux {A : Type*} [Category* A] {X Y Z W : A} {x : X ⟶ Y}
+private lemma _root_.Stacks.CategoryTheory.Functor.comp_inv_of_eq_aux {A : Type*} [Category* A] {X Y Z W : A} {x : X ⟶ Y}
     {y : Y ⟶ Z} (c : W ≅ Z) {z : X ⟶ W} (h : x ≫ y = z ≫ c.hom) : x ≫ y ≫ c.inv = z := by
   rw [← Category.assoc, h]
   simp
 
 /-- A functor carries a composite of three morphisms to the composite of their images, abstract in
 the objects. -/
-private lemma map_comp₃_aux {A B : Type*} [Category* A] [Category* B] (G : A ⥤ B) {W X Y Z : A}
+private lemma _root_.Stacks.CategoryTheory.Functor.map_comp₃_aux {A B : Type*} [Category* A] [Category* B] (G : A ⥤ B) {W X Y Z : A}
     {a : W ⟶ X} {b : X ⟶ Y} {c : Y ⟶ Z} {d : W ⟶ Z} (h : a ≫ b ≫ c = d) :
     G.map a ≫ G.map b ≫ G.map c = G.map d := by
   rw [← h, G.map_comp, G.map_comp]
@@ -231,7 +231,7 @@ variable {C D E : Type u₁} [Category.{v₁} C] [Category.{v₁} D] [Category.{
   (θ : P ⋙ F₁ ≅ F₁) (e : F₁ ⋙ F₂ ≅ H)
 
 /-- The isomorphism `P ⋙ H ≅ H` induced by `θ : P ⋙ F₁ ≅ F₁` through `e : F₁ ⋙ F₂ ≅ H`. -/
-def twistEdgeIso : P ⋙ H ≅ H :=
+def _root_.Stacks.CategoryTheory.Functor.twistEdgeIso : P ⋙ H ≅ H :=
   Functor.isoWhiskerLeft P e.symm ≪≫ (Functor.associator P F₁ F₂).symm ≪≫
     Functor.isoWhiskerRight θ F₂ ≪≫ e
 
@@ -241,16 +241,16 @@ omit [Abelian C] [Abelian D] [Abelian E] [EnoughInjectives C] [EnoughInjectives 
 /-- The component of `twistEdgeIso P F₁ F₂ H θ e` at `X` is
 `e.inv.app (P.obj X) ≫ F₂.map (θ.hom.app X) ≫ e.hom.app X`. -/
 @[simp]
-lemma twistEdgeIso_hom_app (X : C) :
-    (twistEdgeIso P F₁ F₂ H θ e).hom.app X =
+lemma _root_.Stacks.CategoryTheory.Functor.twistEdgeIso_hom_app (X : C) :
+    (Stacks.CategoryTheory.Functor.twistEdgeIso P F₁ F₂ H θ e).hom.app X =
       e.inv.app (P.obj X) ≫ F₂.map (θ.hom.app X) ≫ e.hom.app X := by
-  simp [twistEdgeIso]
+  simp [Stacks.CategoryTheory.Functor.twistEdgeIso]
 
 /-- **The comparison attached to `θ`, moved to `RH`.** Transporting the comparison
 `RF₂ ∘ RF₁ ∘ RP ≅ RF₂ ∘ RF₁` attached to `θ` along `RH ≅ RF₁ ⋙ RF₂` gives the inverse of the
 composition comparison `R(P ⋙ H) ≅ RP ⋙ RH` of [Stacks, Tag 015M] followed by the map
 `R(P ⋙ H) ⟶ RH` induced by `θ' : P ⋙ H ≅ H`. -/
-theorem compIsoOfIso_hom_comp_map_inv_comp_inv (K : DerivedCategory.Plus C) :
+theorem _root_.Stacks.CategoryTheory.Functor.compIsoOfIso_hom_comp_map_inv_comp_inv (K : DerivedCategory.Plus C) :
     (Stacks.EtaleCohomology.rightDerivedFunctorPlusCompIsoOfIso F₁ F₂ H e).hom.app
         (P.rightDerivedFunctorPlus.obj K) ≫
       F₂.rightDerivedFunctorPlus.map
@@ -258,7 +258,7 @@ theorem compIsoOfIso_hom_comp_map_inv_comp_inv (K : DerivedCategory.Plus C) :
       (Stacks.EtaleCohomology.rightDerivedFunctorPlusCompIsoOfIso F₁ F₂ H e).inv.app K =
     (Stacks.DerivedIndexing.rightDerivedPlusCompIso P H).inv.app K ≫
       (Stacks.DerivedIndexing.rightDerivedFunctorPlusNatTrans
-        (twistEdgeIso P F₁ F₂ H θ e).hom).app K := by
+        (Stacks.CategoryTheory.Functor.twistEdgeIso P F₁ F₂ H θ e).hom).app K := by
   let c₁ := Stacks.EtaleCohomology.rightDerivedFunctorPlusCompIsoOfIso F₁ F₂ H e
   let c₂ := Stacks.EtaleCohomology.rightDerivedFunctorPlusCompIsoOfIso P F₁ F₁ θ
   let L : P.rightDerivedFunctorPlus ⋙ H.rightDerivedFunctorPlus ⟶ H.rightDerivedFunctorPlus :=
@@ -266,33 +266,33 @@ theorem compIsoOfIso_hom_comp_map_inv_comp_inv (K : DerivedCategory.Plus C) :
       (Functor.associator _ _ _).inv ≫
       Functor.whiskerRight c₂.inv F₂.rightDerivedFunctorPlus ≫ c₁.inv
   have key : Stacks.DerivedIndexing.rightDerivedPlusCompTrans P H ≫ L =
-      Stacks.DerivedIndexing.rightDerivedFunctorPlusNatTrans (twistEdgeIso P F₁ F₂ H θ e).hom := by
-    refine rightDerivedFunctorPlus_natTrans_ext (P ⋙ H) _ _ (fun Kc => ?_)
-    have h1 := mapCochainComplexPlusDerivedUnit_comp P H
+      Stacks.DerivedIndexing.rightDerivedFunctorPlusNatTrans (Stacks.CategoryTheory.Functor.twistEdgeIso P F₁ F₂ H θ e).hom := by
+    refine Stacks.CategoryTheory.Functor.rightDerivedFunctorPlus_natTrans_ext (P ⋙ H) _ _ (fun Kc => ?_)
+    have h1 := Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_comp P H
       (Stacks.DerivedIndexing.rightDerivedPlusCompTrans P H)
       (Stacks.DerivedIndexing.rightDerivedPlusCompTrans_fac P H) Kc
-    have h2 := c₁.hom.naturality ((mapCochainComplexPlusDerivedUnit P).app Kc)
-    have h3 := mapCochainComplexPlusDerivedUnit_app_comp_compIsoOfIso_hom F₁ F₂ H e
+    have h2 := c₁.hom.naturality ((Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit P).app Kc)
+    have h3 := Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_app_comp_compIsoOfIso_hom F₁ F₂ H e
       (P.mapCochainComplexPlus.obj Kc)
-    have h4' := mapCochainComplexPlusDerivedUnit_app_comp_map_unit P F₁ θ Kc
-    have h4'' : (mapCochainComplexPlusDerivedUnit F₁).app (P.mapCochainComplexPlus.obj Kc) ≫
-        F₁.rightDerivedFunctorPlus.map ((mapCochainComplexPlusDerivedUnit P).app Kc) ≫
+    have h4' := Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_app_comp_map_unit P F₁ θ Kc
+    have h4'' : (Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F₁).app (P.mapCochainComplexPlus.obj Kc) ≫
+        F₁.rightDerivedFunctorPlus.map ((Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit P).app Kc) ≫
           c₂.inv.app (DerivedCategory.Plus.Q.obj Kc) =
-        DerivedCategory.Plus.Q.map (twistCompMap P F₁ θ Kc) ≫
-          (mapCochainComplexPlusDerivedUnit F₁).app Kc :=
-      comp_inv_of_eq_aux (c₂.app (DerivedCategory.Plus.Q.obj Kc))
+        DerivedCategory.Plus.Q.map (Stacks.CategoryTheory.Functor.twistCompMap P F₁ θ Kc) ≫
+          (Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F₁).app Kc :=
+      Stacks.CategoryTheory.Functor.comp_inv_of_eq_aux (c₂.app (DerivedCategory.Plus.Q.obj Kc))
         (h4'.trans (Category.assoc _ _ _).symm)
     have h4 := congrArg F₂.rightDerivedFunctorPlus.map h4''
     simp only [Functor.map_comp] at h4
-    have h5 := (mapCochainComplexPlusDerivedUnit F₂).naturality (twistCompMap P F₁ θ Kc)
-    have h6 := mapCochainComplexPlusDerivedUnit_app_comp_compIsoOfIso_hom F₁ F₂ H e Kc
-    have hcv := unit_inv_aux h6 (c₁.hom_inv_id_app (DerivedCategory.Plus.Q.obj Kc))
+    have h5 := (Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit F₂).naturality (Stacks.CategoryTheory.Functor.twistCompMap P F₁ θ Kc)
+    have h6 := Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_app_comp_compIsoOfIso_hom F₁ F₂ H e Kc
+    have hcv := Stacks.CategoryTheory.Functor.unit_inv_aux h6 (c₁.hom_inv_id_app (DerivedCategory.Plus.Q.obj Kc))
       (qh := DerivedCategory.Plus.Q.map
         (ObjectProperty.homMk ((NatTrans.mapHomologicalComplex e.hom _).app Kc.obj) :
           (F₁ ⋙ F₂).mapCochainComplexPlus.obj Kc ⟶ H.mapCochainComplexPlus.obj Kc))
-      (Q_map_homMk_inv_comp_hom e.symm Kc)
-    have hR := mapCochainComplexPlusDerivedUnit_app_comp_rightDerivedFunctorPlusNatTrans
-      (twistEdgeIso P F₁ F₂ H θ e).hom Kc
+      (Stacks.CategoryTheory.Functor.Q_map_homMk_inv_comp_hom e.symm Kc)
+    have hR := Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_app_comp_rightDerivedFunctorPlusNatTrans
+      (Stacks.CategoryTheory.Functor.twistEdgeIso P F₁ F₂ H θ e).hom Kc
     have hL : (Stacks.DerivedIndexing.rightDerivedPlusCompTrans P H ≫ L).app
         (DerivedCategory.Plus.Q.obj Kc) =
         (Stacks.DerivedIndexing.rightDerivedPlusCompTrans P H).app (DerivedCategory.Plus.Q.obj Kc) ≫
@@ -301,10 +301,10 @@ theorem compIsoOfIso_hom_comp_map_inv_comp_inv (K : DerivedCategory.Plus C) :
           c₁.inv.app (DerivedCategory.Plus.Q.obj Kc) := by
       simp [L]
     rw [hR, hL]
-    refine chase_aux h1 h2 h3 h4 h5.symm ((Category.assoc _ _ _).symm.trans hcv) ?_
-    refine map_comp₃_aux DerivedCategory.Plus.Q ?_
+    refine Stacks.CategoryTheory.Functor.chase_aux h1 h2 h3 h4 h5.symm ((Category.assoc _ _ _).symm.trans hcv) ?_
+    refine Stacks.CategoryTheory.Functor.map_comp₃_aux DerivedCategory.Plus.Q ?_
     ext n : 2
-    exact (twistEdgeIso_hom_app P F₁ F₂ H θ e (Kc.obj.X n)).symm
+    exact (Stacks.CategoryTheory.Functor.twistEdgeIso_hom_app P F₁ F₂ H θ e (Kc.obj.X n)).symm
   have hK := NatTrans.congr_app key K
   simp only [NatTrans.comp_app] at hK
   rw [← hK]
@@ -312,13 +312,13 @@ theorem compIsoOfIso_hom_comp_map_inv_comp_inv (K : DerivedCategory.Plus C) :
   rfl
 
 /-- Pasting a naturality square into a composite, abstract in the objects. -/
-private lemma paste_aux {A : Type*} [Category* A] {W X Y Z U V : A} {x : W ⟶ X} {y : X ⟶ Y}
+private lemma _root_.Stacks.CategoryTheory.Functor.paste_aux {A : Type*} [Category* A] {W X Y Z U V : A} {x : W ⟶ X} {y : X ⟶ Y}
     {z : W ⟶ Z} {a : Z ⟶ Y} {b : Y ⟶ U} {c : U ⟶ V} (h : x ≫ y = z ≫ a) :
     z ≫ (a ≫ b) ≫ c = x ≫ y ≫ b ≫ c := by
   rw [reassoc_of% h, Category.assoc]
 
 /-- Splitting the image of a composite under a composite of functors, abstract in the objects. -/
-private lemma map_map_comp_aux {A B B' : Type*} [Category* A] [Category* B] [Category* B']
+private lemma _root_.Stacks.CategoryTheory.Functor.map_map_comp_aux {A B B' : Type*} [Category* A] [Category* B] [Category* B']
     (F' : A ⥤ B) (G : B ⥤ B') {W X Y : A} {Z V : B} (a : W ⟶ X) (b : X ⟶ Y)
     (c : F'.obj Y ⟶ Z) (d : Z ⟶ V) :
     G.map (F'.map (a ≫ b)) ≫ G.map c ≫ G.map d =
@@ -326,7 +326,7 @@ private lemma map_map_comp_aux {A B B' : Type*} [Category* A] [Category* B] [Cat
   simp
 
 /-- The twist of `M` placed in degree zero attached to `τ : M ⟶ P M`. -/
-abbrev singleTwist {M : C} (τ : M ⟶ P.obj M) :
+abbrev _root_.Stacks.CategoryTheory.Functor.singleTwist {M : C} (τ : M ⟶ P.obj M) :
     (Stacks.DerivedIndexing.singlePlusFunctor C 0).obj M ⟶
       P.mapCochainComplexPlus.obj ((Stacks.DerivedIndexing.singlePlusFunctor C 0).obj M) :=
   (Stacks.DerivedIndexing.singlePlusFunctor C 0).map τ ≫
@@ -337,45 +337,45 @@ to `RH` along `RH ≅ RF₁ ⋙ RF₂`, the `i`-th cohomology of the endomorphis
 attached to `τ : M ⟶ P M` is `τ` on `RⁱH`, followed by the degreewise comparison
 `Stacks.DerivedIndexing.rightDerivedPlusEdge P H i : RⁱH ∘ P ⟶ Rⁱ(P ⋙ H)` and by the map induced
 by `θ' : P ⋙ H ≅ H`. -/
-theorem homologyMap_derivedTwistEndo_single (M : C) (τ : M ⟶ P.obj M) (i : ℤ) :
+theorem _root_.Stacks.CategoryTheory.Functor.homologyMap_derivedTwistEndo_single (M : C) (τ : M ⟶ P.obj M) (i : ℤ) :
     (DerivedCategory.Plus.homologyFunctor E i).map
         ((Stacks.EtaleCohomology.rightDerivedFunctorPlusCompIsoOfIso F₁ F₂ H e).hom.app
             (DerivedCategory.Plus.Q.obj ((Stacks.DerivedIndexing.singlePlusFunctor C 0).obj M)) ≫
-          derivedTwistEndo P F₁ F₂ θ ((Stacks.DerivedIndexing.singlePlusFunctor C 0).obj M)
-            (singleTwist P τ) ≫
+          Stacks.CategoryTheory.Functor.derivedTwistEndo P F₁ F₂ θ ((Stacks.DerivedIndexing.singlePlusFunctor C 0).obj M)
+            (Stacks.CategoryTheory.Functor.singleTwist P τ) ≫
           (Stacks.EtaleCohomology.rightDerivedFunctorPlusCompIsoOfIso F₁ F₂ H e).inv.app
             (DerivedCategory.Plus.Q.obj ((Stacks.DerivedIndexing.singlePlusFunctor C 0).obj M))) =
-      (H.rightDerivedPlus i).map τ ≫ (Stacks.DerivedIndexing.rightDerivedPlusEdge P H i).app M ≫
+      ((Stacks.CategoryTheory.Functor.rightDerivedPlus H i)).map τ ≫ (Stacks.DerivedIndexing.rightDerivedPlusEdge P H i).app M ≫
         (Stacks.DerivedIndexing.rightDerivedPlusNatTrans
-          (twistEdgeIso P F₁ F₂ H θ e).hom i).app M := by
+          (Stacks.CategoryTheory.Functor.twistEdgeIso P F₁ F₂ H θ e).hom i).app M := by
   let c₁ := Stacks.EtaleCohomology.rightDerivedFunctorPlusCompIsoOfIso F₁ F₂ H e
   let K := (Stacks.DerivedIndexing.singlePlusFunctor C 0).obj M
-  let u := DerivedCategory.Plus.Q.map (singleTwist P τ) ≫ (mapCochainComplexPlusDerivedUnit P).app K
+  let u := DerivedCategory.Plus.Q.map (Stacks.CategoryTheory.Functor.singleTwist P τ) ≫ (Stacks.CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit P).app K
   have hnat := c₁.hom.naturality u
-  have hmain := compIsoOfIso_hom_comp_map_inv_comp_inv P F₁ F₂ H θ e (DerivedCategory.Plus.Q.obj K)
+  have hmain := Stacks.CategoryTheory.Functor.compIsoOfIso_hom_comp_map_inv_comp_inv P F₁ F₂ H θ e (DerivedCategory.Plus.Q.obj K)
   have hu : u = (DerivedCategory.Plus.singleFunctor C 0).map τ ≫
       (Stacks.DerivedIndexing.rightDerivedPlusUnitSingle P).app M := by
     rw [← Stacks.DerivedIndexing.singleDerivedUnit_zero, Stacks.DerivedIndexing.singleDerivedUnit]
-    simp only [u, singleTwist, Functor.map_comp, Category.assoc]
+    simp only [u, Stacks.CategoryTheory.Functor.singleTwist, Functor.map_comp, Category.assoc]
     rfl
   have hLHS : c₁.hom.app (DerivedCategory.Plus.Q.obj K) ≫
-      derivedTwistEndo P F₁ F₂ θ K (singleTwist P τ) ≫ c₁.inv.app (DerivedCategory.Plus.Q.obj K) =
+      Stacks.CategoryTheory.Functor.derivedTwistEndo P F₁ F₂ θ K (Stacks.CategoryTheory.Functor.singleTwist P τ) ≫ c₁.inv.app (DerivedCategory.Plus.Q.obj K) =
       H.rightDerivedFunctorPlus.map u ≫
         (Stacks.DerivedIndexing.rightDerivedPlusCompIso P H).inv.app
           (DerivedCategory.Plus.Q.obj K) ≫
         (Stacks.DerivedIndexing.rightDerivedFunctorPlusNatTrans
-          (twistEdgeIso P F₁ F₂ H θ e).hom).app (DerivedCategory.Plus.Q.obj K) := by
+          (Stacks.CategoryTheory.Functor.twistEdgeIso P F₁ F₂ H θ e).hom).app (DerivedCategory.Plus.Q.obj K) := by
     rw [← hmain]
-    dsimp only [derivedTwistEndo, Functor.comp_map] at hnat ⊢
+    dsimp only [Stacks.CategoryTheory.Functor.derivedTwistEndo, Functor.comp_map] at hnat ⊢
     rw [Functor.map_comp]
-    exact paste_aux hnat
+    exact Stacks.CategoryTheory.Functor.paste_aux hnat
   change (DerivedCategory.Plus.homologyFunctor E i).map
       (c₁.hom.app (DerivedCategory.Plus.Q.obj K) ≫
-        derivedTwistEndo P F₁ F₂ θ K (singleTwist P τ) ≫
+        Stacks.CategoryTheory.Functor.derivedTwistEndo P F₁ F₂ θ K (Stacks.CategoryTheory.Functor.singleTwist P τ) ≫
         c₁.inv.app (DerivedCategory.Plus.Q.obj K)) = _
   rw [hLHS, hu]
   simp only [Functor.map_comp]
-  exact map_map_comp_aux _ _ _ _ _ _
+  exact Stacks.CategoryTheory.Functor.map_map_comp_aux _ _ _ _ _ _
 
 end Twist
 

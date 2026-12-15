@@ -226,9 +226,9 @@ theorem supportCohomologyRestrictAbNatural_of_excisionAbComparison_naturality (n
           ((abelianRestrict W).map ψ)) :
     SupportCohomologyRestrictAbNatural W hT hTW n ψ :=
   (congrArg (fun x => x ≫ supportCohomologyRestrictAbHom W hT hTW (n : ℤ) G)
-    ((abelianRestrict W).map_comp₃ ((supportCohomologySheafForgetIso hT n).hom.app F)
+    ((CategoryTheory.Functor.map_comp₃ (abelianRestrict W) ((supportCohomologySheafForgetIso hT n).hom.app F)
       ((abelianLocalCohomologyPushforward Y.toRingedSpace T hT n).map ψ)
-      ((supportCohomologySheafForgetIso hT n).inv.app G))).trans
+      ((supportCohomologySheafForgetIso hT n).inv.app G)))).trans
     (cancel_conj
       ((abelianRestrict W).map ((supportCohomologySheafForgetIso hT n).hom.app F))
       ((abelianRestrict W).map ((supportCohomologySheafForgetIso hT n).inv.app F))

@@ -95,8 +95,8 @@ along `j ∣_ V`, and coherence on a locally Noetherian scheme is local on the a
 theorem isCoherent_pushforward_of_forall_affineOpen [IsOpenImmersion j] [IsLocallyNoetherian X]
     (G : U.Modules)
     (h : ∀ V : X.Opens, IsAffineOpen V →
-      ((Scheme.Modules.pushforward (j ∣_ V)).obj (G.restrict (j ⁻¹ᵁ V).ι)).IsCoherent) :
-    ((Scheme.Modules.pushforward j).obj G).IsCoherent := by
+      (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (j ∣_ V)).obj (G.restrict (j ⁻¹ᵁ V).ι)))) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj G)) := by
   refine isCoherent_of_isAffineOpen_restrict _ fun V hV => ?_
   have e : ((Scheme.Modules.pushforward j).obj G).restrict V.ι ≅
       (Scheme.Modules.pushforward (j ∣_ V)).obj (G.restrict (j ⁻¹ᵁ V).ι) :=
@@ -110,8 +110,8 @@ submodule of a coherent module on a locally Noetherian scheme is coherent
 ([Stacks, Tag 01Y1]). -/
 theorem isCoherent_pushforward_of_mono [IsOpenImmersion j] [IsLocallyNoetherian X]
     {G F : U.Modules} [G.IsQuasicoherent]
-    (hF : ((Scheme.Modules.pushforward j).obj F).IsCoherent) (φ : G ⟶ F) [Mono φ] :
-    ((Scheme.Modules.pushforward j).obj G).IsCoherent :=
+    (hF : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj F))) (φ : G ⟶ F) [Mono φ] :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj G)) :=
   isCoherent_of_mono_of_isQuasicoherent hF ((Scheme.Modules.pushforward j).map φ)
 
 /-- **The direct image of a zero module is coherent.** Direct image is additive, so it carries a
@@ -121,7 +121,7 @@ This is the complementary branch of the affine-local criterion below: over an af
 `X` that misses the support of `G`, the restriction of `G` to `j ⁻¹ᵁ V` is zero and no
 monomorphism into anything is needed. -/
 theorem isCoherent_pushforward_of_isZero (f : U ⟶ X) (G : U.Modules) (hG : Limits.IsZero G) :
-    ((Scheme.Modules.pushforward f).obj G).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj G)) :=
   Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_isZero
     ((Scheme.Modules.pushforward f).map_isZero hG)
 
@@ -131,10 +131,10 @@ is coherent. The embeddings are not required to be restrictions of a single mono
 `G ⟶ F`, which is what makes this usable: see the module documentation. -/
 theorem isCoherent_pushforward_of_affineLocal_mono [IsOpenImmersion j] [IsLocallyNoetherian X]
     (G F : U.Modules) [G.IsQuasicoherent]
-    (hF : ((Scheme.Modules.pushforward j).obj F).IsCoherent)
+    (hF : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj F)))
     (hmono : ∀ V : X.Opens, IsAffineOpen V →
       ∃ φ : G.restrict (j ⁻¹ᵁ V).ι ⟶ F.restrict (j ⁻¹ᵁ V).ι, Mono φ) :
-    ((Scheme.Modules.pushforward j).obj G).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj G)) := by
   refine isCoherent_pushforward_of_forall_affineOpen j G fun V hV => ?_
   have : IsLocallyNoetherian V.toScheme := isLocallyNoetherian_of_isOpenImmersion V.ι
   obtain ⟨φ, hφ⟩ := hmono V hV
@@ -142,8 +142,8 @@ theorem isCoherent_pushforward_of_affineLocal_mono [IsOpenImmersion j] [IsLocall
   have eF : ((Scheme.Modules.pushforward j).obj F).restrict V.ι ≅
       (Scheme.Modules.pushforward (j ∣_ V)).obj (F.restrict (j ⁻¹ᵁ V).ι) :=
     (restrictPushforwardIso j V).app F
-  have hFV : ((Scheme.Modules.pushforward (j ∣_ V)).obj (F.restrict (j ⁻¹ᵁ V).ι)).IsCoherent :=
-    have : (((Scheme.Modules.pushforward j).obj F).restrict V.ι).IsCoherent :=
+  have hFV : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (j ∣_ V)).obj (F.restrict (j ⁻¹ᵁ V).ι))) :=
+    have : (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward j).obj F).restrict V.ι)) :=
       have := hF; isCoherent_restrict V _
     isCoherent_of_iso eF.symm
   exact isCoherent_pushforward_of_mono (j ∣_ V) hFV φ
@@ -157,13 +157,13 @@ Taking `I` to be the vanishing ideal of the closure of a point `x` of `U`, the c
 clause of Tag 0BJZ at `x`. -/
 theorem isCoherent_pushforward_subscheme_of_mono [IsOpenImmersion j]
     [IsLocallyNoetherian X] (I : U.IdealSheafData) (F : U.Modules)
-    (hF : ((Scheme.Modules.pushforward j).obj F).IsCoherent)
+    (hF : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj F)))
     (hmono : ∀ V : X.Opens, IsAffineOpen V →
       ∃ φ : ((Scheme.Modules.pushforward I.subschemeι).obj
             (SheafOfModules.unit I.subscheme.ringCatSheaf)).restrict (j ⁻¹ᵁ V).ι ⟶
           F.restrict (j ⁻¹ᵁ V).ι, Mono φ) :
-    ((Scheme.Modules.pushforward (I.subschemeι ≫ j)).obj
-      (SheafOfModules.unit I.subscheme.ringCatSheaf)).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (I.subschemeι ≫ j)).obj
+      (SheafOfModules.unit I.subscheme.ringCatSheaf))) := by
   have hq : ((Scheme.Modules.pushforward I.subschemeι).obj
       (SheafOfModules.unit I.subscheme.ringCatSheaf)).IsQuasicoherent :=
     AlgebraicGeometry.pushforward_isQuasicoherent I.subschemeι _

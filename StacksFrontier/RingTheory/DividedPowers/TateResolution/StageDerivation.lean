@@ -50,9 +50,11 @@ caller, while the `successor` field of the presentation produces one seated at
 * [Stacks Project, Tag 0F4I](https://stacks.math.columbia.edu/tag/0F4I)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w
 
@@ -123,3 +125,4 @@ public theorem eq_zero_of_derivation_vanishing_on_generators
 end DividedPowers.TateResolution
 
 end
+end Stacks

@@ -56,7 +56,8 @@ is moved into that universe by `Dualizing.residueFieldModule`.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -1216,3 +1217,4 @@ public noncomputable def matlisDualityFunctorIso
   Iso.refl _
 
 end Dualizing
+end Stacks

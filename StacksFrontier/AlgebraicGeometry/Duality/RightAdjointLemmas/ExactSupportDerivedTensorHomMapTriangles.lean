@@ -84,7 +84,7 @@ commutativity constraint is natural and involutive.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
 open scoped CategoryTheory.Prod
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.DerivedTensor.RingedSite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedProjectionFormula
@@ -116,14 +116,14 @@ theorem braiding_comp_adjunctionTensorMap_comp_braiding
         βB M N ≫ (Functor.uncurry.obj TB).map (g ×ₘ f))
     (hsymm : ∀ M N : D, βB M N ≫ βB N M = 𝟙 _) (G : D) (H : C) :
     βA H (R.obj G) ≫
-        adjunctionTensorMap adj (Functor.uncurry.obj TA) (Functor.uncurry.obj TB) α G H ≫
+        CategoryTheory.adjunctionTensorMap adj (Functor.uncurry.obj TA) (Functor.uncurry.obj TB) α G H ≫
           R.map (βB G (L.obj H)) =
       adj.unit.app ((TA.obj H).obj (R.obj G)) ≫
         R.map (α.app (H, R.obj G) ≫ (TB.obj (L.obj H)).map (adj.counit.app G)) := by
   have hu : βA H (R.obj G) ≫ adj.unit.app ((Functor.uncurry.obj TA).obj (R.obj G, H)) =
       adj.unit.app ((TA.obj H).obj (R.obj G)) ≫ R.map (L.map (βA H (R.obj G))) :=
     adj.unit.naturality (βA H (R.obj G))
-  rw [adjunctionTensorMap_eq_unit_comp]
+  rw [CategoryTheory.adjunctionTensorMap_eq_unit_comp]
   simp only [Category.assoc]
   rw [reassoc_of% hu]
   simp only [Category.assoc, ← R.map_comp]
@@ -238,17 +238,17 @@ namespace RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 /-- `- ⊗^L M` on the derived category of a ringed space, as a functor of
 `DerivedCategory (SheafOfModules (structureSheafRing W))`, the spelling at which the derived
 pullback and pushforward are stated. -/
-abbrev tensorRightFunctor (W : RingedSpace.{u, u})
-    (M : DerivedCategory (SheafOfModules.{u} (structureSheafRing W))) :
-    DerivedCategory (SheafOfModules.{u} (structureSheafRing W)) ⥤
-      DerivedCategory (SheafOfModules.{u} (structureSheafRing W)) :=
+abbrev _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.tensorRightFunctor (W : RingedSpace.{u, u})
+    (M : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing W))) :
+    DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing W)) ⥤
+      DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing W)) :=
   (derivedTensorProductFunctor W.sheaf).flip.obj M
 
 /-- `K ↦ K ⊗^L g` for a morphism `g` of the derived category of a ringed space, as a morphism of
 the functors `tensorRightFunctor`. -/
-abbrev tensorRightMap (W : RingedSpace.{u, u})
-    {M M' : DerivedCategory (SheafOfModules.{u} (structureSheafRing W))} (g : M ⟶ M') :
-    tensorRightFunctor W M ⟶ tensorRightFunctor W M' :=
+abbrev _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.tensorRightMap (W : RingedSpace.{u, u})
+    {M M' : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing W))} (g : M ⟶ M') :
+    ClosedQuotientMorphismOfRingedSpaces.tensorRightFunctor W M ⟶ ClosedQuotientMorphismOfRingedSpaces.tensorRightFunctor W M' :=
   (derivedTensorProductFunctor W.sheaf).flip.map g
 
 variable (S : ClosedQuotientMorphismOfRingedSpaces.{u})
@@ -260,15 +260,15 @@ variable (S : ClosedQuotientMorphismOfRingedSpaces.{u})
 `derivedPullbackTensorSheafHomMap K` and its naturality is
 `derivedPullbackTensorSheafHomMap_natural`. -/
 @[stacks 0B4C "the canonical map, functorial in the complex, as a morphism of functors"]
-def derivedPullbackTensorSheafHomNatTrans :
+def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedPullbackTensorSheafHomNatTrans :
     S.derivedPullbackTensorSheafHom ⟶ S.derivedSheafHomExactSupport where
   app K := S.derivedPullbackTensorSheafHomMap K
   naturality _ _ k := S.derivedPullbackTensorSheafHomMap_natural k
 
 /-- The components of `derivedPullbackTensorSheafHomNatTrans`. -/
 @[simp]
-theorem derivedPullbackTensorSheafHomNatTrans_app
-    (K : DerivedCategory (SheafOfModules.{u} (structureSheafRing S.X))) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedPullbackTensorSheafHomNatTrans_app
+    (K : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.X))) :
     S.derivedPullbackTensorSheafHomNatTrans.app K = S.derivedPullbackTensorSheafHomMap K :=
   rfl
 
@@ -276,36 +276,36 @@ theorem derivedPullbackTensorSheafHomNatTrans_app
 
 /-- The comparison of [Stacks, Tag 079U] at a fixed second argument `M`, as a morphism of
 functors `Li^*(- ⊗^L M) ⟶ Li^*(-) ⊗^L Li^*M` of the first. -/
-abbrev pullbackTensorComparisonFlip
-    (M : DerivedCategory (SheafOfModules.{u} (structureSheafRing S.X))) :
-    tensorRightFunctor S.X M ⋙ derivedPullback S.i ⟶
-      derivedPullback S.i ⋙ tensorRightFunctor S.Z ((derivedPullback S.i).obj M) :=
-  Functor.bifunctorComparisonFlip
+abbrev _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pullbackTensorComparisonFlip
+    (M : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.X))) :
+    ClosedQuotientMorphismOfRingedSpaces.tensorRightFunctor S.X M ⋙ derivedPullback S.i ⟶
+      derivedPullback S.i ⋙ ClosedQuotientMorphismOfRingedSpaces.tensorRightFunctor S.Z ((derivedPullback S.i).obj M) :=
+  Stacks.CategoryTheory.Functor.bifunctorComparisonFlip
     (Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackTensorIso S.i).hom M
 
 /-- The projection formula `K ⊗^L Ri_*E ⟶ Ri_*(Li^*K ⊗^L E)` with the varying factor `K` on the
 left, at a fixed `E` in `D(𝒪_Z)`, as a morphism of functors of `K`: the transpose under
 `Li^* ⊣ Ri_*` of the comparison `Li^*(K ⊗^L Ri_*E) ⟶ Li^*K ⊗^L Li^*Ri_*E` of
 [Stacks, Tag 079U] followed by the counit of `Li^* ⊣ Ri_*` at `E` in the second factor. -/
-def projectionFormulaLeftTrans
-    (E : DerivedCategory (SheafOfModules.{u} (structureSheafRing S.Z))) :
-    tensorRightFunctor S.X ((derivedPushforward S.i).obj E) ⟶
-      derivedPullback S.i ⋙ tensorRightFunctor S.Z E ⋙ derivedPushforward S.i :=
+def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.projectionFormulaLeftTrans
+    (E : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.Z))) :
+    ClosedQuotientMorphismOfRingedSpaces.tensorRightFunctor S.X ((derivedPushforward S.i).obj E) ⟶
+      derivedPullback S.i ⋙ ClosedQuotientMorphismOfRingedSpaces.tensorRightFunctor S.Z E ⋙ derivedPushforward S.i :=
   (Functor.rightUnitor _).inv ≫
-    Functor.whiskerLeft (tensorRightFunctor S.X ((derivedPushforward S.i).obj E))
+    Functor.whiskerLeft (ClosedQuotientMorphismOfRingedSpaces.tensorRightFunctor S.X ((derivedPushforward S.i).obj E))
       (derivedAdjunction S.i).unit ≫
     (Functor.associator _ _ _).inv ≫
     Functor.whiskerRight
       (S.pullbackTensorComparisonFlip ((derivedPushforward S.i).obj E) ≫
         Functor.whiskerLeft (derivedPullback S.i)
-          (tensorRightMap S.Z ((derivedAdjunction S.i).counit.app E)))
+          (ClosedQuotientMorphismOfRingedSpaces.tensorRightMap S.Z ((derivedAdjunction S.i).counit.app E)))
       (derivedPushforward S.i) ≫
     (Functor.associator _ _ _).hom
 
 /-- The components of `projectionFormulaLeftTrans`. -/
-theorem projectionFormulaLeftTrans_app
-    (E : DerivedCategory (SheafOfModules.{u} (structureSheafRing S.Z)))
-    (K : DerivedCategory (SheafOfModules.{u} (structureSheafRing S.X))) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.projectionFormulaLeftTrans_app
+    (E : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.Z)))
+    (K : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.X))) :
     (S.projectionFormulaLeftTrans E).app K =
       (derivedAdjunction S.i).unit.app
           (((derivedTensorProductFunctor S.X.sheaf).obj K).obj ((derivedPushforward S.i).obj E)) ≫
@@ -322,9 +322,9 @@ commutativity constraints of [Stacks, Tag 0FPT] on `D(𝒪_X)` and `D(𝒪_Z)`, 
 formula with the varying factor on the left. The comparison of [Stacks, Tag 079U] is braided
 (`Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackTensorIso_braiding`), and the
 commutativity constraint is natural and involutive. -/
-theorem braidingIso_comp_projectionFormulaMap_comp_map
-    (E : DerivedCategory (SheafOfModules.{u} (structureSheafRing S.Z)))
-    (K : DerivedCategory (SheafOfModules.{u} (structureSheafRing S.X))) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.braidingIso_comp_projectionFormulaMap_comp_map
+    (E : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.Z)))
+    (K : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.X))) :
     ((canonicalDerivedTensorProduct S.X.sheaf).braidingIso S.ambientSite K
           ((derivedPushforward S.i).obj E)).hom ≫
         projectionFormulaMap S.i E K ≫
@@ -353,8 +353,8 @@ theorem braidingIso_comp_projectionFormulaMap_comp_map
 /-- At `E = R ℰom(𝒪_Z, 𝒪_X)` the projection formula with the varying factor on the left is
 invertible: it is the projection formula of [Stacks, Tag 0B53] between two commutativity
 constraints, and the former is invertible by [Stacks, Tag 0B55]. -/
-theorem isIso_projectionFormulaLeftTrans_app
-    (K : DerivedCategory (SheafOfModules.{u} (structureSheafRing S.X))) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.isIso_projectionFormulaLeftTrans_app
+    (K : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.X))) :
     IsIso ((S.projectionFormulaLeftTrans S.derivedSheafHomStructureSheaf).app K) :=
   isIso_comp_of_inverses _ (S.isIso_projectionFormulaMap_derivedSheafHomStructureSheaf K)
     (S.braidingIso_comp_projectionFormulaMap_comp_map S.derivedSheafHomStructureSheaf K)
@@ -364,9 +364,9 @@ theorem isIso_projectionFormulaLeftTrans_app
 
 /-- The projection formula with the varying factor on the left at `R ℰom(𝒪_Z, 𝒪_X)`, as an
 isomorphism of functors of `K`. -/
-def projectionFormulaLeftIso :
-    tensorRightFunctor S.X ((derivedPushforward S.i).obj S.derivedSheafHomStructureSheaf) ≅
-      derivedPullback S.i ⋙ tensorRightFunctor S.Z S.derivedSheafHomStructureSheaf ⋙
+def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.projectionFormulaLeftIso :
+    ClosedQuotientMorphismOfRingedSpaces.tensorRightFunctor S.X ((derivedPushforward S.i).obj S.derivedSheafHomStructureSheaf) ≅
+      derivedPullback S.i ⋙ ClosedQuotientMorphismOfRingedSpaces.tensorRightFunctor S.Z S.derivedSheafHomStructureSheaf ⋙
         derivedPushforward S.i :=
   NatIso.ofComponents
     (fun K => @asIso _ _ _ _ ((S.projectionFormulaLeftTrans S.derivedSheafHomStructureSheaf).app K)
@@ -377,21 +377,21 @@ def projectionFormulaLeftIso :
 
 /-- The structure sheaf `𝒪_X` in degree zero, at the spelling
 `DerivedCategory (SheafOfModules (structureSheafRing X))` of `D(𝒪_X)`. -/
-abbrev ambientUnit : DerivedCategory (SheafOfModules.{u} (structureSheafRing S.X)) :=
+abbrev _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.ambientUnit : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.X)) :=
   S.ambientStructureSheafObject
 
 /-- The trace `Ri_* R ℰom(𝒪_Z, 𝒪_X) ⟶ 𝒪_X`: back to the exact model of `i_*`, then the counit of
 [Stacks, Tag 0A76] at `𝒪_X`. -/
-abbrev pushforwardTrace :
+abbrev _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushforwardTrace :
     (derivedPushforward S.i).obj S.derivedSheafHomStructureSheaf ⟶ S.ambientUnit :=
   S.derivedPushforwardComparison.inv.app S.derivedSheafHomStructureSheaf ≫
     S.derivedSheafHomAdjunction.counit.app S.ambientStructureSheafObject
 
 /-- The right unit constraint `K ⊗^L 𝒪_X ≅ K` of [Stacks, Tag 0FPT] on `D(𝒪_X)`, as a morphism of
 functors out of `tensorRightFunctor`. -/
-abbrev ambientRightUnitTrans :
-    tensorRightFunctor S.X S.ambientUnit ⟶
-      𝟭 (DerivedCategory (SheafOfModules.{u} (structureSheafRing S.X))) :=
+abbrev _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.ambientRightUnitTrans :
+    ClosedQuotientMorphismOfRingedSpaces.tensorRightFunctor S.X S.ambientUnit ⟶
+      𝟭 (DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.X))) :=
   DerivedTensorProduct.rightUnitTrans S.ambientSite (canonicalDerivedTensorProduct S.X.sheaf)
 
 /-- The composite that the canonical map of [Stacks, Tag 0B4C] is adjoint to, rewritten without
@@ -402,19 +402,19 @@ the commutativity constraint, as a morphism of functors of `K`:
 with `E = R ℰom(𝒪_Z, 𝒪_X)`: the comparison of the two models of `i_*`, the inverse of the
 projection formula with the varying factor on the left, `K` tensored with `pushforwardTrace`, and
 the right unit constraint of [Stacks, Tag 0FPT]. -/
-def mateTrans :
+def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.mateTrans :
     S.derivedPullbackTensorSheafHom ⋙ (modulePushforward S.i).mapDerivedCategory ⟶
-      𝟭 (DerivedCategory (SheafOfModules.{u} (structureSheafRing S.X))) :=
+      𝟭 (DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.X))) :=
   Functor.whiskerLeft S.derivedPullbackTensorSheafHom S.derivedPushforwardComparison.hom ≫
     (Functor.associator (derivedPullback S.i)
-      (tensorRightFunctor S.Z S.derivedSheafHomStructureSheaf) (derivedPushforward S.i)).hom ≫
+      (ClosedQuotientMorphismOfRingedSpaces.tensorRightFunctor S.Z S.derivedSheafHomStructureSheaf) (derivedPushforward S.i)).hom ≫
     S.projectionFormulaLeftIso.inv ≫
-    tensorRightMap S.X S.pushforwardTrace ≫
+    ClosedQuotientMorphismOfRingedSpaces.tensorRightMap S.X S.pushforwardTrace ≫
     S.ambientRightUnitTrans
 
 /-- **The two descriptions of the adjoint composite agree**: `mateTrans` has the components
 `derivedPullbackTensorSheafHomMateMap`, the composite through the commutativity constraint. -/
-theorem mateTrans_app_eq (K : DerivedCategory (SheafOfModules.{u} (structureSheafRing S.X))) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.mateTrans_app_eq (K : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.X))) :
     S.mateTrans.app K = S.derivedPullbackTensorSheafHomMateMap K := by
   have hiso := S.isIso_projectionFormulaMap_derivedSheafHomStructureSheaf K
   have hX := canonicalBraidingHom_eq_braidingIso S.ambientSite
@@ -454,7 +454,7 @@ theorem mateTrans_app_eq (K : DerivedCategory (SheafOfModules.{u} (structureShea
 
 /-- **The canonical map of [Stacks, Tag 0B4C] is the transpose of `mateTrans`** under
 `i_* ⊣ R ℰom(𝒪_Z, -)`, as morphisms of functors. -/
-theorem derivedPullbackTensorSheafHomNatTrans_eq :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedPullbackTensorSheafHomNatTrans_eq :
     S.derivedPullbackTensorSheafHomNatTrans =
       (Functor.rightUnitor _).inv ≫
         Functor.whiskerLeft S.derivedPullbackTensorSheafHom S.derivedSheafHomAdjunction.unit ≫
@@ -472,26 +472,26 @@ theorem derivedPullbackTensorSheafHomNatTrans_eq :
 /-- The commutation of `- ⊗^L M` with the shift on the derived category of a ringed space: the
 structure field of the derived tensor product of [Stacks, Tag 06YU]. -/
 @[instance_reducible]
-def tensorRightFunctorCommShift (W : RingedSpace.{u, u})
-    (M : DerivedCategory (SheafOfModules.{u} (structureSheafRing W))) :
-    (tensorRightFunctor W M).CommShift ℤ :=
+def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.tensorRightFunctorCommShift (W : RingedSpace.{u, u})
+    (M : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing W))) :
+    (ClosedQuotientMorphismOfRingedSpaces.tensorRightFunctor W M).CommShift ℤ :=
   (canonicalDerivedTensorProduct W.sheaf).commShift_left M
 
-attribute [local instance] tensorRightFunctorCommShift
+attribute [local instance] ClosedQuotientMorphismOfRingedSpaces.tensorRightFunctorCommShift
 
 /-- `K ↦ K ⊗^L g` commutes with the shift, for a morphism `g` of the derived category of a ringed
 space: a field of the commutation of the derived tensor product with the shifts in both
 variables. -/
-theorem commShift_tensorRightMap (W : RingedSpace.{u, u})
-    {M M' : DerivedCategory (SheafOfModules.{u} (structureSheafRing W))} (g : M ⟶ M') :
-    NatTrans.CommShift (tensorRightMap W g) ℤ :=
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.commShift_tensorRightMap (W : RingedSpace.{u, u})
+    {M M' : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing W))} (g : M ⟶ M') :
+    NatTrans.CommShift (ClosedQuotientMorphismOfRingedSpaces.tensorRightMap W g) ℤ :=
   (canonicalDerivedTensorProduct W.sheaf).commShift₂.commShift_flip_map g
 
-attribute [local instance] commShift_tensorRightMap
+attribute [local instance] ClosedQuotientMorphismOfRingedSpaces.commShift_tensorRightMap
 
 /-- The shift datum of the derived tensor product of a ringed space transported from the
 bifunctor on K-flat models is its structure field. -/
-theorem derivedTensorCommShift₂Int_eq (W : RingedSpace.{u, u}) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedTensorCommShift₂Int_eq (W : RingedSpace.{u, u}) :
     Stacks.Cohomology.DerivedPullbackTensor.derivedTensorCommShift₂Int W =
       (canonicalDerivedTensorProduct W.sheaf).commShift₂ :=
   (Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedTensorProduct_commShift₂_eq W.sheaf).symm
@@ -503,10 +503,10 @@ commutation of the functor induced by the exact functor `i_*` and the commutatio
 right derived functor `Ri_*`. Both are right derived functors of `i_*` on the homotopy category,
 with units compatible with the shift, and the comparison is the induced morphism of right derived
 functors. -/
-theorem commShift_derivedPushforwardComparison_hom :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.commShift_derivedPushforwardComparison_hom :
     NatTrans.CommShift S.derivedPushforwardComparison.hom ℤ :=
-  Functor.rightDerivedNatTrans_commShift _ _ _ _
-    (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing S.Z)) (ComplexShape.up ℤ)) ℤ
+  Stacks.CategoryTheory.Functor.rightDerivedNatTrans_commShift _ _ _ _
+    (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.structureSheafRing S.Z)) (ComplexShape.up ℤ)) ℤ
     (𝟙 _)
 
 /-! ### The commutations of the source and of the target with the shift -/
@@ -514,22 +514,22 @@ theorem commShift_derivedPushforwardComparison_hom :
 /-- The commutation of `R ℰom(𝒪_Z, -)` with the shift: the one it has as the right adjoint of the
 functor induced on derived categories by the exact functor `i_*` ([Stacks, Tag 0A76]). -/
 @[instance_reducible]
-def derivedSheafHomExactSupportCommShift : S.derivedSheafHomExactSupport.CommShift ℤ :=
+def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomExactSupportCommShift : S.derivedSheafHomExactSupport.CommShift ℤ :=
   S.derivedSheafHomAdjunction.rightAdjointCommShift ℤ
 
 /-- The commutation of `K ↦ Li^*K ⊗^L R ℰom(𝒪_Z, 𝒪_X)` with the shift: that of `Li^*` as a total
 left derived functor ([Stacks, Tag 06YJ]) followed by that of the derived tensor product in its
 first variable ([Stacks, Tag 06YU]). -/
 @[instance_reducible]
-def derivedPullbackTensorSheafHomCommShift : S.derivedPullbackTensorSheafHom.CommShift ℤ :=
+def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedPullbackTensorSheafHomCommShift : S.derivedPullbackTensorSheafHom.CommShift ℤ :=
   Functor.CommShift.comp (derivedPullback S.i)
-    (tensorRightFunctor S.Z S.derivedSheafHomStructureSheaf)
+    (ClosedQuotientMorphismOfRingedSpaces.tensorRightFunctor S.Z S.derivedSheafHomStructureSheaf)
 
-attribute [local instance] derivedSheafHomExactSupportCommShift
-  derivedPullbackTensorSheafHomCommShift
+attribute [local instance] ClosedQuotientMorphismOfRingedSpaces.derivedSheafHomExactSupportCommShift
+  ClosedQuotientMorphismOfRingedSpaces.derivedPullbackTensorSheafHomCommShift
 
 /-- The adjunction `i_* ⊣ R ℰom(𝒪_Z, -)` of [Stacks, Tag 0A76] commutes with the shift. -/
-instance commShift_derivedSheafHomAdjunction : S.derivedSheafHomAdjunction.CommShift ℤ :=
+instance _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.commShift_derivedSheafHomAdjunction : S.derivedSheafHomAdjunction.CommShift ℤ :=
   S.derivedSheafHomAdjunction.commShift_of_leftAdjoint ℤ
 
 /-! ### Each piece commutes with the shift -/
@@ -540,24 +540,24 @@ the commutations of the derived tensor products with the shift that are their st
 This is
 `Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackTensorIso_bifunctorComparisonFlip_commShift`
 read through `derivedTensorCommShift₂Int_eq`. -/
-theorem commShift_pullbackTensorComparisonFlip
-    (M : DerivedCategory (SheafOfModules.{u} (structureSheafRing S.X))) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.commShift_pullbackTensorComparisonFlip
+    (M : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.X))) :
     NatTrans.CommShift (S.pullbackTensorComparisonFlip M) ℤ :=
-  NatTrans.commShift_of_eq_data (by rw [derivedTensorCommShift₂Int_eq]; rfl)
-    (by rw [derivedTensorCommShift₂Int_eq]; rfl) _
+  Stacks.CategoryTheory.NatTrans.commShift_of_eq_data (by rw [ClosedQuotientMorphismOfRingedSpaces.derivedTensorCommShift₂Int_eq]; rfl)
+    (by rw [ClosedQuotientMorphismOfRingedSpaces.derivedTensorCommShift₂Int_eq]; rfl) _
     (derivedPullbackTensorIso_bifunctorComparisonFlip_commShift S.i M)
 
 /-- The projection formula with the varying factor on the left commutes with the shift. -/
-theorem commShift_projectionFormulaLeftTrans
-    (E : DerivedCategory (SheafOfModules.{u} (structureSheafRing S.Z))) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.commShift_projectionFormulaLeftTrans
+    (E : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.Z))) :
     NatTrans.CommShift (S.projectionFormulaLeftTrans E) ℤ := by
   have : (derivedAdjunction S.i).CommShift ℤ := derivedAdjunction_commShift S.i
   have := S.commShift_pullbackTensorComparisonFlip ((derivedPushforward S.i).obj E)
-  unfold projectionFormulaLeftTrans
+  unfold ClosedQuotientMorphismOfRingedSpaces.projectionFormulaLeftTrans
   infer_instance
 
 /-- `mateTrans` commutes with the shift. -/
-theorem commShift_mateTrans : NatTrans.CommShift S.mateTrans ℤ := by
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.commShift_mateTrans : NatTrans.CommShift S.mateTrans ℤ := by
   have := S.commShift_derivedPushforwardComparison_hom
   have : NatTrans.CommShift S.projectionFormulaLeftIso.hom ℤ :=
     S.commShift_projectionFormulaLeftTrans S.derivedSheafHomStructureSheaf
@@ -566,12 +566,12 @@ theorem commShift_mateTrans : NatTrans.CommShift S.mateTrans ℤ := by
   have h₁ : NatTrans.CommShift (Functor.whiskerLeft S.derivedPullbackTensorSheafHom
       S.derivedPushforwardComparison.hom) ℤ := inferInstance
   have h₂ : NatTrans.CommShift (Functor.associator (derivedPullback S.i)
-      (tensorRightFunctor S.Z S.derivedSheafHomStructureSheaf) (derivedPushforward S.i)).hom ℤ :=
+      (ClosedQuotientMorphismOfRingedSpaces.tensorRightFunctor S.Z S.derivedSheafHomStructureSheaf) (derivedPushforward S.i)).hom ℤ :=
     inferInstance
   have h₃ : NatTrans.CommShift S.projectionFormulaLeftIso.inv ℤ := inferInstance
-  have h₄ : NatTrans.CommShift (tensorRightMap S.X S.pushforwardTrace) ℤ :=
-    commShift_tensorRightMap S.X S.pushforwardTrace
-  unfold mateTrans
+  have h₄ : NatTrans.CommShift (ClosedQuotientMorphismOfRingedSpaces.tensorRightMap S.X S.pushforwardTrace) ℤ :=
+    ClosedQuotientMorphismOfRingedSpaces.commShift_tensorRightMap S.X S.pushforwardTrace
+  unfold ClosedQuotientMorphismOfRingedSpaces.mateTrans
   infer_instance
 
 /-! ### Tag 0B4C -/
@@ -588,27 +588,27 @@ Both functors are exact for these commutations (`isTriangulated_derivedPullbackT
 the image triangles (`derivedPullbackTensorSheafHomTriangleHom`). -/
 @[stacks 0B4C "compatible with distinguished triangles: the canonical map, functorial in the \
   complex, commutes with the shift"]
-theorem commShift_derivedPullbackTensorSheafHomNatTrans :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.commShift_derivedPullbackTensorSheafHomNatTrans :
     NatTrans.CommShift S.derivedPullbackTensorSheafHomNatTrans ℤ := by
   have := S.commShift_mateTrans
-  rw [derivedPullbackTensorSheafHomNatTrans_eq]
+  rw [ClosedQuotientMorphismOfRingedSpaces.derivedPullbackTensorSheafHomNatTrans_eq]
   infer_instance
 
 /-- The target `R ℰom(𝒪_Z, -)` of the canonical map of [Stacks, Tag 0B4C] is an exact functor,
 for its commutation with the shift as the right adjoint of the exact functor `i_*`. -/
-theorem isTriangulated_derivedSheafHomExactSupport :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.isTriangulated_derivedSheafHomExactSupport :
     S.derivedSheafHomExactSupport.IsTriangulated :=
   S.derivedSheafHomAdjunction.isTriangulated_rightAdjoint
 
 /-- The source `K ↦ Li^*K ⊗^L R ℰom(𝒪_Z, 𝒪_X)` of the canonical map of [Stacks, Tag 0B4C] is an
 exact functor: `Li^*` is exact ([Stacks, Tag 06YJ]) and so is the derived tensor product in its
 first variable ([Stacks, Tag 06YU]). -/
-theorem isTriangulated_derivedPullbackTensorSheafHom :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.isTriangulated_derivedPullbackTensorSheafHom :
     S.derivedPullbackTensorSheafHom.IsTriangulated :=
-  have : (tensorRightFunctor S.Z S.derivedSheafHomStructureSheaf).IsTriangulated :=
+  have : (ClosedQuotientMorphismOfRingedSpaces.tensorRightFunctor S.Z S.derivedSheafHomStructureSheaf).IsTriangulated :=
     (canonicalDerivedTensorProduct S.Z.sheaf).exact_left S.derivedSheafHomStructureSheaf
   Functor.IsTriangulated.instComp (F := derivedPullback S.i)
-    (G := tensorRightFunctor S.Z S.derivedSheafHomStructureSheaf)
+    (G := ClosedQuotientMorphismOfRingedSpaces.tensorRightFunctor S.Z S.derivedSheafHomStructureSheaf)
 
 /-- **[Stacks, Tag 0B4C], the map of triangles.** For every triangle `T` of `D(𝒪_X)`, the
 components of the canonical map at its three vertices form a morphism from the image of `T`
@@ -617,9 +617,9 @@ under `K ↦ Li^*K ⊗^L R ℰom(𝒪_Z, 𝒪_X)` to its image under `R ℰom(�
 `isTriangulated_derivedSheafHomExactSupport`). -/
 @[stacks 0B4C "compatible with distinguished triangles: the canonical map is a morphism of the \
   image triangles"]
-def derivedPullbackTensorSheafHomTriangleHom
+def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedPullbackTensorSheafHomTriangleHom
     (T : Pretriangulated.Triangle
-      (DerivedCategory (SheafOfModules.{u} (structureSheafRing S.X)))) :
+      (DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.X)))) :
     S.derivedPullbackTensorSheafHom.mapTriangle.obj T ⟶
       S.derivedSheafHomExactSupport.mapTriangle.obj T :=
   have := S.commShift_derivedPullbackTensorSheafHomNatTrans
@@ -633,9 +633,9 @@ def derivedPullbackTensorSheafHomTriangleHom
 
 /-- The first component of `derivedPullbackTensorSheafHomTriangleHom` is the canonical map of
 [Stacks, Tag 0B4C] at the first vertex. -/
-theorem derivedPullbackTensorSheafHomTriangleHom_hom₁
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedPullbackTensorSheafHomTriangleHom_hom₁
     (T : Pretriangulated.Triangle
-      (DerivedCategory (SheafOfModules.{u} (structureSheafRing S.X)))) :
+      (DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.X)))) :
     (S.derivedPullbackTensorSheafHomTriangleHom T).hom₁ =
       S.derivedPullbackTensorSheafHomMap T.obj₁ :=
   rfl

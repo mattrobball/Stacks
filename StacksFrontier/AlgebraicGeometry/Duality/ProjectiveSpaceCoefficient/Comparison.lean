@@ -29,8 +29,8 @@ The trace isomorphism `Stacks.Duality.ProjCoeff.traceIso` and its adjoint, the c
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -69,7 +69,7 @@ def Gqc (M : ModuleCat.{u} R) : Stacks.Duality.quasiCoherentDerivedCategory (P R
 
 /-- `M~`, as an object of `D_QCoh(Spec R)`: the derived sheafification of `M[0]`. -/
 def Mqc (M : ModuleCat.{u} R) : Stacks.Duality.quasiCoherentDerivedCategory (Spec (.of R)) :=
-  (derivedTilde (.of R)).obj ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M)
+  (AlgebraicGeometry.derivedTilde (.of R)).obj ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M)
 
 /-- An object of `D(R)` whose cohomology is concentrated in degree `0`, where it is `M`, is
 `M[0]`. -/
@@ -83,9 +83,9 @@ theorem nonempty_iso_single_of_homology {X : DerivedCategory (ModuleCat.{u} R)}
 
 /-- `RΓ(ℙⁿ_R, (𝒪(-n-1) ⊗ p^*M~)[n]) ≅ M[0]`. -/
 theorem nonempty_RΓ_Gqc_iso (M : ModuleCat.{u} R) :
-    Nonempty ((derivedGlobalSectionsOver (projToSpecCoeff R n)).obj (Gqc R n M).obj ≅
+    Nonempty ((AlgebraicGeometry.derivedGlobalSectionsOver (projToSpecCoeff R n)).obj (Gqc R n M).obj ≅
       (DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M) := by
-  let F := derivedGlobalSectionsOver (projToSpecCoeff R n)
+  let F := AlgebraicGeometry.derivedGlobalSectionsOver (projToSpecCoeff R n)
   let e₁ : F.obj (Gqc R n M).obj ≅ (F.obj (Gsingle R n M))⟦(n : ℤ)⟧ :=
     (F.commShiftIso (n : ℤ)).app (Gsingle R n M)
   refine ⟨e₁ ≪≫ (nonempty_iso_single_of_homology R ?_ ?_).some⟩
@@ -96,11 +96,11 @@ theorem nonempty_RΓ_Gqc_iso (M : ModuleCat.{u} R) :
 
 /-- `RΓ(Spec R, M~) ≅ M[0]`. -/
 def RΓ_Mqc_iso (M : ModuleCat.{u} R) :
-    (derivedGlobalSectionsQuasicoherent (.of R)).obj (Mqc R M) ≅
+    (AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (.of R)).obj (Mqc R M) ≅
       (DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M :=
-  have := derivedTilde_isEquivalence (.of R)
-  have := derivedGlobalSectionsQuasicoherent_isEquivalence (.of R)
-  (asIso ((derivedTildeQuasicoherentAdjunction (.of R)).unit.app
+  have := AlgebraicGeometry.derivedTilde_isEquivalence (.of R)
+  have := AlgebraicGeometry.derivedGlobalSectionsQuasicoherent_isEquivalence (.of R)
+  (asIso ((AlgebraicGeometry.derivedTildeQuasicoherentAdjunction (.of R)).unit.app
     ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M))).symm
 
 /-- Pullback of sheaves of modules along the flat morphism `ℙⁿ_R ⟶ Spec R` preserves finite
@@ -112,12 +112,12 @@ instance : Limits.PreservesFiniteLimits (Scheme.Modules.pullback (projToSpecCoef
 theorem nonempty_trace (M : ModuleCat.{u} R) :
     Nonempty ((Stacks.ProjectiveSpace.Cohomology.quasiCoherentDerivedPushforwardProjToSpec R n).obj
       (Gqc R n M) ≅ Mqc R M) := by
-  have := derivedGlobalSectionsQuasicoherent_isEquivalence (.of R)
-  let E := derivedGlobalSectionsQuasicoherent (.of R)
+  have := AlgebraicGeometry.derivedGlobalSectionsQuasicoherent_isEquivalence (.of R)
+  let E := AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (.of R)
   have e₁ : E.obj ((Stacks.ProjectiveSpace.Cohomology.quasiCoherentDerivedPushforwardProjToSpec
-      R n).obj (Gqc R n M)) ≅ (derivedGlobalSectionsOver (projToSpecCoeff R n)).obj
+      R n).obj (Gqc R n M)) ≅ (AlgebraicGeometry.derivedGlobalSectionsOver (projToSpecCoeff R n)).obj
         (Gqc R n M).obj :=
-    ((derivedGlobalSectionsOverIsoDerivedPushforward (projToSpecCoeff R n)).app
+    ((AlgebraicGeometry.derivedGlobalSectionsOverIsoDerivedPushforward (projToSpecCoeff R n)).app
       (Gqc R n M).obj).symm
   exact ⟨E.preimageIso (e₁ ≪≫ (nonempty_RΓ_Gqc_iso R n M).some ≪≫ (RΓ_Mqc_iso R M).symm)⟩
 

@@ -252,36 +252,36 @@ This is [Stacks, Tag 0H9L], `nonempty_iso_of_isDerivedLimit_of_pro_isomorphism`,
 pro-isomorphism that an isomorphism of systems is (`InverseSequence.ProIso.ofNatIso`). It is the
 step by which the source of [Stacks, Tag 0A0G] concludes, having rewritten both sides of its
 display as derived limits of towers it has identified with each other. -/
-theorem nonempty_iso_of_isDerivedLimit_of_natIso {D : Type*} [Category D]
+theorem _root_.Stacks.Rlim.Pro.nonempty_iso_of_isDerivedLimit_of_natIso {D : Type*} [Category D]
     [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
     [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
     {F G : ℕᵒᵖ ⥤ D} [HasProduct fun n : ℕ ↦ F.obj (op n)]
     [HasProduct fun n : ℕ ↦ G.obj (op n)] {K M : D}
-    (hK : IsDerivedLimit F K) (hM : IsDerivedLimit G M) (e : F ≅ G) :
+    (hK : Stacks.CategoryTheory.Pretriangulated.IsDerivedLimit F K) (hM : Stacks.CategoryTheory.Pretriangulated.IsDerivedLimit G M) (e : F ≅ G) :
     Nonempty (K ≅ M) :=
-  nonempty_iso_of_isDerivedLimit_of_pro_isomorphism F G K M hK hM
-    (InverseSequence.ProIso.ofNatIso e)
+  Stacks.Rlim.Pro.nonempty_iso_of_isDerivedLimit_of_pro_isomorphism F G K M hK hM
+    (Stacks.InverseSequence.ProIso.ofNatIso e)
 
 /-- Derived limits `K` of `F` and `M` of `G` are isomorphic when `F ≅ G`, the product for `F` being
 given existentially (as the exchange lemmas for derived functors provide it). -/
-private theorem nonempty_iso_of_exists_isDerivedLimit_of_natIso {D : Type*} [Category D]
+private theorem _root_.Stacks.Rlim.Pro.nonempty_iso_of_exists_isDerivedLimit_of_natIso {D : Type*} [Category D]
     [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
     [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
     {F G : ℕᵒᵖ ⥤ D} [HasProduct fun n : ℕ ↦ G.obj (op n)] {K M : D}
-    (hK : ∃ _ : HasProduct fun n : ℕ ↦ F.obj (op n), IsDerivedLimit F K)
-    (hM : IsDerivedLimit G M) (e : F ≅ G) : Nonempty (K ≅ M) :=
-  hK.elim fun _ hK ↦ nonempty_iso_of_isDerivedLimit_of_natIso hK hM e
+    (hK : ∃ _ : HasProduct fun n : ℕ ↦ F.obj (op n), Stacks.CategoryTheory.Pretriangulated.IsDerivedLimit F K)
+    (hM : Stacks.CategoryTheory.Pretriangulated.IsDerivedLimit G M) (e : F ≅ G) : Nonempty (K ≅ M) :=
+  hK.elim fun _ hK ↦ Stacks.Rlim.Pro.nonempty_iso_of_isDerivedLimit_of_natIso hK hM e
 
 end Rlim.Pro
 
 namespace AlgebraicGeometry.RingedSite
 
 attribute [local instance 100000] HasDerivedCategory.standard
-attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
 section Pushforward
 
-variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y)
+variable {X Y : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}} (f : Stacks.AlgebraicGeometry.RingedSite.Hom X Y)
   (I : SheafOfModules.Submodule
     (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))))
   (I' : SheafOfModules.Submodule
@@ -330,21 +330,21 @@ The conclusion is the display as the source writes it, an isomorphism of the two
 not the stronger statement that the canonical comparison map
 `derivedCompletionPushforwardComparison` is invertible: uniqueness of derived limits is not
 canonical. -/
-theorem nonempty_iso_derivedPushforward_derivedCompletion_of_isDerivedLimit
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.nonempty_iso_derivedPushforward_derivedCompletion_of_isDerivedLimit
     (K : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
     (T' : ℕᵒᵖ ⥤ DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
     [HasProduct fun n : ℕ ↦ T'.obj (op n)]
     (T : ℕᵒᵖ ⥤ DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf Y.O))))
     [HasProduct fun n : ℕ ↦ T.obj (op n)]
-    (hsource : IsDerivedLimit T' ((derivedCompletion X I').obj K))
-    (htarget : IsDerivedLimit T ((derivedCompletion Y I).obj
+    (hsource : Stacks.CategoryTheory.Pretriangulated.IsDerivedLimit T' ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletion X I').obj K))
+    (htarget : Stacks.CategoryTheory.Pretriangulated.IsDerivedLimit T ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletion Y I).obj
       ((derivedPushforward.{u} f.toRingedToposSiteHom).obj K)))
     (hproj : T' ⋙ derivedPushforward.{u} f.toRingedToposSiteHom ≅ T) :
     Nonempty ((derivedPushforward.{u} f.toRingedToposSiteHom).obj
-        ((derivedCompletion X I').obj K) ≅
-      (derivedCompletion Y I).obj
+        ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletion X I').obj K) ≅
+      (Stacks.AlgebraicGeometry.RingedSite.derivedCompletion Y I).obj
         ((derivedPushforward.{u} f.toRingedToposSiteHom).obj K)) := by
-  exact Rlim.Pro.nonempty_iso_of_exists_isDerivedLimit_of_natIso
+  exact Stacks.Rlim.Pro.nonempty_iso_of_exists_isDerivedLimit_of_natIso
     (Stacks.Cohomology.DerivedPushforwardOnRingedTopoi.isDerivedLimit_map_derivedPushforward
       f.toRingedToposSiteHom f.isMorphismOfSites T' _ hsource) htarget hproj
 
@@ -352,7 +352,7 @@ end Pushforward
 
 section GlobalSections
 
-variable (A : Type u) [CommRing A] (I : Ideal A) (Z : RingedSite.{u, u, u})
+variable (A : Type u) [CommRing A] (I : Ideal A) (Z : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   (ρ : A →+* RingCat.sectionsSubring ((Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).obj)
   (𝓘 : SheafOfModules.Submodule
     (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf Z.O))))
@@ -391,56 +391,56 @@ The source proves this in a line, by [Stacks, Tag 0A0G] at the morphism of ringe
 The exchange of `RΓ` with `R lim` is again discharged, by
 `isDerivedLimit_map_derivedGlobalSectionsOverUnbounded` ([Stacks, Tag 08U1]), which holds with no
 nilpotence, finiteness or boundedness hypothesis. -/
-theorem exists_iso_derivedCompletion_derivedGlobalSections_of_isDerivedLimit
-    (hI : I.FG) (h𝓘 : IsIdealSheafGeneratedBy A I Z ρ 𝓘)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.exists_iso_derivedCompletion_derivedGlobalSections_of_isDerivedLimit
+    (hI : I.FG) (h𝓘 : Stacks.AlgebraicGeometry.RingedSite.IsIdealSheafGeneratedBy A I Z ρ 𝓘)
     (F : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf Z.O)))
     (T' : ℕᵒᵖ ⥤ DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf Z.O))))
     [HasProduct fun n : ℕ ↦ T'.obj (op n)]
     (T : ℕᵒᵖ ⥤ DerivedCategory (ModuleCat.{u} A))
     [HasProduct fun n : ℕ ↦ T.obj (op n)]
-    (hsource : IsDerivedLimit T' ((derivedCompletion Z 𝓘).obj
+    (hsource : Stacks.CategoryTheory.Pretriangulated.IsDerivedLimit T' ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletion Z 𝓘).obj
       ((DerivedCategory.singleFunctor
         (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf Z.O))) 0).obj F)))
     (htarget : ∀ (C : DerivedCategory (ModuleCat.{u} A) ⥤
         (show ObjectProperty (DerivedCategory (ModuleCat.{u} A)) from
-          fun L ↦ _root_.IsDerivedComplete I L).FullSubcategory)
+          fun L ↦ Stacks.IsDerivedComplete I L).FullSubcategory)
         (_ : C ⊣ (show ObjectProperty (DerivedCategory (ModuleCat.{u} A)) from
-          fun L ↦ _root_.IsDerivedComplete I L).ι),
-      IsDerivedLimit T
+          fun L ↦ Stacks.IsDerivedComplete I L).ι),
+      Stacks.CategoryTheory.Pretriangulated.IsDerivedLimit T
         ((C ⋙ (show ObjectProperty (DerivedCategory (ModuleCat.{u} A)) from
-          fun L ↦ _root_.IsDerivedComplete I L).ι).obj
-          ((derivedGlobalSectionsOverUnbounded Z A ρ).obj
+          fun L ↦ Stacks.IsDerivedComplete I L).ι).obj
+          ((Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded Z A ρ).obj
             ((DerivedCategory.singleFunctor
               (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf Z.O))) 0).obj F))))
-    (hproj : T' ⋙ derivedGlobalSectionsOverUnbounded Z A ρ ≅ T) :
+    (hproj : T' ⋙ Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded Z A ρ ≅ T) :
     let P : ObjectProperty (DerivedCategory (ModuleCat.{u} A)) :=
-      fun L ↦ _root_.IsDerivedComplete I L
+      fun L ↦ Stacks.IsDerivedComplete I L
     ∃ completion : DerivedCategory (ModuleCat.{u} A) ⥤ P.FullSubcategory,
       Nonempty (completion ⊣ P.ι) ∧
       Nonempty ((completion ⋙ P.ι).obj
-          ((derivedGlobalSectionsOverUnbounded Z A ρ).obj
+          ((Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded Z A ρ).obj
             ((DerivedCategory.singleFunctor
               (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf Z.O))) 0).obj F)) ≅
-        (derivedGlobalSectionsOverUnbounded Z A ρ).obj
-          ((derivedCompletion Z 𝓘).obj
+        (Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded Z A ρ).obj
+          ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletion Z 𝓘).obj
             ((DerivedCategory.singleFunctor
               (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf Z.O))) 0).obj F))) := by
   -- `h𝓘` is what makes `𝓘` be `I𝒪`; it is a hypothesis of the source statement rather than an
   -- input of this derivation, so it is recorded and not consumed.
   obtain ⟨-, -⟩ := h𝓘
   set P : ObjectProperty (DerivedCategory (ModuleCat.{u} A)) :=
-    fun L ↦ _root_.IsDerivedComplete I L with hP
-  set L := (derivedGlobalSectionsOverUnbounded Z A ρ).obj
+    fun L ↦ Stacks.IsDerivedComplete I L with hP
+  set L := (Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded Z A ρ).obj
     ((DerivedCategory.singleFunctor
       (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf Z.O))) 0).obj F) with hL
   -- [Stacks, Tag 0920]: `I` is finitely generated, so `D(A)` has a derived completion reflector.
   obtain ⟨completion₀, adj₀, -⟩ :=
-    AdicFilteredCompletion.exists_spectralSequence_derivedCompletion_homology A I hI L
+    Stacks.AdicFilteredCompletion.exists_spectralSequence_derivedCompletion_homology A I hI L
   have : (ObjectProperty.ι P).IsRightAdjoint := ⟨completion₀, ⟨adj₀⟩⟩
   refine ⟨(ObjectProperty.ι P).leftAdjoint, ⟨Adjunction.ofIsRightAdjoint _⟩, ?_⟩
   -- [Stacks, Tag 08U1]: `RΓ(𝒞, -)` carries the derived limit `T'` of `ℱ^∧` to a derived limit.
-  obtain ⟨e⟩ := Rlim.Pro.nonempty_iso_of_exists_isDerivedLimit_of_natIso
-    (isDerivedLimit_map_derivedGlobalSectionsOverUnbounded Z A ρ T' _ hsource)
+  obtain ⟨e⟩ := Stacks.Rlim.Pro.nonempty_iso_of_exists_isDerivedLimit_of_natIso
+    (Stacks.AlgebraicGeometry.RingedSite.isDerivedLimit_map_derivedGlobalSectionsOverUnbounded Z A ρ T' _ hsource)
     (htarget (ObjectProperty.ι P).leftAdjoint (Adjunction.ofIsRightAdjoint _)) hproj
   exact ⟨e.symm⟩
 
@@ -474,48 +474,48 @@ Two things are carried, and both come from [Stacks, Tag 099E].
 So this statement is an engine and has no `@[stacks 0BLX]` attribute; the tag's registrations
 elsewhere, including the second spectral sequence at a generated ideal sheaf and in the nilpotent
 regime, are untouched. -/
-theorem exists_pages_derivedCompletion_globalSections_of_isGE
-    (hI : I.FG) (h𝓘 : IsIdealSheafGeneratedBy A I Z ρ 𝓘)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.exists_pages_derivedCompletion_globalSections_of_isGE
+    (hI : I.FG) (h𝓘 : Stacks.AlgebraicGeometry.RingedSite.IsIdealSheafGeneratedBy A I Z ρ 𝓘)
     (F : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf Z.O))) (b : ℤ)
-    (hGE : ((derivedCompletion Z 𝓘).obj
+    (hGE : ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletion Z 𝓘).obj
       ((DerivedCategory.singleFunctor
         (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf Z.O))) 0).obj F)).IsGE b) :
     ∃ (K : CochainComplex (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf Z.O))) ℤ)
       (hK : CochainComplex.plus
         (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf Z.O))) K)
-      (_ : DerivedCategory.Q.obj K ≅ (derivedCompletion Z 𝓘).obj
+      (_ : DerivedCategory.Q.obj K ≅ (Stacks.AlgebraicGeometry.RingedSite.derivedCompletion Z 𝓘).obj
         ((DerivedCategory.singleFunctor
           (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf Z.O))) 0).obj F)),
-      ∀ (Ires : K.CartanEilenbergResolution)
+      ∀ (Ires : (Stacks.CochainComplex.CartanEilenbergResolution K))
         [HomologicalComplex₂.HasTotal
-          ((((moduleGlobalSectionsOver Z A ρ).mapHomologicalComplex
+          ((((Stacks.AlgebraicGeometry.RingedSite.moduleGlobalSectionsOver Z A ρ).mapHomologicalComplex
             (ComplexShape.up ℤ)).mapHomologicalComplex (ComplexShape.up ℤ)).obj Ires.bicomplex)
           (ComplexShape.up ℤ)],
       (∀ p q : ℤ, Nonempty
-        ((((((moduleGlobalSectionsOver Z A ρ).mapHomologicalComplex
+        ((((((Stacks.AlgebraicGeometry.RingedSite.moduleGlobalSectionsOver Z A ρ).mapHomologicalComplex
             (ComplexShape.up ℤ)).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj Ires.bicomplex).homology q).homology p ≅
-          (siteCohomologyOver Z A ρ p).obj
+          (Stacks.AlgebraicGeometry.RingedSite.siteCohomologyOver Z A ρ p).obj
             ((DerivedCategory.homologyFunctor
                 (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf Z.O))) q).obj
-              ((derivedCompletion Z 𝓘).obj
+              ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletion Z 𝓘).obj
                 ((DerivedCategory.singleFunctor
                   (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf Z.O))) 0).obj
                     F))))) ∧
       ∀ n : ℤ, Nonempty ((HomologicalComplex₂.total
-          ((((moduleGlobalSectionsOver Z A ρ).mapHomologicalComplex
+          ((((Stacks.AlgebraicGeometry.RingedSite.moduleGlobalSectionsOver Z A ρ).mapHomologicalComplex
             (ComplexShape.up ℤ)).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj Ires.bicomplex) (ComplexShape.up ℤ)).homology n ≅
         (DerivedCategory.Plus.homologyFunctor (ModuleCat.{u} A) n).obj
-          ((derivedGlobalSectionsOver Z A ρ).obj
+          ((Stacks.AlgebraicGeometry.RingedSite.derivedGlobalSectionsOver Z A ρ).obj
             (DerivedCategory.Plus.Q.obj ⟨K, hK⟩))) := by
   have := hGE
   obtain ⟨K, hK, ⟨e⟩⟩ := DerivedCategory.exists_iso_Q_obj_of_isGE
-    ((derivedCompletion Z 𝓘).obj
+    ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletion Z 𝓘).obj
       ((DerivedCategory.singleFunctor
         (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf Z.O))) 0).obj F)) b
   refine ⟨K, ⟨b, hK⟩, e.symm, fun Ires _ ↦ ?_⟩
-  exact exists_pages_derivedCompletion_globalSections A I Z ρ 𝓘 hI h𝓘 F K ⟨b, hK⟩ e.symm Ires
+  exact Stacks.AlgebraicGeometry.RingedSite.exists_pages_derivedCompletion_globalSections A I Z ρ 𝓘 hI h𝓘 F K ⟨b, hK⟩ e.symm Ires
 
 end GlobalSections
 
@@ -594,31 +594,31 @@ This statement lives in this file rather than beside its engine because
 [Stacks, Tag 0BLD] at a principal ideal. -/
 theorem exists_shortExact_adicCompletion_cohomology_of_isDerivedLimit
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A)
-    {X : Scheme.{u}} [IsNoetherian X] (f : X ⟶ Spec (.of A))
-    (F : X.Modules) [F.IsCoherent]
+    {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (f : X ⟶ Spec (.of A))
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hfinite : ∀ p : ℤ, Module.Finite A
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) p).obj
-        ((derivedGlobalSectionsOver f).obj
+        ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
           ((DerivedCategory.singleFunctor X.Modules 0).obj F))))
     (hproj : ((adicQuotientSystem
           (Stacks.Cohomology.FormalFunctions.baseIdealSheaf A I f) F ⋙
-        DerivedCategory.singleFunctor X.Modules 0) ⋙ derivedGlobalSectionsOver f) ≅
+        DerivedCategory.singleFunctor X.Modules 0) ⋙ AlgebraicGeometry.derivedGlobalSectionsOver f) ≅
       NoetherianAdicCompletion.idealPowerQuotientSystem I ⋙
         (CochainComplex.DerivedTensor.canonicalDerivedTensorProduct A).tensor.obj
-          ((derivedGlobalSectionsOver f).obj
+          ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
             ((DerivedCategory.singleFunctor X.Modules 0).obj F)))
     (p : ℤ) :
     let T : ℕᵒᵖ ⥤ DerivedCategory (ModuleCat.{u} A) :=
       adicQuotientSystem (Stacks.Cohomology.FormalFunctions.baseIdealSheaf A I f) F ⋙
-        DerivedCategory.singleFunctor X.Modules 0 ⋙ derivedGlobalSectionsOver f
+        DerivedCategory.singleFunctor X.Modules 0 ⋙ AlgebraicGeometry.derivedGlobalSectionsOver f
     let H : ℤ → DerivedCategory (ModuleCat.{u} A) ⥤ ModuleCat.{u} A := fun q ↦
       DerivedCategory.homologyFunctor (ModuleCat.{u} A) q
     ∃ (i : CompletionSequences.firstDerivedLimit A (T ⋙ H (p - 1)) ⟶
         ModuleCat.of A (AdicCompletion I
-          ((H p).obj ((derivedGlobalSectionsOver f).obj
+          ((H p).obj ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
             ((DerivedCategory.singleFunctor X.Modules 0).obj F)))))
       (q : ModuleCat.of A (AdicCompletion I
-          ((H p).obj ((derivedGlobalSectionsOver f).obj
+          ((H p).obj ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
             ((DerivedCategory.singleFunctor X.Modules 0).obj F)))) ⟶
         limit (T ⋙ H p))
       (w : i ≫ q = 0),
@@ -636,19 +636,19 @@ theorem exists_shortExact_adicCompletion_cohomology_of_isDerivedLimit
     isDerivedLimit_single_limit_powerQuotients
       (Stacks.Cohomology.FormalFunctions.baseIdealSheaf A I f) F
   have hprodSheaf' : HasProduct fun n : ℕ ↦ (S ⋙ single).obj ⟨n⟩ := hprodSheaf
-  have hlimSheaf' : IsDerivedLimit (S ⋙ single) (single.obj (limit S)) := hlimSheaf
+  have hlimSheaf' : CategoryTheory.Pretriangulated.IsDerivedLimit (S ⋙ single) (single.obj (limit S)) := hlimSheaf
   -- [Stacks, Tag 08U1]: derived global sections carry that to a derived limit in `D(A)`.
   refine exists_shortExact_adicCompletion_cohomology_of_forall_reflector A I f F hfinite
     (fun C adj ↦ ?_) p
   -- [Stacks, Tag 0H9L] at `hproj`: the two derived limits agree, which is [Stacks, Tag 0BLX].
   obtain ⟨e⟩ := Rlim.Pro.nonempty_iso_of_exists_isDerivedLimit_of_natIso
-    (isDerivedLimit_map_derivedGlobalSectionsOver f (S ⋙ single) (single.obj (limit S)) hlimSheaf')
-    (hlimL ((derivedGlobalSectionsOver f).obj (single.obj F))) hproj
+    (AlgebraicGeometry.isDerivedLimit_map_derivedGlobalSectionsOver f (S ⋙ single) (single.obj (limit S)) hlimSheaf')
+    (hlimL ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj (single.obj F))) hproj
   -- Left adjoints are unique, so the identification holds at every reflector.
   exact ⟨((ObjectProperty.ι (show ObjectProperty (DerivedCategory (ModuleCat.{u} A)) from
       fun K ↦ IsDerivedComplete I K)).mapIso
       ((adjL.leftAdjointUniq adj).app
-        ((derivedGlobalSectionsOver f).obj (single.obj F)))).symm ≪≫ e.symm⟩
+        ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj (single.obj F)))).symm ≪≫ e.symm⟩
 
 end Stacks.Algebraization
 

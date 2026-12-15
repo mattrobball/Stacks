@@ -73,8 +73,8 @@ on complexes, it carries a strictly perfect model along an arrow of the site.
 * [Stacks Project, Tag 0CRU](https://stacks.math.columbia.edu/tag/0CRU)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
@@ -100,18 +100,18 @@ attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
   Stacks.SheafOfModules.DerivedTensorProduct.OfEssentiallySmall.sliceTensorObjAdditive
   Stacks.SheafOfModules.DerivedTensorProduct.OfEssentiallySmall.sliceHasMapBifunctor
 
-variable (X : RingedSite.{c, u, u})
+variable (X : AlgebraicGeometry.RingedSite.{c, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(sheafTensor.{c, u, u, u, u} X.O).Additive]
   [∀ M, ((sheafTensor.{c, u, u, u, u} X.O).obj M).Additive]
-  [∀ K L : CochainComplex (RingedSite.Modules.{c, u, u} X) ℤ,
+  [∀ K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) ℤ,
     HomologicalComplex.HasMapBifunctor K L (sheafTensor.{c, u, u, u, u} X.O) (ComplexShape.up ℤ)]
-  [HasDerivedCategory.{d} (RingedSite.Modules.{c, u, u} X)]
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X)]
 
 /-- Every object of `D(𝒪)` is represented by a K-flat complex, Stacks 06YS. -/
-theorem exists_kFlatRep (K : RingedSite.DerivedModules.{c, u, u, d} X) :
-    ∃ A : CochainComplex (RingedSite.Modules.{c, u, u} X) ℤ,
+theorem exists_kFlatRep (K : AlgebraicGeometry.RingedSite.DerivedModules.{c, u, u, d} X) :
+    ∃ A : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) ℤ,
       Stacks.SheafOfModules.IsKFlat X.O A ∧ Nonempty (DerivedCategory.Q.obj A ≅ K) := by
   obtain ⟨A, p, hA, hqis⟩ := Stacks.SheafOfModules.KFlatResolution.exists_kFlat_quasiIso_ofSize
     X.O (DerivedCategory.Q.objPreimage K)
@@ -119,17 +119,17 @@ theorem exists_kFlatRep (K : RingedSite.DerivedModules.{c, u, u, d} X) :
   exact ⟨A, hA, ⟨asIso (DerivedCategory.Q.map p) ≪≫ DerivedCategory.Q.objObjPreimageIso K⟩⟩
 
 /-- A chosen K-flat complex representing an object of `D(𝒪)`. -/
-def kFlatRep (K : RingedSite.DerivedModules.{c, u, u, d} X) :
-    CochainComplex (RingedSite.Modules.{c, u, u} X) ℤ :=
+def kFlatRep (K : AlgebraicGeometry.RingedSite.DerivedModules.{c, u, u, d} X) :
+    CochainComplex (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) ℤ :=
   (exists_kFlatRep X K).choose
 
 /-- The chosen representative is K-flat. -/
-theorem isKFlat_kFlatRep (K : RingedSite.DerivedModules.{c, u, u, d} X) :
+theorem isKFlat_kFlatRep (K : AlgebraicGeometry.RingedSite.DerivedModules.{c, u, u, d} X) :
     Stacks.SheafOfModules.IsKFlat X.O (kFlatRep X K) :=
   (exists_kFlatRep X K).choose_spec.1
 
 /-- The chosen K-flat complex does represent the object. -/
-def kFlatRepIso (K : RingedSite.DerivedModules.{c, u, u, d} X) :
+def kFlatRepIso (K : AlgebraicGeometry.RingedSite.DerivedModules.{c, u, u, d} X) :
     DerivedCategory.Q.obj (kFlatRep X K) ≅ K :=
   (exists_kFlatRep X K).choose_spec.2.some
 
@@ -138,26 +138,26 @@ variable [EssentiallySmall.{u} X.C]
   [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ U : X.C, (sheafTensor.{max c u, u, u, u, u} (X.over U).O).Additive]
   [∀ (U : X.C) M, ((sheafTensor.{max c u, u, u, u, u} (X.over U).O).obj M).Additive]
-  [∀ (U : X.C) (K L : CochainComplex (RingedSite.Modules.{max c u, u, u} (X.over U)) ℤ),
+  [∀ (U : X.C) (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} (X.over U)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (sheafTensor.{max c u, u, u, u, u} (X.over U).O) (ComplexShape.up ℤ)]
-  [∀ U : X.C, HasDerivedCategory.{d} (RingedSite.Modules.{max c u, u, u} (X.over U))]
+  [∀ U : X.C, HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{max c u, u, u} (X.over U))]
 
 /-- **The derived tensor product commutes with restriction to a slice, at a K-flat left
 factor.** Both sides are the ordinary total tensor complex of the restrictions. -/
 def restrictIsoOfKFlat (U : X.C)
     (T : DerivedTensorProduct.{c, u, u, d} X)
     (TU : DerivedTensorProduct.{max c u, u, u, d} (X.over U))
-    (A B : CochainComplex (RingedSite.Modules.{c, u, u} X) ℤ)
+    (A B : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) ℤ)
     (hA : Stacks.SheafOfModules.IsKFlat X.O A) :
-    (RingedSite.derivedRestriction.{c, u, u, d} X U).obj
+    (AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X U).obj
         ((T.tensor.obj (DerivedCategory.Q.obj A)).obj (DerivedCategory.Q.obj B)) ≅
       (TU.tensor.obj (DerivedCategory.Q.obj ((restrictionComplex X U).obj A))).obj
         (DerivedCategory.Q.obj ((restrictionComplex X U).obj B)) :=
-  (RingedSite.derivedRestriction.{c, u, u, d} X U).mapIso (T.comparisonLeft A B hA) ≪≫
+  (AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X U).mapIso (T.comparisonLeft A B hA) ≪≫
     (SheafOfModules.overFunctor.{u} (ringSheaf.{c, u, u} X.O) U).mapDerivedCategoryFactors.app
       (((tensorComplex.{c, u, u} X.O).obj A).obj B) ≪≫
-    DerivedCategory.Q.mapIso (RingedSite.tensorComplexOverIso X U A B) ≪≫
+    DerivedCategory.Q.mapIso (AlgebraicGeometry.RingedSite.tensorComplexOverIso X U A B) ≪≫
     (TU.comparisonLeft ((restrictionComplex X U).obj A) ((restrictionComplex X U).obj B)
       (Stacks.DerivedTensor.ExtensionByZero.OfEssentiallySmall.kFlat_restrictionComplex
         X U A hA)).symm
@@ -167,36 +167,36 @@ representing the two factors, the left one K-flat. -/
 def restrictIsoOfModels (U : X.C)
     (T : DerivedTensorProduct.{c, u, u, d} X)
     (TU : DerivedTensorProduct.{max c u, u, u, d} (X.over U))
-    (A B : CochainComplex (RingedSite.Modules.{c, u, u} X) ℤ)
+    (A B : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{c, u, u} X) ℤ)
     (hA : Stacks.SheafOfModules.IsKFlat X.O A)
-    {K : RingedSite.DerivedModules.{c, u, u, d} X} (eK : DerivedCategory.Q.obj A ≅ K)
-    {L : RingedSite.DerivedModules.{c, u, u, d} X} (eL : DerivedCategory.Q.obj B ≅ L) :
-    (RingedSite.derivedRestriction.{c, u, u, d} X U).obj ((T.tensor.obj K).obj L) ≅
-      (TU.tensor.obj ((RingedSite.derivedRestriction.{c, u, u, d} X U).obj K)).obj
-        ((RingedSite.derivedRestriction.{c, u, u, d} X U).obj L) :=
-  (RingedSite.derivedRestriction.{c, u, u, d} X U).mapIso
+    {K : AlgebraicGeometry.RingedSite.DerivedModules.{c, u, u, d} X} (eK : DerivedCategory.Q.obj A ≅ K)
+    {L : AlgebraicGeometry.RingedSite.DerivedModules.{c, u, u, d} X} (eL : DerivedCategory.Q.obj B ≅ L) :
+    (AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X U).obj ((T.tensor.obj K).obj L) ≅
+      (TU.tensor.obj ((AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X U).obj K)).obj
+        ((AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X U).obj L) :=
+  (AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X U).mapIso
       (((T.tensor.mapIso eK).app L).symm ≪≫
         ((T.tensor.obj (DerivedCategory.Q.obj A)).mapIso eL).symm) ≪≫
     restrictIsoOfKFlat X U T TU A B hA ≪≫
     (TU.tensor.mapIso
       (((SheafOfModules.overFunctor.{u} (ringSheaf.{c, u, u} X.O) U).mapDerivedCategoryFactors.app
           A).symm ≪≫
-        (RingedSite.derivedRestriction.{c, u, u, d} X U).mapIso eK)).app
+        (AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X U).mapIso eK)).app
       (DerivedCategory.Q.obj ((restrictionComplex X U).obj B)) ≪≫
-    (TU.tensor.obj ((RingedSite.derivedRestriction.{c, u, u, d} X U).obj K)).mapIso
+    (TU.tensor.obj ((AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X U).obj K)).mapIso
       (((SheafOfModules.overFunctor.{u} (ringSheaf.{c, u, u} X.O) U).mapDerivedCategoryFactors.app
           B).symm ≪≫
-        (RingedSite.derivedRestriction.{c, u, u, d} X U).mapIso eL)
+        (AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X U).mapIso eL)
 
 /-- **The derived tensor product commutes with restriction to a slice of the site**:
 `(K ⊗^𝐋_𝒪 L)|_U ≅ K|_U ⊗^𝐋_{𝒪|_U} L|_U` for arbitrary objects `K`, `L` of `D(𝒪)`. -/
 def derivedTensorRestrictIso (U : X.C)
     (T : DerivedTensorProduct.{c, u, u, d} X)
     (TU : DerivedTensorProduct.{max c u, u, u, d} (X.over U))
-    (K L : RingedSite.DerivedModules.{c, u, u, d} X) :
-    (RingedSite.derivedRestriction.{c, u, u, d} X U).obj ((T.tensor.obj K).obj L) ≅
-      (TU.tensor.obj ((RingedSite.derivedRestriction.{c, u, u, d} X U).obj K)).obj
-        ((RingedSite.derivedRestriction.{c, u, u, d} X U).obj L) :=
+    (K L : AlgebraicGeometry.RingedSite.DerivedModules.{c, u, u, d} X) :
+    (AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X U).obj ((T.tensor.obj K).obj L) ≅
+      (TU.tensor.obj ((AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X U).obj K)).obj
+        ((AlgebraicGeometry.RingedSite.derivedRestriction.{c, u, u, d} X U).obj L) :=
   restrictIsoOfModels X U T TU (kFlatRep X K) (DerivedCategory.Q.objPreimage L)
     (isKFlat_kFlatRep X K) (kFlatRepIso X K) (DerivedCategory.Q.objObjPreimageIso L)
 
@@ -261,41 +261,41 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
 
 /-- Sheafification of abelian presheaves with sections in the universe of the schemes exists on
 every slice of the small étale site, at the spelling of the ringed site. -/
-local instance hasSheafifySmallEtaleSlice (Y : (smallEtaleRingedSite B S hS F hF).C) :
-    HasSheafify ((smallEtaleRingedSite B S hS F hF).J.over Y) AddCommGrpCat.{u} :=
-  SmallEtale.instHasSheafifyOver B S hS F _ Y
+local instance _root_.Stacks.AlgebraicGeometry.Space.hasSheafifySmallEtaleSlice (Y : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C) :
+    HasSheafify ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J.over Y) AddCommGrpCat.{u} :=
+  Stacks.AlgebraicGeometry.Space.SmallEtale.instHasSheafifyOver B S hS F _ Y
 
 /-- **A perfect complex of `𝒪_F`-modules has a strictly perfect model on each member of a finite
 covering family of affine étale charts of an affine étale chart.** -/
-theorem exists_finite_affine_isStrictlyPerfect_refinement
-    (v : (smallEtaleRingedSite B S hS F hF).C) (hv : IsAffineChart B S hS F v)
-    (E : CochainComplex (Modules.{u, u} B S hS F hF) ℤ)
-    (hE : (smallEtaleRingedSite B S hS F hF).IsPerfectComplex.{u + 1, u, u, u} E) :
-    ∃ (ι : Type) (_ : Finite ι) (V : ι → (smallEtaleRingedSite B S hS F hF).C)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_finite_affine_isStrictlyPerfect_refinement
+    (v : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C) (hv : Stacks.AlgebraicGeometry.Space.IsAffineChart B S hS F v)
+    (E : CochainComplex (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) ℤ)
+    (hE : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).IsPerfectComplex.{u + 1, u, u, u} E) :
+    ∃ (ι : Type) (_ : Finite ι) (V : ι → (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C)
       (f : ∀ i, V i ⟶ v),
-      (∀ i, IsAffineChart B S hS F (V i)) ∧
-        Sieve.ofArrows V f ∈ (smallEtaleRingedSite B S hS F hF).J v ∧
+      (∀ i, Stacks.AlgebraicGeometry.Space.IsAffineChart B S hS F (V i)) ∧
+        Sieve.ofArrows V f ∈ (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J v ∧
           ∀ i, ∃ (P : CochainComplex (SheafOfModules.{u}
               ((Stacks.SheafOfModules.Tensor.ringSheaf
-                (smallEtaleRingedSite B S hS F hF).O).over (V i))) ℤ)
-            (_ : IsStrictlyPerfect
+                (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O).over (V i))) ℤ)
+            (_ : Stacks.IsStrictlyPerfect
               ((Stacks.SheafOfModules.Tensor.ringSheaf
-                (smallEtaleRingedSite B S hS F hF).O).over (V i)) P)
-            (q : P ⟶ (smallEtaleRingedSite B S hS F hF).restrictComplex E (V i)), QuasiIso q := by
+                (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O).over (V i)) P)
+            (q : P ⟶ (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).restrictComplex E (V i)), QuasiIso q := by
   classical
   obtain ⟨Sp, hSp, hmodel⟩ := hE v
   obtain ⟨ι, hfin, V, f, haff, hle, hcov⟩ :=
-    SmallEtale.exists_finite_affine_refinement B S hS F v hv (Sieve.generate Sp) hSp
+    Stacks.AlgebraicGeometry.Space.SmallEtale.exists_finite_affine_refinement B S hS F v hv (Sieve.generate Sp) hSp
   refine ⟨ι, hfin, V, f, haff, hcov, fun i => ?_⟩
   obtain ⟨Z, a, g, hg, -⟩ := hle _ (Sieve.ofArrows_mk V f i)
   obtain ⟨P, hP, q, hq⟩ := hmodel g hg
   exact Stacks.SheafOfModules.exists_isStrictlyPerfect_quasiIso_restrict
-    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O) E a hP hq
+    (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O) E a hP hq
 
 end AlgebraicGeometry.Space
 

@@ -106,7 +106,7 @@ truncation, and `comparison_hom_comp_twistShiftMap` cancels the isomorphism agai
 
 open CategoryTheory Polynomial DirectSum
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistGrading integerGrading
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistGrading integerGrading
   homogeneousSubmodule associatedModuleSheaf)
 open Stacks.GradedModule
 open Stacks.GradedLocalization

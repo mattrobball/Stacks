@@ -26,16 +26,18 @@ change along the first adic thickening `Spec(R / 𝔪) ⟶ Spec R`.
 * [Stacks Project, Tag 0D1R](https://stacks.math.columbia.edu/tag/0D1R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (R : Type u) [CommRing R] [IsLocalRing R]
-  (hA : B.Contains (Spec (.of R)))
+  (hA : B.Contains (AlgebraicGeometry.Spec (.of R)))
 
 /-- The quotient `R / 𝔪 ^ (0 + 1)` of a local ring is its residue field `𝔪.ResidueField`. -/
 def quotientMaximalIdealPowOneEquivResidueField :
@@ -57,40 +59,40 @@ theorem quotientMaximalIdealPowOneEquivResidueField_mk (r : R) :
 /-- **The first adic thickening of `Spec R` is the spectrum of the residue field at the closed
 point**, over `Spec R`. -/
 def adicThickeningZeroResidueFieldIso :
-    (BigFppfOver.toScheme B (Spec (.of R)) hA).obj
+    (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hA).obj
         (adicThickeningObject R (maximalIdeal R) B hA (contains_adicThickening _ _ B hA) 0) ≅
-      Spec ((Spec (.of R)).residueField (IsLocalRing.closedPoint R)) :=
-  Scheme.Spec.mapIso (Scheme.Spec.residueFieldIso (.of R) (IsLocalRing.closedPoint R) ≪≫
+      AlgebraicGeometry.Spec ((AlgebraicGeometry.Spec (.of R)).residueField (IsLocalRing.closedPoint R)) :=
+  AlgebraicGeometry.Scheme.Spec.mapIso (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of R) (IsLocalRing.closedPoint R) ≪≫
     (quotientMaximalIdealPowOneEquivResidueField R).symm.toCommRingCatIso).op
 
 /-- The identification `adicThickeningZeroResidueFieldIso` lies over `Spec R`. -/
 theorem adicThickeningZeroResidueFieldIso_hom_comp_fromSpecResidueField :
     (adicThickeningZeroResidueFieldIso B R hA).hom ≫
-        (Spec (.of R)).fromSpecResidueField (IsLocalRing.closedPoint R) =
-      (BigFppfOver.toScheme B (Spec (.of R)) hA).map
+        (AlgebraicGeometry.Spec (.of R)).fromSpecResidueField (IsLocalRing.closedPoint R) =
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hA).map
         (adicThickeningMap R (maximalIdeal R) B hA (contains_adicThickening _ _ B hA) 0) := by
-  have hfrom := Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField (.of R)
+  have hfrom := AlgebraicGeometry.Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField (.of R)
     (IsLocalRing.closedPoint R)
   refine (congrArg (fun g => (adicThickeningZeroResidueFieldIso B R hA).hom ≫ g)
     hfrom.symm).trans ?_
-  change Spec.map ((Scheme.Spec.residueFieldIso (.of R) (IsLocalRing.closedPoint R)).hom ≫
+  change AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of R) (IsLocalRing.closedPoint R)).hom ≫
       (quotientMaximalIdealPowOneEquivResidueField R).symm.toCommRingCatIso.hom) ≫
-      Spec.map (Scheme.Spec.residueFieldIso (.of R) (IsLocalRing.closedPoint R)).inv ≫
-        Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of R) (IsLocalRing.closedPoint R)).inv ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap R (IsLocalRing.closedPoint R).asIdeal.ResidueField)) =
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal R ^ (0 + 1))))
-  rw [← Spec.map_comp, ← Spec.map_comp]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal R ^ (0 + 1))))
+  rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
   congr 1
   ext r
   apply (quotientMaximalIdealPowOneEquivResidueField R).injective
   change (quotientMaximalIdealPowOneEquivResidueField R)
       ((quotientMaximalIdealPowOneEquivResidueField R).symm
-        ((Scheme.Spec.residueFieldIso (.of R) (IsLocalRing.closedPoint R)).hom
-          ((Scheme.Spec.residueFieldIso (.of R) (IsLocalRing.closedPoint R)).inv
+        ((AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of R) (IsLocalRing.closedPoint R)).hom
+          ((AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of R) (IsLocalRing.closedPoint R)).inv
             (algebraMap R (IsLocalRing.closedPoint R).asIdeal.ResidueField r)))) = _
   refine ((quotientMaximalIdealPowOneEquivResidueField R).apply_symm_apply _).trans ?_
   refine (Iso.inv_hom_id_apply
-    (Scheme.Spec.residueFieldIso (.of R) (IsLocalRing.closedPoint R)) _).trans ?_
+    (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of R) (IsLocalRing.closedPoint R)) _).trans ?_
   exact (quotientMaximalIdealPowOneEquivResidueField_mk R r).symm
 
 /-- **A nontrivial invertible module on a proper smooth family over a regular local ring.**
@@ -99,30 +101,30 @@ presentation of algebraic spaces over `Spec R`, with `|Y|` nonempty, whose close
 `Y ×_{Spec R} Spec(R / 𝔪) ⟶ Spec(R / 𝔪)` is smooth of relative dimension `n ≠ 0` on every étale
 chart. Then `Y` carries an effective Cartier divisor `D` with `𝒪_Y(D)` not trivial. -/
 theorem exists_isEffectiveCartierDivisor_not_isTrivial_of_isRegularRing [IsNoetherianRing R]
-    [IsRegularRing R] (Y : AlgebraicSpaces B (Spec (.of R)) hA)
+    [IsRegularRing R] (Y : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of R)) hA)
     (f : Y.obj ⟶ yoneda.obj (baseObject R B hA))
-    (hfp : IsFinitePresentation B (Spec (.of R)) hA f) (hflat : IsFlat B (Spec (.of R)) hA f)
-    (hprop : IsProper B (Spec (.of R)) hA f) (n : ℕ) (hn : n ≠ 0)
-    (hfib : HoldsOnEveryEtaleChart B (Spec (.of R)) hA (@SmoothOfRelativeDimension n)
+    (hfp : IsFinitePresentation B (AlgebraicGeometry.Spec (.of R)) hA f) (hflat : IsFlat B (AlgebraicGeometry.Spec (.of R)) hA f)
+    (hprop : IsProper B (AlgebraicGeometry.Spec (.of R)) hA f) (n : ℕ) (hn : n ≠ 0)
+    (hfib : HoldsOnEveryEtaleChart B (AlgebraicGeometry.Spec (.of R)) hA (@AlgebraicGeometry.SmoothOfRelativeDimension n)
       (pullback.snd f (yoneda.map
         (adicThickeningMap R (maximalIdeal R) B hA (contains_adicThickening _ _ B hA) 0))))
-    (hne : Nonempty (points B (Spec (.of R)) hA Y.obj)) :
-    ∃ (D : ClosedSubspaces B (Spec (.of R)) hA Y.obj)
-      (hD : IsEffectiveCartierDivisor B (Spec (.of R)) hA Y D),
-      ¬ AlgebraicGeometry.SheafOfModules.IsTrivial (structureCommRings B (Spec (.of R)) hA Y)
-        (structureRingSheaf B (Spec (.of R)) hA Y).property
-        (associatedInvertibleSheaf B (Spec (.of R)) hA Y D hD) := by
-  let eΓ : R ≃+* Γ(Spec (.of R), ⊤) :=
-    (Scheme.ΓSpecIso (.of R)).symm.commRingCatIsoToRingEquiv
-  have : IsAffine ((BigFppfOver.toScheme B (Spec (.of R)) hA).obj (baseObject R B hA)) :=
-    inferInstanceAs (IsAffine (Spec (.of R)))
-  have : IsNoetherianRing Γ((BigFppfOver.toScheme B (Spec (.of R)) hA).obj
+    (hne : Nonempty (points B (AlgebraicGeometry.Spec (.of R)) hA Y.obj)) :
+    ∃ (D : ClosedSubspaces B (AlgebraicGeometry.Spec (.of R)) hA Y.obj)
+      (hD : IsEffectiveCartierDivisor B (AlgebraicGeometry.Spec (.of R)) hA Y D),
+      ¬ AlgebraicGeometry.SheafOfModules.IsTrivial (structureCommRings B (AlgebraicGeometry.Spec (.of R)) hA Y)
+        (structureRingSheaf B (AlgebraicGeometry.Spec (.of R)) hA Y).property
+        (associatedInvertibleSheaf B (AlgebraicGeometry.Spec (.of R)) hA Y D hD) := by
+  let eΓ : R ≃+* Γ(AlgebraicGeometry.Spec (.of R), ⊤) :=
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).symm.commRingCatIsoToRingEquiv
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hA).obj (baseObject R B hA)) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of R)))
+  have : IsNoetherianRing Γ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hA).obj
       (baseObject R B hA), ⊤) := isNoetherianRing_of_ringEquiv R eΓ
-  have : IsRegularRing Γ((BigFppfOver.toScheme B (Spec (.of R)) hA).obj
+  have : IsRegularRing Γ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hA).obj
       (baseObject R B hA), ⊤) := IsRegularRing.of_ringEquiv eΓ
   exact exists_isEffectiveCartierDivisor_not_isTrivial_of_isProper_of_closedFibre B
-    (Spec (.of R)) hA Y (baseObject R B hA)
-    (fun _ => ⟨⟨⊤, isAffineOpen_top _⟩, trivial, inferInstance⟩) f hfp hflat hprop
+    (AlgebraicGeometry.Spec (.of R)) hA Y (baseObject R B hA)
+    (fun _ => ⟨⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩, trivial, inferInstance⟩) f hfp hflat hprop
     (IsLocalRing.closedPoint R) (fun s => IsLocalRing.specializes_closedPoint s)
     (adicThickeningObject R (maximalIdeal R) B hA (contains_adicThickening _ _ B hA) 0)
     (adicThickeningMap R (maximalIdeal R) B hA (contains_adicThickening _ _ B hA) 0)
@@ -132,3 +134,4 @@ theorem exists_isEffectiveCartierDivisor_not_isTrivial_of_isRegularRing [IsNoeth
 end AlgebraicGeometry.Space
 
 end
+end Stacks

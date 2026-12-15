@@ -97,7 +97,7 @@ derived internal Hom out of the structure sheaf at a K-injective class, by
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules (derivedSheafHom ringedSite)
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -124,12 +124,12 @@ def DualTriangleFirstMapDerivedCore : Prop :=
     [I.IsKInjective],
     ((derivedSheafHom X.sheaf).map (pushforwardStructureSheafDerivedUnit D).op).app
           (DerivedCategory.Q.obj I) ≫
-        (RingedSite.derivedStructureSheafHomNatIso (ringedSite X.sheaf)).hom.app
+        (AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso (ringedSite X.sheaf)).hom.app
           (DerivedCategory.Q.obj I) =
       ((closedQuotient D).derivedSheafHomPushforwardModelIso
-            (RingedSite.structureSheafComplex (ringedSite (closedQuotient D).Z.sheaf)) I).hom ≫
+            (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite (closedQuotient D).Z.sheaf)) I).hom ≫
         (modulePushforward (closedQuotient D).i).mapDerivedCategory.map
-            ((RingedSite.derivedStructureSheafHomNatIso
+            ((AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso
               (ringedSite (closedQuotient D).Z.sheaf)).hom.app
                 ((closedQuotient D).derivedSheafHomExactSupport.obj
                   (DerivedCategory.Q.obj I))) ≫
@@ -156,9 +156,9 @@ theorem dualTriangleFirstNatTrans_app_eq_of_derivedCore
   have hinv : (closedQuotient D).derivedSheafHomExactSupportPushforwardNatIso.inv.app
         (DerivedCategory.Q.obj I) =
       ((closedQuotient D).derivedSheafHomPushforwardModelIso
-            (RingedSite.structureSheafComplex (ringedSite (closedQuotient D).Z.sheaf)) I).hom ≫
+            (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite (closedQuotient D).Z.sheaf)) I).hom ≫
         (modulePushforward (closedQuotient D).i).mapDerivedCategory.map
-          ((RingedSite.derivedStructureSheafHomNatIso
+          ((AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso
             (ringedSite (closedQuotient D).Z.sheaf)).hom.app
               ((closedQuotient D).derivedSheafHomExactSupport.obj
                 (DerivedCategory.Q.obj I))) :=
@@ -166,17 +166,17 @@ theorem dualTriangleFirstNatTrans_app_eq_of_derivedCore
       (closedQuotient D).derivedSheafHomExactSupportPushforwardNatIso.app
           (DerivedCategory.Q.obj I) =
         (modulePushforward (closedQuotient D).i).mapDerivedCategory.mapIso
-            ((RingedSite.derivedStructureSheafHomNatIso
+            ((AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso
               (ringedSite (closedQuotient D).Z.sheaf)).app
                 ((closedQuotient D).derivedSheafHomExactSupport.obj
                   (DerivedCategory.Q.obj I))).symm ≪≫
           ((closedQuotient D).derivedSheafHomPushforwardModelIso
-              (RingedSite.structureSheafComplex
+              (AlgebraicGeometry.RingedSite.structureSheafComplex
                 (ringedSite (closedQuotient D).Z.sheaf)) I).symm)
   rw [derivedEvaluationAtOneNatTrans_eq_counit]
   change ((derivedSheafHom X.sheaf).map (pushforwardStructureSheafDerivedUnit D).op).app
         (DerivedCategory.Q.obj I) ≫
-      (RingedSite.derivedStructureSheafHomNatIso (ringedSite X.sheaf)).hom.app
+      (AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso (ringedSite X.sheaf)).hom.app
         (DerivedCategory.Q.obj I) =
     (closedQuotient D).derivedSheafHomExactSupportPushforwardNatIso.inv.app
         (DerivedCategory.Q.obj I) ≫
@@ -202,13 +202,13 @@ class of the K-injective complex is isomorphic to `𝒪_X[0]`, and
 transformations there to the component at `𝒪_X[0]`, which is `hmor₁`. -/
 theorem dualTriangleFirstMap_of_derivedCore (hcore : DualTriangleFirstMapDerivedCore D) :
     ((derivedSheafHom X.sheaf).flip.obj
-            (DerivedCategory.Q.obj (RingedSite.structureSheafComplex (ringedSite X.sheaf)))).map
+            (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite X.sheaf)))).map
           (divisorIdealShortComplex_shortExact D).singleTriangle.mor₂.op ≫
         (dualTriangleSecondVertexIso D).hom =
       (derivedSheafHomPushforwardStructureSheafIsoDualVertex D).inv ≫
         derivedSheafHomEvaluationAtOne D := by
   obtain ⟨J, q, hJ, hq⟩ := Stacks.DerivedFunctor.exists_quasiIso_isKInjective
-    (RingedSite.structureSheafComplex (ringedSite X.sheaf) :
+    (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite X.sheaf) :
       CochainComplex (SheafOfModules.{u}
         (structureSheafRing (closedQuotient D).X)) ℤ)
   have : CochainComplex.IsKInjective

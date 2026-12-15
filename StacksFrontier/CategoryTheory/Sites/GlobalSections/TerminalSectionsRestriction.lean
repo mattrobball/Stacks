@@ -17,13 +17,15 @@ values in an arbitrary category, from the evaluation
 * `CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app_map_general` — the statement above.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u v u' v'
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   {A : Type u'} [Category.{v'} A] [HasWeakSheafify J A] [HasTerminal C]
@@ -34,11 +36,12 @@ composing the identification at `T` with restriction along `f` gives the identif
 `T'`, for sheaves with values in any category. -/
 theorem ΓNatIsoSheafSections_hom_app_map_general {T T' : C} (hT : IsTerminal T)
     (hT' : IsTerminal T') (f : T' ⟶ T) (F : Sheaf J A) :
-    (ΓNatIsoSheafSections J A hT).hom.app F ≫ F.obj.map f.op =
-      (ΓNatIsoSheafSections J A hT').hom.app F := by
+    (CategoryTheory.Sheaf.ΓNatIsoSheafSections J A hT).hom.app F ≫ F.obj.map f.op =
+      (CategoryTheory.Sheaf.ΓNatIsoSheafSections J A hT').hom.app F := by
   rw [ΓNatIsoSheafSections_hom_app_general, ΓNatIsoSheafSections_hom_app_general]
   exact F.ΓRes_map f.op
 
 end CategoryTheory.Sheaf
 
 end
+end Stacks

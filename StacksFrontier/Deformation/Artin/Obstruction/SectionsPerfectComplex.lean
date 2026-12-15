@@ -72,10 +72,11 @@ unconditional statement of [Stacks, Tag 07YW] is
 * [Stacks Project, Tag 07VL](https://stacks.math.columbia.edu/tag/07VL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
-open TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry
+open _root_.TensorProduct
 
 universe u
 
@@ -218,3 +219,4 @@ end Geometry
 end Deformation.Artin.SectionsPerfectComplex
 
 end
+end Stacks

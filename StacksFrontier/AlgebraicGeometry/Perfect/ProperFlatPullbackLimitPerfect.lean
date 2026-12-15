@@ -71,9 +71,9 @@ lemma epi_map_of_epi_succ {C : Type*} [Category C] (M : ℕᵒᵖ ⥤ C)
 `0 → lim Mₙ → ∏ Mₙ → ∏ Mₙ → 0`. -/
 theorem shortExact_inverseLimitSequence_moduleCat {R : CommRingCat.{u}}
     (M : ℕᵒᵖ ⥤ ModuleCat.{u} R) (hsurj : ∀ n : ℕ, Epi (M.map (homOfLE (Nat.le_succ n)).op)) :
-    (inverseLimitSequence M).ShortExact := by
-  obtain ⟨hex, hmono⟩ := inverseLimitSequence_exact_and_mono M
-  have : Epi (inverseLimitSequence M).g :=
+    (CategoryTheory.inverseLimitSequence M).ShortExact := by
+  obtain ⟨hex, hmono⟩ := CategoryTheory.inverseLimitSequence_exact_and_mono M
+  have : Epi (CategoryTheory.inverseLimitSequence M).g :=
     Stacks.Algebraization.epi_milnorDifference_of_isMittagLefflerCategorical M
       (isMittagLefflerCategorical_of_isMittagLeffler_forget M
         (Functor.isMittagLeffler_of_surjective _ fun _ _ f =>
@@ -88,34 +88,34 @@ def inverseLimitSequenceMapComparison {A : Type u₁} {B : Type u₂} [Category.
     [Preadditive B] (F : ℕᵒᵖ ⥤ A) (G : A ⥤ B) [G.Additive] [HasLimit F]
     [HasProduct fun n : ℕ => F.obj ⟨n⟩] [HasLimit (F ⋙ G)]
     [HasProduct fun n : ℕ => (F ⋙ G).obj ⟨n⟩] :
-    (inverseLimitSequence F).map G ⟶ inverseLimitSequence (F ⋙ G) where
+    (CategoryTheory.inverseLimitSequence F).map G ⟶ CategoryTheory.inverseLimitSequence (F ⋙ G) where
   τ₁ := limit.post F G
   τ₂ := Pi.lift fun n : ℕ => G.map (Pi.π (fun n : ℕ => F.obj ⟨n⟩) n)
   τ₃ := Pi.lift fun n : ℕ => G.map (Pi.π (fun n : ℕ => F.obj ⟨n⟩) n)
   comm₁₂ := by
     refine Pi.hom_ext _ _ fun n => ?_
-    simp [inverseLimitSequence, inverseSystemLimitKernelFork, ← G.map_comp]
+    simp [CategoryTheory.inverseLimitSequence, CategoryTheory.Limits.inverseSystemLimitKernelFork, ← G.map_comp]
   comm₂₃ := by
     refine Pi.hom_ext _ _ fun n => ?_
-    have hF : (inverseLimitSequence F).g ≫ Pi.π (fun n : ℕ => F.obj ⟨n⟩) n =
+    have hF : (CategoryTheory.inverseLimitSequence F).g ≫ Pi.π (fun n : ℕ => F.obj ⟨n⟩) n =
         Pi.π (fun n : ℕ => F.obj ⟨n⟩) n -
           Pi.π (fun n : ℕ => F.obj ⟨n⟩) (n + 1) ≫ F.map (homOfLE (Nat.le_succ n)).op :=
       Pi.lift_comp_π _ _
-    have hFG : (inverseLimitSequence (F ⋙ G)).g ≫ Pi.π (fun n : ℕ => (F ⋙ G).obj ⟨n⟩) n =
+    have hFG : (CategoryTheory.inverseLimitSequence (F ⋙ G)).g ≫ Pi.π (fun n : ℕ => (F ⋙ G).obj ⟨n⟩) n =
         Pi.π (fun n : ℕ => (F ⋙ G).obj ⟨n⟩) n -
           Pi.π (fun n : ℕ => (F ⋙ G).obj ⟨n⟩) (n + 1) ≫
             (F ⋙ G).map (homOfLE (Nat.le_succ n)).op :=
       Pi.lift_comp_π _ _
     have hL : ((Pi.lift fun n : ℕ => G.map (Pi.π (fun n : ℕ => F.obj ⟨n⟩) n) :
         G.obj (∏ᶜ fun n : ℕ => F.obj ⟨n⟩) ⟶ ∏ᶜ fun n : ℕ => (F ⋙ G).obj ⟨n⟩) ≫
-        (inverseLimitSequence (F ⋙ G)).g) ≫ Pi.π (fun n : ℕ => (F ⋙ G).obj ⟨n⟩) n =
+        (CategoryTheory.inverseLimitSequence (F ⋙ G)).g) ≫ Pi.π (fun n : ℕ => (F ⋙ G).obj ⟨n⟩) n =
         G.map (Pi.π (fun n : ℕ => F.obj ⟨n⟩) n) -
           G.map (Pi.π (fun n : ℕ => F.obj ⟨n⟩) (n + 1)) ≫
             G.map (F.map (homOfLE (Nat.le_succ n)).op) :=
       (Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) hFG).trans
         ((Preadditive.comp_sub _ _ _).trans (congrArg₂ (· - ·) (Pi.lift_comp_π _ _)
           ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ _) (Pi.lift_comp_π _ _))))))
-    have hR : (G.map (inverseLimitSequence F).g ≫
+    have hR : (G.map (CategoryTheory.inverseLimitSequence F).g ≫
         (Pi.lift fun n : ℕ => G.map (Pi.π (fun n : ℕ => F.obj ⟨n⟩) n) :
           G.obj (∏ᶜ fun n : ℕ => F.obj ⟨n⟩) ⟶ ∏ᶜ fun n : ℕ => (F ⋙ G).obj ⟨n⟩)) ≫
           Pi.π (fun n : ℕ => (F ⋙ G).obj ⟨n⟩) n =
@@ -162,7 +162,7 @@ theorem bijective_comp_singleFunctor_map_piLift_of_isPerfect [IsProper f] [Flat 
       X.isBasis_affineOpens fun U hU n p hp =>
         have := isQuasicoherent_pullback_tilde_obj f M n
         Stacks.Cohomology.Cech.isZero_hgroup_of_isAffineOpen X _ U hU p hp
-  refine (Function.Bijective.of_comp_iff' (bijective_comp_map_π_of_preservesLimit
+  refine (Function.Bijective.of_comp_iff' (CategoryTheory.Limits.bijective_comp_map_π_of_preservesLimit
     (DerivedCategory.singleFunctor X.Modules 0)
     (fun n : ℕ => (M ⋙ tilde.functor R ⋙ Scheme.Modules.pullback f).obj ⟨n⟩) E) _).1 ?_
   have heq : (fun φ : E ⟶ (DerivedCategory.singleFunctor X.Modules 0).obj
@@ -210,7 +210,7 @@ theorem bijective_comp_singleFunctor_map_limitPost_of_isPerfect [IsProper f] [Fl
   have hS₁ := (shortExact_inverseLimitSequence_moduleCat M hsurj).map_of_exact Φ
   have hepi : ∀ n : ℕ, Epi (F.map (homOfLE (Nat.le_succ n)).op) := fun n =>
     Φ.map_epi (M.map (homOfLE (Nat.le_succ n)).op)
-  have hS₂ : (inverseLimitSequence F).ShortExact :=
+  have hS₂ : (CategoryTheory.inverseLimitSequence F).ShortExact :=
     Stacks.Cohomology.SpaceInverseLimits.inverseLimitSequence_shortExact_of_isBasis
       X.toRingedSpace F X.affineOpens X.isBasis_affineOpens fun U hU =>
         Stacks.Cohomology.SpaceInverseLimits.epi_inverseLimitDifference_of_surjective _ fun n =>
@@ -223,7 +223,7 @@ theorem bijective_comp_singleFunctor_map_limitPost_of_isPerfect [IsProper f] [Fl
   exact CategoryTheory.Pretriangulated.bijective_comp_hom₁
     (ShortComplex.ShortExact.singleTriangle.map hS₁ hS₂
       (inverseLimitSequenceMapComparison M Φ :
-        (inverseLimitSequence M).map Φ ⟶ inverseLimitSequence F))
+        (CategoryTheory.inverseLimitSequence M).map Φ ⟶ CategoryTheory.inverseLimitSequence F))
     hS₁.singleTriangle_distinguished hS₂.singleTriangle_distinguished
     (fun E' => Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) E')
     (fun E' n hE' => Stacks.Cohomology.PerfectComplexTriangles.isPerfect_shift hE' n)

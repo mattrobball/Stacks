@@ -80,8 +80,8 @@ variable {𝒞 : Type*} [Category 𝒞] [HasZeroObject 𝒞] [HasShift 𝒞 ℤ]
 /-- **The universal property of `K₀`.** A function on the objects of a pretriangulated category
 which is additive along distinguished triangles, `f(Y) = f(X) + f(Z)` for every distinguished
 triangle `X ⟶ Y ⟶ Z ⟶ X⟦1⟧`, induces a homomorphism `K₀(𝒞) ⟶ A` sending `[X]` to `f(X)`. -/
-def liftOfDistinguished (f : 𝒞 → A)
-    (hf : ∀ T ∈ distTriang 𝒞, f T.obj₂ = f T.obj₁ + f T.obj₃) : K0 𝒞 →+ A :=
+def _root_.Stacks.CategoryTheory.Pretriangulated.K0.liftOfDistinguished (f : 𝒞 → A)
+    (hf : ∀ T ∈ distTriang 𝒞, f T.obj₂ = f T.obj₁ + f T.obj₃) : Stacks.CategoryTheory.Pretriangulated.K0 𝒞 →+ A :=
   QuotientAddGroup.lift _ (FreeAddCommGroup.lift f) fun x hx ↦ by
     refine (AddSubgroup.closure_le (K := (FreeAddCommGroup.lift f).ker)).2 ?_ hx
     rintro _ ⟨T, hT, rfl⟩
@@ -91,9 +91,9 @@ def liftOfDistinguished (f : 𝒞 → A)
 
 /-- `K0.liftOfDistinguished f` sends `[X]` to `f(X)`. -/
 @[simp]
-theorem liftOfDistinguished_cls (f : 𝒞 → A)
+theorem _root_.Stacks.CategoryTheory.Pretriangulated.K0.liftOfDistinguished_cls (f : 𝒞 → A)
     (hf : ∀ T ∈ distTriang 𝒞, f T.obj₂ = f T.obj₁ + f T.obj₃) (X : 𝒞) :
-    liftOfDistinguished f hf (cls X) = f X :=
+    Stacks.CategoryTheory.Pretriangulated.K0.liftOfDistinguished f hf (Stacks.CategoryTheory.Pretriangulated.K0.cls X) = f X :=
   FreeAddCommGroup.lift_apply_of _ _
 
 end CategoryTheory.Pretriangulated.K0
@@ -126,7 +126,7 @@ theorem isFiniteLocallyFreeOfRank_pullbackComplex_singleZero (n : ℤ) :
       ((Scheme.Modules.pullback h).mapIso
         (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 M)).symm inferInstance
   · simp only [Finsupp.single_eq_of_ne hn]
-    exact isFiniteLocallyFreeOfRank_zero_of_isZero (Functor.map_isZero _
+    exact AlgebraicGeometry.isFiniteLocallyFreeOfRank_zero_of_isZero (Functor.map_isZero _
       (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0 M n hn))
 
 variable (C : ChowSituation.{u}) {sX : X ⟶ C.S} [LocallyOfFiniteType sX] {sZ : Z ⟶ C.S}
@@ -205,7 +205,7 @@ theorem isLocallyBoundedFiniteLocallyFree_singleZero_of_isFiniteLocallyFree :
 /-- The envelope presentation of `ℰ[0]` by itself, along the identity of `X`. -/
 abbrev singleFunctorPresentation :
     EnvelopePresentation ((DerivedCategory.singleFunctor X.Modules 0).obj M) :=
-  ⟨X, 𝟙 X, ⟨inferInstance, isCompletelyDecomposed_id X⟩, singleZero M,
+  ⟨X, 𝟙 X, ⟨inferInstance, AlgebraicGeometry.isCompletelyDecomposed_id X⟩, singleZero M,
     isLocallyBoundedFiniteLocallyFree_singleZero_of_isFiniteLocallyFree M,
     ⟨(Cohomology.DerivedPullbackAlongIso.derivedPullbackIdIso X.toRingedSpace).app _ ≪≫
       (DerivedCategory.singleFunctorIsoCompQ X.Modules 0).app M⟩⟩
@@ -249,7 +249,7 @@ theorem perfectPowerSum_singleFunctor
     perfectPowerSum C sX hE p = modulePowerSumArbitraryRank C sX M p := by
   refine eq_modulePowerSumArbitraryRank_of_res_eq C sX M p fun r ↦ ?_
   have := isFiniteLocallyFreeOfRank_pullback_rankLocus M r
-  rw [perfectPowerSum, map_newtonPowerSum,
+  rw [perfectPowerSum, AlgebraicGeometry.map_newtonPowerSum,
     res_perfectRankClass_singleFunctor C sX M hE (rankLocus M r).ι rfl r, modulePowerSum]
   congr 1
   funext i
@@ -285,15 +285,15 @@ theorem isPerfect_singleFunctor_standard (M : X.Modules)
     Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace)
       ((DerivedCategory.singleFunctor X.Modules 0).obj M) :=
   ⟨(CochainComplex.singleFunctor X.Modules 0).obj M,
-    isPerfectComplex_single_of_isFiniteLocallyFree X M hM,
+    AlgebraicGeometry.isPerfectComplex_single_of_isFiniteLocallyFree X M hM,
     ⟨((DerivedCategory.singleFunctorIsoCompQ X.Modules 0).app M).symm⟩⟩
 
 open Classical in
 /-- The class `[ℰ[0]] ∈ K_0(X)` of a finite locally free module placed in degree zero, and `0`
 for every other module. -/
-def vectorBundleKZeroToPerfectFun (M : X.Modules) : K0 (PerfectDerivedCategory X) :=
+def vectorBundleKZeroToPerfectFun (M : X.Modules) : CategoryTheory.Pretriangulated.K0 (PerfectDerivedCategory X) :=
   if hM : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M then
-    K0.cls ⟨(DerivedCategory.singleFunctor X.Modules 0).obj M,
+    CategoryTheory.Pretriangulated.K0.cls ⟨(DerivedCategory.singleFunctor X.Modules 0).obj M,
       isPerfect_singleFunctor_standard X M hM⟩
   else 0
 
@@ -303,15 +303,15 @@ free module to itself placed in degree `0`, in the model
 well defined because a short exact sequence of finite locally free modules gives a distinguished
 triangle of perfect objects, and `Stacks.Chow.eq_vectorBundleKZeroToPerfect` shows it is the
 only additive map with this value on generators. -/
-def vectorBundleKZeroToPerfect : VectorBundleKZero X →+ K0 (PerfectDerivedCategory X) :=
-  VectorBundleKZero.liftAddHom (vectorBundleKZeroToPerfectFun X)
+def vectorBundleKZeroToPerfect : AlgebraicGeometry.VectorBundleKZero X →+ CategoryTheory.Pretriangulated.K0 (PerfectDerivedCategory X) :=
+  AlgebraicGeometry.VectorBundleKZero.liftAddHom (vectorBundleKZeroToPerfectFun X)
     (fun M hM ↦ dite_eq_right hM)
     (fun {E F G} f g w hE hF hG hmono hepi hexact ↦ by
       have hS : (ShortComplex.mk f g w).ShortExact := ⟨hexact⟩
       rw [vectorBundleKZeroToPerfectFun, dite_eq_left hF,
         vectorBundleKZeroToPerfectFun, dite_eq_left hE,
         vectorBundleKZeroToPerfectFun, dite_eq_left hG]
-      exact K0.cls_eq_add_of_distinguished_of_prop _ _ _ _
+      exact CategoryTheory.Pretriangulated.K0.cls_eq_add_of_distinguished_of_prop _ _ _ _
         ((DerivedCategory.singleFunctor X.Modules 0).map f)
         ((DerivedCategory.singleFunctor X.Modules 0).map g) hS.singleδ
         hS.singleTriangle_distinguished)
@@ -319,21 +319,21 @@ def vectorBundleKZeroToPerfect : VectorBundleKZero X →+ K0 (PerfectDerivedCate
 /-- `[ℰ] ↦ [ℰ[0]]`. -/
 theorem vectorBundleKZeroToPerfect_classOf (M : X.Modules)
     (hM : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M) :
-    vectorBundleKZeroToPerfect X (VectorBundleKZero.classOf X M) =
-      K0.cls ⟨(DerivedCategory.singleFunctor X.Modules 0).obj M,
+    vectorBundleKZeroToPerfect X (AlgebraicGeometry.VectorBundleKZero.classOf X M) =
+      CategoryTheory.Pretriangulated.K0.cls ⟨(DerivedCategory.singleFunctor X.Modules 0).obj M,
         isPerfect_singleFunctor_standard X M hM⟩ :=
-  (VectorBundleKZero.liftAddHom_classOf _ _ _ M).trans (dite_eq_left hM)
+  (AlgebraicGeometry.VectorBundleKZero.liftAddHom_classOf _ _ _ M).trans (dite_eq_left hM)
 
 /-- **The map is canonical**: it is the only additive map `K_0(Vect(X)) ⟶ K_0(X)` sending the
 class of every finite locally free module `ℰ` to the class of `ℰ[0]`. -/
-theorem eq_vectorBundleKZeroToPerfect (φ : VectorBundleKZero X →+ K0 (PerfectDerivedCategory X))
+theorem eq_vectorBundleKZeroToPerfect (φ : AlgebraicGeometry.VectorBundleKZero X →+ CategoryTheory.Pretriangulated.K0 (PerfectDerivedCategory X))
     (hφ : ∀ (M : X.Modules)
       (hM : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M),
-      φ (VectorBundleKZero.classOf X M) =
-        K0.cls ⟨(DerivedCategory.singleFunctor X.Modules 0).obj M,
+      φ (AlgebraicGeometry.VectorBundleKZero.classOf X M) =
+        CategoryTheory.Pretriangulated.K0.cls ⟨(DerivedCategory.singleFunctor X.Modules 0).obj M,
           isPerfect_singleFunctor_standard X M hM⟩) :
     φ = vectorBundleKZeroToPerfect X :=
-  VectorBundleKZero.addHom_ext fun M hM ↦
+  AlgebraicGeometry.VectorBundleKZero.addHom_ext fun M hM ↦
     (hφ M hM).trans (vectorBundleKZeroToPerfect_classOf X M hM).symm
 
 end Comparison
@@ -395,19 +395,19 @@ def perfectChernKFun (E : PerfectDerivedCategory X) : Additive (perfectChernUnit
 /-- **The total Chern class through `K_0(X) = K_0(D_perf(𝒪_X))`**, into the group generated by the
 total Chern classes of perfect objects; well defined by Stacks 0F9F. -/
 def perfectChernKHom :
-    K0 (PerfectDerivedCategory X) →+ Additive (perfectChernUnitGroup C sX hqc) :=
-  K0.liftOfDistinguished (perfectChernKFun C sX hqc) fun T hT ↦
+    CategoryTheory.Pretriangulated.K0 (PerfectDerivedCategory X) →+ Additive (perfectChernUnitGroup C sX hqc) :=
+  CategoryTheory.Pretriangulated.K0.liftOfDistinguished (perfectChernKFun C sX hqc) fun T hT ↦
     congrArg Additive.ofMul (Subtype.ext (Units.ext
       (perfectChernClass_mul_and_chernCharacter_add_of_distinguished C sX hqc T hT).1))
 
 /-- `Stacks.Chow.perfectChernKHom` sends `[E]` to `c(E)`. -/
 theorem perfectChernKHom_cls (E : PerfectDerivedCategory X) :
-    perfectChernKHom C sX hqc (K0.cls E) = perfectChernKFun C sX hqc E :=
-  K0.liftOfDistinguished_cls _ _ E
+    perfectChernKHom C sX hqc (CategoryTheory.Pretriangulated.K0.cls E) = perfectChernKFun C sX hqc E :=
+  CategoryTheory.Pretriangulated.K0.liftOfDistinguished_cls _ _ E
 
 /-- **The Chern class map `c : K_0(X) ⟶ ∏_{p ≥ 0} A^p(X)`**, as a homomorphism to the group of
 units of `∏_{p ≥ 0} A^p(X)` written additively. -/
-def perfectKZeroChernHom : K0 (PerfectDerivedCategory X) →+ Additive (TotalChowClass C sX)ˣ :=
+def perfectKZeroChernHom : CategoryTheory.Pretriangulated.K0 (PerfectDerivedCategory X) →+ Additive (TotalChowClass C sX)ˣ :=
   (MonoidHom.toAdditive (perfectChernUnitGroup C sX hqc).subtype).comp (perfectChernKHom C sX hqc)
 
 /-- **Stacks 0FEU, the Chern class map `c : K_0(X) ⟶ ∏_{i ≥ 0} A^i(X)`**, sending `[E]` to the
@@ -415,20 +415,20 @@ total Chern class `c(E)` of Stacks 0F9E and sums to products. -/
 @[stacks 0FEU "the map c : K_0(X) -> prod A^i(X), [E] |-> c(E) extended multiplicatively, built \
 directly from Definition 0F9E and Lemma 0F9F as the remark allows; X has quasi-compact \
 irreducible components"]
-def perfectKZeroChernClass (α : K0 (PerfectDerivedCategory X)) : TotalChowClass C sX :=
+def perfectKZeroChernClass (α : CategoryTheory.Pretriangulated.K0 (PerfectDerivedCategory X)) : TotalChowClass C sX :=
   ((Additive.toMul (perfectKZeroChernHom C sX hqc α) : (TotalChowClass C sX)ˣ) :
     TotalChowClass C sX)
 
 /-- `c([E]) = c(E)`. -/
 theorem perfectKZeroChernClass_cls (E : PerfectDerivedCategory X)
     (hE : HasDefinedChernClasses E.obj) :
-    perfectKZeroChernClass C sX hqc (K0.cls E) = perfectChernClass C sX hE := by
+    perfectKZeroChernClass C sX hqc (CategoryTheory.Pretriangulated.K0.cls E) = perfectChernClass C sX hE := by
   rw [perfectKZeroChernClass, perfectKZeroChernHom, AddMonoidHom.comp_apply,
     perfectChernKHom_cls]
   rfl
 
 /-- `c(α + β) = c(α) c(β)`. -/
-theorem perfectKZeroChernClass_add (α β : K0 (PerfectDerivedCategory X)) :
+theorem perfectKZeroChernClass_add (α β : CategoryTheory.Pretriangulated.K0 (PerfectDerivedCategory X)) :
     perfectKZeroChernClass C sX hqc (α + β) =
       perfectKZeroChernClass C sX hqc α * perfectKZeroChernClass C sX hqc β := by
   rw [perfectKZeroChernClass, map_add, toMul_add, Units.val_mul]
@@ -439,20 +439,20 @@ sending `[E]` to `ch(E)`; well defined by Stacks 0F9F. -/
 @[stacks 0FEU "the map ch : K_0(X) -> prod A^i(X) tensor Q, [E] |-> ch(E) extended additively, \
 built directly from Definition 0F9E and Lemma 0F9F as the remark allows"]
 def perfectKZeroChernCharacter :
-    K0 (PerfectDerivedCategory X) →+ fullRationalChowCohomology C (gysinSystemOfInvertible C) sX :=
-  K0.liftOfDistinguished
+    CategoryTheory.Pretriangulated.K0 (PerfectDerivedCategory X) →+ fullRationalChowCohomology C (gysinSystemOfInvertible C) sX :=
+  CategoryTheory.Pretriangulated.K0.liftOfDistinguished
     (fun E ↦ perfectChernCharacter C sX (hasDefinedChernClasses_perfectDerivedCategory C sX hqc E))
     fun T hT ↦ (perfectChernClass_mul_and_chernCharacter_add_of_distinguished C sX hqc T hT).2
 
 /-- `ch([E]) = ch(E)`. -/
 theorem perfectKZeroChernCharacter_cls (E : PerfectDerivedCategory X)
     (hE : HasDefinedChernClasses E.obj) :
-    perfectKZeroChernCharacter C sX hqc (K0.cls E) = perfectChernCharacter C sX hE :=
-  K0.liftOfDistinguished_cls _ _ E
+    perfectKZeroChernCharacter C sX hqc (CategoryTheory.Pretriangulated.K0.cls E) = perfectChernCharacter C sX hE :=
+  CategoryTheory.Pretriangulated.K0.liftOfDistinguished_cls _ _ E
 
 /-- **The first diagram of Stacks 0FEU commutes**: `c : K_0(X) ⟶ ∏ A^i(X)` composed with
 `K_0(Vect(X)) ⟶ K_0(X)` is the Chern class map of Stacks 0FEL. -/
-theorem perfectKZeroChernClass_vectorBundleKZeroToPerfect (α : VectorBundleKZero X) :
+theorem perfectKZeroChernClass_vectorBundleKZeroToPerfect (α : AlgebraicGeometry.VectorBundleKZero X) :
     perfectKZeroChernClass C sX hqc (vectorBundleKZeroToPerfect X α) =
       totalChernKGroupMap C sX α := by
   refine congrFun (eq_totalChernKGroupMap C sX
@@ -468,7 +468,7 @@ theorem perfectKZeroChernClass_vectorBundleKZeroToPerfect (α : VectorBundleKZer
 theorem perfectKZeroChernCharacter_comp_vectorBundleKZeroToPerfect :
     (perfectKZeroChernCharacter C sX hqc).comp (vectorBundleKZeroToPerfect X) =
       (chernCharacterRingHom C sX).toAddMonoidHom := by
-  refine VectorBundleKZero.addHom_ext fun E hE ↦ ?_
+  refine AlgebraicGeometry.VectorBundleKZero.addHom_ext fun E hE ↦ ?_
   rw [AddMonoidHom.comp_apply, vectorBundleKZeroToPerfect_classOf X E hE,
     perfectKZeroChernCharacter_cls C sX hqc _
     (hasDefinedChernClasses_perfectDerivedCategory C sX hqc _)]
@@ -489,15 +489,15 @@ ch on K_0(X), and the commutativity of both triangles with K_0(Vect(X)) -> K_0(X
 theorem perfectKZero_chernMaps_spec :
     AlgebraicGeometry.supportedPerfectDerivedCategory (𝟙 X) = PerfectDerivedCategory X ∧
     (∀ K : AlgebraicGeometry.supportedPerfectDerivedCategory (𝟙 X),
-      AlgebraicGeometry.supportedPerfectKZeroEquiv X (K0.cls K) =
-        K0.cls (⟨K.obj, K.property.1⟩ : PerfectDerivedCategory X)) ∧
+      AlgebraicGeometry.supportedPerfectKZeroEquiv X (CategoryTheory.Pretriangulated.K0.cls K) =
+        CategoryTheory.Pretriangulated.K0.cls (⟨K.obj, K.property.1⟩ : PerfectDerivedCategory X)) ∧
     (∀ (E : PerfectDerivedCategory X) (hE : HasDefinedChernClasses E.obj),
-      perfectKZeroChernClass C sX hqc (K0.cls E) = perfectChernClass C sX hE) ∧
-    (∀ α β : K0 (PerfectDerivedCategory X), perfectKZeroChernClass C sX hqc (α + β) =
+      perfectKZeroChernClass C sX hqc (CategoryTheory.Pretriangulated.K0.cls E) = perfectChernClass C sX hE) ∧
+    (∀ α β : CategoryTheory.Pretriangulated.K0 (PerfectDerivedCategory X), perfectKZeroChernClass C sX hqc (α + β) =
       perfectKZeroChernClass C sX hqc α * perfectKZeroChernClass C sX hqc β) ∧
     (∀ (E : PerfectDerivedCategory X) (hE : HasDefinedChernClasses E.obj),
-      perfectKZeroChernCharacter C sX hqc (K0.cls E) = perfectChernCharacter C sX hE) ∧
-    (∀ α : VectorBundleKZero X, perfectKZeroChernClass C sX hqc (vectorBundleKZeroToPerfect X α) =
+      perfectKZeroChernCharacter C sX hqc (CategoryTheory.Pretriangulated.K0.cls E) = perfectChernCharacter C sX hE) ∧
+    (∀ α : AlgebraicGeometry.VectorBundleKZero X, perfectKZeroChernClass C sX hqc (vectorBundleKZeroToPerfect X α) =
       totalChernKGroupMap C sX α) ∧
     (perfectKZeroChernCharacter C sX hqc).comp (vectorBundleKZeroToPerfect X) =
       (chernCharacterRingHom C sX).toAddMonoidHom :=

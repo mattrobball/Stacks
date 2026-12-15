@@ -30,15 +30,17 @@ constants.
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (𝒞 : BigFppfSite.{u}) (S : Scheme.{u}) (hS : 𝒞.Contains S) (d : ℕ) [NeZero d]
+variable (𝒞 : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : 𝒞.Contains S) (d : ℕ) [NeZero d]
 
 /-- **The quotient stack `[X/G]` of Stacks 05YQ is an algebraic stack over `S`.** Here `G ⊆ GL_d`
 is the unit-fixing subgroup, acting by conjugation on the scheme `X` of structure constants of
@@ -71,11 +73,12 @@ theorem isAlgebraicStack_finiteCoverFibered :
     FiniteFreeAlgebra.nonempty_isEquivalenceOver_finiteCover_conjugationQuotient 𝒞 S hS d
   refine isAlgebraicStack_of_equivalenceOver 𝒞 S hS
     ((StacksRepresentableCFG.EquivalenceOver.ofFunctorIsEquivalenceOver ?_ heq).trans
-      (Functor.equivalenceOver_uliftHom
+      (CategoryTheory.Functor.equivalenceOver_uliftHom
         (finiteCoverProjection (B := 𝒞) (S := S) (hS := hS) (d := d))).symm)
     (isAlgebraicStack_conjugationQuotientStack 𝒞 S hS d)
-  exact Functor.Stackification.extend_comp_eq _ _ _ _ _ _
+  exact CategoryTheory.Functor.Stackification.extend_comp_eq _ _ _ _ _ _
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

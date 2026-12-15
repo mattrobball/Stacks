@@ -74,25 +74,27 @@ field, so the normalizations of `X_{k'}` and of `(X_red)_{k'}` agree over `Spec 
 * [Stacks Project, Tag 07TD](https://stacks.math.columbia.edu/tag/07TD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The range of a composite whose first factor is an isomorphism is the range of the second. -/
-private theorem range_comp_base_of_isIso {Z Y W : Scheme.{u}} (f : Z ⟶ Y) [IsIso f] (g : Y ⟶ W) :
+private theorem range_comp_base_of_isIso {Z Y W : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ Y) [IsIso f] (g : Y ⟶ W) :
     Set.range (f ≫ g).base = Set.range g.base :=
   f.homeomorph.surjective.range_comp g.base
 
 /-- The base change of a morphism `g` over `Spec k` along `Spec k' ⟶ Spec k` satisfies any
 property `P` that is stable under base change and composition and satisfied by `g`. -/
 private theorem pullbackMap_spectrumMap {k k' : Type u} [Field k] [Field k'] [Algebra k k']
-    (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange] [P.IsStableUnderComposition]
-    {X W : Scheme.{u}} {g : X ⟶ W} {p : X ⟶ Spec (.of k)}
-    {q : W ⟶ Spec (.of k)} (h : g ≫ q = p) (hid : P (𝟙 (Spec (.of k')))) (hg : P g) :
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange] [P.IsStableUnderComposition]
+    {X W : AlgebraicGeometry.Scheme.{u}} {g : X ⟶ W} {p : X ⟶ AlgebraicGeometry.Spec (.of k)}
+    {q : W ⟶ AlgebraicGeometry.Spec (.of k)} (h : g ≫ q = p) (hid : P (𝟙 (AlgebraicGeometry.Spec (.of k')))) (hg : P g) :
     P (pullback.map (spectrumMap k k') p (spectrumMap k k') q (𝟙 _) g (𝟙 _)
       ((Category.comp_id _).trans (Category.id_comp _).symm)
       ((Category.comp_id _).trans h.symm)) :=
@@ -115,24 +117,24 @@ case of an X that is not reduced.",
   ega "IV 17.15.14" "special case",
   sga "4 XIV 1.11" "special case"]
 public theorem exists_isPurelyInseparable_dense_openImmersion_smooth_projective_of_isReduced
-    (k : Type u) [Field k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k))
-    [IsSeparated p] [LocallyOfFiniteType p] [QuasiCompact p] [AlgebraicGeometry.IsReduced X]
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsSeparated p] [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.QuasiCompact p] [AlgebraicGeometry.IsReduced X]
     (hdim : topologicalKrullDim (X : Type u) ≤ 1) :
     ∃ (k' : Type u) (_ : Field k') (_ : Algebra k k') (_ : Module.Finite k k')
-      (_ : IsPurelyInseparable k k') (ι : Type u) (_ : Finite ι) (Ybar : ι → Scheme.{u})
-      (sbar : (∐ Ybar) ⟶ Spec (.of k'))
+      (_ : IsPurelyInseparable k k') (ι : Type u) (_ : Finite ι) (Ybar : ι → AlgebraicGeometry.Scheme.{u})
+      (sbar : (∐ Ybar) ⟶ AlgebraicGeometry.Spec (.of k'))
       (K : ι → Type u) (_ : ∀ i, Field (K i)) (_ : ∀ i, Algebra k' (K i))
       (_ : ∀ i, Module.Finite k' (K i)) (_ : ∀ i, Algebra.IsSeparable k' (K i))
-      (rbar : ∀ i, Ybar i ⟶ Spec (.of (K i)))
+      (rbar : ∀ i, Ybar i ⟶ AlgebraicGeometry.Spec (.of (K i)))
       (j : normalizationSchemeOverField k' (pullback.fst (spectrumMap k k') p) ⟶ ∐ Ybar)
-      (_ : IsOpenImmersion j),
+      (_ : AlgebraicGeometry.IsOpenImmersion j),
       Dense (Set.range j.base) ∧
         j ≫ sbar = normalizationOverField k' (pullback.fst (spectrumMap k k') p) ≫
             pullback.fst (spectrumMap k k') p ∧
-          (∀ i, rbar i ≫ Spec.map (CommRingCat.ofHom (algebraMap k' (K i)))
+          (∀ i, rbar i ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k' (K i)))
               = Sigma.ι Ybar i ≫ sbar) ∧
-            ∀ i, Smooth (rbar i) ∧ IsProjectiveMorphism (rbar i) ∧
-              GeometricallyIrreducible (rbar i) ∧ topologicalKrullDim (Ybar i : Type u) ≤ 1 := by
+            ∀ i, AlgebraicGeometry.Smooth (rbar i) ∧ IsProjectiveMorphism (rbar i) ∧
+              AlgebraicGeometry.GeometricallyIrreducible (rbar i) ∧ topologicalKrullDim (Ybar i : Type u) ≤ 1 := by
   classical
   -- Step 1: compactify `X` over `k` ([Stacks, Tag 0BXW]).
   obtain ⟨W, qW, j₁, hj₁, hcomp, hWproj, hdom, -, -, -⟩ :=
@@ -140,9 +142,9 @@ public theorem exists_isPurelyInseparable_dense_openImmersion_smooth_projective_
       k p hdim
   let := hj₁
   let := hdom
-  have hWproper : IsProper qW := isProper_of_isProjectiveMorphism qW hWproj
+  have hWproper : AlgebraicGeometry.IsProper qW := isProper_of_isProjectiveMorphism qW hWproj
   let := hWproper
-  have hWlft : LocallyOfFiniteType qW := IsProper.toLocallyOfFiniteType
+  have hWlft : AlgebraicGeometry.LocallyOfFiniteType qW := AlgebraicGeometry.IsProper.toLocallyOfFiniteType
   let := hWlft
   have hdense₁ : Dense (Set.range j₁.base) := hdom.denseRange
   let : NoetherianSpace W :=
@@ -162,8 +164,8 @@ public theorem exists_isPurelyInseparable_dense_openImmersion_smooth_projective_
   set φ := pullback.map (spectrumMap k k') p (spectrumMap k k') qW (𝟙 _) j₁ (𝟙 _)
       ((Category.comp_id _).trans (Category.id_comp _).symm)
       ((Category.comp_id _).trans hcomp.symm) with hφdef
-  have hφopen : IsOpenImmersion φ :=
-    pullbackMap_spectrumMap (@IsOpenImmersion) hcomp inferInstance hj₁
+  have hφopen : AlgebraicGeometry.IsOpenImmersion φ :=
+    pullbackMap_spectrumMap (@AlgebraicGeometry.IsOpenImmersion) hcomp inferInstance hj₁
   let := hφopen
   have hφfst : φ ≫ pullback.fst (spectrumMap k k') qW = pullback.fst (spectrumMap k k') p := by
     rw [hφdef, pullback.lift_fst, Category.comp_id]
@@ -172,17 +174,17 @@ public theorem exists_isPurelyInseparable_dense_openImmersion_smooth_projective_
     rw [hφdef, pullback.lift_snd]
   -- The two projections to `X` and `W` are homeomorphisms, the base being a universal
   -- homeomorphism.
-  have hhomeo : ∀ {Z : Scheme.{u}} (g : Z ⟶ Spec (.of k)),
+  have hhomeo : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ AlgebraicGeometry.Spec (.of k)),
       IsHomeomorph (pullback.snd (spectrumMap k k') g).base := by
     intro Z g
     rw [← pullbackSymmetry_hom_comp_fst]
     exact (isHomeomorph_pullbackFst_specMap_algebraMap k k' g).comp
       (pullbackSymmetry (spectrumMap k k') g).hom.homeomorph.isHomeomorph
   -- Step 4: the image of `φ` is dense.
-  have hpt : ∀ x : (pullback (spectrumMap k k') p : Scheme.{u}),
+  have hpt : ∀ x : (Limits.pullback (spectrumMap k k') p : AlgebraicGeometry.Scheme.{u}),
       (pullback.snd (spectrumMap k k') qW) (φ x)
         = j₁ ((pullback.snd (spectrumMap k k') p) x) := fun x => by
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, hφsnd]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hφsnd]
   have hrangeφ : Set.range φ.base
       = (pullback.snd (spectrumMap k k') qW).base ⁻¹' Set.range j₁.base := by
     refine Set.eq_of_subset_of_subset ?_ ?_
@@ -201,39 +203,39 @@ public theorem exists_isPurelyInseparable_dense_openImmersion_smooth_projective_
   have hpb := isPullback_normalizationSchemeMap_of_etale φ hYfin
   set j₂ := normalizationSchemeMap φ (finite_irreducibleComponents_of_smooth φ hYfin) hYfin
     with hj₂def
-  have hj₂open : IsOpenImmersion j₂ :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsOpenImmersion)
+  have hj₂open : AlgebraicGeometry.IsOpenImmersion j₂ :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.IsOpenImmersion)
       hpb.flip hφopen
   let := hj₂open
   -- Step 6: the image of `j₂` is dense: it is the preimage of the image of `φ`.
   have hrangej₂ : Set.range j₂.base
-      = ((pullback (spectrumMap k k') qW).normalization hYfin).base ⁻¹' Set.range φ.base := by
+      = ((AlgebraicGeometry.Scheme.normalization (Limits.pullback (spectrumMap k k') qW) hYfin)).base ⁻¹' Set.range φ.base := by
     have hfst : hpb.isoPullback.hom ≫ pullback.fst
-        ((pullback (spectrumMap k k') qW).normalization hYfin) φ = j₂ := hpb.isoPullback_hom_fst
+        ((AlgebraicGeometry.Scheme.normalization (Limits.pullback (spectrumMap k k') qW) hYfin)) φ = j₂ := hpb.isoPullback_hom_fst
     rw [← hfst, range_comp_base_of_isIso]
-    exact Scheme.Pullback.range_fst _ φ
-  let : NoetherianSpace (pullback (spectrumMap k k') qW : Scheme.{u}) :=
+    exact AlgebraicGeometry.Scheme.Pullback.range_fst _ φ
+  let : NoetherianSpace (Limits.pullback (spectrumMap k k') qW : AlgebraicGeometry.Scheme.{u}) :=
     Stacks.AlgebraicGeometry.ProperGeomConnected.noetherianSpace_of_isProper
       (pullback.fst (spectrumMap k k') qW)
-  have hgp : genericPoints ((pullback (spectrumMap k k') qW).normalizationScheme hYfin)
+  have hgp : genericPoints ((AlgebraicGeometry.Scheme.normalizationScheme (Limits.pullback (spectrumMap k k') qW) hYfin))
       ⊆ Set.range j₂.base := by
     intro η hη
     rw [hrangej₂]
     exact AlgebraicGeometry.mem_of_mem_genericPoints_of_dense
       ⟨Set.range φ.base, φ.isOpenEmbedding.isOpen_range⟩ hdenseφ
-      (Scheme.normalization_mem_genericPoints (pullback (spectrumMap k k') qW) hYfin hη)
+      (Scheme.normalization_mem_genericPoints (Limits.pullback (spectrumMap k k') qW) hYfin hη)
   have hdensej₂ : Dense (Set.range j₂.base) := by
     rw [dense_iff_closure_eq]
     refine Set.eq_univ_of_univ_subset ?_
-    rw [← genericPoints.closure (α := (pullback (spectrumMap k k') qW).normalizationScheme hYfin)]
+    rw [← genericPoints.closure (α := (AlgebraicGeometry.Scheme.normalizationScheme (Limits.pullback (spectrumMap k k') qW) hYfin))]
     exact closure_mono hgp
   -- Step 7: assemble.
   refine ⟨k', hfield, halg, hfink, hpi, ι, hfinι, Ybar,
     e.inv ≫ normalizationOverField k' (pullback.fst (spectrumMap k k') qW)
       ≫ pullback.fst (spectrumMap k k') qW,
     K, fieldK, algK, finK, sepK, rbar, j₂ ≫ e.hom, inferInstance, ?_, ?_, hrbar, hprops⟩
-  · have hehomeo : IsHomeomorph (e.hom.base : (pullback (spectrumMap k k') qW).normalizationScheme
-        hYfin → (∐ Ybar : Scheme.{u})) := e.hom.homeomorph.isHomeomorph
+  · have hehomeo : IsHomeomorph (e.hom.base : (AlgebraicGeometry.Scheme.normalizationScheme (Limits.pullback (spectrumMap k k') qW)
+        hYfin) → (∐ Ybar : AlgebraicGeometry.Scheme.{u})) := e.hom.homeomorph.isHomeomorph
     have hrange : Set.range (j₂ ≫ e.hom).base = e.hom.base '' Set.range j₂.base := by
       rw [← Set.range_comp]
       rfl
@@ -250,29 +252,29 @@ dimension at most one (clause 5) over a finite separable extension `k'ᵢ/k'` (c
 diagram commuting over `Spec k'`. -/
 @[stacks 0GK5, ega "IV 17.15.14" "special case", sga "4 XIV 1.11" "special case"]
 public theorem exists_isPurelyInseparable_dense_openImmersion_smooth_projective
-    (k : Type u) [Field k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k))
-    [IsSeparated p] [LocallyOfFiniteType p] [QuasiCompact p]
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsSeparated p] [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.QuasiCompact p]
     (hdim : topologicalKrullDim (X : Type u) ≤ 1) :
     ∃ (k' : Type u) (_ : Field k') (_ : Algebra k k') (_ : Module.Finite k k')
-      (_ : IsPurelyInseparable k k') (ι : Type u) (_ : Finite ι) (Ybar : ι → Scheme.{u})
-      (sbar : (∐ Ybar) ⟶ Spec (.of k'))
+      (_ : IsPurelyInseparable k k') (ι : Type u) (_ : Finite ι) (Ybar : ι → AlgebraicGeometry.Scheme.{u})
+      (sbar : (∐ Ybar) ⟶ AlgebraicGeometry.Spec (.of k'))
       (K : ι → Type u) (_ : ∀ i, Field (K i)) (_ : ∀ i, Algebra k' (K i))
       (_ : ∀ i, Module.Finite k' (K i)) (_ : ∀ i, Algebra.IsSeparable k' (K i))
-      (rbar : ∀ i, Ybar i ⟶ Spec (.of (K i)))
+      (rbar : ∀ i, Ybar i ⟶ AlgebraicGeometry.Spec (.of (K i)))
       (j : normalizationSchemeOverField k' (pullback.fst (spectrumMap k k') p) ⟶ ∐ Ybar)
-      (_ : IsOpenImmersion j),
+      (_ : AlgebraicGeometry.IsOpenImmersion j),
       Dense (Set.range j.base) ∧
         j ≫ sbar = normalizationOverField k' (pullback.fst (spectrumMap k k') p) ≫
             pullback.fst (spectrumMap k k') p ∧
-          (∀ i, rbar i ≫ Spec.map (CommRingCat.ofHom (algebraMap k' (K i)))
+          (∀ i, rbar i ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k' (K i)))
               = Sigma.ι Ybar i ≫ sbar) ∧
-            ∀ i, Smooth (rbar i) ∧ IsProjectiveMorphism (rbar i) ∧
-              GeometricallyIrreducible (rbar i) ∧ topologicalKrullDim (Ybar i : Type u) ≤ 1 := by
+            ∀ i, AlgebraicGeometry.Smooth (rbar i) ∧ IsProjectiveMorphism (rbar i) ∧
+              AlgebraicGeometry.GeometricallyIrreducible (rbar i) ∧ topologicalKrullDim (Ybar i : Type u) ≤ 1 := by
   classical
   -- The reduction of `X`, a reduced scheme homeomorphic to `X` and closed in it.
   have hsurjα : Function.Surjective X.nilradical.subschemeι := fun x =>
-    Set.mem_range.mp (by rw [X.nilradical.range_subschemeι, Scheme.support_nilradical]; trivial)
-  let : Surjective X.nilradical.subschemeι := ⟨hsurjα⟩
+    Set.mem_range.mp (by rw [X.nilradical.range_subschemeι, AlgebraicGeometry.Scheme.support_nilradical]; trivial)
+  let : AlgebraicGeometry.Surjective X.nilradical.subschemeι := ⟨hsurjα⟩
   have : AlgebraicGeometry.IsReduced X.nilradical.subscheme :=
     isReduced_nilradical_subscheme X
   have hdim₀ : topologicalKrullDim (X.nilradical.subscheme : Type u) ≤ 1 :=
@@ -293,14 +295,14 @@ public theorem exists_isPurelyInseparable_dense_openImmersion_smooth_projective
       (𝟙 _) X.nilradical.subschemeι (𝟙 _)
       ((Category.comp_id _).trans (Category.id_comp _).symm)
       ((Category.comp_id _).trans rfl) with hβdef
-  have hcompCI : MorphismProperty.IsStableUnderComposition @IsClosedImmersion :=
+  have hcompCI : MorphismProperty.IsStableUnderComposition @AlgebraicGeometry.IsClosedImmersion :=
     ⟨fun a c ha hc => by have := ha; have := hc; infer_instance⟩
-  have hcompSurj : MorphismProperty.IsStableUnderComposition @Surjective :=
+  have hcompSurj : MorphismProperty.IsStableUnderComposition @AlgebraicGeometry.Surjective :=
     ⟨fun a c ha hc => by have := ha; have := hc; infer_instance⟩
-  have hβclosed : IsClosedImmersion β :=
-    pullbackMap_spectrumMap (@IsClosedImmersion) rfl inferInstance inferInstance
-  have hβsurj : Surjective β :=
-    pullbackMap_spectrumMap (@Surjective) rfl inferInstance inferInstance
+  have hβclosed : AlgebraicGeometry.IsClosedImmersion β :=
+    pullbackMap_spectrumMap (@AlgebraicGeometry.IsClosedImmersion) rfl inferInstance inferInstance
+  have hβsurj : AlgebraicGeometry.Surjective β :=
+    pullbackMap_spectrumMap (@AlgebraicGeometry.Surjective) rfl inferInstance inferInstance
   let := hβclosed
   let := hβsurj
   have hβfst : β ≫ pullback.fst (spectrumMap k k') p
@@ -310,32 +312,32 @@ public theorem exists_isPurelyInseparable_dense_openImmersion_smooth_projective
   have hrmap : IsIso (Scheme.reductionMap' β) :=
     Scheme.reductionMap'_isIso_of_isClosedImmersion_of_surjective β
   let := hrmap
-  have hrfac : Scheme.reductionMap' β ≫ ((pullback (spectrumMap k k') p :
-        Scheme.{u}).nilradical.subschemeι ≫ pullback.fst (spectrumMap k k') p)
-      = (pullback (spectrumMap k k') (X.nilradical.subschemeι ≫ p) :
-          Scheme.{u}).nilradical.subschemeι
+  have hrfac : Scheme.reductionMap' β ≫ ((Limits.pullback (spectrumMap k k') p :
+        AlgebraicGeometry.Scheme.{u}).nilradical.subschemeι ≫ pullback.fst (spectrumMap k k') p)
+      = (Limits.pullback (spectrumMap k k') (X.nilradical.subschemeι ≫ p) :
+          AlgebraicGeometry.Scheme.{u}).nilradical.subschemeι
         ≫ pullback.fst (spectrumMap k k') (X.nilradical.subschemeι ≫ p) := by
     rw [← Category.assoc, Scheme.reductionMap'_comp_subschemeι, Category.assoc, hβfst]
   have : AlgebraicGeometry.IsReduced
-      (pullback (spectrumMap k k') (X.nilradical.subschemeι ≫ p) :
-        Scheme.{u}).nilradical.subscheme :=
+      (Limits.pullback (spectrumMap k k') (X.nilradical.subschemeι ≫ p) :
+        AlgebraicGeometry.Scheme.{u}).nilradical.subscheme :=
     isReduced_nilradical_subscheme _
   have : AlgebraicGeometry.IsReduced
-      (pullback (spectrumMap k k') p : Scheme.{u}).nilradical.subscheme :=
+      (Limits.pullback (spectrumMap k k') p : AlgebraicGeometry.Scheme.{u}).nilradical.subscheme :=
     isReduced_nilradical_subscheme _
   obtain ⟨ε, hε⟩ := exists_iso_normalizationSchemeOverField_of_iso k'
-    ((pullback (spectrumMap k k') (X.nilradical.subschemeι ≫ p) :
-        Scheme.{u}).nilradical.subschemeι
+    ((Limits.pullback (spectrumMap k k') (X.nilradical.subschemeι ≫ p) :
+        AlgebraicGeometry.Scheme.{u}).nilradical.subschemeι
       ≫ pullback.fst (spectrumMap k k') (X.nilradical.subschemeι ≫ p))
-    ((pullback (spectrumMap k k') p : Scheme.{u}).nilradical.subschemeι
+    ((Limits.pullback (spectrumMap k k') p : AlgebraicGeometry.Scheme.{u}).nilradical.subschemeι
       ≫ pullback.fst (spectrumMap k k') p)
     (asIso (Scheme.reductionMap' β)) hrfac
   -- The normalization only sees the reduction.
   obtain ⟨d, hd⟩ := Scheme.exists_normalizationScheme_iso_reduction
-    (pullback (spectrumMap k k') p : Scheme.{u})
+    (Limits.pullback (spectrumMap k k') p : AlgebraicGeometry.Scheme.{u})
     (finite_irreducibleComponents_of_locallyOfFiniteType k' (pullback.fst (spectrumMap k k') p))
   obtain ⟨d₀, hd₀⟩ := Scheme.exists_normalizationScheme_iso_reduction
-    (pullback (spectrumMap k k') (X.nilradical.subschemeι ≫ p) : Scheme.{u})
+    (Limits.pullback (spectrumMap k k') (X.nilradical.subschemeι ≫ p) : AlgebraicGeometry.Scheme.{u})
     (finite_irreducibleComponents_of_locallyOfFiniteType k'
       (pullback.fst (spectrumMap k k') (X.nilradical.subschemeι ≫ p)))
   refine ⟨k', hfield, halg, hfink, hpi, ι, hfinι, Ybar, sbar, K, fieldK, algK, finK, sepK, rbar,
@@ -344,16 +346,16 @@ public theorem exists_isPurelyInseparable_dense_openImmersion_smooth_projective
   · -- Re-ascribe the two reduction isomorphisms to the `normalizationOverField` spelling; the
     -- finiteness hypotheses are propositions, so the two spellings are definitionally equal.
     have hd' : d.hom ≫ normalizationOverField k'
-          ((pullback (spectrumMap k k') p : Scheme.{u}).nilradical.subschemeι
+          ((Limits.pullback (spectrumMap k k') p : AlgebraicGeometry.Scheme.{u}).nilradical.subschemeι
             ≫ pullback.fst (spectrumMap k k') p)
-          ≫ (pullback (spectrumMap k k') p : Scheme.{u}).nilradical.subschemeι
+          ≫ (Limits.pullback (spectrumMap k k') p : AlgebraicGeometry.Scheme.{u}).nilradical.subschemeι
         = normalizationOverField k' (pullback.fst (spectrumMap k k') p) := hd
     have hd₀' : d₀.hom ≫ normalizationOverField k'
-          ((pullback (spectrumMap k k') (X.nilradical.subschemeι ≫ p) :
-              Scheme.{u}).nilradical.subschemeι
+          ((Limits.pullback (spectrumMap k k') (X.nilradical.subschemeι ≫ p) :
+              AlgebraicGeometry.Scheme.{u}).nilradical.subschemeι
             ≫ pullback.fst (spectrumMap k k') (X.nilradical.subschemeι ≫ p))
-          ≫ (pullback (spectrumMap k k') (X.nilradical.subschemeι ≫ p) :
-              Scheme.{u}).nilradical.subschemeι
+          ≫ (Limits.pullback (spectrumMap k k') (X.nilradical.subschemeι ≫ p) :
+              AlgebraicGeometry.Scheme.{u}).nilradical.subschemeι
         = normalizationOverField k'
             (pullback.fst (spectrumMap k k') (X.nilradical.subschemeι ≫ p)) := hd₀
     rw [Category.assoc, hj₀fac, ← hd₀', ← hd']
@@ -364,3 +366,4 @@ public theorem exists_isPurelyInseparable_dense_openImmersion_smooth_projective
 end AlgebraicGeometry
 
 end
+end Stacks

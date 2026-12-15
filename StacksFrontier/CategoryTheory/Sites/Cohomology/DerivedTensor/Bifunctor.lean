@@ -97,7 +97,7 @@ variable (X : AlgebraicGeometry.RingedSite.{c, u, u})
 abbrev kFlatComplexes :
     ObjectProperty (CochainComplex
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{c, u, u} X.O)) ℤ) :=
-  ObjectProperty.complexSubcategory (kFlatObjects.{c, u, u} X.O)
+  CategoryTheory.ObjectProperty.complexSubcategory (kFlatObjects.{c, u, u} X.O)
 
 /-- `kFlatComplexes` is K-flatness of the complex. -/
 theorem kFlatComplexes_iff
@@ -135,7 +135,7 @@ abbrev kFlatComplexQuasiIso :
 K-flat complexes at the quasi-isomorphisms between them. -/
 instance kFlatComplexQ_isLocalization :
     (kFlatComplexQ X).IsLocalization (kFlatComplexQuasiIso X) :=
-  ObjectProperty.ι_comp_Q_isLocalization (kFlatObjects.{c, u, u} X.O)
+  CategoryTheory.ObjectProperty.ι_comp_Q_isLocalization (kFlatObjects.{c, u, u} X.O)
 
 /-- The total tensor product of a K-flat complex with an arbitrary complex, pushed into the
 derived category. This is the bifunctor whose descent is the derived tensor product. -/

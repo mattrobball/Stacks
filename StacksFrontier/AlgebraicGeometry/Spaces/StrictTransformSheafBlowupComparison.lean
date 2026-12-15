@@ -137,6 +137,7 @@ which is the difference between 43 seconds and a timeout.
 * [Stacks Project, Tag 080E](https://stacks.math.columbia.edu/tag/080E)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -144,7 +145,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -164,6 +165,7 @@ theorem mono_map_of_natIso {C D : Type*} [Category C] [Category D] {F G : C ⥤ 
   infer_instance
 
 namespace Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- **An adjunct morphism is carried to a monomorphism by any functor which carries the morphism
 it is adjunct to to one.**  For an adjunction `L ⊣ R`, a morphism `α : L G ⟶ M` and a functor `P`
@@ -197,10 +199,11 @@ end Adjunction
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Supported sections against an étale morphism missing the supported set -/
 
@@ -308,7 +311,7 @@ theorem kernelSectionsSupportedIn_of_mono_modulePullback_map
     KernelSectionsSupportedIn B S hS X T φ := by
   -- The étale restriction of `φ` is a monomorphism, by Stacks 03LW.
   have hmono' : Mono ((etaleModulePullback.{u, u} B S hS j hj).map φ) :=
-    mono_map_of_natIso (modulePullbackIsoEtaleModulePullback B S hS j hj) φ hmono
+    CategoryTheory.mono_map_of_natIso (modulePullbackIsoEtaleModulePullback B S hS j hj) φ hmono
   have hinj : ∀ U : SmallEtale B S hS V.obj,
       Function.Injective (φ.val.app (op ((smallEtalePostcomp B S hS j hj).obj U))) := by
     intro U
@@ -613,9 +616,9 @@ theorem exists_strictTransformSheafIso_modulePushforward_of_isBlowupAlong
     -- comparison of inverse images along a composite.
     have h1 : Mono ((modulePullback B S hS σ).map ((modulePullback B S hS i).map q)) := by
       rw [hq]
-      exact (modulePullbackAdjunction B S hS i).mono_map_map_unit_comp
-        (modulePullback B S hS σ) α hmonoα
-    exact mono_map_of_natIso (modulePullbackCompIso B S hS σ i) q h1
+      exact (CategoryTheory.Adjunction.mono_map_map_unit_comp (modulePullbackAdjunction B S hS i)
+        (modulePullback B S hS σ) α hmonoα)
+    exact CategoryTheory.mono_map_of_natIso (modulePullbackCompIso B S hS σ i) q h1
   exact exists_strictTransformSheafIso B S hS f b (preimageClosedSubspace b Z).val F q hepi hker hQ
 
 /-- **Stacks 0864, clause (2).**  Let `S` be a scheme, let `A` be an algebraic space over `S`,
@@ -669,3 +672,4 @@ end Clause
 end AlgebraicGeometry.Space
 
 end
+end Stacks

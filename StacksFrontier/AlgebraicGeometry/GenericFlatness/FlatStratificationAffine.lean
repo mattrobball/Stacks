@@ -80,14 +80,16 @@ one over a localized polynomial algebra over it, in a larger universe.
 * [Stacks Project, Tag 0ASY](https://stacks.math.columbia.edu/tag/0ASY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TensorProduct
 open Stacks.LocalCohomology (specIdealSheaf coe_support_specIdealSheaf)
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The locally closed strata of an affine base -/
 
@@ -97,7 +99,7 @@ zero locus of `J` inside the closed subscheme cut out by `K`, together with its 
 when `S_i` and `S_{i+1}` are cut out by `K` and `J`. -/
 noncomputable def specStratumι (A : Type u) [CommRing A] (K J : Ideal A) :
     ((specIdealSheaf A K).subschemeι ⁻¹ᵁ (specIdealSheaf A J).support.compl).toScheme ⟶
-      Spec (CommRingCat.of A) :=
+      AlgebraicGeometry.Spec (CommRingCat.of A) :=
   ((specIdealSheaf A K).subschemeι ⁻¹ᵁ (specIdealSheaf A J).support.compl).ι ≫
     (specIdealSheaf A K).subschemeι
 
@@ -111,17 +113,17 @@ lies in `J`, so `D(a)` misses the zero locus of `J` and therefore lands in the s
 theorem exists_specStratum_point {A : Type u} [CommRing A] {K J : Ideal A} {a : A} (ha : a ∈ J)
     (L : Type u) [CommRing L] [Algebra A L] [Algebra (A ⧸ K) L]
     [IsScalarTower A (A ⧸ K) L] [IsLocalization.Away (Ideal.Quotient.mk K a) L] :
-    ∃ b : Spec (CommRingCat.of L) ⟶
+    ∃ b : AlgebraicGeometry.Spec (CommRingCat.of L) ⟶
         ((specIdealSheaf A K).subschemeι ⁻¹ᵁ (specIdealSheaf A J).support.compl).toScheme,
-      b ≫ specStratumι A K J = Spec.map (CommRingCat.ofHom (algebraMap A L)) := by
+      b ≫ specStratumι A K J = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A L)) := by
   obtain ⟨e, he⟩ := exists_subschemeIso_specIdealSheaf (A := A) K
-  have hcomp : (Spec.map (CommRingCat.ofHom (algebraMap (A ⧸ K) L)) ≫ e.inv) ≫
-      (specIdealSheaf A K).subschemeι = Spec.map (CommRingCat.ofHom (algebraMap A L)) := by
-    rw [he, Category.assoc, Iso.inv_hom_id_assoc, ← Spec.map_comp]
+  have hcomp : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (A ⧸ K) L)) ≫ e.inv) ≫
+      (specIdealSheaf A K).subschemeι = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A L)) := by
+    rw [he, Category.assoc, Iso.inv_hom_id_assoc, ← AlgebraicGeometry.Spec.map_comp]
     congr 1
     ext x
     exact (IsScalarTower.algebraMap_apply A (A ⧸ K) L x).symm
-  set g := Spec.map (CommRingCat.ofHom (algebraMap (A ⧸ K) L)) ≫ e.inv
+  set g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (A ⧸ K) L)) ≫ e.inv
   have hunit : IsUnit (algebraMap A L a) := by
     rw [IsScalarTower.algebraMap_apply A (A ⧸ K) L a]
     exact IsLocalization.map_units L
@@ -130,24 +132,24 @@ theorem exists_specStratum_point {A : Type u} [CommRing A] {K J : Ideal A} {a : 
   have hrange : Set.range g.base ⊆
       Set.range ((specIdealSheaf A K).subschemeι ⁻¹ᵁ
         (specIdealSheaf A J).support.compl).ι.base := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     rintro _ ⟨x, rfl⟩
     change _ ∈ (((specIdealSheaf A K).subschemeι ⁻¹ᵁ (specIdealSheaf A J).support.compl :
       (specIdealSheaf A K).subscheme.Opens) : Set (specIdealSheaf A K).subscheme)
-    rw [Scheme.Hom.coe_preimage]
+    rw [AlgebraicGeometry.Scheme.Hom.coe_preimage]
     have hx : (specIdealSheaf A K).subschemeι.base (g.base x) =
-        (Spec.map (CommRingCat.ofHom (algebraMap A L))).base x := by
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A L))).base x := by
       conv_rhs => rw [← hcomp]
       rfl
     change (specIdealSheaf A K).subschemeι.base _ ∈
-      (((specIdealSheaf A J).support.compl : (Spec (CommRingCat.of A)).Opens) :
-        Set (Spec (CommRingCat.of A)))
+      (((specIdealSheaf A J).support.compl : (AlgebraicGeometry.Spec (CommRingCat.of A)).Opens) :
+        Set (AlgebraicGeometry.Spec (CommRingCat.of A)))
     rw [hx, TopologicalSpace.Closeds.coe_compl, coe_support_specIdealSheaf]
     intro hmem
     exact x.isPrime.ne_top
       (x.asIdeal.eq_top_of_isUnit_mem ((PrimeSpectrum.mem_zeroLocus _ _).mp hmem ha) hunit)
-  refine ⟨IsOpenImmersion.lift _ _ hrange, ?_⟩
-  rw [specStratumι, ← Category.assoc, IsOpenImmersion.lift_fac, hcomp]
+  refine ⟨AlgebraicGeometry.IsOpenImmersion.lift _ _ hrange, ?_⟩
+  rw [specStratumι, ← Category.assoc, AlgebraicGeometry.IsOpenImmersion.lift_fac, hcomp]
 
 /-! ### Flatness over a stratum, read on modules -/
 
@@ -161,18 +163,18 @@ This restricts the flatness clause of `AlgebraicGeometry.exists_flat_stratificat
 affine basic opens of the stratum, where
 `AlgebraicGeometry.isFlatOver_affine_baseChange_iff` reads it on modules. -/
 theorem flat_of_isFlatOver_specStratum {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B)
-    (F : (Spec (CommRingCat.of B)).Modules) [F.IsQuasicoherent]
+    (F : (AlgebraicGeometry.Spec (CommRingCat.of B)).Modules) [F.IsQuasicoherent]
     {K J : Ideal A} {a : A} (ha : a ∈ J)
     (L : Type u) [CommRing L] [Algebra A L] [Algebra (A ⧸ K) L]
     [IsScalarTower A (A ⧸ K) L] [IsLocalization.Away (Ideal.Quotient.mk K a) L]
     (hflat : IsFlatOver
-        (pullback.snd (Spec.map (CommRingCat.ofHom φ)) (specStratumι A K J)).toLRSHom.toShHom
-      ((Scheme.Modules.pullback
-        (pullback.fst (Spec.map (CommRingCat.ofHom φ)) (specStratumι A K J))).obj F)) :
+        (pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) (specStratumι A K J)).toLRSHom.toShHom
+      ((AlgebraicGeometry.Scheme.Modules.pullback
+        (pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) (specStratumι A K J))).obj F)) :
     Module.Flat L ((ModuleCat.extendScalars (algebraMap A L)).obj
-      ((ModuleCat.restrictScalars φ).obj (moduleSpecΓFunctor.obj F))) := by
+      ((ModuleCat.restrictScalars φ).obj (AlgebraicGeometry.moduleSpecΓFunctor.obj F))) := by
   obtain ⟨b, hb⟩ := exists_specStratum_point (K := K) (J := J) ha L
-  have key := isFlatOver_pullback_snd_comp_of_isFlatOver (Spec.map (CommRingCat.ofHom φ)) F
+  have key := isFlatOver_pullback_snd_comp_of_isFlatOver (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) F
     (specStratumι A K J) b hflat
   rw [hb] at key
   exact (isFlatOver_affine_baseChange_iff (CommRingCat.ofHom φ)
@@ -184,9 +186,9 @@ theorem flat_of_isFlatOver_specStratum {A B : Type u} [CommRing A] [CommRing B] 
 presentation. -/
 theorem finitePresentation_specMap_algebraMap (A B : Type u) [CommRing A] [CommRing B]
     [Algebra A B] [Algebra.FinitePresentation A B] :
-    FinitePresentation (Spec.map (CommRingCat.ofHom (algebraMap A B))) :=
+    FinitePresentation (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) :=
   FinitePresentation.mk
-    ((HasRingHomProperty.Spec_iff (P := @LocallyOfFinitePresentation)).2
+    ((AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFinitePresentation)).2
       (RingHom.finitePresentation_algebraMap.2 ‹_›))
     inferInstance inferInstance
 
@@ -200,17 +202,17 @@ private theorem flat_tensor_of_flat_extendScalars_tilde {A B L : Type u} [CommRi
     [Module B M] [Module A M] [IsScalarTower A B M]
     (h : Module.Flat L ((ModuleCat.extendScalars (algebraMap A L)).obj
       ((ModuleCat.restrictScalars (algebraMap A B)).obj
-        ((moduleSpecΓFunctor (R := CommRingCat.of B)).obj (tilde (ModuleCat.of B M)))))) :
+        ((AlgebraicGeometry.moduleSpecΓFunctor (R := CommRingCat.of B)).obj (AlgebraicGeometry.tilde (ModuleCat.of B M)))))) :
     Module.Flat L (L ⊗[A] M) := by
   have hobj : (ModuleCat.restrictScalars (algebraMap A B)).obj (ModuleCat.of B M) =
       ModuleCat.of A M :=
     congrArg (fun i : Module A M => @ModuleCat.of A _ M _ i)
       (Module.compHom_algebraMap A B M)
   have eΓ : (ModuleCat.restrictScalars (algebraMap A B)).obj
-      ((moduleSpecΓFunctor (R := CommRingCat.of B)).obj (tilde (ModuleCat.of B M))) ≅
+      ((AlgebraicGeometry.moduleSpecΓFunctor (R := CommRingCat.of B)).obj (AlgebraicGeometry.tilde (ModuleCat.of B M))) ≅
         ModuleCat.of A M :=
     (ModuleCat.restrictScalars (algebraMap A B)).mapIso
-        ((tilde.toTildeΓNatIso (R := CommRingCat.of B)).app (ModuleCat.of B M)).symm ≪≫
+        ((AlgebraicGeometry.tilde.toTildeΓNatIso (R := CommRingCat.of B)).app (ModuleCat.of B M)).symm ≪≫
       eqToIso hobj
   exact (Module.Flat.equiv_iff
     (((ModuleCat.extendScalars (algebraMap A L)).mapIso eΓ ≪≫
@@ -260,9 +262,9 @@ theorem exists_flat_stratification_ideals {A B : Type u} [CommRing A] [CommRing 
   have hM := (tilde_isFinitePresentation_iff (R := CommRingCat.of B)
     (ModuleCat.of B (Module.Finite.repr B M))).2 ‹_›
   obtain ⟨t, I, hthick, hft, hmono, htop, hflat⟩ :=
-    exists_flat_stratification (Spec.map (CommRingCat.ofHom (algebraMap A B)))
+    exists_flat_stratification (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
       (finitePresentation_specMap_algebraMap A B)
-      (tilde (ModuleCat.of B (Module.Finite.repr B M)))
+      (AlgebraicGeometry.tilde (ModuleCat.of B (Module.Finite.repr B M)))
   choose K hK using fun i => exists_eq_specIdealSheaf A (I i)
   refine ⟨t, K, ?_, fun i => ?_, fun i => ?_, ?_, fun i a ha L _ _ _ _ _ => ?_⟩
   · exact isThickening_subschemeι_specIdealSheaf_iff.mp (hK 0 ▸ hthick)
@@ -273,7 +275,7 @@ theorem exists_flat_stratification_ideals {A B : Type u} [CommRing A] [CommRing 
     rw [hK (Fin.castSucc i), hK (Fin.succ i)] at hstratum
     have := flat_tensor_of_flat_extendScalars_tilde (Module.Finite.repr B M)
       (flat_of_isFlatOver_specStratum (algebraMap A B)
-        (tilde (ModuleCat.of B (Module.Finite.repr B M)))
+        (AlgebraicGeometry.tilde (ModuleCat.of B (Module.Finite.repr B M)))
         (K := K (Fin.castSucc i)) (J := K (Fin.succ i)) ha L hstratum)
     exact Module.Flat.of_linearEquiv (AlgebraTensorModule.congr (LinearEquiv.refl L L)
       ((Module.Finite.reprEquiv B M).restrictScalars A)).symm
@@ -327,3 +329,4 @@ theorem exists_flat_stratification_ideals_quotient {A B : Type u} [CommRing A] [
 end AlgebraicGeometry
 
 end
+end Stacks

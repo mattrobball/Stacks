@@ -48,13 +48,14 @@ pairings `(ξ, ξ') ↦ t(ξ ∪ ξ')` perfect is unique up to a unit of `Γ(X, 
 * [Stacks Project, Tag 0FW4](https://stacks.math.columbia.edu/tag/0FW4)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.Leray (AbelianSheaf sectionsFunctor)
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 open scoped Stacks.Topology.SheafTensorAdditiveOnOpens
@@ -64,13 +65,14 @@ universe u
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.SheafOfModules
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.DerivedIndexing.commShiftRightDerivedFunctorPlus
 attribute [local instance] abelianModules
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
   (D : DeRhamDifferential B)
 
@@ -108,7 +110,7 @@ open Stacks.Cohomology.InvertibleDerived
 variable (F : _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} X.sheaf))
 
 /-- Multiplication by `1` is the identity. -/
-theorem smulHom_one : smulHom (1 : X.presheaf.obj (op ⊤)) F = 𝟙 F := by
+theorem smulHom_one : Cohomology.InvertibleDerived.smulHom (1 : X.presheaf.obj (op ⊤)) F = 𝟙 F := by
   ext U m
   change ringSec (U := U) (globalRes (1 : X.presheaf.obj (op ⊤)) U.unop) • m = m
   rw [globalRes_one]
@@ -116,7 +118,7 @@ theorem smulHom_one : smulHom (1 : X.presheaf.obj (op ⊤)) F = 𝟙 F := by
 
 /-- Multiplication by a global function is additive in the function. -/
 theorem smulHom_add (g h : X.presheaf.obj (op ⊤)) :
-    smulHom (g + h) F = smulHom g F + smulHom h F := by
+    Cohomology.InvertibleDerived.smulHom (g + h) F = Cohomology.InvertibleDerived.smulHom g F + Cohomology.InvertibleDerived.smulHom h F := by
   ext U m
   change ringSec (U := U) (globalRes (g + h) U.unop) • m =
     ringSec (U := U) (globalRes g U.unop) • m + ringSec (U := U) (globalRes h U.unop) • m
@@ -124,7 +126,7 @@ theorem smulHom_add (g h : X.presheaf.obj (op ⊤)) :
   exact (F.val.obj U).isModule.add_smul _ _ m
 
 /-- Multiplication by `0` is zero. -/
-theorem smulHom_zero : smulHom (0 : X.presheaf.obj (op ⊤)) F = 0 := by
+theorem smulHom_zero : Cohomology.InvertibleDerived.smulHom (0 : X.presheaf.obj (op ⊤)) F = 0 := by
   ext U m
   change ringSec (U := U) (globalRes (0 : X.presheaf.obj (op ⊤)) U.unop) • m = 0
   rw [globalRes_zero]
@@ -809,7 +811,7 @@ section UnitLaw
 open Stacks.Cohomology.DerivedGlobalCupProduct (unitClass totalCupPairing unitLeftAction
   cohomologyModule)
 open Stacks.Cohomology.GlobalKunneth (baseRing)
-open CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory.MonoidalCategory
 
 /-- **The unit class `1 ∈ H⁰(X, Ω^0[0])`**, on cohomology modules: the image of the class
 `1 ∈ H⁰(X, A)` of the unit section under the unit `A ⟶ Ω^0` of the wedge product. -/
@@ -1108,3 +1110,5 @@ theorem hodgeTrace_unique (k : Type*) [Field k] [Algebra k (X.presheaf.obj (op �
   rfl
 
 end AlgebraicGeometry.SheafOfModules
+end
+end Stacks

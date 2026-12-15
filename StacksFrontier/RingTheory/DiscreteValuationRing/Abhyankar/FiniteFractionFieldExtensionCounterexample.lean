@@ -35,10 +35,12 @@ negative, so it is a nonzero nilpotent too.
 
 @[expose] public section
 
+namespace Stacks
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
-open IsLocalRing Polynomial
-open scoped TensorProduct
+open _root_.IsLocalRing _root_.Polynomial
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -162,3 +164,4 @@ theorem exists_formallySmoothNAdic_not_isReduced_tensorProduct :
   exact not_isReduced_of_sq_eq_zero hw hw2
 
 end IsDiscreteValuationRing
+end Stacks

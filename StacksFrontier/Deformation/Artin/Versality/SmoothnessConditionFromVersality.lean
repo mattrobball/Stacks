@@ -42,9 +42,10 @@ along is used.
 * [Stacks Project, Tag 07XT](https://stacks.math.columbia.edu/tag/07XT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
@@ -61,7 +62,7 @@ locally Noetherian scheme `S`, let `U` be a scheme locally of finite type over `
 condition of Tag 07XS on predeformation categories. -/
 @[stacks 07XT]
 public theorem isSmoothOnPredeformationCategories_sliceFunctor_of_isVersalAt
-    [IsLocallyNoetherian S] (hp : p.IsFiberedInGroupoids)
+    [IsLocallyNoetherian S] (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hU : LocallyOfFiniteType ((p ⋙ Over.post B.inclusion).obj x).hom)
     (hversal : ∀ u₀ : ((p ⋙ Over.post B.inclusion).obj x).left,
       AlgebraicGeometry.IsFiniteTypePoint u₀ →
@@ -70,8 +71,8 @@ public theorem isSmoothOnPredeformationCategories_sliceFunctor_of_isVersalAt
     (hRS : SatisfiesRS B S hS p hp) :
     letI : p.IsFibered := hp.isFibered
     IsSmoothOnPredeformationCategories B S hS (Over.forget (p.obj x)) p
-      (p.chosenPullbacks.sliceFunctor (⟨x, rfl⟩ : p.Fiber (p.obj x)))
-      (p.chosenPullbacks.sliceFunctor_comp (⟨x, rfl⟩ : p.Fiber (p.obj x))) := by
+      ((CategoryTheory.Functor.chosenPullbacks p).sliceFunctor (⟨x, rfl⟩ : p.Fiber (p.obj x)))
+      ((CategoryTheory.Functor.chosenPullbacks p).sliceFunctor_comp (⟨x, rfl⟩ : p.Fiber (p.obj x))) := by
   let : p.IsFibered := hp.isFibered
   intro Λ' l' _ _ _ jΛ y₀ hy₀ hft _ _
   let U := (p ⋙ Over.post B.inclusion).obj x
@@ -79,16 +80,17 @@ public theorem isSmoothOnPredeformationCategories_sliceFunctor_of_isVersalAt
   have hgcomp : LocallyOfFiniteType (g ≫ U.hom) := by
     rwa [fieldPointMap_comp_hom B S hS p x jΛ y₀ hy₀]
   have hg : LocallyOfFiniteType g := locallyOfFiniteType_of_comp g U.hom
-  let u₀ : U.left := fieldPointImage g
+  let u₀ : U.left := AlgebraicGeometry.fieldPointImage g
   have hu₀ : AlgebraicGeometry.IsFiniteTypePoint u₀ :=
-    isFiniteTypePoint_of_locallyOfFiniteType g hg
+    AlgebraicGeometry.isFiniteTypePoint_of_locallyOfFiniteType g hg
   let : Algebra (U.left.residueField u₀) l' :=
-    (fieldPointResidueEmbedding g).hom.toAlgebra
+    (AlgebraicGeometry.fieldPointResidueEmbedding g).hom.toAlgebra
   have : Module.Finite (U.left.residueField u₀) l' :=
-    finite_fieldPointResidueEmbedding g hg
+    AlgebraicGeometry.finite_fieldPointResidueEmbedding g hg
   exact isSmooth_mapPredeformationCategory_of_isVersalAt B S hS p x jΛ y₀ hy₀ hp hU u₀ hu₀
-    (SpecMap_fieldPointResidueEmbedding_fromSpecResidueField g).symm (hversal u₀ hu₀) hRS
+    (AlgebraicGeometry.SpecMap_fieldPointResidueEmbedding_fromSpecResidueField g).symm (hversal u₀ hu₀) hRS
 
 end Deformation.Artin
 
 end
+end Stacks

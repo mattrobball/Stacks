@@ -60,14 +60,16 @@ what the conclusion `1 + 2 dim S` asks for.
   Astérisque 363–364 (2014)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 open Stacks.EtaleCohomology
 
@@ -252,7 +254,7 @@ theorem isTorsionVanishingBound_residueField_of_ne_closedPoint {S : Scheme.{u}} 
     hD.le hnA
   -- `κ(s) ≅ κ(P)`
   let c : CommRingCat.of P.ResidueField ≅ S.residueField s :=
-    (Spec.residueFieldIso (.of A) y).symm ≪≫ asIso (e.hom.residueFieldMap s)
+    (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of A) y).symm ≪≫ asIso (e.hom.residueFieldMap s)
   refine (IsTorsionVanishingBound.of_iso (Scheme.Spec.mapIso c.op) hP).mono ?_
   rw [hdimS, hD]
   exact_mod_cast (by omega : 2 * D ≤ 1 + 2 * D)
@@ -260,3 +262,4 @@ theorem isTorsionVanishingBound_residueField_of_ne_closedPoint {S : Scheme.{u}} 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

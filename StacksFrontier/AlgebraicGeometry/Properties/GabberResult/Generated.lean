@@ -32,7 +32,7 @@ input to Gabber's theorem ([Stacks, Tag 077N](https://stacks.math.columbia.edu/t
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace SheafOfModules
+open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace SheafOfModules _root_.Stacks.AlgebraicGeometry.SheafOfModules
 open Stacks.AlgebraicGeometry.QuasicoherentBaseChange
 
 universe u
@@ -42,7 +42,7 @@ namespace Stacks.AlgebraicGeometry.GabberColimit
 /-- Membership in the span of a set of elements of a submodule `P` is detected in the ambient
 module: a span inside `P` is the span inside the ambient module of the underlying elements. -/
 theorem mem_span_subtype {R Mm : Type*} [Semiring R] [AddCommMonoid Mm] [Module R Mm]
-    (P : Submodule R Mm) (S : Set P) (x : P)
+    (P : _root_.Submodule R Mm) (S : Set P) (x : P)
     (h : (x : Mm) ∈ Submodule.span R ((Subtype.val : P → Mm) '' S)) :
     x ∈ Submodule.span R S := by
   have he : ((Subtype.val : P → Mm) '' S) = (P.subtype '' S) := rfl
@@ -52,7 +52,7 @@ theorem mem_span_subtype {R Mm : Type*} [Semiring R] [AddCommMonoid Mm] [Module 
 
 /-- `mem_span_subtype` for a span over the range of a family. -/
 theorem mem_span_range_subtype {R Mm : Type*} [Semiring R] [AddCommMonoid Mm] [Module R Mm]
-    (P : Submodule R Mm) {ι : Type*} (f : ι → P) (x : P)
+    (P : _root_.Submodule R Mm) {ι : Type*} (f : ι → P) (x : P)
     (h : (x : Mm) ∈ Submodule.span R (Set.range fun i ↦ (f i : Mm))) :
     x ∈ Submodule.span R (Set.range f) := by
   refine mem_span_subtype P _ x ?_
@@ -129,7 +129,7 @@ def generatingSectionsOfLocalSpan (M : X.Modules) (W : X.Opens) {I : Type u} (t 
 
 
 variable (F : X.Modules) [F.IsQuasicoherent]
-  (N : ∀ U : X.affineOpens, Submodule Γ(X, U.val) Γ(F, U.val)) (hN : IsCompatible F N)
+  (N : ∀ U : X.affineOpens, _root_.Submodule Γ(X, U.val) Γ(F, U.val)) (hN : IsCompatible F N)
 
 include hN in
 /-- **The subsheaf cut out by a compatible family of spans of at most `κ` sections is

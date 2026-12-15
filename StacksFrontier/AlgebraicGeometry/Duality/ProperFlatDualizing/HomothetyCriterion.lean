@@ -48,7 +48,7 @@ and suppose given, for `E` in `S`, bijections `Φ E : (E ⟶ 𝟙_ C) ≃ (E ⊗
 Writing `Φ (𝟙_ C) (𝟙 _) = λ_W ≫ φ`, surjectivity at `𝟙_ C` gives a scalar `g₀` with
 `μ(g₀) ≫ φ = 𝟙`, where `μ(g₀) = λ_W⁻¹ ≫ g₀ ▷ W ≫ λ_W`; scalars commute with endomorphisms of `W`,
 so `φ` is invertible, and `g ▷ W ≫ λ_W = Φ E g ≫ μ(g₀)`. -/
-theorem bijective_whiskerRight_comp_leftUnitor_of_equiv (S : C → Prop) (hS : S (𝟙_ C)) (W : C)
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.bijective_whiskerRight_comp_leftUnitor_of_equiv (S : C → Prop) (hS : S (𝟙_ C)) (W : C)
     (Φ : ∀ E : C, S E → ((E ⟶ 𝟙_ C) ≃ (E ⊗ W ⟶ W)))
     (hΦ : ∀ (E : C) (hE : S E) (g : E ⟶ 𝟙_ C), Φ E hE g = g ▷ W ≫ Φ (𝟙_ C) hS (𝟙 _))
     (E : C) (hE : S E) :
@@ -78,7 +78,7 @@ end CategoryTheory.MonoidalCategory
 
 namespace Stacks.Duality.StandardModel
 
-open _root_.AlgebraicGeometry CategoryTheory.Pretriangulated
+open _root_.AlgebraicGeometry _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -141,7 +141,7 @@ maps out of perfect objects, `R𝓗om(W, W)` has quasi-coherent cohomology by [S
 theorem isIso_derivedSheafHomothety_of_bijective {X : Scheme.{u}} [CompactSpace X]
     [QuasiSeparatedSpace X]
     (W : DerivedCategory (SheafOfModules.StructureSheafModules X.sheaf))
-    (hW : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) W)
+    (hW : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) W)
     (hWb : DerivedCategoryB.IsBoundedBelow W)
     (h : letI := Stacks.SheafOfModules.derivedMonoidalStructure X.sheaf
       ∀ E : DerivedCategory (SheafOfModules.StructureSheafModules X.sheaf),
@@ -153,17 +153,17 @@ theorem isIso_derivedSheafHomothety_of_bijective {X : Scheme.{u}} [CompactSpace 
   let := Stacks.SheafOfModules.derivedMonoidalStructure X.sheaf
   have hWq : DerivedCategoryB.derivedCategoryB
       (SheafOfModules.isQuasicoherent X.ringCatSheaf) W :=
-    isQuasicoherentDerived_of_isPseudoCoherent X W hW
-  have hA := derivedCategoryB_derivedSheafHom_of_isPseudoCoherent X W W hW ⟨hWb, hWq⟩
+    AlgebraicGeometry.isQuasicoherentDerived_of_isPseudoCoherent X W hW
+  have hA := AlgebraicGeometry.derivedCategoryB_derivedSheafHom_of_isPseudoCoherent X W W hW ⟨hWb, hWq⟩
   have h1 : DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent X.ringCatSheaf)
       (𝟙_ (DerivedCategory (SheafOfModules.StructureSheafModules X.sheaf))) := by
-    have hpc : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace)
-        (RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite X.sheaf)) :=
+    have hpc : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace)
+        (AlgebraicGeometry.RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite X.sheaf)) :=
       Stacks.Cohomology.TorAmplitude.isPseudoCoherent_of_isPerfect.{u, u + 1}
         (X := X.toRingedSpace) _
         (Stacks.SheafOfModules.isPerfect_derivedStructureSheaf_space.{u} X.toRingedSpace)
     rw [Stacks.SheafOfModules.tensorUnit_derivedMonoidalStructure]
-    exact isQuasicoherentDerived_of_isPseudoCoherent X _ hpc
+    exact AlgebraicGeometry.isQuasicoherentDerived_of_isPseudoCoherent X _ hpc
   refine isIso_of_bijective_comp_of_isPerfect h1 hA _
     fun (E : DerivedCategory (SheafOfModules.StructureSheafModules X.sheaf)) hE => ?_
   have heq : (fun a : E ⟶ ((Stacks.SheafOfModules.derivedSheafHom X.sheaf).obj (op W)).obj W =>

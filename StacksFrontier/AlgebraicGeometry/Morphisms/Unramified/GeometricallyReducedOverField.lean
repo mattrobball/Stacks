@@ -46,43 +46,45 @@ locally quasi-finite.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A scheme unramified over a field `k` is geometrically reduced over `k`: its base change to
 any field `K` is unramified over `K`, hence by Stacks 02G7 a coproduct of spectra of fields. -/
 @[sga "3 XI 1.3" "(i)(a)⇒(d)"]
 theorem geometricallyReduced_of_unramified_over_field (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [Unramified f] : GeometricallyReduced f := by
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [Unramified f] : AlgebraicGeometry.GeometricallyReduced f := by
   constructor
   intro K _ y Z fst snd h
   obtain ⟨I, L, hL, _, _, _, e, _⟩ :=
     (unramified_iff_iso_coproduct_spectra_finite_separable K snd).mp
       (unramified_isStableUnderBaseChange.of_isPullback h inferInstance)
-  have hsum : IsReduced (∐ fun i : I => Spec (.of (L i))) := by
-    let 𝒰 := sigmaOpenCover (fun i : I => Spec (.of (L i)))
-    have hcomp : ∀ i : 𝒰.I₀, IsReduced (𝒰.X i) := by
+  have hsum : AlgebraicGeometry.IsReduced (∐ fun i : I => AlgebraicGeometry.Spec (.of (L i))) := by
+    let 𝒰 := AlgebraicGeometry.sigmaOpenCover (fun i : I => AlgebraicGeometry.Spec (.of (L i)))
+    have hcomp : ∀ i : 𝒰.I₀, AlgebraicGeometry.IsReduced (𝒰.X i) := by
       intro i
       let : Field (L i) := hL i
-      change IsReduced (Spec (.of (L i)))
+      change AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of (L i)))
       infer_instance
-    exact IsReduced.of_openCover _ 𝒰
-  exact isReduced_of_isOpenImmersion e.hom
+    exact AlgebraicGeometry.IsReduced.of_openCover _ 𝒰
+  exact AlgebraicGeometry.isReduced_of_isOpenImmersion e.hom
 
 /-- An affine scheme which is finite and geometrically reduced over a field `k` is étale over
 `k`: its ring of global sections is an étale `k`-algebra by Stacks 0BUG. -/
 @[ega "IV 17.15.11" "c ⇒ a"]
 theorem etale_of_isAffine_of_isFinite_of_geometricallyReduced (k : Type u) [Field k]
-    {U : Scheme.{u}} [IsAffine U] (g : U ⟶ Spec (.of k)) [IsFinite g]
-    [GeometricallyReduced g] : Etale g := by
+    {U : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U] (g : U ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsFinite g]
+    [AlgebraicGeometry.GeometricallyReduced g] : AlgebraicGeometry.Etale g := by
   obtain ⟨het, -⟩ :=
     Stacks.AlgebraicGeometry.ProperSectionsGeom.etale_globalSections_of_geometricallyReduced k g
-  rw [HasRingHomProperty.iff_of_isAffine (P := @Etale)]
-  have hφ : ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.Etale := het
-  have he : (Scheme.ΓSpecIso (.of k)).hom.hom.Etale :=
+  rw [AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Etale)]
+  have hφ : ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.Etale := het
+  have he : (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom.hom.Etale :=
     RingHom.Etale.of_bijective (ConcreteCategory.bijective_of_isIso _)
   convert RingHom.Etale.stableUnderComposition _ _ he hφ using 1
   rw [← CommRingCat.hom_comp, Iso.hom_inv_id_assoc]
@@ -91,19 +93,19 @@ theorem etale_of_isAffine_of_isFinite_of_geometricallyReduced (k : Type u) [Fiel
 finite type over it, is unramified over `k`. -/
 @[sga "3 XI 1.3" "(i)(d)⇒(a)"]
 theorem unramified_of_locallyQuasiFinite_of_geometricallyReduced (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [LocallyQuasiFinite f]
-    [GeometricallyReduced f] : Unramified f := by
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f]
+    [AlgebraicGeometry.GeometricallyReduced f] : Unramified f := by
   refine (unramified_iff_locallyOfFiniteType_and_formallyUnramified f).mpr ⟨inferInstance, ?_⟩
-  let : IsZariskiLocalAtSource (@FormallyUnramified : MorphismProperty Scheme.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource
-      (P := @FormallyUnramified) (Q := @RingHom.FormallyUnramified)
-  refine (IsZariskiLocalAtSource.iff_of_iSup_eq_top (P := @FormallyUnramified)
-    (fun U : X.affineOpens ↦ (U : X.Opens)) (iSup_affineOpens_eq_top X)).mpr fun U ↦ ?_
-  have : IsAffine (U : X.Opens).toScheme := U.property
-  have : GeometricallyReduced ((U : X.Opens).ι ≫ f) :=
+  let : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.FormallyUnramified : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource
+      (P := @AlgebraicGeometry.FormallyUnramified) (Q := @RingHom.FormallyUnramified)
+  refine (AlgebraicGeometry.IsZariskiLocalAtSource.iff_of_iSup_eq_top (P := @AlgebraicGeometry.FormallyUnramified)
+    (fun U : X.affineOpens ↦ (U : X.Opens)) (AlgebraicGeometry.iSup_affineOpens_eq_top X)).mpr fun U ↦ ?_
+  have : AlgebraicGeometry.IsAffine (U : X.Opens).toScheme := U.property
+  have : AlgebraicGeometry.GeometricallyReduced ((U : X.Opens).ι ≫ f) :=
     ConnectedComponentSection.geometricallyReduced_comp_opens f U
-  have : IsFinite ((U : X.Opens).ι ≫ f) := IsFinite.of_locallyQuasiFinite _
-  have : Etale ((U : X.Opens).ι ≫ f) :=
+  have : AlgebraicGeometry.IsFinite ((U : X.Opens).ι ≫ f) := AlgebraicGeometry.IsFinite.of_locallyQuasiFinite _
+  have : AlgebraicGeometry.Etale ((U : X.Opens).ι ≫ f) :=
     etale_of_isAffine_of_isFinite_of_geometricallyReduced k _
   infer_instance
 
@@ -111,9 +113,10 @@ theorem unramified_of_locallyQuasiFinite_of_geometricallyReduced (k : Type u) [F
 locally quasi-finite and geometrically reduced over `k`. -/
 @[ega "IV 17.4.3" "special case", sga "3 XI 1.3" "(i)(a)⇔(d), special case"]
 theorem unramified_iff_locallyQuasiFinite_and_geometricallyReduced (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] :
-    Unramified f ↔ LocallyQuasiFinite f ∧ GeometricallyReduced f :=
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] :
+    Unramified f ↔ AlgebraicGeometry.LocallyQuasiFinite f ∧ AlgebraicGeometry.GeometricallyReduced f :=
   ⟨fun _ ↦ ⟨inferInstance, geometricallyReduced_of_unramified_over_field k f⟩,
     fun ⟨_, _⟩ ↦ unramified_of_locallyQuasiFinite_of_geometricallyReduced k f⟩
 
 end AlgebraicGeometry
+end Stacks

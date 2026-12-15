@@ -129,9 +129,10 @@ Stacks 08JJ has four assertions; only the first is proved here. Of the other thr
 * [Stacks Project, Tag 08G6](https://stacks.math.columbia.edu/tag/08G6)
 -/
 
+namespace Stacks
 public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -143,8 +144,8 @@ variable (X : RingedSite.{u, u, u})
   [HasWeakSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategory
-  _root_.SheafOfModules.symmetricCategory SheafOfModules.monoidalClosed
+attribute [local instance] Root.SheafOfModules.monoidalCategory
+  Root.SheafOfModules.symmetricCategory SheafOfModules.monoidalClosed
 
 /-- The dual `Hom_O(-, O)` of sheaves of `O`-modules on a ringed site, as a contravariant
 functor: the internal hom of the monoidal closed structure, in its first variable, evaluated
@@ -182,11 +183,11 @@ of `O^{⊕n}`, applying the contravariant functor `Hom_O(-, O)` makes `Hom_O(M, 
 `Hom_O(O^{⊕n}, O) ≅ O^{⊕n}`. -/
 theorem isDirectSummandOfFiniteFree_internalHomSheaf_unit
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (hM : _root_.IsDirectSummandOfFiniteFree (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) :
-    _root_.IsDirectSummandOfFiniteFree (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+    (hM : IsDirectSummandOfFiniteFree (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) :
+    IsDirectSummandOfFiniteFree (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
       (internalHomSheaf X M
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) := by
-  refine _root_.IsDirectSummandOfFiniteFree.of_iso (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+  refine IsDirectSummandOfFiniteFree.of_iso (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
     (unitDualIsoInternalHomSheaf X M).symm ?_
   rw [isDirectSummandOfFiniteFree_iff_free] at hM ⊢
   obtain ⟨n, i, r, hir⟩ := hM
@@ -208,12 +209,12 @@ variable (X : RingedSite.{u, u, u})
 placed in degree zero is again strictly perfect. -/
 theorem isStrictlyPerfect_sheafHomComplex_structureSheaf
     (E : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
-    (hE : _root_.IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf X.O) E) :
-    _root_.IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+    (hE : IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf X.O) E) :
+    IsStrictlyPerfect (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
       (sheafHomComplex X E (structureSheafComplex X)).obj where
   bounded := sheafHomComplex_structureSheaf_bounded X E hE.bounded
   termDirectSummand n :=
-    _root_.IsDirectSummandOfFiniteFree.of_iso (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
+    IsDirectSummandOfFiniteFree.of_iso (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
       (homStructureSheafDegreeIso X E hE.bounded n)
       (isDirectSummandOfFiniteFree_internalHomSheaf_unit X (E.X (-n))
         (hE.termDirectSummand (-n)))
@@ -310,3 +311,4 @@ end Perfect
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

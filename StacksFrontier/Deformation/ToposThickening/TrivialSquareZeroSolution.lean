@@ -86,9 +86,9 @@ multiplication is not the one the `PresheafOfModules.sqZeroExt*` simp set is sta
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
-open PresheafOfModules (sqZeroExtMk sqZeroExtFst sqZeroExtSnd sqZeroExt_ext sqZeroExtObj)
+open _root_.Stacks.PresheafOfModules (sqZeroExtMk sqZeroExtFst sqZeroExtSnd sqZeroExt_ext sqZeroExtObj)
 
 universe u v' u' w'
 
@@ -199,11 +199,11 @@ variable {X : RingedSite.{u, u, u}} {B : RingedSite.{u', v', w'}}
   [B.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [B.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
-  (S : RingedToposExtensionProblem X B)
+  (S : Stacks.Deformation.ToposThickening.RingedToposExtensionProblem X B)
 
 /-- When the base reduction is invertible, so is its inverse image, hence that inverse image is
 injective on sections. -/
-theorem injective_inverseImage_baseReduction_app (h : IsIso S.baseReduction) (U : X.Cᵒᵖ) :
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.injective_inverseImage_baseReduction_app (h : IsIso S.baseReduction) (U : X.Cᵒᵖ) :
     Function.Injective
       (((inverseImageCommRingFunctor S.f.toToposHom).map S.baseReduction).hom.app U) := by
   have hf : IsIso ((inverseImageCommRingFunctor S.f.toToposHom).map S.baseReduction) :=
@@ -220,7 +220,7 @@ theorem injective_inverseImage_baseReduction_app (h : IsIso S.baseReduction) (U 
 
 /-- When the base reduction is invertible, the inclusion of the inverse-image base ideal vanishes
 on every section. -/
-theorem idealInclusion_val_app_eq_zero (h : IsIso S.baseReduction) (U : X.Cᵒᵖ)
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.idealInclusion_val_app_eq_zero (h : IsIso S.baseReduction) (U : X.Cᵒᵖ)
     (a : S.I.val.obj U) :
     (show ((inverseImageCommRingFunctor S.f.toToposHom).obj S.baseExtension).obj.obj U from
       S.idealInclusion.val.app U a) = 0 :=
@@ -229,7 +229,7 @@ theorem idealInclusion_val_app_eq_zero (h : IsIso S.baseReduction) (U : X.Cᵒ�
 /-- **The bottom row of a problem with invertible base reduction is
 `0 ⟶ 0 ⟶ f⁻¹𝒪_B ⟶ f⁻¹𝒪_B ⟶ 0`**: the inverse-image base ideal has exactly one section over
 every object of the site. -/
-theorem subsingleton_ideal (h : IsIso S.baseReduction) (U : X.Cᵒᵖ) :
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.subsingleton_ideal (h : IsIso S.baseReduction) (U : X.Cᵒᵖ) :
     Subsingleton (S.I.val.obj U) := by
   obtain ⟨x, -, hx⟩ := S.idealUniversal U 0 (map_zero _)
   exact ⟨fun a b => (hx a (S.idealInclusion_val_app_eq_zero h U a)).trans
@@ -237,7 +237,7 @@ theorem subsingleton_ideal (h : IsIso S.baseReduction) (U : X.Cᵒᵖ) :
 
 /-- When the base reduction is invertible the prescribed map on ideals vanishes, since its source
 has no nonzero sections. -/
-theorem c_val_app_eq_zero (h : IsIso S.baseReduction) (U : X.Cᵒᵖ) (a : S.I.val.obj U) :
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.c_val_app_eq_zero (h : IsIso S.baseReduction) (U : X.Cᵒᵖ) (a : S.I.val.obj U) :
     S.c.val.app U a = 0 := by
   have := S.subsingleton_ideal h U
   rw [Subsingleton.elim a 0]
@@ -256,7 +256,7 @@ exists, take `𝒢 ⊕ 𝒪`". It is not the bijection with `Ext¹`, which needs
 `StacksFrontier/Deformation/ToposThickening/SquareZeroExtensionClasses.lean`. -/
 @[stacks 0GQ5 "the existence of a solution: the trivial extension 𝒪 ⋉ 𝒢; not the bijection \
 with Ext¹, which needs the torsor statement of 08UK", ega "0 18.2.3" "partial"]
-def trivialSolution (h : IsIso S.baseReduction) : S.CompatibleFirstOrderThickening where
+def _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.trivialSolution (h : IsIso S.baseReduction) : S.CompatibleFirstOrderThickening where
   extension := sqZeroExtSheaf X.O S.G
   reduction := sqZeroExtSheafProj X.O S.G
   locallySurjective := isLocallySurjective_sqZeroExtSheafProj X.O S.G
@@ -282,7 +282,7 @@ the base point the torsor statement of [Stacks 08UK] needs in order to turn into
 [Stacks 0GQ5]. -/
 @[stacks 0GQ5 "the existence of a solution, as the base point the torsor of 08UK needs; not the \
 bijection with Ext¹"]
-theorem nonempty_compatibleFirstOrderThickening (h : IsIso S.baseReduction) :
+theorem _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem.nonempty_compatibleFirstOrderThickening (h : IsIso S.baseReduction) :
     Nonempty S.CompatibleFirstOrderThickening :=
   ⟨S.trivialSolution h⟩
 

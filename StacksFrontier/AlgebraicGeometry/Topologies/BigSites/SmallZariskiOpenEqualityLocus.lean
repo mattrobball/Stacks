@@ -47,14 +47,16 @@ isomorphism.
 * [Stacks Project, Tag 09XM](https://stacks.math.columbia.edu/tag/09XM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 open Stacks.OpenEqLocus
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Inverse image of sheaves of sets along small Zariski base change along `f : T ⟶ S`, that is
 `f_small⁻¹` on the small Zariski topoi. -/
@@ -125,3 +127,4 @@ public theorem eq_iff_zariskiOpenEqLocus_eq_top (hA : IsTerminal A) (s t : A ⟶
 end AlgebraicGeometry
 
 end
+end Stacks

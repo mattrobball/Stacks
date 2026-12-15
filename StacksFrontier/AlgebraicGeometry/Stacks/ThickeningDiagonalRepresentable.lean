@@ -66,11 +66,11 @@ fibred in groupoids and let `F : A ⥤ 𝒞/U` lie over `𝒞`, so that `F ⋙ O
 `F` is a representable category fibred in groupoids over `𝒞/U` if and only if `p` is one over
 `𝒞`. -/
 theorem isRepresentableCFG_iff_of_comp_forget {𝒞 : Type*} [Category 𝒞] {A : Type*} [Category A]
-    {p : A ⥤ 𝒞} (hp : p.IsFiberedInGroupoids) {U : 𝒞} (F : A ⥤ Over U)
+    {p : A ⥤ 𝒞} (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {U : 𝒞} (F : A ⥤ Over U)
     (hF : F ⋙ Over.forget U = p) :
     IsRepresentableCFG F ↔ IsRepresentableCFG p :=
   (isRepresentableCFG_iff_nonempty_isTerminal
-      (Functor.IsFiberedInGroupoids.of_comp_over U p F hF hp)).trans
+      (CategoryTheory.Functor.IsFiberedInGroupoids.of_comp_over U p F hF hp)).trans
     (isRepresentableCFG_iff_nonempty_isTerminal hp).symm
 
 end Stacks.RepresentableMorphism
@@ -79,93 +79,93 @@ namespace AlgebraicGeometry.Stack
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 section Diagonal
 
-variable {𝒳 𝒳' 𝒴 𝒴' : AlgebraicStacks.{u, w} B S hS}
-  {i : 𝒳 ⟶ 𝒳'} {j : 𝒴 ⟶ 𝒴'} {hi : IsThickening i} {hj : IsThickening j}
-  (m : ThickeningMorphism i j hi hj)
+variable {𝒳 𝒳' 𝒴 𝒴' : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS}
+  {i : 𝒳 ⟶ 𝒳'} {j : 𝒴 ⟶ 𝒴'} {hi : Stacks.AlgebraicGeometry.Stack.IsThickening i} {hj : Stacks.AlgebraicGeometry.Stack.IsThickening j}
+  (m : Stacks.AlgebraicGeometry.Stack.ThickeningMorphism i j hi hj)
 
 /-- **The implication from `Δ` to `Δ'` of property (a) of Stacks 0BPV.** If the restricted
 relative diagonal `Δ : 𝒳 ⟶ 𝒳 ×_𝒴 𝒳` of a morphism of thickenings of algebraic stacks is
 representable by schemes (**Stacks 02Y7**), so is the ambient one `Δ' : 𝒳' ⟶ 𝒳' ×_{𝒴'} 𝒳'`. -/
-theorem isRepresentableMorphism_relativeDiagonal_outer_of_inner
+theorem _root_.Stacks.AlgebraicGeometry.Stack.isRepresentableMorphism_relativeDiagonal_outer_of_inner
     (hin : Stacks.RepresentableMorphism.IsRepresentableMorphism 𝒳.val.val.p
-      (AlgebraicStacks.twoFibreProduct B S hS m.inner m.inner).val.val.p
-      (CatFiberedInGroupoids.homFunctor
-        (AlgebraicStacks.relativeDiagonal B S hS m.inner).hom)) :
+      (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.twoFibreProduct B S hS m.inner m.inner).val.val.p
+      (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor
+        (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.relativeDiagonal B S hS m.inner).hom)) :
     Stacks.RepresentableMorphism.IsRepresentableMorphism 𝒳'.val.val.p
-      (AlgebraicStacks.twoFibreProduct B S hS m.outer m.outer).val.val.p
-      (CatFiberedInGroupoids.homFunctor
-        (AlgebraicStacks.relativeDiagonal B S hS m.outer).hom) := by
+      (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.twoFibreProduct B S hS m.outer m.outer).val.val.p
+      (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor
+        (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.relativeDiagonal B S hS m.outer).hom) := by
   classical
   intro U G hG
-  let g : schemeStack B S hS U ⟶ AlgebraicStacks.twoFibreProduct B S hS m.outer m.outer :=
+  let g : Stacks.AlgebraicGeometry.Stack.schemeStack B S hS U ⟶ Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.twoFibreProduct B S hS m.outer m.outer :=
     Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
       { toFunctor := G, w := hG })
-  let Q' := AlgebraicStacks.twoFibreProductSquare B S hS g
-    (AlgebraicStacks.relativeDiagonal B S hS m.outer)
+  let Q' := Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.twoFibreProductSquare B S hS g
+    (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.relativeDiagonal B S hS m.outer)
   refine (Stacks.RepresentableMorphism.isRepresentableCFG_iff_of_comp_forget
-    Q'.pt.val.property _ TwoFibreProductOver.fst_comp_eq).2 ?_
-  let W := AlgebraicStacks.twoFibreProductSquare B S hS g (selfProductDiagonalMap B S hS m)
-  have hWfst : IsThickening W.fst := isThickening_fst_of_isTwoFibreProduct B S hS
-    (isThickening_selfProductDiagonalMap B S hS m) W
-    (AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS g
-      (selfProductDiagonalMap B S hS m))
-  obtain ⟨X, E, hE⟩ := (isRepresentableCFG_iff_of_isThickening B S hS W.fst hWfst).2
-    (AlgebraicGeometry.isRepresentableCFG_schemeFibredCategory B S hS U)
+    Q'.pt.val.property _ Stacks.CategoryTheory.TwoFibreProductOver.fst_comp_eq).2 ?_
+  let W := Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.twoFibreProductSquare B S hS g (Stacks.AlgebraicGeometry.Stack.selfProductDiagonalMap B S hS m)
+  have hWfst : Stacks.AlgebraicGeometry.Stack.IsThickening W.fst := Stacks.AlgebraicGeometry.Stack.isThickening_fst_of_isTwoFibreProduct B S hS
+    (Stacks.AlgebraicGeometry.Stack.isThickening_selfProductDiagonalMap B S hS m) W
+    (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS g
+      (Stacks.AlgebraicGeometry.Stack.selfProductDiagonalMap B S hS m))
+  obtain ⟨X, E, hE⟩ := (Stacks.AlgebraicGeometry.Stack.isRepresentableCFG_iff_of_isThickening B S hS W.fst hWfst).2
+    (Stacks.AlgebraicGeometry.isRepresentableCFG_schemeFibredCategory B S hS U)
   obtain ⟨Einv, hEinv, ⟨η, -⟩, ⟨ε, -⟩⟩ := hE.exists_inverse
-  let e : schemeStack B S hS X ⟶ W.pt :=
+  let e : Stacks.AlgebraicGeometry.Stack.schemeStack B S hS X ⟶ W.pt :=
     Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
       { toFunctor := Einv, w := hEinv.comm })
-  have : (CatFiberedInGroupoids.homFunctor e.hom).IsEquivalence :=
+  have : (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom).IsEquivalence :=
     (CategoryTheory.Equivalence.mk E Einv ε.symm η).isEquivalence_inverse
   let g₀ := e ≫ W.snd
-  let Qt := AlgebraicStacks.twoFibreProductSquare B S hS g₀
-    (AlgebraicStacks.relativeDiagonal B S hS m.inner)
+  let Qt := Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.twoFibreProductSquare B S hS g₀
+    (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.relativeDiagonal B S hS m.inner)
   have hT : Stacks.RepresentableMorphism.IsRepresentableCFG Qt.pt.val.val.p :=
     (Stacks.RepresentableMorphism.isRepresentableCFG_iff_of_comp_forget
-      Qt.pt.val.property _ TwoFibreProductOver.fst_comp_eq).1
-      (hin X (CatFiberedInGroupoids.homFunctor g₀.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p g₀.hom))
-  let R := (selfProductDiagonalSquare B S hS m).pasteFst (k := g₀) Qt
-  let θ : g₀ ≫ selfProductDiagonalMap B S hS m ≅ (e ≫ W.fst) ≫ g :=
-    Bicategory.associator e W.snd (selfProductDiagonalMap B S hS m) ≪≫
+      Qt.pt.val.property _ Stacks.CategoryTheory.TwoFibreProductOver.fst_comp_eq).1
+      (hin X (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor g₀.hom)
+        (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g₀.hom))
+  let R := (Stacks.AlgebraicGeometry.Stack.selfProductDiagonalSquare B S hS m).pasteFst (k := g₀) Qt
+  let θ : g₀ ≫ Stacks.AlgebraicGeometry.Stack.selfProductDiagonalMap B S hS m ≅ (e ≫ W.fst) ≫ g :=
+    Bicategory.associator e W.snd (Stacks.AlgebraicGeometry.Stack.selfProductDiagonalMap B S hS m) ≪≫
       Bicategory.whiskerLeftIso e W.iso.symm ≪≫ (Bicategory.associator e W.fst g).symm
-  have hR' : Bicategory.IsTwoFibreProduct (R.reindexFst θ) :=
-    Bicategory.isTwoFibreProduct_reindexFst θ <| Bicategory.isTwoFibreProduct_pasteFst _
-      (isTwoFibreProduct_selfProductDiagonalSquare B S hS m) Qt
-      (AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS g₀
-        (AlgebraicStacks.relativeDiagonal B S hS m.inner))
-  let V := AlgebraicStacks.twoFibreProductSquare B S hS (e ≫ W.fst) Q'.fst
-  have hV := AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS (e ≫ W.fst) Q'.fst
-  have hpaste : Bicategory.IsTwoFibreProduct (Q'.pasteFst V) :=
-    Bicategory.isTwoFibreProduct_pasteFst Q'
-      (AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS g
-        (AlgebraicStacks.relativeDiagonal B S hS m.outer)) V hV
-  let d := Bicategory.twoFibreProductPreHom hpaste (R.reindexFst θ)
-  have : (CatFiberedInGroupoids.homFunctor d.hom.hom).IsEquivalence :=
-    isEquivalence_homFunctor_preHom B S hS hR' hpaste d
-  exact (isRepresentableCFG_iff_of_isThickening B S hS (d.hom ≫ V.snd)
-    (isThickening_comp_of_isEquivalence B S hS d.hom V.snd
-      (isThickening_snd_of_isTwoFibreProduct B S hS
-        (isThickening_comp_of_isEquivalence B S hS e W.fst hWfst) V hV))).1 hT
+  have hR' : Stacks.CategoryTheory.Bicategory.IsTwoFibreProduct (R.reindexFst θ) :=
+    Stacks.CategoryTheory.Bicategory.isTwoFibreProduct_reindexFst θ <| Stacks.CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst _
+      (Stacks.AlgebraicGeometry.Stack.isTwoFibreProduct_selfProductDiagonalSquare B S hS m) Qt
+      (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS g₀
+        (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.relativeDiagonal B S hS m.inner))
+  let V := Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.twoFibreProductSquare B S hS (e ≫ W.fst) Q'.fst
+  have hV := Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS (e ≫ W.fst) Q'.fst
+  have hpaste : Stacks.CategoryTheory.Bicategory.IsTwoFibreProduct (Q'.pasteFst V) :=
+    Stacks.CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst Q'
+      (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS g
+        (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.relativeDiagonal B S hS m.outer)) V hV
+  let d := Stacks.CategoryTheory.Bicategory.twoFibreProductPreHom hpaste (R.reindexFst θ)
+  have : (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor d.hom.hom).IsEquivalence :=
+    Stacks.AlgebraicGeometry.Stack.isEquivalence_homFunctor_preHom B S hS hR' hpaste d
+  exact (Stacks.AlgebraicGeometry.Stack.isRepresentableCFG_iff_of_isThickening B S hS (d.hom ≫ V.snd)
+    (Stacks.AlgebraicGeometry.Stack.isThickening_comp_of_isEquivalence B S hS d.hom V.snd
+      (Stacks.AlgebraicGeometry.Stack.isThickening_snd_of_isTwoFibreProduct B S hS
+        (Stacks.AlgebraicGeometry.Stack.isThickening_comp_of_isEquivalence B S hS e W.fst hWfst) V hV))).1 hT
 
 /-- For a morphism of thickenings `(f, f') : (𝒳 ⊂ 𝒳') → (𝒴 ⊂ 𝒴')` of algebraic stacks over `S`, the
 relative diagonal `Δ : 𝒳 ⟶ 𝒳 ×_𝒴 𝒳` is representable by schemes (**Stacks 02Y7**) if and only if
 `Δ' : 𝒳' ⟶ 𝒳' ×_{𝒴'} 𝒳'` is. -/
-theorem isRepresentableMorphism_relativeDiagonal_inner_iff_outer :
+theorem _root_.Stacks.AlgebraicGeometry.Stack.isRepresentableMorphism_relativeDiagonal_inner_iff_outer :
     Stacks.RepresentableMorphism.IsRepresentableMorphism 𝒳.val.val.p
-        (AlgebraicStacks.twoFibreProduct B S hS m.inner m.inner).val.val.p
-        (CatFiberedInGroupoids.homFunctor
-          (AlgebraicStacks.relativeDiagonal B S hS m.inner).hom) ↔
+        (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.twoFibreProduct B S hS m.inner m.inner).val.val.p
+        (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor
+          (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.relativeDiagonal B S hS m.inner).hom) ↔
       Stacks.RepresentableMorphism.IsRepresentableMorphism 𝒳'.val.val.p
-        (AlgebraicStacks.twoFibreProduct B S hS m.outer m.outer).val.val.p
-        (CatFiberedInGroupoids.homFunctor
-          (AlgebraicStacks.relativeDiagonal B S hS m.outer).hom) :=
-  ⟨isRepresentableMorphism_relativeDiagonal_outer_of_inner B S hS m,
-    isRepresentableMorphism_relativeDiagonal_inner_of_outer B S hS m⟩
+        (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.twoFibreProduct B S hS m.outer m.outer).val.val.p
+        (Stacks.CategoryTheory.CatFiberedInGroupoids.homFunctor
+          (Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.relativeDiagonal B S hS m.outer).hom) :=
+  ⟨Stacks.AlgebraicGeometry.Stack.isRepresentableMorphism_relativeDiagonal_outer_of_inner B S hS m,
+    Stacks.AlgebraicGeometry.Stack.isRepresentableMorphism_relativeDiagonal_inner_of_outer B S hS m⟩
 
 end Diagonal
 

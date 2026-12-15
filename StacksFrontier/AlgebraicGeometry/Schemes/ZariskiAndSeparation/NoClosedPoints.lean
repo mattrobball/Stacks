@@ -37,9 +37,11 @@ Hahn series. The punctured spectrum is represented by Mathlib's open-subscheme c
 * [Krull]
 -/
 
+namespace Stacks
 public section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -540,17 +542,17 @@ theorem puncturedSpectrum_no_closed_points
     (hchain : ∀ n, (p n).asIdeal < (p (n + 1)).asIdeal)
     (hexhaust : ∀ q : PrimeSpectrum R,
       (q = IsLocalRing.closedPoint R) ∨ (∃ n, q = p n)) :
-    ∀ x : Scheme.Opens.toScheme
+    ∀ x : AlgebraicGeometry.Scheme.Opens.toScheme
       (⟨({IsLocalRing.closedPoint R} : Set (PrimeSpectrum R))ᶜ,
         (IsLocalRing.isClosed_singleton_closedPoint R).isOpen_compl⟩ :
-        (Spec (.of R)).Opens),
+        (AlgebraicGeometry.Spec (.of R)).Opens),
       ¬ IsClosed ({x} : Set _) := by
   intro x hx
   obtain ⟨n, hn⟩ := (hexhaust x.val).resolve_left x.property
-  let y : Scheme.Opens.toScheme
+  let y : AlgebraicGeometry.Scheme.Opens.toScheme
       (⟨({IsLocalRing.closedPoint R} : Set (PrimeSpectrum R))ᶜ,
         (IsLocalRing.isClosed_singleton_closedPoint R).isOpen_compl⟩ :
-        (Spec (.of R)).Opens) := ⟨p (n + 1), succ_ne_closedPoint hchain n⟩
+        (AlgebraicGeometry.Spec (.of R)).Opens) := ⟨p (n + 1), succ_ne_closedPoint hchain n⟩
   have hspec : x ⤳ y := by
     apply (subtype_specializes_iff x y).2
     rw [hn]
@@ -563,13 +565,13 @@ theorem puncturedSpectrum_no_closed_points
 /-- A nonempty scheme may have no closed points. -/
 @[stacks 01IY "existence of a scheme without closed points"]
 theorem exists_scheme_without_closed_points :
-    ∃ X : Scheme.{u}, Nonempty X ∧ ∀ x : X, ¬ IsClosed ({x} : Set X) := by
+    ∃ X : AlgebraicGeometry.Scheme.{u}, Nonempty X ∧ ∀ x : X, ¬ IsClosed ({x} : Set X) := by
   obtain ⟨R, ring, domain, localRing, hval, p, hbot, hchain, hexhaust⟩ :=
     exists_valuationRing_with_spectrum_chain.{u}
   let : CommRing R := ring
   let : IsDomain R := domain
   let : IsLocalRing R := localRing
-  let U : (Spec (.of R)).Opens :=
+  let U : (AlgebraicGeometry.Spec (.of R)).Opens :=
     ⟨({IsLocalRing.closedPoint R} : Set (PrimeSpectrum R))ᶜ,
       (IsLocalRing.isClosed_singleton_closedPoint R).isOpen_compl⟩
   exact ⟨U.toScheme, ⟨⟨p 1, succ_ne_closedPoint hchain 0⟩⟩,
@@ -578,3 +580,4 @@ theorem exists_scheme_without_closed_points :
 end AlgebraicGeometry
 
 end
+end Stacks

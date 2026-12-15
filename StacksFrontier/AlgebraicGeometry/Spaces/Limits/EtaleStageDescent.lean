@@ -36,13 +36,15 @@ relation at a later stage by Stacks 01ZC again, and takes the quotient of `M` by
 * [Stacks Project, Tag 02WW](https://stacks.math.columbia.edu/tag/02WW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.hasPullbacks_bigFppfOver
   AlgebraicGeometry.preservesPullbacks_bigFppfOverToScheme
@@ -60,7 +62,7 @@ theorem isPullback_kernelPair_map {C : Type*} [Category* C] {V V' F F' R R' : C}
     exact hR'.flip.paste_horiz hV
   exact hbig.of_right hs hR.flip
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace LimitPresentation
 
@@ -192,14 +194,14 @@ theorem src_atlasMap (j : I) {Z : BigFppfOver B S hS} (x : Z ⟶ P.relation.obj 
 
 include P in
 /-- The projections of a stage kernel pair are étale. -/
-theorem etale_src (j : I) : Etale ((BigFppfOver.toScheme B S hS).map (P.src.app j)) :=
-  (presheaf_yoneda_map_iff B S hS (P := @Etale.{u}) inferInstance _).mp
+theorem etale_src (j : I) : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (P.src.app j)) :=
+  (presheaf_yoneda_map_iff B S hS (P := @AlgebraicGeometry.Etale.{u}) inferInstance _).mp
     (presheaf_of_isPullback B S hS (P.isPullback_relation j).flip (P.etale_atlasMap j))
 
 include P in
 /-- The projections of a stage kernel pair are étale. -/
-theorem etale_tgt (j : I) : Etale ((BigFppfOver.toScheme B S hS).map (P.tgt.app j)) :=
-  (presheaf_yoneda_map_iff B S hS (P := @Etale.{u}) inferInstance _).mp
+theorem etale_tgt (j : I) : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (P.tgt.app j)) :=
+  (presheaf_yoneda_map_iff B S hS (P := @AlgebraicGeometry.Etale.{u}) inferInstance _).mp
     (presheaf_of_isPullback B S hS (P.isPullback_relation j) (P.etale_atlasMap j))
 
 /-- Two morphisms into an object over a stage kernel pair via the first projection agree when
@@ -256,7 +258,7 @@ noncomputable def symmRel (j : I) : P.relation.obj j ⟶ P.relation.obj j :=
   P.relationLift j (P.tgt.app j) (P.src.app j) (P.src_atlasMap j (𝟙 _)).symm
 
 /-- The composition of a stage kernel pair. -/
-noncomputable def transRel (j : I) : pullback (P.tgt.app j) (P.src.app j) ⟶ P.relation.obj j :=
+noncomputable def transRel (j : I) : Limits.pullback (P.tgt.app j) (P.src.app j) ⟶ P.relation.obj j :=
   P.relationLift j (pullback.fst _ _ ≫ P.src.app j) (pullback.snd _ _ ≫ P.tgt.app j) (by
     rw [P.src_atlasMap j, pullback.condition, P.src_atlasMap j])
 
@@ -306,11 +308,11 @@ structure EtaleStage (j : I) where
   m : W' ⟶ M
   isPullback_m : IsPullback m w' p (P.atlasCone.π.app j)
   /-- The morphism to the stage atlas is étale. -/
-  etale_p : Etale ((BigFppfOver.toScheme B S hS).map p)
+  etale_p : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p)
   /-- The morphism to the stage atlas is quasi-compact. -/
-  quasiCompact_p : QuasiCompact ((BigFppfOver.toScheme B S hS).map p)
+  quasiCompact_p : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map p)
   /-- The morphism to the stage atlas is quasi-separated. -/
-  quasiSeparated_p : QuasiSeparated ((BigFppfOver.toScheme B S hS).map p)
+  quasiSeparated_p : AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B S hS).map p)
   /-- The relation on the model. -/
   Q : BigFppfOver B S hS
   /-- Its morphism to the stage kernel pair. -/
@@ -345,7 +347,7 @@ include hk₁ in
 /-- The base change of a model to a later stage. -/
 @[simps]
 noncomputable def restrict {j' : I} (e : j' ⟶ j) : EtaleStage P w' f₁' k' j' where
-  M := pullback d.p (P.atlas.map e)
+  M := Limits.pullback d.p (P.atlas.map e)
   p := pullback.snd _ _
   m := pullback.lift d.m (w' ≫ P.atlasCone.π.app j') (by
     rw [Category.assoc, P.atlasCone.w e, d.isPullback_m.w])
@@ -365,7 +367,7 @@ noncomputable def restrict {j' : I} (e : j' ⟶ j) : EtaleStage P w' f₁' k' j'
     have := d.quasiSeparated_p
     exact MorphismProperty.of_isPullback
       ((IsPullback.of_hasPullback d.p (P.atlas.map e)).map (BigFppfOver.toScheme B S hS)) this
-  Q := pullback d.k (P.relation.map e)
+  Q := Limits.pullback d.k (P.relation.map e)
   k := pullback.snd _ _
   f₁ := pullback.lift (pullback.fst _ _ ≫ d.f₁) (pullback.snd _ _ ≫ P.src.app j') (by
     rw [Category.assoc, d.isPullback_f₁.w, ← Category.assoc, pullback.condition,
@@ -393,7 +395,7 @@ include hk₂ in
 @[simps]
 noncomputable def Second.restrict (s : d.Second f₂') {j' : I} (e : j' ⟶ j) :
     (d.restrict hk₁ e).Second f₂' where
-  f₂ := show pullback d.k (P.relation.map e) ⟶ pullback d.p (P.atlas.map e) from
+  f₂ := show Limits.pullback d.k (P.relation.map e) ⟶ Limits.pullback d.p (P.atlas.map e) from
     pullback.lift (pullback.fst _ _ ≫ s.f₂) (pullback.snd _ _ ≫ P.tgt.app j') (by
       rw [Category.assoc, s.f₂_p, ← Category.assoc, pullback.condition,
         Category.assoc, P.tgt.naturality, Category.assoc])
@@ -473,17 +475,17 @@ omit [IsCofiltered I] in
 theorem compactSpace_M : CompactSpace ((BigFppfOver.toScheme B S hS).obj d.M) := by
   have := d.quasiCompact_p
   have := P.compactSpace_atlas_obj j
-  exact QuasiCompact.compactSpace_of_compactSpace ((BigFppfOver.toScheme B S hS).map d.p)
+  exact AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace ((BigFppfOver.toScheme B S hS).map d.p)
 
 omit [IsCofiltered I] in
 /-- The morphism from the relation of a model to the stage kernel pair is quasi-compact. -/
-theorem quasiCompact_k : QuasiCompact ((BigFppfOver.toScheme B S hS).map d.k) := by
+theorem quasiCompact_k : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map d.k) := by
   have := d.quasiCompact_p
   exact MorphismProperty.of_isPullback (d.isPullback_f₁.map (BigFppfOver.toScheme B S hS)) this
 
 omit [IsCofiltered I] in
 /-- The morphism from the relation of a model to the stage kernel pair is étale. -/
-theorem etale_k : Etale ((BigFppfOver.toScheme B S hS).map d.k) := by
+theorem etale_k : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map d.k) := by
   have := d.etale_p
   exact MorphismProperty.of_isPullback (d.isPullback_f₁.map (BigFppfOver.toScheme B S hS)) this
 
@@ -492,7 +494,7 @@ omit [IsCofiltered I] in
 theorem compactSpace_Q : CompactSpace ((BigFppfOver.toScheme B S hS).obj d.Q) := by
   have := d.quasiCompact_k
   have := P.compactSpace_relation_obj j
-  exact QuasiCompact.compactSpace_of_compactSpace ((BigFppfOver.toScheme B S hS).map d.k)
+  exact AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace ((BigFppfOver.toScheme B S hS).map d.k)
 
 /-- The diagonal of the relation of a model. -/
 noncomputable def rho : d.M ⟶ d.Q :=
@@ -558,13 +560,13 @@ theorem sigma_k_tgt (s : d.Second f₂') : d.sigma s ≫ d.k ≫ P.tgt.app j = d
 /-- The pair of morphisms to the stage kernel pair underlying a composable pair of the relation of
 a model. -/
 noncomputable def tauPair (s : d.Second f₂') :
-    pullback s.f₂ d.f₁ ⟶ pullback (P.tgt.app j) (P.src.app j) :=
+    Limits.pullback s.f₂ d.f₁ ⟶ Limits.pullback (P.tgt.app j) (P.src.app j) :=
   pullback.lift (pullback.fst _ _ ≫ d.k) (pullback.snd _ _ ≫ d.k) (by
     rw [Category.assoc, ← s.f₂_p, ← Category.assoc, pullback.condition, Category.assoc,
       d.isPullback_f₁.w, Category.assoc])
 
 /-- The composition of the relation of a model. -/
-noncomputable def tau (s : d.Second f₂') : pullback s.f₂ d.f₁ ⟶ d.Q :=
+noncomputable def tau (s : d.Second f₂') : Limits.pullback s.f₂ d.f₁ ⟶ d.Q :=
   d.isPullback_f₁.lift (pullback.fst _ _ ≫ d.f₁) (d.tauPair s ≫ P.transRel j) (by
     rw [Category.assoc, Category.assoc, transRel_src, tauPair, pullback.lift_fst_assoc,
       Category.assoc, d.isPullback_f₁.w])
@@ -649,7 +651,7 @@ theorem sigma_f₂_restrict (s : d.Second f₂')
 /-- The morphism of composable pairs of the relations induced by the base change to a later
 stage. -/
 noncomputable def tauMap (s : d.Second f₂') :
-    pullback (s.restrict hk₁ hk₂ e).f₂ (d.restrict hk₁ e).f₁ ⟶ pullback s.f₂ d.f₁ :=
+    Limits.pullback (s.restrict hk₁ hk₂ e).f₂ (d.restrict hk₁ e).f₁ ⟶ Limits.pullback s.f₂ d.f₁ :=
   pullback.map _ _ _ _ (d.restrictFstQ hk₁ e) (d.restrictFstQ hk₁ e) (d.restrictFstM hk₁ e)
     (restrictFstQ_f₂ hk₁ e hk₂ s).symm (restrictFstQ_f₁ d hk₁ e).symm
 
@@ -790,7 +792,7 @@ omit [IsCofiltered I] in
 (Stacks 01ZC). -/
 theorem exists_tau_f₂ [IsCofiltered I] (hc : IsLimit c)
     (hD : ∀ j, IsAlgebraicSpace B S hS (D.obj j)) (s : d.Second f₂')
-    (τ' : pullback f₂' f₁' ⟶ Q') (hτ₁ : τ' ≫ f₁' = pullback.fst _ _ ≫ f₁')
+    (τ' : Limits.pullback f₂' f₁' ⟶ Q') (hτ₁ : τ' ≫ f₁' = pullback.fst _ _ ≫ f₁')
     (hτ₂ : τ' ≫ f₂' = pullback.snd _ _ ≫ f₂') :
     ∃ (j' : I) (e : j' ⟶ j), d.tauMap hk₁ hk₂ e s ≫ d.tau s ≫ s.f₂ =
       d.tauMap hk₁ hk₂ e s ≫ pullback.snd _ _ ≫ s.f₂ := by
@@ -808,11 +810,11 @@ theorem exists_tau_f₂ [IsCofiltered I] (hc : IsLimit c)
     · rw [Category.assoc, Category.assoc, tau_k_tgt, reassoc_of% ha₂, d.mQ_k_tgt hk₂,
         Category.assoc, Category.assoc, d.mQ_k_tgt hk₂, reassoc_of% hτ₂]
   -- the target of the comparison: pairs of a point of the relation and of the model over it
-  let Y := pullback (d.k ≫ P.tgt.app j) d.p
+  let Y := Limits.pullback (d.k ≫ P.tgt.app j) d.p
   let y : Y ⟶ P.atlas.obj j := pullback.fst _ _ ≫ d.k ≫ P.src.app j
-  let u : pullback s.f₂ d.f₁ ⟶ Y := pullback.lift (d.tau s) (d.tau s ≫ s.f₂) (by
+  let u : Limits.pullback s.f₂ d.f₁ ⟶ Y := pullback.lift (d.tau s) (d.tau s ≫ s.f₂) (by
     simp only [Category.assoc, s.f₂_p])
-  let v : pullback s.f₂ d.f₁ ⟶ Y := pullback.lift (d.tau s) (pullback.snd _ _ ≫ s.f₂) (by
+  let v : Limits.pullback s.f₂ d.f₁ ⟶ Y := pullback.lift (d.tau s) (pullback.snd _ _ ≫ s.f₂) (by
     simp only [Category.assoc, tau_k_tgt, s.f₂_p])
   have hx : pullback.fst s.f₂ d.f₁ ≫ d.f₁ ≫ d.p = d.tau s ≫ d.k ≫ P.src.app j := by
     rw [tau_k_src, d.isPullback_f₁.w]
@@ -827,17 +829,17 @@ theorem exists_tau_f₂ [IsCofiltered I] (hc : IsLimit c)
   have := d.etale_p
   have := d.etale_k
   have := P.etale_src j
-  have hf₁ : QuasiCompact (T.map d.f₁) :=
+  have hf₁ : AlgebraicGeometry.QuasiCompact (T.map d.f₁) :=
     MorphismProperty.of_isPullback (d.isPullback_f₁.flip.map T) inferInstance
-  have hfst : QuasiCompact (T.map (pullback.fst s.f₂ d.f₁)) :=
+  have hfst : AlgebraicGeometry.QuasiCompact (T.map (pullback.fst s.f₂ d.f₁)) :=
     MorphismProperty.of_isPullback ((IsPullback.of_hasPullback s.f₂ d.f₁).flip.map T) hf₁
   have := d.compactSpace_Q
-  have hX : CompactSpace (T.obj (pullback s.f₂ d.f₁)) :=
-    QuasiCompact.compactSpace_of_compactSpace (T.map (pullback.fst s.f₂ d.f₁))
-  have hYfst : Etale (T.map (pullback.fst (d.k ≫ P.tgt.app j) d.p)) :=
+  have hX : CompactSpace (T.obj (Limits.pullback s.f₂ d.f₁)) :=
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (T.map (pullback.fst s.f₂ d.f₁))
+  have hYfst : AlgebraicGeometry.Etale (T.map (pullback.fst (d.k ≫ P.tgt.app j) d.p)) :=
     MorphismProperty.of_isPullback ((IsPullback.of_hasPullback (d.k ≫ P.tgt.app j) d.p).flip.map T)
       inferInstance
-  have hy : LocallyOfFiniteType (T.map y) := by
+  have hy : AlgebraicGeometry.LocallyOfFiniteType (T.map y) := by
     simp only [y, T.map_comp]
     infer_instance
   obtain ⟨j', e, H⟩ := exists_stage_eq_of_isPullback P.atlas P.isAffineHom_atlas
@@ -866,7 +868,7 @@ variable {j : I} {d : EtaleStage P w' f₁' k' j}
 omit [IsCofiltered I] in
 /-- The symmetry of a stage kernel pair is an involution. -/
 @[reassoc (attr := simp)]
-theorem _root_.AlgebraicGeometry.Space.LimitPresentation.symmRel_symmRel (j : I) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.LimitPresentation.symmRel_symmRel (j : I) :
     P.symmRel j ≫ P.symmRel j = 𝟙 _ :=
   P.relation_hom_ext j (by simp) (by simp)
 
@@ -901,7 +903,7 @@ as `W' ×_V R`. -/
 theorem isPullback_limitRelation [IsCofiltered I] (hc : IsLimit c)
     (hD : ∀ j, IsAlgebraicSpace B S hS (D.obj j)) {W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (w : W ⟶ c.pt) {W' : BigFppfOver B S hS} (w' : W' ⟶ P.atlasCone.pt) (g : yoneda.obj W' ⟶ W)
-    (hg : IsPullback g (yoneda.map w') w P.limitAtlas) (f₂' : pullback w' P.srcLim ⟶ W')
+    (hg : IsPullback g (yoneda.map w') w P.limitAtlas) (f₂' : Limits.pullback w' P.srcLim ⟶ W')
     (hf₂g : yoneda.map f₂' ≫ g = yoneda.map (pullback.fst w' P.srcLim) ≫ g)
     (hk₂ : f₂' ≫ w' = pullback.snd w' P.srcLim ≫ P.tgtLim) :
     IsPullback (yoneda.map (pullback.fst w' P.srcLim)) (yoneda.map f₂') g g := by
@@ -962,18 +964,18 @@ structure EtaleStageModel (j : I) where
   /-- The kernel pair lies over the stage kernel pair. -/
   k : Q ⟶ P.relation.obj j
   /-- The morphism to the stage atlas is étale. -/
-  etale_p : Etale ((BigFppfOver.toScheme B S hS).map p)
+  etale_p : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p)
   /-- The morphism to the stage atlas is quasi-compact. -/
-  quasiCompact_p : QuasiCompact ((BigFppfOver.toScheme B S hS).map p)
+  quasiCompact_p : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map p)
   /-- The morphism to the stage atlas is quasi-separated. -/
-  quasiSeparated_p : QuasiSeparated ((BigFppfOver.toScheme B S hS).map p)
+  quasiSeparated_p : AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B S hS).map p)
   isPullback_m : IsPullback m w' p (P.atlasCone.π.app j)
   m_q : yoneda.map m ≫ q = g ≫ v
   /-- The atlas morphism is surjective. -/
-  surjective_q : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  surjective_q : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf q
   /-- The atlas morphism is étale. -/
-  etale_q : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  etale_q : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf q
   isPullback_q : IsPullback (yoneda.map f₁) (yoneda.map f₂) q q
   isPullback_w₀ : IsPullback q (yoneda.map p) w₀ (P.atlasMap.app j)
@@ -1012,9 +1014,9 @@ theorem exists_etaleStageModel [IsCofiltered I] (hc : IsLimit c)
     (hD : ∀ j, IsAlgebraicSpace B S hS (D.obj j)) (hU : IsAlgebraicSpace B S hS c.pt)
     (hW : IsAlgebraicSpace B S hS W)
     (hg : IsPullback g (yoneda.map w') w P.limitAtlas)
-    (het : Etale ((BigFppfOver.toScheme B S hS).map w'))
-    (hqc : QuasiCompact ((BigFppfOver.toScheme B S hS).map w'))
-    (hqs : QuasiSeparated ((BigFppfOver.toScheme B S hS).map w')) :
+    (het : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map w'))
+    (hqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map w'))
+    (hqs : AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B S hS).map w')) :
     ∃ j, Nonempty (P.EtaleStageModel w w' g j) := by
   classical
   let T := BigFppfOver.toScheme B S hS
@@ -1025,7 +1027,7 @@ theorem exists_etaleStageModel [IsCofiltered I] (hc : IsLimit c)
   let k' := pullback.snd w' P.srcLim
   have hk₁ : f₁' ≫ w' = k' ≫ P.srcLim := pullback.condition
   have hQ'₁ : IsPullback f₁' k' w' P.srcLim := IsPullback.of_hasPullback _ _
-  let f₂' : pullback w' P.srcLim ⟶ W' := yoneda.preimage (hg.lift (yoneda.map f₁' ≫ g)
+  let f₂' : Limits.pullback w' P.srcLim ⟶ W' := yoneda.preimage (hg.lift (yoneda.map f₁' ≫ g)
     (yoneda.map (k' ≫ P.tgtLim)) (by
       rw [Category.assoc, hg.w, ← Category.assoc, ← Functor.map_comp, hk₁, Functor.map_comp,
         Category.assoc, hR.w, Functor.map_comp, Category.assoc]))
@@ -1036,7 +1038,7 @@ theorem exists_etaleStageModel [IsCofiltered I] (hc : IsLimit c)
   have hker' := P.isPullback_limitRelation hc hD w w' g hg f₂' hf₂g hk₂
   -- morphisms into the kernel pair of `W'` over `W` with prescribed projections
   have hlift : ∀ {Z : BigFppfOver B S hS} (x y : Z ⟶ W') (h : yoneda.map x ≫ g = yoneda.map y ≫ g),
-      ∃ z : Z ⟶ pullback w' P.srcLim, z ≫ f₁' = x ∧ z ≫ f₂' = y := fun x y h =>
+      ∃ z : Z ⟶ Limits.pullback w' P.srcLim, z ≫ f₁' = x ∧ z ≫ f₂' = y := fun x y h =>
     ⟨yoneda.preimage (hker'.lift (yoneda.map x) (yoneda.map y) h),
       yoneda.map_injective (by
         rw [Functor.map_comp, Functor.map_preimage]
@@ -1062,7 +1064,7 @@ theorem exists_etaleStageModel [IsCofiltered I] (hc : IsLimit c)
       etale_p := hp₀e
       quasiCompact_p := hp₀c
       quasiSeparated_p := hp₀s
-      Q := pullback p₀ (P.src.app i₀)
+      Q := Limits.pullback p₀ (P.src.app i₀)
       k := pullback.snd _ _
       f₁ := pullback.fst _ _
       isPullback_f₁ := IsPullback.of_hasPullback _ _
@@ -1077,15 +1079,15 @@ theorem exists_etaleStageModel [IsCofiltered I] (hc : IsLimit c)
   -- the second projection at a stage (Stacks 01ZC)
   have := hp₀e
   have := P.quasiSeparatedSpace_relation i₀
-  have hkqs : QuasiSeparated (T.map d₀.k) :=
+  have hkqs : AlgebraicGeometry.QuasiSeparated (T.map d₀.k) :=
     MorphismProperty.of_isPullback (d₀.isPullback_f₁.map T) hp₀s
   have hQ₀qs : QuasiSeparatedSpace (T.obj d₀.Q) :=
-    quasiSeparatedSpace_of_quasiSeparated (T.map d₀.k)
-  have hYlfp : LocallyOfFinitePresentation (T.map (pullback.snd p₀ (P.tgt.app i₀))) :=
-    have : Etale (T.map (pullback.snd p₀ (P.tgt.app i₀))) :=
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (T.map d₀.k)
+  have hYlfp : AlgebraicGeometry.LocallyOfFinitePresentation (T.map (pullback.snd p₀ (P.tgt.app i₀))) :=
+    have : AlgebraicGeometry.Etale (T.map (pullback.snd p₀ (P.tgt.app i₀))) :=
       MorphismProperty.of_isPullback ((IsPullback.of_hasPullback p₀ (P.tgt.app i₀)).map T) hp₀e
     inferInstance
-  let a₂ : pullback w' P.srcLim ⟶ pullback p₀ (P.tgt.app i₀) :=
+  let a₂ : Limits.pullback w' P.srcLim ⟶ Limits.pullback p₀ (P.tgt.app i₀) :=
     pullback.lift (f₂' ≫ m₀) (k' ≫ P.relationCone.π.app i₀) (by
       rw [Category.assoc, hpb₀.w, ← Category.assoc, hk₂, Category.assoc, P.tgtLim_π,
         Category.assoc])
@@ -1105,7 +1107,7 @@ theorem exists_etaleStageModel [IsCofiltered I] (hc : IsLimit c)
       ((pullback.lift_fst _ _ _).trans (IsPullback.lift_fst _ _ _ _).symm)
       ((pullback.lift_snd _ _ _).trans (IsPullback.lift_snd _ _ _ _).symm)
   let s₁ : d₁.Second f₂' :=
-    { f₂ := show pullback d₀.k (P.relation.map e₁) ⟶ pullback p₀ (P.atlas.map e₁) from
+    { f₂ := show Limits.pullback d₀.k (P.relation.map e₁) ⟶ Limits.pullback p₀ (P.atlas.map e₁) from
         pullback.lift (g₁ ≫ pullback.fst _ _) (pullback.snd _ _ ≫ P.tgt.app i₁) (by
           rw [Category.assoc, pullback.condition, ← Category.assoc, hg₁, Category.assoc,
             ← Category.assoc, pullback.condition, Category.assoc, P.tgt.naturality,
@@ -1180,3 +1182,4 @@ end LimitPresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

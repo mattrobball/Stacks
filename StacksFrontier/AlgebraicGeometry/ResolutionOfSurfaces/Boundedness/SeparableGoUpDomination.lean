@@ -58,11 +58,13 @@ the fraction field of `B`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The map from the base ring to the local rings -/
 
@@ -72,19 +74,19 @@ variable {A : Type u} [CommRing A]
 
 /-- The map from the base ring to a local ring of a scheme over `Spec A` is compatible with
 composition of morphisms. -/
-theorem baseRingToStalk_comp {X Y : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Spec (.of A)) (x : X) :
+theorem baseRingToStalk_comp {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ AlgebraicGeometry.Spec (.of A)) (x : X) :
     baseRingToStalk (f ≫ g) x = (f.stalkMap x).hom.comp (baseRingToStalk g (f x)) := by
-  simp only [baseRingToStalk, Scheme.Hom.stalkMap_comp]
+  simp only [baseRingToStalk, AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
   rfl
 
 /-- The map from the base ring to the local rings of a scheme over `Spec B`, regarded over
 `Spec A` through a ring map `A → B`, is the composite with that ring map. -/
-theorem baseRingToStalk_comp_SpecMap {B : Type u} [CommRing B] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of B)) (φ : A →+* B) (x : X) :
-    baseRingToStalk (f ≫ Spec.map (CommRingCat.ofHom φ)) x = (baseRingToStalk f x).comp φ := by
+theorem baseRingToStalk_comp_SpecMap {B : Type u} [CommRing B] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of B)) (φ : A →+* B) (x : X) :
+    baseRingToStalk (f ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) x = (baseRingToStalk f x).comp φ := by
   rw [baseRingToStalk_comp]
   ext a
-  exact congrArg (f.stalkMap x).hom (stalkMap_toStalk_apply (CommRingCat.ofHom φ) (f x) a)
+  exact congrArg (f.stalkMap x).hom (AlgebraicGeometry.stalkMap_toStalk_apply (CommRingCat.ofHom φ) (f x) a)
 
 end BaseRing
 
@@ -93,17 +95,17 @@ end BaseRing
 namespace CompleteCaseStep
 
 variable {B A : Type u} [CommRing B] [CommRing A] [IsDomain B] [IsDomain A] [Algebra B A]
-  [FaithfulSMul B A] {Y : Scheme.{u}} [IsIntegral Y] {g : Y ⟶ Spec (.of B)}
+  [FaithfulSMul B A] {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] {g : Y ⟶ AlgebraicGeometry.Spec (.of B)}
 
 /-- **The normalization `X` of `Y ×_{Spec B} Spec A` in the fraction field of `A` is finite over
 the fibre product when `A` is Nagata** ([Stacks, Tag 0AVK]): the fibre product is of finite type
 over `A`, and `Spec K ⟶ Y ×_{Spec B} Spec A` is surjective on residue fields. -/
-theorem isFinite_fromNormalization_of_isNagataRing [IsNagataRing A] [LocallyOfFiniteType g]
-    (hg : IsBirational g) : IsFinite (liftToFibreProduct B A hg).fromNormalization := by
-  have hP : IsNagataScheme (pullback g (baseMap B A)) :=
+theorem isFinite_fromNormalization_of_isNagataRing [IsNagataRing A] [AlgebraicGeometry.LocallyOfFiniteType g]
+    (hg : IsBirational g) : AlgebraicGeometry.IsFinite (liftToFibreProduct B A hg).fromNormalization := by
+  have hP : IsNagataScheme (Limits.pullback g (baseMap B A)) :=
     isNagataScheme_of_locallyOfFiniteType (pullback.snd g (baseMap B A))
       (isNagataScheme_spec_of_isNagataRing _ inferInstance)
-  have : Finite (Spec (fieldK A)) := inferInstanceAs (Finite (PrimeSpectrum (fieldK A)))
+  have : Finite (AlgebraicGeometry.Spec (fieldK A)) := inferInstanceAs (Finite (PrimeSpectrum (fieldK A)))
   refine AlgebraicGeometry.isFinite_fromNormalization (liftToFibreProduct B A hg) hP
     (fun U _ => have : Finite U := Subtype.finite
       TopologicalSpace.NoetherianSpace.finite_irreducibleComponents) fun x => ?_
@@ -111,19 +113,19 @@ theorem isFinite_fromNormalization_of_isNagataRing [IsNagataRing A] [LocallyOfFi
   let := (φ.residueFieldMap x.val).hom.toAlgebra
   have hsurj : Function.Surjective (φ.residueFieldMap x.val).hom := by
     have h := surjective_residueFieldMap_of_surjectiveOnStalks (genericPointToBase A) x.val
-    rw [Scheme.Hom.residueFieldMap_congr (liftToFibreProduct_snd hg).symm,
-      Scheme.residueFieldMap_comp] at h
+    rw [AlgebraicGeometry.Scheme.Hom.residueFieldMap_congr (liftToFibreProduct_snd hg).symm,
+      AlgebraicGeometry.Scheme.residueFieldMap_comp] at h
     exact fun z => ⟨_, (h z).choose_spec⟩
-  have : Algebra.EssFiniteType (pullback g (baseMap B A) |>.residueField (φ x.val))
-      ((Spec (fieldK A)).residueField x.val) := by
+  have : Algebra.EssFiniteType (Limits.pullback g (baseMap B A) |>.residueField (φ x.val))
+      ((AlgebraicGeometry.Spec (fieldK A)).residueField x.val) := by
     rw [← RingHom.essFiniteType_algebraMap, RingHom.algebraMap_toAlgebra]
     exact (RingHom.FiniteType.of_surjective _ hsurj).essFiniteType
   exact IntermediateField.fg_top _ _
 
 /-- **`X ⟶ Spec A` is a modification when `A` is Nagata.** -/
-theorem isModification_toBase_of_isNagataRing [IsNagataRing A] [LocallyOfFiniteType g]
-    [IsProper g] (hg : IsBirational g) : IsModification (toBase B A hg) := by
-  have : IsFinite (liftToFibreProduct B A hg).fromNormalization :=
+theorem isModification_toBase_of_isNagataRing [IsNagataRing A] [AlgebraicGeometry.LocallyOfFiniteType g]
+    [AlgebraicGeometry.IsProper g] (hg : IsBirational g) : IsModification (toBase B A hg) := by
+  have : AlgebraicGeometry.IsFinite (liftToFibreProduct B A hg).fromNormalization :=
     isFinite_fromNormalization_of_isNagataRing hg
   refine ⟨isBirational_toBase hg, ?_, inferInstance⟩
   rw [toBase]
@@ -131,11 +133,11 @@ theorem isModification_toBase_of_isNagataRing [IsNagataRing A] [LocallyOfFiniteT
 
 /-- **`X ⟶ Y` is finite when `A` is Nagata and finite over `B`.** -/
 theorem isFinite_toResolution_of_isNagataRing [IsNagataRing A] [Module.Finite B A]
-    [LocallyOfFiniteType g] (hg : IsBirational g) : IsFinite (toResolution B A hg) := by
-  have : IsFinite (liftToFibreProduct B A hg).fromNormalization :=
+    [AlgebraicGeometry.LocallyOfFiniteType g] (hg : IsBirational g) : AlgebraicGeometry.IsFinite (toResolution B A hg) := by
+  have : AlgebraicGeometry.IsFinite (liftToFibreProduct B A hg).fromNormalization :=
     isFinite_fromNormalization_of_isNagataRing hg
-  have : IsFinite (baseMap B A) := by
-    rw [IsFinite.SpecMap_iff]
+  have : AlgebraicGeometry.IsFinite (baseMap B A) := by
+    rw [AlgebraicGeometry.IsFinite.SpecMap_iff]
     exact RingHom.finite_algebraMap.mpr inferInstance
   rw [toResolution]
   infer_instance
@@ -151,12 +153,12 @@ principal: it is the pullback of the exceptional divisor of the blowup, an effec
 divisor. -/
 theorem exists_isModification_map_eq_span_singleton (A : Type u) [CommRing A] [IsDomain A]
     [IsNagataRing A] (J : Ideal A) (hJ : J ≠ ⊥) :
-    ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)), IsNormal X ∧ IsModification f ∧
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsNormal X ∧ IsModification f ∧
       ∀ x : X, ∃ d, J.map (baseRingToStalk f x) = Ideal.span {d} := by
-  let e := Scheme.ΓSpecIso (CommRingCat.of A)
-  let I : (Spec (.of A)).IdealSheafData :=
-    Scheme.IdealSheafData.ofIdealTop (Ideal.map e.inv.hom J)
-  have hItop : I.ideal ⟨⊤, isAffineOpen_top _⟩ = Ideal.map e.inv.hom J :=
+  let e := AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)
+  let I : (AlgebraicGeometry.Spec (.of A)).IdealSheafData :=
+    AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (Ideal.map e.inv.hom J)
+  have hItop : I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ = Ideal.map e.inv.hom J :=
     Stacks.Blowup.ideal_ofIdealTop_top _
   have hI : I ≠ ⊥ := by
     intro h
@@ -167,10 +169,10 @@ theorem exists_isModification_map_eq_span_singleton (A : Type u) [CommRing A] [I
       (ConcreteCategory.bijective_of_isIso e.inv).1).mp h0)
   have hX := Stacks.Blowup.finite_irreducibleComponents_blowUp I
     (Stacks.ResolutionOfSurfaces.finite_irreducibleComponents_isCompactOpen_of_isNoetherian
-      (X := Spec (.of A)))
-  have : IsIntegral (blowUp I) := isIntegral_blowUp I hI
+      (X := AlgebraicGeometry.Spec (.of A)))
+  have : AlgebraicGeometry.IsIntegral (blowUp I) := isIntegral_blowUp I hI
   let ν := Scheme.normalization (blowUp I) hX
-  have : IsFinite ν := Scheme.isFinite_normalization
+  have : AlgebraicGeometry.IsFinite ν := Scheme.isFinite_normalization
     (isNagataScheme_of_locallyOfFiniteType (blowUpToBase I)
       (isNagataScheme_spec_of_isNagataRing _ inferInstance)) hX
   refine ⟨_, ν ≫ blowUpToBase I, Scheme.isNormal_normalizationScheme _ hX,
@@ -180,8 +182,8 @@ theorem exists_isModification_map_eq_span_singleton (A : Type u) [CommRing A] [I
     (exceptionalIdeal I) inferInstance (ν x)
   refine ⟨(ν.stalkMap x).hom d, ?_⟩
   have hstalk : IdealSheafData.stalk I (blowUpToBase I (ν x)) =
-      J.map (StructureSheaf.toStalk A (blowUpToBase I (ν x))).hom := by
-    rw [IdealSheafData.stalk_eq_map_germ I _ ⟨⊤, isAffineOpen_top _⟩ trivial, hItop,
+      J.map (AlgebraicGeometry.StructureSheaf.toStalk A (blowUpToBase I (ν x))).hom := by
+    rw [IdealSheafData.stalk_eq_map_germ I _ ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ trivial, hItop,
       Ideal.map_map]
     congr 1
   have key : J.map (baseRingToStalk (blowUpToBase I) (ν x)) = Ideal.span {d} := by
@@ -196,7 +198,7 @@ base to residues integral over the base.** Let `l : T ⟶ S` and `q : Y ⟶ S`, 
 `y ∈ Y` lie over the same point, and let `ψ : 𝒪_{T,t} ⟶ 𝒪_{Y,y}` be a local homomorphism
 compatible with the maps from `𝒪_S`. If `κ(t)` is integral over the residue field of `S`, then
 so is the residue at `y` of every element of the image of `ψ`. -/
-theorem isIntegralElem_residue_of_isLocalHom {S T Y : Scheme.{u}} (l : T ⟶ S) (q : Y ⟶ S)
+theorem isIntegralElem_residue_of_isLocalHom {S T Y : AlgebraicGeometry.Scheme.{u}} (l : T ⟶ S) (q : Y ⟶ S)
     {t : T} {y : Y} (ψ : T.presheaf.stalk t ⟶ Y.presheaf.stalk y) [IsLocalHom ψ.hom]
     (ht : l t = q y)
     (hψ : l.stalkMap t ≫ ψ = (S.presheaf.stalkCongr (.of_eq ht)).hom ≫ q.stalkMap y)
@@ -221,15 +223,15 @@ theorem isIntegralElem_residue_of_isLocalHom {S T Y : Scheme.{u}} (l : T ⟶ S) 
 /-- The map from the base ring to a local ring of the source of a birational morphism of integral
 schemes is injective: composed with the map to the function field it is the map from the base
 ring to the generic stalk of `Spec B`, a localization, followed by an isomorphism. -/
-theorem baseRingToStalk_injective {B : Type u} [CommRing B] [IsDomain B] {Y : Scheme.{u}}
-    [IsIntegral Y] (q : Y ⟶ Spec (.of B)) (hq : IsBirational q) (y : Y) :
+theorem baseRingToStalk_injective {B : Type u} [CommRing B] [IsDomain B] {Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsIntegral Y] (q : Y ⟶ AlgebraicGeometry.Spec (.of B)) (hq : IsBirational q) (y : Y) :
     Function.Injective (baseRingToStalk q y) := by
   have hiso : IsIso (q.stalkMap (genericPoint Y)) :=
     hq.isIso_stalkMap _ (by simp [genericPoints_eq_singleton])
   have h1 : Function.Injective (q.stalkMap (genericPoint Y)).hom :=
     (ConcreteCategory.bijective_of_isIso (q.stalkMap (genericPoint Y))).1
   let P : PrimeSpectrum B := q (genericPoint Y)
-  have h2 : Function.Injective (algebraMap B ((Spec.structureSheaf B).presheaf.stalk P)) :=
+  have h2 : Function.Injective (algebraMap B ((AlgebraicGeometry.Spec.structureSheaf B).presheaf.stalk P)) :=
     IsLocalization.injective _ P.asIdeal.primeCompl_le_nonZeroDivisors
   have h3 : Function.Injective (baseFun q) := h1.comp h2
   exact fun a b hab => h3 (by rw [← algebraMap_baseRingToStalk q y,
@@ -237,9 +239,9 @@ theorem baseRingToStalk_injective {B : Type u} [CommRing B] [IsDomain B] {Y : Sc
 
 /-- The image of an element of `B` in the stalk of `Spec B` is moved by the identification of the
 stalks at equal points to the image of the same element. -/
-theorem stalkCongr_toStalk {B : Type u} [CommRing B] {p p' : Spec (.of B)} (h : p = p') (b : B) :
-    ((Spec (.of B)).presheaf.stalkCongr (.of_eq h)).hom (StructureSheaf.toStalk B p b) =
-      StructureSheaf.toStalk B p' b := by
+theorem stalkCongr_toStalk {B : Type u} [CommRing B] {p p' : AlgebraicGeometry.Spec (.of B)} (h : p = p') (b : B) :
+    ((AlgebraicGeometry.Spec (.of B)).presheaf.stalkCongr (.of_eq h)).hom (AlgebraicGeometry.StructureSheaf.toStalk B p b) =
+      AlgebraicGeometry.StructureSheaf.toStalk B p' b := by
   subst h
   simp only [TopCat.Presheaf.stalkCongr_hom, TopCat.Presheaf.stalkSpecializes_refl,
     CommRingCat.hom_id, RingHom.coe_id]
@@ -247,13 +249,13 @@ theorem stalkCongr_toStalk {B : Type u} [CommRing B] {p p' : Spec (.of B)} (h : 
 
 /-- The map from a local ring to the local ring of its spectrum at a closed point is surjective. -/
 theorem toStalk_surjective_of_isClosed {B : Type u} [CommRing B] [IsLocalRing B]
-    (p : Spec (.of B)) (hp : IsClosed ({p} : Set (Spec (.of B)))) :
-    Function.Surjective (StructureSheaf.toStalk B p).hom := by
+    (p : AlgebraicGeometry.Spec (.of B)) (hp : IsClosed ({p} : Set (AlgebraicGeometry.Spec (.of B)))) :
+    Function.Surjective (AlgebraicGeometry.StructureSheaf.toStalk B p).hom := by
   have hmax := (PrimeSpectrum.isClosed_singleton_iff_isMaximal p).mp hp
   obtain rfl : p = IsLocalRing.closedPoint B :=
     PrimeSpectrum.ext (IsLocalRing.eq_maximalIdeal hmax)
-  have h := ConcreteCategory.bijective_of_isIso (stalkClosedPointIso (.of B)).inv
-  rw [stalkClosedPointIso_inv] at h
+  have h := ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.stalkClosedPointIso (.of B)).inv
+  rw [AlgebraicGeometry.stalkClosedPointIso_inv] at h
   exact h.2
 
 /-- **A residue transcendental over the base is a ratio of elements of an integral subring.** Let
@@ -264,37 +266,37 @@ there are `c, c₀ ∈ A` and `t ∈ 𝒪_{Y,y}` with `c₀ * t = c`, `c₀ ≠ 
 integral over `κ(q y)`. -/
 theorem exists_ratio_not_isIntegralElem_residue {A B : Type u} [CommRing A] [CommRing B]
     [IsDomain B] [IsLocalRing B] [Algebra A B] [Algebra.IsIntegral A B] [FaithfulSMul A B]
-    {Y : Scheme.{u}} [IsIntegral Y] (q : Y ⟶ Spec (.of B)) (hq : IsBirational q) {y : Y}
-    (hqy : IsClosed ({q y} : Set (Spec (.of B)))) [IsDiscreteValuationRing (Y.presheaf.stalk y)]
+    {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] (q : Y ⟶ AlgebraicGeometry.Spec (.of B)) (hq : IsBirational q) {y : Y}
+    (hqy : IsClosed ({q y} : Set (AlgebraicGeometry.Spec (.of B)))) [IsDiscreteValuationRing (Y.presheaf.stalk y)]
     (u : Y.presheaf.stalk y)
-    (hu : @Transcendental ((Spec (.of B)).residueField (q y)) (Y.residueField y) _ _
+    (hu : @Transcendental ((AlgebraicGeometry.Spec (.of B)).residueField (q y)) (Y.residueField y) _ _
       (q.residueFieldMap y).hom.toAlgebra (Y.residue y u))
-    (a b : (Spec (.of B)).presheaf.stalk (q y)) (hb : (q.stalkMap y).hom b ≠ 0)
+    (a b : (AlgebraicGeometry.Spec (.of B)).presheaf.stalk (q y)) (hb : (q.stalkMap y).hom b ≠ 0)
     (hab : (q.stalkMap y).hom a = u * (q.stalkMap y).hom b) :
     ∃ c c₀ : A, baseRingToStalk q y (algebraMap A B c₀) ≠ 0 ∧ ∃ t,
       baseRingToStalk q y (algebraMap A B c₀) * t = baseRingToStalk q y (algebraMap A B c) ∧
       ¬ (q.residueFieldMap y).hom.IsIntegralElem (Y.residue y t) := by
   obtain ⟨a₁, rfl⟩ := toStalk_surjective_of_isClosed (q y) hqy a
   obtain ⟨b₁, rfl⟩ := toStalk_surjective_of_isClosed (q y) hqy b
-  let : Algebra ((Spec (.of B)).residueField (q y)) (ResidueField (Y.presheaf.stalk y)) :=
+  let : Algebra ((AlgebraicGeometry.Spec (.of B)).residueField (q y)) (ResidueField (Y.presheaf.stalk y)) :=
     (q.residueFieldMap y).hom.toAlgebra
   obtain ⟨c, c₀, hc₀, t, ht, htr⟩ := ValuationRing.exists_ratio_transcendental_residue (A := A)
-    (baseRingToStalk q y) (baseRingToStalk_injective q hq y) ((Spec (.of B)).residueField (q y))
+    (baseRingToStalk q y) (baseRingToStalk_injective q hq y) ((AlgebraicGeometry.Spec (.of B)).residueField (q y))
     u a₁ b₁ hb hab hu
   exact ⟨c, c₀, hc₀, t, ht, fun h => htr (show _root_.IsIntegral
-    ((Spec (.of B)).residueField (q y)) (IsLocalRing.residue (Y.presheaf.stalk y) t) from
+    ((AlgebraicGeometry.Spec (.of B)).residueField (q y)) (IsLocalRing.residue (Y.presheaf.stalk y) t) from
     h).isAlgebraic⟩
 
 /-- A finite morphism `π : Z ⟶ X'` of integral schemes is surjective if it lies over a dominant
 morphism `p : T ⟶ S` of integral schemes through birational morphisms `Z ⟶ T` and `X' ⟶ S`. -/
-theorem surjective_of_isBirational_of_comp_eq {Z X' S T : Scheme.{u}} [IsIntegral Z]
-    [IsIntegral X'] [IsIntegral S] [IsIntegral T] (π : Z ⟶ X') [IsFinite π] (f' : X' ⟶ S)
-    (g' : Z ⟶ T) (p : T ⟶ S) [IsDominant p] (hf' : IsBirational f') (hg' : IsBirational g')
-    (hcomm : π ≫ f' = g' ≫ p) : Surjective π := by
+theorem surjective_of_isBirational_of_comp_eq {Z X' S T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Z]
+    [AlgebraicGeometry.IsIntegral X'] [AlgebraicGeometry.IsIntegral S] [AlgebraicGeometry.IsIntegral T] (π : Z ⟶ X') [AlgebraicGeometry.IsFinite π] (f' : X' ⟶ S)
+    (g' : Z ⟶ T) (p : T ⟶ S) [AlgebraicGeometry.IsDominant p] (hf' : IsBirational f') (hg' : IsBirational g')
+    (hcomm : π ≫ f' = g' ≫ p) : AlgebraicGeometry.Surjective π := by
   have h2 : f' (π (genericPoint Z)) = genericPoint S := by
-    rw [← Scheme.Hom.comp_apply, hcomm, Scheme.Hom.comp_apply, hg'.genericPoint_eq,
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hcomm, AlgebraicGeometry.Scheme.Hom.comp_apply, hg'.genericPoint_eq,
       map_genericPoint_of_isDominant p]
-  have (W : Scheme.{u}) [IsIntegral W] : Finite (irreducibleComponents W) := by
+  have (W : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral W] : Finite (irreducibleComponents W) := by
     rw [irreducibleComponents_eq_singleton]
     infer_instance
   have hgen : π (genericPoint Z) ∈ f' ⁻¹' genericPoints S := by
@@ -305,7 +307,7 @@ theorem surjective_of_isBirational_of_comp_eq {Z X' S T : Scheme.{u}} [IsIntegra
     π.isClosedMap.isClosed_range ⟨_, hgen⟩⟩
 
 /-- A finite product of ideals `(a i, b i)` in a domain is nonzero when every `a i` is. -/
-theorem _root_.Ideal.prod_span_pair_ne_bot {ι R : Type*} [CommRing R] [IsDomain R]
+theorem _root_.Stacks.Ideal.prod_span_pair_ne_bot {ι R : Type*} [CommRing R] [IsDomain R]
     (s : Finset ι) (a b : ι → R) (ha : ∀ i ∈ s, a i ≠ 0) :
     ∏ i ∈ s, Ideal.span {a i, b i} ≠ ⊥ := by
   rw [Ne, ← Ideal.zero_eq_bot, Finset.prod_eq_zero_iff]
@@ -325,10 +327,10 @@ residue field algebraic over the base.** Let `π : Z ⟶ X'` lie over `Spec B �
 the local ring of `X'` at `π t'`, then no local homomorphism `𝒪_{Z,t'} ⟶ 𝒪_{Y,y}` over
 `Spec B` has `κ(t')` integral over the residue field of `Spec B`. -/
 theorem false_of_isIntegral_of_span_pair_mul_eq_span_singleton {A B : Type u} [CommRing A]
-    [CommRing B] [IsDomain B] [Algebra A B] [FaithfulSMul A B] {X' Z Y : Scheme.{u}}
-    [IsIntegral X'] [IsIntegral Y] (f' : X' ⟶ Spec (.of A)) (π : Z ⟶ X') (g' : Z ⟶ Spec (.of B))
-    (hcomm : π ≫ f' = g' ≫ Spec.map (CommRingCat.ofHom (algebraMap A B)))
-    (q : Y ⟶ Spec (.of B)) (hq : IsBirational q) {y : Y} {c c₀ : A} {t : Y.presheaf.stalk y}
+    [CommRing B] [IsDomain B] [Algebra A B] [FaithfulSMul A B] {X' Z Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsIntegral X'] [AlgebraicGeometry.IsIntegral Y] (f' : X' ⟶ AlgebraicGeometry.Spec (.of A)) (π : Z ⟶ X') (g' : Z ⟶ AlgebraicGeometry.Spec (.of B))
+    (hcomm : π ≫ f' = g' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
+    (q : Y ⟶ AlgebraicGeometry.Spec (.of B)) (hq : IsBirational q) {y : Y} {c c₀ : A} {t : Y.presheaf.stalk y}
     (hc₀ : baseRingToStalk q y (algebraMap A B c₀) ≠ 0)
     (ht : baseRingToStalk q y (algebraMap A B c₀) * t = baseRingToStalk q y (algebraMap A B c))
     (htr : ¬ (q.residueFieldMap y).hom.IsIntegralElem (Y.residue y t)) {K : Ideal A}
@@ -336,7 +338,7 @@ theorem false_of_isIntegral_of_span_pair_mul_eq_span_singleton {A B : Type u} [C
     (hd : (Ideal.span {c₀, c} * K).map (baseRingToStalk f' (π t')) = Ideal.span {d})
     (ψ : Z.presheaf.stalk t' ⟶ Y.presheaf.stalk y) [IsLocalHom ψ.hom] (ht' : g' t' = q y)
     (hψ : g'.stalkMap t' ≫ ψ =
-      ((Spec (.of B)).presheaf.stalkCongr (.of_eq ht')).hom ≫ q.stalkMap y)
+      ((AlgebraicGeometry.Spec (.of B)).presheaf.stalkCongr (.of_eq ht')).hom ≫ q.stalkMap y)
     (hint : (g'.residueFieldMap t').hom.IsIntegral) : False := by
   let α := baseRingToStalk f' (π t')
   let β := (π.stalkMap t').hom
@@ -346,10 +348,10 @@ theorem false_of_isIntegral_of_span_pair_mul_eq_span_singleton {A B : Type u} [C
       rw [← RingHom.comp_apply, ← baseRingToStalk_comp, hcomm, baseRingToStalk_comp_SpecMap]
       rfl
     rw [h1]
-    change (g'.stalkMap t' ≫ ψ).hom (StructureSheaf.toStalk B (g' t') (algebraMap A B a)) = _
+    change (g'.stalkMap t' ≫ ψ).hom (AlgebraicGeometry.StructureSheaf.toStalk B (g' t') (algebraMap A B a)) = _
     rw [hψ]
-    change (q.stalkMap y).hom (((Spec (.of B)).presheaf.stalkCongr (.of_eq ht')).hom
-      (StructureSheaf.toStalk B (g' t') (algebraMap A B a))) = _
+    change (q.stalkMap y).hom (((AlgebraicGeometry.Spec (.of B)).presheaf.stalkCongr (.of_eq ht')).hom
+      (AlgebraicGeometry.StructureSheaf.toStalk B (g' t') (algebraMap A B a))) = _
     rw [stalkCongr_toStalk ht']
     rfl
   have hγ : Function.Injective γ :=
@@ -377,7 +379,7 @@ theorem false_of_isIntegral_of_span_pair_mul_eq_span_singleton {A B : Type u} [C
       exact (hrel _ _ r hr).symm
     let := (q.residueFieldMap y).hom.toAlgebra
     apply htr
-    change _root_.IsIntegral ((Spec (.of B)).residueField (q y)) (Y.residue y t)
+    change _root_.IsIntegral ((AlgebraicGeometry.Spec (.of B)).residueField (q y)) (Y.residue y t)
     rw [eq_inv_of_mul_eq_one_left (by rw [← map_mul, hrt, map_one] :
       Y.residue y t * Y.residue y (ψ.hom (β r)) = 1)]
     exact (IsAlgebraic.inv_iff.mpr (IsIntegral.isAlgebraic (hres (β r)))).isIntegral
@@ -398,10 +400,10 @@ theorem isDominatedByFiniteOverBase (A B : Type u) [CommRing A] [IsDomain A] [Is
     [FaithfulSMul A B] (hdim : ringKrullDim B ≤ 2) : IsDominatedByFiniteOverBase A B := by
   classical
   intro Y _ q hq
-  have : IsIntegral Y := hq.source_isIntegral
-  have : IsProper q := hq.isProper
+  have : AlgebraicGeometry.IsIntegral Y := hq.source_isIntegral
+  have : AlgebraicGeometry.IsProper q := hq.isProper
   have : IsNagataRing B := IsNagataRing.of_finiteType (A := A) inferInstance
-  have : IsNormal (Spec (.of B)) :=
+  have : IsNormal (AlgebraicGeometry.Spec (.of B)) :=
     isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed B)
   obtain ⟨F, hF, hFy, hlift⟩ :=
     Stacks.ResolutionOfSurfaces.exists_finite_contracted_forall_exists_lift
@@ -421,19 +423,19 @@ theorem isDominatedByFiniteOverBase (A B : Type u) [CommRing A] [IsDomain A] [Is
       hc₀ y (hF.mem_toFinset.mp hy) (by rw [h0, map_zero, map_zero])
   obtain ⟨X', f', hX'n, hf', hprinc⟩ := exists_isModification_map_eq_span_singleton A _ hJ
   have : IsNormal X' := hX'n
-  have : IsIntegral X' := hf'.source_isIntegral
-  have : IsProper f' := hf'.isProper
+  have : AlgebraicGeometry.IsIntegral X' := hf'.source_isIntegral
+  have : AlgebraicGeometry.IsProper f' := hf'.isProper
   have hf'b : IsBirational f' := hf'.isBirational
   -- its normalization in the fraction field of `B`
-  let g' : (liftToFibreProduct A B hf'b).normalization ⟶ Spec (.of B) := toBase A B hf'b
+  let g' : (liftToFibreProduct A B hf'b).normalization ⟶ AlgebraicGeometry.Spec (.of B) := toBase A B hf'b
   let π : (liftToFibreProduct A B hf'b).normalization ⟶ X' := toResolution A B hf'b
   have hg' : IsModification g' := isModification_toBase_of_isNagataRing hf'b
   have : IsNormal (liftToFibreProduct A B hf'b).normalization :=
     CompleteCaseStep.isNormal_normalization hf'b
-  have : IsProper g' := hg'.isProper
-  have : IsIntegral (liftToFibreProduct A B hf'b).normalization := hg'.source_isIntegral
-  have hπ : IsFinite π := isFinite_toResolution_of_isNagataRing hf'b
-  have hcomm : π ≫ f' = g' ≫ Spec.map (CommRingCat.ofHom (algebraMap A B)) :=
+  have : AlgebraicGeometry.IsProper g' := hg'.isProper
+  have : AlgebraicGeometry.IsIntegral (liftToFibreProduct A B hf'b).normalization := hg'.source_isIntegral
+  have hπ : AlgebraicGeometry.IsFinite π := isFinite_toResolution_of_isNagataRing hf'b
+  have hcomm : π ≫ f' = g' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)) :=
     toResolution_comp hf'b
   obtain ⟨h, hh⟩ := hlift _ g' hg'.isBirational fun y hy t' ψ ht' _ hψ hint => by
     obtain ⟨d, hd⟩ := hprinc (π t')
@@ -446,3 +448,4 @@ theorem isDominatedByFiniteOverBase (A B : Type u) [CommRing A] [IsDomain A] [Is
 end SeparableGoUp
 
 end AlgebraicGeometry
+end Stacks

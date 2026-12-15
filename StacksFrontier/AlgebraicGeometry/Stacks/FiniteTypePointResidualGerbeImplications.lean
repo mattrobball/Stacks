@@ -74,15 +74,17 @@ The construction of such an `f` at a finite type point, and with it the whole of
 * [Stacks Project, Tag 0DQJ](https://stacks.math.columbia.edu/tag/0DQJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Condition (1) of Stacks 06G3 implies its condition (2).** A finite type point is, by the
 definition `AlgebraicGeometry.Stack.IsFiniteTypePoint` of **Stacks 06FY**, represented by a
@@ -145,8 +147,8 @@ the construction of `f` at a finite type point:
   the last step of the proof. -/
 theorem hasLocallyOfFiniteTypeResidualGerbeAt_of_full_of_faithful
     (𝒳 𝒵 : AlgebraicStacks.{u, w} B S hS) (f : 𝒵 ⟶ 𝒳)
-    (hfull : (CatFiberedInGroupoids.homFunctor f.hom).Full)
-    (hfaith : (CatFiberedInGroupoids.homFunctor f.hom).Faithful)
+    (hfull : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).Full)
+    (hfaith : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).Faithful)
     (F : FieldSpectrum B S hS) (z₀ : schemeStack.{u, w} B S hS F.base ⟶ 𝒵)
     (hz₀lfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS z₀)
     (hz₀surj : IsSurjective B S hS z₀)
@@ -165,7 +167,7 @@ theorem hasLocallyOfFiniteTypeResidualGerbeAt_of_full_of_faithful
   have hzilft : AlgebraicStacks.IsLocallyOfFiniteType B S hS
       ((z₀ ≫ g) ≫ fullSubcategoryInclusion 𝒳 P hP) :=
     AlgebraicStacks.isLocallyOfFiniteType_of_twoIso B S hS
-      (Bicategory.InducedBicategory.isoHom
+      (CategoryTheory.Bicategory.InducedBicategory.isoHom
         ((Bicategory.associator z₀ g (fullSubcategoryInclusion 𝒳 P hP)).trans
           (Bicategory.whiskerLeftIso z₀ α)).symm) hz₀f
   exact isLocallyOfFiniteType_of_fieldSpectrumCover_comp.{u, w} B S hS
@@ -212,3 +214,4 @@ theorem hasLocallyOfFiniteTypeResidualGerbeAt_of_isMonomorphism
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

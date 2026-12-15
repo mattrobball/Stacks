@@ -26,15 +26,17 @@ the comparison of Stacks 03EL.
   Tag 03CZ of its preimage under the comparison of Stacks 03LQ.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X X' : AlgebraicSpaces B S hS}
 
 /-- **The comparison of the two pullbacks of modules along a morphism of algebraic spaces is an
@@ -86,3 +88,4 @@ end InverseOnSections
 end AlgebraicGeometry.Space
 
 end
+end Stacks

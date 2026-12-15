@@ -67,23 +67,25 @@ of `Deformation.Artin.nonempty_cocone_of_atlas_of_hasLiftsAlong`:
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] Space.preservesLimitsOfShape_walkingCospan_toScheme
 
 /-- The underlying scheme of an affine scheme whose ring of global sections is Artinian and
 local has a single point. -/
-theorem subsingleton_of_isArtinianRing_of_isLocalRing (Y : Scheme.{u}) [IsAffine Y]
+theorem subsingleton_of_isArtinianRing_of_isLocalRing (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine Y]
     [IsLocalRing Γ(Y, ⊤)] [IsArtinianRing Γ(Y, ⊤)] : Subsingleton Y := by
-  have : Subsingleton (Spec Γ(Y, ⊤)) :=
+  have : Subsingleton (AlgebraicGeometry.Spec Γ(Y, ⊤)) :=
     inferInstanceAs (Subsingleton (PrimeSpectrum Γ(Y, ⊤)))
-  exact (Scheme.homeoOfIso Y.isoSpec).injective.subsingleton
+  exact (AlgebraicGeometry.Scheme.homeoOfIso Y.isoSpec).injective.subsingleton
 
 /-- **Equality of sections after the base change of a single covering morphism.** Let `τ : V ⟶ Y'`
 generate a covering sieve of the big fppf site of `S` and let `j : Y ⟶ Y'`. Two sections of an
@@ -96,7 +98,7 @@ theorem eq_of_map_pullback_fst_eq (X : FppfSheaf B S hS) {Y Y' V : BigFppfOver B
   have hsheaf := (isSheaf_iff_isSheaf_of_type _ X.obj).1 X.property
   refine (hsheaf _ ((BigFppfOver.topology B S hS).pullback_stable j hτ)).isSeparatedFor.ext ?_
   rintro T f ⟨Z, l, g', ⟨⟩, hfac⟩
-  let p : T ⟶ pullback j τ := pullback.lift f l hfac.symm
+  let p : T ⟶ Limits.pullback j τ := pullback.lift f l hfac.symm
   have hp : p ≫ pullback.fst j τ = f := pullback.lift_fst _ _ _
   rw [← hp, op_comp, Functor.map_comp, types_comp_apply, types_comp_apply, h]
 
@@ -115,10 +117,10 @@ theorem satisfiesRSFunctor_of_isFormalAlgebraicSpace {X : FppfSheaf B S hS}
   refine existsUnique_of_exists_of_unique ?_
     (fun t t' ⟨h₁, h₂⟩ ⟨h₁', h₂'⟩ => eq_of_isPushout hrel hpoB (h₂.trans h₂'.symm)
       (h₁.trans h₁'.symm))
-  have : IsAffine (T.obj X₀) := hX₀.1
-  have : IsAffine (T.obj X₀') := hX₀'.1
-  have : IsAffine (T.obj Y) := hY.1
-  have : IsAffine (T.obj Y') := hY'.1
+  have : AlgebraicGeometry.IsAffine (T.obj X₀) := hX₀.1
+  have : AlgebraicGeometry.IsAffine (T.obj X₀') := hX₀'.1
+  have : AlgebraicGeometry.IsAffine (T.obj Y) := hY.1
+  have : AlgebraicGeometry.IsAffine (T.obj Y') := hY'.1
   have : IsLocalRing Γ(T.obj X₀, ⊤) := hX₀.2.1
   have : IsLocalRing Γ(T.obj Y, ⊤) := hY.2.1
   have : IsLocalRing Γ(T.obj X₀', ⊤) := hX₀'.2.1
@@ -128,29 +130,29 @@ theorem satisfiesRSFunctor_of_isFormalAlgebraicSpace {X : FppfSheaf B S hS}
   have : IsArtinianRing Γ(T.obj Y', ⊤) := hY'.2.2
   -- the square of global sections is cartesian, and both legs are thickenings
   have hΓ : IsPullback (T.map j').appTop (T.map i').appTop (T.map j).appTop (T.map i).appTop := by
-    have := (hpo.map Scheme.Γ.rightOp).unop.flip
+    have := (hpo.map AlgebraicGeometry.Scheme.Γ.rightOp).unop.flip
     simpa [T] using this.flip
   have hisurj : Function.Surjective (T.map i).appTop.hom :=
-    (IsClosedImmersion.isAffine_surjective_of_isAffine (T.map i)).2
+    (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine (T.map i)).2
   have hgt := Deformation.Artin.isThickening_of_surjective_appTop_of_isArtinianRing (T.map i)
     hisurj
   have hit := Deformation.Artin.isThickening_of_surjective_appTop_of_isArtinianRing (T.map j')
     (Deformation.Artin.surjective_of_isPullback hΓ hisurj)
-  let Q : BaseSquare (BigFppfOver B S hS) := ⟨X₀, Y, X₀', Y', j, i, j', i', w.symm⟩
+  let Q : CategoryTheory.Functor.BaseSquare (BigFppfOver B S hS) := ⟨X₀, Y, X₀', Y', j, i, j', i', w.symm⟩
   -- an affine étale chart of `Y` through which `a` lifts to a member of the atlas
   obtain ⟨-, I, Xi, fi, hXi, hfi, hsurj⟩ := hX
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   have : Subsingleton (T.obj Y) := subsingleton_of_isArtinianRing_of_isLocalRing (T.obj Y)
-  let y₀ : T.obj Y := (Scheme.homeoOfIso (T.obj Y).isoSpec).symm (IsLocalRing.closedPoint _)
-  obtain ⟨R, hR, hRmem⟩ := Sheaf.exists_sieve_of_isLocallySurjective_sigmaDesc fi hsurj a
+  let y₀ : T.obj Y := (AlgebraicGeometry.Scheme.homeoOfIso (T.obj Y).isoSpec).symm (IsLocalRing.closedPoint _)
+  obtain ⟨R, hR, hRmem⟩ := CategoryTheory.Sheaf.exists_sieve_of_isLocallySurjective_sigmaDesc fi hsurj a
   obtain ⟨V, g, hg, z₀, hz₀⟩ := BigFppfOver.exists_mem_range_of_mem_topology B S hS hR y₀
   obtain ⟨k, t, ht⟩ := hRmem g hg
   obtain ⟨hrep, het⟩ := hfi k
   obtain ⟨A, c, φ, hA, hc, hcy, hφ⟩ := exists_etale_affine_chart B S hS (fi k) hrep het Y
     (uliftYonedaEquiv.symm a) V g (uliftYonedaEquiv.symm t) (by
       rw [uliftYonedaEquiv_symm_comp, ht, uliftYonedaEquiv_symm_map]; rfl) z₀
-  have : IsAffine (T.obj A) := hA
-  have : Etale (T.map c) := hc
+  have : AlgebraicGeometry.IsAffine (T.obj A) := hA
+  have : AlgebraicGeometry.Etale (T.map c) := hc
   -- it extends to an affine étale covering of `Y'`
   obtain ⟨Vc, τc, ιc, hτe, hVa, hιc, hcov⟩ :=
     BigFppfOver.exists_etale_covering_lift_of_isThickening B S hS j' hit (I := PUnit.{u + 2})
@@ -158,10 +160,10 @@ theorem satisfiesRSFunctor_of_isFormalAlgebraicSpace {X : FppfSheaf B S hS}
         rw [Subsingleton.elim y (g.left.hom z₀)]; exact hcy⟩)
   let V₁ := Vc PUnit.unit
   let τ : V₁ ⟶ Y' := τc PUnit.unit
-  let ι : pullback j' τ ⟶ A := ιc PUnit.unit
+  let ι : Limits.pullback j' τ ⟶ A := ιc PUnit.unit
   have hι : ι ≫ c = pullback.fst j' τ := hιc PUnit.unit
-  have : Etale (T.map τ) := hτe PUnit.unit
-  have : IsAffine (T.obj V₁) := hVa PUnit.unit
+  have : AlgebraicGeometry.Etale (T.map τ) := hτe PUnit.unit
+  have : AlgebraicGeometry.IsAffine (T.obj V₁) := hVa PUnit.unit
   have hsingle : Sieve.generate (Presieve.singleton τ) ∈ J Y' := by
     refine J.superset_covering ?_ hcov
     rintro Z f ⟨W', l, g', ⟨⟨⟩⟩, hfac⟩
@@ -175,17 +177,17 @@ theorem satisfiesRSFunctor_of_isFormalAlgebraicSpace {X : FppfSheaf B S hS}
     (Q.isPullback_baseChange_j τ).map T
   have sX'' : IsPullback (T.map Qk.g) (T.map aQ.aU) (T.map aQ.aW) (T.map Q.g) :=
     (Q.isPullback_baseChange_g τ).map T
-  have : IsAffine (T.obj Qk.V) := IsAffine.of_isPullback sY
-  have : IsAffine (T.obj Qk.W) := IsAffine.of_isPullback sX'
+  have : AlgebraicGeometry.IsAffine (T.obj Qk.V) := AlgebraicGeometry.IsAffine.of_isPullback sY
+  have : AlgebraicGeometry.IsAffine (T.obj Qk.W) := AlgebraicGeometry.IsAffine.of_isPullback sX'
   have : _root_.AlgebraicGeometry.IsClosedImmersion (T.map i) := hci
   have hci' : _root_.AlgebraicGeometry.IsClosedImmersion (T.map Qk.g) :=
     MorphismProperty.of_isPullback sX''.flip hci
   have hthk : Stacks.Thickenings.IsThickening (T.map Qk.g) :=
     Stacks.Thickenings.isThickening_of_isPullback sX'' hgt
-  have : Etale (T.map aQ.aW) := MorphismProperty.of_isPullback sX' inferInstance
+  have : AlgebraicGeometry.Etale (T.map aQ.aW) := MorphismProperty.of_isPullback sX' inferInstance
   let : Algebra Γ(T.obj X₀', ⊤) Γ(T.obj Qk.W, ⊤) := (T.map aQ.aW).appTop.hom.toAlgebra
   have : Algebra.Etale Γ(T.obj X₀', ⊤) Γ(T.obj Qk.W, ⊤) :=
-    HasRingHomProperty.appTop @Etale _ inferInstance
+    AlgebraicGeometry.HasRingHomProperty.appTop @AlgebraicGeometry.Etale _ inferInstance
   have : Module.Finite Γ(T.obj X₀', ⊤) Γ(T.obj Qk.W, ⊤) := Module.Finite.of_quasiFinite
   have : IsArtinianRing Γ(T.obj Qk.W, ⊤) := IsArtinianRing.of_finite Γ(T.obj X₀', ⊤) _
   have hnil : IsNilpotent (RingHom.ker (T.map Qk.g).appTop.hom) := by
@@ -227,24 +229,24 @@ theorem satisfiesRSFunctor_of_isFormalAlgebraicSpace {X : FppfSheaf B S hS}
   let π₁ := pullback.fst τ τ
   let π₂ := pullback.snd τ τ
   have sq₁ := (IsPullback.of_hasPullback τ τ).map T
-  have : IsAffine (T.obj (pullback τ τ)) := IsAffine.of_isPullback sq₁
-  have : Flat (T.map π₁) :=
-    MorphismProperty.of_isPullback sq₁.flip (inferInstanceAs (Flat (T.map τ)))
-  have : Flat (T.map (π₁ ≫ τ)) := by rw [T.map_comp]; infer_instance
+  have : AlgebraicGeometry.IsAffine (T.obj (Limits.pullback τ τ)) := AlgebraicGeometry.IsAffine.of_isPullback sq₁
+  have : AlgebraicGeometry.Flat (T.map π₁) :=
+    MorphismProperty.of_isPullback sq₁.flip (inferInstanceAs (AlgebraicGeometry.Flat (T.map τ)))
+  have : AlgebraicGeometry.Flat (T.map (π₁ ≫ τ)) := by rw [T.map_comp]; infer_instance
   let Q₂ := Q.baseChange (π₁ ≫ τ)
   have hpoQ₂ : IsPushout Q₂.f Q₂.g Q₂.i Q₂.j :=
     IsPushout.of_map T Q₂.w (Deformation.Artin.isPushout_toScheme_baseChange_of_flat B S hS Q
       hΓ hgt (π₁ ≫ τ))
-  have hres : ∀ (t : pullback τ τ ⟶ V₁) (ht : t ≫ τ = π₁ ≫ τ),
+  have hres : ∀ (t : Limits.pullback τ τ ⟶ V₁) (ht : t ≫ τ = π₁ ≫ τ),
       X.obj.map Q₂.i.op (X.obj.map t.op z₁) = X.obj.map (Q.baseChangeHom (π₁ ≫ τ)).aV.op a ∧
         X.obj.map Q₂.j.op (X.obj.map t.op z₁) =
           X.obj.map (Q.baseChangeHom (π₁ ≫ τ)).aW.op b := by
     intro t ht
     let m := Q.baseChangeMap t ht
     have hmV : m.aV ≫ aQ.aV = (Q.baseChangeHom (π₁ ≫ τ)).aV :=
-      congrArg BaseSquare.Hom.aV (Q.baseChangeMap_comp_baseChangeHom t ht)
+      congrArg CategoryTheory.Functor.BaseSquare.Hom.aV (Q.baseChangeMap_comp_baseChangeHom t ht)
     have hmW : m.aW ≫ aQ.aW = (Q.baseChangeHom (π₁ ≫ τ)).aW :=
-      congrArg BaseSquare.Hom.aW (Q.baseChangeMap_comp_baseChangeHom t ht)
+      congrArg CategoryTheory.Functor.BaseSquare.Hom.aW (Q.baseChangeMap_comp_baseChangeHom t ht)
     have hwi : Q₂.i ≫ t = m.aV ≫ Qk.i := m.wi
     have hwj : Q₂.j ≫ t = m.aW ≫ Qk.j := m.wj
     constructor
@@ -275,3 +277,4 @@ theorem satisfiesRSFunctor_of_isFormalAlgebraicSpace {X : FppfSheaf B S hS}
   exact ⟨z, hfin j' _ hz₁V.symm, hfin i' _ hz₁W.symm⟩
 
 end AlgebraicGeometry.FormalSpace
+end Stacks

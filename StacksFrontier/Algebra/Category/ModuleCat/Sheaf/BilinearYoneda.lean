@@ -30,7 +30,7 @@ and it is why no quantification over all of `S` has to be inverted.
 @[expose] public noncomputable section
 
 open CategoryTheory Limits CategoryTheory.Sheaf Opposite
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
 
 universe w v u
 
@@ -63,16 +63,16 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 omit [J.HasSheafCompose (forget RingCat.{w})] [J.HasSheafCompose (forget AddCommGrpCat.{w})] in
 /-- An element of `Mor(S, Y ⨯ Z)` is the pair of its two components. -/
 lemma coyoneda_prodObjMk {S Y Z : Sheaf J (Type w)} (a : S ⟶ Y) (b : S ⟶ Z) :
-    Functor.prodObjMk (P := coyoneda.obj (op S)) a b = prod.lift a b := by
-  refine Functor.prodObjMk_ext ?_ ?_ <;>
-    simp only [Functor.map_fst_prodObjMk, Functor.map_snd_prodObjMk] <;> simp
+    CategoryTheory.Functor.prodObjMk (P := coyoneda.obj (op S)) a b = prod.lift a b := by
+  refine CategoryTheory.Functor.prodObjMk_ext ?_ ?_ <;>
+    simp only [CategoryTheory.Functor.map_fst_prodObjMk, CategoryTheory.Functor.map_snd_prodObjMk] <;> simp
 
-variable (q : moduleSheaf R A ⨯ moduleSheaf R B ⟶ moduleSheaf R N)
+variable (q : CategoryTheory.Sheaf.moduleSheaf R A ⨯ CategoryTheory.Sheaf.moduleSheaf R B ⟶ CategoryTheory.Sheaf.moduleSheaf R N)
 
 omit [J.HasSheafCompose (forget RingCat.{w})] in
 /-- On `Mor(S, -)` the induced pairing is composition with `q`. -/
-lemma coyoneda_pairingObj {S : Sheaf J (Type w)} (x : S ⟶ moduleSheaf R A)
-    (y : S ⟶ moduleSheaf R B) :
+lemma coyoneda_pairingObj {S : Sheaf J (Type w)} (x : S ⟶ CategoryTheory.Sheaf.moduleSheaf R A)
+    (y : S ⟶ CategoryTheory.Sheaf.moduleSheaf R B) :
     pairingObj R q (coyoneda.obj (op S)) x y = prod.lift x y ≫ q := by
   rw [pairingObj, coyoneda_prodObjMk]
   rfl
@@ -80,17 +80,17 @@ lemma coyoneda_pairingObj {S : Sheaf J (Type w)} (x : S ⟶ moduleSheaf R A)
 omit [J.HasSheafCompose (forget RingCat.{w})] in
 /-- On `Mor(S, -)` the transported addition is composition with the addition of the sheaf. -/
 lemma coyoneda_moduleAddObj (G : SheafOfModules.{w} R) {S : Sheaf J (Type w)}
-    (x y : S ⟶ moduleSheaf R G) :
-    Sheaf.moduleAddObj R G (coyoneda.obj (op S)) x y = prod.lift x y ≫ moduleAddHom R G := by
-  rw [Sheaf.moduleAddObj, coyoneda_prodObjMk]
+    (x y : S ⟶ CategoryTheory.Sheaf.moduleSheaf R G) :
+    CategoryTheory.Sheaf.moduleAddObj R G (coyoneda.obj (op S)) x y = prod.lift x y ≫ CategoryTheory.Sheaf.moduleAddHom R G := by
+  rw [CategoryTheory.Sheaf.moduleAddObj, coyoneda_prodObjMk]
   rfl
 
 /-- On `Mor(S, -)` the transported scalar action is composition with the action of the sheaf. -/
 lemma coyoneda_moduleSMulObj (G : SheafOfModules.{w} R) {S : Sheaf J (Type w)}
-    (r : S ⟶ Sheaf.ringSheaf R) (x : S ⟶ moduleSheaf R G) :
-    Sheaf.moduleSMulObj R G (coyoneda.obj (op S)) r x =
-      prod.lift r x ≫ moduleSMulHom R G := by
-  rw [Sheaf.moduleSMulObj, coyoneda_prodObjMk]
+    (r : S ⟶ CategoryTheory.Sheaf.ringSheaf R) (x : S ⟶ CategoryTheory.Sheaf.moduleSheaf R G) :
+    CategoryTheory.Sheaf.moduleSMulObj R G (coyoneda.obj (op S)) r x =
+      prod.lift r x ≫ CategoryTheory.Sheaf.moduleSMulHom R G := by
+  rw [CategoryTheory.Sheaf.moduleSMulObj, coyoneda_prodObjMk]
   rfl
 
 /-- **The Yoneda characterisation of bilinearity.** A pairing of the underlying sheaves of sets
@@ -112,28 +112,28 @@ theorem isBilinearPairing_iff_forall_coyoneda :
   rw [isBilinearPairing_iff_squares]
   refine ⟨?_, ?_, ?_, ?_⟩
   · obtain ⟨hal, -, -, -⟩ := (isBilinearPairingObj_iff R q _).1
-      (h ((moduleSheaf R A ⨯ moduleSheaf R A) ⨯ moduleSheaf R B))
+      (h ((CategoryTheory.Sheaf.moduleSheaf R A ⨯ CategoryTheory.Sheaf.moduleSheaf R A) ⨯ CategoryTheory.Sheaf.moduleSheaf R B))
     have e := hal (prod.fst ≫ prod.fst) (prod.fst ≫ prod.snd) prod.snd
     simp only [coyoneda_pairingObj, coyoneda_moduleAddObj] at e
     rw [addLeftSquare, ← e]
     congr 1
     refine prod.hom_ext ?_ ?_ <;> simp [prod_lift_fst_fst_snd]
   · obtain ⟨-, har, -, -⟩ := (isBilinearPairingObj_iff R q _).1
-      (h (moduleSheaf R A ⨯ (moduleSheaf R B ⨯ moduleSheaf R B)))
+      (h (CategoryTheory.Sheaf.moduleSheaf R A ⨯ (CategoryTheory.Sheaf.moduleSheaf R B ⨯ CategoryTheory.Sheaf.moduleSheaf R B)))
     have e := har prod.fst (prod.snd ≫ prod.fst) (prod.snd ≫ prod.snd)
     simp only [coyoneda_pairingObj, coyoneda_moduleAddObj] at e
     rw [addRightSquare, ← e]
     congr 1
     refine prod.hom_ext ?_ ?_ <;> simp [prod_lift_snd_fst_snd]
   · obtain ⟨-, -, hsl, -⟩ := (isBilinearPairingObj_iff R q _).1
-      (h ((Sheaf.ringSheaf R ⨯ moduleSheaf R A) ⨯ moduleSheaf R B))
+      (h ((CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.moduleSheaf R A) ⨯ CategoryTheory.Sheaf.moduleSheaf R B))
     have e := hsl (prod.fst ≫ prod.fst) (prod.fst ≫ prod.snd) prod.snd
     simp only [coyoneda_pairingObj, coyoneda_moduleSMulObj] at e
     rw [smulLeftSquare, ← e]
     congr 1
     refine prod.hom_ext ?_ ?_ <;> simp [prod_lift_fst_fst_snd]
   · obtain ⟨-, -, -, hsr⟩ := (isBilinearPairingObj_iff R q _).1
-      (h (moduleSheaf R A ⨯ (Sheaf.ringSheaf R ⨯ moduleSheaf R B)))
+      (h (CategoryTheory.Sheaf.moduleSheaf R A ⨯ (CategoryTheory.Sheaf.ringSheaf R ⨯ CategoryTheory.Sheaf.moduleSheaf R B)))
     have e := hsr (prod.snd ≫ prod.fst) prod.fst (prod.snd ≫ prod.snd)
     simp only [coyoneda_pairingObj, coyoneda_moduleSMulObj] at e
     rw [smulRightSquare, ← e]

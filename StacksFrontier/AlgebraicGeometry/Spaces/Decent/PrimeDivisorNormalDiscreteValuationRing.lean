@@ -30,20 +30,22 @@ moreover **normal**, and let `Z` be a prime divisor of `X` with generic point `�
 * [Stacks Project, Tag 0EPX](https://stacks.math.columbia.edu/tag/0EPX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /-- **The henselian local ring at the generic point of a prime divisor of a normal space is a
 normal domain.** -/
 theorem PrimeDivisor.isDomain_and_isIntegrallyClosed_genericHenselianLocalRing
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (hNormal : IsNormal B S hS X)
     (Z : PrimeDivisor B S hS X) :
@@ -52,19 +54,19 @@ theorem PrimeDivisor.isDomain_and_isIntegrallyClosed_genericHenselianLocalRing
   set ξ := Z.genericPoint B S hS X
   obtain ⟨E, -, -, -⟩ := exists_affine_elementaryEtaleNeighborhood' B S hS hX hdec ξ
   have hEetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf E.toSpace :=
     (isEtale_iff_presheaf_of_yoneda B S hS E.toSpace).1 E.etale_toSpace
-  have hENormal : _root_.AlgebraicGeometry.IsNormal
+  have hENormal : AlgebraicGeometry.IsNormal
       ((BigFppfOver.toScheme B S hS).obj E.scheme) :=
     (exists_atlas_iff_forall_etale B S hS X
-      (fun T : Scheme.{u} ↦ _root_.AlgebraicGeometry.IsNormal T) hX).mp hNormal
+      (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsNormal T) hX).mp hNormal
       E.scheme E.toSpace hEetale
-  let : _root_.AlgebraicGeometry.IsNormal E.scheme.left.obj := hENormal
+  let : AlgebraicGeometry.IsNormal E.scheme.left.obj := hENormal
   let : IsDomain (E.scheme.left.obj.presheaf.stalk E.point) :=
-    _root_.AlgebraicGeometry.IsNormal.stalk_isDomain E.point
+    AlgebraicGeometry.IsNormal.stalk_isDomain E.point
   let : IsIntegrallyClosed (E.scheme.left.obj.presheaf.stalk E.point) :=
-    _root_.AlgebraicGeometry.IsNormal.stalk_normal E.point
+    AlgebraicGeometry.IsNormal.stalk_normal E.point
   let : IsLocalRing (henselianLocalRing B S hS X hX ξ hdec : Type (u + 1)) :=
     henselianLocalRing_isLocalRing B S hS X hX ξ hdec
   let := stalkAlgebra B S hS X hX ξ hdec E
@@ -76,10 +78,10 @@ theorem PrimeDivisor.isDomain_and_isIntegrallyClosed_genericHenselianLocalRing
 /-- **The henselian local ring at the generic point of a prime divisor of a normal space is a
 discrete valuation ring.** -/
 theorem PrimeDivisor.exists_isDiscreteValuationRing_genericHenselianLocalRing
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
     (hNormal : IsNormal B S hS X) (Z : PrimeDivisor B S hS X) :
     ∃ _ : IsDomain ↥(Z.genericHenselianLocalRing B S hS hX hdec),
       IsDiscreteValuationRing ↥(Z.genericHenselianLocalRing B S hS hX hdec) := by
@@ -98,3 +100,4 @@ theorem PrimeDivisor.exists_isDiscreteValuationRing_genericHenselianLocalRing
 end AlgebraicGeometry.Space
 
 end
+end Stacks

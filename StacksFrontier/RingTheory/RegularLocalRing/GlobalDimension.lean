@@ -63,8 +63,8 @@ most `dim_R(supp M) < ∞`.
 
 namespace Stacks.RegularLocalRing.ShortFreeResolution
 
-open CategoryTheory Limits IsLocalRing ComposableArrows RingTheory.Sequence
-  IsRegularLocalRing Module.IsMaximalCohenMacaulay
+open _root_.CategoryTheory Limits _root_.IsLocalRing ComposableArrows _root_.RingTheory.Sequence
+  _root_.IsRegularLocalRing Module.IsMaximalCohenMacaulay
 
 
 
@@ -150,7 +150,7 @@ that is bounded above contains its supremum. -/
 private lemma exists_isRegular_length_eq_depth {R : Type u} [CommRing R] [IsLocalRing R]
     [IsNoetherianRing R] (M : Type u) [AddCommGroup M] [Module R M] [Module.Finite R M]
     [Nontrivial M] :
-    ∃ (rs : List R) (e : ℕ), (∀ r ∈ rs, r ∈ maximalIdeal R) ∧ IsRegular M rs ∧
+    ∃ (rs : List R) (e : ℕ), (∀ r ∈ rs, r ∈ maximalIdeal R) ∧ RingTheory.Sequence.IsRegular M rs ∧
       rs.length = e ∧ Module.depth R (maximalIdeal R) M = (e : ℕ∞) := by
   classical
   have hne : maximalIdeal R • (⊤ : Submodule R M) ≠ ⊤ := by
@@ -159,7 +159,7 @@ private lemma exists_isRegular_length_eq_depth {R : Type u} [CommRing R] [IsLoca
       Module.Finite.fg_top (by rw [h]) (IsLocalRing.ringJacobson_eq_maximalIdeal R).ge
     exact absurd h0 top_ne_bot
   set T : Set ℕ := {n | ∃ rs : List R, (∀ r ∈ rs, r ∈ maximalIdeal R) ∧
-    IsRegular M rs ∧ rs.length = n} with hT
+    RingTheory.Sequence.IsRegular M rs ∧ rs.length = n} with hT
   have hTne : T.Nonempty := ⟨0, [], by simp, IsRegular.nil R M, rfl⟩
   obtain ⟨D, hD⟩ : ∃ D : ℕ, Module.supportDim R M = (D : WithBot ℕ∞) := by
     have hne_bot : Module.supportDim R M ≠ ⊥ := Module.supportDim_ne_bot_of_nontrivial R M
@@ -220,7 +220,7 @@ public theorem solution {R : Type u} [CommRing R] [IsRegularLocalRing R] {d : �
     (hd : ringKrullDim R ≤ (d : WithBot ℕ∞)) :
     (∀ (M : ModuleCat.{u} R) [Module.Finite R M] (e : ℕ),
         (e : ℕ∞) ≤ Module.depth R (maximalIdeal R) M →
-        ∃ F : ObjectProperty.LeftResolution
+        ∃ F : CategoryTheory.ObjectProperty.LeftResolution
             (fun N : ModuleCat.{u} R => Module.Free R N ∧ Module.Finite R N) M,
           ∀ i, d - e < i → IsZero (F.complex.X i)) ∧
       ∀ M : ModuleCat.{u} R, HasProjectiveDimensionLE M d := by
@@ -236,8 +236,8 @@ public theorem solution {R : Type u} [CommRing R] [IsRegularLocalRing R] {d : �
     by_cases hM : Nontrivial (M : Type u)
     · obtain ⟨rs, e₀, -, -, -, he₀⟩ := exists_isRegular_length_eq_depth (R := R) (M : Type u)
       obtain ⟨S, hSright, hSexact, hSmono, hSepi, hSfin, hSfree, hSleft⟩ :=
-        exists_composableArrows_exact_free_and_isMaximalCohenMacaulay_left
-          (isRegular_and_isRegularLocalRing_quotient_and_isMaximalCohenMacaulay R).2 M hdim he₀
+        Stacks.Module.IsMaximalCohenMacaulay.exists_composableArrows_exact_free_and_isMaximalCohenMacaulay_left
+          (Stacks.IsRegularLocalRing.isRegular_and_isRegularLocalRing_quotient_and_isMaximalCohenMacaulay R).2 M hdim he₀
       have hfree : ∀ X : ModuleCat.{u} R, Module.Free R X → Projective X := fun X _ =>
         ModuleCat.projective_of_free (Module.Free.chooseBasis R X)
       have hproj : ∀ (i : ℕ) (_ : i ≤ (maximalIdeal R).spanFinrank - e₀),
@@ -363,12 +363,12 @@ resolution is the vanishing of its terms in degrees `> d - e`, and `R` having gl
   ega "0 17.3.1" "Sufficiency, partial",
   sga "2 IV 5.3" "partial",
   sga "6 IX 1.5" "partial"]
-public theorem IsRegularLocalRing.exists_leftResolution_free_finite_and_hasProjectiveDimensionLE
+public theorem _root_.Stacks.IsRegularLocalRing.exists_leftResolution_free_finite_and_hasProjectiveDimensionLE
     {R : Type u} [CommRing R] [IsRegularLocalRing R] {d : ℕ}
     (hd : ringKrullDim R ≤ (d : WithBot ℕ∞)) :
     (∀ (M : ModuleCat.{u} R) [Module.Finite R M] (e : ℕ),
-        (e : ℕ∞) ≤ Module.depth R (maximalIdeal R) M →
-        ∃ F : ObjectProperty.LeftResolution
+        (e : ℕ∞) ≤ Stacks.Module.depth R (maximalIdeal R) M →
+        ∃ F : Stacks.CategoryTheory.ObjectProperty.LeftResolution
             (fun N : ModuleCat.{u} R => Module.Free R N ∧ Module.Finite R N) M,
           ∀ i, d - e < i → IsZero (F.complex.X i)) ∧
       ∀ M : ModuleCat.{u} R, HasProjectiveDimensionLE M d :=
@@ -424,7 +424,7 @@ namespace Stacks.RegularLocalRing.GlobalDimension
 
 
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 /-- A natural number is not `⊤` in `WithBot ℕ∞`. Mathlib has `ENat.natCast_ne_top` in `ℕ∞`, but
 no counterpart for `WithBot ℕ∞`, where the goal is closed by neither `norm_cast` nor `simp`. -/
@@ -450,7 +450,7 @@ private lemma isRegularLocalRing_of_projectiveDimension_residueField_ne_top (R :
     (h : projectiveDimension (ModuleCat.of R (ResidueField R)) ≠ ⊤) :
     IsRegularLocalRing R :=
   (IsRegularLocalRing.iff_finrank_cotangentSpace R).mpr <| le_antisymm
-    (finrank_cotangentSpace_le_projectiveDimension_residueField.trans
+    (IsLocalRing.finrank_cotangentSpace_le_projectiveDimension_residueField.trans
       (Module.projectiveDimension_le_ringKrullDim (ResidueField R) h))
     (ringKrullDim_le_finrank_cotangentSpace R)
 
@@ -465,10 +465,10 @@ private lemma iSup_projectiveDimension_eq_finrank_cotangentSpace (R : Type u) [C
     (iSup_le fun M => (projectiveDimension_le_iff M _).mpr
       ((IsRegularLocalRing.exists_leftResolution_free_finite_and_hasProjectiveDimensionLE
         ((IsRegularLocalRing.iff_finrank_cotangentSpace R).mp ‹_›).ge).2 M))
-    (finrank_cotangentSpace_le_projectiveDimension_residueField.trans
+    (IsLocalRing.finrank_cotangentSpace_le_projectiveDimension_residueField.trans
       (le_iSup (f := fun M : ModuleCat.{u} R => projectiveDimension M) _))
 
-open CategoryTheory IsLocalRing in
+open _root_.CategoryTheory _root_.IsLocalRing in
 /-- **Stacks 00OC.** For a Noetherian local ring `R` the five conditions are equivalent: `κ` has
 finite projective dimension, `R` has finite global dimension, `R` is regular, and the global
 dimension equals `dim R`, respectively `dim_κ 𝔪/𝔪²`. -/
@@ -592,7 +592,7 @@ source's final sentence, and together they give `gl dim R = dim R = dim_κ 𝔪/
 `IsLocalRing.CotangentSpace R` over `IsLocalRing.ResidueField R`. The source's two \"moreover\"
 equalities are items (4) and (5) of the list, each of which implies the other three. See the
 module docstring.", ega "0 17.3.1"]
-public theorem isRegularLocalRing_tfae {R : Type u} [CommRing R] [IsLocalRing R]
+public theorem _root_.Stacks.isRegularLocalRing_tfae {R : Type u} [CommRing R] [IsLocalRing R]
     [IsNoetherianRing R] :
     List.TFAE
       [projectiveDimension (ModuleCat.of R (ResidueField R)) ≠ ⊤,

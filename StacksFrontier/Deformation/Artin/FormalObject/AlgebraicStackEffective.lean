@@ -27,36 +27,38 @@ transports along an equivalence over the site
 * [Stacks Project, Tag 07X8](https://stacks.math.columbia.edu/tag/07X8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u w v
 
 namespace Deformation.Artin
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **Every formal object of an algebraic stack is effective** (the essential surjectivity half of
 Stacks 07X8), for an algebraic stack given as a based category over the big fppf site whose
 morphisms live in an arbitrary universe. -/
 theorem essSurj_approximationFunctor_of_isAlgebraicStack
-    (𝒳 : BasedCategory.{v, u + 1} (BigFppfOver B S hS))
-    (h𝒳 : Stack.IsAlgebraicStack.{u, w} B S hS 𝒳) (hp : 𝒳.p.IsFiberedInGroupoids) :
+    (𝒳 : BasedCategory.{v, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
+    (h𝒳 : AlgebraicGeometry.Stack.IsAlgebraicStack.{u, w} B S hS 𝒳) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p)) :
     (approximationFunctor B S hS 𝒳.p hp).EssSurj :=
   essSurj_approximationFunctor_of_equivalenceOver
-    (Stack.AlgebraicStacks.smallModelEquivalenceOver B S hS 𝒳 h𝒳).symm _ hp
+    (AlgebraicGeometry.Stack.AlgebraicStacks.smallModelEquivalenceOver B S hS 𝒳 h𝒳).symm _ hp
     (essSurj_approximationFunctor_algebraicStacks
-      (Stack.AlgebraicStacks.smallModel B S hS 𝒳 h𝒳))
+      (AlgebraicGeometry.Stack.AlgebraicStacks.smallModel B S hS 𝒳 h𝒳))
 
 /-- **Every formal object of an algebraic stack is effective** (Stacks 07X8, essential
 surjectivity), in the vocabulary of effective formal objects of Stacks 07X7. -/
 theorem FormalObject.isEffective_of_isAlgebraicStack_of_isFiberedInGroupoids
-    (𝒳 : BasedCategory.{v, u + 1} (BigFppfOver B S hS))
-    (h𝒳 : Stack.IsAlgebraicStack.{u, w} B S hS 𝒳) (hp : 𝒳.p.IsFiberedInGroupoids)
+    (𝒳 : BasedCategory.{v, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
+    (h𝒳 : AlgebraicGeometry.Stack.IsAlgebraicStack.{u, w} B S hS 𝒳) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p))
     (ξ : FormalObject B S hS 𝒳.p) : FormalObject.IsEffective B S hS 𝒳.p hp ξ :=
   (essSurj_approximationFunctor_of_isAlgebraicStack B S hS 𝒳 h𝒳 hp).mem_essImage ξ
 
 end Deformation.Artin
 
 end
+end Stacks

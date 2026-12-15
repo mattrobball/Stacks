@@ -106,11 +106,13 @@ conditions (1), (3) and (4).
 * [Stacks Project, Tag 05GH](https://stacks.math.columbia.edu/tag/05GH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -119,10 +121,10 @@ universe u
 /-- Noetherianness of schemes transports along an isomorphism: an isomorphism is an open
 immersion, so it carries the locally Noetherian condition, and a homeomorphism carries
 quasi-compactness. -/
-private theorem isNoetherian_of_iso {Y Z : Scheme.{u}} (e : Y ≅ Z)
+private theorem isNoetherian_of_iso {Y Z : AlgebraicGeometry.Scheme.{u}} (e : Y ≅ Z)
     (hY : AlgebraicGeometry.IsNoetherian Y) : AlgebraicGeometry.IsNoetherian Z := by
   have : AlgebraicGeometry.IsNoetherian Y := hY
-  have : IsLocallyNoetherian Z := isLocallyNoetherian_of_isOpenImmersion e.inv
+  have : AlgebraicGeometry.IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion e.inv
   have : CompactSpace Z := e.hom.homeomorph.compactSpace
   exact AlgebraicGeometry.IsNoetherian.mk
 
@@ -140,7 +142,7 @@ Noetherian ring; this is the direction that reads Noetherianness of a presentati
 as Noetherianness of the corresponding quotient of the presenting ring. -/
 @[ega "I 10.6.5" "necessity, discrete case"]
 private theorem isNoetherianRing_of_isNoetherian_of_specIso (R : Type u) [CommRing R]
-    {Y : Scheme.{u}} (e : Y ≅ Spec (.of R)) (hY : AlgebraicGeometry.IsNoetherian Y) :
+    {Y : AlgebraicGeometry.Scheme.{u}} (e : Y ≅ AlgebraicGeometry.Spec (.of R)) (hY : AlgebraicGeometry.IsNoetherian Y) :
     IsNoetherianRing R :=
   AlgebraicGeometry.isNoetherian_Spec.mp (isNoetherian_scheme_of_iso e hY)
 
@@ -148,7 +150,7 @@ private theorem isNoetherianRing_of_isNoetherian_of_specIso (R : Type u) [CommRi
 of a presentation are recognised as Noetherian. -/
 @[ega "I 10.6.5" "special case"]
 private theorem isNoetherian_of_isNoetherianRing_of_specIso (R : Type u) [CommRing R]
-    [IsNoetherianRing R] {Y : Scheme.{u}} (e : Y ≅ Spec (.of R)) :
+    [IsNoetherianRing R] {Y : AlgebraicGeometry.Scheme.{u}} (e : Y ≅ AlgebraicGeometry.Spec (.of R)) :
     AlgebraicGeometry.IsNoetherian Y :=
   isNoetherian_scheme_of_iso e.symm
     (AlgebraicGeometry.isNoetherian_Spec.mpr inferInstance)
@@ -218,7 +220,7 @@ private theorem relative_comp_of_relative {C : Type*} [Category C] {D : Type*} [
   obtain ⟨b, q, p, hpb⟩ := hf.rep g₀
   exact ⟨b, L.map p, q, hpb.map L, hf.property _ _ _ hpb⟩
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A relative morphism property of a morphism of fppf sheaves, taken along the sheafified
 Yoneda embedding, is the same property taken along the universe-lifted Yoneda embedding of its
@@ -228,13 +230,13 @@ is fully faithful and preserves pullbacks. -/
 private theorem relative_uliftYoneda_of_relative_sheafifiedYoneda
     (P : MorphismProperty (BigFppfOver B S hS)) (hP : P.RespectsIso)
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
-    (hf : P.relative (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) f) :
+    (hf : P.relative (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) f) :
     P.relative (uliftYoneda.{u + 1}) f.hom := by
   have : P.RespectsIso := hP
   have h₁ : P.relative
       (GrothendieckTopology.uliftYoneda.{u + 1} (BigFppfOver.topology B S hS)) f :=
     relative_of_natIso
-      (Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)) P hf
+      (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)) P hf
   have h₂ := relative_comp_of_relative
     (GrothendieckTopology.uliftYoneda.{u + 1} (BigFppfOver.topology B S hS))
     (sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))) P h₁
@@ -250,12 +252,12 @@ is stable under base change. -/
 theorem isClosedImmersion_of_isClosedImmersionInto {X Y : FppfSheaf B S hS}
     (f : X ⟶ Y) (hf : IsClosedImmersionInto B S hS f) : IsClosedImmersion B S hS f := by
   let : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   have hQ := relative_uliftYoneda_of_relative_sheafifiedYoneda'
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) hf
   have hrep : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS f.hom := by
     intro U ξ
@@ -267,7 +269,7 @@ theorem isClosedImmersion_of_isClosedImmersionInto {X Y : FppfSheaf B S hS}
   have hstable := MorphismProperty.relative_isStableUnderBaseChange
     (F := uliftYoneda.{u + 1} (C := BigFppfOver B S hS))
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
   exact hstable.of_isPullback (IsPullback.of_hasPullback ξ f.hom).flip hQ
 
@@ -275,7 +277,7 @@ end Transport
 
 /-! ### The four conditions of Stacks 0AKM -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The second half of conditions (3) and (4) of Stacks 0AKM: `X` has *some* presentation as a
 directed colimit of affine schemes over `S` along thickenings, as in Stacks 0AI7, whose stages
@@ -289,7 +291,7 @@ abbrev HasNoetherianAffinePresentation (X : FppfSheaf B S hS) : Prop :=
           Stacks.Thickenings.IsThickening
             ((BigAffineFppf.toScheme B S hS).map (D.map f))) ∧
         Nonempty (X ≅ colimit (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) ∧
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) ∧
         ∀ i : I, AlgebraicGeometry.IsNoetherian
           ((BigAffineFppf.toScheme B S hS).obj (D.obj i))
 
@@ -297,7 +299,7 @@ abbrev HasNoetherianAffinePresentation (X : FppfSheaf B S hS) : Prop :=
 closed immersion into `X`, in the sense of Stacks 0ANP, is a Noetherian scheme. -/
 abbrev HasNoetherianClosedSubschemes (X : FppfSheaf B S hS) : Prop :=
   ∀ (T : BigFppfOver B S hS)
-    (f : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X),
+    (f : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X),
     IsClosedImmersion B S hS f →
       AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B S hS).obj T)
 
@@ -430,12 +432,12 @@ theorem hasNoetherianAffinePresentation_of_hasNoetherianClosedSubschemes
   intro i
   refine hclosed ((BigAffineFppf.inclusion B S hS).obj (D.obj i))
     (colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ eD.inv) ?_
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ eD.inv) ?_
   apply isClosedImmersion_of_isClosedImmersionInto
   refine MorphismProperty.relative_monotone
-    (F := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+    (F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
     (P := MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
     (fun _ _ _ h ↦ h.1) _ (isThickening_colimitι B S hS D hD X eD.symm i)
 
@@ -471,3 +473,4 @@ theorem isNoetherian_tfae (X : FppfSheaf B S hS) :
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

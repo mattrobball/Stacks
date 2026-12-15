@@ -39,6 +39,7 @@ conclusion is then an induction over the tensor product, the elementary case bei
 `l m₀ ∈ I` by definition of `I`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open TensorProduct
@@ -46,6 +47,7 @@ open TensorProduct
 universe u v w
 
 namespace Module.FinitePresentation
+open scoped _root_.Module _root_.Module.FinitePresentation
 
 variable {A : Type u} [CommRing A] {T : Type v} [CommRing T] [Algebra A T]
 variable {M : Type w} [AddCommGroup M] [Module A M]
@@ -144,3 +146,4 @@ theorem Ideal.exists_sum_of_mem_map {A : Type*} [CommRing A] {T : Type*} [CommRi
   rw [(w j).property.choose_spec.2, smul_eq_mul]
 
 end
+end Stacks

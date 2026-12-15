@@ -26,13 +26,13 @@ variable {S : Scheme.{u}}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
-local instance hasPullbacks_presheaf_RestrictionComposablePairs (C : BigFppfSite.{u})
+local instance hasPullbacks_presheaf_RestrictionComposablePairs (C : AlgebraicGeometry.BigFppfSite.{u})
     (hS : C.Contains S) :
-    HasPullbacks ((BigFppfOver C S hS)ᵒᵖ ⥤ Type u) := inferInstance
+    HasPullbacks ((AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 local instance (priority := high) hasPullback_presheaf_RestrictionComposablePairs
-    (C : BigFppfSite.{u})
-    (hS : C.Contains S) {X Y Z : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
+    (C : AlgebraicGeometry.BigFppfSite.{u})
+    (hS : C.Contains S) {X Y Z : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
@@ -42,7 +42,7 @@ local instance (priority := high) hasPullback_presheaf_RestrictionComposablePair
 product of its source and its target, which is the domain of its composition. -/
 noncomputable abbrev restrictionComposablePairs (G : GroupoidScheme S) {X : Over S}
     (p : X ⟶ G.objects) : Over S :=
-  pullback (AlgebraicGeometry.restrictionSource G p) (AlgebraicGeometry.restrictionTarget G p)
+  Limits.pullback (AlgebraicGeometry.restrictionSource G p) (AlgebraicGeometry.restrictionTarget G p)
 
 /-- The first projection of the composable pairs of a restriction: the arrow composed last. -/
 noncomputable abbrev composablePairsFst (G : GroupoidScheme S) {X : Over S}
@@ -62,7 +62,7 @@ noncomputable abbrev composablePairsSnd (G : GroupoidScheme S) {X : Over S}
 the composite in `G` of the two underlying arrows, the first projection being the arrow applied
 last. -/
 noncomputable def restrictionAmbientLift (G : GroupoidScheme S) {X : Over S}
-    (p : X ⟶ G.objects) : restrictionComposablePairs G p ⟶ pullback G.source G.target :=
+    (p : X ⟶ G.objects) : restrictionComposablePairs G p ⟶ Limits.pullback G.source G.target :=
   pullback.lift
     (composablePairsFst G p ≫ AlgebraicGeometry.restrictionArrowsToArrows G p)
     (composablePairsSnd G p ≫ AlgebraicGeometry.restrictionArrowsToArrows G p)
@@ -114,7 +114,7 @@ theorem restrictionAmbientComp_comp_target (G : GroupoidScheme S) {X : Over S}
 /-- The target-lift component of the composite of a composable pair of arrows of a restriction:
 the target-lift of the arrow composed last, together with the ambient composite. -/
 noncomputable def restrictionCompTargetLift (G : GroupoidScheme S) {X : Over S}
-    (p : X ⟶ G.objects) : restrictionComposablePairs G p ⟶ pullback p G.target :=
+    (p : X ⟶ G.objects) : restrictionComposablePairs G p ⟶ Limits.pullback p G.target :=
   pullback.lift (composablePairsFst G p ≫ AlgebraicGeometry.restrictionTarget G p)
     (restrictionAmbientComp G p)
     (by rw [Category.assoc, restrictionAmbientComp_comp_target])
@@ -122,7 +122,7 @@ noncomputable def restrictionCompTargetLift (G : GroupoidScheme S) {X : Over S}
 /-- The source-lift component of the composite of a composable pair of arrows of a restriction:
 the ambient composite, together with the source-lift of the arrow composed first. -/
 noncomputable def restrictionCompSourceLift (G : GroupoidScheme S) {X : Over S}
-    (p : X ⟶ G.objects) : restrictionComposablePairs G p ⟶ pullback G.source p :=
+    (p : X ⟶ G.objects) : restrictionComposablePairs G p ⟶ Limits.pullback G.source p :=
   pullback.lift (restrictionAmbientComp G p)
     (composablePairsSnd G p ≫ AlgebraicGeometry.restrictionSource G p)
     (by rw [restrictionAmbientComp_comp_source, Category.assoc])
@@ -247,7 +247,7 @@ theorem eq_restrictionComposition_of_spec (G : GroupoidScheme S) {X : Over S}
 
 /-- Yoneda carries the square exhibiting the composable pairs of a restriction as a fibre
 product of the source and the target to a cartesian square of presheaves. -/
-theorem isPullback_composablePairsSite (G : GroupoidScheme S) (C : BigFppfSite.{u})
+theorem isPullback_composablePairsSite (G : GroupoidScheme S) (C : AlgebraicGeometry.BigFppfSite.{u})
     (hS : C.Contains S) {X : Over S} (hX : C.Contains X.left) (p : X ⟶ G.objects)
     (hRA : C.Contains (AlgebraicGeometry.restrictionArrows G p).left)
     (hCP : C.Contains (restrictionComposablePairs G p).left) :
@@ -275,11 +275,11 @@ theorem isPullback_composablePairsSite (G : GroupoidScheme S) (C : BigFppfSite.{
 /-- The cartesian square of
 `Stacks.Groupoids.GroupoidScheme.isPullback_composablePairsSite`, read on the cospan of the
 source and the target of the restriction of the realization. -/
-theorem isPullback_composablePairsRealization (G : GroupoidScheme S) (C : BigFppfSite.{u})
+theorem isPullback_composablePairsRealization (G : GroupoidScheme S) (C : AlgebraicGeometry.BigFppfSite.{u})
     (hS : C.Contains S) (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
-    (hP : C.Contains (pullback G.source G.target).left) {X : Over S} (hX : C.Contains X.left)
-    (p : X ⟶ G.objects) (hA : C.Contains (pullback p G.target).left)
-    (hB : C.Contains (pullback G.source p).left)
+    (hP : C.Contains (Limits.pullback G.source G.target).left) {X : Over S} (hX : C.Contains X.left)
+    (p : X ⟶ G.objects) (hA : C.Contains (Limits.pullback p G.target).left)
+    (hB : C.Contains (Limits.pullback G.source p).left)
     (hRA : C.Contains (AlgebraicGeometry.restrictionArrows G p).left)
     (hCP : C.Contains (restrictionComposablePairs G p).left) :
     IsPullback
@@ -291,19 +291,19 @@ theorem isPullback_composablePairsRealization (G : GroupoidScheme S) (C : BigFpp
         (pullback.snd (AlgebraicGeometry.restrictionSource G p)
           (AlgebraicGeometry.restrictionTarget G p))) ≫
         (restrictionArrowsRealizationIso G C hS hU hR hX p hA hB hRA).hom)
-      (GroupoidInAlgebraicSpaces.restrictionSource (G.realization C hS hU hR hP)
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionSource (G.realization C hS hU hR hP)
         (realizationMap G C hS hU hR hP hX p)).hom
-      (GroupoidInAlgebraicSpaces.restrictionTarget (G.realization C hS hU hR hP)
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionTarget (G.realization C hS hU hR hP)
         (realizationMap G C hS hU hR hP hX p)).hom := by
   have e₁ : (restrictionArrowsRealizationIso G C hS hU hR hX p hA hB hRA).inv ≫
       yoneda.map (schemeSiteMap C hS hRA hX (AlgebraicGeometry.restrictionSource G p)) =
-      (GroupoidInAlgebraicSpaces.restrictionSource (G.realization C hS hU hR hP)
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionSource (G.realization C hS hU hR hP)
         (realizationMap G C hS hU hR hP hX p)).hom :=
     (Iso.inv_comp_eq _).2 (restrictionArrowsRealizationIso_hom_comp_source
       G C hS hU hR hP hX p hA hB hRA).symm
   have e₂ : (restrictionArrowsRealizationIso G C hS hU hR hX p hA hB hRA).inv ≫
       yoneda.map (schemeSiteMap C hS hRA hX (AlgebraicGeometry.restrictionTarget G p)) =
-      (GroupoidInAlgebraicSpaces.restrictionTarget (G.realization C hS hU hR hP)
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionTarget (G.realization C hS hU hR hP)
         (realizationMap G C hS hU hR hP hX p)).hom :=
     (Iso.inv_comp_eq _).2 (restrictionArrowsRealizationIso_hom_comp_target
       G C hS hU hR hP hX p hA hB hRA).symm
@@ -318,36 +318,36 @@ theorem isPullback_composablePairsRealization (G : GroupoidScheme S) (C : BigFpp
 of arrows of the restriction of the realization of a groupoid scheme along a represented
 morphism is the space represented by the scheme of composable pairs of the restriction of the
 groupoid scheme. -/
-noncomputable def composablePairsRealizationIso (G : GroupoidScheme S) (C : BigFppfSite.{u})
+noncomputable def composablePairsRealizationIso (G : GroupoidScheme S) (C : AlgebraicGeometry.BigFppfSite.{u})
     (hS : C.Contains S) (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
-    (hP : C.Contains (pullback G.source G.target).left) {X : Over S} (hX : C.Contains X.left)
-    (p : X ⟶ G.objects) (hA : C.Contains (pullback p G.target).left)
-    (hB : C.Contains (pullback G.source p).left)
+    (hP : C.Contains (Limits.pullback G.source G.target).left) {X : Over S} (hX : C.Contains X.left)
+    (p : X ⟶ G.objects) (hA : C.Contains (Limits.pullback p G.target).left)
+    (hB : C.Contains (Limits.pullback G.source p).left)
     (hRA : C.Contains (AlgebraicGeometry.restrictionArrows G p).left)
     (hCP : C.Contains (restrictionComposablePairs G p).left) :
     yoneda.obj (schemeSiteObject C hS hCP) ≅
-      (AlgebraicSpaces.fiberProduct C S hS
-        (GroupoidInAlgebraicSpaces.restrictionSource (G.realization C hS hU hR hP)
+      (AlgebraicGeometry.AlgebraicSpaces.fiberProduct C S hS
+        (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionSource (G.realization C hS hU hR hP)
           (realizationMap G C hS hU hR hP hX p))
-        (GroupoidInAlgebraicSpaces.restrictionTarget (G.realization C hS hU hR hP)
+        (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionTarget (G.realization C hS hU hR hP)
           (realizationMap G C hS hU hR hP hX p))).obj :=
   (isPullback_composablePairsRealization G C hS hU hR hP hX p hA hB hRA hCP).isoIsPullback _ _
     (IsPullback.of_hasPullback _ _)
 
 /-- The identification of the composable pairs carries the first projection of the space-level
 fibre product to the Yoneda image of the first projection of the scheme of composable pairs. -/
-theorem composablePairsRealizationIso_hom_comp_fst (G : GroupoidScheme S) (C : BigFppfSite.{u})
+theorem composablePairsRealizationIso_hom_comp_fst (G : GroupoidScheme S) (C : AlgebraicGeometry.BigFppfSite.{u})
     (hS : C.Contains S) (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
-    (hP : C.Contains (pullback G.source G.target).left) {X : Over S} (hX : C.Contains X.left)
-    (p : X ⟶ G.objects) (hA : C.Contains (pullback p G.target).left)
-    (hB : C.Contains (pullback G.source p).left)
+    (hP : C.Contains (Limits.pullback G.source G.target).left) {X : Over S} (hX : C.Contains X.left)
+    (p : X ⟶ G.objects) (hA : C.Contains (Limits.pullback p G.target).left)
+    (hB : C.Contains (Limits.pullback G.source p).left)
     (hRA : C.Contains (AlgebraicGeometry.restrictionArrows G p).left)
     (hCP : C.Contains (restrictionComposablePairs G p).left) :
     (composablePairsRealizationIso G C hS hU hR hP hX p hA hB hRA hCP).hom ≫
-        (GroupoidInAlgebraicSpaces.fiberProductFst
-          (GroupoidInAlgebraicSpaces.restrictionSource (G.realization C hS hU hR hP)
+        (AlgebraicGeometry.GroupoidInAlgebraicSpaces.fiberProductFst
+          (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionSource (G.realization C hS hU hR hP)
             (realizationMap G C hS hU hR hP hX p))
-          (GroupoidInAlgebraicSpaces.restrictionTarget (G.realization C hS hU hR hP)
+          (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionTarget (G.realization C hS hU hR hP)
             (realizationMap G C hS hU hR hP hX p))).hom =
       yoneda.map (schemeSiteMap C hS hCP hRA
         (pullback.fst (AlgebraicGeometry.restrictionSource G p)
@@ -360,18 +360,18 @@ theorem composablePairsRealizationIso_hom_comp_fst (G : GroupoidScheme S) (C : B
 /-- The identification of the composable pairs carries the second projection of the space-level
 fibre product to the Yoneda image of the second projection of the scheme of composable
 pairs. -/
-theorem composablePairsRealizationIso_hom_comp_snd (G : GroupoidScheme S) (C : BigFppfSite.{u})
+theorem composablePairsRealizationIso_hom_comp_snd (G : GroupoidScheme S) (C : AlgebraicGeometry.BigFppfSite.{u})
     (hS : C.Contains S) (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
-    (hP : C.Contains (pullback G.source G.target).left) {X : Over S} (hX : C.Contains X.left)
-    (p : X ⟶ G.objects) (hA : C.Contains (pullback p G.target).left)
-    (hB : C.Contains (pullback G.source p).left)
+    (hP : C.Contains (Limits.pullback G.source G.target).left) {X : Over S} (hX : C.Contains X.left)
+    (p : X ⟶ G.objects) (hA : C.Contains (Limits.pullback p G.target).left)
+    (hB : C.Contains (Limits.pullback G.source p).left)
     (hRA : C.Contains (AlgebraicGeometry.restrictionArrows G p).left)
     (hCP : C.Contains (restrictionComposablePairs G p).left) :
     (composablePairsRealizationIso G C hS hU hR hP hX p hA hB hRA hCP).hom ≫
-        (GroupoidInAlgebraicSpaces.fiberProductSnd
-          (GroupoidInAlgebraicSpaces.restrictionSource (G.realization C hS hU hR hP)
+        (AlgebraicGeometry.GroupoidInAlgebraicSpaces.fiberProductSnd
+          (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionSource (G.realization C hS hU hR hP)
             (realizationMap G C hS hU hR hP hX p))
-          (GroupoidInAlgebraicSpaces.restrictionTarget (G.realization C hS hU hR hP)
+          (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionTarget (G.realization C hS hU hR hP)
             (realizationMap G C hS hU hR hP hX p))).hom =
       yoneda.map (schemeSiteMap C hS hCP hRA
         (pullback.snd (AlgebraicGeometry.restrictionSource G p)

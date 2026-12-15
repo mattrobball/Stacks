@@ -72,7 +72,7 @@ only the cases where the group vanishes outright
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample Stacks.AmpleTheory
 
 universe u
@@ -91,7 +91,7 @@ kernel. Its monomorphism instance is applied by hand: `AlgebraicGeometry.Scheme.
 `def`, so instance search does not see the zero morphisms of the category of sheaves of modules
 through it. -/
 theorem isCoherent_idealSheaf [IsClosedImmersion i] [IsLocallyNoetherian X] :
-    (Stacks.ClosedImmersion.idealSheaf i.toLRSHom.toShHom).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (Stacks.ClosedImmersion.idealSheaf i.toLRSHom.toShHom)) :=
   @Stacks.AlgebraicGeometry.CoherentSubquotients.isCoherent_of_mono X _
     (SheafOfModules.unit X.ringCatSheaf)
     (Stacks.ClosedImmersion.idealSheaf i.toLRSHom.toShHom)
@@ -115,7 +115,7 @@ theorem isZero_h1_idealSheaf_tensorPowModule_of_eventualTwistVanishing [IsClosed
     [IsLocallyNoetherian X]
     (h : AlgebraicGeometry.Scheme.Modules.HasEventualTwistCohomologyVanishing L) :
     ∀ n : ℕ, 1 ≤ n → ∃ m : ℕ, 1 ≤ m ∧ n ∣ m ∧
-      IsZero (((moduleGlobalSections X).rightDerived 1).obj
+      IsZero (((AlgebraicGeometry.moduleGlobalSections X).rightDerived 1).obj
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj
             (Stacks.ClosedImmersion.idealSheaf i.toLRSHom.toShHom)).obj
@@ -125,7 +125,7 @@ theorem isZero_h1_idealSheaf_tensorPowModule_of_eventualTwistVanishing [IsClosed
   refine ⟨n * max n₀ 1, Nat.one_le_iff_ne_zero.mpr (Nat.mul_ne_zero (by omega) (by omega)),
     Dvd.intro _ rfl, ?_⟩
   refine (hn₀ (n * max n₀ 1) 1 ?_ Nat.one_pos).of_iso
-    (((moduleGlobalSections X).rightDerived 1).mapIso
+    (((AlgebraicGeometry.moduleGlobalSections X).rightDerived 1).mapIso
       (Stacks.RelativeVeryAmple.tensorModulesMapIso X (Iso.refl _)
         (Stacks.PowerFamilyBridge.invertibleTensorPowerModuleIso X L
           ((n * max n₀ 1 : ℕ) : ℤ))).symm)
@@ -154,7 +154,7 @@ theorem isZero_h1_idealSheaf_tensorPowModule_of_isAmple {R : Type u} [CommRing R
     [IsNoetherianRing R] (f : X ⟶ Spec (.of R)) [IsProper f] [IsClosedImmersion i]
     (hL : IsAmple X L) :
     ∀ n : ℕ, 1 ≤ n → ∃ m : ℕ, 1 ≤ m ∧ n ∣ m ∧
-      IsZero (((moduleGlobalSections X).rightDerived 1).obj
+      IsZero (((AlgebraicGeometry.moduleGlobalSections X).rightDerived 1).obj
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj
             (Stacks.ClosedImmersion.idealSheaf i.toLRSHom.toShHom)).obj

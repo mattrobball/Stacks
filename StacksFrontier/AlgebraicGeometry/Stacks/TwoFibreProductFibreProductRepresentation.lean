@@ -73,26 +73,28 @@ on `AlgebraicGeometry.isAlgebraicSpace_of_isPullback`.
 * [Stacks Project, Tag 05UJ](https://stacks.math.columbia.edu/tag/05UJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section FibredInGroupoids
 
-variable (𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
   (F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (eF : StacksRepresentableCFG.EquivalenceOver
-    𝒳.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+    𝒳.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
   (eG : StacksRepresentableCFG.EquivalenceOver
-    𝒴.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+    𝒴.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
   (eH : StacksRepresentableCFG.EquivalenceOver
-    𝒵.val.p (presheafOfCategories (H ⋙ typeToCat)).p)
+    𝒵.val.p (CategoryTheory.presheafOfCategories (H ⋙ typeToCat)).p)
   (f : 𝒳 ⟶ 𝒵) (g : 𝒴 ⟶ 𝒵)
 
 include eF eG in
@@ -100,19 +102,19 @@ include eF eG in
 by algebraic spaces and whose target is a stack is fibred in setoids. -/
 theorem isFiberedInSetoids_twoFibreProductStructureFunctor
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
-    (h𝒵 : Functor.IsStack 𝒵.val.p (BigFppfOver.topology B S hS)) :
-    (twoFibreProductStructureFunctor B S hS 𝒳 𝒴 𝒵 f g).IsFiberedInSetoids := by
-  have h𝒳 : 𝒳.val.p.IsStackInSetoids (BigFppfOver.topology B S hS) :=
+    (h𝒵 : CategoryTheory.Functor.IsStack 𝒵.val.p (BigFppfOver.topology B S hS)) :
+    (CategoryTheory.Functor.IsFiberedInSetoids (twoFibreProductStructureFunctor B S hS 𝒳 𝒴 𝒵 f g)) := by
+  have h𝒳 : (CategoryTheory.Functor.IsStackInSetoids 𝒳.val.p (BigFppfOver.topology B S hS)) :=
     isStackInSetoids_of_isRepresentableByAlgebraicSpace B S hS 𝒳 ⟨F, hF, ⟨eF⟩⟩
-  have h𝒴 : 𝒴.val.p.IsStackInSetoids (BigFppfOver.topology B S hS) :=
+  have h𝒴 : (CategoryTheory.Functor.IsStackInSetoids 𝒴.val.p (BigFppfOver.topology B S hS)) :=
     isStackInSetoids_of_isRepresentableByAlgebraicSpace B S hS 𝒴 ⟨G, hG, ⟨eG⟩⟩
-  have hstack := Functor.isStackInSetoids_twoFibreProduct_of_isStackInSetoids
+  have hstack := CategoryTheory.Functor.isStackInSetoids_twoFibreProduct_of_isStackInSetoids
     (BigFppfOver.topology B S hS) h𝒳 h𝒴 h𝒵
-    (Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒵.property
-      (CatFiberedInGroupoids.homFunctor_comp_p f))
-    (Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒵.property
-      (CatFiberedInGroupoids.homFunctor_comp_p g))
-  exact ⟨(CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt.property,
+    (CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒵.property
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f))
+    (CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒵.property
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g))
+  exact ⟨(CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt.property,
     hstack.fiber_isThin⟩
 
 include eH in
@@ -120,10 +122,10 @@ include eH in
 product of the representing presheaves.** -/
 theorem nonempty_equivalenceOver_twoFibreProduct_fibreProduct
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
-    (h𝒵 : Functor.IsStack 𝒵.val.p (BigFppfOver.topology B S hS)) :
+    (h𝒵 : CategoryTheory.Functor.IsStack 𝒵.val.p (BigFppfOver.topology B S hS)) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
       (twoFibreProductStructureFunctor B S hS 𝒳 𝒴 𝒵 f g)
-      (presheafOfCategories (Presheaf.fibreProduct
+      (CategoryTheory.presheafOfCategories (CategoryTheory.Presheaf.fibreProduct
         (representingMap B S hS 𝒳 𝒵 F H eF eH f)
         (representingMap B S hS 𝒴 𝒵 G H eG eH g) ⋙ typeToCat)).p) := by
   let hset := isFiberedInSetoids_twoFibreProductStructureFunctor B S hS 𝒳 𝒴 𝒵 F G eF eG f g
@@ -140,7 +142,7 @@ end FibredInGroupoids
 
 /-- The sieve-indexed stack condition of an algebraic stack. -/
 theorem isStack_of_algebraicStacks (𝒜 : AlgebraicStacks.{u, w} B S hS) :
-    Functor.IsStack 𝒜.val.val.p (BigFppfOver.topology B S hS) := by
+    CategoryTheory.Functor.IsStack 𝒜.val.val.p (BigFppfOver.topology B S hS) := by
   obtain ⟨-, hst, -⟩ := 𝒜.property
   exact hst.1
 
@@ -149,11 +151,11 @@ section Stacks
 variable {𝒜 ℬ 𝒞 : AlgebraicStacks.{u, w} B S hS}
   (A Bp C : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (eA : StacksRepresentableCFG.EquivalenceOver
-    𝒜.val.val.p (presheafOfCategories (A ⋙ typeToCat)).p)
+    𝒜.val.val.p (CategoryTheory.presheafOfCategories (A ⋙ typeToCat)).p)
   (eB : StacksRepresentableCFG.EquivalenceOver
-    ℬ.val.val.p (presheafOfCategories (Bp ⋙ typeToCat)).p)
+    ℬ.val.val.p (CategoryTheory.presheafOfCategories (Bp ⋙ typeToCat)).p)
   (eC : StacksRepresentableCFG.EquivalenceOver
-    𝒞.val.val.p (presheafOfCategories (C ⋙ typeToCat)).p)
+    𝒞.val.val.p (CategoryTheory.presheafOfCategories (C ⋙ typeToCat)).p)
 
 include eA eB eC in
 /-- **The canonical 2-fibre product of algebraic stacks represented by algebraic spaces is
@@ -163,7 +165,7 @@ theorem nonempty_equivalenceOver_twoFibreProductSquare_fibreProduct
     (a : 𝒜 ⟶ 𝒞) (b : ℬ ⟶ 𝒞) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
       (AlgebraicStacks.twoFibreProductSquare B S hS a b).pt.val.val.p
-      (presheafOfCategories (Presheaf.fibreProduct
+      (CategoryTheory.presheafOfCategories (CategoryTheory.Presheaf.fibreProduct
         (representingMap B S hS 𝒜.val 𝒞.val A C eA eC a.hom)
         (representingMap B S hS ℬ.val 𝒞.val Bp C eB eC b.hom) ⋙ typeToCat)).p) :=
   nonempty_equivalenceOver_twoFibreProduct_fibreProduct B S hS 𝒜.val ℬ.val 𝒞.val A Bp C
@@ -181,7 +183,7 @@ theorem exists_representation_isPullback_twoFibreProductSquare
     ∃ (Kp : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
       (eK : StacksRepresentableCFG.EquivalenceOver
         (AlgebraicStacks.twoFibreProductSquare B S hS a b).pt.val.val.p
-        (presheafOfCategories (Kp ⋙ typeToCat)).p),
+        (CategoryTheory.presheafOfCategories (Kp ⋙ typeToCat)).p),
       IsAlgebraicSpace B S hS Kp ∧
         IsPullback
           (representingMap B S hS
@@ -195,7 +197,7 @@ theorem exists_representation_isPullback_twoFibreProductSquare
   obtain ⟨eK⟩ := nonempty_equivalenceOver_twoFibreProductSquare_fibreProduct B S hS
     A Bp C eA eB eC hA hB a b
   let : (twoFibreProductStructureFunctor B S hS 𝒜.val ℬ.val 𝒞.val a.hom b.hom).IsFibered :=
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
       a.hom b.hom).pt.property.isFibered
   have hpb := isPullback_representingMap_twoFibreProductSquare B S hS 𝒜.val ℬ.val 𝒞.val
     A Bp C eA eB eC a.hom b.hom _ eK
@@ -207,3 +209,4 @@ end Stacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

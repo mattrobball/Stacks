@@ -28,6 +28,7 @@ is an isomorphism for every `L`.
 * [Stacks Project, Tag 07A4](https://stacks.math.columbia.edu/tag/07A4)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
@@ -35,16 +36,17 @@ attribute [-instance] SheafOfModules.hasBinBiprod
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
-  (hZ : B.Contains (⊤_ Scheme.{u})) (f : X ⟶ Y)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (f : X ⟶ Y)
   (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
   (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
 
@@ -65,12 +67,12 @@ theorem isIso_quasicoherentDerivedCompareWithPullbackTensor_of_exactPairing
   let := quasicoherentDerivedMonoidal Y
   let := hF
   let := p
-  let := ExactPairing.map (quasicoherentDerivedModulePullback f) K K'
+  let := CategoryTheory.ExactPairing.map (quasicoherentDerivedModulePullback f) K K'
   let D := quasicoherentDualityData hZ f hXqc hXqs hYqs
   have hπ : ∀ K₀, D.projectionFormulaTwoSquare K₀ =
-      ProjectionFormula.projection (quasicoherentDerivedModulePullback f) D.adj K₀ := fun K₀ =>
+      CategoryTheory.ProjectionFormula.projection (quasicoherentDerivedModulePullback f) D.adj K₀ := fun K₀ =>
     NatTrans.ext (funext fun E =>
-      ProjectionFormula.adjunctionTensorMap_eq_projection_app _ D.adj
+      CategoryTheory.ProjectionFormula.adjunctionTensorMap_eq_projection_app _ D.adj
         D.tensorPullbackComparison (fun X K => (hδ K X).symm) E K₀)
   refine D.isIso_compareWithPullbackTensor_of_mateEquiv
     (quasicoherentDualityAdjunction hZ f hXqc hXqs hYqs)
@@ -80,7 +82,7 @@ theorem isIso_quasicoherentDerivedCompareWithPullbackTensor_of_exactPairing
   change _ = inv (D.projectionFormulaTwoSquare K)
   apply IsIso.eq_inv_of_inv_hom_id
   rw [hπ K, hπ K']
-  exact ProjectionFormula.mateEquiv_projection_comp_projection _ D.adj K K'
+  exact CategoryTheory.ProjectionFormula.mateEquiv_projection_comp_projection _ D.adj K K'
 
 /-- **The map of Stacks 0E5P is invertible at a dualizable object**: if `K` has a dual `K'` in
 `D_QCoh(𝒪_Y)`, then `Lf^*K ⊗^L a(L) ⟶ a(K ⊗^L L)` is an isomorphism for every `L`, derived
@@ -98,3 +100,4 @@ theorem isIso_quasicoherentDerivedCompareWithPullbackTensor_of_exactPairing'
 end AlgebraicGeometry.Space
 
 end
+end Stacks

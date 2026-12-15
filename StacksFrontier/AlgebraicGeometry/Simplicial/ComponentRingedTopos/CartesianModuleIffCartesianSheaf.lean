@@ -29,9 +29,10 @@ its underlying sheaf of sets is cartesian (Stacks 07TF (1)).
 * [Stacks Project, Tag 09WF](https://stacks.math.columbia.edu/tag/09WF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -56,10 +57,10 @@ theorem isIso_fiberTransitionModules_iff_cartesianModuleIffCartesianSheaf
         ((S.restrictTransition φ).app (Sheaf.moduleSheaf.{u, u, u} (S.totalRingSheaf O) M)) := by
     rw [← S.fiberTransition_adj φ (Sheaf.moduleSheaf.{u, u, u} (S.totalRingSheaf O) M),
       Equiv.symm_apply_apply]
-  have hη := Iso.isIso_hom ((RingedToposHom.pullbackUnitUnderlyingIso
+  have hη := Iso.isIso_hom ((AlgebraicGeometry.RingedToposHom.pullbackUnitUnderlyingIso
     (S.transitionRingedToposHom O φ)).app
       ((S.componentModuleRestriction (S.totalRingSheaf O) m).obj M))
-  have e : (RingedToposHom.pullbackUnitUnderlyingIso
+  have e : (AlgebraicGeometry.RingedToposHom.pullbackUnitUnderlyingIso
         (S.transitionRingedToposHom O φ)).hom.app
           ((S.componentModuleRestriction (S.totalRingSheaf O) m).obj M) ≫
         (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -69,7 +70,7 @@ theorem isIso_fiberTransitionModules_iff_cartesianModuleIffCartesianSheaf
         ((Sheaf.moduleSheafFunctor
           (Stacks.SheafOfModules.Tensor.ringSheaf (S.componentRingedTopos O m).O)).map
             (S.restrictTransitionModulesApp O φ M)) :=
-    open RingedToposHom in
+    open _root_.Stacks.AlgebraicGeometry.RingedToposHom in
     moduleSheafFunctor_map_pullbackAdjPushforward_homEquiv_symm_ringedToposMorphismAdjunction
       (S.transitionRingedToposHom O φ) _ _ (S.restrictTransitionModulesApp O φ M)
   have hiff : IsIso (((S.transitionRingedToposHom O φ).toToposHom.adj.homEquiv _ _).symm
@@ -100,3 +101,4 @@ theorem isCartesianModule_iff_isCartesianSheaf_cartesianModuleIffCartesianSheaf
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

@@ -99,7 +99,7 @@ variable {F : Type w} [Field F] (W : WeilData k F)
 /-- Pullback along the first projection of `Spec k ×_k Spec k` is bijective. -/
 theorem pull_fst_point_bijective :
     Function.Bijective (W.pull (fst (point k) (point k))) := by
-  refine Function.bijective_iff_has_inverse.mpr ⟨W.pull (diag (point k)), fun a ↦ ?_, fun a ↦ ?_⟩
+  refine Function.bijective_iff_has_inverse.mpr ⟨W.pull (WeilCohomology.SmoothProjectiveScheme.diag (point k)), fun a ↦ ?_, fun a ↦ ?_⟩
   · rw [← AlgHom.comp_apply, ← W.pull_comp, diag_fst_point, W.pull_id, AlgHom.id_apply]
   · rw [← AlgHom.comp_apply, ← W.pull_comp, fst_diag_point, W.pull_id, AlgHom.id_apply]
 

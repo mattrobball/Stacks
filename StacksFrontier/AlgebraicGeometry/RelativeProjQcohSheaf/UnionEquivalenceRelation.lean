@@ -230,7 +230,7 @@ theorem unionRel_iff_cofinallyEqual {x y : PositiveQuadruple f A} :
     fun hxy => UnionRel.equivalent (Quadruple.equivalent_of_cofinallyEqual hxy)⟩
 
 /-- The relation `UnionRel` defining the union of the display 01NX is an equivalence relation. -/
-theorem unionRel_equivalence : Equivalence (UnionRel (f := f) (A := A)) where
+theorem unionRel_equivalence : _root_.Equivalence (UnionRel (f := f) (A := A)) where
   refl x := unionRel_iff_cofinallyEqual.mpr (cofinallyEqual_equivalence.refl x)
   symm hxy :=
     unionRel_iff_cofinallyEqual.mpr

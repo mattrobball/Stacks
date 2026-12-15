@@ -110,15 +110,17 @@ constructions that are both reached through the `structureRingSheaf` spelling.
 * [Stacks Project, Tag 0855](https://stacks.math.columbia.edu/tag/0855)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The two constructions of `ℐⁿ` agree -/
 
@@ -212,3 +214,4 @@ theorem idealSheafPowPushforward_one {X Y : AlgebraicSpaces B S hS} (π : Y ⟶ 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

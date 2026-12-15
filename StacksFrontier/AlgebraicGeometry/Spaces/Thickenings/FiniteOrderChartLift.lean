@@ -24,15 +24,17 @@ of the surjectivity `Γ(X, 𝒪_X) → Γ(G, 𝒪_G)` of Stacks 05ZQ, in the fin
 
 * [Stacks Project, Tag 05ZQ](https://stacks.math.columbia.edu/tag/05ZQ)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 
 /-- A cartesian square of represented presheaves is a cartesian square of schemes. -/
@@ -51,29 +53,29 @@ lemma appTop_comp_eq {P Q Q' W : BigFppfOver B S hS} (f : P ⟶ Q) (g : Q ⟶ W)
         ((BigFppfOver.toScheme B S hS).map g).appTop.hom =
       ((BigFppfOver.toScheme B S hS).map f').appTop.hom.comp
         ((BigFppfOver.toScheme B S hS).map g').appTop.hom := by
-  rw [← CommRingCat.hom_comp, ← CommRingCat.hom_comp, ← Scheme.Hom.comp_appTop,
-    ← Scheme.Hom.comp_appTop, ← Functor.map_comp, ← Functor.map_comp, h]
+  rw [← CommRingCat.hom_comp, ← CommRingCat.hom_comp, ← AlgebraicGeometry.Scheme.Hom.comp_appTop,
+    ← AlgebraicGeometry.Scheme.Hom.comp_appTop, ← Functor.map_comp, ← Functor.map_comp, h]
 
 /-- A cartesian square of represented presheaves whose corners `Q`, `R'`, `W` are affine gives a
 pushout square of the rings of global functions. -/
 lemma isPushout_ofHom_appTop {P Q R' W : BigFppfOver B S hS}
     {f : P ⟶ Q} {g : P ⟶ R'} {h : Q ⟶ W} {k : R' ⟶ W}
     (sq : IsPullback (yoneda.map f) (yoneda.map g) (yoneda.map h) (yoneda.map k))
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Q)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj R')]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W)] :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Q)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj R')]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)] :
     IsPushout (CommRingCat.ofHom ((BigFppfOver.toScheme B S hS).map h).appTop.hom)
       (CommRingCat.ofHom ((BigFppfOver.toScheme B S hS).map k).appTop.hom)
       (CommRingCat.ofHom ((BigFppfOver.toScheme B S hS).map f).appTop.hom)
       (CommRingCat.ofHom ((BigFppfOver.toScheme B S hS).map g).appTop.hom) :=
-  isPushout_appTop_of_isPullback (isPullback_toScheme_of_isPullback_yoneda B S hS sq)
+  AlgebraicGeometry.isPushout_appTop_of_isPullback (isPullback_toScheme_of_isPullback_yoneda B S hS sq)
 
 /-- The ring map on global functions of `f ≫ g` is that of `g` followed by that of `f`. -/
 lemma appTop_hom_comp {P Q W : BigFppfOver B S hS} (f : P ⟶ Q) (g : Q ⟶ W) :
     ((BigFppfOver.toScheme B S hS).map (f ≫ g)).appTop.hom =
       ((BigFppfOver.toScheme B S hS).map f).appTop.hom.comp
         ((BigFppfOver.toScheme B S hS).map g).appTop.hom := by
-  rw [Functor.map_comp, Scheme.Hom.comp_appTop, CommRingCat.hom_comp]
+  rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp]
 
 /-- If `f ≫ g = 𝟙 P`, the ring map on global functions of `g` followed by that of `f` is the
 identity. -/
@@ -122,14 +124,14 @@ surjective étale chart with `V` affine and `U = V ×_X G`. Then every regular f
 pair of maps into `V` agreeing over `X` are equal. -/
 theorem exists_lift_invariant_of_isFiniteOrderThickening
     (X : AlgebraicSpaces B S hS) (G : Subfunctor X.obj) (hG : IsFiniteOrderThickening B S hS X G)
-    {TG : BigFppfOver B S hS} (hTG : IsAffine ((BigFppfOver.toScheme B S hS).obj TG))
+    {TG : BigFppfOver B S hS} (hTG : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj TG))
     (eG : G.toFunctor ≅ yoneda.obj TG)
-    {V : BigFppfOver B S hS} (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    {V : BigFppfOver B S hS} (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (φ : yoneda.obj V ⟶ X.obj)
     (hφs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
     (hφe : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
     {U : BigFppfOver B S hS} (ιU : U ⟶ V) (πU : U ⟶ TG)
     (sqU : IsPullback (yoneda.map ιU) (yoneda.map πU ≫ eG.inv) φ G.ι)
     (a : Γ((BigFppfOver.toScheme B S hS).obj TG, ⊤)) :
@@ -150,8 +152,8 @@ theorem exists_lift_invariant_of_isFiniteOrderThickening
   have hιci :
       _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map ιU) :=
     hGt.1.2.property φ pU ιU sqU'
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U) :=
-    isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map ιU)
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) :=
+    AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map ιU)
   have sqUT : IsPullback (yoneda.map ιU) (yoneda.map πU) φ (eG.inv ≫ G.ι) :=
     sqU'.flip.of_iso (Iso.refl _) (Iso.refl _) eG (Iso.refl _) (by simp) (by simp [hpU])
       (by simp) (by simp)
@@ -166,7 +168,7 @@ theorem exists_lift_invariant_of_isFiniteOrderThickening
   have hpb : IsPullback (yoneda.map p₁) (yoneda.map p₂) φ φ := hrep.isPullback' φ
   have hp₂et : _root_.AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p₂) :=
     hφe.property_snd φ
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj R) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj R) :=
     isAffine_of_isPullback_of_isThickening B S hS hGt hGaff hV φ p₁ p₂ hpb
   let T := hrep.pullback (yoneda.map p₁ ≫ φ)
   let v : T ⟶ V := hrep.fst' (yoneda.map p₁ ≫ φ)
@@ -186,8 +188,8 @@ theorem exists_lift_invariant_of_isFiniteOrderThickening
     exists_thickening_chart_pullback_subfunctor B S hS hGt T (yoneda.map v ≫ φ)
   have := hjR.1
   have := hjT.1
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj R₀) :=
-    isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map jR)
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj R₀) :=
+    AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map jR)
   obtain ⟨m₁, hm₁q, hm₁j, Q₁⟩ := exists_reduction_hom B S hS p₁ rfl sqU' sqR
   obtain ⟨m₂, hm₂q, hm₂j, Q₂⟩ := exists_reduction_hom B S hS p₂ hpb.w.symm sqU' sqR
   obtain ⟨ē₁₂, hē₁₂q, hē₁₂j, -⟩ := exists_reduction_hom B S hS e₁₂
@@ -217,9 +219,9 @@ theorem exists_lift_invariant_of_isFiniteOrderThickening
     ((IsPullback.of_bot hO' (by rw [hūq, Functor.map_comp, Category.assoc, hm₁q, hē₁₂q])
         sqU').of_iso (Iso.refl _) (Iso.refl _) (Iso.refl _) eG (by simp) (by simp)
       (by simp [hqR]) (by simp [hpU])).flip
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀) :=
     .of_isPullback (isPullback_toScheme_of_isPullback_yoneda B S hS hP2T)
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) :=
     Stacks.Thickenings.isAffine_of_isThickening hjT
   obtain ⟨U₁, j₁, p₁', sq₁, hj₁⟩ := exists_nthOrderThickening_chart_pullback B S hS hn V φ
     ((isEtale_iff_presheaf_of_yoneda B S hS φ).1 (isEtale_of_presheaf_etale B S hS hφe))
@@ -238,11 +240,11 @@ theorem exists_lift_invariant_of_isFiniteOrderThickening
         (inv m)).appTop.hom) fun x => by
           rw [← RingHom.comp_apply, appTop_comp_eq_id B S hS _ _ (IsIso.inv_hom_id m),
             RingHom.id_apply]
-  have hsurjB := (IsClosedImmersion.isAffine_surjective_of_isAffine
+  have hsurjB := (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine
     ((BigFppfOver.toScheme B S hS).map ιU)).2
-  have hsurjC := (IsClosedImmersion.isAffine_surjective_of_isAffine
+  have hsurjC := (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine
     ((BigFppfOver.toScheme B S hS).map jR)).2
-  have hsurjD := (IsClosedImmersion.isAffine_surjective_of_isAffine
+  have hsurjD := (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine
     ((BigFppfOver.toScheme B S hS).map jT)).2
   have hKs := GoodDiagramKer.ker_eq_map_of_isPushout_of_surjective _ _ _ _
     (isPushout_ofHom_appTop B S hS Q₁) hsurjB
@@ -256,7 +258,7 @@ theorem exists_lift_invariant_of_isFiniteOrderThickening
   have : Module.FaithfullyFlat Γ((BigFppfOver.toScheme B S hS).obj TG, ⊤)
       Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) := by
     rw [← RingHom.faithfullyFlat_algebraMap_iff]
-    exact (Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine _).1
+    exact (AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine _).1
       ⟨inferInstance, inferInstance⟩
   have P1 := isPushout_ofHom_appTop B S hS hP1T
   have P2 := isPushout_ofHom_appTop B S hS hP2T
@@ -277,7 +279,7 @@ theorem exists_lift_invariant_of_isFiniteOrderThickening
     (appTop_comp_eq_id B S hS _ _ hδ₁) (appTop_comp_eq_id B S hS _ _ hδ₂)
     (appTop_comp_eq B S hS _ _ _ _ (he₁₂₁.trans he₁₃₁.symm))
     (appTop_comp_eq B S hS _ _ _ _ he₁₂₂) (appTop_comp_eq B S hS _ _ _ _ he₁₃₂)
-    hKs hKt hL (Scheme.Hom.flat_appTop _) (Scheme.Hom.flat_appTop _) hnil P1 P2 a
+    hKs hKt hL (AlgebraicGeometry.Scheme.Hom.flat_appTop _) (AlgebraicGeometry.Scheme.Hom.flat_appTop _) hnil P1 P2 a
   refine ⟨b, hπ, fun W r₁ r₂ hr => ?_⟩
   obtain ⟨h, hh₁, hh₂⟩ := exists_comp_eq_of_isPullback_yoneda B S hS hpb r₁ r₂ hr
   change ((BigFppfOver.toScheme B S hS).map r₁).appTop.hom b =
@@ -288,3 +290,4 @@ theorem exists_lift_invariant_of_isFiniteOrderThickening
 end AlgebraicGeometry.Space
 
 end
+end Stacks

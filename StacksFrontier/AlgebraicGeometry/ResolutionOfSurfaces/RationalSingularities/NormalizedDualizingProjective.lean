@@ -49,23 +49,25 @@ All names are in the namespace `AlgebraicGeometry.RationalSingularitySituation`.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Duality.ClosedImmersionRestriction
+open _root_.CategoryTheory Stacks.Duality.ClosedImmersionRestriction
 
 universe u
 
 namespace AlgebraicGeometry.RationalSingularitySituation
+open scoped _root_.AlgebraicGeometry
 
 variable (S : RationalSingularitySituation.{u}) (ωA : ModuleCat.{u} S.A)
 
 /-- **`f^!(ω_A)` is dualizing when `f` factors through a closed immersion into a scheme on which
 the twisted inverse image of `ω_A` is a bounded-below dualizing complex.** -/
-theorem isDualizingComplex_relativeDualizingComplex_of_comp {P : Scheme.{u}} (i : S.X ⟶ P)
-    [IsClosedImmersion i] (p : P ⟶ S.base) [QuasiCompact p] [QuasiSeparated p] [CompactSpace P]
-    [IsLocallyNoetherian P] (hip : i ≫ p = S.f)
+theorem isDualizingComplex_relativeDualizingComplex_of_comp {P : AlgebraicGeometry.Scheme.{u}} (i : S.X ⟶ P)
+    [AlgebraicGeometry.IsClosedImmersion i] (p : P ⟶ S.base) [AlgebraicGeometry.QuasiCompact p] [AlgebraicGeometry.QuasiSeparated p] [CompactSpace P]
+    [AlgebraicGeometry.IsLocallyNoetherian P] (hip : i ≫ p = S.f)
     (hb : letI := isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward p
       DerivedCategoryB.IsBoundedBelow
         ((Stacks.Duality.twistedInverseImage p
@@ -86,11 +88,11 @@ theorem isDualizingComplex_relativeDualizingComplex_of_comp {P : Scheme.{u}} (i 
 /-- If `f` factors through a closed immersion into `ℙⁿ_A` and `p^!(ω_A)` is dualizing there, then
 `f^!(ω_A)` is dualizing. -/
 private theorem isDualizing_of_closedImmersion_projective
-    (n : ℕ) (i : S.X ⟶ projectiveSpaceOver n S.base) [IsClosedImmersion i]
+    (n : ℕ) (i : S.X ⟶ projectiveSpaceOver n S.base) [AlgebraicGeometry.IsClosedImmersion i]
     (hip : i ≫ (projectiveSpaceOver n S.base ↘ S.base) = S.f)
     (hP :
-      haveI : IsLocallyNoetherian (projectiveSpaceOver n S.base) :=
-        LocallyOfFiniteType.isLocallyNoetherian (projectiveSpaceOver n S.base ↘ S.base)
+      haveI : AlgebraicGeometry.IsLocallyNoetherian (projectiveSpaceOver n S.base) :=
+        AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (projectiveSpaceOver n S.base ↘ S.base)
       letI := isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward
         (projectiveSpaceOver n S.base ↘ S.base)
       Stacks.Duality.IsDualizingComplex
@@ -98,10 +100,10 @@ private theorem isDualizing_of_closedImmersion_projective
           (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs _)).obj
             (S.baseDualizingComplex ωA)).obj) :
     Stacks.Duality.IsDualizingComplex (S.relativeDualizingComplex ωA).obj := by
-  have : IsLocallyNoetherian (projectiveSpaceOver n S.base) :=
-    LocallyOfFiniteType.isLocallyNoetherian (projectiveSpaceOver n S.base ↘ S.base)
+  have : AlgebraicGeometry.IsLocallyNoetherian (projectiveSpaceOver n S.base) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (projectiveSpaceOver n S.base ↘ S.base)
   have : CompactSpace (projectiveSpaceOver n S.base) :=
-    QuasiCompact.compactSpace_of_compactSpace (projectiveSpaceOver n S.base ↘ S.base)
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (projectiveSpaceOver n S.base ↘ S.base)
   exact S.isDualizingComplex_relativeDualizingComplex_of_comp ωA i _ hip
     (Stacks.Duality.isBoundedBelow_of_isDualizingComplex _ hP) hP
 
@@ -123,8 +125,8 @@ complex. Boundedness below of the latter is automatic, `ℙⁿ_A` being quasi-co
 theorem isDualizingComplex_relativeDualizingComplex_of_isProjectiveMorphism
     (hf : IsProjectiveMorphism S.f)
     (hP : ∀ n : ℕ,
-      haveI : IsLocallyNoetherian (projectiveSpaceOver n S.base) :=
-        LocallyOfFiniteType.isLocallyNoetherian (projectiveSpaceOver n S.base ↘ S.base)
+      haveI : AlgebraicGeometry.IsLocallyNoetherian (projectiveSpaceOver n S.base) :=
+        AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (projectiveSpaceOver n S.base ↘ S.base)
       letI := isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward
         (projectiveSpaceOver n S.base ↘ S.base)
       Stacks.Duality.IsDualizingComplex
@@ -142,19 +144,19 @@ theorem isDualizingComplex_relativeDualizingComplex_of_isProjectiveMorphism
 section ProjectiveSpace
 
 open Stacks.AlgebraicGeometry.ProjTwistTensorPow (twistOver)
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 variable {A : CommRingCat.{u}} [IsNoetherianRing A] (m : ℕ)
 
 /-- [Stacks, Tag 0A9E] for `ℙ^{m+1}_A ⟶ Spec A`, as a local instance. -/
 local instance :
-    (Stacks.Duality.quasiCoherentDerivedPushforward (projectiveSpaceOver (m + 1) (Spec A) ↘ Spec A)
+    (Stacks.Duality.quasiCoherentDerivedPushforward (projectiveSpaceOver (m + 1) (AlgebraicGeometry.Spec A) ↘ AlgebraicGeometry.Spec A)
       (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs _)).IsLeftAdjoint :=
   isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward _
 
 /-- `ℙ^{m+1}_A` is locally Noetherian, being of finite type over `A`. -/
-local instance : IsLocallyNoetherian (projectiveSpaceOver (m + 1) (Spec A)) :=
-  LocallyOfFiniteType.isLocallyNoetherian (projectiveSpaceOver (m + 1) (Spec A) ↘ Spec A)
+local instance : AlgebraicGeometry.IsLocallyNoetherian (projectiveSpaceOver (m + 1) (AlgebraicGeometry.Spec A)) :=
+  AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (projectiveSpaceOver (m + 1) (AlgebraicGeometry.Spec A) ↘ AlgebraicGeometry.Spec A)
 
 /-- **`p^!(ω_A)` is dualizing on `ℙ^{m+1}_A`, from the formula `p^!(K) ≅ Lp^*K ⊗ᴸ p^!(𝒪)` and the
 computation `p^!(𝒪) ≅ 𝒪(-m-2)[m+1]`.** These are [Stacks, Tag 0A9U] and [Stacks, Tag 0A9W] for
@@ -165,28 +167,28 @@ which is dualizing by
 `Stacks.Duality.ProjectiveSpace.isDualizingComplex_singleFunctor_pullback_tensor_twistOver`. -/
 theorem isDualizingComplex_twistedInverseImage_projectiveSpaceOver_of_isos
     (ωA : ModuleCat.{u} A) (hωA : Stacks.Duality.IsDualizingRingModule A ωA)
-    (K : Stacks.Duality.quasiCoherentDerivedCategory (Spec A))
-    (hK : K.obj = (DerivedCategory.singleFunctor _ 0).obj ((tilde.functor A).obj ωA))
-    (E₀ : Stacks.Duality.quasiCoherentDerivedCategory (projectiveSpaceOver (m + 1) (Spec A)))
+    (K : Stacks.Duality.quasiCoherentDerivedCategory (AlgebraicGeometry.Spec A))
+    (hK : K.obj = (DerivedCategory.singleFunctor _ 0).obj ((AlgebraicGeometry.tilde.functor A).obj ωA))
+    (E₀ : Stacks.Duality.quasiCoherentDerivedCategory (projectiveSpaceOver (m + 1) (AlgebraicGeometry.Spec A)))
     (hE₀ : E₀.obj = (shiftFunctor _ ((m + 1 : ℕ) : ℤ)).obj ((DerivedCategory.singleFunctor _ 0).obj
-      (twistOver (m + 1) (Spec A) (-((m + 1 : ℕ) : ℤ) - 1))))
-    (e₁ : (Stacks.Duality.twistedInverseImage (projectiveSpaceOver (m + 1) (Spec A) ↘ Spec A)
+      (twistOver (m + 1) (AlgebraicGeometry.Spec A) (-((m + 1 : ℕ) : ℤ) - 1))))
+    (e₁ : (Stacks.Duality.twistedInverseImage (projectiveSpaceOver (m + 1) (AlgebraicGeometry.Spec A) ↘ AlgebraicGeometry.Spec A)
           (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs _)).obj K ≅
         ((Stacks.Duality.quasiCoherentDerivedTensor _).obj
           ((Stacks.Duality.quasiCoherentDerivedPullback'
-            (projectiveSpaceOver (m + 1) (Spec A) ↘ Spec A)).obj K)).obj
-          ((Stacks.Duality.twistedInverseImage (projectiveSpaceOver (m + 1) (Spec A) ↘ Spec A)
+            (projectiveSpaceOver (m + 1) (AlgebraicGeometry.Spec A) ↘ AlgebraicGeometry.Spec A)).obj K)).obj
+          ((Stacks.Duality.twistedInverseImage (projectiveSpaceOver (m + 1) (AlgebraicGeometry.Spec A) ↘ AlgebraicGeometry.Spec A)
             (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs _)).obj
-              (Stacks.Duality.DerivedPushforward.derivedStructureSheaf (Spec A))))
-    (e₂ : (Stacks.Duality.twistedInverseImage (projectiveSpaceOver (m + 1) (Spec A) ↘ Spec A)
+              (Stacks.Duality.DerivedPushforward.derivedStructureSheaf (AlgebraicGeometry.Spec A))))
+    (e₂ : (Stacks.Duality.twistedInverseImage (projectiveSpaceOver (m + 1) (AlgebraicGeometry.Spec A) ↘ AlgebraicGeometry.Spec A)
           (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs _)).obj
-            (Stacks.Duality.DerivedPushforward.derivedStructureSheaf (Spec A)) ≅ E₀) :
+            (Stacks.Duality.DerivedPushforward.derivedStructureSheaf (AlgebraicGeometry.Spec A)) ≅ E₀) :
     Stacks.Duality.IsDualizingComplex
-      ((Stacks.Duality.twistedInverseImage (projectiveSpaceOver (m + 1) (Spec A) ↘ Spec A)
+      ((Stacks.Duality.twistedInverseImage (projectiveSpaceOver (m + 1) (AlgebraicGeometry.Spec A) ↘ AlgebraicGeometry.Spec A)
         (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs _)).obj K).obj := by
-  set p := projectiveSpaceOver (m + 1) (Spec A) ↘ Spec A
-  set L := twistOver (m + 1) (Spec A) (-((m + 1 : ℕ) : ℤ) - 1)
-  have : PreservesFiniteLimits (Scheme.Modules.pullback p) :=
+  set p := projectiveSpaceOver (m + 1) (AlgebraicGeometry.Spec A) ↘ AlgebraicGeometry.Spec A
+  set L := twistOver (m + 1) (AlgebraicGeometry.Spec A) (-((m + 1 : ℕ) : ℤ) - 1)
+  have : PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pullback p) :=
     AlgebraicGeometry.preservesFiniteLimits_modulesPullback_of_flat p
   have hL := Stacks.Chow.isFlat_of_isInvertible L
   have eS : E₀.obj ≅ (DerivedCategory.singleFunctor _ (-((m + 1 : ℕ) : ℤ))).obj L :=
@@ -197,8 +199,8 @@ theorem isDualizingComplex_twistedInverseImage_projectiveSpaceOver_of_isos
       (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs _)).obj K).obj ≅
         (DerivedCategory.singleFunctor _ (-((m + 1 : ℕ) : ℤ))).obj
           (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-            (projectiveSpaceOver (m + 1) (Spec A)).toRingedSpace.sheaf).obj
-              ((Scheme.Modules.pullback p).obj ((tilde.functor A).obj ωA))).obj L) :=
+            (projectiveSpaceOver (m + 1) (AlgebraicGeometry.Spec A)).toRingedSpace.sheaf).obj
+              ((AlgebraicGeometry.Scheme.Modules.pullback p).obj ((AlgebraicGeometry.tilde.functor A).obj ωA))).obj L) :=
     (ObjectProperty.ι _).mapIso e₁ ≪≫
       (ObjectProperty.ι _).mapIso
         (((Stacks.Duality.quasiCoherentDerivedTensor _).obj
@@ -219,8 +221,8 @@ dualizing complex. The blowup is a closed subscheme of such a projective space o
 (`Stacks.Blowup.exists_isClosedImmersion_projectiveSpaceOver_succ_blowUpToBase`). -/
 theorem isDualizingComplex_relativeDualizingComplex_rationalSingularitySituationBlowUp
     (hP : ∀ m : ℕ,
-      haveI : IsLocallyNoetherian (projectiveSpaceOver (m + 1) S.base) :=
-        LocallyOfFiniteType.isLocallyNoetherian (projectiveSpaceOver (m + 1) S.base ↘ S.base)
+      haveI : AlgebraicGeometry.IsLocallyNoetherian (projectiveSpaceOver (m + 1) S.base) :=
+        AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (projectiveSpaceOver (m + 1) S.base ↘ S.base)
       letI := isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward
         (projectiveSpaceOver (m + 1) S.base ↘ S.base)
       Stacks.Duality.IsDualizingComplex
@@ -230,7 +232,7 @@ theorem isDualizingComplex_relativeDualizingComplex_rationalSingularitySituation
     Stacks.Duality.IsDualizingComplex
       ((rationalSingularitySituationBlowUp S).relativeDualizingComplex ωA).obj := by
   have key : ∃ (m : ℕ) (i : blowUp (Stacks.Blowup.residuePoint S.A).ker ⟶
-      projectiveSpaceOver (m + 1) S.base), IsClosedImmersion i ∧
+      projectiveSpaceOver (m + 1) S.base), AlgebraicGeometry.IsClosedImmersion i ∧
         i ≫ (projectiveSpaceOver (m + 1) S.base ↘ S.base) =
           blowUpToBase (Stacks.Blowup.residuePoint S.A).ker := by
     rw [AlgebraicGeometry.ker_residuePoint_eq_ofIdealTop_map]
@@ -239,7 +241,7 @@ theorem isDualizingComplex_relativeDualizingComplex_rationalSingularitySituation
   obtain ⟨m, i, hi, hip⟩ := key
   let i' : (rationalSingularitySituationBlowUp S).X ⟶
     projectiveSpaceOver (m + 1) (rationalSingularitySituationBlowUp S).base := i
-  have : IsClosedImmersion i' := hi
+  have : AlgebraicGeometry.IsClosedImmersion i' := hi
   exact (rationalSingularitySituationBlowUp S).isDualizing_of_closedImmersion_projective ωA
     (m + 1) i' hip (hP m)
 
@@ -251,27 +253,27 @@ of `Spec(A)` in the maximal ideal, given, on every `ℙ^{m+1}_A` (`A` Noetherian
 [Stacks, Tag 0A9W] (`h0A9W`). -/
 theorem isDualizingComplex_relativeDualizingComplex_blowUp_of_projectiveSpace
     (h0A9U : ∀ (A : CommRingCat.{u}) [IsNoetherianRing A] (m : ℕ)
-      (K : Stacks.Duality.quasiCoherentDerivedCategory (Spec A)),
+      (K : Stacks.Duality.quasiCoherentDerivedCategory (AlgebraicGeometry.Spec A)),
       letI := isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward
-        (projectiveSpaceOver (m + 1) (Spec A) ↘ Spec A)
-      Nonempty ((Stacks.Duality.twistedInverseImage (projectiveSpaceOver (m + 1) (Spec A) ↘ Spec A)
+        (projectiveSpaceOver (m + 1) (AlgebraicGeometry.Spec A) ↘ AlgebraicGeometry.Spec A)
+      Nonempty ((Stacks.Duality.twistedInverseImage (projectiveSpaceOver (m + 1) (AlgebraicGeometry.Spec A) ↘ AlgebraicGeometry.Spec A)
           (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs _)).obj K ≅
         ((Stacks.Duality.quasiCoherentDerivedTensor _).obj
           ((Stacks.Duality.quasiCoherentDerivedPullback'
-            (projectiveSpaceOver (m + 1) (Spec A) ↘ Spec A)).obj K)).obj
-          ((Stacks.Duality.twistedInverseImage (projectiveSpaceOver (m + 1) (Spec A) ↘ Spec A)
+            (projectiveSpaceOver (m + 1) (AlgebraicGeometry.Spec A) ↘ AlgebraicGeometry.Spec A)).obj K)).obj
+          ((Stacks.Duality.twistedInverseImage (projectiveSpaceOver (m + 1) (AlgebraicGeometry.Spec A) ↘ AlgebraicGeometry.Spec A)
             (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs _)).obj
-              (Stacks.Duality.DerivedPushforward.derivedStructureSheaf (Spec A)))))
+              (Stacks.Duality.DerivedPushforward.derivedStructureSheaf (AlgebraicGeometry.Spec A)))))
     (h0A9W : ∀ (A : CommRingCat.{u}) [IsNoetherianRing A] (m : ℕ),
       letI := isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward
-        (projectiveSpaceOver (m + 1) (Spec A) ↘ Spec A)
-      ∃ E₀ : Stacks.Duality.quasiCoherentDerivedCategory (projectiveSpaceOver (m + 1) (Spec A)),
+        (projectiveSpaceOver (m + 1) (AlgebraicGeometry.Spec A) ↘ AlgebraicGeometry.Spec A)
+      ∃ E₀ : Stacks.Duality.quasiCoherentDerivedCategory (projectiveSpaceOver (m + 1) (AlgebraicGeometry.Spec A)),
         E₀.obj = (shiftFunctor _ ((m + 1 : ℕ) : ℤ)).obj ((DerivedCategory.singleFunctor _ 0).obj
-          (twistOver (m + 1) (Spec A) (-((m + 1 : ℕ) : ℤ) - 1))) ∧
+          (twistOver (m + 1) (AlgebraicGeometry.Spec A) (-((m + 1 : ℕ) : ℤ) - 1))) ∧
         Nonempty ((Stacks.Duality.twistedInverseImage
-          (projectiveSpaceOver (m + 1) (Spec A) ↘ Spec A)
+          (projectiveSpaceOver (m + 1) (AlgebraicGeometry.Spec A) ↘ AlgebraicGeometry.Spec A)
           (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs _)).obj
-            (Stacks.Duality.DerivedPushforward.derivedStructureSheaf (Spec A)) ≅ E₀))
+            (Stacks.Duality.DerivedPushforward.derivedStructureSheaf (AlgebraicGeometry.Spec A)) ≅ E₀))
     (S : RationalSingularitySituation.{u}) (ωA : ModuleCat.{u} S.A)
     (hωA : Stacks.Duality.IsDualizingRingModule S.A ωA) :
     Stacks.Duality.IsDualizingComplex
@@ -291,17 +293,17 @@ open Stacks.AlgebraicGeometry.ProjTwistTensorPow (twistOver) in
 theorem exists_twistedInverseImage_derivedStructureSheaf_iso_shift (A : CommRingCat.{u})
     (m : ℕ) :
     letI := isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward
-      (projectiveSpaceOver (m + 1) (Spec A) ↘ Spec A)
-    ∃ E₀ : Stacks.Duality.quasiCoherentDerivedCategory (projectiveSpaceOver (m + 1) (Spec A)),
+      (projectiveSpaceOver (m + 1) (AlgebraicGeometry.Spec A) ↘ AlgebraicGeometry.Spec A)
+    ∃ E₀ : Stacks.Duality.quasiCoherentDerivedCategory (projectiveSpaceOver (m + 1) (AlgebraicGeometry.Spec A)),
       E₀.obj = (shiftFunctor _ ((m + 1 : ℕ) : ℤ)).obj ((DerivedCategory.singleFunctor _ 0).obj
-        (twistOver (m + 1) (Spec A) (-((m + 1 : ℕ) : ℤ) - 1))) ∧
+        (twistOver (m + 1) (AlgebraicGeometry.Spec A) (-((m + 1 : ℕ) : ℤ) - 1))) ∧
       Nonempty ((Stacks.Duality.twistedInverseImage
-        (projectiveSpaceOver (m + 1) (Spec A) ↘ Spec A)
+        (projectiveSpaceOver (m + 1) (AlgebraicGeometry.Spec A) ↘ AlgebraicGeometry.Spec A)
         (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs _)).obj
-          (Stacks.Duality.DerivedPushforward.derivedStructureSheaf (Spec A)) ≅ E₀) :=
-  ⟨Stacks.Duality.ProjectiveSpace.dualizingTwist (m + 1) (Spec A), rfl,
+          (Stacks.Duality.DerivedPushforward.derivedStructureSheaf (AlgebraicGeometry.Spec A)) ≅ E₀) :=
+  ⟨Stacks.Duality.ProjectiveSpace.dualizingTwist (m + 1) (AlgebraicGeometry.Spec A), rfl,
     Stacks.Duality.ProjectiveSpace.nonempty_twistedInverseImage_derivedStructureSheaf_iso
-      (m + 1) (Spec A)⟩
+      (m + 1) (AlgebraicGeometry.Spec A)⟩
 
 /-- **[Stacks, Tag 0A9U] in the shape of the first input of
 `isDualizingComplex_relativeDualizingComplex_blowUp_of_projectiveSpace`**, given that compact
@@ -311,29 +313,29 @@ morphism of Noetherian schemes, so the comparison `Lp^*K ⊗ᴸ p^!(𝒪) ⟶ p^
 (`Stacks.Duality.isIso_compareWithPullback_of_perfect_of_isProper_of_hasRightDual`). -/
 theorem nonempty_twistedInverseImage_iso_tensor_of_hasRightDual (A : CommRingCat.{u})
     [IsNoetherianRing A] (m : ℕ)
-    (hdual : ∀ K : Stacks.Duality.quasiCoherentDerivedCategory (Spec A),
-      IsCompactObject.{u} K →
-        Nonempty (@HasRightDual _ _ (Stacks.Duality.quasiCoherentDerivedMonoidal (Spec A)) K))
-    (K : Stacks.Duality.quasiCoherentDerivedCategory (Spec A)) :
+    (hdual : ∀ K : Stacks.Duality.quasiCoherentDerivedCategory (AlgebraicGeometry.Spec A),
+      CategoryTheory.IsCompactObject.{u} K →
+        Nonempty (@HasRightDual _ _ (Stacks.Duality.quasiCoherentDerivedMonoidal (AlgebraicGeometry.Spec A)) K))
+    (K : Stacks.Duality.quasiCoherentDerivedCategory (AlgebraicGeometry.Spec A)) :
     letI := isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward
-      (projectiveSpaceOver (m + 1) (Spec A) ↘ Spec A)
-    Nonempty ((Stacks.Duality.twistedInverseImage (projectiveSpaceOver (m + 1) (Spec A) ↘ Spec A)
+      (projectiveSpaceOver (m + 1) (AlgebraicGeometry.Spec A) ↘ AlgebraicGeometry.Spec A)
+    Nonempty ((Stacks.Duality.twistedInverseImage (projectiveSpaceOver (m + 1) (AlgebraicGeometry.Spec A) ↘ AlgebraicGeometry.Spec A)
         (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs _)).obj K ≅
       ((Stacks.Duality.quasiCoherentDerivedTensor _).obj
         ((Stacks.Duality.quasiCoherentDerivedPullback'
-          (projectiveSpaceOver (m + 1) (Spec A) ↘ Spec A)).obj K)).obj
-        ((Stacks.Duality.twistedInverseImage (projectiveSpaceOver (m + 1) (Spec A) ↘ Spec A)
+          (projectiveSpaceOver (m + 1) (AlgebraicGeometry.Spec A) ↘ AlgebraicGeometry.Spec A)).obj K)).obj
+        ((Stacks.Duality.twistedInverseImage (projectiveSpaceOver (m + 1) (AlgebraicGeometry.Spec A) ↘ AlgebraicGeometry.Spec A)
           (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs _)).obj
-            (Stacks.Duality.DerivedPushforward.derivedStructureSheaf (Spec A)))) := by
+            (Stacks.Duality.DerivedPushforward.derivedStructureSheaf (AlgebraicGeometry.Spec A)))) := by
   let := isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward
-    (projectiveSpaceOver (m + 1) (Spec A) ↘ Spec A)
-  set p := projectiveSpaceOver (m + 1) (Spec A) ↘ Spec A
-  have : IsProper p := isProper_projectiveSpaceOver _ _
-  have : IsLocallyNoetherian (projectiveSpaceOver (m + 1) (Spec A)) :=
-    LocallyOfFiniteType.isLocallyNoetherian p
-  have : CompactSpace (projectiveSpaceOver (m + 1) (Spec A)) :=
-    QuasiCompact.compactSpace_of_compactSpace p
-  have : IsNoetherian (projectiveSpaceOver (m + 1) (Spec A)) := ⟨⟩
+    (projectiveSpaceOver (m + 1) (AlgebraicGeometry.Spec A) ↘ AlgebraicGeometry.Spec A)
+  set p := projectiveSpaceOver (m + 1) (AlgebraicGeometry.Spec A) ↘ AlgebraicGeometry.Spec A
+  have : AlgebraicGeometry.IsProper p := isProper_projectiveSpaceOver _ _
+  have : AlgebraicGeometry.IsLocallyNoetherian (projectiveSpaceOver (m + 1) (AlgebraicGeometry.Spec A)) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian p
+  have : CompactSpace (projectiveSpaceOver (m + 1) (AlgebraicGeometry.Spec A)) :=
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace p
+  have : AlgebraicGeometry.IsNoetherian (projectiveSpaceOver (m + 1) (AlgebraicGeometry.Spec A)) := ⟨⟩
   have := fun E K => Stacks.Duality.isIso_projectionFormulaMap_pullbackCotensorator_of_hasRightDual
     p (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs p) hdual E K
   have := Stacks.Duality.isIso_compareWithPullback_of_perfect_of_isProper_of_hasRightDual p hdual
@@ -347,8 +349,8 @@ theorem nonempty_twistedInverseImage_iso_tensor_of_hasRightDual (A : CommRingCat
 [Stacks, Tag 0A9U]. -/
 theorem isDualizingComplex_relativeDualizingComplex_blowUp_of_hasRightDual
     (hdual : ∀ (A : CommRingCat.{u}) [IsNoetherianRing A]
-      (K : Stacks.Duality.quasiCoherentDerivedCategory (Spec A)), IsCompactObject.{u} K →
-        Nonempty (@HasRightDual _ _ (Stacks.Duality.quasiCoherentDerivedMonoidal (Spec A)) K))
+      (K : Stacks.Duality.quasiCoherentDerivedCategory (AlgebraicGeometry.Spec A)), CategoryTheory.IsCompactObject.{u} K →
+        Nonempty (@HasRightDual _ _ (Stacks.Duality.quasiCoherentDerivedMonoidal (AlgebraicGeometry.Spec A)) K))
     (S : RationalSingularitySituation.{u}) (ωA : ModuleCat.{u} S.A)
     (hωA : Stacks.Duality.IsDualizingRingModule S.A ωA) :
     Stacks.Duality.IsDualizingComplex
@@ -370,7 +372,7 @@ theorem isDualizingComplex_relativeDualizingComplex_blowUp
     Stacks.Duality.IsDualizingComplex
       ((rationalSingularitySituationBlowUp S).relativeDualizingComplex ωA).obj :=
   isDualizingComplex_relativeDualizingComplex_blowUp_of_hasRightDual
-    (fun A _ K hK => Stacks.Duality.nonempty_hasRightDual_of_isCompactObject (Spec A) K hK)
+    (fun A _ K hK => Stacks.Duality.nonempty_hasRightDual_of_isCompactObject (AlgebraicGeometry.Spec A) K hK)
     S ωA hωA
 
 /-- **The dualizing module of the blowup normalized relative to `ω_A`** ([Stacks, Remark 0B4R]),
@@ -385,3 +387,4 @@ def dualizingNormalizationBlowUp (S : RationalSingularitySituation.{u}) {ωA : M
 end AlgebraicGeometry.RationalSingularitySituation
 
 end
+end Stacks

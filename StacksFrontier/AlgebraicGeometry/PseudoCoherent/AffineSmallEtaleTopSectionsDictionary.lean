@@ -111,18 +111,20 @@ bare attributes for all of them sit on their own statements.
 * [Stacks Project, Tag 0DII](https://stacks.math.columbia.edu/tag/0DII)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 08E7 at the whole of an affine scheme, in a fixed degree.**  Let `T` be an affine
 scheme, let `E` be an object of `D(𝒪_T)` all of whose cohomology sheaves are quasi-coherent and
@@ -132,23 +134,23 @@ complex `RΓ(T, E)` of `Γ(T, 𝒪_T)`-modules is `m`-pseudo-coherent.
 This is `AlgebraicGeometry.isPseudoCoherentFrom_restrictFunctor_iff_derivedSectionsUnbounded` at
 the affine open `⊤`, with the restriction along `⊤.ι` undone; see "How it is proved" in the module
 documentation. -/
-public theorem isPseudoCoherentFrom_iff_derivedSectionsUnbounded_top {T : Scheme.{u}} [IsAffine T]
+public theorem isPseudoCoherentFrom_iff_derivedSectionsUnbounded_top {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
     (E : DerivedCategory T.Modules)
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor T.Modules i).obj E).IsQuasicoherent)
     (m : ℤ) :
     RingedSpace.IsPseudoCoherentFrom (X := T.toRingedSpace) E m ↔
       StacksDraft.PseudoCoherence.IsPseudoCoherentFrom
         ((derivedSectionsUnbounded T ⊤).obj E) m := by
-  have : IsIso (⊤ : T.Opens).ι := by rw [← Scheme.topIso_hom]; exact Iso.isIso_hom _
-  have ecancel : (Scheme.Modules.pushforward (⊤ : T.Opens).ι).mapDerivedCategory.obj
-      ((Scheme.Modules.restrictFunctor (⊤ : T.Opens).ι).mapDerivedCategory.obj E) ≅ E :=
-    (Functor.mapDerivedCategoryCompIsoOfCompIso
+  have : IsIso (⊤ : T.Opens).ι := by rw [← AlgebraicGeometry.Scheme.topIso_hom]; exact Iso.isIso_hom _
+  have ecancel : (AlgebraicGeometry.Scheme.Modules.pushforward (⊤ : T.Opens).ι).mapDerivedCategory.obj
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (⊤ : T.Opens).ι).mapDerivedCategory.obj E) ≅ E :=
+    (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
         (Scheme.Modules.restrictFunctorCompPushforwardIso (⊤ : T.Opens).ι)).app E ≪≫
-      (Functor.mapDerivedCategoryId T.Modules).app E
+      (CategoryTheory.Functor.mapDerivedCategoryId T.Modules).app E
   refine Iff.trans ?_ (isPseudoCoherentFrom_restrictFunctor_iff_derivedSectionsUnbounded E hE
-    (isAffineOpen_top T) m)
+    (AlgebraicGeometry.isAffineOpen_top T) m)
   refine Iff.trans ?_ (Scheme.Modules.isPseudoCoherentFrom_pushforward_isIso_iff
-    (⊤ : T.Opens).ι ((Scheme.Modules.restrictFunctor (⊤ : T.Opens).ι).mapDerivedCategory.obj E) m)
+    (⊤ : T.Opens).ι ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (⊤ : T.Opens).ι).mapDerivedCategory.obj E) m)
   exact ⟨fun h => RingedSpace.IsPseudoCoherentFrom.of_iso (X := T.toRingedSpace) h ecancel.symm,
     fun h => RingedSpace.IsPseudoCoherentFrom.of_iso (X := T.toRingedSpace) h ecancel⟩
 
@@ -164,7 +166,7 @@ This is **Stacks 08HE** in a fixed degree,
 `AlgebraicGeometry.isPseudoCoherentFrom_iff_derivedSectionsUnbounded_top`.  Each link is a
 biconditional, so both directions fall out of the one composite. -/
 public theorem isPseudoCoherentFrom_associatedModuleOfSheaf_iff_derivedSectionsUnbounded_top
-    (B : BigEtaleSite.{u}) (T : Scheme.{u}) (hT : B.Contains T) [IsAffine T]
+    (B : BigEtaleSite.{u}) (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T) [AlgebraicGeometry.IsAffine T]
     (E₀ : DerivedCategory (SheafOfModules.{u} T.ringCatSheaf))
     (hE₀ : ∀ i : ℤ, ((DerivedCategory.homologyFunctor T.Modules i).obj E₀).IsQuasicoherent)
     (m : ℤ) :
@@ -193,7 +195,7 @@ ambient derived category — where it is the statement above, the composite of
 The hypothesis `hF` is `DerivedCategoryB.derivedCategoryB` of
 `AlgebraicGeometry.SmallEtale.qcohOnSite`, which unfolds to quasi-coherence of every cohomology
 sheaf of `F` on the site; no boundedness and no surjectivity side condition is needed. -/
-public theorem exists_derived_associatedModuleOfSheaf_iso (B : BigEtaleSite.{u}) (T : Scheme.{u})
+public theorem exists_derived_associatedModuleOfSheaf_iso (B : BigEtaleSite.{u}) (T : AlgebraicGeometry.Scheme.{u})
     (hT : B.Contains T)
     (F : DerivedCategory (SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B T hT).O)))
@@ -227,7 +229,7 @@ display in the module documentation of
 one thing: the identification of `RΓ(T, E₀)` with derived sections of `F` at the final object of
 the small étale site, which is comparison (ii) of that display and is not composed here. -/
 public theorem isPseudoCoherentFrom_iff_derivedSectionsUnbounded_top_of_iso
-    (B : BigEtaleSite.{u}) (T : Scheme.{u}) (hT : B.Contains T) [IsAffine T]
+    (B : BigEtaleSite.{u}) (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T) [AlgebraicGeometry.IsAffine T]
     (F : DerivedCategory (SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B T hT).O)))
     (E₀ : DerivedCategory (SheafOfModules.{u} T.ringCatSheaf))
@@ -248,3 +250,4 @@ public theorem isPseudoCoherentFrom_iff_derivedSectionsUnbounded_top_of_iso
 end AlgebraicGeometry
 
 end
+end Stacks

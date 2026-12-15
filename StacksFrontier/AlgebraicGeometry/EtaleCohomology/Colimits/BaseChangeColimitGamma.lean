@@ -42,7 +42,7 @@ open Stacks.WeakSites.ExtColimit Stacks.Homology Stacks.EtaleCohomology.BaseChan
 /-- Sheafification of abelian groups at the object universe of the small étale site. -/
 local instance hasSheafify_smallEtale_objectUniverse'''' (Y : Scheme.{u}) :
     HasSheafify Y.smallEtaleTopology AddCommGrpCat.{u + 1} :=
-  Scheme.hasSheafify_smallEtaleTopology.{u, u + 1} Y
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, u + 1} Y
 
 section Zero
 
@@ -173,7 +173,7 @@ theorem surjective_sheafHZeroFun_level (i : Iᵒᵖ) :
 
 /-- The diagram `a ↦ Γ(Y_a, G_a)`, with the restriction maps `gammaTransition`. -/
 def gammaDiagram : Iᵒᵖᵒᵖ ⥤ Ab.{u + 1} where
-  obj a := (Sheaf.Γ ((baseChange T X Z).obj a.unop).smallEtaleTopology Ab.{u + 1}).obj
+  obj a := (Sheaf.Γ ((BaseChangeAlgebraSystem.baseChange T X Z).obj a.unop).smallEtaleTopology Ab.{u + 1}).obj
     (levelSheaf T X Z F a.unop)
   map g := gammaTransition T X Z F g.unop
   map_id a := by
@@ -192,14 +192,14 @@ def gammaDiagram : Iᵒᵖᵒᵖ ⥤ Ab.{u + 1} where
 /-- The object of `gammaDiagram` at `a` is the group of global sections of the level sheaf
 over `Y_a`. -/
 theorem gammaDiagram_obj (a : Iᵒᵖᵒᵖ) : (gammaDiagram T X Z F).obj a =
-    (Sheaf.Γ ((baseChange T X Z).obj a.unop).smallEtaleTopology Ab.{u + 1}).obj
+    (Sheaf.Γ ((BaseChangeAlgebraSystem.baseChange T X Z).obj a.unop).smallEtaleTopology Ab.{u + 1}).obj
       (levelSheaf T X Z F a.unop) := rfl
 
 /-- The map of `gammaDiagram` along `g` is the restriction map `gammaTransition`. -/
 theorem gammaDiagram_map {a b : Iᵒᵖᵒᵖ} (g : a ⟶ b) :
     (gammaDiagram T X Z F).map g = gammaTransition T X Z F g.unop := rfl
 
-variable {T X Z} (cY : Cone (baseChange T X Z)) (p : cY.pt ⟶ X.left)
+variable {T X Z} (cY : Cone (BaseChangeAlgebraSystem.baseChange T X Z)) (p : cY.pt ⟶ X.left)
   (hp : ∀ i, p = cY.π.app i ≫ levelProj T X Z i)
 
 /-- The restriction `gammaLeg` corresponds under `sheafHZeroFun` to the leg `cohomologyLeg` in

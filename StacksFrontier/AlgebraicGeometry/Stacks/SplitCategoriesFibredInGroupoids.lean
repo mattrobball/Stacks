@@ -68,7 +68,8 @@ with the two projections, by `rfl`. The 2-fibre product of (f) is the explicit o
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe w v u
 
@@ -150,3 +151,4 @@ theorem exists_elementsOp_equivalence_of_isLimit_binaryFan {pF : P ⟶ F} {pG : 
     elementsProd_comp_fst, elementsProd_comp_snd⟩
 
 end CategoryTheory.TwoFibreProductOver
+end Stacks

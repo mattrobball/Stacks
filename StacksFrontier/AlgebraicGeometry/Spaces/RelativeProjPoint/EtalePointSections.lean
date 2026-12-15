@@ -47,8 +47,9 @@ is a definitional unfolding that the elaborator does not perform within its budg
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -116,7 +117,7 @@ def etalePointSectionsEquiv (n : ℤ)
 
 /-- A section of a module on a scheme is killed by a morphism exactly when it is killed on the
 underlying presheaf of modules. -/
-theorem _root_.AlgebraicGeometry.Scheme.Modules.Hom.app_eq_zero_iff_val {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.Hom.app_eq_zero_iff_val {X : Scheme.{u}}
     {M N : X.Modules} (φ : M ⟶ N) (W : X.Opens) (a : Γ(M, W)) :
     φ.app W a = 0 ↔ φ.val.app (op W) a = 0 :=
   Iff.rfl
@@ -153,13 +154,13 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : Algebra
   (h₁c : ∀ (i j : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ) (a : (𝒜₁.piece i).val.obj U)
     (b : (𝒜₁.piece j).val.obj U), HEq ((𝒜₁.mul i j).app U a b) ((𝒜₁.mul j i).app U b a))
   (h₁n : ∀ n : ℤ, n < 0 → Limits.IsZero (𝒜₁.piece n))
-  (h₁q : ∀ n : ℤ, (𝒜₁.piece n).IsQuasicoherentOnSite)
+  (h₁q : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (𝒜₁.piece n)))
   (h₁k : ∀ (n : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ),
     HasCardinalLT ↥((𝒜₁.piece n).val.obj U) B.cutoff)
   (h₂c : ∀ (i j : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ) (a : (𝒜₂.piece i).val.obj U)
     (b : (𝒜₂.piece j).val.obj U), HEq ((𝒜₂.mul i j).app U a b) ((𝒜₂.mul j i).app U b a))
   (h₂n : ∀ n : ℤ, n < 0 → Limits.IsZero (𝒜₂.piece n))
-  (h₂q : ∀ n : ℤ, (𝒜₂.piece n).IsQuasicoherentOnSite)
+  (h₂q : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (𝒜₂.piece n)))
   (h₂k : ∀ (n : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ),
     HasCardinalLT ↥((𝒜₂.piece n).val.obj U) B.cutoff)
   (ψ : SheafOfModules.GradedAlgebra.UnitalHom 𝒜₁ 𝒜₂)
@@ -172,7 +173,7 @@ local notation "𝔰₂" => RelativeProjSituation.mk B S hS X 𝒜₂ h₂c h₂
 /-- A section of the degree `n` piece of the point algebra of `A₁` over a Zariski open `W` is
 killed by `pointAlgebraHom Φ T f` exactly when it is killed by the pullback of `Φ` along
 `pointHom f` on the corresponding open of the big site. -/
-theorem _root_.AlgebraicGeometry.Space.pointAlgebraHom_app_val_app_apply
+theorem _root_.Stacks.AlgebraicGeometry.Space.pointAlgebraHom_app_val_app_apply
     {A₁ A₂ : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS X)}
     (Φ : SheafOfModules.GradedAlgebra.UnitalHom A₁ A₂) (n : ℤ)
     (W : ((BigFppfOver.toScheme B S hS).obj T).Opens)
@@ -278,3 +279,4 @@ theorem isAffine_etalePointChart (s : RelativeProjSituation.{u, u})
   rwa [selfOpensFunctor_obj s.site s.base s.containsBase T W]
 
 end AlgebraicGeometry.Space.RelativeProjSituation
+end Stacks

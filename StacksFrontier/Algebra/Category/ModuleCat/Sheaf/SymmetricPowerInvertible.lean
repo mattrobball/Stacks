@@ -86,7 +86,7 @@ universe t a v u w
 namespace SheafOfModules
 
 /-- An isomorphism of sheaves of modules is injective on the sections over every object. -/
-theorem injective_iso_hom_val_app {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
+theorem _root_.Stacks.SheafOfModules.injective_iso_hom_val_app {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
     {R : Sheaf J RingCat.{t}} {M N : SheafOfModules.{a} R} (e : M ≅ N) (U : Cᵒᵖ) :
     Function.Injective (ConcreteCategory.hom (e.hom.val.app U)) := by
   have h : ∀ z : M.val.obj U, ConcreteCategory.hom (e.inv.val.app U)
@@ -97,13 +97,13 @@ theorem injective_iso_hom_val_app {C : Type u} [Category.{v} C] {J : Grothendiec
 namespace GradedAlgebra
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
-  {M : SheafOfModules.{a} R} {A : GradedAlgebra.{t, a} R}
+  {M : SheafOfModules.{a} R} {A : Stacks.SheafOfModules.GradedAlgebra.{t, a} R}
 
 /-- **A tensor algebra whose degree-one local sections commute is a symmetric algebra.** The
 tensor algebra is universal for every degree-one generator, hence in particular for the
 commuting ones, and the only thing to check is that its own generator commutes. -/
-theorem IsTensorAlgebra.isSymmetricAlgebra {ι : M ⟶ A.piece 1} (hA : IsTensorAlgebra A ι)
-    (hc : PairwiseCommutes ι) : IsSymmetricAlgebra A ι :=
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.IsTensorAlgebra.isSymmetricAlgebra {ι : M ⟶ A.piece 1} (hA : Stacks.SheafOfModules.GradedAlgebra.IsTensorAlgebra A ι)
+    (hc : Stacks.SheafOfModules.GradedAlgebra.PairwiseCommutes ι) : Stacks.SheafOfModules.GradedAlgebra.IsSymmetricAlgebra A ι :=
   ⟨hc, fun B κ _ => hA.2 B κ trivial⟩
 
 end GradedAlgebra
@@ -114,70 +114,70 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  {F : SheafOfModules.{w} (toRingCat J Osharp)} (A : TensorExteriorSymmetricAlgebras J F)
+  {F : SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)} (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras J F)
 
 /-- **The degree-one sections of the tensor algebra commute as soon as the pure tensors of
 local sections of `F` are symmetric** in the tensor square of `F`: multiplying two degree-one
 generators is tensor concatenation. -/
-theorem pairwiseCommutes_tensorGenerator
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.pairwiseCommutes_tensorGenerator
     (hbr : ∀ (U : Cᵒᵖ) (s u : F.val.obj U),
       ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Osharp).unit.app
-      (PresheafOfModules.tensorObj F.val F.val)).app U (s ⊗ₜ[Osharp.obj.obj U] u) =
+      (Stacks.PresheafOfModules.tensorObj F.val F.val)).app U (s ⊗ₜ[Osharp.obj.obj U] u) =
         ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Osharp).unit.app
-      (PresheafOfModules.tensorObj F.val F.val)).app U (u ⊗ₜ[Osharp.obj.obj U] s)) :
-    GradedAlgebra.PairwiseCommutes A.tensorGenerator := by
+      (Stacks.PresheafOfModules.tensorObj F.val F.val)).app U (u ⊗ₜ[Osharp.obj.obj U] s)) :
+    Stacks.SheafOfModules.GradedAlgebra.PairwiseCommutes A.tensorGenerator := by
   intro U s u
   have key : ∀ x y : F.val.obj U,
       (A.tensorPieceIso 2).hom.val.app U
           ((A.tensor.mul 1 1).app U (A.tensorGenerator.val.app U x)
             ((A.tensorPieceIso 1).inv.val.app U y)) =
         ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Osharp).unit.app
-      (PresheafOfModules.tensorObj F.val F.val)).app U
+      (Stacks.PresheafOfModules.tensorObj F.val F.val)).app U
           (x ⊗ₜ[Osharp.obj.obj U] y) :=
     fun x y => A.tensorPieceIso_mul_left 0 U x y
   rw [← A.tensorGenerator_eq] at key
-  exact injective_iso_hom_val_app (A.tensorPieceIso 2) U
+  exact Stacks.SheafOfModules.injective_iso_hom_val_app (A.tensorPieceIso 2) U
     ((key s u).trans ((hbr U s u).trans (key u s).symm))
 
-variable (hc : GradedAlgebra.PairwiseCommutes A.tensorGenerator)
+variable (hc : Stacks.SheafOfModules.GradedAlgebra.PairwiseCommutes A.tensorGenerator)
 
 include hc
 
 /-- **The tensor algebra of a sheaf of modules whose degree-one sections commute is its
 symmetric algebra**, carrying the same degree-one generator. -/
-theorem isSymmetricAlgebra_tensor :
-    GradedAlgebra.IsSymmetricAlgebra A.tensor A.tensorGenerator :=
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.isSymmetricAlgebra_tensor :
+    Stacks.SheafOfModules.GradedAlgebra.IsSymmetricAlgebra A.tensor A.tensorGenerator :=
   A.tensor_isTensorAlgebra.isSymmetricAlgebra hc
 
 /-- **The degreewise comparison `Tⁿ F ≅ Symⁿ F`** between the tensor algebra and the symmetric
 algebra of a sheaf of modules whose degree-one sections commute: both are universal for
 commuting degree-one generators. -/
-noncomputable def tensorSymmetricPieceIso (n : ℤ) : A.tensor.piece n ≅ A.symmetric.piece n :=
+noncomputable def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.tensorSymmetricPieceIso (n : ℤ) : A.tensor.piece n ≅ A.symmetric.piece n :=
   (A.isSymmetricAlgebra_tensor hc).pieceIso A.symmetric_isSymmetricAlgebra n
 
 /-- The comparison of the tensor algebra with the symmetric algebra is the canonical quotient
 map: both extend the degree-one generator, and such an extension is unique. -/
-theorem tensorSymmetricPieceIso_hom (n : ℤ) :
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.tensorSymmetricPieceIso_hom (n : ℤ) :
     (A.tensorSymmetricPieceIso hc n).hom = A.tensorToSymmetric.app n :=
-  congrArg (fun g : GradedAlgebra.UnitalHom A.tensor A.symmetric => g.app n)
+  congrArg (fun g : Stacks.SheafOfModules.GradedAlgebra.UnitalHom A.tensor A.symmetric => g.app n)
     ((A.isSymmetricAlgebra_tensor hc).isUniversal.desc_unique _ _ _
       A.tensorToSymmetric_extends).symm
 
 /-- **The canonical quotient map from the tensor algebra to the symmetric algebra of a sheaf of
 modules whose degree-one sections commute is an isomorphism in every degree.** -/
-theorem isIso_tensorToSymmetric_app (n : ℤ) : IsIso (A.tensorToSymmetric.app n) := by
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.isIso_tensorToSymmetric_app (n : ℤ) : IsIso (A.tensorToSymmetric.app n) := by
   rw [← A.tensorSymmetricPieceIso_hom hc n]
   infer_instance
 
 /-- **`F ≅ Sym¹ F`** for a sheaf of modules whose degree-one tensor sections commute: the
 degree-one piece of the tensor algebra is `F`, and it is carried onto the degree-one piece of the
 symmetric algebra by the quotient map. -/
-noncomputable def symmetricGeneratorIso : F ≅ A.symmetric.piece 1 :=
+noncomputable def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.symmetricGeneratorIso : F ≅ A.symmetric.piece 1 :=
   (A.tensorPieceIso 1).symm ≪≫ A.tensorSymmetricPieceIso hc 1
 
 /-- The identification of `F` with the degree-one symmetric power is the degree-one generator of
 the symmetric algebra. -/
-theorem symmetricGeneratorIso_hom :
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.symmetricGeneratorIso_hom :
     (A.symmetricGeneratorIso hc).hom = A.symmetricGenerator := by
   have h : (A.symmetricGeneratorIso hc).hom =
       (A.tensorPieceIso 1).inv ≫ (A.tensorSymmetricPieceIso hc 1).hom := rfl
@@ -187,8 +187,8 @@ theorem symmetricGeneratorIso_hom :
 /-- **`Symⁿ F ≅ F^{⊗ n}`** for a sheaf of modules whose degree-one tensor sections commute: the
 symmetric power is the degree-`n` piece of the tensor algebra, which is the `n`-fold tensor
 power. -/
-noncomputable def symmetricPowerIsoTensorPower (n : ℕ) :
-    A.symmetricPower n ≅ tensorPower J F n :=
+noncomputable def _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.symmetricPowerIsoTensorPower (n : ℕ) :
+    A.symmetricPower n ≅ Stacks.SheafOfModules.tensorPower J F n :=
   (A.tensorSymmetricPieceIso hc (n : ℤ)).symm ≪≫ A.tensorPieceIso n
 
 end TensorExteriorSymmetricAlgebras
@@ -201,8 +201,8 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   (Osharp : Sheaf J CommRingCat.{w})
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  (L : _root_.SheafOfModules.{w} (toRingCat J Osharp))
-  [IsInvertible Osharp.obj (toRingCat J Osharp).property L]
+  (L : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp))
+  [IsInvertible Osharp.obj (CategoryTheory.Sheaf.toRingCat J Osharp).property L]
 
 /-- **The pure tensors of two local sections of an invertible sheaf of modules agree after
 exchanging the factors.** The symmetry constraint of an invertible sheaf with itself is the
@@ -214,30 +214,30 @@ theorem tensorSheafificationUnit_comm_of_isInvertible (U : Cᵒᵖ) (s u : L.val
       ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Osharp).unit.app
       (PresheafOfModules.tensorObj L.val L.val)).app U
         (u ⊗ₜ[Osharp.obj.obj U] s) := by
-  have h := tensorSections_braidingAt Osharp.obj (toRingCat J Osharp).property U L L s u
-  rw [tensorProductBraiding_self Osharp.obj (toRingCat J Osharp).property L] at h
+  have h := tensorSections_braidingAt Osharp.obj (CategoryTheory.Sheaf.toRingCat J Osharp).property U L L s u
+  rw [tensorProductBraiding_self Osharp.obj (CategoryTheory.Sheaf.toRingCat J Osharp).property L] at h
   exact (Tensor.sheafificationForgetAdjunction_unit_app_app_apply (R := Osharp) _ U _).symm.trans
     (h.trans (Tensor.sheafificationForgetAdjunction_unit_app_app_apply (R := Osharp) _ U _))
 
 /-- **The degree-one sections of the tensor algebra of an invertible sheaf of modules
 commute.** -/
 theorem pairwiseCommutes_tensorGenerator_of_isInvertible
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J L) :
-    _root_.SheafOfModules.GradedAlgebra.PairwiseCommutes A.tensorGenerator :=
+    (A : TensorExteriorSymmetricAlgebras J L) :
+    GradedAlgebra.PairwiseCommutes A.tensorGenerator :=
   A.pairwiseCommutes_tensorGenerator (tensorSheafificationUnit_comm_of_isInvertible Osharp L)
 
 /-- **The canonical quotient map from the tensor algebra of an invertible sheaf of modules to
 its symmetric algebra is an isomorphism in every degree.** -/
 theorem isIso_tensorToSymmetric_app_of_isInvertible
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J L) (n : ℤ) :
+    (A : TensorExteriorSymmetricAlgebras J L) (n : ℤ) :
     IsIso (A.tensorToSymmetric.app n) :=
   A.isIso_tensorToSymmetric_app (pairwiseCommutes_tensorGenerator_of_isInvertible Osharp L A) n
 
 /-- **The symmetric power of an invertible sheaf of modules is its tensor power:**
 `Symⁿ L ≅ L^{⊗ n}` for every `n`, with no trivializing cover and no finiteness hypothesis. -/
 noncomputable def symmetricPowerIsoTensorPowerOfIsInvertible
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J L) (n : ℕ) :
-    A.symmetricPower n ≅ _root_.SheafOfModules.tensorPower J L n :=
+    (A : TensorExteriorSymmetricAlgebras J L) (n : ℕ) :
+    A.symmetricPower n ≅ tensorPower J L n :=
   A.symmetricPowerIsoTensorPower (pairwiseCommutes_tensorGenerator_of_isInvertible Osharp L A) n
 
 end Stacks.SheafOfModules

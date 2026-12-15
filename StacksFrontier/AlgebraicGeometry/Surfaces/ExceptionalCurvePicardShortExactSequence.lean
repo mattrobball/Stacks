@@ -34,19 +34,22 @@ to the class of `𝒪(m)`, so the degree map takes no parameter.
 * [Stacks Project, Tag 0C5L](https://stacks.math.columbia.edu/tag/0C5L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X X' : Scheme.{u}} (D : X.IdealSheafData) (k : Type u) [Field k]
+variable {X X' : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (k : Type u) [Field k]
   [Stacks.Divisors.IsEffectiveCartierDivisor D] (e : projectiveLineProj k ≅ D.subscheme)
   (b : X ⟶ X')
 
@@ -78,13 +81,13 @@ along b, the degree is surjective onto Z, the splitting n ↦ O_X(-nE) is a sect
 and O_X(E) has degree -1"]
 public theorem picardShortExactSequence_of_isContraction
     (hb : IsContractionOfExceptionalCurve D b)
-    (hE : D.IsExceptionalCurveOfFirstKind k e) :
+    (hE : (IsExceptionalCurveOfFirstKind D k e)) :
     Function.Injective (Stacks.Picard.schemePullbackClassHom b) ∧
-      (∀ L : Stacks.Picard.ofScheme X, D.exceptionalDegree k e L = 0 ↔
+      (∀ L : Stacks.Picard.ofScheme X, (exceptionalDegree D k e L) = 0 ↔
         ∃ L' : Stacks.Picard.ofScheme X', Stacks.Picard.schemePullbackClassHom b L' = L) ∧
-      Function.Surjective (D.exceptionalDegree k e) ∧
-      (∀ n : ℤ, D.exceptionalDegree k e (negativeExceptionalMultipleHom D n) = n) ∧
-      D.exceptionalDegree k e (Stacks.Divisors.picardClass D) = -1 := by
+      Function.Surjective ((exceptionalDegree D k e)) ∧
+      (∀ n : ℤ, (exceptionalDegree D k e (negativeExceptionalMultipleHom D n)) = n) ∧
+      (exceptionalDegree D k e (Stacks.Divisors.picardClass D)) = -1 := by
   refine ⟨injective_schemePullbackClassHom_of_isContraction (D := D) (b := b) (hb := hb),
     fun L => ⟨fun hL => contractionPicardExactness_of_isContraction
       (D := D) (k := k) (e := e) (b := b) (hb := hb) L hL, ?_⟩,
@@ -99,3 +102,4 @@ end Scheme.IdealSheafData
 end AlgebraicGeometry
 
 end
+end Stacks

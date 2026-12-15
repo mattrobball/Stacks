@@ -88,15 +88,17 @@ an index type in `Type u`, so it is transported here along
 * [Stacks Project, Tag 03BZ](https://stacks.math.columbia.edu/tag/03BZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Local finite presentation is Zariski local on the source -/
 
@@ -181,14 +183,14 @@ Stacks 03BX applied to the cartesian square. -/
 theorem isEmpty_points_pullback_of_preimage_range_eq_empty
     {Z F Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g : Z ⟶ Y) (h : F ⟶ Y) [HasPullback g h]
     (hempty : pointsMap B S hS Z g ⁻¹' Set.range (pointsMap B S hS F h) = ∅) :
-    IsEmpty (points B S hS (pullback g h)) := by
+    IsEmpty (points B S hS (Limits.pullback g h)) := by
   refine ⟨fun p ↦ ?_⟩
-  have key : pointsMap B S hS Z g ∘ pointsMap B S hS (pullback g h) (pullback.fst g h) =
-      pointsMap B S hS F h ∘ pointsMap B S hS (pullback g h) (pullback.snd g h) := by
+  have key : pointsMap B S hS Z g ∘ pointsMap B S hS (Limits.pullback g h) (pullback.fst g h) =
+      pointsMap B S hS F h ∘ pointsMap B S hS (Limits.pullback g h) (pullback.snd g h) := by
     rw [← pointsMap_comp, ← pointsMap_comp, pullback.condition]
   refine Set.eq_empty_iff_forall_notMem.1 hempty
-    (pointsMap B S hS (pullback g h) (pullback.fst g h) p) ?_
-  exact ⟨pointsMap B S hS (pullback g h) (pullback.snd g h) p, (congrFun key p).symm⟩
+    (pointsMap B S hS (Limits.pullback g h) (pullback.fst g h) p) ?_
+  exact ⟨pointsMap B S hS (Limits.pullback g h) (pullback.snd g h) p, (congrFun key p).symm⟩
 
 /-! ### Quasi-compactness of a morphism out of a coproduct -/
 
@@ -226,9 +228,9 @@ theorem isQuasiCompact_of_isColimit_cofan_of_cofinitely_isEmpty {I : Type v} [Sm
     (hPalg : IsAlgebraicSpace B S hS P.obj)
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y) (f : P.obj ⟶ Y)
     (hf : ∀ i, IsQuasiCompact B S hS ((ι i).hom ≫ f))
-    (hcof : ∀ T : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+    (hcof : ∀ T : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
       ∀ g : yoneda.obj T ⟶ Y, ∃ J : Set I, J.Finite ∧
-        ∀ i ∉ J, IsEmpty (points B S hS (pullback g ((ι i).hom ≫ f)))) :
+        ∀ i ∉ J, IsEmpty (points B S hS (Limits.pullback g ((ι i).hom ≫ f)))) :
     IsQuasiCompact B S hS f := by
   classical
   refine isQuasiCompact_of_isQuasiCompactSpace_pullback_affine B S hS hPalg hY f
@@ -241,33 +243,33 @@ theorem isQuasiCompact_of_isColimit_cofan_of_cofinitely_isEmpty {I : Type v} [Sm
   let gs : (⟨yoneda.obj T, hZ.isSheaf⟩ : Sheaf (BigFppfOver.topology B S hS) (Type u)) ⟶
     ⟨Y, hY.isSheaf⟩ := ⟨g⟩
   let fs : P ⟶ (⟨Y, hY.isSheaf⟩ : Sheaf (BigFppfOver.topology B S hS) (Type u)) := ⟨f⟩
-  let t : pullback gs fs ⟶ P := pullback.snd gs fs
+  let t : Limits.pullback gs fs ⟶ P := pullback.snd gs fs
   have hsq : IsPullback (pullback.fst gs fs).hom t.hom g f :=
     isPullback_hom_of_sheaf (IsPullback.of_hasPullback gs fs)
-  have eA : pullback g f ≅ (pullback gs fs).obj :=
+  have eA : Limits.pullback g f ≅ (Limits.pullback gs fs).obj :=
     (IsPullback.of_hasPullback g f).isoIsPullback _ _ hsq
   have hpaste : ∀ i, IsPullback ((pullback.snd (ι i) t).hom ≫ (pullback.fst gs fs).hom)
       (pullback.fst (ι i) t).hom g ((ι i).hom ≫ f) := fun i ↦
     (isPullback_hom_of_sheaf (IsPullback.of_hasPullback (ι i) t)).flip.paste_horiz hsq
-  have eP : ∀ i, pullback g ((ι i).hom ≫ f) ≅ (pullback (ι i) t).obj := fun i ↦
+  have eP : ∀ i, Limits.pullback g ((ι i).hom ≫ f) ≅ (Limits.pullback (ι i) t).obj := fun i ↦
     (IsPullback.of_hasPullback g ((ι i).hom ≫ f)).isoIsPullback _ _ (hpaste i)
-  have hialg : ∀ i, IsAlgebraicSpace B S hS (pullback (ι i) t).obj := fun i ↦
+  have hialg : ∀ i, IsAlgebraicSpace B S hS (Limits.pullback (ι i) t).obj := fun i ↦
     (isAlgebraicSpace_pullback B S hS g ((ι i).hom ≫ f) hZ (hF i) hY).of_iso (eP i)
-  have hqci : ∀ i, IsQuasiCompactSpace B S hS (pullback (ι i) t).obj := fun i ↦
+  have hqci : ∀ i, IsQuasiCompactSpace B S hS (Limits.pullback (ι i) t).obj := fun i ↦
     IsQuasiCompactSpace.of_iso B S hS (hf i (yoneda.obj T) hZ hZqc g) (eP i)
-  have hAalg : IsAlgebraicSpace B S hS (pullback gs fs).obj :=
+  have hAalg : IsAlgebraicSpace B S hS (Limits.pullback gs fs).obj :=
     (isAlgebraicSpace_pullback B S hS g f hZ hPalg hY).of_iso eA
   -- the base change of the coproduct is the coproduct of the base changes, reindexed in `Type u`
-  have hcofan : IsColimit (Cofan.mk (pullback gs fs) fun i ↦ pullback.snd (ι i) t) :=
+  have hcofan : IsColimit (Cofan.mk (Limits.pullback gs fs) fun i ↦ pullback.snd (ι i) t) :=
     isColimitCofanMkPullback B S hS ι hP t
   let e : Shrink.{u} I ≃ I := (equivShrink I).symm
-  let leg : ∀ j : Shrink.{u} I, pullback (ι (e j)) t ⟶ pullback gs fs := fun j ↦
+  let leg : ∀ j : Shrink.{u} I, Limits.pullback (ι (e j)) t ⟶ Limits.pullback gs fs := fun j ↦
     pullback.snd (ι (e j)) t
-  have hcofan' : IsColimit (Cofan.mk (pullback gs fs) leg) := isColimitCofanMkShrink _ hcofan
+  have hcofan' : IsColimit (Cofan.mk (Limits.pullback gs fs) leg) := isColimitCofanMkShrink _ hcofan
   have hW := isZariskiCover_range_cofan_inj leg hcofan' fun j ↦ hialg (e j)
   refine IsQuasiCompactSpace.of_iso B S hS
     (isQuasiCompactSpace_of_finite_jointly_surjective' B S hS hAalg
-      (A := fun i : ↥J ↦ (pullback (ι i.val) t).obj) (fun i ↦ hialg i.val)
+      (A := fun i : ↥J ↦ (Limits.pullback (ι i.val) t).obj) (fun i ↦ hialg i.val)
       (fun i ↦ (pullback.snd (ι i.val) t).hom) (fun i ↦ hqci i.val) fun w ↦ ?_) eA.symm
   obtain ⟨j, hj⟩ := exists_mem_range_pointsMap_of_isZariskiCover B S hS hAalg hW w
   have : Mono (leg j).hom := AlgebraicGeometry.Sheaf.mono_hom_cofan_inj leg hcofan' j
@@ -275,7 +277,7 @@ theorem isQuasiCompact_of_isColimit_cofan_of_cofinitely_isEmpty {I : Type v} [Sm
   have hmem : e j ∈ J := by
     by_contra hnot
     have := hJ (e j) hnot
-    have hempty : IsEmpty (points B S hS (pullback (ι (e j)) t).obj) :=
+    have hempty : IsEmpty (points B S hS (Limits.pullback (ι (e j)) t).obj) :=
       Function.isEmpty (pointsMap B S hS _ (eP (e j)).inv)
     exact hempty.elim hj.choose
   exact ⟨⟨e j, hmem⟩, hj⟩
@@ -338,9 +340,9 @@ theorem isFinitePresentation_of_isColimit_cofan_of_cofinitely_isEmpty {I : Type 
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y) (f : P.obj ⟶ Y)
     (hf : ∀ i, IsFinitePresentation B S hS ((ι i).hom ≫ f))
     (hsep : ∀ i, IsSeparated B S hS ((ι i).hom ≫ f))
-    (hcof : ∀ T : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+    (hcof : ∀ T : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
       ∀ g : yoneda.obj T ⟶ Y, ∃ J : Set I, J.Finite ∧
-        ∀ i ∉ J, IsEmpty (points B S hS (pullback g ((ι i).hom ≫ f)))) :
+        ∀ i ∉ J, IsEmpty (points B S hS (Limits.pullback g ((ι i).hom ≫ f)))) :
     IsFinitePresentation B S hS f :=
   ⟨isLocallyOfFinitePresentation_of_isColimit_cofan B S hS ι hP hF hPalg hY f
       fun i ↦ (hf i).1,
@@ -351,3 +353,4 @@ theorem isFinitePresentation_of_isColimit_cofan_of_cofinitely_isEmpty {I : Type 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

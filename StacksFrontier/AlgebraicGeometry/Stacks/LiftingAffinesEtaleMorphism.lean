@@ -80,16 +80,18 @@ topology of Stacks 04XL. That omission is inherited here, through
 * [Stacks Project, Tag 0DNP](https://stacks.math.columbia.edu/tag/0DNP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 open Stacks.Thickenings
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} {ι : 𝒳 ⟶ 𝒳'} {hι : IsThickening ι}
   {W : AlgebraicSpaces B S hS}
   {x : (algebraicSpaceStackFunctor B S hS).obj W ⟶ 𝒳}
@@ -137,12 +139,12 @@ theorem isEtale_ambient
       (y' : (algebraicSpaceStackFunctor B S hS).obj V' ⟶ 𝒳')
       (α : u ≫ ι ≅ (algebraicSpaceStackFunctor B S hS).map i ≫ x')
       (β : v ≫ ι ≅ (algebraicSpaceStackFunctor B S hS).map j ≫ y'),
-      IsTwoFibreProduct
+      CategoryTheory.Bicategory.IsTwoFibreProduct
           (⟨(algebraicSpaceStackFunctor B S hS).obj U, u,
-            (algebraicSpaceStackFunctor B S hS).map i, α⟩ : TwoCommSq ι x') →
-        IsTwoFibreProduct
+            (algebraicSpaceStackFunctor B S hS).map i, α⟩ : CategoryTheory.Bicategory.TwoCommSq ι x') →
+        CategoryTheory.Bicategory.IsTwoFibreProduct
             (⟨(algebraicSpaceStackFunctor B S hS).obj V, v,
-              (algebraicSpaceStackFunctor B S hS).map j, β⟩ : TwoCommSq ι y') →
+              (algebraicSpaceStackFunctor B S hS).map j, β⟩ : CategoryTheory.Bicategory.TwoCommSq ι y') →
           AlgebraicStacks.IsFlat B S hS x' →
             AlgebraicStacks.IsLocallyOfFinitePresentation B S hS x' →
               AlgebraicStacks.IsLocallyOfFiniteType B S hS y' →
@@ -180,3 +182,4 @@ end EtaleSmoothLift
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

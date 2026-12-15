@@ -29,11 +29,13 @@ stack of polarized curves with no hypothesis.
 * [Stacks Project, Tag 0D3Z](https://stacks.math.columbia.edu/tag/0D3Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -45,7 +47,7 @@ forgetful 1-morphism `𝒫olarized ⟶ 𝒮paces'_{fp, flat, proper}` of Stacks 
 product of Stacks 0040. -/
 @[stacks 0DPY "the 2-fibre product square defining PolarizedCurves"]
 def polarizedCurvesSquareUnconditional :
-    Bicategory.TwoCommSq
+    CategoryTheory.Bicategory.TwoCommSq
       (polarizedToCartesianProperFlatHom B hZ
         (polarizedProjection_comp_schemeOverIntegers_isFiberedInGroupoids B))
       (curvesToCartesianProperFlatHom B hZ) :=
@@ -56,7 +58,7 @@ families of curves endowed with a relatively ample invertible module, as a categ
 groupoids over the big fppf site of `Spec(ℤ)`. -/
 @[stacks 0DPY "PolarizedCurves, the apex of the 2-fibre product"]
 def polarizedCurves :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
   (polarizedCurvesSquareUnconditional B hZ).pt
 
 /-- The projection `PolarizedCurves ⟶ 𝒫olarized`. -/
@@ -76,10 +78,11 @@ def polarizedCurvesToCurves : polarizedCurves B hZ ⟶ curvesFiberedCategory B h
 being the canonical one. -/
 @[stacks 0DPY "the square is a 2-fibre product"]
 def isTwoFibreProduct_polarizedCurvesSquareUnconditional :
-    Bicategory.IsTwoFibreProduct (polarizedCurvesSquareUnconditional B hZ) :=
+    CategoryTheory.Bicategory.IsTwoFibreProduct (polarizedCurvesSquareUnconditional B hZ) :=
   isTwoFibreProduct_polarizedCurvesSquare B hZ
     (polarizedProjection_comp_schemeOverIntegers_isFiberedInGroupoids B)
 
 end AlgebraicGeometry
 
 end
+end Stacks

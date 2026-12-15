@@ -47,9 +47,11 @@ isolated point. This is the input of the proof that families of curves are étal
 
 @[expose] public section
 
+namespace Stacks
 open scoped nonZeroDivisors
 
 namespace Ideal
+open scoped _root_.Ideal
 
 variable {R : Type*} [CommRing R]
 
@@ -75,7 +77,7 @@ theorem isMaximal_of_mem_nonZeroDivisors [IsNoetherianRing R] (hR : ringKrullDim
 /-- A finite intersection of ideals contained in a prime has one of its members contained in it. -/
 private theorem exists_mem_le_of_sInf_le {S : Set (Ideal R)} (hS : S.Finite) {P : Ideal R}
     [hP : P.IsPrime] (h : sInf S ≤ P) : ∃ Q ∈ S, Q ≤ P := by
-  have := (IsPrime.inf_le' hP (s := hS.toFinset) (f := id)).1
+  have := (_root_.Ideal.IsPrime.inf_le' hP (s := hS.toFinset) (f := id)).1
     (by rwa [Finset.inf_id_eq_sInf, Set.Finite.coe_toFinset])
   simpa using this
 
@@ -109,7 +111,7 @@ theorem exists_isMaximal_mem_nonZeroDivisors_isolated [IsNoetherianRing R] [IsJa
         rw [biUnion_associatedPrimes_eq_compl_nonZeroDivisors]
         exact hcon f hfm
       simpa [Set.Finite.coe_toFinset] using h2
-    obtain ⟨P, hP, hmP⟩ := (subset_union_prime (f := id) ⊥ ⊥ (fun P hP _ _ =>
+    obtain ⟨P, hP, hmP⟩ := (_root_.Ideal.subset_union_prime (f := id) ⊥ ⊥ (fun P hP _ _ =>
       (AssociatedPrimes.mem_iff.1 ((Set.Finite.mem_toFinset _).1 hP)).isPrime)).1 hsub
     rw [Set.Finite.mem_toFinset] at hP
     exact hmAss (hmax.eq_of_le (AssociatedPrimes.mem_iff.1 hP).isPrime.ne_top hmP ▸ hP)
@@ -135,6 +137,7 @@ theorem exists_isMaximal_mem_nonZeroDivisors_isolated [IsNoetherianRing R] [IsJa
 end Ideal
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.ComponentDegrees
 
@@ -145,9 +148,9 @@ whose space is Jacobson, of dimension at most one, and `ζ` the generic point of
 component of dimension one. There are a point `x` of the closure of `ζ`, an affine open `A ∋ x`
 and a nonzerodivisor `f` of `Γ(V, A)` vanishing at `x` whose zero locus in `A` is `{x}` near
 `x`. -/
-theorem exists_isRegular_isolated_of_mem_genericPointsOne {V : Scheme.{u}} [IsLocallyNoetherian V]
+theorem exists_isRegular_isolated_of_mem_genericPointsOne {V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian V]
     [JacobsonSpace V] (hdim : topologicalKrullDim V ≤ 1) {ζ : V} (hζ : ζ ∈ genericPointsOne V) :
-    ∃ (A : V.Opens) (_ : IsAffineOpen A) (f : Γ(V, A)) (x : V), x ∈ A ∧ x ∈ closure {ζ} ∧
+    ∃ (A : V.Opens) (_ : AlgebraicGeometry.IsAffineOpen A) (f : Γ(V, A)) (x : V), x ∈ A ∧ x ∈ closure {ζ} ∧
       IsRegular f ∧ x ∉ V.basicOpen f ∧
         ∃ O : V.Opens, x ∈ O ∧ ∀ y ∈ O, y ∈ A → y ∉ V.basicOpen f → y = x := by
   obtain ⟨-, hζd⟩ := mem_genericPointsOne_iff.1 hζ
@@ -164,11 +167,11 @@ theorem exists_isRegular_isolated_of_mem_genericPointsOne {V : Scheme.{u}} [IsLo
     have h0 : topologicalKrullDim (closure ({ζ} : Set V)) = 0 :=
       topologicalKrullDim_eq_zero_of_discreteTopology_nonempty
     exact zero_ne_one (h0 ▸ hζd)
-  obtain ⟨A, hA, hx₁A, -⟩ := exists_isAffineOpen_mem_and_subset (x := x₁) (U := ⊤) trivial
+  obtain ⟨A, hA, hx₁A, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := x₁) (U := ⊤) trivial
   have hζx₁ : ζ ⤳ x₁ := specializes_iff_mem_closure.2 hx₁
   have hζA : ζ ∈ A := hζx₁.mem_open A.isOpen hx₁A
   let R := Γ(V, A)
-  have : IsNoetherianRing R := IsLocallyNoetherian.component_noetherian ⟨A, hA⟩
+  have : IsNoetherianRing R := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨A, hA⟩
   have hemb : Topology.IsOpenEmbedding hA.fromSpec := hA.fromSpec.isOpenEmbedding
   have : JacobsonSpace (PrimeSpectrum R) := JacobsonSpace.of_isOpenEmbedding hemb
   have : IsJacobsonRing R := PrimeSpectrum.isJacobsonRing_iff_jacobsonSpace.2 inferInstance
@@ -210,23 +213,23 @@ theorem exists_isRegular_isolated_of_mem_genericPointsOne {V : Scheme.{u}} [IsLo
 `Γ(V, A)` vanishing at `x ∈ A` whose zero locus in `A` is `{x}` near `x`, and `y ∈ F` over `x`.
 Then on some affine open `N ∋ y` of `F` the pullback `b` of `f` is a nonzerodivisor of `Γ(F, N)`
 vanishing at `y` whose zero locus in `N` is `{y}` near `y`. -/
-theorem exists_isRegular_isolated_of_flat_of_locallyQuasiFinite {F V : Scheme.{u}} (h : F ⟶ V)
-    [Flat h] [LocallyQuasiFinite h] {A : V.Opens} (hA : IsAffineOpen A) (f : Γ(V, A))
+theorem exists_isRegular_isolated_of_flat_of_locallyQuasiFinite {F V : AlgebraicGeometry.Scheme.{u}} (h : F ⟶ V)
+    [AlgebraicGeometry.Flat h] [AlgebraicGeometry.LocallyQuasiFinite h] {A : V.Opens} (hA : AlgebraicGeometry.IsAffineOpen A) (f : Γ(V, A))
     (hf : IsRegular f) {x : V} (hxA : x ∈ A) (hx : x ∉ V.basicOpen f) (O : V.Opens) (hxO : x ∈ O)
     (hiso : ∀ y ∈ O, y ∈ A → y ∉ V.basicOpen f → y = x) (y : F) (hy : h y = x) :
-    ∃ (N : F.Opens) (_ : IsAffineOpen N) (b : Γ(F, N)), y ∈ N ∧ IsRegular b ∧
+    ∃ (N : F.Opens) (_ : AlgebraicGeometry.IsAffineOpen N) (b : Γ(F, N)), y ∈ N ∧ IsRegular b ∧
       y ∉ F.basicOpen b ∧ ∃ O' : F.Opens, y ∈ O' ∧
         ∀ y' ∈ O', y' ∈ N → y' ∉ F.basicOpen b → y' = y := by
   obtain ⟨N, hN, hyN, hNA⟩ :=
-    exists_isAffineOpen_mem_and_subset (x := y) (U := h ⁻¹ᵁ A) (by simpa [hy] using hxA)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := y) (U := h ⁻¹ᵁ A) (by simpa [hy] using hxA)
   let b : Γ(F, N) := h.appLE A N hNA f
   have hb : IsRegular b := by
-    have hflat : (h.appLE A N hNA).hom.Flat := Flat.flat_appLE h hA hN hNA
+    have hflat : (h.appLE A N hNA).hom.Flat := AlgebraicGeometry.Flat.flat_appLE h hA hN hNA
     algebraize [(h.appLE A N hNA).hom]
     exact Stacks.Fitting.isRegular_algebraMap_of_flat hf
   have hmemb : ∀ y', y' ∈ F.basicOpen b ↔ y' ∈ N ∧ h y' ∈ V.basicOpen f := by
     intro y'
-    rw [show F.basicOpen b = N ⊓ h ⁻¹ᵁ V.basicOpen f from Scheme.basicOpen_appLE h N A hNA f]
+    rw [show F.basicOpen b = N ⊓ h ⁻¹ᵁ V.basicOpen f from AlgebraicGeometry.Scheme.basicOpen_appLE h N A hNA f]
     rfl
   obtain ⟨u, hu, hu'⟩ := (isDiscrete_iff_forall_mem_exists_isOpen.1
     (h.isDiscrete_preimage_singleton x)) y (by simpa using hy)
@@ -237,3 +240,4 @@ theorem exists_isRegular_isolated_of_flat_of_locallyQuasiFinite {F V : Scheme.{u
   exact hu'.subset ⟨hy'u, hiso (h y') hy'O (hNA hy'N) fun hf' => hy'b ((hmemb y').2 ⟨hy'N, hf'⟩)⟩
 
 end AlgebraicGeometry
+end Stacks

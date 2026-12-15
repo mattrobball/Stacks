@@ -62,24 +62,26 @@ direct image on coherent modules asks for.
 * [Stacks Project, Tag 08KS](https://stacks.math.columbia.edu/tag/08KS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsLocallyNoetherian X]
+variable {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsLocallyNoetherian X]
 
 /-- The inclusion of a weak Serre subcategory reflects short exact sequences: it is exact, so it
 reflects exactness of a short complex, and faithful, so it reflects monomorphisms and
 epimorphisms. -/
 private lemma shortExact_of_shortExact_map_ι {A : Type*} [Category A] [Abelian A]
-    (P : ObjectProperty A) [P.IsWeakSerreClass] {S : ShortComplex P.FullSubcategory}
+    (P : ObjectProperty A) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)] {S : ShortComplex P.FullSubcategory}
     (hS : (S.map P.ι).ShortExact) : S.ShortExact := by
-  have : PreservesFiniteLimits P.ι := P.preservesFiniteLimits_ι_of_isWeakSerreClass
-  have : PreservesFiniteColimits P.ι := P.preservesFiniteColimits_ι_of_isWeakSerreClass
+  have : PreservesFiniteLimits P.ι := (CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P)
+  have : PreservesFiniteColimits P.ι := (CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P)
   have : P.ι.PreservesHomology := ⟨P.preservesKernels_ι, P.preservesCokernels_ι⟩
   exact ShortComplex.ShortExact.mk' ((S.exact_map_iff_of_faithful P.ι).mp hS.exact)
     (P.ι.mono_of_mono_map hS.mono_f) (P.ι.epi_of_epi_map hS.epi_g)
@@ -91,9 +93,9 @@ def pushforwardCoherentModules :
       Stacks.SheafOfModules.CoherentModules X.ringCatSheaf :=
   ObjectProperty.lift _
     (ObjectProperty.ι (Stacks.SheafOfModules.coherentModules Z.ringCatSheaf) ⋙
-      Scheme.Modules.pushforward i)
+      AlgebraicGeometry.Scheme.Modules.pushforward i)
     fun F => by
-      have : SheafOfModules.IsCoherent (F.obj : Z.Modules) :=
+      have : Root.SheafOfModules.IsCoherent (F.obj : Z.Modules) :=
         CoherentAbelian.isCoherent_of_stacksIsCoherent F.property
       exact CoherentAbelian.stacksIsCoherent_of_isCoherent
         (isCoherent_pushforward_of_isClosedImmersion i (F.obj : Z.Modules))
@@ -151,20 +153,20 @@ theorem shortExact_map_pushforwardCoherentModules
     (S : ShortComplex (Stacks.SheafOfModules.CoherentModules Z.ringCatSheaf))
     (hS : S.ShortExact) : (S.map (pushforwardCoherentModules i)).ShortExact := by
   have : PreservesFiniteLimits
-      (SheafOfModules.pushforward.{u} (Scheme.Hom.toRingCatSheafHom i)) :=
-    inferInstanceAs (PreservesFiniteLimits (Scheme.Modules.pushforward i))
+      (SheafOfModules.pushforward.{u} (AlgebraicGeometry.Scheme.Hom.toRingCatSheafHom i)) :=
+    inferInstanceAs (PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pushforward i))
   have : PreservesFiniteColimits
-      (SheafOfModules.pushforward.{u} (Scheme.Hom.toRingCatSheafHom i)) :=
+      (SheafOfModules.pushforward.{u} (AlgebraicGeometry.Scheme.Hom.toRingCatSheafHom i)) :=
     Scheme.Modules.preservesFiniteColimits_pushforward_of_isClosedImmersion i
   have : (SheafOfModules.pushforward.{u}
-      (Scheme.Hom.toRingCatSheafHom i)).PreservesZeroMorphisms :=
-    inferInstanceAs ((Scheme.Modules.pushforward i).PreservesZeroMorphisms)
+      (AlgebraicGeometry.Scheme.Hom.toRingCatSheafHom i)).PreservesZeroMorphisms :=
+    inferInstanceAs ((AlgebraicGeometry.Scheme.Modules.pushforward i).PreservesZeroMorphisms)
   have hS₁ : (S.map (ObjectProperty.ι
       (Stacks.SheafOfModules.coherentModules Z.ringCatSheaf))).ShortExact := hS.map_of_exact _
   have hS₂ : ((S.map (ObjectProperty.ι
       (Stacks.SheafOfModules.coherentModules Z.ringCatSheaf))).map
         (SheafOfModules.pushforward.{u}
-          (Scheme.Hom.toRingCatSheafHom i))).ShortExact := hS₁.map_of_exact _
+          (AlgebraicGeometry.Scheme.Hom.toRingCatSheafHom i))).ShortExact := hS₁.map_of_exact _
   exact shortExact_of_shortExact_map_ι
     (Stacks.SheafOfModules.coherentModules X.ringCatSheaf) hS₂
 
@@ -208,3 +210,4 @@ theorem coherentToSupportedCoherentKZeroHom_mk
 end AlgebraicGeometry
 
 end
+end Stacks

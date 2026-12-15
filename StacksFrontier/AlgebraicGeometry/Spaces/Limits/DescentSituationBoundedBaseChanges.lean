@@ -34,16 +34,18 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 07SQ](https://stacks.math.columbia.edu/tag/07SQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
 
 omit [IsDirected I (· ≤ ·)] in
 /-- The stages of a preorder beyond a given one are at most as many as the preorder: the slice of
@@ -81,3 +83,4 @@ theorem DescentSituation.hasBoundedBaseChanges_of_hasBaseChangesOfSizeLE
 end AlgebraicGeometry.Space
 
 end
+end Stacks

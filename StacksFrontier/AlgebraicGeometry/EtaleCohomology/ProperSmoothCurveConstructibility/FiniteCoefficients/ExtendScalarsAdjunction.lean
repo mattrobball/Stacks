@@ -22,9 +22,10 @@ scalars, the functor of Tag 0GKB) is left adjoint to sectionwise restriction of 
   unit followed by the sheafification map.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w r s v c
 
@@ -72,3 +73,4 @@ theorem extendScalarsSheafAdj_unit_app_val (F : Sheaf J (ModuleCat.{max r s w} R
 end CategoryTheory
 
 end
+end Stacks

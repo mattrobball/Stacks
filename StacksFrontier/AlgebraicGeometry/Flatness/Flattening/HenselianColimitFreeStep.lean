@@ -226,7 +226,7 @@ universe u₁ u₂ u₃ u₄ u₅
 open Stacks.ColimitFreeInjectivity
 
 /-- Membership in `I • ⊤` transports along a linear equivalence. -/
-lemma mem_smul_top_equiv_iff {A : Type*} [CommRing A] {M N : Type*} [AddCommGroup M]
+lemma _root_.Stacks.AlgebraicGeometry.mem_smul_top_equiv_iff {A : Type*} [CommRing A] {M N : Type*} [AddCommGroup M]
     [Module A M] [AddCommGroup N] [Module A N] (e : M ≃ₗ[A] N) (I : Ideal A) (x : M) :
     e x ∈ I • (⊤ : Submodule A N) ↔ x ∈ I • (⊤ : Submodule A M) := by
   refine ⟨fun h ↦ ?_, fun h ↦ Submodule.smul_top_le_comap_smul_top I e.toLinearMap h⟩
@@ -234,7 +234,7 @@ lemma mem_smul_top_equiv_iff {A : Type*} [CommRing A] {M N : Type*} [AddCommGrou
 
 /-- Universal injectivity of a single base change is invariant under linear equivalences of the
 source and of the target. -/
-private lemma injective_rTensor_of_comp_equiv {A : Type*} [CommRing A]
+private lemma _root_.Stacks.AlgebraicGeometry.injective_rTensor_of_comp_equiv {A : Type*} [CommRing A]
     {M N M' N' : Type*} [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N]
     [AddCommGroup M'] [Module A M'] [AddCommGroup N'] [Module A N']
     (f : M →ₗ[A] N) (eM : M' ≃ₗ[A] M) (eN : N ≃ₗ[A] N')
@@ -250,8 +250,8 @@ modulo `𝔪_A`, then `u` is `A`-universally injective.
 
 The presentation `hcolim` has the shape of the first conclusion of Stacks 05U7, with the index
 category a nonempty directed preorder. -/
-theorem universallyInjective_of_colimit_free
-    (S : InjectiveModuloMaximalIdealSituation.{u₁, u₂, u₃, u₄})
+theorem _root_.Stacks.AlgebraicGeometry.universallyInjective_of_colimit_free
+    (S : Stacks.AlgebraicGeometry.InjectiveModuloMaximalIdealSituation.{u₁, u₂, u₃, u₄})
     (hcolim : ∃ (I : Type (max u₁ u₃ u₄ u₅)) (_ : Preorder I) (_ : IsDirectedOrder I)
         (_ : Nonempty I) (F : I ⥤ ModuleCat.{max u₁ u₃ u₄ u₅} S.A) (c : Limits.Cocone F),
       (∀ i, Module.Free S.A (F.obj i)) ∧
@@ -264,7 +264,7 @@ theorem universallyInjective_of_colimit_free
             (F.map f).hom))) ∧
       Nonempty (Limits.IsColimit c) ∧
       Nonempty (c.pt ≅ ModuleCat.of S.A (ULift.{max u₁ u₃ u₄ u₅} S.N))) :
-    UniversallyInjectivePoly.{u₁, u₅} S.u := by
+    Stacks.UniversallyInjectivePoly.{u₁, u₅} S.u := by
   obtain ⟨I, _, _, _, F, c, hfree, hinj, ⟨hc⟩, ⟨eiso⟩⟩ := hcolim
   let eN : (c.pt : Type (max u₁ u₃ u₄ u₅)) ≃ₗ[S.A] S.N :=
     eiso.toLinearEquiv ≪≫ₗ ULift.moduleEquiv
@@ -279,20 +279,20 @@ theorem universallyInjective_of_colimit_free
         (eM.symm.toLinearMap ∘ₗ S.u ∘ₗ eN.toLinearMap)
         (Submodule.smul_top_le_comap_smul_top (IsLocalRing.maximalIdeal S.A)
           (eM.symm.toLinearMap ∘ₗ S.u ∘ₗ eN.toLinearMap))) := by
-    rw [Submodule.injective_mapQ_smul_top_iff]
+    rw [Stacks.Submodule.injective_mapQ_smul_top_iff]
     intro x hx
     have h1 : S.u (eN x) ∈ IsLocalRing.maximalIdeal S.A • (⊤ : Submodule S.A S.M) :=
-      (mem_smul_top_equiv_iff eM.symm (IsLocalRing.maximalIdeal S.A) (S.u (eN x))).1 hx
+      (Stacks.AlgebraicGeometry.mem_smul_top_equiv_iff eM.symm (IsLocalRing.maximalIdeal S.A) (S.u (eN x))).1 hx
     have h2 : eN x ∈ IsLocalRing.maximalIdeal S.A • (⊤ : Submodule S.A S.N) :=
-      (Submodule.injective_mapQ_smul_top_iff S.u
+      (Stacks.Submodule.injective_mapQ_smul_top_iff S.u
         (IsLocalRing.maximalIdeal S.A)).1 S.injective_mod_maximalIdeal _ h1
-    exact (mem_smul_top_equiv_iff eN (IsLocalRing.maximalIdeal S.A) x).1 h2
+    exact (Stacks.AlgebraicGeometry.mem_smul_top_equiv_iff eN (IsLocalRing.maximalIdeal S.A) x).1 h2
   have key := rTensor_injective_of_colimit_free (M := ULift.{max u₁ u₃ u₄ u₅} S.M)
     hfree hinj hc (eM.symm.toLinearMap ∘ₗ S.u ∘ₗ eN.toLinearMap) hu'
   intro Q _ _
-  refine (injective_rTensor_iff_of_equiv S.u
+  refine (Stacks.AlgebraicGeometry.injective_rTensor_iff_of_equiv S.u
     (ULift.moduleEquiv : ULift.{max u₁ u₃ u₄ u₅} Q ≃ₗ[S.A] Q)).mp ?_
-  exact injective_rTensor_of_comp_equiv S.u eN eM.symm _
+  exact Stacks.AlgebraicGeometry.injective_rTensor_of_comp_equiv S.u eN eM.symm _
     (key (ULift.{max u₁ u₃ u₄ u₅} Q))
 
 /-- **The flat case of Stacks 0AT3.** In Situation 0AT0, if `A` is henselian and `N` is flat
@@ -304,22 +304,22 @@ localization at a prime over `𝔪_A` of a finite module over a polynomial ring 
 (`Module.exists_polynomial_localizedModule_linearEquiv`), and such a flat localization has that
 presentation (`exists_colimit_free_of_flat_localizedModule`). The colimit is taken of a universe
 lift of `N`, so that it lives in the universe `universallyInjective_of_colimit_free` asks for. -/
-theorem universallyInjective_of_henselian_of_flat
-    (S : InjectiveModuloMaximalIdealSituation.{u₁, u₂, u₃, u₄}) [HenselianLocalRing S.A]
-    [Module.Flat S.A S.N] : UniversallyInjectivePoly.{u₁, u₅} S.u := by
+theorem _root_.Stacks.AlgebraicGeometry.universallyInjective_of_henselian_of_flat
+    (S : Stacks.AlgebraicGeometry.InjectiveModuloMaximalIdealSituation.{u₁, u₂, u₃, u₄}) [HenselianLocalRing S.A]
+    [Module.Flat S.A S.N] : Stacks.UniversallyInjectivePoly.{u₁, u₅} S.u := by
   let N' : Type (max u₁ u₃ u₄ u₅) := ULift.{max u₁ u₃ u₅} S.N
   let eN' : N' ≃ₗ[S.A] S.N := ULift.moduleEquiv
   let eN'B : N' ≃ₗ[S.B] S.N := ULift.moduleEquiv
   have : Module.Finite S.B N' := Module.Finite.equiv eN'B.symm
   have : Module.Flat S.A N' := Module.Flat.of_linearEquiv eN'
   obtain ⟨n, q, _, M, _, _, _, _, _, hq, ⟨eN⟩⟩ :=
-    Module.exists_polynomial_localizedModule_linearEquiv (N := N') S.essentiallyFiniteType
+    Stacks.Module.exists_polynomial_localizedModule_linearEquiv (N := N') S.essentiallyFiniteType
   have hflat : Module.Flat S.A (LocalizedModule q.primeCompl M) := Module.Flat.of_linearEquiv eN
   obtain ⟨I, _, _, _, F, c, hfree, hinj, hc, ⟨e⟩⟩ :=
-    exists_colimit_free_of_flat_localizedModule q hq M hflat eN
+    Stacks.AlgebraicGeometry.exists_colimit_free_of_flat_localizedModule q hq M hflat eN
   let eU : ULift.{u₁} N' ≃ₗ[S.A] ULift.{max u₁ u₃ u₄ u₅} S.N :=
     ULift.moduleEquiv.trans (eN'.trans ULift.moduleEquiv.symm)
-  exact universallyInjective_of_colimit_free S
+  exact Stacks.AlgebraicGeometry.universallyInjective_of_colimit_free S
     ⟨I, inferInstance, inferInstance, inferInstance, F, c, hfree, hinj, hc,
       ⟨e ≪≫ eU.toModuleIso⟩⟩
 

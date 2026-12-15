@@ -32,7 +32,7 @@ followed by the change of rings to `f^{-1}𝒪_Y` and the identification
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.DeRhamDirectImage
 open Stacks.Sheaves.RingedSpaceCotangent (baseStructureMap)
 open scoped TensorProduct
@@ -258,17 +258,17 @@ namespace AlgebraicGeometry.SheafOfModules
 variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
 
 /-- **The lax comparison along `A ⟶ 𝒪_X` is natural in the first variable.** -/
-theorem laxComparison_naturality_left
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.laxComparison_naturality_left
     {M M' : _root_.SheafOfModules.{u}
-      (Sheaf.toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf)}
+      (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf)}
     (N : _root_.SheafOfModules.{u}
-      (Sheaf.toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf)) (a : M ⟶ M') :
+      (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X.carrier) X.sheaf)) (a : M ⟶ M') :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} A).map
-        ((_root_.SheafOfModules.restrictScalars (underlyingRingHom (φ := φ))).map a)).app
-        ((_root_.SheafOfModules.restrictScalars (underlyingRingHom (φ := φ))).obj N) ≫
+        ((_root_.SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ := φ))).map a)).app
+        ((_root_.SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ := φ))).obj N) ≫
       Stacks.SheafOfModules.TensorRestrictScalars.laxComparison A X.sheaf φ M' N =
     Stacks.SheafOfModules.TensorRestrictScalars.laxComparison A X.sheaf φ M N ≫
-      (_root_.SheafOfModules.restrictScalars (underlyingRingHom (φ := φ))).map
+      (_root_.SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ := φ))).map
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).map a).app N) := by
   have h := Stacks.SheafOfModules.TensorRestrictScalars.laxComparison_naturality A X.sheaf φ a (𝟙 N)
   simp only [Functor.uncurry_obj_map] at h
@@ -302,21 +302,21 @@ end Stacks.CategoryTheory
 namespace SheafOfModules
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {F H : _root_.SheafOfModules.{u} (Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (AF : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) F)
-  (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) H)
+  {F H : _root_.SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (AF : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) F)
+  (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) H)
 
 /-- **The wedge product commutes with the transport of the degree of its second factor**: for
 `q = q'`, transporting `⋀^{q'}H` to `⋀^qH`, wedging, and transporting the total degree is the
 wedge product in degree `(k, q')` with its total degree transported. -/
-theorem tensorObj_map_eqToHom_comp_prodWedgeHom_comp_eqToHom (iF : F ⟶ H) (k q q' n : ℕ)
+theorem _root_.Stacks.SheafOfModules.tensorObj_map_eqToHom_comp_prodWedgeHom_comp_eqToHom (iF : F ⟶ H) (k q q' n : ℕ)
     (hq : q = q') (h : k + q' = n) (e₁ : A.exteriorPower q' = A.exteriorPower q)
     (e₂ : A.exteriorPower (k + q) = A.exteriorPower n) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj (AF.exteriorPower k)).map
-          (eqToHom e₁) ≫ prodWedgeHom AF A A iF (𝟙 H) k q ≫ eqToHom e₂ =
-      prodWedgeHomOfEq AF A A iF (𝟙 H) k q' n h := by
+          (eqToHom e₁) ≫ Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) k q ≫ eqToHom e₂ =
+      Stacks.SheafOfModules.prodWedgeHomOfEq AF A A iF (𝟙 H) k q' n h := by
   subst hq h
-  refine Eq.trans (congrArg (· ≫ prodWedgeHom AF A A iF (𝟙 H) k q ≫ eqToHom e₂)
+  refine Eq.trans (congrArg (· ≫ Stacks.SheafOfModules.prodWedgeHom AF A A iF (𝟙 H) k q ≫ eqToHom e₂)
     ((congrArg (((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj
       (AF.exteriorPower k)).map) (show eqToHom e₁ = 𝟙 _ from rfl)).trans
       (CategoryTheory.Functor.map_id _ _))) ?_
@@ -333,55 +333,55 @@ forms of `X` over `S`**: for `n = k + 1 + m`, precomposed with
 `1 ⊗ q : f^*Ω^k_{Y/S} ⊗ Ω^{m+1}_{X/S} ⟶ f^*Ω^k_{Y/S} ⊗ Ω^{m+1}_{X/Y}` it is the comparison of
 [Stacks, Tag 01CI] tensored with `1`, the `(k, m + 1)` wedge product into `Ω^n_{X/S}` and the
 projection. -/
-theorem tensor_map_deRhamFormsToRelativeHom_comp_pullbackGradedQuotientHom [Smooth f] (k m : ℕ) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.tensor_map_deRhamFormsToRelativeHom_comp_pullbackGradedQuotientHom [Smooth f] (k m : ℕ) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor X.toRingedSpace.sheaf).obj
-        ((Scheme.Modules.pullback f).obj (relativeDifferentialForms g (k : ℤ)))).map
-        ((deRhamFormsToRelativeHom f g).app ((m + 1 : ℕ) : ℤ)) ≫
-      relativeDifferentialsPullbackGradedQuotientHom f g k m =
+        ((Scheme.Modules.pullback f).obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (k : ℤ)))).map
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.deRhamFormsToRelativeHom f g).app ((m + 1 : ℕ) : ℤ)) ≫
+      Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPullbackGradedQuotientHom f g k m =
     ((Stacks.SheafOfModules.Tensor.sheafTensor X.toRingedSpace.sheaf).map
         (Stacks.DeRhamSmooth.pulledBackFormsIso f g k).hom).app
-        (relativeDifferentialForms (f ≫ g) ((m + 1 : ℕ) : ℤ)) ≫
-      _root_.SheafOfModules.prodWedgeHomOfEq
-        (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (relativeDifferentialsShortComplex f g).X₁)
-        (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (relativeDifferentialsShortComplex f g).X₂)
-        (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (relativeDifferentialsShortComplex f g).X₂)
-        (relativeDifferentialsShortComplex f g).f (𝟙 _) k (m + 1) (k + 1 + m) (by omega) ≫
-      cokernel.π (_root_.SheafOfModules.prodWedgeHom
-        (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (relativeDifferentialsShortComplex f g).X₁)
-        (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (relativeDifferentialsShortComplex f g).X₂)
-        (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (relativeDifferentialsShortComplex f g).X₂)
-        (relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) m) := by
-  have hS := shortExact_relativeDifferentialsShortComplex f g
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((m + 1 : ℕ) : ℤ)) ≫
+      Stacks.SheafOfModules.prodWedgeHomOfEq
+        (Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₁)
+        (Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
+        (Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) k (m + 1) (k + 1 + m) (by omega) ≫
+      cokernel.π (Stacks.SheafOfModules.prodWedgeHom
+        (Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₁)
+        (Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
+        (Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) m) := by
+  have hS := Stacks.AlgebraicGeometry.Scheme.Hom.shortExact_relativeDifferentialsShortComplex f g
     (Stacks.Smooth.formallySmoothScheme_of_smooth f)
-  have hG := _root_.SheafOfModules.tensorLeftFunctor_map_extHom_comp_exteriorGradedQuotientHom
-    (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace (relativeDifferentialsShortComplex f
-        g).X₁) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-        (relativeDifferentialsShortComplex f
-        g).X₃) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-        (relativeDifferentialsShortComplex f g).X₂) hS.exact hS.epi_g k m
-  have hT := _root_.SheafOfModules.tensorObj_map_eqToHom_comp_prodWedgeHom_comp_eqToHom
-    (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace (relativeDifferentialsShortComplex f
-        g).X₁) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-        (relativeDifferentialsShortComplex f
-        g).X₂) (relativeDifferentialsShortComplex f g).f k (1 + m) (m + 1) (k + 1 + m)
-    (by omega) (by omega) (_root_.SheafOfModules.exteriorPiece_one_add_eq
-        (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-        (relativeDifferentialsShortComplex f g).X₂) m).symm
-    (congrArg (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-        (relativeDifferentialsShortComplex f g).X₂).exterior.piece (add_assoc (k : ℤ) (1 : ℤ) (m :
+  have hG := Stacks.SheafOfModules.tensorLeftFunctor_map_extHom_comp_exteriorGradedQuotientHom
+    (Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+        g).X₁) (Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+        g).X₃) (Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂) hS.exact hS.epi_g k m
+  have hT := Stacks.SheafOfModules.tensorObj_map_eqToHom_comp_prodWedgeHom_comp_eqToHom
+    (Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+        g).X₁) (Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+        g).X₂) (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f k (1 + m) (m + 1) (k + 1 + m)
+    (by omega) (by omega) (Stacks.SheafOfModules.exteriorPiece_one_add_eq
+        (Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂) m).symm
+    (congrArg (Stacks.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂).exterior.piece (add_assoc (k : ℤ) (1 : ℤ) (m :
         ℤ)).symm)
   have h := Stacks.CategoryTheory.tensor_map_comp_app_comp_of_eq
     (Stacks.SheafOfModules.Tensor.sheafTensor X.toRingedSpace.sheaf)
-    ((deRhamFormsToRelativeHom f g).app ((m + 1 : ℕ) : ℤ))
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.deRhamFormsToRelativeHom f g).app ((m + 1 : ℕ) : ℤ))
     (Stacks.DeRhamSmooth.pulledBackFormsIso f g k).hom
-    (relativeDifferentialsExteriorGradedQuotientHom f g k m) _ _ _ _ _ hG hT
-  exact (congrArg _ (relativeDifferentialsPullbackGradedQuotientHom_eq f g k m)).trans h
+    (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsExteriorGradedQuotientHom f g k m) _ _ _ _ _ hG hT
+  exact (congrArg _ (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPullbackGradedQuotientHom_eq f g k m)).trans h
 
 end AlgebraicGeometry.Scheme.Hom
 
@@ -555,38 +555,38 @@ theorem restrictScalars_map_tensor_map_deRhamFormsToRelativeHom_comp [Smooth f] 
     (_root_.SheafOfModules.restrictScalars.{u} (AlgebraicGeometry.SheafOfModules.underlyingRingHom
         (φ := AlgebraicGeometry.inverseImageStructureMap (f ≫
         g)))).map (((Stacks.SheafOfModules.Tensor.sheafTensor X.toRingedSpace.sheaf).obj
-        ((Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentialForms g (k :
-        ℤ)))).map ((Scheme.Hom.deRhamFormsToRelativeHom f g).app ((j + 1 : ℕ) : ℤ))) ≫
+        ((Scheme.Modules.pullback f).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (k :
+        ℤ)))).map ((AlgebraicGeometry.Scheme.Hom.deRhamFormsToRelativeHom f g).app ((j + 1 : ℕ) : ℤ))) ≫
         (_root_.SheafOfModules.restrictScalars.{u}
         (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
         AlgebraicGeometry.inverseImageStructureMap (f ≫
-        g)))).map (Scheme.Hom.relativeDifferentialsPullbackGradedQuotientHom f g k j) =
+        g)))).map (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPullbackGradedQuotientHom f g k j) =
         (_root_.SheafOfModules.restrictScalars.{u}
         (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
         AlgebraicGeometry.inverseImageStructureMap (f ≫
         g)))).map (((Stacks.SheafOfModules.Tensor.sheafTensor X.toRingedSpace.sheaf).map
-        (pulledBackFormsIso f g k).hom).app (Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 :
+        (pulledBackFormsIso f g k).hom).app (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 :
         ℕ) : ℤ))) ≫ (_root_.SheafOfModules.restrictScalars.{u}
         (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
         AlgebraicGeometry.inverseImageStructureMap (f ≫
-        g)))).map (_root_.SheafOfModules.prodWedgeHomOfEq (_root_.SheafOfModules.ringedSpaceAlgebras
-        X.toRingedSpace (Scheme.Hom.relativeDifferentialsShortComplex f
-        g).X₁) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-        (Scheme.Hom.relativeDifferentialsShortComplex f
-        g).X₂) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-        (Scheme.Hom.relativeDifferentialsShortComplex f
-        g).X₂) (Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) k (j + 1) (k + 1 + j) (by
+        g)))).map (SheafOfModules.prodWedgeHomOfEq (SheafOfModules.ringedSpaceAlgebras
+        X.toRingedSpace (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+        g).X₁) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+        g).X₂) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+        g).X₂) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) k (j + 1) (k + 1 + j) (by
         omega)) ≫ (_root_.SheafOfModules.restrictScalars.{u}
         (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
         AlgebraicGeometry.inverseImageStructureMap (f ≫
-        g)))).map (cokernel.π (_root_.SheafOfModules.prodWedgeHom
-        (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-        (Scheme.Hom.relativeDifferentialsShortComplex f
-        g).X₁) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-        (Scheme.Hom.relativeDifferentialsShortComplex f
-        g).X₂) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-        (Scheme.Hom.relativeDifferentialsShortComplex f
-        g).X₂) (Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) j)) :=
+        g)))).map (cokernel.π (SheafOfModules.prodWedgeHom
+        (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+        g).X₁) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+        g).X₂) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+        g).X₂) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) j)) :=
   Stacks.CategoryTheory.functor_map_comp_map_eq_of_comp_eq
       (_root_.SheafOfModules.restrictScalars.{u} (AlgebraicGeometry.SheafOfModules.underlyingRingHom
       (φ := AlgebraicGeometry.inverseImageStructureMap (f ≫ g)))) _ _ _ _ _
@@ -600,13 +600,13 @@ theorem sheafTensor_map_pulledBackFormsComparison_app (k j : ℕ) :
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} ((TopCat.Sheaf.pullback
         CommRingCat.{u} (f ≫
         g).base).obj S.sheaf)).map (pulledBackFormsComparison f g k)).app
-        ((AlgebraicGeometry.SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras (f ≫ g))
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫
+        ((AlgebraicGeometry.SheafOfModules.deRhamComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
         g)))).X (j + 1))) = (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ((TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj
-        S.sheaf)).map (relativeInverseImageToPullback f g (Scheme.Hom.relativeDifferentialForms g (k
+        S.sheaf)).map (relativeInverseImageToPullback f g (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (k
         : ℤ)))).app ((pushforward (toInverseImageBase (f ≫ g))).obj
-        (Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 : ℕ) :
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 : ℕ) :
         ℤ)))) ≫ (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} ((TopCat.Sheaf.pullback
         CommRingCat.{u} (f ≫
         g).base).obj S.sheaf)).map ((_root_.SheafOfModules.restrictScalars.{u}
@@ -615,7 +615,7 @@ theorem sheafTensor_map_pulledBackFormsComparison_app (k j : ℕ) :
         g)))).map (pulledBackFormsIso f g k).hom)).app ((_root_.SheafOfModules.restrictScalars.{u}
         (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
         AlgebraicGeometry.inverseImageStructureMap (f ≫
-        g)))).obj (Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 : ℕ) : ℤ)))) :=
+        g)))).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 : ℕ) : ℤ)))) :=
   (congrArg (fun t => NatTrans.app t _) (Functor.map_comp _ _ _)).trans (NatTrans.comp_app _ _ _)
 
 /-- **The lax comparison along `(f∘g)^{-1}𝒪_S ⟶ 𝒪_X` crosses the comparison of
@@ -629,26 +629,26 @@ theorem laxComparison_pulledBackFormsIso_naturality (k j : ℕ) :
         g)))).map (pulledBackFormsIso f g k).hom)).app ((_root_.SheafOfModules.restrictScalars.{u}
         (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
         AlgebraicGeometry.inverseImageStructureMap (f ≫
-        g)))).obj (Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 : ℕ) : ℤ)))) ≫
+        g)))).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 : ℕ) : ℤ)))) ≫
         (Stacks.SheafOfModules.TensorRestrictScalars.laxComparison ((TopCat.Sheaf.pullback
         CommRingCat.{u} (f ≫
         g).base).obj S.sheaf) X.sheaf (AlgebraicGeometry.inverseImageStructureMap (f ≫ g))
-        ((pulledBackDifferentialsAlgebras f g).exteriorPower k) ((Scheme.Hom.deRhamAlgebras (f ≫
+        ((pulledBackDifferentialsAlgebras f g).exteriorPower k) ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
         g)).exteriorPower (j + 1))) = (Stacks.SheafOfModules.TensorRestrictScalars.laxComparison
         ((TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj
         S.sheaf) X.sheaf (AlgebraicGeometry.inverseImageStructureMap (f ≫
-        g)) ((Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentialForms g (k :
-        ℤ))) (Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 : ℕ) : ℤ))) ≫
+        g)) ((Scheme.Modules.pullback f).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (k :
+        ℤ))) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 : ℕ) : ℤ))) ≫
         (_root_.SheafOfModules.restrictScalars.{u}
         (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
         AlgebraicGeometry.inverseImageStructureMap (f ≫
         g)))).map (((Stacks.SheafOfModules.Tensor.sheafTensor X.toRingedSpace.sheaf).map
-        (pulledBackFormsIso f g k).hom).app (Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 :
+        (pulledBackFormsIso f g k).hom).app (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 :
         ℕ) : ℤ))) :=
   AlgebraicGeometry.SheafOfModules.laxComparison_naturality_left (X := X.toRingedSpace)
     (A := ((TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj S.sheaf)) (φ :=
         AlgebraicGeometry.inverseImageStructureMap (f ≫ g))
-    (Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 : ℕ) : ℤ)) (pulledBackFormsIso f g k).hom
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 : ℕ) : ℤ)) (pulledBackFormsIso f g k).hom
 
 /-- After the change of rings, `(1 ⊗ q)` followed by the comparison read into the quotient is the
 comparison of Tag 01CI tensored with `1`, the wedge product and the projection. -/
@@ -656,60 +656,60 @@ theorem laxComparison_comp_restrictScalars_map_eq_wedge [Smooth f] (k j : ℕ) :
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} ((TopCat.Sheaf.pullback
         CommRingCat.{u} (f ≫
         g).base).obj S.sheaf)).map (relativeInverseImageToPullback f g
-        (Scheme.Hom.relativeDifferentialForms g (k : ℤ)))).app ((pushforward (toInverseImageBase (f
-        ≫ g))).obj (Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 : ℕ) : ℤ)))) ≫
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (k : ℤ)))).app ((pushforward (toInverseImageBase (f
+        ≫ g))).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 : ℕ) : ℤ)))) ≫
         (Stacks.SheafOfModules.TensorRestrictScalars.laxComparison ((TopCat.Sheaf.pullback
         CommRingCat.{u} (f ≫
         g).base).obj S.sheaf) X.sheaf (AlgebraicGeometry.inverseImageStructureMap (f ≫ g))
-        ((Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentialForms g (k :
-        ℤ))) (Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 : ℕ) : ℤ))) ≫
+        ((Scheme.Modules.pullback f).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (k :
+        ℤ))) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 : ℕ) : ℤ))) ≫
         (_root_.SheafOfModules.restrictScalars.{u}
         (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
         AlgebraicGeometry.inverseImageStructureMap (f ≫
         g)))).map (((Stacks.SheafOfModules.Tensor.sheafTensor X.toRingedSpace.sheaf).obj
-        ((Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentialForms g (k :
-        ℤ)))).map ((Scheme.Hom.deRhamFormsToRelativeHom f g).app ((j + 1 : ℕ) : ℤ))) ≫
+        ((Scheme.Modules.pullback f).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (k :
+        ℤ)))).map ((AlgebraicGeometry.Scheme.Hom.deRhamFormsToRelativeHom f g).app ((j + 1 : ℕ) : ℤ))) ≫
         (_root_.SheafOfModules.restrictScalars.{u}
         (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
         AlgebraicGeometry.inverseImageStructureMap (f ≫
-        g)))).map (Scheme.Hom.relativeDifferentialsPullbackGradedQuotientHom f g k j) =
+        g)))).map (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPullbackGradedQuotientHom f g k j) =
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} ((TopCat.Sheaf.pullback
           CommRingCat.{u} (f ≫
           g).base).obj S.sheaf)).map (relativeInverseImageToPullback f g
-          (Scheme.Hom.relativeDifferentialForms g (k : ℤ)))).app ((pushforward (toInverseImageBase
-          (f ≫ g))).obj (Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 :
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (k : ℤ)))).app ((pushforward (toInverseImageBase
+          (f ≫ g))).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 :
           ℕ) : ℤ)))) ≫ (Stacks.SheafOfModules.TensorRestrictScalars.laxComparison
           ((TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj
           S.sheaf) X.sheaf (AlgebraicGeometry.inverseImageStructureMap (f ≫
-          g)) ((Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentialForms g (k :
-          ℤ))) (Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 : ℕ) : ℤ))) ≫
+          g)) ((Scheme.Modules.pullback f).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (k :
+          ℤ))) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 : ℕ) : ℤ))) ≫
           (_root_.SheafOfModules.restrictScalars.{u}
           (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
           AlgebraicGeometry.inverseImageStructureMap (f ≫
           g)))).map (((Stacks.SheafOfModules.Tensor.sheafTensor X.toRingedSpace.sheaf).map
-          (pulledBackFormsIso f g k).hom).app (Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1
+          (pulledBackFormsIso f g k).hom).app (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1
           : ℕ) : ℤ))) ≫ (_root_.SheafOfModules.restrictScalars.{u}
           (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
           AlgebraicGeometry.inverseImageStructureMap (f ≫
-          g)))).map (_root_.SheafOfModules.prodWedgeHomOfEq
-          (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₁) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₂) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₂) (Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) k (j + 1) (k + 1 + j)
+          g)))).map (SheafOfModules.prodWedgeHomOfEq
+          (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₁) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₂) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₂) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) k (j + 1) (k + 1 + j)
           (by omega)) ≫ (_root_.SheafOfModules.restrictScalars.{u}
           (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
           AlgebraicGeometry.inverseImageStructureMap (f ≫
-          g)))).map (cokernel.π (_root_.SheafOfModules.prodWedgeHom
-          (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₁) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₂) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₂) (Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) j)) :=
+          g)))).map (cokernel.π (SheafOfModules.prodWedgeHom
+          (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₁) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₂) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₂) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) j)) :=
   Stacks.CategoryTheory.comp_comp_eq_comp_comp_of_eq _ _
     (restrictScalars_map_tensor_map_deRhamFormsToRelativeHom_comp f g k j)
 
@@ -718,44 +718,44 @@ theorem laxComparison_comp_wedge_eq_pulledBackFormsIso_comp (k j : ℕ) :
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} ((TopCat.Sheaf.pullback
         CommRingCat.{u} (f ≫
         g).base).obj S.sheaf)).map (relativeInverseImageToPullback f g
-        (Scheme.Hom.relativeDifferentialForms g (k : ℤ)))).app ((pushforward (toInverseImageBase (f
-        ≫ g))).obj (Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 : ℕ) : ℤ)))) ≫
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (k : ℤ)))).app ((pushforward (toInverseImageBase (f
+        ≫ g))).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 : ℕ) : ℤ)))) ≫
         (Stacks.SheafOfModules.TensorRestrictScalars.laxComparison ((TopCat.Sheaf.pullback
         CommRingCat.{u} (f ≫
         g).base).obj S.sheaf) X.sheaf (AlgebraicGeometry.inverseImageStructureMap (f ≫ g))
-        ((Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentialForms g (k :
-        ℤ))) (Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 : ℕ) : ℤ))) ≫
+        ((Scheme.Modules.pullback f).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (k :
+        ℤ))) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 : ℕ) : ℤ))) ≫
         (_root_.SheafOfModules.restrictScalars.{u}
         (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
         AlgebraicGeometry.inverseImageStructureMap (f ≫
         g)))).map (((Stacks.SheafOfModules.Tensor.sheafTensor X.toRingedSpace.sheaf).map
-        (pulledBackFormsIso f g k).hom).app (Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 :
+        (pulledBackFormsIso f g k).hom).app (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 :
         ℕ) : ℤ))) ≫ (_root_.SheafOfModules.restrictScalars.{u}
         (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
         AlgebraicGeometry.inverseImageStructureMap (f ≫
-        g)))).map (_root_.SheafOfModules.prodWedgeHomOfEq (_root_.SheafOfModules.ringedSpaceAlgebras
-        X.toRingedSpace (Scheme.Hom.relativeDifferentialsShortComplex f
-        g).X₁) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-        (Scheme.Hom.relativeDifferentialsShortComplex f
-        g).X₂) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-        (Scheme.Hom.relativeDifferentialsShortComplex f
-        g).X₂) (Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) k (j + 1) (k + 1 + j) (by
+        g)))).map (SheafOfModules.prodWedgeHomOfEq (SheafOfModules.ringedSpaceAlgebras
+        X.toRingedSpace (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+        g).X₁) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+        g).X₂) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+        g).X₂) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) k (j + 1) (k + 1 + j) (by
         omega)) ≫ (_root_.SheafOfModules.restrictScalars.{u}
         (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
         AlgebraicGeometry.inverseImageStructureMap (f ≫
-        g)))).map (cokernel.π (_root_.SheafOfModules.prodWedgeHom
-        (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-        (Scheme.Hom.relativeDifferentialsShortComplex f
-        g).X₁) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-        (Scheme.Hom.relativeDifferentialsShortComplex f
-        g).X₂) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-        (Scheme.Hom.relativeDifferentialsShortComplex f
-        g).X₂) (Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) j)) =
+        g)))).map (cokernel.π (SheafOfModules.prodWedgeHom
+        (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+        g).X₁) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+        g).X₂) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+        g).X₂) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) j)) =
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} ((TopCat.Sheaf.pullback
           CommRingCat.{u} (f ≫
           g).base).obj S.sheaf)).map (relativeInverseImageToPullback f g
-          (Scheme.Hom.relativeDifferentialForms g (k : ℤ)))).app ((pushforward (toInverseImageBase
-          (f ≫ g))).obj (Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 :
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (k : ℤ)))).app ((pushforward (toInverseImageBase
+          (f ≫ g))).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 :
           ℕ) : ℤ)))) ≫ (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           ((TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj
           S.sheaf)).map ((_root_.SheafOfModules.restrictScalars.{u}
@@ -764,33 +764,33 @@ theorem laxComparison_comp_wedge_eq_pulledBackFormsIso_comp (k j : ℕ) :
           g)))).map (pulledBackFormsIso f g k).hom)).app ((_root_.SheafOfModules.restrictScalars.{u}
           (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
           AlgebraicGeometry.inverseImageStructureMap (f ≫
-          g)))).obj (Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 : ℕ) : ℤ)))) ≫
+          g)))).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 : ℕ) : ℤ)))) ≫
           (Stacks.SheafOfModules.TensorRestrictScalars.laxComparison ((TopCat.Sheaf.pullback
           CommRingCat.{u} (f ≫
           g).base).obj S.sheaf) X.sheaf (AlgebraicGeometry.inverseImageStructureMap (f ≫ g))
-          ((pulledBackDifferentialsAlgebras f g).exteriorPower k) ((Scheme.Hom.deRhamAlgebras (f ≫
+          ((pulledBackDifferentialsAlgebras f g).exteriorPower k) ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
           g)).exteriorPower (j + 1))) ≫ (_root_.SheafOfModules.restrictScalars.{u}
           (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
           AlgebraicGeometry.inverseImageStructureMap (f ≫
-          g)))).map (_root_.SheafOfModules.prodWedgeHomOfEq
-          (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₁) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₂) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₂) (Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) k (j + 1) (k + 1 + j)
+          g)))).map (SheafOfModules.prodWedgeHomOfEq
+          (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₁) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₂) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₂) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) k (j + 1) (k + 1 + j)
           (by omega)) ≫ (_root_.SheafOfModules.restrictScalars.{u}
           (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
           AlgebraicGeometry.inverseImageStructureMap (f ≫
-          g)))).map (cokernel.π (_root_.SheafOfModules.prodWedgeHom
-          (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₁) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₂) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₂) (Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) j)) :=
+          g)))).map (cokernel.π (SheafOfModules.prodWedgeHom
+          (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₁) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₂) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₂) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) j)) :=
   Stacks.CategoryTheory.comp_comp_comp_eq_of_square _ _ _ _ _ _
     (laxComparison_pulledBackFormsIso_naturality f g k j)
 
@@ -800,8 +800,8 @@ theorem pulledBackFormsIso_comp_wedge_eq_comparison_comp (k j : ℕ) :
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} ((TopCat.Sheaf.pullback
         CommRingCat.{u} (f ≫
         g).base).obj S.sheaf)).map (relativeInverseImageToPullback f g
-        (Scheme.Hom.relativeDifferentialForms g (k : ℤ)))).app ((pushforward (toInverseImageBase (f
-        ≫ g))).obj (Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 : ℕ) : ℤ)))) ≫
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (k : ℤ)))).app ((pushforward (toInverseImageBase (f
+        ≫ g))).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 : ℕ) : ℤ)))) ≫
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} ((TopCat.Sheaf.pullback
         CommRingCat.{u} (f ≫
         g).base).obj S.sheaf)).map ((_root_.SheafOfModules.restrictScalars.{u}
@@ -810,63 +810,63 @@ theorem pulledBackFormsIso_comp_wedge_eq_comparison_comp (k j : ℕ) :
         g)))).map (pulledBackFormsIso f g k).hom)).app ((_root_.SheafOfModules.restrictScalars.{u}
         (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
         AlgebraicGeometry.inverseImageStructureMap (f ≫
-        g)))).obj (Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 : ℕ) : ℤ)))) ≫
+        g)))).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 : ℕ) : ℤ)))) ≫
         (Stacks.SheafOfModules.TensorRestrictScalars.laxComparison ((TopCat.Sheaf.pullback
         CommRingCat.{u} (f ≫
         g).base).obj S.sheaf) X.sheaf (AlgebraicGeometry.inverseImageStructureMap (f ≫ g))
-        ((pulledBackDifferentialsAlgebras f g).exteriorPower k) ((Scheme.Hom.deRhamAlgebras (f ≫
+        ((pulledBackDifferentialsAlgebras f g).exteriorPower k) ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
         g)).exteriorPower (j + 1))) ≫ (_root_.SheafOfModules.restrictScalars.{u}
         (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
         AlgebraicGeometry.inverseImageStructureMap (f ≫
-        g)))).map (_root_.SheafOfModules.prodWedgeHomOfEq (_root_.SheafOfModules.ringedSpaceAlgebras
-        X.toRingedSpace (Scheme.Hom.relativeDifferentialsShortComplex f
-        g).X₁) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-        (Scheme.Hom.relativeDifferentialsShortComplex f
-        g).X₂) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-        (Scheme.Hom.relativeDifferentialsShortComplex f
-        g).X₂) (Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) k (j + 1) (k + 1 + j) (by
+        g)))).map (SheafOfModules.prodWedgeHomOfEq (SheafOfModules.ringedSpaceAlgebras
+        X.toRingedSpace (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+        g).X₁) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+        g).X₂) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+        g).X₂) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) k (j + 1) (k + 1 + j) (by
         omega)) ≫ (_root_.SheafOfModules.restrictScalars.{u}
         (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
         AlgebraicGeometry.inverseImageStructureMap (f ≫
-        g)))).map (cokernel.π (_root_.SheafOfModules.prodWedgeHom
-        (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-        (Scheme.Hom.relativeDifferentialsShortComplex f
-        g).X₁) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-        (Scheme.Hom.relativeDifferentialsShortComplex f
-        g).X₂) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-        (Scheme.Hom.relativeDifferentialsShortComplex f
-        g).X₂) (Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) j)) =
+        g)))).map (cokernel.π (SheafOfModules.prodWedgeHom
+        (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+        g).X₁) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+        g).X₂) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+        g).X₂) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) j)) =
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} ((TopCat.Sheaf.pullback
           CommRingCat.{u} (f ≫
           g).base).obj S.sheaf)).map (pulledBackFormsComparison f g k)).app
-          ((AlgebraicGeometry.SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras (f ≫ g))
-          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫
+          ((AlgebraicGeometry.SheafOfModules.deRhamComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
           g)))).X (j + 1))) ≫ (Stacks.SheafOfModules.TensorRestrictScalars.laxComparison
           ((TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj
           S.sheaf) X.sheaf (AlgebraicGeometry.inverseImageStructureMap (f ≫
-          g)) ((pulledBackDifferentialsAlgebras f g).exteriorPower k) ((Scheme.Hom.deRhamAlgebras (f
+          g)) ((pulledBackDifferentialsAlgebras f g).exteriorPower k) ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f
           ≫ g)).exteriorPower (j + 1))) ≫ (_root_.SheafOfModules.restrictScalars.{u}
           (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
           AlgebraicGeometry.inverseImageStructureMap (f ≫
-          g)))).map (_root_.SheafOfModules.prodWedgeHomOfEq
-          (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₁) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₂) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₂) (Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) k (j + 1) (k + 1 + j)
+          g)))).map (SheafOfModules.prodWedgeHomOfEq
+          (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₁) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₂) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₂) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) k (j + 1) (k + 1 + j)
           (by omega)) ≫ (_root_.SheafOfModules.restrictScalars.{u}
           (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
           AlgebraicGeometry.inverseImageStructureMap (f ≫
-          g)))).map (cokernel.π (_root_.SheafOfModules.prodWedgeHom
-          (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₁) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₂) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₂) (Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) j)) :=
+          g)))).map (cokernel.π (SheafOfModules.prodWedgeHom
+          (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₁) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₂) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₂) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) j)) :=
   Stacks.CategoryTheory.comp_comp_eq_of_eq_comp_left _ _ _ _
     (sheafTensor_map_pulledBackFormsComparison_app f g k j)
 
@@ -876,60 +876,60 @@ theorem comparison_comp_wedge_eq_summand_comp (k j : ℕ) :
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} ((TopCat.Sheaf.pullback
         CommRingCat.{u} (f ≫
         g).base).obj S.sheaf)).map (pulledBackFormsComparison f g k)).app
-        ((AlgebraicGeometry.SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras (f ≫ g))
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫
+        ((AlgebraicGeometry.SheafOfModules.deRhamComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
         g)))).X (j + 1))) ≫ (Stacks.SheafOfModules.TensorRestrictScalars.laxComparison
         ((TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj
         S.sheaf) X.sheaf (AlgebraicGeometry.inverseImageStructureMap (f ≫
-        g)) ((pulledBackDifferentialsAlgebras f g).exteriorPower k) ((Scheme.Hom.deRhamAlgebras (f ≫
+        g)) ((pulledBackDifferentialsAlgebras f g).exteriorPower k) ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
         g)).exteriorPower (j + 1))) ≫ (_root_.SheafOfModules.restrictScalars.{u}
         (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
         AlgebraicGeometry.inverseImageStructureMap (f ≫
-        g)))).map (_root_.SheafOfModules.prodWedgeHomOfEq (_root_.SheafOfModules.ringedSpaceAlgebras
-        X.toRingedSpace (Scheme.Hom.relativeDifferentialsShortComplex f
-        g).X₁) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-        (Scheme.Hom.relativeDifferentialsShortComplex f
-        g).X₂) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-        (Scheme.Hom.relativeDifferentialsShortComplex f
-        g).X₂) (Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) k (j + 1) (k + 1 + j) (by
+        g)))).map (SheafOfModules.prodWedgeHomOfEq (SheafOfModules.ringedSpaceAlgebras
+        X.toRingedSpace (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+        g).X₁) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+        g).X₂) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+        g).X₂) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) k (j + 1) (k + 1 + j) (by
         omega)) ≫ (_root_.SheafOfModules.restrictScalars.{u}
         (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
         AlgebraicGeometry.inverseImageStructureMap (f ≫
-        g)))).map (cokernel.π (_root_.SheafOfModules.prodWedgeHom
-        (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-        (Scheme.Hom.relativeDifferentialsShortComplex f
-        g).X₁) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-        (Scheme.Hom.relativeDifferentialsShortComplex f
-        g).X₂) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-        (Scheme.Hom.relativeDifferentialsShortComplex f
-        g).X₂) (Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) j)) =
+        g)))).map (cokernel.π (SheafOfModules.prodWedgeHom
+        (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+        g).X₁) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+        g).X₂) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+        g).X₂) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) j)) =
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} ((TopCat.Sheaf.pullback
         CommRingCat.{u} (f ≫
         g).base).obj S.sheaf)).map ((Stacks.DeRhamPullback.deRhamPullbackChain f g).f k)).app
-        ((AlgebraicGeometry.SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras (f ≫ g))
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫
+        ((AlgebraicGeometry.SheafOfModules.deRhamComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
         g)))).X (j + 1)) ≫
-        AlgebraicGeometry.SheafOfModules.exteriorProductComponent (Scheme.Hom.deRhamAlgebras (f ≫
+        AlgebraicGeometry.SheafOfModules.exteriorProductComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
             g)) k (j + 1) ≫
-          ((AlgebraicGeometry.SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras (f ≫ g))
-              (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫
+          ((AlgebraicGeometry.SheafOfModules.deRhamComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+              (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
               g)))).XIsoOfEq (add_add_one_eq_add_one_add k j)).hom) ≫
               (_root_.SheafOfModules.restrictScalars.{u}
               (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
               AlgebraicGeometry.inverseImageStructureMap (f ≫
-              g)))).map (cokernel.π (_root_.SheafOfModules.prodWedgeHom
-              (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-              (Scheme.Hom.relativeDifferentialsShortComplex f
-              g).X₁) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-              (Scheme.Hom.relativeDifferentialsShortComplex f
-              g).X₂) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-              (Scheme.Hom.relativeDifferentialsShortComplex f
-              g).X₂) (Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) j)) :=
+              g)))).map (cokernel.π (SheafOfModules.prodWedgeHom
+              (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+              g).X₁) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+              g).X₂) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+              g).X₂) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) j)) :=
   Stacks.CategoryTheory.comp_comp_comp_comp_eq_of_eq _ _ _ _ _
-    (AlgebraicGeometry.SheafOfModules.summandOfEq_eq_laxComparison_comp (Scheme.Hom.deRhamAlgebras
+    (AlgebraicGeometry.SheafOfModules.summandOfEq_eq_laxComparison_comp (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras
         (f ≫ g))
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ g)))
-      (pulledBackDifferentialsAlgebras f g) (Scheme.Hom.relativeDifferentialsShortComplex f
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)))
+      (pulledBackDifferentialsAlgebras f g) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
           g).f (pulledBackDeRhamComplex f g) (Stacks.DeRhamPullback.deRhamPullbackChain f g)
       (pulledBackFormsComparison f g) (deRhamPullbackChain_f_eq_pulledBackFormsComparison_comp f g)
       k (j + 1) (k + 1 + j) (add_add_one_eq_add_one_add k j))
@@ -941,40 +941,40 @@ theorem stepSummandToGradedTarget_comp_toStepQuotient_eq_wedge [Smooth f] (k j :
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} ((TopCat.Sheaf.pullback
           CommRingCat.{u} (f ≫
           g).base).obj S.sheaf)).map (relativeInverseImageToPullback f g
-          (Scheme.Hom.relativeDifferentialForms g (k : ℤ)))).app ((pushforward (toInverseImageBase
-          (f ≫ g))).obj (Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 :
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (k : ℤ)))).app ((pushforward (toInverseImageBase
+          (f ≫ g))).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 :
           ℕ) : ℤ)))) ≫ (Stacks.SheafOfModules.TensorRestrictScalars.laxComparison
           ((TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj
           S.sheaf) X.sheaf (AlgebraicGeometry.inverseImageStructureMap (f ≫
-          g)) ((Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentialForms g (k :
-          ℤ))) (Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 : ℕ) : ℤ))) ≫
+          g)) ((Scheme.Modules.pullback f).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (k :
+          ℤ))) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 : ℕ) : ℤ))) ≫
           (_root_.SheafOfModules.restrictScalars.{u}
           (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
           AlgebraicGeometry.inverseImageStructureMap (f ≫
           g)))).map (((Stacks.SheafOfModules.Tensor.sheafTensor X.toRingedSpace.sheaf).map
-          (pulledBackFormsIso f g k).hom).app (Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1
+          (pulledBackFormsIso f g k).hom).app (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1
           : ℕ) : ℤ))) ≫ (_root_.SheafOfModules.restrictScalars.{u}
           (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
           AlgebraicGeometry.inverseImageStructureMap (f ≫
-          g)))).map (_root_.SheafOfModules.prodWedgeHomOfEq
-          (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₁) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₂) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₂) (Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) k (j + 1) (k + 1 + j)
+          g)))).map (SheafOfModules.prodWedgeHomOfEq
+          (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₁) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₂) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₂) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) k (j + 1) (k + 1 + j)
           (by omega)) ≫ (_root_.SheafOfModules.restrictScalars.{u}
           (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
           AlgebraicGeometry.inverseImageStructureMap (f ≫
-          g)))).map (cokernel.π (_root_.SheafOfModules.prodWedgeHom
-          (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₁) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₂) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₂) (Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) j)) :=
+          g)))).map (cokernel.π (SheafOfModules.prodWedgeHom
+          (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₁) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₂) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₂) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) j)) :=
   laxComparison_comp_restrictScalars_map_eq_wedge f g k j ▸
     stepSummandToGradedTarget_comp_toStepQuotient_eq' f g k j
 
@@ -986,8 +986,8 @@ theorem stepSummandToGradedTarget_comp_toStepQuotient_eq_pulledBackFormsIso [Smo
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} ((TopCat.Sheaf.pullback
           CommRingCat.{u} (f ≫
           g).base).obj S.sheaf)).map (relativeInverseImageToPullback f g
-          (Scheme.Hom.relativeDifferentialForms g (k : ℤ)))).app ((pushforward (toInverseImageBase
-          (f ≫ g))).obj (Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 :
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (k : ℤ)))).app ((pushforward (toInverseImageBase
+          (f ≫ g))).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 :
           ℕ) : ℤ)))) ≫ (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           ((TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj
           S.sheaf)).map ((_root_.SheafOfModules.restrictScalars.{u}
@@ -996,33 +996,33 @@ theorem stepSummandToGradedTarget_comp_toStepQuotient_eq_pulledBackFormsIso [Smo
           g)))).map (pulledBackFormsIso f g k).hom)).app ((_root_.SheafOfModules.restrictScalars.{u}
           (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
           AlgebraicGeometry.inverseImageStructureMap (f ≫
-          g)))).obj (Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 : ℕ) : ℤ)))) ≫
+          g)))).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ g) ((j + 1 : ℕ) : ℤ)))) ≫
           (Stacks.SheafOfModules.TensorRestrictScalars.laxComparison ((TopCat.Sheaf.pullback
           CommRingCat.{u} (f ≫
           g).base).obj S.sheaf) X.sheaf (AlgebraicGeometry.inverseImageStructureMap (f ≫ g))
-          ((pulledBackDifferentialsAlgebras f g).exteriorPower k) ((Scheme.Hom.deRhamAlgebras (f ≫
+          ((pulledBackDifferentialsAlgebras f g).exteriorPower k) ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
           g)).exteriorPower (j + 1))) ≫ (_root_.SheafOfModules.restrictScalars.{u}
           (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
           AlgebraicGeometry.inverseImageStructureMap (f ≫
-          g)))).map (_root_.SheafOfModules.prodWedgeHomOfEq
-          (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₁) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₂) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₂) (Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) k (j + 1) (k + 1 + j)
+          g)))).map (SheafOfModules.prodWedgeHomOfEq
+          (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₁) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₂) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₂) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) k (j + 1) (k + 1 + j)
           (by omega)) ≫ (_root_.SheafOfModules.restrictScalars.{u}
           (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
           AlgebraicGeometry.inverseImageStructureMap (f ≫
-          g)))).map (cokernel.π (_root_.SheafOfModules.prodWedgeHom
-          (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₁) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₂) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₂) (Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) j)) :=
+          g)))).map (cokernel.π (SheafOfModules.prodWedgeHom
+          (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₁) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₂) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₂) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) j)) :=
   laxComparison_comp_wedge_eq_pulledBackFormsIso_comp f g k j ▸
     stepSummandToGradedTarget_comp_toStepQuotient_eq_wedge f g k j
 
@@ -1033,34 +1033,34 @@ theorem stepSummandToGradedTarget_comp_toStepQuotient_eq_comparison [Smooth f] (
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} ((TopCat.Sheaf.pullback
           CommRingCat.{u} (f ≫
           g).base).obj S.sheaf)).map (pulledBackFormsComparison f g k)).app
-          ((AlgebraicGeometry.SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras (f ≫ g))
-          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫
+          ((AlgebraicGeometry.SheafOfModules.deRhamComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
           g)))).X (j + 1))) ≫ (Stacks.SheafOfModules.TensorRestrictScalars.laxComparison
           ((TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj
           S.sheaf) X.sheaf (AlgebraicGeometry.inverseImageStructureMap (f ≫
-          g)) ((pulledBackDifferentialsAlgebras f g).exteriorPower k) ((Scheme.Hom.deRhamAlgebras (f
+          g)) ((pulledBackDifferentialsAlgebras f g).exteriorPower k) ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f
           ≫ g)).exteriorPower (j + 1))) ≫ (_root_.SheafOfModules.restrictScalars.{u}
           (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
           AlgebraicGeometry.inverseImageStructureMap (f ≫
-          g)))).map (_root_.SheafOfModules.prodWedgeHomOfEq
-          (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₁) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₂) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₂) (Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) k (j + 1) (k + 1 + j)
+          g)))).map (SheafOfModules.prodWedgeHomOfEq
+          (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₁) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₂) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₂) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) k (j + 1) (k + 1 + j)
           (by omega)) ≫ (_root_.SheafOfModules.restrictScalars.{u}
           (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
           AlgebraicGeometry.inverseImageStructureMap (f ≫
-          g)))).map (cokernel.π (_root_.SheafOfModules.prodWedgeHom
-          (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₁) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₂) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-          (Scheme.Hom.relativeDifferentialsShortComplex f
-          g).X₂) (Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) j)) :=
+          g)))).map (cokernel.π (SheafOfModules.prodWedgeHom
+          (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₁) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₂) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+          g).X₂) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) j)) :=
   pulledBackFormsIso_comp_wedge_eq_comparison_comp f g k j ▸
     stepSummandToGradedTarget_comp_toStepQuotient_eq_pulledBackFormsIso f g k j
 
@@ -1074,25 +1074,25 @@ theorem stepSummandToGradedTarget_comp_toStepQuotient [Smooth f] (k j : ℕ) :
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} ((TopCat.Sheaf.pullback
           CommRingCat.{u} (f ≫
           g).base).obj S.sheaf)).map ((Stacks.DeRhamPullback.deRhamPullbackChain f g).f k)).app
-          ((AlgebraicGeometry.SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras (f ≫ g))
-          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫
+          ((AlgebraicGeometry.SheafOfModules.deRhamComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
           g)))).X (j + 1)) ≫
-        AlgebraicGeometry.SheafOfModules.exteriorProductComponent (Scheme.Hom.deRhamAlgebras (f ≫
+        AlgebraicGeometry.SheafOfModules.exteriorProductComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
             g)) k (j + 1) ≫
-          ((AlgebraicGeometry.SheafOfModules.deRhamComplex (Scheme.Hom.deRhamAlgebras (f ≫ g))
-              (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫
+          ((AlgebraicGeometry.SheafOfModules.deRhamComplex (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+              (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫
               g)))).XIsoOfEq (add_add_one_eq_add_one_add k j)).hom) ≫
               (_root_.SheafOfModules.restrictScalars.{u}
               (AlgebraicGeometry.SheafOfModules.underlyingRingHom (φ :=
               AlgebraicGeometry.inverseImageStructureMap (f ≫
-              g)))).map (cokernel.π (_root_.SheafOfModules.prodWedgeHom
-              (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-              (Scheme.Hom.relativeDifferentialsShortComplex f
-              g).X₁) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-              (Scheme.Hom.relativeDifferentialsShortComplex f
-              g).X₂) (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-              (Scheme.Hom.relativeDifferentialsShortComplex f
-              g).X₂) (Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) j)) :=
+              g)))).map (cokernel.π (SheafOfModules.prodWedgeHom
+              (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+              g).X₁) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+              g).X₂) (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f
+              g).X₂) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) j)) :=
   comparison_comp_wedge_eq_summand_comp f g k j ▸
     stepSummandToGradedTarget_comp_toStepQuotient_eq_comparison f g k j
 

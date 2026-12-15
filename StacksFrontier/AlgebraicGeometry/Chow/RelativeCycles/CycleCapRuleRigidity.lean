@@ -76,7 +76,7 @@ theorem CycleCapRule.genericFamily_sub (c₁ c₂ : CycleCapRule C sY p r) :
 /-- The coefficients of `g^*α ∩ β` when the residue-field maps of `g` are isomorphisms. -/
 private theorem relativeCycleCap_apply_of_isIso (α : FamilyOfCycles p r) {T : Scheme.{u}}
     (g : T ⟶ Y) [LocallyOfFiniteType g] (k : ℤ) (β : CycleGroup C (g ≫ sY) k)
-    (z : ↥(pullback p g)) [IsIso (g.residueFieldMap ((pullback.snd p g).base z))] :
+    (z : ↥(Limits.pullback p g)) [IsIso (g.residueFieldMap ((pullback.snd p g).base z))] :
     (relativeCycleCap C sY p r α g k β).val z =
       β.val ((pullback.snd p g).base z) * familyCoeff p r α ((pullback.fst p g).base z) := by
   rw [relativeCycleCap_apply, capCoeff, ← familyCoeff_baseChangeFamily_of_isIso]
@@ -89,7 +89,7 @@ theorem CycleCapRule.genericFamily_ofFamily (β : FamilyOfCycles p r) :
   rw [CycleCapRule.familyCoeff_genericFamily]
   have := isIntegral_integralComponentAt (p x)
   obtain ⟨hz₁, hz₂⟩ := (exists_pointClosure_lift (p := p) x).choose_spec
-  have := residueFieldMap_isIso_of_isClosedImmersion (integralComponentAt (p x)).subschemeι
+  have := AlgebraicGeometry.residueFieldMap_isIso_of_isClosedImmersion (integralComponentAt (p x)).subschemeι
     ((pullback.snd p (integralComponentAt (p x)).subschemeι).base
       (exists_pointClosure_lift (p := p) x).choose)
   change (relativeCycleCap C sY p r β _ _ _).val _ = _
@@ -220,21 +220,21 @@ theorem CompatibleCycleCapRule.familyCoeff_eq_zero_of_specializes
   have hs0 := ΓSpecIso_inv_ne_zero hφ0
   have htriv : AlgebraicGeometry.SheafOfModules.IsTrivial
       (Stacks.Divisors.zeroScheme (Spec ΓV)
-        (Scheme.unitModule (Spec ΓV))
+        (AlgebraicGeometry.Scheme.unitModule (Spec ΓV))
         ((Scheme.ΓSpecIso ΓV).inv φ)).subscheme.sheaf.obj
       (Stacks.Divisors.zeroScheme (Spec ΓV)
-        (Scheme.unitModule (Spec ΓV))
+        (AlgebraicGeometry.Scheme.unitModule (Spec ΓV))
         ((Scheme.ΓSpecIso ΓV).inv φ)).subscheme.ringCatSheaf.property
       ((Scheme.Modules.pullback (Stacks.Divisors.zeroScheme (Spec ΓV)
-        (Scheme.unitModule (Spec ΓV))
+        (AlgebraicGeometry.Scheme.unitModule (Spec ΓV))
         ((Scheme.ΓSpecIso ΓV).inv φ)).subschemeι).obj
-          (Scheme.unitModule (Spec ΓV))) :=
-    ⟨Scheme.Modules.pullbackUnitIso _⟩
+          (AlgebraicGeometry.Scheme.unitModule (Spec ΓV))) :=
+    ⟨AlgebraicGeometry.Scheme.Modules.pullbackUnitIso _⟩
   -- the residue fields along `g'`
   have hres : ∀ z, IsIso (g'.residueFieldMap z) := fun z ↦ by
     rw [hg', Scheme.residueFieldMap_comp, Scheme.residueFieldMap_comp]
-    exact IsIso.comp_isIso' (IsIso.comp_isIso' (residueFieldMap_isIso_of_isClosedImmersion _ _)
-      inferInstance) (residueFieldMap_isIso_of_isClosedImmersion _ _)
+    exact IsIso.comp_isIso' (IsIso.comp_isIso' (AlgebraicGeometry.residueFieldMap_isIso_of_isClosedImmersion _ _)
+      inferInstance) (AlgebraicGeometry.residueFieldMap_isIso_of_isClosedImmersion _ _)
   -- the rule vanishes on `[Spec R]`
   have hzero : c.cap g' (relativeDimension C.dimensionFunction sY t + 1)
       (fundamentalCycle C (g' ≫ sY) (relativeDimension C.dimensionFunction sY t + 1)) = 0 := by
@@ -249,7 +249,7 @@ theorem CompatibleCycleCapRule.familyCoeff_eq_zero_of_specializes
       rfl
   -- the Gysin compatibility
   have hG := c.cap_gysinCycleMapPushforward g'
-    (Scheme.unitModule (Spec ΓV)) ((Scheme.ΓSpecIso ΓV).inv φ)
+    (AlgebraicGeometry.Scheme.unitModule (Spec ΓV)) ((Scheme.ΓSpecIso ΓV).inv φ)
     htriv (relativeDimension C.dimensionFunction sY t)
     (fundamentalCycle C (g' ≫ sY) (relativeDimension C.dimensionFunction sY t + 1))
   rw [hzero, map_zero, map_zero,
@@ -268,14 +268,14 @@ theorem CompatibleCycleCapRule.familyCoeff_eq_zero_of_specializes
     ring
   obtain ⟨ξ, hξ, hξδ⟩ := exists_genericPoints_of_coheight_one C (g' ≫ sY)
     (Stacks.Divisors.zeroScheme (Spec ΓV)
-        (Scheme.unitModule (Spec ΓV)) ((Scheme.ΓSpecIso ΓV).inv φ)).subschemeι
+        (AlgebraicGeometry.Scheme.unitModule (Spec ΓV)) ((Scheme.ΓSpecIso ΓV).inv φ)).subschemeι
     hk (Stacks.ChernCap42.genericPoint_notMem_range_subschemeι_zeroScheme _ _ hs0) hco
     (by rw [Scheme.IdealSheafData.range_subschemeι]
         exact mem_support_zeroScheme_unitModule_spec φ th hφt)
   rw [← hξ, cycleAssociatedToClosedSubscheme_apply C _ _ _ ξ (by rw [hξδ]; ring)]
   have : IsLocallyNoetherian (Stacks.Divisors.zeroScheme
       (Spec ΓV)
-      (Scheme.unitModule (Spec ΓV))
+      (AlgebraicGeometry.Scheme.unitModule (Spec ΓV))
       ((Scheme.ΓSpecIso ΓV).inv φ)).subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian (Scheme.IdealSheafData.subschemeι _ ≫ g' ≫ sY)
   exact_mod_cast componentMultiplicity_ne_zero _ ξ
@@ -284,7 +284,7 @@ theorem CompatibleCycleCapRule.familyCoeff_eq_zero_of_specializes
 vanishes over the generic point of `Y`, it vanishes: by induction on the codimension, along
 specializations raising the delta-dimension by one
 (`Stacks.Chow.CompatibleCycleCapRule.familyCoeff_eq_zero_of_specializes`). -/
-theorem CompatibleCycleCapRule.genericFamily_eq_zero_of_genericPoint [IsIntegral Y]
+theorem CompatibleCycleCapRule.genericFamily_eq_zero_of_genericPoint [AlgebraicGeometry.IsIntegral Y]
     (c : CompatibleCycleCapRule C sY p r)
     (h₀ : ∀ x : X, p x = genericPoint Y → familyCoeff p r c.genericFamily x = 0) :
     c.genericFamily = 0 := by

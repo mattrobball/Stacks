@@ -22,13 +22,15 @@ type when `ℐ` is, in both the sectionwise and Mathlib's categorical sense.
   `SheafOfModules.IsFiniteType`, as an instance.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 section Sectionwise
 
@@ -112,3 +114,4 @@ theorem isFiniteType_overIdeal_over [I.toSheafOfModules.IsFiniteType] :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

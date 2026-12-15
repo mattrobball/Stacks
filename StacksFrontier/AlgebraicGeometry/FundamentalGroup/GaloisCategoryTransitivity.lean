@@ -48,13 +48,13 @@ variable {C : Type u} [Category.{v, u} C]
 /-- **Stacks Project, Tag 0BN3.** The automorphism group of the fibre functor of a Galois
 category acts transitively on the fibre of a connected object. -/
 @[stacks 0BN3, sga "1 V 5.3" "connected => transitive"]
-theorem exists_aut_app_eq_of_isConnected (F : C ⥤ Type w) [hG : IsGaloisCategory F] (X : C)
+theorem exists_aut_app_eq_of_isConnected (F : C ⥤ Type w) [hG : CategoryTheory.IsGaloisCategory F] (X : C)
     [PreGaloisCategory.IsConnected X] (x y : F.obj X) :
     ∃ σ : Aut F, σ.asIso.hom.app X x = y := by
-  let : CategoryTheory.GaloisCategory C := IsGaloisCategory.toGaloisCategory F
+  let : CategoryTheory.GaloisCategory C := CategoryTheory.IsGaloisCategory.toGaloisCategory F
   let F' : C ⥤ FintypeCat.{w} := ObjectProperty.lift _ F fun Y => hG.finite_obj Y
-  let : IsGaloisCategory (F' ⋙ FintypeCat.incl) := hG
-  let : PreGaloisCategory.FiberFunctor F' := IsGaloisCategory.fiberFunctor F'
+  let : CategoryTheory.IsGaloisCategory (F' ⋙ FintypeCat.incl) := hG
+  let : PreGaloisCategory.FiberFunctor F' := CategoryTheory.IsGaloisCategory.fiberFunctor F'
   have h : MulAction.IsPretransitive (Aut F') (F'.obj X) := inferInstance
   obtain ⟨σ, hσ⟩ := h.exists_smul_eq (x : F'.obj X) (y : F'.obj X)
   exact ⟨Aut.of (Functor.isoWhiskerRight σ.asIso FintypeCat.incl), hσ⟩
@@ -62,11 +62,11 @@ theorem exists_aut_app_eq_of_isConnected (F : C ⥤ Type w) [hG : IsGaloisCatego
 /-- The automorphism group of a fibre functor with values in finite sets acts transitively on the
 fibre of a connected object. -/
 theorem isPretransitive_fiber_of_isConnected (F : C ⥤ FintypeCat.{w})
-    [IsGaloisCategory (setValuedFiberFunctor F)] (X : C) [PreGaloisCategory.IsConnected X] :
+    [CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F)] (X : C) [PreGaloisCategory.IsConnected X] :
     MulAction.IsPretransitive (Aut F) (F.obj X) := by
   let : CategoryTheory.GaloisCategory C :=
-    IsGaloisCategory.toGaloisCategory (setValuedFiberFunctor F)
-  let : PreGaloisCategory.FiberFunctor F := IsGaloisCategory.fiberFunctor F
+    CategoryTheory.IsGaloisCategory.toGaloisCategory (CategoryTheory.setValuedFiberFunctor F)
+  let : PreGaloisCategory.FiberFunctor F := CategoryTheory.IsGaloisCategory.fiberFunctor F
   infer_instance
 
 end Stacks.FundamentalGroup

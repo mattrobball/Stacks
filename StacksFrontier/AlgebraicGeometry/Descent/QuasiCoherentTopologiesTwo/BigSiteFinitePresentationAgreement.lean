@@ -216,7 +216,7 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **The transport of Stacks 03DV to a member of the covering, keeping a presentation finite.**
 A finite presentation of the restriction of an `𝒪_S`-module `𝓗` to an open `V` of `S` gives a
@@ -228,32 +228,32 @@ functor of the localized site and the identification `(𝓗|_V)ᵃ ≅ (𝓗ᵃ)
 are taken through `Stacks.SheafOfModules.LocalCokernel.mapFinitePresentation`, whose index types
 of generators and of relations are the given ones on the nose, so that finiteness is
 `Stacks.SheafOfModules.LocalCokernel.mapFinitePresentation_isFinite`. -/
-public noncomputable def baseFinitePresentationAssociatedModuleOver (τ : SiteKind) (V : S.Opens)
+public noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.baseFinitePresentationAssociatedModuleOver (τ : Stacks.AlgebraicGeometry.SiteKind) (V : S.Opens)
     {𝓗 : S.Modules}
     (P : (SheafOfModules.over.{u} (R := S.ringCatSheaf) 𝓗 V).Presentation) [P.IsFinite] :
-    (((baseAssociatedModule B S hS τ).obj 𝓗).over
-      ((opensToBig B S hS).obj V)).Presentation :=
+    (((Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS τ).obj 𝓗).over
+      ((Stacks.AlgebraicGeometry.BigFppfOver.opensToBig B S hS).obj V)).Presentation :=
   (Stacks.SheafOfModules.LocalCokernel.mapFinitePresentation P
-      (SheafOfModules.pullback.{u} (baseSliceStructureMap B S hS τ V))
+      (SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.BigFppfOver.baseSliceStructureMap B S hS τ V))
       (asIso (SheafOfModules.pullbackObjUnitToUnit.{u}
-        (baseSliceStructureMap B S hS τ V))).symm).ofIsIso
-    (baseAssociatedModuleOverObjIso B S hS τ V 𝓗).hom
+        (Stacks.AlgebraicGeometry.BigFppfOver.baseSliceStructureMap B S hS τ V))).symm).ofIsIso
+    (Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModuleOverObjIso B S hS τ V 𝓗).hom
 
 /-- The presentation of `AlgebraicGeometry.BigFppfOver.baseFinitePresentationAssociatedModuleOver`
 is finite: both transports preserve the index types of generators and relations. -/
-public instance isFinite_baseFinitePresentationAssociatedModuleOver (τ : SiteKind) (V : S.Opens)
+public instance _root_.Stacks.AlgebraicGeometry.BigFppfOver.isFinite_baseFinitePresentationAssociatedModuleOver (τ : Stacks.AlgebraicGeometry.SiteKind) (V : S.Opens)
     {𝓗 : S.Modules}
     (P : (SheafOfModules.over.{u} (R := S.ringCatSheaf) 𝓗 V).Presentation) [P.IsFinite] :
-    (baseFinitePresentationAssociatedModuleOver B S hS τ V P).IsFinite :=
+    (Stacks.AlgebraicGeometry.BigFppfOver.baseFinitePresentationAssociatedModuleOver B S hS τ V P).IsFinite :=
   letI := Stacks.SheafOfModules.LocalCokernel.mapFinitePresentation_isFinite P
-    (SheafOfModules.pullback.{u} (baseSliceStructureMap B S hS τ V))
+    (SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.BigFppfOver.baseSliceStructureMap B S hS τ V))
     (asIso (SheafOfModules.pullbackObjUnitToUnit.{u}
-      (baseSliceStructureMap B S hS τ V))).symm
+      (Stacks.AlgebraicGeometry.BigFppfOver.baseSliceStructureMap B S hS τ V))).symm
   inferInstanceAs ((Stacks.SheafOfModules.LocalCokernel.mapFinitePresentation P
-      (SheafOfModules.pullback.{u} (baseSliceStructureMap B S hS τ V))
+      (SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.BigFppfOver.baseSliceStructureMap B S hS τ V))
       (asIso (SheafOfModules.pullbackObjUnitToUnit.{u}
-        (baseSliceStructureMap B S hS τ V))).symm).ofIsIso
-    (baseAssociatedModuleOverObjIso B S hS τ V 𝓗).hom).IsFinite
+        (Stacks.AlgebraicGeometry.BigFppfOver.baseSliceStructureMap B S hS τ V))).symm).ofIsIso
+    (Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModuleOverObjIso B S hS τ V 𝓗).hom).IsFinite
 
 /-- **The forward half of Descent, Lemma 05VG for Modules on Sites, Definition 03DL (7) at the
 big site `(Sch/S)_τ`, at every `τ`.**  The associated module `𝓗ᵃ` of an `𝒪_S`-module `𝓗` of
@@ -265,18 +265,18 @@ unchanged.
 
 The reverse implication, which is what makes 05VG an equivalence for this clause, is not proved
 here. -/
-public theorem isFinitePresentation_baseAssociatedModule_of_isFinitePresentation (τ : SiteKind)
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.isFinitePresentation_baseAssociatedModule_of_isFinitePresentation (τ : Stacks.AlgebraicGeometry.SiteKind)
     (𝓗 : S.Modules) (h : SheafOfModules.IsFinitePresentation (R := S.ringCatSheaf) 𝓗) :
-    ((baseAssociatedModule B S hS τ).obj 𝓗).IsFinitePresentation := by
+    ((Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS τ).obj 𝓗).IsFinitePresentation := by
   obtain ⟨q, hq⟩ := h.exists_quasicoherentData
   have hqf : ∀ i, (q.presentation i).IsFinite := hq.isFinite_presentation
   refine ⟨{ I := ULift.{u + 1} q.I
-            X := fun i => (opensToBig B S hS).obj (q.X i.down)
-            coversTop := coversTop_baseOpensToBig_ulift B S hS τ q.X q.coversTop
+            X := fun i => (Stacks.AlgebraicGeometry.BigFppfOver.opensToBig B S hS).obj (q.X i.down)
+            coversTop := Stacks.AlgebraicGeometry.BigFppfOver.coversTop_baseOpensToBig_ulift B S hS τ q.X q.coversTop
             presentation := fun i =>
-              baseFinitePresentationAssociatedModuleOver B S hS τ (q.X i.down)
+              Stacks.AlgebraicGeometry.BigFppfOver.baseFinitePresentationAssociatedModuleOver B S hS τ (q.X i.down)
                 (q.presentation i.down) }, ⟨fun i => ?_⟩⟩
-  exact isFinite_baseFinitePresentationAssociatedModuleOver B S hS τ (q.X i.down)
+  exact Stacks.AlgebraicGeometry.BigFppfOver.isFinite_baseFinitePresentationAssociatedModuleOver B S hS τ (q.X i.down)
     (q.presentation i.down)
 
 /-- **A finite global presentation of `𝓗ᵃ` is reflected to one of `𝓗`, at every `τ`.**  Let `𝓗`
@@ -293,39 +293,39 @@ modules (Stacks 0GN7,
 `AlgebraicGeometry.BigFppfOver.fullyFaithfulBaseAssociatedModuleQcoh`) turns that into an
 isomorphism `coker β ≅ 𝓗` downstairs.  The tautological presentation of `coker β` has the two
 given finite index types, and transports along it. -/
-public theorem isFinitePresentation_of_presentation_baseAssociatedModule (τ : SiteKind)
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.isFinitePresentation_of_presentation_baseAssociatedModule (τ : Stacks.AlgebraicGeometry.SiteKind)
     (𝓗 : S.Modules) (h𝓗 : SheafOfModules.IsQuasicoherent (R := S.ringCatSheaf) 𝓗)
-    {G : SheafOfModules.{u} (FibredSite.baseRingStructureSheaf B S hS τ)}
-    (e : G ≅ (baseAssociatedModule B S hS τ).obj 𝓗)
+    {G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.FibredSite.baseRingStructureSheaf B S hS τ)}
+    (e : G ≅ (Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS τ).obj 𝓗)
     (P₀ : G.Presentation) (hP₀ : P₀.IsFinite) :
     SheafOfModules.IsFinitePresentation (R := S.ringCatSheaf) 𝓗 := by
   let := hP₀
-  obtain ⟨P, hP⟩ : ∃ P : ((baseAssociatedModule B S hS τ).obj 𝓗).Presentation, P.IsFinite :=
+  obtain ⟨P, hP⟩ : ∃ P : ((Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS τ).obj 𝓗).Presentation, P.IsFinite :=
     ⟨P₀.ofIsIso e.hom, inferInstance⟩
   let := hP
   let := h𝓗
-  let : HasSheafify (baseOverTopology B S hS τ) AddCommGrpCat.{u} :=
-    AlgebraicGeometry.SheafOfModules.hasSheafify_of_locallyBijective
+  let : HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS τ) AddCommGrpCat.{u} :=
+    Stacks.AlgebraicGeometry.SheafOfModules.hasSheafify_of_locallyBijective
   let : (SheafOfModules.free (R := S.ringCatSheaf) P.relations.I).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffineQcohEquivalence.isQuasicoherent_free P.relations.I
   let : (SheafOfModules.free (R := S.ringCatSheaf) P.generators.I).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffineQcohEquivalence.isQuasicoherent_free P.generators.I
   set α : SheafOfModules.free
-        (R := FibredSite.baseRingStructureSheaf B S hS τ) P.relations.I ⟶
+        (R := Stacks.AlgebraicGeometry.FibredSite.baseRingStructureSheaf B S hS τ) P.relations.I ⟶
       SheafOfModules.free P.generators.I :=
     (SheafOfModules.freeHomEquiv _).symm P.relations.s ≫ kernel.ι P.generators.π with hα
   have hπ : α ≫ P.generators.π = 0 := by simp [hα]
   have hc : IsColimit (CokernelCofork.ofπ P.generators.π hπ) := P.isColimit
-  obtain ⟨β, hβ⟩ := baseIsFullOnFree B S hS τ _ _
-    ((SheafOfModules.pullbackObjFreeIso (baseStructureMap B S hS τ) P.relations.I).hom ≫ α ≫
-      (SheafOfModules.pullbackObjFreeIso (baseStructureMap B S hS τ) P.generators.I).inv)
+  obtain ⟨β, hβ⟩ := Stacks.AlgebraicGeometry.BigFppfOver.baseIsFullOnFree B S hS τ _ _
+    ((SheafOfModules.pullbackObjFreeIso (Stacks.AlgebraicGeometry.BigFppfOver.baseStructureMap B S hS τ) P.relations.I).hom ≫ α ≫
+      (SheafOfModules.pullbackObjFreeIso (Stacks.AlgebraicGeometry.BigFppfOver.baseStructureMap B S hS τ) P.generators.I).inv)
   have hQ : (cokernel β).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_cokernel (X := S) β
-  obtain ⟨e⟩ := SheafOfModules.nonempty_iso_pullbackObj_cokernel_free
-    (baseStructureMap B S hS τ) α β hβ hπ hc
+  obtain ⟨e⟩ := Stacks.SheafOfModules.nonempty_iso_pullbackObj_cokernel_free
+    (Stacks.AlgebraicGeometry.BigFppfOver.baseStructureMap B S hS τ) α β hβ hπ hc
   let e' : (⟨cokernel β, hQ⟩ :
         (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory) ≅ ⟨𝓗, h𝓗⟩ :=
-    (fullyFaithfulBaseAssociatedModuleQcoh B S hS τ).preimageIso e
+    (Stacks.AlgebraicGeometry.BigFppfOver.fullyFaithfulBaseAssociatedModuleQcoh B S hS τ).preimageIso e
   let Pc : (cokernel β).Presentation :=
     SheafOfModules.presentationOfIsCokernelFree β (cokernel.π β) (cokernel.condition β)
       (cokernelIsCokernel β)
@@ -355,42 +355,42 @@ reflects; Stacks 05B0 descends the conclusion to `S`.
 
 No `stacks` attribute: this is one implication, and the equivalence is
 `AlgebraicGeometry.BigFppfOver.isFinitePresentation_baseAssociatedModule_iff`. -/
-public theorem isFinitePresentation_of_associatedModule (𝓗 : S.Modules)
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.isFinitePresentation_of_associatedModule (𝓗 : S.Modules)
     [h𝓗 : 𝓗.IsQuasicoherent]
-    (h : ((associatedModule B S hS).obj 𝓗).IsFinitePresentation) :
+    (h : ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B S hS).obj 𝓗).IsFinitePresentation) :
     SheafOfModules.IsFinitePresentation (R := S.ringCatSheaf) 𝓗 := by
   classical
   obtain ⟨I, X, hX, hP⟩ :=
     (Stacks.SheafOfModules.isFinitePresentation_iff_exists_cover_finite_presentations
-      ((associatedModule B S hS).obj 𝓗)).1 h
-  obtain ⟨I', Y, hY, hfpqc, hre⟩ := exists_coversTop_fpqc_refinement B S hS X hX
-  let 𝒰 : S.Cover.{u + 1} Scheme.fpqcPrecoverage := ⟨objHypercover B S hS Y, hfpqc⟩
-  refine AlgebraicGeometry.isFinitePresentation_of_pullback_fpqcCover 𝓗 𝒰 fun j => ?_
+      ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B S hS).obj 𝓗)).1 h
+  obtain ⟨I', Y, hY, hfpqc, hre⟩ := Stacks.AlgebraicGeometry.BigFppfOver.exists_coversTop_fpqc_refinement B S hS X hX
+  let 𝒰 : S.Cover.{u + 1} Scheme.fpqcPrecoverage := ⟨Stacks.AlgebraicGeometry.BigFppfOver.objHypercover B S hS Y, hfpqc⟩
+  refine Stacks.AlgebraicGeometry.isFinitePresentation_of_pullback_fpqcCover 𝓗 𝒰 fun j => ?_
   obtain ⟨i, ⟨g⟩⟩ := hre j
   obtain ⟨P, hPfin⟩ := hP i
   let := hPfin
-  let : HasSheafify (topology B S hS) AddCommGrpCat.{u} :=
-    AlgebraicGeometry.SheafOfModules.hasSheafify_of_locallyBijective
-  let : HasSheafify (topology B (objScheme B S hS (Y j))
-      (contains_objScheme B S hS (Y j))) AddCommGrpCat.{u} :=
-    AlgebraicGeometry.SheafOfModules.hasSheafify_of_locallyBijective
-  let : (objRestrictFunctor B S hS (Y j)).IsEquivalence :=
-    inferInstanceAs ((objRestrictEquivalence B S hS (Y j)).functor.IsEquivalence)
+  let : HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) AddCommGrpCat.{u} :=
+    Stacks.AlgebraicGeometry.SheafOfModules.hasSheafify_of_locallyBijective
+  let : HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS (Y j))
+      (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS (Y j))) AddCommGrpCat.{u} :=
+    Stacks.AlgebraicGeometry.SheafOfModules.hasSheafify_of_locallyBijective
+  let : (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictFunctor B S hS (Y j)).IsEquivalence :=
+    inferInstanceAs ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrictEquivalence B S hS (Y j)).functor.IsEquivalence)
   obtain ⟨Q, hQ⟩ := Stacks.SheafOfModules.LocalCokernel.exists_finitePresentation_overMap
-    ((associatedModule B S hS).obj 𝓗) g P
+    ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B S hS).obj 𝓗) g P
   let := hQ
-  have hf : (𝒰.f j) = objHom B S hS (Y j) := rfl
+  have hf : (𝒰.f j) = Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS (Y j) := rfl
   rw [hf]
-  have hqc : ((Scheme.Modules.pullback (objHom B S hS (Y j))).obj 𝓗).IsQuasicoherent :=
-    Stacks.Modules.isQuasicoherent_pullback (objHom B S hS (Y j)) 𝓗 h𝓗
-  exact isFinitePresentation_of_presentation_baseAssociatedModule B
-    (objScheme B S hS (Y j)) (contains_objScheme B S hS (Y j)) .fppf
-    ((Scheme.Modules.pullback (objHom B S hS (Y j))).obj 𝓗) hqc
-    ((associatedModuleObjRestrictNatIso B S hS (Y j)).app 𝓗).symm
+  have hqc : ((Scheme.Modules.pullback (Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS (Y j))).obj 𝓗).IsQuasicoherent :=
+    Stacks.Modules.isQuasicoherent_pullback (Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS (Y j)) 𝓗 h𝓗
+  exact Stacks.AlgebraicGeometry.BigFppfOver.isFinitePresentation_of_presentation_baseAssociatedModule B
+    (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS (Y j)) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS (Y j)) .fppf
+    ((Scheme.Modules.pullback (Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS (Y j))).obj 𝓗) hqc
+    ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleObjRestrictNatIso B S hS (Y j)).app 𝓗).symm
     (Stacks.SheafOfModules.LocalCokernel.mapFinitePresentation Q
-      (objRestrictFunctor B S hS (Y j)) (Iso.refl _))
+      (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictFunctor B S hS (Y j)) (Iso.refl _))
     (Stacks.SheafOfModules.LocalCokernel.mapFinitePresentation_isFinite Q
-      (objRestrictFunctor B S hS (Y j)) (Iso.refl _))
+      (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictFunctor B S hS (Y j)) (Iso.refl _))
 
 /-- **Descent, Lemma 05VG for Modules on Sites, Definition 03DL (7), on the big site, as an
 equivalence.**  A quasi-coherent `𝒪_S`-module `𝓗` is of finite presentation on the small Zariski
@@ -412,18 +412,18 @@ The clause string records the scope: this is clause 03DL (7) of 05VG, at the **b
 `AlgebraicGeometry.SmallZariski.isFinitePresentation_iff_associatedModule`. -/
 @[stacks 05VG "finite presentation (03DL (7)), big site (Sch/S)_τ at every τ, at the \
 comparison functor of 03DX itself"]
-public theorem isFinitePresentation_baseAssociatedModule_iff (τ : SiteKind) (𝓗 : S.Modules)
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.isFinitePresentation_baseAssociatedModule_iff (τ : Stacks.AlgebraicGeometry.SiteKind) (𝓗 : S.Modules)
     [h𝓗 : 𝓗.IsQuasicoherent] :
     SheafOfModules.IsFinitePresentation (R := S.ringCatSheaf) 𝓗 ↔
-      ((baseAssociatedModule B S hS τ).obj 𝓗).IsFinitePresentation := by
-  refine ⟨isFinitePresentation_baseAssociatedModule_of_isFinitePresentation B S hS τ 𝓗,
+      ((Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS τ).obj 𝓗).IsFinitePresentation := by
+  refine ⟨Stacks.AlgebraicGeometry.BigFppfOver.isFinitePresentation_baseAssociatedModule_of_isFinitePresentation B S hS τ 𝓗,
     fun h => ?_⟩
-  refine isFinitePresentation_of_associatedModule B S hS 𝓗
+  refine Stacks.AlgebraicGeometry.BigFppfOver.isFinitePresentation_of_associatedModule B S hS 𝓗
     (Stacks.SheafOfModules.isFinitePresentation_of_comparisonPushforward
-      (baseOverTopology_le_fppf B S hS τ) (structureSheaf B S hS)
-      ((associatedModule B S hS).obj 𝓗) ?_)
+      (Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology_le_fppf B S hS τ) (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B S hS).obj 𝓗) ?_)
   exact Stacks.SheafOfModules.Intrinsic.isFinitePresentation_of_iso
-    (restrictTopologyAssociatedModuleIso B S hS τ 𝓗).symm h
+    (Stacks.AlgebraicGeometry.BigFppfOver.restrictTopologyAssociatedModuleIso B S hS τ 𝓗).symm h
 
 end AlgebraicGeometry.BigFppfOver
 

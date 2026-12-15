@@ -101,7 +101,7 @@ surjective on stalks.** The stalk of the last term is the cokernel of the stalk 
 (`Stacks.SheafOfModules.quotientRangeStalkHomEquiv`), and a surjection has trivial cokernel. -/
 theorem notMem_supp_of_surjective_stalkHom {S : ShortComplex X.Modules}
     (hS : S.Exact) [Epi S.g] {x : X} (h : Function.Surjective (stalkHom S.f x)) :
-    x ∉ _root_.SheafOfModules.supp S.X₃ := by
+    x ∉ SheafOfModules.supp S.X₃ := by
   have hzero : ∀ a : modStalk S.X₃ x, a = 0 := by
     intro a
     obtain ⟨q, hq⟩ := (Stacks.SheafOfModules.quotientRangeStalkHomEquiv hS x).surjective a
@@ -137,7 +137,7 @@ theorem mem_range_sectionsMap_of_germ_mem_range {A B : X.Modules} (f : A ⟶ B) 
   have hex : S.Exact := ShortComplex.exact_cokernel f
   have hSE : S.ShortExact :=
     { exact := hex, mono_f := hmono, epi_g := by exact coequalizer.π_epi }
-  have hsupp : ∀ x : X, x ∈ _root_.SheafOfModules.supp S.X₃ → x = y := by
+  have hsupp : ∀ x : X, x ∈ SheafOfModules.supp S.X₃ → x = y := by
     intro x hx
     by_contra hne
     exact notMem_supp_of_surjective_stalkHom hex (S := S) (hsurj x hne) hx
@@ -151,21 +151,21 @@ theorem mem_range_sectionsMap_of_germ_mem_range {A B : X.Modules} (f : A ⟶ B) 
     rw [← h1, ← ha, ← LinearMap.comp_apply, ← stalkHom_comp S.f S.g y, S.zero]
     exact stalkHom_zero y a
   have hσ : Scheme.Modules.Hom.app S.g ⊤ (t.eval (op ⊤)) = 0 := by
-    refine injective_suppGermHom S.X₃ ?_
+    refine AlgebraicGeometry.injective_suppGermHom S.X₃ ?_
     rw [map_zero]
     funext x
     obtain ⟨x, hx⟩ := x
     obtain rfl := hsupp x hx
     exact hgy
-  obtain ⟨a₀, ha₀⟩ := _root_.SheafOfModules.exists_of_shortExact_sections
+  obtain ⟨a₀, ha₀⟩ := SheafOfModules.exists_of_shortExact_sections
     (R := X.ringCatSheaf) (T := S) hSE (op ⊤) (t.eval (op ⊤)) hσ
   refine ⟨Stacks.SheafOfModules.sectionsOfTopOfRingSheaf A a₀, ?_⟩
   refine Stacks.SheafOfModules.sections_ext_of_eval_top B ?_
   have h2 : (_root_.SheafOfModules.sectionsMap f
       (Stacks.SheafOfModules.sectionsOfTopOfRingSheaf A a₀)).eval (op ⊤)
-      = _root_.SheafOfModules.homSections S.f (op ⊤)
+      = Root.SheafOfModules.homSections S.f (op ⊤)
           ((Stacks.SheafOfModules.sectionsOfTopOfRingSheaf A a₀).eval (op ⊤)) := rfl
-  exact (h2.trans (congrArg (fun z => _root_.SheafOfModules.homSections S.f (op ⊤) z)
+  exact (h2.trans (congrArg (fun z => Root.SheafOfModules.homSections S.f (op ⊤) z)
     (Stacks.SheafOfModules.sectionsOfTopOfRingSheaf_eval_top A a₀))).trans ha₀
 
 

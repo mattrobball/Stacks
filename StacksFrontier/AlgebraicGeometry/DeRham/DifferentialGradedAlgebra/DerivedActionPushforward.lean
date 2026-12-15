@@ -29,7 +29,8 @@ of the comparisons with the ordinary total tensor complex and with the degreewis
 @[expose] public section
 
 
-open CategoryTheory Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.SheafOfModules.Tensor (ringSheaf sheafTensor)
 open Stacks.Cohomology.CupProductAndDerivedPushforwardOnRingedSpaces (pushforwardComparisonQ
   pushforwardComparisonQ_naturality naiveCupProduct_relativeCupProduct)
@@ -43,6 +44,7 @@ attribute [local implicit_reducible] structureSheafRing StacksDraft.KFlat.module
   Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] abelianModules hasSheafifyOpens wEqualsLocallyBijectiveOpens
 
@@ -59,9 +61,9 @@ theorem multiplicative_paste {C : Type*} [Category* C] {X₀ X₁ X₂ X₃ X₄
   simp only [Category.assoc]
   rw [reassoc_of% hd, hpc, ← reassoc_of% hnat, reassoc_of% h03]
 
-variable {S S' : RingedSpace.{u, u}} (h : S' ⟶ S)
-  {𝒜 : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u} (ringSheaf S.sheaf)}
-  {𝒜' : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u} (ringSheaf S'.sheaf)}
+variable {S S' : AlgebraicGeometry.RingedSpace.{u, u}} (h : S' ⟶ S)
+  {𝒜 : SheafOfModules.DifferentialGradedAlgebra.{u, u} (ringSheaf S.sheaf)}
+  {𝒜' : SheafOfModules.DifferentialGradedAlgebra.{u, u} (ringSheaf S'.sheaf)}
 
 /-- **A map of complexes into a direct image compatible with the actions is compatible with the
 derived actions.** Let `d : 𝒜 ⟶ h_*𝒜'` and `d_M : M ⟶ h_*M'` be maps of complexes with
@@ -72,8 +74,8 @@ cup product. Then, writing `c = Q(d) ≫ (h_* ⟶ Rh_*)` and `c_M = Q(d_M) ≫ (
 
 in `D(𝒪_X)`, where `μ_{rel}` is the relative cup product of Tag 0B68. -/
 theorem relativeCupProduct_derivedAction_pushforwardComparisonQ
-    (M : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} 𝒜)
-    (M' : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} 𝒜')
+    (M : SheafOfModules.DifferentialGradedModule.{u, u, u} 𝒜)
+    (M' : SheafOfModules.DifferentialGradedModule.{u, u, u} 𝒜')
     (dM : M.complex ⟶
       (Stacks.Cohomology.NaiveCupProductOnRingedSpaces.pushforwardComplex h).obj M'.complex)
     (d : 𝒜.complex ⟶
@@ -110,3 +112,4 @@ theorem relativeCupProduct_derivedAction_pushforwardComparisonQ
         (congrArg (_ ≫ ·) (DerivedCategory.Q.map_comp _ _)))))
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

@@ -38,6 +38,7 @@ restriction of `f_*F` to `V` is.
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_over_hasWeakSheafify_over
@@ -49,13 +50,14 @@ attribute [local instance]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Chart
 
@@ -67,8 +69,8 @@ theorem isQuasicoherentOnSite_chartSchemeModule_iff
     (M : SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf
           ((smallEtaleRingedSite B S hS U.obj U.property).over W).O)) :
-    M.IsQuasicoherentOnSite ↔
-      (chartSchemeSiteModule B S hS U W M).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite M) ↔
+      (SheafOfModules.IsQuasicoherentOnSite (chartSchemeSiteModule B S hS U W M)) := by
   have := hasWeakSheafify_chartSlice B S hS U W
   have := wEqualsLocallyBijective_chartSlice B S hS U W
   have : ∀ X : Over W,
@@ -94,27 +96,27 @@ theorem isQuasicoherentOnSite_chartSchemeModule_iff
 finite presentation if and only if its restriction to the small Zariski site is. -/
 theorem isFinitePresentation_restrictChartSchemeModule_iff
     (N : SheafOfModules.{u} (chartSchemeSiteStructureSheaf B S hS U W))
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     SheafOfModules.IsFinitePresentation
         (R := ((BigFppfOver.toScheme B S hS).obj (chartOverObject B S hS U W)).ringCatSheaf)
-        ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+        ((AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj (chartOverObject B S hS U W))
           (chartOverObject B S hS U W).left.property).obj N) ↔
       N.IsFinitePresentation :=
-  _root_.AlgebraicGeometry.SmallEtale.isFinitePresentation_restrictModule_iff
+  AlgebraicGeometry.SmallEtale.isFinitePresentation_restrictModule_iff
     (associatedBigEtaleSite B) _ _ N hN
 
 /-- The restriction to the small Zariski site of a quasi-coherent module on the small étale site of
 the scheme underlying an étale chart is quasi-coherent. -/
 theorem isQuasicoherent_restrictChartSchemeModule
     (N : SheafOfModules.{u} (chartSchemeSiteStructureSheaf B S hS U W))
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     SheafOfModules.IsQuasicoherent
       (R := ((BigFppfOver.toScheme B S hS).obj (chartOverObject B S hS U W)).ringCatSheaf)
-      ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+      ((AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj (chartOverObject B S hS U W))
         (chartOverObject B S hS U W).left.property).obj N) :=
-  _root_.AlgebraicGeometry.SmallEtale.isQuasicoherent_restrictModule
+  AlgebraicGeometry.SmallEtale.isQuasicoherent_restrictModule
     (associatedBigEtaleSite B) _ _ N hN
 
 end Chart
@@ -128,7 +130,7 @@ variable {X Y : AlgebraicSpaces B S hS}
 finite presentation exactly when the restriction of `f_*F` to `V` is. -/
 theorem isFinitePresentation_over_baseChangeChart_iff (f : X ⟶ Y)
     (hf : IsFinite B S hS f.hom) (hfp : IsFinitePresentation B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hqc : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hqc : (SheafOfModules.IsQuasicoherentOnSite F))
     (V : SmallEtale B S hS Y.obj) :
     (F.over (baseChangeChart B S hS f
         (relativelyRepresentable_hom_of_isFinite B S hS f hf) V)).IsFinitePresentation ↔
@@ -136,10 +138,10 @@ theorem isFinitePresentation_over_baseChangeChart_iff (f : X ⟶ Y)
         (relativelyRepresentable_hom_of_isFinite B S hS f hf)).obj F).over
           V).IsFinitePresentation := by
   set hrep := relativelyRepresentable_hom_of_isFinite B S hS f hf
-  have hqcX : (F.over (baseChangeChart B S hS f hrep V)).IsQuasicoherentOnSite :=
+  have hqcX : (SheafOfModules.IsQuasicoherentOnSite (F.over (baseChangeChart B S hS f hrep V))) :=
     (isQuasicoherentOnSite_iff_forall_over B S hS X.obj X.property F).1 hqc _
-  have hqcY : (((smallBaseChangeModulePushforward B S hS f hrep).obj F).over
-      V).IsQuasicoherentOnSite :=
+  have hqcY : (SheafOfModules.IsQuasicoherentOnSite (((smallBaseChangeModulePushforward B S hS f hrep).obj F).over
+      V)) :=
     (isQuasicoherentOnSite_iff_forall_over B S hS Y.obj Y.property _).1
       (isQuasicoherentOnSite_smallBaseChangeModulePushforward B S hS f hf F hqc) V
   have hqcNX := (isQuasicoherentOnSite_chartSchemeModule_iff B S hS X
@@ -154,11 +156,11 @@ theorem isFinitePresentation_over_baseChangeChart_iff (f : X ⟶ Y)
   have := isQuasicoherent_restrictChartSchemeModule B S hS X
     (baseChangeChart B S hS f hrep V) _ hqcNX
   have := isFinite_baseChangeChartHom B S hS f hrep hf V
-  have iso := (_root_.AlgebraicGeometry.SmallEtale.restrictModuleObjPushforwardIso
+  have iso := (AlgebraicGeometry.SmallEtale.restrictModuleObjPushforwardIso
       (associatedBigEtaleSite B) (baseChangeChartHom B S hS f hrep V).left
       (chartSchemeSiteModule B S hS X (baseChangeChart B S hS f hrep V)
         (F.over (baseChangeChart B S hS f hrep V)))).symm ≪≫
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj (chartOverObject B S hS Y V))
       (chartOverObject B S hS Y V).left.property).mapIso
       ((chartSchemeSiteModulePushforwardIso B S hS f hrep V
@@ -166,7 +168,7 @@ theorem isFinitePresentation_over_baseChangeChart_iff (f : X ⟶ Y)
         eqToIso (congrArg (chartSchemeSiteModule B S hS Y V)
           (over_smallBaseChangeModulePushforward_obj B S hS f hrep V F).symm))
   refine Iff.trans
-    (_root_.AlgebraicGeometry.isFinitePresentation_iff_pushforward_isFinitePresentation _
+    (isFinitePresentation_iff_pushforward_isFinitePresentation _
       (finitePresentation_baseChangeChartHom B S hS f hrep hfp V) _) ?_
   exact ⟨Stacks.SheafOfModules.Intrinsic.isFinitePresentation_of_iso iso,
     Stacks.SheafOfModules.Intrinsic.isFinitePresentation_of_iso iso.symm⟩
@@ -176,7 +178,7 @@ theorem isFinitePresentation_over_baseChangeChart_iff (f : X ⟶ Y)
 @[stacks 0610]
 theorem isFinitePresentation_iff_smallBaseChangePushforward_of_isQuasicoherentOnSite
     (f : X ⟶ Y) (hf : IsFinite B S hS f.hom) (hfp : IsFinitePresentation B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hqc : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS X.obj X.property) (hqc : (SheafOfModules.IsQuasicoherentOnSite F)) :
     F.IsFinitePresentation ↔
       ((smallBaseChangeModulePushforward B S hS f
         (relativelyRepresentable_hom_of_isFinite B S hS f hf)).obj F).IsFinitePresentation :=
@@ -188,3 +190,4 @@ end Descent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

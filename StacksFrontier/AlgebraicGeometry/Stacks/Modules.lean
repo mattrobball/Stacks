@@ -69,9 +69,10 @@ copy over the coefficient sheaf used here; the tag registration for 06WG sits on
 * [Stacks Project, Tag 03CW](https://stacks.math.columbia.edu/tag/03CW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u v w m
 
@@ -79,7 +80,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The presheaf of rings underlying the structure sheaf `𝒪_𝒳` of a category fibred in
 groupoids: its sections at an object of `𝒳` are the global functions on the underlying scheme.
@@ -149,3 +150,4 @@ theorem quasicoherentModules_eq_fullSubcategory :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

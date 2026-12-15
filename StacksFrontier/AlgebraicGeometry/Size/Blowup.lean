@@ -76,33 +76,33 @@ variable {X : Scheme.{u}} (I : X.IdealSheafData)
 /-- **The coordinate ring of a standard affine chart of a blowup is small.** The affine blowup
 algebra `Γ(X, U)[ℐ(U)/a]` is a subalgebra of the localization `Γ(X, U)_a`, and a localization
 has cardinality at most `max ℵ₀ #Γ(X, U)`. -/
-theorem mk_blowUpAffineChartRing_le (U : X.affineOpens) (a : I.ideal U) :
-    #(blowUpAffineChartRing I U a) ≤ max ℵ₀ #Γ(X, U.val) :=
+theorem _root_.Stacks.AlgebraicGeometry.mk_blowUpAffineChartRing_le (U : X.affineOpens) (a : I.ideal U) :
+    #(Stacks.AlgebraicGeometry.blowUpAffineChartRing I U a) ≤ max ℵ₀ #Γ(X, U.val) :=
   (mk_le_of_injective Subtype.val_injective).trans
-    (Cardinal.mk_le_of_isLocalization (Submonoid.powers (a : Γ(X, U.val)))
+    (Stacks.Cardinal.mk_le_of_isLocalization (Submonoid.powers (a : Γ(X, U.val)))
       (Localization.Away (a : Γ(X, U.val))))
 
 /-- **Each standard affine chart of a blowup has size at most the size of the base.** By Stacks
 000P the size of the spectrum is `max ℵ₀` of the cardinality of its ring, which
 `AlgebraicGeometry.mk_blowUpAffineChartRing_le` bounds by `max ℵ₀ #Γ(X, U)`, and both of those
 are at most `size X`. -/
-theorem size_spec_blowUpAffineChartRing_le (U : X.affineOpens) (a : I.ideal U) :
-    (Spec (CommRingCat.of (blowUpAffineChartRing I U a))).size ≤ X.size := by
-  rw [Scheme.size_Spec]
-  exact max_le X.aleph0_le_size ((mk_blowUpAffineChartRing_le I U a).trans
-    (max_le X.aleph0_le_size (X.mk_sections_le_size U)))
+theorem _root_.Stacks.AlgebraicGeometry.size_spec_blowUpAffineChartRing_le (U : X.affineOpens) (a : I.ideal U) :
+    (Stacks.AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of (Stacks.AlgebraicGeometry.blowUpAffineChartRing I U a)))) ≤ (Stacks.AlgebraicGeometry.Scheme.size X) := by
+  rw [Stacks.AlgebraicGeometry.Scheme.size_Spec]
+  exact max_le (Stacks.AlgebraicGeometry.Scheme.aleph0_le_size X) ((Stacks.AlgebraicGeometry.mk_blowUpAffineChartRing_le I U a).trans
+    (max_le (Stacks.AlgebraicGeometry.Scheme.aleph0_le_size X) ((Stacks.AlgebraicGeometry.Scheme.mk_sections_le_size X U))))
 
 /-- **The standard affine charts of a blowup are indexed by at most `size X` of them.** A chart
 is a pair of an affine open `U` of `X` and a section of `ℐ(U)`; there are at most `size X`
 affine opens, and `ℐ(U)` is a submodule of `Γ(X, U)`, which has at most `size X` elements. -/
-theorem mk_sigma_ideal_le : #(Σ U : X.affineOpens, I.ideal U) ≤ X.size := by
+theorem _root_.Stacks.AlgebraicGeometry.mk_sigma_ideal_le : #(Σ U : X.affineOpens, I.ideal U) ≤ (Stacks.AlgebraicGeometry.Scheme.size X) := by
   calc #(Σ U : X.affineOpens, I.ideal U)
       = Cardinal.sum (fun U : X.affineOpens => #(I.ideal U)) := mk_sigma _
     _ ≤ #X.affineOpens * ⨆ U : X.affineOpens, #(I.ideal U) := sum_le_mk_mul_iSup _
-    _ ≤ X.size * X.size := mul_le_mul X.mk_affineOpens_le_size
+    _ ≤ (Stacks.AlgebraicGeometry.Scheme.size X) * (Stacks.AlgebraicGeometry.Scheme.size X) := mul_le_mul (Stacks.AlgebraicGeometry.Scheme.mk_affineOpens_le_size X)
         (ciSup_le' fun U => (mk_le_of_injective Subtype.val_injective).trans
-          (X.mk_sections_le_size U)) (by positivity) (by positivity)
-    _ = X.size := mul_eq_self X.aleph0_le_size
+          ((Stacks.AlgebraicGeometry.Scheme.mk_sections_le_size X U))) (by positivity) (by positivity)
+    _ = (Stacks.AlgebraicGeometry.Scheme.size X) := mul_eq_self (Stacks.AlgebraicGeometry.Scheme.aleph0_le_size X)
 
 /-- **The blowup of a scheme in a quasi-coherent sheaf of ideals has size at most the size of
 its base.** No hypothesis is placed on the centre `ℐ`; in particular it need not be of finite
@@ -112,15 +112,15 @@ The standard affine charts of Stacks 0804 cover the blowup
 (`AlgebraicGeometry.blowUpAffineChartCover`), there are at most `size X` of them
 (`AlgebraicGeometry.mk_sigma_ideal_le`) and each has size at most `size X`
 (`AlgebraicGeometry.size_spec_blowUpAffineChartRing_le`), so Stacks 000Q gives the bound. -/
-theorem Scheme.size_blowUp_le : (blowUp I).size ≤ X.size := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.size_blowUp_le : (Stacks.AlgebraicGeometry.Scheme.size (Stacks.AlgebraicGeometry.blowUp I)) ≤ (Stacks.AlgebraicGeometry.Scheme.size X) := by
   have : Nonempty (Σ U : X.affineOpens, I.ideal U) :=
     ⟨⟨⟨⊥, isAffineOpen_bot X⟩, 0⟩⟩
-  refine (Scheme.size_le_of_iSup_eq_top
-    (fun j : Σ U : X.affineOpens, I.ideal U => (blowUpAffineChart I j.1 j.2).opensRange)
-    (blowUpAffineChartCover I).iSup_opensRange).trans
-    (max_le (mk_sigma_ideal_le I) (ciSup_le' fun j => ?_))
-  rw [← Scheme.size_congr (blowUpAffineChart I j.1 j.2).isoOpensRange]
-  exact size_spec_blowUpAffineChartRing_le I j.1 j.2
+  refine (Stacks.AlgebraicGeometry.Scheme.size_le_of_iSup_eq_top
+    (fun j : Σ U : X.affineOpens, I.ideal U => (Stacks.AlgebraicGeometry.blowUpAffineChart I j.1 j.2).opensRange)
+    (Stacks.AlgebraicGeometry.blowUpAffineChartCover I).iSup_opensRange).trans
+    (max_le (Stacks.AlgebraicGeometry.mk_sigma_ideal_le I) (ciSup_le' fun j => ?_))
+  rw [← Stacks.AlgebraicGeometry.Scheme.size_congr (Stacks.AlgebraicGeometry.blowUpAffineChart I j.1 j.2).isoOpensRange]
+  exact Stacks.AlgebraicGeometry.size_spec_blowUpAffineChartRing_le I j.1 j.2
 
 end AlgebraicGeometry
 
@@ -136,9 +136,9 @@ This is the form the size side conditions of Stacks 085Q ask for: each of the th
 `Proj`s they name is the relative `Proj` of `Stacks.Blowup.reesSituation` of an ideal sheaf on a
 scheme already belonging to the ambient site. -/
 theorem size_relativeProj_reesSituation_le {X : Scheme.{u}} (ℐ : X.IdealSheafData) :
-    (Stacks.Blowup.reesSituation ℐ).relativeProj.size ≤ X.size := by
-  rw [Scheme.size_congr (reesSituationBlowUpIso ℐ)]
-  exact Scheme.size_blowUp_le ℐ
+    (AlgebraicGeometry.Scheme.size (Stacks.Blowup.reesSituation ℐ).relativeProj) ≤ (AlgebraicGeometry.Scheme.size X) := by
+  rw [AlgebraicGeometry.Scheme.size_congr (reesSituationBlowUpIso ℐ)]
+  exact AlgebraicGeometry.Scheme.size_blowUp_le ℐ
 
 end Stacks.Blowup
 

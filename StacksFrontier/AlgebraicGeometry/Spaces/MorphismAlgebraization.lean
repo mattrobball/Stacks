@@ -54,22 +54,24 @@ and identifies its direct image of `𝒪_Z` with `𝒪_X` by Stacks 08BE.
 * [Stacks Project, Tag 0A4Z](https://stacks.math.columbia.edu/tag/0A4Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (A : Type u) [CommRing A] (I : Ideal A) (B : BigFppfSite.{u})
-  (hS : B.Contains (Spec (.of A))) (hSn : ∀ n, B.Contains (adicThickening A I n))
+  (hS : B.Contains (AlgebraicGeometry.Spec (.of A))) (hSn : ∀ n, B.Contains (adicThickening A I n))
 
 /-- **The graph of a morphism out of a closed subspace is a closed immersion.** For a closed
 immersion `c : P ⟶ X` and `h : P ⟶ Y` over a common base with `Y` separated, the morphism
 `(c, h) : P ⟶ X ×_T Y` is a closed immersion: it is the section `(1, (c, h))` of the separated
 projection `P ×_X (X ×_T Y) ⟶ P` followed by the base change of `c`. -/
-theorem isClosedImmersion_pullbackLift {T P X Y : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+theorem isClosedImmersion_pullbackLift {T P X Y : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
     {fX : X ⟶ T} {fY : Y ⟶ T} (hsY : IsSeparated B _ hS fY) {c : P ⟶ X}
     (hc : IsClosedImmersion B _ hS c) (h : P ⟶ Y) (w : c ≫ fX = h ≫ fY) :
     IsClosedImmersion B _ hS (pullback.lift c h w) := by
@@ -78,7 +80,7 @@ theorem isClosedImmersion_pullbackLift {T P X Y : (BigFppfOver B (Spec (.of A)) 
   have sep₂ : IsSeparated B _ hS (pullback.fst c (pullback.fst fX fY)) :=
     isSeparated_pullback_fst_of_snd B _ hS (pullback.fst fX fY) c
       (isSeparated_pullback B _ hS _ c sep₁)
-  let s : P ⟶ pullback c (pullback.fst fX fY) :=
+  let s : P ⟶ Limits.pullback c (pullback.fst fX fY) :=
     pullback.lift (𝟙 P) (pullback.lift c h w) (by rw [Category.id_comp, pullback.lift_fst])
   have hs : IsClosedImmersion B _ hS s :=
     isClosedImmersion_of_isSeparated_of_section B _ hS _ sep₂ s (pullback.lift_fst _ _ _)
@@ -91,7 +93,7 @@ theorem isClosedImmersion_pullbackLift {T P X Y : (BigFppfOver B (Spec (.of A)) 
 
 /-- The `n`-th adic fibre subspace lies in the range of `f` when the projection `X_n ⟶ X` factors
 through `f`. -/
-private theorem adicFibreSubspace_le_range_of_comp_eq {X P : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤
+private theorem adicFibreSubspace_le_range_of_comp_eq {X P : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤
     Type u} (hX : IsAlgebraicSpace B _ hS X) {fX : X ⟶ yoneda.obj (baseObject A B hS)}
     {f : P ⟶ X} (n : ℕ) (k : adicFibre A I B hS hSn fX n ⟶ P)
     (hk : k ≫ f = pullback.fst fX (yoneda.map (adicThickeningMap A I B hS hSn n))) :
@@ -105,7 +107,7 @@ private theorem adicFibreSubspace_le_range_of_comp_eq {X P : (BigFppfOver B (Spe
 Let `A` be Noetherian and `I`-adically complete, `X` proper and `Y` separated over `Spec A`. Two
 morphisms `φ, φ' : X ⟶ Y` over `Spec A` with the same adic fibres are equal. -/
 theorem eq_of_forall_adicFibreMap_eq [IsNoetherianRing A] [IsAdicComplete I A]
-    {X Y : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+    {X Y : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B _ hS X) (hY : IsAlgebraicSpace B _ hS Y)
     {fX : X ⟶ yoneda.obj (baseObject A B hS)} {fY : Y ⟶ yoneda.obj (baseObject A B hS)}
     (hpX : IsProper B _ hS fX) (hsY : IsSeparated B _ hS fY)
@@ -113,13 +115,13 @@ theorem eq_of_forall_adicFibreMap_eq [IsNoetherianRing A] [IsAdicComplete I A]
     (h : ∀ n, adicFibreMap A I B hS hSn φ hφ n = adicFibreMap A I B hS hSn φ' hφ' n) :
     φ = φ' := by
   have hw : φ ≫ fY = φ' ≫ fY := hφ.trans hφ'.symm
-  let l : X ⟶ pullback fY fY := pullback.lift φ φ' hw
-  let e : pullback (pullback.diagonal fY) l ⟶ X := pullback.snd _ _
+  let l : X ⟶ Limits.pullback fY fY := pullback.lift φ φ' hw
+  let e : Limits.pullback (pullback.diagonal fY) l ⟶ X := pullback.snd _ _
   have hbase : IsAlgebraicSpace B _ hS (yoneda.obj (baseObject A B hS)) :=
     isAlgebraicSpace_yoneda B _ hS _
-  have hYY : IsAlgebraicSpace B _ hS (pullback fY fY) :=
+  have hYY : IsAlgebraicSpace B _ hS (Limits.pullback fY fY) :=
     isAlgebraicSpace_pullback B _ hS fY fY hY hY hbase
-  have hP : IsAlgebraicSpace B _ hS (pullback (pullback.diagonal fY) l) :=
+  have hP : IsAlgebraicSpace B _ hS (Limits.pullback (pullback.diagonal fY) l) :=
     isAlgebraicSpace_pullback B _ hS _ _ hY hX hYY
   have he : IsClosedImmersion B _ hS e :=
     presheaf_of_isPullback B _ hS (IsPullback.of_hasPullback _ _) hsY
@@ -155,14 +157,14 @@ theorem eq_of_forall_adicFibreMap_eq [IsNoetherianRing A] [IsAdicComplete I A]
 
 section Graph
 
-variable {A I B hS hSn} {X Y : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+variable {A I B hS hSn} {X Y : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
   {fX : X ⟶ yoneda.obj (baseObject A B hS)} {fY : Y ⟶ yoneda.obj (baseObject A B hS)}
   (g : ∀ n, adicFibre A I B hS hSn fX n ⟶ adicFibre A I B hS hSn fY n)
   (hg : ∀ n, g n ≫ pullback.snd fY (yoneda.map (adicThickeningMap A I B hS hSn n)) =
     pullback.snd fX (yoneda.map (adicThickeningMap A I B hS hSn n)))
 
 /-- The graph `X_n ⟶ X ×_A Y` of the `n`-th morphism of a compatible system. -/
-def adicGraph (n : ℕ) : adicFibre A I B hS hSn fX n ⟶ pullback fX fY :=
+def adicGraph (n : ℕ) : adicFibre A I B hS hSn fX n ⟶ Limits.pullback fX fY :=
   pullback.lift (pullback.fst fX (yoneda.map (adicThickeningMap A I B hS hSn n)))
     (g n ≫ pullback.fst fY (yoneda.map (adicThickeningMap A I B hS hSn n))) (by
       rw [pullback.condition, Category.assoc, pullback.condition, reassoc_of% (hg n)])
@@ -231,10 +233,10 @@ theorem range_adicGraph
 
 /-- **A point of `Z` over `Spec (A / I^{n+1})` lies on the `n`-th graph**, when `Z` cuts out the
 graphs on the adic fibres. -/
-theorem exists_adicGraph_of_mem {Z : Subfunctor (pullback fX fY)}
+theorem exists_adicGraph_of_mem {Z : Subfunctor (Limits.pullback fX fY)}
     (hZ : ∀ n, Z ⊓ (Subfunctor.range (yoneda.map (adicThickeningMap A I B hS hSn n))).preimage
       (pullback.fst fX fY ≫ fX) = Subfunctor.range (adicGraph g hg n)) (n : ℕ)
-    {U : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ} {z : (pullback fX fY).obj U} (hz : z ∈ Z.obj U)
+    {U : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ} {z : (Limits.pullback fX fY).obj U} (hz : z ∈ Z.obj U)
     (hzn : (pullback.fst fX fY ≫ fX).app U z ∈
       Set.range ((yoneda.map (adicThickeningMap A I B hS hSn n)).app U)) :
     ∃ x, (adicGraph g hg n).app U x = z := by
@@ -244,7 +246,7 @@ theorem exists_adicGraph_of_mem {Z : Subfunctor (pullback fX fY)}
   exact h
 
 /-- Two points of the `n`-th adic fibre of `X` with the same image in `X` are equal. -/
-theorem adicFibre_ext (n : ℕ) {U : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ}
+theorem adicFibre_ext (n : ℕ) {U : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ}
     {x₁ x₂ : (adicFibre A I B hS hSn fX n).obj U}
     (h : (pullback.fst fX (yoneda.map (adicThickeningMap A I B hS hSn n))).app U x₁ =
       (pullback.fst fX (yoneda.map (adicThickeningMap A I B hS hSn n))).app U x₂) : x₁ = x₂ := by
@@ -264,7 +266,7 @@ theorem adicFibre_ext (n : ℕ) {U : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ}
 /-- Two points of `Z` over the same point of `X` and over `Spec (A / I^{n+1})` agree, when `Z`
 cuts out the graphs of the `g_n`: the points of `Z ×_X Z` over `Spec (A / I^{n+1})` lie on the
 diagonal. -/
-theorem preimage_le_range_diagonal (Z : Subfunctor (pullback fX fY))
+theorem preimage_le_range_diagonal (Z : Subfunctor (Limits.pullback fX fY))
     (hZ : ∀ n, Z ⊓ (Subfunctor.range (yoneda.map (adicThickeningMap A I B hS hSn n))).preimage
       (pullback.fst fX fY ≫ fX) = Subfunctor.range (adicGraph g hg n)) (n : ℕ) :
     (Subfunctor.range (yoneda.map (adicThickeningMap A I B hS hSn n))).preimage
@@ -312,7 +314,7 @@ subspace of the proper space `Z ×_X Z` containing every adic fibre
 (`AlgebraicGeometry.Space.preimage_le_range_diagonal`), hence everything. -/
 theorem mono_ι_comp_fst_of_inf_eq_range_adicGraph [IsNoetherianRing A] [IsAdicComplete I A]
     (hX : IsAlgebraicSpace B _ hS X)
-    (hpX : IsProper B _ hS fX) (Z : ClosedSubspaces B _ hS (pullback fX fY))
+    (hpX : IsProper B _ hS fX) (Z : ClosedSubspaces B _ hS (Limits.pullback fX fY))
     (hZ : ∀ n, Z.val ⊓ (Subfunctor.range (yoneda.map (adicThickeningMap A I B hS hSn n))).preimage
       (pullback.fst fX fY ≫ fX) = Subfunctor.range (adicGraph g hg n))
     (hZp : IsProper B _ hS (Z.val.ι ≫ pullback.fst fX fY ≫ fX)) :
@@ -359,7 +361,7 @@ theorem exists_adicFibreMap_eq [IsNoetherianRing A] [IsAdicComplete I A]
   have hftfst : IsFiniteType B _ hS (pullback.fst fX fY) :=
     SpacesDescent.isFiniteType_of_isPullback_of_isFiniteType hW hX hY hbase
       (IsPullback.of_hasPullback fX fY).flip hfY
-  let Wsp : AlgebraicSpaces B _ hS := ⟨pullback fX fY, hW⟩
+  let Wsp : AlgebraicSpaces B _ hS := ⟨Limits.pullback fX fY, hW⟩
   let fW : Wsp ⟶ schemeSpace (baseObject A B hS) := ObjectProperty.homMk (pullback.fst fX fY ≫ fX)
   have hft : IsFiniteType B _ hS fW.hom := isFiniteType_comp' B _ hS _ _ hX hbase hftfst hpX.2.1
   have hsep : IsSeparated B _ hS fW.hom := isSeparated_comp B _ hS _ _ hsepfst hpX.1
@@ -370,7 +372,7 @@ theorem exists_adicFibreMap_eq [IsNoetherianRing A] [IsAdicComplete I A]
   have hγ : ∀ n, IsClosedImmersion B _ hS (adicGraph g hg n) := fun n =>
     isClosedImmersion_pullbackLift A B hS hsY
       (presheaf_of_isPullback B _ hS (IsPullback.of_hasPullback fX _).flip (hι n)) _ _
-  let Γ : ℕ → ClosedSubspaces B _ hS (pullback fX fY) := fun n =>
+  let Γ : ℕ → ClosedSubspaces B _ hS (Limits.pullback fX fY) := fun n =>
     ⟨Subfunctor.range (adicGraph g hg n), isClosedSubspace_range_of_isClosedImmersion B _ hS _
       (isAlgebraicSpace_adicFibre A I B hS hSn hX fX n) (hγ n)⟩
   have hΓ : ∀ n, (Γ n).val = (Γ (n + 1)).val ⊓ (adicFibreSubspace A I B hS hSn Wsp fW.hom n).val :=
@@ -441,7 +443,7 @@ a Noetherian ring complete with respect to an ideal `I`, `X` proper and `Y` sepa
 type over `Spec A`. A compatible system of morphisms `g_n : X_n ⟶ Y_n` over the thickenings
 `Spec (A / I^{n+1})` is the system of adic fibres of exactly one morphism `X ⟶ Y` over `Spec A`. -/
 theorem existsUnique_adicFibreMap_eq [IsNoetherianRing A] [IsAdicComplete I A]
-    {X Y : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+    {X Y : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B _ hS X) (hY : IsAlgebraicSpace B _ hS Y)
     (fX : X ⟶ yoneda.obj (baseObject A B hS)) (fY : Y ⟶ yoneda.obj (baseObject A B hS))
     (hpX : IsProper B _ hS fX) (hsY : IsSeparated B _ hS fY) (hfY : IsFiniteType B _ hS fY)
@@ -459,3 +461,4 @@ theorem existsUnique_adicFibreMap_eq [IsNoetherianRing A] [IsAdicComplete I A]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

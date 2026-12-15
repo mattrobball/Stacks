@@ -68,7 +68,7 @@ theorem exists_algebraMap_eq_of_forall_height_eq_one {R : Type u} [CommRing R] [
 
 /-- The local ring of a normal integral locally Noetherian scheme at a point of codimension one
 is a discrete valuation ring. -/
-theorem isDiscreteValuationRing_stalk {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+theorem isDiscreteValuationRing_stalk {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
     [AlgebraicGeometry.IsNormal X] {x : X} (hx : coheight x = 1) :
     IsDiscreteValuationRing (X.presheaf.stalk x) := by
   have hdim : ringKrullDim (X.presheaf.stalk x) = 1 := by
@@ -84,7 +84,7 @@ theorem isDiscreteValuationRing_stalk {X : Scheme.{u}} [IsIntegral X] [IsLocally
 
 /-- At a codimension-one point of a normal integral locally Noetherian scheme, an element of the
 function field of order of vanishing zero is the image of a unit of the local ring. -/
-theorem exists_isUnit_of_ord_eq_zero {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+theorem exists_isUnit_of_ord_eq_zero {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
     [AlgebraicGeometry.IsNormal X] {x : X} (hx : coheight x = 1) {z : X.functionField}
     (hz : z ≠ 0) (h0 : Scheme.ord z x = 0) :
     ∃ a : X.presheaf.stalk x, IsUnit a ∧
@@ -105,7 +105,7 @@ theorem exists_isUnit_of_ord_eq_zero {X : Scheme.{u}} [IsIntegral X] [IsLocallyN
 /-- **Algebraic Hartogs on an affine open.** On a normal integral locally Noetherian scheme, an
 element of the function field whose order of vanishing is zero at every codimension-one point is
 a section over every nonempty affine open. -/
-theorem exists_section_of_forall_ord_eq_zero {X : Scheme.{u}} [IsIntegral X]
+theorem exists_section_of_forall_ord_eq_zero {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X] [AlgebraicGeometry.IsNormal X] (U : X.affineOpens) [Nonempty U.val]
     {z : X.functionField} (hz : z ≠ 0)
     (h0 : ∀ y : X, coheight y = 1 → Scheme.ord z y = 0) :
@@ -145,7 +145,7 @@ theorem exists_section_of_forall_ord_eq_zero {X : Scheme.{u}} [IsIntegral X]
 /-- **Algebraic Hartogs.** On a normal integral locally Noetherian scheme, an element of the
 function field whose order of vanishing is zero at every codimension-one point is the image of a
 global section. -/
-theorem exists_globalSection_of_forall_ord_eq_zero {X : Scheme.{u}} [IsIntegral X]
+theorem exists_globalSection_of_forall_ord_eq_zero {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X] [AlgebraicGeometry.IsNormal X] {z : X.functionField} (hz : z ≠ 0)
     (h0 : ∀ y : X, coheight y = 1 → Scheme.ord z y = 0) :
     ∃ a : Γ(X, ⊤), X.presheaf.germ ⊤ (genericPoint X) trivial a = z := by
@@ -182,7 +182,7 @@ theorem exists_globalSection_of_forall_ord_eq_zero {X : Scheme.{u}} [IsIntegral 
 /-- **Algebraic Hartogs for units.** On a normal integral locally Noetherian scheme, a unit of
 the function field whose order of vanishing is zero at every codimension-one point is the germ at
 the generic point of an *invertible* global section. -/
-theorem exists_globalUnit_of_forall_ord_eq_zero {X : Scheme.{u}} [IsIntegral X]
+theorem exists_globalUnit_of_forall_ord_eq_zero {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X] [AlgebraicGeometry.IsNormal X] (z : X.functionFieldˣ)
     (h0 : ∀ y : X, coheight y = 1 → Scheme.ord (z : X.functionField) y = 0) :
     ∃ s : (Γ(X, ⊤))ˣ,

@@ -42,11 +42,13 @@ be used directly by typeclass search.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (s : PushoutAlongClosedImmersionAndIntegralSituation.{u})
 
@@ -69,7 +71,7 @@ private lemma range_pushoutInr_union_range_pushoutInl :
         (pushoutInl s).isClosedMap.isClosed_range).isOpen_compl⟩
   obtain ⟨_, ⟨U : (pushoutScheme s).Opens, hU, rfl⟩, hpU, hUO⟩ :=
     (pushoutScheme s).isBasis_affineOpens.exists_subset_of_mem_open (show p ∈ O from hp) O.is_open'
-  have hsub : ∀ {W : Scheme.{u}} (f : W ⟶ pushoutScheme s),
+  have hsub : ∀ {W : AlgebraicGeometry.Scheme.{u}} (f : W ⟶ pushoutScheme s),
       Set.range f ⊆ Set.range (pushoutInr s) ∪ Set.range (pushoutInl s) →
         Subsingleton Γ(W, f ⁻¹ᵁ U) := fun f hf ↦ by
     have : f ⁻¹ᵁ U = ⊥ := by
@@ -88,18 +90,19 @@ private lemma range_pushoutInr_union_range_pushoutInl :
 
 /-- The canonical morphism from the coproduct of the two schemes to their pushout is
 surjective. -/
-instance pushoutCoprodDesc_surjective : Surjective (pushoutCoprodDesc s) := by
+instance pushoutCoprodDesc_surjective : AlgebraicGeometry.Surjective (pushoutCoprodDesc s) := by
   refine ⟨fun p ↦ ?_⟩
   obtain ⟨y, rfl⟩ | ⟨x, rfl⟩ : p ∈ Set.range (pushoutInr s) ∪ Set.range (pushoutInl s) :=
     (range_pushoutInr_union_range_pushoutInl s).symm ▸ Set.mem_univ p
   · refine ⟨(coprod.inl : s.Y ⟶ s.Y ⨿ s.X) y, ?_⟩
-    rw [← Scheme.Hom.comp_apply, coprod.inl_desc]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, coprod.inl_desc]
   · refine ⟨(coprod.inr : s.X ⟶ s.Y ⨿ s.X) x, ?_⟩
-    rw [← Scheme.Hom.comp_apply, coprod.inr_desc]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, coprod.inr_desc]
 
 /-- The canonical morphism from the coproduct of the two schemes to their pushout is universally
 closed. -/
 instance pushoutCoprodDesc_universallyClosed :
-    UniversallyClosed (pushoutCoprodDesc s) := inferInstance
+    AlgebraicGeometry.UniversallyClosed (pushoutCoprodDesc s) := inferInstance
 
 end AlgebraicGeometry
+end Stacks

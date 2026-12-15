@@ -68,7 +68,7 @@ through the locality hypothesis.
 
 open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry
 open scoped AlgebraicGeometry
-open AlgebraicGeometry.SheafOfModules.Submodule (asModules)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules.Submodule (asModules)
 
 universe u
 

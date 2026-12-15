@@ -277,7 +277,7 @@ The source's proof: the canonical graded-algebra map `Sym(𝒜_1) ⟶ 𝒜` indu
 quasi-coherent module of finite type, so that closed immersion is exactly the condition of Stacks
 Tag 01W8. -/
 @[stacks 0B3U]
-theorem isProjective_relativeProj_toBase {S : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.isProjective_relativeProj_toBase {S : Scheme.{u}}
     (A : Stacks.AlgebraicGeometry.RelativeProjBridge.SheafGradedAlgebra.{u} S)
     (hgen : Stacks.AlgebraicGeometry.ProjRepresentsF1.IsGeneratedInDegreeOne A)
     (hfin : (A.piece 1).IsFiniteType) :

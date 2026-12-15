@@ -99,11 +99,11 @@ because the kernel is an ideal. -/
 theorem exists_pow_mul_mem_idealOfClosedSubscheme_of_cover
     {ι : Type*} [Finite ι] (g : ι → S) (hg : ∀ j, g j ∈ 𝒮 1)
     (hcov : ⨆ j, Proj.basicOpen 𝒮 (g j) = ⊤)
-    {f : S} (hf : f ∈ 𝒮 1) {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i]
+    {f : S} (hf : f ∈ 𝒮 1) {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i]
     (n : ℕ) (b : 𝒮 (n • 1))
-    (hb : chartFraction 𝒮 hf n b ∈ RingHom.ker (i.app (Proj.basicOpen 𝒮 f)).hom) :
-    ∃ N : ℕ, f ^ N * (b : S) ∈ idealOfClosedSubscheme 𝒮 i :=
-  exists_pow_mul_mem_idealOfClosedSubscheme 𝒮 Nat.one_pos g hg hcov hf i n b hb
+    (hb : AlgebraicGeometry.ProjectiveSpectrum.Proj.chartFraction 𝒮 hf n b ∈ RingHom.ker (i.app (Proj.basicOpen 𝒮 f)).hom) :
+    ∃ N : ℕ, f ^ N * (b : S) ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.idealOfClosedSubscheme 𝒮 i :=
+  AlgebraicGeometry.ProjectiveSpectrum.Proj.exists_pow_mul_mem_idealOfClosedSubscheme 𝒮 Nat.one_pos g hg hcov hf i n b hb
 
 /-- **The chart comparison over a finite degree-one cover.** For `f` of degree one, a degree-zero
 fraction `a / f ^ n` with `a` homogeneous of degree `n` is carried to zero by `i` over `D₊(f)`
@@ -116,21 +116,21 @@ theorem app_awayMk_eq_zero_iff_of_cover
     (hgen : Algebra.adjoin (𝒮 0) ((𝒮 1 : Set S)) = ⊤)
     {ι : Type*} [Finite ι] (g : ι → S) (hg : ∀ j, g j ∈ 𝒮 1)
     (hcov : ⨆ j, Proj.basicOpen 𝒮 (g j) = ⊤)
-    {f : S} (hf : f ∈ 𝒮 1) {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i]
+    {f : S} (hf : f ∈ 𝒮 1) {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i]
     (n : ℕ) (a : S) (ha : a ∈ 𝒮 (n • 1)) :
     (i.app (Proj.basicOpen 𝒮 f)).hom
         ((Proj.awayToSection 𝒮 f).hom (HomogeneousLocalization.Away.mk 𝒮 hf n a ha)) = 0 ↔
-      ∃ j : ℕ, f ^ j * a ∈ idealOfClosedSubscheme 𝒮 i := by
-  have inst := algebraicGeometry_isInvertible_twistingSheaf 𝒮 hgen
+      ∃ j : ℕ, f ^ j * a ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.idealOfClosedSubscheme 𝒮 i := by
+  have inst := AlgebraicGeometry.ProjectiveSpectrum.Proj.algebraicGeometry_isInvertible_twistingSheaf 𝒮 hgen
   refine ⟨fun h => exists_pow_mul_mem_idealOfClosedSubscheme_of_cover 𝒮 g hg hcov hf i n
     ⟨a, ha⟩ h, ?_⟩
   rintro ⟨j, hj⟩
   have hmem : f ^ j * a ∈ 𝒮 ((j + n) • 1) := by
     have hp := SetLike.mul_mem_graded (SetLike.pow_mem_graded (A := 𝒮) j hf) ha
     rwa [← add_smul] at hp
-  have h1 := chartFraction_mem_ker_app_of_mem_idealOfClosedSubscheme 𝒮 hf Nat.one_pos i
+  have h1 := AlgebraicGeometry.ProjectiveSpectrum.Proj.chartFraction_mem_ker_app_of_mem_idealOfClosedSubscheme 𝒮 hf Nat.one_pos i
     (j + n) ⟨f ^ j * a, hmem⟩ hj
-  rw [chartFraction_eq_of_cross 𝒮 hf (j + n) n ⟨f ^ j * a, hmem⟩ ⟨a, ha⟩
+  rw [AlgebraicGeometry.ProjectiveSpectrum.Proj.chartFraction_eq_of_cross 𝒮 hf (j + n) n ⟨f ^ j * a, hmem⟩ ⟨a, ha⟩
     (by change f ^ j * a * f ^ n = a * f ^ (j + n); ring)] at h1
   exact RingHom.mem_ker.mp h1
 
@@ -153,7 +153,7 @@ theorem saturationIdentification_of_cover
     (hgen : Algebra.adjoin (𝒮 0) ((𝒮 1 : Set S)) = ⊤)
     {ι : Type*} [Finite ι] (g : ι → S) (hg : ∀ j, g j ∈ 𝒮 1)
     (hcov : ⨆ j, Proj.basicOpen 𝒮 (g j) = ⊤)
-    {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] :
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] :
     SaturationIdentification 𝒮 i :=
   Stacks.ProjQuotientChartIdeal.saturationIdentification_of_app_awayMk_eq_ideal 𝒮 i g
     (fun _ => 1) hg (fun _ => Nat.one_pos) hcov
@@ -164,7 +164,7 @@ theorem ker_eq_ker_ambientHom_of_cover
     (hgen : Algebra.adjoin (𝒮 0) ((𝒮 1 : Set S)) = ⊤)
     {ι : Type*} [Finite ι] (g : ι → S) (hg : ∀ j, g j ∈ 𝒮 1)
     (hcov : ⨆ j, Proj.basicOpen 𝒮 (g j) = ⊤)
-    {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] :
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] :
     i.ker = (ambientHom 𝒮 i).ker :=
   Stacks.ProjQuotientSaturationKer.ker_eq_of_saturationIdentification 𝒮 i
     (saturationIdentification_of_cover 𝒮 hgen g hg hcov i)
@@ -178,7 +178,7 @@ def projQuotientIso_of_cover
     (hgen : Algebra.adjoin (𝒮 0) ((𝒮 1 : Set S)) = ⊤)
     {ι : Type*} [Fintype ι] (g : ι → S) (hg : ∀ j, g j ∈ 𝒮 1)
     (hcov : ⨆ j, Proj.basicOpen 𝒮 (g j) = ⊤)
-    {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] :
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] :
     Z ≅ projQuotient 𝒮 i :=
   haveI : IsClosedImmersion (ambientHom 𝒮 i) := isClosedImmersion_ambientHom 𝒮 i
   haveI : IsIso (IsClosedImmersion.lift (ambientHom 𝒮 i) i
@@ -194,7 +194,7 @@ theorem projQuotientIso_of_cover_hom_comp_ambientHom
     (hgen : Algebra.adjoin (𝒮 0) ((𝒮 1 : Set S)) = ⊤)
     {ι : Type*} [Fintype ι] (g : ι → S) (hg : ∀ j, g j ∈ 𝒮 1)
     (hcov : ⨆ j, Proj.basicOpen 𝒮 (g j) = ⊤)
-    {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] :
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] :
     (projQuotientIso_of_cover 𝒮 hgen g hg hcov i).hom ≫ ambientHom 𝒮 i = i :=
   have : IsClosedImmersion (ambientHom 𝒮 i) := isClosedImmersion_ambientHom 𝒮 i
   IsClosedImmersion.lift_fac (ambientHom 𝒮 i) i
@@ -206,7 +206,7 @@ def projQuotientPresentation_of_cover
     (hgen : Algebra.adjoin (𝒮 0) ((𝒮 1 : Set S)) = ⊤)
     {ι : Type*} [Fintype ι] (g : ι → S) (hg : ∀ j, g j ∈ 𝒮 1)
     (hcov : ⨆ j, Proj.basicOpen 𝒮 (g j) = ⊤)
-    {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] :
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] :
     ProjQuotientPresentation 𝒮 i where
   quotient_epi := surjective_quotientMk 𝒮 i
   quotient_kernel := quotientMk_coe_eq_zero_iff 𝒮 i
@@ -229,7 +229,7 @@ ideal of equations, over an arbitrary commutative coefficient ring.** The polyno
 generated in degree one, and the standard opens of the finitely many variables cover `Proj`, so
 `saturationIdentification_of_cover` applies with no Noetherian hypothesis. -/
 theorem projectiveSpace_saturationIdentification {Z : Scheme.{u}}
-    (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin e) R)) [IsClosedImmersion i] :
+    (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin e) R)) [IsClosedImmersion i] :
     SaturationIdentification (MvPolynomial.homogeneousSubmodule (Fin e) R) i :=
   saturationIdentification_of_cover _
     (MvPolynomial.adjoin_homogeneousSubmodule_one_eq_top (Fin e) R) MvPolynomial.X
@@ -239,7 +239,7 @@ theorem projectiveSpace_saturationIdentification {Z : Scheme.{u}}
 /-- `Z` and `Proj (R[T]/I(Z))` cut out the same ideal sheaf of `Proj R[T]`, over an arbitrary
 commutative coefficient ring. -/
 theorem projectiveSpace_ker_eq_ker_ambientHom {Z : Scheme.{u}}
-    (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin e) R)) [IsClosedImmersion i] :
+    (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin e) R)) [IsClosedImmersion i] :
     i.ker = (ambientHom (MvPolynomial.homogeneousSubmodule (Fin e) R) i).ker :=
   ker_eq_ker_ambientHom_of_cover _
     (MvPolynomial.adjoin_homogeneousSubmodule_one_eq_top (Fin e) R) MvPolynomial.X
@@ -249,7 +249,7 @@ theorem projectiveSpace_ker_eq_ker_ambientHom {Z : Scheme.{u}}
 /-- **The isomorphism `Z ≅ Proj (R[T₀, …, T_{e-1}]/I(Z))`**, over an arbitrary commutative
 coefficient ring. -/
 def projectiveSpace_projQuotientIso {Z : Scheme.{u}}
-    (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin e) R)) [IsClosedImmersion i] :
+    (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin e) R)) [IsClosedImmersion i] :
     Z ≅ projQuotient (MvPolynomial.homogeneousSubmodule (Fin e) R) i :=
   projQuotientIso_of_cover _
     (MvPolynomial.adjoin_homogeneousSubmodule_one_eq_top (Fin e) R) MvPolynomial.X
@@ -259,7 +259,7 @@ def projectiveSpace_projQuotientIso {Z : Scheme.{u}}
 /-- The isomorphism of `projectiveSpace_projQuotientIso` is compatible with the two morphisms to
 `Proj R[T₀, …, T_{e-1}]`. -/
 theorem projectiveSpace_projQuotientIso_hom_comp_ambientHom {Z : Scheme.{u}}
-    (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin e) R)) [IsClosedImmersion i] :
+    (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin e) R)) [IsClosedImmersion i] :
     (projectiveSpace_projQuotientIso R e i).hom ≫
         ambientHom (MvPolynomial.homogeneousSubmodule (Fin e) R) i = i :=
   projQuotientIso_of_cover_hom_comp_ambientHom _
@@ -270,7 +270,7 @@ theorem projectiveSpace_projQuotientIso_hom_comp_ambientHom {Z : Scheme.{u}}
 /-- **Every clause of the presentation of a closed subscheme of projective space as a `Proj`**,
 over an arbitrary commutative coefficient ring. -/
 def projectiveSpace_projQuotientPresentation {Z : Scheme.{u}}
-    (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin e) R)) [IsClosedImmersion i] :
+    (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin e) R)) [IsClosedImmersion i] :
     ProjQuotientPresentation (MvPolynomial.homogeneousSubmodule (Fin e) R) i :=
   projQuotientPresentation_of_cover _
     (MvPolynomial.adjoin_homogeneousSubmodule_one_eq_top (Fin e) R) MvPolynomial.X

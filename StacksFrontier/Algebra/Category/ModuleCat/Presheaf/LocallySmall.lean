@@ -26,6 +26,7 @@ Mathlib instance for functor categories out of a small category. The result is a
 an instance because essential smallness is typically a theorem as well.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -33,6 +34,7 @@ open CategoryTheory
 universe w v₁ u₁ u
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] (R : Cᵒᵖ ⥤ RingCat.{u})
 
@@ -43,8 +45,9 @@ public theorem locallySmall_of_essentiallySmall [EssentiallySmall.{w} C] :
   have : LocallySmall.{w} (Cᵒᵖ ⥤ AddCommGrpCat.{w}) :=
     (locallySmall_congr ((equivSmallModel.{w} Cᵒᵖ).congrLeft (E := AddCommGrpCat.{w}))).2
       inferInstance
-  locallySmall_of_faithful (toPresheaf.{w} R)
+  locallySmall_of_faithful (PresheafOfModules.toPresheaf.{w} R)
 
 end PresheafOfModules
 
 end
+end Stacks

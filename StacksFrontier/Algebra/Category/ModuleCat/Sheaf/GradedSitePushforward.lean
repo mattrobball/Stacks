@@ -37,13 +37,15 @@ one of `A` read at `F V`. This file pushes forward its homomorphisms and generat
 * [Stacks Project, Tag 0FQX](https://stacks.math.columbia.edu/tag/0FQX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe t a v v' u u'
 
 namespace SheafOfModules.GradedAlgebra
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
   {J : GrothendieckTopology C} {K : GrothendieckTopology D} {F : C ⥤ D}
@@ -60,15 +62,15 @@ noncomputable abbrev genSitePushforward (ι : M ⟶ A.piece 1) :
 
 /-- A square-zero degree-one generator pushes forward to a square-zero degree-one generator. -/
 theorem SquareZero.sitePushforward {ι : M ⟶ A.piece 1} (h : SquareZero ι) :
-    SquareZero (A := _root_.SheafOfModules.GradedAlgebra.pushforward φ A)
+    SquareZero (A := pushforward φ A)
       (genSitePushforward φ ι) :=
   fun V s => h (op (F.obj V.unop)) s
 
 /-- The pushforward of a homomorphism of sheaves of graded algebras: each component is the
 pushforward of the corresponding component. -/
 noncomputable def UnitalHom.sitePushforward (g : UnitalHom A B) :
-    UnitalHom (_root_.SheafOfModules.GradedAlgebra.pushforward φ A)
-      (_root_.SheafOfModules.GradedAlgebra.pushforward φ B) where
+    UnitalHom (pushforward φ A)
+      (pushforward φ B) where
   app n := (_root_.SheafOfModules.pushforward.{a} φ).map (g.app n)
   map_mul i j V x y := g.map_mul i j (op (F.obj V.unop)) x y
   map_one V := g.map_one (op (F.obj V.unop))
@@ -103,3 +105,4 @@ theorem UnitalHom.isIso_sitePushforward_app_iff
 end SheafOfModules.GradedAlgebra
 
 end
+end Stacks

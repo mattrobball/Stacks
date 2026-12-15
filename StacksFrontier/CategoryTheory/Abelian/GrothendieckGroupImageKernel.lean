@@ -16,6 +16,7 @@ the kernel of the second have the same class in the Grothendieck group `K₀(�
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 
 variable (𝒜 : Type*) [Category 𝒜] [Abelian 𝒜]
@@ -32,3 +33,4 @@ theorem mk_image_eq_mk_kernel (S : ShortComplex 𝒜) (hS : S.Exact) :
   exact mk_eq_of_iso (Abelian.imageIsoImage S.f ≪≫ asIso (imageToKernel' S.f S.g S.zero))
 
 end KZero
+end Stacks

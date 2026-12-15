@@ -17,7 +17,9 @@ compatibility with centralizers.
 
 @[expose] public section
 
+namespace Stacks
 namespace Subalgebra
+open scoped _root_.Subalgebra
 
 section Semiring
 
@@ -30,7 +32,7 @@ lemma map_centralizer (e : A ≃ₐ[R] A') (S : Subalgebra R A) :
     (Subalgebra.centralizer R (S : Set A)).map (e : A →ₐ[R] A') =
       Subalgebra.centralizer R (S.map (e : A →ₐ[R] A') : Set A') := by
   ext y
-  simp only [mem_map, mem_centralizer_iff, SetLike.mem_coe]
+  simp only [_root_.Subalgebra.mem_map, _root_.Subalgebra.mem_centralizer_iff, SetLike.mem_coe]
   constructor
   · rintro ⟨c, hc, rfl⟩ _ ⟨b, hb, rfl⟩
     rw [← map_mul, ← map_mul, hc b hb]
@@ -46,26 +48,26 @@ variable (B : Subalgebra R A) (x : Aˣ)
 def conj : Subalgebra R A :=
   B.map (MulSemiringAction.toAlgEquiv R A (ConjAct.toConjAct x) : A →ₐ[R] A)
 
-lemma mem_conj {y : A} : y ∈ B.conj x ↔ ∃ b ∈ B, y = ↑x * b * ↑x⁻¹ := by
+lemma mem_conj {y : A} : y ∈ (Stacks.Subalgebra.conj B x) ↔ ∃ b ∈ B, y = ↑x * b * ↑x⁻¹ := by
   simp [conj, ConjAct.units_smul_def, eq_comm]
 
 /-- A subalgebra is isomorphic to its conjugates. -/
-def conjEquiv : B ≃ₐ[R] B.conj x :=
+def conjEquiv : B ≃ₐ[R] (Stacks.Subalgebra.conj B) x :=
   AlgEquiv.subalgebraMap (MulSemiringAction.toAlgEquiv R A (ConjAct.toConjAct x)) B
 
-lemma finrank_conj : Module.finrank R (B.conj x) = Module.finrank R B :=
-  (B.conjEquiv x).symm.toLinearEquiv.finrank_eq
+lemma finrank_conj : Module.finrank R ((Stacks.Subalgebra.conj B x)) = Module.finrank R B :=
+  ((Stacks.Subalgebra.conjEquiv B x)).symm.toLinearEquiv.finrank_eq
 
 /-- Conjugation commutes with taking centralizers. -/
 lemma conj_centralizer :
-    Subalgebra.centralizer R (B.conj x : Set A) =
-      (Subalgebra.centralizer R (B : Set A)).conj x :=
+    Subalgebra.centralizer R ((Stacks.Subalgebra.conj B x) : Set A) =
+      (Stacks.Subalgebra.conj (Subalgebra.centralizer R (B : Set A)) x) :=
   (map_centralizer _ B).symm
 
 /-- Two algebra homomorphisms that are conjugate under a unit have conjugate ranges. -/
-lemma _root_.AlgHom.range_conj {B : Type*} [Semiring B] [Algebra R B]
+lemma _root_.Stacks.AlgHom.range_conj {B : Type*} [Semiring B] [Algebra R B]
     {f g : B →ₐ[R] A} {x : Aˣ} (hx : ∀ b, g b = ↑x * f b * ↑x⁻¹) :
-    g.range = f.range.conj x := by
+    g.range = (Stacks.Subalgebra.conj f.range x) := by
   have : g = (MulSemiringAction.toAlgEquiv R A (ConjAct.toConjAct x) : A →ₐ[R] A).comp f :=
     AlgHom.ext fun b ↦ by simp [hx b, ConjAct.units_smul_def]
   rw [this, AlgHom.range_comp, Subalgebra.conj]
@@ -73,8 +75,9 @@ lemma _root_.AlgHom.range_conj {B : Type*} [Semiring B] [Algebra R B]
 end Semiring
 
 lemma isSimpleRing_conj_iff {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
-    (B : Subalgebra R A) (x : Aˣ) : IsSimpleRing (B.conj x) ↔ IsSimpleRing B :=
-  ⟨fun h ↦ by exact .of_ringEquiv (B.conjEquiv x).symm.toRingEquiv h,
-    fun h ↦ by exact .of_ringEquiv (B.conjEquiv x).toRingEquiv h⟩
+    (B : Subalgebra R A) (x : Aˣ) : IsSimpleRing ((Stacks.Subalgebra.conj B x)) ↔ IsSimpleRing B :=
+  ⟨fun h ↦ by exact .of_ringEquiv ((Stacks.Subalgebra.conjEquiv B x)).symm.toRingEquiv h,
+    fun h ↦ by exact .of_ringEquiv ((Stacks.Subalgebra.conjEquiv B x)).toRingEquiv h⟩
 
 end Subalgebra
+end Stacks

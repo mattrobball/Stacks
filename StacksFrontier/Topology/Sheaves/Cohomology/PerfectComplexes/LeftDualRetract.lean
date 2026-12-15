@@ -17,7 +17,7 @@ universe w₁ w₂ v₁ v₂ u₁ u₂ u d d'
 fraction `Q(γ) ≫ Q(f)⁻¹` of `γ : E ⟶ G` and a quasi-isomorphism `f : F ⟶ G`. If a morphism of
 complexes `β : R(E) ⟶ R(F)` satisfies `Q(β ≫ R(f)) = Q(R(γ))`, then `R(α)` corresponds to `Q(β)`
 under the comparison isomorphisms `R(Q(-)) ≅ Q(R(-))`. -/
-theorem _root_.CategoryTheory.Functor.mapDerivedCategory_map_eq_of_Q_eq {A : Type u₁}
+theorem _root_.Stacks.CategoryTheory.Functor.mapDerivedCategory_map_eq_of_Q_eq {A : Type u₁}
     [Category.{v₁} A] [Abelian A] [HasDerivedCategory.{w₁} A] {B : Type u₂} [Category.{v₂} B]
     [Abelian B] [HasDerivedCategory.{w₂} B] (R : A ⥤ B) [R.Additive] [PreservesFiniteLimits R]
     [PreservesFiniteColimits R] {E F G : CochainComplex A ℤ}
@@ -77,7 +77,7 @@ isomorphisms `𝟙 ≅ U₀`, `M' ≅ M`, `N' ≅ N` and `M' ⊗ N' ≅ T`, beco
 factors through `s' : S' ⟶ T'`, where `s'` is the image under `F` (up to the isomorphisms
 `φ_S`, `φ_T`) of `s : S ⟶ T` and `S ≅ K' ⊗ N'` carries `s` to `j' ▷ N'`. Then `F M` is a
 retract of `F K'`. -/
-theorem nonempty_retract_map_of_factorization {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
+theorem _root_.Stacks.CategoryTheory.nonempty_retract_map_of_factorization {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
     {D : Type u₂} [Category.{v₂} D] [MonoidalCategory D] (F : C ⥤ D) [F.Monoidal]
     (M N : C) [ExactPairing M N] {U₀ M' N' T K' S : C} (u : 𝟙_ C ≅ U₀) (eM : M' ≅ M)
     (eN : N' ≅ N) (comp : M' ⊗ N' ≅ T) (j' : K' ⟶ M') (s : S ⟶ T) (Θ : S ≅ K' ⊗ N')
@@ -86,7 +86,7 @@ theorem nonempty_retract_map_of_factorization {C : Type u₁} [Category.{v₁} C
     (hs : F.map s ≫ φT.hom = φS.hom ≫ s') (b : U₁ ⟶ S')
     (hβ : F.map (u.inv ≫ (η_ M N ≫ (eM.inv ⊗ₘ eN.inv)) ≫ comp.hom) ≫ φT.hom = φU.hom ≫ b ≫ s') :
     Nonempty (@Retract D _ (F.obj M) (F.obj K')) := by
-  let := ExactPairing.map F M N
+  let := Stacks.CategoryTheory.ExactPairing.map F M N
   obtain ⟨c, hc⟩ : ∃ c, c = u.inv ≫ (η_ M N ≫ (eM.inv ⊗ₘ eN.inv)) ≫ comp.hom := ⟨_, rfl⟩
   rw [← hc] at hβ
   have hη : η_ M N = u.hom ≫ c ≫ comp.inv ≫ (eM.hom ⊗ₘ eN.hom) := by
@@ -102,10 +102,10 @@ theorem nonempty_retract_map_of_factorization {C : Type u₁} [Category.{v₁} C
   have E4 : F.map s ≫ F.map comp.inv ≫ F.map (eM.hom ⊗ₘ eN.hom) =
       F.map Θ.hom ≫ F.map (K' ◁ eN.hom) ≫ F.map (j' ▷ N) ≫ F.map (eM.hom ▷ N) := by
     simpa only [Functor.map_comp, Category.assoc, comp_whiskerRight] using congrArg F.map E2
-  refine ⟨ExactPairing.retractOfCoevaluationFactors (F.map (j' ≫ eM.hom))
+  refine ⟨Stacks.CategoryTheory.ExactPairing.retractOfCoevaluationFactors (F.map (j' ≫ eM.hom))
     (ε F ≫ F.map u.hom ≫ φU.hom ≫ b ≫ φS.inv ≫ F.map Θ.hom ≫ F.map (K' ◁ eN.hom) ≫
       δ F K' N) ?_⟩
-  rw [ExactPairing.map_coevaluation, hη]
+  rw [Stacks.CategoryTheory.ExactPairing.map_coevaluation, hη]
   simp only [Functor.map_comp, Category.assoc, hF, comp_whiskerRight, δ_natural_left_assoc,
     δ_natural_left]
   rw [reassoc_of% E4]
@@ -151,7 +151,7 @@ theorem topOpen_mono {W U : Opens X} (h : W ≤ U) : topOpen X W ≤ topOpen X U
 `γ : O_X[0] ⟶ G` and `f : F ⟶ G` a quasi-isomorphism. Then every point `x` has an open
 neighbourhood `U` with a cocycle `t` of degree `0` of `F` over `U` such that `f(t)` differs from
 the restriction to `U` of the section attached to `γ` by a coboundary `d(u)`. -/
-theorem exists_local_cocycle_data [HasDerivedCategory.{d} (Mod X.sheaf)]
+theorem exists_local_cocycle_data [HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.sheaf)]
     (F : Complexes X.sheaf)
     (α : DerivedCategory.Q.obj (unitComplexR X.sheaf) ⟶ DerivedCategory.Q.obj F) (x : X) :
     ∃ (G : Complexes X.sheaf) (γ : unitComplexR X.sheaf ⟶ G) (f : F ⟶ G)
@@ -162,9 +162,9 @@ theorem exists_local_cocycle_data [HasDerivedCategory.{d} (Mod X.sheaf)]
         (u : (G.X (-1)).val.obj (op (topOpen X U))),
         (f.f 0).val.app (op (topOpen X U)) t =
           res (G.X 0) le_top (cocycleOf γ) + (G.d (-1) 0).val.app (op (topOpen X U)) u := by
-  obtain ⟨G, γ, f, hf, hfac⟩ := DerivedCategory.left_fac (C := Mod X.sheaf) α
-  have hfq : QuasiIso f := (DerivedCategory.isIso_Q_map_iff_quasiIso (C := Mod X.sheaf) f).mp hf
-  obtain ⟨U, hxU, β, ⟨H⟩⟩ := RingedSpace.exists_local_lift_homotopy_restrictModules
+  obtain ⟨G, γ, f, hf, hfac⟩ := DerivedCategory.left_fac (C := SheafOfModules.DerivedMonoidal.Mod X.sheaf) α
+  have hfq : QuasiIso f := (DerivedCategory.isIso_Q_map_iff_quasiIso (C := SheafOfModules.DerivedMonoidal.Mod X.sheaf) f).mp hf
+  obtain ⟨U, hxU, β, ⟨H⟩⟩ := AlgebraicGeometry.RingedSpace.exists_local_lift_homotopy_restrictModules
     γ f 0 (isStrictlyPerfect_unitComplex X)
     (fun j hj => HomologicalComplex.isZero_single_obj_X _ _ _ _ (by omega))
     (fun j _ => (quasiIsoAt_iff_isIso_homologyMap f j).1 (hfq.quasiIsoAt j))
@@ -178,8 +178,8 @@ cocycle of degree `0` of `F` over `U` with `f(t)` equal to the restriction of th
 to `γ` up to a coboundary. Then for `W ≤ U` the restriction of `α` to `W` is, under the comparison
 isomorphisms, the image in the derived category of the morphism out of `O_{X|_W}[0]` sending `1`
 to the restriction of `t` to `W`. -/
-theorem restrict_map_eq_cocycleHom [HasDerivedCategory.{d} (Mod X.sheaf)] {W U : Opens X}
-    [HasDerivedCategory.{d'} (Mod (X.restrict W.isOpenEmbedding).sheaf)]
+theorem restrict_map_eq_cocycleHom [HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.sheaf)] {W U : Opens X}
+    [HasDerivedCategory.{d'} (SheafOfModules.DerivedMonoidal.Mod (X.restrict W.isOpenEmbedding).sheaf)]
     {F G : Complexes X.sheaf}
     (α : DerivedCategory.Q.obj (unitComplexR X.sheaf) ⟶ DerivedCategory.Q.obj F)
     (γ : unitComplexR X.sheaf ⟶ G) (f : F ⟶ G) (hf : IsIso (DerivedCategory.Q.map f))
@@ -194,7 +194,7 @@ theorem restrict_map_eq_cocycleHom [HasDerivedCategory.{d} (Mod X.sheaf)] {W U :
         DerivedCategory.Q.map ((restrictUnitComplexIso X W).hom ≫
           cocycleHom (((restrictMod X W).mapHomologicalComplex (ComplexShape.up ℤ)).obj F)
             (res (F.X 0) (topOpen_mono X hW) t) (restrict_cocycle (topOpen_mono X hW) t ht)) :=
-  Functor.mapDerivedCategory_map_eq_of_Q_eq (restrictMod X W) α γ f hf hfac _
+  CategoryTheory.Functor.mapDerivedCategory_map_eq_of_Q_eq (restrictMod X W) α γ f hf hfac _
     (Q_map_iso_comp_cocycleHom_comp (restrictUnitComplexIso X W) _ _ _ _ _
       ((restrict_cocycle_identity f (topOpen_mono X hW) _ _ _ hid).trans
         (congrArg (· + _) (cocycleOf_restrict X W γ).symm)))
@@ -204,13 +204,13 @@ open Stacks.Cohomology.MonoidalComplexes in
 morphism of complexes whose image in `D(O_X)` is `Q(j) ▷ Q(N^•)` up to an isomorphism
 `Q(S) ≅ Q(K) ⊗^L Q(N^•)`. If, over an open `W`, the coevaluation of `M ⊣ N` is induced by the
 cocycle `s(t)` for a cocycle `t` of `S|_W`, then `M|_W` is a retract of `K|_W`. -/
-theorem nonempty_retract_restrict [HasDerivedCategory.{d} (Mod X.sheaf)] (W : Opens X)
-    [HasDerivedCategory.{d'} (Mod (X.restrict W.isOpenEmbedding).sheaf)]
+theorem nonempty_retract_restrict [HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.sheaf)] (W : Opens X)
+    [HasDerivedCategory.{d'} (SheafOfModules.DerivedMonoidal.Mod (X.restrict W.isOpenEmbedding).sheaf)]
     (M N : DerivedModules X.sheaf)
     (pair : letI := derivedCategoryMonoidalCategory X; ExactPairing M N)
-    (Mc Nc : Complexes X.sheaf) (eM : DerivedCategory.Q.obj Mc ≅ M)
+    (Mc Nc : SheafOfModules.DerivedMonoidal.Complexes X.sheaf) (eM : DerivedCategory.Q.obj Mc ≅ M)
     (eN : DerivedCategory.Q.obj Nc ≅ N) (hM : KFlat X.sheaf Mc) (hN : KFlat X.sheaf Nc)
-    (K S : Complexes X.sheaf) (j : K ⟶ Mc) :
+    (K S : SheafOfModules.DerivedMonoidal.Complexes X.sheaf) (j : K ⟶ Mc) :
     letI := cochainComplexMonoidalCategory X
     letI := derivedCategoryMonoidalCategory X
     ∀ (s : S ⟶ Mc ⊗ Nc)
@@ -240,7 +240,7 @@ theorem nonempty_retract_restrict [HasDerivedCategory.{d} (Mod X.sheaf)] (W : Op
   intro s Θ hΘ t ht hβ
   let := derivedCategoryMonoidalCategory (X.restrict W.isOpenEmbedding)
   let := restrictDerivedMonoidal X W
-  exact nonempty_retract_map_of_factorization (restrictMod X W).mapDerivedCategory M N
+  exact CategoryTheory.nonempty_retract_map_of_factorization (restrictMod X W).mapDerivedCategory M N
     (symmetricMonoidalDerivedCategory X).unitIso eM eN
     ((symmetricMonoidalDerivedCategory X).comparison Mc Nc hM hN) (DerivedCategory.Q.map j)
     (DerivedCategory.Q.map s) Θ hΘ

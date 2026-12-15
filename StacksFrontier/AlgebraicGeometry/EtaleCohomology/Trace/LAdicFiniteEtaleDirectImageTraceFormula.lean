@@ -34,7 +34,7 @@ fixed lifts (`Stacks.EtaleCohomology.LAdicSheaf.trace_rationalStalkFrobenius_dir
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 open Stacks.Frobenius
 
 universe u
@@ -49,7 +49,7 @@ public def liftResidueDegree {X Y : Scheme.{u}} (g : X ⟶ Y) (x : X) : ℕ :=
 
 section Lifts
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (π : X ⟶ Y)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (π : X ⟶ Y)
 
 /-- The morphism `Spec κ(y)‾ ⟶ X` determined by `τ : κ(x) ⟶ κ(y)‾` lies over the geometric point
 at `y = π(x)` exactly when `τ` is a `κ(y)`-embedding. -/
@@ -103,7 +103,7 @@ def geometricLiftsOverEquiv (x : X.obj) :
       ((B.inclusion.map π).residueFieldMap x).hom.toAlgebra
     (X.obj.residueField x →ₐ[Y.obj.residueField ((B.inclusion.map π).base x)]
         AlgebraicClosure (Y.obj.residueField ((B.inclusion.map π).base x))) ≃
-      {l : GeometricLifts B π (geometricPointAt Y.obj ((B.inclusion.map π).base x)) //
+      {l : AlgebraicGeometry.GeometricLifts B π (geometricPointAt Y.obj ((B.inclusion.map π).base x)) //
         geometricLiftPoint B π _ l = x} := by
   letI : Algebra (Y.obj.residueField ((B.inclusion.map π).base x)) (X.obj.residueField x) :=
     ((B.inclusion.map π).residueFieldMap x).hom.toAlgebra
@@ -150,7 +150,7 @@ omit [IsFinite (B.inclusion.map π)] in
 is finite: `κ(x)/κ(π x)` is a finite separable extension and `κ(π x)‾` is normal over `κ(π x)`. -/
 public theorem natCard_geometricLifts_over (x : X.obj)
     [Finite (Y.obj.residueField ((B.inclusion.map π).base x))] :
-    Nat.card {l : GeometricLifts B π (geometricPointAt Y.obj ((B.inclusion.map π).base x)) //
+    Nat.card {l : AlgebraicGeometry.GeometricLifts B π (geometricPointAt Y.obj ((B.inclusion.map π).base x)) //
         geometricLiftPoint B π _ l = x} = liftResidueDegree (B.inclusion.map π) x := by
   let : Algebra (Y.obj.residueField ((B.inclusion.map π).base x)) (X.obj.residueField x) :=
     ((B.inclusion.map π).residueFieldMap x).hom.toAlgebra
@@ -170,10 +170,10 @@ public theorem natCard_geometricLifts_over (x : X.obj)
 `y = π(x)`: the lift is fixed iff its embedding `κ(x) → κ(y)‾` lands in the fixed field of
 `π_y ^ (e + 1)`, i.e. iff every element of `κ(x)` is fixed by raising to the power
 `#κ(y) ^ (e + 1)`. -/
-public theorem geometricLiftsPerm_pow_fixed_iff [IsNoetherian X.obj] [IsNoetherian
+public theorem geometricLiftsPerm_pow_fixed_iff [AlgebraicGeometry.IsNoetherian X.obj] [AlgebraicGeometry.IsNoetherian
     Y.obj] (x : X.obj)
     [Finite (Y.obj.residueField ((B.inclusion.map π).base x))]
-    (l : GeometricLifts B π (geometricPointAt Y.obj ((B.inclusion.map π).base x)))
+    (l : AlgebraicGeometry.GeometricLifts B π (geometricPointAt Y.obj ((B.inclusion.map π).base x)))
     (hl : geometricLiftPoint B π _ l = x) (e : ℕ) :
     haveI := isIso_frobeniusPointHom_hom Y.obj ((B.inclusion.map π).base x)
     ((geometricLiftsPerm π (frobeniusPointHom Y.obj ((B.inclusion.map π).base x))) ^
@@ -246,17 +246,17 @@ end Lifts
 
 section TraceFormula
 
-variable {B : BigEtaleSite.{u}} {X Y : B.Scheme} (π : X ⟶ Y) [IsFinite (B.inclusion.map π)]
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {X Y : B.Scheme} (π : X ⟶ Y) [IsFinite (B.inclusion.map π)]
   [AlgebraicGeometry.Etale (B.inclusion.map π)] {ℓ : ℕ} [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 omit [IsFinite (B.inclusion.map π)] in
@@ -278,7 +278,7 @@ theorem liftResidueDegree_pos (x : X.obj) [Finite
     (Y.obj.residueField ((B.inclusion.map π).base x))] :
     0 < liftResidueDegree (B.inclusion.map π) x := by
   rw [← natCard_geometricLifts_over B π x]
-  have := finite_geometricLifts B π (geometricPointAt Y.obj ((B.inclusion.map π).base x))
+  have := AlgebraicGeometry.finite_geometricLifts B π (geometricPointAt Y.obj ((B.inclusion.map π).base x))
   let : Algebra (Y.obj.residueField ((B.inclusion.map π).base x)) (X.obj.residueField x) :=
     ((B.inclusion.map π).residueFieldMap x).hom.toAlgebra
   have := finite_residueField_of_base_eq π x rfl
@@ -294,8 +294,8 @@ variable (v : Y.obj) [Finite (Y.obj.residueField v)]
 
 /-- The points of `X` under the lifts of the geometric point at `v`. -/
 public def geometricLiftPoints : Finset X.obj :=
-  haveI := finite_geometricLifts B π (geometricPointAt Y.obj v)
-  letI : Fintype (GeometricLifts B π (geometricPointAt Y.obj v)) := Fintype.ofFinite _
+  haveI := AlgebraicGeometry.finite_geometricLifts B π (geometricPointAt Y.obj v)
+  letI : Fintype (AlgebraicGeometry.GeometricLifts B π (geometricPointAt Y.obj v)) := Fintype.ofFinite _
   open Classical in Finset.univ.image (geometricLiftPoint B π v)
 
 /-- **The points under the lifts of `v̄` are the points over `v`.** -/
@@ -314,16 +314,16 @@ public theorem mem_geometricLiftPoints_iff (x : X.obj) :
     simp only [geometricLiftPoints, Finset.mem_image, Finset.mem_univ, true_and]
     exact ⟨l, hl⟩
 
-variable [IsNoetherian X.obj] [IsNoetherian Y.obj] (F : LAdicSheaf.{u, u + 1} B X ℓ)
+variable [AlgebraicGeometry.IsNoetherian X.obj] [AlgebraicGeometry.IsNoetherian Y.obj] (F : LAdicSheaf.{u, u + 1} B X ℓ)
   (hF : ∀ n, Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod (ℓ ^ (n + 1)))
-    (SmallEtale.topology B X.obj X.property) (F.level n))
+    (topology B X.obj X.property) (F.level n))
 
 open Classical in
 /-- The contribution of the lifts over one point `x` over `v`: `d_x · Tr(π_x ^ (n / d_x))` if
 `d_x = [κ(x) : κ(v)]` divides `n`, and `0` otherwise. -/
 theorem sum_trace_directImageRationalBlock_over
-    [Fintype (GeometricLifts B π (geometricPointAt Y.obj v))]
-    [DecidableEq (GeometricLifts B π (geometricPointAt Y.obj v))] (x : X.obj)
+    [Fintype (AlgebraicGeometry.GeometricLifts B π (geometricPointAt Y.obj v))]
+    [DecidableEq (AlgebraicGeometry.GeometricLifts B π (geometricPointAt Y.obj v))] (x : X.obj)
     (hxv : (B.inclusion.map π).base x = v) (e : ℕ) :
     haveI := isIso_frobeniusPointHom_hom Y.obj v
     ∑ l ∈ (Finset.univ.filter (fun l =>
@@ -331,7 +331,7 @@ theorem sum_trace_directImageRationalBlock_over
           (fun l => geometricLiftPoint B π v l = x),
       LinearMap.trace ℚ_[ℓ] _ (LAdicSheaf.directImageRationalPr π F hF _ l ∘ₗ
         (LAdicSheaf.rationalStalkFrobenius B Y ℓ
-          (SmallEtale.LAdicSheaf.directImage π F hF) v ‹_› ^ (e + 1)) ∘ₗ
+          (LAdicSheaf.directImage π F hF) v ‹_› ^ (e + 1)) ∘ₗ
         LAdicSheaf.directImageRationalInc π F hF _ l) =
       if liftResidueDegree (B.inclusion.map π) x ∣ e + 1 then
         (liftResidueDegree (B.inclusion.map π) x : ℚ_[ℓ]) * LinearMap.trace ℚ_[ℓ] _
@@ -398,7 +398,7 @@ the sum over the points `x` of `X` over `v` (`Stacks.EtaleCohomology.mem_geometr
 with `d_x = [κ(x) : κ(v)]`. -/
 public theorem LAdicSheaf.trace_rationalStalkFrobenius_directImage_pow_eq_sum (e : ℕ) :
     LinearMap.trace ℚ_[ℓ] _ (LAdicSheaf.rationalStalkFrobenius B Y ℓ
-        (SmallEtale.LAdicSheaf.directImage π F hF) v ‹_› ^ (e + 1)) =
+        (LAdicSheaf.directImage π F hF) v ‹_› ^ (e + 1)) =
       ∑ x ∈ geometricLiftPoints π v,
         if h : (B.inclusion.map π).base x = v then
           (if liftResidueDegree (B.inclusion.map π) x ∣ e + 1 then
@@ -408,8 +408,8 @@ public theorem LAdicSheaf.trace_rationalStalkFrobenius_directImage_pow_eq_sum (e
           else 0)
         else 0 := by
   classical
-  have := finite_geometricLifts B π (geometricPointAt Y.obj v)
-  let : Fintype (GeometricLifts B π (geometricPointAt Y.obj v)) := Fintype.ofFinite _
+  have := AlgebraicGeometry.finite_geometricLifts B π (geometricPointAt Y.obj v)
+  let : Fintype (AlgebraicGeometry.GeometricLifts B π (geometricPointAt Y.obj v)) := Fintype.ofFinite _
   rw [LAdicSheaf.trace_rationalStalkFrobenius_directImage_pow π F hF v (e + 1),
     ← Finset.sum_fiberwise_of_maps_to (g := geometricLiftPoint B π v) (t := geometricLiftPoints π v)
       (fun l _ => (mem_geometricLiftPoints_iff π v _).2 (base_geometricLiftPoint B π v l))]

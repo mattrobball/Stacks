@@ -32,7 +32,9 @@ diagonal `m = n = k`, which is the form a cofinal-subsystem argument over `ℕ` 
 
 @[expose] public section
 
+namespace Stacks
 namespace Ideal
+open scoped _root_.Ideal
 
 variable {R : Type*} [CommSemiring R] (F I : Ideal R)
 
@@ -41,13 +43,13 @@ variable {R : Type*} [CommSemiring R] (F I : Ideal R)
 theorem pow_sup_pow_le_sup_pow_min (m n : ℕ) :
     F ^ m ⊔ I ^ n ≤ (F ⊔ I) ^ min m n :=
   sup_le
-    ((pow_le_pow_right (min_le_left m n)).trans (pow_le_pow_left' le_sup_left _))
-    ((pow_le_pow_right (min_le_right m n)).trans (pow_le_pow_left' le_sup_right _))
+    ((Ideal.pow_le_pow_right (min_le_left m n)).trans (pow_le_pow_left' le_sup_left _))
+    ((Ideal.pow_le_pow_right (min_le_right m n)).trans (pow_le_pow_left' le_sup_right _))
 
 /-- **Every member of the two-parameter system contains a power of the sum.** Taking `k = m + n`
 works, by `Ideal.sup_pow_add_le_pow_sup_pow`. -/
 theorem exists_sup_pow_le_pow_sup_pow (m n : ℕ) : ∃ k, (F ⊔ I) ^ k ≤ F ^ m ⊔ I ^ n :=
-  ⟨m + n, sup_pow_add_le_pow_sup_pow⟩
+  ⟨m + n, Ideal.sup_pow_add_le_pow_sup_pow⟩
 
 /-- **Every power of the sum contains a member of the two-parameter system.** Taking
 `m = n = k` works, by `Ideal.pow_sup_pow_le_sup_pow_min`. -/
@@ -57,7 +59,7 @@ theorem exists_pow_sup_pow_le_sup_pow (k : ℕ) : ∃ m n, F ^ m ⊔ I ^ n ≤ (
 /-- The diagonal member `F ^ k + I ^ k` contains `(F + I) ^ (2 * k)`. -/
 theorem sup_pow_two_mul_le_pow_sup_pow_self (k : ℕ) :
     (F ⊔ I) ^ (2 * k) ≤ F ^ k ⊔ I ^ k := by
-  simpa [two_mul] using (sup_pow_add_le_pow_sup_pow : (F ⊔ I) ^ (k + k) ≤ F ^ k ⊔ I ^ k)
+  simpa [two_mul] using (Ideal.sup_pow_add_le_pow_sup_pow : (F ⊔ I) ^ (k + k) ≤ F ^ k ⊔ I ^ k)
 
 /-- The diagonal member `F ^ k + I ^ k` is contained in `(F + I) ^ k`. -/
 theorem pow_sup_pow_self_le_sup_pow (k : ℕ) : F ^ k ⊔ I ^ k ≤ (F ⊔ I) ^ k := by
@@ -67,6 +69,7 @@ theorem pow_sup_pow_self_le_sup_pow (k : ℕ) : F ^ k ⊔ I ^ k ≤ (F ⊔ I) ^ 
 reverse inclusion: `F ^ m' + I ^ n' ≤ F ^ m + I ^ n` whenever `m ≤ m'` and `n ≤ n'`. -/
 theorem pow_sup_pow_le_pow_sup_pow {m m' n n' : ℕ} (hm : m ≤ m') (hn : n ≤ n') :
     F ^ m' ⊔ I ^ n' ≤ F ^ m ⊔ I ^ n :=
-  sup_le_sup (pow_le_pow_right hm) (pow_le_pow_right hn)
+  sup_le_sup (Ideal.pow_le_pow_right hm) (Ideal.pow_le_pow_right hn)
 
 end Ideal
+end Stacks

@@ -35,12 +35,14 @@ functions realizes `φ` on every homogeneous piece.
 * [Stacks Project, Tag 01LX](https://stacks.math.columbia.edu/tag/01LX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.AffineAlgebraEquivalence Stacks.RelativeSpec
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -48,7 +50,7 @@ namespace AbstractCone
 
 /-- Sectionwise, the morphism of underlying sheaves of rings of the map on pushed-forward
 structure sheaves induced by a morphism over `S` is the canonical map on sections. -/
-theorem ringSheafMap_pushforwardAlgebraMap_apply {S : Scheme.{u}} {Xo Yo : Over S} (f : Xo ⟶ Yo)
+theorem ringSheafMap_pushforwardAlgebraMap_apply {S : AlgebraicGeometry.Scheme.{u}} {Xo Yo : Over S} (f : Xo ⟶ Yo)
     (U : S.Opens) (hle : Xo.hom ⁻¹ᵁ U ≤ f.left ⁻¹ᵁ (Yo.hom ⁻¹ᵁ U))
     (a : Yo.left.presheaf.obj (op (Yo.hom ⁻¹ᵁ U))) :
     ((AlgebraSheaf.ringSheafMap (pushforwardAlgebraMap f)).hom.app (op U)).hom a =
@@ -59,7 +61,7 @@ theorem ringSheafMap_pushforwardAlgebraMap_apply {S : Scheme.{u}} {Xo Yo : Over 
 
 /-- **A morphism of total spaces over `S` whose map on direct images realizes a graded map on the
 homogeneous pieces is a morphism of cones.** -/
-def homOfOverHom {S : Scheme.{u}} (V W : AbstractCone S) (g : Over.mk W.π ⟶ Over.mk V.π)
+def homOfOverHom {S : AlgebraicGeometry.Scheme.{u}} (V W : AbstractCone S) (g : Over.mk W.π ⟶ Over.mk V.π)
     (ψ : SheafOfModules.GradedAlgebra.Hom V.grading W.grading)
     (h : ∀ (n : ℤ) (U : S.Opens) (x : (V.grading.piece n).val.obj (op U)),
       ((AlgebraSheaf.ringSheafMap (pushforwardAlgebraMap g)).hom.app (op U)).hom
@@ -80,7 +82,7 @@ def homOfOverHom {S : Scheme.{u}} (V W : AbstractCone S) (g : Over.mk W.π ⟶ O
 
 /-- The morphism of total spaces of `AlgebraicGeometry.AbstractCone.homOfOverHom` is the given
 morphism. -/
-@[simp] theorem homOfOverHom_f {S : Scheme.{u}} (V W : AbstractCone S)
+@[simp] theorem homOfOverHom_f {S : AlgebraicGeometry.Scheme.{u}} (V W : AbstractCone S)
     (g : Over.mk W.π ⟶ Over.mk V.π) (ψ : SheafOfModules.GradedAlgebra.Hom V.grading W.grading)
     (h : ∀ (n : ℤ) (U : S.Opens) (x : (V.grading.piece n).val.obj (op U)),
       ((AlgebraSheaf.ringSheafMap (pushforwardAlgebraMap g)).hom.app (op U)).hom
@@ -91,7 +93,7 @@ morphism. -/
 /-- **On direct images, a morphism over `S` whose map on pushed-forward structure sheaves is an
 algebra map `ψ` read through two identifications realizes `ψ`**, as a statement about sections of
 the underlying sheaves of rings. -/
-theorem ringSheafMap_pushforwardAlgebraMap_inv_apply {S C D : Scheme.{u}} {p : C ⟶ S}
+theorem ringSheafMap_pushforwardAlgebraMap_inv_apply {S C D : AlgebraicGeometry.Scheme.{u}} {p : C ⟶ S}
     {q : D ⟶ S} (g : Over.mk q ⟶ Over.mk p) {A' B' : AlgebraSheaf S}
     (eA : pushforwardAlgebra p ≅ A') (eB : pushforwardAlgebra q ≅ B') (ψ : A' ⟶ B')
     (hg : pushforwardAlgebraMap g = eA.hom ≫ ψ ≫ eB.inv) (U : (Opens ↥S)ᵒᵖ)
@@ -112,7 +114,7 @@ end AbstractCone
 
 namespace GradedAlgebraCone
 
-variable (X : Scheme.{u}) {A B : SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
+variable (X : AlgebraicGeometry.Scheme.{u}) {A B : SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
   (hcA : ∀ (i j : ℤ) (W : (Opens ↥X)ᵒᵖ) (a : (A.piece i).val.obj W) (b : (A.piece j).val.obj W),
     HEq ((A.mul i j).app W a b) ((A.mul j i).app W b a))
   (hcB : ∀ (i j : ℤ) (W : (Opens ↥X)ᵒᵖ) (a : (B.piece i).val.obj W) (b : (B.piece j).val.obj W),
@@ -145,7 +147,7 @@ theorem ι_cone_app (n : ℤ) (U : X.Opens) (x : (A.piece n).val.obj (op U)) :
 morphism of ungraded realizations. -/
 def coneOverHom :
     Over.mk (cone X B hcB pzB hpzB hzB).π ⟶ Over.mk (cone X A hcA pzA hpzA hzA).π :=
-  haveI : IsAffineHom (Over.mk (cone X A hcA pzA hpzA hzA).π).hom :=
+  haveI : AlgebraicGeometry.IsAffineHom (Over.mk (cone X A hcA pzA hpzA hzA).π).hom :=
     (cone X A hcA pzA hpzA hzA).isAffine
   overHomOfAlgebraHom ((pushforwardAlgebraIsoCone X hcA pzA hpzA hzA).hom ≫
     gradedAlgebraSheafMap X φ hcA hcB ≫ (pushforwardAlgebraIsoCone X hcB pzB hpzB hzB).inv)
@@ -156,7 +158,7 @@ theorem pushforwardAlgebraMap_coneOverHom :
     pushforwardAlgebraMap (coneOverHom X hcA hcB φ pzA hpzA hzA pzB hpzB hzB) =
       (pushforwardAlgebraIsoCone X hcA pzA hpzA hzA).hom ≫
         gradedAlgebraSheafMap X φ hcA hcB ≫ (pushforwardAlgebraIsoCone X hcB pzB hpzB hzB).inv :=
-  haveI : IsAffineHom (Over.mk (cone X A hcA pzA hpzA hzA).π).hom :=
+  haveI : AlgebraicGeometry.IsAffineHom (Over.mk (cone X A hcA pzA hpzA hzA).π).hom :=
     (cone X A hcA pzA hpzA hzA).isAffine
   pushforwardAlgebraMap_overHomOfAlgebraHom _
 
@@ -242,3 +244,4 @@ end GradedAlgebraCone
 end AlgebraicGeometry
 
 end
+end Stacks

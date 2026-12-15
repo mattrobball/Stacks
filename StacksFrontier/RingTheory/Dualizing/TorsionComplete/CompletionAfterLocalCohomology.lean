@@ -40,9 +40,10 @@ completion kill the cones, is `Dualizing.isIso_smul_mapDerivedCategory_smallLoca
 * [Stacks Project, Tag 0A6W](https://stacks.math.columbia.edu/tag/0A6W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u v
 
@@ -204,3 +205,4 @@ end
 end Dualizing
 
 end
+end Stacks

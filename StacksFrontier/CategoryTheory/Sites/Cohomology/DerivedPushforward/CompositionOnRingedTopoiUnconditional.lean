@@ -133,14 +133,14 @@ universe u w dX dY dZ
 
 section Degreewise
 
-variable {X Y Z : RingedSite.{u, u, u}}
+variable {X Y Z : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposSiteHom X Y) (g : RingedToposSiteHom Y Z)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (g : AlgebraicGeometry.RingedToposSiteHom Y Z)
 
 omit [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -158,18 +158,18 @@ This is the defining property of `CategoryTheory.Adjunction.leftAdjointCompIso`,
 theorem pullbackToposCompIso_hom_app_comp_counit
     (A : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     f.pullbackTopos.map (g.pullbackTopos.map
-            ((RingedToposSiteHom.pushforwardToposCompIso f g).hom.app A) ≫
+            ((AlgebraicGeometry.RingedToposSiteHom.pushforwardToposCompIso f g).hom.app A) ≫
           g.pullbackPushforwardAdjunctionTopos.counit.app (f.pushforwardTopos.obj A)) ≫
         f.pullbackPushforwardAdjunctionTopos.counit.app A =
-      (RingedToposSiteHom.pullbackToposCompIso f g).hom.app
+      (AlgebraicGeometry.RingedToposSiteHom.pullbackToposCompIso f g).hom.app
           ((g.comp f).pushforwardTopos.obj A) ≫
         (g.comp f).pullbackPushforwardAdjunctionTopos.counit.app A := by
   have h := CategoryTheory.conjugateEquiv_counit_symm
     (g.comp f).pullbackPushforwardAdjunctionTopos
     (g.pullbackPushforwardAdjunctionTopos.comp f.pullbackPushforwardAdjunctionTopos)
-    (RingedToposSiteHom.pushforwardToposCompIso f g).hom A
+    (AlgebraicGeometry.RingedToposSiteHom.pushforwardToposCompIso f g).hom A
   dsimp at h
-  rw [RingedToposSiteHom.pullbackToposCompIso, Adjunction.leftAdjointCompIso_hom,
+  rw [AlgebraicGeometry.RingedToposSiteHom.pullbackToposCompIso, Adjunction.leftAdjointCompIso_hom,
     Adjunction.leftAdjointCompNatTrans]
   simpa [Adjunction.comp_counit_app] using h
 
@@ -184,17 +184,17 @@ theorem mapHomologicalComplex_pullbackToposComp_hom_app_comp_counit
     (f.pullbackTopos.mapHomologicalComplex (ComplexShape.up ℤ)).map
           ((g.pullbackTopos.mapHomologicalComplex (ComplexShape.up ℤ)).map
               ((Functor.mapHomologicalComplexCompIso
-                (RingedToposSiteHom.pushforwardToposCompIso f g).symm
+                (AlgebraicGeometry.RingedToposSiteHom.pushforwardToposCompIso f g).symm
                   (ComplexShape.up ℤ)).inv.app K) ≫
-            (Adjunction.mapHomologicalComplexAdjunction
+            (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
                 g.pullbackPushforwardAdjunctionTopos (ComplexShape.up ℤ)).counit.app
               ((f.pushforwardTopos.mapHomologicalComplex (ComplexShape.up ℤ)).obj K)) ≫
-        (Adjunction.mapHomologicalComplexAdjunction
+        (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
             f.pullbackPushforwardAdjunctionTopos (ComplexShape.up ℤ)).counit.app K =
       (Functor.mapHomologicalComplexCompIso
-            (RingedToposSiteHom.pullbackToposCompIso f g) (ComplexShape.up ℤ)).hom.app
+            (AlgebraicGeometry.RingedToposSiteHom.pullbackToposCompIso f g) (ComplexShape.up ℤ)).hom.app
           (((g.comp f).pushforwardTopos.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≫
-        (Adjunction.mapHomologicalComplexAdjunction
+        (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
             (g.comp f).pullbackPushforwardAdjunctionTopos (ComplexShape.up ℤ)).counit.app K :=
   HomologicalComplex.hom_ext _ _ fun n =>
     pullbackToposCompIso_hom_app_comp_counit f g (K.X n)
@@ -212,7 +212,7 @@ theorem mapHomotopyCategory_pullbackToposComp_hom_app_comp_counit
     (f.pullbackTopos.mapHomotopyCategory (ComplexShape.up ℤ)).map
           ((g.pullbackTopos.mapHomotopyCategory (ComplexShape.up ℤ)).map
               ((Functor.mapHomotopyCategoryCompIso
-                (RingedToposSiteHom.pushforwardToposCompIso f g).symm
+                (AlgebraicGeometry.RingedToposSiteHom.pushforwardToposCompIso f g).symm
                   (ComplexShape.up ℤ)).inv.app K) ≫
             (homotopyPullbackPushforwardAdjunction g).counit.app
               ((f.pushforwardTopos.mapHomotopyCategory (ComplexShape.up ℤ)).obj K)) ≫
@@ -228,14 +228,14 @@ end Degreewise
 
 section Resolution
 
-variable {Y Z : RingedSite.{w, w, w}}
+variable {Y Z : AlgebraicGeometry.RingedSite.{w, w, w}}
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [HasSheafify Y.J AddCommGrpCat.{w}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasSheafify Z.J AddCommGrpCat.{w}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasDerivedCategory.{dY} (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))]
   [HasDerivedCategory.{dZ} (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))]
-  (g : RingedToposSiteHom Y Z)
+  (g : AlgebraicGeometry.RingedToposSiteHom Y Z)
   (Rg : DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ⥤
     DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)))
   (αg : pushforwardToDerivedCategory g ⟶ DerivedCategory.Qh ⋙ Rg)
@@ -283,15 +283,15 @@ noncomputable section Canonical
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y Z : RingedSite.{u, u, u}}
+variable {X Y Z : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposSiteHom X Y) (g : RingedToposSiteHom Y Z)
-  (hmosf : f.u.IsMorphismOfSites Y.J X.J) (hmosg : g.u.IsMorphismOfSites Z.J Y.J)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (g : AlgebraicGeometry.RingedToposSiteHom Y Z)
+  (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J)) (hmosg : (CategoryTheory.Functor.IsMorphismOfSites g.u Z.J Y.J))
 
 /-! The three instance arguments of `Lf^*`, `Lg^*` and `L(g ∘ f)^*` are not residual
 hypotheses: they are `Prop` classes, discharged for every morphism of ringed topoi by Stacks
@@ -332,7 +332,7 @@ def derivedPushforwardCompIsoOfAdjoints :
     derivedPushforward f ⋙ derivedPushforward g ≅ derivedPushforward (g.comp f) :=
   Adjunction.rightAdjointUniq (derivedCompAdjunction f g hmosf hmosg)
     (derivedAdjunction (g.comp f)
-      (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg))
+      (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg))
 
 /-- The derived adjunction for a composite is the composite adjunction, transported along the
 composition isomorphisms for derived pullback and derived pushforward.
@@ -343,7 +343,7 @@ theorem derivedCompAdjunction_ofNatIsoRight :
     (derivedCompAdjunction f g hmosf hmosg).ofNatIsoRight
         (derivedPushforwardCompIsoOfAdjoints f g hmosf hmosg) =
       derivedAdjunction (g.comp f)
-        (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg) :=
+        (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg) :=
   Adjunction.ext (Adjunction.unit_rightAdjointUniq_hom _ _)
 
 /-- Transposition under the derived adjunction for a composite agrees with successive
@@ -361,7 +361,7 @@ theorem derivedAdjunction_comp_homEquiv
               hmosg).hom.app M ≫ φ)) ≫
         (derivedPushforwardCompIsoOfAdjoints f g hmosf hmosg).hom.app K =
       (derivedAdjunction (g.comp f)
-        (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg)).homEquiv M K φ := by
+        (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg)).homEquiv M K φ := by
   have h := congrArg (fun a => a.homEquiv M K φ)
     (derivedCompAdjunction_ofNatIsoRight f g hmosf hmosg)
   simpa only [derivedCompAdjunction, Adjunction.homEquiv_ofNatIsoRight_apply,
@@ -393,16 +393,16 @@ theorem derivedPushforwardCompUnit_comp_derivedPushforwardCompIsoOfAdjoints
     (derivedAdjunction f hmosf)
     (derivedAdjunction g hmosg)
     (derivedAdjunction (g.comp f)
-      (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg))
+      (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg))
     (Functor.mapHomotopyCategoryCompIso
-      (RingedToposSiteHom.pushforwardToposCompIso f g).symm (ComplexShape.up ℤ))
+      (AlgebraicGeometry.RingedToposSiteHom.pushforwardToposCompIso f g).symm (ComplexShape.up ℤ))
     (pullbackOnHomotopyCompIso f g)
     (derivedPullbackCompIso f g hmosf hmosg)
     (derivedPushforwardCompIsoOfAdjoints f g hmosf hmosg)
     (derivedAdjunction_counit_fac f hmosf)
     (derivedAdjunction_counit_fac g hmosg)
     (derivedAdjunction_counit_fac (g.comp f)
-      (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg))
+      (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg))
     (derivedPullbackCompComparison_app_comp_derivedPullbackComparison_app f g)
     (derivedAdjunction_comp_homEquiv f g hmosf hmosg)
     (mapHomotopyCategory_pullbackToposComp_hom_app_comp_counit f g) K
@@ -474,7 +474,7 @@ theorem quasiIso_mapHomotopyCategory_pushforward_of_isKInjective
   have := hasLeftDerivedFunctor_pullbackOnHomotopy f hmosf
   have := hasLeftDerivedFunctor_pullbackOnHomotopy g hmosg
   have := hasLeftDerivedFunctor_pullbackOnHomotopy (g.comp f)
-    (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg)
+    (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg)
   rw [← isIso_app_iff_quasiIso_pushforwardOnHomotopy.{u, u + 1, u + 1} g (derivedPushforward g)
     (derivedPushforwardUnit g) _ J hJ s hs]
   exact pushforwardComputesDerived_canonical f g hmosf hmosg I hI
@@ -483,7 +483,7 @@ end Canonical
 
 section General
 
-variable {X Y Z : RingedSite.{w, w, w}}
+variable {X Y Z : AlgebraicGeometry.RingedSite.{w, w, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -493,8 +493,8 @@ variable {X Y Z : RingedSite.{w, w, w}}
   [HasDerivedCategory.{dX} (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]
   [HasDerivedCategory.{dY} (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))]
   [HasDerivedCategory.{dZ} (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))]
-  (f : RingedToposSiteHom X Y) (g : RingedToposSiteHom Y Z)
-  (hmosf : f.u.IsMorphismOfSites Y.J X.J) (hmosg : g.u.IsMorphismOfSites Z.J Y.J)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (g : AlgebraicGeometry.RingedToposSiteHom Y Z)
+  (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J)) (hmosg : (CategoryTheory.Functor.IsMorphismOfSites g.u Z.J Y.J))
   (Rf : DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⥤
     DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
   (Rg : DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ⥤

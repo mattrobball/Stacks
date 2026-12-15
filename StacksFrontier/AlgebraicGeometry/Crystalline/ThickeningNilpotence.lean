@@ -72,14 +72,16 @@ the hypothesis cannot be dropped, so nothing below is stated with a uniform expo
 * [Stacks Project, Tag 04EX](https://stacks.math.columbia.edu/tag/04EX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- **A section over a compact open of a scheme which is nilpotent in every local ring is
 nilpotent.**  The basic open of the section is the locus where it is a unit, and a nilpotent
@@ -176,7 +178,7 @@ by `AlgebraicGeometry.Scheme.isNilpotent_of_forall_isNilpotent_germ_of_isCompact
 theorem isNilpotent_prime_sections_source (A : Thickening S) {W : A.thickening.source.Opens}
     (hW : IsCompact (W : Set A.thickening.source)) :
     IsNilpotent ((S.p : ℕ) : Γ(A.thickening.source, W)) := by
-  refine Scheme.isNilpotent_of_forall_isNilpotent_germ_of_isCompact hW _ fun y hy ↦ ?_
+  refine AlgebraicGeometry.Scheme.isNilpotent_of_forall_isNilpotent_germ_of_isCompact hW _ fun y hy ↦ ?_
   rw [map_natCast]
   exact isNilpotent_prime_stalk_source A y
 
@@ -242,3 +244,4 @@ end GlobalCrystallineSituation
 end Crystalline
 
 end
+end Stacks

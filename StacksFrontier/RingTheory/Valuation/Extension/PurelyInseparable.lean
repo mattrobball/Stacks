@@ -39,6 +39,7 @@ characteristic hypothesis by `[ExpChar K p]`. The fraction field of `B` being `L
 `IsFractionRing (integralClosure A L) L`.
 -/
 
+namespace Stacks
 variable {K : Type*} [Field K] (A : ValuationSubring K)
 variable {L : Type*} [Field L] [Algebra K L]
 variable (p : ℕ)
@@ -124,3 +125,4 @@ theorem integralClosure_isValuationRing_of_isPurelyInseparable [ExpChar K p] [Is
   ⟨fun x => mem_or_inv_mem_integralClosure A p x,
     isFractionRing_integralClosure_purelyInseparable A p,
     algebraMap_integralClosure_injective A, isLocalHom_algebraMap_integralClosure A⟩
+end Stacks

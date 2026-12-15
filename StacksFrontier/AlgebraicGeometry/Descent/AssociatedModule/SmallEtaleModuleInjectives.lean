@@ -26,15 +26,17 @@ injective resolutions.
 * [Stacks Project, Tag 071N](https://stacks.math.columbia.edu/tag/071N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The `𝒪`-modules on the small étale site of `S` are Grothendieck abelian at module
 universe `u`. -/
@@ -57,3 +59,4 @@ public noncomputable instance hasInjectiveResolutions_smallEtaleModules :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

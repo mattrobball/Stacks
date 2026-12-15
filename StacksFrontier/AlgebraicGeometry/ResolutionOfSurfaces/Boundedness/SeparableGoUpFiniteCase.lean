@@ -33,21 +33,23 @@ of [Stacks, Tag 0AXL] reduces.
 * [Stacks Project, Tag 0AXL](https://stacks.math.columbia.edu/tag/0AXL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SeparableGoUp
+open scoped _root_.AlgebraicGeometry
 
-variable {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (.of R))
+variable {R : Type u} [CommRing R] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R))
 
 /-- The function field of a scheme over `Spec R`, as an `R`-algebra: `r` goes to the germ at the
 generic point of its image among the global functions. -/
 abbrev baseFunctionFieldAlgebra [IrreducibleSpace X] : Algebra R X.functionField :=
   ((X.presheaf.germ ⊤ (genericPoint X) trivial).hom.comp
-    ((Scheme.ΓSpecIso (.of R)).inv ≫ f.appTop).hom).toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ f.appTop).hom).toAlgebra
 
 /-- Under `baseFunctionFieldAlgebra f`, the image of `r : R` in the function field of `X` is the
 germ at the generic point of the global section `baseSection X f r`. -/
@@ -59,25 +61,25 @@ theorem baseFunctionFieldAlgebra_algebraMap [IrreducibleSpace X] (r : R) :
 /-- **The function field of an integral scheme birational over `Spec R` is a fraction field of
 `R`.** The function field map of the birational morphism is an isomorphism onto the function
 field of `Spec R`, which is the fraction field of `R`. -/
-theorem isFractionRing_of_isBirational' {R : CommRingCat.{u}} [IsDomain R] {X : Scheme.{u}}
-    [IsIntegral X] (f : X ⟶ Spec R) (hf : IsBirational f) :
+theorem isFractionRing_of_isBirational' {R : CommRingCat.{u}} [IsDomain R] {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsIntegral X] (f : X ⟶ AlgebraicGeometry.Spec R) (hf : IsBirational f) :
     letI : Algebra R X.functionField := ((X.presheaf.germ ⊤ (genericPoint X) trivial).hom.comp
-      ((Scheme.ΓSpecIso R).inv ≫ f.appTop).hom).toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ f.appTop).hom).toAlgebra
     IsFractionRing R X.functionField := by
   let : Algebra R X.functionField := ((X.presheaf.germ ⊤ (genericPoint X) trivial).hom.comp
-      ((Scheme.ΓSpecIso R).inv ≫ f.appTop).hom).toAlgebra
-  have : IsDominant f := hf.isDominant
-  have hψ : ∀ r : R, dominantFunctionFieldMap f (algebraMap R (Spec R).functionField r) =
+      ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ f.appTop).hom).toAlgebra
+  have : AlgebraicGeometry.IsDominant f := hf.isDominant
+  have hψ : ∀ r : R, dominantFunctionFieldMap f (algebraMap R (AlgebraicGeometry.Spec R).functionField r) =
       algebraMap R X.functionField r := fun r => by
     rw [RingHom.algebraMap_toAlgebra]
-    exact dominantFunctionFieldMap_germ f ⊤ trivial ((Scheme.ΓSpecIso R).inv r)
+    exact dominantFunctionFieldMap_germ f ⊤ trivial ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv r)
   exact IsLocalization.isLocalization_of_algEquiv (nonZeroDivisors R)
     (AlgEquiv.ofCommutes (RingEquiv.ofBijective (dominantFunctionFieldMap f)
       (Stacks.Chow.bijective_dominantFunctionFieldMap_of_isBirational f hf)) hψ)
 
 /-- **The function field of an integral scheme birational over `Spec R` is a fraction field of
 `R`**, for the algebra structure `baseFunctionFieldAlgebra`. -/
-theorem isFractionRing_of_isBirational [IsDomain R] [IsIntegral X] (hf : IsBirational f) :
+theorem isFractionRing_of_isBirational [IsDomain R] [AlgebraicGeometry.IsIntegral X] (hf : IsBirational f) :
     letI := baseFunctionFieldAlgebra f
     IsFractionRing R X.functionField := by
   have : IsDomain (CommRingCat.of R) := ‹IsDomain R›
@@ -98,17 +100,17 @@ variable {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
 
 /-- The map `A ⟶ Γ(Y, 𝒪_Y)` through `Spec B` is the map through `X`, for a commutative square
 `π ≫ f = g ≫ Spec(A → B)`. -/
-theorem baseSection_comp {X Y : Scheme.{u}} (f : X ⟶ Spec (.of A)) (g : Y ⟶ Spec (.of B))
-    (π : Y ⟶ X) (hcomm : π ≫ f = g ≫ Spec.map (CommRingCat.ofHom (algebraMap A B))) (a : A) :
+theorem baseSection_comp {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (g : Y ⟶ AlgebraicGeometry.Spec (.of B))
+    (π : Y ⟶ X) (hcomm : π ≫ f = g ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) (a : A) :
     baseSection Y (π ≫ f) a = baseSection Y g (algebraMap A B a) := by
-  simp only [baseSection, hcomm, Scheme.Hom.comp_appTop]
-  rw [← Scheme.ΓSpecIso_inv_naturality_assoc]
+  simp only [baseSection, hcomm, AlgebraicGeometry.Scheme.Hom.comp_appTop]
+  rw [← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality_assoc]
   rfl
 
 /-- `H¹(Y, 𝒪_Y)` over `A` through `X` is `H¹(Y, 𝒪_Y)` over `B`, with scalars restricted. -/
-def firstCohomologyRestrictEquiv {X Y : Scheme.{u}} (f : X ⟶ Spec (.of A))
-    (g : Y ⟶ Spec (.of B)) (π : Y ⟶ X)
-    (hcomm : π ≫ f = g ≫ Spec.map (CommRingCat.ofHom (algebraMap A B))) :
+def firstCohomologyRestrictEquiv {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of B)) (π : Y ⟶ X)
+    (hcomm : π ≫ f = g ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) :
     (ModuleCat.restrictScalars (algebraMap A B)).obj (firstCohomologyAsBaseModule Y g) ≃ₗ[A]
       firstCohomologyAsBaseModule Y (π ≫ f) where
   toFun x := x
@@ -135,10 +137,10 @@ theorem length_firstCohomology_le_of_isFinite [IsDomain A] [IsDomain B] {n : ℕ
         algebraMap A L d * σ =
           ∑ j, algebraMap K L (Algebra.trace K L (algebraMap B L (b j) * σ)) *
             algebraMap B L (e j))
-    {X Y : Scheme.{u}} (f : X ⟶ Spec (.of A)) (g : Y ⟶ Spec (.of B)) (π : Y ⟶ X)
-    [IsIntegral X] [IsIntegral Y] [IsNormal X] [IsFinite π] [Surjective π]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (g : Y ⟶ AlgebraicGeometry.Spec (.of B)) (π : Y ⟶ X)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [IsNormal X] [AlgebraicGeometry.IsFinite π] [AlgebraicGeometry.Surjective π]
     (hf : IsBirational f) (hg : IsBirational g)
-    (hcomm : π ≫ f = g ≫ Spec.map (CommRingCat.ofHom (algebraMap A B))) :
+    (hcomm : π ≫ f = g ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) :
     Module.length A ((ModuleCat.restrictScalars (algebraMap A B)).obj
         (firstCohomologyAsBaseModule Y g)) ≤
       n * Module.length A (firstCohomologyAsBaseModule X f) +
@@ -173,3 +175,4 @@ theorem length_firstCohomology_le_of_isFinite [IsDomain A] [IsDomain B] {n : ℕ
 end AlgebraicGeometry.SeparableGoUp
 
 end
+end Stacks

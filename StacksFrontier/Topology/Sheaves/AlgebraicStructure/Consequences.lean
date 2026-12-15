@@ -62,6 +62,7 @@ hypotheses, with the comparison maps `piComparison`, `pullbackComparison` and
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe v u
@@ -164,3 +165,4 @@ theorem has_filtered_colimits_and_F_preserves :
   fun _ => ⟨inferInstance, inferInstance, inferInstance⟩
 
 end AlgebraicStructureType
+end Stacks

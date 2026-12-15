@@ -320,7 +320,7 @@ canonical image of the restriction of that section to `U`. -/
 private theorem pullbackGlobalSections_restrict {X Y : Scheme.{u}} (g : Y ⟶ X) (F : X.Modules)
     (t : Γ(F, (⊤ : X.Opens))) (U : X.Opens) :
     ((Scheme.Modules.pullback g).obj F).presheaf.map
-        (homOfLE (le_top : g ⁻¹ᵁ U ≤ (⊤ : Y.Opens))).op (pullbackGlobalSections g F t) =
+        (homOfLE (le_top : g ⁻¹ᵁ U ≤ (⊤ : Y.Opens))).op (AlgebraicGeometry.pullbackGlobalSections g F t) =
       ((Scheme.Modules.pullbackPushforwardAdjunction g).unit.app F).val.app (op U)
         (F.presheaf.map (homOfLE (le_top : U ≤ (⊤ : X.Opens))).op t) := by
   have e : (⊤ : Y.Opens) = g ⁻¹ᵁ (⊤ : X.Opens) := by simp
@@ -350,7 +350,7 @@ public theorem dualNeighborhoodEquiv_pullbackGlobalSections_val_app {X Y : Schem
     (φ : N ⟶ (SheafOfModules.unit X.ringCatSheaf : X.Modules)) (U : X.Opens)
     (m : N.val.obj (op U)) :
     (dualNeighborhoodEquiv g N hN
-        (pullbackGlobalSections g (dualSheaf N) (dualSectionsHom N φ))).val.app (op U) m =
+        (AlgebraicGeometry.pullbackGlobalSections g (dualSheaf N) (dualSectionsHom N φ))).val.app (op U) m =
       (g.app U).hom (φ.val.app (op U) m) := by
   have step2 : (((dualSheaf N).presheaf.map (homOfLE (le_top : U ≤ (⊤ : X.Opens))).op
         (dualSectionsHom N φ)).app (op (Over.mk (𝟙 U)))).hom m = φ.val.app (op U) m :=
@@ -367,12 +367,12 @@ underlying morphism, followed by the two canonical comparisons of iterated pullb
 along the composite. -/
 private theorem pullbackSectionsMap_apply {S : Scheme.{u}} (F : S.Modules) {A B : Over S}
     (g : A ⟶ B) (s : Γ((Scheme.Modules.pullback B.hom).obj F, (⊤ : B.left.Opens))) :
-    pullbackSectionsMap F g s =
+    AlgebraicGeometry.pullbackSectionsMap F g s =
       ((Scheme.Modules.pullbackCongr (Over.w g)).hom.app F).app ⊤
         (((Scheme.Modules.pullbackComp g.left B.hom).hom.app F).app ⊤
-          (pullbackGlobalSections g.left ((Scheme.Modules.pullback B.hom).obj F) s)) := by
-  rw [pullbackGlobalSections_eq_unit]
-  exact SectionsEqualizer.presheafMapTop_apply g.left
+          (AlgebraicGeometry.pullbackGlobalSections g.left ((Scheme.Modules.pullback B.hom).obj F) s)) := by
+  rw [AlgebraicGeometry.pullbackGlobalSections_eq_unit]
+  exact AlgebraicGeometry.SectionsEqualizer.presheafMapTop_apply g.left
     ((Scheme.Modules.pullback A.hom).obj F) _
 
 /-- **The pullbacks of a global section form a compatible family.** The canonical map on sections
@@ -380,8 +380,8 @@ induced by a morphism of schemes over `S` carries the pullback of a global secti
 ambient target to its pullback to the source. -/
 private theorem pullbackSectionsMap_global {S : Scheme.{u}} (F : S.Modules) {A B : Over S}
     (g : A ⟶ B) (s : Γ(F, (⊤ : S.Opens))) :
-    pullbackSectionsMap F g (pullbackGlobalSections B.hom F s) =
-      pullbackGlobalSections A.hom F s := by
+    AlgebraicGeometry.pullbackSectionsMap F g (AlgebraicGeometry.pullbackGlobalSections B.hom F s) =
+      AlgebraicGeometry.pullbackGlobalSections A.hom F s := by
   rw [pullbackSectionsMap_apply,
     AlgebraicGeometry.SectionsEqualizer.pullbackGlobalSections_comp,
     AlgebraicGeometry.SectionsEqualizer.pullbackGlobalSections_congr]
@@ -409,7 +409,7 @@ private theorem pullbackSectionsMap_restrict {Z Y Y' : Scheme.{u}} (gB : Y ⟶ Z
     (F : Z.Modules) (t : Γ((Scheme.Modules.pullback gB).obj F, (⊤ : Y.Opens))) (U : Z.Opens) :
     ((Scheme.Modules.pullback (w ≫ gB)).obj F).presheaf.map
         (homOfLE (le_top : (w ≫ gB) ⁻¹ᵁ U ≤ (⊤ : Y'.Opens))).op
-        (pullbackSectionsMap F (Over.homMk w rfl : Over.mk (w ≫ gB) ⟶ Over.mk gB) t) =
+        (AlgebraicGeometry.pullbackSectionsMap F (Over.homMk w rfl : Over.mk (w ≫ gB) ⟶ Over.mk gB) t) =
       ((Scheme.Modules.pullbackCongr (Over.w (Over.homMk w rfl :
               Over.mk (w ≫ gB) ⟶ Over.mk gB))).hom.app F).val.app (op ((w ≫ gB) ⁻¹ᵁ U))
         (((Scheme.Modules.pullbackComp w gB).hom.app F).val.app (op ((w ≫ gB) ⁻¹ᵁ U))
@@ -453,7 +453,7 @@ public theorem dualNeighborhoodEquiv_pullbackSectionsMap {Z Y Y' : Scheme.{u}}
     (hN : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} N)
     (t : Γ((Scheme.Modules.pullback gB).obj (dualSheaf N), (⊤ : Y.Opens))) :
     dualNeighborhoodEquiv gA N hN
-        (pullbackSectionsMap (dualSheaf N)
+        (AlgebraicGeometry.pullbackSectionsMap (dualSheaf N)
           (Over.homMk w e : Over.mk gA ⟶ Over.mk gB) t) =
       dualNeighborhoodEquiv gB N hN t ≫
         AlgebraSheaf.underlyingModuleMap
@@ -475,7 +475,7 @@ public theorem dualNeighborhoodEquiv_pullbackSectionsMap {Z Y Y' : Scheme.{u}}
             (((Scheme.Modules.pullbackPushforwardAdjunction gB).unit.app N).val.app
               (op U) m))) =
       ((Scheme.Modules.pullbackPushforwardAdjunction (w ≫ gB)).unit.app N).val.app (op U) m := by
-    rw [← Scheme.Modules.pullbackComp_inv_unit w gB N U m]
+    rw [← AlgebraicGeometry.Scheme.Modules.pullbackComp_inv_unit w gB N U m]
     exact (val_app_eq_of_eq_id _ (pullbackCongr_hom_app_homMk_rfl gB w N) _ _).trans
       (val_app_eq_of_eq_id _ ((Scheme.Modules.pullbackComp w gB).app N).inv_hom_id _ _)
   -- the right-hand side: the component of the algebra map is the comorphism of `w`
@@ -648,7 +648,7 @@ public theorem dualSectionsHom_pullbackGlobalSections (n : ℕ) (N : Z.Modules)
     (hN : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} N)
     (φ : N ⟶ (SheafOfModules.unit Z.ringCatSheaf : Z.Modules)) :
     dualNeighborhoodEquiv (nthInfinitesimalNeighbourhoodι κ n) N hN
-        (pullbackGlobalSections (nthInfinitesimalNeighbourhoodι κ n) (dualSheaf N)
+        (AlgebraicGeometry.pullbackGlobalSections (nthInfinitesimalNeighbourhoodι κ n) (dualSheaf N)
           (dualSectionsHom N φ)) =
       φ ≫ nthOrderUnitMap κ n := by
   refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U => ?_)
@@ -730,7 +730,7 @@ public theorem nthOrderUnitMap_jointly_injective (N : Z.Modules)
     (φ ψ : N ⟶ (SheafOfModules.unit Z.ringCatSheaf : Z.Modules))
     (h : ∀ n : ℕ, φ ≫ nthOrderUnitMap κ n = ψ ≫ nthOrderUnitMap κ n) : φ = ψ := by
   obtain ⟨t, -, htuniq⟩ := hc
-    (fun n => pullbackGlobalSections (nthInfinitesimalNeighbourhoodι κ n) (dualSheaf N)
+    (fun n => AlgebraicGeometry.pullbackGlobalSections (nthInfinitesimalNeighbourhoodι κ n) (dualSheaf N)
       (dualSectionsHom N φ))
     (fun n m hnm => pullbackSectionsMap_global (dualSheaf N)
       (nthInfinitesimalNeighbourhoodTransition κ hnm) (dualSectionsHom N φ))
@@ -751,7 +751,7 @@ public theorem dualNeighborhoodEquiv_pullbackSectionsMap_transition (N : Z.Modul
     (t : Γ((Scheme.Modules.pullback (nthInfinitesimalNeighbourhoodι κ m)).obj (dualSheaf N),
       (⊤ : (nthInfinitesimalNeighbourhoodOver κ m).left.Opens))) :
     dualNeighborhoodEquiv (nthInfinitesimalNeighbourhoodι κ n) N hN
-        (pullbackSectionsMap (dualSheaf N) (nthInfinitesimalNeighbourhoodTransition κ h) t) =
+        (AlgebraicGeometry.pullbackSectionsMap (dualSheaf N) (nthInfinitesimalNeighbourhoodTransition κ h) t) =
       dualNeighborhoodEquiv (nthInfinitesimalNeighbourhoodι κ m) N hN t ≫
         nthOrderTransitionMapLE κ h := by
   have hv : (Over.homMk (nthInfinitesimalNeighbourhoodTransition κ h).left
@@ -761,7 +761,7 @@ public theorem dualNeighborhoodEquiv_pullbackSectionsMap_transition (N : Z.Modul
   refine Eq.trans (congrArg (fun v : nthInfinitesimalNeighbourhoodOver κ n ⟶
       nthInfinitesimalNeighbourhoodOver κ m =>
     dualNeighborhoodEquiv (nthInfinitesimalNeighbourhoodι κ n) N hN
-      (pullbackSectionsMap (dualSheaf N) v t)) hv.symm) ?_
+      (AlgebraicGeometry.pullbackSectionsMap (dualSheaf N) v t)) hv.symm) ?_
   refine Eq.trans (dualNeighborhoodEquiv_pullbackSectionsMap
     (nthInfinitesimalNeighbourhoodι κ m) (nthInfinitesimalNeighbourhoodTransition κ h).left
     (Over.w (nthInfinitesimalNeighbourhoodTransition κ h)) N hN t) ?_
@@ -803,7 +803,7 @@ public theorem exists_hom_of_nthOrderUnitMap_compatible (N : Z.Modules)
     ((dualSectionsHom N).symm T)).symm.trans ?_
   refine Eq.trans (congrArg (fun z => dualNeighborhoodEquiv
       (nthInfinitesimalNeighbourhoodι κ n) N hN
-      (pullbackGlobalSections (nthInfinitesimalNeighbourhoodι κ n) (dualSheaf N) z))
+      (AlgebraicGeometry.pullbackGlobalSections (nthInfinitesimalNeighbourhoodι κ n) (dualSheaf N) z))
     ((dualSectionsHom N).apply_symm_apply T)) ?_
   refine Eq.trans (congrArg (dualNeighborhoodEquiv (nthInfinitesimalNeighbourhoodι κ n) N hN)
     (hT n)) ?_

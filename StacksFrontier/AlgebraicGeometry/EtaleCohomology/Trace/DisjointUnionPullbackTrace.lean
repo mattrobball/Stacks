@@ -25,8 +25,8 @@ the `φ_k^*` over the components sent into themselves.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -57,7 +57,7 @@ end Model
 
 variable {Y : Scheme.{u}} {ι : Type} [Fintype ι] [DecidableEq ι] {U : ι → Scheme.{u}}
   (j : ∀ k, U k ⟶ Y) [∀ k, IsOpenImmersion (j k)]
-  (hdisj : Pairwise fun k m => Disjoint (Set.range (j k).base) (Set.range (j m).base))
+  (hdisj : _root_.Pairwise fun k m => Disjoint (Set.range (j k).base) (Set.range (j m).base))
   (hcov : ⋃ k, Set.range (j k).base = Set.univ)
   [HasExt.{w} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
   [∀ k, HasExt.{w} (Sheaf (U k).smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]

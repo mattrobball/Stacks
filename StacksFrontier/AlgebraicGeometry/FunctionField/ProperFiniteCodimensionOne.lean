@@ -36,13 +36,15 @@ through the bound `dim (𝒪_{Y, ξ}) ≤ 1`.
 * [Stacks Project, Tag 0AB7](https://stacks.math.columbia.edu/tag/0AB7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 02RM.** Let `f : X ⟶ Y` be a morphism of schemes and `ξ` a point of
 `Y`. Assume that `X` and `Y` are integral, that `Y` is locally Noetherian, that `f` is proper and
@@ -50,12 +52,12 @@ dominant with `R(Y) ⊂ R(X)` finite, and that `dim (𝒪_{Y, ξ}) = 1`. Then th
 neighbourhood `V` of `ξ` such that the restriction `f⁻¹(V) → V` is finite. -/
 @[stacks 02RM]
 theorem exists_isFinite_morphismRestrict_of_module_finite_functionField
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (ξ : Y) [IsIntegral X] [IsIntegral Y]
-    [IsLocallyNoetherian Y] [IsProper f] [IsDominant f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (ξ : Y) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+    [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsDominant f]
     (hfin : letI := (functionFieldMap f).toAlgebra
       Module.Finite Y.functionField X.functionField)
     (hξ : ringKrullDim (Y.presheaf.stalk ξ) = 1) :
-    ∃ V : Y.Opens, ξ ∈ V ∧ IsFinite (f ∣_ V) := by
+    ∃ V : Y.Opens, ξ ∈ V ∧ AlgebraicGeometry.IsFinite (f ∣_ V) := by
   let : Algebra Y.functionField X.functionField := (functionFieldMap f).toAlgebra
   let : Module.Finite Y.functionField X.functionField := hfin
   refine exists_isFinite_morphismRestrict_of_ringKrullDim_stalk_le_one f ξ hξ.le (Or.inl ?_)
@@ -71,3 +73,4 @@ theorem exists_isFinite_morphismRestrict_of_module_finite_functionField
 end AlgebraicGeometry
 
 end
+end Stacks

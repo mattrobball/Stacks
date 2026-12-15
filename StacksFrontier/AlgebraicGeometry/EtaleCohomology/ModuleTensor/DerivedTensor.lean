@@ -52,7 +52,7 @@ universe u r
 
 namespace Stacks.EtaleCohomology
 
-open AlgebraicGeometry CochainComplex.KFlatBifunctor ZeroObject
+open _root_.AlgebraicGeometry CochainComplex.KFlatBifunctor ZeroObject
 
 attribute [local instance] etaleModuleMonoidalCategory etaleModuleBraidedCategory
 

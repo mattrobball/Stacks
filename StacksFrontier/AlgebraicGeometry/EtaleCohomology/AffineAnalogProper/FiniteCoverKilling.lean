@@ -58,7 +58,7 @@ variable {X Y Z : Scheme.{u}}
 
 /-- Composing with the `Ext⁰` class of an isomorphism does not change whether a class is zero. -/
 private theorem comp_mk₀_eq_zero_iff_of_isIso {C : Type*} [Category C] [Abelian C]
-    [HasExt.{u + 1} C] {A B D : C} (f : A ⟶ B) [IsIso f] {n : ℕ} (y : Ext.{u + 1} B D n) :
+    [HasExt.{u + 1} C] {A B D : C} (f : A ⟶ B) [IsIso f] {n : ℕ} (y : Abelian.Ext.{u + 1} B D n) :
     (Ext.mk₀ f).comp y (zero_add n) = 0 ↔ y = 0 :=
   ⟨fun h => (Stacks.ExtAdjunction.precomp_mk₀_bijective_of_isIso f n).1
     (h.trans (map_zero _).symm), fun h => by rw [h, Ext.comp_zero]⟩
@@ -113,7 +113,7 @@ theorem exists_isFinite_restriction_eq_zero_of_isIntegralHom
     (π : X' ⟶ Y) [IsIntegralHom π]
     (G : Sheaf YZ.smallEtaleTopology AddCommGrpCat.{u + 1}) (q : ℕ) (ξ : Sheaf.H.{u + 1} G q)
     (hξ : etaleCohomologyRestrictionMap.{u, 0, u + 1} (pullback.snd π g) G q ξ = 0) :
-    ∃ (Y' : Scheme.{u}) (π' : Y' ⟶ Y), IsFinite π' ∧ FinitePresentation π' ∧
+    ∃ (Y' : Scheme.{u}) (π' : Y' ⟶ Y), IsFinite π' ∧ AlgebraicGeometry.FinitePresentation π' ∧
       (∃ h : X' ⟶ Y', h ≫ π' = π) ∧
       etaleCohomologyRestrictionMap.{u, 0, u + 1} (pullback.snd π' g) G q ξ = 0 := by
   let P := (Stacks.AlgebraicGeometry.Tag0817PartTwo.nonempty_integralLimitPresentation π).some
@@ -132,7 +132,7 @@ theorem exists_isFinite_restriction_eq_zero_of_isIntegralHom
     have := P.stageFinite j
     have : IsAffine (((Functor.const P.indexTypeᵒᵖ).obj Y).obj j) := inferInstanceAs (IsAffine Y)
     have : IsAffine (P.diagram.obj j) := isAffine_of_isAffineHom (P.structureMap.app j)
-    exact inferInstanceAs (IsAffine (pullback (P.structureMap.app j) g))
+    exact inferInstanceAs (IsAffine (Limits.pullback (P.structureMap.app j) g))
   have hDmap : ∀ {i j : P.indexTypeᵒᵖ} (a : i ⟶ j), IsAffineHom (D.map a) := fun {i j} a => by
     have := hD i
     have := hD j
@@ -159,7 +159,7 @@ theorem exists_isFinite_surjective_restriction_eq_zero_of_iso_constantSheaf
     (M : AddCommGrpCat.{u + 1}) [Finite M] (G : Sheaf YZ.smallEtaleTopology AddCommGrpCat.{u + 1})
     (e : G ≅ (constantSheaf YZ.smallEtaleTopology AddCommGrpCat.{u + 1}).obj M) (q : ℕ)
     (hq : 0 < q) (ξ : Sheaf.H.{u + 1} G q) :
-    ∃ (Y' : Scheme.{u}) (π : Y' ⟶ Y), IsFinite π ∧ Surjective π ∧ FinitePresentation π ∧
+    ∃ (Y' : Scheme.{u}) (π : Y' ⟶ Y), IsFinite π ∧ Surjective π ∧ AlgebraicGeometry.FinitePresentation π ∧
       etaleCohomologyRestrictionMap.{u, 0, u + 1} (pullback.snd π g) G q ξ = 0 := by
   obtain ⟨X'', π'', hint, hsurj, hvan⟩ := exists_isIntegralHom_surjective_forall_subsingleton_H Y
   have : IsClosedImmersion (pullback.fst π'' g) :=
@@ -183,7 +183,7 @@ theorem exists_isFinite_surjective_restriction_constantSheaf_eq_zero
     (X : Scheme.{u}) [IsAffine X] (Z : Scheme.{u}) (i : Z ⟶ X) [IsClosedImmersion i]
     (M : AddCommGrpCat.{u + 1}) [Finite M] (q : ℕ) (hq : 0 < q)
     (ξ : Sheaf.H.{u + 1} ((constantSheaf Z.smallEtaleTopology AddCommGrpCat.{u + 1}).obj M) q) :
-    ∃ (X' : Scheme.{u}) (π : X' ⟶ X), IsFinite π ∧ Surjective π ∧ FinitePresentation π ∧
+    ∃ (X' : Scheme.{u}) (π : X' ⟶ X), IsFinite π ∧ Surjective π ∧ AlgebraicGeometry.FinitePresentation π ∧
       etaleCohomologyRestrictionMap.{u, 0, u + 1} (pullback.snd π i) _ q ξ = 0 :=
   exists_isFinite_surjective_restriction_eq_zero_of_iso_constantSheaf i M _ (Iso.refl _) q hq ξ
 

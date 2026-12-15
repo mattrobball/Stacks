@@ -32,15 +32,17 @@ pulled back to `U` is an fpqc covering of `U`.
 * [Stacks Project, Tag 022C](https://stacks.math.columbia.edu/tag/022C)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -95,24 +97,24 @@ theorem isFpqcCovering_iff_pullback_atlas
       (fun i ↦ pullback.snd (f i).hom a) hbase
   · intro hf
     have hsurj : (MorphismProperty.presheaf
-        (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) a :=
       (surjective_iff_pointsMap_surjective B S hS
         (isAlgebraicSpace_yoneda B S hS U) X.property a ha_rep).mpr ha_surj
     have hetale : (MorphismProperty.presheaf
-        (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) a :=
       (isEtale_iff_presheaf_of_yoneda B S hS a).1 ha_etale
     refine ⟨fun i ↦ ?_, fun T h ↦ ?_⟩
     · apply ((isFlat_tfae B S hS (Xi i).property X.property (f i).hom).out 1 5).mpr
       exact ⟨U, a, ha_surj, ha_etale, hf.1 i⟩
     classical
-    have hpull_rep : (pullback h a).IsRepresentable := by
+    have hpull_rep : (Limits.pullback h a).IsRepresentable := by
       simpa only [yonedaEquiv.symm_apply_apply] using
-        (yoneda_relativelyRepresentable_iff_pullback_representable a).mp ha_rep
+        (CategoryTheory.yoneda_relativelyRepresentable_iff_pullback_representable a).mp ha_rep
           ((BigAffineFppf.inclusion B S hS).obj T) (yonedaEquiv h)
-    let P := (pullback h a).reprX
-    let e : yoneda.obj P ≅ pullback h a := Functor.reprW (pullback h a)
+    let P := (Limits.pullback h a).reprX
+    let e : yoneda.obj P ≅ Limits.pullback h a := Functor.reprW (Limits.pullback h a)
     let pT : P ⟶ (BigAffineFppf.inclusion B S hS).obj T :=
       yoneda.preimage (e.hom ≫ pullback.fst h a)
     let pU : P ⟶ U := yoneda.preimage (e.hom ≫ pullback.snd h a)
@@ -120,9 +122,9 @@ theorem isFpqcCovering_iff_pullback_atlas
       IsPullback.of_iso_pullback
         ⟨by simp only [pT, pU, yoneda.map_preimage, Category.assoc, pullback.condition]⟩
         e (by simp [pT]) (by simp [pU])
-    have hpT_surj : Surjective ((BigFppfOver.toScheme B S hS).map pT) :=
+    have hpT_surj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map pT) :=
       hsurj.2 h (yoneda.map pU) pT hpb.flip
-    have hpT_etale : Etale ((BigFppfOver.toScheme B S hS).map pT) :=
+    have hpT_etale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map pT) :=
       hetale.2 h (yoneda.map pU) pT hpb.flip
     have himages_cover : (Set.univ : Set ((BigAffineFppf.toScheme B S hS).obj T)) ⊆
         ⋃ V : ((BigFppfOver.toScheme B S hS).obj P).affineOpens,
@@ -160,9 +162,9 @@ theorem isFpqcCovering_iff_pullback_atlas
     have hOcover_etale : Presieve.ofArrows
         (fun V ↦ (BigAffineFppf.toScheme B S hS).obj (O.X V))
         (fun V ↦ (BigAffineFppf.toScheme B S hS).map (O.f V)) ∈
-          Scheme.etalePrecoverage ((BigAffineFppf.toScheme B S hS).obj T) := by
-      rw [Scheme.etalePrecoverage,
-        Scheme.ofArrows_mem_precoverage_iff (@Etale.{u} : MorphismProperty Scheme.{u})]
+          AlgebraicGeometry.Scheme.etalePrecoverage ((BigAffineFppf.toScheme B S hS).obj T) := by
+      rw [AlgebraicGeometry.Scheme.etalePrecoverage,
+        AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})]
       refine ⟨fun x ↦ ?_, fun V ↦ ?_⟩
       · obtain ⟨V, hVJ, y, hyV, hyx⟩ := Set.mem_iUnion₂.mp (hJcover (Set.mem_univ x))
         refine ⟨⟨V, hVJ⟩, ⟨y, hyV⟩, ?_⟩
@@ -172,7 +174,7 @@ theorem isFpqcCovering_iff_pullback_atlas
       · rw [hmap V]
         infer_instance
     have hOcover : Presieve.map (BigAffineFppf.toScheme B S hS) O.presieve₀ ∈
-        Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj T) :=
+        AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigAffineFppf.toScheme B S hS).obj T) :=
       Scheme.etalePrecoverage_le_fpqcPrecoverage _
         (by simpa [O, PreZeroHypercover.presieve₀_map] using hOcover_etale)
     choose E hEfinite hEcover hEfactor using fun V : J ↦ hf.2 (Wobj V.val) (jU V.val)
@@ -183,7 +185,7 @@ theorem isFpqcCovering_iff_pullback_atlas
         X := fun ij ↦ (E ij.1).X ij.2
         f := fun ij ↦ (E ij.1).f ij.2 ≫ O.f ij.1 }
     refine ⟨W, inferInstance, ?_, fun ij ↦ ?_⟩
-    · have hcomp := Precoverage.comp_mem_coverings (J := Scheme.fpqcPrecoverage)
+    · have hcomp := Precoverage.comp_mem_coverings (J := AlgebraicGeometry.Scheme.fpqcPrecoverage)
         (X := fun V : J ↦ (BigAffineFppf.toScheme B S hS).obj (Wobj V.val))
         (f := fun V : J ↦ (BigAffineFppf.toScheme B S hS).map (jT V.val))
         (by simpa [O, PreZeroHypercover.presieve₀_map] using hOcover)
@@ -211,3 +213,4 @@ theorem isFpqcCovering_iff_pullback_atlas
 end AlgebraicGeometry.Space
 
 end
+end Stacks

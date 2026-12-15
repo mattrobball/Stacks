@@ -32,17 +32,19 @@ at some stage `j`, the inverse image of a morphism between the inverse images to
 * [Stacks Project, Tag 07V7](https://stacks.math.columbia.edu/tag/07V7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open QuasiCoherentDescent
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (X₀ : AlgebraicSpaces B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (X₀ : AlgebraicSpaces B S hS)
   {I : Type u} [Category.{u} I] (T : I ⥤ BigFppfOver B S hS) (i₀ : I)
   {U₀ : BigFppfOver B S hS} (a₀ : yoneda.obj U₀ ⟶ (productSpace X₀ (T.obj i₀)).obj)
 
@@ -75,16 +77,16 @@ theorem schemeSpaceMap_comp_productChartSpaceBase {k k' : Over i₀} (f : k ⟶ 
 
 /-- The chart `U₀ ×_{T i₀} T j ⟶ h_{T j} ⨯ X₀` is étale. -/
 theorem isEtale_productChartSpaceMap
-    (ha₀ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha₀ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a₀) (k : Over i₀) :
     IsEtale B S hS (productChartSpaceMap X₀ T i₀ a₀ k).hom :=
   (isEtale_iff_presheaf_of_yoneda B S hS _).2 (productChartMap_etale X₀ ha₀ (T.map k.hom))
 
 /-- The chart `U₀ ×_{T i₀} T j ⟶ h_{T j} ⨯ X₀` is an étale covering. -/
 theorem isEtaleCovering_productChartSpaceMap
-    (ha₀ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha₀ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a₀)
-    (hs₀ : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hs₀ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a₀) (k : Over i₀) :
     IsEtaleCovering B S hS (fun _ : Unit =>
         (schemeSpace ((productChartSystem X₀ T i₀ a₀).obj k)).obj)
@@ -125,9 +127,9 @@ theorem productChartConeSpaceMap_comp :
 
 /-- The chart `U₀ ×_{T i₀} c.pt ⟶ h_{c.pt} ⨯ X₀` is an étale covering. -/
 theorem isEtaleCovering_productChartConeSpaceMap
-    (ha₀ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha₀ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a₀)
-    (hs₀ : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hs₀ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a₀) :
     IsEtaleCovering B S hS (fun _ : Unit => (schemeSpace (productChartCone X₀ T i₀ a₀ c).pt).obj)
       (fun _ => (productChartConeSpaceMap X₀ T i₀ a₀ c).hom) :=
@@ -290,13 +292,13 @@ end PairMap
 /-- **Morphisms of modules agreeing on the limit of base changes agree at a stage** (the
 faithfulness clause of Stacks 07V7, for the limit situation `h_{T j} ⨯ X₀`). -/
 theorem exists_productSpaceMap_map_eq_of_isLimit [IsCofiltered I]
-    [∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (T.obj i))]
+    [∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (T.obj i))]
     (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c))
     (hqc : IsQuasiCompactSpace B S hS (productSpace X₀ (T.obj i₀)).obj)
     {G H : Modules.{u, u} B S hS (productSpace X₀ (T.obj i₀)).obj (productSpace X₀
         (T.obj i₀)).property}
-    (hG : G.IsQuasicoherentOnSite) (hGfp : G.IsFinitePresentationOnSite)
-    (hH : H.IsQuasicoherentOnSite) (hHfp : H.IsFinitePresentationOnSite) (ψ₁ ψ₂ : G ⟶ H)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (hGfp : (SheafOfModules.IsFinitePresentationOnSite G))
+    (hH : (SheafOfModules.IsQuasicoherentOnSite H)) (hHfp : (SheafOfModules.IsFinitePresentationOnSite H)) (ψ₁ ψ₂ : G ⟶ H)
     (h : (modulePullback B S hS (productSpaceConeMap X₀ T c i₀)).map ψ₁ =
       (modulePullback B S hS (productSpaceConeMap X₀ T c i₀)).map ψ₂) :
     ∃ (j : I) (e : j ⟶ i₀), (modulePullback B S hS (productSpaceMap X₀ (T.map e))).map ψ₁ =
@@ -307,7 +309,7 @@ theorem exists_productSpaceMap_map_eq_of_isLimit [IsCofiltered I]
   have ha₀ := (isEtale_iff_presheaf_of_yoneda B S hS a₀).mp ha₀'
   have : CompactSpace ((BigFppfOver.toScheme B S hS).obj
       ((productChartSystem X₀ T i₀ a₀).obj (Over.mk (𝟙 i₀)))) :=
-    Scheme.compactSpace_of_isAffine _
+    AlgebraicGeometry.Scheme.compactSpace_of_isAffine _
   have hlim : (modulePullback B S hS
         (productChartConeπ X₀ T i₀ a₀ c (Over.mk (𝟙 i₀)))).map
         ((modulePullback B S hS (productChartSpaceBase X₀ T i₀ a₀ (Over.mk (𝟙 i₀)))).map ψ₁) =
@@ -341,12 +343,12 @@ theorem exists_productSpaceMap_map_eq_of_isLimit [IsCofiltered I]
 /-- **A morphism of inverse images to the limit of base changes descends to a stage**, given an
 affine étale surjective chart `a₀` of `h_{T i₀} ⨯ X₀` with a quasi-compact kernel pair. -/
 theorem exists_homTransport_productSpaceMap_eq_of_kernelPair [IsCofiltered I]
-    [∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (T.obj i))]
+    [∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (T.obj i))]
     (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c))
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U₀)]
-    (ha₀ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀)]
+    (ha₀ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a₀)
-    (hs₀ : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hs₀ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a₀)
     {R₀ : BigFppfOver B S hS} [CompactSpace ((BigFppfOver.toScheme B S hS).obj R₀)]
     {s₀ t₀ : R₀ ⟶ U₀} (hk : IsPullback (yoneda.map s₀) (yoneda.map t₀) a₀ a₀)
@@ -354,8 +356,8 @@ theorem exists_homTransport_productSpaceMap_eq_of_kernelPair [IsCofiltered I]
     (ht : yoneda.map t₀ ≫ a₀ = a₁)
     {G H : Modules.{u, u} B S hS (productSpace X₀ (T.obj i₀)).obj (productSpace X₀
         (T.obj i₀)).property}
-    (hG : G.IsQuasicoherentOnSite) (hGfp : G.IsFinitePresentationOnSite)
-    (hH : H.IsQuasicoherentOnSite) (hHfp : H.IsFinitePresentationOnSite)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (hGfp : (SheafOfModules.IsFinitePresentationOnSite G))
+    (hH : (SheafOfModules.IsQuasicoherentOnSite H)) (hHfp : (SheafOfModules.IsFinitePresentationOnSite H))
     (φ : (modulePullback B S hS (productSpaceConeMap X₀ T c i₀)).obj G ⟶
       (modulePullback B S hS (productSpaceConeMap X₀ T c i₀)).obj H) :
     ∃ (k : Over i₀) (χ : (modulePullback B S hS
@@ -401,14 +403,14 @@ quasi-compact and quasi-separated): a morphism `φ` between the inverse images t
 some `e : j ⟶ i₀`, the inverse image of a morphism between their inverse images to
 `h_{T j} ⨯ X₀`. -/
 theorem exists_homTransport_productSpaceMap_eq_of_isLimit [IsCofiltered I]
-    [∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (T.obj i))]
-    (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c)) (hZ : B.Contains (⊤_ Scheme.{u}))
+    [∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (T.obj i))]
+    (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c)) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hqc : IsQuasiCompactSpace B S hS (productSpace X₀ (T.obj i₀)).obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ (productSpace X₀ (T.obj i₀)).obj)
     {G H : Modules.{u, u} B S hS (productSpace X₀ (T.obj i₀)).obj (productSpace X₀
         (T.obj i₀)).property}
-    (hG : G.IsQuasicoherentOnSite) (hGfp : G.IsFinitePresentationOnSite)
-    (hH : H.IsQuasicoherentOnSite) (hHfp : H.IsFinitePresentationOnSite)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (hGfp : (SheafOfModules.IsFinitePresentationOnSite G))
+    (hH : (SheafOfModules.IsQuasicoherentOnSite H)) (hHfp : (SheafOfModules.IsFinitePresentationOnSite H))
     (φ : (modulePullback B S hS (productSpaceConeMap X₀ T c i₀)).obj G ⟶
       (modulePullback B S hS (productSpaceConeMap X₀ T c i₀)).obj H) :
     ∃ (j : I) (e : j ⟶ i₀) (ψ : (modulePullback B S hS (productSpaceMap X₀ (T.map e))).obj G ⟶
@@ -419,7 +421,7 @@ theorem exists_homTransport_productSpaceMap_eq_of_isLimit [IsCofiltered I]
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS _
       (productSpace X₀ (T.obj i₀)).property).mp hqc
   have ha₀ := (isEtale_iff_presheaf_of_yoneda B S hS a₀).mp ha₀'
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U₀) := hU₀
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀) := hU₀
   obtain ⟨W, hW, ⟨eW⟩⟩ := (isAbsolutelyQuasiSeparated_iff_compactSpace_pullback_affine B S hS hZ _
     (productSpace X₀ (T.obj i₀)).property).mp hqs U₀ U₀ a₀ a₀ hU₀ hU₀
   have : CompactSpace ((BigFppfOver.toScheme B S hS).obj W) := hW
@@ -435,3 +437,4 @@ theorem exists_homTransport_productSpaceMap_eq_of_isLimit [IsCofiltered I]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

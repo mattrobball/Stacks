@@ -66,15 +66,17 @@ small étale sites of algebraic spaces the library does not record.
 * [Stacks Project, Tag 03LR](https://stacks.math.columbia.edu/tag/03LR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- Small étale direct image along `f` is full and faithful as soon as `f⁻¹f_*G → G` is an
@@ -126,3 +128,4 @@ theorem mem_essImage_pushforward_iff_isIso_unit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

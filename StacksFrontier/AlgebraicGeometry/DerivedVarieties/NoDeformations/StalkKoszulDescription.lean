@@ -64,19 +64,21 @@ The conclusion's Koszul complex is turned back into a cyclic module by
 * [Stacks Project, Tag 062F](https://stacks.math.columbia.edu/tag/062F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
 /-- **The derived stalk of a perfect object is perfect.** -/
-theorem isPerfect_derivedStalk_of_isPerfect {X : Scheme.{u}} (x : X)
+theorem isPerfect_derivedStalk_of_isPerfect {X : AlgebraicGeometry.Scheme.{u}} (x : X)
     (K : DerivedCategory X.Modules)
     (hK : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) K) :
     StacksDraft.Perfect.IsPerfect ((derivedStalkFunctor x).obj K) := by
@@ -125,7 +127,7 @@ private theorem nonempty_Q_obj_seqCochainComplex_iso_single_of_regular {R : Type
 /-- **The closed-fibre Koszul identification, transported along a ring isomorphism.** If the
 derived restriction of `K_z` to a ring `B ≅ 𝒪_{W,z} ⧸ 𝔪` is `B ⧸ (f̄)` in degree zero, its derived
 restriction to the closed fibre is the Koszul complex of the transported regular sequence. -/
-theorem nonempty_derivedExtensionScalars_iso_koszul_of_ringEquiv {W S : Scheme.{u}} (p : W ⟶ S)
+theorem nonempty_derivedExtensionScalars_iso_koszul_of_ringEquiv {W S : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ S)
     (z : W) {B : Type u} [CommRing B] (E : (W.presheaf.stalk z ⧸ stalkMapFibreIdeal p z) ≃+* B)
     {r : ℕ} (fbar : Fin r → B) (fbar' : Fin r → W.presheaf.stalk z ⧸ stalkMapFibreIdeal p z)
     (hEfbar : ∀ i, E (fbar' i) = fbar i)
@@ -160,7 +162,7 @@ theorem nonempty_derivedExtensionScalars_iso_koszul_of_ringEquiv {W S : Scheme.{
 
 section CaseII
 
-variable {W S : Scheme.{u}} (p : W ⟶ S) [IsLocallyNoetherian S] [LocallyOfFiniteType p] [Flat p]
+variable {W S : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ S) [AlgebraicGeometry.IsLocallyNoetherian S] [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.Flat p]
   (z : W)
 
 /-- **Case II of [Stacks, Tag 0G0R] in the local ring at `z`.** In a flat deformation situation
@@ -230,3 +232,4 @@ end CaseII
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -43,15 +43,17 @@ identity is a field-valued point of `W` restricting to the two given ones.
 * [Stacks Project, Tag 03H4](https://stacks.math.columbia.edu/tag/03H4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03H4.** Compatible points of the two middle terms of a cartesian square of
 presheaves on the big fppf site of `S` lift to a point of its upper left corner.
@@ -106,3 +108,4 @@ theorem exists_point_of_isPullback_presheaf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

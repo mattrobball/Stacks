@@ -27,17 +27,19 @@ which lies in `D_QCoh(𝒪_X)`, the hypothesis `DQ_X(ℱ) ≅ DQ_X(𝒢)` gives
 * [Stacks Project, Tag 0CR4](https://stacks.math.columbia.edu/tag/0CR4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {𝒟 : Type*} [Category 𝒟] [HasShift 𝒟 ℤ] (P : ObjectProperty 𝒟)
   [P.ι.IsLeftAdjoint]
 
 /-- Post-composition with an isomorphism is bijective. -/
-theorem _root_.CategoryTheory.bijective_comp_of_isIso {𝒞 : Type*} [Category 𝒞] {K M N : 𝒞}
+theorem _root_.Stacks.CategoryTheory.bijective_comp_of_isIso {𝒞 : Type*} [Category 𝒞] {K M N : 𝒞}
     (f : M ⟶ N) [IsIso f] : Function.Bijective (fun ξ : K ⟶ M => ξ ≫ f) :=
   ⟨fun a b h => by simpa using congrArg (· ≫ inv f) h, fun y => ⟨y ≫ inv f, by simp⟩⟩
 
@@ -74,8 +76,9 @@ theorem bijective_comp_shift_map_of_isIso_rightAdjoint_map [P.IsStableUnderShift
     Function.Bijective (fun ξ : K ⟶ M⟦i⟧ => ξ ≫ φ⟦i⟧') :=
   (bijective_comp_iff_bijective_comp_map
     (shiftEquiv' 𝒟 (-i) i (neg_add_cancel i)).toAdjunction φ).1
-    (P.bijective_comp_of_isIso_rightAdjoint_map (P.le_shift (-i) K hK) φ)
+    ((ObjectProperty.bijective_comp_of_isIso_rightAdjoint_map P (P.le_shift (-i) K hK) φ))
 
 end CategoryTheory.ObjectProperty
 
 end
+end Stacks

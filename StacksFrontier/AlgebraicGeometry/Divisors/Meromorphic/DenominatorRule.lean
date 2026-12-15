@@ -47,7 +47,8 @@ constructor `CategoryTheory.Limits.Concrete.pullbackMk` has to be applied at the
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 open CategoryTheory.ConcreteCategory
 
 universe v u
@@ -102,7 +103,7 @@ theorem exists_denominatorIdeal_inclusion_app_eq_iff
     (∃ t : L.val.obj (op V),
       (meromorphicSectionMul X L s).val.app (op V) f =
         (toMeromorphicSectionSheafAsModule X L).val.app (op V) t) :=
-  exists_map_pullback_fst_eq_iff
+  CategoryTheory.Limits.exists_map_pullback_fst_eq_iff
     (SheafOfModules.evaluation
       (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X) X.sheaf) (op V))
     (meromorphicSectionMul X L s) (toMeromorphicSectionSheafAsModule X L) f
@@ -122,3 +123,4 @@ theorem range_denominatorIdeal_inclusion_app
   exact exists_denominatorIdeal_inclusion_app_eq_iff X L s V f
 
 end AlgebraicGeometry
+end Stacks

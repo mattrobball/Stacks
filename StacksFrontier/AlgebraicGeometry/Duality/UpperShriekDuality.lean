@@ -50,7 +50,7 @@ and `f^!K` are read at the standard model through it.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -112,7 +112,7 @@ end Pullback
 section CompositeModel
 
 open Stacks.DerivedPullback.Composition (derivedPullbackCompIsoCanonical)
-open StacksDraft.DerivedModel (derivedPullbackModelIso derivedPullbackCongr)
+open _root_.Stacks.StacksDraft.DerivedModel (derivedPullbackModelIso derivedPullbackCongr)
 open Stacks.Injectives (hasDerivedCategory_of_isGrothendieckAbelian grothendieckModelEquiv)
 
 /-- Solving the model-compatibility squares of a composite and of a transport. -/
@@ -212,7 +212,7 @@ the restriction of internal Hom complexes, because it is compatible with the ten
 bijection by construction (`TwistedInverseImageDuality.curry_pull_map_comp_pullSheafHomMap`);
 the two isomorphisms are not compared. -/
 def pullSheafHomIso (L : Std B) :
-    (sheafHom B).flip.obj L ⋙ pull g ≅ (pull g).op ⋙ (sheafHom A).flip.obj ((pull g).obj L) :=
+    (TwistedInverseImageDuality.sheafHom B).flip.obj L ⋙ pull g ≅ (pull g).op ⋙ (TwistedInverseImageDuality.sheafHom A).flip.obj ((pull g).obj L) :=
   NatIso.ofComponents
     (fun P => haveI := isIso_pullSheafHomMap g P.unop L; asIso (pullSheafHomMap g P.unop L))
     (fun l => pullSheafHomMap_naturality g l.unop L)
@@ -230,8 +230,8 @@ end OpenImmersion
 
 section UpperShriek
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
-  (j : CompactificationOf (Over.mk f.left))
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
 
 /-- `f^!` on `D^+_Coh(𝒪_Y)`, read at the standard model of the derived categories through the
 comparison of models, which is the identity on objects. -/
@@ -271,8 +271,8 @@ natural in `M ∈ D^+_Coh(𝒪_Y)`. -/
 @[stacks 0AU2]
 def upperShriekDualityIso :
     upperShriekStd f j ≅
-      (plusCoh Y.left).ι ⋙ ((sheafHom Y.left).flip.obj K).rightOp ⋙ (pull f.left).op ⋙
-        (sheafHom X.left).flip.obj (upperShriekDualizing f j hK) :=
+      (plusCoh Y.left).ι ⋙ ((TwistedInverseImageDuality.sheafHom Y.left).flip.obj K).rightOp ⋙ (pull f.left).op ⋙
+        (TwistedInverseImageDuality.sheafHom X.left).flip.obj (upperShriekDualizing f j hK) :=
   upperShriekStdIso f j ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (dualityIso j.toBase hK) (pull j.immersion) ≪≫
@@ -283,7 +283,7 @@ def upperShriekDualityIso :
         (Functor.associator _ _ _).symm ≪≫
         Functor.isoWhiskerRight (NatIso.op (pullCompIso j.immersion j.toBase f.left
           (immersion_comp_toBase f j))).symm _ ≪≫
-        Functor.isoWhiskerLeft _ ((sheafHom X.left).flip.mapIso
+        Functor.isoWhiskerLeft _ ((TwistedInverseImageDuality.sheafHom X.left).flip.mapIso
           ((pullModelConj j.immersion).app _).symm)))
 
 end UpperShriek

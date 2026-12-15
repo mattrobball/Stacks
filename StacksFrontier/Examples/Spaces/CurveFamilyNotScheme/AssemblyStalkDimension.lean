@@ -37,19 +37,19 @@ namespace Stacks.Examples.CurveFamilyNotScheme
 variable (k : Type u) [Field k] [IsAlgClosed k] [Uncountable k] (h3 : ringChar k ≠ 3)
 
 /-- The blown-up cubic surface `Z` is integral. -/
-instance isIntegral_cubicBlowup : IsIntegral (cubicBlowup k h3) :=
+instance isIntegral_cubicBlowup : AlgebraicGeometry.IsIntegral (cubicBlowup k h3) :=
   isIntegral_pointBlowup _ _ (ringKrullDim_stalk_cubicSurface k h3 _ (isClosed_chosenPoint k h3))
 
 /-- **The blowup `π : Z ⟶ Y` of the cubic surface at the chosen point is birational**: it is an
 isomorphism over `Y ∖ {y}`, which contains the generic point of `Y` and whose inverse image
 contains the generic point of `Z`. -/
 theorem isBirational_cubicBlowupToBase :
-    IsBirational (pointBlowupToBase (chosenPoint k h3) (isClosed_chosenPoint k h3)) := by
+    AlgebraicGeometry.IsBirational (pointBlowupToBase (chosenPoint k h3) (isClosed_chosenPoint k h3)) := by
   set f := pointBlowupToBase (chosenPoint k h3) (isClosed_chosenPoint k h3)
   set U := complPointOpen (chosenPoint k h3) (isClosed_chosenPoint k h3)
   have hiso : IsIso (f ∣_ U) := isIso_pointBlowupToBase_restrict_compl _ _
   have hY : genericPoint (cubicSurface k) ∈ U := fun h =>
-    ne_genericPoint_of_ringKrullDim_stalk_eq_two _
+    AlgebraicGeometry.ne_genericPoint_of_ringKrullDim_stalk_eq_two _
       (ringKrullDim_stalk_cubicSurface k h3 _ (isClosed_chosenPoint k h3)) h.symm
   have hne : (f ⁻¹ᵁ U : Set (cubicBlowup k h3)).Nonempty := by
     obtain ⟨z, -⟩ := (f ∣_ U).surjective ⟨_, hY⟩
@@ -57,7 +57,7 @@ theorem isBirational_cubicBlowupToBase :
   have hZ : genericPoint (cubicBlowup k h3) ∈ f ⁻¹ᵁ U :=
     ((genericPoint_spec (cubicBlowup k h3)).mem_open_set_iff (f ⁻¹ᵁ U).isOpen).2
       (by simpa using hne)
-  refine isBirational_of_isIso_morphismRestrict f U hiso ?_ ?_
+  refine AlgebraicGeometry.isBirational_of_isIso_morphismRestrict f U hiso ?_ ?_
   · intro x hx
     rw [genericPoints_eq_singleton, Set.mem_singleton_iff] at hx
     subst hx
@@ -78,7 +78,7 @@ theorem topologicalKrullDim_cubicBlowup :
 theorem ringKrullDim_stalk_cubicBlowup_le_two (z : cubicBlowup k h3) :
     ringKrullDim ((cubicBlowup k h3).presheaf.stalk z) ≤ 2 := by
   rw [← topologicalKrullDim_cubicBlowup k h3,
-    topologicalKrullDim_eq_iSup_krullDimOfRing_stalk]
+    AlgebraicGeometry.topologicalKrullDim_eq_iSup_krullDimOfRing_stalk]
   exact le_iSup (fun x : cubicBlowup k h3 => ringKrullDim ((cubicBlowup k h3).presheaf.stalk x)) z
 
 end Stacks.Examples.CurveFamilyNotScheme

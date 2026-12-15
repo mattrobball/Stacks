@@ -73,59 +73,59 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 /-- Sheafifying the underlying presheaf of modules of a sheaf of modules gives it back: the
 counit of the sheafification adjunction is an isomorphism. -/
-noncomputable def forgetCompModuleSheafifyIso :
-    SheafOfModules.forget (toRingCat J Osharp) ⋙ moduleSheafify.{t, m} (Osharp := Osharp) ≅
+noncomputable def _root_.Stacks.SheafOfModules.RelativeTensor.forgetCompModuleSheafifyIso :
+    SheafOfModules.forget (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) ⋙ Stacks.SheafOfModules.RelativeTensor.moduleSheafify.{t, m} (Osharp := Osharp) ≅
       𝟭 _ := by
   have e := asIso ((PresheafOfModules.sheafificationAdjunction
-    (R := toRingCat J Osharp) (𝟙 (toRingCat J Osharp).obj)).counit)
+    (R := Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) (𝟙 (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj)).counit)
   exact e
 
 variable (G : PresheafOfModules.{m} (Osharp.obj ⋙ forget₂ CommRingCat RingCat))
 
 /-- A colimit cocone of sheaves of modules stays a colimit cocone after tensoring objectwise
 with a fixed presheaf of modules and sheafifying. -/
-noncomputable def isColimitSheafTensorRightPreMapCocone {D : Type s} [Category.{s'} D]
-    {K : D ⥤ SheafOfModules.{m} (toRingCat J Osharp)}
-    [HasColimitsOfShape D (PresheafOfModules.{m} (toRingCat J Osharp).obj)]
+noncomputable def _root_.Stacks.SheafOfModules.RelativeTensor.isColimitSheafTensorRightPreMapCocone {D : Type s} [Category.{s'} D]
+    {K : D ⥤ SheafOfModules.{m} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)}
+    [HasColimitsOfShape D (PresheafOfModules.{m} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj)]
     [PreservesColimitsOfShape D (Stacks.tensorRight.{v, u, t, m, m} G)]
     (c : Cocone K) (hc : IsColimit c) :
-    IsColimit ((sheafTensorRightPre G).mapCocone c) := by
+    IsColimit ((Stacks.SheafOfModules.RelativeTensor.sheafTensorRightPre G).mapCocone c) := by
   have hP : IsColimit (colimit.cocone (K ⋙ SheafOfModules.forget _)) := colimit.isColimit _
   haveI : PreservesColimitsOfShape D
-      (SheafOfModules.forget (toRingCat J Osharp) ⋙ moduleSheafify.{t, m} (Osharp := Osharp)) :=
-    preservesColimitsOfShape_of_natIso (forgetCompModuleSheafifyIso (Osharp := Osharp)).symm
-  haveI hu : IsIso (moduleSheafify.{t, m} (Osharp := Osharp).map
-      (hP.desc ((SheafOfModules.forget (toRingCat J Osharp)).mapCocone c))) :=
+      (SheafOfModules.forget (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) ⋙ Stacks.SheafOfModules.RelativeTensor.moduleSheafify.{t, m} (Osharp := Osharp)) :=
+    preservesColimitsOfShape_of_natIso (Stacks.SheafOfModules.RelativeTensor.forgetCompModuleSheafifyIso (Osharp := Osharp)).symm
+  haveI hu : IsIso (Stacks.SheafOfModules.RelativeTensor.moduleSheafify.{t, m} (Osharp := Osharp).map
+      (hP.desc ((SheafOfModules.forget (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)).mapCocone c))) :=
     Stacks.isIso_map_desc hP _ (isColimitOfPreserves
-      (SheafOfModules.forget (toRingCat J Osharp) ⋙ moduleSheafify) hc)
-  have hW := Stacks.W_toPresheaf_map_of_isIso (O := Osharp.obj) (R := toRingCat J Osharp)
-    (𝟙 (toRingCat J Osharp).obj) _ hu
+      (SheafOfModules.forget (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) ⋙ Stacks.SheafOfModules.RelativeTensor.moduleSheafify) hc)
+  have hW := Stacks.W_toPresheaf_map_of_isIso (O := Osharp.obj) (R := Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)
+    (𝟙 (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj) _ hu
   haveI := hW.isLocallyInjective
   haveI := hW.isLocallySurjective
-  exact Stacks.isColimitMapCocone hP (Stacks.tensorRight.{v, u, t, m, m} G ⋙ moduleSheafify)
-    ((SheafOfModules.forget (toRingCat J Osharp)).mapCocone c)
+  exact Stacks.isColimitMapCocone hP (Stacks.tensorRight.{v, u, t, m, m} G ⋙ Stacks.SheafOfModules.RelativeTensor.moduleSheafify)
+    ((SheafOfModules.forget (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)).mapCocone c)
     (Stacks.isIso_sheafification_map_tensorRight_map (O := Osharp.obj)
-      (R := toRingCat J Osharp) (N := G) (𝟙 (toRingCat J Osharp).obj) _)
+      (R := Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) (N := G) (𝟙 (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj) _)
 
 /-- **The associated sheaf of the objectwise tensor product with a fixed presheaf of modules
 commutes with the colimits of sheaves of modules in its first variable.** -/
-instance preservesColimitsOfSize_sheafTensorRightPre :
-    PreservesColimitsOfSize.{m, m} (sheafTensorRightPre G) where
+instance _root_.Stacks.SheafOfModules.RelativeTensor.preservesColimitsOfSize_sheafTensorRightPre :
+    PreservesColimitsOfSize.{m, m} (Stacks.SheafOfModules.RelativeTensor.sheafTensorRightPre G) where
   preservesColimitsOfShape := by
     intro D _
     have : PreservesColimitsOfShape D (Stacks.tensorRight.{v, u, t, m, m} G) :=
       (Stacks.preservesColimitsOfSize_tensorRight_endo.{v, u, t, m}
         (O := Osharp.obj) G).preservesColimitsOfShape
-    exact ⟨⟨fun hc ↦ ⟨isColimitSheafTensorRightPreMapCocone G _ hc⟩⟩⟩
+    exact ⟨⟨fun hc ↦ ⟨Stacks.SheafOfModules.RelativeTensor.isColimitSheafTensorRightPreMapCocone G _ hc⟩⟩⟩
 
-variable {A : GradedAlgebra.{t, m} (toRingCat J Osharp)}
+variable {A : Stacks.SheafOfModules.GradedAlgebra.{t, m} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- **Degree `n` of the relative tensor product `- ⊗_A N` commutes with the colimits of right
 graded `A`-modules.** -/
-theorem preservesColimitsOfSize_gradedTensorDegree_of_sheafify
-    (N : LeftGradedModule.{t, m, m} A) (n : ℤ) :
-    PreservesColimitsOfSize.{m, m} (gradedTensorDegree N n) :=
-  preservesColimitsOfSize_gradedTensorDegree N n
+theorem _root_.Stacks.SheafOfModules.RelativeTensor.preservesColimitsOfSize_gradedTensorDegree_of_sheafify
+    (N : Stacks.SheafOfModules.LeftGradedModule.{t, m, m} A) (n : ℤ) :
+    PreservesColimitsOfSize.{m, m} (Stacks.SheafOfModules.RelativeTensor.gradedTensorDegree N n) :=
+  Stacks.SheafOfModules.RelativeTensor.preservesColimitsOfSize_gradedTensorDegree N n
 
 end RelativeTensor
 

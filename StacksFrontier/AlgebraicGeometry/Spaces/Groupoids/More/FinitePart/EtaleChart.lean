@@ -41,9 +41,10 @@ the site expresses.
 * [Stacks Project, Tag 04PD](https://stacks.math.columbia.edu/tag/04PD)
 -/
 
+namespace Stacks
 public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -70,7 +71,7 @@ private theorem pullback_relativeDiagonal
     (hW : IsPullback i j a b)
     (hK : IsPullback k₁ k₂ (a ≫ g) (b ≫ g))
     (m : W ⟶ K) (hm₁ : m ≫ k₁ = i) (hm₂ : m ≫ k₂ = j)
-    (e : K ⟶ pullback g g)
+    (e : K ⟶ Limits.pullback g g)
     (he₁ : e ≫ pullback.fst g g = k₁ ≫ a)
     (he₂ : e ≫ pullback.snd g g = k₂ ≫ b) :
     IsPullback (i ≫ a) m (pullback.diagonal g) e := by
@@ -186,3 +187,4 @@ theorem isEtale_of_isEtale_comp_baseMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

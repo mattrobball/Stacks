@@ -50,6 +50,7 @@ available only for `Scheme.{u}`.
 * [Stacks Project, Tag 0CN8](https://stacks.math.columbia.edu/tag/0CN8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -58,6 +59,7 @@ open scoped TensorProduct
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (A : Type u) [CommRing A]
 
@@ -71,7 +73,7 @@ theorem exists_cocone_objs_absoluteWeakNormalization
   have hfpY : Algebra.FinitePresentation A (Y.obj : Type u) := Y.property.1
   have hfp : Algebra.FinitePresentation A ((X.obj : Type u) ⊗[A] (Y.obj : Type u)) :=
     Algebra.FinitePresentation.tensorProduct A _ _
-  have huh : UniversalHomeomorphism (Spec.map (CommRingCat.ofHom
+  have huh : UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap A ((X.obj : Type u) ⊗[A] (Y.obj : Type u))))) :=
     universalHomeomorphism_specMap_tensorProduct A _ _ X.property.2 Y.property.2
   exact ⟨⟨⟨CommAlgCat.of A ((X.obj : Type u) ⊗[A] (Y.obj : Type u)), hfp, huh⟩,
@@ -102,10 +104,10 @@ theorem exists_cocone_maps_absoluteWeakNormalization
   have hfpE : Algebra.FinitePresentation A ((Y.obj : Type u) ⧸ I) :=
     Algebra.FinitePresentation.quotient hI_fg
   let qalg : (Y.obj : Type u) →ₐ[A] (Y.obj : Type u) ⧸ I := Ideal.Quotient.mkₐ A I
-  have hquot : UniversalHomeomorphism (Spec.map (CommRingCat.ofHom qalg.toRingHom)) :=
+  have hquot : UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom qalg.toRingHom)) :=
     universalHomeomorphism_specMap_quotient_of_nilpotent (Y.obj : Type u) I hI_nil
   have huh : UniversalHomeomorphism
-      (Spec.map (CommRingCat.ofHom (algebraMap A ((Y.obj : Type u) ⧸ I)))) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A ((Y.obj : Type u) ⧸ I)))) :=
     universalHomeomorphism_specMap_comp_algHom qalg Y.property.2 hquot
   refine ⟨⟨CommAlgCat.of A ((Y.obj : Type u) ⧸ I), hfpE, huh⟩,
     ⟨CommAlgCat.ofHom qalg⟩, ?_⟩
@@ -129,8 +131,8 @@ theorem nonempty_absoluteWeakNormalizationObject :
     apply CommRingCat.hom_ext
     ext a
     simp
-  have huh : UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap A A))) := by
-    rw [hA, Spec.map_id]
+  have huh : UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A A))) := by
+    rw [hA, AlgebraicGeometry.Spec.map_id]
     exact universalHomeomorphism_of_isIso _
   exact ⟨⟨CommAlgCat.of A A, Algebra.FinitePresentation.self A, huh⟩⟩
 
@@ -153,7 +155,7 @@ instance absoluteWeakNormalizationIndex_isFiltered :
 /-- **Stacks 0EUR.** The canonical morphism from the spectrum of the absolute weak
 normalization of `A` to `Spec A` is a universal homeomorphism. -/
 theorem absoluteWeakNormalization_universalHomeomorphism :
-    UniversalHomeomorphism (Spec.map (CommRingCat.ofHom
+    UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap A (Algebra.AbsoluteWeakNormalization A)))) :=
   universalHomeomorphism_specMap_of_isColimit A (Algebra.absoluteWeakNormalizationDiagram A)
     (colimit.cocone _) (colimit.isColimit _) fun _ => inferInstance
@@ -161,3 +163,4 @@ theorem absoluteWeakNormalization_universalHomeomorphism :
 end AlgebraicGeometry
 
 end
+end Stacks

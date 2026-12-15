@@ -116,9 +116,10 @@ and being local there they are not visible here.
 * [Stacks Project, Tag 04D9](https://stacks.math.columbia.edu/tag/04D9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial _root_.AlgebraicGeometry
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.CategoryTheory.Hypercovering
 
@@ -379,12 +380,12 @@ adjunction of Stacks 03D7 is an isomorphism for every sheaf of `O_X`-modules: a 
 left adjoint has invertible unit. -/
 @[stacks 0DA4 "M = a_* a^* M on sheaves of modules"]
 theorem isIso_pullbackAdjPushforwardModules_unit_over (hK : IsHypercovering P K) :
-    IsIso (RingedToposHom.pullbackAdjPushforwardModules
+    IsIso (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
       (hypercoveringObjectRingedAugmentation P K OC).totalRingedHom).unit :=
   have := full_pullbackModules_over P K OC hK
   have := faithful_pullbackModules_over P K OC hK
   Adjunction.unit_isIso_of_L_fully_faithful
-    (RingedToposHom.pullbackAdjPushforwardModules
+    (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
       (hypercoveringObjectRingedAugmentation P K OC).totalRingedHom)
 
 /-- **Stacks 0DA4, `a_*` is a quasi-inverse on the cartesian `O`-modules.** The counit
@@ -399,11 +400,11 @@ theorem isIso_pullbackAdjPushforwardModules_counit_app_over (hK : IsHypercoverin
       (hypercoveringObjectRingedAugmentation P K OC).O))}
     (hF : (situation (P.toGrothendieck.over X) K).IsModuleFiberTransitionIso
       (hypercoveringObjectRingedAugmentation P K OC).O F) :
-    IsIso ((RingedToposHom.pullbackAdjPushforwardModules
+    IsIso ((AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
       (hypercoveringObjectRingedAugmentation P K OC).totalRingedHom).counit.app F) :=
   have := full_pullbackModules_over P K OC hK
   have := faithful_pullbackModules_over P K OC hK
-  ((RingedToposHom.pullbackAdjPushforwardModules
+  ((AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
     (hypercoveringObjectRingedAugmentation P K
       OC).totalRingedHom).isIso_counit_app_iff_mem_essImage).mpr
     (essImage_pullbackModules_over P K OC hK hF)
@@ -425,3 +426,4 @@ theorem hypercoveringObjectRingedAugmentation_augmentationRingedTopos_O :
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

@@ -112,15 +112,17 @@ being recorded separately as
   orthogonality argument reproduced below.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHomotopyCategory'
 
 universe u
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C : Type*} [Category C] [Preadditive C] [HasZeroObject C] [HasShift C ℤ]
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
@@ -141,9 +143,9 @@ This is the mechanism of the `(1) ⇒ (2)` half of [Stacks, Tag 09SR], with the 
 family of that proposition replaced by the single object `E`; unlike Tag 09SR it mentions neither
 coproducts nor compact objects. -/
 theorem isWeakTriangulatedGenerator_singleton_of_prop_triangEnvelope {N E : C}
-    (hE : (ObjectProperty.singleton E).IsWeakTriangulatedGenerator)
+    (hE : (IsWeakTriangulatedGenerator (ObjectProperty.singleton E)))
     (hN : (ObjectProperty.singleton N).triangEnvelope E) :
-    (ObjectProperty.singleton N).IsWeakTriangulatedGenerator := by
+    (IsWeakTriangulatedGenerator (ObjectProperty.singleton N)) := by
   rw [isWeakTriangulatedGenerator_singleton_iff_forall_hom_eq_zero] at hE ⊢
   intro K hK
   refine hE K ?_
@@ -223,7 +225,7 @@ end CategoryTheory
 
 namespace DifferentialGraded.Bimodule
 
-open DifferentialGradedModule CategoryTheory.ObjectProperty
+open DifferentialGradedModule CategoryTheory.ObjectProperty _root_.CategoryTheory.ObjectProperty
 
 variable {R : Type u} [CommRing R] {A B : DifferentialGradedAlgebra R}
 
@@ -253,10 +255,10 @@ assertion of the remark — that a weak generator of `D_{compact}(B, d)` suffice
 is a compact object of `D(A, d)` — is the statement below,
 `isEquivalence_derivedTensorFunctor_of_isWeakTriangulatedGenerator_isCompactObject`. -/
 theorem isEquivalence_derivedTensorFunctor_of_triangEnvelope_eq_isCompactObject (N : Bimodule A B)
-    [IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule)]
+    [CategoryTheory.IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule)]
     (h2 : (ObjectProperty.singleton ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj
         N.rightModule)).triangEnvelope =
-      IsCompactObject.{u, _, _} (C := derivedCategory' B))
+      CategoryTheory.IsCompactObject.{u, _, _} (C := derivedCategory' B))
     (h3 : ∀ k : ℤ, Function.Bijective (N.cohomologyEndomorphismComparison k)) :
     (derivedTensorFunctor N).IsEquivalence := by
   refine isEquivalence_derivedTensorFunctor_of_isWeakTriangulatedGenerator N ?_ h3
@@ -304,17 +306,17 @@ maps from the translates of `B` and is zero, the regular module being a weak gen
 derived category. -/
 theorem isEquivalence_derivedTensorFunctor_of_isWeakTriangulatedGenerator_isCompactObject
     (N : Bimodule A B)
-    [IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule)]
-    [IsCompactObject.{u} ((derivedHomData A B N.rightModule N.leftAction).functor.obj
+    [CategoryTheory.IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule)]
+    [CategoryTheory.IsCompactObject.{u} ((derivedHomData A B N.rightModule N.leftAction).functor.obj
       ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj (regularModule B)))]
-    (h2 : ∀ X : derivedCategory' B, IsCompactObject.{u} X →
+    (h2 : ∀ X : derivedCategory' B, CategoryTheory.IsCompactObject.{u} X →
       (∀ (n : ℤ) (f : (toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule ⟶
         X⟦n⟧), f = 0) → IsZero X)
     (h3 : ∀ k : ℤ, Function.Bijective (N.cohomologyEndomorphismComparison k)) :
     (derivedTensorFunctor N).IsEquivalence := by
-  have _ : IsCompactObject.{u} ((derivedTensorFunctor N).obj
+  have _ : CategoryTheory.IsCompactObject.{u} ((derivedTensorFunctor N).obj
       ((toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj (regularModule A))) :=
-    isCompactObject_of_iso (derivedTensorRegularIso N) ‹_›
+    CategoryTheory.isCompactObject_of_iso (derivedTensorRegularIso N) ‹_›
   have hadd : (derivedHomData A B N.rightModule N.leftAction).functor.Additive :=
     (derivedTensorFunctor_adj_derivedHomFunctor N).right_adjoint_additive
   let _ : (derivedHomData A B N.rightModule N.leftAction).functor.CommShift ℤ :=
@@ -325,17 +327,17 @@ theorem isEquivalence_derivedTensorFunctor_of_isWeakTriangulatedGenerator_isComp
     (derivedTensorFunctor_adj_derivedHomFunctor N).isTriangulated_rightAdjoint
   have _ := isIso_unit_derivedTensorFunctor_adj_derivedHomFunctor N h3
   -- `- ⊗_A^𝐋 N` preserves compact objects, `RHom(N, -)` commuting with direct sums.
-  have _ : IsCompactObject.{u} ((derivedTensorFunctor N).obj
+  have _ : CategoryTheory.IsCompactObject.{u} ((derivedTensorFunctor N).obj
       ((derivedHomData A B N.rightModule N.leftAction).functor.obj
         ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj (regularModule B)))) :=
-    isCompactObject_obj_of_adjunction (derivedTensorFunctor_adj_derivedHomFunctor N)
+    CategoryTheory.isCompactObject_obj_of_adjunction (derivedTensorFunctor_adj_derivedHomFunctor N)
       (preservesColimitsOfShape_discrete_derivedHomFunctor N) ‹_›
   -- The cone of the counit at the regular module is compact and killed by `RHom(N, -)`.
   obtain ⟨C, i, p, hT⟩ := Pretriangulated.distinguished_cocone_triangle
     ((derivedTensorFunctor_adj_derivedHomFunctor N).counit.app
       ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj (regularModule B)))
-  have hCc : IsCompactObject.{u} C :=
-    isCompactObject_obj₃ _ hT ‹_› (isCompactObject_q_regularModule B)
+  have hCc : CategoryTheory.IsCompactObject.{u} C :=
+    CategoryTheory.isCompactObject_obj₃ _ hT ‹_› (isCompactObject_q_regularModule B)
   have hεmap : IsIso ((derivedHomData A B N.rightModule N.leftAction).functor.map
       ((derivedTensorFunctor_adj_derivedHomFunctor N).counit.app
         ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj (regularModule B)))) := by
@@ -451,15 +453,15 @@ source omits the proof of the second; it is supplied there). Exactness of `- ⊗
 D_compact(B, d) when RHom(N, B) is compact, may replace condition (2) of 09S7"]
 theorem isEquivalence_linear_derivedTensorFunctor_of_generator_isCompactObject
     (N : Bimodule A B)
-    [IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule)]
+    [CategoryTheory.IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule)]
     (h3 : ∀ k : ℤ, Function.Bijective (N.cohomologyEndomorphismComparison k)) :
     ((ObjectProperty.singleton ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj
-        N.rightModule)).triangEnvelope = IsCompactObject.{u, _, _} (C := derivedCategory' B) →
+        N.rightModule)).triangEnvelope = CategoryTheory.IsCompactObject.{u, _, _} (C := derivedCategory' B) →
       ∃ _ : (derivedTensorFunctor N).IsEquivalence, (derivedTensorFunctor N).IsTriangulated ∧
         (derivedTensorFunctor N).Linear R ∧ (derivedTensorFunctor N).inv.Linear R) ∧
-    (IsCompactObject.{u} ((derivedHomData A B N.rightModule N.leftAction).functor.obj
+    (CategoryTheory.IsCompactObject.{u} ((derivedHomData A B N.rightModule N.leftAction).functor.obj
         ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj (regularModule B))) →
-      (∀ X : derivedCategory' B, IsCompactObject.{u} X →
+      (∀ X : derivedCategory' B, CategoryTheory.IsCompactObject.{u} X →
         (∀ (n : ℤ) (f : (toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule ⟶
           X⟦n⟧), f = 0) → IsZero X) →
       ∃ _ : (derivedTensorFunctor N).IsEquivalence, (derivedTensorFunctor N).IsTriangulated ∧
@@ -480,3 +482,4 @@ theorem isEquivalence_linear_derivedTensorFunctor_of_generator_isCompactObject
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

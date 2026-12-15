@@ -124,7 +124,7 @@ system of `R`-duals `F.op ⋙ yoneda.obj (ModuleCat.of R (Shrink.{v} R))` is Mit
 public theorem solution {R : Type u} [CommRing R]
     [Small.{v} R] {J : Type w} [Category.{w'} J] (F : J ⥤ ModuleCat.{v} R)
     [∀ i, Module.Finite R (F.obj i)] [∀ i, Module.Projective R (F.obj i)] :
-    F.IsMittagLefflerSystem ↔
+    (CategoryTheory.Functor.IsMittagLefflerSystem F) ↔
       (F.op ⋙ yoneda.obj (ModuleCat.of R (Shrink.{v} R))).IsMittagLeffler := by
   refine ⟨fun h => h.2 _,
     fun h => ⟨fun i => Module.finitePresentation_of_projective R _, fun N => ?_⟩⟩
@@ -246,10 +246,10 @@ to be a Mittag-Leffler module. -/
 `R`, stated for finitely generated projective members and an arbitrary index category, and as an
 iff; the passage to the colimit is 059E and the system comes from 058G. See the module
 docstring."]
-public theorem isMittagLefflerSystem_iff_isMittagLeffler_dual {R : Type u} [CommRing R]
+public theorem _root_.Stacks.CategoryTheory.Functor.isMittagLefflerSystem_iff_isMittagLeffler_dual {R : Type u} [CommRing R]
     [Small.{v} R] {J : Type w} [Category.{w'} J] (F : J ⥤ ModuleCat.{v} R)
     [∀ i, Module.Finite R (F.obj i)] [∀ i, Module.Projective R (F.obj i)] :
-    F.IsMittagLefflerSystem ↔
+    (Stacks.CategoryTheory.Functor.IsMittagLefflerSystem F) ↔
       (F.op ⋙ yoneda.obj (ModuleCat.of R (Shrink.{v} R))).IsMittagLeffler :=
   Stacks.MittagLeffler.DualSystem.solution F
 

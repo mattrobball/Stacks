@@ -64,13 +64,15 @@ that file would pull in its very large import closure.
 * [Stacks Project, Tag 08A4](https://stacks.math.columbia.edu/tag/08A4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits MvPolynomial
+open _root_.CategoryTheory Limits _root_.MvPolynomial
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 namespace SetLike.GradeZero
+open scoped _root_.SetLike _root_.SetLike.GradeZero
 
 /-- The tower `R → 𝒜 0 → A` for a grading of an `R`-algebra `A` by `R`-submodules: the structure
 map of `𝒜 0` is the structure map of `A` with its image corestricted, and the structure map of `A`
@@ -113,6 +115,7 @@ public instance finiteType_of_homogeneousSubmodule_zero [Finite σ] :
 end MvPolynomial
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -124,27 +127,27 @@ scheme are `Spec` of the structure map `ULift ℤ → 𝒜 0`, of finite type be
 surjective, and an isomorphism of terminal objects. -/
 @[ega "II 2.7.1" "locally of finite type"]
 public theorem locallyOfFiniteType_terminal_from_projectiveSpaceAtUniverse (n : ℕ) :
-    LocallyOfFiniteType (terminal.from (projectiveSpaceAtUniverse.{u} n)) := by
+    AlgebraicGeometry.LocallyOfFiniteType (terminal.from (projectiveSpaceAtUniverse.{u} n)) := by
   set 𝒜 := homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ)
   let φ : CommRingCat.of (ULift.{u} ℤ) ⟶ CommRingCat.of (𝒜 0) :=
     CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) (𝒜 0))
-  let e : Spec (CommRingCat.of (ULift.{u} ℤ)) ≅ ⊤_ Scheme.{u} :=
-    specULiftZIsTerminal.uniqueUpToIso terminalIsTerminal
+  let e : AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)) ≅ ⊤_ AlgebraicGeometry.Scheme.{u} :=
+    AlgebraicGeometry.specULiftZIsTerminal.uniqueUpToIso terminalIsTerminal
   have hfactor : terminal.from (projectiveSpaceAtUniverse.{u} n) =
-      (Proj.toSpecZero 𝒜 ≫ Spec.map φ) ≫ e.hom := terminal.hom_ext _ _
+      (AlgebraicGeometry.Proj.toSpecZero 𝒜 ≫ AlgebraicGeometry.Spec.map φ) ≫ e.hom := terminal.hom_ext _ _
   rw [hfactor]
   refine MorphismProperty.comp_mem _ _ _
     (MorphismProperty.comp_mem _ _ _ inferInstance ?_) inferInstance
-  rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
-  exact RingHom.finiteType_algebraMap.mpr (finiteType_homogeneousSubmodule_zero _ _)
+  rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)]
+  exact RingHom.finiteType_algebraMap.mpr (MvPolynomial.finiteType_homogeneousSubmodule_zero _ _)
 
 /-- Projective space over a locally Noetherian scheme is locally Noetherian.
 
 `ℙⁿ_S` is the base change of the integral model along the structure morphism of `S`, and the
 structure morphism of the integral model is locally of finite type. -/
 @[ega "I 6.3.8" "special case"]
-public theorem projectiveSpaceOver_isLocallyNoetherian (n : ℕ) (S : Scheme.{u})
-    [IsLocallyNoetherian S] : IsLocallyNoetherian (projectiveSpaceOver n S) :=
+public theorem projectiveSpaceOver_isLocallyNoetherian (n : ℕ) (S : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsLocallyNoetherian S] : AlgebraicGeometry.IsLocallyNoetherian (projectiveSpaceOver n S) :=
   have := locallyOfFiniteType_terminal_from_projectiveSpaceAtUniverse.{u} n
   inferInstance
 
@@ -153,14 +156,15 @@ public theorem projectiveSpaceOver_isLocallyNoetherian (n : ℕ) (S : Scheme.{u}
 `IsNoetherian` is local Noetherianity together with quasi-compactness. The first half is
 `projectiveSpaceOver_isLocallyNoetherian`; the second comes from properness of the structure
 morphism `ℙⁿ_S ⟶ S`, which is quasi-compact, so `ℙⁿ_S` is quasi-compact whenever `S` is. -/
-public theorem projectiveSpaceOver_isNoetherian (n : ℕ) (S : Scheme.{u}) [IsNoetherian S] :
-    IsNoetherian (projectiveSpaceOver n S) :=
-  have : IsLocallyNoetherian (projectiveSpaceOver n S) :=
+public theorem projectiveSpaceOver_isNoetherian (n : ℕ) (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian S] :
+    AlgebraicGeometry.IsNoetherian (projectiveSpaceOver n S) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (projectiveSpaceOver n S) :=
     projectiveSpaceOver_isLocallyNoetherian n S
   have : CompactSpace (projectiveSpaceOver n S) :=
-    QuasiCompact.compactSpace_of_compactSpace (projectiveSpaceOver n S ↘ S)
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (projectiveSpaceOver n S ↘ S)
   {}
 
 end AlgebraicGeometry
 
 end
+end Stacks

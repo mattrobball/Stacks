@@ -30,15 +30,17 @@ invertible sheaf.
 * [Stacks Project, Tag 0BE4](https://stacks.math.columbia.edu/tag/0BE4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) [IsLocallyNoetherian X] [IsIntegral X] (L : X.Modules)
+variable (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X] (L : X.Modules)
   [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
 
 /-- The Weil divisor class of an invertible sheaf on a locally Noetherian integral scheme: the
@@ -69,3 +71,4 @@ theorem weilDivisorClassOfInvertibleSheaf_eq (s : MeromorphicSection X.sheaf L)
 end AlgebraicGeometry
 
 end
+end Stacks

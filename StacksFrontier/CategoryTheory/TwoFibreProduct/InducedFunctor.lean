@@ -51,20 +51,23 @@ faithful. The functor itself is `CategoryTheory.Limits.CategoricalPullback.map`.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 universe v₁ v₂ v₃ v₄ v₅ v₆ u₁ u₂ u₃ u₄ u₅ u₆
 
 variable {𝒳 : Type u₁} {𝒴 : Type u₂} {𝒵 : Type u₃}
   {𝒜 : Type u₄} {ℬ : Type u₅} {𝒞 : Type u₆}
-  [Category.{v₁} 𝒳] [Category.{v₂} 𝒴] [Category.{v₃} 𝒵]
-  [Category.{v₄} 𝒜] [Category.{v₅} ℬ] [Category.{v₆} 𝒞]
+  [CategoryTheory.Category.{v₁} 𝒳] [CategoryTheory.Category.{v₂} 𝒴] [CategoryTheory.Category.{v₃} 𝒵]
+  [CategoryTheory.Category.{v₄} 𝒜] [CategoryTheory.Category.{v₅} ℬ] [CategoryTheory.Category.{v₆} 𝒞]
 
 /-! ## The induced functor between 2-fibre products -/
 
 namespace Limits.CategoricalPullback
+open scoped _root_.CategoryTheory.Limits.CategoricalPullback
 
 variable {F : 𝒜 ⥤ 𝒞} {G : ℬ ⥤ 𝒞} {H : 𝒳 ⥤ 𝒵} {I : 𝒴 ⥤ 𝒵}
 
@@ -87,8 +90,8 @@ def induced (L : 𝒳 ⥤ 𝒜) (K : 𝒴 ⥤ ℬ) (M : 𝒵 ⥤ 𝒞)
         have hα := α.inv.naturality f.snd
         dsimp at hβ hα ⊢
         simp [reassoc_of% hβ, ← M.map_comp_assoc, f.w, hα] }
-  map_id P := by apply Hom.ext <;> simp
-  map_comp {P Q R} f g := by apply Hom.ext <;> simp
+  map_id P := by apply CategoricalPullback.Hom.ext <;> simp
+  map_comp {P Q R} f g := by apply CategoricalPullback.Hom.ext <;> simp
 
 end Limits.CategoricalPullback
 
@@ -114,8 +117,8 @@ lemma compat_of_induced_compat [M.Faithful]
   have hα := α.inv.naturality f₂
   dsimp at hβ hα
   apply M.map_injective
-  rw [← cancel_epi (β.inv.app P.fst), ← cancel_mono (α.inv.app Q.snd)]
-  simp only [Functor.map_comp, Category.assoc, ← reassoc_of% hβ, hα]
+  rw [← CategoryTheory.cancel_epi (β.inv.app P.fst), ← CategoryTheory.cancel_mono (α.inv.app Q.snd)]
+  simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc, ← reassoc_of% hβ, hα]
   simpa using hcompat
 
 /-- Lift an iso along fully faithful `M`: given an iso `ψ : F.obj A ≅ G.obj B`
@@ -133,17 +136,17 @@ lemma map_liftIsoAlongM [M.Faithful] [M.Full]
     (ψ : F.obj A ≅ G.obj B) (ε₁ : L.obj X ≅ A) (ε₂ : K.obj Y ≅ B) :
     M.map (liftIsoAlongM L K M α β ψ ε₁ ε₂).hom =
       β.hom.app X ≫ F.map ε₁.hom ≫ ψ.hom ≫ G.map ε₂.inv ≫ α.hom.app Y := by
-  simp [liftIsoAlongM, Functor.preimageIso]
+  simp [liftIsoAlongM, CategoryTheory.Functor.preimageIso]
 
 /-- Compatibility of `liftIsoAlongM` with `(ε₁.hom, ε₂.hom)` in the codomain. -/
 lemma liftIsoAlongM_compat [M.Faithful] [M.Full]
     {X : 𝒳} {Y : 𝒴} {A : 𝒜} {B : ℬ}
     (ψ : F.obj A ≅ G.obj B) (ε₁ : L.obj X ≅ A) (ε₂ : K.obj Y ≅ B) :
     (F.map ε₁.hom ≫ ψ.hom : F.obj (L.obj X) ⟶ G.obj B) =
-      (((CategoricalPullback.map H I L K M F G α β).obj
+      (((Limits.CategoricalPullback.map H I L K M F G α β).obj
           ⟨X, Y, liftIsoAlongM L K M α β ψ ε₁ ε₂⟩).iso.hom ≫ G.map ε₂.hom :
         F.obj (L.obj X) ⟶ G.obj B) := by
-  rw [CategoricalPullback.map_obj_iso_hom, map_liftIsoAlongM]
+  rw [Limits.CategoricalPullback.map_obj_iso_hom, map_liftIsoAlongM]
   simp
 
 /-- The inverse-direction compatibility for `liftIsoAlongM`. -/
@@ -151,11 +154,11 @@ lemma liftIsoAlongM_inv_compat [M.Faithful] [M.Full]
     {X : 𝒳} {Y : 𝒴} {A : 𝒜} {B : ℬ}
     (ψ : F.obj A ≅ G.obj B) (ε₁ : L.obj X ≅ A) (ε₂ : K.obj Y ≅ B) :
     (F.map ε₁.inv ≫
-        ((CategoricalPullback.map H I L K M F G α β).obj
+        ((Limits.CategoricalPullback.map H I L K M F G α β).obj
             ⟨X, Y, liftIsoAlongM L K M α β ψ ε₁ ε₂⟩).iso.hom :
         F.obj A ⟶ G.obj (K.obj Y))
       = (ψ.hom ≫ G.map ε₂.inv : F.obj A ⟶ G.obj (K.obj Y)) := by
-  rw [CategoricalPullback.map_obj_iso_hom, map_liftIsoAlongM]
+  rw [Limits.CategoricalPullback.map_obj_iso_hom, map_liftIsoAlongM]
   simp
 
 end LiftIsoAlongM
@@ -172,7 +175,7 @@ variable {F : 𝒜 ⥤ 𝒞} {G : ℬ ⥤ 𝒞} {H : 𝒳 ⥤ 𝒵} {I : 𝒴 �
 `𝒳 ×_𝒵 𝒴 ⥤ 𝒜 ×_𝒞 ℬ` is faithful. -/
 @[stacks 02XB "(1)"]
 theorem induced_faithful_of_faithful [K.Faithful] [L.Faithful] :
-    (CategoricalPullback.map H I L K M F G α β).Faithful where
+    (Limits.CategoricalPullback.map H I L K M F G α β).Faithful where
   map_injective h :=
     CategoricalPullback.Hom.ext (L.map_injective (congr_arg CategoricalPullback.Hom.fst h))
       (K.map_injective (congr_arg CategoricalPullback.Hom.snd h))
@@ -182,8 +185,8 @@ then the induced functor `𝒳 ×_𝒵 𝒴 ⥤ 𝒜 ×_𝒞 ℬ` is fully faith
 @[stacks 02XB "(2)", sga "1 VI 4.1"]
 theorem induced_fullyFaithful_of_fullyFaithful
     [K.Faithful] [K.Full] [L.Faithful] [L.Full] [M.Faithful] :
-    (CategoricalPullback.map H I L K M F G α β).Faithful ∧
-      (CategoricalPullback.map H I L K M F G α β).Full := by
+    (Limits.CategoricalPullback.map H I L K M F G α β).Faithful ∧
+      (Limits.CategoricalPullback.map H I L K M F G α β).Full := by
   refine ⟨induced_faithful_of_faithful L K M α β, ⟨fun {P Q} h ↦ ?_⟩⟩
   obtain ⟨f₁, hf₁⟩ : ∃ f₁ : P.fst ⟶ Q.fst, L.map f₁ = h.fst :=
     L.map_surjective h.fst
@@ -200,7 +203,7 @@ of categories. -/
 @[stacks 02XB "(3)"]
 theorem induced_isEquivalence_of_isEquivalence
     [K.IsEquivalence] [L.IsEquivalence] [M.Faithful] [M.Full] :
-    (CategoricalPullback.map H I L K M F G α β).IsEquivalence := by
+    (Limits.CategoricalPullback.map H I L K M F G α β).IsEquivalence := by
   obtain ⟨hfaithful, hfull⟩ := induced_fullyFaithful_of_fullyFaithful L K M α β
   refine { faithful := hfaithful, full := hfull, essSurj := ⟨fun ⟨A, B, ψ⟩ ↦ ?_⟩ }
   set ε₁ := L.objObjPreimageIso A
@@ -222,3 +225,4 @@ theorem induced_isEquivalence_of_isEquivalence
 end InducedProperties
 
 end CategoryTheory
+end Stacks

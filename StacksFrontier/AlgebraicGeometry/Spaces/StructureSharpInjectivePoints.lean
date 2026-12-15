@@ -26,15 +26,17 @@ scheme `T` over the base forces `f` to be surjective; it carries no `@[stacks]` 
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **If `𝒪_Y(V) ⟶ (f_*𝒪_X)(V)` is injective and `𝒪_Y(V)` is nonzero, then `X ×_Y V` has a
@@ -70,3 +72,4 @@ theorem nonempty_points_chartBaseChangeSpace (f : X ⟶ Y) (V : SmallEtale B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

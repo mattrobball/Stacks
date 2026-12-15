@@ -34,11 +34,13 @@ only if `i` is a closed immersion.
 * [Stacks Project, Tag 0202](https://stacks.math.columbia.edu/tag/0202)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -47,12 +49,12 @@ type. Then there are an `n`, a scheme `X'`, a proper surjective morphism `π : X
 immersion `i : X' ⟶ ℙⁿ_S` with `π ≫ f = i ≫ (ℙⁿ_S ↘ S)`. Moreover `f` is proper if and only if
 `i` is a closed immersion. -/
 @[stacks 05LZ]
-theorem exists_projectiveSpace_square_isProper_iff_isClosedImmersion {X S : Scheme.{u}}
-    (f : X ⟶ S) [CompactSpace S] [QuasiSeparatedSpace S] [IsSeparated f] [LocallyOfFiniteType f]
-    [QuasiCompact f] :
-    ∃ (n : ℕ) (X' : Scheme.{u}) (π : X' ⟶ X) (i : X' ⟶ ProjectiveSpace n S),
-      IsProper π ∧ Surjective π ∧ IsImmersion i ∧ π ≫ f = i ≫ (ProjectiveSpace n S ↘ S) ∧
-        (IsProper f ↔ IsClosedImmersion i) := by
+theorem exists_projectiveSpace_square_isProper_iff_isClosedImmersion {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [CompactSpace S] [QuasiSeparatedSpace S] [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f]
+    [AlgebraicGeometry.QuasiCompact f] :
+    ∃ (n : ℕ) (X' : AlgebraicGeometry.Scheme.{u}) (π : X' ⟶ X) (i : X' ⟶ ProjectiveSpace n S),
+      AlgebraicGeometry.IsProper π ∧ AlgebraicGeometry.Surjective π ∧ AlgebraicGeometry.IsImmersion i ∧ π ≫ f = i ≫ (ProjectiveSpace n S ↘ S) ∧
+        (AlgebraicGeometry.IsProper f ↔ AlgebraicGeometry.IsClosedImmersion i) := by
   obtain ⟨n, X', π, i, hπ, hsurj, hi, w⟩ :=
     hasChowModification_of_compactSpace_quasiSeparatedSpace f
   exact ⟨n, X', π, i, hπ, hsurj, hi, w, isProper_iff_isClosedImmersion_projectiveSpace f π i w⟩
@@ -60,3 +62,4 @@ theorem exists_projectiveSpace_square_isProper_iff_isClosedImmersion {X S : Sche
 end AlgebraicGeometry
 
 end
+end Stacks

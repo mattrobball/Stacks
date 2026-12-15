@@ -102,13 +102,15 @@ morphism of the extension.
 * [Stacks Project, Tag 0H20](https://stacks.math.columbia.edu/tag/0H20)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Descent of an embedding and of local closedness along an open surjection -/
 
@@ -168,7 +170,7 @@ end Descent
 
 /-! ### The square attached to a chart of the target -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A 1-morphism `f : 𝒳 ⟶ 𝒴` of algebraic stacks whose base changes along scheme-valued points
 of `𝒴` all have `P` fits in a commutative square `b ∘ |i| = |f| ∘ a` with `i` a morphism of
@@ -184,9 +186,9 @@ private theorem exists_pointsMap_descent_square
       (T : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hT : IsAlgebraicSpace B U.left.obj U.left.property T),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
-          (CatFiberedInGroupoids.homFunctor f.hom))
-        (presheafOfCategories (T ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom))
+        (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p) →
       P (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨T, hT⟩))) :
     ∃ (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
@@ -206,21 +208,21 @@ private theorem exists_pointsMap_descent_square
   classical
   obtain ⟨U, c, hcsurj, hcopen⟩ := exists_sliceChart_isOpenMap_surjective B S hS 𝒴
   let cMor : schemeSlice B S hS U ⟶ 𝒴.val := Bicategory.InducedBicategory.mkHom c
-  let y := CatFiberedInGroupoids.homFunctor cMor
-  have hy : y ⋙ 𝒴.val.val.p = Over.map U.hom := CatFiberedInGroupoids.homFunctor_comp_p cMor
+  let y := CategoryTheory.CatFiberedInGroupoids.homFunctor cMor
+  have hy : y ⋙ 𝒴.val.val.p = Over.map U.hom := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p cMor
   obtain ⟨T, hT, ⟨eT⟩⟩ := hf U y hy
-  let F := (OverShriek.relocalizePresheafFunctor U.hom).obj T
+  let F := (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj T
   have hF : IsAlgebraicSpace B S hS F :=
     isAlgebraicSpace_viewOver B U.left.obj S U.left.property hS U.hom T hT
   have hG : IsAlgebraicSpace B S hS (yoneda.obj U) := isAlgebraicSpace_yoneda B S hS U
-  let Q := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+  let Q := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
     (schemeSliceMap B S hS U y hy) f.hom
-  have hQ := CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  have hQ := CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
     (schemeSliceMap B S hS U y hy) f.hom
   let eF := relocalizeFibreEquivalence B S hS U f.hom y T eT
   let eG := schemeSliceEquivalenceOver B S hS U
   have hi : representingMap B S hS Q.pt (schemeSlice B S hS U) F (yoneda.obj U) eF eG Q.fst =
-      OverShriek.relocalizeToYoneda U.hom T :=
+      CategoryTheory.OverShriek.relocalizeToYoneda U.hom T :=
     representingMap_relocalizeFibre B S hS U f.hom y T eT hy
   let _ := Space.pointTopology B S hS F
   let _ := Space.pointTopology B S hS (yoneda.obj U)
@@ -233,7 +235,7 @@ private theorem exists_pointsMap_descent_square
         (τ : Space.points B S hS (yoneda.obj U) →
           points B S hS (schemeSlice B S hS U).val (schemeSlice B S hS U).property),
         IsHomeomorph σ ∧ IsHomeomorph τ ∧
-        ∀ v, τ (Space.pointsMap B S hS F (OverShriek.relocalizeToYoneda U.hom T) v) =
+        ∀ v, τ (Space.pointsMap B S hS F (CategoryTheory.OverShriek.relocalizeToYoneda U.hom T) v) =
           pointsMap B S hS Q.pt.val Q.pt.property (schemeSlice B S hS U).property
             Q.fst.hom (σ v) :=
     ⟨_, _, isHomeomorph_spacePointMap_representing B S hS F hF Q.pt eF,
@@ -253,7 +255,7 @@ private theorem exists_pointsMap_descent_square
           Q.iso.hom.hom) r).trans
         (pointsMap_comp B S hS _ _ 𝒳.val.property 𝒴.val.property
           Q.snd.hom f.hom.hom r).symm)
-  refine ⟨F, yoneda.obj U, hF, hG, OverShriek.relocalizeToYoneda U.hom T,
+  refine ⟨F, yoneda.obj U, hF, hG, CategoryTheory.OverShriek.relocalizeToYoneda U.hom T,
     fun v => pointsMap B S hS Q.pt.val Q.pt.property 𝒳.val.property Q.snd.hom (σ v),
     fun z => pointsMap B S hS (schemeSlice B S hS U).val (schemeSlice B S hS U).property
       𝒴.val.property cMor.hom (τ z),
@@ -351,3 +353,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

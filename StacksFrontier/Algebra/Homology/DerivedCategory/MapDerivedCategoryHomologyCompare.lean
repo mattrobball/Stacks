@@ -37,27 +37,30 @@ comparisons agree, and they do by definition: both are `ShortComplex.mapHomology
 short complex `K.sc n`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe w₁ w₂ v₁ v₂ u₁ u₂
 
-open CategoryTheory Category Limits
+open _root_.CategoryTheory Category Limits
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 /-- The lifting isomorphism of `DerivedCategory.liftingHomologyFunctor` is
 `DerivedCategory.homologyFunctorFactors`.  Stated because the instance is given by the anonymous
 constructor, so `simp` has no equation to rewrite its projection with. -/
 theorem liftingHomologyFunctor_iso {C : Type u₁} [Category.{v₁} C] [Abelian C]
     [HasDerivedCategory.{w₁} C] (n : ℤ) :
-    Localization.Lifting.iso (Q : CochainComplex C ℤ ⥤ _)
+    Localization.Lifting.iso (DerivedCategory.Q : CochainComplex C ℤ ⥤ _)
         (HomologicalComplex.quasiIso C (ComplexShape.up ℤ))
-        (HomologicalComplex.homologyFunctor C (ComplexShape.up ℤ) n) (homologyFunctor C n) =
-      homologyFunctorFactors C n := rfl
+        (HomologicalComplex.homologyFunctor C (ComplexShape.up ℤ) n) (DerivedCategory.homologyFunctor C n) =
+      DerivedCategory.homologyFunctorFactors C n := rfl
 
 end DerivedCategory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C₁ : Type u₁} [Category.{v₁} C₁] [Abelian C₁] [HasDerivedCategory.{w₁} C₁]
   {C₂ : Type u₂} [Category.{v₂} C₂] [Abelian C₂] [HasDerivedCategory.{w₂} C₂]
@@ -79,15 +82,15 @@ omit [HasDerivedCategory C₁] [HasDerivedCategory C₂] in
 `CategoryTheory.Functor.mapHomologicalComplexHomologyFunctorIso` are, at a complex `K`, the
 comparison `CategoryTheory.ShortComplex.mapHomologyIso` at the short complex `K.sc n`. -/
 theorem mapHomologicalComplexHomologyIso_hom_app_eq (n : ℤ) (K : CochainComplex C₁ ℤ) :
-    (F.mapHomologicalComplexHomologyIso (ComplexShape.up ℤ) n).hom.app K =
-      (F.mapHomologicalComplexHomologyFunctorIso n).hom.app K := rfl
+    ((mapHomologicalComplexHomologyIso F (ComplexShape.up ℤ) n)).hom.app K =
+      ((mapHomologicalComplexHomologyFunctorIso F n)).hom.app K := rfl
 
 /-- **The two descents of "an exact functor commutes with `Hⁿ`" are the same isomorphism.**
 `CategoryTheory.Functor.mapDerivedCategoryHomologyIso` and
 `CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso` have the same type and are not
 `rfl`-equal; they are equal. -/
 theorem mapDerivedCategoryHomologyIso_eq_mapDerivedCategoryHomologyFunctorIso (n : ℤ) :
-    F.mapDerivedCategoryHomologyIso n = F.mapDerivedCategoryHomologyFunctorIso n := by
+    (mapDerivedCategoryHomologyIso F n) = (mapDerivedCategoryHomologyFunctorIso F n) := by
   refine Iso.ext (Localization.natTrans_ext DerivedCategory.Q
     (HomologicalComplex.quasiIso C₁ (ComplexShape.up ℤ)) fun K => ?_)
   simp [mapDerivedCategoryHomologyIso, mapDerivedCategoryHomologyFunctorIso,
@@ -97,3 +100,4 @@ theorem mapDerivedCategoryHomologyIso_eq_mapDerivedCategoryHomologyFunctorIso (n
 end CategoryTheory.Functor
 
 end
+end Stacks

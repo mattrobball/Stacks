@@ -176,25 +176,25 @@ section Graded
 open _root_.SheafOfModules
 
 variable {X}
-variable {A : GradedAlgebra.{u, u} 𝒪ˢ[X]} (P : GradedModule.{u, u, u} A)
-  (N : LeftGradedModule.{u, u, u} A)
+variable {A : Stacks.SheafOfModules.GradedAlgebra.{u, u} 𝒪ˢ[X]} (P : Stacks.SheafOfModules.GradedModule.{u, u, u} A)
+  (N : Stacks.SheafOfModules.LeftGradedModule.{u, u, u} A)
   (hA : ∀ n : ℤ, (A.piece n).IsQuasicoherent) (hP : ∀ n : ℤ, (P.piece n).IsQuasicoherent)
   (hN : ∀ n : ℤ, (N.piece n).IsQuasicoherent)
 
 include hP hN in
 /-- The associated sheaf of a summand `P^p ⊗_O N^q` of the target of a balance map is
 quasi-coherent. -/
-theorem isQuasicoherent_sheafifyTensorSummand {n : ℤ} (p : TensorIndex n) :
+theorem isQuasicoherent_sheafifyTensorSummand {n : ℤ} (p : Stacks.SheafOfModules.TensorIndex n) :
     ((sheafify X).obj
-      (RelativeTensor.tensorSummand (Osharp := X.sheaf) P N p)).IsQuasicoherent :=
+      (Stacks.SheafOfModules.RelativeTensor.tensorSummand (Osharp := X.sheaf) P N p)).IsQuasicoherent :=
   isQuasicoherent_sheafifyTensorObjVal X _ _ (hP p.val.1) (hN p.val.2)
 
 include hA hP hN in
 /-- The associated sheaf of a summand `P^r ⊗_O A^s ⊗_O N^t` of the source of a balance map is
 quasi-coherent. -/
-theorem isQuasicoherent_sheafifyRelationSummand {n : ℤ} (i : RelationIndex n) :
+theorem isQuasicoherent_sheafifyRelationSummand {n : ℤ} (i : Stacks.SheafOfModules.RelationIndex n) :
     ((sheafify X).obj
-      (RelativeTensor.relationSummand (Osharp := X.sheaf) P N i)).IsQuasicoherent :=
+      (Stacks.SheafOfModules.RelativeTensor.relationSummand (Osharp := X.sheaf) P N i)).IsQuasicoherent :=
   isQuasicoherent_sheafifyTensorObj X _ _
     (isQuasicoherent_sheafifyVal X (P.piece i.val.1) (hP i.val.1))
     (isQuasicoherent_sheafifyTensorObjVal X _ _ (hA i.val.2.1) (hN i.val.2.2))
@@ -205,8 +205,8 @@ the homogeneous pieces of the graded algebra and of the two graded modules are. 
 the associated sheaf of the cokernel of the balance map of degree `n`, whose source and target
 are coproducts of objectwise tensor products of those pieces. -/
 theorem isQuasicoherent_gradedTensor (n : ℤ) :
-    (RelativeTensor.gradedTensor (Osharp := X.sheaf) P N n).IsQuasicoherent :=
-  isQuasicoherent_sheafifyCokernel X (RelativeTensor.balanceMap (Osharp := X.sheaf) P N n)
+    (Stacks.SheafOfModules.RelativeTensor.gradedTensor (Osharp := X.sheaf) P N n).IsQuasicoherent :=
+  isQuasicoherent_sheafifyCokernel X (Stacks.SheafOfModules.RelativeTensor.balanceMap (Osharp := X.sheaf) P N n)
     (isQuasicoherent_sheafifySigmaObj X _
       (isQuasicoherent_sheafifyRelationSummand P N hA hP hN))
     (isQuasicoherent_sheafifySigmaObj X _ (isQuasicoherent_sheafifyTensorSummand P N hP hN))

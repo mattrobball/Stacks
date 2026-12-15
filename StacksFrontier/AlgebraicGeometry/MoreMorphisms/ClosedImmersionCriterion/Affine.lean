@@ -41,6 +41,7 @@ subcategory of `AlgebraicGeometry.Scheme.{u}`.
 * [Stacks Project, Tag 0H2P](https://stacks.math.columbia.edu/tag/0H2P)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -48,6 +49,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private theorem ringHom_surjective_iff_lifts
     {R S : Type u} [CommRing R] [CommRing S] (φ : R →+* S) :
@@ -84,48 +86,48 @@ private theorem ringHom_surjective_iff_lifts
 
 /-- Two maps from a spectrum to an affine scheme are equal iff their transposes to global
 sections are. -/
-private theorem eq_iff_preimage_comp_isoSpec_hom {Z : Scheme.{u}} [IsAffine Z]
-    {R : CommRingCat.{u}} (m n : Spec R ⟶ Z) :
-    m = n ↔ Spec.preimage (m ≫ Z.isoSpec.hom) = Spec.preimage (n ≫ Z.isoSpec.hom) := by
+private theorem eq_iff_preimage_comp_isoSpec_hom {Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Z]
+    {R : CommRingCat.{u}} (m n : AlgebraicGeometry.Spec R ⟶ Z) :
+    m = n ↔ AlgebraicGeometry.Spec.preimage (m ≫ Z.isoSpec.hom) = AlgebraicGeometry.Spec.preimage (n ≫ Z.isoSpec.hom) := by
   rw [← cancel_mono Z.isoSpec.hom]
-  exact Spec.homEquiv.injective.eq_iff.symm
+  exact AlgebraicGeometry.Spec.homEquiv.injective.eq_iff.symm
 
 /-- Precomposing with `Spec.map ψ` postcomposes the transpose with `ψ`. -/
-private theorem preimage_map_comp_comp_isoSpec_hom {Z : Scheme.{u}} [IsAffine Z]
-    {R S : CommRingCat.{u}} (ψ : R ⟶ S) (l : Spec R ⟶ Z) :
-    Spec.preimage ((Spec.map ψ ≫ l) ≫ Z.isoSpec.hom) = Spec.preimage (l ≫ Z.isoSpec.hom) ≫ ψ := by
+private theorem preimage_map_comp_comp_isoSpec_hom {Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Z]
+    {R S : CommRingCat.{u}} (ψ : R ⟶ S) (l : AlgebraicGeometry.Spec R ⟶ Z) :
+    AlgebraicGeometry.Spec.preimage ((AlgebraicGeometry.Spec.map ψ ≫ l) ≫ Z.isoSpec.hom) = AlgebraicGeometry.Spec.preimage (l ≫ Z.isoSpec.hom) ≫ ψ := by
   simp
 
 /-- Postcomposing with `f` precomposes the transpose with `f.appTop`. -/
-private theorem preimage_comp_comp_isoSpec_hom {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y]
-    {R : CommRingCat.{u}} (f : X ⟶ Y) (l : Spec R ⟶ X) :
-    Spec.preimage ((l ≫ f) ≫ Y.isoSpec.hom) = f.appTop ≫ Spec.preimage (l ≫ X.isoSpec.hom) := by
-  rw [Category.assoc, ← Scheme.isoSpec_hom_naturality, ← Category.assoc, Spec.preimage_comp,
-    Spec.preimage_map]
+private theorem preimage_comp_comp_isoSpec_hom {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
+    {R : CommRingCat.{u}} (f : X ⟶ Y) (l : AlgebraicGeometry.Spec R ⟶ X) :
+    AlgebraicGeometry.Spec.preimage ((l ≫ f) ≫ Y.isoSpec.hom) = f.appTop ≫ AlgebraicGeometry.Spec.preimage (l ≫ X.isoSpec.hom) := by
+  rw [Category.assoc, ← AlgebraicGeometry.Scheme.isoSpec_hom_naturality, ← Category.assoc, AlgebraicGeometry.Spec.preimage_comp,
+    AlgebraicGeometry.Spec.preimage_map]
 
 /-- The transpose of `Spec.map a` followed by `isoSpec.inv` is `a`. -/
-private theorem preimage_map_comp_isoSpec_inv_comp_isoSpec_hom {Z : Scheme.{u}} [IsAffine Z]
+private theorem preimage_map_comp_isoSpec_inv_comp_isoSpec_hom {Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Z]
     {R : CommRingCat.{u}} (a : Γ(Z, ⊤) ⟶ R) :
-    Spec.preimage ((Spec.map a ≫ Z.isoSpec.inv) ≫ Z.isoSpec.hom) = a := by
+    AlgebraicGeometry.Spec.preimage ((AlgebraicGeometry.Spec.map a ≫ Z.isoSpec.inv) ≫ Z.isoSpec.hom) = a := by
   simp
 
 private theorem surjective_appTop_of_spec_lifts
-    {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (f : X ⟶ Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y)
     (h : ∀ (A B : Type u) [CommRing A] [CommRing B] (ψ : A →+* B),
       Function.Injective ψ →
-      ∀ (g : Spec (.of B) ⟶ X) (h : Spec (.of A) ⟶ Y),
-        (Spec.map (CommRingCat.ofHom ψ) ≫ h = g ≫ f) →
-        ∃ l : Spec (.of A) ⟶ X,
-          (Spec.map (CommRingCat.ofHom ψ) ≫ l = g) ∧ (l ≫ f = h)) :
+      ∀ (g : AlgebraicGeometry.Spec (.of B) ⟶ X) (h : AlgebraicGeometry.Spec (.of A) ⟶ Y),
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫ h = g ≫ f) →
+        ∃ l : AlgebraicGeometry.Spec (.of A) ⟶ X,
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫ l = g) ∧ (l ≫ f = h)) :
     Function.Surjective f.appTop.hom := by
   apply (ringHom_surjective_iff_lifts f.appTop.hom).2
   intro A B _ _ ψ hψ α β hsq
   let αC : CommRingCat.of Γ(Y, ⊤) ⟶ CommRingCat.of A := CommRingCat.ofHom α
   let βC : CommRingCat.of Γ(X, ⊤) ⟶ CommRingCat.of B := CommRingCat.ofHom β
   let ψC : CommRingCat.of A ⟶ CommRingCat.of B := CommRingCat.ofHom ψ
-  obtain ⟨g, hg⟩ : ∃ g : Spec (.of B) ⟶ X, Spec.preimage (g ≫ X.isoSpec.hom) = βC :=
+  obtain ⟨g, hg⟩ : ∃ g : AlgebraicGeometry.Spec (.of B) ⟶ X, AlgebraicGeometry.Spec.preimage (g ≫ X.isoSpec.hom) = βC :=
     ⟨_, preimage_map_comp_isoSpec_inv_comp_isoSpec_hom βC⟩
-  obtain ⟨k, hk⟩ : ∃ k : Spec (.of A) ⟶ Y, Spec.preimage (k ≫ Y.isoSpec.hom) = αC :=
+  obtain ⟨k, hk⟩ : ∃ k : AlgebraicGeometry.Spec (.of A) ⟶ Y, AlgebraicGeometry.Spec.preimage (k ≫ Y.isoSpec.hom) = αC :=
     ⟨_, preimage_map_comp_isoSpec_inv_comp_isoSpec_hom αC⟩
   have hsqRing : αC ≫ ψC = f.appTop ≫ βC := by
     ext x
@@ -138,18 +140,18 @@ private theorem surjective_appTop_of_spec_lifts
   have hψ := (eq_iff_preimage_comp_isoSpec_hom _ _).1 hleft
   rw [preimage_comp_comp_isoSpec_hom, hk] at hφ
   rw [preimage_map_comp_comp_isoSpec_hom, hg] at hψ
-  exact ⟨(Spec.preimage (l ≫ X.isoSpec.hom)).hom, congrArg CommRingCat.Hom.hom hφ,
+  exact ⟨(AlgebraicGeometry.Spec.preimage (l ≫ X.isoSpec.hom)).hom, congrArg CommRingCat.Hom.hom hφ,
     congrArg CommRingCat.Hom.hom hψ⟩
 
 private theorem spec_lifts_of_surjective_appTop
-    {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (f : X ⟶ Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y)
     (hsurj : Function.Surjective f.appTop.hom) :
     ∀ (A B : Type u) [CommRing A] [CommRing B] (ψ : A →+* B),
       Function.Injective ψ →
-      ∀ (g : Spec (.of B) ⟶ X) (h : Spec (.of A) ⟶ Y),
-        (Spec.map (CommRingCat.ofHom ψ) ≫ h = g ≫ f) →
-        ∃ l : Spec (.of A) ⟶ X,
-          (Spec.map (CommRingCat.ofHom ψ) ≫ l = g) ∧ (l ≫ f = h) := by
+      ∀ (g : AlgebraicGeometry.Spec (.of B) ⟶ X) (h : AlgebraicGeometry.Spec (.of A) ⟶ Y),
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫ h = g ≫ f) →
+        ∃ l : AlgebraicGeometry.Spec (.of A) ⟶ X,
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫ l = g) ∧ (l ≫ f = h) := by
   intro A B _ _ ψ hψ g k hsq
   have hsqRing := (eq_iff_preimage_comp_isoSpec_hom _ _).1 hsq
   rw [preimage_map_comp_comp_isoSpec_hom, preimage_comp_comp_isoSpec_hom] at hsqRing
@@ -157,20 +159,20 @@ private theorem spec_lifts_of_surjective_appTop
     A B ψ hψ _ _ (congrArg CommRingCat.Hom.hom hsqRing)
   let liftC : CommRingCat.of Γ(X, ⊤) ⟶ CommRingCat.of A := CommRingCat.ofHom liftMap
   have hl := preimage_map_comp_isoSpec_inv_comp_isoSpec_hom liftC
-  refine ⟨Spec.map liftC ≫ X.isoSpec.inv, ?_, ?_⟩
+  refine ⟨AlgebraicGeometry.Spec.map liftC ≫ X.isoSpec.inv, ?_, ?_⟩
   · rw [eq_iff_preimage_comp_isoSpec_hom, preimage_map_comp_comp_isoSpec_hom, hl]
     exact CommRingCat.hom_ext hψlift
   · rw [eq_iff_preimage_comp_isoSpec_hom, preimage_comp_comp_isoSpec_hom, hl]
     exact CommRingCat.hom_ext hφlift
 
 private theorem spec_lifts_iff_surjective_global_sections
-    {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (f : X ⟶ Y) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y) :
     (∀ (A B : Type u) [CommRing A] [CommRing B] (ψ : A →+* B),
       Function.Injective ψ →
-      ∀ (g : Spec (.of B) ⟶ X) (h : Spec (.of A) ⟶ Y),
-        (Spec.map (CommRingCat.ofHom ψ) ≫ h = g ≫ f) →
-        ∃ l : Spec (.of A) ⟶ X,
-          (Spec.map (CommRingCat.ofHom ψ) ≫ l = g) ∧ (l ≫ f = h)) ↔
+      ∀ (g : AlgebraicGeometry.Spec (.of B) ⟶ X) (h : AlgebraicGeometry.Spec (.of A) ⟶ Y),
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫ h = g ≫ f) →
+        ∃ l : AlgebraicGeometry.Spec (.of A) ⟶ X,
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫ l = g) ∧ (l ≫ f = h)) ↔
       Function.Surjective f.appTop.hom :=
   ⟨surjective_appTop_of_spec_lifts f, spec_lifts_of_surjective_appTop f⟩
 
@@ -178,20 +180,21 @@ private theorem spec_lifts_iff_surjective_global_sections
 against every injective map of commutative rings. -/
 @[stacks 0H2P]
 theorem isClosedImmersion_iff_lifts_injective_specMap
-    {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (f : X ⟶ Y) :
-    IsClosedImmersion f ↔
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y) :
+    AlgebraicGeometry.IsClosedImmersion f ↔
       ∀ (A B : Type u) [CommRing A] [CommRing B] (ψ : A →+* B),
         Function.Injective ψ →
-        ∀ (g : Spec (.of B) ⟶ X) (h : Spec (.of A) ⟶ Y),
-          (Spec.map (CommRingCat.ofHom ψ) ≫ h = g ≫ f) →
-          ∃ l : Spec (.of A) ⟶ X,
-            (Spec.map (CommRingCat.ofHom ψ) ≫ l = g) ∧ (l ≫ f = h) := by
+        ∀ (g : AlgebraicGeometry.Spec (.of B) ⟶ X) (h : AlgebraicGeometry.Spec (.of A) ⟶ Y),
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫ h = g ≫ f) →
+          ∃ l : AlgebraicGeometry.Spec (.of A) ⟶ X,
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ) ≫ l = g) ∧ (l ≫ f = h) := by
   rw [spec_lifts_iff_surjective_global_sections f]
   constructor
   · intro hf
-    exact Scheme.Hom.app_surjective f ⊤ (isAffineOpen_top Y)
-  · exact IsClosedImmersion.of_surjective_of_isAffine f
+    exact AlgebraicGeometry.Scheme.Hom.app_surjective f ⊤ (AlgebraicGeometry.isAffineOpen_top Y)
+  · exact AlgebraicGeometry.IsClosedImmersion.of_surjective_of_isAffine f
 
 end AlgebraicGeometry
 
 end
+end Stacks

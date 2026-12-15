@@ -40,13 +40,15 @@ The elided prefix is `AlgebraicGeometry.VanishingSituation`.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory Limits Topology
+open _root_.CategoryTheory Limits _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace VanishingSituation
 
@@ -55,7 +57,7 @@ variable (V : VanishingSituation.{u})
 /-- The local ring of the base at its closed point has dimension two. -/
 theorem ringKrullDim_stalk_closedPoint :
     ringKrullDim (V.base.presheaf.stalk V.closedPoint) = 2 := by
-  rw [ringKrullDim_stalk_eq_coheight, ← idealHeight_eq_coheight,
+  rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight, ← AlgebraicGeometry.idealHeight_eq_coheight,
     show (V.closedPoint : V.base).asIdeal = IsLocalRing.maximalIdeal V.A from rfl,
     IsLocalRing.maximalIdeal_height_eq_ringKrullDim, V.dimension_two]
 
@@ -120,7 +122,7 @@ theorem isIso_f_of_topologicalKrullDim_component_le_zero (i : Fin V.numberOfComp
 theorem coheight_eq_two_of_isIso [IsIso V.f] {x : V.X} (hx : V.f x = V.closedPoint) :
     Order.coheight x = 2 := by
   have hdim := ringKrullDim_eq_of_ringEquiv (asIso (V.f.stalkMap x)).commRingCatIsoToRingEquiv
-  rw [hx, ringKrullDim_stalk_closedPoint, ringKrullDim_stalk_eq_coheight] at hdim
+  rw [hx, ringKrullDim_stalk_closedPoint, AlgebraicGeometry.ringKrullDim_stalk_eq_coheight] at hdim
   have h2 : ((Order.coheight x : ℕ∞) : WithBot ℕ∞) = ((2 : ℕ∞) : WithBot ℕ∞) := hdim.symm
   exact WithBot.coe_injective h2
 
@@ -152,3 +154,4 @@ end VanishingSituation
 end AlgebraicGeometry
 
 end
+end Stacks

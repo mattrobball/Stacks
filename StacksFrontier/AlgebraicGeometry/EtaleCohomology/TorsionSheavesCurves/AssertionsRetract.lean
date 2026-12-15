@@ -37,9 +37,9 @@ omit [HasExt.{u + 1} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})] in
 /-- Postcomposition with `ι` is injective on `Ext` when `ι` has a retraction. -/
 theorem injective_comp_mk₀_of_retract {C : Type*} [Category C] [Abelian C] [HasExt.{u + 1} C]
     {A G M : C} (ι : A ⟶ G) (p : G ⟶ A) (hip : ι ≫ p = 𝟙 A) (q : ℕ) :
-    Function.Injective (fun x : Ext.{u + 1} M A q => x.comp (Ext.mk₀ ι) (add_zero q)) := by
+    Function.Injective (fun x : Abelian.Ext.{u + 1} M A q => x.comp (Ext.mk₀ ι) (add_zero q)) := by
   intro x y hxy
-  have := congrArg (fun z : Ext.{u + 1} M G q => z.comp (Ext.mk₀ p) (add_zero q)) hxy
+  have := congrArg (fun z : Abelian.Ext.{u + 1} M G q => z.comp (Ext.mk₀ p) (add_zero q)) hxy
   simpa [Ext.comp_assoc_of_third_deg_zero, Ext.mk₀_comp_mk₀, hip] using this
 
 /-- **The eight assertions pass to a retract**, given that the constructibility and torsion

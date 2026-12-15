@@ -42,7 +42,7 @@ shift-compatibility of the comparison for the field's datum, follows from it; bo
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CochainComplex.KFlatBifunctor
+open _root_.Stacks.CochainComplex.KFlatBifunctor
 
 universe d u
 
@@ -81,7 +81,7 @@ It is a `def`, not an instance: the instance on
 @[instance_reducible, stacks 06YU "compatibility with the shifts in both variables"]
 def canonicalTensor_commShift₂Int :
     (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor R).CommShift₂Int :=
-  Functor.CommShift₂.ofIsoInt (canonicalTensorIso R)
+  CategoryTheory.Functor.CommShift₂.ofIsoInt (canonicalTensorIso R)
 
 end Stacks.SheafOfModules.DerivedMonoidal
 

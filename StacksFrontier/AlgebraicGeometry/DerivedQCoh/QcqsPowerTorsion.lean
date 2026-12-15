@@ -81,7 +81,7 @@ composite.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 open Stacks.SchemeCohomology (ringedSpace)
 open Stacks.Cohomology.PerfectComplexes (IsPerfect)
 open Stacks.Cohomology.PerfectComplexTriangles (mapDerivedCategoryIsoOfNatIso
@@ -102,11 +102,11 @@ quasi-coherent cohomology to a shift of an object with quasi-coherent cohomology
 `φ a` vanishes is killed by a power of `a`. -/
 def PowerTorsionProperty (A : Type u) [CommRing A] (Y : Scheme.{u}) (φ : A →+* Γ(Y, ⊤))
     (a : A) : Prop :=
-  letI : Linear A Y.Modules := Scheme.linearOfRingHom Y A φ
+  letI : Linear A Y.Modules := AlgebraicGeometry.Scheme.linearOfRingHom Y A φ
   ∀ E E' : DerivedCategory Y.Modules, IsPerfect (X := ringedSpace Y) E →
     (∀ n : ℤ, ((DerivedCategory.homologyFunctor Y.Modules n).obj E).IsQuasicoherent) →
     (∀ n : ℤ, ((DerivedCategory.homologyFunctor Y.Modules n).obj E').IsQuasicoherent) →
-    CohomologySupportedOn Y.ringCatSheaf ((Y.basicOpen (φ a) : Set Y)ᶜ) E' →
+    AlgebraicGeometry.CohomologySupportedOn Y.ringCatSheaf ((Y.basicOpen (φ a) : Set Y)ᶜ) E' →
     ∀ (n : ℤ) (α : E ⟶ E'⟦n⟧), ∃ k : ℕ, a ^ k • α = 0
 
 /-- Restriction along a morphism and along its inverse compose to the identity on `𝒪`-modules. -/
@@ -142,15 +142,15 @@ isomorphism transports.** This is `Stacks.DerivedQCoh.derivedRestrict_linear` at
 the ring map it produces on the target rewritten by
 `Stacks.PowerTorsion.appTop_hom_comp_appTop_hom`. -/
 theorem derivedRestrict_hom_linear {Y Z : Scheme.{u}} (e : Y ≅ Z) (φ : A →+* Γ(Y, ⊤)) :
-    letI : Linear A Y.Modules := Scheme.linearOfRingHom Y A φ
-    letI : Linear A Z.Modules := Scheme.linearOfRingHom Z A ((e.inv.appTop).hom.comp φ)
+    letI : Linear A Y.Modules := AlgebraicGeometry.Scheme.linearOfRingHom Y A φ
+    letI : Linear A Z.Modules := AlgebraicGeometry.Scheme.linearOfRingHom Z A ((e.inv.appTop).hom.comp φ)
     Functor.Linear A (Scheme.Modules.restrictFunctor e.hom).mapDerivedCategory := by
-  let : Linear A Y.Modules := Scheme.linearOfRingHom Y A φ
-  let : Linear A Z.Modules := Scheme.linearOfRingHom Z A ((e.inv.appTop).hom.comp φ)
-  have hring : Scheme.linearOfRingHom.{u, u} Y A
+  let : Linear A Y.Modules := AlgebraicGeometry.Scheme.linearOfRingHom Y A φ
+  let : Linear A Z.Modules := AlgebraicGeometry.Scheme.linearOfRingHom Z A ((e.inv.appTop).hom.comp φ)
+  have hring : AlgebraicGeometry.Scheme.linearOfRingHom.{u, u} Y A
         ((e.hom.appTop).hom.comp ((e.inv.appTop).hom.comp φ)) =
-      Scheme.linearOfRingHom.{u, u} Y A φ :=
-    congrArg (Scheme.linearOfRingHom.{u, u} Y A) (appTop_hom_comp_appTop_hom e φ)
+      AlgebraicGeometry.Scheme.linearOfRingHom.{u, u} Y A φ :=
+    congrArg (AlgebraicGeometry.Scheme.linearOfRingHom.{u, u} Y A) (appTop_hom_comp_appTop_hom e φ)
   exact hring ▸ Stacks.DerivedQCoh.derivedRestrict_linear e.hom ((e.inv.appTop).hom.comp φ)
 
 /-- **The support of the restriction along the inverse of an isomorphism.** The complement of the
@@ -174,22 +174,22 @@ by `Stacks.DerivedQCoh.cohomologySupportedOn_derivedRestrictFunctor` -- and rest
 theorem powerTorsionProperty_of_iso {Y Z : Scheme.{u}} (e : Y ≅ Z) (φ : A →+* Γ(Y, ⊤)) (a : A)
     (h : PowerTorsionProperty A Z ((e.inv.appTop).hom.comp φ) a) :
     PowerTorsionProperty A Y φ a := by
-  let : Linear A Y.Modules := Scheme.linearOfRingHom Y A φ
-  let : Linear A Z.Modules := Scheme.linearOfRingHom Z A ((e.inv.appTop).hom.comp φ)
+  let : Linear A Y.Modules := AlgebraicGeometry.Scheme.linearOfRingHom Y A φ
+  let : Linear A Z.Modules := AlgebraicGeometry.Scheme.linearOfRingHom Z A ((e.inv.appTop).hom.comp φ)
   let : Functor.Linear A (Scheme.Modules.restrictFunctor e.inv).mapDerivedCategory :=
     Stacks.DerivedQCoh.derivedRestrict_linear e.inv φ
   let : Functor.Linear A (Scheme.Modules.restrictFunctor e.hom).mapDerivedCategory :=
     derivedRestrict_hom_linear e φ
   intro E E' hE hEq hE'q hsupp n α
   set R := (Scheme.Modules.restrictFunctor e.inv).mapDerivedCategory with hRdef
-  have hsupp' : CohomologySupportedOn Z.ringCatSheaf
+  have hsupp' : AlgebraicGeometry.CohomologySupportedOn Z.ringCatSheaf
       ((Z.basicOpen ((e.inv.appTop) (φ a)) : Set Z)ᶜ) (R.obj E') := by
     rw [← preimage_compl_basicOpen e.inv (φ a)]
     exact Stacks.DerivedQCoh.cohomologySupportedOn_derivedRestrictFunctor e.inv _ E' hsupp
   obtain ⟨k, hk⟩ := h (R.obj E) (R.obj E')
     (Stacks.DerivedQCoh.isPerfect_derivedRestrict e.inv E hE)
-    (fun m => isQuasicoherent_homology_restrictFunctor_mapDerivedCategory e.inv hEq m)
-    (fun m => isQuasicoherent_homology_restrictFunctor_mapDerivedCategory e.inv hE'q m)
+    (fun m => AlgebraicGeometry.isQuasicoherent_homology_restrictFunctor_mapDerivedCategory e.inv hEq m)
+    (fun m => AlgebraicGeometry.isQuasicoherent_homology_restrictFunctor_mapDerivedCategory e.inv hE'q m)
     hsupp' n (ShiftedHom.map α R)
   refine ⟨k, Stacks.DerivedQCoh.smul_eq_zero_of_smul_map_eq_zero R
     (Scheme.Modules.restrictFunctor e.hom).mapDerivedCategory
@@ -225,11 +225,11 @@ theorem powerTorsionProperty_spec (R : CommRingCat.{u}) (ψ : A →+* Γ(Spec R,
   rw [← hψ]
   set φ : A →+* R := ((Scheme.ΓSpecIso R).hom.hom).comp ψ with hφ
   let : Linear A (Spec R).Modules :=
-    Scheme.linearOfRingHom (Spec R) A (((Scheme.ΓSpecIso R).inv.hom).comp φ)
-  let : Linear (R : Type u) (Spec R).Modules := modulesLinear (R : Type u) (specBase (R : Type u))
+    AlgebraicGeometry.Scheme.linearOfRingHom (Spec R) A (((Scheme.ΓSpecIso R).inv.hom).comp φ)
+  let : Linear (R : Type u) (Spec R).Modules := AlgebraicGeometry.modulesLinear (R : Type u) (specBase (R : Type u))
   intro E E' hE hEq hE'q hsupp n α
   have hb := basicOpen_eq_of_affine (R := R) (φ a)
-  have hsupp' : CohomologySupportedOn (Spec R).ringCatSheaf
+  have hsupp' : AlgebraicGeometry.CohomologySupportedOn (Spec R).ringCatSheaf
       (PrimeSpectrum.zeroLocus {φ a}) E' := by
     intro i x hx
     refine hsupp i x ?_
@@ -240,7 +240,7 @@ theorem powerTorsionProperty_spec (R : CommRingCat.{u}) (ψ : A →+* Γ(Spec R,
     rw [PrimeSpectrum.basicOpen_eq_zeroLocus_compl]
     exact hx
   obtain ⟨k, hk⟩ := exists_pow_smul_eq_zero_of_isPerfect_of_cohomologySupportedOn
-    (R : Type u) (φ a) hE hEq (fun m => isQuasicoherent_homology_shift E' hE'q n m)
+    (R : Type u) (φ a) hE hEq (fun m => AlgebraicGeometry.isQuasicoherent_homology_shift E' hE'q n m)
     (Stacks.DerivedQCoh.cohomologySupportedOn_shift _ E' hsupp' n) α
   refine ⟨k, ?_⟩
   have hbc : a ^ k • α = (φ (a ^ k)) • α := rfl
@@ -279,7 +279,7 @@ theorem exists_pow_smul_eq_zero_restriction {X Y : Scheme.{u}} (φ : A →+* Γ(
     (hE : IsPerfect (X := ringedSpace Y) E)
     (hEq : ∀ n : ℤ, ((DerivedCategory.homologyFunctor Y.Modules n).obj E).IsQuasicoherent)
     (hE'q : ∀ n : ℤ, ((DerivedCategory.homologyFunctor Y.Modules n).obj E').IsQuasicoherent)
-    (hsupp : CohomologySupportedOn Y.ringCatSheaf
+    (hsupp : AlgebraicGeometry.CohomologySupportedOn Y.ringCatSheaf
       ((Y.basicOpen (((g.appTop).hom.comp φ) a) : Set Y)ᶜ) E') (m : ℤ)
     (y : (Stacks.ExtensionByZero.derivedRestriction Y.ringCatSheaf W).obj E ⟶
       ((Stacks.ExtensionByZero.derivedRestriction Y.ringCatSheaf W).obj E')⟦m⟧) :
@@ -300,8 +300,8 @@ theorem exists_pow_smul_eq_zero_restriction {X Y : Scheme.{u}} (φ : A →+* Γ(
     intro K hK n
     exact (SheafOfModules.isQuasicoherent W.toScheme.ringCatSheaf).prop_of_iso
       ((DerivedCategory.homologyFunctor W.toScheme.Modules n).mapIso (J.app K)).symm
-      (isQuasicoherent_homology_restrictFunctor_mapDerivedCategory W.ι hK n)
-  have hs : CohomologySupportedOn W.toScheme.ringCatSheaf
+      (AlgebraicGeometry.isQuasicoherent_homology_restrictFunctor_mapDerivedCategory W.ι hK n)
+  have hs : AlgebraicGeometry.CohomologySupportedOn W.toScheme.ringCatSheaf
       ((W.toScheme.basicOpen ((W.ι.appTop) (((g.appTop).hom.comp φ) a)) : Set W.toScheme)ᶜ)
       ((Stacks.ExtensionByZero.derivedRestriction Y.ringCatSheaf W).obj E') := by
     intro i x hx
@@ -335,7 +335,7 @@ theorem powerTorsionProperty_sup {X : Scheme.{u}} (φ : A →+* Γ(X, ⊤)) (a :
     (Y : Scheme.{u}) (g : Y ⟶ X) [IsOpenImmersion g] (hg : g.opensRange = U ⊔ V) :
     PowerTorsionProperty A Y ((g.appTop).hom.comp φ) a := by
   let : Linear A (SheafOfModules.{u} Y.ringCatSheaf) :=
-    Scheme.linearOfRingHom Y A ((g.appTop).hom.comp φ)
+    AlgebraicGeometry.Scheme.linearOfRingHom Y A ((g.appTop).hom.comp φ)
   let : Linear A (SheafOfModules.{u} (resRing (g ⁻¹ᵁ U) Y.ringCatSheaf)) :=
     Stacks.DerivedQCoh.linearResRing Y (g ⁻¹ᵁ U) ((g.appTop).hom.comp φ)
   let : Linear A (SheafOfModules.{u} (resRing (g ⁻¹ᵁ V) Y.ringCatSheaf)) :=
@@ -414,11 +414,11 @@ theorem exists_pow_smul_eq_zero_of_isPerfect_of_cohomologySupportedOn_qcqs {X : 
     (hE : IsPerfect (X := ringedSpace X) E)
     (hEq : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj E).IsQuasicoherent)
     (hE'q : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj E').IsQuasicoherent)
-    (hsupp : CohomologySupportedOn X.ringCatSheaf ((X.basicOpen f : Set X)ᶜ) E')
+    (hsupp : AlgebraicGeometry.CohomologySupportedOn X.ringCatSheaf ((X.basicOpen f : Set X)ᶜ) E')
     (α : E ⟶ E') :
-    letI : Linear Γ(X, ⊤) X.Modules := Scheme.linearOfRingHom X Γ(X, ⊤) (RingHom.id Γ(X, ⊤))
+    letI : Linear Γ(X, ⊤) X.Modules := AlgebraicGeometry.Scheme.linearOfRingHom X Γ(X, ⊤) (RingHom.id Γ(X, ⊤))
     ∃ k : ℕ, f ^ k • α = 0 := by
-  let : Linear Γ(X, ⊤) X.Modules := Scheme.linearOfRingHom X Γ(X, ⊤) (RingHom.id Γ(X, ⊤))
+  let : Linear Γ(X, ⊤) X.Modules := AlgebraicGeometry.Scheme.linearOfRingHom X Γ(X, ⊤) (RingHom.id Γ(X, ⊤))
   set u := (shiftFunctorZero (DerivedCategory X.Modules) ℤ).app E' with hu
   obtain ⟨k, hk⟩ := powerTorsionProperty_top f E E' hE hEq hE'q hsupp 0 (α ≫ u.inv)
   refine ⟨k, ?_⟩

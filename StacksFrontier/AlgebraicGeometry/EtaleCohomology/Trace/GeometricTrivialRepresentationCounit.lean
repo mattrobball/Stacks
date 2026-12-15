@@ -59,53 +59,53 @@ attribute [local instance] Stacks.EtaleCohomology.moduleCatHasColimitsOfSizeSmal
 
 section Counit
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
+  [Stacks.AlgebraicGeometry.IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar]
   (Λ : Type) [Ring Λ] [Fintype Λ]
-  (y : GeometricPoint (fieldBaseChange (Over.mk f) kbar))
+  (y : Stacks.AlgebraicGeometry.GeometricPoint (fieldBaseChange (Over.mk f) kbar))
 
 omit [Smooth f] [IsAlgClosed kbar] [Fintype Λ] in
 /-- **The counit `Γ(X_k̄, G)_{X_k̄} ⟶ G` is an isomorphism for `G = ℱ_ρ|_{X_k̄}`** when the image
 of `π₁(X_k̄, η̄)` acts trivially on `ρ`. -/
-theorem isIso_constantSheafΓAdj_counit_geometricRepresentationSheaf [Finite Λ]
-    (ρ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
-        (y.map (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))
-    (hρ : letI := connectedSpace_of_isCurve B X f
-      letI := connectedSpace_fieldBaseChange f kbar
-      ∀ g, ρ.obj.obj.obj.ρ (etaleFundamentalGroupMap (fieldBaseChangeObjProj B X f kbar
-        (contains_fieldBaseChange_of_isCurve B X f kbar)).hom y g) = 1) :
-    letI := connectedSpace_of_isCurve B X f
+theorem _root_.Stacks.AlgebraicGeometry.isIso_constantSheafΓAdj_counit_geometricRepresentationSheaf [Finite Λ]
+    (ρ : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj
+        (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))
+    (hρ : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
+      ∀ g, ρ.obj.obj.obj.ρ (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+        (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom y g) = 1) :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
     IsIso ((constantSheafΓAdj (fieldBaseChange (Over.mk f) kbar).smallEtaleTopology
         (ModuleCat.{u + 1} Λ)).counit.app
       ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj (Over.mk f) kbar)).obj
-        ((representationSheaf B X _ Λ).obj ρ))) := by
+        ((Stacks.AlgebraicGeometry.representationSheaf B X _ Λ).obj ρ))) := by
   have := Fintype.ofFinite Λ
-  let := connectedSpace_of_isCurve B X f
-  let := connectedSpace_fieldBaseChange f kbar
+  let := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+  let := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
   have : Nonempty (fieldBaseChange (Over.mk f) kbar) :=
     (inferInstance : ConnectedSpace (fieldBaseChange (Over.mk f) kbar)).toNonempty
-  let U := fieldBaseChangeObj B X f kbar (contains_fieldBaseChange_of_isCurve B X f kbar)
-  let φ := etaleFundamentalGroupMap (fieldBaseChangeObjProj B X f kbar
-    (contains_fieldBaseChange_of_isCurve B X f kbar)).hom y
+  let U := Stacks.AlgebraicGeometry.fieldBaseChangeObj B X f kbar (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)
+  let φ := Stacks.AlgebraicGeometry.etaleFundamentalGroupMap (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+    (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom y
   let M : ObjectProperty.FullSubcategory (ModuleCat.isFG.{u + 1} Λ) :=
     ⟨ρ.obj.obj.obj.V, ρ.property⟩
   have : Module.Finite Λ M.obj := M.property
   have : Finite M.obj := Module.finite_of_finite Λ
   -- `G ≅ ℱ_{triv M} ≅ (M lifted)_{X_k̄}`
-  let e₁ := (representationSheafFieldBaseChangeIso B X f kbar Λ y).app ρ
-  let e₂ := (representationSheaf B U y Λ).mapIso
-    (finiteTypeContinuousModuleTrivialIsoRes Λ φ ρ hρ).symm
-  let e₃ := (representationSheafTrivialIsoConstant B U y Λ).app M
+  let e₁ := (Stacks.AlgebraicGeometry.representationSheafFieldBaseChangeIso B X f kbar Λ y).app ρ
+  let e₂ := (Stacks.AlgebraicGeometry.representationSheaf B U y Λ).mapIso
+    (Stacks.AlgebraicGeometry.finiteTypeContinuousModuleTrivialIsoRes Λ φ ρ hρ).symm
+  let e₃ := (Stacks.AlgebraicGeometry.representationSheafTrivialIsoConstant B U y Λ).app M
   let M₀ := (ModuleCat.uliftFunctor.{0, u + 1} Λ).obj M.obj
   have : Finite M₀ := Finite.of_equiv _ Equiv.ulift.symm
   -- `Γ(X_k̄, (M₀)_{X_k̄}) ≅ M₀`
   let g : (etaleModuleGlobalSections.{u, 0} Λ U.obj).obj
       ((constantSheaf U.obj.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj M₀) ≅ M₀ :=
     (etaleModuleGlobalSections.{u, 0} Λ U.obj).mapIso e₃.symm ≪≫
-      (representationSheafGlobalSectionsIso B U y Λ).app
+      (Stacks.AlgebraicGeometry.representationSheafGlobalSectionsIso B U y Λ).app
         ((finiteTypeContinuousModuleTrivial Λ _).obj M) ≪≫
       (ModuleCat.uliftFunctor.{0, u + 1} Λ).mapIso
         ((finiteTypeContinuousModuleTrivialInvariantsIso Λ _).app M)

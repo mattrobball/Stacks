@@ -39,9 +39,10 @@ The sixth assertion of 03VM with its Galois action is then stated with this grou
 * [Stacks Project, Tag 0BND](https://stacks.math.columbia.edu/tag/0BND)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IntermediateField
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IntermediateField
 open Stacks.GroupCohomology Stacks.Frobenius Stacks.EtaleCohomology
 
 universe u
@@ -49,12 +50,13 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The maps of fundamental groups along a commutative square act compatibly on fibres.** For
 `g ≫ f = f' ≫ s`, a point `x'` of `X'`, `γ' ∈ π₁(X', x')` and a finite étale cover `V` of `S`, the
 image of `γ'` in `π₁(S, f(g(x')))` acts on the fibre of `V` as the image of `γ'` in
 `π₁(S', f'(x'))` acts on the fibre of `V ×_S S'`, followed by the projection to `V`. -/
-theorem etaleFundamentalGroupMap_app_fst_of_comm {X X' S S' : Scheme.{u}} [ConnectedSpace X]
+theorem etaleFundamentalGroupMap_app_fst_of_comm {X X' S S' : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X]
     [ConnectedSpace X'] [ConnectedSpace S] [ConnectedSpace S'] (f : X ⟶ S) (g : X' ⟶ X)
     (f' : X' ⟶ S') (s : S' ⟶ S) (w : g ≫ f = f' ≫ s) (x' : GeometricPoint X')
     (γ' : EtaleFundamentalGroup X' x') (V : FiniteEtaleOver S)
@@ -80,11 +82,11 @@ theorem etaleFundamentalGroupMap_app_fst_of_comm {X X' S S' : Scheme.{u}} [Conne
       _ = pullback.snd W.hom g ≫ (g ≫ f) := Category.assoc _ _ _
       _ = pullback.snd W.hom g ≫ (f' ≫ s) := congrArg (pullback.snd W.hom g ≫ ·) w
       _ = (pullback.snd W.hom g ≫ f') ≫ s := (Category.assoc _ _ _).symm
-  let inner : pullback W.hom g ⟶ W'.left := pullback.lift _ _ hc
+  let inner : Limits.pullback W.hom g ⟶ W'.left := pullback.lift _ _ hc
   have hinner₁ : inner ≫ pullback.fst V.hom s = pullback.fst W.hom g ≫ pullback.fst V.hom f :=
     pullback.lift_fst _ _ _
   have hinner₂ : inner ≫ W'.hom = pullback.snd W.hom g ≫ f' := pullback.lift_snd _ _ _
-  let cl : pullback W.hom g ⟶ pullback W'.hom f' :=
+  let cl : Limits.pullback W.hom g ⟶ Limits.pullback W'.hom f' :=
     pullback.lift inner (pullback.snd W.hom g) hinner₂
   have hcl₁ : cl ≫ pullback.fst W'.hom f' = inner := pullback.lift_fst _ _ _
   let c : (finiteEtaleBaseChange g).obj W ⟶ (finiteEtaleBaseChange f').obj W' :=
@@ -140,7 +142,7 @@ theorem etaleFundamentalGroupMap_app_fst_of_comm {X X' S S' : Scheme.{u}} [Conne
       (Category.assoc _ _ _).symm
 
 /-- The same, with the base point `x = (residue field of x', h₀)` of `X` equal to `g(x')`. -/
-theorem etaleFundamentalGroupMap_app_fst_of_comm_of_eq {X X' S S' : Scheme.{u}}
+theorem etaleFundamentalGroupMap_app_fst_of_comm_of_eq {X X' S S' : AlgebraicGeometry.Scheme.{u}}
     [ConnectedSpace X] [ConnectedSpace X'] [ConnectedSpace S] [ConnectedSpace S'] (f : X ⟶ S)
     (g : X' ⟶ X) (f' : X' ⟶ S') (s : S' ⟶ S) (w : g ≫ f = f' ≫ s) (x' : GeometricPoint X')
     (h₀ : x'.source ⟶ X) (h : x'.hom ≫ g = h₀)
@@ -164,13 +166,13 @@ variable (k : Type u) [Field k] (L : Type u) [Field L] [Algebra k L] [Module.Fin
   [Algebra.IsSeparable k L]
 
 /-- The spectrum of a finite separable extension `L / k` as a finite étale cover of `Spec k`. -/
-def finiteSeparableExtensionCover : FiniteEtaleOver (Spec (.of k)) :=
-  MorphismProperty.Over.mk ⊤ (Spec.map (CommRingCat.ofHom (algebraMap k L)))
+def finiteSeparableExtensionCover : FiniteEtaleOver (AlgebraicGeometry.Spec (.of k)) :=
+  MorphismProperty.Over.mk ⊤ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L)))
     ⟨by
-      rw [IsFinite.SpecMap_iff, CommRingCat.hom_ofHom]
+      rw [AlgebraicGeometry.IsFinite.SpecMap_iff, CommRingCat.hom_ofHom]
       exact RingHom.finite_algebraMap.mpr inferInstance,
     by
-      rw [HasRingHomProperty.Spec_iff (P := @Etale), CommRingCat.hom_ofHom]
+      rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale), CommRingCat.hom_ofHom]
       have : Algebra.FormallyEtale k L := Algebra.FormallyEtale.of_isSeparable k L
       have : Algebra.FinitePresentation k L := Algebra.FinitePresentation.of_finiteType.mp
         inferInstance
@@ -178,15 +180,15 @@ def finiteSeparableExtensionCover : FiniteEtaleOver (Spec (.of k)) :=
 
 end Cover
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (K : Type u) [Field K] [Algebra k K]
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] (K : Type u) [Field K] [Algebra k K]
   [IsAlgClosure k K] (y : GeometricPoint (fieldBaseChange (Over.mk f) K))
 
 /-- `X' = X ×_k k' ⟶ X` is a universal homeomorphism, `k'/k` being purely inseparable. -/
 instance universalHomeomorphism_perfectClosureModelProj :
     UniversalHomeomorphism (perfectClosureModelProj B X f K).hom :=
   ⟨(MorphismProperty.universally_isStableUnderBaseChange
-      (topologically @IsHomeomorph)).of_isPullback
+      (AlgebraicGeometry.topologically @IsHomeomorph)).of_isPullback
     (IsPullback.of_hasPullback (Over.mk f).hom
       (specAlgebraMap k (perfectClosure k K))).flip
     (universalHomeomorphism_specMap_algebraMap k (perfectClosure k K)).universally_isHomeomorph⟩
@@ -254,7 +256,7 @@ theorem perfectClosureModelPoint_hom_comp :
   rw [Category.assoc, Category.assoc,
     ← fieldBaseChangeExtensionIso_hom_fst (Over.mk f) (perfectClosure k K) K, Iso.inv_hom_id_assoc]
 
-omit [Smooth f] [GeometricallyConnected f] [IsAlgClosure k K] in
+omit [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] [IsAlgClosure k K] in
 /-- The point `Spec Ω ⟶ Spec k̄` of `η̄'` is that of `η̄`. -/
 theorem perfectClosureModel_geometricPointToSpec :
     geometricPointToSpec B (perfectClosureModel B X f K) (perfectClosureModelHom B X f K) K
@@ -280,14 +282,14 @@ theorem perfectClosureModel_spec_comp_eq (L : IntermediateField k K) [FiniteDime
             K (contains_fieldBaseChange_of_isCurve B _ _ K)).hom)) :
     haveI : IsAlgClosed K := IsAlgClosure.isAlgClosed k
     geometricPointToSpec B X f K y ≫
-        Spec.map (CommRingCat.ofHom (geometricGaloisProjectionOfAlgClosure B X f K y
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (geometricGaloisProjectionOfAlgClosure B X f K y
           (perfectClosureModelFundamentalGroupMap B X f K y γ')).toAlgHom.toRingHom) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap L K)) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L K)) =
       geometricPointToSpec B X f K y ≫
-        Spec.map (CommRingCat.ofHom (geometricGaloisProjection B (perfectClosureModel B X f K)
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (geometricGaloisProjection B (perfectClosureModel B X f K)
           (perfectClosureModelHom B X f K) K (perfectClosureModelPoint B X f K y)
             γ').toAlgHom.toRingHom) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap L K)) := by
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L K)) := by
   have : IsAlgClosed K := IsAlgClosure.isAlgClosed k
   let := connectedSpace_of_isCurve B X f
   let := connectedSpace_fieldBaseChange f K
@@ -295,14 +297,14 @@ theorem perfectClosureModel_spec_comp_eq (L : IntermediateField k K) [FiniteDime
     (perfectClosureModelHom B X f K)
   let := connectedSpace_fieldBaseChange (perfectClosureModelHom B X f K) K
   let Y := finiteSeparableExtensionCover k L
-  let eY : Spec (.of K) ⟶ Y.left := Spec.map (CommRingCat.ofHom (algebraMap L K))
+  let eY : AlgebraicGeometry.Spec (.of K) ⟶ Y.left := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L K))
   have he : eY ≫ Y.hom = specAlgebraMap k K := by
-    change Spec.map _ ≫ Spec.map _ = Spec.map _
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, ← IsScalarTower.algebraMap_eq]
+    change AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ = AlgebraicGeometry.Spec.map _
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, ← IsScalarTower.algebraMap_eq]
   let s := specAlgebraMap k (perfectClosure k K)
   have hs : specAlgebraMap (perfectClosure k K) K ≫ s = specAlgebraMap k K :=
     specAlgebraMap_comp_specAlgebraMap (perfectClosure k K) K
-  let eY' : Spec (.of K) ⟶ ((finiteEtaleBaseChange s).obj Y).left :=
+  let eY' : AlgebraicGeometry.Spec (.of K) ⟶ ((finiteEtaleBaseChange s).obj Y).left :=
     pullback.lift eY (specAlgebraMap (perfectClosure k K) K) (by rw [he, hs])
   let ζ := geometricPointToSpec B X f K y
   let ζ' := geometricPointToSpec B (perfectClosureModel B X f K)
@@ -342,7 +344,7 @@ theorem perfectClosureModel_spec_comp_eq (L : IntermediateField k K) [FiniteDime
   rw [hX']
   refine (Category.assoc _ _ _).trans ((congrArg (ζ' ≫ ·) (Category.assoc _ _ _)).trans ?_)
   rw [hζ]
-  exact congrArg (fun t ↦ ζ ≫ Spec.map (CommRingCat.ofHom (geometricGaloisProjection B
+  exact congrArg (fun t ↦ ζ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (geometricGaloisProjection B
       (perfectClosureModel B X f K) (perfectClosureModelHom B X f K) K
       (perfectClosureModelPoint B X f K y) γ').toAlgHom.toRingHom) ≫ t)
     (pullback.lift_fst _ _ _ : eY' ≫ pullback.fst Y.hom s = eY)
@@ -351,15 +353,15 @@ theorem perfectClosureModel_spec_comp_eq (L : IntermediateField k K) [FiniteDime
 the same `Ω`-point of `Spec L` after a point `Spec Ω ⟶ Spec K`. -/
 theorem eq_of_spec_comp_eq {k K Ω : Type u} [Field k] [Field K] [Field Ω] [Algebra k K]
     (L : IntermediateField k K) (ζ : CommRingCat.of K ⟶ CommRingCat.of Ω) (τ σ : K →+* K)
-    (h : Spec.map ζ ≫ Spec.map (CommRingCat.ofHom τ) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap L K)) =
-      Spec.map ζ ≫ Spec.map (CommRingCat.ofHom σ) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap L K)))
+    (h : AlgebraicGeometry.Spec.map ζ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom τ) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L K)) =
+      AlgebraicGeometry.Spec.map ζ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L K)))
     {a : K} (ha : a ∈ L) : τ a = σ a := by
-  have h' : Spec.map (CommRingCat.ofHom (algebraMap L K) ≫ CommRingCat.ofHom τ ≫ ζ) =
-      Spec.map (CommRingCat.ofHom (algebraMap L K) ≫ CommRingCat.ofHom σ ≫ ζ) := by
-    simpa only [Spec.map_comp, Category.assoc] using h
-  have hring := congrArg (fun φ ↦ φ.hom ⟨a, ha⟩) (Spec.map_injective h')
+  have h' : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L K) ≫ CommRingCat.ofHom τ ≫ ζ) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L K) ≫ CommRingCat.ofHom σ ≫ ζ) := by
+    simpa only [AlgebraicGeometry.Spec.map_comp, Category.assoc] using h
+  have hring := congrArg (fun φ ↦ φ.hom ⟨a, ha⟩) (AlgebraicGeometry.Spec.map_injective h')
   simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply] at hring
   exact ζ.hom.injective hring
 
@@ -395,7 +397,7 @@ theorem perfectClosureAlgEquiv_geometricGaloisProjection
   have : FiniteDimensional k L :=
     adjoin.finiteDimensional (Algebra.IsIntegral.isIntegral (R := k) (a : K))
   have : Algebra.IsSeparable k L := (isSeparable_adjoin_simple_iff_isSeparable k K).mpr a.property
-  obtain ⟨ζr, hζr⟩ := Spec.map_surjective (geometricPointToSpec B X f K y)
+  obtain ⟨ζr, hζr⟩ := AlgebraicGeometry.Spec.map_surjective (geometricPointToSpec B X f K y)
   have h := perfectClosureModel_spec_comp_eq B X f K y L γ'
   rw [← hζr] at h
   exact (eq_of_spec_comp_eq L ζr _ _ h (mem_adjoin_simple_self k (a : K))).symm
@@ -459,7 +461,7 @@ def geometricGaloisDerivedInvariantsOfAlgClosureIso :
     Functor.isoWhiskerLeft _
       ((Functor.associator _ _ _).symm ≪≫
         Functor.isoWhiskerRight
-          (Functor.mapDerivedCategoryPlusSingleFunctorIso (continuousModuleRes.{0, u + 1, u + 1} Λ
+          (CategoryTheory.Functor.mapDerivedCategoryPlusSingleFunctorIso (continuousModuleRes.{0, u + 1, u + 1} Λ
             (perfectClosureModelFundamentalGroupMap B X f K y)) 0) _ ≪≫
         Functor.associator _ _ _)
 
@@ -482,8 +484,8 @@ action: `RH⁰(π₁(X_k̄, η̄), M) ≅ RΓ^{Gal}(X_k̄, ℱ_ρ)` in the deriv
 `Λ`-modules with continuous `Aut(k̄/k)`-action, natural in `(M, ρ)`, for an arbitrary base \
 field `k`"]
 def geometricGaloisDerivedKernelInvariantsIsoOfAlgClosure (hΛ : IsUnit ((Nat.card Λ : ℕ) : k))
-    (hP : ¬ ∃ e : fieldBaseChange (Over.mk f) K ≅ projectiveSpaceOver 1 (Spec (.of K)),
-      e.hom ≫ (projectiveSpaceOver 1 (Spec (.of K)) ↘ Spec (.of K)) =
+    (hP : ¬ ∃ e : fieldBaseChange (Over.mk f) K ≅ projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of K)),
+      e.hom ≫ (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of K)) ↘ AlgebraicGeometry.Spec (.of K)) =
         pullback.snd (Over.mk f).hom (specAlgebraMap k K)) :
     geometricGaloisDerivedInvariantsOfAlgClosure B X f K y Λ ≅
       perfectClosureGaloisDerivedSections B X f K y Λ :=
@@ -493,3 +495,4 @@ def geometricGaloisDerivedKernelInvariantsIsoOfAlgClosure (hΛ : IsUnit ((Nat.ca
 end AlgebraicGeometry
 
 end
+end Stacks

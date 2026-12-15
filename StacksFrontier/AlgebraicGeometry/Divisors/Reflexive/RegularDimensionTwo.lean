@@ -39,9 +39,10 @@ equivalence is stated over by the bridge lemmas of `Stacks.StalkFreeBridge`.
 * [Stacks Project, Tag 0B3N](https://stacks.math.columbia.edu/tag/0B3N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveEquivalence
 open Stacks.AlgebraicGeometry.ReflexiveModules
 
@@ -148,21 +149,22 @@ theorem Module.free_of_isReflexive_of_ringKrullDim_le_two {R M : Type*} [CommRin
     exact regular_mcm_free R M hMCM
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0B3N.** A coherent module on a regular scheme of dimension at most
 two is reflexive precisely when it is finite locally free. -/
 @[stacks 0B3N]
-theorem isReflexive_iff_isFiniteLocallyFree_of_isRegular_of_dim_le_two (X : Scheme.{u})
+theorem isReflexive_iff_isFiniteLocallyFree_of_isRegular_of_dim_le_two (X : AlgebraicGeometry.Scheme.{u})
     (hX : IsRegular X) (hXdim : topologicalKrullDim X ≤ 2) (F : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] :
+    [Root.SheafOfModules.IsCoherent F] :
     IsReflexive F ↔ SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) F := by
   have hreg := ((isRegular_tfae X).out 1 2 rfl rfl).mp hX
-  let : IsLocallyNoetherian X := hreg.1
-  let : F.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent F
-  let : F.IsFiniteType := _root_.IsCoherent.toIsFiniteType F
-  let : F.IsFinitePresentation := _root_.isFinitePresentation_of_isCoherent F
-  let : _root_.SheafOfModules.IsCoherent (dualSheaf F) := isCoherent_dualSheaf F
-  let : (dualSheaf F).IsFinitePresentation := _root_.isFinitePresentation_of_isCoherent _
+  let : AlgebraicGeometry.IsLocallyNoetherian X := hreg.1
+  let : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
+  let : F.IsFiniteType := IsCoherent.toIsFiniteType F
+  let : F.IsFinitePresentation := isFinitePresentation_of_isCoherent F
+  let : Root.SheafOfModules.IsCoherent (dualSheaf F) := isCoherent_dualSheaf F
+  let : (dualSheaf F).IsFinitePresentation := isFinitePresentation_of_isCoherent _
   have hstalkdim (x : X) : ringKrullDim (X.presheaf.stalk x) ≤ 2 :=
     (le_iSup (fun y : X => ringKrullDim (X.presheaf.stalk y)) x).trans
       ((topologicalKrullDim_eq_iSup_krullDimOfRing_stalk X).symm.le.trans hXdim)
@@ -189,3 +191,4 @@ theorem isReflexive_iff_isFiniteLocallyFree_of_isRegular_of_dim_le_two (X : Sche
 end AlgebraicGeometry
 
 end
+end Stacks

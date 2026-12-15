@@ -51,13 +51,15 @@ the two kernels are summed, which keeps the ideals compatible with restriction.
 * [Stacks Project, Tag 0AIW](https://stacks.math.columbia.edu/tag/0AIW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.LocallyTopologicallyRingedSpace
+open scoped _root_.AlgebraicGeometry
 
 /-- A fundamental system of ideals of definition over a class `𝒜` of opens is one over every
 subclass `𝒜'`: both conditions are asked of each open of the class. -/
@@ -69,8 +71,9 @@ theorem IsFundamentalSystemOfIdealsOfDefinitionOn.mono {X : LTRS.{u}} {𝒮 : Se
 end AlgebraicGeometry.LocallyTopologicallyRingedSpace
 
 namespace AlgebraicGeometry.TwistedDouble
+open scoped _root_.AlgebraicGeometry
 
-open LocallyTopologicallyRingedSpace PowerSeriesFormalSpectrum IsLocalRing
+open LocallyTopologicallyRingedSpace PowerSeriesFormalSpectrum _root_.IsLocalRing
 
 open PowerSeries (X C)
 
@@ -330,3 +333,4 @@ theorem exists_isFundamentalSystemOfIdealsOfDefinitionOn :
 end AlgebraicGeometry.TwistedDouble
 
 end
+end Stacks

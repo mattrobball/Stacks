@@ -109,8 +109,8 @@ separate statement and is not proved here either.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -170,7 +170,7 @@ obtained the same way, inline, where they are used). -/
 
 /-- Derived global sections `RΓ(Spec R, -)` on `D_QCoh(𝒪_{Spec R})` is an additive functor. -/
 theorem derivedGlobalSectionsQuasicoherent_additive (R : CommRingCat.{u}) :
-    (derivedGlobalSectionsQuasicoherent R).Additive := inferInstance
+    (AlgebraicGeometry.derivedGlobalSectionsQuasicoherent R).Additive := inferInstance
 
 /-! ### The base field in degree zero -/
 
@@ -182,7 +182,7 @@ abbrev baseFieldComplex (k : Type u) [Field k] : DerivedCategory (ModuleCat.{u} 
 zero.** On cochain complexes `~` commutes with the single-complex functor, and `R̃ = 𝒪_{Spec R}`
 on the nose. -/
 def derivedTildeBaseFieldIso (k : Type u) [Field k] :
-    ((derivedTilde (CommRingCat.of k)).obj (baseFieldComplex k)).obj ≅
+    ((AlgebraicGeometry.derivedTilde (CommRingCat.of k)).obj (baseFieldComplex k)).obj ≅
       (Stacks.Duality.DerivedPushforward.derivedStructureSheaf
         (Spec (CommRingCat.of k))).obj :=
   letI : (tilde.functor (CommRingCat.of k)).Additive :=
@@ -196,14 +196,14 @@ def derivedTildeBaseFieldIso (k : Type u) [Field k] :
 adjunction of [Stacks, Tag 06Z0] is invertible, and `𝒪_{Spec k}` in degree zero is the derived
 sheafification of `k` in degree zero. -/
 def derivedGlobalSectionsStructureSheafIso (k : Type u) [Field k] :
-    (derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).obj
+    (AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).obj
         (Stacks.Duality.DerivedPushforward.derivedStructureSheaf
           (Spec (CommRingCat.of k))) ≅
       baseFieldComplex k :=
-  have := isIso_derivedTildeGlobalSectionsAdjunction_unit (CommRingCat.of k)
-  ((derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of k)))).mapIso
+  have := AlgebraicGeometry.isIso_derivedTildeGlobalSectionsAdjunction_unit (CommRingCat.of k)
+  ((AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of k)))).mapIso
       (derivedTildeBaseFieldIso k)).symm ≪≫
-    (asIso ((derivedTildeGlobalSectionsAdjunction (CommRingCat.of k)).val.unit.app
+    (asIso ((AlgebraicGeometry.derivedTildeGlobalSectionsAdjunction (CommRingCat.of k)).val.unit.app
       (baseFieldComplex k))).symm
 
 /-! ### The dualizing complex -/
@@ -216,7 +216,7 @@ adjoint, the twisted inverse image `f^×`. -/
 instance isLeftAdjoint_quasiCoherentDerivedPushforward_overField :
     (quasiCoherentDerivedPushforward f
         (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).IsLeftAdjoint :=
-  isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward f
+  AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward f
 
 /-- **The dualizing complex `ω_X^• = f^×(𝒪_{Spec k})`** of [Stacks, Tag 0BS2]: the twisted
 inverse image of the structure sheaf of `Spec k`, placed in degree zero. -/
@@ -228,7 +228,7 @@ def dualizingComplexOverField : quasiCoherentDerivedCategory X :=
 degree-`i` cohomology of `RΓ(X, K)`, a `k`-vector space. -/
 abbrev derivedCohomologyOverField (K : DerivedCategory X.Modules) (i : ℤ) : ModuleCat.{u} k :=
   (DerivedCategory.homologyFunctor (ModuleCat.{u} k) i).obj
-    ((derivedGlobalSectionsOver f).obj K)
+    ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj K)
 
 /-! ### The duality in degree zero -/
 
@@ -278,16 +278,16 @@ def dualityStepSections (K : quasiCoherentDerivedCategory X) :
     ((quasiCoherentDerivedPushforward f
         (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).obj K ⟶
         Stacks.Duality.DerivedPushforward.derivedStructureSheaf (Spec (CommRingCat.of k))) ≃+
-      ((derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).obj
+      ((AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).obj
           ((quasiCoherentDerivedPushforward f
               (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).obj K) ⟶
-        (derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).obj
+        (AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).obj
           (Stacks.Duality.DerivedPushforward.derivedStructureSheaf
             (Spec (CommRingCat.of k)))) :=
   letI := derivedGlobalSectionsQuasicoherent_additive (CommRingCat.of k)
-  letI := derivedGlobalSectionsQuasicoherent_isEquivalence (CommRingCat.of k)
+  letI := AlgebraicGeometry.derivedGlobalSectionsQuasicoherent_isEquivalence (CommRingCat.of k)
   fullyFaithfulHomAddEquiv (Functor.FullyFaithful.ofFullyFaithful
-    (derivedGlobalSectionsQuasicoherent (CommRingCat.of k))) _ _
+    (AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of k))) _ _
 
 /-- `dualityStepSections` sends `v` to `RΓ(Spec k, v)`. -/
 theorem dualityStepSections_apply (K : quasiCoherentDerivedCategory X)
@@ -295,20 +295,20 @@ theorem dualityStepSections_apply (K : quasiCoherentDerivedCategory X)
         (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).obj K ⟶
       Stacks.Duality.DerivedPushforward.derivedStructureSheaf (Spec (CommRingCat.of k))) :
     dualityStepSections f K v =
-      (derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).map v := rfl
+      (AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).map v := rfl
 
 /-- Step four of the duality: the two identifications `RΓ(Spec k, Rf_* K) = RΓ(X, K)` of
 [Stacks, Tag 0D5W] and `RΓ(Spec k, 𝒪_{Spec k}) = k` of [Stacks, Tag 06Z0]. -/
 def dualityStepCompare (K : quasiCoherentDerivedCategory X) :
-    ((derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).obj
+    ((AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).obj
           ((quasiCoherentDerivedPushforward f
               (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).obj K) ⟶
-        (derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).obj
+        (AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).obj
           (Stacks.Duality.DerivedPushforward.derivedStructureSheaf
             (Spec (CommRingCat.of k)))) ≃+
-      DerivedCategory.Ext ((derivedGlobalSectionsOver f).obj K.obj) (baseFieldComplex k) 0 :=
+      CategoryTheory.DerivedCategory.Ext ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj K.obj) (baseFieldComplex k) 0 :=
   homCongrAddEquiv
-    ((derivedGlobalSectionsOverIsoDerivedPushforwardOfField k f).app K.obj).symm
+    ((AlgebraicGeometry.derivedGlobalSectionsOverIsoDerivedPushforwardOfField k f).app K.obj).symm
     (derivedGlobalSectionsStructureSheafIso k ≪≫
       ((shiftFunctorZero (DerivedCategory (ModuleCat.{u} k)) ℤ).app
         (baseFieldComplex k)).symm)
@@ -316,7 +316,7 @@ def dualityStepCompare (K : quasiCoherentDerivedCategory X) :
 /-- The comparison at the target of the duality: `RΓ(Spec k, 𝒪_{Spec k}) = k`, read in the
 degree-zero shift in which `Ext^0` is written. -/
 def dualityBaseIso :
-    (derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).obj
+    (AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).obj
         (Stacks.Duality.DerivedPushforward.derivedStructureSheaf
           (Spec (CommRingCat.of k))) ≅
       (shiftFunctor (DerivedCategory (ModuleCat.{u} k)) (0 : ℤ)).obj (baseFieldComplex k) :=
@@ -326,14 +326,14 @@ def dualityBaseIso :
 /-- `dualityStepCompare` sends `w` to `w` preceded by the Leray comparison
 `RΓ(X, K) ⟶ RΓ(Spec k, Rf_* K)` and followed by `dualityBaseIso`. -/
 theorem dualityStepCompare_apply (K : quasiCoherentDerivedCategory X)
-    (w : (derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).obj
+    (w : (AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).obj
         ((quasiCoherentDerivedPushforward f
             (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).obj K) ⟶
-      (derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).obj
+      (AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).obj
         (Stacks.Duality.DerivedPushforward.derivedStructureSheaf
           (Spec (CommRingCat.of k)))) :
     dualityStepCompare f K w =
-      (derivedGlobalSectionsOverIsoDerivedPushforwardOfField k f).hom.app K.obj ≫ w ≫
+      (AlgebraicGeometry.derivedGlobalSectionsOverIsoDerivedPushforwardOfField k f).hom.app K.obj ≫ w ≫
         (dualityBaseIso (k := k)).hom :=
   homCongrAddEquiv_apply _ _ w
 
@@ -341,13 +341,13 @@ theorem dualityStepCompare_apply (K : quasiCoherentDerivedCategory X)
 sections of that morphism, pushed to the base. -/
 theorem derivedGlobalSectionsQuasicoherent_map_pushforward_qcohHom
     {K L : quasiCoherentDerivedCategory X} (h : K.obj ⟶ L.obj) :
-    (derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).map
+    (AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).map
         ((quasiCoherentDerivedPushforward f
             (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).map
           (qcohHom h)) =
       (Stacks.Duality.derivedPushforward f ⋙
-        derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of k)))).map h :=
-  congrArg (fun m => (derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of k)))).map
+        AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of k)))).map h :=
+  congrArg (fun m => (AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of k)))).map
     ((Stacks.Duality.derivedPushforward f).map m)) (ι_map_qcohHom h)
 
 /-- **The duality in degree zero, before passing to homology**: for `K` with quasi-coherent
@@ -358,7 +358,7 @@ cohomology,
 This is the composite of the four steps above. -/
 def dualityDerivedHomAddEquiv (K : quasiCoherentDerivedCategory X) :
     (K.obj ⟶ (dualizingComplexOverField f).obj) ≃+
-      DerivedCategory.Ext ((derivedGlobalSectionsOver f).obj K.obj) (baseFieldComplex k) 0 :=
+      CategoryTheory.DerivedCategory.Ext ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj K.obj) (baseFieldComplex k) 0 :=
   (dualityStepSubcategory f K).trans <| (dualityStepAdjunction f K).trans <|
     (dualityStepSections f K).trans (dualityStepCompare f K)
 
@@ -380,7 +380,7 @@ def dualityAddEquivZero (K : quasiCoherentDerivedCategory X) :
     Module.injective_object_of_injective_module k _
   (dualityDerivedHomAddEquiv f K).trans <|
     DerivedCategory.homologyMapToInjectiveEquivAnyModel
-      ((derivedGlobalSectionsOver f).obj K.obj) (ModuleCat.of k k) 0
+      ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj K.obj) (ModuleCat.of k k) 0
 
 /-! ### Naturality in degree zero -/
 
@@ -411,53 +411,53 @@ theorem dualityStepSections_naturality (K L : quasiCoherentDerivedCategory X) (q
     dualityStepSections f K
         ((quasiCoherentDerivedPushforward f
             (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).map q ≫ w) =
-      (derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).map
+      (AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).map
           ((quasiCoherentDerivedPushforward f
               (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).map q) ≫
         dualityStepSections f L w :=
-  (derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).map_comp _ _
+  (AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).map_comp _ _
 
 /-- The Leray comparison of [Stacks, Tag 0D5W] over a field is natural on morphisms of
 `D_QCoh(𝒪_X)`. -/
 theorem dualityLeray_square {K L : quasiCoherentDerivedCategory X} (h : K.obj ⟶ L.obj) :
-    (derivedGlobalSectionsOver f).map h ≫
-        (derivedGlobalSectionsOverIsoDerivedPushforwardOfField k f).hom.app L.obj =
-      (derivedGlobalSectionsOverIsoDerivedPushforwardOfField k f).hom.app K.obj ≫
-        (derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).map
+    (AlgebraicGeometry.derivedGlobalSectionsOver f).map h ≫
+        (AlgebraicGeometry.derivedGlobalSectionsOverIsoDerivedPushforwardOfField k f).hom.app L.obj =
+      (AlgebraicGeometry.derivedGlobalSectionsOverIsoDerivedPushforwardOfField k f).hom.app K.obj ≫
+        (AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).map
         ((quasiCoherentDerivedPushforward f
             (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).map
           (qcohHom h)) := by
   rw [derivedGlobalSectionsQuasicoherent_map_pushforward_qcohHom]
-  exact (derivedGlobalSectionsOverIsoDerivedPushforwardOfField k f).hom.naturality h
+  exact (AlgebraicGeometry.derivedGlobalSectionsOverIsoDerivedPushforwardOfField k f).hom.naturality h
 
 /-- Step four of the duality turns precomposition with `RΓ(Spec k, Rf_* h)` into precomposition
 with `RΓ(X, h)`. -/
 theorem dualityStepCompare_naturality (K L : quasiCoherentDerivedCategory X)
     (h : K.obj ⟶ L.obj)
-    (w : (derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).obj
+    (w : (AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).obj
         ((quasiCoherentDerivedPushforward f
             (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).obj L) ⟶
-      (derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).obj
+      (AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).obj
         (Stacks.Duality.DerivedPushforward.derivedStructureSheaf
           (Spec (CommRingCat.of k)))) :
     dualityStepCompare f K
-        ((derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).map
+        ((AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of k)).map
         ((quasiCoherentDerivedPushforward f
             (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).map
           (qcohHom h)) ≫ w) =
-      (derivedGlobalSectionsOver f).map h ≫ dualityStepCompare f L w :=
+      (AlgebraicGeometry.derivedGlobalSectionsOver f).map h ≫ dualityStepCompare f L w :=
   (dualityStepCompare_apply f K _).trans <|
     (comp_square_assoc _ _ _ _ _ _ (dualityLeray_square f h)).trans
-      (congrArg (fun z => (derivedGlobalSectionsOver f).map h ≫ z)
+      (congrArg (fun z => (AlgebraicGeometry.derivedGlobalSectionsOver f).map h ≫ z)
         (dualityStepCompare_apply f L w).symm)
 
 /-- **The degree-zero duality is natural in `K`.** -/
 theorem dualityDerivedHomAddEquiv_naturality (K L : quasiCoherentDerivedCategory X)
     (g : K.obj ⟶ L.obj) (α : L.obj ⟶ (dualizingComplexOverField f).obj) :
     dualityDerivedHomAddEquiv f K (g ≫ α) =
-      (derivedGlobalSectionsOver f).map g ≫ dualityDerivedHomAddEquiv f L α := by
+      (AlgebraicGeometry.derivedGlobalSectionsOver f).map g ≫ dualityDerivedHomAddEquiv f L α := by
   refine (dualityDerivedHomAddEquiv_apply f K (g ≫ α)).trans ?_
-  refine Eq.trans ?_ (congrArg (fun z => (derivedGlobalSectionsOver f).map g ≫ z)
+  refine Eq.trans ?_ (congrArg (fun z => (AlgebraicGeometry.derivedGlobalSectionsOver f).map g ≫ z)
     (dualityDerivedHomAddEquiv_apply f L α).symm)
   exact (congrArg (fun q => dualityStepCompare f K
         (dualityStepSections f K (dualityStepAdjunction f K q)))
@@ -476,20 +476,20 @@ theorem dualityAddEquivZero_naturality (K L : quasiCoherentDerivedCategory X)
     (g : K.obj ⟶ L.obj) (α : L.obj ⟶ (dualizingComplexOverField f).obj) :
     dualityAddEquivZero f K (g ≫ α) =
       (DerivedCategory.homologyFunctor (ModuleCat.{u} k) 0).map
-          ((derivedGlobalSectionsOver f).map g) ≫ dualityAddEquivZero f L α := by
+          ((AlgebraicGeometry.derivedGlobalSectionsOver f).map g) ≫ dualityAddEquivZero f L α := by
   -- the base field is an injective object of `ModuleCat k`: a field is a semisimple ring
   let : Injective (ModuleCat.of k k) :=
     let : Module.Injective k k := Module.injective_of_isSemisimpleRing k _
     Module.injective_object_of_injective_module k _
   change DerivedCategory.homologyMapToInjectiveEquivAnyModel
-      ((derivedGlobalSectionsOver f).obj K.obj) (ModuleCat.of k k) 0
+      ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj K.obj) (ModuleCat.of k k) 0
       (dualityDerivedHomAddEquiv f K (g ≫ α)) = _
   exact (congrArg (fun q => DerivedCategory.homologyMapToInjectiveEquivAnyModel
-        ((derivedGlobalSectionsOver f).obj K.obj) (ModuleCat.of k k) 0 q)
+        ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj K.obj) (ModuleCat.of k k) 0 q)
       (dualityDerivedHomAddEquiv_naturality f K L g α)).trans
     (DerivedCategory.homologyMapToInjectiveEquivAnyModel_naturality
-      ((derivedGlobalSectionsOver f).obj L.obj) ((derivedGlobalSectionsOver f).obj K.obj)
-      (ModuleCat.of k k) 0 ((derivedGlobalSectionsOver f).map g)
+      ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj L.obj) ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj K.obj)
+      (ModuleCat.of k k) 0 ((AlgebraicGeometry.derivedGlobalSectionsOver f).map g)
       (dualityDerivedHomAddEquiv f L α))
 
 /-! ### The trace, and the duality as pairing against it -/
@@ -507,7 +507,7 @@ theorem dualityAddEquivZero_apply (K : quasiCoherentDerivedCategory X)
     (u : K.obj ⟶ (dualizingComplexOverField f).obj) :
     dualityAddEquivZero f K u =
       (DerivedCategory.homologyFunctor (ModuleCat.{u} k) 0).map
-        ((derivedGlobalSectionsOver f).map u) ≫ dualityTrace f :=
+        ((AlgebraicGeometry.derivedGlobalSectionsOver f).map u) ≫ dualityTrace f :=
   (congrArg (fun z => dualityAddEquivZero f K z) (Category.comp_id u).symm).trans
     (dualityAddEquivZero_naturality f K (dualizingComplexOverField f) u
       (𝟙 (dualizingComplexOverField f).obj))
@@ -536,10 +536,10 @@ sections commute with the shift, and the degree-zero cohomology of a shifted com
 `k`-modules is the shifted cohomology. -/
 def derivedCohomologyShiftNatIso (j : ℤ) :
     shiftFunctor (DerivedCategory X.Modules) j ⋙
-        (derivedGlobalSectionsOver f ⋙ DerivedCategory.homologyFunctor (ModuleCat.{u} k) 0) ≅
-      derivedGlobalSectionsOver f ⋙ DerivedCategory.homologyFunctor (ModuleCat.{u} k) j :=
+        (AlgebraicGeometry.derivedGlobalSectionsOver f ⋙ DerivedCategory.homologyFunctor (ModuleCat.{u} k) 0) ≅
+      AlgebraicGeometry.derivedGlobalSectionsOver f ⋙ DerivedCategory.homologyFunctor (ModuleCat.{u} k) j :=
   (Functor.associator _ _ _).symm ≪≫
-    Functor.isoWhiskerRight ((derivedGlobalSectionsOver f).commShiftIso j) _ ≪≫
+    Functor.isoWhiskerRight ((AlgebraicGeometry.derivedGlobalSectionsOver f).commShiftIso j) _ ≪≫
     Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _ (homologyShiftNatIso (k := k) j)
 
@@ -551,7 +551,7 @@ def derivedCohomologyShiftIso (K : DerivedCategory X.Modules) (j : ℤ) :
 /-- The shift adjunction `⟦-i⟧ ⊣ ⟦i⟧` on `D(𝒪_X)`, which reads `Ext^i` as a Hom out of a
 shift: `Ext^i_X(K, ω_X^•) = Hom_{D(𝒪_X)}(K⟦-i⟧, ω_X^•)`. -/
 def dualityStepShift (K : quasiCoherentDerivedCategory X) (i : ℤ) :
-    DerivedCategory.Ext K.obj (dualizingComplexOverField f).obj i ≃+
+    CategoryTheory.DerivedCategory.Ext K.obj (dualizingComplexOverField f).obj i ≃+
       (K.obj⟦-i⟧ ⟶ (dualizingComplexOverField f).obj) :=
   letI : (shiftEquiv' (DerivedCategory X.Modules) (-i) i (by omega)).functor.Additive :=
     inferInstanceAs (shiftFunctor (DerivedCategory X.Modules) (-i)).Additive
@@ -561,7 +561,7 @@ def dualityStepShift (K : quasiCoherentDerivedCategory X) (i : ℤ) :
 /-- The shift adjunction turns precomposition with `g` into precomposition with `g⟦-i⟧`. -/
 theorem dualityStepShift_naturality (K L : quasiCoherentDerivedCategory X) (i : ℤ)
     (g : K.obj ⟶ L.obj)
-    (α : DerivedCategory.Ext L.obj (dualizingComplexOverField f).obj i) :
+    (α : CategoryTheory.DerivedCategory.Ext L.obj (dualizingComplexOverField f).obj i) :
     dualityStepShift f K i (g ≫ α) =
       (shiftFunctor (DerivedCategory X.Modules) (-i)).map g ≫ dualityStepShift f L i α :=
   (shiftEquiv' (DerivedCategory X.Modules) (-i) i
@@ -581,7 +581,7 @@ used, the identification being, as the source says, a matter of the construction
 `Stacks.Duality.extDualityAddEquivOfIsProper` is the statement at the source's own hypotheses. -/
 @[stacks 0BS2 "clause (4)"]
 def extDualityAddEquiv (K : quasiCoherentDerivedCategory X) (i : ℤ) :
-    DerivedCategory.Ext K.obj (dualizingComplexOverField f).obj i ≃+
+    CategoryTheory.DerivedCategory.Ext K.obj (dualizingComplexOverField f).obj i ≃+
       (derivedCohomologyOverField f K.obj (-i) ⟶ ModuleCat.of k k) :=
   (dualityStepShift f K i).trans <|
     (dualityAddEquivZero f (shiftQuasiCoherent K (-i))).trans <|
@@ -590,7 +590,7 @@ def extDualityAddEquiv (K : quasiCoherentDerivedCategory X) (i : ℤ) :
 /-- `extDualityAddEquiv` is the shift adjunction, followed by the degree-zero duality at
 `K⟦-i⟧`, followed by precomposition with `H^{-i}(X, K) = H^0(X, K⟦-i⟧)`. -/
 theorem extDualityAddEquiv_apply (K : quasiCoherentDerivedCategory X) (i : ℤ)
-    (α : DerivedCategory.Ext K.obj (dualizingComplexOverField f).obj i) :
+    (α : CategoryTheory.DerivedCategory.Ext K.obj (dualizingComplexOverField f).obj i) :
     extDualityAddEquiv f K i α =
       precompAddEquiv (derivedCohomologyShiftIso f K.obj (-i))
         (dualityAddEquivZero f (shiftQuasiCoherent K (-i)) (dualityStepShift f K i α)) := rfl
@@ -601,14 +601,14 @@ postcomposition with `H^{-i}(X, g)`. -/
 @[stacks 0BS2 "clause (4): naturality"]
 theorem extDualityAddEquiv_naturality (K L : quasiCoherentDerivedCategory X) (i : ℤ)
     (g : K.obj ⟶ L.obj)
-    (α : DerivedCategory.Ext L.obj (dualizingComplexOverField f).obj i) :
+    (α : CategoryTheory.DerivedCategory.Ext L.obj (dualizingComplexOverField f).obj i) :
     extDualityAddEquiv f K i (g ≫ α) =
       (DerivedCategory.homologyFunctor (ModuleCat.{u} k) (-i)).map
-          ((derivedGlobalSectionsOver f).map g) ≫ extDualityAddEquiv f L i α := by
+          ((AlgebraicGeometry.derivedGlobalSectionsOver f).map g) ≫ extDualityAddEquiv f L i α := by
   refine (extDualityAddEquiv_apply f K i (g ≫ α)).trans ?_
   refine Eq.trans ?_ (congrArg (fun z =>
       (DerivedCategory.homologyFunctor (ModuleCat.{u} k) (-i)).map
-        ((derivedGlobalSectionsOver f).map g) ≫ z) (extDualityAddEquiv_apply f L i α).symm)
+        ((AlgebraicGeometry.derivedGlobalSectionsOver f).map g) ≫ z) (extDualityAddEquiv_apply f L i α).symm)
   refine (congrArg (fun q => precompAddEquiv (derivedCohomologyShiftIso f K.obj (-i))
       (dualityAddEquivZero f (shiftQuasiCoherent K (-i)) q))
     (dualityStepShift_naturality f K L i g α)).trans ?_
@@ -618,7 +618,7 @@ theorem extDualityAddEquiv_naturality (K L : quasiCoherentDerivedCategory X) (i 
       (dualityStepShift f L i α))).trans ?_
   exact (Category.assoc (derivedCohomologyShiftIso f K.obj (-i)).inv
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} k) 0).map
-        ((derivedGlobalSectionsOver f).map
+        ((AlgebraicGeometry.derivedGlobalSectionsOver f).map
           ((shiftFunctor (DerivedCategory X.Modules) (-i)).map g)))
       (dualityAddEquivZero f (shiftQuasiCoherent L (-i)) (dualityStepShift f L i α))).symm.trans <|
     (congrArg (fun z => z ≫ dualityAddEquivZero f (shiftQuasiCoherent L (-i))
@@ -626,7 +626,7 @@ theorem extDualityAddEquiv_naturality (K L : quasiCoherentDerivedCategory X) (i 
       ((derivedCohomologyShiftNatIso f (-i)).inv.naturality g).symm).trans
     (Category.assoc
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} k) (-i)).map
-        ((derivedGlobalSectionsOver f).map g))
+        ((AlgebraicGeometry.derivedGlobalSectionsOver f).map g))
       (derivedCohomologyShiftIso f L.obj (-i)).inv
       (dualityAddEquivZero f (shiftQuasiCoherent L (-i)) (dualityStepShift f L i α)))
 
@@ -635,11 +635,11 @@ read through the shift adjunction as a map `K⟦-i⟧ ⟶ ω_X^•`, goes to `H^
 followed by `Stacks.Duality.dualityTrace`, precomposed with the shift comparison
 `H^{-i}(X, K) = H^0(X, K⟦-i⟧)`. -/
 theorem extDualityAddEquiv_apply_trace (K : quasiCoherentDerivedCategory X) (i : ℤ)
-    (α : DerivedCategory.Ext K.obj (dualizingComplexOverField f).obj i) :
+    (α : CategoryTheory.DerivedCategory.Ext K.obj (dualizingComplexOverField f).obj i) :
     extDualityAddEquiv f K i α =
       (derivedCohomologyShiftIso f K.obj (-i)).inv ≫
         (DerivedCategory.homologyFunctor (ModuleCat.{u} k) 0).map
-          ((derivedGlobalSectionsOver f).map (dualityStepShift f K i α)) ≫ dualityTrace f :=
+          ((AlgebraicGeometry.derivedGlobalSectionsOver f).map (dualityStepShift f K i α)) ≫ dualityTrace f :=
   (extDualityAddEquiv_apply f K i α).trans <|
     congrArg (fun z => (derivedCohomologyShiftIso f K.obj (-i)).inv ≫ z)
       (dualityAddEquivZero_apply f (shiftQuasiCoherent K (-i)) (dualityStepShift f K i α))
@@ -651,7 +651,7 @@ along the canonical isomorphisms on the two sides: the shift adjunction
 `H^{-i}(X, K) = H^0(X, K⟦-i⟧)` of `Stacks.Duality.derivedCohomologyShiftNatIso` on the right. -/
 @[stacks 0BS2 "clause (4): compatibility with the shift"]
 theorem extDualityAddEquiv_shift (K : quasiCoherentDerivedCategory X) (i : ℤ)
-    (α : DerivedCategory.Ext K.obj (dualizingComplexOverField f).obj i) :
+    (α : CategoryTheory.DerivedCategory.Ext K.obj (dualizingComplexOverField f).obj i) :
     extDualityAddEquiv f K i α =
       (derivedCohomologyShiftIso f K.obj (-i)).inv ≫
         dualityAddEquivZero f (shiftQuasiCoherent K (-i)) (dualityStepShift f K i α) :=
@@ -667,7 +667,7 @@ this clause. -/
 def extDualityAddEquivOfIsProper {k : Type u} [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (CommRingCat.of k)) [IsProper f] (K : quasiCoherentDerivedCategory X)
     (i : ℤ) :
-    DerivedCategory.Ext K.obj (dualizingComplexOverField f).obj i ≃+
+    CategoryTheory.DerivedCategory.Ext K.obj (dualizingComplexOverField f).obj i ≃+
       (derivedCohomologyOverField f K.obj (-i) ⟶ ModuleCat.of k k) :=
   extDualityAddEquiv f K i
 
@@ -679,7 +679,7 @@ The left-hand side is the hypercohomology `H^i(X, ω_X^•)` of the dualizing co
 the source displays; identifying it with cohomology of the structure sheaf is
 `AlgebraicGeometry.derivedHomStructureSheafEquivCohomology`. -/
 def extDualityAddEquivStructureSheaf (i : ℤ) :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
         (Stacks.Duality.DerivedPushforward.derivedStructureSheaf X).obj
         (dualizingComplexOverField f).obj i ≃+
       (derivedCohomologyOverField f

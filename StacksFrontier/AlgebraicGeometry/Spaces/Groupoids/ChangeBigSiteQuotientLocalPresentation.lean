@@ -34,17 +34,19 @@ inclusion is continuous — gives the form in which the arguments of Stacks 04WX
 * [Stacks Project, Tag 04WX](https://stacks.math.columbia.edu/tag/04WX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 section Presentations
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {Bs : AlgebraicSpaces C S hS}
 
 /-- **Every object of a fibre of the quotient stack is presented by a point of the object space,
@@ -55,18 +57,18 @@ theorem exists_covering_presented (G : GroupoidInAlgebraicSpaces C S hS Bs)
     ∃ R ∈ BigFppfOver.topology C S hS T,
       ∀ ⦃W : BigFppfOver C S hS⦄ ⦃d : W ⟶ T⦄, R.arrows d →
         ∃ w : G.objects.obj.obj (op W),
-          Nonempty (Functor.FiberIso (presentedFiber G W w)
-            (Functor.pullbackFiber (quotientStack G).p z d)) := by
+          Nonempty (CategoryTheory.Functor.FiberIso (presentedFiber G W w)
+            (CategoryTheory.Functor.pullbackFiber (quotientStack G).p z d)) := by
   obtain ⟨R, hR, hess⟩ := essImage_toQuotientStack G T z
   refine ⟨R, hR, ?_⟩
   intro W d hd
   obtain ⟨c, ⟨e⟩⟩ := hess hd
   obtain ⟨w, rfl⟩ := exists_prestackPoint G W c
-  exact ⟨w, ⟨(Functor.FiberIso.ofEq (fiberMapObj_prestackPoint G W w)).symm.trans e⟩⟩
+  exact ⟨w, ⟨(CategoryTheory.Functor.FiberIso.ofEq (fiberMapObj_prestackPoint G W w)).symm.trans e⟩⟩
 
 end Presentations
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S) {Bs : AlgebraicSpaces B S hS}
   (G : GroupoidInAlgebraicSpaces B S hS Bs)
 
@@ -79,11 +81,11 @@ theorem exists_presented_pair (x y : (quotientStack G).obj)
     ∃ R ∈ BigFppfOver.topology B S hS ((quotientStack G).p.obj x),
       ∀ ⦃W : BigFppfOver B S hS⦄ ⦃d : W ⟶ (quotientStack G).p.obj x⦄, R.arrows d →
         ∃ a a' : G.objects.obj.obj (op W),
-          Nonempty (Functor.FiberIso (presentedFiber G W a)
-            (Functor.pullbackFiber (quotientStack G).p
+          Nonempty (CategoryTheory.Functor.FiberIso (presentedFiber G W a)
+            (CategoryTheory.Functor.pullbackFiber (quotientStack G).p
               (Functor.Fiber.mk (rfl : (quotientStack G).p.obj x = _)) d)) ∧
-          Nonempty (Functor.FiberIso (presentedFiber G W a')
-            (Functor.pullbackFiber (quotientStack G).p
+          Nonempty (CategoryTheory.Functor.FiberIso (presentedFiber G W a')
+            (CategoryTheory.Functor.pullbackFiber (quotientStack G).p
               (Functor.Fiber.mk (rfl : (quotientStack G).p.obj y = _)) (d ≫ b))) := by
   obtain ⟨R₁, hR₁, hspec₁⟩ := exists_covering_presented G ((quotientStack G).p.obj x)
     (Functor.Fiber.mk (rfl : (quotientStack G).p.obj x = _))
@@ -114,24 +116,25 @@ theorem exists_covering_presented_pair (x y : (quotientStack G).obj)
         ∃ (W : BigFppfOver B S hS) (d : W ⟶ (quotientStack G).p.obj x)
           (χ : V₁ ⟶ (inclusionOver h S hS).obj W) (a a' : G.objects.obj.obj (op W)),
           β ≫ φ = χ ≫ (inclusionOver h S hS).map d ∧
-          Nonempty (Functor.FiberIso (presentedFiber G W a)
-            (Functor.pullbackFiber (quotientStack G).p
+          Nonempty (CategoryTheory.Functor.FiberIso (presentedFiber G W a)
+            (CategoryTheory.Functor.pullbackFiber (quotientStack G).p
               (Functor.Fiber.mk (rfl : (quotientStack G).p.obj x = _)) d)) ∧
-          Nonempty (Functor.FiberIso (presentedFiber G W a')
-            (Functor.pullbackFiber (quotientStack G).p
+          Nonempty (CategoryTheory.Functor.FiberIso (presentedFiber G W a')
+            (CategoryTheory.Functor.pullbackFiber (quotientStack G).p
               (Functor.Fiber.mk (rfl : (quotientStack G).p.obj y = _)) (d ≫ b))) := by
   have hcont : (inclusionOver h S hS).IsContinuous (BigFppfOver.topology B S hS)
       (BigFppfOver.topology B' S (largerContains h hS)) :=
     (inclusionOver_isMorphismOfSites (τ := .fppf) B B' h S hS).toIsContinuous
   obtain ⟨R, hR, hspec⟩ := exists_presented_pair B S hS G x y b
-  refine ⟨_, mem_pullback_functorPushforward (inclusionOver h S hS)
+  refine ⟨_, CategoryTheory.mem_pullback_functorPushforward (inclusionOver h S hS)
     (BigFppfOver.topology B S hS) (BigFppfOver.topology B' S (largerContains h hS)) hR φ, ?_⟩
   intro V₁ β hβ
   obtain ⟨W, d, χ, hd, hfac⟩ :=
-    exists_factorisation_of_mem_pullback_functorPushforward (inclusionOver h S hS) φ hβ
+    CategoryTheory.exists_factorisation_of_mem_pullback_functorPushforward (inclusionOver h S hS) φ hβ
   obtain ⟨a, a', ha, ha'⟩ := hspec hd
   exact ⟨W, d, χ, a, a', hfac, ha, ha'⟩
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

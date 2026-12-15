@@ -115,7 +115,7 @@ dimension of that point. -/
 theorem schemeDeltaDimension_integralComponentAt (q : X ⟶ C.S) [LocallyOfFiniteType q] (x : X) :
     schemeDeltaDimension C ((integralComponentAt x).subschemeι ≫ q) =
       ((relativeDimension C.dimensionFunction q x : ℤ) : EInt) := by
-  have _ : IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
+  have _ : AlgebraicGeometry.IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
   rw [schemeDeltaDimension_eq_genericPoint C ((integralComponentAt x).subschemeι ≫ q),
     relativeDimension_comp_closedImmersion]
   exact congrArg (fun z : ℤ ↦ (z : EInt))
@@ -133,7 +133,7 @@ def firstChernComponentCycleAt (x : X) : CycleGroup C q k :=
 /-- At the generic point of an integral closed subscheme of delta-dimension `k + 1`, the
 point-indexed component cycle is the component cycle of that subscheme. -/
 theorem firstChernComponentCycleAt_genericPointOf (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ q) = ((k + 1 : ℤ) : EInt)) :
     firstChernComponentCycleAt C q k chern (genericPointOf W hW) =
       firstChernComponentCycle C q k chern W hW hDim := by
@@ -165,7 +165,7 @@ def FirstChernCapCompatibleWithPushforward : Prop :=
 /-- The compatibility of the component rules along `p`, restated on integral closed subschemes of
 `X` instead of on points. -/
 theorem firstChernCapCompatibleWithPushforward_of_components
-    (h : ∀ (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (h : ∀ (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
       (hDim : schemeDeltaDimension C (W.subschemeι ≫ sX) = ((k + 1 : ℤ) : EInt)) (y : Y),
       (properPushforward C sX sY p hp k (firstChernComponentCycle C sX k chernX W hW hDim)).val y =
         pushforwardWeight C sX sY p (genericPointOf W hW) *
@@ -173,7 +173,7 @@ theorem firstChernCapCompatibleWithPushforward_of_components
             (p.base (genericPointOf W hW))).val y) :
     FirstChernCapCompatibleWithPushforward C sX sY p hp k chernX chernY := by
   intro x hdim y
-  have hW : IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
+  have hW : AlgebraicGeometry.IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
   have hDim : schemeDeltaDimension C ((integralComponentAt x).subschemeι ≫ sX) =
       ((k + 1 : ℤ) : EInt) := by
     rw [schemeDeltaDimension_integralComponentAt C sX x, hdim]

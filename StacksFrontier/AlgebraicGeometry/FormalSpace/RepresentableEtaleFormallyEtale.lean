@@ -42,15 +42,17 @@ to the presheaf represented by `T'`; that is `AlgebraicGeometry.Space.fibreProdu
 * [Stacks Project, Tag 0616](https://stacks.math.columbia.edu/tag/0616)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- An isomorphism of presheaves on the big fppf site of `S` is formally étale: the unique lift
 is the image of the given section of the target under the inverse. -/
@@ -101,8 +103,9 @@ theorem formallyEtale_of_isEtaleULift {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A representable étale morphism of fppf sheaves is formally étale.** Let `f : X ⟶ Y` be a
 morphism of fppf sheaves over `S` which is representable by algebraic spaces and étale. Then
@@ -128,13 +131,13 @@ theorem formallyEtale_hom_of_isRepresentableEtale {X Y : FppfSheaf B S hS} (f : 
   have hξ1 : ξ.app (op T') (ULift.up (𝟙 T')) = y := by
     simp [ξ, uliftYonedaEquiv]
   let x' : D.fibreProduct.obj (op T) :=
-    Types.pullbackLiftPoint (evT.map D.toH) (evT.map D.toF) (evT.map D.b) (evT.map D.a)
+    CategoryTheory.Limits.Types.pullbackLiftPoint (evT.map D.toH) (evT.map D.toF) (evT.map D.b) (evT.map D.a)
       (D.isPullback.map evT) (ULift.up i) x (hxy.trans hξi.symm)
   have hx'H : D.toH.app (op T) x' = ULift.up i :=
-    Types.pullbackLiftPoint_fst (evT.map D.toH) (evT.map D.toF) (evT.map D.b) (evT.map D.a)
+    CategoryTheory.Limits.Types.pullbackLiftPoint_fst (evT.map D.toH) (evT.map D.toF) (evT.map D.b) (evT.map D.a)
       (D.isPullback.map evT) (ULift.up i) x (hxy.trans hξi.symm)
   have hx'F : D.toF.app (op T) x' = x :=
-    Types.pullbackLiftPoint_snd (evT.map D.toH) (evT.map D.toF) (evT.map D.b) (evT.map D.a)
+    CategoryTheory.Limits.Types.pullbackLiftPoint_snd (evT.map D.toH) (evT.map D.toF) (evT.map D.b) (evT.map D.a)
       (D.isPullback.map evT) (ULift.up i) x (hxy.trans hξi.symm)
   have hx'y : D.toH.app (op T) x' = D.H.map i.op (ULift.up (𝟙 T')) := by
     rw [hx'H]
@@ -147,3 +150,4 @@ theorem formallyEtale_hom_of_isRepresentableEtale {X Y : FppfSheaf B S hS} (f : 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

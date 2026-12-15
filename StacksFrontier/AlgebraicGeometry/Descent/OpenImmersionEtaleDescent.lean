@@ -85,23 +85,25 @@ under a quotient map — but the scheme structure does not.
 * [Stacks Project, Tag 07TW](https://stacks.math.columbia.edu/tag/07TW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The image of the second projection of a Cartesian square of schemes is the preimage of the
 image of the opposite morphism. This is
 `AlgebraicGeometry.Scheme.image_preimage_eq_of_isPullback` taken at the whole source. -/
-theorem range_snd_of_isPullback {P X Y Z : Scheme.{u}} {p₁ : P ⟶ X} {p₂ : P ⟶ Y}
+theorem range_snd_of_isPullback {P X Y Z : AlgebraicGeometry.Scheme.{u}} {p₁ : P ⟶ X} {p₂ : P ⟶ Y}
     {g₁ : X ⟶ Z} {g₂ : Y ⟶ Z} (sq : IsPullback p₁ p₂ g₁ g₂) :
     Set.range p₂.base = g₂.base ⁻¹' Set.range g₁.base := by
-  simpa using Scheme.image_preimage_eq_of_isPullback sq Set.univ
+  simpa using AlgebraicGeometry.Scheme.image_preimage_eq_of_isPullback sq Set.univ
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A morphism of the big fppf category over `S` whose image lies in the image of an open
 immersion of that category factors through it, and the factorization is again a morphism of the
@@ -109,21 +111,21 @@ category: the underlying factorization of schemes exists by
 `AlgebraicGeometry.IsOpenImmersion.lift`, and it is compatible with the structure morphisms
 because the open immersion is. -/
 theorem exists_comp_eq_of_isOpenImmersion {V U T : BigFppfOver B S hS} (i : V ⟶ U)
-    (hi : IsOpenImmersion ((BigFppfOver.toScheme B S hS).map i)) (g : T ⟶ U)
+    (hi : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map i)) (g : T ⟶ U)
     (hg : Set.range ((BigFppfOver.toScheme B S hS).map g).base ⊆
       Set.range ((BigFppfOver.toScheme B S hS).map i).base) :
     ∃ k : T ⟶ V, k ≫ i = g := by
   have := hi
-  have hfac : IsOpenImmersion.lift ((BigFppfOver.toScheme B S hS).map i)
+  have hfac : AlgebraicGeometry.IsOpenImmersion.lift ((BigFppfOver.toScheme B S hS).map i)
       ((BigFppfOver.toScheme B S hS).map g) hg ≫ (BigFppfOver.toScheme B S hS).map i =
-      (BigFppfOver.toScheme B S hS).map g := IsOpenImmersion.lift_fac _ _ hg
-  refine ⟨Over.homMk (ObjectProperty.homMk (IsOpenImmersion.lift
+      (BigFppfOver.toScheme B S hS).map g := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ hg
+  refine ⟨Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.IsOpenImmersion.lift
     ((BigFppfOver.toScheme B S hS).map i) ((BigFppfOver.toScheme B S hS).map g) hg)) ?_, ?_⟩
   · refine B.inclusion.map_injective ?_
     have hwg := congrArg B.inclusion.map (Over.w g)
     have hwi := congrArg B.inclusion.map (Over.w i)
     simp only [Functor.map_comp] at hwg hwi ⊢
-    change IsOpenImmersion.lift ((BigFppfOver.toScheme B S hS).map i)
+    change AlgebraicGeometry.IsOpenImmersion.lift ((BigFppfOver.toScheme B S hS).map i)
       ((BigFppfOver.toScheme B S hS).map g) hg ≫ B.inclusion.map V.hom = _
     rw [← hwi, ← Category.assoc]
     change (_ ≫ (BigFppfOver.toScheme B S hS).map i) ≫ _ = _
@@ -131,7 +133,7 @@ theorem exists_comp_eq_of_isOpenImmersion {V U T : BigFppfOver B S hS} (i : V �
     exact hwg
   · refine (BigFppfOver.toScheme B S hS).map_injective ?_
     rw [Functor.map_comp]
-    change IsOpenImmersion.lift ((BigFppfOver.toScheme B S hS).map i)
+    change AlgebraicGeometry.IsOpenImmersion.lift ((BigFppfOver.toScheme B S hS).map i)
       ((BigFppfOver.toScheme B S hS).map g) hg ≫ (BigFppfOver.toScheme B S hS).map i = _
     exact hfac
 
@@ -185,7 +187,7 @@ private theorem range_map_subset_of_comp_eq {P P' Q : BigFppfOver B S hS} (u : P
       Set.range ((BigFppfOver.toScheme B S hS).map v').base := by
   rintro x ⟨y, rfl⟩
   exact ⟨((BigFppfOver.toScheme B S hS).map u).base y, by
-    rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, h]⟩
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, h]⟩
 
 /-- A pullback square of the site gives a pullback square of the underlying schemes. -/
 private theorem isPullback_map_toScheme_pullback {T a c : BigFppfOver B S hS} (s : T ⟶ a)
@@ -198,8 +200,8 @@ private theorem isPullback_map_toScheme_pullback {T a c : BigFppfOver B S hS} (s
 /-- The first projection of the pullback of a surjective étale morphism of the site generates a
 covering sieve. -/
 private theorem sieve_generate_fst_mem_topology {T a c : BigFppfOver B S hS} (s : T ⟶ a)
-    (q : c ⟶ a) (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (hqe : Etale ((BigFppfOver.toScheme B S hS).map q)) :
+    (q : c ⟶ a) (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (hqe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q)) :
     Sieve.generate (Presieve.singleton (pullback.fst s q)) ∈ BigFppfOver.topology B S hS T :=
   sieve_generate_singleton_mem_topology_over B S hS (pullback.fst s q)
     (MorphismProperty.of_isPullback (isPullback_map_toScheme_pullback s q).flip hqs)
@@ -215,7 +217,7 @@ turns that point into a point of the representing object of `A`, by the universa
 `A` as the base change of `f`. -/
 theorem range_subset_image_range (sq : IsPullback m r f (yoneda.map q ≫ h))
     (hrep : yoneda.relativelyRepresentable r)
-    (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
     {T : BigFppfOver B S hS} (xt : yoneda.obj T ⟶ pullback f h) {s : T ⟶ a}
     (hxs : xt ≫ pullback.snd f h = yoneda.map s) :
     Set.range ((BigFppfOver.toScheme B S hS).map s).base ⊆
@@ -224,7 +226,7 @@ theorem range_subset_image_range (sq : IsPullback m r f (yoneda.map q ≫ h))
           (hrep.snd (𝟙 (yoneda.obj c)))).base := by
   rintro t ⟨t0, rfl⟩
   have sqS := isPullback_map_toScheme_pullback s q
-  have hp1surj : Surjective ((BigFppfOver.toScheme B S hS).map (pullback.fst s q)) :=
+  have hp1surj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (pullback.fst s q)) :=
     MorphismProperty.of_isPullback sqS.flip hqs
   obtain ⟨t', ht'⟩ := ((BigFppfOver.toScheme B S hS).map (pullback.fst s q)).surjective t0
   obtain ⟨α, -, hα2⟩ := exists_lift_of_descentDatum sq xt hxs (pullback.fst s q)
@@ -233,7 +235,7 @@ theorem range_subset_image_range (sq : IsPullback m r f (yoneda.map q ≫ h))
       hrep.snd (𝟙 (yoneda.obj c)) = pullback.snd s q := hrep.lift_snd _ _ _
   refine ⟨((BigFppfOver.toScheme B S hS).map (pullback.snd s q)).base t',
     range_map_subset_of_comp_eq _ _ _ hβ ⟨t', rfl⟩, ?_⟩
-  · rw [← Scheme.Hom.comp_apply, ← sqS.w, Scheme.Hom.comp_apply, ht']
+  · rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← sqS.w, AlgebraicGeometry.Scheme.Hom.comp_apply, ht']
 
 /-- **The open piece cut out on the chart by a descent datum is stable.** The two pullbacks to
 `c ×_a c` of the piece of `c` cut out by the descent datum agree as subsets of the underlying
@@ -297,8 +299,8 @@ monomorphism, then the projection `X ×[Y] yoneda.obj a ⟶ yoneda.obj a` is loc
 the fppf topology: two sections with the same image agree after the base change of the chart,
 because they then define the same section of `A`. -/
 theorem isLocallyInjective_pullback_snd (sq : IsPullback m r f (yoneda.map q ≫ h))
-    (hrmono : Mono r) (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (hqe : Etale ((BigFppfOver.toScheme B S hS).map q)) :
+    (hrmono : Mono r) (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (hqe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q)) :
     Presheaf.IsLocallyInjective (BigFppfOver.topology B S hS) (pullback.snd f h) := by
   constructor
   intro T x y hxy
@@ -347,7 +349,7 @@ property contained in them. It does **not** discharge it at `AlgebraicGeometry.I
 `AlgebraicGeometry.IsClosedImmersion` or at `AlgebraicGeometry.IsQuasiAffineHom`: see the
 implementation notes. -/
 theorem isEffectiveDescentAlongSurjectiveEtale_isOpenImmersion
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     IsEffectiveDescentAlongSurjectiveEtale B S hS
       (@_root_.AlgebraicGeometry.IsOpenImmersion.{u}) := by
   intro X Y f hX hY a c h q hqs hqe A m r sq hr
@@ -360,7 +362,7 @@ theorem isEffectiveDescentAlongSurjectiveEtale_isOpenImmersion
       (BigFppfOver.toScheme B S hS))).RespectsIso :=
     (MorphismProperty.relative_isStableUnderBaseChange (F := yoneda) _).respectsIso
   have hmono : (@_root_.AlgebraicGeometry.IsOpenImmersion.{u}) ≤
-      MorphismProperty.monomorphisms Scheme.{u} := fun _ _ g hg => by
+      MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} := fun _ _ g hg => by
     have := hg
     exact (inferInstance : Mono g)
   have hrmono : Mono r := mono_of_presheaf hmono hr
@@ -373,7 +375,7 @@ theorem isEffectiveDescentAlongSurjectiveEtale_isOpenImmersion
   have hVcopen : IsOpen Vc := by
     rw [← hVcdef]
     have := hr'oi
-    exact IsOpenImmersion.isOpen_range _
+    exact AlgebraicGeometry.IsOpenImmersion.isOpen_range _
   have hqopen : IsOpenMap ((BigFppfOver.toScheme B S hS).map q).base := by
     have := hqe
     exact ((BigFppfOver.toScheme B S hS).map q).isOpenMap
@@ -383,7 +385,7 @@ theorem isEffectiveDescentAlongSurjectiveEtale_isOpenImmersion
     have sqD := isPullback_map_toScheme_pullback q q
     have hkey := preimage_range_eq_preimage_range sq hr.rep
     rw [hVcdef] at hkey
-    have h1 := Scheme.image_preimage_eq_of_isPullback sqD Vc
+    have h1 := AlgebraicGeometry.Scheme.image_preimage_eq_of_isPullback sqD Vc
     rw [hkey] at h1
     rw [← h1]
     exact Set.image_preimage_subset _ _
@@ -426,8 +428,8 @@ theorem isEffectiveDescentAlongSurjectiveEtale_isOpenImmersion
         (u ≫ pullback.snd (w ≫ i) q)).base ⊆ Vc := by
       rintro z ⟨z0, rfl⟩
       refine hstab ?_
-      rw [Set.mem_preimage, ← Scheme.Hom.comp_apply, ← Functor.map_comp, heq,
-        Functor.map_comp, Scheme.Hom.comp_apply, ← hirange']
+      rw [Set.mem_preimage, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, heq,
+        Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, ← hirange']
       exact ⟨_, rfl⟩
     obtain ⟨vv, hvv⟩ := exists_comp_eq_of_isOpenImmersion (hr.rep.snd (𝟙 (yoneda.obj c)))
       hr'oi (u ≫ pullback.snd (w ≫ i) q) (by rw [hVcdef]; exact hrangesub)
@@ -483,10 +485,10 @@ theorem isAlgebraicSpace_and_isOpenImmersion_of_surjectiveEtaleChart
     (hY : IsAlgebraicSpace B S hS Y)
     {U : BigFppfOver B S hS} {g : yoneda.obj U ⟶ Y}
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) g)
     (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) g)
     (hV : IsOpenImmersion B S hS (pullback.snd f g)) :
     IsAlgebraicSpace B S hS X ∧ IsOpenImmersion B S hS f :=
@@ -515,14 +517,14 @@ theorem isOpenImmersion_tfae_of_isAlgebraicSpace
       (∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ G),
         IsOpenImmersion B S hS (pullback.snd f g)),
       (∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ G),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
           IsOpenImmersion B S hS (pullback.snd f g)),
       (∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ G),
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) g ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) g ∧
         IsOpenImmersion B S hS (pullback.snd f g)),
       (∃ (I : Type u) (U : I → Subfunctor G),
@@ -554,10 +556,10 @@ clause. The full statement of Stacks 07TW, for every invariant locally closed su
 `AlgebraicGeometry.Space.isEffectiveDescentAlongSurjectiveEtale_isImmersion`. -/
 theorem isOpenSubspace_invariantSubspace
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) φ)
     (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) φ)
     (hF : IsAlgebraicSpace B S hS F)
     (Z : Subobject ((BigFppfOver.toScheme B S hS).obj U))
@@ -576,3 +578,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

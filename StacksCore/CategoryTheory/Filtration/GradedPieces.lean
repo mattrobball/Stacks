@@ -49,15 +49,18 @@ lemmas are not `simp` lemmas, and morphisms `(grMap f).obj X ⟶ W` are compared
 -/
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 variable {C : Type*} [Category* C] {I : Type*} [Category* I]
 
 namespace FilteredObject
+open scoped _root_.CategoryTheory.FilteredObject
 
-open Filtration
+open _root_.CategoryTheory.Filtration
 
 section GrMap
 
@@ -66,9 +69,9 @@ variable [HasZeroMorphisms C] [HasCokernels C]
 /-- The graded piece `F^jA/F^iA` along an index arrow `f : i ⟶ j`, as a functor on filtered
 objects; Stacks' `gr^p` is the case `f : op (p+1) ⟶ op p` of `ℤᵒᵖ` (`FilteredObject.gr`). -/
 @[implicit_reducible, simps -isSimp]
-noncomputable def grMap {i j : I} (f : i ⟶ j) : FilteredObject C I ⥤ C where
-  obj A := cokernel (A.filtration.step f)
-  map {A B} φ := cokernel.map (A.filtration.step f) (B.filtration.step f)
+noncomputable def grMap {i j : I} (f : i ⟶ j) : CategoryTheory.FilteredObject C I ⥤ C where
+  obj A := cokernel ((Filtration.step A.filtration f))
+  map {A B} φ := cokernel.map ((Filtration.step A.filtration f)) ((Filtration.step B.filtration f))
     (φ.natTrans.app i) (φ.natTrans.app j) (step_natTrans_app φ f).symm
   map_id A := by ext; simp
   map_comp φ ψ := by ext; simp
@@ -76,41 +79,41 @@ noncomputable def grMap {i j : I} (f : i ⟶ j) : FilteredObject C I ⥤ C where
 variable {i j : I} (f : i ⟶ j)
 
 /-- The projection `F^jA ⟶ gr_f(A)`. -/
-noncomputable def grMapπ (A : FilteredObject C I) : A.filtration.obj j ⟶ (grMap f).obj A :=
-  cokernel.π (A.filtration.step f)
+noncomputable def grMapπ (A : CategoryTheory.FilteredObject C I) : A.filtration.obj j ⟶ (grMap f).obj A :=
+  cokernel.π ((Filtration.step A.filtration f))
 
 /-- The step composed with the projection to the graded piece vanishes. -/
 @[reassoc (attr := simp)]
-lemma step_grMapπ (A : FilteredObject C I) : A.filtration.step f ≫ grMapπ f A = 0 :=
+lemma step_grMapπ (A : CategoryTheory.FilteredObject C I) : (Filtration.step A.filtration f) ≫ grMapπ f A = 0 :=
   cokernel.condition _
 
 /-- The projection `F^jA ⟶ gr_f(A)` is an epimorphism. -/
-instance (A : FilteredObject C I) : Epi (grMapπ f A) := inferInstanceAs (Epi (cokernel.π _))
+instance (A : CategoryTheory.FilteredObject C I) : CategoryTheory.Epi (grMapπ f A) := inferInstanceAs (CategoryTheory.Epi (cokernel.π _))
 
 /-- Naturality of the projections `F^jA ⟶ gr_f(A)`. -/
 @[reassoc (attr := simp)]
-lemma grMapπ_map {A B : FilteredObject C I} (φ : A ⟶ B) :
+lemma grMapπ_map {A B : CategoryTheory.FilteredObject C I} (φ : A ⟶ B) :
     grMapπ f A ≫ (grMap f).map φ = φ.natTrans.app j ≫ grMapπ f B :=
   cokernel.π_desc _ _ _
 
 /-- Morphisms out of a graded piece are determined by their composite with the projection. -/
-lemma grMap_hom_ext {A : FilteredObject C I} {W : C} {u v : (grMap f).obj A ⟶ W}
+lemma grMap_hom_ext {A : CategoryTheory.FilteredObject C I} {W : C} {u v : (grMap f).obj A ⟶ W}
     (h : grMapπ f A ≫ u = grMapπ f A ≫ v) : u = v :=
   coequalizer.hom_ext h
 
 /-- Descending from a graded piece. -/
-noncomputable def grMapDesc {A : FilteredObject C I} {W : C} (k : A.filtration.obj j ⟶ W)
-    (hk : A.filtration.step f ≫ k = 0) : (grMap f).obj A ⟶ W :=
+noncomputable def grMapDesc {A : CategoryTheory.FilteredObject C I} {W : C} (k : A.filtration.obj j ⟶ W)
+    (hk : (Filtration.step A.filtration f) ≫ k = 0) : (grMap f).obj A ⟶ W :=
   cokernel.desc _ k hk
 
 /-- The projection composed with a descended morphism. -/
 @[reassoc (attr := simp)]
-lemma grMapπ_desc {A : FilteredObject C I} {W : C} (k : A.filtration.obj j ⟶ W)
-    (hk : A.filtration.step f ≫ k = 0) : grMapπ f A ≫ grMapDesc f k hk = k :=
+lemma grMapπ_desc {A : CategoryTheory.FilteredObject C I} {W : C} (k : A.filtration.obj j ⟶ W)
+    (hk : (Filtration.step A.filtration f) ≫ k = 0) : grMapπ f A ≫ grMapDesc f k hk = k :=
   cokernel.π_desc _ _ _
 
 /-- `gr_f(A)` is the cokernel of the step `F^iA ⟶ F^jA`. -/
-noncomputable def grMapIsCokernel (A : FilteredObject C I) :
+noncomputable def grMapIsCokernel (A : CategoryTheory.FilteredObject C I) :
     IsColimit (CokernelCofork.ofπ (grMapπ f A) (step_grMapπ f A)) :=
   cokernelIsCokernel _
 
@@ -119,26 +122,26 @@ instance grMap_preservesZeroMorphisms : (grMap (C := C) f).PreservesZeroMorphism
   map_zero := by intros; apply grMap_hom_ext; simp
 
 /-- The step short complex `F^iA ⟶ F^jA ⟶ gr_f(A)`. -/
-noncomputable abbrev stepShortComplex (A : FilteredObject C I) : ShortComplex C :=
-  ShortComplex.mk (A.filtration.step f) (grMapπ f A) (step_grMapπ f A)
+noncomputable abbrev stepShortComplex (A : CategoryTheory.FilteredObject C I) : CategoryTheory.ShortComplex C :=
+  CategoryTheory.ShortComplex.mk ((Filtration.step A.filtration f)) (grMapπ f A) (step_grMapπ f A)
 
 /-- The step short complex is functorial in `A`. -/
 @[simps]
-noncomputable def stepShortComplexMap {A B : FilteredObject C I} (φ : A ⟶ B) :
+noncomputable def stepShortComplexMap {A B : CategoryTheory.FilteredObject C I} (φ : A ⟶ B) :
     stepShortComplex f A ⟶ stepShortComplex f B where
   τ₁ := φ.natTrans.app i
   τ₂ := φ.natTrans.app j
   τ₃ := (grMap f).map φ
 
 /-- If the step `F^iA ⟶ F^jA` is an isomorphism, the graded piece vanishes. -/
-lemma isZero_grMap_obj_of_isIso_step (A : FilteredObject C I) [IsIso (A.filtration.step f)] :
+lemma isZero_grMap_obj_of_isIso_step (A : CategoryTheory.FilteredObject C I) [CategoryTheory.IsIso ((Filtration.step A.filtration f))] :
     IsZero ((grMap f).obj A) :=
   isZero_cokernel_of_epi _
 
 /-- If `F^jA = 0`, the graded piece vanishes. -/
-lemma isZero_grMap_obj_of_isZero (A : FilteredObject C I) (h : IsZero (A.filtration.obj j)) :
+lemma isZero_grMap_obj_of_isZero (A : CategoryTheory.FilteredObject C I) (h : IsZero (A.filtration.obj j)) :
     IsZero ((grMap f).obj A) := by
-  have : Epi (A.filtration.step f) := ⟨fun _ _ _ => h.eq_of_src _ _⟩
+  have : CategoryTheory.Epi ((Filtration.step A.filtration f)) := ⟨fun _ _ _ => h.eq_of_src _ _⟩
   exact isZero_cokernel_of_epi _
 
 end GrMap
@@ -150,7 +153,7 @@ variable [HasZeroMorphisms C] [HasCokernels C]
 /-- The quotient `X/F^iX` of a filtered object by its `i`-th step, as a functor on filtered
 objects. -/
 @[implicit_reducible, simps -isSimp]
-noncomputable def quot (i : I) : FilteredObject C I ⥤ C where
+noncomputable def quot (i : I) : CategoryTheory.FilteredObject C I ⥤ C where
   obj X := cokernel (X.filtration.ι.app i)
   map {X Y} u := cokernel.map (X.filtration.ι.app i) (Y.filtration.ι.app i) (u.natTrans.app i)
     u.hom (u.comm i)
@@ -160,48 +163,48 @@ noncomputable def quot (i : I) : FilteredObject C I ⥤ C where
 variable (i : I)
 
 /-- The projection `X ⟶ X/F^iX`. -/
-noncomputable def quotπ (X : FilteredObject C I) : X.X ⟶ (quot i).obj X :=
+noncomputable def quotπ (X : CategoryTheory.FilteredObject C I) : X.X ⟶ (quot i).obj X :=
   cokernel.π (X.filtration.ι.app i)
 
 /-- The inclusion of `F^iX` composed with the projection to `X/F^iX` vanishes. -/
 @[reassoc (attr := simp)]
-lemma ι_app_quotπ (X : FilteredObject C I) : X.filtration.ι.app i ≫ quotπ i X = 0 :=
+lemma ι_app_quotπ (X : CategoryTheory.FilteredObject C I) : X.filtration.ι.app i ≫ quotπ i X = 0 :=
   cokernel.condition _
 
 /-- The inclusion of a smaller step `F^jX ⊆ F^iX` (an index arrow `j ⟶ i`) composed with the
 projection to `X/F^iX` vanishes. -/
 @[reassoc (attr := simp)]
-lemma ι_app_quotπ_of_hom {j : I} (f : j ⟶ i) (X : FilteredObject C I) :
+lemma ι_app_quotπ_of_hom {j : I} (f : j ⟶ i) (X : CategoryTheory.FilteredObject C I) :
     X.filtration.ι.app j ≫ quotπ i X = 0 := by
-  rw [← X.filtration.step_comp_ι_app f, Category.assoc, ι_app_quotπ, comp_zero]
+  rw [← (Filtration.step_comp_ι_app X.filtration f), CategoryTheory.Category.assoc, ι_app_quotπ, comp_zero]
 
 /-- The projection `X ⟶ X/F^iX` is an epimorphism. -/
-instance (X : FilteredObject C I) : Epi (quotπ i X) := inferInstanceAs (Epi (cokernel.π _))
+instance (X : CategoryTheory.FilteredObject C I) : CategoryTheory.Epi (quotπ i X) := inferInstanceAs (CategoryTheory.Epi (cokernel.π _))
 
 /-- Naturality of the projections `X ⟶ X/F^iX`. -/
 @[reassoc (attr := simp)]
-lemma quotπ_map {X Y : FilteredObject C I} (u : X ⟶ Y) :
+lemma quotπ_map {X Y : CategoryTheory.FilteredObject C I} (u : X ⟶ Y) :
     quotπ i X ≫ (quot i).map u = u.hom ≫ quotπ i Y :=
   cokernel.π_desc _ _ _
 
 /-- Morphisms out of `X/F^iX` are determined by their composite with the projection. -/
-lemma quot_hom_ext {X : FilteredObject C I} {W : C} {u v : (quot i).obj X ⟶ W}
+lemma quot_hom_ext {X : CategoryTheory.FilteredObject C I} {W : C} {u v : (quot i).obj X ⟶ W}
     (h : quotπ i X ≫ u = quotπ i X ≫ v) : u = v :=
   coequalizer.hom_ext h
 
 /-- Descending from `X/F^iX`. -/
-noncomputable def quotDesc {X : FilteredObject C I} {W : C} (k : X.X ⟶ W)
+noncomputable def quotDesc {X : CategoryTheory.FilteredObject C I} {W : C} (k : X.X ⟶ W)
     (hk : X.filtration.ι.app i ≫ k = 0) : (quot i).obj X ⟶ W :=
   cokernel.desc _ k hk
 
 /-- The projection composed with a descended morphism. -/
 @[reassoc (attr := simp)]
-lemma quotπ_desc {X : FilteredObject C I} {W : C} (k : X.X ⟶ W)
+lemma quotπ_desc {X : CategoryTheory.FilteredObject C I} {W : C} (k : X.X ⟶ W)
     (hk : X.filtration.ι.app i ≫ k = 0) : quotπ i X ≫ quotDesc i k hk = k :=
   cokernel.π_desc _ _ _
 
 /-- `X/F^iX` is the cokernel of the inclusion `F^iX ⟶ X`. -/
-noncomputable def quotIsCokernel (X : FilteredObject C I) :
+noncomputable def quotIsCokernel (X : CategoryTheory.FilteredObject C I) :
     IsColimit (CokernelCofork.ofπ (quotπ i X) (ι_app_quotπ i X)) :=
   cokernelIsCokernel _
 
@@ -210,7 +213,7 @@ instance quot_preservesZeroMorphisms : (quot (C := C) i).PreservesZeroMorphisms 
   map_zero := by intros; apply quot_hom_ext; simp
 
 /-- If `F^iX = X`, the quotient `X/F^iX` vanishes. -/
-lemma isZero_quot_obj_of_isIso_ι_app (X : FilteredObject C I) [IsIso (X.filtration.ι.app i)] :
+lemma isZero_quot_obj_of_isIso_ι_app (X : CategoryTheory.FilteredObject C I) [CategoryTheory.IsIso (X.filtration.ι.app i)] :
     IsZero ((quot i).obj X) :=
   isZero_cokernel_of_epi _
 
@@ -221,61 +224,61 @@ section QuotStep
 variable [HasZeroMorphisms C] [HasCokernels C] {i j : I} (φ : i ⟶ j)
 
 /-- The transition `X/F^iX ⟶ X/F^jX` along an index arrow `φ : i ⟶ j` (so `F^iX ⊆ F^jX`). -/
-noncomputable def quotStep (X : FilteredObject C I) : (quot i).obj X ⟶ (quot j).obj X :=
+noncomputable def quotStep (X : CategoryTheory.FilteredObject C I) : (quot i).obj X ⟶ (quot j).obj X :=
   quotDesc i (quotπ j X) (ι_app_quotπ_of_hom j φ X)
 
 /-- The projections `X ⟶ X/F^iX ⟶ X/F^jX` compose to the projection `X ⟶ X/F^jX`. -/
 @[reassoc (attr := simp)]
-lemma quotπ_quotStep (X : FilteredObject C I) : quotπ i X ≫ quotStep φ X = quotπ j X :=
+lemma quotπ_quotStep (X : CategoryTheory.FilteredObject C I) : quotπ i X ≫ quotStep φ X = quotπ j X :=
   quotπ_desc _ _ _
 
 /-- The transition `X/F^iX ⟶ X/F^jX` is an epimorphism. -/
-instance (X : FilteredObject C I) : Epi (quotStep φ X) := epi_of_epi_fac (quotπ_quotStep φ X)
+instance (X : CategoryTheory.FilteredObject C I) : CategoryTheory.Epi (quotStep φ X) := CategoryTheory.epi_of_epi_fac (quotπ_quotStep φ X)
 
 /-- Naturality of the transitions `X/F^iX ⟶ X/F^jX`. -/
 @[reassoc (attr := simp)]
-lemma quotStep_map {X Y : FilteredObject C I} (u : X ⟶ Y) :
+lemma quotStep_map {X Y : CategoryTheory.FilteredObject C I} (u : X ⟶ Y) :
     quotStep φ X ≫ (quot j).map u = (quot i).map u ≫ quotStep φ Y := by
   apply quot_hom_ext
   rw [quotπ_quotStep_assoc, quotπ_map, quotπ_map_assoc, quotπ_quotStep]
 
 /-- `F^iX ⟶ F^jX ⟶ X ⟶ X/F^iX` vanishes. -/
 @[reassoc]
-lemma step_ι_app_quotπ (X : FilteredObject C I) :
-    X.filtration.step φ ≫ X.filtration.ι.app j ≫ quotπ i X = 0 := by
-  rw [step_comp_ι_app_assoc, ι_app_quotπ]
+lemma step_ι_app_quotπ (X : CategoryTheory.FilteredObject C I) :
+    (Filtration.step X.filtration φ) ≫ X.filtration.ι.app j ≫ quotπ i X = 0 := by
+  rw [Filtration.step_comp_ι_app_assoc, ι_app_quotπ]
 
 /-- The inclusion `gr_φ(X) = F^jX/F^iX ⟶ X/F^iX` of the graded piece into the quotient. -/
-noncomputable def grMapι (X : FilteredObject C I) : (grMap φ).obj X ⟶ (quot i).obj X :=
+noncomputable def grMapι (X : CategoryTheory.FilteredObject C I) : (grMap φ).obj X ⟶ (quot i).obj X :=
   grMapDesc φ (X.filtration.ι.app j ≫ quotπ i X) (step_ι_app_quotπ φ X)
 
 /-- `F^jX ⟶ gr_φ(X) ⟶ X/F^iX` is `F^jX ⟶ X ⟶ X/F^iX`. -/
 @[reassoc (attr := simp)]
-lemma grMapπ_grMapι (X : FilteredObject C I) :
+lemma grMapπ_grMapι (X : CategoryTheory.FilteredObject C I) :
     grMapπ φ X ≫ grMapι φ X = X.filtration.ι.app j ≫ quotπ i X :=
   grMapπ_desc _ _ _
 
 /-- Naturality of the inclusions `gr_φ(X) ⟶ X/F^iX`. -/
 @[reassoc (attr := simp)]
-lemma grMapι_map {X Y : FilteredObject C I} (u : X ⟶ Y) :
+lemma grMapι_map {X Y : CategoryTheory.FilteredObject C I} (u : X ⟶ Y) :
     grMapι φ X ≫ (quot i).map u = (grMap φ).map u ≫ grMapι φ Y := by
   apply grMap_hom_ext
-  rw [grMapπ_grMapι_assoc, quotπ_map, grMapπ_map_assoc, grMapπ_grMapι, ← Category.assoc,
-    ← u.comm, Category.assoc]
+  rw [grMapπ_grMapι_assoc, quotπ_map, grMapπ_map_assoc, grMapπ_grMapι, ← CategoryTheory.Category.assoc,
+    ← u.comm, CategoryTheory.Category.assoc]
 
 /-- `gr_φ(X) ⟶ X/F^iX ⟶ X/F^jX` vanishes. -/
 @[reassoc (attr := simp)]
-lemma grMapι_quotStep (X : FilteredObject C I) : grMapι φ X ≫ quotStep φ X = 0 := by
+lemma grMapι_quotStep (X : CategoryTheory.FilteredObject C I) : grMapι φ X ≫ quotStep φ X = 0 := by
   apply grMap_hom_ext
   rw [grMapπ_grMapι_assoc, quotπ_quotStep, ι_app_quotπ, comp_zero]
 
 /-- The quotient step short complex `gr_φ(X) ⟶ X/F^iX ⟶ X/F^jX`. -/
-noncomputable abbrev quotStepShortComplex (X : FilteredObject C I) : ShortComplex C :=
-  ShortComplex.mk (grMapι φ X) (quotStep φ X) (grMapι_quotStep φ X)
+noncomputable abbrev quotStepShortComplex (X : CategoryTheory.FilteredObject C I) : CategoryTheory.ShortComplex C :=
+  CategoryTheory.ShortComplex.mk (grMapι φ X) (quotStep φ X) (grMapι_quotStep φ X)
 
 /-- The quotient step short complex is functorial in `X`. -/
 @[simps]
-noncomputable def quotStepShortComplexMap {X Y : FilteredObject C I} (u : X ⟶ Y) :
+noncomputable def quotStepShortComplexMap {X Y : CategoryTheory.FilteredObject C I} (u : X ⟶ Y) :
     quotStepShortComplex φ X ⟶ quotStepShortComplex φ Y where
   τ₁ := (grMap φ).map u
   τ₂ := (quot i).map u
@@ -289,18 +292,18 @@ variable [HasZeroMorphisms C] [HasCokernels C]
 
 /-- The index arrow `op (p+1) ⟶ op p` of `ℤᵒᵖ`, i.e. `p ≤ p + 1`: the step `F^{p+1} ⊆ F^p` of a
 decreasing `ℤ`-filtration. -/
-abbrev succHom (p : ℤ) : op (p + 1) ⟶ op p := opHomOfLE (Int.lt_succ p).le
+abbrev succHom (p : ℤ) : op (p + 1) ⟶ op p := CategoryTheory.opHomOfLE (Int.lt_succ p).le
 
 /-- Stacks' graded piece `gr^p(A) = F^pA/F^{p+1}A` of a decreasing `ℤ`-filtration (`I := ℤᵒᵖ`), as
 a functor `Fil(𝒜) ⥤ 𝒜`; `(gr p).obj A = cokernel (A.filtration.step (succHom p))` by `rfl`. -/
 @[stacks 0120 "the graded pieces `gr^p(A) = F^pA/F^{p+1}A` of the text before 05SP, as functors"]
-noncomputable abbrev gr (p : ℤ) : FilteredObject C ℤᵒᵖ ⥤ C := grMap (succHom p)
+noncomputable abbrev gr (p : ℤ) : CategoryTheory.FilteredObject C ℤᵒᵖ ⥤ C := grMap (succHom p)
 
 /-- Stacks' `gr : Fil(𝒜) ⥤ Gr(𝒜)`, the graded object with `p`-th piece `gr^p(A)`;
 `grGraded ⋙ GradedObject.eval p ≅ gr p` is `Iso.refl _`. -/
 @[stacks 0120 "the functor `gr : Fil(𝒜) ⥤ Gr(𝒜)` of the paragraph before 05SP"]
-noncomputable abbrev grGraded : FilteredObject C ℤᵒᵖ ⥤ GradedObject ℤ C :=
-  Functor.pi' gr
+noncomputable abbrev grGraded : CategoryTheory.FilteredObject C ℤᵒᵖ ⥤ CategoryTheory.GradedObject ℤ C :=
+  CategoryTheory.Functor.pi' gr
 
 /-- `gr : Fil(𝒜) ⥤ Gr(𝒜)` preserves zero morphisms. -/
 instance : (grGraded (C := C)).PreservesZeroMorphisms where
@@ -308,28 +311,28 @@ instance : (grGraded (C := C)).PreservesZeroMorphisms where
 
 /-- A morphism of filtered objects induces an isomorphism on `gr` if and only if it induces an
 isomorphism on every `gr^p`. -/
-lemma isIso_grGraded_map_iff {A B : FilteredObject C ℤᵒᵖ} (φ : A ⟶ B) :
-    IsIso (grGraded.map φ) ↔ ∀ p, IsIso ((gr p).map φ) :=
-  ⟨fun _ p => inferInstanceAs (IsIso ((GradedObject.eval p).map (grGraded.map φ))),
-    fun h => have : ∀ p, IsIso (grGraded.map φ p) := h; GradedObject.isIso_of_isIso_apply _⟩
+lemma isIso_grGraded_map_iff {A B : CategoryTheory.FilteredObject C ℤᵒᵖ} (φ : A ⟶ B) :
+    CategoryTheory.IsIso (grGraded.map φ) ↔ ∀ p, CategoryTheory.IsIso ((gr p).map φ) :=
+  ⟨fun _ p => inferInstanceAs (CategoryTheory.IsIso ((CategoryTheory.GradedObject.eval p).map (grGraded.map φ))),
+    fun h => have : ∀ p, CategoryTheory.IsIso (grGraded.map φ p) := h; CategoryTheory.GradedObject.isIso_of_isIso_apply _⟩
 
 /-- `gr^p(A) = 0` below a top step `F^nA = A`: for `p + 1 ≤ n`. -/
-lemma isZero_gr_obj_of_isIso_ι_app (A : FilteredObject C ℤᵒᵖ) {n p : ℤ} (h : p + 1 ≤ n)
-    (hn : IsIso (A.filtration.ι.app (op n))) : IsZero ((gr p).obj A) :=
-  have := A.filtration.isIso_ι_app_of_le h hn
-  have := A.filtration.isIso_step_of_isIso_ι_app (succHom p)
+lemma isZero_gr_obj_of_isIso_ι_app (A : CategoryTheory.FilteredObject C ℤᵒᵖ) {n p : ℤ} (h : p + 1 ≤ n)
+    (hn : CategoryTheory.IsIso (A.filtration.ι.app (op n))) : IsZero ((gr p).obj A) :=
+  have := (Filtration.isIso_ι_app_of_le A.filtration h hn)
+  have := (Filtration.isIso_step_of_isIso_ι_app A.filtration (succHom p))
   isZero_grMap_obj_of_isIso_step (succHom p) A
 
 /-- `gr^p(A) = 0` from a zero step `F^mA = 0` on: for `m ≤ p`. -/
-lemma isZero_gr_obj_of_isZero (A : FilteredObject C ℤᵒᵖ) {m p : ℤ} (h : m ≤ p)
+lemma isZero_gr_obj_of_isZero (A : CategoryTheory.FilteredObject C ℤᵒᵖ) {m p : ℤ} (h : m ≤ p)
     (hm : IsZero (A.filtration.obj (op m))) : IsZero ((gr p).obj A) :=
-  isZero_grMap_obj_of_isZero (succHom p) A (A.filtration.isZero_obj_of_le h hm)
+  isZero_grMap_obj_of_isZero (succHom p) A ((Filtration.isZero_obj_of_le A.filtration h hm))
 
 end Gr
 
 section Additive
 
-variable [Preadditive C] [HasCokernels C] {i j : I} (f : i ⟶ j)
+variable [CategoryTheory.Preadditive C] [HasCokernels C] {i j : I} (f : i ⟶ j)
 
 /-- `gr_f` is an additive functor. -/
 instance grMap_additive : (grMap (C := C) f).Additive where
@@ -343,15 +346,16 @@ end Additive
 
 section StepExact
 
-variable [Preadditive C] [HasCokernels C] [CategoryWithHomology C] {i j : I} (f : i ⟶ j)
+variable [CategoryTheory.Preadditive C] [HasCokernels C] [CategoryTheory.CategoryWithHomology C] {i j : I} (f : i ⟶ j)
 
 /-- The step sequence `0 → F^iA → F^jA → gr_f(A) → 0` is short exact. -/
-lemma stepShortComplex_shortExact (A : FilteredObject C I) :
+lemma stepShortComplex_shortExact (A : CategoryTheory.FilteredObject C I) :
     (stepShortComplex f A).ShortExact where
-  exact := ShortComplex.exact_of_g_is_cokernel _ (grMapIsCokernel f A)
+  exact := CategoryTheory.ShortComplex.exact_of_g_is_cokernel _ (grMapIsCokernel f A)
 
 end StepExact
 
 end FilteredObject
 
 end CategoryTheory
+end Stacks

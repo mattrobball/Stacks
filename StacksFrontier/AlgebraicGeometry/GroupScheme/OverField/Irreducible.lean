@@ -39,38 +39,40 @@ A group scheme over `k` is represented as a group object in the category of sche
 * [Stacks Project, Tag 0B7Q](https://stacks.math.columbia.edu/tag/0B7Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.CartesianMonoidalCategory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.CartesianMonoidalCategory CategoryTheory.Limits
 open CategoryTheory.MonoidalCategory
 open Stacks.AlgebraicGeometry.ClosedPointResidue
 open scoped CategoryTheory.MonObj CategoryTheory.MonoidalCategory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 
 private theorem exists_factor_through_vanishingIdeal
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsReduced X]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsReduced X]
     (T : TopologicalSpace.Closeds Y) (h : Set.range f ⊆ T) :
-    ∃ g : X ⟶ (Scheme.IdealSheafData.vanishingIdeal T).subscheme,
-      g ≫ (Scheme.IdealSheafData.vanishingIdeal T).subschemeι = f := by
-  let I := Scheme.IdealSheafData.vanishingIdeal T
+    ∃ g : X ⟶ (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subscheme,
+      g ≫ (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subschemeι = f := by
+  let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T
   have htop : (I.comap f).support = ⊤ := by
-    rw [Scheme.IdealSheafData.support_comap]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
     apply SetLike.coe_injective
     ext x
     simp only [TopologicalSpace.Closeds.coe_preimage, Set.mem_preimage,
       TopologicalSpace.Closeds.coe_top, Set.mem_univ, I,
-      Scheme.IdealSheafData.coe_support_vanishingIdeal]
+      AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
     exact ⟨fun _ => trivial, fun _ => h ⟨x, rfl⟩⟩
   have hbot : I.comap f = ⊥ :=
-    (Scheme.IdealSheafData.support_eq_top_iff).mp htop
+    (AlgebraicGeometry.Scheme.IdealSheafData.support_eq_top_iff).mp htop
   let e := I.comapIso f
   have hfst : IsIso (pullback.fst f I.subschemeι) := by
     have hcomp : e.hom ≫ pullback.fst f I.subschemeι = (I.comap f).subschemeι :=
-      Scheme.IdealSheafData.comapIso_hom_fst I f
+      AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_fst I f
     have : IsIso (e.hom ≫ pullback.fst f I.subschemeι) := by
       rw [hcomp, hbot]
       infer_instance
@@ -88,9 +90,9 @@ private theorem exists_factor_through_vanishingIdeal
 /-- A morphism over the base whose image lies in a closed set factors through its vanishing
 ideal. -/
 private theorem exists_overHom_factor_through_vanishingIdeal
-    {S X : Scheme.{u}} {f : X ⟶ S} {A : Over S} [IsReduced A.left] (a : A ⟶ Over.mk f)
+    {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {A : Over S} [AlgebraicGeometry.IsReduced A.left] (a : A ⟶ Over.mk f)
     (T : TopologicalSpace.Closeds X) (I : X.IdealSheafData)
-    (hI : I = Scheme.IdealSheafData.vanishingIdeal T) (h : Set.range a.left ⊆ (T : Set X)) :
+    (hI : I = AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T) (h : Set.range a.left ⊆ (T : Set X)) :
     ∃ a' : A ⟶ Over.mk (I.subschemeι ≫ f),
       a' ≫ (Over.homMk I.subschemeι : Over.mk (I.subschemeι ≫ f) ⟶ Over.mk f) = a := by
   subst hI
@@ -114,33 +116,33 @@ private theorem range_subset_component_of_contains_identity
   exact hsub.trans (congrArg Subtype.val (hunique.unique (y₁ := ⟨C, hC⟩) (hsub he) hZ)).le
 
 /-- The underlying space of the reduced subscheme on an irreducible component is the component. -/
-private noncomputable def componentHomeo {X : Scheme.{u}} (Z : irreducibleComponents X) :
+private noncomputable def componentHomeo {X : AlgebraicGeometry.Scheme.{u}} (Z : irreducibleComponents X) :
     (componentIdeal Z.val Z.property).subscheme ≃ₜ (Z : Set X) :=
   (TopCat.homeoOfIso
-      (Scheme.forgetToTop.mapIso (componentIdeal Z.val Z.property).subschemeIso)).trans
+      (AlgebraicGeometry.Scheme.forgetToTop.mapIso (componentIdeal Z.val Z.property).subschemeIso)).trans
     (componentIdeal Z.val Z.property).gluedHomeo |>.trans
-      (Homeomorph.setCongr (Scheme.IdealSheafData.coe_support_vanishingIdeal _))
+      (Homeomorph.setCongr (AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal _))
 
 /-- An isomorphism over the base induces a homeomorphism of the total spaces. -/
-private noncomputable def overIsoHomeo {S : Scheme.{u}} {A B : Over S} (e : A ≅ B) :
+private noncomputable def overIsoHomeo {S : AlgebraicGeometry.Scheme.{u}} {A B : Over S} (e : A ≅ B) :
     A.left ≃ₜ B.left :=
-  TopCat.homeoOfIso (Scheme.forgetToTop.mapIso ((Over.forget S).mapIso e))
+  TopCat.homeoOfIso (AlgebraicGeometry.Scheme.forgetToTop.mapIso ((Over.forget S).mapIso e))
 
 /-- A composition identity over the base gives the corresponding identity on points. -/
-private theorem left_apply_comp_of_comp_eq {S : Scheme.{u}} {A B C : Over S} {f : A ⟶ B}
+private theorem left_apply_comp_of_comp_eq {S : AlgebraicGeometry.Scheme.{u}} {A B C : Over S} {f : A ⟶ B}
     {g : B ⟶ C} {k : A ⟶ C} (h : f ≫ g = k) (x : A.left) : g.left (f.left x) = k.left x := by
   rw [← h]
   rfl
 
 /-- The only point of the tensor unit over `Spec K` is the closed point. -/
 private theorem eq_closedPoint_of_tensorUnit {K : Type u} [Field K]
-    (s : (𝟙_ (Over (Spec (.of K)))).left) : s = IsLocalRing.closedPoint K :=
+    (s : (𝟙_ (Over (AlgebraicGeometry.Spec (.of K)))).left) : s = IsLocalRing.closedPoint K :=
   Subsingleton.elim (α := PrimeSpectrum K) _ _
 
 /-- The identity section of a group scheme over a field lies in any set containing the identity
 point. -/
 private theorem range_identity_subset
-    (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [GrpObj (Over.mk f)]
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [GrpObj (Over.mk f)]
     (Z : irreducibleComponents X)
     (hidentity : (η[Over.mk f]).left (IsLocalRing.closedPoint k) ∈ (Z : Set X)) :
     Set.range (η[Over.mk f]).left ⊆ (Z : Set X) := by
@@ -148,22 +150,22 @@ private theorem range_identity_subset
   simpa [eq_closedPoint_of_tensorUnit s] using hidentity
 
 /-- The residue fields of the closed points of `X` are algebraic over the base field `K`. -/
-private def ResidueAlgebraic (K : Type u) [Field K] (X : Scheme.{u}) (f : X ⟶ Spec (.of K)) :
+private def ResidueAlgebraic (K : Type u) [Field K] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of K)) :
     Prop :=
   ∀ x : X, x ∈ closedPoints X →
     letI : (f x).asIdeal.IsPrime := (f x).isPrime
     letI := ((CommRingCat.ofHom (algebraMap K (f x).asIdeal.ResidueField)) ≫
-      (Scheme.Spec.residueFieldIso (.of K) (f x)).inv ≫ f.residueFieldMap x).hom.toAlgebra
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of K) (f x)).inv ≫ f.residueFieldMap x).hom.toAlgebra
     Algebra.IsAlgebraic K (X.residueField x)
 
 @[sga "3 VIB 1.4.1", sga "3 VIB 2.1"]
 private noncomputable def rightTranslation
-    {B : Scheme.{u}} (G : Over B) [GrpObj G]
+    {B : AlgebraicGeometry.Scheme.{u}} (G : Over B) [GrpObj G]
     (p : (𝟙_ (Over B)) ⟶ G) : G ⟶ G :=
   𝟙 G * (toUnit G ≫ p)
 
 private theorem rightTranslation_comp
-    {B : Scheme.{u}} (G : Over B) [GrpObj G]
+    {B : AlgebraicGeometry.Scheme.{u}} (G : Over B) [GrpObj G]
     (p q : (𝟙_ (Over B)) ⟶ G) :
     rightTranslation G p ≫ rightTranslation G q = rightTranslation G (p * q) := by
   have hconst : (toUnit G ≫ p) * (toUnit G ≫ q) = toUnit G ≫ (p * q) := by
@@ -181,7 +183,7 @@ private theorem rightTranslation_comp
 
 @[sga "3 VIB 1.4.1", sga "3 VIB 2.1"]
 private noncomputable def rightTranslationIso
-    {B : Scheme.{u}} (G : Over B) [GrpObj G]
+    {B : AlgebraicGeometry.Scheme.{u}} (G : Over B) [GrpObj G]
     (p : (𝟙_ (Over B)) ⟶ G) : G ≅ G where
   hom := rightTranslation G p
   inv := rightTranslation G p⁻¹
@@ -193,7 +195,7 @@ private noncomputable def rightTranslationIso
     simp [rightTranslation]
 
 private noncomputable def leftTranslateFirst
-    {B : Scheme.{u}} (T G : Over B) [GrpObj T] [GrpObj G]
+    {B : AlgebraicGeometry.Scheme.{u}} (T G : Over B) [GrpObj T] [GrpObj G]
     (p : (𝟙_ (Over B)) ⟶ T) :
   MonoidalCategoryStruct.tensorObj T G ⟶ MonoidalCategoryStruct.tensorObj T G :=
   CategoryTheory.CartesianMonoidalCategory.lift
@@ -201,7 +203,7 @@ private noncomputable def leftTranslateFirst
     (CategoryTheory.CartesianMonoidalCategory.snd T G)
 
 private theorem leftTranslateFirst_mul
-    {B : Scheme.{u}} (T G : Over B) [GrpObj T] [GrpObj G]
+    {B : AlgebraicGeometry.Scheme.{u}} (T G : Over B) [GrpObj T] [GrpObj G]
     (ψ : T ⟶ G) [IsMonHom ψ] (p : (𝟙_ (Over B)) ⟶ T) :
     leftTranslateFirst T G p ≫
         (CategoryTheory.CartesianMonoidalCategory.lift
@@ -246,7 +248,7 @@ private theorem leftTranslateFirst_mul
   rfl
 
 private theorem point_comp_rightTranslation
-    {B : Scheme.{u}} (G : Over B) [GrpObj G]
+    {B : AlgebraicGeometry.Scheme.{u}} (G : Over B) [GrpObj G]
     (p q : (𝟙_ (Over B)) ⟶ G) :
     p ≫ rightTranslation G q = p * q := by
   change p ≫ (𝟙 G * (toUnit G ≫ q)) = p * q
@@ -255,7 +257,7 @@ private theorem point_comp_rightTranslation
 
 @[ega "IV 17.12.7" "partial"]
 private theorem point_comp_leftTranslation
-    {B : Scheme.{u}} (G : Over B) [GrpObj G]
+    {B : AlgebraicGeometry.Scheme.{u}} (G : Over B) [GrpObj G]
     (p q : (𝟙_ (Over B)) ⟶ G) :
     p ≫ leftTranslation G q = q * p := by
   change p ≫ ((toUnit G ≫ q) * 𝟙 G) = q * p
@@ -271,7 +273,7 @@ private theorem image_mem_irreducibleComponents_of_homeomorph
     h.surjective Z.property
 
 private theorem exists_compact_open_between
-    (X : Scheme.{u}) (A C : Set X)
+    (X : AlgebraicGeometry.Scheme.{u}) (A C : Set X)
     (hAcompact : IsCompact A) (hCclosed : IsClosed C) (hdisj : Disjoint A C) :
     ∃ U : X.Opens, A ⊆ U ∧ Disjoint (U : Set X) C ∧ IsCompact (U : Set X) := by
   classical
@@ -299,14 +301,14 @@ private theorem exists_compact_open_between
 
 /-- Every closed point is the image of a rational point of the group scheme. -/
 private theorem exists_point_of_mem_closedPoints
-    (K : Type u) [Field K] [IsAlgClosed K] (X : Scheme.{u}) (f : X ⟶ Spec (.of K))
+    (K : Type u) [Field K] [IsAlgClosed K] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of K))
     (x : X) (hxclosed : x ∈ closedPoints X) (hres : ResidueAlgebraic K X f) :
-    ∃ px : (𝟙_ (Over (Spec (.of K)))) ⟶ Over.mk f,
+    ∃ px : (𝟙_ (Over (AlgebraicGeometry.Spec (.of K)))) ⟶ Over.mk f,
       px.left.base (IsLocalRing.closedPoint K) = x := by
   let : (f x).asIdeal.IsPrime := (f x).isPrime
   let : Algebra K (X.residueField x) :=
     ((CommRingCat.ofHom (algebraMap K (f x).asIdeal.ResidueField)) ≫
-      (Scheme.Spec.residueFieldIso (.of K) (f x)).inv ≫ f.residueFieldMap x).hom.toAlgebra
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of K) (f x)).inv ≫ f.residueFieldMap x).hom.toAlgebra
   have hxalg : Algebra.IsAlgebraic K (X.residueField x) := hres x hxclosed
   exact ⟨Over.homMk (rationalPointOfClosedPoint K X x hxalg)
       (rationalPointOfClosedPoint_comp K X f x hxalg rfl),
@@ -316,11 +318,11 @@ private theorem exists_point_of_mem_closedPoints
 through that point. -/
 private theorem exists_homeo_component_translate
     (K : Type u) [Field K] [IsAlgClosed K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of K)) [GrpObj (Over.mk f)]
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of K)) [GrpObj (Over.mk f)]
     (Z : irreducibleComponents X)
     (hZ : (η[Over.mk f]).left (IsLocalRing.closedPoint K) ∈ (Z : Set X))
     (x : X) (hxclosed : x ∈ closedPoints X) (hres : ResidueAlgebraic K X f) :
-    ∃ (px : (𝟙_ (Over (Spec (.of K)))) ⟶ Over.mk f),
+    ∃ (px : (𝟙_ (Over (AlgebraicGeometry.Spec (.of K)))) ⟶ Over.mk f),
       px.left.base (IsLocalRing.closedPoint K) = x ∧
       ∃ ht : X ≃ₜ X,
         ht ((η[Over.mk f]).left (IsLocalRing.closedPoint K)) = x ∧
@@ -346,7 +348,7 @@ private theorem exists_homeo_component_translate
 /-- Two components meeting in a closed point of a Jacobson group scheme coincide. -/
 private theorem irreducibleComponent_eq_of_intersection
     (K : Type u) [Field K] [IsAlgClosed K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of K)) [GrpObj (Over.mk f)]
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of K)) [GrpObj (Over.mk f)]
     [JacobsonSpace X]
     (Z Z' : irreducibleComponents X)
     (hinter : ((Z : Set X) ∩ (Z' : Set X)).Nonempty)
@@ -362,55 +364,55 @@ private theorem irreducibleComponent_eq_of_intersection
 
 private theorem exists_closed_subgroup_on_identity_component
     (k : Type u) [Field k] [IsAlgClosed k]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [GrpObj (Over.mk f)]
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [GrpObj (Over.mk f)]
     (Z : irreducibleComponents X)
     (hidentity : (η[Over.mk f]).left (IsLocalRing.closedPoint k) ∈ (Z : Set X)) :
     ∃ (K : ClosedSubgroupScheme (Grp.mk (Over.mk f)))
       (e : (Over.mk ((componentIdeal Z.val Z.property).subschemeι ≫ f)) ≅ K.carrier.X),
       Over.homMk (componentIdeal Z.val Z.property).subschemeι = e.hom ≫ K.ι.hom.hom := by
   classical
-  let U : Over (Spec (.of k)) := Over.mk f
+  let U : Over (AlgebraicGeometry.Spec (.of k)) := Over.mk f
   have hunitRange := range_identity_subset k X f Z hidentity
   let T : TopologicalSpace.Closeds X :=
     ⟨(Z : Set X), isClosed_of_mem_irreducibleComponents _ Z.property⟩
   let I := componentIdeal Z.val Z.property
-  let H : Over (Spec (.of k)) := Over.mk (I.subschemeι ≫ f)
+  let H : Over (AlgebraicGeometry.Spec (.of k)) := Over.mk (I.subschemeι ≫ f)
   let j : H ⟶ U := Over.homMk I.subschemeι
-  have hjClosed : IsClosedImmersion j.left := by
-    change IsClosedImmersion I.subschemeι
+  have hjClosed : AlgebraicGeometry.IsClosedImmersion j.left := by
+    change AlgebraicGeometry.IsClosedImmersion I.subschemeι
     infer_instance
   have : IrreducibleSpace I.subscheme :=
     ((componentHomeo Z).irreducibleSpace_iff).2 (Subtype.irreducibleSpace Z.property.1)
-  have : IsReduced I.subscheme :=
+  have : AlgebraicGeometry.IsReduced I.subscheme :=
     Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal T
   let : IrreducibleSpace H.left := by
     change IrreducibleSpace I.subscheme
     infer_instance
-  let : IsReduced H.left := by
-    change IsReduced I.subscheme
+  let : AlgebraicGeometry.IsReduced H.left := by
+    change AlgebraicGeometry.IsReduced I.subscheme
     infer_instance
   let hgeom :=
     geometricallyIrreducible_irreducibleComponent_of_identity
       k X f Z (by simpa using hunitRange)
   let p := I.subschemeι ≫ f
-  let : GeometricallyIrreducible p := by simpa [p, I, componentIdeal] using hgeom
-  let : UniversallyOpen p := by infer_instance
+  let : AlgebraicGeometry.GeometricallyIrreducible p := by simpa [p, I, componentIdeal] using hgeom
+  let : AlgebraicGeometry.UniversallyOpen p := by infer_instance
   have : PerfectField k := inferInstance
   let D := MonoidalCategoryStruct.tensorObj H H
   have : IrreducibleSpace D.left := by
     change IrreducibleSpace ↥(CategoryTheory.Limits.pullback p p)
     infer_instance
-  have : IsReduced D.left := by
-    change IsReduced (CategoryTheory.Limits.pullback p p)
+  have : AlgebraicGeometry.IsReduced D.left := by
+    change AlgebraicGeometry.IsReduced (CategoryTheory.Limits.pullback p p)
     exact isReduced_pullback_over_perfectField
       p p
-  have : IsReduced ((𝟙_ (Over (Spec (.of k)))).left) := by
-    change IsReduced (Spec (.of k))
+  have : AlgebraicGeometry.IsReduced ((𝟙_ (Over (AlgebraicGeometry.Spec (.of k)))).left) := by
+    change AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of k))
     infer_instance
   obtain ⟨e, he⟩ := exists_overHom_factor_through_vanishingIdeal η[U] T I rfl hunitRange
   let m : D ⟶ U := (j ⊗ₘ j) ≫ μ[U]
-  let w : (𝟙_ (Over (Spec (.of k)))) ⟶ D :=
-    (MonoidalCategoryStruct.leftUnitor (𝟙_ (Over (Spec (.of k))))).inv ≫ (e ⊗ₘ e)
+  let w : (𝟙_ (Over (AlgebraicGeometry.Spec (.of k)))) ⟶ D :=
+    (MonoidalCategoryStruct.leftUnitor (𝟙_ (Over (AlgebraicGeometry.Spec (.of k))))).inv ≫ (e ⊗ₘ e)
   have hten := tensorHom_comp_tensorHom e e j j
   have hw : w ≫ m = η[U] := by
     dsimp [w, m, D]
@@ -434,18 +436,18 @@ private theorem exists_closed_subgroup_on_identity_component
 
 private theorem exists_rational_point_lift_to_identityComponent
     (k : Type u) [Field k] [IsAlgClosed k]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [GrpObj (Over.mk f)]
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [GrpObj (Over.mk f)]
     (Z : irreducibleComponents X)
-    (H : Over (Spec (.of k))) (e : (Over.mk ((componentIdeal Z.val Z.property).subschemeι ≫ f)) ≅ H)
+    (H : Over (AlgebraicGeometry.Spec (.of k))) (e : (Over.mk ((componentIdeal Z.val Z.property).subschemeι ≫ f)) ≅ H)
     (ψ : H ⟶ Over.mk f)
     (hψ : Over.homMk (componentIdeal Z.val Z.property).subschemeι = e.hom ≫ ψ)
     (x : X) (hxclosed : x ∈ closedPoints X) (hxZ : x ∈ (Z : Set X))
     (hres : ResidueAlgebraic k X f) :
-    ∃ p : (𝟙_ (Over (Spec (.of k)))) ⟶ H,
+    ∃ p : (𝟙_ (Over (AlgebraicGeometry.Spec (.of k)))) ⟶ H,
       (p ≫ ψ).left.base (IsLocalRing.closedPoint k) = x := by
   obtain ⟨px, hpx⟩ := exists_point_of_mem_closedPoints k X f x hxclosed hres
-  have : IsReduced ((𝟙_ (Over (Spec (.of k)))).left) := by
-    change IsReduced (Spec (.of k))
+  have : AlgebraicGeometry.IsReduced ((𝟙_ (Over (AlgebraicGeometry.Spec (.of k)))).left) := by
+    change AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of k))
     infer_instance
   obtain ⟨q, hq⟩ := exists_overHom_factor_through_vanishingIdeal px
     ⟨(Z : Set X),
@@ -460,7 +462,7 @@ private theorem exists_rational_point_lift_to_identityComponent
 
 private theorem isCompact_identityComponent
     (k : Type u) [Field k] [IsAlgClosed k]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [GrpObj (Over.mk f)]
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [GrpObj (Over.mk f)]
     (Z : irreducibleComponents X)
     (hidentity : (η[Over.mk f]).left (IsLocalRing.closedPoint k) ∈ (Z : Set X)) :
     IsCompact (Z : Set X) := by
@@ -479,7 +481,7 @@ private theorem isCompact_identityComponent
 @[sga "3 VIA 2.6.5" "(iii)"]
 private theorem irreducibleSpace_of_connected_jacobson_group
     (k : Type u) [Field k] [IsAlgClosed k]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [GrpObj (Over.mk f)]
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [GrpObj (Over.mk f)]
     [ConnectedSpace X] [JacobsonSpace X]
     (hres : ResidueAlgebraic k X f) :
     IrreducibleSpace X := by
@@ -515,8 +517,8 @@ private theorem irreducibleSpace_of_connected_jacobson_group
     exists_compact_open_between X (Z : Set X) (Z' : Set X)
       hZcompact hclosedZ' hdisj
   obtain ⟨H, eH, hH⟩ := exists_closed_subgroup_on_identity_component k X f Z hidentity
-  let G : Over (Spec (.of k)) := Over.mk f
-  let T : Over (Spec (.of k)) := H.carrier.X
+  let G : Over (AlgebraicGeometry.Spec (.of k)) := Over.mk f
+  let T : Over (AlgebraicGeometry.Spec (.of k)) := H.carrier.X
   let ψ : T ⟶ G := H.ι.hom.hom
   let D := MonoidalCategoryStruct.tensorObj T G
   let m : D ⟶ G :=
@@ -530,23 +532,23 @@ private theorem irreducibleSpace_of_connected_jacobson_group
     ((CategoryTheory.CartesianMonoidalCategory.snd T G).left.base ⁻¹' (U : Set X))
   have hWopen : IsOpen W := by
     simpa [W, G, T, ψ] using isOpen_image_mul_of_open G T ψ U
-  let Hscheme : Over (Spec (.of k)) := Over.mk ((componentIdeal Z.val Z.property).subschemeι ≫ f)
+  let Hscheme : Over (AlgebraicGeometry.Spec (.of k)) := Over.mk ((componentIdeal Z.val Z.property).subschemeι ≫ f)
   have : CompactSpace (Z : Set X) := isCompact_iff_compactSpace.mp hZcompact
   have : CompactSpace Hscheme.left := Homeomorph.compactSpace (componentHomeo Z).symm
   have : CompactSpace T.left := Homeomorph.compactSpace (overIsoHomeo eH)
-  have : QuasiCompact T.hom := inferInstance
-  have : QuasiCompact ((snd T G).left) := by
-    change QuasiCompact (pullback.snd T.hom f)
+  have : AlgebraicGeometry.QuasiCompact T.hom := inferInstance
+  have : AlgebraicGeometry.QuasiCompact ((snd T G).left) := by
+    change AlgebraicGeometry.QuasiCompact (pullback.snd T.hom f)
     infer_instance
   have hprecompact : IsCompact ((snd T G).left ⁻¹ᵁ U : Set D.left) :=
     (snd T G).left.isCompact_preimage hUcompact
   have hWcompact : IsCompact W := by
     change IsCompact (Set.image m.left.base ((snd T G).left.base ⁻¹' (U : Set X)))
     simpa [m] using hprecompact.image m.left.continuous
-  have hqsecond (p : (𝟙_ (Over (Spec (.of k)))) ⟶ T) :
+  have hqsecond (p : (𝟙_ (Over (AlgebraicGeometry.Spec (.of k)))) ⟶ T) :
       leftTranslateFirst T G p ≫ snd T G = snd T G := by
     simp [leftTranslateFirst]
-  have hWstable (p : (𝟙_ (Over (Spec (.of k)))) ⟶ T) :
+  have hWstable (p : (𝟙_ (Over (AlgebraicGeometry.Spec (.of k)))) ⟶ T) :
       ∀ x ∈ W, (leftTranslation G (p ≫ ψ)).left.base x ∈ W := by
     intro x hx
     obtain ⟨d, hdu, hd⟩ := (Set.mem_image _ _ _).mp hx
@@ -613,7 +615,7 @@ private theorem irreducibleSpace_of_connected_jacobson_group
     change CompactSpace (W : Set X)
     exact isCompact_iff_compactSpace.mp hWcompact
   let g : Wopen.toScheme ⟶ X := Wopen.ι
-  have : QuasiCompact g := inferInstance
+  have : AlgebraicGeometry.QuasiCompact g := inferInstance
   have hgrange : Set.range g.base = W := by
     simp [g, Wopen]
   have hgrangeImage : Set.range g.base ⊆ Set.range g.imageι.base := by
@@ -648,22 +650,22 @@ private theorem irreducibleSpace_of_connected_jacobson_group
       ⟨x, hxCy, hxCx⟩ hres
     have hyCx : y ∈ (Cx : Set X) := hcompEq.symm ▸ hyCy
     exact hcomponentSubsetW Cx ⟨y, hyCx, hyW⟩ hxCx
-  have hgeom : GeometricallyIrreducible Hscheme.hom :=
+  have hgeom : AlgebraicGeometry.GeometricallyIrreducible Hscheme.hom :=
     geometricallyIrreducible_irreducibleComponent_of_identity k X f Z
       (range_identity_subset k X f Z hidentity)
-  have : GeometricallyIrreducible T.hom := by
+  have : AlgebraicGeometry.GeometricallyIrreducible T.hom := by
     let eS : Hscheme.left ≅ T.left := (Over.forget _).mapIso eH
     have sq : IsPullback eS.inv T.hom Hscheme.hom (𝟙 _) :=
       IsPullback.of_horiz_isIso ⟨by
         change eH.inv.left ≫ Hscheme.hom = T.hom ≫ 𝟙 _
         simpa only [Category.comp_id] using eH.inv.w⟩
     exact MorphismProperty.of_isPullback sq hgeom
-  have : GeometricallyIrreducible (snd T G).left := by
-    change GeometricallyIrreducible (pullback.snd T.hom G.hom)
+  have : AlgebraicGeometry.GeometricallyIrreducible (snd T G).left := by
+    change AlgebraicGeometry.GeometricallyIrreducible (pullback.snd T.hom G.hom)
     infer_instance
-  have : UniversallyOpen T.hom := inferInstance
-  have : UniversallyOpen (snd T G).left := by
-    change UniversallyOpen (pullback.snd T.hom G.hom)
+  have : AlgebraicGeometry.UniversallyOpen T.hom := inferInstance
+  have : AlgebraicGeometry.UniversallyOpen (snd T G).left := by
+    change AlgebraicGeometry.UniversallyOpen (pullback.snd T.hom G.hom)
     infer_instance
   let j : G ⟶ D := lift (toUnit G ≫ η[T]) (𝟙 G)
   have hjsecond : j ≫ snd T G = 𝟙 G := by simp [j]
@@ -713,18 +715,18 @@ private theorem irreducibleSpace_of_connected_jacobson_group
 @[sga "3 VIA 2.4" "(i), special case", sga "3 VIA 2.6.5" "(iii)"]
 private theorem irreducibleSpace_of_connected_groupScheme
     (k : Type u) [Field k]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [GrpObj (Over.mk f)]
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [GrpObj (Over.mk f)]
     [ConnectedSpace X] : IrreducibleSpace X := by
   classical
-  let s : Spec (.of k) ⟶ X :=
-    (Over.tensorUnit_left (C := Scheme) (X := Spec (.of k))).symm ▸
+  let s : AlgebraicGeometry.Spec (.of k) ⟶ X :=
+    (Over.tensorUnit_left (C := AlgebraicGeometry.Scheme) (X := AlgebraicGeometry.Spec (.of k))).symm ▸
       (η[Over.mk f]).left
   have hs : s ≫ f = 𝟙 _ := by
     dsimp [s]
     exact Over.Hom.w (η[Over.mk f])
-  let hgc : GeometricallyConnected f :=
+  let hgc : AlgebraicGeometry.GeometricallyConnected f :=
     geometricallyConnected_of_connectedSpace_of_section f s hs
-  let : GeometricallyConnected f := hgc
+  let : AlgebraicGeometry.GeometricallyConnected f := hgc
   obtain ⟨κJ, hJ⟩ :=
     jacobsonSpace_pullback_of_large_cardinality k X f
   obtain ⟨κR, hR⟩ :=
@@ -740,10 +742,10 @@ private theorem irreducibleSpace_of_connected_groupScheme
     simpa [K, κ] using (le_max_left κJ κR).trans hKlarge
   have hKR : κR ≤ Cardinal.mk K := by
     simpa [K, κ] using (le_max_right κJ κR).trans hKlarge
-  let g : Spec (.of K) ⟶ Spec (.of k) :=
-    Spec.map (CommRingCat.ofHom (algebraMap k K))
-  let XK : Scheme.{u} := pullback f g
-  let fK : XK ⟶ Spec (.of K) := pullback.snd f g
+  let g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
+  let XK : AlgebraicGeometry.Scheme.{u} := pullback f g
+  let fK : XK ⟶ AlgebraicGeometry.Spec (.of K) := pullback.snd f g
   have : JacobsonSpace XK := hJ K hKJ
   have hres : ResidueAlgebraic K XK fK := fun x hx => hR K hKR x hx
   have : GrpObj (Over.mk fK) := by
@@ -753,10 +755,10 @@ private theorem irreducibleSpace_of_connected_groupScheme
     (pullback.fst f g) (pullback.snd f g) (IsPullback.of_hasPullback f g)
   let : IrreducibleSpace XK :=
     irreducibleSpace_of_connected_jacobson_group K XK fK hres
-  have : Surjective g := ⟨fun y => ⟨IsLocalRing.closedPoint K, Subsingleton.elim _ _⟩⟩
+  have : AlgebraicGeometry.Surjective g := ⟨fun y => ⟨IsLocalRing.closedPoint K, Subsingleton.elim _ _⟩⟩
   exact Function.Surjective.irreducibleSpace (pullback.fst f g).continuous
-    (by simpa only [surjective_iff] using
-      (inferInstance : Surjective (pullback.fst f g)))
+    (by simpa only [AlgebraicGeometry.surjective_iff] using
+      (inferInstance : AlgebraicGeometry.Surjective (pullback.fst f g)))
 
 /-- A connected group scheme over a field is irreducible. -/
 @[stacks 0B7Q,
@@ -764,7 +766,7 @@ private theorem irreducibleSpace_of_connected_groupScheme
   sga "3 VIA 2.4" "(i), special case",
   sga "3 VIA 2.6.5" "(iii)"]
 theorem irreducibleSpace_of_connectedSpace
-    {k : Type u} [Field k] (G : Over (Spec (.of k))) [GrpObj G]
+    {k : Type u} [Field k] (G : Over (AlgebraicGeometry.Spec (.of k))) [GrpObj G]
     [ConnectedSpace G.left] : IrreducibleSpace G.left := by
   have hG : G = Over.mk G.hom := by cases G; rfl
   let : GrpObj (Over.mk G.hom) := hG ▸ (inferInstance : GrpObj G)
@@ -775,18 +777,20 @@ end AlgebraicGeometry
 end
 
 @[expose] public section
-open CategoryTheory CategoryTheory.CartesianMonoidalCategory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.CartesianMonoidalCategory CategoryTheory.Limits
 open CategoryTheory.MonoidalCategory
 open Stacks.AlgebraicGeometry.ClosedPointResidue
 open scoped CategoryTheory.MonObj CategoryTheory.MonoidalCategory
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 universe u
 
 private theorem point_comp_mulRight
-    {B : Scheme.{u}} (G : Over B) [GrpObj G]
+    {B : AlgebraicGeometry.Scheme.{u}} (G : Over B) [GrpObj G]
     (p q : (𝟙_ (Over B)) ⟶ G) :
     p ≫ (GrpObj.mulRight q).hom = p * q :=
   point_comp_rightTranslation G p q
 
 end AlgebraicGeometry
 end
+end Stacks

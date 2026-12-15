@@ -119,17 +119,19 @@ this library and in `AlgebraicGeometry.Space.IsResolutionBlowupStratified`.
 * [Stacks Project, Tag 0GUU](https://stacks.math.columbia.edu/tag/0GUU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Closed subspaces of a locally Noetherian algebraic space -/
 
@@ -140,7 +142,7 @@ open of the chart; local Noetherianity of the chart furnished by Stacks 03E6 mak
 ideal finitely generated. -/
 theorem isFinitePresentation_ι_of_isClosedSubspace_of_isLocallyNoetherian
     (X : AlgebraicSpaces B S hS)
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
     (G : Subfunctor X.obj) (hG : IsClosedSubspace B S hS G) :
     IsFinitePresentation B S hS G.ι := by
   obtain ⟨V, a, hasurj, haetale, hVN⟩ := hN
@@ -317,3 +319,4 @@ theorem exists_closedFiltration_admissibleBlowups_resolutionProperty_of_isNoethe
 end AlgebraicGeometry.Space
 
 end
+end Stacks

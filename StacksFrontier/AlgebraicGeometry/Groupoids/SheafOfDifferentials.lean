@@ -166,8 +166,8 @@ private theorem compose_eq_comp_divideSourcePair {T : Over S} (p : T ⟶ pullbac
   have w' : (p ≫ pullback.fst G.source G.source) ≫ G.source =
       (p ≫ (pullback.snd G.source G.source ≫ G.inverse)) ≫ G.target := by
     simpa only [Category.assoc] using w
-  exact (groupoidCompose_arrow_eq _ _ _ _ w w' rfl (Category.assoc _ _ _)).trans
-    (groupoidCompose_precomp G p _ _
+  exact (AlgebraicGeometry.groupoidCompose_arrow_eq _ _ _ _ w w' rfl (Category.assoc _ _ _)).trans
+    (AlgebraicGeometry.groupoidCompose_precomp G p _ _
       (by rw [Category.assoc, G.target_inverse]; exact pullback.condition) w')
 
 /-- Dividing an arrow by itself gives the identity arrow at its target. -/
@@ -185,7 +185,7 @@ theorem diagonal_comp_divideSourcePair :
           ((pullback.diagonal G.source ≫ pullback.snd G.source G.source) ≫ G.inverse) w' :=
         (G.compose_eq_comp_divideSourcePair _ w').symm
     _ = G.compose (𝟙 G.arrows) ((𝟙 G.arrows) ≫ G.inverse) hw :=
-        groupoidCompose_arrow_eq _ _ _ _ w' hw (pullback.diagonal_fst _)
+        AlgebraicGeometry.groupoidCompose_arrow_eq _ _ _ _ w' hw (pullback.diagonal_fst _)
           (by rw [pullback.diagonal_snd])
     _ = G.target ≫ G.identity :=
         (G.right_inverse G.arrows (𝟙 G.arrows) hw).trans (Category.id_comp _)
@@ -199,15 +199,15 @@ private theorem compose_compose_inverse_comp {T : Over S} (x y : T ⟶ G.arrows)
   have wbi : (y ≫ G.inverse) ≫ G.source = y ≫ G.target := G.comp_inverse_comp_source y
   have hab : x ≫ G.source = y ≫ G.source := w.trans (G.comp_inverse_comp_target y)
   have w₂ : x ≫ G.source = G.compose (y ≫ G.inverse) y wbi ≫ G.target := by
-    rw [groupoidCompose_target, Category.assoc, G.target_inverse, hab]
+    rw [AlgebraicGeometry.groupoidCompose_target, Category.assoc, G.target_inverse, hab]
   have w₃ : x ≫ G.source = (x ≫ G.source ≫ G.identity) ≫ G.target := by
     rw [Category.assoc, Category.assoc, G.target_identity, Category.comp_id]
   have hleft : G.compose (y ≫ G.inverse) y wbi = x ≫ G.source ≫ G.identity :=
     (G.left_inverse T y wbi).trans (by rw [← Category.assoc, ← hab, Category.assoc])
   calc G.compose (G.compose x (y ≫ G.inverse) w) y w₁
       = G.compose x (G.compose (y ≫ G.inverse) y wbi) w₂ :=
-        groupoidCompose_assoc G x (y ≫ G.inverse) y w wbi w₁ w₂
-    _ = x := (groupoidCompose_arrow_eq x x _ (x ≫ G.source ≫ G.identity) w₂ w₃ rfl hleft).trans
+        AlgebraicGeometry.groupoidCompose_assoc G x (y ≫ G.inverse) y w wbi w₁ w₂
+    _ = x := (AlgebraicGeometry.groupoidCompose_arrow_eq x x _ (x ≫ G.source ≫ G.identity) w₂ w₃ rfl hleft).trans
         (G.right_identity T x w₃)
 
 /-- **Two arrows with a common source whose quotient is an identity arrow are equal**, and the
@@ -219,15 +219,15 @@ theorem eq_of_compose_inverse_eq_identity {T : Over S} (a b : T ⟶ G.arrows)
     a = b ∧ a ≫ G.target = q := by
   have hq : a ≫ G.target = q := by
     have h1 := congrArg (fun z : T ⟶ G.arrows => z ≫ G.target) h
-    simpa only [groupoidCompose_target, Category.assoc, G.target_identity,
+    simpa only [AlgebraicGeometry.groupoidCompose_target, Category.assoc, G.target_identity,
       Category.comp_id] using h1
   have hqb : b ≫ G.target = q := by
     have h2 := congrArg (fun z : T ⟶ G.arrows => z ≫ G.source) h
-    simpa only [groupoidCompose_source, Category.assoc, G.source_inverse,
+    simpa only [AlgebraicGeometry.groupoidCompose_source, Category.assoc, G.source_inverse,
       G.source_identity, Category.comp_id] using h2
   refine ⟨?_, hq⟩
   have w₁ : G.compose a (b ≫ G.inverse) w ≫ G.source = b ≫ G.target :=
-    (groupoidCompose_source G a (b ≫ G.inverse) w).trans (G.comp_inverse_comp_source b)
+    (AlgebraicGeometry.groupoidCompose_source G a (b ≫ G.inverse) w).trans (G.comp_inverse_comp_source b)
   have w₄ : (q ≫ G.identity) ≫ G.source = b ≫ G.target := by
     rw [Category.assoc, G.source_identity, Category.comp_id, hqb]
   have w₅ : (b ≫ G.target ≫ G.identity) ≫ G.source = b ≫ G.target := by
@@ -236,8 +236,8 @@ theorem eq_of_compose_inverse_eq_identity {T : Over S} (a b : T ⟶ G.arrows)
     rw [← hqb, Category.assoc]
   calc a = G.compose (G.compose a (b ≫ G.inverse) w) b w₁ :=
         (G.compose_compose_inverse_comp a b w w₁).symm
-    _ = G.compose (q ≫ G.identity) b w₄ := groupoidCompose_arrow_eq _ _ _ _ w₁ w₄ h rfl
-    _ = b := (groupoidCompose_arrow_eq _ _ _ _ w₄ w₅ h5 rfl).trans (G.left_identity T b w₅)
+    _ = G.compose (q ≫ G.identity) b w₄ := AlgebraicGeometry.groupoidCompose_arrow_eq _ _ _ _ w₁ w₄ h rfl
+    _ = b := (AlgebraicGeometry.groupoidCompose_arrow_eq _ _ _ _ w₄ w₅ h5 rfl).trans (G.left_identity T b w₅)
 
 /-- The previous lemma read at a morphism into the fibre square: the two components of a
 generalized point of the fibre square whose division is an identity arrow agree. -/
@@ -321,7 +321,7 @@ inverse of the isomorphism of [Stacks Project, Tag 08S2] identifying that conorm
 def conormalToDifferentials :
     (RingedSpaceModuleAdjunction.modulePullback G.target.left.toLRSHom.toShHom).obj
         (Stacks.Conormal.conormalSheaf G.identity.left) ⟶
-      Scheme.Hom.relativeDifferentials G.source.left :=
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentials G.source.left :=
   Stacks.Immersion.immersionConormalSheafMap (pullback.diagonal G.source.left)
       G.identity.left G.target.left G.divide
       (Stacks.Immersion.toShHom_square G.isPullback_diagonal_divide.w) ≫
@@ -359,22 +359,22 @@ pair `(δ ∘ β, β)` of arrows with a common source. -/
 theorem isPullback_divideSourcePair_snd :
     IsPullback G.divideSourcePair (pullback.snd G.source G.source) G.source G.target := by
   have hw : G.divideSourcePair ≫ G.source = pullback.snd G.source G.source ≫ G.target :=
-    (groupoidCompose_source G (pullback.fst G.source G.source)
+    (AlgebraicGeometry.groupoidCompose_source G (pullback.fst G.source G.source)
         (pullback.snd G.source G.source ≫ G.inverse)
         (by rw [Category.assoc, G.target_inverse]; exact pullback.condition)).trans
       (by rw [Category.assoc, G.source_inverse])
   refine IsPullback.of_isLimit (PullbackCone.IsLimit.mk hw
     (fun c => pullback.lift (G.compose c.fst c.snd c.condition) c.snd
-      (groupoidCompose_source G c.fst c.snd c.condition)) (fun c => ?_) (fun c => ?_)
+      (AlgebraicGeometry.groupoidCompose_source G c.fst c.snd c.condition)) (fun c => ?_) (fun c => ?_)
     (fun c m h₁ h₂ => ?_))
   · -- the lift divides back to the first leg of the cone
     have w₁ : G.compose c.fst c.snd c.condition ≫ G.source =
         (c.snd ≫ G.inverse) ≫ G.target :=
-      (groupoidCompose_source G c.fst c.snd c.condition).trans
+      (AlgebraicGeometry.groupoidCompose_source G c.fst c.snd c.condition).trans
         (G.comp_inverse_comp_target c.snd).symm
     have w₂ : c.fst ≫ G.source = G.compose c.snd (c.snd ≫ G.inverse)
         (G.comp_inverse_comp_target c.snd).symm ≫ G.target :=
-      c.condition.trans (groupoidCompose_target G c.snd (c.snd ≫ G.inverse) _).symm
+      c.condition.trans (AlgebraicGeometry.groupoidCompose_target G c.snd (c.snd ≫ G.inverse) _).symm
     have w₃ : c.fst ≫ G.source = (c.fst ≫ G.source ≫ G.identity) ≫ G.target := by
       rw [Category.assoc, Category.assoc, G.target_identity, Category.comp_id]
     have hinv : G.compose c.snd (c.snd ≫ G.inverse) (G.comp_inverse_comp_target c.snd).symm =
@@ -384,12 +384,12 @@ theorem isPullback_divideSourcePair_snd :
     refine (G.compose_eq_comp_divideSourcePair _
       (by rw [pullback.lift_fst, pullback.lift_snd]; exact w₁)).symm.trans ?_
     calc _ = G.compose (G.compose c.fst c.snd c.condition) (c.snd ≫ G.inverse) w₁ :=
-          groupoidCompose_arrow_eq _ _ _ _ _ w₁ (pullback.lift_fst _ _ _)
+          AlgebraicGeometry.groupoidCompose_arrow_eq _ _ _ _ _ w₁ (pullback.lift_fst _ _ _)
             (by rw [pullback.lift_snd])
       _ = G.compose c.fst (G.compose c.snd (c.snd ≫ G.inverse)
             (G.comp_inverse_comp_target c.snd).symm) w₂ :=
-          groupoidCompose_assoc G c.fst c.snd (c.snd ≫ G.inverse) c.condition _ w₁ w₂
-      _ = c.fst := (groupoidCompose_arrow_eq _ _ _ _ w₂ w₃ rfl hinv).trans
+          AlgebraicGeometry.groupoidCompose_assoc G c.fst c.snd (c.snd ≫ G.inverse) c.condition _ w₁ w₂
+      _ = c.fst := (AlgebraicGeometry.groupoidCompose_arrow_eq _ _ _ _ w₂ w₃ rfl hinv).trans
           (G.right_identity _ c.fst w₃)
   · exact pullback.lift_snd _ _ _
   · -- the lift is the only such morphism
@@ -399,19 +399,19 @@ theorem isPullback_divideSourcePair_snd :
         (c.snd ≫ G.inverse) ≫ G.target := hcond.trans (G.comp_inverse_comp_target c.snd).symm
     have w₄ : G.compose (m ≫ pullback.fst G.source G.source) (c.snd ≫ G.inverse) wα ≫
         G.source = c.snd ≫ G.target :=
-      (groupoidCompose_source G _ (c.snd ≫ G.inverse) wα).trans
+      (AlgebraicGeometry.groupoidCompose_source G _ (c.snd ≫ G.inverse) wα).trans
         (G.comp_inverse_comp_source c.snd)
     have wm : (m ≫ pullback.fst G.source G.source) ≫ G.source =
         ((m ≫ pullback.snd G.source G.source) ≫ G.inverse) ≫ G.target := by
       rw [h₂]
       exact wα
     have hm : G.compose (m ≫ pullback.fst G.source G.source) (c.snd ≫ G.inverse) wα = c.fst :=
-      ((groupoidCompose_arrow_eq _ _ _ _ wα wm rfl (by rw [h₂])).trans
+      ((AlgebraicGeometry.groupoidCompose_arrow_eq _ _ _ _ wα wm rfl (by rw [h₂])).trans
         (G.compose_eq_comp_divideSourcePair m wm)).trans h₁
     refine pullback.hom_ext ?_ (h₂.trans (pullback.lift_snd _ _ _).symm)
     refine Eq.trans ?_ (pullback.lift_fst _ _ _).symm
     exact (G.compose_compose_inverse_comp _ c.snd wα w₄).symm.trans
-      (groupoidCompose_arrow_eq _ _ _ _ w₄ c.condition hm rfl)
+      (AlgebraicGeometry.groupoidCompose_arrow_eq _ _ _ _ w₄ c.condition hm rfl)
 
 /-- **Division of arrows with a common source is a base change of the target morphism**, in
 schemes. -/
@@ -432,7 +432,7 @@ inverse being an isomorphism of the underlying schemes. -/
 theorem flat_target_left_of_flat_source_left [Flat G.source.left] : Flat G.target.left := by
   have h : G.inverse.left ≫ G.source.left = G.target.left := by
     rw [← Over.comp_left, G.source_inverse]
-  have hiso : IsIso G.inverse.left := groupoidInverse_left_isIso G
+  have hiso : IsIso G.inverse.left := AlgebraicGeometry.groupoidInverse_left_isIso G
   rw [← h]
   infer_instance
 
@@ -487,8 +487,8 @@ private theorem compose_eq_comp_divideTargetPair {T : Over S} (p : T ⟶ pullbac
   have w' : (p ≫ (pullback.fst G.target G.target ≫ G.inverse)) ≫ G.source =
       (p ≫ pullback.snd G.target G.target) ≫ G.target := by
     simpa only [Category.assoc] using w
-  exact (groupoidCompose_arrow_eq _ _ _ _ w w' (Category.assoc _ _ _) rfl).trans
-    (groupoidCompose_precomp G p _ _
+  exact (AlgebraicGeometry.groupoidCompose_arrow_eq _ _ _ _ w w' (Category.assoc _ _ _) rfl).trans
+    (AlgebraicGeometry.groupoidCompose_precomp G p _ _
       ((G.comp_inverse_comp_source _).trans pullback.condition) w')
 
 /-- Dividing an arrow by itself on the other side gives the identity arrow at its source. -/
@@ -505,7 +505,7 @@ theorem diagonal_comp_divideTargetPair :
           (pullback.diagonal G.target ≫ pullback.snd G.target G.target) w' :=
         (G.compose_eq_comp_divideTargetPair _ w').symm
     _ = G.compose ((𝟙 G.arrows) ≫ G.inverse) (𝟙 G.arrows) hw :=
-        groupoidCompose_arrow_eq _ _ _ _ w' hw (by rw [pullback.diagonal_fst])
+        AlgebraicGeometry.groupoidCompose_arrow_eq _ _ _ _ w' hw (by rw [pullback.diagonal_fst])
           (pullback.diagonal_snd _)
     _ = G.source ≫ G.identity :=
         (G.left_inverse G.arrows (𝟙 G.arrows) hw).trans (Category.id_comp _)
@@ -519,7 +519,7 @@ private theorem compose_inverse_comp_compose {T : Over S} (y x : T ⟶ G.arrows)
   have hab : y ≫ G.target = x ≫ G.target := (G.comp_inverse_comp_source y).symm.trans w
   have wai : y ≫ G.source = (y ≫ G.inverse) ≫ G.target := (G.comp_inverse_comp_target y).symm
   have w₁ : G.compose y (y ≫ G.inverse) wai ≫ G.source = x ≫ G.target :=
-    ((groupoidCompose_source G y (y ≫ G.inverse) wai).trans
+    ((AlgebraicGeometry.groupoidCompose_source G y (y ≫ G.inverse) wai).trans
       (G.comp_inverse_comp_source y)).trans hab
   have w₅ : (x ≫ G.target ≫ G.identity) ≫ G.source = x ≫ G.target := by
     rw [Category.assoc, Category.assoc, G.source_identity, Category.comp_id]
@@ -527,9 +527,9 @@ private theorem compose_inverse_comp_compose {T : Over S} (y x : T ⟶ G.arrows)
     rw [← Category.assoc, hab, Category.assoc]
   calc G.compose y (G.compose (y ≫ G.inverse) x w) w₂
       = G.compose (G.compose y (y ≫ G.inverse) wai) x w₁ :=
-        (groupoidCompose_assoc G y (y ≫ G.inverse) x wai w w₁ w₂).symm
+        (AlgebraicGeometry.groupoidCompose_assoc G y (y ≫ G.inverse) x wai w w₁ w₂).symm
     _ = G.compose (x ≫ G.target ≫ G.identity) x w₅ :=
-        groupoidCompose_arrow_eq _ _ _ _ w₁ w₅ ((G.right_inverse T y wai).trans h6) rfl
+        AlgebraicGeometry.groupoidCompose_arrow_eq _ _ _ _ w₁ w₅ ((G.right_inverse T y wai).trans h6) rfl
     _ = x := G.left_identity T x w₅
 
 /-- **Two arrows with a common target whose quotient is an identity arrow are equal**, and the
@@ -541,18 +541,18 @@ theorem eq_of_inverse_compose_eq_identity {T : Over S} (a b : T ⟶ G.arrows)
     a = b ∧ a ≫ G.source = q := by
   have hqa : a ≫ G.source = q := by
     have h2 := congrArg (fun z : T ⟶ G.arrows => z ≫ G.target) h
-    simpa only [groupoidCompose_target, Category.assoc, G.target_inverse,
+    simpa only [AlgebraicGeometry.groupoidCompose_target, Category.assoc, G.target_inverse,
       G.target_identity, Category.comp_id] using h2
   refine ⟨?_, hqa⟩
   have w₂ : a ≫ G.source = G.compose (a ≫ G.inverse) b w ≫ G.target :=
     (G.comp_inverse_comp_target a).symm.trans
-      (groupoidCompose_target G (a ≫ G.inverse) b w).symm
+      (AlgebraicGeometry.groupoidCompose_target G (a ≫ G.inverse) b w).symm
   have w₃ : a ≫ G.source = (a ≫ G.source ≫ G.identity) ≫ G.target := by
     rw [Category.assoc, Category.assoc, G.target_identity, Category.comp_id]
   have h5 : q ≫ G.identity = a ≫ G.source ≫ G.identity := by
     rw [← hqa, Category.assoc]
   calc a = G.compose a (G.compose (a ≫ G.inverse) b w) w₂ :=
-        ((groupoidCompose_arrow_eq a a (G.compose (a ≫ G.inverse) b w)
+        ((AlgebraicGeometry.groupoidCompose_arrow_eq a a (G.compose (a ≫ G.inverse) b w)
           (a ≫ G.source ≫ G.identity) w₂ w₃ rfl (h.trans h5)).trans
             (G.right_identity T a w₃)).symm
     _ = b := G.compose_inverse_comp_compose a b w w₂
@@ -633,7 +633,7 @@ from the cartesian square
 def targetConormalToDifferentials :
     (RingedSpaceModuleAdjunction.modulePullback G.source.left.toLRSHom.toShHom).obj
         (Stacks.Conormal.conormalSheaf G.identity.left) ⟶
-      Scheme.Hom.relativeDifferentials G.target.left :=
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentials G.target.left :=
   Stacks.Immersion.immersionConormalSheafMap (pullback.diagonal G.target.left)
       G.identity.left G.source.left G.divideTarget
       (Stacks.Immersion.toShHom_square G.isPullback_diagonal_divideTarget.w) ≫
@@ -668,22 +668,22 @@ is cartesian, where `γ'` is `(α, β) ↦ α⁻¹ ∘ β`. On generalized point
 theorem isPullback_divideTargetPair_fst :
     IsPullback G.divideTargetPair (pullback.fst G.target G.target) G.target G.source := by
   have hw : G.divideTargetPair ≫ G.target = pullback.fst G.target G.target ≫ G.source :=
-    (groupoidCompose_target G (pullback.fst G.target G.target ≫ G.inverse)
+    (AlgebraicGeometry.groupoidCompose_target G (pullback.fst G.target G.target ≫ G.inverse)
         (pullback.snd G.target G.target)
         ((G.comp_inverse_comp_source _).trans pullback.condition)).trans
       (by rw [Category.assoc, G.target_inverse])
   refine IsPullback.of_isLimit (PullbackCone.IsLimit.mk hw
     (fun c => pullback.lift c.snd (G.compose c.snd c.fst c.condition.symm)
-      (groupoidCompose_target G c.snd c.fst c.condition.symm).symm) (fun c => ?_) (fun c => ?_)
+      (AlgebraicGeometry.groupoidCompose_target G c.snd c.fst c.condition.symm).symm) (fun c => ?_) (fun c => ?_)
     (fun c m h₁ h₂ => ?_))
   · -- the lift divides back to the first leg of the cone
     have wli : (c.snd ≫ G.inverse) ≫ G.source = c.snd ≫ G.target :=
       G.comp_inverse_comp_source _
     have w₁ : (c.snd ≫ G.inverse) ≫ G.source =
         G.compose c.snd c.fst c.condition.symm ≫ G.target :=
-      wli.trans (groupoidCompose_target G c.snd c.fst c.condition.symm).symm
+      wli.trans (AlgebraicGeometry.groupoidCompose_target G c.snd c.fst c.condition.symm).symm
     have w₂ : G.compose (c.snd ≫ G.inverse) c.snd wli ≫ G.source = c.fst ≫ G.target :=
-      (groupoidCompose_source G (c.snd ≫ G.inverse) c.snd wli).trans c.condition.symm
+      (AlgebraicGeometry.groupoidCompose_source G (c.snd ≫ G.inverse) c.snd wli).trans c.condition.symm
     have w₃ : (c.fst ≫ G.target ≫ G.identity) ≫ G.source = c.fst ≫ G.target := by
       simp only [Category.assoc, G.source_identity, Category.comp_id]
     have hinv : G.compose (c.snd ≫ G.inverse) c.snd wli = c.fst ≫ G.target ≫ G.identity :=
@@ -691,12 +691,12 @@ theorem isPullback_divideTargetPair_fst :
     refine (G.compose_eq_comp_divideTargetPair _
       (by rw [pullback.lift_fst, pullback.lift_snd]; exact w₁)).symm.trans ?_
     calc _ = G.compose (c.snd ≫ G.inverse) (G.compose c.snd c.fst c.condition.symm) w₁ :=
-          groupoidCompose_arrow_eq _ _ _ _ _ w₁ (by rw [pullback.lift_fst])
+          AlgebraicGeometry.groupoidCompose_arrow_eq _ _ _ _ _ w₁ (by rw [pullback.lift_fst])
             (pullback.lift_snd _ _ _)
       _ = G.compose (G.compose (c.snd ≫ G.inverse) c.snd wli) c.fst w₂ :=
-          (groupoidCompose_assoc G (c.snd ≫ G.inverse) c.snd c.fst wli c.condition.symm
+          (AlgebraicGeometry.groupoidCompose_assoc G (c.snd ≫ G.inverse) c.snd c.fst wli c.condition.symm
             w₂ w₁).symm
-      _ = c.fst := (groupoidCompose_arrow_eq _ _ _ _ w₂ w₃ hinv rfl).trans
+      _ = c.fst := (AlgebraicGeometry.groupoidCompose_arrow_eq _ _ _ _ w₂ w₃ hinv rfl).trans
           (G.left_identity _ c.fst w₃)
   · exact pullback.lift_fst _ _ _
   · -- the lift is the only such morphism
@@ -708,18 +708,18 @@ theorem isPullback_divideTargetPair_fst :
     have w₅ : c.snd ≫ G.source =
         G.compose (c.snd ≫ G.inverse) (m ≫ pullback.snd G.target G.target) wβ ≫ G.target :=
       (G.comp_inverse_comp_target c.snd).symm.trans
-        (groupoidCompose_target G (c.snd ≫ G.inverse) (m ≫ pullback.snd G.target G.target) wβ).symm
+        (AlgebraicGeometry.groupoidCompose_target G (c.snd ≫ G.inverse) (m ≫ pullback.snd G.target G.target) wβ).symm
     have wm : ((m ≫ pullback.fst G.target G.target) ≫ G.inverse) ≫ G.source =
         (m ≫ pullback.snd G.target G.target) ≫ G.target := by
       rw [h₂]
       exact wβ
     have hm : G.compose (c.snd ≫ G.inverse) (m ≫ pullback.snd G.target G.target) wβ = c.fst :=
-      ((groupoidCompose_arrow_eq _ _ _ _ wβ wm (by rw [h₂]) rfl).trans
+      ((AlgebraicGeometry.groupoidCompose_arrow_eq _ _ _ _ wβ wm (by rw [h₂]) rfl).trans
         (G.compose_eq_comp_divideTargetPair m wm)).trans h₁
     refine pullback.hom_ext (h₂.trans (pullback.lift_fst _ _ _).symm) ?_
     refine Eq.trans ?_ (pullback.lift_snd _ _ _).symm
     exact (G.compose_inverse_comp_compose c.snd _ wβ w₅).symm.trans
-      (groupoidCompose_arrow_eq _ _ _ _ w₅ c.condition.symm rfl hm)
+      (AlgebraicGeometry.groupoidCompose_arrow_eq _ _ _ _ w₅ c.condition.symm rfl hm)
 
 /-- **Division of arrows with a common target is a base change of the source morphism**, in
 schemes. -/

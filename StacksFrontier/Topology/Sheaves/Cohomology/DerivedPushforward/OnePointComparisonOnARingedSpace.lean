@@ -62,7 +62,7 @@ pullback-tensor comparison of [Stacks, Tag 079U] along `Lπ^*`.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
 open TopologicalSpace
-open CochainComplex.KFlatBifunctor
+open _root_.Stacks.CochainComplex.KFlatBifunctor
 open Stacks.AssociatedSheaf
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedGlobalCupProduct
@@ -113,12 +113,12 @@ def baseRestrictDerivedTensorIso :
         Functor.uncurry.obj
           (derivedBifunctor (curriedTensor (ModuleCat.{u} (baseRing (basePoint S))))) :=
   Functor.isoWhiskerLeft _ (baseRestrictMapDerivedIso S) ≪≫
-    (Functor.uncurryCompRightIso _ _).symm ≪≫
+    (CategoryTheory.Functor.uncurryCompRightIso _ _).symm ≪≫
     Functor.uncurry.mapIso
       (CochainComplex.KFlatBifunctor.restrictScalarsDerivedTensorIso
         (R := (baseRing (basePoint S) : Type u)) (S := (baseRing S : Type u))
         (coefficientRingEquiv (R := (baseRing S : Type u))).symm) ≪≫
-    eqToIso (Functor.uncurry_whiskeringLeft_comp _ _ _) ≪≫
+    eqToIso (CategoryTheory.Functor.uncurry_whiskeringLeft_comp _ _ _) ≪≫
     Functor.isoWhiskerRight
       (NatIso.prod (baseRestrictMapDerivedIso S) (baseRestrictMapDerivedIso S)).symm _
 
@@ -132,7 +132,7 @@ def onePointDerivedTensorUncurriedIso :
       ((onePointIdentificationFunctor (baseRing S)).mapDerivedCategory).prod
           ((onePointIdentificationFunctor (baseRing S)).mapDerivedCategory) ⋙
         Functor.uncurry.obj (derivedTensorProductFunctor (basePoint S).sheaf) :=
-  (Functor.uncurryCompRightIso _ _).symm ≪≫
+  (CategoryTheory.Functor.uncurryCompRightIso _ _).symm ≪≫
     Functor.uncurry.mapIso
       (derivedTransportIsoOfEquivalence
         (curriedTensor (ModuleCat.{u} (baseRing (basePoint S))))
@@ -141,7 +141,7 @@ def onePointDerivedTensorUncurriedIso :
         (onePointTensorIso (baseRing S))
         (fun f N => onePointTensorIso_naturality_left (baseRing S) f N)
         (fun M {_ _} g => onePointTensorIso_naturality_right (baseRing S) M g)) ≪≫
-    eqToIso (Functor.uncurry_whiskeringLeft_comp _ _ _) ≪≫
+    eqToIso (CategoryTheory.Functor.uncurry_whiskeringLeft_comp _ _ _) ≪≫
     Functor.isoWhiskerLeft _
       (Functor.uncurry.mapIso
         (Stacks.SheafOfModules.DerivedMonoidal.canonicalTensorIso (basePoint S).sheaf))

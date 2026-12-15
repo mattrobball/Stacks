@@ -45,15 +45,17 @@ evaluated at étaleness of morphisms of large-valued algebraic spaces:
 * [Stacks Project, Tag 0APV](https://stacks.math.columbia.edu/tag/0APV)
 * [Stacks Project, Tag 0AR4](https://stacks.math.columbia.edu/tag/0AR4)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Limits of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -80,8 +82,8 @@ infinitesimal neighbourhood of a closed subscheme `Z ⊂ X` is étale for every 
 abbrev EtaleCompletionDescendsToInfinitesimalNeighbourhoods
     {X' X : BigFppfOver B S hS} (f : X' ⟶ X)
     (T : Set (Space.points B S hS (yoneda.obj X)))
-    {Z : Scheme.{u}} (i : Z ⟶ (BigFppfOver.toScheme B S hS).obj X)
-    [IsClosedImmersion i] : Prop :=
+    {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ (BigFppfOver.toScheme B S hS).obj X)
+    [AlgebraicGeometry.IsClosedImmersion i] : Prop :=
   (∃ hrep : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS
       (Space.completionSheafMap B S hS (yoneda.map f) T).hom,
     Space.HasPropertyULift.{u + 1} B S hS
@@ -98,7 +100,7 @@ private theorem isEtaleULift_precomp
     (hf : Space.IsEtaleULift.{u + 1} B S hS f) :
     Space.IsEtaleULift.{u + 1} B S hS (e ≫ f) := by
   let P := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   let _ : (P.relative (uliftYoneda.{u + 1})).RespectsIso :=
     (MorphismProperty.relative_isStableUnderBaseChange
@@ -114,7 +116,7 @@ private theorem isEtaleULift_postcomp
     (hf : Space.IsEtaleULift.{u + 1} B S hS f) :
     Space.IsEtaleULift.{u + 1} B S hS (f ≫ e) := by
   let P := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   let _ : (P.relative (uliftYoneda.{u + 1})).RespectsIso :=
     (MorphismProperty.relative_isStableUnderBaseChange
@@ -318,7 +320,7 @@ private theorem isPullback_completionSheafInclusion
 /-- A closed subscheme and its `n`th-order infinitesimal neighbourhood have the same point-set
 image in the ambient scheme. -/
 @[ega "III 5.3.5" "partial"]
-private theorem range_nthOrderToBase {Z W : Scheme.{u}} (i : Z ⟶ W) [IsClosedImmersion i]
+private theorem range_nthOrderToBase {Z W : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ W) [AlgebraicGeometry.IsClosedImmersion i]
     (n : ℕ) :
     Set.range (Stacks.Thickenings.nthOrderToBase i n) = Set.range i := by
   have hsurj : Function.Surjective (Stacks.Thickenings.nthOrderInclusion i n) :=
@@ -337,8 +339,8 @@ private theorem range_nthOrderToBase {Z W : Scheme.{u}} (i : Z ⟶ W) [IsClosedI
 /-- The `n`th-order infinitesimal neighbourhood of a closed subscheme of the scheme underlying
 an object of the big fppf site of `S` is again a scheme of that site. -/
 private theorem contains_nthOrderInfinitesimalNeighbourhood
-    {X : BigFppfOver B S hS} {Z : Scheme.{u}}
-    (i : Z ⟶ (BigFppfOver.toScheme B S hS).obj X) [IsClosedImmersion i] (n : ℕ) :
+    {X : BigFppfOver B S hS} {Z : AlgebraicGeometry.Scheme.{u}}
+    (i : Z ⟶ (BigFppfOver.toScheme B S hS).obj X) [AlgebraicGeometry.IsClosedImmersion i] (n : ℕ) :
     B.Contains (Stacks.Thickenings.nthOrderInfinitesimalNeighbourhood i n) :=
   Scheme.size_lt_of_isClosedImmersion (i.liftCoborder.ker ^ (n + 1)).subschemeι
     (Scheme.size_lt_of_isOpenImmersion i.coborderRange.ι X.left.property)
@@ -346,23 +348,23 @@ private theorem contains_nthOrderInfinitesimalNeighbourhood
 /-- The `n`th-order infinitesimal neighbourhood of a closed subscheme `Z` of an object `X` of
 the big fppf site of `S`, as an object of that site, with the structure morphism to `S`
 inherited from `X`. -/
-private def nthOrderOver {X : BigFppfOver B S hS} {Z : Scheme.{u}}
-    (i : Z ⟶ (BigFppfOver.toScheme B S hS).obj X) [IsClosedImmersion i] (n : ℕ) :
+private def nthOrderOver {X : BigFppfOver B S hS} {Z : AlgebraicGeometry.Scheme.{u}}
+    (i : Z ⟶ (BigFppfOver.toScheme B S hS).obj X) [AlgebraicGeometry.IsClosedImmersion i] (n : ℕ) :
     BigFppfOver B S hS :=
   Over.mk (Y := B.obj (contains_nthOrderInfinitesimalNeighbourhood B S hS i n))
     (ObjectProperty.homMk (Stacks.Thickenings.nthOrderToBase i n ≫ X.hom.hom))
 
 /-- The structure morphism of the `n`th-order infinitesimal neighbourhood of `Z ⊆ X`, as a
 morphism of the big fppf site of `S`. -/
-private def nthOrderOverToBase {X : BigFppfOver B S hS} {Z : Scheme.{u}}
-    (i : Z ⟶ (BigFppfOver.toScheme B S hS).obj X) [IsClosedImmersion i] (n : ℕ) :
+private def nthOrderOverToBase {X : BigFppfOver B S hS} {Z : AlgebraicGeometry.Scheme.{u}}
+    (i : Z ⟶ (BigFppfOver.toScheme B S hS).obj X) [AlgebraicGeometry.IsClosedImmersion i] (n : ℕ) :
     nthOrderOver B S hS i n ⟶ X :=
   Over.homMk (ObjectProperty.homMk (Stacks.Thickenings.nthOrderToBase i n)) rfl
 
 /-- The morphism of schemes underlying the structure morphism of the `n`th-order infinitesimal
 neighbourhood is the structure morphism itself. -/
-private theorem toScheme_map_nthOrderOverToBase {X : BigFppfOver B S hS} {Z : Scheme.{u}}
-    (i : Z ⟶ (BigFppfOver.toScheme B S hS).obj X) [IsClosedImmersion i] (n : ℕ) :
+private theorem toScheme_map_nthOrderOverToBase {X : BigFppfOver B S hS} {Z : AlgebraicGeometry.Scheme.{u}}
+    (i : Z ⟶ (BigFppfOver.toScheme B S hS).obj X) [AlgebraicGeometry.IsClosedImmersion i] (n : ℕ) :
     (BigFppfOver.toScheme B S hS).map (nthOrderOverToBase B S hS i n) =
       Stacks.Thickenings.nthOrderToBase i n := rfl
 
@@ -387,8 +389,8 @@ public theorem hasImageIn_of_range_pointsMap_subset
 /-- The structure morphism of the `n`th-order infinitesimal neighbourhood of a closed subscheme
 with set of points `T` is a section of `X` with point-set image in `T`. -/
 private theorem hasImageIn_nthOrderOverToBase {X : BigFppfOver B S hS}
-    {T : Set (Space.points B S hS (yoneda.obj X))} {Z : Scheme.{u}}
-    (i : Z ⟶ (BigFppfOver.toScheme B S hS).obj X) [IsClosedImmersion i]
+    {T : Set (Space.points B S hS (yoneda.obj X))} {Z : AlgebraicGeometry.Scheme.{u}}
+    (i : Z ⟶ (BigFppfOver.toScheme B S hS).obj X) [AlgebraicGeometry.IsClosedImmersion i]
     (hiT : Set.range i = Space.pointsToScheme B S hS X '' T) (n : ℕ) :
     Space.HasImageIn B S hS (yoneda.obj X) T (nthOrderOver B S hS i n)
       (nthOrderOverToBase B S hS i n) := by
@@ -415,8 +417,8 @@ is a scheme-valued point of the completion `X_{/T}` lying over the structure mor
 neighbourhood: its composite with the morphism `X_{/T} ⟶ X` is the universe lift of that
 structure morphism. -/
 private theorem exists_completionSheafPoint_nthOrder {X : BigFppfOver B S hS}
-    (T : Set (Space.points B S hS (yoneda.obj X))) {Z : Scheme.{u}}
-    (i : Z ⟶ (BigFppfOver.toScheme B S hS).obj X) [IsClosedImmersion i]
+    (T : Set (Space.points B S hS (yoneda.obj X))) {Z : AlgebraicGeometry.Scheme.{u}}
+    (i : Z ⟶ (BigFppfOver.toScheme B S hS).obj X) [AlgebraicGeometry.IsClosedImmersion i]
     (hiT : Set.range i = Space.pointsToScheme B S hS X '' T) (n : ℕ)
     (hX : Presheaf.IsSheaf (BigFppfOver.topology B S hS)
       (yoneda.obj X ⋙ uliftFunctor.{u + 1})) :
@@ -457,8 +459,8 @@ neighbourhood of `Z` is étale for every `n`. -/
 theorem etale_pullback_nthOrderToBase_of_isEtale_completionSheafMap
     {X' X : BigFppfOver B S hS} (f : X' ⟶ X)
     (T : Set (Space.points B S hS (yoneda.obj X)))
-    {Z : Scheme.{u}} (i : Z ⟶ (BigFppfOver.toScheme B S hS).obj X)
-    [IsClosedImmersion i]
+    {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ (BigFppfOver.toScheme B S hS).obj X)
+    [AlgebraicGeometry.IsClosedImmersion i]
     (hiT : Set.range i = Space.pointsToScheme B S hS X '' T)
     (hetale : ∃ hrep : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS
         (Space.completionSheafMap B S hS (yoneda.map f) T).hom,
@@ -527,11 +529,11 @@ theorem etale_pullback_nthOrderToBase_of_isEtale_completionSheafMap
     (IsPullback.of_hasPullback ((BigFppfOver.toScheme B S hS).map f)
       (Stacks.Thickenings.nthOrderToBase i n)).flip
   have : MorphismProperty.RespectsIso
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     AlgebraicGeometry.Etale.etale_isStableUnderBaseChange.respectsIso
   rw [← hps2.isoIsPullback_hom_fst _ _ hps]
   exact MorphismProperty.RespectsIso.precomp
-    (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) _ _ hEt
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) _ _ hEt
 
 /-- Let `f : X' ⟶ X` be a morphism of the big fppf site over `S` which is locally of finite
 type, let `X` be locally Noetherian, let `T` be a set of points of `X` and let `i : Z ⟶ X` be a
@@ -546,8 +548,8 @@ tag is not stated"]
 theorem isEtale_of_isEtale_completionSheafMap
     {X' X : BigFppfOver B S hS} (f : X' ⟶ X)
     (T : Set (Space.points B S hS (yoneda.obj X)))
-    {Z : Scheme.{u}} (i : Z ⟶ (BigFppfOver.toScheme B S hS).obj X)
-    [IsClosedImmersion i]
+    {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ (BigFppfOver.toScheme B S hS).obj X)
+    [AlgebraicGeometry.IsClosedImmersion i]
     [_root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj X)]
     (hiT : Set.range i = Space.pointsToScheme B S hS X '' T)
     (hf : Space.IsLocallyOfFiniteType B S hS (yoneda.map f))
@@ -564,10 +566,10 @@ theorem isEtale_of_isEtale_completionSheafMap
     Space.IsEtale B S hS (yoneda.map f) := by
   have hid : ∀ U : BigFppfOver B S hS,
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (𝟙 (yoneda.obj U)) := fun U ↦ by
     simpa using (Space.presheaf_yoneda_map_etale_iff B S hS (𝟙 U)).2 inferInstance
-  have hlft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map f) :=
+  have hlft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map f) :=
     hf X' X (𝟙 _) (𝟙 _) f (hid X') (hid X) (by simp)
   rw [Space.isEtale_iff_presheaf_of_yoneda, Space.presheaf_yoneda_map_etale_iff,
     AlgebraicGeometry.etale_iff_forall_etaleAt]
@@ -585,3 +587,4 @@ theorem isEtale_of_isEtale_completionSheafMap
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

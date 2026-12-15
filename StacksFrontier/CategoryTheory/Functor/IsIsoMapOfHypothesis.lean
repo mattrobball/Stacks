@@ -20,19 +20,22 @@ It exists because four copies of it had accumulated, in
 have no common ancestor in this library; this module is that ancestor.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
 /-- A functor carries an isomorphism to an isomorphism, with the invertibility supplied as an
 explicit hypothesis rather than found by instance search. -/
-public theorem isIso_map_of_isIso {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
-    (F : C ⥤ D) {A B : C} (f : A ⟶ B) (hf : IsIso f) : IsIso (F.map f) :=
+public theorem isIso_map_of_isIso {C : Type u₁} {D : Type u₂} [CategoryTheory.Category.{v₁} C] [CategoryTheory.Category.{v₂} D]
+    (F : C ⥤ D) {A B : C} (f : A ⟶ B) (hf : CategoryTheory.IsIso f) : CategoryTheory.IsIso (F.map f) :=
   have := hf
   inferInstance
 
 end CategoryTheory.Functor
 
 end
+end Stacks

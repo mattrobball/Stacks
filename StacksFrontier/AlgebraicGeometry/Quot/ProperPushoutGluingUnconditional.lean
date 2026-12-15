@@ -26,15 +26,17 @@ scheme charts across thickenings (`AlgebraicGeometry.Space.HasEtaleChartLifts`);
 * [Stacks Project, Tag 0D56](https://stacks.math.columbia.edu/tag/0D56)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S₀ : Scheme.{u}) (hS₀ : B.Contains S₀)
+variable (B : BigFppfSite.{u}) (S₀ : AlgebraicGeometry.Scheme.{u}) (hS₀ : B.Contains S₀)
 
 /-- **[Stacks Project, Tag 0D1J].** For every pushout `S' = S ⨿_T T'` of schemes of the site
 along a thickening `T ⟶ T'` and an affine morphism `T ⟶ S`, the canonical restriction functor
@@ -47,6 +49,7 @@ def properPushoutRS : ProperPushoutRS B S₀ hS₀ :=
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -58,7 +61,7 @@ an equivalence. -/
 def curvePushoutEquivalenceOfIsPushout {T T' S S' : B.Schemes}
     (i : T ⟶ T') (f : T ⟶ S) (g : T' ⟶ S') (h : S ⟶ S')
     (hi : Stacks.Thickenings.IsThickening (B.inclusion.map i))
-    [IsAffineHom (B.inclusion.map f)]
+    [AlgebraicGeometry.IsAffineHom (B.inclusion.map f)]
     (hsq : IsPushout (B.inclusion.map i) (B.inclusion.map f)
       (B.inclusion.map g) (B.inclusion.map h)) :
     CurvePushoutEquivalenceData B hZ i f g h :=
@@ -68,3 +71,4 @@ def curvePushoutEquivalenceOfIsPushout {T T' S S' : B.Schemes}
 end AlgebraicGeometry
 
 end
+end Stacks

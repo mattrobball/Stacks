@@ -36,15 +36,17 @@ syntomic locality on the source (**Stacks 0CHN**) and on the target (the syntomi
 * [Stacks Project, Tag 0CJ4](https://stacks.math.columbia.edu/tag/0CJ4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0CJ4.** The composition of local complete intersection 1-morphisms of algebraic
 stacks over `S` is a local complete intersection 1-morphism: if `f : 𝒳 ⟶ 𝒴` and `g : 𝒴 ⟶ 𝒵` are
@@ -67,3 +69,4 @@ theorem IsLocalCompleteIntersection.comp
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

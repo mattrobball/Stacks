@@ -75,15 +75,15 @@ universe u v
 
 namespace Stacks.Examples.FlatAlgebraNotFilteredColimit
 
-open scoped TensorProduct IntermediateField.algebraAdjoinAdjoin
-open scoped RatFunc LaurentSeries
+open scoped _root_.TensorProduct IntermediateField.algebraAdjoinAdjoin
+open scoped _root_.RatFunc LaurentSeries
 
 /-- Forgetting a commutative algebra preserves small filtered colimits. -/
 private lemma preservesColimitsOfShape_forget_commAlgCat
     (R : Type u) [CommRing R] (J : Type v) [SmallCategory J] [IsFiltered J] [UnivLE.{v, u}] :
     PreservesColimitsOfShape J (forget (CommAlgCat.{u} R)) := by
   have := preservesColimitsOfShape_forget_commRingCat.{u, v} J
-  have : IsConnected J := IsFiltered.isConnected J
+  have : CategoryTheory.IsConnected J := IsFiltered.isConnected J
   have := preservesColimitsOfShape_forget₂_commAlgCat R J
   change PreservesColimitsOfShape J
     (forget₂ (CommAlgCat.{u} R) CommRingCat.{u} ⋙ forget CommRingCat.{u})

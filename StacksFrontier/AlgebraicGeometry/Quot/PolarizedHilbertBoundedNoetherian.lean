@@ -90,11 +90,13 @@ from these in `StacksFrontier.AlgebraicGeometry.Quot.PolarizedHilbertBoundedImag
 * [Stacks Project, Tag 0E94](https://stacks.math.columbia.edu/tag/0E94)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -102,7 +104,7 @@ universe u w
 
 namespace Stack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The reduction of Stacks 0E96 to an image.** Let `𝒳` be a category fibred in groupoids over
 the big fppf site of `S` whose space of points is locally Noetherian, and let `c` be a chart of
@@ -110,9 +112,9 @@ the big fppf site of `S` whose space of points is locally Noetherian, and let `c
 contained in the image of `c` is a Noetherian topological space: that image is quasi-compact,
 the canonical map being continuous (Stacks 04XL), so Stacks 0053 and 0052 apply. -/
 theorem noetherianSpace_of_subset_range_spacePointMap
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : letI := pointTopology B S hS 𝒳
-      IsLocallyNoetherianSpace (points B S hS 𝒳.val 𝒳.property))
+      TopologicalSpace.IsLocallyNoetherianSpace (points B S hS 𝒳.val 𝒳.property))
     (c : SpaceChart B S hS 𝒳)
     (hc : letI := Space.pointTopology B S hS c.1.val
       CompactSpace (Space.points B S hS c.1.val))
@@ -122,35 +124,35 @@ theorem noetherianSpace_of_subset_range_spacePointMap
     NoetherianSpace T := by
   let := pointTopology B S hS 𝒳
   let := Space.pointTopology B S hS c.1.val
-  exact noetherianSpace_of_subset_of_isCompact h𝒳
+  exact TopologicalSpace.noetherianSpace_of_subset_of_isCompact h𝒳
     (isCompact_range (continuous_spacePointMap B S hS c.1.val c.1.property 𝒳 c.2)) hT
 
 end Stack
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
 
 /-! ### The terminal base of the site -/
 
 /-- `Spec(ℤ)` belongs to every big fppf site: its size is `ℵ₀`, below the cutoff. -/
-theorem contains_specULiftZ : B.Contains (Spec (CommRingCat.of (ULift.{u} ℤ))) := by
-  change (Spec (CommRingCat.of (ULift.{u} ℤ))).size < B.cutoff
+theorem contains_specULiftZ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))) := by
+  change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)))) < B.cutoff
   rw [Scheme.size_Spec]
   simpa using B.aleph0_lt_cutoff
 
 /-- A terminal object of the underlying category of a big fppf site is `Spec(ℤ)`, up to
 isomorphism of schemes. -/
 def isoSpecULiftZOfIsTerminal (hT : IsTerminal (B.obj hS)) :
-    S ≅ Spec (CommRingCat.of (ULift.{u} ℤ)) :=
+    S ≅ AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)) :=
   B.inclusion.mapIso (hT.uniqueUpToIso (isTerminal_obj_specULiftZ B (contains_specULiftZ B)))
 
 /-- A terminal base of the big fppf site is locally Noetherian, being `Spec(ℤ)`. -/
-theorem isLocallyNoetherian_of_isTerminal (hT : IsTerminal (B.obj hS)) : IsLocallyNoetherian S := by
+theorem isLocallyNoetherian_of_isTerminal (hT : IsTerminal (B.obj hS)) : AlgebraicGeometry.IsLocallyNoetherian S := by
   have : IsNoetherianRing (ULift.{u} ℤ) := isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm
-  exact LocallyOfFiniteType.isLocallyNoetherian (isoSpecULiftZOfIsTerminal B hS hT).hom
+  exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (isoSpecULiftZOfIsTerminal B hS hT).hom
 
 /-- A terminal base of the big fppf site is affine, being `Spec(ℤ)`. -/
-theorem isAffine_of_isTerminal (hT : IsTerminal (B.obj hS)) : IsAffine S :=
-  IsAffine.of_isIso (isoSpecULiftZOfIsTerminal B hS hT).hom
+theorem isAffine_of_isTerminal (hT : IsTerminal (B.obj hS)) : AlgebraicGeometry.IsAffine S :=
+  AlgebraicGeometry.IsAffine.of_isIso (isoSpecULiftZOfIsTerminal B hS hT).hom
 
 /-! ### `|𝒫olarized|` is locally Noetherian -/
 
@@ -161,10 +163,10 @@ locally Noetherian, so Stacks 06R6 applies. -/
 theorem hasPropertyOnSomeSchemeAtlas_isLocallyNoetherian_polarizedAlgebraicStack
     (hT : IsTerminal (B.obj hS))
     (h : Stack.IsAlgebraicStack.{u, w} B S hS (polarizedStackUnconditional B hS hT).val) :
-    Stack.HasPropertyOnSomeSchemeAtlas B S hS (fun X : Scheme.{u} => IsLocallyNoetherian X)
+    Stack.HasPropertyOnSomeSchemeAtlas B S hS (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X)
       (PolarizedAlgebraicity.polarizedAlgebraicStackOf B hS hT h) := by
-  let : ObjectProperty.IsLocal (fun X : Scheme.{u} => IsLocallyNoetherian X)
-      (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})) :=
+  let : ObjectProperty.IsLocal (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X)
+      (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
     ObjectProperty.IsLocal.of_le Scheme.smoothPrecoverage_le_fppfPrecoverage
   open PolarizedAlgebraicity in
   refine Stack.AlgebraicStacks.isLocallyNoetherian_of_isLocallyOfFiniteType B S hS
@@ -180,7 +182,7 @@ theorem isLocallyNoetherianSpace_points_polarizedStackUnconditional
     (hT : IsTerminal (B.obj hS))
     (h : Stack.IsAlgebraicStack.{u, w} B S hS (polarizedStackUnconditional B hS hT).val) :
     letI := Stack.pointTopology B S hS (polarizedStackUnconditional B hS hT)
-    IsLocallyNoetherianSpace (Stack.points B S hS (polarizedStackUnconditional B hS hT).val
+    TopologicalSpace.IsLocallyNoetherianSpace (Stack.points B S hS (polarizedStackUnconditional B hS hT).val
       (polarizedStackUnconditional B hS hT).property) :=
   Stack.AlgebraicStacks.isLocallyNoetherianSpace_points_of_isLocallyNoetherian B S hS
     (PolarizedAlgebraicity.polarizedAlgebraicStackOf B hS hT h)
@@ -192,9 +194,9 @@ variable {B} in
 /-- The total space of a polarized family over the spectrum of a field is locally Noetherian: it
 is proper, in particular locally of finite type, over a field. -/
 theorem PolarizedFamily.isLocallyNoetherian_total (x : PolarizedFamily B) {k : Type u} [Field k]
-    (e : B.inclusion.obj x.base ≅ Spec (.of k)) : IsLocallyNoetherian x.total := by
+    (e : B.inclusion.obj x.base ≅ AlgebraicGeometry.Spec (.of k)) : AlgebraicGeometry.IsLocallyNoetherian x.total := by
   have := x.proper
-  exact LocallyOfFiniteType.isLocallyNoetherian (x.toBase ≫ e.hom)
+  exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (x.toBase ≫ e.hom)
 
 variable {B} in
 /-- **The Hilbert function of a polarized family over a field.** For a polarized family
@@ -203,7 +205,7 @@ with `Spec k`, the function `d ↦ χ(X, ℒ^{⊗ d})`, the Euler characteristic
 coherent module `ℒ^{⊗ d}` on the proper `k`-scheme `X`. Its values at all integers are those of
 the Hilbert polynomial of `ℒ` on `X`. -/
 def polarizedHilbertFunction (x : PolarizedFamily B) (k : Type u) [Field k]
-    (e : B.inclusion.obj x.base ≅ Spec (.of k)) (d : ℤ) : ℤ :=
+    (e : B.inclusion.obj x.base ≅ AlgebraicGeometry.Spec (.of k)) (d : ℤ) : ℤ :=
   letI := x.proper
   letI := x.invertible
   letI := x.isLocallyNoetherian_total e
@@ -218,13 +220,13 @@ of a field `k` (presented by `e`): (1) the Hilbert polynomial of `ℒ` on `X` is
 `i : X → ℙⁿ` over the base with `i^*𝒪(1) ≅ ℒ`. The projective space is taken over the base of
 the family, which `e` identifies with `Spec k`, so it is `ℙⁿ_k`. -/
 def IsHilbertPolarizedOver (n : ℕ) (P : Polynomial ℚ) (x : PolarizedFamily B) (k : Type u)
-    [Field k] (e : B.inclusion.obj x.base ≅ Spec (.of k)) : Prop :=
+    [Field k] (e : B.inclusion.obj x.base ≅ AlgebraicGeometry.Spec (.of k)) : Prop :=
   (∀ d : ℤ, (polarizedHilbertFunction x k e d : ℚ) = P.eval (d : ℚ)) ∧
     ∃ i : x.total ⟶ projectiveSpaceOver n (B.inclusion.obj x.base),
-      IsClosedImmersion i ∧
+      AlgebraicGeometry.IsClosedImmersion i ∧
         i ≫ (projectiveSpaceOver n (B.inclusion.obj x.base) ↘ B.inclusion.obj x.base) =
           x.toBase ∧
-        Nonempty ((Scheme.Modules.pullback i).obj
+        Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback i).obj
           (Stacks.AmpleProjectiveImmersion.projectiveSpaceTwistingSheaf n
             (B.inclusion.obj x.base)) ≅ x.lineBundle)
 
@@ -233,7 +235,7 @@ polarized proper scheme `(X, ℒ)` over the spectrum of its field `k`, satisfyin
 and (2) of Stacks 0E96 for some identification of its base with `Spec k`. -/
 def IsHilbertPolarizedPoint (hT : IsTerminal (B.obj hS)) (n : ℕ) (P : Polynomial ℚ)
     (p : Stack.FieldValuedPoint B S hS (polarizedStackUnconditional B hS hT).val) : Prop :=
-  ∃ e : B.inclusion.obj (p.obj : PolarizedFamily B).base ≅ Spec (.of p.carrier),
+  ∃ e : B.inclusion.obj (p.obj : PolarizedFamily B).base ≅ AlgebraicGeometry.Spec (.of p.carrier),
     IsHilbertPolarizedOver n P (p.obj : PolarizedFamily B) p.carrier e
 
 /-! ### The polarized family of a closed subscheme of projective space -/
@@ -251,9 +253,9 @@ ample relative to `Z → U` because `𝒪(1)` is ample relative to `ℙⁿ_U →
 spellings are those of `AlgebraicGeometry.PolarizedFamily` and its base change: the module
 pullback `Scheme.Modules.pullback`, invertibility as in its `invertible` field, and the
 hyperplane sheaf `Stacks.AmpleProjectiveImmersion.projectiveSpaceTwistingSheaf`. -/
-def hilbertPolarizedFamily (n : ℕ) (U : B.Schemes) {Z : Scheme.{u}}
-    (i : Z ⟶ projectiveSpaceOver n (B.inclusion.obj U)) [IsClosedImmersion i]
-    (hfl : Flat (i ≫ (projectiveSpaceOver n (B.inclusion.obj U) ↘ B.inclusion.obj U)))
+def hilbertPolarizedFamily (n : ℕ) (U : B.Schemes) {Z : AlgebraicGeometry.Scheme.{u}}
+    (i : Z ⟶ projectiveSpaceOver n (B.inclusion.obj U)) [AlgebraicGeometry.IsClosedImmersion i]
+    (hfl : AlgebraicGeometry.Flat (i ≫ (projectiveSpaceOver n (B.inclusion.obj U) ↘ B.inclusion.obj U)))
     (hfp : FinitePresentation
       (i ≫ (projectiveSpaceOver n (B.inclusion.obj U) ↘ B.inclusion.obj U))) :
     PolarizedFamily B where
@@ -265,7 +267,7 @@ def hilbertPolarizedFamily (n : ℕ) (U : B.Schemes) {Z : Scheme.{u}}
     infer_instance
   flat := hfl
   finitePresentation := hfp
-  lineBundle := (Scheme.Modules.pullback i).obj
+  lineBundle := (AlgebraicGeometry.Scheme.Modules.pullback i).obj
     (Stacks.AmpleProjectiveImmersion.projectiveSpaceTwistingSheaf n (B.inclusion.obj U))
   invertible :=
     have : AlgebraicGeometry.SheafOfModules.IsInvertible
@@ -280,7 +282,7 @@ def hilbertPolarizedFamily (n : ℕ) (U : B.Schemes) {Z : Scheme.{u}}
         (projectiveSpaceOver n (B.inclusion.obj U)).ringCatSheaf.property
         (Stacks.AmpleProjectiveImmersion.projectiveSpaceTwistingSheaf n (B.inclusion.obj U)) :=
       Stacks.ProjectiveSpace.isInvertibleModule_projectiveSpaceTwistingSheaf n _
-    let : Stacks.Ample.IsInvertibleModule Z ((Scheme.Modules.pullback i).obj
+    let : Stacks.Ample.IsInvertibleModule Z ((AlgebraicGeometry.Scheme.Modules.pullback i).obj
         (Stacks.AmpleProjectiveImmersion.projectiveSpaceTwistingSheaf n (B.inclusion.obj U))) :=
       Stacks.RingedSpace.algebraicGeometryIsInvertible_modulePullback i.toLRSHom.toShHom _
     exact Stacks.AmpleFibreNeighbourhood.isRelativelyAmple_of_isAffineHom_toProjectiveSpaceOver
@@ -288,14 +290,14 @@ def hilbertPolarizedFamily (n : ℕ) (U : B.Schemes) {Z : Scheme.{u}}
 
 /-- The Euler characteristics of the tensor powers depend only on the structure morphism and on
 the isomorphism class of the invertible module. -/
-theorem eulerCharacteristic_tensorPowerModules_congr (k : Type u) [Field k] {X : Scheme.{u}}
-    {f g : X ⟶ Spec (.of k)} (hfg : f = g) (hf : IsProper f) (hg : IsProper g)
+theorem eulerCharacteristic_tensorPowerModules_congr (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    {f g : X ⟶ AlgebraicGeometry.Spec (.of k)} (hfg : f = g) (hf : AlgebraicGeometry.IsProper f) (hg : AlgebraicGeometry.IsProper g)
     {L M : X.Modules} (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
       (structureSheafRing X.toRingedSpace).property L)
     (hM : AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
       (structureSheafRing X.toRingedSpace).property M) (φ : L ≅ M) (d : ℤ)
-    (hcL : (Scheme.Modules.tensorPowerModules L d).IsCoherent)
-    (hcM : (Scheme.Modules.tensorPowerModules M d).IsCoherent) :
+    (hcL : (Root.SheafOfModules.IsCoherent (Scheme.Modules.tensorPowerModules L d)))
+    (hcM : (Root.SheafOfModules.IsCoherent (Scheme.Modules.tensorPowerModules M d))) :
     eulerCharacteristic k f (Scheme.Modules.tensorPowerModules L d) =
       eulerCharacteristic k g (Scheme.Modules.tensorPowerModules M d) := by
   subst hfg
@@ -312,10 +314,10 @@ the closed immersion `i : X ⟶ ℙⁿ` over the base and `i^*𝒪(1) ≅ ℒ` o
 `(X, i^*𝒪(1))` of `AlgebraicGeometry.hilbertPolarizedFamily` maps to `(X, ℒ)` by the identity of
 `X`. -/
 def hilbertPolarizedFamilyHom (n : ℕ) (x : PolarizedFamily B)
-    (i : x.total ⟶ projectiveSpaceOver n (B.inclusion.obj x.base)) [IsClosedImmersion i]
+    (i : x.total ⟶ projectiveSpaceOver n (B.inclusion.obj x.base)) [AlgebraicGeometry.IsClosedImmersion i]
     (hi : i ≫ (projectiveSpaceOver n (B.inclusion.obj x.base) ↘ B.inclusion.obj x.base) =
       x.toBase)
-    (φ : (Scheme.Modules.pullback i).obj
+    (φ : (AlgebraicGeometry.Scheme.Modules.pullback i).obj
       (Stacks.AmpleProjectiveImmersion.projectiveSpaceTwistingSheaf n
         (B.inclusion.obj x.base)) ≅ x.lineBundle) :
     hilbertPolarizedFamily n x.base i (hi ▸ x.flat) (hi ▸ x.finitePresentation) ⟶ x where
@@ -327,8 +329,9 @@ def hilbertPolarizedFamilyHom (n : ℕ) (x : PolarizedFamily B)
       (B.inclusion.map (𝟙 x.base))
     rw [hi, CategoryTheory.Functor.map_id]
     exact IsPullback.of_horiz_isIso ⟨by simp⟩
-  lineBundleIso := (Scheme.Modules.pullbackId x.total).app x.lineBundle ≪≫ φ.symm
+  lineBundleIso := (AlgebraicGeometry.Scheme.Modules.pullbackId x.total).app x.lineBundle ≪≫ φ.symm
 
 end AlgebraicGeometry
 
 end
+end Stacks

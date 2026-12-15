@@ -35,17 +35,19 @@ statement of the fourth involves no derived category.
 * [Stacks Project, Tag 0CTK](https://stacks.math.columbia.edu/tag/0CTK)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.GrothendieckExistence.ExistenceSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (S : ExistenceSituation.{u})
 
@@ -79,7 +81,7 @@ theorem exists_open_isZero_homology_isFinitePresentation_isIso (d : S.DerivedLim
       (((DerivedCategory.homologyFunctor S.X.left.Modules 0).obj d.K).restrict
         W.ι).IsFinitePresentation ∧
       ∀ n : ℕ, IsIso
-        (((Scheme.Modules.pullbackPushforwardAdjunction (S.closedImmersion n)).homEquiv _ _).symm
+        (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (S.closedImmersion n)).homEquiv _ _).symm
           (S.zerothLevelMap d p n)) :=
   S.exists_open_of_isPseudoCoherent_of_isIso_sectionsOverComparison d p
     (DerivedLimitQCoh.isPseudoCoherent d)
@@ -100,7 +102,7 @@ theorem exists_open_isProperOver_supp (d : S.DerivedLimitQCoh)
       (((DerivedCategory.homologyFunctor S.X.left.Modules 0).obj d.K).restrict
         W.ι).IsFinitePresentation ∧
       (∀ n : ℕ, IsIso
-        (((Scheme.Modules.pullbackPushforwardAdjunction (S.closedImmersion n)).homEquiv _ _).symm
+        (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (S.closedImmersion n)).homEquiv _ _).symm
           (S.zerothLevelMap d p n))) ∧
       ∃ Z : Closeds W.toScheme, (Z : Set W.toScheme) = SheafOfModules.supp
           (((DerivedCategory.homologyFunctor S.X.left.Modules 0).obj d.K).restrict W.ι) ∧
@@ -119,13 +121,14 @@ theorem exists_algebraization :
       IsFlatOver S.X.hom.toLRSHom.toShHom F ∧
       (∃ Z : Closeds S.X.left, (Z : Set S.X.left) = SheafOfModules.supp F ∧
         IsProperOver S.X.hom Z) ∧
-      ∃ e : ∀ n : ℕ, (Scheme.Modules.pullback (S.closedImmersion n)).obj F ≅ S.F n,
+      ∃ e : ∀ n : ℕ, (AlgebraicGeometry.Scheme.Modules.pullback (S.closedImmersion n)).obj F ≅ S.F n,
         ∀ n : ℕ,
-          (Scheme.Modules.pullbackComp (S.transitionScheme n) (S.closedImmersion (n + 1))).app F ≪≫
-            (Scheme.Modules.pullbackCongr (S.transition_fst n)).app F ≪≫ e n =
-          (Scheme.Modules.pullback (S.transitionScheme n)).mapIso (e (n + 1)) ≪≫ S.φ n :=
+          (AlgebraicGeometry.Scheme.Modules.pullbackComp (S.transitionScheme n) (S.closedImmersion (n + 1))).app F ≪≫
+            (AlgebraicGeometry.Scheme.Modules.pullbackCongr (S.transition_fst n)).app F ≪≫ e n =
+          (AlgebraicGeometry.Scheme.Modules.pullback (S.transitionScheme n)).mapIso (e (n + 1)) ≪≫ S.φ n :=
   S.exists_algebraization_of_projectionFormulaSquare fun U hU n => S.projectionFormulaSquare U hU n
 
 end AlgebraicGeometry.GrothendieckExistence.ExistenceSituation
 
 end
+end Stacks

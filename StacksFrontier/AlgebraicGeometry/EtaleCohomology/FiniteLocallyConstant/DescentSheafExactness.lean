@@ -43,15 +43,17 @@ sheaf constant on `A` is the descent sheaf of its sections over `A`.
 * [Stacks Project, Tag 0GIY](https://stacks.math.columbia.edu/tag/0GIY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u r w
 
 namespace AlgebraicGeometry.EtaleGaloisCovering
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} {H : Type w} [Group H] (G : EtaleGaloisCovering X H) {Λ : Type r}
+variable {X : AlgebraicGeometry.Scheme.{u}} {H : Type w} [Group H] (G : EtaleGaloisCovering X H) {Λ : Type r}
   [Ring Λ]
 
 /-! ### The action on the sections over the covering -/
@@ -344,3 +346,4 @@ end Trivial
 end AlgebraicGeometry.EtaleGaloisCovering
 
 end
+end Stacks

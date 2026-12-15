@@ -48,6 +48,7 @@ identification is an isomorphism of functors to `A`-modules, and it induces an i
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_pushforwardGlobalSectionsAb
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -55,14 +56,15 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- Pullback of regular functions from an étale chart `V` of `Y` to an étale chart of `X` over
@@ -78,7 +80,7 @@ def chartBaseChangeRingPullback (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj)
           (smallEtaleRingedSite B S hS X.obj X.property).O).obj.obj
         j.right :=
   (forget₂ CommRingCat.{u} RingCat.{u}).map
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (chartBaseChangeMap B S hS f V j)).op)
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (chartBaseChangeMap B S hS f V j)).op)
 
 /-- The chart projection of a section of a direct image of modules, with its value spelled as a
 section of the module. -/
@@ -103,21 +105,21 @@ theorem moduleChartProjectionApp_smul (f : X ⟶ Y) (F : Modules.{u, u} B S hS X
       (chartBaseChangeRingPullback B S hS f V j).hom r •
         moduleChartProjectionApp B S hS f F V j x := by
   have hP : PreservesFiniteProducts (smallEtaleDirectImage B S hS f ⋙
-      sectionsFunctor.{u} (SmallEtale.topology B S hS Y.obj) (op V)) := inferInstance
-  have hQ : PreservesFiniteProducts (sectionsFunctor.{u} (SmallEtale.topology B S hS X.obj)
+      CategoryTheory.Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS Y.obj) (op V)) := inferInstance
+  have hQ : PreservesFiniteProducts (CategoryTheory.Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS X.obj)
       j.right) := inferInstance
   have hR : (SmallEtale.topology B S hS X.obj).HasSheafCompose
       (forget RingCat.{u}) := inferInstance
   have hA : (SmallEtale.topology B S hS X.obj).HasSheafCompose
       (forget AddCommGrpCat.{u}) := inferInstance
-  refine Eq.trans (@moduleSMulObj_naturality _ _ _ hR hA
+  refine Eq.trans (@CategoryTheory.Sheaf.moduleSMulObj_naturality _ _ _ hR hA
     (structureRingSheaf B S hS X) F _ hP _ hQ (moduleChartProjection B S hS f V j)
     (show ((smallEtaleDirectImage B S hS f ⋙
-        sectionsFunctor.{u} (SmallEtale.topology B S hS Y.obj) (op V)).obj
+        CategoryTheory.Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS Y.obj) (op V)).obj
       (structureSetSheaf B S hS X)) from
       ((structureSharp B S hS f).hom.app (op V)).hom r) x) ?_
   rw [moduleChartProjection_app_structureSharp]
-  exact sectionsFunctor_map_moduleSMulHom
+  exact CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom
     (structureRingSheaf B S hS X) F j.right
     (chartPullback B S hS f V j r)
     ((moduleChartProjection B S hS f V j).app (moduleSetSheaf B S hS X F) x)
@@ -149,8 +151,8 @@ theorem modulePushforward_map_globalSmul (f : X ⟶ Y)
       globalSmul _ b ((modulePushforward B S hS f).obj M) := by
   ext V x
   refine moduleChartProjection_ext B S hS f V.unop (moduleSetSheaf B S hS X M) fun j => ?_
-  refine (Functor.natTrans_app_map_apply (moduleChartProjection B S hS f V.unop j)
-    ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map (globalSmul _ a M)) x).trans ?_
+  refine (CategoryTheory.Functor.natTrans_app_map_apply (moduleChartProjection B S hS f V.unop j)
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map (globalSmul _ a M)) x).trans ?_
   refine Eq.trans ?_ (moduleChartProjectionApp_smul B S hS f M V.unop j (b.val V) x).symm
   change a.val j.right • moduleChartProjectionApp B S hS f M V.unop j x = _
   rw [h V.unop j]
@@ -241,16 +243,18 @@ def rightDerivedGlobalSectionsModulePushforwardIsoOfIsPullbackSection (f : X ⟶
   have := modulePushforward_additive B S hS f
   have := ModuleRightDerivedLimit.restrictScalars_preservesHomology.{u + 1} ψY
   have := ModuleRightDerivedLimit.restrictScalars_preservesHomology.{u + 1} ψX
-  ((Functor.rightDerivedCompIso (modulePushforward B S hS f ⋙
+  ((CategoryTheory.Functor.rightDerivedCompIso (modulePushforward B S hS f ⋙
       globalSectionsFunctor.{u + 1, u, u, u}
         (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O))
       (ModuleCat.restrictScalars ψY) n).app M).symm ≪≫
-    (Functor.rightDerivedIsoOfNatIso
+    (CategoryTheory.Functor.rightDerivedIsoOfNatIso
       (globalSectionsModulePushforwardIsoOfIsPullbackSection B S hS f ψY ψX hψ) n).app M ≪≫
-    (Functor.rightDerivedCompIso (globalSectionsFunctor.{u + 1, u, u, u}
+    (CategoryTheory.Functor.rightDerivedCompIso (globalSectionsFunctor.{u + 1, u, u, u}
         (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O))
       (ModuleCat.restrictScalars ψX) n).app M
 
 end Linear
 
 end AlgebraicGeometry.Space
+end
+end Stacks

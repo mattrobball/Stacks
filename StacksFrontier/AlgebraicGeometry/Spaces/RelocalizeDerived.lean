@@ -25,18 +25,20 @@ complexes concentrated in one degree.
   `single n`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) {T S : Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {T S : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
   (g : B.obj hT ⟶ B.obj hS) (X : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u)
   (hX : IsAlgebraicSpace B T hT X)
 
@@ -48,13 +50,13 @@ theorem relocalizeModulesEquivalence_functor_additive :
 attribute [local instance] AlgebraicGeometry.Space.relocalizeModulesEquivalence_functor_additive
 
 variable [HasDerivedCategory (Modules.{u, u} B T hT X hX)]
-  [HasDerivedCategory (Modules.{u, u} B S hS ((OverShriek.relocalizePresheafFunctor g).obj X)
+  [HasDerivedCategory (Modules.{u, u} B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X)
     (isAlgebraicSpace_relocalize' B hT hS g X hX))]
 
 /-- **The derived functor of the relocalization of modules**, `D(𝒪_X) ⥤ D(𝒪_{Λ X})`. -/
 abbrev relocalizeDerivedFunctor :
     DerivedCategory (Modules.{u, u} B T hT X hX) ⥤
-      DerivedCategory (Modules.{u, u} B S hS ((OverShriek.relocalizePresheafFunctor g).obj X)
+      DerivedCategory (Modules.{u, u} B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X)
         (isAlgebraicSpace_relocalize' B hT hS g X hX)) :=
   (relocalizeModulesEquivalence B hT hS g X hX).functor.mapDerivedCategory
 
@@ -69,7 +71,7 @@ attribute [local instance] AlgebraicGeometry.Space.isEquivalence_relocalizeDeriv
 /-- The relocalization of derived categories, as an equivalence. -/
 abbrev relocalizeDerivedEquivalence :
     DerivedCategory (Modules.{u, u} B T hT X hX) ≌
-      DerivedCategory (Modules.{u, u} B S hS ((OverShriek.relocalizePresheafFunctor g).obj X)
+      DerivedCategory (Modules.{u, u} B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X)
         (isAlgebraicSpace_relocalize' B hT hS g X hX)) :=
   (relocalizeDerivedFunctor B hT hS g X hX).asEquivalence
 
@@ -91,3 +93,4 @@ abbrev relocalizeDerivedFunctorSingleIso (n : ℤ) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

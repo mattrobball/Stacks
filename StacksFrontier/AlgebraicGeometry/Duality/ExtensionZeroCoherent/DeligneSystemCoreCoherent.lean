@@ -61,9 +61,10 @@ hypothesis in the same way, for the same reason.
 * [Stacks Project, Tag 01YB](https://stacks.math.columbia.edu/tag/01YB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Abelian Opposite
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] CategoryTheory.HasExt.standard
@@ -71,8 +72,9 @@ attribute [local instance] CategoryTheory.HasExt.standard
 universe u
 
 namespace AlgebraicGeometry.DeligneSystem
+open scoped _root_.AlgebraicGeometry
 
-variable {U X : Scheme.{u}} {j : U ⟶ X} [IsOpenImmersion j] [IsNoetherian X]
+variable {U X : AlgebraicGeometry.Scheme.{u}} {j : U ⟶ X} [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian X]
   (D : DeligneSystem j)
 
 /-- **The core case of [Stacks, Tag 0G2H].** The identification for the
@@ -91,7 +93,7 @@ source's induction on the `Ext`-degree `i = p - q` has nothing to do. For `q < p
 public lemma restrictionLifting_truncGELE (p q : ℤ) (L : BoundedCoherentDerived X)
     (hGE : (boundedCoherentTStructure X).IsGE L q)
     (hLE : (boundedCoherentTStructure X).IsLE L q) :
-    RestrictionLifting (D.system ⋙ (boundedCoherentTStructure X).truncGELE p p)
+    CategoryTheory.RestrictionLifting (D.system ⋙ (boundedCoherentTStructure X).truncGELE p p)
       (restrictBoundedCoherent j) L := by
   rcases le_or_gt p q with h | h
   · exact D.restrictionLifting_truncGELE_of_le p q h L hGE hLE
@@ -131,3 +133,4 @@ public theorem isIso_restrictionNatTrans (K : BoundedCoherentDerived U)
 end AlgebraicGeometry.DeligneSystem
 
 end
+end Stacks

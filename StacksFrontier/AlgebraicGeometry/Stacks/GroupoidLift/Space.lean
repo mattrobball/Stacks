@@ -30,6 +30,7 @@ the Čech nerve, then a lift `u` of `ū` over `C'` may be chosen with the same p
   comes from the chart over `C' ⧸ I C'` lifts to a point over `A'`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -264,3 +265,4 @@ theorem exists_lift_of_chart_of_isSheaf (ha : a.IsFormallyEtale) [Algebra.Formal
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

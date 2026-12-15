@@ -38,19 +38,21 @@ directly and no separate interface is needed. This follows the Cohen–Macaulay 
 * [Stacks Project, Tag 0E14](https://stacks.math.columbia.edu/tag/0E14)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0E14, part (1).** A morphism of algebraic spaces over `S` is *Gorenstein at* a
 point `x` of its source when it is flat at `x` and the local ring of its fibre is Noetherian
 and Gorenstein in every pointed étale scheme chart at `x`. -/
 @[stacks 0E14 "part (1): at a point"]
-abbrev IsGorensteinAt (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev IsGorensteinAt (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) (x : points B S hS X) : Prop :=
   IsFlatAt B S hS f x ∧
     HoldsOnEveryEtaleChartAtPoint B S hS (@HasGorensteinFiberLocalRing.{u}) f x
@@ -58,10 +60,11 @@ abbrev IsGorensteinAt (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 /-- **Stacks 0E14, part (2).** A morphism of algebraic spaces over `S` is *Gorenstein* when
 it is Gorenstein at every point of its source. -/
 @[stacks 0E14 "part (2): morphism"]
-abbrev IsGorenstein (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev IsGorenstein (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) : Prop :=
   ∀ x : points B S hS X, IsGorensteinAt B S hS f x
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

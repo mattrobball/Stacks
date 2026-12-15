@@ -91,7 +91,7 @@ is used as an input; this is an assembly on the way between them.
 open Stacks.AlgebraicGeometry.ProjPolyChart (polyGrading)
 open Stacks.AlgebraicGeometry.ProjTwistSections
 open Stacks.AlgebraicGeometry.ProjTwistSectionRing
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistGlobalSections degreeSection degreeSectionHom
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistGlobalSections degreeSection degreeSectionHom
   degreeSectionHom_apply)
 
 universe u

@@ -36,6 +36,7 @@ result, which is `Module.isFiniteLength_quotient_range_of_injective`.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry
 
 variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
@@ -103,3 +104,4 @@ theorem exact_periodicQuotient_psi_phi (φ ψ : M →ₗ[R] M)
   exact_mapQ_of_injective hφ (fun x => ⟨x, rfl⟩) fun _ ⟨z, hz⟩ => ⟨z, hz⟩
 
 end AlgebraicGeometry
+end Stacks

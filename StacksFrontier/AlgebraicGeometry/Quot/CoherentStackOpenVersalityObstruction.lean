@@ -33,17 +33,18 @@ form `Deformation.Artin.isOpenVersality_of_hasLiftOfCountableProductsOfFiniteTyp
 * `AlgebraicGeometry.Space.CoherentSituation.isOpenVersality_coherentCFG_of_chartObstructionData`.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Deformation.Artin
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Deformation.Artin
 
 universe u
 
 namespace Deformation.Artin
 
-variable {A : Type u} [CommRing A] {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {A : Type u} [CommRing A] {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
 
 /-- A deformation situation of `A`, read as a square-zero thickening of `Spec A` over `S`. -/
@@ -68,11 +69,11 @@ def DeformationSituation.toAugmentedSiteRing
   arrow := t.hom.specMap
   arrow_eq := t.hom.specMap_spec
 
-variable {X : Type*} [Category X] {p : X ⥤ BigFppfOver B S hS}
+variable {X : Type*} [Category X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS}
 
 /-- An object over `Spec A` lifts across a deformation situation exactly when the category of
 its lifts across the corresponding square-zero thickening is nonempty. -/
-theorem DeformationSituation.hasLift_iff_nonempty (hp : p.IsFiberedInGroupoids) (x : X)
+theorem DeformationSituation.hasLift_iff_nonempty (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : X)
     (hx : p.obj x = algebraOver A B S hS toS hA) (hU : MapsIntoAffineOpen S toS)
     (t : DeformationSituation B S hS (AugmentedSiteRing.siteAlgebra A toS hA)) :
     AffineObject.HasLift hp (AugmentedSiteRing.affineObject x hx hU) t ↔
@@ -331,10 +332,10 @@ theorem isOpenVersality_coherentCFG_of_chartObstructionData
     ∀ U : Over S, _root_.AlgebraicGeometry.LocallyOfFiniteType U.hom →
       ∀ (y : (coherentCFG D).val.obj)
         (hy : ((coherentCFG D).val.p ⋙ Over.post B.inclusion).obj y = U) (u : U.left),
-        _root_.AlgebraicGeometry.IsFiniteTypePoint u →
+        AlgebraicGeometry.IsFiniteTypePoint u →
         IsVersalAt U ((coherentCFG D).val.p ⋙ Over.post B.inclusion) u y hy →
         ∃ V : U.left.Opens, u ∈ V.carrier ∧
-          ∀ u' : U.left, u' ∈ V.carrier → _root_.AlgebraicGeometry.IsFiniteTypePoint u' →
+          ∀ u' : U.left, u' ∈ V.carrier → AlgebraicGeometry.IsFiniteTypePoint u' →
             IsVersalAt U ((coherentCFG D).val.p ⋙ Over.post B.inclusion) u' y hy := by
   have h := isOpenVersality_of_hasLiftOfCountableProductsOfFiniteType.{u, u + 1, u + 1}
     (coherentCFG D) hΔ hRS hlim ?_ ?_
@@ -364,3 +365,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

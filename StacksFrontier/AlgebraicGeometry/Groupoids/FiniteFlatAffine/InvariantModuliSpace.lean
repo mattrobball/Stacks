@@ -52,9 +52,10 @@ which carries the base-changed groupoid as data.
 * [Stacks Project, Tag 03BE](https://stacks.math.columbia.edu/tag/03BE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
 
 universe u
 
@@ -236,3 +237,4 @@ end UniversallyClosed
 end AlgebraicGeometry.GroupoidScheme
 
 end
+end Stacks

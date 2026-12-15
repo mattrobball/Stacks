@@ -49,7 +49,7 @@ and, by the homotopy of **Stacks 00S1 (2)** between the two maps of presentation
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 open Stacks.Sites.Conormal (conormalSheaf conormalSequence conormalSheafMapOfSquare
   tensorSheafMapOfSquare conormalClass tensorDifferential kernelIdeal toAssociatedModule)
 open Stacks.Sites.FreeAlgebra (freeAlgebraSheaf freeAlgebraSheafCoefficientMap
@@ -194,7 +194,7 @@ end Eta
 
 section EtaNaturality
 
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 
 variable (A B : Sheaf J CommRingCat.{u}) (a : A ⟶ B) [Presheaf.IsLocallySurjective J a.hom]
   (A' B' : Sheaf J CommRingCat.{u}) (a' : A' ⟶ B') [Presheaf.IsLocallySurjective J a'.hom]
@@ -341,7 +341,7 @@ end Stacks.SheafOfModules
 
 namespace Stacks.Sites.Conormal
 
-open TensorProduct
+open _root_.TensorProduct
 
 section FactorThroughBase
 
@@ -388,7 +388,7 @@ end FactorThroughBase
 
 section FactorThroughBaseSheaves
 
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 
 variable {C : Type u} [Category.{u} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -417,7 +417,7 @@ end FactorThroughBaseSheaves
 
 section Composites
 
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 
 variable {C : Type u} [Category.{u} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -465,7 +465,7 @@ end Composites
 
 section Composites₂
 
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 
 variable {C : Type u} [Category.{u} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -526,7 +526,7 @@ section Quasi
 variable (A B : Sheaf J CommRingCat.{u}) (a : A ⟶ B) [Presheaf.IsLocallySurjective J a.hom]
 
 /-- The generators `ℰ = A` (the local sections of `A`) of the auxiliary presentation. -/
-abbrev surjectionGenerators : Functor Cᵒᵖ (Type u) := underlyingPresheaf J A
+abbrev surjectionGenerators : CategoryTheory.Functor Cᵒᵖ (Type u) := underlyingPresheaf J A
 
 /-- `α : A ⟶ B` on underlying sets. -/
 abbrev surjectionGeneratorsMap : surjectionGenerators J A ⟶ underlyingPresheaf J B :=

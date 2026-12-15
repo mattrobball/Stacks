@@ -80,28 +80,28 @@ public theorem completionEquivalence_finiteLocallyFree_of_two_lt_depth_add_dimCl
     (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsProper f]
     (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L] (hL : Stacks.Ample.IsAmple X L)
     (s : Γ(L, ⊤))
-    (hdepth : ∀ x : X, x ∉ ((zeroScheme X L s).support : Set X) →
+    (hdepth : ∀ x : X, x ∉ ((AlgebraicGeometry.zeroScheme X L s).support : Set X) →
       ((2 : ℕ) : WithBot ℕ∞) < localDepthAddDimClosure X x) :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-    (∀ (V : X.Opens), ((zeroScheme X L s).support : Set X) ⊆ (V : Set X) →
+    (∀ (V : X.Opens), ((AlgebraicGeometry.zeroScheme X L s).support : Set X) ⊆ (V : Set X) →
         ∀ G : AlgebraicGeometry.SheafOfModules.CoherentModules V.toScheme.ringCatSheaf,
           AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree G.obj →
-          IsFiniteLocallyFreeAdic ((zeroScheme X L s).comap V.ι)
-            ((completionFunctor V.toScheme ((zeroScheme X L s).comap V.ι)).obj G)) ∧
-      NeighbourhoodCompletion.CompletionFullyFaithfulComplete (zeroScheme X L s).subschemeι ∧
-      (∀ F : Stacks.Coherent.CoherentAdicSystems (zeroScheme X L s),
-        IsFiniteLocallyFreeAdic (zeroScheme X L s) F →
-        ∃ (V : X.Opens) (_ : ((zeroScheme X L s).support : Set X) ⊆ (V : Set X))
+          IsFiniteLocallyFreeAdic ((AlgebraicGeometry.zeroScheme X L s).comap V.ι)
+            ((completionFunctor V.toScheme ((AlgebraicGeometry.zeroScheme X L s).comap V.ι)).obj G)) ∧
+      NeighbourhoodCompletion.CompletionFullyFaithfulComplete (AlgebraicGeometry.zeroScheme X L s).subschemeι ∧
+      (∀ F : Stacks.Coherent.CoherentAdicSystems (AlgebraicGeometry.zeroScheme X L s),
+        IsFiniteLocallyFreeAdic (AlgebraicGeometry.zeroScheme X L s) F →
+        ∃ (V : X.Opens) (_ : ((AlgebraicGeometry.zeroScheme X L s).support : Set X) ⊆ (V : Set X))
           (G : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf),
           AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree
               (restrictCoherentModules V.ι G).obj ∧
-            Nonempty (((completionFunctor X (zeroScheme X L s)).obj G).obj ≅ F.obj) ∧
-            Nonempty (((completionFunctor V.toScheme ((zeroScheme X L s).comap V.ι)).obj
+            Nonempty (((completionFunctor X (AlgebraicGeometry.zeroScheme X L s)).obj G).obj ≅ F.obj) ∧
+            Nonempty (((completionFunctor V.toScheme ((AlgebraicGeometry.zeroScheme X L s).comap V.ι)).obj
                 (restrictCoherentModules V.ι G)).obj ≅
               F.obj ⋙ Scheme.Modules.restrictFunctor V.ι)) := by
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  set I := zeroScheme X L s with hI
-  have h0EL1 : ∀ (F : X.Modules) [F.IsCoherent] [F.IsQuasicoherent],
+  set I := AlgebraicGeometry.zeroScheme X L s with hI
+  have h0EL1 : ∀ (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] [F.IsQuasicoherent],
       (∀ x : X, x ∉ (I.support : Set X) →
         enatToEInt (sheafDepthAt F x) + krullDimToEInt (dimClosureAt X x) > ((1 : ℤ) : EInt)) →
       IsIso (zeroSchemeComparison X L s F 0) := fun F _ _ hd =>
@@ -117,12 +117,12 @@ public theorem completionEquivalence_finiteLocallyFree_of_two_lt_depth_add_dimCl
   have hFF : NeighbourhoodCompletion.CompletionFullyFaithfulComplete I.subschemeι := by
     refine completionFullyFaithfulComplete_zeroScheme k X f L hL s fun m => ?_
     have := isCoherent_tensorPowerModules X L (m : ℤ)
-    have : (Scheme.Modules.tensorPowerModules L (m : ℤ)).IsQuasicoherent :=
+    have : (AlgebraicGeometry.Scheme.Modules.tensorPowerModules L (m : ℤ)).IsQuasicoherent :=
       (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent _).1
     have hd := fun x => @depth_stalk_le_sheafDepthAt X _
-      (Scheme.Modules.tensorPowerModules L (m : ℤ)) (isFiniteLocallyFree_tensorPowerModules X L m) x
+      (AlgebraicGeometry.Scheme.Modules.tensorPowerModules L (m : ℤ)) (isFiniteLocallyFree_tensorPowerModules X L m) x
     have hdep : ∀ x : X, x ∉ (I.support : Set X) →
-        enatToEInt (sheafDepthAt (Scheme.Modules.tensorPowerModules L (m : ℤ)) x) +
+        enatToEInt (sheafDepthAt (AlgebraicGeometry.Scheme.Modules.tensorPowerModules L (m : ℤ)) x) +
           krullDimToEInt (dimClosureAt X x) > ((1 : ℤ) : EInt) :=
       fun x hx => one_lt_enatToEInt_add_of_two_lt (hd x) (hdepth x hx)
     exact isNeighbourhoodSectionsComplete_of_isIso_zeroSchemeComparison k X f L hL s _ hdep

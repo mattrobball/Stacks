@@ -55,27 +55,27 @@ namespace Stacks.FundamentalGroup
 section Coproducts
 
 variable {X P : Scheme.{u}} (g : P ⟶ X) {J : Type} [Fintype J]
-  (D : Discrete J ⥤ FiniteEtaleOver X)
+  (D : Discrete J ⥤ AlgebraicGeometry.FiniteEtaleOver X)
 
 /-- The projections from the base changes of a finite family of finite étale covers to the covers
 themselves, as a morphism of the two diagrams of underlying schemes. -/
 def baseChangeFstNatTrans :
-    (D ⋙ finiteEtaleBaseChange g) ⋙ finiteEtaleOverForget P ⟶ D ⋙ finiteEtaleOverForget X :=
+    (D ⋙ AlgebraicGeometry.finiteEtaleBaseChange g) ⋙ AlgebraicGeometry.finiteEtaleOverForget P ⟶ D ⋙ AlgebraicGeometry.finiteEtaleOverForget X :=
   Discrete.natTrans fun j => pullback.fst (D.obj j).hom g
 
 /-- **Base change of finite étale covers preserves finite coproducts.** The base change along `g`
 of the cocone `sigmaCocone X D` exhibiting a finite coproduct of finite étale covers is a colimit
 cocone. -/
 def isColimitMapCoconeSigmaCocone :
-    IsColimit ((finiteEtaleBaseChange g).mapCocone (sigmaCocone X D)) := by
+    IsColimit ((AlgebraicGeometry.finiteEtaleBaseChange g).mapCocone (sigmaCocone X D)) := by
   refine isColimitOfIsColimitCoconeLeft _ ?_
   refine ((FinitaryPreExtensive.isUniversal_finiteCoproducts (coproductIsCoproduct' _))
-    (coconeLeft ((finiteEtaleBaseChange g).mapCocone (sigmaCocone X D)))
+    (coconeLeft ((AlgebraicGeometry.finiteEtaleBaseChange g).mapCocone (sigmaCocone X D)))
     (baseChangeFstNatTrans g D) (pullback.fst (sigmaCocone X D).pt.hom g) ?_
     (NatTrans.Equifibered.of_discrete _) fun j => ?_).some
   · refine NatTrans.ext (funext fun j => ?_)
     exact (pullback.lift_fst _ _ _).symm
-  · exact (isPullback_baseChange_left' g ((finiteEtaleOverForgetOver X).map
+  · exact (isPullback_baseChange_left' g ((AlgebraicGeometry.finiteEtaleOverForgetOver X).map
       ((sigmaCocone X D).ι.app j))).flip
 
 end Coproducts
@@ -84,14 +84,14 @@ end Coproducts
 
 section Point
 
-variable {X : Scheme.{u}} (x : GeometricPoint X)
+variable {X : Scheme.{u}} (x : AlgebraicGeometry.GeometricPoint X)
 
 /-- **Base change along a geometric point preserves coequalizers of finite étale covers.** For
 morphisms `a b : Y ⟶ Z` of finite étale covers of `X`, base change along a geometric point of `X`
 preserves the coequalizer of `a` and `b`. -/
 instance preservesColimit_parallelPair_finiteEtaleBaseChange_geometricPoint
-    {Y Z : FiniteEtaleOver X}
-    (a b : Y ⟶ Z) : PreservesColimit (parallelPair a b) (finiteEtaleBaseChange x.hom) := by
+    {Y Z : AlgebraicGeometry.FiniteEtaleOver X}
+    (a b : Y ⟶ Z) : PreservesColimit (parallelPair a b) (AlgebraicGeometry.finiteEtaleBaseChange x.hom) := by
   obtain ⟨P, g, hg, p, hp, -, hcol⟩ :=
     exists_etale_isColimit_baseChangeCofork a b (x.hom.base default)
   have := hg
@@ -102,14 +102,14 @@ instance preservesColimit_parallelPair_finiteEtaleBaseChange_geometricPoint
 
 /-- Base change along a geometric point preserves all coequalizers of finite étale covers. -/
 instance preservesColimitsOfShape_walkingParallelPair_finiteEtaleBaseChange_geometricPoint :
-    PreservesColimitsOfShape WalkingParallelPair (finiteEtaleBaseChange x.hom) where
+    PreservesColimitsOfShape WalkingParallelPair (AlgebraicGeometry.finiteEtaleBaseChange x.hom) where
   preservesColimit {K} := preservesColimit_of_iso_diagram _ (diagramIsoParallelPair K).symm
 
 /-- **Base change along a geometric point preserves finite colimits of finite étale covers.** This
 is the fourth assertion of Stacks Tag 0BN9 for the morphism from the spectrum of the residue field
 of a geometric point. -/
 theorem preservesFiniteColimits_finiteEtaleBaseChange_geometricPoint :
-    PreservesFiniteColimits (finiteEtaleBaseChange x.hom) :=
+    PreservesFiniteColimits (AlgebraicGeometry.finiteEtaleBaseChange x.hom) :=
   preservesFiniteColimits_of_preservesCoequalizers_and_finiteCoproducts _
 
 end Point

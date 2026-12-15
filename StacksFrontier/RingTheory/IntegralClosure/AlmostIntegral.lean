@@ -54,6 +54,7 @@ integral element of its fraction field lies in `R`.
 * `isAlmostIntegral_iff`: `IsAlmostIntegral R g` with the witness condition spelled `r ≠ 0`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- The `R[X]`-algebra structure on `K[X]` induced by an `R`-algebra structure on `K`. -/
@@ -80,3 +81,4 @@ def IsCompletelyNormal (R : Type*) [CommRing R] [IsDomain R] : Prop :=
   ∀ g : FractionRing R, IsAlmostIntegral R g → g ∈ (algebraMap R (FractionRing R)).range
 
 end
+end Stacks

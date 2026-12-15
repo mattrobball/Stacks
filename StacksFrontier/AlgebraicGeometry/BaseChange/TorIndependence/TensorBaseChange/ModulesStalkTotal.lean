@@ -21,13 +21,13 @@ Stacks 01CD for a pullback is read on stalks degreewise.
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
 open scoped TensorProduct ChangeOfRings
-open RingTheory.TorIndependence
+open _root_.Stacks.RingTheory.TorIndependence
 
 universe u
 
 namespace Stacks.ModuleSkyscraper
 
-open AlgebraicGeometry Stacks.SheafOfModules.TensorStalkRingedSpace
+open _root_.AlgebraicGeometry Stacks.SheafOfModules.TensorStalkRingedSpace
 
 variable {X X' : Scheme.{u}} (g' : X' ⟶ X) (x' : X')
 
@@ -123,7 +123,7 @@ end Stacks.ModuleSkyscraper
 
 namespace Stacks.ModuleSkyscraper
 
-open AlgebraicGeometry Stacks.SheafOfModules.TensorStalkRingedSpace
+open _root_.AlgebraicGeometry Stacks.SheafOfModules.TensorStalkRingedSpace
 
 variable {X : Scheme.{u}} (x : X)
 

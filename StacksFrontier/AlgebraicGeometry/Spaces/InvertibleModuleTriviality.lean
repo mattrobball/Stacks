@@ -50,9 +50,10 @@ property from properness by
 * [Stacks Project, Tag 0DMY](https://stacks.math.columbia.edu/tag/0DMY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules (IsInvertible IsTrivial)
 open Stacks.SheafOfModules.TensorPower (tensorPower tensorPowerSuccIso tensorPowerOneIso
   tensorPowerReindex)
@@ -60,10 +61,11 @@ open Stacks.SheafOfModules.TensorPower (tensorPower tensorPowerSuccIso tensorPow
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- The sheaf of rings `𝒪_F` on the small étale site of an algebraic space `F`, in the spelling
@@ -148,15 +150,15 @@ theorem exists_common_chart_mem_basicOpen (hint : IsIntegralSpace B S hS F)
             (((BigFppfOver.toScheme B S hS).map q.hom.left).appTop b) := by
   classical
   have _ := hint.2.2
-  have hred : ∀ Z : SmallEtale B S hS F, IsReduced (chartScheme Z) := fun Z =>
-    (exists_atlas_iff_forall_etale B S hS F (fun Y : Scheme.{u} => IsReduced Y) hF).mp hint.1
+  have hred : ∀ Z : SmallEtale B S hS F, AlgebraicGeometry.IsReduced (chartScheme Z) := fun Z =>
+    (exists_atlas_iff_forall_etale B S hS F (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) hF).mp hint.1
       Z.obj.left Z.obj.hom Z.property
   have hne : ∀ (Z : SmallEtale B S hS F) (c : Γ(chartScheme Z, ⊤)), c ≠ 0 →
       ((chartScheme Z).basicOpen c : Set (chartScheme Z)).Nonempty := by
     intro Z c hc
     have _ := hred Z
     by_contra hcon
-    exact hc (eq_zero_of_basicOpen_eq_bot c
+    exact hc (AlgebraicGeometry.eq_zero_of_basicOpen_eq_bot c
       (by rwa [← TopologicalSpace.Opens.not_nonempty_iff_eq_bot]))
   have hopen : ∀ (Z : SmallEtale B S hS F) (c : Γ(chartScheme Z, ⊤)),
       IsOpen (pointsMap B S hS (yoneda.obj Z.obj.left) Z.obj.hom ''
@@ -193,7 +195,7 @@ theorem exists_common_chart_mem_basicOpen (hint : IsIntegralSpace B S hS F)
       pointsToScheme B S hS W.obj.left r ∈
         (chartScheme W).basicOpen (((BigFppfOver.toScheme B S hS).map g.hom.left).appTop c) := by
     intro Y g y₀ c hr hmem
-    rw [← Scheme.preimage_basicOpen_top]
+    rw [← AlgebraicGeometry.Scheme.preimage_basicOpen_top]
     change (BigFppfOver.toScheme B S hS).map g.hom.left
       (pointsToScheme B S hS W.obj.left r) ∈ (chartScheme Y).basicOpen c
     rw [← pointsToScheme_pointsMap_yoneda B S hS g.hom.left r, hr]
@@ -344,7 +346,7 @@ theorem mono_of_ne_zero (hint : IsIntegralSpace B S hS F)
             (κ (Vi i) (𝟙 (Vi i))
               (t.val.app (op (Vi i))
                 (1 : (modulesRingSheaf B S hS F hF).obj.obj (op (Vi i)))) j)) := by
-    rw [Scheme.basicOpen_mul]
+    rw [AlgebraicGeometry.Scheme.basicOpen_mul]
     exact ⟨hw1, hw2⟩
   rw [hzero'] at hmem
   simp at hmem
@@ -444,3 +446,4 @@ theorem isTrivial_of_nontrivial_sections (hint : IsIntegralSpace B S hS F)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -62,7 +62,7 @@ variable {X Y V' V : Scheme.{u}} (f : X ⟶ Y) (α : V' ⟶ V) (v : V ⟶ Y)
 
 /-- **The comparison morphism of a change of base scheme.** A morphism `α : V' ⟶ V` of schemes
 over `Y` induces a morphism `X ×_Y V' ⟶ X ×_Y V` over `X`. -/
-def pullbackBaseMap : pullback f (α ≫ v) ⟶ pullback f v :=
+def pullbackBaseMap : Limits.pullback f (α ≫ v) ⟶ Limits.pullback f v :=
   pullback.lift (pullback.fst f (α ≫ v)) (pullback.snd f (α ≫ v) ≫ α)
     (by rw [pullback.condition, Category.assoc])
 
@@ -93,7 +93,7 @@ theorem isPullback_pullbackBaseMap :
 
 /-- A point of `X ×_Y V` whose image in `V` lies in the image of `α` is itself in the image of the
 comparison morphism of `α`. -/
-theorem exists_pullbackBaseMap_eq (q : ↥(pullback f v)) (y : ↥V')
+theorem exists_pullbackBaseMap_eq (q : ↥(Limits.pullback f v)) (y : ↥V')
     (hy : α.base y = (pullback.snd f v).base q) :
     ∃ z, (pullbackBaseMap f α v).base z = q := by
   have sq := isPullback_pullbackBaseMap f α v
@@ -137,7 +137,7 @@ corresponding affine opens is the required affine `W`. -/
 theorem exists_affine_etale_surjective_pullback {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f]
     (hf : Topology.IsClosedEmbedding f.base) {U : Scheme.{u}} (p : U ⟶ X) (hp : Etale p)
     [CompactSpace U] :
-    ∃ (W : Scheme.{u}) (w : W ⟶ Y) (_ : Etale w) (_ : IsAffine W) (k : pullback f w ⟶ U),
+    ∃ (W : Scheme.{u}) (w : W ⟶ Y) (_ : Etale w) (_ : IsAffine W) (k : Limits.pullback f w ⟶ U),
       Surjective k ∧ k ≫ p = pullback.fst f w := by
   have _ : Etale p := hp
   obtain ⟨V, v, hv, h, hsurj, hcomp⟩ :=
@@ -145,7 +145,7 @@ theorem exists_affine_etale_surjective_pullback {X Y : Scheme.{u}} (f : X ⟶ Y)
   have _ : Etale v := hv
   have hhp : Etale (h ≫ p) := by rw [hcomp]; infer_instance
   have hhe : Etale h := etale_of_etale_comp_etale h p hp hhp
-  have hopen : IsOpenMap h.base := isOpenMap_of_etale h hhe
+  have hopen : IsOpenMap h.base := AlgebraicGeometry.isOpenMap_of_etale h hhe
   -- an affine open neighbourhood of every point of `V`
   choose A hAaff hAmem _ using fun t : V =>
     exists_isAffineOpen_mem_and_subset (X := V) (x := t) (U := ⊤)
@@ -162,7 +162,7 @@ theorem exists_affine_etale_surjective_pullback {X Y : Scheme.{u}} (f : X ⟶ Y)
   obtain ⟨J, hJ⟩ := isCompact_univ.elim_finite_subcover O hOopen hOcover
   -- the coproduct of the chosen finitely many affine opens
   set σ : (∐ fun j : (J : Finset V) => (A j.val).toScheme) ⟶ V :=
-    Sigma.desc (fun j => (A j.val).ι) with hσ
+    Limits.Sigma.desc (fun j => (A j.val).ι) with hσ
   have hσι (j : (J : Finset V)) (y : (A j.val).toScheme) :
       σ.base (Sigma.ι (fun j : (J : Finset V) => (A j.val).toScheme) j |>.base y)
         = (A j.val).ι.base y := by

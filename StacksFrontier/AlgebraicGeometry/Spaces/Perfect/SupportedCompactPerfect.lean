@@ -46,6 +46,7 @@ perfect".
 * [Stacks Project, Tag 09SR](https://stacks.math.columbia.edu/tag/09SR)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isClosedUnderIsomorphisms_cohomologySupportedOn
 attribute [local instance]
   AlgebraicGeometry.Space.isTriangulated_derivedCategoryB_isQuasicoherentOnSite
@@ -58,18 +59,19 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated ZeroObject
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard smallEtaleRingedSite_hasSheafify
   smallEtaleRingedSite_wEqualsLocallyBijective
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0AED.** Let `S` be a scheme, `X` a quasi-compact and quasi-separated algebraic space
 over `S`, and `T ⊆ |X|` a closed subset such that `|X| ∖ T` is quasi-compact. An object of
@@ -86,7 +88,7 @@ theorem isCompactObject_iff_isPerfect_of_supported (X : AlgebraicSpaces B S hS)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X.obj)
     (T : Set (points B S hS X.obj)) (hT : IsClosed T) (hTc : IsCompact Tᶜ)
     (E : (quasicoherentDerivedSupportedOn X T).FullSubcategory) :
-    IsCompactObject.{u} E ↔ (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect E.obj.obj := by
+    CategoryTheory.IsCompactObject.{u} E ↔ (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect E.obj.obj := by
   have := isGrothendieckAbelian_modules_ringUniverse B S hS X.obj X.property
   have := enoughInjectives_modules_ringUniverse B S hS X.obj X.property
   have := hasCoproducts_quasicoherentDerivedCategory_ringUniverse B S hS X.obj X.property
@@ -95,14 +97,14 @@ theorem isCompactObject_iff_isPerfect_of_supported (X : AlgebraicSpaces B S hS)
   have : HasCoproducts.{u} (quasicoherentDerivedSupportedOn X T).FullSubcategory :=
     ⟨fun _ => inferInstance⟩
   have hcomp : ∀ F : (quasicoherentDerivedSupportedOn X T).FullSubcategory,
-      (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect F.obj.obj → IsCompactObject.{u} F :=
-    fun F hF => isCompactObject_of_fullyFaithful (ObjectProperty.ι _) F
+      (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect F.obj.obj → CategoryTheory.IsCompactObject.{u} F :=
+    fun F hF => CategoryTheory.isCompactObject_of_fullyFaithful (ObjectProperty.ι _) F
       (isCompactObject_of_isPerfect X hXqc hXqs F.obj hF)
   refine ⟨fun hE => ?_, hcomp E⟩
   obtain ⟨P, hP, hPq, hPs, hdet⟩ :=
     exists_isPerfect_generator_of_supported B S hS X hXqc hXqs T hT hTc
   let P' : (quasicoherentDerivedSupportedOn X T).FullSubcategory := ⟨⟨P, hPq⟩, hPs⟩
-  have hgen : (ObjectProperty.singleton P').IsWeakTriangulatedGenerator :=
+  have hgen : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton P')) :=
     isWeakTriangulatedGenerator_singleton_quasicoherentDerivedSupportedOn X T P'
       fun E hEs h => (hdet E hEs).2 h
   have h := CategoryTheory.Pretriangulated.triangEnvelope_eq_isCompactObject_of_locallySmall P'
@@ -142,3 +144,4 @@ theorem isCompactObject_iff_isPerfect_of_supported (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

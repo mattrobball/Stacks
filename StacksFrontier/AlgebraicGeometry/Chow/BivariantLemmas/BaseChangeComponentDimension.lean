@@ -45,13 +45,13 @@ the fibre through it, a generic point of an irreducible component of that fibre.
 private theorem mem_genericPoints_fiber_of_mem_genericPoints {X S : Scheme.{u}} (f : X ⟶ S)
     (x : X) (hx : x ∈ genericPoints X) (s : S) (hs : f x = s) :
     (f.fiberHomeo s).symm ⟨x, by simp [hs]⟩ ∈ genericPoints (f.fiber s) := by
-  refine (mem_genericPoints_iff_forall_specializes_eq _).2 fun y hy ↦ ?_
+  refine (TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq _).2 fun y hy ↦ ?_
   have hxy : f.fiberι s y ⤳ x := by
     have := hy.map (f.fiberι s).continuous
     simpa only [Scheme.Hom.fiberι_fiberHomeo_symm] using this
   refine (f.fiberι s).isEmbedding.injective ?_
   simpa only [Scheme.Hom.fiberι_fiberHomeo_symm] using
-    (mem_genericPoints_iff_forall_specializes_eq x).1 hx _ hxy
+    (TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq x).1 hx _ hxy
 
 /-- In an irreducible space every irreducible component is the whole space. -/
 private theorem coe_irreducibleComponents_eq_univ {T : Type*} [TopologicalSpace T]
@@ -101,11 +101,11 @@ private theorem mem_genericPoints_fiber_of_mem_genericPoints_pullback
   have hxFiber' : xFiber' ∈ genericPoints
       (pullback (B.g.fiberToSpecResidueField (f x)) (Spec.map (f.residueFieldMap x)) :
         Scheme.{u}) :=
-    mem_genericPoints_of_generalizingMap
+    AlgebraicGeometry.mem_genericPoints_of_generalizingMap
       fiberSquare.isoPullback.hom.isOpenEmbedding.generalizingMap hxFiber
   have hrfiber : r xFiber' ∈
       genericPoints (pullback B.g (B.base.S.fromSpecResidueField (f x)) : Scheme.{u}) :=
-    mem_genericPoints_of_generalizingMap (Flat.generalizingMap r) hxFiber'
+    AlgebraicGeometry.mem_genericPoints_of_generalizingMap (Flat.generalizingMap r) hxFiber'
   have hrcomp : fiberSquare.isoPullback.hom ≫ r ≫ B.g.fiberι s = p.fiberι x ≫ q := by
     have hmap : fiberSquare.isoPullback.hom ≫ r =
         pullback.map p (X.fromSpecResidueField x) B.g
@@ -125,7 +125,7 @@ private theorem mem_genericPoints_fiber_of_mem_genericPoints_pullback
   have hgeneric : sFiber ∈ genericPoints (B.g.fiber s) := hpoint ▸ hrfiber
   have : QuasiSober (B.g ⁻¹' {s}) := (B.g.fiberHomeo s).symm.isOpenEmbedding.quasiSober
   have hsub : (B.g.fiberHomeo s) sFiber ∈ genericPoints (B.g ⁻¹' {s}) :=
-    mem_genericPoints_of_generalizingMap
+    AlgebraicGeometry.mem_genericPoints_of_generalizingMap
       (B.g.fiberHomeo s).isOpenEmbedding.generalizingMap hgeneric
   simpa [sFiber, s', s, x, p, q, P, Scheme.Hom.fiberHomeo] using hsub
 
@@ -137,8 +137,8 @@ private theorem topologicalKrullDimAt_fiber_eq_trdeg_of_mem_genericPoints {X S :
     topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) =
       (Cardinal.toENat (Algebra.trdeg (S.residueField (f x)) (X.residueField x)) :
         WithBot ℕ∞) := by
-  have h := topologicalKrullDimAt_fiber_eq_krullDimOfRing_stalk_add_trdeg f x
-  rwa [ringKrullDim_stalk_eq_zero_of_mem_genericPoints (f.fiber (f x)) (f.asFiber x)
+  have h := AlgebraicGeometry.topologicalKrullDimAt_fiber_eq_krullDimOfRing_stalk_add_trdeg f x
+  rwa [AlgebraicGeometry.ringKrullDim_stalk_eq_zero_of_mem_genericPoints (f.fiber (f x)) (f.asFiber x)
     (mem_genericPoints_fiber_of_mem_genericPoints f x hx (f x) rfl), zero_add] at h
 
 /-- In the flat base-change situation of Stacks 0FVG, if `X` is integral and locally of finite
@@ -146,7 +146,7 @@ type over `S` with `dim_δ(X) = k`, then every irreducible component of the base
 `X ×_S S'` has delta-dimension `k + c`. -/
 @[stacks 0FVH]
 theorem deltaDimension_component_baseChange (B : FlatBaseChangeSituation.{u})
-    {X : Scheme.{u}} (f : X ⟶ B.base.S) [LocallyOfFiniteType f] [IsIntegral X]
+    {X : Scheme.{u}} (f : X ⟶ B.base.S) [LocallyOfFiniteType f] [AlgebraicGeometry.IsIntegral X]
     (k : ℤ) (hk : schemeDeltaDimension B.base f = (k : EInt))
     (Z : irreducibleComponents (pullback f B.g : Scheme.{u})) :
     deltaDimension B.baseChange (pullback.snd f B.g)
@@ -161,7 +161,7 @@ theorem deltaDimension_component_baseChange (B : FlatBaseChangeSituation.{u})
   have hx' : x' ∈ genericPoints P := (genericPoints.ofComponent Z).property
   have hxZ : IsGenericPoint x' (Z : Set P) := genericPoints.isGenericPoint_ofComponent Z
   have hx : p x' ∈ genericPoints X :=
-    mem_genericPoints_of_generalizingMap (Flat.generalizingMap p) hx'
+    AlgebraicGeometry.mem_genericPoints_of_generalizingMap (Flat.generalizingMap p) hx'
   let x : X := p x'
   let s : B.base.S := f x
   let s' : B.baseChange.S := q x'
@@ -194,7 +194,7 @@ theorem deltaDimension_component_baseChange (B : FlatBaseChangeSituation.{u})
   have hxFormula := topologicalKrullDimAt_fiber_eq_trdeg_of_mem_genericPoints f x hx
   have hx'Formula := topologicalKrullDimAt_fiber_eq_trdeg_of_mem_genericPoints q x' hx'
   have hpointwise :=
-    (topologicalKrullDimAt_fiber_eq_of_isPullback (IsPullback.of_hasPullback f B.g) x').symm
+    (AlgebraicGeometry.topologicalKrullDimAt_fiber_eq_of_isPullback (IsPullback.of_hasPullback f B.g) x').symm
   have hpointwise' : topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) =
       topologicalKrullDimAt (q.fiber (q x')) (q.asFiber x') := by
     simpa [x, p, q, P] using hpointwise

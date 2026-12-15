@@ -41,22 +41,24 @@ values in `AddCommGrpCat.{u + 1}`, so part (b) is stated there.
 * [Stacks Project, Tag 0F6N](https://stacks.math.columbia.edu/tag/0F6N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section PartB
 
 variable (B : BigEtaleSite.{u}) {X Y Z X₁ Y₁ Z₁ : B.Scheme}
   (f : X ⟶ Y) (g : Y ⟶ Z) (a : X₁ ⟶ X) (f₁ : X₁ ⟶ Y₁) (b' : Y₁ ⟶ Y) (g₁ : Y₁ ⟶ Z₁)
   (b : Z₁ ⟶ Z) (sq₁ : IsPullback a f₁ f b') (sq₂ : IsPullback b' g₁ g b)
-  [IsSeparated (B.inclusion.map g)] [LocallyOfFiniteType (B.inclusion.map g)]
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyQuasiFinite (B.inclusion.map (f ≫ g))]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map g)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map (f ≫ g))]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
 
 /-- **Stacks 0F79, part (b).** For a base change `b : Z₁ ⟶ Z`, with cartesian squares
@@ -71,9 +73,9 @@ public theorem fShriekCompProperIso_baseChange :
     letI := locallyOfFiniteType_of_isPullback B a f₁ f b' sq₁
     letI := locallyQuasiFinite_of_isPullback B a f₁ f b' sq₁
     letI := locallyOfFiniteType_of_isPullback B b' g₁ g b sq₂
-    letI : IsSeparated (B.inclusion.map g₁) :=
+    letI : AlgebraicGeometry.IsSeparated (B.inclusion.map g₁) :=
       MorphismProperty.of_isPullback (sq₂.map B.inclusion) inferInstance
-    letI : LocallyQuasiFinite (B.inclusion.map (f₁ ≫ g₁)) :=
+    letI : AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map (f₁ ≫ g₁)) :=
       MorphismProperty.of_isPullback ((sq₁.paste_vert sq₂).map B.inclusion) inferInstance
     (fShriekBaseChangeNatIso.{u} B a (f₁ ≫ g₁) (f ≫ g) b (sq₁.paste_vert sq₂)).hom.app F ≫
         (fShriekCompProperIso.{u, u + 1} B f₁ g₁).hom.app ((abPullback.{u, u + 1} B a).obj F) =
@@ -85,9 +87,9 @@ public theorem fShriekCompProperIso_baseChange :
   have := locallyOfFiniteType_of_isPullback B a f₁ f b' sq₁
   have := locallyQuasiFinite_of_isPullback B a f₁ f b' sq₁
   have := locallyOfFiniteType_of_isPullback B b' g₁ g b sq₂
-  have : IsSeparated (B.inclusion.map g₁) :=
+  have : AlgebraicGeometry.IsSeparated (B.inclusion.map g₁) :=
     MorphismProperty.of_isPullback (sq₂.map B.inclusion) inferInstance
-  have : LocallyQuasiFinite (B.inclusion.map (f₁ ≫ g₁)) :=
+  have : AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map (f₁ ≫ g₁)) :=
     MorphismProperty.of_isPullback ((sq₁.paste_vert sq₂).map B.inclusion) inferInstance
   exact sepCompShriekMap_baseChange B f g a f₁ b' g₁ b sq₁ sq₂ F
 
@@ -96,16 +98,16 @@ end PartB
 section PartC
 
 variable (B : BigEtaleSite.{u}) {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
-  [IsSeparated (B.inclusion.map g)] [LocallyOfFiniteType (B.inclusion.map g)]
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyQuasiFinite (B.inclusion.map (f ≫ g))]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map g)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map (f ≫ g))]
 
 /-- **Stacks 0F79, part (c).** If `f` is separated as well, the isomorphism
 `(g ∘ f)_! ≅ g_! ∘ f_!` of Stacks 0F79 is the isomorphism `(g ∘ f)_! = g_! ∘ f_!` of
 proper-support direct images of Stacks 0F50, read through the identifications of Stacks 0F6N of
 `(g ∘ f)_!` and `f_!` with their proper-support models. -/
 @[stacks 0F79 "part (c), the isomorphism of 0F50 via the identifications of 0F6N for f' separated"]
-public theorem fShriekCompProperIso_eq_of_isSeparated [IsSeparated (B.inclusion.map f)] :
+public theorem fShriekCompProperIso_eq_of_isSeparated [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] :
     letI := isSeparated_map_comp B f g
     fShriekCompProperIso.{u, v} B f g =
       fShriekFunctorIsoProperSupport.{u, v} B (f ≫ g) ≪≫
@@ -120,3 +122,4 @@ end PartC
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

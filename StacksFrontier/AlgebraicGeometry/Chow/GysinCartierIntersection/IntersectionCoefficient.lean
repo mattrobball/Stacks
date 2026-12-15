@@ -17,13 +17,13 @@ universe u
 
 namespace Stacks.Chow
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe v w
 
-open CategoryTheory.Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance] Classical.propDecidable
 
@@ -81,7 +81,7 @@ statement that the stalk of the vanishing ideal of `closure {z}` is the maximal
 ideal. -/
 private theorem stalk_reducedPointClosure_fromSpecStalk {X : Scheme.{u}} (z : X)
     (q : PrimeSpectrum (X.presheaf.stalk z)) :
-    IdealSheafData.stalk
+    AlgebraicGeometry.IdealSheafData.stalk
       (reducedPointClosure (X.fromSpecStalk z q)) z = q.asIdeal := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hzU, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ z) isOpen_univ
@@ -599,10 +599,10 @@ lemma length_quotient_stalk_fromSpecStalk_eq_length_localized
     (q : PrimeSpectrum (X.presheaf.stalk z)) :
     Module.length (X.presheaf.stalk (X.fromSpecStalk z q))
         (X.presheaf.stalk (X.fromSpecStalk z q) ⧸
-          IdealSheafData.stalk I (X.fromSpecStalk z q)) =
+          AlgebraicGeometry.IdealSheafData.stalk I (X.fromSpecStalk z q)) =
       Module.length (Localization.AtPrime q.asIdeal)
         (LocalizedModule q.asIdeal.primeCompl
-          (X.presheaf.stalk z ⧸ IdealSheafData.stalk I z)) := by
+          (X.presheaf.stalk z ⧸ AlgebraicGeometry.IdealSheafData.stalk I z)) := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hzU, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ z) isOpen_univ
   have hyU : X.fromSpecStalk z q ∈ U := (specializes_fromSpecStalk z q).mem_open U.is_open' hzU
@@ -644,22 +644,22 @@ lemma mem_support_fromSpecStalk_iff {X : Scheme.{u}} (I : X.IdealSheafData) (z :
     (q : PrimeSpectrum (X.presheaf.stalk z)) :
     X.fromSpecStalk z q ∈ (I.support : Set X) ↔
       q ∈ Module.support (X.presheaf.stalk z)
-        (X.presheaf.stalk z ⧸ IdealSheafData.stalk I z) := by
+        (X.presheaf.stalk z ⧸ AlgebraicGeometry.IdealSheafData.stalk I z) := by
   have hlen := length_quotient_stalk_fromSpecStalk_eq_length_localized I z q
   have h1 : Module.length (X.presheaf.stalk (X.fromSpecStalk z q))
         (X.presheaf.stalk (X.fromSpecStalk z q) ⧸
-          IdealSheafData.stalk I (X.fromSpecStalk z q)) = 0 ↔
+          AlgebraicGeometry.IdealSheafData.stalk I (X.fromSpecStalk z q)) = 0 ↔
       Subsingleton (X.presheaf.stalk (X.fromSpecStalk z q) ⧸
-        IdealSheafData.stalk I (X.fromSpecStalk z q)) := Module.length_eq_zero_iff
+        AlgebraicGeometry.IdealSheafData.stalk I (X.fromSpecStalk z q)) := Module.length_eq_zero_iff
   have h2 : Module.length (Localization.AtPrime q.asIdeal)
         (LocalizedModule q.asIdeal.primeCompl
-          (X.presheaf.stalk z ⧸ IdealSheafData.stalk I z)) = 0 ↔
+          (X.presheaf.stalk z ⧸ AlgebraicGeometry.IdealSheafData.stalk I z)) = 0 ↔
       Subsingleton (LocalizedModule q.asIdeal.primeCompl
-        (X.presheaf.stalk z ⧸ IdealSheafData.stalk I z)) := Module.length_eq_zero_iff
+        (X.presheaf.stalk z ⧸ AlgebraicGeometry.IdealSheafData.stalk I z)) := Module.length_eq_zero_iff
   have key : Nontrivial (X.presheaf.stalk (X.fromSpecStalk z q) ⧸
-        IdealSheafData.stalk I (X.fromSpecStalk z q)) ↔
+        AlgebraicGeometry.IdealSheafData.stalk I (X.fromSpecStalk z q)) ↔
       Nontrivial (LocalizedModule q.asIdeal.primeCompl
-        (X.presheaf.stalk z ⧸ IdealSheafData.stalk I z)) := by
+        (X.presheaf.stalk z ⧸ AlgebraicGeometry.IdealSheafData.stalk I z)) := by
     rw [← not_iff_not, not_nontrivial_iff_subsingleton, not_nontrivial_iff_subsingleton,
       ← h1, ← h2, hlen]
   refine Iff.trans ?_ key

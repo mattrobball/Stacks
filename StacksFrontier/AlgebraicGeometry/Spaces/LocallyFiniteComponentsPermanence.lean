@@ -37,13 +37,15 @@ quasi-compact open of a disjoint union of irreducible schemes meets only finitel
 * [Stacks Project, Tag 07U4](https://stacks.math.columbia.edu/tag/07U4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A set has finitely many irreducible components if its image under a homeomorphism does. -/
 private theorem finite_irreducibleComponents_of_image {X Y : Type*} [TopologicalSpace X]
@@ -54,19 +56,19 @@ private theorem finite_irreducibleComponents_of_image {X Y : Type*} [Topological
 
 /-- **The quasi-compact opens of the normalization of a scheme have finitely many irreducible
 components.** The normalization is a disjoint union of integral schemes, by Stacks 035Q. -/
-theorem Scheme.finite_irreducibleComponents_normalizationScheme {X : Scheme.{u}}
+theorem Scheme.finite_irreducibleComponents_normalizationScheme {X : AlgebraicGeometry.Scheme.{u}}
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
-    (V : (X.normalizationScheme hX).Opens)
-    (hV : IsCompact (V : Set (X.normalizationScheme hX))) :
+    (V : ((normalizationScheme X hX)).Opens)
+    (hV : IsCompact (V : Set ((normalizationScheme X hX)))) :
     (irreducibleComponents V).Finite := by
-  obtain ⟨ι, Y, -, hYint, ⟨e⟩⟩ := X.exists_iso_sigma_isIntegral_isNormal_normalizationScheme hX
+  obtain ⟨ι, Y, -, hYint, ⟨e⟩⟩ := (exists_iso_sigma_isIntegral_isNormal_normalizationScheme X hX)
   have : ∀ i, IrreducibleSpace (Y i) := fun i => inferInstance
-  let h : X.normalizationScheme hX ≃ₜ (∐ Y : Scheme.{u}) := e.hom.homeomorph
-  let V' : (∐ Y : Scheme.{u}).Opens := ⟨h '' (V : Set (X.normalizationScheme hX)),
+  let h : (normalizationScheme X hX) ≃ₜ (∐ Y : AlgebraicGeometry.Scheme.{u}) := e.hom.homeomorph
+  let V' : (∐ Y : AlgebraicGeometry.Scheme.{u}).Opens := ⟨h '' (V : Set ((normalizationScheme X hX))),
     h.isOpenMap _ V.is_open'⟩
-  have hV' : IsCompact (V' : Set (∐ Y : Scheme.{u})) := hV.image h.continuous
+  have hV' : IsCompact (V' : Set (∐ Y : AlgebraicGeometry.Scheme.{u})) := hV.image h.continuous
   have hfin := finite_irreducibleComponents_of_isCompact_sigma Y V' hV'
-  exact finite_irreducibleComponents_of_image h (V : Set (X.normalizationScheme hX)) hfin
+  exact finite_irreducibleComponents_of_image h (V : Set ((normalizationScheme X hX))) hfin
 
 section Topology
 
@@ -110,7 +112,7 @@ end Topology
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The normalization of an algebraic space satisfying the equivalent conditions of
 Stacks 0BB1 satisfies them again.** Along a surjective étale scheme chart of the space, the
@@ -166,7 +168,7 @@ theorem hasLocallyFiniteIrreducibleComponents_of_isEtale_cover
   intro U f hf Vq hVq
   have hUalg := isAlgebraicSpace_yoneda B S hS U
   -- the base changes of the `gⱼ` to `U` and scheme atlases of them
-  have hY : ∀ j, IsAlgebraicSpace B S hS (pullback f (g j)) := fun j =>
+  have hY : ∀ j, IsAlgebraicSpace B S hS (Limits.pullback f (g j)) := fun j =>
     isAlgebraicSpace_pullback B S hS f (g j) hUalg (hV j) hF
   choose C c hcs hce using fun j => (hY j).exists_atlas
   set μ : ∀ j, yoneda.obj (C j) ⟶ yoneda.obj U := fun j => c j ≫ pullback.fst f (g j)
@@ -301,3 +303,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

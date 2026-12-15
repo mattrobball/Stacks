@@ -24,11 +24,11 @@ lemma for every divided power ring in which `p` is nilpotent modulo the divided 
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 attribute [local instance high]
-  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
 
 @[expose] public noncomputable section
 
@@ -40,20 +40,20 @@ namespace Crystalline
 
 namespace PthRootExtension
 
-open CompletedLevels
+open _root_.Stacks.Crystalline.CompletedLevels
 
-variable (s : AffineCrystallineSituation.{u, v}) {ι : Type u}
+variable (s : Stacks.Crystalline.AffineCrystallineSituation.{u, v}) {ι : Type u}
   (f : MvPolynomial ι s.A →ₐ[s.A] s.C) (hf : Function.Surjective f)
 
 /-- In Situation 07MD the prime `p` is nilpotent modulo the divided power ideal `J̄` of the
 completed divided power envelope `D` of (07J8). -/
-theorem completedEnvelopeOfPresentation_prime_nilpotent :
-    IsNilpotent (Ideal.Quotient.mk (completedEnvelopeOfPresentation s f hf).ideal
-      (s.p : (completedEnvelopeOfPresentation s f hf : Type u))) :=
-  completionIdeal_prime_nilpotent _ s.p (presentationEnvelope_prime_nilpotent s f hf)
+theorem _root_.Stacks.Crystalline.PthRootExtension.completedEnvelopeOfPresentation_prime_nilpotent :
+    IsNilpotent (Ideal.Quotient.mk (Stacks.Crystalline.completedEnvelopeOfPresentation s f hf).ideal
+      (s.p : (Stacks.Crystalline.completedEnvelopeOfPresentation s f hf : Type u))) :=
+  Stacks.Crystalline.completionIdeal_prime_nilpotent _ s.p (Stacks.Crystalline.presentationEnvelope_prime_nilpotent s f hf)
 
 /-- The completed divided power envelope `D` of (07J8). -/
-local notation "𝒟" => completedEnvelopeOfPresentation s f hf
+local notation "𝒟" => Stacks.Crystalline.completedEnvelopeOfPresentation s f hf
 
 /-- **[Stacks, Lemma 60.25.3, Tag 07N1].**
 
@@ -78,85 +78,85 @@ The hypotheses (07JB), completeness of `M`, and (07JE), quasi-nilpotence of `∇
 and are not assumed. -/
 @[stacks 07N1 "in Situation 07MD with D the completed divided power envelope of 07J8 and the \
 completed forms of 07J9; for every completed connection integrable in the sense of 07I0"]
-theorem exists_homotopyInverse_completedPthRootExtension_situation
+theorem _root_.Stacks.Crystalline.PthRootExtension.exists_homotopyInverse_completedPthRootExtension_situation
     (lam : (𝒟 : Type u)) (M : Type u) [AddCommGroup M] [Module (𝒟 : Type u) M]
-    (nabla : CompletedConnection s.p (𝒟 : Type u)
-      (completedDividedPowerForms s.p (s.A : Type u) (𝒟).dividedPowers 1)
-      (completedDividedPowerDifferentialOnRing s.p (s.A : Type u) (𝒟).dividedPowers) M)
+    (nabla : Stacks.Crystalline.CompletedConnection s.p (𝒟 : Type u)
+      (Stacks.Crystalline.completedDividedPowerForms s.p (s.A : Type u) (𝒟).dividedPowers 1)
+      (Stacks.Crystalline.completedDividedPowerDifferentialOnRing s.p (s.A : Type u) (𝒟).dividedPowers) M)
     (hint : IsCompletedIntegrable s.p (s.A : Type u) (𝒟 : Type u) (𝒟).dividedPowers M nabla) :
-    CompletedDeRham.IsSquareZero s.p (𝒟 : Type u) (completedDividedPowerForms s.p (s.A : Type u)
+    Stacks.Crystalline.CompletedDeRham.IsSquareZero s.p (𝒟 : Type u) (Stacks.Crystalline.completedDividedPowerForms s.p (s.A : Type u)
         (𝒟).dividedPowers)
-        (completedDividedPowerWedgeOnRing s.p (s.A : Type u) (𝒟).dividedPowers)
-        (completedDividedPowerDeRham s.p (s.A : Type u) (𝒟).dividedPowers) M nabla
-        (isGradedLeibniz_completedDividedPowerOnRing s.p (s.A : Type u) (𝒟).dividedPowers) ∧
-      CompletedDeRham.IsSquareZero s.p (completedPrimeRingSelf 𝒟 s.p lam)
-        (completedDividedPowerForms s.p (s.A : Type u)
-          (completedPrimeDividedPowers 𝒟 s.p lam (Fact.out : s.p.Prime).ne_zero
-              (completedEnvelopeOfPresentation_prime_nilpotent s f hf)))
-        (completedDividedPowerWedgeOnRing s.p (s.A : Type u)
-          (completedPrimeDividedPowers 𝒟 s.p lam (Fact.out : s.p.Prime).ne_zero
-              (completedEnvelopeOfPresentation_prime_nilpotent s f hf)))
-        (completedDividedPowerDeRham s.p (s.A : Type u)
-          (completedPrimeDividedPowers 𝒟 s.p lam (Fact.out : s.p.Prime).ne_zero
-              (completedEnvelopeOfPresentation_prime_nilpotent s f hf)))
-        (genuineCarrier 𝒟 s.p lam M)
-        (genuineCompletedConnection (s.A : Type u) 𝒟 s.p lam (Fact.out : s.p.Prime).ne_zero
-            (completedEnvelopeOfPresentation_prime_nilpotent s f hf) M nabla)
-        (isGradedLeibniz_completedDividedPowerOnRing s.p (s.A : Type u) _) ∧
-      (∀ q : ℕ, (genuineCompletedDifferential (s.A : Type u) 𝒟 s.p lam (Fact.out :
+        (Stacks.Crystalline.completedDividedPowerWedgeOnRing s.p (s.A : Type u) (𝒟).dividedPowers)
+        (Stacks.Crystalline.completedDividedPowerDeRham s.p (s.A : Type u) (𝒟).dividedPowers) M nabla
+        (Stacks.Crystalline.isGradedLeibniz_completedDividedPowerOnRing s.p (s.A : Type u) (𝒟).dividedPowers) ∧
+      Stacks.Crystalline.CompletedDeRham.IsSquareZero s.p (Stacks.Crystalline.PthRootExtension.completedPrimeRingSelf 𝒟 s.p lam)
+        (Stacks.Crystalline.completedDividedPowerForms s.p (s.A : Type u)
+          (Stacks.Crystalline.PthRootExtension.completedPrimeDividedPowers 𝒟 s.p lam (Fact.out : s.p.Prime).ne_zero
+              (Stacks.Crystalline.PthRootExtension.completedEnvelopeOfPresentation_prime_nilpotent s f hf)))
+        (Stacks.Crystalline.completedDividedPowerWedgeOnRing s.p (s.A : Type u)
+          (Stacks.Crystalline.PthRootExtension.completedPrimeDividedPowers 𝒟 s.p lam (Fact.out : s.p.Prime).ne_zero
+              (Stacks.Crystalline.PthRootExtension.completedEnvelopeOfPresentation_prime_nilpotent s f hf)))
+        (Stacks.Crystalline.completedDividedPowerDeRham s.p (s.A : Type u)
+          (Stacks.Crystalline.PthRootExtension.completedPrimeDividedPowers 𝒟 s.p lam (Fact.out : s.p.Prime).ne_zero
+              (Stacks.Crystalline.PthRootExtension.completedEnvelopeOfPresentation_prime_nilpotent s f hf)))
+        (Stacks.Crystalline.PthRootExtension.genuineCarrier 𝒟 s.p lam M)
+        (Stacks.Crystalline.PthRootExtension.genuineCompletedConnection (s.A : Type u) 𝒟 s.p lam (Fact.out : s.p.Prime).ne_zero
+            (Stacks.Crystalline.PthRootExtension.completedEnvelopeOfPresentation_prime_nilpotent s f hf) M nabla)
+        (Stacks.Crystalline.isGradedLeibniz_completedDividedPowerOnRing s.p (s.A : Type u) _) ∧
+      (∀ q : ℕ, (Stacks.Crystalline.PthRootExtension.genuineCompletedDifferential (s.A : Type u) 𝒟 s.p lam (Fact.out :
           s.p.Prime).ne_zero
-          (completedEnvelopeOfPresentation_prime_nilpotent s f hf) M nabla
-          q).comp (genuineCompletedComparison (s.A : Type u) 𝒟 s.p lam (Fact.out :
+          (Stacks.Crystalline.PthRootExtension.completedEnvelopeOfPresentation_prime_nilpotent s f hf) M nabla
+          q).comp (Stacks.Crystalline.PthRootExtension.genuineCompletedComparison (s.A : Type u) 𝒟 s.p lam (Fact.out :
               s.p.Prime).ne_zero
-              (completedEnvelopeOfPresentation_prime_nilpotent s f hf) M q) =
-        (genuineCompletedComparison (s.A : Type u) 𝒟 s.p lam (Fact.out : s.p.Prime).ne_zero
-            (completedEnvelopeOfPresentation_prime_nilpotent s f hf) M (q + 1)).comp
-          (baseCompletedDifferential (s.A : Type u) 𝒟 s.p M nabla q)) ∧
-      ∃ (e : ∀ q : ℕ, genuineCompletedTerm (s.A : Type u) 𝒟 s.p lam (Fact.out : s.p.Prime).ne_zero
-          (completedEnvelopeOfPresentation_prime_nilpotent s f hf) M q →+
-          baseCompletedTerm (s.A : Type u) 𝒟 s.p M q)
-        (h : ∀ q : ℕ, genuineCompletedTerm (s.A : Type u) 𝒟 s.p lam (Fact.out : s.p.Prime).ne_zero
-            (completedEnvelopeOfPresentation_prime_nilpotent s f hf) M (q + 1) →+
-          genuineCompletedTerm (s.A : Type u) 𝒟 s.p lam (Fact.out : s.p.Prime).ne_zero
-              (completedEnvelopeOfPresentation_prime_nilpotent s f hf) M q),
-        (∀ (q : ℕ) (y : genuineCompletedTerm (s.A : Type u) 𝒟 s.p lam (Fact.out : s.p.Prime).ne_zero
-            (completedEnvelopeOfPresentation_prime_nilpotent s f hf) M q),
-          e (q + 1) (genuineCompletedDifferential (s.A : Type u) 𝒟 s.p lam (Fact.out :
+              (Stacks.Crystalline.PthRootExtension.completedEnvelopeOfPresentation_prime_nilpotent s f hf) M q) =
+        (Stacks.Crystalline.PthRootExtension.genuineCompletedComparison (s.A : Type u) 𝒟 s.p lam (Fact.out : s.p.Prime).ne_zero
+            (Stacks.Crystalline.PthRootExtension.completedEnvelopeOfPresentation_prime_nilpotent s f hf) M (q + 1)).comp
+          (Stacks.Crystalline.PthRootExtension.baseCompletedDifferential (s.A : Type u) 𝒟 s.p M nabla q)) ∧
+      ∃ (e : ∀ q : ℕ, Stacks.Crystalline.PthRootExtension.genuineCompletedTerm (s.A : Type u) 𝒟 s.p lam (Fact.out : s.p.Prime).ne_zero
+          (Stacks.Crystalline.PthRootExtension.completedEnvelopeOfPresentation_prime_nilpotent s f hf) M q →+
+          Stacks.Crystalline.PthRootExtension.baseCompletedTerm (s.A : Type u) 𝒟 s.p M q)
+        (h : ∀ q : ℕ, Stacks.Crystalline.PthRootExtension.genuineCompletedTerm (s.A : Type u) 𝒟 s.p lam (Fact.out : s.p.Prime).ne_zero
+            (Stacks.Crystalline.PthRootExtension.completedEnvelopeOfPresentation_prime_nilpotent s f hf) M (q + 1) →+
+          Stacks.Crystalline.PthRootExtension.genuineCompletedTerm (s.A : Type u) 𝒟 s.p lam (Fact.out : s.p.Prime).ne_zero
+              (Stacks.Crystalline.PthRootExtension.completedEnvelopeOfPresentation_prime_nilpotent s f hf) M q),
+        (∀ (q : ℕ) (y : Stacks.Crystalline.PthRootExtension.genuineCompletedTerm (s.A : Type u) 𝒟 s.p lam (Fact.out : s.p.Prime).ne_zero
+            (Stacks.Crystalline.PthRootExtension.completedEnvelopeOfPresentation_prime_nilpotent s f hf) M q),
+          e (q + 1) (Stacks.Crystalline.PthRootExtension.genuineCompletedDifferential (s.A : Type u) 𝒟 s.p lam (Fact.out :
               s.p.Prime).ne_zero
-              (completedEnvelopeOfPresentation_prime_nilpotent s f hf) M
-            nabla q y) = baseCompletedDifferential (s.A : Type u) 𝒟 s.p M nabla q (e q y)) ∧
-        (∀ (q : ℕ) (x : baseCompletedTerm (s.A : Type u) 𝒟 s.p M q),
-          e q (genuineCompletedComparison (s.A : Type u) 𝒟 s.p lam (Fact.out : s.p.Prime).ne_zero
-              (completedEnvelopeOfPresentation_prime_nilpotent s f hf) M q x) =
+              (Stacks.Crystalline.PthRootExtension.completedEnvelopeOfPresentation_prime_nilpotent s f hf) M
+            nabla q y) = Stacks.Crystalline.PthRootExtension.baseCompletedDifferential (s.A : Type u) 𝒟 s.p M nabla q (e q y)) ∧
+        (∀ (q : ℕ) (x : Stacks.Crystalline.PthRootExtension.baseCompletedTerm (s.A : Type u) 𝒟 s.p M q),
+          e q (Stacks.Crystalline.PthRootExtension.genuineCompletedComparison (s.A : Type u) 𝒟 s.p lam (Fact.out : s.p.Prime).ne_zero
+              (Stacks.Crystalline.PthRootExtension.completedEnvelopeOfPresentation_prime_nilpotent s f hf) M q x) =
             s.p • x) ∧
-        (∀ y : genuineCompletedTerm (s.A : Type u) 𝒟 s.p lam (Fact.out : s.p.Prime).ne_zero
-            (completedEnvelopeOfPresentation_prime_nilpotent s f hf) M 0,
-          h 0 (genuineCompletedDifferential (s.A : Type u) 𝒟 s.p lam (Fact.out : s.p.Prime).ne_zero
-              (completedEnvelopeOfPresentation_prime_nilpotent s f hf) M nabla 0
-            y) = s.p • y - genuineCompletedComparison (s.A : Type u) 𝒟 s.p lam (Fact.out :
+        (∀ y : Stacks.Crystalline.PthRootExtension.genuineCompletedTerm (s.A : Type u) 𝒟 s.p lam (Fact.out : s.p.Prime).ne_zero
+            (Stacks.Crystalline.PthRootExtension.completedEnvelopeOfPresentation_prime_nilpotent s f hf) M 0,
+          h 0 (Stacks.Crystalline.PthRootExtension.genuineCompletedDifferential (s.A : Type u) 𝒟 s.p lam (Fact.out : s.p.Prime).ne_zero
+              (Stacks.Crystalline.PthRootExtension.completedEnvelopeOfPresentation_prime_nilpotent s f hf) M nabla 0
+            y) = s.p • y - Stacks.Crystalline.PthRootExtension.genuineCompletedComparison (s.A : Type u) 𝒟 s.p lam (Fact.out :
                 s.p.Prime).ne_zero
-                (completedEnvelopeOfPresentation_prime_nilpotent s f hf) M 0
+                (Stacks.Crystalline.PthRootExtension.completedEnvelopeOfPresentation_prime_nilpotent s f hf) M 0
               (e 0 y)) ∧
-        (∀ (q : ℕ) (y : genuineCompletedTerm (s.A : Type u) 𝒟 s.p lam (Fact.out : s.p.Prime).ne_zero
-            (completedEnvelopeOfPresentation_prime_nilpotent s f hf) M
+        (∀ (q : ℕ) (y : Stacks.Crystalline.PthRootExtension.genuineCompletedTerm (s.A : Type u) 𝒟 s.p lam (Fact.out : s.p.Prime).ne_zero
+            (Stacks.Crystalline.PthRootExtension.completedEnvelopeOfPresentation_prime_nilpotent s f hf) M
             (q + 1)),
-          genuineCompletedDifferential (s.A : Type u) 𝒟 s.p lam (Fact.out : s.p.Prime).ne_zero
-              (completedEnvelopeOfPresentation_prime_nilpotent s f hf) M nabla q
+          Stacks.Crystalline.PthRootExtension.genuineCompletedDifferential (s.A : Type u) 𝒟 s.p lam (Fact.out : s.p.Prime).ne_zero
+              (Stacks.Crystalline.PthRootExtension.completedEnvelopeOfPresentation_prime_nilpotent s f hf) M nabla q
               (h q y) +
-            h (q + 1) (genuineCompletedDifferential (s.A : Type u) 𝒟 s.p lam (Fact.out :
+            h (q + 1) (Stacks.Crystalline.PthRootExtension.genuineCompletedDifferential (s.A : Type u) 𝒟 s.p lam (Fact.out :
                 s.p.Prime).ne_zero
-                (completedEnvelopeOfPresentation_prime_nilpotent s f hf) M
+                (Stacks.Crystalline.PthRootExtension.completedEnvelopeOfPresentation_prime_nilpotent s f hf) M
               nabla (q + 1) y) =
-            s.p • y - genuineCompletedComparison (s.A : Type u) 𝒟 s.p lam (Fact.out :
+            s.p • y - Stacks.Crystalline.PthRootExtension.genuineCompletedComparison (s.A : Type u) 𝒟 s.p lam (Fact.out :
                 s.p.Prime).ne_zero
-                (completedEnvelopeOfPresentation_prime_nilpotent s f hf) M
+                (Stacks.Crystalline.PthRootExtension.completedEnvelopeOfPresentation_prime_nilpotent s f hf) M
               (q + 1) (e (q + 1) y)) ∧
-        (∀ (q : ℕ) (x : baseCompletedTerm (s.A : Type u) 𝒟 s.p M (q + 1)),
-          h q (genuineCompletedComparison (s.A : Type u) 𝒟 s.p lam (Fact.out : s.p.Prime).ne_zero
-              (completedEnvelopeOfPresentation_prime_nilpotent s f hf) M (q + 1)
+        (∀ (q : ℕ) (x : Stacks.Crystalline.PthRootExtension.baseCompletedTerm (s.A : Type u) 𝒟 s.p M (q + 1)),
+          h q (Stacks.Crystalline.PthRootExtension.genuineCompletedComparison (s.A : Type u) 𝒟 s.p lam (Fact.out : s.p.Prime).ne_zero
+              (Stacks.Crystalline.PthRootExtension.completedEnvelopeOfPresentation_prime_nilpotent s f hf) M (q + 1)
             x) = 0) :=
-  exists_homotopyInverse_completedPthRootExtension (s.A : Type u) s.p 𝒟
-    (completedEnvelopeOfPresentation_prime_nilpotent s f hf) lam M nabla hint
+  Stacks.Crystalline.PthRootExtension.exists_homotopyInverse_completedPthRootExtension (s.A : Type u) s.p 𝒟
+    (Stacks.Crystalline.PthRootExtension.completedEnvelopeOfPresentation_prime_nilpotent s f hf) lam M nabla hint
 
 end PthRootExtension
 

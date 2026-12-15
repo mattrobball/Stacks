@@ -77,24 +77,26 @@ which does not change underlying presheaves.
 * [Stacks Project, Tag 0EZ3](https://stacks.math.columbia.edu/tag/0EZ3)
 -/
 
+namespace Stacks
 attribute [local instance] CategoryTheory.sheafPullback_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The étale precoverage of all schemes is stable under composition: a composite of étale
 morphisms is étale, and jointly surjective families compose to jointly surjective families. -/
 instance etalePrecoverage_isStableUnderComposition :
-    Scheme.etalePrecoverage.{u}.IsStableUnderComposition := by
+    AlgebraicGeometry.Scheme.etalePrecoverage.{u}.IsStableUnderComposition := by
   refine ⟨fun {ι S X} f hf {σ Y} g hg ↦ ?_⟩
-  have hf' := (Scheme.ofArrows_mem_precoverage_iff (@Etale)).mp hf
-  have hg' i := (Scheme.ofArrows_mem_precoverage_iff (@Etale)).mp (hg i)
-  refine (Scheme.ofArrows_mem_precoverage_iff (@Etale)).mpr ⟨fun z ↦ ?_, fun ⟨i, j⟩ ↦ ?_⟩
+  have hf' := (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (@AlgebraicGeometry.Etale)).mp hf
+  have hg' i := (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (@AlgebraicGeometry.Etale)).mp (hg i)
+  refine (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (@AlgebraicGeometry.Etale)).mpr ⟨fun z ↦ ?_, fun ⟨i, j⟩ ↦ ?_⟩
   · obtain ⟨i, y, rfl⟩ := hf'.1 z
     obtain ⟨j, x, rfl⟩ := (hg' i).1 y
     exact ⟨⟨i, j⟩, x, rfl⟩
@@ -120,7 +122,7 @@ theorem associatedEtalePrecoverage_le_fppfPrecoverage :
 /-- The finite morphisms of the common underlying category of a big fppf site and its associated
 étale site. -/
 abbrev fppfEtaleFinite : MorphismProperty B.Schemes :=
-  fun _ _ f ↦ IsFinite (B.inclusion.map f)
+  fun _ _ f ↦ AlgebraicGeometry.IsFinite (B.inclusion.map f)
 
 variable (X : B.Schemes)
 
@@ -134,7 +136,7 @@ abbrev fppfEtaleProjectionPullback :
       X.property).sheafPullback AddCommGrpCat.{u + 1}
       (SmallEtale.topology (associatedBigEtaleSite B) X.obj X.property)
       (BigEtaleOver.topology (associatedBigEtaleSite B) X.obj X.property) ⋙
-    (sheafEquivOfTopologyEq (bigEtaleOver_topology_eq (associatedBigEtaleSite B) X.obj X.property)
+    (CategoryTheory.sheafEquivOfTopologyEq (bigEtaleOver_topology_eq (associatedBigEtaleSite B) X.obj X.property)
       AddCommGrpCat.{u + 1}).functor
 
 /-- The direct image `π_{X,*}` of abelian sheaves, restriction to the small étale site. -/
@@ -142,7 +144,7 @@ abbrev fppfEtaleProjectionRestriction :
     Sheaf ((associatedBigEtaleSite B).topology.over X) AddCommGrpCat.{u + 1} ⥤
       Sheaf (SmallEtale.topology (associatedBigEtaleSite B) X.obj
           X.property) AddCommGrpCat.{u + 1} :=
-  (sheafEquivOfTopologyEq (bigEtaleOver_topology_eq (associatedBigEtaleSite B) X.obj X.property)
+  (CategoryTheory.sheafEquivOfTopologyEq (bigEtaleOver_topology_eq (associatedBigEtaleSite B) X.obj X.property)
       AddCommGrpCat.{u + 1}).inverse ⋙
     (SmallEtale.inclusion (associatedBigEtaleSite B) X.obj X.property).sheafPushforwardContinuous
       AddCommGrpCat.{u + 1} (SmallEtale.topology (associatedBigEtaleSite B) X.obj X.property)
@@ -154,7 +156,7 @@ def fppfEtaleProjectionAdjunction :
   ((SmallEtale.inclusion (associatedBigEtaleSite B) X.obj X.property).sheafAdjunctionContinuous
       AddCommGrpCat.{u + 1} (SmallEtale.topology (associatedBigEtaleSite B) X.obj X.property)
       (BigEtaleOver.topology (associatedBigEtaleSite B) X.obj X.property)).comp
-    (sheafEquivOfTopologyEq (bigEtaleOver_topology_eq (associatedBigEtaleSite B) X.obj X.property)
+    (CategoryTheory.sheafEquivOfTopologyEq (bigEtaleOver_topology_eq (associatedBigEtaleSite B) X.obj X.property)
       AddCommGrpCat.{u + 1}).toAdjunction
 
 /-- `π_X⁻¹` preserves finite limits. -/
@@ -199,7 +201,7 @@ private theorem full_and_faithful_projectionSheafPullback :
       (BigEtaleOver.topology (associatedBigEtaleSite B) X.obj X.property)).IsRightAdjoint :=
     ((SmallEtale.inclusion (associatedBigEtaleSite B) X.obj X.property).sheafAdjunctionContinuous
       AddCommGrpCat.{u + 1} _ _).isRightAdjoint
-  exact Functor.full_and_faithful_sheafPullback _ _ _ _
+  exact CategoryTheory.Functor.full_and_faithful_sheafPullback _ _ _ _
 
 /-- `π_X⁻¹` is full. -/
 instance fppfEtaleProjectionPullback_full : (fppfEtaleProjectionPullback B X).Full := by
@@ -229,8 +231,8 @@ abbrev fppfEtaleWeakSerre :
 /-- **The weak Serre condition of Stacks 0F0H.** `𝒜'_X` is a weak Serre subcategory of the
 abelian sheaves on the big étale site of `X`: `π_X⁻¹` is exact and fully faithful, and its right
 adjoint `π_{X,*}` is exact (Stacks 0DDI). -/
-theorem fppfEtaleWeakSerre_isWeakSerreClass : (fppfEtaleWeakSerre B X).IsWeakSerreClass := by
-  have h := ObjectProperty.isWeakSerreClass_map_top (fppfEtaleProjectionAdjunction B X)
+theorem fppfEtaleWeakSerre_isWeakSerreClass : (CategoryTheory.ObjectProperty.IsWeakSerreClass (fppfEtaleWeakSerre B X)) := by
+  have h := CategoryTheory.ObjectProperty.isWeakSerreClass_map_top (fppfEtaleProjectionAdjunction B X)
   have e : (⊤ : ObjectProperty _).map (fppfEtaleProjectionPullback B X) =
       fppfEtaleWeakSerre B X := by
     ext G
@@ -242,12 +244,12 @@ in the common underlying category, and these are again finite (Stacks 01WL). -/
 theorem fppfEtaleFinite_baseChange ⦃X Y Y' : B.Schemes⦄ (f : X ⟶ Y) (hf : fppfEtaleFinite B f)
     (g : Y' ⟶ Y) : ∃ (Z : B.Schemes) (q : Z ⟶ X) (p : Z ⟶ Y'),
       IsPullback q p f g ∧ fppfEtaleFinite B p := by
-  have : IsFinite (B.inclusion.map f) := hf
+  have : AlgebraicGeometry.IsFinite (B.inclusion.map f) := hf
   have : HasPullbacks B.Schemes := hasPullbacks_bigEtaleSite (associatedBigEtaleSite B)
   have : PreservesLimitsOfShape WalkingCospan B.inclusion :=
     preservesPullbacks_bigEtaleSiteInclusion (associatedBigEtaleSite B)
   exact ⟨pullback f g, pullback.fst f g, pullback.snd f g, IsPullback.of_hasPullback f g,
-    MorphismProperty.of_isPullback (P := @IsFinite)
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsFinite)
       ((IsPullback.of_hasPullback f g).map B.inclusion) hf⟩
 
 variable {B} in
@@ -263,7 +265,7 @@ def fppfEtaleProjectionPullbackOverMapPullbackIso {X Y : B.Schemes} (f : X ⟶ Y
           (SmallEtale.topology (associatedBigEtaleSite B) X.obj X.property) ⋙
         fppfEtaleProjectionPullback B X :=
   ((fppfEtaleProjectionAdjunction B Y).comp
-      ((Over.mapPullbackAdj f).sheafPushforwardAdjunction AddCommGrpCat.{u + 1})).leftAdjointUniq
+      ((CategoryTheory.Adjunction.sheafPushforwardAdjunction (adj := (Over.mapPullbackAdj f)) AddCommGrpCat.{u + 1}))).leftAdjointUniq
     (((smallEtaleBaseChange (associatedBigEtaleSite B) f).sheafAdjunctionContinuous
       AddCommGrpCat.{u + 1} _ _).comp (fppfEtaleProjectionAdjunction B X))
 
@@ -349,7 +351,7 @@ theorem fppfCovering_refinement_etale_finite (U : B.Schemes) (R : Presieve U)
           ∃ T : Presieve W, T ∈ (associatedBigEtaleSite B).precoverage W ∧
             T.FactorsThruAlong R (f ≫ v) := by
   obtain ⟨cover, hR, hcover⟩ := hR
-  let schemeCover : U.obj.Cover.{u + 1} Scheme.fppfPrecoverage :=
+  let schemeCover : U.obj.Cover.{u + 1} AlgebraicGeometry.Scheme.fppfPrecoverage :=
     { __ := cover.map B.inclusion
       mem₀ := by
         rw [PreZeroHypercover.presieve₀_map]
@@ -360,11 +362,11 @@ theorem fppfCovering_refinement_etale_finite (U : B.Schemes) (R : Presieve U)
   let etaleSource (index : indices) := (etaleCover.X (reindex index.1)).affineCover.X index.2
   let etaleArrow (index : indices) : etaleSource index ⟶ U.obj :=
     (etaleCover.X (reindex index.1)).affineCover.f index.2 ≫ etaleCover.f (reindex index.1)
-  have hetale (index : indices) : Etale (etaleArrow index) := by
+  have hetale (index : indices) : AlgebraicGeometry.Etale (etaleArrow index) := by
     have := etaleCover.map_prop (reindex index.1)
     dsimp [etaleArrow]
     infer_instance
-  have hsmall (index : indices) : (etaleSource index).size < B.cutoff := by
+  have hsmall (index : indices) : (Scheme.size (etaleSource index)) < B.cutoff := by
     have := hetale index
     exact (Scheme.size_le_of_locallyOfFiniteType (etaleArrow index)).trans_lt U.property
   let boundedSource (index : indices) : B.Schemes := ⟨etaleSource index, hsmall index⟩
@@ -373,16 +375,16 @@ theorem fppfCovering_refinement_etale_finite (U : B.Schemes) (R : Presieve U)
   refine ⟨Presieve.ofArrows boundedSource boundedArrow, ?_, ?_⟩
   · rw [bigEtalePrecoverage_eq_comap, Precoverage.mem_comap_iff, Presieve.map_ofArrows]
     simp only [hboundedArrow]
-    change Presieve.ofArrows etaleSource etaleArrow ∈ Scheme.precoverage @Etale U.obj
-    rw [Scheme.ofArrows_mem_precoverage_iff (@Etale)]
+    change Presieve.ofArrows etaleSource etaleArrow ∈ AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Etale U.obj
+    rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (@AlgebraicGeometry.Etale)]
     refine ⟨fun point ↦ ?_, hetale⟩
     obtain ⟨index, sourcePoint, hpoint⟩ :=
-      ((Scheme.ofArrows_mem_precoverage_iff (@Etale)).1 etaleCover.mem₀).1 point
+      ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (@AlgebraicGeometry.Etale)).1 etaleCover.mem₀).1 point
     obtain ⟨index, rfl⟩ := reindex.surjective index
     obtain ⟨affineIndex, affinePoint, haffine⟩ :=
       (etaleCover.X (reindex index)).affineCover.exists_eq sourcePoint
     refine ⟨⟨index, affineIndex⟩, affinePoint, ?_⟩
-    simpa [etaleSource, etaleArrow, Scheme.Hom.comp_apply, haffine] using hpoint
+    simpa [etaleSource, etaleArrow, AlgebraicGeometry.Scheme.Hom.comp_apply, haffine] using hpoint
   · rintro V arrow ⟨index⟩
     let affineArrow := (etaleCover.X (reindex index.1)).affineCover.f index.2
     obtain ⟨_, _, _⟩ :=
@@ -391,13 +393,13 @@ theorem fppfCovering_refinement_etale_finite (U : B.Schemes) (R : Presieve U)
     have := hsurj index.1
     let source := pullback (finiteArrow index.1) affineArrow
     let finiteMap : source ⟶ etaleSource index := pullback.snd (finiteArrow index.1) affineArrow
-    have hsource : source.size < B.cutoff :=
+    have hsource : (Scheme.size source) < B.cutoff :=
       Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact finiteMap (hsmall index)
     let W : B.Schemes := ⟨source, hsource⟩
     obtain ⟨boundedFinite, hboundedFinite⟩ :=
       B.inclusion.map_surjective (X := W) (Y := boundedSource index) finiteMap
     refine ⟨W, boundedFinite, ?_, ?_, Presieve.singleton (𝟙 W), ?_, ?_⟩
-    · change IsFinite (B.inclusion.map boundedFinite)
+    · change AlgebraicGeometry.IsFinite (B.inclusion.map boundedFinite)
       rw [hboundedFinite]
       infer_instance
     · rw [bigFppfPrecoverage_eq_comap, Precoverage.mem_comap_iff, Presieve.map_singleton,
@@ -405,8 +407,8 @@ theorem fppfCovering_refinement_etale_finite (U : B.Schemes) (R : Presieve U)
       exact finiteMap.singleton_mem_fppfPrecoverage
     · rw [bigEtalePrecoverage_eq_comap, Precoverage.mem_comap_iff, Presieve.map_singleton,
         show (associatedBigEtaleSite B).inclusion = B.inclusion from rfl, B.inclusion.map_id]
-      change Presieve.singleton (𝟙 source) ∈ Scheme.precoverage @Etale source
-      rw [Scheme.singleton_mem_precoverage_iff (@Etale)]
+      change Presieve.singleton (𝟙 source) ∈ AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Etale source
+      rw [AlgebraicGeometry.Scheme.singleton_mem_precoverage_iff (@AlgebraicGeometry.Etale)]
       exact ⟨Function.surjective_id, inferInstance⟩
     · rintro Z identity ⟨⟩
       let target := cover.X (refinement.s₀ index.1)
@@ -452,7 +454,7 @@ theorem fppfEtaleWeakSerre_rightDerived_of_exact {X Y : B.Schemes} (f : X ⟶ Y)
       (((Over.map f).sheafPushforwardCocontinuous _ _ _).mapIso e ≪≫
         (Functor.rightDerivedZeroIsoSelf _).symm.app F) (hbc A)
   · exact (fppfEtaleWeakSerre B Y).prop_of_isZero
-      (Functor.isZero_rightDerived_of_exact _ F (n + 1) n.succ_pos)
+      (CategoryTheory.Functor.isZero_rightDerived_of_exact _ F (n + 1) n.succ_pos)
 
 /-- Pullback along a morphism of the common underlying category is continuous for the big étale
 topologies, the case of the associated étale site of Stacks 021H. -/
@@ -469,15 +471,15 @@ image along `Over.pullback f` on the big étale sites, read through
 def fppfEtaleOverMapPushforwardIso {X Y : B.Schemes} (f : X ⟶ Y) :
     (Over.map f).sheafPushforwardCocontinuous AddCommGrpCat.{u + 1}
         ((associatedBigEtaleSite B).topology.over X) ((associatedBigEtaleSite B).topology.over Y) ≅
-      (sheafEquivOfTopologyEq (bigEtaleOver_topology_eq (associatedBigEtaleSite B) X.obj X.property)
+      (CategoryTheory.sheafEquivOfTopologyEq (bigEtaleOver_topology_eq (associatedBigEtaleSite B) X.obj X.property)
           AddCommGrpCat.{u + 1}).inverse ⋙
         (Over.pullback f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
           (BigEtaleOver.topology (associatedBigEtaleSite B) Y.obj Y.property)
           (BigEtaleOver.topology (associatedBigEtaleSite B) X.obj X.property) ⋙
-        (sheafEquivOfTopologyEq
+        (CategoryTheory.sheafEquivOfTopologyEq
             (bigEtaleOver_topology_eq (associatedBigEtaleSite B) Y.obj Y.property)
           AddCommGrpCat.{u + 1}).functor :=
-  (Over.mapPullbackAdj f).sheafPushforwardCocontinuousIso AddCommGrpCat.{u + 1}
+  (CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj f)) AddCommGrpCat.{u + 1})
 
 variable {B} in
 /-- Exactness of the direct image along `f` on the big étale sites gives exactness of the
@@ -513,7 +515,7 @@ theorem fppfEtaleWeakSerre_overMapPushforward_of {X Y : B.Schemes} (f : X ⟶ Y)
           ((fppfEtaleProjectionPullback B X).obj A)) := by
   obtain ⟨A', ⟨e⟩⟩ := h
   exact ⟨A',
-      ⟨(sheafEquivOfTopologyEq
+      ⟨(CategoryTheory.sheafEquivOfTopologyEq
       (bigEtaleOver_topology_eq (associatedBigEtaleSite B) Y.obj Y.property)
     AddCommGrpCat.{u + 1}).functor.mapIso e ≪≫
       ((fppfEtaleOverMapPushforwardIso f).app ((fppfEtaleProjectionPullback B X).obj A)).symm⟩⟩
@@ -555,3 +557,5 @@ def fppfEtaleCohomologyComparisonOfFinite
   covering_refinement := fppfCovering_refinement_etale_finite B
 
 end AlgebraicGeometry
+end
+end Stacks

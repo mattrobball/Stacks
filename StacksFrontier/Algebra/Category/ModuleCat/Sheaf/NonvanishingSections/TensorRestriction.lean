@@ -35,14 +35,14 @@ namespace Stacks.SheafOfModules
 
 attribute [local implicit_reducible] _root_.SheafOfModules.forget PresheafOfModules.restrictScalars
 
-open CategoryTheory Limits Opposite AlgebraicGeometry TopologicalSpace DirectSum
+open _root_.CategoryTheory Limits Opposite _root_.AlgebraicGeometry _root_.TopologicalSpace DirectSum
 open scoped _root_.Stacks.SheafOfModules.TensorProduct
 
 universe u
 
 section TensorCalculation
 
-open CategoryTheory MonoidalCategory Opposite
+open _root_.CategoryTheory MonoidalCategory Opposite
 open scoped _root_.Stacks.SheafOfModules.TensorProduct
 universe v w
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}

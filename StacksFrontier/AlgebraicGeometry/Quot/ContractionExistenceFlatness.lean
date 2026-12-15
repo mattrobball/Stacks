@@ -31,19 +31,21 @@ universally closed, each saying that a condition checked over the closed point h
 * [Stacks Project, Tag 0D4J](https://stacks.math.columbia.edu/tag/0D4J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Over a local base, an open set of a universally closed scheme containing the closed fibre is
 everything: its complement is closed, hence has closed image, which would contain the closed
 point as soon as it is nonempty. -/
 theorem forall_of_isOpen_of_forall_eq_closedPoint {R : Type u} [CommRing R] [IsLocalRing R]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) [UniversallyClosed f] (P : X → Prop)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.UniversallyClosed f] (P : X → Prop)
     (hP : IsOpen {x | P x}) (hfiber : ∀ x, f x = closedPoint R → P x) (x : X) : P x := by
   by_contra hx
   have hC := f.isClosedMap _ hP.isClosed_compl
@@ -56,11 +58,11 @@ closed morphism `f : X ⟶ Spec R`, locally of finite type, to the spectrum of a
 ring is flat as soon as its base change to every thickening `Spec (R ⧸ 𝔪 ^ (n + 1))` of the
 closed point is flat. -/
 theorem flat_of_flat_pullback_adicThickeningι_maximalIdeal {R : Type u} [CommRing R]
-    [IsLocalRing R] [IsNoetherianRing R] {X : Scheme.{u}} (f : X ⟶ Spec (.of R))
-    [UniversallyClosed f] [LocallyOfFiniteType f]
-    (hf : ∀ n, Flat (pullback.snd f (adicThickeningι R (maximalIdeal R) n))) : Flat f := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  rw [Flat.iff_flat_stalkMap]
+    [IsLocalRing R] [IsNoetherianRing R] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R))
+    [AlgebraicGeometry.UniversallyClosed f] [AlgebraicGeometry.LocallyOfFiniteType f]
+    (hf : ∀ n, AlgebraicGeometry.Flat (pullback.snd f (adicThickeningι R (maximalIdeal R) n))) : AlgebraicGeometry.Flat f := by
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  rw [AlgebraicGeometry.Flat.iff_flat_stalkMap]
   refine forall_of_isOpen_of_forall_eq_closedPoint f
     (fun x => (f.stalkMap x).hom.Flat) ?_ ?_
   · exact isOpen_setOf_isFlatAt_of_isLocallyNoetherian f
@@ -73,16 +75,17 @@ theorem flat_of_flat_pullback_adicThickeningι_maximalIdeal {R : Type u} [CommRi
 morphism of finite presentation `f : X ⟶ Spec R` to the spectrum of a local ring, a bound on the
 dimension of the closed fibre bounds the dimension of every fibre. -/
 theorem fiberDimension_le_of_fiberDimension_closedPoint_le {R : Type u} [CommRing R]
-    [IsLocalRing R] {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) [IsProper f] [Flat f]
+    [IsLocalRing R] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f]
     (hfp : FinitePresentation f) {d : WithBot ℕ∞}
-    (hd : f.fiberDimension (closedPoint R) ≤ d) (y : Spec (.of R)) :
-    f.fiberDimension y ≤ d := by
-  have heq : f.fiberDimension y = f.fiberDimension (closedPoint R) :=
+    (hd : (AlgebraicGeometry.Scheme.Hom.fiberDimension f (closedPoint R)) ≤ d) (y : AlgebraicGeometry.Spec (.of R)) :
+    (AlgebraicGeometry.Scheme.Hom.fiberDimension f y) ≤ d := by
+  have heq : (AlgebraicGeometry.Scheme.Hom.fiberDimension f y) = (AlgebraicGeometry.Scheme.Hom.fiberDimension f (closedPoint R)) :=
     (specializes_closedPoint y).mem_open
       ((isLocallyConstant_fiberDimension f hfp).isOpen_fiber
-        (f.fiberDimension (closedPoint R))) rfl
+        ((AlgebraicGeometry.Scheme.Hom.fiberDimension f (closedPoint R)))) rfl
   exact heq ▸ hd
 
 end AlgebraicGeometry
 
 end
+end Stacks

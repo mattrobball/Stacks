@@ -37,15 +37,18 @@ is, whose partial map `⟨φ.domain, φ.dense_domain, f⟩` lies in the equivale
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y S : Scheme.{u}}
+variable {X Y S : AlgebraicGeometry.Scheme.{u}}
 
 namespace Scheme.RationalMap
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.RationalMap
 
 /-- Let `X` and `Y` be schemes with `X` reduced and `Y` separated, and let `φ` be a rational map
 from `X` to `Y` with domain of definition `φ.domain`. There is exactly one morphism
@@ -56,14 +59,14 @@ partial map lies in the equivalence class `φ`. -/
   ega "IV 20.2.4" "special case",
   ega "IV 20.2.8" "special case",
   ega "IV 20.3.2" "special case"]
-theorem existsUnique_hom_domain [IsReduced X] [Y.IsSeparated] (φ : X ⤏ Y) :
+theorem existsUnique_hom_domain [AlgebraicGeometry.IsReduced X] [Y.IsSeparated] (φ : X ⤏ Y) :
     ∃! f : φ.domain.toScheme ⟶ Y,
-      (PartialMap.mk φ.domain φ.dense_domain f).toRationalMap = φ := by
+      (AlgebraicGeometry.Scheme.PartialMap.mk φ.domain φ.dense_domain f).toRationalMap = φ := by
   refine ⟨φ.toPartialMap.hom, φ.toRationalMap_toPartialMap, fun f hf ↦ ?_⟩
-  obtain ⟨e, he⟩ := (PartialMap.ext_iff _ _).mp
-    ((PartialMap.equiv_iff_of_domain_eq_of_isSeparated (X ↘ ⊤_ Scheme) (Y ↘ ⊤_ Scheme)
-      (f := PartialMap.mk φ.domain φ.dense_domain f) (g := φ.toPartialMap) rfl).mp
-      (PartialMap.toRationalMap_eq_iff.mp (hf.trans φ.toRationalMap_toPartialMap.symm)))
+  obtain ⟨e, he⟩ := (AlgebraicGeometry.Scheme.PartialMap.ext_iff _ _).mp
+    ((AlgebraicGeometry.Scheme.PartialMap.equiv_iff_of_domain_eq_of_isSeparated (X ↘ ⊤_ AlgebraicGeometry.Scheme) (Y ↘ ⊤_ AlgebraicGeometry.Scheme)
+      (f := AlgebraicGeometry.Scheme.PartialMap.mk φ.domain φ.dense_domain f) (g := φ.toPartialMap) rfl).mp
+      (AlgebraicGeometry.Scheme.PartialMap.toRationalMap_eq_iff.mp (hf.trans φ.toRationalMap_toPartialMap.symm)))
   have he' : f = X.homOfLE e.le ≫ φ.toPartialMap.hom := he
   have hid : X.homOfLE e.le = 𝟙 φ.domain.toScheme := X.homOfLE_rfl _
   rw [he', hid]
@@ -75,10 +78,10 @@ morphism on the domain of definition of `φ` that represents `φ` is a morphism 
 partial map it defines is an `S`-map. -/
 @[stacks 0A1Y "the morphism on the domain of definition is a morphism over a separated base",
   ega "IV 20.2.5" "special case"]
-theorem isOver_of_toRationalMap_eq [IsReduced X] [Y.IsSeparated] [S.IsSeparated]
+theorem isOver_of_toRationalMap_eq [AlgebraicGeometry.IsReduced X] [Y.IsSeparated] [S.IsSeparated]
     {sX : X ⟶ S} {sY : Y ⟶ S} (φ : X ⤏ Y) [φ.IsOver sX sY] {f : φ.domain.toScheme ⟶ Y}
-    (hf : (PartialMap.mk φ.domain φ.dense_domain f).toRationalMap = φ) :
-    (PartialMap.mk φ.domain φ.dense_domain f).IsOver sX sY := by
+    (hf : (AlgebraicGeometry.Scheme.PartialMap.mk φ.domain φ.dense_domain f).toRationalMap = φ) :
+    (AlgebraicGeometry.Scheme.PartialMap.mk φ.domain φ.dense_domain f).IsOver sX sY := by
   obtain rfl : f = φ.toPartialMap.hom :=
     (existsUnique_hom_domain φ).unique hf φ.toRationalMap_toPartialMap
   exact ⟨φ.toPartialMap.over sX sY⟩
@@ -86,3 +89,4 @@ theorem isOver_of_toRationalMap_eq [IsReduced X] [Y.IsSeparated] [S.IsSeparated]
 end Scheme.RationalMap
 
 end AlgebraicGeometry
+end Stacks

@@ -24,13 +24,15 @@ Equivalently, the complement `D(V)` in the functorial splitting `s(V) = N(V) ⊕
 * [Stacks, Tag 019C](https://stacks.math.columbia.edu/tag/019C)
 -/
 
+namespace Stacks
 section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe v u
 
 namespace AlgebraicTopology
+open scoped _root_.AlgebraicTopology
 
 /-- A complex `L` which is a retract of `M`, through maps `j : L ⟶ M` and `p : M ⟶ L`, is acyclic
 as soon as `p` kills the image of a quasi-isomorphism `i : K ⟶ M`. -/
@@ -52,15 +54,15 @@ variable {A : Type u} [Category.{v} A] [Abelian A]
 `e : N ⊞ D ≅ s` a natural isomorphism which on the first summand is the canonical inclusion
 `N ⟶ s`. Then for every simplicial object `V` of `A` the complex `D(V)` is acyclic. -/
 public theorem acyclic_degenerateComplex (D : SimplicialObject A ⥤ ChainComplex A ℕ)
-    (e : normalizedMooreComplex A ⊞ D ≅ alternatingFaceMapComplex A)
-    (he : biprod.inl ≫ e.hom = inclusionOfMooreComplex A) (V : SimplicialObject A) :
+    (e : AlgebraicTopology.normalizedMooreComplex A ⊞ D ≅ AlgebraicTopology.alternatingFaceMapComplex A)
+    (he : biprod.inl ≫ e.hom = AlgebraicTopology.inclusionOfMooreComplex A) (V : SimplicialObject A) :
     (D.obj V).Acyclic := by
-  refine acyclic_of_quasiIso_of_comp_eq_zero (inclusionOfMooreComplexMap V)
+  refine acyclic_of_quasiIso_of_comp_eq_zero (AlgebraicTopology.inclusionOfMooreComplexMap V)
     ((biprod.inr ≫ e.hom).app V) ((e.inv ≫ biprod.snd).app V) ?_ ?_
   · exact congrArg (fun t => t.app V)
       (show (biprod.inr ≫ e.hom) ≫ e.inv ≫ biprod.snd = 𝟙 D by simp)
   · exact congrArg (fun t => t.app V)
-      (show inclusionOfMooreComplex A ≫ e.inv ≫ biprod.snd = 0 by simp [← he])
+      (show AlgebraicTopology.inclusionOfMooreComplex A ≫ e.inv ≫ biprod.snd = 0 by simp [← he])
 
 /-- Let `A` be an abelian category and let `V` be a simplicial object of `A`. The canonical
 morphism of chain complexes `N(V) ⟶ s(V)` is a quasi-isomorphism, and for every functorial
@@ -69,12 +71,13 @@ is acyclic. -/
 @[stacks 019C]
 public theorem quasiIso_inclusionOfMooreComplexMap_and_acyclic_degenerateComplex
     (V : SimplicialObject A) :
-    QuasiIso (inclusionOfMooreComplexMap V) ∧
+    QuasiIso (AlgebraicTopology.inclusionOfMooreComplexMap V) ∧
       ∀ (D : SimplicialObject A ⥤ ChainComplex A ℕ)
-        (e : normalizedMooreComplex A ⊞ D ≅ alternatingFaceMapComplex A),
-        biprod.inl ≫ e.hom = inclusionOfMooreComplex A → (D.obj V).Acyclic :=
+        (e : AlgebraicTopology.normalizedMooreComplex A ⊞ D ≅ AlgebraicTopology.alternatingFaceMapComplex A),
+        biprod.inl ≫ e.hom = AlgebraicTopology.inclusionOfMooreComplex A → (D.obj V).Acyclic :=
   ⟨inferInstance, fun D e he => acyclic_degenerateComplex D e he V⟩
 
 end AlgebraicTopology
 
 end
+end Stacks

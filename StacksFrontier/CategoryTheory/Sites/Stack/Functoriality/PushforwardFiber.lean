@@ -30,12 +30,14 @@ lets a property of `p` over `u U` be read as the same property of `u^p𝒮` over
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒟 : Type u₂} [Category.{v₂} 𝒟]
-  {𝒮 : Type u₃} [Category.{v₃} 𝒮] {u : 𝒞 ⥤ 𝒟} {p : 𝒮 ⥤ 𝒟}
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒟 : Type u₂} [CategoryTheory.Category.{v₂} 𝒟]
+  {𝒮 : Type u₃} [CategoryTheory.Category.{v₃} 𝒮] {u : 𝒞 ⥤ 𝒟} {p : 𝒮 ⥤ 𝒟}
 
 namespace StrictPullback
 
@@ -68,12 +70,12 @@ objects. -/
 /-- Every morphism of `u^p𝒮` has `𝒮`-component lying over the image of its `𝒞`-component. -/
 instance isHomLift_fib {X Y : StrictPullback u p} (f : X ⟶ Y) :
     p.IsHomLift (u.map f.base) f.fib :=
-  IsHomLift.of_fac' p _ _ X.over Y.over f.over
+  CategoryTheory.IsHomLift.of_fac' p _ _ X.over Y.over f.over
 
 /-- A morphism of `u^p𝒮` from a morphism of `𝒞` and a morphism of `𝒮` lying over its image. -/
 def homMk {X Y : StrictPullback u p} (a : X.base ⟶ Y.base) (β : X.fib ⟶ Y.fib)
     [p.IsHomLift (u.map a) β] : X ⟶ Y :=
-  ⟨a, β, IsHomLift.fac' p (u.map a) β⟩
+  ⟨a, β, CategoryTheory.IsHomLift.fac' p (u.map a) β⟩
 
 /-- The `𝒞`-component of `StrictPullback.homMk a β` is `a`. -/
 @[simp] lemma homMk_base {X Y : StrictPullback u p} (a : X.base ⟶ Y.base) (β : X.fib ⟶ Y.fib)
@@ -94,7 +96,7 @@ lemma isStronglyCartesian_of_fib' {X Y : StrictPullback u p} (f : X ⟶ Y)
 /-- A morphism of `u^p𝒮` lying over `a` has source and target bases those of `a`. -/
 private lemma base_eq_of_isHomLift {V U : 𝒞} {X Y : StrictPullback u p} (a : V ⟶ U) (f : X ⟶ Y)
     [(structureFunctor u p).IsHomLift a f] : X.base = V ∧ Y.base = U :=
-  ⟨IsHomLift.domain_eq (structureFunctor u p) a f, IsHomLift.codomain_eq (structureFunctor u p) a f⟩
+  ⟨CategoryTheory.IsHomLift.domain_eq (structureFunctor u p) a f, CategoryTheory.IsHomLift.codomain_eq (structureFunctor u p) a f⟩
 
 /-- The `𝒮`-component of a morphism of `u^p𝒮` lying over `a` lies over `u a`. -/
 lemma isHomLift_fib_of_isHomLift {V U : 𝒞} {X Y : StrictPullback u p} (a : V ⟶ U) (f : X ⟶ Y)
@@ -118,11 +120,11 @@ lemma isStronglyCartesian_fib [p.IsFibered] {X Y : StrictPullback u p} (f : X �
     (hf : (structureFunctor u p).IsCartesian f.base f) :
     p.IsStronglyCartesian (u.map f.base) f.fib := by
   have := hf
-  obtain ⟨y, β, hβ⟩ := Functor.IsPreFibered.exists_isCartesian' (p := p) (a := Y.fib)
-    (u.map f.base ≫ eqToHom Y.over.symm)
-  have hβ' : p.IsCartesian (u.map f.base ≫ eqToHom Y.over.symm) β := hβ
+  obtain ⟨y, β, hβ⟩ := CategoryTheory.Functor.IsPreFibered.exists_isCartesian' (p := p) (a := Y.fib)
+    (u.map f.base ≫ CategoryTheory.eqToHom Y.over.symm)
+  have hβ' : p.IsCartesian (u.map f.base ≫ CategoryTheory.eqToHom Y.over.symm) β := hβ
   have hy : p.obj y = u.obj X.base :=
-    IsHomLift.domain_eq p (u.map f.base ≫ eqToHom Y.over.symm) β
+    CategoryTheory.IsHomLift.domain_eq p (u.map f.base ≫ CategoryTheory.eqToHom Y.over.symm) β
   have hβs : p.IsStronglyCartesian (u.map f.base) β :=
     Functor.IsStronglyCartesian.of_comp_eqToHom Y.over.symm _ _ inferInstance
   let X' : StrictPullback u p := ⟨X.base, y, hy⟩
@@ -132,18 +134,18 @@ lemma isStronglyCartesian_fib [p.IsFibered] {X Y : StrictPullback u p} (f : X �
     isStronglyCartesian_of_fib' g hβs
   have hgc : (structureFunctor u p).IsCartesian f.base g := have := hg; inferInstance
   have := hgc
-  let e := Functor.IsCartesian.domainUniqueUpToIso (structureFunctor u p) f.base g f
-  have hfac : e.hom ≫ g = f := Functor.IsCartesian.fac _ f.base g f
+  let e := CategoryTheory.Functor.IsCartesian.domainUniqueUpToIso (structureFunctor u p) f.base g f
+  have hfac : e.hom ≫ g = f := CategoryTheory.Functor.IsCartesian.fac _ f.base g f
   have hefib : p.IsHomLift (𝟙 (u.obj X.base)) e.hom.fib :=
     isHomLift_id_fib e.hom
-      (Functor.IsCartesian.domainUniqueUpToIso_inv_isHomLift (structureFunctor u p) f.base g f)
-  have : IsIso e.hom.fib :=
+      (CategoryTheory.Functor.IsCartesian.domainUniqueUpToIso_inv_isHomLift (structureFunctor u p) f.base g f)
+  have : CategoryTheory.IsIso e.hom.fib :=
     ⟨e.inv.fib, by rw [← comp_fib, e.hom_inv_id, id_fib], by rw [← comp_fib, e.inv_hom_id, id_fib]⟩
   have := hefib
   have hcomp : p.IsStronglyCartesian (𝟙 (u.obj X.base) ≫ u.map f.base) (e.hom.fib ≫ β) :=
     have := hβs
     inferInstance
-  rw [Category.id_comp] at hcomp
+  rw [CategoryTheory.Category.id_comp] at hcomp
   have hffib : f.fib = e.hom.fib ≫ β := by rw [← hfac]; rfl
   rwa [hffib]
 
@@ -194,13 +196,13 @@ variable [p.IsFibered]
 `u g`. -/
 lemma isStronglyCartesian_pullbackMap_fib {U : 𝒞} (x : (structureFunctor u p).Fiber U) {V : 𝒞}
     (g : V ⟶ U) :
-    p.IsStronglyCartesian (u.map g) (Functor.IsPreFibered.pullbackMap x.property g).fib :=
-  isStronglyCartesian_fib_of_isCartesian g _ (Functor.IsPreFibered.pullbackMap.IsCartesian
+    p.IsStronglyCartesian (u.map g) (CategoryTheory.Functor.IsPreFibered.pullbackMap x.property g).fib :=
+  isStronglyCartesian_fib_of_isCartesian g _ (CategoryTheory.Functor.IsPreFibered.pullbackMap.IsCartesian
       x.property g)
 
 /-- The `𝒮`-component of the chosen `u^p𝒮`-pullback of `x` along `g` is cartesian over `u g`. -/
 lemma isCartesian_pullbackMap_fib {U : 𝒞} (x : (structureFunctor u p).Fiber U) {V : 𝒞}
-    (g : V ⟶ U) : p.IsCartesian (u.map g) (Functor.IsPreFibered.pullbackMap x.property g).fib := by
+    (g : V ⟶ U) : p.IsCartesian (u.map g) (CategoryTheory.Functor.IsPreFibered.pullbackMap x.property g).fib := by
   have := isStronglyCartesian_pullbackMap_fib x g
   infer_instance
 
@@ -214,18 +216,18 @@ noncomputable def fiberFibPullbackIso {U V : 𝒞} (x : (structureFunctor u p).F
       fiberFib (Functor.pullbackFiber (structureFunctor u p) x g) :=
   have := isCartesian_pullbackMap_fib x g
   Functor.fiberIsoOfCartesian (u.map g)
-    (Functor.IsPreFibered.pullbackMap (fiberFib x).property (u.map g))
-    ((Functor.IsPreFibered.pullbackMap x.property g).fib)
-    (Functor.IsPreFibered.pullbackMap.IsCartesian _ _) inferInstance
+    (CategoryTheory.Functor.IsPreFibered.pullbackMap (fiberFib x).property (u.map g))
+    ((CategoryTheory.Functor.IsPreFibered.pullbackMap x.property g).fib)
+    (CategoryTheory.Functor.IsPreFibered.pullbackMap.IsCartesian _ _) inferInstance
 
 -- needed for the `_assoc` lemma that `@[reassoc]` generates from this one
 /-- `StrictPullback.fiberFibPullbackIso` factors the chosen `p`-pullback of the `𝒮`-component of
 `x` along `u g` through the `𝒮`-component of the chosen `u^p𝒮`-pullback of `x` along `g`. -/
 @[reassoc (attr := simp)]
 lemma fiberFibPullbackIso_hom_fac {U V : 𝒞} (x : (structureFunctor u p).Fiber U) (g : V ⟶ U) :
-    Functor.Fiber.fiberInclusion.map (fiberFibPullbackIso x g).hom ≫
-        (Functor.IsPreFibered.pullbackMap x.property g).fib =
-      Functor.IsPreFibered.pullbackMap (fiberFib x).property (u.map g) :=
+    CategoryTheory.Functor.Fiber.fiberInclusion.map (fiberFibPullbackIso x g).hom ≫
+        (CategoryTheory.Functor.IsPreFibered.pullbackMap x.property g).fib =
+      CategoryTheory.Functor.IsPreFibered.pullbackMap (fiberFib x).property (u.map g) :=
   Functor.fiberIsoOfCartesian_hom_fac _ _ _ _ _
 
 -- needed for the `_assoc` lemma that `@[reassoc]` generates from this one
@@ -235,9 +237,9 @@ chosen `u^p𝒮`-pullback of `x` along `g` through the chosen `p`-pullback of th
 along `u g`. -/
 @[reassoc (attr := simp)]
 lemma fiberFibPullbackIso_inv_fac {U V : 𝒞} (x : (structureFunctor u p).Fiber U) (g : V ⟶ U) :
-    Functor.Fiber.fiberInclusion.map (fiberFibPullbackIso x g).inv ≫
-        Functor.IsPreFibered.pullbackMap (fiberFib x).property (u.map g) =
-      (Functor.IsPreFibered.pullbackMap x.property g).fib :=
+    CategoryTheory.Functor.Fiber.fiberInclusion.map (fiberFibPullbackIso x g).inv ≫
+        CategoryTheory.Functor.IsPreFibered.pullbackMap (fiberFib x).property (u.map g) =
+      (CategoryTheory.Functor.IsPreFibered.pullbackMap x.property g).fib :=
   Functor.fiberIsoOfCartesian_inv_fac _ _ _ _ _
 
 end PullbackFib
@@ -245,3 +247,4 @@ end PullbackFib
 end StrictPullback
 
 end CategoryTheory
+end Stacks

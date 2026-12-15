@@ -15,9 +15,11 @@ the kernel of every finite polynomial presentation is Koszul-regular, hence quas
 so the conormal module of such a presentation is finite projective.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Algebra.Extension
+open scoped _root_.Algebra _root_.Algebra.Extension
 
 /-- The conormal module of an extension with quasi-regular kernel is finite projective. -/
 theorem cotangent_finite_projective_of_quasiregular {R S : Type*} [CommRing R] [CommRing S]
@@ -33,13 +35,14 @@ theorem cotangent_finite_projective_of_quasiregular {R S : Type*} [CommRing R] [
     { P.cotangentEquivCotangentKer.symm.toAddEquiv with
       map_smul' r x := by
         obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective r
-        exact Cotangent.ext (Cotangent.val_smul' r (Cotangent.of x)).symm }
+        exact _root_.Algebra.Extension.Cotangent.ext (_root_.Algebra.Extension.Cotangent.val_smul' r (_root_.Algebra.Extension.Cotangent.of x)).symm }
   exact ⟨Module.Finite.of_surjective E.toLinearMap E.surjective,
     Module.Projective.of_equiv E⟩
 
 end Algebra.Extension
 
 namespace Algebra.Generators
+open scoped _root_.Algebra _root_.Algebra.Generators
 
 /-- For a local complete intersection, the conormal module of every finite polynomial
 presentation is finite projective: the kernel of the presentation is Koszul-regular, hence
@@ -55,10 +58,11 @@ theorem cotangent_finite_projective_of_isLocalCompleteIntersection
   refine Extension.cotangent_finite_projective_of_quasiregular _
     (Ideal.IsKoszulRegular.isQuasiregular ?_)
   change Ideal.IsKoszulRegular P.ker
-  rw [ker_eq_ker_aeval_val]
+  rw [_root_.Algebra.Generators.ker_eq_ker_aeval_val]
   exact RingHom.isKoszulRegularIdeal_ker_of_surjective_mvPolynomial
     p hp hreg (MvPolynomial.aeval P.val) P.aeval_val_surjective
 
 end Algebra.Generators
 
 end
+end Stacks

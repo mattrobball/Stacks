@@ -72,7 +72,7 @@ section Biduality
 
 variable {T : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} T)
 
-open CategoryTheory.MonoidalCategory in
+open _root_.CategoryTheory.MonoidalCategory in
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- **The biduality map `K ⟶ (K^∨)^∨` is natural in `K`**, at `HasDerivedCategory.standard`, the
 model of the biduality map. -/
@@ -82,10 +82,10 @@ theorem derivedBidualMap_naturality
       Stacks.SheafOfModules.derivedBidualMap Rc K ≫
         ((Stacks.SheafOfModules.derivedSheafHom Rc).map
           (((Stacks.SheafOfModules.derivedSheafHom Rc).map k.op).app
-            (RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite Rc))).op).app
-          (RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite Rc)) := by
+            (AlgebraicGeometry.RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite Rc))).op).app
+          (AlgebraicGeometry.RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite Rc)) := by
   let := Stacks.SheafOfModules.derivedMonoidalStructure Rc
-  let O := RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite Rc)
+  let O := AlgebraicGeometry.RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite Rc)
   let T₁ := Stacks.SheafOfModules.derivedTensor Rc
   let φ := T₁.map (Stacks.SheafOfModules.derivedDualStructureSheafIso Rc).symm.hom
   have hev : (T₁.obj (Stacks.SheafOfModules.derivedDual Rc O)).map k ≫
@@ -93,11 +93,11 @@ theorem derivedBidualMap_naturality
       Stacks.SheafOfModules.derivedSheafHomEvaluation Rc K O O ≫
         ((Stacks.SheafOfModules.derivedSheafHom Rc).map
           (((Stacks.SheafOfModules.derivedSheafHom Rc).map k.op).app O).op).app O := by
-    have h0 := RingedSite.derivedSheafHomEvaluation_natural (Stacks.SheafOfModules.ringedSite Rc)
+    have h0 := AlgebraicGeometry.RingedSite.derivedSheafHomEvaluation_natural (Stacks.SheafOfModules.ringedSite Rc)
       (Stacks.SheafOfModules.canonicalDerivedTensorProduct (Stacks.SheafOfModules.ringedSite Rc))
       (Stacks.SheafOfModules.derivedInternalHom Rc) k (𝟙 O) (𝟙 O)
-    rw [RingedSite.derivedSheafHomMap_id] at h0
-    simp only [RingedSite.derivedTensorMap, RingedSite.derivedSheafHomMap,
+    rw [AlgebraicGeometry.RingedSite.derivedSheafHomMap_id] at h0
+    simp only [AlgebraicGeometry.RingedSite.derivedTensorMap, AlgebraicGeometry.RingedSite.derivedSheafHomMap,
       CategoryTheory.Functor.map_id, Category.comp_id] at h0
     exact (congrArg (fun t => t ≫ Stacks.SheafOfModules.derivedSheafHomEvaluation Rc K' O O)
       (Category.id_comp ((T₁.obj (Stacks.SheafOfModules.derivedDual Rc O)).map k))).symm.trans h0
@@ -164,14 +164,14 @@ theorem derivedTensorIsoSheafHomDual_hom_naturality
       (derivedTensorIsoSheafHomDual Rc E hE).hom.app K ≫
         ((Stacks.SheafOfModules.derivedSheafHom Rc).map
           (((Stacks.SheafOfModules.derivedSheafHom Rc).map e.op).app
-            (RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite Rc))).op).app
+            (AlgebraicGeometry.RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite Rc))).op).app
           K := by
   have hb := derivedBidualMap_naturality Rc e
-  have hs := RingedSite.derivedTensorDualToSheafHom_naturality_source
+  have hs := AlgebraicGeometry.RingedSite.derivedTensorDualToSheafHom_naturality_source
     (Stacks.SheafOfModules.ringedSite Rc)
     (Stacks.SheafOfModules.canonicalDerivedTensorProduct (Stacks.SheafOfModules.ringedSite Rc))
     (((Stacks.SheafOfModules.derivedSheafHom Rc).map e.op).app
-      (RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite Rc))) K
+      (AlgebraicGeometry.RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite Rc))) K
   change ((Stacks.SheafOfModules.derivedTensor Rc).obj K).map e ≫
       ((Stacks.SheafOfModules.derivedTensor Rc).obj K).map
         (Stacks.SheafOfModules.derivedBidualMap Rc E') ≫
@@ -184,8 +184,8 @@ theorem derivedTensorIsoSheafHomDual_hom_naturality
       F.map (Stacks.SheafOfModules.derivedBidualMap Rc E) ≫ F.map
         (((Stacks.SheafOfModules.derivedSheafHom Rc).map
           (((Stacks.SheafOfModules.derivedSheafHom Rc).map e.op).app
-            (RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite Rc))).op).app
-          (RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite Rc))) :=
+            (AlgebraicGeometry.RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite Rc))).op).app
+          (AlgebraicGeometry.RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite Rc))) :=
     (F.map_comp _ _).symm.trans ((congrArg F.map hb).trans (F.map_comp _ _))
   exact (Category.assoc _ _ _).symm.trans <| (congrArg (· ≫ _) h1).trans <|
     (Category.assoc _ _ _).trans <| (congrArg _ hs).trans (Category.assoc _ _ _).symm
@@ -202,7 +202,7 @@ def schemeDerivedTensorIsoSheafHomDual (X : Scheme.{u}) (E : DerivedCategory X.M
         E : DerivedCategory X.Modules ⥤ DerivedCategory X.Modules) ≅
       (Stacks.SheafOfModules.derivedSheafHom X.sheaf).obj
         (op (Stacks.SheafOfModules.derivedDual X.sheaf E)) :=
-  ((flipFunctor _ _ _).mapIso (derivedTensorSpellingIso X)).app E ≪≫
+  ((flipFunctor _ _ _).mapIso (AlgebraicGeometry.derivedTensorSpellingIso X)).app E ≪≫
     derivedTensorIsoSheafHomDual X.sheaf E hE
 
 attribute [local instance 10000] HasDerivedCategory.standard in
@@ -218,13 +218,13 @@ theorem schemeDerivedTensorIsoSheafHomDual_hom_naturality (X : Scheme.{u})
       (schemeDerivedTensorIsoSheafHomDual X E hE).hom.app K ≫
         ((Stacks.SheafOfModules.derivedSheafHom X.sheaf).map
           (((Stacks.SheafOfModules.derivedSheafHom X.sheaf).map e.op).app
-            (RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite X.sheaf))).op).app
+            (AlgebraicGeometry.RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite X.sheaf))).op).app
           K := by
-  have hs := ((derivedTensorSpellingIso X).hom.app K).naturality e
+  have hs := ((AlgebraicGeometry.derivedTensorSpellingIso X).hom.app K).naturality e
   have ht := derivedTensorIsoSheafHomDual_hom_naturality X.sheaf e hE hE' K
-  change _ ≫ ((derivedTensorSpellingIso X).hom.app K).app E' ≫
+  change _ ≫ ((AlgebraicGeometry.derivedTensorSpellingIso X).hom.app K).app E' ≫
       (derivedTensorIsoSheafHomDual X.sheaf E' hE').hom.app K =
-    (((derivedTensorSpellingIso X).hom.app K).app E ≫
+    (((AlgebraicGeometry.derivedTensorSpellingIso X).hom.app K).app E ≫
       (derivedTensorIsoSheafHomDual X.sheaf E hE).hom.app K) ≫ _
   exact (Category.assoc _ _ _).symm.trans <| (congrArg (· ≫ _) hs).trans <|
     (Category.assoc _ _ _).trans <| (congrArg _ ht).trans (Category.assoc _ _ _).symm

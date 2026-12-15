@@ -92,15 +92,17 @@ inside a single declaration.
 * [Stacks Project, Tag 06WN](https://stacks.math.columbia.edu/tag/06WN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe z m t u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 namespace SmallEtale
@@ -149,7 +151,7 @@ It is the small étale counterpart of
 `AlgebraicGeometry.FibredSite.mem_range_val_app_of_isColimit_cokernelCofork_of_isAffineOver`. -/
 theorem mem_range_val_app_of_isColimit_cokernelCofork_of_isAffineOver (hab : a ≫ b = 0)
     (hab' : a.val ≫ b.val = 0) (hN : IsColimit (CokernelCofork.ofπ b hab)) (W : Over V)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W.left)))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W.left)))
     {n₀ : P.val.obj (op W)} (hn₀ : b.val.app (op W) n₀ = 0) :
     n₀ ∈ LinearMap.range (a.val.app (op W)).hom := by
   have hinj := CategoryTheory.Presheaf.injective_app_of_isSeparatedFor
@@ -230,10 +232,10 @@ It is the small étale counterpart of
 theorem bijective_liftBaseChange_of_hasGlobalPresentation
     (M : SheafOfModules.{m}
       (((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)).over V))
-    (hM : M.HasGlobalPresentation)
+    (hM : (SheafOfModules.HasGlobalPresentation M))
     {T W : Over V} (h : W ⟶ T)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj T.left)))
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W.left)))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj T.left)))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W.left)))
     (A Bc : Type*) [CommRing A] [CommRing Bc] [Algebra A Bc]
     [Module A (M.val.obj (op T))] [Module A (M.val.obj (op W))] [Module Bc (M.val.obj (op W))]
     [IsScalarTower A Bc (M.val.obj (op W))]
@@ -261,10 +263,10 @@ theorem bijective_liftBaseChange_of_hasGlobalPresentation
   obtain ⟨I, K, P, Q, ι, κ, ⟨hP⟩, ⟨hQ⟩, a, b, hab, ⟨hcok⟩⟩ := hM
   have _ : HasSheafify ((smallEtaleRingedSite B S hS F hF).J.over V)
       AddCommGrpCat.{max (u + 1) m} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat ((smallEtaleRingedSite B S hS F hF).J.over V)
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat ((smallEtaleRingedSite B S hS F hF).J.over V)
   have _ : ((smallEtaleRingedSite B S hS F hF).J.over V).WEqualsLocallyBijective
       AddCommGrpCat.{max (u + 1) m} :=
-    GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat
+    CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat
       ((smallEtaleRingedSite B S hS F hF).J.over V)
   have _ : Epi b := Cofork.IsColimit.epi hcok
   have hzero : ∀ {Y Z : SheafOfModules.{max (u + 1) m}
@@ -384,11 +386,11 @@ module given only on a slice. -/
 theorem bijective_liftBaseChange_of_hasGlobalPresentation_chart
     (M : SheafOfModules.{m} ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS F hF).O)))
-    {V' : (smallEtaleRingedSite B S hS F hF).C} (hM : (M.over V').HasGlobalPresentation)
+    {V' : (smallEtaleRingedSite B S hS F hF).C} (hM : (SheafOfModules.HasGlobalPresentation (M.over V')))
     {TL WL : (smallEtaleRingedSite B S hS F hF).C} (cT : TL ⟶ V') (cW : WL ⟶ V') (hl : WL ⟶ TL)
     (hcl : hl ≫ cT = cW)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj TL)))
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj WL)))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj TL)))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj WL)))
     (A Bc : Type*) [CommRing A] [CommRing Bc] [Algebra A Bc]
     [Module A (M.val.obj (op TL))] [Module A (M.val.obj (op WL))] [Module Bc (M.val.obj (op WL))]
     [IsScalarTower A Bc (M.val.obj (op WL))]
@@ -473,14 +475,14 @@ construction out of the types those structures are stated at. -/
 theorem bijective_liftBaseChange_of_hasGlobalPresentation_overChart
     (M : SheafOfModules.{m} ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS F hF).O)))
-    {V V' : (smallEtaleRingedSite B S hS F hF).C} (hM : (M.over V').HasGlobalPresentation)
+    {V V' : (smallEtaleRingedSite B S hS F hF).C} (hM : (SheafOfModules.HasGlobalPresentation (M.over V')))
     (N : SheafOfModules.{m}
       (((Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS F hF).O)).over V)) (hN : N = M.over V)
     {T W : Over V} (cT : T.left ⟶ V') (cW : W.left ⟶ V') (h : W ⟶ T)
     (hcl : h.left ≫ cT = cW)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj T.left)))
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W.left)))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj T.left)))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W.left)))
     (A Bc : Type*) [CommRing A] [CommRing Bc] [Algebra A Bc]
     [Module A (N.val.obj (op T))] [Module A (N.val.obj (op W))]
     [Module Bc (N.val.obj (op W))]
@@ -549,3 +551,4 @@ end SmallEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

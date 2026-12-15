@@ -78,9 +78,10 @@ universe `u`, which is the universe at which the Stacks 03DL(8) results of
 * [Stacks Project, Tag 0GR6](https://stacks.math.columbia.edu/tag/0GR6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u t
 
@@ -123,3 +124,4 @@ theorem isCoherent_of_isCoherentOnSite (𝒳 : AlgebraicStacks.{u, t} B S hS)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

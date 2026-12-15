@@ -38,16 +38,18 @@ morphism in the effective sieve.
 * [Stacks Project, Tag 0GRH](https://stacks.math.columbia.edu/tag/0GRH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] Space.preservesLimitsOfShape_walkingCospan_toScheme
 
@@ -57,20 +59,20 @@ alias bigFppfOver_topology_le_fpqc :=
 
 /-- An algebraic stack has effective descent for the big fppf topology. -/
 private theorem hasEffectiveDescent_of_isAlgebraicStack
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     [𝒳.val.p.IsFibered] (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val) :
-    HasEffectiveDescent 𝒳.val.p (BigFppfOver.topology B S hS) := by
+    CategoryTheory.Functor.HasEffectiveDescent 𝒳.val.p (BigFppfOver.topology B S hS) := by
   obtain ⟨-, ⟨hstack, -⟩, -⟩ := h𝒳
   exact hstack.hasEffectiveDescent
 
 /-- **The effective sieve of an fpqc descent datum is an fppf covering.** -/
 theorem effectiveSieve_mem_topology
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) [𝒳.val.p.IsFibered]
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) [𝒳.val.p.IsFibered]
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (hΔ : IsQuasiAffineHom B S hS (diagonal.{u, u, u} B S hS 𝒳))
     {U : BigFppfOver B S hS} {R : Sieve U}
-    (hR : R ∈ (Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck U)
-    (D : SieveDescentDatum 𝒳.val.p R) :
+    (hR : R ∈ (AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck U)
+    (D : CategoryTheory.Functor.SieveDescentDatum 𝒳.val.p R) :
     D.effectiveSieve ∈ BigFppfOver.topology B S hS U := by
   set F := BigFppfOver.toScheme B S hS with hF
   have hp := 𝒳.isFiberedInGroupoids
@@ -85,7 +87,7 @@ theorem effectiveSieve_mem_topology
   have hZ : Sieve.generate (Presieve.ofArrows Y u) ∈ BigFppfOver.topology B S hS U := by
     refine BigFppfOver.sieve_generate_ofArrows_mem_topology Y u ?_
     rw [Precoverage.mem_comap_iff, Presieve.map_ofArrows] at hZar
-    exact Scheme.zariskiPrecoverage_le_fppfPrecoverage _ hZar
+    exact AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fppfPrecoverage _ hZar
   refine (BigFppfOver.topology B S hS).transitive hZ _ (fun V h hh => ?_)
   obtain ⟨Z, k, _, ⟨j⟩, rfl⟩ := hh
   rw [Sieve.pullback_comp]
@@ -94,35 +96,35 @@ theorem effectiveSieve_mem_topology
   have hc : IsColimit (Cofan.mk (∐ W j) (Sigma.ι (W j))) := coproductIsCoproduct (W j)
   obtain ⟨e, he⟩ := BigFppfOver.exists_iso_sigma_of_isColimit_cofan (W j) hc
   set q := Cofan.IsColimit.desc hc (w j) with hq
-  have hqdesc : F.map q = e.inv ≫ Sigma.desc fun i ↦ F.map (w j i) := by
+  have hqdesc : F.map q = e.inv ≫ Limits.Sigma.desc fun i ↦ F.map (w j i) := by
     rw [← Category.id_comp (F.map q), ← e.inv_hom_id, Category.assoc]
     congr 1
     refine Sigma.hom_ext _ _ fun i ↦ ?_
     rw [← Category.assoc, he i, Sigma.ι_comp_desc, ← Functor.map_comp]
     exact congrArg F.map (Cofan.IsColimit.fac hc (w j) i)
-  have hWaff' (i : Fin (m j)) : IsAffine (F.obj (W j i)) := hWaff j i
-  have hTaff : IsAffine (F.obj (Cofan.mk (∐ W j) (Sigma.ι (W j))).pt) := IsAffine.of_isIso e.inv
-  have hflat : Flat (F.map q) := by
-    have : Flat (Sigma.desc fun i ↦ F.map (w j i)) := by
-      have hw (i : Fin (m j)) : Flat (F.map (w j i)) := hwflat j i
+  have hWaff' (i : Fin (m j)) : AlgebraicGeometry.IsAffine (F.obj (W j i)) := hWaff j i
+  have hTaff : AlgebraicGeometry.IsAffine (F.obj (Cofan.mk (∐ W j) (Sigma.ι (W j))).pt) := AlgebraicGeometry.IsAffine.of_isIso e.inv
+  have hflat : AlgebraicGeometry.Flat (F.map q) := by
+    have : AlgebraicGeometry.Flat (Limits.Sigma.desc fun i ↦ F.map (w j i)) := by
+      have hw (i : Fin (m j)) : AlgebraicGeometry.Flat (F.map (w j i)) := hwflat j i
       infer_instance
     rw [hqdesc]
     infer_instance
   have hmem := hWfpqc j
   rw [Precoverage.mem_comap_iff, Presieve.map_ofArrows] at hmem
   obtain ⟨-, hfl⟩ := hmem
-  obtain ⟨hjs, -⟩ := (Scheme.ofArrows_mem_precoverage_iff _).mp hfl
-  have hsurj : Surjective (F.map q) := by
-    have : Surjective (Sigma.desc fun i ↦ F.map (w j i)) := by
+  obtain ⟨hjs, -⟩ := (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).mp hfl
+  have hsurj : AlgebraicGeometry.Surjective (F.map q) := by
+    have : AlgebraicGeometry.Surjective (Limits.Sigma.desc fun i ↦ F.map (w j i)) := by
       refine ⟨fun y ↦ ?_⟩
       obtain ⟨i, z, hzy⟩ := hjs y
       refine ⟨Sigma.ι (fun i ↦ F.obj (W j i)) i z, ?_⟩
-      rw [← Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
       exact hzy
     rw [hqdesc]
     infer_instance
   have hYaff' := hYaff j
-  have hqc : QuasiCompact (F.map q) := inferInstance
+  have hqc : AlgebraicGeometry.QuasiCompact (F.map q) := inferInstance
   -- the disjoint union lies in the effective sieve, `𝒳` being an fppf stack
   have hqE : D.effectiveSieve (q ≫ u j) := by
     refine D.effectiveSieve_of_isEffective_pullback _ (hJ _ ?_ (D.pullback (q ≫ u j)))
@@ -157,11 +159,11 @@ theorem effectiveSieve_mem_topology
 for fpqc coverings: it is a stack for the fpqc topology of the big fppf site over `S`. -/
 @[stacks 0GRH]
 theorem isStack_fpqc_of_isQuasiAffineHom_diagonal
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (hΔ : IsQuasiAffineHom B S hS (diagonal.{u, u, u} B S hS 𝒳)) :
-    𝒳.val.p.IsStack
-      ((Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) := by
+    (CategoryTheory.Functor.IsStack 𝒳.val.p
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck)) := by
   have : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   have hp := 𝒳.isFiberedInGroupoids
   have hmor := fun V (x y : 𝒳.val.p.Fiber V) =>
@@ -174,3 +176,4 @@ theorem isStack_fpqc_of_isQuasiAffineHom_diagonal
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

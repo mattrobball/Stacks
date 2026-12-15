@@ -85,7 +85,7 @@ fragment of a tag's assertion. None of 01YD, 01YE, 01YF, 01YG and 01YH is formal
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits SheafOfModules TopologicalSpace
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits SheafOfModules _root_.Stacks.AlgebraicGeometry.SheafOfModules TopologicalSpace
 open Stacks.AlgebraicGeometry.CoherentDevissage
 open Stacks.AlgebraicGeometry.DevissageBounded
 
@@ -98,8 +98,8 @@ attribute [local instance_reducible] AlgebraicGeometry.Scheme.Modules
 variable {X : Scheme.{u}}
 
 /-- The cokernel of a morphism of coherent modules is coherent, with both hypotheses explicit. -/
-theorem isCoherent_cokernel' {M N : X.Modules} (φ : M ⟶ N) (hM : M.IsCoherent)
-    (hN : N.IsCoherent) : (cokernel φ).IsCoherent :=
+theorem isCoherent_cokernel' {M N : X.Modules} (φ : M ⟶ N) (hM : (Root.SheafOfModules.IsCoherent M))
+    (hN : (Root.SheafOfModules.IsCoherent N)) : (Root.SheafOfModules.IsCoherent (cokernel φ)) :=
   have := hM
   have := hN
   AlgebraicGeometry.CoherentAbelian.isCoherent_cokernel φ
@@ -118,7 +118,7 @@ theorem isIdealPushforward_or_supp_ssubset_of_iso {F M N : X.Modules} (e : M ≅
     IsIdealPushforward N ∨ SheafOfModules.supp N ⊂ SheafOfModules.supp F := by
   rcases h with h | h
   · exact Or.inl (isIdealPushforward_of_iso e h)
-  · exact Or.inr (by rwa [← supp_eq_of_iso e])
+  · exact Or.inr (by rwa [← SheafOfModules.supp_eq_of_iso e])
 
 /-- **Steps 3 and 4 of the proof of [Stacks, Tag 01YF], in one statement.** Every coherent
 module with irreducible support has a coherent submodule which is filtered by direct images of
@@ -131,8 +131,8 @@ induced structure on the support, filtered by its `r` factors, and the inclusion
 isomorphism near the generic point, so its cokernel misses that point and is therefore
 supported strictly inside the support. -/
 def HasGenericIdealSub (X : Scheme.{u}) : Prop :=
-  ∀ F : X.Modules, F.IsCoherent → IsIrreducible (SheafOfModules.supp F) →
-    ∃ (G : X.Modules) (ι : G ⟶ F), Mono ι ∧ G.IsCoherent ∧
+  ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → IsIrreducible (SheafOfModules.supp F) →
+    ∃ (G : X.Modules) (ι : G ⟶ F), Mono ι ∧ (Root.SheafOfModules.IsCoherent G) ∧
       HasDevissageWith IsIdealPushforward G ∧
       SheafOfModules.supp (cokernel ι) ⊂ SheafOfModules.supp F
 

@@ -127,6 +127,7 @@ known to be natural.
 * [Stacks Project, Proposition 60.21.3, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Crystalline
@@ -382,3 +383,4 @@ end PowMap
 end Crystalline
 
 end
+end Stacks

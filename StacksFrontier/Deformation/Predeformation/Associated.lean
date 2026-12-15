@@ -22,13 +22,14 @@ is a predeformation functor.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### The associated functor of a predeformation category -/
 
 section
-open CategoryTheory
-open CategoryTheory.Functor
+open _root_.CategoryTheory
+open _root_.CategoryTheory.Functor
 universe u v w u₁ v₁
 
 /-- The associated functor of isomorphism classes of a predeformation category is a
@@ -55,3 +56,4 @@ public theorem isPredeformationFunctor_isomorphismClasses
 end
 
 end Deformation
+end Stacks

@@ -127,13 +127,13 @@ Tag 01M2's relative spectrum needs and is not itself a tag's assertion.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
-open Scheme.QuasicoherentAlgebra
+open _root_.Stacks.AlgebraicGeometry.Scheme.QuasicoherentAlgebra
 
 universe u
 
 namespace Stacks.SymAlgSheaf
 
-variable {X : Scheme.{u}} (𝒜 : X.QuasicoherentAlgebra)
+variable {X : Scheme.{u}} (𝒜 : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X))
 
 /-! ### An algebra sheaf as a degenerately graded algebra -/
 
@@ -213,8 +213,8 @@ variable (F : SheafOfModules.{u} X.ringCatSheaf) (φ : F ⟶ underlyingModule �
 /-- `Sym(F)` read as a graded algebra of presheaves of modules, which is what the ungraded
 realization is formed from. -/
 abbrev symPre : Stacks.GradedAlgebra fun n : ℤ =>
-    ((Scheme.Modules.symmetricAlgebra X F).piece n).val :=
-  (Scheme.Modules.symmetricAlgebra X F).toPresheafGradedAlgebra
+    ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X F).piece n).val :=
+  (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X F).toPresheafGradedAlgebra
 
 /-- A morphism into an algebra sheaf is a pairwise-commuting degree-one generator of
 `constGraded`, because `𝒜` is commutative. -/
@@ -226,23 +226,23 @@ theorem pairwiseCommutes_constGraded :
 sheaves of graded algebras into `Stacks.SymAlgSheaf.constGraded`: the unique witness of the graded
 universal property of `Sym(F)` at the degenerately graded `𝒜`. -/
 def descHom : SheafOfModules.GradedAlgebra.UnitalHom
-    (Scheme.Modules.symmetricAlgebra X F) (constGraded 𝒜) :=
+    (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X F) (constGraded 𝒜) :=
   SheafOfModules.GradedAlgebra.IsUniversal.desc
-    (Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra X F) (constGraded 𝒜) φ
+    (AlgebraicGeometry.Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra X F) (constGraded 𝒜) φ
     (pairwiseCommutes_constGraded 𝒜 F φ)
 
 /-- The degreewise comparison extends `φ`: its degree-one component composed with the degree-one
 generator of `Sym(F)` is `φ`. -/
 theorem symmetricAlgebraGen_comp_descHom :
-    Scheme.Modules.symmetricAlgebraGen X F ≫ (descHom 𝒜 F φ).app 1 = φ :=
+    AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X F ≫ (descHom 𝒜 F φ).app 1 = φ :=
   SheafOfModules.GradedAlgebra.IsUniversal.desc_extends
-    (Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra X F) (constGraded 𝒜) φ
+    (AlgebraicGeometry.Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra X F) (constGraded 𝒜) φ
     (pairwiseCommutes_constGraded 𝒜 F φ)
 
 /-- The degree-`n` component of the comparison on sections, as an additive map into the ring of
 sections of `𝒜`. -/
 def psiAdd (n : ℤ) (W : (Opens ↥X)ᵒᵖ) :
-    (((Scheme.Modules.symmetricAlgebra X F).piece n).val.obj W : Type u) →+ algSections 𝒜 W :=
+    (((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X F).piece n).val.obj W : Type u) →+ algSections 𝒜 W :=
   AddMonoidHom.mk' (fun x => ((descHom 𝒜 F φ).app n).val.app W x)
     (fun x y => map_add (((descHom 𝒜 F φ).app n).val.app W).hom x y)
 
@@ -254,7 +254,7 @@ def psiTotal (W : (Opens ↥X)ᵒᵖ) : (symPre F).Total W →+ algSections 𝒜
 /-- On a homogeneous section of degree `n`, the comparison `psiTotal` is the degree-`n` component
 `psiAdd`. -/
 theorem psiTotal_incl (n : ℤ) (W : (Opens ↥X)ᵒᵖ)
-    (x : ((Scheme.Modules.symmetricAlgebra X F).piece n).val.obj W) :
+    (x : ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X F).piece n).val.obj W) :
     psiTotal 𝒜 F φ W ((symPre F).incl n x) = psiAdd 𝒜 F φ n W x :=
   DirectSum.toAddMonoid_of _ _ _
 
@@ -285,7 +285,7 @@ theorem psiTotal_mul (W : (Opens ↥X)ᵒᵖ) (a b : (symPre F).Total W) :
 sections. -/
 private theorem total_addHom_ext {W : (Opens ↥X)ᵒᵖ} {M : Type*} [AddZeroClass M]
     {g h : (symPre F).Total W →+ M}
-    (H : ∀ (i : ℤ) (x : ((Scheme.Modules.symmetricAlgebra X F).piece i).val.obj W),
+    (H : ∀ (i : ℤ) (x : ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X F).piece i).val.obj W),
       g ((symPre F).incl i x) = h ((symPre F).incl i x)) : g = h :=
   DirectSum.addHom_ext H
 
@@ -302,7 +302,7 @@ theorem psiTotal_naturality {W W' : (Opens ↥X)ᵒᵖ} (f : W ⟶ W') (a : (sym
 
 /-- The comparison on sections of the ungraded realization, as a ring homomorphism. -/
 def psiRingHom (W : (Opens ↥X)ᵒᵖ) :
-    (symPre F).Total W →+* (Scheme.QuasicoherentAlgebra.ringSheaf 𝒜).obj.obj W where
+    (symPre F).Total W →+* (ringSheaf 𝒜).obj.obj W where
   toFun := psiTotal 𝒜 F φ W
   map_one' := psiTotal_one 𝒜 F φ W
   map_mul' := psiTotal_mul 𝒜 F φ W
@@ -312,7 +312,7 @@ def psiRingHom (W : (Opens ↥X)ᵒᵖ) :
 /-- **The comparison out of the ungraded realization at the presheaf level**: a morphism of
 presheaves of rings `⨁ₙ Symⁿ(F) ⟶ 𝒜`. -/
 def psiPresheafHom :
-    (symPre F).totalPresheaf ⟶ (Scheme.QuasicoherentAlgebra.ringSheaf 𝒜).obj where
+    (symPre F).totalPresheaf ⟶ (ringSheaf 𝒜).obj where
   app W := RingCat.ofHom (psiRingHom 𝒜 F φ W)
   naturality _W _W' f :=
     RingCat.hom_ext (RingHom.ext fun a => psiTotal_naturality 𝒜 F φ f a)
@@ -320,7 +320,7 @@ def psiPresheafHom :
 /-- The degree-`n` component of the comparison is linear over the structure sheaf: it sends `r • x`
 to the product of the image of `r` in `𝒜` with the image of `x`. -/
 theorem psiAdd_smul (n : ℤ) (W : (Opens ↥X)ᵒᵖ) (r : X.ringCatSheaf.obj.obj W)
-    (x : ((Scheme.Modules.symmetricAlgebra X F).piece n).val.obj W) :
+    (x : ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X F).piece n).val.obj W) :
     psiAdd 𝒜 F φ n W (r • x) = (𝒜.hom.hom.app W).hom r * psiAdd 𝒜 F φ n W x :=
   map_smul (((descHom 𝒜 F φ).app n).val.app W).hom r x
 
@@ -350,9 +350,9 @@ presheaf-level comparison descended across the sheafification by
 `Stacks.GradedAlgebra.totalSheafLift`. -/
 def ungradedLift :
     (symPre F).totalSheaf (Opens.grothendieckTopology (X : TopCat)) ⟶
-      Scheme.QuasicoherentAlgebra.ringSheaf 𝒜 :=
+      ringSheaf 𝒜 :=
   (symPre F).totalSheafLift (Opens.grothendieckTopology (X : TopCat))
-    (Scheme.QuasicoherentAlgebra.ringSheaf 𝒜) (psiPresheafHom 𝒜 F φ)
+    (ringSheaf 𝒜) (psiPresheafHom 𝒜 F φ)
 
 /-- The defining property of the lift: it agrees with the presheaf-level comparison on the image
 of the sheafification unit. -/
@@ -362,15 +362,15 @@ theorem ungradedLift_totalUnit (W : (Opens ↥X)ᵒᵖ) (z : (symPre F).Total W)
       psiTotal 𝒜 F φ W z :=
   congrArg (fun t : (symPre F).totalPresheaf ⟶ _ => RingCat.Hom.hom (t.app W) z)
     ((symPre F).toTotalSheaf_totalSheafLift (Opens.grothendieckTopology (X : TopCat))
-      (Scheme.QuasicoherentAlgebra.ringSheaf 𝒜) (psiPresheafHom 𝒜 F φ))
+      (ringSheaf 𝒜) (psiPresheafHom 𝒜 F φ))
 
 /-- The lift, as a morphism of sheaves of commutative rings. The underlying morphism of sheaves
 of rings is unchanged: `Stacks.CommRingSheaf.ofRingCat` keeps the carrier and the ring
 operations. -/
-def commLift : (Scheme.Modules.symmetricAlgebraSheaf X F).right ⟶ 𝒜.right :=
+def commLift : (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X F).right ⟶ 𝒜.right :=
   ObjectProperty.homMk
     { app := fun W => @CommRingCat.ofHom
-        ((Scheme.Modules.symmetricAlgebraSheaf X F).right.obj.obj W) (algSections 𝒜 W)
+        ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X F).right.obj.obj W) (algSections 𝒜 W)
         inferInstance inferInstance ((ungradedLift 𝒜 F φ).hom.app W).hom
       naturality := fun _W _W' g => by
         ext x
@@ -380,7 +380,7 @@ def commLift : (Scheme.Modules.symmetricAlgebraSheaf X F).right ⟶ 𝒜.right :
 /-- The lift is compatible with the two structure morphisms, which is the condition for it to be
 a morphism in `Under X.sheaf`. -/
 theorem structureMap_comp_commLift :
-    (Scheme.Modules.symmetricAlgebraSheaf X F).hom ≫ commLift 𝒜 F φ = 𝒜.hom :=
+    (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X F).hom ≫ commLift 𝒜 F φ = 𝒜.hom :=
   CategoryTheory.Sheaf.hom_ext
     (NatTrans.ext (funext fun W => CommRingCat.hom_ext (RingHom.ext fun r =>
       (ungradedLift_totalUnit 𝒜 F φ W ((symPre F).structureMap W r)).trans
@@ -393,7 +393,7 @@ morphism of algebra sheaves `Sym(F) ⟶ 𝒜`.
 Its defining property is `Stacks.SymAlgSheaf.algebraLift_ungradedIncl_gen`: the extension
 restricts to `φ` in degree one. Uniqueness is not claimed; see the implementation notes. -/
 @[ega "II 1.7.14" "partial"]
-def algebraLift : (Scheme.Modules.symmetricAlgebraSheaf X F : X.QuasicoherentAlgebra) ⟶ 𝒜 :=
+def algebraLift : (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X F : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)) ⟶ 𝒜 :=
   Under.homMk (commLift 𝒜 F φ) (structureMap_comp_commLift 𝒜 F φ)
 
 /-- **The lift restricts to `φ` in degree one**: on the image in the ungraded ring sheaf of a
@@ -401,11 +401,11 @@ degree-one local section of `Sym(F)` coming from a local section `s` of `F`, the
 value `φ s`. -/
 theorem algebraLift_ungradedIncl_gen (W : (Opens ↥X)ᵒᵖ) (s : F.val.obj W) :
     ((algebraLift 𝒜 F φ).right.hom.app W).hom
-        ((Scheme.Modules.symmetricAlgebra X F).ungradedIncl 1
-          ((Scheme.Modules.symmetricAlgebraGen X F).val.app W s)) =
+        ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X F).ungradedIncl 1
+          ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X F).val.app W s)) =
       φ.val.app W s := by
   refine (ungradedLift_totalUnit 𝒜 F φ W ((symPre F).incl 1
-    ((Scheme.Modules.symmetricAlgebraGen X F).val.app W s))).trans ?_
+    ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X F).val.app W s))).trans ?_
   rw [psiTotal_incl]
   exact congrArg (fun t : F ⟶ underlyingModule 𝒜 => t.val.app W s)
     (symmetricAlgebraGen_comp_descHom 𝒜 F φ)

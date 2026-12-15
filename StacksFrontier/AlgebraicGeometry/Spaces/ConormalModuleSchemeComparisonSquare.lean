@@ -173,9 +173,10 @@ morphisms given explicitly, does.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 
 universe u
 
@@ -401,3 +402,4 @@ theorem conormalMap_comp_pullback_definingIdealSheaf_ι
 end AlgebraicGeometry.Space
 
 end
+end Stacks

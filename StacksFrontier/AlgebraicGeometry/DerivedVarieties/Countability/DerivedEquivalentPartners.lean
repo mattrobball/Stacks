@@ -62,13 +62,15 @@ as `AlgebraicGeometry.exists_countable_relativeEquivalenceKernels`.
 * [Stacks Project, Tag 0G0Y](https://stacks.math.columbia.edu/tag/0G0Y)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -84,16 +86,16 @@ over `T`; `e`, composed with the canonical comparison
 `X₀ ×_K T ≅ (X₀ ×_K S) ×_S T`, is an isomorphism over `T` from the constant family to `X ×_S T`,
 and `isRelativeEquivalenceKernel_derivedPullback_of_iso` carries the kernel across it. -/
 theorem exists_isRelativeEquivalenceKernel_constantFamily_baseChange
-    {k : Type u} [Field k] (S : Over (Spec (CommRingCat.of k))) (X Y : Over S.left)
-    (X₀ : Over (Spec (CommRingCat.of k)))
-    [IsSeparated X.hom] [IsSeparated Y.hom] [Flat X.hom] [Flat Y.hom]
-    [QuasiCompact X.hom] [QuasiSeparated X.hom] [QuasiCompact Y.hom] [QuasiSeparated Y.hom]
+    {k : Type u} [Field k] (S : Over (AlgebraicGeometry.Spec (CommRingCat.of k))) (X Y : Over S.left)
+    (X₀ : Over (AlgebraicGeometry.Spec (CommRingCat.of k)))
+    [AlgebraicGeometry.IsSeparated X.hom] [AlgebraicGeometry.IsSeparated Y.hom] [AlgebraicGeometry.Flat X.hom] [AlgebraicGeometry.Flat Y.hom]
+    [AlgebraicGeometry.QuasiCompact X.hom] [AlgebraicGeometry.QuasiSeparated X.hom] [AlgebraicGeometry.QuasiCompact Y.hom] [AlgebraicGeometry.QuasiSeparated Y.hom]
     (T : Over S.left)
     (e : (Over.pullback T.hom).obj ((Over.pullback S.hom).obj X₀) ≅
       (Over.pullback T.hom).obj X)
-    {M : DerivedCategory (pullback X.hom Y.hom).Modules}
+    {M : DerivedCategory (Limits.pullback X.hom Y.hom).Modules}
     (hM : IsRelativeEquivalenceKernel X.hom Y.hom M) :
-    ∃ N : DerivedCategory (pullback ((Over.pullback (T.hom ≫ S.hom)).obj X₀).hom
+    ∃ N : DerivedCategory (Limits.pullback ((Over.pullback (T.hom ≫ S.hom)).obj X₀).hom
       ((Over.pullback T.hom).obj Y).hom).Modules,
       IsRelativeEquivalenceKernel ((Over.pullback (T.hom ≫ S.hom)).obj X₀).hom
         ((Over.pullback T.hom).obj Y).hom N := by
@@ -102,7 +104,7 @@ theorem exists_isRelativeEquivalenceKernel_constantFamily_baseChange
   -- the trivialising isomorphism, over `T`, out of the constant family
   let eOver : (Over.pullback (T.hom ≫ S.hom)).obj X₀ ≅ (Over.pullback T.hom).obj X :=
     (Over.pullbackComp T.hom S.hom).app X₀ ≪≫ e
-  let eX : ((Over.pullback (T.hom ≫ S.hom)).obj X₀).left ≅ pullback X.hom T.hom :=
+  let eX : ((Over.pullback (T.hom ≫ S.hom)).obj X₀).left ≅ Limits.pullback X.hom T.hom :=
     (Over.forget T.left).mapIso eOver
   have hf : eX.hom ≫ pullback.snd X.hom T.hom =
       ((Over.pullback (T.hom ≫ S.hom)).obj X₀).hom := Over.w eOver.hom
@@ -126,20 +128,20 @@ of finite-type `T ⟶ S` trivialising `X`, [Stacks, Tag 0G0K] and
 family over each `T`, [Stacks, Tag 0G0S] makes `Y ×_S T ⟶ T` locally
 constant, and `countable_fibreClassSet_of_locallyConstant_baseChanges` assembles the count. -/
 theorem countable_fibreClassSet_of_isRelativeEquivalenceKernel
-    (S : Over (Spec (CommRingCat.of k))) [LocallyOfFiniteType S.hom] [QuasiCompact S.hom]
+    (S : Over (AlgebraicGeometry.Spec (CommRingCat.of k))) [AlgebraicGeometry.LocallyOfFiniteType S.hom] [AlgebraicGeometry.QuasiCompact S.hom]
     (X Y : Over S.left)
-    [Smooth X.hom] [IsProper X.hom] [Smooth Y.hom] [IsProper Y.hom]
-    (X₀ : Over (Spec (CommRingCat.of k)))
-    [Smooth X₀.hom] [IsProper X₀.hom]
-    {M : DerivedCategory (pullback X.hom Y.hom).Modules}
+    [AlgebraicGeometry.Smooth X.hom] [AlgebraicGeometry.IsProper X.hom] [AlgebraicGeometry.Smooth Y.hom] [AlgebraicGeometry.IsProper Y.hom]
+    (X₀ : Over (AlgebraicGeometry.Spec (CommRingCat.of k)))
+    [AlgebraicGeometry.Smooth X₀.hom] [AlgebraicGeometry.IsProper X₀.hom]
+    {M : DerivedCategory (Limits.pullback X.hom Y.hom).Modules}
     (hM : IsRelativeEquivalenceKernel X.hom Y.hom M) :
     (fibreClassSet S.hom Y (fun t => Nonempty (fibreOver X t ≅ X₀))).Countable := by
   refine countable_fibreClassSet_of_locallyConstant_baseChanges S X Y X₀ ?_
   intro T _ _ he
-  have : Smooth ((Over.pullback T.hom).obj Y).hom :=
-    inferInstanceAs (Smooth (pullback.snd Y.hom T.hom))
-  have : IsProper ((Over.pullback T.hom).obj Y).hom :=
-    inferInstanceAs (IsProper (pullback.snd Y.hom T.hom))
+  have : AlgebraicGeometry.Smooth ((Over.pullback T.hom).obj Y).hom :=
+    inferInstanceAs (AlgebraicGeometry.Smooth (pullback.snd Y.hom T.hom))
+  have : AlgebraicGeometry.IsProper ((Over.pullback T.hom).obj Y).hom :=
+    inferInstanceAs (AlgebraicGeometry.IsProper (pullback.snd Y.hom T.hom))
   obtain ⟨N, hN⟩ := exists_isRelativeEquivalenceKernel_constantFamily_baseChange S X Y X₀ T
     (Classical.choice he) hM
   exact isLocallyConstantFamily_of_isRelativeEquivalenceKernel X₀.hom (T.hom ≫ S.hom)
@@ -159,17 +161,17 @@ property (4) for `D Z` = "`Z` is smooth and proper and there is a `k`-linear exa
 `D_perf(𝒪_{X₀}) ⟶ D_perf(𝒪_Z)`" — this is [Stacks, Tag 0G11]; see
 `countable_isomorphismClasses_derivedEquivalent_of_relativeEquivalenceFamilies`. -/
 theorem countable_isomorphismClasses_of_countable_relativeEquivalenceSystems
-    {D : Over (Spec (CommRingCat.of k)) → Prop} (X₀ : Over (Spec (CommRingCat.of k)))
-    [Smooth X₀.hom] [IsProper X₀.hom]
-    {I : Type*} [Countable I] (S : I → Over (Spec (CommRingCat.of k)))
-    (hS : ∀ i, LocallyOfFiniteType (S i).hom ∧ QuasiCompact (S i).hom)
+    {D : Over (AlgebraicGeometry.Spec (CommRingCat.of k)) → Prop} (X₀ : Over (AlgebraicGeometry.Spec (CommRingCat.of k)))
+    [AlgebraicGeometry.Smooth X₀.hom] [AlgebraicGeometry.IsProper X₀.hom]
+    {I : Type*} [Countable I] (S : I → Over (AlgebraicGeometry.Spec (CommRingCat.of k)))
+    (hS : ∀ i, AlgebraicGeometry.LocallyOfFiniteType (S i).hom ∧ AlgebraicGeometry.QuasiCompact (S i).hom)
     (X Y : ∀ i, Over (S i).left)
-    (hX : ∀ i, Smooth (X i).hom ∧ IsProper (X i).hom)
-    (hY : ∀ i, Smooth (Y i).hom ∧ IsProper (Y i).hom)
-    (M : ∀ i, DerivedCategory (pullback (X i).hom (Y i).hom).Modules)
+    (hX : ∀ i, AlgebraicGeometry.Smooth (X i).hom ∧ AlgebraicGeometry.IsProper (X i).hom)
+    (hY : ∀ i, AlgebraicGeometry.Smooth (Y i).hom ∧ AlgebraicGeometry.IsProper (Y i).hom)
+    (M : ∀ i, DerivedCategory (Limits.pullback (X i).hom (Y i).hom).Modules)
     (hM : ∀ i, IsRelativeEquivalenceKernel (X i).hom (Y i).hom (M i))
-    (haccount : ∀ Z : Over (Spec (CommRingCat.of k)), D Z →
-      ∃ i, ∃ t : Spec (CommRingCat.of k) ⟶ (S i).left, t ≫ (S i).hom = 𝟙 _ ∧
+    (haccount : ∀ Z : Over (AlgebraicGeometry.Spec (CommRingCat.of k)), D Z →
+      ∃ i, ∃ t : AlgebraicGeometry.Spec (CommRingCat.of k) ⟶ (S i).left, t ≫ (S i).hom = 𝟙 _ ∧
         Nonempty (fibreOver (X i) t ≅ X₀) ∧ Nonempty (fibreOver (Y i) t ≅ Z)) :
     {c : IsomorphismClassOver k | ∃ Z, D Z ∧ c = isomorphismClassOver Z}.Countable := by
   refine countable_isomorphismClasses_of_countable_systems X₀ S X Y haccount fun i => ?_
@@ -190,15 +192,15 @@ Proof: property (4) of [Stacks, Tag 0G0Y] applied to `(X₀, Y)` is the accounti
 `s.left` of `S i`. -/
 theorem countable_isomorphismClasses_derivedEquivalent_of_relativeEquivalenceFamilies
     (h0G0Y : ∃ (I : Type (u + 1)) (_ : Countable I)
-      (S : I → Over (Spec (.of k)))
+      (S : I → Over (AlgebraicGeometry.Spec (.of k)))
       (X Y : (i : I) → Over (S i).left)
-      (M : (i : I) → DerivedCategory (pullback (X i).hom (Y i).hom).Modules)
-      (_ : ∀ i, LocallyOfFiniteType (S i).hom ∧ QuasiCompact (S i).hom)
-      (_ : ∀ i, Smooth (X i).hom ∧ IsProper (X i).hom)
-      (_ : ∀ i, Smooth (Y i).hom ∧ IsProper (Y i).hom)
+      (M : (i : I) → DerivedCategory (Limits.pullback (X i).hom (Y i).hom).Modules)
+      (_ : ∀ i, AlgebraicGeometry.LocallyOfFiniteType (S i).hom ∧ AlgebraicGeometry.QuasiCompact (S i).hom)
+      (_ : ∀ i, AlgebraicGeometry.Smooth (X i).hom ∧ AlgebraicGeometry.IsProper (X i).hom)
+      (_ : ∀ i, AlgebraicGeometry.Smooth (Y i).hom ∧ AlgebraicGeometry.IsProper (Y i).hom)
       (_ : ∀ i, IsRelativeEquivalenceKernel (X i).hom (Y i).hom (M i)),
-      ∀ (A B : Over (Spec (.of k))),
-        Smooth A.hom → IsProper A.hom → Smooth B.hom → IsProper B.hom →
+      ∀ (A B : Over (AlgebraicGeometry.Spec (.of k))),
+        AlgebraicGeometry.Smooth A.hom → AlgebraicGeometry.IsProper A.hom → AlgebraicGeometry.Smooth B.hom → AlgebraicGeometry.IsProper B.hom →
           (letI : Linear k A.left.Modules := modulesLinear k A
            letI : Linear k B.left.Modules := modulesLinear k B
            ∃ e : Stacks.Perfect.BoundedLocallyFreeComplexes.PerfectDerivedCategory A.left ≌
@@ -207,12 +209,12 @@ theorem countable_isomorphismClasses_derivedEquivalent_of_relativeEquivalenceFam
                ∃ h : e.functor.CommShift ℤ,
                  letI := h
                  e.functor.IsTriangulated) →
-            ∃ (i : I) (s : Over.mk (𝟙 (Spec (.of k))) ⟶ S i),
+            ∃ (i : I) (s : Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k))) ⟶ S i),
               Nonempty (A ≅ (Over.pullback s.left).obj (X i)) ∧
                 Nonempty (B ≅ (Over.pullback s.left).obj (Y i)))
-    (X₀ : Over (Spec (CommRingCat.of k))) [Smooth X₀.hom] [IsProper X₀.hom] :
-    {c : IsomorphismClassOver k | ∃ Y : Over (Spec (CommRingCat.of k)),
-      Smooth Y.hom ∧ IsProper Y.hom ∧
+    (X₀ : Over (AlgebraicGeometry.Spec (CommRingCat.of k))) [AlgebraicGeometry.Smooth X₀.hom] [AlgebraicGeometry.IsProper X₀.hom] :
+    {c : IsomorphismClassOver k | ∃ Y : Over (AlgebraicGeometry.Spec (CommRingCat.of k)),
+      AlgebraicGeometry.Smooth Y.hom ∧ AlgebraicGeometry.IsProper Y.hom ∧
         (letI : Linear k X₀.left.Modules := modulesLinear k X₀
          letI : Linear k Y.left.Modules := modulesLinear k Y
          ∃ e : Stacks.Perfect.BoundedLocallyFreeComplexes.PerfectDerivedCategory X₀.left ≌
@@ -224,7 +226,7 @@ theorem countable_isomorphismClasses_derivedEquivalent_of_relativeEquivalenceFam
         c = isomorphismClassOver Y}.Countable := by
   obtain ⟨I, hI, S, X, Y, M, hS, hX, hY, hM, hacc⟩ := h0G0Y
   have hc := countable_isomorphismClasses_of_countable_relativeEquivalenceSystems
-    (D := fun Z => Smooth Z.hom ∧ IsProper Z.hom ∧
+    (D := fun Z => AlgebraicGeometry.Smooth Z.hom ∧ AlgebraicGeometry.IsProper Z.hom ∧
         (let : Linear k X₀.left.Modules := modulesLinear k X₀
          let : Linear k Z.left.Modules := modulesLinear k Z
          ∃ e : Stacks.Perfect.BoundedLocallyFreeComplexes.PerfectDerivedCategory X₀.left ≌
@@ -250,9 +252,9 @@ family of relative equivalences, and
 `countable_isomorphismClasses_derivedEquivalent_of_relativeEquivalenceFamilies` counts. -/
 @[stacks 0G11]
 theorem countable_isomorphismClasses_derivedEquivalent
-    (X₀ : Over (Spec (CommRingCat.of k))) [Smooth X₀.hom] [IsProper X₀.hom] :
-    {c : IsomorphismClassOver k | ∃ Y : Over (Spec (CommRingCat.of k)),
-      Smooth Y.hom ∧ IsProper Y.hom ∧
+    (X₀ : Over (AlgebraicGeometry.Spec (CommRingCat.of k))) [AlgebraicGeometry.Smooth X₀.hom] [AlgebraicGeometry.IsProper X₀.hom] :
+    {c : IsomorphismClassOver k | ∃ Y : Over (AlgebraicGeometry.Spec (CommRingCat.of k)),
+      AlgebraicGeometry.Smooth Y.hom ∧ AlgebraicGeometry.IsProper Y.hom ∧
         (letI : Linear k X₀.left.Modules := modulesLinear k X₀
          letI : Linear k Y.left.Modules := modulesLinear k Y
          ∃ e : Stacks.Perfect.BoundedLocallyFreeComplexes.PerfectDerivedCategory X₀.left ≌
@@ -270,3 +272,4 @@ end Assembly
 end AlgebraicGeometry
 
 end
+end Stacks

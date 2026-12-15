@@ -146,17 +146,19 @@ instance and is made a local instance here.
 * [Stacks Project, Tag 05WV](https://stacks.math.columbia.edu/tag/05WV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Points of a chart and the comparison map -/
 
@@ -195,7 +197,7 @@ of the source chart above a geometric point is flatness of the geometric stalk o
 local ring of the target. This is Stacks 05VU read at an arbitrary point of an arbitrary square
 rather than at the chosen lift of the geometric point. -/
 private theorem isFlatOverAtOnChartDiagram_iff_of_chartPoint (f : X ⟶ Y)
-    (Fm : Modules.{u, u} B S hS X.obj X.property) [Fm.IsQuasicoherentOnSite]
+    (Fm : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite Fm)]
     (xbar : GeometricPoint B S hS X.obj) (d : ChartDiagram B S hS X.obj Y.obj f.hom)
     (u : etaleChartScheme B S hS d.U)
     (hcp : ChartPoint B S hS d.U.obj.left d.U.obj.hom u xbar.image) :
@@ -225,7 +227,7 @@ Stacks 05VU itself — the equivalence of that some-chart condition with flatnes
 stalk over the étale local ring of the target — is
 `AlgebraicGeometry.Space.isFlatOverAt_exists_chartDiagram_iff_isFlatOverAtGeometricPoint`. -/
 theorem isFlatOverAtOnChartDiagram_iff_mem_flatLocus (f : X ⟶ Y)
-    (Fm : Modules.{u, u} B S hS X.obj X.property) [Fm.IsQuasicoherentOnSite]
+    (Fm : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite Fm)]
     (d : ChartDiagram B S hS X.obj Y.obj f.hom) (u : etaleChartScheme B S hS d.U) :
     IsFlatOverAtOnChartDiagram B S hS X.property Fm d u ↔
       pointOfEtaleChart B S hS d.U u ∈ flatLocus B S hS X.property f.hom Fm := by
@@ -248,7 +250,7 @@ theorem isFlatOverAtOnChartDiagram_iff_mem_flatLocus (f : X ⟶ Y)
 finite type is locally of finite type. -/
 theorem locallyOfFiniteType_chartDiagram {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : F ⟶ G}
     (hf : IsLocallyOfFiniteType B S hS f) (d : ChartDiagram B S hS F G f) :
-    LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map d.g) :=
+    AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map d.g) :=
   hf d.U.obj.left d.V.obj.left d.U.obj.hom d.V.obj.hom d.g d.U.property d.V.property
     d.comm.symm
 
@@ -262,7 +264,7 @@ theorem exists_etaleChart_covering_setFibre (f : X ⟶ Y) (V : SmallEtale B S hS
     (v : etaleChartScheme B S hS V) :
     ∃ (U : BigFppfOver B S hS) (p : yoneda.obj U ⟶ X.obj)
       (_ : (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf p) (α : U ⟶ V.obj.left),
       p ≫ f.hom = yoneda.map α ≫ V.obj.hom ∧
         ∀ x : points B S hS X.obj,
@@ -345,7 +347,7 @@ an open subset.
 Flatness at a point is `AlgebraicGeometry.Space.flatLocus`, the some-chart form of Stacks 05VV
 part (1), which Stacks 05VU shows is independent of the chart. -/
 theorem isOpen_flatLocus_setFibre_of_hasUniquePointInSomeChart (f : X ⟶ Y)
-    (Fm : Modules.{u, u} B S hS X.obj X.property) [Fm.IsQuasicoherentOnSite]
+    (Fm : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite Fm)]
     (hf : IsLocallyOfFiniteType B S hS f.hom)
     (hft : IsFiniteTypeOnCharts B S hS X.property Fm)
     (y : points B S hS Y.obj) (hy : HasUniquePointInSomeChart B S hS Y.obj y) :
@@ -375,7 +377,7 @@ theorem isOpen_flatLocus_setFibre_of_hasUniquePointInSomeChart (f : X ⟶ Y)
   -- Stacks 05M9 on the square of charts.
   have hqcU := isQuasicoherent_restrictToChart B S hS X Fm ‹_› d.U
   have hftU := hft d.U
-  have hftτ : LocallyOfFiniteType τ := locallyOfFiniteType_chartDiagram B S hS hf d
+  have hftτ : AlgebraicGeometry.LocallyOfFiniteType τ := locallyOfFiniteType_chartDiagram B S hS hf d
   have h05M9 : IsOpen {w : τ.fiber v |
       IsFlatOverAt τ.toLRSHom.toShHom (chartModule B S hS X.property Fm d.U) (τ.fiberι v w)} :=
     isOpen_isFlatOverAt_fiber_of_locallyOfFiniteType τ (chartModule B S hS X.property Fm d.U) v
@@ -456,7 +458,7 @@ that way, refuted by the theorem \
 Stacks.Examples.NonOpenFlatLocusSpace.not_isOpen_flatLocus_setFibre_of_free_shift of \
 StacksFrontier/Examples/Flatness/NonOpenFlatLocusSpace.lean"]
 theorem isOpen_flatLocus_setFibre (f : X ⟶ Y)
-    (Fm : Modules.{u, u} B S hS X.obj X.property) [Fm.IsQuasicoherentOnSite]
+    (Fm : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite Fm)]
     (hf : IsLocallyOfFiniteType B S hS f.hom)
     (hft : IsFiniteTypeOnCharts B S hS X.property Fm)
     (y : points B S hS Y.obj) (hy : HasQuasiCompactFieldRepresentative B S hS Y.obj y) :
@@ -472,7 +474,7 @@ locus is open in every set-theoretic fibre.
 Decency, Stacks 03I8, is condition (4) of Stacks 03JV at every point, which gives condition (5)
 at the point in question. -/
 theorem isOpen_flatLocus_setFibre_of_isDecentSpace (f : X ⟶ Y)
-    (Fm : Modules.{u, u} B S hS X.obj X.property) [Fm.IsQuasicoherentOnSite]
+    (Fm : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite Fm)]
     (hf : IsLocallyOfFiniteType B S hS f.hom)
     (hft : IsFiniteTypeOnCharts B S hS X.property Fm)
     (hY : IsDecentSpace B S hS Y.obj) (y : points B S hS Y.obj) :
@@ -484,3 +486,4 @@ theorem isOpen_flatLocus_setFibre_of_isDecentSpace (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

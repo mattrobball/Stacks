@@ -88,24 +88,26 @@ flat locus of Stacks 0DLR is stated.
 * [Stacks Project, Tag 07UA](https://stacks.math.columbia.edu/tag/07UA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The affine step: a scheme over `Spec A` -/
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}}
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The base ring acting on a local ring of a scheme over `Spec A`.**  For `g : X ⟶ Spec A`
 and `x` a point of `X`, the composite of the germ map `A ⟶ 𝒪_{Spec A, g x}` with the stalk map
 of `g`. -/
-def baseRingStalkHom (g : X ⟶ Spec (.of A)) (x : X) :
+def baseRingStalkHom (g : X ⟶ AlgebraicGeometry.Spec (.of A)) (x : X) :
     CommRingCat.of A ⟶ X.presheaf.stalk x :=
-  StructureSheaf.toStalk A (g.base x) ≫ g.stalkMap x
+  AlgebraicGeometry.StructureSheaf.toStalk A (g.base x) ≫ g.stalkMap x
 
 /-- **The affine step of Stacks 08VP.**  Let `A` be Noetherian, let `I ⊆ A` be an ideal, let
 `g : X ⟶ Spec A` be locally of finite type and let `F` be an `𝒪_X`-module of finite type.  If
@@ -116,7 +118,7 @@ is flat over `Spec A` at `x` in the sense of Stacks 08KT.
 This is the case the source reduces to by passing to an étale covering, and the ring-theoretic
 input is Stacks 0523. -/
 theorem isFlatOverAt_of_flat_quotient_pow [IsNoetherianRing A] (I : Ideal A)
-    (g : X ⟶ Spec (.of A)) [LocallyOfFiniteType g] (F : X.Modules) [F.IsFiniteType] (x : X)
+    (g : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType g] (F : X.Modules) [F.IsFiniteType] (x : X)
     (hx : I ≤ (g.base x).asIdeal)
     (hflat : ∀ n : ℕ,
       letI : Module A (F.presheaf.stalk x) :=
@@ -124,7 +126,7 @@ theorem isFlatOverAt_of_flat_quotient_pow [IsNoetherianRing A] (I : Ideal A)
       Module.Flat (A ⧸ I ^ (n + 1))
         (F.presheaf.stalk x ⧸ (I ^ (n + 1) • (⊤ : Submodule A (F.presheaf.stalk x))))) :
     IsFlatOverAt g.toLRSHom.toShHom F x := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian g
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
   let : Algebra A (X.presheaf.stalk x) := (baseRingStalkHom g x).hom.toAlgebra
   let : Module A (F.presheaf.stalk x) := Module.compHom _ (baseRingStalkHom g x).hom
   have : IsScalarTower A (X.presheaf.stalk x) (F.presheaf.stalk x) :=
@@ -133,17 +135,17 @@ theorem isFlatOverAt_of_flat_quotient_pow [IsNoetherianRing A] (I : Ideal A)
     SheafOfModules.finite_stalk X.sheaf F x
   -- The base ring `A` acts on the local ring `A_𝔭` of the base at the image point.
   have := (g.base x).isPrime
-  let : Algebra A ((Spec (.of A)).presheaf.stalk (g.base x)) :=
-    StructureSheaf.stalkAlgebra A (g.base x)
-  let : IsLocalization.AtPrime ((Spec (.of A)).presheaf.stalk (g.base x)) (g.base x).asIdeal :=
-    StructureSheaf.IsLocalization.to_stalk A (g.base x)
+  let : Algebra A ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (g.base x)) :=
+    AlgebraicGeometry.StructureSheaf.stalkAlgebra A (g.base x)
+  let : IsLocalization.AtPrime ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (g.base x)) (g.base x).asIdeal :=
+    AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk A (g.base x)
   -- `x` lies over `V(I)`, so the image of `I` lies in the maximal ideal of `𝒪_{X, x}`.
   have hmax : I.map (algebraMap A (X.presheaf.stalk x)) ≤
       IsLocalRing.maximalIdeal (X.presheaf.stalk x) := by
     rw [Ideal.map_le_iff_le_comap]
     intro a ha
-    have h1 : algebraMap A ((Spec (.of A)).presheaf.stalk (g.base x)) a ∈
-        IsLocalRing.maximalIdeal ((Spec (.of A)).presheaf.stalk (g.base x)) :=
+    have h1 : algebraMap A ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (g.base x)) a ∈
+        IsLocalRing.maximalIdeal ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (g.base x)) :=
       (IsLocalization.AtPrime.to_map_mem_maximal_iff _ _ a).2 (hx ha)
     have h2 := IsLocalRing.map_maximalIdeal_le (g.stalkMap x).hom
       (Ideal.mem_map_of_mem (g.stalkMap x).hom h1)
@@ -163,12 +165,12 @@ theorem isFlatOverAt_of_flat_quotient_pow [IsNoetherianRing A] (I : Ideal A)
     exact Module.Flat.of_flat_quotient_pow I (F.presheaf.stalk x) hflat
       (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) hmax (F.presheaf.stalk x) LinearMap.id
   -- Flatness over `A` is flatness over the local ring `A_𝔭` of the base at the image point.
-  let : Module ((Spec (.of A)).presheaf.stalk (g.base x)) (F.presheaf.stalk x) :=
+  let : Module ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (g.base x)) (F.presheaf.stalk x) :=
     Module.compHom _ (g.stalkMap x).hom
-  have : IsScalarTower A ((Spec (.of A)).presheaf.stalk (g.base x)) (F.presheaf.stalk x) :=
+  have : IsScalarTower A ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (g.base x)) (F.presheaf.stalk x) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-  change Module.Flat ((Spec (.of A)).presheaf.stalk (g.base x)) (F.presheaf.stalk x)
-  rw [Module.flat_iff_of_isLocalization ((Spec (.of A)).presheaf.stalk (g.base x))
+  change Module.Flat ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (g.base x)) (F.presheaf.stalk x)
+  rw [Module.flat_iff_of_isLocalization ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (g.base x))
     (g.base x).asIdeal.primeCompl]
   exact hA
 
@@ -177,15 +179,15 @@ namespace Space
 /-! ### The global statement over `Spec A` -/
 
 variable (A : Type u) [CommRing A] (I : Ideal A) (B : BigFppfSite.{u})
-  (hA : B.Contains (Spec (.of A)))
-  {X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
+  (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+  {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
 
 /-- **The structure morphism of an étale scheme chart to the affine base.**  Every object of the
 big fppf category over `Spec A` comes with a morphism to `Spec A`; this is that morphism for the
 chart scheme of an étale chart. -/
-def chartToAffineBase (U : SmallEtale B (Spec (.of A)) hA X) :
-    etaleChartScheme B (Spec (.of A)) hA U ⟶ Spec (.of A) :=
-  (BigFppfOver.toScheme B (Spec (.of A)) hA).map
+def chartToAffineBase (U : SmallEtale B (AlgebraicGeometry.Spec (.of A)) hA X) :
+    etaleChartScheme B (AlgebraicGeometry.Spec (.of A)) hA U ⟶ AlgebraicGeometry.Spec (.of A) :=
+  (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).map
     (Over.homMk U.obj.left.hom : U.obj.left ⟶ baseObject A B hA)
 
 /-- **The square of charts over the base itself.**  The base is an étale chart of itself
@@ -195,16 +197,16 @@ because `Spec A` is the terminal object of the big fppf category over itself, so
 one morphism of presheaves into the presheaf it represents. -/
 @[reducible]
 def affineBaseChartDiagram (f : X ⟶ yoneda.obj (baseObject A B hA))
-    (U : SmallEtale B (Spec (.of A)) hA X) :
-    ChartDiagram B (Spec (.of A)) hA X (yoneda.obj (baseObject A B hA)) f where
+    (U : SmallEtale B (AlgebraicGeometry.Spec (.of A)) hA X) :
+    ChartDiagram B (AlgebraicGeometry.Spec (.of A)) hA X (yoneda.obj (baseObject A B hA)) f where
   U := U
-  V := selfChart B (Spec (.of A)) hA (baseObject A B hA)
+  V := selfChart B (AlgebraicGeometry.Spec (.of A)) hA (baseObject A B hA)
   g := Over.homMk U.obj.left.hom
   comm := by
     ext W s
     exact Limits.IsTerminal.hom_ext Over.mkIdTerminal _ _
 
-variable (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
+variable (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
 
 /-- **Flatness above `V(I)` at a point of an étale scheme chart.**  Let `A` be Noetherian and
 `X` locally of finite presentation over `Spec A`, with `F` quasi-coherent and of finite type on
@@ -218,29 +220,29 @@ chart of the base is `Spec A` itself; that this is no loss is
 restriction of `F` to `U`. -/
 theorem mem_flatLocus_of_flat_quotient_pow [IsNoetherianRing A]
     (f : X ⟶ yoneda.obj (baseObject A B hA))
-    (hf : IsLocallyOfFinitePresentation B (Spec (.of A)) hA f)
-    (F : Modules.{u, u} B (Spec (.of A)) hA X hX)
-    (hqc : IsQuasicoherentOnCharts B (Spec (.of A)) hA hX F)
-    (hft : IsFiniteTypeOnCharts B (Spec (.of A)) hA hX F)
-    (U : SmallEtale B (Spec (.of A)) hA X) (u : etaleChartScheme B (Spec (.of A)) hA U)
+    (hf : IsLocallyOfFinitePresentation B (AlgebraicGeometry.Spec (.of A)) hA f)
+    (F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX)
+    (hqc : IsQuasicoherentOnCharts B (AlgebraicGeometry.Spec (.of A)) hA hX F)
+    (hft : IsFiniteTypeOnCharts B (AlgebraicGeometry.Spec (.of A)) hA hX F)
+    (U : SmallEtale B (AlgebraicGeometry.Spec (.of A)) hA X) (u : etaleChartScheme B (AlgebraicGeometry.Spec (.of A)) hA U)
     (hu : I ≤ ((chartToAffineBase A B hA U).base u).asIdeal)
     (hflat : ∀ n : ℕ,
-      letI : Module A ((chartModule B (Spec (.of A)) hA hX F U).presheaf.stalk u) :=
+      letI : Module A ((chartModule B (AlgebraicGeometry.Spec (.of A)) hA hX F U).presheaf.stalk u) :=
         Module.compHom _ (baseRingStalkHom (chartToAffineBase A B hA U) u).hom
       Module.Flat (A ⧸ I ^ (n + 1))
-        ((chartModule B (Spec (.of A)) hA hX F U).presheaf.stalk u ⧸
+        ((chartModule B (AlgebraicGeometry.Spec (.of A)) hA hX F U).presheaf.stalk u ⧸
           (I ^ (n + 1) • (⊤ : Submodule A
-            ((chartModule B (Spec (.of A)) hA hX F U).presheaf.stalk u))))) :
-    pointOfEtaleChart B (Spec (.of A)) hA U u ∈ flatLocus B (Spec (.of A)) hA hX f F := by
+            ((chartModule B (AlgebraicGeometry.Spec (.of A)) hA hX F U).presheaf.stalk u))))) :
+    pointOfEtaleChart B (AlgebraicGeometry.Spec (.of A)) hA U u ∈ flatLocus B (AlgebraicGeometry.Spec (.of A)) hA hX f F := by
   refine ⟨affineBaseChartDiagram A B hA f U, u, rfl, ?_⟩
-  have : LocallyOfFinitePresentation (chartToAffineBase A B hA U) :=
-    locallyOfFinitePresentation_chartDiagram B (Spec (.of A)) hA hf
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (chartToAffineBase A B hA U) :=
+    locallyOfFinitePresentation_chartDiagram B (AlgebraicGeometry.Spec (.of A)) hA hf
       (affineBaseChartDiagram A B hA f U)
-  have : LocallyOfFiniteType (chartToAffineBase A B hA U) := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType (chartToAffineBase A B hA U) := inferInstance
   have := hqc U
   have := hft U
   exact isFlatOverAt_of_flat_quotient_pow I (chartToAffineBase A B hA U)
-    (chartModule B (Spec (.of A)) hA hX F U) u hu hflat
+    (chartModule B (AlgebraicGeometry.Spec (.of A)) hA hX F U) u hu hflat
 
 /-- **The flat locus contains the inverse image of `V(I)`, under a chartwise hypothesis.**  Let
 `A` be a Noetherian ring, let `I ⊆ A` be an ideal and let `X` be an algebraic space locally of
@@ -256,43 +258,43 @@ the proof of Stacks 08VP after the reduction to the charts; Stacks 08VP itself i
 `AlgebraicGeometry.Space.preimage_zeroLocus_subset_flatLocus_of_isFlatOver_adicFibre`. -/
 theorem preimage_zeroLocus_subset_flatLocus [IsNoetherianRing A]
     (f : X ⟶ yoneda.obj (baseObject A B hA))
-    (hf : IsLocallyOfFinitePresentation B (Spec (.of A)) hA f)
-    (F : Modules.{u, u} B (Spec (.of A)) hA X hX)
-    (hqc : IsQuasicoherentOnCharts B (Spec (.of A)) hA hX F)
-    (hft : IsFiniteTypeOnCharts B (Spec (.of A)) hA hX F)
-    (hflat : ∀ (U : SmallEtale B (Spec (.of A)) hA X)
-      (u : etaleChartScheme B (Spec (.of A)) hA U),
+    (hf : IsLocallyOfFinitePresentation B (AlgebraicGeometry.Spec (.of A)) hA f)
+    (F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX)
+    (hqc : IsQuasicoherentOnCharts B (AlgebraicGeometry.Spec (.of A)) hA hX F)
+    (hft : IsFiniteTypeOnCharts B (AlgebraicGeometry.Spec (.of A)) hA hX F)
+    (hflat : ∀ (U : SmallEtale B (AlgebraicGeometry.Spec (.of A)) hA X)
+      (u : etaleChartScheme B (AlgebraicGeometry.Spec (.of A)) hA U),
       I ≤ ((chartToAffineBase A B hA U).base u).asIdeal → ∀ n : ℕ,
-      letI : Module A ((chartModule B (Spec (.of A)) hA hX F U).presheaf.stalk u) :=
+      letI : Module A ((chartModule B (AlgebraicGeometry.Spec (.of A)) hA hX F U).presheaf.stalk u) :=
         Module.compHom _ (baseRingStalkHom (chartToAffineBase A B hA U) u).hom
       Module.Flat (A ⧸ I ^ (n + 1))
-        ((chartModule B (Spec (.of A)) hA hX F U).presheaf.stalk u ⧸
+        ((chartModule B (AlgebraicGeometry.Spec (.of A)) hA hX F U).presheaf.stalk u ⧸
           (I ^ (n + 1) • (⊤ : Submodule A
-            ((chartModule B (Spec (.of A)) hA hX F U).presheaf.stalk u))))) :
-    (fun x => pointsToScheme B (Spec (.of A)) hA (baseObject A B hA)
-        (pointsMap B (Spec (.of A)) hA X f x)) ⁻¹'
+            ((chartModule B (AlgebraicGeometry.Spec (.of A)) hA hX F U).presheaf.stalk u))))) :
+    (fun x => pointsToScheme B (AlgebraicGeometry.Spec (.of A)) hA (baseObject A B hA)
+        (pointsMap B (AlgebraicGeometry.Spec (.of A)) hA X f x)) ⁻¹'
       PrimeSpectrum.zeroLocus (I : Set A) ⊆
-      flatLocus B (Spec (.of A)) hA hX f F := by
+      flatLocus B (AlgebraicGeometry.Spec (.of A)) hA hX f F := by
   intro x hx
-  obtain ⟨d, u, hdu⟩ := exists_chartDiagram_pointOfEtaleChart B (Spec (.of A)) hA hX
-    (isAlgebraicSpace_yoneda B (Spec (.of A)) hA (baseObject A B hA)) f x
+  obtain ⟨d, u, hdu⟩ := exists_chartDiagram_pointOfEtaleChart B (AlgebraicGeometry.Spec (.of A)) hA hX
+    (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hA (baseObject A B hA)) f x
   subst hdu
   -- the image of `u` in `Spec A` is the image of the point of `|X|`, so it lies in `V(I)`
-  have himg : pointsToScheme B (Spec (.of A)) hA (baseObject A B hA)
-      (pointsMap B (Spec (.of A)) hA X f (pointOfEtaleChart B (Spec (.of A)) hA d.U u)) =
+  have himg : pointsToScheme B (AlgebraicGeometry.Spec (.of A)) hA (baseObject A B hA)
+      (pointsMap B (AlgebraicGeometry.Spec (.of A)) hA X f (pointOfEtaleChart B (AlgebraicGeometry.Spec (.of A)) hA d.U u)) =
       (chartToAffineBase A B hA d.U).base u := by
-    rw [← pointOfEtaleChart_map_g B (Spec (.of A)) hA (affineBaseChartDiagram A B hA f d.U) u]
-    change pointsToScheme B (Spec (.of A)) hA (baseObject A B hA)
-        (pointsMap B (Spec (.of A)) hA (yoneda.obj (baseObject A B hA))
+    rw [← pointOfEtaleChart_map_g B (AlgebraicGeometry.Spec (.of A)) hA (affineBaseChartDiagram A B hA f d.U) u]
+    change pointsToScheme B (AlgebraicGeometry.Spec (.of A)) hA (baseObject A B hA)
+        (pointsMap B (AlgebraicGeometry.Spec (.of A)) hA (yoneda.obj (baseObject A B hA))
           (𝟙 (yoneda.obj (baseObject A B hA)))
-          ((pointsEquivScheme B (Spec (.of A)) hA (baseObject A B hA)).symm
+          ((pointsEquivScheme B (AlgebraicGeometry.Spec (.of A)) hA (baseObject A B hA)).symm
             ((chartToAffineBase A B hA d.U).base u))) = (chartToAffineBase A B hA d.U).base u
     rw [pointsMap_id]
-    exact (pointsEquivScheme B (Spec (.of A)) hA (baseObject A B hA)).apply_symm_apply _
+    exact (pointsEquivScheme B (AlgebraicGeometry.Spec (.of A)) hA (baseObject A B hA)).apply_symm_apply _
   have hu : I ≤ ((chartToAffineBase A B hA d.U).base u).asIdeal := by
-    have h2 : (I : Set A) ⊆ (pointsToScheme B (Spec (.of A)) hA (baseObject A B hA)
-        (pointsMap B (Spec (.of A)) hA X f
-          (pointOfEtaleChart B (Spec (.of A)) hA d.U u))).asIdeal := hx
+    have h2 : (I : Set A) ⊆ (pointsToScheme B (AlgebraicGeometry.Spec (.of A)) hA (baseObject A B hA)
+        (pointsMap B (AlgebraicGeometry.Spec (.of A)) hA X f
+          (pointOfEtaleChart B (AlgebraicGeometry.Spec (.of A)) hA d.U u))).asIdeal := hx
     rw [himg] at h2
     exact fun a ha => h2 ha
   exact mem_flatLocus_of_flat_quotient_pow A I B hA hX f hf F hqc hft d.U u hu (hflat d.U u hu)
@@ -302,3 +304,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -28,9 +28,11 @@ available directly by typeclass inference from strict henselianity.
 
 @[expose] public section
 
+namespace Stacks
 /-- A commutative ring is strictly henselian if it is a henselian local ring and its
 residue field is separably closed. -/
 @[stacks 03QK,
   sga "7 XIII 0.2" "(0.2.3) ring case", sga "4 VIII 4.2" "(i)", sga "7 I 0.0.2" "ring case"]
 class StrictlyHenselianLocalRing (R : Type*) [CommRing R] : Prop extends
   HenselianLocalRing R, IsSepClosed (IsLocalRing.ResidueField R)
+end Stacks

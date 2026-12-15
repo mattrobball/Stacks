@@ -96,7 +96,7 @@ end Pseudofunctor
 
 section Simplicial
 
-variable {Cs : SimplicialSite.{u}} {m n : SimplexCategory} {W W' : Cs.underlying.obj m}
+variable {Cs : CategoryTheory.SimplicialSite.{u}} {m n : SimplexCategory} {W W' : Cs.underlying.obj m}
 
 /-- **The summand decomposition of the comma category of a component inclusion is natural in the
 base object.** For a morphism `f : W' ⟶ W` of the degree-`m` component and a simplex map

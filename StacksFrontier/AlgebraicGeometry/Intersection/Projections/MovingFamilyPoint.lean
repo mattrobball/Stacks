@@ -46,9 +46,10 @@ are equal, so no identification of the set of points of the product is needed.
 * [Stacks Project, Tag 0B1T](https://stacks.math.columbia.edu/tag/0B1T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -202,3 +203,4 @@ public theorem isClosed_prodPoint (x : projectiveSpaceOfModule k V)
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

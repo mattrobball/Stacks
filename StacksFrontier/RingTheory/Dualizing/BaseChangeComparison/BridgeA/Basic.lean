@@ -75,9 +75,10 @@ the bifunctor of Stacks 0E1W.
 * [Stacks Project, Tag 0GMT](https://stacks.math.columbia.edu/tag/0GMT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 open scoped ChangeOfRings
 
 universe uR uA v w
@@ -246,3 +247,4 @@ noncomputable def derivedExtendRestrictScalarsTensorIso_of_internalHomIso
 end Dualizing
 
 end
+end Stacks

@@ -72,7 +72,7 @@ theorem relativeInvertibleDegreeHomAt_eq_invertibleCurveDegreeHom {k : Type u} [
     {Y : Scheme.{u}} (π : Y ⟶ Spec (.of k)) [IsProper π]
     (hdim : ∀ t, topologicalKrullDim ↥(π.fiber t) ≤ 1) (hdimY : topologicalKrullDim Y ≤ 1)
     (t : Spec (.of k)) (x : Stacks.Picard.ofScheme Y) :
-    relativeInvertibleDegreeHomAt π hdim t x = invertibleCurveDegreeHom k π hdimY x := by
+    AlgebraicGeometry.relativeInvertibleDegreeHomAt π hdim t x = AlgebraicGeometry.invertibleCurveDegreeHom k π hdimY x := by
   let ψ : CommRingCat.of k ⟶ (Spec (.of k)).residueField t :=
     Spec.preimage ((Spec (.of k)).fromSpecResidueField t)
   let : Algebra k ((Spec (.of k)).residueField t) := ψ.hom.toAlgebra
@@ -81,10 +81,10 @@ theorem relativeInvertibleDegreeHomAt_eq_invertibleCurveDegreeHom {k : Type u} [
   have h : IsPullback (π.fiberι t) (π.fiberToSpecResidueField t) π
       (Spec.map (CommRingCat.ofHom (algebraMap k ((Spec (.of k)).residueField t)))) :=
     hψ ▸ IsPullback.of_hasPullback π _
-  rw [relativeInvertibleDegreeHomAt_apply]
-  exact @invertibleCurveDegreeHom_schemePullbackClass_of_isPullback k
+  rw [AlgebraicGeometry.relativeInvertibleDegreeHomAt_apply]
+  exact @AlgebraicGeometry.invertibleCurveDegreeHom_schemePullbackClass_of_isPullback k
     ((Spec (.of k)).residueField t) _ _ _ _ _ _ _ _ h _
-    (isProper_fiberToSpecResidueField π t) hdimY (hdim t) x
+    (AlgebraicGeometry.isProper_fiberToSpecResidueField π t) hdimY (hdim t) x
 
 /-! ### A group scheme representing `Pic⁰_{X/S,σ}` -/
 

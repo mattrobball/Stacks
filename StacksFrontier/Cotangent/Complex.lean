@@ -52,14 +52,16 @@ in `StacksFrontier.Cotangent.ExtendScalars`.
 * [Stacks Project, Tag 08PN](https://stacks.math.columbia.edu/tag/08PN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 open scoped ChangeOfRings TensorProduct
 
 universe u v
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-- The augmentation of the standard resolution, as a ring homomorphism to `B`. -/
 noncomputable abbrev standardResolutionAugmentationHom (A : Type u) [CommRing A]
@@ -375,3 +377,4 @@ theorem cotangentComplex_d (A : Type u) [CommRing A]
 end CommAlgCat
 
 end
+end Stacks

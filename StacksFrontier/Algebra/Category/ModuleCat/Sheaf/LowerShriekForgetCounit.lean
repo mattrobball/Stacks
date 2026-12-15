@@ -38,7 +38,7 @@ namespace Stacks.SheafOfModules
 variable {C : Type u₁} [Category.{v₁} C]
   {D : Type u₂} [Category.{v₂} D]
   {J : GrothendieckTopology C} {K : GrothendieckTopology D}
-  (F : Functor C D) [F.IsContinuous J K]
+  (F : CategoryTheory.Functor C D) [F.IsContinuous J K]
   {S : Sheaf J RingCat.{u}} {R : Sheaf K RingCat.{u}}
   (phi : S ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R)
   [(_root_.SheafOfModules.pushforward.{w} phi).IsRightAdjoint]

@@ -167,7 +167,7 @@ produced; see *What is not done*.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction Stacks.SheafOfModules.TensorSheafification
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.SheafOfModules.TensorSheafification
 
 universe v u w
 

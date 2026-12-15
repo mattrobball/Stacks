@@ -36,7 +36,8 @@ it.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 open scoped TensorProduct
 
@@ -44,6 +45,7 @@ universe t m v u
 
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] {Osharp : Sheaf J CommRingCat.{t}}
@@ -52,7 +54,7 @@ namespace RelativeTensor
 
 section Graded
 
-variable {A : GradedAlgebra.{t, m} (toRingCat J Osharp)} {P P' : GradedModule.{t, m, m} A}
+variable {A : GradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)} {P P' : GradedModule.{t, m, m} A}
   (N : LeftGradedModule.{t, m, m} A)
 
 /-- The map of direct sums induced by a homomorphism of right graded modules is additive in the
@@ -100,14 +102,14 @@ theorem gradedTensorMapRight_add (h h' : P ⟶ P') (n : ℤ) :
     gradedTensorMapRight (h + h') N n =
       gradedTensorMapRight h N n + gradedTensorMapRight h' N n := by
   rw [gradedTensorMapRight, gradedTensorMapPreRight_add]
-  exact (PresheafOfModules.sheafification (R := toRingCat J Osharp)
-    (𝟙 (toRingCat J Osharp).obj)).map_add
+  exact (PresheafOfModules.sheafification (R := CategoryTheory.Sheaf.toRingCat J Osharp)
+    (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).map_add
 
 /-- The zero homomorphism of right graded modules induces the zero map of `- ⊗_A N`. -/
 theorem gradedTensorMapRight_zero (n : ℤ) : gradedTensorMapRight (0 : P ⟶ P') N n = 0 := by
   rw [gradedTensorMapRight, gradedTensorMapPreRight_zero]
-  exact (PresheafOfModules.sheafification (R := toRingCat J Osharp)
-    (𝟙 (toRingCat J Osharp).obj)).map_zero _ _
+  exact (PresheafOfModules.sheafification (R := CategoryTheory.Sheaf.toRingCat J Osharp)
+    (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).map_zero _ _
 
 /-- The functor `- ⊗_A N` on right graded modules is additive degreewise. -/
 theorem gradedTensorFunctor_map_add {P P' : GradedModule.{t, m, m} A} (h h' : P ⟶ P') :
@@ -121,7 +123,7 @@ end Graded
 
 section DifferentialGraded
 
-variable {A : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp)}
+variable {A : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   {P P' : DifferentialGradedModule.{t, m, m} A}
   (N : LeftDifferentialGradedModule.{t, m, m} A)
 
@@ -167,3 +169,4 @@ end DifferentialGraded
 end RelativeTensor
 
 end SheafOfModules
+end Stacks

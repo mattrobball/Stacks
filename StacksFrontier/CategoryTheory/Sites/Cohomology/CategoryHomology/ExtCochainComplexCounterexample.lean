@@ -356,7 +356,7 @@ end Ext
 
 attribute [local instance] HasDerivedCategory.standard in
 /-- `Ext²_O(source, target)` is nonzero. -/
-lemma nontrivial_zExt_source_target_two : Nontrivial (Abelian.zExt source target (2 : ℕ)) := by
+lemma nontrivial_zExt_source_target_two : Nontrivial (CategoryTheory.Abelian.zExt source target (2 : ℕ)) := by
   let : HasExt.{0} (PresheafOfModules.{0} O) := hasExt_presheafOfModules.{0, 0, 0}
   refine ⟨Abelian.Ext.homAddEquiv
     (shortExact_coverSequence.extClass.comp shortExact_extensionSequence.extClass
@@ -493,7 +493,7 @@ attribute [local instance] HasDerivedCategory.standard in
 @[stacks 08S0 "the counterexample: objectwise injectivity of F does not suffice in case (2)"]
 theorem injective_obj_and_not_nonempty_extAddEquiv_two :
     (∀ U : Bool, Injective (target.obj (op U))) ∧
-      ¬ Nonempty (Abelian.zExt source target ((2 : ℕ) : ℤ) ≃+
+      ¬ Nonempty (CategoryTheory.Abelian.zExt source target ((2 : ℕ) : ℤ) ≃+
         (extCochainComplex source target).homology 2) := by
   refine ⟨injective_target_obj, fun ⟨e⟩ ↦ ?_⟩
   obtain ⟨a, b, hab⟩ := nontrivial_zExt_source_target_two
@@ -506,7 +506,7 @@ attribute [local instance] HasDerivedCategory.standard in
 theorem not_forall_injective_obj_nonempty_extAddEquiv :
     ¬ ∀ (C : Type) [SmallCategory C] (O : Cᵒᵖ ⥤ RingCat.{0}) (G F : PresheafOfModules.{0} O),
       (∀ U : C, Injective (F.obj (op U))) →
-        ∀ n : ℕ, Nonempty (Abelian.zExt G F (n : ℤ) ≃+ (extCochainComplex G F).homology n) :=
+        ∀ n : ℕ, Nonempty (CategoryTheory.Abelian.zExt G F (n : ℤ) ≃+ (extCochainComplex G F).homology n) :=
   fun h ↦ injective_obj_and_not_nonempty_extAddEquiv_two.2
     (h Bool O source target injective_target_obj 2)
 

@@ -55,15 +55,17 @@ The functoriality lemmas `schemeSpaceMap_comp` and `schemeSpaceMap_injective` li
 * [Stacks Project, Tag 025Z](https://stacks.math.columbia.edu/tag/025Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The corestricted Yoneda embedding takes a scheme to its algebraic space. -/
 @[simp]
@@ -460,3 +462,4 @@ theorem isPullback_schemeSpaceMap_iff {P U V W : BigFppfOver B S hS} {fst : P ‚ü
 end AlgebraicGeometry
 
 end
+end Stacks

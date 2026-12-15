@@ -183,8 +183,8 @@ def restrictTensorPowerIso {n : ℕ}
 /-- **Over `V` the canonical map of `ℱ ⊗ ℱ^{[n + 1]}` into its reflexive hull is invertible**,
 given the comparison at `n + 1`: over `V` that tensor product is the invertible, hence reflexive,
 module `(ℱ|_V)^{⊗ (n + 2)}`. -/
-theorem isIso_restrict_toDoubleDual_tensor_reflexivePower [IsIntegral X] [IsLocallyNoetherian X]
-    (hF : _root_.SheafOfModules.IsCoherent F) [Nonempty V.toScheme]
+theorem isIso_restrict_toDoubleDual_tensor_reflexivePower [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
+    (hF : Root.SheafOfModules.IsCoherent F) [Nonempty V.toScheme]
     (hV : Stacks.SheafOfModules.IsInvertible V.toScheme.sheaf.obj
       V.toScheme.ringCatSheaf.property ((Scheme.Modules.restrictFunctor V.ι).obj F))
     (n : ℕ)
@@ -193,18 +193,18 @@ theorem isIso_restrict_toDoubleDual_tensor_reflexivePower [IsIntegral X] [IsLoca
     IsIso ((Scheme.Modules.restrictFunctor V.ι).map
       (toDoubleDual ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
         ((X.toRingedSpace)).IsSheaf⟩).obj (F)).obj ((reflexivePower F (n + 1)))) : X.Modules))) :=
-  have hVint : IsIntegral V.toScheme := isIntegral_of_isOpenImmersion V.ι
+  have hVint : AlgebraicGeometry.IsIntegral V.toScheme := isIntegral_of_isOpenImmersion V.ι
   have hVnoeth : IsLocallyNoetherian V.toScheme := isLocallyNoetherian_of_isOpenImmersion V.ι
-  have hFV : _root_.SheafOfModules.IsCoherent ((Scheme.Modules.restrictFunctor V.ι).obj F) :=
+  have hFV : Root.SheafOfModules.IsCoherent ((Scheme.Modules.restrictFunctor V.ι).obj F) :=
     @isCoherent_restrict X ‹_› V F hF
-  have hPcoh : _root_.SheafOfModules.IsCoherent (reflexivePower F (n + 1)) :=
+  have hPcoh : Root.SheafOfModules.IsCoherent (reflexivePower F (n + 1)) :=
     isCoherent_reflexivePower F hF n
-  have hGcoh : _root_.SheafOfModules.IsCoherent
+  have hGcoh : Root.SheafOfModules.IsCoherent
       ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
         ((X.toRingedSpace)).IsSheaf⟩).obj (F)).obj ((reflexivePower F (n + 1)))) : X.Modules) :=
     @AlgebraicGeometry.SheafOfModules.tensorSheaf_isCoherent X.toRingedSpace F
       (reflexivePower F (n + 1)) hF hPcoh
-  have hpowcoh : _root_.SheafOfModules.IsCoherent
+  have hpowcoh : Root.SheafOfModules.IsCoherent
       ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((V.toScheme.toRingedSpace)).presheaf,
         ((V.toScheme.toRingedSpace)).IsSheaf⟩).obj
           (((Scheme.Modules.restrictFunctor V.ι).obj F))).obj
@@ -227,7 +227,7 @@ theorem isIso_restrict_toDoubleDual_tensor_reflexivePower [IsIntegral X] [IsLoca
         V.toScheme.Modules) :=
     @AlgebraicGeometry.isReflexive_of_isInvertible V.toScheme hVint hVnoeth _
       hinv.toAlgebraicGeometry
-  have hGrescoh : _root_.SheafOfModules.IsCoherent
+  have hGrescoh : Root.SheafOfModules.IsCoherent
       ((Scheme.Modules.restrictFunctor V.ι).obj
         ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
           ((X.toRingedSpace)).IsSheaf⟩).obj (F)).obj ((reflexivePower F (n + 1)))) : X.Modules)) :=
@@ -247,8 +247,8 @@ theorem isIso_restrict_toDoubleDual_tensor_reflexivePower [IsIntegral X] [IsLoca
 /-- The inductive step of `restrictPowerIso`, as data: cancel the hull against
 `isIso_restrict_toDoubleDual_tensor_reflexivePower` and compose with the comparison of the
 tensor product. -/
-def restrictPowerSuccIso [IsIntegral X] [IsLocallyNoetherian X]
-    (hF : _root_.SheafOfModules.IsCoherent F) [Nonempty V.toScheme]
+def restrictPowerSuccIso [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
+    (hF : Root.SheafOfModules.IsCoherent F) [Nonempty V.toScheme]
     (hV : Stacks.SheafOfModules.IsInvertible V.toScheme.sheaf.obj
       V.toScheme.ringCatSheaf.property ((Scheme.Modules.restrictFunctor V.ι).obj F))
     (n : ℕ)
@@ -261,8 +261,8 @@ def restrictPowerSuccIso [IsIntegral X] [IsLocallyNoetherian X]
 
 /-- **The comparison `ℱ^{[n]}|_V ≅ (ℱ|_V)^{⊗ n}` as a recursively defined family**, so that it
 has computation rules and a commuting square against the transition maps can be stated for it. -/
-def restrictPowerIso [IsIntegral X] [IsLocallyNoetherian X]
-    (hF : _root_.SheafOfModules.IsCoherent F) [Nonempty V.toScheme]
+def restrictPowerIso [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
+    (hF : Root.SheafOfModules.IsCoherent F) [Nonempty V.toScheme]
     (hV : Stacks.SheafOfModules.IsInvertible V.toScheme.sheaf.obj
       V.toScheme.ringCatSheaf.property ((Scheme.Modules.restrictFunctor V.ι).obj F)) :
     (n : ℕ) → ((Scheme.Modules.restrictFunctor V.ι).obj (reflexivePower F n) ≅
@@ -272,22 +272,22 @@ def restrictPowerIso [IsIntegral X] [IsLocallyNoetherian X]
   | n + 2 => restrictPowerSuccIso F V hF hV n (restrictPowerIso hF hV (n + 1))
 
 /-- At `0` the comparison is the identification `𝒪_X|_V ≅ 𝒪_V`. -/
-theorem restrictPowerIso_zero [IsIntegral X] [IsLocallyNoetherian X]
-    (hF : _root_.SheafOfModules.IsCoherent F) [Nonempty V.toScheme]
+theorem restrictPowerIso_zero [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
+    (hF : Root.SheafOfModules.IsCoherent F) [Nonempty V.toScheme]
     (hV : Stacks.SheafOfModules.IsInvertible V.toScheme.sheaf.obj
       V.toScheme.ringCatSheaf.property ((Scheme.Modules.restrictFunctor V.ι).obj F)) :
     restrictPowerIso F V hF hV 0 = Scheme.Modules.restrictUnitIso V.ι := rfl
 
 /-- At `1` the comparison is the identity: both families have `ℱ` at `1` on the nose. -/
-theorem restrictPowerIso_one [IsIntegral X] [IsLocallyNoetherian X]
-    (hF : _root_.SheafOfModules.IsCoherent F) [Nonempty V.toScheme]
+theorem restrictPowerIso_one [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
+    (hF : Root.SheafOfModules.IsCoherent F) [Nonempty V.toScheme]
     (hV : Stacks.SheafOfModules.IsInvertible V.toScheme.sheaf.obj
       V.toScheme.ringCatSheaf.property ((Scheme.Modules.restrictFunctor V.ι).obj F)) :
     restrictPowerIso F V hF hV 1 = Iso.refl _ := rfl
 
 /-- The recursion defining the comparison, for `n ≥ 1`. -/
-theorem restrictPowerIso_succ_succ [IsIntegral X] [IsLocallyNoetherian X]
-    (hF : _root_.SheafOfModules.IsCoherent F) [Nonempty V.toScheme]
+theorem restrictPowerIso_succ_succ [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
+    (hF : Root.SheafOfModules.IsCoherent F) [Nonempty V.toScheme]
     (hV : Stacks.SheafOfModules.IsInvertible V.toScheme.sheaf.obj
       V.toScheme.ringCatSheaf.property ((Scheme.Modules.restrictFunctor V.ι).obj F)) (n : ℕ) :
     restrictPowerIso F V hF hV (n + 2) =
@@ -298,8 +298,8 @@ theorem restrictPowerIso_succ_succ [IsIntegral X] [IsLocallyNoetherian X]
 
 /-- **The comparison at `n + 2` cancels the restricted map into the reflexive hull.**  This is
 the one computation rule the inductive step has, and the commuting square is read off it. -/
-theorem restrict_toDoubleDual_comp_restrictPowerSuccIso_hom [IsIntegral X]
-    [IsLocallyNoetherian X] (hF : _root_.SheafOfModules.IsCoherent F) [Nonempty V.toScheme]
+theorem restrict_toDoubleDual_comp_restrictPowerSuccIso_hom [AlgebraicGeometry.IsIntegral X]
+    [IsLocallyNoetherian X] (hF : Root.SheafOfModules.IsCoherent F) [Nonempty V.toScheme]
     (hV : Stacks.SheafOfModules.IsInvertible V.toScheme.sheaf.obj
       V.toScheme.ringCatSheaf.property ((Scheme.Modules.restrictFunctor V.ι).obj F)) (n : ℕ)
     (e : (Scheme.Modules.restrictFunctor V.ι).obj (reflexivePower F (n + 1)) ≅
@@ -316,8 +316,8 @@ theorem restrict_toDoubleDual_comp_restrictPowerSuccIso_hom [IsIntegral X]
 `ℱ^{[n + 1]} ⟶ ℱ^{[n + 2]}` of the system of [Stacks, Tag 0EBN] is, after the comparison,
 the restriction of multiplication by `s`: the canonical map into the reflexive hull becomes
 invertible on `V` and is cancelled by the comparison at `n + 2`. -/
-theorem restrict_reflexivePowerTransition_comp_restrictPowerIso_hom [IsIntegral X]
-    [IsLocallyNoetherian X] (hF : _root_.SheafOfModules.IsCoherent F) [Nonempty V.toScheme]
+theorem restrict_reflexivePowerTransition_comp_restrictPowerIso_hom [AlgebraicGeometry.IsIntegral X]
+    [IsLocallyNoetherian X] (hF : Root.SheafOfModules.IsCoherent F) [Nonempty V.toScheme]
     (hV : Stacks.SheafOfModules.IsInvertible V.toScheme.sheaf.obj
       V.toScheme.ringCatSheaf.property ((Scheme.Modules.restrictFunctor V.ι).obj F))
     (s : F.sections) (n : ℕ) :

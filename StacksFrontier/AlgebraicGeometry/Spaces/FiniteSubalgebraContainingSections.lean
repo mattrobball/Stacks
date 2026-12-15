@@ -29,18 +29,20 @@ many sections lie in one of them, and if `𝒜` is integral that subalgebra is f
 * [Stacks Project, Tag 07V9](https://stacks.math.columbia.edu/tag/07V9)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A section of a quasi-coherent algebra over an affine chart lies in a finite type
 quasi-coherent subalgebra, given a filtered presentation `φ` of its underlying module by modules
@@ -52,11 +54,11 @@ theorem exists_finiteTypeSubalgebra_mem_of_presentation
     (φ : D ⟶ (Functor.const K).obj (AlgebraSheaf.underlyingModule A))
     (hfp : ∀ k, (D.obj k).IsFinitePresentation) (hc : IsColimit (Cocone.mk _ φ))
     {U : SmallEtale B S hS Y.obj}
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj U)))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj U)))
     (x : A.right.obj.obj (op U)) :
     ∃ C : FiniteTypeSubalgebra B S hS Y.obj Y.property A,
       x ∈ Set.range (C.obj.arrow.right.hom.app (op U)) := by
-  have hD : ∀ k, (D.obj k).IsQuasicoherentOnSite := fun k =>
+  have hD : ∀ k, (SheafOfModules.IsQuasicoherentOnSite (D.obj k)) := fun k =>
     have := hfp k
     Stacks.SheafOfModules.isQuasicoherentOnSite_of_isFinitePresentation (D.obj k)
   obtain ⟨k, y, hy⟩ := exists_eq_of_isColimit_of_isQuasicoherentOnSite φ hc hD hA hU x
@@ -65,7 +67,7 @@ theorem exists_finiteTypeSubalgebra_mem_of_presentation
     SymSections.isQuasicoherent_algebra _ (hD k)
   have hSft : (SymSections.algebra (D.obj k)).IsFiniteType :=
     (SymSections.isFinitePresentation_algebra _ (hD k)
-      (SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation (D.obj k)
+      (Root.SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation (D.obj k)
         (h := hfp k))).isFiniteType
   refine ⟨⟨imageSubobject ψ,
       AlgebraSheaf.IsQuasicoherent.of_iso (imageSubobjectIso ψ).symm
@@ -98,7 +100,7 @@ theorem exists_finiteSubalgebra_forall_mem (Y : AlgebraicSpaces B S hS)
     (hqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal Y.obj)
     (A : AlgebraSheaf.{u, u} B S hS Y.obj Y.property) (hA : A.IsQuasicoherent) (hint : A.IsIntegral)
     {U : SmallEtale B S hS Y.obj}
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj U)))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj U)))
     (G : Finset (A.right.obj.obj (op U))) :
     ∃ C : FiniteSubalgebra B S hS Y.obj Y.property A,
       ∀ x ∈ G, x ∈ Set.range (C.obj.arrow.right.hom.app (op U)) := by
@@ -121,3 +123,4 @@ theorem exists_finiteSubalgebra_forall_mem (Y : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

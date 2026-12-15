@@ -75,13 +75,13 @@ def coefficientMap (Z : Scheme.{u}) : (ringedTopos Λ Z).O ⟶ (ringedTopos Λ' 
 /-- **The change of coefficients `c_Z : (Z_étale, Λ̲') ⟶ (Z_étale, Λ̲)`** along `φ`, a morphism of
 ringed topoi over the identity of the site. -/
 abbrev coefficientHom (Z : Scheme.{u}) :
-    RingedToposSiteHom (ringedTopos Λ' Z) (ringedTopos Λ Z) :=
-  RingedToposSiteHom.coefficientChange (topology Z) (coefficientMap φ Z)
+    AlgebraicGeometry.RingedToposSiteHom (ringedTopos Λ' Z) (ringedTopos Λ Z) :=
+  AlgebraicGeometry.RingedToposSiteHom.coefficientChange (topology Z) (coefficientMap φ Z)
 
 /-- The underlying functor of a change of coefficients is a morphism of sites. -/
 theorem isMorphismOfSites_coefficientHom (Z : Scheme.{u}) :
-    (coefficientHom φ Z).u.IsMorphismOfSites (ringedTopos Λ Z).J (ringedTopos Λ' Z).J :=
-  Functor.isMorphismOfSites_id _
+    (CategoryTheory.Functor.IsMorphismOfSites (coefficientHom φ Z).u (ringedTopos Λ Z).J (ringedTopos Λ' Z).J) :=
+  CategoryTheory.Functor.isMorphismOfSites_id _
 
 /-- **The derived change of coefficients** `Lc_Z^* : D(Z_étale, Λ) ⥤ D(Z_étale, Λ')`. -/
 abbrev coefficientPullback (Z : Scheme.{u}) : DerivedModules Λ Z ⥤ DerivedModules Λ' Z :=
@@ -142,7 +142,7 @@ def coefficientSquareIso :
 /-- **The two factorizations of `(Y_étale, Λ̲') ⟶ (X_étale, Λ̲)` agree**: `h` after the change of
 coefficients on `Y`, and the change of coefficients on `X` after `h`. -/
 theorem fSharpCompatible_coefficientHom_square :
-    RingedToposSiteHom.FSharpCompatible ((ringedToposHom Λ h).comp (coefficientHom φ Y))
+    AlgebraicGeometry.RingedToposSiteHom.FSharpCompatible ((ringedToposHom Λ h).comp (coefficientHom φ Y))
       ((coefficientHom φ X).comp (ringedToposHom Λ' h)) (coefficientSquareIso φ h) := by
   have := ((coefficientHom φ X).comp (ringedToposHom Λ' h)).isContinuous
   have := ((ringedToposHom Λ h).comp (coefficientHom φ Y)).isContinuous
@@ -155,7 +155,7 @@ theorem fSharpCompatible_coefficientHom_square :
     simp only [Functor.sheafPushforwardContinuousNatTrans, Functor.whiskerRight_app,
       NatTrans.op_app, e]
     exact CategoryTheory.Functor.map_id _ _
-  unfold RingedToposSiteHom.FSharpCompatible
+  unfold AlgebraicGeometry.RingedToposSiteHom.FSharpCompatible
   rw [c₂]
   refine (Category.comp_id _).trans ?_
   change structureMap Λ h ≫
@@ -186,7 +186,7 @@ theorem hasLeftDerivedFunctor_ringedToposHom_comp_coefficientHom :
         (Stacks.SheafOfModules.Tensor.ringSheaf (ringedTopos Λ X).O)) (ComplexShape.up ℤ)) :=
   Stacks.Cohomology.DerivedPullbackOnRingedTopoi.hasLeftDerivedFunctor_pullbackOnHomotopy
     (X := ringedTopos Λ' Y) (Y := ringedTopos Λ X) _
-    (RingedToposSiteHom.isMorphismOfSites_comp_u _ _ (isMorphismOfSites_coefficientHom φ Y)
+    (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u _ _ (isMorphismOfSites_coefficientHom φ Y)
       (isMorphismOfSites_ringedToposHom Λ h))
 
 attribute [local instance]
@@ -199,7 +199,7 @@ theorem hasLeftDerivedFunctor_coefficientHom_comp_ringedToposHom :
         (Stacks.SheafOfModules.Tensor.ringSheaf (ringedTopos Λ X).O)) (ComplexShape.up ℤ)) :=
   Stacks.Cohomology.DerivedPullbackOnRingedTopoi.hasLeftDerivedFunctor_pullbackOnHomotopy
     (X := ringedTopos Λ' Y) (Y := ringedTopos Λ X) _
-    (RingedToposSiteHom.isMorphismOfSites_comp_u _ _ (isMorphismOfSites_ringedToposHom Λ' h)
+    (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u _ _ (isMorphismOfSites_ringedToposHom Λ' h)
       (isMorphismOfSites_coefficientHom φ X))
 
 attribute [local instance]
@@ -232,9 +232,9 @@ theorem tensorCompat_coefficientPullbackSquareIso :
     (isMorphismOfSites_ringedToposHom Λ h)
   have h₂ := Stacks.Sheaves.DerivedPullback.derivedPullbackTensorIso_isoOfIso
     (fSharpCompatible_coefficientHom_square φ h)
-    (RingedToposSiteHom.isMorphismOfSites_comp_u _ _ (isMorphismOfSites_coefficientHom φ Y)
+    (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u _ _ (isMorphismOfSites_coefficientHom φ Y)
       (isMorphismOfSites_ringedToposHom Λ h))
-    (RingedToposSiteHom.isMorphismOfSites_comp_u _ _ (isMorphismOfSites_ringedToposHom Λ' h)
+    (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u _ _ (isMorphismOfSites_ringedToposHom Λ' h)
       (isMorphismOfSites_coefficientHom φ X))
   have h₃ := Stacks.Sheaves.DerivedPullback.derivedPullbackTensorIso_comp
     (ringedToposHom Λ' h) (coefficientHom φ X) (isMorphismOfSites_ringedToposHom Λ' h)

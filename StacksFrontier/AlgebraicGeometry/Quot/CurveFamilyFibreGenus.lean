@@ -53,13 +53,15 @@ as hypotheses.
 * [Stacks Project, Tag 0BY7](https://stacks.math.columbia.edu/tag/0BY7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -114,7 +116,7 @@ def fibreFamilyHom (hsq : IsPullback q (yoneda.map v) F.toBase.hom (yonedaEquiv.
 /-- The fibre of a family of curves over a field-valued point is proper over the field. -/
 theorem isProper_fibre
     (hsq : IsPullback q (yoneda.map v) F.toBase.hom (yonedaEquiv.symm p.value)) :
-    IsProper ((BigFppfOver.toScheme B integerBase hZ).map v) :=
+    AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map v) :=
   isProper_of_isPullback_fieldValuedPoint (F.isPullback_fibre_of_isPullback hsq)
 
 /-- **The fibre of a family of curves over a field-valued point has dimension at most one.** At
@@ -125,7 +127,7 @@ theorem topologicalKrullDim_fibre_le_one
     (hsq : IsPullback q (yoneda.map v) F.toBase.hom (yonedaEquiv.symm p.value)) :
     topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj V) â‰¤ 1 := by
   have : Subsingleton ((BigFppfOver.toScheme B integerBase hZ).obj p.siteObject) :=
-    inferInstanceAs (Subsingleton (Spec (CommRingCat.of p.carrier)))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))
   rw [TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
   refine iSup_le fun t => ?_
   let r := Space.schemePointRepresentative B integerBase hZ V t
@@ -193,3 +195,4 @@ theorem dense_preimage_pointSet_moduliSmoothOfGenus_of_isOpenCurvesLocus (g : â„
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -54,15 +54,15 @@ section Cube
 def etaleModuleDerivedExtensionByZeroCubeIso {X X' Xb Xb' : Scheme.{u}} {g' : X' ⟶ X}
     {j : X ⟶ Xb} {j' : X' ⟶ Xb'} {φ : Xb' ⟶ Xb} [Etale j] [Etale j']
     (hc : IsPullback g' j' j φ) :
-    (etaleModuleInverseImage.{u, 0} Λ g').mapDerivedCategoryPlus ⋙
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, 0} Λ g')) ⋙
         etaleModuleDerivedExtensionByZero.{u, 0} Λ j' ≅
       etaleModuleDerivedExtensionByZero.{u, 0} Λ j ⋙
-        (etaleModuleInverseImage.{u, 0} Λ φ).mapDerivedCategoryPlus :=
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, 0} Λ φ)) :=
   Stacks.Cohomology.BoundedBelowComplexes.derivedBaseChangePlusIso
     (etaleModuleInverseImage.{u, 0} Λ g') (etaleModuleInverseImage.{u, 0} Λ φ)
     (etaleModuleExtensionByZero.{u, 0} Λ j) (etaleModuleExtensionByZero.{u, 0} Λ j')
     (etaleModuleInverseImageExtensionByZeroIso.{u, 0} Λ hc)
-    (fun _ _ => Functor.rightAcyclic_of_exact _ _)
+    (fun _ _ => CategoryTheory.Functor.rightAcyclic_of_exact _ _)
 
 /-- The inverse of `etaleModuleDerivedExtensionByZeroCubeIso` is the base change map of the
 inverse of the underived isomorphism. -/
@@ -83,8 +83,8 @@ variable {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y} {f' : X' ⟶ Y'} {g : Y' ⟶ Y} 
 with `j' ≫ φ = g' ≫ j` cartesian and `f̄' ≫ g = φ ≫ f̄`, the base change map
 `g⁻¹ Rf̄_* j_! ⟶ Rf̄'_* φ⁻¹ j_!` followed by `Rf̄'_*` of the inverse of
 `(g')⁻¹ ∘ j'_! ≅ φ⁻¹ ∘ j_!`. -/
-def derivedLowerShriekBaseChangeCube (j : CompactificationOf (Over.mk f))
-    (j' : CompactificationOf (Over.mk f')) (φ : j'.space ⟶ j.space)
+def derivedLowerShriekBaseChangeCube (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
+    (j' : AlgebraicGeometry.CompactificationOf (Over.mk f')) (φ : j'.space ⟶ j.space)
     (hc : IsPullback g' j'.immersion j.immersion φ) (w : j'.toBase ≫ g = φ ≫ j.toBase) :
     derivedLowerShriek.{u, 0} f j Λ ⋙ etaleModuleDerivedInverseImagePlus.{u, 0} Λ g ⟶
       etaleModuleDerivedInverseImagePlus.{u, 0} Λ g' ⋙ derivedLowerShriek.{u, 0} f' j' Λ :=
@@ -96,7 +96,7 @@ def derivedLowerShriekBaseChangeCube (j : CompactificationOf (Over.mk f))
 /-- The base change map of `Stacks.EtaleCohomology.derivedLowerShriekBaseChange` is that of the
 cube of the base change of the compactification. -/
 theorem derivedLowerShriekBaseChange_eq_cube (sq : IsPullback g' f' f g)
-    (j : CompactificationOf (Over.mk f)) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     derivedLowerShriekBaseChange.{u, 0} Λ sq j =
       derivedLowerShriekBaseChangeCube Λ j (j.baseChange sq) (pullback.fst j.toBase g)
         (j.isPullback_baseChange sq) pullback.condition.symm :=
@@ -115,13 +115,13 @@ theorem rightDerivedFunctorPlusIsoOfCompIso_eq {C D E : Type*} [Category* C] [Ca
     [HasDerivedCategory D] [HasDerivedCategory E] [EnoughInjectives C] [EnoughInjectives D]
     (F : C ⥤ D) (G : D ⥤ E) (H : C ⥤ E) [F.Additive] [G.Additive] [H.Additive]
     (e : F ⋙ G ≅ H) :
-    rightDerivedFunctorPlusIsoOfCompIso F G H e = Functor.rightDerivedFunctorPlusNatIso e := by
-  have : mapHomotopyCategoryPlusIsoOfCompIso F G H e = Functor.mapHomotopyCategoryPlusNatIso e := by
+    rightDerivedFunctorPlusIsoOfCompIso F G H e = CategoryTheory.Functor.rightDerivedFunctorPlusNatIso e := by
+  have : mapHomotopyCategoryPlusIsoOfCompIso F G H e = CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso e := by
     refine Iso.ext (NatTrans.ext (funext fun K => ?_))
     apply (HomotopyCategory.Plus.ι E).map_injective
     change 𝟙 _ ≫ (Functor.mapHomotopyCategoryCompIso e (ComplexShape.up ℤ)).hom.app K.obj =
         (NatTrans.mapHomotopyCategory e.hom (ComplexShape.up ℤ)).app K.obj
-    rw [Category.id_comp, Functor.mapHomotopyCategoryCompIso_hom_app_eq]
+    rw [Category.id_comp, CategoryTheory.Functor.mapHomotopyCategoryCompIso_hom_app_eq]
   rw [rightDerivedFunctorPlusIsoOfCompIso, this]
   rfl
 
@@ -136,12 +136,12 @@ variable {A B C A' B' C' : Scheme.{u}} (p : A ⟶ B) (q : B ⟶ C) (pq : A ⟶ C
 private theorem etaleModuleDerivedBaseChange_comp_aux :
     etaleModuleDerivedBaseChange.{u, 0} Λ pq pq' φC φA wpq ≫
         Functor.whiskerLeft (etaleModuleDerivedInverseImagePlus.{u, 0} Λ φA)
-          ((Functor.rightDerivedFunctorPlusNatIso
+          ((CategoryTheory.Functor.rightDerivedFunctorPlusNatIso
             (etaleModuleDirectImageComp.{u, 0} Λ p' q' pq' hpq')).inv ≫
-            Functor.rightDerivedFunctorPlusComp _ _) =
-      Functor.whiskerRight ((Functor.rightDerivedFunctorPlusNatIso
+            CategoryTheory.Functor.rightDerivedFunctorPlusComp _ _) =
+      Functor.whiskerRight ((CategoryTheory.Functor.rightDerivedFunctorPlusNatIso
             (etaleModuleDirectImageComp.{u, 0} Λ p q pq hpq)).inv ≫
-            Functor.rightDerivedFunctorPlusComp _ _)
+            CategoryTheory.Functor.rightDerivedFunctorPlusComp _ _)
           (etaleModuleDerivedInverseImagePlus.{u, 0} Λ φC) ≫
         (Functor.associator _ _ _).hom ≫
         Functor.whiskerLeft (etaleModuleDerivedDirectImage.{u, 0} Λ p)
@@ -155,11 +155,11 @@ private theorem etaleModuleDerivedBaseChange_comp_aux :
   have d3 := derivedBaseChangePlus_natIso (etaleModuleInverseImage.{u, 0} Λ φC)
     (etaleModuleInverseImage.{u, 0} Λ φA) _ _ _ _
     (etaleModuleBaseChange_pasteV Λ p q pq hpq p' q' pq' hpq' φA φB φC wp wq wpq)
-  have d3' := congrArg (fun t => Functor.whiskerRight (Functor.rightDerivedFunctorPlusNatIso
+  have d3' := congrArg (fun t => Functor.whiskerRight (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso
       (etaleModuleDirectImageComp.{u, 0} Λ p q pq hpq)).inv
-      (etaleModuleInverseImage.{u, 0} Λ φC).mapDerivedCategoryPlus ≫ t ≫
-      Functor.whiskerLeft (etaleModuleInverseImage.{u, 0} Λ φA).mapDerivedCategoryPlus
-        (Functor.rightDerivedFunctorPlusNatIso (etaleModuleDirectImageComp.{u, 0} Λ
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, 0} Λ φC)) ≫ t ≫
+      Functor.whiskerLeft (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, 0} Λ φA))
+        (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso (etaleModuleDirectImageComp.{u, 0} Λ
           p' q' pq' hpq')).inv) d3
   simp only [← Category.assoc, ← Functor.whiskerRight_comp, Iso.inv_hom_id,
     Functor.whiskerRight_id', Category.id_comp] at d3'
@@ -190,7 +190,7 @@ theorem etaleModuleDerivedBaseChange_comp :
         (Functor.associator _ _ _).hom := by
   dsimp only [etaleModuleDerivedDirectImageComp, rightDerivedFunctorPlusCompIsoOfIso]
   simp only [rightDerivedFunctorPlusIsoOfCompIso_eq, Iso.trans_hom, Iso.symm_hom,
-    Functor.rightDerivedFunctorPlusCompIso_hom]
+    CategoryTheory.Functor.rightDerivedFunctorPlusCompIso_hom]
   exact etaleModuleDerivedBaseChange_comp_aux Λ p q pq hpq p' q' pq' hpq' φA φB φC wp wq wpq
 
 end VerticalDirectImage
@@ -232,11 +232,11 @@ end Chain
 section Naturality
 
 variable {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y} {f' : X' ⟶ Y'} {g : Y' ⟶ Y} {g' : X' ⟶ X}
-  {j₁ j₂ : CompactificationOf (Over.mk f)} {j₁' j₂' : CompactificationOf (Over.mk f')}
+  {j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk f)} {j₁' j₂' : AlgebraicGeometry.CompactificationOf (Over.mk f')}
   (ψ : j₁ ⟶ j₂) (ψ' : j₁' ⟶ j₂') (φ₁ : j₁'.space ⟶ j₁.space) (φ₂ : j₂'.space ⟶ j₂.space)
   (hc₁ : IsPullback g' j₁'.immersion j₁.immersion φ₁)
   (hc₂ : IsPullback g' j₂'.immersion j₂.immersion φ₂)
-  (wp : CompactificationOf.Hom.map ψ' ≫ φ₂ = φ₁ ≫ CompactificationOf.Hom.map ψ)
+  (wp : AlgebraicGeometry.CompactificationOf.Hom.map ψ' ≫ φ₂ = φ₁ ≫ AlgebraicGeometry.CompactificationOf.Hom.map ψ)
 
 /-- **The map of [Stacks, Tag 0F7G] commutes with base change**, on `D⁺`: for a cube of
 compactifications through two morphisms of compactifications, the base change of the map
@@ -246,26 +246,26 @@ underived compatibility `hθ`. -/
 theorem derivedRefinementComparison_baseChange
     (hθ : Functor.whiskerRight (refinementIso Λ ψ).hom (etaleModuleInverseImage.{u, 0} Λ φ₂) ≫
         pasteV (etaleModuleInverseImageExtensionByZeroIso.{u, 0} Λ hc₁).inv
-          (etaleModuleBaseChange Λ (CompactificationOf.Hom.map ψ)
-            (CompactificationOf.Hom.map ψ') φ₂ φ₁ wp) =
+          (etaleModuleBaseChange Λ (AlgebraicGeometry.CompactificationOf.Hom.map ψ)
+            (AlgebraicGeometry.CompactificationOf.Hom.map ψ') φ₂ φ₁ wp) =
       (etaleModuleInverseImageExtensionByZeroIso.{u, 0} Λ hc₂).inv ≫
         Functor.whiskerLeft (etaleModuleInverseImage.{u, 0} Λ g') (refinementIso Λ ψ').hom) :
     Functor.whiskerRight (derivedRefinementComparison Λ ψ)
         (etaleModuleDerivedInverseImagePlus.{u, 0} Λ φ₂) ≫
       (Functor.associator _ _ _).hom ≫
       Functor.whiskerLeft (etaleModuleDerivedExtensionByZero.{u, 0} Λ j₁.immersion)
-        (etaleModuleDerivedBaseChange.{u, 0} Λ (CompactificationOf.Hom.map ψ)
-          (CompactificationOf.Hom.map ψ') φ₂ φ₁ wp) ≫
+        (etaleModuleDerivedBaseChange.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Hom.map ψ)
+          (AlgebraicGeometry.CompactificationOf.Hom.map ψ') φ₂ φ₁ wp) ≫
       (Functor.associator _ _ _).inv ≫
       Functor.whiskerRight (etaleModuleDerivedExtensionByZeroCubeIso Λ hc₁).inv
-        (etaleModuleDerivedDirectImage.{u, 0} Λ (CompactificationOf.Hom.map ψ')) ≫
+        (etaleModuleDerivedDirectImage.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Hom.map ψ')) ≫
       (Functor.associator _ _ _).hom =
     (etaleModuleDerivedExtensionByZeroCubeIso Λ hc₂).inv ≫
       Functor.whiskerLeft (etaleModuleDerivedInverseImagePlus.{u, 0} Λ g')
         (derivedRefinementComparison Λ ψ') := by
   have d1 := derivedBaseChangePlus_pasteV
     (etaleModuleInverseImageExtensionByZeroIso.{u, 0} Λ hc₁).inv
-    (etaleModuleBaseChange Λ (CompactificationOf.Hom.map ψ) (CompactificationOf.Hom.map ψ')
+    (etaleModuleBaseChange Λ (AlgebraicGeometry.CompactificationOf.Hom.map ψ) (AlgebraicGeometry.CompactificationOf.Hom.map ψ')
       φ₂ φ₁ wp)
   have d3 := derivedBaseChangePlus_natIso (etaleModuleInverseImage.{u, 0} Λ φ₂)
     (etaleModuleInverseImage.{u, 0} Λ g') (refinementIso Λ ψ) (refinementIso Λ ψ') _ _ hθ
@@ -289,16 +289,16 @@ theorem derivedBaseComparison_baseChange (w₁ : j₁'.toBase ≫ g = φ₁ ≫ 
       Functor.whiskerRight (derivedBaseComparison Λ ψ)
           (etaleModuleDerivedInverseImagePlus.{u, 0} Λ g) ≫
         (Functor.associator _ _ _).hom ≫
-        Functor.whiskerLeft (etaleModuleDerivedDirectImage.{u, 0} Λ (CompactificationOf.Hom.map ψ))
+        Functor.whiskerLeft (etaleModuleDerivedDirectImage.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Hom.map ψ))
           (etaleModuleDerivedBaseChange.{u, 0} Λ j₂.toBase j₂'.toBase g φ₂ w₂) ≫
         (Functor.associator _ _ _).inv ≫
-        Functor.whiskerRight (etaleModuleDerivedBaseChange.{u, 0} Λ (CompactificationOf.Hom.map ψ)
-            (CompactificationOf.Hom.map ψ') φ₂ φ₁ wp)
+        Functor.whiskerRight (etaleModuleDerivedBaseChange.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Hom.map ψ)
+            (AlgebraicGeometry.CompactificationOf.Hom.map ψ') φ₂ φ₁ wp)
           (etaleModuleDerivedDirectImage.{u, 0} Λ j₂'.toBase) ≫
         (Functor.associator _ _ _).hom := by
   dsimp only [derivedBaseComparison]
-  exact etaleModuleDerivedBaseChange_comp_aux Λ _ _ _ (CompactificationOf.map_comp_toBase ψ).symm
-    _ _ _ (CompactificationOf.map_comp_toBase ψ').symm φ₁ φ₂ g wp w₂ w₁
+  exact etaleModuleDerivedBaseChange_comp_aux Λ _ _ _ (AlgebraicGeometry.CompactificationOf.map_comp_toBase ψ).symm
+    _ _ _ (AlgebraicGeometry.CompactificationOf.map_comp_toBase ψ').symm φ₁ φ₂ g wp w₂ w₁
 
 /-- **The base change map of a cube is natural in morphisms of compactifications**
 ([Stacks, Tag 0F7L], independence of the compactification): along morphisms `ψ : j₁ ⟶ j₂` and
@@ -309,8 +309,8 @@ theorem derivedLowerShriekBaseChangeCube_hom (w₁ : j₁'.toBase ≫ g = φ₁ 
     (w₂ : j₂'.toBase ≫ g = φ₂ ≫ j₂.toBase)
     (hθ : Functor.whiskerRight (refinementIso Λ ψ).hom (etaleModuleInverseImage.{u, 0} Λ φ₂) ≫
         pasteV (etaleModuleInverseImageExtensionByZeroIso.{u, 0} Λ hc₁).inv
-          (etaleModuleBaseChange Λ (CompactificationOf.Hom.map ψ)
-            (CompactificationOf.Hom.map ψ') φ₂ φ₁ wp) =
+          (etaleModuleBaseChange Λ (AlgebraicGeometry.CompactificationOf.Hom.map ψ)
+            (AlgebraicGeometry.CompactificationOf.Hom.map ψ') φ₂ φ₁ wp) =
       (etaleModuleInverseImageExtensionByZeroIso.{u, 0} Λ hc₂).inv ≫
         Functor.whiskerLeft (etaleModuleInverseImage.{u, 0} Λ g') (refinementIso Λ ψ').hom) :
     Functor.whiskerRight (derivedLowerShriekHom Λ ψ)
@@ -350,8 +350,8 @@ section Horizontal
 
 variable {X Y X' Y' X'' Y'' : Scheme.{u}} {f : X ⟶ Y} {f' : X' ⟶ Y'} {f'' : X'' ⟶ Y''}
   {g₁ : Y' ⟶ Y} {g₁' : X' ⟶ X} {g₂ : Y'' ⟶ Y'} {g₂' : X'' ⟶ X'}
-  (j : CompactificationOf (Over.mk f)) (j' : CompactificationOf (Over.mk f'))
-  (j'' : CompactificationOf (Over.mk f'')) (φ₁ : j'.space ⟶ j.space) (φ₂ : j''.space ⟶ j'.space)
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (j' : AlgebraicGeometry.CompactificationOf (Over.mk f'))
+  (j'' : AlgebraicGeometry.CompactificationOf (Over.mk f'')) (φ₁ : j'.space ⟶ j.space) (φ₂ : j''.space ⟶ j'.space)
   (hc₁ : IsPullback g₁' j'.immersion j.immersion φ₁)
   (hc₂ : IsPullback g₂' j''.immersion j'.immersion φ₂)
   (w₁ : j'.toBase ≫ g₁ = φ₁ ≫ j.toBase) (w₂ : j''.toBase ≫ g₂ = φ₂ ≫ j'.toBase)
@@ -374,7 +374,7 @@ theorem derivedLowerShriekBaseChangeCube_comp
       (etaleModuleInverseImageExtensionByZeroIso.{u, 0} Λ (hc₂.paste_horiz hc₁)).inv) :
     derivedLowerShriekBaseChangeCube Λ j j'' (φ₂ ≫ φ₁) (hc₂.paste_horiz hc₁) w₁₂ =
       Functor.whiskerLeft (derivedLowerShriek.{u, 0} f j Λ)
-          (Functor.mapDerivedCategoryPlusCompIsoh
+          (CategoryTheory.Functor.mapDerivedCategoryPlusCompIsoh
             (etaleModuleInverseImageCompIso.{u, 0} Λ g₂ g₁).symm).inv ≫
         (Functor.associator _ _ _).inv ≫
         Functor.whiskerRight (derivedLowerShriekBaseChangeCube Λ j j' φ₁ hc₁ w₁)
@@ -383,7 +383,7 @@ theorem derivedLowerShriekBaseChangeCube_comp
         Functor.whiskerLeft (etaleModuleDerivedInverseImagePlus.{u, 0} Λ g₁')
           (derivedLowerShriekBaseChangeCube Λ j' j'' φ₂ hc₂ w₂) ≫
         (Functor.associator _ _ _).inv ≫
-        Functor.whiskerRight (Functor.mapDerivedCategoryPlusCompIsoh
+        Functor.whiskerRight (CategoryTheory.Functor.mapDerivedCategoryPlusCompIsoh
             (etaleModuleInverseImageCompIso.{u, 0} Λ g₂' g₁').symm).hom
           (derivedLowerShriek.{u, 0} f'' j'' Λ) := by
   have e1 := derivedBaseChangePlus_pasteH
@@ -411,7 +411,7 @@ theorem derivedLowerShriekBaseChangeCube_comp
     NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app, Functor.map_comp,
     Category.assoc, Functor.comp_obj]
   refine cube_comp_chain _ _ _ _ _ _ ((etaleModuleDerivedDirectImage.{u, 0} Λ j''.toBase).map
-    ((Functor.mapDerivedCategoryPlusCompIsoh
+    ((CategoryTheory.Functor.mapDerivedCategoryPlusCompIsoh
       (etaleModuleInverseImageCompIso.{u, 0} Λ φ₂ φ₁).symm).inv.app
         ((etaleModuleDerivedExtensionByZero.{u, 0} Λ j.immersion).obj K))) _ _ _ _ _ k1 ?_ n ?_
   · rw [k2, Functor.map_comp, Functor.map_comp, Functor.map_comp]

@@ -52,8 +52,8 @@ variable {H P : Scheme.{u}} (f : H ⟶ P) (m : ℕ)
 /-- **`f : H ⟶ P` is Zariski-locally on `P` the projective space `ℙᵐ`**: every point of `P` has
 an open neighbourhood `V` with an isomorphism `f⁻¹V ≅ ℙᵐ_V` over `V`. -/
 def IsLocallyProjectiveSpace : Prop :=
-  ∀ y : P, ∃ (V : P.Opens) (_ : y ∈ V) (e : (f ⁻¹ᵁ V).toScheme ≅ projectiveSpaceOver m V.toScheme),
-    e.hom ≫ (projectiveSpaceOver m V.toScheme ↘ V.toScheme) = f ∣_ V
+  ∀ y : P, ∃ (V : P.Opens) (_ : y ∈ V) (e : (f ⁻¹ᵁ V).toScheme ≅ AlgebraicGeometry.projectiveSpaceOver m V.toScheme),
+    e.hom ≫ (AlgebraicGeometry.projectiveSpaceOver m V.toScheme ↘ V.toScheme) = f ∣_ V
 
 variable {f m}
 
@@ -61,7 +61,7 @@ variable {f m}
 `ℙᵐ_V ⟶ V` holds for a morphism which is Zariski-locally on the target the projective space. -/
 private theorem IsLocallyProjectiveSpace.morphismProperty
     (hbundle : IsLocallyProjectiveSpace f m) (Q : MorphismProperty Scheme.{u})
-    [IsZariskiLocalAtTarget Q] (hQ : ∀ V : Scheme.{u}, Q (projectiveSpaceOver m V ↘ V)) : Q f := by
+    [IsZariskiLocalAtTarget Q] (hQ : ∀ V : Scheme.{u}, Q (AlgebraicGeometry.projectiveSpaceOver m V ↘ V)) : Q f := by
   refine IsZariskiLocalAtTarget.of_forall_exists_morphismRestrict fun y => ?_
   obtain ⟨V, hyV, e, he⟩ := hbundle y
   exact ⟨V, hyV, he ▸ (Q.cancel_left_of_respectsIso e.hom _).mpr (hQ _)⟩
@@ -71,7 +71,7 @@ theorem IsLocallyProjectiveSpace.flat
     (hbundle : IsLocallyProjectiveSpace f m) :
     Flat f :=
   have := isZariskiLocalAtTarget_flat.{u}
-  hbundle.morphismProperty @Flat fun V => flat_projectiveSpaceOver m V
+  hbundle.morphismProperty @Flat fun V => AlgebraicGeometry.flat_projectiveSpaceOver m V
 
 /-- **A morphism which is Zariski-locally on the target a projective space is surjective**: the
 fibre over a point of a chart `V` is the fibre of `ℙᵐ_V ⟶ V`, which is nonempty. -/
@@ -79,7 +79,7 @@ theorem IsLocallyProjectiveSpace.surjective (hbundle : IsLocallyProjectiveSpace 
     Surjective f := by
   refine ⟨fun y => ?_⟩
   obtain ⟨V, hyV, e, he⟩ := hbundle y
-  obtain ⟨z, hz⟩ := (projectiveSpaceOver.surjective m V.toScheme).surj ⟨y, hyV⟩
+  obtain ⟨z, hz⟩ := (AlgebraicGeometry.projectiveSpaceOver.surjective m V.toScheme).surj ⟨y, hyV⟩
   refine ⟨(f ⁻¹ᵁ V).ι (e.inv z), ?_⟩
   rw [← Scheme.Hom.comp_apply, ← morphismRestrict_ι, ← he, Scheme.Hom.comp_apply,
     ← Scheme.Hom.comp_apply e.inv, Iso.inv_hom_id_assoc, hz]
@@ -91,19 +91,19 @@ theorem IsLocallyProjectiveSpace.locallyOfFiniteType
     (hbundle : IsLocallyProjectiveSpace f m) :
     LocallyOfFiniteType f :=
   have := isZariskiLocalAtTarget_locallyOfFiniteType.{u}
-  hbundle.morphismProperty @LocallyOfFiniteType fun V => locallyOfFiniteType_projectiveSpaceOver m V
+  hbundle.morphismProperty @LocallyOfFiniteType fun V => AlgebraicGeometry.locallyOfFiniteType_projectiveSpaceOver m V
 
 /-- **A morphism which is Zariski-locally on the target a projective space `ℙᵐ` has relative
 dimension `m`**: every nonempty fibre is equidimensional of dimension `m`. -/
 theorem IsLocallyProjectiveSpace.relativeDimension
     (hbundle : IsLocallyProjectiveSpace f m) :
     haveI := hbundle.locallyOfFiniteType
-    RelativeDimension f m := by
+    AlgebraicGeometry.RelativeDimension f m := by
   have := hbundle.locallyOfFiniteType
-  refine relativeDimension_of_forall_exists_morphismRestrict f fun y => ?_
+  refine AlgebraicGeometry.relativeDimension_of_forall_exists_morphismRestrict f fun y => ?_
   obtain ⟨V, hyV, e, he⟩ := hbundle y
-  exact ⟨V, hyV, inferInstance, relativeDimension_of_iso_over e _ _ he
-    (relativeDimension_projectiveSpaceOver m V.toScheme)⟩
+  exact ⟨V, hyV, inferInstance, AlgebraicGeometry.relativeDimension_of_iso_over e _ _ he
+    (AlgebraicGeometry.relativeDimension_projectiveSpaceOver m V.toScheme)⟩
 
 end Stacks.ProjectiveBundle
 

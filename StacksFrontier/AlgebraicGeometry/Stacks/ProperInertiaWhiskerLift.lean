@@ -49,9 +49,10 @@ instances.
 * [Stacks Project, Tag 050Q](https://stacks.math.columbia.edu/tag/050Q)
 * [Stacks Project, Tag 004B](https://stacks.math.columbia.edu/tag/004B)
 -/
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Bicategory
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 attribute [local implicit_reducible] CategoryTheory.Bicategory.InducedBicategory
   CategoryTheory.BasedCategory.ofFunctor
@@ -75,12 +76,12 @@ theorem exists_lift_of_isProper {U V : BigFppfOver B S hS} (j : V ⟶ U)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (p : X ⟶ Y) (hp : Space.IsProper B S hS p)
-    (x : yoneda.obj V ⟶ X) (y : yoneda.obj U ⟶ Y)
-    (hxy : x ≫ p = yoneda.map j ≫ y) :
-    ∃ l : yoneda.obj U ⟶ X, yoneda.map j ≫ l = x ∧ l ≫ p = y := by
+    (x : CategoryTheory.yoneda.obj V ⟶ X) (y : CategoryTheory.yoneda.obj U ⟶ Y)
+    (hxy : x ≫ p = CategoryTheory.yoneda.map j ≫ y) :
+    ∃ l : CategoryTheory.yoneda.obj U ⟶ X, CategoryTheory.yoneda.map j ≫ l = x ∧ l ≫ p = y := by
   have hcont : ∀ (T : BigFppfOver B S hS) (A : CommRingCat.{u}),
       ((BigFppfOver.toScheme B S hS).obj T ≅ Spec A) → B.Contains (Spec A) := fun T A e => by
-    change (Spec A).size < B.cutoff
+    change (AlgebraicGeometry.Scheme.size (Spec A)) < B.cutoff
     rw [← Scheme.size_congr e]
     exact T.left.property
   have hR := hcont U _ eU
@@ -116,26 +117,26 @@ theorem exists_lift_of_isProper {U V : BigFppfOver B S hS} (j : V ⟶ U)
       ring_mem := hR
       field_mem := hK
       base := base
-      generic := yoneda.map iK.hom ≫ x
-      special := yoneda.map iR.hom ≫ y
+      generic := CategoryTheory.yoneda.map iK.hom ≫ x
+      special := CategoryTheory.yoneda.map iR.hom ≫ y
       comm := by
-        change (yoneda.map iK.hom ≫ x) ≫ p =
-          yoneda.map j₀ ≫ yoneda.map iR.hom ≫ y
-        rw [Category.assoc, hxy, ← Category.assoc, ← yoneda.map_comp, hj₀,
-          yoneda.map_comp, Category.assoc] }
+        change (CategoryTheory.yoneda.map iK.hom ≫ x) ≫ p =
+          CategoryTheory.yoneda.map j₀ ≫ CategoryTheory.yoneda.map iR.hom ≫ y
+        rw [Category.assoc, hxy, ← Category.assoc, ← CategoryTheory.yoneda.map_comp, hj₀,
+          CategoryTheory.yoneda.map_comp, Category.assoc] }
   obtain ⟨⟨l⟩, -⟩ :=
     (Space.isProper_iff_forall_unique_lift_of_isFiniteType_of_isQuasiSeparated hX hY p
       hp.2.1 (Space.isQuasiSeparated_of_isSeparated B S hS hp.1)).mp hp q
-  refine ⟨yoneda.map iR.inv ≫ l.map, ?_, ?_⟩
-  · apply ((yoneda.mapIso iK).cancel_iso_hom_left _ _).mp
-    rw [Functor.mapIso_hom, ← Category.assoc, ← yoneda.map_comp, hj₀, yoneda.map_comp]
+  refine ⟨CategoryTheory.yoneda.map iR.inv ≫ l.map, ?_, ?_⟩
+  · apply ((CategoryTheory.yoneda.mapIso iK).cancel_iso_hom_left _ _).mp
+    rw [Functor.mapIso_hom, ← Category.assoc, ← CategoryTheory.yoneda.map_comp, hj₀, CategoryTheory.yoneda.map_comp]
     have hl := l.generic_comm
-    change yoneda.map j₀ ≫ l.map = yoneda.map iK.hom ≫ x at hl
-    simpa only [Category.assoc, ← yoneda.map_comp_assoc, Iso.hom_inv_id,
+    change CategoryTheory.yoneda.map j₀ ≫ l.map = CategoryTheory.yoneda.map iK.hom ≫ x at hl
+    simpa only [Category.assoc, ← CategoryTheory.yoneda.map_comp_assoc, Iso.hom_inv_id,
       CategoryTheory.Functor.map_id, Category.id_comp, Category.comp_id] using hl
   · rw [Category.assoc, l.special_comm]
-    change yoneda.map iR.inv ≫ yoneda.map iR.hom ≫ y = y
-    simp [← yoneda.map_comp_assoc]
+    change CategoryTheory.yoneda.map iR.inv ≫ CategoryTheory.yoneda.map iR.hom ≫ y = y
+    simp [← CategoryTheory.yoneda.map_comp_assoc]
 
 /-- **The relocalised form of `AlgebraicGeometry.Stack.exists_lift_of_isProper`.** If the algebraic
 space `F` over the slice at `U` represents a proper morphism over `U`, and `F` has a section over
@@ -161,9 +162,9 @@ theorem exists_section_of_isProper {U V : BigFppfOver B S hS} (j : V ⟶ U)
   let G := spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom
   let i := (spacesOverSmallerBaseFunctorForgetIso B U.left.obj S U.left.property hS U.hom).app A
   let p := (algebraicSpaceMap B S hS U (G.obj A)).hom
-  let s₀ : ((OverShriek.relocalizePresheafFunctor U.hom).obj F).obj (.op V) := ⟨⟨j.left, s⟩, j.w⟩
-  let x : yoneda.obj V ⟶ (G.obj A).obj.left := yonedaEquiv.symm (i.inv.app _ s₀)
-  have hx : x ≫ p = yoneda.map j := by
+  let s₀ : ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj F).obj (.op V) := ⟨⟨j.left, s⟩, j.w⟩
+  let x : CategoryTheory.yoneda.obj V ⟶ (G.obj A).obj.left := yonedaEquiv.symm (i.inv.app _ s₀)
+  have hx : x ≫ p = CategoryTheory.yoneda.map j := by
     apply yonedaEquiv.injective
     change p.app (.op V) ((G.obj A).obj.left.map (𝟙 V).op (i.inv.app (.op V) s₀)) = j
     rw [op_id, CategoryTheory.Functor.map_id]
@@ -183,7 +184,7 @@ theorem exists_section_of_isProper {U V : BigFppfOver B S hS} (j : V ⟶ U)
     simp only [t₀, Iso.hom_inv_id_app_apply] at ht
     exact ht.symm.trans hp'
   have htbase : t₀.val.1 = 𝟙 U.left := congrArg (fun k => k.left) ht
-  have hext : ((OverShriek.relocalizePresheafFunctor U.hom).obj F).map j.op t₀ = s₀ := by
+  have hext : ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj F).map j.op t₀ = s₀ := by
     have hl' := congrArg (fun η => η.app (.op V) (𝟙 V)) hl
     change l.app (.op V) (𝟙 V ≫ j) = x.app (.op V) (𝟙 V) at hl'
     rw [Category.id_comp] at hl'
@@ -206,7 +207,7 @@ theorem exists_section_of_isProper {U V : BigFppfOver B S hS} (j : V ⟶ U)
     F.map (Over.homMk j.left rfl :
       Over.mk (j.left ≫ 𝟙 U.left) ⟶ Over.mk (𝟙 U.left)).op t⟩ :
       Σ χ : V.left ⟶ U.left, F.obj (.op (Over.mk χ))) = ⟨j.left, s⟩ at hh
-  have hkey := OverShriek.sigmaMk_eq F t
+  have hkey := CategoryTheory.OverShriek.sigmaMk_eq F t
     (Over.homMk j.left rfl : Over.mk (j.left ≫ 𝟙 U.left) ⟶ Over.mk (𝟙 U.left))
     (Over.homMk j.left (Category.comp_id _) : Over.mk j.left ⟶ Over.mk (𝟙 U.left)) rfl
   obtain ⟨-, h2⟩ := Sigma.mk.inj_iff.mp (hkey.symm.trans hh)
@@ -234,12 +235,12 @@ represented fibred category over the given morphism of the base.** -/
 theorem exists_extension_of_presheaf_section
     {C : Type (u + 1)} [Category.{u} C] {Z : Type (u + 1)} [Category.{u} Z]
     (p : Z ⥤ C) (F : Cᵒᵖ ⥤ Type u)
-    (e : StacksRepresentableCFG.EquivalenceOver p (presheafOfCategories (F ⋙ typeToCat)).p)
+    (e : StacksRepresentableCFG.EquivalenceOver p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (z : Z) {T : C} (j : p.obj z ⟶ T) (t : F.obj (Opposite.op T))
     (ht : F.map j.op t =
       F.map (eqToHom (Functor.congr_obj e.hom.w z).symm).op (e.hom.functor.obj z).fiber.as) :
     ∃ (z' : Z) (_ : z ⟶ z'), p.obj z' = T := by
-  let zF : (presheafOfCategories (F ⋙ typeToCat)).obj := ⟨T, Discrete.mk t⟩
+  let zF : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj := ⟨T, Discrete.mk t⟩
   let τ : e.hom.functor.obj z ⟶ zF :=
     { base := eqToHom (Functor.congr_obj e.hom.w z) ≫ j
       fiber := eqToHom (by
@@ -249,12 +250,12 @@ theorem exists_extension_of_presheaf_section
         rw [op_comp, F.map_comp, types_comp_apply, ht]
         exact ((map_op_eqToHom_comp F _ _ _).trans
           (map_op_eqToHom_self F _ (e.hom.functor.obj z).fiber.as)).symm) }
-  have hτ : (presheafOfCategories (F ⋙ typeToCat)).p.IsHomLift j τ :=
+  have hτ : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p.IsHomLift j τ :=
     IsHomLift.of_fac' _ j τ (Functor.congr_obj e.hom.w z) rfl (by
       change _ ≫ j = _ ≫ j ≫ 𝟙 T
       simp)
   have hmap : p.IsHomLift j (e.inv.functor.map τ) :=
-    Functor.isHomLift_map_of_comp_eq e.inv.w j τ
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq e.inv.w j τ
   have hu := e.isHomLift_unitIso_hom_app z
   have hlift : p.IsHomLift j (e.unitIso.hom.app z ≫ e.inv.functor.map τ) :=
     IsHomLift.comp_lift_id_left p j (e.inv.functor.map τ) (e.unitIso.hom.app z)
@@ -267,7 +268,7 @@ over the whole spectrum, when the 1-morphism is proper and representable by alge
 That is, a point `q` of the base change along `y` lying over the generic point admits a morphism
 `q ⟶ q'` to a point `q'` lying over the unit object. -/
 theorem exists_extension_in_represented_fiber
-    {𝒜 ℬ : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (g : 𝒜 ⟶ ℬ)
+    {𝒜 ℬ : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (g : 𝒜 ⟶ ℬ)
     (hg : IsProper B S hS g) (hrep : IsRepresentableByAlgebraicSpaces B S hS g.hom)
     {W V : BigFppfOver B S hS} (inc : V ⟶ W)
     (R : Type u) [CommRing R] [IsDomain R] [ValuationRing R]
@@ -277,9 +278,9 @@ theorem exists_extension_in_represented_fiber
       eV.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap R (FractionRing R))) ≫ eW.inv)
     (y : BigFppfOver B W.left.obj W.left.property ⥤ ℬ.val.obj)
     (hy : y ⋙ ℬ.val.p = Over.map W.hom)
-    (q : TwoFibreProductOver (Over.map W.hom) 𝒜.val.p ℬ.val.p y g.hom.toFunctor)
+    (q : CategoryTheory.TwoFibreProductOver (Over.map W.hom) 𝒜.val.p ℬ.val.p y g.hom.toFunctor)
     (hq : q.x = Over.mk inc.left) :
-    ∃ (q' : TwoFibreProductOver (Over.map W.hom) 𝒜.val.p ℬ.val.p y g.hom.toFunctor)
+    ∃ (q' : CategoryTheory.TwoFibreProductOver (Over.map W.hom) 𝒜.val.p ℬ.val.p y g.hom.toFunctor)
       (_ : q ⟶ q'), q'.x = Over.mk (𝟙 W.left) := by
   obtain ⟨qb, qx, qy, qhx, qhy, qiso, qvert⟩ := q
   dsimp only at hq
@@ -367,11 +368,11 @@ theorem exists_whiskerLeft_of_isProper_inertiaProjection
     (congrArg (fun k => back ⋙ k) y.hom.w).trans (Over.iteratedSliceBackward_forget W)
   have hτ : 𝒴.val.val.p.IsHomLift (𝟙 V) (τ.hom.toNatTrans.app V₀) := τ.hom.isHomLift' V₀
   have hτiso : IsIso (τ.hom.toNatTrans.app V₀) :=
-    Functor.isIso_of_fiber_isGroupoid (𝒴.val.isFiberedInGroupoids.fiber_isGroupoid V)
+    CategoryTheory.Functor.isIso_of_fiber_isGroupoid (𝒴.val.isFiberedInGroupoids.fiber_isGroupoid V)
       (τ.hom.toNatTrans.app V₀) hτ
   let τAut : Aut (y.hom.obj (j.hom.obj V₀)) :=
     Aut.of (@asIso _ _ _ _ (τ.hom.toNatTrans.app V₀) hτiso)
-  let A : RelativeInertia 𝒴.val.val.p :=
+  let A : CategoryTheory.RelativeInertia 𝒴.val.val.p :=
     { obj := y.hom.obj (j.hom.obj V₀)
       auto := τAut
       cond := map_eq_id_of_isHomLift_id 𝒴.val.val.p (τ.hom.toNatTrans.app V₀) hτ }
@@ -402,8 +403,8 @@ theorem exists_whiskerLeft_of_isProper_inertiaProjection
   have hc : (schemeFibredCategory B S hS W).val.p.IsHomLift (𝟙 V) c.hom :=
     isHomLift_comp_id (schemeFibredCategory B S hS W).val.p c₀.hom (eqToHom hjobj.symm) hc₀ h₁
   have hc' : 𝒴.val.val.p.IsHomLift (𝟙 V) (y.hom.map c.hom) :=
-    Functor.isHomLift_map_of_comp_eq y.hom.w (𝟙 V) c.hom
-  let q : TwoFibreProductOver (Over.map W.hom) (inertia B S hS 𝒴.val).val.p 𝒴.val.val.p yf
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq y.hom.w (𝟙 V) c.hom
+  let q : CategoryTheory.TwoFibreProductOver (Over.map W.hom) (inertia B S hS 𝒴.val).val.p 𝒴.val.val.p yf
       π.hom.toFunctor :=
     { base := V
       x := Over.mk inc.left
@@ -447,7 +448,7 @@ theorem exists_whiskerLeft_of_isProper_inertiaProjection
     isHomLift_id_of_map_eq_id 𝒴.val.val.p au qy.cond qhy
   let E : y.hom.obj T₀ ≅ yf.obj (Over.mk (𝟙 W.left)) := y.hom.toFunctor.mapIso e
   have hE : 𝒴.val.val.p.IsHomLift (𝟙 W) E.hom :=
-    Functor.isHomLift_map_of_comp_eq y.hom.w (𝟙 W) e.hom
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq y.hom.w (𝟙 W) e.hom
   have hEinv : 𝒴.val.val.p.IsHomLift (𝟙 W) E.inv := isHomLift_id_inv 𝒴.val.val.p E hE
   have hδ₀ : 𝒴.val.val.p.IsHomLift (𝟙 W)
       (E.hom ≫ qiso.hom ≫ au ≫ qiso.inv ≫ E.inv) :=
@@ -479,7 +480,7 @@ theorem exists_whiskerLeft_of_isProper_inertiaProjection
   have hbt : b ≫ qiso.inv ≫ E.inv = t := by
     rw [← hb]
     simp [← reassoc_of% hDtDe]
-  refine CatFiberedInGroupoids.exists_whiskerLeft_of_unitHom inc hj τ
+  refine CategoryTheory.CatFiberedInGroupoids.exists_whiskerLeft_of_unitHom inc hj τ
     (E.hom ≫ qiso.hom ≫ au ≫ qiso.inv ≫ E.inv) hδ₀ (Eq.symm ?_)
   change t ≫ E.hom ≫ qiso.hom ≫ au ≫ qiso.inv ≫ E.inv = τ₀ ≫ t
   rw [← hbt]
@@ -488,3 +489,4 @@ theorem exists_whiskerLeft_of_isProper_inertiaProjection
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

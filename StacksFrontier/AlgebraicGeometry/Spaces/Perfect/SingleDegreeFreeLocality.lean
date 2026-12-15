@@ -25,6 +25,7 @@ module of rank `r` placed in degree `i` if and only if every point of `Y` lies i
   free charts of `E` pull back to free charts of `Lf^*E`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
@@ -32,15 +33,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- For `f` étale, the derived pullback of a module placed in degree `i` is its pullback placed
 in degree `i`. -/
@@ -204,3 +206,4 @@ theorem exists_isFreeOfRankInDegree_chart_of_mem_singleDegreeFreePoints {Y : Alg
 end AlgebraicGeometry.Space
 
 end
+end Stacks

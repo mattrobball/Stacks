@@ -25,46 +25,48 @@ dévissage is a one-step dévissage at the first of them.
 * [Stacks Project, Tag 05H8](https://stacks.math.columbia.edu/tag/05H8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace OneStepDevissageAt
 
 /-- Two points of the vertex of a pullback square agree if they have the same images over a point
 of the base along which the residue field map is an isomorphism. -/
-private theorem eq_of_isPullback_of_isIso_residueFieldMap {P A B S : Scheme.{u}}
+private theorem eq_of_isPullback_of_isIso_residueFieldMap {P A B S : AlgebraicGeometry.Scheme.{u}}
     {fst : P ⟶ A} {snd : P ⟶ B} {f : A ⟶ S} {g : B ⟶ S} (H : IsPullback fst snd f g)
     (x : A) (y : B) (hxy : f x = g y)
     (hfield : IsIso ((S.residueFieldCongr hxy.symm).inv ≫ g.residueFieldMap y)) (p q : P)
     (hp : fst p = x) (hq : snd p = y) (hp' : fst q = x) (hq' : snd q = y) : p = q := by
   have h₁ (r : P) : pullback.fst f g (H.isoPullback.hom r) = fst r := by
-    rw [← Scheme.Hom.comp_apply, H.isoPullback_hom_fst]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, H.isoPullback_hom_fst]
   have h₂ (r : P) : pullback.snd f g (H.isoPullback.hom r) = snd r := by
-    rw [← Scheme.Hom.comp_apply, H.isoPullback_hom_snd]
-  exact (Scheme.Hom.homeomorph H.isoPullback.hom).injective
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, H.isoPullback_hom_snd]
+  exact (AlgebraicGeometry.Scheme.Hom.homeomorph H.isoPullback.hom).injective
     (pullback_point_eq_of_isIso_residueFieldMap f g x y hxy hfield _ _
       ((h₁ p).trans hp) ((h₂ p).trans hq) ((h₁ q).trans hp') ((h₂ q).trans hq'))
 
 /-- The three distinguished points of a base-changed one-step dévissage exist and are unique:
 each of the three base-changed schemes has exactly one point lying both over the corresponding
 distinguished point of the original dévissage and over the new base point. -/
-theorem exists_unique_points_baseChange {X S S' : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
-    (x : X) [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
+theorem exists_unique_points_baseChange {X S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
+    (x : X) [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
     (D : OneStepDevissageAt f F x)
-    (s' : S') (h : S' ⟶ S) (hs : h s' = f x) [IsAffine S']
+    (s' : S') (h : S' ⟶ S) (hs : h s' = f x) [AlgebraicGeometry.IsAffine S']
     [IsIso ((S.residueFieldCongr hs).inv ≫ h.residueFieldMap s')]
     (B : OneStepDevissage.BaseChangeData f F (f x) s' h hs D.toOneStepDevissage) :
     letI := B.locallyOfFiniteType
     letI := B.quasicoherent
     letI := B.finiteType
-    ∃ (x' : ↥(pullback f h)) (z' : B.devissage.Z) (y' : B.devissage.Y),
+    ∃ (x' : ↥(Limits.pullback f h)) (z' : B.devissage.Z) (y' : B.devissage.Y),
       ((pullback.fst f h x' = x ∧ pullback.snd f h x' = s') ∧
-        ∀ w : ↥(pullback f h), pullback.fst f h w = x → pullback.snd f h w = s' → w = x') ∧
+        ∀ w : ↥(Limits.pullback f h), pullback.fst f h w = x → pullback.snd f h w = s' → w = x') ∧
       ((B.pZ z' = D.z ∧ (B.devissage.π ≫ B.devissage.g) z' = s') ∧
         ∀ w : B.devissage.Z, B.pZ w = D.z →
           (B.devissage.π ≫ B.devissage.g) w = s' → w = z') ∧
@@ -76,9 +78,9 @@ theorem exists_unique_points_baseChange {X S S' : Scheme.{u}} (f : X ⟶ S) (F :
   have hmap : IsIso (h.residueFieldMap s') :=
     IsIso.of_isIso_comp_left (S.residueFieldCongr hs).inv (h.residueFieldMap s')
   have hgyb : D.toOneStepDevissage.g D.y = h s' := D.g_y.trans hs.symm
-  obtain ⟨y', hpy, hgy'⟩ := Scheme.exists_preimage_of_isPullback B.y_square D.y s' hgyb
+  obtain ⟨y', hpy, hgy'⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback B.y_square D.y s' hgyb
   have hpiz : D.toOneStepDevissage.π D.z = B.pY y' := D.π_z.trans hpy.symm
-  obtain ⟨z', hpz, hpiz'⟩ := Scheme.exists_preimage_of_isPullback B.z_square D.z y' hpiz
+  obtain ⟨z', hpz, hpiz'⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback B.z_square D.z y' hpiz
   have hzs : (B.devissage.π ≫ B.devissage.g) z' = s' := by
     change B.devissage.g (B.devissage.π z') = s'
     rw [hpiz']; exact hgy'
@@ -99,7 +101,7 @@ theorem exists_unique_points_baseChange {X S S' : Scheme.{u}} (f : X ⟶ S) (F :
     intro w hw hws
     have hpyw : B.pY (B.devissage.π w) = D.y := by
       have hc := congrArg (fun k : B.devissage.Z ⟶ D.toOneStepDevissage.Y => k w) B.z_square.w
-      simpa [Scheme.Hom.comp_apply, hw, D.π_z] using hc.symm
+      simpa [AlgebraicGeometry.Scheme.Hom.comp_apply, hw, D.π_z] using hc.symm
     have hpiw : B.devissage.π w = y' := huy _ hpyw hws
     exact eq_of_isPullback_of_isIso_residueFieldMap B.z_square D.z y' hpiz hfieldZ w z' hw hpiw hpz
       hpiz'
@@ -127,20 +129,20 @@ unique point `x'` of the base-changed source lying over `x` and over the new bas
 distinguished points the unique points `z'` and `y'` of the base-changed closed subscheme and
 smooth scheme lying over `z` and `y` and over the new base point. -/
 @[stacks 05H8]
-theorem exists_baseChange_of_affine {X S S' : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
-    [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
+theorem exists_baseChange_of_affine {X S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
     (D : OneStepDevissageAt f F x)
-    (s' : S') (h : S' ⟶ S) (hs : h s' = f x) [IsAffine S']
+    (s' : S') (h : S' ⟶ S) (hs : h s' = f x) [AlgebraicGeometry.IsAffine S']
     [IsIso ((S.residueFieldCongr hs).inv ≫ h.residueFieldMap s')] :
     let B := OneStepDevissage.baseChange f F (f x) s' h hs D.toOneStepDevissage
     letI := B.locallyOfFiniteType
     letI := B.quasicoherent
     letI := B.finiteType
-    ∃ (x' : ↥(pullback f h)) (z' : B.devissage.Z) (y' : B.devissage.Y)
+    ∃ (x' : ↥(Limits.pullback f h)) (z' : B.devissage.Z) (y' : B.devissage.Y)
       (E : OneStepDevissageAt (pullback.snd f h)
-        ((Scheme.Modules.pullback (pullback.fst f h)).obj F) x'),
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f h)).obj F) x'),
       ((pullback.fst f h x' = x ∧ pullback.snd f h x' = s') ∧
-        ∀ w : ↥(pullback f h), pullback.fst f h w = x → pullback.snd f h w = s' → w = x') ∧
+        ∀ w : ↥(Limits.pullback f h), pullback.fst f h w = x → pullback.snd f h w = s' → w = x') ∧
       ((B.pZ z' = D.z ∧ (B.devissage.π ≫ B.devissage.g) z' = s') ∧
         ∀ w : B.devissage.Z, B.pZ w = D.z →
           (B.devissage.π ≫ B.devissage.g) w = s' → w = z') ∧
@@ -161,3 +163,4 @@ end OneStepDevissageAt
 end AlgebraicGeometry
 
 end
+end Stacks

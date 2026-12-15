@@ -74,7 +74,7 @@ theorem coherentKZeroFiltration_eq_top {hi : ℤ}
       KZero.mk _ G ∈ (coherentKZeroFiltration C f hi).subtype.range := by
     intro G
     have hG : coherentModulesDimLE C f hi G := by
-      have : _root_.SheafOfModules.IsCoherent G.obj :=
+      have : Root.SheafOfModules.IsCoherent G.obj :=
         AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent G.property
       exact schemeDeltaDimension_reducedSupport_le C f G.obj fun y _ => hhi y
     exact ⟨⟨_, mk_mem_coherentKZeroFiltration C f hi ⟨G, hG⟩⟩, rfl⟩

@@ -102,7 +102,7 @@ omit [HasDerivedCategory.{w₁} C₁] [HasDerivedCategory.{w₂} C₂] in
 localization by `DerivedCategory.Q` of the comparison of categories of complexes attached to `e`,
 read through `DerivedCategory.quotientCompQhIso`: the former comparison is the quotient of the
 latter. -/
-private lemma Qh_map_mapHomotopyCategoryCompIso_hom_app_quotient_obj
+private lemma _root_.Stacks.CategoryTheory.Functor.Qh_map_mapHomotopyCategoryCompIso_hom_app_quotient_obj
     {F : C₁ ⥤ C₂} [F.Additive] {G : C₂ ⥤ C₃} [G.Additive] {H : C₁ ⥤ C₃} [H.Additive]
     (e : F ⋙ G ≅ H) (K : CochainComplex C₁ ℤ) :
     (DerivedCategory.quotientCompQhIso C₃).hom.app
@@ -114,7 +114,7 @@ private lemma Qh_map_mapHomotopyCategoryCompIso_hom_app_quotient_obj
             ((H.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) =
       DerivedCategory.Qh.map ((Functor.mapHomotopyCategoryCompIso e (ComplexShape.up ℤ)).hom.app
         ((HomotopyCategory.quotient C₁ (ComplexShape.up ℤ)).obj K)) :=
-  (Qh_map_quotient_map _).symm
+  (Stacks.CategoryTheory.Functor.Qh_map_quotient_map _).symm
 
 variable {F : C₁ ⥤ C₂} [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
   {G : C₂ ⥤ C₃} [G.Additive] [PreservesFiniteLimits G] [PreservesFiniteColimits G]
@@ -131,8 +131,8 @@ of `G` and of `H` with `DerivedCategory.Q`, and from the comparison of categorie
 attached to `e`. The composition isomorphism is the untwisted comparison followed by the
 degreewise change of functor, and this is the composite of the two values already recorded on the
 image of `DerivedCategory.Q`, the two copies of the comparison for `F ⋙ G` cancelling. -/
-theorem mapDerivedCategoryCompIso_hom_app_Q (e : F ⋙ G ≅ H) (K : CochainComplex C₁ ℤ) :
-    (Functor.mapDerivedCategoryCompIsoOfCompIso e).hom.app (DerivedCategory.Q.obj K) =
+theorem _root_.Stacks.CategoryTheory.Functor.mapDerivedCategoryCompIso_hom_app_Q (e : F ⋙ G ≅ H) (K : CochainComplex C₁ ℤ) :
+    (Stacks.CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso e).hom.app (DerivedCategory.Q.obj K) =
       G.mapDerivedCategory.map (F.mapDerivedCategoryFactors.hom.app K) ≫
         G.mapDerivedCategoryFactors.hom.app
             ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≫
@@ -154,9 +154,9 @@ end CompIsoQ
 quotient of a cochain complex: `mapDerivedCategoryCompIso_hom_app_Q` conjugated by
 `DerivedCategory.quotientCompQhIso`, with the three conjugated factors recognised as the
 comparisons over `DerivedCategory.Qh`. -/
-private lemma mapDerivedCategoryCompIso_hom_app_Qh_quotient_obj (e : F ⋙ G ≅ H)
+private lemma _root_.Stacks.CategoryTheory.Functor.mapDerivedCategoryCompIso_hom_app_Qh_quotient_obj (e : F ⋙ G ≅ H)
     (K : CochainComplex C₁ ℤ) :
-    (Functor.mapDerivedCategoryCompIsoOfCompIso e).hom.app
+    (Stacks.CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso e).hom.app
         (DerivedCategory.Qh.obj ((HomotopyCategory.quotient C₁ (ComplexShape.up ℤ)).obj K)) =
       G.mapDerivedCategory.map (F.mapDerivedCategoryFactorsh.hom.app
           ((HomotopyCategory.quotient C₁ (ComplexShape.up ℤ)).obj K)) ≫
@@ -168,18 +168,18 @@ private lemma mapDerivedCategoryCompIso_hom_app_Qh_quotient_obj (e : F ⋙ G ≅
                 ((HomotopyCategory.quotient C₁ (ComplexShape.up ℤ)).obj K)) ≫
             H.mapDerivedCategoryFactorsh.inv.app
               ((HomotopyCategory.quotient C₁ (ComplexShape.up ℤ)).obj K) := by
-  have hL : (Functor.mapDerivedCategoryCompIsoOfCompIso e).hom.app
+  have hL : (Stacks.CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso e).hom.app
         ((HomotopyCategory.quotient C₁ (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh).obj K) =
       G.mapDerivedCategory.map (F.mapDerivedCategory.map
           ((DerivedCategory.quotientCompQhIso C₁).hom.app K)) ≫
-        ((Functor.mapDerivedCategoryCompIsoOfCompIso e).hom.app (DerivedCategory.Q.obj K) ≫
+        ((Stacks.CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso e).hom.app (DerivedCategory.Q.obj K) ≫
           H.mapDerivedCategory.map ((DerivedCategory.quotientCompQhIso C₁).inv.app K)) := by
-    have nat := (Functor.mapDerivedCategoryCompIsoOfCompIso e).hom.naturality
+    have nat := (Stacks.CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso e).hom.naturality
       ((DerivedCategory.quotientCompQhIso C₁).hom.app K)
     simp only [Functor.comp_map] at nat
     rw [← Category.assoc, nat, Category.assoc, ← CategoryTheory.Functor.map_comp,
       Iso.hom_inv_id_app, CategoryTheory.Functor.map_id, Category.comp_id]
-  have hExp : (Functor.mapDerivedCategoryCompIsoOfCompIso e).hom.app
+  have hExp : (Stacks.CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso e).hom.app
         ((HomotopyCategory.quotient C₁ (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh).obj K) =
       G.mapDerivedCategory.map
           (F.mapDerivedCategory.map ((DerivedCategory.quotientCompQhIso C₁).hom.app K) ≫
@@ -209,18 +209,18 @@ private lemma mapDerivedCategoryCompIso_hom_app_Qh_quotient_obj (e : F ⋙ G ≅
         𝟙 (DerivedCategory.Q.obj ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K)) =
         F.mapDerivedCategoryFactors.hom.app K := Category.comp_id _
     refine hL.trans ?_
-    rw [mapDerivedCategoryCompIso_hom_app_Q]
+    rw [Stacks.CategoryTheory.Functor.mapDerivedCategoryCompIso_hom_app_Q]
     simp only [Category.assoc, Iso.inv_hom_id_app_assoc, Iso.inv_hom_id_app, hcancel,
       ← CategoryTheory.Functor.map_comp_assoc]
   exact hExp.trans (congrArg₂ (· ≫ ·)
     (congrArg G.mapDerivedCategory.map
-      (mapDerivedCategoryFactorsh_hom_app_quotient_obj F K))
+      (Stacks.CategoryTheory.Functor.mapDerivedCategoryFactorsh_hom_app_quotient_obj F K))
     (congrArg₂ (· ≫ ·)
-      (mapDerivedCategoryFactorsh_hom_app_quotient_obj G
+      (Stacks.CategoryTheory.Functor.mapDerivedCategoryFactorsh_hom_app_quotient_obj G
         ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K))
       (congrArg₂ (· ≫ ·)
-        (Qh_map_mapHomotopyCategoryCompIso_hom_app_quotient_obj e K)
-        (mapDerivedCategoryFactorsh_inv_app_quotient_obj H K))))
+        (Stacks.CategoryTheory.Functor.Qh_map_mapHomotopyCategoryCompIso_hom_app_quotient_obj e K)
+        (Stacks.CategoryTheory.Functor.mapDerivedCategoryFactorsh_inv_app_quotient_obj H K))))
 
 /-- At the image of an object `J` of the homotopy category of cochain complexes under
 `DerivedCategory.Qh`, the composition isomorphism attached to `e : F ⋙ G ≅ H` is assembled from
@@ -230,36 +230,36 @@ from the comparison of homotopy categories attached to `e`.
 This is the form in which the composition isomorphism meets a right derived functor of a functor
 on the homotopy category, such as `Stacks.DerivedFunctor.exactDerivedDesc`, whose defining
 factorization `Stacks.DerivedFunctor.exactDerivedDesc_fac_app` is stated at such an object. -/
-theorem mapDerivedCategoryCompIso_hom_app_Qh (e : F ⋙ G ≅ H)
+theorem _root_.Stacks.CategoryTheory.Functor.mapDerivedCategoryCompIso_hom_app_Qh (e : F ⋙ G ≅ H)
     (J : HomotopyCategory C₁ (ComplexShape.up ℤ)) :
-    (Functor.mapDerivedCategoryCompIsoOfCompIso e).hom.app (DerivedCategory.Qh.obj J) =
+    (Stacks.CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso e).hom.app (DerivedCategory.Qh.obj J) =
       G.mapDerivedCategory.map (F.mapDerivedCategoryFactorsh.hom.app J) ≫
         G.mapDerivedCategoryFactorsh.hom.app
             ((F.mapHomotopyCategory (ComplexShape.up ℤ)).obj J) ≫
           DerivedCategory.Qh.map
               ((Functor.mapHomotopyCategoryCompIso e (ComplexShape.up ℤ)).hom.app J) ≫
             H.mapDerivedCategoryFactorsh.inv.app J :=
-  mapDerivedCategoryCompIso_hom_app_Qh_quotient_obj e J.as
+  Stacks.CategoryTheory.Functor.mapDerivedCategoryCompIso_hom_app_Qh_quotient_obj e J.as
 
 /-- The inverse of the composition isomorphism at the image of an object `J` of the homotopy
 category of cochain complexes under `DerivedCategory.Qh`: the inverse of the composite in
 `mapDerivedCategoryCompIso_hom_app_Qh`, factor by factor in the opposite order. -/
-theorem mapDerivedCategoryCompIso_inv_app_Qh (e : F ⋙ G ≅ H)
+theorem _root_.Stacks.CategoryTheory.Functor.mapDerivedCategoryCompIso_inv_app_Qh (e : F ⋙ G ≅ H)
     (J : HomotopyCategory C₁ (ComplexShape.up ℤ)) :
-    (Functor.mapDerivedCategoryCompIsoOfCompIso e).inv.app (DerivedCategory.Qh.obj J) =
+    (Stacks.CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso e).inv.app (DerivedCategory.Qh.obj J) =
       H.mapDerivedCategoryFactorsh.hom.app J ≫
         DerivedCategory.Qh.map
             ((Functor.mapHomotopyCategoryCompIso e (ComplexShape.up ℤ)).inv.app J) ≫
           G.mapDerivedCategoryFactorsh.inv.app
               ((F.mapHomotopyCategory (ComplexShape.up ℤ)).obj J) ≫
             G.mapDerivedCategory.map (F.mapDerivedCategoryFactorsh.inv.app J) := by
-  have hiso : (Functor.mapDerivedCategoryCompIsoOfCompIso e).app (DerivedCategory.Qh.obj J) =
+  have hiso : (Stacks.CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso e).app (DerivedCategory.Qh.obj J) =
       G.mapDerivedCategory.mapIso (F.mapDerivedCategoryFactorsh.app J) ≪≫
         G.mapDerivedCategoryFactorsh.app ((F.mapHomotopyCategory (ComplexShape.up ℤ)).obj J) ≪≫
           DerivedCategory.Qh.mapIso
               ((Functor.mapHomotopyCategoryCompIso e (ComplexShape.up ℤ)).app J) ≪≫
             (H.mapDerivedCategoryFactorsh.app J).symm :=
-    Iso.ext (mapDerivedCategoryCompIso_hom_app_Qh e J)
+    Iso.ext (Stacks.CategoryTheory.Functor.mapDerivedCategoryCompIso_hom_app_Qh e J)
   refine (congrArg Iso.inv hiso).trans ?_
   exact (Category.assoc _ _ _).trans (Category.assoc _ _ _)
 

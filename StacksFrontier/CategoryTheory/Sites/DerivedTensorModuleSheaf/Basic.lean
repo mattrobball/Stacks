@@ -43,7 +43,7 @@ t-exact: if `K` lies in degrees `≤ a` and `L` in degrees `≤ b` then `K ⊗_�
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CochainComplex.KFlatBifunctor
+open CategoryTheory CategoryTheory.Limits MonoidalCategory _root_.Stacks.CochainComplex.KFlatBifunctor
 
 universe t w v u
 

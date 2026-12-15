@@ -28,6 +28,7 @@ field are simultaneously values of sections over a single open neighbourhood of 
 * [Stacks Project, Tag 01J1](https://stacks.math.columbia.edu/tag/01J1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace Opposite
@@ -35,16 +36,17 @@ open CategoryTheory TopologicalSpace Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- Pulling a global section back along the canonical morphism `Spec κ(x) ⟶ X` and identifying
 the global sections of `Spec κ(x)` with `κ(x)` is evaluation at `x`. -/
 theorem fromSpecResidueField_appTop (x : X) :
-    (X.fromSpecResidueField x).appTop ≫ (Scheme.ΓSpecIso (X.residueField x)).hom =
+    (X.fromSpecResidueField x).appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (X.residueField x)).hom =
       X.Γevaluation x := by
-  rw [Scheme.fromSpecResidueField, Scheme.Hom.comp_appTop, Category.assoc,
-    Scheme.ΓSpecIso_naturality, Scheme.fromSpecStalk_appTop]
+  rw [AlgebraicGeometry.Scheme.fromSpecResidueField, AlgebraicGeometry.Scheme.Hom.comp_appTop, Category.assoc,
+    AlgebraicGeometry.Scheme.ΓSpecIso_naturality, AlgebraicGeometry.Scheme.fromSpecStalk_appTop]
   simp only [homOfLE_refl, op_id, CategoryTheory.Functor.map_id, Category.comp_id,
     Category.assoc, Iso.inv_hom_id_assoc]
   exact X.germ_residue (U := ⊤) x trivial
@@ -56,7 +58,7 @@ theorem evaluation_appLE (f : X ⟶ Y) {V : Y.Opens} {U : X.Opens} (e : U ≤ f 
     (x : X) (hx : x ∈ U) (s : Γ(Y, V)) :
     X.evaluation U x hx (f.appLE V U e s) =
       f.residueFieldMap x (Y.evaluation V (f x) (e hx) s) := by
-  rw [Scheme.evaluation_naturality_apply f x (e hx) s]
+  rw [AlgebraicGeometry.Scheme.evaluation_naturality_apply f x (e hx) s]
   exact congrArg (fun y => X.residue x y)
     (X.presheaf.germ_res_apply (homOfLE e) x hx (f.app V s))
 
@@ -78,18 +80,19 @@ theorem exists_opens_evaluation_eq {n : Type*} [Finite n] (x : X)
 
 /-- A morphism from a scheme to an affine scheme, precomposed with the canonical morphism
 `Spec κ(x) ⟶ X`, is the spectrum of the ring map evaluating global sections at `x`. -/
-theorem fromSpecResidueField_comp (x : X) {R : CommRingCat.{u}} (g : X ⟶ Spec R) :
+theorem fromSpecResidueField_comp (x : X) {R : CommRingCat.{u}} (g : X ⟶ AlgebraicGeometry.Spec R) :
     X.fromSpecResidueField x ≫ g =
-      Spec.map ((Scheme.ΓSpecIso R).inv ≫ g.appTop ≫ X.Γevaluation x) := by
-  rw [← cancel_mono (Spec R).isoSpec.hom]
-  change _ ≫ (Spec _).toSpecΓ = _ ≫ (Spec _).toSpecΓ
-  conv_lhs => rw [Category.assoc, Scheme.toSpecΓ_naturality]
-  simp only [Scheme.fromSpecResidueField, Category.assoc,
-    Scheme.fromSpecStalk_toSpecΓ_assoc, ← AlgebraicGeometry.Spec.map_comp]
-  rw [← SpecMap_ΓSpecIso_hom, ← AlgebraicGeometry.Spec.map_comp, Spec.map_inj,
+      AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ g.appTop ≫ X.Γevaluation x) := by
+  rw [← cancel_mono (AlgebraicGeometry.Spec R).isoSpec.hom]
+  change _ ≫ (AlgebraicGeometry.Spec _).toSpecΓ = _ ≫ (AlgebraicGeometry.Spec _).toSpecΓ
+  conv_lhs => rw [Category.assoc, AlgebraicGeometry.Scheme.toSpecΓ_naturality]
+  simp only [AlgebraicGeometry.Scheme.fromSpecResidueField, Category.assoc,
+    AlgebraicGeometry.Scheme.fromSpecStalk_toSpecΓ_assoc, ← AlgebraicGeometry.Spec.map_comp]
+  rw [← AlgebraicGeometry.SpecMap_ΓSpecIso_hom, ← AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_inj,
     Iso.hom_inv_id_assoc]
   rfl
 
 end AlgebraicGeometry
 
 end
+end Stacks

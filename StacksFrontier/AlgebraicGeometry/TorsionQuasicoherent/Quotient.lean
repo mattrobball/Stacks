@@ -104,7 +104,7 @@ private lemma stalkFn_smul {M N : X.Modules} (f : M ⟶ N) {x : X} (r : X.preshe
 
 /-! ### The quotient by the torsion subsheaf -/
 
-variable [IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
+variable [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
 
 /-- The inclusion of the torsion subsheaf `F_tors ⊆ F`, as a morphism of `𝒪_X`-modules. -/
 @[ega "I 7.4.1" "special case"]

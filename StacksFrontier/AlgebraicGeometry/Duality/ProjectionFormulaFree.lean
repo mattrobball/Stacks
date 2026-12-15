@@ -188,7 +188,7 @@ of modules.  This is `AlgebraicGeometry.schemePushforward_preservesCoproducts`, 
 projection-formula morphism uses; the two agree definitionally. -/
 lemma preservesColimitsOfShape_modulePushforward [QuasiCompact h] (ι : Type u) :
     PreservesColimitsOfShape (Discrete ι) (modulePushforward h.toLRSHom.toShHom) :=
-  _root_.AlgebraicGeometry.schemePushforward_preservesCoproducts h ι
+  schemePushforward_preservesCoproducts h ι
 
 /-- The target functor carries a colimit cocone of a discrete diagram to a colimit cocone: the
 pullback is a left adjoint, tensoring is Tag 05NB, and the pushforward of a quasi-compact

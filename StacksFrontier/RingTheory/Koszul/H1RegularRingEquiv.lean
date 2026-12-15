@@ -14,6 +14,7 @@ isomorphism `e : R ≃+* S` carries an `H₁`-regular sequence `f` to the `H₁`
 * `isH1Regular_map_ringEquiv`
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- An `H₁`-regular sequence stays `H₁`-regular after transport along a ring isomorphism. -/
@@ -56,3 +57,4 @@ public theorem isH1Regular_map_ringEquiv {R S : Type*} [CommRing R] [CommRing S]
       exact Submodule.smul_mem _ (e r) hx
   simpa [b] using hmapped
 end
+end Stacks

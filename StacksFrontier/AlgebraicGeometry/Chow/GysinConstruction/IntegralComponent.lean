@@ -106,7 +106,7 @@ theorem residueDegree_eq_one_of_isClosedImmersion {X Z : Scheme.{u}} (i : Z ⟶ 
 its image in `X`. The two differ only in the transcendence degree of a residue field over the
 residue field of the base, and a closed immersion identifies the residue field of `Z` at `z`
 with the residue field of `X` at `i z`. -/
-theorem relativeDimension_comp_closedImmersion {X Z S : Scheme.{u}} (δ : DimensionFunction S)
+theorem relativeDimension_comp_closedImmersion {X Z S : Scheme.{u}} (δ : TopologicalSpace.DimensionFunction S)
     (i : Z ⟶ X) [IsClosedImmersion i] (p : X ⟶ S) (z : Z) :
     relativeDimension δ (i ≫ p) z = relativeDimension δ p (i z) := by
   let _ : Algebra (S.residueField (p.base (i.base z))) (X.residueField (i.base z)) :=
@@ -144,7 +144,7 @@ theorem genericPoint_mem_genericPoints (Z : Scheme.{u}) [IrreducibleSpace Z] :
 stalk there is a field, and the stalk of the ambient scheme acts on it through a surjection, so
 it is a simple module and has length one. -/
 theorem componentMultiplicity_eq_one {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
-    [IsIntegral Z] (hξ : genericPoint Z ∈ genericPoints Z) :
+    [AlgebraicGeometry.IsIntegral Z] (hξ : genericPoint Z ∈ genericPoints Z) :
     componentMultiplicity i ⟨genericPoint Z, hξ⟩ = 1 := by
   let _ : Module (X.presheaf.stalk (i (genericPoint Z))) (Z.presheaf.stalk (genericPoint Z)) :=
     Module.compHom (Z.presheaf.stalk (genericPoint Z)) (i.stalkMap (genericPoint Z)).hom
@@ -162,7 +162,7 @@ theorem componentMultiplicity_eq_one {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedI
 /-- A component of a reduced closed subscheme has multiplicity one: the stalk at its generic
 point is a field, and a field is a simple module over any ring mapping onto it. -/
 theorem componentMultiplicity_eq_one_of_reduced {X Z : Scheme.{u}}
-    (i : Z ⟶ X) [IsClosedImmersion i] [IsReduced Z] (ξ : genericPoints Z) :
+    (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsReduced Z] (ξ : genericPoints Z) :
     componentMultiplicity i ξ = 1 := by
   let R := X.presheaf.stalk (i ξ.val)
   let M := Z.presheaf.stalk ξ.val
@@ -183,13 +183,13 @@ variable {X : Scheme.{u}}
 
 /-- The generic point of an integral closed subscheme of `X`, as a point of `X`. The integral
 closed subscheme is recovered as the closure of this point, with its reduced structure. -/
-def genericPointOf (W : X.IdealSheafData) (hW : IsIntegral W.subscheme) : X :=
+def genericPointOf (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme) : X :=
   letI := hW
   W.subschemeι.base (genericPoint W.subscheme)
 
 /-- The support of an integral closed subscheme is the closure of its generic point. -/
 theorem support_eq_closure_genericPointOf (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme) :
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme) :
     (W.support : Set X) = closure {genericPointOf W hW} := by
   let _ := hW
   have hrange : Set.range W.subschemeι.base = (W.support : Set X) := W.range_subschemeι
@@ -204,7 +204,7 @@ theorem support_eq_closure_genericPointOf (W : X.IdealSheafData)
 /-- **Stacks 02QP.** The delta-dimension of an integral closed subscheme is the relative
 dimension of its generic point, read on the ambient scheme. -/
 theorem relativeDimension_genericPointOf (C : ChowSituation.{u}) (p : X ⟶ C.S)
-    [LocallyOfFiniteType p] (W : X.IdealSheafData) (hW : IsIntegral W.subscheme) {k : ℤ}
+    [LocallyOfFiniteType p] (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme) {k : ℤ}
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = (k : EInt)) :
     relativeDimension C.dimensionFunction p (genericPointOf W hW) = k := by
   let _ := hW
@@ -216,7 +216,7 @@ theorem relativeDimension_genericPointOf (C : ChowSituation.{u}) (p : X ⟶ C.S)
 point: an integral scheme has exactly one generic point. -/
 theorem cycleAssociatedToClosedSubscheme_integral_apply_of_ne (C : ChowSituation.{u})
     (p : X ⟶ C.S) [LocallyOfFiniteType p] (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme) (k : ℤ) {x : X} (hx : x ≠ genericPointOf W hW) :
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme) (k : ℤ) {x : X} (hx : x ≠ genericPointOf W hW) :
     (cycleAssociatedToClosedSubscheme C p W.subschemeι k).val x = 0 := by
   let _ := hW
   refine cycleAssociatedToClosedSubscheme_apply_eq_zero C p W.subschemeι k x ?_
@@ -230,7 +230,7 @@ theorem cycleAssociatedToClosedSubscheme_integral_apply_of_ne (C : ChowSituation
 /-- **Stacks 02QU.** The fundamental cycle `[W]_k` of an integral closed subscheme of
 delta-dimension `k` is the prime cycle of its generic point with coefficient one. -/
 theorem cycleAssociatedToClosedSubscheme_integral_apply (C : ChowSituation.{u}) (p : X ⟶ C.S)
-    [LocallyOfFiniteType p] (W : X.IdealSheafData) (hW : IsIntegral W.subscheme) {k : ℤ}
+    [LocallyOfFiniteType p] (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme) {k : ℤ}
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = (k : EInt)) :
     (cycleAssociatedToClosedSubscheme C p W.subschemeι k).val (genericPointOf W hW) = 1 := by
   let _ := hW
@@ -275,9 +275,9 @@ theorem coe_support_integralComponentAt (x : X) :
   Scheme.IdealSheafData.coe_support_vanishingIdeal _
 
 /-- The reduced induced structure on the closure of a point is integral. -/
-theorem isIntegral_integralComponentAt (x : X) : IsIntegral (integralComponentAt x).subscheme := by
-  let _ : IsReduced (integralComponentAt x).subscheme :=
-    Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
+theorem isIntegral_integralComponentAt (x : X) : AlgebraicGeometry.IsIntegral (integralComponentAt x).subscheme := by
+  let _ : AlgebraicGeometry.IsReduced (integralComponentAt x).subscheme :=
+    AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
   let _ : IrreducibleSpace (integralComponentAt x).subscheme :=
     irreducibleSpace_subscheme_of_isIrreducible _ (by
       simpa using isIrreducible_singleton.closure)
@@ -296,9 +296,9 @@ theorem genericPointOf_integralComponentAt (x : X) :
 /-- Every integral closed subscheme is the reduced induced structure on the closure of its
 generic point: this is the uniqueness half of Stacks 01J3. -/
 theorem integralComponentAt_genericPointOf (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme) : integralComponentAt (genericPointOf W hW) = W := by
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme) : integralComponentAt (genericPointOf W hW) = W := by
   let _ := hW
-  exact (Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme W _
+  exact (AlgebraicGeometry.Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme W _
     (Closeds.ext (support_eq_closure_genericPointOf W hW))).symm
 
 end Stacks.Chow

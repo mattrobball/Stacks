@@ -68,15 +68,17 @@ Everything about the fibre is read off the representability witness `hrep` of `p
 * [Stacks Project, Tag 03ZQ](https://stacks.math.columbia.edu/tag/03ZQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### The fibre of a finite morphism over a field-valued point -/
@@ -88,8 +90,8 @@ variable {p : X ⟶ Y} (hrep : yoneda.relativelyRepresentable p)
 
 /-- The spectrum of the field of a field-valued point is an affine scheme. -/
 theorem isAffine_toScheme_obj_siteObject :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (q.siteObject B S hS Y)) :=
-  inferInstanceAs (IsAffine (Spec (CommRingCat.of q.carrier)))
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (q.siteObject B S hS Y)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of q.carrier)))
 
 /-- The fibre of a finite morphism over a field-valued point is finite over the field. For
 `p : X ⟶ Y` relatively representable and finite and `q` a field-valued point of `Y` with field
@@ -107,11 +109,11 @@ scheme. For `p : X ⟶ Y` relatively representable and finite and `q` a field-va
 `Y` with field `κ`, the object of the site representing `X ×_Y Spec κ` has affine underlying
 scheme. -/
 theorem isAffine_toScheme_obj_pullback_fieldMorphism (hp : IsFinite B S hS p) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (hrep.pullback (fieldMorphism B S hS Y q))) :=
   have := isAffine_toScheme_obj_siteObject B S hS q
   have := isFinite_toScheme_map_snd_fieldMorphism B S hS hrep q hp
-  isAffine_of_isAffineHom
+  AlgebraicGeometry.isAffine_of_isAffineHom
     ((BigFppfOver.toScheme B S hS).map (hrep.snd (fieldMorphism B S hS Y q)))
 
 /-- The ring of the fibre is a finite algebra over the field of the point. For
@@ -126,7 +128,7 @@ theorem finite_appTop_pullback_fieldMorphism (hp : IsFinite B S hS p) :
   have := isFinite_toScheme_map_snd_fieldMorphism B S hS hrep q hp
   _root_.AlgebraicGeometry.IsFinite.finite_app
     ((BigFppfOver.toScheme B S hS).map (hrep.snd (fieldMorphism B S hS Y q))) ⊤
-    (isAffineOpen_top _)
+    (AlgebraicGeometry.isAffineOpen_top _)
 
 /-- The fibre over a monomorphic field-valued point embeds in the source. If the morphism
 `Spec κ ⟶ Y` presented by a field-valued point is a monomorphism, then so is the projection
@@ -296,3 +298,4 @@ end ResidueSquare
 end AlgebraicGeometry.Space
 
 end
+end Stacks

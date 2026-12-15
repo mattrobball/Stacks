@@ -149,15 +149,17 @@ over itself, which is how the endomorphism algebra enters Tag 09LX. The two are 
   properties of quasi-coherence that are assumed.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open DifferentialGradedModule
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u v w t s
 
@@ -330,7 +332,7 @@ unconditional exactness of `- ⊗_E^𝐋 K` composed with the sign-twisted ident
 composite has the same action on objects and on morphisms, so its image of a distinguished
 triangle has the same three vertices, which is all this step uses of it. -/
 theorem derivedCategoryB_tensorWithComplexDerived_obj
-    [ObjectProperty.IsWeakSerreClass (tensorModOQuasicoherent.{u, v, w, t, s} X)]
+    [CategoryTheory.ObjectProperty.IsWeakSerreClass (tensorModOQuasicoherent.{u, v, w, t, s} X)]
     (hqcsum : ∀ {ι : Type (max u v w t s)} (Mf : ι → TensorModO.{u, v, w, t, s} X)
       (c : Cofan Mf), IsColimit c →
       (∀ i, tensorModOQuasicoherent.{u, v, w, t, s} X (Mf i)) →
@@ -440,3 +442,4 @@ theorem derivedCategoryB_tensorWithComplexDerived_obj
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

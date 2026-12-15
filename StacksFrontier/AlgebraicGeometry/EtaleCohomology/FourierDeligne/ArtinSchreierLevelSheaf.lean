@@ -89,13 +89,13 @@ variable (k : Type u) [Field k] [Fintype k] (A : Type u) [CommRing A] [Algebra k
 omit [Finite Λ] in
 /-- The kernel of the Artin–Schreier character is open: it contains the kernel of the character
 of the cover, which is continuous for the discrete topology on `k`. -/
-theorem isOpen_ker_artinSchreierCharacter (x : GeometricPoint (Spec (.of A)))
-    (p₀ : (finiteEtaleFiberFunctor x).obj (cover k A g)) :
-    IsOpen ((artinSchreierCharacter k A g ψ x p₀).ker : Set (EtaleFundamentalGroup _ x)) := by
+theorem isOpen_ker_artinSchreierCharacter (x : AlgebraicGeometry.GeometricPoint (Spec (.of A)))
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (cover k A g)) :
+    IsOpen ((artinSchreierCharacter k A g ψ x p₀).ker : Set (AlgebraicGeometry.EtaleFundamentalGroup _ x)) := by
   let : TopologicalSpace (Multiplicative k) := ⊥
   have : DiscreteTopology (Multiplicative k) := ⟨rfl⟩
   have hc := (torsorCover k A g).continuous_character x p₀
-  have : ((artinSchreierCharacter k A g ψ x p₀).ker : Set (EtaleFundamentalGroup _ x)) =
+  have : ((artinSchreierCharacter k A g ψ x p₀).ker : Set (AlgebraicGeometry.EtaleFundamentalGroup _ x)) =
       (fun σ => ((torsorCover k A g).character x p₀ σ)) ⁻¹'
         {a | ψ.toMonoidHom.toHomUnits a⁻¹ = 1} := by
     ext σ
@@ -103,12 +103,12 @@ theorem isOpen_ker_artinSchreierCharacter (x : GeometricPoint (Spec (.of A)))
   rw [this]
   exact (isOpen_discrete _).preimage hc
 
-variable (B : BigEtaleSite.{u}) (hX : schemeSizeBelow B.cutoff (Spec (.of A)))
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (hX : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of A)))
 
 /-- **The Artin–Schreier sheaf `L_ψ(g)` with coefficients in the finite ring `Λ`**: the lisse sheaf
 on `Spec A` of `Λ` with `π₁` acting through `ψ(-χ)`, read on Mathlib's small étale site. -/
-def artinSchreierLevelSheaf (x : GeometricPoint (Spec (.of A)))
-    (p₀ : (finiteEtaleFiberFunctor x).obj (cover k A g)) : EtaleModules.{u, 0} Λ (Spec (.of A)) :=
+def artinSchreierLevelSheaf (x : AlgebraicGeometry.GeometricPoint (Spec (.of A)))
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (cover k A g)) : EtaleModules.{u, 0} Λ (Spec (.of A)) :=
   (lisseEtaleSheaf B (specObject A B hX) x Λ).obj
     (characterContinuousModule Λ (artinSchreierCharacter k A g ψ x p₀)
       (isOpen_ker_artinSchreierCharacter k A g Λ ψ x p₀))

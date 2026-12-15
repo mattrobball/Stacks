@@ -98,9 +98,10 @@ are carried where they are proved.
 * [Stacks Project, Tag 0B8Q](https://stacks.math.columbia.edu/tag/0B8Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite
 
 universe u
 
@@ -374,7 +375,7 @@ theorem sectionEvaluationIdealAt_map_le_modulePullback (s : G.sections)
   have hrank : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS X.obj X.property)
       ((modulePullback B S hS f).obj G) 1 :=
     isFiniteLocallyFreeOfRank_one_of_isInvertible B S hS X ((modulePullback B S hS f).obj G) hNinv
-  have hqc : ((modulePullback B S hS f).obj G).IsQuasicoherentOnSite :=
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS f).obj G)) :=
     isQuasicoherentOnSite_of_isInvertible B S hS X ((modulePullback B S hS f).obj G) hNinv
   have hpres : SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS f).obj G) :=
     SheafOfModules.isFinitePresentationOnSite_of_isFiniteLocallyFreeOnSite
@@ -451,3 +452,4 @@ theorem sectionEvaluationIdealAt_modulePullback_eq_map (s : G.sections)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -89,9 +89,10 @@ in `StacksFrontier/Algebra/DifferentialGraded/Module/DegreeZeroRickardBimodule.l
   compact objects.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open scoped ModuleCat.Algebra
 
 universe u
@@ -175,8 +176,8 @@ theorem exists_derivedEquivalence_of_isPerfect_and_detectsZero
   let EB := degreeZeroDerivedEquivalence (R := R) (S := B) (A := Bᵐᵒᵖ)
   let : EB.functor.CommShift ℤ := hsB
   let : EB.symm.functor.CommShift ℤ := EB.commShiftInverse ℤ
-  have hcompact : IsCompactObject.{u} (EB.inverse.obj P) :=
-    (isCompactObject_iff_isCompactObject_obj EB.inverse P).1
+  have hcompact : CategoryTheory.IsCompactObject.{u} (EB.inverse.obj P) :=
+    (CategoryTheory.isCompactObject_iff_isCompactObject_obj EB.inverse P).1
       ((StacksDraft.Perfect.isPerfect_iff_isCompactObject P).1 hperf)
   have hgen₀ : ∀ N : derivedCategory' (degreeZero R B),
       (∀ (i : ℤ) (f : EB.inverse.obj P ⟶ N⟦i⟧), f = 0) → IsZero N := fun N hN =>
@@ -188,8 +189,8 @@ theorem exists_derivedEquivalence_of_isPerfect_and_detectsZero
       ((subsingleton_shiftHom_iff_obj EB.symm P P i).1 (hvan i hi))
   have hend₀ : Nonempty ((degreeZero R A).A ≃ₐ[R] End (EB.inverse.obj P)) := by
     obtain ⟨ea⟩ := hend
-    exact ⟨ea.trans ((Iso.endAlgEquiv (R := R) (EB.counitIso.app P)).symm.trans
-      (EB.fullyFaithfulFunctor.algEquivEndOfFullyFaithful (R := R) (EB.inverse.obj P)).symm)⟩
+    exact ⟨ea.trans ((CategoryTheory.Iso.endAlgEquiv (R := R) (EB.counitIso.app P)).symm.trans
+      ((CategoryTheory.Functor.FullyFaithful.algEquivEndOfFullyFaithful EB.fullyFaithfulFunctor (R := R) (EB.inverse.obj P))).symm)⟩
   obtain ⟨G, hadd, hlin, ⟨hsG, htriG⟩, -⟩ :=
     DifferentialGraded.Bimodule.exists_derivedEquivalence_of_isCompactObject_and_isWeakGenerator
       (degreeZero R A) (degreeZero R B) degreeZero_grading_eq_bot (EB.inverse.obj P)
@@ -302,3 +303,4 @@ theorem derivedEquivalence_iff_exists_bimodule [Module.Flat R B] :
 end DifferentialGradedModule
 
 end
+end Stacks

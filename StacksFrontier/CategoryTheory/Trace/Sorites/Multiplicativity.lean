@@ -33,7 +33,7 @@ the group trace of the first endomorphism and the ordinary trace of the second.
 
 open scoped MonoidAlgebra
 
-open CategoryTheory.FilteredDerived
+open _root_.Stacks.CategoryTheory.FilteredDerived
 
 open Stacks.Trace.Representation
 

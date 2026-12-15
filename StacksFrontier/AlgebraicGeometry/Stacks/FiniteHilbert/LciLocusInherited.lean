@@ -49,16 +49,18 @@ of Stacks 02ZI that the stack-in-groupoids clause of Stacks 06CL,
 * [Stacks Project, Tag 06CL](https://stacks.math.columbia.edu/tag/06CL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w v₂ u₂
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 𝒴 : StackInGroupoids.{w, u, v₂, u + 1, u₂} (BigFppfOver B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w, u, v₂, u + 1, u₂} (BigFppfOver B S hS)
     (BigFppfOver.topology B S hS)}
   {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory} {d : ℕ}
 
@@ -78,7 +80,7 @@ theorem lciLocus_of_hom (hopen : HasOpenLciLocus B S hS 𝒳 𝒴 F d)
   have : ObjectProperty.IsClosedUnderIsomorphisms
       (lciLocus (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)) :=
     isClosedUnderIsomorphisms_lciLocus
-  refine Functor.prop_of_hom_of_sliceLocus _ isFiberedInGroupoids_finiteHilbertProjection _
+  refine CategoryTheory.Functor.prop_of_hom_of_sliceLocus _ isFiberedInGroupoids_finiteHilbertProjection _
     (fun U W hW => ?_) φ hy
   obtain ⟨V, -, hV⟩ := hopen U W hW
   exact ⟨V, hV⟩
@@ -86,10 +88,10 @@ theorem lciLocus_of_hom (hopen : HasOpenLciLocus B S hS 𝒳 𝒴 F d)
 /-- **Condition (1) of Stacks 04TU for the local complete intersection locus.** -/
 theorem closedUnderStronglyCartesianUpToIso_lciLocus
     (hopen : HasOpenLciLocus B S hS 𝒳 𝒴 F d) :
-    Functor.ClosedUnderStronglyCartesianUpToIso
+    CategoryTheory.Functor.ClosedUnderStronglyCartesianUpToIso
       (finiteHilbertProjection (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d))
       (lciLocus (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)) :=
-  Functor.closedUnderStronglyCartesianUpToIso_of_hom _ _ fun φ h => lciLocus_of_hom hopen φ h
+  CategoryTheory.Functor.closedUnderStronglyCartesianUpToIso_of_hom _ _ fun φ h => lciLocus_of_hom hopen φ h
 
 /-- The shared argument for `locallyClosedUpToIso_lciLocus` and `lciLocus_of_cover`. -/
 private theorem lciLocus_of_cover_aux (hopen : HasOpenLciLocus B S hS 𝒳 𝒴 F d)
@@ -112,14 +114,14 @@ private theorem lciLocus_of_cover_aux (hopen : HasOpenLciLocus B S hS 𝒳 𝒴 
       (lciLocus (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)) :=
     isClosedUnderIsomorphisms_lciLocus
   obtain ⟨W, hWopen, hchar⟩ := hopen U
-    (Functor.slicePointOfObject (finiteHilbertProjection (B := B) (S := S) (hS := hS)
+    (CategoryTheory.Functor.slicePointOfObject (finiteHilbertProjection (B := B) (S := S) (hS := hS)
       (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)) U x₀ hx₀)
-    (Functor.slicePointOfObject_comp _ U x₀ hx₀)
+    (CategoryTheory.Functor.slicePointOfObject_comp _ U x₀ hx₀)
   -- every member of the covering family maps to the object cut out by the locus
   have hi : ∀ i, Nonempty (Over.mk (f i).left ⟶ W) := by
     intro i
     refine (hchar (Over.mk (f i).left)).2 ?_
-    obtain ⟨e⟩ := Functor.nonempty_iso_slicePointObj _ hfib hx₀ (f i) (χ i) (hχ i)
+    obtain ⟨e⟩ := CategoryTheory.Functor.nonempty_iso_slicePointObj _ hfib hx₀ (f i) (χ i) (hχ i)
     exact ObjectProperty.prop_of_iso _ e.symm (hx i)
   -- hence that object has every point of the base in its image, so it is all of the base
   have hrange : Set.range (W.hom.hom).base = Set.univ := by
@@ -143,8 +145,8 @@ private theorem lciLocus_of_cover_aux (hopen : HasOpenLciLocus B S hS 𝒳 𝒴 
       (TopologicalSpace.Opens.ext (by simpa using hrange))
   have : IsIso W.hom := (ObjectProperty.isIso_hom_iff W.hom).1 inferInstance
   have h0 := (hchar (Over.mk (𝟙 U.left))).1 ⟨Over.homMk (inv W.hom) (by simp)⟩
-  have := Functor.isIso_slicePointUnit _ hfib U x₀ hx₀
-  exact ObjectProperty.prop_of_iso _ (asIso (Functor.slicePointUnit
+  have := CategoryTheory.Functor.isIso_slicePointUnit _ hfib U x₀ hx₀
+  exact ObjectProperty.prop_of_iso _ (asIso (CategoryTheory.Functor.slicePointUnit
     (finiteHilbertProjection (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
       (d := d)) U x₀ hx₀)) h0
 
@@ -160,7 +162,7 @@ theorem locallyClosedUpToIso_lciLocus (hopen : HasOpenLciLocus B S hS 𝒳 𝒴 
     haveI : (finiteHilbertProjection (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
         (d := d)).IsPreFibered :=
       isFiberedInGroupoids_finiteHilbertProjection.isFibered.toIsPreFibered
-    Functor.LocallyClosedUpToIso
+    CategoryTheory.Functor.LocallyClosedUpToIso
       (finiteHilbertProjection (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d))
       (lciLocus (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d))
       (BigFppfOver.topology B S hS) := by
@@ -211,11 +213,12 @@ locus; the fill-in clause needs no condition on the locus, the inclusion of a fu
 being fully faithful. -/
 theorem isFiberedInGroupoids_lciFiniteHilbertCategory
     (hopen : FiniteHilbert.HasOpenLciLocus B S hS 𝒳 𝒴 F d) :
-    (lciFiniteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
-      (d := d)).p.IsFiberedInGroupoids :=
-  Functor.isFiberedInGroupoids_restrict_of_hom _ isFiberedInGroupoids_finiteHilbertProjection _
+    (CategoryTheory.Functor.IsFiberedInGroupoids (lciFiniteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
+      (d := d)).p) :=
+  CategoryTheory.Functor.isFiberedInGroupoids_restrict_of_hom _ isFiberedInGroupoids_finiteHilbertProjection _
     fun φ h => FiniteHilbert.lciLocus_of_hom hopen φ h
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

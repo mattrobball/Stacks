@@ -59,7 +59,8 @@ All names are in the namespace `CategoryTheory.SimplicialPseudoFamily`.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open scoped Simplicial
 
 universe v u
@@ -687,7 +688,7 @@ theorem homAlong_comp {k n : SimplexCategory} (μ : ⦋0⦌ ⟶ k) (χ : k ⟶ n
   subst hν
   rw [← cancel_epi ((P.map χ).map (N.trans μ).hom)]
   simp only [homAlong, Functor.map_comp, Category.assoc]
-  rw [← Functor.map_comp_assoc, Iso.hom_inv_id, Functor.map_id, Category.id_comp,
+  rw [← Functor.map_comp_assoc, Iso.hom_inv_id, CategoryTheory.Functor.map_id, Category.id_comp,
     ← N'.trans_comp μ χ, ← reassoc_of% (N.trans_comp μ χ), Iso.hom_inv_id_assoc,
     ← P.paste_naturality_assoc]
 
@@ -759,3 +760,4 @@ end CartesianSystem
 end SimplicialPseudoFamily
 
 end CategoryTheory
+end Stacks

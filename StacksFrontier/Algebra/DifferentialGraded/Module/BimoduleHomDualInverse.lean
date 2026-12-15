@@ -71,9 +71,10 @@ therefore that functor on the nose, which is the functor Tag 0BZ0 compares with
   hypotheses of Tag 09S7 for a bimodule representing a derived equivalence.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHomotopyCategory'
 
@@ -88,7 +89,7 @@ variable {R : Type u} [CommRing R] {A B : DifferentialGradedAlgebra.{u, u} R}
 section HomDualInverse
 
 variable (N : Bimodule A B)
-  [IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule)]
+  [CategoryTheory.IsCompactObject.{u} ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule)]
   (h2 : ∀ X : derivedCategory' B,
     (∀ (n : ℤ) (f : (toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule ⟶
       X⟦n⟧), f = 0) → IsZero X)
@@ -137,3 +138,4 @@ end HomDualInverse
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

@@ -105,16 +105,18 @@ functors that does not hold by `rfl`.
 * [Stacks Project, Tag 03ED](https://stacks.math.columbia.edu/tag/03ED)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 open Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- For a representable morphism the structure map, read through the base-changed chart, is
@@ -124,7 +126,7 @@ theorem chartProjection_structureMapApp_chartBaseChangeArrow (f : X ⟶ Y)
     (x : ToType ((structureRingSheaf B S hS Y).obj.obj (op V))) :
     (chartProjection B S hS f V (chartBaseChangeArrow B S hS f hf V)).app
         (structureSetSheaf B S hS X) (structureMapApp B S hS f V x) =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hf.snd V.obj.hom)).op).hom x := by
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hf.snd V.obj.hom)).op).hom x := by
   refine (chartProjection_structureMapApp B S hS f V
     (chartBaseChangeArrow B S hS f hf V) x).trans ?_
   rw [chartPullback, chartBaseChangeMap_chartBaseChangeArrow]
@@ -187,32 +189,32 @@ def chartProjectionSharp (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f.ho
   letI := isContinuous_smallBaseChange B S hS f hf
   { hom :=
     { app := fun Z ↦
-        letI := ringObjRing (structureRingSheaf B S hS X)
+        letI := CategoryTheory.Sheaf.ringObjRing (structureRingSheaf B S hS X)
           (smallEtaleDirectImageRan B S hS f ⋙
-            sectionsFunctor (SmallEtale.topology B S hS Y.obj) Z)
+            CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) Z)
         RingCat.ofHom
           { toFun := (chartProjection B S hS f Z.unop
               (chartBaseChangeArrow B S hS f hf Z.unop)).app (structureSetSheaf B S hS X)
             map_add' := fun x y ↦
-              (ringAddObj_naturality (structureRingSheaf B S hS X)
+              (CategoryTheory.Sheaf.ringAddObj_naturality (structureRingSheaf B S hS X)
                   (chartProjection B S hS f Z.unop
                     (chartBaseChangeArrow B S hS f hf Z.unop)) x y).trans
-                (sectionsFunctor_map_ringAddHom (structureRingSheaf B S hS X) _ _ _)
+                (CategoryTheory.Sheaf.sectionsFunctor_map_ringAddHom (structureRingSheaf B S hS X) _ _ _)
             map_mul' := fun x y ↦
-              (ringMulObj_naturality (structureRingSheaf B S hS X)
+              (CategoryTheory.Sheaf.ringMulObj_naturality (structureRingSheaf B S hS X)
                   (chartProjection B S hS f Z.unop
                     (chartBaseChangeArrow B S hS f hf Z.unop)) x y).trans
-                (sectionsFunctor_map_ringMulHom (structureRingSheaf B S hS X) _ _ _)
+                (CategoryTheory.Sheaf.sectionsFunctor_map_ringMulHom (structureRingSheaf B S hS X) _ _ _)
             map_zero' :=
-              (ringZeroObj_naturality (structureRingSheaf B S hS X)
+              (CategoryTheory.Sheaf.ringZeroObj_naturality (structureRingSheaf B S hS X)
                   (chartProjection B S hS f Z.unop
                     (chartBaseChangeArrow B S hS f hf Z.unop))).trans
-                (sectionsFunctor_map_ringZeroHom (structureRingSheaf B S hS X) _ default)
+                (CategoryTheory.Sheaf.sectionsFunctor_map_ringZeroHom (structureRingSheaf B S hS X) _ default)
             map_one' :=
-              (ringOneObj_naturality (structureRingSheaf B S hS X)
+              (CategoryTheory.Sheaf.ringOneObj_naturality (structureRingSheaf B S hS X)
                   (chartProjection B S hS f Z.unop
                     (chartBaseChangeArrow B S hS f hf Z.unop))).trans
-                (sectionsFunctor_map_ringOneHom (structureRingSheaf B S hS X) _ default) }
+                (CategoryTheory.Sheaf.sectionsFunctor_map_ringOneHom (structureRingSheaf B S hS X) _ default) }
       naturality := fun Z₁ Z₂ h ↦ by
         refine RingCat.hom_ext (RingHom.ext fun a ↦ ?_)
         exact (chartProjection_map B S hS f h.unop
@@ -258,7 +260,7 @@ def cartesianProjectionSharp (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable 
         (structureRingSheaf B S hS X) :=
   letI := isContinuous_smallBaseChange B S hS f hf
   ⟨Functor.whiskerRight
-    (Functor.whiskerRight (NatTrans.op (cartesianProjection B S hS f hf)) Scheme.Γ)
+    (Functor.whiskerRight (NatTrans.op (cartesianProjection B S hS f hf)) AlgebraicGeometry.Scheme.Γ)
     (forget₂ CommRingCat.{u} RingCat.{u})⟩
 
 /-! ### The structure map is pullback along the cartesian projection -/
@@ -305,7 +307,7 @@ private theorem pullbackRingSheafMapOfNatTrans_hom_comp_inv.{w, w', v, v', t, t'
     (O : Sheaf K RingCat.{w'}) (ε : Φ ≅ Φ') :
     pullbackRingSheafMapOfNatTrans J O ε.hom ≫ pullbackRingSheafMapOfNatTrans J O ε.inv = 𝟙 _ :=
   Sheaf.hom_ext (NatTrans.ext (funext fun U ↦ RingCat.hom_ext (RingHom.ext fun x ↦
-    congrFun (congrArg (fun m ↦ m.hom.app U) (ε.hom_inv_id_app (Sheaf.ringSheaf O))) x)))
+    congrFun (congrArg (fun m ↦ m.hom.app U) (ε.hom_inv_id_app (CategoryTheory.Sheaf.ringSheaf O))) x)))
 
 /-- Passing between the two forms of the direct image and back is the identity. -/
 private theorem pullbackRingSheafMapOfNatTrans_ranIso_inv_hom (f : X ⟶ Y) :
@@ -379,7 +381,7 @@ def cartesianProjectionSharpCommRing (f : X ⟶ Y)
         (SmallEtale.topology B S hS Y.obj) (SmallEtale.topology B S hS X.obj)).obj
         (smallEtaleRingedTopos B S hS X).O :=
   letI := isContinuous_smallBaseChange B S hS f hf
-  ⟨Functor.whiskerRight (NatTrans.op (cartesianProjection B S hS f hf)) Scheme.Γ⟩
+  ⟨Functor.whiskerRight (NatTrans.op (cartesianProjection B S hS f hf)) AlgebraicGeometry.Scheme.Γ⟩
 
 /-- Forgetting commutativity in `AlgebraicGeometry.Space.cartesianProjectionSharpCommRing`
 gives `AlgebraicGeometry.Space.cartesianProjectionSharp`. -/
@@ -491,3 +493,4 @@ end Represented
 end AlgebraicGeometry.Space
 
 end
+end Stacks

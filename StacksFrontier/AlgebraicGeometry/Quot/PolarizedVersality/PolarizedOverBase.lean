@@ -43,15 +43,17 @@ proves that it is fibred in groupoids, and that its square-zero systems are effe
 * [Stacks Project, Tag 0D4V](https://stacks.math.columbia.edu/tag/0D4V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits Opposite Deformation.Artin
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Deformation.Artin
 
 namespace AlgebraicGeometry.PolarizedVersality.PolarizedOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The scheme `S` as an algebraic space over itself: the functor of points of the terminal object
 `S/S` of the big fppf site of `S`. -/
@@ -179,7 +181,7 @@ private theorem baseMap_comp_toBase {x y : Family B S hS} (φ : x.polarized ⟶ 
 variable (B S hS) in
 /-- **`S-𝒫olarized` is fibred in groupoids over the big fppf site of `S`**: lifts are the lifts of
 `𝒫olarized` with the composite morphism to `S`, and fill-ins are those of `𝒫olarized`. -/
-theorem isFiberedInGroupoids_projection : (projection B S hS).IsFiberedInGroupoids where
+theorem isFiberedInGroupoids_projection : (CategoryTheory.Functor.IsFiberedInGroupoids (projection B S hS)) where
   exists_lift {V U} f x hx := by
     have hp := (polarizedProjection_isFiberedInGroupoids_unconditional (B := B))
     have hxl : (polarizedProjection B).obj x.polarized = U.left := congrArg Comma.left hx
@@ -205,8 +207,8 @@ theorem isFiberedInGroupoids_projection : (projection B S hS).IsFiberedInGroupoi
 
 variable (B S hS) in
 /-- **`S-𝒫olarized`** as a category fibred in groupoids over the big fppf site of `S`. -/
-def stack : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (projection B S hS))
+def stack : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (projection B S hS))
     (isFiberedInGroupoids_projection B S hS)
 
 /-- The structure functor of `S-𝒫olarized` to the big fppf site of `S` is fibred. -/
@@ -243,3 +245,4 @@ theorem isSquareZeroEffective_projection :
 end AlgebraicGeometry.PolarizedVersality.PolarizedOver
 
 end
+end Stacks

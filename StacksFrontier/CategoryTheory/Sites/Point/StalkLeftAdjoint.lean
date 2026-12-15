@@ -19,6 +19,7 @@ naturally to maps of presheaves `F ⟶ u^p E`.
 @[expose] public section
 
 
+namespace Stacks
 open CategoryTheory Limits Opposite
 
 universe v u w a b
@@ -69,7 +70,7 @@ opposite of the category of elements of `u`. -/
 noncomputable def presheafStalk (u : C ⥤ Type w)
     [HasColimitsOfShape u.Elementsᵒᵖ (Type w)] :
     (Cᵒᵖ ⥤ Type w) ⥤ Type w :=
-  elementColimit u (Type w)
+  CategoryTheory.elementColimit u (Type w)
 
 /-- The stalk functor acts on a map of presheaves by the induced map of colimits. -/
 lemma presheafStalk_map (u : C ⥤ Type w)
@@ -365,3 +366,4 @@ theorem theta_thetaInv (u : C ⥤ Type v)
 
 end PresheafPushforwardStalkAdjunction
 
+end Stacks

@@ -47,7 +47,8 @@ product maps apply.
 
 noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -160,43 +161,43 @@ private lemma tripleComparison_lastPair (a : G.obj A ⟶ A')
 
 omit [HasBinaryProducts C₂] in
 private lemma prodMapLastTwo_map_fst_snd (φ : B ⨯ C ⟶ D ⨯ E) :
-    G.map (prodMapLastTwo (A := A) φ) ≫
+    G.map (CategoryTheory.Limits.prodMapLastTwo (A := A) φ) ≫
         G.map (prod.fst : (A ⨯ D) ⨯ E ⟶ A ⨯ D) ≫
           G.map (prod.snd : A ⨯ D ⟶ D) =
       G.map (prod.lift (prod.fst ≫ prod.snd) prod.snd :
         (A ⨯ B) ⨯ C ⟶ B ⨯ C) ≫ G.map φ ≫
           G.map (prod.fst : D ⨯ E ⟶ D) := by
   simp only [← Functor.map_comp_assoc]
-  simp [prodMapLastTwo, Category.assoc]
+  simp [CategoryTheory.Limits.prodMapLastTwo, Category.assoc]
   simp only [← Functor.map_comp]
   simp
 
 omit [HasBinaryProducts C₂] in
 private lemma prodMapLastTwo_map_snd (φ : B ⨯ C ⟶ D ⨯ E) :
-    G.map (prodMapLastTwo (A := A) φ) ≫
+    G.map (CategoryTheory.Limits.prodMapLastTwo (A := A) φ) ≫
         G.map (prod.snd : (A ⨯ D) ⨯ E ⟶ E) =
       G.map (prod.lift (prod.fst ≫ prod.snd) prod.snd :
         (A ⨯ B) ⨯ C ⟶ B ⨯ C) ≫ G.map φ ≫
           G.map (prod.snd : D ⨯ E ⟶ E) := by
   simp only [← Functor.map_comp_assoc]
-  simp [prodMapLastTwo, Category.assoc]
+  simp [CategoryTheory.Limits.prodMapLastTwo, Category.assoc]
   simp only [← Functor.map_comp]
   simp
 
 private lemma prodMapLastTwo_fst_snd (ψ : B' ⨯ C' ⟶ D' ⨯ E') :
-    prodMapLastTwo (A := A') ψ ≫
+    CategoryTheory.Limits.prodMapLastTwo (A := A') ψ ≫
         (prod.fst : (A' ⨯ D') ⨯ E' ⟶ A' ⨯ D') ≫
           (prod.snd : A' ⨯ D' ⟶ D') =
       (prod.lift (prod.fst ≫ prod.snd) prod.snd :
         (A' ⨯ B') ⨯ C' ⟶ B' ⨯ C') ≫ ψ ≫ prod.fst := by
-  simp [prodMapLastTwo]
+  simp [CategoryTheory.Limits.prodMapLastTwo]
 
 private lemma prodMapLastTwo_snd (ψ : B' ⨯ C' ⟶ D' ⨯ E') :
-    prodMapLastTwo (A := A') ψ ≫
+    CategoryTheory.Limits.prodMapLastTwo (A := A') ψ ≫
         (prod.snd : (A' ⨯ D') ⨯ E' ⟶ E') =
       (prod.lift (prod.fst ≫ prod.snd) prod.snd :
         (A' ⨯ B') ⨯ C' ⟶ B' ⨯ C') ≫ ψ ≫ prod.snd := by
-  simp [prodMapLastTwo]
+  simp [CategoryTheory.Limits.prodMapLastTwo]
 
 private lemma prodMapLastTwo_comparison
     (a : G.obj A ⟶ A')
@@ -206,11 +207,11 @@ private lemma prodMapLastTwo_comparison
     (ψ : B' ⨯ C' ⟶ D' ⨯ E')
     (h : G.map φ ≫ (prodComparison G D E ≫ prod.map d e) =
       (prodComparison G B C ≫ prod.map b c) ≫ ψ) :
-    G.map (prodMapLastTwo φ) ≫ tripleComparison G a d e =
-      tripleComparison G a b c ≫ prodMapLastTwo ψ := by
+    G.map (CategoryTheory.Limits.prodMapLastTwo φ) ≫ tripleComparison G a d e =
+      tripleComparison G a b c ≫ CategoryTheory.Limits.prodMapLastTwo ψ := by
   apply prod.hom_ext
   · apply prod.hom_ext
-    · simp [tripleComparison, prodMapLastTwo, Category.assoc]
+    · simp [tripleComparison, CategoryTheory.Limits.prodMapLastTwo, Category.assoc]
       simp only [← Functor.map_comp_assoc]
       simp
     · simpa only [Category.assoc] using comparison_proj_eq (tripleComparison_fst_snd G a d e)
@@ -249,57 +250,57 @@ private lemma tripleComparison_firstThirdPair (a : G.obj A ⟶ A')
 
 omit [HasBinaryProducts C₂] in
 private lemma prodMapFirstThird_map_fst_fst (φ : A ⨯ C ⟶ D ⨯ E) :
-    G.map (prodMapFirstThird (B := B) φ) ≫
+    G.map (CategoryTheory.Limits.prodMapFirstThird (B := B) φ) ≫
         G.map (prod.fst : (D ⨯ B) ⨯ E ⟶ D ⨯ B) ≫
           G.map (prod.fst : D ⨯ B ⟶ D) =
       G.map (prod.lift (prod.fst ≫ prod.fst) prod.snd :
         (A ⨯ B) ⨯ C ⟶ A ⨯ C) ≫ G.map φ ≫
           G.map (prod.fst : D ⨯ E ⟶ D) := by
   simp only [← Functor.map_comp]
-  simp [prodMapFirstThird, prodMapLastTwo]
+  simp [CategoryTheory.Limits.prodMapFirstThird, CategoryTheory.Limits.prodMapLastTwo]
 
 omit [HasBinaryProducts C₂] in
 private lemma prodMapFirstThird_map_fst_snd (φ : A ⨯ C ⟶ D ⨯ E) :
-    G.map (prodMapFirstThird (B := B) φ) ≫
+    G.map (CategoryTheory.Limits.prodMapFirstThird (B := B) φ) ≫
         G.map (prod.fst : (D ⨯ B) ⨯ E ⟶ D ⨯ B) ≫
           G.map (prod.snd : D ⨯ B ⟶ B) =
       G.map (prod.fst : (A ⨯ B) ⨯ C ⟶ A ⨯ B) ≫
         G.map (prod.snd : A ⨯ B ⟶ B) := by
   simp only [← Functor.map_comp]
-  simp [prodMapFirstThird, prodMapLastTwo]
+  simp [CategoryTheory.Limits.prodMapFirstThird, CategoryTheory.Limits.prodMapLastTwo]
 
 omit [HasBinaryProducts C₂] in
 private lemma prodMapFirstThird_map_snd (φ : A ⨯ C ⟶ D ⨯ E) :
-    G.map (prodMapFirstThird (B := B) φ) ≫
+    G.map (CategoryTheory.Limits.prodMapFirstThird (B := B) φ) ≫
         G.map (prod.snd : (D ⨯ B) ⨯ E ⟶ E) =
       G.map (prod.lift (prod.fst ≫ prod.fst) prod.snd :
         (A ⨯ B) ⨯ C ⟶ A ⨯ C) ≫ G.map φ ≫
           G.map (prod.snd : D ⨯ E ⟶ E) := by
   simp only [← Functor.map_comp]
-  simp [prodMapFirstThird, prodMapLastTwo]
+  simp [CategoryTheory.Limits.prodMapFirstThird, CategoryTheory.Limits.prodMapLastTwo]
 
 private lemma prodMapFirstThird_fst_fst (ψ : A' ⨯ C' ⟶ D' ⨯ E') :
-    prodMapFirstThird (B := B') ψ ≫
+    CategoryTheory.Limits.prodMapFirstThird (B := B') ψ ≫
         (prod.fst : (D' ⨯ B') ⨯ E' ⟶ D' ⨯ B') ≫
           (prod.fst : D' ⨯ B' ⟶ D') =
       (prod.lift (prod.fst ≫ prod.fst) prod.snd :
         (A' ⨯ B') ⨯ C' ⟶ A' ⨯ C') ≫ ψ ≫ prod.fst := by
-  simp [prodMapFirstThird, prodMapLastTwo]
+  simp [CategoryTheory.Limits.prodMapFirstThird, CategoryTheory.Limits.prodMapLastTwo]
 
 private lemma prodMapFirstThird_fst_snd (ψ : A' ⨯ C' ⟶ D' ⨯ E') :
-    prodMapFirstThird (B := B') ψ ≫
+    CategoryTheory.Limits.prodMapFirstThird (B := B') ψ ≫
         (prod.fst : (D' ⨯ B') ⨯ E' ⟶ D' ⨯ B') ≫
           (prod.snd : D' ⨯ B' ⟶ B') =
       (prod.fst : (A' ⨯ B') ⨯ C' ⟶ A' ⨯ B') ≫
         (prod.snd : A' ⨯ B' ⟶ B') := by
-  simp [prodMapFirstThird, prodMapLastTwo]
+  simp [CategoryTheory.Limits.prodMapFirstThird, CategoryTheory.Limits.prodMapLastTwo]
 
 private lemma prodMapFirstThird_snd (ψ : A' ⨯ C' ⟶ D' ⨯ E') :
-    prodMapFirstThird (B := B') ψ ≫
+    CategoryTheory.Limits.prodMapFirstThird (B := B') ψ ≫
         (prod.snd : (D' ⨯ B') ⨯ E' ⟶ E') =
       (prod.lift (prod.fst ≫ prod.fst) prod.snd :
         (A' ⨯ B') ⨯ C' ⟶ A' ⨯ C') ≫ ψ ≫ prod.snd := by
-  simp [prodMapFirstThird, prodMapLastTwo]
+  simp [CategoryTheory.Limits.prodMapFirstThird, CategoryTheory.Limits.prodMapLastTwo]
 
 private lemma prodMapFirstThird_comparison
     (a : G.obj A ⟶ A')
@@ -309,18 +310,18 @@ private lemma prodMapFirstThird_comparison
     (ψ : A' ⨯ C' ⟶ D' ⨯ E')
     (h : G.map φ ≫ (prodComparison G D E ≫ prod.map d e) =
       (prodComparison G A C ≫ prod.map a c) ≫ ψ) :
-    G.map (prodMapFirstThird (B := B) φ) ≫ tripleComparison G d b e =
-      tripleComparison G a b c ≫ prodMapFirstThird (B := B') ψ := by
+    G.map (CategoryTheory.Limits.prodMapFirstThird (B := B) φ) ≫ tripleComparison G d b e =
+      tripleComparison G a b c ≫ CategoryTheory.Limits.prodMapFirstThird (B := B') ψ := by
   apply prod.hom_ext
   · apply prod.hom_ext
     · simpa only [Category.assoc] using comparison_proj_eq (tripleComparison_fst_fst G d b e)
         ((reassoc_of% prodMapFirstThird_map_fst_fst G φ) d) (prodMapFirstThird_fst_fst ψ)
         (tripleComparison_firstThirdPair G a b c) h (by simp)
     · calc
-        _ = G.map (prodMapFirstThird (B := B) φ) ≫
+        _ = G.map (CategoryTheory.Limits.prodMapFirstThird (B := B) φ) ≫
               (tripleComparison G d b e ≫ prod.fst ≫ prod.snd) := by
                 simp only [Category.assoc]
-        _ = G.map (prodMapFirstThird (B := B) φ) ≫
+        _ = G.map (CategoryTheory.Limits.prodMapFirstThird (B := B) φ) ≫
               (G.map (prod.fst : (D ⨯ B) ⨯ E ⟶ D ⨯ B) ≫
                 G.map (prod.snd : D ⨯ B ⟶ B) ≫ b) := by
                   rw [tripleComparison_fst_snd]
@@ -328,12 +329,12 @@ private lemma prodMapFirstThird_comparison
               G.map (prod.snd : A ⨯ B ⟶ B) ≫ b := by
                 have hx := congrArg (fun q ↦ q ≫ b)
                   (prodMapFirstThird_map_fst_snd (G := G) (B := B) φ)
-                simpa [prodMapFirstThird, Category.assoc] using hx
+                simpa [CategoryTheory.Limits.prodMapFirstThird, Category.assoc] using hx
         _ = tripleComparison G a b c ≫ prod.fst ≫ prod.snd := by
               rw [tripleComparison_fst_snd]
         _ = tripleComparison G a b c ≫
-              prodMapFirstThird (B := B') ψ ≫ prod.fst ≫ prod.snd := by
-                simp [prodMapFirstThird, Category.assoc]
+              CategoryTheory.Limits.prodMapFirstThird (B := B') ψ ≫ prod.fst ≫ prod.snd := by
+                simp [CategoryTheory.Limits.prodMapFirstThird, Category.assoc]
         _ = _ := by simp only [Category.assoc]
   · simpa only [Category.assoc] using comparison_proj_eq (tripleComparison_snd G d b e)
       ((reassoc_of% prodMapFirstThird_map_snd G φ) e) (prodMapFirstThird_snd ψ)
@@ -357,8 +358,8 @@ private lemma transportGluing_cocycle {ι : Type*} {S : Scheme.{u}}
     (D : DescentData f) (V : ∀ i, Over (X i))
     (e : ∀ i, V i ≅ D.obj i) (i j k : ι) :
     prod.map (transportGluing D V e i j).hom.left (𝟙 (Over.mk (f k))) ≫
-        prodMapLastTwo (transportGluing D V e j k).hom.left =
-      prodMapFirstThird (transportGluing D V e i k).hom.left := by
+        CategoryTheory.Limits.prodMapLastTwo (transportGluing D V e j k).hom.left =
+      CategoryTheory.Limits.prodMapFirstThird (transportGluing D V e i k).hom.left := by
   let a := (Over.map (f i)).map (e i).hom
   let b := (Over.map (f j)).map (e j).hom
   let c := (Over.map (f k)).map (e k).hom
@@ -371,9 +372,9 @@ private lemma transportGluing_cocycle {ι : Type*} {S : Scheme.{u}}
   let localFirst := prod.map (transportGluing D V e i j).hom.left
     (𝟙 (Over.mk (f k)))
   let globalFirst := prod.map (D.gluing i j).hom.left (𝟙 (Over.mk (f k)))
-  let localTail := prodMapLastTwo (A := Over.mk (f i))
+  let localTail := CategoryTheory.Limits.prodMapLastTwo (A := Over.mk (f i))
     (transportGluing D V e j k).hom.left
-  let globalTail := prodMapLastTwo (A := Over.mk (f i))
+  let globalTail := CategoryTheory.Limits.prodMapLastTwo (A := Over.mk (f i))
     (D.gluing j k).hom.left
   have htarget : Mono targetIncl := by
     dsimp [targetIncl, ai, bj, c]
@@ -383,17 +384,17 @@ private lemma transportGluing_cocycle {ι : Type*} {S : Scheme.{u}}
       prod.map_map, Category.id_comp, Category.comp_id]
     rw [transportGluing_naturality D V e i j]
   have htail : middleIncl ≫ globalTail = localTail ≫ targetIncl :=
-    prodMapLastTwo_naturality ai b ck bj c _ _
+    CategoryTheory.Limits.prodMapLastTwo_naturality ai b ck bj c _ _
       (transportGluing_naturality D V e j k).symm
   apply (cancel_mono targetIncl).mp
   calc
     (localFirst ≫ localTail) ≫ targetIncl =
         sourceIncl ≫ (globalFirst ≫ globalTail) := by
       rw [Category.assoc, ← htail, ← Category.assoc, hhead, Category.assoc]
-    _ = sourceIncl ≫ prodMapFirstThird (D.gluing i k).hom.left := by
+    _ = sourceIncl ≫ CategoryTheory.Limits.prodMapFirstThird (D.gluing i k).hom.left := by
       rw [D.cocycle i j k]
-    _ = prodMapFirstThird (transportGluing D V e i k).hom.left ≫ targetIncl :=
-      prodMapFirstThird_naturality a bj ck ai c _ _
+    _ = CategoryTheory.Limits.prodMapFirstThird (transportGluing D V e i k).hom.left ≫ targetIncl :=
+      CategoryTheory.Limits.prodMapFirstThird_naturality a bj ck ai c _ _
         (transportGluing_naturality D V e i k).symm
 
 private noncomputable def transportDatum {ι : Type*} {S : Scheme.{u}}
@@ -985,10 +986,10 @@ private lemma localCocycle_fst (F : MorphismOfSchemeFamilies.{u})
     (D : DescentData F.targetFamily.f) (i j k : F.sourceFamily.I₀) :
     (prod.map (localGluing F D i j).hom.left
         (𝟙 (Over.mk (F.sourceFamily.f k))) ≫
-      prodMapLastTwo (localGluing F D j k).hom.left ≫
+      CategoryTheory.Limits.prodMapLastTwo (localGluing F D j k).hom.left ≫
       prod.snd).left ≫
         pullback.fst (D.obj (F.familyHom.s₀ k)).hom (F.familyHom.h₀ k) =
-      (prodMapFirstThird (B := Over.mk (F.sourceFamily.f j))
+      (CategoryTheory.Limits.prodMapFirstThird (B := Over.mk (F.sourceFamily.f j))
         (localGluing F D i k).hom.left ≫ prod.snd).left ≫
         pullback.fst (D.obj (F.familyHom.s₀ k)).hom (F.familyHom.h₀ k) := by
   let G := Over.map F.baseHom
@@ -1016,32 +1017,32 @@ private lemma localCocycle_fst (F : MorphismOfSchemeFamilies.{u})
   have hcomp :
       G.map (prod.map (localGluing F D i j).hom.left
           (𝟙 (Over.mk (F.sourceFamily.f k))) ≫
-        prodMapLastTwo (localGluing F D j k).hom.left) ≫
+        CategoryTheory.Limits.prodMapLastTwo (localGluing F D j k).hom.left) ≫
         tripleComparison G xi xj vk =
-      G.map (prodMapFirstThird (B := Over.mk (F.sourceFamily.f j))
+      G.map (CategoryTheory.Limits.prodMapFirstThird (B := Over.mk (F.sourceFamily.f j))
         (localGluing F D i k).hom.left) ≫
         tripleComparison G xi xj vk := by
     calc
       _ = G.map (prod.map (localGluing F D i j).hom.left
             (𝟙 (Over.mk (F.sourceFamily.f k)))) ≫
-          (G.map (prodMapLastTwo (localGluing F D j k).hom.left) ≫
+          (G.map (CategoryTheory.Limits.prodMapLastTwo (localGluing F D j k).hom.left) ≫
             tripleComparison G xi xj vk) := by simp [Functor.map_comp, Category.assoc]
       _ = G.map (prod.map (localGluing F D i j).hom.left
             (𝟙 (Over.mk (F.sourceFamily.f k)))) ≫
           (tripleComparison G xi vj xk ≫
-            prodMapLastTwo
+            CategoryTheory.Limits.prodMapLastTwo
               (D.gluing (F.familyHom.s₀ j) (F.familyHom.s₀ k)).hom.left) := by
               rw [hjk]
       _ = (tripleComparison G vi xj xk ≫
           prod.map (D.gluing (F.familyHom.s₀ i)
             (F.familyHom.s₀ j)).hom.left
             (𝟙 (Over.mk (F.targetFamily.f (F.familyHom.s₀ k))))) ≫
-            prodMapLastTwo
+            CategoryTheory.Limits.prodMapLastTwo
               (D.gluing (F.familyHom.s₀ j) (F.familyHom.s₀ k)).hom.left := by
               rw [← hij]
               simp [Category.assoc]
       _ = tripleComparison G vi xj xk ≫
-          prodMapFirstThird
+          CategoryTheory.Limits.prodMapFirstThird
             (D.gluing (F.familyHom.s₀ i) (F.familyHom.s₀ k)).hom.left := by
               simp only [Category.assoc]
               rw [D.cocycle (F.familyHom.s₀ i)
@@ -1066,19 +1067,19 @@ noncomputable def pulledBackDatum (F : MorphismOfSchemeFamilies.{u})
     cocycle i j k := by
       apply prod.hom_ext
       · apply prod.hom_ext
-        · simp [prodMapLastTwo, prodMapFirstThird, Category.assoc,
+        · simp [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird, Category.assoc,
             localGluing_fst]
-        · simp [prodMapLastTwo, prodMapFirstThird, Category.assoc,
+        · simp [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird, Category.assoc,
             localGluing_fst, localGluing_snd]
       · apply Over.OverMorphism.ext
         apply pullback.hom_ext
-        · simp [prodMapLastTwo, prodMapFirstThird, Category.assoc,
+        · simp [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird, Category.assoc,
             localGluing_fst, Over.comp_left,
             prod.comp_lift, prod.comp_lift_assoc]
-          simpa [prodMapLastTwo, prodMapFirstThird, Category.assoc,
+          simpa [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird, Category.assoc,
             Over.comp_left, prod.comp_lift, prod.comp_lift_assoc] using
             localCocycle_fst F D i j k
-        · simp [prodMapLastTwo, prodMapFirstThird, Category.assoc,
+        · simp [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird, Category.assoc,
             localGluing_fst, localGluing_snd_pullback, Over.comp_left,
             prod.comp_lift, prod.comp_lift_assoc]
           simp only [← Over.comp_left, prod.lift_snd] }
@@ -1167,3 +1168,4 @@ lemma pulledBackDatum_gluing (F : MorphismOfSchemeFamilies.{u})
     localIso] using localForward_comm F D i i'
 
 end AlgebraicGeometry.MorphismOfSchemeFamilies
+end Stacks

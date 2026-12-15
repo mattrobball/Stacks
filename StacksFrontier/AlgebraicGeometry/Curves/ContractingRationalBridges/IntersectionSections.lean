@@ -193,10 +193,10 @@ theorem isField_and_isSeparable_or_algEquiv_prod_of_etale_of_finrank_eq_two
 /-- The global sections map of the intersection over `k` factors through that of the bridge. -/
 private theorem appTop_intersection_subschemeι_comp {k : Type u} [Field k] {X : Scheme.{u}}
     [X.Over (Spec (.of k))] (C : X.IdealSheafData) :
-    ((intersectionWithComplementaryCurveIdeal C).subschemeι ≫ (X ↘ Spec (.of k))).appTop =
+    ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι ≫ (X ↘ Spec (.of k))).appTop =
       (C.subschemeι ≫ (X ↘ Spec (.of k))).appTop ≫
         (Scheme.IdealSheafData.inclusion
-          (le_sup_left : C ≤ intersectionWithComplementaryCurveIdeal C)).appTop := by
+          (le_sup_left : C ≤ AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C)).appTop := by
   rw [← Scheme.Hom.comp_appTop, ← Category.assoc, Scheme.IdealSheafData.inclusion_subschemeι]
 
 /-- A separable field extension is geometrically reduced (Tag 030W). -/
@@ -220,13 +220,13 @@ computation of the stalk of a kernel ideal sheaf. -/
 theorem ker_stalkMap_intersection_bridge
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C)
-    (w : intersectionWithComplementaryCurve C) :
-    RingHom.ker ((intersectionWithComplementaryCurveIdeal C).subschemeι.stalkMap w).hom =
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C)
+    (w : AlgebraicGeometry.intersectionWithComplementaryCurve C) :
+    RingHom.ker ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι.stalkMap w).hom =
       IsLocalRing.maximalIdeal (X.presheaf.stalk
-        ((intersectionWithComplementaryCurveIdeal C).subschemeι.base w)) := by
-  rw [← IdealSheafData.stalk_ker_of_isClosedImmersion
-      (intersectionWithComplementaryCurveIdeal C).subschemeι w,
+        ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι.base w)) := by
+  rw [← AlgebraicGeometry.IdealSheafData.stalk_ker_of_isClosedImmersion
+      (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι w,
     Scheme.IdealSheafData.ker_subschemeι]
   exact stalk_intersection_bridge_eq_maximalIdeal hdim hnodal hC
     (by rw [← Scheme.IdealSheafData.range_subschemeι]; exact ⟨w, rfl⟩)
@@ -238,16 +238,16 @@ zero. -/
 theorem maximalIdeal_stalk_intersection_bridge_eq_bot
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C)
-    (w : intersectionWithComplementaryCurve C) :
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C)
+    (w : AlgebraicGeometry.intersectionWithComplementaryCurve C) :
     IsLocalRing.maximalIdeal
-      ((intersectionWithComplementaryCurve C).presheaf.stalk w) = ⊥ := by
+      ((AlgebraicGeometry.intersectionWithComplementaryCurve C).presheaf.stalk w) = ⊥ := by
   rw [Submodule.eq_bot_iff]
   intro b hb
-  obtain ⟨a, ha⟩ := (intersectionWithComplementaryCurveIdeal C).subschemeι.stalkMap_surjective w b
+  obtain ⟨a, ha⟩ := (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι.stalkMap_surjective w b
   by_contra hb0
   have hak : a ∉ RingHom.ker
-      ((intersectionWithComplementaryCurveIdeal C).subschemeι.stalkMap w).hom :=
+      ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι.stalkMap w).hom :=
     fun h => hb0 (ha.symm.trans h)
   rw [ker_stalkMap_intersection_bridge hdim hnodal hC w] at hak
   exact (IsLocalRing.mem_maximalIdeal b).mp hb
@@ -261,36 +261,36 @@ intersection into `X` identifies the two residue fields as extensions of `k`. -/
 theorem isTranscendentalSeparable_residueField_intersection_bridge
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C)
-    (w : intersectionWithComplementaryCurve C) :
-    letI : Algebra k ((intersectionWithComplementaryCurve C).residueField w) :=
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C)
+    (w : AlgebraicGeometry.intersectionWithComplementaryCurve C) :
+    letI : Algebra k ((AlgebraicGeometry.intersectionWithComplementaryCurve C).residueField w) :=
       ((Scheme.ΓSpecIso (.of k)).inv ≫
-        ((intersectionWithComplementaryCurveIdeal C).subschemeι ≫ (X ↘ Spec (.of k))).appTop ≫
-          (intersectionWithComplementaryCurve C).Γevaluation w).hom.toAlgebra
+        ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι ≫ (X ↘ Spec (.of k))).appTop ≫
+          (AlgebraicGeometry.intersectionWithComplementaryCurve C).Γevaluation w).hom.toAlgebra
     Algebra.IsTranscendentalSeparable k
-      ((intersectionWithComplementaryCurve C).residueField w) := by
-  have hnode : IsNode k X ((intersectionWithComplementaryCurveIdeal C).subschemeι.base w) :=
+      ((AlgebraicGeometry.intersectionWithComplementaryCurve C).residueField w) := by
+  have hnode : IsNode k X ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι.base w) :=
     isNode_of_mem_intersection_bridge k X hdim hnodal C hC w
   let algX : Algebra k
-      (X.residueField ((intersectionWithComplementaryCurveIdeal C).subschemeι.base w)) :=
+      (X.residueField ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι.base w)) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop ≫
-      X.Γevaluation ((intersectionWithComplementaryCurveIdeal C).subschemeι.base w)).hom.toAlgebra
+      X.Γevaluation ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι.base w)).hom.toAlgebra
   have hsepX : Algebra.IsTranscendentalSeparable k
-      (X.residueField ((intersectionWithComplementaryCurveIdeal C).subschemeι.base w)) :=
+      (X.residueField ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι.base w)) :=
     isTranscendentalSeparable_residueField_of_isNode k X hdim _ hnode
-  let algW : Algebra k ((intersectionWithComplementaryCurve C).residueField w) :=
+  let algW : Algebra k ((AlgebraicGeometry.intersectionWithComplementaryCurve C).residueField w) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫
-      ((intersectionWithComplementaryCurveIdeal C).subschemeι ≫ (X ↘ Spec (.of k))).appTop ≫
-        (intersectionWithComplementaryCurve C).Γevaluation w).hom.toAlgebra
+      ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι ≫ (X ↘ Spec (.of k))).appTop ≫
+        (AlgebraicGeometry.intersectionWithComplementaryCurve C).Γevaluation w).hom.toAlgebra
   exact Algebra.IsTranscendentalSeparable.of_algEquiv
     (AlgEquiv.ofCommutes (RingEquiv.ofBijective
-        ((intersectionWithComplementaryCurveIdeal C).subschemeι.residueFieldMap w).hom
+        ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι.residueFieldMap w).hom
         (bijective_residueFieldMap_of_isClosedImmersion
-          (intersectionWithComplementaryCurveIdeal C).subschemeι w)) fun r => by
+          (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι w)) fun r => by
       simp only [algX, RingHom.algebraMap_toAlgebra,
         CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, Scheme.Hom.comp_appTop]
       exact Scheme.Γevaluation_naturality_apply
-        (intersectionWithComplementaryCurveIdeal C).subschemeι w _)
+        (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι w _)
 
 /-- **The intersection of a rational bridge with the closure of its complement is geometrically
 reduced over the base field.** Its local ring at each point is a field, equal to its own residue
@@ -299,46 +299,46 @@ geometric reducedness over a field is a condition on the stalks by Tag 035W. -/
 theorem geometricallyReduced_intersection_bridge
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) :
-    GeometricallyReduced ((intersectionWithComplementaryCurveIdeal C).subschemeι ≫
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) :
+    AlgebraicGeometry.GeometricallyReduced ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι ≫
       (X ↘ Spec (.of k))) := by
-  refine (geometricallyReduced_iff_forall_isGeometricallyReducedAt _).mpr fun w => ?_
+  refine (AlgebraicGeometry.geometricallyReduced_iff_forall_isGeometricallyReducedAt _).mpr fun w => ?_
   let algSpec : Algebra k ((Spec (.of k)).presheaf.stalk
-      (((intersectionWithComplementaryCurveIdeal C).subschemeι ≫ (X ↘ Spec (.of k))).base w)) :=
+      (((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι ≫ (X ↘ Spec (.of k))).base w)) :=
     StructureSheaf.stalkAlgebra k _
-  let algSt : Algebra k ((intersectionWithComplementaryCurve C).presheaf.stalk w) :=
-    ((((intersectionWithComplementaryCurveIdeal C).subschemeι ≫
+  let algSt : Algebra k ((AlgebraicGeometry.intersectionWithComplementaryCurve C).presheaf.stalk w) :=
+    ((((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι ≫
       (X ↘ Spec (.of k))).stalkMap w).hom.comp (algebraMap k _)).toAlgebra
-  let algW : Algebra k ((intersectionWithComplementaryCurve C).residueField w) :=
+  let algW : Algebra k ((AlgebraicGeometry.intersectionWithComplementaryCurve C).residueField w) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫
-      ((intersectionWithComplementaryCurveIdeal C).subschemeι ≫ (X ↘ Spec (.of k))).appTop ≫
-        (intersectionWithComplementaryCurve C).Γevaluation w).hom.toAlgebra
+      ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι ≫ (X ↘ Spec (.of k))).appTop ≫
+        (AlgebraicGeometry.intersectionWithComplementaryCurve C).Γevaluation w).hom.toAlgebra
   have hsep : Algebra.IsTranscendentalSeparable k
-      ((intersectionWithComplementaryCurve C).residueField w) :=
+      ((AlgebraicGeometry.intersectionWithComplementaryCurve C).residueField w) :=
     isTranscendentalSeparable_residueField_intersection_bridge hdim hnodal hC w
   have hgr := isGeometricallyReduced_of_isTranscendentalSeparable k
-      ((intersectionWithComplementaryCurve C).residueField w) hsep
+      ((AlgebraicGeometry.intersectionWithComplementaryCurve C).residueField w) hsep
   have hinj : Function.Injective
-      ((intersectionWithComplementaryCurve C).residue w).hom := by
+      ((AlgebraicGeometry.intersectionWithComplementaryCurve C).residue w).hom := by
     rw [injective_iff_map_eq_zero]
     intro a ha
     have hmem : a ∈ IsLocalRing.maximalIdeal
-        ((intersectionWithComplementaryCurve C).presheaf.stalk w) :=
+        ((AlgebraicGeometry.intersectionWithComplementaryCurve C).presheaf.stalk w) :=
       (IsLocalRing.residue_eq_zero_iff a).mp ha
     rw [maximalIdeal_stalk_intersection_bridge_eq_bot hdim hnodal hC w] at hmem
     simpa using hmem
   have key : Algebra.IsGeometricallyReduced k
-      ((intersectionWithComplementaryCurve C).presheaf.stalk w) := by
+      ((AlgebraicGeometry.intersectionWithComplementaryCurve C).presheaf.stalk w) := by
     refine Algebra.IsGeometricallyReduced.of_injective
-      ({ __ := ((intersectionWithComplementaryCurve C).residue w).hom
+      ({ __ := ((AlgebraicGeometry.intersectionWithComplementaryCurve C).residue w).hom
          commutes' := fun c => ?_ } :
-        (intersectionWithComplementaryCurve C).presheaf.stalk w →ₐ[k]
-          (intersectionWithComplementaryCurve C).residueField w) hinj
+        (AlgebraicGeometry.intersectionWithComplementaryCurve C).presheaf.stalk w →ₐ[k]
+          (AlgebraicGeometry.intersectionWithComplementaryCurve C).residueField w) hinj
     rw [Stacks.AlgebraicGeometry.ProperSectionsGeom.algebraMap_stalk_apply k
-      ((intersectionWithComplementaryCurveIdeal C).subschemeι ≫ (X ↘ Spec (.of k))) w c]
+      ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι ≫ (X ↘ Spec (.of k))) w c]
     rfl
-  exact (isGeometricallyReducedAt_iff_isGeometricallyReduced_stalk
-    ((intersectionWithComplementaryCurveIdeal C).subschemeι ≫ (X ↘ Spec (.of k))) w).mpr key
+  exact (AlgebraicGeometry.isGeometricallyReducedAt_iff_isGeometricallyReduced_stalk
+    ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι ≫ (X ↘ Spec (.of k))) w).mpr key
 
 /-- **The global functions on the intersection of a rational bridge with the closure of its
 complement form a finite etale algebra over the base field.** The intersection is proper over
@@ -346,46 +346,46 @@ complement form a finite etale algebra over the base field.** The intersection i
 theorem etale_intersectionSections_bridge
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) :
-    letI : Algebra k Γ(intersectionWithComplementaryCurve C, ⊤) :=
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) :
+    letI : Algebra k Γ(AlgebraicGeometry.intersectionWithComplementaryCurve C, ⊤) :=
       ((Scheme.ΓSpecIso (.of k)).inv ≫
-        ((intersectionWithComplementaryCurveIdeal C).subschemeι ≫
+        ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι ≫
           (X ↘ Spec (.of k))).appTop).hom.toAlgebra
-    Algebra.Etale k Γ(intersectionWithComplementaryCurve C, ⊤) ∧
-      Module.Finite k Γ(intersectionWithComplementaryCurve C, ⊤) := by
+    Algebra.Etale k Γ(AlgebraicGeometry.intersectionWithComplementaryCurve C, ⊤) ∧
+      Module.Finite k Γ(AlgebraicGeometry.intersectionWithComplementaryCurve C, ⊤) := by
   have := geometricallyReduced_intersection_bridge hdim hnodal hC
   exact Stacks.AlgebraicGeometry.ProperSectionsGeom.etale_globalSections_of_geometricallyReduced k
-    ((intersectionWithComplementaryCurveIdeal C).subschemeι ≫ (X ↘ Spec (.of k)))
+    ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι ≫ (X ↘ Spec (.of k)))
 
 omit [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)] in
 /-- **The global functions on a rational bridge sit inside those on its intersection with the
 closure of its complement as a `k`-subalgebra.** The structure morphism of the intersection over
 `k` factors through the bridge, the intersection being a closed subscheme of it. -/
 theorem isScalarTower_bridgeSections_intersectionSections
-    {C : X.IdealSheafData} (hint : IsIntegral C.subscheme) :
-    letI : IsIntegral C.subscheme := hint
+    {C : X.IdealSheafData} (hint : AlgebraicGeometry.IsIntegral C.subscheme) :
+    letI : AlgebraicGeometry.IsIntegral C.subscheme := hint
     letI : Field Γ(C.subscheme, ⊤) :=
       (isField_of_universallyClosed k (C.subschemeι ≫ (X ↘ Spec (.of k)))).toField
     letI : Algebra k Γ(C.subscheme, ⊤) := (bridgeSectionsStructureMap C).hom.toAlgebra
-    letI : Algebra k Γ(intersectionWithComplementaryCurve C, ⊤) :=
+    letI : Algebra k Γ(AlgebraicGeometry.intersectionWithComplementaryCurve C, ⊤) :=
       ((Scheme.ΓSpecIso (.of k)).inv ≫
-        ((intersectionWithComplementaryCurveIdeal C).subschemeι ≫
+        ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι ≫
           (X ↘ Spec (.of k))).appTop).hom.toAlgebra
-    letI : Algebra Γ(C.subscheme, ⊤) Γ(intersectionWithComplementaryCurve C, ⊤) :=
+    letI : Algebra Γ(C.subscheme, ⊤) Γ(AlgebraicGeometry.intersectionWithComplementaryCurve C, ⊤) :=
       (Scheme.IdealSheafData.inclusion
-        (le_sup_left : C ≤ intersectionWithComplementaryCurveIdeal C)).appTop.hom.toAlgebra
-    IsScalarTower k Γ(C.subscheme, ⊤) Γ(intersectionWithComplementaryCurve C, ⊤) := by
-  let : IsIntegral C.subscheme := hint
+        (le_sup_left : C ≤ AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C)).appTop.hom.toAlgebra
+    IsScalarTower k Γ(C.subscheme, ⊤) Γ(AlgebraicGeometry.intersectionWithComplementaryCurve C, ⊤) := by
+  let : AlgebraicGeometry.IsIntegral C.subscheme := hint
   let : Field Γ(C.subscheme, ⊤) :=
     (isField_of_universallyClosed k (C.subschemeι ≫ (X ↘ Spec (.of k)))).toField
   let : Algebra k Γ(C.subscheme, ⊤) := (bridgeSectionsStructureMap C).hom.toAlgebra
-  let : Algebra k Γ(intersectionWithComplementaryCurve C, ⊤) :=
+  let : Algebra k Γ(AlgebraicGeometry.intersectionWithComplementaryCurve C, ⊤) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫
-      ((intersectionWithComplementaryCurveIdeal C).subschemeι ≫
+      ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι ≫
         (X ↘ Spec (.of k))).appTop).hom.toAlgebra
-  let : Algebra Γ(C.subscheme, ⊤) Γ(intersectionWithComplementaryCurve C, ⊤) :=
+  let : Algebra Γ(C.subscheme, ⊤) Γ(AlgebraicGeometry.intersectionWithComplementaryCurve C, ⊤) :=
     (Scheme.IdealSheafData.inclusion
-      (le_sup_left : C ≤ intersectionWithComplementaryCurveIdeal C)).appTop.hom.toAlgebra
+      (le_sup_left : C ≤ AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C)).appTop.hom.toAlgebra
   have hmor := appTop_intersection_subschemeι_comp (k := k) C
   refine IsScalarTower.of_algebraMap_eq fun c => ?_
   simp only [RingHom.algebraMap_toAlgebra, bridgeSectionsStructureMap, hmor,
@@ -416,15 +416,15 @@ theorem moduleFinite_and_isSeparable_globalSections_bridge
     (hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
-    (C : X.IdealSheafData) (hC : IsRationalBridge k X C) :
-    letI : IsIntegral C.subscheme := hC.isIntegral
+    (C : X.IdealSheafData) (hC : AlgebraicGeometry.IsRationalBridge k X C) :
+    letI : AlgebraicGeometry.IsIntegral C.subscheme := hC.isIntegral
     letI : Field Γ(C.subscheme, ⊤) :=
       (isField_of_universallyClosed k (C.subschemeι ≫ (X ↘ Spec (.of k)))).toField
     letI : Algebra k Γ(C.subscheme, ⊤) :=
       ((Scheme.ΓSpecIso (.of k)).inv ≫
         (C.subschemeι ≫ (X ↘ Spec (.of k))).appTop).hom.toAlgebra
     Module.Finite k Γ(C.subscheme, ⊤) ∧ Algebra.IsSeparable k Γ(C.subscheme, ⊤) := by
-  let : IsIntegral C.subscheme := hC.isIntegral
+  let : AlgebraicGeometry.IsIntegral C.subscheme := hC.isIntegral
   let : Field Γ(C.subscheme, ⊤) :=
     (isField_of_universallyClosed k (C.subschemeι ≫ (X ↘ Spec (.of k)))).toField
   let algC : Algebra k Γ(C.subscheme, ⊤) :=
@@ -435,20 +435,20 @@ theorem moduleFinite_and_isSeparable_globalSections_bridge
       (C.subschemeι ≫ (X ↘ Spec (.of k)))
   refine ⟨hfin, ?_⟩
   obtain ⟨w⟩ := nonempty_intersection_bridge hC
-  let algW : Algebra k ((intersectionWithComplementaryCurve C).residueField w) :=
+  let algW : Algebra k ((AlgebraicGeometry.intersectionWithComplementaryCurve C).residueField w) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫
-      ((intersectionWithComplementaryCurveIdeal C).subschemeι ≫ (X ↘ Spec (.of k))).appTop ≫
-        (intersectionWithComplementaryCurve C).Γevaluation w).hom.toAlgebra
+      ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι ≫ (X ↘ Spec (.of k))).appTop ≫
+        (AlgebraicGeometry.intersectionWithComplementaryCurve C).Γevaluation w).hom.toAlgebra
   have hsepW : Algebra.IsTranscendentalSeparable k
-      ((intersectionWithComplementaryCurve C).residueField w) :=
+      ((AlgebraicGeometry.intersectionWithComplementaryCurve C).residueField w) :=
     isTranscendentalSeparable_residueField_intersection_bridge hdim hnodal hC w
   have hgrW := isGeometricallyReduced_of_isTranscendentalSeparable k
-      ((intersectionWithComplementaryCurve C).residueField w) hsepW
+      ((AlgebraicGeometry.intersectionWithComplementaryCurve C).residueField w) hsepW
   have hmor := appTop_intersection_subschemeι_comp (k := k) C
-  let φ : Γ(C.subscheme, ⊤) →ₐ[k] (intersectionWithComplementaryCurve C).residueField w :=
+  let φ : Γ(C.subscheme, ⊤) →ₐ[k] (AlgebraicGeometry.intersectionWithComplementaryCurve C).residueField w :=
     { __ := ((Scheme.IdealSheafData.inclusion
-        (le_sup_left : C ≤ intersectionWithComplementaryCurveIdeal C)).appTop ≫
-          (intersectionWithComplementaryCurve C).Γevaluation w).hom
+        (le_sup_left : C ≤ AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C)).appTop ≫
+          (AlgebraicGeometry.intersectionWithComplementaryCurve C).Γevaluation w).hom
       commutes' := fun c => by
         simp only [algC, algW, RingHom.algebraMap_toAlgebra, hmor, CommRingCat.hom_comp,
           RingHom.coe_comp, Function.comp_apply, Category.assoc]
@@ -477,38 +477,38 @@ theorem isField_and_isSeparable_or_algEquiv_prod_intersectionSections_bridge
     (hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
-    (C : X.IdealSheafData) (hC : IsRationalBridge k X C) :
-    letI : IsIntegral C.subscheme := hC.isIntegral
+    (C : X.IdealSheafData) (hC : AlgebraicGeometry.IsRationalBridge k X C) :
+    letI : AlgebraicGeometry.IsIntegral C.subscheme := hC.isIntegral
     letI : Field Γ(C.subscheme, ⊤) :=
       (isField_of_universallyClosed k (C.subschemeι ≫ (X ↘ Spec (.of k)))).toField
-    letI : Algebra Γ(C.subscheme, ⊤) Γ(intersectionWithComplementaryCurve C, ⊤) :=
+    letI : Algebra Γ(C.subscheme, ⊤) Γ(AlgebraicGeometry.intersectionWithComplementaryCurve C, ⊤) :=
       (Scheme.IdealSheafData.inclusion
-        (le_sup_left : C ≤ intersectionWithComplementaryCurveIdeal C)).appTop.hom.toAlgebra
-    (IsField Γ(intersectionWithComplementaryCurve C, ⊤) ∧
-          Module.finrank Γ(C.subscheme, ⊤) Γ(intersectionWithComplementaryCurve C, ⊤) = 2 ∧
-          Algebra.IsSeparable Γ(C.subscheme, ⊤) Γ(intersectionWithComplementaryCurve C, ⊤)) ∨
-        Nonempty (Γ(intersectionWithComplementaryCurve C, ⊤) ≃ₐ[Γ(C.subscheme, ⊤)]
+        (le_sup_left : C ≤ AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C)).appTop.hom.toAlgebra
+    (IsField Γ(AlgebraicGeometry.intersectionWithComplementaryCurve C, ⊤) ∧
+          Module.finrank Γ(C.subscheme, ⊤) Γ(AlgebraicGeometry.intersectionWithComplementaryCurve C, ⊤) = 2 ∧
+          Algebra.IsSeparable Γ(C.subscheme, ⊤) Γ(AlgebraicGeometry.intersectionWithComplementaryCurve C, ⊤)) ∨
+        Nonempty (Γ(AlgebraicGeometry.intersectionWithComplementaryCurve C, ⊤) ≃ₐ[Γ(C.subscheme, ⊤)]
           (Γ(C.subscheme, ⊤) × Γ(C.subscheme, ⊤))) := by
-  let : IsIntegral C.subscheme := hC.isIntegral
+  let : AlgebraicGeometry.IsIntegral C.subscheme := hC.isIntegral
   let : Field Γ(C.subscheme, ⊤) :=
     (isField_of_universallyClosed k (C.subschemeι ≫ (X ↘ Spec (.of k)))).toField
   let : Algebra k Γ(C.subscheme, ⊤) := (bridgeSectionsStructureMap C).hom.toAlgebra
-  let : Algebra k Γ(intersectionWithComplementaryCurve C, ⊤) :=
+  let : Algebra k Γ(AlgebraicGeometry.intersectionWithComplementaryCurve C, ⊤) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫
-      ((intersectionWithComplementaryCurveIdeal C).subschemeι ≫
+      ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι ≫
         (X ↘ Spec (.of k))).appTop).hom.toAlgebra
-  let : Algebra Γ(C.subscheme, ⊤) Γ(intersectionWithComplementaryCurve C, ⊤) :=
+  let : Algebra Γ(C.subscheme, ⊤) Γ(AlgebraicGeometry.intersectionWithComplementaryCurve C, ⊤) :=
     (Scheme.IdealSheafData.inclusion
-      (le_sup_left : C ≤ intersectionWithComplementaryCurveIdeal C)).appTop.hom.toAlgebra
+      (le_sup_left : C ≤ AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C)).appTop.hom.toAlgebra
   have := isScalarTower_bridgeSections_intersectionSections (k := k) (X := X) hC.isIntegral
   obtain ⟨hetale, hfinite⟩ := etale_intersectionSections_bridge hdim hnodal hC
   have := hetale
   have := hfinite
   have hrank :
-      Module.finrank Γ(C.subscheme, ⊤) Γ(intersectionWithComplementaryCurve C, ⊤) = 2 :=
+      Module.finrank Γ(C.subscheme, ⊤) Γ(AlgebraicGeometry.intersectionWithComplementaryCurve C, ⊤) = 2 :=
     hC.intersection_finrank_eq_two
   exact (isField_and_isSeparable_or_algEquiv_prod_of_etale_of_finrank_eq_two k
-    Γ(C.subscheme, ⊤) Γ(intersectionWithComplementaryCurve C, ⊤) hrank).imp_left
+    Γ(C.subscheme, ⊤) Γ(AlgebraicGeometry.intersectionWithComplementaryCurve C, ⊤) hrank).imp_left
     fun h => ⟨h.1, hrank, h.2⟩
 
 end Bridge

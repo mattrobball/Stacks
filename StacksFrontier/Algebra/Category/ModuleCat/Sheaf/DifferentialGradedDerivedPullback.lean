@@ -94,13 +94,15 @@ that difference reuses the homotopy verbatim.
 * [Stacks Project, Tag 0FS1](https://stacks.math.columbia.edu/tag/0FS1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a m v u t' a' m' v' u' t'' a'' m'' v'' u''
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -264,3 +266,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

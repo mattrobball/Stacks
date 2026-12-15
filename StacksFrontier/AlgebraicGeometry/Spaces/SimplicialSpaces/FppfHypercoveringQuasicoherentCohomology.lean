@@ -51,15 +51,17 @@ ringed topoi are constructed; the coefficient rings of `RΓ` carry arbitrary mod
 * [Stacks Project, Tag 08J6](https://stacks.math.columbia.edu/tag/08J6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.CategoryTheory.Hypercovering
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.CategoryTheory.Hypercovering
 
 universe u r r'
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : SimplicialObject.Augmented (AlgebraicSpaces B S hS)}
 
 section Derived
@@ -93,7 +95,7 @@ theorem IsFppfHypercovering.isIso_derivedAdjunction_unit_app_simplicialSpacesEta
   have h := BigFppfSpaceSite.isHypercoveringAugmentation_pretopology_of_isFppfHypercovering
     (bigFppfSpaceSiteOfSchemeSite B S hS) hA
   let e := derivedQuasicoherentDescentEquivalence h
-  Adjunction.isIso_unit_app_of_fullyFaithful_lift
+  CategoryTheory.Adjunction.isIso_unit_app_of_fullyFaithful_lift
     (derivedAdjunction (augmentationRingedToposHom (augmentationToConst A)))
     (etaleQuasicoherentComplexes A)
     (@DerivedCategoryB.derivedCategoryB _ _ _ (HasDerivedCategory.standard _)
@@ -113,24 +115,24 @@ theorem IsFppfHypercovering.isIso_derivedAdjunction_unit_app (hA : IsFppfHyperco
     (hK : etaleQuasicoherentComplexes A K) :
     IsIso ((derivedAdjunction (etaleAugmentationRingedHom A)).unit.app K) := by
   have := isEquivalence_derivedPullback_etaleSiteComparisonRingedToposHom A
-  refine ((derivedAdjunction (etaleAugmentationRingedHom A)).isIso_unit_app_iff_bijective_map
-    K).2 fun P => ?_
-  have hg := (Adjunction.isIso_unit_app_iff_bijective_map
+  refine ((CategoryTheory.Adjunction.isIso_unit_app_iff_bijective_map (derivedAdjunction (etaleAugmentationRingedHom A))
+    K)).2 fun P => ?_
+  have hg := (CategoryTheory.Adjunction.isIso_unit_app_iff_bijective_map
     (derivedAdjunction (augmentationRingedToposHom (augmentationToConst A)))
     K).1 (hA.isIso_derivedAdjunction_unit_app_simplicialSpacesEtaleSite K hK) P
   have e₁ := Stacks.Cohomology.DerivedBaseChangeOfToposHom.derivedPullbackIsoOfTwoIso.{u + 1, u + 1,
     u + 1, u + 1, u + 1, u + 1} (etaleAugmentationTwoIso A)
-  have hg₁ := (Functor.bijective_map_iff_of_natIso_unitIsoMapBijective e₁ P K).1 hg
+  have hg₁ := (CategoryTheory.Functor.bijective_map_iff_of_natIso_unitIsoMapBijective e₁ P K).1 hg
   have e₂ := Stacks.Cohomology.DerivedPullbackCompositionOfToposHom.derivedPullbackCompIso.{u + 1,
     u + 1, u + 1, u + 1, u + 1, u + 1, u + 1, u + 1, u + 1} (etaleSiteComparisonRingedToposHom A)
       (etaleAugmentationRingedHom A)
-  have hg₂ := (Functor.bijective_map_iff_of_natIso_unitIsoMapBijective e₂.symm P K).1 hg₁
+  have hg₂ := (CategoryTheory.Functor.bijective_map_iff_of_natIso_unitIsoMapBijective e₂.symm P K).1 hg₁
   have hc := (Functor.FullyFaithful.ofFullyFaithful
     (derivedPullback.{u + 1, u + 1, u + 1, u + 1, u + 1, u + 1}
       (etaleSiteComparisonRingedToposHom A))).map_bijective
       ((derivedPullback (etaleAugmentationRingedHom A)).obj P)
       ((derivedPullback (etaleAugmentationRingedHom A)).obj K)
-  exact (Functor.bijective_comp_map_iff_unitIsoMapBijective hc).1 hg₂
+  exact (CategoryTheory.Functor.bijective_comp_map_iff_unitIsoMapBijective hc).1 hg₂
 
 section GlobalSections
 
@@ -188,3 +190,4 @@ end Derived
 end AlgebraicGeometry.Space
 
 end
+end Stacks

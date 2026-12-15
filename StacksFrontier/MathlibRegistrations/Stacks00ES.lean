@@ -14,11 +14,13 @@ of closed subsets, in both directions. -/
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 00ES "(1) the closure of {p} is V(p)" PrimeSpectrum.closure_singleton
 add_to_stacks 00ES "(3) the irreducible components of Spec R are exactly the V(p), p minimal"
   PrimeSpectrum.zeroLocus_minimalPrimes
 
 namespace PrimeSpectrum
+open scoped _root_.PrimeSpectrum
 
 variable {R : Type*} [CommSemiring R]
 
@@ -26,12 +28,13 @@ variable {R : Type*} [CommSemiring R]
 ideal `p` of `R`. -/
 @[stacks 00ES "(2) the irreducible closed subsets of Spec R are exactly the V(p), p prime"]
 theorem isClosed_and_isIrreducible_iff_exists_isPrime_eq_zeroLocus {s : Set (PrimeSpectrum R)} :
-    IsClosed s ∧ IsIrreducible s ↔ ∃ p : Ideal R, p.IsPrime ∧ s = zeroLocus (p : Set R) := by
+    IsClosed s ∧ IsIrreducible s ↔ ∃ p : Ideal R, p.IsPrime ∧ s = _root_.PrimeSpectrum.zeroLocus (p : Set R) := by
   constructor
   · rintro ⟨hc, hi⟩
-    exact ⟨vanishingIdeal s, isIrreducible_iff_vanishingIdeal_isPrime.mp hi,
-      by rw [zeroLocus_vanishingIdeal_eq_closure, hc.closure_eq]⟩
+    exact ⟨_root_.PrimeSpectrum.vanishingIdeal s, _root_.PrimeSpectrum.isIrreducible_iff_vanishingIdeal_isPrime.mp hi,
+      by rw [_root_.PrimeSpectrum.zeroLocus_vanishingIdeal_eq_closure, hc.closure_eq]⟩
   · rintro ⟨p, hp, rfl⟩
-    exact ⟨isClosed_zeroLocus _, (isIrreducible_zeroLocus_iff_of_radical _ hp.isRadical).mpr hp⟩
+    exact ⟨_root_.PrimeSpectrum.isClosed_zeroLocus _, (_root_.PrimeSpectrum.isIrreducible_zeroLocus_iff_of_radical _ hp.isRadical).mpr hp⟩
 
 end PrimeSpectrum
+end Stacks

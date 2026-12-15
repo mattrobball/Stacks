@@ -35,12 +35,14 @@ with `CategoryTheory.Over.map i`.
 * [Stacks Project, Tag 0DNX](https://stacks.math.columbia.edu/tag/0DNX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Thickenings
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -50,7 +52,7 @@ objects of the big fppf site of `S`, a point of `𝒳` over the smaller one, a p
 the larger one, and a 2-morphism witnessing that the square 2-commutes. -/
 @[stacks 0DNX]
 structure InfinitesimalLiftingDiagram
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS)
     (f : 𝒳 ⟶ 𝒴) where
   /-- The smaller object of the site. -/
@@ -58,9 +60,9 @@ structure InfinitesimalLiftingDiagram
   /-- The larger object of the site. -/
   T' : BigFppfOver B S hS
   /-- The smaller scheme is affine. -/
-  affine_T : IsAffine ((BigFppfOver.toScheme B S hS).obj T)
+  affine_T : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)
   /-- The larger scheme is affine. -/
-  affine_T' : IsAffine ((BigFppfOver.toScheme B S hS).obj T')
+  affine_T' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')
   /-- The thickening, as a morphism of the site. -/
   i : T ⟶ T'
   /-- Its underlying morphism of schemes is a first-order thickening. -/
@@ -79,3 +81,4 @@ structure InfinitesimalLiftingDiagram
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

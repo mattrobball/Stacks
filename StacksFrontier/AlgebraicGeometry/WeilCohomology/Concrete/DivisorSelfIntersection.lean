@@ -69,39 +69,39 @@ smooth projective schemes, equidimensional of dimensions `d` and `d + 1`, in coo
 maps and multiplicative. -/
 theorem pull_prodMap_untwistClass_diagonalClass_of_divisor
     {Y X : (SmoothProjectiveScheme k).FullSubcategory} (i : Y ⟶ X) [IsClosedImmersion i.hom.left]
-    {d : ℕ} (hY : RelativeDimension Y.obj.hom d)
-    (hX : RelativeDimension X.obj.hom (d + 1)) :
+    {d : ℕ} (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom d)
+    (hX : AlgebraicGeometry.RelativeDimension X.obj.hom (d + 1)) :
     𝔚.pull (prodMap i i)
-        (𝔚.untwistClass X (d + 1) (𝔚.γ (prod X X) (d + 1) (diagonalClass X (d + 1)))) =
-      𝔚.untwistClass Y d (𝔚.γ (prod Y Y) d (diagonalClass Y d)) *
+        (𝔚.untwistClass X (d + 1) (𝔚.γ (WeilCohomology.SmoothProjectiveScheme.prod X X) (d + 1) (diagonalClass X (d + 1)))) =
+      𝔚.untwistClass Y d (𝔚.γ (WeilCohomology.SmoothProjectiveScheme.prod Y Y) d (diagonalClass Y d)) *
         𝔚.pull (snd Y Y)
           (𝔚.pull i (𝔚.κ X 1 (𝔚.γ X 1 (closedSubschemeClass X.obj.hom i.hom.left 1)))) := by
   have hCH := codimensionGysin_prodHom_diagonalClass_of_divisor Y.obj.hom X.obj.hom i.hom.left
     (Over.w i.hom) hY hX
-  have hgys : codimensionGysin (prod Y Y).obj.hom (prod X X).obj.hom (Over.w (prodMap i i).hom)
+  have hgys : codimensionGysin (WeilCohomology.SmoothProjectiveScheme.prod Y Y).obj.hom (WeilCohomology.SmoothProjectiveScheme.prod X X).obj.hom (Over.w (prodMap i i).hom)
       (d + 1 : ℕ) (diagonalClass X (d + 1)) =
-      codimensionIntersectionProduct k (prod Y Y).obj.hom d 1 (diagonalClass Y d)
-        (codimensionGysin (prod Y Y).obj.hom Y.obj.hom (Over.w (snd Y Y).hom) 1
+      codimensionIntersectionProduct k (WeilCohomology.SmoothProjectiveScheme.prod Y Y).obj.hom d 1 (diagonalClass Y d)
+        (codimensionGysin (WeilCohomology.SmoothProjectiveScheme.prod Y Y).obj.hom Y.obj.hom (Over.w (snd Y Y).hom) 1
           (codimensionGysin Y.obj.hom X.obj.hom (Over.w i.hom) 1
             (closedSubschemeClass X.obj.hom i.hom.left 1))) :=
     hCH
-  have hmul : 𝔚.γ (prod Y Y) (d + 1) (codimensionIntersectionProduct k (prod Y Y).obj.hom d 1
-      (diagonalClass Y d) (codimensionGysin (prod Y Y).obj.hom Y.obj.hom (Over.w (snd Y Y).hom) 1
+  have hmul : 𝔚.γ (WeilCohomology.SmoothProjectiveScheme.prod Y Y) (d + 1) (codimensionIntersectionProduct k (WeilCohomology.SmoothProjectiveScheme.prod Y Y).obj.hom d 1
+      (diagonalClass Y d) (codimensionGysin (WeilCohomology.SmoothProjectiveScheme.prod Y Y).obj.hom Y.obj.hom (Over.w (snd Y Y).hom) 1
         (codimensionGysin Y.obj.hom X.obj.hom (Over.w i.hom) 1
           (closedSubschemeClass X.obj.hom i.hom.left 1)))) =
-      tateCup 𝔚.finrank_tate (𝔚.cup (prod Y Y)) d 1 (d + 1 : ℕ) (by push_cast; ring)
-        (𝔚.γ (prod Y Y) d (diagonalClass Y d))
-        (𝔚.γ (prod Y Y) 1 (codimensionGysin (prod Y Y).obj.hom Y.obj.hom (Over.w (snd Y Y).hom) 1
+      tateCup 𝔚.finrank_tate (𝔚.cup (WeilCohomology.SmoothProjectiveScheme.prod Y Y)) d 1 (d + 1 : ℕ) (by push_cast; ring)
+        (𝔚.γ (WeilCohomology.SmoothProjectiveScheme.prod Y Y) d (diagonalClass Y d))
+        (𝔚.γ (WeilCohomology.SmoothProjectiveScheme.prod Y Y) 1 (codimensionGysin (WeilCohomology.SmoothProjectiveScheme.prod Y Y).obj.hom Y.obj.hom (Over.w (snd Y Y).hom) 1
           (codimensionGysin Y.obj.hom X.obj.hom (Over.w i.hom) 1
             (closedSubschemeClass X.obj.hom i.hom.left 1)))) :=
     𝔚.isCohomologicalChernCharacter.codimensionCycleClass_codimensionIntersectionProduct
-      𝔚.coproduct 𝔚.projectiveBundle (prod Y Y) d 1 _ _
-  have hsnd : 𝔚.γ (prod Y Y) 1 (codimensionGysin (prod Y Y).obj.hom Y.obj.hom
+      𝔚.coproduct 𝔚.projectiveBundle (WeilCohomology.SmoothProjectiveScheme.prod Y Y) d 1 _ _
+  have hsnd : 𝔚.γ (WeilCohomology.SmoothProjectiveScheme.prod Y Y) 1 (codimensionGysin (WeilCohomology.SmoothProjectiveScheme.prod Y Y).obj.hom Y.obj.hom
       (Over.w (snd Y Y).hom) 1 (codimensionGysin Y.obj.hom X.obj.hom (Over.w i.hom) 1
         (closedSubschemeClass X.obj.hom i.hom.left 1))) =
       𝔚.pullTw (snd Y Y) 1 (𝔚.pullTw i 1
         (𝔚.γ X 1 (closedSubschemeClass X.obj.hom i.hom.left 1))) := by
-    have h1 : 𝔚.γ (prod Y Y) 1 (codimensionGysin (prod Y Y).obj.hom Y.obj.hom
+    have h1 : 𝔚.γ (WeilCohomology.SmoothProjectiveScheme.prod Y Y) 1 (codimensionGysin (WeilCohomology.SmoothProjectiveScheme.prod Y Y).obj.hom Y.obj.hom
         (Over.w (snd Y Y).hom) 1 (codimensionGysin Y.obj.hom X.obj.hom (Over.w i.hom) 1
           (closedSubschemeClass X.obj.hom i.hom.left 1))) =
         𝔚.pullTw (snd Y Y) 1 (𝔚.γ Y 1 (codimensionGysin Y.obj.hom X.obj.hom (Over.w i.hom) 1
@@ -145,8 +145,8 @@ theorem pullTw_pushforward_divisor {Y X : (SmoothProjectiveScheme k).FullSubcate
   -- the diagonal data of `X` and of `Y` (A5, A6, Lemma 0FIJ)
   have hD : ∀ (Z : (SmoothProjectiveScheme k).FullSubcategory) (n : ℕ)
       (hZ : IsNonemptyEquidimensional Z n),
-      ∃ l, DiagonalExpansion.DiagonalData (𝔚.grade Z) (𝔚.grade (prod Z Z)) (𝔚.pull (fst Z Z))
-        (𝔚.pull (snd Z Z)) (2 * (n : ℤ)) (𝔚.untwistClass Z n (𝔚.γ (prod Z Z) n (diagonalClass Z n)))
+      ∃ l, DiagonalExpansion.DiagonalData (𝔚.grade Z) (𝔚.grade (WeilCohomology.SmoothProjectiveScheme.prod Z Z)) (𝔚.pull (fst Z Z))
+        (𝔚.pull (snd Z Z)) (2 * (n : ℤ)) (𝔚.untwistClass Z n (𝔚.γ (WeilCohomology.SmoothProjectiveScheme.prod Z Z) n (diagonalClass Z n)))
         (𝔚.untwistTrace Z n (𝔚.toWeilData.trace Z n hZ)) l := fun Z n hZ ↦
     𝔚.exists_diagonalData 𝔚.kunneth Z n _
       (𝔚.untwistClass_mem_of_mem_range Z _
@@ -247,7 +247,7 @@ theorem pullTw_pushforward_divisor {Y X : (SmoothProjectiveScheme k).FullSubcate
     rw [DiagonalExpansion.kunneth_tensorSum_mul_right, hDY.expansion]
     have h1 := 𝔚.pull_prodMap_kunnethMap i i (DiagonalExpansion.tensorSum lX)
     have h2 : 𝔚.kunnethMap X X (DiagonalExpansion.tensorSum lX) =
-        𝔚.untwistClass X (d + 1) (𝔚.γ (prod X X) (d + 1) (diagonalClass X (d + 1))) :=
+        𝔚.untwistClass X (d + 1) (𝔚.γ (WeilCohomology.SmoothProjectiveScheme.prod X X) (d + 1) (diagonalClass X (d + 1))) :=
       hDX.expansion
     rw [h2, 𝔚.pull_prodMap_untwistClass_diagonalClass_of_divisor i hY.relativeDimension
       hX.relativeDimension] at h1

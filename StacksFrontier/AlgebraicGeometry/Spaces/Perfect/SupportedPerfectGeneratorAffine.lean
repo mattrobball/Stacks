@@ -56,6 +56,7 @@ algebraic spaces are at the standard model, the one `D_QCoh(𝒪_X)` is defined 
 * [Stacks Project, Tag 071Q](https://stacks.math.columbia.edu/tag/071Q)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
 attribute [local instance] AlgebraicGeometry.Space.additive_representedDerivedAssociatedModule
 attribute [local instance] AlgebraicGeometry.Space.commShift_representedDerivedAssociatedModule
@@ -83,7 +84,7 @@ attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated ZeroObject
 
 universe u
 
@@ -128,8 +129,9 @@ theorem eq_zero_of_map_eq_zero_of_full {C D : Type*} [Category C] [Category D]
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] HasDerivedCategory.standard smallEtaleRingedSite_hasSheafify
   smallEtaleRingedSite_wEqualsLocallyBijective smallEtaleRingedSite_hasSheafify_over
@@ -215,7 +217,7 @@ private theorem eq_zero_of_shift_map_of_injective {C D : Type*} [Category C] [Ca
 /-- Transport of an object `G` of `D_QCoh` of the space, orthogonal to `ε^* K₀`, back along `ε^*`:
 `G ≅ ε^* G₀` for a `G₀` supported as `G` and orthogonal to `K₀`. -/
 private theorem exists_represented_model_orthogonal (V₀ : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V₀)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀)]
     (T₀ : Set ((BigFppfOver.toScheme B S hS).obj V₀)) :
     letI := HasDerivedCategory.standard ((BigFppfOver.toScheme B S hS).obj V₀).Modules
     ∀ K₀ : DerivedCategory ((BigFppfOver.toScheme B S hS).obj V₀).Modules,
@@ -256,7 +258,7 @@ private theorem exists_represented_model_orthogonal (V₀ : BigFppfOver B S hS)
 /-- The model-comparison step of the affine inputs: if `G₀` at the standard model is orthogonal to
 the image of `K` at the locally small model, then its image back is quasi-coherent and supported
 as `G₀`, and orthogonal to `K`. -/
-private theorem inverse_obj_orthogonal {Y : Scheme.{u}} (T : Set Y)
+private theorem inverse_obj_orthogonal {Y : AlgebraicGeometry.Scheme.{u}} (T : Set Y)
     (hL hstd : HasDerivedCategory Y.Modules) (KL : @DerivedCategory _ _ _ hL)
     (G₀ : @DerivedCategory _ _ _ hstd)
     (hq : @DerivedCategoryB.derivedCategoryB _ _ _ hstd
@@ -282,7 +284,7 @@ private theorem inverse_obj_orthogonal {Y : Scheme.{u}} (T : Set Y)
 
 section Represented
 
-variable (V₀ : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V₀)]
+variable (V₀ : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀)]
   (O : ((BigFppfOver.toScheme B S hS).obj V₀).Opens)
 
 /-- **The restriction statement of the proof of Stacks 0AEC on a represented affine algebraic
@@ -364,8 +366,8 @@ theorem exists_isPerfect_bijective_representedDerivedPullback
         (isEtale_representedSpaceMap_openIncl B S hS V₀ O) := by
     let := hstd
     let := hstdO
-    have : Flat ((BigFppfOver.toScheme B S hS).map (openIncl B S hS V₀ O)) :=
-      inferInstanceAs (Flat O.ι)
+    have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (openIncl B S hS V₀ O)) :=
+      inferInstanceAs (AlgebraicGeometry.Flat O.ι)
     let σrep : Stacks.Duality.OpenImmersion.derivedRestrict O.ι ⋙ ε' ≅
         ε ⋙ representedDerivedPullback B S hS (openIncl B S hS V₀ O)
           (isEtale_representedSpaceMap_openIncl B S hS V₀ O) :=
@@ -373,9 +375,9 @@ theorem exists_isPerfect_bijective_representedDerivedPullback
         (representedDerivedAssociatedModulePullbackIso B S hS (openIncl B S hS V₀ O)
           (isEtale_representedSpaceMap_openIncl B S hS V₀ O)).symm
     let σm := StacksDraft.DerivedModel.mapDerivedCategoryCompModelEquivIso
-        (Scheme.Modules.restrictFunctor O.ι) hL hLO hstdO ≪≫
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor O.ι) hL hLO hstdO ≪≫
       (StacksDraft.DerivedModel.modelEquivCompMapDerivedCategoryIso
-        (Scheme.Modules.restrictFunctor O.ι) hL hstd hstdO).symm
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor O.ι) hL hstd hstdO).symm
     exact (Functor.associator _ _ _).symm ≪≫ Functor.isoWhiskerRight σm ε' ≪≫
       Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft me.functor σrep ≪≫
       (Functor.associator _ _ _).symm
@@ -511,9 +513,9 @@ theorem restrictBijectiveAgainst_of_iso {Y Z Y' Z' : AlgebraicSpaces B S hS} (j 
       etaleModulePullbackCongr B S hS hjj (isEtale_comp B S hS hj heY) hcomm ≪≫
       (etaleModulePullbackCompIso B S hS j eY.hom hj heY _).symm
   let σ : R₀ ⋙ EZ.functor ≅ EY.functor ⋙ R :=
-    (Functor.mapDerivedCategoryComp (etaleModulePullback.{u, u} B S hS j' hj') FZ).symm ≪≫
+    (CategoryTheory.Functor.mapDerivedCategoryComp (etaleModulePullback.{u, u} B S hS j' hj') FZ).symm ≪≫
       Stacks.DerivedGlueing.mapDerivedCategoryCongr ι ≪≫
-      Functor.mapDerivedCategoryComp FY (etaleModulePullback.{u, u} B S hS j hj)
+      CategoryTheory.Functor.mapDerivedCategoryComp FY (etaleModulePullback.{u, u} B S hS j hj)
   refine ⟨EY.functor.obj K',
     isPerfect_etaleModulePullback_standard B S hS eY.hom heY K' hK',
     cohomologySupportedOn_etaleModulePullback B S hS eY.hom heY _ K' hK's,
@@ -549,7 +551,7 @@ local instance (priority := high) hasPullback_presheaf_supportedPerfectGenerator
 /-- **Stacks 0AEC on a represented affine algebraic space** (the case of an affine scheme of
 Stacks 0A9A, carried to the small étale site). -/
 theorem exists_isSupportedPerfectGenerator_represented (V₀ : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V₀)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀)]
     (C₀ : Set ((BigFppfOver.toScheme B S hS).obj V₀)) (hC₀ : IsClosed C₀) (hC₀c : IsCompact C₀ᶜ) :
     ∃ P, IsSupportedPerfectGenerator B S hS ⟨yoneda.obj V₀, isAlgebraicSpace_yoneda B S hS V₀⟩
       ((pointsEquivScheme B S hS V₀) ⁻¹' C₀) P := by
@@ -583,7 +585,7 @@ theorem exists_isSupportedPerfectGenerator_represented (V₀ : BigFppfOver B S h
 complement: it is closed, has quasi-compact complement, and its preimage in `|V|` is
 `a⁻¹(T)`. -/
 theorem exists_schemeSet_of_iso {X V : AlgebraicSpaces B S hS} (a : V ⟶ X)
-    {V₀ : BigFppfOver B S hS} (hV₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj V₀))
+    {V₀ : BigFppfOver B S hS} (hV₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀))
     (e : V ≅ ⟨yoneda.obj V₀, isAlgebraicSpace_yoneda B S hS V₀⟩) (T : Set (points B S hS X.obj))
     (hT : IsClosed T)
     (hTqc : IsQuasiCompact B S hS
@@ -689,3 +691,4 @@ end Affine
 end AlgebraicGeometry.Space
 
 end
+end Stacks

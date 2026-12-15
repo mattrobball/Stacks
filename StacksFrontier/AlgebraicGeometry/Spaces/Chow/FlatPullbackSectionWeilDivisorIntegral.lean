@@ -39,13 +39,15 @@ definition, the other because a nonzero coefficient of an `(n + r - 1)`-cycle si
 * [Stacks Project, Tag 0EQQ](https://stacks.math.columbia.edu/tag/0EQQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -103,9 +105,9 @@ theorem componentDivisorSum_eq_sectionWeilDivisor_of_isIntegralSpace
     obtain ⟨d, u, hU, hV, hu, e, hecompat, hebij⟩ :=
       exists_affine_chartDiagram_generator_through D.site D.base D.base_mem
         (flatPullbackSpaceHom D sX hX sY hY f) L hL (P.genericPoint D.site D.base D.base_mem X)
-    have : IsLocallyNoetherian (chartScheme d.U) :=
+    have : AlgebraicGeometry.IsLocallyNoetherian (chartScheme d.U) :=
       (exists_atlas_iff_forall_etale D.site D.base D.base_mem X
-        (fun W : Scheme.{u} => IsLocallyNoetherian W) hX.1).mp hNX d.U.obj.left d.U.obj.hom
+        (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian W) hX.1).mp hNX d.U.obj.left d.U.obj.hom
         d.U.property
     have : Ring.KrullDimLE 1 ((chartScheme d.U).presheaf.stalk u) :=
       P.krullDimLE_chartStalk D.site D.base D.base_mem hX.1 hintX.2.1 d.U u hu
@@ -133,3 +135,4 @@ theorem componentDivisorSum_eq_sectionWeilDivisor_of_isIntegralSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

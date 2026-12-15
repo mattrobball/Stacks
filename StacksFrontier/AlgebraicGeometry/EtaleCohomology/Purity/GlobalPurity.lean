@@ -40,20 +40,20 @@ namespace AlgebraicGeometry
 /-- **A scheme smooth over a field is locally irreducible**: every point has an irreducible open
 neighbourhood, namely an integral piece of the decomposition of a normal Noetherian affine open
 neighbourhood into integral schemes (Tag 033M). -/
-theorem exists_isOpen_isIrreducible_of_smooth {k : Type u} [Field k] {Y : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.exists_isOpen_isIrreducible_of_smooth {k : Type u} [Field k] {Y : Scheme.{u}}
     (g : Y ⟶ Spec (.of k)) [Smooth g] (z : Y) :
     ∃ U : Set Y, IsOpen U ∧ z ∈ U ∧ IsIrreducible U := by
-  have : IsNormal (Spec (.of k)) :=
-    isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed k)
+  have : Stacks.AlgebraicGeometry.IsNormal (Spec (.of k)) :=
+    Stacks.AlgebraicGeometry.isNormal_spec_of_isNormalRing (Stacks.IsNormalRing.of_isIntegrallyClosed k)
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian g
   obtain ⟨V, hzV⟩ : ∃ V : Y.affineOpens, z ∈ V.val := by
     rw [← TopologicalSpace.Opens.mem_iSup, iSup_affineOpens_eq_top]
     trivial
   have : IsAffine V.val.toScheme := V.property
   have : IsNoetherian V.val.toScheme := ⟨⟩
-  have : IsNormal V.val.toScheme := isNormal_of_smooth (V.val.ι ≫ g)
+  have : Stacks.AlgebraicGeometry.IsNormal V.val.toScheme := Stacks.AlgebraicGeometry.isNormal_of_smooth (V.val.ι ≫ g)
   obtain ⟨ι, _, W, _, hint, ⟨e⟩⟩ :=
-    (isNormal_iff_exists_iso_finite_coproduct_integral_normal V.val.toScheme).mp inferInstance
+    (Stacks.AlgebraicGeometry.isNormal_iff_exists_iso_finite_coproduct_integral_normal V.val.toScheme).mp inferInstance
   obtain ⟨⟨i, w⟩, hw⟩ := (sigmaMk W).surjective (e.hom ⟨z, hzV⟩)
   rw [sigmaMk_mk] at hw
   let j : W i ⟶ Y := Sigma.ι W i ≫ e.inv ≫ V.val.ι
@@ -77,7 +77,7 @@ attribute [local instance] moduleCat_hasLimitsOfSize
 
 /-- Every `Ext` class out of a zero object vanishes. -/
 private theorem ext_eq_zero_of_isZero {C : Type*} [Category C] [Abelian C] [HasExt C] {X Y : C}
-    {n : ℕ} (hX : IsZero X) (z : Ext X Y n) : z = 0 := by
+    {n : ℕ} (hX : IsZero X) (z : CategoryTheory.Abelian.Ext X Y n) : z = 0 := by
   rw [← Ext.mk₀_id_comp z, hX.eq_of_src (𝟙 _) 0, Ext.mk₀_zero, Ext.zero_comp]
 
 namespace Gysin
@@ -86,12 +86,12 @@ variable {C : Type*} [Category C] [Abelian C] [HasExt C] {D : Type*} [Category D
   [HasExt D] (P : C ⥤ D) [P.Additive] [PreservesFiniteLimits P] [PreservesFiniteColimits P]
 
 /-- **Every class is good at a zero object**: all the `Ext` groups involved vanish. -/
-theorem isGoodAt_of_isZero {M : C} {A : D} {c : ℕ} (γ : Ext (P.obj M) A c) {X : C}
+theorem isGoodAt_of_isZero {M : C} {A : D} {c : ℕ} (γ : CategoryTheory.Abelian.Ext (P.obj M) A c) {X : C}
     (hX : IsZero X) : IsGoodAt P γ X := by
   have hPX : IsZero (P.obj X) := P.map_isZero hX
-  have hsC : ∀ q, Subsingleton (Ext X M q) := fun q =>
+  have hsC : ∀ q, Subsingleton (CategoryTheory.Abelian.Ext X M q) := fun q =>
     subsingleton_of_forall_eq 0 (ext_eq_zero_of_isZero hX)
-  have hsD : ∀ q, Subsingleton (Ext (P.obj X) A q) := fun q =>
+  have hsD : ∀ q, Subsingleton (CategoryTheory.Abelian.Ext (P.obj X) A q) := fun q =>
     subsingleton_of_forall_eq 0 (ext_eq_zero_of_isZero hPX)
   exact ⟨fun q q' h => ⟨fun a b _ => (hsC q).elim a b, fun b => ⟨0, (hsD q').elim _ _⟩⟩,
     fun q _ => hsD q⟩
@@ -130,7 +130,7 @@ variable {T Y : Scheme.{u}} (i : T ⟶ Y) [IsClosedImmersion i]
 
 /-- **Every class is a local purity class over an open with no points.** -/
 theorem isLocalPurityClass_of_forall_notMem (O : T.Opens) (hO : ∀ x : T, x ∉ O) {c : ℕ}
-    (a : Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) i).obj (localUnit (N := N) O))
+    (a : CategoryTheory.Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) i).obj (localUnit (N := N) O))
       (unitSheaf (X := Y) N) c) : IsLocalPurityClass i O a := fun H =>
   isGoodAt_of_isZero _ a (isZero_extensionByZero_of_forall_notMem O hO H)
 
@@ -141,12 +141,12 @@ then either irreducible, where the classes agree after rescaling one of them by 
 agree. -/
 theorem IsLocalPurityClass.exists_glue_of_isPreirreducible {O₁ O₂ : T.Opens}
     (hO₂ : IsPreirreducible (O₂ : Set T)) {c : ℕ}
-    {a₁ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) i).obj (localUnit (N := N) O₁))
+    {a₁ : CategoryTheory.Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) i).obj (localUnit (N := N) O₁))
       (unitSheaf (X := Y) N) c}
-    {a₂ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) i).obj (localUnit (N := N) O₂))
+    {a₂ : CategoryTheory.Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) i).obj (localUnit (N := N) O₂))
       (unitSheaf (X := Y) N) c}
     (h₁ : IsLocalPurityClass i O₁ a₁) (h₂ : IsLocalPurityClass i O₂ a₂) :
-    ∃ γ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) i).obj (localUnit (N := N) (O₁ ⊔ O₂)))
+    ∃ γ : CategoryTheory.Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) i).obj (localUnit (N := N) (O₁ ⊔ O₂)))
       (unitSheaf (X := Y) N) c, IsLocalPurityClass i (O₁ ⊔ O₂) γ := by
   by_cases hne : ((O₁ ⊓ O₂ : T.Opens) : Set T).Nonempty
   · have : IrreducibleSpace (O₁ ⊓ O₂ : T.Opens) :=
@@ -164,10 +164,10 @@ variable [NeZero N] in
 /-- **Local purity classes on irreducible opens glue over finite unions.** -/
 theorem exists_isLocalPurityClass_finset_sup {ι : Type*} (O : ι → T.Opens)
     (hO : ∀ x, IsPreirreducible (O x : Set T)) {c : ℕ}
-    (ha : ∀ x, ∃ a : Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) i).obj
+    (ha : ∀ x, ∃ a : CategoryTheory.Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) i).obj
       (localUnit (N := N) (O x))) (unitSheaf (X := Y) N) c, IsLocalPurityClass i (O x) a)
     (s : Finset ι) :
-    ∃ γ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) i).obj (localUnit (N := N) (s.sup O)))
+    ∃ γ : CategoryTheory.Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) i).obj (localUnit (N := N) (s.sup O)))
       (unitSheaf (X := Y) N) c, IsLocalPurityClass i (s.sup O) γ := by
   classical
   induction s using Finset.induction_on with
@@ -182,9 +182,9 @@ variable [Fact N.Prime] in
 /-- **A local purity class over all of `T` gives a purity class**: `Λ_T^! ≅ Λ_T` and every
 sheaf on `T` is an extension by zero from the open `T`. -/
 theorem IsLocalPurityClass.exists_isPurityClass {O : T.Opens} (hO : ∀ x : T, x ∈ O) {c : ℕ}
-    {a : Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) i).obj (localUnit (N := N) O))
+    {a : CategoryTheory.Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) i).obj (localUnit (N := N) O))
       (unitSheaf (X := Y) N) c} (ha : IsLocalPurityClass i O a) :
-    ∃ γ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) i).obj (unitSheaf (X := T) N))
+    ∃ γ : CategoryTheory.Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod N) i).obj (unitSheaf (X := T) N))
       (unitSheaf (X := Y) N) c, IsPurityClass i _ γ := by
   let P := etaleModuleDirectImage.{u, 0} (ZMod N) i
   have := isIso_counit_extensionByZeroAdj_of_forall_mem (N := N) O hO (unitSheaf (X := T) N)
@@ -216,18 +216,18 @@ theorem exists_isPurityClass_of_smooth (ℓ : ℕ) [Fact ℓ.Prime] (hℓ : IsUn
     (Y T : Scheme.{u}) (p : Y ⟶ Spec (.of k)) (i : T ⟶ Y) [IsClosedImmersion i] (d c : ℕ)
     [SmoothOfRelativeDimension (d + c) p] [SmoothOfRelativeDimension d (i ≫ p)]
     [CompactSpace T] :
-    ∃ γ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := T) ℓ))
+    ∃ γ : CategoryTheory.Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := T) ℓ))
         (unitSheaf (X := Y) ℓ) (2 * c),
       IsPurityClass i _ γ := by
   have : NeZero ℓ := ⟨(Fact.out : ℓ.Prime).ne_zero⟩
   have : Smooth (i ≫ p) := SmoothOfRelativeDimension.smooth d (i ≫ p)
   have hx : ∀ x : T, ∃ O : T.Opens, x ∈ O ∧ IsPreirreducible (O : Set T) ∧
-      ∃ a : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (localUnit (N := ℓ) O))
+      ∃ a : CategoryTheory.Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (localUnit (N := ℓ) O))
         (unitSheaf (X := Y) ℓ) (2 * c), IsLocalPurityClass i O a := by
     intro x
     obtain ⟨U, hxU, γ, hγ⟩ := localPurityFun k ℓ hℓ Y T p i d c x
     obtain ⟨a, ha⟩ := exists_isLocalPurityClass_of_isPurityClassFun i U γ hγ
-    obtain ⟨V, hV, hxV, hVirr⟩ := exists_isOpen_isIrreducible_of_smooth (i ≫ p) x
+    obtain ⟨V, hV, hxV, hVirr⟩ := AlgebraicGeometry.exists_isOpen_isIrreducible_of_smooth (i ≫ p) x
     exact ⟨i ⁻¹ᵁ U ⊓ ⟨V, hV⟩, ⟨hxU, hxV⟩,
       hVirr.2.open_subset (i ⁻¹ᵁ U ⊓ ⟨V, hV⟩).isOpen fun _ hy => hy.2, _,
       ha.restrict i inf_le_left⟩

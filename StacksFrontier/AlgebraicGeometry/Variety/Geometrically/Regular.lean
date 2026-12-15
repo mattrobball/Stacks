@@ -52,11 +52,13 @@ structure morphism.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -64,13 +66,13 @@ universe u
 regular at `x` if, after every finitely generated field extension `K/k`, every point above `x`
 has a regular local ring. -/
 @[stacks 038T "part (1)", ega "IV 6.7.6" "geom. regular at x", ega "IV 6.7.8"]
-public abbrev IsGeometricallyRegularAt {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (x : X) : Prop :=
+public abbrev IsGeometricallyRegularAt {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) : Prop :=
   ∀ (K : Type u) [Field K] [Algebra k K] [Algebra.EssFiniteType k K],
-    let g : Spec (.of K) ⟶ Spec (.of k) :=
-      Spec.map (CommRingCat.ofHom (algebraMap k K))
-    ∀ (x' : (pullback f g : Scheme.{u})), pullback.fst f g x' = x →
-      IsRegularLocalRing ((pullback f g : Scheme.{u}).presheaf.stalk x')
+    let g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
+    ∀ (x' : (pullback f g : AlgebraicGeometry.Scheme.{u})), pullback.fst f g x' = x →
+      IsRegularLocalRing ((pullback f g : AlgebraicGeometry.Scheme.{u}).presheaf.stalk x')
 
 /- `AlgebraicGeometry.IsGeometricallyReducedAt` has the same signature and a weaker conclusion
 on a wider range of extensions: it asks the stalks to be reduced, not regular local, and does so
@@ -79,8 +81,8 @@ after *every* field extension of `k`, not only the finitely generated ones. -/
 /-- **Stacks Project, Tag 038T, part (2).** A scheme over a field is geometrically regular if it
 is geometrically regular at every point. -/
 @[stacks 038T "part (2)", ega "IV 6.7.6" "geometrically regular"]
-public abbrev IsGeometricallyRegular {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) : Prop :=
+public abbrev IsGeometricallyRegular {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) : Prop :=
   ∀ x : X, IsGeometricallyRegularAt f x
 
 /- `AlgebraicGeometry.IsLocalCompleteIntersectionOverField` has the same signature and the
@@ -106,55 +108,55 @@ private theorem isLocalHom_of_comp_of_exists_pow
 of the stalk of `X` with `K` over the base field. -/
 private lemma exists_tensorProduct_equiv_isLocalization_pullbackStalk
     {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (t : (pullback f
-      (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})) :
-    let x := pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K))) t
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (t : (pullback f
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u})) :
+    let x := pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) t
     let : Algebra k (X.presheaf.stalk x) :=
-      let : Algebra k ((Spec (.of k)).presheaf.stalk (f.base x)) :=
-        StructureSheaf.stalkAlgebra k (f.base x)
+      let : Algebra k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)) :=
+        AlgebraicGeometry.StructureSheaf.stalkAlgebra k (f.base x)
       ((f.stalkMap x).hom.comp
-        (algebraMap k ((Spec (.of k)).presheaf.stalk (f.base x)))).toAlgebra
+        (algebraMap k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)))).toAlgebra
     ∃ (T : Type u) (_ : CommRing T) (_ : Algebra (X.presheaf.stalk x) T)
       (_ : X.presheaf.stalk x ⊗[k] K ≃ₐ[X.presheaf.stalk x] T)
       (φ : T →+* (pullback f
-        (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}).presheaf.stalk t)
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u}).presheaf.stalk t)
       (M : Submonoid T),
       φ.comp (algebraMap (X.presheaf.stalk x) T) =
-        ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).stalkMap t).hom ∧
+        ((pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).stalkMap t).hom ∧
       @IsLocalization T _ M ((pullback f
-        (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}).presheaf.stalk t) _
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u}).presheaf.stalk t) _
         φ.toAlgebra := by
-  let g := Spec.map (CommRingCat.ofHom (algebraMap k K))
+  let g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
   let pX := pullback.fst f g
   let pY := pullback.snd f g
   let x := pX t
   let y : PrimeSpectrum K := pY t
-  have h : f x = g y := congrArg (fun j : pullback f g ⟶ Spec (.of k) => j t)
+  have h : f x = g y := congrArg (fun j : pullback f g ⟶ AlgebraicGeometry.Spec (.of k) => j t)
     pullback.condition
-  let R := (Spec (.of k)).presheaf.stalk (f x)
+  let R := (AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f x)
   let A := X.presheaf.stalk x
-  let B := (Spec (.of K)).presheaf.stalk y
-  let algebraKR : Algebra k R := StructureSheaf.stalkAlgebra k (f x)
+  let B := (AlgebraicGeometry.Spec (.of K)).presheaf.stalk y
+  let algebraKR : Algebra k R := AlgebraicGeometry.StructureSheaf.stalkAlgebra k (f x)
   let algebraRA : Algebra R A := (f.stalkMap x).hom.toAlgebra
   let : Algebra R A := algebraRA
   let algebraKA : Algebra k A := ((f.stalkMap x).hom.comp
     (algebraMap k R)).toAlgebra
   let : Algebra k A := algebraKA
   have towerKRA : IsScalarTower k R A := IsScalarTower.of_algebraMap_eq' rfl
-  let algebraKB : Algebra K B := StructureSheaf.stalkAlgebra K y
+  let algebraKB : Algebra K B := AlgebraicGeometry.StructureSheaf.stalkAlgebra K y
   let algebraBaseB : Algebra k B := ((algebraMap K B).comp (algebraMap k K)).toAlgebra
   have towerKKB : IsScalarTower k K B := IsScalarTower.of_algebraMap_eq' rfl
   let algebraRB : Algebra R B := ((eqToHom
-    (congrArg (Spec (.of k)).presheaf.stalk h)) ≫ g.stalkMap y).hom.toAlgebra
+    (congrArg (AlgebraicGeometry.Spec (.of k)).presheaf.stalk h)) ≫ g.stalkMap y).hom.toAlgebra
   let : Algebra R B := algebraRB
   have towerKRB : IsScalarTower k R B := IsScalarTower.of_algebraMap_eq'
     (stalkMap_spec_comp_algebraMap y (f x) h).symm
   let z : PrimeSpectrum k := f x
   have locR : IsLocalization.AtPrime R z.asIdeal := by
-    change IsLocalization.AtPrime ((structurePresheafInCommRingCat k).stalk z) z.asIdeal
+    change IsLocalization.AtPrime ((AlgebraicGeometry.structurePresheafInCommRingCat k).stalk z) z.asIdeal
     infer_instance
   have locB : IsLocalization.AtPrime B y.asIdeal := by
-    change IsLocalization.AtPrime ((structurePresheafInCommRingCat K).stalk y) y.asIdeal
+    change IsLocalization.AtPrime ((AlgebraicGeometry.structurePresheafInCommRingCat K).stalk y) y.asIdeal
     infer_instance
   have hr : Function.Bijective (algebraMap k R) :=
     Field.localization_map_bijective (M := z.asIdeal.primeCompl) (by simp)
@@ -167,7 +169,7 @@ private lemma exists_tensorProduct_equiv_isLocalization_pullbackStalk
     (Algebra.TensorProduct.congr (AlgEquiv.refl : A ≃ₐ[A] A) eB).trans
       (Algebra.TensorProduct.equivOfCompatibleSMul k R A A B).symm
   obtain ⟨φ, hleft, -, hlocal⟩ := BaseChangeStalk.pullback_stalk_isLocalization f g t
-  change (A ⊗[R] B) →+* (pullback f g : Scheme.{u}).presheaf.stalk t at φ
+  change (A ⊗[R] B) →+* (pullback f g : AlgebraicGeometry.Scheme.{u}).presheaf.stalk t at φ
   obtain ⟨M, hM⟩ := hlocal
   change Submonoid (A ⊗[R] B) at M
   exact ⟨A ⊗[R] B, inferInstance, inferInstance, e, φ, M, hleft, hM⟩
@@ -176,17 +178,17 @@ private lemma exists_tensorProduct_equiv_isLocalization_pullbackStalk
 regularity of the tensor product with the local ring below. -/
 private lemma isRegularRing_tensorProduct_of_regularPullbackStalk
     {k K : Type u} [Field k] [Field K] [Algebra k K] [IsPurelyInseparable k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (t : (pullback f
-      (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}))
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (t : (pullback f
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u}))
     (hreg : IsRegularLocalRing
       ((pullback f
-        (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}).presheaf.stalk t)) :
-    let x := pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K))) t
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u}).presheaf.stalk t)) :
+    let x := pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) t
     let : Algebra k (X.presheaf.stalk x) :=
-      let : Algebra k ((Spec (.of k)).presheaf.stalk (f.base x)) :=
-        StructureSheaf.stalkAlgebra k (f.base x)
+      let : Algebra k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)) :=
+        AlgebraicGeometry.StructureSheaf.stalkAlgebra k (f.base x)
       ((f.stalkMap x).hom.comp
-        (algebraMap k ((Spec (.of k)).presheaf.stalk (f.base x)))).toAlgebra
+        (algebraMap k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)))).toAlgebra
     IsRegularRing (K ⊗[k] X.presheaf.stalk x) := by
   intro x _
   have := hreg
@@ -199,14 +201,14 @@ private lemma isRegularRing_tensorProduct_of_regularPullbackStalk
     exact ⟨n, hn, a, by rw [← map_pow, ← ha, e.commutes]⟩
   let := φ.toAlgebra
   have : IsLocalization M ((pullback f
-    (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}).presheaf.stalk t) := hM
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u}).presheaf.stalk t) := hM
   have hMunit : M ≤ IsUnit.submonoid T := fun m hm =>
     hφlocal.map_nonunit m (IsLocalization.map_units _ ⟨m, hm⟩)
   have : IsLocalRing (X.presheaf.stalk x ⊗[k] K) :=
-    _root_.isLocalRing_tensorProduct_of_isPurelyInseparable k _ K
+    isLocalRing_tensorProduct_of_isPurelyInseparable k _ K
   have : IsLocalRing T := e.toRingEquiv.isLocalRing
   let eC : T ≃ₐ[T] ((pullback f
-    (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}).presheaf.stalk t) :=
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u}).presheaf.stalk t) :=
     IsLocalization.atUnits T M hMunit
   have hT : IsRegularLocalRing T := IsRegularLocalRing.of_ringEquiv eC.symm.toRingEquiv
   have : IsRegularRing T := ((IsLocalRing.isRegularRing_tfae (R := T)).out 1 3).mp hT
@@ -217,44 +219,44 @@ private lemma isRegularRing_tensorProduct_of_regularPullbackStalk
 base change gives regularity of the tensor product with the local ring at `x`. -/
 private lemma isRegularRing_tensorProduct_of_regularPullbackStalks
     {k K : Type u} [Field k] [Field K] [Algebra k K] [Module.Finite k K]
-    [IsPurelyInseparable k K] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (x : X)
+    [IsPurelyInseparable k K] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X)
     (hreg : ∀ t : (pullback f
-        (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}),
-      pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K))) t = x →
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u}),
+      pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) t = x →
       IsRegularLocalRing
         ((pullback f
-          (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}).presheaf.stalk t)) :
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u}).presheaf.stalk t)) :
     let : Algebra k (X.presheaf.stalk x) :=
-      let : Algebra k ((Spec (.of k)).presheaf.stalk (f.base x)) :=
-        StructureSheaf.stalkAlgebra k (f.base x)
+      let : Algebra k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)) :=
+        AlgebraicGeometry.StructureSheaf.stalkAlgebra k (f.base x)
       ((f.stalkMap x).hom.comp
-        (algebraMap k ((Spec (.of k)).presheaf.stalk (f.base x)))).toAlgebra
+        (algebraMap k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)))).toAlgebra
     IsRegularRing (K ⊗[k] X.presheaf.stalk x) := by
   obtain ⟨t, rfl⟩ :=
-    (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).surjective x
+    (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).surjective x
   exact isRegularRing_tensorProduct_of_regularPullbackStalk f t (hreg t rfl)
 
 /-- Geometric regularity of the local ring at `x` gives regularity of the local ring at any
 point above `x` after a finitely generated base change. -/
 private lemma isRegularLocalRing_pullbackStalk_of_isGeometricallyRegular
     {k K : Type u} [Field k] [Field K] [Algebra k K] [Algebra.EssFiniteType k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (x : X)
-    (t : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}))
-    (hxt : pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K))) t = x)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X)
+    (t : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u}))
+    (hxt : pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) t = x)
     (hgeo : let : Algebra k (X.presheaf.stalk x) :=
-      let : Algebra k ((Spec (.of k)).presheaf.stalk (f.base x)) :=
-        StructureSheaf.stalkAlgebra k (f.base x)
+      let : Algebra k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)) :=
+        AlgebraicGeometry.StructureSheaf.stalkAlgebra k (f.base x)
       ((f.stalkMap x).hom.comp
-        (algebraMap k ((Spec (.of k)).presheaf.stalk (f.base x)))).toAlgebra
+        (algebraMap k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)))).toAlgebra
       Algebra.IsGeometricallyRegular k (X.presheaf.stalk x)) :
     IsRegularLocalRing
       ((pullback f
-        (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}).presheaf.stalk t) := by
-  let g := Spec.map (CommRingCat.ofHom (algebraMap k K))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u}).presheaf.stalk t) := by
+  let g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
   subst hxt
   let : Algebra k (X.presheaf.stalk (pullback.fst f g t)) :=
-    let : Algebra k ((Spec (.of k)).presheaf.stalk (f.base (pullback.fst f g t))) :=
-      StructureSheaf.stalkAlgebra k (f.base (pullback.fst f g t))
+    let : Algebra k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base (pullback.fst f g t))) :=
+      AlgebraicGeometry.StructureSheaf.stalkAlgebra k (f.base (pullback.fst f g t))
     ((f.stalkMap (pullback.fst f g t)).hom.comp (algebraMap k _)).toAlgebra
   obtain ⟨T, _, _, e, φ, M, -, hM⟩ :=
     exists_tensorProduct_equiv_isLocalization_pullbackStalk f t
@@ -263,8 +265,8 @@ private lemma isRegularLocalRing_pullbackStalk_of_isGeometricallyRegular
   have : IsRegularRing T :=
     IsRegularRing.of_ringEquiv ((Algebra.TensorProduct.comm k K _).toRingEquiv.trans e.toRingEquiv)
   let := φ.toAlgebra
-  have : IsLocalization M ((pullback f g : Scheme.{u}).presheaf.stalk t) := hM
-  have : IsRegularRing ((pullback f g : Scheme.{u}).presheaf.stalk t) :=
+  have : IsLocalization M ((pullback f g : AlgebraicGeometry.Scheme.{u}).presheaf.stalk t) := hM
+  have : IsRegularRing ((pullback f g : AlgebraicGeometry.Scheme.{u}).presheaf.stalk t) :=
     isRegularRing_of_isLocalization M
   exact IsRegularLocalRing.of_isRegularRing_of_isLocalRing _
 
@@ -273,28 +275,28 @@ both to regularity at every point above it after every finite purely inseparable
 and to geometric regularity of its local ring over the ground field. -/
 @[stacks 038U]
 public lemma geometricallyRegularAt_tfae
-    (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-    [IsLocallyNoetherian X] (x : X) :
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsLocallyNoetherian X] (x : X) :
     List.TFAE [
       IsGeometricallyRegularAt f x,
       ∀ (K : Type u) [Field K] [Algebra k K] [Module.Finite k K]
         [IsPurelyInseparable k K],
         ∀ (x' : (pullback f
-            (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})),
-          pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K))) x' = x →
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u})),
+          pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) x' = x →
             IsRegularLocalRing
               ((pullback f
-                (Spec.map
-                  (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}).presheaf.stalk x'),
+                (AlgebraicGeometry.Spec.map
+                  (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u}).presheaf.stalk x'),
       let : Algebra k (X.presheaf.stalk x) :=
-        let : Algebra k ((Spec (.of k)).presheaf.stalk (f.base x)) :=
-          StructureSheaf.stalkAlgebra k (f.base x)
+        let : Algebra k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)) :=
+          AlgebraicGeometry.StructureSheaf.stalkAlgebra k (f.base x)
         ((f.stalkMap x).hom.comp
-          (algebraMap k ((Spec (.of k)).presheaf.stalk (f.base x)))).toAlgebra
+          (algebraMap k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)))).toAlgebra
       Algebra.IsGeometricallyRegular k (X.presheaf.stalk x)] := by
-  let R := (Spec (.of k)).presheaf.stalk (f.base x)
+  let R := (AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)
   let A := X.presheaf.stalk x
-  let : Algebra k R := StructureSheaf.stalkAlgebra k (f.base x)
+  let : Algebra k R := AlgebraicGeometry.StructureSheaf.stalkAlgebra k (f.base x)
   let : Algebra R A := (f.stalkMap x).hom.toAlgebra
   let : Algebra k A := ((f.stalkMap x).hom.comp (algebraMap k R)).toAlgebra
   tfae_have 1 → 2 := fun h K _ _ _ _ x' hx => h K x' hx
@@ -309,3 +311,4 @@ public lemma geometricallyRegularAt_tfae
   tfae_finish
 
 end AlgebraicGeometry
+end Stacks

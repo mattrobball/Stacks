@@ -184,7 +184,7 @@ contains the point. -/
 private lemma sectionAt_res {k : Type u} [Field k] {X : Scheme.{u}}
     (a : Spec (.of k) ⟶ X) {U V : X.Opens} (i : V ⟶ U)
     (ha : a.base (IsLocalRing.closedPoint k) ∈ V) (s : Γ(X, U)) :
-    sectionAt a V ha (X.presheaf.map i.op s) = sectionAt a U (i.le ha) s :=
+    AlgebraicGeometry.sectionAt a V ha (X.presheaf.map i.op s) = AlgebraicGeometry.sectionAt a U (i.le ha) s :=
   congrArg (Scheme.stalkClosedPointTo a).hom (X.presheaf.germ_res_apply i _ ha s)
 
 /-- Evaluation at a rational point depends only on the point, not on the chosen morphism
@@ -193,7 +193,7 @@ private theorem sectionAt_congr {k : Type u} [Field k] {X : Scheme.{u}}
     {g h : Spec (.of k) ⟶ X} (e : g = h) (U : X.Opens)
     (hg : g.base (IsLocalRing.closedPoint k) ∈ U)
     (hh : h.base (IsLocalRing.closedPoint k) ∈ U) (s : Γ(X, U)) :
-    sectionAt g U hg s = sectionAt h U hh s := by
+    AlgebraicGeometry.sectionAt g U hg s = AlgebraicGeometry.sectionAt h U hh s := by
   cases e
   rfl
 
@@ -203,8 +203,8 @@ private theorem sectionAt_pullback {k : Type u} [Field k] {X' X : Scheme.{u}}
     (f : X' ⟶ X) (a : Spec (.of k) ⟶ X') (U : X.Opens)
     (hx : (a ≫ f).base (IsLocalRing.closedPoint k) ∈ U)
     (ha : a.base (IsLocalRing.closedPoint k) ∈ f ⁻¹ᵁ U) (s : Γ(X, U)) :
-    sectionAt a (f ⁻¹ᵁ U) ha (f.app U s) = sectionAt (a ≫ f) U hx s := by
-  unfold sectionAt
+    AlgebraicGeometry.sectionAt a (f ⁻¹ᵁ U) ha (f.app U s) = AlgebraicGeometry.sectionAt (a ≫ f) U hx s := by
+  unfold AlgebraicGeometry.sectionAt
   rw [Scheme.stalkClosedPointTo_comp]
   have h := Scheme.Hom.germ_stalkMap f U (a.base (IsLocalRing.closedPoint k)) ha
   have hp := congrArg (fun m : CommRingCat.Hom _ _ => m.hom s) h
@@ -400,7 +400,7 @@ theorem unitRatioAt_eq_one_iff {k : Type u} [Field k] {X : Scheme.{u}}
     (ha : a.base (IsLocalRing.closedPoint k) ∈ U)
     (hb : b.base (IsLocalRing.closedPoint k) ∈ U) (s : Γ(X, U)ˣ) :
     unitRatioAt a b U ha hb s = 1 ↔
-      sectionAt a U ha (s : Γ(X, U)) = sectionAt b U hb (s : Γ(X, U)) := by
+      AlgebraicGeometry.sectionAt a U ha (s : Γ(X, U)) = AlgebraicGeometry.sectionAt b U hb (s : Γ(X, U)) := by
   change Units.map _ s * (Units.map _ s)⁻¹ = 1 ↔ _
   rw [mul_inv_eq_one]
   exact ⟨fun h => congrArg Units.val h, fun h => Units.ext h⟩
@@ -412,7 +412,7 @@ theorem unitRatioAt_eq_one_iff_sub_eq_zero {k : Type u} [Field k] {X : Scheme.{u
     (ha : a.base (IsLocalRing.closedPoint k) ∈ U)
     (hb : b.base (IsLocalRing.closedPoint k) ∈ U) (s : Γ(X, U)ˣ) :
     unitRatioAt a b U ha hb s = 1 ↔
-      sectionAt a U ha (s : Γ(X, U)) - sectionAt b U hb (s : Γ(X, U)) = 0 := by
+      AlgebraicGeometry.sectionAt a U ha (s : Γ(X, U)) - AlgebraicGeometry.sectionAt b U hb (s : Γ(X, U)) = 0 := by
   rw [sub_eq_zero]
   exact unitRatioAt_eq_one_iff a b U ha hb s
 
@@ -444,12 +444,12 @@ private theorem unitRatioAt_pullback_eq_one {k : Type u} [Field k]
     (s := Units.map (f.app U).hom.toMonoidHom s)).2
   have hx : (a ≫ f).base (IsLocalRing.closedPoint k) ∈ U := mem_comp f a hz
   have hxB : (b ≫ f).base (IsLocalRing.closedPoint k) ∈ U := by rwa [← hab]
-  have hA : sectionAt a (f ⁻¹ᵁ U) ha (f.app U (s : Γ(X, U))) = sectionAt (a ≫ f) U hx s :=
+  have hA : AlgebraicGeometry.sectionAt a (f ⁻¹ᵁ U) ha (f.app U (s : Γ(X, U))) = AlgebraicGeometry.sectionAt (a ≫ f) U hx s :=
     sectionAt_pullback f a U hx ha (s : Γ(X, U))
-  have hB : sectionAt b (f ⁻¹ᵁ U) hb (f.app U (s : Γ(X, U))) = sectionAt (b ≫ f) U hxB s :=
+  have hB : AlgebraicGeometry.sectionAt b (f ⁻¹ᵁ U) hb (f.app U (s : Γ(X, U))) = AlgebraicGeometry.sectionAt (b ≫ f) U hxB s :=
     sectionAt_pullback f b U hxB hb (s : Γ(X, U))
-  change sectionAt a (f ⁻¹ᵁ U) ha (f.app U (s : Γ(X, U))) =
-    sectionAt b (f ⁻¹ᵁ U) hb (f.app U (s : Γ(X, U)))
+  change AlgebraicGeometry.sectionAt a (f ⁻¹ᵁ U) ha (f.app U (s : Γ(X, U))) =
+    AlgebraicGeometry.sectionAt b (f ⁻¹ᵁ U) hb (f.app U (s : Γ(X, U)))
   rw [hA, hB]
   exact sectionAt_congr hab U hx hxB (s : Γ(X, U))
 
@@ -632,13 +632,13 @@ downstairs with value `1`, hence is a unit after shrinking. -/
 private lemma isUnit_restrict_of_values_one {k : Type u} [Field k] [IsAlgClosed k]
     {X' X : Scheme.{u}} [X'.Over (Spec (.of k))] [X.Over (Spec (.of k))]
     (f : X' ⟶ X) (a b : Spec (.of k) ⟶ X')
-    (h : IsGlueingTwoPoints f a b)
+    (h : AlgebraicGeometry.IsGlueingTwoPoints f a b)
     (U : X.Opens) (hz : gluedPoint f a ∈ U)
     (ha : a.base (IsLocalRing.closedPoint k) ∈ f ⁻¹ᵁ U)
     (hb : b.base (IsLocalRing.closedPoint k) ∈ f ⁻¹ᵁ U)
     (s : Γ(X', f ⁻¹ᵁ U))
-    (hA : sectionAt a (f ⁻¹ᵁ U) ha s = 1)
-    (hB : sectionAt b (f ⁻¹ᵁ U) hb s = 1) :
+    (hA : AlgebraicGeometry.sectionAt a (f ⁻¹ᵁ U) ha s = 1)
+    (hB : AlgebraicGeometry.sectionAt b (f ⁻¹ᵁ U) hb s = 1) :
     ∃ (V : X.Opens) (hVU : V ≤ U) (_ : gluedPoint f a ∈ V),
       IsUnit (X'.presheaf.map (homOfLE (f.preimage_mono hVU)).op s) := by
   obtain ⟨hab, -, -, -, hmid, -⟩ := h.2.2.2.2.2.2.2.2
@@ -647,11 +647,11 @@ private lemma isUnit_restrict_of_values_one {k : Type u} [Field k] [IsAlgClosed 
   have hzV : gluedPoint f a ∈ V := hxV
   have hxV' : (a ≫ f).base (IsLocalRing.closedPoint k) ∈ V := hxV
   have haV : a.base (IsLocalRing.closedPoint k) ∈ f ⁻¹ᵁ V := hxV
-  have ht : sectionAt (a ≫ f) V hxV' t = 1 := by
+  have ht : AlgebraicGeometry.sectionAt (a ≫ f) V hxV' t = 1 := by
     rwa [← sectionAt_pullback f a V hxV' haV t, ← hst, sectionAt_res]
   have hunit : IsUnit (X.presheaf.germ V _ hxV' t) := by
     apply (isUnit_map_iff (Scheme.stalkClosedPointTo (a ≫ f)).hom _).mp
-    change IsUnit (sectionAt (a ≫ f) V hxV' t)
+    change IsUnit (AlgebraicGeometry.sectionAt (a ≫ f) V hxV' t)
     exact ht ▸ isUnit_one
   obtain ⟨W, i, hxW, hu⟩ :=
     X.toLocallyRingedSpace.toRingedSpace.isUnit_res_of_isUnit_germ V t _ hxV' hunit
@@ -666,7 +666,7 @@ descend to a unit, so the original lift is itself a unit after restriction. -/
 private lemma exists_unit_ratio {k : Type u} [Field k] [IsAlgClosed k]
     {X' X : Scheme.{u}} [X'.Over (Spec (.of k))] [X.Over (Spec (.of k))]
     (f : X' ⟶ X) (a b : Spec (.of k) ⟶ X')
-    (h : IsGlueingTwoPoints f a b) (c : kˣ) :
+    (h : AlgebraicGeometry.IsGlueingTwoPoints f a b) (c : kˣ) :
     ∃ (U : X.Opens) (_ : gluedPoint f a ∈ U)
       (ha : a.base (IsLocalRing.closedPoint k) ∈ f ⁻¹ᵁ U)
       (hb : b.base (IsLocalRing.closedPoint k) ∈ f ⁻¹ᵁ U)
@@ -679,12 +679,12 @@ private lemma exists_unit_ratio {k : Type u} [Field k] [IsAlgClosed k]
   have ha : a.base (IsLocalRing.closedPoint k) ∈ f ⁻¹ᵁ U := hx
   have hb : b.base (IsLocalRing.closedPoint k) ∈ f ⁻¹ᵁ U := mem_preimage_right f hab hz
   have hle : (f ⁻¹ᵁ U) ≤ (X' ↘ Spec (.of k)) ⁻¹ᵁ ⊤ := by simp
-  have hsa : sectionAtHom a (f ⁻¹ᵁ U) ha s - sectionAtHom b (f ⁻¹ᵁ U) hb s = (c : k) - 1 := hs
+  have hsa : AlgebraicGeometry.sectionAtHom a (f ⁻¹ᵁ U) ha s - AlgebraicGeometry.sectionAtHom b (f ⁻¹ᵁ U) hb s = (c : k) - 1 := hs
   obtain ⟨t, v, hat, hbt, hatv, hbtv⟩ := exists_pair_values
-    (sectionAtHom a (f ⁻¹ᵁ U) ha) (sectionAtHom b (f ⁻¹ᵁ U) hb)
-    (constHom X' (f ⁻¹ᵁ U) hle)
-    (fun d => sectionAt_constHom a haOver _ ha hle d)
-    (fun d => sectionAt_constHom b hbOver _ hb hle d) s c hsa
+    (AlgebraicGeometry.sectionAtHom a (f ⁻¹ᵁ U) ha) (AlgebraicGeometry.sectionAtHom b (f ⁻¹ᵁ U) hb)
+    (AlgebraicGeometry.constHom X' (f ⁻¹ᵁ U) hle)
+    (fun d => AlgebraicGeometry.sectionAt_constHom a haOver _ ha hle d)
+    (fun d => AlgebraicGeometry.sectionAt_constHom b hbOver _ hb hle d) s c hsa
   obtain ⟨V, hVU, hzV, hu⟩ :=
     isUnit_restrict_of_values_one f a b h U hz ha hb (t * v) hatv hbtv
   rw [map_mul] at hu
@@ -693,13 +693,13 @@ private lemma exists_unit_ratio {k : Type u} [Field k] [IsAlgClosed k]
   have ht' : ((isUnit_of_mul_isUnit_left hu).unit : Γ(X', f ⁻¹ᵁ V)) =
       X'.presheaf.map (homOfLE (f.preimage_mono hVU)).op t :=
     (isUnit_of_mul_isUnit_left hu).unit_spec
-  have hatt : sectionAt a (f ⁻¹ᵁ U) ha t = (c : k) := hat
-  have hbtt : sectionAt b (f ⁻¹ᵁ U) hb t = 1 := hbt
+  have hatt : AlgebraicGeometry.sectionAt a (f ⁻¹ᵁ U) ha t = (c : k) := hat
+  have hbtt : AlgebraicGeometry.sectionAt b (f ⁻¹ᵁ U) hb t = 1 := hbt
   refine ⟨V, hzV, haV, hbV, (isUnit_of_mul_isUnit_left hu).unit, ?_⟩
   apply Units.ext
   simp only [unitRatioAt, Units.val_mul, Units.val_inv_eq_inv_val, Units.coe_map]
-  change sectionAt a (f ⁻¹ᵁ V) haV ((isUnit_of_mul_isUnit_left hu).unit : Γ(X', f ⁻¹ᵁ V)) *
-    (sectionAt b (f ⁻¹ᵁ V) hbV
+  change AlgebraicGeometry.sectionAt a (f ⁻¹ᵁ V) haV ((isUnit_of_mul_isUnit_left hu).unit : Γ(X', f ⁻¹ᵁ V)) *
+    (AlgebraicGeometry.sectionAt b (f ⁻¹ᵁ V) hbV
       ((isUnit_of_mul_isUnit_left hu).unit : Γ(X', f ⁻¹ᵁ V)))⁻¹ = (c : k)
   rw [ht', sectionAt_res a _ haV t, sectionAt_res b _ hbV t, hatt, hbtt, inv_one, mul_one]
 
@@ -743,7 +743,7 @@ the three final clauses of `AlgebraicGeometry.IsGlueingTwoPoints` apply. -/
 private lemma shortExact_units {k : Type u} [Field k] [IsAlgClosed k]
     {X' X : Scheme.{u}} [X'.Over (Spec (.of k))] [X.Over (Spec (.of k))]
     (f : X' ⟶ X) (a b : Spec (.of k) ⟶ X')
-    (h : IsGlueingTwoPoints f a b) (hab : a ≫ f = b ≫ f)
+    (h : AlgebraicGeometry.IsGlueingTwoPoints f a b) (hab : a ≫ f = b ≫ f)
     (hzero : unitsPushforwardMap f ≫ unitsRatioPushforwardMap f a b hab = 0) :
     (ShortComplex.mk (unitsPushforwardMap f)
       (unitsRatioPushforwardMap f a b hab) hzero).ShortExact := by
@@ -840,7 +840,7 @@ units sheaf with the Picard group. -/
 theorem isShortExact_units_of_isGlueingTwoPoints {k : Type u} [Field k] [IsAlgClosed k]
     {X' X : Scheme.{u}} [X'.Over (Spec (.of k))] [X.Over (Spec (.of k))]
     (f : X' ⟶ X) (a b : Spec (.of k) ⟶ X')
-    (h : IsGlueingTwoPoints f a b) (hab : a ≫ f = b ≫ f) :
+    (h : AlgebraicGeometry.IsGlueingTwoPoints f a b) (hab : a ≫ f = b ≫ f) :
     ∃ (φ : unitsSheaf X.toLocallyRingedSpace.toRingedSpace ⟶
         (TopCat.Sheaf.pushforward AddCommGrpCat.{u} f.base).obj
           (unitsSheaf X'.toLocallyRingedSpace.toRingedSpace))

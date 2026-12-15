@@ -128,10 +128,10 @@ private theorem comp_comp_eq_of_squares {C : Type*} [Category C] {A B X Y Z W : 
     (a ≫ i) ≫ P = r := by
   rw [Category.assoc, hδ, ← Category.assoc, hα, Category.assoc, hγ]
 
-variable {Y : Scheme.{u}} [IsNoetherian Y] (B : Type u) [CommRing B] [IsNoetherianRing B]
+variable {Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] (B : Type u) [CommRing B] [IsNoetherianRing B]
   (I : Ideal B) (e : Y ≅ Spec (.of B)) {𝒥 : Y.IdealSheafData}
   (h : (adicIdealSheaf B I).comap e.hom = 𝒥)
-  {X' : Scheme.{u}} [IsNoetherian X'] (p : X' ⟶ Y) [IsProper p]
+  {X' : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'] (p : X' ⟶ Y) [IsProper p]
   (𝓕 : AlgebraicGeometry.SheafOfModules.CoherentModules X'.ringCatSheaf)
   (G : CoherentAdicSystems 𝒥)
   (β : (coherentAdicPullback p 𝒥).obj G ≅ (completionFunctor X' (𝒥.comap p)).obj 𝓕)
@@ -166,7 +166,7 @@ is the base change at the chart and its two squares; see the module docstring.
 No `stacks` attribute is attached: this is the assembly of a hypothesis out of two squares, not a
 statement of the source. -/
 public theorem exists_pullbackCharacterization_isKernelCokernel_of_adicCompletionChartSquares
-    {X'' : Scheme.{u}} [IsNoetherian X'']
+    {X'' : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'']
     (π' : X'' ⟶ Spec (.of (AdicCompletion I B))) [IsProper π']
     (𝓕' : AlgebraicGeometry.SheafOfModules.CoherentModules X''.ringCatSheaf)
     (β' : (coherentAdicPullback π' (𝒥.comap (adicCompletionChart B I e))).obj
@@ -234,7 +234,7 @@ section AffineOpenSquares
 
 open Stacks.Coherent
 
-variable {X' X : Scheme.{u}} [IsNoetherian X'] [IsNoetherian X] (π : X' ⟶ X) [IsProper π]
+variable {X' X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'] [AlgebraicGeometry.IsNoetherian X] (π : X' ⟶ X) [IsProper π]
   (J : X.IdealSheafData) (G : CoherentAdicSystems J)
   (𝓕 : AlgebraicGeometry.SheafOfModules.CoherentModules X'.ringCatSheaf)
   (β : (coherentAdicPullback π J).obj G ≅ (completionFunctor X' (J.comap π)).obj 𝓕)
@@ -257,7 +257,7 @@ No `stacks` attribute is attached: this is the assembly of a hypothesis, not a s
 source. -/
 public theorem
     exists_pullbackCharacterization_isKernelCokernel_morphismRestrict_of_adicCompletionChartSquares
-    {X'' : Scheme.{u}} [IsNoetherian X'']
+    {X'' : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'']
     (π' : X'' ⟶ Spec (.of (AdicCompletion (J.ideal V) ↥Γ(X, V.val)))) [IsProper π']
     (𝓕' : AlgebraicGeometry.SheafOfModules.CoherentModules X''.ringCatSheaf)
     (β' : (coherentAdicPullback π'
@@ -384,13 +384,13 @@ a theorem of `CompletionProper/AdicBaseChangeSituation.lean` and
 
 No `stacks` attribute is attached: this is a hypothesis, not a statement of the source. -/
 public def HasAdicCompletionChartBaseChange : Prop :=
-  ∀ {X' X : Scheme.{u}} [IsNoetherian X'] [IsNoetherian X] (π : X' ⟶ X) [IsProper π]
+  ∀ {X' X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'] [AlgebraicGeometry.IsNoetherian X] (π : X' ⟶ X) [IsProper π]
     (J K : X.IdealSheafData) (G : CoherentAdicSystems J)
     (𝓕 : AlgebraicGeometry.SheafOfModules.CoherentModules X'.ringCatSheaf)
     (β : (coherentAdicPullback π J).obj G ≅ (completionFunctor X' (J.comap π)).obj 𝓕),
     IsIso (π ∣_ K.support.compl) → ∀ V : X.affineOpens,
       letI : IsNoetherianRing ↥Γ(X, V.val) := IsLocallyNoetherian.component_noetherian V
-      ∃ (X'' : Scheme.{u}) (hN : IsNoetherian X''),
+      ∃ (X'' : Scheme.{u}) (hN : AlgebraicGeometry.IsNoetherian X''),
         ∃ (π' : X'' ⟶ Spec (.of (AdicCompletion (J.ideal V) ↥Γ(X, V.val)))) (hP : IsProper π'),
           haveI := hN
           haveI := hP
@@ -576,11 +576,11 @@ public theorem isEquivalence_completionFunctorProperOver_of_adicCompletionChartB
     (h : HasAdicCompletionChartBaseChange.{u})
     (hTransport : letI : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian f
       letI : CompactSpace Z := QuasiCompact.compactSpace_of_compactSpace f
-      letI : IsNoetherian Z := { }
+      letI : AlgebraicGeometry.IsNoetherian Z := { }
       ∀ (K : Z.IdealSheafData) (𝓕 : CoherentAdicSystems (baseIdealSheaf A I f)),
         IsSystemAnnihilatedBy K 𝓕.obj → HasProperSupport f (𝓕.obj.obj (op 0)) →
           IsProper ((systemAnnihilatorIdeal 𝓕).subschemeι ≫ f) ∨
-            ∃ (W : Scheme.{u}) (π : W ⟶ Z) (_ : IsProper π) (_ : IsNoetherian W) (U : Z.Opens),
+            ∃ (W : Scheme.{u}) (π : W ⟶ Z) (_ : IsProper π) (_ : AlgebraicGeometry.IsNoetherian W) (U : Z.Opens),
               IsIso (π ∣_ U) ∧
                 (∀ e : ℕ, K < K ⊔ (Scheme.IdealSheafData.vanishingIdeal
                     (⟨(U : Set Z)ᶜ, U.isOpen.isClosed_compl⟩ : Closeds Z)) ^ (e + 1)) ∧
@@ -639,7 +639,7 @@ public theorem isKernelCokernelAnnihilatedByPower_of_adicCompletionSpecMapPullba
   · exact cast (congrArg (fun z => idealPowerMultiple (K.comap (adicCompletionSpecMap B J)) t
       (cokernel z) = ⊥) (hpb (op k))).symm (hkc k).2
 
-variable {X' : Scheme.{u}} [IsNoetherian X'] (π : X' ⟶ Spec (.of B)) [IsProper π]
+variable {X' : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'] (π : X' ⟶ Spec (.of B)) [IsProper π]
   (𝓕 : AlgebraicGeometry.SheafOfModules.CoherentModules X'.ringCatSheaf)
 
 /-- **The comparison `ι` of the two completed direct images at the base change along

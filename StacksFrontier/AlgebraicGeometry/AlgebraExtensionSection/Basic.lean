@@ -176,7 +176,7 @@ example {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j] [QuasiCompact j]
     (A : AlgebraSheaf X) (G : AlgebraSheaf U) (φ : G ⟶ (algebraPullback j).obj A)
     (_hA : AlgebraSheaf.IsQuasicoherent A) (_hG : AlgebraSheaf.IsQuasicoherent G) :
     AlgebraSheaf.IsQuasicoherent
-      (pullback (extensionUnit j A) ((algebraPushforward j).map φ)) :=
+      (Limits.pullback (extensionUnit j A) ((algebraPushforward j).map φ)) :=
   isQuasicoherent_extension j A G φ
 
 /-- **Sections of a cartesian square of commutative rings.** If a section of `A` and a section
@@ -262,11 +262,11 @@ example (_hX : QuasiSeparatedSpace ↥X) (A : AlgebraSheaf X)
     (_hA : AlgebraSheaf.IsQuasicoherent A) {U : X.Opens} (hU : IsAffineOpen U)
     (x : A.right.obj.obj (op U)) :
     ∃ (G : AlgebraSheaf U.toScheme) (φ : G ⟶ (algebraPullback U.ι).obj A)
-      (e : (pullback (extensionUnit U.ι A) ((algebraPushforward U.ι).map φ)).right.obj.obj
+      (e : (Limits.pullback (extensionUnit U.ι A) ((algebraPushforward U.ι).map φ)).right.obj.obj
         (op U)),
       AlgebraSheaf.IsQuasicoherent G ∧ AlgebraSheaf.IsFiniteType G ∧
         AlgebraSheaf.IsQuasicoherent
-          (pullback (extensionUnit U.ι A) ((algebraPushforward U.ι).map φ)) ∧
+          (Limits.pullback (extensionUnit U.ι A) ((algebraPushforward U.ι).map φ)) ∧
         (pullback.fst (extensionUnit U.ι A)
           ((algebraPushforward U.ι).map φ)).right.hom.app (op U) e = x :=
   exists_extensionAlgebra_section A hU x

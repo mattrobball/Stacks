@@ -65,7 +65,7 @@ this one specializes.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry AlgebraicGeometry.TorFormula CategoryTheory CategoryTheory.Limits
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.TorFormula CategoryTheory CategoryTheory.Limits
   TopologicalSpace
 
 universe u
@@ -78,7 +78,7 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFini
   (Kf : Type u) [Field Kf] [IsAlgClosed Kf]
   (hC : C.S = AlgebraicGeometry.Spec (CommRingCat.of Kf))
   [AlgebraicGeometry.IsVariety Kf (p ≫ eqToHom hC)]
-  (hX : IsRegular X) (k : ℤ)
+  (hX : AlgebraicGeometry.IsRegular X) (k : ℤ)
 
 /-! ### Part (1)(a) -/
 
@@ -88,7 +88,7 @@ product `W · (X × a)` on `X ×_S ℙ¹_S`. Nothing is assumed about the ambien
 regularity comes from nonsingularity of `X`, and the finiteness of the alternating `Tor` sum
 from `Stacks.Chow.exists_topologicalKrullDim_projectiveLineProduct_le`. -/
 theorem cycleAssociatedToClosedSubscheme_sup_zeroSection_eq_intersectionProductCycle_of_isRegular
-    (W : (projectiveLineProduct p).IdealSheafData) [IsIntegral W.subscheme]
+    (W : (projectiveLineProduct p).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme]
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1)
     (hWD : schemeDeltaDimension C ((W ⊔ (zeroSection p).ker).subschemeι ≫
@@ -117,7 +117,7 @@ infinity twin of
 `cycleAssociatedToClosedSubscheme_sup_zeroSection_eq_intersectionProductCycle_of_isRegular`. -/
 theorem
     cycleAssociatedToClosedSubscheme_sup_infinitySection_eq_intersectionProductCycle_of_isRegular
-    (W : (projectiveLineProduct p).IdealSheafData) [IsIntegral W.subscheme]
+    (W : (projectiveLineProduct p).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme]
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1)
     (hWD : schemeDeltaDimension C ((W ⊔ (infinitySection p).ker).subschemeι ≫
@@ -148,7 +148,7 @@ theorem
 proper pushforward along `pr : X ×_S ℙ¹_S ⟶ X` of the Section 43.14 intersection product
 `W · (X × a)`. Nothing is assumed about the ambient family. -/
 theorem properPushforward_intersectionProductCycle_eq_zeroFiberCycle_of_isRegular
-    (W : (projectiveLineProduct p).IdealSheafData) [IsIntegral W.subscheme]
+    (W : (projectiveLineProduct p).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme]
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1)
     (hWD : schemeDeltaDimension C ((W ⊔ (zeroSection p).ker).subschemeι ≫
@@ -179,7 +179,7 @@ theorem properPushforward_intersectionProductCycle_eq_zeroFiberCycle_of_isRegula
 infinity twin of
 `Stacks.Chow.properPushforward_intersectionProductCycle_eq_zeroFiberCycle_of_isRegular`. -/
 theorem properPushforward_intersectionProductCycle_eq_infinityFiberCycle_of_isRegular
-    (W : (projectiveLineProduct p).IdealSheafData) [IsIntegral W.subscheme]
+    (W : (projectiveLineProduct p).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme]
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1)
     (hWD : schemeDeltaDimension C ((W ⊔ (infinitySection p).ker).subschemeι ≫
@@ -212,7 +212,7 @@ theorem properPushforward_intersectionProductCycle_eq_infinityFiberCycle_of_isRe
 `pr_{X,*}(W · X × 0 - W · X × ∞)` is rationally equivalent to zero, with nothing assumed about
 the ambient family. -/
 theorem sub_properPushforward_intersectionProductCycle_mem_rationalEquivalences_of_isRegular
-    (W : (projectiveLineProduct p).IdealSheafData) [IsIntegral W.subscheme]
+    (W : (projectiveLineProduct p).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme]
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1)
     (h₀ : ¬ Set.range W.subschemeι ⊆ Set.range (zeroSection p))

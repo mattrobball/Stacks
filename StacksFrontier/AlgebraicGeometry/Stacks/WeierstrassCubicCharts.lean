@@ -77,11 +77,13 @@ which makes it free over `R[Z]`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory MvPolynomial HomogeneousLocalization
+namespace Stacks
+open CategoryTheory _root_.MvPolynomial _root_.HomogeneousLocalization
 
 universe u
 
 namespace AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -299,61 +301,61 @@ theorem algebraMap_coordRingOf (a : R) :
     algebraMap R (coordRingOf W) a = Ideal.Quotient.mk _ (MvPolynomial.C a) := rfl
 
 /-- The open immersion `Spec R[x, y]/(f) ⟶ E` of the affine chart `D₊(z)`. -/
-def chartZ : Spec (CommRingCat.of W.toAffine.CoordinateRing) ⟶ projOf W :=
+def chartZ : AlgebraicGeometry.Spec (CommRingCat.of W.toAffine.CoordinateRing) ⟶ projOf W :=
   specPoint W (affineChartHom W) (map_irrelevant_eq_top_of_isUnit W _ 2
     (by rw [affineChartHom_coordOf_two]; exact isUnit_one))
 
 /-- The open immersion `Spec R[X, Z]/(F(X, 1, Z)) ⟶ E` of the chart `D₊(y)` at infinity. -/
-def chartY : Spec (CommRingCat.of (ChartYRing W)) ⟶ projOf W :=
+def chartY : AlgebraicGeometry.Spec (CommRingCat.of (ChartYRing W)) ⟶ projOf W :=
   specPoint W (chartYHom W) (map_irrelevant_eq_top_of_isUnit W _ 1
     (by rw [chartYHom_coordOf_one]; exact isUnit_one))
 
 /-- The chart `D₊(z)` is Mathlib's chart `AlgebraicGeometry.Proj.awayι`, read through
 `chartZEquiv`. -/
 theorem chartZ_eq_awayι :
-    chartZ W = Spec.map (chartZEquiv W).toCommRingCatIso.hom ≫ awayιOf W 2 :=
+    chartZ W = AlgebraicGeometry.Spec.map (chartZEquiv W).toCommRingCatIso.hom ≫ awayιOf W 2 :=
   specPoint_eq_awayι W _ 2 (affineChartHom_coordOf_two W) _
 
 /-- The chart `D₊(y)` is Mathlib's chart `AlgebraicGeometry.Proj.awayι`, read through
 `chartYEquiv`. -/
 theorem chartY_eq_awayι :
-    chartY W = Spec.map (chartYEquiv W).toCommRingCatIso.hom ≫ awayιOf W 1 :=
+    chartY W = AlgebraicGeometry.Spec.map (chartYEquiv W).toCommRingCatIso.hom ≫ awayιOf W 1 :=
   specPoint_eq_awayι W _ 1 (chartYHom_coordOf_one W) _
 
 /-- The chart `chartZ W` is an open immersion. -/
-instance : IsOpenImmersion (chartZ W) := by
+instance : AlgebraicGeometry.IsOpenImmersion (chartZ W) := by
   rw [chartZ_eq_awayι]; infer_instance
 
 /-- The chart `chartY W` is an open immersion. -/
-instance : IsOpenImmersion (chartY W) := by
+instance : AlgebraicGeometry.IsOpenImmersion (chartY W) := by
   rw [chartY_eq_awayι]; infer_instance
 
 /-- The image of the chart `chartZ W` is `D₊(z)`. -/
 theorem opensRange_chartZ : (chartZ W).opensRange = basicOpenOf W (coordOf W 2) := by
-  simp only [chartZ_eq_awayι, Scheme.Hom.opensRange_comp_of_isIso, opensRange_awayιOf]
+  simp only [chartZ_eq_awayι, AlgebraicGeometry.Scheme.Hom.opensRange_comp_of_isIso, opensRange_awayιOf]
 
 /-- The image of the chart `chartY W` is `D₊(y)`. -/
 theorem opensRange_chartY : (chartY W).opensRange = basicOpenOf W (coordOf W 1) := by
-  simp only [chartY_eq_awayι, Scheme.Hom.opensRange_comp_of_isIso, opensRange_awayιOf]
+  simp only [chartY_eq_awayι, AlgebraicGeometry.Scheme.Hom.opensRange_comp_of_isIso, opensRange_awayιOf]
 
 /-- A point of `E` with values in `S` whose coordinates restrict to the structure map on `R` lies
 over `Spec S ⟶ Spec R`. -/
 private theorem specPoint_projectionOf_of_algebraMap {S : Type u} [CommRing S] [Algebra R S]
     (κ : coordRingOf W →+* S) (hκ) (h : ∀ a : R, κ (algebraMap R _ a) = algebraMap R S a) :
-    specPoint W κ hκ ≫ projectionOf W = Spec.map (CommRingCat.ofHom (algebraMap R S)) := by
+    specPoint W κ hκ ≫ projectionOf W = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S)) := by
   rw [specPoint_projectionOf]
   congr 2
   exact RingHom.ext h
 
 /-- The chart `D₊(z)` lies over `Spec R`. -/
 theorem chartZ_projectionOf :
-    chartZ W ≫ projectionOf W = Spec.map (CommRingCat.ofHom (algebraMap R _)) :=
+    chartZ W ≫ projectionOf W = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R _)) :=
   specPoint_projectionOf_of_algebraMap W _ _ fun a => by
     simp [algebraMap_coordRingOf, affineChartHom, coordLift_mk]
 
 /-- The chart `D₊(y)` lies over `Spec R`. -/
 theorem chartY_projectionOf :
-    chartY W ≫ projectionOf W = Spec.map (CommRingCat.ofHom (algebraMap R _)) :=
+    chartY W ≫ projectionOf W = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R _)) :=
   specPoint_projectionOf_of_algebraMap W _ _ fun a => by
     simp [algebraMap_coordRingOf, chartYHom, coordLift_mk]
 
@@ -409,7 +411,7 @@ theorem basicOpenOf_two_sup_basicOpenOf_one :
   by_contra hp
   simp only [TopologicalSpace.Opens.mem_sup, mem_basicOpenOf, not_or, not_not] at hp
   have htop : (⨆ i, basicOpenOf W (coordOf W i)) = ⊤ :=
-    Proj.iSup_basicOpen_eq_top' (gradingOf W) (coordOf W) (fun i => ⟨1, coordOf_mem W i⟩)
+    AlgebraicGeometry.Proj.iSup_basicOpen_eq_top' (gradingOf W) (coordOf W) (fun i => ⟨1, coordOf_mem W i⟩)
       (adjoin_coordOf W)
   have hcov : p ∈ ⨆ i, basicOpenOf W (coordOf W i) := by
     rw [htop]; trivial
@@ -424,7 +426,7 @@ theorem basicOpenOf_two_sup_basicOpenOf_one :
 /-- The images of the two charts cover the plane cubic. -/
 theorem range_chartZ_union_range_chartY :
     Set.range (chartZ W) ∪ Set.range (chartY W) = Set.univ := by
-  rw [← Scheme.Hom.coe_opensRange, ← Scheme.Hom.coe_opensRange, opensRange_chartZ,
+  rw [← AlgebraicGeometry.Scheme.Hom.coe_opensRange, ← AlgebraicGeometry.Scheme.Hom.coe_opensRange, opensRange_chartZ,
     opensRange_chartY, ← TopologicalSpace.Opens.coe_sup, basicOpenOf_two_sup_basicOpenOf_one]
   rfl
 
@@ -459,7 +461,7 @@ theorem chartYEvalZero_comp_chartYHom : (chartYEvalZero W).comp (chartYHom W) = 
 
 /-- **The zero section lies in the chart `D₊(y)`, at its origin.** -/
 theorem zeroOf_eq_chartY :
-    zeroOf W = Spec.map (CommRingCat.ofHom (chartYEvalZero W)) ≫ chartY W := by
+    zeroOf W = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (chartYEvalZero W)) ≫ chartY W := by
   rw [chartY, SpecMap_specPoint, zeroOf_eq_specPoint]
   · exact specPoint_congr W (chartYEvalZero_comp_chartYHom W).symm _ _
   · rw [chartYEvalZero_comp_chartYHom]
@@ -491,8 +493,8 @@ theorem sub_algebraMap_chartYEvalZero_mem (b : ChartYRing W) :
 theorem specPoint_preimage_basicOpenOf {S : Type u} [CommRing S] (κ : coordRingOf W →+* S) (hκ)
     {f : coordRingOf W} {n : ℕ} (hn : 0 < n) (hf : f ∈ gradingOf W n) :
     specPoint W κ hκ ⁻¹ᵁ basicOpenOf W f = PrimeSpectrum.basicOpen (κ f) :=
-  (Proj.fromOfGlobalSections_preimage_basicOpen _ _ _ hn hf).trans
-    (basicOpen_eq_of_affine (R := CommRingCat.of S) (κ f))
+  (AlgebraicGeometry.Proj.fromOfGlobalSections_preimage_basicOpen _ _ _ hn hf).trans
+    (AlgebraicGeometry.basicOpen_eq_of_affine (R := CommRingCat.of S) (κ f))
 
 /-- The zero section misses the chart `D₊(z)`. -/
 theorem zeroOf_preimage_basicOpenOf_two : zeroOf W ⁻¹ᵁ basicOpenOf W (coordOf W 2) = ⊥ := by
@@ -589,8 +591,8 @@ theorem chartZOfChartY_algebraMap {S : Type*} [CommRing S] (β : ChartYRing W �
 of the chart `D₊(z)` given by `x ↦ X / Z`, `y ↦ 1 / Z`. -/
 theorem SpecMap_chartZOfChartY_chartZ {S : Type u} [CommRing S] (β : ChartYRing W →+* S) (v : S)
     (hv : β (chartYZ W) * v = 1) :
-    Spec.map (CommRingCat.ofHom (chartZOfChartY W β v hv)) ≫ chartZ W =
-      Spec.map (CommRingCat.ofHom β) ≫ chartY W := by
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (chartZOfChartY W β v hv)) ≫ chartZ W =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom β) ≫ chartY W := by
   rw [chartZ, chartY, SpecMap_specPoint, SpecMap_specPoint]
   · refine specPoint_congr_unit W _ _ (Units.mkOfMulEqOne _ _ hv) (fun a => ?_) (fun i => ?_) _ _
     · simp only [RingHom.comp_apply, ← algebraMap_coordRingOf]
@@ -605,3 +607,4 @@ theorem SpecMap_chartZOfChartY_chartZ {S : Type u} [CommRing S] (β : ChartYRing
   · exact map_irrelevant_eq_top_of_isUnit W _ 2 (by simp [affineChartHom_coordOf_two])
 
 end AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
+end Stacks

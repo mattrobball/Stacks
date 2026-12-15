@@ -69,15 +69,17 @@ conormal module of `Z ⊂ X'`.
 * [Stacks Project, Tag 04CN](https://stacks.math.columbia.edu/tag/04CN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
   {X' : AlgebraicSpaces C S hS} (Z : ClosedSubspaces C S hS X'.obj)
 
 /-- **The chart diagram of the base change of an étale chart of `X'` to the closed subspace
@@ -163,7 +165,7 @@ theorem conormalChartIncl_add (T : SmallEtale C S hS X'.obj)
 regular functions along `T_Z ⟶ T`. -/
 theorem conormalChartIncl_mem_definingIdealAt (T : SmallEtale C S hS X'.obj)
     (m : (conormalModule C S hS X' Z).val.obj (op (conormalChartDiagram C S hS Z T).U)) :
-    (Scheme.Γ.map ((BigFppfOver.toScheme C S hS).map
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme C S hS).map
         (Z.property.2.rep.snd T.obj.hom)).op).hom (conormalChartIncl C S hS Z hZ T m) = 0 :=
   (mem_range_firstOrderConormalModuleι_app_iff_appTop_eq_zero C S hS Z hZ T _).1 ⟨_, rfl⟩
 
@@ -397,8 +399,8 @@ theorem LiftChart.chartDiagramPullback_diagram (c : LiftChart C S hS U' α)
     chartDiagramPullback C S hS a (c.diagram hα) x =
       chartDiagramPullback C S hS (subspaceInclusion C S hS X' Z)
         (conormalChartDiagram C S hS Z c.T)
-        ((Scheme.Γ.map ((BigFppfOver.toScheme C S hS).map c.ε).op).hom x) := by
-  change ((Scheme.Γ.map ((BigFppfOver.toScheme C S hS).map
+        ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme C S hS).map c.ε).op).hom x) := by
+  change ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme C S hS).map
       (Z.property.2.rep.snd c.T.obj.hom ≫ c.ε)).op).hom x) = _
   rw [Functor.map_comp, op_comp, Functor.map_comp]
   rfl
@@ -501,7 +503,7 @@ noncomputable abbrev LiftChart.pullback (c : LiftChart C S hS U' α) :
     (structureRingSheaf C S hS Y).obj.obj (op c.Q) →+*
       (structureRingSheaf C S hS X').obj.obj (op c.T) :=
   ((forget₂ CommRingCat RingCat).map
-    (Scheme.Γ.map ((BigFppfOver.toScheme C S hS).map c.ε).op)).hom
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme C S hS).map c.ε).op)).hom
 
 /-- **`ι_T ∘ D` satisfies the Leibniz rule along the pullback by `ε`.** -/
 theorem LiftChart.conormalChartIncl_derivation_mul (c : LiftChart C S hS U' α)
@@ -628,7 +630,7 @@ noncomputable def LiftChart.twistScheme (c : LiftChart C S hS U' α)
     (hα : IsChartLift C S hS p q a.hom U' α)
     (θ : (liftActionSheaf C S hS Z q a).val.obj
       (op ((smallBaseChange C S hS (subspaceInclusion C S hS X' Z) Z.property.2.rep).obj U')))
-    [IsAffine ((BigFppfOver.toScheme C S hS).obj ((SmallEtale.toOver C S hS Y.obj).obj c.Q))] :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj ((SmallEtale.toOver C S hS Y.obj).obj c.Q))] :
     (BigFppfOver.toScheme C S hS).obj ((SmallEtale.toOver C S hS X'.obj).obj c.T) ⟶
       (BigFppfOver.toScheme C S hS).obj ((SmallEtale.toOver C S hS Y.obj).obj c.Q) :=
   Stacks.Thickenings.homOfAppTop
@@ -644,7 +646,7 @@ theorem LiftChart.twistScheme_appTop (c : LiftChart C S hS U' α)
     (hα : IsChartLift C S hS p q a.hom U' α)
     (θ : (liftActionSheaf C S hS Z q a).val.obj
       (op ((smallBaseChange C S hS (subspaceInclusion C S hS X' Z) Z.property.2.rep).obj U')))
-    [IsAffine ((BigFppfOver.toScheme C S hS).obj ((SmallEtale.toOver C S hS Y.obj).obj c.Q))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj ((SmallEtale.toOver C S hS Y.obj).obj c.Q))]
     (x : (structureRingSheaf C S hS Y).obj.obj (op c.Q)) :
     (c.twistScheme hZ hα θ).appTop.hom x = c.twist hZ hα θ x := by
   unfold LiftChart.twistScheme
@@ -657,15 +659,15 @@ theorem LiftChart.twistScheme_comp_eq (c : LiftChart C S hS U' α)
     (hα : IsChartLift C S hS p q a.hom U' α)
     (θ : (liftActionSheaf C S hS Z q a).val.obj
       (op ((smallBaseChange C S hS (subspaceInclusion C S hS X' Z) Z.property.2.rep).obj U')))
-    [IsAffine ((BigFppfOver.toScheme C S hS).obj ((SmallEtale.toOver C S hS Y.obj).obj c.Q))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj ((SmallEtale.toOver C S hS Y.obj).obj c.Q))]
     (VB : SmallEtale C S hS Bs.obj)
-    [IsAffine ((BigFppfOver.toScheme C S hS).obj ((SmallEtale.toOver C S hS Bs.obj).obj VB))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj ((SmallEtale.toOver C S hS Bs.obj).obj VB))]
     (qq : (SmallEtale.toOver C S hS Y.obj).obj c.Q ⟶ (SmallEtale.toOver C S hS Bs.obj).obj VB)
     (hqq : c.Q.obj.hom ≫ q.hom = yoneda.map qq ≫ VB.obj.hom) :
     c.twistScheme hZ hα θ ≫ (BigFppfOver.toScheme C S hS).map qq =
       (BigFppfOver.toScheme C S hS).map c.ε ≫ (BigFppfOver.toScheme C S hS).map qq := by
-  refine ext_of_isAffine ?_
-  rw [Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop]
+  refine AlgebraicGeometry.ext_of_isAffine ?_
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.Hom.comp_appTop]
   refine CommRingCat.hom_ext (RingHom.ext fun f ↦ ?_)
   exact (c.twistScheme_appTop hZ hα θ _).trans (c.twist_chartDiagramPullback hZ hα θ VB qq hqq f)
 
@@ -674,12 +676,12 @@ theorem LiftChart.twistScheme_comp_structure (c : LiftChart C S hS U' α)
     (hα : IsChartLift C S hS p q a.hom U' α)
     (θ : (liftActionSheaf C S hS Z q a).val.obj
       (op ((smallBaseChange C S hS (subspaceInclusion C S hS X' Z) Z.property.2.rep).obj U')))
-    [IsAffine ((BigFppfOver.toScheme C S hS).obj ((SmallEtale.toOver C S hS Y.obj).obj c.Q))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj ((SmallEtale.toOver C S hS Y.obj).obj c.Q))]
     (hQ : HasAffineChartDiagram C S hS q c.Q) :
     c.twistScheme hZ hα θ ≫ C.inclusion.map ((SmallEtale.toOver C S hS Y.obj).obj c.Q).hom =
       C.inclusion.map ((SmallEtale.toOver C S hS X'.obj).obj c.T).hom := by
   obtain ⟨-, VB, qq, hqq, hVB⟩ := hQ
-  have : IsAffine ((BigFppfOver.toScheme C S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
     ((SmallEtale.toOver C S hS Bs.obj).obj VB)) := hVB
   have hQS : (BigFppfOver.toScheme C S hS).map qq ≫
       C.inclusion.map ((SmallEtale.toOver C S hS Bs.obj).obj VB).hom =
@@ -695,7 +697,7 @@ noncomputable def LiftChart.twistHom (c : LiftChart C S hS U' α)
       (op ((smallBaseChange C S hS (subspaceInclusion C S hS X' Z) Z.property.2.rep).obj U')))
     (hQ : HasAffineChartDiagram C S hS q c.Q) :
     (SmallEtale.toOver C S hS X'.obj).obj c.T ⟶ (SmallEtale.toOver C S hS Y.obj).obj c.Q :=
-  haveI : IsAffine ((BigFppfOver.toScheme C S hS).obj
+  haveI : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
     ((SmallEtale.toOver C S hS Y.obj).obj c.Q)) := hQ.1
   (BigFppfOver.exists_hom_of_comp_eq C S hS _
     (c.twistScheme_comp_structure hZ hα θ hQ)).choose
@@ -706,10 +708,10 @@ theorem LiftChart.toScheme_map_twistHom (c : LiftChart C S hS U' α)
     (θ : (liftActionSheaf C S hS Z q a).val.obj
       (op ((smallBaseChange C S hS (subspaceInclusion C S hS X' Z) Z.property.2.rep).obj U')))
     (hQ : HasAffineChartDiagram C S hS q c.Q) :
-    haveI : IsAffine ((BigFppfOver.toScheme C S hS).obj
+    haveI : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
       ((SmallEtale.toOver C S hS Y.obj).obj c.Q)) := hQ.1
     (BigFppfOver.toScheme C S hS).map (c.twistHom hZ hα θ hQ) = c.twistScheme hZ hα θ :=
-  have : IsAffine ((BigFppfOver.toScheme C S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
     ((SmallEtale.toOver C S hS Y.obj).obj c.Q)) := hQ.1
   (BigFppfOver.exists_hom_of_comp_eq C S hS _
     (c.twistScheme_comp_structure hZ hα θ hQ)).choose_spec
@@ -717,11 +719,11 @@ theorem LiftChart.toScheme_map_twistHom (c : LiftChart C S hS U' α)
 /-- Morphisms of the big fppf category into an affine scheme agree when they agree on regular
 functions. -/
 private theorem hom_eq_of_appTop_eq {A B : BigFppfOver C S hS}
-    [IsAffine ((BigFppfOver.toScheme C S hS).obj B)] {f g : A ⟶ B}
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj B)] {f g : A ⟶ B}
     (h : ∀ x, ((BigFppfOver.toScheme C S hS).map f).appTop.hom x =
       ((BigFppfOver.toScheme C S hS).map g).appTop.hom x) : f = g :=
   (BigFppfOver.toScheme C S hS).map_injective
-    (ext_of_isAffine (CommRingCat.hom_ext (RingHom.ext h)))
+    (AlgebraicGeometry.ext_of_isAffine (CommRingCat.hom_ext (RingHom.ext h)))
 
 /-- **The twisted morphism of charts agrees with `ε` on the thickening `T_Z ⊂ T`**: the twisted
 map differs from the pullback by `ε` by values of `ι_T`, which restrict to zero on `T_Z`. -/
@@ -732,11 +734,11 @@ theorem LiftChart.snd_comp_twistHom (c : LiftChart C S hS U' α)
     (hQ : HasAffineChartDiagram C S hS q c.Q) :
     Z.property.2.rep.snd c.T.obj.hom ≫ c.twistHom hZ hα θ hQ =
       Z.property.2.rep.snd c.T.obj.hom ≫ c.ε := by
-  have : IsAffine ((BigFppfOver.toScheme C S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
     ((SmallEtale.toOver C S hS Y.obj).obj c.Q)) := hQ.1
   refine hom_eq_of_appTop_eq fun x ↦ ?_
   rw [Functor.map_comp, Functor.map_comp, c.toScheme_map_twistHom hZ hα θ hQ,
-    Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop]
+    AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.Hom.comp_appTop]
   change ((BigFppfOver.toScheme C S hS).map (Z.property.2.rep.snd c.T.obj.hom)).appTop.hom
       ((c.twistScheme hZ hα θ).appTop.hom x) =
     ((BigFppfOver.toScheme C S hS).map (Z.property.2.rep.snd c.T.obj.hom)).appTop.hom (c.pullback x)
@@ -766,9 +768,9 @@ theorem LiftChart.isChartLift_twistSection (c : LiftChart C S hS U' α)
     CostructuredArrow.w c.m.hom
   refine ⟨?_, fun W k t hkt ↦ ?_⟩
   · obtain ⟨-, VB, qq, hqq, hVB⟩ := id hQ
-    have : IsAffine ((BigFppfOver.toScheme C S hS).obj
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
       ((SmallEtale.toOver C S hS Bs.obj).obj VB)) := hVB
-    have : IsAffine ((BigFppfOver.toScheme C S hS).obj
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
       ((SmallEtale.toOver C S hS Y.obj).obj c.Q)) := hQ.1
     have hcomp : c.twistHom hZ hα θ hQ ≫ qq = c.ε ≫ qq := by
       refine (BigFppfOver.toScheme C S hS).map_injective ?_
@@ -877,7 +879,7 @@ theorem LiftChart.twist_restrict (c : LiftChart C S hS U' α)
   refine ((c.restrict g).twist_apply hZ hα θ x).trans ?_
   refine Eq.trans ?_ (((structureRingSheaf C S hS X').obj.map g.op).hom.map_add _ _).symm
   refine congrArg₂ (· + ·) ?_ ?_
-  · change ((forget₂ CommRingCat RingCat).map (Scheme.Γ.map ((BigFppfOver.toScheme C S hS).map
+  · change ((forget₂ CommRingCat RingCat).map (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme C S hS).map
       ((SmallEtale.toOver C S hS X'.obj).map g ≫ c.ε)).op)).hom x = _
     rw [Functor.map_comp, op_comp, Functor.map_comp, Functor.map_comp]
     rfl
@@ -892,14 +894,14 @@ theorem LiftChart.map_comp_twistHom (c : LiftChart C S hS U' α)
     (hQ : HasAffineChartDiagram C S hS q c.Q) {T' : SmallEtale C S hS X'.obj} (g : T' ⟶ c.T) :
     (SmallEtale.toOver C S hS X'.obj).map g ≫ c.twistHom hZ hα θ hQ =
       (c.restrict g).twistHom hZ hα θ hQ := by
-  have : IsAffine ((BigFppfOver.toScheme C S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
     ((SmallEtale.toOver C S hS Y.obj).obj c.Q)) := hQ.1
-  have : IsAffine ((BigFppfOver.toScheme C S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
     ((SmallEtale.toOver C S hS Y.obj).obj (c.restrict g).Q)) := hQ.1
   refine hom_eq_of_appTop_eq fun x ↦ ?_
   refine Eq.trans ?_ (congrArg (fun f ↦ f.appTop.hom x)
     ((c.restrict g).toScheme_map_twistHom hZ hα θ hQ)).symm
-  rw [Functor.map_comp, c.toScheme_map_twistHom hZ hα θ hQ, Scheme.Hom.comp_appTop]
+  rw [Functor.map_comp, c.toScheme_map_twistHom hZ hα θ hQ, AlgebraicGeometry.Scheme.Hom.comp_appTop]
   change ((BigFppfOver.toScheme C S hS).map ((SmallEtale.toOver C S hS X'.obj).map g)).appTop.hom
       ((c.twistScheme hZ hα θ).appTop.hom x) = ((c.restrict g).twistScheme hZ hα θ).appTop.hom x
   rw [c.twistScheme_appTop hZ hα θ x, (c.restrict g).twistScheme_appTop hZ hα θ x,
@@ -945,9 +947,9 @@ theorem LiftChart.twist_reroute (c : LiftChart C S hS U' α)
   refine Eq.trans ?_ (c.twist_apply hZ hα θ x).symm
   refine congrArg₂ (· + ·) ?_ ?_
   · have h := congrArg (fun e ↦ ((forget₂ CommRingCat RingCat).map
-      (Scheme.Γ.map ((BigFppfOver.toScheme C S hS).map e).op)).hom x) hε₃
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme C S hS).map e).op)).hom x) hε₃
     refine Eq.trans ?_ h
-    change _ = ((forget₂ CommRingCat RingCat).map (Scheme.Γ.map
+    change _ = ((forget₂ CommRingCat RingCat).map (AlgebraicGeometry.Scheme.Γ.map
       ((BigFppfOver.toScheme C S hS).map (ε₃ ≫ (SmallEtale.toOver C S hS Y.obj).map r)).op)).hom x
     rw [Functor.map_comp, op_comp, Functor.map_comp, Functor.map_comp]
     rfl
@@ -989,16 +991,16 @@ theorem LiftChart.twistSection_reroute (c : LiftChart C S hS U' α)
     (hε₃ : ε₃ ≫ (SmallEtale.toOver C S hS Y.obj).map r = c.ε)
     (hQ₃ : HasAffineChartDiagram C S hS q (c.reroute r ε₃ hε₃).Q) :
     (c.reroute r ε₃ hε₃).twistSection hZ hα θ hQ₃ = c.twistSection hZ hα θ hQ := by
-  have : IsAffine ((BigFppfOver.toScheme C S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
     ((SmallEtale.toOver C S hS Y.obj).obj c.Q)) := hQ.1
-  have : IsAffine ((BigFppfOver.toScheme C S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
     ((SmallEtale.toOver C S hS Y.obj).obj (c.reroute r ε₃ hε₃).Q)) := hQ₃.1
   have hhom : (c.reroute r ε₃ hε₃).twistHom hZ hα θ hQ₃ ≫ (SmallEtale.toOver C S hS Y.obj).map r =
       c.twistHom hZ hα θ hQ := by
     refine hom_eq_of_appTop_eq fun x ↦ ?_
     refine Eq.trans ?_ (congrArg (fun f ↦ f.appTop.hom x) (c.toScheme_map_twistHom hZ hα θ hQ)).symm
     rw [Functor.map_comp, (c.reroute r ε₃ hε₃).toScheme_map_twistHom hZ hα θ hQ₃,
-      Scheme.Hom.comp_appTop]
+      AlgebraicGeometry.Scheme.Hom.comp_appTop]
     change ((c.reroute r ε₃ hε₃).twistScheme hZ hα θ).appTop.hom
         (((BigFppfOver.toScheme C S hS).map ((SmallEtale.toOver C S hS Y.obj).map r)).appTop.hom
           x) = (c.twistScheme hZ hα θ).appTop.hom x
@@ -1143,7 +1145,7 @@ theorem LiftChart.twistSection_eq_of_twist_eq (c : LiftChart C S hS U' α)
       c.twist hZ hα θ x) :
     (⟨c.T, m', c.Q, ε', w'⟩ : LiftChart C S hS U'' α').twistSection hZ hα' θ' hQ' =
       c.twistSection hZ hα θ hQ := by
-  have : IsAffine ((BigFppfOver.toScheme C S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
     ((SmallEtale.toOver C S hS Y.obj).obj c.Q)) := hQ.1
   have hhom : (⟨c.T, m', c.Q, ε', w'⟩ : LiftChart C S hS U'' α').twistHom hZ hα' θ' hQ' =
       c.twistHom hZ hα θ hQ := by
@@ -1159,7 +1161,7 @@ theorem LiftChart.twistSection_eq_of_twist_eq (c : LiftChart C S hS U' α)
 theorem LiftChart.twistSection_zero (c : LiftChart C S hS U' α)
     (hα : IsChartLift C S hS p q a.hom U' α) (hQ : HasAffineChartDiagram C S hS q c.Q) :
     c.twistSection hZ hα 0 hQ = yoneda.map ((SmallEtale.toOver C S hS X'.obj).map c.m) ≫ α := by
-  have : IsAffine ((BigFppfOver.toScheme C S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
     ((SmallEtale.toOver C S hS Y.obj).obj c.Q)) := hQ.1
   have hhom : c.twistHom hZ hα 0 hQ = c.ε := by
     refine hom_eq_of_appTop_eq fun x ↦ ?_
@@ -1174,3 +1176,4 @@ theorem LiftChart.twistSection_zero (c : LiftChart C S hS U' α)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

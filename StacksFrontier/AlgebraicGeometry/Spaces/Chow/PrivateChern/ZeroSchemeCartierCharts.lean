@@ -25,15 +25,17 @@ out by that function (Stacks 0846 (4) chartwise), which is condition (4) of Stac
 * [Stacks Project, Tag 0846](https://stacks.math.columbia.edu/tag/0846)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The zero scheme `Z(s)` of a global section `s` of an invertible module `ℒ` is an effective
 Cartier divisor if every point of `Z(s)` has an affine étale neighbourhood `U` on which `ℒ` is free
@@ -45,7 +47,7 @@ theorem isEffectiveCartierDivisor_zeroScheme_of_affineCharts (X : AlgebraicSpace
       (structureRingSheaf B S hS X).property L)
     (s : L.sections)
     (h : ∀ x : points B S hS (zeroScheme B S hS X L s).val.toFunctor,
-      ∃ (U : SmallEtale B S hS X.obj) (_ : IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj)
+      ∃ (U : SmallEtale B S hS X.obj) (_ : AlgebraicGeometry.IsAffine ((SmallEtale.toSchemes B S hS X.obj).obj U).obj)
         (v : points B S hS (yoneda.obj U.obj.left))
         (_ : pointsMap B S hS (yoneda.obj U.obj.left) U.obj.hom v =
           pointsMap B S hS (zeroScheme B S hS X L s).val.toFunctor
@@ -58,7 +60,7 @@ theorem isEffectiveCartierDivisor_zeroScheme_of_affineCharts (X : AlgebraicSpace
   refine isEffectiveCartierDivisor_of_hasAffinePrincipalEtaleNeighborhoods B S hS X _
     ((hasAffinePrincipalEtaleNeighborhoods_iff B S hS X _).2 fun x => ?_)
   obtain ⟨U, hU, v, hv, t, l₀, hb, hreg⟩ := h x
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hU
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hU
   refine ⟨U.obj.left, U.obj.hom, v, hU,
     (isEtale_iff_presheaf_of_yoneda B S hS U.obj.hom).mpr U.property, hv, l₀ (s.eval (op U)),
     hreg, ?_⟩
@@ -69,3 +71,4 @@ theorem isEffectiveCartierDivisor_zeroScheme_of_affineCharts (X : AlgebraicSpace
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

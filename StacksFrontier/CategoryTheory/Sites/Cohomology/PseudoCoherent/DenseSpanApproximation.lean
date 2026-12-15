@@ -29,12 +29,14 @@ closure argument which makes the inclusion of that subcomplex surjective on coho
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Cardinal
 open Stacks.SheafOfModules.DenseSpan
 
 universe t u'
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u', t, t})
   [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{t}]
@@ -50,7 +52,7 @@ def HasLocalHomology {K : CochainComplex
   ∀ (j n k : ℤ), j + 1 = n → n + 1 = k → ∀ (i : ι) (z : (K.X n).val.obj (op (c i))),
     (K.d n k).val.app (op (c i)) z = 0 → ∃ S : Sieve (c i), S ∈ X.J (c i) ∧
       ∀ ⦃W : X.C⦄ (b : W ⟶ c i), S b →
-        ∃ p : (K.X n).val.obj (op W), p ∈ (closure G n).obj (op W) ∧
+        ∃ p : (K.X n).val.obj (op W), p ∈ (Stacks.SheafOfModules.DenseSpan.closure G n).obj (op W) ∧
           (K.d n k).val.app (op W) p = 0 ∧
           ∃ y : (K.X j).val.obj (op W), (K.X n).val.map b.op z = p + (K.d j n).val.app (op W) y
 
@@ -183,12 +185,12 @@ theorem hasLocalHomology (G : Gens c K) (hG : A.gens ⊆ G) : X.HasLocalHomology
   refine ⟨((A.α j i j' a ha).f n).val.app _ p, ?_, ?_, y, ?_⟩
   · obtain ⟨q, hq⟩ : ∃ q : (K.X n).val.obj (op W),
         q = ((A.α j i j' a ha).f n).val.app _ p := ⟨_, rfl⟩
-    suffices hmem : q ∈ (closure G n).obj (op W) from hq ▸ hmem
+    suffices hmem : q ∈ (Stacks.SheafOfModules.DenseSpan.closure G n).obj (op W) from hq ▸ hmem
     refine X.J.superset_covering (fun W₂ e₂ he₂ => ?_)
       (Functor.IsCoverDense.is_cover (G := inducedFunctor c) W)
     obtain ⟨⟨l, lift, map, fac⟩⟩ := he₂
     rw [← fac]
-    change (K.X n).val.map (lift ≫ map).op q ∈ (span G n).obj (op W₂)
+    change (K.X n).val.map (lift ≫ map).op q ∈ (Stacks.SheafOfModules.DenseSpan.span G n).obj (op W₂)
     rw [op_comp, PresheafOfModules.map_comp_apply]
     refine map_mem_span G lift.op (Submodule.subset_span ⟨l, _, 𝟙 _, hG ⟨⟨j, i, j', ⟨a, ha⟩, n, l,
       map ≫ b, ((A.P j i j' a ha).X n).val.map
@@ -204,11 +206,12 @@ theorem hasLocalHomology (G : Gens c K) (hG : A.gens ⊆ G) : X.HasLocalHomology
     exact (SheafOfModules.map_id_apply (K.X n) (c l) _).trans key
   · change ((X.restrictComplex K (A.V j i j' a ha)).d n k).val.app _
       (((A.α j i j' a ha).f n).val.app _ p) = 0
-    rw [← SheafOfModules.comp_val_app_apply, (A.α j i j' a ha).comm,
-      SheafOfModules.comp_val_app_apply, hdp, map_zero]
+    rw [← Root.SheafOfModules.comp_val_app_apply, (A.α j i j' a ha).comm,
+      Root.SheafOfModules.comp_val_app_apply, hdp, map_zero]
   · rw [op_comp, PresheafOfModules.map_comp_apply]
     exact hy
 
 end DenseApproximation
 
 end AlgebraicGeometry.RingedSite
+end Stacks

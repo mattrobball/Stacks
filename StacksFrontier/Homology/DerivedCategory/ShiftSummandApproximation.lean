@@ -88,6 +88,7 @@ to work in.
 * [Stacks Project, Tag 09IM](https://stacks.math.columbia.edu/tag/09IM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Category
@@ -289,6 +290,7 @@ end Cone
 end CategoryTheory.Limits.Biprod
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 universe w v u
 
@@ -300,13 +302,13 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 comparison `H^i(X⟦n⟧) ≅ H^j(X)` for `i + n = j`. The case `n = 1` is
 `DerivedCategory.homologyShiftIso`. -/
 noncomputable def homologyShiftIsoAdd (n i j : ℤ) (h : i + n = j) :
-    shiftFunctor (DerivedCategory C) n ⋙ homologyFunctor C i ≅ homologyFunctor C j :=
-  (homologyFunctor C 0).shiftIso n i j (by lia)
+    shiftFunctor (DerivedCategory C) n ⋙ _root_.DerivedCategory.homologyFunctor C i ≅ _root_.DerivedCategory.homologyFunctor C j :=
+  (_root_.DerivedCategory.homologyFunctor C 0).shiftIso n i j (by lia)
 
 /-- `H^i(X⟦n⟧)` vanishes exactly when `H^{i+n}(X)` does. The case `n = 1` is
 `DerivedCategory.isZero_homology_shift_iff`. -/
 theorem isZero_homology_shift_add_iff (X : DerivedCategory C) (n i j : ℤ) (h : i + n = j) :
-    IsZero ((homologyFunctor C i).obj (X⟦n⟧)) ↔ IsZero ((homologyFunctor C j).obj X) :=
+    IsZero ((_root_.DerivedCategory.homologyFunctor C i).obj (X⟦n⟧)) ↔ IsZero ((_root_.DerivedCategory.homologyFunctor C j).obj X) :=
   ((homologyShiftIsoAdd n i j h).app X).isZero_iff
 
 /-- **A positive shift drops the top cohomological degree.** If the cohomology of `X` vanishes in
@@ -315,9 +317,9 @@ every degree `> b` and `n ≥ 1`, then the cohomology of `X⟦n⟧` vanishes in 
 This is why the complement in the splitting of [Stacks, Tag 09IN] contributes nothing in the top
 degree: it is a sum of shifts `P⟦j⟧` with `j ≥ 1`. -/
 theorem isZero_homology_shift_of_one_le (X : DerivedCategory C) (b : ℤ)
-    (hX : ∀ i : ℤ, b < i → IsZero ((homologyFunctor C i).obj X))
+    (hX : ∀ i : ℤ, b < i → IsZero ((_root_.DerivedCategory.homologyFunctor C i).obj X))
     (n : ℤ) (hn : 1 ≤ n) (i : ℤ) (hi : b ≤ i) :
-    IsZero ((homologyFunctor C i).obj (X⟦n⟧)) :=
+    IsZero ((_root_.DerivedCategory.homologyFunctor C i).obj (X⟦n⟧)) :=
   (isZero_homology_shift_add_iff X n i (i + n) rfl).2 (hX (i + n) (by lia))
 
 /-! ### Cohomology of a biproduct -/
@@ -326,15 +328,15 @@ theorem isZero_homology_shift_of_one_le (X : DerivedCategory C) (b : ℤ)
 `H^j(A ⊞ B)` is the sum of the two composites through `H^j(A)` and `H^j(B)`, and both factor
 through a zero object. -/
 theorem isZero_homology_biprod_of_isZero {A B : DerivedCategory C} {j : ℤ}
-    (hA : IsZero ((homologyFunctor C j).obj A))
-    (hB : IsZero ((homologyFunctor C j).obj B)) :
-    IsZero ((homologyFunctor C j).obj (A ⊞ B)) := by
-  rw [IsZero.iff_id_eq_zero, ← (homologyFunctor C j).map_id,
+    (hA : IsZero ((_root_.DerivedCategory.homologyFunctor C j).obj A))
+    (hB : IsZero ((_root_.DerivedCategory.homologyFunctor C j).obj B)) :
+    IsZero ((_root_.DerivedCategory.homologyFunctor C j).obj (A ⊞ B)) := by
+  rw [IsZero.iff_id_eq_zero, ← (_root_.DerivedCategory.homologyFunctor C j).map_id,
     show 𝟙 (A ⊞ B) = biprod.fst ≫ biprod.inl + biprod.snd ≫ biprod.inr by simp,
-    (homologyFunctor C j).map_add, (homologyFunctor C j).map_comp,
-    (homologyFunctor C j).map_comp,
-    hA.eq_of_src ((homologyFunctor C j).map (biprod.inl : A ⟶ A ⊞ B)) 0,
-    hB.eq_of_src ((homologyFunctor C j).map (biprod.inr : B ⟶ A ⊞ B)) 0, comp_zero, comp_zero,
+    (_root_.DerivedCategory.homologyFunctor C j).map_add, (_root_.DerivedCategory.homologyFunctor C j).map_comp,
+    (_root_.DerivedCategory.homologyFunctor C j).map_comp,
+    hA.eq_of_src ((_root_.DerivedCategory.homologyFunctor C j).map (biprod.inl : A ⟶ A ⊞ B)) 0,
+    hB.eq_of_src ((_root_.DerivedCategory.homologyFunctor C j).map (biprod.inr : B ⟶ A ⊞ B)) 0, comp_zero, comp_zero,
     add_zero]
 
 /-! ### Approximation by a summand, and by the map into a cone -/
@@ -347,7 +349,7 @@ This is `DerivedCategory.approximatesFrom_iff_isZero_homology_obj₃` at the spl
 `P ⟶ P ⊞ Q ⟶ Q ⟶ P⟦1⟧` of the biproduct. -/
 theorem approximatesFrom_biprod_inl_iff (P Q : DerivedCategory C) (m : ℤ) :
     ApproximatesFrom (biprod.inl : P ⟶ P ⊞ Q) m ↔
-      ∀ i : ℤ, m ≤ i → IsZero ((homologyFunctor C i).obj Q) :=
+      ∀ i : ℤ, m ≤ i → IsZero ((_root_.DerivedCategory.homologyFunctor C i).obj Q) :=
   approximatesFrom_iff_isZero_homology_obj₃ (binaryBiproductTriangle P Q)
     (binaryBiproductTriangle_distinguished P Q) m
 
@@ -360,9 +362,9 @@ The hypothesis on `Q` is what `DerivedCategory.isZero_homology_shift_of_one_le` 
 `DerivedCategory.isZero_homology_biprod_of_isZero` supply when `Q` is a finite direct sum of
 shifts `P⟦j⟧` with `j ≥ 1`, which is the shape the proof of [Stacks, Tag 09IM] produces. -/
 theorem isIso_homology_biprod_inl_of_isZero_homology_ge (P Q : DerivedCategory C) (b : ℤ)
-    (hQ : ∀ i : ℤ, b ≤ i → IsZero ((homologyFunctor C i).obj Q))
+    (hQ : ∀ i : ℤ, b ≤ i → IsZero ((_root_.DerivedCategory.homologyFunctor C i).obj Q))
     (i : ℤ) (hi : b < i) :
-    IsIso ((homologyFunctor C i).map (biprod.inl : P ⟶ P ⊞ Q)) :=
+    IsIso ((_root_.DerivedCategory.homologyFunctor C i).map (biprod.inl : P ⟶ P ⊞ Q)) :=
   ((approximatesFrom_biprod_inl_iff P Q b).2 hQ).1 i hi
 
 /-- **The map into a cone approximates it exactly as far as the source allows.** For a
@@ -378,7 +380,7 @@ whose third vertex is `X⟦1⟧`. -/
 theorem approximatesFrom_mor₂_iff (T : Triangle (DerivedCategory C)) (hT : T ∈ distTriang _)
     (m : ℤ) :
     ApproximatesFrom T.mor₂ m ↔
-      ∀ i : ℤ, m < i → IsZero ((homologyFunctor C i).obj T.obj₁) :=
+      ∀ i : ℤ, m < i → IsZero ((_root_.DerivedCategory.homologyFunctor C i).obj T.obj₁) :=
   (approximatesFrom_iff_isZero_homology_obj₃ T.rotate (rot_of_distTriang T hT) m).trans
     ⟨fun h i _ => (isZero_homology_shift_add_iff T.obj₁ 1 (i - 1) i (by lia)).1
         (h (i - 1) (by lia)),
@@ -387,3 +389,4 @@ theorem approximatesFrom_mor₂_iff (T : Triangle (DerivedCategory C)) (hT : T �
 end DerivedCategory
 
 end
+end Stacks

@@ -20,7 +20,8 @@ identification of the two functors being derived.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace StacksDraft.DerivedModel
 
@@ -95,3 +96,4 @@ end Square
 
 
 end StacksDraft.DerivedModel
+end Stacks

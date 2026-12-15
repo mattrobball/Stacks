@@ -24,23 +24,26 @@ at every chart, which is what `Stacks.SheafOfModules.isQuasicoherentOnSite_restr
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **Restriction along an étale morphism preserves quasi-coherence, over any sheaf of rings.** -/
 theorem isQuasicoherentOnSite_postcompRestriction (f : Y ⟶ X) (hf : IsEtale B S hS f.hom)
     (R : Sheaf (SmallEtale.topology B S hS X.obj) RingCat.{u}) (M : SheafOfModules.{u} R)
-    (hM : M.IsQuasicoherentOnSite) :
-    ((SheafOfModules.pushforward.{u} (F := smallEtalePostcomp B S hS f hf)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{u} (F := smallEtalePostcomp B S hS f hf)
       (S := ((smallEtalePostcomp B S hS f hf).sheafPushforwardContinuous RingCat.{u}
         (SmallEtale.topology B S hS Y.obj) (SmallEtale.topology B S hS X.obj)).obj R)
-      (𝟙 _)).obj M).IsQuasicoherentOnSite :=
+      (𝟙 _)).obj M)) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_restriction (smallEtalePostcomp B S hS f hf) R M hM
 
 end AlgebraicGeometry.Space
+end Stacks

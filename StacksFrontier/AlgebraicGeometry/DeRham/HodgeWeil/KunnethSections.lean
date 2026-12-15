@@ -81,21 +81,21 @@ variable {k : Type u} [CommRing k] {X S : Scheme.{u}} (f : X ⟶ S)
 `Γ(V, Ω^p_{X/S})` as the function `f^♯(τ x)` restricted to `V`. -/
 theorem hodgeSectionsK_smul (p : ℕ) (V : X.Opens) (x : k)
     (ω : (hodgeSectionsK f (hodgeScalars τ f) p).obj (op V)) :
-    (show Γ(Scheme.Hom.relativeDifferentialForms f (p : ℤ), V) from x • ω) =
+    (show Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ), V) from x • ω) =
       (f.appLE ⊤ V le_top).hom (τ x) •
-        (show Γ(Scheme.Hom.relativeDifferentialForms f (p : ℤ), V) from ω) := by
+        (show Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ), V) from ω) := by
   have h := ConcreteCategory.congr_hom
-    (Scheme.Hom.inverseImageGlobalSections_comp_inverseImageStructureMap_app f) (τ x)
-  have e : (show Γ(Scheme.Hom.relativeDifferentialForms f (p : ℤ), V) from x • ω) =
-      (show Γ(X, V) from ((inverseImageStructureMap f).hom.app (op V)).hom
-        (((f.inverseImageRingSheaf).obj.map (homOfLE (le_top : V ≤ ⊤)).op).hom
+    (AlgebraicGeometry.Scheme.Hom.inverseImageGlobalSections_comp_inverseImageStructureMap_app f) (τ x)
+  have e : (show Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ), V) from x • ω) =
+      (show Γ(X, V) from ((AlgebraicGeometry.inverseImageStructureMap f).hom.app (op V)).hom
+        ((((AlgebraicGeometry.Scheme.Hom.inverseImageRingSheaf f)).obj.map (homOfLE (le_top : V ≤ ⊤)).op).hom
           (hodgeScalars τ f x))) •
-        (show Γ(Scheme.Hom.relativeDifferentialForms f (p : ℤ), V) from ω) := rfl
+        (show Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ), V) from ω) := rfl
   rw [e]
-  have n := ConcreteCategory.congr_hom ((inverseImageStructureMap f).hom.naturality
+  have n := ConcreteCategory.congr_hom ((AlgebraicGeometry.inverseImageStructureMap f).hom.naturality
     (homOfLE (le_top : V ≤ ⊤)).op) (hodgeScalars τ f x)
   refine congrArg (fun r : Γ(X, V) =>
-    r • (show Γ(Scheme.Hom.relativeDifferentialForms f (p : ℤ), V) from ω)) ?_
+    r • (show Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ), V) from ω)) ?_
   exact n.trans (congrArg (X.sheaf.obj.map (homOfLE (le_top : V ≤ ⊤)).op).hom h)
 
 /-- The sections of `Ω^p_{X/S}` over `V` with the `k`-structure of `hodgeSectionsK` are the
@@ -103,13 +103,13 @@ sections with the `k`-structure of `Stacks.CechKunneth.sectionsK`: the identity 
 def hodgeSectionsKEquiv (p : ℕ) (V : X.Opens) :
     (hodgeSectionsK f (hodgeScalars τ f) p).obj (op V) ≃ₗ[k]
       (Stacks.CechKunneth.sectionsK X (Stacks.CechKunneth.baseRingHom τ f)
-        (Scheme.Hom.relativeDifferentialForms f (p : ℤ))).obj (op V) where
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ))).obj (op V) where
   toFun ω := ω
   invFun ω := ω
   map_add' _ _ := rfl
   map_smul' x ω := (hodgeSectionsK_smul f τ p V x ω).trans
     (congrArg (fun r : Γ(X, V) =>
-      r • (show Γ(Scheme.Hom.relativeDifferentialForms f (p : ℤ), V) from ω))
+      r • (show Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ), V) from ω))
       (Stacks.CechKunneth.map_baseRingHom τ f V x).symm)
   left_inv _ := rfl
   right_inv _ := rfl
@@ -117,15 +117,15 @@ def hodgeSectionsKEquiv (p : ℕ) (V : X.Opens) :
 /-- `Stacks.HodgeWeil.hodgeSectionsKEquiv` is the identity on sections. -/
 theorem hodgeSectionsKEquiv_apply (p : ℕ) (V : X.Opens)
     (ω : (hodgeSectionsK f (hodgeScalars τ f) p).obj (op V)) :
-    (show Γ(Scheme.Hom.relativeDifferentialForms f (p : ℤ), V) from
+    (show Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ), V) from
       hodgeSectionsKEquiv f τ p V ω) = ω :=
   rfl
 
 /-- The inverse of `Stacks.HodgeWeil.hodgeSectionsKEquiv` is the identity on sections. -/
 theorem hodgeSectionsKEquiv_symm_apply (p : ℕ) (V : X.Opens)
     (ω : (Stacks.CechKunneth.sectionsK X (Stacks.CechKunneth.baseRingHom τ f)
-      (Scheme.Hom.relativeDifferentialForms f (p : ℤ))).obj (op V)) :
-    (show Γ(Scheme.Hom.relativeDifferentialForms f (p : ℤ), V) from
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ))).obj (op V)) :
+    (show Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ), V) from
       (hodgeSectionsKEquiv f τ p V).symm ω) = ω :=
   rfl
 
@@ -212,11 +212,11 @@ end SectionsK
 
 section Kunneth
 
-attribute [local instance] hasColimits_sheafOfModules_toRingCat
+attribute [local instance] AlgebraicGeometry.hasColimits_sheafOfModules_toRingCat
 attribute [local instance] HasFiniteBiproducts.of_hasFiniteProducts
 
 open Stacks.CechKunneth (sectionsK baseRingHom boxMap)
-open Scheme.Hom (relativeDifferentialForms deRhamBoxModuleIso deRhamBoxSummand)
+open _root_.Stacks.AlgebraicGeometry.Scheme.Hom (relativeDifferentialForms deRhamBoxModuleIso deRhamBoxSummand)
 
 variable {k : Type u} [Field k] {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k))
   (g : Y ⟶ Spec (.of k))
@@ -277,21 +277,21 @@ theorem kunnethSectionsMap_lof_tmul (r a c : ℕ) (h : a + c = r) (U : X.Opens) 
             (hodgeSectionsK g (hodgeScalarsOverField g) ac.val.2).obj (op V)) ⟨(a, c), h⟩
           (ω ⊗ₜ η)) =
       (eqToHom (congrArg (fun m : ℕ =>
-          (Scheme.Hom.deRhamAlgebras (pullback.fst f g ≫ f)).exteriorPower m) h)).val.app
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst f g ≫ f)).exteriorPower m) h)).val.app
           (op (pullback.fst f g ⁻¹ᵁ U ⊓ pullback.snd f g ⁻¹ᵁ V))
         (AlgebraicGeometry.SheafOfModules.formProduct
-          (Scheme.Hom.deRhamAlgebras (pullback.fst f g ≫ f)) a c
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst f g ≫ f)) a c
           (op (pullback.fst f g ⁻¹ᵁ U ⊓ pullback.snd f g ⁻¹ᵁ V))
           ((relativeDifferentialForms (pullback.fst f g ≫ f) (a : ℤ)).presheaf.map
-            (homOfLE inf_le_left).op (Scheme.Hom.deRhamBoxLeftPullback f g (a : ℤ) U ω))
+            (homOfLE inf_le_left).op (AlgebraicGeometry.Scheme.Hom.deRhamBoxLeftPullback f g (a : ℤ) U ω))
           ((relativeDifferentialForms (pullback.fst f g ≫ f) (c : ℤ)).presheaf.map
-            (homOfLE inf_le_right).op (Scheme.Hom.deRhamBoxRightPullback f g (c : ℤ) V η))) := by
+            (homOfLE inf_le_right).op (AlgebraicGeometry.Scheme.Hom.deRhamBoxRightPullback f g (c : ℤ) V η))) := by
   refine (kunnethSectionsMap_lof_tmul_eq_app f g r a c h U V ω η).trans ?_
-  exact (app_comp_apply (Scheme.Hom.biproduct_ι_comp_deRhamBoxModuleIso_hom f g r ⟨(a, c), h⟩)
+  exact (app_comp_apply (AlgebraicGeometry.Scheme.Hom.biproduct_ι_comp_deRhamBoxModuleIso_hom f g r ⟨(a, c), h⟩)
     _ _).trans (congrArg ((eqToHom (congrArg (fun m : ℕ =>
-      (Scheme.Hom.deRhamAlgebras (pullback.fst f g ≫ f)).exteriorPower m) h)).val.app
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst f g ≫ f)).exteriorPower m) h)).val.app
       (op (pullback.fst f g ⁻¹ᵁ U ⊓ pullback.snd f g ⁻¹ᵁ V))).hom
-    (Scheme.Hom.prodWedgeHom_deRhamBoxSummandIso_inv_externalTensorSection f g r ⟨(a, c), h⟩
+    (AlgebraicGeometry.Scheme.Hom.prodWedgeHom_deRhamBoxSummandIso_inv_externalTensorSection f g r ⟨(a, c), h⟩
       ω η (pullback.fst f g ⁻¹ᵁ U ⊓ pullback.snd f g ⁻¹ᵁ V) inf_le_left inf_le_right))
 
 /-- **The Künneth map on a pure tensor, in degree `a + c`**: it carries `ω ⊗ η` in the summand of
@@ -305,12 +305,12 @@ theorem kunnethSectionsMap_lof_tmul_add (a c : ℕ) (U : X.Opens) (V : Y.Opens)
             (hodgeSectionsK g (hodgeScalarsOverField g) ac.val.2).obj (op V)) ⟨(a, c), rfl⟩
           (ω ⊗ₜ η)) =
       AlgebraicGeometry.SheafOfModules.formProduct
-        (Scheme.Hom.deRhamAlgebras (pullback.fst f g ≫ f)) a c
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst f g ≫ f)) a c
         (op (pullback.fst f g ⁻¹ᵁ U ⊓ pullback.snd f g ⁻¹ᵁ V))
         ((relativeDifferentialForms (pullback.fst f g ≫ f) (a : ℤ)).presheaf.map
-          (homOfLE inf_le_left).op (Scheme.Hom.deRhamBoxLeftPullback f g (a : ℤ) U ω))
+          (homOfLE inf_le_left).op (AlgebraicGeometry.Scheme.Hom.deRhamBoxLeftPullback f g (a : ℤ) U ω))
         ((relativeDifferentialForms (pullback.fst f g ≫ f) (c : ℤ)).presheaf.map
-          (homOfLE inf_le_right).op (Scheme.Hom.deRhamBoxRightPullback f g (c : ℤ) V η)) :=
+          (homOfLE inf_le_right).op (AlgebraicGeometry.Scheme.Hom.deRhamBoxRightPullback f g (c : ℤ) V η)) :=
   kunnethSectionsMap_lof_tmul f g (a + c) a c rfl U V ω η
 
 /-- **The Künneth map on sections of differential forms commutes with restriction**: for opens
@@ -366,7 +366,7 @@ theorem bijective_kunnethSectionsMap (r : ℕ) {U : X.Opens} {V : Y.Opens} (hU :
   have hψ : Function.Bijective (specScalars k) :=
     ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of k)).inv
   have : Finite {ac : ℕ × ℕ // ac.1 + ac.2 = r} :=
-    inferInstanceAs (Finite (Scheme.Hom.deRhamBoxIndex r))
+    inferInstanceAs (Finite (AlgebraicGeometry.Scheme.Hom.deRhamBoxIndex r))
   have h₁ := bijective_lmap (R := k) fun j : {ac : ℕ × ℕ // ac.1 + ac.2 = r} =>
     (TensorProduct.congr (hodgeSectionsKEquiv f (specScalars k) j.val.1 U)
       (hodgeSectionsKEquiv g (specScalars k) j.val.2 V)).bijective
@@ -374,8 +374,8 @@ theorem bijective_kunnethSectionsMap (r : ℕ) {U : X.Opens} {V : Y.Opens} (hU :
       ((boxMap (specScalars k) f g (relativeDifferentialForms f (j.val.1 : ℤ))
         (relativeDifferentialForms g (j.val.2 : ℤ))).app (op (U, V))).hom)) :=
     bijective_lmap fun j => by
-      have := Scheme.Hom.isQuasicoherent_relativeDifferentialForms f j.val.1
-      have := Scheme.Hom.isQuasicoherent_relativeDifferentialForms g j.val.2
+      have := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms f j.val.1
+      have := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms g j.val.2
       exact Stacks.CechKunneth.bijective_boxMap_app (specScalars k) f g _ _ (U, V) hψ hU hV
   have h₃ := bijective_toModule_sectionsKHom_biproduct_ι
     (baseRingHom (specScalars k) (pullback.fst f g ≫ f))

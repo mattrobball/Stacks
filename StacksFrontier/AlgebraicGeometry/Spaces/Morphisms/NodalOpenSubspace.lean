@@ -103,17 +103,19 @@ chart of an open subspace of the source.
 * [Stacks Project, Tag 02X1](https://stacks.math.columbia.edu/tag/02X1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -180,14 +182,14 @@ theorem le_nodalOpenSubspace {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 /-- Precomposing an at-worst-nodal morphism of relative dimension one with an étale morphism
 of schemes leaves it at-worst-nodal of relative dimension one: this is the left-respecting
 clause of the étale locality of Stacks 0C5B, 0C5D and 0C5E. -/
-private theorem nodal_precomp_etale {W X S : Scheme.{u}} (e : W ⟶ X)
+private theorem nodal_precomp_etale {W X S : AlgebraicGeometry.Scheme.{u}} (e : W ⟶ X)
     (he : AlgebraicGeometry.Etale e) (g : X ⟶ S)
     (hg : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne g) :
     AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne (e ≫ g) :=
   have hloc := AlgebraicGeometry.isAtWorstNodalOfRelativeDimensionOne_isEtaleLocalOnSourceAndTarget
   hloc.precomp.precomp e he g hg
 
-private theorem nodal_comp_of_range_eq {X Y Z T : Scheme.{u}} (j : Y ⟶ X) (k : Z ⟶ X)
+private theorem nodal_comp_of_range_eq {X Y Z T : AlgebraicGeometry.Scheme.{u}} (j : Y ⟶ X) (k : Z ⟶ X)
     [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsOpenImmersion k]
     (h : Set.range k = Set.range j) (g : X ⟶ T)
     (hg : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne (j ≫ g)) :
@@ -278,7 +280,7 @@ private theorem mem_chart_nodalLocus_of_mem_nodalPointSet
     rw [← Functor.map_comp]
     exact W.property.2 UW V₀ k b (i ≫ α) hkE hb hsq'
   have hrange : Set.range T.ι = Set.range ((BigFppfOver.toScheme B S hS).map i) := by
-    rw [hirange, Scheme.Opens.range_ι]
+    rw [hirange, AlgebraicGeometry.Scheme.Opens.range_ι]
   have hTle : T ≤ AlgebraicGeometry.nodalLocus ((BigFppfOver.toScheme B S hS).map α) :=
     AlgebraicGeometry.le_nodalLocus _ (nodal_comp_of_range_eq _ T.ι hrange _ hP)
   exact hTle ⟨z, hzW, rfl⟩
@@ -325,7 +327,7 @@ private theorem mem_nodalPointSet_of_mem_chart_nodalLocus
     exact hw
   have hNrange : Set.range ((BigFppfOver.toScheme B S hS).map i) =
       Set.range (AlgebraicGeometry.nodalLocus ((BigFppfOver.toScheme B S hS).map α)).ι := by
-    rw [hirange, Scheme.Opens.range_ι]
+    rw [hirange, AlgebraicGeometry.Scheme.Opens.range_ι]
   have hP : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne
       ((BigFppfOver.toScheme B S hS).map (i ≫ α)) := by
     rw [Functor.map_comp]
@@ -397,7 +399,7 @@ theorem isAtWorstNodalOfRelativeDimensionOne_nodalOpenSubspace :
   have heq : ((BigFppfOver.toScheme B S hS).obj U₀).topIso.inv ≫
       (⊤ : ((BigFppfOver.toScheme B S hS).obj U₀).Opens).ι ≫
       (BigFppfOver.toScheme B S hS).map α = (BigFppfOver.toScheme B S hS).map α := by
-    rw [← Category.assoc, Scheme.toIso_inv_ι, Category.id_comp]
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.toIso_inv_ι, Category.id_comp]
   exact heq ▸ nodal_precomp_etale _ inferInstance _ h0
 
 include hX in
@@ -422,8 +424,8 @@ private theorem exists_compatible_etale_charts_presheaf
     (hY' : IsAlgebraicSpace B S hS Y') (f : X ⟶ Y) (g : Y' ⟶ Y) :
     ∃ (U V U' V' : BigFppfOver B S hS) (p : U ⟶ V) (q : V' ⟶ V)
       (pU : U' ⟶ U) (pV' : U' ⟶ V') (v : yoneda.obj V ⟶ Y)
-      (aa : yoneda.obj U ⟶ pullback v f) (bb : yoneda.obj V' ⟶ pullback v g)
-      (cc : yoneda.obj U' ⟶ pullback f g),
+      (aa : yoneda.obj U ⟶ Limits.pullback v f) (bb : yoneda.obj V' ⟶ Limits.pullback v g)
+      (cc : yoneda.obj U' ⟶ Limits.pullback f g),
       IsPullback ((BigFppfOver.toScheme B S hS).map pU)
           ((BigFppfOver.toScheme B S hS).map pV')
           ((BigFppfOver.toScheme B S hS).map p)
@@ -436,7 +438,7 @@ private theorem exists_compatible_etale_charts_presheaf
         HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) bb ∧
         HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) cc ∧
         (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf cc := by
   obtain ⟨U, V, U', V', p, q, pU, pV', v, aa, bb, cc, h1, h2, -, h4, h5,
     -, hvE, -, haE, -, hbE, hcS, hcE⟩ :=
@@ -450,7 +452,7 @@ private theorem presheafEtale_pullback_snd {F G H : (BigFppfOver B S hS)ᵒᵖ �
     (w : F ⟶ H) (t : G ⟶ H) (hw : HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) w) :
     HasSchemeProperty B S hS (@AlgebraicGeometry.Etale.{u}) (pullback.snd w t) :=
   let PE := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   have : PE.IsStableUnderBaseChange :=
     inverseImage_isStableUnderBaseChange B S hS inferInstance
@@ -472,7 +474,7 @@ theorem nodalOpenSubspace_baseChange {X Y Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
     (hflat : IsFlat B S hS f) (hfp : IsLocallyOfFinitePresentation B S hS f) :
     nodalOpenSubspace B S hS (pullback.snd f g) =
       (nodalOpenSubspace B S hS f).preimage (pullback.fst f g) := by
-  have hXY' : IsAlgebraicSpace B S hS (pullback f g) :=
+  have hXY' : IsAlgebraicSpace B S hS (Limits.pullback f g) :=
     isAlgebraicSpace_pullback B S hS f g hX hY' hY
   obtain ⟨U, V, U', V', p, q, pU, pV', v, aa, bb, cc, hsqSch, hap, hcX, hcY',
     hvE, haE, hbE, hcE, hcS⟩ := exists_compatible_etale_charts_presheaf B S hS hX hY hY' f g
@@ -500,7 +502,7 @@ theorem nodalOpenSubspace_baseChange {X Y Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
   have hccS : Function.Surjective (pointsMap B S hS (yoneda.obj U') cc) :=
     isSurjective_of_presheafSurjective B S hS cc hcS
   have hpts : nodalPointSet B S hS (pullback.snd f g) =
-      pointsMap B S hS (pullback f g) (pullback.fst f g) ⁻¹' nodalPointSet B S hS f := by
+      pointsMap B S hS (Limits.pullback f g) (pullback.fst f g) ⁻¹' nodalPointSet B S hS f := by
     refine hccS.preimage_injective ?_
     calc pointsMap B S hS (yoneda.obj U') cc ⁻¹' nodalPointSet B S hS (pullback.snd f g)
         = pointsToScheme B S hS U' ⁻¹'
@@ -524,7 +526,7 @@ theorem nodalOpenSubspace_baseChange {X Y Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
       _ = pointsMap B S hS (yoneda.obj U') (cc ≫ pullback.fst f g) ⁻¹'
             nodalPointSet B S hS f := by rw [hcX]
       _ = pointsMap B S hS (yoneda.obj U') cc ⁻¹'
-            (pointsMap B S hS (pullback f g) (pullback.fst f g) ⁻¹'
+            (pointsMap B S hS (Limits.pullback f g) (pullback.fst f g) ⁻¹'
               nodalPointSet B S hS f) := by
           rw [pointsMap_comp B S hS (yoneda.obj U') cc (pullback.fst f g), Set.preimage_comp]
   have hopen1 : IsOpenSubspace B S hS (nodalOpenSubspace B S hS (pullback.snd f g)) :=
@@ -536,7 +538,7 @@ theorem nodalOpenSubspace_baseChange {X Y Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
   have hpts2 : Set.range (pointsMap B S hS
       ((nodalOpenSubspace B S hS f).preimage (pullback.fst f g)).toFunctor
       ((nodalOpenSubspace B S hS f).preimage (pullback.fst f g)).ι) =
-      pointsMap B S hS (pullback f g) (pullback.fst f g) ⁻¹' nodalPointSet B S hS f := by
+      pointsMap B S hS (Limits.pullback f g) (pullback.fst f g) ⁻¹' nodalPointSet B S hS f := by
     rw [range_pointsMap_preimage_ι, range_pointsMap_nodalOpenSubspace]
   refine le_antisymm (le_of_range_pointsMap_ι_subset B S hS hopen2 ?_)
     (le_of_range_pointsMap_ι_subset B S hS hopen1 ?_) <;>
@@ -569,3 +571,4 @@ theorem exists_isGreatest_isNodalOpen_baseChange {X Y : (BigFppfOver B S hS)ᵒ�
 end AlgebraicGeometry.Space
 
 end
+end Stacks

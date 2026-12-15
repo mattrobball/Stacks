@@ -41,9 +41,10 @@ hypercovering by a simplicial object of `C`.
 * [Stacks Project, Tag 01G5](https://stacks.math.columbia.edu/tag/01G5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.CategoryTheory.Hypercovering
 
 attribute [local instance] HasDerivedCategory.standard
@@ -85,18 +86,18 @@ theorem exists_derivedPullbackEquivalence_isHypercovering (hK : IsHypercovering 
     ObjectProperty.IsWeakSerreClass
         ((situation (P.toGrothendieck.over X) K).IsModuleFiberTransitionIso
           (hypercoveringObjectRingedAugmentation P K OC).O) ∧
-      ∃ e : (RingedToposHom.derivedPlusTarget (Y := sliceTopos P K OC)).FullSubcategory ≌
-          (RingedToposHom.derivedPlusProperty (X := totalTopos P K OC)
+      ∃ e : (AlgebraicGeometry.RingedToposHom.derivedPlusTarget (Y := sliceTopos P K OC)).FullSubcategory ≌
+          (AlgebraicGeometry.RingedToposHom.derivedPlusProperty (X := totalTopos P K OC)
             ((situation (P.toGrothendieck.over X) K).IsModuleFiberTransitionIso
               (hypercoveringObjectRingedAugmentation P K OC).O)).FullSubcategory,
-        e.functor ⋙ (RingedToposHom.derivedPlusProperty (X := totalTopos P K OC)
+        e.functor ⋙ (AlgebraicGeometry.RingedToposHom.derivedPlusProperty (X := totalTopos P K OC)
             ((situation (P.toGrothendieck.over X) K).IsModuleFiberTransitionIso
               (hypercoveringObjectRingedAugmentation P K OC).O)).ι =
-          (RingedToposHom.derivedPlusTarget (Y := sliceTopos P K OC)).ι ⋙
-            (RingedToposHom.leftDerivedPullbackOfIsIsoFSharp (X := totalTopos P K OC)
+          (AlgebraicGeometry.RingedToposHom.derivedPlusTarget (Y := sliceTopos P K OC)).ι ⋙
+            (AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp (X := totalTopos P K OC)
               (Y := sliceTopos P K OC) (augmentationHom P K OC)).functor ∧
-        e.inverse ⋙ (RingedToposHom.derivedPlusTarget (Y := sliceTopos P K OC)).ι =
-          (RingedToposHom.derivedPlusProperty (X := totalTopos P K OC)
+        e.inverse ⋙ (AlgebraicGeometry.RingedToposHom.derivedPlusTarget (Y := sliceTopos P K OC)).ι =
+          (AlgebraicGeometry.RingedToposHom.derivedPlusProperty (X := totalTopos P K OC)
             ((situation (P.toGrothendieck.over X) K).IsModuleFiberTransitionIso
               (hypercoveringObjectRingedAugmentation P K OC).O)).ι ⋙
             Stacks.Cohomology.DerivedPushforward.derivedPushforward (X := totalTopos P K OC)
@@ -109,3 +110,4 @@ theorem exists_derivedPullbackEquivalence_isHypercovering (hK : IsHypercovering 
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

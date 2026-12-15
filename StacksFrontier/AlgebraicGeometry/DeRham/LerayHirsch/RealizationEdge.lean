@@ -65,8 +65,8 @@ models that some imported files register as instances.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -97,58 +97,58 @@ schemes `φ : X' ⟶ X` and a global cocycle `s` of `Γ(X, φ_*K) = Γ(X', K)`, 
 theorem abelianGlobalClass_pushforwardPullback {Y' Y : Scheme.{u}} (φ : Y' ⟶ Y)
     (K : CochainComplex.Plus (AbelianSheaf Y'.toRingedSpace.carrier)) (n : ℤ)
     (s : ((sectionsFunctor Y'.toRingedSpace.carrier ⊤).mapCochainComplexPlus.obj K).obj.cycles n) :
-    ((DerivedCategory.Plus.homologyFunctor _ n).map (φ.pushforwardPullback K)).hom
+    ((DerivedCategory.Plus.homologyFunctor _ n).map ((AlgebraicGeometry.Scheme.Hom.pushforwardPullback φ K))).hom
         (abelianGlobalClass ((abelianPushforward.{u, u} φ.base).mapCochainComplexPlus.obj K) n s) =
       abelianGlobalClass K n s := by
   have e := congrArg (fun z =>
     (((sectionsFunctor Y'.toRingedSpace.carrier ⊤).mapCochainComplexPlus.obj K).obj.homologyπ n ≫
       (DerivedCategory.homologyFunctorFactors _ n).inv.app _ ≫
     (DerivedCategory.Plus.homologyFunctor _ n).map z).hom s)
-    (Scheme.Hom.sectionsUnit_comp_pushforwardPullback φ K)
+    (AlgebraicGeometry.Scheme.Hom.sectionsUnit_comp_pushforwardPullback φ K)
   simp only [Functor.map_comp] at e
   exact e
 
 /-- **Every class of a complex computing its derived global sections is the class of a global
 cocycle**: if the unit `Γ(Y, L) ⟶ R⁺Γ(Y, L)` is invertible, `abelianGlobalClass` is surjective. -/
 theorem exists_abelianGlobalClass {Y : TopCat.{u}} (L : CochainComplex.Plus (AbelianSheaf Y))
-    (n : ℤ) (hL : IsIso ((Functor.mapCochainComplexPlusDerivedUnit (sectionsFunctor Y ⊤)).app L))
+    (n : ℤ) (hL : IsIso ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (sectionsFunctor Y ⊤)).app L))
     (y : abelianHypercohomology L n) :
     ∃ s, abelianGlobalClass L n s = y := by
   have : IsIso ((DerivedCategory.Plus.homologyFunctor _ n).map
-      ((Functor.mapCochainComplexPlusDerivedUnit (sectionsFunctor Y ⊤)).app L)) :=
+      ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (sectionsFunctor Y ⊤)).app L)) :=
     Functor.map_isIso _ _
   obtain ⟨s, hs⟩ := (AddCommGrpCat.epi_iff_surjective
     (((sectionsFunctor Y ⊤).mapCochainComplexPlus.obj L).obj.homologyπ n)).1 inferInstance
     ((inv ((DerivedCategory.Plus.homologyFunctor _ n).map
-        ((Functor.mapCochainComplexPlusDerivedUnit (sectionsFunctor Y ⊤)).app L)) ≫
+        ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (sectionsFunctor Y ⊤)).app L)) ≫
       (DerivedCategory.homologyFunctorFactors _ n).hom.app _).hom y)
   refine ⟨s, ?_⟩
   change ((DerivedCategory.Plus.homologyFunctor _ n).map
-      ((Functor.mapCochainComplexPlusDerivedUnit (sectionsFunctor Y ⊤)).app L)).hom
+      ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (sectionsFunctor Y ⊤)).app L)).hom
     (((DerivedCategory.homologyFunctorFactors AddCommGrpCat.{u} n).inv.app
       ((sectionsFunctor Y ⊤).mapCochainComplexPlus.obj L).obj).hom
       ((((sectionsFunctor Y ⊤).mapCochainComplexPlus.obj L).obj.homologyπ n).hom s)) = y
   rw [hs]
   have e : inv ((DerivedCategory.Plus.homologyFunctor _ n).map
-        ((Functor.mapCochainComplexPlusDerivedUnit (sectionsFunctor Y ⊤)).app L)) ≫
+        ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (sectionsFunctor Y ⊤)).app L)) ≫
       (DerivedCategory.homologyFunctorFactors _ n).hom.app _ ≫
       (DerivedCategory.homologyFunctorFactors _ n).inv.app _ ≫
       (DerivedCategory.Plus.homologyFunctor _ n).map
-        ((Functor.mapCochainComplexPlusDerivedUnit (sectionsFunctor Y ⊤)).app L) = 𝟙 _ :=
+        ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (sectionsFunctor Y ⊤)).app L) = 𝟙 _ :=
     (congrArg (_ ≫ ·) ((DerivedCategory.homologyFunctorFactors _ n).hom_inv_id_app_assoc
       _ _)).trans (IsIso.inv_hom_id ((DerivedCategory.Plus.homologyFunctor _ n).map
-        ((Functor.mapCochainComplexPlusDerivedUnit (sectionsFunctor Y ⊤)).app L)))
+        ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (sectionsFunctor Y ⊤)).app L)))
   exact ConcreteCategory.congr_hom e y
 
 /-- The derived unit of an additive functor is invertible on a bounded below complex of objects
 right acyclic for it (Leray's acyclicity lemma, [Stacks, Tag 015E]). -/
 private theorem isIso_derivedUnit_app_of_rightAcyclic {A B : Type*} [Category* A] [Category* B]
     [Abelian A] [Abelian B] [HasDerivedCategory A] [HasDerivedCategory B] [EnoughInjectives A]
-    (T : A ⥤ B) [T.Additive] (K : CochainComplex.Plus A) (hK : ∀ n, T.rightAcyclic (K.obj.X n)) :
-    IsIso ((Functor.mapCochainComplexPlusDerivedUnit T).app K) := by
-  have hu := T.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic
-    ((HomotopyCategory.Plus.quotient A).obj K) hK
-  rw [Functor.mapCochainComplexPlusDerivedUnit_app]
+    (T : A ⥤ B) [T.Additive] (K : CochainComplex.Plus A) (hK : ∀ n, (CategoryTheory.Functor.rightAcyclic T (K.obj.X n))) :
+    IsIso ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit T).app K) := by
+  have hu := (CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic T
+    ((HomotopyCategory.Plus.quotient A).obj K) hK)
+  rw [CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_app]
   exact @IsIso.comp_isIso _ _ _ _ _ _ _ inferInstance (@IsIso.comp_isIso _ _ _ _ _ _ _ hu
     inferInstance)
 
@@ -157,7 +157,7 @@ global sections in abelian sheaves. -/
 theorem isIso_sectionsUnit_toSheaf_of_injective (V : RingedSpace.{u, u})
     (I : CochainComplex.Plus (SheafOfModules.{u} (structureSheafRing V)))
     (hI : ∀ k, Injective (I.obj.X k)) :
-    IsIso ((Functor.mapCochainComplexPlusDerivedUnit (sectionsFunctor V.carrier ⊤)).app
+    IsIso ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (sectionsFunctor V.carrier ⊤)).app
       ((SheafOfModules.toSheaf (structureSheafRing V)).mapCochainComplexPlus.obj I)) := by
   exact isIso_derivedUnit_app_of_rightAcyclic (sectionsFunctor V.carrier ⊤) _ fun k =>
     Stacks.Cohomology.ModulePushforwardComparison.rightAcyclic_sections_toSheaf_obj_of_injective
@@ -184,9 +184,9 @@ direct image of its underlying complex along `g'` is an isomorphism. -/
 theorem isIso_pushforwardPullback_toSheaf_of_injective
     (I : CochainComplex.Plus (SheafOfModules.{u} (structureSheafRing (inverseImageBase f'))))
     (hI : ∀ k, Injective (I.obj.X k)) :
-    IsIso (g'.pushforwardPullback
+    IsIso ((AlgebraicGeometry.Scheme.Hom.pushforwardPullback g'
       ((SheafOfModules.toSheaf (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.obj
-        I)) := by
+        I))) := by
   have hu := isIso_derivedUnit_app_of_rightAcyclic (abelianPushforward.{u, u} g'.base)
     ((SheafOfModules.toSheaf (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.obj
       I) fun k => rightAcyclic_abelianPushforward_toSheaf_obj_of_injective
@@ -206,9 +206,9 @@ theorem realizationUnbounded_pushforwardPullback_abelianGlobalClass
       ((SheafOfModules.toSheaf (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.obj
         M)).obj.cycles n) :
     (realizationUnbounded (inverseImageBase f') M n).hom.hom
-        (((DerivedCategory.Plus.homologyFunctor _ n).map (g'.pushforwardPullback
+        (((DerivedCategory.Plus.homologyFunctor _ n).map ((AlgebraicGeometry.Scheme.Hom.pushforwardPullback g'
           ((SheafOfModules.toSheaf
-            (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.obj M))).hom
+            (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.obj M)))).hom
           (abelianGlobalClass ((abelianPushforward.{u, u} g'.base).mapCochainComplexPlus.obj
             ((SheafOfModules.toSheaf
               (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.obj M)) n s)) =
@@ -253,9 +253,9 @@ theorem realizationUnbounded_pushforwardPullback_of_injective
       ((SheafOfModules.toSheaf (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.obj
         I)) n) :
     (realizationUnbounded (inverseImageBase f') I n).hom.hom
-        (((DerivedCategory.Plus.homologyFunctor _ n).map (g'.pushforwardPullback
+        (((DerivedCategory.Plus.homologyFunctor _ n).map ((AlgebraicGeometry.Scheme.Hom.pushforwardPullback g'
           ((SheafOfModules.toSheaf
-            (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.obj I))).hom x) =
+            (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.obj I)))).hom x) =
       (lerayCohomologyIso (inverseImageBaseMap g' f' f g w) (DerivedCategory.Q.obj I.obj) n).hom
         (((DerivedCategory.homologyFunctor _ n).map ((baseSections (inverseImageBase f)).map
           (pushforwardComparisonQ (inverseImageBaseMap g' f' f g w) I.obj))).hom
@@ -265,16 +265,16 @@ theorem realizationUnbounded_pushforwardPullback_of_injective
   have hu := isIso_sectionsUnit_toSheaf_of_injective (inverseImageBase f') I hI
   have hp := isIso_pushforwardPullback_toSheaf_of_injective g' f' f g w I hI
   refine (exists_abelianGlobalClass _ n hu
-    (((DerivedCategory.Plus.homologyFunctor _ n).map (g'.pushforwardPullback
+    (((DerivedCategory.Plus.homologyFunctor _ n).map ((AlgebraicGeometry.Scheme.Hom.pushforwardPullback g'
       ((SheafOfModules.toSheaf
-        (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.obj I))).hom x)).elim
+        (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.obj I)))).hom x)).elim
     fun s hs => ?_
   have hx : x = abelianGlobalClass ((abelianPushforward.{u, u} g'.base).mapCochainComplexPlus.obj
       ((SheafOfModules.toSheaf (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.obj
         I)) n s := by
     have hinj := (AddCommGrpCat.mono_iff_injective ((DerivedCategory.Plus.homologyFunctor _ n).map
-      (g'.pushforwardPullback ((SheafOfModules.toSheaf
-        (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.obj I)))).1
+      ((AlgebraicGeometry.Scheme.Hom.pushforwardPullback g' ((SheafOfModules.toSheaf
+        (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.obj I))))).1
       (by have := hp; exact IsSplitMono.mono _)
     exact hinj (hs.symm.trans (abelianGlobalClass_pushforwardPullback g' _ n s).symm)
   subst hx
@@ -288,9 +288,9 @@ private theorem edge_lhs_naturality
       ((SheafOfModules.toSheaf (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.obj
         M)) n) :
     (realizationUnbounded (inverseImageBase f') M' n).hom.hom
-        (((DerivedCategory.Plus.homologyFunctor _ n).map (g'.pushforwardPullback
+        (((DerivedCategory.Plus.homologyFunctor _ n).map ((AlgebraicGeometry.Scheme.Hom.pushforwardPullback g'
           ((SheafOfModules.toSheaf
-            (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.obj M'))).hom
+            (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.obj M')))).hom
           (((DerivedCategory.Plus.homologyFunctor _ n).map
             ((sectionsFunctor X.toRingedSpace.carrier ⊤).rightDerivedFunctorPlus.map
               (DerivedCategory.Plus.Q.map
@@ -301,19 +301,19 @@ private theorem edge_lhs_naturality
       ((DerivedCategory.homologyFunctor _ n).map ((baseSections (inverseImageBase f')).map
           (DerivedCategory.Q.map a.hom))).hom
         ((realizationUnbounded (inverseImageBase f') M n).hom.hom
-          (((DerivedCategory.Plus.homologyFunctor _ n).map (g'.pushforwardPullback
+          (((DerivedCategory.Plus.homologyFunctor _ n).map ((AlgebraicGeometry.Scheme.Hom.pushforwardPullback g'
             ((SheafOfModules.toSheaf
-              (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.obj M))).hom
+              (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.obj M)))).hom
             x)) := by
   have h₁ := ConcreteCategory.congr_hom (congrArg (DerivedCategory.Plus.homologyFunctor _ n).map
-    (Scheme.Hom.pushforwardPullback_naturality g'
+    (AlgebraicGeometry.Scheme.Hom.pushforwardPullback_naturality g'
       ((SheafOfModules.toSheaf (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.map
         a))) x
   simp only [Functor.map_comp, ConcreteCategory.comp_apply] at h₁
   have h₂ := ConcreteCategory.congr_hom (realizationUnbounded_naturality (inverseImageBase f') a n)
-    (((DerivedCategory.Plus.homologyFunctor _ n).map (g'.pushforwardPullback
+    (((DerivedCategory.Plus.homologyFunctor _ n).map ((AlgebraicGeometry.Scheme.Hom.pushforwardPullback g'
       ((SheafOfModules.toSheaf
-        (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.obj M))).hom x)
+        (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.obj M)))).hom x)
   exact (congrArg (realizationUnbounded (inverseImageBase f') M' n).hom.hom h₁).trans h₂
 
 /-- The right side of the edge identity, at a class of the abelian hypercohomology of the
@@ -435,9 +435,9 @@ private theorem edge_of_injective
       ((SheafOfModules.toSheaf (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.obj
         I)) n) :
     (realizationUnbounded (inverseImageBase f') I n).hom.hom
-        (((DerivedCategory.Plus.homologyFunctor _ n).map (g'.pushforwardPullback
+        (((DerivedCategory.Plus.homologyFunctor _ n).map ((AlgebraicGeometry.Scheme.Hom.pushforwardPullback g'
           ((SheafOfModules.toSheaf
-            (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.obj I))).hom x) =
+            (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.obj I)))).hom x) =
       edgeRight g' f' f g w I n (((DerivedCategory.Plus.homologyFunctor _ n).map
         ((sectionsFunctor (inverseImageBase f).carrier ⊤).rightDerivedFunctorPlus.map
           (DerivedCategory.Plus.Q.map (toSheafPushforwardIso g' f' f g w I).inv))).hom x) :=
@@ -486,9 +486,9 @@ private theorem edge_toSheafPushforwardIso
       ((SheafOfModules.toSheaf (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.obj
         M)) n) :
     (realizationUnbounded (inverseImageBase f') M n).hom.hom
-        (((DerivedCategory.Plus.homologyFunctor _ n).map (g'.pushforwardPullback
+        (((DerivedCategory.Plus.homologyFunctor _ n).map ((AlgebraicGeometry.Scheme.Hom.pushforwardPullback g'
           ((SheafOfModules.toSheaf
-            (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.obj M))).hom x) =
+            (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.obj M)))).hom x) =
       edgeRight g' f' f g w M n (((DerivedCategory.Plus.homologyFunctor _ n).map
         ((sectionsFunctor (inverseImageBase f).carrier ⊤).rightDerivedFunctorPlus.map
           (DerivedCategory.Plus.Q.map (toSheafPushforwardIso g' f' f g w M).inv))).hom x) := by
@@ -532,9 +532,9 @@ theorem realizationUnbounded_pushforwardPullback
       ((SheafOfModules.toSheaf (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.obj
         M)) n) :
     (realizationUnbounded (inverseImageBase f') M n).hom.hom
-        (((DerivedCategory.Plus.homologyFunctor _ n).map (g'.pushforwardPullback
+        (((DerivedCategory.Plus.homologyFunctor _ n).map ((AlgebraicGeometry.Scheme.Hom.pushforwardPullback g'
           ((SheafOfModules.toSheaf
-            (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.obj M))).hom x) =
+            (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.obj M)))).hom x) =
       (lerayCohomologyIso (inverseImageBaseMap g' f' f g w) (DerivedCategory.Q.obj M.obj) n).hom
         (((DerivedCategory.homologyFunctor _ n).map ((baseSections (inverseImageBase f)).map
           (pushforwardComparisonQ (inverseImageBaseMap g' f' f g w) M.obj))).hom
@@ -555,20 +555,20 @@ attribute [local instance 2000] HasDerivedCategory.standard
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
 variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
-    (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
-  (D : DeRhamDifferential B)
+  (B : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials.{u, u, u} φ))
+  (D : Stacks.AlgebraicGeometry.SheafOfModules.DeRhamDifferential B)
 
 /-- **The comparison of the two realizations of relative de Rham cohomology is
 `realizationUnbounded`**, read through the identification `deRhamAbelianComplexPlusIso` of the de
 Rham complex of abelian sheaves with the underlying complex of the de Rham complex of sheaves of
 `A`-modules. -/
-theorem deRhamCohomologyAbelianIsoDeRhamCohomology_eq (n : ℤ) :
-    deRhamCohomologyAbelianIsoDeRhamCohomology B D n =
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology_eq (n : ℤ) :
+    Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology B D n =
       (DerivedCategory.Plus.Q ⋙ (sectionsFunctor X.carrier ⊤).rightDerivedFunctorPlus ⋙
           DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} n).mapIso
-          (deRhamAbelianComplexPlusIso B D) ≪≫
-        realizationUnbounded (baseRingedSpace A) (deRhamComplexPlus (X := X) B D) n :=
+          (Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlusIso B D) ≪≫
+        realizationUnbounded (Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace A) (Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplexPlus (X := X) B D) n :=
   Iso.trans_assoc _ _ _
 
 end AlgebraicGeometry.SheafOfModules
@@ -593,61 +593,61 @@ variable {X X' S S' : Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ S') (f : X ⟶ S)
 /-- The comparison of the two realizations of de Rham cohomology on `X'` is `realizationUnbounded`
 on `(X', f'^{-1}𝒪_{S'})`, after the identification of the de Rham complexes. -/
 private theorem deRhamCohomologyAbelianIsoDeRhamCohomology_apply (m : ℤ)
-    (y : Scheme.Hom.deRhamCohomology f' m) :
+    (y : AlgebraicGeometry.Scheme.Hom.deRhamCohomology f' m) :
     (AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-        (Scheme.Hom.deRhamAlgebras f')
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f'))
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f'))
         m).hom.hom y =
       (realizationUnbounded (inverseImageBase f')
         (AlgebraicGeometry.SheafOfModules.deRhamComplexPlus (X := X'.toRingedSpace)
-          (Scheme.Hom.deRhamAlgebras f')
-          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f')))
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')))
         m).hom.hom
         (((DerivedCategory.Plus.homologyFunctor _ m).map
           ((sectionsFunctor X'.toRingedSpace.carrier ⊤).rightDerivedFunctorPlus.map
             (DerivedCategory.Plus.Q.map
               (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlusIso
-                (Scheme.Hom.deRhamAlgebras f')
+                (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
                 (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-                  (Scheme.Hom.deRhamAlgebras f'))).hom))).hom y) :=
+                  (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f'))).hom))).hom y) :=
   rfl
 
 /-- The identification of the de Rham complexes on `X'`, carried across the abelian pullback from
 the direct image along `g'`. -/
 private theorem deRham_pushforwardPullback_naturality (m : ℤ)
-    (z : abelianHypercohomology (Scheme.Hom.deRhamPushforwardPlus g' f') m) :
+    (z : abelianHypercohomology (AlgebraicGeometry.Scheme.Hom.deRhamPushforwardPlus g' f') m) :
     ((DerivedCategory.Plus.homologyFunctor _ m).map
         ((sectionsFunctor X'.toRingedSpace.carrier ⊤).rightDerivedFunctorPlus.map
           (DerivedCategory.Plus.Q.map
             (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlusIso
-              (Scheme.Hom.deRhamAlgebras f')
+              (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
               (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-                (Scheme.Hom.deRhamAlgebras f'))).hom))).hom
-        (((DerivedCategory.Plus.homologyFunctor _ m).map (g'.pushforwardPullback
-          (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlus (Scheme.Hom.deRhamAlgebras f')
+                (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f'))).hom))).hom
+        (((DerivedCategory.Plus.homologyFunctor _ m).map ((AlgebraicGeometry.Scheme.Hom.pushforwardPullback g'
+          (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlus (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
             (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-              (Scheme.Hom.deRhamAlgebras f'))))).hom z) =
-      ((DerivedCategory.Plus.homologyFunctor _ m).map (g'.pushforwardPullback
+              (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')))))).hom z) =
+      ((DerivedCategory.Plus.homologyFunctor _ m).map ((AlgebraicGeometry.Scheme.Hom.pushforwardPullback g'
           ((SheafOfModules.toSheaf
             (structureSheafRing (inverseImageBase f'))).mapCochainComplexPlus.obj
             (AlgebraicGeometry.SheafOfModules.deRhamComplexPlus (X := X'.toRingedSpace)
-              (Scheme.Hom.deRhamAlgebras f')
+              (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
               (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-                (Scheme.Hom.deRhamAlgebras f')))))).hom
+                (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f'))))))).hom
         (((DerivedCategory.Plus.homologyFunctor _ m).map
           ((sectionsFunctor X.toRingedSpace.carrier ⊤).rightDerivedFunctorPlus.map
             (DerivedCategory.Plus.Q.map
               ((abelianPushforward.{u, u} g'.base).mapCochainComplexPlus.map
               (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlusIso
-                (Scheme.Hom.deRhamAlgebras f')
+                (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
                 (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-                  (Scheme.Hom.deRhamAlgebras f'))).hom)))).hom z) :=
+                  (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f'))).hom)))).hom z) :=
   (square_apply (DerivedCategory.Plus.homologyFunctor _ m) _ _ _ _
-    (Scheme.Hom.pushforwardPullback_naturality g'
+    (AlgebraicGeometry.Scheme.Hom.pushforwardPullback_naturality g'
       (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlusIso
-        (Scheme.Hom.deRhamAlgebras f')
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
         (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-          (Scheme.Hom.deRhamAlgebras f'))).hom) z).symm
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f'))).hom) z).symm
 
 /-- A composite of morphisms of abelian groups, evaluated on an element, at variables. -/
 private theorem comp_apply_of_eq {C : Type*} [Category* C] (H : C ⥤ AddCommGrpCat.{u})
@@ -661,14 +661,14 @@ private theorem comp_apply_of_eq {C : Type*} [Category* C] (H : C ⥤ AddCommGrp
 private theorem abelianPushforward_map_deRhamAbelianComplexPlusIso_comp :
     (abelianPushforward.{u, u} g'.base).mapCochainComplexPlus.map
         (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlusIso
-          (Scheme.Hom.deRhamAlgebras f')
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
           (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-            (Scheme.Hom.deRhamAlgebras f'))).hom ≫
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f'))).hom ≫
         (toSheafPushforwardIso g' f' f g w
           (AlgebraicGeometry.SheafOfModules.deRhamComplexPlus (X := X'.toRingedSpace)
-            (Scheme.Hom.deRhamAlgebras f')
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
             (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-              (Scheme.Hom.deRhamAlgebras f')))).inv =
+              (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')))).inv =
       (deRhamPushforwardPlusIso g' f' f g w).hom :=
   ObjectProperty.hom_ext _ (HomologicalComplex.hom_ext _ _ fun _ =>
     Sheaf.hom_ext (NatTrans.ext (funext fun _ => rfl)))
@@ -680,11 +680,11 @@ of modules through the comparison of the two realizations ([Stacks, Tag 01F1]), 
 map `Ω^•_{X/S} ⟶ (g₀)_*Ω^•_{X'/S'}`, the comparison `(g₀)_* ⟶ Rg₀_*` and the Leray identification
 `H^m(X, Rg₀_* -) = H^m(X', -)`. -/
 theorem deRhamCohomologyAbelianIsoDeRhamCohomology_deRhamCohomologyPullback (m : ℤ)
-    (ξ : Scheme.Hom.deRhamCohomology f m) :
+    (ξ : AlgebraicGeometry.Scheme.Hom.deRhamCohomology f m) :
     (AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-        (Scheme.Hom.deRhamAlgebras f')
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f'))
-        m).hom.hom ((Scheme.Hom.deRhamCohomologyPullback g' f f' g w m).hom ξ) =
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f'))
+        m).hom.hom ((AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback g' f f' g w m).hom ξ) =
       (lerayCohomologyIso (inverseImageBaseMap g' f' f g w)
         (DerivedCategory.Q.obj (deRhamCochainComplex f')) m).hom
         (((DerivedCategory.homologyFunctor _ m).map ((baseSections (inverseImageBase f)).map
@@ -692,45 +692,45 @@ theorem deRhamCohomologyAbelianIsoDeRhamCohomology_deRhamCohomologyPullback (m :
             pushforwardComparisonQ (inverseImageBaseMap g' f' f g w)
               (AlgebraicGeometry.ProperSmoothDeRham.deRhamComplexInt f')))).hom
           ((AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-            (Scheme.Hom.deRhamAlgebras f)
-            (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f))
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+            (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f))
             m).hom.hom ξ)) := by
   have hD1 := (deRhamCohomologyAbelianIsoDeRhamCohomology_apply f' m
-      ((Scheme.Hom.deRhamCohomologyPullback g' f f' g w m).hom ξ)).trans
+      ((AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback g' f f' g w m).hom ξ)).trans
     (congrArg (realizationUnbounded (inverseImageBase f')
         (AlgebraicGeometry.SheafOfModules.deRhamComplexPlus (X := X'.toRingedSpace)
-          (Scheme.Hom.deRhamAlgebras f')
-          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f')))
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')))
         m).hom.hom
       ((congrArg ((DerivedCategory.Plus.homologyFunctor _ m).map
           ((sectionsFunctor X'.toRingedSpace.carrier ⊤).rightDerivedFunctorPlus.map
             (DerivedCategory.Plus.Q.map
               (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlusIso
-                (Scheme.Hom.deRhamAlgebras f')
+                (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
                 (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-                  (Scheme.Hom.deRhamAlgebras f'))).hom))).hom
-        (Scheme.Hom.deRhamCohomologyPullback_apply g' f f' g w m ξ)).trans
+                  (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f'))).hom))).hom
+        (AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback_apply g' f f' g w m ξ)).trans
         (deRham_pushforwardPullback_naturality g' f' m _)))
   have hD2 := edge_toSheafPushforwardIso g' f' f g w
     (AlgebraicGeometry.SheafOfModules.deRhamComplexPlus (X := X'.toRingedSpace)
-      (Scheme.Hom.deRhamAlgebras f')
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f'))) m
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f'))) m
     (((DerivedCategory.Plus.homologyFunctor _ m).map
       ((sectionsFunctor X.toRingedSpace.carrier ⊤).rightDerivedFunctorPlus.map
         (DerivedCategory.Plus.Q.map ((abelianPushforward.{u, u} g'.base).mapCochainComplexPlus.map
           (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlusIso
-            (Scheme.Hom.deRhamAlgebras f')
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
             (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-              (Scheme.Hom.deRhamAlgebras f'))).hom)))).hom
+              (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f'))).hom)))).hom
       (((DerivedCategory.Plus.homologyFunctor _ m).map
         ((sectionsFunctor X.toRingedSpace.carrier ⊤).rightDerivedFunctorPlus.map
           (DerivedCategory.Plus.Q.map
-            (Scheme.Hom.deRhamAbelianPushforwardMapPlus g' f f' g w)))).hom ξ))
+            (AlgebraicGeometry.Scheme.Hom.deRhamAbelianPushforwardMapPlus g' f f' g w)))).hom ξ))
   refine hD1.trans (hD2.trans ?_)
   refine (congrArg (edgeRight g' f' f g w
       (AlgebraicGeometry.SheafOfModules.deRhamComplexPlus (X := X'.toRingedSpace)
-        (Scheme.Hom.deRhamAlgebras f')
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f'))) m)
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f'))) m)
     ((comp_apply_of_eq (DerivedCategory.Plus.Q ⋙
         (sectionsFunctor (inverseImageBase f).carrier ⊤).rightDerivedFunctorPlus ⋙
         DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} m) _ _ _
@@ -745,9 +745,9 @@ theorem deRhamCohomologyAbelianIsoDeRhamCohomology_deRhamCohomologyPullback (m :
       ((sectionsFunctor (inverseImageBase f).carrier ⊤).rightDerivedFunctorPlus.map
         (DerivedCategory.Plus.Q.map
           (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlusIso
-            (Scheme.Hom.deRhamAlgebras f)
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
             (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-              (Scheme.Hom.deRhamAlgebras f))).hom))).hom ξ)
+              (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f))).hom))).hom ξ)
   have hF := deRhamCohomologyAbelianIsoDeRhamCohomology_apply f m ξ
   exact (congrArg (fun z => (lerayCohomologyIso (inverseImageBaseMap g' f' f g w)
       (DerivedCategory.Q.obj (deRhamCochainComplex f')) m).hom

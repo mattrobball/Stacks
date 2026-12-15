@@ -21,6 +21,7 @@ public import StacksFrontier.Homology.TensorComplex.Monoidal
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.Homology.Tor.KFlatHomotopyTensor
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -123,13 +124,14 @@ comparisons.
 * [The Stacks Project, Tag 0BYJ](https://stacks.math.columbia.edu/tag/0BYJ)
 -/
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
 open CochainComplex.KFlatHomotopyTensor
 
 namespace CochainComplex.DerivedTensor
+open scoped _root_.CochainComplex
 
 /-! ### The canonical symmetric derived tensor bifunctor and its associator -/
 
@@ -152,14 +154,14 @@ public structure DerivedTensorProduct (R : Type u) [CommRing R]
   tensor : DObj R ⥤ (DObj R ⥤ DObj R)
   /-- On K-flat representatives, derived tensor product is computed by ordinary total tensor
   product. -/
-  comparison (K L : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.KFlat) (hL : L.KFlat) :
+  comparison (K L : CochainComplex (ModuleCat.{u} R) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) (hL : (Stacks.CochainComplex.KFlat L)) :
     (tensor.obj (DerivedCategory.Q.obj K)).obj (DerivedCategory.Q.obj L) ≅
       DerivedCategory.Q.obj (K ⊗ L)
   /-- The comparison with tensor products of K-flat representatives is natural in both
   variables. -/
   comparison_naturality {K K' L L' : CochainComplex (ModuleCat.{u} R) ℤ}
       (f : K ⟶ K') (g : L ⟶ L')
-      (hK : K.KFlat) (hK' : K'.KFlat) (hL : L.KFlat) (hL' : L'.KFlat) :
+      (hK : (Stacks.CochainComplex.KFlat K)) (hK' : (Stacks.CochainComplex.KFlat K')) (hL : (Stacks.CochainComplex.KFlat L)) (hL' : (Stacks.CochainComplex.KFlat L')) :
     (tensor.map (DerivedCategory.Q.map f)).app (DerivedCategory.Q.obj L) ≫
           (tensor.obj (DerivedCategory.Q.obj K')).map (DerivedCategory.Q.map g) ≫
           (comparison K' L' hK' hL').hom =
@@ -181,8 +183,8 @@ public structure DerivedTensorProduct (R : Type u) [CommRing R]
   /-- On a K-flat complex, the derived right unit agrees with the ordinary right unitor
   through the K-flat comparison. -/
   rightUnitor_comparison (K : CochainComplex (ModuleCat.{u} R) ℤ)
-      (hK : K.KFlat)
-      (hUnit : (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ)).KFlat) :
+      (hK : (Stacks.CochainComplex.KFlat K))
+      (hUnit : (Stacks.CochainComplex.KFlat (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ)))) :
     (comparison K (𝟙_ _) hK hUnit).hom ≫
         DerivedCategory.Q.map (MonoidalCategory.rightUnitor K).hom =
       rightUnitor.hom.app (DerivedCategory.Q.obj K)
@@ -224,7 +226,7 @@ public noncomputable abbrev tensorComplex
 
 /-- `CochainComplex.KFlat`, under the name used by consumers that state K-flatness against
 `CochainComplex.DerivedTensor.moduleTensor` rather than a monoidal product. -/
-public abbrev IsKFlat (K : CochainComplex (ModuleCat.{max u v} R) ℤ) : Prop := K.KFlat
+public abbrev IsKFlat (K : CochainComplex (ModuleCat.{max u v} R) ℤ) : Prop := (Stacks.CochainComplex.KFlat K)
 
 /-- A derived tensor bifunctor on modules in an independent universe, characterized by
 natural comparison with ordinary total tensor products of K-flat representatives and exactness
@@ -237,13 +239,13 @@ public structure DerivedTensorProductGeneral (R : Type u) [CommRing R]
     DerivedCategory (ModuleCat.{max u v} R) ⥤ DerivedCategory (ModuleCat.{max u v} R)
   /-- K-flat representatives compute the derived tensor product. -/
   comparison (K L : CochainComplex (ModuleCat.{max u v} R) ℤ)
-      (hK : K.KFlat) (hL : L.KFlat) :
+      (hK : (Stacks.CochainComplex.KFlat K)) (hL : (Stacks.CochainComplex.KFlat L)) :
     (tensor.obj (DerivedCategory.Q.obj K)).obj (DerivedCategory.Q.obj L) ≅
       DerivedCategory.Q.obj (tensorComplex K L)
   /-- The comparison is natural in both representatives. -/
   comparison_naturality {K K' L L' : CochainComplex (ModuleCat.{max u v} R) ℤ}
       (f : K ⟶ K') (g : L ⟶ L')
-      (hK : K.KFlat) (hK' : K'.KFlat) (hL : L.KFlat) (hL' : L'.KFlat) :
+      (hK : (Stacks.CochainComplex.KFlat K)) (hK' : (Stacks.CochainComplex.KFlat K')) (hL : (Stacks.CochainComplex.KFlat L)) (hL' : (Stacks.CochainComplex.KFlat L')) :
     (tensor.map (DerivedCategory.Q.map f)).app (DerivedCategory.Q.obj L) ≫
           (tensor.obj (DerivedCategory.Q.obj K')).map (DerivedCategory.Q.map g) ≫
           (comparison K' L' hK' hL').hom =
@@ -293,7 +295,7 @@ public structure KoszulBraiding [HasDerivedCategory (ModuleCat.{u} R)]
   /-- The symmetry, natural in both derived complexes. -/
   iso : T.tensor ≅ T.tensor.flip
   /-- On K-flat representatives, the symmetry is induced by the signed interchange map. -/
-  isKoszul (K L : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.KFlat) (hL : L.KFlat) :
+  isKoszul (K L : CochainComplex (ModuleCat.{u} R) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) (hL : (Stacks.CochainComplex.KFlat L)) :
     ∃ f : K ⊗ L ⟶ L ⊗ K, IsKoszulSwap K L f ∧
       DerivedCategory.Q.map f =
         (T.comparison K L hK hL).inv ≫
@@ -436,7 +438,7 @@ private noncomputable def derivedTensorComparisonIso (R : Type u) [CommRing R]
 
 private noncomputable def derivedTensorComparison {R : Type u} [CommRing R]
     [HasDerivedCategory (ModuleCat.{u} R)]
-    [SymmetricCategory (C R)] (K L : C R) (hK : K.KFlat) (hL : L.KFlat) :
+    [SymmetricCategory (C R)] (K L : C R) (hK : (Stacks.CochainComplex.KFlat K)) (hL : (Stacks.CochainComplex.KFlat L)) :
     ((derivedTensor R).obj (DerivedCategory.Q.obj K)).obj (DerivedCategory.Q.obj L) ≅
       DerivedCategory.Q.obj (K ⊗ L) :=
   (((derivedTensor R).mapIso
@@ -515,7 +517,7 @@ private lemma derivedTensor_exact_left {R : Type u} [CommRing R]
     (KFlatQuasiIso R) (kFlatTensorToDerived R) (derivedTensor R) K
   let := Functor.commShiftOfLocalization (kFlatQ R) (KFlatQuasiIso R) ℤ
     ((kFlatTensorToDerived R).flip.obj K) ((derivedTensor R).flip.obj ((kFlatQ R).obj K))
-  have := Functor.isTriangulated_of_localization (kFlatQ R) (KFlatQuasiIso R)
+  have := CategoryTheory.Functor.isTriangulated_of_localization (kFlatQ R) (KFlatQuasiIso R)
     ((kFlatTensorToDerived R).flip.obj K) ((derivedTensor R).flip.obj ((kFlatQ R).obj K))
   let e := (derivedTensor R).flip.mapIso ((kFlatQ R).objObjPreimageIso L)
   exact exists_commShift_isTriangulated_of_iso e
@@ -543,7 +545,7 @@ private lemma derivedTensor_exact_right {R : Type u} [CommRing R]
   exact exists_commShift_isTriangulated_of_iso e
 
 private abbrev KFlatComplexes (R : Type u) [CommRing R] : ObjectProperty (C R) :=
-  fun K => K.KFlat
+  fun K => (Stacks.CochainComplex.KFlat K)
 
 private noncomputable abbrev kFlatQuotient (R : Type u) [CommRing R] :
     (KFlatComplexes R).FullSubcategory ⥤ (KFlatObjects R).FullSubcategory :=
@@ -596,7 +598,7 @@ private noncomputable def derivedTensorComparisonNatIso (R : Type u) [CommRing R
 
 private lemma derivedTensorComparisonNatIso_app {R : Type u} [CommRing R]
     [HasDerivedCategory (ModuleCat.{u} R)]
-    [SymmetricCategory (C R)] (K L : C R) (hK : K.KFlat) (hL : L.KFlat) :
+    [SymmetricCategory (C R)] (K L : C R) (hK : (Stacks.CochainComplex.KFlat K)) (hL : (Stacks.CochainComplex.KFlat L)) :
     ((derivedTensorComparisonNatIso R).app ⟨K, hK⟩).app ⟨L, hL⟩ =
       derivedTensorComparison K L hK hL := by
   rfl
@@ -604,7 +606,7 @@ private lemma derivedTensorComparisonNatIso_app {R : Type u} [CommRing R]
 private lemma derivedTensorComparison_naturality {R : Type u} [CommRing R]
     [HasDerivedCategory (ModuleCat.{u} R)]
     [SymmetricCategory (C R)] {K K' L L' : C R} (f : K ⟶ K') (g : L ⟶ L')
-    (hK : K.KFlat) (hK' : K'.KFlat) (hL : L.KFlat) (hL' : L'.KFlat) :
+    (hK : (Stacks.CochainComplex.KFlat K)) (hK' : (Stacks.CochainComplex.KFlat K')) (hL : (Stacks.CochainComplex.KFlat L)) (hL' : (Stacks.CochainComplex.KFlat L')) :
     ((derivedTensor R).map (DerivedCategory.Q.map f)).app (DerivedCategory.Q.obj L) ≫
       ((derivedTensor R).obj (DerivedCategory.Q.obj K')).map (DerivedCategory.Q.map g) ≫
       (derivedTensorComparison K' L' hK' hL').hom =
@@ -673,7 +675,7 @@ private lemma derivedTensorRightUnitorCore_app {R : Type u} [CommRing R]
 
 private lemma derivedTensorRightUnitorCore_comparison {R : Type u} [CommRing R]
     [HasDerivedCategory (ModuleCat.{u} R)]
-    [SymmetricCategory (C R)] (K : C R) (hK : K.KFlat) :
+    [SymmetricCategory (C R)] (K : C R) (hK : (Stacks.CochainComplex.KFlat K)) :
     ((derivedTensorComparisonIso R).hom.app
         ⟨(HomotopyCategory.quotient _ _).obj K, hK⟩).app
         ⟨(HomotopyCategory.quotient _ _).obj (𝟙_ (C R)), kFlat_unit⟩ ≫
@@ -688,8 +690,8 @@ private lemma derivedTensorRightUnitorCore_comparison {R : Type u} [CommRing R]
 
 private lemma derivedTensorRightUnitor_comparison {R : Type u} [CommRing R]
     [HasDerivedCategory (ModuleCat.{u} R)]
-    [SymmetricCategory (C R)] (K : C R) (hK : K.KFlat)
-    (hUnit : (𝟙_ (C R)).KFlat) :
+    [SymmetricCategory (C R)] (K : C R) (hK : (Stacks.CochainComplex.KFlat K))
+    (hUnit : (Stacks.CochainComplex.KFlat (𝟙_ (C R)))) :
     (derivedTensorComparison K (𝟙_ _) hK hUnit).hom ≫
       DerivedCategory.Q.map (ρ_ K).hom =
         (derivedTensorRightUnitor R).hom.app (DerivedCategory.Q.obj K) := by
@@ -730,7 +732,7 @@ private lemma derivedTensorBraiding_naturality {R : Type u} [CommRing R]
 
 private lemma derivedTensorComparison_braiding {R : Type u} [CommRing R]
     [HasDerivedCategory (ModuleCat.{u} R)]
-    [SymmetricCategory (C R)] (K L : C R) (hK : K.KFlat) (hL : L.KFlat) :
+    [SymmetricCategory (C R)] (K L : C R) (hK : (Stacks.CochainComplex.KFlat K)) (hL : (Stacks.CochainComplex.KFlat L)) :
     ((derivedTensorBraiding R).hom.app (DerivedCategory.Q.obj K)).app
         (DerivedCategory.Q.obj L) ≫ (derivedTensorComparison L K hL hK).hom =
       (derivedTensorComparison K L hK hL).hom ≫ DerivedCategory.Q.map (β_ K L).hom := by
@@ -958,7 +960,7 @@ private lemma whiskeringLeft_preimageIso_hom_app
 private lemma derivedAssociator_comparison {R : Type u} [CommRing R]
     [HasDerivedCategory (ModuleCat.{u} R)]
     (T : DerivedTensorProduct R)
-    (K L M : C R) (hK : K.KFlat) (hL : L.KFlat) (hM : M.KFlat) :
+    (K L M : C R) (hK : (Stacks.CochainComplex.KFlat K)) (hL : (Stacks.CochainComplex.KFlat L)) (hM : (Stacks.CochainComplex.KFlat M)) :
     (derivedAssociator T).hom.app
           (DerivedCategory.Q.obj K, DerivedCategory.Q.obj L, DerivedCategory.Q.obj M) ≫
         (T.tensor.obj (DerivedCategory.Q.obj K)).map (T.comparison L M hL hM).hom ≫
@@ -1012,7 +1014,7 @@ equation with the associator existentially quantified, which is the form no such
 stated against. -/
 public theorem derivedAssociatorIso_comparison {R : Type u} [CommRing R]
     [HasDerivedCategory (ModuleCat.{u} R)]
-    (T : DerivedTensorProduct R) (K L M : C R) (hK : K.KFlat) (hL : L.KFlat) (hM : M.KFlat) :
+    (T : DerivedTensorProduct R) (K L M : C R) (hK : (Stacks.CochainComplex.KFlat K)) (hL : (Stacks.CochainComplex.KFlat L)) (hM : (Stacks.CochainComplex.KFlat M)) :
     (derivedAssociatorIso T (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)
             (DerivedCategory.Q.obj M)).hom ≫
           (T.tensor.obj (DerivedCategory.Q.obj K)).map (T.comparison L M hL hM).hom ≫
@@ -1073,7 +1075,7 @@ public theorem derivedTensorProduct_associator
               (T.tensor.map f).app ((T.tensor.obj L).obj M) ≫
               (T.tensor.obj K').map
                 ((T.tensor.map g).app M ≫ (T.tensor.obj L').map h)) ∧
-        ∀ (K L M : C) (hK : K.KFlat) (hL : L.KFlat) (hM : M.KFlat),
+        ∀ (K L M : C) (hK : (Stacks.CochainComplex.KFlat K)) (hL : (Stacks.CochainComplex.KFlat L)) (hM : (Stacks.CochainComplex.KFlat M)),
           let hKL := CochainComplex.KFlat.tensor R K L hK hL
           let hLM := CochainComplex.KFlat.tensor R L M hL hM
           (associator (Q.obj K) (Q.obj L) (Q.obj M)).hom ≫
@@ -1095,3 +1097,4 @@ end Canonical
 end CochainComplex.DerivedTensor
 
 end
+end Stacks

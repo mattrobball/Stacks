@@ -48,15 +48,17 @@ faithful there ([Stacks Project, Tag 06VE] part (1)); both conormal sheaves are 
 * [Stacks Project, Tag 06VE](https://stacks.math.columbia.edu/tag/06VE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The associated-module functor of the small étale site reflects isomorphisms between
 quasi-coherent modules. -/
@@ -72,8 +74,9 @@ theorem isIso_of_isIso_associatedModule_map {F G : S.Modules} [F.IsQuasicoherent
 end AlgebraicGeometry.SmallEtale
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {R V R' V' : BigFppfOver B S hS} (j : R ⟶ V) (j' : R' ⟶ V') (b : R ⟶ R') (a : V ⟶ V')
     [hj : AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B S hS).map j)]
     [hj' : AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B S hS).map j')]
@@ -116,3 +119,4 @@ theorem isIso_immersionConormalSheafMap_of_isIso_conormalMapOfImmersions
 end AlgebraicGeometry.Space
 
 end
+end Stacks

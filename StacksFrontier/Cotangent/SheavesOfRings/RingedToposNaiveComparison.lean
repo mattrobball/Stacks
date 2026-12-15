@@ -78,15 +78,17 @@ the chaotic topology in the proof of Tag 08US, which is not formalized here.
   complex of a morphism of ringed topoi.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe u v w v' u' w'
 
 /-! ### Morphisms into a complex concentrated in two degrees -/
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 section
 
@@ -98,17 +100,17 @@ variable {C : Type*} [Category C] [HasZeroMorphisms C] [HasZeroObject C]
 open scoped Classical in
 /-- The degreewise family underlying `HomologicalComplex.mkHomToDouble`: the two given morphisms
 in degrees `i₀` and `i₁`, and zero in every other degree. -/
-noncomputable def toDoubleF (k : ι) : K.X k ⟶ (double f hi₀₁).X k :=
+noncomputable def toDoubleF (k : ι) : K.X k ⟶ (HomologicalComplex.double f hi₀₁).X k :=
   if hk₀ : k = i₀ then
-    eqToHom (by rw [hk₀]) ≫ φ₀ ≫ (doubleXIso₀ f hi₀₁).inv ≫ eqToHom (by rw [hk₀])
+    eqToHom (by rw [hk₀]) ≫ φ₀ ≫ (HomologicalComplex.doubleXIso₀ f hi₀₁).inv ≫ eqToHom (by rw [hk₀])
   else if hk₁ : k = i₁ then
-    eqToHom (by rw [hk₁]) ≫ φ₁ ≫ (doubleXIso₁ f hi₀₁ h).inv ≫ eqToHom (by rw [hk₁])
+    eqToHom (by rw [hk₁]) ≫ φ₁ ≫ (HomologicalComplex.doubleXIso₁ f hi₀₁ h).inv ≫ eqToHom (by rw [hk₁])
   else 0
 
 /-- In degree `i₀`, `HomologicalComplex.toDoubleF` is `φ₀` followed by the identification of that
 degree of `double f hi₀₁` with `X₀`. -/
 @[simp]
-lemma toDoubleF_i₀ : toDoubleF hi₀₁ h φ₀ φ₁ i₀ = φ₀ ≫ (doubleXIso₀ f hi₀₁).inv := by
+lemma toDoubleF_i₀ : toDoubleF hi₀₁ h φ₀ φ₁ i₀ = φ₀ ≫ (HomologicalComplex.doubleXIso₀ f hi₀₁).inv := by
   classical
   rw [toDoubleF, dite_eq_left rfl]
   simp
@@ -116,7 +118,7 @@ lemma toDoubleF_i₀ : toDoubleF hi₀₁ h φ₀ φ₁ i₀ = φ₀ ≫ (double
 /-- In degree `i₁`, `HomologicalComplex.toDoubleF` is `φ₁` followed by the identification of that
 degree of `double f hi₀₁` with `X₁`. -/
 @[simp]
-lemma toDoubleF_i₁ : toDoubleF hi₀₁ h φ₀ φ₁ i₁ = φ₁ ≫ (doubleXIso₁ f hi₀₁ h).inv := by
+lemma toDoubleF_i₁ : toDoubleF hi₀₁ h φ₀ φ₁ i₁ = φ₁ ≫ (HomologicalComplex.doubleXIso₁ f hi₀₁ h).inv := by
   classical
   rw [toDoubleF, dite_eq_right h.symm, dite_eq_left rfl]
   simp
@@ -135,20 +137,20 @@ variable (comm : K.d i₀ i₁ ≫ φ₁ = φ₀ ≫ f)
 `HomologicalComplex.mkHomFromDouble`: such a morphism is given by its components in degrees `i₀`
 and `i₁`, the square `comm` relating them, and the vanishing `hφ` of the composite of the
 component in degree `i₀` with every differential into that degree. -/
-noncomputable def mkHomToDouble : K ⟶ double f hi₀₁ where
+noncomputable def mkHomToDouble : K ⟶ HomologicalComplex.double f hi₀₁ where
   f := toDoubleF hi₀₁ h φ₀ φ₁
   comm' k₀ k₁ hk := by
     by_cases h₀ : k₀ = i₀
     · subst h₀
       obtain rfl := c.next_eq hk hi₀₁
-      rw [toDoubleF_i₀, toDoubleF_i₁, double_d f hi₀₁ h]
+      rw [toDoubleF_i₀, toDoubleF_i₁, HomologicalComplex.double_d f hi₀₁ h]
       simp only [Category.assoc, Iso.inv_hom_id_assoc]
       rw [reassoc_of% comm]
     · by_cases h₁ : k₀ = i₁
       · subst h₁
         obtain ⟨hA, hB⟩ := hsucc k₁ hk
         rw [toDoubleF_i₁, toDoubleF_eq_zero hi₀₁ h φ₀ φ₁ k₁ hA hB,
-          double_d_eq_zero₀ f hi₀₁ _ _ h.symm, comp_zero, comp_zero]
+          HomologicalComplex.double_d_eq_zero₀ f hi₀₁ _ _ h.symm, comp_zero, comp_zero]
       · rw [toDoubleF_eq_zero hi₀₁ h φ₀ φ₁ k₀ h₀ h₁, zero_comp]
         by_cases hk₁₀ : k₁ = i₀
         · subst hk₁₀
@@ -170,6 +172,7 @@ end HomologicalComplex
 /-! ### The comparison for a homomorphism of sheaves of rings -/
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   {A B : Sheaf J CommRingCat.{max u v w}} (f : A ⟶ B)
@@ -338,8 +341,8 @@ variable {X : RingedSite.{u, v, max u v w}} {Y : RingedSite.{u', v', w'}}
 /-- The conormal sequence `I/I² ⟶ 𝒪_C ⊗_{P₀} Ω_{P₀/f⁻¹𝒪_D} ⟶ Ω_f ⟶ 0` of the presentation of
 `𝒪_C` by the degree-zero term of the standard resolution of `f⁻¹𝒪_D ⟶ 𝒪_C`.  Its first two
 terms, with the left-hand map as differential, are the naive cotangent complex of `f`. -/
-noncomputable abbrev naiveSequence : ShortComplex (Sheaf.targetModules.{u, v, w} X.J X.O) :=
-  Sheaf.naiveSequence.{u, v, w} X.J f.fSharpInverseImage
+noncomputable abbrev naiveSequence : ShortComplex (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O) :=
+  CategoryTheory.Sheaf.naiveSequence.{u, v, w} X.J f.fSharpInverseImage
 
 /-- The naive cotangent complex `NL_f = NL_{𝒪_C/f⁻¹𝒪_D}` of a morphism of ringed topoi
 `(f, f♯) : (Sh(C), 𝒪_C) ⟶ (Sh(D), 𝒪_D)`: the two-term complex `I/I² ⟶ 𝒪_C ⊗_{P₀} Ω_{P₀/f⁻¹𝒪_D}` in
@@ -350,20 +353,20 @@ spelled by the degree-zero term `P₀` of the standard resolution of `f⁻¹𝒪
 identification of that presentation with `Stacks.Sites.FreeAlgebra.canonicalPresentation` is not
 carried"]
 noncomputable def naiveCotangentComplex :
-    CochainComplex (Sheaf.targetModules.{u, v, w} X.J X.O) ℤ :=
-  Sheaf.naiveCotangentComplex.{u, v, w} X.J f.fSharpInverseImage
+    CochainComplex (CategoryTheory.Sheaf.targetModules.{u, v, w} X.J X.O) ℤ :=
+  CategoryTheory.Sheaf.naiveCotangentComplex.{u, v, w} X.J f.fSharpInverseImage
 
 /-- `NL_f` has no terms outside degrees `-1` and `0`. -/
 theorem naiveCotangentComplex_isZero_X (i : ℤ) (hneg : i ≠ -1) (hzero : i ≠ 0) :
     IsZero ((f.naiveCotangentComplex).X i) :=
-  Sheaf.naiveCotangentComplex_isZero_X.{u, v, w} X.J f.fSharpInverseImage i hneg hzero
+  CategoryTheory.Sheaf.naiveCotangentComplex_isZero_X.{u, v, w} X.J f.fSharpInverseImage i hneg hzero
 
 /-- `NL_f` has no cohomology outside degrees `-1` and `0`. -/
 theorem naiveCotangentComplex_isZero_homology (i : ℤ) (hneg : i ≠ -1) (hzero : i ≠ 0) :
-    haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-    haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+    haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+    haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
     IsZero ((f.naiveCotangentComplex).homology i) :=
-  Sheaf.naiveCotangentComplex_isZero_homology.{u, v, w} X.J f.fSharpInverseImage i hneg hzero
+  CategoryTheory.Sheaf.naiveCotangentComplex_isZero_homology.{u, v, w} X.J f.fSharpInverseImage i hneg hzero
 
 /-- The canonical map `L_f ⟶ NL_f` from the cotangent complex of a morphism of ringed topoi to its
 naive cotangent complex: `CategoryTheory.Sheaf.naiveComparison` at the inverse-image form
@@ -378,7 +381,7 @@ sequence of the presentation `P₀ ⟶ 𝒪_C` by the degree-zero term of the st
 identifies `NL_f` with the truncation `τ_{≥ -1} L_f`, is the separate carrier
 `AlgebraicGeometry.RingedToposHom.naiveComparison_isIso_homologyMap`"]
 noncomputable def naiveComparison : f.cotangentComplex ⟶ f.naiveCotangentComplex :=
-  Sheaf.naiveComparison.{u, v, w} X.J f.fSharpInverseImage
+  CategoryTheory.Sheaf.naiveComparison.{u, v, w} X.J f.fSharpInverseImage
 
 /-- If the canonical map `L_f ⟶ NL_f` is an isomorphism on the cohomology sheaves of degrees `0`
 and `-1` (the hypotheses `homologyZeroIsIso` and `homologyNegOneIsIso`), then it is an isomorphism
@@ -397,20 +400,21 @@ the inverse-image isomorphism of Tag 08TZ. That tag IS carried as an isomorphism
 comparison with the chaotic topology"]
 theorem naiveComparison_isIso_homologyMap
     (homologyZeroIsIso :
-      haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-      haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+      haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+      haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
       IsIso (HomologicalComplex.homologyMap f.naiveComparison 0))
     (homologyNegOneIsIso :
-      haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-      haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+      haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+      haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
       IsIso (HomologicalComplex.homologyMap f.naiveComparison (-1)))
     (i : ℤ) (hi : -1 ≤ i) :
-    haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
-    haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
+    haveI := CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+    haveI := CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
     IsIso (HomologicalComplex.homologyMap f.naiveComparison i) :=
-  Sheaf.naiveComparison_isIso_homologyMap.{u, v, w} X.J f.fSharpInverseImage
+  CategoryTheory.Sheaf.naiveComparison_isIso_homologyMap.{u, v, w} X.J f.fSharpInverseImage
     homologyZeroIsIso homologyNegOneIsIso i hi
 
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

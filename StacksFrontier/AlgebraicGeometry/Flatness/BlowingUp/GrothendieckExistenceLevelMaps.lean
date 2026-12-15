@@ -38,13 +38,15 @@ Everything here is stated at a free `HasDerivedCategory` binder.
 * [Stacks Project, Tag 08TC](https://stacks.math.columbia.edu/tag/08TC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe w u
 
 namespace AlgebraicGeometry.GrothendieckExistence.ExistenceSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (S : ExistenceSituation.{u}) [HasDerivedCategory.{w} S.X.left.Modules]
 
@@ -122,3 +124,4 @@ theorem zerothLevelMap_comp_pushforwardTransition (d : S.DerivedLimitQCoh)
 end AlgebraicGeometry.GrothendieckExistence.ExistenceSituation
 
 end
+end Stacks

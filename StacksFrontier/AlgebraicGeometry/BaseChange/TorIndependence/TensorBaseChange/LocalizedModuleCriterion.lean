@@ -18,7 +18,8 @@ explicit complex of `A ⊗_R R₀`-modules.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open scoped TensorProduct ChangeOfRings
 open CochainComplex.DerivedExtensionScalars
 
@@ -72,6 +73,7 @@ private theorem ModuleCat.isLocalizedModule_restrictScalars_iff {M N : ModuleCat
 end Surjective
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -92,8 +94,8 @@ theorem cohomologyComparisonMap_comp (K : DerivedCategory (ModuleCat.{u} A))
         (ModuleCat.restrictScalars (algebraMap R' A')).map
           ((DerivedCategory.homologyFunctor (ModuleCat.{u} A') n).map χ) := by
   dsimp only [cohomologyComparisonMap]
-  have h := ((ModuleCat.restrictScalars (algebraMap R' A')).mapDerivedCategoryHomologyIso
-    n).hom.naturality χ
+  have h := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars (algebraMap R' A'))
+    n)).hom.naturality χ
   dsimp only [Functor.comp_map] at h
   simp only [Functor.map_comp, Category.assoc]
   rw [h]
@@ -103,6 +105,7 @@ end Naturality
 end RingTheory.TorIndependence
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 attribute [local instance] HasDerivedCategory.standard Algebra.TensorProduct.rightAlgebra
 
@@ -116,7 +119,7 @@ local notation "B₀" => A ⊗[R] R₀
 
 variable {F : CochainComplex (ModuleCat.{u} R₀) ℤ}
   (ε : F ⟶ (CochainComplex.singleFunctor (ModuleCat.{u} R₀) 0).obj (ModuleCat.of R₀ R'))
-  [Module.Flat R R₀] (hF : F.KFlat) [QuasiIso ε] (n : ℤ)
+  [Module.Flat R R₀] (hF : (Stacks.CochainComplex.KFlat F)) [QuasiIso ε] (n : ℤ)
 
 /-- The model map composed with a map of complexes of `A'`-modules. -/
 abbrev modelKappa (N : CochainComplex (ModuleCat.{u} A) ℤ) (Z : CochainComplex (ModuleCat.{u} A') ℤ)
@@ -140,7 +143,7 @@ abbrev modelTargetIso (Z : CochainComplex (ModuleCat.{u} A') ℤ) :
   (DerivedCategory.homologyFunctor (ModuleCat.{u} B₀) n).mapIso
       (((ModuleCat.restrictScalars (modelRingMap R A R' A' R₀)).mapDerivedCategoryFactors.app
         Z).symm) ≪≫
-    ((ModuleCat.restrictScalars (modelRingMap R A R' A' R₀)).mapDerivedCategoryHomologyIso n).app
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars (modelRingMap R A R' A' R₀)) n)).app
       (DerivedCategory.Q.obj Z)
 
 /-- **The key identity of the model**, on elements: the comparison of Stacks 065Z followed by
@@ -167,8 +170,8 @@ theorem modelKappa_homology_apply (N : CochainComplex (ModuleCat.{u} A) ℤ)
   have hc' : (cohomologyComparisonMap (R := R) (R' := R')
       (DerivedCategory.Q.obj N) _ (alphaH A A' N) n).hom
         ((modelHomologyIso (R := R) ε hF n N).hom.hom y) =
-      (((ModuleCat.restrictScalars (modelRingMap R A R' A' R₀)).mapDerivedCategoryHomologyIso
-        n).hom.app (DerivedCategory.Q.obj (((ModuleCat.extendScalars
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars (modelRingMap R A R' A' R₀))
+        n)).hom.app (DerivedCategory.Q.obj (((ModuleCat.extendScalars
           (algebraMap A A')).mapHomologicalComplex (ComplexShape.up ℤ)).obj N))).hom
         (((DerivedCategory.homologyFunctor (ModuleCat.{u} B₀) n).map
           (modelDerivedMap (R := R) (A := A) (R' := R') (A' := A') (R₀ := R₀) ε N)).hom y) := hc
@@ -178,15 +181,15 @@ theorem modelKappa_homology_apply (N : CochainComplex (ModuleCat.{u} A) ℤ)
           ε N Z α)) ≫ (modelTargetIso n Z).hom =
       (DerivedCategory.homologyFunctor (ModuleCat.{u} B₀) n).map
           (modelDerivedMap (R := R) (A := A) (R' := R') (A' := A') (R₀ := R₀) ε N) ≫
-        ((ModuleCat.restrictScalars (modelRingMap R A R' A' R₀)).mapDerivedCategoryHomologyIso
-          n).hom.app (DerivedCategory.Q.obj (((ModuleCat.extendScalars
+        ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars (modelRingMap R A R' A' R₀))
+          n)).hom.app (DerivedCategory.Q.obj (((ModuleCat.extendScalars
             (algebraMap A A')).mapHomologicalComplex (ComplexShape.up ℤ)).obj N)) ≫
         (ModuleCat.restrictScalars (modelRingMap R A R' A' R₀)).map
           ((DerivedCategory.homologyFunctor (ModuleCat.{u} A') n).map
             (DerivedCategory.Q.map α)) := by
     have n1 :=
-      ((ModuleCat.restrictScalars (modelRingMap R A R' A' R₀)).mapDerivedCategoryHomologyIso
-        n).hom.naturality (DerivedCategory.Q.map α)
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars (modelRingMap R A R' A' R₀))
+        n)).hom.naturality (DerivedCategory.Q.map α)
     have n2 := ((ModuleCat.restrictScalars (modelRingMap R A R' A' R₀)).mapDerivedCategoryFactors
       ).inv.naturality α
     dsimp only [Functor.comp_map] at n1 n2
@@ -246,3 +249,4 @@ theorem isIso_ringBaseChangeCohomologyMap_iff_isLocalizedModule
     N Z α y).symm
 
 end RingTheory.TorIndependence
+end Stacks

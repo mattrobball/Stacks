@@ -31,9 +31,10 @@ the identity. The direct image of sheaves of modules along `k` is restriction of
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.ToposPullback
 open Stacks.Sheaves.RingedToposModules
 
@@ -60,25 +61,25 @@ variable [J.HasSheafCompose (forget AddCommGrpCat.{w})]
 underlying sheaf of sets of the module. -/
 def coefficientMorphismPushforwardSheafIso (M : SheafOfModules.{w}
     (Stacks.SheafOfModules.Tensor.ringSheaf O')) :
-    Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf O)
+    CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf O)
         ((SheafOfModules.restrictScalars
           ((sheafCompose J (forget₂ CommRingCat.{w} RingCat.{w})).map α)).obj M) ≅
-      Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf O)
+      CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf O)
         ((pushforwardModules (coefficientMorphism J α)).obj M) :=
   (Iso.refl (𝟭 (Sheaf J (Type w)))).app
-    (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf O') M)
+    (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf O') M)
 
 variable (M : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf O'))
 
 /-- The identification of underlying sheaves of sets is additive. -/
 lemma moduleAddHom_comp_coefficientMorphismPushforwardSheafIso_hom :
-    Sheaf.moduleAddHom (Stacks.SheafOfModules.Tensor.ringSheaf O)
+    CategoryTheory.Sheaf.moduleAddHom (Stacks.SheafOfModules.Tensor.ringSheaf O)
           ((SheafOfModules.restrictScalars
             ((sheafCompose J (forget₂ CommRingCat.{w} RingCat.{w})).map α)).obj M) ≫
         (coefficientMorphismPushforwardSheafIso J α M).hom =
       prod.map (coefficientMorphismPushforwardSheafIso J α M).hom
           (coefficientMorphismPushforwardSheafIso J α M).hom ≫
-        Sheaf.moduleAddHom (Stacks.SheafOfModules.Tensor.ringSheaf O)
+        CategoryTheory.Sheaf.moduleAddHom (Stacks.SheafOfModules.Tensor.ringSheaf O)
           ((pushforwardModules (coefficientMorphism J α)).obj M) :=
   Stacks.CategoryTheory.binaryOp_comp_hom_app (Iso.refl (𝟭 (Sheaf J (Type w)))) _ _
     (moduleAdd_map_aux' J (𝟭 (Sheaf J (Type w))) (Stacks.SheafOfModules.Tensor.ringSheaf O') M)
@@ -87,40 +88,40 @@ lemma moduleAddHom_comp_coefficientMorphismPushforwardSheafIso_hom :
 multiplications: the direct image restricts its scalars along the structure map of the change of
 coefficients, which is `α` on underlying sheaves of sets. -/
 lemma moduleSMulHom_comp_coefficientMorphismPushforwardSheafIso_inv :
-    Sheaf.moduleSMulHom (Stacks.SheafOfModules.Tensor.ringSheaf O)
+    CategoryTheory.Sheaf.moduleSMulHom (Stacks.SheafOfModules.Tensor.ringSheaf O)
           ((pushforwardModules (coefficientMorphism J α)).obj M) ≫
         (coefficientMorphismPushforwardSheafIso J α M).inv =
-      prod.map (𝟙 (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf O)))
+      prod.map (𝟙 (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf O)))
           (coefficientMorphismPushforwardSheafIso J α M).inv ≫
-        Sheaf.moduleSMulHom (Stacks.SheafOfModules.Tensor.ringSheaf O)
+        CategoryTheory.Sheaf.moduleSMulHom (Stacks.SheafOfModules.Tensor.ringSheaf O)
           ((SheafOfModules.restrictScalars
             ((sheafCompose J (forget₂ CommRingCat.{w} RingCat.{w})).map α)).obj M) := by
   refine (moduleSMulHom_comp_iff _).2 fun X r x ↦ ?_
-  have h₅ : (ConcreteCategory.hom ((Sheaf.sectionsFunctor J X).map
+  have h₅ : (ConcreteCategory.hom ((CategoryTheory.Sheaf.sectionsFunctor J X).map
         ((sheafCompose J (forget RingCat.{w})).map (coefficientMorphism J α).fSharpRing))) r =
-      (ConcreteCategory.hom ((Sheaf.sectionsFunctor J X).map
+      (ConcreteCategory.hom ((CategoryTheory.Sheaf.sectionsFunctor J X).map
         ((sheafCompose J (forget CommRingCat.{w})).map α))) r :=
-    congrArg (fun m ↦ (Sheaf.sectionsFunctor J X).map m r)
+    congrArg (fun m ↦ (CategoryTheory.Sheaf.sectionsFunctor J X).map m r)
       (forgetRing_map_coefficientMorphism_fSharp J α)
   exact (congrArg
-      ((Sheaf.sectionsFunctor J X).map (coefficientMorphismPushforwardSheafIso J α M).inv)
+      ((CategoryTheory.Sheaf.sectionsFunctor J X).map (coefficientMorphismPushforwardSheafIso J α M).inv)
       (pushforwardModules_smul (coefficientMorphism J α) M X r x)).trans
-    ((Sheaf.sectionsFunctor_map_moduleSMulHom (Stacks.SheafOfModules.Tensor.ringSheaf O') M X _
-      x).trans (congrArg (fun a : (Sheaf.sectionsFunctor J X).obj
-          (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf O')) ↦
-        a • (show (Sheaf.sectionsFunctor J X).obj
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf O') M) from x)) h₅))
+    ((CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom (Stacks.SheafOfModules.Tensor.ringSheaf O') M X _
+      x).trans (congrArg (fun a : (CategoryTheory.Sheaf.sectionsFunctor J X).obj
+          (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf O')) ↦
+        a • (show (CategoryTheory.Sheaf.sectionsFunctor J X).obj
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf O') M) from x)) h₅))
 
 /-- The identification of underlying sheaves of sets is compatible with the two scalar
 multiplications. -/
 lemma moduleSMulHom_comp_coefficientMorphismPushforwardSheafIso_hom :
-    Sheaf.moduleSMulHom (Stacks.SheafOfModules.Tensor.ringSheaf O)
+    CategoryTheory.Sheaf.moduleSMulHom (Stacks.SheafOfModules.Tensor.ringSheaf O)
           ((SheafOfModules.restrictScalars
             ((sheafCompose J (forget₂ CommRingCat.{w} RingCat.{w})).map α)).obj M) ≫
         (coefficientMorphismPushforwardSheafIso J α M).hom =
-      prod.map (𝟙 (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf O)))
+      prod.map (𝟙 (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf O)))
           (coefficientMorphismPushforwardSheafIso J α M).hom ≫
-        Sheaf.moduleSMulHom (Stacks.SheafOfModules.Tensor.ringSheaf O)
+        CategoryTheory.Sheaf.moduleSMulHom (Stacks.SheafOfModules.Tensor.ringSheaf O)
           ((pushforwardModules (coefficientMorphism J α)).obj M) :=
   moduleSMulHom_inv_comm (coefficientMorphismPushforwardSheafIso J α M).symm
     (moduleSMulHom_comp_coefficientMorphismPushforwardSheafIso_inv J α M)
@@ -143,7 +144,7 @@ def coefficientMorphismPushforwardIso :
     SheafOfModules.restrictScalars ((sheafCompose J (forget₂ CommRingCat.{w} RingCat.{w})).map α) ≅
       pushforwardModules (coefficientMorphism J α) :=
   NatIso.ofComponents (fun M ↦ coefficientMorphismPushforwardIsoApp J α M) fun _ ↦
-    hom_ext_moduleSheafFunctor (Sheaf.hom_ext_sections fun _ _ ↦ rfl)
+    hom_ext_moduleSheafFunctor (CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl)
 
 variable [HasWeakSheafify J AddCommGrpCat.{w}] [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 
@@ -161,3 +162,4 @@ def coefficientMorphismPullbackAdjunction :
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

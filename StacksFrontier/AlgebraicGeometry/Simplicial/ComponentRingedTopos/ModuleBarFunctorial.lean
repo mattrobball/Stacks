@@ -36,14 +36,16 @@ component, and the canonical map `g_{n!}(M|_n) ⟶ B_n(M)` of Stacks 0D72.
 * [Stacks Project, Tag 0D7D](https://stacks.math.columbia.edu/tag/0D7D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pseudofunctor AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pseudofunctor _root_.AlgebraicGeometry
 open scoped Simplicial
 
 universe v v₁ u₁ u
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {R : Cᵒᵖ ⥤ RingCat.{u}}
 
@@ -188,3 +190,4 @@ end LowerShriek
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

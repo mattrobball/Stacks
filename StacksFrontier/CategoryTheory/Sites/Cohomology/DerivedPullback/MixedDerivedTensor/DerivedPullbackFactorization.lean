@@ -99,7 +99,7 @@ namespace Stacks.Cohomology.MixedDerivedTensor
 
 open Stacks.Sheaves.DerivedPullback.KFlatPullback StacksPullbackFactorization
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -114,8 +114,8 @@ whose underlying continuous functor is a morphism of sites is a K-flat complex o
 This is `Stacks.Sheaves.DerivedPullback.KFlatPullback.kFlat_pullbackComplex` with its three
 hypotheses discharged: Stacks 05VD and Stacks 0G6R hold for every morphism of ringed topoi, and
 the cycles of an acyclic K-flat complex with flat terms are flat on every ringed topos. -/
-theorem kFlat_pullbackComplex (f : RingedToposSiteHom X Y)
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
+theorem kFlat_pullbackComplex (f : AlgebraicGeometry.RingedToposSiteHom X Y)
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hK : Stacks.SheafOfModules.KFlat Y.O K)
     (hflatK : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O)
@@ -123,16 +123,16 @@ theorem kFlat_pullbackComplex (f : RingedToposSiteHom X Y)
     Stacks.SheafOfModules.KFlat X.O
       ((Stacks.Sheaves.DerivedPullback.KFlatPullback.pullbackComplex f).obj K) :=
   Stacks.Sheaves.DerivedPullback.KFlatPullback.kFlat_pullbackComplex f hmos
-    (RingedToposSiteHom.pullbackPreservesIsFlat f)
-    (RingedToposSiteHom.pullbackPreservesShortExact f) (cyclesIsFlat Y) K hK hflatK
+    (AlgebraicGeometry.RingedToposSiteHom.pullbackPreservesIsFlat f)
+    (AlgebraicGeometry.RingedToposSiteHom.pullbackPreservesShortExact f) (cyclesIsFlat Y) K hK hflatK
 
 /-- **`g^*` preserves K-flatness.**  The degreewise inverse image of a K-flat complex of
 `O'`-modules with flat terms, read over `f⁻¹O'` and with no change of rings, is K-flat.
 
 The geometric half `g` of the factorization has the same underlying continuous functor as `f`,
 so the morphism-of-sites hypothesis is the one already carried for `f`. -/
-theorem kFlat_pullbackComplex_auxHomG (f : RingedToposSiteHom X Y)
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
+theorem kFlat_pullbackComplex_auxHomG (f : AlgebraicGeometry.RingedToposSiteHom X Y)
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hK : Stacks.SheafOfModules.KFlat Y.O K)
     (hflatK : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.O)
@@ -150,11 +150,11 @@ omit [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
 /-- The structure map of the composite `g ∘ h` is that of `f`.  The composite's structure map
 is the one of `StacksPullbackFactorization.fSharp_comp` followed by the component of
 `CategoryTheory.Functor.sheafPushforwardContinuousComp`, which is `Iso.refl`. -/
-lemma comp_auxHom_fSharp (f : RingedToposSiteHom X Y) :
+lemma comp_auxHom_fSharp (f : AlgebraicGeometry.RingedToposSiteHom X Y) :
     ((auxHomG f).comp (auxHomH f)).fSharp = f.fSharp := by
   have e : ((auxHomG f).u.sheafPushforwardContinuousComp (auxHomH f).u CommRingCat.{u}
       Y.J X.J X.J).hom.app X.O = 𝟙 _ := rfl
-  dsimp only [RingedToposSiteHom.comp]
+  dsimp only [AlgebraicGeometry.RingedToposSiteHom.comp]
   rw [e]
   exact fSharp_comp f
 
@@ -165,11 +165,11 @@ omit [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
 /-- **`f = g ∘ h`.**  The two halves of the factorization compose to `f` as morphisms of ringed
 topoi: their underlying continuous functors compose to `f.u` on the nose, continuity is a
 proposition, and the structure maps compose to `f.fSharp` by `comp_auxHom_fSharp`. -/
-theorem comp_auxHom (f : RingedToposSiteHom X Y) :
+theorem comp_auxHom (f : AlgebraicGeometry.RingedToposSiteHom X Y) :
     (auxHomG f).comp (auxHomH f) = f :=
   congrArg
     (fun (t : Y.O ⟶ (f.u.sheafPushforwardContinuous CommRingCat.{u} Y.J X.J).obj X.O) ↦
-      (⟨f.u, t⟩ : RingedToposSiteHom X Y)) (comp_auxHom_fSharp f)
+      (⟨f.u, t⟩ : AlgebraicGeometry.RingedToposSiteHom X Y)) (comp_auxHom_fSharp f)
 
 omit [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -178,9 +178,9 @@ omit [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
 /-- **The ring-theoretic half `h` is a morphism of sites.**  Its underlying continuous functor
 is the identity of the site, and the functor the identity induces on sheaves of sets is a left
 adjoint of the identity, hence the identity, which preserves finite limits. -/
-theorem isMorphismOfSites_auxHomH (f : RingedToposSiteHom X Y) :
-    (auxHomH f).u.IsMorphismOfSites (auxTopos f).J X.J := by
-  rw [Functor.isMorphismOfSites_iff_preservesFiniteLimits]
+theorem isMorphismOfSites_auxHomH (f : AlgebraicGeometry.RingedToposSiteHom X Y) :
+    (CategoryTheory.Functor.IsMorphismOfSites (auxHomH f).u (auxTopos f).J X.J) := by
+  rw [CategoryTheory.Functor.isMorphismOfSites_iff_preservesFiniteLimits]
   exact preservesFiniteLimits_of_natIso
     (Adjunction.leftAdjointUniq ((𝟭 X.C).sheafAdjunctionContinuous (Type u) X.J X.J)
       Adjunction.id).symm
@@ -189,7 +189,7 @@ omit [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 /-- Equal morphisms of ringed topoi have the same derived pullback.  The existence of the left
 derived functor is a proposition, so the two instance arguments need no comparison. -/
-lemma derivedPullback_congr {f g : RingedToposSiteHom X Y} (h : f = g)
+lemma derivedPullback_congr {f g : AlgebraicGeometry.RingedToposSiteHom X Y} (h : f = g)
     [(pullbackOnHomotopy f).HasLeftDerivedFunctor
       (HomotopyCategory.quasiIso
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (ComplexShape.up ℤ))]
@@ -206,8 +206,8 @@ image with no change of rings, followed by the derived extension of scalars alon
 
 This is Stacks 0D6D at the two halves of the factorization, together with `comp_auxHom`.  It is
 the derived form of `StacksPullbackFactorization.pullbackFactorIso`. -/
-def derivedPullbackFactorIso (f : RingedToposSiteHom X Y)
-    (hmos : f.u.IsMorphismOfSites Y.J X.J) :
+def derivedPullbackFactorIso (f : AlgebraicGeometry.RingedToposSiteHom X Y)
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J)) :
     haveI := hasLeftDerivedFunctor_pullbackOnHomotopy (auxHomH f)
       (isMorphismOfSites_auxHomH f)
     haveI := hasLeftDerivedFunctor_pullbackOnHomotopy (auxHomG f) hmos

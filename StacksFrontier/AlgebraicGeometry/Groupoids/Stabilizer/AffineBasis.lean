@@ -44,6 +44,7 @@ unspecified ring isomorphism.
 * [Stacks Project, Tag 03C8](https://stacks.math.columbia.edu/tag/03C8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
@@ -336,3 +337,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

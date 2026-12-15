@@ -66,50 +66,50 @@ variable {T : TopCat.{u}}
 
 /-- **The counit of the stalk--skyscraper adjunction is `skyscraperStalkIsoObj`**, on any space:
 the stalk at `p` of the skyscraper at `p` with value `N` is `N`. -/
-theorem stalkSkyscraperAdjunction_counit_app
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.stalkSkyscraperAdjunction_counit_app
     (N : ModuleCat.{u} (TopCat.Presheaf.stalk (C := RingCat.{u}) O.obj p)) :
-    (stalkSkyscraperAdjunction O p).counit.app N = (skyscraperStalkIsoObj O p N).hom :=
+    (Stacks.AlgebraicGeometry.SheafOfModules.stalkSkyscraperAdjunction O p).counit.app N = (Stacks.AlgebraicGeometry.SheafOfModules.skyscraperStalkIsoObj O p N).hom :=
   Eq.trans
-    (congrArg (fun k ↦ k ≫ (skyscraperStalkIsoObj O p N).hom)
-      ((stalkFunctor O p).map_id (skyscraperObj O p N)))
+    (congrArg (fun k ↦ k ≫ (Stacks.AlgebraicGeometry.SheafOfModules.skyscraperStalkIsoObj O p N).hom)
+      ((Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor O p).map_id (Stacks.AlgebraicGeometry.SheafOfModules.skyscraperObj O p N)))
     (Category.id_comp _)
 
 /-- Each component of the counit of the stalk--skyscraper adjunction is an isomorphism. -/
-instance isIso_stalkSkyscraperAdjunction_counit_app
+instance _root_.Stacks.AlgebraicGeometry.SheafOfModules.isIso_stalkSkyscraperAdjunction_counit_app
     (N : ModuleCat.{u} (TopCat.Presheaf.stalk (C := RingCat.{u}) O.obj p)) :
-    IsIso ((stalkSkyscraperAdjunction O p).counit.app N) :=
-  (stalkSkyscraperAdjunction_counit_app O p N).symm ▸ (skyscraperStalkIsoObj O p N).isIso_hom
+    IsIso ((Stacks.AlgebraicGeometry.SheafOfModules.stalkSkyscraperAdjunction O p).counit.app N) :=
+  (Stacks.AlgebraicGeometry.SheafOfModules.stalkSkyscraperAdjunction_counit_app O p N).symm ▸ (Stacks.AlgebraicGeometry.SheafOfModules.skyscraperStalkIsoObj O p N).isIso_hom
 
 /-- The counit of the stalk--skyscraper adjunction is an isomorphism, on any space. -/
-instance isIso_stalkSkyscraperAdjunction_counit :
-    IsIso (stalkSkyscraperAdjunction O p).counit :=
+instance _root_.Stacks.AlgebraicGeometry.SheafOfModules.isIso_stalkSkyscraperAdjunction_counit :
+    IsIso (Stacks.AlgebraicGeometry.SheafOfModules.stalkSkyscraperAdjunction O p).counit :=
   NatIso.isIso_of_isIso_app _
 
 /-- **The stalk functor applied to the unit of the stalk--skyscraper adjunction is invertible**,
 on any space. -/
-theorem isIso_stalkFunctor_map_stalkSkyscraperAdjunction_unit_app
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.isIso_stalkFunctor_map_stalkSkyscraperAdjunction_unit_app
     (M : _root_.SheafOfModules.{u} O) :
-    IsIso ((stalkFunctor O p).map ((stalkSkyscraperAdjunction O p).unit.app M)) :=
-  IsIso.of_isIso_fac_right ((stalkSkyscraperAdjunction O p).left_triangle_components M)
+    IsIso ((Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor O p).map ((Stacks.AlgebraicGeometry.SheafOfModules.stalkSkyscraperAdjunction O p).unit.app M)) :=
+  IsIso.of_isIso_fac_right ((Stacks.AlgebraicGeometry.SheafOfModules.stalkSkyscraperAdjunction O p).left_triangle_components M)
 
 /-- **On a space whose only point is `p`, the unit of the stalk--skyscraper adjunction is
 invertible.** -/
-theorem isIso_stalkSkyscraperAdjunction_unit_app_of_unique (hT : ∀ q : T, q = p)
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.isIso_stalkSkyscraperAdjunction_unit_app_of_unique (hT : ∀ q : T, q = p)
     (M : _root_.SheafOfModules.{u} O) :
-    IsIso ((stalkSkyscraperAdjunction O p).unit.app M) := by
-  rw [isIso_iff_forall_isIso_stalkFunctor_map]
-  exact fun q ↦ hT q ▸ isIso_stalkFunctor_map_stalkSkyscraperAdjunction_unit_app O p M
+    IsIso ((Stacks.AlgebraicGeometry.SheafOfModules.stalkSkyscraperAdjunction O p).unit.app M) := by
+  rw [Stacks.AlgebraicGeometry.SheafOfModules.isIso_iff_forall_isIso_stalkFunctor_map]
+  exact fun q ↦ hT q ▸ Stacks.AlgebraicGeometry.SheafOfModules.isIso_stalkFunctor_map_stalkSkyscraperAdjunction_unit_app O p M
 
 /-- **On a space with a single point, taking the stalk is an equivalence**
 `Mod(𝒪) ≌ Mod(𝒪_p)`. -/
-def onePointStalkEquivalence (hT : ∀ q : T, q = p) :
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.onePointStalkEquivalence (hT : ∀ q : T, q = p) :
     _root_.SheafOfModules.{u} O ≌
       ModuleCat.{u} (TopCat.Presheaf.stalk (C := RingCat.{u}) O.obj p) :=
   haveI : ∀ M : _root_.SheafOfModules.{u} O,
-      IsIso ((stalkSkyscraperAdjunction O p).unit.app M) :=
-    isIso_stalkSkyscraperAdjunction_unit_app_of_unique O p hT
-  haveI : IsIso (stalkSkyscraperAdjunction O p).unit := NatIso.isIso_of_isIso_app _
-  (stalkSkyscraperAdjunction O p).toEquivalence
+      IsIso ((Stacks.AlgebraicGeometry.SheafOfModules.stalkSkyscraperAdjunction O p).unit.app M) :=
+    Stacks.AlgebraicGeometry.SheafOfModules.isIso_stalkSkyscraperAdjunction_unit_app_of_unique O p hT
+  haveI : IsIso (Stacks.AlgebraicGeometry.SheafOfModules.stalkSkyscraperAdjunction O p).unit := NatIso.isIso_of_isIso_app _
+  (Stacks.AlgebraicGeometry.SheafOfModules.stalkSkyscraperAdjunction O p).toEquivalence
 
 end AlgebraicGeometry.SheafOfModules
 
@@ -117,7 +117,7 @@ end AlgebraicGeometry.SheafOfModules
 
 namespace Stacks.RingedSpace
 
-open AlgebraicGeometry.GodementResolution AlgebraicGeometry.SheafOfModules
+open AlgebraicGeometry.GodementResolution _root_.AlgebraicGeometry.SheafOfModules
 open RingedSpaceModuleAdjunction
 
 variable {Z W : AlgebraicGeometry.RingedSpace.{u, u}} (f : Z ⟶ W) (q : Z.carrier)
@@ -135,7 +135,7 @@ def restrictedStalkEquivalence (hZ : ∀ r : Z.carrier, r = q) (h : IsIso (stalk
       ModuleCat.{u} (TopCat.Presheaf.stalk (C := RingCat.{u}) (X := W.carrier)
         (structureSheafRing W).obj (f.hom.base q)) :=
   haveI := isEquivalence_restrictScalars_stalkRingMap f q h
-  (onePointStalkEquivalence (structureSheafRing Z) q hZ).trans
+  (AlgebraicGeometry.SheafOfModules.onePointStalkEquivalence (structureSheafRing Z) q hZ).trans
     (ModuleCat.restrictScalars.{u, u, u} (stalkRingMap f q).hom).asEquivalence
 
 /-- The functor of `restrictedStalkEquivalence f q hZ h` is `restrictedStalkFunctor f q`. -/
@@ -148,7 +148,7 @@ over `𝒪_{W, f q}` through `restrictedStalkEquivalence` is taking its stalk at
 def pullbackRestrictedStalkComparison (hZ : ∀ r : Z.carrier, r = q)
     (h : IsIso (stalkRingMap f q)) :
     modulePullback f ⋙ (restrictedStalkEquivalence f q hZ h).functor ≅
-      stalkFunctor (structureSheafRing W) (f.hom.base q) :=
+      AlgebraicGeometry.SheafOfModules.stalkFunctor (structureSheafRing W) (f.hom.base q) :=
   (restrictedStalkPullbackIso f q h).symm
 
 end Stacks.RingedSpace

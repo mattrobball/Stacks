@@ -73,15 +73,17 @@ image of `Z₁` in `Y`, so finality of `b₂` applies to `Y ⟶ X₁ ⟶ X₂`.
 * [Stacks Project, Tag 083Q](https://stacks.math.columbia.edu/tag/083Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 083Q for closed subspaces.** The inverse image of a closed subspace `Z ⊆ X` along a
 morphism `f : Y ⟶ X` of algebraic spaces, as a closed subspace of `Y`.  This is the fibre
@@ -194,3 +196,4 @@ theorem exists_isPullback_blowup_of_isFlat
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -22,9 +22,11 @@ which composes a lift along two *functors*; Mathlib's `IsHomLift.comp` composes 
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-variable {𝒜 ℬ 𝒞 : Type*} [Category 𝒜] [Category ℬ] [Category 𝒞]
+variable {𝒜 ℬ 𝒞 : Type*} [CategoryTheory.Category 𝒜] [CategoryTheory.Category ℬ] [CategoryTheory.Category 𝒞]
 
 /-- Vertical composition of lifts along two functors: if `φ` lies over `ψ` for `p` and
 `ψ` lies over `f` for `q`, then `φ` lies over `f` for `p ⋙ q`. -/
@@ -32,24 +34,25 @@ lemma IsHomLift.comp_functor (p : 𝒜 ⥤ ℬ) (q : ℬ ⥤ 𝒞)
     {U V : 𝒞} {a b : ℬ} {x y : 𝒜} (f : U ⟶ V) (ψ : a ⟶ b) (φ : x ⟶ y)
     [p.IsHomLift ψ φ] [q.IsHomLift f ψ] :
     (p ⋙ q).IsHomLift f φ := by
-  have hxa : p.obj x = a := IsHomLift.domain_eq p ψ φ
-  have hyb : p.obj y = b := IsHomLift.codomain_eq p ψ φ
-  have haU : q.obj a = U := IsHomLift.domain_eq q f ψ
-  have hbV : q.obj b = V := IsHomLift.codomain_eq q f ψ
-  refine IsHomLift.of_fac' (p ⋙ q) f φ (by simp [hxa, haU]) (by simp [hyb, hbV]) ?_
-  simp only [Functor.comp_map]
-  rw [IsHomLift.fac' p ψ φ, q.map_comp, q.map_comp, eqToHom_map, eqToHom_map,
-    IsHomLift.fac' q f ψ]
-  simp [Category.assoc]
+  have hxa : p.obj x = a := CategoryTheory.IsHomLift.domain_eq p ψ φ
+  have hyb : p.obj y = b := CategoryTheory.IsHomLift.codomain_eq p ψ φ
+  have haU : q.obj a = U := CategoryTheory.IsHomLift.domain_eq q f ψ
+  have hbV : q.obj b = V := CategoryTheory.IsHomLift.codomain_eq q f ψ
+  refine CategoryTheory.IsHomLift.of_fac' (p ⋙ q) f φ (by simp [hxa, haU]) (by simp [hyb, hbV]) ?_
+  simp only [CategoryTheory.Functor.comp_map]
+  rw [CategoryTheory.IsHomLift.fac' p ψ φ, q.map_comp, q.map_comp, CategoryTheory.eqToHom_map, CategoryTheory.eqToHom_map,
+    CategoryTheory.IsHomLift.fac' q f ψ]
+  simp [CategoryTheory.Category.assoc]
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- **Stacks 09WW.** The composition of two functors that are fibred in groupoids is
 fibred in groupoids. -/
 @[stacks 09WW]
 theorem IsFiberedInGroupoids.comp (p : 𝒜 ⥤ ℬ) (q : ℬ ⥤ 𝒞)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) :
-    (p ⋙ q).IsFiberedInGroupoids := by
+    (hp : (IsFiberedInGroupoids p)) (hq : (IsFiberedInGroupoids q)) :
+    (IsFiberedInGroupoids (p ⋙ q)) := by
   refine ⟨fun f x hx ↦ ?_, fun φ ψ f hf ↦ ?_⟩
   · -- Lift `f` along `q` to some `ψ`, then lift `ψ` along `p` to get `φ`.
     obtain ⟨b, ψ, _⟩ := hq.exists_lift f (p.obj x) hx
@@ -60,8 +63,9 @@ theorem IsFiberedInGroupoids.comp (p : 𝒜 ⥤ ℬ) (q : ℬ ⥤ 𝒞)
     obtain ⟨χ, ⟨hχ1, hχ2⟩, hχuniq⟩ := hp.unique_lift φ ψ g hg2
     refine ⟨χ, ⟨by simpa [hχ1] using hg1, hχ2⟩, fun χ' hχ' ↦ ?_⟩
     refine hχuniq χ' ⟨hguniq (p.map χ') ⟨hχ'.1, ?_⟩, hχ'.2⟩
-    simpa [Functor.map_comp] using congrArg p.map hχ'.2
+    simpa [CategoryTheory.Functor.map_comp] using congrArg p.map hχ'.2
 
 end Functor
 
 end CategoryTheory
+end Stacks

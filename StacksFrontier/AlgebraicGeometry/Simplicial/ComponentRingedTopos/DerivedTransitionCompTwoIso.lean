@@ -28,6 +28,7 @@ followed by the derived pullback isomorphism of the 2-isomorphism
 * [Stacks Project, Tag 04IC](https://stacks.math.columbia.edu/tag/04IC)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.hasLeftDerivedFunctor_transitionPullbackOnHomotopy
 attribute [local instance]
@@ -35,7 +36,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPushforward
 open Stacks.Cohomology.DerivedPullbackOfToposHom Stacks.Cohomology.DerivedBaseChangeOfToposHom
 open Stacks.Cohomology.DerivedPullbackCompositionOfToposHom
@@ -76,9 +77,9 @@ theorem pullbackModulesCompIso_inv_comp_twoIso_eq (f : RingedToposHom X Y)
     (E : Stacks.Sheaves.RingedToposModules.pushforwardModules f.toModulesHom ⋙
         Stacks.Sheaves.RingedToposModules.pushforwardModules g.toModulesHom ≅
       Stacks.Sheaves.RingedToposModules.pushforwardModules h.toModulesHom)
-    (hE : ∀ M, (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+    (hE : ∀ M, (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
         (E.hom.app M) =
-      t.e.hom.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)) :
+      t.e.hom.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)) :
     (pullbackModulesCompIso f g).inv ≫ t.pullbackModulesIso.hom =
       (Adjunction.leftAdjointUniq
         ((Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules
@@ -95,36 +96,36 @@ theorem pullbackModulesCompIso_inv_comp_twoIso_eq (f : RingedToposHom X Y)
     g.toModulesPushforwardIso f.toModulesPushforwardIso
   simp only [pullbackAdjPushforwardModules] at hc ⊢
   rw [hc, Stacks.CategoryTheory.conjugateEquiv_ofNatIsoRight,
-    Adjunction.conjugateEquiv_leftAdjointUniq_ofNatIsoRight_inv, Iso.eq_inv_comp]
+    CategoryTheory.Adjunction.conjugateEquiv_leftAdjointUniq_ofNatIsoRight_inv, Iso.eq_inv_comp]
   refine NatTrans.ext (funext fun M => ?_)
   apply Stacks.Sheaves.RingedToposModules.hom_ext_moduleSheafFunctor
-  have hEinv : (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+  have hEinv : (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
       (E.inv.app M) =
-        t.e.inv.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) :=
+        t.e.inv.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) :=
     congrArg Iso.inv (@Iso.ext _ _ _ _
-      ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).mapIso (E.app M))
-      (t.e.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)) (hE M))
-  have a₁ : (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).mapIso (E.app M))
+      (t.e.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)) (hE M))
+  have a₁ : (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
       ((pushforwardModulesCompIso f g).hom.app M) = 𝟙 _ := rfl
-  have a₂ : (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+  have a₂ : (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
       (t.pushforwardModulesIso.inv.app M) =
-        t.e.inv.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) := rfl
-  have hw : (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+        t.e.inv.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M) := rfl
+  have hw : (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
         (g.pushforwardModules.map (f.toModulesPushforwardIso.hom.app M)) =
       CategoryStruct.id (g.toToposHom.pushforward.obj
         (f.toToposHom.pushforward.obj
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))) :=
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))) :=
     (moduleSheafFunctor_map_pushforwardModules_map g (f.toModulesPushforwardIso.hom.app M)).trans
       ((congrArg g.toToposHom.pushforward.map
           (moduleSheafFunctor_map_toModulesPushforwardIso_hom_app_eq_id f M)).trans
         (CategoryTheory.Functor.map_id g.toToposHom.pushforward
           (f.toToposHom.pushforward.obj
-            (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))))
+            (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))))
   simp only [NatTrans.comp_app, CategoryTheory.Functor.map_comp, Iso.symm_hom, Iso.trans_hom,
     Functor.isoWhiskerLeft_hom, Functor.isoWhiskerRight_hom, Functor.whiskerLeft_app,
     Functor.whiskerRight_app, hw,
     moduleSheafFunctor_map_toModulesPushforwardIso_hom_app_eq_id, a₁, a₂, hEinv]
-  exact Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  exact CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 end AlgebraicGeometry.RingedToposHom
 
@@ -136,11 +137,11 @@ variable (S : SimplicialSiteSituation.{u}) (O : Sheaf S.totalTopology CommRingCa
 followed by the 2-isomorphism `f_ψ ∘ f_φ ≅ f_{ψ ≫ φ}`.** -/
 theorem transitionPullbackModulesCompIso_inv_eq_twoIso {l m n : SimplexCategory} (ψ : l ⟶ m)
     (φ : m ⟶ n) :
-    (RingedToposHom.pullbackModulesCompIso (S.transitionRingedToposHom O φ)
+    (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso (S.transitionRingedToposHom O φ)
           (S.transitionRingedToposHom O ψ)).inv ≫
         (S.transitionRingedToposHomCompTwoIso O ψ φ).pullbackModulesIso.hom =
       (S.transitionPullbackModulesCompIso O ψ φ).inv :=
-  RingedToposHom.pullbackModulesCompIso_inv_comp_twoIso_eq _ _ _
+  AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso_inv_comp_twoIso_eq _ _ _
     (S.transitionPushforwardModulesCompIso O ψ φ)
     (fun M ↦ S.moduleSheaf_transitionPushforwardModulesCompIso_hom O ψ φ M)
 
@@ -161,13 +162,13 @@ theorem derivedTransitionCompComparison_app_eq_twoIso {l m n : SimplexCategory} 
   have h₂ := derivedPullbackIsoOfTwoIso_hom_fac (S.transitionRingedToposHomCompTwoIso O ψ φ) K
   have h₃ := derivedPullbackCompComparison_app_comp_derivedPullbackComparison_app'
     (S.transitionRingedToposHom O φ) (S.transitionRingedToposHom O ψ) K
-  have h₄ : (RingedToposHom.pullbackModulesCompIso (S.transitionRingedToposHom O φ)
+  have h₄ : (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso (S.transitionRingedToposHom O φ)
         (S.transitionRingedToposHom O ψ)).symm ≪≫
       (S.transitionRingedToposHomCompTwoIso O ψ φ).pullbackModulesIso =
         (S.transitionPullbackModulesCompIso O ψ φ).symm :=
     Iso.ext (S.transitionPullbackModulesCompIso_inv_eq_twoIso O ψ φ)
   have h₅ := mapHomotopyCategoryCompIso_trans_hom_app
-    (RingedToposHom.pullbackModulesCompIso (S.transitionRingedToposHom O φ)
+    (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso (S.transitionRingedToposHom O φ)
       (S.transitionRingedToposHom O ψ)).symm
     (S.transitionRingedToposHomCompTwoIso O ψ φ).pullbackModulesIso K
   rw [h₄] at h₅
@@ -204,3 +205,4 @@ theorem derivedTransitionCompComparison_eq_twoIso {l m n : SimplexCategory} (ψ 
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

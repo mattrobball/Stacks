@@ -51,15 +51,17 @@ see the implementation notes of `StacksFrontier.AlgebraicGeometry.FormalSpace.Ri
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin
+open scoped _root_.AlgebraicGeometry
 
 namespace ContractionSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {c : ContractionSituation B S hS} {V : BigFppfOver B S hS}
 
 /-- For a triple with `Z = ∅`, the point of `U'` over `V` given by its second component
@@ -96,15 +98,15 @@ end ContractionSituation
 
 open ContractionSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The underlying scheme of an object of the site whose underlying scheme is affine with local
 ring of global sections is nonempty. -/
 theorem nonempty_toScheme_of_isLocalRing (V : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     [IsLocalRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)] :
     Nonempty ((BigFppfOver.toScheme B S hS).obj V) :=
-  ⟨(Scheme.homeoOfIso ((BigFppfOver.toScheme B S hS).obj V).isoSpec).symm
+  ⟨(AlgebraicGeometry.Scheme.homeoOfIso ((BigFppfOver.toScheme B S hS).obj V).isoSpec).symm
     (IsLocalRing.closedPoint _)⟩
 
 /-- A triple with `Z = ∅` is the restriction of the triple of a point `e` of `U'` as soon as `e`
@@ -170,10 +172,10 @@ theorem contractionFunctor_satisfiesRS (c : ContractionSituation B S hS) :
   have hW := FormalSpace.satisfiesRSFunctor_of_isFormalAlgebraicSpace c.isLocallyNoetherian_W.1
     i.hom j.hom i'.hom j'.hom w' hX hX' hY hY' hX₁ hX'₁ hY₁ hY'₁ hci hpo
   -- the four corners have one point, the first one at least one
-  have : IsAffine (T.obj X.obj) := hX.1
-  have : IsAffine (T.obj X'.obj) := hX'.1
-  have : IsAffine (T.obj Y.obj) := hY.1
-  have : IsAffine (T.obj Y'.obj) := hY'.1
+  have : AlgebraicGeometry.IsAffine (T.obj X.obj) := hX.1
+  have : AlgebraicGeometry.IsAffine (T.obj X'.obj) := hX'.1
+  have : AlgebraicGeometry.IsAffine (T.obj Y.obj) := hY.1
+  have : AlgebraicGeometry.IsAffine (T.obj Y'.obj) := hY'.1
   have : IsLocalRing Γ(T.obj X.obj, ⊤) := hX.2.1
   have : IsLocalRing Γ(T.obj X'.obj, ⊤) := hX'.2.1
   have : IsLocalRing Γ(T.obj Y.obj, ⊤) := hY.2.1
@@ -237,3 +239,4 @@ theorem contractionFunctor_satisfiesRS (c : ContractionSituation B S hS) :
       exact Triple.eq_of_Z_eq_univ c t t' ht ht' key
 
 end AlgebraicGeometry.Artin
+end Stacks

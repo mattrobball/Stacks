@@ -35,9 +35,10 @@ to a chart raises it to the maximum of the two, which is where
 * [Stacks Project, Tag 05JP](https://stacks.math.columbia.edu/tag/05JP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u m
 
@@ -56,3 +57,4 @@ noncomputable abbrev IsLocallyProjective (B : BigFppfSite.{u}) (S : Scheme.{u})
 end AlgebraicGeometry.Space
 
 end
+end Stacks

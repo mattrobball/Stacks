@@ -28,7 +28,7 @@ open Stacks.Sheaves.RingedToposModules
 /-- **Finite presentation in the sense of Mathlib is finite presentation on the site**,
 Stacks 03DL(7), on a ringed topos whose slices admit sheafification. -/
 theorem isFinitePresentationOnSite_of_isFinitePresentation
-    {X : _root_.AlgebraicGeometry.RingedSite.{u, v, w}}
+    {X : AlgebraicGeometry.RingedSite.{u, v, w}}
     [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     [X.J.HasSheafCompose (forget RingCat.{w})]
     [X.J.HasSheafCompose (forget AddCommGrpCat.{w})]
@@ -37,7 +37,7 @@ theorem isFinitePresentationOnSite_of_isFinitePresentation
     [∀ U : X.C, HasWeakSheafify (X.J.over U) AddCommGrpCat.{w}]
     [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) [F.IsFinitePresentation] :
-    F.IsFinitePresentationOnSite :=
+    (Stacks.SheafOfModules.IsFinitePresentationOnSite F) :=
   SheafOfModules.IsFinitePresentationOnSite.of_iso
     ((Adjunction.leftAdjointUniq (pullbackAdjPushforwardModules (RingedToposHom.id X))
       (Adjunction.id.ofNatIsoRight (pushforwardModulesIdIso X).symm)).app F)

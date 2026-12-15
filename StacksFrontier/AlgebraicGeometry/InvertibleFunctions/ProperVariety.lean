@@ -53,38 +53,40 @@ normal, is `AlgebraicGeometry.fg_units_quotient_of_isOpenImmersion_into_properVa
 * [Stacks Project, Tag 0BXR](https://stacks.math.columbia.edu/tag/0BXR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Tag 04L2 (4) for an algebraically closed base field.** The ring of global functions
 on a proper variety over an algebraically closed field is the base field: by
 `AlgebraicGeometry.isField_of_universallyClosed` it is a field, by
 `AlgebraicGeometry.finite_appTop_of_universallyClosed` it is finite over `k`, and a finite -- hence
 integral -- extension of an algebraically closed field is trivial. -/
-theorem surjective_appTop_of_isAlgClosed (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProperVariety k f] :
-    Function.Surjective ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom := by
-  let : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
-  let : Field Γ(X, ⊤) := (isField_of_universallyClosed k f).toField
+theorem surjective_appTop_of_isAlgClosed (k : Type u) [Field k] [IsAlgClosed k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsProperVariety k f] :
+    Function.Surjective ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom := by
+  let : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+  let : Field Γ(X, ⊤) := (AlgebraicGeometry.isField_of_universallyClosed k f).toField
   let : Module.Finite k Γ(X, ⊤) := by
     rw [← RingHom.finite_algebraMap]
-    exact (finite_appTop_of_universallyClosed k f).comp
-      (RingHom.Finite.of_surjective ((Scheme.ΓSpecIso (.of k)).inv.hom)
-        (fun x => ⟨(Scheme.ΓSpecIso (.of k)).hom.hom x, by simp⟩))
+    exact (AlgebraicGeometry.finite_appTop_of_universallyClosed k f).comp
+      (RingHom.Finite.of_surjective ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom)
+        (fun x => ⟨(AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom.hom x, by simp⟩))
   have : Algebra.IsIntegral k Γ(X, ⊤) := Algebra.IsIntegral.of_finite k _
   exact (IsAlgClosed.algebraMap_bijective_of_isIntegral (k := k) (K := Γ(X, ⊤))).surjective
 
 /-- Every invertible global function on a proper variety over an algebraically closed field is a
 constant, coming from a unit of the base field. -/
 theorem forall_units_mem_range_of_isAlgClosed (k : Type u) [Field k] [IsAlgClosed k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProperVariety k f] (s : Γ(X, ⊤)ˣ) :
-    s ∈ (Units.map (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).toMonoidHom).range := by
-  let : Field Γ(X, ⊤) := (isField_of_universallyClosed k f).toField
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsProperVariety k f] (s : Γ(X, ⊤)ˣ) :
+    s ∈ (Units.map (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).toMonoidHom).range := by
+  let : Field Γ(X, ⊤) := (AlgebraicGeometry.isField_of_universallyClosed k f).toField
   obtain ⟨c, hc⟩ := surjective_appTop_of_isAlgClosed k f (s : Γ(X, ⊤))
   have hc0 : c ≠ 0 := by
     rintro rfl
@@ -94,14 +96,14 @@ theorem forall_units_mem_range_of_isAlgClosed (k : Type u) [Field k] [IsAlgClose
 /-- Tag 04L4 for an open of a normal proper variety, phrased with the open as a member of
 `AlgebraicGeometry.Scheme.Opens`. -/
 theorem fg_units_quotient_opens_of_normal_properVariety (k : Type u) [Field k] [IsAlgClosed k]
-    {Z : Scheme.{u}} (g : Z ⟶ Spec (.of k)) [IsProperVariety k g]
+    {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ AlgebraicGeometry.Spec (.of k)) [IsProperVariety k g]
     (hnorm : ∀ V : Z.affineOpens, IsIntegrallyClosed Γ(Z, V.val))
     (V : Z.Opens) (hV : (V : Set Z).Nonempty) :
     Group.FG (Γ(Z, V)ˣ ⧸ (Units.map
       ((Z.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op).hom.comp
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom).toMonoidHom).range) := by
-  have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian g
-  have : IsNoetherian Z := isNoetherian_of_locallyOfFiniteType g
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom).toMonoidHom).range) := by
+  have : AlgebraicGeometry.IsLocallyNoetherian Z := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
+  have : AlgebraicGeometry.IsNoetherian Z := isNoetherian_of_locallyOfFiniteType g
   have hgen : genericPoint Z ∈ V :=
     (genericPoint_spec (α := Z)).mem_open_set_iff V.isOpen |>.mpr (by simpa using hV)
   exact fg_units_quotient_of_constant_globalUnits hnorm _
@@ -109,12 +111,12 @@ theorem fg_units_quotient_opens_of_normal_properVariety (k : Type u) [Field k] [
 
 /-- The restriction to the image of an open immersion, followed by the induced isomorphism on
 sections, is the map on global sections. -/
-private theorem map_le_top_comp_appIso {X Z : Scheme.{u}} (j : X ⟶ Z) [IsOpenImmersion j] :
+private theorem map_le_top_comp_appIso {X Z : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ Z) [AlgebraicGeometry.IsOpenImmersion j] :
     Z.presheaf.map (homOfLE (le_top : (j ''ᵁ (⊤ : X.Opens)) ≤ ⊤)).op ≫ (j.appIso ⊤).hom
       = j.appTop := by
-  rw [Scheme.Hom.appIso_hom', Scheme.Hom.map_appLE, Scheme.Hom.appLE, Scheme.Hom.appTop]
+  rw [AlgebraicGeometry.Scheme.Hom.appIso_hom', AlgebraicGeometry.Scheme.Hom.map_appLE, AlgebraicGeometry.Scheme.Hom.appLE, AlgebraicGeometry.Scheme.Hom.appTop]
   convert Category.comp_id (j.app ⊤) using 2
-  rw [Subsingleton.elim (homOfLE (le_top.trans (Scheme.Hom.preimage_top j).ge))
+  rw [Subsingleton.elim (homOfLE (le_top.trans (AlgebraicGeometry.Scheme.Hom.preimage_top j).ge))
     (𝟙 (⊤ : X.Opens))]
   simp
 
@@ -126,12 +128,12 @@ constants form a finitely generated group.
 This is the tag for the case where the ambient proper variety is already normal; the general case
 reduces to it by Tag 0BXR. -/
 theorem fg_units_quotient_of_isOpenImmersion_into_normal_properVariety
-    (k : Type u) [Field k] [IsAlgClosed k] {X Z : Scheme.{u}}
-    (g : Z ⟶ Spec (.of k)) [IsProperVariety k g]
+    (k : Type u) [Field k] [IsAlgClosed k] {X Z : AlgebraicGeometry.Scheme.{u}}
+    (g : Z ⟶ AlgebraicGeometry.Spec (.of k)) [IsProperVariety k g]
     (hnorm : ∀ V : Z.affineOpens, IsIntegrallyClosed Γ(Z, V.val))
-    (j : X ⟶ Z) [IsOpenImmersion j] :
+    (j : X ⟶ Z) [AlgebraicGeometry.IsOpenImmersion j] :
     Group.FG (Γ(X, ⊤)ˣ ⧸ (Units.map
-      (((Scheme.ΓSpecIso (.of k)).inv ≫ (j ≫ g).appTop).hom).toMonoidHom).range) := by
+      (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (j ≫ g).appTop).hom).toMonoidHom).range) := by
   classical
   rcases isEmpty_or_nonempty X with hX | hX
   · -- an empty source has only the trivial unit group
@@ -142,17 +144,17 @@ theorem fg_units_quotient_of_isOpenImmersion_into_normal_properVariety
   have hV : (V : Set Z).Nonempty :=
     ⟨j.base (Classical.arbitrary X), ⟨Classical.arbitrary X, trivial, rfl⟩⟩
   have hFG := fg_units_quotient_opens_of_normal_properVariety k g hnorm V hV
-  set φZ : k →+* Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom with hφZ
+  set φZ : k →+* Γ(Z, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom with hφZ
   set ψ : k →+* Γ(Z, V) :=
     (Z.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op).hom.comp φZ with hψ
-  set φX : k →+* Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ (j ≫ g).appTop).hom with hφX
+  set φX : k →+* Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (j ≫ g).appTop).hom with hφX
   let ε : Γ(Z, V) ≃+* Γ(X, ⊤) := (j.appIso ⊤).commRingCatIsoToRingEquiv
   have hkey : ∀ c : k, ε (ψ c) = φX c := by
     intro c
     have h := map_le_top_comp_appIso j
-    have h2 : ((Scheme.ΓSpecIso (.of k)).inv ≫ (j ≫ g).appTop)
-        = ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop) ≫ j.appTop := by
-      rw [Scheme.Hom.comp_appTop, Category.assoc]
+    have h2 : ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (j ≫ g).appTop)
+        = ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop) ≫ j.appTop := by
+      rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, Category.assoc]
     change ((j.appIso ⊤).hom.hom) (((Z.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op).hom) (φZ c)) = _
     rw [hφX, h2]
     change _ = j.appTop.hom (φZ c)
@@ -183,12 +185,12 @@ isomorphism over the normal open `X`. Everything else in this statement is the t
 is proved as `AlgebraicGeometry.exists_normal_properVariety_model`, and the tag without it is
 `AlgebraicGeometry.fg_units_quotient_of_isOpenImmersion_into_properVariety`. -/
 theorem fg_units_quotient_of_exists_normal_model (k : Type u) [Field k] [IsAlgClosed k]
-    {X Xbar : Scheme.{u}} (f : Xbar ⟶ Spec (.of k)) [IsProperVariety k f]
-    (i : X ⟶ Xbar) [IsOpenImmersion i] [IsNormal X]
-    (hmodel : ∃ (Z : Scheme.{u}) (g : Z ⟶ Spec (.of k)) (_ : IsProperVariety k g)
+    {X Xbar : AlgebraicGeometry.Scheme.{u}} (f : Xbar ⟶ AlgebraicGeometry.Spec (.of k)) [IsProperVariety k f]
+    (i : X ⟶ Xbar) [AlgebraicGeometry.IsOpenImmersion i] [IsNormal X]
+    (hmodel : ∃ (Z : AlgebraicGeometry.Scheme.{u}) (g : Z ⟶ AlgebraicGeometry.Spec (.of k)) (_ : IsProperVariety k g)
       (_ : ∀ V : Z.affineOpens, IsIntegrallyClosed Γ(Z, V.val)) (j : X ⟶ Z)
-      (_ : IsOpenImmersion j), j ≫ g = i ≫ f) :
-    letI φ : k →+* Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ (i ≫ f).appTop).hom
+      (_ : AlgebraicGeometry.IsOpenImmersion j), j ≫ g = i ≫ f) :
+    letI φ : k →+* Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (i ≫ f).appTop).hom
     Group.FG (Γ(X, ⊤)ˣ ⧸ (Units.map φ.toMonoidHom).range) := by
   obtain ⟨Z, g, _, hnorm, j, _, hcomm⟩ := hmodel
   have h := fg_units_quotient_of_isOpenImmersion_into_normal_properVariety k g hnorm j
@@ -198,3 +200,4 @@ theorem fg_units_quotient_of_exists_normal_model (k : Type u) [Field k] [IsAlgCl
 end AlgebraicGeometry
 
 end
+end Stacks

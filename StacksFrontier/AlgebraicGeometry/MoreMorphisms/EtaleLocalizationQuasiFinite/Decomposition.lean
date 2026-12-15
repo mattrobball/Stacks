@@ -54,6 +54,7 @@ subscheme. Emptiness of the last fibre is expressed by emptiness of its type of 
 * [Stacks Project, Tag 02LP](https://stacks.math.columbia.edu/tag/02LP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -61,32 +62,33 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Separating finitely many isolated fibre points -/
 
 /-- Over the distinguished point of an elementary étale neighbourhood, the spectrum of the
 tensor product of residue fields at a point of the base change is a single point. -/
 private theorem EtaleNeighborhood.subsingleton_spec_tensor_of_isElementary (f : X ⟶ S) {s : S}
-    {U : EtaleNeighborhood S s} (hU : U.IsElementary) (T : Scheme.Pullback.Triplet f U.toBase)
+    {U : EtaleNeighborhood S s} (hU : U.IsElementary) (T : AlgebraicGeometry.Scheme.Pullback.Triplet f U.toBase)
     (hyT : T.y = U.point) (hsT : T.s = U.toBase U.point) :
-    Subsingleton (Spec T.tensor) := by
+    Subsingleton (AlgebraicGeometry.Spec T.tensor) := by
   have hUres : IsIso (U.toBase.residueFieldMap U.point) := (U.isElementary_iff).mp hU
-  let T' : Scheme.Pullback.Triplet f U.toBase :=
+  let T' : AlgebraicGeometry.Scheme.Pullback.Triplet f U.toBase :=
     ⟨T.x, U.point, U.toBase U.point, T.hx.trans hsT, rfl⟩
-  have hTeq : T = T' := Scheme.Pullback.Triplet.ext rfl hyT
-  have hT'sub : Subsingleton (Spec T'.tensor) := by
+  have hTeq : T = T' := AlgebraicGeometry.Scheme.Pullback.Triplet.ext rfl hyT
+  have hT'sub : Subsingleton (AlgebraicGeometry.Spec T'.tensor) := by
     have : IsIso ((S.residueFieldCongr rfl).inv ≫ U.toBase.residueFieldMap U.point) := by
       simpa using hUres
     have hinl : IsIso T'.tensorInl := by
-      dsimp [Scheme.Pullback.Triplet.tensorInl, Scheme.Pullback.Triplet.tensor]
+      dsimp [AlgebraicGeometry.Scheme.Pullback.Triplet.tensorInl, AlgebraicGeometry.Scheme.Pullback.Triplet.tensor]
       exact (IsPushout.of_hasPushout _ _).isIso_inl_of_isIso
-    have : IsIso (Spec.map T'.tensorInl) := by infer_instance
-    exact (Spec.map T'.tensorInl).isEmbedding.injective.subsingleton
-  have : IsIso (Spec.map (Scheme.Pullback.Triplet.tensorCongr hTeq).inv) := by
+    have : IsIso (AlgebraicGeometry.Spec.map T'.tensorInl) := by infer_instance
+    exact (AlgebraicGeometry.Spec.map T'.tensorInl).isEmbedding.injective.subsingleton
+  have : IsIso (AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Pullback.Triplet.tensorCongr hTeq).inv) := by
     infer_instance
-  exact (Spec.map (Scheme.Pullback.Triplet.tensorCongr hTeq).inv).isEmbedding.injective.subsingleton
+  exact (AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Pullback.Triplet.tensorCongr hTeq).inv).isEmbedding.injective.subsingleton
 
 /-- Two points of the base change along an elementary étale neighbourhood lying over its
 distinguished point and over the same point of the source coincide. -/
@@ -96,57 +98,57 @@ private theorem EtaleNeighborhood.eq_of_fst_eq_of_snd_eq_point (f : X ⟶ S) {s 
     (haX : pullback.fst f U.toBase a = x) (haU : pullback.snd f U.toBase a = U.point)
     (hbX : pullback.fst f U.toBase b = x) (hbU : pullback.snd f U.toBase b = U.point) :
     a = b := by
-  let ca := Scheme.Pullback.carrierEquiv (f := f) (g := U.toBase) a
-  let cb := Scheme.Pullback.carrierEquiv (f := f) (g := U.toBase) b
+  let ca := AlgebraicGeometry.Scheme.Pullback.carrierEquiv (f := f) (g := U.toBase) a
+  let cb := AlgebraicGeometry.Scheme.Pullback.carrierEquiv (f := f) (g := U.toBase) b
   have hT : ca.1 = cb.1 := by
-    apply Scheme.Pullback.Triplet.ext
-    · simpa [ca, cb, Scheme.Pullback.carrierEquiv] using haX.trans hbX.symm
-    · simpa [ca, cb, Scheme.Pullback.carrierEquiv] using haU.trans hbU.symm
+    apply AlgebraicGeometry.Scheme.Pullback.Triplet.ext
+    · simpa [ca, cb, AlgebraicGeometry.Scheme.Pullback.carrierEquiv] using haX.trans hbX.symm
+    · simpa [ca, cb, AlgebraicGeometry.Scheme.Pullback.carrierEquiv] using haU.trans hbU.symm
   have hcbS : cb.1.s = U.toBase U.point := by
     change f (pullback.fst f U.toBase b) = U.toBase U.point
     rw [hbX, hx, U.map_point]
   have hca : ca = cb := by
-    rw [Scheme.Pullback.carrierEquiv_eq_iff]
+    rw [AlgebraicGeometry.Scheme.Pullback.carrierEquiv_eq_iff]
     refine ⟨hT, ?_⟩
     have := EtaleNeighborhood.subsingleton_spec_tensor_of_isElementary f hU cb.1 hbU hcbS
     exact Subsingleton.elim _ _
-  exact (Scheme.Pullback.carrierEquiv (f := f) (g := U.toBase)).injective hca
+  exact (AlgebraicGeometry.Scheme.Pullback.carrierEquiv (f := f) (g := U.toBase)).injective hca
 
 /-- The restriction of a finite morphism to a closed open subscheme of its source is finite. -/
-private theorem isFinite_ι_comp_of_le_of_isClosed {Y Z : Scheme.{u}} {Q V : Y.Opens}
-    (hle : Q ≤ V) (hQ : IsClosed (Q : Set Y)) (g : Y ⟶ Z) [IsFinite (V.ι ≫ g)] :
-    IsFinite (Q.ι ≫ g) := by
+private theorem isFinite_ι_comp_of_le_of_isClosed {Y Z : AlgebraicGeometry.Scheme.{u}} {Q V : Y.Opens}
+    (hle : Q ≤ V) (hQ : IsClosed (Q : Set Y)) (g : Y ⟶ Z) [AlgebraicGeometry.IsFinite (V.ι ≫ g)] :
+    AlgebraicGeometry.IsFinite (Q.ι ≫ g) := by
   let k := Y.homOfLE hle
   have hrange : Set.range k = (k.opensRange : Set V) := by
     ext z
     simp
   have hrangeClosed : IsClosed ((Y.homOfLE hle).opensRange : Set V) := by
-    rw [Scheme.opensRange_homOfLE]
-    simpa only [TopologicalSpace.Opens.map_coe] using hQ.preimage (Scheme.Hom.continuous V.ι)
+    rw [AlgebraicGeometry.Scheme.opensRange_homOfLE]
+    simpa only [TopologicalSpace.Opens.map_coe] using hQ.preimage (AlgebraicGeometry.Scheme.Hom.continuous V.ι)
   have hkclosed : IsClosed (Set.range k) := hrange.symm ▸ hrangeClosed
-  have : IsClosedImmersion k := IsClosedImmersion.of_isPreimmersion k hkclosed
+  have : AlgebraicGeometry.IsClosedImmersion k := AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion k hkclosed
   have hkcomp : k ≫ V.ι = Q.ι := Y.homOfLE_ι hle
   rw [← hkcomp]
-  simpa [Category.assoc] using (inferInstance : IsFinite (k ≫ (V.ι ≫ g)))
+  simpa [Category.assoc] using (inferInstance : AlgebraicGeometry.IsFinite (k ≫ (V.ι ≫ g)))
 
 /-- Restricting a morphism to a smaller open subscheme does not change whether its residue field
 map at a point is an isomorphism. -/
-private theorem isIso_residueFieldMap_ι_comp_of_le {Y Z : Scheme.{u}} {Q V : Y.Opens}
-    (hle : Q ≤ V) (g : Y ⟶ Z) {y : (Q : Scheme.{u})} {v : (V : Scheme.{u})}
+private theorem isIso_residueFieldMap_ι_comp_of_le {Y Z : AlgebraicGeometry.Scheme.{u}} {Q V : Y.Opens}
+    (hle : Q ≤ V) (g : Y ⟶ Z) {y : (Q : AlgebraicGeometry.Scheme.{u})} {v : (V : AlgebraicGeometry.Scheme.{u})}
     (hyv : Y.homOfLE hle y = v)
     (hv : IsIso ((V.ι ≫ g).residueFieldMap v)) : IsIso ((Q.ι ≫ g).residueFieldMap y) := by
   have hcomp : Y.homOfLE hle ≫ V.ι ≫ g = Q.ι ≫ g := by
     rw [← Category.assoc, Y.homOfLE_ι hle]
-  rw [← hcomp, Scheme.residueFieldMap_comp]
+  rw [← hcomp, AlgebraicGeometry.Scheme.residueFieldMap_comp]
   have hfield_comp : IsIso ((V.ι ≫ g).residueFieldMap (Y.homOfLE hle y) ≫
-      ((V : Scheme).residueFieldCongr hyv).hom) := by
-    rw [Scheme.Hom.residueFieldMap_congr' (f := V.ι ≫ g) hyv]
+      ((V : AlgebraicGeometry.Scheme).residueFieldCongr hyv).hom) := by
+    rw [AlgebraicGeometry.Scheme.Hom.residueFieldMap_congr' (f := V.ι ≫ g) hyv]
     infer_instance
   exact IsIso.comp_isIso' ((isIso_comp_right_iff _ _).mp hfield_comp) inferInstance
 
 /-- A smaller open subscheme containing the unique point of a fibre of a morphism still has it as
 the unique point of the fibre. -/
-private theorem fiber_ι_comp_eq_singleton_of_le {Y Z : Scheme.{u}} {Q V : Y.Opens}
+private theorem fiber_ι_comp_eq_singleton_of_le {Y Z : AlgebraicGeometry.Scheme.{u}} {Q V : Y.Opens}
     (hle : Q ≤ V) (g : Y ⟶ Z) (z : Z) {v : V} (hv : {y : V | (V.ι ≫ g) y = z} = {v})
     (hvQ : (v : Y) ∈ Q) : {y : Q | (Q.ι ≫ g) y = z} = {⟨v, hvQ⟩} := by
   have hle' : (Q : Set Y) ⊆ V := hle
@@ -162,11 +164,11 @@ private theorem fiber_ι_comp_eq_singleton_of_le {Y Z : Scheme.{u}} {Q V : Y.Ope
 
 /-- Finitely many closed open sets shrink to pairwise disjoint closed open sets, the `i`-th
 keeping every point of the `i`-th set lying in none of the earlier ones. -/
-private theorem _root_.TopologicalSpace.Opens.exists_pairwise_disjoint_isClosed_le
+private theorem _root_.Stacks.TopologicalSpace.Opens.exists_pairwise_disjoint_isClosed_le
     {α : Type*} [TopologicalSpace α] {n : ℕ} (V : Fin n → TopologicalSpace.Opens α)
     (hV : ∀ i, IsClosed (V i : Set α)) :
     ∃ Q : Fin n → TopologicalSpace.Opens α, (∀ i, IsClosed (Q i : Set α)) ∧ (∀ i, Q i ≤ V i) ∧
-      Pairwise (fun i k => Disjoint (Q i : Set α) (Q k)) ∧
+      _root_.Pairwise (fun i k => Disjoint (Q i : Set α) (Q k)) ∧
       ∀ i, ∀ y ∈ V i, (∀ k : Fin n, k.val < i.val → y ∉ V k) → y ∈ Q i := by
   let Q (i : Fin n) : TopologicalSpace.Opens α :=
     ⟨(V i : Set α) \ ⋃ k : {k : Fin n // k.val < i.val}, (V k : Set α), by
@@ -193,11 +195,11 @@ private theorem _root_.TopologicalSpace.Opens.exists_pairwise_disjoint_isClosed_
 
 /-- Pairwise disjoint opens together with the complement of their union decompose a scheme as
 the coproduct of the corresponding open subschemes. -/
-private theorem isIso_sigmaDesc_ι_of_option_compl {Y : Scheme.{u}} {n : ℕ}
+private theorem isIso_sigmaDesc_ι_of_option_compl {Y : AlgebraicGeometry.Scheme.{u}} {n : ℕ}
     (T : Option (Fin n) → Y.Opens) (hT : (T none : Set Y) = (⋃ i, (T (some i) : Set Y))ᶜ)
-    (hdisj : Pairwise fun i k : Fin n => Disjoint (T (some i) : Set Y) (T (some k))) :
+    (hdisj : _root_.Pairwise fun i k : Fin n => Disjoint (T (some i) : Set Y) (T (some k))) :
     IsIso (Sigma.desc fun a => (T a).ι) := by
-  have hr (a : Option (Fin n)) : (T a).ι.opensRange = T a := Scheme.Opens.opensRange_ι _
+  have hr (a : Option (Fin n)) : (T a).ι.opensRange = T a := AlgebraicGeometry.Scheme.Opens.opensRange_ι _
   have hcover : ⨆ a, (T a).ι.opensRange = ⊤ := by
     apply TopologicalSpace.Opens.ext
     ext y
@@ -207,7 +209,7 @@ private theorem isIso_sigmaDesc_ι_of_option_compl {Y : Scheme.{u}} {n : ℕ}
     · obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hy
       exact Set.mem_iUnion.mpr ⟨some i, hi⟩
     · exact Set.mem_iUnion.mpr ⟨none, by rw [hT]; exact hy⟩
-  have hdisj' : Pairwise fun a b => Disjoint (T a).ι.opensRange (T b).ι.opensRange := by
+  have hdisj' : _root_.Pairwise fun a b => Disjoint (T a).ι.opensRange (T b).ι.opensRange := by
     have hWQ (i : Fin n) : Disjoint (T none : Set Y) (T (some i)) := by
       rw [hT]
       exact disjoint_compl_left.mono_right (Set.subset_iUnion (fun k => (T (some k) : Set Y)) i)
@@ -219,37 +221,37 @@ private theorem isIso_sigmaDesc_ι_of_option_compl {Y : Scheme.{u}} {n : ℕ}
     · exact (hWQ i).symm
     · exact hdisj (by simpa using hab)
   exact (Cofan.nonempty_isColimit_iff_isIso_sigmaDesc (Cofan.mk Y fun a => (T a).ι)).mp
-    (nonempty_isColimit_cofanMk_of _ hcover hdisj')
+    (AlgebraicGeometry.nonempty_isColimit_cofanMk_of _ hcover hdisj')
 
 /-- If closed opens and the complement of their union are taken as open subschemes, each
 inclusion is a closed immersion. -/
-private theorem isClosedImmersion_ι_of_option_compl {Y : Scheme.{u}} {n : ℕ}
+private theorem isClosedImmersion_ι_of_option_compl {Y : AlgebraicGeometry.Scheme.{u}} {n : ℕ}
     (T : Option (Fin n) → Y.Opens) (hT : (T none : Set Y) = (⋃ i, (T (some i) : Set Y))ᶜ)
     (hclosed : ∀ i, IsClosed (T (some i) : Set Y)) (a : Option (Fin n)) :
-    IsClosedImmersion (T a).ι := by
-  apply IsClosedImmersion.of_isPreimmersion
+    AlgebraicGeometry.IsClosedImmersion (T a).ι := by
+  apply AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion
   rcases a with _ | i
-  · simpa [Scheme.Opens.range_ι, hT] using
+  · simpa [AlgebraicGeometry.Scheme.Opens.range_ι, hT] using
       (isOpen_iUnion fun i => (T (some i)).is_open').isClosed_compl
-  · simpa [Scheme.Opens.range_ι] using hclosed i
+  · simpa [AlgebraicGeometry.Scheme.Opens.range_ι] using hclosed i
 
 /-- **Stacks Project, Tag 02LN.** Finitely many distinct isolated points of a
 fibre of a separated morphism locally of finite type split into separate finite
 open-and-closed pieces after an elementary étale base change. -/
 @[stacks 02LN, ega "IV 18.12.1" "separated case", ega "IV 18.12.3" "more general"]
 public theorem exists_elementaryEtaleNeighborhood_decomposition
-    (f : X ⟶ S) [LocallyOfFiniteType f] [IsSeparated f]
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.IsSeparated f]
     (s : S) (n : ℕ) (x : Fin n → X) (hx : ∀ i, f (x i) = s)
     (hx_injective : Function.Injective x)
     (hx_isolated : ∀ i, IsOpen {f.asFiber (x i)}) :
     ∃ (U : EtaleNeighborhood S s) (_ : U.IsElementary)
-      (P : Option (Fin n) → Scheme.{u})
+      (P : Option (Fin n) → AlgebraicGeometry.Scheme.{u})
       (j : ∀ a, P a ⟶ pullback f U.toBase)
-      (_ : ∀ a, IsOpenImmersion (j a))
-      (_ : ∀ a, IsClosedImmersion (j a))
+      (_ : ∀ a, AlgebraicGeometry.IsOpenImmersion (j a))
+      (_ : ∀ a, AlgebraicGeometry.IsClosedImmersion (j a))
       (_ : IsIso (Sigma.desc j))
       (v : ∀ i, P (some i))
-      (_ : ∀ i, IsFinite (j (some i) ≫ pullback.snd f U.toBase)),
+      (_ : ∀ i, AlgebraicGeometry.IsFinite (j (some i) ≫ pullback.snd f U.toBase)),
       (∀ i, (j (some i) ≫ pullback.fst f U.toBase) (v i) = x i) ∧
       (∀ i, {y : P (some i) |
           (j (some i) ≫ pullback.snd f U.toBase) y = U.point} = {v i}) ∧
@@ -264,8 +266,8 @@ public theorem exists_elementaryEtaleNeighborhood_decomposition
   let Y := pullback f U.toBase
   have hVclosed (i : Fin n) : IsClosed (V i : Set Y) := by
     have := hfinite i
-    have := IsProper.of_comp (V i).ι (pullback.snd f U.toBase)
-    simpa [Scheme.Opens.range_ι] using Scheme.Hom.isClosedMap ((V i).ι) |>.isClosed_range
+    have := AlgebraicGeometry.IsProper.of_comp (V i).ι (pullback.snd f U.toBase)
+    simpa [AlgebraicGeometry.Scheme.Opens.range_ι] using AlgebraicGeometry.Scheme.Hom.isClosedMap ((V i).ι) |>.isClosed_range
   obtain ⟨Q, hQclosed, hQV, hQdisj, hQmem⟩ :=
     TopologicalSpace.Opens.exists_pairwise_disjoint_isClosed_le V hVclosed
   let W : Y.Opens := ⟨(⋃ i, (Q i : Set Y))ᶜ, (isClosed_iUnion_of_finite hQclosed).isOpen_compl⟩
@@ -273,7 +275,7 @@ public theorem exists_elementaryEtaleNeighborhood_decomposition
     match a with
     | none => W
     | some i => Q i
-  let P : Option (Fin n) → Scheme.{u} := fun a => T a
+  let P : Option (Fin n) → AlgebraicGeometry.Scheme.{u} := fun a => T a
   let j : ∀ a, P a ⟶ Y := fun a => (T a).ι
   have hvfiber (i : Fin n) : ((V i).ι ≫ pullback.snd f U.toBase) (v i) = U.point :=
     (Set.ext_iff.mp (hfiber i) (v i)).mpr rfl
@@ -287,7 +289,7 @@ public theorem exists_elementaryEtaleNeighborhood_decomposition
       _ = x k := by rw [hzeq, hpoint k]
     exact hk.ne (congrArg Fin.val (hx_injective hxx)).symm
   let v' : ∀ i, P (some i) := fun i => ⟨(v i : Y), hvQ i⟩
-  have hfinite' (i : Fin n) : IsFinite (j (some i) ≫ pullback.snd f U.toBase) := by
+  have hfinite' (i : Fin n) : AlgebraicGeometry.IsFinite (j (some i) ≫ pullback.snd f U.toBase) := by
     have := hfinite i
     exact isFinite_ι_comp_of_le_of_isClosed (hQV i) (hQclosed i) _
   refine ⟨U, hU, P, j, fun _ => inferInstance, isClosedImmersion_ι_of_option_compl T rfl hQclosed,
@@ -295,7 +297,7 @@ public theorem exists_elementaryEtaleNeighborhood_decomposition
     fiber_ι_comp_eq_singleton_of_le (hQV i) _ U.point (hfiber i) (hvQ i), fun i => ?_, ?_⟩
   · have hkv : Y.homOfLE (hQV i) (v' i) = v i := by
       dsimp only [v']
-      exact Scheme.homOfLE_apply' (hQV i) (v i : Y) (hvQ i)
+      exact AlgebraicGeometry.Scheme.homOfLE_apply' (hQV i) (v i : Y) (hvQ i)
     exact isIso_residueFieldMap_ι_comp_of_le (hQV i) _ hkv (hres i)
   · intro y hy i hyx
     have heq := EtaleNeighborhood.eq_of_fst_eq_of_snd_eq_point f hU (hx i)
@@ -308,7 +310,7 @@ public theorem exists_elementaryEtaleNeighborhood_decomposition
 
 /-- The coproduct over `Option α` is the binary coproduct of the component at `none` with the
 coproduct of the remaining components. -/
-private def sigmaOptionCoprodIso {α : Type} (P : Option α → Scheme.{u}) :
+private def sigmaOptionCoprodIso {α : Type} (P : Option α → AlgebraicGeometry.Scheme.{u}) :
     P none ⨿ (∐ fun i : α => P (some i)) ≅ ∐ P where
   hom := coprod.desc (Sigma.ι P none) (Sigma.desc fun i => Sigma.ι P (some i))
   inv := Sigma.desc fun a => match a with
@@ -334,9 +336,9 @@ private theorem range_equiv_comp {α β ι : Type*} (e : α ≃ β) (g : ι → 
 
 /-- If a family indexed by `Option α` exhibits its target as a coproduct, the components away
 from `none` jointly give an open immersion. -/
-private theorem isOpenImmersion_sigmaDesc_some {Y : Scheme.{u}} {α : Type}
-    (P : Option α → Scheme.{u}) (j : ∀ a, P a ⟶ Y) [IsIso (Sigma.desc j)] :
-    IsOpenImmersion (Sigma.desc fun i => j (some i)) := by
+private theorem isOpenImmersion_sigmaDesc_some {Y : AlgebraicGeometry.Scheme.{u}} {α : Type}
+    (P : Option α → AlgebraicGeometry.Scheme.{u}) (j : ∀ a, P a ⟶ Y) [IsIso (Sigma.desc j)] :
+    AlgebraicGeometry.IsOpenImmersion (Sigma.desc fun i => j (some i)) := by
   have h : (Sigma.desc fun i => j (some i)) =
       coprod.inr ≫ (sigmaOptionCoprodIso P).hom ≫ Sigma.desc j := by
     apply Sigma.hom_ext
@@ -347,9 +349,9 @@ private theorem isOpenImmersion_sigmaDesc_some {Y : Scheme.{u}} {α : Type}
 
 /-- If a family indexed by `Option α` exhibits its target as a coproduct, the image of the
 `none` component is complementary to the joint image of the others. -/
-private theorem isCompl_opensRange_sigmaDesc_some {Y : Scheme.{u}} {α : Type}
-    (P : Option α → Scheme.{u}) (j : ∀ a, P a ⟶ Y) [IsOpenImmersion (j none)]
-    [IsOpenImmersion (Sigma.desc fun i => j (some i))] [IsIso (Sigma.desc j)] :
+private theorem isCompl_opensRange_sigmaDesc_some {Y : AlgebraicGeometry.Scheme.{u}} {α : Type}
+    (P : Option α → AlgebraicGeometry.Scheme.{u}) (j : ∀ a, P a ⟶ Y) [AlgebraicGeometry.IsOpenImmersion (j none)]
+    [AlgebraicGeometry.IsOpenImmersion (Sigma.desc fun i => j (some i))] [IsIso (Sigma.desc j)] :
     IsCompl (j none).opensRange (Sigma.desc fun i => j (some i)).opensRange := by
   let q := (sigmaOptionCoprodIso P).trans (asIso (Sigma.desc j))
   let E : ↥(P none ⨿ ∐ fun i => P (some i)) ≃ ↥Y :=
@@ -361,7 +363,7 @@ private theorem isCompl_opensRange_sigmaDesc_some {Y : Scheme.{u}} {α : Type}
       right_inv := fun z => by
         change (q.inv ≫ q.hom) z = z
         simp }
-  have hrange {A : Scheme.{u}} (g : A ⟶ P none ⨿ ∐ fun i => P (some i)) (h : A ⟶ Y)
+  have hrange {A : AlgebraicGeometry.Scheme.{u}} (g : A ⟶ P none ⨿ ∐ fun i => P (some i)) (h : A ⟶ Y)
       (hg : g ≫ q.hom = h) : Set.range h = E.symm ⁻¹' Set.range g := by
     rw [← hg]
     exact range_equiv_comp E ⇑g
@@ -372,40 +374,40 @@ private theorem isCompl_opensRange_sigmaDesc_some {Y : Scheme.{u}} {α : Type}
     simp [q, sigmaOptionCoprodIso])
   have hset : IsCompl (Set.range (j none)) (Set.range (Sigma.desc fun i => j (some i))) := by
     rw [hW, hV]
-    exact (isCompl_range_inl_inr _ _).map (CompleteLatticeHom.setPreimage E.symm)
+    exact (AlgebraicGeometry.isCompl_range_inl_inr _ _).map (CompleteLatticeHom.setPreimage E.symm)
   convert hset using 1
   simp only [isCompl_iff, disjoint_iff, codisjoint_iff, ← TopologicalSpace.Opens.coe_inj]
   rfl
 
 /-- The joint open immersion of finitely many components that are finite over a base is finite
 over it once restricted to its image. -/
-private theorem isFinite_opensRange_sigmaDesc_some_ι_comp {Y Z : Scheme.{u}} {α : Type}
-    [Finite α] (P : Option α → Scheme.{u}) (j : ∀ a, P a ⟶ Y)
-    [IsOpenImmersion (Sigma.desc fun i => j (some i))] (g : Y ⟶ Z)
-    [∀ i, IsFinite (j (some i) ≫ g)] :
-    IsFinite ((Sigma.desc fun i => j (some i)).opensRange.ι ≫ g) := by
+private theorem isFinite_opensRange_sigmaDesc_some_ι_comp {Y Z : AlgebraicGeometry.Scheme.{u}} {α : Type}
+    [Finite α] (P : Option α → AlgebraicGeometry.Scheme.{u}) (j : ∀ a, P a ⟶ Y)
+    [AlgebraicGeometry.IsOpenImmersion (Sigma.desc fun i => j (some i))] (g : Y ⟶ Z)
+    [∀ i, AlgebraicGeometry.IsFinite (j (some i) ≫ g)] :
+    AlgebraicGeometry.IsFinite ((Sigma.desc fun i => j (some i)).opensRange.ι ≫ g) := by
   have hcomp : (Sigma.desc fun i => j (some i)) ≫ g = Sigma.desc fun i => j (some i) ≫ g := by
     apply Sigma.hom_ext
     intro i
     simp
-  have : IsFinite ((Sigma.desc fun i => j (some i)) ≫ g) := by
+  have : AlgebraicGeometry.IsFinite ((Sigma.desc fun i => j (some i)) ≫ g) := by
     rw [hcomp]
     infer_instance
   have hrange : Set.range (Sigma.desc fun i => j (some i)) =
       Set.range (Sigma.desc fun i => j (some i)).opensRange.ι := by
     simp
-  rw [← IsOpenImmersion.isoOfRangeEq_inv_fac _ _ hrange, Category.assoc]
+  rw [← AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_inv_fac _ _ hrange, Category.assoc]
   infer_instance
 
 /-- Over an elementary étale neighbourhood, the fibre over the distinguished point of an open
 subscheme of the base change embeds openly into the original fibre, over the source. -/
 private theorem exists_isOpenImmersion_fiber_ι_comp_snd (f : X ⟶ S) (s : S)
     (U : EtaleNeighborhood S s) (hU : U.IsElementary) (W : (pullback f U.toBase).Opens) :
-    ∃ J : (W.ι ≫ pullback.snd f U.toBase).fiber U.point ⟶ f.fiber s, IsOpenImmersion J ∧
+    ∃ J : (W.ι ≫ pullback.snd f U.toBase).fiber U.point ⟶ f.fiber s, AlgebraicGeometry.IsOpenImmersion J ∧
       ∀ z, f.fiberι s (J z) = pullback.fst f U.toBase
         (W.ι ((W.ι ≫ pullback.snd f U.toBase).fiberι U.point z)) := by
   let m := fiberMapOfSourceHom W.ι (pullback.snd f U.toBase) U.point
-  have : IsOpenImmersion m :=
+  have : AlgebraicGeometry.IsOpenImmersion m :=
     MorphismProperty.of_isPullback
       (fiberMapOfSourceHom_isPullback W.ι (pullback.snd f U.toBase) U.point).flip inferInstance
   refine ⟨m ≫ (fiberIsoOfIsElementary f s U hU).hom, inferInstance, fun z => ?_⟩
@@ -414,7 +416,7 @@ private theorem exists_isOpenImmersion_fiber_ι_comp_snd (f : X ⟶ S) (s : S)
     rw [Category.assoc, fiberIsoOfIsElementary_hom_fiberι, ← Category.assoc,
       fiberMapOfSourceHom_fiberι]
     simp only [Category.assoc]
-  simpa only [Scheme.Hom.comp_apply] using congrArg (fun k => k z) hproj
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun k => k z) hproj
 
 /-- An isolated point of the fibre over `s` stays isolated in the fibre over its own image. -/
 private theorem isOpen_singleton_asFiber_fiberHomeo (f : X ⟶ S) {s : S} {p : f.fiber s}
@@ -432,7 +434,7 @@ private theorem isOpen_singleton_asFiber_fiberHomeo (f : X ⟶ S) {s : S} {p : f
         (⟨y, rfl⟩ : f ⁻¹' {f y}) := by
       apply Subtype.ext
       change ((Set.equivOfEq hset) ((f.fiberHomeo s) p)).val = (f.fiberι s) p
-      simpa [y, Scheme.Hom.fiberHomeo_apply] using
+      simpa [y, AlgebraicGeometry.Scheme.Hom.fiberHomeo_apply] using
         congrArg Subtype.val (Set.equivOfEq_apply hset ((f.fiberHomeo s) p))
     change (f.fiberHomeo (f y)).symm ((Homeomorph.setCongr hset) ((f.fiberHomeo s) p)) =
       (f.fiberHomeo (f y)).symm ⟨y, rfl⟩
@@ -460,13 +462,13 @@ open-and-closed subscheme.  The complementary fibre has no isolated points and i
 when the original set-theoretic fibre is finite. -/
 @[stacks 02LP, ega "IV 18.12.1" "separated case", ega "IV 18.12.3"]
 public theorem exists_elementaryEtaleNeighborhood_isCompl
-    (f : X ⟶ S) [LocallyOfFiniteType f] [IsSeparated f] (s : S)
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.IsSeparated f] (s : S)
     (hfinite : {x : f.fiber s | IsIsolatedPoint x}.Finite) :
     ∃ (U : EtaleNeighborhood S s),
       U.IsElementary ∧
       ∃ (W V : (pullback f U.toBase).Opens),
         IsCompl W V ∧
-        IsFinite (V.ι ≫ pullback.snd f U.toBase) ∧
+        AlgebraicGeometry.IsFinite (V.ι ≫ pullback.snd f U.toBase) ∧
         (∀ x : (W.ι ≫ pullback.snd f U.toBase).fiber U.point,
           ¬ IsIsolatedPoint x) ∧
         ((f ⁻¹' {s}).Finite →
@@ -482,7 +484,7 @@ public theorem exists_elementaryEtaleNeighborhood_isCompl
     apply ePoints.injective
     apply Subtype.ext
     apply (f.fiberι s).isEmbedding.injective
-    simpa [x, Scheme.Hom.fiberHomeo_apply] using hij
+    simpa [x, AlgebraicGeometry.Scheme.Hom.fiberHomeo_apply] using hij
   obtain ⟨U, hU, P, j, hjopen, -, hjiso, v, hjfinite, -, -, -, hnone⟩ :=
     exists_elementaryEtaleNeighborhood_decomposition f s n x hx hxi
       fun i => isOpen_singleton_asFiber_fiberHomeo f (ePoints i).property
@@ -503,14 +505,14 @@ public theorem exists_elementaryEtaleNeighborhood_isCompl
       exact ⟨_, rfl⟩
     let h := W.ι ≫ pullback.snd f U.toBase
     have hzBase : h (h.fiberι U.point z) = U.point := by
-      simpa [Scheme.Hom.fiberHomeo_apply] using (h.fiberHomeo U.point z).property
+      simpa [AlgebraicGeometry.Scheme.Hom.fiberHomeo_apply] using (h.fiberHomeo U.point z).property
     refine hnone a ?_ i ?_
     · change pullback.snd f U.toBase (j none a) = U.point
       rw [ha]
       exact hzBase
     · change pullback.fst f U.toBase (j none a) = x i
       rw [ha, ← hJproj, hiPoint]
-      simp [x, Scheme.Hom.fiberHomeo_apply]
+      simp [x, AlgebraicGeometry.Scheme.Hom.fiberHomeo_apply]
   refine ⟨U, hU, W, _, isCompl_opensRange_sigmaDesc_some P j,
     isFinite_opensRange_sigmaDesc_some_ι_comp P j _, hW_noisolated, fun hfiniteFiber => ?_⟩
   let : Fintype (f ⁻¹' {s}) := hfiniteFiber.fintype
@@ -521,3 +523,4 @@ public theorem exists_elementaryEtaleNeighborhood_isCompl
 end AlgebraicGeometry
 
 end
+end Stacks

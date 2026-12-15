@@ -240,7 +240,7 @@ public def algebraClosureTransportIso (C : CochainComplex.Plus (EtaleModules.{u,
       (etaleModuleDerivedGlobalSections.{u, 0} Λ (Spec (.of kbar₁))).obj
         ((etaleModuleDerivedDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar₁))).obj
           (fieldBaseChangeRestriction.{u, 0} Λ Y kbar₁ C)) :=
-  Functor.twistTransportIso
+  CategoryTheory.Functor.twistTransportIso
       (etaleModuleDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar₁)))
       (etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar₁)))
       (etaleModuleDirectImage.{u, 0} Λ (algebraClosureFibreMap Y σ))
@@ -266,7 +266,7 @@ public def algebraClosureCohomologyIso (C : CochainComplex.Plus (EtaleModules.{u
           ((etaleModuleInverseImage.{u, 0} Λ
             (fieldBaseChangeProj Y kbar₂)).mapCochainComplexPlus.mapIso
             (algebraClosureIdComplexIso Λ Y C)))) ≪≫
-    (Functor.outerTwistIso
+    (CategoryTheory.Functor.outerTwistIso
       (etaleModuleDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar₂)))
       (etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar₂)))
       (etaleModuleDirectImage.{u, 0} Λ (algebraClosureStructureMap Y σ))
@@ -323,7 +323,7 @@ public theorem algebraClosureCohomologyIso_comm
   have h₀ := (frobeniusRestrictionCohomologyEndo_naturality (Λ := Λ) Y kbar₂ p q hcard
     (algebraClosureIdComplexIso Λ Y C).hom).symm
   -- step 2: the base `Spec k̄₂` read as `Spec k̄₁`
-  have h₁ := Functor.derivedTwistEndo_outerTwistIso
+  have h₁ := CategoryTheory.Functor.derivedTwistEndo_outerTwistIso
     (etaleModuleDirectImage.{u, 0} Λ (geometricFrobeniusBaseChange Y kbar₂ p q hcard))
     (etaleModuleDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar₂)))
     (etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar₂)))
@@ -336,7 +336,7 @@ public theorem algebraClosureCohomologyIso_comm
     (algebraClosureTwistComp Λ Y σ p q hcard) (algebraClosureSectionsIso_comm Λ Y σ p q hcard)
     K₂' τ₂
   -- step 3: the transport along `e`
-  have h₂ := Functor.derivedTwistEndo_transport
+  have h₂ := CategoryTheory.Functor.derivedTwistEndo_transport
     (P := etaleModuleDirectImage.{u, 0} Λ (geometricFrobeniusBaseChange Y kbar₁ p q hcard))
     (F₁ := etaleModuleDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar₁)))
     (F₂ := etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar₁)))
@@ -354,7 +354,7 @@ public theorem algebraClosureCohomologyIso_comm
       (algebraClosureStructureMap_frobenius Y σ p q hcard) (algebraClosureStructureMap_eq Y σ) X)
     K₂' τ₂
   -- step 4: the base change map intertwines the twists
-  have h₃ := Functor.derivedTwistEndo_naturality
+  have h₃ := CategoryTheory.Functor.derivedTwistEndo_naturality
     (etaleModuleDirectImage.{u, 0} Λ (geometricFrobeniusBaseChange Y kbar₁ p q hcard))
     (etaleModuleDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar₁)))
     (etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar₁)))
@@ -365,7 +365,7 @@ public theorem algebraClosureCohomologyIso_comm
     (ObjectProperty.homMk ((NatTrans.mapHomologicalComplex
       (frobeniusBaseChangeTwist.{u, 0} Λ Y kbar₁ p q hcard) (ComplexShape.up ℤ)).app C.obj))
     ((etaleModuleDirectImage.{u, 0} Λ (algebraClosureFibreMap Y σ)).mapCochainComplexPlus.map τ₂ ≫
-      Functor.transportTwistMap
+      CategoryTheory.Functor.transportTwistMap
         (etaleModuleDirectImage.{u, 0} Λ (geometricFrobeniusBaseChange Y kbar₁ p q hcard))
         (etaleModuleDirectImage.{u, 0} Λ (algebraClosureFibreMap Y σ))
         (etaleModuleDirectImage.{u, 0} Λ (geometricFrobeniusBaseChange Y kbar₂ p q hcard)) ρ K₂')
@@ -408,13 +408,13 @@ public theorem algebraClosureCohomologyIso_hom_naturality
         ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y kbar₂)).mapCochainComplexPlus.map
           t)))) hι
   simp only [CategoryTheory.Functor.map_comp] at h₀
-  have h₁ := (Functor.outerTwistIso
+  have h₁ := (CategoryTheory.Functor.outerTwistIso
       (etaleModuleDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar₂)))
       (etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar₂)))
       (etaleModuleDirectImage.{u, 0} Λ (algebraClosureStructureMap Y σ))
       (etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar₁)))
       (algebraClosureSectionsIso Λ Y σ)).hom.naturality (DerivedCategory.Plus.Q.map φ')
-  have h₂ := Functor.twistTransportIso_hom_naturality
+  have h₂ := CategoryTheory.Functor.twistTransportIso_hom_naturality
     (etaleModuleDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar₁)))
     (etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar₁)))
     (etaleModuleDirectImage.{u, 0} Λ (algebraClosureFibreMap Y σ))
@@ -441,7 +441,7 @@ end Cohomology
 section CompactSupport
 
 variable (Λ : Type) [Ring Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f)) {kbar₁ kbar₂ : Type u} [Field kbar₁]
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) {kbar₁ kbar₂ : Type u} [Field kbar₁]
   [Algebra k kbar₁] [Field kbar₂] [Algebra k kbar₂] (σ : kbar₁ ≃ₐ[k] kbar₂)
 
 /-- **`RΓ_c(X_{k̄₂}, -) ≅ RΓ_c(X_{k̄₁}, -)`** for `σ : k̄₁ ≃ₐ[k] k̄₂`, naturally in the bounded

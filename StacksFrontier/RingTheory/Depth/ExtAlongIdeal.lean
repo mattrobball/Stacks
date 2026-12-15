@@ -82,6 +82,7 @@ bookkeeping only, since a linear equivalence does not change an `Ext` group. "No
 depth, regular sequence, ideal, ext, Rees theorem
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Abelian
@@ -89,6 +90,7 @@ open CategoryTheory CategoryTheory.Abelian
 universe u v
 
 namespace Module
+open scoped _root_.Module
 
 /-- **Rees' theorem for `Module.depth`.** For an ideal `I` of a Noetherian ring `R` and a
 finite `R`-module `M`, a natural number `n` is at most the `I`-depth of `M` exactly when
@@ -108,3 +110,4 @@ theorem natCast_le_depth_iff_forall_subsingleton_ext {R : Type u} [CommRing R]
 end Module
 
 end
+end Stacks

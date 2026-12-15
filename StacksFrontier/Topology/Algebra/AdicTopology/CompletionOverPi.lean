@@ -20,6 +20,7 @@ maps, and the inverse limit of a product is the product of the inverse limits.
   maps from `B`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace TopologicalRing.CompletionOver
@@ -201,3 +202,4 @@ theorem piRingEquiv_canonicalMap (b : B) :
 end TopologicalRing.CompletionOver
 
 end
+end Stacks

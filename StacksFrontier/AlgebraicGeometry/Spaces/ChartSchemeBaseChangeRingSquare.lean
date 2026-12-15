@@ -75,13 +75,15 @@ reconciles them.
 * [Stacks Project, Tag 070R](https://stacks.math.columbia.edu/tag/070R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- One step of a composite rewritten from the right: if the last factor composed with `w` is
 `x` and the rest composed with `x` is `y`, the whole composite with `w` is `y`.  Stated for
@@ -104,7 +106,7 @@ private theorem mapmapCompEqId {C D E : Type*} [Category C] [Category D] [Catego
     G.map (F.map a) ≫ G.map (F.map b) = 𝟙 (G.obj (F.obj A)) := by
   rw [← G.map_comp, ← F.map_comp, h, F.map_id, G.map_id]
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
   (hrep : yoneda.relativelyRepresentable f.hom) (V : SmallEtale B S hS Y.obj)
 
@@ -229,7 +231,7 @@ theorem chartSchemeBaseChangeSharp_square_of_hom
   apply Sheaf.hom_ext
   refine NatTrans.ext (funext fun W ↦ ?_)
   have hcomp := congrArg (fun m => (forget₂ CommRingCat.{u} RingCat.{u}).map
-    (Scheme.Γ.map (B.inclusion.map m).op)) (key W.unop)
+    (AlgebraicGeometry.Scheme.Γ.map (B.inclusion.map m).op)) (key W.unop)
   dsimp only at hcomp
   exact hcomp
 
@@ -296,3 +298,4 @@ theorem chartSchemeBaseChangeSharp_square :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

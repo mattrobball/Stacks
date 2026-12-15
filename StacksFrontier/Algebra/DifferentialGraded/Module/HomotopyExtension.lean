@@ -85,7 +85,8 @@ the modules all live in a single universe `u`, following `DifferentialGradedModu
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -407,3 +408,4 @@ theorem leftOrthogonal_acyclic_of_admissibleFiltration
     rw [hd, hH, hH, heq]
 
 end DifferentialGradedModule
+end Stacks

@@ -45,7 +45,7 @@ variable (k : Type u) [Field k]
 read for the structure morphisms of the intersection product. -/
 theorem canonicalDiagonalClassFamily_eq_diagonalGysinClassOverField {W : Scheme.{u}}
     (sW : W ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sW] [Smooth sW] [IsSeparated sW]
-    {n : ℕ} (hn : RelativeDimension sW n) :
+    {n : ℕ} (hn : AlgebraicGeometry.RelativeDimension sW n) :
     canonicalDiagonalClassFamily k sW n hn = Intersection.diagonalGysinClassOverField k sW hn :=
   rfl
 

@@ -49,7 +49,7 @@ attribute [local instance]
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.Cohomology.HypercohomologyEdge
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Cohomology.HypercohomologyEdge
 open Stacks.SheafOfModules (opensRingedSite)
 
 universe u
@@ -86,7 +86,7 @@ object of `D(𝒪_X)`, vanishes for every integer `p ≠ 0`, negative degrees in
 reads `ℱ^∧` as `lim ℱ/𝓘ⁿℱ` in degree zero by part (3) and applies the vanishing on that limit"]
 theorem isZero_homology_derivedSections_derivedCompletion_of_isAffineOpen
     {X : Scheme.{u}} [IsLocallyNoetherian X] (I : X.IdealSheafData) (ℱ : X.Modules)
-    [ℱ.IsCoherent] (U : X.affineOpens) (p : ℤ) (hp : p ≠ 0) :
+    [(Root.SheafOfModules.IsCoherent ℱ)] (U : X.affineOpens) (p : ℤ) (hp : p ≠ 0) :
     IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} Γ(X, U.val)) p).obj
       ((derivedSections (structureSheafRing X.toRingedSpace) U.val).obj
         ((AlgebraicGeometry.RingedSite.derivedCompletion (opensRingedSite X.sheaf)

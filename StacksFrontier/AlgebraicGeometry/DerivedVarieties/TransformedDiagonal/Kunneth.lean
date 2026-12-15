@@ -89,17 +89,19 @@ groups is then the isomorphism of the two quotients.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Cohomology.PerfectComplexes
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Cohomology.PerfectComplexes
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Formal combinations of pure maps -/
 
@@ -209,14 +211,14 @@ end BifunctorAdditive
 
 section DerivedExternalTensor
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- The map `u ⊠ v : K ⊠ L ⟶ K' ⊠ L'` of derived external tensor products induced by a map
 `u : K ⟶ K'` on the first factor and a map `v : L ⟶ L'` on the second. -/
 def derivedExternalTensorMap {K K' : DerivedCategory X.Modules}
     {L L' : DerivedCategory Y.Modules} (u : K ⟶ K') (v : L ⟶ L') :
     derivedExternalTensor f g K L ⟶ derivedExternalTensor f g K' L' :=
-  bifunctorMap (Stacks.Duality.derivedTensor (pullback f g))
+  bifunctorMap (Stacks.Duality.derivedTensor (Limits.pullback f g))
     ((Stacks.Duality.derivedPullback (pullback.fst f g)).map u)
     ((Stacks.Duality.derivedPullback (pullback.snd f g)).map v)
 
@@ -225,7 +227,7 @@ def derivedExternalTensorMap {K K' : DerivedCategory X.Modules}
 theorem derivedExternalTensorMap_id (K : DerivedCategory X.Modules)
     (L : DerivedCategory Y.Modules) :
     derivedExternalTensorMap f g (𝟙 K) (𝟙 L) = 𝟙 (derivedExternalTensor f g K L) := by
-  have h := bifunctorMap_id (Stacks.Duality.derivedTensor (pullback f g))
+  have h := bifunctorMap_id (Stacks.Duality.derivedTensor (Limits.pullback f g))
     ((Stacks.Duality.derivedPullback (pullback.fst f g)).obj K)
     ((Stacks.Duality.derivedPullback (pullback.snd f g)).obj L)
   rwa [← CategoryTheory.Functor.map_id (Stacks.Duality.derivedPullback (pullback.fst f g)) K,
@@ -237,7 +239,7 @@ theorem derivedExternalTensorMap_comp {K K' K'' : DerivedCategory X.Modules}
     (v' : L' ⟶ L'') :
     derivedExternalTensorMap f g u v ≫ derivedExternalTensorMap f g u' v' =
       derivedExternalTensorMap f g (u ≫ u') (v ≫ v') := by
-  have h := bifunctorMap_comp (Stacks.Duality.derivedTensor (pullback f g))
+  have h := bifunctorMap_comp (Stacks.Duality.derivedTensor (Limits.pullback f g))
     ((Stacks.Duality.derivedPullback (pullback.fst f g)).map u)
     ((Stacks.Duality.derivedPullback (pullback.fst f g)).map u')
     ((Stacks.Duality.derivedPullback (pullback.snd f g)).map v)
@@ -248,12 +250,12 @@ theorem derivedExternalTensorMap_comp {K K' K'' : DerivedCategory X.Modules}
 theorem derivedExternalTensorMap_eq {K K' : DerivedCategory X.Modules}
     {L L' : DerivedCategory Y.Modules} (u : K ⟶ K') (v : L ⟶ L') :
     derivedExternalTensorMap f g u v
-      = bifunctorMap (Stacks.Duality.derivedTensor (pullback f g))
+      = bifunctorMap (Stacks.Duality.derivedTensor (Limits.pullback f g))
           ((Stacks.Duality.derivedPullback (pullback.fst f g)).map u)
           ((Stacks.Duality.derivedPullback (pullback.snd f g)).map v) := rfl
 
 /-- **The derived tensor product on a scheme is additive in its second variable.** -/
-theorem additive_derivedTensor_obj (W : Scheme.{u}) (K : DerivedCategory W.Modules) :
+theorem additive_derivedTensor_obj (W : AlgebraicGeometry.Scheme.{u}) (K : DerivedCategory W.Modules) :
     ((Stacks.Duality.derivedTensor W).obj K).Additive := by
   let : ((Stacks.Duality.derivedTensor W).obj K).CommShift ℤ :=
     (Stacks.Cohomology.TorAmplitude.derTensor W.toRingedSpace).commShift_right K
@@ -262,7 +264,7 @@ theorem additive_derivedTensor_obj (W : Scheme.{u}) (K : DerivedCategory W.Modul
   infer_instance
 
 /-- **The derived tensor product on a scheme is additive in its first variable.** -/
-theorem additive_derivedTensor_flip_obj (W : Scheme.{u}) (L : DerivedCategory W.Modules) :
+theorem additive_derivedTensor_flip_obj (W : AlgebraicGeometry.Scheme.{u}) (L : DerivedCategory W.Modules) :
     ((Stacks.Duality.derivedTensor W).flip.obj L).Additive := by
   let : ((Stacks.Duality.derivedTensor W).flip.obj L).CommShift ℤ :=
     (Stacks.Cohomology.TorAmplitude.derTensor W.toRingedSpace).commShift_left L
@@ -271,7 +273,7 @@ theorem additive_derivedTensor_flip_obj (W : Scheme.{u}) (L : DerivedCategory W.
   infer_instance
 
 /-- **The derived pullback along a morphism of schemes is additive.** -/
-theorem additive_derivedPullback {Z W : Scheme.{u}} (h : Z ⟶ W) :
+theorem additive_derivedPullback {Z W : AlgebraicGeometry.Scheme.{u}} (h : Z ⟶ W) :
     (Stacks.Duality.derivedPullback h).Additive :=
   (Stacks.Duality.derivedAdjunction h).left_adjoint_additive
 
@@ -280,7 +282,7 @@ theorem derivedExternalTensorMap_add_left {K K' : DerivedCategory X.Modules}
     {L L' : DerivedCategory Y.Modules} (u u' : K ⟶ K') (v : L ⟶ L') :
     derivedExternalTensorMap f g (u + u') v
       = derivedExternalTensorMap f g u v + derivedExternalTensorMap f g u' v := by
-  have := additive_derivedTensor_flip_obj (pullback f g)
+  have := additive_derivedTensor_flip_obj (Limits.pullback f g)
     ((Stacks.Duality.derivedPullback (pullback.snd f g)).obj L)
   have := additive_derivedPullback (pullback.fst f g)
   simp only [derivedExternalTensorMap_eq, CategoryTheory.Functor.map_add]
@@ -291,7 +293,7 @@ theorem derivedExternalTensorMap_add_right {K K' : DerivedCategory X.Modules}
     {L L' : DerivedCategory Y.Modules} (u : K ⟶ K') (v v' : L ⟶ L') :
     derivedExternalTensorMap f g u (v + v')
       = derivedExternalTensorMap f g u v + derivedExternalTensorMap f g u v' := by
-  have := additive_derivedTensor_obj (pullback f g)
+  have := additive_derivedTensor_obj (Limits.pullback f g)
     ((Stacks.Duality.derivedPullback (pullback.fst f g)).obj K')
   have := additive_derivedPullback (pullback.snd f g)
   simp only [derivedExternalTensorMap_eq, CategoryTheory.Functor.map_add]
@@ -313,8 +315,8 @@ end DerivedExternalTensor
 
 namespace DiagonalResolution
 
-variable {A : Type u} [CommRing A] {X Y : Scheme.{u}} {f : X ⟶ Spec (.of A)}
-  (R : DiagonalResolution f) (g : Y ⟶ Spec (.of A)) (F : perfectDerived X ⥤ perfectDerived Y)
+variable {A : Type u} [CommRing A] {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ AlgebraicGeometry.Spec (.of A)}
+  (R : DiagonalResolution f) (g : Y ⟶ AlgebraicGeometry.Spec (.of A)) (F : perfectDerived X ⥤ perfectDerived Y)
 
 /-! ### The second factors, and full faithfulness of `F` -/
 
@@ -637,7 +639,7 @@ Here `hbox` says that the pure maps `a ⊠ b` span `Hom(ℰᵢ ⊠ 𝒢ᵢ, ℰ�
 `a ⊠ c` with `c : F(𝒢ᵢ) ⟶ F(𝒢ⱼ)` span `Hom(ℰᵢ ⊠ F(𝒢ᵢ), ℰⱼ ⊠ F(𝒢ⱼ))`, and `hker` that a formal
 combination of pairs of maps of factors vanishes on one side exactly when it vanishes on the
 other. -/
-def kunnethComplex : ChainComplex (DerivedCategory (pullback f g).Modules) ℕ :=
+def kunnethComplex : ChainComplex (DerivedCategory (Limits.pullback f g).Modules) ℕ :=
   (KunnethHomData.of R g F hbox himage hker).homTransport.complex
 
 /-- The term of index `i` of the complex of [Stacks, Tag 0G0A] is `ℰᵢ ⊠ F(𝒢ᵢ)`. -/
@@ -661,3 +663,4 @@ end DiagonalResolution
 end AlgebraicGeometry
 
 end
+end Stacks

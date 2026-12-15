@@ -84,15 +84,17 @@ Stacks 05P6; the names here follow it.
 * [Stacks Project, Tag 05P6](https://stacks.math.columbia.edu/tag/05P6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The test scheme over an algebraic space `Y` determined by a point of `Y` over a scheme `T`
 of the big fppf site of `S`: the scheme `T`, mapping to `Y` by the morphism of algebraic spaces
@@ -158,7 +160,7 @@ def structureSheafFlatnessSituation {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
   Y := Y
   f := f
   F := SheafOfModules.unit (structureRingSheaf B S hS X)
-  quasicoherent := SheafOfModules.isQuasicoherentOnSite_unit _
+  quasicoherent := Root.SheafOfModules.isQuasicoherentOnSite_unit _
 
 /-- **Stacks 0CWR.** The universal flattening of an algebraic space `X` over `Y` exists when the
 universal flattening of its structure sheaf `𝒪_X` does. -/
@@ -169,3 +171,4 @@ def HasUniversalFlattening {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) : Prop :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

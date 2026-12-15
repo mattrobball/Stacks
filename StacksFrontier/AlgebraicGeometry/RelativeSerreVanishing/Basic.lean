@@ -161,7 +161,7 @@ which `Stacks.Ample.IsInvertibleModule` supplies, and `X.ringCatSheaf.2`, which
 them, while instance search — being syntactic — does not. -/
 @[sga "6 I 3.6" "more general"]
 theorem isCoherent_tensorPowModule {X : Scheme.{u}} [IsLocallyNoetherian X] (L : X.Modules)
-    [IsInvertibleModule X L] (n : ℤ) : (tensorPowModule X L n).IsCoherent := by
+    [IsInvertibleModule X L] (n : ℤ) : (Root.SheafOfModules.IsCoherent (tensorPowModule X L n)) := by
   have h : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf
       (isSheaf_structureRingPresheaf X) (tensorPowModule X L n) :=
     isInvertibleModule_tensorPowModule X L n
@@ -210,8 +210,8 @@ instance additive_hfunctor_scheme {X : Scheme.{u}} (U : X.Opens) (n : ℕ) :
 bicone rather than by `⨁`. The bicone presentation is the one clause (8) of [Stacks, Tag 01Q3] is
 stated at, and the one `Stacks.HighTwistDevissage.isZero_obj_of_isBilimit` consumes. -/
 theorem isCoherent_bicone {X : Scheme.{u}} [IsLocallyNoetherian X] {ι : Type} [Finite ι]
-    {f : ι → X.Modules} {b : Bicone f} (hb : b.IsBilimit) (hf : ∀ i, (f i).IsCoherent) :
-    b.pt.IsCoherent := by
+    {f : ι → X.Modules} {b : Limits.Bicone f} (hb : b.IsBilimit) (hf : ∀ i, (Root.SheafOfModules.IsCoherent (f i))) :
+    (Root.SheafOfModules.IsCoherent b.pt) := by
   have : HasBiproduct f := HasBiproduct.mk ⟨b, hb⟩
   have hsig : Stacks.SheafOfModules.IsCoherent (∐ f) :=
     Stacks.SheafOfModules.isCoherent_sigma f fun i =>
@@ -224,9 +224,9 @@ theorem isCoherent_bicone {X : Scheme.{u}} [IsLocallyNoetherian X] {ι : Type} [
 of the sequence's second map up to the canonical comparison of limit cones, and the kernel of a
 map of coherent modules on a locally Noetherian scheme is coherent. -/
 theorem isCoherent_X₁ {X : Scheme.{u}} [IsLocallyNoetherian X] {S : ShortComplex X.Modules}
-    (hS : S.ShortExact) (h₂ : S.X₂.IsCoherent) (h₃ : S.X₃.IsCoherent) : S.X₁.IsCoherent := by
+    (hS : S.ShortExact) (h₂ : (Root.SheafOfModules.IsCoherent S.X₂)) (h₃ : (Root.SheafOfModules.IsCoherent S.X₃)) : (Root.SheafOfModules.IsCoherent S.X₁) := by
   have e : S.X₁ ≅ kernel S.g := IsLimit.conePointUniqueUpToIso hS.fIsKernel (limit.isLimit _)
-  have hk : (kernel S.g).IsCoherent := by
+  have hk : (Root.SheafOfModules.IsCoherent (kernel S.g)) := by
     have := h₂
     have := h₃
     exact AlgebraicGeometry.isCoherent_kernel S.g
@@ -266,7 +266,7 @@ This is the `hbound` input of the descending dévissage: it is what gives the in
 cohomological degree somewhere to start. -/
 theorem exists_isZero_hgroup_tensorPowTwist_of_lt {T W : Scheme.{u}} (g : T ⟶ W) [IsAffine W]
     [IsProper g] (M : T.Modules) [IsInvertibleModule T M] :
-    ∃ e : ℕ, ∀ p : ℕ, e < p → ∀ F : T.Modules, F.IsCoherent → ∀ d : ℤ,
+    ∃ e : ℕ, ∀ p : ℕ, e < p → ∀ F : T.Modules, (Root.SheafOfModules.IsCoherent F) → ∀ d : ℤ,
       IsZero (Hgroup T.ringCatSheaf ⊤ p (tensorModules T F (tensorPowModule T M d))) := by
   obtain ⟨N, hN⟩ :=
     Stacks.AlgebraicGeometry.HigherDirectImageQcoh.exists_isZero_rightDerivedPlus_pushforward g
@@ -292,22 +292,22 @@ theorem step_of_twistAcyclicity {T : Scheme.{u}} [IsLocallyNoetherian T] (M : T.
     [IsInvertibleModule T M] (hM : IsAmple T M)
     (htw : ∃ m₀ : ℕ, ∀ m : ℕ, m₀ ≤ m → ∀ p : ℕ, 0 < p →
       IsZero (Hgroup T.ringCatSheaf ⊤ p (tensorPowModule T M (m : ℤ))))
-    (F : SheafOfModules.{u} T.ringCatSheaf) (hF : F.IsCoherent) :
-    ∃ S : ShortComplex (SheafOfModules.{u} T.ringCatSheaf), S.X₃ = F ∧ S.X₁.IsCoherent ∧
+    (F : SheafOfModules.{u} T.ringCatSheaf) (hF : (Root.SheafOfModules.IsCoherent F)) :
+    ∃ S : ShortComplex (SheafOfModules.{u} T.ringCatSheaf), S.X₃ = F ∧ (Root.SheafOfModules.IsCoherent S.X₁) ∧
       (∀ d : ℤ, (S.map (twistFunctor M d)).ShortExact) ∧
       ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d → ∀ m : ℕ, 0 < m →
         IsZero (Hgroup T.ringCatSheaf ⊤ m ((twistFunctor M d).obj S.X₂)) := by
   classical
   obtain ⟨m₀, hm₀⟩ := htw
-  have hqc : F.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent F
+  have hqc : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   obtain ⟨S, r, dj, b, hb, e, hse, hX₃, -, hdj⟩ :=
     Stacks.AmpleGlobalGeneration.isQuotientOfNegativeTwists_of_isEventuallyGloballyGenerated
       (Stacks.AmpleLocalGeneration.isEventuallyGloballyGenerated_of_isAmple M hM)
       0 F hqc hF.isFiniteType
-  have hptc : b.pt.IsCoherent :=
+  have hptc : (Root.SheafOfModules.IsCoherent b.pt) :=
     isCoherent_bicone hb fun j => isCoherent_tensorPowModule M (-dj j)
-  have hX₂ : S.X₂.IsCoherent := isCoherent_of_iso e.symm hptc
-  have hX₃c : S.X₃.IsCoherent := hX₃ ▸ hF
+  have hX₂ : (Root.SheafOfModules.IsCoherent S.X₂) := isCoherent_of_iso e.symm hptc
+  have hX₃c : (Root.SheafOfModules.IsCoherent S.X₃) := hX₃ ▸ hF
   refine ⟨S, hX₃, isCoherent_X₁ hse hX₂ hX₃c, fun d => ?_, ?_⟩
   · exact Stacks.AmpleCohomologicalCriterion.shortExact_map_tensorRight T _ hse
   refine ⟨(m₀ : ℤ) + (Finset.univ.sup fun j : Fin r => (dj j).toNat : ℕ), fun d hd m hm => ?_⟩
@@ -336,7 +336,7 @@ theorem exists_isZero_hgroup_tensorPowTwist {T W : Scheme.{u}} (g : T ⟶ W) [Is
     (hM : IsAmple T M)
     (htw : ∃ m₀ : ℕ, ∀ m : ℕ, m₀ ≤ m → ∀ p : ℕ, 0 < p →
       IsZero (Hgroup T.ringCatSheaf ⊤ p (tensorPowModule T M (m : ℤ))))
-    (G : T.Modules) (hG : G.IsCoherent) (p : ℕ) (hp : 0 < p) :
+    (G : T.Modules) (hG : (Root.SheafOfModules.IsCoherent G)) (p : ℕ) (hp : 0 < p) :
     ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
       IsZero (Hgroup T.ringCatSheaf ⊤ p (tensorModules T G (tensorPowModule T M (n : ℤ)))) := by
   have hTnoeth : IsLocallyNoetherian T := LocallyOfFiniteType.isLocallyNoetherian g
@@ -345,7 +345,7 @@ theorem exists_isZero_hgroup_tensorPowTwist {T W : Scheme.{u}} (g : T ⟶ W) [Is
     Stacks.HighTwistDevissage.exists_isZero_hgroup_twist_of_descending_devissage
       T.ringCatSheaf ⊤
       (fun d => twistFunctor M d)
-      (fun F => F.IsCoherent) e he (step_of_twistAcyclicity M hM htw) p hp G hG
+      (fun F => (Root.SheafOfModules.IsCoherent F)) e he (step_of_twistAcyclicity M hM htw) p hp G hG
   exact ⟨d₀.toNat, fun n hn => hd₀ (n : ℤ) (by omega)⟩
 
 /-! ### A closed immersion into projective space, with the twist comparison -/
@@ -429,10 +429,10 @@ is the hypothesis-free statement there,
 `.exists_isZero_rightDerivedPlus_pushforward_tensorPowModule`. -/
 theorem exists_isZero_rightDerivedPlus_pushforward_tensorPowModule_of_twistAcyclicity
     (htw : TwistAcyclicityOverAffineBase.{u}) {X S : Scheme.{u}} (f : X ⟶ S)
-    [AlgebraicGeometry.IsNoetherian S] [IsProper f] (F L : X.Modules) [F.IsCoherent]
+    [AlgebraicGeometry.IsNoetherian S] [IsProper f] (F L : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     [IsInvertibleModule X L] (hL : Stacks.RelativeAmple.IsRelativelyAmple f L) :
     ∃ n₀ : ℕ, ∀ n p : ℕ, n₀ ≤ n → 0 < p →
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj
         (tensorModules X F (tensorPowModule X L (n : ℤ)))) :=
   RelativeAmpleTwistVanishing.exists_isZero_rightDerivedPlus_pushforward_tensorPowModule
     (vanishingOverAffineBase_of_twistAcyclicity htw) f F L hL

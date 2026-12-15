@@ -70,14 +70,14 @@ images as its vertices.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 attribute [local instance high]
-  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
-  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
-  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
-  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
 
 @[expose] public section
 
@@ -92,23 +92,23 @@ attribute [local instance] preservesBinaryBiproducts_of_preservesBiproducts
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
 
-variable {S S' : GlobalCrystallineSituation.{u}} {fS : S.S ⟶ S'.S} {fX : S.X ⟶ S'.X}
-  (hf : S.toClosedFiber ≫ DividedPowerScheme.closedFiberMap fS = fX ≫ S'.toClosedFiber)
+variable {S S' : Stacks.Crystalline.GlobalCrystallineSituation.{u}} {fS : S.S ⟶ S'.S} {fX : S.X ⟶ S'.X}
+  (hf : S.toClosedFiber ≫ Stacks.Crystalline.DividedPowerScheme.closedFiberMap fS = fX ≫ S'.toClosedFiber)
 
 /-- **The derived direct image `Rf_{cris, *} : D⁺(𝒪_{X/S}) ⥤ D⁺(𝒪_{X'/S'})`** of sheaves of
 modules, the right derived functor of `...SmallSite.crisModuleDirectImage` on bounded below
 derived categories.  It exists because sheaves of `𝒪_{X/S}`-modules form an abelian category with
 enough injectives, `...SmallSite.instEnoughInjectivesModuleSheaf`. -/
-def derivedCrisModuleDirectImage [HasDerivedCategory.{w} (ModuleSheaf S)]
-    [HasDerivedCategory.{w'} (ModuleSheaf S')] :
-    DerivedCategory.Plus (ModuleSheaf S) ⥤ DerivedCategory.Plus (ModuleSheaf S') :=
-  (crisModuleDirectImage S S' fS fX hf).rightDerivedFunctorPlus
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedCrisModuleDirectImage [HasDerivedCategory.{w} (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.ModuleSheaf S)]
+    [HasDerivedCategory.{w'} (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.ModuleSheaf S')] :
+    DerivedCategory.Plus (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.ModuleSheaf S) ⥤ DerivedCategory.Plus (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.ModuleSheaf S') :=
+  (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleDirectImage S S' fS fX hf).rightDerivedFunctorPlus
 
 /-! ### The short complex of functors -/
 
 /-- The direct image of `F ↦ j_{V, *}(F|_V)`: `F ↦ f_{cris, *}j_{V, *}(F|_V)`. -/
-abbrev mayerVietorisDirectImageTerm (V : S.X.Opens) : ModuleSheaf S ⥤ ModuleSheaf S' :=
-  openSubspaceRestrictModule V ⋙ crisModuleDirectImage S S' fS fX hf
+abbrev _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageTerm (V : S.X.Opens) : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.ModuleSheaf S ⥤ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.ModuleSheaf S' :=
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceRestrictModule V ⋙ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleDirectImage S S' fS fX hf
 
 variable (V₁ V₂ : S.X.Opens)
 
@@ -116,71 +116,71 @@ variable (V₁ V₂ : S.X.Opens)
 `f_{cris, *} ⟶ f_{cris, *}j_{X', *}(-|_{X'}) ⊕ f_{cris, *}j_{X'', *}(-|_{X''}) ⟶
 f_{cris, *}j_{X''', *}(-|_{X'''})`, a short complex of functors
 `Mod(𝒪_{X/S}) ⥤ Mod(𝒪_{X'/S'})`: the direct image of the Mayer--Vietoris sequence. -/
-def mayerVietorisDirectImageComplex :
-    ShortComplex (ModuleSheaf S ⥤ ModuleSheaf S') :=
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageComplex :
+    ShortComplex (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.ModuleSheaf S ⥤ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.ModuleSheaf S') :=
   ShortComplex.mk
     (biprod.lift
-      (Functor.whiskerRight (openSubspaceRestrictModuleUnit V₁)
-        (crisModuleDirectImage S S' fS fX hf))
-      (Functor.whiskerRight (openSubspaceRestrictModuleUnit V₂)
-        (crisModuleDirectImage S S' fS fX hf)) :
-      crisModuleDirectImage S S' fS fX hf ⟶
-        mayerVietorisDirectImageTerm hf V₁ ⊞ mayerVietorisDirectImageTerm hf V₂)
+      (Functor.whiskerRight (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceRestrictModuleUnit V₁)
+        (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleDirectImage S S' fS fX hf))
+      (Functor.whiskerRight (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceRestrictModuleUnit V₂)
+        (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleDirectImage S S' fS fX hf)) :
+      Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleDirectImage S S' fS fX hf ⟶
+        Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageTerm hf V₁ ⊞ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageTerm hf V₂)
     (biprod.desc
-      (Functor.whiskerRight (openSubspaceRestrictModuleLE (inf_le_left : V₁ ⊓ V₂ ≤ V₁))
-        (crisModuleDirectImage S S' fS fX hf))
-      (-Functor.whiskerRight (openSubspaceRestrictModuleLE (inf_le_right : V₁ ⊓ V₂ ≤ V₂))
-        (crisModuleDirectImage S S' fS fX hf)) :
-      mayerVietorisDirectImageTerm hf V₁ ⊞ mayerVietorisDirectImageTerm hf V₂ ⟶
-        mayerVietorisDirectImageTerm hf (V₁ ⊓ V₂))
+      (Functor.whiskerRight (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceRestrictModuleLE (inf_le_left : V₁ ⊓ V₂ ≤ V₁))
+        (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleDirectImage S S' fS fX hf))
+      (-Functor.whiskerRight (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceRestrictModuleLE (inf_le_right : V₁ ⊓ V₂ ≤ V₂))
+        (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleDirectImage S S' fS fX hf)) :
+      Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageTerm hf V₁ ⊞ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageTerm hf V₂ ⟶
+        Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageTerm hf (V₁ ⊓ V₂))
     (by
       rw [biprod.lift_desc, Preadditive.comp_neg, ← Functor.whiskerRight_comp,
-        ← Functor.whiskerRight_comp, openSubspaceRestrictModuleUnit_comp_LE,
-        openSubspaceRestrictModuleUnit_comp_LE, add_neg_cancel])
+        ← Functor.whiskerRight_comp, Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceRestrictModuleUnit_comp_LE,
+        Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceRestrictModuleUnit_comp_LE, add_neg_cancel])
 
-theorem mayerVietorisDirectImageComplex_f_app (M : ModuleSheaf S) :
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageComplex_f_app (M : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.ModuleSheaf S) :
     (biprod.lift
-      (Functor.whiskerRight (openSubspaceRestrictModuleUnit V₁)
-        (crisModuleDirectImage S S' fS fX hf))
-      (Functor.whiskerRight (openSubspaceRestrictModuleUnit V₂)
-        (crisModuleDirectImage S S' fS fX hf)) :
-      crisModuleDirectImage S S' fS fX hf ⟶
-        mayerVietorisDirectImageTerm hf V₁ ⊞ mayerVietorisDirectImageTerm hf V₂).app M ≫
-        (Stacks.RightDerivedPlusTriangle.biprodObjIso (mayerVietorisDirectImageTerm hf V₁)
-          (mayerVietorisDirectImageTerm hf V₂) M).hom =
-      (crisModuleDirectImage S S' fS fX hf).map
-          (biprod.lift ((openSubspaceRestrictModuleUnit V₁).app M)
-            ((openSubspaceRestrictModuleUnit V₂).app M)) ≫
-        ((crisModuleDirectImage S S' fS fX hf).mapBiprod _ _).hom := by
+      (Functor.whiskerRight (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceRestrictModuleUnit V₁)
+        (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleDirectImage S S' fS fX hf))
+      (Functor.whiskerRight (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceRestrictModuleUnit V₂)
+        (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleDirectImage S S' fS fX hf)) :
+      Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleDirectImage S S' fS fX hf ⟶
+        Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageTerm hf V₁ ⊞ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageTerm hf V₂).app M ≫
+        (Stacks.RightDerivedPlusTriangle.biprodObjIso (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageTerm hf V₁)
+          (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageTerm hf V₂) M).hom =
+      (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleDirectImage S S' fS fX hf).map
+          (biprod.lift ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceRestrictModuleUnit V₁).app M)
+            ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceRestrictModuleUnit V₂).app M)) ≫
+        ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleDirectImage S S' fS fX hf).mapBiprod _ _).hom := by
   rw [Functor.mapBiprod_hom]
   apply biprod.hom_ext
   · simp only [Stacks.RightDerivedPlusTriangle.biprodObjIso, Category.assoc, biprod.lift_fst]
     rw [← NatTrans.comp_app, biprod.lift_fst, Functor.whiskerRight_app]
-    exact ((crisModuleDirectImage S S' fS fX hf).congr_map (biprod.lift_fst _ _)).symm.trans
-      (((crisModuleDirectImage S S' fS fX hf).map_comp _ _).trans
-        (congrArg (fun k ↦ (crisModuleDirectImage S S' fS fX hf).map _ ≫ k)
+    exact ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleDirectImage S S' fS fX hf).congr_map (biprod.lift_fst _ _)).symm.trans
+      (((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleDirectImage S S' fS fX hf).map_comp _ _).trans
+        (congrArg (fun k ↦ (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleDirectImage S S' fS fX hf).map _ ≫ k)
           (biprod.lift_fst _ _).symm))
   · simp only [Stacks.RightDerivedPlusTriangle.biprodObjIso, Category.assoc, biprod.lift_snd]
     rw [← NatTrans.comp_app, biprod.lift_snd, Functor.whiskerRight_app]
-    exact ((crisModuleDirectImage S S' fS fX hf).congr_map (biprod.lift_snd _ _)).symm.trans
-      (((crisModuleDirectImage S S' fS fX hf).map_comp _ _).trans
-        (congrArg (fun k ↦ (crisModuleDirectImage S S' fS fX hf).map _ ≫ k)
+    exact ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleDirectImage S S' fS fX hf).congr_map (biprod.lift_snd _ _)).symm.trans
+      (((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleDirectImage S S' fS fX hf).map_comp _ _).trans
+        (congrArg (fun k ↦ (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleDirectImage S S' fS fX hf).map _ ≫ k)
           (biprod.lift_snd _ _).symm))
 
-theorem mayerVietorisDirectImageComplex_g_app (M : ModuleSheaf S) :
-    ((crisModuleDirectImage S S' fS fX hf).mapBiprod _ _).inv ≫
-        (crisModuleDirectImage S S' fS fX hf).map
-          (biprod.desc ((openSubspaceRestrictModuleLE (inf_le_left : V₁ ⊓ V₂ ≤ V₁)).app M)
-            (-(openSubspaceRestrictModuleLE (inf_le_right : V₁ ⊓ V₂ ≤ V₂)).app M)) =
-      (Stacks.RightDerivedPlusTriangle.biprodObjIso (mayerVietorisDirectImageTerm hf V₁)
-          (mayerVietorisDirectImageTerm hf V₂) M).inv ≫
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageComplex_g_app (M : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.ModuleSheaf S) :
+    ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleDirectImage S S' fS fX hf).mapBiprod _ _).inv ≫
+        (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleDirectImage S S' fS fX hf).map
+          (biprod.desc ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceRestrictModuleLE (inf_le_left : V₁ ⊓ V₂ ≤ V₁)).app M)
+            (-(Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceRestrictModuleLE (inf_le_right : V₁ ⊓ V₂ ≤ V₂)).app M)) =
+      (Stacks.RightDerivedPlusTriangle.biprodObjIso (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageTerm hf V₁)
+          (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageTerm hf V₂) M).inv ≫
         (biprod.desc
-          (Functor.whiskerRight (openSubspaceRestrictModuleLE (inf_le_left : V₁ ⊓ V₂ ≤ V₁))
-            (crisModuleDirectImage S S' fS fX hf))
-          (-Functor.whiskerRight (openSubspaceRestrictModuleLE (inf_le_right : V₁ ⊓ V₂ ≤ V₂))
-            (crisModuleDirectImage S S' fS fX hf)) :
-          mayerVietorisDirectImageTerm hf V₁ ⊞ mayerVietorisDirectImageTerm hf V₂ ⟶
-            mayerVietorisDirectImageTerm hf (V₁ ⊓ V₂)).app M := by
+          (Functor.whiskerRight (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceRestrictModuleLE (inf_le_left : V₁ ⊓ V₂ ≤ V₁))
+            (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleDirectImage S S' fS fX hf))
+          (-Functor.whiskerRight (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceRestrictModuleLE (inf_le_right : V₁ ⊓ V₂ ≤ V₂))
+            (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleDirectImage S S' fS fX hf)) :
+          Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageTerm hf V₁ ⊞ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageTerm hf V₂ ⟶
+            Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageTerm hf (V₁ ⊓ V₂)).app M := by
   rw [Functor.mapBiprod_inv]
   apply biprod.hom_ext'
   · simp only [Stacks.RightDerivedPlusTriangle.biprodObjIso, biprod.inl_desc_assoc]
@@ -192,92 +192,92 @@ theorem mayerVietorisDirectImageComplex_g_app (M : ModuleSheaf S) :
 
 /-- The value of the Mayer--Vietoris short complex of direct images at a module `M` is the direct
 image of the Mayer--Vietoris sequence of `M`. -/
-def mayerVietorisDirectImageComplexAppIso (M : ModuleSheaf S) :
-    (mayerVietorisShortComplex V₁ V₂ M).map (crisModuleDirectImage S S' fS fX hf) ≅
-      NatTrans.appShortComplex (mayerVietorisDirectImageComplex hf V₁ V₂).f
-        (mayerVietorisDirectImageComplex hf V₁ V₂).g (mayerVietorisDirectImageComplex hf V₁ V₂).zero
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageComplexAppIso (M : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.ModuleSheaf S) :
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisShortComplex V₁ V₂ M).map (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleDirectImage S S' fS fX hf) ≅
+      Stacks.CategoryTheory.NatTrans.appShortComplex (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageComplex hf V₁ V₂).f
+        (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageComplex hf V₁ V₂).g (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageComplex hf V₁ V₂).zero
         M :=
   ShortComplex.isoMk (Iso.refl _)
-    ((crisModuleDirectImage S S' fS fX hf).mapBiprod _ _ ≪≫
-      (Stacks.RightDerivedPlusTriangle.biprodObjIso (mayerVietorisDirectImageTerm hf V₁)
-        (mayerVietorisDirectImageTerm hf V₂) M).symm)
+    ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleDirectImage S S' fS fX hf).mapBiprod _ _ ≪≫
+      (Stacks.RightDerivedPlusTriangle.biprodObjIso (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageTerm hf V₁)
+        (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageTerm hf V₂) M).symm)
     (Iso.refl _)
     ((Category.id_comp _).trans
-      (((Iso.eq_comp_inv _).2 (mayerVietorisDirectImageComplex_f_app hf V₁ V₂ M)).trans
+      (((Iso.eq_comp_inv _).2 (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageComplex_f_app hf V₁ V₂ M)).trans
         (Category.assoc _ _ _)))
     (((Category.assoc _ _ _).trans
-      ((Iso.inv_comp_eq _).1 (mayerVietorisDirectImageComplex_g_app hf V₁ V₂ M)).symm).trans
+      ((Iso.inv_comp_eq _).1 (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageComplex_g_app hf V₁ V₂ M)).symm).trans
         (Category.comp_id _).symm)
 
 /-- `F ↦ j_{V, *}(F|_V)` is additive: it acts on sections by restriction. -/
-instance additive_openSubspaceRestrictModule (V : S.X.Opens) :
-    (openSubspaceRestrictModule V).Additive where
+instance _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.additive_openSubspaceRestrictModule (V : S.X.Opens) :
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceRestrictModule V).Additive where
   map_add := by intros; rfl
 
 /-- The first term of the Mayer--Vietoris short complex of direct images is additive. -/
-instance additive_mayerVietorisDirectImageComplex_X₁ :
-    (mayerVietorisDirectImageComplex hf V₁ V₂).X₁.Additive :=
-  inferInstanceAs (crisModuleDirectImage S S' fS fX hf).Additive
+instance _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.additive_mayerVietorisDirectImageComplex_X₁ :
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageComplex hf V₁ V₂).X₁.Additive :=
+  inferInstanceAs (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleDirectImage S S' fS fX hf).Additive
 
 /-- The middle term of the Mayer--Vietoris short complex of direct images is additive. -/
-instance additive_mayerVietorisDirectImageComplex_X₂ :
-    (mayerVietorisDirectImageComplex hf V₁ V₂).X₂.Additive :=
-  inferInstanceAs (mayerVietorisDirectImageTerm hf V₁ ⊞ mayerVietorisDirectImageTerm hf V₂).Additive
+instance _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.additive_mayerVietorisDirectImageComplex_X₂ :
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageComplex hf V₁ V₂).X₂.Additive :=
+  inferInstanceAs (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageTerm hf V₁ ⊞ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageTerm hf V₂).Additive
 
 /-- The last term of the Mayer--Vietoris short complex of direct images is additive. -/
-instance additive_mayerVietorisDirectImageComplex_X₃ :
-    (mayerVietorisDirectImageComplex hf V₁ V₂).X₃.Additive :=
-  inferInstanceAs (mayerVietorisDirectImageTerm hf (V₁ ⊓ V₂)).Additive
+instance _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.additive_mayerVietorisDirectImageComplex_X₃ :
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageComplex hf V₁ V₂).X₃.Additive :=
+  inferInstanceAs (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageTerm hf (V₁ ⊓ V₂)).Additive
 
 variable {V₁ V₂} in
 /-- **The Mayer--Vietoris short complex of direct images is short exact at every injective
 module**: the Mayer--Vietoris sequence of an injective module is short exact
 (`mayerVietorisShortComplex_shortExact`) with injective first term, hence split, and a split short
 exact sequence stays short exact under the additive functor `f_{cris, *}`. -/
-theorem mayerVietorisDirectImageComplex_shortExact (hV : V₁ ⊔ V₂ = ⊤) (I : ModuleSheaf S)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageComplex_shortExact (hV : V₁ ⊔ V₂ = ⊤) (I : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.ModuleSheaf S)
     (hI : Injective I) :
-    (NatTrans.appShortComplex (mayerVietorisDirectImageComplex hf V₁ V₂).f
-      (mayerVietorisDirectImageComplex hf V₁ V₂).g
-      (mayerVietorisDirectImageComplex hf V₁ V₂).zero I).ShortExact := by
-  have h := mayerVietorisShortComplex_shortExact hV I
-  have : Injective (mayerVietorisShortComplex V₁ V₂ I).X₁ := hI
-  exact ShortComplex.shortExact_of_iso (mayerVietorisDirectImageComplexAppIso hf V₁ V₂ I)
-    (h.splittingOfInjective.map (crisModuleDirectImage S S' fS fX hf)).shortExact
+    (Stacks.CategoryTheory.NatTrans.appShortComplex (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageComplex hf V₁ V₂).f
+      (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageComplex hf V₁ V₂).g
+      (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageComplex hf V₁ V₂).zero I).ShortExact := by
+  have h := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisShortComplex_shortExact hV I
+  have : Injective (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisShortComplex V₁ V₂ I).X₁ := hI
+  exact ShortComplex.shortExact_of_iso (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageComplexAppIso hf V₁ V₂ I)
+    (h.splittingOfInjective.map (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleDirectImage S S' fS fX hf)).shortExact
 
 /-- **`f_{cris, *}j_{V, *}(F|_V) ≅ (f|_V)_{cris, *}(F|_V)`**, naturally in `F`. -/
-def mayerVietorisDirectImageTermIso (V : S.X.Opens) :
-    mayerVietorisDirectImageTerm hf V ≅
-      openSubspaceModuleRestriction S V ⋙
-        crisModuleDirectImage (openSubspace S V) S' fS (V.ι ≫ fX)
-          (openSubspaceRestrictCondition hf V) :=
-  Functor.isoWhiskerRight (openSubspaceRestrictModuleIso V).symm _ ≪≫ Functor.associator _ _ _ ≪≫
-    Functor.isoWhiskerLeft _ (crisModuleDirectImageOpenSubspaceIso hf V).symm
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageTermIso (V : S.X.Opens) :
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageTerm hf V ≅
+      Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceModuleRestriction S V ⋙
+        Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleDirectImage (Stacks.Crystalline.GlobalCrystallineSituation.openSubspace S V) S' fS (V.ι ≫ fX)
+          (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceRestrictCondition hf V) :=
+  Functor.isoWhiskerRight (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceRestrictModuleIso V).symm _ ≪≫ Functor.associator _ _ _ ≪≫
+    Functor.isoWhiskerLeft _ (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleDirectImageOpenSubspaceIso hf V).symm
 
 section Derived
 
-variable [HasDerivedCategory.{w} (ModuleSheaf S)]
-  [∀ V : S.X.Opens, HasDerivedCategory.{w} (ModuleSheaf (openSubspace S V))]
-  [HasDerivedCategory.{w'} (ModuleSheaf S')]
+variable [HasDerivedCategory.{w} (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.ModuleSheaf S)]
+  [∀ V : S.X.Opens, HasDerivedCategory.{w} (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.ModuleSheaf (Stacks.Crystalline.GlobalCrystallineSituation.openSubspace S V))]
+  [HasDerivedCategory.{w'} (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.ModuleSheaf S')]
 
 /-- The value of `f_{cris, *}j_{V, *}(-|_V)` on an injective resolution of `F` computes
 `R(f|_V)_{cris, *}(F|_V)`. -/
-def mayerVietorisDirectImageTermQIso (V : S.X.Opens)
-    (J : CochainComplex.Plus (InjectiveObject (ModuleSheaf S))) {F : ModuleSheaf S}
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageTermQIso (V : S.X.Opens)
+    (J : CochainComplex.Plus (InjectiveObject (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.ModuleSheaf S))) {F : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.ModuleSheaf S}
     (e : DerivedCategory.Plus.Q.obj ((InjectiveObject.ι _).mapCochainComplexPlus.obj J) ≅
       (DerivedCategory.Plus.singleFunctor _ 0).obj F) :
     DerivedCategory.Plus.ι.obj
-        ((derivedCrisModuleDirectImage (openSubspaceRestrictCondition hf V)).obj
+        ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedCrisModuleDirectImage (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceRestrictCondition hf V)).obj
           ((DerivedCategory.Plus.singleFunctor _ 0).obj
-            ((openSubspaceModuleRestriction S V).obj F))) ≅
-      DerivedCategory.Q.obj (((mayerVietorisDirectImageTerm hf V).mapHomologicalComplex
+            ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceModuleRestriction S V).obj F))) ≅
+      DerivedCategory.Q.obj (((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageTerm hf V).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj (((InjectiveObject.ι _).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj J.obj)) :=
   (Stacks.RightDerivedPlusTriangle.qIsoRightDerivedFunctorPlusOfExact
-      (openSubspaceModuleRestriction S V)
-      (crisModuleDirectImage (openSubspace S V) S' fS (V.ι ≫ fX)
-        (openSubspaceRestrictCondition hf V)) J e).symm ≪≫
+      (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceModuleRestriction S V)
+      (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleDirectImage (Stacks.Crystalline.GlobalCrystallineSituation.openSubspace S V) S' fS (V.ι ≫ fX)
+        (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceRestrictCondition hf V)) J e).symm ≪≫
     DerivedCategory.Q.mapIso
-      ((Functor.mapHomologicalComplexCompIso (mayerVietorisDirectImageTermIso hf V).symm _).app _)
+      ((Functor.mapHomologicalComplexCompIso (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageTermIso hf V).symm _).app _)
 
 variable {V₁ V₂} in
 /-- **Stacks Project, Tag 07ML (Mayer--Vietoris for `Rf_{cris, *}`).**  In the situation of
@@ -305,52 +305,52 @@ choice of the derived category models. -/
   situation of 07MJ, with Rf_{cris,*} the right derived functor of the module-valued direct image \
   and F', F'', F''' the restrictions of the O_{X/S}-module F to Cris(X'/S), Cris(X''/S), \
   Cris(X'''/S)"]
-theorem exists_distinguished_triangle_derivedCrisModuleDirectImage (hV : V₁ ⊔ V₂ = ⊤)
-    (F : ModuleSheaf S) :
-    ∃ (a : DerivedCategory.Plus.ι.obj ((derivedCrisModuleDirectImage hf).obj
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.exists_distinguished_triangle_derivedCrisModuleDirectImage (hV : V₁ ⊔ V₂ = ⊤)
+    (F : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.ModuleSheaf S) :
+    ∃ (a : DerivedCategory.Plus.ι.obj ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedCrisModuleDirectImage hf).obj
           ((DerivedCategory.Plus.singleFunctor _ 0).obj F)) ⟶
-        DerivedCategory.Plus.ι.obj ((derivedCrisModuleDirectImage
-          (openSubspaceRestrictCondition hf V₁)).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj
-            ((openSubspaceModuleRestriction S V₁).obj F))) ⊞
-        DerivedCategory.Plus.ι.obj ((derivedCrisModuleDirectImage
-          (openSubspaceRestrictCondition hf V₂)).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj
-            ((openSubspaceModuleRestriction S V₂).obj F))))
-      (b : DerivedCategory.Plus.ι.obj ((derivedCrisModuleDirectImage
-          (openSubspaceRestrictCondition hf V₁)).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj
-            ((openSubspaceModuleRestriction S V₁).obj F))) ⊞
-        DerivedCategory.Plus.ι.obj ((derivedCrisModuleDirectImage
-          (openSubspaceRestrictCondition hf V₂)).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj
-            ((openSubspaceModuleRestriction S V₂).obj F))) ⟶
-        DerivedCategory.Plus.ι.obj ((derivedCrisModuleDirectImage
-          (openSubspaceRestrictCondition hf (V₁ ⊓ V₂))).obj
+        DerivedCategory.Plus.ι.obj ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedCrisModuleDirectImage
+          (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceRestrictCondition hf V₁)).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj
+            ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceModuleRestriction S V₁).obj F))) ⊞
+        DerivedCategory.Plus.ι.obj ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedCrisModuleDirectImage
+          (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceRestrictCondition hf V₂)).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj
+            ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceModuleRestriction S V₂).obj F))))
+      (b : DerivedCategory.Plus.ι.obj ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedCrisModuleDirectImage
+          (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceRestrictCondition hf V₁)).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj
+            ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceModuleRestriction S V₁).obj F))) ⊞
+        DerivedCategory.Plus.ι.obj ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedCrisModuleDirectImage
+          (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceRestrictCondition hf V₂)).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj
+            ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceModuleRestriction S V₂).obj F))) ⟶
+        DerivedCategory.Plus.ι.obj ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedCrisModuleDirectImage
+          (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceRestrictCondition hf (V₁ ⊓ V₂))).obj
             ((DerivedCategory.Plus.singleFunctor _ 0).obj
-              ((openSubspaceModuleRestriction S (V₁ ⊓ V₂)).obj F))))
-      (c : DerivedCategory.Plus.ι.obj ((derivedCrisModuleDirectImage
-          (openSubspaceRestrictCondition hf (V₁ ⊓ V₂))).obj
+              ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceModuleRestriction S (V₁ ⊓ V₂)).obj F))))
+      (c : DerivedCategory.Plus.ι.obj ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedCrisModuleDirectImage
+          (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceRestrictCondition hf (V₁ ⊓ V₂))).obj
             ((DerivedCategory.Plus.singleFunctor _ 0).obj
-              ((openSubspaceModuleRestriction S (V₁ ⊓ V₂)).obj F))) ⟶
-        (DerivedCategory.Plus.ι.obj ((derivedCrisModuleDirectImage hf).obj
+              ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openSubspaceModuleRestriction S (V₁ ⊓ V₂)).obj F))) ⟶
+        (DerivedCategory.Plus.ι.obj ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedCrisModuleDirectImage hf).obj
           ((DerivedCategory.Plus.singleFunctor _ 0).obj F)))⟦(1 : ℤ)⟧),
-      Triangle.mk a b c ∈ distTriang (DerivedCategory (ModuleSheaf S')) := by
+      Triangle.mk a b c ∈ distTriang (DerivedCategory (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.ModuleSheaf S')) := by
   obtain ⟨J, -, ⟨e⟩⟩ := DerivedCategory.Plus.exists_injective_nonempty_iso
-    ((DerivedCategory.Plus.singleFunctor (ModuleSheaf S) 0).obj F) 0
-  let K := ((InjectiveObject.ι (ModuleSheaf S)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
+    ((DerivedCategory.Plus.singleFunctor (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.ModuleSheaf S) 0).obj F) 0
+  let K := ((InjectiveObject.ι (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.ModuleSheaf S)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
     J.obj
   have hK : ∀ n, Injective (K.X n) := fun n ↦ (J.obj.X n).property
-  have hE := mayerVietorisDirectImageComplex_shortExact hf hV
+  have hE := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageComplex_shortExact hf hV
   exact Stacks.RightDerivedPlusTriangle.exists_distinguished_of_iso
-    (triangleOfInjectiveCochainComplex (mayerVietorisDirectImageComplex hf V₁ V₂).f
-      (mayerVietorisDirectImageComplex hf V₁ V₂).g (mayerVietorisDirectImageComplex hf V₁ V₂).zero
+    (Stacks.CategoryTheory.triangleOfInjectiveCochainComplex (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageComplex hf V₁ V₂).f
+      (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageComplex hf V₁ V₂).g (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageComplex hf V₁ V₂).zero
       hE K hK)
-    (triangleOfInjectiveCochainComplex_distinguished _ _ _ hE K hK)
+    (Stacks.CategoryTheory.triangleOfInjectiveCochainComplex_distinguished _ _ _ hE K hK)
     (Stacks.RightDerivedPlusTriangle.qIsoRightDerivedFunctorPlus
-      (crisModuleDirectImage S S' fS fX hf) J e).symm
-    (biprod.mapIso (mayerVietorisDirectImageTermQIso hf V₁ J e)
-        (mayerVietorisDirectImageTermQIso hf V₂ J e) ≪≫
+      (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleDirectImage S S' fS fX hf) J e).symm
+    (biprod.mapIso (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageTermQIso hf V₁ J e)
+        (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageTermQIso hf V₂ J e) ≪≫
       (DerivedCategory.Q.mapBiprod _ _).symm ≪≫
       DerivedCategory.Q.mapIso (Stacks.RightDerivedPlusTriangle.mapHomologicalComplexBiprodIso
-        (mayerVietorisDirectImageTerm hf V₁) (mayerVietorisDirectImageTerm hf V₂) _ K).symm)
-    (mayerVietorisDirectImageTermQIso hf (V₁ ⊓ V₂) J e)
+        (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageTerm hf V₁) (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageTerm hf V₂) _ K).symm)
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mayerVietorisDirectImageTermQIso hf (V₁ ⊓ V₂) J e)
 
 end Derived
 

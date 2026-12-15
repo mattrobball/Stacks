@@ -48,15 +48,17 @@ through Stacks 0AN8 and Stacks 0AN9, in which the étale changes of chart are pr
   Stacks 0ANG, condition (3) implies condition (1).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable (C : ∀ (R : Type u) [CommRing R] [TopologicalSpace R] [IsTopologicalRing R]
     [IsLinearTopology R R], Prop)
@@ -235,3 +237,4 @@ theorem hasPropertyOnEveryAffineEtaleDiagram_of_afterSourceCover'
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

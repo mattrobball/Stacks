@@ -74,29 +74,31 @@ choices of universes only: the sheafification and the stack are then the ones th
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe t v u
 
 /-- Sheaves of groups with values in a universe at least that of the objects of the big fppf site
 of `S` can be sheafified. -/
-instance bigFppfOver_hasWeakSheafify_grpCat (B : BigFppfSite.{u}) (S : Scheme.{u})
+instance bigFppfOver_hasWeakSheafify_grpCat (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : HasWeakSheafify (BigFppfOver.topology B S hS) GrpCat.{max (u + 1) v} :=
   have := hasSheafify_grpCat.{u, v} (BigFppfOver.topology B S hS)
   inferInstance
 
 section
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {G : Type (max (u + 1) v)} [CommGroup G]
 
 /-- Two elements of `G` whose sections of the constant sheaf of groups agree over an object of the
 site are equal, or that object is covered by the empty sieve. -/
 lemma bot_mem_of_constantSheafOfGroupsUnit_eq {W : BigFppfOver B S hS} {g h : G} (hgh : g ≠ h)
-    (e : constantSheafOfGroupsUnit (BigFppfOver.topology B S hS) G (op W) g =
-      constantSheafOfGroupsUnit (BigFppfOver.topology B S hS) G (op W) h) :
+    (e : CategoryTheory.constantSheafOfGroupsUnit (BigFppfOver.topology B S hS) G (op W) g =
+      CategoryTheory.constantSheafOfGroupsUnit (BigFppfOver.topology B S hS) G (op W) h) :
     (⊥ : Sieve W) ∈ BigFppfOver.topology B S hS W := by
   have := wEqualsLocallyBijective_grpCat.{u, v} (BigFppfOver.topology B S hS)
   have hmem := Presheaf.equalizerSieve_mem (BigFppfOver.topology B S hS)
@@ -111,13 +113,13 @@ open AbstractGroupQuotientStack
 
 section Scheme
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (G : Type (max (u + 1) v)) [CommGroup G] (Y : Over S) (a : G →* Aut Y)
 
 /-- The structure functor `I_{[Y/G]} ⥤ (Sch/S)_fppf` of the inertia stack of `[Y/G]`. -/
 abbrev schemeInertiaProj :
-    AbsoluteInertia (schemeQuotientProjection.{t} B S hS G Y a) ⥤ BigFppfOver B S hS :=
-  relativeInertiaStruct (schemeQuotientProjection.{t} B S hS G Y a)
+    CategoryTheory.AbsoluteInertia (schemeQuotientProjection.{t} B S hS G Y a) ⥤ BigFppfOver B S hS :=
+  CategoryTheory.relativeInertiaStruct (schemeQuotientProjection.{t} B S hS G Y a)
     (schemeQuotientProjection.{t} B S hS G Y a)
 
 variable {B S hS G Y a}
@@ -126,7 +128,7 @@ variable {B S hS G Y a}
 instance fixedQuotientToInertia_faithful (g : G) :
     (fixedQuotientToInertia.{t} B S hS G Y a g).Faithful where
   map_injective {_ _ m m'} h := by
-    have h1 := congrArg RelativeInertiaHom.hom h
+    have h1 := congrArg CategoryTheory.RelativeInertiaHom.hom h
     have hb := congrArg (fun k => Hom.base k) h1
     have hm := congrArg (fun k => Hom.map k) h1
     exact Hom.ext hb hm
@@ -143,7 +145,7 @@ instance fixedQuotientToInertia_full (g : G) :
        totalToTarget_comp := fun V p =>
          fixedScheme_hom_ext (φ := A'.totalToTarget V (f.hom.map V p))
            (ψ := A.totalToTarget V p) (f.hom.totalToTarget_comp V p) },
-     RelativeInertiaHom.ext rfl⟩
+     CategoryTheory.RelativeInertiaHom.ext rfl⟩
 
 /-- **Distinct summands are disjoint.** A morphism in `I_{[Y/G]}` from the image of an object of
 `[Y^g/G]` to the image of an object of `[Y^h/G]` with `g ≠ h` exists only over an object of the
@@ -193,7 +195,7 @@ lemma base_of_isHomLift_tgt {A A' : schemeQuotient.{t} B S hS G Y a} {V : BigFpp
 /-- The source's "`φ ∘ α = φ`": if the automorphism of an object of `I_{[Y/G]}` is multiplication
 by `g`, then its equivariant map to `Y` is fixed by `g`. -/
 lemma toTarget_fixed_of_auto {g : G}
-    (Z : AbsoluteInertia (schemeQuotientProjection.{t} B S hS G Y a))
+    (Z : CategoryTheory.AbsoluteInertia (schemeQuotientProjection.{t} B S hS G Y a))
     (hZ : ∀ (W : (BigFppfOver B S hS)ᵒᵖ) (p : Z.obj.Total W),
       Z.auto.asIso.hom.map W p = Z.obj.translationMap g W p)
     (W : (Over Z.obj.base)ᵒᵖ) (s : Z.obj.torsor.presheaf.obj W) :
@@ -205,7 +207,7 @@ lemma toTarget_fixed_of_auto {g : G}
 
 /-- An object of `I_{[Y/G]}` whose automorphism is multiplication by `g`, as an object of
 `[Y^g/G]`: its equivariant map to `Y` factors through `Y^g`. -/
-def fixedSchemePull {g : G} (Z : AbsoluteInertia (schemeQuotientProjection.{t} B S hS G Y a))
+def fixedSchemePull {g : G} (Z : CategoryTheory.AbsoluteInertia (schemeQuotientProjection.{t} B S hS G Y a))
     (hZ : ∀ (W : (BigFppfOver B S hS)ᵒᵖ) (p : Z.obj.Total W),
       Z.auto.asIso.hom.map W p = Z.obj.translationMap g W p) :
     fixedSchemeQuotient.{t} B S hS G Y a g where
@@ -227,7 +229,7 @@ def fixedSchemePull {g : G} (Z : AbsoluteInertia (schemeQuotientProjection.{t} B
 attached to an object of `I_{[Y/G]}` whose automorphism is multiplication by `g` to the underlying
 object. -/
 def fixedSchemePullObjHom {g : G}
-    (Z : AbsoluteInertia (schemeQuotientProjection.{t} B S hS G Y a))
+    (Z : CategoryTheory.AbsoluteInertia (schemeQuotientProjection.{t} B S hS G Y a))
     (hZ : ∀ (W : (BigFppfOver B S hS)ᵒᵖ) (p : Z.obj.Total W),
       Z.auto.asIso.hom.map W p = Z.obj.translationMap g W p) :
     (fixedSchemeQuotientToQuotient.{t} B S hS G Y a g).obj (fixedSchemePull Z hZ) ⟶ Z.obj where
@@ -242,7 +244,7 @@ def fixedSchemePullObjHom {g : G}
 
 /-- The image in `I_{[Y/G]}` of the object of `[Y^g/G]` attached to an object of `I_{[Y/G]}` whose
 automorphism is multiplication by `g` maps to that object by the identity of its torsor. -/
-def fixedSchemePullHom {g : G} (Z : AbsoluteInertia (schemeQuotientProjection.{t} B S hS G Y a))
+def fixedSchemePullHom {g : G} (Z : CategoryTheory.AbsoluteInertia (schemeQuotientProjection.{t} B S hS G Y a))
     (hZ : ∀ (W : (BigFppfOver B S hS)ᵒᵖ) (p : Z.obj.Total W),
       Z.auto.asIso.hom.map W p = Z.obj.translationMap g W p) :
     (fixedQuotientToInertia.{t} B S hS G Y a g).obj (fixedSchemePull Z hZ) ⟶ Z where
@@ -257,7 +259,7 @@ def fixedSchemePullHom {g : G} (Z : AbsoluteInertia (schemeQuotientProjection.{t
 /-- **Every object of `I_{[Y/G]}` lies locally in the image of some summand.** Its automorphism is,
 locally in the fppf topology, multiplication by some `g ∈ G`, and then the object comes from
 `[Y^g/G]`. -/
-lemma inertia_locally_fixed (Z : AbsoluteInertia (schemeQuotientProjection.{t} B S hS G Y a)) :
+lemma inertia_locally_fixed (Z : CategoryTheory.AbsoluteInertia (schemeQuotientProjection.{t} B S hS G Y a)) :
     ∃ R ∈ BigFppfOver.topology B S hS ((schemeInertiaProj.{t} B S hS G Y a).obj Z),
       ∀ ⦃V : BigFppfOver B S hS⦄ (f : V ⟶ (schemeInertiaProj.{t} B S hS G Y a).obj Z), R f →
         ∃ (g : G) (A : fixedSchemeQuotient.{t} B S hS G Y a g)
@@ -269,7 +271,7 @@ lemma inertia_locally_fixed (Z : AbsoluteInertia (schemeQuotientProjection.{t} B
   obtain ⟨Z', ψ, hψ⟩ := (inertia_isFiberedInGroupoids (B := B) (S := S) (hS := hS) (G := G)
     (X := (schemePointsFunctor B S hS).obj Y) (ρ := schemePointsAut B S hS G Y a)).exists_lift
       f Z rfl
-  have hψ₁ := (RelativeInertia.isHomLift_π_comp_iff f ψ).mp hψ
+  have hψ₁ := (CategoryTheory.RelativeInertia.isHomLift_π_comp_iff f ψ).mp hψ
   have hZ'V : Z'.obj.base = V := @IsHomLift.domain_eq _ _ _ _ _ _ _ _ _ f ψ.hom hψ₁
   have hψb : ψ.hom.base = eqToHom hZ'V ≫ f := base_of_isHomLift_tgt (A' := Z.obj) f ψ.hom hψ₁ hZ'V
   have htrans : ∀ (W : (BigFppfOver B S hS)ᵒᵖ) (p : Z'.obj.Total W),
@@ -287,16 +289,16 @@ lemma inertia_locally_fixed (Z : AbsoluteInertia (schemeQuotientProjection.{t} B
     change (Z'.auto.asIso.hom.map W p).1 = p.1
     rw [Z'.auto.asIso.hom.fst_map, auto_base, Category.comp_id]
   refine ⟨g, fixedSchemePull Z' htrans, fixedSchemePullHom Z' htrans ≫ ψ, ?_⟩
-  refine (RelativeInertia.isHomLift_π_comp_iff f _).mpr
+  refine (CategoryTheory.RelativeInertia.isHomLift_π_comp_iff f _).mpr
     (isHomLift_of_base' (A' := Z.obj) f _ hZ'V ?_)
-  rw [RelativeInertia.comp_hom, comp_base, hψb]
+  rw [CategoryTheory.RelativeInertia.comp_hom, comp_base, hψb]
   exact Category.id_comp (eqToHom hZ'V ≫ f)
 
 end Scheme
 
 section Main
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (G : Type (max (u + 1) v)) [CommGroup G] (Y : Over S) (a : G →* Aut Y)
 
 /-- **Stacks 0374.** Let `S` be a scheme, `G` a commutative group, `Y → S` a scheme over `S` and
@@ -311,31 +313,31 @@ with the composite map to `Y` and the automorphism given by multiplication by `g
 @[stacks 0374 "I_{[X/G]} = ∐_{g ∈ G} [X^g/G]: an equivalence over (Sch/S)_fppf from the \
 coproduct of stacks to the inertia stack, restricting on each summand to the canonical functor"]
 theorem inertia_equivalence_stackCoproduct :
-    ∃ H : Functor.StackCoproduct
+    ∃ H : CategoryTheory.Functor.StackCoproduct
         (fun g : G => schemeQuotientProjection.{max (u + 1) t} B S hS G (fixedScheme S G Y a g)
           (fixedSchemeAut Y a g))
         (BigFppfOver.topology B S hS) (fun _ => projection_isFiberedInGroupoids) ⥤
-        AbsoluteInertia (schemeQuotientProjection.{max (u + 1) t} B S hS G Y a),
-      Nonempty (Functor.IsEquivalenceOver (Functor.stackCoproductProj _ _ _)
+        CategoryTheory.AbsoluteInertia (schemeQuotientProjection.{max (u + 1) t} B S hS G Y a),
+      Nonempty (CategoryTheory.Functor.IsEquivalenceOver (CategoryTheory.Functor.stackCoproductProj _ _ _)
         (schemeInertiaProj.{max (u + 1) t} B S hS G Y a) H) ∧
-      ∀ g : G, Nonempty (Functor.stackCoproductι _ _ _ g ⋙ H ≅
+      ∀ g : G, Nonempty (CategoryTheory.Functor.stackCoproductι _ _ _ g ⋙ H ≅
         fixedQuotientToInertia.{max (u + 1) t} B S hS G Y a g) := by
   let q := schemeInertiaProj.{max (u + 1) t} B S hS G Y a
-  let up := (ULiftHom.up : AbsoluteInertia (schemeQuotientProjection.{max (u + 1) t} B S hS G Y a) ⥤
-    ULiftHom.{max (t + 1) (u + 2) v} (AbsoluteInertia
+  let up := (ULiftHom.up : CategoryTheory.AbsoluteInertia (schemeQuotientProjection.{max (u + 1) t} B S hS G Y a) ⥤
+    ULiftHom.{max (t + 1) (u + 2) v} (CategoryTheory.AbsoluteInertia
       (schemeQuotientProjection.{max (u + 1) t} B S hS G Y a)))
   have : up.Full := ⟨fun f => ⟨f.down, rfl⟩⟩
   have : up.Faithful := ⟨fun h => congrArg ULift.down h⟩
   have hX : Presheaf.IsSheaf (BigFppfOver.topology B S hS) ((schemePointsFunctor B S hS).obj Y) :=
     BigFppfOver.isSheaf_post_inclusion_op_comp_yoneda_obj B S hS Y
-  obtain ⟨H, ⟨e⟩, hH⟩ := Functor.exists_isEquivalenceOver_stackCoproduct
+  obtain ⟨H, ⟨e⟩, hH⟩ := CategoryTheory.Functor.exists_isEquivalenceOver_stackCoproduct
     (p := fun g : G => schemeQuotientProjection.{max (u + 1) t} B S hS G (fixedScheme S G Y a g)
       (fixedSchemeAut Y a g))
     (fun _ => projection_isFiberedInGroupoids)
-    (q := (Functor.uliftHomProj q : ULiftHom.{max (t + 1) (u + 2) v}
-      (AbsoluteInertia (schemeQuotientProjection.{max (u + 1) t} B S hS G Y a)) ⥤ _))
-    (Functor.isFiberedInGroupoids_uliftHomProj q inertia_isFiberedInGroupoids)
-    (Functor.isStack_uliftHomProj q _ (inertia_isStack hX))
+    (q := (CategoryTheory.Functor.uliftHomProj q : ULiftHom.{max (t + 1) (u + 2) v}
+      (CategoryTheory.AbsoluteInertia (schemeQuotientProjection.{max (u + 1) t} B S hS G Y a)) ⥤ _))
+    (CategoryTheory.Functor.isFiberedInGroupoids_uliftHomProj q inertia_isFiberedInGroupoids)
+    (CategoryTheory.Functor.isStack_uliftHomProj q _ (inertia_isStack hX))
     (fun g => fixedQuotientToInertia.{max (u + 1) t} B S hS G Y a g ⋙ up) (fun _ => rfl)
     (fun g h hgh A A' m => fixedQuotientToInertia_disjoint hgh A A' m.down)
     (fun z => by
@@ -343,10 +345,11 @@ theorem inertia_equivalence_stackCoproduct :
         (a := a) z
       refine ⟨R, hR, fun V f hf => ?_⟩
       obtain ⟨g, A, φ, hφ⟩ := hRz f hf
-      exact ⟨g, A, ULift.up φ, (Functor.isHomLift_uliftHomProj_iff q f _).mpr hφ⟩)
+      exact ⟨g, A, ULift.up φ, (CategoryTheory.Functor.isHomLift_uliftHomProj_iff q f _).mpr hφ⟩)
   exact ⟨H ⋙ ULiftHom.down, ⟨e.compULiftHomDown⟩,
     fun g => ⟨Functor.isoWhiskerRight (hH g).some ULiftHom.down⟩⟩
 
 end Main
 
 end AlgebraicGeometry
+end Stacks

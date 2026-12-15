@@ -31,9 +31,10 @@ that closed set leaves an étale equivalence relation which glues `x` to `x'`, a
   on `U`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -68,8 +69,9 @@ theorem notMem_closure_compl_closure_singleton {X : Type*} [TopologicalSpace X]
   exact hxZ hZ
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -78,10 +80,10 @@ section ReducedChart
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U : BigFppfOver B S hS}
     {φ : yoneda.obj U ⟶ X}
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) φ)
     (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) φ)
 
 include hs he in
@@ -92,10 +94,10 @@ theorem exists_reducedChart_isClosedImmersion (T : Set (points B S hS X)) (hT : 
     ∃ (V : BigFppfOver B S hS) (i : V ⟶ U)
       (k : yoneda.obj V ⟶ (reducedClosedSubspaceOfChart B S hS φ T hT).toFunctor),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) k ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+          (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) k ∧
         _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map i) ∧
         Set.range ((BigFppfOver.toScheme B S hS).map i) = atlasPointSet B S hS φ T ∧
@@ -106,17 +108,17 @@ theorem exists_reducedChart_isClosedImmersion (T : Set (points B S hS X)) (hT : 
   obtain ⟨k, hk⟩ := exists_isPullback_yoneda_presentation B S hS hs _
     (isInvariantSubscheme_atlasReducedSubscheme B S hS hs he T hT) i e hei
   have hstabs := MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
   have hstabe := MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
   refine ⟨V, i, k, MorphismProperty.of_isPullback hk.flip hs,
     MorphismProperty.of_isPullback hk.flip he, ?_, ?_, hk.w⟩
   · rw [← hei]
     infer_instance
-  have hiso : ∀ {A A' Y : Scheme.{u}} (ε : A ≅ A') (g : A' ⟶ Y),
+  have hiso : ∀ {A A' Y : AlgebraicGeometry.Scheme.{u}} (ε : A ≅ A') (g : A' ⟶ Y),
       Set.range (ε.hom ≫ g).base = Set.range g.base := fun ε g => by
     simp [Set.range_comp]
   have h2 : Set.range ⇑(atlasVanishingIdeal B S hS φ T hT).subschemeι =
@@ -127,7 +129,7 @@ theorem exists_reducedChart_isClosedImmersion (T : Set (points B S hS X)) (hT : 
       (Subobject.underlyingIso_arrow _).symm]
     exact hiso _ _
   change Set.range ((BigFppfOver.toScheme B S hS).map i).base = _
-  rw [← hei, hiso e _, ← h2, Scheme.IdealSheafData.range_subschemeι]
+  rw [← hei, hiso e _, ← h2, AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
   exact coe_support_atlasVanishingIdeal B S hS φ T hT
 
 end ReducedChart
@@ -141,10 +143,10 @@ open Stacks.Groupoids
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U : BigFppfOver B S hS}
     {φ : yoneda.obj U ⟶ X}
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) φ)
     (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) φ)
 
 include hs he in
@@ -156,8 +158,8 @@ specialization of `U`, then no point `x'` of `U` with the image of `x` has a str
 `x' ⤳ x₁ ⤳ y`. -/
 theorem false_of_isImmediateSpecialization_of_chain (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (hcat : IsUniversallyCatenary B S hS X)
-    (hUN : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U))
-    {x y : (BigFppfOver.toScheme B S hS).obj U} (hxy : IsImmediateSpecialization x y)
+    (hUN : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U))
+    {x y : (BigFppfOver.toScheme B S hS).obj U} (hxy : TopologicalSpace.IsImmediateSpecialization x y)
     {x' x₁ : (BigFppfOver.toScheme B S hS).obj U}
     (hx' : pointsMap B S hS (yoneda.obj U) φ ((pointsEquivScheme B S hS U).symm x') =
       pointsMap B S hS (yoneda.obj U) φ ((pointsEquivScheme B S hS U).symm x))
@@ -207,11 +209,11 @@ theorem false_of_isImmediateSpecialization_of_chain (hX : IsAlgebraicSpace B S h
   have hspec : ∀ {a b p q}, ι a = p → ι b = q → p ⤳ q → a ⤳ b := fun {a b p q} ha hb h ↦
     hιemb.isInducing.specializes_iff.1 (by rw [ha, hb]; exact h)
   /- An affine open neighbourhood of `y` in that chart. -/
-  have hV₀N : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V₀) :=
-    LocallyOfFiniteType.isLocallyNoetherian ι
-  obtain ⟨W, hW, hyW, -⟩ := exists_isAffineOpen_mem_and_subset
+  have hV₀N : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V₀) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian ι
+  obtain ⟨W, hW, hyW, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (X := (BigFppfOver.toScheme B S hS).obj V₀) (U := ⊤) (x := yh) trivial
-  have : IsAffine W := hW
+  have : AlgebraicGeometry.IsAffine W := hW
   have hxyh : xh ⤳ yh := hspec hxh hyh hxy
   have hxW : xh ∈ W := hxyh.mem_open W.isOpen hyW
   have hx₁W : xh₁ ∈ W := (hspec hxh₁ hyh h₂).mem_open W.isOpen hyW
@@ -219,7 +221,7 @@ theorem false_of_isImmediateSpecialization_of_chain (hX : IsAlgebraicSpace B S h
   /- The chart `W` as an object of the site, and its map to `U`. -/
   set Wo := opensObject B S hS V₀ W with hWo
   set j := opensObjectι B S hS V₀ W with hj
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj Wo) := (inferInstance : IsAffine W)
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Wo) := (inferInstance : AlgebraicGeometry.IsAffine W)
   set m := (BigFppfOver.toScheme B S hS).map (j ≫ i) with hm
   have hm_apply : ∀ w, m w = ι (W.ι w) := fun w ↦ rfl
   have hm_fun : (m : (BigFppfOver.toScheme B S hS).obj Wo → _) = ι ∘ W.ι := funext hm_apply
@@ -241,9 +243,9 @@ theorem false_of_isImmediateSpecialization_of_chain (hX : IsAlgebraicSpace B S h
     hm_ind.specializes_iff.1 (by rw [ha, hb]; exact h)
   /- The chart `W ⟶ T` of the subspace and its kernel pair. -/
   let Pe := MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.Etale.{u} :
-    MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)
+    MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)
   have _ : MorphismProperty.IsStableUnderComposition
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsMultiplicative.toIsStableUnderComposition
   have _ : Pe.IsStableUnderComposition :=
     MorphismProperty.IsStableUnderComposition.inverseImage _
@@ -273,12 +275,12 @@ theorem false_of_isImmediateSpecialization_of_chain (hX : IsAlgebraicSpace B S h
     exact @IsEtaleEquivalenceRelation.mk _ _ _ _ h' hs' ht'
   have hcqc := presheafQuasiCompact_of_affine_etale_chart B S hS hTsub.1 hTdec hks hke hV₀N
     (C := Wo) inferInstance hc
-  have hsqc : QuasiCompact ((BigFppfOver.toScheme B S hS).map s) :=
+  have hsqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map s) :=
     hcqc.property _ (yoneda.map t) s hE.flip
-  have hWN : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj Wo) :=
-    (inferInstance : IsLocallyNoetherian W)
-  have hEN : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj E) :=
-    LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B S hS).map s)
+  have hWN : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj Wo) :=
+    (inferInstance : AlgebraicGeometry.IsLocallyNoetherian W)
+  have hEN : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj E) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B S hS).map s)
   /- The morphism `W ⟶ X`, and its points. -/
   set ψ : yoneda.obj Wo ⟶ X := yoneda.map (j ≫ i) ≫ φ with hψdef
   have hψ : ψ = (yoneda.map j ≫ k) ≫ (reducedClosedSubspaceOfChart B S hS φ F hFc).ι := by
@@ -297,7 +299,7 @@ theorem false_of_isImmediateSpecialization_of_chain (hX : IsAlgebraicSpace B S h
     refine isLocallyOfFiniteType_comp B S hS (isAlgebraicSpace_yoneda B S hS Wo)
       (isAlgebraicSpace_yoneda B S hS U) hX _ _ ?_ (isLocallyOfFiniteType_of_isEtale' B S hS φ hφet)
     rw [isLocallyOfFiniteType_yoneda_map_iff]
-    change LocallyOfFiniteType (W.ι ≫ ι)
+    change AlgebraicGeometry.LocallyOfFiniteType (W.ι ≫ ι)
     infer_instance
   /- The point `x` is generic in `W`. -/
   have hallF : ∀ w, φpt (m w) ∈ F := by
@@ -330,9 +332,9 @@ theorem false_of_isImmediateSpecialization_of_chain (hX : IsAlgebraicSpace B S h
   have hsub := OpenSubRelation.isEtaleEquivalenceRelation r hrt hrs G
   set E' := OpenSubRelation.subObject s t r hrs G with hE'
   set ιG := OpenSubRelation.subι s t r hrs G with hιG
-  have hσqc : QuasiCompact ((BigFppfOver.toScheme B S hS).map (ιG ≫ s)) := by
+  have hσqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map (ιG ≫ s)) := by
     rw [Functor.map_comp]
-    change QuasiCompact ((OpenSubRelation.opens s t r hrs G).ι ≫ _)
+    change AlgebraicGeometry.QuasiCompact ((OpenSubRelation.opens s t r hrs G).ι ≫ _)
     infer_instance
   have hinv : yoneda.map (ιG ≫ s) ≫ ψ = yoneda.map (ιG ≫ t) ≫ ψ := by
     have hw : ∀ (h : (reducedClosedSubspaceOfChart B S hS φ F hFc).toFunctor ⟶ X),
@@ -359,9 +361,9 @@ theorem false_of_isImmediateSpecialization_of_chain (hX : IsAlgebraicSpace B S h
     (pointsEquivScheme B S hS Wo).symm.injective hw₀t
   obtain ⟨ε', hε'⟩ := OpenSubRelation.exists_subι_apply_eq r hrs G ε (hτε ▸ hx'G) (hσε ▸ hxG)
   have hε's : (BigFppfOver.toScheme B S hS).map (ιG ≫ s) ε' = xt := by
-    rw [Functor.map_comp, Scheme.Hom.comp_apply, hε', hσε]
+    rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hε', hσε]
   have hε't : (BigFppfOver.toScheme B S hS).map (ιG ≫ t) ε' = xt' := by
-    rw [Functor.map_comp, Scheme.Hom.comp_apply, hε', hτε]
+    rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hε', hτε]
   have hloc : ∀ ε₂ : (BigFppfOver.toScheme B S hS).obj E',
       (BigFppfOver.toScheme B S hS).map (ιG ≫ s) ε₂ ∈ Y ∨
         (BigFppfOver.toScheme B S hS).map (ιG ≫ t) ε₂ ∈ Y →
@@ -401,9 +403,9 @@ by Stacks 03IL, to a strict chain `x' ⤳ x₁ ⤳ y` with `x'` over the image o
 `AlgebraicGeometry.Space.false_of_isImmediateSpecialization_of_chain` excludes. -/
 theorem exists_dimensionFunction_comp_chart (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (hcat : IsUniversallyCatenary B S hS X)
-    (δ : DimensionFunction (points B S hS X))
-    (hUN : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)) :
-    ∃ d : DimensionFunction ((BigFppfOver.toScheme B S hS).obj U), ∀ u,
+    (δ : TopologicalSpace.DimensionFunction (points B S hS X))
+    (hUN : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U)) :
+    ∃ d : TopologicalSpace.DimensionFunction ((BigFppfOver.toScheme B S hS).obj U), ∀ u,
       d u = δ (pointsMap B S hS (yoneda.obj U) φ ((pointsEquivScheme B S hS U).symm u)) := by
   classical
   set φpt : (BigFppfOver.toScheme B S hS).obj U → points B S hS X :=
@@ -423,7 +425,7 @@ theorem exists_dimensionFunction_comp_chart (hX : IsAlgebraicSpace B S hS X)
   obtain ⟨h1, h2, h3⟩ := hxy
   have hlt := δ.strictAnti_specializes (h1.map hφc) (hne h1 h2)
   by_contra hstep
-  have hnimm : ¬ IsImmediateSpecialization (φpt x) (φpt y) := fun h ↦
+  have hnimm : ¬ TopologicalSpace.IsImmediateSpecialization (φpt x) (φpt y) := fun h ↦
     hstep (δ.step_immediate h)
   obtain ⟨b₁, hxb, hby, hbx, hby'⟩ : ∃ b₁, φpt x ⤳ b₁ ∧ b₁ ⤳ φpt y ∧ b₁ ≠ φpt x ∧
       b₁ ≠ φpt y := by
@@ -456,3 +458,4 @@ end Core
 end AlgebraicGeometry.Space
 
 end
+end Stacks

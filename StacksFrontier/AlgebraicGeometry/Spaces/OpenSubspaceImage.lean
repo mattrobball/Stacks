@@ -130,17 +130,19 @@ representable, and that is what the remaining inputs are needed for.
 * [Stacks Project, Tag 03BZ](https://stacks.math.columbia.edu/tag/03BZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The subspace quasi-affine over the affine base -/
 
@@ -152,7 +154,7 @@ Typeclass inference does not unify a goal about such an inverse image with the c
 `CategoryTheory.MorphismProperty.RespectsIso.inverseImage`, so the two terms are named
 here. -/
 private theorem inverseImage_containsIdentities_and_respectsIso
-    (P : MorphismProperty Scheme.{u}) (_ : P.ContainsIdentities) (_ : P.RespectsIso) :
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) (_ : P.ContainsIdentities) (_ : P.RespectsIso) :
     MorphismProperty.ContainsIdentities
         (P.inverseImage (BigFppfOver.toScheme B S hS)) ∧
       MorphismProperty.RespectsIso (P.inverseImage (BigFppfOver.toScheme B S hS)) :=
@@ -168,10 +170,10 @@ the situation of Stacks 03XW it says that the open subspace `V' ⊆ T' ×_T X`, 
 quasi-affine over the affine scheme `T'`, is a quasi-affine scheme. -/
 theorem exists_isQuasiAffine_iso_of_isQuasiAffineHom
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {Z : BigFppfOver B S hS}
-    (hZ : IsAffine ((BigFppfOver.toScheme B S hS).obj Z)) {f : F ⟶ yoneda.obj Z}
+    (hZ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z)) {f : F ⟶ yoneda.obj Z}
     (hf : IsQuasiAffineHom B S hS f) :
     ∃ W : BigFppfOver B S hS,
-      Scheme.IsQuasiAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
+      AlgebraicGeometry.Scheme.IsQuasiAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
         Nonempty (yoneda.obj W ≅ F) := by
   obtain ⟨W, hW, ⟨e⟩⟩ := hf ⟨Z, hZ⟩ (𝟙 (yoneda.obj Z))
   exact ⟨W, hW, ⟨e.trans (IsPullback.of_id_snd (f := f)).isoPullback.symm⟩⟩
@@ -186,7 +188,7 @@ required surjective étale chart, and the representing object is compact because
 quasi-affine. -/
 theorem isQuasiCompactSpace_of_isQuasiAffineHom
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {Z : BigFppfOver B S hS}
-    (hZ : IsAffine ((BigFppfOver.toScheme B S hS).obj Z)) {f : F ⟶ yoneda.obj Z}
+    (hZ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z)) {f : F ⟶ yoneda.obj Z}
     (hf : IsQuasiAffineHom B S hS f) :
     IsQuasiCompactSpace B S hS F := by
   obtain ⟨W, hW, ⟨e⟩⟩ := exists_isQuasiAffine_iso_of_isQuasiAffineHom hZ hf
@@ -196,8 +198,8 @@ theorem isQuasiCompactSpace_of_isQuasiAffineHom
   obtain ⟨he₁, he₂⟩ := inverseImage_containsIdentities_and_respectsIso (B := B) (S := S)
     (hS := hS) (@AlgebraicGeometry.Etale.{u})
     MorphismProperty.IsMultiplicative.toContainsIdentities inferInstance
-  exact ⟨W, e.hom, hW.toCompactSpace, MorphismProperty.presheaf_of_isIso _ e.hom,
-    isEtale_of_presheaf_etale B S hS (MorphismProperty.presheaf_of_isIso _ e.hom)⟩
+  exact ⟨W, e.hom, hW.toCompactSpace, CategoryTheory.MorphismProperty.presheaf_of_isIso _ e.hom,
+    isEtale_of_presheaf_etale B S hS (CategoryTheory.MorphismProperty.presheaf_of_isIso _ e.hom)⟩
 
 /-- In the situation of Stacks 03XW: an open subspace of a base change `T' ×_T X` which is
 quasi-affine over an affine object `T'` of the big fppf site is a quasi-compact scheme.
@@ -205,7 +207,7 @@ quasi-affine over an affine object `T'` of the big fppf site is a quasi-compact 
 This is the content of the first paragraph of the proof of Stacks 03XW which concerns the
 subspace itself; the image of the subspace in `X` is not addressed here. -/
 theorem isRepresentable_of_isQuasiAffineHom_openSubspace
-    {T' T : BigFppfOver B S hS} (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+    {T' T : BigFppfOver B S hS} (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
     (t : T' ⟶ T) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ yoneda.obj T)
     (V : Subfunctor (pullback (yoneda.map t) f))
     (hVqa : IsQuasiAffineHom B S hS (V.ι ≫ pullback.fst (yoneda.map t) f)) :
@@ -228,7 +230,7 @@ source. -/
 private theorem isEtale_of_presheaf_etale_source
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : F ⟶ G}
     (hf : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     IsEtale B S hS f := by
   have := isMultiplicative_presheaf_etale B S hS
@@ -370,7 +372,7 @@ degrees of the fibres of `T' ⟶ T`.
 Separatedness and local quasi-finiteness of `f`, and affineness of `T`, are hypotheses of the
 tag which this part of its conclusion does not need; they are omitted. -/
 theorem isOpenSubspace_isQuasiCompactSpace_image_of_isQuasiAffineHom
-    {T' T : BigFppfOver B S hS} (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+    {T' T : BigFppfOver B S hS} (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
     {t : T' ⟶ T} (ht : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map t))
     (hX : IsAlgebraicSpace B S hS X) (f : X ⟶ yoneda.obj T)
     (V : Subfunctor (pullback (yoneda.map t) f))
@@ -394,3 +396,4 @@ theorem isOpenSubspace_isQuasiCompactSpace_image_of_isQuasiAffineHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

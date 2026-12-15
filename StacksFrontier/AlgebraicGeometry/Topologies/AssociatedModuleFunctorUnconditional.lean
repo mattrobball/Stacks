@@ -144,8 +144,8 @@ end Stacks.EtaleCohomology
 
 namespace AlgebraicGeometry
 
-variable (τ : CoveringTopology) (B : BigSite.{u} τ) (S : Scheme.{u})
-  (hS : S.size < cutoff τ B)
+variable (τ : Stacks.AlgebraicGeometry.CoveringTopology) (B : Stacks.AlgebraicGeometry.BigSite.{u} τ) (S : Scheme.{u})
+  (hS : (Stacks.AlgebraicGeometry.Scheme.size S) < Stacks.AlgebraicGeometry.cutoff τ B)
 
 /-- **The forward functor of Tag 03DX (1), uniform in `τ`.**  For `τ` ranging over Zariski,
 étale, smooth, syntomic and fppf, the assignment `𝓕 ↦ 𝓕ᵃ` of Tag 03DU (3) is a functor from the
@@ -153,37 +153,37 @@ quasi-coherent `𝒪_S`-modules to the sheaves of `𝒪`-modules on the big `τ`
 
 No sheaf condition is a hypothesis: `AlgebraicGeometry.isContinuous_overToSlice_fpqc` supplies
 both, uniformly in `τ`. -/
-public noncomputable def overAssociatedModuleFunctor :
+public noncomputable def _root_.Stacks.AlgebraicGeometry.overAssociatedModuleFunctor :
     (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory ⥤
-      SheafOfModules.{u} (overStructureSheaf τ B S hS) :=
-  Stacks.EtaleCohomology.associatedSheafFunctorOfIsContinuous S (overToSlice τ B S hS)
-    (overTopology τ B S hS)
+      SheafOfModules.{u} (Stacks.AlgebraicGeometry.overStructureSheaf τ B S hS) :=
+  Stacks.EtaleCohomology.associatedSheafFunctorOfIsContinuous S (Stacks.AlgebraicGeometry.overToSlice τ B S hS)
+    (Stacks.AlgebraicGeometry.overTopology τ B S hS)
 
 /-- The value of the big `τ`-site functor at `𝓕` is the associated module `𝓕ᵃ` of
 Tag 03DU (3). -/
 @[simp]
-public theorem overAssociatedModuleFunctor_obj
+public theorem _root_.Stacks.AlgebraicGeometry.overAssociatedModuleFunctor_obj
     (F : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory) :
-    (overAssociatedModuleFunctor τ B S hS).obj F =
-      @overAssociatedModule τ B S hS F.obj F.property :=
+    (Stacks.AlgebraicGeometry.overAssociatedModuleFunctor τ B S hS).obj F =
+      @Stacks.AlgebraicGeometry.overAssociatedModule τ B S hS F.obj F.property :=
   rfl
 
 /-- **The morphism clause of Tag 03DX (1), uniform in `τ`.**  On sections over an object `T/S`
 of the big `τ`-site, the map induced by `φ : 𝓕 ⟶ 𝓖` is `Γ(T, T.hom^* φ)`. -/
 @[simp]
-public theorem overAssociatedModuleFunctor_map_val_app_apply
+public theorem _root_.Stacks.AlgebraicGeometry.overAssociatedModuleFunctor_map_val_app_apply
     {F G : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory} (φ : F ⟶ G)
-    (X : (Over (base B S hS))ᵒᵖ)
-    (m : ((overAssociatedModuleFunctor τ B S hS).obj F).val.obj X) :
-    (((overAssociatedModuleFunctor τ B S hS).map φ).val.app X) m =
-      ((Scheme.Modules.pullback ((overToSlice τ B S hS).obj X.unop).hom).map φ.hom).app ⊤ m :=
+    (X : (Over (Stacks.AlgebraicGeometry.base B S hS))ᵒᵖ)
+    (m : ((Stacks.AlgebraicGeometry.overAssociatedModuleFunctor τ B S hS).obj F).val.obj X) :
+    (((Stacks.AlgebraicGeometry.overAssociatedModuleFunctor τ B S hS).map φ).val.app X) m =
+      ((Scheme.Modules.pullback ((Stacks.AlgebraicGeometry.overToSlice τ B S hS).obj X.unop).hom).map φ.hom).app ⊤ m :=
   rfl
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.BigEtaleOver
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **The functor `𝓕 ↦ 𝓕ᵃ` on the big étale site, with no hypothesis.**  The `τ = étale`
 instance of `AlgebraicGeometry.overAssociatedModuleFunctor`.
@@ -191,26 +191,26 @@ instance of `AlgebraicGeometry.overAssociatedModuleFunctor`.
 The conditional version `AlgebraicGeometry.BigEtaleOver.associatedSheafFunctor` carries the
 fpqc sheaf condition of Tag 03DT as an argument; that argument is a theorem,
 `AlgebraicGeometry.quasiCoherentPresheaf_isSheaf_fpqc'`, and this one carries none. -/
-public noncomputable def associatedSheafFunctorUnconditional :
+public noncomputable def _root_.Stacks.AlgebraicGeometry.BigEtaleOver.associatedSheafFunctorUnconditional :
     (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory ⥤
-      SheafOfModules.{u} (structureSheaf B S hS) :=
-  overAssociatedModuleFunctor .etale B S hS
+      SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigEtaleOver.structureSheaf B S hS) :=
+  Stacks.AlgebraicGeometry.overAssociatedModuleFunctor .etale B S hS
 
 /-- The value of the big étale functor at `𝓕` is the associated module of Tag 03DU (3). -/
 @[simp]
-public theorem associatedSheafFunctorUnconditional_obj
+public theorem _root_.Stacks.AlgebraicGeometry.BigEtaleOver.associatedSheafFunctorUnconditional_obj
     (F : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory) :
-    (associatedSheafFunctorUnconditional B S hS).obj F =
-      @overAssociatedModule .etale B S hS F.obj F.property :=
+    (Stacks.AlgebraicGeometry.BigEtaleOver.associatedSheafFunctorUnconditional B S hS).obj F =
+      @Stacks.AlgebraicGeometry.overAssociatedModule .etale B S hS F.obj F.property :=
   rfl
 
 /-- The morphism clause of Tag 03DX (1) at `τ = étale`. -/
 @[simp]
-public theorem associatedSheafFunctorUnconditional_map_val_app_apply
+public theorem _root_.Stacks.AlgebraicGeometry.BigEtaleOver.associatedSheafFunctorUnconditional_map_val_app_apply
     {F G : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory} (φ : F ⟶ G)
-    (X : (BigEtaleOver B S hS)ᵒᵖ)
-    (m : ((associatedSheafFunctorUnconditional B S hS).obj F).val.obj X) :
-    (((associatedSheafFunctorUnconditional B S hS).map φ).val.app X) m =
+    (X : (Stacks.AlgebraicGeometry.BigEtaleOver B S hS)ᵒᵖ)
+    (m : ((Stacks.AlgebraicGeometry.BigEtaleOver.associatedSheafFunctorUnconditional B S hS).obj F).val.obj X) :
+    (((Stacks.AlgebraicGeometry.BigEtaleOver.associatedSheafFunctorUnconditional B S hS).map φ).val.app X) m =
       ((Scheme.Modules.pullback ((Over.post B.inclusion).obj X.unop).hom).map φ.hom).app ⊤ m :=
   rfl
 
@@ -218,7 +218,7 @@ end AlgebraicGeometry.BigEtaleOver
 
 namespace AlgebraicGeometry.BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **The functor `𝓕 ↦ 𝓕ᵃ` on the big fppf site, with no hypothesis.**  The `τ = fppf`
 instance of `AlgebraicGeometry.overAssociatedModuleFunctor`.
@@ -229,26 +229,26 @@ sheaf condition for the associated presheaf as an argument, because the route th
 families of the site to be stable under base change.  The route taken here goes through
 continuity of `AlgebraicGeometry.overToSlice` instead, which needs cover preservation alone, so
 this one carries no argument. -/
-public noncomputable def associatedSheafFunctorUnconditional :
+public noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.associatedSheafFunctorUnconditional :
     (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory ⥤
-      SheafOfModules.{u} (structureSheaf B S hS) :=
-  overAssociatedModuleFunctor .fppf B S hS
+      SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS) :=
+  Stacks.AlgebraicGeometry.overAssociatedModuleFunctor .fppf B S hS
 
 /-- The value of the big fppf functor at `𝓕` is the associated module of Tag 03DU (3). -/
 @[simp]
-public theorem associatedSheafFunctorUnconditional_obj
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.associatedSheafFunctorUnconditional_obj
     (F : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory) :
-    (associatedSheafFunctorUnconditional B S hS).obj F =
-      @overAssociatedModule .fppf B S hS F.obj F.property :=
+    (Stacks.AlgebraicGeometry.BigFppfOver.associatedSheafFunctorUnconditional B S hS).obj F =
+      @Stacks.AlgebraicGeometry.overAssociatedModule .fppf B S hS F.obj F.property :=
   rfl
 
 /-- The morphism clause of Tag 03DX (1) at `τ = fppf`. -/
 @[simp]
-public theorem associatedSheafFunctorUnconditional_map_val_app_apply
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.associatedSheafFunctorUnconditional_map_val_app_apply
     {F G : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory} (φ : F ⟶ G)
-    (X : (BigFppfOver B S hS)ᵒᵖ)
-    (m : ((associatedSheafFunctorUnconditional B S hS).obj F).val.obj X) :
-    (((associatedSheafFunctorUnconditional B S hS).map φ).val.app X) m =
+    (X : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ)
+    (m : ((Stacks.AlgebraicGeometry.BigFppfOver.associatedSheafFunctorUnconditional B S hS).obj F).val.obj X) :
+    (((Stacks.AlgebraicGeometry.BigFppfOver.associatedSheafFunctorUnconditional B S hS).map φ).val.app X) m =
       ((Scheme.Modules.pullback ((Over.post B.inclusion).obj X.unop).hom).map φ.hom).app ⊤ m :=
   rfl
 
@@ -256,38 +256,38 @@ end AlgebraicGeometry.BigFppfOver
 
 namespace AlgebraicGeometry.SmallZariski
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **The forward functor of Tag 03DX (2) at `τ = Zariski`, with no hypothesis.**  The
 assignment `𝓕 ↦ 𝓕ᵃ` of Tag 03DU (4) on the small Zariski site of `S`, as a functor from the
 quasi-coherent `𝒪_S`-modules to the sheaves of `𝒪`-modules on `S_Zar`. -/
-public noncomputable def associatedSheafFunctor :
+public noncomputable def _root_.Stacks.AlgebraicGeometry.SmallZariski.associatedSheafFunctor :
     (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory ⥤
-      SheafOfModules.{u} (structureSheaf B S hS) :=
-  haveI := isContinuous_toOver B S hS
+      SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallZariski.structureSheaf B S hS) :=
+  haveI := Stacks.AlgebraicGeometry.SmallZariski.isContinuous_toOver B S hS
   Stacks.EtaleCohomology.associatedSheafFunctorOfIsContinuous S
-    (inclusion B S hS ⋙ Over.post (X := (⟨S, hS⟩ : B.Schemes)) B.inclusion) (topology B S hS)
+    (Stacks.AlgebraicGeometry.SmallZariski.inclusion B S hS ⋙ Over.post (X := (⟨S, hS⟩ : B.Schemes)) B.inclusion) (Stacks.AlgebraicGeometry.SmallZariski.topology B S hS)
 
 /-- The value of the small Zariski functor at `𝓕` is the associated module of
 Tag 03DU (4). -/
 @[simp]
-public theorem associatedSheafFunctor_obj
+public theorem _root_.Stacks.AlgebraicGeometry.SmallZariski.associatedSheafFunctor_obj
     (F : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory) :
-    (associatedSheafFunctor B S hS).obj F =
-      @associatedModuleOfSections B S hS F.obj F.property :=
+    (Stacks.AlgebraicGeometry.SmallZariski.associatedSheafFunctor B S hS).obj F =
+      @Stacks.AlgebraicGeometry.SmallZariski.associatedModuleOfSections B S hS F.obj F.property :=
   rfl
 
 /-- **The morphism clause of Tag 03DX (2) at `τ = Zariski`.**  On sections over an open
 `T ⊆ S`, the map induced by `φ : 𝓕 ⟶ 𝓖` is the map on global sections of the pullback of `φ`
 to `T`. -/
 @[simp]
-public theorem associatedSheafFunctor_map_val_app_apply
+public theorem _root_.Stacks.AlgebraicGeometry.SmallZariski.associatedSheafFunctor_map_val_app_apply
     {F G : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory} (φ : F ⟶ G)
-    (X : (SmallZariski B S hS)ᵒᵖ)
-    (m : ((associatedSheafFunctor B S hS).obj F).val.obj X) :
-    (((associatedSheafFunctor B S hS).map φ).val.app X) m =
+    (X : (Stacks.AlgebraicGeometry.SmallZariski B S hS)ᵒᵖ)
+    (m : ((Stacks.AlgebraicGeometry.SmallZariski.associatedSheafFunctor B S hS).obj F).val.obj X) :
+    (((Stacks.AlgebraicGeometry.SmallZariski.associatedSheafFunctor B S hS).map φ).val.app X) m =
       ((Scheme.Modules.pullback
-        ((inclusion B S hS ⋙ Over.post (X := (⟨S, hS⟩ : B.Schemes)) B.inclusion).obj
+        ((Stacks.AlgebraicGeometry.SmallZariski.inclusion B S hS ⋙ Over.post (X := (⟨S, hS⟩ : B.Schemes)) B.inclusion).obj
           X.unop).hom).map φ.hom).app ⊤ m :=
   rfl
 
@@ -295,7 +295,7 @@ end AlgebraicGeometry.SmallZariski
 
 namespace AlgebraicGeometry.SmallEtale
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **The forward functor of Tag 03DX (2) at `τ = étale`, with no hypothesis.**  The assignment
 `𝓕 ↦ 𝓕ᵃ` of Tag 03DU (4) on the small étale site of `S`, as a functor from the quasi-coherent
@@ -304,31 +304,31 @@ variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 The conditional version `AlgebraicGeometry.SmallEtale.associatedSheafFunctor` carries the
 fpqc sheaf condition of Tag 03DT as an argument; that argument is a theorem,
 `AlgebraicGeometry.quasiCoherentPresheaf_isSheaf_fpqc'`, and this one carries none. -/
-public noncomputable def associatedSheafFunctorUnconditional :
+public noncomputable def _root_.Stacks.AlgebraicGeometry.SmallEtale.associatedSheafFunctorUnconditional :
     (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory ⥤
-      SheafOfModules.{u} (structureSheaf B S hS) :=
-  haveI := isContinuous_toOver' B S hS
+      SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS) :=
+  haveI := Stacks.AlgebraicGeometry.SmallEtale.isContinuous_toOver' B S hS
   Stacks.EtaleCohomology.associatedSheafFunctorOfIsContinuous S
-    (toOver B S hS) (topology B S hS)
+    (Stacks.AlgebraicGeometry.SmallEtale.toOver B S hS) (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS)
 
 /-- The value of the small étale functor at `𝓕` is the associated module of Tag 03DU (4). -/
 @[simp]
-public theorem associatedSheafFunctorUnconditional_obj
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.associatedSheafFunctorUnconditional_obj
     (F : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory) :
-    (associatedSheafFunctorUnconditional B S hS).obj F =
-      @associatedModuleOfSections B S hS F.obj F.property :=
+    (Stacks.AlgebraicGeometry.SmallEtale.associatedSheafFunctorUnconditional B S hS).obj F =
+      @Stacks.AlgebraicGeometry.SmallEtale.associatedModuleOfSections B S hS F.obj F.property :=
   rfl
 
 /-- **The morphism clause of Tag 03DX (2) at `τ = étale`.**  On sections over an object `T` of
 the small étale site, the map induced by `φ : 𝓕 ⟶ 𝓖` is the map on global sections of the
 pullback of `φ` to `T`. -/
 @[simp]
-public theorem associatedSheafFunctorUnconditional_map_val_app_apply
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.associatedSheafFunctorUnconditional_map_val_app_apply
     {F G : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory} (φ : F ⟶ G)
-    (X : (SmallEtale B S hS)ᵒᵖ)
-    (m : ((associatedSheafFunctorUnconditional B S hS).obj F).val.obj X) :
-    (((associatedSheafFunctorUnconditional B S hS).map φ).val.app X) m =
-      ((Scheme.Modules.pullback ((toOver B S hS).obj X.unop).hom).map φ.hom).app ⊤ m :=
+    (X : (Stacks.AlgebraicGeometry.SmallEtale B S hS)ᵒᵖ)
+    (m : ((Stacks.AlgebraicGeometry.SmallEtale.associatedSheafFunctorUnconditional B S hS).obj F).val.obj X) :
+    (((Stacks.AlgebraicGeometry.SmallEtale.associatedSheafFunctorUnconditional B S hS).map φ).val.app X) m =
+      ((Scheme.Modules.pullback ((Stacks.AlgebraicGeometry.SmallEtale.toOver B S hS).obj X.unop).hom).map φ.hom).app ⊤ m :=
   rfl
 
 end AlgebraicGeometry.SmallEtale

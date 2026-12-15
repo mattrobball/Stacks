@@ -81,7 +81,7 @@ image under the ambient ring map `k^♯ : Γ(W', V) ⟶ Γ(Z', U)` ([Stacks Proj
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction 
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open AlgebraicGeometry AlgebraicGeometry.RingedSpace
 open Stacks.ClosedImmersion.AffineConormal Stacks.ClosedImmersion.IdealSheafAffine
 
@@ -95,14 +95,14 @@ variable {Zr Xr : RingedSpace.{u, u}}
 
 /-- **Restriction in a pushforward is restriction along the preimage.** Over opens `B ≤ A` of the
 target, the restriction map of `p_* M` is the restriction map of `M` along `p⁻¹B ≤ p⁻¹A`. -/
-theorem modulePushforward_obj_val_map (p : Zr ⟶ Xr)
-    (M : SheafOfModules.{u} (structureSheafRing Zr)) {A B : Opens Xr.carrier} (g : B ⟶ A)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.modulePushforward_obj_val_map (p : Zr ⟶ Xr)
+    (M : SheafOfModules.{u} (Stacks.structureSheafRing Zr)) {A B : Opens Xr.carrier} (g : B ⟶ A)
     (x : ((modulePushforward p).obj M).val.obj (op A)) :
     ((modulePushforward p).obj M).val.map g.op x =
       M.val.map ((Opens.map p.hom.base).map g).op x := rfl
 
 /-- **Two restriction maps between the same opens agree on sections.** -/
-theorem val_map_eq_of_subsingleton (M : SheafOfModules.{u} (structureSheafRing Zr))
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.val_map_eq_of_subsingleton (M : SheafOfModules.{u} (Stacks.structureSheafRing Zr))
     {A C : Opens Zr.carrier} (g g' : C ⟶ A) (x : M.val.obj (op A)) :
     M.val.map g.op x = M.val.map g'.op x :=
   M.val.congr_map_apply (congrArg Quiver.Hom.op (Subsingleton.elim g g')) x
@@ -116,8 +116,8 @@ variable {Z₁ Z₂ X₁ X₂ : RingedSpace.{u, u}} (a : Z₁ ⟶ Z₂) (b : X�
 
 /-- **The pushforward comparison of a square, followed by a restriction, is one restriction
 map.** -/
-theorem modulePushforwardSquareIso_hom_val_app_restrict (comm : j₁ ≫ b = a ≫ j₂)
-    (N : SheafOfModules.{u} (structureSheafRing Z₁)) (A : Opens X₂.carrier) {C : Opens Z₁.carrier}
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.modulePushforwardSquareIso_hom_val_app_restrict (comm : j₁ ≫ b = a ≫ j₂)
+    (N : SheafOfModules.{u} (Stacks.structureSheafRing Z₁)) (A : Opens X₂.carrier) {C : Opens Z₁.carrier}
     (g : C ⟶ (Opens.map (a ≫ j₂).hom.base).obj A)
     (g' : C ⟶ (Opens.map (j₁ ≫ b).hom.base).obj A)
     (x : ((modulePushforward b).obj ((modulePushforward j₁).obj N)).val.obj (op A)) :
@@ -125,7 +125,7 @@ theorem modulePushforwardSquareIso_hom_val_app_restrict (comm : j₁ ≫ b = a �
       N.val.map g'.op x :=
   (congrArg (N.val.map g.op)
       (modulePushforwardSquareIso_hom_val_app a b j₁ j₂ comm N A x)).trans
-    (val_map_unique N _ g g' x)
+    (Stacks.AlgebraicGeometry.RingedSpace.val_map_unique N _ g g' x)
 
 end RingedSpaceModuleAdjunction
 
@@ -364,8 +364,8 @@ theorem isInducedConormalSheafMap_immersionConormalSheafMap
     (toShHom_square hcomm)).val.app (op V) y)
   have hI := congr($(unit_comp_pushforward_idealSheafMap_comp_ι
     (toShHom_square hcomm)).val.app (op V) y)
-  simp only [comp_val_app_apply, modulePushforward_map_val_app_preimage] at hK
-  simp only [Functor.map_comp, comp_val_app_apply,
+  simp only [AlgebraicGeometry.RingedSpace.comp_val_app_apply, modulePushforward_map_val_app_preimage] at hK
+  simp only [Functor.map_comp, AlgebraicGeometry.RingedSpace.comp_val_app_apply,
     modulePushforward_map_val_app_preimage] at hI
   obtain ⟨E, hE⟩ : ∃ E : (idealSheaf i.toLRSHom.toShHom).val.obj (op (k ⁻¹ᵁ V)),
       ((modulePushforward k.toLRSHom.toShHom).map (idealSheafMap (toShHom_square hcomm))).val.app
@@ -379,18 +379,18 @@ theorem isInducedConormalSheafMap_immersionConormalSheafMap
       (congrArg (fun z => (k.app V).hom z) hy))
   have hy' : (idealSheafι i.toLRSHom.toShHom).val.app (op U)
       ((idealSheaf i.toLRSHom.toShHom).val.map (homOfLE hUV).op E) = (b : Γ(Z', U)) :=
-    (val_app_naturality (idealSheafι i.toLRSHom.toShHom) (homOfLE hUV) E).trans
+    (AlgebraicGeometry.RingedSpace.val_app_naturality (idealSheafι i.toLRSHom.toShHom) (homOfLE hUV) E).trans
       ((unit_val_map_eq (k ⁻¹ᵁ V) U hUV _).trans
         ((congrArg (fun z => (Z'.presheaf.map (homOfLE hUV).op).hom z) hmid).trans
           ((appLE_apply k V U hUV (a : Γ(W', V))).symm.trans hab.symm)))
   have hZgen := Stacks.Conormal.affineConormalIsoCotangent_inv_toCotangent_canonical
     i U hU I eZ heZ b
     ((idealSheaf i.toLRSHom.toShHom).val.map (homOfLE hUV).op E) hy'
-  have hnat := val_app_naturality (canonicalConormalQuotientMap i) (homOfLE hUV) E
-  have hpf := modulePushforward_obj_val_map i.toLRSHom.toShHom
+  have hnat := AlgebraicGeometry.RingedSpace.val_app_naturality (canonicalConormalQuotientMap i) (homOfLE hUV) E
+  have hpf := AlgebraicGeometry.RingedSpace.modulePushforward_obj_val_map i.toLRSHom.toShHom
     (conormalSheaf i.liftCoborder.toLRSHom.toShHom) (homOfLE hUV)
     ((canonicalConormalQuotientMap i).val.app (op (k ⁻¹ᵁ V)) E)
-  have hsub := val_map_eq_of_subsingleton (conormalSheaf i.liftCoborder.toLRSHom.toShHom)
+  have hsub := AlgebraicGeometry.RingedSpace.val_map_eq_of_subsingleton (conormalSheaf i.liftCoborder.toLRSHom.toShHom)
     ((Opens.map i.toLRSHom.toShHom.hom.base).map (homOfLE hUV)) (homOfLE hiU)
     ((canonicalConormalQuotientMap i).val.app (op (k ⁻¹ᵁ V)) E)
   have hsq := modulePushforwardSquareIso_hom_val_app_restrict f.toLRSHom.toShHom
@@ -403,7 +403,7 @@ theorem isInducedConormalSheafMap_immersionConormalSheafMap
   refine Eq.trans ?_ hpf.symm
   refine Eq.trans ?_ hsub.symm
   refine Eq.trans ?_ hsq
-  exact val_map_congr (homOfLE (preimage_le_preimage_of_square hcomm U V hUV))
+  exact AlgebraicGeometry.RingedSpace.val_map_congr (homOfLE (preimage_le_preimage_of_square hcomm U V hUV))
     (Eq.trans (congrArg _ hW) hK)
 
 end Stacks.Immersion

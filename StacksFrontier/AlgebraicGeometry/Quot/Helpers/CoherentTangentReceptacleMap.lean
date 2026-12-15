@@ -33,15 +33,17 @@ carries a `@[stacks]` attribute.
 * `AlgebraicGeometry.Space.CoherentSituation.bijective_tangentExtMap`: `c_V` is bijective.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
 
@@ -49,11 +51,11 @@ attribute [local instance] pointTopology
 
 namespace CoherentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
-  (hY : IsTerminal D.Y) {k : Type u} [Field k] (toS : Spec (.of k) ⟶ S)
-  (hk : B.Contains (Spec (.of k))) (x₀ : CoherentObject D)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
+  (hY : IsTerminal D.Y) {k : Type u} [Field k] (toS : AlgebraicGeometry.Spec (.of k) ⟶ S)
+  (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (x₀ : CoherentObject D)
   (hx : (coherentCFG D).val.p.obj x₀ = Deformation.Artin.algebraOver k B S hS toS hk)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj x₀.T.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj x₀.T.left)]
   [HasExt.{w} (Modules.{u, u} B S hS (D.space x₀.T).obj (D.space x₀.T).property)]
 
 /-- **The `Ext` groups of the modules on `X_T` in the spelling of its small étale ringed topos**,
@@ -97,3 +99,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

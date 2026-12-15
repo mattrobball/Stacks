@@ -84,9 +84,10 @@ Building it by hand would mean re-proving that the first projection is a local h
 * [Stacks Project, Tag 06IB](https://stacks.math.columbia.edu/tag/06IB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TensorProduct TrivSqZeroExt Stacks.Deformation
+open _root_.CategoryTheory _root_.TensorProduct TrivSqZeroExt Stacks.Deformation
 
 universe u w
 
@@ -271,3 +272,4 @@ end Surjective
 end Deformation.Examples
 
 end
+end Stacks

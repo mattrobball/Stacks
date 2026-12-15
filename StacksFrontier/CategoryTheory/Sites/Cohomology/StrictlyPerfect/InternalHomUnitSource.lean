@@ -62,9 +62,10 @@ particular the statements apply verbatim to `(HomologicalComplex.single _ _ k).o
 * [Stacks Project, Tag 08JH](https://stacks.math.columbia.edu/tag/08JH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
 
 universe u
 
@@ -301,3 +302,4 @@ theorem homMap_quasiIso_of_unit
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

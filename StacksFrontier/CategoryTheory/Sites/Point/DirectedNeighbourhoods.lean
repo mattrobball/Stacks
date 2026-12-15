@@ -42,9 +42,10 @@ of [Stacks, Tag 09DM].
 * [Stacks Project, Tag 08T0](https://stacks.math.columbia.edu/tag/08T0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w w' v u
 
@@ -67,6 +68,7 @@ theorem IsDirectedColimitOfTypes.of_isColimit {α : Type w} [Preorder α]
     exact ⟨j, leOfHom f, by rwa [show homOfLE (leOfHom f) = f from Subsingleton.elim _ _]⟩
 
 namespace CategoryTheory.GrothendieckTopology.Point
+open scoped _root_.CategoryTheory.GrothendieckTopology _root_.CategoryTheory.GrothendieckTopology.Point
 
 variable {C : Type u} [Category.{v} C] [LocallySmall.{w} C] {J : GrothendieckTopology C}
   (Φ : J.Point.{w})
@@ -112,3 +114,4 @@ theorem isDirectedColimitOfTypes_toPresheafFiber_commRingCat {α : Type w} [Preo
 end CategoryTheory.GrothendieckTopology.Point
 
 end
+end Stacks

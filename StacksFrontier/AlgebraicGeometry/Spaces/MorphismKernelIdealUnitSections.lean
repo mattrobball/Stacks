@@ -39,17 +39,19 @@ map are each past the heartbeat budget.  This is the discipline of
 * [Stacks Project, Tag 02HP](https://stacks.math.columbia.edu/tag/02HP), the consumer.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **The transported and untransported units of Stacks 03D7 agree at the kernel ideal sheaf**,
@@ -151,3 +153,4 @@ theorem modulePullbackAdjunction_unit_kernelIdealSheaf_val_app (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

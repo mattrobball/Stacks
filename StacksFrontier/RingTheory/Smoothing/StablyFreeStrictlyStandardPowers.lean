@@ -62,8 +62,8 @@ case is separated off, and there `a ^ e` is eventually `0`, which is strictly st
 
 namespace Stacks.Smoothing
 
-open MvPolynomial
-open scoped TensorProduct
+open _root_.MvPolynomial
+open scoped _root_.TensorProduct
 
 universe u v
 
@@ -205,7 +205,7 @@ private theorem addVars_firstRelIdeal (hcm : c ≤ (addVarsPresentation P r w hw
     (addVarsPresentation P r w hw).firstRelIdeal c hcm = Ideal.span (Set.range w) := by
   change Ideal.span (Set.range fun κ : Fin c =>
     (addVarsPresentation P r w hw).f (Fin.castLE hcm κ)) = _
-  refine congrArg Ideal.span (congrArg Set.range (funext fun κ => ?_))
+  refine congrArg Ideal.span (congrArg Set.range (_root_.funext fun κ => ?_))
   rw [addVars_castLE, addVars_f_castAdd]
 
 end AddVarsJacobian

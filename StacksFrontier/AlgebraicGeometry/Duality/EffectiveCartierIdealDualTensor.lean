@@ -112,7 +112,7 @@ on `X`; it is the step of that tag's proof which the two sides are compared thro
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open Opposite RingedSpaceModuleAdjunction
+open Opposite _root_.Stacks.RingedSpaceModuleAdjunction
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -127,9 +127,9 @@ variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C} (R : Sheaf J
 
 /-- A module placed in a single degree is a strictly perfect complex as soon as the module is a
 direct summand of a finite free module. -/
-theorem isStrictlyPerfect_single (k : ℤ) {M : SheafOfModules.{u} R}
-    (hM : IsDirectSummandOfFiniteFree R M) :
-    IsStrictlyPerfect R ((HomologicalComplex.single (SheafOfModules.{u} R)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isStrictlyPerfect_single (k : ℤ) {M : SheafOfModules.{u} R}
+    (hM : Stacks.IsDirectSummandOfFiniteFree R M) :
+    Stacks.IsStrictlyPerfect R ((HomologicalComplex.single (SheafOfModules.{u} R)
       (ComplexShape.up ℤ) k).obj M) where
   bounded := (Set.finite_singleton k).subset (fun i hi => by
     by_contra hik
@@ -137,7 +137,7 @@ theorem isStrictlyPerfect_single (k : ℤ) {M : SheafOfModules.{u} R}
   termDirectSummand i := by
     by_cases hik : i = k
     · subst hik
-      exact IsDirectSummandOfFiniteFree.of_iso R
+      exact Stacks.IsDirectSummandOfFiniteFree.of_iso R
         (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) i M) hM
     · refine Stacks.SheafOfModules.isDirectSummandOfFiniteFree_of_retract_free R _
         PEmpty.{u + 1} 0 0 ?_
@@ -148,28 +148,28 @@ end Single
 
 section Perfect
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ V : X.C, HasSheafify (X.J.over V) AddCommGrpCat.{u}]
   [∀ V : X.C, (X.J.over V).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- **An invertible sheaf of modules placed in a single degree is a perfect complex.** -/
-theorem isPerfectComplex_single_of_isInvertible (k : ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isPerfectComplex_single_of_isInvertible (k : ℤ)
     (L : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     [Stacks.SheafOfModules.IsInvertible X.O.obj
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property L] :
     X.IsPerfectComplex ((HomologicalComplex.single (SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
       (ComplexShape.up ℤ) k).obj L) := by
-  refine InvertibleDerived.isPerfectComplex_of_strictlyPerfectSieve _ (fun U => ?_)
+  refine Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.isPerfectComplex_of_strictlyPerfectSieve _ (fun U => ?_)
   refine X.J.superset_covering ?_
     (Stacks.SheafOfModules.coversTop_invertibleSummandObj X.O.obj
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property L U)
   rintro W f ⟨j, ⟨g⟩⟩
-  refine InvertibleDerived.isStrictlyPerfect_restrictComplex g ?_
-  refine InvertibleDerived.isStrictlyPerfect_of_iso _ (restrictSingleIso X L _ k).symm
-    (isStrictlyPerfect_single _ k ?_)
+  refine Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.isStrictlyPerfect_restrictComplex g ?_
+  refine Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.isStrictlyPerfect_of_iso _ (Stacks.AlgebraicGeometry.RingedSite.restrictSingleIso X L _ k).symm
+    (Stacks.AlgebraicGeometry.RingedSite.isStrictlyPerfect_single _ k ?_)
   exact Stacks.SheafOfModules.isDirectSummandOfFiniteFree_of_retract_free _ _ _
     (Stacks.SheafOfModules.invertibleSummandRetract j).i
     (Stacks.SheafOfModules.invertibleSummandRetract j).r
@@ -178,26 +178,26 @@ theorem isPerfectComplex_single_of_isInvertible (k : ℤ)
 /-- The sieve of arrows over whose source a sheaf of modules restricts to a direct summand of a
 finite free module. It is a sieve because that property passes along an arrow of the site, by
 `AlgebraicGeometry.RingedSite.InvertibleDerived.isDirectSummandOfFiniteFree_over`. -/
-def summandSieve (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
+def _root_.Stacks.AlgebraicGeometry.RingedSite.summandSieve (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (U : X.C) : Sieve U where
-  arrows W _ := IsDirectSummandOfFiniteFree ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W)
+  arrows W _ := Stacks.IsDirectSummandOfFiniteFree ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W)
     (M.over W)
-  downward_closed hf g := InvertibleDerived.isDirectSummandOfFiniteFree_over g hf
+  downward_closed hf g := Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.isDirectSummandOfFiniteFree_over g hf
 
 /-- **An invertible sheaf of modules is, on a covering of every object, a direct summand of a
 finite free module.** This is [Stacks, Tag 0B8N] in the form of a covering sieve: the objects
 carrying a finite free splitting cover the final object, so the sieve of arrows factoring
 through one of them is covering above every object, and it is contained in the sieve above. -/
-theorem summandSieve_mem_of_isInvertible
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.summandSieve_mem_of_isInvertible
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     [Stacks.SheafOfModules.IsInvertible X.O.obj
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property M] (U : X.C) :
-    summandSieve X M U ∈ X.J U := by
+    Stacks.AlgebraicGeometry.RingedSite.summandSieve X M U ∈ X.J U := by
   refine X.J.superset_covering ?_
     (Stacks.SheafOfModules.coversTop_invertibleSummandObj X.O.obj
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property M U)
   rintro W f ⟨j, ⟨g⟩⟩
-  exact InvertibleDerived.isDirectSummandOfFiniteFree_over g
+  exact Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.isDirectSummandOfFiniteFree_over g
     (Stacks.SheafOfModules.isDirectSummandOfFiniteFree_of_retract_free _ _ _
       (Stacks.SheafOfModules.invertibleSummandRetract j).i
       (Stacks.SheafOfModules.invertibleSummandRetract j).r
@@ -206,7 +206,7 @@ theorem summandSieve_mem_of_isInvertible
 /-- Sheaves of modules on a site have binary biproducts: they form an abelian category, hence
 have binary products, and a preadditive category with binary products has binary biproducts.
 This is what makes the mapping cone of a morphism of complexes of `O`-modules exist. -/
-local instance hasBinaryBiproducts_sheafOfModules
+local instance _root_.Stacks.AlgebraicGeometry.RingedSite.hasBinaryBiproducts_sheafOfModules
     {C' : Type u} [Category.{u} C'] {J' : GrothendieckTopology C'} (R : Sheaf J' RingCat.{u})
     [HasSheafify J' AddCommGrpCat.{u}] [J'.WEqualsLocallyBijective AddCommGrpCat.{u}] :
     HasBinaryBiproducts (SheafOfModules.{u} R) :=
@@ -222,43 +222,43 @@ to a slice commutes with the cone, by
 `HomologicalComplex.homotopyCofiber.mapHomologicalComplexObjIso`, so the restriction of the cone
 is strictly perfect there. Those objects form a covering sieve above every object, being the
 intersection of the two covering sieves `summandSieve`. -/
-theorem isPerfectComplex_mappingCone_single (k : ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isPerfectComplex_mappingCone_single (k : ℤ)
     {A B : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)} (f : A ⟶ B)
-    (hA : ∀ U : X.C, summandSieve X A U ∈ X.J U)
-    (hB : ∀ U : X.C, summandSieve X B U ∈ X.J U) :
+    (hA : ∀ U : X.C, Stacks.AlgebraicGeometry.RingedSite.summandSieve X A U ∈ X.J U)
+    (hB : ∀ U : X.C, Stacks.AlgebraicGeometry.RingedSite.summandSieve X B U ∈ X.J U) :
     X.IsPerfectComplex (CochainComplex.mappingCone
       ((HomologicalComplex.single (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
         (ComplexShape.up ℤ) k).map f)) := by
-  refine InvertibleDerived.isPerfectComplex_of_strictlyPerfectSieve _ fun U => ?_
+  refine Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.isPerfectComplex_of_strictlyPerfectSieve _ fun U => ?_
   refine X.J.superset_covering ?_ (X.J.intersection_covering (hA U) (hB U))
   intro W g hg
-  have hA' : IsStrictlyPerfect ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W)
+  have hA' : Stacks.IsStrictlyPerfect ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W)
       (X.restrictComplex ((HomologicalComplex.single (SheafOfModules.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
         (ComplexShape.up ℤ) k).obj A) W) :=
-    InvertibleDerived.isStrictlyPerfect_of_iso _ (restrictSingleIso X A W k).symm
-      (isStrictlyPerfect_single _ k hg.1)
-  have hB' : IsStrictlyPerfect ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W)
+    Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.isStrictlyPerfect_of_iso _ (Stacks.AlgebraicGeometry.RingedSite.restrictSingleIso X A W k).symm
+      (Stacks.AlgebraicGeometry.RingedSite.isStrictlyPerfect_single _ k hg.1)
+  have hB' : Stacks.IsStrictlyPerfect ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W)
       (X.restrictComplex ((HomologicalComplex.single (SheafOfModules.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
         (ComplexShape.up ℤ) k).obj B) W) :=
-    InvertibleDerived.isStrictlyPerfect_of_iso _ (restrictSingleIso X B W k).symm
-      (isStrictlyPerfect_single _ k hg.2)
-  exact InvertibleDerived.isStrictlyPerfect_of_iso _
+    Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.isStrictlyPerfect_of_iso _ (Stacks.AlgebraicGeometry.RingedSite.restrictSingleIso X B W k).symm
+      (Stacks.AlgebraicGeometry.RingedSite.isStrictlyPerfect_single _ k hg.2)
+  exact Stacks.AlgebraicGeometry.RingedSite.InvertibleDerived.isStrictlyPerfect_of_iso _
     (HomologicalComplex.homotopyCofiber.mapHomologicalComplexObjIso _
       (SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) W)).symm
-    (mappingCone_isStrictlyPerfect ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W) _ hA' hB')
+    (Stacks.mappingCone_isStrictlyPerfect ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over W) _ hA' hB')
 
 variable [HasDerivedCategory.{d} (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]
 
 /-- **An invertible sheaf of modules placed in a single degree is a perfect object of `D(O)`.** -/
-theorem isPerfect_singleFunctor_of_isInvertible (k : ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isPerfect_singleFunctor_of_isInvertible (k : ℤ)
     (L : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     [Stacks.SheafOfModules.IsInvertible X.O.obj
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property L] :
     X.IsPerfect ((DerivedCategory.singleFunctor (SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) k).obj L) :=
-  ⟨_, isPerfectComplex_single_of_isInvertible X k L, ⟨Iso.refl _⟩⟩
+  ⟨_, Stacks.AlgebraicGeometry.RingedSite.isPerfectComplex_single_of_isInvertible X k L, ⟨Iso.refl _⟩⟩
 
 /-- **The third term of a short exact sequence whose first two terms are invertible sheaves of
 modules is a perfect object of `D(O)` when placed in degree zero.**
@@ -269,7 +269,7 @@ morphism of single complexes maps to the single complex on the third term by
 is short exact. The cone is a perfect complex by
 `AlgebraicGeometry.RingedSite.isPerfectComplex_mappingCone_single`, the two covering sieves being
 supplied by `AlgebraicGeometry.RingedSite.summandSieve_mem_of_isInvertible`. -/
-theorem isPerfect_singleFunctor_of_shortExact_isInvertible
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isPerfect_singleFunctor_of_shortExact_isInvertible
     (S : ShortComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (hS : S.ShortExact)
     [Stacks.SheafOfModules.IsInvertible X.O.obj
@@ -289,8 +289,8 @@ theorem isPerfect_singleFunctor_of_shortExact_isInvertible
         (ComplexShape.up ℤ) 0)))) := by
     rw [DerivedCategory.isIso_Q_map_iff_quasiIso]
     infer_instance
-  exact ⟨_, isPerfectComplex_mappingCone_single X 0 S.f
-      (summandSieve_mem_of_isInvertible X S.X₁) (summandSieve_mem_of_isInvertible X S.X₂),
+  exact ⟨_, Stacks.AlgebraicGeometry.RingedSite.isPerfectComplex_mappingCone_single X 0 S.f
+      (Stacks.AlgebraicGeometry.RingedSite.summandSieve_mem_of_isInvertible X S.X₁) (Stacks.AlgebraicGeometry.RingedSite.summandSieve_mem_of_isInvertible X S.X₂),
     ⟨@asIso _ _ _ _ _ hiso⟩⟩
 
 end Perfect

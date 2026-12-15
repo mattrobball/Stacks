@@ -95,13 +95,15 @@ every affine chart, which is what the unconditional clause delivers.
 * [Stacks Project, Tag 07U1](https://stacks.math.columbia.edu/tag/07U1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -109,7 +111,7 @@ attribute [local instance] pointTopology
 
 section CoverDensity
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X' : AlgebraicSpaces B S hS}
 
 /-- **An étale chart of `X` carrying an affine chart diagram over `g` whose chart of `X'`
@@ -117,10 +119,10 @@ satisfies `P`.**  This is `AlgebraicGeometry.Space.HasAffineChartDiagram` with t
 `P` on the chart of `X'`. -/
 def HasAffineChartDiagramWith (g : X ⟶ X') (P : SmallEtale B S hS X'.obj → Prop)
     (W : SmallEtale B S hS X.obj) : Prop :=
-  IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) ∧
+  AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) ∧
     ∃ (V : SmallEtale B S hS X'.obj) (q : W.obj.left ⟶ V.obj.left),
       yoneda.map q ≫ V.obj.hom = W.obj.hom ≫ g.hom ∧
-        IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) ∧ P V
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) ∧ P V
 
 variable (P : SmallEtale B S hS X'.obj → Prop)
 
@@ -134,7 +136,7 @@ private theorem map_comp_toOver_apply_eq {V₁ V₂ V₃ : SmallEtale B S hS X.o
     (h : (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X.obj).map f) y₁ = y₂)
     (h' : (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X.obj).map f') y₂ = y₃) :
     (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X.obj).map (f ≫ f')) y₁ = y₃ := by
-  rw [Functor.map_comp, Functor.map_comp, Scheme.Hom.comp_apply, h, h']
+  rw [Functor.map_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, h, h']
 
 /-- **An affine étale chart over a given one satisfying a cover-dense condition.**  Let `P` be a
 condition on the étale charts of `X'` which passes to charts over one and which holds on a chart
@@ -161,7 +163,7 @@ theorem exists_affine_chart_over_with_at
           Set.range (pointsMap B S hS
             (yoneda.obj ((SmallEtale.toOver B S hS X'.obj).obj V)) V.obj.hom)) :
     ∃ (W : SmallEtale B S hS X'.obj) (m : W ⟶ U₀),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) ∧ P W ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) ∧ P W ∧
       ∃ y' : (BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X'.obj).obj W),
         (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X'.obj).map m) y' = y := by
   obtain ⟨p₀, hp₀⟩ := surjective_pointsToScheme B S hS U₀.obj.left y
@@ -192,7 +194,7 @@ theorem exists_affine_chart_over_with
     (U₀ : SmallEtale B S hS X'.obj)
     (y : (BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X'.obj).obj U₀)) :
     ∃ (W : SmallEtale B S hS X'.obj) (m : W ⟶ U₀),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) ∧ P W ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) ∧ P W ∧
       ∃ y' : (BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X'.obj).obj W),
         (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X'.obj).map m) y' = y :=
   exists_affine_chart_over_with_at B S hS P hPhom U₀ y fun _p₀ _ => hPcov _
@@ -206,7 +208,7 @@ private theorem exists_hasAffineChartDiagramWith_aux_onRange (g : X ⟶ X')
         x ∈ Set.range (pointsMap B S hS
           (yoneda.obj ((SmallEtale.toOver B S hS X'.obj).obj V)) V.obj.hom))
     (U : SmallEtale B S hS X.obj) (U₀ : SmallEtale B S hS X'.obj)
-    (hU₀S : (MorphismProperty.inverseImage (@Surjective)
+    (hU₀S : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective)
       (BigFppfOver.toScheme B S hS)).presheaf U₀.obj.hom)
     (z : (BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U)) :
     ∃ (W : SmallEtale B S hS X.obj) (a : W ⟶ U),
@@ -391,7 +393,7 @@ end CoverDensity
 
 namespace ModuleMapFlatTargetSituation
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsAffine S]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) [AlgebraicGeometry.IsAffine S]
     (D : ModuleMapFlatTargetSituation B S hS)
 
 /-- **The charts of `X` on which the finite-presentation clause of Stacks 083K is settled.**  An
@@ -449,7 +451,7 @@ theorem exists_affine_chart_supportOfSheaf_subset_range
     (hFft : SheafOfModules.IsFiniteTypeOnSite D.F)
     (hcpt : CompactSpace (points B S hS (schemeTheoreticSupport B S hS D.X D.F).toFunctor)) :
     ∃ Z₀ : SmallEtale B S hS D.X.obj,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Z₀.obj.left) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z₀.obj.left) ∧
       supportOfSheaf B S hS D.X.obj ((SheafOfModules.toSheaf _).obj D.F) ⊆
         Set.range (pointsMap B S hS
           (yoneda.obj ((SmallEtale.toOver B S hS D.X.obj).obj Z₀)) Z₀.obj.hom) := by
@@ -464,7 +466,7 @@ affine chart diagram over the projection whose chart of `X` is settled.**  The t
 of the clause. -/
 theorem modulePullback_map_val_app_specQuotient_eq_zero_of_handledChart (J : Ideal Γ(S, ⊤))
     {Z₀ : SmallEtale B S hS D.X.obj}
-    (hZ₀ : IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀))
+    (hZ₀ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀))
     (hJ : letI : Module Γ(S, ⊤) (D.G.val.obj (op Z₀) : Type u) :=
         Module.compHom _ (chartToBaseRingHom B S hS D.X Z₀)
       ∀ z : D.F.val.obj (op Z₀), D.u.val.app (op Z₀) z ∈
@@ -498,7 +500,7 @@ the base change vanishes on sections. -/
 theorem isZeroAt_specQuotient_of_mem_smul_top
     (hFft : SheafOfModules.IsFiniteTypeOnSite D.F) (J : Ideal Γ(S, ⊤))
     (Z₀ : SmallEtale B S hS D.X.obj)
-    (hZ₀ : IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀))
+    (hZ₀ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀))
     (hsupp : supportOfSheaf B S hS D.X.obj ((SheafOfModules.toSheaf _).obj D.F) ⊆
       Set.range (pointsMap B S hS
         (yoneda.obj ((SmallEtale.toOver B S hS D.X.obj).obj Z₀)) Z₀.obj.hom))
@@ -538,7 +540,7 @@ vanishing of `u_Z` is
 theorem exists_fg_ideal_isZeroAt_specQuotient_of_chart
     (hFft : SheafOfModules.IsFiniteTypeOnSite D.F) (T : BigFppfOver B S hS)
     (Z₀ : SmallEtale B S hS D.X.obj)
-    (hZ₀ : IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀))
+    (hZ₀ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀))
     (hsupp : supportOfSheaf B S hS D.X.obj ((SheafOfModules.toSheaf _).obj D.F) ⊆
       Set.range (pointsMap B S hS
         (yoneda.obj ((SmallEtale.toOver B S hS D.X.obj).obj Z₀)) Z₀.obj.hom)) :
@@ -553,7 +555,7 @@ theorem exists_fg_ideal_isZeroAt_specQuotient_of_chart
     LinearMap.rTensor Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)
         ((D.u.val.app (op Z₀)).hom.restrictScalars Γ(S, ⊤)) = 0 →
       ∃ J : Ideal Γ(S, ⊤), J.FG ∧
-        LocallyOfFinitePresentation (specQuotientToBase S J) ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation (specQuotientToBase S J) ∧
         Nonempty (T ⟶ specQuotientOver B S hS J) ∧
         (D.toModuleMapSituation B S hS).IsZeroAt (modulePullbackSystem B S hS)
           (D.specQuotientTest B S hS J) := by
@@ -600,7 +602,7 @@ theorem exists_fg_ideal_isZeroAt_specQuotient
     (hcpt : CompactSpace (points B S hS (schemeTheoreticSupport B S hS D.X D.F).toFunctor))
     (T : BigFppfOver B S hS)
     (hzero : ∀ (Z₀ : SmallEtale B S hS D.X.obj),
-      IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀) →
       letI := chartBaseAlgebra B S hS D.X Z₀
       letI := testSchemeBaseAlgebra B S hS T
       letI : Module Γ(S, ⊤) (D.F.val.obj (op Z₀) : Type u) :=
@@ -612,7 +614,7 @@ theorem exists_fg_ideal_isZeroAt_specQuotient
       LinearMap.rTensor Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)
         ((D.u.val.app (op Z₀)).hom.restrictScalars Γ(S, ⊤)) = 0) :
     ∃ J : Ideal Γ(S, ⊤), J.FG ∧
-      LocallyOfFinitePresentation (specQuotientToBase S J) ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation (specQuotientToBase S J) ∧
       Nonempty (T ⟶ specQuotientOver B S hS J) ∧
       (D.toModuleMapSituation B S hS).IsZeroAt (modulePullbackSystem B S hS)
         (D.specQuotientTest B S hS J) := by
@@ -626,3 +628,4 @@ end ModuleMapFlatTargetSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

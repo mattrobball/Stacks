@@ -43,9 +43,10 @@ second quasi-isomorphism `(E', d) → (A, d)` instead.
   what identifies `H^k(E)` with `Hom_{D(B, d)}(Q, Q[k])`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -113,3 +114,4 @@ theorem exists_hom_nonpositiveEndomorphismDGA_bijective_cohomologyMap
 end DifferentialGradedModule
 
 end
+end Stacks

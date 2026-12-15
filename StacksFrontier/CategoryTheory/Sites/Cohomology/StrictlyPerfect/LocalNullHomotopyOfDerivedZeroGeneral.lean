@@ -20,9 +20,10 @@ here reads the universe-general `exists_coveringSieve_homotopy_zero_of_acyclic_g
 * `AlgebraicGeometry.RingedSite.exists_coveringSieve_homotopy_zero_of_derived_zero_general`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 universe u v w d
 
@@ -123,3 +124,4 @@ end GeneralUniverses
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

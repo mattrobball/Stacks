@@ -46,7 +46,7 @@ namespace Stacks.Chow
 δ-dimension `n + r`.** -/
 theorem schemeDeltaDimension_eq_add_of_isAffineSpaceBundle (C : ChowSituation.{u})
     {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sY : Y ⟶ C.S)
-    [LocallyOfFiniteType sY] [IsIntegral Y] (f : X ⟶ Y) (r : ℕ) (h : IsAffineSpaceBundle f r)
+    [LocallyOfFiniteType sY] [AlgebraicGeometry.IsIntegral Y] (f : X ⟶ Y) (r : ℕ) (h : IsAffineSpaceBundle f r)
     (hbase : f ≫ sY = sX) {n : ℤ} (hY : schemeDeltaDimension C sY = (n : EInt)) :
     schemeDeltaDimension C sX = ((n + (r : ℤ) : ℤ) : EInt) :=
   have := locallyOfFiniteType_of_isAffineSpaceBundle f r h
@@ -62,7 +62,7 @@ namespace Stacks.LineBundle
 /-- **The total space of a line bundle over an integral scheme of δ-dimension `n` has
 δ-dimension `n + 1`.** -/
 theorem Situation.schemeDeltaDimension_totalSpaceToBase_comp (C : Stacks.Chow.ChowSituation.{u})
-    (D : Situation.{u}) (sX : D.X ⟶ C.S) [LocallyOfFiniteType sX] [IsIntegral D.X] {n : ℤ}
+    (D : Situation.{u}) (sX : D.X ⟶ C.S) [LocallyOfFiniteType sX] [AlgebraicGeometry.IsIntegral D.X] {n : ℤ}
     (hn : Stacks.Chow.schemeDeltaDimension C sX = (n : EInt)) :
     Stacks.Chow.schemeDeltaDimension C (D.totalSpaceToBase ≫ sX) = ((n + 1 : ℤ) : EInt) := by
   have := D.locallyOfFiniteType_totalSpaceToBase

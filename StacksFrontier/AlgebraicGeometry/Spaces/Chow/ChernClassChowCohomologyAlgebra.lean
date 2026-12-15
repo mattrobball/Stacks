@@ -57,13 +57,15 @@ the proper axiom (1) being read on a cycle representative of `c_j(ℰ) ∩ [α]`
 * [Stacks Project, Tag 0EDT](https://stacks.math.columbia.edu/tag/0EDT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open PrivateChern
 
@@ -552,3 +554,4 @@ end ChernCanonical
 end AlgebraicGeometry.Space
 
 end
+end Stacks

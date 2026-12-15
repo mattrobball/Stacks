@@ -66,20 +66,22 @@ also the ring one.
 * [The Stacks Project, Definition 20.46.1 (08C4)](https://stacks.math.columbia.edu/tag/08C4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u d w
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- Restriction of sheaves of modules to an open subspace of a ringed space, as the pushforward
 along the functor on opens induced by the inclusion. -/
 @[implicit_reducible]
-public def restrictModules (X : RingedSpace.{u, u}) (U : Opens X.carrier) :
+public def restrictModules (X : AlgebraicGeometry.RingedSpace.{u, u}) (U : Opens X.carrier) :
     StrictlyPerfect.OXMod.{u, w, u} X ⥤
       StrictlyPerfect.OXMod.{u, w, u} (X.restrict U.isOpenEmbedding) :=
   letI : (U.isOpenEmbedding.functor).IsContinuous
@@ -91,7 +93,7 @@ public def restrictModules (X : RingedSpace.{u, u}) (U : Opens X.carrier) :
 
 /-- Restriction to an open subspace does not change the sections of a morphism, so it preserves
 zero morphisms. -/
-public instance restrictModules_preservesZeroMorphisms (X : RingedSpace.{u, u})
+public instance restrictModules_preservesZeroMorphisms (X : AlgebraicGeometry.RingedSpace.{u, u})
     (U : Opens X.carrier) : (restrictModules.{u, w} X U).PreservesZeroMorphisms where
   map_zero _ _ := by ext _ _; rfl
 
@@ -144,3 +146,4 @@ public abbrev IsPseudoCoherent
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

@@ -29,30 +29,32 @@ Let `X` and `Y` be affine algebraic spaces over a scheme `S` of a big fppf site.
 * [Stacks Project, Tag 07SQ](https://stacks.math.columbia.edu/tag/07SQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of affine schemes which is bijective on global regular functions is an
 isomorphism. -/
-theorem isIso_of_bijective_appTop {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (k : X ⟶ Y)
+theorem isIso_of_bijective_appTop {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (k : X ⟶ Y)
     (hk : Function.Bijective k.appTop.hom) : IsIso k := by
   have _ : IsIso k.appTop := (ConcreteCategory.isIso_iff_bijective k.appTop).mpr hk
-  have _ : IsIso X.toSpecΓ := IsAffine.affine
-  have _ : IsIso Y.toSpecΓ := IsAffine.affine
-  have heq : k = X.toSpecΓ ≫ Spec.map k.appTop ≫ inv Y.toSpecΓ := by
-    rw [← Category.assoc, ← Scheme.toSpecΓ_naturality k, Category.assoc, IsIso.hom_inv_id,
+  have _ : IsIso X.toSpecΓ := AlgebraicGeometry.IsAffine.affine
+  have _ : IsIso Y.toSpecΓ := AlgebraicGeometry.IsAffine.affine
+  have heq : k = X.toSpecΓ ≫ AlgebraicGeometry.Spec.map k.appTop ≫ inv Y.toSpecΓ := by
+    rw [← Category.assoc, ← AlgebraicGeometry.Scheme.toSpecΓ_naturality k, Category.assoc, IsIso.hom_inv_id,
       Category.comp_id]
   rw [heq]
   infer_instance
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Pullback of regular functions against `globalFunctionsMap` -/
 
@@ -122,8 +124,8 @@ theorem isIso_homMk_yoneda_map {T T' : BigFppfOver B S hS} (g : T ⟶ T') [IsIso
 /-- A morphism between the algebraic spaces represented by two affine objects of the site which is
 bijective on global regular functions is an isomorphism. -/
 theorem isIso_of_bijective_globalFunctionsMap_repr {T T' : BigFppfOver B S hS}
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
     (f : representedAlgebraicSpace B S hS T ⟶ representedAlgebraicSpace B S hS T')
     (hf : Function.Bijective (globalFunctionsMap B S hS f)) : IsIso f := by
   have _ := hT
@@ -193,3 +195,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

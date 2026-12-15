@@ -30,15 +30,17 @@ scheme, viewed as a module over itself, is the local ring
 * [Stacks Project, Tag 02QU](https://stacks.math.columbia.edu/tag/02QU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The length of the structure sheaf of an algebraic space at a geometric point is the length
 of the local ring of a chart over itself.** If `u` is a point of an étale scheme chart `W` of `X`
@@ -67,3 +69,4 @@ theorem geometricLength_structureSheafModule_eq_length_chartStalk
 end AlgebraicGeometry.Space
 
 end
+end Stacks
